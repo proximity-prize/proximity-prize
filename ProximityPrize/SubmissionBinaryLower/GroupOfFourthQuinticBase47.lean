@@ -5,7 +5,7 @@ open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -85,7 +85,7 @@ open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -189,7 +189,7 @@ open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -281,6 +281,11 @@ structure Ledger (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) (ix:
    10000^2*rootMultiplicity (x i) (resultant47 D)+3870250000+3229750000*three D i+200000*c i
  mark:∀i,i∈regular D → [y D i]∈(d (some (x i))).d.keys∧(d (some (x i))).d.wt [y D i]=70500∧∀j∈U,
    (70500:ℤ)^2≤(d (some (x i))).value j [y D i]*(d (some (x i))).value j [y D i]+4100000000*(kept50 D P S t j C i:ℤ)
+ mark13:∀i,t.eval (BinaryIRSProfile.domain i)≠0 →
+   (D.k i=3 → [y D i]∈(d (some (x i))).d.keys∧(d (some (x i))).d.wt [y D i]=100000∧
+     ∀j∈U,(d (some (x i))).scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t) ∧
+   (D.k i=1 → [y D i]∈(d (some (x i))).d.keys∧20250≤(d (some (x i))).d.wt [y D i]∧
+     ∀j∈U,(d (some (x i))).scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)
  earn:∀i,∀j∈U,10000*ord (x i) (hval D P S t j)+40500*kept50 D P S t j C i+9500*three D i+c i ≤
     (d (some (x i))).credit j+10000*take r t u g (x i) ∧
     (d (some (x i))).cnt j j+2*kept50 D P S t j C i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)
@@ -304,10 +309,10 @@ include a
 theorem ledger (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ready:InfReady D ix) (C:Finset I) (lo:∀j∈C,D.k j=0) :
   Nonempty (Ledger U D P S r t u g ix C):=by
  obtain ⟨de,l,lc,inf,ina,inp⟩:=a.infinite47 ready
- choose q0 c cz dry low sp mk er ap using fun i=>a.grid50 ct i (cap i) C lo
+ choose q0 c cz dry low sp mk mk13 er ap using fun i=>a.grid50 ct i (cap i) C lo
  choose q1 _ out using fun v=>a.finite_out47 ct v
  obtain ⟨d,hd,hx,hy⟩:=assemble x x_inj de q0 q1
- refine ⟨d,c,cz,?_,?_,l,lc,?_,?_,?_,?_,?_,?_,?_,?_⟩
+ refine ⟨d,c,cz,?_,?_,l,lc,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro i;rw[hx];exact dry i
  ·intro i;rw[hx];exact low i
  ·rw[hd]; exact inf
@@ -315,6 +320,7 @@ theorem ledger (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ready:InfReady D ix) (
  ·rw[hd]; exact inp
  ·intro i;rw[hx];exact sp i
  ·intro i;rw[hx];exact mk i
+ ·intro i;rw[hx];exact mk13 i
  ·intro i;rw[hx];exact er i
  ·intro i;rw[hx];exact ap i
  ·intro v hv;rw[hy v hv];exact out v
@@ -397,7 +403,7 @@ section
 def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
 def bad (D:KerD45Data):=D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D):bad D≤51483:=by
+theorem bad_cap (ar:Area D):bad D≤55312:=by
  obtain ⟨l,h,e,_⟩:=ar
  rw[bad]
  omega
@@ -433,7 +439,7 @@ theorem diag (j:K) (hj:j∈U) (lim:good D P S t j C≤1480000) :
 end
 section
 def rate (D:KerD45Data) (r t u:K[X]) (ix loss:ℕ) (s:ℤ) (drop:ℕ):Prop :=
- 329760028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*(D.n0:ℤ)-1420000000*(D.n1:ℤ)+
+ 330408028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*(D.n0:ℤ)-1420000000*(D.n1:ℤ)+
   1329750000*(D.n3:ℤ)+
   7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
   8000000000*(r.natDegree:ℤ)+9500000000*(t.natDegree:ℤ)+8400000000*(ix:ℤ)+
@@ -442,10 +448,10 @@ def rate (D:KerD45Data) (r t u:K[X]) (ix loss:ℕ) (s:ℤ) (drop:ℕ):Prop :=
 def bill (M:Finset L) (j:K):ℤ :=
  (b.funds M:ℤ)+10000000000*((width S t ix j j:ℤ)-(r.natDegree:ℤ))-200000*(b.reward M j:ℤ)
 variable {s:ℤ} (ct:ChartNative47 D) (ok:rate D r t u ix loss s C.card)
-variable (fm:∀j∈U,1479141≤ good D P S t j C+loss)
+variable (fm:∀j∈U,1479061≤ good D P S t j C+loss)
 include a w ct ok fm
 theorem fee_bound (j:K) (hj:j∈U) :
-  b.bill M j+8100000000*((good D P S t j C:ℤ)+(loss:ℤ)-1479141) ≤
+  b.bill M j+8100000000*((good D P S t j C:ℤ)+(loss:ℤ)-1479061) ≤
    s*10000000000-7000000*(bad D:ℤ):=by
  have sp:=b.left49 w ct
  have er:=(b.right w j hj).1
@@ -465,8 +471,8 @@ theorem side (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
    gram (b.sites M) b.row j k ≤ -1000000000000):=by
  have jp:=b.fee_bound a w ct ok fm j hj
  have kp:=b.fee_bound a w ct ok fm k hk
- have js:1479141≤ good D P S t j C+loss:=fm j hj
- have ks:1479141≤ good D P S t k C+loss:=fm k hk
+ have js:1479061≤ good D P S t j C+loss:=fm j hj
+ have ks:1479061≤ good D P S t k C+loss:=fm k hk
  have pair:=b.pair a w j hj k hk ne
  unfold bill width at jp kp
  unfold width at pair

@@ -9,7 +9,7 @@ open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407Table4NonK B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3600000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 7400
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -32,7 +32,7 @@ theorem native_differentiated_pole_degree {D:KerD45Data} (S:KerD45Syzygy D)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (Ds:nativeDifferentiatedProduct D q≠0) (cap: ∀ i,D.k i≤3)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851):
   1048576+2*(D.n3:ℤ)+spatialDegree (rationalOdd (nativeBetaCoefficient D))≤
    spatialDegree (planeMap q*nativeShiftedQuotient S q r)+
     spatialDegree (nativeDifferentiatedProduct D q)+4*((D.n0+D.n1:ℕ):ℤ):=by

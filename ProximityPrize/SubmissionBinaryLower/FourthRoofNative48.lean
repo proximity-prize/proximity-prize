@@ -5,7 +5,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-set_option maxHeartbeats 3300000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6600
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
@@ -23,7 +23,7 @@ variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRoof48 D ix)
   (bn:D.gj 1≠0) (qn:q≠0) (Pn:A.P≠0) (Rn:R≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
   let dp:=spatialDegree A.P
   let dy:ℤ:=A.layer.den.natDegree
@@ -121,7 +121,7 @@ end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 section
 open BetaKernel.Table
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 structure RoofRows48 (x:ℕ→ℚ) (e:ℚ):Prop where
  low:0≤ e
  ldet:x 10+x 12+3*e+5≤2*x 1
@@ -158,7 +158,7 @@ open B6430Wall1R BetaKernel.Table B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 attribute [local irreducible] Ndom
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]

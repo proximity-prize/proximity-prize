@@ -15,7 +15,7 @@ open B6407HardScalarResidual (fits)
 open B6407LabelFibre (exceptional order_three_exceptional leading leading_ne leading_seed_cap order_three_fits)
 open scoped Classical
 set_option maxRecDepth 6500
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 1950000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
@@ -65,7 +65,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (hl:5242874≤ f.WF) (hu:BLarge0X42.shortBand f.WF f.k)
   (gap: ∀ P∈S,72501≤ G_val f.WF f.k (fits u P)):
-  S.card≤12760:=by
+  S.card≤12756:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
@@ -81,7 +81,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+104949267*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+127673559*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
@@ -102,7 +102,7 @@ open B6407HardScalarResidual (fits)
 open B6407LabelFibre (exceptional order_three_exceptional leading leading_ne leading_seed_cap order_three_fits)
 open scoped Classical
 set_option maxRecDepth 6500
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 1950000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
@@ -150,9 +150,9 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5242874≤ f.WF) (hu:f.WF<5552374)
+  (hl:5242874≤ f.WF) (hu:f.WF<5557874)
   (gap: ∀ P∈S,79501≤ G_val f.WF f.k (fits u P)):
-  S.card≤14518:=by
+  S.card≤14515:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
@@ -168,7 +168,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+70454224*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+85799701*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
@@ -190,7 +190,7 @@ open B6407HardScalarResidual (fits)
 open B6407LabelFibre (exceptional order_three_exceptional leading leading_ne leading_seed_cap order_three_fits)
 open scoped Classical
 set_option maxRecDepth 6500
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 1950000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
@@ -238,7 +238,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5552374≤ f.WF) (hu:f.WF<5872020)
+  (hl:5557874≤ f.WF) (hu:f.WF<5872020)
   (gap: ∀ P∈S,79501≤ G_val f.WF f.k (fits u P)):
   S.card≤12756:=by
  by_cases nonempty:S.Nonempty
@@ -256,7 +256,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+48330416*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+58803950*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans (cert.degree.trans (by decide))
@@ -275,7 +275,7 @@ open B6407HardScalarResidual (fits)
 open B6407LabelFibre (exceptional order_three_exceptional leading leading_ne leading_seed_cap order_three_fits)
 open scoped Classical
 set_option maxRecDepth 6500
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 1950000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
@@ -290,6 +290,6 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   S.card≤16000:=by
  by_cases h0:BLarge0X42.shortBand f.WF f.k
  ·exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)
- by_cases h1:f.WF<5552374
+ by_cases h1:f.WF<5557874
  ·exact (BLarge1X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
  exact (BLarge2X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)

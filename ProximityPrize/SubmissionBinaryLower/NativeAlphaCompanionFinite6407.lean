@@ -4,7 +4,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 4900
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -34,7 +34,7 @@ theorem native_alpha_nonzero_phi_signed_bounds6430 {D:KerD45Data} {s:KerD45Syzyg
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):

@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthFactors49
 set_option Elab.async false
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
@@ -389,7 +389,7 @@ def deck (p:Forest g B):Deck L where
   obtain ⟨j,s,hs,rfl⟩:=p.mem hk
   rw[p.units_eval _ _ hs]
   have:=(p.row j).pos s hs
-  omega
+  exact ⟨by omega,⟨2000*s.m j,by ring⟩⟩
 theorem sum (F:List L→ℕ):
   (∑k∈p.deck.keys,F k)=∑j∈Finset.range B,∑s∈p.S j,F (s.key j):=by
  have dis:Set.PairwiseDisjoint ↑(Finset.range B) p.keys:=by

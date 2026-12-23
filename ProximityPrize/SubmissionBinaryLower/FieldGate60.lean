@@ -137,8 +137,10 @@ theorem small (r:Center L):r.line.natDegree≤1:=by
  exact (natDegree_mul_le.trans (by simp))
 def term (r:Center L) (v:Col b) (t:ℕ):L[X][X]:=
  C (v.coord r.x*(v.j.choose t:L[X])*X^(r.h*t))*(X^v.l*r.line^(v.j-t))
-theorem bound (r:Center L) (v:Col b) (t:ℕ):(r.term v t).natDegree≤b.T:=by
+theorem bound (r:Center L) (v:Col b) (t:ℕ):(r.term v t).natDegree≤b.T-t:=by
  unfold term
+ by_cases ht:v.j<t
+ ·rw[Nat.choose_eq_zero_of_lt ht];simp
  refine (natDegree_C_mul_le _ _).trans (natDegree_mul_le.trans ?_)
  rw[natDegree_X_pow,natDegree_pow]
  have:=Nat.mul_le_mul_left (v.j-t) r.small
@@ -146,7 +148,7 @@ theorem bound (r:Center L) (v:Col b) (t:ℕ):(r.term v t).natDegree≤b.T:=by
  omega
 def poly (r:Center L) (c:Col b→ L) (t:ℕ):L[X][X]:=
  ∑v,C (C (c v))*r.term v t
-theorem deg (r:Center L) (c:Col b→ L) (t:ℕ):(r.poly c t).natDegree≤b.T:=
+theorem deg (r:Center L) (c:Col b→ L) (t:ℕ):(r.poly c t).natDegree≤b.T-t:=
  natDegree_sum_le_of_forall_le _ _ fun v _=>(natDegree_C_mul_le _ _).trans (r.bound v t)
 theorem specialize (r:Center L) (c:Col b→ L) (t:ℕ) (z:L):
  (r.poly c t).eval (C z)=(taylor (r.atZ z) (fiber c r.x z)).coeff t*X^(r.h*t):=by
@@ -160,20 +162,35 @@ end Center
 end
 section
 abbrev Triangle (m n:ℕ):=Σ j:Fin m,Fin (m-j.val) × Fin (n+1)
+abbrev TriangleT (m n:ℕ):=Σ j:Fin m,Fin (m-j.val) × Fin (n+1-j.val)
+abbrev TriangleW (m n w:ℕ):=Σ j:Fin m,Fin (m-j.val) × Fin (n+1-w*j.val)
 def tests {V:Type} [Fintype V] (c:V→ L) {I:Type} (A:I→V→ L):Prop:=
  ∀k:I,∑v:V,c v*A k v=0
 namespace Center
 variable {b:Box}
-def matrix (r:Center L) (k:Triangle r.m b.T) (v:Col b):L:=
+def matrix (r:Center L) (k:TriangleT r.m b.T) (v:Col b):L:=
  (((r.term v k.1.val).coeff k.2.2.val).coeff (r.a+k.2.1.val))
 theorem rows (r:Center L) (c:Col b→ L) (a:tests c r.matrix) (z:L):
  Rows (fiber c r.x z) (r.atZ z) r.h r.a r.m:=by
  intro j t h
+ by_cases hj:j≤b.T
+ case neg=>
+  rw[←r.specialize]
+  have h0:r.poly c j=0:=by
+   unfold poly term
+   apply Finset.sum_eq_zero
+   intro v _
+   have hjv:v.j<j:=by have:=v.lb;omega
+   rw[Nat.choose_eq_zero_of_lt hjv];simp
+  simp[h0]
  rw[←r.specialize,eval_eq_sum_range' (Nat.lt_succ_of_le (r.deg c j)) (C z),finsetSum_coeff]
  apply Finset.sum_eq_zero
  intro i hi
  rw[←map_pow,coeff_mul_C]
- have aux:=a ⟨⟨j,by omega⟩,⟨t,show t<r.m-j by omega⟩,⟨i,Finset.mem_range.mp hi⟩⟩
+ have hi':i<b.T+1-j:=by
+  have:=Finset.mem_range.mp hi
+  omega
+ have aux:=a ⟨⟨j,by omega⟩,⟨t,show t<r.m-j by omega⟩,⟨i,hi'⟩⟩
  simp only[poly,finsetSum_coeff,coeff_C_mul]
  exact mul_eq_zero_of_left aux _
 end Center
@@ -249,7 +266,9 @@ def cap:ℕ:=b.W+b.T*M.e+b.d*M.k
 def term (v:Col b) (j:ℕ):L[X][X]:=
  C ((X:L[X])^v.i*(v.j.choose j:L[X])*M.v^(b.d-v.j)*M.u^(b.T-(v.l+(v.j-j))))*
   (M.base^v.l*M.top^(v.j-j))
-theorem bound (v:Col b) (j:ℕ):XBound (M.term v j) M.cap:=by
+theorem bound (v:Col b) (j:ℕ):XBound (M.term v j) (M.cap-b.w*j):=by
+ by_cases hj:v.j<j
+ ·intro r;unfold term;rw[Nat.choose_eq_zero_of_lt hj];simp
  have a:XBound M.base M.e:=(XBound.ofX _).sub (XBound.ofC M.da)
  have t:XBound M.top (M.e+(b.w+M.k)):=by
   refine XBound.add (XBound.ofC (natDegree_mul_le.trans ?_)) (a.mul (XBound.ofC M.dg))
@@ -267,11 +286,12 @@ theorem bound (v:Col b) (j:ℕ):XBound (M.term v j) M.cap:=by
  have ed:M.e*(b.T-(v.l+(v.j-j)))+M.e*(v.l+(v.j-j))=M.e*b.T:=by
   rw[←Nat.mul_add,Nat.sub_add_cancel (by have:=v.lb;omega)]
  have kd:M.k*(b.d-v.j)+M.k*v.j=M.k*b.d:=by rw[←Nat.mul_add,Nat.sub_add_cancel v.jb]
- have wz:=Nat.mul_le_mul_left (b.w+M.k) (Nat.sub_le v.j j)
+ have wd:b.w*(v.j-j)+b.w*j=b.w*v.j:=by rw[←Nat.mul_add,Nat.sub_add_cancel (by omega)]
+ have kw:M.k*(v.j-j)≤M.k*v.j:=Nat.mul_le_mul_left M.k (Nat.sub_le v.j j)
  unfold cap
+ have h1:(M.e+(b.w+M.k))*(v.j-j)=M.e*(v.j-j)+b.w*(v.j-j)+M.k*(v.j-j):=by ring
  rw[Nat.mul_add] at ed
- rw[Nat.add_mul (b.w) _ v.j] at wz
- rw[Nat.add_mul]
+ rw[h1]
  have ib:=v.ib
  rw[Nat.mul_comm b.d,Nat.mul_comm b.T]
  omega
@@ -404,23 +424,33 @@ theorem scale (c:Col b→ L) (z:L) (P:L[X]):
  have pv:M.v^b.d=M.v^(b.d-v.j)*M.v^v.j:=by rw[←pow_add,Nat.sub_add_cancel v.jb]
  rw[pv,mul_pow]
  ring
-def matrix (k:Triangle M.m M.cap) (v:Col b):L:=
+def matrix (k:TriangleW M.m M.cap b.w) (v:Col b):L:=
  ((M.term v k.1.val).coeff k.2.1.val).coeff k.2.2.val
 theorem valid (c:Col b→ L) (a:tests c M.matrix) (j:ℕ):X^(M.m-j)∣M.jet c j:=by
  rw[X_pow_dvd_iff]
  intro u hu
  ext i
  rw[coeff_zero]
- by_cases p:i≤M.cap
- ·have aux:=a ⟨⟨j,by omega⟩,⟨u,show u<M.m-j from hu⟩,⟨i,by omega⟩⟩
+ by_cases p:i<M.cap+1-b.w*j
+ ·have aux:=a ⟨⟨j,by omega⟩,⟨u,show u<M.m-j from hu⟩,⟨i,p⟩⟩
   simp only[jet,finsetSum_coeff,coeff_C_mul]
   exact aux
  have t:(M.jet c j).coeff u=∑v,C (c v)*((M.term v j).coeff u):=by
   simp only[jet,finsetSum_coeff,coeff_C_mul]
  rw[t]
- apply coeff_eq_zero_of_natDegree_lt
- exact (natDegree_sum_le_of_forall_le _ _ (fun v _=>
-  (natDegree_C_mul_le _ _).trans (M.bound v j u))).trans_lt (lt_of_not_ge p)
+ by_cases hcap:b.w*j≤M.cap
+ ·apply coeff_eq_zero_of_natDegree_lt
+  exact (natDegree_sum_le_of_forall_le _ _ (fun v _=>
+   (natDegree_C_mul_le _ _).trans (M.bound v j u))).trans_lt (by omega)
+ ·have hz:∀v:Col b,M.term v j=0:=by
+   intro v
+   have hj:v.j<j:=by
+    have ib:=v.ib;unfold cap at hcap
+    by_contra! hle
+    have:=Nat.mul_le_mul_left b.w hle
+    omega
+   unfold term;rw[Nat.choose_eq_zero_of_lt hj];simp
+  simp[hz]
 theorem divide (c:Col b→ L) (a:tests c M.matrix) (z:L) (D P:L[X])
  (d:D∣M.cut z) (du:IsCoprime D M.u) (dv:IsCoprime D M.v) (n:D∣M.v*P-M.num z):
  D^M.m∣(fiber c (some 0) z).eval P:=by
@@ -565,7 +595,8 @@ open P64Found P64LineOrder BCHKSSubstitutionVanish
 variable {b:Box} {I:Type} [Fintype I] (p:I→Center L) (M:Motion L b)
 section
 def bill (p:I→Center L):ℕ:=∑i,(p i).m*((p i).m+1)
-abbrev Stack (p:I→Center L) (M:Motion L b):=(Σi:I,Triangle (p i).m b.T) ⊕ Triangle M.m M.cap
+def billT (t:ℕ) (p:I→Center L):ℕ:=∑i,Fintype.card (TriangleT (p i).m t)
+abbrev Stack (p:I→Center L) (M:Motion L b):=(Σi:I,TriangleT (p i).m b.T) ⊕ TriangleW M.m M.cap b.w
 theorem rows_size (m t:ℕ):2*Fintype.card (Triangle m t)=m*(m+1)*(t+1):=by
  simp only[Triangle,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
  rw[←Finset.sum_mul,←mul_assoc,Fin.sum_univ_eq_sum_range (fun j=>m-j)]
@@ -579,22 +610,69 @@ theorem rows_size (m t:ℕ):2*Fintype.card (Triangle m t)=m*(m+1)*(t+1):=by
  cases m with
  | zero=>simp
  | succ m=>rw[Nat.add_sub_cancel] at h;nlinarith
+private theorem sum_step_tri (m:ℕ):6*(∑j∈Finset.range m,j*(m-j))=(m-1)*m*(m+1):=by
+ induction m with
+ | zero=>simp
+ | succ m ih=>
+  have h1:(∑j∈Finset.range (m+1),j*(m+1-j))=(∑j∈Finset.range m,j*(m-j))+(∑j∈Finset.range (m+1),j):=by
+   rw[Finset.sum_range_succ,Finset.sum_range_succ (fun j=>j),show m+1-m=1 by omega,mul_one,←add_assoc]
+   congr 1
+   rw[←Finset.sum_add_distrib]
+   refine Finset.sum_congr rfl fun j hj=>?_
+   have:=Finset.mem_range.mp hj
+   rw[show m+1-j=(m-j)+1 by omega,mul_add,mul_one]
+  have h2:=Finset.sum_range_id_mul_two (m+1)
+  cases m with
+  | zero=>simp
+  | succ m=>
+   rw[Nat.add_sub_cancel] at h2 ih ⊢
+   have h3:6*(∑j∈Finset.range (m+1+1),j)=3*(m+1+1)*(m+1):=by linarith only[h2]
+   rw[h1,mul_add,ih,h3]
+   ring
+theorem rows_sizeT_le (m t:ℕ):2*Fintype.card (TriangleT m t)≤m*(m+1)*(t+1):=by
+ rw[←rows_size]
+ apply Nat.mul_le_mul_left
+ simp only[TriangleT,Triangle,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
+ exact Finset.sum_le_sum fun j _=>Nat.mul_le_mul_left _ (Nat.sub_le _ _)
+theorem rows_sizeW_eq (m t w:ℕ) (h:w*m≤t+1):
+ 6*Fintype.card (TriangleW m t w)+w*(m-1)*m*(m+1)=3*m*(m+1)*(t+1):=by
+ simp only[TriangleW,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
+ rw[Fin.sum_univ_eq_sum_range (fun j=>(m-j)*(t+1-w*j))]
+ have hsum:(∑j∈Finset.range m,(m-j)*(t+1-w*j))+w*(∑j∈Finset.range m,j*(m-j))=(∑j∈Finset.range m,(m-j)*(t+1)):=by
+  rw[Finset.mul_sum,←Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j hj=>?_
+  have hj':=Finset.mem_range.mp hj
+  have hw:w*j≤t+1:=(Nat.mul_le_mul_left w hj'.le).trans h
+  have e:(m-j)*(t+1-w*j)+(m-j)*(w*j)=(m-j)*(t+1):=by rw[←Nat.mul_add,Nat.sub_add_cancel hw]
+  linarith only[e,show w*(j*(m-j))=(m-j)*(w*j) by ring]
+ have hr:2*(∑j∈Finset.range m,(m-j)*(t+1))=m*(m+1)*(t+1):=by
+  have:=rows_size m t
+  simp only[Triangle,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin] at this
+  rwa [Fin.sum_univ_eq_sum_range (fun j=>(m-j)*(t+1))] at this
+ have ht:=sum_step_tri m
+ have h6:=congrArg (6*·) hsum
+ rw[mul_add,show 6*(w*∑j∈Finset.range m,j*(m-j))=w*(6*∑j∈Finset.range m,j*(m-j)) by ring,ht] at h6
+ linarith only[h6,hr]
+theorem rows_sizeT_eq (m t:ℕ) (h:m≤t+1):
+ 6*Fintype.card (TriangleT m t)+(m-1)*m*(m+1)=3*m*(m+1)*(t+1):=by
+ have:=rows_sizeW_eq m t 1 (by simpa using h)
+ simpa only[TriangleW,TriangleT,one_mul] using this
 theorem stack_size:
- 2*Fintype.card (Stack p M)=bill p*(b.T+1)+M.m*(M.m+1)*(M.cap+1):=by
- unfold Stack
- rw[Fintype.card_sum,mul_add,rows_size,Fintype.card_sigma,Finset.mul_sum]
- simp only[rows_size,bill,Finset.sum_mul]
+ Fintype.card (Stack p M)=billT b.T p+Fintype.card (TriangleW M.m M.cap b.w):=by
+ unfold Stack billT
+ rw[Fintype.card_sum,Fintype.card_sigma]
 def Meets (c:Col b→L):Prop:=∀i:I,∀z:L,
  Rows (fiber c (p i).x z) ((p i).atZ z) (p i).h (p i).a (p i).m
-theorem solve (sz:bill p*(b.T+1)+M.m*(M.m+1)*(M.cap+1)<2*Fintype.card (Col b)):
+theorem solve (sz:billT b.T p+Fintype.card (TriangleW M.m M.cap b.w)<Fintype.card (Col b)):
  ∃c:Col b→ L,c≠0∧Meets p c∧tests c M.matrix:=by
  rw[←stack_size] at sz
  let A:Stack p M→Col b→ L:=Sum.elim (fun s=>(p s.1).matrix s.2) M.matrix
- obtain ⟨c,hc,t⟩:=kernel A (by omega)
+ obtain ⟨c,hc,t⟩:=kernel A sz
  exact ⟨c,hc,fun i z=>(p i).rows c (fun k=>t (.inl ⟨i,k⟩)) z,fun k=>t (.inr k)⟩
 variable {K:Type} [Field K] [Algebra K L]
 local notation "ι" => algebraMap K L
 def Mark (x a u:L) (m:ℕ):Center L:=⟨some x,C a,C u,0,0,m⟩
+omit [Fintype I] in
 theorem marked {c:Col b→ L} (ok:Meets p c) (f:L →ₗ[K] K) {x a u:K} {m:ℕ}
  (e:∃i,p i=Mark (ι x) (ι a) (ι u) m) (z:K):
  Rows (fiber (f ∘ c) (some x) z) (C (a+z*u)) 0 0 m:=by
@@ -616,7 +694,7 @@ theorem fieldCap {L:Type} [Field L] {Q:L[X][X][X]} {q t:ℕ} (ht:WtLE 0 q 1 t Q)
  have g:=ht i j l hh
  omega
 theorem gate [Fintype K] (q:ℕ) (hq:0<q)
- (sz:bill p*(b.T+1)+M.m*(M.m+1)*(M.cap+1)<2*Fintype.card (Col b))
+ (sz:billT b.T p+Fintype.card (TriangleW M.m M.cap b.w)<Fintype.card (Col b))
  (size:q*b.T<Fintype.card K) (S:Finset K) (P:K→K[X])
  (hit:∀c:Col b→ L,Meets p c→tests c M.matrix→∀z∈S,
    sectionValue c (ι (z^q)) ((P z).map ι)=0):

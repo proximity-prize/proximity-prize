@@ -8,12 +8,12 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 section
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 variable {L:Type*} [Field L] [CharP L 2]
 namespace Deck
 section
-noncomputable def tip (y:L) (a:ℕ) (U:Finset L) (b:ℕ) (ha:9000≤ a) (hb:9000≤ b):Deck L where
+noncomputable def tip (y:L) (a:ℕ) (U:Finset L) (b:ℕ) (ha:10000≤ a∧5∣a) (hb:10000≤ b∧5∣b):Deck L where
  keys:=insert [y] (U.image (fun z=>[y,z]))
  wt:=fun k => if k=[y] then a else b
  pos:=by
@@ -27,7 +27,7 @@ noncomputable def tip (y:L) (a:ℕ) (U:Finset L) (b:ℕ) (ha:9000≤ a) (hb:9000
   split_ifs
   ·exact ha
   ·exact hb
-variable (y:L) (a:ℕ) (U:Finset L) (b:ℕ) (ha:9000≤ a) (hb:9000≤ b)
+variable (y:L) (a:ℕ) (U:Finset L) (b:ℕ) (ha:10000≤ a∧5∣a) (hb:10000≤ b∧5∣b)
 theorem tip_cost:(tip y a U b ha hb).cost≤a^2+U.card*b^2:=by
  let V:=U.image fun z=>[y,z]
  have no:[y]∉V:=by simp[V]
@@ -102,7 +102,7 @@ theorem tip_spend [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (m:ℕ)
   (d:Deck L) (cost:d.cost=10000^2*eventCost E.entries)
   (key:∀k,k∈d.keys↔∃ n,(k,n)∈E.entries)
   (wt:∀e∈E.entries,d.wt e.1=10000*e.2)
-  (a:ℕ) (U:Finset L) (b:ℕ) (ha:9000≤ a) (hb:9000≤ b)
+  (a:ℕ) (U:Finset L) (b:ℕ) (ha:10000≤ a∧5∣a) (hb:10000≤ b∧5∣b)
   (rich:m=2 → 3≤ U.card → 2*b≤ a∧∀z∈U,∃P:L[X],
     P.eval 0=y∧P.coeff 1=z∧d.reward P≤2*10000) :
   (d.overlay (tip y a U b ha hb)).cost≤10000^2*eventCost E.entries+
@@ -194,7 +194,7 @@ end
 end Deck
 end
 section
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 variable {L:Type*} [Field L] [CharP L 2]
 theorem low_boost47 [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
@@ -206,15 +206,16 @@ theorem low_boost47 [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
   (rich:m=2 → 3≤ U.card → ∀z∈U,∃P:L[X],
     P.eval 0=y∧P.coeff 1=z∧eventReward E.entries P≤2) :
   ∃ d:Deck L,d.cost≤10000^2*eventCost E.entries+(if k=0 then 40500^2/2 else 2450250000) ∧
+  [y]∈d.keys∧20250≤d.wt [y] ∧
   ∀ P:L[X],(m≠1 → P.eval 0=y→ P.coeff 1∈U) →
    10000*eventReward E.entries P+(if P.eval 0=y then 40500 else 0)≤ d.reward P∧d.count P≤eventReward E.entries P+2:=by
  obtain ⟨d,c,rwds,keys,wts⟩:=raw_deck47 E.entries E.distinct E.positive E.nonemptyKey
  let a:=if m=1 then 40500 else if U.card≤1 then 20250 else 27000
  let b:=if U.card≤1 then 20250 else 13500
  let V:=if m=1 then ∅ else U
- have ha:9000≤ a:=by unfold a;split_ifs<;>decide
- have hb:9000≤ b:=by unfold b;split_ifs<;>decide
- refine ⟨d.overlay (Deck.tip y a V b ha hb),?_,?_⟩
+ have ha:10000≤ a∧5∣a:=by unfold a;split_ifs<;>exact ⟨by decide,by decide⟩
+ have hb:10000≤ b∧5∣b:=by unfold b;split_ifs<;>exact ⟨by decide,by decide⟩
+ refine ⟨d.overlay (Deck.tip y a V b ha hb),?_,Finset.mem_union.mpr (Or.inr (Finset.mem_insert_self _ _)),?_,?_⟩
  ·have hx:m=2 → 3≤ V.card → 2*b≤ a∧∀z∈V,∃P:L[X],
     P.eval 0=y∧P.coeff 1=z∧d.reward P≤2*10000:=by
    intro mm q
@@ -229,6 +230,8 @@ theorem low_boost47 [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
   have choices:(k=0∧m=0)∨(k=1∧m=1)∨(k=1∧m=2):=by omega
   rcases choices with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
    norm_num[V,a,b]<;>(try split_ifs)<;>omega
+ ·simp only[Deck.overlay,Deck.tip,Finset.mem_insert,true_or,↓reduceIte]
+  unfold a;split_ifs<;>omega
  ·intro P sl
   have z:=Deck.tip_earn y a V b ha hb P
   obtain ⟨earn,count⟩:=rwds P
@@ -245,7 +248,7 @@ theorem low_boost47 [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
   ·simp[h]
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type*} [Field L] [CharP L 2] [Infinite L]
@@ -421,7 +424,7 @@ theorem low_chart47 (B:ℕ) (f h:BiPoly L) (x:L)
   exact (E.earn _ hn' (by rw[er]; exact bound)).trans er
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type*} [Field L] [CharP L 2] [Infinite L]
@@ -533,7 +536,7 @@ theorem low_slopes47 (f h:BiPoly L) (x y:L)
  exact ⟨Multiset.mem_toFinset.mpr ((mem_roots gn).mpr g),b⟩
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type*} [Field L] [CharP L 2] [Infinite L]
@@ -548,6 +551,7 @@ theorem finite_low_deck47 (B:ℕ) (f h:BiPoly L) (x y:L)
   (fe:∀j,(shiftBi x y f).coeff (2*j+1)=((shiftBi x y h).coeff (2*j)).derivative) :
   ∃ d:Deck L,d.cost≤10000^2*(rootMultiplicity x (resultant f h 5 4)) +
    (if k=0 then 40500^2/2 else 2450250000) ∧
+  [y]∈d.keys∧20250≤d.wt [y] ∧
   ∀ P:L[X],h.eval P≠0 → f.eval P=h.eval P*P.derivative →
    rootMultiplicity x (h.eval P)≤ B →
    10000*rootMultiplicity x (h.eval P)+(if P.eval x=y then 40500 else 0)≤ d.reward (taylor x P) ∧
@@ -590,9 +594,9 @@ theorem finite_low_deck47 (B:ℕ) (f h:BiPoly L) (x y:L)
    Finset.mem_filter.mpr ⟨(slope P hp.2.1 (by decide) py).1,P,py,rfl,hp⟩
   have value (P:L[X]) (hp:F P):d.reward (taylor x P)=10000*rootMultiplicity x (h.eval P):=by
    rw[(raw _).1,earn P hp.1 hp.2.1 hp.2.2]
-  obtain ⟨e,price,pay⟩:=Tip52.branch f h x y fc hc fo ho exactm hodd fodd fe V szV d ws F
+  obtain ⟨e,price,ekey,ewt,pay⟩:=Tip52.branch f h x y fc hc fo ho exactm hodd fodd fe V szV d ws F
    (fun _ hp=>⟨hp.1,hp.2.1⟩) value full hit
-  refine ⟨e,?_,?_⟩
+  refine ⟨e,?_,ekey,ewt,?_⟩
   ·rw[c] at price
    rw[ite_eq_right (show k≠0 by omega)]
    exact price.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ cap) _)
@@ -603,9 +607,9 @@ theorem finite_low_deck47 (B:ℕ) (f h:BiPoly L) (x y:L)
   have cnt:=(raw (taylor x P)).2
   rw[earn P pn eq b] at cnt
   exact ⟨reward,count.trans (Nat.add_le_add_right cnt _)⟩
- obtain ⟨d,cost,reward⟩:=low_boost47 E y k m low shape
+ obtain ⟨d,cost,dkey,dwt,reward⟩:=low_boost47 E y k m low shape
   (fun e he first=>one e he (by rw[first];rfl)) two V (vu.trans sz) pair rich
- refine ⟨d,?_,?_⟩
+ refine ⟨d,?_,dkey,dwt,?_⟩
  ·exact cost.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ cap) _)
  ·intro P pn eq b
   have r:=reward (taylor x P) (fun mm py=>Finset.mem_filter.mpr
@@ -620,7 +624,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -772,7 +776,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -789,7 +793,7 @@ end
 section
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -804,7 +808,7 @@ end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 section
 local notation (priority := high) "X" => Polynomial.X
@@ -817,7 +821,7 @@ theorem chart_cap47 {r:L[X]} {x:L} (rn:r≠0) {n:ℕ} (E:ChartEvents (taylor x r
  rw[←rootMultiplicity_taylorLow47 _ _ rn,le_rootMultiplicity_iff tn,C_0,sub_zero]
  exact E.spend
 theorem chart_single47 {r:L[X]} {x:L} (rn:r≠0) {n:ℕ} (E:ChartEvents (taylor x r) n)
-  (long:∀e∈E.entries,1< e.1.length) (y:L) (v:ℕ) (large:9000≤ v) :
+  (long:∀e∈E.entries,1< e.1.length) (y:L) (v:ℕ) (large:10000≤ v∧5∣v) :
   ∃d:Deck L,d.cost+10000^2*n≤10000^2*rootMultiplicity x r+v^2 ∧
    [y]∈d.keys∧d.wt [y]=v∧∀P:L[X],
     d.reward (taylor x P)=10000*eventReward E.entries (taylor x P)+(if P.eval x=y then v else 0) ∧
@@ -855,7 +859,7 @@ theorem regular_deck47 (B:ℕ) (f h:BiPoly L) (x y a:L)
     10000*rootMultiplicity x (h.eval P)+(if P.eval x=y then 40500 else 0)≤ d.reward (taylor x P) ∧
     d.count (taylor x P)+(if P.eval x=y then 2 else 0)≤ rootMultiplicity x (h.eval P):=by
  obtain ⟨E,long,rwd⟩:=finite_regular_chart B f h x y a fc hc regular rn ho ko fibre
- obtain ⟨d,c,key,wt,e⟩:=chart_single47 rn E long y 70500 (by decide)
+ obtain ⟨d,c,key,wt,e⟩:=chart_single47 rn E long y 70500 ⟨by decide,by decide⟩
  refine ⟨d,by omega,key,wt,?_⟩
  intro P hn eq cap
  obtain ⟨r,k⟩:=e P
@@ -867,13 +871,14 @@ theorem third_deck47 (B:ℕ) (f h:BiPoly L) (x y:L)
   (he:¬OrdinaryOrder (shiftBi x y h) 6)
   (ko:OrdinaryOrder (corrected (shiftBi x y f) (shiftBi x y h)) 7) :
   ∃d:Deck L,d.cost≤10000^2*rootMultiplicity x (resultant f h 5 4)+7100000000 ∧
+   [y]∈d.keys∧d.wt [y]=100000 ∧
    ∀P:L[X],P.eval x=y → h.eval P≠0 → f.eval P=h.eval P*P.derivative →
     rootMultiplicity x (h.eval P)≤ B →
     10000*rootMultiplicity x (h.eval P)+40500+9500≤ d.reward (taylor x P) ∧
     d.count (taylor x P)+2≤ rootMultiplicity x (h.eval P):=by
  obtain ⟨E,long,rwd⟩:=finite_third_chart B f h x y fc hc rn ho he ko
- obtain ⟨d,c,_,_,e⟩:=chart_single47 rn E long y 100000 (by decide)
- refine ⟨d,by omega,?_⟩
+ obtain ⟨d,c,key,wt,e⟩:=chart_single47 rn E long y 100000 ⟨by decide,by decide⟩
+ refine ⟨d,by omega,key,wt,?_⟩
  intro P fit hn eq cap
  obtain ⟨r,k⟩:=e P
  have:=rwd P fit hn eq cap

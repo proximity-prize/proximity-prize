@@ -19,9 +19,9 @@ open BCHKSSubstitutionVanish P64Cofactor P64LineOrder
 open scoped BigOperators
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
-private def pointEnabled (d m s:ℕ):=enabled d m s || decide (d=2∧(m=170∧s=12∨m=264∧s=56∨m=70∧s=52∨m=250∧s=42∨m=120∧s=56))
+private def pointEnabled (d m s:ℕ):=enabled d m s || decide (d=2∧(m=170∧s=12∨m=264∧s=56∨m=70∧s=52∨m=250∧s=42∨m=120∧s=56∨m=220∧s=110))
 def vquotLbQ (d m s:ℕ) (c:ℚ):ℚ:=
  if pointEnabled d m s then
   let W:=2*A*m-1
@@ -159,13 +159,13 @@ def auxiliaryHeight (d m s cHiNum cHiDen δNum δDen q:ℕ):ℕ:=
  let W:=interpolationWeight m
  let V:=varsKerDExact wY W s -
   varsKerDExact wY (W-ceilDivNat (cHiNum*wY) cHiDen) (s-d)
- max (455+q*(W/wY))
-  ⌈(((rankKerD m (s-d):ℚ)*455+(q:ℚ)*(W/wY:ℕ)*V/(N:ℚ)) /
+ max (468+q*(W/wY))
+  ⌈(((rankKerD m (s-d):ℚ)*468+(q:ℚ)*(W/wY:ℕ)*V/(N:ℚ)) /
     ((m:ℚ)*m*((δNum:ℚ)/δDen)))+1⌉₊
 def priceLimit (d:ℕ):ℕ:=
- if d=1 then 1199999999999979000 else 4999990000000000000
+ if d=1 then 1199999999999979000 else 8999990000000000000
 def checkPrice (d m s cHiNum cHiDen δNum δDen q:ℕ):Bool:=
- let height:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*455
+ let height:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*468
  decide (max (height:ℚ)
   (B6410ArkLib.arklibBoundPowQ q (resultantDegree d m s cHiNum cHiDen) height)
    ≤ (priceLimit d:ℚ)∧resultantDegree d m s cHiNum cHiDen≤1_500_000_000_000)
@@ -2976,7 +2976,7 @@ theorem card_le_of_quotient_surplus
   (hcard: ∀ z∈S,A≤(Az z).card)
   (hmatch: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
   (hbad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-  (hDZ:D_ZF≤455):
+  (hDZ:D_ZF≤468):
   (S.card:ℚ)≤(priceLimit d:ℚ):=by
  let Fpoly:ContactPoly (Polynomial Fld):= ∑ e:KerDIdx wY W_F d,cC (f_coord e)*kerDBasisPoly e.1
  have hFne:Fpoly≠0:=by
@@ -3027,7 +3027,7 @@ theorem card_le_of_quotient_surplus
    rw[(hmatch z hz i).mp hi]
    simp[linePow];ring
   exact triEval_resultant_eq_zero Fpoly G d s (le_of_eq hFdeg) hGdeg (by omega) z (P z) (hFvan z hz) hGz
- have hDZQ:(D_ZF:ℚ)≤455:=by exact_mod_cast hDZ
+ have hDZQ:(D_ZF:ℚ)≤468:=by exact_mod_cast hDZ
  have ht:(D_Z':ℚ)≤(auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀:ℚ):=by
   refine hDZ'_le.trans ?_
   unfold auxiliaryHeight interpolationWeight
@@ -3041,7 +3041,7 @@ theorem card_le_of_quotient_surplus
    exact add_le_add (mul_le_mul_of_nonneg_left hDZQ (Nat.cast_nonneg _)) le_rfl
  have htN:D_Z'≤auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀:=by exact_mod_cast ht
  have hHZ: ∀ j a,((Φ.coeff j).coeff a).natDegree ≤
-   d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀+s*455:=by
+   d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀+s*468:=by
   intro j a
   exact (hH j a).trans (Nat.add_le_add (Nat.mul_le_mul_left d htN) (Nat.mul_le_mul_left s hDZ))
  have hq:1≤q₀:=by rcases hq₀ with rfl | rfl<;>decide

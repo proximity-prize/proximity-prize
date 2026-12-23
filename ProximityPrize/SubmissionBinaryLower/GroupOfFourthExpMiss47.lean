@@ -6,7 +6,7 @@ open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -35,11 +35,11 @@ variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 open B6407ScaledShearPullback (denominator)
-set_option maxHeartbeats 42000000
+set_option maxHeartbeats 1950000
 theorem g_billed48 (unpaid:GInput47 s)
-  (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
-   1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-   29000*(B6407H16Total.nativeExceptional D:ℤ)<285195000000):
+  (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
+   1107703*(D.n3:ℤ)-74453*((denominator (D.gj 2)).natDegree:ℤ)+
+   33295*(B6407H16Total.nativeExceptional D:ℤ)<285726000000):
   D.n0+D.n1+D.n3≤22832 ∧
   ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
  obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad,zero,fit⟩:=unpaid
@@ -58,7 +58,7 @@ open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -86,9 +86,9 @@ theorem err_le (D:KerD45Data):err D≤(tags47 D).card:=by
  obtain ⟨_,two,no⟩:=Finset.mem_filter.mp hi
  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,two.ge,no⟩
 theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
-  (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
-   1109437*(D.n3:ℤ)-74473*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-   29000*(B6407H16Total.nativeExceptional D:ℤ)<285195000000):Area D:=by
+  (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
+   1107703*(D.n3:ℤ)-74453*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
+   33295*(B6407H16Total.nativeExceptional D:ℤ)<285726000000):Area D:=by
  obtain ⟨u,l,r,_⟩:=unpaid.bound
  obtain ⟨en,db⟩:=AlphaTerminalLog6430.g_billed48 unpaid tail
  refine ⟨by omega,by omega,by omega,by unfold H;omega,⟨Or.inl ⟨s,unpaid⟩,?_⟩,by unfold H;omega⟩
@@ -104,7 +104,7 @@ theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s):Area D:=by
  have lo:=D.hWF_lo
  unfold cost at high short
  norm_num[wY] at high lo short
- have en:D.n0+D.n1+D.n3≤51483:=by omega
+ have en:D.n0+D.n1+D.n3≤55312:=by omega
  exact ⟨l,by omega,en,by unfold H;omega,⟨Or.inr (by omega),by unfold H;omega⟩,by unfold H;omega⟩
 end
 section
@@ -662,9 +662,9 @@ theorem clip {m:ℕ} {α:L} {p q H:BiPoly L} (mp:0< m) (small:m≤4)
 end Site
 end
 section
-theorem boost_ok₀:9000≤10000:=by norm_num
-theorem boost_ok₁:9000≤40500:=by norm_num
-theorem boost_ok₂:9000≤30500:=by norm_num
+theorem boost_ok₀:10000≤10000∧5∣10000:=⟨by decide,by decide⟩
+theorem boost_ok₁:10000≤40500∧5∣40500:=⟨by decide,by decide⟩
+theorem boost_ok₂:10000≤30500∧5∣30500:=⟨by decide,by decide⟩
 def Goal (B:ℕ) (f h:BiPoly L):Prop:=
  ∃d:Deck L,d.cost+2*10000^2≤10000^2*ord (resultant f h 5 4)+40500^2+6*40500*10000 ∧
  [0]∈d.keys∧d.wt [0]=70500 ∧
@@ -710,7 +710,7 @@ theorem bare (U:Finset L) (nz:0∉U):
  exact nz ((List.cons.inj e).1 ▸ hx)
 namespace Trunk
 variable {B m n:ℕ} {p q:BiPoly L} (t:Trunk B p q m n)
-theorem boost {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (w:ℕ) (hw:9000≤ w)
+theorem boost {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (w:ℕ) (hw:10000≤ w∧5∣w)
   (head:10000*m+w=70500)
   (fit:∀P:L[X],Sol N f h P→ P.eval 0=0→ t.tree.reward P+3=m+ord (h.eval P))
   (cost:10000^2*t.tree.squareMass+w^2+2*(10000*m*w)+e.cost+2*10000^2≤

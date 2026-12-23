@@ -22,7 +22,7 @@ private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
  rw[z,natDegree_zero] at h
  omega)
 theorem second_Q_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851):
   A.Q≠0∧spatialDegree A.Q=1048576+spatialDegree (rationalOdd A.layer.next):=by
  let M:=planeMap Ndom
  let lam:=planeMap (C (Ndom.coeff 1))
@@ -52,7 +52,7 @@ theorem second_Q_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
  change -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree u at fmin
  have lo:=D.hWF_lo
  change 5242875≤ D.W_F+1 at lo
- change D.W_F+1-5242875+2*(D.n0+D.n1)<496601 at width
+ change D.W_F+1-5242875+2*(D.n0+D.n1)<498851 at width
  have step:spatialDegree (lam*f)< spatialDegree (M*u^2):=by
   rw[ed,ud]
   omega
@@ -65,7 +65,7 @@ theorem second_Q_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
  omega
 theorem second_G_degree (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601):
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851):
   A.secondG B≠0∧(A.secondG B).natDegree=524288+B.den.natDegree:=by
  obtain ⟨qn,eq⟩:=A.second_Q_degree bn width
  have e:A.Q=B.next*(planeMap (A.secondG B))^2:=B.wronskian
@@ -80,7 +80,7 @@ theorem second_G_degree (A:NativeAlphaData s p q R T)
 theorem second_plane_degree_cap (A:NativeAlphaData s p q R T)
   (bn:D.gj 1≠0) (qn:q≠0) (Rn:R≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851):
   let a:ℤ:=(D.gj 2).natDegree
   let t:ℤ:=(D.W_F:ℤ)-5242874
   let d1:=spatialDegree A.layer.next
@@ -173,7 +173,7 @@ end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
@@ -230,7 +230,7 @@ theorem native_terminal_data (A:NativeAlphaData s p q R T)
   (Tn:T≠0) (zero:A.secondPhi B=0)
   (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851):
   Nonempty (TerminalData A B r):=by
  obtain ⟨U,rr,tt,ph⟩:=A.common_companion_of_secondPhi_zero B zero
  have Un:U≠0:=fun e=> Tn (by rw[tt,e,mul_zero])

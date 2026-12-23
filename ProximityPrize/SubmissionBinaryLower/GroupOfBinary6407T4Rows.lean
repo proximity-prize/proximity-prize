@@ -134,6 +134,7 @@ structure CapWitness where
  deriving Repr
 def checkSideP64 (d m B W_Phi DeltaMax q₀:ℕ) (w:CapWitness):Bool:=
  let M_W:ℕ:=(4*W_Phi)/wY
+ let mb:ℕ:=max M_W (4*B)
  let N_eff:ℕ:=(B6407HybridP64.A-wY)+DeltaMax
  let tNum:ℕ:=N-wY
  let tDen:ℕ:=B6407HybridP64.A-wY
@@ -150,7 +151,13 @@ def checkSideP64 (d m B W_Phi DeltaMax q₀:ℕ) (w:CapWitness):Bool:=
   16*wY*(B6407HybridP64.A-wY+10000)*(w.h0+1)+(wY+2)^2 ≤
   64*wY*w.P0*(w.h0+1)^2) &&
  (w.M0+w.P0 == B6407HybridP64.A-wY) &&
- (2*N_eff≤w.M0*(w.h0+1)) &&
+ ((2*N_eff≤w.M0*(w.h0+1)) ||
+  ((2*(B6407HybridP64.A-wY)≤w.M0*(w.h0+1)) &&
+   ((2*w.h0-1)*tDen+tNum*psi0+mb*tDen≤w.Cd*tDen) &&
+   (1+mb≤w.Cd) &&
+   (2*N_eff*N*4+(N+mb)*w.M0≤w.Cd*w.M0) &&
+   (q₀*(tNum+(N-wY-1)*tDen)+q₀*(w.q_aux+M_W)*tDen≤w.Ch*tDen) &&
+   (2*N_eff*N*(2*q₀+2)+q₀*(w.q_aux+M_W)*w.M0≤w.Ch*w.M0))) &&
  ((2*w.h0-1)*tDen+tNum*psi0≤w.Cd*tDen) &&
  (208984≤w.Cd) &&
  (2*N_eff*N*4+N*w.M0≤w.Cd*w.M0) &&
@@ -179,7 +186,7 @@ def allowance (m B W D q H cap:ℕ) (c:CapWitness):Bool:=
   checkSideP64 1 m B W D q c &&
   decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
  else
-  let den:=1478101-1048575
+  let den:=1478021-1048575
   let num:=2097152-1048575
   let psi:=1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
   decide (1≤ B∧(((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den≤cap*den))

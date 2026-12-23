@@ -195,7 +195,7 @@ section
 structure Survey (D:KerD45Data) (T:K[X]) (ix b:ℕ) (dL:Hasse (FractionRing L[X]))
   (a A:BiPoly L) where
   labels:Finset K
-  n:2000000≤ labels.card
+  n:70000000≤ labels.card
   P:(↥labels)→ L[X]
   Q:(↥labels)→ L[X]
   tier:Vert (1048575+ix) (cost D) a A
@@ -278,7 +278,7 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
-set_option maxHeartbeats 2100000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push

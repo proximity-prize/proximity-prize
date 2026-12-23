@@ -100,7 +100,7 @@ open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelA
 open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1900000
 set_option maxRecDepth 6500
 section NativeGlobal311
 local notation "K" => BinaryIRSProfile.Field
@@ -137,7 +137,12 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    ord x (ext (planeMap (D.gj 2)))%2) ≤
    5*ord x (ext (nativeDeterminantValue p q r))+2*ord x (ext A.P) +
     6*ord x (ext A.discriminant)+22*squarePolarAllowance D x-orderOneCredit D x -
-    20*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))):=by
+    20*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))) ∧
+  -4*ord x (ext (nativeShiftedQuotient s q r))+2*ord x (ext A.layer.next)+(
+   ord x (ext (planeMap (D.gj 2)))%2) ≤
+   4*ord x (ext (nativeDeterminantValue p q r))+ord x (ext A.P) +
+    6*ord x (ext A.discriminant)+18*squarePolarAllowance D x -
+    16*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let M:=ext (planeMap Ndom)
@@ -215,7 +220,8 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
  let shiftedR (y:K):=ext (planeMap (r+q*(C y) ^ 2))
  change -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
-    -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a
+    -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a ∧
+    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-16*c₀+ord x a
  have row (e m:ℤ) (y:K) (me:ord x M=e) (sh:i₀≤e) (site:i₀=0∨i₀=1)
    (bH : -i₀≤ord x b-e)
    (m0:0 ≤ m) (mC:m≤2*ord x Q₀) (kC:2*((m+1)/2)-2*i₀+4*c₀≤ord x k)
@@ -226,7 +232,8 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    (bd:rationalDerivative (b*shiftedV y)=0∨2*(e-i₀)≤ord x (rationalDerivative (b*shiftedV y))) :
    -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
-    -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a:=by
+    -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a ∧
+    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-16*c₀+ord x a:=by
   let h:=ord x b-e
   have ha:ord x a+h=2*ord x f₁+ord x Y₀:=by
    unfold h; rw[me] at abOrd; linarith only[abOrd]
@@ -266,13 +273,15 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
    site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ limit payoff shal.1 shal.2
    (orderOneCredit D x) (one_allowance6430 D x) (first_order_one46 A p0 bn qn r p2 q2 r2 Rn Tn norm cap x)
-  constructor
-  ·linarith only[H₂]
-  ·linarith only[H₅]
+  have H₆:=first_four_six6461 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
+   (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
+   site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ limit payoff shal.1 shal.2
+  exact ⟨by linarith only[H₂], by linarith only[H₅], by linarith only[H₆]⟩
  have off (e:ℤ) (me:ord x M=e) (low:i₀=e) (site:e=0∨e=1) (credit:c₀=0) :
    -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
-    -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a:=by
+    -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a ∧
+    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-16*c₀+ord x a:=by
   have Pv:0≤ord x (P₀ ^ 2*v):=polynomial_product_regular s 2 0 p p2 x
   have Qv:0≤ord x (Q₀ ^ 2*v):=polynomial_product_regular s 2 1 q q2 x
   have Bv:0≤ord x (B₀ ^ 2*v):=polynomial_product_regular s 1 0 r r2 x

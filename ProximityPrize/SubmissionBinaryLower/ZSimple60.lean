@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.JClose53
+import ProximityPrize.SubmissionBinaryLower.Narrow61
 
 set_option Elab.async false
 section
@@ -195,31 +195,9 @@ private theorem cut60aux (f:Split60 S η p) {R:Finset F} (rt:Joint S R)
   (by rw[f.len];decide) (by omega) (by omega)
  have high:=cut_card a rt
  omega
-theorem finish_joint60 (f:Split60 S η p) {R:Finset F} (rt:Joint S R):
-  3*R.card≤8655+S.U.natDegree:=by
- have d:=f.top
- have q:=f.jd
- by_cases small:S.U.natDegree<3200
- ·have low:R.card≤ S.U.natDegree:=by
-   by_contra! h
-   exact f.un (vanish_on S.U R h (fun x hx=> (rt _ hx).2.1))
-  omega
- by_cases mid:S.U.natDegree≤8860
- ·have c:=cut_card (Uniform53.price6a η f (by omega) (by omega)) rt
-  omega
- by_cases med:S.U.natDegree≤9344
- ·have c:=cut60aux f rt 74 (by omega) (by omega) (by omega)
-  omega
- by_cases high:S.U.natDegree≤10880
- ·have c:=cut_card (Uniform53.price6b η f (by omega) high) rt
-  omega
- by_cases late:S.U.natDegree≤17000
- ·have c:=cut60aux f rt 132 (by omega) (by omega) (by omega)
-  omega
- have hi:R.card≤ S.J.natDegree:=by
-  by_contra! h
-  exact f.jn (vanish_on S.J R h (fun x hx=> (rt _ hx).1))
- omega
+theorem finish_joint60 [PerfectRing F 2] (f:Split60 S η p) {R:Finset F} (rt:Joint S R):
+  3*R.card≤7180+S.U.natDegree:=
+ Narrow61.finish_joint61 η f rt
 theorem finish_jet60 [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   (eq:M=linear η low6+(linear η high6)^(2^8))
   (deg:M.natDegree=2097152) (jn:J≠0) (mn:M≠0) (nn:μ≠0)
@@ -236,7 +214,7 @@ theorem finish_jet60 [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   (dirty: ∀ x∈s,x∉R→4≤B.rootMultiplicity x)
   (first: ∀ x∈s ∪ exc,x∉R→B.eval x=0∧D.eval x=0):
   R.card=0 ∨
-   2*s.card+2*exc.card+16*triples.card+4*outside.card≤8655+h:=by
+   2*s.card+2*exc.card+16*triples.card+4*outside.card≤7180+h:=by
  by_cases empty:R.card=0
  ·omega
  obtain ⟨x,hx⟩:=Finset.card_pos.mp (Nat.pos_of_ne_zero empty)
@@ -360,7 +338,7 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero
 end
 section
-set_option maxHeartbeats 2600000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5600
 namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
 open B6443Zero B6430Wall1Hasse2 B6430ZeroMiddleDirect
@@ -513,7 +491,7 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero
 end
 section
-set_option maxHeartbeats 2100000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
 open B6430ZeroMiddleDirect B6430Wall1Hasse2
@@ -594,7 +572,7 @@ theorem short_derive60 (a c M W V n m U A u l:F[X])
 end ProximityPrize.SubmissionBinaryLower.B6443Zero
 end
 section
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5600
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
 open Polynomial B6445Zero B6430ZeroMiddleDirect
@@ -723,7 +701,7 @@ theorem short_zero60 [IsAlgClosed F] (M B A a n m J W r:F[X]) (μ:F)
  linear_combination M^3*e-(M^3*B*A.derivative)*CharTwo.two_eq_zero (R:=F[X])
 end ProximityPrize.SubmissionBinaryLower.B6443Zero
 end
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5600
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
 open Polynomial B6445Zero B6430ZeroMiddleDirect

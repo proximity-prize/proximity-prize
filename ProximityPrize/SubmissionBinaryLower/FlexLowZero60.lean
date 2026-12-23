@@ -12,13 +12,13 @@ variable {L:Type} [Field L] [CharP L 2]
 variable {I:Type} [Fintype I] [Nonempty I] [Infinite L]
 variable {h H B f:L[X][X]} {e g d w:ℕ} {P Q:I→ L[X]} {a p:I→ℕ} {x:L}
 def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
- let z:ℝ:=(23/3)/Fintype.card I
- 6*z*∑i,(a i:ℝ)+6*z*(71/30)*∑i,(p i:ℝ)+recovery60 e*g-
+ let z:ℝ:=zFlex60 e/Fintype.card I
+ 6*z*∑i,(a i:ℝ)+6*z*etaFlex60 e*∑i,(p i:ℝ)+recovery60 e*g-
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*(23/3)-(e:ℝ)≤(if e=13 then (33:ℝ) else 32):=by
- interval_cases e<;>norm_num
+ 6*zFlex60 e-(e:ℝ)≤(if e=13 then (32:ℝ) else 34):=by
+ interval_cases e<;>norm_num[zFlex60]
 theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (he:e≤15) (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
   (tr:Trial H 4 P Q p w) (pos:0<d∨0<g)
@@ -29,7 +29,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i)):
-  lowScope60 h B e P Q a p g≤lowBase60 e+F+(if e=13 then (33:ℝ) else 32)*d:=by
+  lowScope60 h B e P Q a p g≤lowBase60 e+F+(if e=13 then (32:ℝ) else 34)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -61,13 +61,13 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   all_goals
    have r:=cover54 tr v.pq pm sh.fan (.inl rfl) η
    norm_num at r ⊢;exact r
- let z:ℝ:=(23/3)/Fintype.card I
- let S:=6*z*∑i,(shade a d i:ℝ)+6*z*(71/30)*∑i,(p i:ℝ)-
+ let z:ℝ:=zFlex60 e/Fintype.card I
+ let S:=6*z*∑i,(shade a d i:ℝ)+6*z*etaFlex60 e*∑i,(p i:ℝ)-
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
- have zn:z*Fintype.card I=23/3:=div_mul_cancel₀ _ n
+ have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
  have transfer (r:S≤lowBase60 e+F):lowScope60 h B e P Q a p g≤
-    lowBase60 e+F+(if e=13 then (33:ℝ) else 32)*d:=by
+    lowBase60 e+F+(if e=13 then (32:ℝ) else 34)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -81,9 +81,10 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
     (lowBill60 e v.room he) (Nat.cast_nonneg (α:=ℝ) d)]
  apply transfer
  have ks (i:I):shade a d i+V=shade a d i+V:=rfl
+ have en:(0:ℝ)≤6*etaFlex60 e:=by unfold etaFlex60;split<;>norm_num
  by_cases gg:0<g
  ·obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,ut,uo,vol,bd⟩:=data.lowDual60 mp tr ks (.inr rfl)
-   (le_refl V) v.bd (v.prim gg) raw (71/30) ρ (by norm_num) cov
+   (le_refl V) v.bd (v.prim gg) raw (etaFlex60 e) ρ en cov
   unfold V at vol bd
   push_cast at vol bd
   have vo:3*R+2*(g:ℝ)*T≤e:=by linarith only[vol,mul_nonneg (Nat.cast_nonneg (α:=ℝ) d) tn]
@@ -105,23 +106,28 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   apply dvd_trans _ (fa hd i)
   exact pow_dvd_pow _ (by have:=eq i;omega)
  obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,ut,uo,vol,bd⟩:=data.lowDual60 mp tr ks (.inl rfl)
-   (show 1≤V by unfold V;omega) fd (fp hd) pay (71/30) ρ (by norm_num) cov
+   (show 1≤V by unfold V;omega) fd (fp hd) pay (etaFlex60 e) ρ en cov
  have g0:g=0:=by omega
  have vr:3*R≤(V:ℝ)*R:=mul_le_mul_of_nonneg_right (by exact_mod_cast (by unfold V;omega:3≤V)) rn
- have b(l:ℝ):S≤3*(71/30)^2*ρ+6*(71/30)*A-3*R+6*l*(R-23/3+71/30*U)+3*l^2*T:=by
+ have b(l:ℝ):S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*A-3*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T:=by
   have r:=bd z l
   rw[zn] at r
   unfold S
   rw[g0,Nat.cast_zero,mul_zero]
   linarith only[r,vr]
- have low:43≤lowBase60 e:=by unfold lowBase60;split<;>norm_num
  norm_num at vol
  rcases kind with ⟨rfl,rfl⟩|⟨_,_,bad,_⟩|⟨_,_,bad,_⟩|⟨rfl,rfl,_,_⟩
- ·norm_num at aw;linarith only[b 1,aw,vol,uo,low,nn]
+ ·norm_num at aw
+  have he':=v.room
+  interval_cases e<;>have bb:=b 1<;>norm_num[lowBase60,zFlex60,etaFlex60] at bb ⊢<;>linarith only[bb,aw,vol,uo,nn]
  ·omega
  ·omega
  norm_num at aw
- linarith only[b 2,aw,ar,vol,uo,low,nn]
+ have he':=v.room
+ interval_cases e
+ ·have bb:=b (9/10);norm_num[lowBase60,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
+ ·have bb:=b (4/5);norm_num[lowBase60,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
+ ·have bb:=b (4/5);norm_num[lowBase60,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -221,24 +227,26 @@ def lowMarker60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):ℝ:=
 theorem lowMarkerNN60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):
  0≤lowMarker60 d A₂ h x:=by unfold lowMarker60;split_ifs<;>norm_num
 theorem lowOne60 (r:Repair h B e P Q a p 1 0 0 0):
- lowScope60 h B e P Q a p 0≤43:=by
+ lowScope60 h B e P Q a p 0≤lowBase60 e:=by
  have cap (i:I):3*a i+0+0*p i≤capW a p 0 0 i:=by unfold capW capV;omega
  have pm (i:I):p i≤capW a p 0 0 i:=by unfold capW capV;omega
- have q:=r.tariff cap pm (71/30) ((23/3)/Fintype.card I) (by norm_num)
- norm_num[lowScope60] at q ⊢
- linarith only[q]
+ have q:=r.tariff cap pm (etaFlex60 e) (zFlex60 e/Fintype.card I) (by unfold etaFlex60;split<;>norm_num)
+ unfold lowScope60 lowBase60
+ by_cases he:e=13
+ ·simp only[if_pos he,etaFlex60,zFlex60] at q ⊢;norm_num at q ⊢;linarith only[q]
+ ·simp only[if_neg he,etaFlex60,zFlex60] at q ⊢;norm_num at q ⊢;linarith only[q]
 theorem lowZero60 {k:ℕ} {W F:ℝ} {u:ℕ}
  (r:Repair h B e P Q a p w 0 c u) (hc:c≤2)
  (fan:fan54 P Q p k) (nk:k=1∨k=5)
  (route:Route54 h 4 P Q p w W)
- (fee:3*(71/30)^2*((k:ℝ)/(k+1))+(71/5-(c:ℝ))*W+4*u≤F):
+ (fee:3*(etaFlex60 e)^2*((k:ℝ)/(k+1))+(6*etaFlex60 e-(c:ℝ))*W+4*u≤F):
  lowScope60 h B e P Q a p 0≤F:=by
  have cap (i:I):3*a i+0+c*p i≤capW a p 0 0 i:=by
   unfold capW capV
   have:=Nat.mul_le_mul_right (p i) hc
   omega
  have pm (i:I):2*p i≤capW a p 0 0 i:=by unfold capW capV;omega
- have q:=r.tariff54 cap pm fan nk route (71/30) ((23/3)/Fintype.card I)
-  (by linarith only[show (c:ℝ)≤2 by exact_mod_cast hc])
+ have q:=r.tariff54 cap pm fan nk route (etaFlex60 e) (zFlex60 e/Fintype.card I)
+  (by unfold etaFlex60;split<;>linarith only[show (c:ℝ)≤2 by exact_mod_cast hc])
  norm_num[lowScope60] at q ⊢
  linarith only[q,fee]

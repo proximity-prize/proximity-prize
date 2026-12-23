@@ -209,7 +209,7 @@ theorem fixedBand (mode:Bool) (x j y:ℕ) (jy:j≤ x) (yp:0< y):
   tStep mode j x≤ tStep mode (j+1) (x+y)∧rRate j x≤ rRate (j+1) (x+y):=by
  have:=stepBand mode x j y jy;dsimp only at this
  omega
-theorem deltaFee (a b t r t' r':ℕ) (ok:3*t+r≤ a):
+theorem deltaFee (a b t r t' r':ℕ):
   fee a t r (a+b) (t+t') (r+r')≤fee 0 0 0 b t' r':=by
  unfold fee
  apply Finset.sum_le_sum
@@ -231,7 +231,6 @@ theorem changeFee (plan hit mode:Bool) (x j y:ℕ) (jy:j≤ x) (yp:0< y):
   simp only[earned,Bool.false_eq_true,ite_false];split_ifs<;> omega
  rw[rising,stepDue,e,d,Nat.add_sub_cancel_left,Nat.add_sub_cancel_left,eh]
  apply deltaFee
- unfold earned;split_ifs<;> omega
 end
 end Grove
 end Sections51
@@ -259,7 +258,7 @@ variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 namespace Grove
 theorem extraDue (x t r:ℕ) (xp:0< x) (x5:x≤5)
   (rl:x≤2*r) (ru:2*r≤ x+2) (tl:3*x≤2*t+1) (tu:2*t≤3*x+3):
-  4*stepDue false x t r+21*stepDue true x t r≤3600*x^2:=by
+  13*stepDue false x t r+12*stepDue true x t r≤1920*x^2:=by
  interval_cases x
  ·have u:1≤ t:=by omega
   have v:t≤3:=by omega
@@ -287,7 +286,7 @@ theorem extraDue (x t r:ℕ) (xp:0< x) (x5:x≤5)
   have b:r≤3:=by omega
   interval_cases r<;>interval_cases t<;>decide +kernel
 theorem extraPrice (hit mode:Bool) (x j y:ℕ) (jy:j≤ x) (yp:0< y) (y5:y≤5):
-  4*rising false hit mode x j y+21*rising true hit mode x j y ≤3600*y^2:=by
+  13*rising false hit mode x j y+12*rising true hit mode x j y ≤1920*y^2:=by
  apply le_trans (Nat.add_le_add (Nat.mul_le_mul_left _ (changeFee _ _ _ _ _ _ jy yp)) (Nat.mul_le_mul_left _ (changeFee _ _ _ _ _ _ jy yp)))
  have:=stepBand mode x j y jy;dsimp only at this
  exact extraDue _ _ _ yp y5 this.2.2.1 this.2.2.2.1 this.2.2.2.2.1 this.2.2.2.2.2

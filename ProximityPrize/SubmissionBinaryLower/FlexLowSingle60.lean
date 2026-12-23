@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.FlexSingle60
 
 set_option Elab.async false
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
@@ -31,7 +31,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
   lowScope60 h B e P Q a p g≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-   (if e=13 then (33:ℝ) else 32)*d₀:=by
+   (if e=13 then (32:ℝ) else 34)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=forced53 N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -64,10 +64,9 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have price:43≤lowBase60 e:=by unfold lowBase60;split <;>norm_num
- have base:(43:ℝ)≤lowBase60 e+lowMarker60 0 A₂ h x+ (if e=13 then (33:ℝ) else 32)*(0:ℕ):=by
+ have base:lowBase60 e≤lowBase60 e+lowMarker60 0 A₂ h x+ (if e=13 then (32:ℝ) else 34)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
-  exact le_add_of_le_of_nonneg price nn
+  exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
  case neg=>
   have tr:=makeTrial (w:=1) v.hd v.hit ⟨C x,eval_C,two⟩
@@ -83,8 +82,9 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   have fan:=slopeFanLow60 N src two thick fe fd v.hd.le v.pq ye slo v.hit
   have tr:=makeTrial (w:=2) v.hd v.hit s
   rcases Nat.eq_zero_or_pos g with rfl|gg
-  ·exact (lowZero60 (F:=43) (u:=0) (c:=0) (W:=2) (v.repair (fun _=>pr) tr
-     (fun _=>rfl) (by omega)) (by decide) fan (.inr rfl) (.inl (by norm_num)) (by norm_num)).trans base
+  ·exact (lowZero60 (F:=lowBase60 e) (u:=0) (c:=0) (W:=2) (v.repair (fun _=>pr) tr
+     (fun _=>rfl) (by omega)) (by decide) fan (.inr rfl) (.inl (by norm_num))
+     (by unfold etaFlex60 lowBase60;split_ifs<;>norm_num)).trans base
   exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=5/6) (.inr (.inl ⟨rfl,rfl,rfl,fan⟩)) fd fp fa
  have sh:=unique thick.1 thick.2
  by_cases m:X^2∣A₂∧X^4∣h.eval (C x)
@@ -99,7 +99,8 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
     v.repair (fun _=>pr) tr (by omega) (fun _=>fee)
    have route:Route54 h 4 P Q p 3 (5/2):=by
     simpa using liftFee60 (w:=3) (n:=5) v.hd v.pq v.hit sh (fun T e=>nearFee60 src m e)
-   exact (lowZero60 (F:=43) rr le_rfl sh.fan (.inl rfl) route (by norm_num)).trans base
+   exact (lowZero60 (F:=lowBase60 e) rr le_rfl sh.fan (.inl rfl) route
+     (by unfold etaFlex60 lowBase60;split_ifs<;>norm_num)).trans base
   exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
  have extra:10≤lowMarker60 0 A₂ h x:=by
@@ -112,14 +113,15 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  have r':Repair h B e P Q a p 4 0 0 0:=v.repair (fun _=>pr) tr (fun _=>rfl) (by omega)
  rw[Nat.cast_zero,mul_zero,add_zero]
  by_cases b:X^3∣A₂
- ·have price':=lowZero60 (F:=66) (W:=4) r' (by decide) sh.fan (.inl rfl) (.inl (by norm_num)) (by norm_num)
+ ·have price':=lowZero60 (F:=lowBase60 e+23) (W:=4) r' (by decide) sh.fan (.inl rfl) (.inl (by norm_num))
+    (by unfold etaFlex60 lowBase60;split_ifs<;>norm_num)
   apply price'.trans
   simp[lowMarker60,m,b]
-  linarith only[price]
  have route:Route54 h 4 P Q p 4 (6/2):=by
   simpa using liftFee60 (w:=4) (n:=6) v.hd v.pq v.hit sh (fun T _=>altFee60 (T:=T) src (by decide:3≤3) b)
- exact (lowZero60 (F:=53) r' (by decide) sh.fan (.inl rfl) route (by norm_num)).trans
-   (by linarith only[price,extra])
+ exact (lowZero60 (F:=lowBase60 e+10) r' (by decide) sh.fan (.inl rfl) route
+   (by unfold etaFlex60 lowBase60;split_ifs<;>norm_num)).trans
+   (by linarith only[extra])
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -172,9 +174,9 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.excess60 (some (point j))≤lowBase60 t.tier.e+
     (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 10) else 0)+
-    (if t.tier.e=13 then (33:ℝ) else 32)*d:=by
+    (if t.tier.e=13 then (32:ℝ) else 34)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
-   (lt_of_lt_of_le (by decide:0<2000000) t.n) |>.to_subtype
+   (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
   have b:Bench (Push.chart W₀ H₀ h₀ x) (Push.chart W₀ t.tier.J A x) t.tier.e
     (up W₀ t.P t.Q x) (dn t.Q x)

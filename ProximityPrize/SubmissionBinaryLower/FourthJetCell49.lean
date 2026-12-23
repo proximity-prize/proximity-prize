@@ -7,7 +7,7 @@ open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -254,7 +254,7 @@ theorem Uniform47.gain49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
   rw[←(e.near D 0).1.res,←(e.near D 0).2.res] at prim
   have h:Shift (F47 D u) (H47 D u) (x i) (y D i):=⟨fc,hc,rn,prim,p.hodd,p.fe⟩
   obtain ⟨n,a⟩:=e.window49 ct k
-  obtain ⟨d,c,m,w⟩:=h.strong B _ _ a k (by rw[rr];exact big.trans (Nat.add_le_add_left (le_max_right _ _) _)) (e.force ct)
+  obtain ⟨d,c,m,m3,m1,w⟩:=h.strong B _ _ a k (by rw[rr];exact big.trans (Nat.add_le_add_left (le_max_right _ _) _)) (e.force ct)
    (Lit54.grant D e.eig (by rw[e.unit];exact one_ne_zero) (Lit54.grid a.cap k a.shape) fc hc)
   rw[rr,scale_profit51 D (x i) (by rw[e.unit];exact one_ne_zero)] at c
   have pay:d.cost+tag51 D (x i) (45+21*(if D.k i≤1 then 1 else 0))+3050000000*zero D i+
@@ -268,7 +268,7 @@ theorem Uniform47.gain49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
    refine le_trans (Nat.add_le_add_right (Nat.add_le_add_right (Nat.add_le_add_left
     (Nat.mul_le_mul_left _ (basic _ _ _ _)) _) _) _) ?_
    split_ifs at c ⊢<;>omega
-  refine ⟨d,0,⟨rfl,?_,fun v=>m (Finset.mem_filter.mp v).2,?_⟩,pay⟩
+  refine ⟨d,0,⟨rfl,?_,fun v=>m (Finset.mem_filter.mp v).2,m3,m1,?_⟩,pay⟩
   ·exact le_trans (Nat.add_le_add_right (Nat.add_le_add_right (Nat.le_add_right _ _) _) _) pay
   intro P pn eq b
   rw[add_zero]
@@ -288,6 +288,8 @@ theorem projective_cell49 {D:KerD45Data} (ct:ChartNative47 D) (i:I) (cap:D.k i�
   d.cost+tag51 D (x i) (45+21*(if D.k i≤1 then 1 else 0))+3050000000*zero D i+1420000000*one D i ≤
    10000^2*rootMultiplicity (x i) (resultant47 D)+3870250000+3229750000*three D i+200000*c ∧
   (i∈regular D → [y D i]∈d.keys∧d.wt [y D i]=70500) ∧
+  (D.k i=3 → [y D i]∈d.keys∧d.wt [y D i]=100000) ∧
+  (D.k i=1 → [y D i]∈d.keys∧20250≤d.wt [y D i]) ∧
   ∀j∈V,z j*(Q j).map ι=u*(P j).map ι ∧
    (let m:=rootMultiplicity (x i) ((liftH D (P j) (Q j)).map ι)
     10000*m+40500*hit D (z j) i+9500*three D i+c≤d.reward (taylor (x i) (z j)) ∧
@@ -296,7 +298,7 @@ theorem projective_cell49 {D:KerD45Data} (ct:ChartNative47 D) (i:I) (cap:D.k i�
  choose! b hb using fun j h=>show ∃b,u=Q j*b from m j h
  let w (j:K):=rootMultiplicity (x i) ((liftH D (P j) (Q j)).map ι)
  obtain ⟨d,c,r,cost⟩:=e.gain49 ct cap (V.sup w)
- refine ⟨d,c,u.map ι,fun j=>(b j*P j).map ι,r.cz,e.unit,cost,r.mark,?_⟩
+ refine ⟨d,c,u.map ι,fun j=>(b j*P j).map ι,r.cz,e.unit,cost,r.mark,r.mark3,r.mark1,?_⟩
  intro j h
  obtain ⟨eq,n,t⟩:=e.sect (hb j h) (g j h)
  constructor

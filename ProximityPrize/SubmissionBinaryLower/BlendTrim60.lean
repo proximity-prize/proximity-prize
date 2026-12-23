@@ -4,17 +4,17 @@ import ProximityPrize.SubmissionBinaryLower.BlendRoof60
 
 set_option Elab.async false
 section
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 theorem scaleBlend60 (N d z r G w k L budget:ℝ)
-  (n:3490000≤ N) (dl:0≤ d) (du:d≤55) (sl:0≤ z) (su:z≤4*d+18)
-  (rl:0≤ r) (ru:r≤5100) (wl:0≤ w) (wu:w≤1051100)
+  (n:72000000≤ N) (dl:0≤ d) (du:d≤8) (sl:0≤ z) (su:z≤4*d+18)
+  (rl:0≤ r) (ru:r≤5400) (wl:0≤ w) (wu:w≤1051100)
   (gl:0≤ G-d*w) (ll:0≤ L) (lu:L≤15100000) (kl:N*L≤ k)
   (win:2*(z/N)*(4*(N*G+d*(N*r))+k) ≤
     budget+(z/N)^2*(2*(N*G+d*(N*r))+k+(N-1)*(N*w+2*(N*r)))):
   2*z*(4*(G+d*r)+L) ≤
-    budget+z^2*(w+2*r)+(G-d*w)/25+48000*d+16000:=by
+    budget+z^2*(w+2*r)+(G-d*w)/10000+150*d+200:=by
  have nn:0< N:=by linarith
  have dn:0≤ d:=by linarith
  have gn:0≤ G:=by linarith [mul_nonneg dn wl]
@@ -28,27 +28,27 @@ theorem scaleBlend60 (N d z r G w k L budget:ℝ)
  have norm:2*z*(4*(G+d*r)+L)≤budget+z^2*(w+2*r)+(z^2/N)*(2*(G+d*r)+L):=by
   field_simp at base ⊢
   linarith only[base]
- have dec:z^2/N≤ (18*d+6)/50000:=by
+ have dec:z^2/N≤ (4*d+5)/1000000:=by
   apply (div_le_iff₀ nn).mpr
   have q:=mul_nonneg (sub_nonneg.mpr du) (sub_nonneg.mpr dl)
   have h:=mul_le_mul su su sl (by positivity)
   linarith only[q,h,mul_le_mul_of_nonneg_right n (sub_nonneg.mpr dl),n,dl]
  have prod:=mul_le_mul_of_nonneg_right dec (show 0≤2*(G+d*r)+L by positivity)
- have bot:2*(G+d*r)+L≤2*(G-d*w)+132000000:=by
-  linarith only[lu,mul_le_mul_of_nonneg_left (show w+r≤1056200 by linarith) dn,du]
+ have bot:2*(G+d*r)+L≤2*(G-d*w)+32500000:=by
+  linarith only[lu,mul_le_mul_of_nonneg_left (show w+r≤1056500 by linarith) dn,du]
  have end1:=mul_le_mul_of_nonneg_left bot dn
  linarith only[norm,prod,end1,bot,mul_le_mul_of_nonneg_right du gl,gl,dl]
 structure Rates60 (t w r L C:ℝ):Prop where
  lo:0≤L
  hi:L+8*r≤15100000
- slope:104*w+24*t+80*r+50100≤8*L
- flat:C+16000+324*w+360*r<36*L+23960000
- easy:100*C+6404000+30281*w+22082*r+2400*t<3620*L
- hard:100*C+6404000+36321*w+32562*r+2400*t<4020*L+477420000
+ slope:104*w+24*t+80*r+500≤8*L
+ flat:C+200+324*w+360*r<36*L+23999900
+ easy:10000*C+3900000+3002801*w+2164802*r+240000*t<360200*L
+ hard:100*C+39000+36321*w+32562*r+2400*t<4020*L+479594500
 theorem choose60 {t w r L C:ℝ} (price:Rates60 t w r L C)
  (N d e G J k f:ℝ)
- (nn:3490000≤N) (dl:d=0∨1≤d) (du:d≤55)
- (fl:0≤f) (fr:f≤r) (ru:r≤5100) (wl:0≤ w) (wu:w≤1051100)
+ (nn:72000000≤N) (dl:d=0∨1≤d) (du:d≤8)
+ (fl:0≤f) (fr:f≤r) (ru:r≤5400) (wl:0≤ w) (wu:w≤1051100)
  (gl:0≤G-d*w) (em:e=2*d+14∨e=2*d+15∧d*w+545000≤G)
  (jl:J≤2*G+13*w+3*t+5)
  (kl:N*(L+8*f)≤k)
@@ -73,28 +73,28 @@ theorem choose60 {t w r L C:ℝ} (price:Rates60 t w r L C)
  exfalso
  rcases em with eq|⟨eq,bg⟩
  ·subst e
-  have sl:0≤8*L-104*w-24*t-40-8*(141/10-8)*r-48000:=by linarith only[price.slope,rr]
-  linarith only[small (141/10) (by norm_num) (by norm_num),price.easy,gl,fr,jr,j0,
+  have sl:0≤8*L-104*w-24*t-40-8*(1401/100-8)*r-150:=by linarith only[price.slope,rr]
+  linarith only[small (1401/100) (by norm_num) (by norm_num),price.easy,gl,fr,jr,j0,
     mul_nonneg sl (sub_nonneg.mpr dl)]
  subst e
- have sl:0≤8*L-104*w-24*t-40-8*(161/10-8)*r-48000:=by linarith only[price.slope,rr]
+ have sl:0≤8*L-104*w-24*t-40-8*(161/10-8)*r-150:=by linarith only[price.slope,rr]
  linarith only[small (161/10) (by norm_num) (by norm_num),price.hard,bg,fr,jr,j0,
    mul_nonneg sl (sub_nonneg.mpr dl)]
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 set_option maxHeartbeats 1850000
-noncomputable def minimum60 (t b u z ℓ J m:ℝ):ℝ:=(2*(4*1048575+t-4*b-u-5*z)+4*1478101-4*ℓ-4*J-2*m)
-noncomputable def ceiling60 (t n m v i b u z J hG:ℝ):ℝ:=(4*(20*1048575+9*t+20*i+14)+56*2097152-56*n-36*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG))
+noncomputable def minimum60 (t b u z ℓ J m:ℝ):ℝ:=(2*(4*1048575+t-4*b-u-5*z)+4*1478021-4*ℓ-4*J-2*m)
+noncomputable def ceiling60 (t n m v i b u z J hG:ℝ):ℝ:=(4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-36*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG))
 def Criteria60 (t n m v b u z i J ℓ hG limit:ℕ):Prop:=
- ℓ+J≤1478101∧Rates60 t (1048575+(i:ℝ)) ((b:ℝ)+z-limit)
+ ℓ+J≤1478021∧Rates60 t (1048575+(i:ℝ)) ((b:ℝ)+z-limit)
    (minimum60 t b u z ℓ J m) (ceiling60 t n m v i b u z J hG)
-theorem rates60 (t n m v b u z i J ℓ hG limit:ℤ) (h:ℓ+J≤1478101∧0≤(2*(4*1048575+t-4*b-u-5*z)+4*1478101-4*ℓ-4*J-2*m)∧(2*(4*1048575+t-4*b-u-5*z)+4*1478101-4*ℓ-4*J-2*m)+8*(b+z-limit)≤15100000∧
-  104*(1048575+i)+24*t+80*(b+z-limit)+50100≤8*(2*(4*1048575+t-4*b-u-5*z)+4*1478101-4*ℓ-4*J-2*m)∧
-  (4*(20*1048575+9*t+20*i+14)+56*2097152-56*n-36*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG))+16000+324*(1048575+i)+360*(b+z-limit)<36*(2*(4*1048575+t-4*b-u-5*z)+4*1478101-4*ℓ-4*J-2*m)+23960000∧
-  100*(4*(20*1048575+9*t+20*i+14)+56*2097152-56*n-36*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG))+6404000+30281*(1048575+i)+22082*(b+z-limit)+2400*t<3620*(2*(4*1048575+t-4*b-u-5*z)+4*1478101-4*ℓ-4*J-2*m)∧
-  100*(4*(20*1048575+9*t+20*i+14)+56*2097152-56*n-36*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG))+6404000+36321*(1048575+i)+32562*(b+z-limit)+2400*t<4020*(2*(4*1048575+t-4*b-u-5*z)+4*1478101-4*ℓ-4*J-2*m)+477420000):
- ℓ+J≤1478101∧Rates60 t (1048575+(i:ℝ)) ((b:ℝ)+z-limit)
+theorem rates60 (t n m v b u z i J ℓ hG limit:ℤ) (h:ℓ+J≤1478021∧0≤(2*(4*1048575+t-4*b-u-5*z)+4*1478021-4*ℓ-4*J-2*m)∧(2*(4*1048575+t-4*b-u-5*z)+4*1478021-4*ℓ-4*J-2*m)+8*(b+z-limit)≤15100000∧
+  104*(1048575+i)+24*t+80*(b+z-limit)+500≤8*(2*(4*1048575+t-4*b-u-5*z)+4*1478021-4*ℓ-4*J-2*m)∧
+  (4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-36*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG))+200+324*(1048575+i)+360*(b+z-limit)<36*(2*(4*1048575+t-4*b-u-5*z)+4*1478021-4*ℓ-4*J-2*m)+23999900∧
+  10000*(4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-36*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG))+3900000+3002801*(1048575+i)+2164802*(b+z-limit)+240000*t<360200*(2*(4*1048575+t-4*b-u-5*z)+4*1478021-4*ℓ-4*J-2*m)∧
+  100*(4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-36*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG))+39000+36321*(1048575+i)+32562*(b+z-limit)+2400*t<4020*(2*(4*1048575+t-4*b-u-5*z)+4*1478021-4*ℓ-4*J-2*m)+479594500):
+ ℓ+J≤1478021∧Rates60 t (1048575+(i:ℝ)) ((b:ℝ)+z-limit)
    (minimum60 t b u z ℓ J m) (ceiling60 t n m v i b u z J hG):=by
  rcases h with ⟨j,a,c,d,e,f,g⟩
  unfold minimum60 ceiling60
@@ -107,7 +107,7 @@ theorem rates60 (t n m v b u z i J ℓ hG limit:ℤ) (h:ℓ+J≤1478101∧0≤(2
  exact_mod_cast g
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 section
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 open Polynomial
@@ -117,19 +117,19 @@ local notation (priority:=high) "X" => Polynomial.X
 theorem force60 {t n m v b u z i J ℓ hG limit:ℕ}
  {g A:L[X][X]} (c:Tier (1048575+i) (t+2) g A)
  (price:Criteria60 t n m v b u z i J ℓ hG limit)
- (sz:b+z≤5100) (ix:i≤2500)
- (Q:I→ L[X]) (M:I→ℕ) (cp:ℕ) (large:3490000≤Fintype.card I)
+ (sz:b+z≤5400) (ix:i≤2500)
+ (Q:I→ L[X]) (M:I→ℕ) (cp:ℕ) (large:72000000≤Fintype.card I)
  (dq:∀j,(Q j).natDegree+limit≤b+z)
- (signal:∀j,2*(4*1048575+t)+4*1478101+8*(Q j).natDegree≤M j+2*(4*b+u+5*z)+4*(ℓ+J)+2*m)
+ (signal:∀j,2*(4*1048575+t)+4*1478021+8*(Q j).natDegree≤M j+2*(4*b+u+5*z)+4*(ℓ+J)+2*m)
  (charge:cp+56*n+36*m+224*v+24*(2097166+12*b+3*u+18*z+18*i+5*J+5*hG)≤
     56*2097152+24*(7*t+8*(n+m)))
  (win:∀s:ℝ,2*s*(4*massV c.G c.d Q+(∑j,(M j:ℝ)))≤
-    8*((c.e:ℝ)*c.G+c.d*c.J-c.d*c.e*(1048575+(i:ℝ)))+4*(20*1048575+9*(t:ℝ)+20*i+14)+
+    8*((c.e:ℝ)*c.G+c.d*c.J-c.d*c.e*(1048575+(i:ℝ)))+4*(20*1048575+9*(t:ℝ)+20*i+14-((20*b+9*u+19*z:ℕ):ℝ))+
      cp+s^2*(2*massV c.G c.d Q+(∑j,(M j:ℝ))+areaD (1048575+i) Q)):
  c.d=0∧c.G≤1000000:=by
  let N:ℝ:=Fintype.card I
  let f:ℝ:=(∑j,((Q j).natDegree:ℝ))/N
- have nn:3490000≤N:=by unfold N;exact_mod_cast large
+ have nn:72000000≤N:=by unfold N;exact_mod_cast large
  have np:0<N:=by linarith
  have fe:N*f=∑j,((Q j).natDegree:ℝ):=mul_div_cancel₀ _ np.ne'
  have s (j:I):((Q j).natDegree:ℝ)≤(b:ℝ)+z-limit:=
@@ -140,7 +140,7 @@ theorem force60 {t n m v b u z i J ℓ hG limit:ℕ}
   simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N] using
     Finset.sum_le_sum (s:=Finset.univ) (fun j _=>s j)
  have a (j:I):minimum60 t b u z ℓ J m+8*((Q j).natDegree:ℝ)≤(M j:ℝ):=by
-  have p:2*(4*1048575+(t:ℝ))+4*1478101+8*(Q j).natDegree≤
+  have p:2*(4*1048575+(t:ℝ))+4*1478021+8*(Q j).natDegree≤
     (M j:ℝ)+2*(4*(b:ℝ)+u+5*z)+4*((ℓ:ℝ)+J)+2*m:=by exact_mod_cast signal j
   unfold minimum60
   linarith only[p]
@@ -149,10 +149,11 @@ theorem force60 {t n m v b u z i J ℓ hG limit:ℕ}
   rw[Finset.sum_add_distrib,←Finset.mul_sum,←fe,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at h
   rw[mul_add,mul_left_comm N 8]
   exact h
- have cc:4*(20*1048575+9*(t:ℝ)+20*i+14)+(cp:ℝ)≤ceiling60 t n m v i b u z J hG:=by
+ have cc:4*(20*1048575+9*(t:ℝ)+20*i+14-((20*b+9*u+19*z:ℕ):ℝ))+(cp:ℝ)≤ceiling60 t n m v i b u z J hG:=by
   have q:(cp:ℝ)+56*n+36*m+224*v+24*(2097166+12*(b:ℝ)+3*u+18*z+18*i+5*J+5*hG)≤
     56*2097152+24*(7*(t:ℝ)+8*((n:ℝ)+m)):=by exact_mod_cast charge
   unfold ceiling60
+  push_cast
   linarith only[q]
  have dj:(c.d:ℝ)=0∨1≤(c.d:ℝ):=by exact_mod_cast (by omega:c.d=0∨1≤c.d)
  have ee:(c.e:ℝ)=2*c.d+14∨(c.e:ℝ)=2*c.d+15∧(c.d:ℝ)*(1048575+(i:ℝ))+545000≤c.G:=by
@@ -163,8 +164,8 @@ theorem force60 {t n m v b u z i J ℓ hG limit:ℕ}
  have jl:(c.J:ℝ)≤2*c.G+13*(1048575+(i:ℝ))+3*t+5:=by
   have h:=c.le
   exact_mod_cast (show c.J≤2*c.G+13*(1048575+i)+3*t+5 by omega)
- have ru:(b:ℝ)+z-limit≤5100:=by
-  have k:(b:ℝ)+z≤5100:=by exact_mod_cast sz
+ have ru:(b:ℝ)+z-limit≤5400:=by
+  have k:(b:ℝ)+z≤5400:=by exact_mod_cast sz
   linarith only[k,Nat.cast_nonneg (α:=ℝ) limit]
  have h:=choose60 price.2 N c.d c.e c.G c.J _ f nn dj (by exact_mod_cast c.dm)
    (by unfold f;positivity) fr ru (by positivity) (by exact_mod_cast (by omega:1048575+i≤1051100))
@@ -172,9 +173,11 @@ theorem force60 {t n m v b u z i J ℓ hG limit:ℕ}
  have g:=h (by
   intro s
   have y:=win s
-  rw[massV,areaD,Nat.cast_add,Nat.cast_ofNat,add_assoc (8*_)] at y
-  rw[fe]
-  exact y.trans (add_le_add_left (add_le_add_right cc _) _))
+  have y' : 2*s*(4*massV c.G c.d Q+(∑j,(M j:ℝ))) ≤
+    8*((c.e:ℝ)*c.G+c.d*c.J-c.d*c.e*(1048575+(i:ℝ)))+ceiling60 t n m v i b u z J hG+
+    s^2*(2*massV c.G c.d Q+(∑j,(M j:ℝ))+areaD (1048575+i) Q) := by
+    linarith only [y, cc]
+  simpa only [massV, areaD, Nat.cast_add, Nat.cast_ofNat, fe] using y')
  exact_mod_cast g
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -218,8 +221,8 @@ theorem globalBound60 {limit:ℕ} {B A:BiPoly L}
  (ct:ChartNative47 D) (s:KerD45Syzygy D) (cap:∀i,D.k i≤3)
  (clean:∀j∈U,IsCoprime (S j) D.ResY)
  (red:∀j∈U,(S j).natDegree+limit≤r.natDegree)
- (sub:U₀⊆U) (large:3490000≤U₀.card)
- (strong:∀j∈U₀,1478101≤(fitsProjective47 D (P j) (S j*t) t \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D t)
+ (sub:U₀⊆U) (large:72000000≤U₀.card)
+ (strong:∀j∈U₀,1478021≤(fitsProjective47 D (P j) (S j*t) t \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D t)
  (costs:(∑v∈Graph47.strip44 D r t,capAt60 D v)+56*D.n0+36*D.n1+224*D.n3+
     24*(2097166+12*r.natDegree+3*u.natDegree+18*t.natDegree+18*ix+5*Tloss47 D t+
     5*(EuclideanDomain.gcd t (D.gj 0)).natDegree)≤56*2097152+24*(7*cost D+8*(D.n0+D.n1)))
@@ -234,8 +237,8 @@ theorem globalBound60 {limit:ℕ} {B A:BiPoly L}
  c.d=0∧c.G≤1000000:=by
  let W:=Graph47.strip44 D r t
  obtain ⟨δ,_,win⟩:=collect60 (P:=P) (Q:=fun j=>S j*t) (U:=U₀) NL ct s cap ix sh c.low c.ge eq
-  W (fun _ hv j hj=>a.strip_ne44 clean hv j (sub hj)) (fun j hj=>a.graph j (sub hj))
-  ((Nat.le_add_right _ _).trans a.strip_spend44)
+  W (20*r.natDegree+9*u.natDegree+19*t.natDegree) (fun _ hv j hj=>a.strip_ne44 clean hv j (sub hj)) (fun j hj=>a.graph j (sub hj))
+  ((Nat.add_le_add_left (by omega) _).trans a.strip_spend44)
  let M (j:↥U₀):=intake60 D (4*1048575+cost D+δ) W (P j) (S j*t)
  refine force60 c price fund.mix fund.ilo (fun j:↥U₀=>μ (S j*t)) M _ (by simpa using large)
     ?_ ?_ costs ?_
@@ -260,7 +263,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2250000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -329,8 +332,8 @@ theorem thin60 (U:Finset K) (P S:K→ K[X]) (t:K[X]) (nn:t≠0)
  ·exact Or.inl tx
 theorem strong60 {ℓ:ℕ} {p q A B c T:K[X]} (D:KerD45Data)
   (pa:p=c*A) (qb:q*T=c*B) (unit:IsCoprime q Ndom)
-  (many:1478101≤(fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T):
-  1478101≤(fitsProjective47 D A B T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T:=by
+  (many:1478021≤(fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T):
+  1478021≤(fitsProjective47 D A B T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T:=by
   have sub:fitsProjective47 D p (q*T) T⊆fitsProjective47 D A B T:=by
    intro i hi
    obtain ⟨m,tn,a⟩:=Finset.mem_filter.mp hi

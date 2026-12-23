@@ -25,7 +25,7 @@ open B6407HardScalarResidual (fits)
 open B6407LabelFibre (exceptional order_three_exceptional leading leading_ne leading_seed_cap order_three_fits)
 open scoped Classical
 set_option maxRecDepth 6500
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 1950000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
@@ -77,7 +77,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (profile:429000+0*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)
   (gap: ∀ P∈S,(57000-(orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (fits u P)):
-  S.card≤5296:=by
+  S.card≤5300:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
@@ -91,7 +91,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+8870903*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+8862556*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
@@ -107,12 +107,12 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
 open B6401ContactKerD B6401QuotInterp
 open scoped Classical BigOperators
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-abbrev agreement:ℕ:=1478101
+abbrev agreement:ℕ:=1478021
 abbrev weight:ℕ:=20653757
 def Agrees (u:I→K) (P:K[X]):Prop:=
  P.natDegree≤wY ∧
@@ -216,7 +216,7 @@ open B6407HardScalarResidual (fits)
 open B6407MixedTotal (three)
 open B6410ScalarListHelpers
 open scoped Classical BigOperators
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 8000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -235,9 +235,9 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
   (shell: ∀ P∈S,LowFits6410 u P):
   S.card≤16_010_000_000_000_000:=by
  classical
- by_cases bigCharge:453900≤ B6410GroupedAlphabet.twiceCharge f
+ by_cases bigCharge:460800≤ B6410GroupedAlphabet.twiceCharge f
  ·exact (B6412ScalarAlphabet.grouped_alphabet_scalar_6412 f lift bigCharge S deg many roots).trans (by decide)
- have charge:B6407LabelAlphabet.charge f<226950:=by
+ have charge:B6407LabelAlphabet.charge f<230400:=by
   unfold B6407LabelAlphabet.charge B6410GroupedAlphabet.twiceCharge at *
   omega
  have hi:f.WF<5872020:=by
@@ -247,16 +247,16 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
   have hnat:f.WF*5<28*wY:=by exact_mod_cast hmul
   norm_num[wY] at hnat
   omega
- let very:Prop:=458000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
+ let very:Prop:=449300≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
  let ultra:Prop:=429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
- let threshold:ℤ:=if ultra then ((if very then (49000-((min 4200 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-458000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else 57000)-(B6407GateOrdinary.count f.k 3:ℤ)/3) else (if BLarge0X42.shortBand f.WF f.k then 72501 else 79501)
+ let threshold:ℤ:=if ultra then ((if very then (53500-((min 7500 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-449300)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else 57000)-(B6407GateOrdinary.count f.k 3:ℤ)/3) else (if BLarge0X42.shortBand f.WF f.k then 72501 else 79501)
  have gt:threshold≤(if BLarge0X42.shortBand f.WF f.k then 72501 else 79501):=by unfold threshold;split_ifs<;>omega
  let large:=S.filter fun P=> threshold≤ G_val f.WF f.k (fits u P)
  let small:=S.filter fun P=> G_val f.WF f.k (fits u P)<threshold
  have largeBound:large.card≤16000:=by
   by_cases hu:ultra
   ·by_cases hv:very
-   ·have profile:458000+0*BUltra0X42.orderCount f.k 3 ≤
+   ·have profile:449300+0*BUltra0X42.orderCount f.k 3 ≤
       f.WF-5242874+4*BUltra0X42.orderCount f.k 0+2*BUltra0X42.orderCount f.k 1:=by
      simpa only [very,B6407GateOrdinary.count,BUltra0X42.orderCount,zero_mul,Nat.add_zero] using hv
     exact (BUltra0X42.scalar_card_le_ordinate f lift lo hi charge large
@@ -695,12 +695,12 @@ end
 namespace ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 1200000
-theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolClaim 6460 79238650 268435456:=by
+theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolClaim 6461 79248895 268435456:=by
  have core:B6407NativeLabelAssembly.JetStabilizedPricing:=B6407NativeLabelAssembly.native_pricing6430 cls
- have hquad:B6410FactorCases.QuadraticCount 5_000_000_000_000_000_000:=by
+ have hquad:B6410FactorCases.QuadraticCount 9_000_000_000_000_000_000:=by
   intro u₀ u₁ F hirr hD hdeg hf1 hW hZ S P Az hP hmatch hvan
   exact B6410QuadraticCase.quadratic u₀ u₁ F hirr hD hdeg hf1 (hW.trans (by decide)) hZ S P Az hP hmatch hvan
- have hcubic:B6410FactorCases.CubicCount 5_000_000_000_000_000:=by
+ have hcubic:B6410FactorCases.CubicCount 50_000_100_000_000_000:=by
   intro u₀ u₁ F hirr hD hdeg hW hZ
   exact B6410CubicCase.cubic u₀ u₁ F hirr hD hdeg (hW.trans (by decide)) hZ
  obtain ⟨mcaCap,hbudget,hLine⟩:=B6410FactorAssembly.assemble_s3
@@ -708,7 +708,7 @@ theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolC
   (by decide) (by decide)
   (by decide +kernel:B6410FactorAssembly.lineCap
    6_131_000_000_000_000_000 12_262_000_000_000_000_000
-   5_000_000_000_000_000_000 5_000_000_000_000_000+49_000_000_000_000_000≤2^64)
+   9_000_000_000_000_000_000 50_000_100_000_000_000+49_000_000_000_000_000≤2^64)
  exact B6410Protocol.protocolClaim6410_of_lineAndList
   (mcaCap:=mcaCap) (listCap:=49_000_000_000_000_000)
   (by omega) hbudget hLine (B6410ScalarListComplete.scalar_list_6410 core)

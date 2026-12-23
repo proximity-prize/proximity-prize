@@ -11,7 +11,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -33,13 +33,13 @@ variable {g:s.Square} {p:Parts (s:=s) r}
 namespace Measure
 variable {t B j d o β m w k l v c z:ℤ} (h:Measure t B j d o β m w k l v)
  (hc:c+z≤k-l) (hn:0≤c)
- (unpaid:1000000*(k-l)+1205709*l-1110330*v-75537*z<284766000000)
+ (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<284095000000)
 include h hc hn unpaid
 theorem six60 :
-  48*k+24*β+12*B+12*l+24*w+13*m+6*c<8*j+12*d+114*v+12582978:=by
+  48*k+24*β+12*B+12*l+24*w+13*m+6*c<8*j+12*d+116*v+12582978:=by
  obtain ⟨⟨_,_,_,_,_,_⟩,_,_,_,_,_,⟨_,_⟩|_,⟨_,_,_,_⟩,_,_,_⟩:=h<;>linarith
 theorem five60 {W:ℤ} (wu:4*W+2097156+B≤2*t+4*k) :
-  4*(3*100968+2*β+2*W)+4*B+4*l+8*w+4*m+2*c<2*j+4*d+15*v+2097152:=by
+  4*(3*101586+2*β+2*W)+4*B+4*l+8*w+4*m+2*c<2*j+4*d+15*v+2097152:=by
  obtain ⟨⟨_,_,_,_,_,_⟩,_,_,_,_,_,⟨_,_⟩|_,⟨_,_,_,_⟩,_,_,_⟩:=h<;>linarith
 theorem four60 :
   16*k+8*β+2*B+3*l+4*w+4*m+2*c<2*j+4*d+37*v+4194326:=by
@@ -56,7 +56,7 @@ variable {j d B l e yy D:ℤ} (h:Info j d B l e yy)
 include h
 theorem six (low: j≤1+e → 6*d+27*yy≤4*D+3*B)
  (hi:1+e<j → 4*d+2*j+8*yy≤2*D+B+3*l+2*e) :
-  8*j+12*d+66*yy≤8*D+12*B+12*l+13*e:=by
+  8*j+12*d+68*yy≤8*D+12*B+12*l+13*e:=by
  obtain ⟨⟨_,_,_,_⟩,_,p,_,hx1⟩:=h
  by_cases hx:j≤1+e
  ·have:=low hx
@@ -88,9 +88,9 @@ end Cut60
 namespace Measure
 theorem bill60 {t B j d o β m w k l v c z:ℤ} (h:Measure t B j d o β m w k l v)
  (hc:c+z≤k-l) (hn:0≤c)
- (unpaid:1000000*(k-l)+1205709*l-1110330*v-75537*z<284766000000)
+ (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<284095000000)
  (bound:4*v+2*t+2097156+B≤10*k+4*l):
- 4*(100968+β)+3*B+5*l+4*m+4*w+3000<2*j+2*d+10*v:=by
+ 4*(101586+β)+3*B+5*l+4*m+4*w+3000<2*j+2*d+11*v:=by
  obtain ⟨⟨_,_,_,_,_,_⟩,_,_,_,_,_,⟨_,_⟩|_,⟨_,_,_,_⟩,_,_,_⟩:=h<;>linarith
 end Measure
 namespace AbRow
@@ -233,7 +233,7 @@ theorem cheap60 (hz:z∈b.W):
  let d:ℤ:=(denominator (y.D.gj 2)).natDegree
  let c:ℤ:=(Twin.core47 (f.a z)).natDegree
  c+d≤(b.κ:ℤ)-r.l.natDegree ∧
- 1000000*((b.κ:ℤ)-r.l.natDegree)+1205709*(r.l.natDegree:ℤ)-1110330*(y.D.n3:ℤ)-75537*d<284766000000:=by
+ 1000000*((b.κ:ℤ)-r.l.natDegree)+1189100*(r.l.natDegree:ℤ)-1098466*(y.D.n3:ℤ)-78933*d<284095000000:=by
  intro y d c
  have un:=y.unpaid
  unfold FourthRow47 at un
@@ -486,11 +486,11 @@ theorem max6 (R:Six) (fit:b.su60 R false) (hz:z∈b.W)
 theorem bound5 (R:Six) (fit:b.su60 R true) (hz:z∈b.W)
  (maxb:∀w∈b.W,(b.β w).natDegree≤(b.β z).natDegree)
  (W:ℕ) (u:∀k,(R 5 k).natDegree≤2*W):
- R.det.natDegree≤3*100968+2*(b.β z).natDegree+2*W:=by
+ R.det.natDegree≤3*101586+2*(b.β z).natDegree+2*W:=by
  let B:=(b.β z).natDegree
  let a:Fin 6→ℕ:=fun j=>if j=5 then 2*W else B
- let c:Fin 6→ℕ:=fun k=>if k.val<3 then 100968-B else 0
- have ub:B≤100968:=b.βdg hz
+ let c:Fin 6→ℕ:=fun k=>if k.val<3 then 101586-B else 0
+ have ub:B≤101586:=b.βdg hz
  have d:=det_deg R a c (by
   intro j k
   by_cases t:j=5
@@ -498,7 +498,7 @@ theorem bound5 (R:Six) (fit:b.su60 R true) (hz:z∈b.W)
   obtain ⟨v,hv,e⟩:=fit j (.inl t)
   rw[e]
   refine (ptd _ _ _ _ _ (b.udg hv) (maxb _ hv) (natDegree_C _) k).trans ?_
-  change (if k.val<3 then 100968 else B)≤a j+c k
+  change (if k.val<3 then 101586 else B)≤a j+c k
   simp[a,c,t];split<;>omega)
  simp only[Fin.sum_univ_succ] at d
  simp[a,c] at d
@@ -533,7 +533,7 @@ theorem point5 (hz:z∈b.W) {R:Six} (fit:b.Shape R true) (dn:R.det≠0) (x:F):
  omega
 theorem point6 (hz:z∈b.W) {R:Six} (fit:b.Shape R false) (dn:R.det≠0) (x:F):
  let y:=b.row z hz
- 8*v4 i x y.J+12*v4 i x y.Δ+66*v4 i x (loc (Twin.triple49 y.D))≤
+ 8*v4 i x y.J+12*v4 i x y.Δ+68*v4 i x (loc (Twin.triple49 y.D))≤
  8*v4 i x R.det+12*v4 i x b.B+12*v4 i x r.l+13*v4 i x y.E+24*v4 i x (p.BB z)+6*v4 i x (Twin.core47 (f.a z)):=by
  intro y
  have cg:=vnn i x (Twin.core47 (f.a z))
@@ -558,7 +558,7 @@ theorem point6 (hz:z∈b.W) {R:Six} (fit:b.Shape R false) (dn:R.det≠0) (x:F):
  omega
 theorem five_deg (R:Six) (fit:b.su60 R true) (dn:R.det≠0) (hz:z∈b.W) {W:ℕ}
  (wu:4*W+2097156+b.B.natDegree≤2*(g.t.natDegree+r.l.natDegree)+4*b.κ):
- 3*100968+2*(b.β z).natDegree+2*W<524288+R.det.natDegree:=by
+ 3*101586+2*(b.β z).natDegree+2*W<524288+R.det.natDegree:=by
  obtain ⟨L,eq,ha⟩:=b.switch60 R _ fit
  have d0:L.det≠0:=eq.symm ▸ dn
  let y:=b.row z hz
@@ -677,8 +677,8 @@ theorem ins (a b l y u e d r:ℤ) (an:0≤a) (bn:0≤b) (ln:0≤l) (nn:0≤u)
  ·have:=z k;omega
  omega
 theorem global60 (k l v e c:ℤ)
- (p:924463*(k-l)+1205709*l+75537*c≤284766000000+1110330*v)
- (q:1000*k+310*l≤308200000+1195*v) (h:e+2097166+8*v≤7*k+l)
+ (p:921067*(k-l)+1189100*l+78933*c≤284095000000+1098466*v)
+ (q:1000*k+289*l≤308213000+1209*v) (h:e+2097166+8*v≤7*k+l)
  (r:3*v≤e) (cn:0≤c) (ln:0≤l) (vn:0≤v):
  6*k+4*l+4*e+2*c≤2097155+9*v:=by linarith
 end MuCut60

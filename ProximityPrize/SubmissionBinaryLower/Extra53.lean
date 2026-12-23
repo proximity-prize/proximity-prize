@@ -458,7 +458,7 @@ theorem TMove51.even53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termina
  exact valid.main fr lev hd ⟨hg,ie,hw,wq,w2,w5⟩
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option maxHeartbeats 2100000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  zn:0≤z
@@ -619,7 +619,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree
@@ -713,7 +713,7 @@ theorem aggregate53 {m:Mode53} {H db dt back δ R z K U y low b v a j c x S k i 
  exact hl.imp_left (fun h=>le_trans h (neg_le_neg (min_le_left _ _)))
 end
 section
-set_option maxHeartbeats 3600000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5400
 def Early53 (db dt back δ degR zDen degK degU degY nLow nOne nThree:ℚ):Prop:=
  4*zDen+32≤degY∧((8*zDen+2*degK-4*degU-4*degR≤0 ∧

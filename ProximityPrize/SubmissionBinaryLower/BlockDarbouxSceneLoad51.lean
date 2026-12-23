@@ -347,7 +347,7 @@ end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end
 section
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
@@ -432,22 +432,22 @@ open ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove
 def limb51 (plan:Bool) (j:ℕ):ℕ:=
  let t:=tStep true 2 (4+j)
  let r:=rRate 2 (4+j)
- fee (if plan then 45 else 46) 6 3
+ fee 45 6 3
   (if plan then 21+6*(4+j)+t else 20+8*(4+j)) t r
-def disc51 (j:ℕ):ℕ:=if 4≤ j then 2600 else if 3≤ j then 2000 else if 2≤ j then 250 else 0
+def disc51 (j:ℕ):ℕ:=if 4≤ j then 2100 else if 3≤ j then 1780 else if 2≤ j then 820 else 0
 theorem limbBound51 (j:ℕ) (h:j≤4):
-  4*limb51 false j+21*limb51 true j+disc51 j ≤
-   5250*(j+1)+3600*j^2:=by
+  13*limb51 false j+12*limb51 true j+disc51 j ≤
+   2679*(j+1)+1920*j^2:=by
   interval_cases j<;>decide +kernel
 theorem faceBound51:
-  4*fee 0 0 0 46 6 3+21*fee 0 0 0 45 6 3=138550:=by decide +kernel
+  13*fee 0 0 0 45 6 3+12*fee 0 0 0 45 6 3=58500:=by decide +kernel
 variable (p:Forest g B) (f:Factors g m)
 theorem limbCost51 (a:g.Core 4) (S:Finset (g.Sect B))
   (z:∀s∈S,s.P.eval 0=0)
   (inj:Set.InjOn (fun s:g.Sect B=>s.key 1) ↑S):
-  4*(∑s∈S,limb51 false (s.m 1))+21*(∑s∈S,limb51 true (s.m 1))+
-   (∑s∈S,disc51 (s.m 1))≤5250*(if g.a.eval 0=0 then 4 else 5)+
-    3600*∑s∈S,(s.m 1)^2:=by
+  13*(∑s∈S,limb51 false (s.m 1))+12*(∑s∈S,limb51 true (s.m 1))+
+   (∑s∈S,disc51 (s.m 1))≤2679*(if g.a.eval 0=0 then 4 else 5)+
+    1920*∑s∈S,(s.m 1)^2:=by
   have slope:=slopeSum51 a S z inj
   have loc (s:g.Sect B) (h:s∈S):=
    limbBound51 (s.m 1) ((s.conc 1 (by decide)).trans (by simpa using (a.first s (z s h)).le))
@@ -456,22 +456,22 @@ theorem limbCost51 (a:g.Core 4) (S:Finset (g.Sect B))
    ←Finset.mul_sum,←Finset.mul_sum,←Finset.mul_sum,←Finset.mul_sum] at v
   omega
 private theorem finish51 {hd₀ hd₁ t₀ t₁ s E v r u P:ℕ}
-  (h:4*hd₀+21*hd₁=138550)
-  (b:4*t₀+21*t₁+s≤5250*P+3600*v)
+  (h:13*hd₀+12*hd₁=58500)
+  (b:13*t₀+12*t₁+s≤2679*P+1920*v)
   (k:E≤5*r)
-  (extra:P≤4 ∨(P=5∧(u=168∨E+8≤5*r∨(E+5≤5*r∧250≤ s)∨(E+2≤5*r∧2000≤ s)∨(E+1≤5*r∧2600≤ s)))):
-  4*(hd₀+t₀)+21*(hd₁+t₁)+600*E≤25*(4545+120*16+u)+3600*v+3000*r:=by omega
+  (extra:P≤4 ∨(P=5∧(u=97∨E+8≤5*r∨(E+5≤5*r∧820≤ s)∨(E+2≤5*r∧1780≤ s)∨(E+1≤5*r∧2100≤ s)))):
+  13*(hd₀+t₀)+12*(hd₁+t₁)+320*E≤25*(1755+64*16+u)+1920*v+1600*r:=by omega
 include p f in
 theorem fourCharge51 [Infinite L] (a:g.Core 4) (off:Bool)
   (on:off=false→ g.a.eval 0≠0→∃z:L,OrdinaryOrder (g.f+C (C z)*g.h) 5)
   (S:Finset (g.Sect B)) (z:∀s∈S,s.P.eval 0=0)
   (inj:Set.InjOn (fun s:g.Sect B=>s.key 1) ↑S)
   (cover:∀s:g.Sect B,s.P.eval 0=0→2≤ s.m 1→∃r∈S,r.key 1=s.key 1):
-  4*(fee 0 0 0 46 6 3+∑s∈S,limb51 false (s.m 1))+
-  21*(fee 0 0 0 45 6 3+∑s∈S,limb51 true (s.m 1))+
-  600*(∑j∈Finset.range B,pay51 1 j*∑s∈p.S j,(s.m j)^2) ≤
-   25*(4545+120*16+(if off then 168 else 0))+
-   3600*(∑s∈S,(s.m 1)^2)+3000*(resultant g.f g.h 5 4).rootMultiplicity 0:=by
+  13*(fee 0 0 0 45 6 3+∑s∈S,limb51 false (s.m 1))+
+  12*(fee 0 0 0 45 6 3+∑s∈S,limb51 true (s.m 1))+
+  320*(∑j∈Finset.range B,pay51 1 j*∑s∈p.S j,(s.m j)^2) ≤
+   25*(1755+64*16+(if off then 97 else 0))+
+   1920*(∑s∈S,(s.m 1)^2)+1600*(resultant g.f g.h 5 4).rootMultiplicity 0:=by
   have h:=limbCost51 a S z inj
   have head:=faceBound51
   have base:=p.simple51 f
@@ -547,7 +547,7 @@ variable (w:Stands v cap grid n off) (a:Scene v cap h f)
 open B6407Prefix.Jet49.Curve.Forest
 variable {m:Measure K} (F:Factors v m)
 theorem perSecond:
-  w.premiumBase 1=3600*(∑s∈w.hitSet 1,(s.m 1)^2):=by
+  w.premiumBase 1=1920*(∑s∈w.hitSet 1,(s.m 1)^2):=by
  simp only[premiumBase,budget,Finset.mul_sum,show pay51 1 1=6 by decide]
  apply Finset.sum_congr rfl
  intros;ring
@@ -606,16 +606,16 @@ theorem triple [Infinite K] (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=3):
  have core:=(w.u.2.2.2 rfl).1
  have b:=w.p.correct51 F s q mem fit core.pf core.ph
  rw[←w.cohort s hs rfl] at b
- have sc:w.premiumCost 1≤3000*(∑s∈w.hitSet 1,(s.m 1)^2):=by
+ have sc:w.premiumCost 1≤1600*(∑s∈w.hitSet 1,(s.m 1)^2):=by
   rw[premiumCost,Finset.mul_sum]
   apply Finset.sum_le_sum
   intro t ht
   obtain ⟨ta,tk⟩:=Finset.mem_filter.mp ht
   exact w.second t ta tk (markedLevel w.u t tk)
  obtain ⟨fst0,fst1⟩:=w.lit s hs
- have k:w.premiumCost 0=25*5865:=by rw[fst0];decide +kernel
+ have k:w.premiumCost 0=25*2459:=by rw[fst0];decide +kernel
  clear fst0
- rw[balanced,gross,w.perSecond,show bounty true 3 off=4545 by rfl]
+ rw[balanced,gross,w.perSecond,show bounty true 3 off=1755 by rfl]
  omega
 end Stands
 end Grove
@@ -650,11 +650,11 @@ variable (w:Stands v cap grid n off) (a:Scene v cap h f)
 open B6407Prefix.Jet49.Curve.Forest
 variable {m:Measure K} (F:Factors v m)
 theorem small2 (j:ℕ) (h:j≤2):
-  4*cfee false true 2 1 2 (2+j)+21*cfee true true 2 1 2 (2+j)≤
-    11275*(j+1)+3600*j^2:=by
+  13*cfee false true 2 1 2 (2+j)+12*cfee true true 2 1 2 (2+j)≤
+    4551*(j+1)+1920*j^2:=by
  interval_cases j<;>decide +kernel
 theorem double60 (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=2)
-  (b:w.gross≤3000*(resultant v.f v.h 5 4).rootMultiplicity 0):
+  (b:w.gross≤1600*(resultant v.f v.h 5 4).rootMultiplicity 0):
   w.balanced:=by
  subst n
  obtain ⟨ft,fit,eq,_⟩:=w.firstStatus s hs
@@ -666,8 +666,8 @@ theorem double60 (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=2)
   intro t ht r hr
   exact w.unique _ (Finset.mem_filter.mp ht).1 (Finset.mem_filter.mp hr).1
  have slope:=Curve.slopeSum60 (w.u.2.2.2 rfl).1 (w.hitSet 1) z inj
- have pc:w.premiumCost 1≤ 11275*(∑t∈w.hitSet 1,(t.m 1+1))+
-    3600*(∑t∈w.hitSet 1,(t.m 1)^2):=by
+ have pc:w.premiumCost 1≤ 4551*(∑t∈w.hitSet 1,(t.m 1+1))+
+    1920*(∑t∈w.hitSet 1,(t.m 1)^2):=by
   simp only[premiumCost,Finset.mul_sum,←Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   intro t ht
@@ -678,9 +678,9 @@ theorem double60 (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=2)
   apply small2
   exact (t.conc 1 (by decide)).trans (by simpa using ((w.u.2.2.2 rfl).1.first t (z t ht)).le)
  obtain ⟨fst0,fst1⟩:=w.lit s hs
- have k:w.premiumCost 0=49875:=by rw[fst0];decide +kernel
+ have k:w.premiumCost 0=20925:=by rw[fst0];decide +kernel
  clear fst0
- rw[balanced,w.perSecond,show bounty true 2 off=3006 by rfl]
+ rw[balanced,w.perSecond,show bounty true 2 off=1324 by rfl]
  omega
 include F in
 theorem quadruple [Infinite K] (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=4):
@@ -700,8 +700,8 @@ theorem quadruple [Infinite K] (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=4):
   exact ⟨r,Finset.mem_filter.mpr ⟨Finset.mem_union_left _ hr,by simp[fit51,firstKey k,ht]⟩,k⟩
  have c:=w.u.2.2.2 rfl
  have b:=w.p.fourCharge51 F c.1 off (c.2.2 rfl) (w.hitSet 1) z inj cv
- have pc:w.premiumCost 1=4*(∑s∈w.hitSet 1,limb51 false (s.m 1))+
-    21*(∑s∈w.hitSet 1,limb51 true (s.m 1)):=by
+ have pc:w.premiumCost 1=13*(∑s∈w.hitSet 1,limb51 false (s.m 1))+
+    12*(∑s∈w.hitSet 1,limb51 true (s.m 1)):=by
   simp only[premiumCost,Finset.mul_sum,←Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro t ht
@@ -711,8 +711,8 @@ theorem quadruple [Infinite K] (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=4):
   rw[tk,e,←t.step 1,e]
   rfl
  obtain ⟨fst0,fst1⟩:=w.lit s hs
- have k:w.premiumCost 0=4*fee 0 0 0 46 6 3+21*fee 0 0 0 45 6 3:=by rw[fst0];rfl
- rw[balanced,gross,w.perSecond,pc,k,fst1,show bounty true 4 off=4545+(if off then 168 else 0)
+ have k:w.premiumCost 0=13*fee 0 0 0 45 6 3+12*fee 0 0 0 45 6 3:=by rw[fst0];rfl
+ rw[balanced,gross,w.perSecond,pc,k,fst1,show bounty true 4 off=1755+(if off then 97 else 0)
    by cases off<;> rfl]
  omega
 end Stands
@@ -749,7 +749,7 @@ open B6407Prefix.Jet49.Curve.Forest
 variable {m:Measure K} (F:Factors v m)
 include F in
 theorem approved [Infinite K]:w.balanced:=by
- have b:w.gross≤3000*(resultant v.f v.h 5 4).rootMultiplicity 0:=by
+ have b:w.gross≤1600*(resultant v.f v.h 5 4).rootMultiplicity 0:=by
   have:=w.p.simple51 F
   unfold gross
   omega

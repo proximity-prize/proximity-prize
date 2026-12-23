@@ -363,15 +363,15 @@ theorem lowDual60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
 end Inputs
 end
 section
-def lowBase60 (e:ℕ):ℝ:=if e=13 then 43 else 54
+def lowBase60 (e:ℕ):ℝ:=if e=13 then 42 else 51
 theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13≤e) (hi:e≤15) (rn:0≤R) (hn:0≤H) (hr:H≤R) (tn:0≤T)
  (ut:U≤T) (dn:0≤D) (vol:3*R+2*(g:ℝ)*T≤e)
  {W ρ F:ℝ} (hw:H≤W) (hu:U≤ρ) (fn:0≤F)
  (kind:(W=1∧ρ=1)∨(W=2∧ρ=5/6)∨(W=3∧ρ=1/2) ∨
   (W=4∧ρ=1/2∧10≤F)∨(W=4∧ρ=1/2∧3≤D))
- (bd:∀l:ℝ,S≤3*(71/30)^2*ρ+6*(71/30)*H+recovery60 e*g-
-     (2*(g:ℝ)+D)*R+6*l*(R-23/3+71/30*U)+3*l^2*T):
+ (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*H+recovery60 e*g-
+     (2*(g:ℝ)+D)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
  S≤lowBase60 e+F:=by
  have gn:0≤(g:ℝ):=by positivity
  have dr:=mul_nonneg dn rn
@@ -383,67 +383,62 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  by_cases large:7≤g
  ·have gg:(7:ℝ)≤g:=by exact_mod_cast large
   have ru:ρ≤1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩|⟨_,rfl⟩|⟨_,rfl,_⟩|⟨_,rfl,_⟩<;>norm_num
-  have r:=bd (9/10*g)
+  have r:=bd (7/10*g)
   have rr:=mul_nonneg gn rn
-  have low:43≤lowBase60 e:=by unfold lowBase60;split<;>norm_num
-  unfold recovery60 at r
-  split at r
-  ·have q:(e:ℝ)≤14:=by exact_mod_cast (by omega:e≤14)
-   linarith only[gg,r,ru,rr,rn,ut',vol,hr,dr,gv,low,fn,q,mul_le_mul_of_nonneg_left q gn]
-  have q:(e:ℝ)≤15:=by exact_mod_cast hi
-  linarith only[gg,r,ru,rr,rn,ut',vol,hr,dr,gv,low,fn,q,mul_le_mul_of_nonneg_left q gn]
+  interval_cases e
+  all_goals norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r vol gv ⊢;linarith only[gg,r,ru,rr,rn,ut',vol,hr,dr,gv,fn]
  have gh:(g:ℝ)≤6:=by exact_mod_cast (by omega:g≤6)
  have box:=mul_nonneg (sub_nonneg.mpr gh) (sub_nonneg.mpr hw)
  have floor:=mul_nonneg (sub_nonneg.mpr gl) hn
  rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl,hf⟩|⟨rfl,rfl,hd⟩
  ·interval_cases e
-  ·have r:=bd (9/10*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+  ·have r:=bd (1/2*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
   ·have r:=bd (4/5*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
+  ·have r:=bd (1/2*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
+ ·interval_cases e
+  ·have r:=bd (1/2*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
   ·have r:=bd (4/5*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
+  ·have r:=bd (1/2*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
  ·interval_cases e
-  ·have r:=bd (11/10*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+  ·have r:=bd (7/10*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (9/10*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+  ·have r:=bd (1*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (9/10*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
- ·interval_cases e
-  ·have r:=bd (33/20*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (13/10*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (13/10*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+  ·have r:=bd (3/5*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
  ·interval_cases e
-  ·have r:=bd (33/20*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+  ·have r:=bd (21/20*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
   ·have r:=bd (8/5*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
-  ·have r:=bd (8/5*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+  ·have r:=bd (27/20*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
  ·have dr':=mul_le_mul_of_nonneg_right hd rn
   interval_cases e
-  ·have r:=bd (33/20*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+  ·have r:=bd (9/10*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
-  ·have r:=bd (8/5*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+  ·have r:=bd (27/20*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
-  ·have r:=bd (8/5*g)
-   norm_num[lowBase60,recovery60] at r gv ⊢
+  ·have r:=bd (1*g)
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']

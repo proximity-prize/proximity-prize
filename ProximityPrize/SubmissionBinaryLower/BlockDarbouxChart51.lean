@@ -4,7 +4,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
 open Polynomial
 open scoped Classical
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -22,21 +22,15 @@ section
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 structure Block (K:Type) [Field K] where
- a:BiPoly K
- b:BiPoly K
- c:BiPoly K
+ mid:BiPoly K
  e:BiPoly K
  top:BiPoly K
 namespace Block
 variable {s:Finset (FractionRing K[X])} {C:BiPoly K} {n i j:ℕ} (p:Block K)
 def holds (p:Block K) (h:BiPoly K) (d:Hasse E) (s:Finset E) :=
- ∀ y∈s,V(y) p.e=V(y) p.a*Z h d y^3+V(y) p.b*Z h d y^2+V(y) p.c*Z h d y+V(y) p.top*Z h d y^4
+ ∀ y∈s,V(y) p.e=V(y) p.mid*Z h d y^4+V(y) p.top*Z h d y^8
 def cap (p:Block K) (n:ℕ) :=
- p.a.natDegree≤ n∧p.b.natDegree≤ n∧p.c.natDegree≤ n∧p.e.natDegree≤ n∧p.top.natDegree≤ n
-def d₁ (p:Block K) (h:BiPoly K) (d:Hasse E) (y:E) :=
- V(y) p.c+V(y) p.a*Z h d y^2
-def d₂ (p:Block K) (h:BiPoly K) (d:Hasse E) (y:E) :=
- V(y) p.b+V(y) p.a*Z h d y
+ p.mid.natDegree≤ n∧p.e.natDegree≤ n∧p.top.natDegree≤ n
 omit [CharP K 2] in
 theorem dm {u v:BiPoly K} (hu:u.natDegree≤ i) (hv:v.natDegree≤ j) :
   (u*v).natDegree≤ i+j:=natDegree_mul_le.trans (Nat.add_le_add hu hv)
@@ -53,6 +47,15 @@ open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 open Block
 variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
+theorem oneRankWitness (r:Finset E) (q:∀y:E,y∈r→ Packet K M k)
+  (room:r.card*k< finrank K M) :
+  ∃u:M,u≠0∧∀y:E,∀hy:y∈r,(q y hy).pull u=0:=by
+ let R : M→ₗ[K] ((y:r)→ Fin k→ K) := LinearMap.pi (fun y:r=>(q y.val y.prop).obs)
+ have f:finrank K ((y:r)→ Fin k→ K)=r.card*k:=by
+  simp[Module.finrank_pi_fintype]
+ have low:R.ker≠⊥:=LinearMap.ker_ne_bot_of_finrank_lt (f.trans_lt room)
+ obtain ⟨u,hu,un⟩:=Submodule.exists_mem_ne_zero_of_ne_bot low
+ exact ⟨u,un,fun y hy=>(q y hy).zero (congrFun (LinearMap.mem_ker.mp hu) (⟨y,hy⟩:r))⟩
 theorem twoRankWitness (t r:Finset E) (p:∀y:E,y∈t→ Packet K M k)
   (q:∀y:E,y∈r→ Packet K M j)
   (room:t.card*k+r.card*j< finrank K M) :
@@ -184,6 +187,19 @@ theorem packetPair {k:ℕ} (kp:0< k) (y z:E)
    apply mul_left_cancel₀ ny
    rw[←evD N y dy,en,map_zero,mul_zero]
   rw[map_add,d.m1,e _ (da u),e _ (db u),dz,zero_mul,mul_zero,add_zero,add_zero]
+include N in
+theorem packetSingle {k:ℕ} (kp:0< k) (y:E)
+  (dy:V(y) f=V(y) h*d.d1 y) (ny:V(y) h≠0)
+  (A:M→ₗ[K] BiPoly K) (da:∀u,D51 h f (A u)=0)
+  (pay:paid k (fun u=>V(y) (A u))) :
+  ∃ q:Packet K M k,∀u,q.pull u=0→ V(y) (A u)=0:=by
+ obtain ⟨P,T,pn,tn,cap⟩:=pay
+ refine packetValue N kp (fun u=>V(y) (A u)) ?_ ?_ ?_ P T pn tn cap
+ ·intro a b;simp only[map_add]
+ ·intro a u;simp only[map_smul,mulScalar,map_mul,evC]
+ ·intro u
+  apply mul_left_cancel₀ ny
+  rw[←evD N y dy,da u,map_zero,mul_zero]
 end
 section
 open Module
@@ -192,18 +208,15 @@ section
 open Block
 variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
 structure Five60 (K:Type) [Field K] (M:Type) [AddCommGroup M] [Module K M] where
- a : M→ₗ[K] BiPoly K
- b : M→ₗ[K] BiPoly K
- c : M→ₗ[K] BiPoly K
+ mid : M→ₗ[K] BiPoly K
  e : M→ₗ[K] BiPoly K
  top : M→ₗ[K] BiPoly K
 namespace Five60
 variable (F:Five60 K M)
 def shift (S:BiPoly K) (u:M):Block K :=
- ⟨F.a u,F.b u+F.a u*S,F.c u+F.a u*S^2,F.e u+F.c u*S+F.b u*S^2+F.a u*S^3+F.top u*S^4,F.top u⟩
-def out (y X:E) (u:M):=V(y) (F.a u)*X^3+V(y) (F.b u)*X^2+V(y) (F.c u)*X+V(y) (F.e u)+V(y) (F.top u)*X^4
-def one (y X:E) (u:M):=V(y) (F.c u)+V(y) (F.a u)*X^2
-def two (y X:E) (u:M):=V(y) (F.b u)+V(y) (F.a u)*X
+ ⟨F.mid u,F.e u+F.mid u*S^4+F.top u*S^8,F.top u⟩
+def out (y X:E) (u:M):=V(y) (F.mid u)*X^4+V(y) (F.e u)+V(y) (F.top u)*X^8
+def four (y:E) (u:M):=V(y) (F.mid u)
 omit [FiniteDimensional K M] in
 theorem ok (u:M) (q:∀y∈s,F.out y (value51 h f d y) u=0) :
   (F.shift (S51 h f) u).holds h d s:=by
@@ -213,27 +226,20 @@ theorem ok (u:M) (q:∀y∈s,F.out y (value51 h f d y) u=0) :
  unfold out value51 at e
  generalize V(y) (S51 h f)=S at *
  generalize Z h d y=z at *
- generalize V(y) (F.a u)=a at *
- generalize V(y) (F.b u)=b at *
- generalize V(y) (F.c u)=c at *
+ generalize V(y) (F.mid u)=m at *
  generalize V(y) (F.top u)=t at *
- rw[show (z+S)^4=z^4+S^4 by rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow]] at e
- linear_combination e-(a*z^3+2*a*S*z^2+2*a*S^2*z+b*z^2+b*S*z+c*z+t*z^4)*
-  CharTwo.two_eq_zero (R:=E)
-omit [FiniteDimensional K M] in
-theorem dOne (y:E) (u:M) :
-  (F.shift (S51 h f) u).d₁ h d y=F.one y (value51 h f d y) u:=by
- simp only[shift,Block.d₁,value51,one,map_add,map_mul,map_pow,CharTwo.add_sq];ring
-def faithful := ∀u,F.a u=0→ F.b u=0→ F.c u=0→ F.e u=0→ F.top u=0→ u=0
-def flat (h f:BiPoly K) := ∀u,D51 h f (F.a u)=0∧D51 h f (F.b u)=0∧D51 h f (F.c u)=0
+ rw[show (z+S)^4=z^4+S^4 by rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow],
+    show (z+S)^8=z^8+S^8 by rw[show (8:ℕ)=2^3 by decide,add_pow_char_pow]] at e
+ linear_combination e-(m*z^4+t*z^8)*CharTwo.two_eq_zero (R:=E)
+def faithful := ∀u,F.mid u=0→ F.e u=0→ F.top u=0→ u=0
+def flat (h f:BiPoly K) := ∀u,D51 h f (F.mid u)=0
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem shiftInj (S:BiPoly K) (inj:F.faithful) (u:M)
-  (a:(F.shift S u).a=0) (b:(F.shift S u).b=0) (c:(F.shift S u).c=0)
-  (e:(F.shift S u).e=0) (t:F.top u=0):u=0:=by
- change F.a u=0 at a
- simp only[shift,a,zero_mul,add_zero] at b c
- simp only[shift,a,b,c,t,zero_mul,add_zero] at e
- exact inj u a b c e t
+  (m:(F.shift S u).mid=0) (e:(F.shift S u).e=0) (t:(F.shift S u).top=0):u=0:=by
+ change F.mid u=0 at m
+ change F.top u=0 at t
+ simp only[shift,m,t,zero_mul,add_zero] at e
+ exact inj u m e t
 end Five60
 end
 namespace Grove

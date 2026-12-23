@@ -105,7 +105,7 @@ open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 section
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -127,7 +127,7 @@ theorem selectInitial51 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u
   (pa:Span47.Param47 S 84 f.a)
   (lmass:∀y∈W,Motion48.mass g Az y≤ℓ)
   (all:∀y∈W,u.Admit B g y) (many:90000010000<(W.image u.tag47).card)
-  (wh:g.WF≤5578391) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
+  (wh:g.WF≤5579164) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
   let D:=(x.d u.z u.hz.mem).D
   ∃A:Finset K,A⊆u.V∧A⊆W∧60000000000≤ A.card∧Set.InjOn u.tag47 A ∧
    (∀n:Projective47.Normal D v.t,Power52 D v.t n.G) ∧
@@ -135,7 +135,7 @@ theorem selectInitial51 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u
    Projective47 D A u.numer p.r (p.r u.z) v.t U (excess v u.z) (1040+ℓ+Tloss47 D v.t) ∧
    (∀i∈A,∀l∈A,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i)) ∧
    (∀y∈A,IsCoprime (p.r y) D.ResY) ∧
-   ∀y∈A,1478101≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+   ∀y∈A,1478021≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
      (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t:=by
  let d:=x.d u.z u.hz.mem
  obtain ⟨L,sl,inj,eq,_⟩:=Layer47.select u.tag47 W 0 (fun _=>0)
@@ -210,7 +210,7 @@ local notation "V("y")" => eval₂RingHom ψ y
 open Field44
 open B6430Wall1R AbForce48 Roof47
 variable {B:K→ K[X]} {U V:K[X]} {W:Finset K}
-set_option maxHeartbeats 2900000
+set_option maxHeartbeats 2000000
 def research44 {D:KerD45Data} (s:KerD45Syzygy D) (t r U:K[X]) (i limit ℓ:ℕ):Prop:=
   ∀f:Twin s,f.C0.derivative=0→
     Ready44 s r t U i limit ℓ →
@@ -224,7 +224,7 @@ theorem activate44 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (lmass:∀y∈W,Motion48.mass g Az y≤ℓ)
   (all:∀y∈W,u.Admit B g y) (many:90000010000<(W.image u.tag47).card)
   (ltop:ℓ≤(x.d u.z u.hz.mem).D.n0) (limit:ℕ) (cut:∀y∈W,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
-  (wh:g.WF≤5578391) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
+  (wh:g.WF≤5579164) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
   (pa:Span47.Param47 S 84 f.a)
   (s:KerD45Syzygy (x.d u.z u.hz.mem).D)
   (tp:TInput47 (x.d u.z u.hz.mem).D v.t)
@@ -266,7 +266,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -288,7 +288,7 @@ section
 open Darboux51.Push (Criteria60 rates60)
 open B6407Prefix.Sphere47.Crop51
 open Family47.LinearJet.Pencil.Reduced.Equiv
-set_option maxHeartbeats 6500000
+set_option maxHeartbeats 2000000
 theorem offerAll60 (unpaid:AbInput47 s) (tp:TInput47 D t) (r U:K[X]) (i l c ℓ:ℕ)
   (du:U.natDegree≤r.natDegree) (jG:Tloss47 D t≤(EuclideanDomain.gcd t (D.gj 0)).natDegree)
   (H:JetRoof48 D i) (lm:l≤D.n0) (lim:c≤r.natDegree) (elm:ℓ≤D.n0) (elp:ℓ≤l+9)
@@ -312,15 +312,15 @@ theorem offerAll60 (unpaid:AbInput47 s) (tp:TInput47 D t) (r U:K[X]) (i l c ℓ:
  obtain ⟨_,_,a0,_,e0,_⟩:=tp.charges
  have ht:=Family47.LinearJet.Pencil.move_core47 (D:=D) (T₀:=t) ⟨a0,e0⟩
  have rt:=H.1
- have g:(100000000*((D.W_F:ℤ)-5242874)+136862000*D.n0+130236400*D.n1+
-   242650000*Tloss47 D t+150274000*t.natDegree+165600000*i+84298*(6224*l)≤
-   30789000000000+120076100*(D.n3:ℤ)∧r.natDegree≤36) ∨
-   (100000000*((D.W_F:ℤ)-5242874)+136862000*D.n0+130236400*D.n1+
-   213850000*Tloss47 D t+139074000*t.natDegree+149000000*i+84298*(6224*l)≤
-   30789000000000+120076100*(D.n3:ℤ)∧c=r.natDegree) ∨
-   (36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+136862000*D.n0+130236400*D.n1+
-   242650000*Tloss47 D t+150274000*t.natDegree+165600000*i+84298*(6224*l+4000*r.natDegree-3200*c)≤
-   30789000000000+120076100*(D.n3:ℤ)+3882000000+234342000*r.natDegree):=by
+ have g:(100000000*((D.W_F:ℤ)-5242874)+140534000*D.n0+129877100*D.n1+
+   249770000*Tloss47 D t+160577000*t.natDegree+176830000*i+81673*(6224*l)≤
+   30833420000000+121333500*(D.n3:ℤ)∧r.natDegree≤36) ∨
+   (100000000*((D.W_F:ℤ)-5242874)+140534000*D.n0+129877100*D.n1+
+   217410000*Tloss47 D t+148449000*t.natDegree+159130000*i+81673*(6224*l)≤
+   30833420000000+121333500*(D.n3:ℤ)∧c=r.natDegree) ∨
+   (36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+140534000*D.n0+129877100*D.n1+
+   249770000*Tloss47 D t+160577000*t.natDegree+176830000*i+81673*(6224*l+5250*r.natDegree-4200*c)≤
+   30833420000000+121333500*(D.n3:ℤ)+2206600000+300263000*r.natDegree):=by
   unfold Pulse51 Pressure51 at win
   clear * - win lo
   norm_num[Pole48.Count.factor53,Pole48.Count.charged53] at win
@@ -385,7 +385,7 @@ theorem aledger49 (unpaid:AbInput47 s) (tp:TInput47 D t)
    5*(Tloss47 D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1))
   (cap:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1)):
-  D.n0+D.n1+D.n3≤51483∧Ledger52 D t r.natDegree U.natDegree i r U (fun l c=>c≤r.natDegree∧qual l c) true:=by
+  D.n0+D.n1+D.n3≤55312∧Ledger52 D t r.natDegree U.natDegree i r U (fun l c=>c≤r.natDegree∧qual l c) true:=by
  obtain ⟨ct,rm,sm,few,active⟩:=active60 unpaid tp r U i jG H cap
  refine ⟨ct,rm,sm,few,fun _ _ _ _=>active,?_⟩
  intro l c lm lc win

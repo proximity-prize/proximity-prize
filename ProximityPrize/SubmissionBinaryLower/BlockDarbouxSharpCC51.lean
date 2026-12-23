@@ -119,7 +119,7 @@ namespace ProximityPrize.SubmissionBinaryLower.Darboux51
 open Polynomial
 open scoped Classical
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -250,57 +250,51 @@ variable [CharP L 2]
 namespace Layout
 variable (q:Layout) (p:L→ₗ[K]K) (r m:K[X]) (a:q.space L)
 variable (y z:FractionRing K[X]) (h f:BiPoly K)
-def tallConstraints (q:Layout) (D:ℕ) (s:Fin 3→ℕ) (h f:BiPoly K) (r m b T₀ T₁ T₂:K[X]) (y z:E) (a:q.space K):=
+def tallConstraints (q:Layout) (D:ℕ) (s:Fin 2→ℕ) (h f:BiPoly K) (r m b T₀ T₁:K[X]) (y z:E) (a:q.space K):=
  let F:=q.family h f r m
  Tall r b T₀ q.M q.M D (s 0) (F.out y z a) ∧
- Tall r b T₁ (q.M-6) (q.M-8) D (s 1) (F.one y z a) ∧
- Tall r b T₂ (q.M-12) (q.M-16) D (s 2) (F.two y z a)
-variable (b T₀ T₁ T₂:K[X]) (D:ℕ) (s:Fin 3→ℕ)
+ Tall r b T₁ (q.M-24) (q.M-32) D (s 1) (F.four y a)
+variable (b T₀ T₁:K[X]) (D:ℕ) (s:Fin 2→ℕ)
 theorem tallDescent (rn:r≠0)
-  (ht:q.tallConstraints D s (h.map μ) (f.map μ) (μ r) (μ m) (μ b) (μ T₀) (μ T₁) (μ T₂)
+  (ht:q.tallConstraints D s (h.map μ) (f.map μ) (μ r) (μ m) (μ b) (μ T₀) (μ T₁)
     (σ y) (σ z) a):
-  q.tallConstraints D s h f r m b T₀ T₁ T₂ y z (q.projSpace p a):=by
+  q.tallConstraints D s h f r m b T₀ T₁ y z (q.projSpace p a):=by
   have e:=q.across_combined p r m a y h f 0
   have c:=q.across_combined p r m a y h f 1
-  have v:=q.across_combined p r m a y h f 2
-  have t:=q.across_combined p r m a y h f 3
-  have a2:=t.times (z^2)
-  have b2:=v.times (z^2)
-  have a3:=t.times (z^3)
-  have a4:=(q.across_combined p r m a y h f 4).times (z^4)
-  rw[map_pow] at a2 b2 a3 a4
-  exact ⟨((((a3.add b2).add (c.times z)).add e).add a4).projectTall rn ht.1,
-   (c.add a2).projectTall rn ht.2.1,(v.add (t.times z)).projectTall rn ht.2.2⟩
+  have t:=q.across_combined p r m a y h f 2
+  have c4:=c.times (z^4)
+  have t8:=t.times (z^8)
+  rw[map_pow] at c4 t8
+  exact ⟨((c4.add e).add t8).projectTall rn ht.1,c.projectTall rn ht.2⟩
 theorem projSub_tall (rn:r≠0) (U:Submodule L (q.space L))
-  (ok:∀a∈U,q.tallConstraints D s (h.map μ) (f.map μ) (μ r) (μ m) (μ b) (μ T₀) (μ T₁) (μ T₂)
+  (ok:∀a∈U,q.tallConstraints D s (h.map μ) (f.map μ) (μ r) (μ m) (μ b) (μ T₀) (μ T₁)
     (σ y) (σ z) a):
-  ∀u∈q.projSub U,q.tallConstraints D s h f r m b T₀ T₁ T₂ y z u:=by
+  ∀u∈q.projSub U,q.tallConstraints D s h f r m b T₀ T₁ y z u:=by
   intro u hu
   induction hu using Submodule.span_induction with
   | mem x hx=>
    obtain ⟨a,ha,p,rfl⟩:=hx
-   exact q.tallDescent p r m a y z h f b T₀ T₁ T₂ D s rn (ok a ha)
+   exact q.tallDescent p r m a y z h f b T₀ T₁ D s rn (ok a ha)
   | zero=>
-   simp only[tallConstraints,Five60.out,Five60.one,Five60.two,map_zero,zero_mul,add_zero]
-   exact ⟨Tall.zero,Tall.zero,Tall.zero⟩
+   simp only[tallConstraints,Five60.out,Five60.four,map_zero,zero_mul,add_zero]
+   exact ⟨Tall.zero,Tall.zero⟩
   | add x w _ _ hx hw=>
    unfold tallConstraints at *
-   simp only[Five60.out,Five60.one,Five60.two,map_add,add_mul] at *
-   refine ⟨?_,?_,?_⟩
+   simp only[Five60.out,Five60.four,map_add,add_mul] at *
+   refine ⟨?_,?_⟩
    ·convert hx.1.add hw.1 using 1;ring
-   ·convert hx.2.1.add hw.2.1 using 1;ring
-   ·convert hx.2.2.add hw.2.2 using 1;ring
+   ·exact hx.2.add hw.2
   | smul a x _ hx=>
    unfold tallConstraints at *
-   simp only[Five60.out,Five60.one,Five60.two,map_smul,Move51.mulScalar,map_mul,evC,mul_assoc,←mul_add] at *
-   exact ⟨hx.1.mul _,hx.2.1.mul _,hx.2.2.mul _⟩
+   simp only[Five60.out,Five60.four,map_smul,Move51.mulScalar,map_mul,evC,mul_assoc,←mul_add] at *
+   exact ⟨hx.1.mul _,hx.2.mul _⟩
 end Layout
 end Move51
 end Sections51
 end
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -354,7 +348,7 @@ theorem S_le (hd:h.natDegree≤4) (fd:f.natDegree≤5):
 namespace Layout
 variable (b:Layout)
 variable (r μ:K[X]) (u:b.space K)
-private theorem unique (p:Plane51 h f) (hn:h≠0) (rn:r≠0) (j:Fin 5)
+private theorem unique (p:Plane51 h f) (hn:h≠0) (rn:r≠0) (j:Fin 3)
   (e:b.combined h f r μ j u=0): ∀k,u j k=0:=by
  change b.pol r μ j 0 u+R51 h f*b.pol r μ j 1 u=0 at e
  have y:=congrArg derivative e
@@ -367,70 +361,39 @@ private theorem unique (p:Plane51 h f) (hn:h≠0) (rn:r≠0) (j:Fin 5)
  ·exact b.inject _ _ rn _ _ u e
  ·exact b.inject _ _ rn _ _ u v
 theorem faithful (p:Plane51 h f) (hn:h≠0) (rn:r≠0):(b.family h f r μ).faithful:=by
- intro u e3 e2 e1 e0 e4
+ intro u e1 e0 e2
  funext j k
  fin_cases j
  ·exact b.unique r μ u p hn rn _ e0 k
  ·exact b.unique r μ u p hn rn _ e1 k
  ·exact b.unique r μ u p hn rn _ e2 k
- ·exact b.unique r μ u p hn rn _ e3 k
- ·exact b.unique r μ u p hn rn _ e4 k
-private theorem combD (p:Plane51 h f) (j:Fin 5):
+private theorem combD (p:Plane51 h f) (j:Fin 3):
   D51 h f (b.combined h f r μ j u)=0:=by
  change D51 h f (b.pol r μ j 0 u+R51 h f*b.pol r μ j 1 u)=0
  simp only[D51,dXBi_add,dXBi_mul,derivative_add,derivative_mul,(grad p).1,(grad p).2,
    (b.clean _ _ _ _ _).1,(b.clean _ _ _ _ _).2,mul_zero,add_zero,zero_add]
  rw[mul_left_comm h f,CharTwo.add_self_eq_zero]
 theorem flat (p:Plane51 h f):(b.family h f r μ).flat h f:=
- fun u=>⟨b.combD r μ u p 3,b.combD r μ u p 2,b.combD r μ u p 1⟩
-def col (j:Fin 5):=max (2*b.n j 0) (5+2*b.n j 1)
-def i:=b.col 3
-def l:=max (b.col 2) (b.i+13)
-def ceiling:=max (b.col 4+52) (max (max (b.col 0) (b.col 1+13)) (max (b.col 2+26) (b.i+39)))
+ fun u=>b.combD r μ u p 1
+def col (j:Fin 3):=max (2*b.n j 0) (5+2*b.n j 1)
+def ceiling:=max (b.col 2+104) (max (b.col 0) (b.col 1+52))
 variable (hd:h.natDegree≤4) (fd:f.natDegree≤5)
 include hd fd
-theorem colDeg (j:Fin 5):(b.combined h f r μ j u).natDegree≤b.col j:=
+theorem colDeg (j:Fin 3):(b.combined h f r μ j u).natDegree≤b.col j:=
  (natDegree_add_le _ _).trans (max_le_max (b.deg r μ j 0 u)
   (natDegree_mul_le.trans (Nat.add_le_add (R_le hd fd) (b.deg r μ j 1 u))))
-theorem ac:((b.family h f r μ).a u).natDegree≤ b.i:=
- b.colDeg r μ u hd fd 3
-theorem bc:((b.family h f r μ).shift (S51 h f) u).b.natDegree≤ b.l:=
- (natDegree_add_le _ _).trans (max_le_max (b.colDeg r μ u hd fd 2)
-  (natDegree_mul_le.trans (Nat.add_le_add (b.ac r μ u hd fd) (S_le hd fd))))
 theorem tc:((b.family h f r μ).shift (S51 h f) u).cap b.ceiling:=by
- have a:=b.ac r μ u hd fd
- have b2:=b.bc r μ u hd fd
- have c:=b.colDeg r μ u hd fd 1
  have d0:=b.colDeg r μ u hd fd 0
+ have d1:=b.colDeg r μ u hd fd 1
  have d2:=b.colDeg r μ u hd fd 2
  have s:=S_le hd fd
- have s2:(S51 h f^2).natDegree≤26:=by rw[natDegree_pow];omega
- have s3:(S51 h f^3).natDegree≤39:=by rw[natDegree_pow];omega
- have d4:=b.colDeg r μ u hd fd 4
  have s4:(S51 h f^4).natDegree≤52:=by rw[natDegree_pow];omega
+ have s8:(S51 h f^8).natDegree≤104:=by rw[natDegree_pow];omega
  unfold ceiling
- unfold l at b2
- refine ⟨a.trans (by omega),b2.trans (by omega),?_,?_,d4.trans (by omega)⟩
- ·exact (natDegree_add_le _ _).trans (max_le
-   (c.trans (by omega)) ((natDegree_mul_le.trans (Nat.add_le_add a s2)).trans (by omega)))
- ·have H0:=(natDegree_add_le _ _).trans (max_le_max d0
-   (natDegree_mul_le.trans (Nat.add_le_add c s)))
-  have H1:=(natDegree_add_le _ _).trans (max_le_max H0
-   (natDegree_mul_le.trans (Nat.add_le_add d2 s2)))
-  have H2:=(natDegree_add_le _ _).trans (max_le_max H1
-   (natDegree_mul_le.trans (Nat.add_le_add a s3)))
-  exact (natDegree_add_le _ _).trans (max_le (H2.trans (by omega))
-    ((natDegree_mul_le.trans (Nat.add_le_add d4 s4)).trans (by omega)))
+ refine ⟨d1.trans (by omega),?_,d2.trans (by omega)⟩
+ have H0:=(natDegree_add_le _ _).trans (max_le_max d0
+   (natDegree_mul_le.trans (Nat.add_le_add d1 s4)))
+ exact (natDegree_add_le _ _).trans (max_le (H0.trans (by omega))
+   ((natDegree_mul_le.trans (Nat.add_le_add d2 s8)).trans (by omega)))
 end Layout
 end
-namespace Layout
-variable (b:Layout)
-variable (r μ:K[X]) (u:b.space K)
-theorem cc (hd:h.natDegree≤4) (fd:f.natDegree≤5) (ic:b.i≤82) (yc:b.col 1≤110):
-  ((b.family h f r μ).shift (S51 h f) u).c.natDegree≤110:=by
- have a:=b.ac r μ u hd fd
- have c:=b.colDeg r μ u hd fd 1
- have s:=S_le hd fd
- have s2:(S51 h f^2).natDegree≤26:=by rw[natDegree_pow];omega
- exact (natDegree_add_le _ _).trans (max_le
-   (c.trans (by omega)) ((natDegree_mul_le.trans (Nat.add_le_add a s2)).trans (by omega)))

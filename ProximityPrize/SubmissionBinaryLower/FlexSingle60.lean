@@ -32,7 +32,7 @@ theorem Bench.five60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
  ·have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
    rw[v.eq];simpa using pow_rootMultiplicity_dvd (form h 4 (P i) (Q i)) (0:L)
   refine thick60 (v.repair (u:=0) (c:=0+1) (fun _=>pr) tr (fun _=>rfl) ?_)
-    (by omega) he (by norm_num) (.inr (.inl gh))
+    (by omega) v.room he (by norm_num) (.inr (.inl gh))
   intro _
   simp only[PatchFee,pow_zero,map_one,one_mul]
   exact thickFix N x P Q a v.hd.le fd v.bd v.room v.qn v.pq
@@ -59,7 +59,7 @@ theorem Bench.five60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
   have paid:=valForm (h:=h) (k:=5) qe (v.qn i) (ye i) v.hd.le hh
   have pp:=paid.mul (regular12 N yf).1
   exact pp
- exact discount60 (v.repair (fun _=>pr) tr (fun _=>rfl) (by omega)) bd he (by omega)
+ exact discount60 (v.repair (fun _=>pr) tr (fun _=>rfl) (by omega)) bd v.room he (by omega)
   (slopeFan54 N src b0 h0 pr fd v.hd.le v.pq ye slo v.hit)
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -114,7 +114,7 @@ theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain 
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    32*(if 3≤ D.k j then 1 else 0):=by
+    34*(if 3≤ D.k j then 1 else 0):=by
   by_cases small:markFour51 D j∧(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1
   case neg =>
    have u:=t.single60 NL clear f j hj
@@ -127,7 +127,7 @@ theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain 
     ((pow_dvd_pow_of_dvd (loc_factor j (AbForce48.peaks D) (Finset.mem_filter.mpr
      ⟨Finset.mem_univ j,bad⟩)) _).trans (AbForce48.peaks_both f))
    omega
-  letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<2000000) t.n) |>.to_subtype
+  letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
   have b:=t.bench44 NL clear j hj
   obtain ⟨d,u,fac,pr⟩:=primitiveFactor b.hn

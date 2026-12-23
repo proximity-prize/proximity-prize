@@ -11,7 +11,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -157,7 +157,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -346,7 +346,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -421,14 +421,14 @@ end
 section
 theorem batch (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g)
   {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t)
-  (td:v.t.natDegree≤3350) (large:100001000000≤ V.card):
-  ∃U⊆V,V.card≤ U.card+282000 ∧
+  (td:v.t.natDegree≤3600) (large:100001000000≤ V.card):
+  ∃U⊆V,V.card≤ U.card+310000 ∧
    ∀W⊆U,6≤ W.card → ∃z:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t),
    z.E.natDegree=(sites g (normalize v.t)).card∧z.D.natDegree+z.E.natDegree≤(normalize v.t).natDegree ∧
     (p.r₀.derivative=0→p.r₁.derivative=0→z.tight=true):=by
  let t:=normalize v.t
  have tm:t.Monic:=monic_normalize v.tn
- have tn:t.natDegree≤3350:=by rwa [show t=normalize v.t from rfl,natDegree_normalize]
+ have tn:t.natDegree≤3600:=by rwa [show t=normalize v.t from rfl,natDegree_normalize]
  have subS:V⊆S:=fun z h=>(u.good z (sub h)).mem
  obtain ⟨U,us,b,A,am,gc⟩:=cohort x hq win subS t tm.ne_zero (by omega)
  refine ⟨U,us,by omega,?_⟩
@@ -469,7 +469,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index

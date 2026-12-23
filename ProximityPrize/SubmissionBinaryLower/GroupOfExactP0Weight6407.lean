@@ -191,7 +191,7 @@ open B6407GradedShear
 open B6407HybridP64 (A linePow)
 open P64LineOrder
 open scoped Classical BigOperators
-set_option maxHeartbeats 2100000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -211,7 +211,7 @@ open B6401PointSurplus (evalZContact_sum_kerD twOrdGE_evalZLocal_sum)
 open B6401ListAndMCA (evalZBiPoly)
 open B6407HybridP64 (A linePow eval_linePow)
 open scoped Classical BigOperators
-set_option maxHeartbeats 2100000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -262,7 +262,7 @@ open B6401ContactKerD B6401ResLineOrd B6401QuotInterp B6402PrimarySystem B6402Ha
 open B6407HybridP64 (A linePow)
 open P64LineOrder
 open scoped Classical BigOperators
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -278,7 +278,7 @@ open B6401PointSurplus (twOrdGE_evalZLocal_sum evalZContact_sum_kerD)
 open B6401FactorBound (cLiftZ evalZContact_cLiftZ)
 open B6401ListAndMCA (evalZBiPoly)
 open scoped Classical BigOperators
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -413,7 +413,7 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401ContactKerD B6401QuotInterp B6401KerDOrders B6407Table4Common B6407Table4Common.KerD45Data
 open B6407Prefix
 open scoped Classical BigOperators
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -426,7 +426,7 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401ContactKerD B6401QuotInterp B6401KerDOrders B6407Table4Common B6407Table4Common.KerD45Data
 open B6407Prefix
 open scoped Classical BigOperators
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -461,7 +461,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407TangentInterpolation
 open Polynomial B6401ContactKerD B6407GradedTailSource B6407GradedTailInterpolation
 open B6407GradedTailBox B6407OffPlaneTangent BCHKSSubstitutionVanish
 open scoped Classical BigOperators
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
@@ -472,7 +472,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407TangentInterpolation
 open Polynomial B6401ContactKerD BCHKSSubstitutionVanish B6407OffPlaneTangent
 open B6407GradedTailRoot (local_tail_root)
 open scoped BigOperators
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 end ProximityPrize.SubmissionBinaryLower.B6407TangentInterpolation
@@ -486,7 +486,7 @@ open B6407Table4Common B6407OffPlaneTangent
 open B6407HybridP64 (A BadOn6407 linePow eval_linePow)
 open B6407GradedTailBox (InBox)
 open scoped Classical
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -505,7 +505,7 @@ open B6401PointSurplus (evalZContact_sum_kerD resY_f0_f1_ne_zero_of_irred_deg1)
 open B6401FactorBound (PjZ CjZ BjZ resultant_54_ne_zero card_evalZBiPoly_natDegree_lt_le
  card_evalZ_poly_eq_zero_le degZ_resultant_biPoly_le)
 open scoped Classical BigOperators
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "K" => BinaryIRSProfile.Field
@@ -585,7 +585,7 @@ open B6401FactorBound (G_val resultant_54_ne_zero card_evalZBiPoly_natDegree_lt_
 open B6407LabelFibre (exceptional leading leading_ne leading_seed_cap order_three_fits order_three_exceptional)
 open B6407TangentInterpolation (pivot pivot_exists pivot_degree)
 open scoped Classical BigOperators
-set_option maxHeartbeats 2600000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -939,7 +939,7 @@ open B6407Table4Common B6407Table4Common.KerD45Data
 open B6407HybridP64 (A BadOn6407 linePow)
 open B6401FactorBound (G_val)
 open scoped Classical BigOperators
-set_option maxHeartbeats 2600000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -950,7 +950,7 @@ structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop w
  weightCap:f.WF≤5637500
  seed:wYZ q f.F≤1902
  height:mixed q f.F≤42*q
- charge:B6407LabelAlphabet.charge f<226950
+ charge:B6407LabelAlphabet.charge f<230400
 theorem gap_native (D:KerD45Data):
   G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
  unfold G_val
@@ -982,7 +982,7 @@ structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
  density:2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az
  orderCap: ∀ i,d.D.k i≤3
  weightHi:d.D.W_F≤5570086+2*d.D.n3
- n3Cap:d.D.n3≤75650
+ n3Cap:d.D.n3≤76800
  degreeHi:d.D.W_F≤5637500
 theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
@@ -1004,7 +1004,7 @@ theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   simp only[Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
   have cap:=kcap i
   omega
- have n3cap:d.D.n3≤75650:=by
+ have n3cap:d.D.n3≤76800:=by
   have a:=window.charge
   unfold B6407LabelAlphabet.charge at a
   omega

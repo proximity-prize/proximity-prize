@@ -5,7 +5,7 @@ namespace ProximityPrize.SubmissionBinaryLower.Darboux51
 open Polynomial
 open scoped Classical
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -39,7 +39,7 @@ def serves (R:BiPoly K) (y z:E) (m t:ℕ):=
   high (2*s.r) (V(y) R+V(y) s.W)∧high (2*s.t) (z+V(y) (p.H*R)+V(y) s.G)
 theorem reserve (F:Box K M) (sm:smooth F) (R:BiPoly K):
   Budget K p.cost (fun u=>∀(y z:E) (m t:ℕ),p.serves R y z m t→
-   ∀j:Fin 3,high (2*(m-j.val*t)) (vals F u y (V(y) R) z j)):=by
+   ∀j:Fin 2,high (2*(m-4*j.val*t)) (vals F u y (V(y) R) z j)):=by
  refine (forest p.rows p.prev p.node (tilt F p.H R)
   (sm.tilt R p.sq) p.link p.before).map ?_
  intro u hu y z m t served j
@@ -288,7 +288,7 @@ end Sections51
 end
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section

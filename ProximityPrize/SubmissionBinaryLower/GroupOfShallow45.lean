@@ -18,7 +18,7 @@ open B6407GateOrdinary (count same_counts)
 open B6407H16Total (exceptionalCount)
 open B6407TerminalResultant (planeMap planeValue)
 open scoped Classical BigOperators
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -33,9 +33,9 @@ private theorem zband49 (w n m v e h:ℕ) (wl:5242874≤ w)
    3*(w-5242874)+8*n+16*m+8*h<2097152+64*v ∧
    8*(w-5242874)+12*n+7*m≤h+2097176∧m+h≤300000 ∧
    12*(w-5242874)+20*n+21*(m+h)<4*2097152+128*v ∧
-   ∀ b:ℕ,(2*m+2*e+16*v+4*b≤8655+h∨93*m+32*(2*e+16*v+4*b)≤35*h)→
+   ∀ b:ℕ,(2*m+2*e+16*v+4*b≤7180+h∨93*m+32*(2*e+16*v+4*b)≤35*h)→
    67*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)+107*(m:ℤ)+32*(n:ℤ)≤10485688+512*(v:ℤ) ∧
-   (2*(m:ℤ)+2*(e:ℤ)+16*(v:ℤ)+4*(b:ℤ)≤8655+(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)∨93*(m:ℤ)+32*(2*(e:ℤ)+16*(v:ℤ)+4*(b:ℤ))≤35*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176))):=by
+   (2*(m:ℤ)+2*(e:ℤ)+16*(v:ℤ)+4*(b:ℤ)≤7180+(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)∨93*(m:ℤ)+32*(2*(e:ℤ)+16*(v:ℤ)+4*(b:ℤ))≤35*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176))):=by
  constructor
  ·omega
  intro low
@@ -51,10 +51,10 @@ private theorem zband49 (w n m v e h:ℕ) (wl:5242874≤ w)
  constructor
  ·exact_mod_cast (lt_of_not_ge low).le
  ·exact_mod_cast ruled
-private theorem vcap49 {e v:ℕ} (h:e+3*v≤226949):e+3*v≤226950∧v≤75650:=by omega
+private theorem vcap49 {e v:ℕ} (h:e+3*v≤230399):e+3*v≤230400∧v≤76800:=by omega
 theorem payment_of_zero_middle6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   (geom:Geometry f) (derivativeGate:B6407SmallGateOrdinary.DerivativeGate f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤496600)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤498850)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
   (hz:z∈S) (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -90,7 +90,7 @@ theorem payment_of_zero_middle6430 (hq:q=1∨q=2) (window:ResidualWindow f)
      plane derivativeGate (vcap49 ev).1 (vcap49 ev).2 geom S P Az native agreement gap hz d low s mid clean
      R T normal band den red stable large
    have ticket:SliceTicket u₀ u₁ q (S \ F) P Az (5620000000000000000*q):=
-    SliceTicket.lineOrder Q 3537 19622 (344834844*q) 21104128805 341558199
+    SliceTicket.lineOrder Q 3537 19622 (417154348*q) 21255846485 344235399
      (B6445Outer.jetcap1Witness q)
      (B6445Outer.jetcap1_allowance_receipt q hq) qn qd seed wt
      (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
@@ -116,13 +116,13 @@ theorem payment_of_zero_middle6430 (hq:q=1∨q=2) (window:ResidualWindow f)
     window.weightCap window.height
     plane derivativeGate (vcap49 ev).1 (vcap49 ev).2 geom S P Az native agreement gap hz d low s mid clean
     R T normal band den red stable large
-  have ticket:SliceTicket u₀ u₁ q (S \ F) P Az (5620000000000000000*q):=
-   SliceTicket.lineOrder Q 1470 12604 (610841000*q) 13637397839 192659499
+  have ticket:SliceTicket u₀ u₁ q (S \ F) P Az (5645000000000000000*q):=
+   SliceTicket.lineOrder Q 1470 12604 (967622095*q) 13365199549 148765959
     (B6445Small.jetcap1Witness q)
     (by rcases hq with rfl | rfl<;>decide +kernel) qn qd seed wt
     (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
     (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
-  refine ⟨F,1,fun _=> S \ F,fun _=> 5620000000000000000*q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
+  refine ⟨F,1,fun _=> S \ F,fun _=> 5645000000000000000*q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
   ·intro v hv
    by_cases he:v∈F
    ·exact Finset.mem_union_left _ he

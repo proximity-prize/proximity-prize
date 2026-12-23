@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.FourthJetMark49
 
 set_option Elab.async false
 section
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
@@ -408,11 +408,16 @@ namespace Curve
 section
 variable {g:Curve L} {n B:ℕ} (a:Core g n) (p:Forest g B)
 def mark (p:Forest g B) (n w:ℕ):ℕ:=if [0]∈p.deck.keys then w else 10000*n+w
-def singleton (L:Type) [Field L] (v:ℕ) (h:9000≤ v):Deck L:=
+def singleton (L:Type) [Field L] (v:ℕ) (h:10000≤ v∧5∣v):Deck L:=
  ⟨{[0]},fun _=>v,by simp,fun _ _=>h⟩
-def boost (p:Forest g B) (n w:ℕ) (hw:9000≤ w):Deck L:=
- p.deck.overlay (singleton L (mark p n w) (by unfold mark;split_ifs<;> omega))
-variable (w:ℕ) (hw:9000≤ w)
+private theorem mark_ok (p:Forest g B) (n w:ℕ) (hw:10000≤ w∧5∣w):10000≤ mark p n w∧5∣mark p n w:=by
+ unfold mark
+ split_ifs
+ ·exact hw
+ ·exact ⟨by omega,dvd_add ⟨2000*n,by ring⟩ hw.2⟩
+def boost (p:Forest g B) (n w:ℕ) (hw:10000≤ w∧5∣w):Deck L:=
+ p.deck.overlay (singleton L (mark p n w) (mark_ok p n w hw))
+variable (w:ℕ) (hw:10000≤ w∧5∣w)
 theorem boost_key:[0]∈(boost p n w hw).keys:=
  Finset.mem_union.mpr (Or.inr (Finset.mem_singleton_self _))
 include a in
@@ -444,7 +449,7 @@ theorem boost_earn (s:g.Sect B):
     simp[boost,Deck.overlay,singleton,a.head_mem p s v h]
    rw[Deck.count,eq,ite_eq_left v,ite_eq_left v]
    exact a.head_count p s v h
-  have q:=Deck.overlay_count p.deck (singleton L (mark p n w) (by unfold mark;split_ifs<;> omega)) s.P
+  have q:=Deck.overlay_count p.deck (singleton L (mark p n w) (mark_ok p n w hw)) s.P
   simp only[singleton,Deck.count,Finset.sum_singleton,Core.single] at q
   rw[boost,ite_eq_left v,ite_eq_left v]
   simp only[Deck.count,singleton]
@@ -493,7 +498,7 @@ theorem slope_poly:
 def twig (U:Finset L):Deck L:=⟨U.image (fun z=>[0,z]),fun _=>10000,by
   intro k hk
   obtain ⟨z,_,rfl⟩:=Finset.mem_image.mp hk
-  simp,fun _ _=>by decide⟩
+  simp,fun _ _=>⟨by decide,by decide⟩⟩
 theorem twig_eq (P:L[X]) (U:Finset L):
   (twig U).reward P=(if P.eval 0=0∧P.coeff 1∈U then 10000 else 0) ∧
   (twig U).count P=(if P.eval 0=0∧P.coeff 1∈U then 1 else 0):=by
@@ -692,7 +697,7 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 14000
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
@@ -702,7 +707,7 @@ local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 namespace Curve
-variable {g:Curve L} {B n:ℕ} (a:Core g n) (p:Forest g B) (w:ℕ) (hw:9000≤ w)
+variable {g:Curve L} {B n:ℕ} (a:Core g n) (p:Forest g B) (w:ℕ) (hw:10000≤ w∧5∣w)
   (m:Measure L) (f:Factors g m) [Infinite L]
 def Ink (g:Curve L) (n B w bon:ℕ):Prop:=
  ∃d:Deck L,5*d.cost+10000^2*bon≤
@@ -720,7 +725,7 @@ theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Fact
    ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then 40500 else 0) ∧
     d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r:=by
  let p:=g.plant B hp
- let d:=boost p 4 30500 (by decide)
+ let d:=boost p 4 30500 ⟨by decide,by decide⟩
  obtain ⟨U,cover,c⟩:=slope_add t p d (fun z hz=>boost_higher p _ _ z hz)
  have old:[0]∈d.keys:=boost_key p _ _
  have val:d.wt [0]=70500:=boost_wt t p _ _
@@ -775,6 +780,8 @@ theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (
   (rn:resultant g.f g.h 5 4≠0) {bon:ℕ} (permit:Curve.Fit54 g n B bon):
   ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) (bon) ∧
    (3≤ n→ n≤4→ [0]∈d.keys∧d.wt [0]=70500) ∧
+   (n=5→ [0]∈d.keys∧d.wt [0]=100000) ∧
+   (1≤ n→ n≤2→ [0]∈d.keys∧20250≤d.wt [0]) ∧
    ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then (if n=5 then 50000 else 40500) else 0) ∧
     d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r+(if n≤2 then 4 else 0):=by
  obtain ⟨m,mz⟩:=measure_zero_exists L
@@ -784,21 +791,21 @@ theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (
  by_cases e:n=4
  ·subst n
   obtain ⟨d,c,k,w,j⟩:=ink4 a hp B hn m f permit
-  refine ⟨d,?_,fun _ _=>⟨k,w⟩,?_⟩
+  refine ⟨d,?_,fun _ _=>⟨k,w⟩,fun h=>False.elim ((by decide:(4:ℕ)≠5) h),fun _ h=>False.elim ((by decide:¬(4:ℕ)≤2) h),?_⟩
   ·exact inkN4 d _ c
   intro s
   simpa using j s
  by_cases h:n=5
  ·subst n
-  obtain ⟨d,c,k,w,j⟩:=ink a p 50000 (by decide) m f hn permit
-  refine ⟨d,?_,fun _ l=>False.elim ((by decide:¬(5:ℕ)≤4) l),?_⟩
+  obtain ⟨d,c,k,w,j⟩:=ink a p 50000 ⟨by decide,by decide⟩ m f hn permit
+  refine ⟨d,?_,fun _ l=>False.elim ((by decide:¬(5:ℕ)≤4) l),fun _=>⟨k,w⟩,fun _ l=>False.elim ((by decide:¬(5:ℕ)≤2) l),?_⟩
   ·exact inkN5 d _ c
   intro s
   obtain ⟨v,u⟩:=j s
   exact ⟨v,inkT 5 _ _ _ (Or.inr rfl) u⟩
- obtain ⟨d,c,k,w,j⟩:=ink a p 40500 (by decide) m f hn permit
+ obtain ⟨d,c,k,w,j⟩:=ink a p 40500 ⟨by decide,by decide⟩ m f hn permit
  have top:=a.top
- refine ⟨d,?_,?_,?_⟩
+ refine ⟨d,?_,?_,fun hn5=>False.elim (h hn5),fun _ _=>⟨k,by omega⟩,?_⟩
  ·exact inkN0 d n _ (by omega) c
  ·intro l hi
   have e:n=3:=by omega

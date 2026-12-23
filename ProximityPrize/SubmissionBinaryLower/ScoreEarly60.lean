@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.Strong53
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6400
 theorem early60 {x:ℕ→ℚ} {z back:ℚ} (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
  (a:Early53 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)):False:=by

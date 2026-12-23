@@ -10,7 +10,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 open Polynomial B6401ContactKerD B6401QuotInterp B6407HomogeneousShear B6402MixedDegree
 open scoped Classical BigOperators
 section
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 local notation "PP" R => Polynomial (Polynomial R)
 section General
@@ -190,7 +190,7 @@ open BCHKSSubstitutionVanish P64LineOrder
 open B6401FactorBound (G_val)
 open B6407HybridP64 (A linePow eval_linePow arklibBoundPowQ)
 open scoped Classical BigOperators
-set_option maxHeartbeats 2600000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -275,7 +275,7 @@ open B6401FactorBound (G_val)
 open B6407HybridP64 (A arklibBoundPowQ)
 open B6407GateOrdinary (count sum_by_k same_counts forced_a3 fit_counts_sum determinant_sum DeterminantGate FourthGate)
 open scoped Classical BigOperators
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -283,14 +283,15 @@ structure Geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  determinant:DeterminantGate f
  fourth:∀ {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az),
   (∀ i,d.D.k i≤3) → B6407NativePlace.FourthForm47 d.D
- plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<496601
- plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<496601
- middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤318550000+1051*count f.k 3
- short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤308200000+1195*count f.k 3
- tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤310170000+1142*count f.k 3
+ plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<498851
+ plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<498851
+ middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤319420000+1051*count f.k 3
+ short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤308840000+1195*count f.k 3
+ short41b:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤308213000+1209*count f.k 3
+ tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤310860000+1142*count f.k 3
  height:(f.WF-5242874)+(count f.k 0+count f.k 1)<524288
  ramification:5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
- plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤574800
+ plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤578600
 def DerivativeGate {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop :=
  3*(f.WF-5242874)+4*(count f.k 0+count f.k 1)<1048576+2*count f.k 3
 end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
@@ -301,7 +302,7 @@ open B6401ListAndMCA (evalZBiPoly)
 open B6407OffPlaneTangent B6407Prefix B6407NativeLabelAssembly
 open P64LineOrder
 open scoped Classical BigOperators
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5400
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -334,7 +335,7 @@ open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407TerminalResu
 open B6407ExteriorNative B6407ExteriorHasse B6407HighThreeProfile B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxRecDepth 5200
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -929,7 +930,7 @@ open B6407TerminalResultant B6407ExteriorNative B6407ExteriorHasse B6407HighThre
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 5500
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 2000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -1363,7 +1364,7 @@ theorem native_representative_beta_gates {u₀ u₁:I→ K} {q:ℕ} {f:Model u�
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:GeometricRepresentative native) (geometry:B6407SmallGateOrdinary.Geometry f) :
   FourthForm47 native.D ∧
-   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<496601:=by
+   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<498851:=by
  have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
  have hs:=B6407GateOrdinary.same_counts native cap
  constructor
@@ -1425,7 +1426,7 @@ section
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407TerminalResultant B6407ExteriorNative B6407NativeLabelAssembly B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6900
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -1508,7 +1509,7 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (gate:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
   (ds:nativeDifferentiatedProduct D q≠0):False:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
@@ -1584,7 +1585,7 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
 end
 section
 open Polynomial
-set_option maxHeartbeats 3400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]

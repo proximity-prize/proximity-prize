@@ -30,7 +30,7 @@ def mode51 (hit:Bool) (n:ℕ):Bool:=(hit && decide (n=4)) || decide (n=3)
 def billRate (hit:Bool) (n j M:ℕ):ℕ :=
  if hit∧n=3∧j=2∧M=4 then 7 else tStep (mode51 hit n) j M
 def billMass (plan hit:Bool) (n j M:ℕ):ℕ :=
- if hit∧(n=4∨n=2)∧j=1 then (if n=2 then 26 else if plan then 45 else 46)
+ if hit∧(n=4∨n=2)∧j=1 then (if n=2 then 26 else 45)
  else earned plan hit M (billRate hit n j M)
 def last51 (m:ℕ→ℕ) (r cap:ℕ):ℕ :=
  (Finset.range cap).sup (fun i=>if m i< r then i+1 else 0)
@@ -114,8 +114,8 @@ end
 section
 def bounty (grid:Bool) (n:ℕ) (off:Bool) :=
  if grid then
-  if n=0 then 2173 else if n≤2 then 3006 else
-  if n=5 then 6538 else if n=4∧off then 4713 else 4545
+  if n=0 then 1260 else if n≤2 then 1324 else
+  if n=5 then 2533 else if n=4∧off then 1852 else 1755
  else 0
 def fit51 (grid:Bool) (p:K[X]):Bool:=grid && decide (p.eval 0=0)
 structure Rack (K:Type) [Field K] where
@@ -138,8 +138,8 @@ def Scene.inputs (v:Curve K) (grid:Bool) (n:ℕ) (off:Bool) :=
   (n=4 → off=false→ v.a.eval 0≠0→∃z:K,OrdinaryOrder (v.f+C (C z)*v.h) 5))
 def Rack.contract (b:Scene v cap h f) (grid:Bool) (n:ℕ) (off:Bool)
   (d:Hasse E) (S:Finset (v.Sect cap)) :=
- ∃a:Bool→ Rack K,4*(a false).cost+21*(a true).cost≤
-  25*(bounty grid n off+120*(resultant v.f v.h 5 4).rootMultiplicity 0) ∧
+ ∃a:Bool→ Rack K,13*(a false).cost+12*(a true).cost≤
+  25*(bounty grid n off+64*(resultant v.f v.h 5 4).rootMultiplicity 0) ∧
   Rack.built a grid b d S
 end
 section

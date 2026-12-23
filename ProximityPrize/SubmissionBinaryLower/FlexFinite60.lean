@@ -46,14 +46,14 @@ open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
 variable {s:KerD45Syzygy D} {r U:K[X]}
 local notation "ordK("x","P")" => rootMultiplicity x (μ P)
 open Twin (unit60)
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 2000000
 include NL in
 theorem finiteOne60
   {f:Twin s} (m:Clip f T r U) (tp:TInput47 D T) (rn:r≠0)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1):
   t.excess60 (some x)≤(if x∈lowSet D then lowBase60 t.tier.e else 0)+
-   (33*(ordK(x,U):ℝ)+48*ordK(x,T)+23*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
+   (34*(ordK(x,U):ℝ)+50*ordK(x,T)+23*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
   by_cases hx':∃j:I,point j=x∧D.k j=1∧T.eval (BinaryIRSProfile.domain j)≠0
   ·obtain ⟨j,rfl,hj,cl⟩:=hx'
    have hj':point j∈lowSet D:=Finset.mem_image.mpr
@@ -105,7 +105,7 @@ theorem finiteOne60
   have dc:0≤(if x∈lowSet D then lowBase60 t.tier.e else 0):=by
    unfold lowBase60;split_ifs<;>norm_num
   refine pay.trans (le_trans ?_ (le_add_of_nonneg_left dc))
-  change (if t.tier.e=13 then 33 else 32)*(d:ℝ)+72/5*ordK(x,T)≤_
+  change (if t.tier.e=13 then 32 else 34)*(d:ℝ)+76/5*ordK(x,T)≤_
   have b':3*(d:ℝ)≤3*ordK(x,U)+3*ordK(x,T)+ordK(x,m.q):=by exact_mod_cast b
   unfold unit60
   split_ifs<;>linarith only[b',Nat.cast_nonneg (α:=ℝ) (ordK(x,U)),

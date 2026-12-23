@@ -19,7 +19,7 @@ local notation "Poly" => ContactPoly (Polynomial Fld)
 lemma card_le_of_contactDeriv_ne_zero
   (u₀ u₁:Idx→Fld) {q₀:ℕ} (hq₀:q₀=1∨q₀=2)
   {F:ContactPoly (Polynomial Fld)} (hirr:Irreducible F) (hFdeg:F.natDegree=1)
-  (hWF:wdeg wY F≤10346682) (hDZ: ∀ k j i,(((F.coeff k).coeff j).coeff i).natDegree≤455)
+  (hWF:wdeg wY F≤10346146) (hDZ: ∀ k j i,(((F.coeff k).coeff j).coeff i).natDegree≤468)
   (hDne:contactDeriv F≠0)
   (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx)
   (hP: ∀ z∈S,(P z).natDegree≤wY)
@@ -64,9 +64,9 @@ lemma card_le_of_contactDeriv_ne_zero
     Polynomial.resultant_map_map,hFdeg,show Polynomial.resultant F (contactDeriv F) 1 dD=0 from h0,map_zero]
   exact Polynomial.resultant_ne_zero _ _ hcop hresK
  have hRel_B:R_el.natDegree≤36:=by
-  have hW_D:wdeg wY (contactDeriv F)≤10346682:=by
+  have hW_D:wdeg wY (contactDeriv F)≤10346146:=by
    have h1:=wdeg_contactDeriv_add_one_le wY hwY1 F hDne;omega
-  have hdeg_coeff: ∀ (Q:ContactPoly (Polynomial Fld)),wdeg wY Q≤10346682 → ∀ k,(Q.coeff k).natDegree≤12:=by
+  have hdeg_coeff: ∀ (Q:ContactPoly (Polynomial Fld)),wdeg wY Q≤10346146 → ∀ k,(Q.coeff k).natDegree≤12:=by
    intro Q hWQ k
    by_cases hk:Q.coeff k=0
    ·simp[hk]
@@ -96,8 +96,8 @@ lemma card_le_of_contactDeriv_ne_zero
       ·simp
    _=(1+dD)*12:=by simp
    _≤36:=by omega
- have hRel_H: ∀ j a,((R_el.coeff j).coeff a).natDegree≤1365:=fun j a=>
-  (degZ_resultant_contact_le F (contactDeriv F) 1 dD 455 hDZ (degZ_contactDeriv_le hDZ) j a).trans
+ have hRel_H: ∀ j a,((R_el.coeff j).coeff a).natDegree≤1404:=fun j a=>
+  (degZ_resultant_contact_le F (contactDeriv F) 1 dD 468 hDZ (degZ_contactDeriv_le hDZ) j a).trans
    (by omega)
  have hcurve: ∀ z∈S,triEval R_el z (P z)=0:=by
   intro z hz
@@ -106,13 +106,13 @@ lemma card_le_of_contactDeriv_ne_zero
    rw[evalZContact_contactDeriv,evalContact_contactDeriv,hFP,Polynomial.derivative_zero]
   exact triEval_resultant_eq_zero F (contactDeriv F) 1 dD (le_of_eq hFdeg) le_rfl (by omega) z (P z) hFP hDP
  have hark:=card_le_of_biPoly_pow u₀ u₁ q₀ (by rcases hq₀ with rfl | rfl<;>omega)
-  R_el 36 1365 hRel_ne hRel_B hRel_H S P Az hP hcurve hcard hmatch hbad
+  R_el 36 1404 hRel_ne hRel_B hRel_H S P Az hP hcurve hcard hmatch hbad
  refine hark.trans (max_le (by norm_num) ?_)
  rcases hq₀ with rfl | rfl<;>(unfold arklibBoundPowQ;norm_num[N,wY,A])
 def LinearFactorBound (linearCap1 linearCap2:ℕ):Prop:=
  ∀ (u₀ u₁:Idx→Fld) (q:ℕ),(q=1∨q=2) → ∀ (F:ContactPoly (Polynomial Fld)),
   Irreducible F→contactDeriv F=0→F.natDegree=1 →
-  wdeg wY F≤20693365→(q=2→wdeg wY F≤10346682)→wYZ q F≤455 →
+  wdeg wY F≤20692293→(q=2→wdeg wY F≤10346146)→wYZ q F≤468 →
   ∀ (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx),
    (∀ z∈S,(P z).natDegree≤ wY)→(∀ z∈S,evalContact (evalZContact F z) (P z)=0) →
    (∀ z∈S,A≤(Az z).card) →
@@ -122,7 +122,7 @@ theorem descended_bound {linearCap1 linearCap2:ℕ}
   (linear:LinearFactorBound linearCap1 linearCap2) (hlinear2:10000000000000≤linearCap2)
   (u₀ u₁:Idx→Fld) {F:ContactPoly (Polynomial Fld)}
   (hD:contactDeriv F=0) (hFdeg:F.natDegree=2) (hf1:F.coeff 1=0)
-  (hWF:wdeg wY F≤20693365) (hWYZ:wYZ 1 F≤455)
+  (hWF:wdeg wY F≤20692293) (hWYZ:wYZ 1 F≤468)
   (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx)
   (hP: ∀ z∈S,(P z).natDegree≤wY)
   (hFvan: ∀ z∈S,evalContact (evalZContact F z) (P z)=0)
@@ -295,15 +295,15 @@ theorem descended_bound {linearCap1 linearCap2:ℕ}
    exact Polynomial.natDegree_map_eq_of_injective (Polynomial.map_injective _ (Polynomial.map_injective _ hinj)) F
   have h1:=Polynomial.natDegree_mul hH_ne hH_ne
   rw[← sq,← hH_sq,hF2_deg] at h1;omega
- have hH_wdeg:wdeg wY H≤10346682:=by
-  have hF2_wdeg:wdeg wY F2≤20693365:=by
+ have hH_wdeg:wdeg wY H≤10346146:=by
+  have hF2_wdeg:wdeg wY F2≤20692293:=by
    rw[wdeg_le_iff];intro k j i hnz
    have hnz':((F.coeff k).coeff j).coeff i≠0:=fun h=> hnz (by simp[F2,h])
    exact (wdeg_le_iff wY _ F).mp hWF k j i hnz'
   have hmul:=wdeg_mul wY hH_ne hH_ne
   rw[← sq,← hH_sq] at hmul
   omega
- have hH_wYZ:wYZ 2 H≤455:=wYZ_frobenius_descent hH_sq hWYZ
+ have hH_wYZ:wYZ 2 H≤468:=wYZ_frobenius_descent hH_sq hWYZ
  let SW:Finset Fld:=S.image sqrtF
  let PW:Fld→Polynomial Fld:=fun w=> P (w^2)
  let AzW:Fld→Finset Idx:=fun w=> Az (w^2)
@@ -399,20 +399,20 @@ theorem descended_bound {linearCap1 linearCap2:ℕ}
   rcases mul_eq_zero.mp ((mul_eq_zero.mp h0).resolve_right hu_ne) with hG | hH1v
   ·exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hw,by simpa [evalZContact,evalContact,triEval] using hG⟩)
   ·exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hw,hH1v⟩)
- have hG0_wdeg:wdeg wY (Polynomial.C G0)≤10346682:=by
+ have hG0_wdeg:wdeg wY (Polynomial.C G0)≤10346146:=by
   have h1:=wdeg_mul wY (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hH1_irr.ne_zero uH.ne_zero)
   rw[← mul_assoc,hH_eq_prod] at h1;omega
  have hG0_deg:G0.natDegree≤9:=by
-  have h1:wdegBiDom wY G0≤10346682:=by simpa using wdegBiDom_le_of_wdeg_coeff hG0_wdeg 0
+  have h1:wdegBiDom wY G0≤10346146:=by simpa using wdegBiDom_le_of_wdeg_coeff hG0_wdeg 0
   have h2:=wdegBiDom_ge_natDegree_mul wY G0 hG0_ne
   have hle:=h2.trans h1
   have hw:wY=1048575:=rfl
   rw[hw] at hle;omega
- have hG0_wYZ:wYZ 2 (Polynomial.C G0)≤455:=by
+ have hG0_wYZ:wYZ 2 (Polynomial.C G0)≤468:=by
   have h1:=wYZ_mul 2 (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hH1_irr.ne_zero uH.ne_zero)
   rw[← mul_assoc,hH_eq_prod] at h1;omega
  have hSW0_card:(SW0.card:ℚ)≤(1000000000000:ℚ):=by
-  have hark:=card_le_of_biPoly_pow u₀ u₁ 2 (by omega) G0 9 455 hG0_ne hG0_deg
+  have hark:=card_le_of_biPoly_pow u₀ u₁ 2 (by omega) G0 9 468 hG0_ne hG0_deg
    (fun j a=> by simpa only [Polynomial.coeff_C_zero] using natDegree_Z_le_of_wYZ hG0_wYZ 0 j a) SW0 PW AzW
    (fun w hw=> hP (w^2) (hSW_mem w (Finset.mem_filter.mp hw).1))
    (fun w hw=> (Finset.mem_filter.mp hw).2)
@@ -421,11 +421,11 @@ theorem descended_bound {linearCap1 linearCap2:ℕ}
    (fun w hw=> hbad (w^2) (hSW_mem w (Finset.mem_filter.mp hw).1))
   refine hark.trans (max_le (by norm_num) ?_)
   unfold arklibBoundPowQ;norm_num[N,wY,A]
- have hH1_wdeg:wdeg wY H1≤10346682:=by
+ have hH1_wdeg:wdeg wY H1≤10346146:=by
   have h1:=wdeg_mul wY hH1_irr.ne_zero (mul_ne_zero (Polynomial.C_ne_zero.mpr hG0_ne) uH.ne_zero)
   have hEq:H1*(Polynomial.C G0*(uH:ContactPoly (Polynomial Fld)))=H:=by rw[← hH_eq_prod];ring
   rw[hEq] at h1;omega
- have hH1_wYZ:wYZ 2 H1≤455:=by
+ have hH1_wYZ:wYZ 2 H1≤468:=by
   have h1:=wYZ_mul 2 hH1_irr.ne_zero (mul_ne_zero (Polynomial.C_ne_zero.mpr hG0_ne) uH.ne_zero)
   have hEq:H1*(Polynomial.C G0*(uH:ContactPoly (Polynomial Fld)))=H:=by rw[← hH_eq_prod];ring
   rw[hEq] at h1;omega
@@ -482,14 +482,14 @@ theorem natDegree_eq_one_of_contactDeriv_ne_zero
  omega
 def QuadraticCount (quadCap:ℕ):Prop:=
  ∀ (u₀ u₁:Idx→Fld) (F:Poly),Irreducible F→contactDeriv F=0 →
-  F.natDegree=2→F.coeff 1≠0→wdeg wY F≤20693365→wYZ 1 F≤455 →
+  F.natDegree=2→F.coeff 1≠0→wdeg wY F≤20692293→wYZ 1 F≤468 →
   ∀ (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx),
    (∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z)) →
    (∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
    (∀ z∈S,evalContact (evalZContact F z) (P z)=0)→S.card≤quadCap
 def CubicCount (cubicCap:ℕ):Prop:=
  ∀ (u₀ u₁:Idx→Fld) (F:Poly),Irreducible F→contactDeriv F=0 →
-  F.natDegree=3→wdeg wY F≤20693365→wYZ 1 F≤455 →
+  F.natDegree=3→wdeg wY F≤20692293→wYZ 1 F≤468 →
   ∀ (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx),
    (∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z)) →
    (∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
@@ -502,7 +502,7 @@ noncomputable def factorPrice (linearCap1 linearCap2 quadCap cubicCap:ℕ) (F:Po
   else cubicCap
 def PositiveFactorCount (linearCap1 linearCap2 quadCap cubicCap:ℕ):Prop:=
  ∀ (u₀ u₁:Idx→Fld) (Q F:Poly),Q≠0→contactDeriv Q=0 →
-  Q.natDegree≤3→wdeg wY Q≤20693365→wYZ 1 Q≤455 →
+  Q.natDegree≤3→wdeg wY Q≤20692293→wYZ 1 Q≤468 →
   F∣Q→Irreducible F→1≤F.natDegree →
   ∀ (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx),
    (∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z)) →
@@ -522,8 +522,8 @@ theorem positive_s3 {linearCap1 linearCap2 quadCap cubicCap:ℕ}
  have hw:=wdeg_mul wY hirr.ne_zero hr
  have hz:=wYZ_mul 1 hirr.ne_zero hr
  rw[← eq] at hs hw hz
- have fw:wdeg wY F≤20693365:=by omega
- have fz:wYZ 1 F≤455:=by omega
+ have fw:wdeg wY F≤20692293:=by omega
+ have fz:wYZ 1 F≤468:=by omega
  have hmatch1: ∀ z∈S,∀ i,i∈Az z ↔
    (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^1*u₁ i:=by
   simpa only [pow_one] using hmatch
@@ -562,7 +562,7 @@ open Polynomial B6401ContactKerD B6407GradedTailSource B6407GradedTailInterpolat
 open B6407GradedTailBox B6407GradedTailRoot BCHKSSubstitutionVanish
 open scoped BigOperators
 set_option maxRecDepth 6200
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 local notation "triEval" => BCHKSSubstitutionVanish.triEval
 def tailCost (T d H e s:ℕ):ℕ:=

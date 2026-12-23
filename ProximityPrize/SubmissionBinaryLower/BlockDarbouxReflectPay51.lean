@@ -177,7 +177,7 @@ def cfee (plan hit:Bool) (H j x z:ℕ):ℕ:=
 def cost (grid plan:Bool) (j:ℕ) (s:v.Sect cap):=
  cfee plan (fit51 grid s.P) (s.M 1) j (s.M j) (s.M (j+1))
 def mix (grid:Bool) (j:ℕ) (s:v.Sect cap):=
- 4*cost grid false j s+21*cost grid true j s
+ 13*cost grid false j s+12*cost grid true j s
 theorem standard (plan:Bool) (j:ℕ) (s:v.Sect cap) (hs:s∈w.all j):
   (w.prev a plan j s).charge (cell a grid plan j s)=cost grid plan j s:=by
  have b:=w.reachCap _ hs
@@ -220,7 +220,7 @@ theorem rackCost (plan:Bool):
  intro s hs
  rw[Finset.sum_ite_eq,ite_eq_left (w.included s hs)]
 theorem costTotal:
-  4*(w.rack a false).cost+21*(w.rack a true).cost=
+  13*(w.rack a false).cost+12*(w.rack a true).cost=
    ∑j∈Finset.range (cap+1),∑s∈w.all j,mix grid j s:=by
  simp only[rackCost,mix,Finset.sum_add_distrib,Finset.mul_sum]
 end
@@ -242,7 +242,7 @@ theorem usual (plan:Bool) (j:ℕ) (s:v.Sect cap) (hs:s∈w.all (j+1))
 theorem ordinary (j:ℕ) (s:v.Sect cap) (hs:s∈w.all (j+1))
   (no4: ¬ (fit51 grid s.P=true∧(s.M 1=4∨s.M 1=2)∧j=0))
   (notop:¬peer grid (j+1) s):
-  mix grid (j+1) s≤3600*(s.m (j+1))^2:=by
+  mix grid (j+1) s≤1920*(s.m (j+1))^2:=by
  rw[mix,w.usual false j s hs no4 notop,w.usual true j s hs no4 notop]
  have pos:0< s.m (j+1):=by
   rcases Finset.mem_union.mp hs with x|x
@@ -253,7 +253,7 @@ theorem ordinary (j:ℕ) (s:v.Sect cap) (hs:s∈w.all (j+1))
  exact extraPrice _ _ _ _ _ (CurveBill.live s j (w.once s hs)) pos (s.upper51 w.p.hp _)
 theorem second (s:v.Sect cap) (hs:s∈w.all 1)
   (ht:fit51 grid s.P=true) (eq:s.M 1=3):
-  mix grid 1 s≤3000*(s.m 1)^2:=by
+  mix grid 1 s≤1600*(s.m 1)^2:=by
  have lp:0< s.m 1:=by
   rcases Finset.mem_union.mp hs with x|x
   ·exact (w.p.row _).pos s x
@@ -268,14 +268,14 @@ end
 section
 variable (w:Stands v cap grid n off) (a:Scene v cap h f)
 open B6407Prefix.Jet49.Curve.Forest
-def budget (j:ℕ) (s:v.Sect cap):=600*(pay51 1 j*(s.m j)^2)
+def budget (j:ℕ) (s:v.Sect cap):=320*(pay51 1 j*(s.m j)^2)
 def hitSet (j:ℕ):=(w.all j).filter (fun s=>fit51 grid s.P=true)
 theorem lowFirst (x:ℕ) (le:x≤5):
-  4*cfee false false x 0 0 x+21*cfee true false x 0 0 x≤3000*x^2:=by
+  13*cfee false false x 0 0 x+12*cfee true false x 0 0 x≤1600*x^2:=by
  interval_cases x<;>decide +kernel
 theorem hitFirst (x:ℕ) (le:x≤5) (k:x≠3) (v:x≠4) (v2:x≠2) (off:Bool):
-  4*cfee false true x 0 0 x+21*cfee true true x 0 0 x≤
-   3000*x^2+25*bounty true x off:=by
+  13*cfee false true x 0 0 x+12*cfee true true x 0 0 x≤
+   1600*x^2+25*bounty true x off:=by
  interval_cases x<;>cases off<;> first|contradiction|decide +kernel
 include w in
 theorem early (s:v.Sect cap) (miss:fit51 grid s.P=false):
@@ -322,7 +322,7 @@ variable (w:Stands v cap grid n off) (a:Scene v cap h f)
 open B6407Prefix.Jet49.Curve.Forest
 def premiumCost (j:ℕ):= ∑s∈w.hitSet j,mix grid j s
 def premiumBase (j:ℕ):= ∑s∈w.hitSet j,budget j s
-def gross:=600*(∑j∈Finset.range cap,pay51 1 j*∑s∈w.p.S j,(s.m j)^2)
+def gross:=320*(∑j∈Finset.range cap,pay51 1 j*∑s∈w.p.S j,(s.m j)^2)
 theorem finalEnd:w.all (cap+1)=∅ :=by
  apply Finset.not_nonempty_iff_eq_empty.mp
  rintro ⟨s,hs⟩
@@ -334,7 +334,7 @@ theorem atEnd:w.p.S cap=∅ :=by
  have:=s.leR (cap+1)
  have:=s.rc;omega
 theorem budgetAll (j:ℕ):
-  (∑s∈w.all j,budget j s)=600*(pay51 1 j*∑s∈w.p.S j,(s.m j)^2):=by
+  (∑s∈w.all j,budget j s)=320*(pay51 1 j*∑s∈w.p.S j,(s.m j)^2):=by
  rw[all,Finset.sum_union (w.disj j),Finset.sum_eq_zero (s:=w.added j)
   (fun s h=>by simp[budget,(w.zero _ s h).1]),add_zero]
  simp only[budget,Finset.mul_sum]
@@ -345,10 +345,10 @@ theorem grossAll:
  simp only[w.budgetAll,gross,Finset.mul_sum]
 theorem paidAll:
   (∑j∈Finset.range (cap+1+1),∑s∈w.all j,mix grid j s)=
-   4*(w.rack a false).cost+21*(w.rack a true).cost:=by
+   13*(w.rack a false).cost+12*(w.rack a true).cost:=by
  rw[Finset.sum_range_succ,w.finalEnd,Finset.sum_empty,add_zero,w.costTotal a]
 theorem compare:
-  4*(w.rack a false).cost+21*(w.rack a true).cost+w.premiumBase 0+w.premiumBase 1 ≤
+  13*(w.rack a false).cost+12*(w.rack a true).cost+w.premiumBase 0+w.premiumBase 1 ≤
     w.gross+w.premiumCost 0+w.premiumCost 1:=by
  rw[←w.paidAll a,←w.grossAll,Finset.sum_range_succ',Finset.sum_range_succ',
   Finset.sum_range_succ',Finset.sum_range_succ']
@@ -389,8 +389,8 @@ theorem firstStatus (s:v.Sect cap) (hs:s∈w.hitSet 0):
  simp only[fit51,Bool.and_eq_true,decide_eq_true_eq] at v
  exact ⟨v.1,v.2,eq,(w.u.2.2.2 v.1).1.top⟩
 theorem lit (s:v.Sect cap) (hs:s∈w.hitSet 0):
-  w.premiumCost 0=4*cfee false true n 0 0 n+21*cfee true true n 0 0 n ∧
-  w.premiumBase 0=3000*n^2:=by
+  w.premiumCost 0=13*cfee false true n 0 0 n+12*cfee true true n 0 0 n ∧
+  w.premiumBase 0=1600*n^2:=by
  have v:=(Finset.mem_filter.mp hs).2
  have eq:=markedLevel w.u s v
  simp only[premiumCost,premiumBase,w.firstSolo s hs,Finset.sum_singleton,mix,cost,budget,
@@ -398,9 +398,9 @@ theorem lit (s:v.Sect cap) (hs:s∈w.hitSet 0):
  constructor<;>first|trivial|ring
 def balanced:=
  w.gross+w.premiumCost 0+w.premiumCost 1 ≤
-  25*(bounty grid n off+120*(resultant v.f v.h 5 4).rootMultiplicity 0)+w.premiumBase 0+w.premiumBase 1
+  25*(bounty grid n off+64*(resultant v.f v.h 5 4).rootMultiplicity 0)+w.premiumBase 0+w.premiumBase 1
 theorem plain
-  (b:w.gross≤3000*(resultant v.f v.h 5 4).rootMultiplicity 0)
+  (b:w.gross≤1600*(resultant v.f v.h 5 4).rootMultiplicity 0)
   (s:v.Sect cap) (hs:s∈w.hitSet 0) (n3:n≠3) (n4:n≠4) (n2:n≠2):w.balanced:=by
  obtain ⟨ft,_,_,le⟩:=w.firstStatus s hs
  obtain ⟨fst0,fst1⟩:=w.lit s hs
@@ -460,7 +460,7 @@ omit [FiniteDimensional K M] in
 include N in
 theorem zeroOrders (F:Box K M) (u:M) (h f:BiPoly K) {y:E} (hy:high 0 y) (T:ℕ):
   orders44 F h f d u y 0 T:=by
-  have r (j:Fin 5):high 0 (row F u y (V(y) (R51 h f)) j):=by
+  have r (j:Fin 3):high 0 (row F u y (V(y) (R51 h f)) j):=by
    unfold row
    have e:=easy hy (F j 0 u) (F j 1 u) (R51 h f)
    exact e
@@ -470,22 +470,13 @@ theorem zeroOrders (F:Box K M) (u:M) (h f:BiPoly K) {y:E} (hy:high 0 y) (T:ℕ):
    exact e
   intro i
   simp only[Nat.zero_sub,mul_zero]
-  have a1:=high.mul (r 1) z
-  have a2:=high.mul (r 2) (high.pow z 2)
-  have a3:=high.mul (r 3) (high.pow z 3)
-  have a4:=high.mul (r 3) (high.pow z 2)
-  have a5:=high.mul (r 3) z
+  have a1:=high.mul (r 1) (high.pow z 4)
+  have a2:=high.mul (r 2) (high.pow z 8)
   have b1:=high.add (r 0) a1
   have b2:=high.add b1 a2
-  have b3:=high.add b2 a3
-  have b4:=high.add (r 1) a4
-  have b5:=high.add (r 2) a5
-  have a6:=high.mul (r 4) (high.pow z 4)
-  have b6:=high.add b3 a6
   fin_cases i
-  ·exact b6
-  ·exact b4
-  ·exact b5
+  ·exact b2
+  ·exact r 1
 include N a in
 theorem reserveUp [IsAlgClosed K] (P:Rack K) (h f:BiPoly K) (r m:K[X]):
   Budget K P.cost (fun u=>∀(y:E) (S T:ℕ),paidUp P h f d y S T→
@@ -532,10 +523,10 @@ variable [IsAlgClosed L] [IsGalois K L]
 variable {q:Layout} {w H b z δ:ℕ} {r m B:K[X]} {h f:BiPoly K} {h' f':BiPoly L} {y:FractionRing K[X]}
 variable (a:Span q w H b z δ) (v:View w (H+δ) (h.map (mapRingHom (algebraMap K L))) (f.map (mapRingHom (algebraMap K L))) h' f')
 def earns44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
-   (r B t:K[X]) (dL:Hasse EL) (y:E) (w D z δ S T:ℕ):=
+   (r B t:K[X]) (dL:Hasse EL) (y:E) (w D z S T:ℕ):=
   ∃ c A F C G:ℕ,B.natDegree+c=D ∧
    t∣B∧P.provided h f (r*t) dL y A F∧paidUp R h' f' dL (revTag w (σ y)) C G ∧
-   S+7*δ+z+2≤A+C+49*c∧F+G≤ T
+   S+2*z+4≤A+C+39*c∧F+G≤ T
 def work44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
    (r m:K[X]) (dL:Hasse EL) (q:Layout) (w H z δ:ℕ) (u:q.space L):=
   (∀i∈P.rows,P.collects q (μ r) (μ m) (h.map μ) (f.map μ) dL i u) ∧
@@ -547,34 +538,29 @@ theorem reserve44' (P:Planting L I J) (R:Rack L) (r m:K[X]):
   (P.reserve q (μ r) (μ m) (h.map μ) (f.map μ) v.pl dL).add
    (reserveUp NL a R h' f' (μ r) (μ m))
 include N NL a v in
-theorem pay44 (P:Planting L I J) (R:Rack L) {k j S T:ℕ} (kp:0< k) (jp:0< j)
+theorem pay44 (P:Planting L I J) (R:Rack L) {k S T:ℕ} (kp:0< k)
   {t:K[X]} (tn:t≠0) (tz:t.natDegree=z)
   (tt:Travel51 d h f r m B y q.D q.ws q.R q.W)
   (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b)
-  (dy:equiv44 h f y dL) (st:2*T≤ S)
+  (dy:equiv44 h f y dL) (st:4*T≤ S)
   (p₀:2*q.L+12*q.D<2*S+60*z)
-  (p₁:2*q.L+12*q.D<2*(k+(S-T))+q.W+3*q.D+60*z)
-  (p₂:2*q.L+12*q.D<2*(j+(S-2*T))+2*(q.W+3*q.D)+60*z)
-  (ok:earns44 P R h f h' f' r B t dL y w q.D z δ S T)
+  (p₁:2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+60*z)
+  (ok:earns44 P R h f h' f' r B t dL y w q.D z S T)
   (U:Submodule L (q.space L)) (pad:∀a∈U,q.Padded (μ t) a) (all:∀u∈U,work44 P R h f h' f' r m dL q w H z δ u):
   let F:=q.family h f r m
   let z:=value51 h f d y
   let V:=q.projSub (K:=K) U
-  (∀a:V,F.out y z a.val=0)∧paid k (fun a:V=>F.one y z a.val) ∧
-    paid j (fun a:V=>F.two y z a.val):=by
+  (∀a:V,F.out y z a.val=0)∧paid k (fun a:V=>F.four y a.val):=by
   obtain ⟨c,X₀,Y₀,X₁,Y₁,bd,tb,⟨B',fee,sc⟩,up,lower,cap⟩:=ok
   obtain ⟨A₀,n₀,c₀,d₀,v₀⟩:=B'.realize fee 0
-  obtain ⟨A₁,n₁,c₁,d₁,v₁⟩:=B'.realize fee 1
-  obtain ⟨A₂,n₂,c₂,d₂,v₂⟩:=B'.realize fee 2
-  refine clipTall N NL a v kp jp tb tn tz tt md rn bn rd bd dy n₀ n₁ n₂ c₀ c₁ c₂
-    (S:=X₁) (T:=Y₁) ?_ ?_ ?_ U pad ?_ (fun u hu=>(all u hu).2 _ _ _ up)
-  ·norm_num[tilt44,cut44];omega
+  obtain ⟨A₁,n₁,c₁,d₁,v₁⟩:=B'.realize fee 4
+  refine clipTall N NL a v kp tb tn tz tt md rn bn rd bd dy n₀ n₁ c₀ c₁
+    (S:=X₁) (T:=Y₁) ?_ ?_ U pad ?_ (fun u hu=>(all u hu).2 _ _ _ up)
   ·norm_num[tilt44,cut44];omega
   ·norm_num[tilt44,cut44];omega
   intro u hu
   have e (x:L) (hx:x∈B'.sites):=P.yield51 NL q (μ r) (μ m) (h.map μ) (f.map μ)
     x u (all _ hu).1 (σ y) _ _ (sc x hx)
-  refine ⟨v₀ _ ?_,v₁ _ ?_,v₂ _ ?_⟩
+  refine ⟨v₀ _ ?_,v₁ _ ?_⟩
   ·intro x hx;simpa only [Bill.scale,zero_mul,Nat.sub_zero] using (e x hx).1
-  ·intro x hx;simpa only [Bill.scale,one_mul] using (e x hx).2.1
-  ·exact fun x hx=>(e x hx).2.2
+  ·exact fun x hx=>(e x hx).2

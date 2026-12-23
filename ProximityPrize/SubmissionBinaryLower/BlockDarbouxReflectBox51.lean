@@ -92,7 +92,7 @@ end
 section
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
-set_option maxHeartbeats 3400000
+set_option maxHeartbeats 2000000
 variable {K:Type*} [Field K] [CharP K 2]
 noncomputable def eventCost (L:List (Event K)):ℕ:=(L.map (fun e=> e.2^2)).sum
 noncomputable def eventReward (L:List (Event K)) (P:K[X]):ℕ:=
@@ -316,7 +316,7 @@ section
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 theorem commonEvalOrder_powers (v w:BiPoly K) (u:K[X]) (nz:v.eval u≠0) (i:ℕ):
@@ -726,44 +726,43 @@ open Move51
 section
 structure Span (q:Layout) (w H b z δ:ℕ):Prop where
  wt:2≤ H
- me:q.M=65
+ me:q.M=71
  de:q.D=b+z
  ws:q.ws=w+b+2*z
- wr:q.R=q.ws+(H+4*z)
- wv:q.W=q.ws+3*(H+4*z)-2
+ wr:q.R=q.ws+(H+δ+4*z)
+ wv:q.W=q.ws+3*(H+δ+4*z)-2
  bw:b≤ w
  even:Even (H+δ+w)
 def jWt (w H δ:ℕ):=3*(H+δ)+w-2
 def kWt (w H δ:ℕ):=H+δ+w
-def full (q:Layout) (z δ:ℕ):=2*q.L+12*q.D+14*δ-2*q.M*z
-def bill (q:Layout) (w H z δ:ℕ) (j:Fin 5) (k:Fin 2):=
-  full q z δ-j.val*jWt w H δ-k.val*kWt w H δ
+def full (q:Layout) (z:ℕ):=2*q.L+12*q.D-2*q.M*z
+def bill (q:Layout) (w H z δ:ℕ) (j:Fin 3) (k:Fin 2):=
+  full q z-4*j.val*jWt w H δ-k.val*kWt w H δ
 namespace Span
 variable {q:Layout} {w H b z δ:ℕ} (a:Span q w H b z δ)
 include a in
-theorem allowance (j:Fin 5) (k:Fin 2):
-  2*q.P j k+2*(q.M-6*j.val-2*k.val)*b+
-   j.val*jWt w H δ+k.val*kWt w H δ+2*q.M*z≤2*q.L+12*q.D+14*δ:=by
+theorem allowance (j:Fin 3) (k:Fin 2):
+  2*q.P j k+2*(q.M-24*j.val-2*k.val)*b+
+   4*j.val*jWt w H δ+k.val*kWt w H δ+2*q.M*z≤2*q.L+12*q.D:=by
   have p:=q.pay j k
   have n:=q.den j k
-  have m₀:6*j.val≤ q.M:=by omega
-  have m₁:2*k.val≤ q.M-6*j.val:=by omega
+  have m₀:24*j.val≤ q.M:=by omega
+  have m₁:2*k.val≤ q.M-24*j.val:=by omega
   obtain ⟨wt,me,de,ws,wr,wv,bw,ev⟩:=a
   rw[de,wr,wv,ws] at p
   rw[de,jWt,kWt]
-  have d:2≤ w+b+2*z+3*(H+4*z):=by omega
+  have d:2≤ w+b+2*z+3*(H+δ+4*z):=by omega
   have e:2≤3*(H+δ)+w:=by omega
-  have extra:=Nat.mul_le_mul_right δ (show 3*j.val+k.val≤14 by omega)
-  zify [d,e,m₀,m₁] at p extra ⊢
-  nlinarith only[p,extra,Int.natCast_nonneg (j.val*z),Int.natCast_nonneg (k.val*z)]
+  zify [d,e,m₀,m₁] at p ⊢
+  nlinarith only[p,Int.natCast_nonneg (j.val*z),Int.natCast_nonneg (k.val*z)]
 include a in
-theorem caps (j:Fin 5) (k:Fin 2):
-  bill q w H z δ j k+j.val*jWt w H δ+k.val*kWt w H δ=full q z δ ∧
-  2*q.P j k+2*(q.M-6*j.val-2*k.val)*b≤ bill q w H z δ j k ∧
-  full q z δ+2*q.M*z=2*q.L+12*q.D+14*δ ∧
+theorem caps (j:Fin 3) (k:Fin 2):
+  bill q w H z δ j k+4*j.val*jWt w H δ+k.val*kWt w H δ=full q z ∧
+  2*q.P j k+2*(q.M-24*j.val-2*k.val)*b≤ bill q w H z δ j k ∧
+  full q z+2*q.M*z=2*q.L+12*q.D ∧
   Even (bill q w H z δ j k):=by
   have e:=a.allowance j k
-  have ei:Even (j.val*jWt w H δ):=by
+  have ei:Even (4*j.val*jWt w H δ):=by
    apply Even.mul_left
    have t:=Nat.even_iff.mp a.even
    rw[Nat.even_iff,jWt];have:=a.wt;omega
@@ -869,7 +868,7 @@ theorem capTurn {w t b P n m:ℕ} {r μ:K[X]} (md:μ.natDegree≤ w) (rd:r.natDe
 namespace Span
 variable {q:Layout} {w H b z δ:ℕ} (a:Span q w H b z δ)
 include a in
-theorem cap (j:Fin 5) (k:Fin 2) (u:q.space K) {r μ:K[X]}
+theorem cap (j:Fin 3) (k:Fin 2) (u:q.space K) {r μ:K[X]}
   (md:μ.natDegree≤ w) (rd:r.natDegree≤ b):
   WeightedCap w (bill q w H z δ j k) (q.pol r μ j k u):=by
   refine capTurn (A:=q.base j k u) (n:=q.n j k) md rd a.bw (by have:=q.den j k;omega) ?_ (a.caps j k).2.1
@@ -892,7 +891,7 @@ section
 def core (q:Layout) (w H z δ:ℕ) (r m:K[X]):Box K (q.space K):=
   fun j k=>(turnLinear w (bill q w H z δ j k)).choose.comp (q.pol r m j k)
 def amplify (F:Box K M):Box K M:=
-  fun j k=>scale ((C (X^j.val))^2) (F j k)
+  fun j k=>scale ((C (X^(4*j.val)))^2) (F j k)
 def upper (q:Layout) (w H z δ:ℕ) (r m:K[X]) (h f:BiPoly K):Box K (q.space K):=
   amplify (tilt (core q w H z δ r m) (shaft w (H+δ) h) (R51 h f))
 variable {q:Layout} {w H b z δ:ℕ}
@@ -907,15 +906,17 @@ theorem Span.pure [IsAlgClosed K] (a:Span q w H b z δ) (r m:K[X]) (h f:BiPoly K
   have e:=p.tilt (R51 h f) (A:=shaft w (H+δ) h) ⟨_,rfl⟩
   intro j k;exact (e j k).scale ⟨_,rfl⟩
 omit [CharP K 2] [FiniteDimensional K M] in
-theorem amplify_val (F:Box K M) (u:M) (y R z:E) (i:Fin 3):
-  vals (amplify F) u y R z i=ξ^(2*i.val)*vals F u y R (ξ^2*z) i:=by
-  have e (j:Fin 5):row (amplify F) u y R j=(ξ^j.val)^2*row F u y R j:=by
+theorem amplify_val (F:Box K M) (u:M) (y R z:E) (i:Fin 2):
+  vals (amplify F) u y R z i=ξ^(8*i.val)*vals F u y R (ξ^2*z) i:=by
+  have e (j:Fin 3):row (amplify F) u y R j=(ξ^(4*j.val))^2*row F u y R j:=by
    simp only[row,amplify,scale_apply,map_mul,map_pow,evC];ring
   rw[vals,vals]
   simp only[e]
-  fin_cases i<;>simp<;> ring
+  fin_cases i
+  ·simp only[Fin.zero_eta,Fin.val_zero,Matrix.cons_val_zero,mul_zero,pow_zero,one_mul];norm_num;ring
+  ·simp only[Fin.mk_one,Fin.val_one,Matrix.cons_val_one,Matrix.cons_val_zero,mul_one];ring
 theorem Span.read (a:Span q w H b z δ) {r m:K[X]} (md:m.natDegree≤ w) (rd:r.natDegree≤ b)
-  (u:q.space K) (j:Fin 5) (k:Fin 2) (y:E):
+  (u:q.space K) (j:Fin 3) (k:Fin 2) (y:E):
   V(revTag w y) (core q w H z δ r m j k u)=
    ξ^(bill q w H z δ j k)*ρ (V(y) (q.pol r m j k u)):=by
   rw[core,LinearMap.comp_apply,(turnLinear w (bill q w H z δ j k)).choose_spec]

@@ -85,11 +85,11 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace Count
 section
 def height (d k:ℕ):ℕ:=
- if k<10392 then
-  (23571240000+412112000*d-1048575*k-2074800*(15392-k))/2+1
+ if k<10776 then
+  (24201240000+550120000*d-1048575*k-2074800*(15776-k))/2+1
  else
-  (23620000000+412112000*d-1048575*k-2084552*(15392-k))/2+1
-def charge (d k:ℕ):ℤ:=(6640-free 2072 1328 k:ℕ)*(height d k:ℤ)
+  (24250000000+550120000*d-1048575*k-2084552*(15776-k))/2+1
+def charge (d k:ℕ):ℤ:=(5250-free 2200 1050 k:ℕ)*(height d k:ℤ)
 def ant (a b c e:ℤ) (k:ℕ):ℤ:=
  let n:ℤ:=k
  a*c*(n-1)*n*(2*n-1)+3*(a*e+b*c)*n*(n-1)+6*b*e*n
@@ -100,7 +100,7 @@ theorem delta (a b c e:ℤ) (k:ℕ):
  ring
 theorem chunk (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
   (bound:∀k∈Finset.Ico i j,
-   (4:ℤ)*(6640-free 2072 1328 k:ℕ)≤ a*k+b∧2*(height d k:ℤ)≤ c*k+e):
+   (4:ℤ)*(5250-free 2200 1050 k:ℕ)≤ a*k+b∧2*(height d k:ℤ)≤ c*k+e):
   48*(∑k∈Finset.Ico i j,charge d k)≤ ant a b c e j-ant a b c e i:=by
  rw[←Finset.sum_Ico_sub (ant a b c e) ij,Finset.mul_sum]
  refine Finset.sum_le_sum fun k hk=>?_
@@ -111,74 +111,36 @@ theorem chunk (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
  linarith only[t]
 set_option maxHeartbeats 1300000 in
 theorem total (d:ℕ) (lo:36≤ d):
-  ∑ k∈Finset.range 21826,charge d k≤162660560572820340+22156138431040000*(d:ℤ):=by
- have z: ∑ k∈Finset.range 2976,charge d k=0:=by
+  ∑ k∈Finset.range 22338,charge d k≤143363392863960938+22581566437500000*(d:ℤ):=by
+ have z: ∑ k∈Finset.range 4600,charge d k=0:=by
   refine Finset.sum_eq_zero fun k hk=>?_
   rw[Finset.mem_range] at hk
-  have e:6640-free 2072 1328 k=0:=by unfold free;omega
+  have e:5250-free 2200 1050 k=0:=by unfold free;omega
   simp[charge,e]
- let e:ℤ:=23620000002+412112000*(d:ℤ)
- let f:ℤ:=e-2084552*15392
- let g:ℤ:=23571240002+412112000*(d:ℤ)-2074800*15392
- have t1:=chunk d 2976 8288 5 (-14880) 1026225 g (by decide)
+ let e:ℤ:=24250000002+550120000*(d:ℤ)
+ let f:ℤ:=e-2084552*15776
+ let g:ℤ:=24201240002+550120000*(d:ℤ)-2074800*15776
+ have t1:=chunk d 4600 8800 5 (-23000) 1026225 g (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g];split_ifs<;>omega)
- have t2:=chunk d 8288 10392 0 26560 1026225 g (by decide)
+ have t2:=chunk d 8800 10776 0 21000 1026225 g (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g];split_ifs<;>omega)
- have t4:=chunk d 10392 15392 0 26560 1035977 f (by decide)
+ have t4:=chunk d 10776 15776 0 21000 1035977 f (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,e,f];split_ifs<;>omega)
- have t3:=chunk d 15392 21826 0 26560 (-1048575) e (by decide)
+ have t3:=chunk d 15776 22338 0 21000 (-1048575) e (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,e];split_ifs<;>omega)
- rw[←Finset.sum_range_add_sum_Ico (charge d) (show 15392≤21826 by decide),
-  ←Finset.sum_range_add_sum_Ico (charge d) (show 10392≤15392 by decide),
-  ←Finset.sum_range_add_sum_Ico (charge d) (show 8288≤10392 by decide),
-  ←Finset.sum_range_add_sum_Ico (charge d) (show 2976≤8288 by decide),z]
- unfold ant at t1 t2 t3 t4
- dsimp[e,f,g] at t1 t2 t3 t4
- linarith only[t1,t2,t3,t4]
-def charge53 (d k:ℕ):ℤ:=(4000-free 2072 800 k:ℕ)*(height d k:ℤ)
-theorem chunk53 (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
-  (bound:∀k∈Finset.Ico i j,
-   (4:ℤ)*(4000-free 2072 800 k:ℕ)≤ a*k+b∧2*(height d k:ℤ)≤ c*k+e):
-  48*(∑k∈Finset.Ico i j,charge53 d k)≤ ant a b c e j-ant a b c e i:=by
- rw[←Finset.sum_Ico_sub (ant a b c e) ij,Finset.mul_sum]
- refine Finset.sum_le_sum fun k hk=>?_
- rw[delta]
- unfold charge53
- obtain ⟨l,r⟩:=bound k hk
- have t:=mul_le_mul l r (by positivity) (le_trans (by positivity) l)
- linarith only[t]
-set_option maxHeartbeats 1300000 in
-theorem total53 (d:ℕ) (lo:36≤ d):
-  ∑ k∈Finset.range 21826,charge53 d k≤103839524671875000+12476690800000000*(d:ℤ):=by
- have z: ∑ k∈Finset.range 5088,charge53 d k=0:=by
-  refine Finset.sum_eq_zero fun k hk=>?_
-  rw[Finset.mem_range] at hk
-  have e:4000-free 2072 800 k=0:=by unfold free;omega
-  simp[charge53,e]
- let e:ℤ:=23620000002+412112000*(d:ℤ)
- let f:ℤ:=e-2084552*15392
- let g:ℤ:=23571240002+412112000*(d:ℤ)-2074800*15392
- have t1:=chunk53 d 5088 8288 5 (-25440) 1026225 g (by decide)
-  (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g];split_ifs<;>omega)
- have t2:=chunk53 d 8288 10392 0 16000 1026225 g (by decide)
-  (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g];split_ifs<;>omega)
- have t4:=chunk53 d 10392 15392 0 16000 1035977 f (by decide)
-  (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,e,f];split_ifs<;>omega)
- have t3:=chunk53 d 15392 21826 0 16000 (-1048575) e (by decide)
-  (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,e];split_ifs<;>omega)
- rw[←Finset.sum_range_add_sum_Ico (charge53 d) (show 15392≤21826 by decide),
-  ←Finset.sum_range_add_sum_Ico (charge53 d) (show 10392≤15392 by decide),
-  ←Finset.sum_range_add_sum_Ico (charge53 d) (show 8288≤10392 by decide),
-  ←Finset.sum_range_add_sum_Ico (charge53 d) (show 5088≤8288 by decide),z]
+ rw[←Finset.sum_range_add_sum_Ico (charge d) (show 15776≤22338 by decide),
+  ←Finset.sum_range_add_sum_Ico (charge d) (show 10776≤15776 by decide),
+  ←Finset.sum_range_add_sum_Ico (charge d) (show 8800≤10776 by decide),
+  ←Finset.sum_range_add_sum_Ico (charge d) (show 4600≤8800 by decide),z]
  unfold ant at t1 t2 t3 t4
  dsimp[e,f,g] at t1 t2 t3 t4
  linarith only[t1,t2,t3,t4]
 end
 section
-abbrev Rows (q d:ℕ):=rows 2072 1328 21825 q (height d)
+abbrev Rows (q d:ℕ):=rows 2200 1050 22337 q (height d)
 theorem price (q d:ℕ) (lo:36≤ d):
-  (2:ℤ)*Fintype.card (Rows q d)≤ q*(325321121145640680+44312276862080000*(d:ℤ)):=by
- have E:Fintype.card (Rows q d)=(∑ k∈Finset.range 21826,(6640-free 2072 1328 k)*height d k)*q:=by
+  (2:ℤ)*Fintype.card (Rows q d)≤ q*(286726785727921876+45163132875000000*(d:ℤ)):=by
+ have E:Fintype.card (Rows q d)=(∑ k∈Finset.range 22338,(5250-free 2200 1050 k)*height d k)*q:=by
   unfold Rows rows
   rw[Fintype.card_sigma,←Fin.sum_univ_eq_sum_range,Finset.sum_mul]
   exact Finset.sum_congr rfl fun k _=>by rw[Fintype.card_prod,Fintype.card_fin,Fintype.card_prod,
@@ -188,34 +150,16 @@ theorem price (q d:ℕ) (lo:36≤ d):
  have h:=mul_le_mul_of_nonneg_left (total d lo) (Nat.cast_nonneg (α:=ℤ) q)
  unfold charge at h
  linarith only[h]
-abbrev Rows53 (q d:ℕ):=rows 2072 800 21825 q (height d)
-theorem price53 (q d:ℕ) (lo:36≤ d):
-  (2:ℤ)*Fintype.card (Rows53 q d)≤ q*(207679049343750000+24953381600000000*(d:ℤ)):=by
- have E:Fintype.card (Rows53 q d)=(∑ k∈Finset.range 21826,(4000-free 2072 800 k)*height d k)*q:=by
-  unfold Rows53 rows
-  rw[Fintype.card_sigma,←Fin.sum_univ_eq_sum_range,Finset.sum_mul]
-  exact Finset.sum_congr rfl fun k _=>by rw[Fintype.card_prod,Fintype.card_fin,Fintype.card_prod,
-   Fintype.card_fin,Fintype.card_fin,mul_comm q _,←mul_assoc]
- rw[E]
- push_cast
- have h:=mul_le_mul_of_nonneg_left (total53 d lo) (Nat.cast_nonneg (α:=ℤ) q)
- unfold charge53 at h
- linarith only[h]
-def charged53 (lite:Bool) (d:ℕ):ℕ:=if lite then (564*d+999)/1000 else d
-def factor53 (lite:Bool):ℕ:=if lite then 800 else 1328
+def charged53 (_lite:Bool) (d:ℕ):ℕ:=d
+def factor53 (_lite:Bool):ℕ:=1050
 end
 section
 theorem costRows60 (lite:Bool) (q d:ℕ) (lo:36≤d):
-  (2:ℤ)*Fintype.card (rows 2072 (factor53 lite) 21825 q (height (d+1)))≤
-   q*(369633398007720680+44312276862080000*(charged53 lite d:ℤ)):=by
- cases lite
- ·apply (price q (d+1) (by omega)).trans
-  apply mul_le_mul_of_nonneg_left _ (Int.natCast_nonneg q)
-  simp only[charged53,Bool.false_eq_true,↓reduceIte]
-  omega
- apply (price53 q (d+1) (by omega)).trans
+  (2:ℤ)*Fintype.card (rows 2200 (factor53 lite) 22337 q (height (d+1)))≤
+   q*(331889918602921876+45163132875000000*(charged53 lite d:ℤ)):=by
+ apply (price q (d+1) (by omega)).trans
  apply mul_le_mul_of_nonneg_left _ (Int.natCast_nonneg q)
- simp only[charged53,ite_true]
+ simp only[charged53]
  omega
 private theorem padAffine60 (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   (ha:a*m+W≤C+a*u) (hb:b*m+W≤C+b*u):
@@ -231,38 +175,38 @@ private theorem padAffine60 (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   have hm:=Nat.mul_le_mul_right m xb
   have hu:=Nat.mul_le_mul_right u xb
   omega
-theorem forcePad60 (a:ℕ) (al:a≤1328) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
+theorem forcePad60 (a:ℕ) (al:a≤1050) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤5020) (nz:A≠0) (ad:A.natDegree≤335517)
+  (lo:36≤ d) (hi:d≤5400) (nz:A≠0) (ad:A.natDegree≤336290)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
-  (hd:W+15392*2097152≤23715000000+380000000+15392*13000+15392*U.card)
-  (hm:W+5000*2097152≤23618000000+380000000+5000*13000+5000*U.card)
-  (low:1970000≤ U.card) (hiU:U.card≤2097152) (wc:W≤23620000000+130000000)
-  (hw:w=1048575) (jh:j=21825) (hh:h=15392)
+  (hd:W+15776*2097152≤24348000000+380000000+15776*13000+15776*U.card)
+  (hm:W+5000*2097152≤24248000000+380000000+5000*13000+5000*U.card)
+  (low:1940000≤ U.card) (hiU:U.card≤2097152) (wc:W≤24250000000+130000000)
+  (hw:w=1048575) (jh:j=22337) (hh:h=15776)
   (F:ContactPoly (Polynomial K)) (P:K→ K[X]) (t:K[X])
   (fd:F.natDegree≤1) (df:contactDeriv F=0)
   (pa:g.Passage A F x P t a B)
-  (top:ℕ) (tt:top≤412087024*q):
-  Travel (rows 2072 a 21825 q (height (d+1))) F x y U g.S P t 2072 j w W top h B:=by
+  (top:ℕ) (tt:top≤550092400*q):
+  Travel (rows 2200 a 22337 q (height (d+1))) F x y U g.S P t 2200 j w W top h B:=by
  subst j w h
- refine g.travel 412112000 2072 a 21825 1048575 W top 15392 B A (height (d+1)) x y U yd
+ refine g.travel 550120000 2200 a 22337 1048575 W top 15776 B A (height (d+1)) x y U yd
   ?_ nz ?_ ?_ (by omega) ?_ F P t fd df (by decide) (by omega) pa
  ·omega
  ·intro k hk
-  have hc:=Nat.mul_le_mul (show 15392-k≤15392 by omega) hiU
+  have hc:=Nat.mul_le_mul (show 15776-k≤15776 by omega) hiU
   unfold height
   split_ifs<;>omega
  ·have:=Nat.mul_le_mul_right d sz
   omega
  intro k hk
- have n:=Nat.mul_le_mul_left (15392-k) low
+ have n:=Nat.mul_le_mul_left (15776-k) low
  unfold height
  split
- ·have e:=padAffine60 (15392-k) 5000 15392 U.card 2074800 W (23571240000+380000000)
+ ·have e:=padAffine60 (15776-k) 5000 15776 U.card 2074800 W (24201240000+380000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
   rw[mul_comm _ 2074800] at e
   omega
- ·have e:=padAffine60 (15392-k) 0 5000 U.card 2084552 W (23620000000+380000000)
+ ·have e:=padAffine60 (15776-k) 0 5000 U.card 2084552 W (24250000000+380000000)
    (by omega) (by omega) (by simp only[zero_mul,zero_add,add_zero];clear * - wc;omega) (by linarith only[hm])
   rw[mul_comm _ 2084552] at e
   omega

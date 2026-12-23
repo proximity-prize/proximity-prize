@@ -16,7 +16,7 @@ structure Caps (t l v D u T e:ℤ):Prop where
  u0:0≤u
  T0:0≤T
  high:3*v≤e
- short:1000*t+1310*l≤308200000+1195*v
+ short:1000*t+1289*l≤308213000+1209*v
  syz:D+2*(l+u)+T≤2*t+4*l-4*v-5
  raw:e≤3*t-2097156+2*(D+2*(l+u)+T)
 structure Site (d h e n l u a r A B y s:ℤ):Prop where
@@ -75,7 +75,7 @@ namespace Caps
 variable {t l v D u T e:ℤ}
 private theorem unpack (b:Caps t l v D u T e) :
   0≤ t∧0≤ l∧0≤ v∧0≤ D∧0≤ u∧0≤ T∧3*v≤ e ∧
-  1000*t+1310*l≤308200000+1195*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
+  1000*t+1289*l≤308213000+1209*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
   e≤3*t-2097156+2*(D+2*(l+u)+T) :=
  ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 theorem smallWr (b:Caps t l v D u T e)
@@ -97,7 +97,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5500
 namespace Site
 variable {d h e n l u a r A B y s:ℤ}
@@ -587,7 +587,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
 open Polynomial B6401Params
 open scoped BigOperators Classical
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 4400
 section
 variable {F:Type*} [Field F] [CharP F 2]
@@ -694,7 +694,7 @@ local notation "K" => BinaryIRSProfile.Field
 private theorem caps {t l v D u T e A B s:ℤ}
  (b:Caps t l v D u T e) (top:2*T≤t+l)
  (da:4*A+T≤2*D+4*(l+u)+4*t) (db:4*B+T≤2*D+4*(l+u)+4*t-2097152)
- (an:0≤A) (bn:0≤B) (mark:954*t+1272*l+93*s≤301900000+1100*v):
+ (an:0≤A) (bn:0≤B) (mark:952*t+1268*l+86*s≤300860000+1111*v):
  max (8*B) (t+e+4*B)<2*(D+2*u) ∧
  max (8*B) (t+e+4*B)<4*(D+2*u+2*v-(2*e+2*s)) ∧
  5*A+3*B+4*e<6*(D+2*u)+14*v:=by
@@ -778,7 +778,7 @@ private theorem site_tri (i:K →+* F) (a E A B:F[X]) (μ:F)
   mult_pow x an,mult_mul x ln (pow_ne_zero 4 bn),mult_pow x bn] at hh
  norm_num only [Nat.cast_ofNat] at hh
  exact hh
-set_option maxHeartbeats 5700000 in
+set_option maxHeartbeats 1950000 in
 theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
   (pell:C μ*a*E=A^4+Ndom.map i*B^4)
@@ -787,7 +787,7 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (top:2*T≤t+(L.natDegree:ℤ))
   (ad:(a.natDegree:ℤ)≤t)
   (upper:4*(A.natDegree:ℤ)+T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
-  (mark:954*t+1272*(L.natDegree:ℤ)+93*(marked.card:ℤ)≤301900000+1100*v)
+  (mark:952*t+1268*(L.natDegree:ℤ)+86*(marked.card:ℤ)≤300860000+1111*v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
    3+mult x O≤mult x E∧mult x (Ndom.map i)=1∧1≤mult x a)

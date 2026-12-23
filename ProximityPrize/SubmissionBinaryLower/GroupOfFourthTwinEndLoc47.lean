@@ -10,7 +10,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -752,7 +752,7 @@ theorem twin47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (mid:D.gj 1≠0) (qn:q≠0)
-  (sh:1000*cost D+1310*(D.n0+D.n1)≤308200000+1195*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤308213000+1209*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Twin S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -875,7 +875,7 @@ theorem marked_site (n:v4 i x Ndom=1) (l:v4 i x (loc (low D))=0)
 namespace Frame
 variable {S:KerD45Syzygy D} {f:Frame S} (p:Panel f)
 variable [CharP F 2]
-set_option maxHeartbeats 2100000
+set_option maxHeartbeats 1950000
 theorem op_shift49 (f:Frame S) (y:K):
   op (D.gj 2) f.κ (Ndom*(D.gj 1*(S.R+delta S*C y)^2+
    (D.gj 2*(C y)^4+D.gj 1*(C y)^2+D.gj 0)*(delta S)^2)) =
@@ -1013,7 +1013,7 @@ theorem onSites [CharP F 2] (A B:K[X]) (h:f.H=A^2)
  ·split<;>omega
  ·intro n l a
   rw[if_pos (marked_site i x n l a)]
-theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:954*cost D+1272*(D.n0+D.n1)+93*(tags47 D).card≤301900000+1100*D.n3):
+theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤300860000+1111*D.n3):
   False:=by
  obtain ⟨hn,jn,rel⟩:=p.wr_consequence (p.wr_zero i)
  obtain ⟨A,h⟩:=(derivative_eq_zero_iff_sq _).mp f.hflat
@@ -1080,7 +1080,7 @@ private theorem kg_num {t l v D u T e a h w z c r tags:ℤ}
   (cd:c+D+2*u+T+5≤2*t+2*l) (rd:r≤ c)
   (hd:1048576≤ h) (hs:h≤ D+2*u+2*t+2*l)
   (wd:2*w≤ t+2*l+e)
-  (balance:954*t+1272*l+93*tags≤301900000+1100*v)
+  (balance:952*t+1268*l+86*tags≤300860000+1111*v)
   (zd:D+2*u+3*v≤ z+2*tags+2*e+2*l+r)
   (wz:2*w+D+2*c=2*(a+l+u+z+r)):False:=by
  rcases cap with ⟨_,_,_,_,_,_,_,_,_,_⟩
@@ -1112,7 +1112,7 @@ theorem smallW:2*f.W.natDegree≤cost D+2*(loc (low D)).natDegree+f.E.natDegree:
 theorem endDeg (nz:f.C0.derivative≠0)
   (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
   (wz:f.Δ*f.C0*f.W=C f.γ*D.gj 2*loc (low D)*loc (off S)*f.Z0*f.C0.derivative)
-  (balance:954*cost D+1272*(D.n0+D.n1)+93*(tags47 D).card≤301900000+1100*D.n3)
+  (balance:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤300860000+1111*D.n3)
   (zd:(delta S).natDegree+2*(loc (off S)).natDegree+3*D.n3≤ f.Z0.natDegree+2*(tags47 D).card+
    2*f.E.natDegree+2*(loc (low D)).natDegree+f.C0.derivative.natDegree):False:=by
  have ln:=loc_nonzero (low D)

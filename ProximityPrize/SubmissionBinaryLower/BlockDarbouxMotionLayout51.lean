@@ -4,7 +4,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
 open Polynomial
 open scoped Classical
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -115,7 +115,7 @@ theorem sees.move (a:sees P k i A) {Q:K[X]} (e:X^k∣Q-P):sees Q k i A:=
 abbrev lane (K:Type) [Field K] (M:Type) [AddCommGroup M] [Module K M]:=
   M→ₗ[K] BiPoly K
 abbrev Box (K:Type) [Field K] (M:Type) [AddCommGroup M] [Module K M]:=
-  Fin 5→Fin 2→lane K M
+  Fin 3→Fin 2→lane K M
 def scale (A:BiPoly K) (q:lane K M):lane K M where
  toFun:=fun u=>A*q u
  map_add':=by intro u v;rw[map_add,mul_add]
@@ -141,8 +141,7 @@ section
 def second (F:Box K M) (W:BiPoly K):Box K M:=
  fun i=> ![F i 0+scale W (F i 1),F i 1]
 def first (F:Box K M) (G:BiPoly K):Box K M:=
- fun i j=> ![F 0 j+scale G (F 1 j)+scale (G^2) (F 2 j)+scale (G^3) (F 3 j)+scale (G^4) (F 4 j),
-  F 1 j+scale (G^2) (F 3 j),F 2 j+scale G (F 3 j),F 3 j,F 4 j] i
+ fun i j=> ![F 0 j+scale (G^4) (F 1 j)+scale (G^8) (F 2 j),F 1 j,F 2 j] i
 def center (F:Box K M) (G W:BiPoly K):=first (second F W) G
 def smooth (F:Box K M):= ∀i j,square (F i j)
 variable {F:Box K M}
@@ -160,12 +159,9 @@ omit [FiniteDimensional K M] in
 theorem smooth.first (a:smooth F) (e:∃W:BiPoly K,A=W^2):smooth (Grove.first F A):=by
  intro i j
  fin_cases i
- ·exact ((((a 0 j).add ((a 1 j).scale e)).add ((a 2 j).scale (more e 2))).add
-   ((a 3 j).scale (more e 3))).add ((a 4 j).scale (more e 4))
- ·exact (a 1 j).add ((a 3 j).scale (more e 2))
- ·exact (a 2 j).add ((a 3 j).scale e)
- ·exact a 3 j
- exact a 4 j
+ ·exact ((a 0 j).add ((a 1 j).scale (more e 4))).add ((a 2 j).scale (more e 8))
+ ·exact a 1 j
+ exact a 2 j
 omit [FiniteDimensional K M] in
 theorem smooth.center (a:smooth F) (e:∃W:BiPoly K,A=W^2) (f:∃W:BiPoly K,B=W^2):
   smooth (Grove.center F A B):=(a.second f).first e
@@ -176,10 +172,10 @@ theorem twiceFirst (F:Box K M) (A B:BiPoly K):
   first (first F A) B=first F (A+B):=by
  funext i j
  ext1 u
- fin_cases i<;>simp[first,scale_apply,CharTwo.add_sq]
- ·rw[show (A+B)^4=A^4+B^4 by rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow],show (A+B)^3=(A+B)*(A^2+B^2) by rw[←CharTwo.add_sq];ring]
-  ring
- all_goals ring
+ fin_cases i<;>simp[first,scale_apply]
+ rw[show (A+B)^4=A^4+B^4 by rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow],
+    show (A+B)^8=A^8+B^8 by rw[show (8:ℕ)=2^3 by decide,add_pow_char_pow]]
+ ring
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem twiceSecond (F:Box K M) (A B:BiPoly K):
   second (second F A) B=second F (A+B):=by
@@ -201,7 +197,7 @@ theorem recenter (F:Box K M) (G W G' W':BiPoly K):
  rfl
 end
 section
-def need (m t r:ℕ) (i:Fin 5) (j:Fin 2):=m-(i.val*t+j.val*r)
+def need (m t r:ℕ) (i:Fin 3) (j:Fin 2):=m-(4*i.val*t+j.val*r)
 def target (F:Box K M) (P:K[X]) (k m t r:ℕ) (u:M):=
  ∀i j,sees P k (need m t r i j) (F i j u)
 variable {F:Box K M} {P Q:K[X]} {u:M} {k m t r:ℕ}
@@ -220,14 +216,10 @@ theorem target.first (a:target F P k m t r u) (e:sees P k t A):
   target (Grove.first F A) P k m t r u:=by
  intro i j
  fin_cases i
- ·exact ((((a 0 j).add ((e.mul (a 1 j)).weaken (by simp[need];omega))).add
-   (((e.pow 2).mul (a 2 j)).weaken (by simp[need];omega))).add
-   (((e.pow 3).mul (a 3 j)).weaken (by simp[need];omega))).add
-   (((e.pow 4).mul (a 4 j)).weaken (by simp[need];omega))
- ·exact (a 1 j).add (((e.pow 2).mul (a 3 j)).weaken (by simp[need];omega))
- ·exact (a 2 j).add ((e.mul (a 3 j)).weaken (by simp[need];omega))
- ·exact a 3 j
- exact a 4 j
+ ·exact ((a 0 j).add (((e.pow 4).mul (a 1 j)).weaken (by simp[need];omega))).add
+   (((e.pow 8).mul (a 2 j)).weaken (by simp[need];omega))
+ ·exact a 1 j
+ exact a 2 j
 omit [FiniteDimensional K M] in
 theorem target.chart (G W G' W':BiPoly K) (a:target (center F G W) P k m t r u)
   (e:X^k∣Q-P) (d:sees Q k t (G+G')) (f:sees Q k r (W+W')):
@@ -235,16 +227,16 @@ theorem target.chart (G W G' W':BiPoly K) (a:target (center F G W) P k m t r u)
  rw[←recenter F G W G' W']
  exact ((a.changed e).second f).first d
 def fee (m t r m' t' r':ℕ):=
- ∑i:Fin 5,∑j:Fin 2,tri (need m' t' r' i j-need m t r i j)
+ ∑i:Fin 3,∑j:Fin 2,tri (need m' t' r' i j-need m t r i j)
 theorem increment (F:Box K M) (sm:smooth F) (P:K[X]) (k m t r m' t' r':ℕ):
   Budget K (fee m t r m' t' r') (fun u=>
    target F P k m t r u→ target F P (k+1) m' t' r' u):=by
- let c (i:Fin 5) (j:Fin 2):=tri (need m' t' r' i j-need m t r i j)
- let a (i:Fin 5) (j:Fin 2) (u:M):=
+ let c (i:Fin 3) (j:Fin 2):=tri (need m' t' r' i j-need m t r i j)
+ let a (i:Fin 3) (j:Fin 2) (u:M):=
   sees P k (need m t r i j) (F i j u)→sees P (k+1) (need m' t' r' i j) (F i j u)
- have pay (i:Fin 5) (j:Fin 2):Budget K (c i j) (a i j):=
+ have pay (i:Fin 3) (j:Fin 2):Budget K (c i j) (a i j):=
   descent (F i j) P k _ _ (sm i j)
- have b (i:Fin 5):=Budget.all (n:=c i) (p:=a i) Finset.univ (fun j _=>pay i j)
+ have b (i:Fin 3):=Budget.all (n:=c i) (p:=a i) Finset.univ (fun j _=>pay i j)
  have d:=Budget.all (n:=fun i=>∑j,c i j) (p:=fun i u=>∀j∈Finset.univ,a i j u)
   Finset.univ (fun i _=>b i)
  exact d.map (fun u hu v i j=>hu i (Finset.mem_univ _) j (Finset.mem_univ _) (v i j))
@@ -375,7 +367,7 @@ end Sections51
 end
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -573,7 +565,7 @@ end Sections51
 end
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -593,17 +585,17 @@ structure Layout where
  W:ℕ
  M:ℕ
  L:ℕ
- n:Fin 5→Fin 2→ℕ
- P:Fin 5→Fin 2→ℕ
+ n:Fin 3→Fin 2→ℕ
+ P:Fin 3→Fin 2→ℕ
  wide:2*D≤ ws
  room:3*(W+3*D)≤2*L+12*D
- den: ∀j k,n j k+3*k.val+8*j.val≤ M
+ den: ∀j k,n j k+3*k.val+32*j.val≤ M
  fit: ∀j k,n j k*(ws-2*D)≤ P j k
- pay: ∀j k,2*P j k+2*M*D+j.val*W+k.val*R ≤
-    2*L+12*D+(13*j.val+5*k.val)*D
+ pay: ∀j k,2*P j k+2*M*D+4*j.val*W+k.val*R ≤
+    2*L+12*D+(52*j.val+5*k.val)*D
 namespace Layout
 variable (b:Layout)
-abbrev space (K:Type):=(j:Fin 5)→(k:Fin 2)→
+abbrev space (K:Type):=(j:Fin 3)→(k:Fin 2)→
  (l:Fin (b.n j k+1))→ Fin (b.P j k+1-l.val*(b.ws-2*b.D))→ K
 private theorem total {n D p:ℕ} (h:n*D≤ p):
   (∑ l:Fin (n+1),(p+1-l.val*D))=(n+1)*(p+1)-((n+1)*n/2)*D:=by
@@ -658,7 +650,7 @@ theorem stream_flat [CharP R 2] (a:Fin n→ R):(stream a).derivative=0:=by
 end
 namespace Layout
 variable (b:Layout)
-def base (j:Fin 5) (k:Fin 2):b.space K→ₗ[K] BiPoly K where
+def base (j:Fin 3) (k:Fin 2):b.space K→ₗ[K] BiPoly K where
  toFun:=fun u=> stream fun l=>stream (u j k l)
  map_add':=by
   intro u v
@@ -669,7 +661,7 @@ def base (j:Fin 5) (k:Fin 2):b.space K→ₗ[K] BiPoly K where
   rw[RingHom.id_apply,Move51.mulScalar]
   change stream (fun l=>stream (fun i=>c*u j k l i))=_
   simp only[stream_mul]
-variable (j:Fin 5) (k:Fin 2) (u:b.space K)
+variable (j:Fin 3) (k:Fin 2) (u:b.space K)
 theorem base_deg:(b.base j k u).natDegree≤2*b.n j k:=by
  exact stream_deg _
 theorem base_dx:dXBi (b.base j k u)=0:=by
@@ -682,8 +674,8 @@ theorem base_dx:dXBi (b.base j k u)=0:=by
   rw[Finset.sum_insert hl,dXBi_add,ih,add_zero]
   unfold A
   rw[dXBi_mul,dxC,stream_flat,map_zero,pow_mul',sqdx,zero_mul,mul_zero,add_zero]
-theorem base_price:price b.D b.ws b.R b.W (b.n j k) b.M j.val k.val b.L (b.base j k u):=by
- refine ⟨b.den _ _,?_⟩
+theorem base_price:price b.D b.ws b.R b.W (b.n j k) b.M (4*j.val) k.val b.L (b.base j k u):=by
+ refine ⟨by have:=b.den j k;omega,?_⟩
  intro l hl _
  let a:Fin (b.n j k+1):=⟨l,Nat.lt_succ_of_le hl⟩
  have eq:(b.base j k u).coeff (2*l)=stream (u j k a):=stream_coeff _ a
@@ -698,19 +690,19 @@ theorem base_price:price b.D b.ws b.R b.W (b.n j k) b.M j.val k.val b.L (b.base 
  rw[Nat.sub_sub,Nat.add_sub_add_right] at deg
  have s1:l≤ b.M:=by omega
  have s2:3*k.val≤ b.M-l:=by omega
- have s3:8*j.val≤ b.M-l-3*k.val:=by omega
+ have s3:8*(4*j.val)≤ b.M-l-3*k.val:=by omega
  have s4:b.D≤ b.ws:=by omega
  zify [hd.trans hi,m,s4,s1,s2,s3] at deg p ⊢
  linear_combination deg+p
-def pol (b:Layout) (r μ:K[X]) (j:Fin 5) (k:Fin 2):b.space K→ₗ[K] BiPoly K:=
- (turn r μ (b.n j k) (b.M-6*j.val-2*k.val)).comp (b.base j k)
-theorem clean (b:Layout) (r μ:K[X]) (j:Fin 5) (k:Fin 2) (u:b.space K):
+def pol (b:Layout) (r μ:K[X]) (j:Fin 3) (k:Fin 2):b.space K→ₗ[K] BiPoly K:=
+ (turn r μ (b.n j k) (b.M-24*j.val-2*k.val)).comp (b.base j k)
+theorem clean (b:Layout) (r μ:K[X]) (j:Fin 3) (k:Fin 2) (u:b.space K):
   dXBi (b.pol r μ j k u)=0∧(b.pol r μ j k u).derivative=0:=
  turn_flat _ _ _ _ _ (b.base_dx _ _ _)
-theorem deg (b:Layout) (r μ:K[X]) (j:Fin 5) (k:Fin 2) (u:b.space K):
+theorem deg (b:Layout) (r μ:K[X]) (j:Fin 3) (k:Fin 2) (u:b.space K):
   (b.pol r μ j k u).natDegree≤2*b.n j k:=
  turn_deg _ _ _ _ _
-theorem inject (b:Layout) (r μ:K[X]) (rn:r≠0) (j:Fin 5) (k:Fin 2) (u:b.space K)
+theorem inject (b:Layout) (r μ:K[X]) (rn:r≠0) (j:Fin 3) (k:Fin 2) (u:b.space K)
   (zero:b.pol r μ j k u=0):u j k=0:=by
  have h:=turn_inj r μ _ _ _ rn (b.base_deg j k u) (stream_flat _) zero
  funext l i
@@ -721,7 +713,7 @@ theorem inject (b:Layout) (r μ:K[X]) (rn:r≠0) (j:Fin 5) (k:Fin 2) (u:b.space 
  have e:=stream_coeff (u j k l) i
  rw[v,coeff_zero] at e
  exact e.symm
-def combined (b:Layout) (h f:BiPoly K) (r μ:K[X]) (j:Fin 5):
+def combined (b:Layout) (h f:BiPoly K) (r μ:K[X]) (j:Fin 3):
   b.space K→ₗ[K] BiPoly K where
  toFun:=fun u=>b.pol r μ j 0 u+R51 h f*b.pol r μ j 1 u
  map_add':=by intro a d;rw[map_add,map_add,mul_add];ring
@@ -729,4 +721,4 @@ def combined (b:Layout) (h f:BiPoly K) (r μ:K[X]) (j:Fin 5):
   intro a u
   rw[RingHom.id_apply,map_smul,map_smul,Move51.mulScalar,Move51.mulScalar,Move51.mulScalar];ring
 def family (b:Layout) (h f:BiPoly K) (r μ:K[X]):Five60 K (b.space K):=
- ⟨b.combined h f r μ 3,b.combined h f r μ 2,b.combined h f r μ 1,b.combined h f r μ 0,b.combined h f r μ 4⟩
+ ⟨b.combined h f r μ 1,b.combined h f r μ 0,b.combined h f r μ 2⟩

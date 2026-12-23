@@ -10,7 +10,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -216,7 +216,7 @@ theorem flux_nn (x:F) (z w:K):0≤l.flux60 x z w:=by
 theorem cheap49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
  {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
  (same:∀j∈U,∀k∈U,(l.L j).natDegree=(l.L k).natDegree) (x:F) (ht:0< v4 i x b.T):
- ∃A:K[X],A≠0∧g.t*l.triple60 hz∣A*p.FF z∧g.t*l.triple60 hz∣A*p.dd g z∧l.triple60 hz∣A ∧
+ ∃A:K[X],A≠0∧g.t*l.triple60 hz∣A*p.FF z∧g.t*l.triple60 hz∣A*p.dd g z∧l.triple60 hz^2∣A ∧
    1995*(4*v4 i x A+4*v4 i x (l.triple60 hz))≤1995*(2*v4 i x b.B+2*v4 i x r.l)
     +∑w∈U,l.flux60 x z w:=by
  obtain ⟨w,inj,su,lim,pay⟩:=choose_six49 U card (l.flux60 x z) (fun y=>v4 i x (l.L y)) (l.flux_nn x z)
@@ -234,8 +234,10 @@ theorem cheap49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
  refine ⟨_,mul_ne_zero a0 rn,ph _ (Or.inl rfl) w hw inj co R rd,
    ph _ (Or.inr rfl) w hw inj co R rd,?_,?_⟩
  ·have a:=b.common54 (l.sub hz) (l.sub hz)
-  have t:l.triple60 hz∣b.cross z (w 0):=
-   dvd_sub (dvd_mul_of_dvd_left a.1 _) (dvd_mul_of_dvd_right a.2 _)
+  have c:=b.common54 (l.sub hz) (l.sub (hw 0))
+  have t:l.triple60 hz^2∣b.cross z (w 0):=by
+   rw[sq]
+   exact dvd_sub (mul_dvd_mul a.1 c.2) (mul_dvd_mul c.1 a.2)
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left t _) _) _
  rw[vmul i x a0 rn,vmul i x (mul_ne_zero dn un) m0,vmul i x dn un,rv,uv]
  have c1:=b.extra60 (w 0) (l.sub (hw 0)) x ht

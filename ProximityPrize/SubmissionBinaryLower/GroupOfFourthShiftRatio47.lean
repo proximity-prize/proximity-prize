@@ -9,7 +9,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -127,7 +127,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -175,7 +175,7 @@ end Project
 variable {k den mid:ℕ} (p:f.Bands k den mid)
 include a p in
 theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (wide:f.Wider)
-  (bn: ∀z∈S,f.b z≠0) (pick:4*k+p.r.l.natDegree≤1048577+den∧k+p.r.l.natDegree≤346300):False:=by
+  (bn: ∀z∈S,f.b z≠0) (pick:4*k+p.r.l.natDegree≤1048577+den∧k+p.r.l.natDegree≤349771):False:=by
  obtain ⟨l⟩:=a.link
  by_cases flat:(a.p false*a.p true).derivative=0
  ·have fl:=a.flat_of flat

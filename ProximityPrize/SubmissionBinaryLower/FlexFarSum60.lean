@@ -46,7 +46,7 @@ open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
 variable {s:KerD45Syzygy D} {r U:K[X]}
 local notation "ordK("x","P")" => rootMultiplicity x (μ P)
 open Twin (unit60)
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 2000000
 variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem finiteFarOne60
@@ -55,7 +55,7 @@ theorem finiteFarOne60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1):
   t.excess60 (some x)+(if x∈remote60 D r T then (1:ℝ) else 0)≤(if x∈lowSet D then lowBase60 t.tier.e else 0)+
-   (33*(ordK(x,U):ℝ)+48*ordK(x,T)-26*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q))+(ordK(x,m.q):ℝ)/3:=by
+   (34*(ordK(x,U):ℝ)+50*ordK(x,T)-33*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q))+(ordK(x,m.q):ℝ)/3:=by
   have fee:=t.finiteShare60 NL sd m tp rn aux x hx
   split
   case isFalse=>exact add_le_add fee (by positivity)
@@ -92,7 +92,7 @@ theorem finiteFar60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   let S:=t.W.filter (fun x=>¬token D (some x)=1)
   ∃C₁:ℕ,(∑x∈S,t.excess60 (some x))+(remote60 D r T).card≤lowBase60 t.tier.e*D.n1+
-   33*U.natDegree+48*T.natDegree-26*r.natDegree+unit60 t.tier.e*(C₁:ℝ)+(C₁:ℝ)/3 ∧
+   34*U.natDegree+50*T.natDegree-33*r.natDegree+unit60 t.tier.e*(C₁:ℝ)+(C₁:ℝ)/3 ∧
    earmark D T r U+C₁+
    (∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2))
    ≤f.E.natDegree+2*f.C0.natDegree:=by

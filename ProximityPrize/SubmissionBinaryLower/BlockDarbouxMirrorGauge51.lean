@@ -8,7 +8,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 open scoped Classical BigOperators
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -36,8 +36,8 @@ def speed51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) :=
 def weight51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) (plan:Bool) :=
  Darboux51.Sections51.Grove.earned plan (hit51 D P Q v) (r51 D P Q v) (speed51 D P Q B v)
 def area51 (S:KerD45Syzygy D) (i:I):ℕ :=
- (if D.k i=0 then 2173 else if D.k i=1 then 3006 else
-  if D.k i=3 then 6538 else if i∈off S then 4713 else 4545)
+ (if D.k i=0 then 1260 else if D.k i=1 then 1324 else
+  if D.k i=3 then 2533 else if i∈off S then 1852 else 1755)
 def bounty51 (S:KerD45Syzygy D) (v:L):ℕ :=
  if e:∃i:I,x i=v then area51 S e.choose else 0
 theorem bounty_grid (S:KerD45Syzygy D) (i:I):bounty51 S (x i)=area51 S i:=by
@@ -220,8 +220,8 @@ theorem one_site (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (B:�
   (graph:∀j∈U,eval₂RingHom φ (φ (P j)/φ (Q j)) D.f0 =
      eval₂RingHom φ (φ (P j)/φ (Q j)) D.f1*d.d1 (φ (P j)/φ (Q j)))
   (load:Draw51 dL):
-  ∃a:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L,4*(a false).cost+21*(a true).cost≤
-   25*(bounty51 S v+120*rootMultiplicity v (resultant47 D)) ∧
+  ∃a:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L,13*(a false).cost+12*(a true).cost≤
+   25*(bounty51 S v+64*rootMultiplicity v (resultant47 D)) ∧
     ∀j∈U,works51 D (P j) (Q j) B v a dL:=by
   obtain ⟨grid,z,hh,stamp⟩:=target D v
   obtain ⟨g,an,hp,rn,e,gf,gh,b⟩:=chart51 ct v z U P Q B qn c cap
@@ -308,7 +308,7 @@ theorem fill (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (B:ℕ)
      eval₂RingHom φ (φ (P j)/φ (Q j)) D.f1*d.d1 (φ (P j)/φ (Q j)))
   (load:Draw51 dL):
   ∃F:Bool→ Patch51,
-   4*(F false).cost+21*(F true).cost≤25*∑v∈W,(bounty51 S v+120*rootMultiplicity v (resultant47 D)) ∧
+   13*(F false).cost+12*(F true).cost≤25*∑v∈W,(bounty51 S v+64*rootMultiplicity v (resultant47 D)) ∧
    (∀j∈U,∀v∈W,earns51 D (P j) (Q j) B v) ∧
    (∀j∈U,∀plan,(F plan).provided D.f1 D.f0 r dL (φ (P j)/φ (Q j))
     (∑v∈W,weight51 D (P j) (Q j) B v plan) (∑v∈W,speed51 D (P j) (Q j) B v)):=by
@@ -394,7 +394,7 @@ end Crop51
 end
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index

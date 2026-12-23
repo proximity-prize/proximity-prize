@@ -16,7 +16,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -38,11 +38,11 @@ def cohort53 {α β:Type} [DecidableEq β] (W:Finset α) (tag:α→β) (gap mass
   ∃cohortSet⊆W,90000010000<(cohortSet.image tag).card∧(∀y∈cohortSet,c≤gap y)∧(∀y∈cohortSet,mass y≤l+9)
 theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card)
-  (wh:g.WF≤5578391)
+  (wh:g.WF≤5579164)
   (side:AbSide47 x p B) (pa:Span47.Param47 S 84 f.a)
   (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
   let D:=(x.d u.z u.hz.mem).D
-  D.n0+D.n1+D.n3≤51483∧D.n0+Tloss47 D v.t≤5830 ∧
+  D.n0+D.n1+D.n3≤55312∧D.n0+Tloss47 D v.t≤6260 ∧
   AlphaTerminalLog6430.Ledger52 D v.t (p.r u.z).natDegree U.natDegree (excess v u.z) (p.r u.z) U
    (fun l c=>c≤(p.r u.z).natDegree∧cohort53 W u.tag47 (fun y=>(Motion48.gap u y).natDegree) (Motion48.mass g Az) l c) true:=by
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0< W.card)
@@ -193,8 +193,8 @@ theorem free_zero60 (x:Pin f w g P Az) {s:ℕ}
  rw[mul_comm _ c,←e,add_assoc,CharTwo.add_self_eq_zero,add_zero,mul_comm]
 end
 section
-def shift60 (hq:q=1∨q=2) (F n j:ℕ):
- Motion L (crate F n j (p.r u.z).natDegree):=by
+def shift60 (hq:q=1∨q=2) (F n j reg n3:ℕ):
+ Motion L (crate F n j (p.r u.z).natDegree reg n3):=by
  have v0:v.V.natDegree≤1048575+((p.r u.z).natDegree+v.t.natDegree+excess v u.z):=by
   unfold excess wY
   omega
@@ -203,8 +203,8 @@ def shift60 (hq:q=1∨q=2) (F n j:ℕ):
    natDegree_map_le.trans (Motion48.valence u hq).1,natDegree_map_le.trans (Motion48.valence u hq).2,
    natDegree_map_le.trans (natDegree_mul_le.trans (Nat.le_add_right _ _)),
    natDegree_map_le.trans ((natDegree_C_mul_le _ _).trans v0),natDegree_map_le.trans v0⟩
-theorem shift_works60 (hq:q=1∨q=2) (F n j:ℕ) (ad:u.Admit B g a):
- let N:=u.shift60 hq F n j
+theorem shift_works60 (hq:q=1∨q=2) (F n j reg n3:ℕ) (ad:u.Admit B g a):
+ let N:=u.shift60 hq F n j reg n3
  let G:=(Motion48.gap u a).map μ
  G∣N.cut (μ (a^q))∧IsCoprime G N.u∧IsCoprime G N.v ∧
  G∣N.v*((w.P a).map μ)-N.num (μ (a^q)):=by
@@ -317,7 +317,7 @@ theorem shape60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  (pa:Span47.Param47 S 84 f.a) (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z))
  (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
  (pay:Account60 (x.d u.z u.hz.mem).D (p.r u.z) v.t U (excess v u.z)):
- ∃E⊆W,W.card≤E.card+4633470514830000∧∃(H:Finset K) (A R:K→ K[X]) (G:K[X]) (ρ:K→ K),
+ ∃E⊆W,W.card≤E.card+4978080553120000∧∃(H:Finset K) (A R:K→ K[X]) (G:K[X]) (ρ:K→ K),
  Graph47 (x.d u.z u.hz.mem).D H A R (p.r u.z) v.t U G (excess v u.z) (1040+2097152) ∧
  ∀a∈E,ρ a∈H∧u.Express60 A R a (ρ a):=by
  have pick (t:RatK) (h:t∈W.image u.tag47):∃y∈W,u.tag47 y=t:=Finset.mem_image.mp h
@@ -389,15 +389,15 @@ theorem close_affine60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  (avoid:∀a∈E,∀o∈b.active60 M,zmap o (p.r a)≠0)
  (clear:∀a∈E,∀i∈zeros60 g,¬u.wrong60 x i a)
  (room:b.Room60 M) (big:1000000000≤E.card):
- FamilyPayment u₀ u₁ q E P Az (3650000000000000000*q):=by
+ FamilyPayment u₀ u₁ q E P Az (4270000000000000000*q):=by
  let d:=x.d u.z u.hz.mem
  obtain ⟨f₁,f₂,pmark,across⟩:=u.place60 x hq ch all sz b real avoid
- let N:=u.shift60 hq (b.funds M) d.D.n0 (Tloss47 d.D v.t)
+ let N:=u.shift60 hq (b.funds M) d.D.n0 (Tloss47 d.D v.t) (Sphere47.regular d.D).card d.D.n3
  let p₀:=b.marks60 f₁ f₂ u₀ u₁ M
- have enough:Affine60.bill p₀*((b.box60 M).T+1)+N.m*(N.m+1)*(N.cap+1)<2*Fintype.card (Col (b.box60 M)):=
-   b.price60 ground f₁ f₂ u₀ u₁ (zeros_card60 d) room
+ have enough:Affine60.billT (b.box60 M).T p₀+Fintype.card (TriangleW N.m N.cap (b.box60 M).w)<Fintype.card (Col (b.box60 M)):=
+   b.price60 ground f₁ f₂ u₀ u₁ graph.clear (x.kcap u.z u.hz.mem) (zeros_card60 d) room
  have size:q*(b.box60 M).T<Fintype.card K:=by
-  change q*200000000<_
+  change q*364799000<_
   have:=Finset.card_le_univ E
   omega
  have hit (c:Col (b.box60 M)→ L) (ok:Meets p₀ c) (tests:Affine60.tests c N.matrix) (a:K) (ha:a∈E):
@@ -419,20 +419,44 @@ theorem close_affine60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
    ·exact (Finset.mem_filter.mp l).1
    exact u.site_hit60 x hq ad sz i l
   rw[←(x.d a ad.good.mem).message,←x.msg a ad.good.mem]
-  obtain ⟨cut,cu,cv,gap⟩:=u.shift_works60 hq (b.funds M) d.D.n0 (Tloss47 d.D v.t) ad
+  obtain ⟨cut,cu,cv,gap⟩:=u.shift_works60 hq (b.funds M) d.D.n0 (Tloss47 d.D v.t) (Sphere47.regular d.D).card d.D.n3 ad
   refine b.sweep60 ground f₁ f₂ u₀ u₁ N rfl ck ok tests ((Motion48.gap u a).map μ)
    (natDegree_map_le.trans (w.pd _ ad.good.mem)) cut cu cv gap
    (fun o ho=>u.pole_clear60 a o (avoid a ha o ho)) ?_
   rw[natDegree_map]
   exact (u.label_budget60 x hq ch all sz pay graph b ground (sub ha) hi ex nd).2
  obtain ⟨Q,n,deg,ht,wt,van,mark⟩:=Affine60.gate p₀ N q (by omega) enough size E P hit
- refine b.pay60 hq ?_ room n deg ht wt van ?_
- ·intro a ha
-  let d':=x.d a (all _ (sub ha)).good.mem
-  rw[←d'.fitSet]
-  exact d'.D.hAz_card
- intro i hi
- exact mark _ _ _ _ (b.insured60 ground f₁ f₂ u₀ u₁ pmark i hi)
+ have disj:Disjoint (zeros60 g) (oneLive60 d.D v.t):=by
+  refine Finset.disjoint_left.mpr fun i h0 h1=>?_
+  have hk0:d.D.k i=0:=by rw[d.orders];exact (Finset.mem_filter.mp h0).2
+  have hk1:d.D.k i=1:=(Finset.mem_filter.mp h1).2.1
+  omega
+ refine b.pay60 hq room (zeros60 g) (zeros_card60 d) disj n deg ht wt van ?_ ?_ ?_
+ ·intro i hi
+  exact mark _ _ _ _ (b.insured0_60 f₁ f₂ u₀ u₁ i hi)
+ ·intro i hi
+  obtain ⟨k,hk,hj⟩:=b.insured1_60 ground f₁ f₂ u₀ u₁
+    (fun j hj=>pmark j (.inr ⟨(Finset.mem_filter.mp hj).2.2,.inl (Finset.mem_filter.mp hj).2.1⟩)) i hi
+  exact hk.trans (mark _ _ _ _ hj)
+ ·intro i h0 h1
+  have hcap:d.D.k i≤3:=x.kcap u.z u.hz.mem i
+  have hk0:d.D.k i≠0:=fun h=>h0 (Finset.mem_filter.mpr ⟨Finset.mem_univ _,by rw[←d.orders];exact h⟩)
+  by_cases hk1:d.D.k i=1
+  ·have htz:v.t.eval (BinaryIRSProfile.domain i)=0:=by
+    by_contra htn
+    exact h1 (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hk1,htn⟩)
+   have hj:=mark _ _ _ _ (b.insuredJ_60 f₁ f₂ u₀ u₁ i (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hk1,htz⟩))
+   exact (show 14100≤20000 by decide).trans hj
+  by_cases hk2:d.D.k i=2
+  ·exact mark _ _ _ _ (b.insured60 ground f₁ f₂ u₀ u₁
+     (fun j hj=>pmark j (.inl (Finset.mem_filter.mp hj).2)) i
+     (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hk2⟩))
+  have hk3:d.D.k i=3:=by omega
+  have htn:v.t.eval (BinaryIRSProfile.domain i)≠0:=graph.clear i (by change 2≤d.D.k i;omega)
+  have hj:=mark _ _ _ _ (b.insured3_60 ground f₁ f₂ u₀ u₁
+    (fun j hj=>pmark j (.inr ⟨graph.clear j (by have:=(Finset.mem_filter.mp hj).2;omega),.inr (Finset.mem_filter.mp hj).2⟩)) i
+    (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hk3⟩) htn)
+  exact (show 14100≤20000 by decide).trans hj
 end
 section
 theorem direct60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
@@ -441,7 +465,7 @@ theorem direct60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
  (pay:Account60 (x.d u.z u.hz.mem).D (p.r u.z) v.t U (excess v u.z))
  (no:∀a∈W,¬Motion48.Bill u x U (excess v u.z) a):
- ∃E⊆W,W.card≤E.card+5000000000000000∧FamilyPayment u₀ u₁ q E P Az (3650000000000000000*q):=by
+ ∃E⊆W,W.card≤E.card+5000000000000000∧FamilyPayment u₀ u₁ q E P Az (4270000000000000000*q):=by
  by_cases big:5000000000000000≤W.card
  case neg=>exact ⟨W,Finset.Subset.refl _,by omega,small_payment47 (by omega)⟩
  have sz:6≤W.card:=by omega
@@ -494,8 +518,8 @@ theorem pickG48 (price:LayerPrice48) (finance:LinearJet.Pencil.Funding48)
   (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (side:SideG x p B)
   (pa:Span47.Param47 S 84 f.a) (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z)):
-  ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (3650000000000000000*q) ∧
-   ∃A⊆W\E,W.card≤ A.card+E.card+1350000000000000000 ∧
+  ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (4270000000000000000*q) ∧
+   ∃A⊆W\E,W.card≤ A.card+E.card+1335000000000000000 ∧
     (A.image u.tag47).card≤90000010000:=by
  obtain ⟨U,V,hu,ur0,hc⟩:=separate (p.r u.z) (j.h u.z) (j.hn u.z u.hz.mem) _ u.hz.hw
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0< W.card)
@@ -526,7 +550,7 @@ theorem pickG48 (price:LayerPrice48) (finance:LinearJet.Pencil.Funding48)
   exact Finset.mem_sdiff.mpr ⟨sm h,fun e=>(Finset.mem_sdiff.mp (subE e)).2 h⟩
  rw[Finset.card_sdiff_of_subset sm] at sizeE
  have aw:∀z∈M,u.Admit B g z:=fun _ h=>all _ (sm h)
- have first:∀Lw⊆M,Set.InjOn u.tag47 Lw→Lw.card≤138000000000000000:=by
+ have first:∀Lw⊆M,Set.InjOn u.tag47 Lw→Lw.card≤148300000000000000:=by
   intro Lw sub inj
   by_cases big:6≤ Lw.card
   ·exact (u.g_small48 x hq ch pa (fun _ h=>aw _ (sub h)) big inj hu ur hc led.bounds.1 (fun _ h=>fee _ (sub h))).trans (by decide)
@@ -534,13 +558,13 @@ theorem pickG48 (price:LayerPrice48) (finance:LinearJet.Pencil.Funding48)
  obtain ⟨A,sa,sn,im⟩:=collisionAffine48 price x hq u ch M aw bad first
  exact ⟨E,subE.trans Finset.sdiff_subset,pay,A,sa.trans subM,by omega,im⟩
 private theorem splitCohort53 {α β:Type} [DecidableEq α] [DecidableEq β]
-  (W:Finset α) (tag:α→β) (gap mass:α→ℕ) (bound:∀y∈W,mass y≤5830):
+  (W:Finset α) (tag:α→β) (gap mass:α→ℕ) (bound:∀y∈W,mass y≤6260):
   ∃U⊆W,(∀y∈U,cohort53 W tag gap mass (mass y) (gap y)) ∧
      ((W\U).image tag).card≤100000000000000:=by
  let U:=W.filter fun y=>cohort53 W tag gap mass (mass y) (gap y)
  refine ⟨U,Finset.filter_subset _ _,fun _ h=>(Finset.mem_filter.mp h).2,?_⟩
  let H (i:ℕ):=(W\U).filter fun y=>mass y/10=i
- have small (i:ℕ) (hi:i∈Finset.range 584):((H i).image tag).card≤90000010000:=by
+ have small (i:ℕ) (hi:i∈Finset.range 627):((H i).image tag).card≤90000010000:=by
   by_contra! hm
   obtain ⟨y,hy,le⟩:=Finset.exists_min_image (H i) gap
    (Finset.card_pos.mp (lt_of_lt_of_le (lt_trans (by decide) hm) Finset.card_image_le))
@@ -551,7 +575,7 @@ private theorem splitCohort53 {α β:Type} [DecidableEq α] [DecidableEq β]
   intro z hz
   have he:mass z/10=i:=(Finset.mem_filter.mp hz).2
   omega
- have sub:(W\U).image tag⊆(Finset.range 584).biUnion fun i=>(H i).image tag:=by
+ have sub:(W\U).image tag⊆(Finset.range 627).biUnion fun i=>(H i).image tag:=by
   intro v hv
   obtain ⟨y,hy,rfl⟩:=Finset.mem_image.mp hv
   have:=bound y (Finset.mem_sdiff.mp hy).1
@@ -562,8 +586,8 @@ private theorem splitCohort53 {α β:Type} [DecidableEq α] [DecidableEq β]
  exact (Finset.card_le_card sub).trans (Finset.card_biUnion_le.trans (up.trans (by decide)))
 private theorem addSmallTags52 {α β:Type} [DecidableEq α] [DecidableEq β]
   {M R:Finset α} {tag:α→β} (small:(R.image tag).card≤100000000000000)
-  (first:∀A⊆M,Set.InjOn tag A→A.card≤137900000000000000):
-  ∀A⊆M∪R,Set.InjOn tag A→A.card≤138000000000000000:=by
+  (first:∀A⊆M,Set.InjOn tag A→A.card≤148200000000000000):
+  ∀A⊆M∪R,Set.InjOn tag A→A.card≤148300000000000000:=by
  intro A sub inj
  have h:=first (A∩M) Finset.inter_subset_right
   (fun _ hx _ hy=>inj (Finset.mem_inter.mp hx).1 (Finset.mem_inter.mp hy).1)
@@ -581,9 +605,9 @@ private theorem joinByGap52 {α β:Type} [DecidableEq α] [DecidableEq β]
   {M E U W:Finset α} {tag:α→β} (incl:U⊆W) (inclE:E⊆U) (inclM:M⊆U\E)
   (size:U.card≤M.card+E.card+31000000)
   (small:((W\U).image tag).card≤100000000000000)
-  (first:∀A⊆M,Set.InjOn tag A→A.card≤137900000000000000):
+  (first:∀A⊆M,Set.InjOn tag A→A.card≤148200000000000000):
   ∃joined⊆W\E,W.card≤joined.card+E.card+31000000 ∧
-   ∀A⊆joined,Set.InjOn tag A→A.card≤138000000000000000:=by
+   ∀A⊆joined,Set.InjOn tag A→A.card≤148300000000000000:=by
  refine ⟨M∪(W\U),?_,?_,addSmallTags52 small first⟩
  ·intro y hy
   rcases Finset.mem_union.mp hy with a|a
@@ -601,15 +625,15 @@ theorem pickA48 (price:LayerPrice48)
   (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (side:AbSide47 x p B)
   (pa:Span47.Param47 S 84 f.a) (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z)):
-  ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (3650000000000000000*q) ∧
-   ∃A⊆W\E,W.card≤ A.card+E.card+1350000000000000000 ∧
+  ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (4270000000000000000*q) ∧
+   ∃A⊆W\E,W.card≤ A.card+E.card+1335000000000000000 ∧
     (A.image u.tag47).card≤90000010000:=by
  by_cases many:90000010000<(W.image u.tag47).card
  case neg=>
   refine ⟨∅,Finset.empty_subset _,?_,W,by simp,by omega,le_of_not_gt many⟩
   exact ⟨∅,0,fun _=>∅,fun _=>0,fun i=>Fin.elim0 i,Finset.empty_subset _,fun i=>Fin.elim0 i,by simp⟩
  obtain ⟨U,V,hu,ur0,hc⟩:=separate (p.r u.z) (j.h u.z) (j.hn u.z u.hz.mem) _ u.hz.hw
- have wh:g.WF≤5578391:=by
+ have wh:g.WF≤5579164:=by
   obtain ⟨_,input⟩:=side.1 u.z u.hz.mem
   have gg:=(input.narrow).1
   rw[(x.d u.z u.hz.mem).weight] at gg
@@ -619,7 +643,7 @@ theorem pickA48 (price:LayerPrice48)
  obtain ⟨sm,lo,led⟩:=u.ab_ledger49 x hq ch all sz wh side pa hu ur hc
  let d:=x.d u.z u.hz.mem
  have cap:∀i,g.k i≤3:=fun i=>by rw[←d.orders];exact x.kcap u.z u.hz.mem i
- have bound (y:K) (_:y∈W):Motion48.mass g Az y≤5830:=by
+ have bound (y:K) (_:y∈W):Motion48.mass g Az y≤6260:=by
   apply ((Motion48.mass_low (g:=g) (y:=y) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge).trans
   exact (Nat.le_add_right _ _).trans lo
  obtain ⟨Low,lowSub,lowCut,small⟩:=splitCohort53 W u.tag47 (fun y=>(Motion48.gap u y).natDegree)
@@ -628,10 +652,10 @@ theorem pickA48 (price:LayerPrice48)
   (fun y h=>⟨u.gapBound52 (all y (lowSub h)).mem,lowCut y h⟩)
   (fun y h=>gap52 y (lowSub h)) (fun y h=>all y (lowSub h)) pa rfl
  have mW:M⊆W:=subM.trans (Finset.sdiff_subset.trans lowSub)
- have first:∀Lw⊆M,Set.InjOn u.tag47 Lw→Lw.card≤137900000000000000:=by
+ have first:∀Lw⊆M,Set.InjOn u.tag47 Lw→Lw.card≤148200000000000000:=by
   intro Lw sub inj
   by_cases big:6≤ Lw.card
-  ·exact u.g_small48 x hq ch pa (fun _ h=>all _ (mW (sub h))) big inj hu ur hc led.room (fun _ h=>fee _ (sub h))
+  ·exact u.g_small48 x hq ch pa (fun _ h=>all _ (mW (sub h))) big inj hu ur hc (led.room.trans (by decide)) (fun _ h=>fee _ (sub h))
   omega
  obtain ⟨joined,sy,ny,iy⟩:=joinByGap52 lowSub subE subM ms small first
  have yW:joined⊆W:=sy.trans Finset.sdiff_subset

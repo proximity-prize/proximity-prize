@@ -136,38 +136,41 @@ theorem eights50 (n:ℕ):(∑k∈Finset.range (8*n),(k+1)/8)+3*n=4*n*n:=by
    omega
   rw[v]
   nlinarith only[ih]
-theorem col_count (d:ℕ):Fintype.card (Col50 2072 13537 d)=71354068*d:=by
+theorem col_count (d:ℕ):Fintype.card (Col50 2200 13537 d)=76761722*d:=by
  unfold Col50
  rw[Fintype.card_sigma]
  simp only[Fintype.card_fin,←Finset.sum_mul]
  apply congrArg (·*d)
- let f:=fun k:ℕ=>2*2072-steps50 2072 13537 k
+ let f:=fun k:ℕ=>2*2200-steps50 2200 13537 k
  rw[Fin.sum_univ_eq_sum_range f]
- change (∑k∈Finset.range (13538+(7048+1240)),f k)=_
- rw[Finset.sum_range_add,Finset.sum_range_add]
- have first:(∑k∈Finset.range 13538,f k)=13538*4144:=by
+ change (∑k∈Finset.range (13538+(7480+(3+1317))),f k)=_
+ rw[Finset.sum_range_add,Finset.sum_range_add,Finset.sum_range_add]
+ have first:(∑k∈Finset.range 13538,f k)=13538*4400:=by
   calc
-   _ = ∑_∈Finset.range 13538,4144:=Finset.sum_congr rfl fun k hk=>by
+   _ = ∑_∈Finset.range 13538,4400:=Finset.sum_congr rfl fun k hk=>by
     replace hk:=Finset.mem_range.mp hk
     unfold f steps50 bonus50;omega
    _=_:=by simp
- have last:(∑k∈Finset.range 1240,f (13538+(7048+k)))=0:=by
+ have mid3:(∑k∈Finset.range 3,f (13538+(7480+k)))=4:=by
+  simp only[Finset.sum_range_succ,Finset.sum_range_zero,zero_add]
+  unfold f steps50 bonus50;omega
+ have last:(∑k∈Finset.range 1317,f (13538+(7480+(3+k))))=0:=by
   apply Finset.sum_eq_zero
   intro k hk
   unfold f steps50 bonus50;omega
- have rest:(∑k∈Finset.range 7048,(f (13538+k)+(k+1)/2+(k+1-2088)/8))=7048*4144:=by
+ have rest:(∑k∈Finset.range 7480,(f (13538+k)+(k+1)/2+(k+1-2216)/8))=7480*4400:=by
   calc
-   _ = ∑_∈Finset.range 7048,4144:=Finset.sum_congr rfl fun k hk=>by
+   _ = ∑_∈Finset.range 7480,4400:=Finset.sum_congr rfl fun k hk=>by
     replace hk:=Finset.mem_range.mp hk
     unfold f steps50 bonus50;omega
    _=_:=by simp
- have ee:(∑k∈Finset.range 7048,(k+1-2088)/8)+3*620=4*620*620:=by
-  rw[show 7048=2088+8*620 by decide,Finset.sum_range_add,Finset.sum_eq_zero (s:=Finset.range 2088)
+ have ee:(∑k∈Finset.range 7480,(k+1-2216)/8)+3*658=4*658*658:=by
+  rw[show 7480=2216+8*658 by decide,Finset.sum_range_add,Finset.sum_eq_zero (s:=Finset.range 2216)
    (by intro k hk;replace hk:=Finset.mem_range.mp hk;omega),zero_add]
-  simp only[show ∀k,2088+k+1-2088=k+1 by intro k;omega]
-  exact eights50 620
+  simp only[show ∀k,2216+k+1-2216=k+1 by intro k;omega]
+  exact eights50 658
  rw[Finset.sum_add_distrib,Finset.sum_add_distrib] at rest
- have tt:(∑k∈Finset.range 7048,(k+1)/2)=3524*3524:=twos50 3524
+ have tt:(∑k∈Finset.range 7480,(k+1)/2)=3740*3740:=twos50 3740
  omega
 end Fixed
 end

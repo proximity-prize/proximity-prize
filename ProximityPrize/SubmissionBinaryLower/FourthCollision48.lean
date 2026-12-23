@@ -9,7 +9,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -54,7 +54,7 @@ def LayerPrice48:Prop:=
   ∀(U:Finset K) (P:K→ K[X]),Set.InjOn P U→(∀y∈U,(P y).natDegree≤1048575) →
   (∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0) →
   ∀(l:ℕ) (C:Finset I),(∀i∈C,D.k i=0)→
-   (∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1040)) →
+   (∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1040)) →
    C.card≤D.n0→∀B:ℕ,Coupon54 l C.card B→U.card≤B
 theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   (ch:Chosen u g B) (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card)
@@ -81,7 +81,7 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
  have graph: ∀y∈W,d.f0.eval (Q y)=d.f1.eval (Q y)*(Q y).derivative∧d.f1.eval (Q y)≠0:=
   fun y h=>u.shift_graph47 x ha (sv h) (move y h)
  let loss:=(u.bad47 x a).card
- have fits:∀y∈W,1478101≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
+ have fits:∀y∈W,1478021≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
   intro y hy
   refine le_trans ?_ ((u.shifted_fits47 x ha (sv hy) (all y (sub hy)).sn td (move y hy)).trans
    (Nat.add_le_add_left (mx y hy) _))
@@ -147,12 +147,12 @@ theorem widthBad51 (x:Pin f w g P Az) (hq:q=1∨q=2)
 theorem pool60 (x:Pin f w g P Az) (hq:q=1∨q=2)
   (bad:∀z∈S,BadOn6407 u₀ u₁ (Az z)) (ch:Chosen u g B)
   (all:∀y∈U,u.Admit B g y) (pool:(U.image u.tag47).card≤90000010000):
-  U.card≤4633470514830000:=by
+  U.card≤4978080553120000:=by
  by_cases sz:6≤U.card
  case neg=>omega
  have bound (j:RatK) (_:j∈U.image u.tag47):
-    (U.filter fun y=>u.tag47 y=j).card≤51483:=by
-  change (group u.tag47 U j).card≤51483
+    (U.filter fun y=>u.tag47 y=j).card≤55312:=by
+  change (group u.tag47 U j).card≤55312
   by_cases hit:2≤(group u.tag47 U j).card
   case neg=>omega
   obtain ⟨y,hy,mn⟩:=Finset.exists_min_image (group u.tag47 U j)
@@ -184,7 +184,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 6500000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -203,10 +203,10 @@ open Anchor47
 variable {B:K→ K[X]}
 open B6407Prefix.Sphere47
 private theorem counts54 (N:ℕ→ℕ) (c size:ℕ) (small:c≤850)
-  (first:N 1≤138000000000000000)
+  (first:N 1≤148300000000000000)
   (cover:∀n:ℕ,35≤n→c≤n→size≤2*N 1+5*N 3+28*N 8+(n-35)*N 36)
   (bill:∀m:ℕ,2≤m→∀z:ℕ,(∀l:ℕ,m*l≤c→Coupon54 l c z)→N m≤z):
-  size≤1310000000000000000:=by
+  size≤1330000000000000000:=by
  have p3:=bill 3 (by decide) 13490000000000000 (fun l h=>⟨_,ticket54_neg,by unfold Credit54;omega⟩)
  by_cases c0:c≤115
  ·have p8:=bill 8 (by decide) 8880000000000000 (fun l h=>⟨_,ticket54_0,by unfold Credit54;omega⟩)
@@ -242,8 +242,8 @@ private theorem counts54 (N:ℕ→ℕ) (c size:ℕ) (small:c≤850)
 theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   (u:v.Equiv w) (ch:Chosen u g B) (U:Finset K) (all:∀y∈U,u.Admit B g y)
   (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z))
-  (first:∀W⊆U,Set.InjOn u.tag47 W→W.card≤138000000000000000):
-  ∃D⊆U,U.card≤D.card+1310000000000000000∧(D.image u.tag47).card≤90000010000:=by
+  (first:∀W⊆U,Set.InjOn u.tag47 W→W.card≤148300000000000000):
+  ∃D⊆U,U.card≤D.card+1330000000000000000∧(D.image u.tag47).card≤90000010000:=by
  by_cases coll:Set.InjOn u.tag47 U
  ·have s:=first U (Finset.Subset.refl U) coll
   exact ⟨∅,Finset.empty_subset _,by simp;omega,by simp⟩
@@ -259,7 +259,7 @@ theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1�
  let C:=(u.drop50 g).card
  have bill:=u.collision_layer48 price x hq ch all sz td cap
  obtain ⟨R,sr,ir,cr,_⟩:=Layer47.select tag U 1 (fun _=>0)
- have ss:(Layer47.hits tag U 1).card≤138000000000000000:=by rw[←cr];exact first R sr ir
+ have ss:(Layer47.hits tag U 1).card≤148300000000000000:=by rw[←cr];exact first R sr ir
  by_cases small:C≤850
  ·have widths (n:ℕ) (hn:35≤n) (cn:C≤n) :=
    Layer47.charge54 tag U n hn (fun j h=>(u.widthBad51 x hq bad ch all sz td j h).trans cn)

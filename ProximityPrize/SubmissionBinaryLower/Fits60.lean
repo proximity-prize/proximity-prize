@@ -46,7 +46,7 @@ end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 section
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 1800000
 set_option maxRecDepth 6200
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.terminalSmall
 def Predicate0 (x:ℕ → ℚ):Prop:=((x 4)≥(0:ℚ))
@@ -105,15 +105,15 @@ end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.terminalSmall
 end
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open BetaKernel.Table B6430Wall1R
-set_option maxHeartbeats 18000000
+set_option maxHeartbeats 1800000
 def leadingObjective (x:ℕ → ℚ) (z:ℚ):ℚ :=
  (1000000*x 1+2486881*x 4+1243338*x 5-1104114*x 6-63521*z)/1000000
 def directObjective (x:ℕ → ℚ) (z:ℚ):ℚ :=
- (1000000*x 1+2501795*x 4+1250811*x 5-1061750*x 6-56231*z)/1000000
+ (1000000*x 1+2433406*x 4+1216641*x 5-1084205*x 6-67601*z)/1000000
 def evenObjective47 (x:ℕ → ℚ) (z:ℚ):ℚ :=
- (1000000*x 1+2411625*x 4+1205709*x 5-1110330*x 6-75537*z)/1000000
+ (1000000*x 1+2387289*x 4+1193553*x 5-1106580*x 6-79229*z)/1000000
 def terminalPrices (x:ℕ → ℚ) (z:ℚ):Prop :=
- 293804≤directObjective x z∨289850≤leadingObjective x z∨284766≤evenObjective47 x z
+ 288639≤directObjective x z∨290559≤leadingObjective x z∨283939≤evenObjective47 x z
 def qDegree (x:ℕ → ℚ):ℚ:=524288+(x 18-x 19)/2
 def uDegree (x:ℕ → ℚ):ℚ:=x 17+x 15-x 19
 def yDegree (x:ℕ → ℚ):ℚ:=x 15-2*x 19
@@ -184,7 +184,7 @@ end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 section
 -- site data common to all G. i = lowAllowance, b = orderOneCredit.
 namespace AstraLog6430
-set_option maxHeartbeats 5100000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 structure Site (i b v K r e w:ℤ):Prop where
  ii:0 ≤ i
@@ -357,10 +357,11 @@ end AstraLog6430
 end
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open BetaKernel.Table B6430Wall1R
-set_option maxHeartbeats 41000000
+set_option maxHeartbeats 1800000
 set_option maxRecDepth 8000
 def wall1RowII48 (x:ℕ → ℚ):Prop :=
- 198*524288-162*(qDegree x-524288)≤22*x 10+293*uDegree x-189*yDegree x+439*(x 4+x 5)-405*x 6
+ 198*524288-102*(qDegree x-524288)≤22*x 10+293*uDegree x-204*yDegree x+439*(x 4+x 5)-405*x 6 ∧
+ 396*524288-224*(qDegree x-524288)≤44*x 10+582*uDegree x-207*yDegree x+640*(x 4+x 5)-840*x 6
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
 namespace ProximityPrize.SubmissionBinaryLower.T60
@@ -373,7 +374,7 @@ inductive Bill (x:ℕ→ℚ) (z:ℚ):Prop where
  | f2 (row:0≤66*(x 10/2)+22*uDegree x-4*yDegree x-40*(qDegree x-x 14)-12*qDegree x+150*(x 4+x 5)-36*x 5-106*x 6+7*(x 8-z)+12*((x 18-x 19)/2+yDegree x/4)):Bill x z
  | f3 (row:0≤29*(x 10/2)+48*uDegree x-20*yDegree x-18*(qDegree x-x 14)-28*qDegree x+114*(x 4+x 5)-13*x 5-87*x 6+3*((x 18-x 19)/2+yDegree x/4)):Bill x z
  | zh (row:0≤30*(x 10/2)+51*uDegree x-21*yDegree x-18*(qDegree x-x 14)-30*qDegree x+100*(x 4+x 5)-100*x 6):Bill x z
- | uh (row:0≤18*(x 10/2)+21*uDegree x-9*yDegree x-6*(qDegree x-x 14)-17*qDegree x+87*(x 4+x 5)-36*x 5-46*x 6):Bill x z
+ | uh (row:0≤18*(x 10/2)+21*uDegree x-9*yDegree x-6*(qDegree x-x 14)-17*qDegree x+85*(x 4+x 5)-36*x 5-46*x 6):Bill x z
  | z3 (row:0≤146*(x 10/2)+52*uDegree x-18*yDegree x-50*(qDegree x-x 14)-72*qDegree x+396*(x 4+x 5)-124*x 5-196*x 6+4*(x 8-z)+36*((x 18-x 19)/2+yDegree x/4)):Bill x z
  | u3 (row:0≤120*(x 10/2)+115*uDegree x-45*yDegree x-80*(qDegree x-x 14)-59*qDegree x+400*(x 4+x 5)-92*x 5-276*x 6+6*(x 8-z)+19*((x 18-x 19)/2+yDegree x/4)+88*((x 18-x 19+yDegree x/4)/8)):Bill x z
  | ll (row:0≤44*(x 10/2)+44*uDegree x-24*yDegree x-9*(qDegree x-x 14)-43*qDegree x+120*(x 4+x 5)-6*x 5-106*x 6):Bill x z
@@ -434,7 +435,7 @@ theorem Account.zh (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
 theorem Account.uh (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:y≤0)
-  (pay:0≤18*k+21*(2*r+e)-9*e-6*(g-w)-17*g+12*d+87*i-36*b-46*v+5*y):Bill x z:=by
+  (pay:0≤18*k+21*(2*r+e)-9*e-6*(g-w)-17*g+12*d+85*i-36*b-46*v+5*y):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.uh
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -491,73 +492,89 @@ end ProximityPrize.SubmissionBinaryLower.T60
 section
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open BetaKernel.Table B6430Wall1R
-set_option maxHeartbeats 41000000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 open T60
+private theorem expense_cut_d0 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
+  (hz:z≤x 8)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6)
+  (cc:x 11-x 13-x 1+7/2-x 12/2≤0)
+  (direct:directObjective x z < 288639) (lead:leadingObjective x z < 290559) (even:evenObjective47 x z < 283939)
+  (log:Bill x z∨wall1RowII48 x):False:=by
+ simp only [directObjective, leadingObjective, evenObjective47] at direct lead even
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
+ unfold terminalSmall.Predicate0 at n0; unfold terminalSmall.Predicate1 at n1; unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8; unfold terminalSmall.Predicate9 at p9; unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11; unfold terminalSmall.Predicate12 at p12; unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14; unfold terminalSmall.Predicate15 at p15; unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17; unfold sRow qDegree at s
+ rcases log with h|h
+ ·cases h with
+  | sm log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | sp log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | f2 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | f3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | zh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | uh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | z3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | u3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | ll log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | e8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | d8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+ ·obtain ⟨h1,h2⟩:=h
+  unfold qDegree uDegree yDegree at h1 h2
+  linarith only[h1,h2,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+private theorem expense_cut_d1 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
+  (hz:z≤x 8)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6)
+  (c:terminalSmall.Predicate33 x) (p:terminalSmall.Predicate35 x)
+  (bb:4*(x 17+x 14-x 16)-4*x 1+2*x 13+x 12+11≤0)
+  (direct:directObjective x z < 288639) (lead:leadingObjective x z < 290559) (even:evenObjective47 x z < 283939)
+  (log:Bill x z∨wall1RowII48 x):False:=by
+ simp only [directObjective, leadingObjective, evenObjective47] at direct lead even
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
+ unfold terminalSmall.Predicate0 at n0; unfold terminalSmall.Predicate1 at n1; unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8; unfold terminalSmall.Predicate9 at p9; unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11; unfold terminalSmall.Predicate12 at p12; unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14; unfold terminalSmall.Predicate15 at p15; unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17; unfold sRow qDegree at s
+ unfold terminalSmall.Predicate33 at c; unfold terminalSmall.Predicate35 at p
+ rcases log with h|h
+ ·cases h with
+  | sm log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | sp log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | f2 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | f3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | zh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | uh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | z3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | u3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | ll log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | e8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | d8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+ ·obtain ⟨h1,h2⟩:=h
+  unfold qDegree uDegree yDegree at h1 h2
+  linarith only[h1,h2,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
 theorem expense_cut {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤308200000+1195*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤310170000+1142*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6)
   (log:Bill x z∨wall1RowII48 x):terminalPrices x z:=by
- unfold terminalPrices directObjective leadingObjective evenObjective47
+ unfold terminalPrices
  by_contra fail
  push Not at fail
  obtain ⟨direct,lead,even⟩:=fail
- have disj:=cut_disjunction row
- obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
- unfold terminalSmall.Predicate0 at n0
- unfold terminalSmall.Predicate1 at n1
- unfold terminalSmall.Predicate2 at n3
- unfold terminalSmall.Predicate8 at p8
- unfold terminalSmall.Predicate9 at p9
- unfold terminalSmall.Predicate10 at p10
- unfold terminalSmall.Predicate11 at p11
- unfold terminalSmall.Predicate14 at p14
- unfold terminalSmall.Predicate15 at p15
- unfold terminalSmall.Predicate17 at p17
- unfold sRow qDegree at s
- unfold terminalSmall.Predicate12 at p12
- unfold terminalSmall.Predicate13 at p13
- unfold terminalSmall.Predicate16 at p16
- rcases disj with cc | ⟨c,p,bb⟩
- ·rcases log with h|h
-  ·cases h with
-   | sm log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | sp log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | f2 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | f3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | zh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | uh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | z3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | u3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | ll log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | e8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-   | d8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  ·unfold wall1RowII48 qDegree uDegree yDegree at h
-   linarith only[h,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
- ·unfold terminalSmall.Predicate33 at c
-  unfold terminalSmall.Predicate35 at p
-  rcases log with h|h
-  ·cases h with
-   | sm log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | sp log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | f2 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | f3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | zh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | uh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | z3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | u3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | ll log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | e8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-   | d8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  ·unfold wall1RowII48 qDegree uDegree yDegree at h
-   linarith only[h,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+ rcases cut_disjunction row with cc | ⟨c,p,bb⟩
+ ·exact expense_cut_d0 row hz short39 tight42 cc direct lead even log
+ ·exact expense_cut_d1 row hz short39 tight42 c p bb direct lead even log
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 section
 open BetaKernel.Table B6430Wall1R
-set_option maxHeartbeats 3600000
+set_option maxHeartbeats 1800000
 set_option maxRecDepth 6200
 def EvenRow49 (A0 A1 V D0 U F W AA C0 JT:ℤ) (x:ℕ→ℚ) (z m db dt:ℚ):Prop:=
  2*(V*x 6-A0*(x 4+x 5)+A1*x 5)+2*(2*D0+U+W)*db+(2*D0+3*U-W)*dt ≤
@@ -644,23 +661,23 @@ end
 section
 open B6430Wall1R BetaKernel.Table
 section
-set_option maxHeartbeats 42000000
+set_option maxHeartbeats 1800000
 set_option maxRecDepth 6300
 structure Core48 (x:ℕ→ℚ) (z:ℚ):Prop where
  row:DegreeRows x
  hz:z≤x 8
- short39:1000*x 1+1310*(2*x 4+x 5)≤308200000+1195*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤310170000+1142*x 6
+ short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6
  cor:wall1Correction x
- op1:evenObjective47 x z<284766
- op2:leadingObjective x z<289850
- op3:directObjective x z<293804
+ op1:evenObjective47 x z<283939
+ op2:leadingObjective x z<290559
+ op3:directObjective x z<288639
 def Core48.still (x:ℕ→ℚ) (z:ℚ):=(wall1RowI x∧lossE x∧Grows48 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19)
  (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)) ∨
   (wall1RowIII x∧lossEven72 x∧EvenRows49 x z 0 0)
 end
 section
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 1800000
 set_option maxRecDepth 6200
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
@@ -681,12 +698,12 @@ structure Plain53 (x:ℕ→ℚ) (z:ℚ):Prop where
  p17:x 8+(x 15-2*x 19)+4*(x 10+x 14-(524288+(x 18-x 19)/2))+2097176≤9*x 1
  odd:2*x 18+1≤x 15
  s:4*x 6-2*x 5-3*x 4≤x 10+x 14-(524288+(x 18-x 19)/2)
- short39:1000*x 1+1310*(2*x 4+x 5)≤308200000+1195*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤310170000+1142*x 6
+ short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6
  cor:524288+(x 18-x 19)/2+2*(x 15-2*x 19)≤x 10/2+(x 17+x 15-x 19)+x 14+2*x 6+2*(x 4+x 5)
- op3:(1000000*x 1+2501795*x 4+1250811*x 5-1061750*x 6-56231*z)/1000000<293804
- op2:(1000000*x 1+2486881*x 4+1243338*x 5-1104114*x 6-63521*z)/1000000<289850
- op1:(1000000*x 1+2411625*x 4+1205709*x 5-1110330*x 6-75537*z)/1000000<284766
+ op3:(1000000*x 1+2433406*x 4+1216641*x 5-1084205*x 6-67601*z)/1000000<288639
+ op2:(1000000*x 1+2486881*x 4+1243338*x 5-1104114*x 6-63521*z)/1000000<290559
+ op1:(1000000*x 1+2387289*x 4+1193553*x 5-1106580*x 6-79229*z)/1000000<283939
  r0:52+8*x 11+16*x 17≤17*x 1+7*x 8+4*x 12+16*x 16
  r1:70+16*x 11+9*x 17+3*x 18≤22*x 1+3*x 8+15*x 12+13*x 13+6*x 16
  r2:9+2*x 11+x 17+x 18≤3*x 1+x 12+2*x 13
@@ -756,8 +773,8 @@ end
 end
 section
 structure Fits60 (x:ℕ→ℚ) (z:ℚ):Prop where
- low:x 4+x 5≤17000
- high:x 6≤16500
+ low:x 4+x 5≤17700
+ high:x 6≤16900
  den:217000≤z
  area:x 4+x 5+x 6≤22832
  size:4*x 1+5*(x 4+x 5)≤1048577+z
@@ -765,5 +782,5 @@ structure Fits60 (x:ℕ→ℚ) (z:ℚ):Prop where
  width:2*x 1+4*(x 4+x 5)<3*z
  range:x 1+3*(x 4+x 5)≤341000
  spread:4*(x 8-z)+6*(x 15-2*x 19)+8*x 14+8*(x 4+x 5)+12*(x 1+x 4+x 5)≤4194303+8*x 6
- volume:2*x 14+3*(x 15-2*x 19)+2*x 4+2*x 5≤105000
+ volume:2*x 14+3*(x 15-2*x 19)+2*x 4+2*x 5≤108000
  variation:2*x 10+4*(x 17+x 15-x 19)+x 14-5*(524288+(x 18-x 19)/2)+4*((x 18-x 19)/2)+10*(x 4+x 5)<4*x 6

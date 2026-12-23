@@ -165,7 +165,7 @@ theorem jet60 [IsAlgClosed F]
    z43clean (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x))
   (other: ∀ x ∉ s,H.rootMultiplicity x=0 →
    z43other (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x)):
-  2*s.card+2*ex+16*v+4*off≤8655+h∨93*s.card+32*(2*ex+16*v+4*off)≤35*h:=by
+  2*s.card+2*ex+16*v+4*off≤7180+h∨93*s.card+32*(2*ex+16*v+4*off)≤35*h:=by
  let clean:=s.filter fun x=> H.rootMultiplicity x=0
  let B:=H*z43_poly s
  let J:=(M*B).derivative
@@ -499,7 +499,7 @@ theorem z45_global {D:KerD45Data} (S:KerD45Syzygy D)
   (low:D.n1+h≤300000)
   (room:3*(D.W_F-5242874)+8*D.n0+16*D.n1+8*h<2097152+64*D.n3)
   (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3):
-  2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤8655+h ∨
+  2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤7180+h ∨
    93*D.n1+32*(2*nativeExceptional D+16*D.n3+4*outside.card)≤35*h:=by
  obtain ⟨H,hn,eq⟩:=z43_construct S mid cap R T normal
  have deg:H.natDegree≤ h:=by

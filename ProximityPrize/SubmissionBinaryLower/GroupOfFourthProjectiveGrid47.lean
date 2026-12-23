@@ -11,7 +11,7 @@ open B6401FactorBound (G_val)
 open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
 open B6407LowTangent
 open scoped Classical BigOperators
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -28,7 +28,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -314,7 +314,7 @@ open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -348,7 +348,7 @@ structure Graph47 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X]) (ix
  graph:∀y∈U,liftC D (P y) (S y*t)=0∧liftH D (P y) (S y*t)≠0
  rm:∀y∈U,∃M:K[X],liftH D (P y) (S y*t)=r^4*u*M∧IsCoprime M r
  tm:∀y∈U,∃M:K[X],liftH D (P y) (S y*t)=t^4*g*M∧IsCoprime M t
- many:∀y∈U,1479141≤(fitsProjective47 D (P y) (S y*t) t).card+loss
+ many:∀y∈U,1479061≤(fitsProjective47 D (P y) (S y*t) t).card+loss
  pair:∀y∈U,∀z∈U,y≠z→
   P y*S z+P z*S y≠0∧r∣P y*S z+P z*S y
 theorem grid_unit47 {p:K[X]} (h:IsCoprime p Ndom) (i:I) :
@@ -639,15 +639,27 @@ theorem at_grid (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (ht:t.eval (BinaryIRS
    10000^2*rootMultiplicity (x i) (resultant47 D)+3870250000+3229750000*three D i+200000*c ∧
   (i∈regular D → [y D i]∈d.d.keys∧d.d.wt [y D i]=70500∧∀j∈U,
    (70500:ℤ)^2≤d.value j [y D i]*d.value j [y D i]+4100000000*(getFit D P S t j i:ℤ)) ∧
+  ((D.k i=3 → [y D i]∈d.d.keys∧d.d.wt [y D i]=100000∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t) ∧
+   (D.k i=1 → [y D i]∈d.d.keys∧20250≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
   (∀j∈U,10000*ord (x i) (hval D P S t j)+40500*getFit D P S t j i+9500*three D i+c≤d.credit j ∧
     d.cnt j j+2*getFit D P S t j i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
   (∀j∈U,∀k∈U,j≠k→ d.cnt j k≤ ord (x i) (dif P S j k)):=by
  have qn (j:K) (hj:j∈U):(q t S j).eval (BinaryIRSProfile.domain i)≠0:=by
   rw[q,eval_mul]
   exact mul_ne_zero (grid_unit47 (a.base _ hj).2.2.1 i) ht
- obtain ⟨d,c,b,z,cz,un,cost,mark,earn⟩:=projective_cell49 ct i cap U P (q t S) qn a.graph
+ obtain ⟨d,c,b,z,cz,un,cost,mark,mark3,mark1,earn⟩:=projective_cell49 ct i cap U P (q t S) qn a.graph
  let w:Slot47:=⟨d,fun _=>True,fun j=>taylor (x i) (z j)⟩
- refine ⟨w,c,cz,cost,?_,?_,?_⟩
+ have fitOf (j:K) (hj:j∈U) (sc:w.scored j [y D i]):i∈fitsProjective47 D (P j) (S j*t) t:=by
+  have ev:(z j).eval (x i)=y D i:=by
+   have h:=sc.2
+   simp[keyMatches,w,coeff_zero_eq_eval_zero,taylor_apply] at h
+   exact h
+  have gh:=a.grid_hit i j ht hj un (earn j hj).1
+  unfold hit getFit flag at gh
+  rw[ite_eq_left ev] at gh
+  by_contra h
+  simp[h] at gh
+ refine ⟨w,c,cz,cost,?_,⟨fun h3=>⟨(mark3 h3).1,(mark3 h3).2,fitOf⟩,fun h1=>⟨(mark1 h1).1,(mark1 h1).2,fitOf⟩⟩,?_,?_⟩
  ·intro reg
   obtain ⟨key,wt⟩:=mark reg
   refine ⟨key,wt,?_⟩

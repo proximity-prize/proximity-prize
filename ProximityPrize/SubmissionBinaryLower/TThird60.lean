@@ -259,18 +259,18 @@ section
 lemma puh0 (st:Site i b v k r e w) (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k)
   (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zl : -(k-r+w)≤d∨k-r+w≤d) (hl : -2≤y)
   (tw : -((k-r+w+e)%4)≤y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*d+87*i-36*b-46*v+5*y:=by
+  0≤18*k+21*r-9*e-6*w-17*g+12*d+85*i-36*b-46*v+5*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  grind -ring
 lemma puh1 (st:Site i b v k r e w) (ge:4≤g) (dv8:g%8=0) (sep : -1≤d) (ve:v=1 → e=1)
   (gr:g≤r) (hl : -2≤y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*d+87*i-36*b-46*v+5*y:=by
+  0≤18*k+21*r-9*e-6*w-17*g+12*d+85*i-36*b-46*v+5*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  grind -ring
 lemma puh2 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (ve:v=1 → e=1)
   (vr:v=1 → 2≤r) (kn:k=r-w) (lg:g-d≤r+i)
   (tn:4*((e+a+2*g-w-r)/4)≤e+y∨4*((2*e+2*g-r-i+1)/8)≤e+y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*d+87*i-36*b-46*v+5*y:=by
+  0≤18*k+21*r-9*e-6*w-17*g+12*d+85*i-36*b-46*v+5*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have ere:e≤r:=by omega
  have ia:i≤1:=by omega
@@ -284,7 +284,7 @@ lemma puh2 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (ve:v=1 →
 lemma puh3 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (sep : -1≤d)
   (va:v=1 → a=1) (wm:w=2*g+a-r) (wp:5*w≤4*g+4*r-2*e+5*i+2) (hl : -2≤y)
   (tw : -((k-r+w+e)%4)≤y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*d+87*i-36*b-46*v+5*y:=by
+  0≤18*k+21*r-9*e-6*w-17*g+12*d+85*i-36*b-46*v+5*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have ere:e≤r:=by omega
  have ia:i≤1:=by omega
@@ -292,7 +292,15 @@ lemma puh3 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (sep : -1�
  have ex1:8≤g:=by omega
  by_contra! bad
  by_cases bc0:3*r-2*g-e≤-2
- ·by_cases bc1:i≤0<;>omega
+ ·by_cases bc1:i≤0
+  ·by_cases hv:v=1
+   ·have:=va hv;omega
+   ·omega
+  ·by_cases hv:v=1
+   ·have:=va hv;omega
+   ·by_cases hg1:g/8≤1
+    ·by_cases hre:(r-e)/2≤2 <;> omega
+    ·omega
  have bc1:3≤(r-e)/2:=by omega
  by_cases bc2:(g)/8≤1
  ·by_cases bc3:(k-r+w+e)/4≤2
@@ -473,7 +481,7 @@ theorem frf3 (ft:Frame 3 0 i b v k r e w g a z u n D) :
  exact pf33 st an ge dv8 sep wm wv wp
 theorem fruh (ft:Frame j 0 i b v k r e w g a z u n D) (hj:4≤j) (hl : -2≤y) (t : -((e+u)%4)≤y)
   (near:u=0 → 4*((e+n)/4)≤e+y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*D+87*i-36*b-46*v+5*y:=by
+  0≤18*k+21*r-9*e-6*w-17*g+12*D+85*i-36*b-46*v+5*y:=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  have dv16:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ hj) gd
  have dv8:g%8=0:=by omega

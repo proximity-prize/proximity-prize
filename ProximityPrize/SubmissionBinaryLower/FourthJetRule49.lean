@@ -97,6 +97,8 @@ theorem make (n B:ℕ) (nn:n≤5)
   (ex:¬OrdinaryOrder (shiftBi x y p) (n+1)∨¬OrdinaryOrder (shiftBi x y q) (n+1)) {bon:ℕ} (check:Check54 p q x y n B bon):
   ∃d:Deck L,Rate d n ((resultant p q 5 4).rootMultiplicity x) (bon) ∧
    (3≤ n→ n≤4→ [y]∈d.keys∧d.wt [y]=70500) ∧
+   (n=5→ [y]∈d.keys∧d.wt [y]=100000) ∧
+   (1≤ n→ n≤2→ [y]∈d.keys∧20250≤d.wt [y]) ∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
     d.reward (taylor x P)=10000*(q.eval P).rootMultiplicity x+
@@ -105,9 +107,10 @@ theorem make (n B:ℕ) (nn:n≤5)
      (q.eval P).rootMultiplicity x+(if n≤2 then 4 else 0):=by
  obtain ⟨g,gf,gh,an,hp,rn,h⟩:=s.choose
  have a:g.Core n:=⟨by rw[gf];exact pf,by rw[gh];exact ph,by rw[gf,gh];exact ex,nn⟩
- obtain ⟨d,v,j,f⟩:=g.mint n B a hp an rn (check g gf gh)
+ obtain ⟨d,v,j,j5,j1,f⟩:=g.mint n B a hp an rn (check g gf gh)
  obtain ⟨a,c,k,w,m⟩:=translate d y
- refine ⟨a,by rw[Rate,c,←h];exact v,fun i l=>⟨k (j i l).1,w.trans (j i l).2⟩,?_⟩
+ refine ⟨a,by rw[Rate,c,←h];exact v,fun i l=>⟨k (j i l).1,w.trans (j i l).2⟩,
+  fun h5=>⟨k (j5 h5).1,w.trans (j5 h5).2⟩,fun i l=>⟨k (j1 i l).1,by rw[w];exact (j1 i l).2⟩,?_⟩
  intro P qn e b
  obtain ⟨t,r,u⟩:=shift_sol g gf gh P qn e b
  have y0:t.P.eval 0=0↔P.eval x=y:=by
@@ -172,7 +175,7 @@ end Shift
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
@@ -237,15 +240,19 @@ theorem Shift.strong [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B k 
    3050000000*(if k=0 then 1 else 0)+1420000000*(if k=1 then 1 else 0)≤
    10000^2*(resultant p q 5 4).rootMultiplicity x+3870250000+3229750000*(if 3≤ k then 1 else 0) ∧
    (k=2→ [y]∈d.keys∧d.wt [y]=70500) ∧
+   (k=3→ [y]∈d.keys∧d.wt [y]=100000) ∧
+   (k=1→ [y]∈d.keys∧20250≤d.wt [y]) ∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
     10000*(q.eval P).rootMultiplicity x+40500*(if P.eval x=y then 1 else 0)+
      9500*(if 3≤ k then 1 else 0)≤ d.reward (taylor x P) ∧
     d.count (taylor x P)+2*(if P.eval x=y then 1 else 0)≤
      (q.eval P).rootMultiplicity x+4*((if k=0 then 1 else 0)+(if k=1 then 1 else 0)):=by
- obtain ⟨d,r,j,h⟩:=s.make n B a.cap a.fp a.fq a.ex check
+ obtain ⟨d,r,j,j5,j1,h⟩:=s.make n B a.cap a.fp a.fq a.ex check
  have sh:=a.shape
- refine ⟨d,rate_cap d _ k n r cap low sh a.cap,fun v=>j (by omega) (by omega),?_⟩
+ have ac:=a.cap
+ refine ⟨d,rate_cap d _ k n r cap low sh ac,fun v=>j (by omega) (by omega),
+  fun v=>j5 (by omega),fun v=>j1 (by omega) (by omega),?_⟩
  intro P qn e b
  obtain ⟨z,u⟩:=h P qn e b
  exact earn_cap _ _ _ k n low sh a.cap _ (fun h=>force h P e) z u

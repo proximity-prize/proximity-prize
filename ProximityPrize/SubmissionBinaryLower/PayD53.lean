@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.FourthJetChargeValue49
 
 set_option Elab.async false
 section
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 3600
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
@@ -105,7 +105,7 @@ theorem NativeAlphaData.TerminalData.paypointBoost51 {D:KerD45Data} {s:KerD45Syz
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
-set_option maxHeartbeats 5500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 3600
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
@@ -370,7 +370,7 @@ theorem NativeAlphaData.TerminalData.direct53 {D:KerD45Data} {s:KerD45Syzygy D}
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)

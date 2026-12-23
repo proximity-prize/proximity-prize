@@ -11,7 +11,7 @@ open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 section
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -21,9 +21,9 @@ variable {D:KerD45Data}
 open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
 open Darboux51.Push
 namespace Twin
-noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 33 else 32)/3
+noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 32 else 34)/3
 noncomputable def extra60 (D:KerD45Data) (i:I) (q e:ℕ):ℝ:=
- if markFour51 D i∧q=1 then 16-unit60 e else 0
+ if markFour51 D i∧q=1 then 18-unit60 e else 0
 variable {s:KerD45Syzygy D} (f:Twin s)
 include f
 theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:ℕ) (he:13≤e) (high:e≤15)
@@ -32,7 +32,7 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
    tag60 e*(if i∈tags47 D then (1:ℝ) else 0)+
    unit60 e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):ℝ)-
     11*(if 3≤ D.k i then 1 else 0))+
-    32*(if 3≤ D.k i then 1 else 0)+
+    34*(if 3≤ D.k i then 1 else 0)+
    extra60 D i ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)) e:=by
   let x:=BinaryIRSProfile.domain i
   let l:=X-C x
@@ -145,12 +145,12 @@ local notation "H₀" => (4*(1048575+ix)+cost D)
 local notation "h₀" => (D.f1.map μ)
 open Twin (unit60 extra60)
 def excess60 (x:Option L):ℝ:=
- let z:ℝ:=23/3
+ let z:ℝ:=zFlex60 t.tier.e
  let n:ℝ:=Fintype.card (↥t.labels)
  let p:=wage t.P t.Q (target D) (marksLow D T)
- let η:=(71:ℝ)/30
+ let η:=etaFlex60 t.tier.e
  6*(z/n)*(∑i,(valueG W₀ H₀ 4 h₀ t.P t.Q x i:ℝ))+
- 6*(z/n)*η*(∑i,(p x i:ℝ))+29*(token D x:ℝ)-3*(161/30)^2*(token D x:ℝ)+
+ 6*(z/n)*η*(∑i,(p x i:ℝ))+29*(token D x:ℝ)-3*(η+3)^2*(token D x:ℝ)+
  recovery60 t.tier.e*(varG W₀ t.tier.G a x:ℝ)-
  (varRes W₀ H₀ t.tier.J t.tier.e h₀ A x:ℝ)-
  3*(z/n)^2*(∑i,∑j,metricW W₀ t.tier.G H₀ a h₀ t.P t.Q p (token D) x i j)
@@ -168,9 +168,9 @@ theorem single60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    32*(if 3≤ D.k j then 1 else 0)+
+    34*(if 3≤ D.k j then 1 else 0)+
    extra60 D j ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)) t.tier.e:=by
-  letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<2000000) t.n) |>.to_subtype
+  letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
   have b:=t.bench44 NL clear j hj
   obtain ⟨d,u,fac,pr⟩:=primitiveFactor b.hn

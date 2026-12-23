@@ -10,7 +10,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -138,13 +138,13 @@ section
 def cross (z y:K):=b.A z*b.β y-b.A y*b.β z
 theorem cross_degree {z y:K} (hz:z∈b.W) (hy:y∈b.W)
   (le:(b.β y).natDegree≤(b.β z).natDegree):
-  (b.cross z y).natDegree≤100968+(b.β z).natDegree:=by
+  (b.cross z y).natDegree≤101586+(b.β z).natDegree:=by
  have e:b.cross z y=b.u z*b.β y-b.u y*b.β z:=by
   rw[cross,b.au hz,b.au hy];ring
  rw[e]
  apply (natDegree_sub_le _ _).trans
- exact max_le (natDegree_mul_le.trans (Nat.add_le_add (show (b.u z).natDegree≤100968 by have:=b.udg hz;omega) le))
-  (natDegree_mul_le.trans (Nat.add_le_add (show (b.u y).natDegree≤100968 by have:=b.udg hy;omega) le_rfl))
+ exact max_le (natDegree_mul_le.trans (Nat.add_le_add (show (b.u z).natDegree≤101586 by have:=b.udg hz;omega) le))
+  (natDegree_mul_le.trans (Nat.add_le_add (show (b.u y).natDegree≤101586 by have:=b.udg hy;omega) le_rfl))
 theorem cross_inside {z y:K} (hz:z∈b.W) (hy:y∈b.W)
   (dn:b.cross z y≠0) (x:F) (ht:0< v4 i x b.T):
   2*v4 i x (b.row z hz).Δ≤4*v4 i x (b.cross z y)+v4 i x b.B:=by
@@ -240,7 +240,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -657,10 +657,10 @@ theorem interpolate3 (k:l.a1=0∧l.c1=0)
  linear_combination e
 theorem subset60:∃U⊆l.V,3000≤U.card∧∀z∈U,∀y∈U,(l.L z).natDegree=(l.L y).natDegree:=by
  let M:=fun j=>(l.L j).natDegree
- obtain ⟨a,_,big⟩:∃a∈Finset.range 29418,2999<(l.V.filter fun j=>M j=a).card:=by
+ obtain ⟨a,_,big⟩:∃a∈Finset.range 29719,2999<(l.V.filter fun j=>M j=a).card:=by
   by_contra! h
   have c:=Finset.sum_le_sum h
-  rw[←Finset.card_eq_sum_card_fiberwise (s:=l.V) (t:=Finset.range 29418) (f:=M)
+  rw[←Finset.card_eq_sum_card_fiberwise (s:=l.V) (t:=Finset.range 29719) (f:=M)
     (fun {j} hj=>Finset.mem_range.mpr (by have:=l.ld _ hj;unfold M;omega)),
     Finset.sum_const,Finset.card_range,smul_eq_mul] at c
   have:=l.size;omega

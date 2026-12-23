@@ -9,7 +9,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2250000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -63,11 +63,11 @@ theorem recover60 {ℓ:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
     24*(2097166+12*(p.r u.z).natDegree+3*M.natDegree+18*v.t.natDegree+18*(Roof47.excess v u.z)+5*Tloss47 D v.t+
     5*(EuclideanDomain.gcd v.t (D.gj 0)).natDegree)≤56*2097152+24*(7*cost D+8*(D.n0+D.n1)))
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1478101≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1478021≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (ok:Ready44 s (p.r u.z) v.t M (Roof47.excess v u.z) cut ℓ):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ V:Finset RatK,V⊆U.image u.tag47∧3500000≤ V.card ∧
+  ∃ V:Finset RatK,V⊆U.image u.tag47∧73000000≤ V.card ∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree=0∧A.natDegree≤15∧(g.coeff 0).natDegree≤1000000:=by
   intro D
   obtain ⟨W,sw,m,A,E',G,a,divs⟩:=normalize44 ct tp res50 pr pair
@@ -102,7 +102,7 @@ theorem recover60 {ℓ:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   obtain ⟨Y₀,yy,ny,pure⟩:=thin60 Y₁ u.numer p.r v.t a.tn (fun i hi j hj=>
    pair i (sw (ys₁ hi)) j (sw (ys₁ hj)))
   have ys:=yy.trans ys₁
-  have large:3490000≤Y₀.card:=by have:=ok.funds.zlo;omega
+  have large:72000000≤Y₀.card:=by have:=ok.funds.zlo;omega
   let R:=fun i:↥Y₀=>μ (A i)
   let S':=fun i:↥Y₀=>μ (E' i*v.t)
   let y:=fun i:↥Y₀=>ψ (R i)/ψ (S' i)
@@ -136,7 +136,7 @@ theorem recover60 {ℓ:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
    change y i=y j at e
    rw[(up i).1,(up j).1] at e
    exact Subtype.ext (iw (ys i.property) (ys j.property) ((liftRat K L).injective e))
-  have better (i:K) (hi:i∈Y₀):1478101≤(fitsProjective47 D (A i) (E' i*v.t) v.t \
+  have better (i:K) (hi:i∈Y₀):1478021≤(fitsProjective47 D (A i) (E' i*v.t) v.t \
      (Finset.univ.filter fun j=>D.k j=0)).card+ℓ+Tloss47 D v.t:=by
    obtain ⟨l,_,_,ea,eb⟩:=di i (ys hi)
    exact strong60 D ea (show p.r i*v.t=l*(E' i*v.t) from eb)

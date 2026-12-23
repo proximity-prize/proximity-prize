@@ -16,7 +16,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -155,7 +155,7 @@ theorem route (lite:Bool) (hq:q=1∨q=2) (hd:0<(p.r u.z).natDegree) (m:p.r₀.de
   (n:p.r₁.derivative=0) {U:Finset K} {B:K→ K[X]} (ok:∀y∈U,u.Admit B g y)
   (clean:∀y∈U,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY):
   ∃G:Pole48.Graph K q (p.r u.z).natDegree,G.S=U ∧
-   ∃A:K[X],A≠0∧A.natDegree≤335517 ∧
+   ∃A:K[X],A≠0∧A.natDegree≤336290 ∧
    G.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) (Pole48.Count.factor53 lite) (gain u lite):=by
  refine ⟨path u hq hd m n (show U⊆u.V from fun y h=>(ok y h).mem),rfl,
   f.a u.z,f.an _ u.hz.mem,(f.ad _ u.hz.mem).trans (by decide),?_⟩
@@ -240,7 +240,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -311,7 +311,7 @@ open Tangent47 (fit_unit)
 section
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 theorem derivative_size:
-  (p.r₀*p.r₁).derivative.natDegree≤335517:=by
+  (p.r₀*p.r₁).derivative.natDegree≤336290:=by
  by_cases a:p.r₀=0
  ·simp[a]
  by_cases b:p.r₁=0
@@ -328,9 +328,9 @@ def Bill (u:v.Equiv w) (x:Pin f w g P Az) (U₀:K[X]) (ix:ℕ) (y:K):=
   (1040+mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t) (gap u y).natDegree 510
 end
 section
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 theorem payment51 (u:v.Equiv w) (x:Pin f w g P Az)
-  (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5578391)
+  (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5579164)
   {U₀:K[X]} {ix:ℕ} {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
   (safe:Bound51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree ix lite)
   {W:Finset K} (sub:W⊆S) (sz:100000000000≤ W.card)
@@ -342,15 +342,15 @@ theorem payment51 (u:v.Equiv w) (x:Pin f w g P Az)
   {β:ℕ} (bl:β≤1) (tight:β=0→ p0.tight=true)
   (ready:Pole48.Infinity51.Ready g.F W (g.WF-1048574) ix β)
   (pass:Pulse51 (x.d u.z u.hz.mem).D v.t B o (Pole48.Count.charged53 lite d) ix β)
-  (cost:B≤6224*(x.d u.z u.hz.mem).D.n0+6640*(p.r u.z).natDegree)
-  (tl:8288*v.t.natDegree+B≤21304800 ∨
-   2072*((x.d u.z u.hz.mem).D.W_F-5242874+4*(x.d u.z u.hz.mem).D.n0+2*(x.d u.z u.hz.mem).D.n1)+
-   8288*v.t.natDegree+B≤2072*(240003+2*(x.d u.z u.hz.mem).D.n3)+185000000)
+  (cost:B≤6224*(x.d u.z u.hz.mem).D.n0+5250*(p.r u.z).natDegree)
+  (tl:8800*v.t.natDegree+B≤36500000 ∨
+   2200*((x.d u.z u.hz.mem).D.W_F-5242874+4*(x.d u.z u.hz.mem).D.n0+2*(x.d u.z u.hz.mem).D.n1)+
+   8800*v.t.natDegree+B≤2200*(239763+2*(x.d u.z u.hz.mem).D.n3)+196000000)
   (low:∀ z∈W,B≤6224*mass g Az z+tax z)
-  (mode:(o=0∧d=0∧tax=0)∨(o=1∧36≤ d∧d≤5020 ∧
-    ∃a:Pole48.Graph K q d,a.S=W∧∃A:K[X],A≠0∧A.natDegree≤335517 ∧
+  (mode:(o=0∧d=0∧tax=0)∨(o=1∧36≤ d∧d≤5400 ∧
+    ∃a:Pole48.Graph K q d,a.S=W∧∃A:K[X],A≠0∧A.natDegree≤336290 ∧
      a.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) (Pole48.Count.factor53 lite) tax)):
-  FamilyPayment u₀ u₁ q W P Az (3650000000000000000*q):=by
+  FamilyPayment u₀ u₁ q W P Az (4270000000000000000*q):=by
  let a:=x.d u.z u.hz.mem
  have cap:∀ i,g.k i≤3:=by rw[←a.orders];exact x.kcap _ _
  obtain ⟨n0,n1,_,n3⟩:=same_counts a cap
@@ -428,7 +428,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -611,7 +611,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -637,14 +637,14 @@ private theorem point50 {D:K[X]} (h:IsCoprime D Ndom) (i:I):
  simp only[eval_add,eval_mul,e,locator_root,mul_zero,add_zero,eval_one,zero_ne_one] at t
 theorem clean_fit50 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (y:K) (hy:y∈W):
-  1478101≤((fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t)\
+  1478021≤((fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t)\
     (Finset.univ.filter fun i=>g.k i=0)).card+
    Motion48.mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t:=by
  let d:=x.d y (all y hy).good.mem
  let A:=Finset.univ.filter fun i=>g.k i=0
  let H:=(Az y).filter fun i:I=>g.k i=0
  let T:=Finset.univ.filter fun i:I=>g.k i=1∧v.t.eval (BinaryIRSProfile.domain i)=0
- have n:1478101≤ d.D.Az.card:=by have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+ have n:1478021≤ d.D.Az.card:=by have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
  have h:d.D.Az⊆(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t\A)∪(H∪T):=by
   intro i hi
   have sub:W⊆u.V:=fun z h=>(all z h).mem
@@ -674,9 +674,9 @@ theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (pa:Span47.Param47 S 84 f.a)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (inj:Set.InjOn u.tag47 W)
   (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
-  (room:3*((p.r u.z).natDegree+v.t.natDegree+excess v u.z)+2*((x.d u.z u.hz.mem).D.n0+v.t.natDegree)≤22120)
+  (room:3*((p.r u.z).natDegree+v.t.natDegree+excess v u.z)+2*((x.d u.z u.hz.mem).D.n0+v.t.natDegree)≤23620)
   (bill:∀y∈W,Motion48.Bill u x U (excess v u.z) y):
-  W.card≤137900000000000000:=by
+  W.card≤148200000000000000:=by
  let d:=x.d u.z u.hz.mem
  have fee:=Tloss47_t d.D (u.pr_t x hq ch).tn
  have ls (y:K) (hy:y∈W):
@@ -697,7 +697,7 @@ theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  have tjet50:=u.jet50 x hq ch.rt
  refine le_trans (shade_count49 (x.chart u.z u.hz.mem) (x.kcap u.z u.hz.mem) (x.area u.z u.hz.mem)
   data (u.pr_t x hq ch) (fun n=>AbForce48.t_power52 σ n tjet50 (u.pr_t x hq ch)
-   (x.chart u.z u.hz.mem) (u.nodesReady50 x hq ch.rt pa (u.pr_t x hq ch))) pair (by lia) (by unfold d at *;lia) ha hb 510 137000000000000000
+   (x.chart u.z u.hz.mem) (u.nodesReady50 x hq ch.rt pa (u.pr_t x hq ch))) pair (by lia) (by unfold d at *;lia) ha hb 510 148100000000000000
   rfl rfl (Finset.univ.filter fun i=>g.k i=0)
   (by unfold KerD45Data.n0;rw[(x.d u.z u.hz.mem).orders])
   (fun i hi=>by rw[(x.d u.z u.hz.mem).orders];exact (Finset.mem_filter.mp hi).2) ?_) (by decide)

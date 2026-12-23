@@ -110,7 +110,7 @@ theorem odd_source_order_lower (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:
  omega
 theorem G_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
   (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851):
   A.G.natDegree=524288+A.layer.den.natDegree:=by
  have on:rationalOdd (nativeBetaCoefficient D)≠0:=by
   rw[A.layer.odd_eq]
@@ -153,7 +153,7 @@ theorem odd_source_degree_lower (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0):
 end NativeAlphaData
 end
 section
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 4800
 section Extension
 variable {F L:Type*} [Field F] [Field L] [CharP F 2] [CharP L 2]

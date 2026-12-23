@@ -6,7 +6,7 @@ open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -167,7 +167,7 @@ open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -382,6 +382,9 @@ theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
    10000^2*rootMultiplicity (x i) (resultant47 D)+3870250000+3229750000*three D i+200000*c ∧
   (i∈regular D → [y D i]∈d.d.keys∧d.d.wt [y D i]=70500∧∀j∈U,
    (70500:ℤ)^2≤d.value j [y D i]*d.value j [y D i]+4100000000*(getFit D P S t j i:ℤ)) ∧
+  (t.eval (BinaryIRSProfile.domain i)≠0 →
+   (D.k i=3 → [y D i]∈d.d.keys∧d.d.wt [y D i]=100000∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t) ∧
+   (D.k i=1 → [y D i]∈d.d.keys∧20250≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
   (∀j∈U,10000*ord (x i) (hval D P S t j)+40500*getFit D P S t j i+9500*three D i+c ≤
     d.credit j+10000*take r t u g (x i) ∧
     d.cnt j j+2*getFit D P S t j i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
@@ -393,13 +396,13 @@ theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
   obtain ⟨f0,g0,h0⟩:=a.empty (x i) ⟨rn,tt⟩
   simp only[f0,g0,h0,mul_zero,add_zero]
   simp only[show pilot D t i=0 by simp[pilot,flag,tn],mul_zero,add_zero]
-  obtain ⟨d,c,cz,b,m,e,p⟩:=a.at_grid ct i cap tn
-  exact ⟨d,c,cz,fun z=>False.elim (tn z),by have :=on_grid49 D r t u i (a.closed53 _ ⟨rn,tt⟩); omega,m,e,p⟩
+  obtain ⟨d,c,cz,b,m,m13,e,p⟩:=a.at_grid ct i cap tn
+  exact ⟨d,c,cz,fun z=>False.elim (tn z),by have :=on_grid49 D r t u i (a.closed53 _ ⟨rn,tt⟩); omega,m,fun _=>m13,e,p⟩
  ·have ht:¬openAt r t (x i):=by intro hu;apply hu.2;rw[zx,not_not.mp tn,map_zero]
   have low:D.k i≤1:=Nat.le_of_not_gt fun h=>tn (a.clear i h)
   obtain ⟨fee0,cm⟩:=a.covered (x i) ht
   have th:three D i=0:=by unfold three flag;split_ifs<;>omega
-  refine ⟨Slot47.blank,0,rfl,fun _=>rfl,?_,?_,?_,?_⟩
+  refine ⟨Slot47.blank,0,rfl,fun _=>rfl,?_,?_,fun h=>False.elim (tn h),?_,?_⟩
   ·have h:=a.covered_fee49 _ fee0
    rw[Slot47.blank_cost,th]
    have hs:D.k i=1→gain49 D r t u (x i)+10000^2*fee r t u g (x i)+20000000*7≤
@@ -450,6 +453,9 @@ theorem grid50 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (C:Finset I) (lo:∀j�
    10000^2*rootMultiplicity (x i) (resultant47 D)+3870250000+3229750000*three D i+200000*c ∧
   (i∈regular D → [y D i]∈d.d.keys∧d.d.wt [y D i]=70500∧∀j∈U,
    (70500:ℤ)^2≤d.value j [y D i]*d.value j [y D i]+4100000000*(kept50 D P S t j C i:ℤ)) ∧
+  (t.eval (BinaryIRSProfile.domain i)≠0 →
+   (D.k i=3 → [y D i]∈d.d.keys∧d.d.wt [y D i]=100000∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t) ∧
+   (D.k i=1 → [y D i]∈d.d.keys∧20250≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
   (∀j∈U,10000*ord (x i) (hval D P S t j)+40500*kept50 D P S t j C i+9500*three D i+c ≤
     d.credit j+10000*take r t u g (x i) ∧
     d.cnt j j+2*kept50 D P S t j C i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
@@ -464,7 +470,7 @@ theorem grid50 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (C:Finset I) (lo:∀j�
   have pilot0:pilot D t i=0:=by simp[pilot,flag,k]
   have ci0:flag (i∈C)=1:=by simp[flag,ci]
   simp only[e,zero0,one0,three0,pilot0,ci0]
-  refine ⟨d,0,rfl,?_,fun _ j hj=>(m j hj).2,by omega,?_,?_,p⟩
+  refine ⟨d,0,rfl,?_,fun _ j hj=>(m j hj).2,by omega,?_,fun _=>⟨fun h3=>by omega,fun h1=>by omega⟩,?_,p⟩
   ·intro h;apply dry;rw[show zmap (x i) t=ι (t.eval (BinaryIRSProfile.domain i)) from eval_map_apply ι _,h,map_zero]
   ·intro hi
    have :=(Finset.mem_filter.mp hi).2
@@ -582,7 +588,7 @@ open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index

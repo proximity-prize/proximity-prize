@@ -99,7 +99,7 @@ open B6407TerminalResultant B6407ExteriorHasse B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
 set_option maxRecDepth 5300
-set_option maxHeartbeats 2600000
+set_option maxHeartbeats 2000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
@@ -123,7 +123,7 @@ structure NativeNonflatRatioData {D:KerD45Data} (S:KerD45Syzygy D) (q:K[X]) wher
  plane_excess:5*max 0 (spatialDegree (planeValue S)-1048575)≤
   2*((D.W_F:ℤ)-5242874-spatialDegree (rationalOdd (nativeBetaCoefficient D)))
 theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (q r:K[X]) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (O_ne:rationalOdd (nativeBetaCoefficient D)≠0)
@@ -188,7 +188,7 @@ theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
   have dom:spatialDegree (lam*f)< spatialDegree (planeMap Ndom*O^2):=by
    rw[spatialDegree_mul lamNe fne,lamDegree,zero_add,spatialDegree_mul Mne (pow_ne_zero 2 O_ne),
     spatialDegree_algebraMap,locator_degree,spatialDegree_pow O_ne,Nat.cast_ofNat]
-   change D.W_F+1-5242875+2*(D.n0+D.n1)<496601 at width
+   change D.W_F+1-5242875+2*(D.n0+D.n1)<498851 at width
    have lo:=D.hWF_lo
    change 5242875≤ D.W_F+1 at lo
    dsimp only[ell,t] at lower fw
@@ -296,7 +296,7 @@ open B6407TerminalResultant B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 5500
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index

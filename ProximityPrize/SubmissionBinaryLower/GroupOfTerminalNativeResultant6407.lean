@@ -44,7 +44,7 @@ open B6401Params B6401ContactKerD B6401QuotInterp B6407Table4Common
 open B6407ExteriorHasse B6407MixedRegular B6407ScaledShearPullback
 open B6407HomogeneousShear (reduced_coprime)
 open scoped Classical BigOperators
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
@@ -94,7 +94,7 @@ namespace ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 open B6401Params B6401ContactKerD B6402LocalMoments B6402DimensionBudget B6402OrderProfile
 open B6402ProfileCosts B6402EndpointBudget
 open scoped BigOperators
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 2000000
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 section
 /-! Apply the retuned ArkLib or P64 certificate to original labels. The two
@@ -197,11 +197,57 @@ private lemma checkSideP64_card_le
   rw[div_le_iff₀ hM0Q];exact_mod_cast hCh_c7
  have hCh_c6Q:((2*N_eff*(4*q₀+1):ℕ):ℚ)/(10000:ℚ)≤(w.Ch:ℚ):=by
   rw[div_le_iff₀ (by norm_num)];exact_mod_cast hCh_c6
+ have hMhQ : 2 * N_eff ≤ w.M0 * (w.h0 + 1) ∨
+   (2 * (B6407HybridP64.A - wY) ≤ w.M0 * (w.h0 + 1) ∧
+    (2 * (w.h0 : ℚ) - 1) + (((N - wY : ℕ) : ℚ) / ((B6407HybridP64.A - wY : ℕ) : ℚ)) *
+     (1 + (2 * (wY : ℚ) - 1) * (2 * (w.h0 : ℚ) - 1) + 2 * ((w.h0 - (2 * wY + 1) : ℕ) : ℚ)) +
+     ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) ≤ (w.Cd : ℚ) ∧
+    (1 : ℚ) + ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) ≤ (w.Cd : ℚ) ∧
+    ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) +
+     ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) ≤ (w.Cd : ℚ) ∧
+    (q₀ : ℚ) * ((((N - wY : ℕ) : ℚ) / ((B6407HybridP64.A - wY : ℕ) : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) +
+     (q₀ : ℚ) * ((w.q_aux : ℚ) + (4 * W_Phi / wY : ℕ)) ≤ (w.Ch : ℚ) ∧
+    ((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (w.M0 : ℚ) +
+     (q₀ : ℚ) * ((w.q_aux : ℚ) + (4 * W_Phi / wY : ℕ)) ≤ (w.Ch : ℚ)) := by
+  rcases hMh with h1 | ⟨⟨⟨⟨⟨hA, hCa⟩, hC1⟩, hC7⟩, hHa⟩, hH7⟩
+  · exact Or.inl h1
+  · right
+    refine ⟨hA, ?_, ?_, ?_, ?_, ?_⟩
+    · have h2h : 1 ≤ 2 * w.h0 := by linarith
+      have h2w : 1 ≤ 2 * wY := by norm_num [wY]
+      have hQ : (((2 * w.h0 - 1) * tDen + tNum * (1 + (2 * wY - 1) * (2 * w.h0 - 1) + 2 * (w.h0 - (2 * wY + 1))) +
+        M_B * tDen : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (tDen : ℚ) := by exact_mod_cast hCa
+      push_cast [Nat.cast_sub h2h, Nat.cast_sub h2w] at hQ
+      change (2 * (w.h0 : ℚ) - 1) + ((tNum : ℚ) / (tDen : ℚ)) * _ + (M_B : ℚ) ≤ (w.Cd : ℚ)
+      apply le_of_mul_le_mul_right _ htDenQ
+      rw [add_mul, add_mul, mul_right_comm ((tNum : ℚ) / (tDen : ℚ)), div_mul_cancel₀ _ htDenQ.ne']
+      linarith
+    · exact_mod_cast hC1
+    · have hQ : ((2 * N_eff * N * 4 + (N + M_B) * w.M0 : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (w.M0 : ℚ) := by
+       exact_mod_cast hC7
+      change ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) + (M_B : ℚ) ≤ (w.Cd : ℚ)
+      apply le_of_mul_le_mul_right _ hM0Q
+      rw [add_mul, add_mul, div_mul_cancel₀ _ hM0Q.ne']
+      push_cast at hQ ⊢; linarith
+    · have hQ : ((q₀ * (tNum + (N - wY - 1) * tDen) + q₀ * (w.q_aux + M_W) * tDen : ℕ) : ℚ) ≤
+        (w.Ch : ℚ) * (tDen : ℚ) := by exact_mod_cast hHa
+      change (q₀ : ℚ) * (((tNum : ℚ) / (tDen : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) +
+        (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) ≤ (w.Ch : ℚ)
+      apply le_of_mul_le_mul_right _ htDenQ
+      rw [add_mul, mul_assoc, add_mul, div_mul_cancel₀ _ htDenQ.ne']
+      push_cast at hQ; linarith
+    · have hQ : ((2 * N_eff * N * (2 * q₀ + 2) + q₀ * (w.q_aux + M_W) * w.M0 : ℕ) : ℚ) ≤
+        (w.Ch : ℚ) * (w.M0 : ℚ) := by exact_mod_cast hH7
+      change ((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (w.M0 : ℚ) +
+        (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) ≤ (w.Ch : ℚ)
+      apply le_of_mul_le_mul_right _ hM0Q
+      rw [add_mul, div_mul_cancel₀ _ hM0Q.ne']
+      push_cast at hQ ⊢; linarith
  have hp64:=hybrid_p64_card_le u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
   S P Az hP hcurve hcard hmatch hbad hΦgap
-  24 36 610 174467966062 cert220000_6407 count220000_6407 (by norm_num)
-  w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ hMh
-  (w.Cd:ℚ) (w.Ch:ℚ) hCd_arkQ (by exact_mod_cast hCd_light) hCd_c7Q hCd_c6Q
+  24 36 614 174467966062 cert220000_6407 count220000_6407 (by norm_num)
+  w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ
+  (w.Cd:ℚ) (w.Ch:ℚ) hMhQ hCd_arkQ (by exact_mod_cast hCd_light) hCd_c7Q hCd_c6Q
   (by exact_mod_cast hCh_aux) hCh_lightQ hCh_arkQ hCh_c7Q hCh_c6Q
  dsimp only at hp64
  have hrew':(w.Cd:ℚ)*((H:ℚ)+(q₀:ℚ)*(B:ℚ)) +
@@ -342,7 +388,7 @@ open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402MixedDegree B6402Endp
 open B6402OrderProfile B6402ResidualGap P64LineOrder P64Caps.Weighted BCHKSSubstitutionVanish
 open B6407HybridP64 (A linePow BadOn6407)
 open scoped BigOperators
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 2000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 structure Ticket where
@@ -471,7 +517,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.B6407TerminalResultant
 open Polynomial
 open scoped Classical BigOperators
-set_option maxHeartbeats 3400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
 section Ring
@@ -621,7 +667,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.B6407TerminalResultant
 open Polynomial B6407Table4Common B6407ExteriorNative B6407ExteriorHasse
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field

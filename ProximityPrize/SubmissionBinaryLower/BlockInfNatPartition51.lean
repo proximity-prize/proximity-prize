@@ -9,7 +9,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -41,12 +41,12 @@ section
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (lite:Bool) (V:Finset K) (o d β:ℕ) (tax:K→ℕ):Prop:=
  β≤1∧(β=0→p.r₀.derivative=0∧p.r₁.derivative=0) ∧
- (∀y∈V,tax y≤6640*(p.r u.z).natDegree) ∧
+ (∀y∈V,tax y≤5250*(p.r u.z).natDegree) ∧
  ((o=0∧d=0∧tax=0∧((β=0∧(p.r u.z).natDegree≤36) ∨
   β=1∧∀y∈V,(gap u y).natDegree=(p.r u.z).natDegree)) ∨
   (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u lite∧β=0 ∧
   ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
-theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5578391) {U:Finset K} {B:K→ K[X]}
+theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5579164) {U:Finset K} {B:K→ K[X]}
   (ok:∀y∈U,u.Admit B g y):
   ∃V⊆U,U.card≤ V.card+30000000∧∃o d β:ℕ,∃tax:K→ℕ,Plan51 u x lite V o d β tax:=by
  by_cases z:(p.r₀*p.r₁).derivative=0
@@ -67,12 +67,12 @@ theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5578391) {U:Finset K} {B
   .inl ⟨rfl,rfl,rfl,.inr ⟨rfl,fun y h=>full_gap u x (ok y (sub h)) (cl y h)⟩⟩⟩
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5578391)
+theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5579164)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)
@@ -84,7 +84,7 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5578391)
   (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
   {o d β:ℕ} {tax:K→ℕ} (plan:Plan51 u x lite V o d β tax) (us:U⊆V)
   (no:∀y∈U,¬Bill u x U₀ ix y):
-  FamilyPayment u₀ u₁ q U P Az (3650000000000000000*q):=by
+  FamilyPayment u₀ u₁ q U P Az (4270000000000000000*q):=by
  obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>6224*mass g Az y+tax y)
   (Finset.card_pos.mp (by omega))
  obtain ⟨bl,flat,price,plan⟩:=plan
@@ -102,11 +102,11 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5578391)
    ·exact .inl ⟨by cases lite<;>simpa [Pole48.Count.charged53] using ng,sm⟩
    ·exact .inr (.inl ⟨by cases lite<;>simpa [Pole48.Count.charged53] using ng,fg y (us hy)⟩)
   ·exact .inr (.inr ⟨ge,ng⟩)
- have ck:o≤1∧d≤(p.r u.z).natDegree∧tax y≤6640*d:=by
+ have ck:o≤1∧d≤(p.r u.z).natDegree∧tax y≤5250*d:=by
   rcases plan with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,_⟩
   ·simp
   ·exact ⟨le_rfl,le_rfl,a⟩
- have bd:6224*mass g Az y+tax y≤6224*(x.d u.z u.hz.mem).D.n0+6640*d:=by omega
+ have bd:6224*mass g Az y+tax y≤6224*(x.d u.z u.hz.mem).D.n0+5250*d:=by omega
  have safe:=led.active _ _ lm (no y hy)
  obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass ck.1 ck.2.1
  have ready:Pole48.Infinity51.Ready g.F U (g.WF-1048574) ix β:=by
@@ -121,24 +121,24 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5578391)
   (flat rfl).1 (flat rfl).2 ok (fun z hz=>cl z (us hz))⟩
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5578391)
+theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5579164)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)
   (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
   : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+31000000 ∧
-    FamilyPayment u₀ u₁ q E P Az (3650000000000000000*q)∧∀y∈V,Bill u x U₀ ix y:=by
+    FamilyPayment u₀ u₁ q E P Az (4270000000000000000*q)∧∀y∈V,Bill u x U₀ ix y:=by
  by_cases large:110000000000≤ U.card
  case neg=>
   exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,
    small_payment47 (by rcases hq with rfl|rfl<;>omega),by simp⟩
  obtain ⟨V,sv,av,o,d,β,tax,plan⟩:=prepare51 u x lite hq wh ok
- have td:v.t.natDegree≤3350:=by have:=led.small;omega
+ have td:v.t.natDegree≤3600:=by have:=led.small;omega
  obtain ⟨ys,sy,ay,good⟩:=batch u x hq win (V:=V) (fun y hy=>(ok _ (sv hy)).mem)
   (fun y hy=>(ok _ (sv hy)).st) td (by omega)
  let H:=ys.filter (Bill u x U₀ ix)

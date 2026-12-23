@@ -107,7 +107,7 @@ end
 end Family47
 end
 section
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -142,7 +142,7 @@ theorem express_fit60 (e:u.Express60 A R a i)
 theorem regular_fit60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  (all:∀y∈W,u.Admit B g y) (sz:6≤W.card)
  (e:u.Express60 A R a i) {k:I}
- (reg:k∈Sphere47.regular (x.d u.z u.hz.mem).D)
+ (lowk:1≤(x.d u.z u.hz.mem).D.k k)
  (hit:k∈fitsProjective47 (x.d u.z u.hz.mem).D (A i) (R i*v.t) v.t):
  (w.P a).eval (BinaryIRSProfile.domain k)=u₀ k+a^q*u₁ k:=by
  let d:=x.d u.z u.hz.mem
@@ -151,7 +151,7 @@ theorem regular_fit60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   rw[denom,eval_mul];exact mul_ne_zero (grid_unit47 (all _ h).sn k) t
  have zn:(u.denom u.z).eval (BinaryIRSProfile.domain k)≠0:=by
   rw[denom,eval_mul];exact mul_ne_zero (grid_unit47 ch.rn k) t
- have low:1≤g.k k:=by rw[←d.orders,(Finset.mem_filter.mp reg).2];decide
+ have low:1≤g.k k:=by rw[←d.orders];exact lowk
  have h:=u.rigid x hq (fun y h=>(all y h).mem) sz k low yn zn a
  have r':(u.denom u.z).eval (BinaryIRSProfile.domain k)*(w.P a).eval (BinaryIRSProfile.domain k)+
   (v.u u.z a).eval (BinaryIRSProfile.domain k)=
@@ -219,37 +219,44 @@ theorem joint_align60 (hq:q=1∨q=2) (ch:Chosen u g B)
  exact ⟨d,e,fun a ha sa=>match0 _ ⟨ha,sa⟩⟩
 end
 section
+def markLive60 (D:KerD45Data) (t:K[X]) (k:I):Prop:=
+ D.k k=2∨(t.eval (BinaryIRSProfile.domain k)≠0∧(D.k k=1∨D.k k=3))
 theorem place60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  (all:∀y∈W,u.Admit B g y) (sz:6≤W.card)
  (b:Ledger H (x.d u.z u.hz.mem).D A R (p.r u.z) v.t U G (excess v u.z) Z₀)
  (real:∀a∈E,ρ a∈H∧u.Express60 A R a (ρ a))
  (avoid:∀a∈E,∀o∈b.active60 M,zmap o (p.r a)≠0):
  ∃d e:Option L→List L→ L[X],
-  (∀k∈Sphere47.regular (x.d u.z u.hz.mem).D,
+  (∀k:I,markLive60 (x.d u.z u.hz.mem).D v.t k →
     d (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₀ k)) ∧
     e (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₁ k))) ∧
   ∀a∈E,b.Across60 d e M (ρ a) (μ (a^q)) ((w.P a).map μ):=by
  let D:=(x.d u.z u.hz.mem).D
  have loc (s:Option L) (k:List L):
-  ∃d e:L[X],(∀j∈Sphere47.regular D,s=some (N47.x j)→k=[N47.y D j]→
+  ∃d e:L[X],(∀j:I,markLive60 D v.t j→s=some (N47.x j)→k=[N47.y D j]→
     d=C (μ (u₀ j))∧e=C (μ (u₁ j))) ∧
     (s∈places M→k∈(b.d s).d.keys→∀a∈E,(b.d s).scored (ρ a) k→
      (X:L[X])^(((b.d s).past k).card+1)∣localP60 ((w.P a).map μ) s-(d+C (μ (a^q))*e)):=by
-  by_cases m:∃j∈Sphere47.regular D,s=some (N47.x j)∧k=[N47.y D j]
+  by_cases m:∃j:I,markLive60 D v.t j∧s=some (N47.x j)∧k=[N47.y D j]
   ·obtain ⟨j,hj,rfl,rfl⟩:=m
    refine ⟨C (μ (u₀ j)),C (μ (u₁ j)),?_,?_⟩
-   ·intro l hl eq _
+   ·intro l _ eq _
     have:=x_inj (Option.some.inj eq)
     subst l
     exact ⟨rfl,rfl⟩
    intro _ _ a ha score
-   have fit:=mark_fit60 b hj (real a ha).1 score
-   have ht:=u.regular_fit60 x hq ch all sz (real a ha).2 hj fit
+   have fit:j∈fitsProjective47 D (A (ρ a)) (R (ρ a)*v.t) v.t:=by
+    rcases hj with h2|⟨ht,h1|h3⟩
+    ·exact mark_fit60 b (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2⟩) (real a ha).1 score
+    ·exact ((b.mark13 j ht).2 h1).2.2 _ (real a ha).1 score
+    ·exact ((b.mark13 j ht).1 h3).2.2 _ (real a ha).1 score
+   have lowk:1≤D.k j:=by rcases hj with h2|⟨_,h1|h3⟩<;>omega
+   have ht:=u.regular_fit60 x hq ch all sz (real a ha).2 lowk fit
    rw[Slot47.past_single,Finset.card_empty,pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,
      eval_sub,localP60,taylor_eval,zero_add,eval_map60 ht]
    simp
   have off (d e:L[X]):
-   ∀j∈Sphere47.regular D,s=some (N47.x j)→k=[N47.y D j]→
+   ∀j:I,markLive60 D v.t j→s=some (N47.x j)→k=[N47.y D j]→
     d=C (μ (u₀ j))∧e=C (μ (u₁ j)):=
    fun j hj hs hk=>False.elim (m ⟨j,hj,hs,hk⟩)
   by_cases ok:s∈places M∧k∈(b.d s).d.keys
@@ -257,7 +264,7 @@ theorem place60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
    exact ⟨d,e,off _ _,fun _ _=>p⟩
   exact ⟨0,0,off _ _,fun hs hk=>False.elim (ok ⟨hs,hk⟩)⟩
  choose d e mark cert using loc
- exact ⟨d,e,fun k hk=>mark _ _ _ hk rfl rfl,fun a ha s hs k hk=>cert _ _ hs hk _ ha⟩
+ exact ⟨d,e,fun k hk=>mark _ _ k hk rfl rfl,fun a ha s hs k hk=>cert _ _ hs hk _ ha⟩
 end
 end
 end LinearJet.Pencil.Reduced.Equiv

@@ -4,7 +4,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
 open Polynomial
 open scoped Classical
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -231,7 +231,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
 open Polynomial
 open scoped Classical
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -248,11 +248,11 @@ section
 local notation "V("y")" => eval₂RingHom φ y
 namespace Layout
 def Padded (q:Layout) (t:K[X]) (a:q.space K):Prop:=
- ∀(j:Fin 5) (k:Fin 2) (l:ℕ),l≤q.n j k→
+ ∀(j:Fin 3) (k:Fin 2) (l:ℕ),l≤q.n j k→
   t^(2*(30-(q.n j k-l)))∣(q.base j k a).coeff (2*l)
 def Bounded (q:Layout) (r b t:K[X]) (i:ℕ) (v:E):Prop:=
  ∃G:K[X],t^(2*30)∣G ∧
-  φ G*φ r^(2*(q.M-6*i))=φ b^(2*(q.M-8*i))*v
+  φ G*φ r^(2*(q.M-24*i))=φ b^(2*(q.M-32*i))*v
 variable {q:Layout} {r b t:K[X]} {i:ℕ}
 omit [CharP K 2] in
 theorem Bounded.add {v z:E} (a:q.Bounded r b t i v) (c:q.Bounded r b t i z):
@@ -265,48 +265,33 @@ variable {h f:BiPoly K} {μ:K[X]} {y:FractionRing K[X]}
 variable (u:Travel51 d h f r μ b y q.D q.ws q.R q.W)
 variable (a:q.space K) (tb:t∣b) (pd:q.Padded t a)
 include u tb pd in
-theorem mono (j:Fin 5) (k:Fin 2) (hi:i≤ j.val):
-  q.Bounded r b t i (V(y) (q.pol r μ j k a)*V(y) (R51 h f)^k.val*(value51 h f d y)^(j.val-i)):=by
- have t:=j.isLt
- have m:i≤4:=by omega
+theorem mono (j:Fin 3) (k:Fin 2) (hi:i≤ j.val):
+  q.Bounded r b t i (V(y) (q.pol r μ j k a)*V(y) (R51 h f)^k.val*(value51 h f d y)^(4*(j.val-i))):=by
  unfold Bounded pol
- simpa only [LinearMap.comp_apply,mul_assoc] using u.clear _ _ _ _ _ _ _ hi
-   tb (pd j k) (q.base_price j k a)
+ have h:=u.clear _ _ (4*j.val) k.val _ (4*i) _ (by omega) tb (pd j k) (q.base_price j k a)
+ rw[show 6*(4*j.val)=24*j.val by ring,show 6*(4*i)=24*i by ring,show 8*(4*i)=32*i by ring,
+    show 4*j.val-4*i=4*(j.val-i) by omega] at h
+ simpa only [LinearMap.comp_apply,mul_assoc] using h
 include u tb pd in
-theorem part (j:Fin 5) (hi:i≤ j.val):
-  q.Bounded r b t i (V(y) (q.combined h f r μ j a)*(value51 h f d y)^(j.val-i)):=by
+theorem part (j:Fin 3) (hi:i≤ j.val):
+  q.Bounded r b t i (V(y) (q.combined h f r μ j a)*(value51 h f d y)^(4*(j.val-i))):=by
   have e:=(mono u a tb pd j 0 hi).add (mono u a tb pd j 1 hi)
   change q.Bounded r b t i
-   (V(y) (q.pol r μ j 0 a+R51 h f*q.pol r μ j 1 a)*(value51 h f d y)^(j.val-i))
+   (V(y) (q.pol r μ j 0 a+R51 h f*q.pol r μ j 1 a)*(value51 h f d y)^(4*(j.val-i)))
   rw[map_add,map_mul,add_mul,mul_comm (V(y) (R51 h f))]
   simpa only [Fin.val_zero,Fin.val_one,pow_zero,pow_one,mul_one] using e
 theorem out (q:Layout) {h f:BiPoly K} {r μ b:K[X]} {y:E}
   (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K) (tb:t∣b) (pd:q.Padded t a):
   q.Bounded r b t 0 ((q.family h f r μ).out y (value51 h f d y) a):=by
- have hpart (j:Fin 5):=part (q:=q) u a tb pd j (Nat.zero_le _)
- have e:q.Bounded r b t 0 (V(y) (q.combined h f r μ 3 a)*value51 h f d y^3+
-   V(y) (q.combined h f r μ 2 a)*value51 h f d y^2+
-   V(y) (q.combined h f r μ 1 a)*value51 h f d y^1+
-   V(y) (q.combined h f r μ 0 a)*value51 h f d y^0):=
-  (((hpart 3).add (hpart 2)).add (hpart 1)).add (hpart 0)
- rw[pow_one,pow_zero,mul_one] at e
- exact e.add (hpart 4)
-theorem one (q:Layout) {h f:BiPoly K} {r μ b:K[X]} {y:E}
+ have hpart (j:Fin 3):=part (q:=q) u a tb pd j (Nat.zero_le _)
+ have e:=((hpart 1).add (hpart 0)).add (hpart 2)
+ simpa only [Five60.out,Layout.family,Fin.val_zero,Fin.val_one,show (2:Fin 3).val=2 by rfl,
+   Nat.sub_zero,mul_zero,mul_one,pow_zero,mul_one] using e
+theorem four (q:Layout) {h f:BiPoly K} {r μ b:K[X]} {y:E}
   (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K) (tb:t∣b) (pd:q.Padded t a):
-  q.Bounded r b t 1 ((q.family h f r μ).one y (value51 h f d y) a):=by
- have e:q.Bounded r b t 1 (V(y) (q.combined h f r μ 1 a)*value51 h f d y^0+
-   V(y) (q.combined h f r μ 3 a)*value51 h f d y^2):=
-  (part (q:=q) u a tb pd 1 (i:=1) (by decide)).add (part u a tb pd 3 (i:=1) (by decide))
- rw[pow_zero,mul_one] at e
- exact e
-theorem two (q:Layout) {h f:BiPoly K} {r μ b:K[X]} {y:E}
-  (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K) (tb:t∣b) (pd:q.Padded t a):
-  q.Bounded r b t 2 ((q.family h f r μ).two y (value51 h f d y) a):=by
- have e:q.Bounded r b t 2 (V(y) (q.combined h f r μ 2 a)*value51 h f d y^0+
-   V(y) (q.combined h f r μ 3 a)*value51 h f d y^1):=
-  (part (q:=q) u a tb pd 2 (i:=2) (by decide)).add (part u a tb pd 3 (i:=2) (by decide))
- rw[pow_zero,pow_one,mul_one] at e
- exact e
+  q.Bounded r b t 1 ((q.family h f r μ).four y a):=by
+ have e:=part (q:=q) u a tb pd 1 (i:=1) le_rfl
+ simpa only [Five60.four,Layout.family,Fin.val_one,Nat.sub_self,mul_zero,pow_zero,mul_one] using e
 end Layout
 end
 section
@@ -342,7 +327,7 @@ theorem shadowStream (p:L→ₗ[K]K) {n:ℕ} (a:Fin n→ L):
 namespace Layout
 variable (q:Layout) (p:L→ₗ[K]K) (r m:K[X]) (a:q.space L)
 variable (y z:FractionRing K[X]) (h f:BiPoly K)
-theorem across_pol (j:Fin 5) (k:Fin 2):
+theorem across_pol (j:Fin 3) (k:Fin 2):
   Across p (ψ(σ y) (q.pol (μ r) (μ m) j k a)) (φ(y) (q.pol r m j k (q.projSpace p a))):=by
   simp only[pol,LinearMap.comp_apply,turn,LinearMap.coe_mk,AddHom.coe_mk,
    map_sum,map_mul,map_add,map_pow,evC,evX]
@@ -353,23 +338,22 @@ theorem across_pol (j:Fin 5) (k:Fin 2):
   have sl:(q.base j k a).coeff (2*i)=stream (a j k x):=stream_coeff _ x
   have sk:(q.base j k (q.projSpace p a)).coeff (2*i)=stream (fun t=> p (a j k x t)):=stream_coeff _ x
   rw[sl,sk,←shadowStream]
-  have b:=((Across.pol p (stream (a j k x))).times ((φ r)^(2*(q.M-6*j.val-2*k.val-i)))).times
+  have b:=((Across.pol p (stream (a j k x))).times ((φ r)^(2*(q.M-24*j.val-2*k.val-i)))).times
    ((y+φ m)^(2*i))
   rw[map_pow,map_pow,map_add,liftRat_map,liftRat_map] at b
   exact b
-theorem across_combined (j:Fin 5):
+theorem across_combined (j:Fin 3):
   Across p (ψ(σ y) (q.combined (h.map μ) (f.map μ) (μ r) (μ m) j a))
     (φ(y) (q.combined h f r m j (q.projSpace p a))):=by
   have b:=(q.across_pol p r m a y j 1).scale (φ(y) (R51 h f))
   rw[liftRat_eval,mapR] at b
   have s:=(q.across_pol p r m a y j 0).add b
   simpa only [combined,LinearMap.coe_mk,AddHom.coe_mk,map_add,map_mul] using s
-def constraints (q:Layout) (h f:BiPoly K) (r m b T₀ T₁ T₂:K[X]) (y z:E) (a:q.space K):=
+def constraints (q:Layout) (h f:BiPoly K) (r m b T₀ T₁:K[X]) (y z:E) (a:q.space K):=
  let F:=q.family h f r m
  Contact r b T₀ q.M q.M (F.out y z a) ∧
- Contact r b T₁ (q.M-6) (q.M-8) (F.one y z a) ∧
- Contact r b T₂ (q.M-12) (q.M-16) (F.two y z a)
-variable (b T₀ T₁ T₂:K[X])
+ Contact r b T₁ (q.M-24) (q.M-32) (F.four y a)
+variable (b T₀ T₁:K[X])
 end Layout
 end
 end
@@ -383,7 +367,7 @@ namespace ProximityPrize.SubmissionBinaryLower.Darboux51
 open Polynomial
 open scoped Classical
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -401,13 +385,12 @@ open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 namespace Grove
 section
-def row (F:Box K M) (u:M) (y R:E) (i:Fin 5):=
+def row (F:Box K M) (u:M) (y R:E) (i:Fin 3):=
  V(y) (F i 0 u)+V(y) (F i 1 u)*R
-def vals (F:Box K M) (u:M) (y R V₀:E):Fin 3→ E:=
- ![row F u y R 0+row F u y R 1*V₀+row F u y R 2*V₀^2+row F u y R 3*V₀^3+row F u y R 4*V₀^4,
-  row F u y R 1+row F u y R 3*V₀^2,row F u y R 2+row F u y R 3*V₀]
+def vals (F:Box K M) (u:M) (y R V₀:E):Fin 2→ E:=
+ ![row F u y R 0+row F u y R 1*V₀^4+row F u y R 2*V₀^8,row F u y R 1]
 omit [FiniteDimensional K M] in
-theorem rowSecond (F:Box K M) (u:M) (y R:E) (W:BiPoly K) (i:Fin 5):
+theorem rowSecond (F:Box K M) (u:M) (y R:E) (W:BiPoly K) (i:Fin 3):
   row (second F W) u y (R+V(y) W) i=row F u y R i:=by
  simp only[row,second,Matrix.cons_val_zero,Matrix.cons_val_one,
   LinearMap.add_apply,scale_apply,map_add,map_mul]
@@ -415,8 +398,8 @@ theorem rowSecond (F:Box K M) (u:M) (y R:E) (W:BiPoly K) (i:Fin 5):
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem rowFirst (F:Box K M) (u:M) (y R:E) (G:BiPoly K):
   row (first F G) u y R =
-   ![row F u y R 0+row F u y R 1*V(y) G+row F u y R 2*V(y) G^2+row F u y R 3*V(y) G^3+row F u y R 4*V(y) G^4,
-    row F u y R 1+row F u y R 3*V(y) G^2,row F u y R 2+row F u y R 3*V(y) G,row F u y R 3,row F u y R 4]:=by
+   ![row F u y R 0+row F u y R 1*V(y) G^4+row F u y R 2*V(y) G^8,
+    row F u y R 1,row F u y R 2]:=by
  funext i
  fin_cases i<;>simp[first,row,scale_apply]<;>ring
 omit [FiniteDimensional K M] in
@@ -427,15 +410,11 @@ theorem valsFirst (F:Box K M) (u:M) (y R V₀:E) (G:BiPoly K):
  generalize row F u y R 0=A
  generalize row F u y R 1=B
  generalize row F u y R 2=C
- generalize row F u y R 3=D
- generalize row F u y R 4=I
  funext i
- fin_cases i<;>simp[CharTwo.add_sq]
- ·rw[show (V₀+q)^4=V₀^4+q^4 by rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow]]
-  linear_combination (I*q^4+B*q+C*q^2+D*(q^3*2+V₀*q^2*2+q*V₀^2*2))*
-   CharTwo.two_eq_zero (R:=E)
- ·linear_combination D*q^2*CharTwo.two_eq_zero (R:=E)
- ·linear_combination D*q*CharTwo.two_eq_zero (R:=E)
+ fin_cases i<;>simp
+ rw[show (V₀+q)^4=V₀^4+q^4 by rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow],
+    show (V₀+q)^8=V₀^8+q^8 by rw[show (8:ℕ)=2^3 by decide,add_pow_char_pow]]
+ linear_combination (B*q^4+C*q^8)*CharTwo.two_eq_zero (R:=E)
 omit [FiniteDimensional K M] in
 theorem valsCenter (F:Box K M) (u:M) (y R V₀:E) (G W:BiPoly K):
   vals (center F G W) u y (R+V(y) W) (V₀+V(y) G)=vals F u y R V₀:=by
@@ -444,32 +423,23 @@ theorem valsCenter (F:Box K M) (u:M) (y R V₀:E) (G W:BiPoly K):
 end
 section
 def tilt (F:Box K M) (H R:BiPoly K):Box K M:=
- ![![F 0 0+scale (H*R^2) (F 1 1)+scale (H^2*R^2) (F 2 0)+scale (H^3*R^4) (F 3 1)+scale (H^4*R^4) (F 4 0),
-   F 0 1+scale H (F 1 0)+scale (H^2*R^2) (F 2 1)+scale (H^3*R^2) (F 3 0)+scale (H^4*R^4) (F 4 1)],
-  ![F 1 0+scale (H^2*R^2) (F 3 0),F 1 1+scale (H^2*R^2) (F 3 1)],
-  ![F 2 0+scale (H*R^2) (F 3 1),F 2 1+scale H (F 3 0)],
-  F 3,F 4]
+ ![![F 0 0+scale (H^4*R^4) (F 1 0)+scale (H^8*R^8) (F 2 0),
+   F 0 1+scale (H^4*R^4) (F 1 1)+scale (H^8*R^8) (F 2 1)],
+  F 1,F 2]
 omit [FiniteDimensional K M] in
 theorem smooth.tilt {F:Box K M} (h:smooth F) (R:BiPoly K) (e:∃W:BiPoly K,A=W^2):
   smooth (Grove.tilt F A R):=by
  obtain ⟨W,rfl⟩:=e
- have v:∃x:BiPoly K,W^2*R^2=x^2:=⟨W*R,by ring⟩
- have z:∃x:BiPoly K,(W^2)^2*R^2=x^2:=⟨W^2*R,by ring⟩
- have m:∃x:BiPoly K,(W^2)^3*R^4=x^2:=⟨W^3*R^2,by ring⟩
- have o:∃x:BiPoly K,(W^2)^4*R^4=x^2:=⟨W^4*R^2,by ring⟩
- have n:∃x:BiPoly K,(W^2)^3*R^2=x^2:=⟨W^3*R,by ring⟩
+ have z:∃x:BiPoly K,(W^2)^4*R^4=x^2:=⟨W^4*R^2,by ring⟩
+ have o:∃x:BiPoly K,(W^2)^8*R^8=x^2:=⟨W^8*R^4,by ring⟩
  intro i j
  fin_cases i<;>fin_cases j
- ·exact ((((h 0 0).add ((h 1 1).scale v)).add ((h 2 0).scale z)).add ((h 3 1).scale m)).add ((h 4 0).scale o)
- ·exact ((((h 0 1).add ((h 1 0).scale ⟨W,rfl⟩)).add ((h 2 1).scale z)).add ((h 3 0).scale n)).add ((h 4 1).scale o)
- ·exact (h 1 0).add ((h 3 0).scale z)
- ·exact (h 1 1).add ((h 3 1).scale z)
- ·exact (h 2 0).add ((h 3 1).scale v)
- ·exact (h 2 1).add ((h 3 0).scale ⟨W,rfl⟩)
- ·exact h 3 0
- ·exact h 3 1
- ·exact h 4 0
- exact h 4 1
+ ·exact ((h 0 0).add ((h 1 0).scale z)).add ((h 2 0).scale o)
+ ·exact ((h 0 1).add ((h 1 1).scale z)).add ((h 2 1).scale o)
+ ·exact h 1 0
+ ·exact h 1 1
+ ·exact h 2 0
+ exact h 2 1
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem rowTilt (F:Box K M) (H R:BiPoly K) (u:M) (y:E):
   row (tilt F H R) u y (V(y) R)=row (first F (H*R)) u y (V(y) R):=by
@@ -548,7 +518,7 @@ end Sections51
 end
 end
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -569,8 +539,8 @@ variable {F:Box K M} {P:K[X]} {u:M} {k m t r:ℕ}
 variable {y U V₀:FractionRing K[X]}
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem target.row (a:target F P k m t r u)
-  (hy:high k (y-φ P)) (hr:high (2*r) U) (i:Fin 5):
-  high (2*(m-i.val*t)) (Grove.row F u y U i):=by
+  (hy:high k (y-φ P)) (hr:high (2*r) U) (i:Fin 3):
+  high (2*(m-4*i.val*t)) (Grove.row F u y U i):=by
  have x:=high.chartOrder (a i 0) hy
  have z:=(high.chartOrder (a i 1) hy).mul hr
  rw[Grove.row]
@@ -579,28 +549,23 @@ theorem target.row (a:target F P k m t r u)
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem target.done (a:target F P k m t r u)
   (hy:high k (y-φ P)) (hr:high (2*r) U) (ht:high (2*t) V₀):
-  ∀j:Fin 3,high (2*(m-j.val*t)) (vals F u y U V₀ j):=by
+  ∀j:Fin 2,high (2*(m-4*j.val*t)) (vals F u y U V₀ j):=by
  have x0:=a.row hy hr 0
  have x1:=a.row hy hr 1
  have x2:=a.row hy hr 2
- have x3:=a.row hy hr 3
- have x4:=a.row hy hr 4
- norm_num at x0 x1 x2 x3 x4
+ norm_num at x0 x1 x2
  intro j
  fin_cases j
- ·simp only[vals,Fin.zero_eta,Matrix.cons_val_zero,zero_mul,Nat.sub_zero]
-  exact (((x0.add ((x1.mul ht).down (by omega))).add
-   ((x2.mul (ht.pow 2)).down (by omega))).add ((x3.mul (ht.pow 3)).down (by omega))).add
-   ((x4.mul (ht.pow 4)).down (by omega))
  ·norm_num[vals]
-  exact x1.add ((x3.mul (ht.pow 2)).down (by omega))
+  exact (x0.add ((x1.mul (ht.pow 4)).down (by omega))).add
+   ((x2.mul (ht.pow 8)).down (by omega))
  ·norm_num[vals]
-  exact x2.add ((x3.mul ht).down (by omega))
+  exact x1
 omit [FiniteDimensional K M] in
 theorem Stamp.finish (p:Stamp K) (a:p.wants F u)
   (hy:high p.depth (y-φ p.P)) (hr:high (2*p.r) (U+V(y) p.W))
   (ht:high (2*p.t) (V₀+V(y) p.G)):
-  ∀j:Fin 3,high (2*(p.mass-j.val*p.t)) (vals F u y U V₀ j):=by
+  ∀j:Fin 2,high (2*(p.mass-4*j.val*p.t)) (vals F u y U V₀ j):=by
  intro j
  rw[←valsCenter F u y U V₀ p.G p.W]
  exact target.done a hy hr ht j

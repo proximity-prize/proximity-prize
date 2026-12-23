@@ -194,8 +194,8 @@ theorem native_hasse_budget_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
 end
 section
 def FourthRow47 (D:KerD45Data):Prop:=
- 284766*1000000≤1000000*((D.W_F:ℤ)-5242874)+2411625*(D.n0:ℤ)+1205709*(D.n1:ℤ)-
-   1110330*(D.n3:ℤ)-75537*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
+ 284095*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
+   1098466*(D.n3:ℤ)-78933*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 def FourthGate47 {D:KerD45Data} (S:KerD45Syzygy D):Prop:=
  ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative ∧
   op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0
@@ -518,7 +518,7 @@ open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407TerminalResu
 open B6407ExteriorNative B6407ProfileTowerMinors B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxRecDepth 5200
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
@@ -722,7 +722,7 @@ theorem NativeFlatBetaData.degree_rootK_Q2 {D:KerD45Data} {S:KerD45Syzygy D} {p 
 theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:FourthForm47 D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,nativeBetaCoefficient D=u^2) ∨
@@ -757,7 +757,7 @@ theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
 theorem native_zero_P0_beta_trichotomy {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:FourthForm47 D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,nativeBetaCoefficient D=u^2) ∨

@@ -13,7 +13,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -137,7 +137,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -153,7 +153,7 @@ open Family47 Projective47 Pole48 Pole48.Fixed
 namespace Motion48
 noncomputable section
 section
-set_option maxHeartbeats 3700000
+set_option maxHeartbeats 2000000
 variable {t:K[X]}
 structure PoleJet50 (D:KerD45Data) (t:K[X]) where
  g:K[X]
@@ -708,13 +708,13 @@ theorem batches50 (n:ℕ):(∑k∈Finset.range (8*n),(k/8+1))=4*n*(n+1):=by
      intro k hk;replace hk:=Finset.mem_range.mp hk;omega
     _=_:=by simp
   rw[v];ring
-theorem block50 (f:ℕ→ℕ) (n k r a:ℕ) (size:8*n+k=8273) (bound:∀j∈Finset.range 21826,f j≤4144)
+theorem block50 (f:ℕ→ℕ) (n k r a:ℕ) (size:8*n+k=8785) (bound:∀j∈Finset.range 22338,f j≤4400)
   (start:∀i<13553,f i=0)
   (mid:∀i<8*n,f (13553+i)=r*(i/8+1))
   (last:∀i< k,f (13553+(8*n+i))=a):
-  (∑i∈Finset.range 21826,(4144-f i))+r*(4*n*(n+1))+k*a=21826*4144:=by
- have eq:(∑i∈Finset.range 21826,f i)=r*(4*n*(n+1))+k*a:=by
-  rw[show 21826=13553+(8*n+k) by omega,Finset.sum_range_add,
+  (∑i∈Finset.range 22338,(4400-f i))+r*(4*n*(n+1))+k*a=22338*4400:=by
+ have eq:(∑i∈Finset.range 22338,f i)=r*(4*n*(n+1))+k*a:=by
+  rw[show 22338=13553+(8*n+k) by omega,Finset.sum_range_add,
    Finset.sum_eq_zero (s:=Finset.range 13553) (fun i hi=>start i (Finset.mem_range.mp hi)),
    zero_add,Finset.sum_range_add]
   congr 1
@@ -725,33 +725,33 @@ theorem block50 (f:ℕ→ℕ) (n k r a:ℕ) (size:8*n+k=8273) (bound:∀j∈Fins
    _=_:=by simp
  rw[add_assoc,←eq,←Finset.sum_add_distrib]
  calc
-  _ = ∑_∈Finset.range 21826,(4144:ℕ):=Finset.sum_congr rfl (fun j hj=>Nat.sub_add_cancel (bound j hj))
+  _ = ∑_∈Finset.range 22338,(4400:ℕ):=Finset.sum_congr rfl (fun j hj=>Nat.sub_add_cancel (bound j hj))
   _=_:=by simp
 theorem prices50 (d l:ℕ) (le:l≤ d):
-  Fintype.card (Price50 2072 13537 d l)=69891844*(d-l)+65960048*l:=by
- have lo:(∑i∈Finset.range 21826,(4144-lo50 2072 13537 i))=69891844:=by
-  have:=block50 (lo50 2072 13537) 828 1649 5 4140 (by decide)
+  Fintype.card (Price50 2200 13537 d l)=75103600*(d-l)+70678464*l:=by
+ have lo:(∑i∈Finset.range 22338,(4400-lo50 2200 13537 i))=75103600:=by
+  have:=block50 (lo50 2200 13537) 879 1753 5 4400 (by decide)
    (by intros;unfold lo50 unit50;omega)
    (by intros;unfold lo50 unit50;omega) (by intros;unfold lo50 unit50;omega)
    (by intros;unfold lo50 unit50;omega)
-  exact (show ∀u:ℕ,u+5*(4*828*(828+1))+1649*4140=21826*4144→u=69891844 by intro u;omega) _ this
- have hi:(∑i∈Finset.range 21826,(4144-hi50 2072 13537 i))=65960048:=by
-  have:=block50 (hi50 2072 13537) 591 3545 7 4144 (by decide)
+  exact (show ∀u:ℕ,u+5*(4*879*(879+1))+1753*4400=22338*4400→u=75103600 by intro u;omega) _ this
+ have hi:(∑i∈Finset.range 22338,(4400-hi50 2200 13537 i))=70678464:=by
+  have:=block50 (hi50 2200 13537) 628 3761 7 4400 (by decide)
    (by intros;unfold hi50 unit50;omega)
    (by intros;unfold hi50 unit50;omega) (by intros;unfold hi50 unit50;omega)
    (by intros;unfold hi50 unit50;omega)
-  exact (show ∀u:ℕ,u+7*(4*591*(591+1))+3545*4144=21826*4144→u=65960048 by intro u;omega) _ this
+  exact (show ∀u:ℕ,u+7*(4*628*(628+1))+3761*4400=22338*4400→u=70678464 by intro u;omega) _ this
  unfold Price50
  rw[Fintype.card_sigma]
  simp only[Fintype.card_fin]
- let f:=fun k:ℕ=>2*2072*d-debit50 2072 13537 k d l
+ let f:=fun k:ℕ=>2*2200*d-debit50 2200 13537 k d l
  rw[Fin.sum_univ_eq_sum_range f,←lo,←hi,Finset.sum_mul,Finset.sum_mul,←Finset.sum_add_distrib]
  apply Finset.sum_congr rfl
  intro i hi
  unfold f debit50
- have E:lo50 2072 13537 i≤ hi50 2072 13537 i∧hi50 2072 13537 i≤4144:=by
+ have E:lo50 2200 13537 i≤ hi50 2200 13537 i∧hi50 2200 13537 i≤4400:=by
   unfold lo50 hi50 unit50;omega
  apply Nat.sub_eq_of_eq_add
- rw[show 2*2072=4144 by decide]
+ rw[show 2*2200=4400 by decide]
  zify [le,E.1,E.2,E.1.trans E.2]
  ring

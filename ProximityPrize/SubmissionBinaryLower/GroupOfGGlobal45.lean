@@ -5,7 +5,7 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfHasseCap41
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 section
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
 def twoSpec:Spec:=⟨-2,0,-2,-2,-2,-2,0,3,-2,-2,-2,-2,-1,1,-2,-2,-2,true,0,0⟩
 def twoWeight:Weight:=⟨97,150,111,32,99,63,0,0,0,22,291,328,0,0,11⟩
@@ -104,7 +104,7 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
 open Point39
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -319,7 +319,7 @@ open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407Native
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-set_option maxHeartbeats 6500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 section GlobalBridge
 local notation "K" => BinaryIRSProfile.Field
@@ -342,7 +342,7 @@ theorem native_terminal_wall1_window_global_G45
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)

@@ -14,13 +14,13 @@ variable {L:Type} [Field L] [CharP L 2] {I:Type}
 namespace Outside
 variable {h B:L[X][X]} {e c v t:ℕ} {P Q:I→ L[X]}
 section
-theorem fee60 {n z:ℝ} (pos:0< n) (ze:z=23/3)
+theorem fee60 {n z:ℝ} (pos:0< n) (ze:z=zFlex60 e)
   (lo:13≤ e) (hi:e≤15) {a b k R S:ℝ}
   (te:a=b+n*c)
   (rt:S+(c:ℝ)*e=R+((↑(2*(t-v)):ℝ)*4))
   (p:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))≤ S+(↑(2*(v-t)):ℝ)/3*e+3*(z/n)^2*k):
   6*(z/n)*a+recovery60 e*v-R-3*(z/n)^2*k
-    ≤(if e=13 then 33 else 32)*(c:ℝ)+72/5*t:=by
+    ≤(if e=13 then 32 else 34)*(c:ℝ)+76/5*t:=by
   have n0:n≠0:=ne_of_gt pos
   have h:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))=
     6*(z/n)*a-6*z*c+4*z*(↑(v-t):ℝ):=by
@@ -30,21 +30,20 @@ theorem fee60 {n z:ℝ} (pos:0< n) (ze:z=23/3)
   have vp:0≤(v:ℝ):=Nat.cast_nonneg _
   have tp:0≤(t:ℝ):=Nat.cast_nonneg _
   have cp:0≤(c:ℝ):=Nat.cast_nonneg _
-  unfold recovery60
   subst z
   by_cases u:v≤ t
   ·have vu:(v:ℝ)≤ t:=by exact_mod_cast u
    rw[Nat.cast_sub u] at rt
    rw[Nat.sub_eq_zero_of_le u,Nat.cast_zero] at p
-   interval_cases e <;>norm_num at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
+   interval_cases e <;>norm_num[recovery60,zFlex60] at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
   have vu:(t:ℝ)≤v:=by exact_mod_cast le_of_not_ge u
   rw[Nat.cast_sub (le_of_not_ge u)] at p
   rw[Nat.sub_eq_zero_of_le (le_of_not_ge u),Nat.cast_zero] at rt
-  interval_cases e <;>norm_num at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
+  interval_cases e <;>norm_num[recovery60,zFlex60] at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
 end
 section
 theorem billed60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
-  (ze:z=23/3) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
+  (ze:z=zFlex60 e) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
@@ -56,7 +55,7 @@ theorem billed60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤(if e=13 then 33 else 32)*(c:ℝ)+72/5*t:=by
+    ≤(if e=13 then 32 else 34)*(c:ℝ)+76/5*t:=by
   intro n a M
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
   have eq (i:I):a i=b i+c:=(charge h _ _ _ _ (fn i)).2
@@ -94,7 +93,7 @@ namespace Frame
 variable {w G H J e:ℕ} {g h B:L[X][X]} {P Q:I→ L[X]} (f:Frame w G H J e g h B P Q)
 include f
 theorem unmarked60 [Fintype I] [Infinite L] {z:ℝ}
-  (pos:0< Fintype.card I) (ze:z=23/3)
+  (pos:0< Fintype.card I) (ze:z=zFlex60 e)
   (lo:13≤ e) (hi:e≤15) (x:Option L) (T:L[X])
   (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
    X^(2*tord T x)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
@@ -103,7 +102,7 @@ theorem unmarked60 [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤(if e=13 then 33 else 32)*(c:ℝ)+72/5*tord T x:=by
+    ≤(if e=13 then 32 else 34)*(c:ℝ)+76/5*tord T x:=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -178,7 +177,7 @@ local notation "h₀" => (D.f1.map μ)
 include NL in
 theorem unsite60 (x:Option L) (hx:¬token D x=1)
   (zero:∀y,x=some y→ marksLow D T y=0):
-  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.excess60 x≤(if t.tier.e=13 then 33 else 32)*(c:ℝ)+72/5*tord (μ T) x:=by
+  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.excess60 x≤(if t.tier.e=13 then 32 else 34)*(c:ℝ)+76/5*tord (μ T) x:=by
   have tx:token D x=0:=by have:=token_le D x;omega
   let p:=wage t.P t.Q (target D) (marksLow D T)
   have px:p x=fun _=>0:=by
@@ -188,7 +187,7 @@ theorem unsite60 (x:Option L) (hx:¬token D x=1)
    | some y=>simp only[p,wage,zero y rfl,ite_self]
   have n:0< Fintype.card (↥t.labels):=by
    rw[Fintype.card_coe]
-   exact lt_of_lt_of_le (by decide:0<2000000) t.n
+   exact lt_of_lt_of_le (by decide:0<70000000) t.n
   obtain ⟨c,div,fee⟩:=t.frame.unmarked60 n rfl t.tier.low t.tier.high x (μ T) (t.raw NL x) p px
   refine ⟨c,div,?_⟩
   unfold excess60

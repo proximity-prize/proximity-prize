@@ -38,7 +38,7 @@ theorem native_terminal_rows_move47
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -119,7 +119,7 @@ open B6430Wall1Hasse2 B6430Wall1R
 open ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 4000
 section GlobalBridgeCuts
 local notation "K" => BinaryIRSProfile.Field
@@ -138,7 +138,7 @@ theorem native_terminal_complete_move47
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -229,7 +229,7 @@ private theorem move_complement47 (data:A.TerminalData B r) (cut pole T₀:K[X])
   unfold Wall1RowII_x34 Wall1RowII6434 at hII
   unfold wall1RowII48 uDegree yDegree
   rw[qeq]
-  linarith only[hII]
+  exact hII
  ·right
   right
   unfold Wall1RowIII_x38 Wall1RowIII6438 at hIII
@@ -249,8 +249,8 @@ def UnitRows54 (x:ℕ→ℚ) (z db dt back δ:ℚ):Prop:=
  (wall1RowIII x∧lossEven72 x∧EvenProof53 x z db dt back δ)
 /-  The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_move_reduction47 (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:∀data:A.TerminalData B r,TSupport51 data cut pole T₀) (input:NativeInputs A r) (zero:A.secondPhi B=0)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤308200000+1195*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤310170000+1142*(D.n3:ℤ)) :
+  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤308840000+1195*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤310860000+1142*(D.n3:ℤ)) :
   terminalPrices (terminalCoordinates A B r)
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨
    (let x:=terminalCoordinates A B r
@@ -263,13 +263,13 @@ theorem terminal_move_reduction47 (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1310*(2*x 4+x 5)≤308200000+1195*x 6:=by
+        1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤310170000+1142*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
@@ -299,7 +299,7 @@ open B6430Wall1Hasse2 B6430Wall1R B6430Wall1Cuts BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 attribute [local irreducible] Ndom
-set_option maxHeartbeats 2100000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -471,7 +471,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -850,7 +850,7 @@ open B6430Wall1Hasse2 B6430Wall1R B6430Wall1Cuts BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 attribute [local irreducible] Ndom
-set_option maxHeartbeats 2100000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -897,7 +897,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -923,8 +923,8 @@ theorem move_fit47 {s:KerD45Syzygy D} (h:GInput47 s) :
   ∃ (u v w:K[X]) (R T:RatK) (A:NativeAlphaData s u v R T)
    (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q),
    NativeInputs A w ∧
-   1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤308200000+1195*(D.n3:ℤ) ∧
-   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤310170000+1142*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤308840000+1195*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤310860000+1142*(D.n3:ℤ) ∧
    ¬CrossObjective6430 D∧A.secondPhi B=0∧Nonempty (A.TerminalData B w):=by
  obtain ⟨u,v,w,R,T,A,B,input,On,gate,short39,tight42,bad,zero,_⟩:=h
  exact ⟨u,v,w,R,T,A,B,input,short39,tight42,bad,zero,
@@ -980,7 +980,7 @@ structure Projective47 (D:KerD45Data) (V:Finset K) (P S:K→ K[X]) (R T U:K[X]) 
  deg:∀y∈V,(P y).natDegree≤1048575+R.natDegree+T.natDegree+ix
  graph:∀y∈V,liftC D (P y) (S y*T)=0∧liftH D (P y) (S y*T)≠0 ∧
   ∃M:K[X],liftH D (P y) (S y*T)=R^4*U*M∧IsCoprime M R
- many:∀y∈V,1479141≤(fitsProjective47 D (P y) (S y*T) T).card+loss
+ many:∀y∈V,1479061≤(fitsProjective47 D (P y) (S y*T) T).card+loss
  pair:∀y∈V,∀z∈V,y≠z→
   P y*S z+P z*S y≠0∧R∣P y*S z+P z*S y
 noncomputable def HeightSlack47 (D:KerD45Data) (ix:ℕ) :=
@@ -990,7 +990,7 @@ structure ProjectiveBudget47 (D:KerD45Data) (db dt du ix loss:ℕ):Prop where
  size:db+dt+du+ix+loss≤5000
  ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F
  hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F
- ok:329760028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+ ok:330408028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
   1329750000*(D.n3:ℤ)+13500000*(B6407H16Total.nativeExceptional D:ℤ)+
   7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
   8000000000*(db:ℤ)+10000000000*(dt:ℤ)+8400000000*(ix:ℤ)+1100000000*((HeightSlack47 D ix:ℤ)+(du:ℤ))+

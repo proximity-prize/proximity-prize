@@ -68,13 +68,13 @@ theorem collect60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
  (bj:2*G+3*(4*(1048575+ix)+(cost D+2))+(1048575+ix)≤J+2)
  (eq:∀i:↥U,let y:=ψ (μ (P i))/ψ (μ (Q i))
     V(y) (f D)=V(y) (h D)*dL.d1 y∧V(y) A=(V(y) g)^2*(V(y) (h D))^3*dL.d2 y)
- (W:Finset L) (qn:∀v∈W,∀j∈U,(μ (Q j)).eval v≠0)
+ (W:Finset L) (rebate:ℕ) (qn:∀v∈W,∀j∈U,(μ (Q j)).eval v≠0)
  (sol:∀j∈U,liftC D (P j) (Q j)=0∧liftH D (P j) (Q j)≠0)
- (sp:(∑v∈W,rootMultiplicity v (resultant47 D))≤D.ResY.natDegree):
+ (sp:(∑v∈W,rootMultiplicity v (resultant47 D))+rebate≤D.ResY.natDegree):
  ∃δ:ℕ,δ≤4*ix+2∧∀s:ℝ,
   let M:=∑i:↥U,(intake60 D (4*1048575+cost D+δ) W (P i) (Q i):ℝ)
   2*s*(4*massV G m q₀+M)≤
-    8*((e:ℝ)*G+m*J-m*e*(1048575+(ix:ℝ)))+4*(20*1048575+9*(cost D:ℝ)+20*ix+14)+
+    8*((e:ℝ)*G+m*J-m*e*(1048575+(ix:ℝ)))+4*(20*1048575+9*(cost D:ℝ)+20*ix+14-(rebate:ℝ))+
      (∑v∈W,(capAt60 D v:ℝ))+s^2*(2*massV G m q₀+M+areaD (1048575+ix) q₀):=by
  obtain ⟨δ,v,de,an,prim,rn,res,view⟩:=Sphere47.Mirror51.mirror44 D ct ix
  let H:=4*1048575+cost D+δ
@@ -110,15 +110,18 @@ theorem collect60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
   intro i hi
   rw[restricted60 ws _ (fun x=>(bill60 D (P i) (Q i) x:ℝ)) (by intro x;simp[k])]
   simp[intake60,k]
- have bb:(∑x∈places V,b x)≤4*(20*1048575+9*(cost D:ℝ)+20*ix+14)+(∑v∈W,(capAt60 D v:ℝ)):=by
+ have bb:(∑x∈places V,b x)≤4*(20*1048575+9*(cost D:ℝ)+20*ix+14-(rebate:ℝ))+(∑v∈W,(capAt60 D v:ℝ)):=by
   rw[restricted60 ws b (fun x=>4*(rootMultiplicity x (resultant47 D):ℝ)+capAt60 D x)
    (fun _=>rfl),Finset.sum_add_distrib,←Finset.mul_sum,←Nat.cast_sum]
   change 4*((resultant v.f v.h 5 4).rootMultiplicity 0:ℝ)+_≤_
   rw[←add_assoc,←mul_add]
   apply add_le_add_left
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
-  exact_mod_cast (show rootMultiplicity 0 (resultant v.f v.h 5 4)+
-   (∑x∈W,rootMultiplicity x (resultant47 D))≤20*1048575+9*cost D+20*ix+14 by omega)
+  have hsum:((resultant v.f v.h 5 4).rootMultiplicity 0:ℝ)+
+   ((∑x∈W,rootMultiplicity x (resultant47 D):ℕ):ℝ)+(rebate:ℝ)≤20*1048575+9*(cost D:ℝ)+20*ix+14:=by
+   exact_mod_cast (show rootMultiplicity 0 (resultant v.f v.h 5 4)+
+    (∑x∈W,rootMultiplicity x (resultant47 D))+rebate≤20*1048575+9*cost D+20*ix+14 by omega)
+  linarith only[hsum]
  refine ⟨δ,de,?_⟩
  intro s M
  have a:=sh.global_bill V inc k b s (fun x _=>(both x).1) (fun x _=>(both x).2)

@@ -121,22 +121,22 @@ structure Ready44 (s:KerD45Syzygy D) (r t u:K[X]) (ix cut ℓ:ℕ):Prop where
  capMass:ℓ≤D.n0
  du:u.natDegree≤ r.natDegree
  funds:Funds44 (cost D) r.natDegree t.natDegree ix
- reserve:15506500302+99650*D.n3+8400*(off s).card+806375*ix+563214*r.natDegree+139066*u.natDegree+
-     859675*t.natDegree+157066*(EuclideanDomain.gcd t (D.gj 0)).natDegree+520300*ℓ+528032*Tloss47 D t <
-     57459*cost D+69218*D.n1+402050*cut+103136*D.n0
- limit:22*(ℓ+Tloss47 D t)+8*(u.natDegree+t.natDegree)+t.natDegree+7+4*ix≤89750
- time:22*(ℓ+Tloss47 D t)+8*(u.natDegree+t.natDegree)+t.natDegree+7+4*ix+cost D+
-     4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+u.natDegree+t.natDegree ≤169750+240003
+ reserve:4127355002+38900*D.n3+4850*(off s).card+425750*ix+297384*r.natDegree+55096*u.natDegree+
+     507050*t.natDegree+64696*(EuclideanDomain.gcd t (D.gj 0)).natDegree+214200*ℓ+218792*Tloss47 D t <
+     18554*cost D+16958*D.n1+71400*cut+15566*D.n0
+ limit:21*(ℓ+Tloss47 D t)+8*(u.natDegree+t.natDegree)+2*t.natDegree+4≤87500
+ time:21*(ℓ+Tloss47 D t)+8*(u.natDegree+t.natDegree)+2*t.natDegree+4+cost D+
+     4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+u.natDegree+t.natDegree ≤147500+239763
 def loss44 (D:KerD45Data) (ℓ:ℕ) (t:K[X]):=1040+ℓ+Tloss47 D t
-def debt44 (D:KerD45Data) (ix ℓ:ℕ) (t u g:K[X]):=
-  22*(ℓ+Tloss47 D t)+8*(u.natDegree+g.natDegree)+t.natDegree+7+4*ix
-def chosenE (D:KerD45Data):=cost D-240003
+def debt44 (D:KerD45Data) (ℓ:ℕ) (t u g:K[X]):=
+  21*(ℓ+Tloss47 D t)+8*(u.natDegree+g.natDegree)+2*t.natDegree+4
+def chosenE (D:KerD45Data):=cost D-239763
 def drag52 (D:KerD45Data) (r t u g:K[X]):=
   4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+u.natDegree+g.natDegree
 def floor44 (D:KerD45Data) (r t u g:K[X]):=
-  5*1478101+chosenE D-drag52 D r t u g
-def amount44 (D:KerD45Data) (ix ℓ:ℕ) (t u g:K[X]) (cut:ℕ):=
-  44*1478101+8*chosenE D+17*cut-(debt44 D ix ℓ t u g+250)
+  5*1478021+chosenE D-drag52 D r t u g
+def amount44 (D:KerD45Data) (ℓ:ℕ) (t u g:K[X]) (cut:ℕ):=
+  44*1478021+8*chosenE D+7*cut-(debt44 D ℓ t u g+2500)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix δ cut ℓ:ℕ} {s:KerD45Syzygy D}
 variable (a:Graph47 D U P S r t u g ix (loss44 D ℓ t)) (ok:Ready44 s r t u ix cut ℓ)
 variable {F:Bool→ Patch51} {R:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L} {T J:K→ℕ} {y:K→ FractionRing K[X]} {h' f':BiPoly L}
@@ -144,9 +144,9 @@ variable (q:Base44 D U P S r t u g (loss44 D ℓ t) F dL y T)
 variable (p:Top44 D U P S t ix δ h' f' R dL y J)
 include a ok in
 theorem debt_ok44:
-  chosenE D+3*1478101=4*1048575+cost D ∧
-  amount44 D ix ℓ t u g cut+(debt44 D ix ℓ t u g+250)=44*1478101+8*chosenE D+17*cut ∧
-  debt44 D ix ℓ t u g+250≤90000∧7220000≤ floor44 D r t u g:=by
+  chosenE D+3*1478021=4*1048575+cost D ∧
+  amount44 D ℓ t u g cut+(debt44 D ℓ t u g+2500)=44*1478021+8*chosenE D+7*cut ∧
+  debt44 D ℓ t u g+2500≤90000∧7240000≤ floor44 D r t u g:=by
   have gd:=natDegree_le_of_dvd a.gt a.tn
   have lim:=ok.limit
   have lo:=ok.funds.tlo
@@ -154,13 +154,13 @@ theorem debt_ok44:
   unfold floor44 drag52 amount44 chosenE debt44
   omega
 include a ok in
-theorem tax44 {Z₀:ℕ} (tr:5*1478101+chosenE D≤ Z₀+drag52 D r t u g) (de:δ≤4*ix+2)
-  (f:4*(F false).cost+21*(F true).cost+25*(2372*D.n0+1539*D.n1)+
-      25*120*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree) ≤
-    25*(4545*2097152+1993*D.n3+168*(off s).card+120*D.ResY.natDegree))
-  (l:4*(R false).cost+21*(R true).cost+25*120*(D.ResY.natDegree+16*ix+4) ≤
-    25*120*((20*1048575+9*cost D-4)+9*δ)):
-  Funds44.scheme52 (cost D) r.natDegree t.natDegree ix (amount44 D ix ℓ t u g cut) Z₀ (chosenE D)
+theorem tax44 {Z₀:ℕ} (tr:5*1478021+chosenE D≤ Z₀+drag52 D r t u g) (de:δ≤4*ix+2)
+  (f:13*(F false).cost+12*(F true).cost+25*(495*D.n0+431*D.n1)+
+      25*64*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree) ≤
+    25*(1755*2097152+778*D.n3+97*(off s).card+64*D.ResY.natDegree))
+  (l:13*(R false).cost+12*(R true).cost+25*64*(D.ResY.natDegree+16*ix+4) ≤
+    25*64*((20*1048575+9*cost D-4)+9*δ)):
+  Funds44.scheme52 (cost D) r.natDegree t.natDegree ix δ (amount44 D ℓ t u g cut) Z₀ (chosenE D)
    ((F false).cost+(R false).cost) ((F true).cost+(R true).cost):=by
   apply Funds44.scheme52_intro
   have gd:=natDegree_le_of_dvd (EuclideanDomain.dvd_gcd a.gt a.gc)
@@ -224,25 +224,25 @@ theorem band44 (de:δ≤4*ix+2) {j:K} (hj:j∈U):
    omega
 include a ok q p in
 theorem window44 (de:δ≤4*ix+2) (many:59000000000≤ U.card):
-  ∃ (V:Finset K) (Z₀:ℕ),V⊆U∧7000000≤ V.card ∧
-   5*1478101+chosenE D≤ Z₀+drag52 D r t u g∧Z₀≤12000000 ∧
-   ∀j∈V,T j+J j≤ Z₀∧Z₀≤ T j+J j+250:=by
+  ∃ (V:Finset K) (Z₀:ℕ),V⊆U∧73000000≤ V.card ∧
+   5*1478021+chosenE D≤ Z₀+drag52 D r t u g∧Z₀≤12000000 ∧
+   ∀j∈V,T j+J j≤ Z₀∧Z₀≤ T j+J j+2500:=by
   let b:=floor44 D r t u g
-  let k (j:K):=(T j+J j-b)/251
-  have n:7220000≤ b:=(debt_ok44 a ok).2.2.2
-  have ex (j:K) (hj:j∈U):k j∈Finset.range 8400:=by
+  let k (j:K):=(T j+J j-b)/2501
+  have n:7240000≤ b:=(debt_ok44 a ok).2.2.2
+  have ex (j:K) (hj:j∈U):k j∈Finset.range 800:=by
    have ht:=band44 a ok q p de hj
    rw[Finset.mem_range]
    unfold k
    omega
-  have bins:∃i∈Finset.range 8400,7000000<(U.filter (fun j=>k j=i)).card:=by
+  have bins:∃i∈Finset.range 800,73000000<(U.filter (fun j=>k j=i)).card:=by
    by_contra! h
    have c:=Finset.sum_le_sum h
-   rw[←Finset.card_eq_sum_card_fiberwise (s:=U) (t:=Finset.range 8400) (f:=k)
+   rw[←Finset.card_eq_sum_card_fiberwise (s:=U) (t:=Finset.range 800) (f:=k)
     (fun {j} hj=>ex j hj),Finset.sum_const,Finset.card_range,smul_eq_mul] at c
    omega
   obtain ⟨i,hi,c⟩:=bins
-  refine ⟨U.filter (fun j=>k j=i),b+251*i+250,Finset.filter_subset _ U,c.le,?_,?_,?_⟩
+  refine ⟨U.filter (fun j=>k j=i),b+2501*i+2500,Finset.filter_subset _ U,c.le,?_,?_,?_⟩
   ·unfold b floor44;omega
   ·have l:=Finset.mem_range.mp hi
    have low:b≤9200000:=by
@@ -257,11 +257,11 @@ theorem window44 (de:δ≤4*ix+2) (many:59000000000≤ U.card):
 end
 section
 include a ok q p in
-theorem credit44 (de:δ≤4*ix+2) {j:K} (hj:j∈U) (red:(S j).natDegree+cut≤r.natDegree) {Z₀:ℕ} (tr:T j+J j≤ Z₀∧Z₀≤ T j+J j+250)
+theorem credit44 (de:δ≤4*ix+2) {j:K} (hj:j∈U) (red:(S j).natDegree+cut≤r.natDegree) {Z₀:ℕ} (tr:T j+J j≤ Z₀∧Z₀≤ T j+J j+2500)
   (plan:Bool):
   earns44 (F plan) (R plan) D.f1 D.f0 h' f' r (S j*t) t dL (y j)
-   (1048575+ix) (r.natDegree+t.natDegree) t.natDegree δ
-   (if plan then amount44 D ix ℓ t u g cut+Z₀-(5*1478101+2*chosenE D) else amount44 D ix ℓ t u g cut) Z₀:=by
+   (1048575+ix) (r.natDegree+t.natDegree) t.natDegree
+   (if plan then amount44 D ℓ t u g cut+Z₀-(5*1478021+2*chosenE D) else amount44 D ℓ t u g cut) Z₀:=by
   obtain ⟨A,R₀,hm,h₀,k₀,e₀,p₀⟩:=q j hj
   obtain ⟨R₁,h₁,e₁,k₁,p₁⟩:=p j hj
   let c:=r.natDegree-(S j).natDegree
@@ -276,7 +276,7 @@ theorem credit44 (de:δ≤4*ix+2) {j:K} (hj:j∈U) (red:(S j).natDegree+cut≤r.
   clear * - tr hm h₀ h₁ e l redc de
   unfold loss44 at hm
   unfold debt44 at l
-  have pos:5*1478101+2*chosenE D≤amount44 D ix ℓ t u g cut+Z₀:=by clear * - l;omega
+  have pos:5*1478021+2*chosenE D≤amount44 D ℓ t u g cut+Z₀:=by clear * - l;omega
   cases plan<;>norm_num<;>omega
 end
 end Crop51
@@ -334,8 +334,8 @@ theorem recoverGraph44 {ℓ:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g
   (cut:ℕ) (red:∀y∈U,(E' y).natDegree+cut≤(p.r u.z).natDegree)
   (ok:Ready44 s (p.r u.z) v.t M (Roof47.excess v u.z) cut ℓ):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ V:Finset RatK,V⊆U.image u.tag47∧3500000≤ V.card ∧
-   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤55∧A.natDegree≤124:=by
+  ∃ V:Finset RatK,V⊆U.image u.tag47∧73000000≤ V.card ∧
+   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
   intro D
   have eq (y:K) (hy:y∈U):φ (A y)=φ (E' y*v.t)*u.tag47 y:=
    (u.cancel_eq44 (sub hy) (divs y hy)).1
@@ -349,7 +349,7 @@ theorem recoverGraph44 {ℓ:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g
   have b:=ok.funds.blo
   obtain ⟨e₀,e₁,dl,_⟩:=debt_ok44 a ok
   have tax:=tax44 a ok tr de c₀ c₁
-  have time:5*1478101+2*chosenE D+(debt44 D (Roof47.excess v u.z) ℓ v.t M G+250)≤Z₀+170000:=by
+  have time:5*1478021+2*chosenE D+(debt44 D ℓ v.t M G+2500)≤Z₀+150000:=by
    have gd:=natDegree_le_of_dvd a.gt a.tn
    have tm:=ok.time
    dsimp only[D]
@@ -360,12 +360,12 @@ theorem recoverGraph44 {ℓ:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g
   have d₀:=fun (y:K) (hy:y∈W)=>credit44 a ok f top de (sw hy) (red y (sw hy)) (pay y hy)
   obtain ⟨V,sv,nv,result⟩:=u.tagPlans44 N NL x ch W (sw.trans sub)
    (lt_of_lt_of_le (by decide) (nw.trans_eq m.symm)) A (fun j=>E' j*v.t) (fun y hy=>divs y (sw hy))
-   δ h' f' view (b.trans (le_trans (show 5100≤1048575 by decide) (Nat.le_add_right _ _))) (F false) (F true) (R false) (R true)
-   (chosenE D) (amount44 D (Roof47.excess v u.z) ℓ v.t M G cut) Z₀ (debt44 D (Roof47.excess v u.z) ℓ v.t M G+250)
-   ok.funds e₀ ((Nat.le_add_right _ (17*cut)).trans_eq e₁.symm) dl time zmax tax
+   δ de h' f' view (b.trans (le_trans (show 5400≤1048575 by decide) (Nat.le_add_right _ _))) (F false) (F true) (R false) (R true)
+   (chosenE D) (amount44 D ℓ v.t M G cut) Z₀ (debt44 D ℓ v.t M G+2500)
+   ok.funds e₀ ((Nat.le_add_right _ (7*cut)).trans_eq e₁.symm) dl time zmax tax
    (fun y hy=>by simpa only [Bool.false_eq_true,ite_false] using d₀ y hy false)
    (fun y hy=>by simpa only [ite_true] using d₀ y hy true)
-  have sz:3500000≤ V.card:=Nat.le_of_mul_le_mul_left ((nw.trans_eq m.symm).trans nv) (by decide:0<2)
+  have sz:73000000≤ V.card:=(nw.trans_eq m.symm).trans nv
   exact ⟨V,sv.trans (Finset.image_mono _ sw),sz,result⟩
 end
 section
@@ -388,12 +388,12 @@ def point (i:I):L:=ι (BinaryIRSProfile.domain i)
 def countSet (D:KerD45Data) (A B:L[X]):=
   Finset.univ.filter (fun i:I=>A.eval (point i)=ι (D.y i)*B.eval (point i))
 def hasHits (D:KerD45Data) (T:K[X]) (A B:L[X]) (ℓ:ℕ:=D.n0):Prop:=
-  1478101≤(countSet D A B \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T
+  1478021≤(countSet D A B \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T
 theorem point_inj:Function.Injective point:=fun _ _ h=>
   BinaryIRSProfile.domain.injective ((ι).injective h)
 theorem shrink {ℓ:ℕ} {p q A B c T:K[X]} (D:KerD45Data)
   (pa:p=c*A) (qb:q*T=c*B) (unit:IsCoprime q Ndom)
-  (many:1478101≤(fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T):
+  (many:1478021≤(fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T):
   hasHits D T (A.map ι) (B.map ι) ℓ:=by
   have sub:fitsProjective47 D p (q*T) T⊆countSet D (A.map ι) (B.map ι):=by
    intro i hi
@@ -451,7 +451,7 @@ section
 theorem one44 {ℓ:ℕ} {U:Finset K} {M:K[X]}
   (pr:Projective47 D U u.numer p.r (p.r u.z) v.t M
      (Roof47.excess v u.z) (1040+D.n0+Tloss47 D v.t))
-  (strong:∀y∈U,1478101≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+  (strong:∀y∈U,1478021≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
       (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (sub:U⊆u.V) {y:K} (hy:y∈U) (limit:ℕ)
   (cut:limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree):

@@ -144,8 +144,8 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  289850*1000000≤1000000*t+2486881*n0+1243338*n1-1104114*v-63521*z ∨
-  284766*1000000≤1000000*t+2411625*n0+1205709*n1-1110330*v-75537*z:=by
+  290559*1000000≤1000000*t+2486881*n0+1243338*n1-1104114*v-63521*z ∨
+  283939*1000000≤1000000*t+2387289*n0+1193553*n1-1106580*v-79229*z:=by
  by_contra! hbad
  rcases le_max_iff.mp pole with h|h<;>rcases cmp with h'|h'<;>linarith
 theorem flat_objective6430 {D:KerD45Data}
@@ -157,7 +157,7 @@ theorem flat_objective6430 {D:KerD45Data}
   (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (gateI:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
@@ -327,14 +327,14 @@ theorem flat_objective6430 {D:KerD45Data}
  rcases pr with p|p
  ·right;left;exact p
  iterate 10 right
- exact p
+ exact Or.inl p
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
 open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6500
 section GenericOddOrder
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
@@ -493,7 +493,7 @@ open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelA
 open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6500
 section NativeGlobal311
 local notation "K" => BinaryIRSProfile.Field

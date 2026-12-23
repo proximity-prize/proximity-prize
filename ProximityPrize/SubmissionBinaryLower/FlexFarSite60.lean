@@ -188,8 +188,8 @@ theorem billedFar60 {v:ℕ} (pos:0< Fintype.card I)
   let n:ℝ:=Fintype.card I
   let a:=fun i=>rootMultiplicity 0 (form g 4 (P i) (Q i))
   let M:=capV a (fun _=>0) v
-  6*(23/3/n)*(∑i,(a i:ℝ))+recovery60 e*v-
-   rootMultiplicity 0 (resultant g B 4 e)-3*(23/3/n)^2*(∑i,∑j,kernel P Q M i j)≤ -1:=by
+  6*(zFlex60 e/n)*(∑i,(a i:ℝ))+recovery60 e*v-
+   rootMultiplicity 0 (resultant g B 4 e)-3*(zFlex60 e/n)^2*(∑i,∑j,kernel P Q M i j)≤ -1:=by
   intro n a M
   have re:Repair g B e P Q a (fun _=>0) 0 (2*v) 0 0:=
    ⟨.inl (fun _=>rfl),hd,bd,rn,.inl hn,fun p=>⟨rfl,vp (by omega)⟩,qn,
@@ -204,7 +204,7 @@ theorem billedFar60 {v:ℕ} (pos:0< Fintype.card I)
    rw[show 2*a j+demand a (fun _=>0) (2*v) 0 j=3*a j+2*v by unfold demand;omega]
    exact raw j
   have q:=data.tangentFar60 (fun i=>Nat.zero_le _) re.trial (V:=2*v) (c:=0) (fun i=>rfl) fr
-    hd hn low top qu 0 (23/3/n) (by norm_num)
+    hd hn low top qu 0 (zFlex60 e/n) (by norm_num)
   simp only[Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_zero,
    mul_zero,zero_mul,zero_pow (by decide:(2:ℕ)≠0),sub_zero,add_zero] at q
   have w:=fee60 (n:=n) (a:=∑i,(a i:ℝ)) (b:=∑i,(a i:ℝ)) (c:=0) (t:=0) (v:=v)
@@ -225,8 +225,8 @@ theorem far60 (pos:0< Fintype.card I) (lo:13≤ e) (hi:e≤15) (x:Option L)
   (prim:(chart w H h x).map (evalRingHom 0)≠0)
   (p:Option L→ I→ℕ) (pe:p x=fun _=>0):
   let n:ℝ:=Fintype.card I
-  6*(23/3/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
-   varRes w H J e h B x-3*(23/3/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)≤ -1:=by
+  6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
+   varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)≤ -1:=by
   have n:=chart_ne f.hSheet.gn w H x
   have bd:(chart w J B x).natDegree≤ e:=by
    by_cases bn:B=0
@@ -365,7 +365,7 @@ theorem farPoint60 (he:t.tier.e=13) (div:μ (D.gj 2)∣A.coeff 13)
    simp only[p,wage,off_marksLow D T off,ite_self]
   have n:0< Fintype.card (↥t.labels):=by
    rw[Fintype.card_coe]
-   exact lt_of_lt_of_le (by decide:0<2000000) t.n
+   exact lt_of_lt_of_le (by decide:0<70000000) t.n
   have hh:(h₀).coeff 4=μ (D.gj 2):=by rw[coeff_map,show D.f1.coeff 4=D.gj 2 from D.f1_coeff_even 2]
   have qu (i:↥t.labels):(dn t.Q (some x) i).eval 0≠0:=by
    obtain ⟨R,dv,_,_,cop⟩:=t.clean i

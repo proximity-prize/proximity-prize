@@ -5,12 +5,12 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 section
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 structure Deck (L:Type*) where
  keys:Finset (List L)
  wt:List L → ℕ
  pos:∀e∈keys,e≠[]
- unit:∀e∈keys,9000≤ wt e
+ unit:∀e∈keys,10000≤ wt e∧5∣wt e
 variable {L:Type*} [Field L] [CharP L 2]
 noncomputable def Deck.cost (d:Deck L):ℕ := ∑k∈d.keys,(d.wt k)^2
 noncomputable def Deck.reward (d:Deck L) (P:L[X]):ℕ :=
@@ -22,7 +22,7 @@ section
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -70,7 +70,7 @@ end
 section
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 variable {L:Type*} [Field L] [CharP L 2]
 section
@@ -108,7 +108,7 @@ theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
     intro k hk
     rcases Finset.mem_insert.mp hk with rfl | hk
     ·rw[new]
-     omega
+     exact ⟨by omega,⟨2000*e.2,by ring⟩⟩
     ·rw[old k hk]
      exact d.unit _ hk }
   refine ⟨d',?_,?_,?_,?_⟩
@@ -159,11 +159,19 @@ noncomputable def overlay (d e:Deck L):Deck L where
   ·exact e.pos _ h
  unit:=by
   intro k hk
-  rcases Finset.mem_union.mp hk with h|h
-  ·rw[if_pos h]
-   exact (d.unit _ h).trans (Nat.le_add_right _ _)
-  ·rw[if_pos h]
-   exact (e.unit _ h).trans (Nat.le_add_left _ _)
+  constructor
+  ·rcases Finset.mem_union.mp hk with h|h
+   ·rw[if_pos h]
+    exact (d.unit _ h).1.trans (Nat.le_add_right _ _)
+   ·rw[if_pos h]
+    exact (e.unit _ h).1.trans (Nat.le_add_left _ _)
+  ·refine dvd_add ?_ ?_
+   ·split_ifs with h
+    ·exact (d.unit _ h).2
+    ·exact dvd_zero 5
+   ·split_ifs with h
+    ·exact (e.unit _ h).2
+    ·exact dvd_zero 5
 theorem sum_extend {J:Type*} {s t:Finset J} (h:s⊆t) (f:J→ℕ) :
   (∑k∈t,if k∈s then f k else 0)=∑k∈s,f k:=by
  rw[← Finset.sum_filter]
@@ -335,7 +343,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 variable {L:Type*} [Field L] [CharP L 2]
 local notation (priority := high) "X" => Polynomial.X
@@ -524,7 +532,7 @@ private noncomputable def twin (y w:L) (c:List L) (len:2≤c.length):Deck L wher
   ·simp
   ·intro h;simp[h] at len
   ·simp
- unit:=by intro k _;split<;>decide
+ unit:=by intro k _;split<;>exact ⟨by decide,by decide⟩
 theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   (fo:OrdinaryOrder (shiftBi x y f) 2) (ho:OrdinaryOrder (shiftBi x y h) 2)
   (ex:¬OrdinaryOrder (shiftBi x y f) 3∨¬OrdinaryOrder (shiftBi x y h) 3)
@@ -538,7 +546,7 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   (raw:∀P,F P→ d.reward (taylor x P)=10000*rootMultiplicity x (h.eval P))
   (full:∀z∈V,∃P,F P∧(taylor x P).eval 0=y∧(taylor x P).coeff 1=z)
   (hit:∀P,F P→(taylor x P).eval 0=y→(taylor x P).coeff 1∈V):
-  ∃e:Deck L,e.cost≤d.cost+2450250000∧∀P,F P→
+  ∃e:Deck L,e.cost≤d.cost+2450250000∧[y]∈e.keys∧20250≤e.wt [y]∧∀P,F P→
    d.reward (taylor x P)+(if (taylor x P).eval 0=y then 40500 else 0)≤e.reward (taylor x P) ∧
    e.count (taylor x P)≤d.count (taylor x P)+2:=by
  have lo:=weight_eq [y] rfl
@@ -594,10 +602,12 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   ·rw[shifted_eval,taylor_power_dvd]
    exact (le_rootMultiplicity_iff (graph P hp).1).mp le_rfl
  have a:c≠[y]:=by intro e;rw[e] at len;simp at len
- refine ⟨d.overlay (twin y w c len),?_,?_⟩
+ refine ⟨d.overlay (twin y w c len),?_,Finset.mem_union.mpr (Or.inr (by simp[twin])),?_,?_⟩
  ·rw[take]
   unfold Deck.cost
   simp[twin,a,Ne.symm a,neq]
+  omega
+ ·simp only[Deck.overlay,twin,Finset.mem_insert,Finset.mem_singleton,true_or,↓reduceIte]
   omega
  intro P hp
  have choose:(taylor x P).eval 0=y→(taylor x P).coeff 1=z∨(taylor x P).coeff 1=w:=by

@@ -11,7 +11,7 @@ open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem
 open P64Found P64LineOrder
 open scoped BigOperators Classical
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5200
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type} [Field K] [CharP K 2]
@@ -41,13 +41,13 @@ theorem capture51
   (size:T+s*H+(J+4*s)*H< S.card) (qh:q≤ H) (sj:s≤ J) (even:s%2=0)
   {A:Type} [Fintype A] (R:Finset I') (high:∀i∈R,h≤ resultantOrder (m i) (k i) s)
   (mov:Travel A F x y R S P₀ t s (J+4*s) w (W+s*(WF-(w-1))) (T+s*H) h bonus)
-  (ww:w=1048575) (ss:s=2072) (jj:J=13537)
+  (ww:w=1048575) (ss:s=2200) (jj:J=13537)
   (lo:w*(J+4*s)≤ W+s*(WF-(w-1))) (r:Ready F S (WF-(w-1)) e β)
   (surplus:(∑ i,Fintype.card (Seeds (m i) s q T)) +
     (∑ r,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H))) +
-    Fintype.card (Rows e (β*2072) (T+s*H)⊕A⊕p.Charge s J (T+s*H) d d1) +
-    Fintype.card (TotalSlots w (W+10360*e-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
-   Fintype.card (TotalSlots w (W+10360*e) s q T J) +
+    Fintype.card (Rows e (β*2200) (T+s*H)⊕A⊕p.Charge s J (T+s*H) d d1) +
+    Fintype.card (TotalSlots w (W+11000*e-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
+   Fintype.card (TotalSlots w (W+11000*e) s q T J) +
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))):
   ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s ∧
    E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
@@ -58,7 +58,7 @@ theorem capture51
     (∀i,k i=0→i∈Az→(Tangent47.fibre F (x i) (y i) 1).eval z≠0) →
     W<(∑ i,if i∈Az then 2*fitted (k i) (m i) d d1 (i∈U) else 2*b i)+4*s*t.natDegree+bonus z →
     BCHKSSubstitutionVanish.triEval Q z (P₀ z)=0:=by
- let JB:=(W+10360*e)/(w-1)
+ let JB:=(W+11000*e)/(w-1)
  have exRows:Fintype.card (ExceptionalRows Empty s JB T H Empty.elim)=0:=by
   simp only[ExceptionalRows,Fintype.card_sigma,Fintype.sum_empty]
  have exCols:Fintype.card (ExceptionalColumns Empty s JB T H Empty.elim Empty.elim)=0:=by
@@ -67,9 +67,9 @@ theorem capture51
    (∑ i,Fintype.card (Seeds (m i) s q T)) +
     (∑ r,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H))) +
     Fintype.card (ExceptionalRows Empty s JB T H Empty.elim) +
-    Fintype.card (Rows e (β*2072) (T+s*H)⊕A⊕p.Charge s J (T+s*H) d d1) +
-    Fintype.card (TotalSlots w (W+10360*e-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
-   Fintype.card (TotalSlots w (W+10360*e) s q T J) +
+    Fintype.card (Rows e (β*2200) (T+s*H)⊕A⊕p.Charge s J (T+s*H) d d1) +
+    Fintype.card (TotalSlots w (W+11000*e-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
+   Fintype.card (TotalSlots w (W+11000*e) s q T J) +
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H))) +
     Fintype.card (ExceptionalColumns Empty s JB T H Empty.elim Empty.elim):=by
   rw[exRows,exCols,add_zero,add_zero]
@@ -96,7 +96,7 @@ open B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family
 open B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
 open B6407ExteriorNative (gj_derivative)
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -385,7 +385,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3500000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -490,7 +490,7 @@ open B6407IntFarkas (CapWitness)
 open P64LineOrder (evalXAt lineOrd)
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-set_option maxHeartbeats 6200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -500,16 +500,16 @@ namespace Motion48
 open Pole48.Infinity51
 section
 def tester51 (q H e β:ℕ):ℤ:=
- (183188628+4293184*(β:ℤ))*e*(412000000*q+2072*H+1)
+ (197321300+4840000*(β:ℤ))*e*(550000000*q+2200*H+1)
 def taper51 (q H M dt β:ℕ):ℤ:=
- (1-(β:ℤ))*(1460000*dt+3750000*M)*(412000000*q+2072*H+1)
+ (1-(β:ℤ))*(1658000*dt+4425000*M)*(550000000*q+2200*H+1)
 def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
- gate2ExactMargin q (W+10360*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
+ gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*taper51 q H M dt β-tester51 q H e β
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 30789000000000+120076100*n₃+3466500000*o+415500000*d <
- 100000000*t+136862000*n₀+130236400*n₁+524674280*L+213850000*M+139074000*dt+84298*B+
-  (if β=0 then 165600000*e+11200000*dt+28800000*M else 149000000*e)
+ 30833420000000+121333500*n₃+2206600000*o+300263000*d <
+ 100000000*t+140534000*n₀+129877100*n₁+508336240*L+217410000*M+148449000*dt+81673*B+
+  (if β=0 then 176830000*e+12128000*dt+32360000*M else 159130000*e)
 theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
   (hp:0<q) (hl:5*q≤ H) (hi:H≤42*q)
   (p0:0 < margin51 q W WF (5*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β)
@@ -534,91 +534,91 @@ theorem ep51_1_5
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (9176*A48-1+352*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8288*dt+B)
+  0 < margin51 1 (9176*A48-1+352*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
   norm_num[Pressure51,margin51,taper51,tester51,gate2ExactMargin,gate2GroupedCost,gate2LocalCost,feeRows,A48,slot,graphBill,
-   local_0_2072.1,local_0_2072.2,
-   local_0_2071.1,local_0_2071.2,
-   local_4588_2072.1,local_4588_2072.2,
-   local_4587_2071.1,local_4587_2071.2,
-   local_4586_2071.1,local_4586_2071.2,
-   local_4764_2072.1,local_4764_2072.2,
-   local_4762_2071.1,local_4762_2071.2,
-   local_5738_2072.1,local_5738_2072.2,
-   local_5735_2071.1,local_5735_2071.2,nr] at pass ⊢<;>omega
+   local_0_2200.1,local_0_2200.2,
+   local_0_2199.1,local_0_2199.2,
+   local_4588_2200.1,local_4588_2200.2,
+   local_4587_2199.1,local_4587_2199.2,
+   local_4586_2199.1,local_4586_2199.2,
+   local_4764_2200.1,local_4764_2200.2,
+   local_4762_2199.1,local_4762_2199.2,
+   local_5738_2200.1,local_5738_2200.2,
+   local_5735_2199.1,local_5735_2199.2,nr] at pass ⊢<;>omega
 theorem ep51_1_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (9176*A48-1+352*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8288*dt+B)
+  0 < margin51 1 (9176*A48-1+352*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
   norm_num[Pressure51,margin51,taper51,tester51,gate2ExactMargin,gate2GroupedCost,gate2LocalCost,feeRows,A48,slot,graphBill,
-   local_0_2072.1,local_0_2072.2,
-   local_0_2071.1,local_0_2071.2,
-   local_4588_2072.1,local_4588_2072.2,
-   local_4587_2071.1,local_4587_2071.2,
-   local_4586_2071.1,local_4586_2071.2,
-   local_4764_2072.1,local_4764_2072.2,
-   local_4762_2071.1,local_4762_2071.2,
-   local_5738_2072.1,local_5738_2072.2,
-   local_5735_2071.1,local_5735_2071.2,nr] at pass ⊢<;>omega
+   local_0_2200.1,local_0_2200.2,
+   local_0_2199.1,local_0_2199.2,
+   local_4588_2200.1,local_4588_2200.2,
+   local_4587_2199.1,local_4587_2199.2,
+   local_4586_2199.1,local_4586_2199.2,
+   local_4764_2200.1,local_4764_2200.2,
+   local_4762_2199.1,local_4762_2199.2,
+   local_5738_2200.1,local_5738_2200.2,
+   local_5735_2199.1,local_5735_2199.2,nr] at pass ⊢<;>omega
 end
 section
 theorem ep51_2_5
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (9176*A48-1+352*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8288*dt+B)
+  0 < margin51 2 (9176*A48-1+352*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
   norm_num[Pressure51,margin51,taper51,tester51,gate2ExactMargin,gate2GroupedCost,gate2LocalCost,feeRows,A48,slot,graphBill,
-   local_0_2072.1,local_0_2072.2,
-   local_0_2071.1,local_0_2071.2,
-   local_4588_2072.1,local_4588_2072.2,
-   local_4587_2071.1,local_4587_2071.2,
-   local_4586_2071.1,local_4586_2071.2,
-   local_4764_2072.1,local_4764_2072.2,
-   local_4762_2071.1,local_4762_2071.2,
-   local_5738_2072.1,local_5738_2072.2,
-   local_5735_2071.1,local_5735_2071.2,nr] at pass ⊢<;>omega
+   local_0_2200.1,local_0_2200.2,
+   local_0_2199.1,local_0_2199.2,
+   local_4588_2200.1,local_4588_2200.2,
+   local_4587_2199.1,local_4587_2199.2,
+   local_4586_2199.1,local_4586_2199.2,
+   local_4764_2200.1,local_4764_2200.2,
+   local_4762_2199.1,local_4762_2199.2,
+   local_5738_2200.1,local_5738_2200.2,
+   local_5735_2199.1,local_5735_2199.2,nr] at pass ⊢<;>omega
 theorem ep51_2_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (9176*A48-1+352*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8288*dt+B)
+  0 < margin51 2 (9176*A48-1+352*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
   norm_num[Pressure51,margin51,taper51,tester51,gate2ExactMargin,gate2GroupedCost,gate2LocalCost,feeRows,A48,slot,graphBill,
-   local_0_2072.1,local_0_2072.2,
-   local_0_2071.1,local_0_2071.2,
-   local_4588_2072.1,local_4588_2072.2,
-   local_4587_2071.1,local_4587_2071.2,
-   local_4586_2071.1,local_4586_2071.2,
-   local_4764_2072.1,local_4764_2072.2,
-   local_4762_2071.1,local_4762_2071.2,
-   local_5738_2072.1,local_5738_2072.2,
-   local_5735_2071.1,local_5735_2071.2,nr] at pass ⊢<;>omega
+   local_0_2200.1,local_0_2200.2,
+   local_0_2199.1,local_0_2199.2,
+   local_4588_2200.1,local_4588_2200.2,
+   local_4587_2199.1,local_4587_2199.2,
+   local_4586_2199.1,local_4586_2199.2,
+   local_4764_2200.1,local_4764_2200.2,
+   local_4762_2199.1,local_4762_2199.2,
+   local_5738_2200.1,local_5738_2200.2,
+   local_5735_2199.1,local_5735_2199.2,nr] at pass ⊢<;>omega
 end
 section
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 def Allowance (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t) (β:ℕ):Prop:=
-  (Fintype.card (p.Charge 2072 13537 (412000000*q+2072*mixed q f.F) 7700 9761):ℤ)
+  (Fintype.card (p.Charge 2200 13537 (550000000*q+2200*mixed q f.F) 7700 9761):ℤ)
    + taper51 q (mixed q f.F) U.card t.natDegree β ≤
    slot q (mixed q f.F) (count f.k 0) U.card t.natDegree
 theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o d e β:ℕ) (bl:β≤1)
   (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F)
   (nₑ:ℕ) (part:count f.k 0+count f.k 1+count f.k 3+(regular f).card+nₑ=2097152)
   (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card dt B o d e β):
-  0< margin51 q ((gate2Weight f U L+8288*dt+B:ℕ):ℤ) f.WF (mixed q f.F)
+  0< margin51 q ((gate2Weight f U L+8800*dt+B:ℕ):ℤ) f.WF (mixed q f.F)
    (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card nₑ U.card dt o d e β:=by
- have W:((gate2Weight f U L+8288*dt+B:ℕ):ℤ)=9176*A48-1+352*((regular f).card:ℤ)+6224*L+
-   2300*(count f.k 3:ℤ)+10346*U.card+8288*dt+B:=by
+ have W:((gate2Weight f U L+8800*dt+B:ℕ):ℤ)=9176*A48-1+352*((regular f).card:ℤ)+6224*L+
+   2300*(count f.k 3:ℤ)+10346*U.card+8800*dt+B:=by
   have hc:(three f).card=count f.k 3:=rfl
   unfold gate2Weight A48
   omega

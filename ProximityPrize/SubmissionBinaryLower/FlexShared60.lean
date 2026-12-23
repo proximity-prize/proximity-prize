@@ -11,16 +11,17 @@ open B6401ContactKerD B6407Prefix Sections51.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
+def zShared60 (e:ℕ):ℝ:=if e=13 then 9/2 else 31/5
 namespace Outside
 variable {h B:L[X][X]} {e c v t:ℕ} {P Q:I→ L[X]}
 section
-theorem feeShared60 {n z:ℝ} (pos:0< n) (ze:z=37/6)
+theorem feeShared60 {n z:ℝ} (pos:0< n) (ze:z=zShared60 e)
   (lo:13≤ e) (hi:e≤15) {a b k R S:ℝ}
   (te:a=b+n*c)
   (rt:S+(c:ℝ)*e=R+((↑(2*(t-v)):ℝ)*4))
   (p:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))≤ S+(↑(2*(v-t)):ℝ)/3*e+3*(z/n)^2*k):
   6*(z/n)*a+recovery60 e*v-R-3*(z/n)^2*k
-    ≤24*(c:ℝ)+72/5*t:=by
+    ≤(if e=13 then 14 else 116/5)*(c:ℝ)+76/5*t:=by
   have n0:n≠0:=ne_of_gt pos
   have h:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))=
     6*(z/n)*a-6*z*c+4*z*(↑(v-t):ℝ):=by
@@ -30,21 +31,20 @@ theorem feeShared60 {n z:ℝ} (pos:0< n) (ze:z=37/6)
   have vp:0≤(v:ℝ):=Nat.cast_nonneg _
   have tp:0≤(t:ℝ):=Nat.cast_nonneg _
   have cp:0≤(c:ℝ):=Nat.cast_nonneg _
-  unfold recovery60
   subst z
   by_cases u:v≤ t
   ·have vu:(v:ℝ)≤ t:=by exact_mod_cast u
    rw[Nat.cast_sub u] at rt
    rw[Nat.sub_eq_zero_of_le u,Nat.cast_zero] at p
-   interval_cases e <;>norm_num at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
+   interval_cases e <;>norm_num[recovery60,zShared60] at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
   have vu:(t:ℝ)≤v:=by exact_mod_cast le_of_not_ge u
   rw[Nat.cast_sub (le_of_not_ge u)] at p
   rw[Nat.sub_eq_zero_of_le (le_of_not_ge u),Nat.cast_zero] at rt
-  interval_cases e <;>norm_num at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
+  interval_cases e <;>norm_num[recovery60,zShared60] at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
 end
 section
 theorem billedShared60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
-  (ze:z=37/6) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
+  (ze:z=zShared60 e) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
@@ -56,7 +56,7 @@ theorem billedShared60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤24*(c:ℝ)+72/5*t:=by
+    ≤(if e=13 then 14 else 116/5)*(c:ℝ)+76/5*t:=by
   intro n a M
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
   have eq (i:I):a i=b i+c:=(charge h _ _ _ _ (fn i)).2
@@ -94,7 +94,7 @@ namespace Frame
 variable {w G H J e:ℕ} {g h B:L[X][X]} {P Q:I→ L[X]} (f:Frame w G H J e g h B P Q)
 include f
 theorem shared60 [Fintype I] [Infinite L] {z:ℝ}
-  (pos:0< Fintype.card I) (ze:z=37/6)
+  (pos:0< Fintype.card I) (ze:z=zShared60 e)
   (lo:13≤ e) (hi:e≤15) (x:Option L) (T:L[X])
   (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
    X^(2*tord T x)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
@@ -103,7 +103,7 @@ theorem shared60 [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤24*(c:ℝ)+72/5*tord T x:=by
+    ≤(if e=13 then 14 else 116/5)*(c:ℝ)+76/5*tord T x:=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -135,14 +135,14 @@ end
 end
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 section
-theorem earn60 (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j)
+theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j)
   (te:a=n*(4*j+u)) (ke:n*n*j≤k)
-  (fee:6*(37/6/n)*a+v-q-3*(37/6/n)^2*k≤24*c+72/5*t):
-  6*(23/3/n)*a+v-q-3*(23/3/n)^2*k≤24*c+72/5*t+9*u-26*j:=by
+  (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 14 else 116/5)*c+76/5*t):
+  6*(zFlex60 e/n)*a+v-q-3*(zFlex60 e/n)^2*k≤
+    (if e=13 then 14 else 116/5)*c+76/5*t+(if e=13 then 18 else 54/5)*u-33*j:=by
   rw[te] at fee ⊢
   have p:=mul_nonneg (sq_nonneg n) jj
-  field_simp at fee ⊢
-  linarith only[p,ke,fee]
+  interval_cases e <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,ke,fee]
 end
 section
 open Polynomial B6401ContactKerD B6407Prefix Sections51.Grove
@@ -256,7 +256,7 @@ theorem mass60:
   have inc:(μ r).roots.toFinset⊆t.W.filter (fun x=>¬token D (some x)=1):=by
    intro x h
    have rx:(μ r).eval x=0:=isRoot_of_mem_roots (Multiset.mem_toFinset.mp h)
-   have non:0<t.labels.card:=lt_of_lt_of_le (by decide:0<2000000) t.n
+   have non:0<t.labels.card:=lt_of_lt_of_le (by decide:0<70000000) t.n
    obtain ⟨y,hy⟩:=Finset.card_pos.mp non
    let i:↥t.labels:=⟨y,hy⟩
    refine Finset.mem_filter.mpr ⟨t.ih i (Multiset.mem_toFinset.mpr ((mem_roots (t.frame.fn i)).mpr ?_)),?_⟩

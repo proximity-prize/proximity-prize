@@ -13,7 +13,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -66,6 +66,7 @@ theorem reserve (x:Pin f w g P Az) (p:j.Pencil) (rate:ℕ)
    apply bad
    unfold CrossObjective6430
    iterate 10 right
+   right
    exact q
   have:=(t.guard47 nr).2.2.2.2.2.1
   have d:=syz_degree s
@@ -116,7 +117,7 @@ open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -148,7 +149,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -203,10 +204,10 @@ theorem lost_sharp (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  rw[(x.d u.z u.hz.mem).orders,(x.d y (all y hy).good.mem).orders,(x.d y (all y hy).good.mem).fitSet]
  exact (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
 theorem many (x:Pin f w g P Az) (y:K) (hy:y∈u.V) :
-  1478101≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
+  1478021≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
    (u.lost x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1478101≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
+ have n:1478021≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
  have s:d.D.Az⊆fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t∪u.lost x y:=by
   intro i hi
   by_cases h:v.t.eval (BinaryIRSProfile.domain i)=0∨¬u.aligned g y i
@@ -238,7 +239,7 @@ structure ProjectiveLoss47 (D:KerD45Data) (db dt du ix loss:ℕ):Prop where
  span:3*(db+dt+ix)+2*loss≤20000
  ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F
  hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F
- ok:329760028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+ ok:330408028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
   1329750000*(D.n3:ℤ)+
   7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
   8000000000*(db:ℤ)+9500000000*(dt:ℤ)+8400000000*(ix:ℤ)+1100000000*((HeightSlack47 D ix:ℤ)+(du:ℤ))+
@@ -506,7 +507,7 @@ open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -820,6 +821,8 @@ structure ScaledCell47 (D:KerD45Data) (i:I) (u:K[X]) (B:ℕ) (d:Deck L) (c:ℕ):
   10000^2*rootMultiplicity (x i) (resultant47 D)+3870250000+3229750000*three D i+
    200000*c
  mark:i∈regular D → [y D i]∈d.keys∧d.wt [y D i]=70500
+ mark3:D.k i=3 → [y D i]∈d.keys∧d.wt [y D i]=100000
+ mark1:D.k i=1 → [y D i]∈d.keys∧20250≤d.wt [y D i]
  earn:∀ P:L[X],(H47 D u).eval P≠0 → (F47 D u).eval P=(H47 D u).eval P*P.derivative → rootMultiplicity (x i) ((H47 D u).eval P)≤B →
   10000*rootMultiplicity (x i) ((H47 D u).eval P)+40500*hit D P i+9500*three D i+c ≤
    d.reward (taylor (x i) P) ∧
@@ -835,14 +838,14 @@ theorem Uniform47.cell0 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
  have prim:=ct.prim (x i)
  rw[←(e.near D 0).1.res,←(e.near D 0).2.res] at prim
  ·obtain ⟨m,shape,fo,ho,exactm⟩:=ct.low i lo
-  obtain ⟨d,c,r⟩:=finite_low_deck47 B _ _ _ _ fc hc prim rn (D.k i) m lo shape
+  obtain ⟨d,c,dkey,dwt,r⟩:=finite_low_deck47 B _ _ _ _ fc hc prim rn (D.k i) m lo shape
    ((nf.ord (by omega:m≤8)).mpr fo) ((nh.ord (by omega:m≤8)).mpr ho)
    (exactm.imp (fun t o=>t ((nf.ord (by omega)).mp o)) (fun t o=>t ((nh.ord (by omega)).mp o)))
    p.hodd p.fodd p.fe
   rw[rr] at c
   have k2:D.k i≠2:=by omega
   have k3:¬3≤ D.k i:=by omega
-  refine ⟨d,0,rfl,?_,?_,?_⟩
+  refine ⟨d,0,rfl,?_,?_,fun h3=>by omega,fun _=>⟨dkey,dwt⟩,?_⟩
   ·simp only[zero,one,three,flag,k3,if_false]
    split_ifs at *<;>omega
   ·exact fun b=>False.elim (k2 (Finset.mem_filter.mp b).2)
@@ -870,7 +873,7 @@ theorem Uniform47.cell1 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
     (ex.imp (fun t o=>t ((nf.ord (by decide)).mp o)) (fun t o=>t ((nh.ord (by decide)).mp o)))
     p.hodd p.fe p.ec
    rw[rr] at sp
-   refine ⟨d,c,cz,?_,?_,?_⟩
+   refine ⟨d,c,cz,?_,?_,fun h3=>by omega,fun h1=>by omega,?_⟩
    ·simp only[zero,one,three,flag,k2]
     split_ifs at *<;>omega
    ·exact fun _=>⟨key,wt⟩
@@ -881,7 +884,7 @@ theorem Uniform47.cell1 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
     split_ifs at *<;>omega
   ·obtain ⟨d,c,key,wt,r⟩:=regular_deck47 B _ _ _ _ _ fc hc v rn H3 K5 (nh.res.trans fib)
    rw[rr] at c
-   refine ⟨d,0,rfl,?_,fun _=>⟨key,wt⟩,?_⟩
+   refine ⟨d,0,rfl,?_,fun _=>⟨key,wt⟩,fun h3=>by omega,fun h1=>by omega,?_⟩
    ·simp only[zero,one,three,flag,k2]
     split_ifs at *<;>omega
    ·intro P pn eq cap
@@ -906,11 +909,11 @@ theorem Uniform47.cell2 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
  rw[←(e.near D 0).1.res,←(e.near D 0).2.res] at prim
  ·have k3:D.k i=3:=by omega
   obtain ⟨ho,he,ko'⟩:=ct.three i k3
-  obtain ⟨d,c,r⟩:=third_deck47 B _ _ _ _ fc hc rn
+  obtain ⟨d,c,dkey,dwt,r⟩:=third_deck47 B _ _ _ _ fc hc rn
    ((nh.ord (by decide:5≤8)).mpr ho) (fun v=>he ((nh.ord (by decide)).mp v))
    ((ko.ord (by decide:7≤8)).mpr ko')
   rw[rr] at c
-  refine ⟨d,0,rfl,?_,?_,?_⟩
+  refine ⟨d,0,rfl,?_,?_,fun _=>⟨dkey,dwt⟩,fun h1=>by omega,?_⟩
   ·have zz:zero D i=0:=if_neg (by omega)
    have oo:one D i=0:=if_neg (by omega)
    have tt:three D i=1:=if_pos k3.ge

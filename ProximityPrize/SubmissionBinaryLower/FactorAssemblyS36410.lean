@@ -4,7 +4,7 @@ set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 open Polynomial B6401ContactKerD B6401QuotInterp B6402DimensionBudget
 theorem first_6410_surplus:
-  (2097152:ℤ)*localSize 7 3 1 455<sourceSize 1048575 20693365 3 1 455:=by
+  (2097152:ℤ)*localSize 7 3 1 468<sourceSize 1048575 20692293 3 1 468:=by
  unfold sourceSize localSize
  rw[fmE_eq,fmG_eq,fmR_eq,fmL_eq]
  decide +kernel
@@ -12,10 +12,10 @@ theorem first_6410 {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (n:Fintype.card I=2097152) (x:I ↪ K) (y:I→K[X])
   (hy: ∀ i,(y i).natDegree≤1):
   ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤3 ∧
-   wdeg 1048575 Q≤20693365∧wYZ 1 Q≤455 ∧
-   ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→1478101≤S.card →
+   wdeg 1048575 Q≤20692293∧wYZ 1 Q≤468 ∧
+   ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→1478021≤S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
- exact mixed_first x y hy 1048575 20693365 7 3 1478101 455
+ exact mixed_first x y hy 1048575 20692293 7 3 1478021 468
   (by decide) (by decide) (by decide) (by decide) (by rw[n];exact first_6410_surplus)
 end ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 namespace ProximityPrize.SubmissionBinaryLower.B6410FactorAssembly
@@ -93,7 +93,7 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    exact Classical.choose_spec ((hS_mem z).mp hz)
   have hmatch: ∀ z∈S,∀ i:Idx,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i:=
    fun z _ i=> by simp only[Az,agr,mem_polynomialAgreementSet]
-  let W0:ℕ:=20693365
+  let W0:ℕ:=20692293
   obtain ⟨Q,hQ_ne,hQ_D,hQ_deg,hQ_wdeg,hQ_wYZ,van⟩:=
    BinaryHeadroom.first_6410 BinaryIRSProfile.card_index
     BinaryIRSProfile.domain (linePow u₀ u₁ 1) (fun i=> linePow_natDegree_le u₀ u₁ 1 i)
@@ -134,16 +134,16 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    have h1:wdegBiDom wY G0≤W0:=by simpa using wdegBiDom_le_of_wdeg_coeff hG0_wdeg 0
    have h2:=wdegBiDom_ge_natDegree_mul wY G0 hG0_ne
    have hle:=h2.trans h1
-   have hW0:W0=20693365:=by norm_num[W0,A]
+   have hW0:W0=20692293:=by norm_num[W0,A]
    have hw:wY=1048575:=rfl
    rw[hw] at hle;omega
-  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤455:=by
+  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤468:=by
    have h1:=wYZ_mul 1 (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hf1p_ne uQ.ne_zero)
    rw[← mul_assoc,show Polynomial.C G0*facs1.prod*(uQ:ContactPoly (Polynomial Fld))=Q by
     rw[← hfacs0_eq,hQ_fac]] at h1;omega
   let S0:=S.filter fun z=> triEval G0 z (P z)=0
   have hS0_card:(S0.card:ℚ)≤(1000000000000:ℚ):=by
-   have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 455 hG0_ne hG0_deg
+   have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 468 hG0_ne hG0_deg
     (fun j a=> by simpa only [Polynomial.coeff_C_zero] using natDegree_Z_le_of_wYZ hG0_wYZ 0 j a) S0 P Az
     (fun z hz=> (hPspec z (Finset.mem_filter.mp hz).1).1)
     (fun z hz=> (Finset.mem_filter.mp hz).2)

@@ -6,36 +6,34 @@ import ProximityPrize.SubmissionBinaryLower.InfLedger51
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.AbForce48
-set_option maxHeartbeats 2600000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 theorem toll50 (t n m v e b u z i a J:ℤ)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
   (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
   (big:2097163+11*v≤ 7*t+8*(n+m))
-  (small:1000*t+1310*(2*n+m)≤ 308200000+1195*v)
+  (small:1000*t+1310*(2*n+m)≤ 308840000+1195*v)
   (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m))
   (τ c:ℤ) (de:τ+4*z+4*i+a≤t) (ec:e≤c)
-  (tail:1000000*t+2417031*n+1208394*m-1109437*v-74473*τ+29000*(c-v)<285195000000):
+  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<285726000000):
   (∀B:ℤ,0≤ B →
-   30789000000000+120076100*v≤100000000*t+136862000*n+130236400*m+392924000*z+
-    165600000*i+84298*B → 352*(n+m+v+e)≤352*300000+B+8288*z) ∧
-  (8288*z≤21304800 ∨
-   2072*(t+4*n+2*m)+8288*z≤2072*(240003+2*v)+185000000) ∧
-  30789000000000+120076100*v+3882000000+234342000*b+1+84298*(8288*z) ≤
-   100000000*t+136862000*n+130236400*m+139074000*z+84298*21304800 ∧
-  9176*1478101+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8288*z+6224*n+6640*b+
-   2072*(4194300+t)≤23750000000 ∧
-  9176*1478101+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8288*z+6224*n+6640*b+
-   2072*(4194300+t)+5000*(n+m+v)≤23998000000+5000*13000 ∧
-  9176*1478101+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8288*z+6224*n+6640*b+
-   2072*(4194300+t)+15392*(n+m+v)≤24095000000+15392*13000:=by
+   30833420000000+121333500*v≤100000000*t+140534000*n+129877100*m+410347000*z+
+    176830000*i+81673*B → 352*(n+m+v+e)≤352*300000+B+8800*z) ∧
+  (8800*z≤36500000 ∨
+   2200*(t+4*n+2*m)+8800*z≤2200*(239763+2*v)+196000000) ∧
+  30833420000000+121333500*v+2206600000+300263000*b+1+81673*(8800*z) ≤
+   100000000*t+140534000*n+129877100*m+148449000*z+81673*36500000 ∧
+  9176*1478021+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+5250*b+
+   2200*(4194300+t)≤24380000000 ∧
+  9176*1478021+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+5250*b+
+   2200*(4194300+t)+5000*(n+m+v)≤24628000000+5000*13000 ∧
+  9176*1478021+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+5250*b+
+   2200*(4194300+t)+15776*(n+m+v)≤24728000000+15776*13000:=by
  refine ⟨?_,?_,?_,?_,?_,?_⟩
  ·intro B bp hp
   linarith
- ·by_cases h:8288*z≤21304800
-  ·exact .inl h
-  exact .inr (by linarith)
+ ·exact .inl (by linarith)
  all_goals linarith
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.AbForce48
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -46,7 +44,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -57,7 +55,7 @@ attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
-set_option maxHeartbeats 2600000
+set_option maxHeartbeats 2000000
 variable {s:KerD45Syzygy D} {t:K[X]}
 section
 open Family47.LinearJet.Pencil.Reduced.Roof47 B6407Prefix.Sphere47
@@ -186,18 +184,18 @@ theorem limits49 (t n m v e b u z i a J:ℤ)
   (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
   (big:2097163+11*v≤ 7*t+8*(n+m))
-  (small:1000*t+1310*(2*n+m)≤ 308200000+1195*v)
+  (small:1000*t+1310*(2*n+m)≤ 308840000+1195*v)
   (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m)):
-  n+m+v≤51483∧3*(b+z+i)+2*(n+z)≤22120∧100*b+150*z≤502000∧n+z≤5830:=by
+  n+m+v≤55312∧3*(b+z+i)+2*(n+z)≤22120∧100*b+150*z≤540000∧n+z≤6260:=by
  refine ⟨?_,?_,?_,?_⟩<;>linarith
 theorem active60 (unpaid:AbInput47 s) (tp:TInput47 D t)
   (r U:K[X]) (i:ℕ) (jG:Tloss47 D t≤(EuclideanDomain.gcd t (D.gj 0)).natDegree)
   (H:JetRoof48 D i)
   (cap:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1)):
-  D.n0+D.n1+D.n3≤51483 ∧
+  D.n0+D.n1+D.n3≤55312 ∧
   3*(r.natDegree+t.natDegree+i)+2*(D.n0+t.natDegree)≤22120 ∧
-  100*r.natDegree+150*t.natDegree≤502000∧D.n0+t.natDegree≤5830 ∧
+  100*r.natDegree+150*t.natDegree≤540000∧D.n0+t.natDegree≤6260 ∧
   Bound51 D t r.natDegree i true:=by
  obtain ⟨_,_,_,high,short,_,tail⟩:=unpaid
  have en:=err_le D
@@ -208,7 +206,7 @@ theorem active60 (unpaid:AbInput47 s) (tp:TInput47 D t)
  unfold cost at high short cap
  rw[show wY=1048575 from rfl] at high short lo cap
  have hi:2097163+11*(D.n3:ℤ)≤7*((D.W_F:ℤ)-5242874)+8*((D.n0:ℤ)+D.n1):=by clear * - high lo;lia
- have sh:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+D.n1)≤308200000+1195*(D.n3:ℤ):=by clear * - short lo;lia
+ have sh:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+D.n1)≤308840000+1195*(D.n3:ℤ):=by clear * - short lo;lia
  have cp:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)≤7*((D.W_F:ℤ)-5242874)-2097166+8*((D.n0:ℤ)+D.n1):=by clear * - cap lo jG;lia
  obtain ⟨ct,rm,sm,few⟩:=limits49 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (nativeExceptional D) r.natDegree U.natDegree t.natDegree i (HeightSlack47 D i) (Tloss47 D t)
@@ -226,7 +224,7 @@ theorem active60 (unpaid:AbInput47 s) (tp:TInput47 D t)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by exact_mod_cast jn) (by exact_mod_cast jt)
   hi sh cp (denominator (D.gj 2)).natDegree (tags47 D).card
   (by clear * - ht rt;unfold HeightSlack47;lia) (by exact_mod_cast en) tail
- refine ⟨?_,by clear * - lo tl;lia,by simp only[↓reduceIte];clear * - lo ps;lia,by clear * - lo eff;lia,
+ refine ⟨?_,by clear * - lo tl;lia,by clear * - lo ps;lia,by clear * - lo eff;lia,
   by clear * - lo mid;lia,by clear * - lo blend;lia⟩
  intro B o d β pass
  have h:=pass.upper52 tp.tn

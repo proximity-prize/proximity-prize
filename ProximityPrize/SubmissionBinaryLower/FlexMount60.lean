@@ -49,9 +49,9 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
   (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
      (Roof47.excess v u.z) (1040+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1478101≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1478021≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
-  (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:3500000≤ V.card)
+  (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:73000000≤ V.card)
   (A a:BiPoly K)
   (recov:let D:=(x.d u.z u.hz.mem).D
       Recovered d D.f1 D.f0 A a 1300 V)
@@ -59,7 +59,7 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
   (ct:ChartNative47 (x.d u.z u.hz.mem).D):
   let D:=(x.d u.z u.hz.mem).D
   let W:=1048575+Roof47.excess v u.z
-  ∃Y₀:Finset K,2000000≤ Y₀.card ∧
+  ∃Y₀:Finset K,70000000≤ Y₀.card ∧
   ∃R S:(↥Y₀)→ L[X],∃c:Vert W (cost D) (a.map μ) (A.map μ),
    Sheet W c.G c.J 0 c.e (a.map μ) (A.map μ) R S ∧
    (∀i,(S i).natDegree≤(p.r u.z).natDegree-limit+v.t.natDegree) ∧
@@ -77,7 +77,7 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
    simpa only [ad] using (show a.coeff a.natDegree≠0 from leadingCoeff_ne_zero.mpr recov.jet.gn)
   obtain ⟨Y₀,csub,ns,clean⟩:=p.clean hq Y₁ (D.gj 2*a.coeff 0) (mul_ne_zero D.g2_ne_zero n₀)
   have ys:=csub.trans ys₁
-  have mys:Y₀.card≥2000000:=by
+  have mys:Y₀.card≥70000000:=by
    have b:=(degABC D).1
    have t:=natDegree_mul_le (p:=D.gj 2) (q:=a.coeff 0)
    change cost D≤335600 at tu
@@ -169,9 +169,9 @@ theorem survey60 {ℓ:ℕ} (x:Pin f w g P Az) (le:ℓ≤(x.d u.z u.hz.mem).D.n0)
   (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
      (Roof47.excess v u.z) (1040+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1478101≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1478021≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
-  (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:3500000≤ V.card)
+  (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:73000000≤ V.card)
   (A a:BiPoly K)
   (recov:let D:=(x.d u.z u.hz.mem).D
       Recovered d D.f1 D.f0 A a 1300 V)

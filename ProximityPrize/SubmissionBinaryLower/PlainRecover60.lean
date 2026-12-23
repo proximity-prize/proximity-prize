@@ -8,7 +8,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -43,7 +43,7 @@ theorem tagInj60 (inj:Set.InjOn P U):Set.InjOn τ U:=
  fun _ hu _ hv e=>inj hu hv (IsFractionRing.injective K[X] RatK e)
 theorem oneGraph60 (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1040)):
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1040)):
  Graph47 D U P (fun _=>1) 1 1 1 1 0 (loss44 D ℓ 1):=by
  rw[loss44,unitLoss60,add_zero,add_comm 1040]
  exact Graph47.scalar inj deg graph fits
@@ -52,11 +52,11 @@ theorem recover60
  (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1040))
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1040))
  (many:59000000000≤U.card)
  (ok:Ready44 s 1 1 1 0 0 ℓ):
- ∃ V:Finset RatK,V⊆U.image τ∧3500000≤ V.card ∧
-   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤55∧A.natDegree≤124:=by
+ ∃ V:Finset RatK,V⊆U.image τ∧73000000≤ V.card ∧
+   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
  have dy (y:K) (hy:y∈U):=slope60 N (graph y hy)
  have eq (y:K) (_:y∈U):φ (P y)=φ ((1:K[X])*1)*τ y:=by simp
  have a:=oneGraph60 inj deg graph fits
@@ -68,7 +68,7 @@ theorem recover60
     ((tagInj60 inj).mono (show (↑W:Set K)⊆↑U from sw))
  obtain ⟨e₀,e₁,dl,_⟩:=debt_ok44 a ok
  have tax:=tax44 a ok tr de c₀ c₁
- have time:5*1478101+2*chosenE D+(debt44 D 0 ℓ 1 1 1+250)≤Z₀+170000:=by
+ have time:5*1478021+2*chosenE D+(debt44 D ℓ 1 1 1+2500)≤Z₀+150000:=by
   have tm:=ok.time
   clear * - tm tr e₀
   unfold debt44
@@ -77,10 +77,10 @@ theorem recover60
  have d₀:=fun (y:K) (hy:y∈W)=>credit44 a ok f top de (sw hy) (by omega) (pay y hy)
  obtain ⟨V,sv,nv,result⟩:=plans60 N NL D τ W (fun y hy=>dy y (sw hy))
    (lt_of_lt_of_le (by decide) (nw.trans_eq m.symm)) P (fun j hj=>deg _ (sw hj)) (fun _ _=>rfl)
-   δ h' f' view (by simp) (F false) (F true) (R false) (R true)
-   (chosenE D) (amount44 D 0 ℓ 1 1 1 0) Z₀ (debt44 D 0 ℓ 1 1 1+250)
-   ok.funds e₀ ((Nat.le_add_right _ (17*0)).trans_eq e₁.symm) dl time zmax tax
+   δ de h' f' view (by simp) (F false) (F true) (R false) (R true)
+   (chosenE D) (amount44 D ℓ 1 1 1 0) Z₀ (debt44 D ℓ 1 1 1+2500)
+   ok.funds e₀ ((Nat.le_add_right _ (7*0)).trans_eq e₁.symm) dl time zmax tax
    (fun y hy=>by simpa only [one_mul,Bool.false_eq_true,ite_false] using d₀ y hy false)
    (fun y hy=>by simpa only [one_mul,ite_true] using d₀ y hy true)
- have sz:3500000≤ V.card:=Nat.le_of_mul_le_mul_left ((nw.trans_eq m.symm).trans nv) (by decide:0<2)
+ have sz:73000000≤ V.card:=(nw.trans_eq m.symm).trans nv
  exact ⟨V,sv.trans (Finset.image_mono _ sw),sz,result⟩

@@ -11,7 +11,7 @@ open B6430Wall1Hasse2 B6430Wall1R BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 attribute [local irreducible] Ndom
-set_option maxHeartbeats 2700000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -358,12 +358,12 @@ end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open BetaKernel.Table B6430Wall1R
-set_option maxHeartbeats 41000000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤308200000+1195*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤310170000+1142*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
  have disj:=cut_disjunction row

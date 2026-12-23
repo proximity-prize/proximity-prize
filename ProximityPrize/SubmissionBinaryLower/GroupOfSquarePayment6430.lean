@@ -5,6 +5,7 @@ import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
 import ProximityPrize.SubmissionBinaryLower.FreshPayer49
 import ProximityPrize.SubmissionBinaryLower.PlainPayer49
 import ProximityPrize.SubmissionBinaryLower.EvenPayer47
+import ProximityPrize.SubmissionBinaryLower.EvenPayer61
 
 
 
@@ -21,7 +22,7 @@ namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.NonzeroFields
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params B6407Table4Common B6407Table4NonK B6407NativePlace
 open B6407ExteriorNative B6407TerminalResultant B6407ProfileTowerMinors
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6400
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "E" => FractionRing Fld[X]
@@ -80,7 +81,7 @@ namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.NonzeroFields
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params B6407Table4Common B6407Table4NonK B6407NativePlace
 open B6407ExteriorNative B6407TerminalResultant
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 8500
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "E" => FractionRing Fld[X]
@@ -106,7 +107,7 @@ open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407ExteriorNative B6407TerminalResultant B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3400000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 7300
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -240,7 +241,7 @@ theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   (R:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4)
   (O_ne:rationalOdd (nativeBetaCoefficient D)≠0)
-  (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (gate:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ)):False:=by
  let a:=planeMap (D.gj 2)
  let M:=planeMap Ndom
@@ -346,7 +347,7 @@ open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelA
 open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 6500
 section NativeGlobal311
 local notation "K" => BinaryIRSProfile.Field
@@ -371,16 +372,16 @@ private theorem sum_extension (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)�
  rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
  exact spatialDegree_extend jK u un
 def squareBounds53 (t n m v z:ℤ):Prop:=
- ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂≤226950→0≤f₁→(155000≤f₁∨e₂-z≤f₁)→
- 3991800*262144+10000000+844624*z≤4000000*t+6971368*n+3435096*m-3692180*v+152316*f₁-98308*e₂
+ ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂≤230400→0≤f₁→(155000≤f₁∨e₂-z≤f₁)→
+ 3995620*262144+10000000+845652*z≤4000000*t+6979900*n+3439296*m-3698792*v+151560*f₁-98436*e₂
 def BetaObjective (D:KerD45Data):Prop:=
   squareBounds53 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3
    (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
 private theorem project (t k e l n m v z:ℤ) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
-  (hw:t+2*(n+m)<496601) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
+  (hw:t+2*(n+m)<498851) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
   (second:5*v+z≤ k+e+5*l) (upper:k+e≤4*t-1048576)
-  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2501795*n+1250811*m-1061750*v-56231*z<293804*1000000)
-  (noLead:1000000*t+2486881*n+1243338*m-1104114*v-63521*z<289850*1000000)
+  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2433406*n+1216641*m-1084205*v-67601*z<288639*1000000)
+  (noLead:1000000*t+2486881*n+1243338*m-1104114*v-63521*z<290559*1000000)
   (cap:k+e≤6*t+2*l-2097152∨e≤2*t-1048576):
   squareBounds53 t n m v z:=by
  intro e₂ f₁ sz nn high nf cash
@@ -433,7 +434,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (cap: ∀ i,D.k i≤3)
   (zcap:(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree≤D.W_F+1-5242875)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601):
+   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851):
   CrossObjective6430 D∨BetaObjective D:=by
  let a:=planeMap (D.gj 2)
  let k:=nativeDeterminantValue p q r
@@ -488,7 +489,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   unfold t;linarith only[hk]
  have ep:ε≤1048576:=by
   have hk: -2*((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree k:=native_determinant_degree_lower s p q r p2 q2 r2
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<496601 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<498851 at width
   unfold t at kc
   clear * - kc hk width;omega
  have qc:(q.natDegree:ℤ)≤ t:=by
@@ -511,10 +512,10 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   have lo:=D.hWF_lo
   change 5242875≤D.W_F+1 at lo
   unfold z t;clear * - zcap lo;omega
- by_cases matchCross:293804*1000000≤1000000*t+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
-   1061750*(D.n3:ℤ)-56231*z
+ by_cases matchCross:288639*1000000≤1000000*t+2433406*(D.n0:ℤ)+1216641*(D.n1:ℤ)-
+   1084205*(D.n3:ℤ)-67601*z
  ·exact Or.inl (Or.inl matchCross)
- by_cases matchLead:289850*1000000≤1000000*t+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-1104114*(D.n3:ℤ)-63521*z
+ by_cases matchLead:290559*1000000≤1000000*t+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-1104114*(D.n3:ℤ)-63521*z
  ·exact Or.inl (Or.inr (Or.inl matchLead))
  right
  exact project t (spatialDegree k) (spatialDegree Q+spatialDegree u) l D.n0 D.n1 D.n3 z
@@ -538,7 +539,7 @@ open B6407TerminalResultant (planeMap planeValue)
 section
 open BetaKernel.NativeTypes
 open scoped Classical BigOperators
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -547,8 +548,8 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem payment_of_flat_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   (derivativeGate:B6407SmallGateOrdinary.DerivativeGate f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤496600)
-  (middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤318550000+1051*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤498850)
+  (middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤319420000+1051*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -560,7 +561,7 @@ theorem payment_of_flat_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
  have ev:=window_charge6430 window
  have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
  have counts:=same_counts d cap
- have width:d.D.W_F+1-5*wY+2*(d.D.n0+d.D.n1)<496601:=by
+ have width:d.D.W_F+1-5*wY+2*(d.D.n0+d.D.n1)<498851:=by
   rw[d.weight,counts.1,counts.2.1]
   norm_num[wY]
   omega
@@ -572,7 +573,7 @@ end
 section
 open BetaKernel.NativeTypes
 open scoped Classical BigOperators
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -581,8 +582,8 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   (gate:DerivativeGate f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤496600)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤310170000+1142*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤498850)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤310860000+1142*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -602,7 +603,7 @@ theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
  unfold DerivativeGate at gate
  unfold CrossObjective6430 at row
  rw[d.weight,counts.1,counts.2.1,counts.2.2.2,stable,← B6407H16Total.exceptional_eq_native d] at row
- rcases row with row | row | row | row | row | row | row | row | row | (row | row | row) | row
+ rcases row with row | row | row | row | row | row | row | row | row | (row | row | row) | (row | row)
  ·have pass:=B6430CrossDirectShear.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
    (by omega) (by omega) (by omega) (by omega) (by omega) row
@@ -707,10 +708,18 @@ theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
   unfold coreBudget6430 escapeReserve denominatorReserve
   omega
+ ·have pass:=B6461Even.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   (by omega) (by omega) (by omega) (by omega) (by omega) row
+  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+   B6461Even.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+  unfold coreBudget6430 escapeReserve denominatorReserve
+  omega
 end
 section
 open scoped Classical BigOperators
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -768,8 +777,8 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 set_option maxHeartbeats 900000 in
 theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤496600)
-  (mid:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤318550000+1051*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤498850)
+  (mid:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤319420000+1051*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -794,7 +803,7 @@ theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   rfl
  have cov:=square_odd54 d
  rw[ex,stable] at cov
- have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤226950:=by clear * - ev eq;omega
+ have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤230400:=by clear * - ev eq;omega
  have cash:(155000:ℤ)≤(selected60 f).card ∨
    (exceptionalCount f:ℤ)-den.natDegree≤(selected60 f).card:=by
   rw[selected60_card]

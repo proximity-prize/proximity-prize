@@ -8,7 +8,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -44,8 +44,8 @@ theorem field60
  (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1040))
- (strong:∀y∈U,1478101≤(fitsProjective47 D (P y) (1*1) 1 \
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1040))
+ (strong:∀y∈U,1478021≤(fitsProjective47 D (P y) (1*1) 1 \
   (Finset.univ.filter fun i=>D.k i=0)).card+D.n0+Tloss47 D 1)
  (many:59000000000≤U.card)
  (ok:Ready44 s 1 1 1 0 0 ℓ)
@@ -58,7 +58,7 @@ theorem field60
  obtain ⟨T,ts,n,tracked⟩:=recov.clean
  have taginj:=tagInj60 inj
  obtain ⟨Y₀,ys,cy,ys'⟩:=labels taginj (ts.trans sv)
- have large:3490000≤Y₀.card:=by omega
+ have large:72000000≤Y₀.card:=by omega
  let R:=fun i:↥Y₀=>μ (P i)
  let S:=fun _:↥Y₀=>μ (1*1:K[X])
  let y:=fun i:↥Y₀=>ψ (R i)/ψ (S i)

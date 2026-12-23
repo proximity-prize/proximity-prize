@@ -13,7 +13,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -93,7 +93,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -264,8 +264,8 @@ section
 open Crop51
 open Darboux51.Sections51.Grove
 theorem strip_bounty44 (s:KerD45Syzygy D) (r t:K[X]):
-  (∑v∈strip44 D r t,bounty51 s v)+2372*D.n0+1539*D.n1 ≤
-    4545*2097152+1993*D.n3+168*(off s).card:=by
+  (∑v∈strip44 D r t,bounty51 s v)+495*D.n0+431*D.n1 ≤
+    1755*2097152+778*D.n3+97*(off s).card:=by
   let M:=Finset.univ.image x ∪ (D.ResY.map ι).roots.toFinset
   have e:strip44 D r t⊆M:=Finset.filter_subset _ _
   apply (Nat.add_le_add_right (Nat.add_le_add_right (Finset.sum_le_sum_of_subset e) _) _).trans
@@ -278,7 +278,7 @@ theorem strip_bounty44 (s:KerD45Syzygy D) (r t:K[X]):
    ·contradiction
    ·rfl
   rw[Finset.sum_eq_zero p0,add_zero]
-  have p (i:I):bounty51 s (x i)+2372*zero D i+1539*one D i≤4545+1993*three D i+168*flag (i∈off s):=by
+  have p (i:I):bounty51 s (x i)+495*zero D i+431*one D i≤1755+778*three D i+97*flag (i∈off s):=by
    rw[bounty_grid]
    unfold area51 zero one three flag
    split_ifs<;>omega
@@ -301,7 +301,7 @@ theorem strip_hit44 {j:K} (hj:j∈U) {i:I}
    exact decide_eq_true e
 include a in
 theorem strip_count44 {j:K} (hj:j∈U):
-  1479141≤(∑v∈strip44 D r t,(if hit51 D (P j) (S j*t) v then 1 else 0))+loss:=by
+  1479061≤(∑v∈strip44 D r t,(if hit51 D (P j) (S j*t) v then 1 else 0))+loss:=by
   apply (a.many j hj).trans
   apply Nat.add_le_add_right
   let F:=fitsProjective47 D (P j) (S j*t) t
@@ -325,7 +325,7 @@ theorem strip_time44 {j:K} (hj:j∈U) {B:ℕ}
   let V:=strip44 D r t
   let R:=∑v∈V,r51 D (P j) (S j*t) v
   let T:=∑v∈V,speed51 D (P j) (S j*t) B v
-  T≤2*R∧R+2*1479141≤ T+2*(loss+D.n0+D.n1):=by
+  T≤2*R∧R+2*1479061≤ T+2*(loss+D.n0+D.n1):=by
   intro V R T
   let A:=r51 D (P j) (S j*t)
   let M:=speed51 D (P j) (S j*t) B
@@ -364,7 +364,7 @@ theorem strip_time44 {j:K} (hj:j∈U) {B:ℕ}
   have co:=a.many j hj
   have l:F.card≤(F\low D).card+(low D).card:=Finset.card_le_card_sdiff_add_card
   rw[low_card] at l
-  change 1479141≤ F.card+loss at co
+  change 1479061≤ F.card+loss at co
   omega
 end
 end
@@ -415,10 +415,10 @@ theorem total44 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (W:Finset L) (plan:Bool):
    split<;> simp
 def Base44 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X])
   (loss:ℕ) (F:Bool→ Patch51) (dL:Hasse EL) (y:K→ EK) (T:K→ℕ):=
-  ∀j∈U,∃A R:ℕ,1479141≤ A+loss ∧
+  ∀j∈U,∃A R:ℕ,1479061≤ A+loss ∧
    R+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree) =
       (liftH D (P j) (S j*t)).natDegree ∧
-   T j≤2*R∧R+2*1479141≤ T j+2*(loss+D.n0+D.n1) ∧
+   T j≤2*R∧R+2*1479061≤ T j+2*(loss+D.n0+D.n1) ∧
    ∀plan:Bool,(F plan).provided D.f1 D.f0 (r*t) dL (y j)
       ((if plan then 21 else 20)*A+(if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 include a N NL in
@@ -427,9 +427,9 @@ theorem finite44 (ct:ChartNative47 D) (s:KerD45Syzygy D) (k:∀i,D.k i≤3)
   (y:K→ EK) (eq:∀j∈U,φ (P j)=φ (S j*t)*y j)
   (dy:∀j∈U,E(y j) D.f0=E(y j) D.f1*d.d1 (y j)):
   ∃ (F:Bool→ Patch51) (T:K→ℕ),
-   4*(F false).cost+21*(F true).cost+25*(2372*D.n0+1539*D.n1)+
-      25*120*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree) ≤
-    25*(4545*2097152+1993*D.n3+168*(off s).card+120*D.ResY.natDegree) ∧
+   13*(F false).cost+12*(F true).cost+25*(495*D.n0+431*D.n1)+
+      25*64*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree) ≤
+    25*(1755*2097152+778*D.n3+97*(off s).card+64*D.ResY.natDegree) ∧
     Base44 D U P S r t u g loss F dL y T:=by
   let W:=Graph47.strip44 D r t
   let Q:=fun j=>S j*t
@@ -515,7 +515,7 @@ theorem terminal44 (v:Curve L) (pl:Plane51 v.h v.f) (prim:v.Prim) (an:v.a≠0)
   (hr:∀j∈U,high (r j) (V(y j) v.h))
   (he:∀j∈U,¬high (r j+1) (V(y j) v.h)):
   ∃ (R:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (T:K→ℕ),
-   4*(R false).cost+21*(R true).cost≤25*120*(resultant v.f v.h 5 4).rootMultiplicity 0 ∧
+   13*(R false).cost+12*(R true).cost≤25*64*(resultant v.f v.h 5 4).rootMultiplicity 0 ∧
    ∀j∈U,r j≤ T j∧T j≤2*r j ∧
     ∀plan:Bool,paidUp (R plan) v.h v.f dL (y j)
       ((if plan then 6 else 8)*r j+(if plan then T j else 0)) (T j):=by
@@ -609,8 +609,8 @@ theorem sky44 (ct:ChartNative47 D) (ne:U.Nonempty) (y:K→ EK)
   (dy:∀j∈U,E(y j) D.f0=E(y j) D.f1*d.d1 (y j)):
   ∃ (δ:ℕ) (h' f':BiPoly L) (F:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (T:K→ℕ),
    δ≤4*ix+2 ∧
-   4*(F false).cost+21*(F true).cost+25*120*(D.ResY.natDegree+16*ix+4) ≤
-    25*120*((20*1048575+9*cost D-4)+9*δ) ∧
+   13*(F false).cost+12*(F true).cost+25*64*(D.ResY.natDegree+16*ix+4) ≤
+    25*64*((20*1048575+9*cost D-4)+9*δ) ∧
    View (1048575+ix) (4*1048575+cost D+δ) (N47.h D) (N47.f D) h' f' ∧
    Top44 D U P S t ix δ h' f' F dL y T:=by
   obtain ⟨δ,v,de,an,prim,rn,res,b⟩:=Mirror51.mirror44 D ct ix

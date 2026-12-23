@@ -84,7 +84,7 @@ theorem child_fibre_power (Q:BiPoly K) (y:K) (m:ℕ)
  rw[←coeff_zero_eq_eval_zero,h 0 j (by omega)]
 end
 section
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 theorem ordinaryOrder_exists (p:BiPoly K) (pn:p≠0) :
@@ -173,7 +173,7 @@ theorem sum_root_weights (p:BiPoly K) (pure:residue p≠0)
  simpa only [natDegree_pow,natDegree_X_sub_C,mul_one] using d
 end
 section
-set_option maxHeartbeats 2600000
+set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 noncomputable def commonEvalOrder (p q:BiPoly K) (s:K[X]):ℕ :=
@@ -293,7 +293,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
 open Polynomial
 open scoped Classical
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -478,10 +478,10 @@ theorem Travel51.extend51 (u:Travel51 d h f r m b y D ws R W):
 open Grove
 namespace Layout
 def highAt (T:K[X]) (v:E):= ∀x:K,T.eval x=0→ high (2*rootMultiplicity x T) (move x v)
-def impact (q:Layout) (h f:BiPoly K) (r m T₀ T₁ T₂:K[X]) (y z:E) (a:q.space K):=
+def impact (q:Layout) (h f:BiPoly K) (r m T₀ T₁:K[X]) (y z:E) (a:q.space K):=
  let F:=q.family h f r m
- highAt T₀ (F.out y z a)∧highAt T₁ (F.one y z a)∧highAt T₂ (F.two y z a)
-variable {q:Layout} {T₀ T₁ T₂:K[X]}
+ highAt T₀ (F.out y z a)∧highAt T₁ (F.four y a)
+variable {q:Layout} {T₀ T₁:K[X]}
 open Grove
 omit [CharP K 2] in
 theorem remainder54 {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
@@ -532,11 +532,11 @@ theorem paidEven60 {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M
  change expand K 2 (B^l)∣expand K 2 (contract 2 (A u)) at j
  rwa [map_pow,he,←pow_mul,expand_contract 2 (flat u) nz] at j
 theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0):
-  Budget K (4650*t.natDegree) (q.Padded t):=by
+  Budget K (2790*t.natDegree) (q.Padded t):=by
  let n (l:ℕ):=(30-l)*t.natDegree
- let test (j:Fin 5) (k:Fin 2) (l:ℕ) (a:q.space K):Prop:=
+ let test (j:Fin 3) (k:Fin 2) (l:ℕ) (a:q.space K):Prop:=
    t^(2*(30-l))∣(q.base j k a).coeff (2*(q.n j k-l))
- have col (j:Fin 5) (k:Fin 2) (l:ℕ):Budget K (n l) (test j k l):=by
+ have col (j:Fin 3) (k:Fin 2) (l:ℕ):Budget K (n l) (test j k l):=by
   let A:q.space K→ₗ[K] K[X]:={
    toFun:=fun a=>(q.base j k a).coeff (2*(q.n j k-l))
    map_add':=by intros;rw[map_add,coeff_add]
@@ -545,13 +545,13 @@ theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0):
   intro u
   change ((q.base j k u).coeff _).derivative=0
   rw[←coeff_dXBi,q.base_dx,coeff_zero]
- let v (j:Fin 5) (k:Fin 2) (a:q.space K):Prop:=∀l∈Finset.range 30,test j k l a
- have each (j:Fin 5) (k:Fin 2):Budget K (465*t.natDegree) (v j k):=by
+ let v (j:Fin 3) (k:Fin 2) (a:q.space K):Prop:=∀l∈Finset.range 30,test j k l a
+ have each (j:Fin 3) (k:Fin 2):Budget K (465*t.natDegree) (v j k):=by
   have p:=Budget.all (n:=n) (p:=test j k) (Finset.range 30) fun l _=>col j k l
   unfold n at p
   rw[← Finset.sum_mul,triEq,show tri 30=465 by decide] at p
   exact p
- have row (j:Fin 5):Budget K (930*t.natDegree)
+ have row (j:Fin 3):Budget K (930*t.natDegree)
    (fun a=>∀k∈Finset.univ,v j k a):=by
   have e:=Budget.all (n:=fun _=>465*t.natDegree) (p:=v j) Finset.univ fun k _=>each j k
   simp only[Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,←mul_assoc] at e
@@ -559,7 +559,7 @@ theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0):
  have H:=Budget.all (n:=fun _=>930*t.natDegree) (p:=fun j a=>∀k∈Finset.univ,v j k a)
    Finset.univ fun j _=>row j
  simp only[Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,←mul_assoc] at H
- have H':Budget K (4650*t.natDegree) _:=H
+ have H':Budget K (2790*t.natDegree) _:=H
  refine H'.map ?_
  intro a ha j k l hl
  by_cases sm:q.n j k-l<30
@@ -570,11 +570,11 @@ theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0):
  exact one_dvd _
 theorem constrain [IsAlgClosed K] (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
   {t:K[X]} (tb:t∣b) (rn:r≠0)
-  (n₀:T₀≠0) (n₁:T₁≠0) (n₂:T₂≠0)
-  (c₀:IsCoprime T₀ (r*t)) (c₁:IsCoprime T₁ (r*t)) (c₂:IsCoprime T₂ (r*t))
+  (n₀:T₀≠0) (n₁:T₁≠0)
+  (c₀:IsCoprime T₀ (r*t)) (c₁:IsCoprime T₁ (r*t))
   (a:q.space K) (pd:q.Padded t a)
-  (hig:q.impact h f r m T₀ T₁ T₂ y (value51 h f d y) a):
-  q.constraints h f r m b (T₀*t^30) (T₁*t^30) (T₂*t^30) y (value51 h f d y) a:=by
+  (hig:q.impact h f r m T₀ T₁ y (value51 h f d y) a):
+  q.constraints h f r m b (T₀*t^30) (T₁*t^30) y (value51 h f d y) a:=by
   have combine {T G:K[X]} {mr mb:ℕ} {v:E} (tn:T≠0) (cop:IsCoprime T (r*t))
     (eq:φ G*φ r^(2*mr)=φ b^(2*mb)*v) (g:t^(2*30)∣G) (hh:highAt T v):
     Contact r b (T*t^30) mr mb v:=by
@@ -587,9 +587,8 @@ theorem constrain [IsAlgClosed K] (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
    rw[mul_pow,←pow_mul,show 30*2=2*30 by decide]
    exact (show IsCoprime (T^2) (t^(2*30)) from cop.of_mul_right_right.pow).mul_dvd dF g
   obtain ⟨G,gd,eg⟩:=q.out tt a tb pd
-  obtain ⟨J,jd,ej⟩:=q.one tt a tb pd
-  obtain ⟨S,sd,es⟩:=q.two tt a tb pd
-  exact ⟨combine n₀ c₀ eg gd hig.1,combine n₁ c₁ ej jd hig.2.1,combine n₂ c₂ es sd hig.2.2⟩
+  obtain ⟨J,jd,ej⟩:=q.four tt a tb pd
+  exact ⟨combine n₀ c₀ eg gd hig.1,combine n₁ c₁ ej jd hig.2⟩
 end Layout
 end
 section
@@ -780,7 +779,7 @@ theorem translatedSmooth [IsAlgClosed K] (p:Plane51 h f):
   apply (q.shiftedSmooth r m x).center
   ·exact square_of_flat root51 _ g.2 g.1
   ·exact square_of_flat root51 _ w.2 w.1
-theorem rowShift (a:q.space K) (y:E) (j:Fin 5):
+theorem rowShift (a:q.space K) (y:E) (j:Fin 3):
   row (q.shiftedBox r m x) a (move x y) (move x (V(y) (R51 h f))) j =
     move x (V(y) (q.combined h f r m j a)):=by
   change V(move x y) ((q.pol r m j 0 a).map (shifted x))+
@@ -795,7 +794,7 @@ theorem valsShift (a:q.space K) (y:E):
   let f':=f.map (shifted x)
   let w:=move x y
   vals (q.translated r m h f x) a w (V(w) (R51 h' f')) (value51 h' f' d w) =
-   ![move x (F.out y z a),move x (F.one y z a),move x (F.two y z a)]:=by
+   ![move x (F.out y z a),move x (F.four y a)]:=by
   intro F z h' f' w
   have r0:move x (V(y) (R51 h f))+V(w) (WBox h f x)=V(w) (R51 h' f'):=by
    rw[moveR]
@@ -809,9 +808,9 @@ theorem valsShift (a:q.space K) (y:E):
   rw[translated,←r0,←v0,valsCenter]
   unfold w
   rw[vals]
-  simp only[rowShift,Five60.out,Five60.one,Five60.two,family,F,map_add,map_mul,map_pow]
+  simp only[rowShift,Five60.out,Five60.four,family,F,map_add,map_mul,map_pow]
   funext i;fin_cases i<;>simp
-  all_goals ring
+  ring
 end Layout
 end
 namespace Planting
@@ -823,7 +822,7 @@ def collects (d:Hasse E) (i:J) (a:q.space K):=
   let f':=f.map (shifted x)
   let R:=R51 h' f'
   ∀(y z:E) (m₀ t:ℕ),(P.plot i).serves R y z m₀ t →
-   ∀j:Fin 3,high (2*(m₀-j.val*t)) (vals (q.translated r m h f x) a y (V(y) R) z j)
+   ∀j:Fin 2,high (2*(m₀-4*j.val*t)) (vals (q.translated r m h f x) a y (V(y) R) z j)
 theorem reserve [IsAlgClosed K] (p:Plane51 h f) (d:Hasse E):
   Budget K P.cost (fun a=>∀i∈P.rows,P.collects q r m h f d i a):=by
   apply Budget.all P.rows
@@ -836,8 +835,7 @@ theorem yield51 (a:q.space K) (all:∀i∈P.rows,P.collects q r m h f d i a) (y:
   (M t:ℕ) (g:P.provides h f d y x M t):
   let F:=q.family h f r m
   let z:=value51 h f d y
-  high (2*M) (move x (F.out y z a))∧high (2*(M-t)) (move x (F.one y z a)) ∧
-   high (2*(M-2*t)) (move x (F.two y z a)):=by
+  high (2*M) (move x (F.out y z a))∧high (2*(M-4*t)) (move x (F.four y a)):=by
   obtain ⟨i,hi,rfl,s⟩:=g
   have e:=all i hi _ _ M t s
   have w:=q.valsShift N r m h f (P.site i) a y
@@ -845,9 +843,8 @@ theorem yield51 (a:q.space K) (all:∀i∈P.rows,P.collects q r m h f d i a) (y:
   rw[w] at e
   have A:=e 0
   have B:=e 1
-  have C:=e 2
-  norm_num at A B C
-  exact ⟨A,B,C⟩
+  norm_num at A B
+  exact ⟨A,B⟩
 end Planting
 section
 open Module

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GateForced53
+import ProximityPrize.SubmissionBinaryLower.GateShort41B
 import ProximityPrize.SubmissionBinaryLower.TailBridge47
 import ProximityPrize.SubmissionBinaryLower.GroupOfLarge0X42Profiles6430
 
@@ -18,7 +19,7 @@ open B6407GateOrdinary (count DeterminantGate)
 open B6407SmallGateOrdinary (Geometry DerivativeGate)
 open B6430StrongFourthGates
 open scoped Classical BigOperators
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 16000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -34,37 +35,39 @@ theorem charge_regular_6430 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):
  rw[eq]
  rfl
 def coarse43Witness (q:ℕ):B6407IntFarkas.CapWitness:=
- ⟨true,339,(if q=1 then 2839682693 else 2133293963),(if q=1 then 302 else 402),(if q=1 then 362 else 374),(if q=1 then 429164 else 429152),3466002817,(if q=1 then 2844958902 else 4267557679),0,0⟩
+ ⟨true,230,10086881690,80,486,428960,2350957290,(if q=1 then 12435741828 else 23697077635),0,0⟩
 def regular43Witness (q:ℕ):B6407IntFarkas.CapWitness:=
- ⟨true,855,(if q=1 then 7169479616 else 5384802287),(if q=1 then 350 else 466),(if q=1 then 173 else 187),(if q=1 then 429353 else 429339),8749481259,(if q=1 then 7180392191 else 10770939496),0,0⟩
+ ⟨true,701,10679447605,235,186,429260,7184191450,(if q=1 then 17861541903 else 32132111451),0,0⟩
 def fourth43Witness (q:ℕ):B6407IntFarkas.CapWitness:=
- ⟨true,1065,(if q=1 then 8909891126 else 6688657764),(if q=1 then 268 else 357),(if q=1 then 137 else 148),(if q=1 then 429389 else 429378),10899734112,(if q=1 then 8937926488 else 13407233195),0,0⟩
+ ⟨true,872,10613863365,225,154,429292,8942182411,(if q=1 then 19553948624 else 34637925790),0,0⟩
 def short43Witness (q:ℕ):B6407IntFarkas.CapWitness:=
- ⟨true,1243,(if q=1 then 10395792180 else 7796844135),(if q=1 then 240 else 320),(if q=1 then 119 else 129),(if q=1 then 429407 else 429397),12722329389,(if q=1 then 10428488309 else 15643096758),0,0⟩
+ ⟨true,1019,9980832908,250,139,429307,10433160205,(if q=1 then 20411895961 else 35608334759),0,0⟩
+def short41bWitness (q:ℕ):B6407IntFarkas.CapWitness:=
+ ⟨true,1079,10624675349,250,133,429313,11068686567,(if q=1 then 21691264764 else 37849313980),0,0⟩
 def peak43Witness (q:ℕ):B6407IntFarkas.CapWitness:=
- ⟨true,536,(if q=1 then 4503473328 else 3377604996),(if q=1 then 666 else 888),(if q=1 then 288 else 316),(if q=1 then 429238 else 429210),5483144780,(if q=1 then 4503788325 else 6756123202),0,0⟩
+ ⟨true,440,11110928779,270,283,429163,4506848237,(if q=1 then 15615679864 else 28979073591),0,0⟩
 def plane43Witness (q:ℕ):B6407IntFarkas.CapWitness:=
- ⟨true,1140,(if q=1 then 9541611415 else 7156208562),(if q=1 then 312 else 416),(if q=1 then 136 else 149),(if q=1 then 429390 else 429377),11667681560,(if q=1 then 9565366283 else 14348483832),0,0⟩
+ ⟨true,934,10826551014,275,152,429294,9569776806,(if q=1 then 20394230668 else 36004710239),0,0⟩
 def forced43Witness (q:ℕ):B6407IntFarkas.CapWitness:=
- ⟨true,280,(if q=1 then 2353488503 else 1764056247),(if q=1 then 416 else 555),(if q=1 then 444 else 461),(if q=1 then 429082 else 429065),2861884159,(if q=1 then 2354364275 else 3531686336),0,0⟩
+ ⟨true,230,10307391704,95,488,428958,2357197246,(if q=1 then 12662491798 else 24147462731),0,0⟩
 private theorem pay_coarse_6441 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
   (paid:Gate1Certificate u₀ u₁ q S P Az):
   FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
  obtain ⟨Q,qn,qd,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q S P Az (5645200000000000000*q):=
-  SliceTicket.lineOrder Q 3000 12110 (1628683210*q) 13400000000 72345000
+  SliceTicket.lineOrder Q 3000 11456 (2401101725*q) 12608590499 59625000
    (coarse43Witness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt van deficit
  refine ⟨∅,1,fun _=> S,fun _=> 5645200000000000000*q,fun _=> Finset.Subset.refl _,?_,fun _=> ticket,?_⟩
  ·exact fun z hz=> Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,hz⟩)
- ·rw[Fin.sum_univ_one,Finset.card_empty];omega
+ ·rw[Fin.sum_univ_one,Finset.card_empty,zero_add];omega
 private theorem pay_regular_6441 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
   (paid:Regular41.Gate2Certificate u₀ u₁ q S P Az):
   FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5645200000000000000*q):=
-  SliceTicket.lineOrder Q 9513 36665 (645123478*q) 39208142481 183327000
+  SliceTicket.lineOrder Q 9513 36664 (785632653*q) 39213646901 183327000
    (regular43Witness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -80,7 +83,7 @@ private theorem pay_fourth_6441 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5645200000000000000*q):=
-  SliceTicket.lineOrder Q 8042 35163 (517848460*q) 37310239955 228324000
+  SliceTicket.lineOrder Q 8042 35161 (631175449*q) 37314381235 228324000
    (fourth43Witness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -96,8 +99,24 @@ private theorem pay_short_6441 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5645200000000000000*q):=
-  SliceTicket.lineOrder Q 7880 36583 (443650740*q) 38984393311 266484000
+  SliceTicket.lineOrder Q 7880 36580 (540964705*q) 38987806111 266484000
    (short43Witness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
+   (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
+   (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
+ refine ⟨E,1,fun _=> S \ E,fun _=> 5645200000000000000*q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
+ ·intro z hz
+  by_cases he:z∈E
+  ·exact Finset.mem_union_left _ he
+  ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,he⟩⟩)
+ ·rw[Fin.sum_univ_one];omega
+private theorem pay_short41b_6441 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
+  {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
+  (paid:Short41B.Gate2Certificate u₀ u₁ q S P Az):
+  FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
+ obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
+ have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5645200000000000000*q):=
+  SliceTicket.lineOrder Q 7880 38964 (509872856*q) 41502691159 282750000
+   (short41bWitness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
  refine ⟨E,1,fun _=> S \ E,fun _=> 5645200000000000000*q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
@@ -112,7 +131,7 @@ private theorem pay_peak_6441 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5645200000000000000*q):=
-  SliceTicket.lineOrder Q 13331 44493 (1029432201*q) 46864327805 114798000
+  SliceTicket.lineOrder Q 13331 44489 (1252321981*q) 46874398645 114798000
    (peak43Witness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -128,7 +147,7 @@ private theorem pay_plane_6441 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5645200000000000000*q):=
-  SliceTicket.lineOrder Q 10811 42933 (483744928*q) 46515370645 244383000
+  SliceTicket.lineOrder Q 10811 42929 (589750817*q) 46520474185 244383000
    (plane43Witness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -144,7 +163,7 @@ private theorem pay_forced_6441 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5645200000000000000*q):=
-  SliceTicket.lineOrder Q 3936 14421 (1972470201*q) 15297698223 59784000
+  SliceTicket.lineOrder Q 3936 14419 (2394712254*q) 15300279263 59784000
    (forced43Witness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -155,44 +174,45 @@ private theorem pay_forced_6441 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,he⟩⟩)
  ·rw[Fin.sum_univ_one];omega
 private theorem gate41_caps (wf x y v:ℕ)
-  (lo:5242874≤ wf) (hv:v≤75650) (ht:v≤ wf-5242874)
-  (refined:1000*(wf-5242874)+1360*(x+y)≤318550000+1051*v)
-  (peak:1000*(wf-5242874)+1334*(x+y)≤367050000+333*v):
-  wf≤5637500∧x+y≤234800+2*v:=by omega
+  (lo:5242874≤ wf) (hv:v≤76800) (ht:v≤ wf-5242874)
+  (refined:1000*(wf-5242874)+1360*(x+y)≤319420000+1051*v)
+  (peak:1000*(wf-5242874)+1334*(x+y)≤368750000+333*v):
+  wf≤5637500∧x+y≤235000+2*v:=by omega
 private theorem gate41_numeric (wf x y z v:ℕ)
-  (lo:5242874≤ wf) (hv:v≤75650) (ht:v≤ wf-5242874)
+  (lo:5242874≤ wf) (hv:v≤76800) (ht:v≤ wf-5242874)
   (part:2097152=x+y+z+v)
-  (refined:1000*(wf-5242874)+1360*(x+y)≤318550000+1051*v)
-  (peak:1000*(wf-5242874)+1334*(x+y)≤367050000+333*v)
-  (fourth:1000*(wf-5242874)+1317*(x+y)≤310170000+1142*v)
-  (low46:1000*(wf-5242874)+1310*(2*x+y)≤308200000+1195*v)
-  (pl:wf-5242874+2*(x+y)≤496600):
+  (refined:1000*(wf-5242874)+1360*(x+y)≤319420000+1051*v)
+  (peak:1000*(wf-5242874)+1334*(x+y)≤368750000+333*v)
+  (fourth:1000*(wf-5242874)+1317*(x+y)≤310860000+1142*v)
+  (low46:1000*(wf-5242874)+1310*(2*x+y)≤308840000+1195*v)
+  (pl:wf-5242874+2*(x+y)≤498850):
   (3*wf-8*1048575+1<2*(z*2+v*5)) ∧
-  (wf-5242874+2*(x+y)<496601) ∧
-  (wf-5242874+2*(x+y)<496601) ∧
+  (wf-5242874+2*(x+y)<498851) ∧
+  (wf-5242874+2*(x+y)<498851) ∧
   (wf-5242874+(x+y)<524288) ∧
   (5*(wf-5242874)+6*(x+y)<2*1048576) ∧
   (3*(wf-5242874)+4*(x+y)<1048576+2*v):=by
  refine ⟨?_,?_,?_,?_,?_,?_⟩<;>omega
 private theorem gate41_geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   (kcap: ∀ i,f.k i≤3) (lo:5242874≤ f.WF)
-  (hv:count f.k 3≤75650) (ht:count f.k 3≤ f.WF-5242874)
+  (hv:count f.k 3≤76800) (ht:count f.k 3≤ f.WF-5242874)
   (refined:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤
-   318550000+1051*count f.k 3)
-  (peak:1000*(f.WF-5242874)+1334*(count f.k 0+count f.k 1)≤367050000+333*count f.k 3)
-  (fourth:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤310170000+1142*count f.k 3)
-  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤308200000+1195*count f.k 3)
-  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤496600)
-  (plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤574800)
+   319420000+1051*count f.k 3)
+  (peak:1000*(f.WF-5242874)+1334*(count f.k 0+count f.k 1)≤368750000+333*count f.k 3)
+  (fourth:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤310860000+1142*count f.k 3)
+  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤308840000+1195*count f.k 3)
+  (short41b:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤308213000+1209*count f.k 3)
+  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤498850)
+  (plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤578600)
   (save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-   954*(f.WF-5242874)+1272*(count f.k 0+count f.k 1)+93*(exceptionalCount f+count f.k 3)≤301900000+1100*count f.k 3):
-  B6407LabelAlphabet.charge f<226950→Geometry f∧DerivativeGate f:=by
+   952*(f.WF-5242874)+1268*(count f.k 0+count f.k 1)+86*(exceptionalCount f+count f.k 3)≤300860000+1111*count f.k 3):
+  B6407LabelAlphabet.charge f<230400→Geometry f∧DerivativeGate f:=by
  intro charge
  have part:=B6407GateOrdinary.sum_by_k (Finset.univ:Finset I) f.k kcap (fun _=> 1)
  simp only[Finset.sum_const,smul_eq_mul,Finset.card_univ,BinaryLargeGap.index_card,mul_one] at part
  change 2097152=count f.k 0+count f.k 1+count f.k 2+count f.k 3 at part
  obtain ⟨det,p₀,p₁,h,r,derivative⟩:=gate41_numeric _ _ _ _ _ lo hv ht part refined peak fourth short pl
- refine ⟨⟨?_,B6407NativePlace.Fourth47.native47 charge short pl save,p₀,p₁,refined,short,by omega,h,r,plane52⟩,derivative⟩
+ refine ⟨⟨?_,B6407NativePlace.Fourth47.native47 charge short41b pl save,p₀,p₁,refined,short,short41b,by omega,h,r,plane52⟩,derivative⟩
  unfold DeterminantGate
  rw[B6407GateOrdinary.determinant_sum f.k kcap]
  exact det
@@ -206,24 +226,24 @@ private theorem gate41_n3 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 theorem gates_or_payment_6430 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (lower:5242874≤ f.WF) (upper:f.WF<5872020)
   (seed:wYZ q f.F≤1902) (height:mixed q f.F≤42*q)
-  (charge:B6407LabelAlphabet.charge f<226950)
+  (charge:B6407LabelAlphabet.charge f<230400)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap44: ∀ z∈S,G_val f.WF f.k (Az z)<(if BLarge0X42.shortBand f.WF f.k then 72501 else 79501)):
   FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q) ∨
    ((∀ z∈S,G_val f.WF f.k (Az z)<72501)∧ResidualWindow f∧Geometry f∧DerivativeGate f ∧
-    f.WF-5242874+2*(count f.k 0+count f.k 1)≤496600):=by
+    f.WF-5242874+2*(count f.k 0+count f.k 1)≤498850):=by
  have kcap (i:I):f.k i≤3:=
   BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
  have height':mixed q f.F≤42*q:=by omega
  have ev:(Finset.univ.filter fun i:I=> f.k i=2∧i ∉ regular f).card +
-   3*(three f).card≤226949:=by rw[charge_regular_6430];omega
- have vCap:(three f).card≤75650:=by omega
+   3*(three f).card≤230399:=by rw[charge_regular_6430];omega
+ have vCap:(three f).card≤76800:=by omega
  have hdegS (z:K) (hz:z∈S):(P z).natDegree≤ wY:=by
   obtain ⟨d⟩:=native z hz;exact d.message ▸ d.D.hPdeg
  have hvanS (z:K) (hz:z∈S):evalContact (evalZContact f.F z) (P z)=0:=by
   obtain ⟨d⟩:=native z hz;rw[← d.message,← d.contact];unfold B6407Table4Common.KerD45Data.F;exact d.D.hFvan
- have hmanyS (z:K) (hz:z∈S):1478101≤(Az z).card:=by
+ have hmanyS (z:K) (hz:z∈S):1478021≤(Az z).card:=by
   obtain ⟨d⟩:=native z hz;rw[← d.fitSet];exact d.D.hAz_card
  have hagreeS (z:K) (hz:z∈S) (i:I):
    i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i:=by
@@ -257,7 +277,7 @@ theorem gates_or_payment_6430 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  rcases Peak42.gate2_either_cert_or_plane hq f lower coarseW height' kcap vn coarseP ev vCap S P Az
    hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | peak
  ·exact Or.inl (pay_peak_6441 hq paid)
- have v3:count f.k 3≤75650:=vCap
+ have v3:count f.k 3≤76800:=vCap
  obtain ⟨hw,hpp⟩:=gate41_caps _ _ _ _ lower v3 vn refined peak
  rcases Fourth41.gate2_either_cert_or_plane hq f lower hw height' kcap vn hpp ev vCap S P Az
    hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | fourth
@@ -265,13 +285,6 @@ theorem gates_or_payment_6430 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  rcases Short41.gate2_either_cert_or_plane hq f lower hw height' kcap vn hpp ev vCap S P Az
    hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | short
  ·exact Or.inl (pay_short_6441 hq paid)
- rcases gate2_either_cert_or_plane hq f lower hw height' kcap vn hpp ev vCap S P Az
-   hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | plane52
- ·exact Or.inl (pay_plane_6441 hq paid)
- have pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤496600:=by omega
- rcases Forced53.gate2_either_cert_or_plane hq f lower hw height' kcap vn hpp ev vCap S P Az
-   hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | forced53
- ·exact Or.inl (pay_forced_6441 hq paid)
  have closed (z:K) (hz:z∈S):G_val f.WF f.k (Az z)<72501:=by
   have hg:=gap44 z hz
   by_cases hw44:BLarge0X42.shortBand f.WF f.k
@@ -280,14 +293,26 @@ theorem gates_or_payment_6430 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   have fit: ∀ i,f.k i=3→i∈Az z:=fun i hi=>
    hforcedS z hz (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩)
   have room:=BLarge0X42.profile_room f.WF lower f.k kcap (Az z) (hmanyS z hz) fit h
-  change 312504+2*count f.k 3≤ f.WF-5242874 +
+  change 312264+2*count f.k 3≤ f.WF-5242874 +
    4*count f.k 0+2*count f.k 1 at room
   apply hw44
   exact ⟨by clear * - room short; omega,short⟩
+ have hgapS_closed (z:K) (hz:z∈S):G_val f.WF f.k (Az z)≤72500:=by
+  have:=closed z hz;omega
+ rcases Short41B.gate2_either_cert_or_plane hq f lower hw height' kcap vn hpp ev vCap S P Az
+   hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS_closed with paid | short41b
+ ·exact Or.inl (pay_short41b_6441 hq paid)
+ rcases gate2_either_cert_or_plane hq f lower hw height' kcap vn hpp ev vCap S P Az
+   hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | plane52
+ ·exact Or.inl (pay_plane_6441 hq paid)
+ have pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤498850:=by omega
+ rcases Forced53.gate2_either_cert_or_plane hq f lower hw height' kcap vn hpp ev vCap S P Az
+   hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | forced53
+ ·exact Or.inl (pay_forced_6441 hq paid)
  have window:ResidualWindow f:=⟨lower,upper,hw.trans (by decide),seed,height,charge⟩
  by_cases save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-   954*(f.WF-5242874)+1272*(count f.k 0+count f.k 1)+93*(exceptionalCount f+count f.k 3)≤301900000+1100*count f.k 3
- ·have geom:=gate41_geometry f kcap lower v3 vn refined peak fourth short pl forced53 save charge
+   952*(f.WF-5242874)+1268*(count f.k 0+count f.k 1)+86*(exceptionalCount f+count f.k 3)≤300860000+1111*count f.k 3
+ ·have geom:=gate41_geometry f kcap lower v3 vn refined peak fourth short short41b pl forced53 save charge
   exact Or.inr ⟨closed,window,geom.1,geom.2,pl⟩
  obtain ⟨up,more⟩:=not_imp.mp save
  obtain ⟨A0,n,parts,bill,sub,cov,tickets,tot⟩:=early_tail48 hq window pl fourth native closed kcap up more
@@ -304,15 +329,15 @@ open B6401FactorBound (G_val)
 open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
 open B6407LowTangent
 open scoped Classical BigOperators
-set_option maxHeartbeats 2300000
+set_option maxHeartbeats 1950000
 set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 section
 def Tame47 (D:KerD45Data):Prop:=
- 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
-  1109437*(D.n3:ℤ)-74473*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-   29000*(B6407H16Total.nativeExceptional D:ℤ)<285195000000
+ 1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
+  1107703*(D.n3:ℤ)-74453*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
+   33295*(B6407H16Total.nativeExceptional D:ℤ)<285726000000
 def GTame47 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=B6407NativePlace.GInput47 s∧Tame47 D
 open B6407NativePlace in
 def Labels47 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (P:K→ K[X]) (Az:K→ Finset I)
@@ -330,6 +355,103 @@ def ScalarLaw51:Prop:=
   (∀z∈U,∃d:NativeAt f z (P z) (Az z),∃s:KerD45Syzygy d.D,
    (∀i,d.D.k i≤3)∧(GTame47 s∨AbInput47 s)) →
   (U.image P).card<16000000000000000
+def highFitWitness (q:ℕ):B6407IntFarkas.CapWitness:=
+ ⟨true,81,1619169117,200,1368,428078,824417146,(if q=1 then 2127658123 else 3238376838),0,0⟩
+private theorem highFit_sum6_int (n:ℕ) (A B C D:ℤ):
+  6*(∑ j∈Finset.range n,(A-B*j)*(C-D*j))=
+   6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D:=by
+ induction n with
+ | zero=> simp
+ | succ n ih=>
+  rw[Finset.sum_range_succ,mul_add,ih]
+  push_cast
+  ring
+private theorem highFit_sum6 (n A B C D:ℕ) (hB: ∀ j< n,B*j≤ A) (hD: ∀ j< n,D*j≤ C):
+  6*((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
+   6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D:=by
+ have eq:((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
+   ∑ j∈Finset.range n,((A:ℤ)-B*j)*((C:ℤ)-D*j):=by
+  rw[Nat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro j hj
+  have jn:=Finset.mem_range.mp hj
+  rw[Nat.cast_mul,Nat.cast_sub (hB j jn),Nat.cast_sub (hD j jn),Nat.cast_mul,Nat.cast_mul]
+ rw[eq,highFit_sum6_int]
+private theorem highFit_budget (q:ℕ) (hq:q=1∨q=2):
+  Fintype.card (B6407GradedTailInterpolation.OrdRows (fun _:I=> 3412) q (11033417*q))<
+   Fintype.card (B6407GradedTailSource.Columns 1048575 q 5060013059 (11033417*q) 4825):=by
+ rw[B6407GradedTailInterpolation.ord_row_count,B6407GradedTailSource.column_count]
+ simp only[Finset.sum_const,nsmul_eq_mul,Finset.card_univ,BinaryIRSProfile.card_index]
+ have qe (j:ℕ) (h:j≤ 4825):q*j≤ 11033417*q:=by rw[mul_comm 11033417];exact Nat.mul_le_mul_left q (h.trans (by omega))
+ have early (j:ℕ) (h:j< 3412):q*j≤ 11033417*q:=qe j (h.le.trans (by omega))
+ have w (j:ℕ) (h:j< 4826):1048575*j≤ 5060013059:=by omega
+ have hc:=highFit_sum6 4826 5060013060 1048575 (11033417*q+1) q
+  (fun j hj=> (w j hj).trans (Nat.le_succ _)) (fun j hj=> (qe j (by omega)).trans (Nat.le_succ _))
+ have ho:=highFit_sum6 3412 3412 1 (11033417*q+1) q
+  (by intro j hj;simpa using hj.le) (fun j hj=> (early j hj).trans (Nat.le_succ _))
+ have cols (j:ℕ) (hj:j∈Finset.range 4826):
+   (5060013060-1048575*j)*(11033417*q+1-q*j)=(5060013059-1048575*j+1)*(11033417*q-q*j+1):=by
+  have h:=Finset.mem_range.mp hj
+  have hh:=w j h
+  have qq:=qe j (by omega)
+  rw[show 5060013060-1048575*j=5060013059-1048575*j+1 by omega,
+    show 11033417*q+1-q*j=11033417*q-q*j+1 by omega]
+ have orders (j:ℕ) (hj:j∈Finset.range 3412):
+   (3412-1*j)*(11033417*q+1-q*j)=(3412-j)*(11033417*q-q*j+1):=by
+  have e:=early j (Finset.mem_range.mp hj)
+  rw[one_mul,show 11033417*q+1-q*j=11033417*q-q*j+1 by omega]
+ rw[Finset.sum_congr rfl cols] at hc
+ rw[Finset.sum_congr rfl orders] at ho
+ apply (Int.ofNat_lt).mp
+ rw[Nat.cast_mul]
+ generalize (↑(∑ j∈Finset.range 4826,(5060013059-1048575*j+1)*(11033417*q-q*j+1)):ℤ)=v at hc ⊢
+ generalize (↑(∑ j∈Finset.range 3412,(3412-j)*(11033417*q-q*j+1)):ℤ)=u at ho ⊢
+ rcases hq with rfl|rfl<;>norm_num at hc ho ⊢<;>omega
+theorem highFit_payment {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
+  (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
+  (pd: ∀ z∈S,(P z).natDegree≤ wY) (pa: ∀ z∈S,1483005≤(Az z).card)
+  (fits: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i):
+  FamilyPayment u₀ u₁ q S P Az (10000000000000000*q):=by
+ classical
+ have qw:q*4825≤ 11033417*q:=by omega
+ have fee:Fintype.card (B6407GradedTailInterpolation.OrdRows (fun _:I=> 3412) q (11033417*q))+
+   (∅ :Finset I).card*(∑ l:Fin 0,(0-l.val))*(2*(11033417*q+1)+0*(4825+1)) <
+   Fintype.card (B6407GradedTailSource.Columns wY q 5060013059 (11033417*q) 4825):=by
+  rw[show wY=1048575 from rfl]
+  simpa only [Finset.card_empty,zero_mul,add_zero] using highFit_budget q hq
+ let y:=B6407HybridP64.linePow u₀ u₁ q
+ obtain ⟨G,Gn,Gd,Gz,Gspace,Gwt,Gord,_⟩:=
+  B6407GradedTailInterpolation.interpolate (w:=wY) (q:=q) (W:=5060013059) (T:=11033417*q) (d:=4825) (s:=0) (H:=0)
+   BinaryIRSProfile.domain y (B6407HybridP64.linePow_natDegree_le _ _ _)
+   (fun _=> 3412) (∅ :Finset I) (fun _=> 1)
+   (by simp) (by simp) (by norm_num [wY]) qw (by norm_num) (by simp) fee
+ have roots (z:K) (hz:z∈S):BCHKSSubstitutionVanish.triEval G z (P z)=0:=by
+  refine B6407GradedTailRoot.capture BinaryIRSProfile.domain y G z (P z) 3412 0 5060013059
+   (Az z) ∅ ∅ (by simp) (fun _=> 1) ?_ ?_ (by simp) (by simp) (Gspace z (P z) (pd z hz)) ?_
+  ·intro i hi
+   rw[show (y i).eval z=u₀ i+z^q*u₁ i from B6407HybridP64.eval_linePow ..]
+   exact fits z hz i hi
+  ·simpa only [ite_self,Nat.mul_zero,Nat.add_zero] using Gord
+  ·simp only[zero_mul,add_zero]
+   exact (by norm_num:5060013059< 3412*1483005).trans_le (Nat.mul_le_mul_left _ (pa z hz))
+ have deficit (z:K) (hz:z∈S):
+   (P64Caps.Weighted.weightedSupportDegree G wY:ℤ) -
+    (∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (y i):ℤ)) +
+    2*(1706:ℤ)*((Az z).card-(A:ℤ))≤17005407:=by
+  have lo (i:I):3412≤ P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (y i):=
+   (P64LineOrder.ordGE_iff Gn _ _ _).mp (Gord i)
+  have hsum:((Az z).card:ℤ)*3412≤ ∑ i∈Az z,(P64LineOrder.lineOrd G (BinaryIRSProfile.domain i) (y i):ℤ):=by
+   calc
+    ((Az z).card:ℤ)*3412 = ∑ _i∈Az z,(3412:ℤ):=by simp
+    _≤ _:=Finset.sum_le_sum fun i _=>by exact_mod_cast lo i
+  have hA:(A:ℤ)=1478021:=by decide
+  omega
+ have ticket:SliceTicket u₀ u₁ q S P Az (10000000000000000*q):=
+  SliceTicket.lineOrder G 1706 4825 (11033417*q) 5060013059 17005407
+   (highFitWitness q) (by rcases hq with rfl|rfl<;>decide +kernel) Gn Gd Gz Gwt roots deficit
+ refine ⟨∅,1,fun _=> S,fun _=> 10000000000000000*q,fun _=> Finset.Subset.refl _,?_,fun _=> ticket,?_⟩
+ ·exact fun z hz=> Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,hz⟩)
+ ·rw[Fin.sum_univ_one,Finset.card_empty,zero_add]
 open B6407NativePlace in
 def Close47:Prop:=Separate49∧ScalarLaw51 ∧
  ∀ {u₀ u₁:I→ K} {q:ℕ},q=1∨q=2 → ∀ f:Model u₀ u₁ q,ResidualWindow f →
@@ -339,20 +461,20 @@ def Close47:Prop:=Separate49∧ScalarLaw51 ∧
   (∃nn:ℕ,∀ z∈S,∀ d:NativeAt f z (P z) (Az z),(denominator (d.D.gj 2)).natDegree=nn) →
   (∀z∈S,BadOn6407 u₀ u₁ (Az z)) →
   ∀ W:Finset K,W ⊆ S→10000000000000000≤ W.card →
-  ∀ cap:ℕ,(((∀ z∈W,Labels47 f P Az (@GTame47) z)∧cap=5080000000000000000) ∨
-   ((∀ z∈W,Labels47 f P Az (@AbInput47) z)∧cap=5080000000000000000)) →
+  ∀ cap:ℕ,(((∀ z∈W,Labels47 f P Az (@GTame47) z)∧cap=5636000000000000000) ∨
+   ((∀ z∈W,Labels47 f P Az (@AbInput47) z)∧cap=5636000000000000000)) →
   FamilyPayment u₀ u₁ q W P Az (cap*q)
 end
 section
 def JetLabel47:Prop:=
  ∀ {u₀ u₁:I→ K} {q:ℕ},q=1∨q=2 → ∀ f:Model u₀ u₁ q,
   ResidualWindow f→B6407SmallGateOrdinary.Geometry f→B6407SmallGateOrdinary.DerivativeGate f →
-  (f.WF-5242874+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1)≤496600) →
+  (f.WF-5242874+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1)≤498850) →
   ∀ (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
    (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
    (∀ z∈S,G_val f.WF f.k (Az z)<72501) →
   (429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 →
-    ∀ z∈S,G_val f.WF f.k (Az z)<((if 458000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (49000-((min 4200 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-458000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else 57000)-(B6407GateOrdinary.count f.k 3:ℤ)/3)) →
+    ∀ z∈S,G_val f.WF f.k (Az z)<((if 449300≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (53500-((min 7500 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-449300)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else 57000)-(B6407GateOrdinary.count f.k 3:ℤ)/3)) →
    (∀ z∈S,2*(f.WF:ℤ)-6*wY+2< B6407Density.density f.k (Az z)) →
    ∀ z∈S,∀ d:NativeAt f z (P z) (Az z),LowRepresentative d →
     ∀ s:KerD45Syzygy d.D,
@@ -390,7 +512,7 @@ theorem mergeJet47 (core:JetStabilizedPricing)
   (stable49:(∃nn:ℕ,∀ z∈S,∀ d:NativeAt f z (P z) (Az z),(denominator (d.D.gj 2)).natDegree=nn))
   (bad:∀z∈S,BadOn6407 u₀ u₁ (Az z))
   (W:Finset K) (sub:W ⊆ S)
-  (few:(S \ W).card≤ q*546000000000000000)
+  (highPay:FamilyPayment u₀ u₁ q (S \ W) P Az (10000000000000000*q))
   (each: ∀ z∈W,
    FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
    Labels47 f P Az (@GTame47) z∨Labels47 f P Az (@AbInput47) z):
@@ -400,24 +522,23 @@ theorem mergeJet47 (core:JetStabilizedPricing)
  let V:=W.filter (Labels47 f P Az (@GTame47))
  have sw:V ⊆ W:=Finset.filter_subset _ _
  have val (J:Finset K) (inc:J ⊆ W) (cap:ℕ)
-   (cases:((∀z∈J,Labels47 f P Az (@GTame47) z)∧cap=5080000000000000000) ∨
-    ((∀z∈J,Labels47 f P Az (@AbInput47) z)∧cap=5080000000000000000)):
+   (cases:((∀z∈J,Labels47 f P Az (@GTame47) z)∧cap=5636000000000000000) ∨
+    ((∀z∈J,Labels47 f P Az (@AbInput47) z)∧cap=5636000000000000000)):
    FamilyPayment u₀ u₁ q J P Az (cap*q):=by
   by_cases large:10000000000000000≤ J.card
   ·exact core.2.2.2 hq f window S P Az native gap stable49 bad J (inc.trans sub) large cap cases
   apply small_payment47
   rcases cases with ⟨_,rfl⟩|⟨_,rfl⟩<;>omega
- have b:=val V sw 5080000000000000000 (.inl ⟨fun _ hz=> (Finset.mem_filter.mp hz).2,rfl⟩)
+ have b:=val V sw 5636000000000000000 (.inl ⟨fun _ hz=> (Finset.mem_filter.mp hz).2,rfl⟩)
  have size:=Finset.card_sdiff_add_card_eq_card sw
  have av: ∀ z∈W \ V,Labels47 f P Az (@AbInput47) z:=by
   intro z hz
   obtain ⟨inc,exc⟩:=Finset.mem_sdiff.mp hz
   exact ((each z inc).resolve_left notpaid).resolve_left
    (fun p=> exc (Finset.mem_filter.mpr ⟨inc,p⟩))
- have c:=val (W \ V) Finset.sdiff_subset 5080000000000000000 (.inr ⟨av,rfl⟩)
+ have c:=val (W \ V) Finset.sdiff_subset 5636000000000000000 (.inr ⟨av,rfl⟩)
  apply notpaid
- apply widen (E:=S \ W) (cap:=5080000000000000000*q+1000*q)
- ·rw[Finset.sdiff_sdiff_eq_self sub]
+ have payW:FamilyPayment u₀ u₁ q W P Az (5636000000000000000*q+1000*q):=by
   by_cases large:1000≤ V.card
   ·have gs: ∀z∈V,Labels47 f P Az (@GTame47) z:=fun _ hz=> (Finset.mem_filter.mp hz).2
    have empty:W \ V = ∅ :=by
@@ -426,7 +547,11 @@ theorem mergeJet47 (core:JetStabilizedPricing)
    exact combine47 sw b (small_payment47 (by rw[empty,Finset.card_empty];omega))
   ·rw[Nat.add_comm]
    exact combine47 sw (small_payment47 (by omega)) c
- ·unfold escapeReserve denominatorReserve
+ apply widen (E:=∅) (cap:=5636000000000000000*q+1000*q+10000000000000000*q)
+ ·rw[Finset.sdiff_empty]
+  exact combine47 sub payW highPay
+ ·rw[Finset.card_empty]
+  unfold escapeReserve denominatorReserve
   omega
 open B6407NativePlace in
 theorem labelOr47 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
@@ -462,7 +587,7 @@ theorem dense_after_gates_6430 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
  have ns:=d.D.n_sum_eq_N
  have az:=d.D.a_sum_eq_card
  have many:=d.D.hAz_card
- change 1478101≤ d.D.Az.card at many
+ change 1478021≤ d.D.Az.card at many
  change d.D.n0+d.D.n1+d.D.n2+d.D.n3=2097152 at ns
  push_cast at gap
  norm_num[wY]
@@ -471,13 +596,13 @@ theorem native_small_payment_6430 (core:JetStabilizedPricing)
   {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ u₁ q)
   (lower:5242874≤ f.WF) (upper:f.WF<5872020)
   (seed:wYZ q f.F≤1902) (height:B6402MixedDegree.mixed q f.F≤42*q)
-  (charge:B6407LabelAlphabet.charge f<226950)
+  (charge:B6407LabelAlphabet.charge f<230400)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
   (gap44: ∀ z∈S,G_val f.WF f.k (Az z)<(if BLarge0X42.shortBand f.WF f.k then 72501 else 79501))
   (gap49:429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 →
-   ∀ z∈S,G_val f.WF f.k (Az z)<((if 458000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (49000-((min 4200 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-458000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else 57000)-(B6407GateOrdinary.count f.k 3:ℤ)/3)):
+   ∀ z∈S,G_val f.WF f.k (Az z)<((if 449300≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (53500-((min 7500 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-449300)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else 57000)-(B6407GateOrdinary.count f.k 3:ℤ)/3)):
   FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
  classical
  rcases gates_or_payment_6430 hq f lower upper seed height charge S P Az native gap44 with paid|⟨gap,window,geometry,derivativeGate,plane⟩
@@ -519,14 +644,12 @@ theorem native_small_payment_6430 (core:JetStabilizedPricing)
    ⟨den.natDegree,fun z hz d=> stays z
      (fun he=> (Finset.mem_sdiff.mp hz).2 (Finset.mem_union_right _ (Finset.mem_union_left _ he))) (P z) (Az z) d⟩
    (fun z hz=>bad z (back z hz)) W sw
-  ·have all (z:K) (hz:z∈ U \ W):B6407NativeHighFitLabels.threshold≤(Az z).card:=by
+  ·have all (z:K) (hz:z∈ U \ W):1483005≤(Az z).card:=by
     obtain ⟨inc,exc⟩:=Finset.mem_sdiff.mp hz
     exact Nat.le_of_not_gt (fun lt=> exc (Finset.mem_filter.mpr ⟨inc,lt⟩))
-   have c:=B6407NativeHighFitLabels.card_le hq (U \ W) P Az
+   exact highFit_payment hq (U \ W) P Az
     (fun z hz=> pd z (back z (Finset.mem_sdiff.mp hz).1)) all
     (fun z hz=> agree z (back z (Finset.mem_sdiff.mp hz).1))
-    (fun z hz=> bad z (back z (Finset.mem_sdiff.mp hz).1))
-   exact c
   ·intro z hzW
    obtain ⟨h,sz⟩:=Finset.mem_filter.mp hzW
    have zS:=back z h
@@ -542,7 +665,7 @@ theorem native_small_payment_6430 (core:JetStabilizedPricing)
     (avoids z zS (fun he=> (Finset.mem_sdiff.mp h).2 (Finset.mem_union_left _ he)))
    have cap (i:I):f.k i≤3:=r.orders ▸ rLow.orderCap i
    have cs:=B6407GateOrdinary.same_counts r cap
-   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<496601:=by
+   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<498851:=by
     rw[r.weight,cs.1,cs.2.1]
     have pl:=geometry.plane
     norm_num[wY]

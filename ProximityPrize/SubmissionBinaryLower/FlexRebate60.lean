@@ -51,7 +51,7 @@ variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem rebate60 (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (rx:(μ r).eval x=0):
-  t.excess60 (some x)≤33*(ordK(x,U):ℝ)+48*ordK(x,T)-26*ordK(x,r):=by
+  t.excess60 (some x)≤34*(ordK(x,U):ℝ)+50*ordK(x,T)-33*ordK(x,r):=by
   have off:=t.miss60 sd x rx
   have tx:token D (some x)=0:=by rw[token,off_marks D off]
   let p:=wage t.P t.Q (target D) (marksLow D T)
@@ -60,7 +60,7 @@ theorem rebate60 (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
    simp only[p,wage,off_marksLow D T off,ite_self]
   have n:0< Fintype.card (↥t.labels):=by
    rw[Fintype.card_coe]
-   exact lt_of_lt_of_le (by decide:0<2000000) t.n
+   exact lt_of_lt_of_le (by decide:0<70000000) t.n
   obtain ⟨c,div,fee⟩:=t.frame.shared60 n rfl t.tier.low t.tier.high (some x) (μ T)
     (t.raw NL (some x)) p px
   have ch:c≤ordK(x,U):=smallR aux x div (by rw[zapply];exact rx)
@@ -79,12 +79,16 @@ theorem rebate60 (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
    have k':=Finset.sum_le_sum (s:=Finset.univ) fun i _=>
      Finset.sum_le_sum (s:=Finset.univ) fun j _=>kl i j
    simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N,mul_assoc] using k'
-  have pay:=earn60 N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
+  have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
    (Nat.cast_nonneg _) te ke fee
-  have e:24*(c:ℝ)+72/5*tord (μ T) (some x)+9*ordK(x,U)-26*ordK(x,r)≤
-    33*(ordK(x,U):ℝ)+48*ordK(x,T)-26*ordK(x,r):=by
+  have e:(if t.tier.e=13 then 14 else 116/5)*(c:ℝ)+76/5*tord (μ T) (some x)+
+    (if t.tier.e=13 then 18 else 54/5)*ordK(x,U)-33*ordK(x,r)≤
+    34*(ordK(x,U):ℝ)+50*ordK(x,T)-33*ordK(x,r):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
-   linarith only[show (c:ℝ)≤ordK(x,U) by exact_mod_cast ch,Nat.cast_nonneg (α:=ℝ) (ordK(x,T))]
+   have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
+   have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _
+   have ht:0≤(ordK(x,T):ℝ):=Nat.cast_nonneg _
+   split_ifs <;> linarith only[hc,hu,ht]
   unfold excess60
   simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
    Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]

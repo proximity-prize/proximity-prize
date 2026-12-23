@@ -6,7 +6,7 @@ open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407Table4NonK B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 3600000
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 7400
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -49,7 +49,7 @@ theorem native_beta_coefficient_degree {D:KerD45Data} (bn:D.gj 1≠0):
  omega
 theorem native_nonsquare_q_degree {D:KerD45Data} (bn:D.gj 1≠0)
   (q:K[X]) (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
   (q.natDegree:ℤ)=1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D)):=by
  let a:=D.gj 2
@@ -73,7 +73,7 @@ theorem native_nonsquare_q_degree {D:KerD45Data} (bn:D.gj 1≠0)
  change (((D.n2+D.n3):ℕ):ℤ)≤2097152+spatialDegree O at lower
  have part:=D.n_sum_eq_N
  change D.n0+D.n1+D.n2+D.n3=2097152 at part
- change D.W_F+1-5242875+2*(D.n0+D.n1)<496601 at width
+ change D.W_F+1-5242875+2*(D.n0+D.n1)<498851 at width
  have wf:=D.hWF_lo
  change 5242875≤ D.W_F+1 at wf
  have bdd:spatialDegree f≤2*((D.W_F:ℤ)-5242874)-2:=native_beta_coefficient_degree bn
