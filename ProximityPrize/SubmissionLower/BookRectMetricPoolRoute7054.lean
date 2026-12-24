@@ -43,8 +43,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -161,8 +161,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -261,7 +261,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
+variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 open Absolute Tower
@@ -375,7 +375,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
+variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 open Absolute Tower
@@ -504,8 +504,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -632,8 +632,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -765,8 +765,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -790,7 +790,7 @@ namespace Pool
 
 def together (U : Pool) := lane U.act U.act U.act U.act
 
-def link (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
+def link (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ)
     (W : Ideal Poly5) (γ : K) := W ≤ mark M F γ
 
 def shared (U : Pool) (n m : ℕ) (R : Ledger) (A : Finset K)
@@ -884,8 +884,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -913,7 +913,7 @@ def invoice (U : Pool) (n m : ℕ) (B : Bills) (A : Finset K) (η : Ideal Poly5 
   ticket U.step3 {3,4} B.column A η γ ∨ U.shared n m B.surface A η γ
 
 def receipt (U : Pool) (v n m : ℕ) (T₀ : Tables) (A : Finset K)
-    (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ) (γ : K) :=
+    (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ) (γ : K) :=
   let η := link M F
   U.invoice n m T₀.B A η γ ∨ ticket U.step4 {4} T₀.thin A η γ ∨
     ticket U.step4 {4} T₀.endFee A η γ ∨
@@ -942,7 +942,7 @@ lemma receipt.cost {n2 : ℕ} (hv : 0 < v) (h : ∀ V, JointBook (U.atV V) M T�
     (((fund4 (fun V => (h V).windRows)).ticket_cost).add (fun _ hΔ he =>
       (fiveFunds (fun i => fits fun V => (h V).last i)).weighted hv rfl (hΔ.trans hA) he)))
 
-structure Covering (U : Pool) (M : P1.ModelAt 35541 u del) (T₀ : Tables) (m e n n2 d b v : ℕ) where
+structure Covering (U : Pool) (M : P1.ModelAt 35561 u del) (T₀ : Tables) (m e n n2 d b v : ℕ) where
   book : ∀ V, JointBook (U.atV V) M T₀ m e n n2 d b
   cap : ∀ V, RingCap (U.atV V) e m n d b T₀
   deep : ∀ V, Deep (U.atV V) e m

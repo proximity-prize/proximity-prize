@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 
-/-! A common counting interface at 178837, with no previous numeric ceilings. -/
+/-! A common counting interface at 178827, with no previous numeric ceilings. -/
 set_option autoImplicit false
 namespace Koala6979.Part01
 open P1 (K I Words ModelAt FamilyAt)
-abbrev A : ℕ := 178837
-abbrev H : ℕ := 35541
+abbrev A : ℕ := 178827
+abbrev H : ℕ := 35561
 def WindowBound (lo hi : ℤ) (cap : ℕ) : Prop :=
   ∀ (u : Words) (D : Finset I) (M : ModelAt H u D) (Γ : Finset K),
     FamilyAt A M Γ → lo ≤ M.overhead → M.overhead ≤ hi → Γ.card ≤ cap

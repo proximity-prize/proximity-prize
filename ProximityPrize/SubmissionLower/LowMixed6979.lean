@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,178837 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,178827 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 
@@ -157,7 +157,7 @@ theorem shifted_mass_fixed (w:Word) :
   le_trans (by decide) (strong_shifted_mass w)
 
 theorem full_source_mass (w:Word) :
-    967385203742948940 ≤ Part41.prefixMass (dim w) Part21.layers:=by
+    957582191640709012 ≤ Part41.prefixMass (dim w) Part21.layers:=by
   have h:Part41.prefixMass (dim w) Part21.layers =
       ∑ i ∈ Icc 1 Part21.layers,dim w i:=by
     unfold Part41.prefixMass
@@ -179,7 +179,7 @@ theorem full_source_mass (w:Word) :
   omega
 
 theorem full_shifted_mass (w:Word) :
-    967385203742948940 ≤ 14*Part27.sourceSize + ∑ i ∈ range 92299,dim w (14+i+1):=by
+    957582191640709012 ≤ 14*Part27.sourceSize + ∑ i ∈ range 92299,dim w (14+i+1):=by
   have h:=full_source_mass w
   unfold Part41.prefixMass at h
   rw [show Part21.layers = 14+92299 by rfl,sum_range_add] at h

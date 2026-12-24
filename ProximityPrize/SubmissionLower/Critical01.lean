@@ -1718,8 +1718,8 @@ theorem construction {seed : Finset K} {r h : Three} {S : Finset Jets}
 purely numerical. The other arguments are local to the lower banks,
 early factors and point factors respectively. -/
 theorem geometric {price : ℕ → ℕ → ℕ} (tab : HeadTable price) (dt : DeleteTable)
-    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 35541 u del) (Γ : Finset K)
-      (F : P1.FamilyAt 178837 M Γ), 1 ≤ M.overhead → M.overhead ≤ 975 →
+    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 35561 u del) (Γ : Finset K)
+      (F : P1.FamilyAt 178827 M Γ), 1 ≤ M.overhead → M.overhead ≤ 975 →
       ∀ P : K1_13.PoleData Γ F.scalar, Part20.Aligned M P → Restored M.word P →
       ∃ seed r h, LowerBanks Γ seed F.scalar r h)
     (early : ∀ {w Γ s}, Part19.Messages6979 w Γ s → Part21.Good w Γ s →
@@ -1856,9 +1856,9 @@ theorem curve_price (hv : Positive b j) (hm : Part19.Messages6979 w Γ s)
     have charge := point_mass hv hm (A := hitSet w s A i) ((filter_subset _ _).trans sub)
       hp fin n (fun _ ha => ord _ (mem_filter.mp ha).1) (Nat.mul_pos hd hk) hp' box hit
     -- The scaled vote keeps the coefficients of lowLambda at the shorter length k.
-    have raw : (178837 : ℝ) * k * (∑ a ∈ A, n a : ℕ) ≤
+    have raw : (178827 : ℝ) * k * (∑ a ∈ A, n a : ℕ) ≤
         (132616 : ℝ)*262144 * (∑ a ∈ hitSet w s A i, n a : ℕ) := by exact_mod_cast hi
-    apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 178837*k by positivity)
+    apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 178827*k by positivity)
     refine raw.trans ((mul_le_mul_of_nonneg_left charge (by norm_num)).trans_eq ?_)
     change 132616 * (262144 : ℝ) * (↑(d*k) * delta (slices hv) C 1) = _
     unfold lam Part25.lowLambda

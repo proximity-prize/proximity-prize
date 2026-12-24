@@ -325,7 +325,7 @@ end TaylorRanks
 
 /-- Low-window specialization with no use of an earlier agreement threshold. -/
 theorem family_layers {cap:ℕ} {u:P1.Words} {del:Finset I}
-    {M:P1.ModelAt cap u del} (F:P1.FamilyAt 178837 M Γ) (hh:M.overhead ≤ 975) :
+    {M:P1.ModelAt cap u del} (F:P1.FamilyAt 178827 M Γ) (hh:M.overhead ≤ 975) :
     Antitone (U M.word) ∧
     mass ≤ (∑ r ∈ Finset.Icc 1 layers,Module.finrank GenericField (U M.word r)) ∧
     (∀ r,Module.finrank GenericField (U M.word r) ≤ slots) ∧
@@ -333,7 +333,7 @@ theorem family_layers {cap:ℕ} {u:P1.Words} {del:Finset I}
       ∀ γ ∈ Γ,GenericOrder Q (extend (F.scalar γ)) r) ∧
     (∃ P:Row 4,P ≠ 0 ∧ P ∈ bank M.word (limit 307) ∧
       K1_13.TrueWeightLE P 4349999999 ∧ ∀ γ ∈ Γ,OrderAt P (extend (F.scalar γ)) 307) ∧
-    191613361545923937155445668940 ≤
+    189671644745917258991514565012 ≤
       ∑ r ∈ Finset.Icc 1 layers,pointDim Γ F.scalar r:=by
   have h:=good_of_family F hh
   obtain ⟨P,hn,hp,_⟩:=deep_generator M.word

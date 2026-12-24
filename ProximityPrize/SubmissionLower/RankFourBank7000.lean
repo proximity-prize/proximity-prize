@@ -54,7 +54,7 @@ def Bank.dT : Bank → ℕ
   | .w21 | .w31 => 1
   | .w13 | .w23 | .w33 | .w33Swapped => 3
 def Bank.s : Bank → ℕ
-  | .w12 => 23
+  | .w12 => 24
   | .w13 => 11
   | .w21 => 14
   | .w22 => 17
@@ -67,7 +67,7 @@ def Bank.s : Bank → ℕ
 def Bank.t : Bank → ℕ
   | .w12 => 14
   | .w13 => 6
-  | .w21 => 23
+  | .w21 => 24
   | .w22 => 12
   | .w22Swapped => 12
   | .w23 => 7

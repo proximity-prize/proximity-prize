@@ -17,23 +17,23 @@ open ProximityPrize.Benchmark
 noncomputable section
 
 abbrev countBudget : ℕ := 274980728111395087
-abbrev listCap : ℕ := 3284973306977451
-abbrev mcaCap : ℕ := 271695754804417636
-abbrev rankFee : ℕ := 75727437383018
-abbrev fullAnchorFee : ℕ := 75727437668481
+abbrev listCap : ℕ := 3817850891730554
+abbrev mcaCap : ℕ := 271162877219664533
+abbrev rankFee : ℕ := 75770051511668
+abbrev fullAnchorFee : ℕ := 75770051797181
 abbrev lowEnd : ℕ := 215
 abbrev midStart : ℕ := 216
 abbrev farStart : ℕ := 4528
 
 def anchorReserve (w : ℕ) : ℕ :=
-  2130706433 * ((35541 - w) / 2) + 35541 + 262144 + 1
+  2130706433 * ((35561 - w) / 2) + 35561 + 262144 + 1
 
 def windowBudget (w : ℕ) : ℕ :=
   mcaCap - rankFee - anchorReserve w
 
-abbrev lowBudget7000 : ℕ := 271582164713422522
-abbrev midBudget7000 : ℕ := 271582394829717286
-abbrev farBudget7000 : ℕ := 271586988632786834
+abbrev lowBudget7000 : ℕ := 271049223207476419
+abbrev midBudget7000 : ℕ := 271049453323771183
+abbrev farBudget7000 : ℕ := 271054047126840731
 
 def RankDirectionStep : Prop :=
   ∀ (u : Words) (Γ : Finset K),
@@ -49,11 +49,11 @@ def WindowBound (lo hi : ℤ) (cap : ℕ) : Prop :=
 
 def LowWindow1640 : Prop := WindowBound 1 215 lowBudget7000
 def MiddleWindow3215 : Prop := WindowBound 216 4527 midBudget7000
-def FarWindow34339 : Prop := WindowBound 4528 35541 farBudget7000
+def FarWindow34339 : Prop := WindowBound 4528 35561 farBudget7000
 
 private theorem anchorReserve_le (w : ℕ) : anchorReserve w ≤ anchorReserve 0 := by
   unfold anchorReserve
-  have hsub : (35541 - w) / 2 ≤ (35541 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
+  have hsub : (35561 - w) / 2 ≤ (35561 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
   have hmul := Nat.mul_le_mul_left 2130706433 hsub
   omega
 
@@ -88,7 +88,7 @@ theorem rank_direction_step : RankDirectionStep :=
 
 theorem mark_bound_of_positive_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 35541 →
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 35561 →
       ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
     MarkBound mcaCap := by
   intro u Γ hΓ
@@ -116,14 +116,14 @@ theorem mark_bound_of_positive_cover
 
 theorem protocol_of_positive_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 35541 →
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 35561 →
       ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
-    ProtocolClaim 7062 409 1287 :=
+    ProtocolClaim 7063 745 2344 :=
   claim_of_marks (mark_bound_of_positive_cover hPos)
 
 theorem protocol_of_three_bands
     (hLow : LowWindow1640) (hMid : MiddleWindow3215) (hFar : FarWindow34339) :
-    ProtocolClaim 7062 409 1287 := by
+    ProtocolClaim 7063 745 2344 := by
   apply protocol_of_positive_cover
   intro u D M Γ hFam hlo hhi
   by_cases h1 : M.overhead ≤ 215

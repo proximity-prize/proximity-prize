@@ -362,7 +362,7 @@ lemma Propagates.word (hP : Propagates z σ e m q) (w : List (Fin 5)) (hn : word
     have he : wordWt e (i::w) = stepWt e i + wordWt e w := by simp [wordWt]
     exact (hw (n:=stepWt e i+n) (by omega)).down i le_rfl
 
-variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
+variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
   {γ : K} {A : Finset K}
 
 lemma Propagates.here (hP : Propagates (M.label γ) (F.scalar γ) e m q) :

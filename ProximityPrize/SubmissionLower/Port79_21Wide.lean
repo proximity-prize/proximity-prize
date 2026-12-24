@@ -234,7 +234,7 @@ theorem powers_mem (h : Good w Γ s) {r : ℕ} {P : Row 4} (hp : P ∈ bank w (l
     (j : Fin copies) : MvPolynomial.C (Polynomial.X ^ j.val) * P ∈ pointLayer Γ s r := by
   refine ⟨fun m hm => hp.1 m (support_C_mul _ _ hm), ?_, ?_⟩
   · intro m hm
-    have hb : (P.coeff m).natDegree + wt m < 4292088000 :=
+    have hb : (P.coeff m).natDegree + wt m < 4291848000 :=
       (hp.2.1 m (support_C_mul _ _ hm)).trans_le (Nat.sub_le _ _)
     have hj : j.val < 198073488001 := j.isLt
     rw [MvPolynomial.coeff_C_mul]
@@ -256,9 +256,9 @@ theorem point_lower (h : Good w Γ s) (r : ℕ) :
   simpa only [Fintype.card_prod, Fintype.card_fin] using hq.fintype_card_le_finrank
 
 theorem point_mass (h : Good w Γ s) :
-    191613361545923937155445668940 ≤
+    189671644745917258991514565012 ≤
       ∑ r ∈ Finset.Icc 1 layers, Module.finrank Geom (pointLayer Γ s r) := by
-  have strong : 967385203742948940 ≤ ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
+  have strong : 957582191640709012 ≤ ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
     have h := (bank_rank w).trans (bank_le_layers w)
     unfold sourceNeed width at h
     omega
@@ -270,7 +270,7 @@ theorem point_margin (h : Good w Γ s) :
     4 * 599 * Module.finrank Geom (pointLayer Γ s 0) <
       5 * ∑ r ∈ Finset.Icc 1 layers, Module.finrank Geom (pointLayer Γ s r) := by
   have margin : 4 * 599 * 382011820203261608560666222 <
-      5 * 191613361545923937155445668940 := by decide
+      5 * 189671644745917258991514565012 := by decide
   exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (point_upper Γ s 0))
     (margin.trans_le (Nat.mul_le_mul_left 5 (point_mass h)))
 

@@ -177,8 +177,8 @@ lemma fee_floor (x y : Box) (s t : ℕ) (hx : x.r ≤ x.d) (hst : t ≤ s) (hby 
   simp only [h0,h1,show zht ⟨0,0,0,1⟩ = 2130706433 from by decide, Nat.cast_zero]
   omega
 
-lemma count_no_spatial {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178837 M Γ)
+lemma count_no_spatial {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178827 M Γ)
     {f : Poly4} (hn : f ≠ 0) (hd : (box f).d = 0) (ha : (box f).a < p7000)
     {Δ : Finset K} (hv : ∀ γ ∈ Δ, eval (labelJet M F γ) f = 0) :
     (Δ.card : ℤ) ≤ zht (box f) := by
@@ -201,11 +201,11 @@ lemma count_no_spatial {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
   unfold zht
   exact_mod_cast hc.trans hb
 
-lemma cp_bound (k : ℕ) (hk : k ≤ 135640) : cpConst k ≤ 600000 := by
+lemma cp_bound (k : ℕ) (hk : k ≤ 135663) : cpConst k ≤ 600000 := by
   simp only [cpConst,T7000,n7000]
   refine max_le (by decide) (max_le (by omega) ?_)
-  have ha : 0 < 178837 - k := by omega
-  have hb : ((2 * k + 8) * (262144 - 178837) + (178837 - k) - 1) / (178837 - k) ≤ 599988 := by
+  have ha : 0 < 178827 - k := by omega
+  have hb : ((2 * k + 8) * (262144 - 178827) + (178827 - k) - 1) / (178827 - k) ≤ 599988 := by
     rw [Nat.div_le_iff_le_mul_add_pred ha]
     omega
   omega
@@ -223,7 +223,7 @@ open Koala7000.StaticDiff
 open scoped Polynomial BigOperators Pointwise
 
 private theorem static_curve_count_genS_4569 {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
-    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4569)
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4592)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
     (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2.1))
@@ -441,7 +441,7 @@ private theorem static_curve_count_genS_4569 {α : Type*} {k : ℕ} {w : I → K
       _ ≤ (Cstat k : ℚ) * curveDeg4 C (P, 0) := mul_le_mul_of_nonneg_right hCstat_ge hnn
 
 private theorem static_lower_irred_countS_4569 {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
-    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4569)
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4592)
     {d : ℕ} (hd1 : 1 ≤ d) (hdp : d < p7000)
     {R : Poly4} (hirr : Irreducible R)
     (hRcap : HasCap4 R ((d, d, 0, d), 0))
@@ -787,7 +787,7 @@ private theorem static_lower_irred_countS_4569 {α : Type*} {k : ℕ} {w : I →
         exact hcnt.trans (mul_le_mul_of_nonneg_left hdegC_le (Nat.cast_nonneg _))
 
 private theorem static_lower_countS_4569 {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
-    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4569)
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4592)
     {d0 : ℕ} (hdp : d0 < p7000)
     {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R ((d0, d0, 0, d0), 0))
     {Γ_R : Finset α} (hsub : Γ_R ⊆ Γ)
@@ -909,8 +909,8 @@ private theorem static_lower_countS_4569 {α : Type*} {k : ℕ} {w : I → K} {�
               nlinarith
           _ = (Cstat k : ℚ) * (P.totalDegree : ℚ) ^ 2 := by rw [htd_add]; push_cast; rfl
 
-theorem static_lower_count_4569 {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4569)
+theorem static_lower_count_4569 {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4592)
     {d0 : ℕ} (hdp : d0 < p7000)
     {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R ((d0, d0, 0, d0), 0))
     {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)
@@ -921,8 +921,8 @@ theorem static_lower_count_4569 {u del} (M : P1.ModelAt 35541 u del) {Γ : Finse
 
 end StaticLower4569
 
-lemma count_static {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178837 M Γ) (hlo : 3685 ≤ M.overhead) (hhi : M.overhead ≤ 4569)
+lemma count_static {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178827 M Γ) (hlo : 3700 ≤ M.overhead) (hhi : M.overhead ≤ 4592)
     {f : Poly4} (hn : f ≠ 0) (hd : (box f).d ≤ 118) (ha : (box f).a = 0) (hb : (box f).b = 0)
     {Δ : Finset K} (hs : Δ ⊆ Γ) (hv : ∀ γ ∈ Δ, eval (labelJet M F γ) f = 0) :
     (Δ.card : ℤ) ≤ 2130706433 * ((box f).d : ℤ) := by

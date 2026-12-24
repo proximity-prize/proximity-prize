@@ -95,8 +95,8 @@ lemma single_prime {P : Poly4} {A : Factors P} {S : Finset Poly4} (hs : S ⊆ A.
     omega
   rw [hb,he];simp [pack,box_one]
 
-lemma get_offer {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178837 M Γ) (h : LastStep M F)
+lemma get_offer {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178827 M Γ) (h : LastStep M F)
     {P R : Poly4} (hht : LastHeight M R) (hd : P ^ 6 ∣ R)
     (hp : P ≠ 0) (hm : mov P) (hx : box P ≤ small) (hc : CancelZ P) :
     Offers M F P := by
@@ -113,8 +113,8 @@ lemma get_offer {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
   rw [he] at hoff
   exact base_scaled M F hc0 hoff
 
-lemma offer_count {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178837 M Γ) (hlo : 3685 ≤ M.overhead) (hhi : M.overhead ≤ 4569)
+lemma offer_count {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178827 M Γ) (hlo : 3700 ≤ M.overhead) (hhi : M.overhead ≤ 4592)
     {P : Poly4} {A : Factors P} {S : Finset Poly4} (hS : S ⊆ A.s)
     (hm : ∀ p ∈ S, mov p) (hx : box (pack S) ≤ small)
     {p g : Poly4} (hp : p ∈ S) (hpg : ¬ p ∣ g)
@@ -157,8 +157,8 @@ lemma offer_count {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
     omega
 
 
-theorem last_count {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178837 M Γ) (hlo : 3685 ≤ M.overhead) (hhi : M.overhead ≤ 4569)
+theorem last_count {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178827 M Γ) (hlo : 3700 ≤ M.overhead) (hhi : M.overhead ≤ 4592)
     (hl : LastStep M F) {R : Poly4} (hht : LastHeight M R)
     {P : Poly4} {A : Factors P} {S : Finset Poly4} (hS : S ⊆ A.s)
     (hm : ∀ p ∈ S, mov p) (hx : box (pack S) ≤ small) (hd : pack S ^ 6 ∣ R)

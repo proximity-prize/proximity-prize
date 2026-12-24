@@ -1080,9 +1080,9 @@ theorem graph_nonregular_count {w : i4.Node → i4.K} {T : Finset (Polynomial K)
     refine hasCap4_mono ?_ (hasCap4_toPoly4Q Q)
     unfold leClass4 leCap4 jnCap4 smallCaps
     dsimp only
-    have hB : (caps Q).B ≤ 853 := hQ.2.1
-    have hJ : (caps Q).J ≤ 276 := hQ.2.2.1
-    have hC : (caps Q).C ≤ 126 := hQ.2.2.2
+    have hB : (caps Q).B ≤ 935 := hQ.2.1
+    have hJ : (caps Q).J ≤ 302 := hQ.2.2.1
+    have hC : (caps Q).C ≤ 138 := hQ.2.2.2
     refine ⟨⟨hB, ?_, hC, hJ⟩, le_rfl⟩
     omega
   have hle_Q : leCap4 (exactCap4 (toPoly4Q Q)) (jnCap4 smallCaps) :=
