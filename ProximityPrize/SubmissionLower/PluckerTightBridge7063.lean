@@ -26,8 +26,8 @@ open Koala7054.Layer
 variable {D w q k s b r a τ x M u : ℕ}
 variable {F G : ℕ → ℤ} {m j i l y n h z p v c t g ξ : ℕ} {d e H W : ℤ}
 variable {lo hi x₀ x₁ h₀ h₁ f N A B S : ℕ} {ρ σ : ℤ}
-variable {u₀ δ} {M₀ : P1.ModelAt 35561 u₀ δ} {Γ : Finset K}
-  {P : P1.FamilyAt 178827 M₀ Γ} {π : Grid}
+variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K}
+  {P : P1.FamilyAt 178818 M₀ Γ} {π : Grid}
 
 def GoodLoss (π : Grid) (loss : ℤ) : Prop :=
   24*(pluckerG π.D π.w π.w (π.w/2) (π.D+π.w) 0:ℤ) ≤ loss
@@ -65,8 +65,8 @@ def offerPlus (d : Seed) (loss : ℤ) (k : ℕ) :=
 structure SafePlus (d : Seed) (loss : ℤ) (lo hi k : ℕ) : Prop where
   vl : d.lower < p7000
   vh : d.upper < p7000
-  bl : d.lower < d.grid.S*178827
-  bh : d.upper < d.grid.S*178827
+  bl : d.lower < d.grid.S*178818
+  bh : d.upper < d.grid.S*178818
   xl : d.depth k lo ≤ d.lower+p7000
   xh : d.depth k hi ≤ d.upper+p7000
   pl : 0 < (offerPlus d loss k).value lo d.lower
@@ -75,8 +75,8 @@ structure SafePlus (d : Seed) (loss : ℤ) (lo hi k : ℕ) : Prop where
 def safePlusRun (d : Seed) (loss : ℤ) (lo hi k : ℕ) : Bool :=
   (((decide (d.lower < p7000) &&
     decide (d.upper < p7000)) &&
-    (decide (d.lower < d.grid.S*178827) &&
-    decide (d.upper < d.grid.S*178827))) &&
+    (decide (d.lower < d.grid.S*178818) &&
+    decide (d.upper < d.grid.S*178818))) &&
     ((decide (d.depth k lo ≤ d.lower+p7000) &&
     decide (d.depth k hi ≤ d.upper+p7000)) &&
     (decide (0 < (offerPlus d loss k).value lo d.lower) &&
@@ -91,19 +91,19 @@ lemma safePlus_ok (d : Seed) (loss : ℤ) (lo hi k : ℕ) (h : safePlusRun d los
 lemma SafePlus.width (hd : SafePlus d loss lo hi k) (hz : Span lo hi h d.lower d.upper v) :
     d.depth k h - v ≤ p7000 := by
   have key (i j : ℕ) : d.depth k i ≤ j+p7000 ↔
-      (↑d.grid.S:ℤ)*178827-p7000+((k+1:ℤ)*(d.grid.D+d.grid.w:ℤ))*i ≤ j := by
+      (↑d.grid.S:ℤ)*178818-p7000+((k+1:ℤ)*(d.grid.D+d.grid.w:ℤ))*i ≤ j := by
     unfold Seed.depth
     zify
     constructor <;> intro le <;> linarith
   exact Nat.sub_le_iff_le_add'.mpr ((key h v).mpr
     (hz.offset ((key lo _).mp hd.xl) ((key hi _).mp hd.xh)))
 
-theorem SafePlus.obtain (hd : SafePlus d loss lo hi k) (P : P1.FamilyAt 178827 M₀ Γ)
+theorem SafePlus.obtain (hd : SafePlus d loss lo hi k) (P : P1.FamilyAt 178818 M₀ Γ)
     (hm : Interval M₀ lo hi) (hg : Ready d.grid) (hloss : GoodLoss d.grid loss) (hk : k=0 ∨ k=1) :
     Nonempty (Stash M₀ P d lo hi k) := by
   obtain ⟨v,hz⟩ := interpolate hm.base hm.top d.lower d.upper
   have hw := hd.width hz
-  have hv : v < d.grid.S * 178827 := hz.small hd.bl hd.bh
+  have hv : v < d.grid.S * 178818 := hz.small hd.bl hd.bh
   have hn := hd.pl
   have hx := hd.ph
   rw [offerPlus,hg.cash] at hn hx
@@ -209,7 +209,7 @@ lemma doorsPlus_sound {ts : List Stop} (h : doorsPlus d lo hi ts) (rule : Isolat
 lemma fundedPlus (hd : SafePlus d loss lo hi 0) (he : d.lower = d.upper) (hg : Ready d.grid) (hloss : GoodLoss d.grid loss)
     (hm : Interval M₀ lo hi) :
     Supply M₀ P d.grid.D d.grid.w d.a
-      (d.grid.S*178827+M₀.overhead.toNat*(d.grid.D+d.grid.w)) d.lower := by
+      (d.grid.S*178818+M₀.overhead.toNat*(d.grid.D+d.grid.w)) d.lower := by
   obtain ⟨v,hv⟩ := interpolate hm.base hm.top d.lower d.upper
   have hx : v = d.lower := by
     obtain ⟨a,b,ha,_,h⟩ := hv.mix
@@ -224,7 +224,7 @@ lemma fundedPlus (hd : SafePlus d loss lo hi 0) (he : d.lower = d.upper) (hg : R
 
 def fitAllPlus (d : Seed) (loss : ℤ) (lo hi N : ℕ) (ts : List Stop) :=
   safePlusRun d loss lo hi 0 && decide (d.lower = d.upper) &&
-  decide (d.grid.S*178827+hi*(d.grid.D+d.grid.w) ≤ p7000) &&
+  decide (d.grid.S*178818+hi*(d.grid.D+d.grid.w) ≤ p7000) &&
   decide (d.grid.D < p7000) && (finish d).run &&
   ts.all (costOK d N)
 

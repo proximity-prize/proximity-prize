@@ -45,8 +45,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -69,7 +69,7 @@ variable {Δ T₀ : Finset K} {C C₀ : Cap4}
 variable {z₁ : Poly4} {α : Factors z₁} {t₀ : ℕ → ℕ}
 
 open Roof
-def pile (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ)
+def pile (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
     (D w A : ℕ) (s : ℕ → ℕ) (n : ℕ) (a : Finset Poly4) :=
   ∏ p ∈ a, p ^ hits M F D w A s n p
 
@@ -79,8 +79,8 @@ lemma pile_live (α : Factors z₁) :
 
 lemma pile_dvd (α : Factors z₁) (he : D < p7000)
     (hl : z₁ ≠ 0) (hz : HasCap4 z₁ (Slim.box D w,0))
-    (hs : ∀ i, t₀ i + 47758 ≤ t₀ (i+1)) (hn : n ≤ p7000)
-    (hr : t₀ n ≤ r + 47758) (hq : Hold M F D w A r q) (j : ℕ) :
+    (hs : ∀ i, t₀ i + 47749 ≤ t₀ (i+1)) (hn : n ≤ p7000)
+    (hr : t₀ n ≤ r + 47749) (hq : Hold M F D w A r q) (j : ℕ) :
     pile M F D w A t₀ n α.s ∣ zCoeff j q := by
   apply α.prod_dvd (Subset.refl _)
   intro p hp

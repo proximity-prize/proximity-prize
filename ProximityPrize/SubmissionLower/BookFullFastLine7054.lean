@@ -420,16 +420,16 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder
 
-def tax (k h : ℕ) := 47758+k*h
+def tax (k h : ℕ) := 47749+k*h
 def order (k e t r h : ℕ) := tax k h*r + spend (tax k h) (3*h) e t
 
 lemma order_iff {h k c t r : ℕ} :
     order k c t r h ≤ v ↔
-      (47758*(r:ℤ))+(k*r+3*t:ℤ)*h ≤ v ∧
-      (47758*(r+(t/c:ℕ):ℤ)) + ((k*r+3*t:ℤ)+((k:ℤ)-3*c)*(t/c:ℕ))*h ≤ v := by
-  have h₁ : 47758*(r:ℤ)+(k*r+3*t:ℤ)*h = (tax k h:ℤ)*r+3*h*t := by
+      (47749*(r:ℤ))+(k*r+3*t:ℤ)*h ≤ v ∧
+      (47749*(r+(t/c:ℕ):ℤ)) + ((k*r+3*t:ℤ)+((k:ℤ)-3*c)*(t/c:ℕ))*h ≤ v := by
+  have h₁ : 47749*(r:ℤ)+(k*r+3*t:ℤ)*h = (tax k h:ℤ)*r+3*h*t := by
     unfold tax;push_cast;ring
-  have h₂ : 47758*(r+(t/c:ℕ):ℤ) + ((k*r+3*t:ℤ)+((k:ℤ)-3*c)*(t/c:ℕ))*h =
+  have h₂ : 47749*(r+(t/c:ℕ):ℤ) + ((k*r+3*t:ℤ)+((k:ℤ)-3*c)*(t/c:ℕ))*h =
       (tax k h:ℤ)*r + 3*h*t + ((tax k h:ℤ)-3*h*c)*(t/c:ℕ) := by
     unfold tax;push_cast;ring
   rw [h₁,h₂]
@@ -491,12 +491,12 @@ def Price.value (p : Price) (h v : ℕ) := p.fixed+p.step*h-p.units*v
 def buy (D w S A B : ℕ) (ρ σ : ℤ) : Price :=
   let C := card D w
   let z := 3*((A:ℤ)+1)*(B+1)
-  ⟨z*net C (nodes D w S) 262144 S 178827 0 b7000,
+  ⟨z*net C (nodes D w S) 262144 S 178818 0 b7000,
     ((B:ℤ)+1)*ρ + ((A:ℤ)+1)*σ - z*12*C.degree,z*24*C.count⟩
 
 lemma buy_eq :
     (buy D w S A B ρ σ).value h v =
-      Band.ticket (card D w) (nodes D w S) 262144 S 178827 v (b7000+h) h A B ρ σ := by
+      Band.ticket (card D w) (nodes D w S) 262144 S 178818 v (b7000+h) h A B ρ σ := by
   simp only [Price.value,buy,Band.ticket,net]
   push_cast
   ring
@@ -504,7 +504,7 @@ lemma buy_eq :
 lemma Price.budget (hw : w ≤ D) (hs : 2*w ≤ S)
     (ha : Band.Earn D w g A ρ) (hb : Band.Earn D w f B σ)
     (hp : 0 < (buy D w S A B ρ σ).value h v) :
-    Contact.Budget h S 178827 (b7000+h) D w w (w/2) g f A B v := by
+    Contact.Budget h S 178818 (b7000+h) D w w (w/2) g f A B v := by
   rw [buy_eq,←nodes_eq,←card_eq hw] at hp
   exact Band.budget hw hs ha hb hp
 
@@ -582,7 +582,7 @@ lemma Ready.ok (d : Grid) (h : Ready.run d = true) : Ready d := by
 
 def Grid.price (d : Grid) (A B : ℕ) (ρ σ : ℤ) : Price :=
   let z := 3*((A:ℤ)+1)*(B+1)
-  ⟨z*net d.C d.F 262144 d.S 178827 0 b7000,
+  ⟨z*net d.C d.F 262144 d.S 178818 0 b7000,
     ((B:ℤ)+1)*ρ + ((A:ℤ)+1)*σ - z*12*d.C.degree,z*24*d.C.count⟩
 
 def Grid.plain (d : Grid) (A : ℕ) := 36*((A:ℤ)+1)*d.C.degree-3*d.C.loss
@@ -639,10 +639,10 @@ open Rect.Ladder
 open K1 (K)
 open Rect.Ladder.LocalCount
 open Rect.Ladder.Route
-variable {u₀ δ} {M₀ : P1.ModelAt 35561 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178827 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
   {π : Grid}
 
-structure Interval (M₀ : P1.ModelAt 35561 u₀ δ) (lo hi : ℕ) : Prop where
+structure Interval (M₀ : P1.ModelAt 35579 u₀ δ) (lo hi : ℕ) : Prop where
   low : 216 ≤ M₀.overhead
   high : M₀.overhead ≤ 3809
   base : lo ≤ M₀.overhead.toNat
@@ -658,7 +658,7 @@ structure Seed where
   upper : ℕ
 
 def Seed.depth (d : Seed) (k h : ℕ) :=
-  d.grid.S*178827+(k+1)*h*(d.grid.D+d.grid.w)
+  d.grid.S*178818+(k+1)*h*(d.grid.D+d.grid.w)
 
 def Seed.offer (d : Seed) (k : ℕ) :=
   d.grid.price d.a (k*d.a) (d.grid.plain d.a) ((k:ℤ)*d.grid.plain d.a)
@@ -667,8 +667,8 @@ def Seed.offer (d : Seed) (k : ℕ) :=
 structure Safe (d : Seed) (lo hi k : ℕ) : Prop where
   vl : d.lower < p7000
   vh : d.upper < p7000
-  bl : d.lower < d.grid.S*178827
-  bh : d.upper < d.grid.S*178827
+  bl : d.lower < d.grid.S*178818
+  bh : d.upper < d.grid.S*178818
   xl : d.depth k lo ≤ d.lower+p7000
   xh : d.depth k hi ≤ d.upper+p7000
   pl : 0 < (d.offer k).value lo d.lower
@@ -677,8 +677,8 @@ structure Safe (d : Seed) (lo hi k : ℕ) : Prop where
 def Safe.run (d : Seed) (lo hi k : ℕ) : Bool :=
   (((decide (d.lower < p7000) &&
     decide (d.upper < p7000)) &&
-    (decide (d.lower < d.grid.S*178827) &&
-    decide (d.upper < d.grid.S*178827))) &&
+    (decide (d.lower < d.grid.S*178818) &&
+    decide (d.upper < d.grid.S*178818))) &&
     ((decide (d.depth k lo ≤ d.lower+p7000) &&
     decide (d.depth k hi ≤ d.upper+p7000)) &&
     (decide (0 < (d.offer k).value lo d.lower) &&
@@ -691,8 +691,8 @@ lemma Safe.ok (d : Seed) (lo hi k : ℕ) (h : Safe.run d lo hi k = true) : Safe 
 
 variable {d : Seed}
 
-structure Stash (M₀ : P1.ModelAt 35561 u₀ δ) {Γ : Finset K}
-    (P : P1.FamilyAt 178827 M₀ Γ) (d : Seed) (lo hi k : ℕ) where
+structure Stash (M₀ : P1.ModelAt 35579 u₀ δ) {Γ : Finset K}
+    (P : P1.FamilyAt 178818 M₀ Γ) (d : Seed) (lo hi k : ℕ) where
   v : ℕ
   tiny : v < p7000
   span : Span lo hi M₀.overhead.toNat d.lower d.upper v
@@ -701,7 +701,7 @@ structure Stash (M₀ : P1.ModelAt 35561 u₀ δ) {Γ : Finset K}
 lemma Safe.width (hd : Safe d lo hi k) (hz : Span lo hi h d.lower d.upper v) :
     d.depth k h - v ≤ p7000 := by
   have key (i j : ℕ) : d.depth k i ≤ j+p7000 ↔
-      (↑d.grid.S:ℤ)*178827-p7000+((k+1:ℤ)*(d.grid.D+d.grid.w:ℤ))*i ≤ j := by
+      (↑d.grid.S:ℤ)*178818-p7000+((k+1:ℤ)*(d.grid.D+d.grid.w:ℤ))*i ≤ j := by
     unfold Seed.depth
     zify
     constructor <;> intro le <;> linarith

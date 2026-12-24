@@ -138,7 +138,7 @@ lemma graph_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
   rw [hw,one_mul]
   simpa using hcnt
 
-lemma graph_count {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
+lemma graph_count {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4527)
     {P : Cap4} (hc : Chamber4 P) (hu : 1 ≤ P.2.2.1)
     {R : Poly4} (hir : Irreducible R) (hR : HasCap4 R (P,0))

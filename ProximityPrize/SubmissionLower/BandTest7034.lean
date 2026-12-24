@@ -56,15 +56,15 @@ lemma through_ok {f : ℕ → Bool} {n : ℕ} (h : through f n = true) :
     exact ih h.2 i (by omega)
 
 def test4 (f g : ℤ → ℤ → ℤ) (l u : ℕ) : Bool :=
-  decide (g 3700 l < f 3700 l ∧ g 3700 u < f 3700 u ∧
-    g 4592 l < f 4592 l ∧ g 4592 u < f 4592 u)
+  decide (g 3720 l < f 3720 l ∧ g 3720 u < f 3720 u ∧
+    g 4612 l < f 4612 l ∧ g 4612 u < f 4612 u)
 
 lemma test4_ok {f g : ℤ → ℤ → ℤ} {l u : ℕ} (hf : Separated f) (hg : Separated g)
     (hc : test4 f g l u = true)
-    {h x : ℕ} (hh : 3700 ≤ h) (hh' : h ≤ 4592) (hl : l ≤ x) (hl' : x ≤ u) :
+    {h x : ℕ} (hh : 3720 ≤ h) (hh' : h ≤ 4612) (hl : l ≤ x) (hl' : x ≤ u) :
     g h x < f h x := by
   simp only [test4,decide_eq_true_eq] at hc
-  exact hf.above hg (a := 3700) (b := 4592) (c := l) (d := u)
+  exact hf.above hg (a := 3720) (b := 4612) (c := l) (d := u)
     (by omega) (by omega) (by omega) (by omega) hc
 
 def normalTest (w : SupportLine) (t : ℕ → ℤ) (i : ℕ) : Bool :=
@@ -82,7 +82,7 @@ def testPrice (B : Band) (a b : ℕ) (w : SupportLine) : Bool :=
   if B.bonus then
     decide (B.d ≤ 4 ∧ B.r = 1 ∧ 0 ≤ w.p ∧ 0 ≤ w.q) &&
     through (specialTest w t) (B.d+B.r) &&
-    (decide (B.hi + 2*4592 + 1 < 393213) || test4 f (richCost w) B.lo B.hi) &&
+    (decide (B.hi + 2*4612 + 1 < 393213) || test4 f (richCost w) B.lo B.hi) &&
     test4 f (fun _ => poorCost w) B.lo B.hi
   else
     decide (0 ≤ w.p ∧ w.q ≤ w.m) &&

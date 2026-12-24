@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.BookSpringForeign7059
+import ProximityPrize.SubmissionLower.BookSpringLocal7064
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -43,8 +43,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K1.K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K1.K} {γ : K1.K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -84,10 +84,55 @@ structure Iso where
 def Iso.block (z : Iso) : Cap4 := (z.j,2,1,2)
 def Iso.small (z : Iso) := scaleCap4 z.g z.block
 def Iso.big (z : Iso) := Slim.box z.D z.W
-def Iso.lam (z : Iso) (hi : ℕ) := lamMode1 178827 (131071+hi) z.big
-def Iso.K (z : Iso) (hi : ℕ) := Kcost1 178827 (131071+hi) z.big
+def Iso.lam (z : Iso) (hi : ℕ) := lamMode1 178818 (131071+hi) z.big
+def Iso.K (z : Iso) (hi : ℕ) := Kcost1 178818 (131071+hi) z.big
 
 open Koala7059.Spring (twice)
+
+
+/-- The last four digits of a carry the ordinary Motion threshold.
+Optional more significant blocks store the shorter step, slope and first-row step.
+All inequalities for both alternatives are checked independently below. -/
+def Iso.anchor (z : Iso) := z.a % 10000
+def Iso.early (z : Iso) := if z.a < 10000 then z.g else (z.a / 10000) % 10000
+def Iso.slope (z : Iso) := (z.a / 100000000) % 10000
+def Iso.first (z : Iso) := z.a / 1000000000000
+def Iso.leftD (z : Iso) := z.D+3-z.g*z.j
+def Iso.leftW (z : Iso) := z.W+2-z.g*2
+
+structure Reserve (z : Iso) : Prop where
+  early : z.early ≤ z.g
+  enough : 2*z.n < (z.early+1)*(z.j*z.early+2)
+  long : z.slope ≤ z.j*z.early
+  upper : 2*z.n < twice z.j z.early (z.slope+1)
+  small : z.leftD ≤ z.D
+  narrow : z.leftW ≤ z.W
+  fitD : z.leftD+z.g*z.j ≤ z.D+3
+  fitW : z.leftW+z.g*2 ≤ z.W+2
+  odd : z.leftW/2+z.g ≤ z.W/2+1
+  quote : Motion.LocalPair.Quote z.j z.leftD z.leftW z.slope (z.j*z.first) (2*z.first)
+
+def Reserve.run (z : Iso) : Bool :=
+  (decide (z.early ≤ z.g) && decide (2*z.n < (z.early+1)*(z.j*z.early+2))) &&
+  (decide (z.slope ≤ z.j*z.early) && decide (2*z.n < twice z.j z.early (z.slope+1))) &&
+  (decide (z.leftD ≤ z.D) && decide (z.leftW ≤ z.W)) &&
+  (decide (z.leftD+z.g*z.j ≤ z.D+3) && decide (z.leftW+z.g*2 ≤ z.W+2)) &&
+  (decide (z.leftW/2+z.g ≤ z.W/2+1) &&
+    Motion.LocalPair.run z.j z.leftD z.leftW z.slope (z.j*z.first) (2*z.first))
+
+lemma Reserve.ok {z : Iso} (h : Reserve.run z) : Reserve z := by
+  simp only [Reserve.run,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨⟨ha,hb⟩,hc,hd⟩,he,hf⟩,hg,hh⟩,hi,hj⟩ := h
+  exact ⟨ha,hb,hc,hd,he,hf,hg,hh,hi,Motion.LocalPair.ok hj⟩
+
+def Permit (z : Iso) := Motion.Offer z.d z.w z.n z.i z.u z.anchor ∧
+  (z.early = z.g ∨ Reserve z)
+def Permit.run (z : Iso) := Motion.purchase z.d z.w z.n z.i z.u z.anchor &&
+  (decide (z.early = z.g) || Reserve.run z)
+
+lemma Permit.ok {z : Iso} (h : Permit.run z) : Permit z := by
+  simp only [Permit.run,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at h
+  exact ⟨Motion.priced _ _ _ _ _ _ h.1,h.2.imp_right Reserve.ok⟩
 
 structure IsoOK (p : Panel) (hi w r : ℕ) (z : Iso) : Prop where
   large : 2 ≤ z.j
@@ -105,12 +150,12 @@ structure IsoOK (p : Panel) (hi w r : ℕ) (z : Iso) : Prop where
   deg : 64 ≤ z.D
   width : 2 ≤ z.W
   box : z.W ≤ z.D
-  co : Motion.Offer z.d z.w z.n z.i z.u z.a
+  co : Permit z
   baseD : z.d ≤ z.D
   baseW : z.w ≤ z.W
-  xfit : z.d+z.g*z.j ≤ z.D+3
-  yfit : z.w+z.g*2 ≤ z.W+2
-  zfit : z.w/2+z.g ≤ z.W/2+1
+  xfit : z.d+z.early*z.j ≤ z.D+3
+  yfit : z.w+z.early*2 ≤ z.W+2
+  zfit : z.w/2+z.early ≤ z.W/2+1
   guard : 1000*z.lam hi < 129*p7000
   size : z.n < p7000
   coast : p.triple ≤ w*z.n
@@ -132,12 +177,12 @@ def IsoOK.run (p : Panel) (hi w r : ℕ) (z : Iso) : Bool :=
     (((decide (64 ≤ z.D) &&
     (decide (2 ≤ z.W) &&
     decide (z.W ≤ z.D))) &&
-    (Motion.purchase z.d z.w z.n z.i z.u z.a &&
+    (Permit.run z &&
     (decide (z.d ≤ z.D) &&
     decide (z.w ≤ z.W)))) &&
-    ((decide (z.d+z.g*z.j ≤ z.D+3) &&
-    (decide (z.w+z.g*2 ≤ z.W+2) &&
-    decide (z.w/2+z.g ≤ z.W/2+1))) &&
+    ((decide (z.d+z.early*z.j ≤ z.D+3) &&
+    (decide (z.w+z.early*2 ≤ z.W+2) &&
+    decide (z.w/2+z.early ≤ z.W/2+1))) &&
     ((decide (1000*z.lam hi < 129*p7000) &&
     decide (z.n < p7000)) &&
     (decide (p.triple ≤ w*z.n) &&
@@ -146,7 +191,7 @@ def IsoOK.run (p : Panel) (hi w r : ℕ) (z : Iso) : Bool :=
 lemma IsoOK.ok (p : Panel) (hi w r : ℕ) (z : Iso) (h : IsoOK.run p hi w r z = true) : IsoOK p hi w r z := by
   simp only [IsoOK.run,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨⟨large,⟨dCap,wCap⟩⟩,⟨gpos,⟨gcap,glim⟩⟩⟩,⟨⟨small,⟨step,steps⟩⟩,⟨space,⟨bound,gain⟩⟩⟩⟩,⟨⟨⟨deg,⟨width,box⟩⟩,⟨co,⟨baseD,baseW⟩⟩⟩,⟨⟨xfit,⟨yfit,zfit⟩⟩,⟨⟨guard,size⟩,⟨coast,pos⟩⟩⟩⟩⟩ := h
-  exact ⟨large,dCap,wCap,gpos,gcap,glim,small,step,steps,space,bound,gain,deg,width,box,Motion.priced _ _ _ _ _ _ co,baseD,baseW,xfit,yfit,zfit,guard,size,coast,pos⟩
+  exact ⟨large,dCap,wCap,gpos,gcap,glim,small,step,steps,space,bound,gain,deg,width,box,Permit.ok co,baseD,baseW,xfit,yfit,zfit,guard,size,coast,pos⟩
 
 end Route
 
@@ -198,8 +243,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K1.K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K1.K} {γ : K1.K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -245,15 +290,53 @@ def IsoOK.compress (v : IsoOK p hi w r z) (h : Holds p R₀) (hr : r < p7000) :
   intro i f hf
   exact ⟨p.a,p.b,(h.size _ _ hf).mono ⟨v.placed,le_rfl⟩ le_rfl⟩
 
+
 theorem IsoOK.reduction (v : IsoOK p hi w r z) : StrongFit z.small z.big z.n := by
   have hb := v.baseW
   have hy := v.yfit
   have hz := v.zfit
-  refine v.co.fit (v.baseD.trans_lt v.small) ?_ (chamber4_scale v.src _) ?_
-  · simp only [leCap4,Slim.box,Iso.big]
-    exact ⟨v.baseD,hb,by omega,hb⟩
-  · simp only [leCap4,addCap4,Slim.box,Iso.big,Iso.small,Iso.block,scaleCap4]
-    exact ⟨v.xfit,hy,by omega,by omega⟩
+  have fast : StrongFit (scaleCap4 z.early z.block) z.big z.n := by
+    refine v.co.1.fit (v.baseD.trans_lt v.small) ?_ (chamber4_scale v.src _) ?_
+    · simp only [leCap4,Slim.box,Iso.big]
+      exact ⟨v.baseD,hb,by omega,hb⟩
+    · simp only [leCap4,addCap4,Slim.box,Iso.big,Iso.block,scaleCap4]
+      exact ⟨v.xfit,hy,by omega,by omega⟩
+  rcases v.co.2 with heq|hR
+  · rw [heq] at fast
+    exact fast
+  constructor
+  intro u del M κ D C hf hv he hu ho
+  by_cases h0 : Cover (scaleCap4 z.early z.block) (C.map toPoly3Z)
+  · exact fast.certify hf hv he hu h0
+  by_cases hp : PricedCurve M z.big C
+  · exact ⟨C,z.big,rfl,hp,hv.cap,hv.price⟩
+  have := he.finite
+  have hbound := (Nat.mul_le_mul_left z.j hR.early).trans v.gcap
+  have hpos : 1 ≤ z.j*z.early := by
+    have h1 := hR.enough
+    have h2 := v.large
+    have h3 : 0 < z.early := by
+      by_contra! hn
+      have he0 : z.early = 0 := by omega
+      rw [he0] at h1
+      have hn' := he.positive.trans (Nat.cast_le.mp (he.price.trans hu))
+      simp only [mul_zero,zero_add,one_mul] at h1
+      omega
+    exact Nat.mul_pos (by omega) h3
+  have ha : Koala7059.Spring.alone (C.map toPoly3Z) (z.j*z.early) := by
+    intro g hg hgp
+    by_contra hne
+    exact hp (hf.short hv hpos (hbound.trans_lt v.small) hbound hg hne hgp)
+  have hs := Koala7059.Spring.sparse v.large (hR.early.trans_lt v.glim) ha he.maximal
+    (Nat.cast_le.mp (he.price.trans hu)) hR.long hR.enough hR.upper h0
+  have hleft : leCap4 (Slim.box z.leftD z.leftW) z.big :=
+    ⟨hR.small,hR.narrow,Nat.div_le_div_right hR.narrow,hR.narrow⟩
+  obtain ⟨g,hg,hgc,hh⟩ := hR.quote.take hs (hR.small.trans_lt v.small) hleft hf hv he hp
+  refine hf.offer hv he (hh.finish he.prime hg hgc (chamber4_scale v.src _) ho ?_)
+  have hw := hR.fitW
+  have hw' := hR.odd
+  simp only [leCap4,addCap4,Slim.box,Iso.big,Iso.small,Iso.block,scaleCap4]
+  exact ⟨hR.fitD,hw,by omega,by omega⟩
 
 abbrev IsoOK.last (v : IsoOK p hi w r z) := panel z.D z.W 1 0 v.box
 
@@ -323,8 +406,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K1.K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K1.K} {γ : K1.K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -350,7 +433,7 @@ open Koala7014.CascadePair (lamMode1_mono_k Kcost1_mono_k)
 variable {z : Iso} {hi : ℕ}
 
 lemma IsoOK.guardM (v : IsoOK p hi w r z) (hs : M.overhead.toNat ≤ hi) :
-    1000*lamMode1 178827 (131071+M.overhead.toNat) z.big < 129*p7000 ∧
+    1000*lamMode1 178818 (131071+M.overhead.toNat) z.big < 129*p7000 ∧
     Rect.cost M z.big ≤ (z.K hi:ℚ)/10000 := by
   have hk := Nat.add_le_add_left hs 131071
   refine ⟨(Nat.mul_le_mul_left 1000 (lamMode1_mono_k hk)).trans_lt v.guard,?_⟩
@@ -431,8 +514,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K1.K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K1.K} {γ : K1.K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -487,9 +570,9 @@ def Suite.den (s : Suite) := 10000*s.w₃
 def Suite.dmax (s : Suite) := s.p.quad 0 / (s.eta * p7000)
 def Suite.windL (s : Suite) := 2 * ((3 * s.dmax + 1) / 2)
 def Suite.windLam (s : Suite) (hi : ℕ) :=
-  lamMode1 178827 (131071 + hi) (Slim.box s.windL s.windL)
+  lamMode1 178818 (131071 + hi) (Slim.box s.windL s.windL)
 def Suite.windK (s : Suite) (hi : ℕ) :=
-  Kcost1 178827 (131071 + hi) (Slim.box s.windL s.windL)
+  Kcost1 178818 (131071 + hi) (Slim.box s.windL s.windL)
 
 structure BaseOK (s : Suite) : Prop where
   ep : 0 < s.p.e
@@ -651,8 +734,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K1.K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K1.K} {γ : K1.K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -790,8 +873,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K1.K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K1.K} {γ : K1.K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -908,8 +991,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K1.K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K1.K} {γ : K1.K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -990,7 +1073,7 @@ lemma Sound.wind_ok (u : Sound s hi) (hs : M.overhead.toNat ≤ hi) :
       rw [mul_comm]
       exact Nat.lt_mul_div_succ (s.p.quad 0) hpos
     have hhk := Nat.add_le_add_left hs 131071
-    have hlamM : 1000 * lamMode1 178827 (131071 + M.overhead.toNat) (Slim.box s.windL s.windL) < 129 * p7000 :=
+    have hlamM : 1000 * lamMode1 178818 (131071 + M.overhead.toNat) (Slim.box s.windL s.windL) < 129 * p7000 :=
       (Nat.mul_le_mul_left 1000 (lamMode1_mono_k hhk)).trans_lt hlam
     have hKM : Rect.cost M (Slim.box s.windL s.windL) ≤ (s.windK hi : ℚ) / 10000 :=
       div_le_div_of_nonneg_right (Nat.cast_le.mpr (Kcost1_mono_k hhk hlam)) (by norm_num)
@@ -1100,8 +1183,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K1.K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K1.K} {γ : K1.K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)

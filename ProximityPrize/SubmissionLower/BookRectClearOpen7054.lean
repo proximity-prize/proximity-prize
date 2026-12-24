@@ -136,7 +136,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -420,7 +420,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -567,7 +567,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -685,7 +685,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingDenseDeriv : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -779,7 +779,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingDenseSteps : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -829,7 +829,7 @@ lemma iterateD_smul (w : List (Fin 5)) (k : BaseField) (p : Jets5) :
   induction w <;> simp only [iterateD, *]
   simp [MvPolynomial.smul_eq_C_mul,Derivation.leibniz]
 
-def dense (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ)
+def dense (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
     (A : Finset K) (C : Class4) (b e m : ℕ) : System where
   carrier := {f | Size f C b ∧ ∀ γ ∈ A, ∀ w, wordWt e w ≤ m →
     iterateD w (pack BaseField f) ∈ liftIdeal (mark M F γ)}
@@ -861,7 +861,7 @@ lemma dense.shift (hf : f ∈ dense M F A C b e m) (h : n + wordWt e w ≤ m) :
   rw [packed_partials,←iterateD_append]
   exact hf.2 γ hγ _ (by rw [wordWt_append];omega)
 
-def weightedRamp (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ)
+def weightedRamp (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
     (A : Finset K) (C : Class4) (b e m : ℕ)
     (h : ¬baseOf (dense M F A C b e m) ⊥) : Ramp where
   floor := fun j => dense M F A C b e (m-j)
@@ -915,7 +915,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingDenseOrder : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -990,7 +990,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingDenseCharge : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 

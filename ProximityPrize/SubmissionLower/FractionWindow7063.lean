@@ -69,7 +69,7 @@ lemma PropagatesFrac.word (hP : PropagatesFrac z σ ss tt m q) (w : List (Fin 5)
     have he : wordWtFrac ss tt (i::w) = stepWtFrac ss tt i + wordWtFrac ss tt w := by simp [wordWtFrac]
     exact (hw (n:=stepWtFrac ss tt i+n) (by omega)).down i le_rfl
 
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
   {γ : K} {A : Finset K}
 
 lemma PropagatesFrac.here (hP : PropagatesFrac (M.label γ) (F.scalar γ) ss tt m q) :
@@ -113,14 +113,14 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7000.IsolatedJet22J (p7000)
 open Koala7054.Columns
 
-theorem rounded_windowFrac {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178827 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
+theorem rounded_windowFrac {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178818 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
     {D w S A B g f v ss tt : ℕ}
     (ht : 0 < tt)
-    (hprice : (47758+M.overhead.toNat)*tt ≤ ss*(3*M.overhead.toNat))
+    (hprice : (47749+M.overhead.toNat)*tt ≤ ss*(3*M.overhead.toNat))
     (hm : (3*M.overhead.toNat)*m ≤ v)
-    (hv : v < S*178827+2*M.overhead.toNat*(D+w))
-    (hp : Budget M.overhead.toNat S 178827 (b7000+M.overhead.toNat) D w w (w/2)
+    (hv : v < S*178818+2*M.overhead.toNat*(D+w))
+    (hp : Budget M.overhead.toNat S 178818 (b7000+M.overhead.toNat) D w w (w/2)
       g f A B (v)) :
     Window (denseFrac M F Γ (cap4OfRow D w w (w/2), A) B ss tt (tt*m)) g f := by
   set h := M.overhead.toNat
@@ -142,7 +142,7 @@ theorem rounded_windowFrac {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
     dsimp only [liftPoly, nodeL, wordL]
     rw [Polynomial.eval_map_apply, (F.mark γ hγ).scalar_hits j hj]
 
-  obtain ⟨P,hpne,hamb,hphys,h0,h1⟩ := two_donor hhlo hhhi Dpole Crt wordL S 178827
+  obtain ⟨P,hpne,hamb,hphys,h0,h1⟩ := two_donor hhlo hhhi Dpole Crt wordL S 178818
     (b7000+h) D w w (w/2) g f A B (v) hp
   have hall (a : ℕ) (ha : a ≤ g) (b : ℕ) (hb : b ≤ f) :
       sourceToPoly5 (mixed a b P) ∈ denseFrac M F Γ (cap4OfRow D w w (w/2), A) B ss tt (tt*m) := by
@@ -151,7 +151,7 @@ theorem rounded_windowFrac {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
     apply dense_of_orderFrac ⟨hdeg,hcap⟩
     intro γ hγ i j d hd
     have hk : b7000 = 131071 := rfl
-    apply two_order (τ:=47758+h) (v:=v) hamb (by omega) (by omega) hphys
+    apply two_order (τ:=47749+h) (v:=v) hamb (by omega) (by omega) hphys
       (hdeg_mark γ hγ) (F.mark γ hγ).bad.support (F.mark γ hγ).bad.agreement
       (hhits_mark γ hγ) (hres γ hγ) hnode h0 h1 ha hb
     · omega

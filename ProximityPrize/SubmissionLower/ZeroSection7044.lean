@@ -62,7 +62,7 @@ open scoped Classical
 noncomputable section
 
 open Koala7014.CascadePair.Surface (md nn md_scale md_add md_rays swap md_mono)
-lemma zero_section {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
+lemma zero_section {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4527)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)

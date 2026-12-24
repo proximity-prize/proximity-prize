@@ -25,8 +25,8 @@ open Koala7054.Layer
 variable {D w q k s b r a τ x M u : ℕ}
 variable {F G : ℕ → ℤ} {m j i l y n h z p v c t g ξ : ℕ} {d e H W : ℤ}
 variable {lo hi x₀ x₁ h₀ h₁ f N A B S : ℕ} {ρ σ : ℤ}
-variable {u₀ δ} {M₀ : P1.ModelAt 35561 u₀ δ} {Γ : Finset K}
-  {P : P1.FamilyAt 178827 M₀ Γ} {π : Grid}
+variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K}
+  {P : P1.FamilyAt 178818 M₀ Γ} {π : Grid}
 
 
 open Koala7000.StaticSurface (exactCap4)
@@ -35,8 +35,8 @@ variable {d₁ d₂ : Seed} {s₂ : Strip} {r₁ r₂ : ℕ} {A₀ B₀ : Finset
 variable {d fseed : Seed} {L : Cap4} {loss : ℤ}
 
 structure PreparedSemantic (s : Suite) (lo hi ss tt : ℕ) : Prop where
-  count : ∀ {u δ} {M : P1.ModelAt 35561 u δ} {Γ : Finset K}
-    {P : P1.FamilyAt 178827 M Γ} {A : Finset K} {c L : Cap4}
+  count : ∀ {u δ} {M : P1.ModelAt 35579 u δ} {Γ : Finset K}
+    {P : P1.FamilyAt 178818 M Γ} {A : Finset K} {c L : Cap4}
     {f y : Poly5} {m n a b : ℕ},
     (rule : IsolatedJet22JSpec7014) → Interval M lo hi →
     Fits s.p c L a b m n → A ⊆ Γ →
@@ -50,7 +50,7 @@ def LeafSemantic (x y : Box) (d₁ d₂ : Seed) (lo hi ss tt r₁ r₂ N : ℕ) 
 
 lemma layerGrantFrac (hq : Hold M₀ P D w A r g₀) (hΔ : A₀ ⊆ Γ)
     (hg : ∀ γ ∈ A₀, clear M₀ P g₀ γ) (htt : 0 < tt)
-    (hprice : 47758*tt ≤ ss*(3*M₀.overhead.toNat))
+    (hprice : 47749*tt ≤ ss*(3*M₀.overhead.toNat))
     (hb : (3*M₀.overhead.toNat)*m ≤ r) :
     GrantFrac M₀ P A₀ (Slim.box D w) A 0 ss tt m (Polynomial.C g₀) := by
   refine ⟨⟨⟨by simp,?_⟩,?_⟩,fun _ hγ => bright (hg _ hγ)⟩
@@ -59,14 +59,14 @@ lemma layerGrantFrac (hq : Hold M₀ P D w A r g₀) (hΔ : A₀ ⊆ Γ)
     | zero => rw [Polynomial.coeff_C_zero];exact hq.cap
     | succ j => simp [HasCap4]
   intro γ hγ l hl
-  have h0 : reserve (liftIdeal (mark M₀ P γ)) 47758 (3*M₀.overhead.toNat)
+  have h0 : reserve (liftIdeal (mark M₀ P γ)) 47749 (3*M₀.overhead.toNat)
       (3*M₀.overhead.toNat*m) (base g₀) :=
     fun a b d hd => hq.deep γ (hΔ hγ) a b d (hd.trans hb)
   exact (h0.changeFrac htt hprice).uniformFrac l hl
 
 lemma withinGrantFrac {f : Stash M₀ P d₂ lo hi 1} (hf : Within f s₂)
     (hs : s₂.run = true) (hA : A₀ ⊆ Γ) (ha : ∀ γ ∈ A₀, f.split.good r₂ γ)
-    (htt : 0 < tt) (hprice : (47758+M₀.overhead.toNat)*tt ≤ ss*(3*M₀.overhead.toNat))
+    (htt : 0 < tt) (hprice : (47749+M₀.overhead.toNat)*tt ≤ ss*(3*M₀.overhead.toNat))
     (he : enough d₂ lo hi 1 r₂ i n = true) :
     GrantFrac M₀ P A₀ s₂.base.cap d₂.a (1*d₂.a) ss tt n f.split.f := by
   obtain ⟨x,hx,hc,_,_⟩ := hf.choose hs
@@ -91,8 +91,8 @@ theorem pieceStripSemantic (h : testStripSemantic d₁ d₂ s₂ lo hi ss tt r�
   simp only [Range.ready,Bool.and_eq_true,decide_eq_true_eq] at hr
   obtain ⟨⟨⟨⟨⟨⟨x₁,x₂⟩,⟨y₁,y₂⟩⟩,⟨⟨aq,af⟩,bf⟩⟩,⟨⟨ht,hm'⟩,hn'⟩⟩,⟨hc,hd⟩⟩,hn⟩ := hr
   have price := hprice.price hm.base
-  have price0 : 47758*tt ≤ ss*(3*M₀.overhead.toNat) :=
-    (Nat.mul_le_mul_right tt (Nat.le_add_right 47758 _)).trans price
+  have price0 : 47749*tt ≤ ss*(3*M₀.overhead.toNat) :=
+    (Nat.mul_le_mul_right tt (Nat.le_add_right 47749 _)).trans price
   have hu0 := use_now hm hc
   unfold spend at hu0
   have hu := layerGrantFrac hq hA hvq hprice.pos price0 (by omega : 3*M₀.overhead.toNat*m ≤ r₁)

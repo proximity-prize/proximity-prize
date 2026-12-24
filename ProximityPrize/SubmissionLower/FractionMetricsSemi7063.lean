@@ -42,8 +42,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -74,7 +74,7 @@ structure WallSemi (R₀ : Ramp) (m ss tt d b i : ℕ) where
   pair : PairCap bar index
   low : 10001*ss^2*tt*mu ≤ 10000*((semiGap ss tt i 0)*(semiGap ss tt i d)*(semiGap ss tt i b))
   short : area bar < (mu:ℚ) * (p7000 * (2*index:ℚ))
-  exclude : ∀ {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ} {W : Ideal Poly5} {Δ : Finset K},
+  exclude : ∀ {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ} {W : Ideal Poly5} {Δ : Finset K},
     DeepFrac R₀ ss tt m → W.IsPrime → d5 W = 2 → baseOf (R₀.floor i) W → Good R₀ d b W → 1 < Δ.card →
     (∀ γ ∈ Δ, W ≤ mark M F γ) → graph parameter ∉ W
 
@@ -96,7 +96,7 @@ lemma WallSemi.clear (h : WallSemi R₀ m ss tt d b i) (hh : DeepFrac R₀ ss tt
     exact (ha.2.raise h.late le_rfl) _ hQ hg h₃ hb
   exact h.exclude hh hQ h2 hb (ha.along hg) hc
     (fun γ hγ => hg.trans (hon γ hγ)) (graph_mem _ _)
-structure MetricSemi (R₀ : Ramp) (M : P1.ModelAt 35561 u del) (R : Ledger)
+structure MetricSemi (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (R : Ledger)
     (m ss tt n d b : ℕ) where
   limit : Bounds
   j : ℕ
@@ -159,7 +159,7 @@ lemma MetricSemi.convert (h : MetricSemi R₀ M R m ss tt n d b) (hcvt : Exchang
 
 
 
-structure SharedMetricSemi (R₀ : Ramp) (M : P1.ModelAt 35561 u del) (S : Ledger)
+structure SharedMetricSemi (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (S : Ledger)
     (m ss tt n d b : ℕ) where
   orig : Ledger
   cost : MetricSemi R₀ M orig m ss tt n d b
@@ -180,7 +180,7 @@ lemma SharedMetricSemi.put (h : SharedMetricSemi R₀ M R m ss tt n d b)
     ((filter_subset _ _).trans hs) ?_ ?_ hc
   · exact fun _ hγ => (mem_filter.mp hγ).2.1
   · exact fun _ hγ => ha _ (mem_filter.mp hγ).1
-structure ColumnMetricSemi (R₀ : Ramp) (M : P1.ModelAt 35561 u del) (R : Ledger)
+structure ColumnMetricSemi (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (R : Ledger)
     (m ss tt n d b : ℕ) where
   limit : Bounds
   j : ℕ

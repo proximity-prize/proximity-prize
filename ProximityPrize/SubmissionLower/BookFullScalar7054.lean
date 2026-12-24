@@ -332,8 +332,8 @@ lemma scalar_degs {f : Poly4} (hf : Irreducible f) (h1 : f.degreeOf 1 = 0)
   · refine hl.trans_eq ?_
     simp [I4,UClass4,J0Class4,plain,ray2,M4,M4Z,cap4Z,mul_comm]
 
-lemma scalar_vanish {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178827 M Γ) (γ : K) (P : Poly4) :
+lemma scalar_vanish {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178818 M Γ) (γ : K) (P : Poly4) :
     MvPolynomial.eval (filteredJet false false M F γ) P =
       MvPolynomial.eval (jetPoint M F γ) (scalarMap P) := by
   induction P using MvPolynomial.induction_on with
@@ -345,14 +345,14 @@ lemma scalar_vanish {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
     fin_cases k <;> simp [scalarMap] <;> rfl
 
 /-- A plane equation with two marked values allows a pure Y window. -/
-theorem bound_scalar {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178827 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem bound_scalar {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178818 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
     {f : Poly4} (hf : Irreducible f) (h1 : f.degreeOf 1 = 0) (h2 : f.degreeOf 2 = 0)
     {n : ℕ} (hn : 1 ≤ n) (hfn : f.degreeOf 0 ≤ n) (hsmall : n < p7000)
-    (heps : 1000 * lamMode1 178827 (131071 + M.overhead.toNat) (plain n) < 129 * p7000)
+    (heps : 1000 * lamMode1 178818 (131071 + M.overhead.toNat) (plain n) < 129 * p7000)
     {Δ : Finset K} (hs : Δ ⊆ Γ) (ht : 1 < Δ.card)
     (hv : ∀ γ ∈ Δ, MvPolynomial.eval (jetPoint M F γ) f = 0) :
-    10000 * (Δ.card : ℚ) ≤ (Kcost1 178827 (131071 + M.overhead.toNat) (plain n) : ℚ) *
+    10000 * (Δ.card : ℚ) ≤ (Kcost1 178818 (131071 + M.overhead.toNat) (plain n) : ℚ) *
       (n * (f.degreeOf 3 : ℚ)) := by
   have hfix := scalar_fixed h1 h2
   have hp := onPlane_fixed h2
@@ -565,14 +565,14 @@ theorem projection {C : Ideal Poly4} (hC : C.IsPrime) (hd : DimLE4 C 1)
 
 /-- The branch count on any irreducible curve with two or more marked points.
 There are no hypotheses on the degrees of equations isolating the curve. -/
-theorem curve_count {u del} (M : P1.ModelAt 35561 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178827 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem curve_count {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178818 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
     {C : Ideal Poly4} (hC : C.IsPrime) (hd : DimLE4 C 1)
     {n : ℕ} (hn : 1 ≤ n) (hU : curveDeg4 C UClass4 ≤ (n : ℚ)) (hsmall : n < p7000)
-    (heps : 1000 * lamMode1 178827 (131071 + M.overhead.toNat) (plain n) < 129 * p7000)
+    (heps : 1000 * lamMode1 178818 (131071 + M.overhead.toNat) (plain n) < 129 * p7000)
     {Δ : Finset K} (hs : Δ ⊆ Γ) (ht : 1 < Δ.card)
     (hv : ∀ γ ∈ Δ, C ≤ pointKer4 (jetPoint M F γ)) :
-    10000 * (Δ.card : ℚ) ≤ (Kcost1 178827 (131071 + M.overhead.toNat) (plain n) : ℚ) *
+    10000 * (Δ.card : ℚ) ≤ (Kcost1 178818 (131071 + M.overhead.toNat) (plain n) : ℚ) *
       (n * curveDeg4 C Y0Class4) := by
   obtain ⟨a,ha,b,hb,hab⟩ := Finset.one_lt_card.mp ht
   have hz := coordinate_free hC (hv a ha) (hv b hb)
@@ -625,7 +625,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -652,11 +652,11 @@ local instance rtValueRate : CommRing Poly5 := inferInstance
 
 
 /-- Count on the plane image, billing the Y degree in slot four. -/
-structure ValueRate (D : Bounds) (M : P1.ModelAt 35561 u del) (κ : ℚ) (n : ℕ) : Prop where
+structure ValueRate (D : Bounds) (M : P1.ModelAt 35579 u del) (κ : ℚ) (n : ℕ) : Prop where
   pos : 1 ≤ n
   small : n < p7000
-  eps : 1000 * lamMode1 178827 (131071 + M.overhead.toNat) (Value.plain n) < 129 * p7000
-  rate : (Kcost1 178827 (131071 + M.overhead.toNat) (Value.plain n) : ℚ) * n ≤
+  eps : 1000 * lamMode1 178818 (131071 + M.overhead.toNat) (Value.plain n) < 129 * p7000
+  rate : (Kcost1 178818 (131071 + M.overhead.toNat) (Value.plain n) : ℚ) * n ≤
     10000 * κ * (D.c 4).1.1
 
 lemma ValueRate.use (h : ValueRate D M κ n) (ho : RateOK D κ) (hm : RangeOK M)
@@ -766,7 +766,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -794,7 +794,7 @@ local instance rtValuePort : CommRing Poly5 := inferInstance
 
 variable {R₀ : Ramp} {π : Pilot R₀ n} {R : Ledger}
 
-structure ValuePort (R₀ : Ramp) (M : P1.ModelAt 35561 u del) (R : Ledger) where
+structure ValuePort (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (R : Ledger) where
   limit : Bounds
   barrier : Bounds
   j : ℕ
@@ -826,8 +826,8 @@ lemma ValuePort.count (h : ValuePort R₀ M R) (hm : RangeOK M)
   value_price h.rate hp.prime hp.bound hg hp.dim h.pay hm h.value
     (fun _ hv => h.ceil.fiber hp ht hg h.cut hv) hs hon
 
-def largePort (π : Pilot R₀ n) (m w : ℕ) (A : Finset K) (M : P1.ModelAt 35561 u del)
-    {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ) (γ : K) :=
+def largePort (π : Pilot R₀ n) (m w : ℕ) (A : Finset K) (M : P1.ModelAt 35579 u del)
+    {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ) (γ : K) :=
   ∃ W, Port π m W ∧ W ≤ mark M F γ ∧ w ≤ times3 π W ∧
     1 < (A.filter (fun z => W ≤ mark M F z)).card
 

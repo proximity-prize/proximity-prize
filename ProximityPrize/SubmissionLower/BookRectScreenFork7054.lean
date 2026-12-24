@@ -135,7 +135,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingScreenFree : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -455,7 +455,7 @@ lemma Level.cross {t : ℕ} (h : Level D (yard t)) (hd : DimLE4 S 2) (hl : Bound
       swap S (scaleClass4 t UClass4) J0Class4,md_scale hd chamber4_J0 chamber4_U]
   linarith only [nn hd J0Class4 J0Class4,nn hd (scaleClass4 t UClass4) (scaleClass4 t UClass4)]
 
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {Δ : Finset K} {H : ℕ} {E : Bounds}
 theorem Level.invoice (h : Level D unitClass4) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
     (hp : S.IsPrime) (hd : DimLE4 S 2 ∧ ¬DimLE4 S 1) (hl : Bound (locus parameter S) 2)
@@ -731,8 +731,8 @@ local instance : CommRing Poly5 := inferInstance
 open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 open MvPolynomial
-variable {W : Ideal Poly5} {D : Bounds} {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ : Finset K}
+variable {W : Ideal Poly5} {D : Bounds} {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ : Finset K}
 
 def Horizon (D : Bounds) :=
   ∀ i ∈ ({2,3,4} : Finset (Fin 5)), D.c i = unitClass4 ∧ D.b i = 1
@@ -924,8 +924,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 def walk2 (π : Pilot R₀ n) := [π.move,π.move]
 def times2 (π : Pilot R₀ n) (W : Ideal Poly5) := visit W (walk2 π) ⊥

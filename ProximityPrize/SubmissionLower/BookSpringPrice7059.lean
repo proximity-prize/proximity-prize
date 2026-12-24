@@ -45,8 +45,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -57,14 +57,14 @@ variable {c x L : Cap4} {P : Ideal Poly3Z} {C : Ideal Poly4}
 open Koala7014.IsolatedJet22J (Kcost1 lamMode1)
 open Value
 
-lemma Kcost_mono (hlam : lamMode1 178827 k c ≤ lamMode1 178827 k L)
-    (hguard : 1000 * lamMode1 178827 k L < 129 * p7000) :
-    Kcost1 178827 k c ≤ Kcost1 178827 k L := by
+lemma Kcost_mono (hlam : lamMode1 178818 k c ≤ lamMode1 178818 k L)
+    (hguard : 1000 * lamMode1 178818 k L < 129 * p7000) :
+    Kcost1 178818 k c ≤ Kcost1 178818 k L := by
   unfold Kcost1
   dsimp only
   set D : ℕ := 129 * p7000
-  set n1 : ℕ := D - 1000 * lamMode1 178827 k c
-  set n2 : ℕ := D - 1000 * lamMode1 178827 k L
+  set n1 : ℕ := D - 1000 * lamMode1 178818 k c
+  set n2 : ℕ := D - 1000 * lamMode1 178818 k L
   have hn_le : n2 ≤ n1 := Nat.sub_le_sub_left (Nat.mul_le_mul_left 1000 hlam) D
   have hn2_pos : 0 < n2 := Nat.sub_pos_of_lt hguard
   have hn1_pos : 0 < n1 := lt_of_lt_of_le hn2_pos hn_le
@@ -98,7 +98,7 @@ lemma Kcost_mono (hlam : lamMode1 178827 k c ≤ lamMode1 178827 k L)
   have hsub : 40000 * D * (D + n1) + n1 * n1 - 1 = 40000 * D * (D + n1) + (n1 * n1 - 1) := by omega
   rw [hsub, mul_comm (n1 * n1) q2]; exact Nat.add_le_add_right hmul2 (n1 * n1 - 1)
 lemma line_fee (hlo : 1 ≤ n) (hhi : n < p7000)
-    (hguard : 1000 * lamMode1 178827 (131071+M.overhead.toNat) (plain n) < 129 * p7000)
+    (hguard : 1000 * lamMode1 178818 (131071+M.overhead.toNat) (plain n) < 129 * p7000)
     (hp : C.IsPrime) (hd : DimLE4 C 1)
     (hz : ∀ p : Polynomial BaseField, p ≠ 0 → Polynomial.aeval (MvPolynomial.X 3) p ∉ C)
     (hy : ∀ p : Polynomial BaseField, p ≠ 0 → Polynomial.aeval (MvPolynomial.X 0) p ∉ C)
@@ -123,13 +123,13 @@ lemma line_fee (hlo : 1 ≤ n) (hhi : n < p7000)
 
 open Koala7014.IsolatedJet22J (n7014)
 lemma plain_lam (hc : Chamber4 L) (hl : n ≤ L.1) :
-    lamMode1 178827 k (plain n) ≤ lamMode1 178827 k L := by
+    lamMode1 178818 k (plain n) ≤ lamMode1 178818 k L := by
   simp only [lamMode1,plain,Nat.sub_zero,mul_zero,add_zero]
-  have h1 : n7014+k-2*178827 ≤ k := by unfold n7014;omega
+  have h1 : n7014+k-2*178818 ≤ k := by unfold n7014;omega
   have h2 : L.2.1 ≤ L.1 := hc.2.1
-  have h3 := Nat.mul_le_mul_left (n7014+k-2*178827) hl
+  have h3 := Nat.mul_le_mul_left (n7014+k-2*178818) hl
   have h4 := Nat.mul_le_mul_right L.2.1 h1
-  have h5 := congrArg (fun u => (n7014+k-2*178827)*u) (Nat.sub_add_cancel h2)
+  have h5 := congrArg (fun u => (n7014+k-2*178818)*u) (Nat.sub_add_cancel h2)
   dsimp at h5
   rw [mul_add] at h5
   rw [←h5] at h3
@@ -205,8 +205,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -223,7 +223,7 @@ lemma FiniteAt.maximal (h : FiniteAt C) : (C.map toPoly3Z).IsMaximal := by
 open Koala7059.Spring (Estimate)
 
 structure StrongFit (c L : Cap4) (n : ℕ) : Prop where
-  certify : ∀ {u del} {M : P1.ModelAt 35561 u del} {κ : ℚ} {D : Bounds} {C : Ideal Poly4},
+  certify : ∀ {u del} {M : P1.ModelAt 35579 u del} {κ : ℚ} {D : Bounds} {C : Ideal Poly4},
     Several C → Valid D M κ L → FiniteAt C → curveDeg4 C UClass4 ≤ (n:ℚ) →
     Slim.Cover c (C.map toPoly3Z) → Eligible D M κ (locus parameter C)
 
@@ -330,8 +330,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -438,8 +438,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -469,7 +469,7 @@ lemma Wall.clear (h : Wall R₀ m e d b i) (hh : Deep R₀ e m)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014)
 variable {R : Ledger}
 
-structure Metric (R₀ : Ramp) (M : P1.ModelAt 35561 u del) (R : Ledger)
+structure Metric (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (R : Ledger)
     (m e n d b : ℕ) where
   limit : Bounds
   j : ℕ
@@ -558,8 +558,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -678,8 +678,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -713,7 +713,7 @@ lemma Metric.convert (h : Metric R₀ M R m e n d b) (hcvt : Exchange R.D S.D R.
 
 
 
-structure SharedMetric (R₀ : Ramp) (M : P1.ModelAt 35561 u del) (S : Ledger)
+structure SharedMetric (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (S : Ledger)
     (m e n d b : ℕ) where
   orig : Ledger
   cost : Metric R₀ M orig m e n d b
@@ -855,7 +855,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingTowerColumn : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K} {F : P1.FamilyAt 178827 M Γ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 

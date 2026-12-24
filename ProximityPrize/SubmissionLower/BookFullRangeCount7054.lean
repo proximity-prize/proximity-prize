@@ -27,7 +27,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35561 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178827 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -72,8 +72,8 @@ theorem Covered.count (h : Covered d lo hi N a₀)
     exact ih h₂
 
 structure Works (lo hi N : ℕ) : Prop where
-  run : ∀ {u₀ δ} {M₀ : P1.ModelAt 35561 u₀ δ} {Γ : Finset K},
-    P1.FamilyAt 178827 M₀ Γ → IsolatedJet22JSpec7014 → Interval M₀ lo hi → Γ.card ≤ N
+  run : ∀ {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K},
+    P1.FamilyAt 178818 M₀ Γ → IsolatedJet22JSpec7014 → Interval M₀ lo hi → Γ.card ≤ N
 
 theorem collect {d : Seed} (hg : Ready d.grid) (hd : Safe d lo hi 0)
     (hh : Covered d lo hi N empty) : Works lo hi N := by

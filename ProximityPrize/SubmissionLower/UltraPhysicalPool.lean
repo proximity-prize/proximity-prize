@@ -39,8 +39,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t ss tt : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -89,7 +89,7 @@ lemma chain_dualFrac (ss tt k : ℕ) (l : List (Fin 5)) (f : Poly5) :
     exact .inr ⟨l++[t.castSucc],by rw [wordWtFrac_append,wordWtFrac_append,hm];simp [wordWtFrac,hs],
       by rwa [ht]⟩
 
-abbrev centralFrac (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ)
+abbrev centralFrac (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
     (A : Finset K) (c : Cap4) (a b₀ ss tt m : ℕ) (h : ¬baseOf (denseFrac M F A (c,a) b₀ ss tt (tt*m)) ⊥) :=
   weightedRampFrac M F A (c,a) b₀ ss tt m h
 

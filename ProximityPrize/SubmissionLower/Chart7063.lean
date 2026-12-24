@@ -24,11 +24,11 @@ theorem five (E : ℕ) (h : 4 ≤ E) (x : ℚ) :
   rw [he]
 
 theorem price (E M Z : ℕ) (h : 4 ≤ E)
-    (fee : Z*47756^2 + (5*E-10)*(131073*M)^2 ≤ 264000000000000000*47756^2) :
-    (Z:ℚ) + ∑ j : Fin 5, ((E-j.val:ℕ):ℚ) * ((131073/47756:ℚ)*M)^2 ≤ 264000000000000000 := by
+    (fee : Z*47747^2 + (5*E-10)*(131073*M)^2 ≤ 264000000000000000*47747^2) :
+    (Z:ℚ) + ∑ j : Fin 5, ((E-j.val:ℕ):ℚ) * ((131073/47747:ℚ)*M)^2 ≤ 264000000000000000 := by
   rw [five E h]
-  have H : (Z:ℚ)*47756^2 + ((5*E-10:ℕ):ℚ)*(131073*M)^2 ≤ (264000000000000000:ℚ)*47756^2 := by
+  have H : (Z:ℚ)*47747^2 + ((5*E-10:ℕ):ℚ)*(131073*M)^2 ≤ (264000000000000000:ℚ)*47747^2 := by
     exact_mod_cast fee
-  apply (mul_le_mul_iff_left₀ (show (0:ℚ)<47756^2 by norm_num)).mp
+  apply (mul_le_mul_iff_left₀ (show (0:ℚ)<47747^2 by norm_num)).mp
   convert H using 1; ring
 end Chart7063

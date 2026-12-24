@@ -44,8 +44,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -73,7 +73,7 @@ variable {T G₀ G₂ : ℚ} {s : Finset Poly4}
 
 variable {a₁ b₁ f₁ : ℕ → ℚ} {u₁ u₂ : ℚ} {N : ℕ}
 
-def Force (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ)
+def Force (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
     (D w A : ℕ) (T : ℚ) (r : ℕ) (b : ℚ) :=
   ∀ q, Hold M F D w A r q → ∀ i, zCoeff i q ≠ 0 → weighted M (zCoeff i q) →
     ∀ α : Factors (zCoeff i q), b ≤ charge T (fixed M F D w A r α.s)
@@ -106,10 +106,10 @@ lemma force_limit (hm : RangeOK M) (h : Room (Slim.box D w)) (ht : peak M ≤ T)
   have hn' : (N:ℚ) < Γ.card := by exact_mod_cast hn
   linarith only [hv,hd,he',hn']
 
-structure Test (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ)
+structure Test (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
     (D w A : ℕ) (T G₀ G₂ : ℚ) (r : ℕ) (z : ℚ) : Prop where
   path : ∃ t₀ : ℕ → ℕ, ∃ n : ℕ, ∃ b₁ f₁ : ℕ → ℚ,
-    (∀ i, t₀ i + 47758 ≤ t₀ (i+1)) ∧ n ≤ p7000 ∧ t₀ n ≤ r + 47758 ∧
+    (∀ i, t₀ i + 47749 ≤ t₀ (i+1)) ∧ n ≤ p7000 ∧ t₀ n ≤ r + 47749 ∧
     (∀ i < n, Force M F D w A T (t₀ i) (b₁ (i+1))) ∧
     SafeFee G₀ G₂ n b₁ f₁ ∧ z ≤ f₁ n
 

@@ -40,8 +40,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -59,7 +59,7 @@ variable {p q : Poly4} {a₀ b₀ d₀ w₀ g : ℕ} {x y : Jets5} {J : Ideal Je
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014)
 open LocalCount
 variable {ss tt : ℕ}
-structure PortfolioSemi (R₀ : Ramp) (M : P1.ModelAt 35561 u del) (B : Bills) (m ss tt n n2 d b : ℕ) where
+structure PortfolioSemi (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (B : Bills) (m ss tt n n2 d b : ℕ) where
   one : threeRows R₀ B.one.D
   flat : threeRows R₀ B.flat.D
   spatial : Bounds
@@ -106,7 +106,7 @@ lemma PortfolioSemi.live {n2 : ℕ} (h : PortfolioSemi R₀ M B m ss tt n n2 d b
   · exact h.smallDeg _ _ hf
   · exact h.smallDeg _ _ hr
   · exact h.smallDeg _ _ hs
-structure JointBookSemi (R₀ : Ramp) (M : P1.ModelAt 35561 u del) (T₀ : Tables)
+structure JointBookSemi (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (T₀ : Tables)
     (m ss tt n n2 d b : ℕ) where
   first : PortfolioSemi R₀ M T₀.B m ss tt n n2 d b
   thin : fourRows R₀ T₀.thin.D
@@ -247,7 +247,7 @@ lemma SoundFracSemi.wind_ok (u : SoundFracSemi s hi ss tt) (hs : M.overhead.toNa
       rw [mul_comm]
       exact Nat.lt_mul_div_succ (s.p.quad 0) hpos
     have hhk := Nat.add_le_add_left hs 131071
-    have hlamM : 1000 * lamMode1 178827 (131071 + M.overhead.toNat) (Slim.box s.windL s.windL) < 129 * p7000 :=
+    have hlamM : 1000 * lamMode1 178818 (131071 + M.overhead.toNat) (Slim.box s.windL s.windL) < 129 * p7000 :=
       (Nat.mul_le_mul_left 1000 (lamMode1_mono_k hhk)).trans_lt hlam
     have hKM : Rect.cost M (Slim.box s.windL s.windL) ≤ (s.windK hi : ℚ) / 10000 :=
       div_le_div_of_nonneg_right (Nat.cast_le.mpr (Kcost1_mono_k hhk hlam)) (by norm_num)

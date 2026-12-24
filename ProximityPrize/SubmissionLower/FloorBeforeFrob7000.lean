@@ -11,7 +11,7 @@ set_option maxRecDepth 24000
 # Two-Pole Frobenius Algebra, Type I/II Selection, and 5-Slice Surface Bounds (`FloorBeforeFrob7000.lean`)
 
 Provides the surface-level algebraic geometry powering the Two-Donor Decoupled Cascade (`Cascade26A`)
-at `70.59` (`Bezout4Cap7014`, `IsolatedJet22JSpec7014`, `T = 178827, H = 35561, [216, 4527]`):
+at `70.59` (`Bezout4Cap7014`, `IsolatedJet22JSpec7014`, `T = 178818, H = 35579, [216, 4527]`):
 1. `Poly5 := Polynomial Poly4`, `sourceToPoly5`, `specFrob`, `hasseZ4`, `hasseZ5`, coefficient Frobenius `σB`,
    parameter-swap conjugation `swapZVConj`, and static content stripping `stripStaticContent5`.
 2. Finite-subspace avoidance over infinite `L`, residual 2D prime classification (`IsResidualSurf`),
@@ -1696,9 +1696,9 @@ lemma toPoly3Z_support_subset {c : Class4} {f : Poly4} (hf : HasCap4 f c) :
 /-- **Bridge to `IsolatedCurve22J_7014`:**
 Given a 1D prime `C` dominating `z` and `Y` that is a minimal prime of `Ideal.span {P0, P1, P2}`
 (where `P0, P1, P2` have 4-caps summing to `≤ L0 + (3, 2, 1, 3)`) and satisfies `curveDeg4 C UClass4 < p7000`,
-produces `IsolatedCurve22J_7014 178827 k L0 C`. -/
+produces `IsolatedCurve22J_7014 178818 k L0 C`. -/
 theorem isolatedCurve22J_of_minimalPrime {k : ℕ} {L0 : Cap4}
-    (hChL : Chamber4 L0) (hL_pos : 1 ≤ L0.1) (heps : 1000 * lamMode1 178827 k L0 < 129 * p7000)
+    (hChL : Chamber4 L0) (hL_pos : 1 ≤ L0.1) (heps : 1000 * lamMode1 178818 k L0 < 129 * p7000)
     {C : Ideal Poly4} (hC_prime : C.IsPrime) (hC_dim : DimLE4 C 1)
     (hdomZ : ∀ f : Polynomial BaseField, f ≠ 0 → Polynomial.aeval (MvPolynomial.X 3) f ∉ C)
     (hdomY : ∀ f : Polynomial BaseField, f ≠ 0 → Polynomial.aeval (MvPolynomial.X 0) f ∉ C)
@@ -1710,7 +1710,7 @@ theorem isolatedCurve22J_of_minimalPrime {k : ℕ} {L0 : Cap4}
     (hsum4 : s0.1.2.2.2 + s1.1.2.2.2 + s2.1.2.2.2 ≤ L0.2.2.2 + 3)
     {P0 P1 P2 : Poly4} (hP0 : HasCap4 P0 s0) (hP1 : HasCap4 P1 s1) (hP2 : HasCap4 P2 s2)
     (hmin : (Ideal.span {P0, P1, P2}).IsMinimalPrime C) :
-    IsolatedCurve22J_7014 178827 k L0 C := by
+    IsolatedCurve22J_7014 178818 k L0 C := by
   classical
   have hli_bound : ∀ {m : ℕ} (v : Fin m → Poly3Z ⧸ C.map toPoly3Z),
       LinearIndependent RatZ v → (m : ℚ) ≤ curveDeg4 C UClass4 := by

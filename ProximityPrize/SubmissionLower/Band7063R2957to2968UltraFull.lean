@@ -1,3 +1,0 @@
-import ProximityPrize.SubmissionLower.FullBand7063R2957to2968UltraOpt
-#check Koala7054.Scan2957to2968.cert
-#print axioms Koala7054.Scan2957to2968.cert

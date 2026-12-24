@@ -15,8 +15,8 @@ open scoped Classical BigOperators
 open K1 (K)
 open Koala7044.Five
 open LocalCount
-variable {u del} {M : P1.ModelAt 35561 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178827 M Γ} {A : Finset K}
+variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178818 M Γ} {A : Finset K}
 variable {d₀ w₀ a₀ b₀ d w a b e m t v g l ss tt : ℕ}
 variable {p : Route.Panel}
 variable {c L : Cap4} {f y : Poly5}
@@ -27,7 +27,7 @@ theorem tuned_ofFrac (ha : Window (denseFrac M F A (cap4OfRow d₀ w w (w/2), a�
   exact ⟨fun _ hh => hh.1,ha⟩
 
 namespace Route
-structure ViewsFrac (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ)
+structure ViewsFrac (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
     (p : Panel) (ss tt : ℕ) : Prop where
   top : ¬baseOf (denseFrac M F Γ p.slot p.b ss tt (tt*p.m)) ⊥
   side : TwinTuned (denseFrac M F Γ p.slot p.b ss tt (tt*(p.m-p.i))) p.D p.w p.a p.b p.g
@@ -43,7 +43,7 @@ lemma tuned_smallFrac (hs : A ⊆ Γ) (h : Tuned (denseFrac M F Γ (cutBox d₀ 
   obtain ⟨z,hz,hz'⟩ := ha _ hi _ hj
   exact ⟨z,denseFrac.steady hs hz,hz'⟩
 
-structure LightsFrac (M : P1.ModelAt 35561 u del) {Γ : Finset K} (F : P1.FamilyAt 178827 M Γ)
+structure LightsFrac (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
     (A : Finset K) (p : Panel) (ss tt : ℕ) : Prop where
   side : ∀ γ ∈ A, Lit (denseFrac M F A p.slot p.b ss tt (tt*(p.m-p.i))) (mark M F γ)
   double : ∃ f ∈ denseFrac M F A p.slot p.b ss tt (tt*(2*(p.m-p.j))),
@@ -85,19 +85,19 @@ open Koala7054.Contact
 variable {D w q k s b r a τ x M u : ℕ}
 variable {F G : ℕ → ℤ} {m j i l y n h z p v c t g ξ : ℕ} {d e H W : ℤ}
 variable {lo hi x₀ x₁ h₀ h₁ f N A B S ss tt : ℕ} {ρ σ : ℤ}
-variable {u₀ δ} {M₀ : P1.ModelAt 35561 u₀ δ} {Γ : Finset K}
-  {P : P1.FamilyAt 178827 M₀ Γ} {π : Grid}
+variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K}
+  {P : P1.FamilyAt 178818 M₀ Γ} {π : Grid}
 
 /-- Numerator/denominator of a fixed conservative fractional scalar order. -/
 structure FracPrice (lo ss tt : ℕ) : Prop where
   pos : 0 < tt
   slope : tt ≤ 3*ss
-  low : (47758+lo)*tt ≤ ss*(3*lo)
+  low : (47749+lo)*tt ≤ ss*(3*lo)
 
 lemma FracPrice.price (p : FracPrice lo ss tt) {z : ℕ} (h : lo≤z) :
-    (47758+z)*tt ≤ ss*(3*z) := by
+    (47749+z)*tt ≤ ss*(3*z) := by
   calc
-    _ = (47758+lo)*tt + tt*(z-lo) := by
+    _ = (47749+lo)*tt + tt*(z-lo) := by
       rw [mul_comm tt (z-lo),←add_mul]
       congr 1
       omega
@@ -106,7 +106,7 @@ lemma FracPrice.price (p : FracPrice lo ss tt) {z : ℕ} (h : lo≤z) :
     _ = ss*(3*(lo+(z-lo))) := by ring
     _ = _ := by rw [Nat.add_sub_of_le h]
 
-lemma Ready_tunedFrac (hg : Ready π) (P : P1.FamilyAt 178827 M₀ Γ)
+lemma Ready_tunedFrac (hg : Ready π) (P : P1.FamilyAt 178818 M₀ Γ)
     (hm : Interval M₀ lo hi) (he : 0 < c)
     (hprice : FracPrice lo ss tt)
     (ha : Band.Earn π.D π.w g A ρ) (hb : Band.Earn π.D π.w f B σ)
@@ -141,8 +141,8 @@ theorem prepareViewsFrac (s : Suite) (lo hi : ℕ) (π η : Grid) (pl ρ σ μ �
     (hμ : Band.Earn η.D η.w s.p.l s.p.a μ)
     (hν : Band.Earn η.D η.w s.p.l s.p.b ν)
     (hc : inspectViewsFrac s lo hi π η pl ρ σ μ ν = true) :
-    ∀ {u₀ δ} {M₀ : P1.ModelAt 35561 u₀ δ} {Γ : Finset K}
-      (P : P1.FamilyAt 178827 M₀ Γ), Interval M₀ lo hi → ViewsFrac M₀ P s.p ss tt := by
+    ∀ {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K}
+      (P : P1.FamilyAt 178818 M₀ Γ), Interval M₀ lo hi → ViewsFrac M₀ P s.p ss tt := by
   simp only [inspectViewsFrac,Bool.and_eq_true,decide_eq_true_eq] at hc
   obtain ⟨⟨⟨hs,⟨hd,hw⟩⟩,⟨he,hz⟩⟩,⟨⟨⟨hm,h₁⟩,h₂⟩,h₃⟩⟩ := hc
   intro _ _ M₀ Γ P ht
