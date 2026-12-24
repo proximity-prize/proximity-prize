@@ -298,7 +298,7 @@ open B6401KerD2
 omit [CharP L 2] in
 theorem vert_of {g B:L[X][X]} {w t:ℕ}
   (gn:g≠0) (gd:g.natDegree=0) (bd:B.natDegree≤15)
-  (wl:1048575≤ w) (tu:t≤335602):Nonempty (Vert w t g B):=by
+  (wl:1048575≤ w) (tu:t≤336732):Nonempty (Vert w t g B):=by
   obtain ⟨c⟩:=tier_of gn (by omega) (by omega:B.natDegree≤31) wl tu
   let e:=max 13 B.natDegree
   refine ⟨⟨c.G,c.J,e,le_max_left _ _,max_le (by decide) bd,gd,le_max_right _ _,c.ge,c.le,c.gc,c.bc,c.reach,?_⟩⟩

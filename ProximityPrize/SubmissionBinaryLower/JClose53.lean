@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.JReverse63
 import ProximityPrize.SubmissionBinaryLower.JAffine53
 import ProximityPrize.SubmissionBinaryLower.JMass52
 
@@ -605,6 +606,10 @@ structure Joint53 (H z y m:ℤ):Prop where
   (y=4096∧2*m+z≤2048)∨5120≤y
  p1024:H=1024→(y=2048∧z=0∧m≤1)∨4096≤y
  pow:1024<H→2048≤H
+ long32:H=32→y≤18560∨24576<y∨3*m≤16960+y
+ long64:H=64→y≤10880∨24576<y∨3*m≤8768+y
+ long128:H=128→y≤6144∨24576<y∨3*m≤4672+y
+ long256:H=256→y≤4608∨24576<y∨3*m≤2624+y
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_joint53 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
@@ -620,7 +625,7 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  have cap:=caps A B j J e jn en gd ed num sites
- refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,cap.level1024,cap.pow⟩
+ refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_,?_⟩
  ·intro hh
   have hp:j=5:=pow_joint53 _ 5 hh
   subst j
@@ -824,4 +829,80 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    have v:=bound _ (f.witness small)
    omega
   right
+  omega
+ ·intro hh
+  have hp:j=5:=pow_joint53 _ 5 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 5 J e jn en gd ed num sites low5 high5 16384
+   (by decide) (linear_degree emb low5 6 (by decide) (by decide +kernel)) split5
+  change S.U.natDegree=U.natDegree at dy
+  change B.den.natDegree=32*S.e.natDegree at dz
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have top:=f.top
+  have dh:(linear emb high5).natDegree=16384:=linear_degree emb high5 14 (by decide) (by decide +kernel)
+  by_cases small:S.U.natDegree≤18560
+  ·left;omega
+  right
+  by_cases big:24576<S.U.natDegree
+  ·left;omega
+  right
+  have y:=bound _ (f.witness (Recovery63.longPrice f dh (by decide) (by decide)
+     (by omega) (by omega) (by omega)))
+  omega
+ ·intro hh
+  have hp:j=6:=pow_joint53 _ 6 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 6 J e jn en gd ed num sites low6 high6 8192
+   (by decide) (linear_degree emb low6 7 (by decide) (by decide +kernel)) split6
+  change S.U.natDegree=U.natDegree at dy
+  change B.den.natDegree=64*S.e.natDegree at dz
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have top:=f.top
+  have dh:(linear emb high6).natDegree=8192:=linear_degree emb high6 13 (by decide) (by decide +kernel)
+  by_cases small:S.U.natDegree≤10880
+  ·left;omega
+  right
+  by_cases big:24576<S.U.natDegree
+  ·left;omega
+  right
+  have y:=bound _ (f.witness (Recovery63.longPrice f dh (by decide) (by decide)
+     (by omega) (by omega) (by omega)))
+  omega
+ ·intro hh
+  have hp:j=7:=pow_joint53 _ 7 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
+   (by decide) (linear_degree emb low7 8 (by decide) (by decide +kernel)) split7
+  change S.U.natDegree=U.natDegree at dy
+  change B.den.natDegree=128*S.e.natDegree at dz
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have top:=f.top
+  have dh:(linear emb high7).natDegree=4096:=linear_degree emb high7 12 (by decide) (by decide +kernel)
+  by_cases small:S.U.natDegree≤6144
+  ·left;omega
+  right
+  by_cases big:24576<S.U.natDegree
+  ·left;omega
+  right
+  have y:=bound _ (f.witness (Recovery63.longPrice f dh (by decide) (by decide)
+     (by omega) (by omega) (by omega)))
+  omega
+ ·intro hh
+  have hp:j=8:=pow_joint53 _ 8 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 8 J e jn en gd ed num sites low8 high8 2048
+   (by decide) (linear_degree emb low8 9 (by decide) (by decide +kernel)) split8
+  change S.U.natDegree=U.natDegree at dy
+  change B.den.natDegree=256*S.e.natDegree at dz
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have top:=f.top
+  have dh:(linear emb high8).natDegree=2048:=linear_degree emb high8 11 (by decide) (by decide +kernel)
+  by_cases small:S.U.natDegree≤4608
+  ·left;omega
+  right
+  by_cases big:24576<S.U.natDegree
+  ·left;omega
+  right
+  have y:=bound _ (f.witness (Recovery63.longPrice f dh (by decide) (by decide)
+     (by omega) (by omega) (by omega)))
   omega

@@ -59,3 +59,14 @@ theorem Ready.hard (h:Ready x A T V W J a ρ τ y θ)
   apply h b tp<;>first | omega | (dsimp only[b,zz];omega)
  apply c.hard
  all_goals unfold betaD at eq;unfold tt at tp;dsimp only[b,zz,tt];omega
+theorem Ready.exterior63 (h:Ready x A T V W J a ρ τ y θ)
+ (D₁:Tape A T) (hy:y=0) (ht:4≤τ) (ha:0≤a) (tp:0< tt θ τ y)
+ (eq:betaD a ρ τ=0):
+ Hard D₁.j a (zz a ρ τ y) (tt θ τ y) (D₁.fee x) (Ge x (∂ V) 1):=by
+ let b:=min ((3*a+1)/2) (min ((4*a+3*y+4*ρ+1)/2) (θ-max 0 (-zz a ρ τ y)))
+ have c:Test x A T V W J (zz a ρ τ y) (tt θ τ y) b:=by
+  unfold betaD at eq
+  unfold tt at tp
+  apply h b tp<;>first | omega | (dsimp only[b,zz];omega)
+ apply c.hard
+ all_goals unfold betaD at eq;unfold tt at tp;dsimp only[b,zz,tt];omega

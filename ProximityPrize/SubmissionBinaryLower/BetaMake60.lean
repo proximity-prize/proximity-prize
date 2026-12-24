@@ -68,7 +68,7 @@ theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
  have it:2*tt θ τ y=a+H+y:=by unfold tt;omega
  have pol:=node_polar48 B
  refine ⟨by omega,ha,ht,it,inn,mnn,g1,g2,fun _=>B.source_order,fun _=>B.middle_lower,
-  B.middle_high,?_,?_,?_,?_,by omega,fl,?_,by omega,by omega,?_,by omega,?_,?_⟩
+  B.middle_high,?_,?_,?_,?_,by omega,fl,?_,by omega,by omega,?_,by omega,?_,?_,fun _=>⟨θ,γ,u,B⟩,by omega⟩
  ·intro h
   subst k
   have n:=h0 rfl

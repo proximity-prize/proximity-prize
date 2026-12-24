@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.CompanionExtendedCoverage63
+import ProximityPrize.SubmissionBinaryLower.CompanionFourCollect63
+import ProximityPrize.SubmissionBinaryLower.CompanionHaUCollect63
 import ProximityPrize.SubmissionBinaryLower.CpTotal60
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionFinite6432
@@ -13,223 +16,6 @@ import ProximityPrize.SubmissionBinaryLower.PackOfFourthVAB47
 
 
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
-open Companion32
-section
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 12000
-variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
-def grade62 (c:Tag) (k l s a d o z i b yy P R H T v w:ℤ):ℤ:=match c with
- | .tilt => k-l+2*a+2*d-4*z+7*i+w
- | .eb => 2*k-s+a-d+o+6*i+2*v
- | .four => 3*k-2*s+a+d+z+8*i+v
- | .eight => 10*k-6*l+3*a+4*d-6*o-11*z+49*i-21*b+2*R+9*H
- | .ha => 12*k-17*s+6*a-d+7*o-11*z+49*i-2*b+22*yy-R+2*H+2*T+11*v+2*w
- | .hb => 2*k-l-s+a-2*z+8*i-2*b+2*yy+v
- | .qa => 2*k+d+z+7*i-2*b+2*T
- | .nq => 12*k-4*l-10*s+a+4*d-z+49*i-8*b+4*P-2*R+T+2*w
- | .nr => 83*k-15*l-93*s+22*a+27*d+13*o-22*z+299*i-48*b+48*yy+5*P-8*R+T+24*v
- | _ => grade c k l s a d o z i b yy P R H T v w
-
-theorem charge62 {c:Tag} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
-    (p:Prior c k l s a d o i b yy P R H T v):
-    0 ≤ grade62 c k l s a d o (a%2) i b yy P R H T v w := by
-  cases c with
-  | tilt => exact row62h r p
-  | eb => exact row62g r p
-  | four => exact row62k r p
-  | eight => exact row62l r p
-  | ha => exact row62i r p
-  | hb => exact row62j r p
-  | qa => exact row62c r p
-  | nq => exact row62q r p
-  | nr => exact row62r r p
-  | _ => exact charge r p
-
-end
-
-section
-open scoped Classical BigOperators
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative Companion32
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-set_option maxHeartbeats 1800000
-set_option maxRecDepth 6400
-
-theorem grade62_total {F:Type} (c:Tag) (set:Finset F) (k l s a d o z i b yy P R H T v w:F→ℤ):
-    (∑ x∈set,grade62 c (k x) (l x) (s x) (a x) (d x) (o x) (z x) (i x) (b x) (yy x) (P x) (R x) (H x) (T x) (v x) (w x))=
-    grade62 c (∑ x∈set,k x) (∑ x∈set,l x) (∑ x∈set,s x) (∑ x∈set,a x) (∑ x∈set,d x) (∑ x∈set,o x) (∑ x∈set,z x)
-     (∑ x∈set,i x) (∑ x∈set,b x) (∑ x∈set,yy x) (∑ x∈set,P x) (∑ x∈set,R x) (∑ x∈set,H x) (∑ x∈set,T x)
-     (∑ x∈set,v x) (∑ x∈set,w x):=by
-  cases c<;>simp only[grade62,grade,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
-
-theorem grade62_raise (c:Tag) (k l s a d o z i b yy P R H T v w j V₀ W₀:ℤ)
-    (r:0≤grade62 c k l s a d o z i b yy P R H T v w) (ij:i≤j) (vv:v≤V₀) (ww:w≤W₀):
-    0≤grade62 c k l s a d o z j b yy P R H T V₀ W₀:=by
-  cases c<;>simp only[grade62,grade] at *<;>omega
-
-def supplement62 (t:Route) (k l s a d j z p b y R v B u e o:ℤ):Prop:=match t with
- | .fourth => 0≤28*k-2*l-24*s+10*a+16*d-8*j-8*z+94*p-16*b+8*y+4*R+8*v+(B+4*R-4194304+28) ∧ 0≤12*k-8*s+4*a+4*d+4*z+32*p+(B+4*R-4194304+28)
- | .eighth52 => 0≤7*k-l-7*s+2*a+3*d-j-z+23*p-8*b+v+R ∧ 0≤10*k-6*l+3*a+4*d-6*j-11*z+49*p-21*b+2*R+9*v
- | .root41 => 0≤21*k-13*l-6*s+11*a+24*d-13*j-7*z+70*p+36*y-2*R+4*v+2*(R-524288)+18*(u-y+3) ∧ 0≤46*k-28*l-20*s+20*a+40*d-20*j-8*z+148*p+74*y-8*R+16*v+37*(u-y+3)  ∧ 0≤12*k-17*s+6*a-d+7*j-11*z+49*p-2*b+22*y-R+2*v+2*(R-524288)+11*(u-y+3) ∨ 0≤2*k-l-s+a+2*d-j-z+7*p-3*b+2*y+(u-y+3) ∧ 0≤2*k-l-s+a-2*z+8*p-2*b+2*y+(u-y+3)
- | .tilt41 => 0≤2*k-2*l+a-z+10*p-b ∧ 0≤k-l+2*a+2*d-4*z+7*p
- | .even => 0≤16*k-8*l+8*a-8*z+48*p-8*R+16*v+(B+4*R-4194304)+2*(4*u-4*y+B-2*e+4*o) ∨ 0≤8*k-4*s+4*a+4*d-4*z+28*p+4*y+(B+4*R-4194304) ∧ 0≤2*(253*k-254*s+260*a-180*d+234*j+180*z+660*p-240*b+50*y-100*v)+25*(B+4*R-4194304) ∧ 0≤8*k-4*s+4*a-4*d+4*j+24*p+(B+4*R-4194304)
- | .product => 0≤24*k+8*a-8*d+12*j-4*z+96*p-16*b+12*(R-524288)+3*(B+4*R-4194304)∨0≤3*k+a-2*d+3*j+10*p-3*(R-524288)+(B+4*R-4194304)
- | .quotient => 0≤4*k-3*l-a+13*p-2*R+4*v ∧ 0≤2*k+d+z+7*p-2*b+2*(R-524288) ∨ 0≤2*k-2*l-a+2*j+10*p-3*b+4*y-2*R+2*(u-y)
- | .logarithm => 0≤k-l+5*p+y
-
-def persist62 (k l s a d j z p b y R v B h P:ℤ):Prop:=
- 0≤4*k+4*d+16*p+4*P+(B+4*R-4194304) ∨
- 0≤7*k-3*l-6*s-d+2*j+24*p+3*P-2*R+2*v ∧ 0≤12*k-4*l-10*s+a+4*d-z+49*p-8*b+4*P-2*R+(R-524288) ∨
- 0≤8*k-2*l-10*s+2*a+2*d+4*j-2*z+32*p-8*b+2*P-2*R+(a+h-2*j+4*y) ∧ 0≤332*k-60*l-372*s+88*a+108*d+52*j-88*z+1196*p-192*b+192*y+20*P-32*R+4*(R-524288)+24*(a+h-2*j-4*y) ∨
- 0≤k-2*l+2*j-2*z+8*p+4*P
-
-theorem pay62 (c:Tag) (k l s a d j z p b y R v B u e o h P T m D:ℤ)
-    (first:0≤grade c k l s a d j z p b y P R v T
-     (c.route.cap ((B-2097152)/2+2*T) m R) (c.limit B D m))
-    (snd:0≤grade61 c k l s a d j z p b y P R v T
-     (c.route.cap ((B-2097152)/2+2*T) m R) (c.limit B D m))
-    (payoff:0≤grade62 c k l s a d j z p b y P R v T
-     (c.route.cap ((B-2097152)/2+2*T) m R) (c.limit B D m))
-    (zero:c.zero=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o):
-    (c.zero=true→supplement62 c.route k l s a d j z p b y R v B u e o) ∧
-    (c.zero=false→persist62 k l s a d j z p b y R v B h P):=by
-  cases c<;>simp only[Tag.zero,Tag.route,Tag.limit,grade62,grade61,grade,Route.cap,
-    Bool.true_eq_false,Bool.false_eq_true,supplement62,supplement,persist62,
-    false_implies,true_implies,and_true,true_and] at *<;>omega
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "G" => FractionRing L[X]
-local notation "jK" => (algebraMap K L)
-local notation "ext" => (extend jK)
-attribute [local irreducible] Ndom
-
-private theorem nz62 (p:K[X]) (pn:p≠0):planeMap p≠0:=
-  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-private noncomputable def support62 (u:G):Finset L:=
-  (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-private theorem sum_extension62 (u:E) (un:u≠0) (s:Finset L) (h:support62 (ext u)⊆s):
-    (∑ x∈s,ord x (ext u))=spatialDegree u:=by
-  rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
-  exact spatialDegree_extend jK u un
-
-theorem collect62 {D:KerD45Data} {s:KerD45Syzygy D}
-    {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-    (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0) (r:K[X])
-    (p2:p^2=(D.gj 2*D.gj 0).derivative)
-    (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-    (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
-    (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-     (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
-    (cap: ∀ i,D.k i≤3)
-    (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-     D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    {c:Tag} {v w:G} (j:Pass A r c v w):
-    let k:=spatialDegree (nativeDeterminantValue p q r)-4*(D.n3:ℤ)
-    let l:= -spatialDegree (nativeShiftedQuotient s q r)
-    let pole:ℤ:=A.secondPhiPoleDegree B
-    let i:ℤ:=(D.n0+D.n1:ℕ)
-    let a:ℤ:=(D.gj 2).natDegree
-    let d:=spatialDegree B.next
-    let o:=spatialDegree A.layer.next
-    let b:ℤ:=D.n1
-    let z:ℤ:=(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
-    let y:ℤ:=A.layer.den.natDegree
-    0≤grade62 c k l pole a d o z i b y (spatialDegree A.P) (spatialDegree R) D.n3 (spatialDegree T)
-     (c.route.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (height A) (spatialDegree R))
-     (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A)):=by
-  let k:=nativeDeterminantValue p q r
-  let u:=nativeShiftedQuotient s q r
-  let a:=planeMap (D.gj 2)
-  let Φ:=ext (A.secondPhi B)
-  let pΦ:=(ratModel Φ).denom.roots.toFinset
-  let S₁:=support62 (ext k)∪support62 (ext u)
-  let S₂:=support62 (ext B.next)∪(support62 (ext A.P)∪support62 (ext a))
-  let lead:=((D.gj 2).map jK).roots.toFinset
-  let S₃:=(pΦ∪alphaThreeSites D)∪((orderOneSites D∪lead)∪support62 (ext A.layer.next))
-  let den:=planeMap A.layer.den
-  let S₄:=support62 (ext den)∪(support62 v∪((support62 (ext R)∪support62 (ext T))∪support62 w))
-  let set:=(S₁∪S₂)∪(S₃∪S₄)
-  have ck:support62 (ext k)⊆set:=
-   Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_left)
-  have cu:support62 (ext u)⊆set:=
-   Finset.subset_union_right.trans (Finset.subset_union_left.trans Finset.subset_union_left)
-  have cf:support62 (ext B.next)⊆set:=
-   Finset.subset_union_left.trans (Finset.subset_union_right.trans Finset.subset_union_left)
-  have cp:support62 (ext A.P)⊆set:=Finset.subset_union_left.trans
-   (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left))
-  have ca:support62 (ext a)⊆set:=Finset.subset_union_right.trans
-   (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left))
-  have c₃:S₃⊆set:=Finset.subset_union_left.trans Finset.subset_union_right; have c₄:S₄⊆set:=Finset.subset_union_right.trans Finset.subset_union_right; have cd:support62 (ext den)⊆set:=Finset.subset_union_left.trans c₄; have cv:support62 v⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₄)
-  have crt:support62 (ext R)∪support62 (ext T)⊆set:=
-   Finset.subset_union_left.trans (Finset.subset_union_right.trans (Finset.subset_union_right.trans c₄))
-  have cw:support62 w⊆set:=
-   Finset.subset_union_right.trans (Finset.subset_union_right.trans (Finset.subset_union_right.trans c₄))
-  have cr:support62 (ext R)⊆set:=Finset.subset_union_left.trans crt; have tsT:=sum_extension62 T Tn set (Finset.subset_union_right.trans crt); have rs:=sum_extension62 R Rn set cr; have ct:pΦ⊆set:=Finset.subset_union_left.trans (Finset.subset_union_left.trans c₃)
-  have cc:alphaThreeSites D⊆set:=Finset.subset_union_right.trans (Finset.subset_union_left.trans c₃); have co:orderOneSites D∪lead⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₃); have cl:support62 (ext A.layer.next)⊆set:=Finset.subset_union_right.trans (Finset.subset_union_right.trans c₃); have ks:=sum_extension62 k (native_determinant_nonzero s p q r p2 q2 r2) set ck
-  have us:=sum_extension62 u (native_shifted_quotient_nonzero s p0 q r q2 r2) set cu; have fs:=sum_extension62 B.next B.next_ne set cf; have ts:=sum_neg_ord_eq_denom_degree Φ set ct; have three:=sum_three_credit D cap set cc
-  have slots:=sum_allowance_le D set; have asum:=sum_extension62 a (nz62 _ D.g2_ne_zero) set ca
-  have asum':(∑ x∈set,ord x (ext a))=((D.gj 2).natDegree:ℤ):=by
-   dsimp only[a] at asum
-   rw[spatialDegree_algebraMap] at asum
-   exact asum
-  let z:ℤ:=(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
-  let odd (x:L):=ord x (ext a)%2
-  have osum:(∑ x∈set,odd x)=z:=by
-   have h:=reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero set
-    (Finset.subset_union_right.trans co)
-   unfold z
-   rw[h,Nat.cast_sum]
-   apply Finset.sum_congr rfl
-   intro x _
-   dsimp only[odd,a]
-   rw[extended_polynomial_order];omega
-  let b:=orderOneCredit D
-  have bs:(∑ x∈set,b x)=(D.n1:ℤ):=sum_one_credit D set (Finset.subset_union_left.trans co); have ls:=sum_extension62 A.layer.next A.layer.next_ne _ cl
-  let pole (x:L):=((-ord x Φ).toNat:ℤ)
-  have zs:(∑ x∈set,pole x)=((A.secondPhiPoleDegree B):ℤ):=by
-   dsimp only[pole]
-   rw[← Nat.cast_sum,ts]
-   rfl
-  have pn (x:L):pole x=max 0 (-ord x Φ):=by dsimp only[pole];omega
-  let val (x:L):=ord x (ext k)-4*alphaThreeCredit D x
-  have vs:(∑ x∈set,val x)=spatialDegree k-4*(D.n3:ℤ):=by
-   dsimp only[val]
-   rw[Finset.sum_sub_distrib,← Finset.mul_sum,ks,three]
-  have ds:(∑ x∈set,ord x (ext den))=(A.layer.den.natDegree:ℤ):=by
-   have h:=sum_extension62 den (nz62 _ A.layer.den_ne) set cd
-   dsimp only[den] at h
-   rwa [spatialDegree_algebraMap] at h
-  have dv:(∑ x∈set,ord x v)=spatialDegree v:=
-   sum_ord_eq_intDegree v set (Finset.subset_union_left.trans cv) (Finset.subset_union_right.trans cv)
-  have dw:(∑ x∈set,ord x w)=spatialDegree w:=
-   sum_ord_eq_intDegree w set (Finset.subset_union_left.trans cw) (Finset.subset_union_right.trans cw)
-  have ps:(∑ x∈set,ord x (ext A.P))=spatialDegree A.P:=by
-   by_cases h:A.P=0
-   ·rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans cp) (Finset.subset_union_right.trans cp),
-      h,map_zero]
-    simp[spatialDegree]
-   exact sum_extension62 A.P h set cp
-  have row (x:L) (_:x∈set):
-    0≤grade62 c (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
-     (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
-     (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w):=by
-   obtain ⟨e,m,π₀,rw₀⟩:=site A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
-   rw[pn]
-   exact charge62 rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j)
-  have cost:=Finset.sum_nonneg row; have form:=grade62_total c set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
-     (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
-     (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
-     (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w)
-  rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw] at cost
-  exact grade62_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots j.vc j.lc
-
-end
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -267,219 +53,6 @@ theorem source_balance48 (A:NativeAlphaData s p q R T)
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
-set_option maxHeartbeats 1950000
-theorem companion_projection6430
-  (t p v z n₀ n₁ a h k e c o r j y u d P fo b Zz E:ℤ) (ee:0≤E)
-  (nz:0≤z) (zt:z≤t) (za:z≤a) (qa:2*o+1≤a+h) (n0:0≤n₀) (n1:0≤n₁) (nv:0≤v)
-  (parts:p=n₀+n₁) (m6:0≤u) (y0:0≤y)
-  (m8:a≤t) (m9:h+2≤t) (m10:0≤c)
-  (m11:k+c+5≤2*t) (m12:2*o+c+3≤2*t) (m13:o=j+2*y)
-  (m14:2097152-b-4*u≤4*Zz) (m15:4*u+2*d≤j)
-  (comp:e≤o+t-4∨e≤2*o+2*c-2)
-  (pol:e≤k∨e≤2*a+4*r) (rev:2*a+4*r≤k∨2*a+4*r≤e)
-  (quartic:b=max (t-a-4) (max (4*c-4) (h-a+2*c-2)))
-  (plane:2*(a+r+fo-j-y)≤t-2∨4*(a+r+fo-j-y)≤2*(a+t-o)-c-7)
-  (m26:524288+4*v≤r+k+3*p)
-  (m29:1048576+o-e+2*Zz+j-2*d≤3*k+10*p-12*v+a-z)
-  (den:fo≤d+2*u) (ru:4*r≤b)
-  (short46:1000*t+1310*(2*n₀+n₁)≤309523000+1195*v)
-  (branch:
-   (a+h=3*j-2*d∧fo=d+2*y∧2*(524288+j+y)-e≤2*Zz ∧
-    3*(1048576+o-e)+18*Zz+max (4*n₁) (n₁+3*z)≤18*k+4*a+6*d+60*p-72*v ∧
-    0≤15*(k-4*v)-20*Zz+3*a+6*d+2*j-z+50*p-2*n₁ ∧
-    z≤j-d+p ∧
-    ((((Cp60.supplement62 .fourth (k-4*v) (1048576+o-e) Zz a d j z p n₁ y r v b u e o ∧
-     0≤17*(k-4*v)-22*Zz+5*a+6*d-5*z+58*p-8*n₁+y+2*r+5*v ∧
-     0≤40*(k-4*v)-8*(1048576+o-e)-28*Zz+12*a+20*d-12*j-8*z+132*p-16*n₁+8*y+(b+4*r-4194304)+28+4*r+8*v ∧
-     0≤9*(k-4*v)-(1048576+o-e)-10*Zz+2*a+4*d-j-3*z+31*p+3*v ∧
-     0≤9*(k-4*v)-12*(Zz)+2*(a)+4*(d)-2*(z)+30*(p)+2*(v) ∧
-     0≤16*(k-4*v)-2*(1048576+o-e)-8*Zz+8*a+8*d-6*j-4*z+52*p-16*n₁+4*y+4*r+(b+4*r-4194304+28) ∨
-     Cp60.supplement62 .eighth52 (k-4*v) (1048576+o-e) Zz a d j z p n₁ y r v b u e o ∧
-     0≤17*(k-4*v)-22*Zz+5*a+6*d-5*z+58*p-8*n₁+y+2*r+5*v ∧
-     0≤17*(k-4*v)-(1048576+o-e)-20*Zz+5*a+10*d-3*j-3*z+56*p-8*n₁+y+2*r+4*v ∧
-     0≤9*(k-4*v)-(1048576+o-e)-10*Zz+2*a+4*d-j-3*z+31*p+3*v ∧
-     0≤7*(k-4*v)-2*(1048576+o-e)-5*Zz+2*a-2*z+24*p-8*n₁+r ∧
-     0≤22*(k-4*v)-9*(1048576+o-e)-10*Zz+9*a+14*d-12*j+69*p-30*n₁+y+4*r+4*v) ∨
-     Cp60.supplement62 .root41 (k-4*v) (1048576+o-e) Zz a d j z p n₁ y r v b u e o ∧
-     0≤10*(k-4*v)-7*(1048576+o-e)-Zz+4*a+9*d-7*j-2*z+39*p-6*n₁+10*y+5*(u-y+3) ∧
-     0≤10*(k-4*v)-2*(1048576+o-e)-10*(Zz)+3*(a)+6*(d)-2*(j)-1*(z)+34*(p)-2*(n₁)+4*(y)+2*(u-y+3)+1*(v) ∧
-     0≤11*(k-4*v)-16*Zz+4*a+8*d-2*z+40*p-4*n₁+8*y+4*(u-y+3) ∧
-     0≤3*(k-4*v)-1*(1048576+o-e)-3*(Zz)+2*(a)+2*(d)-3*(z)+13*(p)-1*(n₁)+6*(y)+3*(u-y+3) ∧
-     0≤13*(k-4*v)-20*Zz+6*a+12*d-4*z+52*p-8*n₁+16*y+8*(u-y+3) ∨
-     Cp60.supplement62 .tilt41 (k-4*v) (1048576+o-e) Zz a d j z p n₁ y r v b u e o ∧
-     0≤3*(k-4*v)-(1048576+o-e)-2*Zz+a+6*d-3*j+z+10*p-2*n₁+2*y ∧
-     0≤3*(k-4*v)-1*(1048576+o-e)-2*(Zz)+1*(a)+4*(d)-2*(j)+9*(p)+1*(y) ∧
-     0≤16*(k-4*v)-8*(1048576+o-e)+4*a-4*z+56*p+4*y+(b+4*r-4194304) ∧
-     0≤10*(k-4*v)-3*(1048576+o-e)+6*(a)+2*(d)-4*(z)+36*(p)-13*(n₁)+5*(y)+1*(b+4*r-4194304)+4*(r) ∧
-     0≤3*(k-4*v)-2*(1048576+o-e)+a+2*d-j-2*z+11*p) ∨
-     Cp60.supplement62 .even (k-4*v) (1048576+o-e) Zz a d j z p n₁ y r v b u e o ∧
-     0≤3*(k-4*v)-4*(Zz)+2*(a)+2*(d)-4*(z)+12*(p) ∧
-     0≤9*(k-4*v)-(1048576+o-e)-2*Zz+3*a+3*d-2*j-z+33*p-5*n₁+y+(b+4*r-4194304) ∧
-     0≤48*(k-4*v)-8*Zz+16*a+184*p-40*n₁+7*(b+4*r-4194304)+8*(E+v) ∧
-     0≤48*(k-4*v)-24*Zz+16*a+8*d+176*p-32*n₁+5*(b+4*r-4194304) ∧
-     0≤54*(k-4*v)-2*(1048576+o-e)-12*Zz+18*a+12*d-6*j-10*z+172*p+7*(b+4*r-4194304)) ∨
-    Cp60.supplement62 .product (k-4*v) (1048576+o-e) Zz a d j z p n₁ y r v b u e o ∧
-     0≤6*(k-4*v)+3*a-z+20*p-2*n₁+b+4*r-4194304 ∧
-     0≤12*(k-4*v)-1*(1048576+o-e)-6*(Zz)+4*(a)-1*(j)-1*(z)+40*(p)-3*(n₁)+1*(b+4*r-4194304) ∧
-     0≤6*(k-4*v)+4*a+2*d-4*z+22*p-2*n₁+(b+4*r-4194304) ∧
-     0≤9*(k-4*v)-4*(Zz)+3*(a)+d-1*(z)+30*(p)-2*(n₁)+1*(b+4*r-4194304) ∧
-     0≤6*(k-4*v)+2*a-z+20*p-n₁+3*v+(b+4*r-4194304) ∨
-     Cp60.supplement62 .quotient (k-4*v) (1048576+o-e) Zz a d j z p n₁ y r v b u e o ∧
-     0≤7*(k-4*v)-4*(1048576+o-e)-2*Zz+2*a+4*d-3*j+25*p-3*n₁+4*y+2*(u-y)∧0≤ k-4*v-2*Zz+a+2*d-z+6*p-2*n₁+4*y+2*(u-y) ∧
-     (0≤41*(k-4*v)-8*(1048576+o-e)-39*Zz+8*a+19*d-5*j+6*z+137*p-14*n₁+6*y+3*(u-y) ∨
-     0≤40*(k-4*v)-24*(1048576+o-e)+8*a+16*d-16*j+144*p-16*n₁+16*y+8*(u-y)+(b+4*r-4194304)) ∨
-     Cp60.supplement62 .logarithm (k-4*v) (1048576+o-e) Zz a d j z p n₁ y r v b u e o ∧
-     0≤k-4*v-(1048576+o-e)+d+5*p-n₁+y+0)) ∨
-   (2*P+j+1≤a+h ∧
-    2*(1048576+o-e)+2*Zz≤4*k+P+d+14*p-16*v∧d≤fo ∧
-    0≤6*(k-4*v)-4*(1048576+o-e)-2*Zz+a+11*d-4*j-z+28*p-6*n₁+3*P ∧
-    (4*(u+y)≤ a+h-2*j+2*(fo-d)∨2*d+4*(u+y)≤2*P) ∧
-    (2*(P+r)≤2*y+t-4∨4*(P+r)≤4*y+2*(h+t-o)-c-7) ∧
-    (2097152-b-2*(fo-d)≤4*Zz∨524288-r-u≤Zz) ∧
-    0≤4*(k-4*v)-(1048576+o-e)-4*Zz+a+3*d-j-z+14*p+P ∧
-    0≤6*(k-4*v)-2*(1048576+o-e)-6*Zz+a+3*d-z+22*p+3*P ∧
-    Cp60.persist62 (k-4*v) (1048576+o-e) Zz a d j z p n₁ y r v b h P)):
-  289343*1000000≤1000000*t+2433406*n₀+1216641*n₁-1084205*v-67601*z ∨
-  291345*1000000≤1000000*t+2486881*n₀+1243338*n₁-1104114*v-63521*z ∨
-  273120*1000000≤1000000*t+2150612*n₀+1075118*n₁-1068395*v-131179*z+63*E ∨
-  276465*1000000≤1000000*t+2244772*n₀+1122289*n₁-1101832*v-109671*z+128*E ∨
-  277370*1000000≤1000000*t+2280921*n₀+1140374*n₁-1126357*v-109203*z+126*E ∨
-  277513*1000000≤1000000*t+2284487*n₀+1142110*n₁-1125920*v-108072*z+117*E ∨
-  279199*1000000≤1000000*t+2316888*n₀+1158323*n₁-1124016*v-98910*z+129*E ∨
-  288206*1000000≤1000000*t+2476003*n₀+1237926*n₁-1146104*v-72630*z+149*E ∨
-  277536*1000000≤1000000*t+2276421*n₀+1138094*n₁-1113172*v-105408*z+125*E ∨
-  288371*1000000≤1000000*t+2478426*n₀+1239127*n₁-1147673*v-72576*z+22780*E ∨
-  286439*1000000≤1000000*t+2434298*n₀+1217079*n₁-1122903*v-74742*z+31034*E ∨
-  272700*1000000≤1000000*t+2137647*n₀+1068663*n₁-1070781*v-129025*z+104*E:=by
- have splitC:2*e-2*o-2*t+7-c≤0∨(e≤2*o+2*c-2∧e≤2*a+4*r):=by
-  rcases comp with h1|h2
-  ·left;linarith only[h1,m10]
-  rcases pol with q1|q2
-  ·left;linarith only[h2,q1,m11]
-  exact Or.inr ⟨h2,q2⟩
- have splitF:b-t+a-2*c+4≤0∨b≤4*c-4:=by
-  rw[quartic]
-  rcases max_choice (t-a-4) (max (4*c-4) (h-a+2*c-2)) with w|w<;>rw[w]
-  ·left;linarith only[m10]
-  rcases max_choice (4*c-4) (h-a+2*c-2) with w|w<;>rw[w]
-  ·exact Or.inr le_rfl
-  ·left;linarith only[m9]
- have fu:b-t+a-4*c+4≤0:=by
-  rcases splitF with f|f
-  ·linarith only[f,m10]
-  ·linarith only[f,m8]
- have ss:4*(a+r+fo-j-y-t)+2*o+c+7≤0:=by
-  rcases plane with w|w
-  ·linarith only[w,m12]
-  ·linarith only[w,m8]
- by_contra fail
- push Not at fail
- obtain ⟨obj0,obj1,obj2,obj3,obj4,obj5,obj6,obj7,obj8,obj9,obj10,obj11⟩:=fail
- rcases branch with ⟨yh,m16,m17,gain,m20,jd,rows⟩ | ⟨m27,m28,df,m30,cross38,first,poles,p7b,paid47,cut⟩
- ·have m18:3*(1048576+o-e)+18*Zz+4*n₁≤18*k+4*a+6*d+60*p-72*v:=by
-   linarith only[gain,le_max_left (4*n₁) (n₁+3*z)]
-  have m19:3*(1048576+o-e)+18*Zz+(n₁+3*z)≤18*k+4*a+6*d+60*p-72*v:=by
-   linarith only[gain,le_max_right (4*n₁) (n₁+3*z)]
-  rcases rows with (more|⟨cut,u0,u1,u2,u3,u4⟩)|⟨cut,u0,u1,u2,u3,u4⟩|⟨cut,u0,u1,alt⟩|⟨cut,u0⟩
-  ·rcases more with (⟨cut,u0,u1,u2,u3,u4⟩|⟨cut,u0,u1,u2,u3,u4⟩)|⟨cut,u0,u1,u2,u3,u4⟩|⟨cut,u0,u1,u2,u3,u4⟩
-   ·simp only[Cp60.supplement62] at cut
-    obtain ⟨cut,boost⟩:=cut
-    rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-    ·rcases splitF with splitFA0|splitFA0
-     ·linarith only[boost,cut,ee,fu,m11,m13,m14,m15,m16,m17,n0,nv,obj5,parts,qa,ru,splitCA0,splitFA0,ss,u4,y0,yh]
-     ·rcases rev with revA0|revA0
-      ·linarith only[boost,cut,ee,fu,m10,m11,m13,m14,m15,m17,n0,nv,obj5,parts,qa,revA0,splitCA0,splitFA0,u4,y0,yh]
-      ·linarith only[boost,cut,ee,fu,m10,m11,m13,m14,m15,m17,m6,m8,n0,nv,obj4,parts,qa,revA0,splitCA0,u4,yh]
-    ·linarith only[boost,cut,ee,fu,m11,m12,m13,m16,m17,m8,n0,nv,obj5,parts,qa,splitCA0,splitCA1,ss,u4,y0,yh]
-   ·simp only[Cp60.supplement62] at cut
-    obtain ⟨cut,boost⟩:=cut
-    rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-    ·rcases comp with compA0|compA0
-     ·linarith only[boost,compA0,cut,ee,fu,m10,m11,m13,m14,m15,m17,m8,n0,nv,obj11,parts,ru,u2]
-     ·linarith only[boost,compA0,cut,ee,m10,m11,m13,m16,m17,m8,n0,nv,obj11,parts,qa,splitCA0,ss,u2,yh]
-    ·linarith only[boost,cut,ee,m11,m12,m13,m16,m17,m8,n0,nv,obj11,parts,qa,splitCA0,splitCA1,ss,u2,yh]
-   ·simp only[Cp60.supplement62] at cut
-    rcases cut with ⟨cut,cut61,boost⟩|⟨cut,boost⟩
-    ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-     ·linarith only[boost,cut,cut61,ee,fu,m10,m11,m13,m14,m15,m8,n0,nv,obj11,obj3,parts,qa,splitCA0,u3,u4,yh]
-     ·linarith only[cut,cut61,ee,m11,m12,m13,m15,m16,m17,m8,n0,nv,obj11,obj3,parts,qa,splitCA0,splitCA1,ss,u3,yh]
-    ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-     ·linarith only[boost,cut,ee,fu,m10,m11,m13,m14,m15,m17,m8,n0,n1,nv,obj11,parts,qa,splitCA0,u4,yh]
-     ·linarith only[boost,cut,ee,m11,m12,m13,m15,m16,m17,m8,n0,nv,obj11,parts,splitCA0,splitCA1,ss,u3,u4]
-   ·simp only[Cp60.supplement62] at cut
-    obtain ⟨cut,boost⟩:=cut
-    rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-    ·linarith only[u1,qa,m14,parts,m10,obj9,n0,cut,nz,yh,nv,splitCA0,m8,m13,y0,ee,fu,m15,m11]
-    ·linarith only[boost,cut,ee,m11,m12,m13,m16,m17,m26,m8,n0,nv,obj10,parts,splitCA0,splitCA1,ss,u0,y0]
-  ·simp only[Cp60.supplement62] at cut
-   rcases cut with cut|⟨cut,cut61,boost⟩
-   ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-    ·linarith only[cut,ee,fu,m11,m13,m15,m16,m17,m8,m9,n0,nv,obj10,obj2,parts,ru,splitCA0,ss,u2,u4,y0,yh]
-    ·linarith only[cut,fu,m11,m13,m15,m16,m17,m8,m9,n0,nv,obj10,obj3,parts,ru,splitCA0,ss,u1,u2,u4,y0,yh]
-   ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-    ·linarith only[boost,cut,ee,fu,m11,m13,m14,m15,m16,m17,m8,n0,n1,nv,nz,obj9,parts,ru,splitCA0,ss,u2]
-    ·rcases splitF with splitFA0|splitFA0
-     ·linarith only[boost,cut,ee,fu,m10,m11,m13,m16,m17,m8,m9,n0,nv,nz,obj10,parts,ru,splitCA0,ss,u2,yh]
-     ·linarith only[boost,cut,ee,fu,m11,m13,m16,m17,m8,m9,n0,nv,nz,obj9,parts,ru,splitCA0,ss,u2,y0,yh]
-  ·simp only[Cp60.supplement62] at cut
-   rcases cut with cut|cut
-   ·rcases rev with revA0|revA0
-    ·linarith only[cut,m10,fu,ru,parts,za,revA0,yh,nv,m11,n0,nz,obj1,m9]
-    ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-     ·linarith only[m9,zt,nv,n0,m11,qa,n1,ee,fu,parts,splitCA0,cut,yh,m10,revA0,obj9]
-     ·linarith only[obj7,fu,n0,m11,m9,m8,n1,parts,zt,cut,ee,revA0,nv,yh,qa,splitCA0]
-   ·rcases rev with revA0|revA0
-    ·linarith only[parts,obj7,u4,jd,m9,m8,fu,m10,n0,ee,m11,nv,cut,u2,yh,revA0]
-    ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-     ·linarith only[fu,m11,u4,yh,u2,m12,parts,cut,splitCA0,obj7,qa,revA0,n0,ee,m9,m8,nv,jd]
-     ·linarith only[u4,zt,nv,ee,parts,splitCA0,revA0,m12,fu,m11,m9,yh,n0,cut,nz,obj7,za]
-  ·rcases alt with u2|u2
-   ·simp only[Cp60.supplement62] at cut
-    rcases cut with ⟨cut,boost⟩|cut
-    ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-     ·linarith only[boost,cut,ee,m10,m11,m13,m15,m17,m26,m8,m9,n0,nv,obj5,parts,qa,splitCA0,u1,y0,yh]
-     ·linarith only[m11,cut,m12,short46,splitCA1,splitCA0,n1,n0,parts,nv]
-    ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-     ·linarith only[cut,ee,m10,m11,m13,m15,m17,m26,m8,m9,n0,nv,obj11,obj3,parts,qa,splitCA0,u1,yh]
-     ·linarith only[cut,ee,m11,m12,m13,m15,m17,m26,m8,m9,n0,nv,obj11,obj3,parts,qa,splitCA0,u1,yh]
-   ·simp only[Cp60.supplement62] at cut
-    rcases cut with ⟨cut,boost⟩|cut
-    ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-     ·linarith only[boost,cut,ee,m10,m11,m13,m15,m17,m26,m8,m9,n0,nv,obj5,parts,qa,splitCA0,u1,y0,yh]
-     ·linarith only[short46,m11,m12,nv,splitCA1,cut,n1,parts,splitCA0,n0]
-    ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-     ·linarith only[cut,ee,m10,m11,m13,m15,m17,m26,m8,m9,n0,nv,obj11,obj3,parts,qa,splitCA0,u1,yh]
-     ·linarith only[cut,ee,m11,m12,m13,m15,m17,m26,m8,m9,n0,nv,obj11,obj3,parts,qa,splitCA0,u1,yh]
-  ·simp only[Cp60.supplement62] at cut
-   rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-   ·linarith only[m16,m13,parts,qa,m10,ee,jd,m11,m8,yh,splitCA0,n1,ss,m9,n0,u0,obj10,y0,m26]
-   ·linarith only[m11,obj10,n0,n1,splitCA1,m13,nz,u0,m12,m16,m26,splitCA0,ee,za,y0,ss,cut,parts]
- ·have bb:4*(P+r-y-t)+2*o+c+11≤0:=by
-   rcases first with w|w
-   ·linarith only[w,m12]
-   ·linarith only[w,m9]
-  simp only[Cp60.persist62] at cut
-  rcases cut with cut|⟨cut,boost⟩|⟨cut,boost⟩|cut
-  ·linarith only[bb,cut,fu,m10,m11,m13,m15,m6,n0,n1,nv,nz,parts,short46,za]
-  ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-   ·linarith only[boost,cut,ee,fu,m11,m14,m15,m26,m27,m8,m9,n0,nv,obj10,p7b,paid47,parts,splitCA0,zt]
-   ·rcases poles with polesA0|polesA0
-    ·linarith only[bb,boost,ee,fu,m11,m13,m14,m15,m26,n0,nv,obj0,obj1,obj6,p7b,parts,polesA0,splitCA0,splitCA1,ss,za]
-    ·linarith only[m15,splitCA0,paid47,p7b,polesA0,zt,m11,m14,m8,m9,m13,n0,ee,bb,fu,nv,parts,ss,qa,m10,obj7,df]
-  ·rcases comp with compA0|compA0
-   ·linarith only[m27,n0,m11,m8,obj10,m6,compA0,m15,parts,nv,fu,zt,ee,m14,paid47,m9,p7b]
-   ·rcases splitF with splitFA0|splitFA0
-    ·linarith only[compA0,cut,ee,fu,m11,m12,m13,m14,m15,m26,m27,m6,m8,m9,n0,nv,obj10,obj3,p7b,parts,splitFA0]
-    ·rcases pol with polA0|polA0
-     ·linarith only[bb,boost,compA0,cut,ee,fu,m11,m13,m14,m15,m26,m27,m8,m9,n0,nv,obj10,obj6,p7b,parts,polA0]
-     ·rcases poles with polesA0|polesA0
-      ·linarith only[bb,boost,compA0,cut,ee,fu,m11,m13,m26,m27,m9,n0,nv,obj10,obj6,p7b,parts,polA0,polesA0,splitFA0,ss]
-      ·linarith only[paid47,zt,polesA0,m15,compA0,parts,m11,m9,nv,fu,p7b,n0,bb,ee,obj7,m10,df,m13,qa,m14,ss,m8]
-  ·rcases splitC with splitCA0|⟨splitCA0,splitCA1⟩
-   ·linarith only[cut,ee,fu,m11,m14,m15,m27,m28,m8,m9,n0,nv,obj3,obj7,paid47,parts,splitCA0]
-   ·rcases poles with branch62|branch62;{linarith only[bb,branch62,cut,ee,fu,m11,m13,m14,m15,m26,m28,m30,m6,m8,n0,obj6,paid47,parts,splitCA0,splitCA1,ss]};{linarith only[bb,branch62,cut,df,ee,fu,m11,m12,m13,m14,m15,m30,m8,n0,obj6,obj8,paid47,parts,splitCA0,splitCA1,ss]}
-end
-section
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 section
@@ -504,34 +77,38 @@ theorem native_companion_bound6430 {D:KerD45Data}
   (Φn:A.secondPhi B≠0)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
   (gateI:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
-  (short46:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309523000+1195*(D.n3:ℤ))
+  (short46:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310202242+1195*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
- 289343*1000000≤1000000*((D.W_F:ℤ)-5242874)+2433406*(D.n0:ℤ)+1216641*(D.n1:ℤ)-
+ CompanionPB188.Paid ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ CompanionPrice63.Persistent63 ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ ((290048*1000000≤1000000*((D.W_F:ℤ)-5242874)+2433406*(D.n0:ℤ)+1216641*(D.n1:ℤ)-
    1084205*(D.n3:ℤ)-67601*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
- 291345*1000000≤1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
+ 292130*1000000≤1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
    1104114*(D.n3:ℤ)-63521*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
- 273120*1000000≤1000000*((D.W_F:ℤ)-5242874)+2150612*(D.n0:ℤ)+1075118*(D.n1:ℤ)-
+ 273747*1000000≤1000000*((D.W_F:ℤ)-5242874)+2150612*(D.n0:ℤ)+1075118*(D.n1:ℤ)-
    1068395*(D.n3:ℤ)-131179*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+63*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 276465*1000000≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
+ 276925*1000000≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
    1101832*(D.n3:ℤ)-109671*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+128*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 277370*1000000≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
+ 277836*1000000≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
    1126357*(D.n3:ℤ)-109203*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+126*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 277513*1000000≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
+ 277982*1000000≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
    1125920*(D.n3:ℤ)-108072*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+117*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 279199*1000000≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
+ 279690*1000000≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
    1124016*(D.n3:ℤ)-98910*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+129*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 288206*1000000≤1000000*((D.W_F:ℤ)-5242874)+2476003*(D.n0:ℤ)+1237926*(D.n1:ℤ)-
+ 288808*1000000≤1000000*((D.W_F:ℤ)-5242874)+2476003*(D.n0:ℤ)+1237926*(D.n1:ℤ)-
    1146104*(D.n3:ℤ)-72630*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+149*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 277536*1000000≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
+ 278008*1000000≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
    1113172*(D.n3:ℤ)-105408*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+125*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 288371*1000000≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
+ 288975*1000000≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
    1147673*(D.n3:ℤ)-72576*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+22780*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 286439*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
+ 287025*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
    1122903*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+31034*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 272700*1000000≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
-   1070781*(D.n3:ℤ)-129025*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+104*(B6407H16Total.nativeExceptional D:ℤ):=by
+ 273118*1000000≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
+   1070781*(D.n3:ℤ)-129025*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+104*(B6407H16Total.nativeExceptional D:ℤ)) ∨
+ CompanionNR63.Paid ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ CompanionQA63.Paid ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)):=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)
  let a:ℤ:=(D.gj 2).natDegree
@@ -671,10 +248,14 @@ theorem native_companion_bound6430 {D:KerD45Data}
  have bill:=Cp60.collect A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive cp
  have bill61:=Cp60.collect61 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive cp
  have bill62:=Cp60.collect62 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive cp
+ have bill63:=Cp60.collect63 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive cp
  have eqd:=Cp60.distance_eq A p0 qn r p2 q2 r2 norm φ fdeg qdeg
- have plus:=Cp60.pay62 c (k-4*(D.n3:ℤ)) (-spatialDegree (nativeShiftedQuotient s q r)) pole a d₂ d₁ z l D.n1 dy ρ D.n3 (NativeAlphaData.bound4 D s) dz e φ h dp (spatialDegree T) (Cp60.height A) (Cp60.distance A)
-   bill bill61 bill62 (fun g=>Cp60.height_zero B (cp.same.mp g)) (Cp60.height_bound A bn) tr eqd
- refine companion_projection6430 t l D.n3 z D.n0 D.n1 a h k e ε φ ρ d₁ dy dz d₂ dp fo
+ have plus:=Cp60.pay63 c (k-4*(D.n3:ℤ)) (-spatialDegree (nativeShiftedQuotient s q r)) pole a d₂ d₁ z l D.n1 dy ρ D.n3 (NativeAlphaData.bound4 D s) dz e φ h dp (spatialDegree T) (Cp60.height A) (Cp60.distance A)
+   bill bill61 bill62 bill63
+   (Cp60.collectFour63 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive cp tr)
+   (Cp60.collectHaU63 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive cp tr)
+   (fun g=>Cp60.height_zero B (cp.same.mp g)) (Cp60.height_bound A bn) tr eqd
+ refine companion_joint63 t l D.n3 z D.n0 D.n1 a h k e ε φ ρ d₁ dy dz d₂ dp fo
   (NativeAlphaData.bound4 D s) pole (B6407H16Total.nativeExceptional D) (by positivity) (by unfold z;positivity) (zCap.trans aCap) zCap qcap (by positivity) (by positivity)
   (by positivity) (by simp[l]) (by unfold dz;positivity) (by unfold dy;positivity)
   aCap hCap (le_max_left _ _)
@@ -814,47 +395,132 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 section
 def CrossObjective6430 (D:KerD45Data):Prop:=
- (289343*1000000≤1000000*((D.W_F:ℤ)-5242874)+2433406*(D.n0:ℤ)+1216641*(D.n1:ℤ)-
+ (290048*1000000≤1000000*((D.W_F:ℤ)-5242874)+2433406*(D.n0:ℤ)+1216641*(D.n1:ℤ)-
    1084205*(D.n3:ℤ)-67601*((denominator (D.gj 2)).natDegree:ℤ) ∨
- 291345*1000000≤1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
+ 292130*1000000≤1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
    1104114*(D.n3:ℤ)-63521*((denominator (D.gj 2)).natDegree:ℤ) ∨
- 273120*1000000≤1000000*((D.W_F:ℤ)-5242874)+2150612*(D.n0:ℤ)+1075118*(D.n1:ℤ)-
+ 273747*1000000≤1000000*((D.W_F:ℤ)-5242874)+2150612*(D.n0:ℤ)+1075118*(D.n1:ℤ)-
    1068395*(D.n3:ℤ)-131179*((denominator (D.gj 2)).natDegree:ℤ)+63*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 276465*1000000≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
+ 276925*1000000≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
    1101832*(D.n3:ℤ)-109671*((denominator (D.gj 2)).natDegree:ℤ)+128*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 277370*1000000≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
+ 277836*1000000≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
    1126357*(D.n3:ℤ)-109203*((denominator (D.gj 2)).natDegree:ℤ)+126*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 277513*1000000≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
+ 277982*1000000≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
    1125920*(D.n3:ℤ)-108072*((denominator (D.gj 2)).natDegree:ℤ)+117*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 279199*1000000≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
+ 279690*1000000≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
    1124016*(D.n3:ℤ)-98910*((denominator (D.gj 2)).natDegree:ℤ)+129*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 288206*1000000≤1000000*((D.W_F:ℤ)-5242874)+2476003*(D.n0:ℤ)+1237926*(D.n1:ℤ)-
+ 288808*1000000≤1000000*((D.W_F:ℤ)-5242874)+2476003*(D.n0:ℤ)+1237926*(D.n1:ℤ)-
    1146104*(D.n3:ℤ)-72630*((denominator (D.gj 2)).natDegree:ℤ)+149*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 277536*1000000≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
+ 278008*1000000≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
    1113172*(D.n3:ℤ)-105408*((denominator (D.gj 2)).natDegree:ℤ)+125*(B6407H16Total.nativeExceptional D:ℤ) ∨
- (288371*1000000≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
+ (288975*1000000≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
    1147673*(D.n3:ℤ)-72576*((denominator (D.gj 2)).natDegree:ℤ)+22780*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 286439*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
+ 287025*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
    1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ)+31034*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 272700*1000000≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
-   1070781*(D.n3:ℤ)-129025*((denominator (D.gj 2)).natDegree:ℤ)+104*(B6407H16Total.nativeExceptional D:ℤ)) ∨
- (284517*1000000≤1000000*((D.W_F:ℤ)-5242874)+2386237*(D.n0:ℤ)+1193027*(D.n1:ℤ)-
+ 273118*1000000≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
+   1070781*(D.n3:ℤ)-129025*((denominator (D.gj 2)).natDegree:ℤ)+104*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ CompanionPB188.Paid ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ CompanionPrice63.Persistent63 ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ CompanionNR63.Paid ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ CompanionQA63.Paid ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)) ∨
+ (285167*1000000≤1000000*((D.W_F:ℤ)-5242874)+2386237*(D.n0:ℤ)+1193027*(D.n1:ℤ)-
    1105623*(D.n3:ℤ)-79195*((denominator (D.gj 2)).natDegree:ℤ) ∨
- 284658*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
+ 285215*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
    1098466*(D.n3:ℤ)-78933*((denominator (D.gj 2)).natDegree:ℤ)))
+theorem companion_to_cross63 {D:KerD45Data} (hComp:
+ CompanionPB188.Paid ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ CompanionPrice63.Persistent63 ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ ((290048*1000000≤1000000*((D.W_F:ℤ)-5242874)+2433406*(D.n0:ℤ)+1216641*(D.n1:ℤ)-
+   1084205*(D.n3:ℤ)-67601*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ 292130*1000000≤1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
+   1104114*(D.n3:ℤ)-63521*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ 273747*1000000≤1000000*((D.W_F:ℤ)-5242874)+2150612*(D.n0:ℤ)+1075118*(D.n1:ℤ)-
+   1068395*(D.n3:ℤ)-131179*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+63*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ 276925*1000000≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
+   1101832*(D.n3:ℤ)-109671*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+128*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ 277836*1000000≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
+   1126357*(D.n3:ℤ)-109203*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+126*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ 277982*1000000≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
+   1125920*(D.n3:ℤ)-108072*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+117*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ 279690*1000000≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
+   1124016*(D.n3:ℤ)-98910*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+129*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ 288808*1000000≤1000000*((D.W_F:ℤ)-5242874)+2476003*(D.n0:ℤ)+1237926*(D.n1:ℤ)-
+   1146104*(D.n3:ℤ)-72630*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+149*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ 278008*1000000≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
+   1113172*(D.n3:ℤ)-105408*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+125*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ 288975*1000000≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
+   1147673*(D.n3:ℤ)-72576*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+22780*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ 287025*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
+   1122903*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+31034*(B6407H16Total.nativeExceptional D:ℤ) ∨
+ 273118*1000000≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
+   1070781*(D.n3:ℤ)-129025*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+104*(B6407H16Total.nativeExceptional D:ℤ)) ∨
+ CompanionNR63.Paid ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+ CompanionQA63.Paid ((D.W_F:ℤ)-5242874) (D.n0:ℤ) (D.n1:ℤ) (D.n3:ℤ) (B6407H16Total.nativeExceptional D:ℤ) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))):CrossObjective6430 D:=by
+ unfold CrossObjective6430
+ rcases hComp with hp|hq|(prior|nr|qa)
+ ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inl hp)))))))))))))
+ ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hq))))))))))))))
+ ·rcases prior with old0|old1|old2|old3|old4|old5|old6|old7|old8|old9|old10|old11
+  ·exact Or.inl old0
+  ·exact Or.inr (Or.inl old1)
+  ·exact Or.inr (Or.inr (Or.inl old2))
+  ·exact Or.inr (Or.inr (Or.inr (Or.inl old3)))
+  ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl old4))))
+  ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl old5)))))
+  ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl old6))))))
+  ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl old7)))))))
+  ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl old8))))))))
+  ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl old9))))))))))
+  ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inl old10)))))))))))
+  ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inl old11))))))))))))
+ ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl nr)))))))))))))))
+ ·exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (qa))))))))))))))))
+theorem unpaid_of_cross63 {D:KerD45Data} {s:KerD45Syzygy D}
+  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (r:K[X]) (bad:¬CrossObjective6430 D):
+  unpaid63 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
+ have fourth:1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
+   1101832*(D.n3:ℤ)-109671*((denominator (D.gj 2)).natDegree:ℤ)<276925*1000000:=by
+  apply lt_of_not_ge
+  intro paid
+  apply bad
+  unfold CrossObjective6430
+  iterate 3 right
+  left
+  exact le_trans paid (le_add_of_nonneg_right (by positivity))
+ have last:1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
+   1098466*(D.n3:ℤ)-78933*((denominator (D.gj 2)).natDegree:ℤ)<285215*1000000:=by
+  apply lt_of_not_ge
+  intro paid
+  apply bad
+  unfold CrossObjective6430
+  iterate 11 right
+  exact paid
+ have a:=Int.cast_lt (R:=ℚ).mpr fourth
+ have b:=Int.cast_lt (R:=ℚ).mpr last
+ simp only[unpaid63,terminalCoordinates]
+ push_cast at a b ⊢
+ norm_num only [show (276925:ℚ)*1000000=276925000000 by norm_num,
+    show (285215:ℚ)*1000000=285215000000 by norm_num]
+ exact ⟨a,b⟩
 theorem second_objective_or_cap_6430 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (r:K[X]) (input:NativeInputs A r)
   (On:rationalOdd (nativeBetaCoefficient D)≠0)
   (gate:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309523000+1195*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤311605000+1142*(D.n3:ℤ)):
+  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310202242+1195*(D.n3:ℤ))
+  (short41b:1000*((D.W_F:ℤ)-5242874)+1289*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309384512+1209*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312344919+1142*(D.n3:ℤ)):
   CrossObjective6430 D∨(A.secondPhi B=0∧Core48 (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ)∧Core48.still (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ)):=by
  by_cases h:A.secondPhi B=0
  ·by_cases obj:terminalPrices (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ)
   swap
-  ·exact Or.inr ⟨h,core_leading48 input h short39 tight42 obj⟩
+  ·by_cases paid:CrossObjective6430 D
+   ·exact Or.inl paid
+   have extra:=unpaid_of_cross63 A B r paid
+   exact Or.inr ⟨h,core_leading48 input h short39 short41b extra tight42 obj⟩
   left
   unfold terminalPrices directObjective leadingObjective evenObjective47 at obj
   simp only[terminalCoordinates] at obj
@@ -876,9 +542,7 @@ theorem second_objective_or_cap_6430 {D:KerD45Data} {s:KerD45Syzygy D}
  ·left
   have hComp:=native_companion_bound6430 s input.p0 p q r input.qn input.p2 input.q2 input.r2
    On R T input.Tn input.norm A B h input.width gate short39 input.cap input.primitive
-  unfold CrossObjective6430
-  exact Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right
-   (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right Or.inl)))))))) hComp
+  exact companion_to_cross63 hComp
 end
 section
 def GInput47 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
@@ -886,18 +550,19 @@ def GInput47 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q),
   NativeInputs A r∧rationalOdd (nativeBetaCoefficient D)≠0 ∧
   3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ) ∧
-  1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309523000+1195*(D.n3:ℤ) ∧
-  1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤311605000+1142*(D.n3:ℤ) ∧
+  1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310202242+1195*(D.n3:ℤ) ∧
+  1000*((D.W_F:ℤ)-5242874)+1289*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309384512+1209*(D.n3:ℤ) ∧
+  1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312344919+1142*(D.n3:ℤ) ∧
   (¬ CrossObjective6430 D)∧A.secondPhi B=0 ∧
   Fits60 (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ)
 theorem GInput47.weighted52 {D:KerD45Data} {s:KerD45Syzygy D} (h:GInput47 s):
-  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤330555)∧D.n0+D.n1≤18600 ∧
+  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤330663)∧D.n0+D.n1≤18600 ∧
   D.n3≤17600∧212890≤(denominator (D.gj 2)).natDegree ∧
   4*((D.W_F:ℤ)-5242874)+5*((D.n0:ℤ)+D.n1)≤1048577+((denominator (D.gj 2)).natDegree:ℤ) ∧
   (D.W_F:ℤ)-5242874+((D.n0:ℤ)+D.n1)≤87400+((denominator (D.gj 2)).natDegree:ℤ) ∧
   2*((D.W_F:ℤ)-5242874)+4*((D.n0:ℤ)+D.n1)<3*((denominator (D.gj 2)).natDegree:ℤ) ∧
   (D.W_F:ℤ)-5242874+3*((D.n0:ℤ)+D.n1)≤341000:=by
- obtain ⟨p,q,r,R,T,A,B,input,odd,g,i,j,bad,zero,h⟩:=h
+ obtain ⟨p,q,r,R,T,A,B,input,odd,g,i,short41b,j,bad,zero,h⟩:=h
  obtain ⟨lo,hi,den,ar,siz,gap,wid,rg,_⟩:=h
  simp only[terminalCoordinates] at lo hi siz gap wid rg
  have vl:D.n0+D.n1≤18600:=by exact_mod_cast lo
@@ -908,12 +573,12 @@ theorem GInput47.weighted52 {D:KerD45Data} {s:KerD45Syzygy D} (h:GInput47 s):
  ·apply (Int.cast_lt (R:=ℚ)).mp;push_cast at wid ⊢;exact wid
  ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at rg ⊢;exact rg
 theorem GInput47.boundStrong {D:KerD45Data} {s:KerD45Syzygy D} (h:GInput47 s):
-  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤330555)∧D.n0+D.n1≤18600 ∧
+  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤330663)∧D.n0+D.n1≤18600 ∧
   D.n3≤17600∧212890≤(denominator (D.gj 2)).natDegree:=by
  have:=h.weighted52
  omega
 theorem GInput47.bound {D:KerD45Data} {s:KerD45Syzygy D} (h:GInput47 s):
-  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤330555)∧D.n0+D.n1≤18600 ∧
+  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤330663)∧D.n0+D.n1≤18600 ∧
   D.n3≤17600∧212890≤(denominator (D.gj 2)).natDegree:=by
  have:=h.boundStrong
  omega
@@ -934,11 +599,11 @@ open Fourth47
 def abTail48 (D:KerD45Data):Prop:=
  1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
    1107703*(D.n3:ℤ)-74453*((denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(((tags47 D).card:ℤ)-D.n3)<286315000000
+   33295*(((tags47 D).card:ℤ)-D.n3)<286898000000
 def AbInput47 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
  ∃f:Twin s,f.C0.derivative=0∧¬ CrossObjective6430 D ∧
  2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1) ∧
- 1000*cost D+1310*(2*D.n0+D.n1)≤309523000+1195*D.n3∧D.gj 1≠0∧abTail48 D
+ 1000*cost D+1310*(2*D.n0+D.n1)≤310202242+1195*D.n3∧D.gj 1≠0∧abTail48 D
 theorem AbInput47.nonzero {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
   D.gj 1≠0:=by
  obtain ⟨_,_,_,_,_,mid,_⟩:=h
@@ -951,23 +616,27 @@ theorem AbInput47.high49 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
  have hr:=f.cap.raw
  have card:(loc (low D)).natDegree=D.n0+D.n1:=by rw[loc_deg,low_card]
  omega
-private theorem ab_num47 (t n m v d:ℤ)
-  (nn:0≤ n) (mn:0≤ m) (vn:0≤ v)
-  (h:2097166+11*v≤7*t+8*(n+m))
-  (even:t-d+2097166+8*v≤7*t+8*(n+m)) (deg:d≤t)
-  (sh:1000*t+1310*(2*n+m)≤309523000+1195*v)
-  (bonus: ¬ 286439*1000000≤1000000*t+2434298*n+1217079*m-1122903*v-74742*d)
-  (no: ¬ 284658*1000000≤1000000*t+2378381*n+1189100*m-1098466*v-78933*d):
-  t+n+m≤338826∧n+m+v≤57856∧v≤24965∧233474≤ d ∧
-   t+n+m≤313861+v∧100*t+201*(n+m)≤34977100∧4*t+5*(n+m)≤1048577+d:=by
- push Not at no bonus
- refine ⟨?_,?_,?_,?_,?_,?_,?_⟩<;>linarith
-theorem AbInput47.all60 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤338826)∧D.n0+D.n1+D.n3≤57856 ∧
-  D.n3≤24965∧233474≤(denominator (D.gj 2)).natDegree ∧
-   cost D+(D.n0+D.n1)≤313861+D.n3 ∧
-   100*cost D+201*(D.n0+D.n1)≤34977100 ∧
-   4*(cost D+(D.n0+D.n1))+(D.n0+D.n1)≤1048577+(denominator (D.gj 2)).natDegree:=by
+theorem ab_num63 (t l v d:ℤ) (ln:0≤l) (vn:0≤v)
+  (high:2097166+11*v≤7*t+8*l) (even:t-d+2097166+8*v≤7*t+8*l) (deg:d≤t)
+  (e:1000000*t+1189100*l-1098466*v-78933*d<285215*1000000)
+  (f:1000000*t+1217079*l-1122903*v-74742*d<287025*1000000):
+  (t+l≤341334 ∧ v≤26562 ∧ t+l≤314773+v ∧ 4*t+5*l≤1048577+d ∧
+    4*t+7*l≤1365336) ∧
+  (l+v≤61527 ∧ 229278≤d ∧ t+2*l≤352333 ∧ t+l≤61527+d ∧
+    2*t+3*l<3*d ∧ t+6*l≤598439):=by
+ constructor
+ ·refine ⟨?_,?_,?_,?_,?_⟩ <;> linarith only [ln,vn,high,even,deg,e]
+ ·refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> linarith only [ln,vn,high,even,deg,f]
+theorem AbInput47.estimates63 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
+  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤341334)∧D.n0+D.n1+D.n3≤61527 ∧
+  D.n3≤26562∧229278≤(denominator (D.gj 2)).natDegree ∧
+   cost D+(D.n0+D.n1)≤314773+D.n3 ∧
+   cost D+2*(D.n0+D.n1)≤352333 ∧
+   4*(cost D+(D.n0+D.n1))+(D.n0+D.n1)≤1048577+(denominator (D.gj 2)).natDegree ∧
+   4*cost D+7*(D.n0+D.n1)≤1365336 ∧
+   cost D+(D.n0+D.n1)≤61527+(denominator (D.gj 2)).natDegree ∧
+   2*cost D+3*(D.n0+D.n1)<3*(denominator (D.gj 2)).natDegree ∧
+   cost D+6*(D.n0+D.n1)≤598439:=by
  have high:=h.high49
  obtain ⟨f,_,bad,_,sh,_⟩:=h
  have even:=f.even60
@@ -981,7 +650,7 @@ theorem AbInput47.all60 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
   right
   unfold FourthRow47 at paid
   omega
- have bonus: ¬ 286439*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+
+ have bonus: ¬ 287025*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+
    1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ):=by
   intro paid
   apply bad
@@ -991,24 +660,33 @@ theorem AbInput47.all60 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
   right
   left
   omega
+ unfold FourthRow47 at nrow
  have lo:=D.hWF_lo
  unfold cost at high sh even adeg ⊢
  unfold wY at high sh lo even adeg ⊢
- have b:=ab_num47 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 _
-   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-   (by omega) (by omega) (by omega) (by omega) bonus nrow
+ have b:=ab_num63 ((D.W_F:ℤ)-5242874) ((D.n0:ℤ)+D.n1) D.n3
+   (denominator (D.gj 2)).natDegree (by omega) (by omega)
+   (by omega) (by omega) (by omega) (by omega) (by omega)
+ omega
+theorem AbInput47.all60 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
+  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤341334)∧D.n0+D.n1+D.n3≤61527 ∧
+  D.n3≤26562∧229278≤(denominator (D.gj 2)).natDegree ∧
+   cost D+(D.n0+D.n1)≤314773+D.n3 ∧
+   cost D+2*(D.n0+D.n1)≤352333 ∧
+   4*(cost D+(D.n0+D.n1))+(D.n0+D.n1)≤1048577+(denominator (D.gj 2)).natDegree:=by
+ have b:=h.estimates63
  omega
 theorem AbInput47.narrow {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤338826)∧D.n0+D.n1≤57856 ∧
-  D.n3≤24965∧233474≤(denominator (D.gj 2)).natDegree:=by
+  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤341334)∧D.n0+D.n1≤61527 ∧
+  D.n3≤26562∧229278≤(denominator (D.gj 2)).natDegree:=by
  have:=h.all60
  omega
 theorem AbInput47.bound {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤338826)∧D.n0+D.n1≤57856 ∧
-  D.n3≤24965∧233474≤(denominator (D.gj 2)).natDegree:=by
+  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤341334)∧D.n0+D.n1≤61527 ∧
+  D.n3≤26562∧229278≤(denominator (D.gj 2)).natDegree:=by
  have:=h.narrow
  omega
 theorem AbInput47.weighted52 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-   100*cost D+201*(D.n0+D.n1)≤34977100 ∧
+   cost D+2*(D.n0+D.n1)≤352333 ∧
    4*(cost D+(D.n0+D.n1))+(D.n0+D.n1)≤1048577+(denominator (D.gj 2)).natDegree:=
  h.all60.2.2.2.2.2

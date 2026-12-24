@@ -85,7 +85,7 @@ structure Admit (B:K→ K[X]) (g:Model u₀ u₁ q) (y:K):Prop where
  st:IsCoprime (p.r y) v.t
  sa:IsCoprime (p.r y) (f.a u.z)
  safe:Roof47.safe v g y
-theorem admit (hq:q=1∨q=2) (wide:f.Wider) (ch:Chosen u g B) :
+theorem admitMoveLoss47 (hq:q=1∨q=2) (wide:f.Wider) (ch:Chosen u g B) :
   ∃U⊆u.V,u.V.card≤ U.card+58000000∧∀y∈U,u.Admit B g y:=by
  obtain ⟨L,sl,k,ok⟩:=ch.cover
  have n:Ndom≠0:=by intro e;simpa [e] using locator_degree
@@ -204,10 +204,10 @@ theorem lost_sharp (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  rw[(x.d u.z u.hz.mem).orders,(x.d y (all y hy).good.mem).orders,(x.d y (all y hy).good.mem).fitSet]
  exact (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
 theorem many (x:Pin f w g P Az) (y:K) (hy:y∈u.V) :
-  1477940≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
+  1477860≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
    (u.lost x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1477940≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
+ have n:1477860≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
  have s:d.D.Az⊆fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t∪u.lost x y:=by
   intro i hi
   by_cases h:v.t.eval (BinaryIRSProfile.domain i)=0∨¬u.aligned g y i

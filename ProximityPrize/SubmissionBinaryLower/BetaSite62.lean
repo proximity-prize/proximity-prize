@@ -182,6 +182,9 @@ structure Site (k l:ℕ) (a H ρ τ y t φ i m:ℤ):Prop where
    (τ=0→ρ<0→B6407NativePlace.BetaExteriorPoleClass a H ρ y)
  fresh:k=2→τ=4→a=2→ρ=1→H=1→l≤2→l=0∧2≤φ
  fresh1:k=1→τ=8→a=1→ρ=3→H=0→False
+ orders63:k≤3→∃ θ γ u:ℤ,B6407NativePlace.BetaNodeOrders k a H ρ τ y θ γ u
+ extHard63:k=4→l≤4→4≤τ→8*a+20*ρ-8*τ=0→0<t→
+  Hard l a (a+y+ρ-2*τ) t φ True
 end
 section
 structure Mix where

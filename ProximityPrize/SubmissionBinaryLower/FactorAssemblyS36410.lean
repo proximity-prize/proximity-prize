@@ -11,7 +11,7 @@ Use two interpolants. The cubic controls the number of factors, while the
 second interpolant controls the seed degree of any common factor.
 -/
 theorem first_6410_surplus:
-  (2097152:ℤ)*localSize 7 3 1 482<sourceSize 1048575 20691159 3 1 482:=by
+  (2097152:ℤ)*localSize 7 3 1 496<sourceSize 1048575 20690039 3 1 496:=by
  unfold sourceSize localSize
  rw[fmE_eq,fmG_eq,fmR_eq,fmL_eq]
  decide +kernel
@@ -19,13 +19,13 @@ theorem first_6410 {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (n:Fintype.card I=2097152) (x:I ↪ K) (y:I→K[X])
   (hy: ∀ i,(y i).natDegree≤1):
   ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤3 ∧
-   wdeg 1048575 Q≤20691159∧wYZ 1 Q≤482 ∧
+   wdeg 1048575 Q≤20690039∧wYZ 1 Q≤496 ∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→A≤S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
- exact mixed_first x y hy 1048575 20691159 7 3 A 482
+ exact mixed_first x y hy 1048575 20690039 7 3 A 496
   (by decide) (by decide) (by decide) (by decide) (by rw[n];exact first_6410_surplus)
 theorem second_6410_surplus:
-  (2097152:ℤ)*localSize 11 7 1 130<sourceSize 1048575 32514679 7 1 130:=by
+  (2097152:ℤ)*localSize 11 7 1 131<sourceSize 1048575 32512919 7 1 131:=by
  unfold sourceSize localSize
  rw[fmE_eq,fmG_eq,fmR_eq,fmL_eq]
  decide +kernel
@@ -33,10 +33,10 @@ theorem second_6410 {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (n:Fintype.card I=2097152) (x:I ↪ K) (y:I→K[X])
   (hy: ∀ i,(y i).natDegree≤1):
   ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤7 ∧
-   wdeg 1048575 Q≤32514679∧wYZ 1 Q≤130 ∧
+   wdeg 1048575 Q≤32512919∧wYZ 1 Q≤131 ∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→A≤S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
- exact mixed_first x y hy 1048575 32514679 11 7 A 130
+ exact mixed_first x y hy 1048575 32512919 11 7 A 131
   (by decide) (by decide) (by decide) (by decide) (by rw[n];exact second_6410_surplus)
 end ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 namespace ProximityPrize.SubmissionBinaryLower.B6410FactorAssembly
@@ -55,10 +55,10 @@ local notation "Poly" => ContactPoly (Polynomial Fld)
 /- A common irreducible factor belongs to a small invariant divisor of both
 interpolants. In characteristic two a non-invariant factor occurs squared. -/
 private theorem common_divisor {Q G F:Poly}
-  (hQ:Q≠0) (dQ:contactDeriv Q=0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20691159)
-  (hG:G≠0) (dG:contactDeriv G=0) (zG:wYZ 1 G≤130)
+  (hQ:Q≠0) (dQ:contactDeriv Q=0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20690039)
+  (hG:G≠0) (dG:contactDeriv G=0) (zG:wYZ 1 G≤131)
   (irr:Irreducible F) (q:F∣Q) (g:F∣G):
-  ∃ H:Poly,H≠0∧contactDeriv H=0∧H.natDegree≤3∧wdeg wY H≤20691159∧wYZ 1 H≤130∧F∣H:=by
+  ∃ H:Poly,H≠0∧contactDeriv H=0∧H.natDegree≤3∧wdeg wY H≤20690039∧wYZ 1 H≤131∧F∣H:=by
  have common:∃ H:Poly,H≠0∧contactDeriv H=0∧F∣H∧H∣Q∧H∣G:=by
   by_cases h:contactDeriv F=0
   ·exact ⟨F,irr.ne_zero,h,dvd_refl F,q,g⟩
@@ -73,8 +73,8 @@ private theorem common_divisor {Q G F:Poly}
  exact ⟨H,nH,dH,by omega,by omega,by omega,dvd⟩
 /- Factors absent from the second interpolant give a nonzero resultant. -/
 private theorem separate_bound (u₀ u₁:Idx→Fld) {Q G F:Poly}
-  (hQ:Q≠0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20691159) (zQ:wYZ 1 Q≤482)
-  (hG:G≠0) (sG:G.natDegree≤7) (wG:wdeg wY G≤32514679) (zG:wYZ 1 G≤130)
+  (hQ:Q≠0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20690039) (zQ:wYZ 1 Q≤496)
+  (hG:G≠0) (sG:G.natDegree≤7) (wG:wdeg wY G≤32512919) (zG:wYZ 1 G≤131)
   (irr:Irreducible F) (hp:1≤F.natDegree) (q:F∣Q) (g:¬F∣G)
   (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx)
   (spec:∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z))
@@ -87,8 +87,8 @@ private theorem separate_bound (u₀ u₁:Idx→Fld) {Q G F:Poly}
  rw[j,natDegree_mul irr.ne_zero nJ] at sQ
  rw[j,wdeg_mul wY irr.ne_zero nJ] at wQ
  rw[j,wYZ_mul 1 irr.ne_zero nJ] at zQ
- have wF:wdeg wY F≤20691159:=by omega
- have zF:wYZ 1 F≤482:=by omega
+ have wF:wdeg wY F≤20690039:=by omega
+ have zF:wYZ 1 F≤496:=by omega
  let R:=Polynomial.resultant F G F.natDegree 7
  have nR:R≠0:=by
   apply resultant_ne_zero_of_not_dvd F G F.natDegree 7
@@ -96,19 +96,19 @@ private theorem separate_bound (u₀ u₁:Idx→Fld) {Q G F:Poly}
   exact fun h=>g (B6402Cofactor.true_polynomial_multiple irr hp h)
  have bR:R.natDegree≤232:=by
   have hw:wY=1048575:=rfl
-  have h:=weightedSupportDegree_resultant_le F G wY 20691159 32514679 F.natDegree 7
+  have h:=weightedSupportDegree_resultant_le F G wY 20690039 32512919 F.natDegree 7
    wF wG (by rw[hw];omega)
   refine (natDegree_le_weightedSupportDegree_div R wY (by decide)).trans
    ((Nat.div_le_div_right h).trans ?_)
   rw[hw]
   omega
- have zR:∀ j a,((R.coeff j).coeff a).natDegree≤3800:=by
+ have zR:∀ j a,((R.coeff j).coeff a).natDegree≤3865:=by
   intro k a
-  exact (degZ_resultant_le F G F.natDegree 7 482 130
+  exact (degZ_resultant_le F G F.natDegree 7 496 131
    (natDegree_Z_le_of_wYZ zF) (natDegree_Z_le_of_wYZ zG) k a).trans (by omega)
  have curve:∀ z∈S,triEval R z (P z)=0:=fun z hz=>
   triEval_resultant_eq_zero F G F.natDegree 7 le_rfl sG (by omega) z (P z) (onF z hz) (onG z hz)
- have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R 232 3800 nR bR zR S P Az
+ have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R 232 3865 nR bR zR S P Az
   (fun z hz=>(spec z hz).1) curve (fun z hz=>(spec z hz).2.1)
   (fun z hz i hi=>by simpa only [pow_one] using (fit z hz i).mp hi)
   (fun z hz=>(spec z hz).2.2)
@@ -180,7 +180,7 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    exact Classical.choose_spec ((hS_mem z).mp hz)
   have hmatch: ∀ z∈S,∀ i:Idx,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i:=
    fun z _ i=> by simp only[Az,agr,mem_polynomialAgreementSet]
-  let W0:ℕ:=20691159
+  let W0:ℕ:=20690039
   obtain ⟨Q,hQ_ne,hQ_D,hQ_deg,hQ_wdeg,hQ_wYZ,van⟩:=
    BinaryHeadroom.first_6410 BinaryIRSProfile.card_index
     BinaryIRSProfile.domain (linePow u₀ u₁ 1) (fun i=> linePow_natDegree_le u₀ u₁ 1 i)
@@ -228,16 +228,16 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    have h1:wdegBiDom wY G0≤W0:=by simpa using wdegBiDom_le_of_wdeg_coeff hG0_wdeg 0
    have h2:=wdegBiDom_ge_natDegree_mul wY G0 hG0_ne
    have hle:=h2.trans h1
-   have hW0:W0=20691159:=by norm_num[W0,A]
+   have hW0:W0=20690039:=by norm_num[W0,A]
    have hw:wY=1048575:=rfl
    rw[hw] at hle;omega
-  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤482:=by
+  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤496:=by
    have h1:=wYZ_mul 1 (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hf1p_ne uQ.ne_zero)
    rw[← mul_assoc,show Polynomial.C G0*facs1.prod*(uQ:ContactPoly (Polynomial Fld))=Q by
     rw[← hfacs0_eq,hQ_fac]] at h1;omega
   let S0:=S.filter fun z=> triEval G0 z (P z)=0
   have hS0_card:(S0.card:ℚ)≤(1000000000000:ℚ):=by
-   have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 482 hG0_ne hG0_deg
+   have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 496 hG0_ne hG0_deg
     (fun j a=> by simpa only [Polynomial.coeff_C_zero] using natDegree_Z_le_of_wYZ hG0_wYZ 0 j a) S0 P Az
     (fun z hz=> (hPspec z (Finset.mem_filter.mp hz).1).1)
     (fun z hz=> (Finset.mem_filter.mp hz).2)

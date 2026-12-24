@@ -81,8 +81,8 @@ theorem rebate60 (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
    simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N,mul_assoc] using k'
   have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
    (Nat.cast_nonneg _) te ke fee
-  have e:(if t.tier.e=13 then 14 else 53/2)*(c:ℝ)+87/5*tord (μ T) (some x)+
-    (if t.tier.e=13 then 18 else 27/2)*ordK(x,U)-33*ordK(x,r)≤
+  have e:(if t.tier.e=13 then 14 else 53/2)*(c:ℝ)+18*tord (μ T) (some x)+
+    (if t.tier.e=13 then 183/10 else 27/2)*ordK(x,U)-33*ordK(x,r)≤
     40*(ordK(x,U):ℝ)+58*ordK(x,T)-33*ordK(x,r):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
    have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch

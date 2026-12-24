@@ -46,12 +46,14 @@ namespace Plain60
 variable {ℓ:ℕ} {s:KerD45Syzygy D}
 theorem nodes60 (D:KerD45Data):∀i:I,D.k i=1→(1:K[X]).eval (BinaryIRSProfile.domain i)=0→
     Nonempty (Node50 D 1 (X-C (BinaryIRSProfile.domain i))):=by simp
-theorem price60 (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
- (half:2*ℓ≤D.n0+2) (bad:4300000000000≤339488128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+theorem price60 {c:ℕ} (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
+ (sm:c≤D.n0) (half:2*ℓ≤c) (extra:4300000000000+1600000000*((D.n0:ℤ)-c)≤340136128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)):
  Ready44 s 1 1 1 0 0 ℓ∧(Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 D.n0 0 0) ∧
  Gate60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0
-  (denominator (D.gj 2)).natDegree (tags47 D).card D.n0 0 0:=by
+  (denominator (D.gj 2)).natDegree (tags47 D).card (D.n0-c+ℓ) 0 0:=by
+ have bad:4300000000000≤340136128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+    1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3):=by omega
  have high:=input.high49
  obtain ⟨f,fc,_,_,_,_,tail⟩:=input
  obtain ⟨H,M⟩:=unitRoof60 D
@@ -71,13 +73,14 @@ theorem price60 (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
  rw[←nc] at tail
  have cash:=unitCash60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card ℓ (off s).card
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-  (by exact_mod_cast le) cap wide (by exact_mod_cast half) (Int.natCast_nonneg _) tail dg bad
+  (by exact_mod_cast le) cap wide (by omega) (Int.natCast_nonneg _) tail dg bad
  have blend:=scalarBlend60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card D.n0 (off s).card
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   le_rfl cap wide (Int.natCast_nonneg _) (Int.natCast_nonneg _) tail dg bad
- have gate:=scalarCuts60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card D.n0
+ have gate:=scalarCuts60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card
+  (D.n0-c+ℓ:ℕ) c
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-  le_rfl cap tail dg bad
+  (by omega) (by exact_mod_cast sm) (Int.natCast_nonneg _) cap tail dg extra
  obtain ⟨tlo,thi,_,_,_,_,res,lim,time⟩:=cash
  refine ⟨⟨le,le_rfl,?_,?_,?_,?_⟩,?_,?_⟩
  ·rw[natDegree_one]

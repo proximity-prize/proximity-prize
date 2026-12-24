@@ -309,7 +309,7 @@ theorem Q2_lower47 (S:KerD45Syzygy D):
  omega
 theorem residual_caps (S:KerD45Syzygy D) (κ E:K[X]) (kd:κ.natDegree≤0)
   (en:E≠0) (he:OpSite S κ=loc (highPlaneSites S)^4*E) (eh:3*D.n3≤E.natDegree)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤308790000+1209*D.n3):
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤309384512+1209*D.n3):
   Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
    (loc (off S)).natDegree (over47 S) E.natDegree ∧
   (E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
@@ -985,7 +985,7 @@ structure Frame {D:KerD45Data} (S:KerD45Syzygy D) where
 theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤308790000+1209*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤309384512+1209*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Frame S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -1118,47 +1118,6 @@ theorem hdiv53:
  obtain ⟨q,e⟩:=d
  rw[e,derivative_mul,derivative_square,zero_mul,zero_add]
  exact dvd_mul_right _ _
-theorem high_lost (hh:C f.μ*D.gj 2*f.E=f.H^2):
-  0<over47 S∧cost D<(D.gj 2).natDegree+2*over47 S ∧
-  3*2097152+2*cost D<2*(D.gj 2).natDegree+4*wY+5*over47 S+5:=by
- have nz:C f.μ*D.gj 2*f.E≠0:=
-  mul_ne_zero (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero) f.en
- have hn:f.H≠0:=by intro h;rw[h,zero_pow (by decide)] at hh;exact nz hh
- have h3:(loc (Finset.univ.filter (fun j:I=>3≤D.k j))).natDegree=D.n3:=by
-  unfold KerD45Data.n3
-  exact loc_deg (Finset.univ.filter (fun j:I=>3≤D.k j))
- have hd:=natDegree_le_of_dvd f.hdiv53 hn
- rw[natDegree_mul (mul_ne_zero (delta_nonzero _) (pow_ne_zero _ (loc_nonzero _))) (pow_ne_zero _ (loc_nonzero _)),
-  natDegree_mul (delta_nonzero _) (pow_ne_zero 2 (loc_nonzero _)),natDegree_pow,natDegree_pow,
-  h3] at hd
- have hh':=congrArg natDegree hh
- rw[natDegree_mul (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero) f.en,natDegree_mul
-  (C_ne_zero.mpr f.mn) D.g2_ne_zero,natDegree_C,natDegree_pow] at hh'
- have r:=f.cap.zeroG_large (a:=((D.gj 2).natDegree:ℤ)) (h:=(f.H.natDegree:ℤ))
-  (by exact_mod_cast (degABC D).1) f.slack (by omega) (by omega)
- norm_num[wY]
- omega
-theorem gzero_drop (hh:C f.μ*D.gj 2*f.E=f.H^2)
-  (ff:C f.μ*D.gj 2*polyF (D.gj 2) (D.gj 1) (D.gj 0) (delta S) S.R =
-   Ndom*(delta S)^4*f.P^2):False:=by
- obtain ⟨tover,large,contra⟩:=f.high_lost hh
- have dr:S.R.natDegree=(delta S).natDegree+wY+over47 S:=by unfold over47 at *;omega
- have dg:=polyF_deg _ _ _ _ _ (cost D) (over47 S) D.g2_ne_zero (degABC D).2.1 (degABC D).2.2 dr large
- let Fp:=polyF (D.gj 2) (D.gj 1) (D.gj 0) (delta S) S.R
- have fn:Fp≠0:=by
-  intro h;change Fp.natDegree=_ at dg
-  rw[h,natDegree_zero] at dg;omega
- have nn:Ndom≠0:=by
-  intro h
-  have:=locator_degree;rw[h,natDegree_zero] at this;omega
- have eq:=congrArg natDegree ff
- rw[natDegree_mul (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero) fn,
-   natDegree_mul (C_ne_zero.mpr f.mn) D.g2_ne_zero,natDegree_C,
-   natDegree_mul (mul_ne_zero nn (pow_ne_zero 4 (delta_nonzero S))) (pow_ne_zero 2 f.pn),
-   natDegree_mul nn (pow_ne_zero 4 (delta_nonzero S)),locator_degree,natDegree_pow,natDegree_pow] at eq
- have ub:=f.Pbd
- unfold Fp at eq
- omega
 end Frame
 end
 section
@@ -1177,35 +1136,3 @@ structure Panel {S:KerD45Syzygy D} (f:Frame S) where
  js:J^2=(D.gj 2*f.E).derivative
  jd:J.derivative=0
  hj:C f.μ*D.gj 2*f.E=f.H^2+Ndom*J^2
-namespace Frame
-variable {S:KerD45Syzygy D} (f:Frame S)
-theorem panel_nonzero (b1:D.gj 1≠0) (qn:f.q≠0):Nonempty (Panel f):=by
- obtain ⟨m,mm⟩:=middle_m D
- have mn:m≠0:=by
-  intro mz
-  rw[mz,mul_zero] at mm
-  exact mul_ne_zero b1 (pow_ne_zero 2 (loc_nonzero _)) mm
- obtain ⟨g,gg,qq⟩:=middle_g47 Ndom _ _ f.q m _ _ f.md mm f.q2
- have ff:f.Q^2*polyF (D.gj 2) (D.gj 1) (D.gj 0) (delta S) S.R=Ndom*m*(delta S)^4*f.P^2:=by
-  rw[←mm,Q,mul_pow]
-  have eq:=polyF_id _ _ _ _ _ f.p _ _ _ f.p2 f.q2 f.r2 f.rz f.pz
-  linear_combination loc (low D)^2*eq
- have id:C f.μ*D.gj 2*f.E*f.Q^4=f.Q^4*f.H^2+Ndom*(f.Yj g)^2:=
-  h_order47 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ f.mh (derivative_comp_square _)
-   (delta_nonzero S) (loc_nonzero _) (loc_split S) qq (by rw[←f.pe];exact ff) f.oe
- obtain ⟨J,jy,js,jd,hj⟩:=get_flatJ _ _ _ _ _ _ _ f.mn f.md
-  (mul_ne_zero qn (loc_nonzero _)) id (f.yflat g)
- have gn:g≠0:=by
-  intro gz
-  have jz:J=0:=by
-   have yz:f.Yj g=0:=by simp[gz,Yj,flatJ]
-   rw[jy] at yz
-   exact (mul_eq_zero.mp yz).resolve_left (pow_ne_zero 2 (mul_ne_zero qn (loc_nonzero _)))
-  rw[jz,zero_pow (by decide),mul_zero,add_zero] at hj
-  apply f.gzero_drop hj
-  apply mul_right_cancel₀ mn
-  change f.Q^2=_ at qq
-  rw[gz,zero_pow (by decide),mul_zero,add_zero] at qq
-  rw[qq] at ff
-  linear_combination ff
- exact ⟨⟨m,g,J,qn,mn,gn,mm,gg,qq,ff,jy,js,jd,hj⟩⟩

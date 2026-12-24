@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.FlexLowZero60
+import ProximityPrize.SubmissionBinaryLower.FlexJetPoly63
 import ProximityPrize.SubmissionBinaryLower.FlexSingle60
 
 set_option Elab.async false
@@ -31,7 +31,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
   lowScope60 h B e P Q a p g+(if A₄.eval 0=0 then 1 else 0)≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-   (if e=13 then (33:ℝ) else 40)*d₀:=by
+   (if e=13 then (33:ℝ) else if e=14 then 182/5 else 40)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=forced53 N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -46,9 +46,9 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   exact pp
  have nn:=lowMarkerNN60 d₀ A₂ h x
  have lift (fee:lowScope60 h B e P Q a p g≤lowCorePrice62 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (33:ℝ) else 40)*d₀):
+      (if e=13 then (33:ℝ) else if e=14 then 182/5 else 40)*d₀):
     lowScope60 h B e P Q a p g+(if A₄.eval 0=0 then 1 else 0)≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (33:ℝ) else 40)*d₀:=by
+      (if e=13 then (33:ℝ) else if e=14 then 182/5 else 40)*d₀:=by
    unfold lowBase60 lowCorePrice62 at *
    split_ifs at * <;>linarith only[fee]
  by_cases lo:0<d₀
@@ -71,7 +71,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (33:ℝ) else 40)*(0:ℕ):=by
+ have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (33:ℝ) else if e=14 then 182/5 else 40)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -122,9 +122,18 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
     v.repair (fun _=>pr) tr (by omega) (fun _=>fee)
    have route:Route54 h 4 P Q p 3 (5/2):=by
     simpa using liftFee60 (w:=3) (n:=5) v.hd v.pq v.hit sh (fun T e=>nearFee60 src m e)
-   have upper:lowBase60 e≤lowBase60 e+lowMarker60 0 A₂ h x+(if e=13 then (33:ℝ) else 40)*(0:ℕ):=by simp only[Nat.cast_zero,mul_zero,add_zero];exact le_add_of_le_of_nonneg le_rfl nn
-   exact (lowZero60 (F:=lowBase60 e) rr le_rfl sh.fan (.inl rfl) route
-     (by unfold etaFlex60 lowBase60;split_ifs<;>norm_num)).trans upper
+   have upper:lowBase60 e≤lowBase60 e+lowMarker60 0 A₂ h x+(if e=13 then (33:ℝ) else if e=14 then 182/5 else 40)*(0:ℕ):=by simp only[Nat.cast_zero,mul_zero,add_zero];exact le_add_of_le_of_nonneg le_rfl nn
+   rcases jetAlternatives63 N v src ex fe fd sh thick.1 thick.2 y ye slo with cheap|⟨fan,pm⟩
+   ·exact (lowZero60 (F:=lowBase60 e) rr le_rfl sh.fan (.inl rfl) cheap
+      (by unfold etaFlex60 lowBase60;split_ifs<;>norm_num)).trans upper
+   have cap(i:I):3*a i+2*0+2*p i≤capW a p 0 0 i:=by unfold capW capV;omega
+   have price:=rr.tariff63 cap pm fan route (etaFlex60 e) (zFlex60 e/Fintype.card I)
+      (by unfold etaFlex60;split<;>norm_num)
+   apply le_trans _ upper
+   norm_num[lowScope60] at price ⊢
+   unfold etaFlex60 at price ⊢
+   unfold lowBase60
+   split_ifs at price ⊢<;>norm_num at price ⊢<;>linarith only[price]
   refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa) (by linarith only[lift'])
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
  have extra:10≤lowMarker60 0 A₂ h x:=by
@@ -198,7 +207,7 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.excess60 (some (point j))+(if (μ (D.gj 2)).eval (point j)=0 then 1 else 0)≤lowBase60 t.tier.e+
     (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 10) else 0)+
-    (if t.tier.e=13 then (33:ℝ) else 40)*d:=by
+    (if t.tier.e=13 then (33:ℝ) else if t.tier.e=14 then 182/5 else 40)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)

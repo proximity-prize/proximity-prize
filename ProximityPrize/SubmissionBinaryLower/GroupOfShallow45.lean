@@ -28,14 +28,14 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 private theorem zband49 (w n m v e h:ℕ) (wl:5242874≤ w)
   (basic:2097176+16*v+e≤8*(w-5242874)+12*n+7*m)
   (eq:h=8*(w-5242874)+12*n+7*m-2097176):
-  (21555000+1040*v≤133*h+214*m+68*n→21555000+1040*(v:ℤ)≤133*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)+214*(m:ℤ)+68*(n:ℤ)) ∧
-  (¬21555000+1040*v≤133*h+214*m+68*n →
+  (21555000+1040*v≤133*h+214*m+919*n→21555000+1040*(v:ℤ)≤133*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)+214*(m:ℤ)+919*(n:ℤ)) ∧
+  (¬21555000+1040*v≤133*h+214*m+919*n →
    5*(w-5242874)+16*n+33*m+16*h<2*2097152+156*v ∧
    8*(w-5242874)+12*n+7*m≤h+2097176∧m+h≤317000 ∧
    12*(w-5242874)+20*n+21*(m+h)<4*2097152+128*v ∧
-   ∀ b:ℕ,(2*m+2*e+16*v+4*b≤4550+h∨93*m+32*(2*e+16*v+4*b)≤35*h)→
-   133*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)+214*(m:ℤ)+68*(n:ℤ)≤21555000+1040*(v:ℤ) ∧
-   (2*(m:ℤ)+2*(e:ℤ)+16*(v:ℤ)+4*(b:ℤ)≤4550+(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)∨93*(m:ℤ)+32*(2*(e:ℤ)+16*(v:ℤ)+4*(b:ℤ))≤35*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176))):=by
+   ∀ b:ℕ,(2*m+2*e+16*v+4*b≤2090+h∨1995*m+1847*e+9871*v+1738*b≤2084000+1000*h∨93*m+32*(2*e+16*v+4*b)≤35*h)→
+   133*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)+214*(m:ℤ)+919*(n:ℤ)≤21555000+1040*(v:ℤ) ∧
+   (2*(m:ℤ)+2*(e:ℤ)+16*(v:ℤ)+4*(b:ℤ)≤2090+(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)∨1995*(m:ℤ)+1847*(e:ℤ)+9871*(v:ℤ)+1738*(b:ℤ)≤2084000+1000*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176)∨93*(m:ℤ)+32*(2*(e:ℤ)+16*(v:ℤ)+4*(b:ℤ))≤35*(8*(((w:ℤ)-5242874))+12*(n:ℤ)+7*(m:ℤ)-2097176))):=by
  constructor
  ·omega
  intro low
@@ -51,8 +51,18 @@ private theorem zband49 (w n m v e h:ℕ) (wl:5242874≤ w)
  constructor
  ·exact_mod_cast (lt_of_not_ge low).le
  ·exact_mod_cast ruled
-private theorem vcap49 {e v:ℕ} (h:e+3*v≤233999):e+3*v≤234000∧v≤78000:=by omega
-theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosure K)) (hq:q=1∨q=2) (window:ResidualWindow f)
+private theorem vcap49 {e v:ℕ} (h:e+3*v≤237599):e+3*v≤237600∧v≤79200:=by omega
+def NativeResidual63 (D:KerD45Data):Prop:=
+ let h:=8*(D.W_F-5242874)+12*D.n0+7*D.n1-2097176
+ 133*h+214*D.n1+919*D.n0<21555000+1040*D.n3 ∧
+ ∃ outside:Finset (AlgebraicClosure K),
+  (∀ x∈outside,(∀ i:I,B6407ExteriorNative.ι (BinaryIRSProfile.domain i)≠x) ∧
+    ((D.gj 2).map B6407ExteriorNative.ι).eval x=0 ∧
+    ((D.gj 0).map B6407ExteriorNative.ι).eval x=0) ∧
+  B6445Zero.NativeJetWindow63 D h outside.card ∧
+  35*h<93*D.n1+32*(2*B6407H16Total.nativeExceptional D+16*D.n3+4*outside.card) ∧
+  2084000+1000*h<1995*D.n1+1847*B6407H16Total.nativeExceptional D+9871*D.n3+1738*outside.card
+theorem payment_or_native_window63 (price:B6445Zero.JointPrice62 (AlgebraicClosure K)) (hq:q=1∨q=2) (window:ResidualWindow f)
   (geom:Geometry f) (derivativeGate:B6407SmallGateOrdinary.DerivativeGate f)
   (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤501248)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
@@ -63,7 +73,7 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
     (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree):
-  FamilyPayment u₀ u₁ q S P Az (coreBudget6430 q):=by
+  FamilyPayment u₀ u₁ q S P Az (coreBudget6430 q) ∨ (1000000<S.card ∧ NativeResidual63 d.D):=by
  by_cases large:1000000<S.card
  ·have ev:=window_charge6430 window
   have agreement (t:K) (ht:t∈S):B6430StrongFourthGates.A6430≤(Az t).card:=by
@@ -82,15 +92,16 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
   let h:=8*(d.D.W_F-5242874)+12*d.D.n0+7*d.D.n1-2097176
   have bands:=zband49 d.D.W_F d.D.n0 d.D.n1 d.D.n3
    (B6407H16Total.nativeExceptional d.D) h (by rw[nw];exact wl) basic rfl
-  by_cases outer:21555000+1040*d.D.n3≤133*h+214*d.D.n1+68*d.D.n0
-  ·have band:21555000+1040*(d.D.n3:ℤ)≤133*(8*(((d.D.W_F:ℤ)-5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+214*(d.D.n1:ℤ)+68*(d.D.n0:ℤ):=bands.1 outer
+  by_cases outer:21555000+1040*d.D.n3≤133*h+214*d.D.n1+919*d.D.n0
+  ·left
+   have band:21555000+1040*(d.D.n3:ℤ)≤133*(8*(((d.D.W_F:ℤ)-5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+214*(d.D.n1:ℤ)+919*(d.D.n0:ℤ):=bands.1 outer
    obtain ⟨Q,F,qn,qd,exc,seed,wt,van,deficit⟩:=
     B6445Outer.native_jetcap1_certificate_6430 hq f window.lower
      window.weightCap window.height
      plane derivativeGate (vcap49 ev).1 (vcap49 ev).2 geom S P Az native agreement gap hz d low s mid clean
      R T normal band den red stable large
    have ticket:SliceTicket u₀ u₁ q (S \ F) P Az (5640000000000000000*q):=
-    SliceTicket.lineOrder Q 3537 19622 (414095844*q) 21255846485 347028999
+    SliceTicket.lineOrder Q 3537 19622 (392095844*q) 21255846485 366982599
      (B6445Outer.jetcap1Witness q)
      (B6445Outer.jetcap1_allowance_receipt q hq) qn qd seed wt
      (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
@@ -103,12 +114,25 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
    ·rw[Fin.sum_univ_one]
     unfold coreBudget6430 escapeReserve denominatorReserve
     omega
+  by_cases residual:NativeResidual63 d.D
+  ·exact Or.inr ⟨large,residual⟩
+  left
   obtain ⟨room,upper,lowerN,space,smallRow⟩:=bands.2 outer
   let AtSite:=fun outside:Finset (AlgebraicClosure K)=>
    ∀ x∈outside,(∀ i:I,B6407ExteriorNative.ι (BinaryIRSProfile.domain i)≠x) ∧
     ((d.D.gj 2).map B6407ExteriorNative.ι).eval x=0∧((d.D.gj 0).map B6407ExteriorNative.ι).eval x=0
-  have bounds (outside:Finset (AlgebraicClosure K)) (common:AtSite outside):=
-   B6445Zero.z45_global price s mid low.orderCap R T normal outside common h upper lowerN room space
+  have bounds (outside:Finset (AlgebraicClosure K)) (common:AtSite outside):
+    2*d.D.n1+2*B6407H16Total.nativeExceptional d.D+16*d.D.n3+4*outside.card≤2090+h∨1995*d.D.n1+1847*B6407H16Total.nativeExceptional d.D+9871*d.D.n3+1738*outside.card≤2084000+1000*h ∨
+    93*d.D.n1+32*(2*B6407H16Total.nativeExceptional d.D+16*d.D.n3+4*outside.card)≤35*h:=by
+   rcases B6445Zero.z45_global63 price s mid low.orderCap R T normal outside common h upper lowerN room space with ok|win
+   ·rcases ok with first|second
+    ·exact Or.inl first
+    exact Or.inr (Or.inr second)
+   by_cases rates:1995*d.D.n1+1847*B6407H16Total.nativeExceptional d.D+9871*d.D.n3+1738*outside.card≤2084000+1000*h
+   ·exact Or.inr (Or.inl rates)
+   by_cases alt:93*d.D.n1+32*(2*B6407H16Total.nativeExceptional d.D+16*d.D.n3+4*outside.card)≤35*h
+   ·exact Or.inr (Or.inr alt)
+   exact (residual ⟨lt_of_not_ge outer,outside,common,win,lt_of_not_ge alt,lt_of_not_ge rates⟩).elim
   have band (outside:Finset (AlgebraicClosure K)) (common:AtSite outside):=
    smallRow outside.card (bounds outside common)
   obtain ⟨Q,F,qn,qd,exc,seed,wt,van,deficit⟩:=
@@ -117,9 +141,9 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
     plane derivativeGate (vcap49 ev).1 (vcap49 ev).2 geom S P Az native agreement gap hz d low s mid clean
     R T normal band den red stable large
   have ticket:SliceTicket u₀ u₁ q (S \ F) P Az (5656000000000000000*q):=
-   SliceTicket.lineOrder Q 1470 12604 (955084000*q) 13373455599 150339999
+   SliceTicket.lineOrder Q 1694 14528 (824996852*q) 15417642035 174838999
     (B6445Small.jetcap1Witness q)
-    (by rcases hq with rfl | rfl<;>decide +kernel) qn qd seed wt
+    (B6445Small.jetcap1_allowance_receipt q hq) qn qd seed wt
     (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
     (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
   refine ⟨F,1,fun _=> S \ F,fun _=> 5656000000000000000*q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
@@ -130,10 +154,29 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
   ·rw[Fin.sum_univ_one]
    unfold coreBudget6430 escapeReserve denominatorReserve
    omega
- ·refine ⟨S,0,Fin.elim0,Fin.elim0,fun i=> Fin.elim0 i,Finset.subset_union_left,fun i=> Fin.elim0 i,?_⟩
+ ·left
+  refine ⟨S,0,Fin.elim0,Fin.elim0,fun i=> Fin.elim0 i,Finset.subset_union_left,fun i=> Fin.elim0 i,?_⟩
   simp only[Finset.univ_eq_empty,Finset.sum_empty,add_zero]
   unfold coreBudget6430 escapeReserve denominatorReserve
   omega
+theorem payment_when_closed63 (price:B6445Zero.JointPrice62 (AlgebraicClosure K)) (hq:q=1∨q=2) (window:ResidualWindow f)
+  (geom:Geometry f) (derivativeGate:B6407SmallGateOrdinary.DerivativeGate f)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤501248)
+  (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
+  (hz:z∈S) (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
+  (s:KerD45Syzygy d.D) (mid:d.D.gj 1=0) (clean:MiddleStable f z)
+  (R T:E) (normal:(d.D.f1.map planeMap).eval (planeValue s)/planeMap (d.D.gj 2) =
+    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+  (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
+  (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree)
+  (closed:1000000<S.card → ¬NativeResidual63 d.D):
+  FamilyPayment u₀ u₁ q S P Az (coreBudget6430 q):=by
+ rcases payment_or_native_window63 price hq window geom derivativeGate plane native gap
+   hz d low s mid clean R T normal den red stable with pay|⟨many,win⟩
+ ·exact pay
+ exact (closed many win).elim
+
 end
 section
 open B6401Params (wY N)

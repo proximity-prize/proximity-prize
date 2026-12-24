@@ -526,22 +526,143 @@ open AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 section
 open AstraLog6430
+set_option maxHeartbeats 2000000 in
 theorem fre8 {i b v k r e w g a z u n D:ℤ} (ft:EFrame false 3 2 i b v k r e w g a z u n D) :
-  0≤75*k+42*r-11*e-53*w-16*g+16*(4*D)+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
+  0≤308*k+159*r-41*e-202*w-74*g+74*(4*D)+592*i+9*b-559*v+42*(a-a%2)+48*(g-g%16):=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- have dv8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
- have zd:z%8=0:=Int.dvd_iff_emod_eq_zero.mp zd
- norm_num only [show (2:ℤ)^2=4 by decide,show (2:ℤ)^3=8 by decide,cond_false] at cs ord
+ have ge8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
+ have ze8:z%8=0:=Int.dvd_iff_emod_eq_zero.mp zd
+ norm_num only [show (2:ℤ)^2=4 by decide,show (2:ℤ)^3=8 by decide,Bool.cond_false] at cs ord
+ clear gd zd
+ obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩:=st
+ have ere:e≤r:=by clear * - en eu er rn;omega
+ have ia:i≤1:=by clear * - vn iv;omega
  have te:(k-r+w)%4=0:=by omega
  have de : -4≤4*D∧(4*D<0 → (k-r+w)%8=4):=by omega
+ have ha:0≤a-a%2:=by omega
+ have di:g%16≤8:=by omega
+ have lb:=de.1
+ have ha1:a-1≤a-a%2:=by omega
+ by_contra! bad
+ have sim:159*r-48*w-41*e-26*g+296*D+130*i+163*b+57*v+42*(a-a%2)-48*(g%16)<0:=by
+  linarith only[bad,so]
+ have flat:159*r-48*w-41*e-26*g+130*i+163*b+57*v+42*(a-a%2)<680:=by
+  linarith only[sim,lb,di]
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·exact pe80 st an te de g0 wi zero z3
- have g8:8≤g:=by omega
+ ·subst g
+  norm_num at sim bad
+  have rg:111*r+82*i<337:=by
+   linarith only[sim,lb,wi,eu,bn,vn,ha]
+  have rr:r+i≤3:=by clear * - rg ia;omega
+  have low: -3≤k-r+w:=by
+   by_cases wn:w<0
+   ·linarith only[zero wn,rr,ii]
+   linarith only[wn,k0,rr]
+  have up:k-r+w<4:=by linarith only[bad,wi,lb,ha,eu,iv,bn,rr,ii]
+  have dn:0≤D:=by clear * - low up te de;omega
+  linarith only[sim,wi,ha,dn,bn,vn,ii,ere,rn]
+ have g8:8≤g:=by clear * - ge ge8;omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact pe81 st an g8 dv8 te de ve gr wf wc
- ·have nv:a+2*g-w-r≤4*n∨2*g-r-i≤8*n:=by omega
-  exact pe82 st an g8 dv8 kn nv (by omega) (by omega)
- exact pe83 st an g8 dv8 te de ve wm wv wp va
+ ·have rg:63*r-26*g<721:=by linarith only[flat,eu,wc,ha,ii,bn,vn]
+  have gg:g=8:=by
+   have cg:g=8∨g=16:=by clear * - gr rg ge8 g8;omega
+   rcases cg with h|h
+   ·exact h
+   subst g
+   norm_num at sim
+   linarith only[sim,gr,lb,eu,wc,ha,ii,bn,vn]
+  subst g
+  have wr:w=16+a-r:=by
+   rcases wf with wf|wf
+   ·exfalso
+    have h:r≤8:=by
+     apply Int.le_of_lt_add_one
+     linarith only[flat,eu,wf,ha,ii,bn,vn]
+    have er0:e=0:=by clear * - er en eu h gr;omega
+    linarith only[flat,er0,wf,ha,ii,bn,vn,gr]
+   ·linarith only[wf]
+  have rr:r=8:=by
+   have h:r<9:=by linarith only[flat,wr,wc,ha1,eu,ii,bn,vn]
+   clear * - h gr
+   omega
+  subst r
+  norm_num at bad
+  have z0:e=0:=by clear * - er eu en;omega
+  have iz:i=0:=by
+   have h:i<1:=by linarith only[bad,wr,wc,ha1,z0,so,vn,bn,lb]
+   clear * - h ii
+   omega
+  have v0:v=0:=by clear * - ve z0 vn iv iz;omega
+  have eq:2*k=w:=by
+   have h:2*k-w<1:=by linarith only[bad,wr,wc,ha1,z0,iz,v0,bn,lb]
+   clear * - h so v0 iz bn
+   omega
+  have dn:D<0:=by linarith only[bad,eq,z0,iz,v0,wr,wc,ha1,bn]
+  have ap:0<a:=by linarith only[bad,eq,z0,iz,v0,wr,ha,bn,lb]
+  have mo:=de.2 (by exact mul_neg_of_pos_of_neg (by decide) dn)
+  clear * - mo ap wc wr iz eq
+  omega
+ ·have dn:0≤D:=by clear * - lg np;omega
+  have proj:127*r-41*e-26*g+296*D+82*i+179*b+121*v<384:=by linarith only[sim,kn,so,ha,di]
+  have nd:n-1≤D:=by clear * - lg;omega
+  have gg:g=8:=by
+   have gm:g<16:=by
+    rcases nv0 with h|h
+    ·linarith only[proj,kn,so,nd,h,an,ii,bn,vn,rn,eu]
+    ·linarith only[proj,nd,h,ii,bn,vn,rn,eu]
+   clear * - gm g8 ge8
+   omega
+  subst g
+  have rr:r≤4:=by
+   apply Int.le_of_lt_add_one
+   linarith only[proj,dn,eu,ii,bn,vn]
+  have nn:2≤n:=by clear * - nv0 so kn an iv vn bn rr;omega
+  have dl:2≤D:=by clear * - nn lg;omega
+  linarith only[proj,dl,ere,ii,bn,vn,rn]
+ ·have rel:189*r-110*g+124*i+163*b+81*v<379+48*(g%16):=by
+   linarith only[sim,lb,wm,wv,ha1,eu]
+  have slack:154*(2*k-w-4*v+3*i-b)+189*r-110*g+124*i+163*b+81*v+296*(D+1)<379+48*(g%16):=by
+   linarith only[bad,wm,wv,ha1,eu]
+  have hh:2*g≤3*r+i:=by linarith only[wm,wv,an,vn]
+  have gg:g=8∨g=16∨g=24∨g=32∨g=40:=by
+   have hm:g<48:=by linarith only[rel,hh,ii,bn,vn,di]
+   clear * - hm ge8 g8
+   omega
+  have paired:(g=16∨g=40) → False:=by
+   intro pair
+   have pair2:(g=16∧r=11)∨(g=40∧r=27):=by
+    clear * - pair hh rel ii ia bn vn
+    rcases pair with rfl|rfl <;> omega
+   have slim:154*(2*k-w-4*v+3*i-b)+124*i+163*b+81*v+296*(D+1)<60:=by
+    clear * - pair2 slack
+    rcases pair2 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>omega
+   have tight:i=0∧b=0∧v=0∧2*k=w∧4*D<0:=by
+    clear * - slim ii bn vn lb so
+    omega
+   obtain ⟨iz,bz,vz,eq,nd⟩:=tight
+   have mo:=de.2 nd
+   clear * - pair2 mo iz vz eq wv wm an
+   rcases pair2 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>omega
+  rcases gg with h|h|h|h|h
+  ·subst g
+   have rr:r=5∨r=6∨r=7∨r=8:=by clear * - ii ia rel bn vn hh;omega
+   clear * - bad wm wv wp so ii ia bn vn iv er en eu te de rr an
+   have wr:8≤w∧w≤14:=by clear * - rr ia wm an wp en;omega
+   obtain ⟨wl,wu⟩:=wr
+   rcases rr with rfl|rfl|rfl|rfl <;>
+    first | omega | (interval_cases w <;> first | omega | (by_cases iu:i=0 <;> omega))
+  ·exact paired (.inl h)
+  ·subst g
+   have rr:r=16∨r=17∨r=18:=by clear * - ii ia rel bn vn hh;omega
+   clear * - bad wm wv so ii ia bn vn iv er en eu te de rr an
+   have wr:30≤w∧w≤37:=by clear * - rr ia wm an wv vn;omega
+   obtain ⟨wl,wu⟩:=wr
+   rcases rr with rfl|rfl|rfl <;>
+    first | omega | (interval_cases w <;> first | omega | (by_cases iu:i=0 <;> omega))
+  ·subst g
+   norm_num at rel
+   linarith only[rel,hh,ii,bn,vn]
+  ·exact paired (.inr h)
 section
 open B6430Wall1R B6430Wall1Hasse2 BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary

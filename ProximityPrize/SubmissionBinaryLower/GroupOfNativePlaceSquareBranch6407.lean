@@ -194,7 +194,7 @@ theorem native_hasse_budget_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
 end
 section
 def FourthRow47 (D:KerD45Data):Prop:=
- 284658*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
+ 285215*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
    1098466*(D.n3:ℤ)-78933*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 def FourthGate47 {D:KerD45Data} (S:KerD45Syzygy D):Prop:=
  ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative ∧

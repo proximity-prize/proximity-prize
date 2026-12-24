@@ -61,7 +61,7 @@ theorem finiteShare60
   ·have z:=t.rebate60 NL sd aux x h
    have nn:0≤(if x∈lowSet D then lowBase60 t.tier.e else 0):=by
     unfold lowBase60;split_ifs <;>norm_num
-   have nn':0≤unit60 t.tier.e*ordK(x,m.q):=by unfold unit60;split<;>positivity
+   have nn':0≤unit60 t.tier.e*ordK(x,m.q):=by unfold unit60;split_ifs<;>positivity
    linarith only[z,nn,nn']
   have h':ordK(x,r)=0:=rootMultiplicity_eq_zero h
   have p:=t.finiteOne60 NL m tp rn aux x hx 0 (.inl rfl)
@@ -99,7 +99,7 @@ theorem mergeJoined60 (u b t i a h j f n e c g v q l:ℕ)
   (x y:ℝ) (k:ℕ)
   (fee:x≤lowBase60 k*n+40*u+58*t-33*b+unit60 k*(q:ℝ))
   (fin:12*b+3*u+18*t+5*g+5*j+q+l≤e+2*c)
-  (sky:y≤(if k=13 then 33 else 40)*(v:ℝ))
+  (sky:y≤(if k=13 then 33 else if k=14 then 182/5 else 40)*(v:ℝ))
   (upper:(e:ℤ)+2*c+18*i+2*h+3*((v-5*i:ℕ):ℤ)≤7*(a:ℤ)-2097166+8*((f:ℤ)+n)):
   y+x+unit60 k*(l:ℝ)≤40*(u:ℝ)+15*unit60 k*i+58*t-33*b+
   unit60 k*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j)+lowBase60 k*n:=by

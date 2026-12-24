@@ -1,5 +1,212 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfEBook45
 set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+section
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 5000
+open Point39
+theorem Point39.validHigh16Price63:ValidED47 16 3 (dSpec47 3) ⟨244,284,164,148,144,36,16,0,0,0,656,874,190,0,1⟩:=by
+ constructor
+ ·intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  norm_num[ZeroED47,oneED47] at cost
+  clear hsp
+  have zlo:16≤H:=by clear * - range;omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
+  have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
+  have vw:v-i≤K+w:=by
+   clear * - hi hK hn hv hv3 vk
+   by_cases vv:v=1
+   ·have:=hv3 vv
+    by_cases neg:w<0
+    ·have:=(hv3 vv).2.2.2 neg
+     omega
+    omega
+   omega
+  have vi0:i+v+e≤1:=by
+   clear * - hi hv hv3 src he
+   by_cases vv:v=1
+   ·have:=hv3 vv;omega
+   by_cases ii:i=1
+   ·have:=src ii;omega
+   omega
+  have pos:244*(K-r+w)≤244*K+284*r-164*w-144*e-656*v+874*i-190*b:=by
+   linarith
+  have neg: -284*(K-r+w)-144≤244*K+284*r-164*w-144*e-656*v+874*i-190*b:=by
+   linarith
+  have negE:(K-r+w)%2=0 → -284*(K-r+w)≤244*K+284*r-164*w-144*e-656*v+874*i-190*b:=by
+   intro tm
+   have hk:e+2*v-i≤K:=by
+    clear * - vk tm hi hv hp he so b0 hn hv3 src
+    by_cases h:v=1
+    ·have:=hv3 h;omega
+    by_cases h:i=1
+    ·have:=src h;omega
+    omega
+   have hu:e+2*v≤K+w:=by
+    clear * - tm hp he vw vi0 hi hv
+    omega
+   linarith
+  rcases cost with h|h|h|h|h|h
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·linarith
+  ·linarith
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·by_cases eq:4*(K-r+w)= -2*H
+   ·have bg:=negE (by clear * - eq mod16;omega)
+    linarith
+   have more:4*(K-r+w)≤ -2*H-4:=by clear * - h eq mod16;omega
+   linarith
+ ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz evenH hG hw hcase parity hfar hY
+  have qn50:=q
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  norm_num[FarED47] at hY
+  obtain ⟨va,residual,rG,re⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
+  clear qn50
+  have lo:16≤H:=by clear * - range;omega
+  have hiH:H≤16:=by clear * - range;omega
+  rcases hY with hY|hY
+  ·have hq:=hfar (by clear * - hH hY;omega)
+   rcases hq with xf|xf<;>rcases hcase with h|h <;>
+    linarith
+  rcases hcase with h|h
+  ·linarith
+  ·rcases parity with pa|pa|pa<;>linarith
+ ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
+  have qn50:=q
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Near,dSpec47] at hN
+  obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
+  obtain ⟨hre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
+  clear qn50
+  have lo:16≤H:=by clear * - range;omega
+  have hiH:H≤16:=by clear * - range;omega
+  have hf:0≤244*K+284*r-164*w-144*e-656*v+874*i-190*b:=by
+   clear * - hkw he hi hv hr hs3 b0 bi hp hre hrv hw1 src hv3
+   by_cases sm:r≤1
+   ·by_cases rr:r=1
+    ·have:=hw1 rr
+     omega
+    omega
+   by_cases odd:e=1
+   ·have ge:3≤ r:=by omega
+    linarith
+   have even:e=0:=by omega
+   linarith
+  rcases hG with h|h|h
+  ·have hd:=hY1 h
+   clear hY0 hY1 hhi
+   rcases hd with u|u|u|u
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
+    have ve:i+v≤ e:=by
+     have vp:=hv3.2
+     clear * - hi hv he vp src
+     by_cases h:v=1
+     ·have:=vp h;omega
+     by_cases h:i=1
+     ·have:=src h;omega
+     omega
+    have rh:H≤2*(r+i):=by
+     rcases hM with hm|hm
+     ·linarith
+     ·linarith
+    have ev:H+2*e≤2*r+4*i:=by
+     obtain ⟨l,hl⟩:=hv3.1
+     clear * - hl hp rh he hi
+     omega
+    linarith
+   ·linarith
+  ·have hY:=hY0 (by clear * - h hH;omega)
+   clear hY0 hY1
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+  ·have hY:=hY0 (by clear * - h hH;omega)
+   clear hY0 hY1
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+ ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz hmc hw hwr h2r h5 hmt hmt2 hmt3 ht h7
+  have qn50:=q
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Main,dSpec47] at hmt ht
+  have rlo:16≤ H:=by clear * - range;omega
+  have rhi:H≤16:=by clear * - range;omega
+  let s:=2*K-w+3*i-4*v-b
+  let y:=3*r-2*G
+  obtain ⟨hs0,hy,hy',py,hy3,ext,va,sy,yi,ie⟩:=numMain50 qn50 b0 bi so src sv hwr h2r h5 s y rfl rfl
+  clear qn50
+  have hstep:r+1≤w:=by omega
+  have cut7:0≤400+1560*y-2040*a+4370*i-3280*v-950*b-720*e:=by
+   clear * - he hi hv b0 bi ha va hy hy3
+   clear_value y
+   by_cases vv:v=1
+   ·have:=va vv
+    omega
+   omega
+  unfold y at cut7 hy hy' hy3
+  unfold s at ext
+  rcases hmc with h|h|h|h
+  ·obtain u|u|u|u|u|u|u|u:=ht h
+   ·linarith
+   ·linarith
+   ·linarith
+   ·linarith
+   ·linarith
+   ·have modM:(s+3*a-3*i+4*v+b+6-5*e)%10=0:=by
+     unfold s
+     clear * - hp hwr h range u
+     omega
+    have cutM:1584≤768*a+936*s+1562*i+464*v-14*b-720*e:=by
+     clear * - he hi hv b0 bi ie ha va hs0 modM
+     clear_value s
+     rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+     ·omega
+     all_goals rcases numA4 ha with av|av|av|av|av<;>omega
+    unfold s at cutM
+    linarith only[range,h,hwr,hL,hc,cutM,u]
+   ·linarith
+   ·rcases h7 h u.1 with h7|h7
+    ·linarith
+    ·linarith
+  ·have vm:=hmt (by linarith)
+   rcases hmt2 h.1 with u|u|u
+   ·linarith
+   ·linarith
+   ·linarith
+  ·have vm:=hmt (by linarith)
+   rcases hmt3 h.1 with u|u|u
+   ·linarith
+   ·linarith
+   ·linarith
+  ·have vm:=hmt (by linarith)
+   by_cases lg:G≤5*H
+   all_goals linarith
+end
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 5400
@@ -52,15 +259,15 @@ theorem beginE53 (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:FifthJet.
     ·rw[max_eq_right cut] at hs41
      have am:30821943552+28696*zDen+22657*degY+118064*nThree+129428*nOne≤26358*degK+46216*degU+10784*degR+258984*nLow:=by linarith only[hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
      exact .inl (.flat16m1 (by exact_mod_cast hzeta) (by exact_mod_cast cut) (by exact_mod_cast am))
-   ·have paid:=allD rfl 3 16 ⟨258,288,166,156,146,34,18,0,0,0,656,900,190,0,1⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49High16BigR0.fee50 (by decide)
+   ·have paid:=allD rfl 3 16 ⟨244,284,164,148,144,36,16,0,0,0,656,874,190,0,1⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl validHigh16Price63.fee50 (by decide)
     simp only[Weight.score] at paid
     simp only[FifthJet.Trial.price42] at hs41
     rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
     ·rw[max_eq_left cut] at hs41
-     have am:337641568+464*zDen+205*degY+1312*nThree+380*nOne≤258*degK+576*degU+332*degR+1800*nLow:=by linarith only[hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+     have am:327156320+440*zDen+200*degY+1312*nThree+380*nOne≤244*degK+568*degU+328*degR+1748*nLow:=by linarith only[hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
      exact .inl (.high16m0 (by exact_mod_cast hzeta) (by exact_mod_cast cut) (by exact_mod_cast am))
     ·rw[max_eq_right cut] at hs41
-     have am:337641568+240*zDen+205*degY+1312*nThree+380*nOne≤314*degK+464*degU+220*degR+1800*nLow:=by linarith only[hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+     have am:327156320+216*zDen+200*degY+1312*nThree+380*nOne≤300*degK+456*degU+216*degR+1748*nLow:=by linarith only[hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
      exact .inl (.high16m1 (by exact_mod_cast hzeta) (by exact_mod_cast cut) (by exact_mod_cast am))
   ·have paid:=all 16 ⟨12380,12380,2893,11800,8852,6489,1012,0,0,3120,29516,64774,32357,0,520⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49Aux16BigR0.fee50 (by decide)
    simp only[Weight.score] at paid

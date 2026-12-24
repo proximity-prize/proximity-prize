@@ -285,13 +285,13 @@ structure Geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
   (∀ i,d.D.k i≤3) → B6407NativePlace.FourthForm47 d.D
  plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<501249
  plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<501249
- middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤320399000+1051*count f.k 3
- short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤309523000+1195*count f.k 3
- short41b:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤308790000+1209*count f.k 3
- tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤311605000+1142*count f.k 3
+ middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤321321000+1051*count f.k 3
+ short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤310202242+1195*count f.k 3
+ short41b:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤309384512+1209*count f.k 3
+ tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312344919+1142*count f.k 3
  height:(f.WF-5242874)+(count f.k 0+count f.k 1)<524288
  ramification:5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
- plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤582570
+ plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤586475
 def DerivativeGate {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop :=
  3*(f.WF-5242874)+4*(count f.k 0+count f.k 1)<1048576+2*count f.k 3
 end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary

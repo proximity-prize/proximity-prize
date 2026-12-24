@@ -35,7 +35,7 @@ theorem WallPoint6434.first (q:WallPoint6434 K r w e v i a H G)
    ·by_cases h1:e=1<;>by_cases h2:i=1<;>omega
    ·omega
 def wallPrice53 (_H K r _w G e c L i v:ℤ):Prop :=
- 405*v-439*i≤44*K+293*r-198*G-249*e+120*c+33*L
+ 88*v-42*i≤8*K+53*r-36*G-33*e+22*c+6*L
 def wallPrice61 (_H K r _w G e c L i v:ℤ):Prop :=
  420*v-320*i≤44*K+291*r-198*G-150*e+124*c+33*L
 theorem WallPoint6434.zero (q:WallPoint6434 K r w e v i a H 0)
@@ -136,8 +136,20 @@ theorem WallPoint6434.main (q:WallPoint6434 K r w e v i a H G)
   ·linarith only[h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,va,hu]
   ·linarith only[h,p.1,p.2,so,hc,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu]
   ·have low:7*H+6*a+8*v-6*i≤10*r:=by linarith only[h,p,we,so]
-   clear * - hd hH size low p h we l0 hc he hp hi hv ha va hu
-   by_cases vv:v=1<;>by_cases ii:i=1<;>by_cases ee:e=1<;>first | omega | rcases size with h16|h32|h64<;>first | omega | by_cases sm:r≤11<;>by_cases hd:r≤22<;>first | omega | by_cases hh:H≤80<;>first | omega | by_cases hx:H=64<;>first | omega | by_cases hy:r≤45<;>first | omega | by_cases hz:r=45<;>omega
+   by_cases large:110≤H
+   ·linarith only[large,low,p,h,we,l0,hc,he.2,hi.1,hv.1,ha,va]
+   by_cases big:2≤a
+   ·have vv:v=0:=by
+      by_cases vt:v=1
+      ·have := (hv1 vt).2.1
+       omega
+      omega
+    linarith only[vv,big,hH,p,h,we,l0,hc,he.2,hi.1,low]
+   clear * - big hd hH size low p h we l0 hc he hp hi hv ha va hu large so w1 w5 ei hm
+   have casesH:H=16∨H=32∨H=64∨H=80∨H=96:=by omega
+   have casesA:a=0∨a=1:=by omega
+   rcases casesH with rfl|rfl|rfl|rfl|rfl <;> rcases casesA with rfl|rfl <;>
+    first | omega | (by_cases vv:v=1 <;> by_cases ii:i=1 <;> by_cases ee:e=1 <;> omega)
   ·linarith only[h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu]
  ·obtain ⟨h2,h4⟩:=hc2 h
   linarith only[h2,h4,h,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu]
@@ -349,7 +361,7 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   rw[h0] at q
   rw[h0]
   /- At a zero of G the bonus is only needed to pay a possible negative
-  logarithmic order. It can be added to that order at coefficient 33. -/
+  logarithmic order. It can be added to that order at positive coefficients 6 and 33. -/
   have shift: -4*(K-r+w)≤3*(Λ+extra)∨4*(K-r+w)≤Λ+extra∨ -c≤Λ+extra:=by
    rcases cost with h|h|h<;>omega
   exact ⟨q.zero wi ei neg vh shift hc0, q.zero61 wi ei neg vh shift hc0⟩
@@ -456,7 +468,7 @@ def Wall1RowI6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
  Wall1PoleRow6435 degR zDen degK degU degY nLow nThree ∧
  524288+zDen+2*degY≤degK/2+degU+degR+2*nThree+2*nLow
 def Wall1RowII6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
- 1584*524288+228*zDen≤176*degK+2344*degU-1719*degY+3512*nLow-3240*nThree ∧
+ 288*524288+40*zDen≤32*degK+424*degU-214*degY+336*nLow-704*nThree ∧
  1584*524288+196*zDen≤176*degK+2328*degU-919*degY+2560*nLow-3360*nThree
 private theorem simple54 {F:Type*} [Field F] (x:F) {J E P Q:F[X]}
   (Jn:J≠0) (Pn:P≠0) (Qn:Q≠0) (cop:IsCoprime P Q) (Rz:hasseR J E P Q=0)
@@ -895,11 +907,11 @@ theorem native_terminal_wall1_II_global_6434
    terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,
    terminal_sum_degree yV sites hsub_y,terminal_sum_degree log sites hsub_log] at hsum1 hsum2
  have hInt1:
-   1584*524288+228*(B.den.natDegree:ℤ) ≤
-    176*spatialDegree (nativeDeterminantValue p q r)+
-    2344*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-
-    1719*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-    3512*((D.n0+D.n1:ℕ):ℤ)-3240*(D.n3:ℤ):=by
+   288*524288+40*(B.den.natDegree:ℤ) ≤
+    32*spatialDegree (nativeDeterminantValue p q r)+
+    424*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-
+    214*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
+    336*((D.n0+D.n1:ℕ):ℤ)-704*(D.n3:ℤ):=by
   rw[hth_sum,hdG,hdY] at hsum1
   linarith only[hsum1,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
  have hInt2:

@@ -32,7 +32,7 @@ open Darboux51.Sections51.Mirror51
 open Darboux51.Push
 open Darboux51.Push.Blend
 def unitFee60 (D:KerD45Data) (i:I):ℕ:=if D.k i=0 then 0 else if D.k i=1 then 2 else 4
-def unitCap60 (D:KerD45Data) (i:I):ℕ:=if D.k i=0 then 0 else if D.k i=1 then 14 else
+def unitCap60 (D:KerD45Data) (i:I):ℕ:=if D.k i=0 then 0 else if D.k i=1 then 12 else
   if D.k i=3 then 96 else if markFour51 D i then 80 else 56
 def feeAt60 (D:KerD45Data):L→ℕ:=Function.extend x (unitFee60 D) (fun _=>0)
 def capAt60 (D:KerD45Data):L→ℕ:=Function.extend x (unitCap60 D) (fun _=>0)

@@ -52,7 +52,7 @@ theorem mergeRemote60 (u b t i a h j f n e c g v q l:ℕ)
   (x y:ℝ) (remote:ℕ) (k:ℕ)
   (fee:x+remote≤lowBase60 k*n+40*u+58*t-33*b+unit60 k*(q:ℝ)+(q:ℝ)/3)
   (fin:12*b+3*u+18*t+5*g+5*j+q+l≤e+2*c)
-  (sky:y≤(if k=13 then 33 else 40)*(v:ℝ))
+  (sky:y≤(if k=13 then 33 else if k=14 then 182/5 else 40)*(v:ℝ))
   (upper:(e:ℤ)+2*c+18*i+2*h+3*((v-5*i:ℕ):ℤ)≤7*(a:ℤ)-2097166+8*((f:ℤ)+n)):
   y+x+remote+unit60 k*(l:ℝ)≤40*(u:ℝ)+15*unit60 k*i+58*t-33*b+
   unit60 k*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j)+lowBase60 k*n+(7*(a:ℝ)-2097166+8*((f:ℝ)+n))/3:=by
@@ -125,7 +125,7 @@ theorem global60
   (rn:r≠0) (un:U≠0) (ur:U∣r^98000) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
   (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
-  (width:b+T.natDegree≤5700) (hht:H₀≤4540000) (hs:ℓ+Tloss47 D T≤1477940):
+  (width:b+T.natDegree≤6060) (hht:H₀≤4542000) (hs:ℓ+Tloss47 D T≤1477860):
   let w:ℝ:=W₀
   let ht:ℝ:=H₀
   let z:ℝ:=zFlex60 t.tier.e
@@ -138,11 +138,11 @@ theorem global60
    tag60 t.tier.e*(tags47 D).card+40*D.n3+lowBase60 t.tier.e*D.n1+
    (if t.tier.e=13 then ((7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1))/3+(tags47 D).card+
        D.n0+r.natDegree+T.natDegree-(denominator (D.gj 2)).natDegree) else 0)
-  6*z*(ht+4*width'+η*(1477940-(ℓ:ℝ)-Tloss47 D T))-3*z^2*(w+2*width')≤
+  6*z*(ht+4*width'+η*(1477860-(ℓ:ℝ)-Tloss47 D T))-3*z^2*(w+2*width')≤
    budget-(29-3*(η+3)^2)*(2097152-(D.n0:ℝ)-D.n1)-
    recovery60 t.tier.e*t.tier.G+
    ((t.tier.e:ℝ)*ht+4*t.tier.J-4*t.tier.e*w)+70+(t.tier.G:ℝ)/100000:=by
-  have hn:(ℓ:ℝ)+Tloss47 D T≤1477940:=by exact_mod_cast hs
+  have hn:(ℓ:ℝ)+Tloss47 D T≤1477860:=by exact_mod_cast hs
   intro w ht z η wh budget
   apply t.line60 (need60 D T ℓ) budget (by unfold need60;linarith only[hn])
     (by unfold need60;linarith) (t.signal60 sd) width hht

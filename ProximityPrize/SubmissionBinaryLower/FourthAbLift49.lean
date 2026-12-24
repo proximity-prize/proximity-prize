@@ -148,7 +148,7 @@ private theorem scaleMu51 (L u v a c:Fin 4→K[X]) (P:K[X]) (pc:∀j,P=L j*c j):
  have d:=congrArg Matrix.det e
  rw[Matrix.det_mul_column,Matrix.det_mul_row,prod] at d
  exact d
-theorem orthScaled51 {z:K} (hz:z∈l.V) (w:Fin 4→K) (hw:∀j,w j∈l.V) (c:Fin 4→K[X])
+theorem orthScaled51 (miss:b.Missed63) {z:K} (hz:z∈l.V) (w:Fin 4→K) (hw:∀j,w j∈l.V) (c:Fin 4→K[X])
   (P:K[X]) (pc:∀j,P=l.L (w j)^2*c j)
   (same:∀j k,(l.L (w j)).natDegree=(l.L (w k)).natDegree):
   let u:=fun j=>C ((w j)^q)^2
@@ -177,7 +177,7 @@ theorem orthScaled51 {z:K} (hz:z∈l.V) (w:Fin 4→K) (hw:∀j,w j∈l.V) (c:Fin
   convert d using 1
   unfold a' a u v
   ring
- have e:=l.orth_std w hw same
+ have e:=l.orth_std miss w hw same
  have dm:(∏j,L j)*m=P*l.m0 w (l.X2 w):=
   scaleMu51 L u v (P0 (b:=b) w) c P pc
  have dn:(∏j,L j)*n=P*l.m1 w (l.X2 w):=by
@@ -195,7 +195,7 @@ theorem orthScaled51 {z:K} (hz:z∈l.V) (w:Fin 4→K) (hw:∀j,w j∈l.V) (c:Fin
   rw[mul_zero,mul_add,←mul_assoc,←mul_assoc _ n,dm,dn,mul_assoc,mul_assoc,←mul_add,e.bb,mul_zero]
  ·apply mul_left_cancel₀ ne
   rw[mul_zero,mul_add,←mul_assoc,←mul_assoc _ n,dm,dn,mul_assoc,mul_assoc,←mul_add,e.ff,mul_zero]
-theorem six (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
+theorem six (miss:b.Missed63) (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
   (vy:y≠v) (vz:v≠z) (S0:K[X]) (ls:l.L v∣l.L y*S0) (Q:K[X]) (ok:Q=p.FF z∨Q=p.dd g z)
   (w:Fin 6→ K) (hw:∀j,w j∈l.V) (inj:Function.Injective w)
   (same:∀j k,(l.L (w j)).natDegree=(l.L (w k)).natDegree)
@@ -205,7 +205,7 @@ theorem six (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
  choose c hc using rv
  have h0:c 0=R:=mul_left_cancel₀ (pow_ne_zero _ (l.ln (hw 0))) (hc 0).symm
  have e (k:Fin 4→Fin 6):=l.pierce hq hz hy hv vy vz S0 ls Q ok _ _
-  (l.orthScaled51 hz (fun j=>w (k j)) (fun j=>hw _) (fun j=>c (k j)) _ (fun j=>hc (k j))
+  (l.orthScaled51 miss hz (fun j=>w (k j)) (fun j=>hw _) (fun j=>c (k j)) _ (fun j=>hc (k j))
    (fun j h=>same _ _))
  have s:=ab_six47 hq w inj (fun j=>c j*b.m (w j)) (fun _=>1) (g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2) G 1 (by simp)
   (fun _=>one_ne_zero)
@@ -222,7 +222,7 @@ theorem flux_nn (x:F) (z w:K):0≤l.flux60 x z w:=by
  have:=vnn i x (l.e49 w)
  unfold flux60
  omega
-theorem cheap49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
+theorem cheap49 (miss:b.Missed63) (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
  {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
  (same:∀j∈U,∀k∈U,(l.L j).natDegree=(l.L k).natDegree) (x:F) (ht:0< v4 i x b.T):
  ∃A:K[X],A≠0∧g.t*l.triple60 hz^2∣A*p.FF z∧g.t*l.triple60 hz^2∣A*p.dd g z∧l.triple60 hz^2∣A ∧
@@ -238,7 +238,7 @@ theorem cheap49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
  have m0:=b.mn (l.sub (hw 0))
  have dn:=l.cross_ne hq ok hz (hw 0) (wz 0)
  have a0:=mul_ne_zero (mul_ne_zero dn un) m0
- have ph:=l.six hq hz (hw 0) (hw 1) (inj.ne (by decide)) (wz 1) u ud
+ have ph:=l.six miss hq hz (hw 0) (hw 1) (inj.ne (by decide)) (wz 1) u ud
  have co (j k:Fin 6):=(same _ (su j) _ (su k))
  refine ⟨_,mul_ne_zero a0 rn,ph _ (Or.inl rfl) w hw inj co R rd,
    ph _ (Or.inr rfl) w hw inj co R rd,?_,?_⟩

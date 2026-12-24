@@ -16,7 +16,7 @@ structure Caps (t l v D u T e:ℤ):Prop where
  u0:0≤u
  T0:0≤T
  high:3*v≤e
- short:1000*t+1289*l≤308790000+1209*v
+ short:1000*t+1289*l≤309384512+1209*v
  syz:D+2*(l+u)+T≤2*t+4*l-4*v-5
  raw:e≤3*t-2097156+2*(D+2*(l+u)+T)
 structure Site (d h e n l u a r A B y s:ℤ):Prop where
@@ -75,21 +75,23 @@ namespace Caps
 variable {t l v D u T e:ℤ}
 private theorem unpack (b:Caps t l v D u T e) :
   0≤ t∧0≤ l∧0≤ v∧0≤ D∧0≤ u∧0≤ T∧3*v≤ e ∧
-  1000*t+1289*l≤308790000+1209*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
+  1000*t+1289*l≤309384512+1209*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
   e≤3*t-2097156+2*(D+2*(l+u)+T) :=
  ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 theorem smallWr (b:Caps t l v D u T e)
   (_top:2*T≤ t+l) {g j p:ℤ}
   (dg:g≤ t+l-2*T) (dj:j≤ D+2*(l+u)+2*t-1048576)
-  (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):3*p+5*e<3*D+6*u+12*v:=by
- have:=unpack b
- omega
-theorem zeroG_large (b:Caps t l v D u T e) {a h:ℤ}
+  (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):3*p+5*e<3*D+6*u+15*v:=by
+ obtain ⟨_,ln,vn,_,_,tn,high,short,syz,raw⟩:=unpack b
+ rcases le_max_iff.mp dp with win|win <;>
+  linarith only [ln,vn,tn,high,short,syz,raw,dg,dj,win]
+theorem zeroG_large63 (b:Caps t l v D u T e) {a h:ℤ}
   (ad:a≤ t) (ee:e≤2*a+t-2097156+2*(D+2*(l+u)+T))
-  (hd:D+2*u+2*v≤ h) (hh:2*h≤ a+e) :
+  (hd:D+2*u+2*v≤ h) (hh:2*h≤ a+e) (support:D+2*u≤e) :
   0< T∧t< a+2*T∧3*2097152+2*t-5-T<2*a+4*1048575+4*T:=by
- have:=unpack b
- omega
+ obtain ⟨t0,ln,vn,D0,u0,tn,high,short,syz,raw⟩:=unpack b
+ refine ⟨?_,?_,?_⟩ <;>
+  linarith only [t0,ln,vn,D0,u0,tn,high,short,syz,raw,ad,ee,hd,hh,support]
 end Caps
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
@@ -694,7 +696,7 @@ local notation "K" => BinaryIRSProfile.Field
 private theorem caps {t l v D u T e A B s:ℤ}
  (b:Caps t l v D u T e) (top:2*T≤t+l)
  (da:4*A+T≤2*D+4*(l+u)+4*t) (db:4*B+T≤2*D+4*(l+u)+4*t-2097152)
- (an:0≤A) (bn:0≤B) (mark:952*t+1268*l+86*s≤301659000+1111*v):
+ (an:0≤A) (bn:0≤B) (mark:952*t+1268*l+86*s≤302400000+1111*v):
  max (8*B) (t+e+4*B)<2*(D+2*u) ∧
  max (8*B) (t+e+4*B)<4*(D+2*u+2*v-(2*e+2*s)) ∧
  5*A+3*B+4*e<6*(D+2*u)+14*v:=by
@@ -787,7 +789,7 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (top:2*T≤t+(L.natDegree:ℤ))
   (ad:(a.natDegree:ℤ)≤t)
   (upper:4*(A.natDegree:ℤ)+T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
-  (mark:952*t+1268*(L.natDegree:ℤ)+86*(marked.card:ℤ)≤301659000+1111*v)
+  (mark:952*t+1268*(L.natDegree:ℤ)+86*(marked.card:ℤ)≤302400000+1111*v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
    3+mult x O≤mult x E∧mult x (Ndom.map i)=1∧1≤mult x a)

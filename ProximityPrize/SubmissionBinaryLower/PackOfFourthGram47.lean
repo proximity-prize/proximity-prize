@@ -648,8 +648,8 @@ private theorem sep47 (p:Q) (ip:Irreducible p):∃ k j,¬p∣(g.F.coeff k).coeff
  have l:=natDegree_mul_le (p:=(C (C p):CP)) (q:=r)
  rw[ht,natDegree_C,natDegree_eq_zero_of_isUnit ur] at l
  exact (by omega)
-theorem boundCoeffs47 (cap:g.WF≤5639340) (k j:ℕ) :
-  ((g.F.coeff k).coeff j).natDegree≤5639340∧seedDegree ((g.F.coeff k).coeff j)≤1811:=by
+theorem boundCoeffs47 (cap:g.WF≤5641478) (k j:ℕ) :
+  ((g.F.coeff k).coeff j).natDegree≤5641478∧seedDegree ((g.F.coeff k).coeff j)≤1811:=by
  let r:=(g.F.coeff k).coeff j
  constructor
  ·by_cases eq:r=0
@@ -673,7 +673,7 @@ noncomputable def spec47 (z:K):K[X] →+* L:=ι.comp (evalRingHom z)
 noncomputable def bad47 (z:K) (v:L):Prop :=
  ∀ k j:ℕ,(((g.F.coeff k).coeff j).map (spec47 z)).eval v=0
 private def Guard (p:Q):Prop := ∃b:K[X],b≠0 ∧
- b.natDegree≤5639340*seedDegree p+p.natDegree*1811 ∧
+ b.natDegree≤5641478*seedDegree p+p.natDegree*1811 ∧
  ∀ (z:K) (v:L),(p.map (spec47 z))≠0 → (p.map (spec47 z)).eval v=0 → bad47 g z v → b.eval z=0
 private theorem avoidConst47 (p:Q) (dp:p.natDegree=0):Guard g p:=by
  refine ⟨1,one_ne_zero,by simp,?_⟩
@@ -682,7 +682,7 @@ private theorem avoidConst47 (p:Q) (dp:p.natDegree=0):Guard g p:=by
  have he:=eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_le_zero (de.trans dp.le))
  rw[he,eval_C] at ev
  exact (nz (he.trans (by rw[ev,C_0]))).elim
-private theorem avoidPrime47 (cap:g.WF≤5639340) (p:Q) (ip:Irreducible p):Guard g p:=by
+private theorem avoidPrime47 (cap:g.WF≤5641478) (p:Q) (ip:Irreducible p):Guard g p:=by
  by_cases dz:p.natDegree=0
  ·exact avoidConst47 g p dz
  obtain ⟨k,j,nd⟩:=sep47 g p ip
@@ -700,7 +700,7 @@ private theorem avoidPrime47 (cap:g.WF≤5639340) (p:Q) (ip:Irreducible p):Guard
    (by omega) ev (all k j)
   rw[resultant_map_map] at h
   exact ι.injective (h.trans (map_zero ι).symm)
-private theorem avoid47 (cap:g.WF≤5639340) (p:Q):Guard g p:=by
+private theorem avoid47 (cap:g.WF≤5641478) (p:Q):Guard g p:=by
  induction p using WfDvdMonoid.induction_on_irreducible with
  | zero => exact avoidConst47 g 0 natDegree_zero
  | unit u hu => exact avoidConst47 g u (natDegree_eq_zero_of_isUnit hu)
@@ -718,7 +718,7 @@ private theorem avoid47 (cap:g.WF≤5639340) (p:Q):Guard g p:=by
     (fun e => mul_eq_zero_of_right _ (az z v nz.2 e all))
 def Clean (z:K):Prop :=
  (∀v:L,¬bad47 g z v)∧wdeg wY (evalZContact g.F z)=g.WF
-theorem clean47 (l:5242874≤ g.WF) (cap:g.WF≤5639340) :
+theorem clean47 (l:5242874≤ g.WF) (cap:g.WF≤5641478) :
   ∃A:Finset K,A.card≤21000000000∧∀z:K,z∉A→ Clean g z:=by
  classical
  have hw:=(wdeg_le_iff _ _ _).mp g.fw.le

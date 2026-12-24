@@ -733,7 +733,7 @@ theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
  by_cases sm:j=4
  ·subst j
   left
-  exact (row 44 (-6) 47 21 18 7 23 2 7 (by decide) (by decide)
+  exact (row 74 (-11) 80 35 31 12 39 5 12 (by decide) (by decide)
     (fun st=>by simpa only[sub_eq_add_neg,neg_mul] using AstraLog6430.evenSmall16 (P:=16) rfl st))
  have lvl:32≤((2^j:ℕ):ℤ):=by
   have hp:(32:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) (show 5≤j by omega)

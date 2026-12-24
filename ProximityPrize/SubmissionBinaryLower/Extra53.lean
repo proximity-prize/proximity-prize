@@ -675,6 +675,10 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  p1024:P=1024→
   (y=2048∧j≤1∧z=0∧c≤0∧x≤0) ∨
   (4096≤y)
+ long32:P=32→y≤18560∨24576<y∨3*j≤16960+y
+ long64:P=64→y≤10880∨24576<y∨3*j≤8768+y
+ long128:P=128→y≤6144∨24576<y∨3*j≤4672+y
+ long256:P=256→y≤4608∨24576<y∨3*j≤2624+y
 def Levels53 (P:ℤ):Prop:=P=32∨P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048
 theorem choose53 (j:ℕ) (H:ℤ) (eq:H=((2^j:ℕ):ℤ)) (lo:32≤H):
   Levels53 (min H 2048)∧Level53 (min H 2048) H∧min H 2048≤H:=by
@@ -698,7 +702,7 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
  refine ⟨by exact_mod_cast zn,by exact_mod_cast mb,by exact_mod_cast caps.direct,
-  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_⟩
+  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro hp
   have eq:H=32:=by omega
   have h:=caps.p32 eq
@@ -779,6 +783,18 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
     (4096≤y):=by
    rcases h with h|h<;>omega
   exact_mod_cast local53
+ ·intro hp
+  have eq:H=32:=by omega
+  exact_mod_cast (caps.long32 eq)
+ ·intro hp
+  have eq:H=64:=by omega
+  exact_mod_cast (caps.long64 eq)
+ ·intro hp
+  have eq:H=128:=by omega
+  exact_mod_cast (caps.long128 eq)
+ ·intro hp
+  have eq:H=256:=by omega
+  exact_mod_cast (caps.long256 eq)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace

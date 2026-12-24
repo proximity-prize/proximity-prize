@@ -21,7 +21,7 @@ theorem feeShared60 {n z:ℝ} (pos:0< n) (ze:z=zShared60 e)
   (rt:S+(c:ℝ)*e=R+((↑(2*(t-v)):ℝ)*4))
   (p:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))≤ S+(↑(2*(v-t)):ℝ)/3*e+3*(z/n)^2*k):
   6*(z/n)*a+recovery60 e*v-R-3*(z/n)^2*k
-    ≤(if e=13 then 14 else 53/2)*(c:ℝ)+87/5*t:=by
+    ≤(if e=13 then 14 else 53/2)*(c:ℝ)+18*t:=by
   have n0:n≠0:=ne_of_gt pos
   have h:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))=
     6*(z/n)*a-6*z*c+4*z*(↑(v-t):ℝ):=by
@@ -56,7 +56,7 @@ theorem billedShared60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤(if e=13 then 14 else 53/2)*(c:ℝ)+87/5*t:=by
+    ≤(if e=13 then 14 else 53/2)*(c:ℝ)+18*t:=by
   intro n a M
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
   have eq (i:I):a i=b i+c:=(charge h _ _ _ _ (fn i)).2
@@ -103,7 +103,7 @@ theorem shared60 [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤(if e=13 then 14 else 53/2)*(c:ℝ)+87/5*tord T x:=by
+    ≤(if e=13 then 14 else 53/2)*(c:ℝ)+18*tord T x:=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -137,9 +137,9 @@ namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 section
 theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j)
   (te:a=n*(4*j+u)) (ke:n*n*j≤k)
-  (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 14 else 53/2)*c+87/5*t):
+  (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 14 else 53/2)*c+18*t):
   6*(zFlex60 e/n)*a+v-q-3*(zFlex60 e/n)^2*k≤
-    (if e=13 then 14 else 53/2)*c+87/5*t+(if e=13 then 18 else 27/2)*u-33*j:=by
+    (if e=13 then 14 else 53/2)*c+18*t+(if e=13 then 183/10 else 27/2)*u-33*j:=by
   rw[te] at fee ⊢
   have p:=mul_nonneg (sq_nonneg n) jj
   interval_cases e <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,ke,fee]

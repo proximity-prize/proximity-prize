@@ -149,4 +149,4 @@ theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain 
   rw[Nat.cast_one,mul_zero,sub_zero,mul_one,mul_zero,add_zero]
   apply le_trans _ (le_add_of_nonneg_left cn)
   unfold unit60
-  split<;>norm_num
+  split_ifs<;>norm_num

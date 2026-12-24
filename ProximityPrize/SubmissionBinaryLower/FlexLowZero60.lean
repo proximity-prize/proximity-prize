@@ -29,7 +29,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i)):
-  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (33:ℝ) else 40)*d:=by
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (33:ℝ) else if e=14 then 182/5 else 40)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -66,8 +66,9 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
- have transfer (r:S≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
-    lowCorePrice62 e+F+(if e=13 then (33:ℝ) else 40)*d:=by
+ let debit:ℝ:=if e=14 then (18/5)*(d:ℝ) else 0
+ have transfer (r:S+debit≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
+    lowCorePrice62 e+F+(if e=13 then (33:ℝ) else if e=14 then 182/5 else 40)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -77,11 +78,64 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   simp only[ss,rc,Nat.cast_add,Nat.cast_mul]
   dsimp only[S,z,M] at r
   unfold z at zn
-  linarith only[r,congrArg (fun t:ℝ=>t*d) zn,mul_le_mul_of_nonneg_right
-    (lowBill60 e v.room he) (Nat.cast_nonneg (α:=ℝ) d)]
+  have compare:(6*zFlex60 e-(e:ℝ))*d≤(if e=13 then (33:ℝ) else if e=14 then 182/5 else 40)*d+debit:=by
+   have lo:=v.room
+   unfold debit
+   interval_cases e<;>norm_num[zFlex60]<;>linarith only[Nat.cast_nonneg (α:=ℝ) d]
+  linarith only[r,congrArg (fun t:ℝ=>t*d) zn,compare]
  apply transfer
  have ks (i:I):shade a d i+V=shade a d i+V:=rfl
  have en:(0:ℝ)≤6*etaFlex60 e:=by unfold etaFlex60;split<;>norm_num
+ by_cases special:e=14∧0<d
+ ·obtain ⟨rfl,hd⟩:=special
+  have dl:(1:ℝ)≤d:=by exact_mod_cast hd
+  have dn:0≤(d:ℝ):=by positivity
+  have vn:0≤(V:ℝ):=by positivity
+  have ve:(V:ℝ)=2*g+3*d:=by unfold V;push_cast;rfl
+  by_cases gg:0<g
+  ·obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,ut,uo,vol,bd⟩:=data.lowDual60 mp tr ks (.inr rfl)
+    (le_refl V) v.bd (v.prim gg) raw (etaFlex60 14) ρ en cov
+   have gl:(1:ℝ)≤g:=by exact_mod_cast gg
+   have vv:=mul_le_mul_of_nonneg_left vol vn
+   have vu:=mul_le_mul_of_nonneg_left ut vn
+   have vo:=mul_le_mul_of_nonneg_left uo vn
+   have b:=bd z (V/3:ℝ)
+   rw[zn] at b
+   unfold S debit
+   rcases kind with ⟨rfl,rfl⟩|⟨_,_,bad,_⟩|⟨_,_,bad,_⟩|⟨rfl,rfl,_,_⟩
+   ·norm_num[lowCorePrice62,zFlex60,etaFlex60,recovery60] at b vol vv aw vo ⊢
+    linarith only[b,vol,vv,aw,vo,ar,vu,dl,gl,ve,nn]
+   ·omega
+   ·omega
+   norm_num[lowCorePrice62,zFlex60,etaFlex60,recovery60] at b vv aw vo ⊢
+   linarith only[b,vv,aw,vo,dl,gl,ve,nn]
+  have g0:g=0:=by omega
+  have pay(i:I):X^(1*shade a d i+d)∣form f 5 (P i) (Q i):=by
+   rw[one_mul,←eq i]
+   exact fa hd i
+  obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,ut,uo,vol,bd⟩:=data.lowDual60 mp tr ks (.inl rfl)
+    (show d≤V by unfold V;omega) fd (fp hd) pay (etaFlex60 14) ρ en cov
+  have vv:=mul_le_mul_of_nonneg_left vol dn
+  have vo:=mul_le_mul_of_nonneg_left uo dn
+  have dr:=mul_nonneg (sub_nonneg.mpr dl) rn
+  have b:=bd z (17*d/10:ℝ)
+  rw[zn,ve,g0] at b
+  unfold S debit
+  rw[g0]
+  rcases kind with ⟨rfl,rfl⟩|⟨_,_,bad,_⟩|⟨_,_,bad,_⟩|⟨rfl,rfl,_,_⟩
+  ·norm_num[lowCorePrice62,zFlex60,etaFlex60] at b vv aw vo ⊢
+   linarith only[b,vv,aw,vo,ar,dr,dl,nn]
+  ·omega
+  ·omega
+  norm_num[lowCorePrice62,zFlex60,etaFlex60] at b vv aw vo ⊢
+  linarith only[b,vv,aw,vo,ar,dr,dl,nn]
+ have noDebit:debit=0:=by
+  unfold debit
+  split
+  ·have zero:d=0:=by omega
+   simp[zero]
+  rfl
+ rw[noDebit,add_zero]
  by_cases gg:0<g
  ·obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,ut,uo,vol,bd⟩:=data.lowDual60 mp tr ks (.inr rfl)
    (le_refl V) v.bd (v.prim gg) raw (etaFlex60 e) ρ en cov

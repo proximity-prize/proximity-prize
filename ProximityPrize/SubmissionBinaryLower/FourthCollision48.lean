@@ -54,7 +54,7 @@ def LayerPrice48:Prop:=
   ∀(U:Finset K) (P:K→ K[X]),Set.InjOn P U→(∀y∈U,(P y).natDegree≤1048575) →
   (∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0) →
   ∀(l:ℕ) (C:Finset I),(∀i∈C,D.k i=0)→
-   (∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1121)) →
+   (∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1201)) →
    C.card≤D.n0→∀B:ℕ,Coupon54 l C.card B→U.card≤B
 theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   (ch:Chosen u g B) (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card)
@@ -81,14 +81,14 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
  have graph: ∀y∈W,d.f0.eval (Q y)=d.f1.eval (Q y)*(Q y).derivative∧d.f1.eval (Q y)≠0:=
   fun y h=>u.shift_graph47 x ha (sv h) (move y h)
  let loss:=(u.bad47 x a).card
- have fits:∀y∈W,1477940≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
+ have fits:∀y∈W,1477860≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
   intro y hy
   refine le_trans ?_ ((u.shifted_fits47 x ha (sv hy) (all y (sub hy)).sn td (move y hy)).trans
    (Nat.add_le_add_left (mx y hy) _))
   decide
  obtain ⟨cm,smC,c0⟩:=u.bad_mass47 x hq ch all sz td ha m (pick a ma).1 (pick a ma).2
  exact price (x.chart a hm) (x.kcap a hm) (x.route a hm) W Q eqQ deg graph loss (u.drop50 g) c0
-  (fun y hy=>by rw[←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 1121) smC B₀ (pay loss cm)
+  (fun y hy=>by rw[←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 1201) smC B₀ (pay loss cm)
 end
 section
 open B6407HybridP64 (BadOn6407)
@@ -147,12 +147,12 @@ theorem widthBad51 (x:Pin f w g P Az) (hq:q=1∨q=2)
 theorem pool60 (x:Pin f w g P Az) (hq:q=1∨q=2)
   (bad:∀z∈S,BadOn6407 u₀ u₁ (Az z)) (ch:Chosen u g B)
   (all:∀y∈U,u.Admit B g y) {N:ℕ} (pool:(U.image u.tag47).card≤N):
-  U.card≤N*57856+5:=by
+  U.card≤N*61527+5:=by
  by_cases sz:6≤U.card
  case neg=>omega
  have bound (j:RatK) (_:j∈U.image u.tag47):
-    (U.filter fun y=>u.tag47 y=j).card≤57856:=by
-  change (group u.tag47 U j).card≤57856
+    (U.filter fun y=>u.tag47 y=j).card≤61527:=by
+  change (group u.tag47 U j).card≤61527
   by_cases hit:2≤(group u.tag47 U j).card
   case neg=>omega
   obtain ⟨y,hy,mn⟩:=Finset.exists_min_image (group u.tag47 U j)
@@ -169,7 +169,7 @@ theorem pool60 (x:Pin f w g P Az) (hq:q=1∨q=2)
  have c:=Finset.sum_le_sum bound
  rw[←Finset.card_eq_sum_card_fiberwise (s:=U) (t:=U.image u.tag47) (f:=u.tag47)
     (fun {_} h=>Finset.mem_image_of_mem _ h),Finset.sum_const,smul_eq_mul] at c
- exact c.trans ((Nat.mul_le_mul_right 57856 pool).trans (Nat.le_add_right _ _))
+ exact c.trans ((Nat.mul_le_mul_right 61527 pool).trans (Nat.le_add_right _ _))
 end
 end Equiv
 end LinearJet.Pencil.Reduced

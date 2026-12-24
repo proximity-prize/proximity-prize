@@ -53,17 +53,17 @@ theorem recover60 {ℓ:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   (res50:∀n:Projective47.Normal (x.d u.z u.hz.mem).D v.t,
     Power52 (x.d u.z u.hz.mem).D v.t n.G)
   (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
-     (Roof47.excess v u.z) (1121+ℓ+Tloss47 (x.d u.z u.hz.mem).D v.t))
+     (Roof47.excess v u.z) (1201+ℓ+Tloss47 (x.d u.z u.hz.mem).D v.t))
   (pair:∀i∈U,∀l∈U,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i))
   (clean:∀y∈U,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY)
   (cut:ℕ) (red:∀y∈U,cut≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
   (price:let D:=(x.d u.z u.hz.mem).D;Criteria60 (cost D) D.n0 D.n1 D.n3 (p.r u.z).natDegree M.natDegree v.t.natDegree (Roof47.excess v u.z)
    (Tloss47 D v.t) ℓ (EuclideanDomain.gcd v.t (D.gj 0)).natDegree cut)
-  (costs:let D:=(x.d u.z u.hz.mem).D;(∑v∈Graph47.strip44 D (p.r u.z) v.t,capAt60 D v)+56*D.n0+42*D.n1+224*D.n3+
+  (costs:let D:=(x.d u.z u.hz.mem).D;(∑v∈Graph47.strip44 D (p.r u.z) v.t,capAt60 D v)+56*D.n0+44*D.n1+224*D.n3+
     24*(2097166+12*(p.r u.z).natDegree+3*M.natDegree+18*v.t.natDegree+18*(Roof47.excess v u.z)+5*Tloss47 D v.t+
     5*(EuclideanDomain.gcd v.t (D.gj 0)).natDegree)≤56*2097152+24*(7*cost D+8*(D.n0+D.n1)))
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1477940≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1477860≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (ok:Ready44 s (p.r u.z) v.t M (Roof47.excess v u.z) cut ℓ):
   let D:=(x.d u.z u.hz.mem).D
@@ -118,7 +118,7 @@ theorem recover60 {ℓ:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   have gn:a₀.map μ≠0:=fun z=>recov.jet.gn (Polynomial.map_injective μ mi (by rwa [Polynomial.map_zero]))
   obtain ⟨c⟩:=tier_of gn (natDegree_map_le.trans ad) (natDegree_map_le.trans bd)
     (show 1048575≤1048575+Roof47.excess v u.z from Nat.le_add_right _ _)
-    (show cost D+2≤335602 from Nat.add_le_add_right ok.funds.thi 2)
+    (show cost D+2≤336732 from Nat.add_le_add_right ok.funds.thi 2)
   have sh:Sheet (1048575+Roof47.excess v u.z) c.G c.J c.d c.e (a₀.map μ) (B₀.map μ) R S':=by
    refine c.assemble recov.jet.gn recov.rel
     (fun i=>(_root_.map_ne_zero_iff μ mi).mpr (valid i).2.1)
@@ -136,7 +136,7 @@ theorem recover60 {ℓ:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
    change y i=y j at e
    rw[(up i).1,(up j).1] at e
    exact Subtype.ext (iw (ys i.property) (ys j.property) ((liftRat K L).injective e))
-  have better (i:K) (hi:i∈Y₀):1477940≤(fitsProjective47 D (A i) (E' i*v.t) v.t \
+  have better (i:K) (hi:i∈Y₀):1477860≤(fitsProjective47 D (A i) (E' i*v.t) v.t \
      (Finset.univ.filter fun j=>D.k j=0)).card+ℓ+Tloss47 D v.t:=by
    obtain ⟨l,_,_,ea,eb⟩:=di i (ys hi)
    exact strong60 D ea (show p.r i*v.t=l*(E' i*v.t) from eb)

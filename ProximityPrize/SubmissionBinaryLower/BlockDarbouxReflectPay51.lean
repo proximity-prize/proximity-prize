@@ -526,7 +526,7 @@ def earns44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
    (r B t:K[X]) (dL:Hasse EL) (y:E) (w D z S T:ℕ):=
   ∃ c A F C G:ℕ,B.natDegree+c=D ∧
    t∣B∧P.provided h f (r*t) dL y A F∧paidUp R h' f' dL (revTag w (σ y)) C G ∧
-   S+2*z+4≤A+C+39*c∧F+G≤ T
+   S+2*z+4≤A+C+47*c∧F+G≤ T
 def work44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
    (r m:K[X]) (dL:Hasse EL) (q:Layout) (w H z δ:ℕ) (u:q.space L):=
   (∀i∈P.rows,P.collects q (μ r) (μ m) (h.map μ) (f.map μ) dL i u) ∧
@@ -544,7 +544,7 @@ theorem pay44 (P:Planting L I J) (R:Rack L) {k S T:ℕ} (kp:0< k)
   (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b)
   (dy:equiv44 h f y dL) (st:4*T≤ S)
   (p₀:2*q.L+12*q.D<2*S+60*z)
-  (p₁:2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+60*z)
+  (p₁:2*q.L+12*q.D+16*b<2*(k+(S-4*T))+4*(q.W+3*q.D)+60*z)
   (ok:earns44 P R h f h' f' r B t dL y w q.D z S T)
   (U:Submodule L (q.space L)) (pad:∀a∈U,q.Padded (μ t) a) (all:∀u∈U,work44 P R h f h' f' r m dL q w H z δ u):
   let F:=q.family h f r m
@@ -552,6 +552,10 @@ theorem pay44 (P:Planting L I J) (R:Rack L) {k S T:ℕ} (kp:0< k)
   let V:=q.projSub (K:=K) U
   (∀a:V,F.out y z a.val=0)∧paid k (fun a:V=>F.four y a.val):=by
   obtain ⟨c,X₀,Y₀,X₁,Y₁,bd,tb,⟨B',fee,sc⟩,up,lower,cap⟩:=ok
+  have cb:c≤b:=by
+   have td:=natDegree_le_of_dvd tb bn
+   have de:=a.de
+   omega
   obtain ⟨A₀,n₀,c₀,d₀,v₀⟩:=B'.realize fee 0
   obtain ⟨A₁,n₁,c₁,d₁,v₁⟩:=B'.realize fee 4
   refine clipTall N NL a v kp tb tn tz tt md rn bn rd bd dy n₀ n₁ c₀ c₁
