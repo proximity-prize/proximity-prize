@@ -59,21 +59,21 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<230400) (S:Finset (K[X]))
+  (charge:B6407LabelAlphabet.charge f<234000) (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (hl:5242874≤ f.WF) (hu:f.WF<5872020)
   (profile:449300+0*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-  (gap: ∀ P∈S,((53500-((min 7500 (3*((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-449300)/10):ℕ):ℤ)-(orderCount f.k 3:ℤ)/204)-(orderCount f.k 3:ℤ)/3)≤ G_val f.WF f.k (fits u P)):
+  (gap: ∀ P∈S,((53500-((min 8300 (3*((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-449300)/10):ℕ):ℤ)-(orderCount f.k 3:ℤ)/204)-(orderCount f.k 3:ℤ)/3)≤ G_val f.WF f.k (fits u P)):
   S.card≤5304:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
    Finset.mem_filter.mpr ⟨Finset.mem_univ _,scalar_order_three_fits f lift i h P (roots P hP)⟩
-  have cap3:orderCount f.k 3≤76800:=by
-   change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<230400 at charge
+  have cap3:orderCount f.k 3≤78000:=by
+   change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<234000 at charge
    omega
   obtain ⟨Q,cert⟩:=capture (Or.inl rfl) f lo hi hl hu
    ((scalar_mixed_le_five f lift).trans (by decide)) cap3 profile
@@ -84,7 +84,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+8859213*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+8817136*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans (cert.degree.trans (by decide))
@@ -173,7 +173,7 @@ private theorem ticket_scalar_bounds {u₀ u₁:I→K} {S:Finset K}
    exact ⟨Q,deg,height,nonzero,hdeg,hseed,hcap,hH,hD⟩
   ·simp only[Binary6407NativeCaps.allowance,ite_eq_right hp64,decide_eq_true_eq] at chk
    rcases chk with ⟨hdeg1,hprice⟩
-   set den:ℕ:=1478021-1048575
+   set den:ℕ:=1477940-1048575
    have hden_pos:0<den:=by decide
    have hH:height≤ budget:=by
     have h1:1≤2*deg-1:=by omega
@@ -521,7 +521,7 @@ theorem card_le_of_degZ_zero_surplus_6410 (u:I→K)
     simpa [Fpoly,fc] using B6401PointSurplus.evalZContact_sum_kerD fc z
    rw[heq];exact (hT P hP).2.2
   have hGz:evalContact (evalZContact G z) P=0:=by
-   refine hGvan A (by unfold W A;have h1:1≤2*1478021*m:=Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm);omega)
+   refine hGvan A (by unfold W A;have h1:1≤2*1477940*m:=Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm);omega)
     z P (hT P hP).1 (fits u P) (hT P hP).2.1 (fun i hi=> by simpa [fits] using (Finset.mem_filter.mp hi).2) hFP
   exact triEval_resultant_eq_zero Fpoly G d s hFdeg.le hGdeg (by omega) z P hFP hGz
  exact (B6402ScalarEquation.count Φ hΦne 0 hHZ ∅ hroom T hvan).trans (hB.trans hdeg_cap)
@@ -574,9 +574,9 @@ theorem scalar_wYZ_le_192 {u:I→K} {F₀:ContactPoly K}
  omega
 theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
-  (big:460800≤ B6410GroupedAlphabet.twiceCharge f)
+  (big:468000≤ B6410GroupedAlphabet.twiceCharge f)
   (S:Finset (K[X])) (deg: ∀ P∈S,P.natDegree≤ wY)
-  (many: ∀ P∈S,1478021≤(fits u P).card)
+  (many: ∀ P∈S,1477940≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0):
   S.card≤31942:=by
  classical
@@ -627,7 +627,7 @@ theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
    (by decide:1048575*B6410GroupedAlphabet.dG≤ B6410GroupedAlphabet.WG) seedRoom width heightRoom fee
  let sites:=tails ∪ B
  let Ebad:=sites.biUnion fun i=> (leading f i).roots.toFinset
- have hEbad:Ebad.card≤460800*(118*1):=by
+ have hEbad:Ebad.card≤468000*(118*1):=by
   calc
    Ebad.card
     ≤ ∑ i∈sites,(leading f i).roots.toFinset.card:=Finset.card_biUnion_le
@@ -635,14 +635,14 @@ theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
      apply Finset.sum_le_sum;intro i hi
      exact (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans (leading_seed_cap f Hcap i))
    _=sites.card*(118*1):=by simp
-   _≤460800*(118*1):=Nat.mul_le_mul_right _
+   _≤468000*(118*1):=Nat.mul_le_mul_right _
      ((Finset.card_union_le tails B).trans ((Nat.add_le_add_right (Finset.card_union_le E F) _).trans
       (by rcases charge with h | ⟨he,hh,hb⟩<;>omega)))
  have hroom:Ebad.card+B6410GroupedAlphabet.seedG 1<Fintype.card K:=by
   rw[BF64.card_ext3]
   exact (Nat.add_le_add_right hEbad _).trans_lt (by norm_num)
- have tailLoad:1600*230400≤(∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+4800*B.card:=by
-  change 1600*230400≤(∑ i∈E ∪ F,B6410GroupedAlphabet.tailDepth E i)+4800*B.card
+ have tailLoad:1600*234000≤(∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+4800*B.card:=by
+  change 1600*234000≤(∑ i∈E ∪ F,B6410GroupedAlphabet.tailDepth E i)+4800*B.card
   rw[Finset.sum_union ef]
   have ee:(∑ i∈E,B6410GroupedAlphabet.tailDepth E i)=1600*E.card:=by
    rw[show 1600*E.card = ∑ _i∈E,1600 by simp[nsmul_eq_mul,Nat.mul_comm]]
@@ -679,7 +679,7 @@ theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
   have load:B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*(fits u P).card +
     (∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+4800*B.card:=by
    rw[add_assoc]
-   exact (by decide:B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*1478021+1600*230400).trans_le
+   exact (by decide:B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*1477940+1600*234000).trans_le
     (Nat.add_le_add (Nat.mul_le_mul_left B6410GroupedAlphabet.mG (many P hP)) tailLoad)
   exact B6407GroupedTail.capture BinaryIRSProfile.domain (linePow u (fun _=> 0) 1) G z P
    B6410GroupedAlphabet.mG 4800 B6410GroupedAlphabet.WG (fits u P) tails B bfit Tfun
@@ -1045,21 +1045,21 @@ theorem small_gap_scalar_6430 (core:JetStabilizedPricing)
   {u:I→K} {F₀:ContactPoly K} (f:Model u (fun _=> 0) 1)
   (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<230400)
+  (charge:B6407LabelAlphabet.charge f<234000)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (gap: ∀ P∈S,G_val f.WF f.k (fits u P)<(if BLarge0X42.shortBand f.WF f.k then 72501 else 79501))
-  (gap49:429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 → ∀ P∈S,G_val f.WF f.k (fits u P)<((if 449300≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (53500-((min 7500 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-449300)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else 57000)-(B6407GateOrdinary.count f.k 3:ℤ)/3))
+  (gap49:429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 → ∀ P∈S,G_val f.WF f.k (fits u P)<((if 449300≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (53500-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-449300)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (57000-((min 3500 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3))
   (shell: ∀ P∈S,LowFits6410 u P):
-  S.card≤16_000_000_000_000_000:=by
+  S.card≤8_000_000_000_000_001:=by
  classical
  have seed:wYZ 1 f.F≤1902:=(scalar_wYZ_le_192 f lift).trans (by decide)
  have ht:mixed 1 f.F<42*1:=(scalar_mixed_le_five f lift).trans_lt (by decide)
  have ht106:mixed 1 f.F<106*1:=ht.trans_le (by decide)
  by_contra hbig
- obtain ⟨T,hTsub,hTcard⟩:=Finset.exists_subset_card_eq (show 16_000_000_000_000_001≤ S.card by omega)
+ obtain ⟨T,hTsub,hTcard⟩:=Finset.exists_subset_card_eq (show 8_000_000_000_000_002≤ S.card by omega)
  let M:ℕ:=6_000_000_000_000_000_000
  have hroomK:T.card*M≤ Fintype.card K:=by rw[hTcard,BF64.card_ext3];norm_num[M]
  obtain ⟨B,P_map,hBcard,hBconst⟩:=exists_disjoint_blocks T M hroomK
@@ -1085,7 +1085,7 @@ theorem small_gap_scalar_6430 (core:JetStabilizedPricing)
   constructor
   ·rintro ⟨P,hP,hzB,hzE⟩;exact ⟨⟨P,hP,hzB⟩,hzE⟩
   ·rintro ⟨⟨P,hP,hzB⟩,hzE⟩;exact ⟨P,hP,hzB,hzE⟩
- let bud6410:ℕ:=5_647_000_000_000_000_000*1-500_000_000*1
+ let bud6410:ℕ:=5_659_000_000_000_000_000*1-500_000_000*1
  have hB1size (P:K[X]) (hP:P∈T):bud6410<(B1 P).card:=by
   have h1:(B P).card≤(B1 P).card+E_ret.card:=Finset.card_le_card_sdiff_add_card
   have h2:=hBcard P hP
@@ -1130,11 +1130,11 @@ theorem small_gap_scalar_6430 (core:JetStabilizedPricing)
    exact (Finset.card_le_card hsub).trans
     (scalar_card_of_single_Q Q_esc 1 3804 hQesc_ne hQesc_deg hQesc_H (by rw[BF64.card_ext3];norm_num) T)
   let T':Finset (K[X]):=T \ T_esc
-  have hT'card:16_000_000_000_000_000≤ T'.card:=by
+  have hT'card:8_000_000_000_000_001≤ T'.card:=by
    have h1:=Finset.card_le_card_sdiff_add_card (s:=T) (t:=T_esc)
    change T.card≤ T'.card+T_esc.card at h1;omega
   let U_P (P:K[X]):Finset K:=(B P \ E_bad) \ E₁
-  let capJet:ℕ:=5_647_000_000_000_000_000*1-500_000_000*1-escapeReserve 1-denominatorReserve 1
+  let capJet:ℕ:=5_659_000_000_000_000_000*1-500_000_000*1-escapeReserve 1-denominatorReserve 1
   have hUP_size (P:K[X]) (hP:P∈T'):capJet<(U_P P).card:=by
    have hPT:P∈T:=(Finset.mem_sdiff.mp hP).1
    have hPnot:P ∉ T_esc:=(Finset.mem_sdiff.mp hP).2
@@ -1204,7 +1204,7 @@ theorem small_gap_scalar_6430 (core:JetStabilizedPricing)
    obtain ⟨s⟩:=(native_plane_or_escape r.D dt ft).resolve_left hnoEsc
    have cap (i:I):f.k i≤3:=r.orders ▸ rLow.orderCap i
    have cs:=B6407GateOrdinary.same_counts r cap
-   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<498851:=by
+   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<501249:=by
     rw[r.weight,cs.1,cs.2.1];have pl:=geometry.plane;norm_num[wY];omega
    refine ⟨r,s,rLow.orderCap,Or.resolve_left ?_ no⟩
    exact core.1 (Or.inl rfl) f window geometry derivativeGate plane

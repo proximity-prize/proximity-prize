@@ -56,7 +56,7 @@ theorem finiteShare60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1):
   t.excess60 (some x)≤(if x∈lowSet D then lowBase60 t.tier.e else 0)+
-   (34*(ordK(x,U):ℝ)+50*ordK(x,T)-33*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
+   (40*(ordK(x,U):ℝ)+58*ordK(x,T)-33*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
   by_cases h:(μ r).eval x=0
   ·have z:=t.rebate60 NL sd aux x h
    have nn:0≤(if x∈lowSet D then lowBase60 t.tier.e else 0):=by
@@ -64,7 +64,7 @@ theorem finiteShare60
    have nn':0≤unit60 t.tier.e*ordK(x,m.q):=by unfold unit60;split<;>positivity
    linarith only[z,nn,nn']
   have h':ordK(x,r)=0:=rootMultiplicity_eq_zero h
-  have p:=t.finiteOne60 NL m tp rn aux x hx
+  have p:=t.finiteOne60 NL m tp rn aux x hx 0 (.inl rfl)
   rw[h',Nat.cast_zero] at p ⊢
   linarith only[p]
 include NL sd in
@@ -73,7 +73,7 @@ theorem finiteJoined60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   let S:=t.W.filter (fun x=>¬token D (some x)=1)
   ∃C₁:ℕ,(∑x∈S,t.excess60 (some x))≤lowBase60 t.tier.e*D.n1+
-   34*U.natDegree+50*T.natDegree-33*r.natDegree+unit60 t.tier.e*(C₁:ℝ) ∧
+   40*U.natDegree+58*T.natDegree-33*r.natDegree+unit60 t.tier.e*(C₁:ℝ) ∧
    earmark D T r U+C₁+
    (∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2))
    ≤f.E.natDegree+2*f.C0.natDegree:=by
@@ -97,11 +97,11 @@ theorem finiteJoined60
   exact (Nat.add_le_add_left (m.pool S₁ no) _).trans m.deg.le
 theorem mergeJoined60 (u b t i a h j f n e c g v q l:ℕ)
   (x y:ℝ) (k:ℕ)
-  (fee:x≤lowBase60 k*n+34*u+50*t-33*b+unit60 k*(q:ℝ))
+  (fee:x≤lowBase60 k*n+40*u+58*t-33*b+unit60 k*(q:ℝ))
   (fin:12*b+3*u+18*t+5*g+5*j+q+l≤e+2*c)
-  (sky:y≤(if k=13 then 32 else 34)*(v:ℝ))
+  (sky:y≤(if k=13 then 33 else 40)*(v:ℝ))
   (upper:(e:ℤ)+2*c+18*i+2*h+3*((v-5*i:ℕ):ℤ)≤7*(a:ℤ)-2097166+8*((f:ℤ)+n)):
-  y+x+unit60 k*(l:ℝ)≤34*(u:ℝ)+170*i+50*t-33*b+
+  y+x+unit60 k*(l:ℝ)≤40*(u:ℝ)+15*unit60 k*i+58*t-33*b+
   unit60 k*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j)+lowBase60 k*n:=by
   have r:3*(v:ℤ)+q+l≤15*i+
     (7*(a:ℤ)-2097166+8*((f:ℤ)+n)-(12*b+3*(u:ℤ)+18*t+18*i+2*h+5*g)-5*j):=by omega
@@ -119,7 +119,7 @@ theorem unmarkedJoined60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   (∑x∈(places t.W).filter (fun x=>¬token D x=1),t.excess60 x)+
    unit60 t.tier.e*((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
-   ≤34*(U.natDegree:ℝ)+170*ix+50*T.natDegree-33*r.natDegree+
+   ≤40*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+58*T.natDegree-33*r.natDegree+
    unit60 t.tier.e*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+lowBase60 t.tier.e*D.n1:=by
@@ -141,11 +141,11 @@ theorem pricedJoined60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0):
   (∑x∈places t.W,t.excess60 x)
-   ≤34*(U.natDegree:ℝ)+170*ix+50*T.natDegree-33*r.natDegree+
+   ≤40*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+58*T.natDegree-33*r.natDegree+
    unit60 t.tier.e*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+
-   tag60 t.tier.e*(tags47 D).card+34*D.n3+lowBase60 t.tier.e*D.n1:=by
+   tag60 t.tier.e*(tags47 D).card+40*D.n3+lowBase60 t.tier.e*D.n1:=by
   have a:=t.unmarkedJoined60 NL sd f fc tp jet nodes rn un ur rt cp d H M aux
   have b:=t.markedSum60 NL clear f
   have c:=Finset.sum_filter_add_sum_filter_not (s:=places t.W)

@@ -269,7 +269,7 @@ section
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 5000
 open Point39
-theorem Point39.validPE49High16BigR0:ValidED47 16 3 (dSpec47 3) ⟨258,288,166,156,146,34,18,0,0,0,656,900,188,0,1⟩:=by
+theorem Point39.validPE49High16BigR0:ValidED47 16 3 (dSpec47 3) ⟨258,288,166,156,146,34,18,0,0,0,656,900,190,0,1⟩:=by
  constructor
  ·intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -297,11 +297,11 @@ theorem Point39.validPE49High16BigR0:ValidED47 16 3 (dSpec47 3) ⟨258,288,166,1
    by_cases ii:i=1
    ·have:=src ii;omega
    omega
-  have pos:258*(K-r+w)≤258*K+288*r-166*w-146*e-656*v+900*i-188*b:=by
+  have pos:258*(K-r+w)≤258*K+288*r-166*w-146*e-656*v+900*i-190*b:=by
    linarith
-  have neg: -288*(K-r+w)-146≤258*K+288*r-166*w-146*e-656*v+900*i-188*b:=by
+  have neg: -288*(K-r+w)-146≤258*K+288*r-166*w-146*e-656*v+900*i-190*b:=by
    linarith
-  have negE:(K-r+w)%2=0 → -288*(K-r+w)≤258*K+288*r-166*w-146*e-656*v+900*i-188*b:=by
+  have negE:(K-r+w)%2=0 → -288*(K-r+w)≤258*K+288*r-166*w-146*e-656*v+900*i-190*b:=by
    intro tm
    have hk:e+2*v-i≤K:=by
     clear * - vk tm hi hv hp he so b0 hn hv3 src
@@ -356,7 +356,7 @@ theorem Point39.validPE49High16BigR0:ValidED47 16 3 (dSpec47 3) ⟨258,288,166,1
   clear qn50
   have lo:16≤H:=by clear * - range;omega
   have hiH:H≤16:=by clear * - range;omega
-  have hf:0≤258*K+288*r-166*w-146*e-656*v+900*i-188*b:=by
+  have hf:0≤258*K+288*r-166*w-146*e-656*v+900*i-190*b:=by
    clear * - hkw he hi hv hr hs3 b0 bi hp hre hrv hw1 src hv3
    by_cases sm:r≤1
    ·by_cases rr:r=1
@@ -462,7 +462,7 @@ theorem Point39.validPE49High16BigR0:ValidED47 16 3 (dSpec47 3) ⟨258,288,166,1
      unfold s
      clear * - hp hwr h range u
      omega
-    have cutM:8≤158*a+194*s+318*i+120*v+6*b-146*e:=by
+    have cutM:8≤158*a+194*s+318*i+120*v+4*b-146*e:=by
      clear * - he hi hv b0 bi ie ha va hs0 modM
      clear_value s
      rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
@@ -489,7 +489,7 @@ theorem Point39.validPE49High16BigR0:ValidED47 16 3 (dSpec47 3) ⟨258,288,166,1
      unfold s
      clear * - hp hwr h range u
      omega
-    have cutM:328≤158*a+194*s+318*i+120*v+6*b-146*e:=by
+    have cutM:328≤158*a+194*s+318*i+120*v+4*b-146*e:=by
      clear * - he hi hv b0 bi ie ha va hs0 modM
      clear_value s
      rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩

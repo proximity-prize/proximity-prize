@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.Narrow61
+import ProximityPrize.SubmissionBinaryLower.Narrow62
 
 set_option Elab.async false
 section
@@ -162,7 +162,7 @@ theorem make_jet60 [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   (eq:M=linear η low6+(linear η high6)^(2^8))
   (deg:M.natDegree=2097152) (dn:D≠0) (jn:J≠0)
   (mn:M≠0) (nn:μ≠0)
-  (small:B.natDegree≤300000)
+  (small:B.natDegree≤317000)
   (id:J=M*D+C μ*B) (zero: ∀ i,i<8→hasseD (2^i) J D=0):
   ∃ (S:Source F) (p g:F[X]),Split60 S η p∧g≠0 ∧
    J=g*S.J^(2^8)∧D=g*S.e^(2^8)∧S.U.natDegree+g.natDegree=B.natDegree:=by
@@ -198,7 +198,13 @@ private theorem cut60aux (f:Split60 S η p) {R:Finset F} (rt:Joint S R)
 theorem finish_joint60 [PerfectRing F 2] (f:Split60 S η p) {R:Finset F} (rt:Joint S R):
   3*R.card≤7180+S.U.natDegree:=
  Narrow61.finish_joint61 η f rt
-theorem finish_jet60 [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
+def JointPrice62 (L:Type) [Field L] [CharP L 2] : Prop :=
+ ∀ {S:Source L} {η:BF64 →+* L} {p:L[X]} (f:Split60 S η p) {R:Finset L},
+   Joint S R → 8192<S.U.natDegree → 3*R.card≤4550+S.U.natDegree
+theorem jointPrice62 (L:Type) [Field L] [CharP L 2] [IsAlgClosed L] : JointPrice62 L := by
+ intro S η p f R rt _
+ exact Narrow62.finish_joint62 η f rt
+theorem finish_jet60 [IsAlgClosed F] (price:JointPrice62 F) (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   (eq:M=linear η low6+(linear η high6)^(2^8))
   (deg:M.natDegree=2097152) (jn:J≠0) (mn:M≠0) (nn:μ≠0)
   (h:ℕ) (s R:Finset F)
@@ -207,14 +213,14 @@ theorem finish_jet60 [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   (hit4: ∀ x∈outside,4≤B.rootMultiplicity x)
   (bn:B≠0) (derB:D=B.derivative) (hit3: ∀ x∈triples,16≤ B.rootMultiplicity x)
   (bd:B.natDegree≤ s.card+h)
-  (small:s.card+h ≤300000)
+  (small:s.card+h ≤317000)
   (der:D.derivative=0)
   (id:J=M*D+C μ*B) (zero: ∀ i,i<8→hasseD (2^i) J D=0)
   (hit: ∀ x∈R,M.eval x=0∧B.eval x=0∧D.eval x≠0)
   (dirty: ∀ x∈s,x∉R→4≤B.rootMultiplicity x)
   (first: ∀ x∈s ∪ exc,x∉R→B.eval x=0∧D.eval x=0):
   R.card=0 ∨
-   2*s.card+2*exc.card+16*triples.card+4*outside.card≤7180+h:=by
+   2*s.card+2*exc.card+16*triples.card+4*outside.card≤4550+h:=by
  by_cases empty:R.card=0
  ·omega
  obtain ⟨x,hx⟩:=Finset.card_pos.mp (Nat.pos_of_ne_zero empty)
@@ -331,7 +337,11 @@ theorem finish_jet60 [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
  rw[eq,Finset.card_sdiff,Finset.card_sdiff,Finset.card_union_of_disjoint sep] at more
  have inter2:=Finset.card_le_card (show R ∩ s ⊆ R from Finset.inter_subset_left)
  have inter3:=Finset.card_le_card (show R ∩ s ⊆ s from Finset.inter_subset_right)
- have high:=finish_joint60 f joint
+ have high:3*R.card≤4550+S.U.natDegree:=by
+  by_cases hi:S.U.natDegree≤8192
+  · have low:=Narrow62.price62 η f joint hi
+    omega
+  exact price f joint (lt_of_not_ge hi)
  omega
 end
 end
@@ -371,11 +381,11 @@ theorem low_price60 (a j h d r n m v u w p:ℕ)
   (der:h+m≤d+1)
   (unit:m=0→h≤1→0<j→d=0)
   (hi:p≤4∨p=8∨p=16) (div:d=0→(p=8→8∣j)∧(p=16→16∣j)) (loss:j+d≤r+p):
-  j+64*v≤3*a+8*n+13*m+5*h+2*r:=by
+  2*j+156*v≤5*a+16*n+27*m+10*h+4*r:=by
  have ph:p≤16:=by clear * - hi;omega
- have gap:j≤16+2*r:=by clear * - ph loss;omega
+ have gap:j≤16+r:=by clear * - ph loss;omega
  by_cases big:4≤h
- ·clear * - gap big vv tr;omega
+ ·clear * - der ph loss vv tr big;omega
  have vz:v=0:=by clear * - vv tr big;omega
  by_cases neg:j=0
  ·clear * - vz neg;omega
@@ -386,11 +396,31 @@ theorem low_price60 (a j h d r n m v u w p:ℕ)
  have m0:m=0:=by clear * - met mm;omega
  by_cases h00:h=0
  ·have ds:=unit m0 (by rw[h00];decide) pos
-  obtain ⟨_,d16⟩:=div ds
+  obtain ⟨d8,d16⟩:=div ds
   rcases other m0 h00 with ne|⟨dv,q,eq⟩
-  ·clear * - vz ne;omega
+  ·clear * - vz ne grad m0 loss hi d8 d16 even
+   rcases hi with hi|hi|hi
+   ·omega
+   ·have h8:=d8 hi
+    by_cases eq:j=8
+    ·by_cases an:a=3
+     ·by_cases nn:n=0<;>omega
+     omega
+    omega
+   ·have h16:=d16 hi
+    by_cases eq:j=16
+    ·by_cases an:a=6
+     ·by_cases nn:n=0<;>omega
+     omega
+    omega
   by_cases z:q=0
-  ·clear * - vz eq z;omega
+  ·clear * - vz eq z dv grad m0 loss hi d8 d16
+   rcases hi with hi|hi|hi
+   ·omega
+   ·have h8:=d8 hi
+    omega
+   ·have h16:=d16 hi
+    omega
   by_cases pp:p=16
   ·have hp:=d16 pp
    have high:16<j:=by clear * - eq z;omega
@@ -413,12 +443,8 @@ theorem low_price60 (a j h d r n m v u w p:ℕ)
    by_cases p:n=0
    ·have a0:=nz p
     clear * - p a0 grad m0;omega
-   by_cases p2:a=0
-   ·have pn:n=1∨2≤n:=by clear * - p;omega
-    rcases pn with pn|pn
-    ·clear * - p2 pn grad m0;omega
-    clear * - pn vz;omega
-   clear * - p p2 vz hh;omega
+   clear * - p grad m0 vz hh
+   by_cases nn:n=1<;>by_cases b:a=0<;>by_cases t:a=1<;>omega
   clear * - hp loss h16 b vz;omega
  clear * - h00 hh big loss der ph grad even vz m0 pos
  omega
@@ -437,14 +463,14 @@ theorem small_hasse60 [IsAlgClosed F] (a M J B H W:F[X]) (μ:F) (s₀ s tr:Finse
   (slim:∀ x∉s₀,x∉s→H.rootMultiplicity x=1→0<J.rootMultiplicity x→a.rootMultiplicity x=0)
   (k:ℕ) (low:k<5) (nz:hasseD (2^k) J B.derivative≠0)
   (van:∀ i,i<k→hasseD (2^i) J B.derivative=0):
-  J.natDegree+64*tr.card≤3*a.natDegree+8*s₀.card+13*s.card+5*H.natDegree+
-    2*(hasseD (2^k) J B.derivative).natDegree:=by
+  2*J.natDegree+156*tr.card≤5*a.natDegree+16*s₀.card+27*s.card+10*H.natDegree+
+    4*(hasseD (2^k) J B.derivative).natDegree:=by
  let roots:=J.roots.toFinset ∪ tr
  let num (S:Finset F) (x:F):ℕ:=if x∈S then 1 else 0
  have numle (S:Finset F) (x:F):num S x≤1:=by unfold num;split<;>decide
- have pt (x:F) (_:x∈roots):J.rootMultiplicity x+64*num tr x≤
-    3*a.rootMultiplicity x+8*num s₀ x+13*num s x+5*H.rootMultiplicity x+
-    2*(hasseD (2^k) J B.derivative).rootMultiplicity x:=by
+ have pt (x:F) (_:x∈roots):2*J.rootMultiplicity x+156*num tr x≤
+    5*a.rootMultiplicity x+16*num s₀ x+27*num s x+10*H.rootMultiplicity x+
+    4*(hasseD (2^k) J B.derivative).rootMultiplicity x:=by
   have bv:B.rootMultiplicity x=H.rootMultiplicity x+num s x:=by
    rw[bo,rootMultiplicity_mul (mul_ne_zero hn (z43_poly_n _)),z43_poly_ord]
   have d:=der_order48 B x dn

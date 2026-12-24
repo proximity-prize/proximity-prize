@@ -21,7 +21,7 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
-private def pointEnabled (d m s:ℕ):=enabled d m s || decide (d=2∧(m=170∧s=12∨m=264∧s=56∨m=70∧s=52∨m=250∧s=42∨m=120∧s=56∨m=220∧s=110))
+private def pointEnabled (d m s:ℕ):=enabled d m s || decide (d=2∧(m=170∧s=12∨m=264∧s=56∨m=70∧s=52∨m=250∧s=42∨m=120∧s=56∨m=220∧s=110∨m=8∧s=2∨m=10∧s=2∨m=8∧s=3∨m=14∧s=5∨m=14∧s=6∨m=18∧s=16∨m=10∧s=8∨m=10∧s=6∨m=10∧s=3))
 def vquotLbQ (d m s:ℕ) (c:ℚ):ℚ:=
  if pointEnabled d m s then
   let W:=2*A*m-1

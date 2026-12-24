@@ -114,7 +114,7 @@ theorem pair_kill (hard:f.Hard) {z y:K} (a:p.Kept z) (b:p.Kept y) (same:(p.r z).
  have bg:=(p.joint60 hard a.good).2.2
  have ld:=p.ld60 hard a.good
  have od:=p.ofs_deg z y
- have wd:W.natDegree+f.low51≤349129+(j.h z).natDegree:=by
+ have wd:W.natDegree+f.low51≤349663+(j.h z).natDegree:=by
   have ww:W.natDegree≤_:=natDegree_mul_le.trans (Nat.add_le_add (le_refl p.g.natDegree) (p.dd z y))
   omega
  have vd:V.natDegree+f.low51≤1398344+(j.h z).natDegree:=by
@@ -168,7 +168,7 @@ theorem smd_eq {z y:K} (ez:j.h z=A*u z) (ey:j.h y=A*u y):p.d z y=A^2*p.smd u z y
  rfl
 theorem smwtd {z y:K} (hz:p.Good z) (hy:p.Good y)
  (ez:j.h z=A*u z) (ey:j.h y=A*u y) (cz:IsCoprime (u z) (Ndom*p.q0))
- (cy:IsCoprime (u y) (Ndom*p.q0)):(p.smwt u z y).natDegree≤564690:=by
+ (cy:IsCoprime (u y) (Ndom*p.q0)):(p.smwt u z y).natDegree≤569028:=by
  apply natDegree_mul_le.trans
  have d:=(natDegree_mul_le (p:=(p.r z)^2) (q:=(p.r y)^2))
  rw[natDegree_pow,natDegree_pow] at d
@@ -244,7 +244,7 @@ theorem tri_degree (z y t:K) (hz:p.Good z) (hy:p.Good y) (ht:p.Good t)
  apply lt_of_le_of_lt td
  have rem {a:K} (ha:p.Good a) (ea:j.h a=A*u a) (ca:IsCoprime (u a) (Ndom*p.q0)):
     p.L.natDegree+A.natDegree+(u a).natDegree+(p.r a).natDegree+650000≤f.H.natDegree ∧
-    (u a).natDegree+3*(p.r a).natDegree≤282345:=by
+    (u a).natDegree+3*(p.r a).natDegree≤284514:=by
   have n:=j.hn a ha.mem
   rw[ea] at n
   have h:=p.Ld51 ha
@@ -360,8 +360,8 @@ structure Strip (z y:K) where
  bn:B≠0
  ez:j.h z=B*u z
  ey:j.h y=B*u y
- rz:(u z).natDegree+2*(p.r z).natDegree≤188230
- ry:(u y).natDegree+2*(p.r y).natDegree≤188230
+ rz:(u z).natDegree+2*(p.r z).natDegree≤189676
+ ry:(u y).natDegree+2*(p.r y).natDegree≤189676
  cop:IsCoprime (p.r z) B
 structure FlatFamily where
  U:Finset K
@@ -419,8 +419,9 @@ theorem flatFamily (hard:f.Hard) (pa:Span47.Param47 S 84 f.a) (hq:q=1∨q=2) (sz
   rw[m]
   have d1:=D.two_mul_natDegree_Pj_le 1
   have cc:=cap.2.1
-  unfold cost at cc
-  norm_num[Mi,natDegree_comp_X_sq,wY] at d1 cc ⊢
+  have co:=cap.1
+  unfold cost at cc co
+  norm_num[Mi,natDegree_comp_X_sq,wY] at d1 cc co ⊢
   omega
  have kept (z:K) (hz:z∈W):Nonempty (p.Kept z):=
   p.keep rich md z (g _ (sub' hz)) (p.tri_dvd m rich md z y t (g _ (sub' hz)) (g _ hy) (g _ ht)
@@ -468,15 +469,15 @@ theorem core_dvd {F:Type*} [Field F] (a:F[X]):core47 a∣a:=
   EuclideanDomain.gcd_dvd_left _ _
 def pi (z:K):=core47 (f.a z)
 theorem hfund53 (wide:f.Wider) {z:K} (hz:p.Good z):
-  (pi (f:=f) z).natDegree+f.low51≤99400 ∧
+  (pi (f:=f) z).natDegree+f.low51≤87400 ∧
   2*(j.h z).natDegree+2*(p.r z).natDegree+3*(pi (f:=f) z).natDegree≤629497:=by
  have:=deggcd47 _ (f.an z hz.mem)
  have:=wide z hz.mem
  apply hz.fund53<;>unfold pi<;>omega
-theorem pi_degree (wide:f.Wider) {z:K} (hz:p.Good z):(pi (f:=f) z).natDegree≤99400:=by
+theorem pi_degree (wide:f.Wider) {z:K} (hz:p.Good z):(pi (f:=f) z).natDegree≤87400:=by
  have:=(p.hfund53 wide hz).1
  omega
-theorem pi_short (wide:f.Wider) {z:K} (hz:p.Good z):(pi (f:=f) z).natDegree+f.low51≤99400:=
+theorem pi_short (wide:f.Wider) {z:K} (hz:p.Good z):(pi (f:=f) z).natDegree+f.low51≤87400:=
  (p.hfund53 wide hz).1
 theorem low_sum51:f.H.natDegree+f.low51=2097152:=by
  have:=f.hu
@@ -682,7 +683,7 @@ theorem cg_short (w:f.Rich) (z y:K) (s:p.Strip z y) (hz:p.Good z) (hy:p.Good y)
     (w.md1 z hz.mem))).trans
   rw[natDegree_pow]
   omega
- have gd:(f.H*j.h y*p.r z*p.ofs z y).natDegree≤3482016:=by
+ have gd:(f.H*j.h y*p.r z*p.ofs z y).natDegree≤3484552:=by
   have k:(f.H*j.h y*p.r z*p.ofs z y).natDegree≤_:=
    natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
     (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add f.hu (le_refl _)))

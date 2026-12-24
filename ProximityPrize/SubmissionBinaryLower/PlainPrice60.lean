@@ -47,7 +47,7 @@ variable {ℓ:ℕ} {s:KerD45Syzygy D}
 theorem nodes60 (D:KerD45Data):∀i:I,D.k i=1→(1:K[X]).eval (BinaryIRSProfile.domain i)=0→
     Nonempty (Node50 D 1 (X-C (BinaryIRSProfile.domain i))):=by simp
 theorem price60 (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
- (half:2*ℓ≤D.n0+2) (bad:4000000000000≤338832028000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+ (half:2*ℓ≤D.n0+2) (bad:4300000000000≤339488128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)):
  Ready44 s 1 1 1 0 0 ℓ∧(Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 D.n0 0 0) ∧
  Gate60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0

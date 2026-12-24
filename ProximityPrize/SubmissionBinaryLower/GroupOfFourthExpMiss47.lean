@@ -39,7 +39,7 @@ set_option maxHeartbeats 1950000
 theorem g_billed48 (unpaid:GInput47 s)
   (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
    1107703*(D.n3:ℤ)-74453*((denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(B6407H16Total.nativeExceptional D:ℤ)<285726000000):
+   33295*(B6407H16Total.nativeExceptional D:ℤ)<286315000000):
   D.n0+D.n1+D.n3≤22832 ∧
   ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
  obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad,zero,fit⟩:=unpaid
@@ -88,7 +88,7 @@ theorem err_le (D:KerD45Data):err D≤(tags47 D).card:=by
 theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
   (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
    1107703*(D.n3:ℤ)-74453*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(B6407H16Total.nativeExceptional D:ℤ)<285726000000):Area D:=by
+   33295*(B6407H16Total.nativeExceptional D:ℤ)<286315000000):Area D:=by
  obtain ⟨u,l,r,_⟩:=unpaid.bound
  obtain ⟨en,db⟩:=AlphaTerminalLog6430.g_billed48 unpaid tail
  refine ⟨by omega,by omega,by omega,by unfold H;omega,⟨Or.inl ⟨s,unpaid⟩,?_⟩,by unfold H;omega⟩
@@ -99,12 +99,13 @@ theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
  omega
 theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s):Area D:=by
  obtain ⟨u,l,r,_⟩:=unpaid.narrow
+ have en:=unpaid.all60.2.1
+ have wt:=unpaid.weighted52.1
  have high:=unpaid.high49
  obtain ⟨_,_,_,_,short,_,small⟩:=unpaid
  have lo:=D.hWF_lo
- unfold cost at high short
- norm_num[wY] at high lo short
- have en:D.n0+D.n1+D.n3≤55312:=by omega
+ unfold cost at high short wt
+ norm_num[wY] at high lo short wt
  exact ⟨l,by omega,en,by unfold H;omega,⟨Or.inr (by omega),by unfold H;omega⟩,by unfold H;omega⟩
 end
 section

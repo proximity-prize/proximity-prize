@@ -34,90 +34,85 @@ lemma pd81 (st:Site i b v k r e w) (an:0≤a) (g8:8≤g) (dv8:g%8=0) (cd8:c=g-g%
 end
 section
 lemma pe80 (st:Site i b v k r e w) (an:0≤a) (te8:(k-r+w)%4=0)
-  (de8 : -4≤d∧(d<0 → (k-r+w)%8=4)) (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k) :
-  0≤34*k+17*r-5*e-22*w-8*g+8*d+70*i-4*b-70*v+4*(a-a%2)+5*(g-g%16):=by
+  (de8 : -4≤d∧(d<0 → (k-r+w)%8=4)) (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k) (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) :
+  0≤75*k+42*r-11*e-53*w-16*g+16*d+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
  subst g
- have ha:0≤a-a%2:=by clear * - an;omega
  have lb:=de8.1
  by_contra! bad
- have q:k-r+w=0∨k-r+w=4∨k-r+w= -4:=by
-  clear * - bad ha lb eu rn so bi iv bn vn ii wi zero te8;omega
+ have lim:k-r+w=0∨k-r+w=4∨k-r+w= -4:=by
+  clear * - bad az lb eu rn so bi iv bn vn ii wi zero te8;omega
  clear te8
- rcases q with h|h|h<;>omega
+ rcases lim with h|h|h<;>first | omega | (by_cases hp:v=1<;>omega)
 lemma pe81 (st:Site i b v k r e w) (an:0≤a) (g8:8≤g) (dv8:g%8=0) (te8:(k-r+w)%4=0)
   (de8 : -4≤d∧(d<0 → (k-r+w)%8=4)) (ve:v=1 → e=1) (gr:g≤r) (wf:w≤r+i∨w=2*g+a-r)
   (wc:w≤2*r+i) :
-  0≤34*k+17*r-5*e-22*w-8*g+8*d+70*i-4*b-70*v+4*(a-a%2)+5*(g-g%16):=by
+  0≤75*k+42*r-11*e-53*w-16*g+16*d+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
+ have cg:g%16≤8:=by omega
  have lb:=de8.1
- have ha:0≤a-a%2:=by clear * - an;omega
- have di:g%16≤8:=by clear * - dv8;omega
  by_contra! bad
- have lim:g=8∧8≤r∧r≤10∧i=0:=by
-  clear * - bad lb ha di an g8 eu en ii iv bi bn vn so rn dv8 gr wf wc;omega
- obtain ⟨rfl,h0,h1,rfl⟩:=lim
- interval_cases r<;>first | omega | (by_cases hv:v=1<;>first | omega | (by_cases hw:w≤14<;>first | omega | (have wl:0≤w:=(by omega);have wh:w≤16:=(by omega);interval_cases w<;>omega)))
+ have gz:g=8:=by
+  clear * - bad g8 cg dv8 az lb an eu en ii iv bi bn vn so rn gr wf wc;omega
+ subst g
+ have rhi:r≤9:=by
+  clear * - bad az lb an eu en ii iv bi bn vn so rn gr wf wc;omega
+ have qr:k-r+w=0∨k-r+w=4∨k-r+w=8∨k-r+w=12∨k-r+w=16∨k-r+w=20∨k-r+w=24:=by omega
+ rcases qr with h|h|h|h|h|h|h<;>first | omega | (interval_cases r<;>omega)
 lemma pe82 (st:Site i b v k r e w) (an:0≤a) (g8:8≤g) (dv8:g%8=0) (kn:k=r-w)
   (ne8:a+2*g-w-r≤4*n∨2*g-r-i≤8*n) (ld8:4*(n-n%2)≤d) (dn:0≤d) :
-  0≤34*k+17*r-5*e-22*w-8*g+8*d+70*i-4*b-70*v+4*(a-a%2)+5*(g-g%16):=by
+  0≤75*k+42*r-11*e-53*w-16*g+16*d+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have ha:0≤a-a%2:=by clear * - an;omega
- have di:g%16≤8:=by clear * - dv8;omega
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
+ have cg:g%16≤8:=by omega
  by_contra! bad
- have gg:g=8:=by omega
- subst g
- have rr:r≤3:=by omega
- have nn:2≤n:=by clear * - ne8 so kn an iv vn bn rr;omega
- have dl:8≤d:=by clear * - nn ld8;omega
+ have lim:g=8∧r≤3:=by omega
+ obtain ⟨rfl,rhi⟩:=lim
+ have nn:2≤n:=by omega
+ have dl:8≤d:=by omega
  interval_cases r<;>first | omega | (by_cases hv:v=1<;>omega)
 lemma pe83 (st:Site i b v k r e w) (an:0≤a) (g8:8≤g) (dv8:g%8=0) (te8:(k-r+w)%4=0)
   (de8 : -4≤d∧(d<0 → (k-r+w)%8=4)) (ve:v=1 → e=1) (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v)
-  (wp:5*w≤4*g+4*r-2*e+5*i+2) :
-  0≤34*k+17*r-5*e-22*w-8*g+8*d+70*i-4*b-70*v+4*(a-a%2)+5*(g-g%16):=by
+  (wp:5*w≤4*g+4*r-2*e+5*i+2) (va:v=1 → a=1) :
+  0≤75*k+42*r-11*e-53*w-16*g+16*d+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
+ have cg:g%16≤8:=by omega
  have lb:=de8.1
- have ha:0≤a-a%2:=by clear * - an;omega
- have di:g%16≤8:=by clear * - dv8;omega
  by_contra! bad
- have lim:g=8∨g=16∨g=24∨g=32∨g=40:=by
-  clear * - bad lb ha di an g8 eu en ii iv bi bn vn so rn dv8 wm wv wp;omega
- rcases lim with rfl|rfl|rfl|rfl|rfl
- ·have rr:5≤r∧r≤9:=by
-   clear * - bad lb ha di an eu en ii iv bi bn vn so rn wm wv wp;omega
-  obtain ⟨rlo,rhi⟩:=rr
-  have aa:a≤7:=by clear * - bad ha di lb an eu en ii iv bi bn vn so rn wm wv wp;omega
-  have iu:i≤1:=by omega
-  interval_cases r<;>first | omega | (interval_cases a<;>first | omega |
-    (interval_cases i<;>omega))
- ·have rr:10≤r∧r≤13:=by
-   clear * - bad lb ha di an eu en ii iv bi bn vn so rn wm wv wp;omega
-  obtain ⟨rlo,rhi⟩:=rr
-  have aa:a≤7:=by clear * - bad ha di lb an eu en ii iv bi bn vn so rn wm wv wp;omega
-  have iu:i≤1:=by omega
-  interval_cases r<;>first | omega | (interval_cases a<;>first | omega |
-    (interval_cases i<;>omega))
- ·have rr:16≤r∧r≤18:=by
-   clear * - bad lb ha di an eu en ii iv bi bn vn so rn wm wv wp;omega
-  obtain ⟨rlo,rhi⟩:=rr
-  have aa:a≤7:=by clear * - bad ha di lb an eu en ii iv bi bn vn so rn wm wv wp;omega
-  have iu:i≤1:=by omega
-  interval_cases r<;>first | omega | (interval_cases a<;>first | omega |
-    (interval_cases i<;>omega))
- ·have rr:21≤r∧r≤23:=by
-   clear * - bad lb ha di an eu en ii iv bi bn vn so rn wm wv wp;omega
-  obtain ⟨rlo,rhi⟩:=rr
-  have aa:a≤7:=by clear * - bad ha di lb an eu en ii iv bi bn vn so rn wm wv wp;omega
-  have iu:i≤1:=by omega
-  interval_cases r<;>first | omega | (interval_cases a<;>first | omega |
-    (interval_cases i<;>omega))
- ·have rr:27≤r∧r≤27:=by
-   clear * - bad lb ha di an eu en ii iv bi bn vn so rn wm wv wp;omega
-  obtain ⟨rlo,rhi⟩:=rr
-  have aa:a≤7:=by clear * - bad ha di lb an eu en ii iv bi bn vn so rn wm wv wp;omega
-  have iu:i≤1:=by omega
-  interval_cases r<;>first | omega | (interval_cases a<;>first | omega |
-    (interval_cases i<;>omega))
+ have ms:g=8∨g=16∨g=24∨g=32∨g=40:=by
+  clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp g8 dv8 cg;omega
+ rcases ms with rfl|rfl|rfl|rfl|rfl
+ ·have rr:5≤r∧r≤8∧a≤6:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:10≤r∧r≤13∧a≤5:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:15≤r∧r≤17∧a≤3:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:21≤r∧r≤22∧a≤2:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:26≤r∧r≤26∧a≤1:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
 end
 section
 lemma psm0 (st:Site i b v k r e w) (an:0≤a) (gn:0≤g)
@@ -532,7 +527,7 @@ open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407Native
 section
 open AstraLog6430
 theorem fre8 {i b v k r e w g a z u n D:ℤ} (ft:EFrame false 3 2 i b v k r e w g a z u n D) :
-  0≤34*k+17*r-5*e-22*w-8*g+8*(4*D)+70*i-4*b-70*v+4*(a-a%2)+5*(g-g%16):=by
+  0≤75*k+42*r-11*e-53*w-16*g+16*(4*D)+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  have dv8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
  have zd:z%8=0:=Int.dvd_iff_emod_eq_zero.mp zd
@@ -540,13 +535,13 @@ theorem fre8 {i b v k r e w g a z u n D:ℤ} (ft:EFrame false 3 2 i b v k r e w 
  have te:(k-r+w)%4=0:=by omega
  have de : -4≤4*D∧(4*D<0 → (k-r+w)%8=4):=by omega
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·exact pe80 st an te de g0 wi zero
+ ·exact pe80 st an te de g0 wi zero z3
  have g8:8≤g:=by omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
  ·exact pe81 st an g8 dv8 te de ve gr wf wc
  ·have nv:a+2*g-w-r≤4*n∨2*g-r-i≤8*n:=by omega
   exact pe82 st an g8 dv8 kn nv (by omega) (by omega)
- exact pe83 st an g8 dv8 te de ve wm wv wp
+ exact pe83 st an g8 dv8 te de ve wm wv wp va
 section
 open B6430Wall1R B6430Wall1Hasse2 BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary

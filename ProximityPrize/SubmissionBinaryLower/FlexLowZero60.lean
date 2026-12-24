@@ -17,7 +17,7 @@ def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*zFlex60 e-(e:ℝ)≤(if e=13 then (32:ℝ) else 34):=by
+ 6*zFlex60 e-(e:ℝ)≤(if e=13 then (33:ℝ) else 40):=by
  interval_cases e<;>norm_num[zFlex60]
 theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (he:e≤15) (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
@@ -29,7 +29,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i)):
-  lowScope60 h B e P Q a p g≤lowBase60 e+F+(if e=13 then (32:ℝ) else 34)*d:=by
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (33:ℝ) else 40)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -56,7 +56,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   intro η
   rcases kind with ⟨_,rfl⟩|⟨_,rfl,_,fan⟩|⟨_,rfl,_,sh⟩|⟨_,rfl,_,sh⟩
   ·simpa using tr.covered v.pq (fun i=>show p i≤M i by have:=pm i;omega) η
-  ·have r:=cover54 tr v.pq pm fan (.inr rfl) η
+  ·have r:=cover54 tr v.pq pm fan (.inr (.inl rfl)) η
    norm_num at r ⊢;exact r
   all_goals
    have r:=cover54 tr v.pq pm sh.fan (.inl rfl) η
@@ -66,8 +66,8 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
- have transfer (r:S≤lowBase60 e+F):lowScope60 h B e P Q a p g≤
-    lowBase60 e+F+(if e=13 then (32:ℝ) else 34)*d:=by
+ have transfer (r:S≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
+    lowCorePrice62 e+F+(if e=13 then (33:ℝ) else 40)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -119,15 +119,15 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
  rcases kind with ⟨rfl,rfl⟩|⟨_,_,bad,_⟩|⟨_,_,bad,_⟩|⟨rfl,rfl,_,_⟩
  ·norm_num at aw
   have he':=v.room
-  interval_cases e<;>have bb:=b 1<;>norm_num[lowBase60,zFlex60,etaFlex60] at bb ⊢<;>linarith only[bb,aw,vol,uo,nn]
+  interval_cases e<;>have bb:=b 1<;>norm_num[lowCorePrice62,zFlex60,etaFlex60] at bb ⊢<;>linarith only[bb,aw,vol,uo,nn]
  ·omega
  ·omega
  norm_num at aw
  have he':=v.room
  interval_cases e
- ·have bb:=b (9/10);norm_num[lowBase60,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
- ·have bb:=b (4/5);norm_num[lowBase60,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
- ·have bb:=b (4/5);norm_num[lowBase60,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
+ ·have bb:=b (9/4);norm_num[lowCorePrice62,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
+ ·have bb:=b (4/5);norm_num[lowCorePrice62,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
+ ·have bb:=b (4/5);norm_num[lowCorePrice62,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -227,17 +227,17 @@ def lowMarker60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):ℝ:=
 theorem lowMarkerNN60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):
  0≤lowMarker60 d A₂ h x:=by unfold lowMarker60;split_ifs<;>norm_num
 theorem lowOne60 (r:Repair h B e P Q a p 1 0 0 0):
- lowScope60 h B e P Q a p 0≤lowBase60 e:=by
+ lowScope60 h B e P Q a p 0≤lowCorePrice62 e:=by
  have cap (i:I):3*a i+0+0*p i≤capW a p 0 0 i:=by unfold capW capV;omega
  have pm (i:I):p i≤capW a p 0 0 i:=by unfold capW capV;omega
  have q:=r.tariff cap pm (etaFlex60 e) (zFlex60 e/Fintype.card I) (by unfold etaFlex60;split<;>norm_num)
- unfold lowScope60 lowBase60
+ unfold lowScope60 lowCorePrice62
  by_cases he:e=13
  ·simp only[if_pos he,etaFlex60,zFlex60] at q ⊢;norm_num at q ⊢;linarith only[q]
  ·simp only[if_neg he,etaFlex60,zFlex60] at q ⊢;norm_num at q ⊢;linarith only[q]
 theorem lowZero60 {k:ℕ} {W F:ℝ} {u:ℕ}
  (r:Repair h B e P Q a p w 0 c u) (hc:c≤2)
- (fan:fan54 P Q p k) (nk:k=1∨k=5)
+ (fan:fan54 P Q p k) (nk:k=1∨k=5∨k=3)
  (route:Route54 h 4 P Q p w W)
  (fee:3*(etaFlex60 e)^2*((k:ℝ)/(k+1))+(6*etaFlex60 e-(c:ℝ))*W+4*u≤F):
  lowScope60 h B e P Q a p 0≤F:=by

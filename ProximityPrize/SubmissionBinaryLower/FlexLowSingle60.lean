@@ -30,8 +30,8 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (y:I→ FractionRing L[X]) (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
-  lowScope60 h B e P Q a p g≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-   (if e=13 then (32:ℝ) else 34)*d₀:=by
+  lowScope60 h B e P Q a p g+(if A₄.eval 0=0 then 1 else 0)≤lowBase60 e+lowMarker60 d₀ A₂ h x+
+   (if e=13 then (33:ℝ) else 40)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=forced53 N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -45,8 +45,15 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   have pp:=paid.mul (regular12 N yf).1
   exact pp
  have nn:=lowMarkerNN60 d₀ A₂ h x
+ have lift (fee:lowScope60 h B e P Q a p g≤lowCorePrice62 e+lowMarker60 d₀ A₂ h x+
+      (if e=13 then (33:ℝ) else 40)*d₀):
+    lowScope60 h B e P Q a p g+(if A₄.eval 0=0 then 1 else 0)≤lowBase60 e+lowMarker60 d₀ A₂ h x+
+      (if e=13 then (33:ℝ) else 40)*d₀:=by
+   unfold lowBase60 lowCorePrice62 at *
+   split_ifs at * <;>linarith only[fee]
  by_cases lo:0<d₀
- ·by_cases cc:X^3∣h.eval (C x)
+ ·apply lift
+  by_cases cc:X^3∣h.eval (C x)
   ·have bb:X∣A₂:=by
     have h2:h.coeff 2=A₂:=by rw[src];simp[coeff_C_mul,coeff_X_pow]
     rw[←h2,fac,coeff_C_mul]
@@ -64,17 +71,19 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:lowBase60 e≤lowBase60 e+lowMarker60 0 A₂ h x+ (if e=13 then (32:ℝ) else 34)*(0:ℕ):=by
+ have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (33:ℝ) else 40)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
  case neg=>
+  apply lift
   have tr:=makeTrial (w:=1) v.hd v.hit ⟨C x,eval_C,two⟩
   rcases Nat.eq_zero_or_pos g with rfl|gg
   ·exact (lowOne60 (v.repair (fun _=>pr) tr (fun _=>rfl) (by omega))).trans base
   exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1) (.inl ⟨rfl,rfl⟩) fd fp fa
  by_cases thick:X∣A₂∧X^3∣h.eval (C x)
  case neg=>
+  apply lift
   have s:∃T:L[X],T.eval 0=x∧¬X^3∣h.eval T:=by
    by_cases e:X^3∣h.eval (C x)
    ·exact slopeTwo60 src (fun w=>thick ⟨w.1,e⟩)
@@ -82,10 +91,24 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   have fan:=slopeFanLow60 N src two thick fe fd v.hd.le v.pq ye slo v.hit
   have tr:=makeTrial (w:=2) v.hd v.hit s
   rcases Nat.eq_zero_or_pos g with rfl|gg
-  ·exact (lowZero60 (F:=lowBase60 e) (u:=0) (c:=0) (W:=2) (v.repair (fun _=>pr) tr
-     (fun _=>rfl) (by omega)) (by decide) fan (.inr rfl) (.inl (by norm_num))
-     (by unfold etaFlex60 lowBase60;split_ifs<;>norm_num)).trans base
-  exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=5/6) (.inr (.inl ⟨rfl,rfl,rfl,fan⟩)) fd fp fa
+  ·exact (lowZero60 (F:=lowCorePrice62 e) (u:=0) (c:=0) (W:=2) (v.repair (fun _=>pr) tr
+     (fun _=>rfl) (by omega)) (by decide) fan (.inr (.inr rfl)) (.inl (by norm_num))
+     (by unfold etaFlex60 lowCorePrice62;split_ifs<;>norm_num)).trans base
+  have fan5:fan54 P Q p 5:=by
+   obtain ⟨S,h,k⟩:=fan
+   exact ⟨S,by omega,k⟩
+  exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=5/6) (.inr (.inl ⟨rfl,rfl,rfl,fan5⟩)) fd fp fa
+ have ne:A₄.eval 0≠0:=by
+  intro a4
+  apply pr
+  have a2:A₂.eval 0=0:=by simpa only[X_dvd_iff,coeff_zero_eq_eval_zero] using thick.1
+  have a0:=thick.2
+  have h0:X∣h.eval (C x):=(dvd_pow_self _ (by decide:3≠0)).trans a0
+  rw[X_dvd_iff,coeff_zero_eq_eval_zero,src] at h0
+  simp [a4,a2] at h0
+  simp [src,a4,a2,h0]
+ have lift':lowCorePrice62 e≤lowBase60 e:=by unfold lowCorePrice62 lowBase60;split_ifs<;>norm_num
+ rw[if_neg ne,add_zero]
  have sh:=unique thick.1 thick.2
  by_cases m:X^2∣A₂∧X^4∣h.eval (C x)
  case neg=>
@@ -99,17 +122,18 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
     v.repair (fun _=>pr) tr (by omega) (fun _=>fee)
    have route:Route54 h 4 P Q p 3 (5/2):=by
     simpa using liftFee60 (w:=3) (n:=5) v.hd v.pq v.hit sh (fun T e=>nearFee60 src m e)
+   have upper:lowBase60 e≤lowBase60 e+lowMarker60 0 A₂ h x+(if e=13 then (33:ℝ) else 40)*(0:ℕ):=by simp only[Nat.cast_zero,mul_zero,add_zero];exact le_add_of_le_of_nonneg le_rfl nn
    exact (lowZero60 (F:=lowBase60 e) rr le_rfl sh.fan (.inl rfl) route
-     (by unfold etaFlex60 lowBase60;split_ifs<;>norm_num)).trans base
-  exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa
+     (by unfold etaFlex60 lowBase60;split_ifs<;>norm_num)).trans upper
+  refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa) (by linarith only[lift'])
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
  have extra:10≤lowMarker60 0 A₂ h x:=by
   simp[lowMarker60,m]
   split<;>norm_num
  rcases Nat.eq_zero_or_pos g with rfl|gg
  case inr=>
-  exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2)
-   (.inr (.inr (.inr ⟨rfl,rfl,.inl extra,sh⟩))) fd fp fa
+  refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2)
+   (.inr (.inr (.inr ⟨rfl,rfl,.inl extra,sh⟩))) fd fp fa) (by linarith only[lift'])
  have r':Repair h B e P Q a p 4 0 0 0:=v.repair (fun _=>pr) tr (fun _=>rfl) (by omega)
  rw[Nat.cast_zero,mul_zero,add_zero]
  by_cases b:X^3∣A₂
@@ -172,9 +196,9 @@ include NL in
 theorem lowSingle60 (j:I) (hj:D.k j=1)
   (cl:T.eval (BinaryIRSProfile.domain j)≠0):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
-   t.excess60 (some (point j))≤lowBase60 t.tier.e+
+   t.excess60 (some (point j))+(if (μ (D.gj 2)).eval (point j)=0 then 1 else 0)≤lowBase60 t.tier.e+
     (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 10) else 0)+
-    (if t.tier.e=13 then (32:ℝ) else 34)*d:=by
+    (if t.tier.e=13 then (33:ℝ) else 40)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
@@ -239,6 +263,10 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
    exact left_ne_zero_of_mul bz
   have q:=b.lowQuote60 NL t.tier.high fac pr (tr_src51 j) ex fe (natDegree_map_le.trans t.ct.fc) fp clQ rk y ye sl recov
   dsimp only[x] at q fac
+  have ev:(tr51 j (D.gj 2)).eval 0=(μ (D.gj 2)).eval (point j):=by
+   change eval 0 (taylor (point j) (μ (D.gj 2)))=_
+   rw[taylor_eval,zero_add]
+  rw[ev] at q
   simp only[lowMarker60,tr_type51] at q
   simp only[tr_eval51,tr_dvd51] at q
   refine ⟨d,⟨u,fac⟩,?_⟩

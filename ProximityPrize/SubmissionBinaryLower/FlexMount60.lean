@@ -47,9 +47,9 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
   (U:Finset K) (sub:U⊆u.V) (inj:Set.InjOn u.tag47 ↑U) (M:K[X])
   (limit:ℕ) (cut:∀y∈U,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
   (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
-     (Roof47.excess v u.z) (1040+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
+     (Roof47.excess v u.z) (1121+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1478021≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1477940≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:73000000≤ V.card)
   (A a:BiPoly K)
@@ -167,9 +167,9 @@ theorem survey60 {ℓ:ℕ} (x:Pin f w g P Az) (le:ℓ≤(x.d u.z u.hz.mem).D.n0)
   (U:Finset K) (sub:U⊆u.V) (inj:Set.InjOn u.tag47 ↑U) (M:K[X])
   (limit:ℕ) (cut:∀y∈U,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
   (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
-     (Roof47.excess v u.z) (1040+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
+     (Roof47.excess v u.z) (1121+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1478021≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1477940≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:73000000≤ V.card)
   (A a:BiPoly K)

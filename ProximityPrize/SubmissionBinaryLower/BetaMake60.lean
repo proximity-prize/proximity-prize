@@ -68,7 +68,7 @@ theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
  have it:2*tt θ τ y=a+H+y:=by unfold tt;omega
  have pol:=node_polar48 B
  refine ⟨by omega,ha,ht,it,inn,mnn,g1,g2,fun _=>B.source_order,fun _=>B.middle_lower,
-  B.middle_high,?_,?_,?_,?_,by omega,fl,?_,by omega,by omega,?_⟩
+  B.middle_high,?_,?_,?_,?_,by omega,fl,?_,by omega,by omega,?_,by omega,?_,?_⟩
  ·intro h
   subst k
   have n:=h0 rfl
@@ -128,3 +128,24 @@ theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
   rcases shape with ⟨e,_⟩|⟨e,_⟩
   ·exact Or.inr ⟨e,g4 e (by omega) (by omega) (by omega) hz⟩
   exact False.elim (prim e (by omega) (by omega) hz)
+
+ ·intro _ eτ ea er eh le
+  have y1:=hy (by omega)
+  have u:=R (by omega) 0 (by unfold tt;omega) le_rfl (by omega) (by omega)
+   (by unfold zz;omega) (by omega) (by omega)
+  rw[show zz a ρ τ y= -4 by unfold zz;omega,show tt θ τ y=2 by omega] at u
+  have lab:=hl (by omega)
+  have zero:D.j=0:=by
+   by_contra nz
+   have d:=u.par (D.az (by omega)) (by decide)
+   exact (by decide : ¬ ((2:ℤ)+(-4))%4=0) d
+  rw[D.f0 zero]
+  have pay:=u.logA (D.a zero)
+  exact ⟨by omega,le_trans (by decide) pay⟩
+ ·intro _ eτ ea er eh
+  have y1:=hy (by omega)
+  have u:=R (by omega) 0 (by unfold tt;omega) le_rfl (by omega) (by omega)
+   (by unfold zz;omega) (by omega) (by omega)
+  have d:=u.parity.1 (by unfold zz;omega)
+  unfold zz at d
+  omega

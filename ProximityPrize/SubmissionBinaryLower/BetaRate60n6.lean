@@ -7,7 +7,7 @@ set_option maxHeartbeats 1800000
 section
 theorem c3_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)≤494468*(8*a+20*ρ-8*τ)+153913*H-109657*a+446191*y-44255*τ+93797*max 0 (τ-8)+307826*(if l=1 then φ else 0)+7035680+151460*i+766204*m:=by
+ 848757*(a%2)≤489248*(8*a+20*ρ-8*τ)+165126*H-79110*a+444275*y-86016*τ+148802*max 0 (τ-8)+82563*(if l=1 then φ else 0)+6966190+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -17,7 +17,7 @@ theorem c3_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c3_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)≤494468*(8*a+20*ρ-8*τ)+153913*H-109657*a+446191*y-44255*τ+93797*max 0 (τ-8)+307826*(if l=1 then φ else 0)+3471276+151460*i+766204*m:=by
+ 848757*(a%2)≤489248*(8*a+20*ρ-8*τ)+165126*H-79110*a+444275*y-86016*τ+148802*max 0 (τ-8)+82563*(if l=1 then φ else 0)+3431185+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
  have pay:=s.one rfl;have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -44,7 +44,7 @@ theorem c3_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c3_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)+(if 1≤a then 90388 else 0)≤494468*(8*a+20*ρ-8*τ)+153913*H-109657*a+446191*y-44255*τ+93797*max 0 (τ-8)+307826*(if l=1 then φ else 0)+151460*i+766204*m:=by
+ 848757*(a%2)+(if 1≤a then 101349 else 0)≤489248*(8*a+20*ρ-8*τ)+165126*H-79110*a+444275*y-86016*τ+148802*max 0 (τ-8)+82563*(if l=1 then φ else 0)+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
  have pay:=s.two rfl;have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -72,7 +72,7 @@ theorem c3_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c3_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)≤494468*(8*a+20*ρ-8*τ)+153913*H-109657*a+446191*y-44255*τ+93797*max 0 (τ-8)+307826*(if l=1 then φ else 0)-3636904+151460*i+766204*m:=by
+ 848757*(a%2)≤489248*(8*a+20*ρ-8*τ)+165126*H-79110*a+444275*y-86016*τ+148802*max 0 (τ-8)+82563*(if l=1 then φ else 0)-3627474+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -80,7 +80,7 @@ theorem c3_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c3_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)≤494468*(8*a+20*ρ-8*τ)+153913*H-109657*a+446191*y-44255*τ+93797*max 0 (τ-8)+307826*(if l=1 then φ else 0):=by
+ 848757*(a%2)≤489248*(8*a+20*ρ-8*τ)+165126*H-79110*a+444275*y-86016*τ+148802*max 0 (τ-8)+82563*(if l=1 then φ else 0):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
  have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -106,7 +106,7 @@ theorem c3_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 end
 section
 theorem cert3 {h:ℤ} {l:ℕ} (level:h=8) (jl:1≤ l∧l≤4):
- Check ⟨494468,153913,-109657,446191,-44255,93797,if l=1 then 307826 else 0⟩ (low false) h l:=by
+ Check ⟨489248,165126,-79110,444275,-86016,148802,if l=1 then 82563 else 0⟩ (low false) h l:=by
  intro k a H ρ τ y t φ i m row dv
  subst h;have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  interval_cases k
@@ -120,7 +120,7 @@ theorem pay3 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=8) (jl:1≤ l∧l≤4) (infty:A+4*R≤W-4):
- Rate.paid (low false) 3999746 W n0 n1 v den E i m:=by
+ Rate.paid (low false) 3998898 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert3 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -129,7 +129,7 @@ end
 section
 theorem c4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)≤489042*(8*a+20*ρ-8*τ)+150508*H-62844*a+463200*y-87642*τ+147187*max 0 (τ-8)+75256*(if l=1 then φ else 0)+7035680+151460*i+766204*m:=by
+ 848757*(a%2)≤488313*(8*a+20*ρ-8*τ)+161850*H-68354*a+460667*y-93496*τ+157332*max 0 (τ-8)+80923*(if l=1 then φ else 0)+6966190+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -139,7 +139,7 @@ theorem c4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)≤489042*(8*a+20*ρ-8*τ)+150508*H-62844*a+463200*y-87642*τ+147187*max 0 (τ-8)+75256*(if l=1 then φ else 0)+3471276+151460*i+766204*m:=by
+ 848757*(a%2)≤488313*(8*a+20*ρ-8*τ)+161850*H-68354*a+460667*y-93496*τ+157332*max 0 (τ-8)+80923*(if l=1 then φ else 0)+3431185+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
  have pay:=s.one rfl;have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -166,7 +166,7 @@ theorem c4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)+(if 1≤a then 90388 else 0)≤489042*(8*a+20*ρ-8*τ)+150508*H-62844*a+463200*y-87642*τ+147187*max 0 (τ-8)+75256*(if l=1 then φ else 0)+151460*i+766204*m:=by
+ 848757*(a%2)+(if 1≤a then 101349 else 0)≤488313*(8*a+20*ρ-8*τ)+161850*H-68354*a+460667*y-93496*τ+157332*max 0 (τ-8)+80923*(if l=1 then φ else 0)+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
  have pay:=s.two rfl;have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -194,7 +194,7 @@ theorem c4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c4_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)≤489042*(8*a+20*ρ-8*τ)+150508*H-62844*a+463200*y-87642*τ+147187*max 0 (τ-8)+75256*(if l=1 then φ else 0)-3636904+151460*i+766204*m:=by
+ 848757*(a%2)≤488313*(8*a+20*ρ-8*τ)+161850*H-68354*a+460667*y-93496*τ+157332*max 0 (τ-8)+80923*(if l=1 then φ else 0)-3627474+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -202,7 +202,7 @@ theorem c4_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:1≤ l∧l≤4):
- 838492*(a%2)≤489042*(8*a+20*ρ-8*τ)+150508*H-62844*a+463200*y-87642*τ+147187*max 0 (τ-8)+75256*(if l=1 then φ else 0):=by
+ 848757*(a%2)≤488313*(8*a+20*ρ-8*τ)+161850*H-68354*a+460667*y-93496*τ+157332*max 0 (τ-8)+80923*(if l=1 then φ else 0):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
  have f:=s.fl (by omega);have az:=f.az (by omega)
@@ -228,7 +228,7 @@ theorem c4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 end
 section
 theorem cert4 {h:ℤ} {l:ℕ} (level:h=8) (jl:1≤ l∧l≤4):
- Check ⟨489042,150508,-62844,463200,-87642,147187,if l=1 then 75256 else 0⟩ (low false) h l:=by
+ Check ⟨488313,161850,-68354,460667,-93496,157332,if l=1 then 80923 else 0⟩ (low false) h l:=by
  intro k a H ρ τ y t φ i m row dv
  subst h;have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  interval_cases k
@@ -242,7 +242,7 @@ theorem pay4 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=8) (jl:1≤ l∧l≤4) (infty:3*A+8*R+S-8*U≤3*W-8):
- Rate.paid (low false) 3999746 W n0 n1 v den E i m:=by
+ Rate.paid (low false) 3998898 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert4 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -251,7 +251,7 @@ end
 section
 theorem c5_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=0):
- 838492*(a%2)≤492212*(8*a+20*ρ-8*τ)+62304*H+480532*y-62283*τ+77860*max 0 (τ-8)+96131*φ+7035680+151460*i+766204*m:=by
+ 848757*(a%2)≤492053*(8*a+20*ρ-8*τ)+63576*H+480132*y-63576*τ+79470*max 0 (τ-8)+103743*φ+6966190+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have pl:=f.a jl
@@ -260,7 +260,7 @@ theorem c5_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c5_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=0):
- 838492*(a%2)≤492212*(8*a+20*ρ-8*τ)+62304*H+480532*y-62283*τ+77860*max 0 (τ-8)+96131*φ+3471276+151460*i+766204*m:=by
+ 848757*(a%2)≤492053*(8*a+20*ρ-8*τ)+63576*H+480132*y-63576*τ+79470*max 0 (τ-8)+103743*φ+3431185+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
  have pay:=s.one rfl;have f:=s.fl (by omega);have pl:=f.a jl
@@ -281,7 +281,7 @@ theorem c5_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c5_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=0):
- 838492*(a%2)+(if 1≤a then 90388 else 0)≤492212*(8*a+20*ρ-8*τ)+62304*H+480532*y-62283*τ+77860*max 0 (τ-8)+96131*φ+151460*i+766204*m:=by
+ 848757*(a%2)+(if 1≤a then 101349 else 0)≤492053*(8*a+20*ρ-8*τ)+63576*H+480132*y-63576*τ+79470*max 0 (τ-8)+103743*φ+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
  have pay:=s.two rfl;have f:=s.fl (by omega);have pl:=f.a jl
@@ -302,20 +302,20 @@ theorem c5_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c5_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=0):
- 838492*(a%2)≤492212*(8*a+20*ρ-8*τ)+62304*H+480532*y-62283*τ+77860*max 0 (τ-8)+96131*φ-3636904+151460*i+766204*m:=by
+ 848757*(a%2)≤492053*(8*a+20*ρ-8*τ)+63576*H+480132*y-63576*τ+79470*max 0 (τ-8)+103743*φ-3627474+150996*i+732714*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have pl:=f.a jl;grind -ring
 theorem c5_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=0):
- 838492*(a%2)≤492212*(8*a+20*ρ-8*τ)+62304*H+480532*y-62283*τ+77860*max 0 (τ-8)+96131*φ:=by
+ 848757*(a%2)≤492053*(8*a+20*ρ-8*τ)+63576*H+480132*y-63576*τ+79470*max 0 (τ-8)+103743*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
  have f:=s.fl (by omega);have pl:=f.a jl;grind -ring
 end
 section
 theorem cert5 {h:ℤ} {l:ℕ} (level:h=8) (jl:l=0):
- Check ⟨492212,62304,0,480532,-62283,77860,96131⟩ (low false) h l:=by
+ Check ⟨492053,63576,0,480132,-63576,79470,103743⟩ (low false) h l:=by
  intro k a H ρ τ y t φ i m row dv
  subst h;have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  interval_cases k
@@ -329,7 +329,7 @@ theorem pay5 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=8) (jl:l=0):
- Rate.paid (low false) 3999746 W n0 n1 v den E i m:=by
+ Rate.paid (low false) 3998898 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert5 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -338,7 +338,7 @@ end
 section
 theorem c6_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:l=1):
- 854896*(a%2)≤499748*(8*a+20*ρ-8*τ)+24384*H-22368*a+492292*y+48764*φ+6898628+152900*i+750072*m:=by
+ 864759*(a%2)≤499939*(8*a+20*ρ-8*τ)+26879*H-26391*a+491142*y+50033*φ+6927126+148240*i+814926*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega);have pl:=f.s jl
@@ -347,7 +347,7 @@ theorem c6_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c6_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:l=1):
- 854896*(a%2)≤499748*(8*a+20*ρ-8*τ)+24384*H-22368*a+492292*y+48764*φ+3393016+152900*i+750072*m:=by
+ 864759*(a%2)≤499939*(8*a+20*ρ-8*τ)+26879*H-26391*a+491142*y+50033*φ+3404929+148240*i+814926*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
  have pay:=s.one rfl;have f:=s.fl (by omega);have az:=f.az (by omega);have pl:=f.s jl
@@ -375,7 +375,7 @@ theorem c6_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ht ha hn mn mh py low pol1 weak;omega
 theorem c6_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:l=1):
- 854896*(a%2)+(if 1≤a then 109916 else 0)≤499748*(8*a+20*ρ-8*τ)+24384*H-22368*a+492292*y+48764*φ+152900*i+750072*m:=by
+ 864759*(a%2)+(if 1≤a then 114671 else 0)≤499939*(8*a+20*ρ-8*τ)+26879*H-26391*a+491142*y+50033*φ+148240*i+814926*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
  have pay:=s.two rfl;have f:=s.fl (by omega);have az:=f.az (by omega);have pl:=f.s jl
@@ -401,13 +401,13 @@ theorem c6_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c6_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:l=1):
- 854896*(a%2)≤499748*(8*a+20*ρ-8*τ)+24384*H-22368*a+492292*y+48764*φ-3556836+152900*i+750072*m:=by
+ 864759*(a%2)≤499939*(8*a+20*ρ-8*τ)+26879*H-26391*a+491142*y+50033*φ-3588514+148240*i+814926*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega);have pl:=f.s jl;grind -ring
 theorem c6_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:l=1):
- 854896*(a%2)≤499748*(8*a+20*ρ-8*τ)+24384*H-22368*a+492292*y+48764*φ:=by
+ 864759*(a%2)≤499939*(8*a+20*ρ-8*τ)+26879*H-26391*a+491142*y+50033*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
  have f:=s.fl (by omega);have az:=f.az (by omega);have pl:=f.s jl
@@ -432,7 +432,7 @@ theorem c6_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 end
 section
 theorem cert6 {h:ℤ} {l:ℕ} (level:16∣h) (jl:l=1):
- Check ⟨499748,24384,-22368,492292,0,0,48764⟩ tall h l:=by
+ Check ⟨499939,26879,-26391,491142,0,0,50033⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv
  have dw:=level.trans dv;have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  interval_cases k
@@ -446,7 +446,7 @@ theorem pay6 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:16∣h) (jl:l=1):
- Rate.paid tall 3989085 W n0 n1 v den E i m:=by
+ Rate.paid tall 3994603 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert6 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

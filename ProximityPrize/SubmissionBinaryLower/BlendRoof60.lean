@@ -39,7 +39,7 @@ attribute [local irreducible] Ndom
 variable {s:KerD45Syzygy D} (f:Twin s)
 include f in
 theorem outlay60 (r t:K[X]) (cap:∀i,D.k i≤3):
-  (∑v∈Graph47.strip44 D r t,capAt60 D v)+56*D.n0+36*D.n1+264*D.n3 ≤
+  (∑v∈Graph47.strip44 D r t,capAt60 D v)+56*D.n0+42*D.n1+264*D.n3 ≤
     56*2097152+40*D.n3+24*∑i∈nativeHighSites D,
       (f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):=by
  let M:=Finset.univ.image x ∪ (D.ResY.map ι).roots.toFinset
@@ -55,7 +55,7 @@ theorem outlay60 (r t:K[X]) (cap:∀i,D.k i≤3):
   rw[dif_neg no]
  rw[Finset.sum_eq_zero p0,add_zero]
  let q (i:I):=(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)
- have p (i:I):capAt60 D (x i)+56*zero D i+36*one D i+264*three D i≤
+ have p (i:I):capAt60 D (x i)+56*zero D i+42*one D i+264*three D i≤
     56+40*three D i+24*(if 2≤D.k i then q i else 0):=by
   rw[capAt60,x_inj.extend_apply]
   by_cases h3:3≤D.k i
@@ -136,7 +136,7 @@ theorem roofCost60
   (nodes:∀i:I,D.k i=1→ T.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D T (X-C (BinaryIRSProfile.domain i))))
   (rn:r≠0) (un:U≠0) (ur:U∣r^98000) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
   (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix):
-  (∑v∈Graph47.strip44 D r T,capAt60 D v)+56*D.n0+36*D.n1+224*D.n3+
+  (∑v∈Graph47.strip44 D r T,capAt60 D v)+56*D.n0+42*D.n1+224*D.n3+
     24*(2097166+12*r.natDegree+3*U.natDegree+18*T.natDegree+18*ix+5*Tloss47 D T+
     5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)≤56*2097152+24*(7*cost D+8*(D.n0+D.n1)):=by
   obtain ⟨m⟩:=clip_of f fc tp jet ct nodes rn un ur rt cp d

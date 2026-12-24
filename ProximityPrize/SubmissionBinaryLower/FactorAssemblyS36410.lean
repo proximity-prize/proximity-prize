@@ -1,10 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfBetaKernelGroupedTail
 
 set_option Elab.async false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 4000
 namespace ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 open Polynomial B6401ContactKerD B6401QuotInterp B6402DimensionBudget
+open B6410CubicCase (A)
+/-
+Use two interpolants. The cubic controls the number of factors, while the
+second interpolant controls the seed degree of any common factor.
+-/
 theorem first_6410_surplus:
-  (2097152:ℤ)*localSize 7 3 1 468<sourceSize 1048575 20692293 3 1 468:=by
+  (2097152:ℤ)*localSize 7 3 1 482<sourceSize 1048575 20691159 3 1 482:=by
  unfold sourceSize localSize
  rw[fmE_eq,fmG_eq,fmR_eq,fmL_eq]
  decide +kernel
@@ -12,11 +19,25 @@ theorem first_6410 {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (n:Fintype.card I=2097152) (x:I ↪ K) (y:I→K[X])
   (hy: ∀ i,(y i).natDegree≤1):
   ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤3 ∧
-   wdeg 1048575 Q≤20692293∧wYZ 1 Q≤468 ∧
-   ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→1478021≤S.card →
+   wdeg 1048575 Q≤20691159∧wYZ 1 Q≤482 ∧
+   ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→A≤S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
- exact mixed_first x y hy 1048575 20692293 7 3 1478021 468
+ exact mixed_first x y hy 1048575 20691159 7 3 A 482
   (by decide) (by decide) (by decide) (by decide) (by rw[n];exact first_6410_surplus)
+theorem second_6410_surplus:
+  (2097152:ℤ)*localSize 11 7 1 130<sourceSize 1048575 32514679 7 1 130:=by
+ unfold sourceSize localSize
+ rw[fmE_eq,fmG_eq,fmR_eq,fmL_eq]
+ decide +kernel
+theorem second_6410 {K I:Type*} [Field K] [CharP K 2] [Fintype I]
+  (n:Fintype.card I=2097152) (x:I ↪ K) (y:I→K[X])
+  (hy: ∀ i,(y i).natDegree≤1):
+  ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤7 ∧
+   wdeg 1048575 Q≤32514679∧wYZ 1 Q≤130 ∧
+   ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→A≤S.card →
+    (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
+ exact mixed_first x y hy 1048575 32514679 11 7 A 130
+  (by decide) (by decide) (by decide) (by decide) (by rw[n];exact second_6410_surplus)
 end ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 namespace ProximityPrize.SubmissionBinaryLower.B6410FactorAssembly
 open Polynomial ReedSolomon ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -31,6 +52,71 @@ open scoped BigOperators
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Poly" => ContactPoly (Polynomial Fld)
+/- A common irreducible factor belongs to a small invariant divisor of both
+interpolants. In characteristic two a non-invariant factor occurs squared. -/
+private theorem common_divisor {Q G F:Poly}
+  (hQ:Q≠0) (dQ:contactDeriv Q=0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20691159)
+  (hG:G≠0) (dG:contactDeriv G=0) (zG:wYZ 1 G≤130)
+  (irr:Irreducible F) (q:F∣Q) (g:F∣G):
+  ∃ H:Poly,H≠0∧contactDeriv H=0∧H.natDegree≤3∧wdeg wY H≤20691159∧wYZ 1 H≤130∧F∣H:=by
+ have common:∃ H:Poly,H≠0∧contactDeriv H=0∧F∣H∧H∣Q∧H∣G:=by
+  by_cases h:contactDeriv F=0
+  ·exact ⟨F,irr.ne_zero,h,dvd_refl F,q,g⟩
+  ·exact ⟨F^2,pow_ne_zero _ irr.ne_zero,contactDeriv_sq F,⟨F,sq F⟩,
+    sq_dvd_of_contactDeriv_ne_zero dQ irr q h,sq_dvd_of_contactDeriv_ne_zero dG irr g h⟩
+ obtain ⟨H,nH,dH,dvd,⟨J,j⟩,⟨L,l⟩⟩:=common
+ have nJ:J≠0:=fun h=>hQ (by rw[j,h,mul_zero])
+ have nL:L≠0:=fun h=>hG (by rw[l,h,mul_zero])
+ rw[j,natDegree_mul nH nJ] at sQ
+ rw[j,wdeg_mul wY nH nJ] at wQ
+ rw[l,wYZ_mul 1 nH nL] at zG
+ exact ⟨H,nH,dH,by omega,by omega,by omega,dvd⟩
+/- Factors absent from the second interpolant give a nonzero resultant. -/
+private theorem separate_bound (u₀ u₁:Idx→Fld) {Q G F:Poly}
+  (hQ:Q≠0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20691159) (zQ:wYZ 1 Q≤482)
+  (hG:G≠0) (sG:G.natDegree≤7) (wG:wdeg wY G≤32514679) (zG:wYZ 1 G≤130)
+  (irr:Irreducible F) (hp:1≤F.natDegree) (q:F∣Q) (g:¬F∣G)
+  (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx)
+  (spec:∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z))
+  (fit:∀ z∈S,∀ i:Idx,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i)
+  (onF:∀ z∈S,evalContact (evalZContact F z) (P z)=0)
+  (onG:∀ z∈S,evalContact (evalZContact G z) (P z)=0):
+  S.card≤10000000000000:=by
+ obtain ⟨J,j⟩:=q
+ have nJ:J≠0:=fun h=>hQ (by rw[j,h,mul_zero])
+ rw[j,natDegree_mul irr.ne_zero nJ] at sQ
+ rw[j,wdeg_mul wY irr.ne_zero nJ] at wQ
+ rw[j,wYZ_mul 1 irr.ne_zero nJ] at zQ
+ have wF:wdeg wY F≤20691159:=by omega
+ have zF:wYZ 1 F≤482:=by omega
+ let R:=Polynomial.resultant F G F.natDegree 7
+ have nR:R≠0:=by
+  apply resultant_ne_zero_of_not_dvd F G F.natDegree 7
+   (irreducible_liftCRat_of_irred irr hp) rfl hp sG hG
+  exact fun h=>g (B6402Cofactor.true_polynomial_multiple irr hp h)
+ have bR:R.natDegree≤232:=by
+  have hw:wY=1048575:=rfl
+  have h:=weightedSupportDegree_resultant_le F G wY 20691159 32514679 F.natDegree 7
+   wF wG (by rw[hw];omega)
+  refine (natDegree_le_weightedSupportDegree_div R wY (by decide)).trans
+   ((Nat.div_le_div_right h).trans ?_)
+  rw[hw]
+  omega
+ have zR:∀ j a,((R.coeff j).coeff a).natDegree≤3800:=by
+  intro k a
+  exact (degZ_resultant_le F G F.natDegree 7 482 130
+   (natDegree_Z_le_of_wYZ zF) (natDegree_Z_le_of_wYZ zG) k a).trans (by omega)
+ have curve:∀ z∈S,triEval R z (P z)=0:=fun z hz=>
+  triEval_resultant_eq_zero F G F.natDegree 7 le_rfl sG (by omega) z (P z) (onF z hz) (onG z hz)
+ have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R 232 3800 nR bR zR S P Az
+  (fun z hz=>(spec z hz).1) curve (fun z hz=>(spec z hz).2.1)
+  (fun z hz i hi=>by simpa only [pow_one] using (fit z hz i).mp hi)
+  (fun z hz=>(spec z hz).2.2)
+ have pay:(S.card:ℚ)≤(10000000000000:ℚ):=by
+  refine hark.trans (max_le (by norm_num) ?_)
+  unfold B6410CubicCase.arklibBoundPowQ
+  norm_num[N,wY,A]
+ exact_mod_cast pay
 private def degreeBudget (linearCap1 linearCap2 quadCap cubicCap d:ℕ):ℕ:=
  if d=0 then 0
  else if d=1 then linearCap1
@@ -48,13 +134,13 @@ private lemma degreeBudget_add (l₁ l₂ q c:ℕ) {a b:ℕ} (h:a+b≤3):
  interval_cases a<;>interval_cases b<;>simp_all [degreeBudget]<;>omega
 private lemma factorPrice_le (l₁ l₂ q c:ℕ) {F:Poly}
   (hp:1≤F.natDegree) (hd:F.natDegree≤3):
-  factorPrice l₁ l₂ q c F≤degreeBudget l₁ l₂ q c F.natDegree:=by
+  max l₁ (factorPrice l₁ l₂ q c F)≤degreeBudget l₁ l₂ q c F.natDegree:=by
  classical
  rcases (show F.natDegree=1∨F.natDegree=2∨F.natDegree=3 by omega) with h|h|h <;>
   simp[factorPrice,h,degreeBudget]<;>(try split_ifs)<;>omega
 private theorem union_degree (l₁ l₂ q c:ℕ) (m:Multiset Poly) (f:Poly→Finset Fld)
   (hn: ∀ x∈m,x≠0) (hp: ∀ x∈m,1≤x.natDegree) (hd:m.prod.natDegree≤3)
-  (hc: ∀ x∈m,(f x).card≤factorPrice l₁ l₂ q c x):
+  (hc: ∀ x∈m,(f x).card≤max l₁ (factorPrice l₁ l₂ q c x)):
   (m.toFinset.biUnion f).card≤degreeBudget l₁ l₂ q c m.prod.natDegree:=by
  classical
  induction m using Multiset.induction_on with
@@ -71,6 +157,7 @@ private theorem union_degree (l₁ l₂ q c:ℕ) (m:Multiset Poly) (f:Poly→Fin
   ·exact ih hl (fun a ha=> hp a (Multiset.mem_cons_of_mem ha)) (by omega)
     (fun a ha=> hc a (Multiset.mem_cons_of_mem ha))
 theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
+  (hlinear1:10000000000000≤linearCap1)
   (count:PositiveFactorCount linearCap1 linearCap2 quadCap cubicCap):
   LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A
    (lineCap linearCap1 linearCap2 quadCap cubicCap:ℝ):=by
@@ -93,11 +180,18 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    exact Classical.choose_spec ((hS_mem z).mp hz)
   have hmatch: ∀ z∈S,∀ i:Idx,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i:=
    fun z _ i=> by simp only[Az,agr,mem_polynomialAgreementSet]
-  let W0:ℕ:=20692293
+  let W0:ℕ:=20691159
   obtain ⟨Q,hQ_ne,hQ_D,hQ_deg,hQ_wdeg,hQ_wYZ,van⟩:=
    BinaryHeadroom.first_6410 BinaryIRSProfile.card_index
     BinaryIRSProfile.domain (linePow u₀ u₁ 1) (fun i=> linePow_natDegree_le u₀ u₁ 1 i)
   change wdeg wY Q≤W0 at hQ_wdeg
+  obtain ⟨G,hG_ne,hG_D,hG_deg,hG_wdeg,hG_wYZ,vanG⟩:=
+   BinaryHeadroom.second_6410 BinaryIRSProfile.card_index
+    BinaryIRSProfile.domain (linePow u₀ u₁ 1) (fun i=> linePow_natDegree_le u₀ u₁ 1 i)
+  have hG_eval: ∀ z∈S,evalContact (evalZContact G z) (P z)=0:=by
+   intro z hz
+   refine vanG z (P z) (Az z) (hPspec z hz).1 (hPspec z hz).2.1 ?_
+   intro i hi;rw[eval_linePow,pow_one];exact (hmatch z hz i).mp hi
   have hQ_eval: ∀ z∈S,evalContact (evalZContact Q z) (P z)=0:=by
    intro z hz
    refine van z (P z) (Az z) (hPspec z hz).1 (hPspec z hz).2.1 ?_
@@ -134,16 +228,16 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    have h1:wdegBiDom wY G0≤W0:=by simpa using wdegBiDom_le_of_wdeg_coeff hG0_wdeg 0
    have h2:=wdegBiDom_ge_natDegree_mul wY G0 hG0_ne
    have hle:=h2.trans h1
-   have hW0:W0=20692293:=by norm_num[W0,A]
+   have hW0:W0=20691159:=by norm_num[W0,A]
    have hw:wY=1048575:=rfl
    rw[hw] at hle;omega
-  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤468:=by
+  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤482:=by
    have h1:=wYZ_mul 1 (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hf1p_ne uQ.ne_zero)
    rw[← mul_assoc,show Polynomial.C G0*facs1.prod*(uQ:ContactPoly (Polynomial Fld))=Q by
     rw[← hfacs0_eq,hQ_fac]] at h1;omega
   let S0:=S.filter fun z=> triEval G0 z (P z)=0
   have hS0_card:(S0.card:ℚ)≤(1000000000000:ℚ):=by
-   have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 468 hG0_ne hG0_deg
+   have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 482 hG0_ne hG0_deg
     (fun j a=> by simpa only [Polynomial.coeff_C_zero] using natDegree_Z_le_of_wYZ hG0_wYZ 0 j a) S0 P Az
     (fun z hz=> (hPspec z (Finset.mem_filter.mp hz).1).1)
     (fun z hz=> (Finset.mem_filter.mp hz).2)
@@ -181,15 +275,23 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
        ·obtain ⟨F,hF,hv⟩:=ih hs;exact ⟨F,Multiset.mem_cons_of_mem hF,hv⟩
     obtain ⟨F,hF,hv⟩:=hgen facs1 hFprod
     exact ⟨F,hF,Finset.mem_filter.mpr ⟨hz,hv⟩⟩
-  have hc: ∀ F∈facs1,(SF F).card≤factorPrice linearCap1 linearCap2 quadCap cubicCap F:=by
+  have hc: ∀ F∈facs1,(SF F).card≤max linearCap1 (factorPrice linearCap1 linearCap2 quadCap cubicCap F):=by
    intro F hF
    have mem:=(Multiset.mem_filter.mp hF).1
    have irr:=UniqueFactorizationMonoid.irreducible_of_normalized_factor F mem
    have dvd:F∣Q:=UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors mem
-   apply count u₀ u₁ Q F hQ_ne hQ_D hQ_deg hQ_wdeg hQ_wYZ dvd irr (Multiset.mem_filter.mp hF).2 (SF F) P Az
-   ·exact fun z hz=> hPspec z (Finset.mem_filter.mp hz).1
-   ·exact fun z hz=> hmatch z (Finset.mem_filter.mp hz).1
-   ·exact fun z hz=> (Finset.mem_filter.mp hz).2
+   have pos:1≤F.natDegree:=(Multiset.mem_filter.mp hF).2
+   have back:∀ z∈SF F,z∈S:=fun z hz=>(Finset.mem_filter.mp hz).1
+   have onF:∀ z∈SF F,evalContact (evalZContact F z) (P z)=0:=fun z hz=>(Finset.mem_filter.mp hz).2
+   by_cases common:F∣G
+   ·obtain ⟨H,nH,dH,sH,wH,zH,fH⟩:=common_divisor hQ_ne hQ_D hQ_deg hQ_wdeg
+     hG_ne hG_D hG_wYZ irr dvd common
+    exact (count u₀ u₁ H F nH dH sH (wH.trans (by decide)) (zH.trans (by decide)) fH irr pos (SF F) P Az
+     (fun z hz=> hPspec z (back z hz)) (fun z hz=> hmatch z (back z hz)) onF).trans (le_max_right _ _)
+   ·exact (separate_bound u₀ u₁ hQ_ne hQ_deg hQ_wdeg hQ_wYZ hG_ne hG_deg hG_wdeg hG_wYZ
+     irr pos dvd common (SF F) P Az (fun z hz=>hPspec z (back z hz))
+     (fun z hz=>hmatch z (back z hz)) onF (fun z hz=>hG_eval z (back z hz))).trans
+      (hlinear1.trans (le_max_left _ _))
   have hn: ∀ F∈facs1,F≠0:=fun F hf=>
    (UniqueFactorizationMonoid.irreducible_of_normalized_factor F (Multiset.mem_filter.mp hf).1).ne_zero
   have hdeg:facs1.prod.natDegree≤3:=by
@@ -268,4 +370,4 @@ theorem assemble_s3 {linearCap1 linearCap2 quadCap cubicCap listCap:ℕ}
   (hbudget:lineCap linearCap1 linearCap2 quadCap cubicCap+listCap≤2^64):
   ∃ mcaCap:ℕ,mcaCap+listCap≤2^64 ∧
    LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A (mcaCap:ℝ):=
- ⟨_,hbudget,line_bound_of_factors (positive_s3 linearBound quadraticBound cubicBound hlinear1 hlinear2)⟩
+ ⟨_,hbudget,line_bound_of_factors hlinear1 (positive_s3 linearBound quadraticBound cubicBound hlinear1 hlinear2)⟩

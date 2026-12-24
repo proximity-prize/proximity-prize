@@ -1,3 +1,8 @@
+import ProximityPrize.SubmissionBinaryLower.BetaRaise62
+import ProximityPrize.SubmissionBinaryLower.BetaFifteen62
+import ProximityPrize.SubmissionBinaryLower.BetaJoint62
+import ProximityPrize.SubmissionBinaryLower.BetaThirteen62
+import ProximityPrize.SubmissionBinaryLower.BetaEight62
 import ProximityPrize.SubmissionBinaryLower.BetaBase60
 import ProximityPrize.SubmissionBinaryLower.BetaMake60
 import ProximityPrize.SubmissionBinaryLower.BetaTwo60
@@ -31,6 +36,7 @@ namespace Jet60
 variable {x:L} {A T V W J:G} {a H ρ τ y θ γ u i m:ℤ} {k l:ℕ}
 set_option maxHeartbeats 1950000
 theorem makeOutside (B:BetaExteriorOrders a H ρ τ y θ γ u)
+ (hpole:τ=0→ρ<0→BetaExteriorPoleClass a H ρ y)
  (hD:0≤betaD a ρ τ) (ho:τ=0→a%2=1→1≤betaD a ρ τ)
  (he:0<τ→betaD a ρ τ=0→a%2=1→ρ≤ -2)
  (D:Tape A T) (hl:l≤4→l=D.j)
@@ -45,7 +51,7 @@ theorem makeOutside (B:BetaExteriorOrders a H ρ τ y θ γ u)
  have it:2*tt θ τ y=a+H+y:=by unfold tt;omega
  have sy:=B.source_unit_at_denominator_root
  refine ⟨by decide,ha,ht,it,le_rfl,le_rfl,by omega,by omega,by omega,by omega,fun _=>hh,
-  by omega,by omega,by omega,by omega,?_,fl,by omega,?_,?_,by omega⟩
+  by omega,by omega,by omega,by omega,?_,fl,by omega,?_,?_,by omega,fun _=>⟨⟨θ,γ,u,B⟩,hpole⟩,by omega,by omega⟩
  ·intro _
   refine ⟨hy,sy,hD,ho,ext_polar48 B,?_,?_,?_,?_⟩
   ·intro h e
@@ -95,128 +101,9 @@ open B6407NativePlace.Jet60
 set_option maxRecDepth 6400
 set_option maxHeartbeats 1800000
 section
-theorem c13_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 838492*(a%2)≤500000*(8*a+20*ρ-8*τ)+82590*H-82590*a+472470*y+7035680+151460*i+766204*m:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
- have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega);have uz:=f.uz (by omega)
- have py:0≤y:=by clear * - hy;omega
- have pol1:a≤H+(8*a+20*ρ-8*τ)+14:=by clear * - d mh pol;omega
- clear * - ht ha hn mn mh py d pol1;omega
-theorem c13_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 838492*(a%2)≤500000*(8*a+20*ρ-8*τ)+82590*H-82590*a+472470*y+3471276+151460*i+766204*m:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
- have pay:=s.one rfl;have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega);have uz:=f.uz (by omega)
- by_cases hrd:8*a+20*ρ-8*τ= -8
- ·have hard:=hrd;have gt:0<τ:=(pos hard).1;rw[ite_eq_left gt] at hy
-  have hi:8≤τ:=by omega
-  have bound:=(pos hard).2;have b:=s.hard (by omega) hi (Or.inl ⟨rfl,hard⟩)
-  have par:=b.par (by omega);have st:=b.stand (by omega);have tip:=b.tip (by omega)
-  have odd:=b.odd (by omega);have plus:=b.plus (by omega);unfold root1 at odd plus
-  have last:=b.more (by omega);unfold root2 root1 at last
-  have lo:32≤τ:=by clear * - dv hi;omega
-  subst y;have shortH:a+1≤t:=by clear * - bound tt;omega
-  have pp:2≤a→1≤ i:=fun h=>pay h (by omega) (by omega)
-  have ao:a%2=1:=by clear * - hard az;omega
-  have minA:1≤a:=by clear * - ha ao;omega
-  rw[hard,ao]
-  clear * - lo hard tt dv shortH hn mn minA pp par st tip odd plus sz rz uz last ao
-  obtain ⟨v,hv⟩:4∣ρ:=by clear * - dv hard ao;omega
-  subst ρ;have ea:a=τ-10*v-1:=by clear * - hard;omega
-  subst a;have hs:H=2*t-(τ-10*v-1)-1:=by clear * - tt;omega
-  subst H;clear hard tt ao
-  by_cases hhi:τ-10*v-1+6≤t
-  · clear * - hhi hn mn;omega
-  have h15:t=τ-10*v∨t=τ-10*v+1∨t=τ-10*v+2∨t=τ-10*v+3∨t=τ-10*v+4:=by clear * - shortH hhi;omega
-  rcases h15 with rfl|rfl|rfl|rfl|rfl <;> grind -ring (liaSteps:=2000)
- have low:-4≤8*a+20*ρ-8*τ:=by clear * - hrd d;omega
- by_cases hτ:τ=0
- · rw[ite_eq_right (by omega:¬0<τ)] at hy
-   have pol0:a≤8*a+20*ρ-8*τ+11:=by clear * - hτ pol;omega
-   by_cases d4:8*a+20*ρ-8*τ= -4
-   · have f7:=(first d4).1 hτ
-     clear * - hτ ha hn mn mh hy d4 pol0 f7;omega
-   · clear * - hτ ha hn mn mh hy low d4 pol0;omega
- · rw[ite_eq_left (by omega:0<τ)] at hy
-   have pol1:a≤H+(8*a+20*ρ-8*τ)+12:=by clear * - hτ low mh pol;omega
-   clear * - ht ha hn mn mh hy low pol1;omega
-theorem c13_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 838492*(a%2)+(if 1≤a then 90388 else 0)≤500000*(8*a+20*ρ-8*τ)+82590*H-82590*a+472470*y+151460*i+766204*m:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
- have pay:=s.two rfl;have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega);have uz:=f.uz (by omega)
- by_cases hrd:8*a+20*ρ-8*τ= 0∧0<τ
- ·obtain ⟨hard,gt⟩:=hrd;rw[ite_eq_left gt] at hy
-  have hi:8≤τ:=by omega
-  have bound:=(pos hard).1 gt;have b:=s.hard (by omega) hi (Or.inr ⟨rfl,hard⟩)
-  have par:=b.par (by omega);have st:=b.stand (by omega);have deep:2≤ρ→a+5≤H:=by omega
-  have tip:=b.tip (by omega);have odd:=b.odd (by omega);have plus:=b.plus (by omega);unfold root1 at odd plus
-  have last:=b.more (by omega);unfold root2 root1 at last
-  have lo:32≤τ:=by clear * - dv hi;omega
-  subst y;have shortH:a+1≤t:=by clear * - bound tt;omega
-  have pp:1≤a→1≤ i:=fun h=>pay h (by omega) (by omega)
-  have ao:a%2=1:=by clear * - hard az;omega
-  have minA:1≤a:=by clear * - ha ao;omega
-  rw[hard,ao];rw[ite_eq_left minA]
-  clear * - lo hard tt dv shortH hn mn minA pp par st tip odd plus uz last ao
-  obtain ⟨v,hv⟩:4∣ρ-2:=by clear * - dv hard ao;omega
-  have ec:ρ=4*v+2:=by omega
-  clear hv;subst ρ;have ea:a=τ-10*v-5:=by clear * - hard;omega
-  subst a;have hs:H=2*t-(τ-10*v-5)-1:=by clear * - tt;omega
-  subst H;clear hard tt ao
-  grind -ring (liaSteps:=2000)
- grind -ring
-theorem c13_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 838492*(a%2)≤500000*(8*a+20*ρ-8*τ)+82590*H-82590*a+472470*y-3636904+151460*i+766204*m:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
- have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega);have uz:=f.uz (by omega)
- grind -ring
-theorem c13_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 838492*(a%2)≤500000*(8*a+20*ρ-8*τ)+82590*H-82590*a+472470*y:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
- have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega);have uz:=f.uz (by omega)
- by_cases zero:8*a+20*ρ-8*τ=0
- · have alt:a%2=0:=by clear * - az zero ht yu do0;omega
-   have y0:y=0:=by clear * - az zero alt yl yh;omega
-   have small:a≤H:=by clear * - zero mh pol y0;omega
-   rw[zero,alt];clear * - ha ht y0 small dv;omega
- have big:4≤8*a+20*ρ-8*τ:=by clear * - d zero;omega
- clear * - ha ht mh yl yh pol big;omega
-end
-section
-theorem cert13 {h:ℤ} {l:ℕ} (level:32∣h) (jl:l=4):
- Check ⟨500000,82590,-82590,472470,0,0,0⟩ (low false) h l:=by
- intro k a H ρ τ y t φ i m row dv
- have dw:=level.trans dv;have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
- interval_cases k
- ·have c:=c13_0 row dw jl;simp[low,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=c13_1 row dw jl;simp[low,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=c13_2 row dw jl;simp[low,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=c13_3 row dw jl;simp[low,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=c13_4 row dw jl;simp[low,Rate.pen,Rate.node,Mix.eval];omega
-theorem pay13 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
- (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:32∣h) (jl:l=4):
- Rate.paid (low false) 3999746 W n0 n1 v den E i m:=by
- have data:=invoice _ _ (cert13 level jl)
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
- rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
-end
-section
 theorem c14_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤ l∧l≤4):
- 854896*(a%2)≤499429*(8*a+20*ρ-8*τ)+27534*H-22966*a+485727*y-1707*τ+48371*max 0 (τ-16)+6898628+152900*i+750072*m:=by
+ 864759*(a%2)≤499841*(8*a+20*ρ-8*τ)+28169*H-26897*a+485070*y-471*τ+46436*max 0 (τ-16)+6927126+148240*i+814926*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega)
@@ -225,7 +112,7 @@ theorem c14_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c14_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤ l∧l≤4):
- 854896*(a%2)≤499429*(8*a+20*ρ-8*τ)+27534*H-22966*a+485727*y-1707*τ+48371*max 0 (τ-16)+3393016+152900*i+750072*m:=by
+ 864759*(a%2)≤499841*(8*a+20*ρ-8*τ)+28169*H-26897*a+485070*y-471*τ+46436*max 0 (τ-16)+3404929+148240*i+814926*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
  have pay:=s.one rfl;have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega)
@@ -259,7 +146,7 @@ theorem c14_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    clear * - ht ha hn mn mh hy low pol1;omega
 theorem c14_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤ l∧l≤4):
- 854896*(a%2)+(if 1≤a then 109916 else 0)≤499429*(8*a+20*ρ-8*τ)+27534*H-22966*a+485727*y-1707*τ+48371*max 0 (τ-16)+152900*i+750072*m:=by
+ 864759*(a%2)+(if 1≤a then 114671 else 0)≤499841*(8*a+20*ρ-8*τ)+28169*H-26897*a+485070*y-471*τ+46436*max 0 (τ-16)+148240*i+814926*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
  have pay:=s.two rfl;have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega)
@@ -284,14 +171,14 @@ theorem c14_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c14_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤ l∧l≤4):
- 854896*(a%2)≤499429*(8*a+20*ρ-8*τ)+27534*H-22966*a+485727*y-1707*τ+48371*max 0 (τ-16)-3556836+152900*i+750072*m:=by
+ 864759*(a%2)≤499841*(8*a+20*ρ-8*τ)+28169*H-26897*a+485070*y-471*τ+46436*max 0 (τ-16)-3588514+148240*i+814926*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega)
  grind -ring
 theorem c14_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤ l∧l≤4):
- 854896*(a%2)≤499429*(8*a+20*ρ-8*τ)+27534*H-22966*a+485727*y-1707*τ+48371*max 0 (τ-16):=by
+ 864759*(a%2)≤499841*(8*a+20*ρ-8*τ)+28169*H-26897*a+485070*y-471*τ+46436*max 0 (τ-16):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
  have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega)
@@ -308,7 +195,7 @@ theorem c14_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 end
 section
 theorem cert14 {h:ℤ} {l:ℕ} (level:h=16) (jl:3≤ l∧l≤4):
- Check ⟨499429,27534,-22966,485727,-1707,48371,0⟩ tall h l:=by
+ Check ⟨499841,28169,-26897,485070,-471,46436,0⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv
  subst h;have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  interval_cases k
@@ -322,7 +209,7 @@ theorem pay14 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=16) (jl:3≤ l∧l≤4):
- Rate.paid tall 3989085 W n0 n1 v den E i m:=by
+ Rate.paid tall 3994603 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert14 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -331,7 +218,7 @@ end
 section
 theorem c2_0 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (hh:h=1∨h=2) (dv:h∣τ) (jl:l=5):
- 838492*(a%2)≤338043*(8*a+20*ρ-8*τ)+1295656*H+71561*y-1295615*τ+1713735*max 0 (τ-h)+7035680:=by
+ 848757*(a%2)≤329107*(8*a+20*ρ-8*τ)+1393419*H-26275*a+22521*y-1366184*τ+1909436*max 0 (τ-h)+6966190:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
  by_cases de0:8*a+20*ρ-8*τ= -12
@@ -347,7 +234,7 @@ theorem c2_0 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  clear * - big ha ht mh hy pol hh;omega
 theorem c2_1 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (hh:h=1∨h=2) (dv:h∣τ) (jl:l=5):
- 838492*(a%2)≤338043*(8*a+20*ρ-8*τ)+1295656*H+71561*y-1295615*τ+1713735*max 0 (τ-h)+3471276:=by
+ 848757*(a%2)≤329107*(8*a+20*ρ-8*τ)+1393419*H-26275*a+22521*y-1366184*τ+1909436*max 0 (τ-h)+3431185:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
  have pay:=s.one rfl
@@ -365,26 +252,49 @@ theorem c2_1 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  by_cases de3:8*a+20*ρ-8*τ= 0
  · rw[de3];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
    subst ρ;have ea:a=τ-5*z:=by clear * - de3;omega
-   subst a;grind -ring
+   subst a
+   clear * - ha ht tt mh dv hy pol tr de3 hh
+   by_cases zero:τ=0
+   · subst τ;clear * - mh hy pol de3;omega
+   have sy:y=1:=by rw[hy,ite_eq_left (by omega:0<τ)]
+   have up:τ-5*z≤H+3:=by clear * - mh pol de3 zero;omega
+   by_cases small:τ=2
+   · subst τ
+     have hh0:1≤H:=by clear * - tt sy tr de3 ha up mh;omega
+     clear * - hh0 up sy;omega
+   have floor: -1700000≤ -1366184*τ+1909436*max 0 (τ-h):=by
+    clear * - hh dv ht small;rcases hh with e|e<;>subst h<;>omega
+   have par:H= -1→(τ-5*z)%2=0:=by clear * - sy tt;omega
+   clear * - mh sy floor par up;omega
  have big:4≤8*a+20*ρ-8*τ:=by clear * - d de1 de2 de3;omega
- clear * - big ha ht mh hy pol hh;omega
+ have par:0<τ→H= -1→a%2=0:=by clear * - tt hy;omega
+ clear * - big ha ht mh hy pol hh par;omega
 theorem c2_2 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (hh:h=1∨h=2) (dv:h∣τ) (jl:l=5):
- 838492*(a%2)+(if 1≤a then 90388 else 0)≤338043*(8*a+20*ρ-8*τ)+1295656*H+71561*y-1295615*τ+1713735*max 0 (τ-h):=by
+ 848757*(a%2)+(if 1≤a then 101349 else 0)≤329107*(8*a+20*ρ-8*τ)+1393419*H-26275*a+22521*y-1366184*τ+1909436*max 0 (τ-h):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
  have pay:=s.two rfl;rcases hh with he|he<;>subst h<;>grind -ring
 theorem c2_3 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (hh:h=1∨h=2) (dv:h∣τ) (jl:l=5):
- 838492*(a%2)≤338043*(8*a+20*ρ-8*τ)+1295656*H+71561*y-1295615*τ+1713735*max 0 (τ-h)-3636904:=by
+ 848757*(a%2)≤329107*(8*a+20*ρ-8*τ)+1393419*H-26275*a+22521*y-1366184*τ+1909436*max 0 (τ-h)-3627474:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
  rcases hh with he|he<;>subst h<;>grind -ring
 theorem c2_4 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (hh:h=1∨h=2) (dv:h∣τ) (jl:l=5):
- 838492*(a%2)≤338043*(8*a+20*ρ-8*τ)+1295656*H+71561*y-1295615*τ+1713735*max 0 (τ-h):=by
+ 848757*(a%2)≤329107*(8*a+20*ρ-8*τ)+1393419*H-26275*a+22521*y-1366184*τ+1909436*max 0 (τ-h):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
+ have sharp:0<τ→4*a≤8*a+20*ρ-8*τ+4*H∨a+16*τ≤8*a+20*ρ-8*τ:=by
+   intro gt
+   obtain ⟨θ,γ,u,B⟩:=(s.ext62 rfl).1
+   have sy:=yu gt
+   have con:=B.middle_wronskian_contact
+   have eq:=B.wronskian_order
+   have alt:=B.minimum_alternative
+   clear * - sy con eq alt ha mh gt
+   rcases alt with z|z|z<;>omega
  by_cases de3:8*a+20*ρ-8*τ= 0
  · rw[de3];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
    subst ρ;have ea:a=τ-5*z:=by clear * - de3;omega
@@ -399,29 +309,39 @@ theorem c2_4 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  · rw[de4];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de4;omega
    have rr:ρ=2*z+1:=by omega
    clear hz;subst ρ;have ea:a=τ-5*z-2:=by clear * - de4;omega
-   subst a;have up:0<τ→τ-5*z-2≤4∨τ-5*z-2≤H+1:=by clear * - yu pol de4;omega
+   subst a;have up:0<τ→τ-5*z-2≤H+1:=by clear * - sharp de4 ha;omega
    by_cases zero:τ=0
    · subst τ;clear * - hh pol de4 yh mh yl;omega
    have sy:=yu (by omega);have bound:=up (by omega)
    by_cases small:τ=2
    · subst τ;have hi:=mi rfl de4
      have gap:2-5*z-2=0∨5≤2-5*z-2:=by clear * - ha;omega
-     clear * - gap hi bound sy hh;omega
+     clear * - gap hi bound sy hh tt;omega
    by_cases four:τ=4
    · subst τ;have gap:4-5*z-2=2∨7≤4-5*z-2:=by clear * - ha;omega
      have hh0:1≤H:=by clear * - tr1 gap bound mh;omega
      clear * - gap hh0 bound sy hh;omega
-   have floor:-1295615≤ -1295615*τ+1713735*max 0 (τ-h):=by
+   have floor:-1366184≤ -1366184*τ+1909436*max 0 (τ-h):=by
     clear * - hh dv ht small four;rcases hh with e|e<;>subst h<;>omega
    have parity:H=0→(τ-5*z-2)%2=0:=by clear * - sy tt;omega
-   clear * - floor bound mh parity sy;omega
+   by_cases one:τ=1
+   · subst τ;clear * - floor bound mh parity sy ha;omega
+   have floor': -1000000≤ -1366184*τ+1909436*max 0 (τ-h):=by
+    clear * - hh dv ht small one four;rcases hh with e|e<;>subst h<;>omega
+   clear * - floor' bound mh parity sy;omega
  by_cases de5:8*a+20*ρ-8*τ= 8
  · rw[de5]
    by_cases zero:τ=0
    · subst τ;clear * - hh pol de5 yh mh yl;omega
-   have sy:=yu (by omega);have bound:a≤8∨a≤H+2:=by clear * - sy pol de5;omega
+   have sy:=yu (by omega);have bound:a≤H+2:=by clear * - ht zero sharp de5 ha;omega
    have parity:H=0→a%2=0:=by clear * - sy tt;omega
-   clear * - hh bound mh parity sy;omega
+   by_cases small:τ=2
+   · subst τ
+     have gap:3≤a:=by clear * - de5 ha;omega
+     clear * - hh bound mh parity sy gap;omega
+   have floor: -1700000≤ -1366184*τ+1909436*max 0 (τ-h):=by
+    clear * - hh dv ht small;rcases hh with e|e<;>subst h<;>omega
+   clear * - hh bound mh parity sy floor;omega
  by_cases de6:8*a+20*ρ-8*τ= 12
  · rw[de6];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de6;omega
    have rr:ρ=2*z+1:=by omega
@@ -432,7 +352,7 @@ theorem c2_4 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
 end
 section
 theorem cert2 {h:ℤ} {l:ℕ} (level:h=1∨h=2) (jl:l=5):
- Check ⟨338043,1295656,0,71561,-1295615,1713735,0⟩ (low true) h l:=by
+ Check ⟨329107,1393419,-26275,22521,-1366184,1909436,0⟩ (low true) h l:=by
  intro k a H ρ τ y t φ i m row dv
  have dw:=dv;have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  interval_cases k
@@ -446,7 +366,7 @@ theorem pay2 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=1∨h=2) (jl:l=5):
- Rate.paid (low true) 3999746 W n0 n1 v den E i m:=by
+ Rate.paid (low true) 3998898 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert2 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -482,7 +402,7 @@ theorem ofSite {F:NativeRootLevel data} {D₁:Lab data g} {x:L}
  split_ifs with h
  ·exact B
  exact ⟨B.kind,B.ha,B.ht,B.intt,B.nn,B.mn,B.one,B.two,B.node,B.low,B.mid,B.z,B.o,B.d,
-  B.tri,B.out,fun e=>False.elim (h e),B.hit,by omega,by omega,fun e=>False.elim (h e)⟩
+  B.tri,B.out,fun e=>False.elim (h e),B.hit,by omega,by omega,fun e=>False.elim (h e),B.ext62,by omega,B.fresh1⟩
 theorem label (F:NativeRootLevel data) (D₁:Lab data g)
  (h:level F D₁≤4):2≤F.j∧level F D₁=D₁.j:=by
  unfold level at *
@@ -611,7 +531,7 @@ theorem outside (F:NativeRootLevel data) (D₁:Lab data g)
  unfold sample
  apply ofSite
  rw[exterior_middle_eq D G.middle x out]
- exact makeOutside row hD ho (fun i j k=>(he i j k).1) D₁ (fun h=>(label F D₁ h).2)
+ exact makeOutside row hpole' hD ho (fun i j k=>(he i j k).1) D₁ (fun h=>(label F D₁ h).2)
   (fun h=>ready c G.qNonzero x h (check h)) (grid F D₁ c G.qNonzero x)
 end
 section
@@ -703,21 +623,80 @@ theorem aggregate (F:NativeRootLevel data) (D₁:Lab data g)
  simp only[cost,Mix.eval,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum] at all
  rw[hsa,hsr,hsτ] at all
  exact all
+theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
+ (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
+ (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (five:F.j=5) (three:level F D₁=3):
+ Rate.paid tall 3994603 (betaWeight D) D.n0 D.n1 D.n3
+   (denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card J.card J₄.card:=by
+ obtain ⟨hsa,hsr,hsτ,hsy,hso⟩:=betaPlaceSet_sums data
+ let s:=betaPlaceSet data
+ have he:8*(data.e.natDegree:ℤ)≤(data.source.natDegree:ℤ):=by
+  have:=data.degree_source
+  clear * - this;omega
+ have bnd:Bounds (betaWeight D) (D.gj 2).natDegree (spatialDegree data.R)
+  (∑ x∈s,middleOrder D x) (∑ x∈s,sourceOrder data x) data.source.natDegree data.e.natDegree
+  (∑ x∈s,max 0 (tauOrder data x-(F.order:ℤ))) (∑ x∈s,amount F D₁ x):=
+  ⟨middle_sum40 data G M.cap,(beta_scalar_U_bound data G p0 m21).1,hsy,he,derivative_excess_int F,
+   Int.natCast_nonneg _,feeSum F D₁ c G.qNonzero,beta_infinity48 data G⟩
+ have levelEq:(F.order:ℤ)=32:=by rw[NativeRootLevel.order,five];rfl
+ let b:=mix15
+ let w:=tall
+ let cost (x:L):ℤ:=b.eval (8*leadingOrder D x+20*ROrder data x-8*tauOrder data x)
+   (middleOrder D x) (leadingOrder D x) (sourceOrder data x) (tauOrder data x)
+   (max 0 (tauOrder data x-(F.order:ℤ))) (amount F D₁ x)
+ let nodes:Finset L:=(Finset.univ:Finset I).map nativeDomainEmbedding
+ let ext:Finset L:=s \ nodes
+ have hnodes_sub:nodes ⊆ s:=by
+  intro x hx
+  simp only[s,betaPlaceSet,Finset.mem_union]
+  exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hx))))
+ have hs_union:nodes ∪ ext=s:=Finset.union_sdiff_of_subset hnodes_sub
+ have hdisj:Disjoint nodes ext:=Finset.disjoint_sdiff
+ have hnode (i:I):
+   w.den*(leadingOrder D (nativeDomainEmbedding i)%2)+w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i))≤
+   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+812689*sourceOrder data (nativeDomainEmbedding i):=
+  node15 (atNode F D₁ c G M i) (M.cap i) levelEq (F.order_divides _) three
+ have hext (x:L) (hx:x∈ext):w.den*(leadingOrder D x%2)≤cost x:=by
+  have hout:Outside x:=fun i hi=>
+   (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,hi⟩)
+  exact outside15 (outside F D₁ c G x hout) levelEq (F.order_divides x) three
+ have hn:=Finset.sum_le_sum (s:=(Finset.univ:Finset I)) (fun i _=> hnode i)
+ have hx:=Finset.sum_le_sum (s:=ext) hext
+ have hp:(∑ i:I,(w.i*mark J i+w.m*mark J₄ i))=w.i*J.card+w.m*J₄.card:=by
+  rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,sum_mark,sum_mark]
+ have hyMark:(∑ i:I,812689*sourceOrder data (nativeDomainEmbedding i))=
+   812689*∑ i:I,sourceOrder data (nativeDomainEmbedding i):=by rw[Finset.mul_sum]
+ have all:
+    (∑ x∈s,w.den*(leadingOrder D x%2))+w.e*(nativeExceptionalTwoSites D).card≤
+    (∑ x∈s,cost x)+(w.z*D.n0+w.o*D.n1-w.v*D.n3)+(w.i*J.card+w.m*J₄.card)+
+     812689*(∑ i:I,sourceOrder data (nativeDomainEmbedding i)):=by
+  rw[←hs_union,Finset.sum_union hdisj,Finset.sum_union hdisj,Finset.sum_map,Finset.sum_map]
+  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
+   Finset.sum_add_distrib,hp,hyMark,sum_pen,sum_node D M.cap] at hn
+  linarith only[hn,hx]
+ unfold s at all
+ rw[←Finset.mul_sum,hso] at all
+ simp only[cost,Mix.eval,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum] at all
+ rw[hsa,hsr,hsτ] at all
+ exact cost15 bnd (jointBound62 F five) all
 end
 section
 section
 def other (D:KerD45Data):Prop:=
- 272497*1000000≤1000000*betaWeight D+2150612*(D.n0:ℤ)+1075118*(D.n1:ℤ)-
+ 273120*1000000≤1000000*betaWeight D+2150612*(D.n0:ℤ)+1075118*(D.n1:ℤ)-
    1068395*(D.n3:ℤ)-131179*((denominator (D.gj 2)).natDegree:ℤ)
 private theorem tall_order64 (F:NativeRootLevel data) (h:6≤F.j):(64:ℤ)∣(F.order:ℤ):=by
  have hh:64∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 h
  exact_mod_cast hh
 theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I}
  (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (no:¬other D):
- Rate.paid (low (decide (F.j≤2))) 3999746
+ Rate.paid (low (decide (F.j≤2))) 3998898
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card ∨
- (¬F.j≤2 ∧ Rate.paid tall 3989085
+ (¬F.j≤2 ∧ Rate.paid tall 3994603
+   (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
+    (nativeExceptionalTwoSites D).card J.card J₄.card) ∨
+ (¬F.j≤2 ∧ Rate.paid eight62 3989450
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card):=by
  obtain ⟨g,c,_⟩:=data.rootK_form
@@ -738,11 +717,11 @@ theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I
   by_cases active:level F T≤2
   ·apply False.elim
    apply no
-   have pay:Rate.paid cross 4158000 (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
+   have pay:Rate.paid cross 4167443 (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
       (nativeExceptionalTwoSites D).card J.card J₄.card:=by
     rcases b.alt with h0|h1
-    ·exact pay9 b invoice h active h0
-    exact pay10 b invoice h active h1
+    ·exact pay9new b invoice h active h0
+    exact pay10new b invoice h active h1
    clear * - pay
    unfold other
    simp only[Rate.paid,cross] at pay
@@ -762,27 +741,31 @@ theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I
   exact pay4 b invoice h (by omega) h1
  have dv:=tall_order43 F notSmall eight
  by_cases one:level F T=1
- ·exact Or.inr ⟨notSmall,pay6 b invoice dv one⟩
+ ·exact Or.inr (Or.inl ⟨notSmall,pay6 b invoice dv one⟩)
  by_cases lev:F.j=4
  ·have h:(F.order:ℤ)=16:=by rw[NativeRootLevel.order,lev];rfl
   by_cases two:level F T=2
-  ·exact Or.inr ⟨notSmall,pay11_16 b invoice h two⟩
+  ·exact Or.inr (Or.inl ⟨notSmall,pay11_16 b invoice h two⟩)
   by_cases z:level F T=0
-  ·exact Or.inr ⟨notSmall,pay7 b invoice h z⟩
-  exact Or.inr ⟨notSmall,pay14 b invoice h (by omega)⟩
+  ·exact Or.inr (Or.inl ⟨notSmall,pay7 b invoice h z⟩)
+  exact Or.inr (Or.inl ⟨notSmall,pay14 b invoice h (by omega)⟩)
  have dw:=tall_order44 F notSmall eight lev
  by_cases two:level F T=2
- ·exact Or.inr ⟨notSmall,pay11_32 b invoice dw two⟩
+ ·exact Or.inr (Or.inl ⟨notSmall,pay11_32 b invoice dw two⟩)
  by_cases z:level F T=0
- ·exact Or.inr ⟨notSmall,pay8 b invoice dw z⟩
+ ·exact Or.inr (Or.inr ⟨notSmall,payEight62 b invoice dw z⟩)
  by_cases u:level F T=3
  ·by_cases five:F.j=5
-  ·left
-   have h:(F.order:ℤ)=32:=by rw[NativeRootLevel.order,five];rfl
-   rw[decide_eq_false notSmall]
-   exact pay12_32 b invoice h u
-  ·exact Or.inr ⟨notSmall,pay12_64 b invoice (tall_order64 F (by omega)) u⟩
+  ·exact Or.inr (Or.inl ⟨notSmall,payJoint15 F T c G M p0 m21 five u⟩)
+  ·exact Or.inr (Or.inl ⟨notSmall,pay12_64 b invoice (tall_order64 F (by omega)) u⟩)
  ·left
   rw[decide_eq_false notSmall]
-  exact pay13 b invoice dw (by omega)
+  apply pay13new b invoice dw (by omega)
+  by_cases five:F.j=5
+  ·left;rw[NativeRootLevel.order,five];rfl
+  by_cases six:F.j=6
+  ·right;left;rw[NativeRootLevel.order,six];rfl
+  right;right
+  have hh:128∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 (show 7≤ F.j by omega)
+  exact_mod_cast hh
 end

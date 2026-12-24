@@ -309,7 +309,7 @@ theorem Q2_lower47 (S:KerD45Syzygy D):
  omega
 theorem residual_caps (S:KerD45Syzygy D) (κ E:K[X]) (kd:κ.natDegree≤0)
   (en:E≠0) (he:OpSite S κ=loc (highPlaneSites S)^4*E) (eh:3*D.n3≤E.natDegree)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤308213000+1209*D.n3):
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤308790000+1209*D.n3):
   Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
    (loc (off S)).natDegree (over47 S) E.natDegree ∧
   (E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
@@ -985,7 +985,7 @@ structure Frame {D:KerD45Data} (S:KerD45Syzygy D) where
 theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤308213000+1209*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤308790000+1209*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Frame S):=by
  obtain ⟨md,mn,_⟩:=locator_structure

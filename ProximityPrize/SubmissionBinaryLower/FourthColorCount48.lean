@@ -171,62 +171,68 @@ variable {M:Finset L}
 namespace Ledger
 variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u g)
 open Sphere51 (level c1 c2 c3 c4 cap)
-private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:span≤25700) :
+private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:span≤27500) :
   ∃ (N:ℕ),(targets D).card≤N ∧
   ∃ (l m e:ℤ) (h k p:ℝ),m≤725000∧(510:ℤ)≤516∧2*l+(bad D:ℤ)≤871000 ∧
    (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+510≤m+2*1479061+1048575 ∧
    510*10000≤e*10000+7*(bad D:ℤ) ∧
-   Sphere51.level 148100000000000000 l e m h k p N:=by
+   Sphere51.level 152100000000000000 l e m h k p N:=by
  have top:=ar.ok.2
- change _≤4503140000+2690*bad D at top
+ change _≤4503823000+2690*bad D at top
  have ex:=bad_cap ar
  have rg:(targets D).card+bad D≤2097152:=by
   have u:(targets D).card≤(regular D).card:=Finset.card_image_le
   have v:=sumsR D
   unfold bad
   omega
- by_cases gap7232:bad D≤7232
- ·refine ⟨2097152,by omega,431884,542107,510,530,3490,266824,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap7268:bad D≤7268
+ ·refine ⟨2097152,by omega,431866,544686,510,530,3478,266801,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap14610:bad D≤14610
- ·refine ⟨2089919,by omega,428195,561953,505,530,4340,263193,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap14668:bad D≤14668
+ ·refine ⟨2089883,by omega,428166,564592,505,530,4262,263162,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap21692:bad D≤21692
- ·refine ⟨2082541,by omega,424654,581004,500,530,5200,259775,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap21775:bad D≤21775
+ ·refine ⟨2082483,by omega,424612,583710,500,530,5151,259731,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap28420:bad D≤28420
- ·refine ⟨2075459,by omega,421290,599102,495,531,6220,256548,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap28526:bad D≤28526
+ ·refine ⟨2075376,by omega,421237,601870,495,531,6141,256493,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap33740:bad D≤33740
- ·refine ⟨2068731,by omega,418630,613413,491,532,7070,254142,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap33868:bad D≤33868
+ ·refine ⟨2068625,by omega,418566,616240,491,532,7032,254077,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap38674:bad D≤38674
- ·refine ⟨2063411,by omega,416163,626686,487,533,7930,251803,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap38825:bad D≤38825
+ ·refine ⟨2063283,by omega,416087,629575,487,533,7964,251727,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap43386:bad D≤43386
- ·refine ⟨2058477,by omega,413807,639361,483,535,8960,249557,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap43558:bad D≤43558
+ ·refine ⟨2058326,by omega,413721,642307,483,535,8956,249471,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap46949:bad D≤46949
- ·refine ⟨2053765,by omega,412025,648945,480,537,9820,247980,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap47140:bad D≤47140
+ ·refine ⟨2053593,by omega,411930,651942,480,537,9770,247886,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap49328:bad D≤49328
- ·refine ⟨2050202,by omega,410836,655345,478,538,10330,246979,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap49532:bad D≤49532
+ ·refine ⟨2050011,by omega,410734,658377,478,538,10347,246880,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap51515:bad D≤51515
- ·refine ⟨2047823,by omega,409742,661228,476,540,11020,245951,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap51730:bad D≤51730
+ ·refine ⟨2047619,by omega,409635,664289,476,539,10911,245847,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap53642:bad D≤53642
- ·refine ⟨2045636,by omega,408679,666949,474,541,11540,244938,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap53866:bad D≤53866
+ ·refine ⟨2045421,by omega,408567,670035,474,541,11487,244830,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- by_cases gap54823:bad D≤54823
- ·refine ⟨2043509,by omega,408088,670126,473,542,11890,244484,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap55055:bad D≤55055
+ ·refine ⟨2043285,by omega,407972,673233,473,542,11810,244372,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num[level,c1,c2,c3,c4,cap]
- refine ⟨2042328,by omega,407844,671442,472,544,12420,244333,by decide,by decide,by omega,by omega,by omega,?_⟩
+ by_cases gap56114:bad D≤56114
+ ·refine ⟨2042096,by omega,407443,676082,472,542,12112,243881,by decide,by decide,by omega,by omega,by omega,?_⟩
+  norm_num[level,c1,c2,c3,c4,cap]
+ by_cases gap57146:bad D≤57146
+ ·refine ⟨2041037,by omega,406927,678858,471,543,12415,243390,by decide,by decide,by omega,by omega,by omega,?_⟩
+  norm_num[level,c1,c2,c3,c4,cap]
+ refine ⟨2040005,by omega,406572,680768,470,544,12844,243088,by decide,by decide,by omega,by omega,by omega,?_⟩
  norm_num[level,c1,c2,c3,c4,cap]
 include a b w
 theorem mass48 (ct:ChartNative47 D) (ar:Area D)
-  (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ 25700)
-  (cn:C.card=D.n0) (s:ℤ) (B:ℕ) (hs:s=510) (hb:B=148100000000000000)
+  (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ 27500)
+  (cn:C.card=D.n0) (s:ℤ) (B:ℕ) (hs:s=510) (hb:B=152100000000000000)
   (fm:∀j∈U,1479061≤ good D P S t j C+loss)
   (ok:∀j∈U,∃l c:ℕ,
   shade49 D r t u ix l c s ∧
@@ -256,9 +262,9 @@ theorem mass48 (ct:ChartNative47 D) (ar:Area D)
   obtain ⟨im,ip⟩:=Finset.mem_filter.mp hi
   obtain ⟨jm,jp⟩:=Finset.mem_filter.mp hj
   exact (edge i im j jm ne).2 sl (not_le.mp ip) (not_le.mp jp)
- have lo:V.card≤148100000000000000:=by
+ have lo:V.card≤152100000000000000:=by
   apply Sphere51.scale V _ b.row _ (b.sub w) bound (l*10000000000) (e*10000000000)
-    (m*10000000000) 148100000000000000 (a:=h) (b:=k) (p:=p)
+    (m*10000000000) 152100000000000000 (a:=h) (b:=k) (p:=p)
   ·simpa only [Int.cast_mul,Int.cast_ofNat,mul_div_cancel_right₀ _ (by norm_num:(10000000000:ℝ)≠0)] using lv
   ·intro i hi
    exact le_trans (by clear * - dl; omega) (b.diag i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
@@ -365,10 +371,10 @@ theorem shade_count49 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
   (tp:TInput47 D t) (res50:∀n:Projective47.Normal D t,Power52 D t n.G)
   (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i))
   (small:t.natDegree+ix≤9000)
-  (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ 25700)
+  (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ 27500)
   (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
   (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F)
-  (s:ℤ) (B:ℕ) (sl:s=510) (ts:B=148100000000000000)
+  (s:ℤ) (B:ℕ) (sl:s=510) (ts:B=152100000000000000)
   (excl50:Finset I) (cn:excl50.card=D.n0) (zero:∀i∈excl50,D.k i=0)
   (ok:∀i∈U,∃l:ℕ,Graph47.Ledger.shade49 D r t u ix l
    (EuclideanDomain.gcd (S i) (P i)).natDegree s ∧

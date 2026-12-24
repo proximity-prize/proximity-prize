@@ -120,10 +120,10 @@ private theorem one_scale60 (i:K→+*F) (x:F) {U V:K[X]} (un:U≠0) (vn:V≠0)
  ring
 theorem pierce (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
   (vy:y≠v) (vz:v≠z) (S0:K[X]) (ls:l.L v∣l.L y*S0) (Q:K[X]) (ok:Q=p.FF z∨Q=p.dd g z)
-  (m n:K[X]) (o:Orth g p m n):
-  g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)∣b.cross z y*S0*Q*n∧g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)∣b.cross z y*S0*Q*m:=by
- have c (w:K) (h:w∈l.V):g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)∣(n+C (w^q)*m)*b.cross z w*Q:=by
-  have e:=o.carry (l.sub hz) (l.sub h)
+  (m n:K[X]) (o:Orth g p m n (g.t*l.triple60 hz)):
+  g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2∣b.cross z y*S0*Q*n∧g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2∣b.cross z y*S0*Q*m:=by
+ have c (w:K) (h:w∈l.V):g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2∣(n+C (w^q)*m)*b.cross z w*Q:=by
+  have e:=o.carry (l.sub hz) (l.sub h) rfl
   rcases ok with rfl|rfl
   ·exact e.1
   ·exact e.2
@@ -148,23 +148,32 @@ private theorem scaleMu51 (L u v a c:Fin 4→K[X]) (P:K[X]) (pc:∀j,P=L j*c j):
  have d:=congrArg Matrix.det e
  rw[Matrix.det_mul_column,Matrix.det_mul_row,prod] at d
  exact d
-theorem orthScaled51 (w:Fin 4→K) (hw:∀j,w j∈l.V) (c:Fin 4→K[X])
+theorem orthScaled51 {z:K} (hz:z∈l.V) (w:Fin 4→K) (hw:∀j,w j∈l.V) (c:Fin 4→K[X])
   (P:K[X]) (pc:∀j,P=l.L (w j)^2*c j)
   (same:∀j k,(l.L (w j)).natDegree=(l.L (w k)).natDegree):
   let u:=fun j=>C ((w j)^q)^2
   let v:=fun j=>C ((w j)^q)^4
   let a:=fun j=>c j*b.m (w j)
-  Orth g p (μ (fun _=>1) u v a) (μ (fun _=>1) u v (fun j=>C ((w j)^q)*a j)):=by
+  Orth g p (μ (fun _=>1) u v a) (μ (fun _=>1) u v (fun j=>C ((w j)^q)*a j)) (g.t*l.triple60 hz):=by
  intro u v a
  let L:=fun j=>l.L (w j)^2
  let a':=fun j=>C ((w j)^q)*a j
  let m:=μ (fun _=>1) u v a
  let n:=μ (fun _=>1) u v a'
- have hh:g.t∣m*g.h 0+n*g.h 1:=by
-  refine μlin _ _ _ a a' (P*l.u0) (P*l.u1) (P*l.u2) _ _ _ g.tn ?_
+ have hh:g.t*l.triple60 hz∣m*g.h 0+n*g.h 1:=by
+  refine μlin _ _ _ a a' (P*l.u0) (P*l.u1) (P*l.u2) _ _ _ _ g.tn ?_
   intro j
   rw[pc j]
-  have d:=dvd_mul_of_dvd_left (l.second _ (hw j)) (c j)
+  obtain ⟨D,ed⟩:=l.second _ (hw j)
+  have dd:l.triple60 hz∣D:=by
+   rw[l.trip60 hz (hw j)]
+   apply at4_dvd47 i (loc_nonzero _)
+   intro x dn
+   have v:=l.second62 (hw j) D ed x dn
+   have u:=(b.triple_score50 (l.sub (hw j)) x).2
+   have:=vnn i x D;omega
+  have d:=dvd_mul_of_dvd_left (mul_dvd_mul (dvd_refl (g.t^2)) dd) (c j)
+  rw[←ed,sq,mul_assoc g.t g.t] at d
   convert d using 1
   unfold a' a u v
   ring
@@ -180,7 +189,7 @@ theorem orthScaled51 (w:Fin 4→K) (hw:∀j,w j∈l.V) (c:Fin 4→K[X])
   rw[ea]
   exact scaleMu51 L u v (P1 (b:=b) w) c P pc
  have ne:(∏j,L j)≠0:=Finset.prod_ne_zero_iff.mpr fun j _=>pow_ne_zero _ (l.ln (hw j))
- change Orth g p m n
+ change Orth g p m n (g.t*l.triple60 hz)
  refine ⟨hh,?_,?_⟩
  ·apply mul_left_cancel₀ ne
   rw[mul_zero,mul_add,←mul_assoc,←mul_assoc _ n,dm,dn,mul_assoc,mul_assoc,←mul_add,e.bb,mul_zero]
@@ -191,14 +200,14 @@ theorem six (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
   (w:Fin 6→ K) (hw:∀j,w j∈l.V) (inj:Function.Injective w)
   (same:∀j k,(l.L (w j)).natDegree=(l.L (w k)).natDegree)
   (R:K[X]) (rv: ∀j,l.L (w j)^2∣l.L (w 0)^2*R):
-  g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)∣b.cross z y*S0*b.m (w 0)*R*Q:=by
+  g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2∣b.cross z y*S0*b.m (w 0)*R*Q:=by
  let G:=b.cross z y*S0*Q
  choose c hc using rv
  have h0:c 0=R:=mul_left_cancel₀ (pow_ne_zero _ (l.ln (hw 0))) (hc 0).symm
  have e (k:Fin 4→Fin 6):=l.pierce hq hz hy hv vy vz S0 ls Q ok _ _
-  (l.orthScaled51 (fun j=>w (k j)) (fun j=>hw _) (fun j=>c (k j)) _ (fun j=>hc (k j))
+  (l.orthScaled51 hz (fun j=>w (k j)) (fun j=>hw _) (fun j=>c (k j)) _ (fun j=>hc (k j))
    (fun j h=>same _ _))
- have s:=ab_six47 hq w inj (fun j=>c j*b.m (w j)) (fun _=>1) (g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)) G 1 (by simp)
+ have s:=ab_six47 hq w inj (fun j=>c j*b.m (w j)) (fun _=>1) (g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2) G 1 (by simp)
   (fun _=>one_ne_zero)
   (fun k=>by simpa only [one_pow,mul_one,μ] using (e k).2)
   (fun k=>by simpa only [one_pow,mul_one,μ] using (e k).1)
@@ -216,7 +225,7 @@ theorem flux_nn (x:F) (z w:K):0≤l.flux60 x z w:=by
 theorem cheap49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
  {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
  (same:∀j∈U,∀k∈U,(l.L j).natDegree=(l.L k).natDegree) (x:F) (ht:0< v4 i x b.T):
- ∃A:K[X],A≠0∧g.t*l.triple60 hz∣A*p.FF z∧g.t*l.triple60 hz∣A*p.dd g z∧l.triple60 hz^2∣A ∧
+ ∃A:K[X],A≠0∧g.t*l.triple60 hz^2∣A*p.FF z∧g.t*l.triple60 hz^2∣A*p.dd g z∧l.triple60 hz^2∣A ∧
    1995*(4*v4 i x A+4*v4 i x (l.triple60 hz))≤1995*(2*v4 i x b.B+2*v4 i x r.l)
     +∑w∈U,l.flux60 x z w:=by
  obtain ⟨w,inj,su,lim,pay⟩:=choose_six49 U card (l.flux60 x z) (fun y=>v4 i x (l.L y)) (l.flux_nn x z)

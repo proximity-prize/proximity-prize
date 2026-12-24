@@ -23,9 +23,9 @@ inductive Erows45 (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop where
  | aux16m0 (b0:4*zDen+32≤degY)
    (row:30813519104+3696*zDen+23719*degY+118064*nThree+129428*nOne≤24760*degK+49520*degU+11572*degR+259096*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
  | high16m1 (b0:4*zDen+32≤degY) (sign:0≤8*zDen+2*degK-4*degU-4*degR)
-   (row:337641568+240*zDen+205*degY+1312*nThree+376*nOne≤314*degK+464*degU+220*degR+1800*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
+   (row:337641568+240*zDen+205*degY+1312*nThree+380*nOne≤314*degK+464*degU+220*degR+1800*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
  | high16m0 (b0:4*zDen+32≤degY) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
-   (row:337641568+464*zDen+205*degY+1312*nThree+376*nOne≤258*degK+576*degU+332*degR+1800*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
+   (row:337641568+464*zDen+205*degY+1312*nThree+380*nOne≤258*degK+576*degU+332*degR+1800*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
  | flat16m1 (b0:4*zDen+32≤degY) (sign:0≤8*zDen+2*degK-4*degU-4*degR)
    (row:30821943552+28696*zDen+22657*degY+118064*nThree+129428*nOne≤26358*degK+46216*degU+10784*degR+258984*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
  | flat16m0 (b0:4*zDen+32≤degY) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
@@ -111,9 +111,9 @@ def leadingObjective (x:ℕ → ℚ) (z:ℚ):ℚ :=
 def directObjective (x:ℕ → ℚ) (z:ℚ):ℚ :=
  (1000000*x 1+2433406*x 4+1216641*x 5-1084205*x 6-67601*z)/1000000
 def evenObjective47 (x:ℕ → ℚ) (z:ℚ):ℚ :=
- (1000000*x 1+2387289*x 4+1193553*x 5-1106580*x 6-79229*z)/1000000
+ (1000000*x 1+2386237*x 4+1193027*x 5-1105623*x 6-79195*z)/1000000
 def terminalPrices (x:ℕ → ℚ) (z:ℚ):Prop :=
- 288639≤directObjective x z∨290559≤leadingObjective x z∨283939≤evenObjective47 x z
+ 289343≤directObjective x z∨291345≤leadingObjective x z∨284517≤evenObjective47 x z
 def qDegree (x:ℕ → ℚ):ℚ:=524288+(x 18-x 19)/2
 def uDegree (x:ℕ → ℚ):ℚ:=x 17+x 15-x 19
 def yDegree (x:ℕ → ℚ):ℚ:=x 15-2*x 19
@@ -360,8 +360,8 @@ open BetaKernel.Table B6430Wall1R
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 8000
 def wall1RowII48 (x:ℕ → ℚ):Prop :=
- 198*524288-102*(qDegree x-524288)≤22*x 10+293*uDegree x-204*yDegree x+439*(x 4+x 5)-405*x 6 ∧
- 396*524288-224*(qDegree x-524288)≤44*x 10+582*uDegree x-207*yDegree x+640*(x 4+x 5)-840*x 6
+ 1584*524288+228*(qDegree x-524288)≤176*x 10+2344*uDegree x-1719*yDegree x+3512*(x 4+x 5)-3240*x 6 ∧
+ 1584*524288+196*(qDegree x-524288)≤176*x 10+2328*uDegree x-919*yDegree x+2560*(x 4+x 5)-3360*x 6
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
 namespace ProximityPrize.SubmissionBinaryLower.T60
@@ -374,11 +374,11 @@ inductive Bill (x:ℕ→ℚ) (z:ℚ):Prop where
  | f2 (row:0≤66*(x 10/2)+22*uDegree x-4*yDegree x-40*(qDegree x-x 14)-12*qDegree x+150*(x 4+x 5)-36*x 5-106*x 6+7*(x 8-z)+12*((x 18-x 19)/2+yDegree x/4)):Bill x z
  | f3 (row:0≤29*(x 10/2)+48*uDegree x-20*yDegree x-18*(qDegree x-x 14)-28*qDegree x+114*(x 4+x 5)-13*x 5-87*x 6+3*((x 18-x 19)/2+yDegree x/4)):Bill x z
  | zh (row:0≤30*(x 10/2)+51*uDegree x-21*yDegree x-18*(qDegree x-x 14)-30*qDegree x+100*(x 4+x 5)-100*x 6):Bill x z
- | uh (row:0≤18*(x 10/2)+21*uDegree x-9*yDegree x-6*(qDegree x-x 14)-17*qDegree x+85*(x 4+x 5)-36*x 5-46*x 6):Bill x z
+ | uh (row:0≤11*(x 10/2)+11*uDegree x-5*yDegree x-3*(qDegree x-x 14)-10*qDegree x+25*(x 4+x 5)+3*x 5-26*x 6):Bill x z
  | z3 (row:0≤146*(x 10/2)+52*uDegree x-18*yDegree x-50*(qDegree x-x 14)-72*qDegree x+396*(x 4+x 5)-124*x 5-196*x 6+4*(x 8-z)+36*((x 18-x 19)/2+yDegree x/4)):Bill x z
- | u3 (row:0≤120*(x 10/2)+115*uDegree x-45*yDegree x-80*(qDegree x-x 14)-59*qDegree x+400*(x 4+x 5)-92*x 5-276*x 6+6*(x 8-z)+19*((x 18-x 19)/2+yDegree x/4)+88*((x 18-x 19+yDegree x/4)/8)):Bill x z
+ | u3 (row:0≤55*(x 10/2)+53*uDegree x-21*yDegree x-36*(qDegree x-x 14)-28*qDegree x+182*(x 4+x 5)-41*x 5-125*x 6+2*(x 8-z)+9*((x 18-x 19)/2+yDegree x/4)+40*((x 18-x 19+yDegree x/4)/8)):Bill x z
  | ll (row:0≤44*(x 10/2)+44*uDegree x-24*yDegree x-9*(qDegree x-x 14)-43*qDegree x+120*(x 4+x 5)-6*x 5-106*x 6):Bill x z
- | e8 (row:0≤34*(x 10/2)+17*uDegree x-5*yDegree x-22*(qDegree x-x 14)-8*qDegree x+70*(x 4+x 5)-4*x 5-70*x 6+4*(x 8-z)+5*((x 18-x 19)/2+yDegree x/4)):Bill x z
+ | e8 (row:0≤75*(x 10/2)+42*uDegree x-11*yDegree x-53*(qDegree x-x 14)-16*qDegree x+130*(x 4+x 5)+21*x 5-141*x 6+10*(x 8-z)+13*((x 18-x 19)/2+yDegree x/4)):Bill x z
  | d8 (row:0≤3*(x 10/2)+10*uDegree x-5*yDegree x-8*(qDegree x-x 14)+4*((x 18-x 19)/2+yDegree x/4)+13*(x 4+x 5)+3*x 5-15*x 6+1*(x 8-z)):Bill x z
 structure Account (x:ℕ→ℚ) (z:ℚ) (i b v k r e w g a z0 c:ℤ):Prop where
  ii:(i:ℚ)≤x 4+x 5
@@ -435,7 +435,7 @@ theorem Account.zh (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
 theorem Account.uh (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:y≤0)
-  (pay:0≤18*k+21*(2*r+e)-9*e-6*(g-w)-17*g+12*d+85*i-36*b-46*v+5*y):Bill x z:=by
+  (pay:0≤11*k+11*(2*r+e)-5*e-3*(g-w)-10*g+6*d+25*i+3*b-26*v+4*y):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.uh
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -455,7 +455,7 @@ theorem Account.z3 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
 theorem Account.u3 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:(32:ℚ)*y≤4*(x 18-x 19)+yDegree x)
-  (pay:0≤120*k+115*(2*r+e)-45*e-80*(g-w)-59*g+26*d+400*i-92*b-276*v+6*(a-z0)+19*c+88*y):Bill x z:=by
+  (pay:0≤55*k+53*(2*r+e)-21*e-36*(g-w)-28*g+13*d+182*i-41*b-125*v+2*(a-z0)+9*c+40*y):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.u3
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -473,7 +473,7 @@ theorem Account.ll (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
 theorem Account.e8 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
-  (pay:0≤34*k+17*(2*r+e)-5*e-22*(g-w)-8*g+8*d+70*i-4*b-70*v+4*(a-z0)+5*c):Bill x z:=by
+  (pay:0≤75*k+42*(2*r+e)-11*e-53*(g-w)-16*g+16*d+130*i+21*b-141*v+10*(a-z0)+13*c):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.e8
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -497,10 +497,10 @@ set_option maxRecDepth 8000
 open T60
 private theorem expense_cut_d0 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤309523000+1195*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤311605000+1142*x 6)
   (cc:x 11-x 13-x 1+7/2-x 12/2≤0)
-  (direct:directObjective x z < 288639) (lead:leadingObjective x z < 290559) (even:evenObjective47 x z < 283939)
+  (direct:directObjective x z < 289343) (lead:leadingObjective x z < 291345) (even:evenObjective47 x z < 284517)
   (log:Bill x z∨wall1RowII48 x):False:=by
  simp only [directObjective, leadingObjective, evenObjective47] at direct lead even
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
@@ -527,11 +527,11 @@ private theorem expense_cut_d0 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   linarith only[h1,h2,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
 private theorem expense_cut_d1 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤309523000+1195*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤311605000+1142*x 6)
   (c:terminalSmall.Predicate33 x) (p:terminalSmall.Predicate35 x)
   (bb:4*(x 17+x 14-x 16)-4*x 1+2*x 13+x 12+11≤0)
-  (direct:directObjective x z < 288639) (lead:leadingObjective x z < 290559) (even:evenObjective47 x z < 283939)
+  (direct:directObjective x z < 289343) (lead:leadingObjective x z < 291345) (even:evenObjective47 x z < 284517)
   (log:Bill x z∨wall1RowII48 x):False:=by
  simp only [directObjective, leadingObjective, evenObjective47] at direct lead even
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
@@ -559,8 +559,8 @@ private theorem expense_cut_d1 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   linarith only[h1,h2,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
 theorem expense_cut {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤309523000+1195*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤311605000+1142*x 6)
   (log:Bill x z∨wall1RowII48 x):terminalPrices x z:=by
  unfold terminalPrices
  by_contra fail
@@ -666,12 +666,12 @@ set_option maxRecDepth 6300
 structure Core48 (x:ℕ→ℚ) (z:ℚ):Prop where
  row:DegreeRows x
  hz:z≤x 8
- short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6
+ short39:1000*x 1+1310*(2*x 4+x 5)≤309523000+1195*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤311605000+1142*x 6
  cor:wall1Correction x
- op1:evenObjective47 x z<283939
- op2:leadingObjective x z<290559
- op3:directObjective x z<288639
+ op1:evenObjective47 x z<284517
+ op2:leadingObjective x z<291345
+ op3:directObjective x z<289343
 def Core48.still (x:ℕ→ℚ) (z:ℚ):=(wall1RowI x∧lossE x∧Grows48 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19)
  (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)) ∨
   (wall1RowIII x∧lossEven72 x∧EvenRows49 x z 0 0)
@@ -698,12 +698,12 @@ structure Plain53 (x:ℕ→ℚ) (z:ℚ):Prop where
  p17:x 8+(x 15-2*x 19)+4*(x 10+x 14-(524288+(x 18-x 19)/2))+2097176≤9*x 1
  odd:2*x 18+1≤x 15
  s:4*x 6-2*x 5-3*x 4≤x 10+x 14-(524288+(x 18-x 19)/2)
- short39:1000*x 1+1310*(2*x 4+x 5)≤308840000+1195*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤310860000+1142*x 6
+ short39:1000*x 1+1310*(2*x 4+x 5)≤309523000+1195*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤311605000+1142*x 6
  cor:524288+(x 18-x 19)/2+2*(x 15-2*x 19)≤x 10/2+(x 17+x 15-x 19)+x 14+2*x 6+2*(x 4+x 5)
- op3:(1000000*x 1+2433406*x 4+1216641*x 5-1084205*x 6-67601*z)/1000000<288639
- op2:(1000000*x 1+2486881*x 4+1243338*x 5-1104114*x 6-63521*z)/1000000<290559
- op1:(1000000*x 1+2387289*x 4+1193553*x 5-1106580*x 6-79229*z)/1000000<283939
+ op3:(1000000*x 1+2433406*x 4+1216641*x 5-1084205*x 6-67601*z)/1000000<289343
+ op2:(1000000*x 1+2486881*x 4+1243338*x 5-1104114*x 6-63521*z)/1000000<291345
+ op1:(1000000*x 1+2386237*x 4+1193027*x 5-1105623*x 6-79195*z)/1000000<284517
  r0:52+8*x 11+16*x 17≤17*x 1+7*x 8+4*x 12+16*x 16
  r1:70+16*x 11+9*x 17+3*x 18≤22*x 1+3*x 8+15*x 12+13*x 13+6*x 16
  r2:9+2*x 11+x 17+x 18≤3*x 1+x 12+2*x 13
@@ -773,14 +773,14 @@ end
 end
 section
 structure Fits60 (x:ℕ→ℚ) (z:ℚ):Prop where
- low:x 4+x 5≤17700
- high:x 6≤16900
- den:217000≤z
+ low:x 4+x 5≤18600
+ high:x 6≤17600
+ den:212890≤z
  area:x 4+x 5+x 6≤22832
  size:4*x 1+5*(x 4+x 5)≤1048577+z
- gap:x 1+(x 4+x 5)≤85000+z
+ gap:x 1+(x 4+x 5)≤87400+z
  width:2*x 1+4*(x 4+x 5)<3*z
  range:x 1+3*(x 4+x 5)≤341000
  spread:4*(x 8-z)+6*(x 15-2*x 19)+8*x 14+8*(x 4+x 5)+12*(x 1+x 4+x 5)≤4194303+8*x 6
- volume:2*x 14+3*(x 15-2*x 19)+2*x 4+2*x 5≤108000
+ volume:2*x 14+3*(x 15-2*x 19)+2*x 4+2*x 5≤112550
  variation:2*x 10+4*(x 17+x 15-x 19)+x 14-5*(524288+(x 18-x 19)/2)+4*((x 18-x 19)/2)+10*(x 4+x 5)<4*x 6

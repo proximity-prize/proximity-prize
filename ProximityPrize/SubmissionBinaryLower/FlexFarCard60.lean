@@ -47,19 +47,16 @@ variable {s:KerD45Syzygy D} {r U:K[X]}
 local notation "ordK("x","P")" => rootMultiplicity x (μ P)
 open Twin (unit60)
 def remote60 (D:KerD45Data) (r T:K[X]):Finset L:=
- (μ (D.gj 2)).roots.toFinset.filter fun x=>(¬∃i,point i=x)∧(μ r).eval x≠0∧(μ T).eval x≠0
+ (μ (D.gj 2)).roots.toFinset.filter fun x=>((¬∃i,point i=x)∨(∃i,point i=x∧D.k i=1))∧(μ r).eval x≠0∧(μ T).eval x≠0
 theorem remoteCard60 (rn:r≠0) (tn:T≠0):
   (denominator (D.gj 2)).natDegree≤(remote60 D r T).card+
-    ((tags47 D).card+D.n0+D.n1)+r.natDegree+T.natDegree:=by
+    ((tags47 D).card+D.n0)+r.natDegree+T.natDegree:=by
   let O:=(μ (D.gj 2)).roots.toFinset
   let L₀:=Finset.univ.filter fun i:I=>D.k i=0
-  let L₁:=Finset.univ.filter fun i:I=>D.k i=1
-  let G:=((tags47 D) ∪ L₀ ∪ L₁).image point
-  have upper:G.card≤(tags47 D).card+D.n0+D.n1:=by
-   unfold n0 n1
-   unfold G L₀ L₁
-   exact Finset.card_image_le.trans ((Finset.card_union_le (tags47 D∪L₀) L₁).trans
-    (Nat.add_le_add_right (Finset.card_union_le (tags47 D) L₀) L₁.card))
+  let G:=((tags47 D) ∪ L₀).image point
+  have upper:G.card≤(tags47 D).card+D.n0:=by
+   unfold G n0
+   exact Finset.card_image_le.trans (Finset.card_union_le (tags47 D) L₀)
   have mass:(denominator (D.gj 2)).natDegree≤O.card:=by
    rw[reduced_leading_degree_eq_odd_sum ι (D.gj 2) D.g2_ne_zero O (Finset.Subset.refl _)]
    exact (Finset.sum_le_sum (fun x (_:x∈O)=>show ((D.gj 2).map ι).rootMultiplicity x%2≤1 by omega)).trans (by simp)
@@ -74,14 +71,16 @@ theorem remoteCard60 (rn:r≠0) (tn:T≠0):
      ((mem_roots ((Polynomial.map_ne_zero_iff (ι).injective).mpr rn)).mpr rx))
    apply Finset.mem_union_left
    by_cases st:∃i,point i=x
-   case neg=>exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hx,st,rx,tx⟩)
+   case neg=>exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hx,.inl st,rx,tx⟩)
    obtain ⟨i,rfl⟩:=st
+   by_cases low:D.k i=1
+   ·exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hx,.inr ⟨i,rfl,low⟩,rx,tx⟩)
    apply Finset.mem_union_right
    refine Finset.mem_image.mpr ⟨i,?_,rfl⟩
    have q:((D.gj 2).map ι).eval (point i)=0:=isRoot_of_mem_roots (Multiset.mem_toFinset.mp hx)
    rw[point,eval_map_apply] at q
    have h:(D.gj 2).eval (BinaryIRSProfile.domain i)=0:=((_root_.map_eq_zero_iff ι (ι).injective).mp q)
-   simp only[L₀,L₁,tags47,Finset.mem_union,Finset.mem_filter,Finset.mem_univ,h,and_true,true_and]
+   simp only[L₀,tags47,Finset.mem_union,Finset.mem_filter,Finset.mem_univ,h,and_true,true_and]
    omega
   have roots (p:K[X]):(μ p).roots.toFinset.card≤p.natDegree:=
    (Multiset.toFinset_card_le _).trans ((card_roots' _).trans (by rw[coe_mapRingHom,natDegree_map]))
@@ -92,4 +91,7 @@ theorem remoteSet60 (r:K[X]):
   intro x hx
   obtain ⟨m,off,_⟩:=Finset.mem_filter.mp hx
   refine Finset.mem_filter.mpr ⟨t.leading60 m,?_⟩
-  rw[token,off_marks D off];omega
+  rcases off with off|⟨i,rfl,lo⟩
+  ·rw[token,off_marks D off];omega
+  rw[token,marks_eq,badge,if_neg (by omega:¬2≤D.k i)]
+  omega

@@ -207,7 +207,7 @@ theorem swap (L:Finset K) (l:L.Nonempty) (M:ℕ)
  exact ⟨z,hz,L.filter (fun y=>ok z y),Finset.filter_subset _ _,
   Nat.le_of_mul_le_mul_left e (Finset.card_pos.mpr l),fun _ h=>(Finset.mem_filter.mp h).2⟩
 def graph (w:f.Rich) (z:K):=f.a z*(w.P z)^4+f.H*f.b z*(w.P z)^2+f.c z
-theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4530593:=by
+theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4533128:=by
  apply (natDegree_add_le _ _).trans
  refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ((f.cd y hy).trans (by decide))
  ·apply natDegree_mul_le.trans

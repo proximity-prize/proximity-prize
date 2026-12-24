@@ -19,7 +19,7 @@ theorem TerminalData.det_ne (d:TerminalData A B r) :
  d.det.symm ▸ pow_ne_zero _ d.root_ne
 theorem TerminalData.S_ne (d:TerminalData A B r):d.S≠0:=mul_ne_zero d.det_ne d.direction_ne
 theorem TerminalData.direction_degrees (d:TerminalData A B r) (bn:D.gj 1≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851) :
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249) :
   let k:=spatialDegree (nativeDeterminantValue p q r)
   let fo:=spatialDegree (rationalOdd A.layer.next)
   let d₂:=spatialDegree B.next
@@ -43,7 +43,7 @@ theorem TerminalData.direction_degrees (d:TerminalData A B r) (bn:D.gj 1≠0)
   2*spatialDegree k+2*spatialDegree R-1048576-spatialDegree (rationalOdd A.layer.next)+spatialDegree B.next
  linarith only[rDegree,foEq]
 theorem TerminalData.signed_degree_rows (d:TerminalData A B r) (bn:D.gj 1≠0) (qn:q≠0)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851) :
+  (q2:q^2=(D.gj 2*D.gj 1).derivative) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249) :
   let k:=spatialDegree (nativeDeterminantValue p q r)
   let e:=spatialDegree (planeMap q*nativeShiftedQuotient s q r)
   let φ:=spatialDegree (rationalOdd (nativeBetaCoefficient D))

@@ -50,11 +50,11 @@ set_option maxHeartbeats 2000000
 variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 theorem mergeRemote60 (u b t i a h j f n e c g v q l:ℕ)
   (x y:ℝ) (remote:ℕ) (k:ℕ)
-  (fee:x+remote≤lowBase60 k*n+34*u+50*t-33*b+unit60 k*(q:ℝ)+(q:ℝ)/3)
+  (fee:x+remote≤lowBase60 k*n+40*u+58*t-33*b+unit60 k*(q:ℝ)+(q:ℝ)/3)
   (fin:12*b+3*u+18*t+5*g+5*j+q+l≤e+2*c)
-  (sky:y≤(if k=13 then 32 else 34)*(v:ℝ))
+  (sky:y≤(if k=13 then 33 else 40)*(v:ℝ))
   (upper:(e:ℤ)+2*c+18*i+2*h+3*((v-5*i:ℕ):ℤ)≤7*(a:ℤ)-2097166+8*((f:ℤ)+n)):
-  y+x+remote+unit60 k*(l:ℝ)≤34*(u:ℝ)+170*i+50*t-33*b+
+  y+x+remote+unit60 k*(l:ℝ)≤40*(u:ℝ)+15*unit60 k*i+58*t-33*b+
   unit60 k*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j)+lowBase60 k*n+(7*(a:ℝ)-2097166+8*((f:ℝ)+n))/3:=by
   have r:3*(v:ℤ)+q+l≤15*i+
     (7*(a:ℤ)-2097166+8*((f:ℤ)+n)-(12*b+3*(u:ℤ)+18*t+18*i+2*h+5*g)-5*j):=by omega
@@ -76,12 +76,12 @@ theorem unmarkedFar60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   (∑x∈(places t.W).filter (fun x=>¬token D x=1),t.excess60 x)+
    unit60 t.tier.e*((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
-   ≤34*(U.natDegree:ℝ)+170*ix+50*T.natDegree-33*r.natDegree+
+   ≤40*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+58*T.natDegree-33*r.natDegree+
    unit60 t.tier.e*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+lowBase60 t.tier.e*D.n1+
    ((7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1))/3+(tags47 D).card+
-       D.n0+D.n1+r.natDegree+T.natDegree-(denominator (D.gj 2)).natDegree):=by
+       D.n0+r.natDegree+T.natDegree-(denominator (D.gj 2)).natDegree):=by
   obtain ⟨m⟩:=clip_of f fc tp jet t.ct nodes rn un ur rt cp d
   obtain ⟨q,fee,fin⟩:=t.finiteFar60 NL sd he div ur m tp rn aux
   obtain ⟨v,dv,sky⟩:=t.unsite60 NL none (by rw[token];omega) (by simp)
@@ -92,7 +92,7 @@ theorem unmarkedFar60
    (Tloss47 D T) D.n0 D.n1 f.E.natDegree f.C0.natDegree (EuclideanDomain.gcd T (D.gj 0)).natDegree
    v q _ _ _ (remote60 D r T).card t.tier.e fee fin sky u
   have rem:((denominator (D.gj 2)).natDegree:ℝ)≤(remote60 D r T).card+
-    (((tags47 D).card:ℝ)+D.n0+D.n1)+r.natDegree+T.natDegree:=by
+    (((tags47 D).card:ℝ)+D.n0)+r.natDegree+T.natDegree:=by
    exact_mod_cast remoteCard60 rn t.tn (D:=D)
   linarith only[z,rem]
 include NL sd in
@@ -105,13 +105,13 @@ theorem pricedFar60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0):
   (∑x∈places t.W,t.excess60 x)
-   ≤34*(U.natDegree:ℝ)+170*ix+50*T.natDegree-33*r.natDegree+
+   ≤40*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+58*T.natDegree-33*r.natDegree+
    unit60 t.tier.e*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+
-   tag60 t.tier.e*(tags47 D).card+34*D.n3+lowBase60 t.tier.e*D.n1+
+   tag60 t.tier.e*(tags47 D).card+40*D.n3+lowBase60 t.tier.e*D.n1+
    ((7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1))/3+(tags47 D).card+
-       D.n0+D.n1+r.natDegree+T.natDegree-(denominator (D.gj 2)).natDegree):=by
+       D.n0+r.natDegree+T.natDegree-(denominator (D.gj 2)).natDegree):=by
   have a:=t.unmarkedFar60 NL sd he div f fc tp jet nodes rn un ur rt cp d H M aux
   have b:=t.markedSum60 NL clear f
   have c:=Finset.sum_filter_add_sum_filter_not (s:=places t.W)
@@ -125,24 +125,24 @@ theorem global60
   (rn:r≠0) (un:U≠0) (ur:U∣r^98000) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
   (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
-  (width:b+T.natDegree≤5400) (hht:H₀≤4540000) (hs:ℓ+Tloss47 D T≤1478021):
+  (width:b+T.natDegree≤5700) (hht:H₀≤4540000) (hs:ℓ+Tloss47 D T≤1477940):
   let w:ℝ:=W₀
   let ht:ℝ:=H₀
   let z:ℝ:=zFlex60 t.tier.e
   let η:ℝ:=etaFlex60 t.tier.e
   let width':ℝ:=(b:ℝ)+T.natDegree
-  let budget:ℝ:=34*(U.natDegree:ℝ)+170*ix+50*T.natDegree-33*r.natDegree+
+  let budget:ℝ:=40*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+58*T.natDegree-33*r.natDegree+
    unit60 t.tier.e*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
       (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
        5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+
-   tag60 t.tier.e*(tags47 D).card+34*D.n3+lowBase60 t.tier.e*D.n1+
+   tag60 t.tier.e*(tags47 D).card+40*D.n3+lowBase60 t.tier.e*D.n1+
    (if t.tier.e=13 then ((7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1))/3+(tags47 D).card+
-       D.n0+D.n1+r.natDegree+T.natDegree-(denominator (D.gj 2)).natDegree) else 0)
-  6*z*(ht+4*width'+η*(1478021-(ℓ:ℝ)-Tloss47 D T))-3*z^2*(w+2*width')≤
+       D.n0+r.natDegree+T.natDegree-(denominator (D.gj 2)).natDegree) else 0)
+  6*z*(ht+4*width'+η*(1477940-(ℓ:ℝ)-Tloss47 D T))-3*z^2*(w+2*width')≤
    budget-(29-3*(η+3)^2)*(2097152-(D.n0:ℝ)-D.n1)-
    recovery60 t.tier.e*t.tier.G+
-   ((t.tier.e:ℝ)*ht+4*t.tier.J-4*t.tier.e*w)+55+(t.tier.G:ℝ)/100000:=by
-  have hn:(ℓ:ℝ)+Tloss47 D T≤1478021:=by exact_mod_cast hs
+   ((t.tier.e:ℝ)*ht+4*t.tier.J-4*t.tier.e*w)+70+(t.tier.G:ℝ)/100000:=by
+  have hn:(ℓ:ℝ)+Tloss47 D T≤1477940:=by exact_mod_cast hs
   intro w ht z η wh budget
   apply t.line60 (need60 D T ℓ) budget (by unfold need60;linarith only[hn])
     (by unfold need60;linarith) (t.signal60 sd) width hht

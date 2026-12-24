@@ -25,7 +25,7 @@ attribute [local irreducible] Ndom
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 include f
-theorem endContradiction (i:K →+* F) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤300860000+1111*D.n3)
+theorem endContradiction (i:K →+* F) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤301659000+1111*D.n3)
   (nz:f.C0.derivative≠0)
   (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
   (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative)
@@ -57,8 +57,8 @@ section
 open B6407NativeLabelAssembly
 theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
-  (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f<230400):
-  (tags47 d.D).card≤230399:=by
+  (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f<234000):
+  (tags47 d.D).card≤233999:=by
  have sub:tags47 d.D ⊆ B6407LabelAlphabet.exceptions f ∪ B6407LabelAlphabet.forced f:=by
   intro i hi
   obtain ⟨hb,ha⟩:=(Finset.mem_filter.mp hi).2
@@ -72,7 +72,7 @@ theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁
  unfold B6407LabelAlphabet.charge at charge
  omega
 theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
-  (sh:cost D+2*(D.n0+D.n1)<498851)
+  (sh:cost D+2*(D.n0+D.n1)<501249)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   op (D.gj 2) κ (Ndom*D.gj 0)=0:=by
  by_contra hn
@@ -97,7 +97,7 @@ theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
  norm_num[wY] at *
  omega
 theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
-  (sh:cost D+2*(D.n0+D.n1)<498851)
+  (sh:cost D+2*(D.n0+D.n1)<501249)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   OpSite S κ=0:=by
  unfold OpSite
@@ -105,8 +105,8 @@ theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
   op_mul_flat _ _ _ _ (derivative_square _) (by rw[hasse2_square,derivative_comp_square];simp),
   middle_zero_op D κ mid sh mh kd,mul_zero]
 theorem op_zero_p0 (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤308213000+1209*D.n3)
-  (plane:cost D+2*(D.n0+D.n1)<498851) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤300860000+1111*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤308790000+1209*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<501249) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤301659000+1111*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   OpSite S κ=0:=by
  by_cases mid:D.gj 1=0
@@ -148,14 +148,14 @@ open B6407NativeLabelAssembly
 open B6407GateOrdinary (count)
 attribute [local irreducible] Ndom
 section
-theorem Twin.deriv_zero {S:KerD45Syzygy D} (f:Twin S) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤300860000+1111*D.n3):
+theorem Twin.deriv_zero {S:KerD45Syzygy D} (f:Twin S) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤301659000+1111*D.n3):
   f.C0.derivative=0:=by
  by_contra nz
  exact f.endContradiction (algebraMap K (AlgebraicClosure K)) small nz
   (f.HK nz) (f.KC nz) (f.WZ nz)
 theorem form47 (D:KerD45Data)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤308213000+1209*D.n3)
-  (plane:cost D+2*(D.n0+D.n1)<498851) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤300860000+1111*D.n3):
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤308790000+1209*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<501249) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤301659000+1111*D.n3):
   FourthForm47 D:=by
  intro S
  by_cases gate:FourthGate47 S
@@ -209,11 +209,11 @@ theorem tags_tight48 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u�
  change (tags47 d.D).card≤(B6407LabelAlphabet.exceptions f).card+count f.k 3 at this
  omega
 theorem native47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
-  (charge:B6407LabelAlphabet.charge f<230400)
-  (short:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤308213000+1209*count f.k 3)
-  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤498850)
+  (charge:B6407LabelAlphabet.charge f<234000)
+  (short:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤308790000+1209*count f.k 3)
+  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤501248)
   (save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-   952*(f.WF-5242874)+1268*(count f.k 0+count f.k 1)+86*(exceptionalCount f+count f.k 3)≤300860000+1111*count f.k 3)
+   952*(f.WF-5242874)+1268*(count f.k 0+count f.k 1)+86*(exceptionalCount f+count f.k 3)≤301659000+1111*count f.k 3)
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
   (cap: ∀ i,d.D.k i≤3):FourthForm47 d.D:=by
  have hc: ∀i,f.k i≤3:=fun i=> d.orders ▸ cap i

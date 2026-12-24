@@ -114,7 +114,7 @@ theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain 
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    34*(if 3≤ D.k j then 1 else 0):=by
+    40*(if 3≤ D.k j then 1 else 0):=by
   by_cases small:markFour51 D j∧(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1
   case neg =>
    have u:=t.single60 NL clear f j hj

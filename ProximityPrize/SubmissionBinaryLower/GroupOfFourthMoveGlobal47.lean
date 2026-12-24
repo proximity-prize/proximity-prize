@@ -38,7 +38,7 @@ theorem native_terminal_window_move47
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -200,12 +200,18 @@ theorem native_terminal_window_move47
   rw[terminal_sum_degree (ext lead) sites sa,spatialDegree_extend jK lead (nzK _ D.g2_ne_zero)]
   exact spatialDegree_algebraMap _
  have hpoint:∀ x∈sites,
-   (∀(p':ℤ) (d':Point39.Line53),Point39.Level53 p' H → Point39.Eligible53 .g p' d' →
+   ((∀(p':ℤ) (d':Point39.Line53),Point39.Level53 p' H → Point39.Eligible53 .g p' d' →
     0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
      (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (terminalDerivativeCharge j J x)
      (orderOneCredit D x) (alphaThreeCredit D x) (squarePolarAllowance D x) (refund49 D cut pole x:ℤ)
      (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
      (if 0<ord x gV then ord x yV else 0)) ∧
+   (∀(p':ℤ) (d':Point39.Line53) (C':ℤ),Point39.Level53 p' H → Point39.MixEligible62 sel p' d' C' →
+    0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
+     (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (terminalDerivativeCharge j J x)
+     (orderOneCredit D x) (alphaThreeCredit D x) (squarePolarAllowance D x) (refund49 D cut pole x:ℤ)
+     (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
+     (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W))) ∧
    (Point39.Retained43 t mode sel → 0≤(Point39.table t mode (Point39.selected43 t)).score (ord x kV) (2*ord x dV+ord x yV) (ord x gV-ord x rV)
     (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H*ord x log)
     (H*(ord x Rexpr - |ord x root|)) (H*ord x jet) (ord x zV) (alphaThreeCredit D x)
@@ -422,24 +428,41 @@ theorem native_terminal_window_move47
   have zd:t=.sp → (data.pointNumbers x m).secondDenominator=0 :=
    fun h => (tnsp h).elim
   constructor
-  ·intro p' d' lev eligible
-   have valid:=eligible.2.2.2
-   have ne:(.g:Point39.Mode53)≠.even:=by decide
-   rw[ite_eq_right ne] at valid
-   have direct:=data.direct53 p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
-   have ticket:=data.ticket53 p2 q2 r2 cut pole x atSite pr bn qn direct
-   obtain ⟨hH,h16,_,_⟩:=H_properties j level
-   have value:= (moved x m kind atSite pr).local53 (m:=.g) (S:=ord x Wg) pr
-    one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
-    hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
-    (Point39.condense45 gloc lowg) (fun _ => hh_pole) (fun h=>by cases h)
-    (by
-     intro h1 h2 h3
-     obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩:=hnearAll h1 h2 h3
-     exact ⟨w,z,wt,jt,yt,xt,uv,fresh⟩)
-    lev valid
-   unfold Point39.Line53.atSite at value
-   exact value
+  ·constructor
+   ·intro p' d' lev eligible
+    have valid:=eligible.2.2.2
+    have ne:(.g:Point39.Mode53)≠.even:=by decide
+    rw[ite_eq_right ne] at valid
+    have direct:=data.direct53 p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
+    have ticket:=data.ticket53 p2 q2 r2 cut pole x atSite pr bn qn direct
+    obtain ⟨hH,h16,_,_⟩:=H_properties j level
+    have value:= (moved x m kind atSite pr).local53 (m:=.g) (S:=ord x Wg) pr
+     one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+     hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
+     (Point39.condense45 gloc lowg) (fun _ => hh_pole) (fun h=>by cases h)
+     (by
+      intro h1 h2 h3
+      obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩:=hnearAll h1 h2 h3
+      exact ⟨w,z,wt,jt,yt,xt,uv,fresh⟩)
+     lev valid
+    unfold Point39.Line53.atSite at value
+    exact value
+   ·intro p' d' C' lev eligible
+    have valid:=eligible.2.2.2
+    have direct:=data.direct53 p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
+    have ticket:=data.ticket53 p2 q2 r2 cut pole x atSite pr bn qn direct
+    obtain ⟨hH,h16,_,_⟩:=H_properties j level
+    have value:= (moved x m kind atSite pr).localMix62 (sel:=sel) (S:=ord x Wg) pr
+     one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+     hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
+     (Point39.condense45 gloc lowg) hh_pole (Point39.infoMix62 wloc.forget strongPole)
+     (by
+      intro h1 h2 h3
+      obtain ⟨w,z,wt,jt,yt,xt,uv,_,aux1,fresh,_⟩:=hnearAll h1 h2 h3
+      exact ⟨w,z,wt,jt,yt,xt,uv,fresh,Point39.infoMix62 aux1 strongPole⟩)
+     lev valid
+    unfold Point39.Line53.atSite at value
+    exact value
   constructor
   ·intro retained
    exact Point39.apply39 pr j level (ord x root) (H*ord x log)
@@ -618,22 +641,21 @@ theorem native_terminal_window_move47
  ·left;unfold U at early;push_cast at early ⊢;exact early
  have levels:=(Point39.choose53 j H rfl lo).1
  right
- refine ⟨.g,min H 2048,by decide,levels,(fun h=>by unfold U at guard;push_cast at guard ⊢;exact guard),?_⟩
  obtain ⟨mn,dz,dy,dc'⟩:=sourceParts53 A B bn width j J e gPow dPow sites
  have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num43 sites
  have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
   exact_mod_cast refund49_sum D cut pole sites
- have claim:=Point39.aggregate53 (m:=.g) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
+ have claim:=Point39.aggregateMix62 (sel:=sel) (W:=H*spatialDegree W) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
   (δ:=(T₀.natDegree:ℤ)) (R:=spatialDegree R) (U:=U) (b:=(D.n1:ℤ)) (v:=(D.n3:ℤ))
   (a:=(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))) (S:=H*spatialDegree Wg) caps (by positivity) mn hc_cap hsum_R_mul dz dy dc'
-  (dvd_mul_right _ _) hdK hlow_sum rec49 (Or.inl hlog_le0) (by
+  (dvd_mul_right _ _) hdK hlow_sum rec49 hlog_le0 (by
   simp only[Point39.Fee53]
   have cast:=(Int.cast_le (R:=ℚ)).mpr capG
   unfold Y41 at cast
   push_cast at cast ⊢
   exact cast) (by
    intro p' d' lev eligible
-   have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 p' d' lev eligible)
+   have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.1 p' d' lev eligible)
    simp only[Point39.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
     terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
     terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
@@ -641,10 +663,27 @@ theorem native_terminal_window_move47
     hdC,terminal_sum_degree dp sites hsub_dp,hdP,terminal_sum_degree ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
     osum,asum] at total
    rw[hdG,hdY,hdR,hdD] at total
+   exact total) (by
+   rw[heq,mul_assoc] at capW
+   have cast:=(Int.cast_le (R:=ℚ)).mpr capW
+   unfold Y41 at cast
+   cases sel <;> simp only[FifthJet.Trial.price42,Point39.MixFee62] at cast ⊢ <;>
+    push_cast at cast ⊢ <;> exact cast) (by
+   intro p' d' C' lev eligible
+   have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.2 p' d' C' lev eligible)
+   simp only[Point39.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
+    terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log,terminal_sum_degree Wg sites hsub_Wg,terminal_sum_degree W sites hsub_W,terminal_sum_degree dc sites hsub_dc,
+    hdC,terminal_sum_degree dp sites hsub_dp,hdP,terminal_sum_degree ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+    osum,asum] at total
+   rw[hdG,hdY,hdR,hdD] at total
    exact total)
- unfold U at claim
- push_cast at claim ⊢
- exact claim
+ unfold U at claim guard
+ push_cast at claim guard ⊢
+ refine ⟨.g,min H 2048,by decide,levels,(fun _=>⟨guard,claim⟩),?_⟩
+ obtain ⟨_,j',c',x',S',_,band,fee,total,_⟩:=claim
+ exact ⟨j',c',x',S',band,fee,total⟩
 end GlobalBridge
 end
 section

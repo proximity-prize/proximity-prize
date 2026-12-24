@@ -124,7 +124,7 @@ set_option maxHeartbeats 5500000
 namespace AstraLog6430
 variable {P i b v kd r e w a G c:ℤ}
 theorem evenSmall16 (p:P=16) (s:EvenSite47 P i b v kd r e w a G c):
-  21*v-24*i+2*b≤9*kd+8*r-10*w-4*e+1*(a-a%2)+3*c:=by
+  47*v-44*i-6*b≤21*kd+18*r-23*w-7*e+2*(a-a%2)+7*c:=by
  subst P
  rcases s with ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩,an,av,cn,hm,hg,hw|⟨we,wu,wp,gr⟩⟩
  ·have am:0≤ a-a%2:=by omega
@@ -133,28 +133,35 @@ theorem evenSmall16 (p:P=16) (s:EvenSite47 P i b v kd r e w a G c):
   have q:kd-r+w≤0∨8≤kd-r+w:=by omega
   clear hg hm
   interval_cases r<;>rcases q with q|q<;>omega
- clear hg
  rcases gr with ge|⟨gg,gc⟩
- ·subst G
+ ·clear hg
+  subst G
   have gap:kd-r+w≤8∨kd-r+w=16∨24≤kd-r+w:=by omega
   clear hm
   rcases gap with lt|eq|gt <;>
    by_cases vv:v=1<;>by_cases iz:i=1<;>by_cases bo:b=1<;>first | omega | (interval_cases e<;>grind)
- have pos:0≤9*(3*r-2*G)-9*a-2*(a%2)-8*e+21*i+5*b-6*v:=by
-  have hy:3*(3*r-2*G)≥5*a+2*e-5*i-2:=by linarith only[we,wp]
-  have hy':3*r-2*G≥a-i+4*v:=by linarith only[we,wu]
-  let y:=3*r-2*G
-  have py:(y-e)%2=0:=by unfold y;omega
-  change 3*y≥_ at hy
-  change y≥_ at hy'
-  change 0≤9*y-9*a-2*(a%2)-8*e+21*i+5*b-6*v
-  clear * - hy hy' ii bi bn eu en py an av v iv vn
-  clear_value y
+ let y:=3*r-2*G
+ let d:=2*kd-w+3*i-b-4*v
+ have hy:3*y≥5*a+2*e-5*i-2:=by unfold y;linarith only[we,wp]
+ have hy':y≥a-i+4*v:=by unfold y;linarith only[we,wu]
+ have py:(y-e)%2=0:=by unfold y;omega
+ have dn:0≤d:=by unfold d;omega
+ have side:y= -1→i=1→e=1→a=0→b=0→1≤d:=by
+  intro ey hi he ha hb
+  have ww:w=2*r+1:=by unfold y at ey;linarith only[ey,we,ha]
+  have kd0:kd-r+1≠0:=by clear * - ww hm er he;omega
+  unfold d at dn ⊢
+  clear * - ww kd0 dn iv vn hi hb
+  omega
+ have pos:0≤61*y-63*a-12*(a%2)-42*e+75*i+99*b-30*v+63*d:=by
+  clear * - hy hy' py dn side ii bi bn eu en an av v iv vn
+  clear_value y d
   by_cases vv:v=1
   ·have:=av vv;omega
-  by_cases small:a≤2
+  by_cases small:a≤3
   ·interval_cases a<;>by_cases iz:i=1<;>interval_cases e<;>omega
   omega
+ unfold y d at pos
  linarith only[so,we,pos,gc]
 theorem evenSmall32 (p:P=32) (s:EvenSite47 P i b v kd r e w a G c):
   21210*v-46067*i+23035*b≤10655*kd+7005*r-10000*w-11670*e+1443*(a-a%2)+2523*c:=by

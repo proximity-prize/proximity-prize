@@ -20,7 +20,7 @@ theorem fee60 {n z:ℝ} (pos:0< n) (ze:z=zFlex60 e)
   (rt:S+(c:ℝ)*e=R+((↑(2*(t-v)):ℝ)*4))
   (p:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))≤ S+(↑(2*(v-t)):ℝ)/3*e+3*(z/n)^2*k):
   6*(z/n)*a+recovery60 e*v-R-3*(z/n)^2*k
-    ≤(if e=13 then 32 else 34)*(c:ℝ)+76/5*t:=by
+    ≤(if e=13 then 33 else 40)*(c:ℝ)+87/5*t:=by
   have n0:n≠0:=ne_of_gt pos
   have h:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))=
     6*(z/n)*a-6*z*c+4*z*(↑(v-t):ℝ):=by
@@ -55,7 +55,7 @@ theorem billed60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤(if e=13 then 32 else 34)*(c:ℝ)+76/5*t:=by
+    ≤(if e=13 then 33 else 40)*(c:ℝ)+87/5*t:=by
   intro n a M
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
   have eq (i:I):a i=b i+c:=(charge h _ _ _ _ (fn i)).2
@@ -102,7 +102,7 @@ theorem unmarked60 [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤(if e=13 then 32 else 34)*(c:ℝ)+76/5*tord T x:=by
+    ≤(if e=13 then 33 else 40)*(c:ℝ)+87/5*tord T x:=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -177,7 +177,7 @@ local notation "h₀" => (D.f1.map μ)
 include NL in
 theorem unsite60 (x:Option L) (hx:¬token D x=1)
   (zero:∀y,x=some y→ marksLow D T y=0):
-  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.excess60 x≤(if t.tier.e=13 then 32 else 34)*(c:ℝ)+76/5*tord (μ T) x:=by
+  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.excess60 x≤(if t.tier.e=13 then 33 else 40)*(c:ℝ)+87/5*tord (μ T) x:=by
   have tx:token D x=0:=by have:=token_le D x;omega
   let p:=wage t.P t.Q (target D) (marksLow D T)
   have px:p x=fun _=>0:=by

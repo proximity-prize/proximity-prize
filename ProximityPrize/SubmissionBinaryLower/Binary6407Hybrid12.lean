@@ -42,12 +42,12 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
   (hmatch: ∀ z∈Vs,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
   (hbad: ∀ z∈Vs,BadOn6407 u₀ u₁ (Az z))
   (m_j B_j H_j count_j:ℕ)
-  (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1854152 805575 1235021 m_j B_j H_j)
-  (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1854152 805575 1235021 B_j H_j≤count_j)
-  (hB_j:B_j≤2*805575+1)
-  (hlight:243000≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
-       (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤242999):
-  Vs.card≤243000*d+count_j:=by
+  (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1853252 804675 1234040 m_j B_j H_j)
+  (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1853252 804675 1234040 B_j H_j≤count_j)
+  (hB_j:B_j≤2*804675+1)
+  (hlight:243900≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
+       (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤243899):
+  Vs.card≤243900*d+count_j:=by
  classical
  have h1d:yzd R 1≤d:=by
   unfold P64Caps.YZ.yzSupportDegree
@@ -87,12 +87,12 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
    exact (card_filter_not_mem_le_of_full BinaryIRSProfile.domain (linePow u₀ u₁ q₀) hirr hpos i
     hfull Vs P Az hcurve (fun z hz h=> (hmatch z hz i).mpr (by rwa [eval_linePow] at h))).trans h1d
   have hfilt:(Vs.filter fun z=> Λs ⊆ Az z).card≤count_j:=by
-   have hn':(Finset.univ \ Λs).card=1854152:=by
+   have hn':(Finset.univ \ Λs).card=1853252:=by
     rw[Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,
      BinaryIRSProfile.card_index,hΛcard]
    rcases hq₀ with rfl | rfl
    ·have hsh:=P64Shorten.card_filter_subset_le BinaryIRSProfile.domain u₀ u₁ Λs wY A
-     1854152 805575 1235021 m_j B_j H_j hn' (by norm_num[wY,hΛcard]) (by norm_num[A,hΛcard])
+     1853252 804675 1234040 m_j B_j H_j hn' (by norm_num[wY,hΛcard]) (by norm_num[A,hΛcard])
      hcert (by norm_num) (by norm_num) (by norm_num) hB_j Vs P Az hP hcard
      (fun z hz i hi=> by simpa using (hmatch z hz i).mp hi) hbad
     exact_mod_cast hsh.trans hcnt
@@ -110,7 +110,7 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
      obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hw
      exact ⟨by simpa [sq,hsqrt_sq] using hz,by simp[sq,sqrtF_sq]⟩
     have hsh:=P64Shorten.card_filter_subset_le BinaryIRSProfile.domain u₀ u₁ Λs wY A
-     1854152 805575 1235021 m_j B_j H_j hn' (by norm_num[wY,hΛcard]) (by norm_num[A,hΛcard])
+     1853252 804675 1234040 m_j B_j H_j hn' (by norm_num[wY,hΛcard]) (by norm_num[A,hΛcard])
      hcert (by norm_num) (by norm_num) (by norm_num) hB_j Vs' P' Az'
      (fun w hw=> hP _ (hmem_sq w hw).1)
      (fun w hw=> hcard _ (hmem_sq w hw).1)
@@ -136,7 +136,7 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
    _≤(∑ i∈Λs,(Vs.filter fun z=> i ∉ Az z).card)+count_j:=
       Nat.add_le_add Finset.card_biUnion_le hfilt
    _≤(∑ _i∈Λs,d)+count_j:=Nat.add_le_add_right (Finset.sum_le_sum hline) _
-   _=243000*d+count_j:=by rw[Finset.sum_const,smul_eq_mul,hΛcard]
+   _=243900*d+count_j:=by rw[Finset.sum_const,smul_eq_mul,hΛcard]
  ·
   have hO:=sum_card_sdiff_le_of_degree BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R hirr.ne_zero d
    (fun i=> lineEval_degree R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i) q₀ d hRyz
@@ -145,13 +145,13 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
   have hcompl:(Finset.univ \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤N:=by
    have:Fintype.card Idx=N:=BinaryIRSProfile.card_index
    rw[← this];exact Finset.card_le_univ _
-  have hlow: ∀ z∈Vs,1235022≤(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
+  have hlow: ∀ z∈Vs,1234041≤(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
    intro z hz
    have h1:=Finset.le_card_sdiff (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R) (Az z)
    have h2:=hcard z hz
    dsimp only[A] at h2
    omega
-  have hsum:Vs.card*1235022 ≤ ∑ z∈Vs,(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
+  have hsum:Vs.card*1234041 ≤ ∑ z∈Vs,(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
    rw[← smul_eq_mul,← Finset.sum_const]
    exact Finset.sum_le_sum hlow
   have hN:N=2097152:=rfl
@@ -2188,9 +2188,9 @@ theorem hybrid_p64_card_le
    (wd Φ wY:ℤ)-(∑ i∈Az z,(lineOrd Φ (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ)) +
     (2*m:ℤ)*((Az z).card-(A:ℤ))≤Δ_max)
   (m_j B_j H_j count_j:ℕ)
-  (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1854152 805575 1235021 m_j B_j H_j)
-  (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1854152 805575 1235021 B_j H_j≤count_j)
-  (hB_j:B_j≤2*805575+1)
+  (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1853252 804675 1234040 m_j B_j H_j)
+  (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1853252 804675 1234040 B_j H_j≤count_j)
+  (hB_j:B_j≤2*804675+1)
   (h₀ q_aux slack P₀ M₀ N_eff:ℕ)
   (hh₀:1≤h₀) (hq_aux:1≤q_aux) (hM0pos:0<M₀)
   (hB_mul:B≤2*m*(h₀+1))
@@ -2318,13 +2318,13 @@ theorem hybrid_p64_card_le
      show (0:ℚ)≤(M_B:ℚ)*(yzd R q₀:ℚ) by positivity]
   ·
    have hbig:h₀+1≤R.natDegree:=by omega
-   by_cases hlight:243000≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
-     (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤242999
+   by_cases hlight:243900≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
+     (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤243899
    ·have hl:=fullLines_subset_eq hirr hRpos q₀ (yzd R q₀) hq₀ hRyz u₀ u₁ Vs P Az
      (fun z hz=> hP z (hVsS z hz)) hVsR (fun z hz=> hcard z (hVsS z hz))
      (fun z hz=> hmatch z (hVsS z hz)) (fun z hz=> hbad z (hVsS z hz))
      m_j B_j H_j count_j hcert hcnt hB_j hlight
-    have hlQ:(Vs.card:ℚ)≤243000*(yzd R q₀:ℚ)+(count_j:ℚ):=by exact_mod_cast hl
+    have hlQ:(Vs.card:ℚ)≤243900*(yzd R q₀:ℚ)+(count_j:ℚ):=by exact_mod_cast hl
     have hcnt_le:(count_j:ℚ)≤C_per_h*(R.natDegree:ℚ):=by
      have h1:((h₀+1:ℕ):ℚ)≤(R.natDegree:ℚ):=by exact_mod_cast hbig
      have hpos:(0:ℚ)<((h₀+1:ℕ):ℚ):=by positivity
@@ -2332,8 +2332,8 @@ theorem hybrid_p64_card_le
      have hCh_nn:(0:ℚ)≤C_per_h:=le_trans (by positivity) hCh_light
      nlinarith only[h1,h2,hCh_nn]
     have:(0:ℚ)≤(M_B:ℚ)*(yzd R q₀:ℚ):=by positivity
-    have shortPrice:(243000:ℚ)≤C_per_d:=
-     le_trans (by decide:(243000:ℚ)≤(N:ℚ))
+    have shortPrice:(243900:ℚ)≤C_per_d:=
+     le_trans (by decide:(243900:ℚ)≤(N:ℚ))
       ((le_add_of_nonneg_left (by positivity)).trans hCd_c7)
     nlinarith only[hlQ,shortPrice,hcnt_le,this,show (0:ℚ)≤(yzd R q₀:ℚ) by positivity]
    ·push_neg at hlight

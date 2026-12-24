@@ -46,7 +46,7 @@ def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (lite:Bool) (V:Finset K) (o d β:ℕ
   β=1∧∀y∈V,(gap u y).natDegree=(p.r u.z).natDegree)) ∨
   (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u lite∧β=0 ∧
   ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
-theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5579164) {U:Finset K} {B:K→ K[X]}
+theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5581700) {U:Finset K} {B:K→ K[X]}
   (ok:∀y∈U,u.Admit B g y):
   ∃V⊆U,U.card≤ V.card+30000000∧∃o d β:ℕ,∃tax:K→ℕ,Plan51 u x lite V o d β tax:=by
  by_cases z:(p.r₀*p.r₁).derivative=0
@@ -72,7 +72,7 @@ variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5579164)
+theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5581700)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)
@@ -84,7 +84,7 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5579164)
   (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
   {o d β:ℕ} {tax:K→ℕ} (plan:Plan51 u x lite V o d β tax) (us:U⊆V)
   (no:∀y∈U,¬Bill u x U₀ ix y):
-  FamilyPayment u₀ u₁ q U P Az (4270000000000000000*q):=by
+  FamilyPayment u₀ u₁ q U P Az (4282000000000000000*q):=by
  obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>6224*mass g Az y+tax y)
   (Finset.card_pos.mp (by omega))
  obtain ⟨bl,flat,price,plan⟩:=plan
@@ -126,13 +126,13 @@ variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5579164)
+theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5581700)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)
   (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
   : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+31000000 ∧
-    FamilyPayment u₀ u₁ q E P Az (4270000000000000000*q)∧∀y∈V,Bill u x U₀ ix y:=by
+    FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q)∧∀y∈V,Bill u x U₀ ix y:=by
  by_cases large:110000000000≤ U.card
  case neg=>
   exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,

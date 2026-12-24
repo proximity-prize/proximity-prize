@@ -320,7 +320,7 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
     H*(ν-ν % 2)≤Λ∧(G=H→2*H≤Λ)∧(G=H→4≤ν→6*H≤Λ)) →
   0≤extra → n.secondDenominator≤extra → (G=0 → b=1 → H≤extra) →
-  wallPrice53 H K r w G e (c+extra) Λ δ v ∧ wallPrice61 H K r w G e (c+extra) Λ δ v:=by
+  wallPrice53 H K r w G e c (Λ+extra) δ v ∧ wallPrice61 H K r w G e c (Λ+extra) δ v:=by
  intro H r w δ v G K e hg hz hc hb hlo hev hno near extra0 cover simple
  obtain ⟨hH,hd,_,hsize⟩:=H_properties j hj
  have q:=wall_point pr H b hH hd hg hz hb
@@ -348,7 +348,11 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   change WallPoint6434 K r w e v δ n.leading H G at q
   rw[h0] at q
   rw[h0]
-  exact ⟨q.zero wi ei neg vh cost (by omega), q.zero61 wi ei neg vh cost (by omega)⟩
+  /- At a zero of G the bonus is only needed to pay a possible negative
+  logarithmic order. It can be added to that order at coefficient 33. -/
+  have shift: -4*(K-r+w)≤3*(Λ+extra)∨4*(K-r+w)≤Λ+extra∨ -c≤Λ+extra:=by
+   rcases cost with h|h|h<;>omega
+  exact ⟨q.zero wi ei neg vh shift hc0, q.zero61 wi ei neg vh shift hc0⟩
  suffices good:wallPrice53 H K r w G e c Λ δ v ∧ wallPrice61 H K r w G e c Λ δ v by
   unfold wallPrice53 wallPrice61 at good ⊢
   exact ⟨by linarith only[good.1,extra0], by linarith only[good.2,extra0]⟩
@@ -452,8 +456,8 @@ def Wall1RowI6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
  Wall1PoleRow6435 degR zDen degK degU degY nLow nThree ∧
  524288+zDen+2*degY≤degK/2+degU+degR+2*nThree+2*nLow
 def Wall1RowII6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
- 198*524288-102*zDen≤22*degK+293*degU-204*degY+439*nLow-405*nThree ∧
- 396*524288-224*zDen≤44*degK+582*degU-207*degY+640*nLow-840*nThree
+ 1584*524288+228*zDen≤176*degK+2344*degU-1719*degY+3512*nLow-3240*nThree ∧
+ 1584*524288+196*zDen≤176*degK+2328*degU-919*degY+2560*nLow-3360*nThree
 private theorem simple54 {F:Type*} [Field F] (x:F) {J E P Q:F[X]}
   (Jn:J≠0) (Pn:P≠0) (Qn:Q≠0) (cop:IsCoprime P Q) (Rz:hasseR J E P Q=0)
   (hJ:J.rootMultiplicity x=0)
@@ -560,7 +564,7 @@ theorem native_terminal_wall1_mass_global_6435
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -646,7 +650,7 @@ theorem native_terminal_wall1_I_global_6434
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -675,7 +679,7 @@ theorem native_terminal_wall1_II_global_6434
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<498851)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -732,10 +736,10 @@ theorem native_terminal_wall1_II_global_6434
  have hHpos:(0:ℤ)<H:=by dsimp only[H];positivity
  have hpoint: ∀ x∈sites,
    wallPrice53 H (ord x kV) (2*ord x dV+ord x yV) (ord x gV-ord x rV)
-    (ord x gV) (ord x yV) (terminalDerivativeCharge j J x+bonus x) (H*ord x log)
+    (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H*ord x log+bonus x)
     (squarePolarAllowance D x) (alphaThreeCredit D x) ∧
    wallPrice61 H (ord x kV) (2*ord x dV+ord x yV) (ord x gV-ord x rV)
-    (ord x gV) (ord x yV) (terminalDerivativeCharge j J x+bonus x) (H*ord x log)
+    (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H*ord x log+bonus x)
     (squarePolarAllowance D x) (alphaThreeCredit D x) :=by
   intro x _
   obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D cap x
@@ -891,19 +895,19 @@ theorem native_terminal_wall1_II_global_6434
    terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,
    terminal_sum_degree yV sites hsub_y,terminal_sum_degree log sites hsub_log] at hsum1 hsum2
  have hInt1:
-   198*524288-102*(B.den.natDegree:ℤ) ≤
-    22*spatialDegree (nativeDeterminantValue p q r)+
-    293*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-
-    204*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-    439*((D.n0+D.n1:ℕ):ℤ)-405*(D.n3:ℤ):=by
+   1584*524288+228*(B.den.natDegree:ℤ) ≤
+    176*spatialDegree (nativeDeterminantValue p q r)+
+    2344*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-
+    1719*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
+    3512*((D.n0+D.n1:ℕ):ℤ)-3240*(D.n3:ℤ):=by
   rw[hth_sum,hdG,hdY] at hsum1
   linarith only[hsum1,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
  have hInt2:
-   396*524288-224*(B.den.natDegree:ℤ) ≤
-    44*spatialDegree (nativeDeterminantValue p q r)+
-    582*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-
-    207*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-    640*((D.n0+D.n1:ℕ):ℤ)-840*(D.n3:ℤ):=by
+   1584*524288+196*(B.den.natDegree:ℤ) ≤
+    176*spatialDegree (nativeDeterminantValue p q r)+
+    2328*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-
+    919*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
+    2560*((D.n0+D.n1:ℕ):ℤ)-3360*(D.n3:ℤ):=by
   rw[hth_sum,hdG,hdY] at hsum2
   linarith only[hsum2,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
  have hQ1:=Int.cast_le (R:=ℚ).mpr hInt1

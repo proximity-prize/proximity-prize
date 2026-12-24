@@ -59,32 +59,35 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
+  (charge:B6407LabelAlphabet.charge f<234000)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (hl:5242874≤ f.WF) (hu:BLarge0X42.shortBand f.WF f.k)
   (gap: ∀ P∈S,72501≤ G_val f.WF f.k (fits u P)):
-  S.card≤12756:=by
+  S.card≤12820:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
    Finset.mem_filter.mpr ⟨Finset.mem_univ _,scalar_order_three_fits f lift i h P (roots P hP)⟩
   have profile:=profile_room f.WF lo f.k (model_order_cap f) (fits u P₀) (many P₀ hP₀)
    (forced P₀ hP₀) (gap P₀ hP₀)
-  obtain ⟨Q,cert⟩:=capture (Or.inl rfl) f lo hi hl hu
-   ((scalar_mixed_le_five f lift).trans (by decide)) profile
-  have vanish (z:K) (_:z ∉ (∅ :Finset K)) (P:K[X]) (hP:P∈S):
+  obtain ⟨Q,E,cert⟩:=capture (Or.inl rfl) f lo hi hl hu
+   ((scalar_mixed_le_five f lift).trans (by decide)) charge profile
+  have vanish (z:K) (hz:z ∉ E) (P:K[X]) (hP:P∈S):
     BCHKSSubstitutionVanish.triEval Q z P=0:=by
    have onF:evalContact (evalZContact f.F z) P=0:=by
     rw[lift,evalZContact_cLiftZ]
     exact roots P hP
-   exact cert.roots z P (fits u P) (deg P hP) onF
+   exact cert.roots z hz P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+127673559*1<Fintype.card K:=by
+  have room:E.card+119055524*1<Fintype.card K:=by
    rw[BF64.card_ext3]
-   norm_num
-  exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
+   have he:=cert.exceptions
+   norm_num at he ⊢
+   omega
+  exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed E room S vanish).trans cert.degree
  ·rw[Finset.not_nonempty_iff_eq_empty.mp nonempty,Finset.card_empty]
   exact Nat.zero_le _
 end ProximityPrize.SubmissionBinaryLower.BLarge0X42
@@ -168,7 +171,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+85799701*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+85052752*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
@@ -256,7 +259,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+58803950*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+58046368*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans (cert.degree.trans (by decide))
@@ -282,6 +285,7 @@ local notation (priority := high) "X" => Polynomial.X
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
+  (charge:B6407LabelAlphabet.charge f<234000)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
@@ -289,7 +293,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 72501 else 79501)≤ G_val f.WF f.k (fits u P)):
   S.card≤16000:=by
  by_cases h0:BLarge0X42.shortBand f.WF f.k
- ·exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)
+ ·exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi charge S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)
  by_cases h1:f.WF<5557874
  ·exact (BLarge1X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
  exact (BLarge2X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)

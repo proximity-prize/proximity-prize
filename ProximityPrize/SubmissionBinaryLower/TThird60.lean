@@ -258,62 +258,47 @@ variable {i b v k r e w g a d u z n y c:ℤ}
 section
 lemma puh0 (st:Site i b v k r e w) (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k)
   (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zl : -(k-r+w)≤d∨k-r+w≤d) (hl : -2≤y)
-  (tw : -((k-r+w+e)%4)≤y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*d+85*i-36*b-46*v+5*y:=by
+  (tw : -((k-r+w+e)%4)≤y) (sep : -1≤d) :
+  0≤11*k+11*r-5*e-3*w-10*g+6*d+25*i+3*b-26*v+4*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
  grind -ring
-lemma puh1 (st:Site i b v k r e w) (ge:4≤g) (dv8:g%8=0) (sep : -1≤d) (ve:v=1 → e=1)
-  (gr:g≤r) (hl : -2≤y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*d+85*i-36*b-46*v+5*y:=by
+lemma puh1 (st:Site i b v k r e w) (ge:4≤g) (dv16:g%16=0) (sep : -1≤d) (ve:v=1 → e=1)
+  (gr:g≤r) (hl : -2≤y) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) :
+  0≤11*k+11*r-5*e-3*w-10*g+6*d+25*i+3*b-26*v+4*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma puh2 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (ve:v=1 → e=1)
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have g16:16≤g:=by omega
+ by_contra! bad
+ have lim:g=16∨g=32:=by omega
+ rcases lim with rfl|rfl<;>omega
+lemma puh2 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv16:g%16=0) (ve:v=1 → e=1)
   (vr:v=1 → 2≤r) (kn:k=r-w) (lg:g-d≤r+i)
-  (tn:4*((e+a+2*g-w-r)/4)≤e+y∨4*((2*e+2*g-r-i+1)/8)≤e+y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*d+85*i-36*b-46*v+5*y:=by
+  (tn:4*((e+a+2*g-w-r)/4)≤e+y∨4*((2*e+2*g-r-i+1)/8)≤e+y) (dn:0≤d) :
+  0≤11*k+11*r-5*e-3*w-10*g+6*d+25*i+3*b-26*v+4*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have ere:e≤r:=by omega
+ have re:e≤r:=by omega
  have ia:i≤1:=by omega
- have ex0:0≤a-a%2:=by omega
- have ex1:8≤g:=by omega
+ have g16:16≤g:=by omega
  by_contra! bad
- by_cases bc0:(2*e+2*g-r-i+1)/8-2*(g/8)≤-1
- ·by_cases bc1:(r-e)/2≤1<;>omega
- have bc1:(r-e)/2≤0:=by omega
- by_cases bc2:k≤0<;>omega
-lemma puh3 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (sep : -1≤d)
+ have rr:r≤5:=by omega
+ interval_cases r<;>first | omega | (by_cases hv:v=1<;>omega)
+lemma puh3 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv16:g%16=0) (sep : -1≤d)
   (va:v=1 → a=1) (wm:w=2*g+a-r) (wp:5*w≤4*g+4*r-2*e+5*i+2) (hl : -2≤y)
-  (tw : -((k-r+w+e)%4)≤y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*d+85*i-36*b-46*v+5*y:=by
+  (tw : -((k-r+w+e)%4)≤y) (wv:w≤2*r+i-4*v) :
+  0≤11*k+11*r-5*e-3*w-10*g+6*d+25*i+3*b-26*v+4*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have ere:e≤r:=by omega
+ have re:e≤r:=by omega
  have ia:i≤1:=by omega
- have ex0:0≤a-a%2:=by omega
- have ex1:8≤g:=by omega
+ have g16:16≤g:=by omega
  by_contra! bad
- by_cases bc0:3*r-2*g-e≤-2
- ·by_cases bc1:i≤0
-  ·by_cases hv:v=1
-   ·have:=va hv;omega
-   ·omega
-  ·by_cases hv:v=1
-   ·have:=va hv;omega
-   ·by_cases hg1:g/8≤1
-    ·by_cases hre:(r-e)/2≤2 <;> omega
-    ·omega
- have bc1:3≤(r-e)/2:=by omega
- by_cases bc2:(g)/8≤1
- ·by_cases bc3:(k-r+w+e)/4≤2
-  ·have bc4:2≤(k-r+w+e)/4:=by omega
-   by_cases bc5:v≤0<;>omega
-  by_cases bc4:k≤7<;>omega
- by_cases bc3:3*r-2*g-e≤0
- ·have bc4:11≤k:=by omega
-  by_cases bc5:(g)/8≤2
-  ·by_cases bc6:w≤21<;>omega
-  by_cases bc6:r≤16<;>omega
- have bc4:6≤(r-e)/2:=by omega
- by_cases bc5:(g)/8≤2<;>omega
+ have gz:g=16:=by omega
+ subst g
+ have lim:11≤r∧r≤12∧a≤1:=by omega
+ obtain ⟨rlo,rhi,ahi⟩:=lim
+ interval_cases r<;>interval_cases a<;>first | omega | (by_cases kn:k≤10<;>omega)
 end
 section
 lemma pll0 (st:Site i b v k r e w)
@@ -481,7 +466,7 @@ theorem frf3 (ft:Frame 3 0 i b v k r e w g a z u n D) :
  exact pf33 st an ge dv8 sep wm wv wp
 theorem fruh (ft:Frame j 0 i b v k r e w g a z u n D) (hj:4≤j) (hl : -2≤y) (t : -((e+u)%4)≤y)
   (near:u=0 → 4*((e+n)/4)≤e+y) :
-  0≤18*k+21*r-9*e-6*w-17*g+12*D+85*i-36*b-46*v+5*y:=by
+  0≤11*k+11*r-5*e-3*w-10*g+6*D+25*i+3*b-26*v+4*y:=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  have dv16:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ hj) gd
  have dv8:g%8=0:=by omega
@@ -491,14 +476,14 @@ theorem fruh (ft:Frame j 0 i b v k r e w g a z u n D) (hj:4≤j) (hl : -2≤y) (
  have sep : -1≤D:=by omega
  have tw : -((k-r+w+e)%4)≤y:=by omega
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·exact puh0 st g0 wi zero z3 zl hl tw
+ ·exact puh0 st g0 wi zero z3 zl hl tw sep
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact puh1 st ge dv8 sep ve gr hl
+ ·exact puh1 st ge dv16 sep ve gr hl far fd
  ·have tn:4*((e+a+2*g-w-r)/4)≤e+y∨4*((2*e+2*g-r-i+1)/8)≤e+y:=by
    have h:=near un
    omega
-  exact puh2 st an ge dv8 ve vr kn lg tn
- exact puh3 st an ge dv8 sep va wm wp hl tw
+  exact puh2 st an ge dv16 ve vr kn lg tn (by omega)
+ exact puh3 st an ge dv16 sep va wm wp hl tw wv
 theorem frzh (ft:Frame j 0 i b v k r e w g a z u n D) (hj:4≤j) (t:(e+u)%4≤1) :
   0≤30*k+51*r-21*e-18*w-30*g+30*D+100*i-100*v:=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
@@ -550,83 +535,82 @@ section
 lemma pu30 (st:Site i b v k r e w) (an:0≤a) (ll : -2≤d∧(d<0 → (k-r+w)%4=2)) (g0:g=0)
   (wi:w≤r+i) (zero:w<0 → -w≤k) (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zd:z%8=0)
   (ord:2*u=z+k-r+w) (hl : -2≤y) (h0:u%4=0 → 0≤y) :
-  0≤120*k+115*r-45*e-80*w-59*g+26*d+400*i-92*b-276*v+6*(a-a%2)+19*(g-g%16)+88*y:=by
+  0≤55*k+53*r-21*e-36*w-28*g+13*d+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
  grind -ring
 lemma pu31 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0)
   (dl : -2≤d ∧ -((k-r+w)%4)≤d) (wf:w≤r+i∨w=2*g+a-r) (gr:g≤r) (wc:w≤2*r+i) (zz:z=0)
-  (ord:2*u=z+k-r+w) (hl : -2≤y) (hs:g=8 → 0<u → u%4=1 → 0≤y) :
-  0≤120*k+115*r-45*e-80*w-59*g+26*d+400*i-92*b-276*v+6*(a-a%2)+19*(g-g%16)+88*y:=by
+  (ord:2*u=z+k-r+w) (hl : -2≤y) (hs:g=8 → 0<u → u%4=1 → 0≤y) (ve:v=1 → e=1) (h1:u%4=0 → -1≤y) :
+  0≤55*k+53*r-21*e-36*w-28*g+13*d+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have g8:8≤g:=by clear * - ge dv8;omega
- have cg:g%16≤8:=by clear * - dv8;omega
- have az:0≤a-a%2:=by clear * - an;omega
- have re:e≤r:=by clear * - er rn eu;omega
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
+ have g8:8≤g:=by omega
+ have cg:g%16≤8:=by omega
  have lb:=dl.1
  by_contra! bad
- have one:g=8:=by
-  clear * - bad ge g8 dv8 cg az lb ii iv vn bi bn so k0 rn re eu en gr wc hl;omega
+ have gz:g=8:=by
+  clear * - bad g8 cg dv8 az lb an eu en ii iv bi bn vn so rn gr wf wc hl;omega
  subst g
- have r0:8≤r∧r≤9:=by
-  clear * - bad az lb hl ii iv vn bi bn so k0 rn eu en gr wc wf an;omega
- obtain ⟨lo,hi⟩:=r0
+ have rhi:r≤9:=by
+  clear * - bad az lb an eu en ii iv bi bn vn so rn gr wf wc hl;omega
  subst z
- have iu:i=0:=by
-  clear * - bad az lb hl ii iv vn bi bn so k0 rn eu en gr wc wf an;omega
- subst i
- have uu:1≤u∧u≤10:=by
-  clear * - bad az lb hl iv vn bi bn so k0 rn eu en gr wc wf an ord;omega
- obtain ⟨up,uu⟩:=uu
- have y0:y<0:=by clear * - bad az lb iv vn bi bn so k0 rn eu en gr wc wf an;omega
- have hm:u%4≠1:=fun h => (not_le.mpr y0) (hs rfl up h)
- clear hs
- interval_cases r<;>first | omega | (interval_cases u<;>first | omega | (by_cases hv:v=0<;>omega))
+ have ub:0≤u∧u≤12:=by omega
+ obtain ⟨ulo,uhi⟩:=ub
+ interval_cases r<;>interval_cases u<;>omega
 lemma pu32 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (kn:k=r-w)
-  (lg:g-d≤r+i) (nv:a+2*g-w-r≤2*n∨2*g-r-i≤4*n) (hn:n-2≤y∧(4≤n → 3≤y)) :
-  0≤120*k+115*r-45*e-80*w-59*g+26*d+400*i-92*b-276*v+6*(a-a%2)+19*(g-g%16)+88*y:=by
+  (lg:g-d≤r+i) (nv:a+2*g-w-r≤2*n∨2*g-r-i≤4*n) (hn:n-2≤y∧(4≤n → 3≤y)) (dn:0≤d) (np:0<n) (vr:v=1 → 2≤r) (ve:v=1 → e=1) :
+  0≤55*k+53*r-21*e-36*w-28*g+13*d+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have ere:e≤r:=by omega
+ have re:e≤r:=by omega
  have ia:i≤1:=by omega
- have ex0:0≤a-a%2:=by omega
- have ex1:8≤g:=by omega
- have ex2:g%16≤8:=by omega
+ have az:0≤a-a%2:=by omega
+ have g8:8≤g:=by omega
+ have cg:g%16≤8:=by omega
  by_contra! bad
- have bc0:(g)/8≤1:=by omega
- have bc1:k≤1:=by omega
- by_cases bc2:v≤0<;>omega
+ have lim:g=8∧r≤2:=by omega
+ obtain ⟨rfl,rhi⟩:=lim
+ have nn:4≤n:=by omega
+ have yy:=hn.2 nn
+ interval_cases r<;>first | omega | (by_cases hv:v=1<;>omega)
 lemma pu33 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0)
   (dl : -2≤d ∧ -((k-r+w)%4)≤d) (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v)
   (wp:5*w≤4*g+4*r-2*e+5*i+2) (zz:z=0) (ord:2*u=z+k-r+w) (hl : -2≤y)
-  (h1:u%4=0 → -1≤y) (hs:g=8 → 0<u → u%4=1 → 0≤y) :
-  0≤120*k+115*r-45*e-80*w-59*g+26*d+400*i-92*b-276*v+6*(a-a%2)+19*(g-g%16)+88*y:=by
+  (h1:u%4=0 → -1≤y) (hs:g=8 → 0<u → u%4=1 → 0≤y) (va:v=1 → a=1) (ve:v=1 → e=1) :
+  0≤55*k+53*r-21*e-36*w-28*g+13*d+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have g8:8≤g:=by clear * - ge dv8;omega
- have cg:g%16≤8:=by clear * - dv8;omega
- have az:0≤a-a%2:=by clear * - an;omega
- have re:e≤r:=by clear * - er rn eu;omega
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
+ have g8:8≤g:=by omega
+ have cg:g%16≤8:=by omega
  have lb:=dl.1
  by_contra! bad
- have ms:g=8∨g=16∨g=24∨g=32∨g=40:=by
-  clear * - bad ge g8 dv8 cg az lb hl ii iv vn bi bn so k0 rn eu en wm wv an;omega
+ have ms:g=8∨g=16∨g=24∨g=32:=by
+  clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl g8 dv8 cg;omega
+ have vu:v≤1:=by omega
  subst z
- rcases ms with rfl|rfl|rfl|rfl|rfl
- ·have bu:3≤u∧u≤6:=by
-   clear * - bad az lb hl ii iv vn bi bn so k0 rn eu en wm wv an wp ord;omega
-  obtain ⟨bu,cu⟩:=bu
-  have rr:5≤r∧r≤8:=by
-   clear * - bad az lb hl ii iv vn bi bn so k0 rn eu en wm wv an wp;omega
-  obtain ⟨lo,hi⟩:=rr
-  interval_cases u<;>first | omega | (interval_cases r<;>first | omega | (by_cases hv:v=0<;>omega))
- ·have hr:r=11:=by
-   clear * - bad az lb hl ii iv vn bi bn so k0 rn eu en wm wv an wp;omega
-  subst r
-  first | omega | grind -ring
- ·have hr:16≤r∧r≤17:=by
-   clear * - bad az lb hl ii iv vn bi bn so k0 rn eu en wm wv an wp;omega
-  obtain ⟨lo,hi⟩:=hr
-  interval_cases r<;>first | omega | grind -ring
- ·clear * - bad az lb hl ii iv vn bi bn so k0 rn eu en wm wv an wp;omega
- ·clear * - bad az lb hl ii iv vn bi bn so k0 rn eu en wm wv an wp;omega
+ rcases ms with rfl|rfl|rfl|rfl
+ ·have rr:5≤r∧r≤8∧a≤6:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>first | omega | (interval_cases v<;>first | omega | (by_cases uu:u≤4<;>first | omega | (by_cases h5:u≤5<;>omega)))))
+ ·have rr:10≤r∧r≤13∧a≤4:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:15≤r∧r≤17∧a≤3:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:21≤r∧r≤22∧a≤1:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
 end
 section
 lemma pz30 (st:Site i b v k r e w) (an:0≤a) (ll : -2≤d∧(d<0 → (k-r+w)%4=2)) (g0:g=0)
@@ -696,7 +680,7 @@ end
 section
 variable {D:ℤ} {j l:ℕ}
 theorem fru3 (ft:Frame 3 1 i b v k r e w g a z u n D) (hp:HPass g u n y) :
-  0≤120*k+115*r-45*e-80*w-59*g+26*(2*D)+400*i-92*b-276*v+6*(a-a%2)+19*(g-g%16)+88*y:=by
+  0≤55*k+53*r-21*e-36*w-28*g+13*(2*D)+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  simp only[pow_zero,pow_one,one_mul] at ord cs
  have dv8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
@@ -709,11 +693,11 @@ theorem fru3 (ft:Frame 3 1 i b v k r e w g a z u n D) (hp:HPass g u n y) :
  ·have h0:=h0z g0
   exact pu30 st an ll g0 wi zero z3 zd ord hl h0
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact pu31 st an ge dv8 dl wf gr wc zz ord hl hs
+ ·exact pu31 st an ge dv8 dl wf gr wc zz ord hl hs ve h1
  ·have nv:a+2*g-w-r≤2*n∨2*g-r-i≤4*n:=by omega
   have hn:=hnu un np
-  exact pu32 st an ge dv8 kn lg nv hn
- exact pu33 st an ge dv8 dl wm wv wp zz ord hl h1 hs
+  exact pu32 st an ge dv8 kn lg nv hn (by omega) np vr ve
+ exact pu33 st an ge dv8 dl wm wv wp zz ord hl h1 hs va ve
 theorem frz3 (ft:Frame 3 1 i b v k r e w g a z u n D) (hf:HFlat g z u n (2*D)) :
   0≤146*k+52*r-18*e-50*w-72*g+48*(2*D)+396*i-124*b-196*v+4*(a-a%2)+36*(g-g%16):=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft

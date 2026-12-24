@@ -25,7 +25,7 @@ theorem short_native60 {D:KerD45Data} (S:KerD45Syzygy D)
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
   {H:L[X]} (hn:H≠0) (eq:z43_rhs D=z43_lhs D*H)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤h+2097176)
-  (small:D.n1+h≤300000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3)
+  (small:D.n1+h≤317000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3)
   (triples:(z43_sites D 3).card=D.n3) (hit:∀ x∈z43_sites D 3,16≤H.rootMultiplicity x)
   (i:I)
   (case1:(D.k i=1∧H.rootMultiplicity (z43_node i)=0)∨
@@ -133,7 +133,7 @@ open B6443Zero
 private theorem bad60 (j k:ℕ) (lo:5≤k) (hi:k<8) (dj:2^k∣j) (cl:z43clean 1 j):2^k+64≤j:=by
  obtain ⟨_,w,_,e,g,_⟩:=cl
  interval_cases k<;>norm_num at dj ⊢<;>omega
-theorem jet60 [IsAlgClosed F]
+theorem jet60 [IsAlgClosed F] (price:JointPrice62 F)
   (M a H W:F[X]) (μ:F) (s₀ s:Finset F) (t h:ℕ)
   (mn:M≠0) (hn:H≠0) (nn:μ≠0)
   (lin: ∀ i,M.coeff i≠0 → ∃ k:ℕ,i=2^k)
@@ -143,8 +143,8 @@ theorem jet60 [IsAlgClosed F]
   (dirty:hasseD 2 (M*(H*z43_poly s)).derivative (H*z43_poly s).derivative=0 →
     ∀ x∈s,x∉R→4≤(H*z43_poly s).rootMultiplicity x)
   (split:M=linear η low6+(linear η high6)^(2^8))
-  (deg:M.natDegree=2097152) (small:s.card+h≤300000)
-  (room:3*t+8*s₀.card+16*s.card+8*h<M.natDegree+64*v)
+  (deg:M.natDegree=2097152) (small:s.card+h≤317000)
+  (room:5*t+16*s₀.card+33*s.card+16*h<2*M.natDegree+156*v)
   (exc:Finset F) (eCount:exc.card=ex)
   (two:2*s.card+2*ex+16*v+4*off≤2*(s.filter fun x=>H.rootMultiplicity x=0).card+h)
   (strong:hasseD 2 (M*(H*z43_poly s)).derivative (H*z43_poly s).derivative=0→
@@ -165,7 +165,7 @@ theorem jet60 [IsAlgClosed F]
    z43clean (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x))
   (other: ∀ x ∉ s,H.rootMultiplicity x=0 →
    z43other (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x)):
-  2*s.card+2*ex+16*v+4*off≤7180+h∨93*s.card+32*(2*ex+16*v+4*off)≤35*h:=by
+  2*s.card+2*ex+16*v+4*off≤4550+h∨93*s.card+32*(2*ex+16*v+4*off)≤35*h:=by
  let clean:=s.filter fun x=> H.rootMultiplicity x=0
  let B:=H*z43_poly s
  let J:=(M*B).derivative
@@ -231,7 +231,7 @@ theorem jet60 [IsAlgClosed F]
   omega
  push Not at some
  have disAll:Disjoint (s ∪ exc) triples:=Finset.disjoint_union_left.mpr ⟨dis,sepTriple⟩
- have paid:=finish_jet60 η M B J B.derivative μ split deg jn mn nn h s R triples exc sepExc disAll
+ have paid:=finish_jet60 price η M B J B.derivative μ split deg jn mn nn h s R triples exc sepExc disAll
   outside away pay4 bn rfl pay3 bd small (twice_der47 B) eq some hit (dirty (some 1 (by decide))) first
  rcases paid with none|paid
  ·have nx:x∈R:=by
@@ -488,7 +488,7 @@ theorem split60:Ndom.map ι =
   rw[e] at h
   simpa using h
  rw[split6,Polynomial.map_add,Polynomial.map_pow,map,map]
-theorem z45_global {D:KerD45Data} (S:KerD45Syzygy D)
+theorem z45_global (price:JointPrice62 L) {D:KerD45Data} (S:KerD45Syzygy D)
   (mid:D.gj 1=0) (cap: ∀ i,D.k i≤3)
   (R T:E)
   (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
@@ -496,10 +496,10 @@ theorem z45_global {D:KerD45Data} (S:KerD45Syzygy D)
   (outside:Finset L) (common: ∀ x∈outside,(∀ i:I,ι (BinaryIRSProfile.domain i)≠x) ∧
    ((D.gj 2).map ι).eval x=0∧((D.gj 0).map ι).eval x=0)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤ h+2097176)
-  (low:D.n1+h≤300000)
-  (room:3*(D.W_F-5242874)+8*D.n0+16*D.n1+8*h<2097152+64*D.n3)
+  (low:D.n1+h≤317000)
+  (room:5*(D.W_F-5242874)+16*D.n0+33*D.n1+16*h<2*2097152+156*D.n3)
   (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3):
-  2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤7180+h ∨
+  2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤4550+h ∨
    93*D.n1+32*(2*nativeExceptional D+16*D.n3+4*outside.card)≤35*h:=by
  obtain ⟨H,hn,eq⟩:=z43_construct S mid cap R T normal
  have deg:H.natDegree≤ h:=by
@@ -654,7 +654,7 @@ theorem z45_global {D:KerD45Data} (S:KerD45Syzygy D)
    obtain ⟨i,_,e⟩:=Finset.mem_map.mp mem
    exact none i e
   exact z43_away_not_mem none D 3 mem
- have bd:=jet60 (Ndom.map ι) ((D.gj 2).map ι) H (z43W D) (ι (Ndom.coeff 1))
+ have bd:=jet60 price (Ndom.map ι) ((D.gj 2).map ι) H (z43W D) (ι (Ndom.coeff 1))
   (z43_sites D 0) (z43_sites D 1) (D.W_F-5242874) h z43_mn hn nn' z43_linear md' deg (z43_t D)
   _ (simple_sites D H) (nativeExceptional D) D.n3 outside.card dirty split60 z43_M
   (by rw[z43_first];exact low) (by rw[z43_zero,z43_first,z43_M];exact room)
