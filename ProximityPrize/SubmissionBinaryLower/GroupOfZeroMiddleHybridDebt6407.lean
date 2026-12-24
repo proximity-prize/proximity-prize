@@ -22,13 +22,14 @@ noncomputable def classCount {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (c
 def classOrder:Fin 6→ℕ:= ![0,1,1,2,2,3]
 def classMiss (p:Plan):Fin 6→ℕ:= ![0,p.r,p.u,p.b,p.v,0]
 def classPrimary (p:Plan):Fin 6→ℕ:=
- ![p.base,p.base+p.r,p.base+p.u,p.base+p.b,p.base+p.v,p.base+p.b+p.boost]
+ ![p.base+4*p.tilt,p.base+2*p.tilt+p.r,p.base+2*p.tilt+p.u,
+   p.base+p.b,p.base+p.v,p.base+p.b+p.boost]
 theorem classify_site {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I)
   (cap:f.k i≤3):
   classOrder (pointClass f i)=f.k i∧classMiss p (pointClass f i)=missed p f i ∧
    classPrimary p (pointClass f i)=primary p f i:=by
  interval_cases v:f.k i<;>by_cases e:exceptional f i <;>
-  simp[pointClass,classOrder,classMiss,classPrimary,primary,missed,v,e,add_assoc]
+  norm_num[pointClass,classOrder,classMiss,classPrimary,primary,missed,v,e,add_assoc]
 private theorem sum_fibers {J M:Type} [Fintype J] [Semiring M] (classes:J→ Fin 6) (g:Fin 6→ M):
   (∑ i,g (classes i))=∑ c,((Finset.univ.filter fun i=> classes i=c).card:M)*g c:=by
  classical

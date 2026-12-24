@@ -947,10 +947,10 @@ local notation (priority := high) "X" => Polynomial.X
 structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  lower:5242874≤ f.WF
  upper:f.WF<5872020
- weightCap:f.WF≤5641478
+ weightCap:f.WF≤5643250
  seed:wYZ q f.F≤1902
  height:mixed q f.F≤42*q
- charge:B6407LabelAlphabet.charge f<237600
+ charge:B6407LabelAlphabet.charge f<241200
 theorem gap_native (D:KerD45Data):
   G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
  unfold G_val
@@ -982,8 +982,8 @@ structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
  density:2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az
  orderCap: ∀ i,d.D.k i≤3
  weightHi:d.D.W_F≤5570086+2*d.D.n3
- n3Cap:d.D.n3≤79200
- degreeHi:d.D.W_F≤5641478
+ n3Cap:d.D.n3≤80400
+ degreeHi:d.D.W_F≤5643250
 theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
   (low:Az.card<1483005) (gap:G_val f.WF f.k Az<72501)
@@ -1004,12 +1004,12 @@ theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   simp only[Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
   have cap:=kcap i
   omega
- have n3cap:d.D.n3≤79200:=by
+ have n3cap:d.D.n3≤80400:=by
   have a:=window.charge
   unfold B6407LabelAlphabet.charge at a
   omega
  have hi:=weight_from_shell d.D low' gp
- have degHi:d.D.W_F≤5641478:=d.weight.symm ▸ window.weightCap
+ have degHi:d.D.W_F≤5643250:=d.weight.symm ▸ window.weightCap
  exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,hi,n3cap,degHi⟩
 theorem native_plane_or_escape (D:KerD45Data)
   (detLoad:3*D.W_F-8*wY+1<2*(∑ i:I,detOrd (D.k i)))
@@ -1053,7 +1053,7 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- degreeHi:d.D.W_F≤5641478
+ degreeHi:d.D.W_F≤5643250
  orderCap: ∀ i,d.D.k i≤3
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExactP0Weight

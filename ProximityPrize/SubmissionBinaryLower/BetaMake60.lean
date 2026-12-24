@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.BetaPoint60
+import ProximityPrize.SubmissionBinaryLower.BetaExterior63
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -24,7 +24,7 @@ set_option maxHeartbeats 3000000
 theorem Hard.map {p q:Prop} (h:Hard l a u θ ρ p) (f:p→q):
  Hard l a u θ ρ q:=
  ⟨h.A,h.par,fun b c d e=>f (h.stand b c d e),h.fast,h.slow,
-  fun b c d e=>f (h.tip b c d e),h.second,h.odd,fun b c d e=>f (h.plus b c d e),h.third,h.more⟩
+  fun b c d e=>f (h.tip b c d e),h.second,h.odd,fun b c d e=>f (h.plus b c d e),h.third,h.more,fun b c d e=>f (h.higher b c d e)⟩
 private theorem dmid (B:BetaNodeOrders 2 a H ρ τ y θ γ u)
   (ht:τ=4) (hD:8*a+20*ρ-8*τ=4) (odd:a%2=1):1≤ H:=by
  have ha:=B.leading_nonnegative
@@ -52,6 +52,7 @@ theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
  (hL:0≤betaNodeL k a ρ τ) (h0:k=0→1≤betaNodeL k a ρ τ)
  (h3:k=3→6≤betaNodeL k a ρ τ) (s3:k=3→a=1) (hi3:k=3→2≤ H)
  (one:k=1→betaD a ρ τ= -8→a+1≤H)
+ (contact:Contact64 x V a H ρ τ y)
  (D:Tape A T) (hl:l≤4→l=D.j)
  (R:0<τ→Ready x A T V W J a ρ τ y θ)
  (fl:l≤4→Floor60 l (zz a ρ τ y) (tt θ τ y) (D.fee x))
@@ -68,7 +69,7 @@ theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
  have it:2*tt θ τ y=a+H+y:=by unfold tt;omega
  have pol:=node_polar48 B
  refine ⟨by omega,ha,ht,it,inn,mnn,g1,g2,fun _=>B.source_order,fun _=>B.middle_lower,
-  B.middle_high,?_,?_,?_,?_,by omega,fl,?_,by omega,by omega,?_,by omega,?_,?_,fun _=>⟨θ,γ,u,B⟩,by omega⟩
+  B.middle_high,?_,?_,?_,?_,by omega,by omega,fl,?_,by omega,by omega,?_,by omega,?_,?_,by omega,fun _=>⟨θ,γ,u,B⟩,by omega,?_⟩
  ·intro h
   subst k
   have n:=h0 rfl
@@ -149,3 +150,12 @@ theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
   have d:=u.parity.1 (by unfold zz;omega)
   unfold zz at d
   omega
+
+ ·intro le big
+  rw[hl le]
+  have hb:=B.middle_lower
+  have y1:=hy (by omega)
+  have cost:-12≤8*a+20*ρ-8*τ:=by
+   interval_cases k <;>
+    norm_num[betaNodeL,betaNodeIndicator,betaD] at hL h0 h3 <;>omega
+  exact (R (by omega)).law64 D contact ha (by omega) big (by omega) cost (by omega)

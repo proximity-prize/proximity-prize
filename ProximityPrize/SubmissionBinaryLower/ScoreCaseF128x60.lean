@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.PriceSiteF128y60
+import ProximityPrize.SubmissionBinaryLower.StationaryF128Bound64
+import ProximityPrize.SubmissionBinaryLower.StableGuard63
 import ProximityPrize.SubmissionBinaryLower.Strong53
 
 
@@ -395,11 +396,14 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 36000000
 set_option maxRecDepth 6600
 variable {x:ℕ→ℚ} {z back:ℚ}
-theorem caseF128x60 {P:ℤ} (hp:128≤P) (short41b:1000*x 1+1289*(2*x 4+x 5)≤309384512+1209*x 6) (extra:unpaid63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
+theorem caseF128x60 {P:ℤ} (hp:128≤P) (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
   (w:Witness53 .f P 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
   unfold wall1RowI qDegree uDegree yDegree at ri
   unfold lossE at le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have fine64:=band.fine hp
+  have mark0:=prices ⟨32703153,1351701,-29139949,6711650,7858924,-4773312,-2588584,0,2485638,50,0,5000000000,-5634475,20,372970,0,138088⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact stF128range0x64 hp⟩
+  norm_num[Line53.total,Line53.offset] at mark0
   have pp:128≤(P:ℚ):=by exact_mod_cast hp
   have mn:4*((x 18-x 19)/2)+2*128≤x 15-2*x 19:=by linarith only[pp,band.mn]
   have p0:=prices ⟨222552560,109817879,-415363707,93639859,114042044,-96854764,-36799570,0,35389610,27503659,0,5000000000,-80476446,20,5283145,0,1996190⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact siteF128x0x60 hp⟩
@@ -408,35 +412,31 @@ theorem caseF128x60 {P:ℤ} (hp:128≤P) (short41b:1000*x 1+1289*(2*x 4+x 5)≤3
   norm_num[Line53.total,Line53.offset] at p1
   have p2:=prices ⟨220248125,177328338,-412225163,91945610,114167921,-206112891,-36814070,0,33897631,0,0,5000002400,-78498751,320,5232379,0,1972661⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact siteF128x2x60 hp⟩
   norm_num[Line53.total,Line53.offset] at p2
-  have morep1:=prices ⟨6303629368,4733421882,-15039093880,3383300220,4147641493,-5840605311,-1327324355,0,1289531002,3312955932,0,2960,-2927359912,2120,191274374,0,72727795⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rF128y60p1 hp⟩
-  norm_num[Line53.total,Line53.offset] at morep1
-  have crs3:=extra.1
-  have endcross:=extra.2
   simp only[Fee53] at fee
   rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
   · rw[max_eq_left cut] at fee
     constructor
-    · linarith only[b.n0,b.s,b.p10,b.p9,b.p11,b.n3,b.short39,b.p15,b.p17,fee,band.cc,b.p8,p0,mn,band.cap,pp]
-    · linarith only[p0,b.p11,mn,fee,b.p15,b.n0,b.p10,b.p9,b.s,b.p8,band.cc,b.n1,band.cap,b.short39,b.p17,pp]
-    · linarith only[b.n3,band.cc,b.n1,b.p9,b.p16,fee,b.p15,b.op1,b.s,mn,b.p11,band.cap,b.p17,p1,b.r0,b.p10,b.n0,pp]
-    · linarith only[band.cc,band.cap,morep1,b.p14,b.p17,b.p9,mn,b.p8,b.p11,b.p15,b.short39,b.n0,b.n3,fee,b.p10,pp]
-    · linarith only[band.cap,band.cc,b.p10,b.n0,b.n1,b.p17,b.op1,b.s,fee,b.p11,b.p15,p0,b.p9,b.n3,mn,b.p8,pp]
-    · linarith only[crs3,b.r0,b.n1,fee,b.p15,p1,b.p16,band.cc,b.p10,b.p9,b.p8,b.p11,b.cor,b.n0,band.cap,mn,p0,pp]
-    · linarith only[b.p17,b.p16,fee,b.r0,p1,band.cc,b.p11,band.cap,b.p15,b.n3,mn,b.s,p0,b.p9,b.op1,b.p10,b.n0,pp]
-    · linarith only[fee,p0,b.p10,band.cap,band.cc,b.p11,b.p8,mn,b.n3,b.short39,b.p9,b.s,b.p17,b.p15,b.n0,pp]
-    · linarith only[b.p14,fee,b.n1,b.p9,p1,band.cap,b.p11,b.n3,band.cc,b.p16,b.n0,p2,mn,b.op1,b.r0,b.p17,pp]
-    · linarith only[b.n3,b.op1,fee,b.p9,band.cc,b.p11,b.p17,b.r0,b.p16,b.n0,b.p14,b.hz,b.n1,mn,p2,pp]
-    · linarith only[band.cc,mn,b.p11,b.p17,band.cap,b.p9,b.p10,b.p8,b.op1,b.n1,b.p15,b.n0,fee,p0,p2,b.hz,pp]
-  rw[max_eq_right cut] at fee
-  constructor
-  · linarith only[band.cap,fee,b.s,mn,b.p11,b.n3,b.p15,band.cc,cut,p0,b.p8,b.op1,b.p10,b.n0,b.p9,b.hz,pp]
-  · linarith only[band.cap,b.p10,b.short39,b.n0,b.n1,mn,b.s,b.p9,b.p15,b.p17,fee,b.p11,band.cc,p0,b.p8,pp]
-  · linarith only[b.p16,b.p9,b.n1,b.p15,b.op1,b.n0,b.s,b.n3,p1,b.p11,b.p8,fee,mn,b.r0,b.p10,band.cap,band.cc,pp]
-  · linarith only[b.n3,b.short39,morep1,mn,b.p14,cut,b.p15,b.p11,b.p8,b.n0,band.cc,b.p9,b.p10,band.cap,fee,pp]
-  · linarith only[b.n3,b.p15,b.p9,band.cc,morep1,b.n1,band.cap,b.p8,b.n0,cut,b.op1,b.p10,b.p11,fee,b.p14,mn,pp]
-  · linarith only[cut,b.p15,p1,band.cc,b.s,b.n1,fee,mn,band.cap,crs3,b.p9,endcross,b.p10,b.p8,b.p11,b.n0,pp]
-  · linarith only[b.p10,b.p15,p1,p0,b.p8,b.s,mn,b.op1,b.p11,b.p9,band.cap,b.n3,fee,cut,band.cc,b.n0,pp]
-  · linarith only[b.p8,fee,p0,b.op1,b.p15,mn,b.p11,b.s,band.cap,b.n0,band.cc,b.p9,b.p10,b.n3,b.hz,cut,pp]
-  · linarith only[mn,cut,fee,band.cc,b.n1,b.n0,band.cap,b.op1,b.p11,b.p17,b.p8,b.n3,p1,p2,b.p9,pp]
-  · linarith only[b.n3,fee,b.n1,b.p10,p2,b.p17,cut,b.n0,b.p15,mn,b.p8,b.p11,b.short39,band.cc,pp]
-  · linarith only[b.p8,b.p11,fee,b.op1,band.cc,b.p15,b.n0,cut,b.p9,mn,b.p10,b.n1,p2,b.p14,b.hz,pp]
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,p0,p2,fee,gate.short41b]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,p0,p2,fee,gate.short63]
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,p0,p1,p2,fee,gate.cross3]
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,p0,p2,fee,gate.short41b]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,p0,p1,p2,fee,gate.cross3]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,p0,p1,p2,fee,gate.cross3]
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,p0,p1,p2,fee,gate.cross3]
+    · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,mn,band.cap,band.cc,pp,p0,fee,gate.short63,fine64,mark0]
+    · linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,pp,mn,band.cap,band.cc,p0,p1,p2,fee,gate.cross3]
+    · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,pp,mn,band.cap,band.cc,p0,p2,fee,gate.short41b]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,p0,p2,fee,gate.short63]
+  · rw[max_eq_right cut] at fee
+    constructor
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,p0,p2,fee,cut,gate.short41b]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,p0,p2,fee,cut,gate.short63]
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,p0,p1,p2,fee,cut,gate.cross3]
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,p0,p2,fee,cut,gate.short41b]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,p0,p1,p2,fee,cut,gate.cross3]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,p0,p1,p2,fee,cut,gate.cross3]
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,p0,p1,p2,fee,cut,gate.cross3]
+    · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,pp,p0,fee,cut,gate.short63,fine64,mark0]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p17,pp,mn,band.cap,band.cc,p0,p1,p2,fee,cut,gate.cross3]
+    · linarith only[b.n0,b.n3,b.p8,b.p10,b.p11,b.p15,b.p17,pp,mn,band.cap,band.cc,p0,p2,fee,cut,gate.short41b]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,p0,p2,fee,cut,gate.short63]

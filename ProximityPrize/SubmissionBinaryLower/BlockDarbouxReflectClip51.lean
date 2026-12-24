@@ -131,7 +131,7 @@ theorem toll {i:Fin 2} {d g t c:ℕ}
   (cd:d+c=q.D)
   (e:g+2*(q.M-24*i.val)*b+4*i.val*jWt w H δ+t ≤
    full q z+8*i.val+2*(q.M-32*i.val)*d):
-  g+4*i.val*(q.W+3*q.D)+(if i.val=0 then 94 else 78)*c+t≤
+  g+4*i.val*(q.W+3*q.D)+76*c+t≤
     2*q.L+12*q.D+4*z+8:=by
   have eq:=(a.caps 0 0).2.2.1
   obtain ⟨wt,me,de,ws,wr,wv,bw,ev⟩:=a
@@ -149,7 +149,7 @@ theorem loss {P B:K[X]} {c n:ℕ} (md:m.natDegree≤ w)
   (hi:high n (vals (upper q w H z δ r m h' f') u (revTag w y)
    (V(revTag w y) (R51 h' f')) (value51 h' f' d (revTag w y)) i))
   (pn:P≠0):
-  P.natDegree+4*i.val*(q.W+3*q.D)+(if i.val=0 then 94 else 78)*c+n≤
+  P.natDegree+4*i.val*(q.W+3*q.D)+76*c+n≤
     2*q.L+12*q.D+4*z+8:=by
   have e:=transfer N a v md rd.le u y dy i
   rw[←pow_mul'] at e
@@ -201,7 +201,7 @@ open Move51
 variable {q:Layout} {w H b z δ:ℕ} {r m:K[X]} {h' f':BiPoly K}
 variable (a:Span q w H b z δ) (v:View w (H+δ) h f h' f')
 def tilt44 (q:Layout) (z:ℕ):=2*q.L+12*q.D+4*z+8
-def cut44 (q:Layout) (c S T:ℕ) (i:Fin 2):=4*i.val*(q.W+3*q.D)+(if i.val=0 then 94 else 78)*c+2*(S-4*i.val*T)
+def cut44 (q:Layout) (c S T:ℕ) (i:Fin 2):=4*i.val*(q.W+3*q.D)+76*c+2*(S-4*i.val*T)
 def orders44 (F:Box K M) (h' f':BiPoly K) (d:Hasse E) (u:M) (x:E) (S T:ℕ):=
   ∀i:Fin 2,high (2*(S-4*i.val*T))
    (vals F u x (V(x) (R51 h' f')) (value51 h' f' d x) i)

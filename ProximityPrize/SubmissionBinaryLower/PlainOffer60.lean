@@ -76,7 +76,7 @@ theorem plan60 (D:KerD45Data) (tag:K→ RatK)
      (1:K[X]).natDegree (1:K[X]).natDegree δ:=
    ⟨by omega,mm,dd,by omega,rr,ww,bw,view.even⟩
   have tn:a (1:K[X])≠0:=Polynomial.map_ne_zero (one_ne_zero: (1:K[X])≠0)
-  obtain ⟨W,wd,valid⟩:=(reserve44' NL span view F R (1:K[X]) m).add (Layout.pad54 Q tn)
+  obtain ⟨W,wd,valid⟩:=(reserve44' NL span view F R (1:K[X]) m).add (Layout.pad54 Q tn pc)
   have td:(a (1:K[X])).natDegree=(1:K[X]).natDegree:=natDegree_map ι
   rw[td] at wd
   let V:Submodule K (Q.space K):=Q.projSub W
@@ -110,17 +110,17 @@ theorem plans60 (D:KerD45Data) (tag:K→ RatK)
   (bw:(1:K[X]).natDegree≤1048575+0)
   (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
   (funds:Funds44 (cost D) (1:K[X]).natDegree (1:K[X]).natDegree 0)
-  (e:E₀+4432480=4*1048575+cost D)
-  (s:65017040+8*E₀≤ S₀+Debt) (sd:Debt≤90000)
-  (tr:7387100+2*E₀+Debt≤ T+157280) (tmax:T≤12000000)
+  (e:E₀+3*1477780=4*1048575+cost D+5540)
+  (s:64978000+8*E₀≤ S₀+Debt) (sd:Debt≤90000)
+  (tr:7377820+2*E₀+Debt≤ T+161000) (tmax:T≤12000000)
   (tax:Funds44.scheme52 (cost D) (1:K[X]).natDegree (1:K[X]).natDegree
-   0 δ S₀ T E₀ (P₀.cost+R₀.cost) (P₁.cost+R₁.cost))
+   0 δ S₀ T E₀ 0 (P₀.cost+R₀.cost) (P₁.cost+R₁.cost))
   (pay₀:
      ∀y∈U,earns44 P₀ R₀ D.f1 D.f0 h' f' (1:K[X]) (1:K[X]) (1:K[X]) dL (tag y)
        (1048575+0) ((1:K[X]).natDegree+(1:K[X]).natDegree) (1:K[X]).natDegree S₀ T)
   (pay₁:
      ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (1:K[X]) (1:K[X]) (1:K[X]) dL (tag y)
-       (1048575+0) ((1:K[X]).natDegree+(1:K[X]).natDegree) (1:K[X]).natDegree (S₀+T-(7387100+2*E₀)) T):
+       (1048575+0) ((1:K[X]).natDegree+(1:K[X]).natDegree) (1:K[X]).natDegree (S₀+T-(7377820+2*E₀)) T):
   ∃ V:Finset RatK,V⊆U.image tag∧(U.image tag).card≤V.card ∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
   rcases funds.offers de e s sd tr tax with a|b

@@ -26,7 +26,7 @@ structure Test (x:F) (A T V W J:Q) (z t b:ℤ):Prop where
  jf:Ge x J 2
  wf:W=V+(A+J)
  bound:∀ n:ℤ,Ge x V n→Ge x (W^2+T*V) (min b (max 0 (-z)+b+n))
- tp:0< t
+ tp:0≤ t
  bp:0≤ b
 variable {A T V W J R U:FractionRing F[X]} {z t b:ℤ}
 theorem Ge.sum (v:Ge x f i) (w:Ge x g j):Ge x (f+g) (min i j):=

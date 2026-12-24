@@ -31,6 +31,7 @@ def Tag.zero:Tag→Bool
  | _=>true
 def Tag.limit (c:Tag) (b d m:ℤ):ℤ:=match c with
  | .ea => (m+b/4-d)/2
+ | .eight => m+7
  | _ => 0
 structure ULow (x y u z l:ℤ):Prop where
  a: -(u%2)≤l
@@ -73,8 +74,33 @@ structure Choice (enabled:Bool) (g h x y u z R T:Q) (n d m:ℤ) (c:Tag) (v l:Q):
  lc:deg l≤c.limit (n+2097152) d m
  point:∀ t:F,Pick c (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z)
   (ord t R) (ord t T) (ord t v) (ord t l)
+ pb:c=.pb→deg v≤2*deg T+max (deg x+deg g-deg u) (m+deg h-deg g)
+def cap63 (c:Tag) (flag:Bool) (b d:ℤ):ℤ:=match c with
+ | .four => if flag then max 0 ((b-4*d+28)/16) else 0
+ | _ => 0
+def detail63 (c:Tag) (flag:Bool) (g h x y u z v w:ℤ):Prop:=match c with
+ | .eight => u%4=0 ∧ z%4=0
+ | .four => u%4=0 ∧ z%4=0 ∧
+    (if flag then MixOrd (g/4) (h/4) (x/4) (y/4) (u/4) (z/4) w
+     else g%8=0 ∧ x%8=0 ∧ y%8=0 ∧ ULow (x/4) (y/4) (u/4) (z/4) w)
+ | .ha => if flag then ULow (x/2) (y/2) (u/2) (z/2) w
+    else u%4=0 ∧ g-z+x-2*((x/2)%2)≤v ∧ g-z+y-2*((y/2)%2)≤v ∧ g-2*((z/2)%2)≤v
+ | _ => True
+def detail64 (c:Tag) (flag active:Bool) (g h x y u z v l w:ℤ):Prop:=match c with
+ | .eight => u%4=0 ∧ z%4=0 ∧
+    (if active then g-g%8≤l ∧
+      (if flag then MixOrd (g/4) (h/4) (x/4) (y/4) (u/4) (z/4) w
+       else (x+u)%8=0 ∧ g-z-4*((x/4)%2)≤l ∧ g-z+y-x-4*((y/4)%2)≤l)
+     else g%8=0)
+ | _ => detail63 c flag g h x y u z v w
+def Auxiliary63 (c:Tag) (g h x y u z v l:Q) (n d:ℤ):Prop:=
+ ∃ (flag active:Bool) (w:Q),w≠0 ∧ deg w≤cap63 c flag (n+2097152) d ∧
+  ∀ t:F,detail64 c flag active (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z) (ord t v) (ord t l) (ord t w)
+theorem plain63 {c:Tag} {g h x y u z v l:Q} {n d:ℤ}
+ (ne:c≠.four ∧ c≠.eight ∧ c≠.ha):Auxiliary63 c g h x y u z v l n d:=by
+ refine ⟨false,false,1,one_ne_zero,?_,?_⟩<;>cases c<;>simp_all [cap63,detail64,detail63,spatialDegree]
 def Chosen (enabled:Bool) (g h x y u z R T:Q) (n d m:ℤ):Prop:=
- ∃ c v l,Choice enabled g h x y u z R T n d m c v l
+ ∃ c v l,Auxiliary63 c g h x y u z v l n d ∧ Choice enabled g h x y u z R T n d m c v l
 variable {g h x y u z:FractionRing F[X]}
 theorem Quad.here (r:Quad g h x y u z) (t:F):
  Orders t g h x y u z (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z):=

@@ -29,10 +29,9 @@ set_option maxHeartbeats 2000000
 open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
 theorem move_core_cap48 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
   (input:NativeInputs A r)
-  (low:D.n0+D.n1≤18746)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310202242+1195*(D.n3:ℤ))
-  (short41b:1000*((D.W_F:ℤ)-5242874)+1289*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309384512+1209*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312344919+1142*(D.n3:ℤ))
+  (low:D.n0+D.n1≤18600)
+  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310710000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312890000+1145*(D.n3:ℤ))
   (bad:¬CrossObjective6430 D) (zero:A.secondPhi B=0) (moved:∀data:A.TerminalData B r,TSupport51 data cut (T₀^2*U) T₀)
   (degree:U.natDegree≤cut.natDegree)
   (ix sl:ℕ) (e:JetRoof48 D ix) (si:sl ≤ ix)
@@ -42,7 +41,7 @@ theorem move_core_cap48 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
   (hm:spatialDegree (nativeDeterminantValue p q r)+4*(ix:ℤ)+(sl:ℤ)+5≤2*((D.W_F:ℤ)-5242874))
   (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
    1107703*(D.n3:ℤ)-74453*((denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(B6407H16Total.nativeExceptional D:ℤ)<286898000000)
+   33295*(B6407H16Total.nativeExceptional D:ℤ)<287500000000)
   :
   Account60 D cut T₀ U ix:=by
  have no:¬ terminalPrices (terminalCoordinates A B r)
@@ -66,22 +65,22 @@ theorem move_core_cap48 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
    apply (Int.cast_le (R:=ℚ)).mp
    push_cast at h₃ ⊢
    linarith only[h₃]
- obtain ⟨cor,extra,_,proof⟩:=(terminal_move_reduction47 cut (T₀^2*U) T₀ tn cn (mul_ne_zero (pow_ne_zero _ tn) un) moved input zero short39 short41b (unpaid_of_cross63 A B r bad) tight42).resolve_left no
+ obtain ⟨cor,extra,_,proof⟩:=(terminal_move_reduction47 cut (T₀^2*U) T₀ tn cn (mul_ne_zero (pow_ne_zero _ tn) un) moved input zero short39 tight42 (by by_contra h;exact bad (eighth_or_paid64 A B r h))).resolve_left no
  have cheap:evenObjective47 (terminalCoordinates A B r)
-   ((denominator (D.gj 2)).natDegree:ℚ)<285167 :=
+   ((denominator (D.gj 2)).natDegree:ℚ)<285609 :=
   lt_of_not_ge (fun g => no (Or.inr (Or.inr g)))
  obtain ⟨data⟩:=A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
   input.Tn zero input.norm input.width
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1310*(2*x 4+x 5)≤310202242+1195*x 6:=by
+        1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤312344919+1142*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
@@ -108,7 +107,7 @@ theorem move_core_cap48 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
    by simp only[terminalCoordinates];have xx:=Int.cast_le (R:=ℚ) |>.mpr hm;push_cast at xx ⊢;exact xx,
    by positivity,proof⟩
  have cross3:1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
-   1101832*(D.n3:ℤ)-109671*((denominator (D.gj 2)).natDegree:ℤ)<276925000000:=by
+   1101832*(D.n3:ℤ)-109671*((denominator (D.gj 2)).natDegree:ℤ)<277380000000:=by
   by_contra! h
   apply bad
   unfold CrossObjective6430
@@ -118,7 +117,6 @@ theorem move_core_cap48 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
   linarith only[h,ee]
  have spend:=spend60 (x:=terminalCoordinates A B r)
    (z:=((denominator (D.gj 2)).natDegree:ℚ))
-   (terminal_short41b63 (A:=A) (B:=B) (r:=r) short41b) (unpaid_of_cross63 A B r bad)
    (by simp only[terminalCoordinates];exact_mod_cast low)
    (by simp only[terminalCoordinates];exact_mod_cast cross3) mv (by exact_mod_cast degree) extra
  simpa only [Account60,terminalCoordinates,Int.cast_sub,Int.cast_natCast,Int.cast_ofNat] using spend
@@ -172,9 +170,9 @@ theorem Spec47.ledger48 {s:KerD45Syzygy D} {wR:f.Rich}
   (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F)
   (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
    1107703*(D.n3:ℤ)-74453*((denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(B6407H16Total.nativeExceptional D:ℤ)<286898000000)
+   33295*(B6407H16Total.nativeExceptional D:ℤ)<287500000000)
   :Account60 D (p.r y) T₀ U ix:=by
- obtain ⟨u,v,w,R,T,A,B,input,sh,s41,tg,bad,zero,⟨data⟩⟩:=move_fit47 h
+ obtain ⟨u,v,w,R,T,A,B,input,sh,tg,bad,zero,⟨data⟩⟩:=move_fit47 h
  have un:U≠0:=left_ne_zero_of_mul (show U*V≠0 from hu ▸ j.hn y g.mem)
  have moved (d:A.TerminalData B w):TSupport51 d (p.r y) (T₀^2*U) T₀:=by
   apply a.support47 b input d g flat c tp.tn cp hu cv du
@@ -185,11 +183,11 @@ theorem Spec47.ledger48 {s:KerD45Syzygy D} {wR:f.Rich}
  let sl:=HeightSlack47 D ix
  obtain ⟨la,lb⟩:=step48 _ _ _ _ ha hb
  have det:=det_cap input data ix sl la lb
- exact move_core_cap48 _ _ _ g.rn tp.tn un input (by have:=h.weighted52.2.1;omega) sh s41 tg bad zero moved
+ exact move_core_cap48 _ _ _ g.rn tp.tn un input (by have:=h.weighted52.2.1;omega) sh tg bad zero moved
   degree ix sl e (min_le_left _ _) ht la lb det tail
 theorem priceG60:UnitPriceG60:=by
  intro D s h
- obtain ⟨p,q,r,R,T,A,B,input,sh,s41,tg,bad,zero,⟨data⟩⟩:=move_fit47 h.1
+ obtain ⟨p,q,r,R,T,A,B,input,sh,tg,bad,zero,⟨data⟩⟩:=move_fit47 h.1
  have moved (d:A.TerminalData B r):TSupport51 d 1 (1^2*1) 1:=by
   intro x m kind site pr
   left
@@ -199,7 +197,7 @@ theorem priceG60:UnitPriceG60:=by
  have det:=det_cap input data _ _ la lb
  have ht:=(move_core47 (D:=D) (T₀:=1) (by simp))
  exact (move_core_cap48 _ _ _ one_ne_zero one_ne_zero one_ne_zero input
-  (by have:=h.1.weighted52.2.1;omega) sh s41 tg bad zero moved
+  (by have:=h.1.weighted52.2.1;omega) sh tg bad zero moved
   le_rfl 0 _ e (min_le_left _ _) ht la lb det h.2).paid
 end Pencil
 end LinearJet
@@ -307,8 +305,8 @@ theorem close_side48 (price:Equiv.LayerPrice48) (finance:LinearJet.Pencil.Fundin
   (stable49:∃nn:ℕ,∀ z∈W,∀ d:NativeAt g z (P z) (Az z),
    (B6407ScaledShearPullback.denominator (d.D.gj 2)).natDegree=nn)
   (side:((∀z∈W,Labels47 g P Az (@GTame47) z) ∧
-    rate=1700000000000000000∧cap=5648000000000000000) ∨
-   ((∀z∈W,Labels47 g P Az (@AbInput47) z)∧rate=280000000000000000∧cap=5648000000000000000)):
+    rate=1700000000000000000∧cap=5929000000000000000) ∨
+   ((∀z∈W,Labels47 g P Az (@AbInput47) z)∧rate=280000000000000000∧cap=5929000000000000000)):
   FamilyPayment u₀ u₁ q W P Az (cap*q):=by
  obtain ⟨A,card,clean⟩:=N47.clean47 g win.lower win.weightCap
  let T:=W \ A
@@ -341,21 +339,21 @@ theorem close_side48 (price:Equiv.LayerPrice48) (finance:LinearJet.Pencil.Fundin
  obtain ⟨B,hb,hside⟩:=reserve a p rate
   (al.imp (fun g=>⟨fun z h=>g.1 z (sub h),g.2⟩) (fun g=>⟨fun z h=>g.1 z (sub h),g.2⟩))
  obtain ⟨r,ch⟩:=v.choose_anchor47 _ wd hq u a pa B hb
- obtain ⟨M,subm,d,ok⟩:=r.admitMoveLoss47 hq wd ch
+ obtain ⟨M,subm,d,ok⟩:=r.admit hq wd ch
  have wu:M⊆U:=fun z h=>(r.good z (subm h)).mem
  have ws:M⊆W:=(wu.trans sub).trans t
  have cut:W.card≤ M.card+1000000000000:=by have:=r.loss;omega
  have pay {D F:Finset K} (sb:D⊆M)
    (e:F.card≤D.card+1335000000000000000+1000000000000)
    (pool:(D.image r.tag47).card≤90000010000):
-   FamilyPayment u₀ u₁ q F P Az (1366000000000000000*q):=by
+   FamilyPayment u₀ u₁ q F P Az (1647000000000000000*q):=by
   have h:=r.pool60 a hq (fun z hz=>bad z (t (sub hz))) ch (fun y hy=>ok y (sb hy)) pool
   apply small_payment47
   clear * - h e hq
   rcases hq with rfl|rfl<;>omega
  rcases hside with ⟨gs,rg⟩|⟨az,ra⟩
- ·have bc:cap=5648000000000000000:=by rcases side with h|h<;>omega
-  rw[bc,show 5648000000000000000*q=4282000000000000000*q+1366000000000000000*q by omega]
+ ·have bc:cap=5929000000000000000:=by rcases side with h|h<;>omega
+  rw[bc,show 5929000000000000000*q=4282000000000000000*q+1647000000000000000*q by omega]
   by_cases sz:6≤ M.card
   case neg=>
    apply small_payment47
@@ -365,8 +363,8 @@ theorem close_side48 (price:Equiv.LayerPrice48) (finance:LinearJet.Pencil.Fundin
   refine combine47 ew pE (pay (sb.trans Finset.sdiff_subset) ?_ pool)
   have:=Finset.card_sdiff_add_card_eq_card ew
   omega
- ·have bc:cap=5648000000000000000:=by rcases side with h|h<;>omega
-  rw[bc,show 5648000000000000000*q=4282000000000000000*q+1366000000000000000*q by omega]
+ ·have bc:cap=5929000000000000000:=by rcases side with h|h<;>omega
+  rw[bc,show 5929000000000000000*q=4282000000000000000*q+1647000000000000000*q by omega]
   by_cases sz:6≤ M.card
   case neg=>
    apply small_payment47
@@ -390,6 +388,6 @@ theorem close_main47:Close47:=by
  intro u₀ u₁ q hq g win S P Az _ gap52 ⟨nn,stable⟩ bad W sub large cap side
  rcases side with ⟨gl,rfl⟩|⟨ab,rfl⟩
  ·exact close_side48 (@Sphere47.layered51 LinearJet.Pencil.priceG60) live_finance48 hq win
-   1700000000000000000 5648000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inl ⟨gl,rfl,rfl⟩)
+   1700000000000000000 5929000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inl ⟨gl,rfl,rfl⟩)
  ·exact close_side48 (@Sphere47.layered51 LinearJet.Pencil.priceG60) live_finance48 hq win
-   280000000000000000 5648000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inr ⟨ab,rfl,rfl⟩)
+   280000000000000000 5929000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inr ⟨ab,rfl,rfl⟩)

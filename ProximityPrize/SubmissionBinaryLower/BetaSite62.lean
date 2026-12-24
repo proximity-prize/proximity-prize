@@ -80,6 +80,7 @@ structure Hard (j:ℕ) (a z t φ:ℤ) (mark:Prop):Prop where
  plus:3≤ j→2≤a→3≤ t→3≤ t+ root1 z t→mark
  third:j=3→ root2 z t≤ -2→2≤ t→(if 0≤ t+ root2 z t then-root2 z t else (t- root2 z t)/2-1)≤φ
  more:4≤ j→t+ root2 z t<0→(t+ root2 z t)%4=0
+ higher:4≤ j→2≤a→3≤ t→3≤ t+ root2 z t→mark
 theorem Test.hard (C:Test x A T V W J z t b) (D:Tape A T) (a:ℤ)
  (b1:1≤a→1≤ b) (b2:2≤a→3≤ b) (b3:z<0→3*a≥2*t+3→t+2≤ b):
  Hard D.j a z t (D.fee x) (Ge x (∂ V) 1):=by
@@ -98,7 +99,7 @@ theorem Test.hard (C:Test x A T V W J z t b) (D:Tape A T) (a:ℤ)
    have q:=fl.sz (by omega)
    unfold root2 root1;omega)
  refine ⟨?_,fun h=>C.par (D.az h),?_,?_,?_,?_,?_,fun h=>(stage2 (by omega)).par (D.rz h),
-  ?_,?_,fun h=>(stage3 (by omega)).par (D.uz h)⟩
+  ?_,?_,fun h=>(stage3 (by omega)).par (D.uz h),?_⟩
  ·intro h hz he
   rw[D.f0 h]
   exact C.logarithm (D.a h) hz (he.imp_left b1)
@@ -125,6 +126,23 @@ theorem Test.hard (C:Test x A T V W J z t b) (D:Tape A T) (a:ℤ)
  ·intro h hz ht
   rw[D.f3 h]
   exact (stage3 h.ge).last (D.u h) hz ht
+ ·intro h ha ht hz
+  have u:=(stage3 (by omega)).mark (D.uz h) (by omega) (b2 ha)
+  rwa [rationalDerivative_add,rationalDerivative_add,D.az (by omega),D.rz (by omega),add_zero,add_zero] at u
+def levelBudget64 (a ρ τ y t:ℤ):ℤ:=
+ min ((3*a+1)/2) (min ((4*a+3*y+4*ρ+1)/2) (t+4*τ-y-max 0 (-(a+y+ρ-2*τ))))
+def fee64 (z t b:ℤ):ℤ:=min 0 ((min b (t+min z 0)+1)/2-1)-z
+structure Law64 (l:ℕ) (a H ρ τ y t φ:ℤ):Prop where
+ zero:l=0→fee64 (a+y+ρ-2*τ) t (levelBudget64 a ρ τ y t)≤φ
+ one:l=1→a+y+ρ-2*τ<0→min (levelBudget64 a ρ τ y t-1) t-(a+y+ρ-2*τ)-t≤φ
+ two:l=2→fee64 (root1 (a+y+ρ-2*τ) t) t (levelBudget64 a ρ τ y t)≤φ
+ three:l=3→fee64 (root2 (a+y+ρ-2*τ) t) t (levelBudget64 a ρ τ y t)≤φ
+ cap:2≤l→a<4*(2*τ-ρ-y)→a-H-y<2*(2*τ-ρ-y)→8*a+20*ρ-8*τ+12*y<4*a→
+  4*(levelBudget64 a ρ τ y t-1-t)≤8*a+20*ρ-8*τ+12*y
+ stop3:3≤l→a<4*(2*τ-ρ-y)→a-H-y<2*(2*τ-ρ-y)→8*a+20*ρ-8*τ+12*y<4*a→
+  8*a+20*ρ-8*τ+12*y<8→3≤levelBudget64 a ρ τ y t→3≤t→3≤t+root1 (a+y+ρ-2*τ) t→False
+ stop:4≤l→a<4*(2*τ-ρ-y)→a-H-y<2*(2*τ-ρ-y)→8*a+20*ρ-8*τ+12*y<4*a→
+  8*a+20*ρ-8*τ+12*y<8→3≤levelBudget64 a ρ τ y t→3≤t→3≤t+root2 (a+y+ρ-2*τ) t→False
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
@@ -171,6 +189,14 @@ structure Site (k l:ℕ) (a H ρ τ y t φ i m:ℤ):Prop where
   (τ=2→8*a+20*ρ-8*τ=4→1≤H)∧
   (τ=4→a=2→ρ=1→H≠0)∧
   (τ=4→a=4→ρ=0→H≠6)
+ extra:k=4→
+  (τ=1→8*a+20*ρ-8*τ=4→H≠0)∧
+  (τ=2→8*a+20*ρ-8*τ=8→a=8→H≠0)∧
+  (8*a+20*ρ-8*τ=0→τ=0→a=0)∧
+  (8*a+20*ρ-8*τ=0→a=H→2≤l→l≤4→8≤τ→3≤a→False)∧
+  (8*a+20*ρ-8*τ=0→a=H→3≤l→l≤4→τ=32→a=2→False)∧
+  (l=0→8*a+20*ρ-8*τ=0→8≤τ→0<a→a+y+ρ-2*τ<0→
+    -(a+y+ρ-2*τ)≤φ∨t+(a+y+ρ-2*τ)≤2*(φ+(a+y+ρ-2*τ)+1))
  fl:l≤4→Floor60 l (a+y+ρ-2*τ) t φ
  hit:k=1→τ=4→a=3→ρ=0→H=4→3≤ l→l≤4→1≤ m
  boost:k=4→τ=4→a=4→ρ=0→H=4→l≤2→2≤φ
@@ -182,9 +208,10 @@ structure Site (k l:ℕ) (a H ρ τ y t φ i m:ℤ):Prop where
    (τ=0→ρ<0→B6407NativePlace.BetaExteriorPoleClass a H ρ y)
  fresh:k=2→τ=4→a=2→ρ=1→H=1→l≤2→l=0∧2≤φ
  fresh1:k=1→τ=8→a=1→ρ=3→H=0→False
- orders63:k≤3→∃ θ γ u:ℤ,B6407NativePlace.BetaNodeOrders k a H ρ τ y θ γ u
- extHard63:k=4→l≤4→4≤τ→8*a+20*ρ-8*τ=0→0<t→
-  Hard l a (a+y+ρ-2*τ) t φ True
+ boost63:k=4→l=1→τ=8→a=8→ρ=0→H=8→8≤φ
+ node63:k≤3→∃ θ γ u:ℤ,B6407NativePlace.BetaNodeOrders k a H ρ τ y θ γ u
+ outsideFour64:k=4→l=0→τ=4→a=5→ρ=0→H=1→0≤φ
+ law64:l≤4→8≤τ→Law64 l a H ρ τ y t φ
 end
 section
 structure Mix where
@@ -226,9 +253,10 @@ structure Bounds (W A R H Y₀ S U C B:ℤ):Prop where
  hb:B≤0
  alt:A+4*R≤W-4∨3*A+8*R+S-8*U≤3*W-8
 def low (small:Bool):Rate:=
- ⟨6966190,3431185,3627474,848757,if small then 75498 else 150996,101349,if small then 366357 else 732714⟩
-def tall:Rate:=⟨6927126,3404929,3588514,864759,148240,114671,814926⟩
-def cross:Rate:=⟨8602448,4300472,4273580,524716,0,0,0⟩
+ ⟨6872758,3373011,3992945,872902,if small then 69876 else 139752,124143,if small then 293490 else 586980⟩
+def tall:Rate:=⟨7132034,3528588,3865898,818063,150354,72489,910372⟩
+def eight62:Rate:=⟨6907481,3392191,3594175,871237,146630,120513,734600⟩
+def cross:Rate:=⟨8629452,4314024,4291900,526312,0,0,0⟩
 def Total (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
  ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
   ∀ (p:Mix) (r:Rate),Check p r h l→

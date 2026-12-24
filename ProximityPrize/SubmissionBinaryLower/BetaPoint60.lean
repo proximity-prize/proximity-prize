@@ -22,7 +22,7 @@ local notation "I" => BinaryIRSProfile.Index
 variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
 variable {d:NativeFlatBetaData S p q r} {g:K}
 def Ready (x:L) (A T V W J:G) (a ρ τ y θ:ℤ):Prop:=
- ∀ b:ℤ,0< tt θ τ y→0≤ b→2*b-1≤3*a→2*b-1≤4*a+3*y+4*ρ→
+ ∀ b:ℤ,0≤ tt θ τ y→0≤ b→2*b-1≤3*a→2*b-1≤4*a+3*y+4*ρ→
   max 0 (-zz a ρ τ y)+b≤θ→0≤y→2≤a+ρ+6*τ→
   Test x A T V W J (zz a ρ τ y) (tt θ τ y) b
 theorem ready (c:g^4=Ndom.coeff 1) (qn:q≠0) (x:L)
@@ -56,17 +56,6 @@ theorem Ready.hard (h:Ready x A T V W J a ρ τ y θ)
  have c:Test x A T V W J (zz a ρ τ y) (tt θ τ y) b:=by
   unfold betaD at eq
   unfold tt at tp
-  apply h b tp<;>first | omega | (dsimp only[b,zz];omega)
- apply c.hard
- all_goals unfold betaD at eq;unfold tt at tp;dsimp only[b,zz,tt];omega
-theorem Ready.exterior63 (h:Ready x A T V W J a ρ τ y θ)
- (D₁:Tape A T) (hy:y=0) (ht:4≤τ) (ha:0≤a) (tp:0< tt θ τ y)
- (eq:betaD a ρ τ=0):
- Hard D₁.j a (zz a ρ τ y) (tt θ τ y) (D₁.fee x) (Ge x (∂ V) 1):=by
- let b:=min ((3*a+1)/2) (min ((4*a+3*y+4*ρ+1)/2) (θ-max 0 (-zz a ρ τ y)))
- have c:Test x A T V W J (zz a ρ τ y) (tt θ τ y) b:=by
-  unfold betaD at eq
-  unfold tt at tp
-  apply h b tp<;>first | omega | (dsimp only[b,zz];omega)
+  apply h b tp.le<;>first | omega | (dsimp only[b,zz];omega)
  apply c.hard
  all_goals unfold betaD at eq;unfold tt at tp;dsimp only[b,zz,tt];omega

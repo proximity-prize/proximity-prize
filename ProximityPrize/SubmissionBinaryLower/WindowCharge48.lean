@@ -19,11 +19,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 abbrev coreBudget6430 (q:ℕ):=
- 5659000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q
+ 5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem window_charge6430 (window:ResidualWindow f):
-  exceptionalCount f+3*(three f).card≤237599:=by
+  exceptionalCount f+3*(three f).card≤241199:=by
  let B:=Finset.univ.filter (fun i:I=> f.k i=2)
  have eq:=Finset.card_filter_add_card_filter_not (s:=B) (B6407LabelFibre.exceptional f)
  have e:B.filter (B6407LabelFibre.exceptional f)=B6407LabelAlphabet.exceptions f:=by
@@ -35,5 +35,5 @@ theorem window_charge6430 (window:ResidualWindow f):
  rw[e,r] at eq
  have he:exceptionalCount f=B.card-(regular f).card:=rfl
  have h:=window.charge
- change (B6407LabelAlphabet.exceptions f).card+3*(three f).card<237600 at h
+ change (B6407LabelAlphabet.exceptions f).card+3*(three f).card<241200 at h
  omega

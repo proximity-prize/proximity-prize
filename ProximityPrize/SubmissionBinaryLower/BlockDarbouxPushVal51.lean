@@ -93,7 +93,8 @@ structure Tier (w t:ℕ) (g B:L[X][X]) where
   low:2*d+14≤ e
   high:e≤2*d+15
   dm:d≤8
-  bg:(e=2*d+15→ d*w+543400≤ G)
+  /-- When the top coefficient is present, retain the exact weight inequality. -/
+  bg:(e=2*d+15→ 2*(d*w)+2*w≤2*G+3*t)
   ge:2*G+3*(4*w+t)+w≤ J+2
   le:J+1≤2*G+3*(4*w+t)+w
   lead:d*w≤ G
@@ -117,7 +118,7 @@ theorem weight_min (g:L[X][X]) (w:ℕ):g.natDegree*w≤ wdegBi w g:=by
   exact (Nat.le_add_left _ _).trans (full_cap g w g.natDegree (leadingCoeff_ne_zero.mpr n))
 omit [CharP L 2] in
 theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
-  (wl:1048575≤ w) (tu:t≤336732):Nonempty (Tier w t g B):=by
+  (wl:1048575≤ w) (tu:t≤339402):Nonempty (Tier w t g B):=by
   let d:=max g.natDegree ((B.natDegree-14)/2)
   let e:=max B.natDegree (2*d+14)
   let z:=3*(4*w+t)+w

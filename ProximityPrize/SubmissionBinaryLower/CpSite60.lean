@@ -48,7 +48,7 @@ private theorem reduced54 (x:L) (p q:K[X]) (pn:p≠0) (qn:q≠0)
  simp only[Polynomial.map_mul,Polynomial.map_add,Polynomial.map_one,eval_add,
   eval_mul,eval_one,pr,qr,mul_zero,add_zero] at eq
  exact zero_ne_one eq
-theorem site {D:KerD45Data} {s:KerD45Syzygy D}
+theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0) (r:K[X])
@@ -57,11 +57,11 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) {c:Tag} {v l:G} (h:Pass A r c v l):
-  ∃ e m π₀:ℤ,Cell c (ord x (ext A.layer.next)) (ord x (ext (planeMap A.G)))
+  ∃ e m π₀:ℤ,ord x (ext (planeMap Ndom))=e∧Cell c (ord x (ext A.layer.next)) (ord x (ext (planeMap A.G)))
     (ord x (ext (planeMap (D.gj 2)))) (ord x (ext (planeMap (D.gj 1)))-e)
     (ord x (ext (planeMap A.Y))) m
     (ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x)
@@ -114,7 +114,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   ·rw[square_polar_order_locator x n]
    unfold alphaThreeCredit;split<;>decide
   rw[square_polar_order_locator_exterior x n,alphaThreeCredit_exterior D x n]
- refine ⟨e,m,piBound,⟨data,bs,g0,g1,node,par,le_max_left _ _,boost,h0,h1,he,
+ refine ⟨e,m,piBound,me,⟨data,bs,g0,g1,node,par,le_max_left _ _,boost,h0,h1,he,
   te,right41,one_regular39 A qn r p2 q2 r2 Rn x,sharp,sharper,
   by rw[extended_polynomial_order];positivity,
   reduced54 x _ _ (fun z=>Gn (by rw[z,map_zero,map_zero])) A.layer.den_ne (cop A),?_,?_,?_⟩⟩
@@ -166,3 +166,29 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   have pd:ord x (ext B.next)≤ord x (ext A.P):=by clear * - order pos;omega
   exact ⟨pd,ps,pe,pay Pn⟩
  rw[sub_add_cancel];exact h.atSite x
+
+theorem site {D:KerD45Data} {s:KerD45Syzygy D}
+  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0) (r:K[X])
+  (p2:p^2=(D.gj 2*D.gj 0).derivative)
+  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
+  (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
+  (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (cap:∀ i,D.k i≤3)
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) {c:Tag} {v l:G} (h:Pass A r c v l):
+  ∃ e m π₀:ℤ,Cell c (ord x (ext A.layer.next)) (ord x (ext (planeMap A.G)))
+    (ord x (ext (planeMap (D.gj 2)))) (ord x (ext (planeMap (D.gj 1)))-e)
+    (ord x (ext (planeMap A.Y))) m
+    (ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x)
+    (ord x (ext A.Q)) (-ord x (ext (nativeShiftedQuotient s q r)))
+    (ord x (ext R)) (ord x (ext T)) (ord x (ext (planeMap q)))
+    (ord x (ext (planeMap (A.secondG B)))) (ord x (ext (planeMap (alphaY (C A.eta) B.num B.den))))
+    (ord x (ext B.next)) (max 0 (-ord x (ext (A.secondPhi B)))) π₀
+    (ord x (ext (planeMap B.den))) (squarePolarAllowance D x) e (orderOneCredit D x)
+    (alphaThreeCredit D x) (ord x (ext (planeMap A.layer.den))) (ord x (ext A.P)) (ord x v) (ord x l):=by
+ obtain ⟨e,m,k,_,pr⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x h
+ exact ⟨e,m,k,pr⟩

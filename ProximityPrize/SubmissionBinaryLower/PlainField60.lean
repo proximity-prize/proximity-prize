@@ -40,25 +40,20 @@ namespace Plain60
 variable {U:Finset K} {P:K→ K[X]} {ℓ:ℕ} {s:KerD45Syzygy D}
 local notation "τ" => (fun y:K=>φ (P y))
 include N NL in
-theorem field60 {u:ℕ} (ul:u≤D.n0)
+theorem field60 {loss:ℕ} (sloss:loss≤D.n0)
  (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1201))
- (exactHits:∀y∈U,1477860≤(fitsProjective47 D (P y) (1*1) 1 \
-  (Finset.univ.filter fun i=>D.k i=0)).card+u+Tloss47 D 1)
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1281))
+ (strong:∀y∈U,1477780≤(fitsProjective47 D (P y) (1*1) 1 \
+  (Finset.univ.filter fun i=>D.k i=0)).card+loss+Tloss47 D 1)
  (many:59000000000≤U.card)
  (ok:Ready44 s 1 1 1 0 0 ℓ)
  (t:Twin s) (fc:t.C0.derivative=0)
- (pr:Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 D.n0 0 0):
+ (pr:Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 loss 0 0):
  ∃ (V:Finset RatK) (A a:BiPoly K) (_:Recovered d D.f1 D.f0 A a 1300 V)
     (k:Survey D 1 0 ((1:K[X]).natDegree-0) dL (a.map μ) (A.map μ)),
-    Joined60 D 1 1 1 u k.P k.Q:=by
- have strong:∀y∈U,1477860≤(fitsProjective47 D (P y) (1*1) 1 \
-  (Finset.univ.filter fun i=>D.k i=0)).card+D.n0+Tloss47 D 1:=by
-  intro y hy
-  have e:=exactHits _ hy
-  omega
+    Joined60 D 1 1 1 loss k.P k.Q:=by
  obtain ⟨V,sv,num,A,a,recov,ad,bd⟩:=recover60 N NL ct cap inj deg graph fits many ok
  obtain ⟨T,ts,n,tracked⟩:=recov.clean
  have taginj:=tagInj60 inj
@@ -80,7 +75,7 @@ theorem field60 {u:ℕ} (ul:u≤D.n0)
  have tu:=ok.funds.thi
  obtain ⟨c⟩:=tier_of gn (natDegree_map_le.trans ad) (natDegree_map_le.trans bd)
    (show 1048575≤1048575+0 from le_rfl)
-   (show cost D+2≤336732 from Nat.add_le_add_right tu 2)
+   (show cost D+2≤339402 from Nat.add_le_add_right tu 2)
  have qn (i:↥Y₀):S i≠0:=by rw[sn i];exact one_ne_zero
  have cp (i:↥Y₀):IsCoprime (R i) (S i):=by rw[sn i];exact isCoprime_one_right
  have pd (i:↥Y₀):(R i).natDegree≤1048575+0+(S i).natDegree:=
@@ -103,7 +98,7 @@ theorem field60 {u:ℕ} (ul:u≤D.n0)
  have bd':=c.bd.trans c.high
  rw[h] at ad' bd'
  obtain ⟨v⟩:=vert_of gn (Nat.eq_zero_of_le_zero ad') bd' (show 1048575≤1048575+0 from le_rfl)
-    (show cost D≤336732 from tu.trans (by decide))
+    (show cost D≤339402 from tu.trans (by decide))
  have sh':=v.assemble recov.jet.gn recov.rel qn cp pd (fun i=>(up i).2.1) sep
  have e:A.natDegree≤v.e:=(natDegree_map_eq_of_injective mi A).symm.trans_le v.bd
  have rn:=hres44 t ct recov e
@@ -119,12 +114,16 @@ theorem field60 {u:ℕ} (ul:u≤D.n0)
    exact ⟨1,one_dvd _,one_ne_zero,isCoprime_one_left,isCoprime_one_left⟩
  have hits (i:↥Y₀):hasHits D 1 (R i) (S i):=by
    exact shrink (c:=1) (q:=1) (B:=1*1) (A:=P i) D (one_mul _).symm (one_mul _).symm
-    isCoprime_one_left (strong i (ys i.property))
- have j:Joined60 D 1 1 1 u R S:=by
-   refine ⟨?_,?_,?_,?_,isCoprime_one_left⟩
+    isCoprime_one_left ((strong i (ys i.property)).trans (Nat.add_le_add_right (Nat.add_le_add_left sloss _) _))
+ have j:Joined60 D 1 1 1 loss R S:=by
+   have pole:∃G:L[X],G∣μ 1∧∀i,∃C₀ M:L[X],IsCoprime (μ 1) C₀∧IsCoprime (μ 1) M ∧
+      C₀^4*Push.form (D.f1.map μ) 4 (R i) (S i)=(μ 1)^4*G*M:=by
+     rw[map_one]
+     exact ⟨1,one_dvd _,fun i=>⟨1,Push.form (D.f1.map μ) 4 (R i) (S i),isCoprime_one_left,isCoprime_one_left,by simp⟩⟩
+   refine ⟨?_,?_,?_,?_,isCoprime_one_left,fun i j=>by rw[map_one];exact one_dvd _,pole⟩
    ·intro i
     have sig:=signalOne60 (c:=1) (q:=1) (B:=1*1) (A:=P i) (one_mul _).symm (one_mul _).symm
-      isCoprime_one_left (exactHits i (ys i.property))
+      isCoprime_one_left (strong i (ys i.property))
     simp only[wage,target_eq,marksLow_eq]
     exact sig
    ·intro i;rw[map_one];exact isCoprime_one_left

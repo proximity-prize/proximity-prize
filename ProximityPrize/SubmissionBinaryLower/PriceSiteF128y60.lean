@@ -5,25 +5,6 @@ section
 open B6407NativePlace
 set_option maxHeartbeats 2000000
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
-theorem zeros63 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
- (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨
- (T≤0∧k≤a-2*w) ∨
- (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16+5*e-15*a-20*(3+v-2*i)≤2*p) ∨
- (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16+5*e-15*a-20*(a+3-e-4*w)≤2*p) ∨
- (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16+5*e-15*a-20*(3*r-2*a+3-2*e)≤2*p) ∨
- (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16+5*e-15*a-10*(7*a-12*w-4*r+e+i+2)≤2*p) ∨
- (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16+5*e-15*a-20*(3*a-5*w-2*r+1)≤2*p):=by
- rcases h.fix with t|⟨t,_,g⟩
- ·right
-  by_cases sz:k≤a-2*w
-  ·exact .inl ⟨t,sz⟩
-  right
-  have l:=h.pay.litZ63 rfl (le_antisymm t h.pay.pole.1)
-  obtain ⟨d,hc⟩:=l.resolve_left sz
-  unfold Light54.Cost Light54.ZeroLimit63 at hc
-  simp only[max_def] at hc
-  split_ifs at hc<;>omega
- exact .inl ⟨t,g⟩
 theorem zeros60 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
  (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨
  (T≤0∧k≤a-2*w) ∨
@@ -56,9 +37,25 @@ theorem mains60 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w
  rcases h.fix with t|⟨t,_,g⟩
  ·right
   obtain ⟨l,extra⟩:=h.pay.litH (by have:=q.hi;have:=h.q.hH;omega) q.hw q.eq (le_antisymm t h.pay.pole.1)
-  unfold Light54.Cost Light54.HighLimit at l
+  unfold Light54.HighLimit at l
   simp only[max_def] at l
-  split at l<;>omega
+  split_ifs at l<;>omega
+ exact .inl ⟨t,g⟩
+theorem highCash64 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
+ (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨ (a≤1) ∨
+ (T≤0∧2≤a∧3*e+v-2*i≤2*r-w+1+e-a∧
+  5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(2*r-w+1+e-a)≤2*p) ∨
+ (T≤0∧2≤a∧2*r-w+1+e-a≤3*e+v-2*i∧
+  5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(3*e+v-2*i)≤2*p):=by
+ rcases h.fix with t|⟨t,_,g⟩
+ ·right
+  by_cases low:a≤1
+  ·exact .inl low
+  right
+  obtain ⟨l,_⟩:=h.pay.litH (by have:=q.hi;have:=h.q.hH;omega) q.hw q.eq (le_antisymm t h.pay.pole.1)
+  unfold Light54.HighLimit at l
+  simp only[max_def] at l
+  split_ifs at l<;>omega
  exact .inl ⟨t,g⟩
 end
 section

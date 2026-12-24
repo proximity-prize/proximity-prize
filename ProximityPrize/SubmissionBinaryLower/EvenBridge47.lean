@@ -733,8 +733,27 @@ theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
  by_cases sm:j=4
  ·subst j
   left
-  exact (row 74 (-11) 80 35 31 12 39 5 12 (by decide) (by decide)
-    (fun st=>by simpa only[sub_eq_add_neg,neg_mul] using AstraLog6430.evenSmall16 (P:=16) rfl st))
+  by_cases large:31000 ≤ yDegree (terminalCoordinates A B r)
+  ·right
+   refine ⟨large,?_⟩
+   exact row 10012 (-2040) 11065 4823 4468 7857 5177 359 1075 (by decide) (by decide)
+     0 0 (fun _=>by simp)
+     (fun st=>by simpa only[sub_eq_add_neg,neg_mul] using AstraLog6430.evenHigh16_64 (P:=16) rfl st)
+  left
+  refine ⟨le_of_not_ge large,?_⟩
+  have num:2^4*J.natDegree=524288+B.den.natDegree:=by
+   have d:=(A.second_G_degree B input.bn input.width).2
+   rw[gPow,natDegree_pow] at d
+   exact d
+  refine row 10012 (-1416) 10486 4703 4108 2665 5297 760 1797 (by decide) (by decide)
+    2986 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul] using AstraLog6430.evenLow16_64 (P:=16) rfl st)
+  intro sites
+  rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at large ⊢
+  rcases B6444Jet.joint16_64 A B J e Jn en gPow dPow num sites with high|low
+  ·exact False.elim (large (by exact_mod_cast high))
+  have qlow:=Int.cast_le (R:=ℚ).mpr low
+  push_cast at qlow ⊢
+  linarith only[qlow]
  have lvl:32≤((2^j:ℕ):ℤ):=by
   have hp:(32:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) (show 5≤j by omega)
   exact_mod_cast hp

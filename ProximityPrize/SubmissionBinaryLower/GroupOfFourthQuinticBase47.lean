@@ -403,7 +403,10 @@ section
 def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
 def bad (D:KerD45Data):=D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D):bad D≤61527:=ar.exc
+theorem bad_cap (ar:Area D):bad D≤64077:=by
+ obtain ⟨l,h,e,_⟩:=ar
+ rw[bad]
+ omega
 theorem gs (M:Finset L) (i j:K) :
   gram (b.sites M) b.row i j=(b.funds M:ℤ)+10000000000*(b.tally M i j:ℤ)-
    100000*((b.reward M i:ℤ)+(b.reward M j:ℤ)):=by
@@ -419,8 +422,8 @@ theorem sub:targets D⊆b.sites M:=by
  have ss:some (x i)∈places M:=Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hm)
  exact Finset.mem_sigma.mpr ⟨ss,(b.mark i hi).1⟩
 omit w in
-theorem diag_exact63 (j:K) (hj:j∈U) (lim:good D P S t j C≤1480000) :
-  4355369728000000-4970250000*(bad D:ℤ)≤gram (targets D) b.row j j:=by
+theorem diag (j:K) (hj:j∈U) (lim:good D P S t j C≤1480000) :
+  4355000000000000-5000000000*(bad D:ℤ)≤gram (targets D) b.row j j:=by
  have sz:=sumsR D
  have g:=Finset.sum_le_sum (s:=regular D) fun i hi=>(b.mark i hi).2.2 j hj
  have hits:(∑i∈regular D,kept50 D P S t j C i)≤good D P S t j C:=by
@@ -432,12 +435,6 @@ theorem diag_exact63 (j:K) (hj:j∈U) (lim:good D P S t j C≤1480000) :
  unfold gram targets
  rw[Finset.sum_image (target_inj D).injOn,bad]
  change _≤∑i∈regular D,(b.d (some (x i))).value j [y D i]*(b.d (some (x i))).value j [y D i]
- omega
-omit w in
-theorem diag (j:K) (hj:j∈U) (lim:good D P S t j C≤1480000) :
-  4355000000000000-5000000000*(bad D:ℤ)≤gram (targets D) b.row j j:=by
- have d:=b.diag_exact63 j hj lim
- clear * - d
  omega
 end
 section

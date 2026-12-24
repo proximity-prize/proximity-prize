@@ -286,13 +286,11 @@ theorem doubleSquare (j:ℕ):
   rw[Stands.all,Finset.sum_union (w.disj j),Finset.sum_eq_zero
    (s:=w.added j) (f:=fun s=>(s.m j)^2) (fun s h=>by rw[(w.zero j s h).1];decide),add_zero]
  rw[e]
-def secondSlack:ℕ:=if 1<B ∧ 0<(∑s∈w.p.S 1,(s.m 1)^2) then 1 else 0
-
-def doubleBump63:ℕ:=if 1<B ∧ ∃s∈w.p.S 1,s.m 0=2 ∧ s.m 1=2 then 1 else 0
+def secondSlack:ℕ:=if 1<B ∧ 0<(∑s∈w.p.S 1,(s.m 1)^2) then (if ∃u∈w.hitSet 1,2≤u.m 1 then 2 else 1) else 0
 
 theorem doubleSurcharge (j:ℕ) (hj:j∈Finset.range B):
  (∑s∈w.hitSet j,if j≤1 then 4*s.m j+1 else 0)≤
-    (if j=0 then 9 else 0)+(if j=1 then 3+4*secondSlack w+4*doubleBump63 w else 0):=by
+    (if j=0 then 9 else 0)+(if j=1 then 3+4*secondSlack w else 0):=by
  have z:∀s∈w.hitSet j,s.P.eval 0=0:=by
   intro s hs
   simpa [fit51] using (Finset.mem_filter.mp hs).2
@@ -323,19 +321,14 @@ theorem doubleSurcharge (j:ℕ) (hj:j∈Finset.range B):
      (pow_pos pos 2).trans_le (Finset.single_le_sum (f:=fun s:g.Sect B=>(s.m 1)^2)
        (fun _ _=>Nat.zero_le _) hp)
     rw[secondSlack,if_pos ⟨Finset.mem_range.mp hj,pp⟩]
-    by_cases eq:(w.hitSet 1).card=1
-    ·have one:w.hitSet 1={u}:=by
-      obtain ⟨v,hv⟩:=Finset.card_eq_one.mp eq
-      rw[hv] at hu
-      rwa[Finset.mem_singleton.mp hu]
-     rw[one,Finset.sum_singleton,Finset.card_singleton] at slope
-     rw[one,Finset.sum_singleton,Finset.card_singleton]
-     by_cases e:u.m 1=2
-     ·have h0:u.m 0=2:=(w.u.2.2.2 rfl).1.first u (z u hu)
-      rw[doubleBump63,if_pos ⟨Finset.mem_range.mp hj,u,hp,h0,e⟩]
-      omega
+    split
+    ·omega
+    next small =>
+     push Not at small
+     have each:(∑v∈w.hitSet 1,v.m 1)≤(w.hitSet 1).card:=by
+      simpa using Finset.sum_le_sum (s:=w.hitSet 1) (f:=fun v=>v.m 1) (g:=fun _=>1)
+       (fun v hv=>show v.m 1≤1 by have:=small v hv;omega)
      omega
-    omega
    push Not at a
    have em:(∑s∈w.hitSet 1,s.m 1)=0:=Finset.sum_eq_zero fun u hu=>by have:=a u hu;omega
    omega
@@ -348,41 +341,39 @@ theorem doubleCost [Infinite L] {m:Measure L} (F:Factors g m):
  let a (j:ℕ):=∑s∈w.p.S j,(s.m j)^2
  have eq:(∑j∈Finset.range B,if j=1 then a j else 0)=(if 1<B then a 1 else 0):=by
   simp [Finset.sum_ite_eq']
- have b:5*core w.p+(if 1<B then a 1 else 0)≤5*R:=by
-  apply le_trans _ (w.p.simple51 F)
+ have hbase:5*core w.p+(if 1<B then a 1 else 0)≤
+   ∑j∈Finset.range B,pay51 1 j*∑u∈w.p.S j,(u.m j)^2:=by
   rw[core,Finset.mul_sum,←eq,←Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   intro j _
   change 5*a j+_≤_*a j
   unfold pay51
   split_ifs<;>omega
- have k:core w.p+secondSlack w+doubleBump63 w≤R:=by
-  have base:core w.p+secondSlack w≤R:=by
-   change 5*core w.p+(if 1<B then a 1 else 0)≤5*R at b
-   change core w.p+(if 1<B∧0<a 1 then 1 else 0)≤R
-   split_ifs at b ⊢<;>omega
-  unfold doubleBump63
-  split_ifs with hc
-  ·obtain ⟨bn,s,hs,h0,h1⟩:=hc
-   have d:=w.p.doubleLayer63 F s h0 h1 hs bn
-   have v:4≤a 1:=by
-    have u:=Finset.single_le_sum (f:=fun t:g.Sect B=>(t.m 1)^2)
-      (fun _ _=>Nat.zero_le _) hs
-    rw[h1] at u
-    norm_num at u
-    exact u
-   have cat:5*core w.p+a 1≤∑j∈Finset.range B,pay51 1 j*∑t∈w.p.S j,(t.m j)^2:=by
-    rw[if_pos bn] at eq
-    rw[core,Finset.mul_sum,←eq,←Finset.sum_add_distrib]
-    apply Finset.sum_le_sum
-    intro j _
-    change 5*a j+_≤_*a j
-    unfold pay51
-    split_ifs<;>omega
-   change 6+_≤5*R at d
-   unfold secondSlack
-   split_ifs<;>omega
-  simpa using base
+ have b:=hbase.trans (w.p.simple51 F)
+ have k:core w.p+secondSlack w≤R:=by
+  change 5*core w.p+(if 1<B then a 1 else 0)≤5*R at b
+  unfold secondSlack
+  change core w.p+(if 1<B∧0<a 1 then (if ∃u∈w.hitSet 1,2≤u.m 1 then 2 else 1) else 0)≤R
+  split
+  next test =>
+   split
+   next big =>
+    obtain ⟨s,hs,sl⟩:=big
+    have hp:s∈w.p.S 1:=(Finset.mem_union.mp (Finset.mem_filter.mp hs).1).resolve_right
+     (fun h=>by have:=(w.zero 1 s h).1;omega)
+    have fit:s.P.eval 0=0:=by simpa[fit51] using (Finset.mem_filter.mp hs).2
+    have two:s.m 0=2:=(w.u.2.2.2 rfl).1.first s fit
+    have sa:s∈w.p.all51:=Finset.mem_biUnion.mpr ⟨1,Finset.mem_range.mpr test.1,hp⟩
+    have ds:=w.p.double63 F s two sl sa (by omega)
+    have hl:4≤a 1:=by
+     have v:=Finset.single_le_sum (f:=fun u:g.Sect B=>(u.m 1)^2) (fun _ _=>Nat.zero_le _) hp
+     exact le_trans (show 4≤(s.m 1)^2 by simpa using Nat.pow_le_pow_left sl 2) v
+    change 6+_≤5*R at ds
+    simp only [if_pos test.1] at hbase
+    omega
+   rw[if_pos test.1] at b
+   omega
+  split at b<;>omega
  have u:=Finset.sum_le_sum (doubleSurcharge w)
  rw[Finset.sum_add_distrib] at u
  simp only[Finset.sum_ite_eq',Finset.mem_range] at u
@@ -390,7 +381,7 @@ theorem doubleCost [Infinite L] {m:Measure L} (F:Factors g m):
  simp only[doubleSquare,Finset.sum_add_distrib,←Finset.mul_sum]
  unfold core at k
  change _≤4*R+12
- unfold secondSlack doubleBump63 at *
+ unfold secondSlack at *
  split_ifs at *<;>omega
 theorem doublePriced [Fintype I] (s:I→ g.Sect B) (P Q:I→ L[X]) (M k:I→ℕ)
  (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)

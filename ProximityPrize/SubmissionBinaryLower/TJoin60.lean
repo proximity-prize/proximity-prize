@@ -1,3 +1,14 @@
+import ProximityPrize.SubmissionBinaryLower.TLocalU3de64
+import ProximityPrize.SubmissionBinaryLower.JointDerivative64
+import ProximityPrize.SubmissionBinaryLower.TLocalLong64
+import ProximityPrize.SubmissionBinaryLower.TLocalF3std64
+import ProximityPrize.SubmissionBinaryLower.TLocalF2std64
+import ProximityPrize.SubmissionBinaryLower.TLocalUhstd63
+import ProximityPrize.SubmissionBinaryLower.TLocalU3hi63
+import ProximityPrize.SubmissionBinaryLower.TLocalE8lo63
+import ProximityPrize.SubmissionBinaryLower.TLocalU3lo63
+import ProximityPrize.SubmissionBinaryLower.TLocalE8hi63
+import ProximityPrize.SubmissionBinaryLower.JointEight63
 import ProximityPrize.SubmissionBinaryLower.TThird60
 import ProximityPrize.SubmissionBinaryLower.EvenCuts47
 
@@ -479,7 +490,7 @@ theorem sum_f2 (data:A.TerminalData B r) (input:NativeInputs A r)
  have fn:f≠0:=by intro z;exact rho_ne data (by rw[hf,z,zero_pow (by positivity)])
  have dn:=log_sum f fn df S Finset.subset_union_right
  have hp:=at_frame data input 2 0 (by decide) (.inr (by decide)) J e Jn en gPow dPow f df hf
- have pt (x:L):=frf2 (hp x)
+ have pt (x:L):=frf2std64 (hp x)
  have eq (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 2 J x=g-g%8:=charge_at 2 (by decide) J Jn gPow x
  apply ac.f2 dn
  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
@@ -496,7 +507,7 @@ theorem sum_f3 (data:A.TerminalData B r) (input:NativeInputs A r)
  have fn:f≠0:=by intro z;exact rho_ne data (by rw[hf,z,zero_pow (by positivity)])
  have dn:=log_sum f fn df S Finset.subset_union_right
  have hp:=at_frame data input 3 0 (by decide) (.inr (by decide)) J e Jn en gPow dPow f df hf
- have pt (x:L):=frf3 (hp x)
+ have pt (x:L):=frf3std64 (hp x)
  have eq (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 3 J x=g-g%16:=charge_at 3 (by decide) J Jn gPow x
  apply ac.f3 dn
  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
@@ -514,7 +525,7 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
  have dn:=log_sum f fn df S Finset.subset_union_right
  have hp:=at_frame data input j l (by omega) (.inl lj) J e Jn en gPow dPow f df hf
  apply ac.ll (mul_nonpos_of_nonneg_of_nonpos (show 0≤(2:ℤ)^l by positivity) dn)
- have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frll (hp x) (by omega) hl lj)
+ have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frll64 (hp x) (by omega) hl lj)
  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
  exact pay
 end
@@ -526,143 +537,22 @@ open AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 section
 open AstraLog6430
-set_option maxHeartbeats 2000000 in
 theorem fre8 {i b v k r e w g a z u n D:ℤ} (ft:EFrame false 3 2 i b v k r e w g a z u n D) :
-  0≤308*k+159*r-41*e-202*w-74*g+74*(4*D)+592*i+9*b-559*v+42*(a-a%2)+48*(g-g%16):=by
+  0≤75*k+42*r-11*e-53*w-16*g+16*(4*D)+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- have ge8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
- have ze8:z%8=0:=Int.dvd_iff_emod_eq_zero.mp zd
- norm_num only [show (2:ℤ)^2=4 by decide,show (2:ℤ)^3=8 by decide,Bool.cond_false] at cs ord
- clear gd zd
- obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩:=st
- have ere:e≤r:=by clear * - en eu er rn;omega
- have ia:i≤1:=by clear * - vn iv;omega
+ have dv8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
+ have zd:z%8=0:=Int.dvd_iff_emod_eq_zero.mp zd
+ norm_num only [show (2:ℤ)^2=4 by decide,show (2:ℤ)^3=8 by decide,cond_false] at cs ord
  have te:(k-r+w)%4=0:=by omega
  have de : -4≤4*D∧(4*D<0 → (k-r+w)%8=4):=by omega
- have ha:0≤a-a%2:=by omega
- have di:g%16≤8:=by omega
- have lb:=de.1
- have ha1:a-1≤a-a%2:=by omega
- by_contra! bad
- have sim:159*r-48*w-41*e-26*g+296*D+130*i+163*b+57*v+42*(a-a%2)-48*(g%16)<0:=by
-  linarith only[bad,so]
- have flat:159*r-48*w-41*e-26*g+130*i+163*b+57*v+42*(a-a%2)<680:=by
-  linarith only[sim,lb,di]
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·subst g
-  norm_num at sim bad
-  have rg:111*r+82*i<337:=by
-   linarith only[sim,lb,wi,eu,bn,vn,ha]
-  have rr:r+i≤3:=by clear * - rg ia;omega
-  have low: -3≤k-r+w:=by
-   by_cases wn:w<0
-   ·linarith only[zero wn,rr,ii]
-   linarith only[wn,k0,rr]
-  have up:k-r+w<4:=by linarith only[bad,wi,lb,ha,eu,iv,bn,rr,ii]
-  have dn:0≤D:=by clear * - low up te de;omega
-  linarith only[sim,wi,ha,dn,bn,vn,ii,ere,rn]
- have g8:8≤g:=by clear * - ge ge8;omega
+ ·exact pe80 st an te de g0 wi zero z3
+ have g8:8≤g:=by omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·have rg:63*r-26*g<721:=by linarith only[flat,eu,wc,ha,ii,bn,vn]
-  have gg:g=8:=by
-   have cg:g=8∨g=16:=by clear * - gr rg ge8 g8;omega
-   rcases cg with h|h
-   ·exact h
-   subst g
-   norm_num at sim
-   linarith only[sim,gr,lb,eu,wc,ha,ii,bn,vn]
-  subst g
-  have wr:w=16+a-r:=by
-   rcases wf with wf|wf
-   ·exfalso
-    have h:r≤8:=by
-     apply Int.le_of_lt_add_one
-     linarith only[flat,eu,wf,ha,ii,bn,vn]
-    have er0:e=0:=by clear * - er en eu h gr;omega
-    linarith only[flat,er0,wf,ha,ii,bn,vn,gr]
-   ·linarith only[wf]
-  have rr:r=8:=by
-   have h:r<9:=by linarith only[flat,wr,wc,ha1,eu,ii,bn,vn]
-   clear * - h gr
-   omega
-  subst r
-  norm_num at bad
-  have z0:e=0:=by clear * - er eu en;omega
-  have iz:i=0:=by
-   have h:i<1:=by linarith only[bad,wr,wc,ha1,z0,so,vn,bn,lb]
-   clear * - h ii
-   omega
-  have v0:v=0:=by clear * - ve z0 vn iv iz;omega
-  have eq:2*k=w:=by
-   have h:2*k-w<1:=by linarith only[bad,wr,wc,ha1,z0,iz,v0,bn,lb]
-   clear * - h so v0 iz bn
-   omega
-  have dn:D<0:=by linarith only[bad,eq,z0,iz,v0,wr,wc,ha1,bn]
-  have ap:0<a:=by linarith only[bad,eq,z0,iz,v0,wr,ha,bn,lb]
-  have mo:=de.2 (by exact mul_neg_of_pos_of_neg (by decide) dn)
-  clear * - mo ap wc wr iz eq
-  omega
- ·have dn:0≤D:=by clear * - lg np;omega
-  have proj:127*r-41*e-26*g+296*D+82*i+179*b+121*v<384:=by linarith only[sim,kn,so,ha,di]
-  have nd:n-1≤D:=by clear * - lg;omega
-  have gg:g=8:=by
-   have gm:g<16:=by
-    rcases nv0 with h|h
-    ·linarith only[proj,kn,so,nd,h,an,ii,bn,vn,rn,eu]
-    ·linarith only[proj,nd,h,ii,bn,vn,rn,eu]
-   clear * - gm g8 ge8
-   omega
-  subst g
-  have rr:r≤4:=by
-   apply Int.le_of_lt_add_one
-   linarith only[proj,dn,eu,ii,bn,vn]
-  have nn:2≤n:=by clear * - nv0 so kn an iv vn bn rr;omega
-  have dl:2≤D:=by clear * - nn lg;omega
-  linarith only[proj,dl,ere,ii,bn,vn,rn]
- ·have rel:189*r-110*g+124*i+163*b+81*v<379+48*(g%16):=by
-   linarith only[sim,lb,wm,wv,ha1,eu]
-  have slack:154*(2*k-w-4*v+3*i-b)+189*r-110*g+124*i+163*b+81*v+296*(D+1)<379+48*(g%16):=by
-   linarith only[bad,wm,wv,ha1,eu]
-  have hh:2*g≤3*r+i:=by linarith only[wm,wv,an,vn]
-  have gg:g=8∨g=16∨g=24∨g=32∨g=40:=by
-   have hm:g<48:=by linarith only[rel,hh,ii,bn,vn,di]
-   clear * - hm ge8 g8
-   omega
-  have paired:(g=16∨g=40) → False:=by
-   intro pair
-   have pair2:(g=16∧r=11)∨(g=40∧r=27):=by
-    clear * - pair hh rel ii ia bn vn
-    rcases pair with rfl|rfl <;> omega
-   have slim:154*(2*k-w-4*v+3*i-b)+124*i+163*b+81*v+296*(D+1)<60:=by
-    clear * - pair2 slack
-    rcases pair2 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>omega
-   have tight:i=0∧b=0∧v=0∧2*k=w∧4*D<0:=by
-    clear * - slim ii bn vn lb so
-    omega
-   obtain ⟨iz,bz,vz,eq,nd⟩:=tight
-   have mo:=de.2 nd
-   clear * - pair2 mo iz vz eq wv wm an
-   rcases pair2 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>omega
-  rcases gg with h|h|h|h|h
-  ·subst g
-   have rr:r=5∨r=6∨r=7∨r=8:=by clear * - ii ia rel bn vn hh;omega
-   clear * - bad wm wv wp so ii ia bn vn iv er en eu te de rr an
-   have wr:8≤w∧w≤14:=by clear * - rr ia wm an wp en;omega
-   obtain ⟨wl,wu⟩:=wr
-   rcases rr with rfl|rfl|rfl|rfl <;>
-    first | omega | (interval_cases w <;> first | omega | (by_cases iu:i=0 <;> omega))
-  ·exact paired (.inl h)
-  ·subst g
-   have rr:r=16∨r=17∨r=18:=by clear * - ii ia rel bn vn hh;omega
-   clear * - bad wm wv so ii ia bn vn iv er en eu te de rr an
-   have wr:30≤w∧w≤37:=by clear * - rr ia wm an wv vn;omega
-   obtain ⟨wl,wu⟩:=wr
-   rcases rr with rfl|rfl|rfl <;>
-    first | omega | (interval_cases w <;> first | omega | (by_cases iu:i=0 <;> omega))
-  ·subst g
-   norm_num at rel
-   linarith only[rel,hh,ii,bn,vn]
-  ·exact paired (.inr h)
+ ·exact pe81 st an g8 dv8 te de ve gr wf wc
+ ·have nv:a+2*g-w-r≤4*n∨2*g-r-i≤8*n:=by omega
+  exact pe82 st an g8 dv8 kn nv (by omega) (by omega)
+ exact pe83 st an g8 dv8 te de ve wm wv wp va
 section
 open B6430Wall1R B6430Wall1Hasse2 BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -677,6 +567,79 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+theorem eight_cases63 (input:NativeInputs A r)
+  (J e:K[X]) (Jn:J≠0) (en:e≠0)
+  (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3)) (S:Finset L):
+  let y:=yDegree (terminalCoordinates A B r)
+  59920≤y ∨ (96:ℚ)*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S ≤ 2097152+35*y:=by
+ dsimp only
+ have num:2^3*J.natDegree=524288+B.den.natDegree:=by
+  have d:=(A.second_G_degree B input.bn input.width).2
+  rw[gPow,natDegree_pow] at d
+  exact d
+ rw[←source_coordinate (A:=A) (B:=B) (r:=r)]
+ rcases B6444Jet.joint8_63 A B J e Jn en gPow dPow num S with high|low
+ ·left;exact_mod_cast high
+ ·right;exact_mod_cast low
+theorem eight_derivative64 (input:NativeInputs A r)
+  (J e:K[X]) (Jn:J≠0) (en:e≠0)
+  (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3)) (S:Finset L):
+  let y:=yDegree (terminalCoordinates A B r)
+  63488≤y ∨ (8:ℚ)*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S ≤ 262208+17*((terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2):=by
+ dsimp only
+ have num:2^3*J.natDegree=524288+B.den.natDegree:=by
+  have d:=(A.second_G_degree B input.bn input.width).2
+  rw[gPow,natDegree_pow] at d
+  exact d
+ rw[←source_coordinate (A:=A) (B:=B) (r:=r)]
+ rcases B6444Jet.joint8der64 A B J e Jn en gPow dPow num S with high|low
+ ·left;exact_mod_cast high
+ ·right
+  rw[←denominator_coordinate (A:=A) (B:=B) (r:=r)]
+  exact_mod_cast low
+noncomputable def exceptionalGrid64 (D:KerD45Data):Finset L:=
+ (nativeExceptionalTwoSites D).map
+  ⟨fun i => (algebraMap K L) (BinaryIRSProfile.domain i),fun _ _ h =>
+   BinaryIRSProfile.domain.injective ((algebraMap K L).injective h)⟩
+noncomputable def e8Credit64 (D:KerD45Data) (x:L):ℤ:=
+ if x∈exceptionalGrid64 D then 1 else 0
+theorem creditSum64 (S:Finset L):
+  ((∑ x∈S,e8Credit64 D x:ℤ):ℚ)≤terminalCoordinates A B r 7:=by
+ unfold e8Credit64
+ rw[← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
+ have sub:S.filter (·∈exceptionalGrid64 D)⊆exceptionalGrid64 D:=
+  fun _ h => (Finset.mem_filter.mp h).2
+ have le:=Finset.card_le_card sub
+ have eq:(exceptionalGrid64 D).card=B6407H16Total.nativeExceptional D:=by
+  rw[exceptionalGrid64,Finset.card_map,nativeExceptionalTwoSites_fibre]
+  rfl
+ rw[eq] at le
+ change _ ≤ (B6407H16Total.nativeExceptional D:ℚ)
+ exact_mod_cast le
+theorem sourceCredit64 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
+  (hg:0<ord x (ext (planeMap (A.secondG B)))) (he:ord x (ext (A.terminalY B))=1)
+  (ha:0<ord x (ext (planeMap (D.gj 2)))) (hi:squarePolarAllowance D x=0) (hv:alphaThreeCredit D x=0):
+  1≤e8Credit64 D x:=by
+ obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x atSite
+ obtain ⟨_,ai,av⟩:=atSite.site_values
+ rw[ai] at hi
+ rw[av] at hv
+ cases atSite with
+ | exterior away =>
+  have no:ord x (ext (A.terminalY B))=0:=pr.exteriorY1 rfl hg
+  exact False.elim (zero_ne_one (no.symm.trans he))
+ | high i atNode two reg =>
+  have no:ord x (ext (planeMap (D.gj 2)))=0:=pr.high_leading rfl
+  exact False.elim ((ne_of_gt ha) no)
+ | exception i atNode ex =>
+  have mem:x∈exceptionalGrid64 D:=
+   Finset.mem_map.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,ex⟩,atNode.symm⟩
+  simp only[e8Credit64,if_pos mem,le_refl]
+ | one i atNode one => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hi))
+ | zero i atNode zero => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hi))
+ | three i atNode three => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hv))
 theorem sum_e8 (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3))
@@ -687,9 +650,10 @@ theorem sum_e8 (data:A.TerminalData B r) (input:NativeInputs A r)
  have fn:f≠0:=by intro z;exact rho_ne data (by rw[hf,z,zero_pow (by positivity)])
  have dn:=mul_nonpos_of_nonneg_of_nonpos (show (0:ℤ)≤4 by decide) (log_sum f fn df S Finset.subset_union_right)
  have hp:=flex_frame false data input 3 2 (by decide) (by decide) (by simp) J e Jn en gPow dPow f df hf
- have pt (x:L):=fre8 (hp x)
  have eq (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 3 J x=g-g%16:=charge_at 3 (by decide) J Jn gPow x
- apply ac.e8 dn
+ have nn (x:L):0≤e8Credit64 D x:=by unfold e8Credit64;split <;> decide
+ have pt (x:L):=fre8lo63 (hp x) (nn x) (sourceCredit64 data input x)
+ apply ac.e8lo63 dn (creditSum64 (A:=A) (B:=B) (r:=r) S)
  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
  simp only[←eq] at pay
  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
@@ -795,11 +759,11 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
- ·have pt (x:L):=fruh (hp x) j4 ((tw_local yn fn x a).2 zero).1
+ ·have pt (x:L):=fruhstd63 (hp x) j4 ((tw_local yn fn x a).2 zero).1
     (by rw[ey];exact ((tw_local yn fn x a).2 zero).2)
     (by rw[ey];intro hu;exact tw_near yn fn (add_one df) x a hu ty zero)
   have yn':(∑x∈S,twcost a P x)≤0:=tw_sum a P S Finset.subset_union_right
-  apply ac.uh dn yn'
+  apply ac.uhstd63 dn yn'
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
@@ -834,7 +798,6 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
   simp only[←eq] at pay
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
- have pt (x:L):=fru3 (hp x) ((aux x).1 mz)
  have cp:=native_hasseR_global_divisor_cap A B 3 J e Jn gPow dPow f fn mz S
   (Finset.subset_union_left.trans Finset.subset_union_right)
   (Finset.subset_union_right.trans Finset.subset_union_right)
@@ -846,11 +809,26 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
   rw[denominator_coordinate (A:=A) (B:=B) (r:=r),source_coordinate (A:=A) (B:=B) (r:=r)] at h
   unfold m
   linarith only[h]
- apply ac.u3 dn ym
- have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
- simp only[←eq] at pay
- simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
- exact pay
+ rcases eight_cases63 input J e Jn en gPow dPow S with high|fee
+ ·rcases eight_derivative64 input J e Jn en gPow dPow S with high64|der
+  ·have pt (x:L):=fru3hi63 (hp x) ((aux x).1 mz)
+   apply ac.u3hi63 dn ym high64
+   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+   simp only[←eq] at pay
+   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+   exact pay
+  ·have pt (x:L):=fru3de64 (hp x) ((aux x).1 mz)
+   apply ac.u3de64 dn ym high der
+   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+   simp only[←eq] at pay
+   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+   exact pay
+ ·have pt (x:L):=fru3lo63 (hp x) ((aux x).1 mz)
+  apply ac.u3lo63 dn ym fee
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
 theorem alternatives (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))

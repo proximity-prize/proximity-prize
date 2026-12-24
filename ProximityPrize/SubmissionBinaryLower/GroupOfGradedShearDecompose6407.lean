@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.FourthResidual64
 import ProximityPrize.SubmissionBinaryLower.GroupOfGridRouting6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOriginalResultantSum6407
@@ -282,16 +283,17 @@ local notation "I" => BinaryIRSProfile.Index
 structure Geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  determinant:DeterminantGate f
  fourth:∀ {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az),
-  (∀ i,d.D.k i≤3) → B6407NativePlace.FourthForm47 d.D
- plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<501249
- plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<501249
- middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤321321000+1051*count f.k 3
- short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤310202242+1195*count f.k 3
- short41b:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤309384512+1209*count f.k 3
- tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312344919+1142*count f.k 3
+  (∀ i,d.D.k i≤3) → B6407NativePlace.ShortCross64 d.D → B6407NativePlace.FourthForm47 d.D
+ plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<502501
+ plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<502501
+ middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤322190000+1053*count f.k 3
+ short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤310710000+1197*count f.k 3
+ short41b:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤309965000+1210*count f.k 3
+ short63:1000*(f.WF-5242874)+1276*(2*count f.k 0+count f.k 1)≤310254000+1186*count f.k 3
+ tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312890000+1145*count f.k 3
  height:(f.WF-5242874)+(count f.k 0+count f.k 1)<524288
  ramification:5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
- plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤586475
+ plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤590401
 def DerivativeGate {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop :=
  3*(f.WF-5242874)+4*(count f.k 0+count f.k 1)<1048576+2*count f.k 3
 end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
@@ -1240,24 +1242,30 @@ theorem NativePureSquareData.root_degree_lower6430 {D:KerD45Data} {S:KerD45Syzyg
   (r2:r^2=(D.gj 1*D.gj 0).derivative) (small:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-  -(D.n0:ℤ)≤ spatialDegree data.rootK:=by
+  ((nativeExceptionalTwoSites D).card:ℤ)-(D.n0:ℤ)≤ spatialDegree data.rootK:=by
  let K₀:=extend jK data.rootK
  let dom:=(Finset.univ:Finset I).map nativeDomainEmbedding
  let support:=(ratModel K₀).num.roots.toFinset∪(ratModel K₀).denom.roots.toFinset
  let all:=dom∪support
- have original (i:I) : -(if D.k i=0 then (1:ℤ) else 0)≤ord (nativeDomainEmbedding i) K₀:=by
+ have original (i:I) : (if D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0 then (1:ℤ) else 0)-(if D.k i=0 then (1:ℤ) else 0)≤ord (nativeDomainEmbedding i) K₀:=by
   have e:=native_pure_square_original_charge data bn qn p2 q2 r2 i (small i) (primitive i)
   change _≤ord (jK (BinaryIRSProfile.domain i)) (extend jK data.rootK)
   rw[ord_extend jK _ _ data.rootK_ne]
   dsimp only at e
   unfold pureSquareSiteAllowance at e
+  by_cases ht:D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0
+  · have two:=ht.1
+    have pos:= (rootMultiplicity_pos D.g2_ne_zero).mpr (show IsRoot (D.gj 2) (BinaryIRSProfile.domain i) from ht.2)
+    rw[if_pos ht]
+    split_ifs at e ⊢<;>omega
+  rw[if_neg ht]
   split_ifs at e ⊢<;>omega
- have sumOrig : -(D.n0:ℤ)≤∑ x∈dom,ord x K₀:=by
-  have iden:(∑ i:I,-(if D.k i=0 then (1:ℤ) else 0))= -(D.n0:ℤ):=by
-   simp only[Finset.sum_neg_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
-    Finset.sum_const,nsmul_eq_mul,mul_one]
-   unfold n0
-   ring
+ have sumOrig : ((nativeExceptionalTwoSites D).card:ℤ)-(D.n0:ℤ)≤∑ x∈dom,ord x K₀:=by
+  have iden:(∑ i:I,((if D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0 then (1:ℤ) else 0)-(if D.k i=0 then (1:ℤ) else 0)))=((nativeExceptionalTwoSites D).card:ℤ)-(D.n0:ℤ):=by
+   unfold n0 nativeExceptionalTwoSites
+   rw[Finset.sum_sub_distrib]
+   rw[←Finset.sum_filter,←Finset.sum_filter]
+   simp only[Finset.sum_const,nsmul_eq_mul,mul_one]
   unfold dom
   rw[Finset.sum_map,←iden]
   exact Finset.sum_le_sum (fun i _ => original i)
@@ -1363,8 +1371,8 @@ local notation "E" => FractionRing K[X]
 theorem native_representative_beta_gates {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:GeometricRepresentative native) (geometry:B6407SmallGateOrdinary.Geometry f) :
-  FourthForm47 native.D ∧
-   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<501249:=by
+  (B6407NativePlace.ShortCross64 native.D → FourthForm47 native.D) ∧
+   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<502501:=by
  have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
  have hs:=B6407GateOrdinary.same_counts native cap
  constructor
@@ -1401,7 +1409,7 @@ theorem low_representative_pure_square_rows {u₀ u₁:I→ K} {seedPower:ℕ} {
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:LowRepresentative native) (geometry:B6407SmallGateOrdinary.Geometry f)
   (S:KerD45Syzygy native.D) (p0:S.P0=0) (bn:native.D.gj 1≠0)
-  (flat:rationalDerivative (nativeBetaCoefficient native.D)=0) :
+  (flat:rationalDerivative (nativeBetaCoefficient native.D)=0) (cross:B6407NativePlace.ShortCross64 native.D) :
   let D:=native.D
   ∃ p q r:K[X],∃ data:NativePureSquareData S p q r,
    q≠0∧S.M21≠0∧p^2=(D.gj 2*D.gj 0).derivative ∧
@@ -1411,7 +1419,7 @@ theorem low_representative_pure_square_rows {u₀ u₁:I→ K} {seedPower:ℕ} {
     9*((D.n0+D.n1:ℕ):ℤ)+4*D.n0-27*D.n3:=by
  obtain ⟨hi,width⟩:=native_representative_beta_gates native ⟨low.gapLo,low.degreeHi,low.orderCap⟩ geometry
  obtain ⟨p,q,r,qn,p2,q2,r2⟩:=native_wronskian_square_roots bn width
- obtain ⟨data⟩:=native_pure_square_data S p0 hi p q r qn p2 q2 r2 flat
+ obtain ⟨data⟩:=native_pure_square_data S p0 (hi cross) p q r qn p2 q2 r2 flat
  exact ⟨p,q,r,data,qn,native_M21_nonzero_of_middle S bn width,p2,q2,r2,data.q_degree bn qn,
   data.finite_degree_bound bn qn p2 q2 r2 low.orderCap native.primitiveFibre⟩
 theorem native_pure_square_derivative_gate {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
@@ -1509,7 +1517,7 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
+  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
   (gate:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
   (ds:nativeDifferentiatedProduct D q≠0):False:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874

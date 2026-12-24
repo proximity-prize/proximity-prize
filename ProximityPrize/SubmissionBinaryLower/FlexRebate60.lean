@@ -49,9 +49,9 @@ open Twin (unit60)
 open Projective47
 variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
-theorem rebate60 (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
+theorem rebate60 (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (rx:(μ r).eval x=0):
-  t.excess60 (some x)≤40*(ordK(x,U):ℝ)+58*ordK(x,T)-33*ordK(x,r):=by
+  t.excess60 (some x)≤(if t.tier.e=13 then 21 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 39 else 55)*ordK(x,r):=by
   have off:=t.miss60 sd x rx
   have tx:token D (some x)=0:=by rw[token,off_marks D off]
   let p:=wage t.P t.Q (target D) (marksLow D T)
@@ -81,14 +81,24 @@ theorem rebate60 (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
    simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N,mul_assoc] using k'
   have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
    (Nat.cast_nonneg _) te ke fee
-  have e:(if t.tier.e=13 then 14 else 53/2)*(c:ℝ)+18*tord (μ T) (some x)+
-    (if t.tier.e=13 then 183/10 else 27/2)*ordK(x,U)-33*ordK(x,r)≤
-    40*(ordK(x,U):ℝ)+58*ordK(x,T)-33*ordK(x,r):=by
+  have e:(if t.tier.e=13 then 1/2 else 16)*(c:ℝ)+19*tord (μ T) (some x)+
+    (if t.tier.e=13 then 507/25 else 348/25)*ordK(x,U)-(if t.tier.e=13 then 39 else 55)*ordK(x,r)≤
+    (if t.tier.e=13 then 21 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 39 else 55)*ordK(x,r):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
    have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
    have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _
    have ht:0≤(ordK(x,T):ℝ):=Nat.cast_nonneg _
-   split_ifs <;> linarith only[hc,hu,ht]
+   have tz:ordK(x,T)=0:=by
+    apply rootMultiplicity_eq_zero
+    intro tx
+    have g:=IsCoprime.map rt μ
+    obtain ⟨i,j,h⟩:=g
+    have f:=congrArg (eval x) h
+    simp only [eval_add,eval_mul,rx,mul_zero,zero_add,eval_one] at f
+    rw [show (μ T).eval x=0 from tx, mul_zero] at f
+    exact zero_ne_one f
+   rw[tz,Nat.cast_zero]
+   split_ifs <;> linarith only[hc,hu]
   unfold excess60
   simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
    Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]

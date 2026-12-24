@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BlendCommon64
 import ProximityPrize.SubmissionBinaryLower.BlendFinite60
 import ProximityPrize.SubmissionBinaryLower.BlendZenith60
 
@@ -46,6 +47,15 @@ private theorem restricted60 {W V:Finset L} (ws:W⊆V) (a:Option L→ℝ) (b:L�
    (show Function.Injective (some:L→ Option L) from fun _ _ h=>Option.some.inj h).injOn]
  simp_rw[e]
  rw[←Finset.sum_filter,show V.filter (·∈W)=W by ext v;simp;exact fun h=>ws h]
+private theorem pooled64 {W V:Finset L} (ws:W⊆V)
+ (R:L[X]) (inc:R.roots.toFinset⊆V) (a:Option L→ℝ) (b:L→ℝ) (p:ℝ)
+ (e:∀v,a (some v)=(if v∈W then b v else 0)+p*R.rootMultiplicity v):
+ (∑x∈places V,a x)=a none+∑v∈W,b v+p*R.natDegree:=by
+ rw[places,Finset.sum_insert (by simp),Finset.sum_image
+   (show Function.Injective (some:L→Option L) from fun _ _ h=>Option.some.inj h).injOn]
+ simp_rw[e]
+ rw[Finset.sum_add_distrib,←Finset.mul_sum,←Nat.cast_sum,sumRoot V R inc,
+   ←Finset.sum_filter,show V.filter (·∈W)=W by ext v;simp;exact fun h=>ws h,add_assoc]
 include NL in
 private theorem void60 (ct:ChartNative47 D) (sh:Sheet w G J m e g A p₀ q₀) (room:2*m+14≤e)
  (eq:∀i:↥U,let y:=ψ (μ (P i))/ψ (μ (Q i))
@@ -70,24 +80,29 @@ theorem collect60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
     V(y) (f D)=V(y) (h D)*dL.d1 y∧V(y) A=(V(y) g)^2*(V(y) (h D))^3*dL.d2 y)
  (W:Finset L) (rebate:ℕ) (qn:∀v∈W,∀j∈U,(μ (Q j)).eval v≠0)
  (sol:∀j∈U,liftC D (P j) (Q j)=0∧liftH D (P j) (Q j)≠0)
- (sp:(∑v∈W,rootMultiplicity v (resultant47 D))+rebate≤D.ResY.natDegree):
+ (sp:(∑v∈W,rootMultiplicity v (resultant47 D))+rebate≤D.ResY.natDegree)
+ (R:L[X]) (zero:∀x∈W,R.rootMultiplicity x=0)
+ (q:∀x,0<R.rootMultiplicity x→∀i:↥U,(μ (Q i)).rootMultiplicity x≤R.rootMultiplicity x)
+ (vh:∀i:↥U,R^4∣form (h D) 4 (μ (P i)) (μ (Q i)))
+ (det:∀i j:↥U,R∣μ (P i)*μ (Q j)-μ (Q i)*μ (P j)):
  ∃δ:ℕ,δ≤4*ix+2∧∀s:ℝ,
-  let M:=∑i:↥U,(intake60 D (4*1048575+cost D+δ) W (P i) (Q i):ℝ)
+  let M:=∑i:↥U,((intake60 D (4*1048575+cost D+δ) W (P i) (Q i)+11*R.natDegree:ℕ):ℝ)
   2*s*(4*massV G m q₀+M)≤
     8*((e:ℝ)*G+m*J-m*e*(1048575+(ix:ℝ)))+4*(20*1048575+9*(cost D:ℝ)+20*ix+14-(rebate:ℝ))+
-     (∑v∈W,(capAt60 D v:ℝ))+s^2*(2*massV G m q₀+M+areaD (1048575+ix) q₀):=by
+     ((∑v∈W,(capAt60 D v:ℝ))+121*R.natDegree)+s^2*(2*massV G m q₀+M+areaD (1048575+ix) q₀):=by
  obtain ⟨δ,v,de,an,prim,rn,res,view⟩:=Sphere47.Mirror51.mirror44 D ct ix
  let H:=4*1048575+cost D+δ
- let V:=W ∪ Finset.univ.biUnion fun i:↥U=>(Push.form g m (μ (P i)) (μ (Q i))).roots.toFinset
+ let V:=(W∪R.roots.toFinset) ∪ Finset.univ.biUnion fun i:↥U=>(Push.form g m (μ (P i)) (μ (Q i))).roots.toFinset
  have inc (i:↥U):(Push.form g m (μ (P i)) (μ (Q i))).roots.toFinset⊆V:=
   fun x hx=>Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨i,Finset.mem_univ _,hx⟩)
- have ws:W⊆V:=Finset.subset_union_left
+ have ws:W⊆V:=Finset.subset_union_left.trans Finset.subset_union_left
+ have incR:R.roots.toFinset⊆V:=Finset.subset_union_right.trans Finset.subset_union_left
  let k:Option L→↥U→ℕ
   | none,i=>2*skyMass60 H (h D) (μ (P i)) (μ (Q i))
-  | some x,i=>if x∈W then bill60 D (P i) (Q i) x else 0
+  | some x,i=>(if x∈W then bill60 D (P i) (Q i) x else 0)+11*R.rootMultiplicity x
  let b:Option L→ℝ
   | none=>4*((resultant v.f v.h 5 4).rootMultiplicity 0:ℝ)
-  | some x=>if x∈W then 4*(rootMultiplicity x (resultant47 D):ℝ)+capAt60 D x else 0
+  | some x=>(if x∈W then 4*(rootMultiplicity x (resultant47 D):ℝ)+capAt60 D x else 0)+121*R.rootMultiplicity x
  have both (x:Option L):fixes (1048575+ix) G J m e g A p₀ q₀ k x ∧
     covers (1048575+ix) G m g p₀ q₀ k x (b x):=by
   cases x with
@@ -100,20 +115,35 @@ theorem collect60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
    exact Graph47.mapped (sol i i.property).2
   | some x=>
    by_cases hx:x∈W
-   ·simp only[b,if_pos hx]
-    exact atFinite60 NL ct S kcap sh room eq x (qn _ hx) sol k (fun i=>by simp[k,hx])
-   simp only[b,if_neg hx]
-   exact void60 NL ct sh room eq x k (fun i=>by simp[k,hx])
- have kb:massK V k=∑i:↥U,(intake60 D H W (P i) (Q i):ℝ):=by
+   ·simp only[b,if_pos hx,zero x hx,Nat.cast_zero,mul_zero,add_zero]
+    exact atFinite60 NL ct S kcap sh room eq x (qn _ hx) sol k (fun i=>by simp[k,hx,zero x hx])
+   simp only[b,if_neg hx,zero_add]
+   rcases Nat.eq_zero_or_pos (R.rootMultiplicity x) with z|pos
+   ·rw[z,Nat.cast_zero,mul_zero]
+    exact void60 NL ct sh room eq x k (fun i=>by simp[k,hx,z])
+   refine sh.billShared64 NL ct.hc.le room (fun i=>(eq i).2) x _ (q x pos) ?_ ?_ k (fun i=>by simp[k,hx])
+   ·intro i
+    have ineq:form (h D) 4 (μ (P i)) (μ (Q i))≠0:=by
+     have nz:Q i≠0:=by intro z;exact sh.qn i (by simp[z])
+     rw[image60 D _ _ nz]
+     exact Graph47.mapped (sol i i.property).2
+    apply (le_rootMultiplicity_iff ineq).mpr
+    rw[mul_comm 4,pow_mul]
+    exact (pow_dvd_pow_of_dvd (pow_rootMultiplicity_dvd R x) 4).trans (vh i)
+   intro i j
+   exact (pow_rootMultiplicity_dvd R x).trans (det i j)
+ have kb:massK V k=∑i:↥U,((intake60 D H W (P i) (Q i)+11*R.natDegree:ℕ):ℝ):=by
   rw[massK,Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro i hi
-  rw[restricted60 ws _ (fun x=>(bill60 D (P i) (Q i) x:ℝ)) (by intro x;simp[k])]
+  rw[pooled64 ws R incR _ (fun x=>(bill60 D (P i) (Q i) x:ℝ)) 11 (by intro x;simp[k])]
   simp[intake60,k]
- have bb:(∑x∈places V,b x)≤4*(20*1048575+9*(cost D:ℝ)+20*ix+14-(rebate:ℝ))+(∑v∈W,(capAt60 D v:ℝ)):=by
-  rw[restricted60 ws b (fun x=>4*(rootMultiplicity x (resultant47 D):ℝ)+capAt60 D x)
+ have bb:(∑x∈places V,b x)≤4*(20*1048575+9*(cost D:ℝ)+20*ix+14-(rebate:ℝ))+((∑v∈W,(capAt60 D v:ℝ))+121*R.natDegree):=by
+  rw[pooled64 ws R incR b (fun x=>4*(rootMultiplicity x (resultant47 D):ℝ)+capAt60 D x) 121
    (fun _=>rfl),Finset.sum_add_distrib,←Finset.mul_sum,←Nat.cast_sum]
-  change 4*((resultant v.f v.h 5 4).rootMultiplicity 0:ℝ)+_≤_
+  change 4*((resultant v.f v.h 5 4).rootMultiplicity 0:ℝ)+(_+_)+_≤_
+  rw[←add_assoc _ (∑v∈W,(capAt60 D v:ℝ)) _]
+  apply add_le_add_left
   rw[←add_assoc,←mul_add]
   apply add_le_add_left
   apply mul_le_mul_of_nonneg_left _ (by norm_num)

@@ -38,7 +38,7 @@ theorem native_terminal_rows_move47
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -138,7 +138,7 @@ theorem native_terminal_complete_move47
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -249,10 +249,9 @@ def UnitRows54 (x:ℕ→ℚ) (z db dt back δ:ℚ):Prop:=
  (wall1RowIII x∧lossEven72 x∧EvenProof53 x z db dt back δ)
 /-  The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_move_reduction47 (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:∀data:A.TerminalData B r,TSupport51 data cut pole T₀) (input:NativeInputs A r) (zero:A.secondPhi B=0)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310202242+1195*(D.n3:ℤ))
-  (short41b:1000*((D.W_F:ℤ)-5242874)+1289*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309384512+1209*(D.n3:ℤ))
-  (extra:unpaid63 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312344919+1142*(D.n3:ℤ)) :
+  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310710000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312890000+1145*(D.n3:ℤ))
+  (e8gate:eighthGuard64 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) :
   terminalPrices (terminalCoordinates A B r)
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨
    (let x:=terminalCoordinates A B r
@@ -265,19 +264,18 @@ theorem terminal_move_reduction47 (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1310*(2*x 4+x 5)≤310202242+1195*x 6:=by
+        1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤312344919+1142*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
- have h41b:=terminal_short41b63 (A:=A) (B:=B) (r:=r) short41b
- have finish:=expense_cut rows hz hshort h41b extra htight
+ have finish:=expense_cut rows hz hshort htight e8gate
  have even:=even_cut47 rows hz hshort htight
  obtain ⟨j,J,e,_,Jn,en,_,gPow,dPow,df⟩:=A.second_exact_level B input.bn input.width
  rcases T60.alternatives data input j J e Jn en gPow dPow df with bill | ⟨j4,f,hf⟩
@@ -926,18 +924,17 @@ theorem move_fit47 {s:KerD45Syzygy D} (h:GInput47 s) :
   ∃ (u v w:K[X]) (R T:RatK) (A:NativeAlphaData s u v R T)
    (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q),
    NativeInputs A w ∧
-   1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310202242+1195*(D.n3:ℤ) ∧
-   1000*((D.W_F:ℤ)-5242874)+1289*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309384512+1209*(D.n3:ℤ) ∧
-   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312344919+1142*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310710000+1197*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312890000+1145*(D.n3:ℤ) ∧
    ¬CrossObjective6430 D∧A.secondPhi B=0∧Nonempty (A.TerminalData B w):=by
- obtain ⟨u,v,w,R,T,A,B,input,On,gate,short39,short41b,tight42,bad,zero,_⟩:=h
- exact ⟨u,v,w,R,T,A,B,input,short39,short41b,tight42,bad,zero,
+ obtain ⟨u,v,w,R,T,A,B,input,On,gate,short39,tight42,bad,zero,_⟩:=h
+ exact ⟨u,v,w,R,T,A,B,input,short39,tight42,bad,zero,
   A.native_terminal_data B input.p0 input.bn w input.p2 input.q2 input.r2
    input.Tn zero input.norm input.width⟩
 theorem move_reserve47 {s:KerD45Syzygy D} {wR:f.Rich}
   (b:Reduced.Equiv.Agree wR z s) (h:GInput47 s) (g:p.Good z) :
   ∃ m:K[X],p.Spec47 z m∧p.wj47 z m≠0∧(p.wj47 z m).natDegree≤40000000:=by
- obtain ⟨_,v,_,_,_,_,_,input,_,_,_,_,_,⟨data⟩⟩:=move_fit47 h
+ obtain ⟨_,v,_,_,_,_,_,input,_,_,_,_,⟨data⟩⟩:=move_fit47 h
  have a:=spec47 b input data g
  exact ⟨v,a,a.wn,a.cap⟩
 theorem move_core47 {T₀:K[X]} (f0: T₀^4∣D.gj 2) :

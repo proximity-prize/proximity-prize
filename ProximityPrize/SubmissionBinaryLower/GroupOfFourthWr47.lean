@@ -362,7 +362,7 @@ theorem wr_eq:p.wr^2=C f.μ*D.gj 2*(p.g^2*f.E+p.m*p.J^2):=by
  rw[add_pow_char _ _ 2,mul_pow,mul_pow,p.qq]
  linear_combination -p.g^2*p.hj
 theorem wr_small (wn:p.wr≠0):
-  3*p.wr.natDegree+5*f.E.natDegree<3*(delta S).natDegree+6*(loc (off S)).natDegree+15*D.n3:=by
+  3*p.wr.natDegree+3*f.E.natDegree<3*(delta S).natDegree+6*(loc (off S)).natDegree+9*D.n3:=by
  have v:=congrArg natDegree p.wr_eq
  rw[natDegree_pow] at v
  have vd:2*p.wr.natDegree≤cost D+(p.g^2*f.E+p.m*p.J^2).natDegree:=by
@@ -376,7 +376,7 @@ theorem wr_small (wn:p.wr≠0):
   rw[natDegree_mul (pow_ne_zero _ p.gn) f.en,natDegree_pow]
  let dj:ℤ:=(delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+
   2*(cost D:ℤ)-1048576
- have key:=f.cap.smallWr p.boundT (g:=(p.g.natDegree:ℤ)) (j:=dj) (p:=(p.wr.natDegree:ℤ))
+ have key:=f.cap.smallWr f.width63 p.boundT (g:=(p.g.natDegree:ℤ)) (j:=dj) (p:=(p.wr.natDegree:ℤ))
   (by omega) le_rfl
  suffices hh:2*(p.wr.natDegree:ℤ)≤max ((cost D:ℤ)+2*(p.g.natDegree:ℤ)+f.E.natDegree)
    (2*(cost D:ℤ)+2*((loc (low D)).natDegree:ℤ)+2*dj) by

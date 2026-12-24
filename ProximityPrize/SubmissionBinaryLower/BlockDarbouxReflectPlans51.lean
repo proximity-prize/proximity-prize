@@ -517,7 +517,7 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
      (p.r u.z).natDegree v.t.natDegree δ:=
    ⟨by omega,mm,dd,by omega,rr,ww,bw,view.even⟩
   have tn:a v.t≠0:=Polynomial.map_ne_zero v.tn
-  obtain ⟨W,wd,valid⟩:=(reserve44' N' span view F R (p.r u.z) m).add (Layout.pad54 Q tn)
+  obtain ⟨W,wd,valid⟩:=(reserve44' N' span view F R (p.r u.z) m).add (Layout.pad54 Q tn pc)
   have td:(a v.t).natDegree=v.t.natDegree:=natDegree_map ι
   rw[td] at wd
   let V:Submodule K (Q.space K):=Q.projSub W
@@ -543,7 +543,7 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
 end
 section
 include N N' in
-theorem tagPlans44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
+theorem tagPlans44 {cut:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   (U:Finset K) (sub:U⊆u.V) (many:12000<(U.image u.tag47).card)
   (A E':K→ K[X]) (divs:∀y∈U,u.cancel44 y (A y) (E' y))
   (δ:ℕ) (de:δ≤4*Roof47.excess v u.z+2) (h' f':BiPoly L)
@@ -554,17 +554,17 @@ theorem tagPlans44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   (bw:(p.r u.z).natDegree≤1048575+Roof47.excess v u.z)
   (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
   (funds:Funds44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z))
-  (e:E₀+4432480=4*1048575+cost (x.d u.z u.hz.mem).D)
-  (s:65017040+8*E₀≤ S₀+Debt) (sd:Debt≤90000)
-  (tr:7387100+2*E₀+Debt≤ T+157280) (tmax:T≤12000000)
+  (e:E₀+3*1477780=4*1048575+cost (x.d u.z u.hz.mem).D+5540)
+  (s:64978000+8*E₀≤ S₀+Debt) (sd:Debt≤90000)
+  (tr:7377820+2*E₀+Debt≤ T+161000) (tmax:T≤12000000)
   (tax:Funds44.scheme52 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree
-   (Roof47.excess v u.z) δ S₀ T E₀ (P₀.cost+R₀.cost) (P₁.cost+R₁.cost))
+   (Roof47.excess v u.z) δ S₀ T E₀ cut (P₀.cost+R₀.cost) (P₁.cost+R₁.cost))
   (pay₀:let D:=(x.d u.z u.hz.mem).D
      ∀y∈U,earns44 P₀ R₀ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
        (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree S₀ T)
   (pay₁:let D:=(x.d u.z u.hz.mem).D
      ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
-       (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T-(7387100+2*E₀)) T):
+       (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7377820+2*E₀)) T):
   let D:=(x.d u.z u.hz.mem).D
   ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤V.card ∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by

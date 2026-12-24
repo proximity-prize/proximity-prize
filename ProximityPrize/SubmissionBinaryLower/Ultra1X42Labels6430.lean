@@ -18,11 +18,11 @@ set_option maxRecDepth 6500
 local notation "I" => BinaryIRSProfile.Index
 def depth (k:ℕ):ℕ:=
  if k=0 then 1734 else if k=1 then 1530 else if k=2 then 1326 else 1635
-def sourceWeight (t v profile:ℕ):ℕ:=3979725839+958*v-204*t-204*min 3500 ((profile-429000)/5)
+def sourceWeight (t v profile:ℕ):ℕ:=3978975119+958*v-204*t-204*min 17300 ((profile-429000)/5)
 noncomputable def orderCount (k:I→ℕ) (j:ℕ):ℕ:=
  (Finset.univ.filter fun i=> k i=j).card
 theorem sourceWeight_cast (t v profile:ℕ) (ht:t≤629145):
-  (sourceWeight t v profile:ℤ)=3979725839-204*((min 3500 ((profile-429000)/5):ℕ):ℤ)-204*(t:ℤ)+958*(v:ℤ):=by
+  (sourceWeight t v profile:ℤ)=3978975119-204*((min 17300 ((profile-429000)/5):ℕ):ℤ)-204*(t:ℤ)+958*(v:ℤ):=by
  unfold sourceWeight
  omega
 private theorem moments_eq_affineMoments (w s n:ℕ):
@@ -91,10 +91,10 @@ private theorem cofactor_rank3:
   rankKerD 1632 406=959661627∧localMoment 1632 406=1179218791863:=
  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem regular_source_rank:
-  rankKerD 1336 407=628200588∧localMoment 1336 407=649070307178:=
+  rankKerD 1371 407=663917458∧localMoment 1371 407=701332838758:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem regular_cofactor_rank:
-  rankKerD 1334 406=624869206∧localMoment 1334 406=644570800019:=
+  rankKerD 1369 406=660448631∧localMoment 1369 406=696551131324:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private def costAt (q T H d k:ℕ):ℤ:=
  (rankKerD d 407:ℤ)*((T:ℤ)+1)-q*localMoment d 407 -
@@ -121,69 +121,69 @@ private theorem grouped_cost (q T H:ℕ) (k:I→ℕ) (cap: ∀ i,k i≤3):
  rfl
 namespace Low35
 private theorem source_early:
-  affineMoments 1048575 407 3701 408 =
+  affineMoments 1048575 407 3795 408 =
    ![83436,22638968,0,23738644551116,7252155910365938,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem source_mid:
-  affineMoments 1048575 407 3701 3700 =
-   ![1424926,2777389506,0,2912300917276212,7209272152995275088,0,0,0]:=by
- apply extendPairReceipt 1048575 407 3701 408 1646 0 407 0 408 0 0 (by decide) _ _ source_early
+  affineMoments 1048575 407 3795 3794 =
+   ![1463231,2920899212,0,3062781599459659,7773077693086108634,0,0,0]:=by
+ apply extendPairReceipt 1048575 407 3795 408 1693 0 407 0 408 0 0 (by decide) _ _ source_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem source_full:
-  affineMoments 1048575 407 3701 3701 =
-   ![1425333,2778895406,0,2913879966286091,7215114634331827388,0,0,0]:=by
- rw[show (3701:ℕ)=3700+1 by decide,momentsNext,source_mid]
+  affineMoments 1048575 407 3795 3795 =
+   ![1463638,2922443370,0,3064400764851888,7779220806584225460,0,0,0]:=by
+ rw[show (3795:ℕ)=3794+1 by decide,momentsNext,source_mid]
  decide +kernel
 private theorem source_moments:
-  moments 1048575 407 3701 =
-   (1425333,2778895406,2913879966286091,7215114634331827388):=by
+  moments 1048575 407 3795 =
+   (1463638,2922443370,3064400764851888,7779220806584225460):=by
  rw[moments_eq_affineMoments,source_full];rfl
 private theorem cofactor_early:
-  affineMoments 1048575 406 3696 407 =
+  affineMoments 1048575 406 3790 407 =
    ![83028,22472912,0,23564522463944,7181288220886934,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactor_mid:
-  affineMoments 1048575 406 3696 3695 =
-   ![1419600,2763114620,0,2897332630439660,7162468994966352410,0,0,0]:=by
- apply extendPairReceipt 1048575 406 3696 407 1644 0 406 0 407 0 0 (by decide) _ _ cofactor_early
+  affineMoments 1048575 406 3790 3789 =
+   ![1457811,2906081100,0,3047243699458368,7723390851297935901,0,0,0]:=by
+ apply extendPairReceipt 1048575 406 3790 407 1691 0 406 0 407 0 0 (by decide) _ _ cofactor_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem cofactor_full:
-  affineMoments 1048575 406 3696 3696 =
-   ![1420006,2764614790,0,2898905671115195,7168281380262454235,0,0,0]:=by
- rw[show (3696:ℕ)=3695+1 by decide,momentsNext,cofactor_mid]
+  affineMoments 1048575 406 3790 3790 =
+   ![1458217,2907619434,0,3048856757950203,7729502729923498716,0,0,0]:=by
+ rw[show (3790:ℕ)=3789+1 by decide,momentsNext,cofactor_mid]
  decide +kernel
 private theorem cofactor_moments:
-  moments 1048575 406 3696 =
-   (1420006,2764614790,2898905671115195,7168281380262454235):=by
+  moments 1048575 406 3790 =
+   (1458217,2907619434,3048856757950203,7729502729923498716):=by
  rw[moments_eq_affineMoments,cofactor_full];rfl
 private def sourceDimension (q T:ℕ) (W:ℤ):ℤ:=
- (W+1)*(((T:ℤ)+1)*1425333-q*2778895406) -
-  (((T:ℤ)+1)*2913879966286091-q*7215114634331827388)
+ (W+1)*(((T:ℤ)+1)*1463638-q*2922443370) -
+  (((T:ℤ)+1)*3064400764851888-q*7779220806584225460)
 private def cofactorDimension (q T H:ℕ) (W WF:ℤ):ℤ:=
- (W-WF+2)*(((T:ℤ)-H+1)*1420006-q*2764614790) -
-  (((T:ℤ)-H+1)*2898905671115195-q*7168281380262454235)
+ (W-WF+2)*(((T:ℤ)-H+1)*1458217-q*2907619434) -
+  (((T:ℤ)-H+1)*3048856757950203-q*7729502729923498716)
 private def margin (q H:ℕ) (W WF n₀ n₁ v:ℤ):ℤ:=
- let T:=8500000*q
- sourceDimension q T (W+30000000)-cofactorDimension q T H (W+30000000) WF -
+ let T:=3300000*q
+ sourceDimension q T (W+135000000)-cofactorDimension q T H (W+135000000) WF -
   2*(groupedCost q T H n₀ n₁ v+1500000*
-   (costAt q T H 1336 2-localCost q T H 2+14450*((T:ℤ)+407*H+1)))
+   (costAt q T H 1371 2-localCost q T H 2+67680*((T:ℤ)+407*H+1)))
 private theorem endpoint_positive (q:ℕ) (hq:q=1∨q=2) (upper:Bool)
   (t n₀ n₁ v:ℕ) (lower:0≤t) (gap:429000+0*v≤t+4*n₀+2*n₁):
   0 < margin q ((if upper then 42 else 0)*q)
-   ((3979725839-204*((min 3500 (((t+4*n₀+2*n₁)-429000)/5):ℕ):ℤ))-204*(t:ℤ)+958*(v:ℤ)) ((t:ℤ)+5242874) n₀ n₁ v:=by
+   ((3978975119-204*((min 17300 (((t+4*n₀+2*n₁)-429000)/5):ℕ):ℤ))-204*(t:ℤ)+958*(v:ℤ)) ((t:ℤ)+5242874) n₀ n₁ v:=by
  have hl:(0:ℤ)≤(t:ℤ):=by exact_mod_cast lower
  have hg:429000+0*(v:ℤ)≤(t:ℤ)+4*(n₀:ℤ)+2*(n₁:ℤ):=by
   exact_mod_cast gap
  have hn₀:0≤(n₀:ℤ):=by positivity
  have hn₁:0≤(n₁:ℤ):=by positivity
  have hv:0≤(v:ℤ):=by positivity
- have band: 5*(3979725839-204*((min 3500 (((t+4*n₀+2*n₁)-429000)/5):ℕ):ℤ))≥
-   5*3979725839-204*((t:ℤ)+4*n₀+2*n₁-429000):=by omega
- generalize (3979725839-204*((min 3500 (((t+4*n₀+2*n₁)-429000)/5):ℕ):ℤ))=W at band ⊢
+ have band: 5*(3978975119-204*((min 17300 (((t+4*n₀+2*n₁)-429000)/5):ℕ):ℤ))≥
+   5*3978975119-204*((t:ℤ)+4*n₀+2*n₁-429000):=by omega
+ generalize (3978975119-204*((min 17300 (((t+4*n₀+2*n₁)-429000)/5):ℕ):ℤ))=W at band ⊢
  rcases hq with rfl | rfl<;>cases upper <;>
   norm_num[margin,sourceDimension,cofactorDimension,groupedCost,localCost,costAt,depth,
    regular_source_rank.1,regular_source_rank.2,regular_cofactor_rank.1,regular_cofactor_rank.2,
@@ -216,9 +216,9 @@ private theorem margin_positive (q H:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
   ·exact add_pos_of_pos_of_nonneg (mul_pos h p0) (mul_nonneg h₁ p1.le)
  have hpM:0<(42*(q:ℤ))*M H:=by rw[eq];exact hR
  exact pos_of_mul_pos_right hpM hp.le
-private theorem source_linear (W q T:ℕ) (hW:1048575*3700≤W) (r:q*3700≤T+1):
-  (linearDimension 1048575 W 407 q T 3700 1:ℤ)=sourceDimension q T W:=by
- have h:=dimension_eq_moments 1048575 W 407 q T 3700 1 (by decide) (by decide) hW r
+private theorem source_linear (W q T:ℕ) (hW:1048575*3794≤W) (r:q*3794≤T+1):
+  (linearDimension 1048575 W 407 q T 3794 1:ℤ)=sourceDimension q T W:=by
+ have h:=dimension_eq_moments 1048575 W 407 q T 3794 1 (by decide) (by decide) hW r
  dsimp only at h
  rw[source_moments] at h
  dsimp only at h
@@ -226,10 +226,10 @@ private theorem source_linear (W q T:ℕ) (hW:1048575*3700≤W) (r:q*3700≤T+1)
  unfold sourceDimension
  linear_combination h
 private theorem cofactor_linear (W WF q T H:ℕ) (hWF:WF≤W) (hT:H≤T)
-  (hW:1048575*3695≤W-WF) (r:q*3695≤T-H+1):
-  (linearDimension 1048575 (W-WF) 406 q (T-H) 3695 2:ℤ) =
+  (hW:1048575*3789≤W-WF) (r:q*3789≤T-H+1):
+  (linearDimension 1048575 (W-WF) 406 q (T-H) 3789 2:ℤ) =
    cofactorDimension q T H W WF:=by
- have h:=dimension_eq_moments 1048575 (W-WF) 406 q (T-H) 3695 2
+ have h:=dimension_eq_moments 1048575 (W-WF) 406 q (T-H) 3789 2
   (by decide) (by decide) hW r
  dsimp only at h
  rw[cofactor_moments] at h
@@ -238,42 +238,42 @@ private theorem cofactor_linear (W WF q T H:ℕ) (hWF:WF≤W) (hT:H≤T)
  unfold cofactorDimension
  linear_combination h
 private theorem sourceWeight_low (t v p:ℕ) (ht:t≤629145):
-  3880666259≤sourceWeight t v p+30000000:=by
+  3982096259≤sourceWeight t v p+135000000:=by
  unfold sourceWeight
  omega
 theorem slot_surplus (q H WF:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
   (lo:5242874≤WF) (hl:5242874≤WF) (hi:WF<5872020) (k:I→ℕ) (cap: ∀ i,k i≤3)
   (gap:429000+0*orderCount k 3≤WF-5242874+4*orderCount k 0+2*orderCount k 1)
   (R:Finset I) (size:R.card=1500000) (reg:∀ i∈R,k i=2):
-  let W:=sourceWeight (WF-5242874) (orderCount k 3) (WF-5242874+4*orderCount k 0+2*orderCount k 1)+30000000
-  let T:=8500000*q
-  let m:=fun i:I=>depth (k i)+(if i∈R then 10 else 0)
+  let W:=sourceWeight (WF-5242874) (orderCount k 3) (WF-5242874+4*orderCount k 0+2*orderCount k 1)+135000000
+  let T:=3300000*q
+  let m:=fun i:I=>depth (k i)+(if i∈R then 45 else 0)
   (∑ i,Fintype.card (Seeds (m i) 407 q T)) +
-    1500000*(14450*(T+407*H+1)) +
-    Fintype.card (TotalSlots wY (W-WF) 406 q (T-H) 3695) <
-   Fintype.card (TotalSlots wY W 407 q T 3700) +
+    1500000*(67680*(T+407*H+1)) +
+    Fintype.card (TotalSlots wY (W-WF) 406 q (T-H) 3789) <
+   Fintype.card (TotalSlots wY W 407 q T 3794) +
     ∑ i,Fintype.card (Seeds (m i-k i) 406 q (T-H)):=by
  dsimp only
- let W:=sourceWeight (WF-5242874) (orderCount k 3) (WF-5242874+4*orderCount k 0+2*orderCount k 1)+30000000
- let T:=8500000*q
- let m:=fun i:I=>depth (k i)+(if i∈R then 10 else 0)
+ let W:=sourceWeight (WF-5242874) (orderCount k 3) (WF-5242874+4*orderCount k 0+2*orderCount k 1)+135000000
+ let T:=3300000*q
+ let m:=fun i:I=>depth (k i)+(if i∈R then 45 else 0)
  change (∑ i,Fintype.card (Seeds (m i) 407 q T)) +
-   1500000*(14450*(T+407*H+1)) +
-   Fintype.card (TotalSlots wY (W-WF) 406 q (T-H) 3695) <
-  Fintype.card (TotalSlots wY W 407 q T 3700) +
+   1500000*(67680*(T+407*H+1)) +
+   Fintype.card (TotalSlots wY (W-WF) 406 q (T-H) 3789) <
+  Fintype.card (TotalSlots wY W 407 q T 3794) +
    ∑ i,Fintype.card (Seeds (m i-k i) 406 q (T-H))
  have hT:H≤T:=height.trans (Nat.mul_le_mul_right q (by decide))
- have width:3880666259≤W:=sourceWeight_low (WF-5242874) (orderCount k 3) (WF-5242874+4*orderCount k 0+2*orderCount k 1) (by omega)
- have hsW:1048575*3700≤W:=by omega
- have hcW:1048575*3695≤W-WF:=by omega
+ have width:3982096259≤W:=sourceWeight_low (WF-5242874) (orderCount k 3) (WF-5242874+4*orderCount k 0+2*orderCount k 1) (by omega)
+ have hsW:1048575*3794≤W:=by omega
+ have hcW:1048575*3789≤W-WF:=by omega
  have hWF:WF≤W:=by omega
- have hsT:q*3700≤T+1:=by unfold T;rcases hq with rfl | rfl<;>decide
- have hcT:q*3695≤T-H+1:=by unfold T;rcases hq with rfl | rfl<;>omega
+ have hsT:q*3794≤T+1:=by unfold T;rcases hq with rfl | rfl<;>decide
+ have hcT:q*3789≤T-H+1:=by unfold T;rcases hq with rfl | rfl<;>omega
  have hloc (i:I):
    costAt q T H (m i) (k i) =
     (Fintype.card (Seeds (m i) 407 q T):ℤ) -
      Fintype.card (Seeds (m i-k i) 406 q (T-H)):=by
-  have hd:m i≤1744:=by unfold m depth;split_ifs<;>decide
+  have hd:m i≤1779:=by unfold m depth;split_ifs<;>decide
   have hc:=Nat.sub_le (m i) (k i)
   have hrs:q*(407+2*m i)≤T+1:=by
    unfold T;rcases hq with rfl | rfl<;>omega
@@ -285,7 +285,7 @@ theorem slot_surplus (q H WF:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
   zify [hT] at a b
   linarith only[a,b]
  have shift (i:I):costAt q T H (m i) (k i)=localCost q T H (k i)+
-    (if i∈R then costAt q T H 1336 2-localCost q T H 2 else 0):=by
+    (if i∈R then costAt q T H 1371 2-localCost q T H 2 else 0):=by
   by_cases hi:i∈R
   ·unfold m
    rw[if_pos hi,if_pos hi,reg i hi,add_comm (localCost _ _ _ _),sub_add_cancel]
@@ -293,17 +293,17 @@ theorem slot_surplus (q H WF:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
   ·simp only[m,if_neg hi,add_zero,localCost]
  have grouped:(∑ i,costAt q T H (m i) (k i)) =
    groupedCost q T H (orderCount k 0) (orderCount k 1) (orderCount k 3)+
-    1500000*(costAt q T H 1336 2-localCost q T H 2):=by
+    1500000*(costAt q T H 1371 2-localCost q T H 2):=by
   simp only[shift,Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,
    Finset.univ_inter,Finset.sum_const,nsmul_eq_mul,size,Nat.cast_ofNat,grouped_cost q T H k cap]
- have low:=(linearDimension_bounds 1048575 W 407 q T 3700 (by decide) hsW).1
- have high:=(linearDimension_bounds 1048575 (W-WF) 406 q (T-H) 3695 (by decide) hcW).2
+ have low:=(linearDimension_bounds 1048575 W 407 q T 3794 (by decide) hsW).1
+ have high:=(linearDimension_bounds 1048575 (W-WF) 406 q (T-H) 3789 (by decide) hcW).2
  have hp:=margin_positive q H hq height (WF-5242874) (orderCount k 0) (orderCount k 1)
   (orderCount k 3) (by omega) (by omega) gap
  rw[Nat.sub_add_cancel lo] at hp
- have hlin:(linearDimension 1048575 (W-WF) 406 q (T-H) 3695 2:ℤ) +
-   2*((∑ i,costAt q T H (m i) (k i))+((1500000*(14450*(T+407*H+1)):ℕ):ℤ)) <
-   (linearDimension 1048575 W 407 q T 3700 1:ℤ):=by
+ have hlin:(linearDimension 1048575 (W-WF) 406 q (T-H) 3789 2:ℤ) +
+   2*((∑ i,costAt q T H (m i) (k i))+((1500000*(67680*(T+407*H+1)):ℕ):ℤ)) <
+   (linearDimension 1048575 W 407 q T 3794 1:ℤ):=by
   rw[source_linear W q T hsW hsT,cofactor_linear W WF q T H hWF hT hcW hcT,grouped]
   unfold margin at hp
   dsimp only[T,W] at hp ⊢
@@ -311,9 +311,9 @@ theorem slot_surplus (q H WF:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
   linarith only[hp]
  simp only[hloc,Finset.sum_sub_distrib,← Nat.cast_sum] at hlin
  change (∑ i,Fintype.card (Seeds (m i) 407 q T)) +
-   1500000*(14450*(T+407*H+1)) +
-   Fintype.card (TotalSlots 1048575 (W-WF) 406 q (T-H) 3695) <
-  Fintype.card (TotalSlots 1048575 W 407 q T 3700) +
+   1500000*(67680*(T+407*H+1)) +
+   Fintype.card (TotalSlots 1048575 (W-WF) 406 q (T-H) 3789) <
+  Fintype.card (TotalSlots 1048575 W 407 q T 3794) +
    ∑ i,Fintype.card (Seeds (m i-k i) 406 q (T-H))
  omega
 end Low35
@@ -356,8 +356,8 @@ theorem gap_eq_charge (WF:ℕ) (k:I→ℕ) (Az:Finset I):
  ring
 theorem fit_load (WF:ℕ) (lo:5242874≤WF) (hi:WF<5872020)
   (k:I→ℕ) (cap: ∀ i,k i≤3)
-  (Az:Finset I) (many:1477860≤Az.card) (forced: ∀ i,k i=3→i∈Az)
-  (gap:((57000-((min 3500 (((WF-5242874+4*orderCount k 0+2*orderCount k 1)-429000)/5):ℕ):ℤ))-(orderCount k 3:ℤ)/3)-((Az.card-1477860:ℕ):ℤ)≤G_val WF k Az):
+  (Az:Finset I) (many:1477780≤Az.card) (forced: ∀ i,k i=3→i∈Az)
+  (gap:((54600-((min 17300 (((WF-5242874+4*orderCount k 0+2*orderCount k 1)-429000)/5):ℕ):ℤ))-(orderCount k 3:ℤ)/3)≤G_val WF k Az+((Az.card-1477780:ℕ):ℤ)):
   sourceWeight (WF-5242874) (orderCount k 3) (WF-5242874+4*orderCount k 0+2*orderCount k 1) < ∑ i∈Az,2*depth (k i):=by
  have term (i:I):((2*depth (k i):ℕ):ℤ) =
    3264-204*charge (k i)+(if k i=3 then 1026 else 0):=by
@@ -397,9 +397,9 @@ theorem fit_order (k:I→ℕ) (cap: ∀ i,k i≤3)
   sum_indicator,third_filter k Az forced] at h
  rw[orderCount,mul_comm 3264 (Az.card:ℤ),mul_comm 1026]
  exact h
-theorem weight_cap (WF v W:ℕ) {profile:ℕ} (hi:WF<5872020) (hv:v≤79200)
+theorem weight_cap (WF v W:ℕ) {profile:ℕ} (hi:WF<5872020) (hv:v≤80400)
   (hW:W≤sourceWeight (WF-5242874) v profile+407*(WF-(wY-1))):
-  W≤5890395974:=by
+  W≤5890794854:=by
  change W≤sourceWeight (WF-5242874) v profile+407*(WF-1048574) at hW
  unfold sourceWeight at hW
  omega
@@ -408,7 +408,7 @@ theorem deficit (WF W:ℕ) (lo:5242874≤WF) (hi:WF<5872020)
   (hW:W≤sourceWeight (WF-5242874) (orderCount k 3) (WF-5242874+4*orderCount k 0+2*orderCount k 1)+407*(WF-(wY-1)))
   (hord:3264*(Az.card:ℤ)+203*(∑ i∈Az,charge (k i))+1026*(orderCount k 3:ℤ) ≤
    ∑ i∈Az,(ord i:ℤ)):
-  (W:ℤ)-(∑ i∈Az,(ord i:ℤ))+2*(1632:ℤ)*((Az.card:ℤ)-1477860) ≤
+  (W:ℤ)-(∑ i∈Az,(ord i:ℤ))+2*(1632:ℤ)*((Az.card:ℤ)-1477780) ≤
    1416509393:=by
  have hg:=gap_le WF hi k Az
  rw[gap_eq_charge] at hg
@@ -420,8 +420,8 @@ section
 open B6407IntFarkas (CapWitness)
 def priceWitness:CapWitness:=⟨false,0,0,0,0,0,0,0,0,0⟩
 theorem allowance_receipt (q:ℕ) (hq:q=1∨q=2):
-  Binary6407NativeCaps.allowance 1632 5328 5890395974 1416509393 q
-   (8517094*q) (480900000000000000*q) priceWitness=true:=by
+  Binary6407NativeCaps.allowance 1632 5422 5890794854 1416509393 q
+   (3317094*q) (199900000000000000*q) priceWitness=true:=by
  rcases hq with rfl | rfl<;>decide +kernel
 end
 section
@@ -447,13 +447,13 @@ theorem model_order_cap {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):
 /-- The charge bound leaves a fixed number of regular order-two sites on both
 short profile intervals. Selecting a subset fixes the interpolation dimensions. -/
 theorem choose_regular {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (charge:B6407LabelAlphabet.charge f<237600)
+  (charge:B6407LabelAlphabet.charge f<241200)
   (low:orderCount f.k 0+orderCount f.k 1≤350000):
   ∃ R:Finset I,R⊆B6407MixedTotal.regular f ∧ R.card=1500000:=by
  have sumk:=B6407GateOrdinary.sum_by_k (Finset.univ:Finset I) f.k (model_order_cap f) (fun _=> 1)
  simp only[Finset.sum_const,nsmul_eq_mul,Finset.card_univ,BinaryIRSProfile.card_index,mul_one] at sumk
  change 2097152=orderCount f.k 0+orderCount f.k 1+orderCount f.k 2+orderCount f.k 3 at sumk
- change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<237600 at charge
+ change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<241200 at charge
  have cover:(Finset.univ.filter fun i:I=>f.k i=2)⊆
     B6407MixedTotal.regular f ∪ B6407LabelAlphabet.exceptions f:=by
   intro i hi
@@ -569,8 +569,8 @@ theorem regular_capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
 structure Capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (Q:BiPoly (Polynomial K)) (E:Finset K):Prop where
  exceptions:E.card≤63000000*q
  nonzero:Q≠0
- degree:Q.natDegree≤5328
- seed: ∀ j a,((Q.coeff j).coeff a).natDegree≤8517094*q
+ degree:Q.natDegree≤5422
+ seed: ∀ j a,((Q.coeff j).coeff a).natDegree≤3317094*q
  spatial:weightedSupportDegree Q wY ≤
   sourceWeight (f.WF-5242874) (orderCount f.k 3) (f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)+407*(f.WF-(wY-1))
  order: ∀ i,resultantOrder (depth (f.k i)) (f.k i) 407 ≤
@@ -578,25 +578,25 @@ structure Capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (Q:BiPoly (Pol
  roots: ∀ (z:K),z∉E→∀ (P:K[X]) (Az:Finset I),P.natDegree≤wY →
   evalContact (evalZContact f.F z) P=0 →
   (∀ i,i∈Az↔P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
-  1477860≤Az.card→(∀ i,f.k i=3→i∈Az) →
-  ((57000-((min 3500 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-429000)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)-((Az.card-1477860:ℕ):ℤ)≤G_val f.WF f.k Az→triEval Q z P=0
+  1477780≤Az.card→(∀ i,f.k i=3→i∈Az) →
+  ((54600-((min 17300 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-429000)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k Az+((Az.card-1477780:ℕ):ℤ)→triEval Q z P=0
 theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (lo:5242874≤f.WF) (hi:f.WF<5872020) (hl:5242874≤f.WF) (band:f.WF<5872020)
-  (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f<237600)
+  (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f<241200)
   (low:orderCount f.k 0+orderCount f.k 1≤350000)
   (profile:429000+0*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1):
   ∃ Q E,Capture f Q E:=by
  let H:=mixed q f.F
- let T:=8500000*q
+ let T:=3300000*q
  have hT:H≤T:=height.trans (Nat.mul_le_mul_right q (by decide))
  obtain ⟨R,sub,size⟩:=BUltra1X42.choose_regular f charge low
  have reg (i:I) (hi:i∈R):f.k i=2:=(Finset.mem_filter.mp (sub hi)).2.1
  have excess:=Low35.slot_surplus q H f.WF hq height lo hl band f.k (model_order_cap f) profile R size reg
  obtain ⟨Q,E,nonzero,degree,ecard,seed,spatial,order,root⟩:=
-  BUltra1X42.regular_capture f R sub size depth 407 10 3700 T
+  BUltra1X42.regular_capture f R sub size depth 407 45 3794 T
    (sourceWeight (f.WF-5242874) (orderCount f.k 3) (f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)) (by decide) hT (by decide) excess
- have hseed:T+407*H≤8517094*q:=by
+ have hseed:T+407*H≤3317094*q:=by
   calc
    T+407*H≤T+407*(42*q):=Nat.add_le_add_left (Nat.mul_le_mul_left 407 height) _
    _=_:=by unfold T;ring
@@ -625,7 +625,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (lo:5242874≤f.WF) (hi:f.WF<5872020)
-  (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f<237600)
+  (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f<241200)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
@@ -633,8 +633,8 @@ theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (low:orderCount f.k 0+orderCount f.k 1≤350000)
   (profile:429000+0*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-  (gap: ∀ z∈S,((57000-((min 3500 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-429000)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)-(((Az z).card-1477860:ℕ):ℤ)≤G_val f.WF f.k (Az z)):
-  S.card≤481000000000000000*q:=by
+  (gap: ∀ z∈S,((54600-((min 17300 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-429000)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (Az z)+(((Az z).card-1477780:ℕ):ℤ)):
+  S.card≤200000000000000000*q:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨z₀,hz₀⟩:=nonempty
   let d (z:K) (hz:z∈S):NativeAt f z (P z) (Az z):=Classical.choice (native z hz)
@@ -652,8 +652,8 @@ theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   have forced (z:K) (hz:z∈S) (i:I) (h:f.k i=3):i∈Az z:=by
    rw[← (d z hz).fitSet]
    exact (d z hz).forcedFits i ((d z hz).orders ▸ h)
-  have hv:orderCount f.k 3≤79200:=by
-   change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<237600 at charge
+  have hv:orderCount f.k 3≤80400:=by
+   change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<241200 at charge
    omega
   have cap:=model_order_cap f
   obtain ⟨Q,E,cert⟩:=capture hq f lo hi hl hu height charge low profile
@@ -667,8 +667,8 @@ theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
      (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
      2*(1632:ℤ)*((Az z).card-(A:ℤ))≤1416509393:=
    deficit f.WF _ lo hi f.k (Az z) _ cert.spatial (fit_order f.k cap (Az z) (forced z hz) _ cert.order)
-  have ticket:SliceTicket u₀ u₁ q (S\E) P Az (480900000000000000*q):=
-   .lineOrder Q 1632 5328 (8517094*q) 5890395974 1416509393 priceWitness
+  have ticket:SliceTicket u₀ u₁ q (S\E) P Az (199900000000000000*q):=
+   .lineOrder Q 1632 5422 (3317094*q) 5890794854 1416509393 priceWitness
     (allowance_receipt q hq) cert.nonzero cert.degree cert.seed
     (weight_cap f.WF _ _ hi hv cert.spatial) van (fun z hz=>defBound z (back z hz))
   have good:=ticket.card_le hq (fun z hz=>deg z (back z hz)) (fun z hz=>many z (back z hz))

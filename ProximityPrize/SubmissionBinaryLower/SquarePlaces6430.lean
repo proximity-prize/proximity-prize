@@ -144,8 +144,8 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  292130*1000000≤1000000*t+2486881*n0+1243338*n1-1104114*v-63521*z ∨
-  285167*1000000≤1000000*t+2386237*n0+1193027*n1-1105623*v-79195*z:=by
+  292469*1000000≤1000000*t+2490636*n0+1245221*n1-1108016*v-63613*z ∨
+  285609*1000000≤1000000*t+2387812*n0+1193814*n1-1107063*v-79247*z:=by
  by_contra! hbad
  rcases le_max_iff.mp pole with h|h<;>rcases cmp with h'|h'<;>linarith
 theorem flat_objective6430 {D:KerD45Data}
@@ -157,7 +157,7 @@ theorem flat_objective6430 {D:KerD45Data}
   (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
   (gateI:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨

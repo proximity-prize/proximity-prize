@@ -50,13 +50,14 @@ set_option maxHeartbeats 2000000
 variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem finiteFarOne60
-  (he:t.tier.e=13) (div:μ (D.gj 2)∣A.coeff 13) (ur:U∣r^98000)
+  (he:t.tier.e=13) (div:μ (D.gj 2)∣A.coeff 13) (ur:U∣r^98000) (rt:IsCoprime r T)
   {f:Twin s} (m:Clip f T r U) (tp:TInput47 D T) (rn:r≠0)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1):
   t.excess60 (some x)+(if x∈remote60 D r T then (1:ℝ) else 0)≤(if x∈lowSet D then lowBase60 t.tier.e else 0)+
-   (40*(ordK(x,U):ℝ)+58*ordK(x,T)-33*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q))+(ordK(x,m.q):ℝ)/3:=by
-  have fee:=t.finiteShare60 NL sd m tp rn aux x hx
+   ((if t.tier.e=13 then 21 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 39 else 55)*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q))+(ordK(x,m.q):ℝ)/3:=by
+  have fee:=t.finiteShare60 NL sd m tp rn ur rt aux x hx
+  simp only [if_pos he] at fee ⊢
   split
   case isFalse=>exact add_le_add fee (by positivity)
   case isTrue h=>
@@ -68,9 +69,11 @@ theorem finiteFarOne60
      change eval (ι (BinaryIRSProfile.domain j)) (T.map ι)≠0 at tx
      rw[eval_map_apply] at tx
      exact (_root_.map_ne_zero_iff ι ι.injective).mp tx
-    have p:=t.finiteOne60 NL m tp rn aux _ hx 1 (.inr ⟨rfl,vx,j,rfl,kj,cl⟩)
+    have p:=t.finiteOne60 NL m tp rn aux _ hx 1 (.inr ⟨rfl,vx,he,div,j,rfl,kj,cl⟩)
     have ze:ordK(point j,r)=0:=rootMultiplicity_eq_zero rx
-    rw[ze,Nat.cast_zero] at p ⊢
+    have zt:ordK(point j,T)=0:=rootMultiplicity_eq_zero tx
+    have zu:=clearAux64 ur rx
+    simp only[ze,zt,zu,Nat.cast_zero,mul_zero,zero_add,sub_zero,add_zero] at p ⊢
     linarith only[p,Nat.cast_nonneg (α:=ℝ) (ordK(point j,m.q))]
    have ux:(μ U).eval x≠0:=by
      intro u
@@ -97,19 +100,19 @@ theorem finiteFarOne60
    exact add_le_add fee (by linarith only[q])
 include NL sd in
 theorem finiteFar60
-  (he:t.tier.e=13) (div:μ (D.gj 2)∣A.coeff 13) (ur:U∣r^98000)
+  (he:t.tier.e=13) (div:μ (D.gj 2)∣A.coeff 13) (ur:U∣r^98000) (rt:IsCoprime r T)
   {f:Twin s} (m:Clip f T r U) (tp:TInput47 D T) (rn:r≠0)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   let S:=t.W.filter (fun x=>¬token D (some x)=1)
   ∃C₁:ℕ,(∑x∈S,t.excess60 (some x))+(remote60 D r T).card≤lowBase60 t.tier.e*D.n1+
-   40*U.natDegree+58*T.natDegree-33*r.natDegree+unit60 t.tier.e*(C₁:ℝ)+(C₁:ℝ)/3 ∧
+   (if t.tier.e=13 then 21 else 30)*U.natDegree+3*T.natDegree-(if t.tier.e=13 then 39 else 55)*r.natDegree+unit60 t.tier.e*(C₁:ℝ)+(C₁:ℝ)/3 ∧
    earmark D T r U+C₁+
    (∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2))
    ≤f.E.natDegree+2*f.C0.natDegree:=by
   intro S₁
   have no:∀x∈S₁,¬token D (some x)=1:=fun x hx=>(Finset.mem_filter.mp hx).2
   refine ⟨∑x∈S₁,ordK(x,m.q),?_,?_⟩
-  ·have a:=Finset.sum_le_sum (s:=S₁) (fun x hx=>t.finiteFarOne60 NL sd he div ur m tp rn aux x (no x hx))
+  ·have a:=Finset.sum_le_sum (s:=S₁) (fun x hx=>t.finiteFarOne60 NL sd he div ur rt m tp rn aux x (no x hx))
    rw[Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr (t.remoteSet60 r),Finset.sum_const,nsmul_eq_mul,mul_one] at a
    have b:(∑x∈S₁,if x∈lowSet D then lowBase60 t.tier.e else 0)≤lowBase60 t.tier.e*D.n1:=by
     rw[←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_comm]
@@ -122,6 +125,6 @@ theorem finiteFar60
    simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.sum_div,←Finset.mul_sum,←Nat.cast_sum] at a
    have bound(p:K[X]):((∑x∈S₁,ordK(x,p):ℕ):ℝ)≤p.natDegree:=by exact_mod_cast Clip.ord_bound S₁ p
    have r':((∑x∈S₁,ordK(x,r):ℕ):ℝ)=r.natDegree:=by exact_mod_cast t.mass60 sd
-   linarith only[a,b,bound U,bound T,r']
+   split_ifs at a ⊢<;>linarith only[a,b,bound U,bound T,r']
   rw[add_assoc]
   exact (Nat.add_le_add_left (m.pool S₁ no) _).trans m.deg.le

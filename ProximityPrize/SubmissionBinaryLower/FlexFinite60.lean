@@ -52,21 +52,17 @@ theorem finiteOne60
   {f:Twin s} (m:Clip f T r U) (tp:TInput47 D T) (rn:r≠0)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1)
-  (c:ℝ) (hc:c=0∨c=1∧(μ (D.gj 2)).eval x=0∧∃j:I,point j=x∧D.k j=1∧T.eval (BinaryIRSProfile.domain j)≠0):
+  (c:ℝ) (hc:c=0∨c=1∧(μ (D.gj 2)).eval x=0∧t.tier.e=13∧μ (D.gj 2)∣A.coeff 13∧∃j:I,point j=x∧D.k j=1∧T.eval (BinaryIRSProfile.domain j)≠0):
   t.excess60 (some x)+c≤(if x∈lowSet D then lowBase60 t.tier.e else 0)+
-   (40*(ordK(x,U):ℝ)+58*ordK(x,T)+23*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
+   (40*(ordK(x,U):ℝ)+50*ordK(x,T)+23*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
   by_cases hx':∃j:I,point j=x∧D.k j=1∧T.eval (BinaryIRSProfile.domain j)≠0
   ·obtain ⟨j,rfl,hj,cl⟩:=hx'
    have hj':point j∈lowSet D:=Finset.mem_image.mpr
     ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj⟩,rfl⟩
    rw[if_pos hj']
-   obtain ⟨d,div,fee⟩:=t.lowSingle60 NL j hj cl
-   have cle:c≤(if (μ (D.gj 2)).eval (point j)=0 then (1:ℝ) else 0):=by
-    rcases hc with rfl|⟨rfl,zero,_⟩
-    ·split<;>norm_num
-    rw[if_pos zero]
+   obtain ⟨d,div,fee⟩:=t.lowSingle60 NL j hj cl c (hc.imp_right fun h=>⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1⟩)
    have b:=m.finite t.ct tp aux (point j) hx div
-   refine (le_trans (add_le_add le_rfl cle) fee).trans ?_
+   refine fee.trans ?_
    have b':3*(d:ℝ)≤3*ordK(point j,U)+3*ordK(point j,T)+ordK(point j,m.q):=by exact_mod_cast b
    have h1:0≤(ordK(point j,r):ℝ):=by positivity
    have h2:0≤(ordK(point j,T):ℝ):=by positivity
@@ -94,7 +90,7 @@ theorem finiteOne60
     have p':(1:ℝ)≤ordK(point j,r)+ordK(point j,m.q):=by exact_mod_cast pn
     unfold unit60
     split_ifs<;>linarith only[p',h1,h2,h3,h4]
-  have cz:c=0:=hc.resolve_right (fun k=>hx' k.2.2)
+  have cz:c=0:=hc.resolve_right (fun k=>hx' k.2.2.2.2)
   rw[cz,add_zero]
   have zero:∀y,some x=some y→marksLow D T y=0:=by
    intro y eq
@@ -112,10 +108,10 @@ theorem finiteOne60
   have dc:0≤(if x∈lowSet D then lowBase60 t.tier.e else 0):=by
    unfold lowBase60;split_ifs<;>norm_num
   refine pay.trans (le_trans ?_ (le_add_of_nonneg_left dc))
-  change (if t.tier.e=13 then 33 else if t.tier.e=14 then 182/5 else 40)*(d:ℝ)+18*ordK(x,T)≤_
+  change (if t.tier.e=13 then 30 else 30)*(d:ℝ)+19*ordK(x,T)≤_
   have b':3*(d:ℝ)≤3*ordK(x,U)+3*ordK(x,T)+ordK(x,m.q):=by exact_mod_cast b
   unfold unit60
-  split_ifs<;>linarith only[b',Nat.cast_nonneg (α:=ℝ) (ordK(x,U)),
+  split_ifs<;>linarith only[b',Nat.cast_nonneg (α:=ℝ) d,Nat.cast_nonneg (α:=ℝ) (ordK(x,U)),
     Nat.cast_nonneg (α:=ℝ) (ordK(x,r)),Nat.cast_nonneg (α:=ℝ) (ordK(x,T))]
 theorem unmarkedSplit60 :
   (∑x∈(places t.W).filter (fun x=>¬token D x=1),t.excess60 x)=

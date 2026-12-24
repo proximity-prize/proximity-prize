@@ -200,6 +200,8 @@ structure AbRow (g:s.Square) (p:Parts (s:=s) r) (z:K) where
  w:Twin σ
  c:Twin.Cool w
  unpaid: ¬ FourthRow47 D
+ nop63: ¬ CrossObjective6430 D
+ tail63:abTail48 D
  a:f.a z=D.gj 2
  b:f.H*f.b z=D.gj 1
  q0:f.c z=D.gj 0
@@ -211,19 +213,19 @@ theorem abRows47 (wide:f.Wide) (h:f.AbHard47):
  obtain ⟨_,_,u,wt,orders,h⟩:=h
  refine ⟨u,wt+1-5242875+u.l.natDegree,orders,?_⟩
  intro t z hz
- obtain ⟨D,σ,⟨w,flat,nop,_,_,_⟩,eqwt,ok,a,b,c,h1,_,_,_,_,hh⟩:=h z hz
+ obtain ⟨D,σ,⟨w,flat,nop,_,_,_,tail⟩,eqwt,ok,a,b,c,h1,_,_,_,_,hh⟩:=h z hz
  obtain ⟨e⟩:=w.cool flat
  have hq: ¬FourthRow47 D:=by
   intro o;apply nop;unfold CrossObjective6430
   iterate 10 right
-  right
+  right;left
   unfold FourthRow47 at o;omega
  have ho:=hh.trans (split_native47 σ)
  have lh:u.l=loc (low D):=by
   apply mul_left_cancel₀ f.hn
   rw[u.hl,loc_split σ,ho]
   ring
- refine ⟨⟨hz,wide,D,σ,w,e,hq,a,b,c,lh,ho,h1⟩,?_,ok⟩
+ refine ⟨⟨hz,wide,D,σ,w,e,hq,nop,tail,a,b,c,lh,ho,h1⟩,?_,ok⟩
  change D.W_F+1-5242875+u.l.natDegree=_
  rw[eqwt]
 namespace AbRow
@@ -364,29 +366,12 @@ theorem lo (k:Root4):
   Ndom.derivative*f.a z*y.E=y.u k^4+k.l*y.β^4:=by
  rw[y.aeq,u,show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,mul_pow,k.eq];ring
 theorem acaps:
-  (f.a z).natDegree≤341334∧r.l.natDegree≤61527∧y.E.natDegree≤79684 ∧
-  (Twin.core47 (f.a z)).natDegree≤47469 ∧
-  (Twin.core47 (f.a z)).natDegree+2*y.E.natDegree≤159367∧cost y.D≤341334:=by
+  (f.a z).natDegree≤343053∧r.l.natDegree≤64077∧y.E.natDegree≤82964 ∧
+  (Twin.core47 (f.a z)).natDegree≤110357 ∧
+  (Twin.core47 (f.a z)).natDegree+2*y.E.natDegree≤168112∧cost y.D≤343053:=by
  obtain ⟨_,c,e,_,_,t,_,g,_⟩:=y.w.guard47 y.unpaid
  rw[y.a]
  exact ⟨(degABC _).1.trans t,r.ld,e,c,g,t⟩
-theorem area63 :
-  cost y.D+r.l.natDegree≤341334 ∧ cost y.D+r.l.natDegree≤314773+y.D.n3:=by
- have e:=y.acaps.2.2.1
- have high:=y.w.cap.high
- change (3:ℤ)*y.D.n3≤y.E.natDegree at high
- have v:y.D.n3≤26561:=by omega
- have un:=y.unpaid
- unfold FourthRow47 at un
- have d:=Twin.deggcd47 _ y.D.g2_ne_zero
- have a:=(degABC y.D).1
- have card:r.l.natDegree=y.D.n0+y.D.n1:=by rw[y.lh,loc_deg,low_card]
- have c:(cost y.D:ℤ)=(y.D.W_F:ℤ)-5242874:=by
-  have lo:=y.D.hWF_lo
-  change 5242875≤ y.D.W_F+1 at lo
-  change ((y.D.W_F+1-5242875:ℕ):ℤ)=(y.D.W_F:ℤ)-5242874
-  omega
- constructor<;>omega
 theorem uprice54 (k:Root4):
   4*(y.u k).natDegree+2097163+8*y.D.n3≤8*(cost y.D+r.l.natDegree):=by
  have b:y.β^4=(f.a z*y.E).derivative:=by
@@ -414,17 +399,17 @@ theorem uprice54 (k:Root4):
  unfold E at *
  omega
 theorem bcaps (k:Root4):
-  (y.u k).natDegree≤105255∧y.β.natDegree≤105255 ∧
+  (y.u k).natDegree≤106505∧y.β.natDegree≤106505 ∧
   4*y.A.natDegree=2097152+4*y.β.natDegree:=by
  obtain ⟨a,_,e,_⟩:=y.acaps
  have b:y.β^4=(f.a z*y.E).derivative:=by
   rw[y.a,E,β,←y.w.js,y.c.jj,←pow_mul]
- have bd:4*y.β.natDegree≤421020:=by
+ have bd:4*y.β.natDegree≤426017:=by
   rw[←natDegree_pow,b]
-  exact ((natDegree_derivative_le _).trans (Nat.sub_le _ _)).trans ((natDegree_mul_le.trans (Nat.add_le_add a e)).trans (show 341334+79684≤421020 by decide))
+  exact ((natDegree_derivative_le _).trans (Nat.sub_le _ _)).trans (natDegree_mul_le.trans (Nat.add_le_add a e))
  have dn:Ndom.derivative.natDegree=0:=by rw[y.w.md,natDegree_C]
- have s:(Ndom.derivative*f.a z*y.E).natDegree≤421020:=by
-  refine (natDegree_mul_le.trans (Nat.add_le_add (show (Ndom.derivative*f.a z).natDegree≤341334 from ?_) e)).trans (show 341334+79684≤421020 by decide)
+ have s:(Ndom.derivative*f.a z*y.E).natDegree≤426017:=by
+  refine natDegree_mul_le.trans (Nat.add_le_add (show (Ndom.derivative*f.a z).natDegree≤343053 from ?_) e)
   exact natDegree_mul_le.trans (by rw[dn,zero_add];exact a)
  have v:=ab_small _ _ _ y.aeq (s.trans (by decide)) y.bn
  have lo:y.u k^4=Ndom.derivative*f.a z*y.E+k.l*y.β^4:=by
@@ -447,7 +432,7 @@ theorem cgne {F:Type*} [Field F] {a:F[X]} (an:a≠0):Twin.core47 a≠0:=by
  intro n
  exact an (zero_dvd_iff.mp (n ▸ cgdvd a))
 theorem ldiv (k:Root4) (e:K[X]) (da:e∣y.u k) (db:e∣y.β):
-  e.natDegree≤31772∧3*e.natDegree≤(Twin.core47 (y.D.gj 2)).natDegree+y.E.natDegree:=by
+  e.natDegree≤33538∧3*e.natDegree≤(Twin.core47 (y.D.gj 2)).natDegree+y.E.natDegree:=by
  obtain ⟨_,_,_,_,cap,_⟩:=y.acaps
  have u:IsUnit Ndom.derivative:=by rw[y.w.md,isUnit_C,isUnit_iff_ne_zero];exact y.w.mn
  have d:e^4∣f.a z*y.E:=u.dvd_mul_left.mp (by
@@ -540,11 +525,12 @@ theorem qbound (k:Root4):
   omega
  omega
 theorem joint (k:Root4):
-  2*y.Δ.natDegree+over47 y.σ≤682668 ∧
+  2*y.Δ.natDegree+over47 y.σ≤686106 ∧
   2*y.J.natDegree+4*y.Δ.natDegree+3*over47 y.σ+4*y.β.natDegree≤
-  2518174+2*y.E.natDegree:=by
- have area:=y.area63
+  2523173+2*y.E.natDegree:=by
  have short:=y.w.cap.short
+ have short63:=y.w.width63
+ rw[←y.lh] at short63
  have v:=(y.w.guard47 y.unpaid).2.2.2.2.1
  have l:=y.w.cap.syz
  rw[←y.lh,←y.dd2,natDegree_pow] at l
@@ -561,11 +547,12 @@ theorem joint (k:Root4):
  have x2:=natDegree_mul_le (p:=f.a z) (q:=r.l)
  constructor<;>omega
 theorem joint60 (k:Root4):
-  2*y.Δ.natDegree+over47 y.σ≤682668 ∧
+  2*y.Δ.natDegree+over47 y.σ≤686106 ∧
   2*y.J.natDegree+4*y.Δ.natDegree+3*over47 y.σ+4*y.β.natDegree+8*y.D.n3+10≤
   8*(cost y.D+r.l.natDegree)+2*y.E.natDegree:=by
- have area:=y.area63
  have short:=y.w.cap.short
+ have short63:=y.w.width63
+ rw[←y.lh] at short63
  have v:=(y.w.guard47 y.unpaid).2.2.2.2.1
  have l:=y.w.cap.syz
  rw[←y.lh,←y.dd2,natDegree_pow] at l
@@ -583,7 +570,7 @@ theorem joint60 (k:Root4):
  constructor<;>omega
 theorem big {B κ:ℕ} (k:Root4) (ud:2*(g.nz z).natDegree+B+2*r.l.natDegree≤2097148+4*κ):
   (1048577+y.E.natDegree≤ y.J.natDegree+2*y.Δ.natDegree+over47 y.σ ∧
-    4*y.β.natDegree+over47 y.σ≤421020) ∨
+    4*y.β.natDegree+over47 y.σ≤426019) ∨
   (2097156+2*(g.t.natDegree+r.l.natDegree)+B+2*y.E.natDegree≤2*y.J.natDegree+4*y.Δ.natDegree+4*κ):=by
  have d:=natDegree_mul_le (p:=y.J) (q:=y.σ.R*g.t+delta y.σ*g.nz z)
  rw[y.phase,natDegree_mul (mul_ne_zero g.tn y.en) ndomN,
@@ -601,13 +588,13 @@ section
 structure Measure (t B j d o β m w k l v:ℤ):Prop where
  nn:0≤ o∧0≤ B∧0≤ w∧0≤ m∧0≤ v∧0≤ l
  tcap:2*t+B≤4*k
- bcap:B≤316758
+ bcap:B≤323634
  dcap:2*d+o+4*v+5≤2*k
- bdcap:β≤105255
+ bdcap:β≤106505
  wcap:4*w+2097156+B≤2*t+4*k
- lower:(1048577+m≤ j+2*d+o∧4*β+o≤421020)∨2097156+2*t+B+2*m≤2*j+4*d+4*k
- caps:k≤341334∧l≤61527∧m≤79684∧3*v≤ m
- wid:1000*k+289*l≤309384512+1209*v
+ lower:(1048577+m≤ j+2*d+o∧4*β+o≤426019)∨2097156+2*t+B+2*m≤2*j+4*d+4*k
+ caps:k≤343053∧l≤64077∧m≤82964∧3*v≤ m
+ wid:1000*k+289*l≤309965000+1210*v
  joint:m+2097166+8*v≤7*k+l
  joint60:2*j+4*d+3*o+4*β+8*v+10≤8*k+2*m
 end
@@ -868,8 +855,8 @@ theorem wz_ne47 (z:K) (hz:z∈S):s.wz z≠0:=by
  rw[g.row_actual z hz,n,mul_zero]
 namespace Parts
 include g in
-theorem zw_cap60 (z:K):(r.l*s.wz z).natDegree+4*r.l.natDegree≤668177:=by
- have b:=part_deg (n:=668177-5*r.l.natDegree) (A:=s.W)
+theorem zw_cap60 (z:K):(r.l*s.wz z).natDegree+4*r.l.natDegree≤704593:=by
+ have b:=part_deg (n:=704593-5*r.l.natDegree) (A:=s.W)
   (fun i=>by have:=g.W60 r i;omega) (z^q) 4
  have h:s.wz z=part s.W (C (z^q)^4):=by
   rw[wz,zc47,←pow_mul]
@@ -878,7 +865,7 @@ theorem zw_cap60 (z:K):(r.l*s.wz z).natDegree+4*r.l.natDegree≤668177:=by
  have:=r.ld
  omega
 include g in
-theorem zw_small (z:K):(r.l*s.wz z).natDegree≤668177:=by
+theorem zw_small (z:K):(r.l*s.wz z).natDegree≤704593:=by
  have:=zw_cap60 (r:=r) g z;omega
 include g in
 theorem fn (z:K) (hz:z∈S):p.FF z≠0:=by
@@ -897,8 +884,8 @@ theorem pair (z y:K):p.FF z*p.BB y=p.FF y*p.BB z:=by
 end Parts
 theorem pure_impossible47 (T A0 l Fq μ a G Q:K[X])
   (tn:T≠0) (gn:G≠0) (qn:Q≠0) (fn:Fq≠0) (vd:T∣Fq^2)
-  (fd:4*Fq.natDegree+4*l.natDegree≤668177) (ad:a.natDegree≤341334) (ld:l.natDegree≤61527)
-  (cap:A0.natDegree≤684081) (md:μ.natDegree=0)
+  (fd:4*Fq.natDegree+4*l.natDegree≤704593) (ad:a.natDegree≤343053) (ld:l.natDegree≤64077)
+  (cap:A0.natDegree≤686106) (md:μ.natDegree=0)
   (qd:Q.natDegree=1048576+G.natDegree)
   (e:(T^4*l^2*A0)^2=(Q*G*Fq^2*T^2)^2+μ^2*a^4*Fq^8):False:=by
  have eq:(Q*G*Fq^2*T^2)^2=(T^4*l^2*A0)^2+μ^2*a^4*Fq^8:=by
@@ -919,7 +906,7 @@ namespace AbRow
 variable {g:s.Square} {p:Parts (s:=s) r} {z:K}
 variable (y:AbRow g p z)
 def orig:=delta y.σ*loc (off y.σ)^2*y.w.C0
-theorem opcap:y.orig.natDegree≤684081:=by
+theorem opcap:y.orig.natDegree≤686106:=by
  obtain ⟨_,l,_,_,_,t⟩:=y.acaps
  have sh:=y.w.cap.short
  have wt:=y.w.weight50
@@ -960,18 +947,18 @@ theorem bb:p.BB z≠0:=by
 end AbRow
 namespace Parts
 include g
-theorem tmin {z:K} (y:AbRow g p z):709017≤2*g.t.natDegree:=by
+theorem tmin {z:K} (y:AbRow g p z):690549≤2*g.t.natDegree:=by
  by_contra! h
  have b (j:Fin 2):p.B j=0:=by by_contra n;have:=p.degree_B g j n;omega
  apply y.bb
  simp[BB,part,b]
 theorem bd {z:K} (y:AbRow g p z) (j:Fin 2):
-  4*(p.B j).natDegree+709017≤2*g.t.natDegree:=by
+  4*(p.B j).natDegree+690549≤2*g.t.natDegree:=by
  by_cases n:p.B j=0
  ·rw[n,natDegree_zero];exact p.tmin g y
  ·exact p.degree_B g _ n
 theorem bdz {z:K} (y:AbRow g p z):
-  4*(p.BB z).natDegree+709017≤2*g.t.natDegree:=by
+  4*(p.BB z).natDegree+690549≤2*g.t.natDegree:=by
  have b:=natDegree_add_le (p.B 0) (C (z^q)*p.B 1)
  have t:=natDegree_mul_le (p:=C (z^q)) (q:=p.B 1)
  rw[natDegree_C] at t
@@ -979,7 +966,7 @@ theorem bdz {z:K} (y:AbRow g p z):
  have b1:=p.bd g y 1
  unfold BB part
  omega
-theorem fdz {z:K} (y:AbRow g p z):(p.FF z).natDegree≤688368:=by
+theorem fdz {z:K} (y:AbRow g p z):(p.FF z).natDegree≤694704:=by
  have a:=(ab_small _ _ _ (p.zw z) (zw_small g z) y.bb).2
  have b:=p.bdz g y
  have t:=g.td

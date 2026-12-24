@@ -28,10 +28,10 @@ variable {S:Finset K} {q:ℕ} {f:Family47 S q}
 theorem Hard.bands52 (hard:f.Hard) (wide:f.Wider) (hs:S.Nonempty)
   (stable:∃den:ℕ,∀z∈S,(denominator (f.a z)).natDegree=den) :
   (∃k den:ℕ,∃p:f.Bands k den 0,
-   k≤341334∧212890≤den∧4*k+p.r.l.natDegree≤1048577+den∧k+p.r.l.natDegree≤352333)∧∀ z∈S,f.b z≠0:=by
+   k≤343053∧212890≤den∧4*k+p.r.l.natDegree≤1048577+den∧k+p.r.l.natDegree≤354518)∧∀ z∈S,f.b z≠0:=by
  obtain ⟨den,st⟩:=stable
  obtain ⟨_,_,r,w⟩:=hard
- let k:=min (min 341334 ((1048577+den-r.l.natDegree)/4)) (352333-r.l.natDegree)
+ let k:=min (min 343053 ((1048577+den-r.l.natDegree)/4)) (354518-r.l.natDegree)
  have ln:r.l≠0:=right_ne_zero_of_mul (show f.H*r.l≠0 by rw[r.hl];exact ndomN)
  have hn:=congrArg natDegree r.hl
  rw[natDegree_mul f.hn ln,locator_degree] at hn
@@ -58,7 +58,7 @@ theorem Hard.bands52 (hard:f.Hard) (wide:f.Wider) (hs:S.Nonempty)
  refine ⟨⟨k,den,⟨r,fun z hz=>(costs z hz).1,fun z hz=>(costs z hz).2.1,
    fun z hz=>(costs z hz).2.2,fun z hz=>le_of_eq (st z hz).symm,
    fun z _=>Nat.zero_le _,fun _=>r.ld⟩,?_⟩,fun z h=>(w z h).1⟩
- change _∧_∧4*k+r.l.natDegree≤1048577+den∧k+r.l.natDegree≤352333
+ change _∧_∧4*k+r.l.natDegree≤1048577+den∧k+r.l.natDegree≤354518
  have:=r.ld
  unfold k
  omega
@@ -165,13 +165,13 @@ structure GRecord47 {D:KerD45Data} (s:KerD45Syzygy D) where
  data:A.TerminalData B r
  variation:gterm47 A B<4*(D.n3:ℤ)
  volume:2*spatialDegree R+3*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-  2*(D.n0:ℤ)+2*(D.n1:ℤ)≤112550
+  2*(D.n0:ℤ)+2*(D.n1:ℤ)≤117000
  joint:4*(((D.gj 2).natDegree:ℤ)-(denominator (D.gj 2)).natDegree)+
    6*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+8*spatialDegree R+
    8*((D.n0:ℤ)+(D.n1:ℤ))+
    12*((D.W_F:ℤ)-5242874+D.n0+D.n1)≤4194303+8*(D.n3:ℤ)
 theorem grecord47 (unpaid:GInput47 s):Nonempty (GRecord47 s):=by
- obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,_,tight42,bad,zero,fit⟩:=unpaid
+ obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad,zero,fit⟩:=unpaid
  obtain ⟨data⟩:=A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
   input.Tn zero input.norm input.width
  have var:=fit.variation
@@ -605,9 +605,9 @@ namespace Span47
 variable {f} (s:f.Span47)
 section
 structure Mass60:Prop where
- dd:s.D.natDegree+4*(2097152-f.H.natDegree)≤1377194
- ud:∀i,(s.U i).natDegree+4*(2097152-f.H.natDegree)≤3474342
- vd:∀i,(s.V i).natDegree+5*(2097152-f.H.natDegree)≤5582439
+ dd:s.D.natDegree+4*(2097152-f.H.natDegree)≤1395142
+ ud:∀i,(s.U i).natDegree+4*(2097152-f.H.natDegree)≤3492290
+ vd:∀i,(s.V i).natDegree+5*(2097152-f.H.natDegree)≤5600907
  wide:∀z∈S,(f.a z).natDegree+(f.b z).natDegree+2*(2097152-f.H.natDegree)<
    3*(denominator (f.a z)).natDegree
 structure Square where
@@ -636,7 +636,7 @@ def nz (z:K):=g.t*f.msg z+f.H*g.hz z
 theorem tn:g.t≠0:=by
  intro h
  exact s.dn (by rw[g.dn,h,zero_pow (by decide:2≠0)])
-theorem td:g.t.natDegree≤682668:=by
+theorem td:g.t.natDegree≤686106:=by
  have b:=s.dd
  rw[g.dn,natDegree_pow] at b
  omega
@@ -645,13 +645,13 @@ theorem uz_sq (z:K):s.uz z=(g.hz z)^2:=by
 theorem nz_sq (z:K):part s.U (C (z^q)^2)=(g.nz z)^2:=by
  rw[s.u_part,g.dn,show part s.u (C (z^q)^2)=(g.hz z)^2 from g.uz_sq z,
   nz,add_pow_char (g.t*f.msg z) (f.H*g.hz z) 2,mul_pow,mul_pow,msg]
-theorem tt60:g.t.natDegree+2*(2097152-f.H.natDegree)≤688597:=by
+theorem tt60:g.t.natDegree+2*(2097152-f.H.natDegree)≤697571:=by
  have b:=g.mass.dd
  rw[g.dn,natDegree_pow] at b
  omega
-theorem nd (z:K):(g.nz z).natDegree+2*(2097152-f.H.natDegree)≤1737171:=by
+theorem nd (z:K):(g.nz z).natDegree+2*(2097152-f.H.natDegree)≤1746145:=by
  have u:=g.mass.ud
- have b:=part_deg (n:=3474342-4*(2097152-f.H.natDegree)) (A:=s.U)
+ have b:=part_deg (n:=3492290-4*(2097152-f.H.natDegree)) (A:=s.U)
   (fun i=>by have:=u i;omega) (z^q) 2
  rw[g.nz_sq,natDegree_pow] at b
  have:=f.hd
@@ -663,7 +663,7 @@ theorem rl60 (r:f.Rich):r.l.natDegree=2097152-f.H.natDegree:=by
  omega
 include g in
 theorem W60 (r:f.Rich) (i:Fin 2):
-  (s.W i).natDegree+5*r.l.natDegree≤668177:=by
+  (s.W i).natDegree+5*r.l.natDegree≤704593:=by
  have lo:=r.ld
  rw[rl60 r] at lo ⊢
  by_cases n:s.W i=0
@@ -691,12 +691,12 @@ end
 section
 theorem cubic_deg60 (κ P t V e n:K[X]) (kd:κ.natDegree≤0)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-  (h:Ndom^3*P=n^4+t^2*e^4*V) (vd:V.natDegree+4*e.natDegree≤5582439)
-  (pn:L κ P≠0):(L κ P).natDegree+709017≤2*t.natDegree:=by
+  (h:Ndom^3*P=n^4+t^2*e^4*V) (vd:V.natDegree+4*e.natDegree≤5600907)
+  (pn:L κ P≠0):(L κ P).natDegree+690549≤2*t.natDegree:=by
  have E:=congrArg natDegree (cubic_flat κ Ndom P t V e n mh h)
  rw[natDegree_mul (pow_ne_zero _ ndomN) pn,natDegree_pow,locator_degree] at E
  let R:=t^2*e^4*V
- have rd:R.natDegree≤2*t.natDegree+5582439:=by
+ have rd:R.natDegree≤2*t.natDegree+5600907:=by
   have d:=natDegree_mul_le (p:=t^2*e^4) (q:=V)
   have d':=natDegree_mul_le (p:=t^2) (q:=e^4)
   rw[natDegree_pow,natDegree_pow] at d'
@@ -717,12 +717,12 @@ theorem cubic_deg60 (κ P t V e n:K[X]) (kd:κ.natDegree≤0)
  omega
 theorem msg_bound (t B H N y h zz:K[X])
   (m1:H^2∣zz+(H*B*y).derivative) (e:N=t*y+H*h)
-  (td:t.natDegree+2*(2097152-H.natDegree)≤688597) (bd:B.natDegree≤341334)
-  (hd:2035625≤ H.natDegree) (hu:H.natDegree≤2097152)
-  (nd:N.natDegree+2*(2097152-H.natDegree)≤1737171) (zd:zz.natDegree+(2097152-H.natDegree)≤3487058)
+  (td:t.natDegree+2*(2097152-H.natDegree)≤697571) (bd:B.natDegree≤343053)
+  (hd:2033075≤ H.natDegree) (hu:H.natDegree≤2097152)
+  (nd:N.natDegree+2*(2097152-H.natDegree)≤1746145) (zd:zz.natDegree+(2097152-H.natDegree)≤3488777)
   (zflat:zz.derivative=0) :
   ∃R:K[X],R.derivative=0∧H^2*R=t^2*zz+(H*B*t*N).derivative∧t∣R+t.derivative*B*h ∧
-   (R≠0 → R.natDegree+(2097152-H.natDegree)+17952≤ t.natDegree):=by
+   (R≠0 → R.natDegree+(2097152-H.natDegree)+7954≤ t.natDegree):=by
  obtain ⟨P,ep⟩:=m1
  have hn:H≠0:=by intro k;rw[k,natDegree_zero] at hd;omega
  have eq:H^2*((t*(B*h)).derivative+t^2*P)=t^2*zz+(H*B*t*N).derivative:=by
@@ -759,12 +759,12 @@ theorem msg_bound (t B H N y h zz:K[X])
 namespace Square
 variable {s} (g:s.Square) (r:f.Rich)
 def Mz (z:K):=L g.κ (r.l*s.wz z)
-theorem md (z:K) (mn:g.Mz r z≠0):(g.Mz r z).natDegree+709017≤2*g.t.natDegree:=by
+theorem md (z:K) (mn:g.Mz r z≠0):(g.Mz r z).natDegree+690549≤2*g.t.natDegree:=by
  refine cubic_deg60 g.κ _ g.t (part s.V (C (z^q)^4)) r.l (r.l*g.nz z)
   g.kd g.mh ?_ ?_ mn
  swap
  ·rw[rl60 r]
-  have v:=part_deg (n:=5582439-5*(2097152-f.H.natDegree)) (A:=s.V)
+  have v:=part_deg (n:=5600907-5*(2097152-f.H.natDegree)) (A:=s.V)
    (fun i=>by have:=g.mass.vd i;omega) (z^q) 4
   have:=f.hd
   omega

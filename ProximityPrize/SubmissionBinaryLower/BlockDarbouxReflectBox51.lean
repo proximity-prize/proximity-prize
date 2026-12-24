@@ -726,7 +726,7 @@ open Move51
 section
 structure Span (q:Layout) (w H b z δ:ℕ):Prop where
  wt:2≤ H
- me:q.M=71
+ me:q.M=70
  de:q.D=b+z
  ws:q.ws=w+b+2*z
  wr:q.R=q.ws+(H+δ+4*z)

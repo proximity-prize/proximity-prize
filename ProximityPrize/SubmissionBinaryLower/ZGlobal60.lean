@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.ZSimple60
+import ProximityPrize.SubmissionBinaryLower.ZMiss63
 set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
@@ -25,7 +25,7 @@ theorem short_native60 {D:KerD45Data} (S:KerD45Syzygy D)
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
   {H:L[X]} (hn:H≠0) (eq:z43_rhs D=z43_lhs D*H)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤h+2097176)
-  (small:D.n1+h≤317000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3)
+  (small:D.n1+h≤370000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3)
   (triples:(z43_sites D 3).card=D.n3) (hit:∀ x∈z43_sites D 3,16≤H.rootMultiplicity x)
   (i:I)
   (case1:(D.k i=1∧H.rootMultiplicity (z43_node i)=0)∨
@@ -133,7 +133,7 @@ open B6443Zero
 private theorem bad60 (j k:ℕ) (lo:5≤k) (hi:k<8) (dj:2^k∣j) (cl:z43clean 1 j):2^k+64≤j:=by
  obtain ⟨_,w,_,e,g,_⟩:=cl
  interval_cases k<;>norm_num at dj ⊢<;>omega
-theorem jet60 [IsAlgClosed F] (price:JointPrice62 F)
+theorem jet60 [IsAlgClosed F] (price:MassPrice63 F)
   (M a H W:F[X]) (μ:F) (s₀ s:Finset F) (t h:ℕ)
   (mn:M≠0) (hn:H≠0) (nn:μ≠0)
   (lin: ∀ i,M.coeff i≠0 → ∃ k:ℕ,i=2^k)
@@ -143,7 +143,7 @@ theorem jet60 [IsAlgClosed F] (price:JointPrice62 F)
   (dirty:hasseD 2 (M*(H*z43_poly s)).derivative (H*z43_poly s).derivative=0 →
     ∀ x∈s,x∉R→4≤(H*z43_poly s).rootMultiplicity x)
   (split:M=linear η low6+(linear η high6)^(2^8))
-  (deg:M.natDegree=2097152) (small:s.card+h≤317000)
+  (deg:M.natDegree=2097152) (small:s.card+h≤370000)
   (room:5*t+16*s₀.card+33*s.card+16*h<2*M.natDegree+156*v)
   (exc:Finset F) (eCount:exc.card=ex)
   (two:2*s.card+2*ex+16*v+4*off≤2*(s.filter fun x=>H.rootMultiplicity x=0).card+h)
@@ -159,13 +159,15 @@ theorem jet60 [IsAlgClosed F] (price:JointPrice62 F)
   (slim:∀ x∉s₀,x∉s→H.rootMultiplicity x=1→0<(M*(H*z43_poly s)).derivative.rootMultiplicity x→a.rootMultiplicity x=0)
   (hit: ∀ x∈R,M.eval x=0∧(H*z43_poly s).eval x=0∧(H*z43_poly s).derivative.eval x≠0)
   (sepExc:Disjoint s exc) (sepTriple:Disjoint exc triples)
+  (support:∀ x,(H*z43_poly s).eval x=0→(H*z43_poly s).derivative.eval x≠0→M.eval x=0)
+  (domain:∀ x∈(s ∪ exc) ∪ triples,M.eval x=0)
   (first: ∀ x∈s ∪ exc,x∉R→(H*z43_poly s).eval x=0∧(H*z43_poly s).derivative.eval x=0)
   (jn:(M*(H*z43_poly s)).derivative≠0)
   (one: ∀ x∈s,H.rootMultiplicity x=0 →
    z43clean (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x))
   (other: ∀ x ∉ s,H.rootMultiplicity x=0 →
    z43other (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x)):
-  2*s.card+2*ex+16*v+4*off≤4550+h∨93*s.card+32*(2*ex+16*v+4*off)≤35*h:=by
+  2*s.card+2*ex+16*v+4*off≤h ∨ (s.card+2*ex+16*v+2*off≤512+h ∧ 2*s.card+2*ex+16*v+2*off≤1024+h ∧ 3*s.card+2*ex+16*v+2*off≤1536+h)∨93*s.card+32*(2*ex+16*v+4*off)≤35*h:=by
  let clean:=s.filter fun x=> H.rootMultiplicity x=0
  let B:=H*z43_poly s
  let J:=(M*B).derivative
@@ -189,6 +191,7 @@ theorem jet60 [IsAlgClosed F] (price:JointPrice62 F)
  change 2*s.card+2*ex+16*v+4*off≤2*clean.card+h at two
  by_cases emp:clean.card=0
  ·left;clear * - emp two;omega
+ right
  obtain ⟨x,hx⟩:=Finset.card_pos.mp (Nat.pos_of_ne_zero emp)
  have db:B.derivative≠0:=fun z=> (good x hx).2 (by rw[z,eval_zero])
  have jl:M.natDegree+B.derivative.natDegree≤ J.natDegree:=by
@@ -231,8 +234,8 @@ theorem jet60 [IsAlgClosed F] (price:JointPrice62 F)
   omega
  push Not at some
  have disAll:Disjoint (s ∪ exc) triples:=Finset.disjoint_union_left.mpr ⟨dis,sepTriple⟩
- have paid:=finish_jet60 price η M B J B.derivative μ split deg jn mn nn h s R triples exc sepExc disAll
-  outside away pay4 bn rfl pay3 bd small (twice_der47 B) eq some hit (dirty (some 1 (by decide))) first
+ have paid:=finish_jet63 price η M B J B.derivative μ split deg jn mn nn h s R triples exc sepExc disAll
+  outside away pay4 bn rfl pay3 bd small (twice_der47 B) eq some hit (dirty (some 1 (by decide))) support domain first
  rcases paid with none|paid
  ·have nx:x∈R:=by
    by_contra hh
@@ -240,119 +243,6 @@ theorem jet60 [IsAlgClosed F] (price:JointPrice62 F)
   exact False.elim ((Nat.ne_of_gt (Finset.card_pos.mpr ⟨x,nx⟩)) none)
  left
  rwa [count,eCount,cnt] at paid
-set_option maxHeartbeats 3200000 in
-theorem jet63 [IsAlgClosed F] (price:JointPrice62 F)
-  (M a H W:F[X]) (μ:F) (s₀ s:Finset F) (t h:ℕ)
-  (mn:M≠0) (hn:H≠0) (nn:μ≠0)
-  (lin: ∀ i,M.coeff i≠0 → ∃ k:ℕ,i=2^k)
-  (md:M.derivative=C μ)
-  (hd:H.natDegree≤ h) (ad:a.natDegree≤ t)
-  (η:BF64 →+* F) (R:Finset F) (ex v off:ℕ)
-  (dirty:hasseD 2 (M*(H*z43_poly s)).derivative (H*z43_poly s).derivative=0 →
-    ∀ x∈s,x∉R→4≤(H*z43_poly s).rootMultiplicity x)
-  (split:M=linear η low6+(linear η high6)^(2^8))
-  (deg:M.natDegree=2097152) (small:s.card+h≤317000)
-  (room:5*t+16*s₀.card+33*s.card+16*h<2*M.natDegree+156*v)
-  (exc:Finset F) (eCount:exc.card=ex)
-  (two:2*s.card+2*ex+16*v+4*off≤2*(s.filter fun x=>H.rootMultiplicity x=0).card+h)
-  (strong:hasseD 2 (M*(H*z43_poly s)).derivative (H*z43_poly s).derivative=0→
-   3*s.card+2*ex+16*v+4*off≤3*(s.filter fun x=>H.rootMultiplicity x=0).card+h)
-  (triples:Finset F) (cnt:triples.card=v) (dis:Disjoint s triples)
-  (hit3: ∀ x∈triples,16≤ H.rootMultiplicity x)
-  (outside:Finset F) (count:outside.card=off) (away:Disjoint ((s ∪ exc) ∪ triples) outside)
-  (hit4:∀ x∈outside,4≤H.rootMultiplicity x)
-  (grad:∀ x,2*a.rootMultiplicity x+10*M.rootMultiplicity x+(M*(H*z43_poly s)).derivative.rootMultiplicity x=
-    5*W.rootMultiplicity x+(if x∈s₀ then 12 else 0)+(if x∈s then 8 else 0))
-  (ones:∀ x∈s,H.rootMultiplicity x=0→a.rootMultiplicity x=1)
-  (slim:∀ x∉s₀,x∉s→H.rootMultiplicity x=1→0<(M*(H*z43_poly s)).derivative.rootMultiplicity x→a.rootMultiplicity x=0)
-  (sub:R ⊆ s)
-  (hit: ∀ x∈R,M.eval x=0∧(H*z43_poly s).eval x=0∧(H*z43_poly s).derivative.eval x≠0)
-  (sepExc:Disjoint s exc) (sepTriple:Disjoint exc triples)
-  (first: ∀ x∈s ∪ exc,x∉R→(H*z43_poly s).eval x=0∧(H*z43_poly s).derivative.eval x=0)
-  (jn:(M*(H*z43_poly s)).derivative≠0)
-  (one: ∀ x∈s,H.rootMultiplicity x=0 →
-   z43clean (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x))
-  (other: ∀ x ∉ s,H.rootMultiplicity x=0 →
-   z43other (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x)):
-  (2*s.card+2*ex+16*v+4*off≤2090+h∨93*s.card+32*(2*ex+16*v+4*off)≤35*h) ∨
-  JetWindow63 (H*z43_poly s) (M*(H*z43_poly s)).derivative
-    (H*z43_poly s).derivative R s.card ex v off h:=by
- let clean:=s.filter fun x=> H.rootMultiplicity x=0
- let B:=H*z43_poly s
- let J:=(M*B).derivative
- have bn:B≠0:=mul_ne_zero hn (z43_poly_n s)
- have bd:B.natDegree≤ s.card+h:=by
-  unfold B
-  rw[natDegree_mul hn (z43_poly_n _),z43_poly_deg]
-  omega
- have eq:J=M*B.derivative+C μ*B:=by rw[←md,add_comm];exact derivative_mul
- have sd:(C μ*B).natDegree≤ s.card+h:=by
-  rw[natDegree_mul (C_ne_zero.mpr nn) bn,natDegree_C,zero_add];exact bd
- have cap (i:ℕ):=order43_cap M J B.derivative (C μ*B) i lin eq (s.card+h)
-  ((natDegree_derivative_le B).trans ((Nat.sub_le _ _).trans bd)) sd
- have good: ∀ x∈clean,z43clean (a.rootMultiplicity x) (J.rootMultiplicity x) ∧
-    B.derivative.eval x≠0:=by
-  intro x hx
-  obtain ⟨hs,hx⟩:=Finset.mem_filter.mp hx
-  refine ⟨one x hs hx,z43_unit1 B x bn ?_⟩
-  rw[rootMultiplicity_mul bn,hx,z43_poly_ord,ite_eq_left hs]
- have dep:=(natDegree_derivative_le B).trans ((Nat.sub_le _ _).trans bd)
- change 2*s.card+2*ex+16*v+4*off≤2*clean.card+h at two
- by_cases emp:clean.card=0
- ·left;left;clear * - emp two;omega
- obtain ⟨x,hx⟩:=Finset.card_pos.mp (Nat.pos_of_ne_zero emp)
- have db:B.derivative≠0:=fun z=> (good x hx).2 (by rw[z,eval_zero])
- have jl:M.natDegree+B.derivative.natDegree≤ J.natDegree:=by
-  rw[eq,natDegree_add_eq_left_of_natDegree_lt (by rw[natDegree_mul mn db];linarith only[sd,deg,small,Nat.zero_le B.derivative.natDegree]),
-   natDegree_mul mn db]
- have pay3 (x:F) (hx:x∈triples):16≤ B.rootMultiplicity x:=by
-  unfold B
-  rw[rootMultiplicity_mul bn]
-  exact (hit3 x hx).trans (Nat.le_add_right _ _)
- have pay4 (x:F) (hx:x∈outside):4≤B.rootMultiplicity x:=by
-  unfold B
-  rw[rootMultiplicity_mul bn]
-  exact (hit4 x hx).trans (Nat.le_add_right _ _)
- by_cases some:∃ k:ℕ,k<8∧hasseD (2^k) J B.derivative≠0
- ·let k:=Nat.find some
-  obtain ⟨hi,nz⟩:k<8∧hasseD (2^k) J B.derivative≠0:=Nat.find_spec some
-  have van (i:ℕ) (lt:i<k):hasseD (2^i) J B.derivative=0:=by
-   by_contra ne
-   exact Nat.find_min some lt ⟨by omega,ne⟩
-  by_cases low:k<5
-  ·have cut:=small_hasse60 a M J B H W μ s₀ s triples hn bn jn db nn eq (twice_der47 _) rfl
-    grad hit3 (fun y hy hh=>(one y hy hh).1) other slim k low nz van
-   have d:=cap (2^k)
-   clear * - room cut jl d dep ad hd cnt
-   omega
-  left;right
-  have pay (y:F) (hy:y∈clean):64≤(hasseD (2^k) J B.derivative).rootMultiplicity y:=by
-   have dv:=order43_div y J B.derivative jn (good y hy).2 k van
-   have cl:=(good y hy).1
-   obtain ⟨m,o⟩:=Finset.mem_filter.mp hy
-   rw[ones y m o] at cl
-   have c:=bad60 _ k (by omega) hi dv cl
-   have r:=order43_R y J B.derivative _ nz
-   clear * - c r;omega
-  have mass:=(Finset.sum_le_sum pay).trans ((B6407NativePlace.sum_multiplicities_le_degree _ clean).trans (cap _))
-  rw[Finset.sum_const,smul_eq_mul] at mass
-  have gold:=strong (van 1 (by omega))
-  change 3*s.card+2*ex+16*v+4*off≤3*clean.card+h at gold
-  clear * - gold dep mass
-  omega
- push Not at some
- have disAll:Disjoint (s ∪ exc) triples:=Finset.disjoint_union_left.mpr ⟨dis,sepTriple⟩
- have paid:=finish_jet63 price η M B J B.derivative μ split deg jn mn nn h s R triples exc sepExc disAll
-  outside away pay4 bn rfl pay3 bd small (twice_der47 B) eq some sub hit (dirty (some 1 (by decide))) first
- rcases paid with none|paid|frame
- ·have nx:x∈R:=by
-   by_contra hh
-   exact (good x hx).2 (first x (Finset.mem_union_left _ (Finset.mem_filter.mp hx).1) hh).2
-  exact False.elim ((Nat.ne_of_gt (Finset.card_pos.mpr ⟨x,nx⟩)) none)
- ·left;left
-  rwa [count,eCount,cnt] at paid
- ·right
-  rwa [count,eCount,cnt] at frame
 end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero
 end
@@ -601,7 +491,7 @@ theorem split60:Ndom.map ι =
   rw[e] at h
   simpa using h
  rw[split6,Polynomial.map_add,Polynomial.map_pow,map,map]
-theorem z45_global (price:JointPrice62 L) {D:KerD45Data} (S:KerD45Syzygy D)
+theorem z45_global (price:MassPrice63 L) {D:KerD45Data} (S:KerD45Syzygy D)
   (mid:D.gj 1=0) (cap: ∀ i,D.k i≤3)
   (R T:E)
   (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
@@ -609,10 +499,10 @@ theorem z45_global (price:JointPrice62 L) {D:KerD45Data} (S:KerD45Syzygy D)
   (outside:Finset L) (common: ∀ x∈outside,(∀ i:I,ι (BinaryIRSProfile.domain i)≠x) ∧
    ((D.gj 2).map ι).eval x=0∧((D.gj 0).map ι).eval x=0)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤ h+2097176)
-  (low:D.n1+h≤317000)
+  (low:D.n1+h≤370000)
   (room:5*(D.W_F-5242874)+16*D.n0+33*D.n1+16*h<2*2097152+156*D.n3)
   (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3):
-  2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤4550+h ∨
+  2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤h ∨ (D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤512+h ∧ 2*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1024+h ∧ 3*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1536+h) ∨
    93*D.n1+32*(2*nativeExceptional D+16*D.n3+4*outside.card)≤35*h:=by
  obtain ⟨H,hn,eq⟩:=z43_construct S mid cap R T normal
  have deg:H.natDegree≤ h:=by
@@ -767,6 +657,22 @@ theorem z45_global (price:JointPrice62 L) {D:KerD45Data} (S:KerD45Syzygy D)
    obtain ⟨i,_,e⟩:=Finset.mem_map.mp mem
    exact none i e
   exact z43_away_not_mem none D 3 mem
+ have domain:∀ x∈(z43_sites D 1 ∪ exc) ∪ z43_sites D 3,(Ndom.map ι).eval x=0:=by
+  intro x hx
+  have mem:x∈Finset.univ.map z43_node:=by
+   rcases Finset.mem_union.mp hx with h|h
+   ·rcases Finset.mem_union.mp h with h|h
+    ·obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h
+     exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
+    obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h
+    exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
+   obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h
+   exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
+  obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp mem
+  apply (rootMultiplicity_pos z43_mn).mp
+  change 0<(Ndom.map ι).rootMultiplicity (ι (BinaryIRSProfile.domain i))
+  rw[rootMultiplicity_Ndom_node]
+  decide
  have bd:=jet60 price (Ndom.map ι) ((D.gj 2).map ι) H (z43W D) (ι (Ndom.coeff 1))
   (z43_sites D 0) (z43_sites D 1) (D.W_F-5242874) h z43_mn hn nn' z43_linear md' deg (z43_t D)
   _ (simple_sites D H) (nativeExceptional D) D.n3 outside.card dirty split60 z43_M
@@ -778,223 +684,6 @@ theorem z45_global (price:JointPrice62 L) {D:KerD45Data} (S:KerD45Syzygy D)
     (Nat.add_le_add_left deg _)
    unfold exc at payExc;clear * - payExc r;omega)
   (z43_sites D 3) triples sep ht outside rfl away pay4 (z43_gradient_native S mid eq).2 ones slim
-  hit sepExc sepTriple first jn (z43_good S mid cap R T normal hn eq) (z43_rest S mid R T normal hn eq)
+  hit sepExc sepTriple (native_support63 S mid R T normal hn eq h upper low space triples ht) domain first jn (z43_good S mid cap R T normal hn eq) (z43_rest S mid R T normal hn eq)
  simp only[z43_first] at bd
  exact bd
-
-def NativeJetWindow63 (D:KerD45Data) (h off:ℕ):Prop:=
- ∃ H:L[X], H≠0 ∧ z43_rhs D=z43_lhs D*H ∧ H.natDegree≤h ∧
-  JetWindow63 (H*z43_poly (z43_sites D 1)) (z43J D H)
-    (H*z43_poly (z43_sites D 1)).derivative
-    ((z43_sites D 1).filter (fun x=>H.rootMultiplicity x=0))
-    D.n1 (nativeExceptional D) D.n3 off h
-set_option maxHeartbeats 3800000 in
-theorem z45_global63 (price:JointPrice62 L) {D:KerD45Data} (S:KerD45Syzygy D)
-  (mid:D.gj 1=0) (cap: ∀ i,D.k i≤3)
-  (R T:E)
-  (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (outside:Finset L) (common: ∀ x∈outside,(∀ i:I,ι (BinaryIRSProfile.domain i)≠x) ∧
-   ((D.gj 2).map ι).eval x=0∧((D.gj 0).map ι).eval x=0)
-  (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤ h+2097176)
-  (low:D.n1+h≤317000)
-  (room:5*(D.W_F-5242874)+16*D.n0+33*D.n1+16*h<2*2097152+156*D.n3)
-  (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3):
-  (2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤2090+h ∨
-   93*D.n1+32*(2*nativeExceptional D+16*D.n3+4*outside.card)≤35*h) ∨ NativeJetWindow63 D h outside.card:=by
- obtain ⟨H,hn,eq⟩:=z43_construct S mid cap R T normal
- have deg:H.natDegree≤ h:=by
-  have d:=z43_factor_deg D hn eq
-  omega
- obtain ⟨loss,pay4⟩:=z46_off_domain S mid R T normal hn eq outside common
- have jn:=(z43_gradient_native S mid eq).1
- obtain ⟨md,nn,_⟩:=B6407ExteriorNative.locator_structure
- have nn':ι (Ndom.coeff 1)≠0:=fun z=> nn (ι.injective (z.trans (map_zero ι).symm))
- have md':(Ndom.map ι).derivative=C (ι (Ndom.coeff 1)):=by
-  rw[derivative_map,md,Polynomial.map_C]
- let B:=H*z43_poly (z43_sites D 1)
- have bn:B≠0:=mul_ne_zero hn (z43_poly_n _)
- have hit: ∀ x∈simple_sites D H,
-   (Ndom.map ι).eval x=0∧B.eval x=0∧B.derivative.eval x≠0:=by
-  intro x hx
-  obtain ⟨mem,h⟩:=Finset.mem_filter.mp hx
-  obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp mem
-  refine ⟨?_,h⟩
-  exact (rootMultiplicity_pos z43_mn).mp (by change 0<(Ndom.map ι).rootMultiplicity (ι (BinaryIRSProfile.domain i));rw[rootMultiplicity_Ndom_node i];decide)
- have doubled:=doubled48 S mid cap R T normal hn eq 2 (by decide) (by omega) outside.card loss
- have triples:(z43_sites D 3).card=D.n3:=by
-  rw[z43_sites,Finset.card_map]
-  unfold KerD45Data.n3
-  apply congrArg Finset.card
-  ext i
-  simp only[Finset.mem_filter,Finset.mem_univ,true_and]
-  have:=cap i
-  omega
- have sep:Disjoint (z43_sites D 1) (z43_sites D 3):=by
-  refine Finset.disjoint_left.mpr ?_
-  intro x h hx
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have:=(z43_site D 1 i).mp h
-  have:=(Finset.mem_filter.mp hi).2
-  omega
- have ht (x:L) (hx:x∈z43_sites D 3):16≤ H.rootMultiplicity x:=by
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have h3:=(Finset.mem_filter.mp hi).2
-  have hl:=(z43_local S mid cap R T normal i).1
-  have hh:=z43_eqnode D hn eq i
-  simp[z43bonus,h3] at hl hh
-  omega
- let exc:=(Finset.univ.filter fun i:I=> D.k i=2 ∧
-  D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0).map z43_node
- have count:exc.card=nativeExceptional D:=Finset.card_map _
- have hx (x:L) (hx:x∈exc):0<((D.gj 2).map ι).rootMultiplicity x ∧
-   0<H.rootMultiplicity x:=by
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have mem:=(Finset.mem_filter.mp hi).2
-  constructor
-  ·apply (rootMultiplicity_pos (z43_an D)).mpr
-   change ((D.gj 2).map ι).eval (ι (BinaryIRSProfile.domain i))=0
-   rw[eval_map_apply,zero_middle_leading_eval_zero_of_exc D mid i mem.2,map_zero]
-  ·have hl:=(z43_local S mid cap R T normal i).1
-   have hh:=z43_eqnode D hn eq i
-   have hb:1≤ z43bonus D i:=by rw[z43bonus,ite_eq_left mem];omega
-   omega
- have sepExc:Disjoint (z43_sites D 1) exc:=by
-  refine Finset.disjoint_left.mpr ?_
-  intro x h1 h2
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp h2
-  have h1':=(z43_site D 1 i).mp h1
-  have h2':=(Finset.mem_filter.mp hi).2.1
-  omega
- have weighted:2*D.n1+(∑ x∈exc,H.rootMultiplicity x)+16*D.n3+4*outside.card≤
-   2*((z43_sites D 1).filter fun x=>H.rootMultiplicity x=0).card+h:=
-  doubled.trans (Nat.add_le_add_left deg _)
- have sepTriple:Disjoint exc (z43_sites D 3):=by
-  refine Finset.disjoint_left.mpr ?_
-  intro x h2 h3
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp h2
-  have h3':=(z43_site D 3 i).mp h3
-  have h2':=(Finset.mem_filter.mp hi).2.1
-  omega
- have first: ∀ x∈z43_sites D 1 ∪ exc,x∉simple_sites D H→B.eval x=0∧B.derivative.eval x=0:=by
-  intro x hy miss
-  have mem:x∈Finset.univ.map z43_node:=by
-   rcases Finset.mem_union.mp hy with h1|h2
-   ·obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h1
-    exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
-   ·obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h2
-    exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
-  have xr:B.eval x=0:=by
-   apply (rootMultiplicity_pos bn).mp
-   unfold B
-   rw[rootMultiplicity_mul bn,z43_poly_ord]
-   rcases Finset.mem_union.mp hy with h1|h2
-   ·rw[ite_eq_left h1]; omega
-   ·exact (hx x h2).2.trans_le (Nat.le_add_right _ _)
-  refine ⟨xr,?_⟩
-  by_contra n
-  exact miss (Finset.mem_filter.mpr ⟨mem,xr,n⟩)
- have dirty (hz:hasseD 2 (z43J D H) B.derivative=0) (x:L)
-   (hx:x∈z43_sites D 1) (miss:x∉simple_sites D H):4≤B.rootMultiplicity x:=by
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have hk:=(Finset.mem_filter.mp hi).2
-  have no:=no_single48 S mid cap R T normal hn eq i hk
-  have no2:=no_double52 S mid R T normal hn eq hz i hk
-  have zero:=(first _ (Finset.mem_union_left _ ((z43_site D 1 i).mpr hk)) miss).2
-  have small:B.rootMultiplicity (z43_node i)≠1:=fun h=>z43_unit1 B _ bn h zero
-  unfold B at small ⊢
-  rw[rootMultiplicity_mul bn,z43_order0,hk] at small ⊢
-  simp only[↓reduceIte] at small ⊢
-  omega
- have top:=short_native60 S mid R T normal hn eq h upper low space triples ht
- have pt (x:L) (hh:x∈exc):2≤H.rootMultiplicity x:=by
-  obtain ⟨a,b⟩:=hx x hh
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hh
-  have ki:=(Finset.mem_filter.mp hi).2.1
-  by_contra! small
-  have z:=(top i (.inr ⟨ki,by omega⟩)).2 ki
-  exact (Nat.ne_of_gt a) z
- have payExc:2*nativeExceptional D≤∑ x∈exc,H.rootMultiplicity x:=by
-  simpa only [Finset.sum_const,smul_eq_mul,count,mul_comm] using Finset.sum_le_sum pt
- have ones (x:L) (h1:x∈z43_sites D 1) (hz:H.rootMultiplicity x=0):
-   ((D.gj 2).map ι).rootMultiplicity x=1:=by
-  have hp:=(z43_good S mid cap R T normal hn eq x h1 hz).1
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp h1
-  have ki:=(Finset.mem_filter.mp hi).2
-  exact Nat.le_antisymm (top i (.inl ⟨ki,hz⟩)).1 hp
- have slim (x:L) (h0:x∉z43_sites D 0) (h1:x∉z43_sites D 1)
-   (hh:H.rootMultiplicity x=1) (hj:0<(z43J D H).rootMultiplicity x):
-   ((D.gj 2).map ι).rootMultiplicity x=0:=by
-  have o:B.rootMultiplicity x=1:=by
-   unfold B;rw[rootMultiplicity_mul bn,z43_poly_ord,ite_eq_right h1,add_zero,hh]
-  have z:(z43J D H).eval x=0:=(rootMultiplicity_pos jn).mp hj
-  have bz:B.eval x=0:=(rootMultiplicity_pos bn).mp (by rw[o];decide)
-  change (Ndom.map ι*B).derivative.eval x=0 at z
-  rw[derivative_mul,eval_add,eval_mul,bz,mul_zero,zero_add,eval_mul] at z
-  have nz:=(mul_eq_zero.mp z).resolve_right (z43_unit1 B x bn o)
-  have pos:=(rootMultiplicity_pos z43_mn).mpr nz
-  obtain ⟨i,rfl⟩:∃i,z43_node i=x:=by
-   by_contra! none
-   have m:=rootMultiplicity_Ndom_outside x none
-   exact (Nat.ne_of_gt pos) m
-  have k0:D.k i≠0:=fun v=>h0 ((z43_site D 0 i).mpr v)
-  have k1:D.k i≠1:=fun v=>h1 ((z43_site D 1 i).mpr v)
-  have k3:D.k i≠3:=by
-   intro v
-   have c:=ht _ ((z43_site D 3 i).mpr v)
-   clear * - c hh;omega
-  have k2:D.k i=2:=by have u:=cap i;clear * - k0 k1 k3 u;omega
-  exact (top i (.inr ⟨k2,hh⟩)).2 k2
- have away:Disjoint ((z43_sites D 1 ∪ exc) ∪ z43_sites D 3) outside:=by
-  refine Finset.disjoint_left.mpr ?_
-  intro x mem out
-  have none:=(common x out).1
-  rcases Finset.mem_union.mp mem with mem|mem
-  ·rcases Finset.mem_union.mp mem with mem|mem
-   ·exact z43_away_not_mem none D 1 mem
-   obtain ⟨i,_,e⟩:=Finset.mem_map.mp mem
-   exact none i e
-  exact z43_away_not_mem none D 3 mem
- let clean:=(z43_sites D 1).filter (fun x=>H.rootMultiplicity x=0)
- have sub:clean ⊆ z43_sites D 1:=Finset.filter_subset _ _
- have clean_simple (x:L) (xc:x∈clean):x∈simple_sites D H:=by
-  obtain ⟨xs,z⟩:=Finset.mem_filter.mp xc
-  have m:B.rootMultiplicity x=1:=by
-   unfold B
-   rw[rootMultiplicity_mul bn,z,z43_poly_ord,ite_eq_left xs]
-  have dom:x∈Finset.univ.map z43_node:=by
-   obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp xs
-   exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
-  exact Finset.mem_filter.mpr ⟨dom,(rootMultiplicity_pos bn).mp (by omega),z43_unit1 B _ bn m⟩
- have missed (x:L) (mem:x∈z43_sites D 1 ∪ exc) (out:x∉clean):x∉simple_sites D H:=by
-  intro simple
-  have nz:B.derivative.eval x≠0:=(hit x simple).2.2
-  have dn:B.derivative≠0:=by intro e;apply nz;rw[e,eval_zero]
-  have dm:B.derivative.rootMultiplicity x=0:=rootMultiplicity_eq_zero nz
-  have ord:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero B x dn
-  rw[dm] at ord
-  unfold B at ord
-  rw[rootMultiplicity_mul bn,z43_poly_ord] at ord
-  rcases Finset.mem_union.mp mem with xs|xe
-  ·rw[ite_eq_left xs] at ord
-   exact out (Finset.mem_filter.mpr ⟨xs,by omega⟩)
-  ·have:=pt x xe
-   omega
- have bd:=jet63 price (Ndom.map ι) ((D.gj 2).map ι) H (z43W D) (ι (Ndom.coeff 1))
-  (z43_sites D 0) (z43_sites D 1) (D.W_F-5242874) h z43_mn hn nn' z43_linear md' deg (z43_t D)
-  _ clean (nativeExceptional D) D.n3 outside.card
-  (fun hz x xs out=>dirty hz x xs (missed x (Finset.mem_union_left _ xs) out)) split60 z43_M
-  (by rw[z43_first];exact low) (by rw[z43_zero,z43_first,z43_M];exact room)
-  exc count (by rw[z43_first];clear * - payExc weighted;omega) (by
-   intro hz
-   rw[z43_first]
-   have r:=(doubled48 S mid cap R T normal hn eq 3 (by decide) (fun _=>hz) outside.card loss).trans
-    (Nat.add_le_add_left deg _)
-   unfold exc at payExc;clear * - payExc r;omega)
-  (z43_sites D 3) triples sep ht outside rfl away pay4 (z43_gradient_native S mid eq).2 ones slim
-  sub (fun x xc=>hit x (clean_simple x xc)) sepExc sepTriple
-  (fun x mem out=>first x mem (missed x mem out)) jn (z43_good S mid cap R T normal hn eq) (z43_rest S mid R T normal hn eq)
- simp only[z43_first] at bd
- rcases bd with good | frame
- ·exact Or.inl good
- exact Or.inr ⟨H,hn,eq,deg,frame⟩

@@ -33,13 +33,14 @@ variable {g:s.Square} {p:Parts (s:=s) r}
 namespace Measure
 variable {t B j d o β m w k l v c z:ℤ} (h:Measure t B j d o β m w k l v)
  (hc:c+z≤k-l) (hn:0≤c)
- (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<285215000000)
+ (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<285769000000)
 include h hc hn unpaid
-theorem six60 (bd:4*β+l≤k+m) :
-  48*k+24*β+12*B+12*l+24*w+12*m+6*c<8*j+12*d+123*v+12582978:=by
+theorem six60 (mu:1000000*(k-l)+1175133*l-1103560*v-85519*z<283509000000)
+ (bd:4*β+l≤k+m) :
+  48*k+24*β+12*B+12*l+24*w+11*m+6*c<8*j+12*d+127*v+12582978:=by
  obtain ⟨⟨_,_,_,_,_,_⟩,_,_,_,_,_,⟨_,_⟩|_,⟨_,_,_,_⟩,_,_,_⟩:=h<;>linarith
 theorem five60 {W:ℤ} (wu:4*W+2097156+B≤2*t+4*k) :
-  4*(3*105255+2*β+2*W)+4*B+4*l+8*w+4*m+2*c<2*j+4*d+23*v+2097152:=by
+  4*(3*106505+2*β+2*W)+4*B+4*l+8*w+4*m+2*c<2*j+4*d+29*v+2097152:=by
  obtain ⟨⟨_,_,_,_,_,_⟩,_,_,_,_,_,⟨_,_⟩|_,⟨_,_,_,_⟩,_,_,_⟩:=h<;>linarith
 theorem four60 (bd:4*β+l≤k+m) :
   16*k+8*β+2*B+3*l+4*w+4*m+2*c<2*j+4*d+37*v+4194326:=by
@@ -55,8 +56,8 @@ structure Info (j d B l e yy:ℤ):Prop where
 variable {j d B l e yy D:ℤ} (h:Info j d B l e yy)
 include h
 theorem six (low: j≤1+e → 6*d+27*yy≤4*D+3*B)
- (hi:1+e<j → 4*d+2*j+8*yy≤2*D+B+3*l+2*e) :
-  8*j+12*d+75*yy≤8*D+12*B+12*l+12*e:=by
+ (hi:1+e<j → 4*d+2*j+10*yy≤2*D+B+3*l+2*e) :
+  8*j+12*d+79*yy≤8*D+12*B+12*l+11*e:=by
  obtain ⟨⟨_,_,_,_⟩,_,p,_,hx1⟩:=h
  by_cases hx:j≤1+e
  ·have:=low hx
@@ -64,7 +65,7 @@ theorem six (low: j≤1+e → 6*d+27*yy≤4*D+3*B)
   ·obtain ⟨_,_,_⟩:=p hY;omega
   by_cases se:e=1
   ·have:=hx1 se;omega
-  omega
+  by_cases e2:e=2 <;> omega
  have:=hi (by omega)
  by_cases hY:0<yy
  ·obtain ⟨_,_,_⟩:=p hY;omega
@@ -84,21 +85,13 @@ theorem four (low:j≤1+e→4*d+18*yy≤4*D+2*B)
  by_cases hY:0<yy
  ·obtain ⟨_,_,_⟩:=p hY;omega
  omega
-theorem five (low:j≤1+e→4*d+18*yy≤4*D+2*B)
- (hi:1+e<j → 4*d+2*j+12*yy≤4*D+B+3*l+2*e):
-  2*j+4*d+23*yy≤4*D+4*B+4*l+4*e:=by
- have step:=Cut60.four h low hi
- obtain ⟨⟨_,_,_,_⟩,_,bonus,_,_⟩:=h
- by_cases pos:0<yy
- ·obtain ⟨_,_,_⟩:=bonus pos;omega
- omega
 end Cut60
 namespace Measure
 theorem bill60 {t B j d o β m w k l v c z:ℤ} (h:Measure t B j d o β m w k l v)
  (hc:c+z≤k-l) (hn:0≤c)
- (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<285215000000)
+ (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<285769000000)
  (bound:4*v+2*t+2097156+B≤10*k+4*l):
- 4*(105255+β)+3*B+5*l+4*m+4*w+3000<2*j+2*d+14*v:=by
+ 4*(106505+β)+3*B+5*l+4*m+4*w+3000<2*j+2*d+15*v:=by
  obtain ⟨⟨_,_,_,_,_,_⟩,_,_,_,_,_,⟨_,_⟩|_,⟨_,_,_,_⟩,_,_,_⟩:=h<;>linarith
 end Measure
 namespace AbRow
@@ -134,6 +127,64 @@ theorem high60 (hi:1+v4 i x y.E<v4 i x y.J) {m:ℤ}
  have b:=cost (mul_ne_zero (mul_ne_zero n y.b_ne) (pow_ne_zero 2 hn))
  rw[vmul i x (mul_ne_zero n y.b_ne) (pow_ne_zero 2 hn),vmul i x n y.b_ne,vpow i x hn] at b
  unfold L at b
+ omega
+theorem high64 (hi:1+v4 i x y.E<v4 i x y.J) {M:K[X]} (mn:M≠0)
+ (fd:g.t∣M*p.FF z) (dd:g.t∣M*p.dd g z)
+ (reserve:v4 i x (loc (Twin.triple49 y.D))≤v4 i x M)
+:
+  2*v4 i x y.J+4*v4 i x y.Δ+v4 i x (loc (Twin.triple49 y.D))≤
+   4*v4 i x M+v4 i x (f.b z)+2*v4 i x y.E+3*v4 i x r.l:=by
+ -- Keep one order from a at each triple site. The other summand
+ -- has four spare orders there since M vanishes as well.
+ let m:=v4 i x g.t-v4 i x M
+ have fm:At4 i x (p.FF z) m:=by
+  intro n
+  have h:=vdvd i x (mul_ne_zero mn n) fd
+  rw[vmul i x mn n] at h
+  unfold m;omega
+ have dm:At4 i x (p.dd g z) m:=by
+  intro n
+  have h:=vdvd i x (mul_ne_zero mn n) dd
+  rw[vmul i x mn n] at h
+  unfold m;omega
+ let u:=v4 i x (loc (Twin.triple49 y.D))
+ have un:0≤u:=vnn ..
+ have aa:At4 i x (f.a z) u:=by
+  intro _
+  by_cases pos:0<u
+  ·have h:=(y.w.v_bound49 i x pos).1
+   have e:=(Twin.vtriple49 i x pos).2
+   rw[y.a];unfold u;omega
+  have:=vnn i x (f.a z);omega
+ change u≤_ at reserve
+ have hv:=vnode i x
+ obtain ⟨hn,hc⟩:=y.hcharge i x (by omega)
+ have e:=s.vz_dvd z y.hz
+ rw[g.dn,g.uz_sq] at e
+ have pow64:At4 i x (g.t^2*(r.l*s.vz z)) (4*m):=by
+  rw[p.jet g z]
+  exact (fm.pow 4).add (((a40 i x _).mul (dm.pow 4)).weaken (by norm_num))
+ have v:At4 i x (r.l*s.vz z) (4*m-2*v4 i x g.t):=by
+  intro n
+  have h:=pow64 (mul_ne_zero (pow_ne_zero 2 g.tn) n)
+  rw[vmul i x (pow_ne_zero 2 g.tn) n,vpow i x g.tn] at h
+  omega
+ let L:=2*v4 i x g.t-4*v4 i x M+u
+ have ab:At4 i x (f.a z*s.vz z+f.b z*g.hz z^2) L:=by
+  intro n
+  have t:=vdvd i x n e
+  rw[vpow i x g.tn] at t
+  unfold L;omega
+ have cost:At4 i x (r.l*f.b z*g.hz z^2) L:=by
+  rw[show r.l*f.b z*g.hz z^2=r.l*(f.a z*s.vz z+f.b z*g.hz z^2)+f.a z*(r.l*s.vz z) by
+   linear_combination -(r.l*f.a z*s.vz z)*CharTwo.two_eq_zero (R:=K[X])]
+  exact (((a40 i x r.l).mul ab).weaken (by omega)).add
+    ((aa.mul v).weaken (by unfold L m;omega))
+ have n:=low (r:=r)
+ have b:=cost (mul_ne_zero (mul_ne_zero n y.b_ne) (pow_ne_zero 2 hn))
+ rw[vmul i x (mul_ne_zero n y.b_ne) (pow_ne_zero 2 hn),vmul i x n y.b_ne,vpow i x hn] at b
+ unfold L at b
+ unfold u at *
  omega
 theorem moving60 (nt:v4 i x g.t=0) (nm:v4 i x Ndom=0)
  (pos:0<v4 i x (p.BB z)) (ab:v4 i x y.A≤v4 i x y.β):
@@ -243,7 +294,7 @@ theorem cheap60 (hz:z∈b.W):
  let d:ℤ:=(denominator (y.D.gj 2)).natDegree
  let c:ℤ:=(Twin.core47 (f.a z)).natDegree
  c+d≤(b.κ:ℤ)-r.l.natDegree ∧
- 1000000*((b.κ:ℤ)-r.l.natDegree)+1189100*(r.l.natDegree:ℤ)-1098466*(y.D.n3:ℤ)-78933*d<285215000000:=by
+ 1000000*((b.κ:ℤ)-r.l.natDegree)+1189100*(r.l.natDegree:ℤ)-1098466*(y.D.n3:ℤ)-78933*d<285769000000:=by
  intro y d c
  have un:=y.unpaid
  unfold FourthRow47 at un
@@ -257,47 +308,54 @@ theorem cheap60 (hz:z∈b.W):
  unfold c d
  rw[y.a]
  omega
-def Missed63 : Prop := ∀z:K,∀hz:z∈b.W,¬CrossObjective6430 (b.row z hz).D
-theorem fee63 (miss:b.Missed63) (hz:z∈b.W):
- 890329*((b.κ:ℤ)-r.l.natDegree)+1122289*(r.l.natDegree:ℤ)+
-   109671*((Twin.core47 (f.a z)).natDegree:ℤ)≤276925000000+1101832*((b.row z hz).D.n3:ℤ):=by
+theorem cheap63 (hz:z∈b.W):
  let y:=b.row z hz
- have bad:¬CrossObjective6430 y.D:=miss z hz
- have fourth:1000000*((y.D.W_F:ℤ)-5242874)+2244772*(y.D.n0:ℤ)+1122289*(y.D.n1:ℤ)-
-   1101832*(y.D.n3:ℤ)-109671*((denominator (y.D.gj 2)).natDegree:ℤ)<276925*1000000:=by
-  apply lt_of_not_ge
-  intro paid
-  apply bad
-  unfold CrossObjective6430
-  iterate 3 right
-  left
-  exact le_trans paid (le_add_of_nonneg_right (by positivity))
- have core:=Twin.deggcd47 _ y.D.g2_ne_zero
- have ca:=(degABC y.D).1
+ let d:ℤ:=(denominator (y.D.gj 2)).natDegree
+ (b.κ:ℤ)-r.l.natDegree-d+2097166+8*y.D.n3≤7*(b.κ:ℤ)+r.l.natDegree ∧
+ 1000000*((b.κ:ℤ)-r.l.natDegree)+1175133*(r.l.natDegree:ℤ)-1103560*(y.D.n3:ℤ)-85519*d<283509000000:=by
+ intro y d
  have same:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
  have ll:r.l.natDegree=y.D.n0+y.D.n1:=by rw[y.lh,loc_deg,low_card]
  have lo:=y.D.hWF_lo
- unfold cost at ca same
- norm_num[wY] at lo ca same
- rw[y.a]
- change _≤276925000000+1101832*(y.D.n3:ℤ)
- omega
-theorem beta63 (hz:z∈b.W):
-  4*((b.β z).natDegree:ℤ)+r.l.natDegree≤(b.κ:ℤ)+(b.row z hz).E.natDegree:=by
- let y:=b.row z hz
- have localbd:4*(b.β z).natDegree+r.l.natDegree≤b.κ+y.E.natDegree:=by
-  rw[b.βe hz]
-  change 4*y.β.natDegree+_≤_
-  have bp:y.β^4=(f.a z*y.E).derivative:=by
-   rw[y.a,AbRow.E,AbRow.β,←y.w.js,y.c.jj,←pow_mul]
-  have bd:=natDegree_derivative_le (f.a z*y.E)
-  rw[←bp,natDegree_pow] at bd
-  have deg:=(degABC y.D).1
-  rw[←y.a] at deg
-  have st:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
-  have d:=natDegree_mul_le (p:=f.a z) (q:=y.E)
+ unfold cost at same
+ norm_num[wY] at lo same
+ unfold d
+ constructor
+ ·have ev:=y.w.even60
+  have eq63:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
   omega
- unfold y at localbd
+ by_contra h
+ apply y.nop63
+ unfold CrossObjective6430
+ iterate 9 right
+ left
+ iterate 6 right
+ left
+ have ex:=Int.natCast_nonneg (B6407H16Total.nativeExceptional y.D)
+ omega
+theorem cheap64 (hz:z∈b.W):
+ let y:=b.row z hz
+ let d:ℤ:=(denominator (y.D.gj 2)).natDegree
+ (b.κ:ℤ)-r.l.natDegree-d+2097166+8*y.D.n3≤7*(b.κ:ℤ)+r.l.natDegree ∧
+ 1000000*((b.κ:ℤ)-r.l.natDegree)+1146645*(r.l.natDegree:ℤ)-1113552*(y.D.n3:ℤ)-96480*d<280355000000:=by
+ intro y d
+ have same:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
+ have ll:r.l.natDegree=y.D.n0+y.D.n1:=by rw[y.lh,loc_deg,low_card]
+ have lo:=y.D.hWF_lo
+ unfold cost at same
+ norm_num[wY] at lo same
+ unfold d
+ constructor
+ ·have ev:=y.w.even60
+  have eq63:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
+  omega
+ by_contra h
+ apply y.nop63
+ unfold CrossObjective6430
+ iterate 9 right
+ left
+ iterate 8 right
+ have ex:=Int.natCast_nonneg (B6407H16Total.nativeExceptional y.D)
  omega
 theorem det_bound60 (w:Fin 4→ K) (hw:∀j,w j∈b.W) {z:K} (hz:z∈b.W)
   (maxb:∀j,(b.β (w j)).natDegree≤(b.β z).natDegree) :
@@ -334,7 +392,19 @@ theorem four_zero {U:Finset K} (hU:U⊆b.W) (ready:∀z∈U,b.Ready60 z)
  have vw:=vSum i (p.BB z) G
  have vc:=vSum i (Twin.core47 (f.a z)) G
  have bound:=b.det_bound60 w ww (hU hz) (fun j=>maxb _ (hw j))
- have pay:=(b.meas z (hU hz)).four60 (b.cheap60 (hU hz)).1 (by positivity) (b.cheap60 (hU hz)).2 (b.beta63 (hU hz))
+ have localbd:4*(b.β z).natDegree+r.l.natDegree≤b.κ+y.E.natDegree:=by
+  rw[b.βe (hU hz)]
+  change 4*y.β.natDegree+_≤_
+  have bp:y.β^4=(f.a z*y.E).derivative:=by
+   rw[y.a,AbRow.E,AbRow.β,←y.w.js,y.c.jj,←pow_mul]
+  have bd:=natDegree_derivative_le (f.a z*y.E)
+  rw[←bp,natDegree_pow] at bd
+  have deg:=(degABC y.D).1
+  rw[←y.a] at deg
+  have st:cost y.D+r.l.natDegree=b.κ:=b.sameκ z (hU hz)
+  have d:=natDegree_mul_le (p:=f.a z) (q:=y.E)
+  omega
+ have pay:=(b.meas z (hU hz)).four60 (b.cheap60 (hU hz)).1 (by positivity) (b.cheap60 (hU hz)).2 (by unfold y at localbd;omega)
  unfold y at *
  omega
 end Batch
@@ -426,7 +496,7 @@ theorem hi60 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
  let u:=v4 i x (loc (Twin.triple49 y.D))
  let v:=4*v4 i x y.Δ+2*v4 i x y.J
  let e:=v4 i x b.B+3*v4 i x r.l+2*v4 i x y.E
- (d=false→v+8*u≤2*v4 i x R.det+e)∧v+12*u≤4*v4 i x R.det+e:=by
+ (d=false→v+10*u≤2*v4 i x R.det+e)∧v+12*u≤4*v4 i x R.det+e:=by
  intro y u v e
  obtain ⟨j,nj,lo⟩:=b.pos_dual60 hz x
  let c:=dual60 g p
@@ -438,10 +508,13 @@ theorem hi60 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
   rw[show p.dd g z=c 0+C (z^q)*c 1 by
    simp[c,dual60,Parts.dd,Square.hz,Parts.BB,part];ring]
   exact (lo 0).add (((a40 i x (C (z^q))).mul (lo 1)).weaken (by change m≤0+m;omega))
- have cost:v≤4*h+e:=by
-  have bv:=b.bv z hz x ht
+ -- At a triple site two powers paid for in the common divisor are
+ -- available in addition to the pointwise order of the row.
+ have cost:v+2*u≤4*h+e:=by
+  have bv:=b.extra60 z hz x ht
   have t:=y.high60 i x hi f0 d0
-  unfold v h e
+  unfold v h e u
+  unfold y at *
   clear * - bv t
   omega
  have low:= (b.low60 hz x ht fit dn).1
@@ -538,11 +611,11 @@ theorem max6 (R:Six) (fit:b.su60 R false) (hz:z∈b.W)
 theorem bound5 (R:Six) (fit:b.su60 R true) (hz:z∈b.W)
  (maxb:∀w∈b.W,(b.β w).natDegree≤(b.β z).natDegree)
  (W:ℕ) (u:∀k,(R 5 k).natDegree≤2*W):
- R.det.natDegree≤3*105255+2*(b.β z).natDegree+2*W:=by
+ R.det.natDegree≤3*106505+2*(b.β z).natDegree+2*W:=by
  let B:=(b.β z).natDegree
  let a:Fin 6→ℕ:=fun j=>if j=5 then 2*W else B
- let c:Fin 6→ℕ:=fun k=>if k.val<3 then 105255-B else 0
- have ub:B≤105255:=b.βdg hz
+ let c:Fin 6→ℕ:=fun k=>if k.val<3 then 106505-B else 0
+ have ub:B≤106505:=b.βdg hz
  have d:=det_deg R a c (by
   intro j k
   by_cases t:j=5
@@ -550,7 +623,7 @@ theorem bound5 (R:Six) (fit:b.su60 R true) (hz:z∈b.W)
   obtain ⟨v,hv,e⟩:=fit j (.inl t)
   rw[e]
   refine (ptd _ _ _ _ _ (b.udg hv) (maxb _ hv) (natDegree_C _) k).trans ?_
-  change (if k.val<3 then 105255 else B)≤a j+c k
+  change (if k.val<3 then 106505 else B)≤a j+c k
   simp[a,c,t];split<;>omega)
  simp only[Fin.sum_univ_succ] at d
  simp[a,c] at d
@@ -560,7 +633,7 @@ end
 section
 theorem point5 (hz:z∈b.W) {R:Six} (fit:b.Shape R true) (dn:R.det≠0) (x:F):
  let y:=b.row z hz
- 2*v4 i x y.J+4*v4 i x y.Δ+23*v4 i x (loc (Twin.triple49 y.D))≤
+ 2*v4 i x y.J+4*v4 i x y.Δ+29*v4 i x (loc (Twin.triple49 y.D))≤
  4*v4 i x R.det+4*v4 i x b.B+4*v4 i x r.l+4*v4 i x y.E+8*v4 i x (p.BB z)+2*v4 i x (Twin.core47 (f.a z)):=by
  intro y
  have cg:=vnn i x (Twin.core47 (f.a z))
@@ -572,9 +645,14 @@ theorem point5 (hz:z∈b.W) {R:Six} (fit:b.Shape R true) (dn:R.det≠0) (x:F):
  have B:=vnn i x b.B
  have tr:=vnn i x (loc (Twin.triple49 y.D))
  by_cases h:0<v4 i x b.T
- ·have pay:=Cut60.five (D:=v4 i x R.det) (b.info60 hz x h)
+ ·have pay:=Cut60.four (D:=v4 i x R.det) (b.info60 hz x h)
     (fun _=>(b.low60 hz x h fit dn).2.2)
     (fun g0=>by have h0:=(b.hi60 hz x h fit dn g0).2;omega)
+  have bonus:=(b.info60 hz x h).bonus
+  by_cases hy:0<v4 i x (loc (Twin.triple49 y.D))
+  ·have win:=bonus hy
+   unfold y at *
+   omega
   unfold y at *
   omega
  have t0:v4 i x b.T=0:=by omega
@@ -585,8 +663,8 @@ theorem point5 (hz:z∈b.W) {R:Six} (fit:b.Shape R true) (dn:R.det≠0) (x:F):
  omega
 theorem point6 (hz:z∈b.W) {R:Six} (fit:b.Shape R false) (dn:R.det≠0) (x:F):
  let y:=b.row z hz
- 8*v4 i x y.J+12*v4 i x y.Δ+75*v4 i x (loc (Twin.triple49 y.D))≤
- 8*v4 i x R.det+12*v4 i x b.B+12*v4 i x r.l+12*v4 i x y.E+24*v4 i x (p.BB z)+6*v4 i x (Twin.core47 (f.a z)):=by
+ 8*v4 i x y.J+12*v4 i x y.Δ+79*v4 i x (loc (Twin.triple49 y.D))≤
+ 8*v4 i x R.det+12*v4 i x b.B+12*v4 i x r.l+11*v4 i x y.E+24*v4 i x (p.BB z)+6*v4 i x (Twin.core47 (f.a z)):=by
  intro y
  have cg:=vnn i x (Twin.core47 (f.a z))
  have e:=vnn i x y.E
@@ -610,7 +688,7 @@ theorem point6 (hz:z∈b.W) {R:Six} (fit:b.Shape R false) (dn:R.det≠0) (x:F):
  omega
 theorem five_deg (R:Six) (fit:b.su60 R true) (dn:R.det≠0) (hz:z∈b.W) {W:ℕ}
  (wu:4*W+2097156+b.B.natDegree≤2*(g.t.natDegree+r.l.natDegree)+4*b.κ):
- 3*105255+2*(b.β z).natDegree+2*W<524288+R.det.natDegree:=by
+ 3*106505+2*(b.β z).natDegree+2*W<524288+R.det.natDegree:=by
  obtain ⟨L,eq,ha⟩:=b.switch60 R _ fit
  have d0:L.det≠0:=eq.symm ▸ dn
  let y:=b.row z hz
@@ -657,7 +735,19 @@ theorem six_zero (R:Six) (fit:b.su60 R false):R.det=0:=by
  have vw:=vSum i (p.BB z) G
  have vc:=vSum i (Twin.core47 (f.a z)) G
  have bound:=b.max6 R fit hz maxb
- have pay:=(b.meas z hz).six60 (b.cheap60 hz).1 (by positivity) (b.cheap60 hz).2 (b.beta63 hz)
+ have localbd:4*(b.β z).natDegree+r.l.natDegree≤b.κ+y.E.natDegree:=by
+  rw[b.βe hz]
+  change 4*y.β.natDegree+_≤_
+  have bp:y.β^4=(f.a z*y.E).derivative:=by
+   rw[y.a,AbRow.E,AbRow.β,←y.w.js,y.c.jj,←pow_mul]
+  have bd:=natDegree_derivative_le (f.a z*y.E)
+  rw[←bp,natDegree_pow] at bd
+  have deg:=(degABC y.D).1
+  rw[←y.a] at deg
+  have st:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
+  have d:=natDegree_mul_le (p:=f.a z) (q:=y.E)
+  omega
+ have pay:=(b.meas z hz).six60 (b.cheap60 hz).1 (by positivity) (b.cheap60 hz).2 (b.cheap63 hz).2 (by unfold y at localbd;omega)
  unfold y at *
  omega
 end
@@ -722,7 +812,7 @@ theorem out (a u e n c:ℤ) (au:4*u≤a+e) (cn:a≤c+1) (ev:c%2=0) (a0:0≤a)
 theorem ins (a b l y u e d r:ℤ) (an:0≤a) (bn:0≤b) (ln:0≤l) (nn:0≤u)
  (hi:2*y+b+l≤a) (ee:(b+l+e)%2=0) (ue:4*u≤a+e) (de:d≤e) (dn:0≤d)
  (de0:(b+l+d)%2=0) (ter:r=0∨(r=1∧2≤b∧3≤d∧(d=3→3≤b))):
-  16*y+16*(2*u-e/2)+56*r≤8*b+16*u+24*(2*(a/2))+2*e+6*d:=by
+  16*y+16*(2*u-e/2)+64*r≤8*b+16*u+24*(2*(a/2))+2*e+6*d:=by
  rcases ter with s|⟨_,_,_,z⟩
  ·by_cases k:4≤a
   ·omega
@@ -731,11 +821,12 @@ theorem ins (a b l y u e d r:ℤ) (an:0≤a) (bn:0≤b) (ln:0≤l) (nn:0≤u)
  ·have:=z k;omega
  omega
 theorem global60 (k l v e c:ℤ)
- (p:921067*(k-l)+1189100*l+78933*c≤285215000000+1098466*v)
- (bonus:890329*(k-l)+1122289*l+109671*c≤276925000000+1101832*v)
- (q:1000*k+289*l≤309384512+1209*v) (h:e+2097166+8*v≤7*k+l)
+ (p:921067*(k-l)+1189100*l+78933*c≤285769000000+1098466*v)
+ (ev:c+2097166+8*v≤7*k+l)
+ (mu:903520*(k-l)+1146645*l+96480*c≤280355000000+1113552*v)
+ (q:1000*k+289*l≤309965000+1210*v) (h:e+2097166+8*v≤7*k+l)
  (r:3*v≤e) (cn:0≤c) (ln:0≤l) (vn:0≤v):
- 12*k+8*l+6*e+6*c≤4194310+18*v:=by linarith
+ 12*k+8*l+6*e+6*c≤4194310+20*v:=by linarith
 end MuCut60
 section
 open Order60

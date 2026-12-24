@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.SphereWindow63
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTangentCoeff47
 
 
@@ -97,17 +98,18 @@ variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u 
 /- The graph and its two pieces use the ledger of gunjoh001, PR844.
   Keep both diagonal bounds on the lower piece. -/
 def quote51 (D:KerD45Data) (span:ℕ) (s:ℤ) (B:ℕ):Prop :=
+ ∃ (N:ℕ),(targets D).card≤N ∧
  ∃ (l m e:ℤ) (h k p:ℝ),m≤725000∧s≤516∧2*l+(bad D:ℤ)≤871000 ∧
   (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+s≤ m+2*1479061+1048575 ∧
   s*10000≤e*10000+7*(bad D:ℤ) ∧
-  Sphere51.level B l e m h k p
+  Sphere51.level B l e m h k p N
 include a b w
 theorem mass51 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
   (qt:quote51 D (3*(r.natDegree+t.natDegree+ix)+2*loss) s B)
   (fm:∀j∈U,1479061≤good D P S t j C+loss)
   (ok:rate D r t u ix loss s C.card) :
   U.card≤B+7251:=by
- obtain ⟨l,m,e,h,k,p,ml,sl,dl,tl,el,lv⟩:=qt
+ obtain ⟨N,bound,l,m,e,h,k,p,ml,sl,dl,tl,el,lv⟩:=qt
  let V:=U.filter fun j=>good D P S t j C≤1480000
  let W:=U.filter fun j=>¬good D P S t j C≤1480000
  have split:V.card+W.card=U.card:=Finset.card_filter_add_card_filter_not ..
@@ -131,9 +133,6 @@ theorem mass51 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
   obtain ⟨jm,jp⟩:=Finset.mem_filter.mp hj
   exact (edge i im j jm ne).2 sl (not_le.mp ip) (not_le.mp jp)
  have lo:V.card≤B:=by
-  have reg:(regular D).card≤2097152:=by
-   simpa only [Finset.card_univ,BinaryIRSProfile.card_index] using Finset.card_le_card (Finset.subset_univ (regular D))
-  have bound:(targets D).card≤2097152:=Finset.card_image_le.trans reg
   apply Sphere51.scale V _ b.row _ (b.sub w) bound (l*10000000000) (e*10000000000)
     (m*10000000000) B (a:=h) (b:=k) (p:=p)
   ·simpa only [Int.cast_mul,Int.cast_ofNat,mul_div_cancel_right₀ _ (by norm_num:(10000000000:ℝ)≠0)] using lv
@@ -171,81 +170,29 @@ variable {M:Finset L}
 namespace Ledger
 variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u g)
 open Sphere51 (level c1 c2 c3 c4 cap)
-private def ColorCover63 (lo:ℕ):Prop:=
- ∀z:ℕ,lo≤z → z≤61527 →
- ∃ (N:ℕ),2097152≤N+z ∧
- ∃ (l m e:ℤ) (h k p:ℝ),m≤725000 ∧
-  10000000000*l+4970250000*(z:ℤ)≤4355369728000000 ∧
-  525917242+2690*(z:ℤ)≤m*1000 ∧
-  5100000≤e+7*(z:ℤ) ∧
-  Sphere51.level 152100000000000000 l (((e*1000000:ℤ):ℝ)/10000000000) m h k p N
-private theorem colorStep63 {lo:ℕ} (hi N:ℕ) (l m e:ℤ) (h k p:ℝ)
- (check:2097152≤N+lo ∧ m≤725000 ∧
-  10000000000*l+4970250000*(hi:ℤ)≤4355369728000000 ∧
-  525917242+2690*(hi:ℤ)≤m*1000 ∧ 5100000≤e+7*(lo:ℤ))
- (lv:Sphere51.level 152100000000000000 l (((e*1000000:ℤ):ℝ)/10000000000) m h k p N)
- (rest:ColorCover63 (hi+1)):ColorCover63 lo:=by
- intro z zlo zhi
- by_cases hz:z≤hi
- ·obtain ⟨t,a,b,c,d⟩:=check
-  exact ⟨N,by omega,l,m,e,h,k,p,a,by omega,by omega,by omega,lv⟩
- exact rest z (by omega) zhi
-private theorem colorIntervals63_61372:ColorCover63 61372:=by
- refine colorStep63 61456 2035780 404991 691234 4670396 547 13794 241702 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 61517 2035695 404961 691398 4669801 547 13804 241676 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 61527 2035634 404956 691425 4669374 547 13813 241677 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- intro z hz zu
- omega
-private theorem colorIntervals63_60591:ColorCover63 60591:=by
- refine colorStep63 60883 2036561 405276 689693 4675863 547 13697 241949 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 61098 2036268 405169 690271 4673812 547 13734 241856 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 61256 2036053 405091 690696 4672307 547 13760 241789 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 61371 2035895 405034 691006 4671201 547 13780 241739 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- exact colorIntervals63_61372
-private theorem colorIntervals63_57942:ColorCover63 57942:=by
- refine colorStep63 58922 2039210 406251 684418 4694406 545 13027 242799 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 59652 2038229 405888 686382 4687539 545 13147 242482 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 60192 2037499 405620 687834 4682429 546 13409 242249 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 60590 2036959 405422 688905 4678649 546 13476 242076 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- exact colorIntervals63_60591
-private theorem colorIntervals63_49674:ColorCover63 49674:=by
- refine colorStep63 52615 2047478 409386 667452 4752282 540 11157 245565 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 54892 2044536 408254 673577 4731688 542 11859 244560 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 56630 2042259 407390 678252 4715749 543 12309 243798 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 57941 2040521 406738 681779 4703583 544 12694 243225 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- exact colorIntervals63_57942
-private theorem colorIntervals63_29440:ColorCover63 29440:=by
- refine colorStep63 35821 2067712 417733 622276 4893920 532 7348 253179 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 41341 2061330 414989 637125 4849246 534 8455 250637 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 45947 2055810 412700 649515 4810606 536 9462 248546 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 49673 2051204 410848 659538 4778364 538 10361 246873 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- exact colorIntervals63_49674
-private theorem colorIntervals63_0:ColorCover63 0:=by
- refine colorStep63 7303 2097152 431907 545563 5100000 530 3488 266852 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 14871 2089848 428145 565921 5048872 530 4363 263140 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 22363 2082280 424422 586074 4995896 530 5266 259523 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- refine colorStep63 29439 2074788 420905 605109 4943452 531 6331 256162 (by decide +kernel) (by norm_num[level,c1,c2,c3,c4,cap]) ?_
- exact colorIntervals63_29440
-private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:span≤27602) :
+private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:Window63 (H D) D.n0 D.n1 D.n3 span) :
   ∃ (N:ℕ),(targets D).card≤N ∧
-  ∃ (l m e:ℤ) (h k p:ℝ),m≤725000∧(510:ℤ)≤516∧10000000000*l+4970250000*(bad D:ℤ)≤4355369728000000 ∧
+  ∃ (l m e:ℤ) (h k p:ℝ),m≤725000∧(510:ℤ)≤516∧2*l+(bad D:ℤ)≤871000 ∧
    (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+510≤m+2*1479061+1048575 ∧
    510*10000≤e+7*(bad D:ℤ) ∧
-   Sphere51.level 152100000000000000 l (((e*1000000:ℤ):ℝ)/10000000000) m h k p N:=by
+   Sphere51.level 135100000000000000 l ((e:ℝ)/10000) m h k p N:=by
  have top:=ar.ok.2
- change _≤4504502242+2690*bad D at top
  have ex:=bad_cap ar
  have rg:(targets D).card+bad D≤2097152:=by
   have u:(targets D).card≤(regular D).card:=Finset.card_image_le
   have v:=sumsR D
   unfold bad
   omega
- obtain ⟨N,inc,l,m,e,h,k,p,ml,dl,tl,el,lv⟩:=colorIntervals63_0 (bad D) (Nat.zero_le _) ex
- exact ⟨N,by omega,l,m,e,h,k,p,ml,by decide,dl,by omega,el,lv⟩
+ have hp:=window_panel63 bound (by omega)
+ have hx:bad D≤64077:=by omega
+ obtain ⟨N,u,l,m,e,a,b,p,ml,sl,dl,tl,el,lv⟩:=panel63 hp hx rg
+ refine ⟨N,u,l,m,e,a,b,p,ml,sl,dl,?_,el,lv⟩
+ push_cast at tl
+ exact tl
 include a b w
 theorem mass48 (ct:ChartNative47 D) (ar:Area D)
-  (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ 27602)
-  (cn:C.card=D.n0) (s:ℤ) (B:ℕ) (hs:s=510) (hb:B=152100000000000000)
+  (span:Window63 (H D) D.n0 D.n1 D.n3 (3*(r.natDegree+t.natDegree+ix)+2*loss))
+  (cn:C.card=D.n0) (s:ℤ) (B:ℕ) (hs:s=510) (hb:B=135100000000000000)
   (fm:∀j∈U,1479061≤ good D P S t j C+loss)
   (ok:∀j∈U,∃l c:ℕ,
   shade49 D r t u ix l c s ∧
@@ -275,12 +222,14 @@ theorem mass48 (ct:ChartNative47 D) (ar:Area D)
   obtain ⟨im,ip⟩:=Finset.mem_filter.mp hi
   obtain ⟨jm,jp⟩:=Finset.mem_filter.mp hj
   exact (edge i im j jm ne).2 sl (not_le.mp ip) (not_le.mp jp)
- have lo:V.card≤152100000000000000:=by
+ have lo:V.card≤135100000000000000:=by
   apply Sphere51.scale V _ b.row _ (b.sub w) bound (l*10000000000) (e*1000000)
-    (m*10000000000) 152100000000000000 (a:=h) (b:=k) (p:=p)
-  ·simpa only [Int.cast_mul,Int.cast_ofNat,mul_div_cancel_right₀ _ (by norm_num:(10000000000:ℝ)≠0)] using lv
+    (m*10000000000) 135100000000000000 (a:=h) (b:=k) (p:=p)
+  ·push_cast
+   rw[show (e:ℝ)*1000000/10000000000=(e:ℝ)/10000 by ring]
+   simpa only[mul_div_cancel_right₀ _ (by norm_num:(10000000000:ℝ)≠0)] using lv
   ·intro i hi
-   exact le_trans (by clear * - dl; omega) (b.diag_exact63 i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
+   exact le_trans (by clear * - dl; omega) (b.diag i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
   ·exact fun i hi=>up i (Finset.mem_filter.mp hi).1
   intro i hi j hj ne
   exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el; omega)
@@ -384,10 +333,10 @@ theorem shade_count49 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
   (tp:TInput47 D t) (res50:∀n:Projective47.Normal D t,Power52 D t n.G)
   (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i))
   (small:t.natDegree+ix≤9000)
-  (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ 27602)
+  (span:Window63 (H D) D.n0 D.n1 D.n3 (3*(r.natDegree+t.natDegree+ix)+2*loss))
   (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
   (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F)
-  (s:ℤ) (B:ℕ) (sl:s=510) (ts:B=152100000000000000)
+  (s:ℤ) (B:ℕ) (sl:s=510) (ts:B=135100000000000000)
   (excl50:Finset I) (cn:excl50.card=D.n0) (zero:∀i∈excl50,D.k i=0)
   (ok:∀i∈U,∃l:ℕ,Graph47.Ledger.shade49 D r t u ix l
    (EuclideanDomain.gcd (S i) (P i)).natDegree s ∧

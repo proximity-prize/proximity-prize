@@ -198,12 +198,12 @@ theorem coefficient_mixed_height (F:ContactPoly (Polynomial K)) (q H k j a:ℕ)
  ·simp[zero]
  ·have h:=(mixed_le_iff q H F).mp height k j a zero
   exact (Nat.le_add_right _ _).trans h
-private theorem exception_bound (t q:ℕ) (ht:t≤398604) :
+private theorem exception_bound (t q:ℕ) (ht:t≤400376) :
   (2*t+3)*(106*q)≤100000000*q:=by
  rw[←Nat.mul_assoc]
  exact Nat.mul_le_mul_right q (by omega:(2*t+3)*106≤100000000)
 theorem stable_denominator_small {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
-  (weightHi:f.WF≤5641478) (height:mixed q f.F<106*q) :
+  (weightHi:f.WF≤5643250) (height:mixed q f.F<106*q) :
   ∃ (den:K[X][X]) (E:Finset K),IsReduced ((f.F.coeff 1).coeff 4) den ∧
    E.card≤100000000*q ∧
    ∀ z∉E,∀ (P:K[X]) (Az:Finset I),∀ d:NativeAt f z P Az,
@@ -218,7 +218,7 @@ theorem stable_denominator_small {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q
  obtain ⟨g,d,gn,dn,_,ad,ae,prim⟩:=exists_primitive_denominator a an
  have red:IsReduced a d:=⟨dn,prim,g,gn,ad,ae⟩
  have part:=factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red
- have ddeg:d.natDegree≤398604:=by
+ have ddeg:d.natDegree≤400376:=by
   have w:=part.2.1
   rw[f.fw] at w
   change d.natDegree+4*1048575+(1048575-1)≤ f.WF at w
@@ -506,6 +506,7 @@ structure Plan where
  r:ℕ
  u:ℕ
  v:ℕ
+ tilt:ℕ
 def Plan.base (p:Plan):ℕ:=p.m-p.b
 noncomputable def regularSites {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I :=
  Finset.univ.filter fun i => (f.k i=1∨f.k i=2)∧¬exceptional f i
@@ -519,7 +520,7 @@ noncomputable def missed {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ 
  if f.k i=1 then (if exceptional f i then p.u else p.r)
  else if f.k i=2 then (if exceptional f i then p.v else p.b) else 0
 noncomputable def primary {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I):ℕ :=
- p.base+missed p f i+(if f.k i=3 then p.b+p.boost else 0)
+ (p.base+(4-2*f.k i)*p.tilt)+missed p f i+(if f.k i=3 then p.b+p.boost else 0)
 noncomputable def primaryTest {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I):ℕ :=
  primary p f i-(if f.k i=1 then p.s else 0)
 noncomputable def tailDegree {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ :=
@@ -568,7 +569,7 @@ theorem missed_sum_r0 {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (hr:p.r=0) (f:Model u�
     rw[sum_ite_card,sum_ite_card,sum_ite_card]
 theorem primary_r0_eq {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (hr:p.r=0) (hb:p.boost=0)
   (f:Model u₀ u₁ q) (cap:∀ i,f.k i≤3) (i:I) :
-  primary p f i=p.base+(if i∈regular f then p.b else 0)+(if i∈three f then p.b else 0)+
+  primary p f i=(p.base+(4-2*f.k i)*p.tilt)+(if i∈regular f then p.b else 0)+(if i∈three f then p.b else 0)+
    ((if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)):=by
  have hreg:i∈regular f↔f.k i=2∧¬exceptional f i:=by
   simp only[regular,Finset.mem_filter,Finset.mem_univ,true_and]
@@ -593,25 +594,35 @@ private theorem sum_ite_inter_card {J:Type} [DecidableEq J] (A B:Finset J) (hBA:
  classical
  rw[← Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr hBA,
   Finset.sum_const,nsmul_eq_mul,mul_comm]
+/-- A tilt transfers degree from the gap coefficient to the agreement and
+triple coefficients. The adjustment is exact at all four possible orders. -/
 theorem order_sum_zm {u₀ u₁:I→ K} {q:ℕ} (p:Plan)
   (hboost:p.boost=0) (hr:p.r=0)
   {f:Model u₀ u₁ q} {z:K} {P:K[X]} {Az:Finset I}
   (d:NativeAt f z P Az) (cap:∀ i,f.k i≤3) (L:I→ℕ)
   (low:∀ i,resultantOrder (primary p f i) (f.k i) p.s≤ L i+(if i∈regular f then 2*p.b else 0)) :
-  (2*(p.base:ℤ))*Az.card+2*(p.b:ℤ)*(three f).card+(p.s:ℤ)*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤∑ i∈Az,(L i:ℤ):=by
+  (2*((p.base:ℤ)+3*p.tilt))*Az.card+2*((p.b:ℤ)+2*p.tilt)*(three f).card+((p.s:ℤ)-2*p.tilt)*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤∑ i∈Az,(L i:ℤ):=by
  have site (i:I) :
-   (2*(p.base:ℤ))+(if i∈three f then (2*(p.b:ℤ)) else 0)+(p.s:ℤ)*(2*(f.k i:ℤ)-1)≤ L i:=by
+   (2*((p.base:ℤ)+3*p.tilt))+(if i∈three f then (2*((p.b:ℤ)+2*p.tilt)) else 0)+((p.s:ℤ)-2*p.tilt)*(2*(f.k i:ℤ)-1)≤ L i:=by
   have li:=low i
   rw[primary_r0_eq p hr hboost f cap i] at li
-  have h:=order_at_zm p.base p.s (f.k i) (if i∈regular f then p.b else 0)
+  have h:=order_at_zm (p.base+(4-2*f.k i)*p.tilt) p.s (f.k i) (if i∈regular f then p.b else 0)
    (if i∈three f then p.b else 0)
    ((if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)) (L i) (cap i)
    (by simpa only [mul_ite,mul_zero] using li)
-  push_cast at h
-  simpa only [mul_ite,mul_zero] using h
+  have eq:
+    2*((p.base:ℤ)+3*p.tilt)+(if i∈three f then 2*((p.b:ℤ)+2*p.tilt) else 0)+
+      ((p.s:ℤ)-2*p.tilt)*(2*(f.k i:ℤ)-1)=
+    2*((p.base+(4-2*f.k i)*p.tilt:ℕ):ℤ)+2*((if i∈three f then p.b else 0:ℕ):ℤ)+
+      (p.s:ℤ)*(2*(f.k i:ℤ)-1):=by
+   have hi:=cap i
+   have ht:i∈three f↔f.k i=3:=by simp[three]
+   simp only [ht]
+   interval_cases v:f.k i<;>norm_num<;>ring
+  exact eq.trans_le h
  have h:=Finset.sum_le_sum (s:=Az) (fun i _ => site i)
  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,
-  sum_ite_inter_card Az (three f) (B6407BetaMarked.all_three_fits d) (2*(p.b:ℤ)),
+  sum_ite_inter_card Az (three f) (B6407BetaMarked.all_three_fits d) (2*((p.b:ℤ)+2*p.tilt)),
   ← Finset.mul_sum] at h
  linarith only[h]
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid

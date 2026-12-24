@@ -267,12 +267,13 @@ theorem beginG53 (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
   (guard: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B →
    Valid51 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt-δ) (524288+zDen-degR+db-δ) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*(back+4*δ+8*dt)):
   GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
-  (Early53 db dt back δ degR zDen degK degU degY nLow nOne nThree ∨
+  ((H=16 ∧ Early53 db dt back δ degR zDen degK degU degY nLow nOne nThree) ∨
    (32≤H∧Guard53 (min H 2048) db dt back δ degR zDen degK degU degY nLow nOne nThree)):=by
  refine ⟨rowMove49_of_scores t d k db dt back δ H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S Sold
   hk hc hl hx hv hi hzz hs41 h skip41 range hrange minY caps zscore all guard,?_⟩
  by_cases hh:H=16
  ·left
+  refine ⟨hh,?_⟩
   have paid0:=all 16 ⟨1043499360,1483606285,727803222,764886300,859292725,135533047,101667410,0,0,0,3080560000,6448000000,3194642842,0,39801855⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG4816Score62.fee49
   simp only[Weight.score] at paid0
   have level:16≤ H:=by clear * - hh;omega

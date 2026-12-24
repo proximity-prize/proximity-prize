@@ -633,6 +633,10 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  zn:0≤z
+ fine:128≤P→128*j≤524288+z
+ layer32:P=32→y≤8384 ∨ 32768≤y ∨ 20*j≤11*y
+ layer64:P=64→y≤2560 ∨ 32768≤y ∨ 20*j≤11*y
+ rev32:P=32→18624≤y→19200≤y ∨ 3*j≤16834+y
  mn:4*z+2*P≤y
  cap:j≤y
  cc:4*c≤4*z+y
@@ -675,10 +679,6 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  p1024:P=1024→
   (y=2048∧j≤1∧z=0∧c≤0∧x≤0) ∨
   (4096≤y)
- long32:P=32→y≤18560∨24576<y∨3*j≤16960+y
- long64:P=64→y≤10880∨24576<y∨3*j≤8768+y
- long128:P=128→y≤6144∨24576<y∨3*j≤4672+y
- long256:P=256→y≤4608∨24576<y∨3*j≤2624+y
 def Levels53 (P:ℤ):Prop:=P=32∨P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048
 theorem choose53 (j:ℕ) (H:ℤ) (eq:H=((2^j:ℕ):ℤ)) (lo:32≤H):
   Levels53 (min H 2048)∧Level53 (min H 2048) H∧min H 2048≤H:=by
@@ -701,8 +701,17 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
   Band53 (min H 2048) z y j c x:=by
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
- refine ⟨by exact_mod_cast zn,by exact_mod_cast mb,by exact_mod_cast caps.direct,
-  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+ refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
+  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_⟩
+ ·intro hp
+  exact_mod_cast caps.fine (by omega)
+ ·intro hp
+  exact_mod_cast caps.layer32 (by omega)
+ ·intro hp
+  exact_mod_cast caps.layer64 (by omega)
+ ·intro hp lo
+  have eq:H=32:=by omega
+  exact_mod_cast caps.rev32 eq (by exact_mod_cast lo)
  ·intro hp
   have eq:H=32:=by omega
   have h:=caps.p32 eq
@@ -783,18 +792,6 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
     (4096≤y):=by
    rcases h with h|h<;>omega
   exact_mod_cast local53
- ·intro hp
-  have eq:H=32:=by omega
-  exact_mod_cast (caps.long32 eq)
- ·intro hp
-  have eq:H=64:=by omega
-  exact_mod_cast (caps.long64 eq)
- ·intro hp
-  have eq:H=128:=by omega
-  exact_mod_cast (caps.long128 eq)
- ·intro hp
-  have eq:H=256:=by omega
-  exact_mod_cast (caps.long256 eq)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -806,7 +803,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree
@@ -971,7 +968,8 @@ def Guard53 (P:ℤ) (db dt back δ degR zDen degK degU degY nLow nOne nThree:ℚ
   (0≤8*zDen+2*degK-4*degU-4*degR →
   819739617974784-987934508*zDen+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤900454996*degK+950163404*degU+5558396*degR+4000002048*nLow+15067628*back)))
 def Extra53 (db dt back δ degR zDen degK degU degY nLow nOne nThree a:ℚ):Prop:=
- Early53 db dt back δ degR zDen degK degU degY nLow nOne nThree ∨
+ (Early53 db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
+  MixWitness62 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a) ∨
   (∃ (m:Mode53) (P:ℤ),m≠.even∧Levels53 P ∧
   (m=.g → Guard53 P db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
    MixWitness62 P db dt back δ degR zDen degK degU degY nLow nOne nThree a) ∧

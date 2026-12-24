@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.BetaRate60n9
+import ProximityPrize.SubmissionBinaryLower.BetaPolar63
 import ProximityPrize.SubmissionBinaryLower.BetaRaw60
 import ProximityPrize.SubmissionBinaryLower.BetaInfinity48
 

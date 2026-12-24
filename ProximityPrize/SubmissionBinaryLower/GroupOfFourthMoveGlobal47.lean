@@ -38,7 +38,7 @@ theorem native_terminal_window_move47
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<501249)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -637,10 +637,6 @@ theorem native_terminal_window_move47
  dsimp only
  obtain ⟨old,additional⟩:=paid
  refine ⟨by unfold U at old;push_cast at old ⊢;exact old,?_⟩
- rcases additional with early|⟨lo,guard⟩
- ·left;unfold U at early;push_cast at early ⊢;exact early
- have levels:=(Point39.choose53 j H rfl lo).1
- right
  obtain ⟨mn,dz,dy,dc'⟩:=sourceParts53 A B bn width j J e gPow dPow sites
  have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num43 sites
  have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
@@ -679,6 +675,14 @@ theorem native_terminal_window_move47
     osum,asum] at total
    rw[hdG,hdY,hdR,hdD] at total
    exact total)
+ rcases additional with ⟨h16,early⟩|⟨lo,guard⟩
+ ·left
+  rw[show min H 2048=16 by omega] at claim
+  unfold U at early claim
+  push_cast at early claim ⊢
+  exact ⟨early,claim⟩
+ have levels:=(Point39.choose53 j H rfl lo).1
+ right
  unfold U at claim guard
  push_cast at claim guard ⊢
  refine ⟨.g,min H 2048,by decide,levels,(fun _=>⟨guard,claim⟩),?_⟩

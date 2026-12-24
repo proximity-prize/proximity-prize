@@ -25,11 +25,8 @@ theorem choose (r:Quad g h x y u z) (en:Bool)
  (low: ∃ b:Q,deg (ν+b^4)<4) (low8: ∃ b:Q,deg (ν+b^8)<8)
  (tr:deg R=deg T+524288) (dd:d=deg (g+h)+deg R):
  Chosen en g h x y u z R T n d m:=by
- by_cases dh:∂ h=0
- case neg=>exact product r en rt rn tn dh nb td rd
- by_cases dg:∂ g=0
- case neg=>
-  apply bothActive r en rt rn tn dh dg
+ have gc:∂ g≠0→deg (∂ g)≤m:=by
+  intro dg
   have eq:∂ g=∂ (g+ν)+∂ ν:=by
    rw[rationalDerivative_add,add_assoc,CharTwo.add_self_eq_zero,add_zero]
   rw[eq] at dg ⊢
@@ -38,12 +35,16 @@ theorem choose (r:Quad g h x y u z) (en:Bool)
   refine le_trans (rational_derivative_spatial_degree_le _ n) ((sub_le_self _ (by decide:(0:ℤ)≤1)).trans (gu ?_))
   intro z;apply n;rw[z]
   exact (rational_derivative_eq_zero_iff_square _).mpr ⟨0,by simp⟩
+ by_cases dh:∂ h=0
+ case neg=>exact product r en rt rn tn dh nb gc td rd
+ by_cases dg:∂ g=0
+ case neg=>exact bothActive r en rt rn tn dh dg (gc dg)
  by_cases dx:∂ x=0
  case neg=>exact pure r dg dh dx en
  obtain ⟨g₁,h₁,x₁,y₁,u₁,z₁,s,ag,ah,ax,ay,au,az⟩:=r.lift dg dh dx
  cases en
- ·refine ⟨.ns,1,1,⟨rfl,one_ne_zero,one_ne_zero,by simp[Tag.route,Route.cap,spatialDegree],
-    by simp[Tag.limit,spatialDegree],?_⟩⟩
+ ·refine ⟨.ns,1,1,plain63 (by simp),⟨rfl,one_ne_zero,one_ne_zero,by simp[Tag.route,Route.cap,spatialDegree],
+    by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
   intro t
   exact ⟨by simp[Tag.zero],(s.liftO ag ah ax ay au az t).1,by simp,by simp⟩
  by_cases f:∂ h₁=0
@@ -51,7 +52,7 @@ theorem choose (r:Quad g h x y u z) (en:Bool)
  by_cases b:∂ g₁=0
  case neg=>exact flatH s ag ah ax ay au az rt rn tn f b gu m0 low
  by_cases c:∂ x₁=0
- ·exact lowBoth s ag ah ax ay au az rt rn tn f b c td rd low8
+ ·exact lowBoth s ag ah ax ay au az rt rn tn f b c td rd low8 tr dd gu m0
  exact tilt s ag ah ax ay au az rt rn tn f b c td
 def Tri (a b c:ℤ):Prop:=(a≥b∨a≥c)∧(b≥a∨b≥c)∧(c≥a∨c≥b)
 theorem triangle {a b c:Q} (an:a≠0) (bn:b≠0) (cn:c≠0) (eq:a+b=c) (t:F):

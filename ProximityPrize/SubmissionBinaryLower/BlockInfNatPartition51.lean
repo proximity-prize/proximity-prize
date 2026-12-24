@@ -41,12 +41,12 @@ section
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (lite:Bool) (V:Finset K) (o d β:ℕ) (tax:K→ℕ):Prop:=
  β≤1∧(β=0→p.r₀.derivative=0∧p.r₁.derivative=0) ∧
- (∀y∈V,tax y≤5250*(p.r u.z).natDegree) ∧
+ (∀y∈V,tax y≤7500*(p.r u.z).natDegree) ∧
  ((o=0∧d=0∧tax=0∧((β=0∧(p.r u.z).natDegree≤36) ∨
   β=1∧∀y∈V,(gap u y).natDegree=(p.r u.z).natDegree)) ∨
   (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u lite∧β=0 ∧
   ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
-theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5584208) {U:Finset K} {B:K→ K[X]}
+theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5585927) {U:Finset K} {B:K→ K[X]}
   (ok:∀y∈U,u.Admit B g y):
   ∃V⊆U,U.card≤ V.card+30000000∧∃o d β:ℕ,∃tax:K→ℕ,Plan51 u x lite V o d β tax:=by
  by_cases z:(p.r₀*p.r₁).derivative=0
@@ -72,7 +72,7 @@ variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5584208)
+theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5585927)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)
@@ -102,11 +102,11 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5584208)
    ·exact .inl ⟨by cases lite<;>simpa [Pole48.Count.charged53] using ng,sm⟩
    ·exact .inr (.inl ⟨by cases lite<;>simpa [Pole48.Count.charged53] using ng,fg y (us hy)⟩)
   ·exact .inr (.inr ⟨ge,ng⟩)
- have ck:o≤1∧d≤(p.r u.z).natDegree∧tax y≤5250*d:=by
+ have ck:o≤1∧d≤(p.r u.z).natDegree∧tax y≤7500*d:=by
   rcases plan with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,_⟩
   ·simp
   ·exact ⟨le_rfl,le_rfl,a⟩
- have bd:6224*mass g Az y+tax y≤6224*(x.d u.z u.hz.mem).D.n0+5250*d:=by omega
+ have bd:6224*mass g Az y+tax y≤6224*(x.d u.z u.hz.mem).D.n0+7500*d:=by omega
  have safe:=led.active _ _ lm (no y hy)
  obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass ck.1 ck.2.1
  have ready:Pole48.Infinity51.Ready g.F U (g.WF-1048574) ix β:=by
@@ -126,7 +126,7 @@ variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5584208)
+theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5585927)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)

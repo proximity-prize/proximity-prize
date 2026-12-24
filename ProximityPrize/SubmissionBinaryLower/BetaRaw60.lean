@@ -63,7 +63,7 @@ theorem prepare (x:F) (a b c M s R d e V q U g:Q)
  (form:s=M*e^8+d^8)
  (f:g^4*(a*b/M)=U^2*s) (fq:q=U*d^4)
  (quartic:c=a*V^4+b*V^2+a*M^3*s*R^4/d^8)
- (tt:t=θ+δ-4*τ) (tp:0<t) (bp:0≤B)
+ (tt:t=θ+δ-4*τ) (tp:0≤t) (bp:0≤B)
  (b1:2*B-1≤3*α) (b2:2*B-1≤4*α+3*δ+4*ρ)
  (b3:max 0 (-(α+δ+ρ-2*τ))+B≤θ) (ds:0≤δ) (jl:2≤α+ρ+6*τ):
  Test x (a*s*R/(e^3*d)^2) (s*q/(g*e^2*d^2)^2) (a*V) (a*(V+M*R*e^2/d^2))

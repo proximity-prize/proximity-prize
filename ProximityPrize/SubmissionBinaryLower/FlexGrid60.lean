@@ -69,7 +69,7 @@ theorem lowMarkerPay60 (rn:r≠0) (i:I) (hx:¬token D (some (point i))=1)
    ·rename_i mid
     exact (pow_dvd_pow _ (by decide:4≤4)).trans (Twin.m4LowOp
      (D.gj 2) (D.gj 1) (D.gj 0) (delta s) s.R Ndom f.κ
-      _ (D.y i) f.mh d0 (locator_root i) (dvd_mul_of_dvd_left mid _) mark.2)
+      _ (D.y i) f.mh d0 (locator_root i) (dvd_mul_of_dvd_left mid _) ((pow_dvd_pow _ (by decide:3≤4)).trans mark.2))
    rw[pow_one]
    exact Twin.m4Base54 (D.gj 2) (D.gj 1) (D.gj 0) (delta s) s.R Ndom f.κ
     _ (D.y i) f.mh d0 (locator_root i) mark.1 mark.2

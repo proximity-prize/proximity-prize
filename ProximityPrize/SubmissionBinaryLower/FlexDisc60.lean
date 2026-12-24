@@ -21,14 +21,14 @@ variable {D:KerD45Data}
 open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
 open Darboux51.Push
 namespace Twin
-noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 33 else if e=14 then 182/5 else 40)/3
+noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 31 else 35)/3
 noncomputable def extra60 (D:KerD45Data) (i:I) (q e:ℕ):ℝ:=
  if markFour51 D i∧q=1 then 22-unit60 e else 0
 variable {s:KerD45Syzygy D} (f:Twin s)
 include f
 theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:ℕ) (he:13≤e) (high:e≤15)
   (div:∀j,(X-C (BinaryIRSProfile.domain i))^d∣D.gj j):
-  (if 0< d then tag60 e else 0)+(if markFour51 D i then debt60 e d (deepFour54 D i d) (3≤D.k i) else 0) ≤
+  (if 0< d then tag60 e else 0)+(if markFour51 D i then debt60 e d (3≤D.k i) (deepFour54 D i d) else 0) ≤
    tag60 e*(if i∈tags47 D then (1:ℝ) else 0)+
    unit60 e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):ℝ)-
     11*(if 3≤ D.k i then 1 else 0))+
@@ -38,7 +38,7 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
   let l:=X-C x
   let q:=(f.E*f.C0^2).rootMultiplicity x
   have nn:=tag60nn high
-  have un:0≤unit60 e:=by unfold unit60;split_ifs<;>norm_num
+  have un:0≤unit60 e:=by unfold unit60;split<;>norm_num
   have exn:0≤extra60 D i q e:=by unfold extra60 unit60; split_ifs<;>norm_num
   have ht:(if 0< d then tag60 e else 0)≤tag60 e*(if i∈tags47 D then (1:ℝ) else 0):=by
    split_ifs with v n
@@ -60,7 +60,7 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
    dsimp only[q,x] at hq'
    rw[if_pos h3]
    refine le_trans ?_ (le_add_of_nonneg_right exn)
-   rcases show d=0∨d=1 by omega with rfl|rfl<;>norm_num[debt60,unit60,h3]<;>split_ifs<;>linarith only[hq']
+   rcases show d=0∨d=1 by omega with rfl|rfl<;>norm_num[debt60,unit60]<;>split_ifs<;>linarith only[hq']
   rw[if_neg h3]
   by_cases m:markFour51 D i
   case neg=>
@@ -186,15 +186,12 @@ theorem single60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
    rw[flat,flat,hp,Polynomial.map_mul,map_C,coe_evalRingHom,eval_pow,eval_X,
      zero_pow hd.ne',C_0,zero_mul] at pr'
    exact pr'.resolve_right (not_not.mpr rfl)
-  have ord (np:¬3≤D.k j):¬OrdinaryOrder (N47.sf D j) 5∨¬OrdinaryOrder (N47.sh D j) 5:=
-   (t.ct.two j (by omega)).2.2.2.2
-  unfold N47.sf N47.sh at ord
-  rw[shiftBi,shiftBi,peelShift] at ord
-  have pk (peak:3≤D.k j):d≤1:=by
-   have cap:=t.cap j
-   rw[←peakOrd51 t.ct j (by omega)]
-   exact (le_rootMultiplicity_iff D.g2_ne_zero).mpr (tr_deg51 j fac 2)
-  have q:=b.quote60 NL t.tier.high fac pr p (tr_src51 j) b0 h0 (natDegree_map_le.trans t.ct.fc) fp rk y ye sl recov (3≤D.k j) ord pk
+  have exactOrd:¬3≤D.k j→¬OrdinaryOrder (N47.sf D j) 5∨¬OrdinaryOrder (N47.sh D j) 5:=by
+   intro no
+   exact (t.ct.two j (by omega)).2.2.2.2
+  unfold N47.sf N47.sh at exactOrd
+  rw[shiftBi,shiftBi,peelShift] at exactOrd
+  have q:=b.quote60 NL t.tier.high fac pr p (tr_src51 j) b0 h0 (natDegree_map_le.trans t.ct.fc) fp rk y ye (3≤D.k j) exactOrd sl recov
   simp only[tr_type51] at q
   simp only[tr_eval51,tr_dvd51] at q
   rw[t.scope_eq60 j hj]

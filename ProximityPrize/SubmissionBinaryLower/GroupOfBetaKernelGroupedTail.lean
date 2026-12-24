@@ -489,7 +489,7 @@ def QuadraticCount (quadCap:ℕ):Prop:=
    (∀ z∈S,evalContact (evalZContact F z) (P z)=0)→S.card≤quadCap
 def CubicCount (cubicCap:ℕ):Prop:=
  ∀ (u₀ u₁:Idx→Fld) (F:Poly),Irreducible F→contactDeriv F=0 →
-  F.natDegree=3→wdeg wY F≤20692293→wYZ 1 F≤131 →
+  F.natDegree=3→wdeg wY F≤20692293→wYZ 1 F≤130 →
   ∀ (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx),
    (∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z)) →
    (∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
@@ -502,7 +502,7 @@ noncomputable def factorPrice (linearCap1 linearCap2 quadCap cubicCap:ℕ) (F:Po
   else cubicCap
 def PositiveFactorCount (linearCap1 linearCap2 quadCap cubicCap:ℕ):Prop:=
  ∀ (u₀ u₁:Idx→Fld) (Q F:Poly),Q≠0→contactDeriv Q=0 →
-  Q.natDegree≤3→wdeg wY Q≤20692293→wYZ 1 Q≤131 →
+  Q.natDegree≤3→wdeg wY Q≤20692293→wYZ 1 Q≤130 →
   F∣Q→Irreducible F→1≤F.natDegree →
   ∀ (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx),
    (∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z)) →

@@ -305,6 +305,46 @@ theorem trim (U:Finset K) (P S:K→ K[X])
   exact ne (Finset.mem_biUnion.mpr ⟨x,Multiset.mem_toFinset.mpr ((mem_roots tn).mpr tx),
    Finset.mem_filter.mpr ⟨hu,hz⟩⟩)
  ·exact Or.inl tx
+/- At each pole the pairwise determinant condition rules out two different
+parameters with vanishing numerator. -/
+include n in
+theorem trimNum64 (U:Finset K) (P S:K→ K[X])
+  (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i)) :
+  ∃V⊆U,U.card≤ V.card+1*t.natDegree ∧
+   ∀y∈V,IsCoprime t (P y):=by
+ let roots:=(t.map N47.ι).roots.toFinset
+ let bad (x:L₀):=U.filter fun y=>zmap x (P y)=0
+ have tn:t.map N47.ι≠0:=(Polynomial.map_ne_zero_iff N47.ι.injective).mpr n.tn
+ have bound (x:L₀) (hx:x∈roots):(bad x).card≤1:=by
+  have tx:zmap x t=0:=(mem_roots tn).mp (Multiset.mem_toFinset.mp hx)
+  apply Finset.card_le_one.mpr
+  intro i hi j hj
+  by_contra ne
+  obtain ⟨mi,zi⟩:=Finset.mem_filter.mp hi
+  obtain ⟨mj,zj⟩:=Finset.mem_filter.mp hj
+  have nz:=((zcop _ _).mp (pair i mi j mj ne) x).resolve_left (not_not.mpr tx)
+  apply nz
+  rw[map_add,map_mul,map_mul,zi,zj,zero_mul,zero_mul,add_zero]
+ have count:roots.card≤ t.natDegree :=(Multiset.toFinset_card_le _).trans
+  ((card_roots' _).trans natDegree_map_le)
+ have cut:(roots.biUnion bad).card≤1*t.natDegree :=
+  (Finset.card_biUnion_le.trans (Finset.sum_le_sum bound)).trans (by
+   rw[Finset.sum_const,Nat.nsmul_eq_mul,mul_comm]
+   exact Nat.mul_le_mul_left _ count)
+ refine ⟨U \ roots.biUnion bad,Finset.sdiff_subset,?_,?_⟩
+ ·have c:U.card≤(U \ roots.biUnion bad).card+(roots.biUnion bad).card:=
+   Finset.card_le_card_sdiff_add_card
+  omega
+ intro i hi
+ obtain ⟨hu,ne⟩:=Finset.mem_sdiff.mp hi
+ apply (zcop _ _).mpr
+ intro x
+ by_cases tx:zmap x t=0
+ ·right
+  intro hz
+  exact ne (Finset.mem_biUnion.mpr ⟨x,Multiset.mem_toFinset.mpr ((mem_roots tn).mpr tx),
+   Finset.mem_filter.mpr ⟨hu,hz⟩⟩)
+ ·exact Or.inl tx
 end
 end Projective47.Normal
 end

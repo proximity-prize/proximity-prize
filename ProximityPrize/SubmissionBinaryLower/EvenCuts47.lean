@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.EvenPay128Lower48
+import ProximityPrize.SubmissionBinaryLower.JointEight63
+import ProximityPrize.SubmissionBinaryLower.EvenSmall1663
 import ProximityPrize.SubmissionBinaryLower.JMass48
 import ProximityPrize.SubmissionBinaryLower.PayD53
 
@@ -55,11 +56,13 @@ theorem evenSite {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b c P:ℤ}
   exact Or.inr ⟨we,wu,pay,gp⟩
  obtain ⟨one,_,ww,_⟩:=corner
  omega
-def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z:ℚ):Prop:=
+def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
  V*x 6-A0*(x 4+x 5)+A1*x 5≤D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
-  F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)
+  F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost
 abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
- EvenRow47 74 (-11) 80 35 31 12 39 5 12 x z
+ (yDegree x ≤ 31000 ∧ EvenRow47 10012 (-1416) 10486 4703 4108 2665 5297 760 1797 x z
+    (2986*((2097152+67*yDegree x)/192))) ∨
+ (31000 ≤ yDegree x ∧ EvenRow47 10012 (-2040) 11065 4823 4468 7857 5177 359 1075 x z 0)
 theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)):
   let x:=terminalCoordinates A B r
@@ -88,11 +91,13 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
   (hpower:EvenPowers47 data j)
   (A0 A1 V D0 U F W AA C0:ℤ)
   (hA:0≤A0) (hC:0≤C0)
+  (M:ℤ) (cost:ℚ)
+  (mb:∀sites:Finset L,(M:ℚ)*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) sites ≤ cost)
   (pay: ∀ {i b v k t y w a G c:ℤ},
     AstraLog6430.EvenSite47 ((2^j:ℕ):ℤ) i b v k t y w a G c →
-     V*v-A0*i+A1*b≤D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c):
+     V*v-A0*i+A1*b≤D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+M*(if 0<G then y else 0)):
   EvenRow47 A0 A1 V D0 U F W AA C0 (terminalCoordinates A B r)
-   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
+   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cost:=by
  let H:=((2^j:ℕ):ℤ)
  let g:=ext (planeMap (A.secondG B))
  let rv:=ext R
@@ -126,7 +131,7 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
  have hpoint (x:L) (_:x∈sites):
    V*alphaThreeCredit D x-A0*squarePolarAllowance D x+A1*orderOneCredit D x ≤
     D0*ord x k+U*(2*ord x d+ord x y)-W*(ord x g-ord x rv)-F*ord x y +
-    AA*(ord x (ext lead)-odd x)+C0*terminalDerivativeCharge j J x:=by
+    AA*(ord x (ext lead)-odd x)+C0*terminalDerivativeCharge j J x+M*(if 0<ord x g then ord x y else 0):=by
   obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
   obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
    input.Tn input.norm input.width input.cap input.primitive x atSite
@@ -171,6 +176,8 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
  change spatialDegree rv=_ at hr
  change 2*spatialDegree d=_ at hd
  rw[hg,hy,hr] at sum
+ let hits:ℤ:=∑x∈sites, if 0<ord x g then ord x y else 0
+ have paid:(M:ℚ)*hits≤cost:=mb sites
  have row:
    4*(V*(D.n3:ℤ)-A0*((D.n0+D.n1:ℕ):ℤ)+A1*(D.n1:ℤ)) ≤
    2*D0*spatialDegree (nativeDeterminantValue p q r)+
@@ -178,7 +185,8 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
    4*W*(524288+(B.den.natDegree:ℤ)-spatialDegree R)-
    4*F*(alphaY (C A.eta) B.num B.den).natDegree+
    4*AA*(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))+
-   C0*(4*(B.den.natDegree:ℤ)+(alphaY (C A.eta) B.num B.den).natDegree):=by
+   C0*(4*(B.den.natDegree:ℤ)+(alphaY (C A.eta) B.num B.den).natDegree)+4*M*hits:=by
+  unfold hits
   linarith only[sum,low,charge,congrArg (D0*·) hk,congrArg (U*·) hd]
  have qRow:=Int.cast_le (R:=ℚ).mpr row
  push_cast at qRow
@@ -188,7 +196,7 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
  unfold EvenRow47 qDegree
  simp only[terminalCoordinates] at qRow ⊢
  push_cast
- linarith only[qRow]
+ linarith only[qRow,paid]
 end
 section
 private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
@@ -362,8 +370,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤310202242+1195*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤312344919+1142*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
  have disj:=cut_disjunction row
@@ -393,7 +401,7 @@ theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   push Not at fail
   obtain ⟨objD,objL,objE⟩:=fail
   rcases disj with cc | ⟨c,p,bb⟩
-  ·unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row;linarith
+  ·unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row;rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩ <;>linarith
   ·unfold terminalSmall.Predicate33 at c
    unfold terminalSmall.Predicate35 at p
-   unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row;linarith
+   unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row;rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩ <;>linarith

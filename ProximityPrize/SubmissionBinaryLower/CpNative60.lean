@@ -25,6 +25,12 @@ def height {D:KerD45Data} {s:KerD45Syzygy D}
 noncomputable def distance {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T):ℤ:=
    deg A.phi-(A.layer.den.natDegree:ℤ)+524288
+def BonusSite63 (c:Tag) (flag:Bool) (K₇ O L₇ A G₇ Y₀ R T V W:ℤ):Prop:=
+ ∃ x y u z:ℤ,2*x=K₇-2*A-4*R∧2*y=O+2*G₇-L₇-2*A-4*R∧u=O+2*G₇+T-A-2*R∧z=O+G₇+Y₀-A-R∧
+    detail63 c flag (G₇-Y₀) (R-T) x y u z V W
+def BonusSite64 (c:Tag) (flag active:Bool) (K₇ O L₇ A G₇ Y₀ R T V U W:ℤ):Prop:=
+ ∃ x y u z:ℤ,2*x=K₇-2*A-4*R∧2*y=O+2*G₇-L₇-2*A-4*R∧u=O+2*G₇+T-A-2*R∧z=O+G₇+Y₀-A-R∧
+    detail64 c flag active (G₇-Y₀) (R-T) x y u z V U W
 structure Pass {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T) (r:K[X])
   (c:Tag) (v l:G):Prop where
@@ -37,6 +43,14 @@ structure Pass {D:KerD45Data} {s:KerD45Syzygy D}
   (-ord x (ext (nativeShiftedQuotient s q r))) (ord x (ext (planeMap (D.gj 2))))
   (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
   (ord x (ext R)) (ord x (ext T)) (ord x v) (ord x l)
+ bonus:∃ (flag active:Bool) (extra:G),extra≠0 ∧ deg extra≤cap63 c flag (NativeAlphaData.bound4 D s) (distance A) ∧
+  ∀ x:L,BonusSite64 c flag active (ord x (ext (nativeDeterminantValue p q r))) (ord x (ext A.layer.next))
+  (-ord x (ext (nativeShiftedQuotient s q r))) (ord x (ext (planeMap (D.gj 2))))
+  (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
+  (ord x (ext R)) (ord x (ext T)) (ord x v) (ord x l) (ord x extra)
+ pb:c=.pb→2*deg v≤4*deg T+max
+  (deg (nativeDeterminantValue p q r)-2*(deg A.layer.next+2*(A.layer.den.natDegree:ℤ))-2*deg R)
+  (2*height A)
 theorem native
   {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
@@ -46,7 +60,8 @@ theorem native
   (Rn:R≠0) (Tn:T≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (tr:deg R=deg T+524288):∃ c v l,Pass A r c v l:=by
+  (tr:deg R=deg T+524288)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501):∃ c v l,Pass A r c v l:=by
  let a:=planeMap (D.gj 2)
  let f:=A.layer.next
  let d:=planeMap A.layer.den
@@ -155,55 +170,97 @@ theorem native
   rw[div_mul_eq_mul_div,div_mul_eq_mul_div,mul_comm (ext Z₀),←map_mul,rel₂,map_mul]
  have t' :deg (ext R)=deg (ext T)+524288:=by
   rw[spatialDegree_extend jK _ Rn,spatialDegree_extend jK _ Tn,tr]
- obtain ⟨k,v,l,j⟩:=choose qu (decide (A.P=0)) (map_div₀ ext R T) (ne _ Rn) (ne _ Tn)
+ obtain ⟨k,v,l,⟨flag,active,extra,en63,lim63,info⟩,j⟩:=choose qu (decide (A.P=0)) (map_div₀ ext R T) (ne _ Rn) (ne _ Tn)
   (ext_deriv (nu_low A)) gu (by unfold height;omega) tl rl (nu_split39 A) (nu_split52 A) t' dg
  have vc:=j.vc
  have lc:=j.lc
  rw[spatialDegree_extend jK _ Rn,spatialDegree_extend jK _ Tn] at vc
- rw[sub_add_cancel] at lc
- refine ⟨k,v,l,⟨by rw[j.same];simp,j.vn,j.ln,vc,lc,?_⟩⟩
- intro x
- have uo:=congrArg (fun a=> ord x (ext a)) ue
- have wo:=congrArg (fun a=> ord x (ext a)) we
- simp only[map_mul,map_pow] at uo wo
- rw[ord_mul x (ne _ fn) (pow_ne_zero _ (ne _ pn)),ord_pow x (ne _ pn)] at uo
- rw[ord_mul x (pow_ne_zero _ (ne _ wn)) (pow_ne_zero _ (ne _ an)),ord_pow x (ne _ wn),
-  ord_pow x (ne _ an)] at wo
- have ge:ord x (ext g)=ord x (ext e)-ord x (ext d):=by
+ rw[sub_add_cancel] at lc lim63
+ have both63 (x:L):Loc k (ord x (ext (nativeDeterminantValue p q r))) (ord x (ext A.layer.next))
+  (-ord x (ext (nativeShiftedQuotient s q r))) (ord x (ext (planeMap (D.gj 2))))
+  (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
+  (ord x (ext R)) (ord x (ext T)) (ord x v) (ord x l) ∧
+  BonusSite64 k flag active (ord x (ext (nativeDeterminantValue p q r))) (ord x (ext A.layer.next))
+  (-ord x (ext (nativeShiftedQuotient s q r))) (ord x (ext (planeMap (D.gj 2))))
+  (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
+  (ord x (ext R)) (ord x (ext T)) (ord x v) (ord x l) (ord x extra):=by
+  have uo:=congrArg (fun a=> ord x (ext a)) ue
+  have wo:=congrArg (fun a=> ord x (ext a)) we
+  simp only[map_mul,map_pow] at uo wo
+  rw[ord_mul x (ne _ fn) (pow_ne_zero _ (ne _ pn)),ord_pow x (ne _ pn)] at uo
+  rw[ord_mul x (pow_ne_zero _ (ne _ wn)) (pow_ne_zero _ (ne _ an)),ord_pow x (ne _ wn),
+   ord_pow x (ne _ an)] at wo
+  have ge:ord x (ext g)=ord x (ext e)-ord x (ext d):=by
+   unfold g
+   rw[map_div₀,ord_div x (ne _ en) (ne _ dn)]
+  have je:ord x (ext J)=ord x (ext f)+ord x (ext A.phi)+ord x (ext d)-ord x (ext a):=by
+   unfold J
+   simp only[map_mul,map_div₀]
+   rw[ord_div x (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ pn)) (ne _ dn)) (ne _ an),
+    ord_mul x (mul_ne_zero (ne _ fn) (ne _ pn)) (ne _ dn),ord_mul x (ne _ fn) (ne _ pn)]
+  have bo:ord x (ext b)=2*ord x (ext R):=by
+   unfold b
+   rw[map_pow,ord_pow x (ne _ (mul_ne_zero cn Rn)),rord];rfl
+  have Uo:ord x (ext U)=ord x (ext f)+2*ord x (ext e)+ord x (ext T)-ord x (ext a):=by
+   unfold U
+   rw[qe,map_div₀,map_mul,map_mul,map_pow,ord_div x
+     (mul_ne_zero (mul_ne_zero (ne _ fn) (pow_ne_zero _ (ne _ en))) (ne _ Tn)) (ne _ an),
+     ord_mul x (mul_ne_zero (ne _ fn) (pow_ne_zero _ (ne _ en))) (ne _ Tn),
+     ord_mul x (ne _ fn) (pow_ne_zero _ (ne _ en)),ord_pow x (ne _ en)]
+   rfl
+  have Zo:ord x (ext Z₀)=ord x (ext f)+ord x (ext e)+ord x (ext d)+ord x (ext R)-ord x (ext a):=by
+   unfold Z₀
+   simp only[map_div₀,map_mul]
+   rw[ord_div x (mul_ne_zero (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn)) (ne _ Rn)) (ne _ an),
+     ord_mul x (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn)) (ne _ Rn),
+     ord_mul x (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn),ord_mul x (ne _ fn) (ne _ en)]
+  have tri:=triangle qu.xn qu.yn one_ne_zero qu.base x
+  rw[ord_one] at tri
+  have tri' :=triangle qu.un qu.zn qu.yn qu.link x
+  have newSite:=info x
+  have site:=j.point x
+  rw[ge,map_div₀,ord_div x (ne _ Rn) (ne _ Tn)] at site newSite
+  let xx:=ord x (ext w/ext b)
+  let yy:=ord x (ext (g*J)/ext b)
+  let uu63:=ord x (ext U/ext b)
+  let zz63:=ord x (ext Z₀/ext b)
+  suffices rel63:2*xx=ord x (ext (nativeDeterminantValue p q r))-2*ord x (ext a)-4*ord x (ext R) ∧
+    2*yy=ord x (ext f)+2*ord x (ext e)-(-ord x (ext (nativeShiftedQuotient s q r)))-2*ord x (ext a)-4*ord x (ext R) ∧
+    uu63=ord x (ext f)+2*ord x (ext e)+ord x (ext T)-ord x (ext a)-2*ord x (ext R) ∧
+    zz63=ord x (ext f)+ord x (ext e)+ord x (ext d)-ord x (ext a)-ord x (ext R) by
+   obtain ⟨a₁,a₂,a₃,a₄⟩:=rel63
+   exact ⟨⟨⟨xx,yy,uu63,zz63,a₁,a₂,a₃,a₄,tri,tri',site⟩⟩,xx,yy,uu63,zz63,a₁,a₂,a₃,a₄,newSite⟩
+  dsimp only[xx,yy,uu63,zz63]
+  refine ⟨?_,?_,?_,?_⟩
+  ·rw[ord_div x (ne _ wn) eb,bo]
+   omega
+  ·rw[ord_div x (ne _ (mul_ne_zero gn jn)) eb,bo,map_mul,ord_mul x (ne _ gn) (ne _ jn),ge,je]
+   omega
+  ·rw[ord_div x (ne _ uu) eb,bo,Uo]
+  rw[ord_div x (ne _ zz) eb,bo,Zo]
+  ring
+ refine ⟨k,v,l,⟨by rw[j.same];simp,j.vn,j.ln,vc,lc,fun x=>(both63 x).1,
+   ⟨flag,active,extra,en63,lim63,fun x=>(both63 x).2⟩,?_⟩⟩
+ intro hk
+ have bound:=j.pb hk
+ rw[spatialDegree_extend jK _ Tn,spatialDegree_div (ne _ wn) eb,
+    spatialDegree_div (ne _ uu) eb,spatialDegree_extend jK _ wn,spatialDegree_extend jK _ uu,
+    spatialDegree_extend jK _ gn,spatialDegree_extend jK _ (div_ne_zero Rn Tn),
+    spatialDegree_div Rn Tn] at bound
+ have ed:deg e=524288+(A.layer.den.natDegree:ℤ):=by
+  unfold e planeMap
+  rw[spatialDegree_algebraMap,A.G_degree bn qn q2 width]
+  omega
+ have gd:deg g=524288:=by
   unfold g
-  rw[map_div₀,ord_div x (ne _ en) (ne _ dn)]
- have je:ord x (ext J)=ord x (ext f)+ord x (ext A.phi)+ord x (ext d)-ord x (ext a):=by
-  unfold J
-  simp only[map_mul,map_div₀]
-  rw[ord_div x (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ pn)) (ne _ dn)) (ne _ an),
-   ord_mul x (mul_ne_zero (ne _ fn) (ne _ pn)) (ne _ dn),ord_mul x (ne _ fn) (ne _ pn)]
- have bo:ord x (ext b)=2*ord x (ext R):=by
-  unfold b
-  rw[map_pow,ord_pow x (ne _ (mul_ne_zero cn Rn)),rord];rfl
- have Uo:ord x (ext U)=ord x (ext f)+2*ord x (ext e)+ord x (ext T)-ord x (ext a):=by
+  rw[spatialDegree_div en dn]
+  have ddeg:deg d=A.layer.den.natDegree:=by unfold d planeMap;rw[spatialDegree_algebraMap]
+  omega
+ have ud:deg U=deg A.layer.next+2*deg e+deg T-deg a:=by
   unfold U
-  rw[qe,map_div₀,map_mul,map_mul,map_pow,ord_div x
-    (mul_ne_zero (mul_ne_zero (ne _ fn) (pow_ne_zero _ (ne _ en))) (ne _ Tn)) (ne _ an),
-    ord_mul x (mul_ne_zero (ne _ fn) (pow_ne_zero _ (ne _ en))) (ne _ Tn),
-    ord_mul x (ne _ fn) (pow_ne_zero _ (ne _ en)),ord_pow x (ne _ en)]
+  rw[spatialDegree_div (mul_ne_zero (nz _ qn) Tn) an,spatialDegree_mul (nz _ qn) Tn,congrArg spatialDegree qe,
+   spatialDegree_mul fn (pow_ne_zero _ en),spatialDegree_pow en]
   rfl
- have Zo:ord x (ext Z₀)=ord x (ext f)+ord x (ext e)+ord x (ext d)+ord x (ext R)-ord x (ext a):=by
-  unfold Z₀
-  simp only[map_div₀,map_mul]
-  rw[ord_div x (mul_ne_zero (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn)) (ne _ Rn)) (ne _ an),
-    ord_mul x (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn)) (ne _ Rn),
-    ord_mul x (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn),ord_mul x (ne _ fn) (ne _ en)]
- have tri:=triangle qu.xn qu.yn one_ne_zero qu.base x
- rw[ord_one] at tri
- have tri' :=triangle qu.un qu.zn qu.yn qu.link x
- have site:=j.point x
- rw[ge,map_div₀,ord_div x (ne _ Rn) (ne _ Tn)] at site
- change Loc k _ (ord x (ext f)) _ (ord x (ext a)) (ord x (ext e)) (ord x (ext d)) _ _ _ _
- refine ⟨⟨_,_,_,_,?_,?_,?_,?_,tri,tri',site⟩⟩
- ·rw[ord_div x (ne _ wn) eb,bo]
-  omega
- ·rw[ord_div x (ne _ (mul_ne_zero gn jn)) eb,bo,map_mul,ord_mul x (ne _ gn) (ne _ jn),ge,je]
-  omega
- ·rw[ord_div x (ne _ uu) eb,bo,Uo]
- rw[ord_div x (ne _ zz) eb,bo,Zo]
- ring
+ rw[we,spatialDegree_mul (pow_ne_zero _ wn) (pow_ne_zero _ an),spatialDegree_pow wn,spatialDegree_pow an]
+ clear * - bound ed gd ud tr
+ omega

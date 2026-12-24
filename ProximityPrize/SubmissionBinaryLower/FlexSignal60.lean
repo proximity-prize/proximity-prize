@@ -37,14 +37,14 @@ local notation "ψ" => algebraMap L[X] Ω
 local notation "V("y")" => eval₂RingHom ψ y
 namespace Field44
 variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
-def need60 (D:KerD45Data) (T:K[X]) (ℓ:ℕ):ℝ:=1477860-(ℓ:ℝ)-Tloss47 D T
+def need60 (D:KerD45Data) (T:K[X]) (ℓ:ℕ):ℝ:=1477780-(ℓ:ℝ)-Tloss47 D T
 theorem signalOne60 {ℓ:ℕ} {c p q:K[X]} {A B:K[X]}
   (pa:p=c*A) (qb:q*T=c*B) (unit:IsCoprime q Ndom)
-  (many:1477860≤(fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T):
+  (many:1477780≤(fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T):
   need60 D T ℓ≤∑j:I,((if (μ A).eval (point j)=ι (D.y j)*(μ B).eval (point j)
       then badgeLow D T j else 0:ℕ):ℝ):=by
   let J:=fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)
-  have u:(1477860:ℝ)≤(J.card:ℝ)+ℓ+Tloss47 D T:=by exact_mod_cast many
+  have u:(1477780:ℝ)≤(J.card:ℝ)+ℓ+Tloss47 D T:=by exact_mod_cast many
   refine le_trans (b:=(J.card:ℝ)) (by unfold need60;linarith only[u]) ?_
   rw[show (J.card:ℝ)=∑i:I,if i∈J then (1:ℝ) else 0 by
     rw[←Finset.sum_filter,show Finset.univ.filter (fun i=>i∈J)=J by ext i; exact
@@ -76,6 +76,9 @@ structure Joined60 (D:KerD45Data) (T r U:K[X]) (ℓ:ℕ) (P Q:ι'→ L[X]):Prop 
   val:∀i,∃C₀ M:L[X],IsCoprime (μ r) C₀∧IsCoprime (μ r) M ∧
    C₀^4*Push.form (D.f1.map μ) 4 (P i) (Q i)=(μ r)^4*(μ U)*M
   rc:IsCoprime r Ndom
+  detT:∀i j,μ T∣P i*Q j-Q i*P j
+  valT:∃G:L[X],G∣μ T∧∀i,∃C₀ M:L[X],IsCoprime (μ T) C₀∧IsCoprime (μ T) M ∧
+   C₀^4*Push.form (D.f1.map μ) 4 (P i) (Q i)=(μ T)^4*G*M
 namespace Survey
 variable {ix b ℓ:ℕ} {r U:K[X]} {a A:BiPoly L} (t:Survey D T ix b dL a A)
 theorem signal60 (j:Joined60 D T r U ℓ t.P t.Q):

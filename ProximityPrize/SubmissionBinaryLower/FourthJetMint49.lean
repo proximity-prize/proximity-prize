@@ -172,7 +172,7 @@ def Fit54 (g:Curve L) (n B bon:ℕ):Prop:=
  bon≤profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b ∨
  (Light54 g B 0∧n≤2∧bon≤4*(resultant g.f g.h 5 4).rootMultiplicity 0) ∨
  ∃O:ℕ,n≤O+1∧Light54 g B O ∧
- 2*bon+20*O+15*g.a.rootMultiplicity 0≤3*(resultant g.f g.h 5 4).rootMultiplicity 0+20
+ 2*bon+20*O+15*g.a.rootMultiplicity 0≤3*(resultant g.f g.h 5 4).rootMultiplicity 0+20+(if 1<g.a.rootMultiplicity 0 then 10 else 0)
 namespace Forest
 variable {g:Curve L} {m:Measure L} {B n bon O:ℕ} (p:Forest g B) (f:Factors g m)
 variable (lit:Light54 g B O)
@@ -235,7 +235,31 @@ theorem aug_total54 (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n≤O+1):
  rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
  norm_num at z
  linarith [cap51 f]
+/- A leading coefficient vanishing twice leaves at most four
+   initial directions. Only the other cases use the extra unit. -/
+def headSlack64 (g:Curve L):ℕ:=if 1<g.a.rootMultiplicity 0 then 0 else 1
 include f
+omit lit in
+theorem first64 :
+  (∑t∈p.S 0,(t.m 0:ℝ)*f.V)≤4*f.V+(headSlack64 g:ℝ):=by
+ unfold headSlack64
+ split_ifs with high
+ ·have h:(∑t∈p.S 0,(t.m 0:ℝ))≤(g.firstCap:ℝ):=by
+   exact_mod_cast Curve.Sect.head_sum p.hp (p.S 0) (p.row 0).inj
+  rw[←Finset.sum_mul]
+  apply (mul_le_mul_of_nonneg_right h f.zero).trans
+  simp [Curve.firstCap,high]
+ simpa using f.plusV p.hp (p.S 0) (p.row 0).inj
+omit lit in
+theorem aug64 (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
+  (∑s∈p.S 0,(s.m 0:ℝ)*f.V)+(n:ℝ)*f.V≤4*f.V+(headSlack64 g:ℝ):=by
+ unfold headSlack64
+ split_ifs with high
+ ·have h:(∑s∈p.S 0,(s.m 0:ℝ))+(n:ℝ)≤(g.firstCap:ℝ):=by exact_mod_cast p.head_aug e pf ph
+  rw[←Finset.sum_mul,←add_mul]
+  apply (mul_le_mul_of_nonneg_right h f.zero).trans
+  simp [Curve.firstCap,high]
+ simpa using p.aug_vert f e pf ph
 omit lit in
 theorem budget54 [Infinite L] (fit:Fit54 g n B bon) :
   5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+bon≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
@@ -248,20 +272,21 @@ theorem budget54 [Infinite L] (fit:Fit54 g n B bon) :
   rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
   norm_num at z
   linarith
- have H:(2:ℝ)*(∑j∈Finset.range B,p.E j)≤((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(O:ℝ)+3*(g.a.rootMultiplicity 0:ℝ)+6:=by
+ have H:(2:ℝ)*(∑j∈Finset.range B,p.E j)≤((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(O:ℝ)+3*(g.a.rootMultiplicity 0:ℝ)+4+2*(headSlack64 g:ℝ):=by
   have z:=p.total_le f
   rw[Finset.sum_congr (s₂:=Finset.range B) rfl (fun j _=>p.sum_step f j),Finset.sum_add_distrib] at z
   rw[f.many]
-  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)≤4*f.V+1:=by
+  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)≤4*f.V+(headSlack64 g:ℝ):=by
    rw[Finset.sum_ite_eq']
    split_ifs
-   ·exact f.plusV p.hp (p.S 0) (p.row 0).inj
-   linarith [f.zero]
+   ·exact p.first64 f
+   linarith [f.zero,Nat.cast_nonneg (α:=ℝ) (headSlack64 g)]
   unfold Factors.F at total
   linarith [cap51 f]
  unfold E at H
- have bound:2*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)≤(resultant g.f g.h 5 4).rootMultiplicity 0+4*O+3*g.a.rootMultiplicity 0+6:=by exact_mod_cast H
- omega
+ have bound:2*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)≤(resultant g.f g.h 5 4).rootMultiplicity 0+4*O+3*g.a.rootMultiplicity 0+4+2*headSlack64 g:=by exact_mod_cast H
+ unfold headSlack64 at bound
+ split_ifs at bound cost<;>omega
 omit lit in
 theorem budget_empty54 [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g.f n)
   (ph:OrdinaryOrder g.h n) (t:n≤5) (fit:Fit54 g n B bon):
@@ -269,9 +294,9 @@ theorem budget_empty54 [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g
  rcases fit with old|⟨a,b,c⟩|⟨O,no,lit,cost⟩
  ·have:=p.budget_empty51 f e hn pf ph t; omega
  ·rw[p.nothing60 a];have :=Nat.pow_le_pow_left b 2;omega
- have H:(2:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)≤((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(O:ℝ)+3*(g.a.rootMultiplicity 0:ℝ)+6:=by
-  have d:=p.aug_vert f e pf ph
-  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V≤4*f.V+1:=by
+ have H:(2:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)≤((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(O:ℝ)+3*(g.a.rootMultiplicity 0:ℝ)+4+2*(headSlack64 g:ℝ):=by
+  have d:=p.aug64 f e pf ph
+  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V≤4*f.V+(headSlack64 g:ℝ):=by
    rw[Finset.sum_ite_eq']
    split_ifs
    ·exact d
@@ -285,8 +310,9 @@ theorem budget_empty54 [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g
   have v:=mul_le_mul_of_nonneg_left (f.h_shadow hn ph) (show (0:ℝ)≤ n by positivity)
   linarith [cap51 f]
  unfold E at H
- have bound:2*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)≤(resultant g.f g.h 5 4).rootMultiplicity 0+4*O+3*g.a.rootMultiplicity 0+6:=by exact_mod_cast H
- omega
+ have bound:2*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)≤(resultant g.f g.h 5 4).rootMultiplicity 0+4*O+3*g.a.rootMultiplicity 0+4+2*headSlack64 g:=by exact_mod_cast H
+ unfold headSlack64 at bound
+ split_ifs at bound cost<;>omega
 end Forest
 end Curve
 theorem raw51 [Infinite L] (g:Curve L) (hp:g.Prim) (B:ℕ)

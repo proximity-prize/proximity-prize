@@ -114,7 +114,7 @@ theorem Floor60.miss {j:ℕ} {φ:ℤ} (h:Floor60 j 0 0 φ):0≤φ:=by
  rcases h with ⟨c,v,_,w,_,p,_,q,_,k⟩
  norm_num at v w p q
  omega
-private theorem fee_sum (f:G) (df:∂ f≠0) (baseq:Finset L)
+theorem fee_sum64 (f:G) (df:∂ f≠0) (baseq:Finset L)
  (support:∀ x∉baseq,0≤ord x (∂ f/f)):(∑ x∈baseq,ord x (∂ f/f))≤0:=by
  have nf:f≠0:=by intro z;rw[z] at df;exact df (by simpa using rationalDerivative_square (0:G))
  let g:=∂ f/f
@@ -129,8 +129,8 @@ theorem Tape.sum {A T:G} (D:Tape A T) (baseq:Finset L)
  (support:∀ x∉baseq,0≤D.fee x):(∑ x∈baseq,D.fee x)≤0:=by
  have u:=D.cap
  interval_cases h:D.j
- ·simp only[D.f0 h] at support ⊢;exact fee_sum _ (D.a h) _ support
- ·simp only[D.f1 h] at support ⊢;exact fee_sum _ (D.s h) _ support
- ·simp only[D.f2 h] at support ⊢;exact fee_sum _ (D.r h) _ support
- ·simp only[D.f3 h] at support ⊢;exact fee_sum _ (D.u h) _ support
+ ·simp only[D.f0 h] at support ⊢;exact fee_sum64 _ (D.a h) _ support
+ ·simp only[D.f1 h] at support ⊢;exact fee_sum64 _ (D.s h) _ support
+ ·simp only[D.f2 h] at support ⊢;exact fee_sum64 _ (D.r h) _ support
+ ·simp only[D.f3 h] at support ⊢;exact fee_sum64 _ (D.u h) _ support
  ·simp[D.f4 h]

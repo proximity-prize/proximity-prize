@@ -11,37 +11,8 @@ open B6401ContactKerD B6407Prefix Sections51.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
-def zShared60 (e:ℕ):ℝ:=if e=13 then 9/2 else 27/4
 namespace Outside
 variable {h B:L[X][X]} {e c v t:ℕ} {P Q:I→ L[X]}
-section
-theorem feeShared60 {n z:ℝ} (pos:0< n) (ze:z=zShared60 e)
-  (lo:13≤ e) (hi:e≤15) {a b k R S:ℝ}
-  (te:a=b+n*c)
-  (rt:S+(c:ℝ)*e=R+((↑(2*(t-v)):ℝ)*4))
-  (p:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))≤ S+(↑(2*(v-t)):ℝ)/3*e+3*(z/n)^2*k):
-  6*(z/n)*a+recovery60 e*v-R-3*(z/n)^2*k
-    ≤(if e=13 then 14 else 53/2)*(c:ℝ)+18*t:=by
-  have n0:n≠0:=ne_of_gt pos
-  have h:6*(z/n)*(b+n*((↑(2*(v-t)):ℝ)/3))=
-    6*(z/n)*a-6*z*c+4*z*(↑(v-t):ℝ):=by
-   rw[te];push_cast;field_simp;ring
-  rw[h] at p
-  push_cast at p rt
-  have vp:0≤(v:ℝ):=Nat.cast_nonneg _
-  have tp:0≤(t:ℝ):=Nat.cast_nonneg _
-  have cp:0≤(c:ℝ):=Nat.cast_nonneg _
-  subst z
-  by_cases u:v≤ t
-  ·have vu:(v:ℝ)≤ t:=by exact_mod_cast u
-   rw[Nat.cast_sub u] at rt
-   rw[Nat.sub_eq_zero_of_le u,Nat.cast_zero] at p
-   interval_cases e <;>norm_num[recovery60,zShared60] at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
-  have vu:(t:ℝ)≤v:=by exact_mod_cast le_of_not_ge u
-  rw[Nat.cast_sub (le_of_not_ge u)] at p
-  rw[Nat.sub_eq_zero_of_le (le_of_not_ge u),Nat.cast_zero] at rt
-  interval_cases e <;>norm_num[recovery60,zShared60] at p rt ⊢ <;>linarith only[p,rt,cp,vp,vu,tp]
-end
 section
 theorem billedShared60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   (ze:z=zShared60 e) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
@@ -56,25 +27,8 @@ theorem billedShared60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤(if e=13 then 14 else 53/2)*(c:ℝ)+18*t:=by
-  intro n a M
-  let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
-  have eq (i:I):a i=b i+c:=(charge h _ _ _ _ (fn i)).2
-  have re:Repair h (C (X^(2*(t-v)))*B) e P Q b (fun _=>0) 0 (2*(v-t)) 0 0:=
-    build hd bd rn hn vp qn pq fn raw
-  have m (i:I):3*b i+2*(v-t)+0*0≤ M i:=by
-   change _≤3*a i+2*v+2*0
-   rw[eq];omega
-  have q:=re.tariff m (fun i=>Nat.zero_le _) 0 (z/n) (by norm_num)
-  have cost:(rootMultiplicity 0 (resultant h (C (X^(2*(t-v)))*B) 4 e):ℝ)+(c:ℝ)*e=
-   (rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e):ℝ)+((↑(2*(t-v)):ℝ)*4):=by
-   exact_mod_cast (costs rn (2*(t-v))).2
-  refine feeShared60 (n:=n) (b:=∑i,(b i:ℝ)) (by unfold n;exact_mod_cast pos) ze lo hi ?_ cost ?_
-  ·simp only[eq,Nat.cast_add,Finset.sum_add_distrib,Finset.sum_const,
-    Finset.card_univ,nsmul_eq_mul,n]
-  simp only[Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_zero,
-   mul_zero,zero_mul,zero_pow (by decide:(2:ℕ)≠0),sub_zero,add_zero] at q
-  exact q
+    ≤(if e=13 then 1/2 else 16)*(c:ℝ)+19*t:=by
+  exact billed63 pos (.inr ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
 end
 end Outside
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
@@ -103,7 +57,7 @@ theorem shared60 [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤(if e=13 then 14 else 53/2)*(c:ℝ)+18*tord T x:=by
+    ≤(if e=13 then 1/2 else 16)*(c:ℝ)+19*tord T x:=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -137,9 +91,9 @@ namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 section
 theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j)
   (te:a=n*(4*j+u)) (ke:n*n*j≤k)
-  (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 14 else 53/2)*c+18*t):
+  (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 1/2 else 16)*c+19*t):
   6*(zFlex60 e/n)*a+v-q-3*(zFlex60 e/n)^2*k≤
-    (if e=13 then 14 else 53/2)*c+18*t+(if e=13 then 183/10 else 27/2)*u-33*j:=by
+    (if e=13 then 1/2 else 16)*c+19*t+(if e=13 then 507/25 else 348/25)*u-(if e=13 then 39 else 55)*j:=by
   rw[te] at fee ⊢
   have p:=mul_nonneg (sq_nonneg n) jj
   interval_cases e <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,ke,fee]

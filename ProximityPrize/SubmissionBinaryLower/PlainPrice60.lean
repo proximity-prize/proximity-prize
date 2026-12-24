@@ -46,14 +46,15 @@ namespace Plain60
 variable {ℓ:ℕ} {s:KerD45Syzygy D}
 theorem nodes60 (D:KerD45Data):∀i:I,D.k i=1→(1:K[X]).eval (BinaryIRSProfile.domain i)=0→
     Nonempty (Node50 D 1 (X-C (BinaryIRSProfile.domain i))):=by simp
-theorem price60 {c:ℕ} (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
- (sm:c≤D.n0) (half:2*ℓ≤c) (extra:4300000000000+1600000000*((D.n0:ℤ)-c)≤340136128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+theorem price60 (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
+ (half:2*ℓ≤D.n0+2) (quarter:4*ℓ≤D.n0+300) {loss:ℕ} (small:loss≤gapLoss63 D)
+ (δ:ℤ) (pos:0≤δ) (gl:2*(loss:ℤ)≤(D.n0:ℤ)+δ)
+ (bad:4300000000000+1600000000*δ≤340784128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)):
- Ready44 s 1 1 1 0 0 ℓ∧(Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 D.n0 0 0) ∧
+ Ready44 s 1 1 1 0 0 ℓ∧(Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 loss 0 0) ∧
  Gate60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0
-  (denominator (D.gj 2)).natDegree (tags47 D).card (D.n0-c+ℓ) 0 0:=by
- have bad:4300000000000≤340136128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
-    1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3):=by omega
+  (denominator (D.gj 2)).natDegree (tags47 D).card loss 0 0:=by
+ have mu63:=input.mu63
  have high:=input.high49
  obtain ⟨f,fc,_,_,_,_,tail⟩:=input
  obtain ⟨H,M⟩:=unitRoof60 D
@@ -69,18 +70,27 @@ theorem price60 {c:ℕ} (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
   have e:=LinearJet.Pencil.move_core47 (D:=D) (T₀:=1) (by simp)
   have:= (degABC D).1
   omega
- unfold abTail48 at tail
+ obtain ⟨sh,tail⟩:=tail
  rw[←nc] at tail
- have cash:=unitCash60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card ℓ (off s).card
+ have base:4300000000000≤340784128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+    1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3):=by
+  clear * - bad pos
+  omega
+ have cash:=unitCash60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card ℓ (off s).card mu63
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-  (by exact_mod_cast le) cap wide (by omega) (Int.natCast_nonneg _) tail dg bad
- have blend:=scalarBlend60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card D.n0 (off s).card
+  (by exact_mod_cast le) cap wide (by exact_mod_cast half) (by exact_mod_cast quarter) (Int.natCast_nonneg _) tail dg base
+ have blend:=scalarBlend60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card loss (off s).card
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-  le_rfl cap wide (Int.natCast_nonneg _) (Int.natCast_nonneg _) tail dg bad
- have gate:=scalarCuts60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card
-  (D.n0-c+ℓ:ℕ) c
+  (by exact_mod_cast (small.trans (gapLoss63_le D))) cap wide (Int.natCast_nonneg _) (Int.natCast_nonneg _) tail dg base
+ have splitLoss:loss=0∨4*loss+cost D≤311780+2*D.n3:=by
+  have h:=gapLoss63_or D
+  unfold cost
+  rw[show wY=1048575 from rfl] at h ⊢
+  clear * - h small
+  omega
+ have gate:=scalarCuts60 (cost D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree (tags47 D).card loss δ
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-  (by omega) (by exact_mod_cast sm) (Int.natCast_nonneg _) cap tail dg extra
+  (by exact_mod_cast (small.trans (gapLoss63_le D))) cap tail dg (by exact_mod_cast sh) (by exact_mod_cast splitLoss) pos gl bad
  obtain ⟨tlo,thi,_,_,_,_,res,lim,time⟩:=cash
  refine ⟨⟨le,le_rfl,?_,?_,?_,?_⟩,?_,?_⟩
  ·rw[natDegree_one]
@@ -88,7 +98,7 @@ theorem price60 {c:ℕ} (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
  ·rw[unitGcd60,natDegree_one,unitLoss60];exact_mod_cast res
  ·rw[natDegree_one,unitLoss60];exact_mod_cast lim
  ·rw[natDegree_one,unitLoss60];exact_mod_cast time
- ·obtain ⟨j,price⟩:=rates60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 D.n0 0 0 blend
+ ·obtain ⟨j,price⟩:=rates60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 loss 0 0 (by simpa only [mul_zero,add_zero] using blend)
   exact ⟨by exact_mod_cast j,by simpa only [Int.cast_natCast,Nat.cast_zero,Int.cast_zero] using price⟩
  unfold Gate60
  simp only[mul_zero,add_zero]

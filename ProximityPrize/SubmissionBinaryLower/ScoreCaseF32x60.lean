@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.PriceSiteF32y60
-import ProximityPrize.SubmissionBinaryLower.ScoreCapF32xrange063
 import ProximityPrize.SubmissionBinaryLower.Strong53
+import ProximityPrize.SubmissionBinaryLower.PriceSiteF32y60
 
 
 set_option Elab.async false
@@ -10,6 +9,156 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 7200
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
+theorem fixedRangeF3263:Rules53 .f 32 ⟨34994209,2494712,-30129790,7061880,8003615,-4468021,-3063129,2157014,2112428,50,0,5000000000,-5403698,474886,470780,0,117354⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
+  change ZeroP45 _ _ _ _ _ at cost
+  have cc:4*(k-r+w)≤ -32 ∨ 0≤4*(k-r+w):=by omega
+  rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
+  ·rcases h.zeros60 with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩
+   ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,yn,ezr,t0,l0,y0,d0x0]
+   ·rcases step53 k (-1) with d1x0|d1x0
+    ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.q.hv.2,h.so,h.cz,h.pay.pole.1,un,yn,ezr,t0,l0,y0,d1x0]
+    ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
+     ·linarith only[h.q.hc,h.q.hr,h.bi,h.cz,h.pay.pole.1,re,ut,yn,erz,t0,l0,y0,d1x0,d2x0]
+     ·obtain ⟨ve,vr,vw,_⟩:=hz.hv d2x0
+      linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pole.1,yn,t0,l0,y0,d0x1,d2x0,d2x1,d2x5,ve,vr]
+   ·linarith only[h.q.hc,h.q.he.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,un,yn,ezr,t0,l0,y0,d0x1,d0x2]
+   ·linarith only[h.q.hc,h.q.he.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,un,yn,ezr,t0,l0,y0,d0x1,d0x2]
+   ·linarith only[h.q.hc,h.q.he.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,un,yn,ezr,t0,l0,y0,d0x1,d0x2]
+   ·linarith only[h.q.hc,h.q.he.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,un,yn,ezr,t0,l0,y0,d0x1,d0x2]
+   ·linarith only[h.q.hc,h.q.he.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,un,yn,ezr,t0,l0,y0,d0x1,d0x2]
+  ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.bi,h.cz,un,ut,yn,ezr,erz,t0,y0]
+  ·have tf:4*(k-r+w)≤ -32:=by omega
+   rcases splitGap53 h.q.hp (by decide) (3) with d0x0|d0x0
+   ·linarith only[h.q.hv.1,ez,kwz,tf,d0x0]
+   ·rcases h.neg hz with d1x0|⟨d1x0,d1x1⟩
+    ·rcases splitMultiple53 hb0 (by decide) (-2) with d2x0|d2x0
+     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,yn,ez,y0,d1x0,d2x0]
+     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
+      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,yn,y0,d0x0,d2x0,d3x0]
+      ·obtain ⟨ve,vr,vw,_⟩:=hz.hv d3x0
+       linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.pay.pole.1,yn,tf,y0,d1x0,d3x0,d3x3,d3x5,ve]
+    ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,un,ut,uv,yn,ez,tf,y0,d1x0,d1x1]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  obtain ⟨cost,more⟩:=cost
+  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
+  ·rcases hf with d0x0|d0x0
+   ·rcases more (by omega) with d1x0|d1x0
+    ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,av,yn,cm,hg,z0x1,d0x0,d1x0]
+    ·linarith only[h.q.hL,h.q.he.2,h.bi,h.so,h.cz,un,ut,uv,yn,cm,hg,ie,z0x0,z0x1,d1x0]
+   ·rcases more (by omega) with d1x0|d1x0
+    ·linarith only[h.q.hL,h.q.he.2,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,un,ut,av,yn,cm,hg,z0x0,z0x1,d1x0]
+    ·linarith only[h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,un,ut,uv,yn,cm,hg,z0x0,z0x1,d1x0]
+  ·linarith only[h.q.hL,h.q.hv.2,h.bi,h.so,h.cz,un,ut,uv,yn,cm,ie,gr,her,z0x0,z0x1]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  rcases h.step hg with g0x0|g0x0
+  ·specialize eqn g0x0
+   simp only[Mode53.spec,gSpec45,pSpec45] at eqn
+   rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
+   ·rcases nu with d0x0|d0x0
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,un,ut,av,yn,hg,hk,hL,wax0,wax1,d0x0]
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,un,ut,uv,yn,hg,hk,hL,wax0,wax1,d0x0]
+   ·rcases nu with d0x0|d0x0
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,un,ut,av,yn,hg,hk,wax0,wax1,wax3,d0x0]
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,un,ut,uv,yn,hg,hk,wax0,wax1,wax3,d0x0]
+   ·rcases nu with d0x0|d0x0
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,un,ut,av,yn,hg,hk,wax0,wax1,wax3,d0x0]
+    ·rcases splitGap53 h.q.hp (by decide) (7) with d1x0|d1x0
+     ·rcases step53 w (10) with d2x0|d2x0
+      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.cz,un,ut,yn,hg,hk,wax0,wax1,wax3,d0x0,d1x0,d2x0]
+      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.so,h.cz,un,ut,yn,hk,g0x0,wax1,wax3,d1x0,d2x0]
+     ·linarith only[h.q.hc,h.q.hv.2,h.bi,h.so,h.cz,un,ut,uv,yn,ie,hk,g0x0,wax1,wax3,d1x0]
+   ·rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
+    ·rcases step53 w (1) with d1x0|d1x0
+     ·rcases step53 k (-1) with d2x0|d2x0
+      ·linarith only[h.q.hv.1,h.q.hs,re,ie,hk,d1x0,d2x0]
+      ·linarith only[h.q.hc,h.q.hr,h.bi,h.so,h.cz,re,un,ut,yn,hk,g0x0,wax0,wax2,d0x0,d2x0]
+     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,yn,hk,g0x0,wax0,wax2,d1x0]
+    ·have vr:=hv d0x0
+     rcases splitGap53 h.q.hp (by decide) (0) with d1x0|d1x0
+     ·linarith only[h.q.he.2,vr,d1x0]
+     ·linarith only[h.q.hc,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,yn,ie,hk,g0x0,wax0,wax2,d0x0,d0x5,d1x0]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   rcases nu with d0x0|d0x0
+   ·linarith only[h.q.he.2,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,re,un,ut,av,yn,cm,hk,lmu,g0x0,y,d0x0]
+   ·rcases h.bucket hg with d1x0|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩
+    ·linarith only[g0x0,d1x0]
+    ·linarith only[h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,re,un,ut,yn,hk,rv,lmu,g0x0,y,d0x0,d1x1]
+    ·rcases nearDiv53 nuq with d2x0|⟨d2x0,d2x1⟩
+     ·linarith only[h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,un,ut,uv,yn,hk,lmu,y,d0x0,d1x0,d1x1,d2x0]
+     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
+      ·rcases step53 w (1) with d4x0|d4x0
+       ·rcases step53 k (-1) with d5x0|d5x0
+        ·linarith only[h.q.hv.1,h.q.hs,re,ie,hk,d4x0,d5x0]
+        ·linarith only[h.q.hr,h.bi,h.so,h.cz,re,un,ut,yn,hk,y,d1x0,d1x1,d2x0,d2x1,d3x0,d5x0]
+       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,yn,hk,y,d1x0,d1x1,d2x0,d2x1,d4x0]
+      ·have vr:=hv d3x0
+       rcases splitGap53 h.q.hp (by decide) (0) with d4x0|d4x0
+       ·linarith only[h.q.he.2,vr,d4x0]
+       ·linarith only[h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,yn,ie,hk,y,d1x0,d1x1,d2x0,d2x1,d3x0,d3x5,d4x0]
+    ·linarith only[h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,re,un,ut,yn,cm,hk,rv,lmu,y,d0x0,d1x1]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1≤w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
+  ·specialize one g0x0
+   simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
+   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
+   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
+   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
+   ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.so,h.cz,un,ut,yn,hg,ie,la,hw,high.eq,wax0,wax1,wax2]
+   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,un,ut,av,yn,hg,la,high.eq,wax0,wax1]
+   ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,un,ut,av,yn,hg,la,high.eq,wax0,wax1,wax3]
+   ·rcases splitGap53 h.q.hp (by decide) (11) with d0x0|d0x0
+    ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
+     ·rcases step53 r (22) with d2x0|d2x0
+      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.ha,h.cz,un,ut,yn,hg,ie,la,high.eq,wax0,wax2,d2x0]
+      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d3x0|d3x0
+       ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.cz,un,ut,ay,high.eq,g0x0,wax0,wax2,d1x0,d2x0,d3x0]
+       ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.so,h.cz,un,ut,ya,hg,high.eq,wax0,wax2,d0x0,d3x0]
+     ·linarith only[h.q.he.2,hg,high.eq,wax0,d0x0,d1x1,d1x3]
+    ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.so,h.cz,un,ut,uv,ay,ie,high.eq,g0x0,wax0,wax2,d0x0]
+   ·rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.cz,un,ut,yn,lm,high.eq,high.w2,g0x0,wax0,wax1,wax2,d0x0]
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.cz,h.pay.pole.1,yn,high.eq,high.w2,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x5]
+   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
+    ·simp only at y7
+     linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.cz,un,ut,yn,ay,lm,high.eq,high.w2,g0x0,wax0,y7]
+    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.cz,un,ut,yn,ay,lm,high.eq,high.w2,g0x0,wax1,ge8]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   linarith only[h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,un,ut,yn,lm,la,high.eq,high.w2,g0x0,g0x1,y]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   linarith only[h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,un,ut,yn,lm,la,high.eq,high.w2,g0x0,g0x1,y]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   linarith only[h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.cz,un,ut,yn,ay,lm,la,high.eq,high.w2,g0x0,g0x1,y]
 theorem siteF32x0x60:Rules53 .f 32 ⟨230576040,109817879,-415363707,88538680,119143223,-78048279,-41094924,0,30531289,10940481,0,5000000000,-75884556,4644884,6249774,0,1696183⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
@@ -524,7 +673,7 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 36000000
 set_option maxRecDepth 6600
 variable {x:ℕ→ℚ} {z back:ℚ}
-theorem caseF32x60 (short41b:1000*x 1+1289*(2*x 4+x 5)≤309384512+1209*x 6) (extra:unpaid63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
+theorem caseF32x60 (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
   (w:Witness53 .f 32 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
   unfold wall1RowI qDegree uDegree yDegree at ri
   unfold lossE at le
@@ -537,35 +686,35 @@ theorem caseF32x60 (short41b:1000*x 1+1289*(2*x 4+x 5)≤309384512+1209*x 6) (ex
   norm_num[Line53.total,Line53.offset] at p1
   have p2:=prices ⟨176214533,131437626,-293585380,67782817,88957782,-156739959,-30481401,0,19799724,0,0,5000002400,-55536867,320,4587282,1092659,1130337⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact siteF32x2x60⟩
   norm_num[Line53.total,Line53.offset] at p2
-  have capF32xrange0:=prices ⟨87865910227,27627759507,-147074630020,40627210011,50718319269,-45909558053,-18622639708,0,13942030207,17145086979,0,5000000000030,-32115084933,0,2329568133,0,759893754⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact capF32xrange0⟩
-  norm_num[Line53.total,Line53.offset] at capF32xrange0
-  have morep2:=prices ⟨12044541781,7950727979,-23277198969,5035204393,6675265067,-7004502759,-2195712229,0,1790188599,3171521661,0,746595080,-4438470620,2120,363706269,0,99454923⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rF32y60p2⟩
-  norm_num[Line53.total,Line53.offset] at morep2
+  have high63:=prices ⟨12044541781,7950727979,-23277198969,5035204393,6675265067,-7004502759,-2195712229,0,1790188599,3171521661,0,746595080,-4438470620,2120,363706269,0,99454923⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rF32y60p2⟩
+  norm_num[Line53.total,Line53.offset] at high63
+  have width63:=prices ⟨34994209,2494712,-30129790,7061880,8003615,-4468021,-3063129,2157014,2112428,50,0,5000000000,-5403698,474886,470780,0,117354⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact fixedRangeF3263⟩
+  norm_num[Line53.total,Line53.offset] at width63
   simp only[Fee53] at fee
   rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
   · rw[max_eq_left cut] at fee
     constructor
-    · linarith only[mn,b.p8,b.n0,b.n3,band.cc,band.cap,b.p11,fee,b.p10,short41b,b.s,p0,b.p9,b.p17,b.p15]
-    · linarith only[b.n1,morep2,b.op1,b.p9,band.cap,fee,b.p11,b.p17,b.p10,b.p15,b.p8,b.s,b.n0,band.cc,b.p14,b.hz]
-    · linarith only[b.n3,b.p17,b.n0,b.p9,b.p14,b.op3,b.s,b.p15,b.n1,b.p10,band.cc,b.r0,fee,b.p11,b.p16,p1]
-    · linarith only[b.n0,b.s,b.short39,b.p11,fee,b.p15,b.p17,b.p9,band.cap,b.p14,morep2,b.p10,band.cc,b.n3,b.p8]
-    · linarith only[b.n3,fee,band.cap,b.p17,b.n1,b.s,band.cc,b.n0,b.p14,b.p15,b.p11,morep2,b.p8,b.p9,b.p10,b.op1]
-    · linarith only[fee,b.p17,b.p11,b.p16,b.n1,b.op1,band.cc,b.p10,b.p15,b.p14,b.n0,b.s,p1,b.r0,b.n3,b.p9]
-    · linarith only[b.s,b.p10,b.n3,fee,band.cc,band.cap,b.n0,b.p17,b.p11,p1,b.r0,b.p14,b.p15,morep2,b.op1,b.p9,b.p16]
-    · linarith only[fee,band.cc,capF32xrange0,b.p15,short41b,p0,b.s,mn,b.p10,b.p11,b.n0,b.p17,b.p9,band.cap,b.p8]
-    · linarith only[mn,b.p16,b.p14,b.op1,fee,b.n0,band.xx,b.p13,band.cc,p1,b.p9,b.p11,b.r2,b.n3,b.r0,b.n1,p2]
-    · linarith only[b.op1,band.cap,b.r0,b.n3,fee,p2,p0,mn,b.p11,b.n0,band.xx,b.r2,b.r1,b.p9,band.cc,b.hz,b.p13,b.p16]
-    · linarith only[b.p8,b.p9,band.cc,b.p15,p0,b.p10,b.n1,fee,b.p14,p2,b.p11,band.cap,b.p17,band.xx,b.op1,b.n0,b.hz]
+    · linarith only[b.hz,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,b.op1,band.cap,band.cc,band.xx,p2,high63,width63,fee]
+    · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,band.cap,band.cc,band.xx,p2,high63,fee]
+    · linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,b.p8,mn,cut]
+    · linarith only[b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p2,band.cc,band.xx,fee,cut]
+    · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,cut]
+    · linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,mn,cut]
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,cut]
+    · linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,b.op1,mn,band.cap,band.cc,band.xx,p0,p2,width63,fee]
+    · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.r0,b.r3,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,b.p17,cut]
+    · linarith only[b.hz,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.r0,b.r3,mn,band.cap,p0,p2,band.cc,band.xx,fee,b.p8,cut]
+    · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,band.cap,p0,p2,band.cc,band.xx,fee,mn,cut]
   rw[max_eq_right cut] at fee
   constructor
-  · linarith only[fee,mn,capF32xrange0,cut,b.p15,b.op1,b.n0,b.p14,b.p11,band.cap,b.n3,b.p10,b.p9,band.cc,b.p8,b.hz]
-  · linarith only[b.p8,b.n0,b.p10,b.p15,band.cc,morep2,fee,b.n1,b.p11,b.short39,mn,b.p9,band.cap,cut,b.p14]
-  · linarith only[b.p16,mn,b.n3,b.n1,fee,b.n0,b.p10,b.p11,b.op3,b.p15,band.cc,b.s,b.p9,b.r0,p1,b.p8]
-  · linarith only[morep2,fee,b.p10,b.short39,b.p11,b.p9,b.n3,mn,cut,band.cap,b.n0,band.cc,b.p15,b.p8,b.p14]
-  · linarith only[b.p11,b.op1,b.n1,band.cap,b.p10,b.p15,mn,morep2,b.n3,band.cc,b.p9,b.n0,cut,b.p14,fee,b.p8]
-  · linarith only[p1,fee,b.n0,b.op1,cut,band.cc,b.p9,b.s,b.n1,b.p15,b.p10,mn,b.n3,b.p11,b.p8]
-  · linarith only[b.n0,p1,b.p11,b.p10,band.cap,b.p9,mn,b.p15,b.s,fee,b.n3,band.cc,p0,b.op1,cut,b.p8]
-  · linarith only[b.p10,p0,band.cap,b.p15,short41b,b.n0,band.cc,capF32xrange0,fee,b.s,mn,cut,b.p9,b.p11,b.p8]
-  · linarith only[b.p14,mn,b.p9,p1,b.n0,cut,fee,band.xx,band.cc,b.p17,p2,b.op1,b.p11,b.n1,b.p8]
-  · linarith only[b.p15,b.p17,p2,b.n0,b.n1,band.cc,band.xx,fee,cut,b.p11,b.p10,b.n3,b.short39,mn,b.p8]
-  · linarith only[band.cc,b.n1,b.p15,b.p10,band.xx,b.p9,mn,p2,cut,band.cap,b.p11,fee,b.n0,morep2,b.op1,b.p8,b.hz]
+  · linarith only[b.hz,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,mn,band.cap,band.cc,high63,width63,band.zn,fee,cut]
+  · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.op1,mn,band.cap,band.cc,high63,fee,cut]
+  · linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,b.p8,mn,cut]
+  · linarith only[b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p2,band.cc,band.xx,fee,cut]
+  · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,cut]
+  · linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,mn,cut]
+  · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,cut]
+  · linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,mn,band.cap,band.cc,band.xx,p0,p2,width63,fee,cut]
+  · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.r0,b.r3,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,b.p17,cut]
+  · linarith only[b.hz,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.r0,b.r3,mn,band.cap,p0,p2,band.cc,band.xx,fee,b.p8,cut]
+  · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,band.cap,p0,p2,band.cc,band.xx,fee,mn,cut]

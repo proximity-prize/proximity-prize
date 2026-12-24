@@ -531,8 +531,12 @@ theorem paidEven60 {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M
  have j:=map_dvd (expand K 2) hu
  change expand K 2 (B^l)∣expand K 2 (contract 2 (A u)) at j
  rwa [map_pow,he,←pow_mul,expand_contract 2 (flat u) nz] at j
-theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0):
-  Budget K (2790*t.natDegree) (q.Padded t):=by
+/-- The last pair of columns has degree at most seven. The padding
+    test for those two columns therefore uses only the first eight
+    entries of the triangular budget. -/
+theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0)
+   (pc:max (2*q.n 2 0) (5+2*q.n 2 1)≤14):
+  Budget K (2284*t.natDegree) (q.Padded t):=by
  let n (l:ℕ):=(30-l)*t.natDegree
  let test (j:Fin 3) (k:Fin 2) (l:ℕ) (a:q.space K):Prop:=
    t^(2*(30-l))∣(q.base j k a).coeff (2*(q.n j k-l))
@@ -556,14 +560,26 @@ theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0):
   have e:=Budget.all (n:=fun _=>465*t.natDegree) (p:=v j) Finset.univ fun k _=>each j k
   simp only[Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,←mul_assoc] at e
   exact e
- have H:=Budget.all (n:=fun _=>930*t.natDegree) (p:=fun j a=>∀k∈Finset.univ,v j k a)
-   Finset.univ fun j _=>row j
- simp only[Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,←mul_assoc] at H
- have H':Budget K (2790*t.natDegree) _:=H
- refine H'.map ?_
+ have last (k:Fin 2):Budget K (212*t.natDegree)
+    (fun a=>∀l∈Finset.range 8,test 2 k l a):=by
+  have p:=Budget.all (n:=n) (p:=test 2 k) (Finset.range 8) fun l _=>col 2 k l
+  unfold n at p
+  rw[← Finset.sum_mul,show (∑ l∈Finset.range 8,(30-l:ℕ))=212 by decide] at p
+  exact p
+ have H:=((row 0).add (row 1)).add ((last 0).add (last 1))
+ simp only[← Nat.add_mul] at H
+ refine H.map ?_
  intro a ha j k l hl
  by_cases sm:q.n j k-l<30
- ·have e:=ha j (Finset.mem_univ j) k (Finset.mem_univ k) _ (Finset.mem_range.mpr sm)
+ ·have e:test j k (q.n j k-l) a:=by
+   fin_cases j
+   ·exact ha.1.1 k (Finset.mem_univ k) _ (Finset.mem_range.mpr sm)
+   ·exact ha.1.2 k (Finset.mem_univ k) _ (Finset.mem_range.mpr sm)
+   ·have top:∀k:Fin 2,q.n 2 k≤7:=by intro u;fin_cases u<;>norm_num<;>omega
+    have lim:q.n 2 k-l<8:=by have:=top k;omega
+    fin_cases k
+    ·exact ha.2.1 _ (Finset.mem_range.mpr lim)
+    ·exact ha.2.2 _ (Finset.mem_range.mpr lim)
   unfold test at e
   rwa [Nat.sub_sub_self hl] at e
  rw[Nat.sub_eq_zero_of_le (le_of_not_gt sm),mul_zero,pow_zero]

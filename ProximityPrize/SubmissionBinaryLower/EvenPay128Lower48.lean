@@ -124,7 +124,7 @@ set_option maxHeartbeats 5500000
 namespace AstraLog6430
 variable {P i b v kd r e w a G c:ℤ}
 theorem evenSmall16 (p:P=16) (s:EvenSite47 P i b v kd r e w a G c):
-  80*v-74*i-11*b≤35*kd+31*r-39*w-12*e+5*(a-a%2)+12*c:=by
+  47*v-44*i-6*b≤21*kd+18*r-23*w-7*e+2*(a-a%2)+7*c:=by
  subst P
  rcases s with ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩,an,av,cn,hm,hg,hw|⟨we,wu,wp,gr⟩⟩
  ·have am:0≤ a-a%2:=by omega
@@ -153,7 +153,7 @@ theorem evenSmall16 (p:P=16) (s:EvenSite47 P i b v kd r e w a G c):
   unfold d at dn ⊢
   clear * - ww kd0 dn iv vn hi hb
   omega
- have pos:0≤35*y-33*a-10*(a%2)-24*e+43*i+57*b-20*v+35*d:=by
+ have pos:0≤61*y-63*a-12*(a%2)-42*e+75*i+99*b-30*v+63*d:=by
   clear * - hy hy' py dn side ii bi bn eu en an av v iv vn
   clear_value y d
   by_cases vv:v=1

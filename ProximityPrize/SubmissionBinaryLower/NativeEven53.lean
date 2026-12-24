@@ -66,6 +66,7 @@ private theorem mid47 (f:Frame S 256 8192 a b p)
   ·decide
 end NewGrid
 structure Caps47 (H z y m:ℤ):Prop extends Caps46 H z y m where
+ level16_64:H=16→31000≤y∨192*m≤2097152+67*y
  level64_47:H=64→(y≤8320∧5*m≤8192+3*y)∨65536+z≤8*y
  level32_51:H=32→y≤15744→384*m≤2097152+16*z+131*y
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
@@ -82,7 +83,11 @@ theorem caps47 (A:NativeAlphaData s p q R T)
   Caps47 ((2^j:ℕ):ℤ) (B.den.natDegree:ℤ) (U.natDegree:ℤ)
    (Mass (A.secondG B) U sites):=by
  intro U
- refine ⟨caps46 A B j J e jn en gd ed num sites,?_,?_⟩
+ refine ⟨caps46 A B j J e jn en gd ed num sites,?_,?_,?_⟩
+ ·intro hh
+  have h4:j=4:=pow_eq47 _ 4 hh
+  subst j
+  exact joint16_64 A B J e jn en gd ed num sites
  ·intro hh
   have h6:j=6:=pow_eq47 _ 6 hh
   subst j

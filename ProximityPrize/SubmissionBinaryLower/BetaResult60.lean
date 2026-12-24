@@ -1,24 +1,34 @@
-import ProximityPrize.SubmissionBinaryLower.BetaRaise62
-import ProximityPrize.SubmissionBinaryLower.BetaMixOne63
-import ProximityPrize.SubmissionBinaryLower.BetaMixEight063
-import ProximityPrize.SubmissionBinaryLower.BetaMixSixteen063
-import ProximityPrize.SubmissionBinaryLower.BetaMixSixteen163
-import ProximityPrize.SubmissionBinaryLower.BetaMixSixteen3463
-import ProximityPrize.SubmissionBinaryLower.BetaMixBig163
-import ProximityPrize.SubmissionBinaryLower.BetaMixBig263
-import ProximityPrize.SubmissionBinaryLower.BetaMixFour63
-import ProximityPrize.SubmissionBinaryLower.BetaMixTwo63
-import ProximityPrize.SubmissionBinaryLower.BetaMixEight163
-import ProximityPrize.SubmissionBinaryLower.BetaMixEight263
-import ProximityPrize.SubmissionBinaryLower.BetaMixEight3463
-import ProximityPrize.SubmissionBinaryLower.BetaMixSixteen263
-import ProximityPrize.SubmissionBinaryLower.BetaMixThirty063
-import ProximityPrize.SubmissionBinaryLower.BetaMixBig063
-import ProximityPrize.SubmissionBinaryLower.BetaUniformHigh63
-import ProximityPrize.SubmissionBinaryLower.BetaJointLift63
+import ProximityPrize.SubmissionBinaryLower.BetaLocal0Step63
+import ProximityPrize.SubmissionBinaryLower.BetaLocal1Step63
+import ProximityPrize.SubmissionBinaryLower.BetaLocal2Step63
+import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
+import ProximityPrize.SubmissionBinaryLower.BetaLocal9bStep63
+import ProximityPrize.SubmissionBinaryLower.BetaLocal10Step63
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64u0x8hi
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64u1x8hi
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64u2x8hi
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64u3x64hi
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64high8L34
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64high16L34
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64high32L4
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64high64L4
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64max128
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64max256
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64max512
+import ProximityPrize.SubmissionBinaryLower.BetaSource64
+import ProximityPrize.SubmissionBinaryLower.BetaDeep64
+import ProximityPrize.SubmissionBinaryLower.BetaOutside63
+import ProximityPrize.SubmissionBinaryLower.BetaFifteen62
+import ProximityPrize.SubmissionBinaryLower.BetaJoint62
 import ProximityPrize.SubmissionBinaryLower.BetaBase60
 import ProximityPrize.SubmissionBinaryLower.BetaMake60
 import ProximityPrize.SubmissionBinaryLower.BetaTwo60
+
+
+
+
+
+
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -40,69 +50,6 @@ open B6407ExteriorHasse
 namespace Jet60
 variable {x:L} {A T V W J:G} {a H ρ τ y θ γ u i m:ℤ} {k l:ℕ}
 set_option maxHeartbeats 1950000
-theorem makeOutside (B:BetaExteriorOrders a H ρ τ y θ γ u)
- (hpole:τ=0→ρ<0→BetaExteriorPoleClass a H ρ y)
- (hD:0≤betaD a ρ τ) (ho:τ=0→a%2=1→1≤betaD a ρ τ)
- (he:0<τ→betaD a ρ τ=0→a%2=1→ρ≤ -2)
- (D:Tape A T) (hl:l≤4→l=D.j)
- (R:0<τ→Ready x A T V W J a ρ τ y θ)
- (fl:l≤4→Floor60 l (zz a ρ τ y) (tt θ τ y) (D.fee x)):
- Site 4 l a H ρ τ y (tt θ τ y) (D.fee x) 0 0:=by
- have ha:=B.leading_nonnegative
- have ht:=B.numerator_nonnegative
- have hy:=B.source_order
- have hh:=B.middle_nonnegative
- have hw:=B.wronskian_order
- have it:2*tt θ τ y=a+H+y:=by unfold tt;omega
- have sy:=B.source_unit_at_denominator_root
- refine ⟨by decide,ha,ht,it,le_rfl,le_rfl,by omega,by omega,by omega,by omega,fun _=>hh,
-  by omega,by omega,by omega,by omega,?_,fl,by omega,?_,?_,by omega,fun _=>⟨⟨θ,γ,u,B⟩,hpole⟩,by omega,by omega,by omega,?_⟩
- ·intro _
-  refine ⟨hy,sy,hD,ho,ext_polar48 B,?_,?_,?_,?_⟩
-  ·intro h e
-   exact ⟨(ext_order42 B e h).1,fun odd=>⟨he h e odd,(ext_odd45 B e h odd).1⟩⟩
-  ·intro hτ hd
-   have y0:=sy (by omega)
-   have hc:=B.middle_wronskian_contact
-   have par:=B.leading_parity
-   have pol:=ext_polar48 B
-   unfold betaD at pol
-   have e:=B.minimum_alternative
-   clear * - e hτ hd y0 hw hc par pol ha hh
-   rcases e with h|h|h<;>omega
-  ·intro hτ ea er eh
-   have y0:=sy (by omega)
-   have c:=R (by omega) 0 (by omega) le_rfl (by omega) (by omega)
-    (by unfold zz;omega) (by omega) (by omega)
-   have p:=c.parity.1 (by unfold zz;omega)
-   unfold zz at p
-   omega
-  ·intro hτ ea er eh
-   have y0:=sy (by omega)
-   have c:=R (by omega) 6 (by omega) (by decide) (by omega) (by omega)
-    (by unfold zz;omega) (by omega) (by omega)
-   rw[show zz a ρ τ y= -4 by unfold zz;omega,show tt θ τ y=5 by omega] at c
-   obtain ⟨p,_⟩:=square_order (c.tf.prod (c.zat (by decide))) c.base (by decide)
-   omega
- ·intro _ hτ ea er eh u
-  have y0:=sy (by omega)
-  have c:=R (by omega) 6 (by omega) (by decide) (by omega) (by omega)
-   (by unfold zz;omega) (by omega) (by omega)
-  rw[show zz a ρ τ y= -4 by unfold zz;omega,show tt θ τ y=4 by omega] at c
-  exact c.outside0 D (by have:=hl (by omega);omega)
- ·intro _ hτ ea er u
-  have y0:=sy (by omega)
-  have c:=R (by omega) 1 (by omega) (by decide) (by omega) (by omega)
-   (by unfold zz;omega) (by omega) (by omega)
-  have e:D.j=0:=by have:=hl (by omega);omega
-  rw[D.f0 e]
-  apply le_trans _ (c.logA (D.a e))
-  unfold zz
-  omega
- ·intro _ le big shape tp
-  have w:=(R (by omega)).exterior63 D (sy (by omega)) big ha tp shape
-  rw[hl le]
-  exact w.map (fun _=>True.intro)
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
@@ -134,7 +81,10 @@ theorem ofSite {F:NativeRootLevel data} {D₁:Lab data g} {x:L}
  split_ifs with h
  ·exact B
  exact ⟨B.kind,B.ha,B.ht,B.intt,B.nn,B.mn,B.one,B.two,B.node,B.low,B.mid,B.z,B.o,B.d,
-  B.tri,B.out,fun e=>False.elim (h e),B.hit,by omega,by omega,fun e=>False.elim (h e),B.ext62,by omega,B.fresh1,B.orders63,fun _ e=>False.elim (h e)⟩
+  B.tri,B.out,(fun ek=>by
+   obtain ⟨a1,a2,a3,a4,a5,_⟩:=B.extra ek
+   exact ⟨a1,a2,a3,a4,a5,fun eq=>False.elim (h (by omega))⟩),
+  fun e=>False.elim (h e),B.hit,by omega,by omega,fun e=>False.elim (h e),B.ext62,by omega,B.fresh1,by omega,B.node63,by omega,fun e=>False.elim (h e)⟩
 theorem label (F:NativeRootLevel data) (D₁:Lab data g)
  (h:level F D₁≤4):2≤F.j∧level F D₁=D₁.j:=by
  unfold level at *
@@ -228,7 +178,7 @@ theorem atNode (F:NativeRootLevel data) (D₁:Lab data g)
  apply ofSite
  simp only[node_leading_mapped,node_rOrder_mapped,node_tau_mapped,node_source_mapped,po_node] at R fl ⊢
  rw[node_middle_mapped D G.middle]
- refine makeNode row (M.cap i) hL h0 h3 (fun hk=>(pos hk).1) hH3 one D₁
+ refine makeNode row (M.cap i) hL h0 h3 (fun hk=>(pos hk).1) hH3 one (node64 G i liftY row) D₁
   (fun h=>(label F D₁ h).2) R fl (by unfold mark;split_ifs<;>decide)
   (by unfold mark;split_ifs<;>decide) ?_ ?_ ?_ ?_
  ·intro hk ha hh ht
@@ -248,7 +198,7 @@ theorem atNode (F:NativeRootLevel data) (D₁:Lab data g)
 theorem outside (F:NativeRootLevel data) (D₁:Lab data g)
  (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) (x:L) (out:Outside x):
  sample F D₁ x 4 0 0:=by
- obtain ⟨_,_,row,hpole⟩:=
+ obtain ⟨liftY,_,row,hpole⟩:=
   native_beta_exterior_orders_and_poles data G.middle G.qNonzero G.pSquare G.qSquare G.rSquare x out
  have hpole':tauOrder data x=0→ROrder data x<0 →
    BetaExteriorPoleClass (leadingOrder D x) (middleExteriorOrder D x) (ROrder data x) (sourceOrder data x):=by
@@ -263,7 +213,7 @@ theorem outside (F:NativeRootLevel data) (D₁:Lab data g)
  unfold sample
  apply ofSite
  rw[exterior_middle_eq D G.middle x out]
- exact makeOutside row hpole' hD ho (fun i j k=>(he i j k).1) D₁ (fun h=>(label F D₁ h).2)
+ exact makeOutside row hpole' (native62 G x liftY row) hD ho (fun i j k=>(he i j k).1) (exterior64 G x liftY row) D₁ (fun h=>(label F D₁ h).2)
   (fun h=>ready c G.qNonzero x h (check h)) (grid F D₁ c G.qNonzero x)
 end
 section
@@ -355,10 +305,124 @@ theorem aggregate (F:NativeRootLevel data) (D₁:Lab data g)
  simp only[cost,Mix.eval,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum] at all
  rw[hsa,hsr,hsτ] at all
  exact all
-theorem payJoint63 (F:NativeRootLevel data) (D₁:Lab data g)
+theorem feeSum64 (F:NativeRootLevel data) (D₁:Lab data g) (hf:4≤F.j) (P:Extension64 D₁)
+ (c:g^4=Ndom.coeff 1) (qn:q≠0):
+ (∑ x∈betaPlaceSet data,P.fee x)≤0:=by
+  apply P.total
+  intro x hx
+  have miss (f:L[X]) (cover:f.roots.toFinset⊆betaPlaceSet data):
+    f.rootMultiplicity x=0:=by
+   rw[←count_roots]
+   exact Multiset.count_eq_zero.mpr (fun i=>hx (cover (Multiset.mem_toFinset.mpr i)))
+  have empty:tauOrder data x=0:=by
+   have no:¬0<tauOrder data x:=fun hp=>hx (by
+    have u:=(mem_betaRoots data x).mpr hp
+    simp only[betaPlaceSet,Finset.mem_union];tauto)
+   have nn:0≤tauOrder data x:=Int.natCast_nonneg _
+   omega
+  have f:=deepFloor F hf c qn P x
+  rw[empty] at f
+  unfold zz tt po leadingOrder sourceOrder ROrder ord at f
+  rw[miss,miss,miss,miss,miss] at f
+  ·simp only[Nat.cast_zero,zero_add,sub_zero,mul_zero] at f
+   simpa [floor64,root4,root3,root2,root1] using f
+  all_goals intro y hy;clear * - hy;simp only[betaPlaceSet,Finset.mem_union];tauto
+
+def deepSample64 {D₁:Lab data g} (P:Extension64 D₁) (x:L) (k:ℕ):Prop:=
+ Deep64 k (leadingOrder D x) (ROrder data x) (tauOrder data x)
+  (sourceOrder data x) (tt (po q x) (tauOrder data x) (sourceOrder data x)) (P.fee x)
+theorem nodeDeep64 (F:NativeRootLevel data) (D₁:Lab data g) (hf:4≤F.j) (P:Extension64 D₁)
  (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
- (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (five:5≤F.j) (three:3≤level F D₁∧level F D₁≤4):
- Rate.paid tall 3999554 (betaWeight D) D.n0 D.n1 D.n3
+ (M:Marks F J J₄) (i:I):
+ deepSample64 P (nativeDomainEmbedding i) (D.k i):=by
+ obtain ⟨liftY,_,_,_,row,hH3,hpole3⟩:=
+  native_beta_node_orders_k3 data i ((M.cap i).trans (by decide))
+   G.middle G.qNonzero G.pSquare G.qSquare G.rSquare
+ have check (ht:0<tauOrder data (nativeDomainEmbedding i)):
+   po Ndom (nativeDomainEmbedding i)=sourceOrder data (nativeDomainEmbedding i):=by
+  rw[po_node,node_source_mapped,(locator_simple44 i).2,Nat.cast_one]
+  rw[node_tau_mapped] at ht
+  exact (row.source_order.trans (ite_eq_left ht)).symm
+
+ have s:=atNode F D₁ c G M i
+ have rdy:=fun h=>ready c G.qNonzero (nativeDomainEmbedding i) h (check h)
+ have b:=deepFloor F hf c G.qNonzero P (nativeDomainEmbedding i)
+ unfold sample at s
+ unfold deepSample64
+ simp only[node_leading_mapped,node_rOrder_mapped,node_tau_mapped,node_source_mapped,po_node] at s rdy b ⊢
+ rw[node_middle_mapped D G.middle] at s
+ refine P.site s b rdy (node64 G i liftY row) ?_
+ intro hk ha hh hu
+ exact k2top i hk (M.prim i) (by unfold nodeLeading at ha;clear * - ha;omega) (middle_mult44 i G.middle hh) (u0 i hu)
+theorem outDeep64 (F:NativeRootLevel data) (D₁:Lab data g) (hf:4≤F.j) (P:Extension64 D₁)
+ (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) (x:L) (out:Outside x):
+ deepSample64 P x 4:=by
+ obtain ⟨liftY,_,row,hpole⟩:=
+  native_beta_exterior_orders_and_poles data G.middle G.qNonzero G.pSquare G.qSquare G.rSquare x out
+ have check (ht:0<tauOrder data x):po Ndom x=sourceOrder data x:=by
+  rw[po,Polynomial.rootMultiplicity_eq_zero (map_locator_at x out),Nat.cast_zero]
+  exact (row.source_unit_at_denominator_root ht).symm
+
+ have s:=outside F D₁ c G x out
+ unfold sample at s
+ rw[exterior_middle_eq D G.middle x out] at s
+ exact P.site s (deepFloor F hf c G.qNonzero P x)
+  (fun h=>ready c G.qNonzero x h (check h)) (exterior64 G x liftY row) (by omega)
+theorem aggregate64 (F:NativeRootLevel data) (D₁:Lab data g)
+ (hf:4≤F.j) (P:Extension64 D₁) (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
+ (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0):
+ Total64 F.order (level F D₁) (betaWeight D) D.n0 D.n1 D.n3
+   (denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card J.card J₄.card:=by
+ obtain ⟨hsa,hsr,hsτ,hsy,hso⟩:=betaPlaceSet_sums data
+ let s:=betaPlaceSet data
+ have he:8*(data.e.natDegree:ℤ)≤(data.source.natDegree:ℤ):=by
+  have:=data.degree_source
+  clear * - this;omega
+ refine ⟨(D.gj 2).natDegree,spatialDegree data.R,∑ x∈s,middleOrder D x,∑ x∈s,sourceOrder data x,
+  data.source.natDegree,data.e.natDegree,∑ x∈s,max 0 (tauOrder data x-(F.order:ℤ)),∑ x∈s,P.fee x,
+  ⟨middle_sum40 data G M.cap,(beta_scalar_U_bound data G p0 m21).1,hsy,he,derivative_excess_int F,
+   Int.natCast_nonneg _,feeSum64 F D₁ hf P c G.qNonzero,beta_infinity48 data G⟩,beta_source_mass64 F,?_⟩
+ intro b w test
+ let cost (x:L):ℤ:=b.eval (8*leadingOrder D x+20*ROrder data x-8*tauOrder data x)
+   (middleOrder D x) (leadingOrder D x) (sourceOrder data x) (tauOrder data x)
+   (max 0 (tauOrder data x-(F.order:ℤ))) (P.fee x)
+ let nodes:Finset L:=(Finset.univ:Finset I).map nativeDomainEmbedding
+ let ext:Finset L:=s \ nodes
+ have hnodes_sub:nodes ⊆ s:=by
+  intro x hx
+  simp only[s,betaPlaceSet,Finset.mem_union]
+  exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hx))))
+ have hs_union:nodes ∪ ext=s:=Finset.union_sdiff_of_subset hnodes_sub
+ have hdisj:Disjoint nodes ext:=Finset.disjoint_sdiff
+ have hnode (i:I):
+   w.den*(leadingOrder D (nativeDomainEmbedding i)%2)+w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i))≤
+   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i):=
+  test (atNode F D₁ c G M i) (nodeDeep64 F D₁ hf P c G M i) (F.order_divides _)
+ have hext (x:L) (hx:x∈ext):w.den*(leadingOrder D x%2)≤cost x:=by
+  have hout:Outside x:=fun i hi=>
+   (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,hi⟩)
+  have h:=test (outside F D₁ c G x hout) (outDeep64 F D₁ hf P c G x hout) (F.order_divides x)
+  simpa [Rate.pen,Rate.node,cost] using h
+ have hn:=Finset.sum_le_sum (s:=(Finset.univ:Finset I)) (fun i _=> hnode i)
+ have hx:=Finset.sum_le_sum (s:=ext) hext
+ have hp:(∑ i:I,(w.i*mark J i+w.m*mark J₄ i))=w.i*J.card+w.m*J₄.card:=by
+  rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,sum_mark,sum_mark]
+ have all:
+    (∑ x∈s,w.den*(leadingOrder D x%2))+w.e*(nativeExceptionalTwoSites D).card≤
+    (∑ x∈s,cost x)+(w.z*D.n0+w.o*D.n1-w.v*D.n3)+(w.i*J.card+w.m*J₄.card):=by
+  rw[←hs_union,Finset.sum_union hdisj,Finset.sum_union hdisj,Finset.sum_map,Finset.sum_map]
+  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
+   hp,sum_pen,sum_node D M.cap] at hn
+  linarith only[hn,hx]
+ unfold s at all
+ rw[←Finset.mul_sum,hso] at all
+ simp only[cost,Mix.eval,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum] at all
+ rw[hsa,hsr,hsτ] at all
+ exact all
+theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
+ (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
+ (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (five:F.j=5) (three:level F D₁=3):
+ Rate.paid tall 4023772 (betaWeight D) D.n0 D.n1 D.n3
    (denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card J.card J₄.card:=by
  obtain ⟨hsa,hsr,hsτ,hsy,hso⟩:=betaPlaceSet_sums data
  let s:=betaPlaceSet data
@@ -370,24 +434,12 @@ theorem payJoint63 (F:NativeRootLevel data) (D₁:Lab data g)
   (∑ x∈s,max 0 (tauOrder data x-(F.order:ℤ))) (∑ x∈s,amount F D₁ x):=
   ⟨middle_sum40 data G M.cap,(beta_scalar_U_bound data G p0 m21).1,hsy,he,derivative_excess_int F,
    Int.natCast_nonneg _,feeSum F D₁ c G.qNonzero,beta_infinity48 data G⟩
- have sourced:(∑ x∈s,sourceOrder data x)=(data.source.natDegree:ℤ):=by
-  have cover:(data.source.map jK).roots.toFinset ⊆ s:=by
-   intro x hx
-   simp only[s,betaPlaceSet,Finset.mem_union]
-   exact Or.inl (Or.inl (Or.inr (Or.inl hx)))
-  have hm:=sum_multiplicities_eq_degree (data.source.map jK) s cover
-  rw[natDegree_map_eq_of_injective (jK).injective] at hm
-  simp only[sourceOrder,← Nat.cast_sum]
-  exact_mod_cast hm
- rw[sourced] at bnd
- have div32:(32:ℤ)∣(F.order:ℤ):=by
-  have hh:32∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 five
-  exact_mod_cast hh
- let b:=mixHigh63
+ have levelEq:(F.order:ℤ)=32:=by rw[NativeRootLevel.order,five];rfl
+ let b:=mix15
  let w:=tall
  let cost (x:L):ℤ:=b.eval (8*leadingOrder D x+20*ROrder data x-8*tauOrder data x)
    (middleOrder D x) (leadingOrder D x) (sourceOrder data x) (tauOrder data x)
-   0 (amount F D₁ x)
+   (max 0 (tauOrder data x-(F.order:ℤ))) (amount F D₁ x)
  let nodes:Finset L:=(Finset.univ:Finset I).map nativeDomainEmbedding
  let ext:Finset L:=s \ nodes
  have hnodes_sub:nodes ⊆ s:=by
@@ -398,45 +450,49 @@ theorem payJoint63 (F:NativeRootLevel data) (D₁:Lab data g)
  have hdisj:Disjoint nodes ext:=Finset.disjoint_sdiff
  have hnode (i:I):
    w.den*(leadingOrder D (nativeDomainEmbedding i)%2)+w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i))≤
-   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+3185500*sourceOrder data (nativeDomainEmbedding i):=
-  nodeHigh63 (atNode F D₁ c G M i) (M.cap i) (div32.trans (F.order_divides _)) three
+   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+1329701*sourceOrder data (nativeDomainEmbedding i):=
+  node15 (atNode F D₁ c G M i) (M.cap i) levelEq (F.order_divides _) three
  have hext (x:L) (hx:x∈ext):w.den*(leadingOrder D x%2)≤cost x:=by
   have hout:Outside x:=fun i hi=>
    (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,hi⟩)
-  exact outsideHigh63 (outside F D₁ c G x hout) (div32.trans (F.order_divides x)) three
+  exact outside15 (outside F D₁ c G x hout) levelEq (F.order_divides x) three
  have hn:=Finset.sum_le_sum (s:=(Finset.univ:Finset I)) (fun i _=> hnode i)
  have hx:=Finset.sum_le_sum (s:=ext) hext
  have hp:(∑ i:I,(w.i*mark J i+w.m*mark J₄ i))=w.i*J.card+w.m*J₄.card:=by
   rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,sum_mark,sum_mark]
- have hyMark:(∑ i:I,3185500*sourceOrder data (nativeDomainEmbedding i))=
-   3185500*∑ i:I,sourceOrder data (nativeDomainEmbedding i):=by rw[Finset.mul_sum]
+ have hyMark:(∑ i:I,1329701*sourceOrder data (nativeDomainEmbedding i))=
+   1329701*∑ i:I,sourceOrder data (nativeDomainEmbedding i):=by rw[Finset.mul_sum]
  have all:
     (∑ x∈s,w.den*(leadingOrder D x%2))+w.e*(nativeExceptionalTwoSites D).card≤
     (∑ x∈s,cost x)+(w.z*D.n0+w.o*D.n1-w.v*D.n3)+(w.i*J.card+w.m*J₄.card)+
-     3185500*(∑ i:I,sourceOrder data (nativeDomainEmbedding i)):=by
+     1329701*(∑ i:I,sourceOrder data (nativeDomainEmbedding i)):=by
   rw[←hs_union,Finset.sum_union hdisj,Finset.sum_union hdisj,Finset.sum_map,Finset.sum_map]
   rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
    Finset.sum_add_distrib,hp,hyMark,sum_pen,sum_node D M.cap] at hn
   linarith only[hn,hx]
- unfold s at all sourced
+ unfold s at all
  rw[←Finset.mul_sum,hso] at all
- simp only[cost,Mix.eval,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,Finset.sum_const_zero] at all
- rw[hsa,hsr,hsτ,sourced] at all
- exact costHigh63 bnd (jointLift63 F five) all
+ simp only[cost,Mix.eval,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum] at all
+ rw[hsa,hsr,hsτ] at all
+ exact cost15 bnd (jointBound62 F five) all
 end
 section
+section
 def other (D:KerD45Data):Prop:=
- 273747*1000000≤1000000*betaWeight D+2150612*(D.n0:ℤ)+1075118*(D.n1:ℤ)-
-   1068395*(D.n3:ℤ)-131179*((denominator (D.gj 2)).natDegree:ℤ)
+ 273719*1000000≤1000000*betaWeight D+2157363*(D.n0:ℤ)+1078506*(D.n1:ℤ)-
+   1072975*(D.n3:ℤ)-131578*((denominator (D.gj 2)).natDegree:ℤ)
 private theorem tall_order64 (F:NativeRootLevel data) (h:6≤F.j):(64:ℤ)∣(F.order:ℤ):=by
  have hh:64∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 h
  exact_mod_cast hh
 theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I}
  (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (no:¬other D):
- Rate.paid (if F.j≤2 then ⟨6927126,3404929,3588514,864759,74120,114671,407463⟩ else tall) 3999554
+ Rate.paid (low (decide (F.j≤2))) 3999691
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card ∨
- (¬F.j≤2 ∧ Rate.paid ⟨6877097,3373696,3573933,877620,122869,127167,454277⟩ 3994698
+ (¬F.j≤2 ∧ Rate.paid tall 4023772
+   (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
+    (nativeExceptionalTwoSites D).card J.card J₄.card) ∨
+ (¬F.j≤2 ∧ Rate.paid eight62 4002414
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card):=by
  obtain ⟨g,c,_⟩:=data.rootK_form
@@ -444,64 +500,72 @@ theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I
  obtain ⟨A,R,H,Y₀,s,U,C₀,B,b,invoice⟩:=aggregate F T c G M p0 m21
  by_cases sm:F.j≤1
  ·left
-  rw[ite_eq_left (by omega:F.j≤2)]
   have h:(F.order:ℤ)=1∨(F.order:ℤ)=2:=by
    unfold NativeRootLevel.order
    interval_cases F.j<;>decide
-  have l:level F T=5:=by simp only[level,ite_eq_right (by omega:¬2≤F.j)]
-  rcases h with h|h
-  ·exact paymixOne63 b invoice h l
-  exact paymixTwo63 b invoice h l
+  rw[decide_eq_true (by omega:F.j≤2)]
+  exact pay2 b invoice h (by simp only[level,ite_eq_right (by omega:¬2≤F.j)])
  have cap:level F T≤4:=by rw[level,ite_eq_left (by omega:2≤F.j)];exact T.cap
  by_cases four:F.j=2
  ·left
   have h:(F.order:ℤ)=4:=by rw[NativeRootLevel.order,four];rfl
-  rw[ite_eq_left (by omega:F.j≤2)]
+  rw[decide_eq_true (by omega:F.j≤2)]
   by_cases active:level F T≤2
   ·apply False.elim
    apply no
-   have pay:Rate.paid cross 4177400 (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
+   have pay:Rate.paid cross 4176621 (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
       (nativeExceptionalTwoSites D).card J.card J₄.card:=by
     rcases b.alt with h0|h1
-    ·exact pay9new b invoice h active h0
-    exact pay10new b invoice h active h1
+    ·by_cases ll:level F T=0
+     ·exact pay9a b invoice h ll h0
+     exact pay9b b invoice h (by omega) h0
+    exact pay10 b invoice h active h1
    clear * - pay
    unfold other
    simp only[Rate.paid,cross] at pay
    omega
-  exact paymixFour63 b invoice h (by omega)
+  rcases b.alt with h0|h1
+  ·exact pay0 b invoice h (by omega) h0
+  exact pay1 b invoice h (by omega) h1
  have notSmall:¬F.j≤2:=by omega
- rw[ite_eq_right notSmall]
- by_cases eight:F.j=3
- ·left
-  have h:(F.order:ℤ)=8:=by rw[NativeRootLevel.order,eight];rfl
-  by_cases z:level F T=0
-  ·exact paymixEight063 b invoice h z
-  by_cases one:level F T=1
-  ·exact paymixEight163 b invoice h one
-  by_cases two:level F T=2
-  ·exact paymixEight263 b invoice h two
-  exact paymixEight3463 b invoice h (by omega)
- by_cases lev:F.j=4
- ·left
-  have h:(F.order:ℤ)=16:=by rw[NativeRootLevel.order,lev];rfl
-  by_cases z:level F T=0
-  ·exact paymixSixteen063 b invoice h z
-  by_cases one:level F T=1
-  ·exact paymixSixteen163 b invoice h one
-  by_cases two:level F T=2
-  ·exact paymixSixteen263 b invoice h two
-  exact paymixSixteen3463 b invoice h (by omega)
- have dw:=tall_order44 F notSmall eight lev
- by_cases one:level F T=1
- ·exact Or.inl (paymixBig163 b invoice dw one)
- by_cases two:level F T=2
- ·exact Or.inl (paymixBig263 b invoice dw two)
+ have div8:(8:ℤ)∣(F.order:ℤ):=by
+  have dd:8∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 (by omega:3≤F.j)
+  exact_mod_cast dd
  by_cases z:level F T=0
+ ·exact Or.inr (Or.inl ⟨notSmall,payu0x8hi b invoice div8 z⟩)
+ by_cases one:level F T=1
+ ·exact Or.inr (Or.inl ⟨notSmall,payu1x8hi b invoice div8 one⟩)
+ by_cases two:level F T=2
+ ·exact Or.inr (Or.inl ⟨notSmall,payu2x8hi b invoice div8 two⟩)
+ by_cases eight:F.j=3
+ ·have h:(F.order:ℤ)=8:=by rw[NativeRootLevel.order,eight];rfl
+  exact Or.inr (Or.inl ⟨notSmall,payhigh8L34 b invoice h (by omega)⟩)
+ by_cases lev:F.j=4
+ ·have h:(F.order:ℤ)=16:=by rw[NativeRootLevel.order,lev];rfl
+  exact Or.inr (Or.inl ⟨notSmall,payhigh16L34 b invoice h (by omega)⟩)
+ by_cases u:level F T=3
  ·by_cases five:F.j=5
-  ·have h:(F.order:ℤ)=32:=by rw[NativeRootLevel.order,five];rfl
-   exact Or.inl (paymixThirty063 b invoice h z)
-  exact Or.inr ⟨notSmall,paymixBig063 b invoice (tall_order64 F (by omega)) z⟩
- exact Or.inl (payJoint63 F T c G M p0 m21 (by omega) (by omega))
+  ·exact Or.inr (Or.inl ⟨notSmall,payJoint15 F T c G M p0 m21 five u⟩)
+  exact Or.inr (Or.inl ⟨notSmall,payu3x64hi b invoice (tall_order64 F (by omega)) u⟩)
+ have fourL:level F T=4:=by omega
+ by_cases five:F.j=5
+ ·have h:(F.order:ℤ)=32:=by rw[NativeRootLevel.order,five];rfl
+  exact Or.inr (Or.inl ⟨notSmall,payhigh32L4 b invoice h fourL⟩)
+ by_cases six:F.j=6
+ ·have h:(F.order:ℤ)=64:=by rw[NativeRootLevel.order,six];rfl
+  exact Or.inr (Or.inl ⟨notSmall,payhigh64L4 b invoice h fourL⟩)
+ have last:T.j=4:=(label F T cap).2.symm.trans fourL
+ obtain ⟨P⟩:=extend64 T last
+ obtain ⟨A',R',H',Y',S',U',C',B',b',extra,invoice'⟩:=aggregate64 F T (by omega) P c G M p0 m21
+ by_cases seven:F.j=7
+ ·have h:(F.order:ℤ)=128:=by rw[NativeRootLevel.order,seven];rfl
+  exact Or.inr (Or.inl ⟨notSmall,paymax128 b' extra invoice' h fourL⟩)
+ by_cases eight':F.j=8
+ ·have h:(F.order:ℤ)=256:=by rw[NativeRootLevel.order,eight'];rfl
+  exact Or.inr (Or.inr ⟨notSmall,paymax256 b' extra invoice' h fourL⟩)
+ have dd:512∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 (by omega:9≤F.j)
+ have big:512≤F.order:=Nat.le_of_dvd (by unfold NativeRootLevel.order;positivity) dd
+ left
+ rw[decide_eq_false notSmall]
+ exact paymax512 b' extra invoice' (by exact_mod_cast dd) (by exact_mod_cast big) fourL
 end
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60

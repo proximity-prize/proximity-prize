@@ -19,7 +19,7 @@ local notation "Hi" => linear η high6
 local notation "Lo" => linear η low6
 attribute [local irreducible] linear
 
-private theorem dualLayers1 (f : Frame S 256 8192 Hi Lo p)
+theorem dualLayers1 (f : Frame S 256 8192 Hi Lo p)
     (k c n r M : ℕ)
     (cc : max S.e.natDegree p.natDegree ≤ c)
     (pos : 0 < r) (low : r ≤ 256)
