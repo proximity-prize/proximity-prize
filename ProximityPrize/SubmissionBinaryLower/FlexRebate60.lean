@@ -51,7 +51,7 @@ variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem rebate60 (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (rx:(μ r).eval x=0):
-  t.excess60 (some x)≤40*(ordK(x,U):ℝ)+58*ordK(x,T)-33*ordK(x,r):=by
+  t.excess60 (some x)≤40*(ordK(x,U):ℝ)+50*ordK(x,T)-39*ordK(x,r):=by
   have off:=t.miss60 sd x rx
   have tx:token D (some x)=0:=by rw[token,off_marks D off]
   let p:=wage t.P t.Q (target D) (marksLow D T)
@@ -81,9 +81,9 @@ theorem rebate60 (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
    simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N,mul_assoc] using k'
   have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
    (Nat.cast_nonneg _) te ke fee
-  have e:(if t.tier.e=13 then 14 else 53/2)*(c:ℝ)+87/5*tord (μ T) (some x)+
-    (if t.tier.e=13 then 18 else 27/2)*ordK(x,U)-33*ordK(x,r)≤
-    40*(ordK(x,U):ℝ)+58*ordK(x,T)-33*ordK(x,r):=by
+  have e:(if t.tier.e=13 then 14 else 53/2)*(c:ℝ)+19*tord (μ T) (some x)+
+    (if t.tier.e=13 then 20 else 27/2)*ordK(x,U)-39*ordK(x,r)≤
+    40*(ordK(x,U):ℝ)+50*ordK(x,T)-39*ordK(x,r):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
    have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
    have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _

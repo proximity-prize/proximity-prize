@@ -42,7 +42,7 @@ theorem choose (r:Quad g h x y u z) (en:Bool)
  case neg=>exact pure r dg dh dx en
  obtain ⟨g₁,h₁,x₁,y₁,u₁,z₁,s,ag,ah,ax,ay,au,az⟩:=r.lift dg dh dx
  cases en
- ·refine ⟨.ns,1,1,⟨rfl,one_ne_zero,one_ne_zero,by simp[Tag.route,Route.cap,spatialDegree],
+ ·refine ⟨.ns,1,1,plain63 (by simp),⟨rfl,one_ne_zero,one_ne_zero,by simp[Tag.route,Route.cap,spatialDegree],
     by simp[Tag.limit,spatialDegree],?_⟩⟩
   intro t
   exact ⟨by simp[Tag.zero],(s.liftO ag ah ax ay au az t).1,by simp,by simp⟩
@@ -51,7 +51,7 @@ theorem choose (r:Quad g h x y u z) (en:Bool)
  by_cases b:∂ g₁=0
  case neg=>exact flatH s ag ah ax ay au az rt rn tn f b gu m0 low
  by_cases c:∂ x₁=0
- ·exact lowBoth s ag ah ax ay au az rt rn tn f b c td rd low8
+ ·exact lowBoth s ag ah ax ay au az rt rn tn f b c td rd low8 tr dd
  exact tilt s ag ah ax ay au az rt rn tn f b c td
 def Tri (a b c:ℤ):Prop:=(a≥b∨a≥c)∧(b≥a∨b≥c)∧(c≥a∨c≥b)
 theorem triangle {a b c:Q} (an:a≠0) (bn:b≠0) (cn:c≠0) (eq:a+b=c) (t:F):

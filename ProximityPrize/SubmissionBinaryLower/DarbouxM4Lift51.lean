@@ -306,9 +306,11 @@ theorem peakOrd51 (ct:ChartNative47 D) (i:I) (k:D.k i=3):
   rw[sfMap,resMap47,shifted_fibre,h.1]
   simp
  exact (B6407HighThreeProfile.order_three_fibre i k b).2.2.2
+/-- The residual quartic needs just three orders at the marked direction.
+The simple locator contributes the fourth order required by the operator. -/
 def deepFour54 (D:KerD45Data) (i:I) (d:ℕ):Prop:=
-  (X-C (BinaryIRSProfile.domain i))^(d+2)∣D.gj 1 ∧
-  (X-C (BinaryIRSProfile.domain i))^(d+4)∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0
+  (X-C (BinaryIRSProfile.domain i))^(d+1)∣D.gj 1 ∧
+  (X-C (BinaryIRSProfile.domain i))^(d+3)∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0
 namespace Twin
 theorem m4Base54 (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
   (flat:δ.derivative=0) (dom:M.eval x=0)
@@ -337,7 +339,7 @@ theorem m4Base54 (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivat
  simp[IsRoot,l]
 theorem m4LowOp (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
   (flat:δ.derivative=0) (dom:M.eval x=0)
-  (mid:(X-C x)^3∣b*(R+δ*C y)^2) (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
+  (mid:(X-C x)^3∣b*(R+δ*C y)^2) (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):
   (X-C x)^4∣op a κ (M*(b*R^2+c*δ^2)):=by
  let l:=X-C x
  have lod:l∣M:=dvd_iff_isRoot.mpr dom
@@ -346,7 +348,7 @@ theorem m4LowOp (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivati
  have h3:l^4∣J:=by
   rw[show (4:ℕ)=1+3 by decide,pow_add,pow_one]
   exact mul_dvd_mul lod (dvd_add mid
-   (dvd_mul_of_dvd_left ((pow_dvd_pow _ (by decide:(3:ℕ)≤4)).trans root) _))
+   (dvd_mul_of_dvd_left root _))
  have eq:J=M*(b*R^2+c*δ^2)+(δ*C y^2)^2*(a*M):=by
   unfold J d
   rw[add_pow_char _ _ 2]
@@ -426,7 +428,7 @@ theorem deepCost54 (i:I) (hi:2≤D.k i) (d:ℕ) (deep:deepFour54 D i d)
   refine dvd_mul_of_dvd_right (mul_dvd_mul dvd_rfl ?_) _
   have dw:(delta s).derivative=0:=by rw[←f.dd,derivative_square]
   refine m4LowOp A B D₀ (delta s) s.R Ndom f.κ x y f.mh dw (locator_root i) ?_ ?_
-  ·have m:l^2∣B:=by
+  ·have m:l^1∣B:=by
     apply (mul_dvd_mul_iff_left (pow_ne_zero d (X_sub_C_ne_zero x))).mp
     rw[←pow_add,←v]
     exact deep.1
@@ -434,7 +436,8 @@ theorem deepCost54 (i:I) (hi:2≤D.k i) (d:ℕ) (deep:deepFour54 D i d)
    have n:l∣s.R+delta s*C y:=dvd_iff_isRoot.mpr (by
     rw[IsRoot,eval_add,eval_mul,eval_C,val,CharTwo.add_self_eq_zero])
    rw[show (3:ℕ)=1+2 by decide,pow_add,pow_one]
-   exact mul_dvd_mul ((dvd_pow_self l (by decide:2≠0)).trans m) (pow_dvd_pow_of_dvd n _)
+   rw[pow_one] at m
+   exact mul_dvd_mul m (pow_dvd_pow_of_dvd n _)
   apply (mul_dvd_mul_iff_left (pow_ne_zero d (X_sub_C_ne_zero x))).mp
   rw[←pow_add,mul_add,mul_add,←mul_assoc,←mul_assoc _ B,←u,←v,←w]
   exact deep.2

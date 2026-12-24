@@ -99,11 +99,40 @@ private theorem factorDen47 {F:Type*} [Field F] [CharP F 2] (a:F[X]) (an:a≠0) 
  have ca:c∣a:=EuclideanDomain.gcd_dvd_left _ _
  have cn:c≠0:=by intro n;rw[n] at ca;exact an (zero_dvd_iff.mp ca)
  exact ⟨c,cn,EuclideanDomain.mul_div_cancel' cn ca⟩
+private theorem trim_square63 (A l x:K[X]) (dn:A≠0)
+  (cop:IsCoprime A A.derivative) (d:A^2∣x*l^3):A^2∣x*l^2:=by
+ have sf:Squarefree A:=by
+  intro x h
+  obtain ⟨y,e⟩:=h
+  apply cop.isUnit_of_dvd'
+  ·exact ⟨x*y,by rw[e];ring⟩
+  ·refine ⟨x*y.derivative,?_⟩
+   rw[show A=x^2*y by rw[e];ring,derivative_mul,derivative_square]
+   ring
+ have once:A∣x*l:=by
+  apply (sf.dvd_pow_iff_dvd (by decide:3≠0)).mp
+  rw[mul_pow]
+  exact (dvd_pow_self A (by decide:2≠0)).trans
+   (d.trans (mul_dvd_mul (dvd_pow_self x (by decide:3≠0)) (dvd_refl _)))
+ obtain ⟨y,eq⟩:=once
+ have sub:A∣y*l^2:=by
+  obtain ⟨z,hz⟩:=d
+  refine ⟨z,mul_left_cancel₀ dn ?_⟩
+  calc
+   A*(y*l^2)=x*l^3:=by rw[←mul_assoc,←eq];ring
+   _=A*(A*z):=by rw[hz];ring
+ have twice:A∣y*l:=by
+  apply (sf.dvd_pow_iff_dvd (by decide:2≠0)).mp
+  rw[mul_pow]
+  exact sub.trans (mul_dvd_mul (dvd_pow_self y (by decide:2≠0)) (dvd_refl _))
+ obtain ⟨z,hz⟩:=twice
+ exact ⟨z,by rw[show x*l^2=x*l*l by ring,eq,mul_assoc,hz];ring⟩
 private theorem wide_deg (a b l c A:K[X]) (cn:c≠0) (dn:A≠0) (bn:b≠0) (ln:l≠0)
-  (wide:a.natDegree+b.natDegree+3*l.natDegree<3* A.natDegree)
-  (f:c*A=a) (d:A^2∣c*b*l^3) :
+  (wide:a.natDegree+b.natDegree+2*l.natDegree<3* A.natDegree)
+  (f:c*A=a) (cop:IsCoprime A A.derivative) (d:A^2∣c*b*l^3) :
   False:=by
- have deg:=natDegree_le_of_dvd d (mul_ne_zero (mul_ne_zero cn bn) (pow_ne_zero _ ln))
+ have d₂:=trim_square63 A l (c*b) dn cop d
+ have deg:=natDegree_le_of_dvd d₂ (mul_ne_zero (mul_ne_zero cn bn) (pow_ne_zero _ ln))
  rw[natDegree_pow,natDegree_mul (mul_ne_zero cn bn) (pow_ne_zero _ ln),
    natDegree_mul cn bn,natDegree_pow] at deg
  have dc:=congrArg natDegree f
@@ -116,7 +145,7 @@ private theorem prod_aux47 (a d c b l r M:K[X])
 theorem wide_zero47 (κ a b l Q R:K[X]) (kd:κ.natDegree≤0)
   (an:a≠0) (bn:b≠0) (ln:l≠0) (flat:R.derivative=0)
   (eq:a*b*L κ Q=l*R^2)
-  (wide:a.natDegree+b.natDegree+3*l.natDegree<3*(denominator a).natDegree) :
+  (wide:a.natDegree+b.natDegree+2*l.natDegree<3*(denominator a).natDegree) :
   L κ Q=0:=by
  by_contra mn
  obtain ⟨r,re⟩:=(derivative_eq_zero_iff_sq _).mp flat
@@ -126,10 +155,10 @@ theorem wide_zero47 (κ a b l Q R:K[X]) (kd:κ.natDegree≤0)
  have prod:=prod_aux47 a (denominator a) c b l r (L κ Q) f eq
  have e:=inverse_delta κ (denominator a*(c*b*l^3)) (L κ Q) (l*r) mn (LL_zero κ Q kd) prod
  have d:=double_support κ (denominator a) (c*b*l^3) dn (reduced_coprime a an) e
- exact wide_deg a b l c _ cn dn bn ln wide f d
+ exact wide_deg a b l c _ cn dn bn ln wide f (reduced_coprime a an) d
 theorem wide_op47 (κ a b l:K[X])
   (an:a≠0) (bn:b≠0) (ln:l≠0)
-  (wide:a.natDegree+b.natDegree+3*l.natDegree<3*(denominator a).natDegree) :
+  (wide:a.natDegree+b.natDegree+2*l.natDegree<3*(denominator a).natDegree) :
   op a κ (l*b^3)≠0:=by
  intro hn
  have flat:L κ (a^3*(l*b^3))=0:=by
@@ -147,7 +176,7 @@ theorem wide_op47 (κ a b l:K[X])
    _=_:=by rw[f];ring
  have mn:=mul_ne_zero (pow_ne_zero 3 an) (mul_ne_zero ln (pow_ne_zero 3 bn))
  have e:=inverse_delta κ _ _ _ mn flat prod
- exact wide_deg a b l c _ cn dn bn ln wide f
+ exact wide_deg a b l c _ cn dn bn ln wide f (reduced_coprime a an)
   (double_support κ (denominator a) (c*b*l^3) dn (reduced_coprime a an) e)
 namespace Square
 variable {s} (g:s.Square) (r:f.Rich)
@@ -202,7 +231,7 @@ theorem wp (i:Fin 2) :
  rw[←r.hl]
  linear_combination r.l^4*e
 theorem ab_small (A B W:K[X]) (e:W=A^4+Ndom*B^4)
-  (wd:W.natDegree≤668177) (bn:B≠0) :
+  (wd:W.natDegree≤689446) (bn:B≠0) :
   A≠0∧4*A.natDegree=2097152+4*B.natDegree:=by
  have d2:Ndom*B^4=W+A^4:=by
   rw[e,add_comm (A^4),add_assoc,CharTwo.add_self_eq_zero,add_zero]
@@ -246,7 +275,7 @@ namespace Parts
 variable {r} (p:Parts (s:=s) r)
 include g
 theorem degree_A (i:Fin 2) (an:p.A i≠0) :
-  2*2097152+4*(p.A i).natDegree≤2*g.t.natDegree+5582439:=by
+  2*2097152+4*(p.A i).natDegree≤2*g.t.natDegree+5593714:=by
  have E:=g.wp r i
  rw[p.eq,show Ndom^3*(p.A i^4+Ndom*p.B i^4)=
    (Ndom^2*Ndom)*p.A i^4+(Ndom*p.B i)^4 by ring] at E
@@ -267,8 +296,8 @@ theorem degree_A (i:Fin 2) (an:p.A i≠0) :
  have v:=g.mass.vd i
  omega
 theorem degree_B (i:Fin 2) (bn:p.B i≠0) :
-  4*(p.B i).natDegree+709017≤2*g.t.natDegree:=by
- have wd:(r.l*s.W i).natDegree≤668177:=by
+  4*(p.B i).natDegree+697742≤2*g.t.natDegree:=by
+ have wd:(r.l*s.W i).natDegree≤689446:=by
   have:=g.W60 r i
   exact natDegree_mul_le.trans (by omega)
  have h:=ab_small _ _ _ (p.eq i) wd bn
@@ -288,7 +317,7 @@ theorem pair_AB (i j:Fin 2):p.A i*p.B j=p.A j*p.B i:=by
   have b:=p.degree_B g y h
   have d:=natDegree_mul_le (p:=r.l*s.W x) (q:=p.B y^4)
   rw[natDegree_pow] at d
-  have a:(r.l*s.W x).natDegree≤668177:=by
+  have a:(r.l*s.W x).natDegree≤689446:=by
    have:=g.W60 r x
    exact natDegree_mul_le.trans (by omega)
   exact Or.inl (by omega)
@@ -588,7 +617,7 @@ theorem bbn (z:K) (hz:z∈S):l.p.bb z≠0:=by
  intro h
  have n:=mul_ne_zero (plane_ne (mul_ne_zero g.tn (ln (r:=r)))) v.input.Tn
  exact n (by rw[←b,h,map_zero])
-theorem bd (i:Fin 2):(l.p.B i).natDegree≤161571:=by
+theorem bd (i:Fin 2):(l.p.B i).natDegree≤166248:=by
  by_cases n:l.p.B i=0
  ·simp[n]
  have a:=l.p.degree_B g i n
@@ -610,7 +639,7 @@ theorem basis (z:K) (hz:z∈S) {D:KerD45Data} {σ:KerD45Syzygy D} (v:GRecord47 �
   (a:planeMap (l.p.aa z)=planeMap (g.t*r.l)*v.R)
   (b:planeMap (l.p.bb z)=planeMap (g.t*r.l)*v.T) :
   ∃m:Fin 2→ K[X],(∀i,l.p.A i=v.A.secondG v.B*m i) ∧
-   (∀i,l.p.B i=v.B.den*m i)∧(∀i,(m i).natDegree≤161571):=by
+   (∀i,l.p.B i=v.B.den*m i)∧(∀i,(m i).natDegree≤166248):=by
  let G:=v.A.secondG v.B
  let e:=v.B.den
  have eq:=l.ratio z v a b
@@ -647,7 +676,7 @@ structure Frame where
  G:K[X]
  e:K[X]
  m:Fin 2 → K[X]
- mdeg:∀ i,(m i).natDegree≤161571
+ mdeg:∀ i,(m i).natDegree≤166248
  ac:∀ i,l.p.A i=G*m i
  bc:∀ i,l.p.B i=e*m i
  gn:G≠0
@@ -655,7 +684,7 @@ structure Frame where
  gd:G.natDegree=524288+e.natDegree
  yn:G^4+Ndom*e^4≠0
  volume:∃ z∈S,3*(G^4+Ndom*e^4).natDegree+1048576+
-  2*(part m (C (z^q))).natDegree≤112550+2*g.t.natDegree ∧
+  2*(part m (C (z^q))).natDegree≤117000+2*g.t.natDegree ∧
   12*l.cap+4*peak49 f+6*(G^4+Ndom*e^4).natDegree+4194304+
   8*(part m (C (z^q))).natDegree≤4194303+8*g.t.natDegree+8*f.roots52.natDegree
 namespace Frame
@@ -671,18 +700,18 @@ theorem bz (z:K):l.p.bb z=j.e*j.mz z:=by
 theorem mz_ne (z:K) (hz:z∈S):j.mz z≠0:=by
  intro n
  exact l.bbn z hz (by rw[j.bz,n,mul_zero])
-theorem mz_deg (z:K):(j.mz z).natDegree≤161571:=by
+theorem mz_deg (z:K):(j.mz z).natDegree≤166248:=by
  simpa only [mz,pow_one] using part_deg j.mdeg (z^q) 1
 theorem mw (z:K) :
   r.l*s.wz z=j.ys*(j.mz z)^4:=by
  rw[l.p.split_w,j.az,j.bz,ys,mul_pow,mul_pow];ring
-theorem ed (hs:S.Nonempty):j.e.natDegree≤161571:=by
+theorem ed (hs:S.Nonempty):j.e.natDegree≤166248:=by
  obtain ⟨z,hz⟩:=hs
- have b:(l.p.bb z).natDegree≤161571:=by
+ have b:(l.p.bb z).natDegree≤166248:=by
   simpa only [Parts.bb,pow_one] using part_deg l.bd (z^q) 1
  rw[j.bz,natDegree_mul j.en (j.mz_ne z hz)] at b
  omega
-theorem ybound:j.ys.natDegree≤139760:=by
+theorem ybound:j.ys.natDegree≤144000:=by
  obtain ⟨_,_,cap,_⟩:=j.volume
  have td:=g.td
  unfold ys

@@ -309,7 +309,7 @@ theorem Q2_lower47 (S:KerD45Syzygy D):
  omega
 theorem residual_caps (S:KerD45Syzygy D) (κ E:K[X]) (kd:κ.natDegree≤0)
   (en:E≠0) (he:OpSite S κ=loc (highPlaneSites S)^4*E) (eh:3*D.n3≤E.natDegree)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤308790000+1209*D.n3):
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤309383000+1209*D.n3):
   Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
    (loc (off S)).natDegree (over47 S) E.natDegree ∧
   (E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
@@ -906,6 +906,7 @@ structure Twin {D:KerD45Data} (S:KerD45Syzygy D) where
    (loc (off S)).natDegree (over47 S) E.natDegree
  slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
    2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
+ width63:1000*(cost D:ℤ)+1276*((loc (low D)).natDegree:ℤ)≤309673000+1186*D.n3
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
 noncomputable def H:=loc (off S)^2*(D.gj 2*f.Δ*loc (low D)*f.B).derivative
@@ -982,10 +983,12 @@ structure Frame {D:KerD45Data} (S:KerD45Syzygy D) where
    (loc (off S)).natDegree (over47 S) E.natDegree
  slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
    2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
+ width63:1000*(cost D:ℤ)+1276*((loc (low D)).natDegree:ℤ)≤309673000+1186*D.n3
 theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤308790000+1209*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤309383000+1209*D.n3)
+  (sh63:1000*cost D+1276*(D.n0+D.n1)≤309673000+1186*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Frame S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -993,7 +996,7 @@ theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
  obtain ⟨cap,slack⟩:=residual_caps S κ E kd en oe eh sh
  obtain ⟨P,pn,pz,dp,rz,qz⟩:=syz_num S p q r p0 p2 q2 r2
  obtain ⟨B,bn,pe,bd,bh⟩:=split_num S P pn dp
- exact ⟨⟨_,κ,E,P,B,p,q,r,mn,md,mh,kd,en,oe,q2,p2,r2,pn,pz,rz,qz,bn,pe,bd,bh,cap,slack⟩⟩
+ exact ⟨⟨_,κ,E,P,B,p,q,r,mn,md,mh,kd,en,oe,q2,p2,r2,pn,pz,rz,qz,bn,pe,bd,bh,cap,slack,by rw[loc_deg,low_card];exact_mod_cast sh63⟩⟩
 namespace Frame
 variable {S:KerD45Syzygy D} (f:Frame S)
 noncomputable def H:=flatH (delta S) (loc (off S)) (D.gj 2) (loc (low D)) f.B
@@ -1134,7 +1137,7 @@ theorem high_lost (hh:C f.μ*D.gj 2*f.E=f.H^2):
  have hh':=congrArg natDegree hh
  rw[natDegree_mul (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero) f.en,natDegree_mul
   (C_ne_zero.mpr f.mn) D.g2_ne_zero,natDegree_C,natDegree_pow] at hh'
- have r:=f.cap.zeroG_large (a:=((D.gj 2).natDegree:ℤ)) (h:=(f.H.natDegree:ℤ))
+ have r:=f.cap.zeroG_large f.width63 (a:=((D.gj 2).natDegree:ℤ)) (h:=(f.H.natDegree:ℤ))
   (by exact_mod_cast (degABC D).1) f.slack (by omega) (by omega)
  norm_num[wY]
  omega

@@ -86,9 +86,9 @@ namespace Count
 section
 def height (d k:ℕ):ℕ:=
  if k<10776 then
-  (24201240000+550120000*d-1048575*k-2074800*(15776-k))/2+1
+  (24107740000+550120000*d-1048575*k-2065700*(15776-k))/2+1
  else
-  (24250000000+550120000*d-1048575*k-2084552*(15776-k))/2+1
+  (24250000000+550120000*d-1048575*k-2094152*(15776-k))/2+1
 def charge (d k:ℕ):ℤ:=(5250-free 2200 1050 k:ℕ)*(height d k:ℤ)
 def ant (a b c e:ℤ) (k:ℕ):ℤ:=
  let n:ℤ:=k
@@ -118,13 +118,13 @@ theorem total (d:ℕ) (lo:36≤ d):
   have e:5250-free 2200 1050 k=0:=by unfold free;omega
   simp[charge,e]
  let e:ℤ:=24250000002+550120000*(d:ℤ)
- let f:ℤ:=e-2084552*15776
- let g:ℤ:=24201240002+550120000*(d:ℤ)-2074800*15776
- have t1:=chunk d 4600 8800 5 (-23000) 1026225 g (by decide)
+ let f:ℤ:=e-2094152*15776
+ let g:ℤ:=24107740002+550120000*(d:ℤ)-2065700*15776
+ have t1:=chunk d 4600 8800 5 (-23000) 1017125 g (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g];split_ifs<;>omega)
- have t2:=chunk d 8800 10776 0 21000 1026225 g (by decide)
+ have t2:=chunk d 8800 10776 0 21000 1017125 g (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g];split_ifs<;>omega)
- have t4:=chunk d 10776 15776 0 21000 1035977 f (by decide)
+ have t4:=chunk d 10776 15776 0 21000 1045577 f (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,e,f];split_ifs<;>omega)
  have t3:=chunk d 15776 22338 0 21000 (-1048575) e (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,e];split_ifs<;>omega)
@@ -177,10 +177,10 @@ private theorem padAffine60 (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   omega
 theorem forcePad60 (a:ℕ) (al:a≤1050) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤5792) (nz:A≠0) (ad:A.natDegree≤338826)
+  (lo:36≤ d) (hi:d≤5792) (nz:A≠0) (ad:A.natDegree≤340684)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
-  (hd:W+15776*2097152≤24348200000+380000000+15776*13000+15776*U.card)
-  (hm:W+5000*2097152≤24248000000+380000000+5000*13000+5000*U.card)
+  (hd:W+15776*2097152≤24398000000+380000000+15776*13000+15776*U.card)
+  (hm:W+5000*2097152≤24200000000+380000000+5000*13000+5000*U.card)
   (low:1940000≤ U.card) (hiU:U.card≤2097152) (wc:W≤24250000000+130000000)
   (hw:w=1048575) (jh:j=22337) (hh:h=15776)
   (F:ContactPoly (Polynomial K)) (P:K→ K[X]) (t:K[X])
@@ -202,11 +202,11 @@ theorem forcePad60 (a:ℕ) (al:a≤1050) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
  have n:=Nat.mul_le_mul_left (15776-k) low
  unfold height
  split
- ·have e:=padAffine60 (15776-k) 5000 15776 U.card 2074800 W (24201240000+380000000)
+ ·have e:=padAffine60 (15776-k) 5000 15776 U.card 2065700 W (24107740000+380000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
-  rw[mul_comm _ 2074800] at e
+  rw[mul_comm _ 2065700] at e
   omega
- ·have e:=padAffine60 (15776-k) 0 5000 U.card 2084552 W (24250000000+380000000)
+ ·have e:=padAffine60 (15776-k) 0 5000 U.card 2094152 W (24250000000+380000000)
    (by omega) (by omega) (by simp only[zero_mul,zero_add,add_zero];clear * - wc;omega) (by linarith only[hm])
-  rw[mul_comm _ 2084552] at e
+  rw[mul_comm _ 2094152] at e
   omega

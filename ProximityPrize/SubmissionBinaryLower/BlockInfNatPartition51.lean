@@ -46,7 +46,7 @@ def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (lite:Bool) (V:Finset K) (o d β:ℕ
   β=1∧∀y∈V,(gap u y).natDegree=(p.r u.z).natDegree)) ∨
   (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u lite∧β=0 ∧
   ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
-theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5581700) {U:Finset K} {B:K→ K[X]}
+theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5583558) {U:Finset K} {B:K→ K[X]}
   (ok:∀y∈U,u.Admit B g y):
   ∃V⊆U,U.card≤ V.card+30000000∧∃o d β:ℕ,∃tax:K→ℕ,Plan51 u x lite V o d β tax:=by
  by_cases z:(p.r₀*p.r₁).derivative=0
@@ -72,7 +72,7 @@ variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5581700)
+theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5583558)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)
@@ -126,7 +126,7 @@ variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5581700)
+theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5583558)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)

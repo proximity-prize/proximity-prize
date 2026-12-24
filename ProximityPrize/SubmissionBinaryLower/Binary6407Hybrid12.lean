@@ -42,8 +42,8 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
   (hmatch: ∀ z∈Vs,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
   (hbad: ∀ z∈Vs,BadOn6407 u₀ u₁ (Az z))
   (m_j B_j H_j count_j:ℕ)
-  (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1853252 804675 1234040 m_j B_j H_j)
-  (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1853252 804675 1234040 B_j H_j≤count_j)
+  (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1853252 804675 1233960 m_j B_j H_j)
+  (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1853252 804675 1233960 B_j H_j≤count_j)
   (hB_j:B_j≤2*804675+1)
   (hlight:243900≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
        (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤243899):
@@ -92,7 +92,7 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
      BinaryIRSProfile.card_index,hΛcard]
    rcases hq₀ with rfl | rfl
    ·have hsh:=P64Shorten.card_filter_subset_le BinaryIRSProfile.domain u₀ u₁ Λs wY A
-     1853252 804675 1234040 m_j B_j H_j hn' (by norm_num[wY,hΛcard]) (by norm_num[A,hΛcard])
+     1853252 804675 1233960 m_j B_j H_j hn' (by norm_num[wY,hΛcard]) (by norm_num[A,hΛcard])
      hcert (by norm_num) (by norm_num) (by norm_num) hB_j Vs P Az hP hcard
      (fun z hz i hi=> by simpa using (hmatch z hz i).mp hi) hbad
     exact_mod_cast hsh.trans hcnt
@@ -110,7 +110,7 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
      obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hw
      exact ⟨by simpa [sq,hsqrt_sq] using hz,by simp[sq,sqrtF_sq]⟩
     have hsh:=P64Shorten.card_filter_subset_le BinaryIRSProfile.domain u₀ u₁ Λs wY A
-     1853252 804675 1234040 m_j B_j H_j hn' (by norm_num[wY,hΛcard]) (by norm_num[A,hΛcard])
+     1853252 804675 1233960 m_j B_j H_j hn' (by norm_num[wY,hΛcard]) (by norm_num[A,hΛcard])
      hcert (by norm_num) (by norm_num) (by norm_num) hB_j Vs' P' Az'
      (fun w hw=> hP _ (hmem_sq w hw).1)
      (fun w hw=> hcard _ (hmem_sq w hw).1)
@@ -145,13 +145,13 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
   have hcompl:(Finset.univ \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤N:=by
    have:Fintype.card Idx=N:=BinaryIRSProfile.card_index
    rw[← this];exact Finset.card_le_univ _
-  have hlow: ∀ z∈Vs,1234041≤(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
+  have hlow: ∀ z∈Vs,1233961≤(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
    intro z hz
    have h1:=Finset.le_card_sdiff (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R) (Az z)
    have h2:=hcard z hz
    dsimp only[A] at h2
    omega
-  have hsum:Vs.card*1234041 ≤ ∑ z∈Vs,(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
+  have hsum:Vs.card*1233961 ≤ ∑ z∈Vs,(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
    rw[← smul_eq_mul,← Finset.sum_const]
    exact Finset.sum_le_sum hlow
   have hN:N=2097152:=rfl
@@ -2188,8 +2188,8 @@ theorem hybrid_p64_card_le
    (wd Φ wY:ℤ)-(∑ i∈Az z,(lineOrd Φ (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ)) +
     (2*m:ℤ)*((Az z).card-(A:ℤ))≤Δ_max)
   (m_j B_j H_j count_j:ℕ)
-  (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1853252 804675 1234040 m_j B_j H_j)
-  (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1853252 804675 1234040 B_j H_j≤count_j)
+  (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1853252 804675 1233960 m_j B_j H_j)
+  (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1853252 804675 1233960 B_j H_j≤count_j)
   (hB_j:B_j≤2*804675+1)
   (h₀ q_aux slack P₀ M₀ N_eff:ℕ)
   (hh₀:1≤h₀) (hq_aux:1≤q_aux) (hM0pos:0<M₀)

@@ -1176,7 +1176,7 @@ theorem row_e (r:Cell .lg o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  have r54:=r.hh
  subst zd
  clear * - r0 r11 r12 r17 r23 r25 r27 r29 r3 r30 r32 r34 r38 r39 r44 r45 r48 r49 r5 r51 r52 r53 r54 r6 r7 r8 r9
- grind (liaSteps:=78000) (splits:=44) -ring
+ grind (liaSteps:=79200) (splits:=44) -ring
 end
 section
 theorem row_p (r:Cell .np o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w):

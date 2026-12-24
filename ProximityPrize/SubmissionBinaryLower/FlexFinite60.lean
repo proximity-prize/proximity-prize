@@ -54,7 +54,7 @@ theorem finiteOne60
   (x:L) (hx:¬token D (some x)=1)
   (c:ℝ) (hc:c=0∨c=1∧(μ (D.gj 2)).eval x=0∧∃j:I,point j=x∧D.k j=1∧T.eval (BinaryIRSProfile.domain j)≠0):
   t.excess60 (some x)+c≤(if x∈lowSet D then lowBase60 t.tier.e else 0)+
-   (40*(ordK(x,U):ℝ)+58*ordK(x,T)+23*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
+   (40*(ordK(x,U):ℝ)+50*ordK(x,T)+23*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
   by_cases hx':∃j:I,point j=x∧D.k j=1∧T.eval (BinaryIRSProfile.domain j)≠0
   ·obtain ⟨j,rfl,hj,cl⟩:=hx'
    have hj':point j∈lowSet D:=Finset.mem_image.mpr
@@ -112,10 +112,10 @@ theorem finiteOne60
   have dc:0≤(if x∈lowSet D then lowBase60 t.tier.e else 0):=by
    unfold lowBase60;split_ifs<;>norm_num
   refine pay.trans (le_trans ?_ (le_add_of_nonneg_left dc))
-  change (if t.tier.e=13 then 33 else 40)*(d:ℝ)+87/5*ordK(x,T)≤_
+  change (if t.tier.e=13 then 30 else 30)*(d:ℝ)+19*ordK(x,T)≤_
   have b':3*(d:ℝ)≤3*ordK(x,U)+3*ordK(x,T)+ordK(x,m.q):=by exact_mod_cast b
   unfold unit60
-  split_ifs<;>linarith only[b',Nat.cast_nonneg (α:=ℝ) (ordK(x,U)),
+  split_ifs<;>linarith only[b',Nat.cast_nonneg (α:=ℝ) d,Nat.cast_nonneg (α:=ℝ) (ordK(x,U)),
     Nat.cast_nonneg (α:=ℝ) (ordK(x,r)),Nat.cast_nonneg (α:=ℝ) (ordK(x,T))]
 theorem unmarkedSplit60 :
   (∑x∈(places t.W).filter (fun x=>¬token D x=1),t.excess60 x)=

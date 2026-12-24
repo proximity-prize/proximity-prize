@@ -29,12 +29,12 @@ theorem product (r:Quad g h x y u z) (en:Bool)
   rw[←ord_mul t rn tn]
   exact rational_derivative_lower_order t (mul_ne_zero rn tn) dn
  cases en
- ·refine ⟨.np,_,1,⟨rfl,dn,one_ne_zero,cap,by simp[Tag.limit,spatialDegree],?_⟩⟩
+ ·refine ⟨.np,_,1,plain63 (by simp),⟨rfl,dn,one_ne_zero,cap,by simp[Tag.limit,spatialDegree],?_⟩⟩
   intro t;exact ⟨by simp[Tag.zero],trivial,fun _=>lo t,by simp⟩
  by_cases du:∂ u=0
- ·refine ⟨.pb,_,1,⟨rfl,dn,one_ne_zero,cap,by simp[Tag.limit,spatialDegree],?_⟩⟩
+ ·refine ⟨.pb,_,1,plain63 (by simp),⟨rfl,dn,one_ne_zero,cap,by simp[Tag.limit,spatialDegree],?_⟩⟩
   intro t;exact ⟨fun _=>lo t,flat_order r.un du t,by simp,by simp⟩
- refine ⟨.pa,_,_,⟨rfl,dn,div_ne_zero du r.un,cap,dlmax _ r.un du,?_⟩⟩
+ refine ⟨.pa,_,_,plain63 (by simp),⟨rfl,dn,div_ne_zero du r.un,cap,dlmax _ r.un du,?_⟩⟩
  intro t
  obtain ⟨a,b,c⟩:=r.uLow (r.here t) du
  exact ⟨fun _=>lo t,⟨a,b,c⟩,by simp,by simp⟩
@@ -57,9 +57,9 @@ theorem bothActive (r:Quad g h x y u z) (en:Bool)
    obtain ⟨b,c⟩:=r.mixG (r.here t) mf ng
    exact ⟨a,b,c⟩
   cases en
-  ·refine ⟨.nr,_,1,⟨rfl,ng,one_ne_zero,gc,by simp[Tag.limit,spatialDegree],?_⟩⟩
+  ·refine ⟨.nr,_,1,plain63 (by simp),⟨rfl,ng,one_ne_zero,gc,by simp[Tag.limit,spatialDegree],?_⟩⟩
    intro t;exact ⟨by simp[Tag.zero],⟨ph t,low t⟩,by simp,fun _=>hg t⟩
-  refine ⟨.qb,_,1,⟨rfl,ng,one_ne_zero,gc,by simp[Tag.limit,spatialDegree],?_⟩⟩
+  refine ⟨.qb,_,1,plain63 (by simp),⟨rfl,ng,one_ne_zero,gc,by simp[Tag.limit,spatialDegree],?_⟩⟩
   intro t;exact ⟨fun _=>⟨pn t,hg t⟩,⟨ph t,low t⟩,by simp,by simp⟩
  have mu:dl (x*u)≠0:=(r.hf dh) ▸ mf
  have uc:=dlmax _ (mul_ne_zero r.xn r.un) (mt (dlzero (mul_ne_zero r.xn r.un)).mpr mu)
@@ -69,9 +69,9 @@ theorem bothActive (r:Quad g h x y u z) (en:Bool)
   rw[←r.hf dh]
   exact r.mixLow (r.here t) mf
  cases en
- ·refine ⟨.nq,1,dl (x*u),⟨rfl,one_ne_zero,mu,by simp[Tag.route,Route.cap,spatialDegree],uc,?_⟩⟩
+ ·refine ⟨.nq,1,dl (x*u),plain63 (by simp),⟨rfl,one_ne_zero,mu,by simp[Tag.route,Route.cap,spatialDegree],uc,?_⟩⟩
   intro t;exact ⟨by simp[Tag.zero],⟨ph t,low t⟩,by simp,by simp⟩
- refine ⟨.qa,_,dl (x*u),⟨rfl,ng,mu,gc,uc,?_⟩⟩
+ refine ⟨.qa,_,dl (x*u),plain63 (by simp),⟨rfl,ng,mu,gc,uc,?_⟩⟩
  intro t;exact ⟨fun _=>⟨pn t,hg t⟩,⟨ph t,low t⟩,by simp,by simp⟩
 theorem pure (r:Quad g h x y u z)
  (dg:∂ g=0) (dh:∂ h=0) (dx:∂ x≠0) (en:Bool):
@@ -84,12 +84,12 @@ theorem pure (r:Quad g h x y u z)
   have mn:mix g h x u≠0:=by rw[r.hf dh,eq,r.xy];exact div_ne_zero (div_ne_zero dx r.xn) r.yn
   have mu:dl (x*u)≠0:=(r.hf dh) ▸ mn
   have t0:=dlmax _ (mul_ne_zero r.xn r.un) (mt (dlzero (mul_ne_zero r.xn r.un)).mpr mu)
-  refine ⟨.nq,1,dl (x*u),⟨rfl,one_ne_zero,mu,by simp[Tag.route,Route.cap,spatialDegree],t0,?_⟩⟩
+  refine ⟨.nq,1,dl (x*u),plain63 (by simp),⟨rfl,one_ne_zero,mu,by simp[Tag.route,Route.cap,spatialDegree],t0,?_⟩⟩
   intro t
   refine ⟨by simp[Tag.zero],⟨flat_order r.hn dh t,(lowL ((r.here t).ax.prod (r.here t).au)).low mu,?_⟩,by simp,by simp⟩
   rw[←r.hf dh]
   exact r.mixLow (r.here t) mn
- refine ⟨.lg,dl y,1,⟨rfl,nz,one_ne_zero,yl,by simp[Tag.limit,spatialDegree],?_⟩⟩
+ refine ⟨.lg,dl y,1,plain63 (by simp),⟨rfl,nz,one_ne_zero,yl,by simp[Tag.limit,spatialDegree],?_⟩⟩
  intro t
  obtain ⟨a,b⟩:=r.yLow (r.here t) yn
  have eq:=flat_order r.gn dg t

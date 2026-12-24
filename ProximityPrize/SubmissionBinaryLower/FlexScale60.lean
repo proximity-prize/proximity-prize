@@ -5,9 +5,9 @@ set_option maxRecDepth 6300
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 theorem scale60 (z η n w H G q p N A r budget:ℝ)
-  (zl:13/2≤ z) (zu:z≤9) (hl:2≤ η) (nn:70000000≤ n) (wl:0≤ w) (hlH:0≤ H)
-  (hu:H≤4540000) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
-  (al:0≤ A) (au:A≤1477940) (ru:r≤5700)
+  (zl:13/2≤ z) (zu:z≤46/5) (hl:2≤ η) (nn:70000000≤ n) (wl:0≤ w) (hlH:0≤ H)
+  (hu:H≤4542000) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
+  (al:0≤ A) (au:A≤1477860) (ru:r≤5710)
   (ql:0≤ q) (qu:q≤ n*r) (pn:n*A≤ p)
   (ineq:6*(z/n)*(n*H+4*q)+6*(z/n)*η*p-
   3*(z/n)^2*(3*(n*H+4*q)+2*n*G+2*p+n*N+(n-1)*(n*w+2*q))≤ budget):
@@ -29,7 +29,7 @@ theorem scale60 (z η n w H G q p N A r budget:ℝ)
    budget+3*z^2/n*(3*(H+4*r)+2*G+2*A+N):=by
   field_simp at aux ⊢
   linarith only[aux]
- have dc:3*z^2/n≤243/70000000:=(div_le_iff₀ n0).mpr (by
+ have dc:3*z^2/n≤254/70000000:=(div_le_iff₀ n0).mpr (by
    linarith only[nn,mul_self_le_mul_self z0 zu])
  have dm:=mul_le_mul_of_nonneg_right dc (show 0≤3*(H+4*r)+2*G+2*A+N by positivity)
  have qz:=mul_nonneg (mul_nonneg z0 (show 0≤ z-4 by linarith)) (sub_nonneg.mpr qr)
@@ -100,9 +100,9 @@ theorem excessSum60:
   apply sub_le_sub
   ·exact sub_le_sub le_rfl t.totalRes
   ·exact mul_le_mul_of_nonneg_left t.totalMetricW (by positivity)
-theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1477940)
+theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1477860)
  (cnt:(Fintype.card (↥t.labels):ℝ)*ax≤massK t.W (wage t.P t.Q (target D) (marksLow D T)))
- (width:b+T.natDegree≤5700) (hht:H₀≤4540000)
+ (width:b+T.natDegree≤5710) (hht:H₀≤4542000)
  (bound:(∑x∈places t.W,t.excess60 x)≤budget):
  let w:ℝ:=W₀
  let ht:ℝ:=H₀

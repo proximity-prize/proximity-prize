@@ -37,8 +37,8 @@ variable {U U₀:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss ℓ:ℕ}
 variable (a:Graph47 D U P S r t u g ix loss)
 include a in
 theorem intake_lower60 {j:K} (hj:j∈U) (δ:ℕ)
- (many:1477940≤(fitsProjective47 D (P j) (S j*t) t \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D t):
- 2*(4*1048575+cost D)+4*1477940+8*(S j*t).natDegree ≤
+ (many:1477860≤(fitsProjective47 D (P j) (S j*t) t \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D t):
+ 2*(4*1048575+cost D)+4*1477860+8*(S j*t).natDegree ≤
     intake60 D (4*1048575+cost D+δ) (Graph47.strip44 D r t) (P j) (S j*t)+
     2*(4*r.natDegree+u.natDegree+5*t.natDegree)+4*(ℓ+Tloss47 D t)+2*D.n1:=by
  let W:=Graph47.strip44 D r t
@@ -67,8 +67,8 @@ theorem intake_lower60 {j:K} (hj:j∈U) (δ:ℕ)
   exact Finset.sum_le_sum_of_subset (Finset.subset_univ _)
  have p₁:=Finset.sum_le_sum p
  rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const,smul_eq_mul] at p₁
- change 1477940≤F.card+ℓ+Tloss47 D t at many
- have fee:4*1477940≤(∑v∈W,B v)+4*(ℓ+Tloss47 D t)+2*D.n1:=by omega
+ change 1477860≤F.card+ℓ+Tloss47 D t at many
+ have fee:4*1477860≤(∑v∈W,B v)+4*(ℓ+Tloss47 D t)+2*D.n1:=by omega
  have deg:=natDegree_le_of_dvd a.gt a.tn
  have db:(∑v∈W,r51 D (P j) (S j*t) v)+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree)=
     (liftH D (P j) (S j*t)).natDegree:=a.strip_debit44 hj

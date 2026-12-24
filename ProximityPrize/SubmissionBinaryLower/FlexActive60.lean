@@ -13,24 +13,24 @@ theorem toll50 (t n m v e b u z i a J:ℤ)
   (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
   (big:2097163+11*v≤ 7*t+8*(n+m))
-  (small:1000*t+1310*(2*n+m)≤ 309523000+1195*v)
+  (small:1000*t+1310*(2*n+m)≤ 310069000+1197*v)
   (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m))
   (τ c:ℤ) (de:τ+4*z+4*i+a≤t) (ec:e≤c)
-  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<286439000000)
-  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<286315000000):
+  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<287018000000)
+  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<286894000000):
   z≤3600 ∧ (∀B:ℤ,0≤ B →
-   30894121000000+121333500*v≤100000000*t+140534000*n+129877100*m+410347000*z+
-    176830000*i+81673*B → 352*(n+m+v+e)≤352*297900+B+8800*z) ∧
+   30954121000000+121333500*v≤100000000*t+140534000*n+129877100*m+410347000*z+
+    176830000*i+81673*B → 352*(n+m+v+e)≤352*295850+B+8800*z) ∧
   (8800*z≤36500000 ∨
-   2200*(t+4*n+2*m)+8800*z≤2200*(239520+2*v)+196000000) ∧
-  30894121000000+121333500*v+2206600000+300263000*b+1+81673*(8800*z) ≤
+   2200*(t+4*n+2*m)+8800*z≤2200*(239280+2*v)+196000000) ∧
+  30954121000000+121333500*v+2206600000+300263000*b+1+81673*(8800*z) ≤
    100000000*t+140534000*n+129877100*m+148449000*z+81673*36500000 ∧
-  9176*1477940+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+5250*b+
+  9176*1477860+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+5250*b+
    2200*(4194300+t)≤24380000000 ∧
-  9176*1477940+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+5250*b+
-   2200*(4194300+t)+5000*(n+m+v)≤24628000000+5000*13000 ∧
-  9176*1477940+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+5250*b+
-   2200*(4194300+t)+15776*(n+m+v)≤24728200000+15776*13000:=by
+  9176*1477860+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+5250*b+
+   2200*(4194300+t)+5000*(n+m+v)≤24580000000+5000*13000 ∧
+  9176*1477860+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+5250*b+
+   2200*(4194300+t)+15776*(n+m+v)≤24778000000+15776*13000:=by
  refine ⟨by linarith,?_,?_,?_,?_,?_,?_⟩
  ·intro B bp hp
   linarith
@@ -181,27 +181,31 @@ open AlphaTerminalLog6430
 open B6407H16Total (nativeExceptional)
 open B6430StrongFourthGates.Motion48 (Pressure)
 theorem limits49 (t n m v e b u z i a J:ℤ)
+  (width:1000*t+1289*(n+m)≤309383000+1209*v)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
   (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
   (big:2097163+11*v≤ 7*t+8*(n+m))
-  (small:1000*t+1310*(2*n+m)≤ 309523000+1195*v)
+  (small:1000*t+1310*(2*n+m)≤ 310069000+1197*v)
   (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m)):
-  n+m+v≤59398∧3*(b+z+i)+2*(n+z)≤22120∧100*b+150*z≤579125∧n+z≤6721:=by
+  n+m+v≤62665∧3*(b+z+i)+2*(n+z)≤22120∧100*b+150*z≤579125∧n+z≤7091:=by
  refine ⟨?_,?_,?_,?_⟩<;>linarith
 theorem active60 (unpaid:AbInput47 s) (tp:TInput47 D t)
   (r U:K[X]) (i:ℕ) (jG:Tloss47 D t≤(EuclideanDomain.gcd t (D.gj 0)).natDegree)
   (H:JetRoof48 D i)
   (cap:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1)):
-  D.n0+D.n1+D.n3≤57856 ∧
+  D.n0+D.n1+D.n3≤61483 ∧
   3*(r.natDegree+t.natDegree+i)+2*(D.n0+t.natDegree)≤22120 ∧
-  (100*r.natDegree+150*t.natDegree≤579125∧t.natDegree≤3600)∧D.n0+t.natDegree≤6721 ∧
+  (100*r.natDegree+150*t.natDegree≤579125∧t.natDegree≤3600)∧D.n0+t.natDegree≤7091 ∧
   Bound51 D t r.natDegree i true:=by
  have ct:=unpaid.all60.2.1
- obtain ⟨_,_,bad,high,short,_,tail⟩:=unpaid
+ obtain ⟨fr,_,bad,high,short,_,_,tail⟩:=unpaid
+ have wd:=fr.cap.short
+ rw[loc_deg,low_card] at wd
+ unfold cost wY at wd
  have bonus:1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+
-   1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ)<286439000000:=by
+   1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ)<287018000000:=by
   by_contra! paid
   apply bad
   unfold CrossObjective6430
@@ -218,10 +222,11 @@ theorem active60 (unpaid:AbInput47 s) (tp:TInput47 D t)
  unfold cost at high short cap
  rw[show wY=1048575 from rfl] at high short lo cap
  have hi:2097163+11*(D.n3:ℤ)≤7*((D.W_F:ℤ)-5242874)+8*((D.n0:ℤ)+D.n1):=by clear * - high lo;lia
- have sh:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+D.n1)≤309523000+1195*(D.n3:ℤ):=by clear * - short lo;lia
+ have sh:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+D.n1)≤310069000+1197*(D.n3:ℤ):=by clear * - short lo;lia
  have cp:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)≤7*((D.W_F:ℤ)-5242874)-2097166+8*((D.n0:ℤ)+D.n1):=by clear * - cap lo jG;lia
  obtain ⟨_,rm,sm,few⟩:=limits49 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (nativeExceptional D) r.natDegree U.natDegree t.natDegree i (HeightSlack47 D i) (Tloss47 D t)
+  (by clear * - wd lo;omega)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by exact_mod_cast jn) (by exact_mod_cast jt)

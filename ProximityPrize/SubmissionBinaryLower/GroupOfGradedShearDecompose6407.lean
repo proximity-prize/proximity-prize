@@ -285,13 +285,14 @@ structure Geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
   (∀ i,d.D.k i≤3) → B6407NativePlace.FourthForm47 d.D
  plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<501249
  plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<501249
- middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤320399000+1051*count f.k 3
- short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤309523000+1195*count f.k 3
- short41b:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤308790000+1209*count f.k 3
- tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤311605000+1142*count f.k 3
+ middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤321266000+1052*count f.k 3
+ short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤310069000+1197*count f.k 3
+ short41b:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤309383000+1209*count f.k 3
+ short63:1000*(f.WF-5242874)+1276*(2*count f.k 0+count f.k 1)≤309673000+1186*count f.k 3
+ tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312186000+1144*count f.k 3
  height:(f.WF-5242874)+(count f.k 0+count f.k 1)<524288
  ramification:5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
- plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤582570
+ plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤586476
 def DerivativeGate {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop :=
  3*(f.WF-5242874)+4*(count f.k 0+count f.k 1)<1048576+2*count f.k 3
 end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
@@ -1240,24 +1241,30 @@ theorem NativePureSquareData.root_degree_lower6430 {D:KerD45Data} {S:KerD45Syzyg
   (r2:r^2=(D.gj 1*D.gj 0).derivative) (small:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-  -(D.n0:ℤ)≤ spatialDegree data.rootK:=by
+  ((nativeExceptionalTwoSites D).card:ℤ)-(D.n0:ℤ)≤ spatialDegree data.rootK:=by
  let K₀:=extend jK data.rootK
  let dom:=(Finset.univ:Finset I).map nativeDomainEmbedding
  let support:=(ratModel K₀).num.roots.toFinset∪(ratModel K₀).denom.roots.toFinset
  let all:=dom∪support
- have original (i:I) : -(if D.k i=0 then (1:ℤ) else 0)≤ord (nativeDomainEmbedding i) K₀:=by
+ have original (i:I) : (if D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0 then (1:ℤ) else 0)-(if D.k i=0 then (1:ℤ) else 0)≤ord (nativeDomainEmbedding i) K₀:=by
   have e:=native_pure_square_original_charge data bn qn p2 q2 r2 i (small i) (primitive i)
   change _≤ord (jK (BinaryIRSProfile.domain i)) (extend jK data.rootK)
   rw[ord_extend jK _ _ data.rootK_ne]
   dsimp only at e
   unfold pureSquareSiteAllowance at e
+  by_cases ht:D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0
+  · have two:=ht.1
+    have pos:= (rootMultiplicity_pos D.g2_ne_zero).mpr (show IsRoot (D.gj 2) (BinaryIRSProfile.domain i) from ht.2)
+    rw[if_pos ht]
+    split_ifs at e ⊢<;>omega
+  rw[if_neg ht]
   split_ifs at e ⊢<;>omega
- have sumOrig : -(D.n0:ℤ)≤∑ x∈dom,ord x K₀:=by
-  have iden:(∑ i:I,-(if D.k i=0 then (1:ℤ) else 0))= -(D.n0:ℤ):=by
-   simp only[Finset.sum_neg_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
-    Finset.sum_const,nsmul_eq_mul,mul_one]
-   unfold n0
-   ring
+ have sumOrig : ((nativeExceptionalTwoSites D).card:ℤ)-(D.n0:ℤ)≤∑ x∈dom,ord x K₀:=by
+  have iden:(∑ i:I,((if D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0 then (1:ℤ) else 0)-(if D.k i=0 then (1:ℤ) else 0)))=((nativeExceptionalTwoSites D).card:ℤ)-(D.n0:ℤ):=by
+   unfold n0 nativeExceptionalTwoSites
+   rw[Finset.sum_sub_distrib]
+   rw[←Finset.sum_filter,←Finset.sum_filter]
+   simp only[Finset.sum_const,nsmul_eq_mul,mul_one]
   unfold dom
   rw[Finset.sum_map,←iden]
   exact Finset.sum_le_sum (fun i _ => original i)

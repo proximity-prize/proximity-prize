@@ -249,8 +249,8 @@ def UnitRows54 (x:ℕ→ℚ) (z db dt back δ:ℚ):Prop:=
  (wall1RowIII x∧lossEven72 x∧EvenProof53 x z db dt back δ)
 /-  The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_move_reduction47 (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:∀data:A.TerminalData B r,TSupport51 data cut pole T₀) (input:NativeInputs A r) (zero:A.secondPhi B=0)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309523000+1195*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤311605000+1142*(D.n3:ℤ)) :
+  (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310069000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312186000+1144*(D.n3:ℤ)) :
   terminalPrices (terminalCoordinates A B r)
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨
    (let x:=terminalCoordinates A B r
@@ -263,13 +263,13 @@ theorem terminal_move_reduction47 (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1310*(2*x 4+x 5)≤309523000+1195*x 6:=by
+        1000*x 1+1310*(2*x 4+x 5)≤310069000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤311605000+1142*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤312186000+1144*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
@@ -923,8 +923,8 @@ theorem move_fit47 {s:KerD45Syzygy D} (h:GInput47 s) :
   ∃ (u v w:K[X]) (R T:RatK) (A:NativeAlphaData s u v R T)
    (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q),
    NativeInputs A w ∧
-   1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309523000+1195*(D.n3:ℤ) ∧
-   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤311605000+1142*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310069000+1197*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312186000+1144*(D.n3:ℤ) ∧
    ¬CrossObjective6430 D∧A.secondPhi B=0∧Nonempty (A.TerminalData B w):=by
  obtain ⟨u,v,w,R,T,A,B,input,On,gate,short39,tight42,bad,zero,_⟩:=h
  exact ⟨u,v,w,R,T,A,B,input,short39,tight42,bad,zero,

@@ -26,7 +26,7 @@ theorem Bench.five60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
   (y:I→ FractionRing L[X]) (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
-  scope60 h B e P Q a p g≤5:=by
+  scope60 h B e P Q a p g≤6:=by
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
  by_cases gh:1<g
  ·have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by

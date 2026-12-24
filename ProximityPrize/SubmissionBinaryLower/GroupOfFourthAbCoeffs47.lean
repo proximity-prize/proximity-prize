@@ -168,7 +168,7 @@ theorem finite_common47 (W:Finset K) (sub:W⊆S) (hs:85≤ W.card)
   ∃ B:K[X],B≠0∧(∀z∈S,B∣f.b z) ∧
    ∀z∈W,∀x:F,0< v4 i x T → v4 i x (f.b z)≤ v4 i x B:=by
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (show 0< W.card by omega)
- let B:=EuclideanDomain.gcd (f.b y) (T^338826)
+ let B:=EuclideanDomain.gcd (f.b y) (T^340684)
  have byn:=bn y (sub hy)
  have n:B≠0:=fun h=> byn (EuclideanDomain.gcd_eq_zero_iff.mp h).1
  have dv:B∣f.b y:=EuclideanDomain.gcd_dvd_left _ _
@@ -179,7 +179,7 @@ theorem finite_common47 (W:Finset K) (sub:W⊆S) (hs:85≤ W.card)
   by_cases h:0< v4 i x T
   ·rw[same z hz y hy x h]
    exact vdvd i x byn dv
-  have d:B∣T^338826:=EuclideanDomain.gcd_dvd_right _ _
+  have d:B∣T^340684:=EuclideanDomain.gcd_dvd_right _ _
   have a:=vdvd i x (pow_ne_zero _ tn) d
   rw[vpow i x tn] at a
   have:=vnn i x (f.b z)
@@ -194,9 +194,9 @@ theorem finite_common47 (W:Finset K) (sub:W⊆S) (hs:85≤ W.card)
  rw[same z hz y hy x h]
  have bd:=(vmax47 i x _ byn).trans (Int.ofNat_le.mpr (f.bd y (sub hy)))
  have g:At4 i x B (v4 i x (f.b y)):=by
-  rw[show B=_ from EuclideanDomain.gcd_eq_gcd_ab (f.b y) (T^338826)]
+  rw[show B=_ from EuclideanDomain.gcd_eq_gcd_ab (f.b y) (T^340684)]
   exact (((a4 i x _).mul (a40 i x _)).weaken (by omega)).add
-   ((((a4 i x T).pow 338826).mul (a40 i x _)).weaken (by omega))
+   ((((a4 i x T).pow 340684).mul (a40 i x _)).weaken (by omega))
  exact g n
 end
 section
@@ -211,7 +211,7 @@ private theorem ab_det49 {d:K[X]} (A:Matrix (Fin 4) (Fin 4) K[X])
  have kin:=st _ (hz 0)
  have kl:r.l.natDegree≤κ:=by omega
  let L:=r.l.natDegree
- have ll:L≤57856:=(data _ (hz 0)).acaps.2.1
+ have ll:L≤61483:=(data _ (hz 0)).acaps.2.1
  let B:Fin 4 → K[X]:=fun i => f.c (z i)
  let W:Fin 4 → ℕ := ![κ-L,κ-L,κ,κ]
  have hn:=congrArg natDegree r.hl
@@ -290,7 +290,7 @@ include g in
 theorem trimCaps47 (data:∀z∈S,AbRow g p z) (κ:ℕ) (st:∀z,∀h:z∈S,cost (data z h).D+r.l.natDegree=κ) (U:Finset K) (sub:U⊆S) (hs:9000000000≤ U.card)
   (det:g.DetCovered U) (nf:¬(f.restrict sub).Dependent)
   (B:K[X]) (bn:B≠0) (bd:∀M:Matrix (Fin 4) (Fin 4) K[X],(∀i,∃z∈U,M i=f.row z) → g.t^2*B∣M.det) :
-  2*(g.t.natDegree+r.l.natDegree)+B.natDegree≤4*κ∧B.natDegree≤309274 ∧
+  2*(g.t.natDegree+r.l.natDegree)+B.natDegree≤4*κ∧B.natDegree≤314158 ∧
   (∀ i,(B*s.V i).natDegree+2*r.l.natDegree≤(4194300+4*κ)) ∧
   ∀z:K,2*(g.nz z).natDegree+B.natDegree+2*r.l.natDegree≤(2097148+4*κ):=by
  obtain ⟨A,an,row⟩:=(f.restrict sub).select_rows nf
@@ -363,7 +363,7 @@ theorem adegree48 (i:Fin 2) (an:p.A i≠0) :
  omega
 theorem bdegree48 (i:Fin 2) (bn:p.B i≠0) :
   4*(p.B i).natDegree+2097156+B.natDegree≤2*(g.t.natDegree+r.l.natDegree)+4*κ:=by
- have wd:(r.l*s.W i).natDegree≤668177:=by
+ have wd:(r.l*s.W i).natDegree≤689446:=by
   have:=g.W60 r i
   exact natDegree_mul_le.trans (by omega)
  have h:=ab_small _ _ _ (p.eq i) wd bn
@@ -414,7 +414,7 @@ structure Batch (g:s.Square) (p:Parts (s:=s) r) (i:K→+*F) where
  orders:∀z,∀h:z∈W,∀w,∀hw:w∈W,(row z h).D.k=(row w hw).D.k
  sameκ:∀z,∀h:z∈W,cost (row z h).D+r.l.natDegree=κ
  cap:2*(g.t.natDegree+r.l.natDegree)+B.natDegree≤4*κ
- bc:B.natDegree≤309274
+ bc:B.natDegree≤314158
  vd:∀ i,(B*s.V i).natDegree+2*r.l.natDegree≤4194300+4*κ
  ud:∀z:K,2*(g.nz z).natDegree+B.natDegree+2*r.l.natDegree≤2097148+4*κ
  extra60:∀z,∀hz:z∈W,∀x:F,0<v4 i x T →
@@ -483,9 +483,9 @@ theorem ue {z:K} (h:z∈b.W):b.u z=(b.row z h).u b.k:=dif_pos h
 theorem βe {z:K} (h:z∈b.W):b.β z=(b.row z h).β:=dif_pos h
 theorem me {z:K} (h:z∈b.W):b.m z=(b.row z h).m:=dif_pos h
 theorem ae {z:K} (h:z∈b.W):b.A z=(b.row z h).A:=dif_pos h
-theorem udg {z:K} (h:z∈b.W):(b.u z).natDegree≤103431:=by
+theorem udg {z:K} (h:z∈b.W):(b.u z).natDegree≤104782:=by
  rw[b.ue h];exact ((b.row z h).bcaps b.k).1
-theorem βdg {z:K} (h:z∈b.W):(b.β z).natDegree≤103431:=by
+theorem βdg {z:K} (h:z∈b.W):(b.β z).natDegree≤104782:=by
  rw[b.βe h];exact ((b.row z h).bcaps b.k).2.1
 theorem βn {z:K} (h:z∈b.W):b.β z≠0:=by rw[b.βe h];exact (b.row z h).bn
 theorem mn {z:K} (h:z∈b.W):b.m z≠0:=by rw[b.me h];exact (b.row z h).mn
@@ -503,6 +503,8 @@ theorem meas (z:K) (hz:z∈b.W) :
  have st:cost v.D+r.l.natDegree=b.κ:=b.sameκ z hz
  have raw:=v.w.cap.raw
  have sh:=v.w.cap.short
+ have s63:=v.w.width63
+ rw[←v.lh] at s63
  have sy:=v.w.cap.syz
  have high:=v.w.cap.high
  have wt:=v.w.weight50
@@ -530,7 +532,7 @@ theorem meas (z:K) (hz:z∈b.W) :
    change ((v.D.W_F+1-5242875:ℕ):ℤ)=(v.D.W_F:ℤ)-5242874
    omega
   have hrl:r.l.natDegree=v.D.n0+v.D.n1:=by rw[v.lh,card]
-  clear * - st sh high sy ac un dcap hc hrl
+  clear * - st sh s63 high sy ac un dcap hc hrl
   omega
  ·omega
  ·unfold AbRow.E
@@ -699,15 +701,15 @@ private theorem update_eq (A:Matrix (Fin 4) (Fin 4) K[X]) (i:Fin 4) (r:Fin 4 →
  rw[←cramer_transpose_apply,cramer_eq_adjugate_mulVec]
  rfl
 theorem adj_bound (A:Matrix (Fin 4) (Fin 4) K[X]) (i j:Fin 4)
-  (ad:∀ l k,(A l k).natDegree≤103431) :
-  (A.transpose.adjugate i j).natDegree≤413724:=by
+  (ad:∀ l k,(A l k).natDegree≤104782) :
+  (A.transpose.adjugate i j).natDegree≤419128:=by
  let row:Fin 4 → K[X]:=fun k => if j=k then 1 else 0
  have u:=update_eq A i row
  have w:A.transpose.adjugate i ⬝ᵥ row=A.transpose.adjugate i j:=by
   simp[dotProduct,row]
  rw[w] at u
  rw[←u]
- apply (det_degree _ (fun _=>103431) ?_).trans (by decide)
+ apply (det_degree _ (fun _=>104782) ?_).trans (by decide)
  intro k l
  by_cases e:k=i
  ·subst k
@@ -717,11 +719,11 @@ theorem adj_bound (A:Matrix (Fin 4) (Fin 4) K[X]) (i j:Fin 4)
  rw[Matrix.updateRow_ne e]
  exact ad _ _
 def Kernel (q:ℕ) (S:Finset K) (u β:K→ K[X]):Prop :=
- ∃a b c d:K[X],(a≠0∨b≠0∨c≠0∨d≠0)∧(a*d+b*c).natDegree≤827448 ∧
+ ∃a b c d:K[X],(a≠0∨b≠0∨c≠0∨d≠0)∧(a*d+b*c).natDegree≤838256 ∧
   ∀z∈S,u z*(c+C (z^q)*d)=β z*(a+C (z^q)*b)
 private theorem update {u β:K→ K[X]} (no:¬Kernel q S u β)
   (A:Matrix (Fin 4) (Fin 4) K[X]) (an:A.det≠0) (i:Fin 4)
-  (ad:∀ l k,(A l k).natDegree≤103431) :
+  (ad:∀ l k,(A l k).natDegree≤104782) :
   ∃ z∈S,(A.updateRow i (point q u β z)).det≠0:=by
  let L:=A.transpose.adjugate i
  have hn:L 2≠0∨L 3≠0∨L 0≠0∨L 1≠0:=by
@@ -735,7 +737,7 @@ private theorem update {u β:K→ K[X]} (no:¬Kernel q S u β)
  by_contra! h
  apply no
  refine ⟨L 2,L 3,L 0,L 1,hn,?_,?_⟩
- ·have d (k:Fin 4):(L k).natDegree≤413724:=adj_bound A i k ad
+ ·have d (k:Fin 4):(L k).natDegree≤419128:=adj_bound A i k ad
   exact (natDegree_add_le _ _).trans (max_le
    (natDegree_mul_le.trans (Nat.add_le_add (d 2) (d 1)))
    (natDegree_mul_le.trans (Nat.add_le_add (d 3) (d 0))))
@@ -745,14 +747,14 @@ private theorem update {u β:K→ K[X]} (no:¬Kernel q S u β)
  change L ⬝ᵥ point q u β z=0 at e
  simp[dotProduct,Fin.sum_univ_four,point,-map_pow] at e
  linear_combination e-β z*(L 2+C (z^q)*L 3)*CharTwo.two_eq_zero (R:=K[X])
-theorem kernel47 {u β:K→ K[X]} (ud:∀z∈S,(u z).natDegree≤103431)
-  (bd:∀z∈S,(β z).natDegree≤103431)
+theorem kernel47 {u β:K→ K[X]} (ud:∀z∈S,(u z).natDegree≤104782)
+  (bd:∀z∈S,(β z).natDegree≤104782)
   (det:∀ w:Fin 4→ K,(∀i,w i∈S) → (Matrix.of fun i:Fin 4 => point q u β (w i)).det=0) :
   Kernel q S u β:=by
  by_contra no
  have get (m:ℕ) (hm:m≤4) :
    ∃ (A:Matrix (Fin 4) (Fin 4) K[X]),A.det≠0 ∧
-    (∀ l k,(A l k).natDegree≤103431)∧∀ i:Fin 4,i.val< m → ∃ z∈S,A i=point q u β z:=by
+    (∀ l k,(A l k).natDegree≤104782)∧∀ i:Fin 4,i.val< m → ∃ z∈S,A i=point q u β z:=by
   induction m with
   | zero =>
    refine ⟨1,by rw[Matrix.det_one]; exact one_ne_zero,?_,fun i hi => by omega⟩
@@ -923,8 +925,8 @@ theorem scalar {a b u β:K[X]} (cp:IsCoprime a b) (eq:u*b=β*a)
  exact ⟨m,gd m ⟨a,ua⟩ ⟨b,ba⟩,ua,ba⟩
 end Mob47
 theorem mobius_ab47 (hq:q=1∨q=2) {U:Finset K} (hs:2000000000≤ U.card)
-  (u β:K→ K[X]) (bn:∀z∈U,β z≠0) (ud:∀z∈U,(u z).natDegree≤103431)
-  (bd:∀z∈U,(β z).natDegree≤103431)
+  (u β:K→ K[X]) (bn:∀z∈U,β z≠0) (ud:∀z∈U,(u z).natDegree≤104782)
+  (bd:∀z∈U,(β z).natDegree≤104782)
   (gd:∀z∈U,∀e:K[X],e∣u z → e∣β z → e.natDegree≤31772)
   (det:∀ w:Fin 4→ K,(∀i,w i∈U) → (Matrix.of fun i:Fin 4 =>
    ![u (w i),C ((w i)^q)*u (w i),β (w i),C ((w i)^q)*β (w i)]).det=0) :

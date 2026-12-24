@@ -592,6 +592,7 @@ theorem jointDirect53 (G U:K[X]) (sites:Finset L):Mass G U sites≤(U.natDegree:
  exact_mod_cast (sum_rootMultiplicity_le_natDegree (W:=U.map jK) sites).trans natDegree_map_le
 structure Joint53 (H z y m:ℤ):Prop where
  direct:m≤y
+ rev32:H=32→18624≤y→19200≤y ∨ 3*m≤16834+y
  p32:H=32→(64≤y∧y≤12736∧1152*m≤8388608+164*y)∨(12800≤y∧y≤14016∧896*m≤6291456+149*y)∨
   (14080≤y∧y≤15104∧640*m≤4194304+138*y)∨(15168≤y∧y≤15744∧384*m≤2097152+131*y)∨
   (15808≤y∧y≤18560∧3*m≤16819+y)∨18624≤y
@@ -620,7 +621,26 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  have cap:=caps A B j J e jn en gd ed num sites
- refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,cap.level1024,cap.pow⟩
+ refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow⟩
+ ·intro hh lo
+  have hp:j=5:=pow_joint53 _ 5 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 5 J e jn en gd ed num sites low5 high5 16384
+   (by decide) (linear_degree emb low5 6 (by decide) (by decide +kernel)) split5
+  change S.U.natDegree=U.natDegree at dy
+  change B.den.natDegree=32*S.e.natDegree at dz
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have t:S.U.natDegree=max (128*S.e.natDegree+64) (128*a.natDegree):=f.top
+  by_cases hi:19200≤S.U.natDegree
+  ·left;omega
+  right
+  have hd:(linear emb high5).natDegree=16384:=linear_degree emb high5 14 (by decide) (by decide +kernel)
+  let M:=(16834+S.U.natDegree)/3
+  have cut:=f.splitCut63 hd 1 150 450 3 M (by omega) (.inr ⟨by decide,by omega⟩)
+   (by decide) (by decide) (by unfold M;omega) (by decide)
+  have v:=bound _ (f.witness cut)
+  unfold M at v
+  omega
  ·intro hh
   have hp:j=5:=pow_joint53 _ 5 hh
   subst j

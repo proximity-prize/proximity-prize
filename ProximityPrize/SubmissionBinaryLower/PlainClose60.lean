@@ -43,14 +43,14 @@ theorem blocked60
  (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1121))
- (strong:∀y∈U,1477940≤(fitsProjective47 D (P y) (1*1) 1 \
-  (Finset.univ.filter fun i=>D.k i=0)).card+D.n0+Tloss47 D 1)
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1201))
+ (strong:∀y∈U,1477860≤(fitsProjective47 D (P y) (1*1) 1 \
+  (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D+Tloss47 D 1)
  (many:59000000000≤U.card)
- (input:AbInput47 s) (le:ℓ≤D.n0) (half:2*ℓ≤D.n0+2)
- (bad:4300000000000≤339488128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+ (input:AbInput47 s) (le:ℓ≤D.n0) (half:2*ℓ≤D.n0+2) (quarter:4*ℓ≤D.n0+300)
+ (bad:(4300000000000+(if D.n0≤2000 then 0 else 300000000000))≤340136128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)):False:=by
- obtain ⟨ok,pr,gate⟩:=price60 ct input le half bad
+ obtain ⟨ok,pr,gate⟩:=price60 ct input le half quarter bad
  obtain ⟨t,fc,_⟩:=input
  obtain ⟨d,N⟩:=FifthJet.native_exists K
  obtain ⟨dL,NL⟩:=FifthJet.native_exists L
@@ -67,14 +67,15 @@ theorem priceAB60 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (input:AbInput47 s)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (C₀:Finset I) (low:∀i∈C₀,D.k i=0) (le:ℓ≤C₀.card) (sm:C₀.card≤D.n0) (half:2*ℓ≤D.n0+2)
- (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C₀).card+(ℓ+1121))
+ (C₀:Finset I) (low:∀i∈C₀,D.k i=0) (le:ℓ≤C₀.card) (sm:C₀.card≤D.n0) (half:2*ℓ≤D.n0+2) (quarter:4*ℓ≤D.n0+300)
+ (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C₀).card+(ℓ+1201))
+ (signal:∀y∈U,1477860≤(fitsProjective47 D (P y) 1 1 \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D)
  (many:59000000000≤U.card):
- 339488128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
-    1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)<4300000000000:=by
+ 340136128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
+    1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)<(4300000000000+(if D.n0≤2000 then 0 else 300000000000)):=by
  have n:=D.hWF_lo
  have nc:(cost D:ℤ)=(D.W_F:ℤ)-5242874:=by unfold cost;rw[show wY=1048575 from rfl] at n ⊢;omega
  rw[←nc]
  exact lt_of_not_ge (blocked60 (ℓ:=ℓ) ct cap inj deg graph
    (fun i hi=>(fits _ hi).trans (Nat.add_le_add_right (Finset.card_le_card Finset.sdiff_subset) _))
-   (strongOne60 low le fits) many input (le.trans sm) half)
+   (fun y hy=>by rw[one_mul];exact (signal y hy).trans (Nat.le_add_right _ _)) many input (le.trans sm) half quarter)

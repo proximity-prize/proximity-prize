@@ -38,11 +38,12 @@ def cohort53 {α β:Type} [DecidableEq β] (W:Finset α) (tag:α→β) (gap mass
   ∃cohortSet⊆W,90000010000<(cohortSet.image tag).card∧(∀y∈cohortSet,c≤gap y)∧(∀y∈cohortSet,mass y≤l+9)
 theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card)
-  (wh:g.WF≤5581700)
+  (wh:g.WF≤5583558)
   (side:AbSide47 x p B) (pa:Span47.Param47 S 84 f.a)
   (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
   let D:=(x.d u.z u.hz.mem).D
-  D.n0+D.n1+D.n3≤57856∧D.n0+Tloss47 D v.t≤6721 ∧
+  D.n0+D.n1+D.n3≤61483∧D.n0+Tloss47 D v.t≤7091 ∧
+  Window63 (N47.H D) D.n0 D.n1 D.n3 (3*((p.r u.z).natDegree+v.t.natDegree+excess v u.z)+2*(1201+D.n0+Tloss47 D v.t)) ∧
   AlphaTerminalLog6430.Ledger52 D v.t (p.r u.z).natDegree U.natDegree (excess v u.z) (p.r u.z) U
    (fun l c=>c≤(p.r u.z).natDegree∧cohort53 W u.tag47 (fun y=>(Motion48.gap u y).natDegree) (Motion48.mass g Az) l c) true:=by
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0< W.card)
@@ -84,7 +85,24 @@ theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
    (u.nodesReady50 x hq ch.rt pa tp) u.hz.rn un ur ch.rt cp (dsp f) H mir)
  have jsmall:=Tloss47_t (x.d u.z u.hz.mem).D tp.tn
  have rsmall:=led.few
- exact ⟨sm,by omega,led⟩
+ refine ⟨sm,by omega,?_,led⟩
+ obtain ⟨f,fc,_,_,sh,_⟩:=t
+ have nd:=AbForce48.nodeLimit50 f fc tp (u.jet50 x hq ch.rt) (x.chart u.z u.hz.mem)
+   (u.nodesReady50 x hq ch.rt pa tp) u.hz.rn un ur ch.rt cp (dsp f) H mir
+ have eq:N47.H d.D=cost d.D+4194300:=by
+  have z:=d.D.hWF_lo
+  norm_num[wY] at z
+  unfold N47.H cost wY
+  omega
+ change Window63 (N47.H d.D) d.D.n0 d.D.n1 d.D.n3 (3*((p.r u.z).natDegree+v.t.natDegree+excess v u.z)+2*(1201+d.D.n0+Tloss47 d.D v.t))
+ rw[eq]
+ apply window_nodes63 _ _ _ _ _ _ _ _ _ _ jsmall
+ ·clear * - sh
+  unfold d
+  omega
+ ·clear * - nd
+  unfold d
+  omega
 end LinearJet.Pencil.Reduced.Equiv
 section
 open Sphere47
@@ -317,8 +335,8 @@ theorem shape60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  (pa:Span47.Param47 S 84 f.a) (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z))
  (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
  (pay:Account60 (x.d u.z u.hz.mem).D (p.r u.z) v.t U (excess v u.z)):
- ∃E⊆W,W.card≤E.card+4978080553120000∧∃(H:Finset K) (A R:K→ K[X]) (G:K[X]) (ρ:K→ K),
- Graph47 (x.d u.z u.hz.mem).D H A R (p.r u.z) v.t U G (excess v u.z) (1121+2097152) ∧
+ ∃E⊆W,W.card≤E.card+1259171845∧∃(H:Finset K) (A R:K→ K[X]) (G:K[X]) (ρ:K→ K),
+ Graph47 (x.d u.z u.hz.mem).D H A R (p.r u.z) v.t U G (excess v u.z) (1201+2097152) ∧
  ∀a∈E,ρ a∈H∧u.Express60 A R a (ρ a):=by
  have pick (t:RatK) (h:t∈W.image u.tag47):∃y∈W,u.tag47 y=t:=Finset.mem_image.mp h
  choose! rep sr er using pick
@@ -341,11 +359,11 @@ theorem shape60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
    intro t ht
    obtain ⟨a,ha,rfl⟩:=Finset.mem_image.mp ht
    exact Finset.mem_image.mpr ⟨_,Finset.mem_image_of_mem ρ ha,eq _ ha⟩
-  have k:=u.pool60 (N:=85000000000) x hq bad ch all
+  have k:=u.pool60 (N:=5) x hq bad ch all
     ((Finset.card_le_card se).trans (Finset.card_image_le.trans (by omega)))
   omega
  have d:=u.pr_data x hq ch (W:=J) (fun y hy=>all _ (sub hy)) sz inj hu ur hc
-   (loss:=1121+2097152) (by
+   (loss:=1201+2097152) (by
     intro y hy
     have h:=Finset.card_le_univ (u.lost x y)
     rw[BinaryIRSProfile.card_index] at h
@@ -363,7 +381,7 @@ theorem shape60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   obtain ⟨m,n⟩:=Finset.mem_sdiff.mp ha
   exact Finset.mem_image.mpr ⟨ρ a,Finset.mem_sdiff.mpr
     ⟨Finset.mem_image_of_mem ρ m,fun h=>n (Finset.mem_filter.mpr ⟨m,h⟩)⟩,eq _ m⟩
- have cap:((W\E).image u.tag47).card ≤85000000000:=by
+ have cap:((W\E).image u.tag47).card ≤20480:=by
   apply (Finset.card_le_card miss).trans
   apply Finset.card_image_le.trans
   rw[Finset.card_sdiff_of_subset sH]
@@ -550,21 +568,28 @@ theorem pickG48 (price:LayerPrice48) (finance:LinearJet.Pencil.Funding48)
   exact Finset.mem_sdiff.mpr ⟨sm h,fun e=>(Finset.mem_sdiff.mp (subE e)).2 h⟩
  rw[Finset.card_sdiff_of_subset sm] at sizeE
  have aw:∀z∈M,u.Admit B g z:=fun _ h=>all _ (sm h)
- have first:∀Lw⊆M,Set.InjOn u.tag47 Lw→Lw.card≤152300000000000000:=by
+ have diag:let D:=(x.d u.z u.hz.mem).D
+   Window63 (N47.H D) D.n0 D.n1 D.n3 (3*((p.r u.z).natDegree+v.t.natDegree+excess v u.z)+2*(1201+D.n0+Tloss47 D v.t)):=by
+  have small:=t.1.weighted52.2.1
+  have few:=t.1.weighted52.2.2.1
+  have hits:=Tloss47_t (x.d u.z u.hz.mem).D (u.pr_t x hq ch).tn
+  have room:=led.bounds.1
+  exact .inl ⟨by omega,by omega⟩
+ have first:∀Lw⊆M,Set.InjOn u.tag47 Lw→Lw.card≤135300000000000000:=by
   intro Lw sub inj
   by_cases big:6≤ Lw.card
-  ·exact (u.g_small48 x hq ch pa (fun _ h=>aw _ (sub h)) big inj hu ur hc led.bounds.1 (fun _ h=>fee _ (sub h))).trans (by decide)
+  ·exact (u.g_small48 x hq ch pa (fun _ h=>aw _ (sub h)) big inj hu ur hc (led.bounds.1.trans (by decide)) diag (fun _ h=>fee _ (sub h))).trans (by decide)
   omega
- obtain ⟨A,sa,sn,im⟩:=collisionAffine48 price x hq u ch M aw bad first
+ obtain ⟨A,sa,sn,im⟩:=collisionAffine48 price x hq u ch M aw bad (fun y h=>gap52 y (sm h)) first
  exact ⟨E,subE.trans Finset.sdiff_subset,pay,A,sa.trans subM,by omega,im⟩
 private theorem splitCohort53 {α β:Type} [DecidableEq α] [DecidableEq β]
-  (W:Finset α) (tag:α→β) (gap mass:α→ℕ) (bound:∀y∈W,mass y≤6721):
+  (W:Finset α) (tag:α→β) (gap mass:α→ℕ) (bound:∀y∈W,mass y≤7091):
   ∃U⊆W,(∀y∈U,cohort53 W tag gap mass (mass y) (gap y)) ∧
      ((W\U).image tag).card≤100000000000000:=by
  let U:=W.filter fun y=>cohort53 W tag gap mass (mass y) (gap y)
  refine ⟨U,Finset.filter_subset _ _,fun _ h=>(Finset.mem_filter.mp h).2,?_⟩
  let H (i:ℕ):=(W\U).filter fun y=>mass y/10=i
- have small (i:ℕ) (hi:i∈Finset.range 673):((H i).image tag).card≤90000010000:=by
+ have small (i:ℕ) (hi:i∈Finset.range 710):((H i).image tag).card≤90000010000:=by
   by_contra! hm
   obtain ⟨y,hy,le⟩:=Finset.exists_min_image (H i) gap
    (Finset.card_pos.mp (lt_of_lt_of_le (lt_trans (by decide) hm) Finset.card_image_le))
@@ -575,7 +600,7 @@ private theorem splitCohort53 {α β:Type} [DecidableEq α] [DecidableEq β]
   intro z hz
   have he:mass z/10=i:=(Finset.mem_filter.mp hz).2
   omega
- have sub:(W\U).image tag⊆(Finset.range 673).biUnion fun i=>(H i).image tag:=by
+ have sub:(W\U).image tag⊆(Finset.range 710).biUnion fun i=>(H i).image tag:=by
   intro v hv
   obtain ⟨y,hy,rfl⟩:=Finset.mem_image.mp hv
   have:=bound y (Finset.mem_sdiff.mp hy).1
@@ -586,8 +611,8 @@ private theorem splitCohort53 {α β:Type} [DecidableEq α] [DecidableEq β]
  exact (Finset.card_le_card sub).trans (Finset.card_biUnion_le.trans (up.trans (by decide)))
 private theorem addSmallTags52 {α β:Type} [DecidableEq α] [DecidableEq β]
   {M R:Finset α} {tag:α→β} (small:(R.image tag).card≤100000000000000)
-  (first:∀A⊆M,Set.InjOn tag A→A.card≤152200000000000000):
-  ∀A⊆M∪R,Set.InjOn tag A→A.card≤152300000000000000:=by
+  (first:∀A⊆M,Set.InjOn tag A→A.card≤135200000000000000):
+  ∀A⊆M∪R,Set.InjOn tag A→A.card≤135300000000000000:=by
  intro A sub inj
  have h:=first (A∩M) Finset.inter_subset_right
   (fun _ hx _ hy=>inj (Finset.mem_inter.mp hx).1 (Finset.mem_inter.mp hy).1)
@@ -605,9 +630,9 @@ private theorem joinByGap52 {α β:Type} [DecidableEq α] [DecidableEq β]
   {M E U W:Finset α} {tag:α→β} (incl:U⊆W) (inclE:E⊆U) (inclM:M⊆U\E)
   (size:U.card≤M.card+E.card+31000000)
   (small:((W\U).image tag).card≤100000000000000)
-  (first:∀A⊆M,Set.InjOn tag A→A.card≤152200000000000000):
+  (first:∀A⊆M,Set.InjOn tag A→A.card≤135200000000000000):
   ∃joined⊆W\E,W.card≤joined.card+E.card+31000000 ∧
-   ∀A⊆joined,Set.InjOn tag A→A.card≤152300000000000000:=by
+   ∀A⊆joined,Set.InjOn tag A→A.card≤135300000000000000:=by
  refine ⟨M∪(W\U),?_,?_,addSmallTags52 small first⟩
  ·intro y hy
   rcases Finset.mem_union.mp hy with a|a
@@ -633,17 +658,17 @@ theorem pickA48 (price:LayerPrice48)
   refine ⟨∅,Finset.empty_subset _,?_,W,by simp,by omega,le_of_not_gt many⟩
   exact ⟨∅,0,fun _=>∅,fun _=>0,fun i=>Fin.elim0 i,Finset.empty_subset _,fun i=>Fin.elim0 i,by simp⟩
  obtain ⟨U,V,hu,ur0,hc⟩:=separate (p.r u.z) (j.h u.z) (j.hn u.z u.hz.mem) _ u.hz.hw
- have wh:g.WF≤5581700:=by
+ have wh:g.WF≤5583558:=by
   obtain ⟨_,input⟩:=side.1 u.z u.hz.mem
   have gg:=(input.narrow).1
   rw[(x.d u.z u.hz.mem).weight] at gg
   omega
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0<W.card)
  have ur:U∣p.r u.z^98000:=dvd_trans (u.u_dvd50 x ch (all y hy) hu ur0) (dvd_pow_self _ (by decide))
- obtain ⟨sm,lo,led⟩:=u.ab_ledger49 x hq ch all sz wh side pa hu ur hc
+ obtain ⟨sm,lo,diag,led⟩:=u.ab_ledger49 x hq ch all sz wh side pa hu ur hc
  let d:=x.d u.z u.hz.mem
  have cap:∀i,g.k i≤3:=fun i=>by rw[←d.orders];exact x.kcap u.z u.hz.mem i
- have bound (y:K) (_:y∈W):Motion48.mass g Az y≤6721:=by
+ have bound (y:K) (_:y∈W):Motion48.mass g Az y≤7091:=by
   apply ((Motion48.mass_low (g:=g) (y:=y) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge).trans
   exact (Nat.le_add_right _ _).trans lo
  obtain ⟨Low,lowSub,lowCut,small⟩:=splitCohort53 W u.tag47 (fun y=>(Motion48.gap u y).natDegree)
@@ -652,12 +677,12 @@ theorem pickA48 (price:LayerPrice48)
   (fun y h=>⟨u.gapBound52 (all y (lowSub h)).mem,lowCut y h⟩)
   (fun y h=>gap52 y (lowSub h)) (fun y h=>all y (lowSub h)) pa rfl
  have mW:M⊆W:=subM.trans (Finset.sdiff_subset.trans lowSub)
- have first:∀Lw⊆M,Set.InjOn u.tag47 Lw→Lw.card≤152200000000000000:=by
+ have first:∀Lw⊆M,Set.InjOn u.tag47 Lw→Lw.card≤135200000000000000:=by
   intro Lw sub inj
   by_cases big:6≤ Lw.card
-  ·exact u.g_small48 x hq ch pa (fun _ h=>all _ (mW (sub h))) big inj hu ur hc (led.room.trans (by decide)) (fun _ h=>fee _ (sub h))
+  ·exact u.g_small48 x hq ch pa (fun _ h=>all _ (mW (sub h))) big inj hu ur hc (led.room.trans (by decide)) diag (fun _ h=>fee _ (sub h))
   omega
  obtain ⟨joined,sy,ny,iy⟩:=joinByGap52 lowSub subE subM ms small first
  have yW:joined⊆W:=sy.trans Finset.sdiff_subset
- obtain ⟨A,sa,sn,im⟩:=collisionAffine48 price x hq u ch joined (fun _ h=>all _ (yW h)) bad iy
+ obtain ⟨A,sa,sn,im⟩:=collisionAffine48 price x hq u ch joined (fun _ h=>all _ (yW h)) bad (fun y h=>gap52 y (yW h)) iy
  exact ⟨E,subE.trans lowSub,pay,A,sa.trans sy,by omega,im⟩

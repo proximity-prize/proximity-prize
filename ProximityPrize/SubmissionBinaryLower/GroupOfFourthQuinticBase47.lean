@@ -403,7 +403,7 @@ section
 def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
 def bad (D:KerD45Data):=D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D):bad D≤57856:=by
+theorem bad_cap (ar:Area D):bad D≤61483:=by
  obtain ⟨l,h,e,_⟩:=ar
  rw[bad]
  omega

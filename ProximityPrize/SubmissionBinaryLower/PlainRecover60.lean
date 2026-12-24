@@ -43,16 +43,16 @@ theorem tagInj60 (inj:Set.InjOn P U):Set.InjOn τ U:=
  fun _ hu _ hv e=>inj hu hv (IsFractionRing.injective K[X] RatK e)
 theorem oneGraph60 (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1121)):
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1201)):
  Graph47 D U P (fun _=>1) 1 1 1 1 0 (loss44 D ℓ 1):=by
- rw[loss44,unitLoss60,add_zero,add_comm 1121]
+ rw[loss44,unitLoss60,add_zero,add_comm 1201]
  exact Graph47.scalar inj deg graph fits
 include N NL in
 theorem recover60
  (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1121))
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1201))
  (many:59000000000≤U.card)
  (ok:Ready44 s 1 1 1 0 0 ℓ):
  ∃ V:Finset RatK,V⊆U.image τ∧73000000≤ V.card ∧
@@ -68,18 +68,18 @@ theorem recover60
     ((tagInj60 inj).mono (show (↑W:Set K)⊆↑U from sw))
  obtain ⟨e₀,e₁,dl,_⟩:=debt_ok44 a ok hw
  have tax:=tax44 a ok tr hw band de c₀ c₁
- have time:5*1477940+2*chosenE D+(debt44 D ℓ 1 1 1+width)≤Z₀+151500:=by
+ have time:7386900+2*chosenE D+(debt44 D ℓ 1 1 1+width)≤Z₀+154000:=by
   have tm:=ok.time
-  clear * - tm tr e₀ hw
+  clear * - tm tr e₀ hw band
   unfold debt44
-  unfold drag52 at tr
+  unfold drag52 at tr band
   omega
  have d₀:=fun (y:K) (hy:y∈W)=>credit44 a ok f top de (sw hy) (by omega) hw (pay y hy)
  obtain ⟨V,sv,nv,result⟩:=plans60 N NL D τ W (fun y hy=>dy y (sw hy))
    (lt_of_lt_of_le (by decide) (nw.trans_eq m.symm)) P (fun j hj=>deg _ (sw hj)) (fun _ _=>rfl)
    δ de h' f' view (by simp) (F false) (F true) (R false) (R true)
    (chosenE D) (amount44 D ℓ 1 1 1 0 width) Z₀ (debt44 D ℓ 1 1 1+width)
-   ok.funds e₀ ((Nat.le_add_right _ (7*0)).trans_eq e₁.symm) dl time zmax tax
+   ok.funds e₀ ((Nat.le_add_right _ (6*0)).trans_eq e₁.symm) dl time zmax tax
    (fun y hy=>by simpa only [one_mul,Bool.false_eq_true,ite_false] using d₀ y hy false)
    (fun y hy=>by simpa only [one_mul,ite_true] using d₀ y hy true)
  have sz:73000000≤ V.card:=(nw.trans_eq m.symm).trans nv

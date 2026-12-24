@@ -1,3 +1,8 @@
+import ProximityPrize.SubmissionBinaryLower.CrossLo63
+import ProximityPrize.SubmissionBinaryLower.CrossMu63
+import ProximityPrize.SubmissionBinaryLower.CrossPb63
+import ProximityPrize.SubmissionBinaryLower.CrossNq63
+import ProximityPrize.SubmissionBinaryLower.CrossNr63
 import ProximityPrize.SubmissionBinaryLower.BetaClose62
 import ProximityPrize.SubmissionBinaryLower.TightPolar51
 import ProximityPrize.SubmissionBinaryLower.SquarePlaces6430
@@ -372,20 +377,20 @@ private theorem sum_extension (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)�
   (∑ x∈s,ord x (ext u))=spatialDegree u:=by
  rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
  exact spatialDegree_extend jK u un
-def squareBounds53 (t n m v z:ℤ):Prop:=
- ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂≤234000→0≤f₁→(155000≤f₁∨e₂-z≤f₁)→
- 3999920*262144+10000000+843584*z≤4000000*t+6962836*n+3430888*m-3685600*v+153136*f₁-98196*e₂
+def squareBounds53 (t n m v z exc:ℤ):Prop:=
+ ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂≤237600→0≤f₁→(236278≤f₁∨e₂-z≤f₁)→
+ 3995199*262144+10000000+874278*z≤4000000*t+6874150*n+3373222*m-3875763*v+126794*f₁-125000*e₂
 def BetaObjective (D:KerD45Data):Prop:=
   squareBounds53 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3
-   (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
-private theorem project (t k e l n m v z:ℤ) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
+   (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card
+private theorem project (t k e l n m v z exc:ℤ) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
   (hw:t+2*(n+m)<501249) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
   (second:5*v+z≤ k+e+5*l) (upper:k+e≤4*t-1048576)
-  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2433406*n+1216641*m-1084205*v-67601*z<289343*1000000)
-  (noLead:1000000*t+2486881*n+1243338*m-1104114*v-63521*z<291345*1000000)
+  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2436078*n+1217975*m-1086915*v-67677*z<289792*1000000)
+  (noLead:1000000*t+2490368*n+1245087*m-1107734*v-63606*z<291816*1000000)
   (cap:k+e≤6*t+2*l-2097152∨e≤2*t-1048576):
-  squareBounds53 t n m v z:=by
- intro e₂ f₁ sz nn high nf cash
+  squareBounds53 t n m v z exc:=by
+ intro e₂ f₁ sz nn _ high nf cash
  subst l
  rcases cap with c|c<;>rcases cash with paid|paid<;>linarith
 private theorem upper {D:KerD45Data} (S:KerD45Syzygy D)
@@ -513,13 +518,13 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   have lo:=D.hWF_lo
   change 5242875≤D.W_F+1 at lo
   unfold z t;clear * - zcap lo;omega
- by_cases matchCross:289343*1000000≤1000000*t+2433406*(D.n0:ℤ)+1216641*(D.n1:ℤ)-
-   1084205*(D.n3:ℤ)-67601*z
+ by_cases matchCross:289792*1000000≤1000000*t+2436078*(D.n0:ℤ)+1217975*(D.n1:ℤ)-
+   1086915*(D.n3:ℤ)-67677*z
  ·exact Or.inl (Or.inl matchCross)
- by_cases matchLead:291345*1000000≤1000000*t+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-1104114*(D.n3:ℤ)-63521*z
+ by_cases matchLead:291816*1000000≤1000000*t+2490368*(D.n0:ℤ)+1245087*(D.n1:ℤ)-1107734*(D.n3:ℤ)-63606*z
  ·exact Or.inl (Or.inr (Or.inl matchLead))
  right
- exact project t (spatialDegree k) (spatialDegree Q+spatialDegree u) l D.n0 D.n1 D.n3 z
+ exact project t (spatialDegree k) (spatialDegree Q+spatialDegree u) l D.n0 D.n1 D.n3 z (nativeExceptionalTwoSites D).card
   (by positivity) (by positivity) (by positivity)
   (by unfold t;norm_num[wY] at width;omega) hz (by simp[l])
   (by linarith only[h,slots]) (by linarith only[h₂,slots]) hu (by linarith only[h₃,slots,ql]) (by linarith only[h₄,slots,ql]) (lt_of_not_ge matchCross) (lt_of_not_ge matchLead) hi.2
@@ -550,7 +555,7 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem payment_of_flat_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   (derivativeGate:B6407SmallGateOrdinary.DerivativeGate f)
   (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤501248)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤311605000+1142*count f.k 3)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312186000+1144*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -584,7 +589,7 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   (gate:DerivativeGate f)
   (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤501248)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤311605000+1142*count f.k 3)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312186000+1144*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -604,7 +609,7 @@ theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
  unfold DerivativeGate at gate
  unfold CrossObjective6430 at row
  rw[d.weight,counts.1,counts.2.1,counts.2.2.2,stable,← B6407H16Total.exceptional_eq_native d] at row
- rcases row with row | row | row | row | row | row | row | row | row | (row | row | row) | (row | row)
+ rcases row with row | row | row | row | row | row | row | row | row | (row | row | row | row | row | row | row | row) | (row | row)
  ·have pass:=B6430CrossDirectShear.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
    (by omega) (by omega) (by omega) (by omega) (by omega) row
@@ -701,6 +706,46 @@ theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
   unfold coreBudget6430 escapeReserve denominatorReserve
   omega
+ ·have pass:=B63CrossPb.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   (by omega) (by omega) (by omega) (by omega) (by omega) row
+  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+   B63CrossPb.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+  unfold coreBudget6430 escapeReserve denominatorReserve
+  omega
+ ·have pass:=B63CrossNq.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   (by omega) (by omega) (by omega) (by omega) (by omega) row
+  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+   B63CrossNq.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+  unfold coreBudget6430 escapeReserve denominatorReserve
+  omega
+ ·have pass:=B63CrossNr.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   (by omega) (by omega) (by omega) (by omega) (by omega) row
+  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+   B63CrossNr.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+  unfold coreBudget6430 escapeReserve denominatorReserve
+  omega
+ ·have pass:=B63CrossMu.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   (by omega) (by omega) (by omega) (by omega) (by omega) row
+  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+   B63CrossMu.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+  unfold coreBudget6430 escapeReserve denominatorReserve
+  omega
+ ·have pass:=B63CrossLo.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   (by omega) (by omega) (by omega) (by omega) (by omega) row
+  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+   B63CrossLo.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+  unfold coreBudget6430 escapeReserve denominatorReserve
+  omega
  ·have pass:=B6447Even.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
    (by omega) (by omega) (by omega) (by omega) (by omega) row
@@ -779,7 +824,7 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 set_option maxHeartbeats 900000 in
 theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤501248)
-  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤309523000+1195*count f.k 3)
+  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤310069000+1197*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -804,13 +849,13 @@ theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   rfl
  have cov:=square_odd54 d
  rw[ex,stable] at cov
- have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤234000:=by clear * - ev eq;omega
- have cash:(155000:ℤ)≤(selected60 f).card ∨
+ have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤237600:=by clear * - ev eq;omega
+ have cash:(236278:ℤ)≤(selected60 f).card ∨
    (exceptionalCount f:ℤ)-den.natDegree≤(selected60 f).card:=by
   rw[selected60_card]
   clear * - cov;omega
  have bill:=row (exceptionalCount f) (selected60 f).card (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-   (by clear * - en;omega) (Int.natCast_nonneg _) cash
+   (by rw[ex]) (by clear * - en;omega) (Int.natCast_nonneg _) cash
  have paid:SquarePayer60.AffinePassFor f den.natDegree false:=
   SquarePayer60.affinePass_of_common q hq (by clear * - ht;omega) (by clear * - upper;omega)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)

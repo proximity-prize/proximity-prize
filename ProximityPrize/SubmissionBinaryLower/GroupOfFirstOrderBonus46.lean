@@ -117,7 +117,7 @@ private theorem first_four_six_core (oq c sq aq ar p2 pr q2 qr C i dp dq : ℤ)
   (hc1 : oq+p2≤C) (hc2 : oq+q2≤C)
   (hpB : 2*(oq+2*p2+pr) ≥ 2*(2*sq+c)+(2*aq+ar)-(2*oq+c)-i+2*dp)
   (hqB : 2*(oq+2*q2+qr) ≥ 2*(2*sq+c)+(2*oq+c)+i-(2*aq+ar)+2*dq)
-  (hbad : 4*(2*sq+c)+2*(2*oq+c)+ar > (oq+2*p2+pr)+6*C+2*i+(2*aq+ar))
+  (hbad : 4*(2*sq+c)+2*(2*oq+c)+ar > (oq+2*p2+pr)+6*C+i+(2*aq+ar))
   (ho : -i≤2*oq+c) (ha : 0≤2*aq+ar) (hs : 0<2*sq+c)
   (hP0 : 0≤oq+2*p2+pr) (hPoq : oq≤oq+2*p2+pr) (hQoq : oq≤oq+2*q2+qr)
   (hab : 2*aq+ar≤2*(2*oq+c)+1+i)
@@ -144,8 +144,9 @@ theorem first_four_six6461 (i o g a h y m k P Q C loss R:ℤ)
        g-i-R-(max 0 (th-e-h-i)+1)/2≤P ∧
        o+g-a-R-(max 0 (th-e-a)+1)/2≤Q)
   (neg:o = -1 → a=0 → k= -2 → loss=2 → False)
-  (pos:i=0 → o=1 → a≤1 → k=0 → loss=0 → False) :
-  4*loss+2*o+a%2≤4*k+P+6*C+18*i+a:=by
+  (pos:i=0 → o=1 → a≤1 → k=0 → loss=0 → False)
+  (b:ℤ) (allow:0≤ b∧b≤ i) (one:b=1 → o=1 → k= -2 → loss=2 → 2≤ a) :
+  4*loss+2*o+a%2≤4*k+P+6*C+18*i+a-b:=by
  dsimp only at plane pole
  rcases orders with ⟨ho,hg,ha,hh,hah,hy,hy'⟩
  rcases plane with ⟨hm,hm',hk,hl⟩
@@ -177,7 +178,7 @@ theorem first_four_six6461 (i o g a h y m k P Q C loss R:ℤ)
    have hpb:(max 0 (x-h-i)+1)/2≤x-1:=by clear * - ap xp; omega
    linarith only[hr',ht,hpb,hb]
   have hs:0<sig:=by clear * - deep sig; unfold sig; omega
-  have core:4*sig+2*o+a%2≤P+6*C+2*i+a+4*e:=by
+  have core:4*sig+2*o+a%2≤P+6*C+i+a+4*e:=by
    have hcq':2*Q+o-3≤4*C:=by
     have h1:o-1≤2*(o/2):=by clear * -; omega
     have h2:Q-o/2-1≤2*((Q-o/2)/2):=by clear * -; omega
@@ -214,7 +215,7 @@ theorem first_four_six6461 (i o g a h y m k P Q C loss R:ℤ)
    have hQe:Q=o/2+2*((Q-o/2)/2)+(Q-o/2)%2:=by have h2:Q-o/2=2*((Q-o/2)/2)+(Q-o/2)%2:=(by clear * -; omega); linarith only[h2]
    have hpr:(P-o/2)%2=0∨(P-o/2)%2=1:=by clear * -; omega
    have hqr:(Q-o/2)%2=0∨(Q-o/2)%2=1:=by clear * -; omega
-   have hbad':4*sig+2*o+a%2>P+6*C+2*i+a:=by linarith only[bad,e0]
+   have hbad':4*sig+2*o+a%2>P+6*C+i+a:=by linarith only[bad,e0]
    have hab:a≤2*o+1+i:=by linarith only[hah,hy',hh]
    have apply_core (dp dq:ℤ) (hpB:2*P≥2*sig+a-o-i+2*dp) (hqB:2*Q≥2*sig+o+i-a+2*dq)
      (hextra : (dp=1∧dq=1∧0<a) ∨ (dp=0∧dq=1∧0<a∧2*o+i≤a) ∨
@@ -248,20 +249,23 @@ theorem first_four_six6461 (i o g a h y m k P Q C loss R:ℤ)
      · rw[min_eq_right hpq] at oddMin; right; linarith only[oddMin,ht,hQ,e0,hx0,hoq]
     exact apply_core 0 0 (by linarith only[hP,e0]) (by linarith only[hQ,e0]) (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl,rfl,lim⟩))))
   dsimp only[sig,e] at core
-  linarith only[core,hl,hk]
+  linarith only[core,hl,hk,allow.2]
  ·have hc:o/2≤C:=by clear * - hcp hp'; omega
   have ab:a≤2*o+1+i:=by omega
-  clear * - hp hp' hc site ho ha neg pos hm hk hl deep ab
+  clear * - hp hp' hc site ho ha neg pos hm hk hl deep ab allow one
   have bound:loss≤k+4*i:=by clear * - hk hl hm deep; omega
   by_contra bad
-  have exc:(i=0∧o=1∧a≤1)∨(i=1∧o= -1∧a=0):=by
-   clear * - hp hp' hc bound ho ha bad site ab
+  have exc:(i=0∧o=1∧a≤1)∨(b=1∧o=1∧a≤1)∨(i=1∧o= -1∧a=0):=by
+   clear * - hp hp' hc bound ho ha bad site ab allow
    rcases site with h|h<;>omega
-  rcases exc with ⟨i0,oo,aa⟩|⟨i1,oo,aa⟩
+  rcases exc with ⟨i0,oo,aa⟩|⟨b1,oo,aa⟩|⟨i1,oo,aa⟩
   ·apply pos i0 oo aa
-   all_goals clear * - i0 oo aa bad ha hm hk hl hp hc deep; omega
+   all_goals clear * - i0 oo aa bad ha hm hk hl hp hc deep allow; omega
+  ·have kk:k= -2∧loss=2:=by clear * - oo aa bad ha hm hk hl hp hc deep b1 allow site;omega
+   have:=one b1 oo kk.1 kk.2
+   omega
   ·apply neg oo aa
-   all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep; omega
+   all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep allow; omega
 end
 section
 set_option maxHeartbeats 900000

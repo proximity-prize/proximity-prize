@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.BetaSite62
+import ProximityPrize.SubmissionBinaryLower.BetaPolar63
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
@@ -6,7 +6,7 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 3500000
 theorem cFifteen62_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3):
- 864759*(a%2)≤500000*(8*a+20*ρ-8*τ)+31143*H-31143*a+1031411*y+662*τ+21172*φ+6927126+148240*i+814926*m:=by
+ 839773*(a%2)≤500000*(8*a+20*ρ-8*τ)+102912*H-102912*a+1248479*y-25468*τ+50686*max 0 (τ-32)+1257*φ+7052653+8796*i+1691176*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega);have pl:=f.u jl
@@ -15,7 +15,7 @@ theorem cFifteen62_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring (liaSteps:=2500)
 theorem cFifteen62_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3):
- 864759*(a%2)≤500000*(8*a+20*ρ-8*τ)+31143*H-31143*a+1031411*y+662*τ+21172*φ+3404929+148240*i+814926*m:=by
+ 839773*(a%2)≤500000*(8*a+20*ρ-8*τ)+102912*H-102912*a+1248479*y-25468*τ+50686*max 0 (τ-32)+1257*φ+3479585+8796*i+1691176*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
  have pay:=s.one rfl;have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega);have pl:=f.u jl
@@ -88,7 +88,7 @@ theorem cFifteen62_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ht ha hn mn mh py low0 pol1 weak;omega
 theorem cFifteen62_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3):
- 864759*(a%2)+(if 1≤a then 114671 else 0)≤500000*(8*a+20*ρ-8*τ)+31143*H-31143*a+1031411*y+662*τ+21172*φ+148240*i+814926*m:=by
+ 839773*(a%2)+(if 1≤a then 90138 else 0)≤500000*(8*a+20*ρ-8*τ)+102912*H-102912*a+1248479*y-25468*τ+50686*max 0 (τ-32)+1257*φ+8796*i+1691176*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
  have pay:=s.two rfl;have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega);have pl:=f.u jl
@@ -103,30 +103,39 @@ theorem cFifteen62_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have gt:0<τ:=by omega
    have sy:y=1:=by rw[ite_eq_left gt] at hy;exact hy
    have sm:=(pos zero).1 gt
-   clear * - ht hn mn zero sy sm weak;omega
+   have h32:32≤τ:=by omega
+   have hH:a+5≤H:=by clear * - zero sy sm tt dv az sz rz;omega
+   have odd:a%2=1:=by clear * - az zero sy;omega
+   have hi:=pay (by omega) (by omega) (by omega)
+   have pos:1≤a:=by omega
+   rw[ite_eq_left pos]
+   clear * - odd hi hn mn hH sy h32 zero weak;omega
  have big:4≤8*a+20*ρ-8*τ:=by clear * - zero d;omega
  have py:0≤y:=by clear * - hy;omega
- clear * - ht hn mn big py mh pol weak;omega
+ by_cases hp:τ=0
+ · clear * - hp hn mn big py mh pol weak ha tt;omega
+ have sh:=s.double63 (by omega)
+ clear * - ht hn mn big py mh sh weak ha hp dv hy tt;omega
 theorem cFifteen62_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (_dv:32∣τ) (jl:l=3):
- 864759*(a%2)≤500000*(8*a+20*ρ-8*τ)+31143*H-31143*a+1031411*y+662*τ+21172*φ-3588514+148240*i+814926*m:=by
+ 839773*(a%2)≤500000*(8*a+20*ρ-8*τ)+102912*H-102912*a+1248479*y-25468*τ+50686*max 0 (τ-32)+1257*φ-3876864:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
  have f:=s.fl (by omega);have az:=f.az (by omega);have sz:=f.sz (by omega);have rz:=f.rz (by omega);have pl:=f.u jl
  grind -ring (liaSteps:=2500)
 
-def mix15:Mix:=⟨500000,31143,-31143,218722,662,0,21172⟩
+def mix15:Mix:=⟨500000,102912,-102912,64800,-25468,50686,1257⟩
 
 theorem node15 {k l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  (row:Site k l a H ρ τ y t φ i m) (cap:k≤3) (level:h=32) (dv:h∣τ) (jl:l=3):
  tall.den*(a%2)+tall.pen k a ≤
- mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ+tall.node k+(tall.i*i+tall.m*m)+812689*y:=by
+ mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ+tall.node k+(tall.i*i+tall.m*m)+1183679*y:=by
  subst h
  interval_cases k
  ·have c:=cFifteen62_0 row dv jl;simp[tall,mix15,Rate.pen,Rate.node,Mix.eval];omega
  ·have c:=cFifteen62_1 row dv jl;simp[tall,mix15,Rate.pen,Rate.node,Mix.eval];omega
  ·have c:=cFifteen62_2 row dv jl;simp[tall,mix15,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=cFifteen62_3 row dv jl;simp[tall,mix15,Rate.pen,Rate.node,Mix.eval];omega
+ ·have hi:=row.nn;have hm:=row.mn;have c:=cFifteen62_3 row dv jl;simp[tall,mix15,Rate.pen,Rate.node,Mix.eval];omega
 
 theorem outside15 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (level:h=32) (dv:h∣τ) (jl:l=3):
@@ -152,16 +161,33 @@ theorem outside15 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
      · clear * - same aa zero y0 tt pl hτ0;omega
      clear * - aa mh same weak zero alt y0 hτ0;omega
    have h32:32≤τ:=by clear * - ht dv hτ0;omega
-   clear * - h32 zero alt y0 small weak;omega
+   have sz:=f.sz (by omega);have rz:=f.rz (by omega)
+   by_cases same:a=H
+   · have lo:3≤a→False:=(s.extra rfl).2.2.2.1 zero same (by omega) (by omega) (by omega)
+     have one:τ=32→a=2→False:=(s.extra rfl).2.2.2.2.1 zero same (by omega) (by omega)
+     have big:96≤τ:=by
+       clear * - h32 dv ha zero alt lo one
+       have small:τ=32∨τ=64∨96≤τ:=by clear * - h32 dv;omega
+       have al:a≤2:=by by_contra! e;exact lo e
+       rcases small with e|e|e
+       · subst τ;have na:a≠2:=one rfl;omega
+       · subst τ;omega
+       · exact e
+     clear * - big zero alt y0 small weak;omega
+   have hH:a+8≤H:=by clear * - zero dv alt small same tt y0 sz rz;omega
+   clear * - h32 zero alt y0 hH weak;omega
  have big:4≤8*a+20*ρ-8*τ:=by clear * - d zero;omega
- clear * - mh ha ht yl yh pol big weak;omega
+ clear * - mh ha ht yl yh pol big weak az tt dv yu
+ by_cases h4:8*a+20*ρ-8*τ=4
+ · by_cases small:τ=0 <;> omega
+ omega
 
 theorem cost15 {W A R H Y₀ S U C B n0 n1 v den E i m Yn:ℤ}
  (b:Bounds W A R H Y₀ S U C B) (narrow:3*Yn≤S+4550)
  (data:tall.den*den+tall.e*E ≤
  mix15.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B+
- (tall.z*n0+tall.o*n1-tall.v*v)+(tall.i*i+tall.m*m)+812689*Yn):
- Rate.paid tall 3994603 W n0 n1 v den E i m:=by
+ (tall.z*n0+tall.o*n1-tall.v*v)+(tall.i*i+tall.m*m)+1183679*Yn):
+ Rate.paid tall 4011565 W n0 n1 v den E i m:=by
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid
  simp only [mix15,Mix.eval] at data

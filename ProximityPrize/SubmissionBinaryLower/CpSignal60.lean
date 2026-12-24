@@ -73,8 +73,25 @@ structure Choice (enabled:Bool) (g h x y u z R T:Q) (n d m:ℤ) (c:Tag) (v l:Q):
  lc:deg l≤c.limit (n+2097152) d m
  point:∀ t:F,Pick c (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z)
   (ord t R) (ord t T) (ord t v) (ord t l)
+def cap63 (c:Tag) (flag:Bool) (b d:ℤ):ℤ:=match c with
+ | .four => if flag then max 0 ((b-4*d+28)/16) else 0
+ | _ => 0
+def detail63 (c:Tag) (flag:Bool) (g h x y u z v w:ℤ):Prop:=match c with
+ | .eight => u%4=0 ∧ z%4=0
+ | .four => u%4=0 ∧ z%4=0 ∧
+    (if flag then MixOrd (g/4) (h/4) (x/4) (y/4) (u/4) (z/4) w
+     else g%8=0 ∧ x%8=0 ∧ y%8=0 ∧ ULow (x/4) (y/4) (u/4) (z/4) w)
+ | .ha => if flag then ULow (x/2) (y/2) (u/2) (z/2) w
+    else u%4=0 ∧ g-z+x-2*((x/2)%2)≤v ∧ g-z+y-2*((y/2)%2)≤v ∧ g-2*((z/2)%2)≤v
+ | _ => True
+def Auxiliary63 (c:Tag) (g h x y u z v:Q) (n d:ℤ):Prop:=
+ ∃ (flag:Bool) (w:Q),w≠0 ∧ deg w≤cap63 c flag (n+2097152) d ∧
+  ∀ t:F,detail63 c flag (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z) (ord t v) (ord t w)
+theorem plain63 {c:Tag} {g h x y u z v:Q} {n d:ℤ}
+ (ne:c≠.four ∧ c≠.eight ∧ c≠.ha):Auxiliary63 c g h x y u z v n d:=by
+ refine ⟨false,1,one_ne_zero,?_,?_⟩<;>cases c<;>simp_all [cap63,detail63,spatialDegree]
 def Chosen (enabled:Bool) (g h x y u z R T:Q) (n d m:ℤ):Prop:=
- ∃ c v l,Choice enabled g h x y u z R T n d m c v l
+ ∃ c v l,Auxiliary63 c g h x y u z v n d ∧ Choice enabled g h x y u z R T n d m c v l
 variable {g h x y u z:FractionRing F[X]}
 theorem Quad.here (r:Quad g h x y u z) (t:F):
  Orders t g h x y u z (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z):=

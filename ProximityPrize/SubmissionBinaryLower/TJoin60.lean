@@ -1,3 +1,9 @@
+import ProximityPrize.SubmissionBinaryLower.TLocalUhstd63
+import ProximityPrize.SubmissionBinaryLower.TLocalU3hi63
+import ProximityPrize.SubmissionBinaryLower.TLocalE8lo63
+import ProximityPrize.SubmissionBinaryLower.TLocalU3lo63
+import ProximityPrize.SubmissionBinaryLower.TLocalE8hi63
+import ProximityPrize.SubmissionBinaryLower.JointEight63
 import ProximityPrize.SubmissionBinaryLower.TThird60
 import ProximityPrize.SubmissionBinaryLower.EvenCuts47
 
@@ -556,6 +562,20 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+theorem eight_cases63 (input:NativeInputs A r)
+  (J e:K[X]) (Jn:J≠0) (en:e≠0)
+  (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3)) (S:Finset L):
+  let y:=yDegree (terminalCoordinates A B r)
+  59920≤y ∨ (96:ℚ)*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S ≤ 2097152+35*y:=by
+ dsimp only
+ have num:2^3*J.natDegree=524288+B.den.natDegree:=by
+  have d:=(A.second_G_degree B input.bn input.width).2
+  rw[gPow,natDegree_pow] at d
+  exact d
+ rw[←source_coordinate (A:=A) (B:=B) (r:=r)]
+ rcases B6444Jet.joint8_63 A B J e Jn en gPow dPow num S with high|low
+ ·left;exact_mod_cast high
+ ·right;exact_mod_cast low
 theorem sum_e8 (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3))
@@ -566,13 +586,19 @@ theorem sum_e8 (data:A.TerminalData B r) (input:NativeInputs A r)
  have fn:f≠0:=by intro z;exact rho_ne data (by rw[hf,z,zero_pow (by positivity)])
  have dn:=mul_nonpos_of_nonneg_of_nonpos (show (0:ℤ)≤4 by decide) (log_sum f fn df S Finset.subset_union_right)
  have hp:=flex_frame false data input 3 2 (by decide) (by decide) (by simp) J e Jn en gPow dPow f df hf
- have pt (x:L):=fre8 (hp x)
  have eq (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 3 J x=g-g%16:=charge_at 3 (by decide) J Jn gPow x
- apply ac.e8 dn
- have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
- simp only[←eq] at pay
- simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
- exact pay
+ rcases eight_cases63 input J e Jn en gPow dPow S with high|fee
+ ·have pt (x:L):=fre8hi63 (hp x)
+  apply ac.e8hi63 dn high
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=fre8lo63 (hp x)
+  apply ac.e8lo63 dn fee
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
 theorem sum_d8 (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3))
@@ -674,11 +700,11 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
- ·have pt (x:L):=fruh (hp x) j4 ((tw_local yn fn x a).2 zero).1
+ ·have pt (x:L):=fruhstd63 (hp x) j4 ((tw_local yn fn x a).2 zero).1
     (by rw[ey];exact ((tw_local yn fn x a).2 zero).2)
     (by rw[ey];intro hu;exact tw_near yn fn (add_one df) x a hu ty zero)
   have yn':(∑x∈S,twcost a P x)≤0:=tw_sum a P S Finset.subset_union_right
-  apply ac.uh dn yn'
+  apply ac.uhstd63 dn yn'
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
@@ -713,7 +739,6 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
   simp only[←eq] at pay
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
- have pt (x:L):=fru3 (hp x) ((aux x).1 mz)
  have cp:=native_hasseR_global_divisor_cap A B 3 J e Jn gPow dPow f fn mz S
   (Finset.subset_union_left.trans Finset.subset_union_right)
   (Finset.subset_union_right.trans Finset.subset_union_right)
@@ -725,11 +750,19 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
   rw[denominator_coordinate (A:=A) (B:=B) (r:=r),source_coordinate (A:=A) (B:=B) (r:=r)] at h
   unfold m
   linarith only[h]
- apply ac.u3 dn ym
- have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
- simp only[←eq] at pay
- simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
- exact pay
+ rcases eight_cases63 input J e Jn en gPow dPow S with high|fee
+ ·have pt (x:L):=fru3hi63 (hp x) ((aux x).1 mz)
+  apply ac.u3hi63 dn ym high
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=fru3lo63 (hp x) ((aux x).1 mz)
+  apply ac.u3lo63 dn ym fee
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
 theorem alternatives (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))

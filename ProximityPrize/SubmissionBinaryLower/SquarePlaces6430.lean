@@ -144,8 +144,8 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  291345*1000000≤1000000*t+2486881*n0+1243338*n1-1104114*v-63521*z ∨
-  284517*1000000≤1000000*t+2386237*n0+1193027*n1-1105623*v-79195*z:=by
+  291816*1000000≤1000000*t+2490368*n0+1245087*n1-1107734*v-63606*z ∨
+  285054*1000000≤1000000*t+2387549*n0+1193682*n1-1106823*v-79238*z:=by
  by_contra! hbad
  rcases le_max_iff.mp pole with h|h<;>rcases cmp with h'|h'<;>linarith
 theorem flat_objective6430 {D:KerD45Data}

@@ -376,7 +376,7 @@ theorem wr_small (wn:p.wr≠0):
   rw[natDegree_mul (pow_ne_zero _ p.gn) f.en,natDegree_pow]
  let dj:ℤ:=(delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+
   2*(cost D:ℤ)-1048576
- have key:=f.cap.smallWr p.boundT (g:=(p.g.natDegree:ℤ)) (j:=dj) (p:=(p.wr.natDegree:ℤ))
+ have key:=f.cap.smallWr f.width63 p.boundT (g:=(p.g.natDegree:ℤ)) (j:=dj) (p:=(p.wr.natDegree:ℤ))
   (by omega) le_rfl
  suffices hh:2*(p.wr.natDegree:ℤ)≤max ((cost D:ℤ)+2*(p.g.natDegree:ℤ)+f.E.natDegree)
    (2*(cost D:ℤ)+2*((loc (low D)).natDegree:ℤ)+2*dj) by

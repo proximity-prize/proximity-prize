@@ -80,6 +80,7 @@ structure Hard (j:ℕ) (a z t φ:ℤ) (mark:Prop):Prop where
  plus:3≤ j→2≤a→3≤ t→3≤ t+ root1 z t→mark
  third:j=3→ root2 z t≤ -2→2≤ t→(if 0≤ t+ root2 z t then-root2 z t else (t- root2 z t)/2-1)≤φ
  more:4≤ j→t+ root2 z t<0→(t+ root2 z t)%4=0
+ higher:4≤ j→2≤a→3≤ t→3≤ t+ root2 z t→mark
 theorem Test.hard (C:Test x A T V W J z t b) (D:Tape A T) (a:ℤ)
  (b1:1≤a→1≤ b) (b2:2≤a→3≤ b) (b3:z<0→3*a≥2*t+3→t+2≤ b):
  Hard D.j a z t (D.fee x) (Ge x (∂ V) 1):=by
@@ -98,7 +99,7 @@ theorem Test.hard (C:Test x A T V W J z t b) (D:Tape A T) (a:ℤ)
    have q:=fl.sz (by omega)
    unfold root2 root1;omega)
  refine ⟨?_,fun h=>C.par (D.az h),?_,?_,?_,?_,?_,fun h=>(stage2 (by omega)).par (D.rz h),
-  ?_,?_,fun h=>(stage3 (by omega)).par (D.uz h)⟩
+  ?_,?_,fun h=>(stage3 (by omega)).par (D.uz h),?_⟩
  ·intro h hz he
   rw[D.f0 h]
   exact C.logarithm (D.a h) hz (he.imp_left b1)
@@ -125,6 +126,9 @@ theorem Test.hard (C:Test x A T V W J z t b) (D:Tape A T) (a:ℤ)
  ·intro h hz ht
   rw[D.f3 h]
   exact (stage3 h.ge).last (D.u h) hz ht
+ ·intro h ha ht hz
+  have u:=(stage3 (by omega)).mark (D.uz h) (by omega) (b2 ha)
+  rwa [rationalDerivative_add,rationalDerivative_add,D.az (by omega),D.rz (by omega),add_zero,add_zero] at u
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
@@ -171,6 +175,14 @@ structure Site (k l:ℕ) (a H ρ τ y t φ i m:ℤ):Prop where
   (τ=2→8*a+20*ρ-8*τ=4→1≤H)∧
   (τ=4→a=2→ρ=1→H≠0)∧
   (τ=4→a=4→ρ=0→H≠6)
+ extra:k=4→
+  (τ=1→8*a+20*ρ-8*τ=4→H≠0)∧
+  (τ=2→8*a+20*ρ-8*τ=8→a=8→H≠0)∧
+  (8*a+20*ρ-8*τ=0→τ=0→a=0)∧
+  (8*a+20*ρ-8*τ=0→a=H→2≤l→l≤4→8≤τ→3≤a→False)∧
+  (8*a+20*ρ-8*τ=0→a=H→3≤l→l≤4→τ=32→a=2→False)∧
+  (l=0→8*a+20*ρ-8*τ=0→8≤τ→0<a→a+y+ρ-2*τ<0→
+    -(a+y+ρ-2*τ)≤φ∨t+(a+y+ρ-2*τ)≤2*(φ+(a+y+ρ-2*τ)+1))
  fl:l≤4→Floor60 l (a+y+ρ-2*τ) t φ
  hit:k=1→τ=4→a=3→ρ=0→H=4→3≤ l→l≤4→1≤ m
  boost:k=4→τ=4→a=4→ρ=0→H=4→l≤2→2≤φ
@@ -182,6 +194,8 @@ structure Site (k l:ℕ) (a H ρ τ y t φ i m:ℤ):Prop where
    (τ=0→ρ<0→B6407NativePlace.BetaExteriorPoleClass a H ρ y)
  fresh:k=2→τ=4→a=2→ρ=1→H=1→l≤2→l=0∧2≤φ
  fresh1:k=1→τ=8→a=1→ρ=3→H=0→False
+ boost63:k=4→l=1→τ=8→a=8→ρ=0→H=8→8≤φ
+ node63:k≤3→∃ θ γ u:ℤ,B6407NativePlace.BetaNodeOrders k a H ρ τ y θ γ u
 end
 section
 structure Mix where
@@ -223,9 +237,10 @@ structure Bounds (W A R H Y₀ S U C B:ℤ):Prop where
  hb:B≤0
  alt:A+4*R≤W-4∨3*A+8*R+S-8*U≤3*W-8
 def low (small:Bool):Rate:=
- ⟨6966190,3431185,3627474,848757,if small then 75498 else 150996,101349,if small then 366357 else 732714⟩
-def tall:Rate:=⟨6927126,3404929,3588514,864759,148240,114671,814926⟩
-def cross:Rate:=⟨8602448,4300472,4273580,524716,0,0,0⟩
+ ⟨6921404,3402153,3585225,863960,if small then 74087 else 148174,114520,if small then 427438 else 854876⟩
+def tall:Rate:=⟨7052653,3479585,3876864,839773,8796,90138,1691176⟩
+def eight62:Rate:=⟨6899777,3388407,3588946,870266,147324,120378,733782⟩
+def cross:Rate:=⟨8627768,4313184,4290740,526208,0,0,0⟩
 def Total (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
  ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
   ∀ (p:Mix) (r:Rate),Check p r h l→

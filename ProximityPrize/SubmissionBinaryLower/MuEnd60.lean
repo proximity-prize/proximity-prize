@@ -196,13 +196,13 @@ section
 def cross (z y:K):=b.A z*b.β y-b.A y*b.β z
 theorem cross_degree {z y:K} (hz:z∈b.W) (hy:y∈b.W)
   (le:(b.β y).natDegree≤(b.β z).natDegree):
-  (b.cross z y).natDegree≤103431+(b.β z).natDegree:=by
+  (b.cross z y).natDegree≤104782+(b.β z).natDegree:=by
  have e:b.cross z y=b.u z*b.β y-b.u y*b.β z:=by
   rw[cross,b.au hz,b.au hy];ring
  rw[e]
  apply (natDegree_sub_le _ _).trans
- exact max_le (natDegree_mul_le.trans (Nat.add_le_add (show (b.u z).natDegree≤103431 by have:=b.udg hz;omega) le))
-  (natDegree_mul_le.trans (Nat.add_le_add (show (b.u y).natDegree≤103431 by have:=b.udg hy;omega) le_rfl))
+ exact max_le (natDegree_mul_le.trans (Nat.add_le_add (show (b.u z).natDegree≤104782 by have:=b.udg hz;omega) le))
+  (natDegree_mul_le.trans (Nat.add_le_add (show (b.u y).natDegree≤104782 by have:=b.udg hy;omega) le_rfl))
 theorem cross_inside {z y:K} (hz:z∈b.W) (hy:y∈b.W)
   (dn:b.cross z y≠0) (x:F) (ht:0< v4 i x b.T):
   2*v4 i x (b.row z hz).Δ≤4*v4 i x (b.cross z y)+v4 i x b.B:=by
@@ -376,8 +376,8 @@ theorem mv60 {z:K} (h:z∈l.V) (x:F):
  rw[b.me (l.sub h)]
  exact (b.row z (l.sub h)).vmb i x
 theorem out60 {z:K} (h:z∈l.V) (x:F) (t:v4 i x b.T=0):
- 32*(2*v4 i x (l.L z)-v4 i x (b.m z))≤16*v4 i x (l.L z)+5*v4 i x (core60 (f:=f) z)+
- 3*v4 i x (b.row z (l.sub h)).E:=by
+ 32*(2*v4 i x (l.L z)-v4 i x (b.m z))≤16*v4 i x (l.L z)+6*v4 i x (core60 (f:=f) z)+
+ 2*v4 i x (b.row z (l.sub h)).E:=by
  let y:=b.row z (l.sub h)
  obtain ⟨n,g0,_,_⟩:=b.external60 (l.sub h) x t
  have e:=l.mv60 h x
@@ -393,13 +393,13 @@ end
 section
 variable (w:Fin 4→K) (hw:∀j,w j∈l.V)
 def cost60 (x:F) (j:Fin 4):ℤ:=
- 5*v4 i x (core60 (f:=f) (w j))+3*v4 i x (b.row (w j) (l.sub (hw j))).E
+ 6*v4 i x (core60 (f:=f) (w j))+2*v4 i x (b.row (w j) (l.sub (hw j))).E
 theorem costnn60 (x:F) (j:Fin 4):0≤l.cost60 w hw x j:=by
  unfold cost60; exact add_nonneg (mul_nonneg (by decide) (vnn ..)) (mul_nonneg (by decide) (vnn ..))
 theorem fixed60 (j k:Fin 4) (x:F) (ht:0<v4 i x b.T):
  let U:=fun j=>v4 i x (l.L (w j))
  let y0:=fun j=>2*U j-v4 i x (b.m (w j))
- 16*y0 j+16*(2*U k-v4 i x (b.row (w k) (l.sub (hw k))).E/2)+72*v4 i x (l.triple60 (hw 0))≤
+ 16*y0 j+16*(2*U k-v4 i x (b.row (w k) (l.sub (hw k))).E/2)+64*v4 i x (l.triple60 (hw 0))≤
  8*v4 i x b.B+16*(∑j,U j)+∑j,l.cost60 w hw x j:=by
  intro U y0
  let e:=fun j=>v4 i x (b.row (w j) (l.sub (hw j))).E
@@ -427,12 +427,12 @@ theorem fixed60 (j k:Fin 4) (x:F) (ht:0<v4 i x b.T):
    (vnn ..) (vnn ..) (vnn ..) (vnn ..) hi (by have:=eq k;omega) (ua k) td (vnn ..)
    (by have:=eq t;omega) tr
  let C0:=2*(a/2)
- have low:20*C0+3*e k+9*e t≤∑j,l.cost60 w hw x j:=by
-  have le (d:Fin 4) (_:d∈Finset.univ):5*C0+3*e t+(if d=k then 3*e k-3*e t else 0)≤l.cost60 w hw x d:=by
+ have low:24*C0+2*e k+6*e t≤∑j,l.cost60 w hw x j:=by
+  have le (d:Fin 4) (_:d∈Finset.univ):6*C0+2*e t+(if d=k then 2*e k-2*e t else 0)≤l.cost60 w hw x d:=by
    obtain ⟨h1,h2⟩:=l.coreOrd60 (hw d) x
    rw[av] at h1
    have h:=tm d (Finset.mem_univ _)
-   change _≤_+3*e d
+   change _≤_+2*e d
    unfold C0
    split
    ·subst d;omega
@@ -443,7 +443,7 @@ theorem fixed60 (j k:Fin 4) (x:F) (ht:0<v4 i x b.T):
   omega
  have ub:=Finset.single_le_sum (f:=U) (fun j _=>vnn ..) (Finset.mem_univ k)
  have bb:B≤v4 i x b.B:=b.bv _ (l.sub (hw 0)) x ht
- change _+72*D≤_
+ change _+64*D≤_
  unfold C0 at low;unfold e at pay low
  clear * - pay low ub bb;omega
 end
@@ -585,7 +585,7 @@ section
 theorem point60 (w:Fin 4→K) (hw:∀j,w j∈l.V)
  (c:Fin 4→K[X]) (fit:∀j,l.u2*l.X2 w j=l.u2*l.col60 w c j)
  (ne:l.hit60 w c≠0) (x:F):
- 16*v4 i x g.t+72*v4 i x (l.triple60 (hw 0))+48*(∑j,v4 i x (l.L (w j)))≤
+ 16*v4 i x g.t+64*v4 i x (l.triple60 (hw 0))+48*(∑j,v4 i x (l.L (w j)))≤
  32*v4 i x (l.hit60 w c)+8*v4 i x b.B+∑j,l.cost60 w hw x j:=by
  obtain ⟨j,k,lo,hi⟩:=l.order60 w hw c fit ne x
  dsimp only at hi lo
@@ -607,9 +607,9 @@ theorem count60 (w:Fin 4→K) (hw:∀j,w j∈l.V)
  {u:ℕ} (u0:∀j,(l.L (w j)).natDegree=u)
  (c:Fin 4→K[X]) (fit:∀j,l.u2*l.X2 w j=l.u2*l.col60 w c j)
  (ne:l.hit60 w c≠0):
- 16*g.t.natDegree+72*(l.triple60 (hw 0)).natDegree+192*u≤
+ 16*g.t.natDegree+64*(l.triple60 (hw 0)).natDegree+192*u≤
  32*(l.hit60 w c).natDegree+8*b.B.natDegree+
-  (∑j:Fin 4,(5*(core60 (f:=f) (w j)).natDegree+3*(b.row (w j) (l.sub (hw j))).E.natDegree)):=by
+  (∑j:Fin 4,(6*(core60 (f:=f) (w j)).natDegree+2*(b.row (w j) (l.sub (hw j))).E.natDegree)):=by
  let R:K[X]→Finset F:=fun p=>(p.map i).roots.toFinset
  let G:Finset F:=(R g.t∪R (l.triple60 (hw 0)))∪Finset.univ.biUnion fun j=>R (l.L (w j))
  have p0:=Finset.sum_le_sum (s:=G) (fun x _=>l.point60 w hw c fit ne x)
@@ -623,7 +623,7 @@ theorem count60 (w:Fin 4→K) (hw:∀j,w j∈l.V)
  rw[Finset.sum_comm] at a
  simp only[Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at a
  have d (j:Fin 4) (_:j∈Finset.univ):∑x∈G,l.cost60 w hw x j≤
-   ((5*(core60 (f:=f) (w j)).natDegree+3*(b.row (w j) (l.sub (hw j))).E.natDegree:ℕ):ℤ):=by
+   ((6*(core60 (f:=f) (w j)).natDegree+2*(b.row (w j) (l.sub (hw j))).E.natDegree:ℕ):ℤ):=by
   unfold cost60
   simp only[Finset.sum_add_distrib,←Finset.mul_sum,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
   exact add_le_add (mul_le_mul_of_nonneg_left (vSum ..) (by decide)) (mul_le_mul_of_nonneg_left (vSum ..) (by decide))
@@ -636,8 +636,8 @@ end
 section
 theorem pay60 {z w y:K} (hy:y∈l.V) (hw:w∈l.V) (mm:(b.row y (l.sub hy)).E.natDegree≤(b.row w (l.sub hw)).E.natDegree) (hz:z∈l.V) (em:(b.row z (l.sub hz)).E.natDegree≤(b.row w (l.sub hw)).E.natDegree):
  let v:=(b.row w (l.sub hw)).D.n3
- 8*(b.m y).natDegree+8*b.κ+4*r.l.natDegree+5*(core60 (f:=f) z).natDegree+3*(b.row z (l.sub hz)).E.natDegree≤
- 4194310+18*v:=by
+ 8*(b.m y).natDegree+8*b.κ+4*r.l.natDegree+6*(core60 (f:=f) z).natDegree+2*(b.row z (l.sub hz)).E.natDegree≤
+ 4194310+16*v:=by
  intro v
  let a:=b.row y (l.sub hy)
  have m:2*(b.m y).natDegree≤b.κ+r.l.natDegree+a.E.natDegree:=by
@@ -654,17 +654,18 @@ theorem pay60 {z w y:K} (hy:y∈l.V) (hw:w∈l.V) (mm:(b.row y (l.sub hy)).E.nat
   unfold v KerD45Data.n3
   rw[b.orders z (l.sub hz) w (l.sub hw)]
  obtain ⟨low,fee⟩:=b.cheap60 (l.sub hz)
- rw[eq] at fee
+ obtain ⟨even63,mu63⟩:=b.cheap63 (l.sub hz)
+ rw[eq] at fee even63 mu63
  have h:=b.meas w (l.sub hw)
  have h0:=MuCut60.global60 b.κ r.l.natDegree v (b.row w (l.sub hw)).E.natDegree (core60 (f:=f) z).natDegree
-  (by unfold core60;omega) h.wid h.joint h.caps.2.2.2 (by positivity) (by positivity) (by positivity)
+  (by unfold core60;omega) (by unfold core60;omega) (by unfold core60;omega) h.wid h.joint h.caps.2.2.2 (by positivity) (by positivity) (by positivity)
  unfold a at *;omega
 theorem limit60 (w:Fin 4→K) (hw:∀j,w j∈l.V)
  {u:ℕ} (u0:∀j,(l.L (w j)).natDegree=u)
  (c:Fin 4→K[X]) (cd:∀j,(c j).natDegree=0):
  32*(l.hit60 w c).natDegree+8*b.B.natDegree+
-  (∑j:Fin 4,(5*(core60 (f:=f) (w j)).natDegree+3*(b.row (w j) (l.sub (hw j))).E.natDegree))<
-  16*g.t.natDegree+72*(l.triple60 (hw 0)).natDegree+192*u:=by
+  (∑j:Fin 4,(6*(core60 (f:=f) (w j)).natDegree+2*(b.row (w j) (l.sub (hw j))).E.natDegree))<
+  16*g.t.natDegree+64*(l.triple60 (hw 0)).natDegree+192*u:=by
  obtain ⟨k,_,mx⟩:=Finset.exists_max_image Finset.univ
   (fun j=>(Rz (b:=b) (w j)).natDegree) Finset.univ_nonempty
  let n:=(Rz (b:=b) (w k)).natDegree
@@ -685,8 +686,8 @@ theorem limit60 (w:Fin 4→K) (hw:∀j,w j∈l.V)
   rw[l.trip60 (hw 0) (hw s),triple60,Twin.triple_degree49]
  have bz:=p.bz48 g b.B b.κ b.bn b.vd (b.row _ (l.sub (hw k)))
  have bd:n≤(b.m (w k)).natDegree+(p.BB (w k)).natDegree:=natDegree_mul_le
- have h (j:Fin 4) (_:j∈Finset.univ):8*n+5*(core60 (f:=f) (w j)).natDegree+3*(b.row (w j) (l.sub (hw j))).E.natDegree+2*b.B.natDegree+1≤
-  4*g.t.natDegree+18*(l.triple60 (hw 0)).natDegree:=by
+ have h (j:Fin 4) (_:j∈Finset.univ):8*n+6*(core60 (f:=f) (w j)).natDegree+2*(b.row (w j) (l.sub (hw j))).E.natDegree+2*b.B.natDegree+1≤
+  4*g.t.natDegree+16*(l.triple60 (hw 0)).natDegree:=by
   have q:=l.pay60 (hw k) (hw s) (em _ (Finset.mem_univ _)) (hw j) (em _ (Finset.mem_univ _))
   omega
  have d:=Finset.sum_le_sum h

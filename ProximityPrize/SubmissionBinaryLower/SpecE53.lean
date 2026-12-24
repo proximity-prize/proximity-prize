@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.PointHigh1663
 import ProximityPrize.SubmissionBinaryLower.GroupOfEBook45
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
@@ -52,15 +53,15 @@ theorem beginE53 (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:FifthJet.
     ·rw[max_eq_right cut] at hs41
      have am:30821943552+28696*zDen+22657*degY+118064*nThree+129428*nOne≤26358*degK+46216*degU+10784*degR+258984*nLow:=by linarith only[hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
      exact .inl (.flat16m1 (by exact_mod_cast hzeta) (by exact_mod_cast cut) (by exact_mod_cast am))
-   ·have paid:=allD rfl 3 16 ⟨258,288,166,156,146,34,18,0,0,0,656,900,190,0,1⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49High16BigR0.fee50 (by decide)
+   ·have paid:=allD rfl 3 16 ⟨3888,4545,2732,2254,2347,653,207,0,0,0,10134,10248,0,0,17⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl validHigh16_63.fee50 (by decide)
     simp only[Weight.score] at paid
     simp only[FifthJet.Trial.price42] at hs41
     rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
     ·rw[max_eq_left cut] at hs41
-     have am:337641568+464*zDen+205*degY+1312*nThree+380*nOne≤258*degK+576*degU+332*degR+1800*nLow:=by linarith only[hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+     have am:10456416384+13524*zDen+6355*degY+40536*nThree≤7776*degK+18180*degU+10928*degR+40992*nLow:=by linarith only[hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
      exact .inl (.high16m0 (by exact_mod_cast hzeta) (by exact_mod_cast cut) (by exact_mod_cast am))
     ·rw[max_eq_right cut] at hs41
-     have am:337641568+240*zDen+205*degY+1312*nThree+380*nOne≤314*degK+464*degU+220*degR+1800*nLow:=by linarith only[hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+     have am:10456416384+5908*zDen+6355*degY+40536*nThree≤9680*degK+14372*degU+7120*degR+40992*nLow:=by linarith only[hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
      exact .inl (.high16m1 (by exact_mod_cast hzeta) (by exact_mod_cast cut) (by exact_mod_cast am))
   ·have paid:=all 16 ⟨12380,12380,2893,11800,8852,6489,1012,0,0,3120,29516,64774,32357,0,520⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49Aux16BigR0.fee50 (by decide)
    simp only[Weight.score] at paid

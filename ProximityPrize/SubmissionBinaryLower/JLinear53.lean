@@ -70,12 +70,49 @@ private theorem independent53 {u v:F[X]} (m k:ℕ) (hn:h≠0) (un:u≠0)
  apply ne
  funext ⟨i,j,t⟩
  exact row_zero _ (pair_zero un uc (r i) ((row_deg _).trans_lt dk) (qz i) j) t
-theorem Frame.rectCut53 (f:Frame S P D h l p) (hd:h.natDegree=D) (m c k r M:ℕ)
+/- When the degree of u itself exceeds the degree of the whole
+   outer block, use coprimality before separating the powers of h. -/
+private theorem independentRev63 {u v:F[X]} (m k:ℕ) (hn:h≠0) (un:u≠0)
+  (uc:IsCoprime u v) (hk:k<h.natDegree) (hu:m*h.natDegree+k<u.natDegree)
+  (w:Fin (m+1) × Bool × Fin (k+1) → F) (ne:w≠0) :
+  (∑ i,C (w i)*rect53 h u v m k i)≠0:=by
+ let r (i:Fin (m+1)) (j:Bool):=row (fun t=>w (i,j,t))
+ let q (j:Bool):=∑ i:Fin (m+1),h^i.val*r i j
+ have top (j:Bool):(q j).natDegree<u.natDegree:=by
+  apply lt_of_le_of_lt _ hu
+  apply natDegree_sum_le_of_forall_le
+  intro i _
+  apply natDegree_mul_le.trans
+  rw[natDegree_pow]
+  exact Nat.add_le_add (Nat.mul_le_mul_right _ (by omega)) (row_deg _)
+ have eq:(∑ i,C (w i)*rect53 h u v m k i)=∑ j,pick u v j*q j:=by
+  unfold q
+  simp only[Finset.mul_sum]
+  rw[Finset.sum_comm,Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw[Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro j _
+  unfold r row
+  rw[Finset.mul_sum,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro t _
+  unfold rect53
+  ring
+ rw[eq]
+ intro z
+ have qq:=pair_zero un uc q (top _) z
+ apply ne
+ funext ⟨i,j,t⟩
+ have rr:=outer53 hn (fun i=>r i j) (fun i=>(row_deg _).trans_lt hk) (qq j)
+ exact row_zero _ (rr i) t
+theorem Frame.splitCut63 (f:Frame S P D h l p) (hd:h.natDegree=D) (m c k r M:ℕ)
   (cc:max S.e.natDegree p.natDegree≤c)
-  (dk:k<S.U.natDegree) (du:S.U.natDegree+k<D)
+  (side:(k<S.U.natDegree ∧ S.U.natDegree+k<D) ∨ (k<D ∧ m*D+k<S.U.natDegree))
   (pos:0<r) (low:r≤P) (high:m*D+S.U.natDegree+k<(M+1)*r)
   (count:(m*c+k+1)*r<(m+1)*(2*(k+1))):Cut S M:=by
- have hn:h≠0:=by intro z;rw[z,natDegree_zero] at hd;omega
+ have hn:h≠0:=by intro z;rw[z,natDegree_zero] at hd;rcases side with a|a<;>omega
  have e0:Packed S 1 0 c (1:F[X]):=by
   refine ⟨here S.e,(here_deg S.e).trans ((le_max_left _ _).trans cc),?_⟩
   intro R _ _ σ x y nil hJ hU he
@@ -115,8 +152,17 @@ theorem Frame.rectCut53 (f:Frame S P D h l p) (hd:h.natDegree=D) (m c k r M:ℕ)
  have nc:(m*c+k+1)*r<Fintype.card (Fin (m+1) × Bool × Fin (k+1)):=by
   simpa only [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool] using count
  obtain ⟨g,gn,dg,w⟩:=interpolateWith S R m S.ℓ (m*c+k) r _ pk top
-  (independent53 m k hn f.un f.redU dv dk (by rwa [hd])) (by rwa [f.len]) nc
+  (by
+    rcases side with ⟨dk,du⟩|⟨dk,du⟩
+    ·exact independent53 m k hn f.un f.redU dv dk (by rwa [hd])
+    exact independentRev63 m k hn f.un f.redU (by rwa [hd]) (by rwa [hd])) (by rwa [f.len]) nc
  exact ⟨r,pos,g,gn,dg.trans_lt high,w⟩
+theorem Frame.rectCut53 (f:Frame S P D h l p) (hd:h.natDegree=D) (m c k r M:ℕ)
+  (cc:max S.e.natDegree p.natDegree≤c)
+  (dk:k<S.U.natDegree) (du:S.U.natDegree+k<D)
+  (pos:0<r) (low:r≤P) (high:m*D+S.U.natDegree+k<(M+1)*r)
+  (count:(m*c+k+1)*r<(m+1)*(2*(k+1))):Cut S M:=by
+ exact f.splitCut63 hd m c k r M cc (.inl ⟨dk,du⟩) pos low high count
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end

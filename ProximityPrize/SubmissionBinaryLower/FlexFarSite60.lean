@@ -207,9 +207,9 @@ theorem billedFar60 {v:ℕ} (pos:0< Fintype.card I)
     hd hn low top qu 0 (zFlex60 e/n) (by norm_num)
   simp only[Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_zero,
    mul_zero,zero_mul,zero_pow (by decide:(2:ℕ)≠0),sub_zero,add_zero] at q
-  have w:=fee60 (n:=n) (a:=∑i,(a i:ℝ)) (b:=∑i,(a i:ℝ)) (c:=0) (t:=0) (v:=v)
-    (k:=∑i,∑j,kernel P Q M i j) (by unfold n;exact_mod_cast pos) rfl lo hi
-    (by simp) (R:=(rootMultiplicity 0 (resultant g B 4 e):ℝ)-1)
+  have w:=fee63 (n:=n) (z:=zFlex60 e) (a:=∑i,(a i:ℝ)) (b:=∑i,(a i:ℝ)) (c:=0) (t:=0) (v:=v)
+    (K:=∑i,∑j,kernel P Q M i j) (by unfold n;exact_mod_cast pos) (.inl ⟨rfl,rfl⟩) lo hi 0 (2*v) 0
+    (by simp) (.inr rfl) (by omega) (R:=(rootMultiplicity 0 (resultant g B 4 e):ℝ)-1)
     (S:=(rootMultiplicity 0 (resultant g B 4 e):ℝ)-1) (by simp) (by simpa only [Nat.sub_zero,n] using q)
   simp only[Nat.cast_zero,mul_zero,add_zero] at w
   linarith only[w]

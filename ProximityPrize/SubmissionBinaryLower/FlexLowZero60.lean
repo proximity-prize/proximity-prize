@@ -17,8 +17,40 @@ def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*zFlex60 e-(e:ℝ)≤(if e=13 then (33:ℝ) else 40):=by
+ 6*zFlex60 e-(e:ℝ)-(if e=13 then (0:ℝ) else 77/25)≤(if e=13 then (33:ℝ) else 38):=by
  interval_cases e<;>norm_num[zFlex60]
+private theorem highVertical63 {S R T A U ρ F:ℝ} (he:14≤e) (hi:e≤15) (hd:0<d)
+ (nn:0≤F) (ar:A≤R) (aw:A≤w) (ut:U≤T) (uo:U≤ρ)
+ (kind:(w=1∧ρ=1)∨(w=4∧ρ=1/2))
+ (vol:3*R+(2*(g:ℝ)+3*d)*T≤(if g=0 then (15:ℝ) else e))
+ (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*A+recovery60 e*g-
+     (2*(g:ℝ)+3*d)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
+ S+(if e=13 then (0:ℝ) else 77/25)*d≤lowCorePrice62 e+F:=by
+ have ev:(if g=0 then (15:ℝ) else e)≤15:=by split<;>norm_cast<;>omega
+ have vn:0≤2*(g:ℝ)+3*d:=by positivity
+ have vv:=mul_le_mul_of_nonneg_left vol vn
+ have vu:=mul_le_mul_of_nonneg_left ut vn
+ have vp:=mul_le_mul_of_nonneg_left uo vn
+ have b:=bd ((2*(g:ℝ)+3*d)/3)
+ have gd:(1:ℝ)≤d:=by exact_mod_cast hd
+ have gn:0≤(g:ℝ):=by positivity
+ have ru:ρ≤1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩<;>norm_num
+ by_cases large:2≤d ∨ 2≤g
+ ·rcases large with big|big
+  ·have box:=vol.trans ev
+   have bx:=mul_le_mul_of_nonneg_left box vn
+   have h:(2:ℝ)≤d:=by exact_mod_cast big
+   interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at b box bx ⊢<;>
+     linarith only[b,ar,bx,box,vu,ru,nn,h,gn]
+  rw[if_neg (show g≠0 by omega)] at vv vol
+  have h:(2:ℝ)≤g:=by exact_mod_cast big
+  interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at b vol vv ⊢<;>
+    linarith only[b,ar,vv,vol,vu,ru,nn,h,gd]
+ have bx:=mul_le_mul_of_nonneg_left (vol.trans ev) vn
+ have gh:(g:ℝ)≤1:=by exact_mod_cast (by omega:g≤1)
+ rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+ all_goals interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at b bx vp aw ⊢<;>
+   linarith only[b,aw,bx,vp,nn,gh,gd,gn]
 theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (he:e≤15) (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
   (tr:Trial H 4 P Q p w) (pos:0<d∨0<g)
@@ -29,7 +61,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i)):
-  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (33:ℝ) else 40)*d:=by
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (33:ℝ) else 38)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -66,8 +98,8 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
- have transfer (r:S≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
-    lowCorePrice62 e+F+(if e=13 then (33:ℝ) else 40)*d:=by
+ have transfer (r:S+(if e=13 then (0:ℝ) else 77/25)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
+    lowCorePrice62 e+F+(if e=13 then (33:ℝ) else 38)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -88,6 +120,25 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   unfold V at vol bd
   push_cast at vol bd
   have vo:3*R+2*(g:ℝ)*T≤e:=by linarith only[vol,mul_nonneg (Nat.cast_nonneg (α:=ℝ) d) tn]
+  by_cases wide:14≤e ∧ 0<d
+  ·refine highVertical63 (g:=g) wide.1 he wide.2 nn ar aw ut uo ?_ (by rw[if_neg (by omega)];exact vol) ?_
+   ·rcases kind with h|⟨_,_,h,_⟩|⟨_,_,h,_⟩|⟨u,r,_⟩
+    ·exact .inl h
+    ·omega
+    ·omega
+    exact .inr ⟨u,r⟩
+   intro l
+   have b:=bd z l
+   rw[zn] at b
+   unfold S
+   linarith only[b]
+  have flat:(if e=13 then (0:ℝ) else 77/25)*d=0:=by
+   split
+   ·simp
+   have := v.room
+   rw[show d=0 by omega]
+   simp
+  rw[flat,add_zero]
   refine lowPositive60 gg v.room he rn an ar tn ut (D:=3*d) (by positivity) vo aw uo nn ?_ ?_
   ·rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,hf|hd,_⟩
    ·exact .inl ⟨by norm_num,rfl⟩
@@ -102,12 +153,30 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   unfold S
   linarith only[b]
  have hd:0<d:=by omega
- have pay(i:I):X^(1*shade a d i+1)∣form f 5 (P i) (Q i):=by
+ have pay(i:I):X^(1*shade a d i+d)∣form f 5 (P i) (Q i):=by
   apply dvd_trans _ (fa hd i)
   exact pow_dvd_pow _ (by have:=eq i;omega)
  obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,ut,uo,vol,bd⟩:=data.lowDual60 mp tr ks (.inl rfl)
-   (show 1≤V by unfold V;omega) fd (fp hd) pay (etaFlex60 e) ρ en cov
+   (show d≤V by unfold V;omega) fd (fp hd) pay (etaFlex60 e) ρ en cov
  have g0:g=0:=by omega
+ have he':=v.room
+ by_cases wide:14≤e
+ ·refine highVertical63 (g:=g) wide he hd nn ar aw ut uo ?_ ?_ ?_
+  ·rcases kind with h|⟨_,_,h,_⟩|⟨_,_,h,_⟩|⟨u,r,_⟩
+   ·exact .inl h
+   ·omega
+   ·omega
+   exact .inr ⟨u,r⟩
+  ·rw[g0]
+   norm_num at vol ⊢
+   linarith only[vol]
+  intro l
+  have b:=bd z l
+  rw[zn] at b
+  unfold V at b
+  unfold S
+  push_cast at b
+  linarith only[b]
  have vr:3*R≤(V:ℝ)*R:=mul_le_mul_of_nonneg_right (by exact_mod_cast (by unfold V;omega:3≤V)) rn
  have b(l:ℝ):S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*A-3*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T:=by
   have r:=bd z l
@@ -115,19 +184,21 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   unfold S
   rw[g0,Nat.cast_zero,mul_zero]
   linarith only[r,vr]
- norm_num at vol
+ have v5: R+T≤5:=by
+  norm_num at vol
+  have dr:=mul_le_mul_of_nonneg_right (show (1:ℝ)≤d by exact_mod_cast hd) tn
+  linarith only[vol,dr]
+ have eq13:e=13:=by omega
+ subst e
  rcases kind with ⟨rfl,rfl⟩|⟨_,_,bad,_⟩|⟨_,_,bad,_⟩|⟨rfl,rfl,_,_⟩
- ·norm_num at aw
-  have he':=v.room
-  interval_cases e<;>have bb:=b 1<;>norm_num[lowCorePrice62,zFlex60,etaFlex60] at bb ⊢<;>linarith only[bb,aw,vol,uo,nn]
+ ·have bb:=b 1
+  norm_num[lowCorePrice62,zFlex60,etaFlex60] at aw bb ⊢
+  linarith only[bb,aw,v5,uo,nn]
  ·omega
  ·omega
- norm_num at aw
- have he':=v.room
- interval_cases e
- ·have bb:=b (9/4);norm_num[lowCorePrice62,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
- ·have bb:=b (4/5);norm_num[lowCorePrice62,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
- ·have bb:=b (4/5);norm_num[lowCorePrice62,zFlex60,etaFlex60] at bb ⊢;linarith only[bb,aw,ar,vol,uo,nn]
+ have bb:=b (9/4)
+ norm_num[lowCorePrice62,zFlex60,etaFlex60] at aw bb ⊢
+ linarith only[bb,aw,ar,v5,uo,nn]
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end

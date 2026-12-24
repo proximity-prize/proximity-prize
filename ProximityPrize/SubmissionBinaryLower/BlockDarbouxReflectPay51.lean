@@ -526,7 +526,7 @@ def earns44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
    (r B t:K[X]) (dL:Hasse EL) (y:E) (w D z S T:ℕ):=
   ∃ c A F C G:ℕ,B.natDegree+c=D ∧
    t∣B∧P.provided h f (r*t) dL y A F∧paidUp R h' f' dL (revTag w (σ y)) C G ∧
-   S+2*z+4≤A+C+39*c∧F+G≤ T
+   S+2*z+4≤A+C+38*c∧F+G≤ T
 def work44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
    (r m:K[X]) (dL:Hasse EL) (q:Layout) (w H z δ:ℕ) (u:q.space L):=
   (∀i∈P.rows,P.collects q (μ r) (μ m) (h.map μ) (f.map μ) dL i u) ∧

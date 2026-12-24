@@ -16,6 +16,28 @@ set_option linter.unusedSectionVars false
 open Companion32
 variable {g h x y u z R T ν:FractionRing F[X]} {n d m:ℤ}
 open Quad
+theorem stationary63 {g h x y u z:Q} (r:Quad g h x y u z)
+    (dh:∂ h=0) (du:∂ u=0) (ng:∂ g≠0) (q:F):
+ let gord:=ord q g
+ let xord:=ord q x
+ let yord:=ord q y
+ let zord:=ord q z
+ gord-zord+xord-xord%2≤ord q (∂ g) ∧ gord-zord+yord-yord%2≤ord q (∂ g) ∧ gord-zord%2≤ord q (∂ g):=by
+ have ab:=congrArg rationalDerivative r.ratio
+ rw[rationalDerivative_mul,rationalDerivative_mul,dh,du,zero_mul,mul_zero,add_zero] at ab
+ have eq:∂ z*g=z*∂ g:=(eq_neg_of_add_eq_zero_left ab).trans (CharTwo.neg_eq _)
+ have zn:∂ z≠0:=left_ne_zero_of_mul (eq.symm ▸ mul_ne_zero r.zn ng)
+ have yz:∂ y=∂ z:=by rw[←r.link,rationalDerivative_add,du,zero_add]
+ have xz:∂ x=∂ z:=(dlextra r.base).trans yz
+ have xo:=rational_derivative_lower_order q r.xn (xz ▸ zn)
+ have yo:=rational_derivative_lower_order q r.yn (yz ▸ zn)
+ have zo:=rational_derivative_lower_order q r.zn zn
+ have pr:=congrArg (ord q) eq
+ rw[ord_mul q zn r.gn,ord_mul q r.zn ng] at pr
+ rw[xz] at xo
+ rw[yz] at yo
+ dsimp only
+ omega
 variable {g₁ h₁ x₁ y₁ u₁ z₁:FractionRing F[X]}
 private theorem derivative_root41 {g ν V:Q} {u:ℤ}
   (gu:g+ν≠0→deg (g+ν)≤ u) (u0:0≤ u)
@@ -93,7 +115,7 @@ theorem flatH (dh:∂ h₁=0) (ng:∂ g₁≠0)
   omega
  by_cases mf:mix g₁ h₁ x₁ u₁=0
  ·have nf:∂ (x₁*u₁)=0:=(dlzero (mul_ne_zero s.xn s.un)).mp ((s.hf dh).symm.trans mf)
-  refine ⟨.hb,_,1,⟨rfl,nz,one_ne_zero,vc,by simp[Tag.limit,spatialDegree],?_⟩⟩
+  refine ⟨.hb,_,1,plain63 (by simp),⟨rfl,nz,one_ne_zero,vc,by simp[Tag.limit,spatialDegree],?_⟩⟩
   intro t
   obtain ⟨a,b⟩:=s.liftO ag ah ax ay au az t
   have c:=flat_order (mul_ne_zero s.xn s.un) nf t
@@ -105,7 +127,20 @@ theorem flatH (dh:∂ h₁=0) (ng:∂ g₁≠0)
   constructor<;>omega
  have mu:dl (x₁*u₁)≠0:=(s.hf dh) ▸ mf
  have uc:=dlmax _ (mul_ne_zero s.xn s.un) (mt (dlzero (mul_ne_zero s.xn s.un)).mpr mu)
- refine ⟨.ha,_,dl (x₁*u₁),⟨rfl,nz,mu,vc,uc,?_⟩⟩
+ refine ⟨.ha,_,dl (x₁*u₁),?_,⟨rfl,nz,mu,vc,uc,?_⟩⟩
+ ·by_cases du:∂ u₁=0
+  ·refine ⟨false,1,one_ne_zero,by simp[cap63,spatialDegree],?_⟩
+   intro t
+   have f:=flat_order s.un du t
+   obtain ⟨a,b,c⟩:=stationary63 s dh du ng t
+   simp only[detail63,Bool.false_eq_true,if_false,ag,ax,ay,az,au,ord_pow t s.gn,
+      ord_pow t s.xn,ord_pow t s.yn,ord_pow t s.zn,ord_pow t s.un,ord_pow t ng]
+   omega
+  refine ⟨true,_,div_ne_zero du s.un,dlmax _ s.un du,?_⟩
+  intro t
+  obtain ⟨_,o⟩:=s.liftO ag ah ax ay au az t
+  obtain ⟨a,b,c⟩:=s.uLow o du
+  exact ⟨a,b,c⟩
  intro t
  obtain ⟨a,b⟩:=s.liftO ag ah ax ay au az t
  refine ⟨fun _=>old t,⟨a,?_,(lowL (b.ax.prod b.au)).low mu⟩,by simp,by simp⟩

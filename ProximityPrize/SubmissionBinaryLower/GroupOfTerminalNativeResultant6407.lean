@@ -185,7 +185,7 @@ private lemma checkSideP64_card_le
   rw[show ((16*N_eff*N:ℕ):ℚ)/(10000^2:ℚ)+(N:ℚ) =
     (((16*N_eff*N:ℕ):ℚ)+(N:ℚ)*(10000^2:ℚ))/(10000^2:ℚ) by ring]
   rw[div_le_iff₀ (by norm_num)];push_cast at hQ ⊢;linarith
- have hCh_lightQ:((174467966062:ℕ):ℚ)/((w.h0+1:ℕ):ℚ)≤(w.Ch:ℚ):=by
+ have hCh_lightQ:((174476644489:ℕ):ℚ)/((w.h0+1:ℕ):ℚ)≤(w.Ch:ℚ):=by
   rw[div_le_iff₀ (by positivity)];exact_mod_cast hCh_light
  have hCh_arkQ:(q₀:ℚ)*((((N-wY:ℕ):ℚ)/((B6407HybridP64.A-wY:ℕ):ℚ))+((N-wY-1:ℕ):ℚ))≤(w.Ch:ℚ):=by
   have hQ:((q₀*(tNum+(N-wY-1)*tDen):ℕ):ℚ)≤(w.Ch:ℚ)*(tDen:ℚ):=by exact_mod_cast hCh_ark
@@ -245,7 +245,7 @@ private lemma checkSideP64_card_le
       push_cast at hQ ⊢; linarith
  have hp64:=hybrid_p64_card_le u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
   S P Az hP hcurve hcard hmatch hbad hΦgap
-  24 36 614 174467966062 cert220000_6407 count220000_6407 (by norm_num)
+  24 36 625 174476644489 cert220000_6407 count220000_6407 (by norm_num)
   w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ
   (w.Cd:ℚ) (w.Ch:ℚ) hMhQ hCd_arkQ (by exact_mod_cast hCd_light) hCd_c7Q hCd_c6Q
   (by exact_mod_cast hCh_aux) hCh_lightQ hCh_arkQ hCh_c7Q hCh_c6Q

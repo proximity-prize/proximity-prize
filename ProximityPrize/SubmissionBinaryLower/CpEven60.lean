@@ -41,7 +41,7 @@ theorem highH (dh:∂ h₁≠0)
   exact ⟨by omega,by omega,by omega,by omega,(ord t R-ord t T)/2,by omega,by omega⟩
  by_cases mf:mix g₁ h₁ x₁ u₁=0
  ·obtain ⟨dg,dx,dy⟩:=(s.vanish mf).resolve_left (fun p=>dh p.1)
-  refine ⟨.eb,_,1,⟨rfl,nz,one_ne_zero,vc,by simp[Tag.limit,spatialDegree],?_⟩⟩
+  refine ⟨.eb,_,1,plain63 (by simp),⟨rfl,nz,one_ne_zero,vc,by simp[Tag.limit,spatialDegree],?_⟩⟩
   intro t
   obtain ⟨a,b⟩:=s.liftO ag ah ax ay au az t
   have q1:=flat_order s.gn dg t
@@ -74,7 +74,7 @@ theorem highH (dh:∂ h₁≠0)
  have lc:deg (mix g₁ h₁ x₁ u₁)≤(m+(n+2097152)/4-d)/2:=by
   have cc:=s.mix_cap _ _ df ch fs mf
   omega
- refine ⟨.ea,_,_,⟨rfl,nz,mf,vc,lc,?_⟩⟩
+ refine ⟨.ea,_,_,plain63 (by simp),⟨rfl,nz,mf,vc,lc,?_⟩⟩
  intro t
  obtain ⟨a,b⟩:=s.liftO ag ah ax ay au az t
  exact ⟨fun _=>old t,⟨a,s.mixLow b mf⟩,by simp,by simp⟩

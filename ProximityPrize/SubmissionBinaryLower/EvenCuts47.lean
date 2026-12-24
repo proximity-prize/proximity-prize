@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.EvenPay128Lower48
+import ProximityPrize.SubmissionBinaryLower.EvenSmall1663
 import ProximityPrize.SubmissionBinaryLower.JMass48
 import ProximityPrize.SubmissionBinaryLower.PayD53
 
@@ -59,7 +59,7 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z:ℚ):Prop:=
  V*x 6-A0*(x 4+x 5)+A1*x 5≤D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
   F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)
 abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
- EvenRow47 44 (-6) 47 21 18 7 23 2 7 x z
+ EvenRow47 159 (-12) 159 70 62 24 78 8 24 x z
 theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)):
   let x:=terminalCoordinates A B r
@@ -362,8 +362,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤309523000+1195*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤311605000+1142*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤310069000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤312186000+1144*x 6)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
  have disj:=cut_disjunction row

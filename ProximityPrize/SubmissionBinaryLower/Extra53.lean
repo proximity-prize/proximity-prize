@@ -633,6 +633,7 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  zn:0≤z
+ rev32:P=32→18624≤y→19200≤y ∨ 3*j≤16834+y
  mn:4*z+2*P≤y
  cap:j≤y
  cc:4*c≤4*z+y
@@ -697,8 +698,11 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
   Band53 (min H 2048) z y j c x:=by
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
- refine ⟨by exact_mod_cast zn,by exact_mod_cast mb,by exact_mod_cast caps.direct,
+ refine ⟨by exact_mod_cast zn,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
   by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_⟩
+ ·intro hp lo
+  have eq:H=32:=by omega
+  exact_mod_cast caps.rev32 eq (by exact_mod_cast lo)
  ·intro hp
   have eq:H=32:=by omega
   have h:=caps.p32 eq

@@ -69,7 +69,7 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<234000)
+  (charge:B6407LabelAlphabet.charge f<237600)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤wY)
   (many: ∀ P∈S,A≤(fits u P).card)
@@ -78,8 +78,8 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (low:orderCount f.k 0+orderCount f.k 1≤350000)
   (profile:429000+0*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-  (gap: ∀ P∈S,((57000-((min 3500 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-429000)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (fits u P)):
-  S.card≤5316:=by
+  (gap: ∀ P∈S,((53300-((min 17300 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-429000)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (fits u P)):
+  S.card≤5422:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
@@ -93,7 +93,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z hz P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:E.card+8517094*1<Fintype.card K:=by
+  have room:E.card+3317094*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    have he:=cert.exceptions
    norm_num at he ⊢
@@ -105,7 +105,7 @@ end ProximityPrize.SubmissionBinaryLower.BUltra1X42
 end
 section
 /-! The first scalar interpolant from the 64.19 scalar assembly, specialized
-to agreement 1,478,101 and weight 20,653,757 (three surplus dimensions). -/
+to agreement 1,477,860 and weight 20,653,757 (three surplus dimensions). -/
 namespace ProximityPrize.SubmissionBinaryLower.B6430ScalarFirst
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -116,7 +116,7 @@ set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-abbrev agreement:ℕ:=1477940
+abbrev agreement:ℕ:=1477860
 abbrev weight:ℕ:=20653757
 def Agrees (u:I→K) (P:K[X]):Prop:=
  P.natDegree≤wY ∧
@@ -237,11 +237,11 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (shell: ∀ P∈S,LowFits6410 u P):
-  S.card≤8_000_000_000_016_001:=by
+  S.card≤6_800_000_000_014_512:=by
  classical
- by_cases bigCharge:468000≤ B6410GroupedAlphabet.twiceCharge f
+ by_cases bigCharge:475200≤ B6410GroupedAlphabet.twiceCharge f
  ·exact (B6412ScalarAlphabet.grouped_alphabet_scalar_6412 f lift bigCharge S deg many roots).trans (by decide)
- have charge:B6407LabelAlphabet.charge f<234000:=by
+ have charge:B6407LabelAlphabet.charge f<237600:=by
   unfold B6407LabelAlphabet.charge B6410GroupedAlphabet.twiceCharge at *
   omega
  have hi:f.WF<5872020:=by
@@ -251,16 +251,16 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
   have hnat:f.WF*5<28*wY:=by exact_mod_cast hmul
   norm_num[wY] at hnat
   omega
- let very:Prop:=449300≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
+ let very:Prop:=540000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
  let ultra:Prop:=429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
- let threshold:ℤ:=if ultra then ((if very then (53500-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-449300)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (57000-((min 3500 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3) else (if BLarge0X42.shortBand f.WF f.k then 72501 else 79501)
+ let threshold:ℤ:=if ultra then ((if very then (36000-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-540000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (53300-((min 17300 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3) else (if BLarge0X42.shortBand f.WF f.k then 72501 else 79501)
  have gt:threshold≤(if BLarge0X42.shortBand f.WF f.k then 72501 else 79501):=by unfold threshold;split_ifs<;>omega
  let large:=S.filter fun P=> threshold≤ G_val f.WF f.k (fits u P)
  let small:=S.filter fun P=> G_val f.WF f.k (fits u P)<threshold
- have largeBound:large.card≤16000:=by
+ have largeBound:large.card≤14511:=by
   by_cases hu:ultra
   ·by_cases hv:very
-   ·have profile:449300+0*BUltra0X42.orderCount f.k 3 ≤
+   ·have profile:540000+0*BUltra0X42.orderCount f.k 3 ≤
       f.WF-5242874+4*BUltra0X42.orderCount f.k 0+2*BUltra0X42.orderCount f.k 1:=by
      simpa only [very,B6407GateOrdinary.count,BUltra0X42.orderCount,zero_mul,Nat.add_zero] using hv
     exact (BUltra0X42.scalar_card_le_ordinate f lift lo hi charge large
@@ -275,13 +275,13 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
      (fun P hP=> deg P (Finset.mem_filter.mp hP).1)
      (fun P hP=> many P (Finset.mem_filter.mp hP).1)
      (fun P hP=> roots P (Finset.mem_filter.mp hP).1)
-     (by omega) (by omega) (by have z:=lt_of_not_ge hv;change _<449300 at z;unfold BUltra1X42.orderCount;unfold B6407GateOrdinary.count at z;omega) profile (fun P hP=> by simpa only [threshold,if_pos hu,if_neg hv,show BUltra1X42.orderCount=B6407GateOrdinary.count from rfl] using (Finset.mem_filter.mp hP).2)).trans (by decide)
+     (by omega) (by omega) (by have z:=lt_of_not_ge hv;change _<540000 at z;unfold BUltra1X42.orderCount;unfold B6407GateOrdinary.count at z;omega) profile (fun P hP=> by simpa only [threshold,if_pos hu,if_neg hv,show BUltra1X42.orderCount=B6407GateOrdinary.count from rfl] using (Finset.mem_filter.mp hP).2)).trans (by decide)
   exact (B6430Large.scalar_card_le_ordinate f lift lo hi charge large
     (fun P hP=> deg P (Finset.mem_filter.mp hP).1)
     (fun P hP=> many P (Finset.mem_filter.mp hP).1)
     (fun P hP=> roots P (Finset.mem_filter.mp hP).1)
     (fun P hP=> by simpa only [threshold,if_neg hu] using (Finset.mem_filter.mp hP).2)).trans (by decide)
- have smallBound:small.card≤8_000_000_000_000_001:=
+ have smallBound:small.card≤6_800_000_000_000_001:=
   small_gap_scalar_6430 core f lift lo hi charge small
    (fun P hP=> deg P (Finset.mem_filter.mp hP).1)
    (fun P hP=> many P (Finset.mem_filter.mp hP).1)
@@ -304,7 +304,7 @@ private theorem linear_scalar_6410 (core:B6407NativeLabelAssembly.JetStabilizedP
   (T:Finset (K[X]))
   (hT: ∀ P∈T,P.natDegree≤ wY∧A≤(fits u P).card∧evalContact F₀ P=0)
   (shell: ∀ P∈T,LowFits6410 u P):
-  T.card≤8_000_000_000_016_001:=by
+  T.card * 1048574 ≤ 6_800_000_000_014_507 * 1048574 + wdeg wY F₀:=by
  classical
  let W_F:=wdeg wY F₀
  have hWF_hi:(W_F:ℚ)/(wY:ℚ)≤ B6410CertsT1T2.cMax:=by
@@ -413,8 +413,11 @@ private theorem linear_scalar_6410 (core:B6407NativeLabelAssembly.JetStabilizedP
    exactOrd:=fun i=> (hloc_eq i).symm ▸
     (htw_lift i (k i)).2 (B6401PointSurplus.exists_twCoeff_exactTwOrd (hLoc_ne i)),
    lower:=(by decide:wY-1≤5242874).trans hWF_5lo }
-  exact hard_quartic_scalar_model core f rfl hWF_5lo hWF_28 T
+  have qcap := hard_quartic_scalar_model core f rfl hWF_5lo hWF_28 T
    (fun P hP=> (hT P hP).1) (fun P hP=> (hT P hP).2.1) (fun P hP=> (hT P hP).2.2) shell
+  -- A quartic leading coefficient reserves five units of weight.
+  change T.card * 1048574 ≤ 6_800_000_000_014_507 * 1048574 + W_F
+  omega
  ·by_cases hemp:T.Nonempty
   ·obtain ⟨P₀,hP₀⟩:=hemp
    obtain ⟨c,hmpos,hs1,hcHiD,hδN,hδD,hc_hi,hsurp,hchk1,_⟩:=
@@ -425,14 +428,14 @@ private theorem linear_scalar_6410 (core:B6407NativeLabelAssembly.JetStabilizedP
    have hlift_eq: ∑ e:KerDIdx wY W_F 1,cC (Polynomial.C (f_coord e))*kerDBasisPoly e.1=cLiftZ F₀:=by
     rw[← cLiftZ_sum_kerDBasisPoly,← hF0_eq]
    have hpos:(0:ℚ)<(c.δNum:ℚ)/(c.δDen:ℚ):=div_pos (by exact_mod_cast hδN) (by exact_mod_cast hδD)
-   exact (card_le_of_degZ_zero_surplus_6410 u hchk1 le_rfl hs1 hmpos hcHiD hWF_lo hc_hi f_coord
+   have light := (card_le_of_degZ_zero_surplus_6410 u hchk1 le_rfl hs1 hmpos hcHiD hWF_lo hc_hi f_coord
     (by rw[hlift_eq];exact hirr_rat) (by rw[hlift_eq,hdeg_lift,hdeg])
     (by rw[hlift_eq,hwdeg_lift]) k
     (fun i=> ⟨(htw_lift i (k i)).1 (hvan i),fun _=>
      (htw_lift i (k i)).2 (B6401PointSurplus.exists_twCoeff_exactTwOrd (hLoc_ne i))⟩)
-    (hpos.trans hsurp) T (fun P hP=> ⟨(hT P hP).1,(hT P hP).2.1,by rw[← hF0_eq];exact (hT P hP).2.2⟩)).trans
-    (by decide)
-  ·rw[Finset.not_nonempty_iff_eq_empty.mp hemp,Finset.card_empty];omega
+    (hpos.trans hsurp) T (fun P hP=> ⟨(hT P hP).1,(hT P hP).2.1,by rw[← hF0_eq];exact (hT P hP).2.2⟩))
+   omega
+  ·rw[Finset.not_nonempty_iff_eq_empty.mp hemp,Finset.card_empty,zero_mul];exact Nat.zero_le _
 private theorem card_roots_contactDeriv_ne_zero {F₀:ContactPoly K}
   (hirr:Irreducible F₀) (hd1:1≤ F₀.natDegree) (hd3:F₀.natDegree≤3)
   (hW:wdeg wY F₀≤20653757) (hDne:contactDeriv F₀≠0)
@@ -532,7 +535,7 @@ private theorem card_roots_contactDeriv_ne_zero {F₀:ContactPoly K}
 private theorem low_scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilizedPricing) (u:I→K) (T:Finset (K[X]))
   (hT: ∀ P∈T,P.natDegree≤ wY∧A≤(fits u P).card)
   (shell: ∀ P∈T,LowFits6410 u P):
-  T.card≤24_000_000_000_048_022:=by
+  T.card≤20_400_000_000_043_540:=by
  classical
  obtain ⟨Q0,hQ0_ne,hQ0_deriv,hQ0_deg,hQ0_wdeg,interpolate⟩:=B6430ScalarFirst.scalar_first u
  have hQ0_van: ∀ P∈T,evalContact Q0 P=0:=fun P hP=>
@@ -560,42 +563,47 @@ private theorem low_scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilize
  let G0:BiPoly K:=facs0.prod.coeff 0
  have hfacs0_eq:facs0.prod=Polynomial.C G0:=Polynomial.eq_C_of_natDegree_eq_zero hfacs0_deg0
  have hG0_ne:G0≠0:=fun h0=> hQ0_ne (by rw[← hQ0_fac,hfacs0_eq,h0,map_zero,zero_mul,zero_mul])
- have hG0_deg:G0.natDegree≤19:=by
-  have hdvd0:Polynomial.C G0∣Q0:=⟨facs1.prod*(uQ:ContactPoly K),by rw[← hQ0_fac,hfacs0_eq];ring⟩
-  rcases hdvd0 with ⟨R0,hR0⟩
-  have hR0_ne:R0≠0:=fun h0=> hQ0_ne (by rw[hR0,h0,mul_zero])
-  have hwG:wdeg wY (Polynomial.C G0)≤ B6430ScalarFirst.weight:=by
-   have h1:=wdeg_mul wY (Polynomial.C_ne_zero.mpr hG0_ne) hR0_ne;rw[← hR0] at h1;omega
-  have hlead:G0.coeff G0.natDegree≠0:=by
-   rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hG0_ne
-  let i:=(G0.coeff G0.natDegree).natDegree
-  have hmon:(((Polynomial.C G0:ContactPoly K).coeff 0).coeff G0.natDegree).coeff i≠0:=by
-   simpa only [Polynomial.coeff_C_zero,i,Polynomial.coeff_natDegree] using
-    Polynomial.leadingCoeff_ne_zero.mpr hlead
-  have hle:=(wdeg_le_iff wY B6430ScalarFirst.weight (Polynomial.C G0)).mp hwG 0 G0.natDegree i hmon
-  change i+G0.natDegree*1048575+0*(1048575-1)≤20653757 at hle;omega
- have hdegrees: ∑ F∈facs1.toFinset,F.natDegree≤3:=by
-  have hsum: ∀ m:Multiset (ContactPoly K),(∀ F∈m,Irreducible F) →
-    (∑ F∈m.toFinset,F.natDegree)≤ m.prod.natDegree:=by
-   intro m;induction m using Multiset.induction_on with
-   | empty=> intro _;simp
-   | cons a s ih=>
-     intro h
-     have ha:=h a (Multiset.mem_cons_self a s)
-     have hs: ∀ x∈s,Irreducible x:=fun x hx=> h x (Multiset.mem_cons_of_mem hx)
-     have hs_ne:s.prod≠0:=Multiset.prod_ne_zero (s:=s) fun h0=> (hs 0 h0).ne_zero rfl
-     rw[Multiset.toFinset_cons,Multiset.prod_cons,Polynomial.natDegree_mul ha.ne_zero hs_ne]
-     have bound:=ih hs
-     by_cases hm:a∈s.toFinset
-     ·rw[Finset.insert_eq_of_mem hm];omega
-     ·rw[Finset.sum_insert hm];omega
-  have h1:=hsum facs1 fun F hF=> UniqueFactorizationMonoid.irreducible_of_normalized_factor F
-   (Multiset.mem_filter.mp hF).1
+ -- Constant factors and positive-degree factors share a single weight.
+ -- Sum over the distinct factors. Repetitions add weight but no new roots.
+ have hGcharge : G0.natDegree * 1048574 ≤ wdeg wY (Polynomial.C G0) := by
+  have h0 : (Polynomial.C G0 : ContactPoly K).coeff 0 ≠ 0 := by
+   simpa only [Polynomial.coeff_C_zero] using hG0_ne
+  have h := B6401PointSurplus.wdegBi_coeff_le_of_wdeg
+   (le_rfl : wdeg wY (Polynomial.C G0) ≤ _) 0 h0
+  rw [Polynomial.coeff_C_zero] at h
+  have g := wdegBi_ge_natDegree_mul wY G0 hG0_ne
+  rw [zero_mul, add_zero] at h
+  exact (Nat.mul_le_mul_left _ (by decide : 1048574 ≤ wY)).trans (g.trans h)
+ have hbudget :
+     (∑ F∈facs1.toFinset,F.natDegree) ≤ 3 ∧
+     G0.natDegree * 1048574 + (∑ F∈facs1.toFinset,wdeg wY F) ≤ 20653757 := by
+  have hsum : ∀ m : Multiset (ContactPoly K), m.prod ≠ 0 →
+      (∑ F∈m.toFinset,F.natDegree) ≤ m.prod.natDegree ∧
+      (∑ F∈m.toFinset,wdeg wY F) ≤ wdeg wY m.prod := by
+   intro m
+   induction m using Multiset.induction_on with
+   | empty => simp
+   | cons a t ih =>
+     rw [Multiset.prod_cons]
+     intro ne
+     have ha := left_ne_zero_of_mul ne
+     have ht := right_ne_zero_of_mul ne
+     obtain ⟨d,w⟩ := ih ht
+     rw [Multiset.toFinset_cons, Polynomial.natDegree_mul ha ht, wdeg_mul wY ha ht]
+     by_cases hm : a ∈ t.toFinset
+     · rw [Finset.insert_eq_of_mem hm]
+       omega
+     · rw [Finset.sum_insert hm, Finset.sum_insert hm]
+       exact ⟨Nat.add_le_add_left d _, Nat.add_le_add_left w _⟩
   have hf1_ne:facs1.prod≠0:=fun h0=> hQ0_ne (by rw[← hQ0_fac,h0,mul_zero,zero_mul])
   have hf0_ne:facs0.prod≠0:=fun h0=> hQ0_ne (by rw[← hQ0_fac,h0,zero_mul,zero_mul])
-  have hprod_deg:facs1.prod.natDegree≤ Q0.natDegree:=by
-   rw[← hQ0_fac,Polynomial.natDegree_mul (mul_ne_zero hf0_ne hf1_ne) uQ.ne_zero,
-    Polynomial.natDegree_mul hf0_ne hf1_ne];omega
+  obtain ⟨d,w⟩ := hsum facs1 hf1_ne
+  have hd := hQ0_deg
+  have hw : wdeg wY Q0 ≤ 20653757 := hQ0_wdeg
+  rw [← hQ0_fac, Polynomial.natDegree_mul (mul_ne_zero hf0_ne hf1_ne) uQ.ne_zero,
+      Polynomial.natDegree_mul hf0_ne hf1_ne] at hd
+  rw [← hQ0_fac, wdeg_mul wY (mul_ne_zero hf0_ne hf1_ne) uQ.ne_zero,
+      wdeg_mul wY hf0_ne hf1_ne, hfacs0_eq] at hw
   omega
  have hT_cover:T ⊆ (T.filter fun P=> G0.eval P=0) ∪
    facs1.toFinset.biUnion (fun F0=> T.filter fun P=> evalContact F0 P=0):=by
@@ -626,7 +634,8 @@ private theorem low_scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilize
    exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨F0,Multiset.mem_toFinset.mpr hF0,
     Finset.mem_filter.mpr ⟨hP,hev⟩⟩)
  have hfac_bound: ∀ F0∈facs1.toFinset,
-   (T.filter fun P=> evalContact F0 P=0).card≤8_000_000_000_016_001*F0.natDegree:=by
+   (T.filter fun P=> evalContact F0 P=0).card * 1048574 ≤
+     6_800_000_000_014_507 * 1048574 * F0.natDegree + wdeg wY F0:=by
   intro F0 hF0
   have hF0_mem:F0∈facs1:=Multiset.mem_toFinset.mp hF0
   have hirr:Irreducible F0:=UniqueFactorizationMonoid.irreducible_of_normalized_factor F0 (Multiset.mem_filter.mp hF0_mem).1
@@ -644,39 +653,39 @@ private theorem low_scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilize
    ⟨(hT P (Finset.mem_filter.mp hP).1).1,(hT P (Finset.mem_filter.mp hP).1).2,(Finset.mem_filter.mp hP).2⟩
   by_cases hDF:contactDeriv F0≠0
   ·have hc:=card_roots_contactDeriv_ne_zero hirr hd1 hd3 hWF hDF U (fun P hP=> (hU P hP).2.2)
-   have hmul:8_000_000_000_016_001≤8_000_000_000_016_001*F0.natDegree:=Nat.le_mul_of_pos_right _ hd1
-   change U.card≤8_000_000_000_016_001*F0.natDegree
-   omega
+   exact (Nat.mul_le_mul_right 1048574 hc).trans
+    ((by decide : 140 * 1048574 ≤ 6_800_000_000_014_507 * 1048574).trans
+    ((Nat.le_mul_of_pos_right _ hd1).trans (Nat.le_add_right _ _)))
   ·push Not at hDF
    rcases (show F0.natDegree=1∨F0.natDegree=2∨F0.natDegree=3 by omega) with hd | hd | hd
    ·rw[hd,mul_one]
     exact linear_scalar_6410 core u F0 hirr hDF hd hWF U hU (fun P hP=> shell P (Finset.mem_filter.mp hP).1)
-   ·rw[hd]
-    exact (quadratic_scalar_6410 u F0 hirr hDF hd (hWF.trans (by decide)) U hU).trans (by decide)
-   ·rw[hd]
-    exact (cubic_scalar_6410 u F0 hirr hDF hd (hWF.trans (by decide)) U hU).trans (by decide)
- have hconst:(T.filter fun P=> G0.eval P=0).card≤19:=
-  (card_roots_biPoly_le hG0_ne _ (fun P hP=> (Finset.mem_filter.mp hP).2)).trans hG0_deg
- have hpositive:
-   (facs1.toFinset.biUnion fun F=> T.filter fun P=> evalContact F P=0).card ≤
-    8_000_000_000_016_001*3:=by
-  calc
-   _ ≤ ∑ F∈facs1.toFinset,(T.filter fun P=> evalContact F P=0).card:=Finset.card_biUnion_le
-   _ ≤ ∑ F∈facs1.toFinset,8_000_000_000_016_001*F.natDegree:=Finset.sum_le_sum hfac_bound
-   _=8_000_000_000_016_001*(∑ F∈facs1.toFinset,F.natDegree):=(Finset.mul_sum _ _ _).symm
-   _≤8_000_000_000_016_001*3:=Nat.mul_le_mul_left _ hdegrees
- exact (Finset.card_le_card hT_cover).trans
-  ((Finset.card_union_le _ _).trans ((Nat.add_le_add hconst hpositive).trans (by norm_num)))
+   ·have hc := quadratic_scalar_6410 u F0 hirr hDF hd (hWF.trans (by decide)) U hU
+    exact (Nat.mul_le_mul_right 1048574 hc).trans
+     ((by decide : 1500000000050 * 1048574 ≤ 6_800_000_000_014_507 * 1048574).trans
+     ((Nat.le_mul_of_pos_right _ hd1).trans (Nat.le_add_right _ _)))
+   ·have hc := cubic_scalar_6410 u F0 hirr hDF hd (hWF.trans (by decide)) U hU
+    exact (Nat.mul_le_mul_right 1048574 hc).trans
+     ((by decide : 50000000016 * 1048574 ≤ 6_800_000_000_014_507 * 1048574).trans
+     ((Nat.le_mul_of_pos_right _ hd1).trans (Nat.le_add_right _ _)))
+ have hconst:(T.filter fun P=> G0.eval P=0).card≤G0.natDegree:=
+  card_roots_biPoly_le hG0_ne _ (fun P hP=> (Finset.mem_filter.mp hP).2)
+ have total := (Finset.card_le_card hT_cover).trans
+   ((Finset.card_union_le _ _).trans (Nat.add_le_add hconst Finset.card_biUnion_le))
+ have paid := Finset.sum_le_sum hfac_bound
+ rw [← Finset.sum_mul, Finset.sum_add_distrib, ← Finset.mul_sum] at paid
+ obtain ⟨deg,weight⟩ := hbudget
+ omega
 theorem scalar_list_at_1480504 (core:B6407NativeLabelAssembly.JetStabilizedPricing):
-  B6430ScalarFirst.ScalarListBound 24_000_000_000_051_424:=by
+  B6430ScalarFirst.ScalarListBound 20_400_000_000_046_761:=by
  intro u S agrees
  classical
  let low:=S.filter fun P=> LowFits6410 u P
  let high:=S.filter fun P=> ¬ LowFits6410 u P
- have upper:high.card≤3402:=high_list_johnson u high
+ have upper:high.card≤3221:=high_list_johnson u high
   (fun P hP=> (agrees P (Finset.mem_filter.mp hP).1).1)
   (fun P hP=> Nat.le_of_not_gt (Finset.mem_filter.mp hP).2)
- have lower:low.card≤24_000_000_000_048_022:=low_scalar_list_6410 core u low
+ have lower:low.card≤20_400_000_000_043_540:=low_scalar_list_6410 core u low
   (fun P hP=> ⟨(agrees P (Finset.mem_filter.mp hP).1).1,by
    rw[fits_eq u P];exact (agrees P (Finset.mem_filter.mp hP).1).2⟩)
   (fun P hP=> (Finset.mem_filter.mp hP).2)
@@ -688,7 +697,7 @@ theorem scalar_list_at_1480504 (core:B6407NativeLabelAssembly.JetStabilizedPrici
  have tot:=(Finset.card_le_card cover).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add lower upper))
  omega
 theorem scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilizedPricing):
-  B6410Protocol.ScalarListBound 24_000_000_000_051_424:=by
+  B6410Protocol.ScalarListBound 20_400_000_000_046_761:=by
  intro u S agrees
  apply scalar_list_at_1480504 core u S
  intro P hP
@@ -699,7 +708,7 @@ end
 namespace ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 1200000
-theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolClaim 6462 79259139 268435456:=by
+theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolClaim 6463 79269383 268435456:=by
  have core:B6407NativeLabelAssembly.JetStabilizedPricing:=B6407NativeLabelAssembly.native_pricing6430 cls
  have hquad:B6410FactorCases.QuadraticCount 9_000_000_000_000_000_000:=by
   intro u₀ u₁ F hirr hD hdeg hf1 hW hZ S P Az hP hmatch hvan
@@ -712,7 +721,7 @@ theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolC
   (by decide) (by decide)
   (by decide +kernel:B6410FactorAssembly.lineCap
    6_140_000_000_000_000_000 12_280_000_000_000_000_000
-   9_000_000_000_000_000_000 50_000_100_000_000_000+24_000_000_000_051_424≤2^64)
+   9_000_000_000_000_000_000 50_000_100_000_000_000+20_400_000_000_046_761≤2^64)
  exact B6410Protocol.protocolClaim6410_of_lineAndList
-  (mcaCap:=mcaCap) (listCap:=24_000_000_000_051_424)
+  (mcaCap:=mcaCap) (listCap:=20_400_000_000_046_761)
   (by omega) hbudget hLine (B6410ScalarListComplete.scalar_list_6410 core)
