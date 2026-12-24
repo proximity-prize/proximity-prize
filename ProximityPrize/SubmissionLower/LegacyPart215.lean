@@ -1,10 +1,11 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart214
+import ProximityPrize.SubmissionLower.LegacyPart183
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.FieldTheory.IsSepClosed
 import Mathlib.FieldTheory.Minpoly.IsConjRoot
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

@@ -4,7 +4,7 @@ import Mathlib.RingTheory.TensorProduct.Quotient
 import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.RingTheory.Polynomial.Ideal
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

@@ -5,7 +5,7 @@ import ArkLib.Data.Polynomial.FractionFieldResultant
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertComap
 import Mathlib.RingTheory.Polynomial.DegreeLT
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

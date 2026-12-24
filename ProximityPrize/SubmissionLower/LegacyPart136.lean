@@ -1,5 +1,6 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart135
+import ProximityPrize.SubmissionLower.LegacyPart111
 import ArkLib.Data.Finset.PairwiseIntersection
 import Mathlib.Algebra.AffineMonoid.Basic
 import Mathlib.Algebra.Order.Monoid.Prod

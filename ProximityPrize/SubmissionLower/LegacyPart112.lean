@@ -1,5 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart111
+import ProximityPrize.SubmissionLower.LegacyPart005
 import ProximityPrize.Benchmark.TargetLower
 import ArkLib.Data.CodingTheory.ListDecodability.AgreementRadius
 import Mathlib.RingTheory.Etale.Weakly

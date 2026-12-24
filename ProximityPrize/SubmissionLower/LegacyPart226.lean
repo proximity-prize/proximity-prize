@@ -7,7 +7,7 @@ import Mathlib.Data.Finsupp.Basic
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finset.Union
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

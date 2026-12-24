@@ -1,0 +1,297 @@
+import ProximityPrize.SubmissionLower.Deep7101
+
+/- Full-support interpolation at the small-range endpoint. These are
+   interpolation inequalities only. The quotient allocation still depends
+   on the chosen support. -/
+set_option linter.unusedSectionVars false
+set_option autoImplicit false
+set_option maxHeartbeats 99000000
+set_option maxRecDepth 75000
+set_option Elab.async false
+noncomputable section
+namespace Koala73.Pivot7101.Tail.Long
+open Finset Geometry Slices.Orbit Slices ProximityPrize.Benchmark Koala73.Protocol Filtration
+open scoped Classical
+def U (d v : ℕ) : ℕ :=
+  let n := if v ≤ 6900 then v else 0
+  match d with
+  | 0 => v
+  | 1 => n*(n+1)/2
+  | 2 => (((2*n+9)*n+10)*n+23)/24
+  | 3 => ((((n+12)*n+46)*n+60)*n+143)/144
+  | _ => 0
+
+theorem valid : TableOK U 3 6892 := tableOK_of_check (by decide +kernel)
+
+def massRow (i : ℕ) := fastCard U 3 i 6891 * (1-0*i)
+theorem massAt510 : sumNat massRow 510 = 2852115840 := by decide +kernel
+theorem massAt1020 : sumNat massRow 1020 = 45367119105 :=
+  combine massRow 510 510 1020 2852115840 42515003265 45367119105 rfl massAt510 (by decide +kernel) rfl
+theorem massAt1530 : sumNat massRow 1530 = 229222001295 :=
+  combine massRow 1020 510 1530 45367119105 183854882190 229222001295 rfl massAt1020 (by decide +kernel) rfl
+theorem massAt2040 : sumNat massRow 2040 = 723745763910 :=
+  combine massRow 1530 510 2040 229222001295 494523762615 723745763910 rfl massAt1530 (by decide +kernel) rfl
+theorem massAt2550 : sumNat massRow 2550 = 1765147161930 :=
+  combine massRow 2040 510 2550 723745763910 1041401398020 1765147161930 rfl massAt2040 (by decide +kernel) rfl
+theorem massAt3060 : sumNat massRow 3060 = 3596717371035 :=
+  combine massRow 2550 510 3060 1765147161930 1831570209105 3596717371035 rfl massAt2550 (by decide +kernel) rfl
+theorem massAt3570 : sumNat massRow 3570 = 6286528267615 :=
+  combine massRow 3060 510 3570 3596717371035 2689810896580 6286528267615 rfl massAt3060 (by decide +kernel) rfl
+theorem massAt4080 : sumNat massRow 4080 = 9693495039995 :=
+  combine massRow 3570 510 4080 6286528267615 3406966772380 9693495039995 rfl massAt3570 (by decide +kernel) rfl
+theorem massAt4590 : sumNat massRow 4590 = 13617821412000 :=
+  combine massRow 4080 510 4590 9693495039995 3924326372005 13617821412000 rfl massAt4080 (by decide +kernel) rfl
+theorem massAt5100 : sumNat massRow 5100 = 17889846754630 :=
+  combine massRow 4590 510 5100 13617821412000 4272025342630 17889846754630 rfl massAt4590 (by decide +kernel) rfl
+theorem massAt5610 : sumNat massRow 5610 = 22373736443885 :=
+  combine massRow 5100 510 5610 17889846754630 4483889689255 22373736443885 rfl massAt5100 (by decide +kernel) rfl
+theorem massAt6120 : sumNat massRow 6120 = 26967481860765 :=
+  combine massRow 5610 510 6120 22373736443885 4593745416880 26967481860765 rfl massAt5610 (by decide +kernel) rfl
+theorem massAt6630 : sumNat massRow 6630 = 31602900391270 :=
+  combine massRow 6120 510 6630 26967481860765 4635418530505 31602900391270 rfl massAt6120 (by decide +kernel) rfl
+theorem massAt7140 : sumNat massRow 7140 = 36245557887774 :=
+  combine massRow 6630 510 7140 31602900391270 4642657496504 36245557887774 rfl massAt6630 (by decide +kernel) rfl
+theorem massAt7650 : sumNat massRow 7650 = 40888315052484 :=
+  combine massRow 7140 510 7650 36245557887774 4642757164710 40888315052484 rfl massAt7140 (by decide +kernel) rfl
+theorem massAt8160 : sumNat massRow 8160 = 45531072217194 :=
+  combine massRow 7650 510 8160 40888315052484 4642757164710 45531072217194 rfl massAt7650 (by decide +kernel) rfl
+theorem massAt8670 : sumNat massRow 8670 = 50173829381904 :=
+  combine massRow 8160 510 8670 45531072217194 4642757164710 50173829381904 rfl massAt8160 (by decide +kernel) rfl
+theorem massAt9180 : sumNat massRow 9180 = 54816586546614 :=
+  combine massRow 8670 510 9180 50173829381904 4642757164710 54816586546614 rfl massAt8670 (by decide +kernel) rfl
+theorem massAt9690 : sumNat massRow 9690 = 59459343711324 :=
+  combine massRow 9180 510 9690 54816586546614 4642757164710 59459343711324 rfl massAt9180 (by decide +kernel) rfl
+theorem massAt10200 : sumNat massRow 10200 = 64102100876034 :=
+  combine massRow 9690 510 10200 59459343711324 4642757164710 64102100876034 rfl massAt9690 (by decide +kernel) rfl
+theorem massAt10710 : sumNat massRow 10710 = 68744858040744 :=
+  combine massRow 10200 510 10710 64102100876034 4642757164710 68744858040744 rfl massAt10200 (by decide +kernel) rfl
+theorem massAt11220 : sumNat massRow 11220 = 73387615205454 :=
+  combine massRow 10710 510 11220 68744858040744 4642757164710 73387615205454 rfl massAt10710 (by decide +kernel) rfl
+theorem massAt11730 : sumNat massRow 11730 = 78030372370164 :=
+  combine massRow 11220 510 11730 73387615205454 4642757164710 78030372370164 rfl massAt11220 (by decide +kernel) rfl
+theorem massAt12240 : sumNat massRow 12240 = 82673129534874 :=
+  combine massRow 11730 510 12240 78030372370164 4642757164710 82673129534874 rfl massAt11730 (by decide +kernel) rfl
+theorem massAt12750 : sumNat massRow 12750 = 87315886699584 :=
+  combine massRow 12240 510 12750 82673129534874 4642757164710 87315886699584 rfl massAt12240 (by decide +kernel) rfl
+theorem massAt13260 : sumNat massRow 13260 = 91958643864294 :=
+  combine massRow 12750 510 13260 87315886699584 4642757164710 91958643864294 rfl massAt12750 (by decide +kernel) rfl
+theorem massAt13770 : sumNat massRow 13770 = 96601401029004 :=
+  combine massRow 13260 510 13770 91958643864294 4642757164710 96601401029004 rfl massAt13260 (by decide +kernel) rfl
+theorem massAt14280 : sumNat massRow 14280 = 101244158193714 :=
+  combine massRow 13770 510 14280 96601401029004 4642757164710 101244158193714 rfl massAt13770 (by decide +kernel) rfl
+theorem massAt14790 : sumNat massRow 14790 = 105886915358424 :=
+  combine massRow 14280 510 14790 101244158193714 4642757164710 105886915358424 rfl massAt14280 (by decide +kernel) rfl
+theorem massAt15300 : sumNat massRow 15300 = 110529672523134 :=
+  combine massRow 14790 510 15300 105886915358424 4642757164710 110529672523134 rfl massAt14790 (by decide +kernel) rfl
+theorem massAt15810 : sumNat massRow 15810 = 115172429687844 :=
+  combine massRow 15300 510 15810 110529672523134 4642757164710 115172429687844 rfl massAt15300 (by decide +kernel) rfl
+theorem massAt15989 : sumNat massRow 15989 = 116801946418203 :=
+  combine massRow 15810 179 15989 115172429687844 1629516730359 116801946418203 rfl massAt15810 (by decide +kernel) rfl
+theorem mass : srcCost 3 6891 15988 1 0 = 116801946418203 := by
+  rw [← fastSource_eq valid (by decide)]
+  unfold fastSource
+  exact massAt15989
+def sizeRow (i : ℕ) := fastCard U 3 i 6891 * (2129027800-132011*i)
+theorem sizeAt510 : sumNat sizeRow 510 = 5918918769736745472 := by decide +kernel
+theorem sizeAt1020 : sumNat sizeRow 1020 = 91705658599165408644 :=
+  combine sizeRow 510 510 1020 5918918769736745472 85786739829428663172 91705658599165408644 rfl sizeAt510 (by decide +kernel) rfl
+theorem sizeAt1530 : sumNat sizeRow 1530 = 451006194438925368516 :=
+  combine sizeRow 1020 510 1530 91705658599165408644 359300535839759959872 451006194438925368516 rfl sizeAt1020 (by decide +kernel) rfl
+theorem sizeAt2040 : sumNat sizeRow 2040 = 1385026085289756764088 :=
+  combine sizeRow 1530 510 2040 451006194438925368516 934019890850831395572 1385026085289756764088 rfl sizeAt1530 (by decide +kernel) rfl
+theorem sizeAt2550 : sumNat sizeRow 2550 = 3282922214127707452371 :=
+  combine sizeRow 2040 510 2550 1385026085289756764088 1897896128837950688283 3282922214127707452371 rfl sizeAt2040 (by decide +kernel) rfl
+theorem sizeAt3060 : sumNat sizeRow 3060 = 6499427990064547657444 :=
+  combine sizeRow 2550 510 3060 3282922214127707452371 3216505775936840205073 6499427990064547657444 rfl sizeAt2550 (by decide +kernel) rfl
+theorem sizeAt3570 : sumNat sizeRow 3570 = 11044593623609459616567 :=
+  combine sizeRow 3060 510 3570 6499427990064547657444 4545165633544911959123 11044593623609459616567 rfl sizeAt3060 (by decide +kernel) rfl
+theorem sizeAt4080 : sumNat sizeRow 4080 = 16574585952111573355283 :=
+  combine sizeRow 3570 510 4080 11044593623609459616567 5529992328502113738716 16574585952111573355283 rfl sizeAt3570 (by decide +kernel) rfl
+theorem sizeAt4590 : sumNat sizeRow 4590 = 22681687864072509678499 :=
+  combine sizeRow 4080 510 4590 16574585952111573355283 6107101911960936323216 22681687864072509678499 rfl sizeAt4080 (by decide +kernel) rfl
+theorem sizeAt5100 : sumNat sizeRow 5100 = 29043336885744733650090 :=
+  combine sizeRow 4590 510 5100 22681687864072509678499 6361649021672223971591 29043336885744733650090 rfl sizeAt4590 (by decide +kernel) rfl
+theorem sizeAt5610 : sumNat sizeRow 5610 = 35419344554697123906431 :=
+  combine sizeRow 5100 510 5610 29043336885744733650090 6376007668952390256341 35419344554697123906431 rfl sizeAt5100 (by decide +kernel) rfl
+theorem sizeAt6120 : sumNat sizeRow 6120 = 41642786994133020456397 :=
+  combine sizeRow 5610 510 6120 35419344554697123906431 6223442439435896549966 41642786994133020456397 rfl sizeAt5610 (by decide +kernel) rfl
+theorem sizeAt6630 : sumNat sizeRow 6630 = 47610895487208272481363 :=
+  combine sizeRow 6120 510 6630 41642786994133020456397 5968108493075252024966 47610895487208272481363 rfl sizeAt6120 (by decide +kernel) rfl
+theorem sizeAt7140 : sumNat sizeRow 7140 = 53275854543387380437294 :=
+  combine sizeRow 6630 510 7140 47610895487208272481363 5664959056179107955931 53275854543387380437294 rfl sizeAt6630 (by decide +kernel) rfl
+theorem sizeAt7650 : sumNat sizeRow 7650 = 58628361419370601906249 :=
+  combine sizeRow 7140 510 7650 53275854543387380437294 5352506875983221468955 58628361419370601906249 rfl sizeAt7140 (by decide +kernel) rfl
+theorem sizeAt8160 : sumNat sizeRow 8160 = 63668291837157852152104 :=
+  combine sizeRow 7650 510 8160 58628361419370601906249 5039930417787250245855 63668291837157852152104 rfl sizeAt7650 (by decide +kernel) rfl
+theorem sizeAt8670 : sumNat sizeRow 8670 = 68395645796749131174859 :=
+  combine sizeRow 8160 510 8670 63668291837157852152104 4727353959591279022755 68395645796749131174859 rfl sizeAt8160 (by decide +kernel) rfl
+theorem sizeAt9180 : sumNat sizeRow 9180 = 72810423298144438974514 :=
+  combine sizeRow 8670 510 9180 68395645796749131174859 4414777501395307799655 72810423298144438974514 rfl sizeAt8670 (by decide +kernel) rfl
+theorem sizeAt9690 : sumNat sizeRow 9690 = 76912624341343775551069 :=
+  combine sizeRow 9180 510 9690 72810423298144438974514 4102201043199336576555 76912624341343775551069 rfl sizeAt9180 (by decide +kernel) rfl
+theorem sizeAt10200 : sumNat sizeRow 10200 = 80702248926347140904524 :=
+  combine sizeRow 9690 510 10200 76912624341343775551069 3789624585003365353455 80702248926347140904524 rfl sizeAt9690 (by decide +kernel) rfl
+theorem sizeAt10710 : sumNat sizeRow 10710 = 84179297053154535034879 :=
+  combine sizeRow 10200 510 10710 80702248926347140904524 3477048126807394130355 84179297053154535034879 rfl sizeAt10200 (by decide +kernel) rfl
+theorem sizeAt11220 : sumNat sizeRow 11220 = 87343768721765957942134 :=
+  combine sizeRow 10710 510 11220 84179297053154535034879 3164471668611422907255 87343768721765957942134 rfl sizeAt10710 (by decide +kernel) rfl
+theorem sizeAt11730 : sumNat sizeRow 11730 = 90195663932181409626289 :=
+  combine sizeRow 11220 510 11730 87343768721765957942134 2851895210415451684155 90195663932181409626289 rfl sizeAt11220 (by decide +kernel) rfl
+theorem sizeAt12240 : sumNat sizeRow 12240 = 92734982684400890087344 :=
+  combine sizeRow 11730 510 12240 90195663932181409626289 2539318752219480461055 92734982684400890087344 rfl sizeAt11730 (by decide +kernel) rfl
+theorem sizeAt12750 : sumNat sizeRow 12750 = 94961724978424399325299 :=
+  combine sizeRow 12240 510 12750 92734982684400890087344 2226742294023509237955 94961724978424399325299 rfl sizeAt12240 (by decide +kernel) rfl
+theorem sizeAt13260 : sumNat sizeRow 13260 = 96875890814251937340154 :=
+  combine sizeRow 12750 510 13260 94961724978424399325299 1914165835827538014855 96875890814251937340154 rfl sizeAt12750 (by decide +kernel) rfl
+theorem sizeAt13770 : sumNat sizeRow 13770 = 98477480191883504131909 :=
+  combine sizeRow 13260 510 13770 96875890814251937340154 1601589377631566791755 98477480191883504131909 rfl sizeAt13260 (by decide +kernel) rfl
+theorem sizeAt14280 : sumNat sizeRow 14280 = 99766493111319099700564 :=
+  combine sizeRow 13770 510 14280 98477480191883504131909 1289012919435595568655 99766493111319099700564 rfl sizeAt13770 (by decide +kernel) rfl
+theorem sizeAt14790 : sumNat sizeRow 14790 = 100742929572558724046119 :=
+  combine sizeRow 14280 510 14790 99766493111319099700564 976436461239624345555 100742929572558724046119 rfl sizeAt14280 (by decide +kernel) rfl
+theorem sizeAt15300 : sumNat sizeRow 15300 = 101406789575602377168574 :=
+  combine sizeRow 14790 510 15300 100742929572558724046119 663860003043653122455 101406789575602377168574 rfl sizeAt14790 (by decide +kernel) rfl
+theorem sizeAt15810 : sumNat sizeRow 15810 = 101758073120450059067929 :=
+  combine sizeRow 15300 510 15810 101406789575602377168574 351283544847681899355 101758073120450059067929 rfl sizeAt15300 (by decide +kernel) rfl
+theorem sizeAt15989 : sumNat sizeRow 15989 = 101807259937928956480978 :=
+  combine sizeRow 15810 179 15989 101758073120450059067929 49186817478897413049 101807259937928956480978 rfl sizeAt15810 (by decide +kernel) rfl
+theorem size : srcCost 3 6891 15988 2129027800 132011 = 101807259937928956480978 := by
+  rw [← fastSource_eq valid (by decide)]
+  unfold fastSource
+  exact sizeAt15989
+def netRow (i : ℕ) := Fee.levels 6891 i * Fee.payout 11930 i
+theorem netAt200 : sumNat netRow 200 = 21057955545625127 := by decide +kernel
+theorem netAt400 : sumNat netRow 400 = 41125791330462567 :=
+  combine netRow 200 200 400 21057955545625127 20067835784837440 41125791330462567 rfl netAt200 (by decide +kernel) rfl
+theorem netAt600 : sumNat netRow 600 = 60113199569897700 :=
+  combine netRow 400 200 600 41125791330462567 18987408239435133 60113199569897700 rfl netAt400 (by decide +kernel) rfl
+theorem netAt800 : sumNat netRow 800 = 78040080570184267 :=
+  combine netRow 600 200 800 60113199569897700 17926881000286567 78040080570184267 rfl netAt600 (by decide +kernel) rfl
+theorem netAt1000 : sumNat netRow 1000 = 94927702182659027 :=
+  combine netRow 800 200 1000 78040080570184267 16887621612474760 94927702182659027 rfl netAt800 (by decide +kernel) rfl
+theorem netAt1200 : sumNat netRow 1200 = 110798640203725751 :=
+  combine netRow 1000 200 1200 94927702182659027 15870938021066724 110798640203725751 rfl netAt1000 (by decide +kernel) rfl
+theorem netAt1400 : sumNat netRow 1400 = 125676827140561562 :=
+  combine netRow 1200 200 1400 110798640203725751 14878186936835811 125676827140561562 rfl netAt1200 (by decide +kernel) rfl
+theorem netAt1600 : sumNat netRow 1600 = 139587350554655487 :=
+  combine netRow 1400 200 1600 125676827140561562 13910523414093925 139587350554655487 rfl netAt1400 (by decide +kernel) rfl
+theorem netAt1800 : sumNat netRow 1800 = 152556392102169379 :=
+  combine netRow 1600 200 1800 139587350554655487 12969041547513892 152556392102169379 rfl netAt1600 (by decide +kernel) rfl
+theorem netAt2000 : sumNat netRow 2000 = 164611253598086457 :=
+  combine netRow 1800 200 2000 152556392102169379 12054861495917078 164611253598086457 rfl netAt1800 (by decide +kernel) rfl
+theorem netAt2200 : sumNat netRow 2200 = 175780178602451947 :=
+  combine netRow 2000 200 2200 164611253598086457 11168925004365490 175780178602451947 rfl netAt2000 (by decide +kernel) rfl
+theorem netAt2400 : sumNat netRow 2400 = 186092290139888630 :=
+  combine netRow 2200 200 2400 175780178602451947 10312111537436683 186092290139888630 rfl netAt2200 (by decide +kernel) rfl
+theorem netAt2600 : sumNat netRow 2600 = 195577596417422797 :=
+  combine netRow 2400 200 2600 186092290139888630 9485306277534167 195577596417422797 rfl netAt2400 (by decide +kernel) rfl
+theorem netAt2800 : sumNat netRow 2800 = 204266833282048407 :=
+  combine netRow 2600 200 2800 195577596417422797 8689236864625610 204266833282048407 rfl netAt2600 (by decide +kernel) rfl
+theorem netAt3000 : sumNat netRow 3000 = 212191400658220281 :=
+  combine netRow 2800 200 3000 204266833282048407 7924567376171874 212191400658220281 rfl netAt2800 (by decide +kernel) rfl
+theorem netAt3200 : sumNat netRow 3200 = 219383350206576492 :=
+  combine netRow 3000 200 3200 212191400658220281 7191949548356211 219383350206576492 rfl netAt3000 (by decide +kernel) rfl
+theorem netAt3400 : sumNat netRow 3400 = 225875246349444867 :=
+  combine netRow 3200 200 3400 219383350206576492 6491896142868375 225875246349444867 rfl netAt3200 (by decide +kernel) rfl
+theorem netAt3600 : sumNat netRow 3600 = 231700101465166709 :=
+  combine netRow 3400 200 3600 225875246349444867 5824855115721842 231700101465166709 rfl netAt3400 (by decide +kernel) rfl
+theorem netAt3800 : sumNat netRow 3800 = 236891347706877787 :=
+  combine netRow 3600 200 3800 231700101465166709 5191246241711078 236891347706877787 rfl netAt3600 (by decide +kernel) rfl
+theorem netAt4000 : sumNat netRow 4000 = 241482714360641327 :=
+  combine netRow 3800 200 4000 236891347706877787 4591366653763540 241482714360641327 rfl netAt3800 (by decide +kernel) rfl
+theorem netAt4200 : sumNat netRow 4200 = 245508161835389560 :=
+  combine netRow 4000 200 4200 241482714360641327 4025447474748233 245508161835389560 rfl netAt4000 (by decide +kernel) rfl
+theorem netAt4400 : sumNat netRow 4400 = 249001839792991327 :=
+  combine netRow 4200 200 4400 245508161835389560 3493677957601767 249001839792991327 rfl netAt4200 (by decide +kernel) rfl
+theorem netAt4600 : sumNat netRow 4600 = 251997978671637787 :=
+  combine netRow 4400 200 4600 249001839792991327 2996138878646460 251997978671637787 rfl netAt4400 (by decide +kernel) rfl
+theorem netAt4800 : sumNat netRow 4800 = 254530822510224811 :=
+  combine netRow 4600 200 4800 251997978671637787 2532843838587024 254530822510224811 rfl netAt4600 (by decide +kernel) rfl
+theorem netAt5000 : sumNat netRow 5000 = 256634575472921422 :=
+  combine netRow 4800 200 5000 254530822510224811 2103752962696611 256634575472921422 rfl netAt4800 (by decide +kernel) rfl
+theorem netAt5200 : sumNat netRow 5200 = 258343305564933739 :=
+  combine netRow 5000 200 5200 256634575472921422 1708730092012317 258343305564933739 rfl netAt5000 (by decide +kernel) rfl
+theorem netAt5400 : sumNat netRow 5400 = 259691314319831244 :=
+  combine netRow 5200 200 5400 258343305564933739 1348008754897505 259691314319831244 rfl netAt5200 (by decide +kernel) rfl
+theorem netAt5600 : sumNat netRow 5600 = 260716017873152333 :=
+  combine netRow 5400 200 5600 259691314319831244 1024703553321089 260716017873152333 rfl netAt5400 (by decide +kernel) rfl
+theorem netAt5800 : sumNat netRow 5800 = 261459153838494039 :=
+  combine netRow 5600 200 5800 260716017873152333 743135965341706 261459153838494039 rfl netAt5600 (by decide +kernel) rfl
+theorem netAt6000 : sumNat netRow 6000 = 261965507734290194 :=
+  combine netRow 5800 200 6000 261459153838494039 506353895796155 261965507734290194 rfl netAt5800 (by decide +kernel) rfl
+theorem netAt6200 : sumNat netRow 6200 = 262281494728730483 :=
+  combine netRow 6000 200 6200 261965507734290194 315986994440289 262281494728730483 rfl netAt6000 (by decide +kernel) rfl
+theorem netAt6400 : sumNat netRow 6400 = 262453732261214339 :=
+  combine netRow 6200 200 6400 262281494728730483 172237532483856 262453732261214339 rfl netAt6200 (by decide +kernel) rfl
+theorem netAt6600 : sumNat netRow 6600 = 262527619914899144 :=
+  combine netRow 6400 200 6600 262453732261214339 73887653684805 262527619914899144 rfl netAt6400 (by decide +kernel) rfl
+theorem netAt6800 : sumNat netRow 6800 = 262545917726558633 :=
+  combine netRow 6600 200 6800 262527619914899144 18297811659489 262545917726558633 rfl netAt6600 (by decide +kernel) rfl
+theorem netAt6892 : sumNat netRow 6892 = 262546510756710881 :=
+  combine netRow 6800 92 6892 262545917726558633 593030152248 262546510756710881 rfl netAt6800 (by decide +kernel) rfl
+def omitRow (i : ℕ) := Tail.f (2832-4*i)
+theorem omitAt200 : sumNat omitRow 200 = 154656059200320 := by decide +kernel
+theorem omitAt400 : sumNat omitRow 400 = 188094379200640 :=
+  combine omitRow 200 200 400 154656059200320 33438320000320 188094379200640 rfl omitAt200 (by decide +kernel) rfl
+theorem omitAt600 : sumNat omitRow 600 = 191082768000960 :=
+  combine omitRow 400 200 600 188094379200640 2988388800320 191082768000960 rfl omitAt400 (by decide +kernel) rfl
+theorem omitAt800 : sumNat omitRow 800 = 191099178263136 :=
+  combine omitRow 600 200 800 191082768000960 16410262176 191099178263136 rfl omitAt600 (by decide +kernel) rfl
+theorem omitAt1000 : sumNat omitRow 1000 = 191099178263136 :=
+  combine omitRow 800 200 1000 191099178263136 0 191099178263136 rfl omitAt800 (by decide +kernel) rfl
+theorem omitAt1200 : sumNat omitRow 1200 = 191099178263136 :=
+  combine omitRow 1000 200 1200 191099178263136 0 191099178263136 rfl omitAt1000 (by decide +kernel) rfl
+theorem omitAt1400 : sumNat omitRow 1400 = 191099178263136 :=
+  combine omitRow 1200 200 1400 191099178263136 0 191099178263136 rfl omitAt1200 (by decide +kernel) rfl
+theorem omitAt1600 : sumNat omitRow 1600 = 191099178263136 :=
+  combine omitRow 1400 200 1600 191099178263136 0 191099178263136 rfl omitAt1400 (by decide +kernel) rfl
+theorem omitAt1800 : sumNat omitRow 1800 = 191099178263136 :=
+  combine omitRow 1600 200 1800 191099178263136 0 191099178263136 rfl omitAt1600 (by decide +kernel) rfl
+theorem omitAt2000 : sumNat omitRow 2000 = 191099178263136 :=
+  combine omitRow 1800 200 2000 191099178263136 0 191099178263136 rfl omitAt1800 (by decide +kernel) rfl
+theorem omitAt2200 : sumNat omitRow 2200 = 191099178263136 :=
+  combine omitRow 2000 200 2200 191099178263136 0 191099178263136 rfl omitAt2000 (by decide +kernel) rfl
+theorem omitAt2400 : sumNat omitRow 2400 = 191099178263136 :=
+  combine omitRow 2200 200 2400 191099178263136 0 191099178263136 rfl omitAt2200 (by decide +kernel) rfl
+theorem omitAt2600 : sumNat omitRow 2600 = 191099178263136 :=
+  combine omitRow 2400 200 2600 191099178263136 0 191099178263136 rfl omitAt2400 (by decide +kernel) rfl
+theorem omitAt2800 : sumNat omitRow 2800 = 191099178263136 :=
+  combine omitRow 2600 200 2800 191099178263136 0 191099178263136 rfl omitAt2600 (by decide +kernel) rfl
+theorem omitAt2832 : sumNat omitRow 2832 = 191099178263136 :=
+  combine omitRow 2800 32 2832 191099178263136 0 191099178263136 rfl omitAt2800 (by decide +kernel) rfl
+
+theorem full : Pivot7101.bill 6891 11930 = 385331270894866834 := by
+  have ht := Fee.total 6891 11930 (by decide)
+  have he : Fee.levels 6891 0 = 9103445421 := by decide +kernel
+  have hn : ∑ i ∈ range 6892, Fee.levels 6891 i * Fee.payout 11930 i = 262546510756710881 := by
+    rw [← sumNat_eq]
+    exact netAt6892
+  rw [show 6891+1 = (6892 : ℕ) by decide, hn, he] at ht
+  exact (show ∀ x : ℕ, x + 262546510756710881 = 647877781651577715 → x = 385331270894866834 by intros; omega) _ ht
+theorem loss : (Tail.shape 2832).card = 191099178263136 := by
+  simp only [Tail.shape,card_sigma,four_cost]
+  rw [← sumNat_eq]
+  exact omitAt2832
+theorem new_reduced : (low 6891 11930 15988).card ≤ 385140171716603698 := by
+  have h := bound (W:=6891) (m:=11930) (B:=15988) (n:=2832) (by decide) (by decide) (by decide)
+  rw [full,loss] at h
+  exact (show ∀ x : ℕ, x + 191099178263136 ≤ 385331270894866834 → x ≤ 385140171716603698 by intros; omega) _ h
+attribute [local irreducible] srcCost low
+theorem surplus :
+    262144*(low 6891 11930 15988).card + 841343577787309181766 + 3731185664287490700 ≤
+      srcCost 3 6891 15988 (11930*178460) 132011 := by
+  rw [show 11930*178460=(2129027800:ℕ) by decide,size]
+  have h := new_reduced
+  exact (show ∀ x : ℕ, x ≤ 385140171716603698 → 262144*x + 841343577787309181766 + 3731185664287490700 ≤ 101807259937928956480978 by intros; omega) _ h
+theorem interpolant {r : I → K} {g : Decoders} {t : Finset K}
+    (hg : Sprig7101 r g t 132011) (hm : ∀ z ∈ t, 178460 ≤ (marks r (g z)).card) :
+    ∃ f : Third7101.Forms, f ≠ 0 ∧ cap 6891 15988 f ∧
+      ∀ x ∈ strand 3 g '' (t : Set K), f ∈ thick x 156 := by
+  apply deep_form (m:=11930) (B:=15988) (W:=6891) (M:=155) (g:=46449)
+    pins_away (hg.exactSample71 hm) (by decide)
+  rw [show Fintype.card I = 262144 from IRSProfile.card_index, mass]
+  have h := surplus
+  exact (show ∀ x z : ℕ, 262144*x + 841343577787309181766 + 3731185664287490700 ≤ z →
+    262144*x + 46449*(155*116801946418203) < z by intros; omega) _ _ h
+end Koala73.Pivot7101.Tail.Long
+end

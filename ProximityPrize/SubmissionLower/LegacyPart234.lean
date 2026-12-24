@@ -4,7 +4,7 @@ import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

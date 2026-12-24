@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart229
 import Mathlib.Tactic.Abel
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

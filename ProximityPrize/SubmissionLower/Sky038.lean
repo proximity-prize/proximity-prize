@@ -1,0 +1,12 @@
+import ProximityPrize.SubmissionLower.SkyBin0
+import ProximityPrize.SubmissionLower.SkyBin1
+import ProximityPrize.SubmissionLower.SkyBin2
+import ProximityPrize.SubmissionLower.SkyBin3
+import ProximityPrize.SubmissionLower.SkyBin4
+import ProximityPrize.SubmissionLower.SkyBin5
+import ProximityPrize.SubmissionLower.SkyBin6
+import ProximityPrize.SubmissionLower.SkyBin7
+import ProximityPrize.SubmissionLower.SkyBin8
+import ProximityPrize.SubmissionLower.SkyBin9
+import ProximityPrize.SubmissionLower.SkyBin10
+import ProximityPrize.SubmissionLower.SkyBin11

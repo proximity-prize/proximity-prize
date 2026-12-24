@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.LegacyPart222
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

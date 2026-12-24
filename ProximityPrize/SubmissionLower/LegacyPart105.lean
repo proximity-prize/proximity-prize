@@ -1,5 +1,6 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart104
+import ProximityPrize.SubmissionLower.LegacyPart068
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.LinearAlgebra.Projection

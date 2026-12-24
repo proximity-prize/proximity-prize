@@ -1,0 +1,55 @@
+import ProximityPrize.SubmissionLower.Arc199
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 24000000
+set_option maxRecDepth 26000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Brook
+open Finset
+open scoped Classical
+theorem sail5_12 : Page 12 5 14665 6180 98000 136 294711142302070798 := by
+  refine run_page (i:=272) (x:=803858) (xs:=[
+    ⟨415,837770⟩,
+    ⟨559,899340⟩,
+    ⟨703,970849⟩,
+    ⟨847,1048327⟩,
+    ⟨991,1130247⟩,
+    ⟨1135,1215774⟩,
+    ⟨1279,1304336⟩,
+    ⟨1423,1395495⟩,
+    ⟨1567,1488892⟩,
+    ⟨1711,1584228⟩,
+    ⟨1855,1681247⟩,
+    ⟨1999,1779733⟩,
+    ⟨2143,1879500⟩,
+    ⟨2287,1980389⟩,
+    ⟨2431,2082265⟩,
+    ⟨2575,2185010⟩]) (by decide +kernel) ?_
+  intro q hi hq
+  change 5≤q at hi
+  interval_cases q <;> decide +kernel
+theorem sail5_12blk0 : Coverage 12 5 14665 6180 98000 136 294711142302070798 1572852 2749612 :=
+  agree (xs:=[
+    ⟨13559,299,1616621,948859018806594⟩,
+    ⟨13773,301,1732060,982722854529821⟩,
+    ⟨13904,301,1809471,1005908162483758⟩,
+    ⟨13958,291,1906065,1033489433447572⟩,
+    ⟨14014,284,1989110,1057760578046451⟩,
+    ⟨14132,281,2085450,1085733560216265⟩,
+    ⟨14133,270,2172681,1110889797832359⟩,
+    ⟨14292,271,2268840,1139171931964614⟩,
+    ⟨14338,264,2361001,1166018848995756⟩,
+    ⟨14471,263,2460030,1194985958219709⟩,
+    ⟨14525,257,2555694,1222933783952562⟩,
+    ⟨14655,256,2656094,1252366877717244⟩,
+    ⟨14774,255,2749611,1280320798501689⟩]) sail5_12 (by decide +kernel)
+theorem sail5_12blk13 : Coverage 12 5 14665 6180 98000 136 294711142302070798 2749612 3033821 :=
+  agree (xs:=[
+    ⟨14634,238,2844023,1306722761027830⟩,
+    ⟨14750,237,2943153,1335717506758870⟩,
+    ⟨14833,234,3044360,1365260462132568⟩]) sail5_12 (by decide +kernel)
+theorem sailPlan5_12 : Plan 12 5 :=
+  assemble sail5_12 (Coverage.join sail5_12blk0 sail5_12blk13)
+end Aster71.Brook
+end

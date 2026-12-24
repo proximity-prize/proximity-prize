@@ -1,5 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart068
+import ProximityPrize.SubmissionLower.LegacyPart031
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
 set_option Elab.async false

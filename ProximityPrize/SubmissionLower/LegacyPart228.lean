@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.LegacyPart227
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

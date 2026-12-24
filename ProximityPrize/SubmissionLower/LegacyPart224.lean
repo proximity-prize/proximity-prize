@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Ring.Int
 import ArkLib.ToMathlib.MvPolynomial.OptionWeightedDegree
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

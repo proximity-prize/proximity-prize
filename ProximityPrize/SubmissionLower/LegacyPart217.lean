@@ -4,7 +4,7 @@ import ArkLib.Data.Finset.WeightedSimplex
 import Mathlib.RingTheory.Nilpotent.Basic
 import ArkLib.ToMathlib.MvPolynomial.SupportWeight
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
