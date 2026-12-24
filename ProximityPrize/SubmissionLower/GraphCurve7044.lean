@@ -96,12 +96,12 @@ lemma curve_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
   let D := (k : ℚ) * curveDeg4 C (high P)
   have hinc := incidence_bound hkT w F.scalar (F.distinct.mono hsub) hd hhits ⌊D⌋₊
     (fun i hi => Nat.le_floor (hfib i hi))
-  have hi : 43220 * (T.card - 1) ≤ 83326 * ⌊D⌋₊ :=
-    (Nat.mul_le_mul_right _ (show 43220 ≤ T7000 - k by simp [T7000,b7000] at *; omega)).trans hinc
+  have hi : 43200 * (T.card - 1) ≤ 83346 * ⌊D⌋₊ :=
+    (Nat.mul_le_mul_right _ (show 43200 ≤ T7000 - k by simp [T7000,b7000] at *; omega)).trans hinc
   have hd1 : (3:ℚ) ≤ (k:ℚ) := by exact_mod_cast hk
   have hd2 : 3 ≤ D := hd1.trans (le_mul_of_one_le_right (by positivity) hdeg)
-  have he : 43220 * T.card ≤ 83326 * ⌊D⌋₊ + 43220 := by omega
-  have he' : 43220 * (T.card:ℚ) ≤ 83326 * (⌊D⌋₊:ℚ) + 43220 := by exact_mod_cast he
+  have he : 43200 * T.card ≤ 83346 * ⌊D⌋₊ + 43200 := by omega
+  have he' : 43200 * (T.card:ℚ) ≤ 83346 * (⌊D⌋₊:ℚ) + 43200 := by exact_mod_cast he
   have hkbig : 131071 ≤ k := hk_lo
   have hdk : (131071:ℚ) ≤ D :=
     le_trans (by exact_mod_cast hkbig : (131071:ℚ) ≤ k) (le_mul_of_one_le_right (by positivity) hdeg)
@@ -110,7 +110,7 @@ lemma curve_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
   change _ ≤ 2 * D
   linarith [Nat.floor_le (show 0 ≤ D by linarith)]
 
-lemma curve_count {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+lemma curve_count {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4527)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hc : Chamber4 P) (hu : 1 ≤ P.2.2.1)

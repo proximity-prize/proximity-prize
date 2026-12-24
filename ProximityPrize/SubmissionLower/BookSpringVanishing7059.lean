@@ -43,8 +43,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -75,8 +75,8 @@ lemma plane_rank (hc : Chamber4 c) (a : ℕ) :
   rw [← hf.coe_toFinset,finrank_restrictSupport_finset,←Set.ncard_eq_toFinset_card _ hf]
   exact card_Support4Cap_eq_mul_count4 hc a
 
-lemma through_marks (hc : Chamber4 c) (M : P1.ModelAt 35579 u del)
-    {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ) (A : Finset K)
+lemma through_marks (hc : Chamber4 c) (M : P1.ModelAt 35619 u del)
+    {Γ : Finset K} (F : P1.FamilyAt 178798 M Γ) (A : Finset K)
     (h : A.card < (a+1)*Slim.count c) :
     ∃ q : Poly4, HasCap4 q (c,a) ∧ q ≠ 0 ∧
       ∀ γ ∈ A, MvPolynomial.eval (jetPoint M F γ) q = 0 := by
@@ -171,8 +171,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -225,8 +225,8 @@ lemma abundant (h : Several C) (hv : Valid D M κ L) (he : FiniteAt C)
   have hB : μ+(a:ℚ)*n < (Δ.card:ℚ) := by
     rw [deg4Cap_eq_curveDeg4 h.dim hv.ch] at hΔ
     have hcost : 2 ≤ Koala7054.Rect.cost M L := by
-      have hk : 89000 ≤ Kcost1 178818 (131071+M.overhead.toNat) L := le_max_left _ _
-      have h₀ : (89000:ℚ) ≤ Kcost1 178818 (131071+M.overhead.toNat) L := by exact_mod_cast hk
+      have hk : 89000 ≤ Kcost1 178798 (131071+M.overhead.toNat) L := le_max_left _ _
+      have h₀ : (89000:ℚ) ≤ Kcost1 178798 (131071+M.overhead.toNat) L := by exact_mod_cast hk
       unfold Koala7054.Rect.cost
       linarith
     exact (show μ+(a:ℚ)*n ≤ 2*μ by linarith).trans_lt

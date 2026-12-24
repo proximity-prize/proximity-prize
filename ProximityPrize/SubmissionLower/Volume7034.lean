@@ -53,7 +53,7 @@ open KoalaRect (rectRankFloor)
 
 def dims (x : Box) (m : ℕ) : Shape := ⟨m,x.d,x.r,x.a+x.b⟩
 def sides (x : Box) : Fin 2 → ℕ := ![x.a,x.b]
-def room (h m g : ℕ) : ℕ := m*178818 - 2*h*g - 1
+def room (h m g : ℕ) : ℕ := m*178798 - 2*h*g - 1
 def rawSum (s : Shape) (h W : ℕ) :=
   shapeSum s (fun q j => W+1+j-q*(131071-h))
 
@@ -74,11 +74,11 @@ lemma rawSum_identity (s : Shape) (h W : ℕ) (hw : rawWidthCond h s W) :
   omega
 
 def Profitable (x : Box) (m g : ℕ) : Prop :=
-  ∀ h : ℕ, 3720 ≤ h → h ≤ 4612 →
+  ∀ h : ℕ, 3738 ≤ h → h ≤ 4657 →
   let s := dims x m
   let W := room h m g
   let U := sides x
-  rawWidthCond h s W ∧ W+2*h*g < m*178818 ∧ W+(s.B+s.J)*(2*h)+1 ≤ 27600000 ∧
+  rawWidthCond h s W ∧ W+2*h*g < m*178798 ∧ W+(s.B+s.J)*(2*h)+1 ≤ 27600000 ∧
   rectDebit h (nodeRows s) (groupedPoleMoment s.B s.J) U < area U * rawSum s h W
 
 lemma profitable_of {x : Box} {m g R Q I0 N L0 : ℕ}
@@ -88,10 +88,10 @@ lemma profitable_of {x : Box} {m g R Q I0 N L0 : ℕ}
     (hsm : 2*x.r ≤ m) (hms : m+x.r ≤ x.d+1)
     (hN : 262144 * sixPerNode (m-2*x.r) x.r = 6*N)
     (hL : momentEstimate x.d x.r = L0)
-    (hgood : ∀ h : ℕ, 3720 ≤ h → h ≤ 4612 →
+    (hgood : ∀ h : ℕ, 3738 ≤ h → h ≤ 4657 →
       let W := room h m g
       let a := (x.a+1)*(x.b+1)
-      x.d*(131071-h) ≤ W+1 ∧ W+2*h*g < m*178818 ∧
+      x.d*(131071-h) ≤ W+1 ∧ W+2*h*g < m*178798 ∧
       W+(x.d+x.r)*(2*h)+1 ≤ 27600000 ∧
       a*N + h*(x.a+x.b+2)*L0 + a*((131071-h)*Q) < a*((W+1)*R + I0)) :
     Profitable x m g := by

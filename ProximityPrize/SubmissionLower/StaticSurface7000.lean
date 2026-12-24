@@ -1884,7 +1884,7 @@ lemma one_le_affineDegree_of_natDegree_le_one {F σ : Type*} [Field F] [Finite �
     exact hge1
 
 open scoped Classical in
-/-- Elementary double-counting incidence bound for polynomial families at `T7000 = 178818`, `k ≤ b7000 + 4527`:
+/-- Elementary double-counting incidence bound for polynomial families at `T7000 = 178798`, `k ≤ b7000 + 4527`:
 if every nontrivial evaluation fiber `{γ ∈ Γ : (g γ).eval x = a}` has size `≤ B`, then `|Γ| ≤ 1 + 2 * B`. -/
 lemma family_incidence_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
     (F : ScalarFam k w Γ) (hk_hi : k ≤ b7000 + 4527)
@@ -1971,7 +1971,7 @@ lemma family_incidence_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset 
           exact hi_not (Finset.mem_filter.mpr ⟨Finset.mem_univ i, hhit⟩)
       _ = (J0.card : ℚ) * B := by rw [Finset.sum_const, nsmul_eq_mul]
   have hn_val : n7000 = 262144 := rfl
-  have hT_val : T7000 = 178818 := rfl
+  have hT_val : T7000 = 178798 := rfl
   have hb_val : b7000 = 131071 := rfl
   have hgap : (J0.card : ℚ) ≤ 2 * ((T7000 - k : ℕ) : ℚ) := by
     have : J0.card ≤ 2 * (T7000 - k) := by omega
@@ -1990,7 +1990,7 @@ lemma family_incidence_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset 
   linarith
 
 open scoped Classical in
-lemma family_incidence_bound {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+lemma family_incidence_bound {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4527)
     {Γ0 : Finset K} (hsub : Γ0 ⊆ Γ) {B : ℚ} (hB0 : 0 ≤ B)
     (hfiber : ∀ (x a : L), (∃ γ0 ∈ Γ0, (liftPoly (F.scalar γ0)).eval x ≠ a) →
@@ -2020,7 +2020,7 @@ def coeffPoint {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
     (F : P1.FamilyAt A M Γ) (k : ℕ) (γ : K) : Fin (k + 1) → BaseField :=
   fun j => algebraMap L BaseField ((liftPoly (F.scalar γ)).coeff (j : ℕ))
 
-lemma eval_fixedCoefficientEvaluation_coeffPoint {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+lemma eval_fixedCoefficientEvaluation_coeffPoint {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (γ : K) {k : ℕ} (hdeg : (liftPoly (F.scalar γ)).natDegree ≤ k)
     (x a : L) :
     MvPolynomial.eval (coeffPoint M F k γ)
@@ -2100,7 +2100,7 @@ lemma curve_family_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
       exact (Nat.cast_le.mpr hc).trans (hcard.trans hJdeg)
     linarith
 
-lemma curve_family_count {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+lemma curve_family_count {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4527)
     {A : Ideal (MvPolynomial (Fin (b7000 + M.overhead.toNat + 1)) BaseField)}
     (hA : A.IsPrime) (hdim : (MvPolynomial.affineHilbertPolynomial A).natDegree ≤ 1)
@@ -2161,7 +2161,7 @@ lemma surface_family_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α
           simpa using mul_le_mul_of_nonneg_left hsum (by norm_num : (0 : ℚ) ≤ 3)
   linarith
 
-lemma surface_family_count {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+lemma surface_family_count {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4527)
     {A : Ideal (MvPolynomial (Fin (b7000 + M.overhead.toNat + 1)) BaseField)}
     (hA : A.IsPrime) (hdim : (MvPolynomial.affineHilbertPolynomial A).natDegree = 2)
@@ -4918,7 +4918,7 @@ For every irreducible `z`-free polynomial `R ∈ Poly4` of 4-cap `(P, 0)` with `
 `1 ≤ P.2.2.1`, `P.1 < p7000`, `1 ≤ R.degreeOf 2`, and `TrueWeightLT R k p7000`, the number of
 retained shifts `γ ∈ Γ_R` satisfying `eval (staticJetPoint M F γ) R = 0` is at most
 `csConst k * J4 P` (`csConst k = (k + 1) * Cstat k`). -/
-theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4527)
     {R : Poly4} (hRirr : Irreducible R) (hRZ : IsZFree R)
     (hwt : TrueWeightLT R (b7000 + M.overhead.toNat) p7000)
@@ -4961,7 +4961,7 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35579 u del) {Γ : F
   invariant_trajectory_char_pS (ScalarFam.ofModel M F) (Nat.le_add_right _ _) (by omega)
     hRirr hRZ hwt hI0_prime hSR_le hS_not hBk1 hflow hr12 hI0_dim hcase1
 
-theorem static_surface_irred_count {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+theorem static_surface_irred_count {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4527)
     {P : Cap4} (hCh : Chamber4 P) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
     {R : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))
@@ -6331,7 +6331,7 @@ lemma trueWeightLT_of_dvd_zvCoeff4 {D w t u A B k W : ℕ} (hk : 2 ≤ k)
 For ANY nonzero `z`-free polynomial `G ∈ Poly4` of 4-cap `(P, 0)` with `Chamber4 P`, `P.1 < p7000`,
 and `TrueWeightLT G k p7000`, the number of retained shifts vanishing on `G` is at most
 `cpConst k * P.1^2 + csConst k * J4 P`. -/
-theorem static_surface_product_count {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+theorem static_surface_product_count {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4527)
     {P : Cap4} (hCh : Chamber4 P) (hPlt : P.1 < p7000)
     {G : Poly4} (hGne : G ≠ 0) (hGcap : HasCap4 G (P, 0))

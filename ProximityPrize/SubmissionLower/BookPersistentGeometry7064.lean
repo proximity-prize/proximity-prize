@@ -51,7 +51,7 @@ lemma integrate {a m : ℚ} {U I : ℕ → ℚ} {s : Schedule} {r : ℕ}
     rw [spent]
     linarith only [hblock d,ih hs]
 
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
   {D w A W n j r R : ℕ} {U : Submodule L Source2} {T G₀ B₀ : ℚ}
   {q : Poly4} {v : ℕ → ℕ} {z I : ℕ → ℚ}
 
@@ -107,9 +107,9 @@ lemma divisor (h : Limit M F D w A W T G₀ B₀ U)
         stake (Slim.box D w) (exactCap4 g) ∧
       ∀ P ∈ shelf M U D w A W r, ∀ i ≤ A, g ∣ col P i := by
   have hc := hasCap4_zCoeff hq.cap j
-  have hs (i : ℕ) : prog r i + 47749 ≤ prog r (i+1) := by unfold prog; omega
+  have hs (i : ℕ) : prog r i + 47729 ≤ prog r (i+1) := by unfold prog; omega
   have hn' : ticks r ≤ p7000 := by have := h.narrow; unfold ticks; omega
-  have he : prog r (ticks r) ≤ r + 47749 := by unfold prog ticks; omega
+  have he : prog r (ticks r) ≤ r + 47729 := by unfold prog ticks; omega
   have hd := pile_dvd α h.low hn hc hs hn' he (hq.mono hr) j
   refine ⟨_,pile_live α,exact_le hn hc hd,(pile_coins α).symm,?_⟩
   intro Q hQ i _

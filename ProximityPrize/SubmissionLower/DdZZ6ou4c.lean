@@ -200,7 +200,7 @@ private theorem bvo (r :dG s q u) :
  simp only [Jet.v,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at hr
  omega
 include hE hB hJC hJ hC hq in
-private theorem in_kernel (hm:s.m=4600) (f :Forms q u) :
+private theorem in_kernel (hm:s.m=4356) (f :Forms q u) :
    vector s q u f∈(GU s q (c9 u)).mulVecLin.ker := by
  classical
  apply LinearMap.mem_ker.mpr
@@ -215,7 +215,7 @@ private theorem in_kernel (hm:s.m=4600) (f :Forms q u) :
  change (∑ j:EL s q u,alu r.val j.val*vector s q u f j)=0
  simpa only [mul_comm (alu r.val _)] using hz
 include hE hB hJC hJ hC hq in
-private theorem bound (hm:s.m=4600) :
+private theorem bound (hm:s.m=4356) :
    (GU s q (c9 u)).rank+Module.finrank F (Forms q u) ≤
      (aTf s q (c9 u)).card:= by
  classical
@@ -229,7 +229,7 @@ private theorem bound (hm:s.m=4600) :
  exact (Nat.add_le_add_left hle M.rank).trans_eq hdim
 theorem proof :P5_8_2.c1 := by
  intro q hq u _
- exact bound (s :=P5_8.bo8) (B:=6251) (J:=1959) (C:=979) (q:=q) (u:=u)
+ exact bound (s :=P5_8.bo8) (B:=5923) (J:=1959) (C:=979) (q:=q) (u:=u)
   rfl (by decide) (by decide) le_rfl le_rfl (Nat.lt_succ_iff.mp hq) rfl
 end
 end qHvCGFa
@@ -246,17 +246,17 @@ private def qO (i:Fin 7) (x :Cell) :ℤ×ℤ :=
  match i.val with
  | 0=>(p,o)
  | 1=>(p,2*p-o)
- | 2 | 5=>(4600+o-p,p)
- | 3 | 4=>(4600+p-o,o)
- | _=>(4600+2*o-p,p-o)
+ | 2 | 5=>(4356+o-p,p)
+ | 3 | 4=>(4356+p-o,o)
+ | _=>(4356+2*o-p,p-o)
 private def tag (q o:ℤ) :ℕ :=
- let p:=q+o-4600
+ let p:=q+o-4356
  if q<1959 then (if o≤q then 0 else 1)
  else if p≤0 then 2
  else if 2*p+o≤3919 then (if p+2*o≤3919 then 3 else 5)
  else (if p+2*o≤3919 then 4 else 6)
 private def inverse (i:Fin 7) (q o:ℤ) :Cell :=
- let p:=q+o-4600
+ let p:=q+o-4356
  match i.val with
  | 0=>⟨q,o⟩
  | 1=>⟨q,2*q-o⟩
@@ -266,7 +266,7 @@ private def inverse (i:Fin 7) (q o:ℤ) :Cell :=
 private theorem DN (i:Fin 7) (x :Cell) (hx :x∈aU i) :
   let q:=(qO i x).1
   let o:=(qO i x).2
-  0≤q∧q≤6251∧1≤o∧o≤6559-q ∧
+  0≤q∧q≤5923∧1≤o∧o≤6315-q ∧
     tag q o=i.val∧inverse i q o=x := by
  obtain ⟨p,o⟩:=x
  fin_cases i <;>
@@ -275,16 +275,16 @@ private theorem DN (i:Fin 7) (x :Cell) (hx :x∈aU i) :
   (obtain ⟨⟨_,_⟩,_,_⟩:=hx
    repeat' first | split | constructor
    all_goals omega)
-private def blockOf (q o:ℤ) :Block :=⟨q.toNat,(6559-q-o).toNat⟩
-private theorem blockOf_coords {q o:ℤ} (hq:0≤q) (hu:o≤6559-q) :
-  ((blockOf q o).1 :ℤ)=q∧P (blockOf q o).2=q+o-4600 ∧
+private def blockOf (q o:ℤ) :Block :=⟨q.toNat,(6315-q-o).toNat⟩
+private theorem blockOf_coords {q o:ℤ} (hq:0≤q) (hu:o≤6315-q) :
+  ((blockOf q o).1 :ℤ)=q∧P (blockOf q o).2=q+o-4356 ∧
     O (blockOf q o).1 (blockOf q o).2=o:= by
  simp only [blockOf,P,O,lV hq,
-  lV (by omega :0≤6559-q-o),true_and]
+  lV (by omega :0≤6315-q-o),true_and]
  constructor <;> omega
 private def value (b:Block) :ℤ:=m5 b.1 b.2 (pick b.1 b.2)
 private theorem lowAt {q o:ℤ} (hq:0≤q) (hq' : q<1959)
-  (ho:o≤6559-q) (hp:q+o≤4600) (he :max 0 (o-q)≤q) :
+  (ho:o≤6315-q) (hp:q+o≤4356) (he :max 0 (o-q)≤q) :
   let e :=max 0 (o-q)
   low q (q-e) (o-2*e)≤value (blockOf q o) := by
  obtain ⟨hq₁,hp₁,ho₁⟩:=blockOf_coords hq ho
@@ -295,14 +295,14 @@ private theorem lowAt {q o:ℤ} (hq:0≤q) (hq' : q<1959)
  simp only [Int.toNat_natCast] at h
  rw [hq₁,ho₁,hh] at h
  simpa only [value,pick,nq hsmall,ho₁,hq₁] using h
-private theorem highAt {p o:ℤ} (hq:1959≤4600+p-o) (hp:p≤1959)
+private theorem highAt {p o:ℤ} (hq:1959≤4356+p-o) (hp:p≤1959)
   (hn:A p o+A o p≤979) :
-  high p o (A p o) (A o p)≤value (blockOf (4600+p-o) o) := by
- obtain ⟨hq₁,hp₁,ho₁⟩:=blockOf_coords (by omega :0≤4600+p-o)
-  (by omega :o≤6559-(4600+p-o))
- have hp₂:P (blockOf (4600+p-o) o).2=p:= by omega
- have hlarge :1959≤(blockOf (4600+p-o) o).1 := by omega
- have h:=high_le (u:=(blockOf (4600+p-o) o).2) hlarge
+  high p o (A p o) (A o p)≤value (blockOf (4356+p-o) o) := by
+ obtain ⟨hq₁,hp₁,ho₁⟩:=blockOf_coords (by omega :0≤4356+p-o)
+  (by omega :o≤6315-(4356+p-o))
+ have hp₂:P (blockOf (4356+p-o) o).2=p:= by omega
+ have hlarge :1959≤(blockOf (4356+p-o) o).1 := by omega
+ have h:=high_le (u:=(blockOf (4356+p-o) o).2) hlarge
   (le_max_left _ _:0≤A p o) (le_max_left _ _:0≤A o p) hn
  rw [hp₂,ho₁] at h
  simpa only [value,pick,lz (not_lt_of_ge hlarge),ho₁,hp₂,A] using h
@@ -332,12 +332,12 @@ private theorem score_le (i:Fin 7) (x :Cell) (hx :x∈aU i) :
  · have h₁:A p o=2*p+o-3919:=max_eq_right (by omega)
    have h₂:A o p=0:=nI  (by omega)
    have h:=highAt (p:=o) (o:=p) (by omega) (by omega) (by omega)
-   change high p o (2*p+o-3919) 0≤value (blockOf (4600+o-p) p)
+   change high p o (2*p+o-3919) 0≤value (blockOf (4356+o-p) p)
    rwa [high_swap o p,h₁,h₂] at h
  · have h₁:A o (p-o)=2*o+(p-o)-3919:=max_eq_right (by omega)
    have h₂:A (p-o) o=2*(p-o)+o-3919:=max_eq_right (by omega)
    have h:=highAt (p:=o) (o:=p-o) (by omega) (by omega) (by omega)
-   rw [h₁,h₂,high_both hp₂,show 4600+o-(p-o)=4600+2*o-p by ring] at h
+   rw [h₁,h₂,high_both hp₂,show 4356+o-(p-o)=4356+2*o-p by ring] at h
    exact h
 private def embed (i:Fin 7) (x :Cell) :Block :=
  blockOf (qO i x).1 (qO i x).2
@@ -376,7 +376,7 @@ private theorem join {ι α β:Type} [DecidableEq β] (s :Finset ι)
  · intro b _ _
    exact hg b
 private theorem embed_bounds (i:Fin 7) (x :Cell) (hx :x∈aU i) :
-  (embed i x).1<6252∧(embed i x).2<6559-(embed i x).1 := by
+  (embed i x).1<5924∧(embed i x).2<6315-(embed i x).1 := by
  simp only [embed,blockOf]
  obtain ⟨hq₁,hq₂,ho₁,ho₂,_,_⟩:=DN i x hx
  constructor <;> omega
@@ -393,8 +393,8 @@ private theorem region_le_of_bounds (Q U:ℕ)
   simpa only [t,sum_sigma,value,Nat.cast_sum] using hb
 theorem region_le :
     (∑ i:Fin 7,∑ x∈aU i,cy i x) ≤
-        (↑(∑ q∈range 6252,∑ u∈range (6559-q),m5 q u (pick q u)) :ℤ) :=
-  region_le_of_bounds 6252 6559 embed_bounds
+        (↑(∑ q∈range 5924,∑ u∈range (6315-q),m5 q u (pick q u)) :ℤ) :=
+  region_le_of_bounds 5924 6315 embed_bounds
 end qxVnKgd
 end
 section
@@ -403,8 +403,8 @@ namespace qxVnKgd
 open Finset P5_8_2
 def c1 :Prop :=0xe8816aca9c ≤ ∑ x∈aU 0,cy 0 x
 def c2 :Prop :=0x11eecc1e06 ≤ ∑ x∈aU 1,cy 1 x
-def c3:Prop :=0x147a546f66d ≤ ∑ x∈aU 3,cy 3 x
-def c4 :Prop :=0x532827c33 ≤ ∑ x∈aU 4,cy 4 x
+def c3:Prop :=0x146afd5b260 ≤ ∑ x∈aU 3,cy 3 x
+def c4 :Prop :=0x51838eec4 ≤ ∑ x∈aU 4,cy 4 x
 def c5:Prop :=0x54dcf32e1 ≤ ∑ x∈aU 5,cy 5 x
 theorem of_children (h1 :c1) (h2 :c2) (h3:c3) (h4 :c4) (h5:c5) :P5_8_2.c4 := by
  refine ⟨pick,?_⟩
@@ -415,7 +415,7 @@ theorem of_children (h1 :c1) (h2 :c2) (h3:c3) (h4 :c4) (h5:c5) :P5_8_2.c4 := by
      ((∑ x∈aU 4,cy 4 x)+((∑ x∈aU 5,cy 5 x) + ∑ x∈aU 6,cy 6 x)))))≤_ at h
  rw [total_left,total_both] at h
  simp only [c1,c2,c3,c4,c5] at h1 h2 h3 h4 h5
- exact Int.ofNat_le.mp (show (0x47a97605ca1 :ℤ)≤_ by omega)
+ exact Int.ofNat_le.mp (show (0x43235aa443d :ℤ)≤_ by omega)
 end qxVnKgd
 end
 
@@ -2056,9 +2056,9 @@ open Finset qxVnKgd
 def II (x :ℤ) :ℤ := ∑ y∈Icc 1 x,low x x y
 def lI (x :ℤ) :ℤ := ∑ y∈Icc (max 0 (2*x-1959)) (x-1),low x y y
 def pG (x :ℤ) :ℤ :=
-  ∑ y∈Icc (max 1 (x-1651)) (min (3919-2*x) ((3919-x)/2)),high x y 0 0
+  ∑ y∈Icc (max 1 (x-1567)) (min (3919-2*x) ((3919-x)/2)),high x y 0 0
 def one (x y :ℤ) :ℤ:=high x y (2*x+y-3919) 0
-def uW (x :ℤ) :ℤ := ∑ y∈Icc (max (3920-2*x) (x-1651)) ((3919-x)/2),one x y
+def uW (x :ℤ) :ℤ := ∑ y∈Icc (max (3920-2*x) (x-1567)) ((3919-x)/2),one x y
 def y5 (x :ℤ) :ℤ := ∑ y∈Icc (3920-2*x) ((3919-x)/2),one x y
 theorem low0 (x r :ℤ) (hx :0≤x) (hr :max 0 (x-979)=r) :
     24*II x=delta (2*(x+1)*(x+2)-4*r^2) (-2) (-1) (-1) 1 (x+1) := by
@@ -2084,8 +2084,8 @@ theorem cYR (x r l:ℤ) (hx :0≤x∧x≤1958)
     unfold low aoV
     rw [hr]
     linear_combination 2*twice_T (by omega :0≤y+1) - four_H (by omega :0≤y)
-theorem high3 (x l u:ℤ) (hx :1≤x∧x≤1856)
-    (hl:max 1 (x-1651)=l) (hu:min (3919-2*x) ((3919-x)/2)=u) :
+theorem high3 (x l u:ℤ) (hx :1≤x∧x≤1828)
+    (hl:max 1 (x-1567)=l) (hu:min (3919-2*x) ((3919-x)/2)=u) :
     24*pG x=delta (3845520-x*(x+2)-x%2) (-2) (-1) (-1) l (u+1) := by
   unfold pG
   rw [hl,hu]
@@ -2121,7 +2121,7 @@ private theorem high_one (x l:ℤ) (hx :1307≤x∧x≤1959)
   rw [show (3919-2*x)%2=1 by omega] at h'
   linear_combination -h-h'
 theorem high4 (x l:ℤ) (hx :1307≤x∧x≤1959)
-    (hl:max (3920-2*x) (x-1651)=l) :
+    (hl:max (3920-2*x) (x-1567)=l) :
     24*uW x=delta (oneA x) (oneB x) 0 0 l ((3919-x)/2+1) := by
   unfold uW
   rw [hl]
@@ -2132,7 +2132,7 @@ theorem high5 (x :ℤ) (hx :1307≤x∧x≤1959) :
 theorem half0 (a i:ℤ) : (a+4*i)/2=a/2+2*i:= by omega
 theorem half1 (a i:ℤ) : (a+4*i+1)/2=(a+1)/2+2*i:= by omega
 theorem half2 (a i:ℤ) : (2*(a+4*i)-1959)/2=a+4*i-980:= by omega
-theorem half4 (a i:ℤ) : (a+4*i-1651)/2=(a-1651)/2+2*i:= by omega
+theorem half4 (a i:ℤ) : (a+4*i-1567)/2=(a-1567)/2+2*i:= by omega
 theorem half5 (a i:ℤ) : (3919-2*(a+4*i)+1)/2=1960-(a+4*i) := by omega
 theorem half6 (a i:ℤ) : (3919-(a+4*i))/2=(3919-a)/2-2*i:= by omega
 theorem parity4 (a i:ℤ) : (a+4*i)%2=a%2 := by omega
@@ -2214,13 +2214,13 @@ private theorem b4 :kA pG 1 1306=0x12a8abab70c:= by
     rw [h] <;> try omega
     simp only [delta,prim,poly,parity4,half6,half_neg2,z10,zci,zS8,z6y]
     ring
-private theorem b5:kA pG 1307 346=0x1a3a90fab7:= by
-  have h (x :ℤ) (hx :1307≤x∧x≤1652) :=high3 x 1 (3919-2*x) (by omega) (by omega) (by omega)
+private theorem b5:kA pG 1307 262=0x168453991a:= by
+  have h (x :ℤ) (hx :1307≤x∧x≤1568) :=high3 x 1 (3919-2*x) (by omega) (by omega) (by omega)
   refine band_value _ _ _
-    ((part! 0x2da670bf8,(-0x61b77b0),(-124704),1792,0x69b34cc95) ?_)
-    ((part! 0x2d8e02e40,(-0x61c6a20),(-123360),1792,0x695d0a210) ?_)
-    ((part! 0x2d758d738,(-0x61d5990),(-122016),1792,0x687707450) ?_)
-    ((part! 0x2d5d18198,(-0x61e46c0),(-120672),1792,0x6821b17c2) ?_)
+    ((part! 0x2da670bf8,(-0x61b77b0),(-124704),1792,0x5ae3c52ac) ?_)
+    ((part! 0x2d8e02e40,(-0x61c6a20),(-123360),1792,0x5aa04d650) ?_)
+    ((part! 0x2d758d738,(-0x61d5990),(-122016),1792,0x5981d164d) ?_)
+    ((part! 0x2d5d18198,(-0x61e46c0),(-120672),1792,0x593f559d1) ?_)
     (by decide)
   all_goals
     intro i hi
@@ -2228,13 +2228,13 @@ private theorem b5:kA pG 1307 346=0x1a3a90fab7:= by
     rw [h] <;> try omega
     simp only [delta,prim,poly,parity4,half5,z10,zci,zS8,z6y]
     ring
-private theorem b6:kA pG 1653 204=0x2dffb44aa := by
-  have h (x :ℤ) (hx :1653≤x∧x≤1856) :=high3 x (x-1651) (3919-2*x) (by omega) (by omega) (by omega)
+private theorem b6:kA pG 1569 260=0x5a0c7623a := by
+  have h (x :ℤ) (hx :1569≤x∧x≤1828) :=high3 x (x-1567) (3919-2*x) (by omega) (by omega) (by omega)
   refine band_value _ _ _
-    ((part! 0xd73d4f68,(-0x6941688),658224,2304,0xbb5ff91e) ?_)
-    ((part! 0xd598f8e0,(-0x68f0f88),659952,2304,0xb91cfdc5) ?_)
-    ((part! 0xd3f5c810,(-0x68a0498),661680,2304,0xb6dd43c1) ?_)
-    ((part! 0xd253f6b8,(-0x684f6d8),663408,2304,0xb4a10a06) ?_)
+    ((part! 0x14801cdd8,(-0x7ad4008),529200,2304,0x16d56b189) ?_)
+    ((part! 0x146171160,(-0x7a93508),530928,2304,0x169e644c4) ?_)
+    ((part! 0x1442d33c0,(-0x7a52618),532656,2304,0x1667988c8) ?_)
+    ((part! 0x142447e78,(-0x7a11458),534384,2304,0x16310e325) ?_)
     (by decide)
   all_goals
     intro i hi
@@ -2242,13 +2242,13 @@ private theorem b6:kA pG 1653 204=0x2dffb44aa := by
     rw [h] <;> try omega
     simp only [delta,prim,poly,parity4,half4,half5,z10,zci,zS8,z6y]
     ring
-private theorem b7:kA uW 1307 551=0x4d06eb1da := by
-  have h (x :ℤ) (hx :1307≤x∧x≤1857) :=high4 x (3920-2*x) (by omega) (by omega)
+private theorem b7:kA uW 1307 523=0x48cf066e4 := by
+  have h (x :ℤ) (hx :1307≤x∧x≤1829) :=high4 x (3920-2*x) (by omega) (by omega)
   refine band_value _ _ _
-    ((part! 2558448,15366360,93840,(-1152),0x133eb0237) ?_)
-    ((part! 5132544,15428736,92928,(-1152),0x1344d4c20) ?_)
-    ((part! 10264944,15459336,92112,(-1152),0x13505f5a9) ?_)
-    ((part! 12870000,15520800,91200,(-1152),0x133306dda) ?_)
+    ((part! 2558448,15366360,93840,(-1152),0x122ff35c7) ?_)
+    ((part! 5132544,15428736,92928,(-1152),0x12379bda0) ?_)
+    ((part! 10264944,15459336,92112,(-1152),0x1244a8935) ?_)
+    ((part! 12870000,15520800,91200,(-1152),0x1222cea48) ?_)
     (by decide)
   all_goals
     intro i hi
@@ -2256,13 +2256,13 @@ private theorem b7:kA uW 1307 551=0x4d06eb1da := by
     rw [h] <;> try omega
     simp only [delta,prim,poly,oneA,oneB,parity4,half6,zero_mul,add_zero,z10,zci,zS8,z6y]
     ring
-private theorem b8:kA uW 1858 102=0x6213ca59:= by
-  have h (x :ℤ) (hx :1858≤x∧x≤1959) :=high4 x (x-1651) (by omega) (by omega)
+private theorem b8:kA uW 1830 130=0x8b4887e0:= by
+  have h (x :ℤ) (hx :1830≤x∧x≤1959) :=high4 x (x-1567) (by omega) (by omega)
   refine band_value _ _ _
-    ((part! 0x3499f140,(-49102608),627168,(-2304),0x195a63a6) ?_)
-    ((part! 0x33df9d88,(-48791832),625488,(-2304),0x18cad95f) ?_)
-    ((part! 0x3325b510,(-48477168),623712,(-2304),0x183c3a9e) ?_)
-    ((part! 0x326dbeb0,(-48168072),622032,(-2304),0x17b252b6) ?_)
+    ((part! 0x3d967bb0,(-49480272),619104,(-2304),0x23cb4df2) ?_)
+    ((part! 0x3cdb0150,(-49174200),617424,(-2304),0x23240c9e) ?_)
+    ((part! 0x3c1f5600,(-48862896),615648,(-2304),0x227d96e0) ?_)
+    ((part! 0x3b662fc8,(-48558504),613968,(-2304),0x21db9670) ?_)
     (by decide)
   all_goals
     intro i hi
@@ -2299,20 +2299,20 @@ theorem total2 :qxVnKgd.c2 := by
   change _≤kA lI 0 (980+979)
   rw [band_split lI 0 980 979,show (0 + ↑(980:ℕ) :ℤ)=980 by decide,b2,b3] <;> decide
 theorem total3:qxVnKgd.c3:= by
-  change (0x147a546f66d:ℤ) ≤ ∑ x∈(Icc (1:ℤ) 1856).sigma (fun p=>Icc (max 1 (p-1651)) (min (3919-2*p) ((3919-p)/2))),score 3 x
+  change (0x146afd5b260:ℤ) ≤ ∑ x∈(Icc (1:ℤ) 1828).sigma (fun p=>Icc (max 1 (p-1567)) (min (3919-2*p) ((3919-p)/2))),score 3 x
   rw [sum_sigma]
-  change _ ≤ ∑ x∈Icc (1:ℤ) 1856,pG x
+  change _ ≤ ∑ x∈Icc (1:ℤ) 1828,pG x
   rw [sum_Icc_shift]
-  change _≤kA pG 1 (1306+(346+204))
-  rw [band_split pG 1 1306 (346+204),show (1 + ↑(1306:ℕ) :ℤ)=1307 by decide,
-    band_split pG 1307 346 204,show (1307 + ↑(346:ℕ) :ℤ)=1653 by decide,b4,b5,b6] <;> decide
+  change _≤kA pG 1 (1306+(262+260))
+  rw [band_split pG 1 1306 (262+260),show (1 + ↑(1306:ℕ) :ℤ)=1307 by decide,
+    band_split pG 1307 262 260,show (1307 + ↑(262:ℕ) :ℤ)=1569 by decide,b4,b5,b6] <;> decide
 theorem total4 :qxVnKgd.c4 := by
-  change (0x532827c33:ℤ) ≤ ∑ x∈(Icc (1307:ℤ) 1959).sigma (fun p=>Icc (max (3920-2*p) (p-1651)) ((3919-p)/2)),score 4 x
+  change (0x51838eec4:ℤ) ≤ ∑ x∈(Icc (1307:ℤ) 1959).sigma (fun p=>Icc (max (3920-2*p) (p-1567)) ((3919-p)/2)),score 4 x
   rw [sum_sigma]
   change _ ≤ ∑ x∈Icc (1307:ℤ) 1959,uW x
   rw [sum_Icc_shift]
-  change _≤kA uW 1307 (551+102)
-  rw [band_split uW 1307 551 102,show (1307 + ↑(551:ℕ) :ℤ)=1858 by decide,b7,b8] <;> decide
+  change _≤kA uW 1307 (523+130)
+  rw [band_split uW 1307 523 130,show (1307 + ↑(523:ℕ) :ℤ)=1830 by decide,b7,b8] <;> decide
 theorem total5:qxVnKgd.c5:= by
   change (0x54dcf32e1 :ℤ) ≤ ∑ x∈(Icc (1307:ℤ) 1959).sigma (fun p=>Icc (3920-2*p) ((3919-p)/2)),score 5 x
   rw [sum_sigma]

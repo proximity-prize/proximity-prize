@@ -27,7 +27,7 @@ open Koala7000.FloorBeforeFrob (hasseZ4_mul)
 /-- A single envelope can be used for every factor in an early cut. -/
 structure Profile (x y : Box) (s t : ℕ) : Prop where
   xsmall : x ≤ ⟨118,26,60000,410⟩
-  ysmall : y ≤ ⟨191,43,60000,769⟩
+  ysmall : y ≤ ⟨191,43,60000,788⟩
   rich : (1 ≤ y.r ∨ y.d = 0) ∧ 410 ≤ y.a ∧ 1 ≤ y.b
   window : t ≤ s ∧ s ≤ 280 ∧ t ≤ 66 ∧ 1 ≤ s
   limits : x.d + y.d ≤ s+2 ∧ x.r + y.r ≤ t+1
@@ -43,8 +43,8 @@ lemma Profile.sep {x y : Box} {s t : ℕ} (h : Profile x y s t) :
   lt_of_le_of_lt (Nat.add_le_add (Nat.mul_le_mul h.ysmall.1 h.xsmall.2.2.1)
     (Nat.mul_le_mul h.xsmall.1 h.ysmall.2.2.1)) (by decide)
 
-theorem early_factor {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178818 M Γ) (hlo : 3720 ≤ M.overhead) (hhi : M.overhead ≤ 4612)
+theorem early_factor {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178798 M Γ) (hlo : 3738 ≤ M.overhead) (hhi : M.overhead ≤ 4657)
     {S : Finset Poly4} {Q p q : Poly4} {g : ℕ}
     (hp : p ∈ S \ reserve S Q g) (hi : Irreducible p)
     (hq : q ∣ Q) (hn : q ≠ 0) {y : Box} (hy : box q ≤ y)
@@ -124,8 +124,8 @@ lemma pack_sum {P : Poly4} {A : Factors P} {S : Finset Poly4} (hS : S ⊆ A.s)
     rw [he,box_mul (A.irr p (hS (mem_insert_self _ _))).ne_zero (pack_ne hS'),fee_add]
     omega
 
-lemma early_count {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178818 M Γ) (hlo : 3720 ≤ M.overhead) (hhi : M.overhead ≤ 4612)
+lemma early_count {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178798 M Γ) (hlo : 3738 ≤ M.overhead) (hhi : M.overhead ≤ 4657)
     {P : Poly4} {A : Factors P} {S : Finset Poly4} (hS : S ⊆ A.s)
     {Q : Poly4} {g : ℕ} (hQ : Q ≠ 0) {z : Box} (hz : box Q ≤ z)
     {s t : ℕ} {x : Box} (hx : box (pack (S \ reserve S Q g)) ≤ x) (hrd : x.r ≤ x.d)

@@ -23,7 +23,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l ss tt : ℕ}
 variable {W V : Ideal Poly5} {A : Finset K} {R₀ : Ramp}
 variable {w w' : List (Fin 5)}
@@ -78,7 +78,7 @@ lemma wordWtFrac_one_le (htt : tt ≤ ss) (w : List (Fin 5)) :
     rw [hs,Nat.mul_add,Nat.mul_one]
     exact Nat.add_le_add hs' ih
 
-def denseFrac (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
+def denseFrac (M : P1.ModelAt 35619 u del) {Γ : Finset K} (F : P1.FamilyAt 178798 M Γ)
     (A : Finset K) (C : Class4) (b ss tt m : ℕ) : System where
   carrier := {f | Size f C b ∧ ∀ γ ∈ A, ∀ w, wordWtFrac ss tt w ≤ m →
     iterateD w (pack BaseField f) ∈ liftIdeal (mark M F γ)}
@@ -121,7 +121,7 @@ lemma denseFrac.fewer {Δ : Finset K} (hs : Δ ⊆ A)
     ¬baseOf (denseFrac M F Δ C b ss tt m) ⊥ :=
   fun he => h (fun f hf => he f (denseFrac.steady hs hf))
 
-def weightedRampFrac (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
+def weightedRampFrac (M : P1.ModelAt 35619 u del) {Γ : Finset K} (F : P1.FamilyAt 178798 M Γ)
     (A : Finset K) (C : Class4) (b ss tt m : ℕ)
     (h : ¬baseOf (denseFrac M F A C b ss tt (tt*m)) ⊥) : Ramp where
   floor := fun j => denseFrac M F A C b ss tt (tt*(m-j))

@@ -58,16 +58,30 @@ open Koala7024.Contact (Factors factors_exist)
 open Koala7000.Cascade26A (CancelZ cancelZ_scale hasseZ4_mul_one)
 
 
+/-- For degree three and rank one, the smallest values of lam
+    occur only in the upper part of the height interval. -/
+lemma height_of_short_lam {h : ℕ} (D : PoleData h) {P : Source2} {x : Box}
+    (hp : Prim P) (hx : box (toBase P) = x) (hd : x.d = 3) (hr : x.r = 1)
+    (hl : lam x P D < 381932) : 3760 ≤ h := by
+  have h₁ := ht_lower (k := 131071+h) (by omega) hp.1 (prim_ne hp)
+  rw [hx,hd,hr] at h₁
+  have h₂ := savings_bound D P (x := x) (by omega) (by omega)
+  rw [dep,hd,hr] at h₂
+  change saves D (valP x P D) + 2*h ≤ 2*h*4 at h₂
+  unfold lam at hl
+  omega
+
 structure CaseData (x : Box) (h l : ℕ) (v : I → ℕ) : Prop where
   small_box : x ≤ small
   pos : 1 ≤ x.r
   rd : x.r ≤ x.d
-  hmin : 3720 ≤ h
-  hmax : h ≤ 4612
+  hmin : 3738 ≤ h
+  hmax : h ≤ 4657
   lmin : startAt x ≤ l
   lmax : l ≤ 4600000
+  shortHeight : x.d = 3 → x.r = 1 → l < 381932 → 3760 ≤ h
   cap : ∀ j, v j ≤ dep x
-  paid : ∃ A : Finset I, 178818 ≤ A.card ∧ ∑ j ∈ A, v j ≤ l
+  paid : ∃ A : Finset I, 178798 ≤ A.card ∧ ∑ j ∈ A, v j ≤ l
   bonus : x.d ≤ 4 → x.r = 1 → HighPaid v h l ∨ LowPaid v l
 
 def Table : Prop := ∀ (x : Box) (h l : ℕ) (v : I → ℕ), CaseData x h l v →
@@ -90,7 +104,7 @@ lemma escape {h : ℕ} {D : PoleData h} {P : Source2} {w : I → L}
   omega
 
 lemma get_output {h : ℕ} {D : PoleData h} (hd : separated D) (w : I → L)
-    (hlo : 3720 ≤ h) (hhi : h ≤ 4612) (htab : Table) {P : Source2} (hp : Prim P)
+    (hlo : 3738 ≤ h) (hhi : h ≤ 4657) (htab : Table) {P : Source2} (hp : Prim P)
     (hr : 1 ≤ (box (toBase P)).r) (hb : box (toBase P) ≤ small) (hw : ht (131071+h) P ≤ 4600000) :
     ∃ y : Box, (y = small ∨ Rates (box (toBase P)) y) ∧ Output P D w y := by
   by_cases hno : Output P D w small
@@ -101,6 +115,7 @@ lemma get_output {h : ℕ} {D : PoleData h} (hd : separated D) (w : I → L)
   obtain ⟨z,S,A,hm,_⟩ := escape hno hr (y := ⟨0,0,0,0⟩) (by simp [Box.le_iff]) rfl (rect_one _) one_ne_zero
   have hv : CaseData x h (lam x P D) (valO x P w) := by
     refine ⟨hb,hr,hrd,hlo,hhi,lam_lower D hp rfl hr hrd hhi,(lam_upper _ _ _).trans hw,
+      height_of_short_lam D (x := x) hp rfl,
       valO_le _ _ _,⟨A,hm.size,(good_bounds hd hpx hm).1⟩,?_⟩
     intro hd4 hr1
     by_cases hz : third P = 0
@@ -120,8 +135,8 @@ lemma get_output {h : ℕ} {D : PoleData h} (hd : separated D) (w : I → L)
   obtain ⟨y,s,c,g,hu,hp'⟩ := htab _ _ _ _ hv
   exact ⟨y,Or.inr hp',partner_active hd hp rfl ⟨z,S,A,hm⟩ hu⟩
 
-theorem last_of_table {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178818 M Γ) (hlo : 3720 ≤ M.overhead) (hhi : M.overhead ≤ 4612)
+theorem last_of_table {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178798 M Γ) (hlo : 3738 ≤ M.overhead) (hhi : M.overhead ≤ 4657)
     (htab : Table) : LastStep M F := by
   obtain ⟨D,_,hnode,hres⟩ := Lower6960.Far7000PoleChart.of_family M F
   intro P hp _ hm hb hw
@@ -142,8 +157,8 @@ theorem last_of_table {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
     · intro h;exact hz (by rw [h,map_zero])
   rw [toBase_eval M F γ hf,hzero _ _ _ hg,map_zero]
 
-theorem close_table {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178818 M Γ) (hlo : 3720 ≤ M.overhead) (hhi : M.overhead ≤ 4612)
+theorem close_table {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178798 M Γ) (hlo : 3738 ≤ M.overhead) (hhi : M.overhead ≤ 4657)
     (htab : Table) : Γ.card ≤ 268620000000000000 := by
   obtain ⟨C⟩ := primary_exists M F hlo hhi
   exact high_count M F hlo hhi C (last_of_table M F hlo hhi htab)

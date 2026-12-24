@@ -41,8 +41,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -73,7 +73,7 @@ structure WallFrac (R₀ : Ramp) (m ss tt d b i : ℕ) where
   pair : PairCap bar index
   low : 10001*ss^2*tt*mu ≤ 10000*((tt*i+1)*(tt*(i-d)+1)*(tt*(i-b)+1))
   short : area bar < (mu:ℚ) * (p7000 * (2*index:ℚ))
-  exclude : ∀ {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ} {W : Ideal Poly5} {Δ : Finset K},
+  exclude : ∀ {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ} {W : Ideal Poly5} {Δ : Finset K},
     DeepFrac R₀ ss tt m → W.IsPrime → d5 W = 2 → baseOf (R₀.floor i) W → Good R₀ d b W → 1 < Δ.card →
     (∀ γ ∈ Δ, W ≤ mark M F γ) → graph parameter ∉ W
 
@@ -106,7 +106,7 @@ lemma DeepFrac.mark_power (hh : DeepFrac R₀ ss tt m) (hts : tt ≤ ss)
     (fun w hw => hh le_rfl hb hf w hnm ((wordWtFrac_le_length hts w).trans ((Nat.mul_le_mul_left ss (by simpa using hw)).trans hr)))
   rw [←mem_pack (K:=BaseField),Ideal.map_pow]
   exact Fifth.five_in_power hp' hp hh'
-structure MetricFrac (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (R : Ledger)
+structure MetricFrac (R₀ : Ramp) (M : P1.ModelAt 35619 u del) (R : Ledger)
     (m ss tt n d b : ℕ) where
   limit : Bounds
   j : ℕ
@@ -169,7 +169,7 @@ lemma MetricFrac.convert (h : MetricFrac R₀ M R m ss tt n d b) (hcvt : Exchang
 
 
 
-structure SharedMetricFrac (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (S : Ledger)
+structure SharedMetricFrac (R₀ : Ramp) (M : P1.ModelAt 35619 u del) (S : Ledger)
     (m ss tt n d b : ℕ) where
   orig : Ledger
   cost : MetricFrac R₀ M orig m ss tt n d b
@@ -190,7 +190,7 @@ lemma SharedMetricFrac.put (h : SharedMetricFrac R₀ M R m ss tt n d b)
     ((filter_subset _ _).trans hs) ?_ ?_ hc
   · exact fun _ hγ => (mem_filter.mp hγ).2.1
   · exact fun _ hγ => ha _ (mem_filter.mp hγ).1
-structure ColumnMetricFrac (R₀ : Ramp) (M : P1.ModelAt 35579 u del) (R : Ledger)
+structure ColumnMetricFrac (R₀ : Ramp) (M : P1.ModelAt 35619 u del) (R : Ledger)
     (m ss tt n d b : ℕ) where
   limit : Bounds
   j : ℕ

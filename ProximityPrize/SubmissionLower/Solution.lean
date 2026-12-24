@@ -9,8 +9,8 @@ set_option Elab.async false
 
 namespace ProximityPrize.Benchmark
 
-/-- IRS reduction building on the 70.63 submission at commit f3134231. -/
-theorem candidate : ProtocolClaim 7064 459 1444 :=
+/-- IRS reduction extending the 70.65 proof and Mahmoud514's 70.63 submission at f3134231. -/
+theorem candidate : ProtocolClaim 7066 241 758 :=
   Koala7000.Closing.protocol_of_three_bands
     Koala7000.Closing.low_window_7000
     (Koala7054.middle_window

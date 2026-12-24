@@ -11,7 +11,7 @@ open Finset
 open scoped BigOperators
 
 /-- Multiplicity at layer r of a divisor becoming fixed at layer v. -/
-def copies (r v : ℕ) := (r + 47749 - v) / 47749
+def copies (r v : ℕ) := (r + 47729 - v) / 47729
 
 lemma copies_mono {r s : ℕ} (h : r ≤ s) (v : ℕ) :
     copies r v ≤ copies s v := Nat.div_le_div_right (by omega)

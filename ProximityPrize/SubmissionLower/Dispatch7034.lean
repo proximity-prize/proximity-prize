@@ -15,7 +15,7 @@ open K1 (I)
 open scoped BigOperators
 
 
-def CompleteAt (d r : ℕ) : Prop := RangeWin d r 0 128 (startAt ⟨d,r,0,0⟩) 4600000
+def CompleteAt (d r : ℕ) : Prop := RangeWin d r 0 131 (startAt ⟨d,r,0,0⟩) 4600000
 
 def DegreeBand (r m n : ℕ) : Prop := ∀ d : ℕ, m ≤ d → d ≤ n → CompleteAt d r
 
@@ -35,7 +35,7 @@ lemma full_rows (h₁ : DegreeBand 1 1 31) (h₂ : DegreeBand 2 2 31)
     (h₆ : DegreeBand 6 6 31) (h₇ : DegreeBand 7 7 31) : Table := by
   rintro ⟨d,r,a,b⟩ h l v hc
   have hd : d ≤ 31 := hc.small_box.1
-  have hb : b ≤ 128 := hc.small_box.2.2.2
+  have hb : b ≤ 131 := hc.small_box.2.2.2
   have hr : r ≤ 7 := hc.small_box.2.1
   have hu : 1 ≤ r := hc.pos
   have hm : r ≤ d := hc.rd

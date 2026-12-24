@@ -40,8 +40,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -82,7 +82,7 @@ lemma PortfolioSemi.column {n2 : ℕ} (h : PortfolioSemi R₀ M T₀.B m ss tt n
   apply hh.columnSemi cap.mixed cap.positive cap.ratio ⟨hr.head,hr.mid,hr.tail⟩ cap.step (h1.trans cap.four) (h2.trans cap.three) hw.here hL hv hw.dim (by omega)
   exact h.cost.trans (Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.mul_le_mul_left _ (semiGap_mono cap.positive cap.ratio (Nat.sub_le_sub_left h1 _))) (semiGap_mono cap.positive cap.ratio (Nat.sub_le_sub_left h2 _))))
 namespace Pool
-structure CoveringSemi (U : Pool) (M : P1.ModelAt 35579 u del) (T₀ : Tables) (m ss tt n n2 d b v : ℕ) where
+structure CoveringSemi (U : Pool) (M : P1.ModelAt 35619 u del) (T₀ : Tables) (m ss tt n n2 d b v : ℕ) where
   book : ∀ V, JointBookSemi (U.atV V) M T₀ m ss tt n n2 d b
   cap : ∀ V, RingCapSemi (U.atV V) ss tt m n d b T₀
   deep : ∀ V, DeepFrac (U.atV V) ss tt m

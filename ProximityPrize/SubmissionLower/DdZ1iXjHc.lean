@@ -829,19 +829,19 @@ theorem dNb {a b:Jn} (hp:0<a.B)
  · rw [ite_eq_right hb]
    exact Nat.zero_le _
 def capRow (b j i:ℕ) :ℕ :=
- aMt ⟨6251-(i+1)*b,1959-(i+1)*j,979⟩
+ aMt ⟨5923-(i+1)*b,1959-(i+1)*j,979⟩
 theorem cofactor_zero (b:ℕ) :
-  Gq ⟨b,0,0⟩ = ∑ i∈range (6251/b),capRow b 0 i:= by
+  Gq ⟨b,0,0⟩ = ∑ i∈range (5923/b),capRow b 0 i:= by
  unfold Gq
  simp only [donorCaps,Jn.wD,capRow,Nat.mul_zero,Nat.sub_zero,Nat.zero_le,and_self,ite_true]
 theorem cofactor_index (b j:ℕ) (hj:0<j) :
-    Gq ⟨b,j,0⟩ = ∑ i∈range (min (6251/b) (1959/j)),capRow b j i:= by
+    Gq ⟨b,j,0⟩ = ∑ i∈range (min (5923/b) (1959/j)),capRow b j i:= by
   unfold Gq
-  change (∑ i∈range (6251/b),if (i+1)*j≤1959∧(i+1)*0≤979
+  change (∑ i∈range (5923/b),if (i+1)*j≤1959∧(i+1)*0≤979
     then capRow b j i else 0)= _
   symm
   calc
-    _ = ∑ i∈range (min (6251/b) (1959/j)),(if (i+1)*j≤1959∧(i+1)*0≤979
+    _ = ∑ i∈range (min (5923/b) (1959/j)),(if (i+1)*j≤1959∧(i+1)*0≤979
         then capRow b j i else 0) := by
       apply sum_congr rfl
       intro i hi
@@ -902,23 +902,23 @@ theorem sum_pairs (f :ℕ→ℤ) (n:ℕ) :
  | succ n ih =>
    rw [show 2*(n+1)=(2*n+1)+1 by omega,sum_range_succ,sum_range_succ,ih,
      sum_range_succ,add_assoc]
-theorem total_left: (∑ x∈region 2,score 2 x)=0x22d583b73ba := by
- change (∑ x∈(Icc (1:ℤ) 1959).sigma (fun o=>Icc (o-2641) 0),
+theorem total_left: (∑ x∈region 2,score 2 x)=0x1e606402cd2 := by
+ change (∑ x∈(Icc (1:ℤ) 1959).sigma (fun o=>Icc (o-2397) 0),
    (961380-H x.1))= _
  rw [sum_sigma]
  simp only [sum_const,nsmul_eq_mul]
- have hh (o:ℤ) (ho:o∈Icc (1:ℤ) 1959) : (#(Icc (o-2641) 0) :ℤ)=2642-o:= by
+ have hh (o:ℤ) (ho:o∈Icc (1:ℤ) 1959) : (#(Icc (o-2397) 0) :ℤ)=2398-o:= by
    have :=(mem_Icc.mp ho).2
    rw [n5 _ _ (by omega)]
    omega
  rw [sum_congr rfl (fun o ho=> by rw [hh o ho]),sum_Icc_shift]
- let f (i:ℕ) :ℤ:=(2642-(1+(i:ℤ)))*(961380-H (1+(i:ℤ)))
+ let f (i:ℕ) :ℤ:=(2398-(1+(i:ℤ)))*(961380-H (1+(i:ℤ)))
  change (∑ i∈range (2*979+1),f i)= _
  rw [sum_range_succ,sum_pairs]
- have hp:=sum_poly_value (fun i=>f (2*i)+f (2*i+1)) 0x12e9d7af3 (-3858716) (-5271) 4
-   0x22d58313d1e 979 ?_ (by decide)
+ have hp:=sum_poly_value (fun i=>f (2*i)+f (2*i+1)) 0x112a6c72f (-3857496) (-4783) 4
+   0x1e606399c46 979 ?_ (by decide)
  · rw [hp]
-   have ht:f (2*979)=0xa369c:= by decide
+   have ht:f (2*979)=0x6908c:= by decide
    rw [ht]
    decide
  · intro i hi

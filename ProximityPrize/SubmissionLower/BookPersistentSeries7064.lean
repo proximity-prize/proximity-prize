@@ -11,16 +11,16 @@ open Finset
 open scoped BigOperators
 
 /-- At layer r the progression ends at r and is maximal in its residue class. -/
-def prog (r i : ℕ) := r % 47749 + 47749 * i
-def ticks (r : ℕ) := r / 47749 + 1
+def prog (r i : ℕ) := r % 47729 + 47729 * i
+def ticks (r : ℕ) := r / 47729 + 1
 
 lemma prog_count (r v : ℕ) :
     (copies r v : ℚ) =
     ∑ i ∈ range (ticks r), if v ≤ prog r i then (1:ℚ) else 0 := by
-  suffices h : ∀ a : ℕ, a < 47749 → ∀ k : ℕ,
-      (copies (a+47749*k) v : ℚ) =
-        ∑ i ∈ range (k+1), if v ≤ a+47749*i then (1:ℚ) else 0 by
-    have hi := h (r%47749) (Nat.mod_lt _ (by decide)) (r/47749)
+  suffices h : ∀ a : ℕ, a < 47729 → ∀ k : ℕ,
+      (copies (a+47729*k) v : ℚ) =
+        ∑ i ∈ range (k+1), if v ≤ a+47729*i then (1:ℚ) else 0 by
+    have hi := h (r%47729) (Nat.mod_lt _ (by decide)) (r/47729)
     rw [Nat.mod_add_div] at hi
     exact hi
   intro a ha k
@@ -33,9 +33,9 @@ lemma prog_count (r v : ℕ) :
   | succ k ih =>
     rw [sum_range_succ,←ih]
     split
-    · rw [show copies (a+47749*(k+1)) v = copies (a+47749*k) v + 1 from
+    · rw [show copies (a+47729*(k+1)) v = copies (a+47729*k) v + 1 from
         by unfold copies; omega,Nat.cast_add,Nat.cast_one]
-    · rw [show copies (a+47749*(k+1)) v = copies (a+47749*k) v from
+    · rw [show copies (a+47729*(k+1)) v = copies (a+47729*k) v from
         by unfold copies; omega,add_zero]
 
 variable {v : ℕ → ℕ} {seriesX Q seriesZ b : ℕ → ℚ} {G B : ℚ} {R n : ℕ}

@@ -29,8 +29,8 @@ structure Band where
   bonus : Bool
 
 def Band.atBox (B : Band) (a b : ℕ) : Box := ⟨B.d,B.r,a,b⟩
-def Band.sCap (B : Band) := B.d + B.y.d + 1
-def Band.jCap (B : Band) := B.r + B.y.r + 1
+def Band.sCap (B : Band) := max (B.d + B.y.d - 2) (max 1 (B.r + B.y.r - 1))
+def Band.jCap (B : Band) := B.r + B.y.r - 1
 
 def pD (B : Band) : ℤ := 10*(zht B.y+B.y.r) + 89*zht B.y*B.jCap - 22000000000000000
 def pR (B : Band) : ℤ :=

@@ -30,12 +30,12 @@ def tariff (x : Box) : ℤ := 100000000000000 * (210*(x.d : ℤ)+810*x.r+27*x.b)
 def premium (r : ℕ) : ℤ :=
   if r = 0 then 0 else if r = 1 then 396000000000000000 else 606000000000000000
 
-def bound1 : Box := ⟨114,25,60000,406⟩
-def bound2 : Box := ⟨131,29,60000,465⟩
-def bound6 : Box := ⟨191,43,60000,769⟩
+def bound1 : Box := ⟨114,25,60000,408⟩
+def bound2 : Box := ⟨131,29,60000,471⟩
+def bound6 : Box := ⟨191,43,60000,788⟩
 def unsave (x : Box) : Box := ⟨x.d,x.r,0,x.b⟩
 def cost1 (x : Box) : ℤ :=
-  fee (bound1 - unsave x) (bound2 - (2:ℕ) • unsave x) (246-3*x.d) (54-3*x.r)
+  fee (bound1 - unsave x) (bound2 - (2:ℕ) • unsave x) (245-3*x.d) (53-3*x.r)
 def cost2 (x z : Box) : ℤ :=
   fee ⟨x.d-z.d,x.r-z.r,60000,x.b-z.b⟩ (bound6 - (6:ℕ) • unsave z) 256 57
 
@@ -75,20 +75,20 @@ private lemma check_four {f : ℤ → ℤ → ℤ} {a b x y K0 : ℤ} (hf : Lin 
 /-- Polarization in the two slope degrees. The diagonal identity and the
 four affine identities below verify this expansion. -/
 private def bill (d m b e r u l w : ℤ) : ℤ :=
-    7766733610905085296
-    - 72348040366527656 * d
-    + 50685740123021916 * m
-    - 11475729163366040 * b
+    7754585357375658600
+    - 71432484271013288 * d
+    + 49862631182302552 * m
+    - 11203416358402908 * b
     - 3965250119843152 * e
-    - 129156684036482896 * r
-    + 103960568888337746 * u
-    - 129156684036482896 * l
-    + 103960568888337746 * w
-    + 343955678066324 * d * b
+    - 129290564844494018 * r
+    + 102526565106212952 * u
+    - 129290564844494018 * l
+    + 102526565106212952 * w
+    + 340921552105732 * d * b
     - 259929139174536 * d * e
-    + 2905934330997068 * d * r
+    + 2928690275701508 * d * r
     - 120 * d * u
-    + 2905934330997068 * d * l
+    + 2928690275701508 * d * l
     - 120 * d * w
     - 259929139174536 * m * b
     + 519858278349072 * m * e
@@ -104,7 +104,7 @@ private def bill (d m b e r u l w : ℤ) : ℤ :=
     + 905686599236712 * e * u
     - 452843299618356 * e * l
     + 905686599236712 * e * w
-    - 2905934330997068 * r * l
+    - 2928690275701508 * r * l
     + 120 * r * w
     + 120 * u * l
     - 240 * u * w
@@ -127,18 +127,18 @@ private lemma bill_l (d m b e r u : ℤ) : Lin (fun l w => bill d m b e r u l w)
 set_option maxHeartbeats 400000 in
 private lemma bill_ok {d m b e r u : ℤ}
     (hd : d ≤ 65) (hm : m ≤ 31) (hmd : m ≤ d) (hm0 : 0 ≤ m)
-    (hb : b ≤ 232) (he : e ≤ 128) (heb : e ≤ b) (he0 : 0 ≤ e)
+    (hb : b ≤ 235) (he : e ≤ 131) (heb : e ≤ b) (he0 : 0 ≤ e)
     (hr : r ≤ 14) (hu : u ≤ 7) (hur : u ≤ r) (hu0 : 0 ≤ u) :
     bill d m b e r u r u ≤ 7896000000000000000 := by
-  have h0 (r u l w : ℤ) (h : Four 232 128 (fun b e => Four 65 31
+  have h0 (r u l w : ℤ) (h : Four 235 131 (fun b e => Four 65 31
       (fun d m => bill d m b e r u l w ≤ 7896000000000000000))) :
       bill d m b e r u l w ≤ 7896000000000000000 := by
     have h1 (b e : ℤ) (h : Four 65 31 (fun d m => bill d m b e r u l w ≤ 7896000000000000000)) :
         bill d m b e r u l w ≤ 7896000000000000000 :=
       @check_four (fun d m => bill d m b e r u l w) 65 31 d m 7896000000000000000 (bill_d b e r u l w) hd hm hm0 hmd h
-    exact @check_four (fun b e => bill d m b e r u l w) 232 128 b e 7896000000000000000 (bill_b d m r u l w) hb he he0 heb
-      ⟨h1 0 0 h.1,h1 232 0 h.2.1,h1 128 128 h.2.2.1,h1 232 128 h.2.2.2⟩
-  have corner (l w : ℤ) (h : Four 14 7 fun r u => Four 232 128 (fun b e => Four 65 31
+    exact @check_four (fun b e => bill d m b e r u l w) 235 131 b e 7896000000000000000 (bill_b d m r u l w) hb he he0 heb
+      ⟨h1 0 0 h.1,h1 235 0 h.2.1,h1 131 131 h.2.2.1,h1 235 131 h.2.2.2⟩
+  have corner (l w : ℤ) (h : Four 14 7 fun r u => Four 235 131 (fun b e => Four 65 31
       (fun d m => bill d m b e r u l w ≤ 7896000000000000000))) :
       bill d m b e r u l w ≤ 7896000000000000000 :=
     @check_four (fun r u => bill d m b e r u l w) 14 7 r u 7896000000000000000 (bill_r d m b e l w) hr hu hu0 hur
@@ -148,8 +148,8 @@ private lemma bill_ok {d m b e r u : ℤ}
      corner 7 7 (by unfold Four;decide +kernel),corner 14 7 (by unfold Four;decide +kernel)⟩
 
 structure Ledger (x z : Box) : Prop where
-  xsmall : x ≤ ⟨65,14,30000,232⟩
-  zsmall : z ≤ ⟨31,7,10000,128⟩
+  xsmall : x ≤ ⟨65,14,30000,235⟩
+  zsmall : z ≤ ⟨31,7,10000,131⟩
   sub : z ≤ x
   valid : x.r ≤ x.d
   gap : x.d ≤ 64 + x.r
@@ -165,11 +165,11 @@ lemma ledger_ok {x z : Box} (h : Ledger x z) :
     simp only [bill,cost1,cost2,tariff,fee,mix,zht,bound1,bound2,bound6,unsave,
       Box.smul_eq,Box.sub_eq,Nat.cast_ofNat]
     push_cast [Nat.cast_sub (show x.d ≤ 114 by omega),Nat.cast_sub (show x.r ≤ 25 by omega),
-      Nat.cast_sub (show x.b ≤ 406 by omega),Nat.cast_sub (show 2*x.d ≤ 131 by omega),
-      Nat.cast_sub (show 2*x.r ≤ 29 by omega),Nat.cast_sub (show 2*x.b ≤ 465 by omega),
-      Nat.cast_sub (show 3*x.d ≤ 246 by omega),Nat.cast_sub (show 3*x.r ≤ 54 by omega),
+      Nat.cast_sub (show x.b ≤ 408 by omega),Nat.cast_sub (show 2*x.d ≤ 131 by omega),
+      Nat.cast_sub (show 2*x.r ≤ 29 by omega),Nat.cast_sub (show 2*x.b ≤ 471 by omega),
+      Nat.cast_sub (show 3*x.d ≤ 245 by omega),Nat.cast_sub (show 3*x.r ≤ 53 by omega),
       Nat.cast_sub (show 6*z.d ≤ 191 by omega),Nat.cast_sub (show 6*z.r ≤ 43 by omega),
-      Nat.cast_sub (show 6*z.b ≤ 769 by omega),Nat.cast_sub t1,Nat.cast_sub t2,Nat.cast_sub t4]
+      Nat.cast_sub (show 6*z.b ≤ 788 by omega),Nat.cast_sub t1,Nat.cast_sub t2,Nat.cast_sub t4]
     ring
   omega
 

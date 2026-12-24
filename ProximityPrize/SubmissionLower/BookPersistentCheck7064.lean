@@ -109,7 +109,7 @@ def ok (u : Plan) (d : Seed) (q : Ticket) (s : List Stop) :=
   Persistent.fills 0 u.times && covers u s q &&
   check d q s u s.length s.length []
 
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {d : Seed} {hi W : ℕ} {ts : List Stop} {y : Ticket} {u : Plan}
 
 lemma verify (h : ok u d y ts = true) (hs : secured M₀ P d hi ts)

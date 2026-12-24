@@ -40,8 +40,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -145,7 +145,7 @@ lemma groupPoolFrac.mixedSemi {p : Panel} (htt : tt ≤ ss)
   · exact weightedRampFrac.mixed htt _
   · exact weightedRampFrac.mixed htt h
 
-structure SchemaSemi (p : Panel) (M : P1.ModelAt 35579 u del) (ss tt : ℕ) where
+structure SchemaSemi (p : Panel) (M : P1.ModelAt 35619 u del) (ss tt : ℕ) where
   tbl : Tables
   n : ℕ
   n2 : ℕ

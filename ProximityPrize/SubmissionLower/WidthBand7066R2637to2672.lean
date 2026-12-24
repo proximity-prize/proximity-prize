@@ -1,0 +1,448 @@
+import ProximityPrize.SubmissionLower.RankAdaptive7066
+import ProximityPrize.SubmissionLower.RankWidthDoors7066
+import ProximityPrize.SubmissionLower.UltraPhysicalSemiFast
+import ProximityPrize.SubmissionLower.FractionRouteSemi7063
+import ProximityPrize.SubmissionLower.FractionBridge7063
+open Koala7054.Rect.Ladder.Route Koala7054.Columns Koala7054.Columns.Fast Koala7054.Columns.Range Koala7054.Columns.Rise Koala7054.Columns.Tight Koala7054.Columns.Tight.Clip
+set_option Elab.async false
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+open Koala7054.Columns.ShellProof
+open Koala7054.Layer.Persistent.Shell (Frame nextFrames Tabs)
+set_option maxRecDepth 24000
+set_option maxHeartbeats 12000000
+namespace Koala7054.Scan2637to2672
+def s8 : List Frame := [⟨0,384768,0,716,381,0,[]⟩,
+⟨384768,63761,2850,469,139,1146585327640923176735326860982,[869408275551297945448808341248,764831703715304666298995225088,824131022488991240668161917400,547732696293176135740076841840,492826184822198608959862996853,434758560584088535474071173411,319794294954334705755793452000]⟩,
+⟨448529,48096,3070,505,120,1220537241415742095411210145439,[750568295439969449308323747840,582127672687910851314687114120,607735101463528960992209832000,424488864725128801835289360000,348140324929047062006118481800,285029328656527084503424551360]⟩,
+⟨496625,71410,3070,505,120,1220537241415742095411210145439,[589040471657103812864556621360,508997061494516590394526166920,558928052525254142335800888000,378860796683122534708982947200,269748496666968023985542922240,207213675966575176739276923440]⟩,
+⟨568035,71777,3272,543,103,1207004774299236040066584889252,[442753617429507098700001001654,317328128301355033760815357337,374152461310471998448287358200,182401999497158130915087749040,143915783649473572239178727321]⟩,
+⟨639812,97660,3032,576,123,789898981968139776874606899450,[376381488882929162998843647507,312499534261148495686329480576,241615369032687581992571788200,151116786480566618273749461120]⟩,
+⟨737472,95458,2072,576,205,230219201305529295452058018852,[417000734800964020240085922750,318500161968327902731053325440,159723610520135145914202597000,64138108564608452233076170800]⟩,
+⟨832930,164666,1512,609,252,44186023569997310829762833203,[296734234109244939092482016004,198114317608223704789345660164,32223292499275633800320522400]⟩,
+⟨997596,214964,1432,682,259,9117412462174649544179940750,[100251695034244271326325220494]⟩,
+⟨1212560,2130930147,0,716,381,0,[]⟩]
+def s7 : List Frame := nextFrames s8
+def s6 : List Frame := nextFrames s7
+def s5 : List Frame := nextFrames s6
+def s4 : List Frame := nextFrames s5
+def s3 : List Frame := nextFrames s4
+def s2 : List Frame := nextFrames s3
+def s1 : List Frame := nextFrames s2
+def s0 : List Frame := nextFrames s1
+namespace Box0
+theorem fp : FracPrice 2637 50366 7911 := ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+def g0 : Grid := ⟨2650,872,1948,⟨422996335,1299288528478,479506740036,9245105016038688⟩,2839897931724⟩
+theorem g0ok : Ready g0 := Ready.ok _ (by decide +kernel)
+def g0loss : ℤ := 9134716870318032
+theorem g0lossok : GoodLoss g0 g0loss := checkLossFull_ok _ _ g0ok (by decide +kernel)
+def d0 : Seed := ⟨g0,843840,330936,330936⟩
+def g1 : Grid := ⟨2650,798,1935,⟨360320000,1094349040000,374727393600,7984881920000640⟩,2419989270540⟩
+theorem g1ok : Ready g1 := Ready.ok _ (by decide +kernel)
+def g1loss : ℤ := 7906297701250896
+theorem g1lossok : GoodLoss g1 g1loss := checkLossFull_ok _ _ g1ok (by decide +kernel)
+theorem e0 : Band.Earn 2650 798 399 843840 19992236500324745064 := approveClipFast 2650 798 399 843840 66 504 2193 19992236500324745064 (by decide +kernel)
+theorem e1 : Band.Earn 2650 798 399 3726 66131972978419800 := approveClipFast 2650 798 399 3726 66 504 2193 66131972978419800 (by decide +kernel)
+def r0 : Suite := ⟨⟨2650,872,843840,3726,7,472,195,419,555,399,798,14⟩,467,472,420,8,7,0,4663,94490,959735,150745,959735,161426,25355,⟨2632,6,442,53,53,53,13,95,36,3006100470053,386,128⟩,⟨16752,6,442,80,301,246,19,363,82,41,840,240⟩,3611,1198,1308,128⟩
+theorem ts0 : SoundFracSemi r0 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f0 : windowRank d0 2637 2672 50366 7911 424848 113307460508035411 :=
+  widthWindow (d:=d0) r0 g0 g0loss 2637 2672 50366 7911 424848 113307460508035411 ⟨30,472,10,2334297094129994⟩ ⟨45,392,7,1751329067350304⟩ g0ok g0lossok ts0
+    (prepareViewsRank r0 2637 2672 g0 g1 g0loss 19992236500324745064 66131972978419800 g0ok g1ok g0lossok fp e0 e1 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e2 : Band.Earn 2650 798 399 3259 55055510957467008 := approveClipFast 2650 798 399 3259 66 504 2193 55055510957467008 (by decide +kernel)
+def r1 : Suite := ⟨⟨2650,872,843840,3259,7,461,189,419,545,399,798,14⟩,456,461,420,6,5,0,4787,97010,709531,111446,709531,122747,19279,⟨3560,6,442,68,55,62,14,110,41,4006400600062,476,159⟩,⟨22659,6,442,99,305,246,19,363,82,41,954,278⟩,4635,1550,1423,138⟩
+theorem ts1 : SoundFracSemi r1 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f1 : windowRank d0 2637 2672 50366 7911 336672 162481578261662756 :=
+  widthWindow (d:=d0) r1 g0 g0loss 2637 2672 50366 7911 336672 162481578261662756 ⟨29,461,11,2520757567012501⟩ ⟨44,369,7,1761315396618653⟩ g0ok g0lossok ts1
+    (prepareViewsRank r1 2637 2672 g0 g1 g0loss 19992236500324745064 55055510957467008 g0ok g1ok g0lossok fp e0 e2 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e3 : Band.Earn 2650 798 399 2987 48604124084449536 := approveClipFast 2650 798 399 2987 66 504 2193 48604124084449536 (by decide +kernel)
+def r2 : Suite := ⟨⟨2650,872,843840,2987,7,452,185,418,535,399,798,15⟩,447,452,419,5,4,0,4838,98036,535335,84085,535335,95689,15029,⟨4718,6,442,79,63,73,15,130,45,4007300700073,556,183⟩,⟨30032,6,442,116,339,258,20,390,88,43,1083,318⟩,5604,1846,1569,151⟩
+theorem ts2 : SoundFracSemi r2 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f2 : windowRank d0 2637 2672 50366 7911 272544 227624845111790335 :=
+  widthWindow (d:=d0) r2 g0 g0loss 2637 2672 50366 7911 272544 227624845111790335 ⟨29,452,11,2520757567012501⟩ ⟨44,352,7,1761315396618653⟩ g0ok g0lossok ts2
+    (prepareViewsRank r2 2637 2672 g0 g1 g0loss 19992236500324745064 48604124084449536 g0ok g1ok g0lossok fp e0 e3 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def stops : List Stop := [⟨424848,155441867608937535,113307460508035411⟩,⟨336672,106267749855310190,162481578261662756⟩,⟨272544,41124483005182611,227624845111790335⟩]
+theorem gate : doorsRank d0 2637 2672 50366 7911 stops := ⟨f0,f1,f2,trivial⟩
+def ticket : Ticket := ⟨135515945841999243265,155426816549814913,1001680,[]⟩
+theorem fit : fitAllPlus d0 g0loss 2637 2672 270118005630602946 stops = true := by decide +kernel
+theorem fees : ticket.ready d0 2672 = true := by decide +kernel
+def page : Sheet := ⟨d0,g0loss,50366,7911,stops,ticket,⟨[[],[66819],[91834,77955],[104297,94106,70945]],[]⟩,0⟩
+theorem okPage : ValidRank page 2637 2672 270118005630602946 := ⟨g0ok,g0lossok,fp,gate,fees,fit,by decide +kernel,by decide +kernel⟩
+theorem tabs : Tabs page.parcel page.volume s0 0 0 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem passPage : Certified 2637 2672 270118005630602946 page s0 0 :=
+  last_rank_page okPage tabs (by decide +kernel)
+end Box0
+
+namespace Box1
+theorem fp : FracPrice 2637 50366 7911 := ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+def g0 : Grid := ⟨2850,938,2095,⟨526183800,1738271267350,641639988080,13300211961904752⟩,3798934799172⟩
+theorem g0ok : Ready g0 := Ready.ok _ (by decide +kernel)
+def g0loss : ℤ := 13141369173611448
+theorem g0lossok : GoodLoss g0 g0loss := checkLossFull_ok _ _ g0ok (by decide +kernel)
+def d0 : Seed := ⟨g0,843840,361078,361078⟩
+def g1 : Grid := ⟨2850,858,2081,⟨447827800,1462729385350,500770132720,11478093775856688⟩,3234616485840⟩
+theorem g1ok : Ready g1 := Ready.ok _ (by decide +kernel)
+def g1loss : ℤ := 11365228306688640
+theorem g1lossok : GoodLoss g1 g1loss := checkLossFull_ok _ _ g1ok (by decide +kernel)
+theorem e0 : Band.Earn 2850 858 429 843840 26722753672919181048 := approveClipFast 2850 858 429 843840 71 542 2358 26722753672919181048 (by decide +kernel)
+theorem e1 : Band.Earn 2850 858 429 4234 102265594935872328 := approveClipFast 2850 858 429 4234 71 542 2358 102265594935872328 (by decide +kernel)
+def r0 : Suite := ⟨⟨2850,938,843840,4234,7,513,212,451,603,429,858,14⟩,508,513,452,9,8,0,5353,108469,1348673,211836,1348673,222961,35020,⟨2330,6,475,51,48,48,13,88,34,3005600450048,370,122⟩,⟨14834,6,475,76,276,240,18,333,80,40,786,230⟩,3437,1134,1265,125⟩
+theorem ts0 : SoundFracSemi r0 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f0 : windowRank d0 2637 2672 50366 7911 496992 104566222438169144 :=
+  widthWindow (d:=d0) r0 g0 g0loss 2637 2672 50366 7911 496992 104566222438169144 ⟨33,513,10,2667909341331954⟩ ⟨48,432,7,2104434620849214⟩ g0ok g0lossok ts0
+    (prepareViewsRank r0 2637 2672 g0 g1 g0loss 26722753672919181048 102265594935872328 g0ok g1ok g0lossok fp e0 e1 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e2 : Band.Earn 2850 858 429 3591 81878682700677168 := approveClipFast 2850 858 429 3591 71 542 2358 81878682700677168 (by decide +kernel)
+def r1 : Suite := ⟨⟨2850,938,843840,3591,7,499,205,451,589,429,858,14⟩,494,499,452,7,6,0,5509,111632,966536,151814,966536,164076,25771,⟨3252,6,475,64,54,57,14,106,39,3006100570057,451,151⟩,⟨20699,6,475,93,302,246,19,363,82,41,918,266⟩,4344,1456,1377,135⟩
+theorem ts1 : SoundFracSemi r1 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f1 : windowRank d0 2637 2672 50366 7911 384768 147418760686046619 :=
+  widthWindow (d:=d0) r1 g0 g0loss 2637 2672 50366 7911 384768 147418760686046619 ⟨32,499,11,2847452402661404⟩ ⟨48,402,7,2104434620849214⟩ g0ok g0lossok ts1
+    (prepareViewsRank r1 2637 2672 g0 g1 g0loss 26722753672919181048 81878682700677168 g0ok g1ok g0lossok fp e0 e2 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e3 : Band.Earn 2850 858 429 3177 68752428166663488 := approveClipFast 2850 858 429 3177 71 542 2358 68752428166663488 (by decide +kernel)
+def r2 : Suite := ⟨⟨2850,938,843840,3177,7,486,199,450,575,429,858,15⟩,481,486,451,5,4,0,5608,113640,662630,104079,662630,117079,18389,⟨4743,6,475,84,59,81,14,133,44,4006700750081,580,192⟩,⟨30193,6,475,121,316,259,20,391,89,44,1114,329⟩,5914,1958,1564,151⟩
+theorem ts2 : SoundFracSemi r2 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f2 : windowRank d0 2637 2672 50366 7911 288576 240486850336605334 :=
+  widthWindow (d:=d0) r2 g0 g0loss 2637 2672 50366 7911 288576 240486850336605334 ⟨31,486,11,2887940493696206⟩ ⟨48,377,7,2104434620849214⟩ g0ok g0lossok ts2
+    (prepareViewsRank r2 2637 2672 g0 g1 g0loss 26722753672919181048 68752428166663488 g0ok g1ok g0lossok fp e0 e3 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def stops : List Stop := [⟨496992,163848622529359802,104566222438169144⟩,⟨384768,120996084281482327,147418760686046619⟩,⟨288576,27927994630923612,240486850336605334⟩]
+theorem gate : doorsRank d0 2637 2672 50366 7911 stops := ⟨f0,f1,f2,trivial⟩
+def ticket : Ticket := ⟨168633900898370556097,179801812931082193,1001562,[]⟩
+theorem fit : fitAllPlus d0 g0loss 2637 2672 270118005630602946 stops = true := by decide +kernel
+theorem fees : ticket.ready d0 2672 = true := by decide +kernel
+def page : Sheet := ⟨d0,g0loss,50366,7911,stops,ticket,⟨[[],[54562],[89170,81672],[98690,92709,62986]],[]⟩,929067⟩
+theorem okPage : ValidRank page 2637 2672 270118005630602946 := ⟨g0ok,g0lossok,fp,gate,fees,fit,by decide +kernel,by decide +kernel⟩
+theorem tabs : Tabs page.parcel page.volume s1 0 346567914599441781226968701876736000 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem passPage : Certified 2637 2672 270118005630602946 page s1 346567914599441781226968701876736000 :=
+  next_rank_page okPage tabs Box0.passPage (by decide +kernel) (by decide +kernel)
+end Box1
+
+namespace Box2
+theorem fp : FracPrice 2637 50366 7911 := ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+def g0 : Grid := ⟨3070,1010,2256,⟨656988376,2337807747990,862674390600,19268850150824208⟩,5105801230992⟩
+theorem g0ok : Ready g0 := Ready.ok _ (by decide +kernel)
+def g0loss : ℤ := 19038985552352424
+theorem g0lossok : GoodLoss g0 g0loss := checkLossFull_ok _ _ g0ok (by decide +kernel)
+def d0 : Seed := ⟨g0,843840,394019,394019⟩
+def g1 : Grid := ⟨3070,924,2242,⟨559288721,1967748786940,673539726090,16632725317628928⟩,4353237970104⟩
+theorem g1ok : Ready g1 := Ready.ok _ (by decide +kernel)
+def g1loss : ℤ := 16469299995281448
+theorem g1lossok : GoodLoss g1 g1loss := checkLossFull_ok _ _ g1ok (by decide +kernel)
+theorem e0 : Band.Earn 3070 924 462 843840 35949457801466724312 := approveClipFast 3070 924 462 843840 77 583 2541 35949457801466724312 (by decide +kernel)
+theorem e1 : Band.Earn 3070 924 462 4435 142841267986847472 := approveClipFast 3070 924 462 4435 77 583 2541 142841267986847472 (by decide +kernel)
+def r0 : Suite := ⟨⟨3070,1010,843840,4435,7,551,227,486,649,462,924,14⟩,546,551,487,10,9,0,6248,126607,1644251,258263,1644251,270225,42444,⟨2388,6,512,51,50,49,13,89,35,3005800450049,368,123⟩,⟨15198,6,512,76,289,240,18,333,80,40,786,230⟩,3418,1144,1263,125⟩
+theorem ts0 : SoundFracSemi r0 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f0 : windowRank d0 2637 2672 50366 7911 521040 107022053910635807 :=
+  widthWindow (d:=d0) r0 g0 g0loss 2637 2672 50366 7911 521040 107022053910635807 ⟨35,551,10,3135765648097109⟩ ⟨52,461,7,2543320726266332⟩ g0ok g0lossok ts0
+    (prepareViewsRank r0 2637 2672 g0 g1 g0loss 35949457801466724312 142841267986847472 g0ok g1ok g0lossok fp e0 e1 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e2 : Band.Earn 3070 924 462 3707 111786870126013488 := approveClipFast 3070 924 462 3707 77 583 2541 111786870126013488 (by decide +kernel)
+def r1 : Suite := ⟨⟨3070,1010,843840,3707,7,533,219,485,629,462,924,14⟩,528,533,486,7,6,0,6403,129749,1104540,173490,1104540,187176,29399,⟨3554,6,512,68,55,62,14,110,41,4006400600062,476,159⟩,⟨22623,6,512,99,304,246,19,363,82,41,954,278⟩,4635,1550,1409,139⟩
+theorem ts1 : SoundFracSemi r1 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f1 : windowRank d0 2637 2672 50366 7911 384768 165034062399898073 :=
+  widthWindow (d:=d0) r1 g0 g0loss 2637 2672 50366 7911 384768 165034062399898073 ⟨34,533,11,3317058881671342⟩ ⟨51,425,7,2552615321269411⟩ g0ok g0lossok ts1
+    (prepareViewsRank r1 2637 2672 g0 g1 g0loss 35949457801466724312 111786870126013488 g0ok g1ok g0lossok fp e0 e2 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e3 : Band.Earn 3070 924 462 3381 97880642512508160 := approveClipFast 3070 924 462 3381 77 583 2541 97880642512508160 (by decide +kernel)
+def r2 : Suite := ⟨⟨3070,1010,843840,3381,7,523,214,485,619,462,924,15⟩,518,523,486,5,5,0,6523,132178,818735,128598,818735,143164,22486,⟨4794,6,512,90,55,81,14,134,44,4006400790081,608,203⟩,⟨30521,6,512,115,354,241,21,392,89,44,1079,317⟩,6287,2100,1563,152⟩
+theorem ts2 : SoundFracSemi r2 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f2 : windowRank d0 2637 2672 50366 7911 304608 257518423978181710 :=
+  widthWindow (d:=d0) r2 g0 g0loss 2637 2672 50366 7911 304608 257518423978181710 ⟨33,523,11,3356634388046920⟩ ⟨51,404,7,2552615321269411⟩ g0ok g0lossok ts2
+    (prepareViewsRank r2 2637 2672 g0 g1 g0loss 35949457801466724312 97880642512508160 g0ok g1ok g0lossok fp e0 e3 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def stops : List Stop := [⟨521040,160968691284925139,107022053910635807⟩,⟨384768,102956682795662873,165034062399898073⟩,⟨304608,10472321217379236,257518423978181710⟩]
+theorem gate : doorsRank d0 2637 2672 50366 7911 stops := ⟨f0,f1,f2,trivial⟩
+def ticket : Ticket := ⟨210625006312202616001,208564607032851601,1001451,[]⟩
+theorem fit : fitAllPlus d0 g0loss 2637 2672 270118005630602946 stops = true := by decide +kernel
+theorem fees : ticket.ready d0 2672 = true := by decide +kernel
+def page : Sheet := ⟨d0,g0loss,50366,7911,stops,ticket,⟨[[],[36444],[78445,75678],[91098,89071,64734]],[]⟩,928183⟩
+theorem okPage : ValidRank page 2637 2672 270118005630602946 := ⟨g0ok,g0lossok,fp,gate,fees,fit,by decide +kernel,by decide +kernel⟩
+theorem tabs : Tabs page.parcel page.volume s2 146693554248800972472626951748000000 530411220490881444569801094144514590 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem passPage : Certified 2637 2672 270118005630602946 page s2 1023672689339124198269396747769250590 :=
+  next_rank_page okPage tabs Box1.passPage (by decide +kernel) (by decide +kernel)
+end Box2
+
+namespace Box3
+theorem fp : FracPrice 2637 50366 7911 := ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+def g0 : Grid := ⟨3300,1086,2425,⟨816191488,3122027585024,1152381104192,27655895437909248⟩,6817565756556⟩
+theorem g0ok : Ready g0 := Ready.ok _ (by decide +kernel)
+def g0loss : ℤ := 27325888439220096
+theorem g0lossok : GoodLoss g0 g0loss := checkLossFull_ok _ _ g0ok (by decide +kernel)
+def d0 : Seed := ⟨g0,843840,428630,428630⟩
+def g1 : Grid := ⟨3300,994,2410,⟨695403216,2630195055150,900907814660,23890731743375184⟩,5817386872620⟩
+theorem g1ok : Ready g1 := Ready.ok _ (by decide +kernel)
+def g1loss : ℤ := 23655613507868736
+theorem g1lossok : GoodLoss g1 g1loss := checkLossFull_ok _ _ g1ok (by decide +kernel)
+theorem e0 : Band.Earn 3300 994 497 843840 48024956844874909800 := approveClipFast 3300 994 497 843840 82 627 2730 48024956844874909800 (by decide +kernel)
+theorem e1 : Band.Earn 3300 994 497 4646 198219225065258088 := approveClipFast 3300 994 497 4646 82 627 2730 198219225065258088 (by decide +kernel)
+def r0 : Suite := ⟨⟨3300,1086,843840,4646,7,590,243,522,695,497,994,14⟩,585,590,523,10,9,0,7226,146425,1982977,311466,1982977,324170,50917,⟨2460,6,550,54,48,50,13,91,35,3005500480050,382,129⟩,⟨15660,6,550,79,276,240,18,333,80,40,804,236⟩,3573,1208,1265,126⟩
+theorem ts0 : SoundFracSemi r0 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f0 : windowRank d0 2637 2672 50366 7911 545088 114228797568006895 :=
+  widthWindow (d:=d0) r0 g0 g0loss 2637 2672 50366 7911 545088 114228797568006895 ⟨38,590,10,3670875632888601⟩ ⟨55,491,7,3087307717193116⟩ g0ok g0lossok ts0
+    (prepareViewsRank r0 2637 2672 g0 g1 g0loss 48024956844874909800 198219225065258088 g0ok g1ok g0lossok fp e0 e1 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e2 : Band.Earn 3300 994 497 4052 164366406591619176 := approveClipFast 3300 994 497 4052 82 627 2730 164366406591619176 (by decide +kernel)
+def r1 : Suite := ⟨⟨3300,1086,843840,4052,7,576,237,522,679,497,994,14⟩,571,576,523,8,7,0,7380,149563,1470860,231028,1470860,245620,38579,⟨3317,6,550,65,54,58,14,106,40,3006300570058,457,153⟩,⟨21112,6,550,94,304,246,19,363,82,41,924,268⟩,4414,1478,1372,136⟩
+theorem ts1 : SoundFracSemi r1 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f1 : windowRank d0 2637 2672 50366 7911 432864 154430710475562014 :=
+  widthWindow (d:=d0) r1 g0 g0loss 2637 2672 50366 7911 432864 154430710475562014 ⟨37,576,11,3848515869776312⟩ ⟨55,462,7,3087307717193116⟩ g0ok g0lossok ts1
+    (prepareViewsRank r1 2637 2672 g0 g1 g0loss 48024956844874909800 164366406591619176 g0ok g1ok g0lossok fp e0 e2 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e3 : Band.Earn 3300 994 497 3621 139803166251318888 := approveClipFast 3300 994 497 3621 82 627 2730 139803166251318888 (by decide +kernel)
+def r2 : Suite := ⟨⟨3300,1086,843840,3621,7,562,230,521,665,497,994,15⟩,557,562,522,6,5,0,7521,152408,1032804,162222,1032804,178304,28006,⟨4723,6,550,83,60,73,15,130,45,4006800740073,571,191⟩,⟨30067,6,550,119,324,258,20,390,88,43,1101,324⟩,5805,1942,1549,152⟩
+theorem ts2 : SoundFracSemi r2 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f2 : windowRank d0 2637 2672 50366 7911 328656 240667518945680132 :=
+  widthWindow (d:=d0) r2 g0 g0loss 2637 2672 50366 7911 328656 240667518945680132 ⟨36,562,11,3885200720130322⟩ ⟨55,434,7,3087307717193116⟩ g0ok g0lossok ts2
+    (prepareViewsRank r2 2637 2672 g0 g1 g0loss 48024956844874909800 139803166251318888 g0ok g1ok g0lossok fp e0 e3 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def stops : List Stop := [⟨545088,153245661512418051,114228797568006895⟩,⟨432864,113043748604862932,154430710475562014⟩,⟨328656,26806940134744814,240667518945680132⟩]
+theorem gate : doorsRank d0 2637 2672 50366 7911 stops := ⟨f0,f1,f2,trivial⟩
+def ticket : Ticket := ⟨261743696104871049409,241045169395836529,1001349,[]⟩
+theorem fit : fitAllPlus d0 g0loss 2637 2672 270118005630602946 stops = true := by decide +kernel
+theorem fees : ticket.ready d0 2672 = true := by decide +kernel
+def page : Sheet := ⟨d0,g0loss,50366,7911,stops,ticket,⟨[[],[46481],[75282,68761],[83351,78157,53248]],[]⟩,929525⟩
+theorem okPage : ValidRank page 2637 2672 270118005630602946 := ⟨g0ok,g0lossok,fp,gate,fees,fit,by decide +kernel,by decide +kernel⟩
+theorem tabs : Tabs page.parcel page.volume s3 444955889964183257867777957376078797 191469221884597888919425785978422708 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem passPage : Certified 2637 2672 270118005630602946 page s3 1660097801187905345056600491123752095 :=
+  next_rank_page okPage tabs Box2.passPage (by decide +kernel) (by decide +kernel)
+end Box3
+
+namespace Box4
+theorem fp : FracPrice 2637 50366 7911 := ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+def g0 : Grid := ⟨3500,1152,2573,⟨973817325,3950805852348,1458512239296,37114663087056672⟩,8634941964216⟩
+theorem g0ok : Ready g0 := Ready.ok _ (by decide +kernel)
+def g0loss : ℤ := 36671691373442784
+theorem g0lossok : GoodLoss g0 g0loss := checkLossFull_ok _ _ g0ok (by decide +kernel)
+def d0 : Seed := ⟨g0,843840,458663,458663⟩
+def g1 : Grid := ⟨3500,1054,2556,⟨829103616,3325846888320,1138984357280,32040629725771392⟩,7355946017040⟩
+theorem g1ok : Ready g1 := Ready.ok _ (by decide +kernel)
+def g1loss : ℤ := 31725526137329808
+theorem g1lossok : GoodLoss g1 g1loss := checkLossFull_ok _ _ g1ok (by decide +kernel)
+theorem e0 : Band.Earn 3500 1054 527 843840 60728128915092051168 := approveClipFast 3500 1054 527 843840 88 665 2896 60728128915092051168 (by decide +kernel)
+theorem e1 : Band.Earn 3500 1054 527 4852 260417460044229408 := approveClipFast 3500 1054 527 4852 88 665 2896 260417460044229408 (by decide +kernel)
+def r0 : Suite := ⟨⟨3500,1152,843840,4852,7,625,257,554,737,527,1054,14⟩,620,625,555,10,10,0,8161,165373,2336700,367026,2336700,379863,59665,⟨2491,6,584,57,46,50,13,91,35,3005300500050,400,133⟩,⟨15860,6,584,78,291,234,17,323,72,36,788,226⟩,3766,1252,1264,126⟩
+theorem ts0 : SoundFracSemi r0 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f0 : windowRank d0 2637 2672 50366 7911 569136 120007916056896851 :=
+  widthWindow (d:=d0) r0 g0 g0loss 2637 2672 50366 7911 569136 120007916056896851 ⟨40,625,10,4218465728835183⟩ ⟨59,518,7,3611136720727228⟩ g0ok g0lossok ts0
+    (prepareViewsRank r0 2637 2672 g0 g1 g0loss 60728128915092051168 260417460044229408 g0ok g1ok g0lossok fp e0 e1 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e2 : Band.Earn 3500 1054 527 4270 218471439282504768 := approveClipFast 3500 1054 527 4270 88 665 2896 218471439282504768 (by decide +kernel)
+def r1 : Suite := ⟨⟨3500,1152,843840,4270,7,610,250,553,721,527,1054,14⟩,605,610,554,8,8,0,8310,168399,1757622,276070,1757622,291548,45793,⟨3312,6,584,69,50,58,14,107,39,3005800610058,476,159⟩,⟨21085,6,584,92,319,246,19,363,82,41,912,264⟩,4635,1550,1367,136⟩
+theorem ts1 : SoundFracSemi r1 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f1 : windowRank d0 2637 2672 50366 7911 456912 161851309222041686 :=
+  widthWindow (d:=d0) r1 g0 g0loss 2637 2672 50366 7911 456912 161851309222041686 ⟨39,610,11,4396644507426139⟩ ⟨59,489,7,3611136720727228⟩ g0ok g0lossok ts1
+    (prepareViewsRank r1 2637 2672 g0 g1 g0loss 60728128915092051168 218471439282504768 g0ok g1ok g0lossok fp e0 e2 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e3 : Band.Earn 3500 1054 527 3842 187624537416494208 := approveClipFast 3500 1054 527 3842 88 665 2896 187624537416494208 (by decide +kernel)
+def r2 : Suite := ⟨⟨3500,1152,843840,3842,7,597,244,553,707,527,1054,15⟩,592,597,554,6,5,0,8474,171722,1265266,198735,1265266,216088,33941,⟨4601,6,584,88,54,78,14,132,43,3006200780078,600,197⟩,⟨29289,6,584,122,299,252,20,385,87,43,1114,329⟩,6168,2026,1529,150⟩
+theorem ts2 : SoundFracSemi r2 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f2 : windowRank d0 2637 2672 50366 7911 352704 247705919554832958 :=
+  widthWindow (d:=d0) r2 g0 g0loss 2637 2672 50366 7911 352704 247705919554832958 ⟨38,597,11,4432447976798828⟩ ⟨58,461,7,3620025079811476⟩ g0ok g0lossok ts2
+    (prepareViewsRank r2 2637 2672 g0 g1 g0loss 60728128915092051168 187624537416494208 g0ok g1ok g0lossok fp e0 e3 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def stops : List Stop := [⟨569136,146955282019116095,120007916056896851⟩,⟨456912,105111888853971260,161851309222041686⟩,⟨352704,19257278521179988,247705919554832958⟩]
+theorem gate : doorsRank d0 2637 2672 50366 7911 stops := ⟨f0,f1,f2,trivial⟩
+def ticket : Ticket := ⟨312364837990007046145,271182509026716673,1001272,[]⟩
+theorem fit : fitAllPlus d0 g0loss 2637 2672 270118005630602946 stops = true := by decide +kernel
+theorem fees : ticket.ready d0 2672 = true := by decide +kernel
+def page : Sheet := ⟨d0,g0loss,50366,7911,stops,ticket,⟨[[],[39217],[69267,64729],[77486,73929,50879]],[]⟩,942244⟩
+theorem okPage : ValidRank page 2637 2672 270118005630602946 := ⟨g0ok,g0lossok,fp,gate,fees,fit,by decide +kernel,by decide +kernel⟩
+theorem tabs : Tabs page.parcel page.volume s4 640943499956323449373023662786432315 333249655815702886068988873813947636 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem passPage : Certified 2637 2672 270118005630602946 page s4 2634290956959931680498613027724132046 :=
+  next_rank_page okPage tabs Box3.passPage (by decide +kernel) (by decide +kernel)
+end Box4
+
+namespace Box5
+theorem fp : FracPrice 2637 50366 7911 := ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+def g0 : Grid := ⟨3700,1218,2720,⟨1150533200,4934571219150,1821930355140,49000731985568976⟩,10784095206360⟩
+theorem g0ok : Ready g0 := Ready.ok _ (by decide +kernel)
+def g0loss : ℤ := 48415831365537768
+theorem g0lossok : GoodLoss g0 g0loss := checkLossFull_ok _ _ g0ok (by decide +kernel)
+def d0 : Seed := ⟨g0,843840,488670,488670⟩
+def g1 : Grid := ⟨3700,1114,2702,⟨978928416,4151140395390,1421393539500,42276862201057200⟩,9181220164272⟩
+theorem g1ok : Ready g1 := Ready.ok _ (by decide +kernel)
+def g1loss : ℤ := 41861350503339720
+theorem g1lossok : GoodLoss g1 g1loss := checkLossFull_ok _ _ g1ok (by decide +kernel)
+theorem e0 : Band.Earn 3700 1114 557 843840 75798281247832920168 := approveClipFast 3700 1114 557 843840 92 703 3062 75798281247832920168 (by decide +kernel)
+theorem e1 : Band.Earn 3700 1114 557 5351 363593651381497656 := approveClipFast 3700 1114 557 5351 92 703 3062 363593651381497656 (by decide +kernel)
+def r0 : Suite := ⟨⟨3700,1218,843840,5351,7,666,275,586,783,557,1114,14⟩,661,666,587,12,11,0,9037,183125,3007026,472314,3007026,484568,76111,⟨2288,6,617,51,48,87,10,127,28,3005500450014,394,121⟩,⟨14564,6,617,75,276,228,16,310,70,35,757,218⟩,3700,1218,1237,124⟩
+theorem ts0 : SoundFracSemi r0 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f0 : windowRank d0 2637 2672 50366 7911 641280 116221457353412140 :=
+  widthWindow (d:=d0) r0 g0 g0loss 2637 2672 50366 7911 641280 116221457353412140 ⟨43,666,10,4800807638866604⟩ ⟨62,558,7,4206868119351448⟩ g0ok g0lossok ts0
+    (prepareViewsRank r0 2637 2672 g0 g1 g0loss 75798281247832920168 363593651381497656 g0ok g1ok g0lossok fp e0 e1 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e2 : Band.Earn 3700 1114 557 4638 299448585368383752 := approveClipFast 3700 1114 557 4638 92 703 3062 299448585368383752 (by decide +kernel)
+def r1 : Suite := ⟨⟨3700,1218,843840,4638,7,649,267,585,765,557,1114,14⟩,644,649,586,9,9,0,9224,186915,2253792,354003,2253792,369491,58036,⟨3052,6,617,66,48,54,14,102,38,3005600580054,456,153⟩,⟨19431,6,617,88,308,240,18,333,80,40,858,254⟩,4403,1478,1330,133⟩
+theorem ts1 : SoundFracSemi r1 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f1 : windowRank d0 2637 2672 50366 7911 513024 151193804787979452 :=
+  widthWindow (d:=d0) r1 g0 g0loss 2637 2672 50366 7911 513024 151193804787979452 ⟨42,649,11,4974522381838077⟩ ⟨62,524,7,4206868119351448⟩ g0ok g0lossok ts1
+    (prepareViewsRank r1 2637 2672 g0 g1 g0loss 75798281247832920168 299448585368383752 g0ok g1ok g0lossok fp e0 e2 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e3 : Band.Earn 3700 1114 557 4064 247808658451795560 := approveClipFast 3700 1114 557 4064 92 703 3062 247808658451795560 (by decide +kernel)
+def r2 : Suite := ⟨⟨3700,1218,843840,4064,7,632,259,585,747,557,1114,15⟩,627,632,586,7,6,0,9455,191602,1525804,239658,1525804,258158,40549,⟨4509,6,617,82,57,77,14,129,43,4006600730077,564,187⟩,⟨28701,6,617,115,323,247,20,381,86,43,1068,314⟩,5710,1894,1514,150⟩
+theorem ts2 : SoundFracSemi r2 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f2 : windowRank d0 2637 2672 50366 7911 376752 233063097051028270 :=
+  widthWindow (d:=d0) r2 g0 g0loss 2637 2672 50366 7911 376752 233063097051028270 ⟨40,632,11,5042778381829458⟩ ⟨62,488,7,4206868119351448⟩ g0ok g0lossok ts2
+    (prepareViewsRank r2 2637 2672 g0 g1 g0loss 75798281247832920168 247808658451795560 g0ok g1ok g0lossok fp e0 e3 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def stops : List Stop := [⟨641280,150168477684556806,116221457353412140⟩,⟨513024,115196130249989494,151193804787979452⟩,⟨376752,33326837986940676,233063097051028270⟩]
+theorem gate : doorsRank d0 2637 2672 50366 7911 stops := ⟨f0,f1,f2,trivial⟩
+def ticket : Ticket := ⟨369124945520023699777,303094536604315633,1001203,[]⟩
+theorem fit : fitAllPlus d0 g0loss 2637 2672 270118005630602946 stops = true := by decide +kernel
+theorem fees : ticket.ready d0 2672 = true := by decide +kernel
+def page : Sheet := ⟨d0,g0loss,50366,7911,stops,ticket,⟨[[],[44589],[67557,60259],[73824,67878,45315]],[]⟩,945373⟩
+theorem okPage : ValidRank page 2637 2672 270118005630602946 := ⟨g0ok,g0lossok,fp,gate,fees,fit,by decide +kernel,by decide +kernel⟩
+theorem tabs : Tabs page.parcel page.volume s5 933635192467410900396530951131227600 94066748056971590413902341957603486 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem passPage : Certified 2637 2672 270118005630602946 page s5 3661992897484314171309046320812963132 :=
+  next_rank_page okPage tabs Box4.passPage (by decide +kernel) (by decide +kernel)
+end Box5
+
+namespace Box6
+theorem fp : FracPrice 2637 50366 7911 := ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+def g0 : Grid := ⟨3940,1298,2896,⟨1390870000,6352951458750,2347167494100,67158943664801040⟩,13875258743880⟩
+theorem g0ok : Ready g0 := Ready.ok _ (by decide +kernel)
+def g0loss : ℤ := 66355976534035656
+theorem g0lossok : GoodLoss g0 g0loss := checkLossFull_ok _ _ g0ok (by decide +kernel)
+def d0 : Seed := ⟨g0,843840,524867,524867⟩
+def g1 : Grid := ⟨3940,1186,2877,⟨1181294928,5334061093614,1826130314052,57848334058321488⟩,11795496797232⟩
+theorem g1ok : Ready g1 := Ready.ok _ (by decide +kernel)
+def g1loss : ℤ := 57280159924513440
+theorem g1lossok : GoodLoss g1 g1loss := checkLossFull_ok _ _ g1ok (by decide +kernel)
+theorem e0 : Band.Earn 3940 1186 593 843840 97397829114455619288 := approveClipFast 3940 1186 593 843840 98 749 3260 97397829114455619288 (by decide +kernel)
+theorem e1 : Band.Earn 3940 1186 593 5874 517896219537479448 := approveClipFast 3940 1186 593 5874 98 749 3260 517896219537479448 (by decide +kernel)
+def r0 : Suite := ⟨⟨3940,1298,843840,5874,7,713,294,624,839,593,1186,14⟩,708,713,625,13,13,0,10207,206854,3868804,607674,3868804,618424,97136,⟨2150,6,657,51,44,72,11,112,31,15,415,131⟩,⟨13687,6,657,71,286,216,16,297,69,34,720,209⟩,3940,1298,1217,122⟩
+theorem ts0 : SoundFracSemi r0 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f0 : windowRank d0 2637 2672 50366 7911 713424 121251215604467816 :=
+  widthWindow (d:=d0) r0 g0 g0loss 2637 2672 50366 7911 713424 121251215604467816 ⟨46,713,10,5611567860150139⟩ ⟨66,601,7,5011702087902203⟩ g0ok g0lossok ts0
+    (prepareViewsRank r0 2637 2672 g0 g1 g0loss 97397829114455619288 517896219537479448 g0ok g1ok g0lossok fp e0 e1 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e2 : Band.Earn 3940 1186 593 4877 402629856586914168 := approveClipFast 3940 1186 593 4877 98 749 3260 402629856586914168 (by decide +kernel)
+def r1 : Suite := ⟨⟨3940,1298,843840,4877,7,690,283,623,815,593,1186,14⟩,685,690,624,10,9,0,10499,212762,2685990,421889,2685990,438127,68816,⟨3097,6,657,64,51,55,14,102,39,3005900560055,447,149⟩,⟨19714,6,657,91,293,240,18,333,80,40,876,260⟩,4296,1432,1331,133⟩
+theorem ts1 : SoundFracSemi r1 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f1 : windowRank d0 2637 2672 50366 7911 537072 152013183547401697 :=
+  widthWindow (d:=d0) r1 g0 g0loss 2637 2672 50366 7911 537072 152013183547401697 ⟨44,690,11,5815052794062100⟩ ⟨66,555,7,5011702087902203⟩ g0ok g0lossok ts1
+    (prepareViewsRank r1 2637 2672 g0 g1 g0loss 97397829114455619288 402629856586914168 g0ok g1ok g0lossok fp e0 e2 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e3 : Band.Earn 3940 1186 593 4312 337308397141508568 := approveClipFast 3940 1186 593 4312 98 749 3260 337308397141508568 (by decide +kernel)
+def r2 : Suite := ⟨⟨3940,1298,843840,4312,7,673,275,623,797,593,1186,15⟩,668,673,624,7,6,0,10745,217754,1859696,292103,1859696,312012,49007,⟨4473,6,657,86,54,76,14,129,43,3006200760076,588,193⟩,⟨28473,6,657,119,301,245,20,378,86,43,1089,322⟩,6011,1974,1504,149⟩
+theorem ts2 : SoundFracSemi r2 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f2 : windowRank d0 2637 2672 50366 7911 400800 242993184963545796 :=
+  widthWindow (d:=d0) r2 g0 g0loss 2637 2672 50366 7911 400800 242993184963545796 ⟨43,673,11,5848270689318492⟩ ⟨66,520,7,5011702087902203⟩ g0ok g0lossok ts2
+    (prepareViewsRank r2 2637 2672 g0 g1 g0loss 97397829114455619288 337308397141508568 g0ok g1ok g0lossok fp e0 e3 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def stops : List Stop := [⟨713424,144358957084861130,121251215604467816⟩,⟨537072,113596989141927249,152013183547401697⟩,⟨400800,22616987725783150,242993184963545796⟩]
+theorem gate : doorsRank d0 2637 2672 50366 7911 stops := ⟨f0,f1,f2,trivial⟩
+def ticket : Ticket := ⟨446331030370147365697,343901699240915953,1001129,[]⟩
+theorem fit : fitAllPlus d0 g0loss 2637 2672 270118005630602946 stops = true := by decide +kernel
+theorem fees : ticket.ready d0 2672 = true := by decide +kernel
+def page : Sheet := ⟨d0,g0loss,50366,7911,stops,ticket,⟨[[],[36749],[63117,58596],[68387,64596,40744]],[]⟩,937954⟩
+theorem okPage : ValidRank page 2637 2672 270118005630602946 := ⟨g0ok,g0lossok,fp,gate,fees,fit,by decide +kernel,by decide +kernel⟩
+theorem tabs : Tabs page.parcel page.volume s6 1503897480808833759900686486907926400 0 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem passPage : Certified 2637 2672 270118005630602946 page s6 5165890378293147931209732807720889532 :=
+  next_rank_page okPage tabs Box5.passPage (by decide +kernel) (by decide +kernel)
+end Box6
+
+namespace Box7
+theorem fp : FracPrice 2637 50366 7911 := ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+def g0 : Grid := ⟨4140,1364,3043,⟨1613585451,7744440457950,2861499825690,86018946914351040⟩,16913567843460⟩
+theorem g0ok : Ready g0 := Ready.ok _ (by decide +kernel)
+def g0loss : ℤ := 84990469074700848
+theorem g0lossok : GoodLoss g0 g0loss := checkLossFull_ok _ _ g0ok (by decide +kernel)
+def d0 : Seed := ⟨g0,843840,554800,554800⟩
+def g1 : Grid := ⟨4140,1246,3023,⟨1369824768,6499206489984,2224741911392,74062710269648256⟩,14372072934612⟩
+theorem g1ok : Ready g1 := Ready.ok _ (by decide +kernel)
+def g1loss : ℤ := 73335643703710704
+theorem g1lossok : GoodLoss g1 g1loss := checkLossFull_ok _ _ g1ok (by decide +kernel)
+theorem e0 : Band.Earn 4140 1246 623 843840 118671624739427050584 := approveClipFast 4140 1246 623 843840 104 787 3426 118671624739427050584 (by decide +kernel)
+theorem e1 : Band.Earn 4140 1246 623 6071 648850965173405352 := approveClipFast 4140 1246 623 6071 104 787 3426 648850965173405352 (by decide +kernel)
+def r0 : Suite := ⟨⟨4140,1364,843840,6071,7,748,308,656,881,623,1246,14⟩,743,748,657,14,13,0,11314,229270,4418280,693980,4418280,704251,110616,⟨2185,6,690,50,46,72,10,110,28,14,407,126⟩,⟨13906,7,682,69,280,170,17,251,72,36,731,208⟩,4140,1364,1216,122⟩
+theorem ts0 : SoundFracSemi r0 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f0 : windowRank d0 2637 2672 50366 7911 737472 128202290192984201 :=
+  widthWindow (d:=d0) r0 g0 g0loss 2637 2672 50366 7911 737472 128202290192984201 ⟨48,748,10,6374578508353251⟩ ⟨70,629,7,5750638487958140⟩ g0ok g0lossok ts0
+    (prepareViewsRank r0 2637 2672 g0 g1 g0loss 118671624739427050584 648850965173405352 g0ok g1ok g0lossok fp e0 e1 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e2 : Band.Earn 4140 1246 623 5096 511495435868910552 := approveClipFast 4140 1246 623 5096 104 787 3426 511495435868910552 (by decide +kernel)
+def r1 : Suite := ⟨⟨4140,1364,843840,5096,7,725,298,655,855,623,1246,14⟩,720,725,656,10,10,0,11588,234824,3106847,487993,3106847,504079,79175,⟨3107,6,690,67,48,55,14,103,38,3005600590055,466,154⟩,⟨19776,6,690,89,309,234,17,323,72,36,854,248⟩,4513,1492,1329,133⟩
+theorem ts1 : SoundFracSemi r1 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f1 : windowRank d0 2637 2672 50366 7911 561120 159660540379239855 :=
+  widthWindow (d:=d0) r1 g0 g0loss 2637 2672 50366 7911 561120 159660540379239855 ⟨47,725,11,6547202808437817⟩ ⟨69,582,7,5759038924904263⟩ g0ok g0lossok ts1
+    (prepareViewsRank r1 2637 2672 g0 g1 g0loss 118671624739427050584 511495435868910552 g0ok g1ok g0lossok fp e0 e2 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e3 : Band.Earn 4140 1246 623 4533 432181422537186888 := approveClipFast 4140 1246 623 4533 104 787 3426 432181422537186888 (by decide +kernel)
+def r2 : Suite := ⟨⟨4140,1364,843840,4533,7,707,289,654,837,623,1246,15⟩,702,707,655,8,7,0,11829,239706,2190416,344049,2190416,364857,57308,⟨4406,6,690,81,57,75,14,127,43,4006500720075,556,185⟩,⟨28050,6,690,113,323,241,20,376,86,43,1051,310⟩,5611,1868,1493,149⟩
+theorem ts2 : SoundFracSemi r2 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f2 : windowRank d0 2637 2672 50366 7911 424848 232461657356764144 :=
+  widthWindow (d:=d0) r2 g0 g0loss 2637 2672 50366 7911 424848 232461657356764144 ⟨45,707,11,6611095748778218⟩ ⟨69,547,7,5759038924904263⟩ g0ok g0lossok ts2
+    (prepareViewsRank r2 2637 2672 g0 g1 g0loss 118671624739427050584 432181422537186888 g0ok g1ok g0lossok fp e0 e3 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def stops : List Stop := [⟨737472,136685202565492745,128202290192984201⟩,⟨561120,105226952379237091,159660540379239855⟩,⟨424848,32425835401712802,232461657356764144⟩]
+theorem gate : doorsRank d0 2637 2672 50366 7911 stops := ⟨f0,f1,f2,trivial⟩
+def ticket : Ticket := ⟨517885252189339786753,379726668424853569,1001074,[]⟩
+theorem fit : fitAllPlus d0 g0loss 2637 2672 270118005630602946 stops = true := by decide +kernel
+theorem fees : ticket.ready d0 2672 = true := by decide +kernel
+def page : Sheet := ⟨d0,g0loss,50366,7911,stops,ticket,⟨[[],[39465],[58545,51752],[63901,58365,39066]],[]⟩,951220⟩
+theorem okPage : ValidRank page 2637 2672 270118005630602946 := ⟨g0ok,g0lossok,fp,gate,fees,fit,by decide +kernel,by decide +kernel⟩
+theorem tabs : Tabs page.parcel page.volume s7 1651736451084394178041155929666217240 41028085956550966332718176790272000 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem passPage : Certified 2637 2672 270118005630602946 page s7 6858654915334093075583606914177378772 :=
+  next_rank_page okPage tabs Box6.passPage (by decide +kernel) (by decide +kernel)
+end Box7
+
+namespace Box8
+theorem fp : FracPrice 2637 50366 7911 := ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+def g0 : Grid := ⟨4350,1432,3197,⟨1868713515,9422854836018,3479279306956,109991928764173056⟩,20578763252232⟩
+theorem g0ok : Ready g0 := Ready.ok _ (by decide +kernel)
+def g0loss : ℤ := 108679192247953032
+theorem g0lossok : GoodLoss g0 g0loss := checkLossFull_ok _ _ g0ok (by decide +kernel)
+def d0 : Seed := ⟨g0,843840,585832,585832⟩
+def g1 : Grid := ⟨4350,1310,3177,⟨1590521856,7929697115520,2715852595200,94927866702031488⟩,17540453849784⟩
+theorem g1ok : Ready g1 := Ready.ok _ (by decide +kernel)
+def g1loss : ℤ := 93994900430123832
+theorem g1lossok : GoodLoss g1 g1loss := checkLossFull_ok _ _ g1ok (by decide +kernel)
+theorem e0 : Band.Earn 4350 1310 655 843840 144727519479072483960 := approveClipFast 4350 1310 655 843840 109 826 3599 144727519479072483960 (by decide +kernel)
+theorem e1 : Band.Earn 4350 1310 655 6273 813302870061271176 := approveClipFast 4350 1310 655 6273 109 826 3599 813302870061271176 (by decide +kernel)
+def r0 : Suite := ⟨⟨4350,1432,843840,6273,7,784,323,689,923,655,1310,14⟩,779,784,690,14,13,0,12495,253204,5023319,789014,5023319,798577,125432,⟨2226,6,725,52,45,72,10,110,28,14,419,130⟩,⟨14167,7,716,71,270,170,17,251,72,36,745,212⟩,4350,1432,1218,123⟩
+theorem ts0 : SoundFracSemi r0 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f0 : windowRank d0 2637 2672 50366 7911 761520 135931495288779174 :=
+  widthWindow (d:=d0) r0 g0 g0loss 2637 2672 50366 7911 761520 135931495288779174 ⟨51,784,10,7222505410365198⟩ ⟨73,656,7,6606339367839371⟩ g0ok g0lossok ts0
+    (prepareViewsRank r0 2637 2672 g0 g1 g0loss 144727519479072483960 813302870061271176 g0ok g1ok g0lossok fp e0 e1 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e2 : Band.Earn 4350 1310 655 5284 643368810784446648 := approveClipFast 4350 1310 655 5284 109 826 3599 643368810784446648 (by decide +kernel)
+def r1 : Suite := ⟨⟨4350,1432,843840,5284,7,760,312,688,897,655,1310,14⟩,755,760,689,11,10,0,12816,259727,3525048,553680,3525048,570231,89566,⟨3172,6,725,65,51,56,14,105,38,3006000570056,453,151⟩,⟨20189,6,725,91,304,234,17,323,72,36,866,252⟩,4366,1456,1335,134⟩
+theorem ts1 : SoundFracSemi r1 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f1 : windowRank d0 2637 2672 50366 7911 577152 161277715938833455 :=
+  widthWindow (d:=d0) r1 g0 g0loss 2637 2672 50366 7911 577152 161277715938833455 ⟨49,760,11,7421864097228015⟩ ⟨73,608,7,6606339367839371⟩ g0ok g0lossok ts1
+    (prepareViewsRank r1 2637 2672 g0 g1 g0loss 144727519479072483960 643368810784446648 g0ok g1ok g0lossok fp e0 e2 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem e3 : Band.Earn 4350 1310 655 4761 553504793593567752 := approveClipFast 4350 1310 655 4761 109 826 3599 553504793593567752 (by decide +kernel)
+def r2 : Suite := ⟨⟨4350,1432,843840,4761,7,743,304,687,879,655,1310,15⟩,738,743,688,8,7,0,13035,264165,2570746,403787,2570746,425448,66825,⟨4349,6,725,85,53,74,14,126,43,3006100750074,576,191⟩,⟨27683,6,725,116,302,238,20,375,85,42,1068,315⟩,5864,1946,1484,148⟩
+theorem ts2 : SoundFracSemi r2 2672 50366 7911 := SoundFracSemi.ok_fast _ _ _ _ (by decide +kernel)
+theorem f2 : windowRank d0 2637 2672 50366 7911 448896 240951784340149353 :=
+  widthWindow (d:=d0) r2 g0 g0loss 2637 2672 50366 7911 448896 240951784340149353 ⟨48,743,11,7452790471347001⟩ ⟨72,575,7,6614788917237785⟩ g0ok g0lossok ts2
+    (prepareViewsRank r2 2637 2672 g0 g1 g0loss 144727519479072483960 553504793593567752 g0ok g1ok g0lossok fp e0 e3 (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def stops : List Stop := [⟨761520,128128060669473772,135931495288779174⟩,⟨577152,102781840019419491,161277715938833455⟩,⟨448896,23107771618103593,240951784340149353⟩]
+theorem gate : doorsRank d0 2637 2672 50366 7911 stops := ⟨f0,f1,f2,trivial⟩
+def ticket : Ticket := ⟨599861201605365479425,418947645512264833,1001023,[]⟩
+theorem fit : fitAllPlus d0 g0loss 2637 2672 270118005630602946 stops = true := by decide +kernel
+theorem fees : ticket.ready d0 2672 = true := by decide +kernel
+def page : Sheet := ⟨d0,g0loss,50366,7911,stops,ticket,⟨[[],[33541],[55310,50790],[59544,55710,34598]],[]⟩,952140⟩
+theorem okPage : ValidRank page 2637 2672 270118005630602946 := ⟨g0ok,g0lossok,fp,gate,fees,fit,by decide +kernel,by decide +kernel⟩
+theorem tabs : Tabs page.parcel page.volume s8 2150285889573197237731542072521969540 17256524154415742335486834998706176000 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem passPage : Certified 2637 2672 270118005630602946 page s8 26265464959323032648801983985405524312 :=
+  next_rank_page okPage tabs Box7.passPage (by decide +kernel) (by decide +kernel)
+end Box8
+theorem cert : Works 2637 2672 270118005630602946 :=
+  adaptive_rank Box8.okPage Box8.passPage (by decide +kernel)
+end Koala7054.Scan2637to2672

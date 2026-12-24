@@ -22,7 +22,7 @@ namespace Rect
 namespace Ladder
 open Absolute Tower
 local instance ultraSemiDeepRing : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {C : Class4} {f r s g : Poly5} {m n b a k j d l ss tt : ℕ}
 variable {W V : Ideal Poly5} {A : Finset K} {R₀ : Ramp}
 variable {x y p : Jets5} {t : Fin 5}

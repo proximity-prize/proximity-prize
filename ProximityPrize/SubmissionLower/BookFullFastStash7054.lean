@@ -29,17 +29,17 @@ open Rect.Ladder
 open K1 (K)
 open Rect.Ladder.LocalCount
 open Rect.Ladder.Route
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {π : Grid}
 
 variable {d : Seed}
 
-theorem Safe.obtain (hd : Safe d lo hi k) (P : P1.FamilyAt 178818 M₀ Γ)
+theorem Safe.obtain (hd : Safe d lo hi k) (P : P1.FamilyAt 178798 M₀ Γ)
     (hm : Interval M₀ lo hi) (hg : Ready d.grid) (hk : k=0 ∨ k=1) :
     Nonempty (Stash M₀ P d lo hi k) := by
   obtain ⟨v,hz⟩ := interpolate hm.base hm.top d.lower d.upper
   have hw := hd.width hz
-  have hv : v < d.grid.S * 178818 := hz.small hd.bl hd.bh
+  have hv : v < d.grid.S * 178798 := hz.small hd.bl hd.bh
   have hn := hd.pl
   have hx := hd.ph
   rw [Seed.offer,hg.cash] at hn hx
@@ -97,17 +97,17 @@ open Rect.Ladder
 open K1 (K)
 open Rect.Ladder.LocalCount
 open Rect.Ladder.Route
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {π : Grid}
 
 def sold (π : Grid) (A B : ℕ) (ρ σ : ℤ) (h c t : ℕ) :=
   let v := order 1 c t 0 h
-  decide (v < π.S*178818) && decide (0 < (π.price A B ρ σ).value h v)
+  decide (v < π.S*178798) && decide (0 < (π.price A B ρ σ).value h v)
 
 def sale (π : Grid) (A B : ℕ) (ρ σ : ℤ) (lo hi c t : ℕ) :=
   sold π A B ρ σ lo c t && sold π A B ρ σ hi c t
 
-lemma Ready.tuned (hg : Ready π) (P : P1.FamilyAt 178818 M₀ Γ)
+lemma Ready.tuned (hg : Ready π) (P : P1.FamilyAt 178798 M₀ Γ)
     (hm : Interval M₀ lo hi) (he : 0 < c)
     (ha : Band.Earn π.D π.w g A ρ) (hb : Band.Earn π.D π.w f B σ)
     (hp : sale π A B ρ σ lo hi c t = true) :
@@ -154,13 +154,13 @@ open Rect.Ladder
 open K1 (K)
 open Rect.Ladder.LocalCount
 open Rect.Ladder.Route
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {π : Grid}
 
 structure Prepared (s : Suite) (lo hi : ℕ) : Prop where
   sound : Sound s hi
-  deliver : ∀ {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K}
-    (P : P1.FamilyAt 178818 M₀ Γ), Interval M₀ lo hi → Views M₀ P s.p
+  deliver : ∀ {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K}
+    (P : P1.FamilyAt 178798 M₀ Γ), Interval M₀ lo hi → Views M₀ P s.p
 
 def inspect (s : Suite) (lo hi : ℕ) (π η : Grid) (ρ σ μ ν : ℤ) : Bool :=
   let p := s.p
@@ -229,7 +229,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 structure Box where
@@ -301,7 +301,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {x Y₀ : Box}
@@ -392,7 +392,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {x Y₀ : Box}
@@ -467,7 +467,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -548,7 +548,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {G₀ B₀ a₁ b₁ N : ℕ} {R : ℕ → ℕ → Prop}
@@ -632,7 +632,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -713,7 +713,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35579 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178818 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35619 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178798 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}

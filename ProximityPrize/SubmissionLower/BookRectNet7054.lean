@@ -38,7 +38,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -63,8 +63,8 @@ variable {D' : Bounds} {w : ℕ}
 local instance rtNet : CommRing Poly5 := inferInstance
 
 
-def ready (D : Bounds) (M : P1.ModelAt 35579 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178818 M Γ) (A : Finset K) (κ : ℚ) (W : Ideal Poly5) :=
+def ready (D : Bounds) (M : P1.ModelAt 35619 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178798 M Γ) (A : Finset K) (κ : ℚ) (W : Ideal Poly5) :=
   ∀ V, trait W (graph parameter) V → Several (ordinary V) →
     ∀ Δ : Finset K, Δ ⊆ A → 1 < Δ.card → (∀ γ ∈ Δ, V ≤ mark M F γ) →
       Eligible D M κ (locus parameter (ordinary V))
@@ -146,7 +146,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -171,7 +171,7 @@ variable {D' : Bounds} {w : ℕ}
 local instance rtBridge : CommRing Poly5 := inferInstance
 
 
-def clear (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
+def clear (M : P1.ModelAt 35619 u del) {Γ : Finset K} (F : P1.FamilyAt 178798 M Γ)
     (A : Finset K) (f r s : Poly5) :=
   ∀ W, Seen f r s W → d5 W = 2 → graph parameter ∈ W →
     ∀ E : Finset K, E ⊆ A → (∀ γ ∈ E, W ≤ mark M F γ) → E.card ≤ 1
@@ -242,7 +242,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -329,7 +329,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -412,7 +412,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -503,7 +503,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -543,8 +543,8 @@ def Ledger.covers (R : Ledger) (f r s : Poly5) := Scheme R.D f r s
 def heavy (w : ℕ) (f r s : Poly5) (W : Ideal Poly5) :=
   ∃ h : Seen f r s W, (w:ℕ∞) ≤ localLength (triple f r s) W h.2.isPrime
 
-def pays (R : Ledger) (M : P1.ModelAt 35579 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178818 M Γ) (A : Finset K) (f r s : Poly5) (W : Ideal Poly5) :=
+def pays (R : Ledger) (M : P1.ModelAt 35619 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178798 M Γ) (A : Finset K) (f r s : Poly5) (W : Ideal Poly5) :=
   heavy R.w f r s W ∧ ∀ E : Finset K, E ⊆ A → (∀ γ ∈ E, W ≤ mark M F γ) →
     (E.card:ℚ) ≤ R.rate * mass R.D.shape W {3,4}
 
@@ -561,8 +561,8 @@ lemma heavy.le (hD : Scheme D f r s) (hh : heavy w f r s W) :
   obtain ⟨h,h₁⟩ := hh
   exact h.weight hD h₁
 
-def liveMark (R : Ledger) (M : P1.ModelAt 35579 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178818 M Γ) (A : Finset K) (f r s : Poly5) (γ : K) :=
+def liveMark (R : Ledger) (M : P1.ModelAt 35619 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178798 M Γ) (A : Finset K) (f r s : Poly5) (γ : K) :=
   ∃ W, pays R M F A f r s W ∧ W ≤ mark M F γ
 
 theorem Ledger.sum (hr : R.covers f r s) (hs : Δ ⊆ A)
@@ -621,7 +621,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -651,7 +651,7 @@ variable {R : Ledger}
 open Koala7000.StaticDiff (Cstat)
 variable {b d : ℕ}
 
-structure FlatRate (M : P1.ModelAt 35579 u del) (R : Ledger) (b d : ℕ) : Prop where
+structure FlatRate (M : P1.ModelAt 35619 u del) (R : Ledger) (b d : ℕ) : Prop where
   ok : fitsFlat d b R.w R.D
   limit : d < p7000
   pos : 0 < d ∧ 0 < b
@@ -737,7 +737,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -764,7 +764,7 @@ local instance rtBundle : CommRing Poly5 := inferInstance
 
 variable {R : Ledger}
 
-structure CurveRate (M : P1.ModelAt 35579 u del) (R : Ledger) (f r s : Poly5) where
+structure CurveRate (M : P1.ModelAt 35619 u del) (R : Ledger) (f r s : Poly5) where
   limit : Bounds
   n : ℕ
   c : Cap4
@@ -846,7 +846,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -947,7 +947,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K} {F : P1.FamilyAt 178818 M Γ}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K} {F : P1.FamilyAt 178798 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -985,8 +985,8 @@ def Bills.total (B : Bills) := B.one.total + (B.flat.total + (B.column.total + B
 def Bills.cover (B : Bills) (f r s : Poly5) :=
   B.one.covers f r s ∧ B.flat.covers f r s ∧ B.column.covers f r s ∧ B.surface.covers f r s
 
-def Bills.paid (B : Bills) (M : P1.ModelAt 35579 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178818 M Γ) (A : Finset K) (f r s : Poly5) (W : Ideal Poly5) :=
+def Bills.paid (B : Bills) (M : P1.ModelAt 35619 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178798 M Γ) (A : Finset K) (f r s : Poly5) (W : Ideal Poly5) :=
   pays B.one M F A f r s W ∨ pays B.flat M F A f r s W ∨
     pays B.column M F A f r s W ∨ pays B.surface M F A f r s W
 

@@ -47,8 +47,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -135,8 +135,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -191,7 +191,7 @@ structure Good (p : Panel) : Prop where
   lz : p.z ≤ p.l+p.l
   lj : 2*((p.m-p.j)+1) ≤ p.l+1
 
-structure Views (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
+structure Views (M : P1.ModelAt 35619 u del) {Γ : Finset K} (F : P1.FamilyAt 178798 M Γ)
     (p : Panel) : Prop where
   top : ¬baseOf (dense M F Γ p.slot p.b p.e p.m) ⊥
   side : TwinTuned (dense M F Γ p.slot p.b p.e (p.m-p.i)) p.D p.w p.a p.b p.g
@@ -208,7 +208,7 @@ lemma tuned_small (hs : A ⊆ Γ) (h : Tuned (dense M F Γ (cutBox d₀ w a) b�
   obtain ⟨z,hz,hz'⟩ := ha _ hi _ hj
   exact ⟨z,dense.steady hs hz,hz'⟩
 
-structure Lights (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
+structure Lights (M : P1.ModelAt 35619 u del) {Γ : Finset K} (F : P1.FamilyAt 178798 M Γ)
     (A : Finset K) (p : Panel) : Prop where
   side : ∀ γ ∈ A, Lit (dense M F A p.slot p.b p.e (p.m-p.i)) (mark M F γ)
   double : ∃ f ∈ dense M F A p.slot p.b p.e (2*(p.m-p.j)),
@@ -266,8 +266,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -373,8 +373,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -411,7 +411,7 @@ lemma Holds.pool (hp : Good p) (h : ¬baseOf (dense M F A p.slot p.b p.e p.m) �
   · exact Holds.make hp _
   · exact Holds.make hp h
 
-structure Schema (p : Panel) (M : P1.ModelAt 35579 u del) where
+structure Schema (p : Panel) (M : P1.ModelAt 35619 u del) where
   tbl : Tables
   n : ℕ
   n2 : ℕ
@@ -502,8 +502,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -538,7 +538,7 @@ theorem Schema.count (s : Schema p M) (rule : IsolatedJet22JSpec7014)
     hp.ij hp.pos hp.lj hp.lp hp.zw hp.lz hp.small (tuned_small hs hv.endcap)
     (ho γ hγ).1 (ho γ hγ).2
 
-structure Bid (M : P1.ModelAt 35579 u del) {Γ : Finset K} (F : P1.FamilyAt 178818 M Γ)
+structure Bid (M : P1.ModelAt 35619 u del) {Γ : Finset K} (F : P1.FamilyAt 178798 M Γ)
     (c L : Cap4) (a₀ b₀ e t v : ℕ) (κ : ℚ) where
   data : Panel
   eq : data.e = e
@@ -604,8 +604,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -750,8 +750,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -891,8 +891,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -1011,8 +1011,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)

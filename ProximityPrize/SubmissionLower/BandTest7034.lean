@@ -55,16 +55,19 @@ lemma through_ok {f : ℕ → Bool} {n : ℕ} (h : through f n = true) :
     · exact he.symm ▸ h.1
     exact ih h.2 i (by omega)
 
-def test4 (f g : ℤ → ℤ → ℤ) (l u : ℕ) : Bool :=
-  decide (g 3720 l < f 3720 l ∧ g 3720 u < f 3720 u ∧
-    g 4612 l < f 4612 l ∧ g 4612 u < f 4612 u)
+def Band.heightFloor (B : Band) : ℕ :=
+  if B.d = 3 ∧ B.r = 1 ∧ B.hi < 381932 then 3760 else 3738
 
-lemma test4_ok {f g : ℤ → ℤ → ℤ} {l u : ℕ} (hf : Separated f) (hg : Separated g)
-    (hc : test4 f g l u = true)
-    {h x : ℕ} (hh : 3720 ≤ h) (hh' : h ≤ 4612) (hl : l ≤ x) (hl' : x ≤ u) :
+def test4 (k : ℕ) (f g : ℤ → ℤ → ℤ) (l u : ℕ) : Bool :=
+  decide (g k l < f k l ∧ g k u < f k u ∧
+    g 4657 l < f 4657 l ∧ g 4657 u < f 4657 u)
+
+lemma test4_ok {k : ℕ} {f g : ℤ → ℤ → ℤ} {l u : ℕ} (hf : Separated f) (hg : Separated g)
+    (hc : test4 k f g l u = true)
+    {h x : ℕ} (hh : k ≤ h) (hh' : h ≤ 4657) (hl : l ≤ x) (hl' : x ≤ u) :
     g h x < f h x := by
   simp only [test4,decide_eq_true_eq] at hc
-  exact hf.above hg (a := 3720) (b := 4612) (c := l) (d := u)
+  exact hf.above hg (a := k) (b := 4657) (c := l) (d := u)
     (by omega) (by omega) (by omega) (by omega) hc
 
 def normalTest (w : SupportLine) (t : ℕ → ℤ) (i : ℕ) : Bool :=
@@ -82,12 +85,12 @@ def testPrice (B : Band) (a b : ℕ) (w : SupportLine) : Bool :=
   if B.bonus then
     decide (B.d ≤ 4 ∧ B.r = 1 ∧ 0 ≤ w.p ∧ 0 ≤ w.q) &&
     through (specialTest w t) (B.d+B.r) &&
-    (decide (B.hi + 2*4612 + 1 < 393213) || test4 f (richCost w) B.lo B.hi) &&
-    test4 f (fun _ => poorCost w) B.lo B.hi
+    (decide (B.hi + 2*4657 + 1 < 393213) || test4 B.heightFloor f (richCost w) B.lo B.hi) &&
+    test4 B.heightFloor f (fun _ => poorCost w) B.lo B.hi
   else
     decide (0 ≤ w.p ∧ w.q ≤ w.m) &&
     through (normalTest w t) (B.d+B.r) &&
-    test4 f (fun _ => plainCost w) B.lo B.hi
+    test4 B.heightFloor f (fun _ => plainCost w) B.lo B.hi
 
 lemma testPrice_ok {B : Band} {h l a b : ℕ} {v : I → ℕ} {w : SupportLine}
     (hy : B.y.r ≤ B.y.d) (hz : B.y.r-B.r ≤ B.y.d-B.d)
@@ -98,6 +101,11 @@ lemma testPrice_ok {B : Band} {h l a b : ℕ} {v : I → ℕ} {w : SupportLine}
   have hzz : (B.y-x).r ≤ (B.y-x).d := hz
   simp only [testPrice,gFast_eq (B.atBox a b) _ _ _ _ hy hzz,tFastO_eq (B.atBox a b) _ _ _ hy hzz] at hc
   have hcap : ∀ j, v j ≤ B.d+B.r := hv.cap
+  have hfloor : B.heightFloor ≤ h := by
+    unfold Band.heightFloor
+    split
+    · next hh => exact hv.shortHeight hh.1 hh.2.1 (lt_of_le_of_lt hl' hh.2.2)
+    · exact hv.hmin
   have hf := gain_sep x B.y B.s B.c B.g
   split at hc
   · simp only [Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at hc
@@ -113,9 +121,9 @@ lemma testPrice_ok {B : Band} {h l a b : ℕ} {v : I → ℕ} {w : SupportLine}
         have hhi := hv.hmax
         omega
       · exact lt_of_le_of_lt (rich_upper hp h high)
-          (test4_ok hf (high_sep w) he hv.hmin hv.hmax hl hl')
+          (test4_ok hf (high_sep w) he hfloor hv.hmax hl hl')
     · exact lt_of_le_of_lt (poor_upper hq h low)
-        (test4_ok hf (low_sep w) he' hv.hmin hv.hmax hl hl')
+        (test4_ok hf (low_sep w) he' hfloor hv.hmax hl hl')
   · simp only [Bool.and_eq_true,decide_eq_true_eq] at hc
     obtain ⟨⟨⟨hp,hq⟩,ht⟩,he⟩ := hc
     have h : ∀ j, FlatCap w (taxO x B.y B.s B.c) (v j) :=
@@ -124,7 +132,7 @@ lemma testPrice_ok {B : Band} {h l a b : ℕ} {v : I → ℕ} {w : SupportLine}
         simp only [specialTest,normalTest,decide_eq_true_eq] at hu
         exact hu
     exact lt_of_le_of_lt (plain_upper hp hq h hv.paid)
-      (test4_ok hf (normal_sep w) he hv.hmin hv.hmax hl hl')
+      (test4_ok hf (normal_sep w) he hfloor hv.hmax hl hl')
 
 
 end

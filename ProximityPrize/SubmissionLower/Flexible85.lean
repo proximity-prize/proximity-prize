@@ -35,7 +35,7 @@ def root85 (z:Shape) (n:ℕ):Shape:=
 private theorem eq85 {H:Head w} (D:Proof07.Retained hm)
     (branches:∀ P ∈ D.T, Branch w P) (avoid:∀ P ∈ D.T,H.product ∉ P)
     (ne:D.T.Nonempty) (ht:1 ≤ (shape4 H.product).t) (n:ℕ)
-    (short:n=0 ∨ Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass ∨ n ≤ 482) :
+    (short:n=0 ∨ Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass ∨ n ≤ 472) :
     ∃ W:Jets,W≠0 ∧ InBox (shape4 W) (box85 (shape4 H.product) n) ∧
       Part41.OnAll D.data (ord85 n) W:=by
   by_cases hn:n=0
@@ -59,7 +59,7 @@ private theorem eq85 {H:Head w} (D:Proof07.Retained hm)
     · rw [hs.1,hs.2.1] at sh
       obtain ⟨Q,hQ,hne,_,hf,_⟩:=L.extract_prefix hP (D.free _ hP) sh
       exact ⟨Q,hQ,hne,hf⟩
-    · obtain ⟨Q,hQ,hne,_,hf,_⟩:=L.extract_prefix_strong (M := 948759480748693077) (n := n)
+    · obtain ⟨Q,hQ,hne,_,hf,_⟩:=L.extract_prefix_strong (M := 929153456544213221) (n := n)
         ⟨92299, full_shifted_mass w⟩ (by unfold Part27.sourceSize; omega)
       exact ⟨Q,hQ,hne,hf⟩
   obtain ⟨Q,hQ,hne,hf⟩:=hex
@@ -80,7 +80,7 @@ private theorem eq85 {H:Head w} (D:Proof07.Retained hm)
 theorem flex85 {H:Head w} (D:Proof07.Retained hm)
     (branches:∀ P ∈ D.T, Branch w P) (avoid:∀ P ∈ D.T,H.product ∉ P)
     (ne:D.T.Nonempty) (ht:1 ≤ (shape4 H.product).t) (n:ℕ)
-    (short:n=0 ∨ Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass ∨ n ≤ 482) :
+    (short:n=0 ∨ Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass ∨ n ≤ 472) :
     ∃ W G:Jets,W≠0 ∧ InBox (shape4 W) (box85 (shape4 H.product) n) ∧
       Part41.OnAll D.data (ord85 n) W ∧ G≠0 ∧ InBox (shape4 G) (root85 (shape4 H.product) n) ∧
       ∀ P∈D.T,G∈P:=by

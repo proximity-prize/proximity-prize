@@ -814,7 +814,7 @@ theorem graph_surface_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset �
   unfold total
   linarith
 
-theorem graph_surface_bound {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
+theorem graph_surface_bound {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4527)
     {P : Cap4} (hCh : Chamber4 P) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
     {R : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))

@@ -2921,7 +2921,7 @@ def legacySmall:Source :=
   ⟨61,83,25,11,(aH1 83 25 11).filter
     (fun j=>j.b+j.c≤25-(j.q - 76)/2)⟩
 def small:Source := ⟨62,84,26,11,aH1 84 26 11⟩
-def bo8:Source :=⟨4600,6251,1959,979,aH1 6251 1959 979⟩
+def bo8:Source :=⟨4356,5923,1959,979,aH1 5923 1959 979⟩
 def Moments (s :Source) (T S V:ℕ) :Prop :=
  s.E.card=T∧(∑ j∈s.E,j.q)=S∧(∑ j∈s.E,j.v)=V
 structure Jn where
@@ -2941,7 +2941,7 @@ def aMt (s :Jn) :ℕ :=
   let d:=min (z+1) (s.J+1 - s.B)
   tetra (s.B+3) - tetra (s.B+3 - d) +
     (z+1 - d)*(s.J+1 - d - z)*(2*s.B+2 - s.J)/2
-def donorCaps :Jn:=⟨6251,1959,979⟩
+def donorCaps :Jn:=⟨5923,1959,979⟩
 def smallCaps :Jn:=⟨84,26,11⟩
 def chartCaps :Jn:=⟨a₀ small,D small,e small⟩
 def Gq (a :Jn) :ℕ :=
@@ -2974,7 +2974,7 @@ def tW (a b u:Jn) :ℕ :=
     mixedTerm b u a+mixedTerm u a b+mixedTerm u b a)/2
 def properDegree (a :Jn) :ℕ :=
  tW (smallCaps.wD a).repair (donorCaps.wD a).repair chartCaps
-def componentCap (a :Jn) :ℕ:=(84-a.B)*(6251-a.B)
+def componentCap (a :Jn) :ℕ:=(84-a.B)*(5923-a.B)
 def tariffShape (a :Jn) :Source :=
  ⟨1,max 2 (max a.B a.J),max 2 a.J,max 1 a.C,∅⟩
 end
@@ -3007,7 +3007,7 @@ private theorem fullBox_shape (m B J C:ℕ) (hm:0< m) (hc:0<C)
 theorem small_shape : Rz small :=
  fullBox_shape 62 84 26 11 (by decide) (by decide) (by decide) (by decide) (by decide)
 theorem donor_shape :Rz bo8 :=
- fullBox_shape 4600 6251 1959 979 (by decide) (by decide) (by decide) (by decide) (by decide)
+ fullBox_shape 4356 5923 1959 979 (by decide) (by decide) (by decide) (by decide) (by decide)
 end
 end P5_8
 end
@@ -3194,7 +3194,7 @@ def deg (q:ℕ) :ℕ:=min q 1959
 def offset (u:ℕ) :ℤ:=(u:ℤ)-(1959:ℕ)
 def initialFlags (q u:ℕ) :Flags :=
   ![(0,-offset u),((deg q:ℤ)-979,2*(deg q:ℤ) - 1959),
-    (0,4600-(q:ℤ) - offset u)]
+    (0,4356-(q:ℤ) - offset u)]
 def m5 (q u:ℕ) (m:Multiplicities) :ℕ :=
  if cost m≤deg q then expected (deg q - cost m) (wD (initialFlags q u) m) else 0
 end P5_8_2

@@ -5,11 +5,11 @@ set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
 
-/-! Scalar list and chart data for agreement 178818. -/
+/-! Scalar list and chart data for agreement 178798. -/
 
 namespace Koala7000.Profile
-abbrev agreement : ℕ := 178818
-abbrev listCap : ℕ := 4422610860334326
+abbrev agreement : ℕ := 178798
+abbrev listCap : ℕ := 4749113213439091
 end Koala7000.Profile
 
 section Z7000KListDefs
@@ -24,14 +24,14 @@ open P5_8 (Jn Equation bo8 Moments donorCaps donor_shape ke chartOpen tW)
 open scoped BigOperators
 
 abbrev A := Profile.agreement
-abbrev donorMargin : ℕ := 4353329587083340
+abbrev donorMargin : ℕ := 3972940399764444
 abbrev small : Source := Koala7000.ScalarSource.small7000
 abbrev small_shape : Rz small := Koala7000.ScalarSource.small7000_shape
-def smallCaps : Jn := ⟨1025, 331, 151⟩
+def smallCaps : Jn := ⟨1294, 420, 192⟩
 def chartCaps : Jn := ⟨a₀ small, D small, e small⟩
 def properDegree (a : Jn) : ℕ :=
   tW (smallCaps.wD a).repair (donorCaps.wD a).repair chartCaps
-def componentCap (a : Jn) : ℕ := (1025 - a.B) * (6251 - a.B)
+def componentCap (a : Jn) : ℕ := (1294 - a.B) * (5923 - a.B)
 
 structure ProperCharts7000 (L R : BL 2) where
   count : ℕ
@@ -77,15 +77,15 @@ theorem donor_surplus (w : Node → K) :
   have hdim := cqa A bo8 donor_shape donor_width
   rcases hm with ⟨hT, hS, hV⟩
   rw [hT, hS, hV] at hdim
-  have hnum : n * 0x62703852f02 + donorMargin + N * 0x1098bf757c00 =
-      bo8.m * A * 0x12e20e912 + 0x5e143ee4d6c := by decide
+  have hnum : n * 0x567dcbb9aff + donorMargin + N * 0xed9cf218f10 =
+      bo8.m * A * 0x11b5550f2 + 0x581646a28dc := by decide
   omega
 
 theorem A9_7000 :
     0 < chartCaps.C ∧ 2 * chartCaps.C < chartCaps.J ∧ chartCaps.J < chartCaps.B := by
-  have hB : small.B = 1025 := rfl
-  have hJ : small.J = 331 := rfl
-  have hC : small.C = 151 := rfl
+  have hB : small.B = 1294 := rfl
+  have hJ : small.J = 420 := rfl
+  have hC : small.C = 192 := rfl
   simp only [chartCaps, a₀, D, e, hB, hJ, hC]
   decide
 

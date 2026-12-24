@@ -188,16 +188,16 @@ open Koala7034 (onPlane onPlane_fixed surface surface_mem surface_prime surface_
   surface_proper surface_cut_degrees coordinate_free selZ_inj selY_inj)
 open Koala7014.IsolatedJet22J (filteredJet filtered_jet_7054)
 
-theorem bound_line {u del} (M : P1.ModelAt 35579 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178818 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem bound_line {u del} (M : P1.ModelAt 35619 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178798 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
     {f : Poly4} (hf : Irreducible f) (h1 : f.degreeOf 1 = 0) (h2 : f.degreeOf 2 = 0)
     {n : ℕ} (hn : 1 ≤ n) (hfn : f.degreeOf 0 ≤ n) (hsmall : n < p7000)
-    (heps : 1000 * lamMode1 178818 (131071 + M.overhead.toNat) (plain n) < 129 * p7000)
+    (heps : 1000 * lamMode1 178798 (131071 + M.overhead.toNat) (plain n) < 129 * p7000)
     {Δ : Finset K} (hs : Δ ⊆ Γ) {J : Ideal Poly4} (hJ : J.IsPrime) (hj : f ∈ J)
     (hz₀ : ∀ p : Polynomial BaseField, p ≠ 0 → Polynomial.aeval (MvPolynomial.X 3) p ∉ J)
     (hy₀ : ∀ p : Polynomial BaseField, p ≠ 0 → Polynomial.aeval (MvPolynomial.X 0) p ∉ J)
     (hv : ∀ γ ∈ Δ, MvPolynomial.eval (jetPoint M F γ) f = 0) :
-    10000 * (Δ.card : ℚ) ≤ (Kcost1 178818 (131071 + M.overhead.toNat) (plain n) : ℚ) *
+    10000 * (Δ.card : ℚ) ≤ (Kcost1 178798 (131071 + M.overhead.toNat) (plain n) : ℚ) *
       (n * (f.degreeOf 3 : ℚ)) := by
   have hfix := scalar_fixed h1 h2
   have hp := onPlane_fixed h2
@@ -287,8 +287,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -300,14 +300,14 @@ open Koala7014.IsolatedJet22J (Kcost1 lamMode1 n7014)
 open Value
 
 lemma line_fare (hh : M.overhead ≤ 4351) :
-    1000 * lamMode1 178818 (131071 + M.overhead.toNat) (plain 64) < 129 * p7000 ∧
-    Kcost1 178818 (131071 + M.overhead.toNat) (plain 64) = 89000 := by
-  have h : 1000 * lamMode1 178818 (131071 + M.overhead.toNat) (plain 64) ≤ 3000000000 := by
+    1000 * lamMode1 178798 (131071 + M.overhead.toNat) (plain 64) < 129 * p7000 ∧
+    Kcost1 178798 (131071 + M.overhead.toNat) (plain 64) = 89000 := by
+  have h : 1000 * lamMode1 178798 (131071 + M.overhead.toNat) (plain 64) ≤ 3000000000 := by
     simp only [lamMode1,plain,n7014]
     omega
   refine ⟨h.trans_lt (by decide),?_⟩
   let T := 129 * p7000
-  let z := T - 1000 * lamMode1 178818 (131071 + M.overhead.toNat) (plain 64)
+  let z := T - 1000 * lamMode1 178798 (131071 + M.overhead.toNat) (plain 64)
   have ht : T = 274861129857 := rfl
   have hl : 271000000000 ≤ z := by unfold z;omega
   have hu : z ≤ T := Nat.sub_le _ _
@@ -391,8 +391,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ}
-variable {u del} {M : P1.ModelAt 35579 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178818 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35619 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178798 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -413,7 +413,7 @@ lemma Several.scalar (h : Several C) (hc : Chamber4 L) (hl : 64 ≤ L.1)
   have h0 := (line_priced h.hp h.dim h.dz h.dy hh hn hj).bound rule hm F hs hon
   refine h0.trans (mul_le_mul ?_ ?_ ?_ (cost_nn M L))
   · unfold Koala7054.Rect.cost
-    have hk : 89000 ≤ Kcost1 178818 (131071 + M.overhead.toNat) L := le_max_left _ _
+    have hk : 89000 ≤ Kcost1 178798 (131071 + M.overhead.toNat) L := le_max_left _ _
     rw [(line_fare hm.hi).2]
     exact div_le_div_of_nonneg_right (Nat.cast_le.mpr hk) (by norm_num)
   · rw [deg4Cap_eq_curveDeg4 h.dim (plain_ch _),deg4Cap_eq_curveDeg4 h.dim hc]

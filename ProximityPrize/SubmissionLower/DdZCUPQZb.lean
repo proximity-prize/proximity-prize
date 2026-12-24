@@ -95,10 +95,10 @@ private theorem columns_plus_tail_of_shape (s :Source) (hs :Rz s)
   rw [hcut,hcap,hheight,hmult,hb,hf,columns_of_shape s hs,hE]
   exact jets_plus_tail s.m s.B s.J s.C delta hs.aQV hs.index_top hm
 private theorem columns_plus_tail :
-    (∑ q∈aU 6252,∑ u∈aU (6559-q),(aTf nX q (lI u)).card) +
-      (∑ c∈aU 980,∑ b∈bbW c,tri (b+2*c-1652)) =
-        ∑ c∈aU 980,∑ _b∈bbW c,tri (4600+c) :=
-  columns_plus_tail_of_shape nX P5_8.donor_shape 1652 6252 6559 980 4600 lI bbW
+    (∑ q∈aU 5924,∑ u∈aU (6315-q),(aTf nX q (lI u)).card) +
+      (∑ c∈aU 980,∑ b∈bbW c,tri (b+2*c-1568)) =
+        ∑ c∈aU 980,∑ _b∈bbW c,tri (4356+c) :=
+  columns_plus_tail_of_shape nX P5_8.donor_shape 1568 5924 6315 980 4356 lI bbW
     rfl rfl rfl rfl rfl rfl rfl rfl
 private theorem tail_reindex (f :ℕ→ℕ) :
     (∑ c∈aU 980,∑ b∈bbW c,f (b+2*c)) =
@@ -135,55 +135,55 @@ private theorem sum_pairs (f :ℕ→ℕ) (n:ℕ) :
    rw [show 2*(n+1)=(2*n+1)+1 by omega,sum_range_succ,sum_range_succ,ih,
      qU ,add_assoc]
 private theorem tail_value :
-   (∑ c∈aU 980,∑ b∈bbW c,tri (b+2*c-1652))=0x1116af433:= by
- rw [tail_reindex (fun v=>tri (v-1652))]
- let f := fun v :ℕ=>(v/2+1)*tri (v-1652)
- change (∑ v∈aU (1652+308),f v)= _
- rw [sum_range_add f 1652 308]
- have hzero : (∑ v∈aU 1652,f v)=0:= by
+   (∑ c∈aU 980,∑ b∈bbW c,tri (b+2*c-1568))=0x22d664b42:= by
+ rw [tail_reindex (fun v=>tri (v-1568))]
+ let f := fun v :ℕ=>(v/2+1)*tri (v-1568)
+ change (∑ v∈aU (1568+392),f v)= _
+ rw [sum_range_add f 1568 392]
+ have hzero : (∑ v∈aU 1568,f v)=0:= by
    apply sum_eq_zero
    intro v hv
-   have h:v-1652=0:= by have :=mem_range.mp hv; omega
+   have h:v-1568=0:= by have :=mem_range.mp hv; omega
    simp [f,h,tri]
  rw [hzero,zero_add]
- change (∑ w∈aU (2*154),f (1652+w))= _
- rw [sum_pairs (fun w=>f (1652+w)) 154]
- have hpair (i:ℕ) :f (1652+2*i)+f (1652+(2*i+1))=(827+i)*(2*i+1)^2 := by
+ change (∑ w∈aU (2*196),f (1568+w))= _
+ rw [sum_pairs (fun w=>f (1568+w)) 196]
+ have hpair (i:ℕ) :f (1568+2*i)+f (1568+(2*i+1))=(785+i)*(2*i+1)^2 := by
    have h0:=tri_twice (2*i)
    have h1 :=tri_twice (2*i+1)
    have ht:tri (2*i)+tri (2*i+1)=(2*i+1)^2 := by
      have he : (2*i)*(2*i+1)+(2*i+1)*(2*i+1+1)=(2*i+1)^2*2 := by ring
      omega
-   simp only [f,show (1652+2*i)/2+1=827+i by omega,
-     show (1652+(2*i+1))/2+1=827+i by omega,Nat.add_sub_cancel_left,
+   simp only [f,show (1568+2*i)/2+1=785+i by omega,
+     show (1568+(2*i+1))/2+1=785+i by omega,Nat.add_sub_cancel_left,
      ← mul_add,ht]
  simp_rw [hpair]
- have hv :=sum_poly_value (fun x=>(827+x)*(2*x+1)^2) 827 3309 3312 4
-   0x1116af433 154 (by intro; unfold poly; ring) (by decide)
+ have hv :=sum_poly_value (fun x=>(785+x)*(2*x+1)^2) 785 3141 3144 4
+   0x22d664b42 196 (by intro; unfold poly; ring) (by decide)
  exact_mod_cast hv
 private theorem main_value :
-    (∑ c∈aU 980,∑ _b∈bbW c,tri (4600+c))=0xaa2ac507fd6:= by
+    (∑ c∈aU 980,∑ _b∈bbW c,tri (4356+c))=0x99c3fcc2a7e:= by
   have hm :
-      2*(↑(∑ c∈aU 980,∑ _b∈bbW c,tri (4600+c)) :ℤ) =
-        ∑ c∈aU 980,((1960-(2:ℤ)*c)*(4600+c)*(4601+c)) := by
+      2*(↑(∑ c∈aU 980,∑ _b∈bbW c,tri (4356+c)) :ℤ) =
+        ∑ c∈aU 980,((1960-(2:ℤ)*c)*(4356+c)*(4357+c)) := by
     simp only [bbW,sum_const,card_range,smul_eq_mul,Nat.cast_sum,mul_sum]
     refine lJ rfl fun c hc => ?_
     have hn: (↑(1959-2*c+1) :ℤ)=1960-2*c:= by have :=mem_range.mp hc; omega
-    have ht:=nq (fun n:ℕ=>(n:ℤ)) (tri_twice (4600+c))
+    have ht:=nq (fun n:ℕ=>(n:ℤ)) (tri_twice (4356+c))
     push_cast at ht
-    rw [Nat.cast_mul,hn,show (4601 :ℤ)+c=4600+c+1 by ring]
+    rw [Nat.cast_mul,hn,show (4357 :ℤ)+c=4356+c+1 by ring]
     linear_combination (1960-2*(c:ℤ))*ht
-  rw [sum_poly_value (fun x=>(1960-2*x)*(4600+x)*(4601+x))
-    0x9a88e7cc0 (-24295240) (-16442) (-2) 0x154558a0ffac 980
+  rw [sum_poly_value (fun x=>(1960-2*x)*(4356+x)*(4357+x))
+    0x8a93c0120 (-20880704) (-15466) (-2) 0x13387f9854fc 980
     (by intro; unfold poly; ring) (by decide)] at hm
-  have ht: (2:ℤ)*0xaa2ac507fd6=0x154558a0ffac:= by decide
+  have ht: (2:ℤ)*0x99c3fcc2a7e=0x13387f9854fc:= by decide
   exact Int.ofNat_inj.mp (p5 (by decide : (2:ℤ)≠0) (hm.trans ht.symm))
 theorem column_count :
-   (∑ q∈aU 6252,∑ u∈aU (6559-q),(aTf nX q (lI u)).card) =
-     0xaa19ae58ba3:= by
+   (∑ q∈aU 5924,∑ u∈aU (6315-q),(aTf nX q (lI u)).card) =
+     0x99a1265df3c:= by
  have h:=columns_plus_tail
  rw [tail_value,main_value] at h
- exact Nat.add_right_cancel (h.trans (by decide :0xaa2ac507fd6=0xaa19ae58ba3+0x1116af433))
+ exact Nat.add_right_cancel (h.trans (by decide :0x99c3fcc2a7e=0x99a1265df3c+0x22d664b42))
 end P5_8_2
 end
 section
@@ -191,7 +191,7 @@ set_option autoImplicit true
 namespace P5_8_2
 open i4 Finset
 def c1 :Prop :=
-  ∀ q<6252,∀ u<6559 - q,
+  ∀ q<5924,∀ u<6315 - q,
     (GU nX q (lI u)).rank +
       mD F (cy (deg q) (lV q u)) ≤
       (aTf nX q (lI u)).card
@@ -203,7 +203,7 @@ def c3:Prop :=
       mD F (cy d a)
 def c4 :Prop :=
   ∃ pick :ℕ→ℕ→ oq,
-    0x47a97605ca1 ≤ ∑ q∈aU 6252,∑ u∈aU (6559 - q),m5 q u (pick q u)
+    0x43235aa443d ≤ ∑ q∈aU 5924,∑ u∈aU (6315 - q),m5 q u (pick q u)
 private theorem cY5 (h2 :c2) (h3:c3) (q u:ℕ) (m:oq) :
    m5 q u m≤ mD F (cy (deg q) (lV q u)) := by
  unfold m5
@@ -214,15 +214,15 @@ private theorem cY5 (h2 :c2) (h3:c3) (q u:ℕ) (m:oq) :
 theorem of_children (h1 :c1) (h2 :c2) (h3:c3) (h4 :c4) :P5_8.c2 := by
  refine ⟨?_,bsK⟩
  obtain ⟨pick,hp⟩:=h4
- have hb (q:ℕ) (hq:q∈aU 6252) (u:ℕ) (hu:u∈aU (6559-q)) :
+ have hb (q:ℕ) (hq:q∈aU 5924) (u:ℕ) (hu:u∈aU (6315-q)) :
     (GU nX q (lI u)).rank+m5 q u (pick q u) ≤
     (aTf nX q (lI u)).card :=
   (Nat.add_le_add_left (cY5 h2 h3 q u (pick q u)) _).trans
     (h1 q (mem_range.mp hq) u (mem_range.mp hu))
  have hs :=(sum_le_sum fun q hq=>sum_le_sum (hb q hq)).trans column_count.le
  simp only [pQ] at hs
- change aWw nX 6252 +
-  (∑ q∈aU 6252,∑ u∈aU (6559-q),m5 q u (pick q u))≤0xaa19ae58ba3 at hs
+ change aWw nX 5924 +
+  (∑ q∈aU 5924,∑ u∈aU (6315-q),m5 q u (pick q u))≤0x99a1265df3c at hs
  omega
 end P5_8_2
 end
@@ -356,14 +356,14 @@ theorem apx (s :Source) {B J C q u:ℕ} (hE :s.E=aH1 B J C)
  exact (b8U hB hJC _).mpr ⟨hs.1.trans_le hq,hs.2.2.1.trans hJ,hs.2.1.trans hC⟩
 theorem target_order {q u:ℕ} (f :cy (deg q) (lV q u))
   {e :Exp} (he :e∈(target (source q f.val)).support) :
-  4600-(q:ℤ) - lI u≤(e 1 :ℤ)+2*e 2 := by
+  4356-(q:ℤ) - lI u≤(e 1 :ℤ)+2*e 2 := by
  classical
  change e∈(target (V 0^(q - deg q)*bqh 0 f.val)).support at he
  rw [map_mul,← qJ,flagO] at he
  have hs :=pL (target (V 0^(q - deg q))) (bqh 2 f.val) he
  obtain ⟨a,_,b,hb,rfl⟩:=Finset.mem_add.mp hs
  have h:=(flag_test f 2 hb).2
- change 4600-(q:ℤ) - lI u≤(b 1 :ℤ)+2*b 2 at h
+ change 4356-(q:ℤ) - lI u≤(b 1 :ℤ)+2*b 2 at h
  simp only [n5 ,oY]
  omega
 end

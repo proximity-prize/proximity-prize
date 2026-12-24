@@ -134,7 +134,7 @@ private theorem tight_rate {w:Word} (H:Head w) (hp:Point Γ s R)
     (hs:RadicalFactors (Part21.generic R) S)
     (ht:K1_13.InBox (shape4 (Part21.generic R)) ⟨214,92,45⟩) :
     (∑ f ∈ S.filter (fun f => ¬ f ∣ H.product),Crit02.rate w f) +
-      12600000000000*Join03.ν H.product ≤ 5260286776859504 := by
+      12800000000000*Join03.ν H.product ≤ 5269686776859504 := by
   have h:=Proof05.box_trans (Proof05.box_dvd (Proof05.row_nonzero hp.1) hs.2.2.1) ht
   have he:=Proof05.sum_shape S (fun x => x) (fun f hf => (hs.1 f hf).ne_zero)
   unfold K1_13.InBox at h
@@ -179,7 +179,7 @@ private theorem tight_rate {w:Word} (H:Head w) (hp:Point Γ s R)
     rfl
   have vb:(∑ f ∈ V,Proof05.baseCap f) ≤ (∑ f ∈ S,Proof05.baseCap f):=
     Finset.sum_le_sum_of_subset subV
-  change (∑ f ∈ V,Crit02.rate w f) + 12600000000000 * Join03.ν H.product ≤ _
+  change (∑ f ∈ V,Crit02.rate w f) + 12800000000000 * Join03.ν H.product ≤ _
   omega
 
 theorem point_bill {w:Word} (H:Head w) (hp:Point Γ s R)
@@ -187,7 +187,7 @@ theorem point_bill {w:Word} (H:Head w) (hp:Point Γ s R)
     (ht:K1_13.InBox (shape4 (Part21.generic R)) ⟨214,92,45⟩) :
     (∑ f ∈ S,Crit02.limit f) ≤ 10984662 ∧
     (∑ f ∈ S.filter (fun f => ¬ f ∣ H.product),Crit02.rate w f) +
-      12600000000000*Join03.ν H.product ≤ 5260286776859504:=by
+      12800000000000*Join03.ν H.product ≤ 5269686776859504:=by
   refine ⟨?_,tight_rate H hp hs ht⟩
   have total:= (Proof05.factor_caps hp hs).1
   have cmp: (∑ f ∈ S,Crit02.limit f) ≤
@@ -204,7 +204,7 @@ theorem point_bill {w:Word} (H:Head w) (hp:Point Γ s R)
 
 theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
     (off: ∀ a ∈ Γ,H.product ∉ mark s a) :
-    Solve12.charge H + Γ.card + 12600000000000*Join03.ν H.product ≤ 269260286787844166:=by
+    Solve12.charge H + Γ.card + 12800000000000*Join03.ν H.product ≤ 269269686787844166:=by
   obtain ⟨Q,hp,ht⟩:=Join03.point_of_good_tight (Crit02.good hm)
   obtain ⟨S,hs,cov⟩:=Join03.point_factors hp
   obtain ⟨L,hL⟩:=lists hm full hp hs
@@ -235,7 +235,7 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
   have cost : bad.card ≤ ∑ f ∈ U, Crit02.rate w f :=
     (card_le_card miss).trans
       (card_biUnion_le.trans (sum_le_sum fun f hf => (hL f (subU hf)).2))
-  have nb : (∑ f ∈ U,Crit02.rate w f) + 12600000000000*Join03.ν H.product ≤ 5260286776859504 := sizes.2
+  have nb : (∑ f ∈ U,Crit02.rate w f) + 12800000000000*Join03.ν H.product ≤ 5269686776859504 := sizes.2
   have split:=card_sdiff_add_card_eq_card sub
   omega
 
@@ -243,7 +243,7 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
 has labels outside the family. -/
 theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (he:E.card ≤ 59600) (H:Head w) (full:H.Full) :
-    Γ.card ≤ 269260286787844166 + (Γ ∩ E).card:=by
+    Γ.card ≤ 269269686787844166 + (Γ ∩ E).card:=by
   obtain ⟨D⟩:=Proof05.first_partition Γ E s H
   have sub:D.rest ⊆ Γ:=fun a ha => (mem_sdiff.mp ((D.off a).mp ha).1).1
   have early:=early_sum hm A he D
