@@ -193,7 +193,7 @@ structure Site (k l:ℕ) (a H ρ τ y t φ i m:ℤ):Prop where
   (τ=1→8*a+20*ρ-8*τ=4→H≠0)∧
   (τ=2→8*a+20*ρ-8*τ=8→a=8→H≠0)∧
   (8*a+20*ρ-8*τ=0→τ=0→a=0)∧
-  (8*a+20*ρ-8*τ=0→a=H→2≤l→l≤4→8≤τ→3≤a→False)∧
+  (8*a+20*ρ-8*τ=0→a=H→2≤l→l≤4→4≤τ→3≤a→False)∧
   (8*a+20*ρ-8*τ=0→a=H→3≤l→l≤4→τ=32→a=2→False)∧
   (l=0→8*a+20*ρ-8*τ=0→8≤τ→0<a→a+y+ρ-2*τ<0→
     -(a+y+ρ-2*τ)≤φ∨t+(a+y+ρ-2*τ)≤2*(φ+(a+y+ρ-2*τ)+1))
@@ -246,7 +246,7 @@ def Rate.paid (r:Rate) (price W n0 n1 v den E i m:ℤ):Prop:=
 structure Bounds (W A R H Y₀ S U C B:ℤ):Prop where
  hm:H≤W-2
  hu:8*A+20*R+S-8*U≤8*W-24
- hy:Y₀≤S
+ hy:Y₀=S
  he:8*U≤S
  hc:8*C≤8*U+S
  hn:0≤U

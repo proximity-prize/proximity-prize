@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.StableGuard63
 import ProximityPrize.SubmissionBinaryLower.LampE32
 import ProximityPrize.SubmissionBinaryLower.PointE3263
 import ProximityPrize.SubmissionBinaryLower.PriceSiteExtra61
@@ -10,7 +11,7 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 7200
 theorem activeE32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<277380000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowIII x) (le:lossEven72 x)
+ (gate:StableGuard63 x z) (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<277833000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowIII x) (le:lossEven72 x)
  (w:Witness53 .even 32 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
@@ -65,4 +66,4 @@ theorem activeE32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
    ·linarith only[b.n3,b.p11,b.p13,b.p16,b.s,b.op1,b.bn,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mn,band.cap,band.cc,p3,jt,ln,lm,gn,failure,layer]
    ·linarith only[b.p11,b.p13,b.p16,b.p17,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mn,band.cap,band.cc,p1,p2,low,jt,ln,lm,gn,failure,layer]
    ·linarith only[b.n3,b.p11,b.p13,b.p16,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mn,band.cc,p2,p3,p4,low,jt,ln,lm,gn,failure,layer]
-  ·linarith only[b.p9,b.p13,b.p16,b.p17,b.op1,b.bn,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mn,band.cap,band.cc,p2,p3,jt,jo,ln,lm,gn,failure]
+  ·linarith only[b.bn,band.cap,b.ha,gate.short41b,b.r7,jo,p2,jt,b.n0,b.hm,b.sn,b.op1,failure,b.p11,b.p16,gn,mn,band.cc,b.p17,p3,b.dn,b.p13,lm,b.r0,b.un]

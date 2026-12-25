@@ -194,7 +194,7 @@ theorem native_hasse_budget_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
 end
 section
 def FourthRow47 (D:KerD45Data):Prop:=
- 285769*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
+ 286338*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
    1098466*(D.n3:ℤ)-78933*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 def FourthGate47 {D:KerD45Data} (S:KerD45Syzygy D):Prop:=
  ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative ∧
@@ -722,7 +722,7 @@ theorem NativeFlatBetaData.degree_rootK_Q2 {D:KerD45Data} {S:KerD45Syzygy D} {p 
 theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:FourthForm47 D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<504801)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,nativeBetaCoefficient D=u^2) ∨
@@ -757,7 +757,7 @@ theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
 theorem native_zero_P0_beta_trichotomy {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:FourthForm47 D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<504801)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,nativeBetaCoefficient D=u^2) ∨

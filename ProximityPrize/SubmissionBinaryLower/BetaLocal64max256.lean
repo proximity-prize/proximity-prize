@@ -613,14 +613,40 @@ theorem certmax256 {h:ℤ} {l:ℕ} (level:h=256) (jl:l=4):
  ·have c:=cmax256_2 row ds dw jl;simp [eight62,Rate.pen,Rate.node,Mix.eval];omega
  ·have c:=cmax256_3 row ds dw jl;simp [eight62,Rate.pen,Rate.node,Mix.eval];omega
  ·have c:=cmax256_4 row ds dw jl;simp [eight62,Rate.pen,Rate.node,Mix.eval];omega
-theorem paymax256 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
- (b:Bounds W A R H Y₀ S U C B) (extra:8*U+4*h≤S)
- (invoice:∀ (p:Mix) (r:Rate),Check64 p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:h=256) (jl:l=4):
- Rate.paid eight62 4002414 W n0 n1 v den E i m:=by
- have data:=invoice _ _ (certmax256 level jl)
+def price256_65:Mix:=⟨500000,17950,-17950,0,-714,5460,246747⟩
+theorem ext256_65 {a H ρ τ y t φ i m ψ:ℤ}
+ (s:Site 4 4 a H ρ τ y t φ i m) (ds:Deep64 4 a ρ τ y t ψ) (dv:256∣τ):
+  eight62.den*(a%2)+1250000*y≤
+   price256_65.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-256)) ψ:=by
+ simp only[eight62,Mix.eval,price256_65]
+ by_cases yy:y=0
+ ·rw[yy,mul_zero,add_zero]
+  have h:=cmax256_4 s ds dv rfl;omega
+ have ha:=s.ha
+ have mh:=s.mid (by decide)
+ have az:=(s.fl (by omega)).az (by omega)
+ obtain ⟨⟨yl,yh⟩,yu,d,_,pol,_⟩:=s.out rfl
+ have ht:=s.ht
+ have yt:τ=0:=by by_contra h;exact yy (yu (by omega))
+ have y1:y=1:=by omega
+ subst τ y
+ have zero:8*a+20*ρ=0→a=0:=by intro he;exact (s.extra rfl).2.2.1 (by omega) rfl
+ have deep:=ds.base
+ unfold floor64 root4 root3 root2 root1 at deep
+ have weak:-1≤ψ:=by clear * - deep;omega
+ have high:8≤8*a+20*ρ ∨ (8*a+20*ρ=4∧a%2=0):=by
+  clear * - zero d az
+  omega
+ clear * - ha mh pol weak high
+ omega
+theorem paymax256 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
+ (b:Bounds W A R H Y₀ S U C B) (extra:8*U+4*256≤S)
+ (data:eight62.den*den+eight62.e*E+1250000*1023 ≤
+   price256_65.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B+
+   (eight62.z*n0+eight62.o*n1-eight62.v*v)+(eight62.i*i+eight62.m*m)):
+ Rate.paid eight62 4007354 W n0 n1 v den E i m:=by
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
- rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha,extra,level]
+ unfold Rate.paid
+ simp only[Mix.eval,price256_65] at data
+ rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha,extra]
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60

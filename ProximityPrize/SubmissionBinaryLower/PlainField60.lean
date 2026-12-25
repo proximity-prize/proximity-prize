@@ -44,13 +44,13 @@ theorem field60 {loss:ℕ} (sloss:loss≤D.n0)
  (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1281))
- (strong:∀y∈U,1477780≤(fitsProjective47 D (P y) (1*1) 1 \
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1361))
+ (strong:∀y∈U,1477700≤(fitsProjective47 D (P y) (1*1) 1 \
   (Finset.univ.filter fun i=>D.k i=0)).card+loss+Tloss47 D 1)
  (many:59000000000≤U.card)
  (ok:Ready44 s 1 1 1 0 0 ℓ)
  (t:Twin s) (fc:t.C0.derivative=0)
- (pr:Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 loss 0 0):
+ (pr:Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 loss 0 0 (2*(D.n1:ℤ))):
  ∃ (V:Finset RatK) (A a:BiPoly K) (_:Recovered d D.f1 D.f0 A a 1300 V)
     (k:Survey D 1 0 ((1:K[X]).natDegree-0) dL (a.map μ) (A.map μ)),
     Joined60 D 1 1 1 loss k.P k.Q:=by
@@ -75,7 +75,7 @@ theorem field60 {loss:ℕ} (sloss:loss≤D.n0)
  have tu:=ok.funds.thi
  obtain ⟨c⟩:=tier_of gn (natDegree_map_le.trans ad) (natDegree_map_le.trans bd)
    (show 1048575≤1048575+0 from le_rfl)
-   (show cost D+2≤339402 from Nat.add_le_add_right tu 2)
+   (show cost D+2≤343602 from Nat.add_le_add_right tu 2)
  have qn (i:↥Y₀):S i≠0:=by rw[sn i];exact one_ne_zero
  have cp (i:↥Y₀):IsCoprime (R i) (S i):=by rw[sn i];exact isCoprime_one_right
  have pd (i:↥Y₀):(R i).natDegree≤1048575+0+(S i).natDegree:=
@@ -92,13 +92,13 @@ theorem field60 {loss:ℕ} (sloss:loss≤D.n0)
       (by simp) H M
  have gr:=oneGraph60 inj deg graph fits
  obtain ⟨h,_⟩:=globalBound60 (limit:=0) NL gr ct s cap (fun _ _=>isCoprime_one_left)
-    (fun _ _=>le_rfl) ys large (fun j hj=>strong _ (ys hj)) costs
+    (fun _ _=>le_rfl) ys large (fun j hj=>weighted_plain64 (strong _ (ys hj))) costs
     (by rw[natDegree_one,unitLoss60,unitGcd60];exact pr) ok.funds c sh (fun i=>(up i).2.2)
  have ad':=c.gd
  have bd':=c.bd.trans c.high
  rw[h] at ad' bd'
  obtain ⟨v⟩:=vert_of gn (Nat.eq_zero_of_le_zero ad') bd' (show 1048575≤1048575+0 from le_rfl)
-    (show cost D≤339402 from tu.trans (by decide))
+    (show cost D≤343602 from tu.trans (by decide))
  have sh':=v.assemble recov.jet.gn recov.rel qn cp pd (fun i=>(up i).2.1) sep
  have e:A.natDegree≤v.e:=(natDegree_map_eq_of_injective mi A).symm.trans_le v.bd
  have rn:=hres44 t ct recov e

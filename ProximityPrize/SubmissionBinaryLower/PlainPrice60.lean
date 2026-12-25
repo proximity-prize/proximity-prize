@@ -49,9 +49,9 @@ theorem nodes60 (D:KerD45Data):∀i:I,D.k i=1→(1:K[X]).eval (BinaryIRSProfile.
 theorem price60 (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
  (half:2*ℓ≤D.n0+2) (quarter:4*ℓ≤D.n0+300) {loss:ℕ} (small:loss≤gapLoss63 D)
  (δ:ℤ) (pos:0≤δ) (gl:2*(loss:ℤ)≤(D.n0:ℤ)+δ)
- (bad:4300000000000+1600000000*δ≤340784128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+ (bad:4300000000000+1600000000*δ≤341432128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)):
- Ready44 s 1 1 1 0 0 ℓ∧(Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 loss 0 0) ∧
+ Ready44 s 1 1 1 0 0 ℓ∧(Criteria60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 loss 0 0 (2*(D.n1:ℤ))) ∧
  Gate60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0
   (denominator (D.gj 2)).natDegree (tags47 D).card loss 0 0:=by
  have mu63:=input.mu63
@@ -72,7 +72,7 @@ theorem price60 (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
   omega
  obtain ⟨sh,tail⟩:=tail
  rw[←nc] at tail
- have base:4300000000000≤340784128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+ have base:4300000000000≤341432128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3):=by
   clear * - bad pos
   omega
@@ -98,7 +98,7 @@ theorem price60 (ct:ChartNative47 D) (input:AbInput47 s) (le:ℓ≤D.n0)
  ·rw[unitGcd60,natDegree_one,unitLoss60];exact_mod_cast res
  ·rw[natDegree_one,unitLoss60];exact_mod_cast lim
  ·rw[natDegree_one,unitLoss60];exact_mod_cast time
- ·obtain ⟨j,price⟩:=rates60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 loss 0 0 (by simpa only [mul_zero,add_zero] using blend)
+ ·obtain ⟨j,price⟩:=rates60 (cost D) D.n0 D.n1 D.n3 0 0 0 0 0 loss 0 0 (2*(D.n1:ℤ)) (by simpa only [mul_zero,add_zero] using blend)
   exact ⟨by exact_mod_cast j,by simpa only [Int.cast_natCast,Nat.cast_zero,Int.cast_zero] using price⟩
  unfold Gate60
  simp only[mul_zero,add_zero]

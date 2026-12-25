@@ -673,7 +673,7 @@ end Twin
 section
 private theorem V_arith {t l v d u T e c z b g q r R k p y h dc:ℕ}
   (cap:Caps t l v (2*d:ℕ) u T e)
-  (sh63:1000*(t:ℤ)+1276*(l:ℤ)≤310254000+1186*v)
+  (sh63:1000*(t:ℤ)+1276*(l:ℤ)≤310835552+1186*v)
   (cd:c+2*d+2*u+T+5≤2*t+2*l)
   (zd:2*z+2097158≤2*t+3*(2*d+T)+4*l+2*u)
   (qq:q+l=1048576+g) (qr:q=d+r) (rd:R≤2*d+1048575+T)
@@ -800,8 +800,8 @@ theorem twin47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (mid:D.gj 1≠0) (qn:q≠0)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤309965000+1210*D.n3)
-  (sh63:1000*cost D+1276*(D.n0+D.n1)≤310254000+1186*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤310550346+1210*D.n3)
+  (sh63:1000*cost D+1276*(D.n0+D.n1)≤310835552+1186*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Twin S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -1037,13 +1037,13 @@ variable {S:KerD45Syzygy D} {f:Frame S} (p:Panel f)
 include p
 theorem onSites [CharP F 2] (A B:K[X]) (h:f.H=A^2)
   (hn:f.H≠0) (rel:f.Q^2*f.E=p.m*f.H^2):
-  ∃ b r y:ℤ,Site (v4 i x (delta S)) b (v4 i x f.E) (v4 i x Ndom)
+  ∃ r y:ℤ,Site (v4 i x (delta S)) (v4 i x f.B-v4 i x (loc (low D))) (v4 i x f.E) (v4 i x Ndom)
    (v4 i x (loc (low D))) (v4 i x (loc (off S))) (v4 i x (D.gj 2)) r
    (v4 i x A) (v4 i x B) y (if x∈marked47 i D then 1 else 0):=by
  have a:A≠0:=by intro z;simp[h,z] at hn
  have ah:=congrArg (v4 i x) h
  rw[vpow i x a] at ah
- refine ⟨v4 i x f.B-v4 i x (loc (low D)),v4 i x S.R,v4 i x (ph S)-4*v4 i x (delta S),
+ refine ⟨v4 i x S.R,v4 i x (ph S)-4*v4 i x (delta S),
   vnn i x _,veven i x S,f.vh i x,vnn i x _,⟨vnn i x _,vnode i x⟩,
   vnn i x _,vnn i x _,?_,vnn i x _,vnn i x _,vnn i x _,vnn i x _,?_,?_,
   fun d=> (dR_mul i x S d).2,dR_off i x S,?_,?_,?_,?_,f.ve_bound i x,?_,?_⟩
@@ -1067,7 +1067,7 @@ theorem onSites [CharP F 2] (A B:K[X]) (h:f.H=A^2)
  ·split<;>omega
  ·intro n l a
   rw[if_pos (marked_site i x n l a)]
-theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤303235000+1095*D.n3):
+theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:10000000*cost D+13415600*(D.n0+D.n1)+1369100*(tags47 D).card≤3286180000000+10668000*D.n3):
   False:=by
  obtain ⟨hn,jn,rel⟩:=p.wr_consequence (p.wr_zero i)
  obtain ⟨A,h⟩:=(derivative_eq_zero_iff_sq _).mp f.hflat
@@ -1084,7 +1084,7 @@ theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:952*cost D+1268
   pell (t:=cost D) (v:=D.n3) (T:=over47 S) ?_ ?_ ?_ ?_ ?_
   ((loc (Frame.triple49 D)).map i) (by rw[mapD47,Frame.triple_degree49])
   (fun x ht=> Frame.extra52 i x p A B an bn id ht)
-  (fun z=> p.onSites i z A B h hn rel)
+  (f.B.map i) ?_ (fun z=> p.onSites i z A B h hn rel)
  ·simp only[mapD47];exact f.cap
  ·rw[mapD47];exact p.boundT
  ·rw[mapD47];exact Int.ofNat_le.mpr (degABC D).1
@@ -1095,6 +1095,7 @@ theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:952*cost D+1268
  ·have less:(marked47 i D).card≤(tags47 D).card:=Finset.card_image_le
   rw[mapD47,loc_deg,low_card]
   omega
+ ·simp only[mapD47];have:=f.bh;omega
 end Panel
 end
 namespace Twin
@@ -1108,8 +1109,8 @@ theorem kc_num {v d z n g u l a k b q cd s e j:ℤ}
   (ck:d+k≤a+l+b+cd) (kg:d+l+q-1≤ k)
   (bz:min (u+2*b) (4*d+3*u)≤q+z)
   (zz:min (4*d-2*g) q≤ z+u)
-  (even:cd%2=0) (tr:0<v→v=1∧3≤e∧n=1∧1≤a∧2*a+2≤e+2*g):
-  2*d+2*u+5*v≤ z+2*s+2*e+2*l+cd:=by
+  (even:cd%2=0) (ej:j%2=0) (tr:0<v→v=1∧3≤e∧n=1∧1≤a∧2*a+2≤e+2*g):
+  2*d+u+3*v≤ z+2*s+e+2*l+cd:=by
  have step:n=0∧g=0∧l=0∧u=0∨n=1∧g=1∧l=0∧u=0 ∨
    n=1∧g=0∧l=1∧u=0∨n=1∧g=0∧l=0∧u=1:=by omega
  have sm:n≠1∨l≠0∨a=0∨1≤ s:=by
@@ -1123,20 +1124,21 @@ theorem kc_num {v d z n g u l a k b q cd s e j:ℤ}
  rcases step with h0|h0|h0|h0<;>rcases pell with h|h<;>try omega
  all_goals
   rcases (show e=0∨e=1∨e=2∨3≤e by omega) with h2|h2|h2|h2<;>omega
-private theorem kg_num {t l v D u T e a h w z c r tags G:ℤ}
+private theorem kg_num {t l v D u T e a h w z c r tags G b:ℤ}
   (cap:Caps t l v D u T e)
   (_ad:a≤ t)
   (ed:e≤2*a+t-2097156+2*(D+2*(l+u)+T))
   (cd:c+D+2*u+T+5≤2*t+2*l) (rd:r≤ c)
   (hd:1048576≤ h) (hs:h≤ D+2*u+2*t+2*l)
   (wd:2*w≤ t+2*l+e)
-  (balance:9589*t+12849*l+1114*tags≤3101500000+10611*v)
-  (zd:D+2*u+5*v≤ z+2*tags+2*e+2*l+r)
+  (balance:10000000*t+13415600*l+1369100*tags≤3286180000000+10668000*v)
+  (zd:D+u+3*v≤ z+2*tags+e+2*l+r)
   (rn:0≤r) (hg:h≤D+2*u+G+t+l)
-  (za:T=0∨G+2*T≤t+l∨2*(G+l+2*T+u)+3*D≤2097156+2*z)
+  (hk:2*h=4*u+D+2*a+2*l+2*b+2*r-2*c)
+  (bz:2*1048576+2*G-2*l-D+2*z≤4*b+2*u ∨ 2*1048576+2*G-2*l-D+2*z≤4*D+6*u+2*c)
   (wz:2*w+D+2*c=2*(a+l+u+z+r)):False:=by
  rcases cap with ⟨_,_,_,_,_,_,_,_,_,_⟩
- rcases za with y|y|y<;>linarith
+ rcases bz with y|y<;>linarith
 -- Only the degree of the larger summand is needed.  The locator
 -- partition controls the first summand and the derivative controls the second.
 private theorem reverseZA_count {gd zl off low high q R delta half prod r cost : ℕ}
@@ -1214,9 +1216,9 @@ private theorem reverseZA :
 theorem endDeg (nz:f.C0.derivative≠0)
   (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
   (wz:f.Δ*f.C0*f.W=C f.γ*D.gj 2*loc (low D)*loc (off S)*f.Z0*f.C0.derivative)
-  (balance:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3101500000+10611*D.n3)
-  (zd:(delta S).natDegree+2*(loc (off S)).natDegree+5*D.n3≤ f.Z0.natDegree+2*(tags47 D).card+
-   2*f.E.natDegree+2*(loc (low D)).natDegree+f.C0.derivative.natDegree):False:=by
+  (balance:10000000*cost D+13415600*(D.n0+D.n1)+1369100*(tags47 D).card≤3286180000000+10668000*D.n3)
+  (zd:(delta S).natDegree+(loc (off S)).natDegree+3*D.n3≤ f.Z0.natDegree+2*(tags47 D).card+
+   f.E.natDegree+2*(loc (low D)).natDegree+f.C0.derivative.natDegree):False:=by
  have ln:=loc_nonzero (low D)
  have onz:=loc_nonzero (off S)
  have h:=congrArg natDegree hk
@@ -1249,11 +1251,22 @@ theorem endDeg (nz:f.C0.derivative≠0)
  have dk:=f.degK0
  have dw:=f.smallW
  have card:(loc (low D)).natDegree=D.n0+D.n1:=by rw[loc_deg,low_card]
- have za:=f.reverseZA
- exact kg_num (G:=f.g.natDegree) (tags:=(tags47 D).card) (h:=f.H.natDegree) (c:=f.C0.natDegree) (r:=f.C0.derivative.natDegree)
+ have kc:=congrArg natDegree (f.KC nz)
+ rw[natDegree_mul (mul_ne_zero f.dn f.cn) kn,natDegree_mul f.dn f.cn,
+  natDegree_mul (mul_ne_zero la f.Bn) nz,natDegree_mul la f.Bn,
+  natDegree_mul an ln,natDegree_mul f.γn D.g2_ne_zero,natDegree_C] at kc
+ have qb:=f.deg_Q f.gn
+ rw[Q,f.qd,natDegree_mul (mul_ne_zero f.dn f.q1n) ln,natDegree_mul f.dn f.q1n] at qb
+ have bv:=natDegree_sub_le (loc (off S)*f.B^2) ((delta S)^2*loc (off S)^3*f.C0)
+ rw[f.bz,add_sub_cancel_right,←f.bz,natDegree_mul f.q1n f.zn,
+  natDegree_mul onz (pow_ne_zero _ f.Bn),natDegree_pow,
+  natDegree_mul (mul_ne_zero (pow_ne_zero _ (delta_nonzero S)) (pow_ne_zero _ onz)) f.cn,
+  natDegree_mul (pow_ne_zero _ (delta_nonzero S)) (pow_ne_zero _ onz),
+  natDegree_pow,natDegree_pow] at bv
+ exact kg_num (b:=f.B.natDegree) (G:=f.g.natDegree) (tags:=(tags47 D).card) (h:=f.H.natDegree) (c:=f.C0.natDegree) (r:=f.C0.derivative.natDegree)
   (z:=f.Z0.natDegree) (w:=f.W.natDegree) (a:=(D.gj 2).natDegree)
   f.cap (by omega) f.slack (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-  (by omega) (by omega) (by omega) (by omega)
+  (by omega) (by omega) (by omega) (by omega) (by omega)
 end
 section
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] (i:K →+* F) (x:F)
@@ -1333,14 +1346,14 @@ theorem zb_cost:
 theorem endLocal [CharP F 2] (nz:f.C0.derivative≠0)
   (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
   (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative):
-  v4 i x (delta S)+2*v4 i x (loc (off S))+5*v4 i x (loc (Frame.triple49 D))≤ v4 i x f.Z0+2*(if x∈marked47 i D then 1 else 0)+
-   2*v4 i x f.E+2*v4 i x (loc (low D))+v4 i x f.C0.derivative:=by
+  v4 i x (delta S)+v4 i x (loc (off S))+3*v4 i x (loc (Frame.triple49 D))≤ v4 i x f.Z0+2*(if x∈marked47 i D then 1 else 0)+
+   v4 i x f.E+2*v4 i x (loc (low D))+v4 i x f.C0.derivative:=by
  rw[f.vΔ]
  refine kc_num (k:=v4 i x f.K0) (b:=v4 i x f.B) (q:=v4 i x f.q1) (a:=v4 i x (D.gj 2))
   (g:=v4 i x (loc (highPlaneSites S))) (j:=v4 i x f.J) (n:=v4 i x Ndom)
   (vnn i x _) (vnn i x _) (vnode i x) (vnn i x _) (vnn i x _) (vnn i x _)
   (vsplit i x S) (vnn i x _) (vnn i x _) (vnn i x _) ?_ ?_ ?_
-  (f.k_pell i x hk) (vnn i x _) (vnn i x _) (f.kprice i x nz kc) ?_ (f.zb_cost i x) (f.vz i x) ?_
+  (f.k_pell i x hk) (vnn i x _) (vnn i x _) (f.kprice i x nz kc) ?_ (f.zb_cost i x) (f.vz i x) ?_ ?_
    ?_
  ·split<;>omega
  ·intro n l a
@@ -1355,6 +1368,10 @@ theorem endLocal [CharP F 2] (nz:f.C0.derivative≠0)
   exact ((a40 i x _).mul (((a4 i x _).mul (a4 i x _)).mul (a4 i x _))).deriv.weaken (by omega) kn
  ·obtain ⟨b,h⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero f.C0)
   have bn:b≠0:=by intro z;apply nz;simp[h,z]
+  rw[h,vpow i x bn]
+  norm_num
+ ·obtain ⟨b,h⟩:=(derivative_eq_zero_iff_sq _).mp f.jd
+  have bn:b≠0:=by intro z;have:=f.Jn;simp[h,z] at this
   rw[h,vpow i x bn]
   norm_num
  ·intro hit

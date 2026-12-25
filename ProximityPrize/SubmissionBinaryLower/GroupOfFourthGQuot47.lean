@@ -275,7 +275,7 @@ namespace Parts
 variable {r} (p:Parts (s:=s) r)
 include g
 theorem degree_A (i:Fin 2) (an:p.A i≠0) :
-  2*2097152+4*(p.A i).natDegree≤2*g.t.natDegree+5600907:=by
+  2*2097152+4*(p.A i).natDegree≤2*g.t.natDegree+5605600:=by
  have E:=g.wp r i
  rw[p.eq,show Ndom^3*(p.A i^4+Ndom*p.B i^4)=
    (Ndom^2*Ndom)*p.A i^4+(Ndom*p.B i)^4 by ring] at E
@@ -294,16 +294,18 @@ theorem degree_A (i:Fin 2) (an:p.A i≠0) :
  rw[natDegree_pow,natDegree_pow] at b
  have c:=rl60 r
  have v:=g.mass.vd i
+ have v2:=s.sharpV i
+ have hh:=f.hu
  omega
 theorem degree_B (i:Fin 2) (bn:p.B i≠0) :
-  4*(p.B i).natDegree+690549≤2*g.t.natDegree:=by
+  4*(p.B i).natDegree+685856≤2*g.t.natDegree:=by
  have wd:(r.l*s.W i).natDegree≤704593:=by
   have:=g.W60 r i
   exact natDegree_mul_le.trans (by omega)
  have h:=ab_small _ _ _ (p.eq i) wd bn
  have e:=p.degree_A g i h.1
  omega
-theorem weighted_degree64 (i:Fin 2):(r.l*s.W i).natDegree≤671835:=by
+theorem weighted_degree64 (i:Fin 2):(r.l*s.W i).natDegree≤682673:=by
  have m:=g.W60 r i
  have c:=rl60 r
  have lim:=natDegree_mul_le (p:=r.l) (q:=s.W i)
@@ -316,6 +318,7 @@ theorem weighted_degree64 (i:Fin 2):(r.l*s.W i).natDegree≤671835:=by
  have b2:=natDegree_mul_le (p:=s.D) (q:=s.V i)
  have u:=s.sharpU i
  have v:=s.sharpV i
+ have mass65:=g.mass.dd
  have dd:=s.dd
  have hu:=f.hu
  omega
@@ -631,7 +634,7 @@ theorem bbn (z:K) (hz:z∈S):l.p.bb z≠0:=by
  intro h
  have n:=mul_ne_zero (plane_ne (mul_ne_zero g.tn (ln (r:=r)))) v.input.Tn
  exact n (by rw[←b,h,map_zero])
-theorem bd (i:Fin 2):(l.p.B i).natDegree≤170416:=by
+theorem bd (i:Fin 2):(l.p.B i).natDegree≤173960:=by
  by_cases n:l.p.B i=0
  ·simp[n]
  have a:=l.p.degree_B g i n
@@ -653,7 +656,7 @@ theorem basis (z:K) (hz:z∈S) {D:KerD45Data} {σ:KerD45Syzygy D} (v:GRecord47 �
   (a:planeMap (l.p.aa z)=planeMap (g.t*r.l)*v.R)
   (b:planeMap (l.p.bb z)=planeMap (g.t*r.l)*v.T) :
   ∃m:Fin 2→ K[X],(∀i,l.p.A i=v.A.secondG v.B*m i) ∧
-   (∀i,l.p.B i=v.B.den*m i)∧(∀i,(m i).natDegree≤170416):=by
+   (∀i,l.p.B i=v.B.den*m i)∧(∀i,(m i).natDegree≤173960):=by
  let G:=v.A.secondG v.B
  let e:=v.B.den
  have eq:=l.ratio z v a b
@@ -690,7 +693,7 @@ structure Frame where
  G:K[X]
  e:K[X]
  m:Fin 2 → K[X]
- mdeg:∀ i,(m i).natDegree≤170416
+ mdeg:∀ i,(m i).natDegree≤173960
  ac:∀ i,l.p.A i=G*m i
  bc:∀ i,l.p.B i=e*m i
  gn:G≠0
@@ -714,18 +717,18 @@ theorem bz (z:K):l.p.bb z=j.e*j.mz z:=by
 theorem mz_ne (z:K) (hz:z∈S):j.mz z≠0:=by
  intro n
  exact l.bbn z hz (by rw[j.bz,n,mul_zero])
-theorem mz_deg (z:K):(j.mz z).natDegree≤170416:=by
+theorem mz_deg (z:K):(j.mz z).natDegree≤173960:=by
  simpa only [mz,pow_one] using part_deg j.mdeg (z^q) 1
 theorem mw (z:K) :
   r.l*s.wz z=j.ys*(j.mz z)^4:=by
  rw[l.p.split_w,j.az,j.bz,ys,mul_pow,mul_pow];ring
-theorem ed (hs:S.Nonempty):j.e.natDegree≤170416:=by
+theorem ed (hs:S.Nonempty):j.e.natDegree≤173960:=by
  obtain ⟨z,hz⟩:=hs
- have b:(l.p.bb z).natDegree≤170416:=by
+ have b:(l.p.bb z).natDegree≤173960:=by
   simpa only [Parts.bb,pow_one] using part_deg l.bd (z^q) 1
  rw[j.bz,natDegree_mul j.en (j.mz_ne z hz)] at b
  omega
-theorem ybound:j.ys.natDegree≤146879:=by
+theorem ybound:j.ys.natDegree≤150040:=by
  obtain ⟨_,_,cap,_⟩:=j.volume
  have td:=g.td
  unfold ys

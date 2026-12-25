@@ -16,7 +16,7 @@ structure Caps (t l v D u T e:ℤ):Prop where
  u0:0≤u
  T0:0≤T
  high:3*v≤e
- short:1000*t+1289*l≤309965000+1210*v
+ short:1000*t+1289*l≤310550346+1210*v
  syz:D+2*(l+u)+T≤2*t+4*l-4*v-5
  raw:e≤3*t-2097156+2*(D+2*(l+u)+T)
 structure Site (d h e n l u a r A B y s:ℤ):Prop where
@@ -75,18 +75,18 @@ namespace Caps
 variable {t l v D u T e:ℤ}
 private theorem unpack (b:Caps t l v D u T e) :
   0≤ t∧0≤ l∧0≤ v∧0≤ D∧0≤ u∧0≤ T∧3*v≤ e ∧
-  1000*t+1289*l≤309965000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
+  1000*t+1289*l≤310550346+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
   e≤3*t-2097156+2*(D+2*(l+u)+T) :=
  ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 theorem smallWr (b:Caps t l v D u T e)
-  (sh63:1000*t+1276*l≤310254000+1186*v)
+  (sh63:1000*t+1276*l≤310835552+1186*v)
   (_top:2*T≤ t+l) {g j p:ℤ}
   (dg:g≤ t+l-2*T) (dj:j≤ D+2*(l+u)+2*t-1048576)
   (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):3*p+3*e<3*D+6*u+9*v:=by
  have:=unpack b
  omega
 theorem zeroG_large (b:Caps t l v D u T e)
-  (sh63:1000*t+1276*l≤310254000+1186*v) {a h:ℤ}
+  (sh63:1000*t+1276*l≤310835552+1186*v) {a h:ℤ}
   (cross:1000*t+1200*l≤291000000+1090*v+68*e)
   (ad:a≤ t) (ee:e≤2*a+t-2097156+2*(D+2*(l+u)+T))
   (hd:D+2*u+2*v≤ h) (hh:2*h≤ a+e) :
@@ -572,6 +572,25 @@ theorem hasseD_loss (x:F) (A B:F[X]) (k:ℕ) (nz:hasseD k A B≠0) :
  dsimp only[p,q] at this
  omega
 variable [CharP F 2]
+theorem drop_bonus65 (x:F) (A B:F[X]) (nz:hasseD 2 A B≠0)
+ (ha:mult x A=4):4≤mult x (hasseD 2 A B):=by
+ have p:A.rootMultiplicity x=4:=by unfold mult at ha;omega
+ have dv:=pow_rootMultiplicity_dvd A x
+ rw[p] at dv
+ have der:(X-C x)^4∣hasseDeriv 2 A:=by
+  obtain ⟨P,hP⟩:=dv
+  rw[hP,hasseDeriv_mul]
+  apply Finset.dvd_sum
+  intro i hi
+  have e:=Finset.mem_antidiagonal.mp hi
+  by_cases z:i.1=0
+  ·rw[z,hasseDeriv_zero,LinearMap.id_apply];exact dvd_mul_right _ _
+  have bad:¬ 2^2∣i.1:=by omega
+  rw[show (4:ℕ)=2^2 by decide,hasseDeriv_pow_two_pow_of_not_dvd 2 i.1 bad,zero_mul]
+  exact dvd_zero _
+ have h:(X-C x)^4∣hasseD 2 A B:=dvd_add (dvd_mul_of_dvd_right der B) (dvd_mul_of_dvd_left dv _)
+ have:=(le_rootMultiplicity_iff nz).mpr h
+ unfold mult;omega
 theorem order_zero (x:F) (A B:F[X]) (an:A≠0) (bn:B≠0) (k:ℕ)
   (hz:∀ i:ℕ,i<k → hasseD (2 ^ i) A B=0)
   (hB:mult x B=0) :
@@ -645,8 +664,9 @@ def Triple54 (B u e n a v:ℤ):Prop:=
 theorem drop2 (p:Site d h e n l u a r A B y s)
   (tri:min (4*A) (n+4*B)≤a+e)
   (tr:Triple54 B u e n a v)
-  (flat:B=0→A%2=0) (w:ℤ) (wn:0≤w) (lo:A+B-2≤w):
-  d+2*u+2*v≤2*e+2*s+w:=by
+  (flat:B=0→A%2=0) (w:ℤ) (wn:0≤w) (lo:A+B-2≤w)
+  (bonus:A=4→4≤w):
+  3*(d+2*u)+5*v≤3*e+4*s+2*w+2*(h+l):=by
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  by_cases dd:0<d
  ·have c:=co dd
@@ -697,9 +717,9 @@ local notation "K" => BinaryIRSProfile.Field
 private theorem caps {t l v D u T e A B s:ℤ}
  (b:Caps t l v D u T e) (top:2*T≤t+l)
  (da:4*A+T≤2*D+4*(l+u)+4*t) (db:4*B+T≤2*D+4*(l+u)+4*t-2097152)
- (an:0≤A) (bn:0≤B) (mark:952*t+1268*l+86*s≤303235000+1095*v):
+ (an:0≤A) (bn:0≤B) (vb:v≤B) (mark:10000000*t+13415600*l+1369100*s≤3286180000000+10668000*v):
  max (8*B) (t+e+4*B)<2*(D+2*u) ∧
- max (8*B) (t+e+4*B)<4*(D+2*u+2*v-(2*e+2*s)) ∧
+ max (8*B) (t+e+4*B)<2*(3*(D+2*u)+5*v-(3*e+4*s+2*t+2*l-T-5)) ∧
  5*A+3*B+4*e<6*(D+2*u)+14*v:=by
  obtain ⟨t0,l0,v0,D0,u0,T0,h,sh,y,r⟩:=b
  refine ⟨max_lt ?_ ?_,max_lt ?_ ?_,?_⟩<;>linarith
@@ -790,16 +810,17 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (top:2*T≤t+(L.natDegree:ℤ))
   (ad:(a.natDegree:ℤ)≤t)
   (upper:4*(A.natDegree:ℤ)+T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
-  (mark:952*t+1268*(L.natDegree:ℤ)+86*(marked.card:ℤ)≤303235000+1095*v)
+  (mark:10000000*t+13415600*(L.natDegree:ℤ)+1369100*(marked.card:ℤ)≤3286180000000+10668000*v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
    3+mult x O≤mult x E∧mult x (Ndom.map i)=1∧1≤mult x a)
-  (sites: ∀ x:F,∃ h r y:ℤ,
-   Site (mult x δ) h (mult x E) (mult x (Ndom.map i)) (mult x L)
+  (H₀:F[X]) (lim:2*(H₀.natDegree:ℤ)+5+T≤2*t+2*(L.natDegree:ℤ))
+  (sites: ∀ x:F,∃ r y:ℤ,
+   Site (mult x δ) (mult x H₀-mult x L) (mult x E) (mult x (Ndom.map i)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
   False:=by
  have db:=lower i a E A B μ bn pell cap ad upper
- obtain ⟨first,second,last⟩:=caps cap top upper db (Int.natCast_nonneg _) (Int.natCast_nonneg _) mark
+
  let s:=δ.roots.toFinset ∪ O.roots.toFinset ∪ P.roots.toFinset
  have ds:=sum_exact δ s (Finset.Subset.trans Finset.subset_union_left Finset.subset_union_left)
  have os:=sum_exact O s (Finset.Subset.trans Finset.subset_union_right Finset.subset_union_left)
@@ -807,29 +828,40 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
  have ls:=sum_bound L s
  have es:=sum_bound E s
  have ms:=sum_mark marked s
+ have su:=sum_bound A s
+ have sv:=sum_bound B s
+ have hx:=sum_bound H₀ s
+ have vb:v≤(B.natDegree:ℤ):=by
+  have k (x:F) (_:x∈s):mult x P≤mult x B:=by
+   by_cases pos:0<mult x P
+   ·obtain ⟨a,b,_⟩:=triple x pos;omega
+   have:=mult_nonneg x B;omega
+  have h:=Finset.sum_le_sum k
+  rw[ps,degP] at h
+  exact h.trans sv
+ obtain ⟨first,second,last⟩:=caps cap top upper db (Int.natCast_nonneg _) (Int.natCast_nonneg _) vb mark
  have step1:hasseD 1 A B=0:=by
   by_contra hn
   have bd:=cost i a E A B μ pell ad 1
   have su:=sum_bound (hasseD 1 A B) s
   have est (x:F) (_:x∈s):
     mult x δ+2*mult x O≤2*mult x (hasseD 1 A B):=by
-   obtain ⟨h,r,y,p⟩:=sites x
+   obtain ⟨r,y,p⟩:=sites x
    exact p.first _ (mult_nonneg x _) (hasseD_loss x A B 1 hn)
   have h:=Finset.sum_le_sum est
   rw[Finset.sum_add_distrib,← Finset.mul_sum,← Finset.mul_sum,ds,os] at h
   omega
  have tri (x:F):Site.Triple54 (mult x B) (mult x O) (mult x E) (mult x (Ndom.map i)) (mult x a) (mult x P) :=
   (mult_nonneg x P).eq_or_lt.imp Eq.symm (triple x)
- have su:=sum_bound A s
- have sv:=sum_bound B s
  have step2:hasseD 2 A B=0:=by
   by_contra hn
   have bd:=cost i a E A B μ pell ad 2
   have sf:=sum_bound (hasseD 2 A B) s
   have est (x:F) (_:x∈s):
-    mult x δ+2*mult x O+2*mult x P≤2*mult x E+2*(if x∈marked then 1 else 0:ℤ)+mult x (hasseD 2 A B):=by
-   obtain ⟨h,r,y,p⟩:=sites x
-   apply p.drop2 (site_tri i a E A B μ an bn aa en mn pell x) (tri x) _ _ (mult_nonneg x _) (hasseD_loss x A B 2 hn)
+    3*(mult x δ+2*mult x O)+5*mult x P≤3*mult x E+4*(if x∈marked then 1 else 0:ℤ)+2*mult x (hasseD 2 A B)+2*mult x H₀:=by
+   obtain ⟨r,y,p⟩:=sites x
+   rw[show 2*mult x H₀=2*(mult x H₀-mult x L+mult x L) by ring]
+   apply p.drop2 (site_tri i a E A B μ an bn aa en mn pell x) (tri x) _ _ (mult_nonneg x _) (hasseD_loss x A B 2 hn) (drop_bonus65 x A B hn)
    refine order_zero x A B an bn 1 ?_
    intro j hj
    have:j=0:=by omega
@@ -840,7 +872,7 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   omega
  have est (x:F) (_:x∈s):
    6*(mult x δ+2*mult x O)+14*mult x P≤5*mult x A+3*mult x B+4*mult x E:=by
-  obtain ⟨h,r,y,p⟩:=sites x
+  obtain ⟨r,y,p⟩:=sites x
   exact p.drop4 (site_tri i a E A B μ an bn aa en mn pell x) (tri x) (difference60 x A B an bn step1 step2)
  have h:=Finset.sum_le_sum est
  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at h

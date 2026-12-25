@@ -12,7 +12,7 @@ set_option maxRecDepth 6500
 private theorem startScalar65 {a:ℤ} {B:ℕ} (lo:ℤ) (b:59000000000≤B)
   (h:lo=0∨1000*(lo-1)<4*a) (t:Covers54 a B lo):Ticket54 a B:=
  ⟨b,fun z zn za zu=>t z (by omega) zu⟩
-private theorem endScalar65 {a:ℤ} {B:ℕ}:Covers54 a B 64078:=by
+private theorem endScalar65 {a:ℤ} {B:ℕ}:Covers54 a B 68769:=by
  intro z l u
  omega
 private def checkScalar65 (N:ℕ) (a:ℤ) (B:ℕ) (lo hi s d m e x y p:ℤ):Bool :=
@@ -21,7 +21,7 @@ private def checkScalar65 (N:ℕ) (a:ℤ) (B:ℕ) (lo hi s d m e x y p:ℤ):Bool
  let c2:=2*x*y-e*(x^2+2*y)+p*c4
  let c1:=y^2-2*x*y*e+p*c3
  decide (2097152≤(N:ℤ)+lo∧m≤725000∧s≤516∧2*d+hi≤871000 ∧
-  501541000+2690*hi≤m*1000∧10000*s≤10000*e+7*lo ∧
+  502350000+2690*hi≤m*1000∧10000*s≤10000*e+7*lo ∧
   430000-a-lo≤1000*s ∧
   0<d∧0≤e∧0≤m∧0≤x∧0≤y∧((N:ℤ)+2)*p≤3*d^2 ∧
   0≤c4∧0≤c3∧0≤c2∧0≤c1 ∧
@@ -49,40 +49,47 @@ private theorem stepScalar65 {a:ℤ} {B:ℕ} {lo:ℤ} (N:ℕ) (hi s d m e x y p:
  ·exact_mod_cast top
 private theorem scalarTicket65 : Ticket54 0 6800000000000000 := by
  refine startScalar65 0 (by decide) (by decide) ?_
- refine stepScalar65 2097152 7866 430 431567 522701 430 794 75179 266432 (by decide +kernel) ?_
- refine stepScalar65 2089285 13567 423 428716 538037 418 847 90286 263914 (by decide +kernel) ?_
- refine stepScalar65 2083584 18265 417 426367 550674 408 898 104783 261744 (by decide +kernel) ?_
- refine stepScalar65 2078886 22074 412 424463 560921 400 945 118082 259997 (by decide +kernel) ?_
- refine stepScalar65 2075077 25434 408 422783 569959 393 990 130853 258417 (by decide +kernel) ?_
- refine stepScalar65 2071717 27922 405 421539 576652 388 1026 141037 257315 (by decide +kernel) ?_
- refine stepScalar65 2069229 29926 403 420537 582042 384 1058 150013 256401 (by decide +kernel) ?_
- refine stepScalar65 2067225 31459 401 419770 586166 381 1083 157053 255714 (by decide +kernel) ?_
- refine stepScalar65 2065692 33446 399 418777 591511 377 1117 166644 254695 (by decide +kernel) ?_
- refine stepScalar65 2063705 35023 397 417988 595753 374 1145 174527 253980 (by decide +kernel) ?_
- refine stepScalar65 2062128 36592 395 417204 599974 371 1175 182921 253222 (by decide +kernel) ?_
- refine stepScalar65 2060559 37692 394 416654 602933 369 1196 188819 252747 (by decide +kernel) ?_
- refine stepScalar65 2059459 38767 393 416116 605825 367 1218 194957 252229 (by decide +kernel) ?_
- refine stepScalar65 2058384 39852 392 415574 608743 365 1240 201134 251704 (by decide +kernel) ?_
- refine stepScalar65 2057299 40443 391 415278 610333 364 1252 204499 251478 (by decide +kernel) ?_
- refine stepScalar65 2056708 41510 390 414745 613203 362 1275 210936 250905 (by decide +kernel) ?_
- refine stepScalar65 2055641 42629 389 414185 616214 360 1300 217905 250358 (by decide +kernel) ?_
- refine stepScalar65 2054522 43240 388 413880 617857 359 1313 221560 250126 (by decide +kernel) ?_
- refine stepScalar65 2053911 44346 387 413327 620832 357 1339 228796 249532 (by decide +kernel) ?_
- refine stepScalar65 2052805 45506 386 412747 623953 355 1367 236577 248966 (by decide +kernel) ?_
- refine stepScalar65 2051645 46142 385 412429 625663 354 1382 240761 248723 (by decide +kernel) ?_
- refine stepScalar65 2051009 47290 384 411855 628752 352 1411 248814 248108 (by decide +kernel) ?_
- refine stepScalar65 2049861 48498 383 411251 632001 350 1442 257421 247520 (by decide +kernel) ?_
- refine stepScalar65 2048653 49161 382 410919 633785 349 1458 261909 247266 (by decide +kernel) ?_
- refine stepScalar65 2047990 50358 381 410321 637005 347 1491 271029 246626 (by decide +kernel) ?_
- refine stepScalar65 2046793 51620 380 409690 640399 345 1526 280716 246012 (by decide +kernel) ?_
- refine stepScalar65 2045531 52910 379 409045 643869 343 1562 290700 245390 (by decide +kernel) ?_
- refine stepScalar65 2044241 54226 378 408387 647409 341 1601 301459 244755 (by decide +kernel) ?_
- refine stepScalar65 2042925 55568 376 407716 651019 339 1641 312517 244109 (by decide +kernel) ?_
- refine stepScalar65 2041583 56939 375 407030 654707 337 1684 324357 243448 (by decide +kernel) ?_
- refine stepScalar65 2040212 58339 374 406330 658473 335 1729 336744 242774 (by decide +kernel) ?_
- refine stepScalar65 2038812 60436 372 405282 664114 332 1800 356226 241689 (by decide +kernel) ?_
- refine stepScalar65 2036715 63360 370 403820 671980 328 1904 384705 240196 (by decide +kernel) ?_
- refine stepScalar65 2033791 64077 367 403461 673909 323 2123 446033 240114 (by decide +kernel) ?_
+ refine stepScalar65 2097152 7673 430 431663 522991 430 795 75420 266551 (by decide +kernel) ?_
+ refine stepScalar65 2089478 13360 423 428820 538289 418 848 90532 264017 (by decide +kernel) ?_
+ refine stepScalar65 2083791 18057 417 426471 550924 408 899 105038 261845 (by decide +kernel) ?_
+ refine stepScalar65 2079094 21867 412 424566 561173 400 946 118345 260098 (by decide +kernel) ?_
+ refine stepScalar65 2075284 24785 409 423107 569022 394 985 129394 258787 (by decide +kernel) ?_
+ refine stepScalar65 2072366 27233 406 421883 575607 389 1021 139536 257654 (by decide +kernel) ?_
+ refine stepScalar65 2069918 29685 403 420657 582203 384 1059 150271 256462 (by decide +kernel) ?_
+ refine stepScalar65 2067466 31252 401 419874 586418 381 1084 157337 255811 (by decide +kernel) ?_
+ refine stepScalar65 2065899 32771 399 419114 590504 378 1111 164880 255079 (by decide +kernel) ?_
+ refine stepScalar65 2064380 33831 398 418584 593356 376 1129 169974 254622 (by decide +kernel) ?_
+ refine stepScalar65 2063320 34866 397 418067 596140 374 1148 175305 254124 (by decide +kernel) ?_
+ refine stepScalar65 2062285 35908 396 417546 598943 372 1168 180896 253618 (by decide +kernel) ?_
+ refine stepScalar65 2061243 36962 395 417019 601778 370 1188 186524 253106 (by decide +kernel) ?_
+ refine stepScalar65 2060189 37535 394 416732 603320 369 1199 189609 252887 (by decide +kernel) ?_
+ refine stepScalar65 2059616 38570 393 416215 606104 367 1220 195493 252330 (by decide +kernel) ?_
+ refine stepScalar65 2058581 39150 392 415925 607664 366 1232 198838 252105 (by decide +kernel) ?_
+ refine stepScalar65 2058001 40204 391 415398 610499 364 1254 205008 251538 (by decide +kernel) ?_
+ refine stepScalar65 2056947 41308 390 414846 613469 362 1278 211708 250998 (by decide +kernel) ?_
+ refine stepScalar65 2055843 41912 389 414544 615094 361 1291 215341 250768 (by decide +kernel) ?_
+ refine stepScalar65 2055239 42479 389 414260 616619 360 1304 218954 250498 (by decide +kernel) ?_
+ refine stepScalar65 2054672 43046 388 413977 618144 359 1316 222345 250225 (by decide +kernel) ?_
+ refine stepScalar65 2054105 44149 387 413425 621111 357 1342 229583 249627 (by decide +kernel) ?_
+ refine stepScalar65 2053002 44772 386 413114 622787 356 1357 233741 249385 (by decide +kernel) ?_
+ refine stepScalar65 2052379 45360 386 412820 624369 355 1371 237645 249106 (by decide +kernel) ?_
+ refine stepScalar65 2051791 45950 385 412525 625956 354 1385 241559 248821 (by decide +kernel) ?_
+ refine stepScalar65 2051201 46544 385 412228 627554 353 1400 245719 248535 (by decide +kernel) ?_
+ refine stepScalar65 2050607 47144 384 411928 629168 352 1415 249891 248245 (by decide +kernel) ?_
+ refine stepScalar65 2050007 48308 383 411346 632299 350 1445 258229 247616 (by decide +kernel) ?_
+ refine stepScalar65 2048843 48968 382 411016 634074 349 1462 262953 247360 (by decide +kernel) ?_
+ refine stepScalar65 2048183 49592 382 410704 635753 348 1479 267653 247064 (by decide +kernel) ?_
+ refine stepScalar65 2047559 50218 381 410391 637437 347 1496 272364 246763 (by decide +kernel) ?_
+ refine stepScalar65 2046933 51434 380 409783 640708 345 1530 281776 246107 (by decide +kernel) ?_
+ refine stepScalar65 2045717 52720 379 409140 644167 343 1567 292002 245481 (by decide +kernel) ?_
+ refine stepScalar65 2044431 53430 378 408785 646077 342 1587 297551 245210 (by decide +kernel) ?_
+ refine stepScalar65 2043721 54710 377 408145 649520 340 1625 308057 244527 (by decide +kernel) ?_
+ refine stepScalar65 2042441 56062 376 407469 653157 338 1667 319630 243871 (by decide +kernel) ?_
+ refine stepScalar65 2041089 58094 374 406453 658623 335 1733 337770 242817 (by decide +kernel) ?_
+ refine stepScalar65 2039057 60247 372 405376 664415 332 1805 357562 241772 (by decide +kernel) ?_
+ refine stepScalar65 2036904 63179 370 403910 672302 328 1911 386550 240281 (by decide +kernel) ?_
+ refine stepScalar65 2033972 67060 367 401970 682742 323 2061 427454 238321 (by decide +kernel) ?_
+ refine stepScalar65 2030091 68768 363 401116 687336 317 2366 512280 237763 (by decide +kernel) ?_
  exact endScalar65
 
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
@@ -112,7 +119,7 @@ def ScalarLaw65:Prop:=
   (U.image P).card<6800000000000001
 theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
  intro u g U P Az low same many gap63 live
- have cap:g.WF≤5643250:=by
+ have cap:g.WF≤5645500:=by
   obtain ⟨j,hj⟩:=Finset.card_pos.mp (by omega:0<U.card)
   obtain ⟨d,s,_,t⟩:=live j hj
   have ar:Area d.D:=by
@@ -133,7 +140,7 @@ theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
  have each (y:K) (hy:y∈U):
    (P y).natDegree≤1048575 ∧
    (d.D.f0.eval (P y)=d.D.f1.eval (P y)*(P y).derivative∧d.D.f1.eval (P y)≠0) ∧
-   1479061≤((fitsProjective47 d.D (P y) 1 1)\(∅:Finset I)).card+1281:=by
+   1479061≤((fitsProjective47 d.D (P y) 1 1)\(∅:Finset I)).card+1361:=by
   obtain ⟨e,_,_⟩:=live y hy
   rw[←e.message]
   have hh:d.D.F=e.D.F:=d.contact.trans ((same z y).trans e.contact.symm)
@@ -154,7 +161,7 @@ theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simp,by
      rw[e.D.hagree i hi,e.received,d.received,eval_one,mul_one,mul_zero,mul_zero]⟩
    rw[Finset.sdiff_empty]
-   have ha:1477780≤e.D.Az.card:=e.D.hAz_card
+   have ha:1477700≤e.D.Az.card:=e.D.hAz_card
    have:=Finset.card_le_card sub
    omega
  let T:=U.image P
@@ -171,7 +178,7 @@ theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
   rw[he Q hQ,he R hR] at e
   exact congrArg r e
  have sur:T⊆V.image P:=fun Q hQ=>Finset.mem_image.mpr ⟨r Q,Finset.mem_image_of_mem _ hQ,he Q hQ⟩
- have sig63:∀y∈V,1477780≤(fitsProjective47 d.D (P y) 1 1 \ (Finset.univ.filter fun i=>d.D.k i=0)).card+gapLoss63 d.D:=by
+ have sig63:∀y∈V,1477700≤(fitsProjective47 d.D (P y) 1 1 \ (Finset.univ.filter fun i=>d.D.k i=0)).card+gapLoss63 d.D:=by
   intro y hy
   obtain ⟨e,_,_⟩:=live y (sub hy)
   refine gapSignal63 d.D (Az y) _ ?_ ?_ ?_

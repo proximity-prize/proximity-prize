@@ -93,7 +93,7 @@ theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) 
   (te:a=n*(4*j+u)) (ke:n*n*j≤k)
   (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 1/2 else 16)*c+19*t):
   6*(zFlex60 e/n)*a+v-q-3*(zFlex60 e/n)^2*k≤
-    (if e=13 then 1/2 else 16)*c+19*t+(if e=13 then 507/25 else 348/25)*u-(if e=13 then 39 else 55)*j:=by
+    (if e=13 then 1/2 else 16)*c+19*t+(if e=13 then 522/25 else 348/25)*u-(if e=13 then 39 else 55)*j:=by
   rw[te] at fee ⊢
   have p:=mul_nonneg (sq_nonneg n) jj
   interval_cases e <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,ke,fee]

@@ -634,8 +634,10 @@ set_option maxRecDepth 6000
 structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  zn:0≤z
  fine:128≤P→128*j≤524288+z
- layer32:P=32→y≤8384 ∨ 32768≤y ∨ 20*j≤11*y
- layer64:P=64→y≤2560 ∨ 32768≤y ∨ 20*j≤11*y
+ fine16:P=16→16*j≤524288+z
+ layer16:P=16→y≤17536 ∨ 31232≤y ∨ 5*j≤4*y
+ layer32:P=32→y≤7168 ∨ 32768≤y ∨ 20*j≤11*y
+ layer64:P=64→y≤2048 ∨ 32768≤y ∨ 1000*j≤529*y
  rev32:P=32→18624≤y→19200≤y ∨ 3*j≤16834+y
  mn:4*z+2*P≤y
  cap:j≤y
@@ -701,10 +703,14 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
   Band53 (min H 2048) z y j c x:=by
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
- refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
+ refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
   by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_⟩
  ·intro hp
   exact_mod_cast caps.fine (by omega)
+ ·intro hp
+  exact_mod_cast caps.fine16 (by omega)
+ ·intro hp
+  exact_mod_cast caps.layer16 (by omega)
  ·intro hp
   exact_mod_cast caps.layer32 (by omega)
  ·intro hp
@@ -803,7 +809,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<504801)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree

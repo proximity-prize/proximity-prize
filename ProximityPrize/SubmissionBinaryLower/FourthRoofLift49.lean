@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofWr48
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCloseCost47
+import ProximityPrize.SubmissionBinaryLower.MoveProof65
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

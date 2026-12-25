@@ -7,7 +7,7 @@ set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 theorem chigh64L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+442773*y-25126*τ+42855*max 0 (τ-64)+7132034+150354*i+910372*m:=by
+ 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+441700*y-28856*τ+50600*max 0 (τ-64)+7132034+150354*i+910372*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -62,7 +62,7 @@ theorem chigh64L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh64L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+442773*y-25126*τ+42855*max 0 (τ-64)+3528588+150354*i+910372*m:=by
+ 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+441700*y-28856*τ+50600*max 0 (τ-64)+3528588+150354*i+910372*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -142,7 +142,8 @@ theorem chigh64L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have ge12:-4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
  by_cases de:8*a+20*ρ-8*τ= -4
  · have bad:=s.fresh1 rfl
-   clear * - ha hn mn tt mh de hrz az sz dv big hy pol hru bad
+   have pay:2≤a→1≤H→1≤ i:=fun aa hh=>s.one rfl aa hh (by omega)
+   clear * - ha hn mn tt mh de hrz az sz dv big hy pol hru bad pay
    by_contra! no
    have top:τ≤127:=by clear * - ha hn mn mh de big hy pol no;omega
    have branches:τ=64:=by clear * - big dv top;omega
@@ -152,7 +153,7 @@ theorem chigh64L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh64L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4):
- 818063*(a%2)+(if 1≤a then 72489 else 0)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+442773*y-25126*τ+42855*max 0 (τ-64)+150354*i+910372*m:=by
+ 818063*(a%2)+(if 1≤a then 72489 else 0)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+441700*y-28856*τ+50600*max 0 (τ-64)+150354*i+910372*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -211,7 +212,7 @@ theorem chigh64L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh64L4_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+442773*y-25126*τ+42855*max 0 (τ-64)-3865898:=by
+ 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+441700*y-28856*τ+50600*max 0 (τ-64)-3865898:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -227,7 +228,7 @@ theorem chigh64L4_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh64L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+442773*y-25126*τ+42855*max 0 (τ-64):=by
+ 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+155610*H-155610*a+441700*y-28856*τ+50600*max 0 (τ-64):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -315,7 +316,7 @@ theorem chigh64L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha hn mn mh ge24 big hy pol
  omega
 theorem certhigh64L4 {h:ℤ} {l:ℕ} (level:h=64) (jl:l=4):
- Check ⟨500000,155610,-155610,442773,-25126,42855,0⟩ tall h l:=by
+ Check ⟨500000,155610,-155610,441700,-28856,50600,0⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  subst h;have dw:=dv
@@ -330,7 +331,7 @@ theorem payhigh64L4 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=64) (jl:l=4):
- Rate.paid tall 4023772 W n0 n1 v den E i m:=by
+ Rate.paid tall 4028856 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certhigh64L4 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

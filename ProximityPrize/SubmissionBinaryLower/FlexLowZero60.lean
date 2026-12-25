@@ -17,7 +17,7 @@ def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*zFlex60 e-(e:ℝ)-(if e=13 then (89/50:ℝ) else 152/25)≤(if e=13 then (31:ℝ) else 35):=by
+ 6*zFlex60 e-(e:ℝ)-(if e=13 then (119/50:ℝ) else 202/25)≤(if e=13 then (31:ℝ) else 33):=by
  interval_cases e<;>norm_num[zFlex60]
 private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (narrow:e=13→0<g)
  (nn:0≤F) (ar:A≤R) (aw:A≤w) (ut:U≤T) (uo:U≤ρ)
@@ -25,7 +25,7 @@ private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:
  (vol:3*R+(2*(g:ℝ)+3*d)*T≤(if g=0 then (15:ℝ) else e))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*A+recovery60 e*g-
      (2*(g:ℝ)+3*d)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
- S+(if e=13 then (89/50:ℝ) else 152/25)*d≤lowCorePrice62 e+F:=by
+ S+(if e=13 then (119/50:ℝ) else 202/25)*d≤lowCorePrice62 e+F:=by
  have ev:(if g=0 then (15:ℝ) else e)≤15:=by split<;>norm_cast<;>omega
  have vn:0≤2*(g:ℝ)+3*d:=by positivity
  have vv:=mul_le_mul_of_nonneg_left vol vn
@@ -69,7 +69,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i)):
-  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (31:ℝ) else 35)*d:=by
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (31:ℝ) else 33)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -106,8 +106,8 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
- have transfer (r:S+(if e=13 then (89/50:ℝ) else 152/25)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
-    lowCorePrice62 e+F+(if e=13 then (31:ℝ) else 35)*d:=by
+ have transfer (r:S+(if e=13 then (119/50:ℝ) else 202/25)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
+    lowCorePrice62 e+F+(if e=13 then (31:ℝ) else 33)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -140,7 +140,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    rw[zn] at b
    unfold S
    linarith only[b]
-  have flat:(if e=13 then (89/50:ℝ) else 152/25)*d=0:=by
+  have flat:(if e=13 then (119/50:ℝ) else 202/25)*d=0:=by
    rw[show d=0 by omega]
    simp
   rw[flat,add_zero]

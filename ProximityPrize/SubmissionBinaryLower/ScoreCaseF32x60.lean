@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.Fits65
+import ProximityPrize.SubmissionBinaryLower.StableGuard63
 import ProximityPrize.SubmissionBinaryLower.Strong53
 import ProximityPrize.SubmissionBinaryLower.PriceSiteF32y60
 
@@ -5,7 +7,7 @@ import ProximityPrize.SubmissionBinaryLower.PriceSiteF32y60
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
-set_option maxHeartbeats 42000000
+set_option maxHeartbeats 44000000
 set_option maxRecDepth 7200
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
@@ -670,11 +672,11 @@ theorem siteF32x2x60:Rules53 .f 32 ⟨176214533,131437626,-293585380,67782817,88
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
-set_option maxHeartbeats 36000000
+set_option maxHeartbeats 44000000
 set_option maxRecDepth 6600
 variable {x:ℕ→ℚ} {z back:ℚ}
-theorem caseF32x60 (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
-  (w:Witness53 .f 32 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
+theorem caseF32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
+  (w:Witness53 .f 32 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits65 x z:=by
   unfold wall1RowI qDegree uDegree yDegree at ri
   unfold lossE at le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
@@ -694,27 +696,27 @@ theorem caseF32x60 (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
   rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
   · rw[max_eq_left cut] at fee
     constructor
-    · linarith only[b.hz,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,b.op1,band.cap,band.cc,band.xx,p2,high63,width63,fee]
-    · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,band.cap,band.cc,band.xx,p2,high63,fee]
-    · linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,b.p8,mn,cut]
-    · linarith only[b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p2,band.cc,band.xx,fee,cut]
-    · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,cut]
-    · linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,mn,cut]
-    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,cut]
-    · linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,b.op1,mn,band.cap,band.cc,band.xx,p0,p2,width63,fee]
-    · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.r0,b.r3,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,b.p17,cut]
-    · linarith only[b.hz,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.r0,b.r3,mn,band.cap,p0,p2,band.cc,band.xx,fee,b.p8,cut]
-    · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,band.cap,p0,p2,band.cc,band.xx,fee,mn,cut]
+    · linarith only[b.hz,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,b.op1,band.cap,band.cc,band.xx,p2,high63,width63,fee,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n0,b.n1,b.p12,b.p13,b.p16,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r0,b.r1,b.r2,b.r3,band.zn,mn,ri,le,cut,p0,p1]
+    · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,band.cap,band.cc,band.xx,p2,high63,fee,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n3,b.p12,b.p13,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.zn,mn,ri,le,cut,p0,p1]
+    · linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,b.p8,mn,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.p12,b.p13,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.cap,band.zn,ri,le,p0]
+    · linarith only[b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p2,band.cc,band.xx,fee,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n1,b.p12,b.p13,b.p14,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.zn,ri,le,p1]
+    · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.n3,b.p12,b.p13,b.p14,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.zn,ri,le]
+    · linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,mn,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.p12,b.p13,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.cap,band.zn,ri,le,p0]
+    · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.n1,b.p12,b.p13,b.p14,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.zn,ri,le]
+    · linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,b.op1,mn,band.cap,band.cc,band.xx,p0,p2,width63,fee,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n1,b.n3,b.p12,b.p13,b.p14,b.p16,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r0,b.r1,b.r2,b.r3,band.zn,ri,le,cut,p1]
+    · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.r0,b.r3,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,b.p17,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.p10,b.p12,b.p14,b.p15,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,band.zn,ri,le]
+    · linarith only[b.hz,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.r0,b.r3,mn,band.cap,p0,p2,band.cc,band.xx,fee,b.p8,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n1,b.p10,b.p12,b.p14,b.p15,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,band.zn,ri,le,p1]
+    · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,band.cap,p0,p2,band.cc,band.xx,fee,mn,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n3,b.p12,b.p13,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.zn,ri,le,p1]
   rw[max_eq_right cut] at fee
   constructor
-  · linarith only[b.hz,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,mn,band.cap,band.cc,high63,width63,band.zn,fee,cut]
-  · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.op1,mn,band.cap,band.cc,high63,fee,cut]
-  · linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,b.p8,mn,cut]
-  · linarith only[b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p2,band.cc,band.xx,fee,cut]
-  · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,cut]
-  · linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,mn,cut]
-  · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,cut]
-  · linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,mn,band.cap,band.cc,band.xx,p0,p2,width63,fee,cut]
-  · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.r0,b.r3,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,b.p17,cut]
-  · linarith only[b.hz,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.r0,b.r3,mn,band.cap,p0,p2,band.cc,band.xx,fee,b.p8,cut]
-  · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,band.cap,p0,p2,band.cc,band.xx,fee,mn,cut]
+  · linarith only[b.hz,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,mn,band.cap,band.cc,high63,width63,band.zn,fee,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n0,b.n1,b.p12,b.p13,b.p14,b.p16,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r0,b.r1,b.r2,b.r3,band.xx,ri,le,p0,p1,p2]
+  · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.op1,mn,band.cap,band.cc,high63,fee,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n3,b.p12,b.p13,b.p16,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r0,b.r1,b.r2,b.r3,band.xx,band.zn,ri,le,p0,p1,p2]
+  · linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,b.p8,mn,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.p12,b.p13,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.cap,band.zn,ri,le,p0]
+  · linarith only[b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p2,band.cc,band.xx,fee,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n1,b.p12,b.p13,b.p14,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.zn,ri,le,p1]
+  · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.n3,b.p12,b.p13,b.p14,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.zn,ri,le]
+  · linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,p1,p2,band.cc,band.xx,fee,mn,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.p12,b.p13,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.cap,band.zn,ri,le,p0]
+  · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.r0,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.n1,b.p12,b.p13,b.p14,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.zn,ri,le]
+  · linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,mn,band.cap,band.cc,band.xx,p0,p2,width63,fee,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n1,b.n3,b.p12,b.p13,b.p14,b.p16,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r0,b.r1,b.r2,b.r3,band.zn,ri,le,p1]
+  · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.r0,b.r3,mn,band.cap,p0,p1,p2,band.cc,band.xx,fee,b.p8,b.p17,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.hz,b.p10,b.p12,b.p14,b.p15,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,band.zn,ri,le]
+  · linarith only[b.hz,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.r0,b.r3,mn,band.cap,p0,p2,band.cc,band.xx,fee,b.p8,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n1,b.p10,b.p12,b.p14,b.p15,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,band.zn,ri,le,p1]
+  · linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.r0,band.cap,p0,p2,band.cc,band.xx,fee,mn,cut,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,b.n3,b.p12,b.p13,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.r1,b.r2,b.r3,band.zn,ri,le,p1]

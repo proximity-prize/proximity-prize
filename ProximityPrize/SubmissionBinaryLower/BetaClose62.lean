@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BetaTwin65
 import ProximityPrize.SubmissionBinaryLower.PlanEight62
 import ProximityPrize.SubmissionBinaryLower.BetaResult60
 set_option Elab.async false
@@ -49,15 +50,15 @@ private theorem limit60 {D:KerD45Data} {p Q r:Fld[X]}
  omega
 theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q)
-  (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5645000) (height:mixed q f.F≤42*q)
+  (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5645500) (height:mixed q f.F≤42*q)
   (cap: ∀ i,f.k i≤3)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500)
-  (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤313000000+1144*count f.k 3)
-  (ev38:exceptionalCount f+3*(three f).card≤241200)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤504800)
+  (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤313582256+1145*count f.k 3)
+  (ev38:exceptionalCount f+3*(three f).card≤244800)
   (deriv:3*(f.WF-5242874)+4*(count f.k 0+count f.k 1)<1048576+2*count f.k 3)
-  (h01:count f.k 0+count f.k 1≤251250)
-  (hEn3:exceptionalCount f+(three f).card≤241200)
-  (hn3:(three f).card≤80400)
+  (h01:count f.k 0+count f.k 1≤252400)
+  (hEn3:exceptionalCount f+(three f).card≤244800)
+  (hn3:(three f).card≤81600)
   (den:Fld[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (S:Finset Fld) (P:Fld→Fld[X]) (Az:Fld→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
@@ -124,8 +125,23 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
   rw[nativeExceptionalTwoSites_fibre,B6407H16Total.exceptional_eq_native d]
   rfl
  rw[hwt,hn0_eq,hn1_eq,hn3_eq,stable,exc] at raw
- rcases raw with raw | ⟨sm,raw⟩ | ⟨sm,raw⟩
- ·have common:J60.Rate.paid (J60.low false) 3999691 ((f.WF:ℤ)-5242874)
+ rcases raw with raw | raw | ⟨sm,raw⟩ | ⟨sm,raw⟩
+ ·obtain ⟨raw,win⟩:=raw
+  have common:J60.Rate.paid ⟨6238036,2964491,3664274,1022186,16528,306547,46904⟩ 3945405 ((f.WF:ℤ)-5242874)
+   (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
+   (selected46 f).card (tightMarked54 f).card:=by
+   clear * - raw b1 b2
+   simp only[J60.Rate.paid,J60.twin65] at raw ⊢
+   split_ifs at b1 b2
+   all_goals omega
+  have hpass:TwinPayer65.AffinePassFor f den.natDegree false:=
+   TwinPayer65.affinePass_of_common q hq (by clear * - wfLo wfHi;omega) (by clear * - wfLo wfHi;omega)
+    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane;omega)
+    (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega) win common
+  exact TwinPayer65.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
+   (TwinPayer65.surplus_of_affine hq f wfLo height cap den red hpass)
+ ·have common:J60.Rate.paid (J60.low false) 4004610 ((f.WF:ℤ)-5242874)
     (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
     (selected46 f).card (tightMarked54 f).card:=by
    clear * - raw b1 b2
@@ -139,7 +155,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
     (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega) common
   exact UnifiedPayer42.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
    (UnifiedPayer42.surplus_of_affine hq f wfLo height cap den red hpass)
- ·have common:J60.Rate.paid J60.tall 4023772 ((f.WF:ℤ)-5242874)
+ ·have common:J60.Rate.paid J60.tall 4028856 ((f.WF:ℤ)-5242874)
    (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
    (selected46 f).card (tightMarked54 f).card:=by
    clear * - raw b1 b2 sm
@@ -152,7 +168,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
     (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega) common
   exact TallPayer52.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
    (TallPayer52.surplus_of_affine hq f wfLo height cap den red hpass)
- ·have common:J60.Rate.paid J60.eight62 4002414 ((f.WF:ℤ)-5242874)
+ ·have common:J60.Rate.paid J60.eight62 4007354 ((f.WF:ℤ)-5242874)
    (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
    (selected46 f).card (tightMarked54 f).card:=by
    clear * - raw b1 b2 sm

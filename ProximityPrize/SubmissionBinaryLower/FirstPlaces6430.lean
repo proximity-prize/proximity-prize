@@ -118,6 +118,52 @@ private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  have h:=locator_degree
  rw[z,natDegree_zero] at h
  omega)
+/-- A simple common zero has a strict surplus in the fourth-order estimate.
+The parity term records how often the leading coefficient has odd order. -/
+private theorem first_bonus65 (i o g a h y m k P Q C loss R:ℤ)
+  (site:i=0∨i=1)
+  (orders : -i≤o∧0≤g∧0≤a ∧ -i≤h ∧
+   a+h=2*o+y∧0≤y∧y≤1)
+  (plane:let th:=o+2*g
+       0 ≤ m∧m≤2*th∧2*((m+1)/2)-2*i≤k ∧
+        loss ≤ max 0 (2*m-th)+2*i)
+  (payers:0≤P∧o/2≤P∧o/2≤Q ∧
+   o/2+(P-o/2)/2≤C∧o/2+(Q-o/2)/2≤C)
+  (oddMin:min P Q≤o/2+2*g)
+  (pole:let th:=o+2*g
+      let e:=(m+1)/2
+      th < m → th-m-i-a=2*R ∧
+       g-i-R-(max 0 (th-e-h-i)+1)/2≤P ∧
+       o+g-a-R-(max 0 (th-e-a)+1)/2≤Q)
+  (neg:o = -1 → a=0 → k= -2 → loss=2 → False)
+  (pos:i=0 → o=1 → a≤1 → k=0 → loss=0 → False)
+  (b:ℤ) (allow:0≤ b∧b≤ i) (one:b=1 → o=1 → k= -2 → loss=2 → 2≤ a) :
+  80*loss+39*o+23*(a%2)≤80*k+20*P+120*C+363*i+21*a-20*b+2*y:=by
+ have base:=first_four_six6461 i o g a h y m k P Q C loss R site orders plane payers oddMin pole neg pos b allow one
+ dsimp only at plane pole
+ rcases orders with ⟨ho,hg,ha,hh,hah,hy,hy'⟩
+ rcases plane with ⟨hm,hm',hk,hl⟩
+ rcases payers with ⟨hp,hp',hq,hcp,hcq⟩
+ by_cases weak:3*(a%2)≤o+3*i+a+2*y
+ ·linarith only[base,weak]
+ obtain ⟨rfl,rfl,rfl,rfl,rfl⟩:i=0∧a=1∧o=1∧y=0∧h=1:=by
+  clear * - site ho ha hh hah hy hy' weak
+  omega
+ have bz:b=0:=by omega
+ subst b
+ by_cases deep:1+2*g<m
+ ·obtain ⟨hr,hb,hw⟩:=pole deep
+  by_cases z:1+2*g-(m+1)/2=0
+  ·clear * - z hr hb hw oddMin hm hm' hk hl hcp hcq hp
+   omega
+  ·have lb:m-(1+2*g)+1≤P:=by clear * - hr hb z hm hm' deep;omega
+   clear * - deep lb hk hl hcp hm hg
+   omega
+ ·specialize pos rfl rfl le_rfl
+  have non:¬(k=0∧loss=0):=fun p=>pos p.1 p.2
+  clear * - deep hk hl hp hcp non hm hg
+  omega
+
 theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0) (r:K[X])
@@ -138,11 +184,11 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    5*ord x (ext (nativeDeterminantValue p q r))+2*ord x (ext A.P) +
     6*ord x (ext A.discriminant)+22*squarePolarAllowance D x-orderOneCredit D x -
     20*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))) ∧
-  -4*ord x (ext (nativeShiftedQuotient s q r))+2*ord x (ext A.layer.next)+(
+  -80*ord x (ext (nativeShiftedQuotient s q r))+39*ord x (ext A.layer.next)+23*(
    ord x (ext (planeMap (D.gj 2)))%2) ≤
-   4*ord x (ext (nativeDeterminantValue p q r))+ord x (ext A.P) +
-    6*ord x (ext A.discriminant)+18*squarePolarAllowance D x-orderOneCredit D x -
-    16*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))):=by
+   80*ord x (ext (nativeDeterminantValue p q r))+20*ord x (ext A.P) +
+    120*ord x (ext A.discriminant)+363*squarePolarAllowance D x-20*orderOneCredit D x -
+    320*alphaThreeCredit D x+21*ord x (ext (planeMap (D.gj 2)))+2*ord x (ext (planeMap A.Y)):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let M:=ext (planeMap Ndom)
@@ -221,7 +267,7 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
  change -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
     -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a ∧
-    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-16*c₀+ord x a
+    -80*ord x u+39*ord x f₁+23*(ord x a%2)≤80*ord x k+20*ord x P+120*ord x C₀+363*i₀-20*orderOneCredit D x-320*c₀+21*ord x a+2*ord x Y₀
  have row (e m:ℤ) (y:K) (me:ord x M=e) (sh:i₀≤e) (site:i₀=0∨i₀=1)
    (bH : -i₀≤ord x b-e)
    (m0:0 ≤ m) (mC:m≤2*ord x Q₀) (kC:2*((m+1)/2)-2*i₀+4*c₀≤ord x k)
@@ -233,7 +279,7 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
     -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a ∧
-    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-16*c₀+ord x a:=by
+    -80*ord x u+39*ord x f₁+23*(ord x a%2)≤80*ord x k+20*ord x P+120*ord x C₀+363*i₀-20*orderOneCredit D x-320*c₀+21*ord x a+2*ord x Y₀:=by
   let h:=ord x b-e
   have ha:ord x a+h=2*ord x f₁+ord x Y₀:=by
    unfold h; rw[me] at abOrd; linarith only[abOrd]
@@ -273,7 +319,7 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
    site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ limit payoff shal.1 shal.2
    (orderOneCredit D x) (one_allowance6430 D x) (first_order_one46 A p0 bn qn r p2 q2 r2 Rn Tn norm cap x)
-  have H₆:=first_four_six6461 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
+  have H₆:=first_bonus65 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
    (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
    site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ limit payoff shal.1 shal.2
    (orderOneCredit D x) (one_allowance6430 D x) (first_order_one46 A p0 bn qn r p2 q2 r2 Rn Tn norm cap x)
@@ -282,7 +328,7 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
     -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a ∧
-    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-16*c₀+ord x a:=by
+    -80*ord x u+39*ord x f₁+23*(ord x a%2)≤80*ord x k+20*ord x P+120*ord x C₀+363*i₀-20*orderOneCredit D x-320*c₀+21*ord x a+2*ord x Y₀:=by
   have Pv:0≤ord x (P₀ ^ 2*v):=polynomial_product_regular s 2 0 p p2 x
   have Qv:0≤ord x (Q₀ ^ 2*v):=polynomial_product_regular s 2 1 q q2 x
   have Bv:0≤ord x (B₀ ^ 2*v):=polynomial_product_regular s 1 0 r r2 x

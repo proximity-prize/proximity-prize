@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.Narrow65
+import ProximityPrize.SubmissionBinaryLower.Hasse65
+import ProximityPrize.SubmissionBinaryLower.Bills65
 import ProximityPrize.SubmissionBinaryLower.TLocalU3de64
 import ProximityPrize.SubmissionBinaryLower.JointDerivative64
 import ProximityPrize.SubmissionBinaryLower.TLocalLong64
@@ -640,7 +643,74 @@ theorem sourceCredit64 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
  | one i atNode one => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hi))
  | zero i atNode zero => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hi))
  | three i atNode three => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hv))
+noncomputable def narrowGrid65 (D:KerD45Data):Finset L:=
+ (narrow65 D).map
+  ⟨fun i => (algebraMap K L) (BinaryIRSProfile.domain i),fun _ _ h =>
+   BinaryIRSProfile.domain.injective ((algebraMap K L).injective h)⟩
+noncomputable def narrowCredit65 (D:KerD45Data) (x:L):ℤ:=
+ if x∈narrowGrid65 D then 1 else 0
+theorem creditSum65 (S:Finset L):
+  ((∑ x∈S,narrowCredit65 D x:ℤ):ℚ)≤((narrow65 D).card:ℚ):=by
+ unfold narrowCredit65
+ rw[← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
+ have sub:S.filter (·∈narrowGrid65 D)⊆narrowGrid65 D:=
+  fun _ h => (Finset.mem_filter.mp h).2
+ have le:=Finset.card_le_card sub
+ have eq:(narrowGrid65 D).card=(narrow65 D).card:=by
+  rw[narrowGrid65,Finset.card_map]
+ rw[eq] at le
+ change _ ≤ ((narrow65 D).card:ℚ)
+ exact_mod_cast le
+theorem sourceCredit65 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
+  (hg:0<ord x (ext (planeMap (A.secondG B)))) (he:ord x (ext (A.terminalY B))=1)
+  (ha:ord x (ext (planeMap (D.gj 2)))=1) (hi:squarePolarAllowance D x=0) (hv:alphaThreeCredit D x=0):
+  1≤narrowCredit65 D x:=by
+ obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x atSite
+ obtain ⟨node,ai,av⟩:=atSite.site_values
+ rw[ai] at hi
+ rw[av] at hv
+ cases atSite with
+ | exterior away =>
+  have no:ord x (ext (A.terminalY B))=0:=pr.exteriorY1 rfl hg
+  exact False.elim (zero_ne_one (no.symm.trans he))
+ | high i atNode two reg =>
+  have no:ord x (ext (planeMap (D.gj 2)))=0:=pr.high_leading rfl
+  exact False.elim (by omega)
+ | exception i atNode ex =>
+  have hmid:2≤ord x (ext (planeMap (D.gj 1))):=by
+   have h:=pr.first_factor
+   have h1:=pr.second_factor
+   have h2:=pr.source_lower
+   have h3:=pr.first_source_simple
+   have hd:=node
+   change ord x (ext (planeMap (D.gj 2)))+(ord x (ext (planeMap (D.gj 1)))-ord x (ext (planeMap Ndom)))=2*_+_ at h
+   change _=2*_+ord x (ext (A.terminalY B)) at h1
+   change -(0:ℤ)≤_ at h2
+   change ord x (ext (planeMap Ndom))=1 at hd
+   omega
+  rw[atNode,extended_polynomial_order,←eq_rootMultiplicity_map (algebraMap K L).injective] at hmid
+  have hh:((D.gj 1).derivative).eval (BinaryIRSProfile.domain i)=0:=by
+   by_cases z:(D.gj 1).derivative=0
+   ·rw[z,eval_zero]
+   have hr:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1) (BinaryIRSProfile.domain i) z
+   exact (rootMultiplicity_pos z).mp (by omega)
+  have hc:(D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 3=0:=by
+   have a3:D.f0.coeff 3=(D.gj 1).derivative:=(D.f0_coeff_odd 1).trans (B6407ExteriorNative.gj_derivative D 1).symm
+   rw[coeff_map,a3];exact hh
+  have mem:x∈narrowGrid65 D:=
+   Finset.mem_map.mpr ⟨i,Finset.mem_filter.mpr ⟨by
+    rw[←nativeExceptionalTwoSites_fibre]
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,ex⟩,hc⟩,atNode.symm⟩
+  simp only[narrowCredit65,if_pos mem,le_refl]
+ | one i atNode one => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hi))
+ | zero i atNode zero => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hi))
+ | three i atNode three => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hv))
+def narrowGuard65 (D:KerD45Data) (x:ℕ→ℚ) (z:ℚ):Prop:=
+ eighthGuard64 x z ∧ 1000000*x 1+2362333*x 4+1181086*x 5-1103926*x 6-82689*z+25066*x 7+75000*(narrow65 D).card<285182000000
 theorem sum_e8 (data:A.TerminalData B r) (input:NativeInputs A r)
+  (gate:T60.narrowGuard65 D (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3))
   (df₂:(J*e).derivative≠0)
@@ -652,8 +722,12 @@ theorem sum_e8 (data:A.TerminalData B r) (input:NativeInputs A r)
  have hp:=flex_frame false data input 3 2 (by decide) (by decide) (by simp) J e Jn en gPow dPow f df hf
  have eq (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 3 J x=g-g%16:=charge_at 3 (by decide) J Jn gPow x
  have nn (x:L):0≤e8Credit64 D x:=by unfold e8Credit64;split <;> decide
- have pt (x:L):=fre8lo63 (hp x) (nn x) (sourceCredit64 data input x)
- apply ac.e8lo63 dn (creditSum64 (A:=A) (B:=B) (r:=r) S)
+ have nc (x:L):0≤narrowCredit65 D x:=by unfold narrowCredit65;split <;> decide
+ have pt (x:L):=fre8lo63 (hp x) (nc x) (sourceCredit65 data input x) (nn x) (sourceCredit64 data input x)
+ have ncap:((narrow65 D).card:ℚ)≤terminalCoordinates A B r 7:=by
+  change _ ≤ (B6407H16Total.nativeExceptional D:ℚ)
+  exact_mod_cast Finset.card_filter_le _ _
+ apply ac.e8lo63 dn (creditSum64 (A:=A) (B:=B) (r:=r) S) _ ncap gate.2 (creditSum65 S)
  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
  simp only[←eq] at pay
  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
@@ -809,27 +883,18 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
   rw[denominator_coordinate (A:=A) (B:=B) (r:=r),source_coordinate (A:=A) (B:=B) (r:=r)] at h
   unfold m
   linarith only[h]
- rcases eight_cases63 input J e Jn en gPow dPow S with high|fee
- ·rcases eight_derivative64 input J e Jn en gPow dPow S with high64|der
-  ·have pt (x:L):=fru3hi63 (hp x) ((aux x).1 mz)
-   apply ac.u3hi63 dn ym high64
-   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
-   simp only[←eq] at pay
-   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
-   exact pay
-  ·have pt (x:L):=fru3de64 (hp x) ((aux x).1 mz)
-   apply ac.u3de64 dn ym high der
-   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
-   simp only[←eq] at pay
-   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
-   exact pay
- ·have pt (x:L):=fru3lo63 (hp x) ((aux x).1 mz)
-  apply ac.u3lo63 dn ym fee
-  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
-  simp only[←eq] at pay
-  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
-  exact pay
+ obtain ⟨pn,qn,cop,_,_,_,_⟩:=ratModel_root_relations f fn
+ have pt (x:L):=fru3lo63 (hp x) ((aux x).1 mz) (by
+  intro gz um
+  exact h3cost65 x ((Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr Jn)
+    pn qn cop mz (by have:=gm x;omega) um)
+ apply ac.u3lo63 dn ym
+ have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+ simp only[←eq] at pay
+ simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+ exact pay
 theorem alternatives (data:A.TerminalData B r) (input:NativeInputs A r)
+  (gate:T60.narrowGuard65 D (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (df₂:(J*e).derivative≠0) :
@@ -851,7 +916,7 @@ theorem alternatives (data:A.TerminalData B r) (input:NativeInputs A r)
   by_cases der:rationalDerivative f=0
   ·obtain ⟨g,hg⟩:=(rational_derivative_eq_zero_iff_square _).mp der
    exact sum_d8 data input J e Jn en gPow dPow df₂ g (by rw[hf,hg,←pow_mul])
-  exact sum_e8 data input J e Jn en gPow dPow df₂ f der hf
+  exact sum_e8 data input gate J e Jn en gPow dPow df₂ f der hf
  ·exact .inr h
  left
  by_cases l0:l=0

@@ -13,7 +13,7 @@ attribute [local irreducible] Ndom
 /- The two possible leading degrees in the locator expansion lie in
    different congruence classes. This is the calculation in JMass48,
    now applied to the numerator and denominator of the beta ratio. -/
-private theorem source_at64 (j:ℕ) (M low high a e source:K[X]) (en:e≠0)
+theorem source_at64 (j:ℕ) (M low high a e source:K[X]) (en:e≠0)
   (ld:low.natDegree=2^(j+1)) (split:M=low+high^(2^(j+2)))
   (eq:source=M*e^(2^(j+2))+a^(2^(j+2))) :
   source.natDegree=max (2^(j+1)+2^(j+2)*e.natDegree)

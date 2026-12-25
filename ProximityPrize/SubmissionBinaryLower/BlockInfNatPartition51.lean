@@ -39,14 +39,14 @@ open B6407Prefix.Sphere47 (Tloss47)
 open Tangent47 (fit_unit)
 section
 variable (u:v.Equiv w) (x:Pin f w g P Az)
-def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (lite:Bool) (V:Finset K) (o d β:ℕ) (tax:K→ℕ):Prop:=
+def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (lite:Pole48.Count.Mode65) (V:Finset K) (o d β:ℕ) (tax:K→ℕ):Prop:=
  β≤1∧(β=0→p.r₀.derivative=0∧p.r₁.derivative=0) ∧
  (∀y∈V,tax y≤7500*(p.r u.z).natDegree) ∧
  ((o=0∧d=0∧tax=0∧((β=0∧(p.r u.z).natDegree≤36) ∨
   β=1∧∀y∈V,(gap u y).natDegree=(p.r u.z).natDegree)) ∨
   (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u lite∧β=0 ∧
   ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
-theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5585927) {U:Finset K} {B:K→ K[X]}
+theorem prepare51 (lite:Pole48.Count.Mode65) (hq:q=1∨q=2) (wh:g.WF≤5588298) {U:Finset K} {B:K→ K[X]}
   (ok:∀y∈U,u.Admit B g y):
   ∃V⊆U,U.card≤ V.card+30000000∧∃o d β:ℕ,∃tax:K→ℕ,Plan51 u x lite V o d β tax:=by
  by_cases z:(p.r₀*p.r₁).derivative=0
@@ -70,9 +70,9 @@ section
 set_option maxHeartbeats 2000000
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
+variable {eligible:ℕ→ℕ→Prop} {lite:Pole48.Count.Mode65} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5585927)
+theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5588298)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)
@@ -124,9 +124,9 @@ section
 set_option maxHeartbeats 2000000
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
+variable {eligible:ℕ→ℕ→Prop} {lite:Pole48.Count.Mode65} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
 include led in
-theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5585927)
+theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5588298)
   (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
   (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<72501)
   (ok:∀y∈U,u.Admit B g y)
@@ -138,7 +138,7 @@ theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5585927)
   exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,
    small_payment47 (by rcases hq with rfl|rfl<;>omega),by simp⟩
  obtain ⟨V,sv,av,o,d,β,tax,plan⟩:=prepare51 u x lite hq wh ok
- have td:v.t.natDegree≤3600:=by have:=led.small;omega
+ have td:v.t.natDegree≤3810:=by have:=led.small;omega
  obtain ⟨ys,sy,ay,good⟩:=batch u x hq win (V:=V) (fun y hy=>(ok _ (sv hy)).mem)
   (fun y hy=>(ok _ (sv hy)).st) td (by omega)
  let H:=ys.filter (Bill u x U₀ ix)

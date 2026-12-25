@@ -45,7 +45,7 @@ theorem tester_cap (q H e β:ℕ):
  zify at t
  unfold tester51
  linarith only[t]
-theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5585927)
+theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5588298)
   (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
   (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
   (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
@@ -151,7 +151,7 @@ open Tangent47
 namespace Motion48
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 section
-theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5585927)
+theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5588298)
   (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
   (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
   (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
@@ -166,7 +166,7 @@ theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5585927)
   (gain:K→ℕ) (low:∀ z∈S,6224*L+B≤6224*((Az z).filter fun i=>f.k i=0).card+gain z)
   (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
   (sz:100000000000≤ S.card) (tl:∀z∈S,2200*G_val f.WF f.k (Az z)+0*(count f.k 0:ℤ)+8800*t.natDegree+(6224*L+B:ℕ)≤196000000)
-  (tr:t.natDegree≤3600) (eff:effective f U L t.natDegree B≤24380000000)
+  (tr:t.natDegree≤3810) (eff:effective f U L t.natDegree B≤24380000000)
   (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
    (high f) S P t 2200 22337 wY (effective f U L t.natDegree B)
    (550000000*q+2200*mixed q f.F) 15776 gain):Gate2Certificate u₀ u₁ q S P Az:=by
@@ -284,11 +284,11 @@ theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5585927)
 end
 section
 open B6407NativeLabelAssembly
-theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5585927)
+theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5588298)
   (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
   (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
   (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
-  (L B o d e β:ℕ) (lite:Bool) (bl:β≤1) (rule:Allowance f U S P t p β)
+  (L B o d e β:ℕ) (lite:Pole48.Count.Mode65) (bl:β≤1) (rule:Allowance f U S P t p β)
   (small:352*(count f.k 0+count f.k 1+count f.k 3+exceptional f)≤352*290000+B+8800*t.natDegree∧B≤120000000)
   (ready:Pole48.Infinity51.Ready f.F S (f.WF-1048574) e β)
   (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o (Pole48.Count.charged53 lite d) e β)
@@ -299,11 +299,11 @@ theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5585927)
   (gain:K→ℕ) (low:∀ z∈S,6224*L+B≤6224*((Az z).filter fun i=>f.k i=0).card+gain z)
   (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
   (sz:100000000000≤ S.card) (tl:∀z∈S,2200*G_val f.WF f.k (Az z)+0*(count f.k 0:ℤ)+8800*t.natDegree+(6224*L+B:ℕ)≤196000000)
-  (tr:t.natDegree≤3600) (eff:effective f U L t.natDegree B≤24380000000)
+  (tr:t.natDegree≤3810) (eff:effective f U L t.natDegree B≤24380000000)
   (mid:effective f U L t.natDegree B+5000*(count f.k 0+count f.k 1+count f.k 3)≤24580000000+5000*13000)
-  (cap:effective f U L t.natDegree B+15776*(count f.k 0+count f.k 1+count f.k 3)≤24822000000+15776*13000)
-  (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤6050 ∧
-    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤343053 ∧
+  (cap:effective f U L t.natDegree B+15776*(count f.k 0+count f.k 1+count f.k 3)≤24868000000+15776*13000)
+  (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤6400 ∧
+    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤345424 ∧
      g.Passage A f.F BinaryIRSProfile.domain P t (Pole48.Count.factor53 lite) gain)):
   FamilyPayment u₀ u₁ q S P Az (4282000000000000000*q):=by
  apply pay47 hq
@@ -314,7 +314,7 @@ theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5585927)
   cert51 f hq wfLo wfHi height lower kcap U S P t p u1 ed dd L B o (Pole48.Count.charged53 lite d) e β bl rule small E cheap ready pass
     Az deg van many agree forced gain low unitfit sz tl tr eff mov
  rcases mode with ⟨rfl,rfl,rfl⟩|⟨rfl,hlo,hhi,g,ge,A,nz,ad,pa⟩
- ·exact enough Empty (by simp[graphBill,Pole48.Count.charged53]) (Pole48.travel_zero _ _ _ _ _ _ _ _ _ _ _ _ _)
+ ·exact enough Empty (by cases lite<;>simp[graphBill,Pole48.Count.charged53]) (Pole48.travel_zero _ _ _ _ _ _ _ _ _ _ _ _ _)
  have hc:(2:ℤ)*Fintype.card (Pole48.rows 2200 (Pole48.Count.factor53 lite) 22337 q (Pole48.Count.height (d+1)))≤ graphBill q 1 (Pole48.Count.charged53 lite d):=by
   simp only[graphBill,Nat.cast_one,mul_one]
   exact Pole48.Count.costRows60 lite q d hlo
