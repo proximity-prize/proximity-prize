@@ -1,5 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Arc030
+import ProximityPrize.SubmissionLower.JointTable
 
 set_option Elab.async true
 section
@@ -8,123 +8,6 @@ set_option Elab.async true
 set_option linter.unusedSectionVars false
 
 /- AsterSmallSource71 -/
-section
-/-! Add the certified short rows and extract a nonzero physical equation. -/
-set_option maxHeartbeats 1000000
-set_option maxRecDepth 16000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Aster71.Contact
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open Layers Raw Census
-open scoped Classical Pointwise
-local notation "Coord" => Fin 4
-
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
-  {F G H Q R : Form k} {x y : Shape} {α β : k}
-local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
-local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
-
-def shortValues : List (ℕ × ℕ) := [
-  (3668058493425,12342045),
-  (3444978506288,11764445),
-  (3228678165909,11196022),
-  (3017448596020,10629084),
-  (2813205009810,10070847),
-  (2614221086557,9513692),
-  (2422438460244,8965358),
-  (2236113233690,8418281),
-  (2057213593677,7880741),
-  (1883977934560,7345211),
-  (1718401127925,6820530),
-  (1558703727658,6299190),
-  (1406907422154,5790607),
-  (1261214792825,5287274),
-  (1123674476880,4799202),
-  (992470951252,4318867),
-  (869679933969,3856893),
-  (753467665480,3405721),
-  (645937076637,2976606),
-  (545236039400,2561936),
-  (453494829450,2173615),
-  (368842818253,1803961),
-  (293437758324,1465552),
-  (225390388630,1150625),
-  (166886070525,872451),
-  (0,0),
-  (0,0),
-  (0,0),
-  (0,0),
-  (0,0)]
-
-def storedCols (i : ℕ) := (shortValues[i]?.getD (0,0)).1
-def storedFees (i : ℕ) := (shortValues[i]?.getD (0,0)).2
-
-theorem short_values (i : ℕ) (hi : i<30) :
-    shortCols i = storedCols i ∧ shortFees i = storedFees i := by
-  interval_cases i
-  · exact sr0
-  · exact sr1
-  · exact sr2
-  · exact sr3
-  · exact sr4
-  · exact sr5
-  · exact sr6
-  · exact sr7
-  · exact sr8
-  · exact sr9
-  · exact sr10
-  · exact sr11
-  · exact sr12
-  · exact sr13
-  · exact sr14
-  · exact sr15
-  · exact sr16
-  · exact sr17
-  · exact sr18
-  · exact sr19
-  · exact sr20
-  · exact sr21
-  · exact sr22
-  · exact sr23
-  · exact sr24
-  · exact sr25
-  · exact sr26
-  · exact sr27
-  · exact sr28
-  · exact sr29
-
-theorem table_eq (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i : ℕ,i<30 → shortRow g i = data i) :
-    rows 88 24 g = loop data 30 := by
-  unfold rows
-  rw [show 88/3+1=30 by decide,loop_eq,loop_eq]
-  exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
-
-theorem join_short {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+538026678) :
-    a = 262144*b+538026678 := by rw [ha,hb,he]
-
-theorem surplus :
-    columns 206 88 24 132005 (154*178421) =
-      262144*cost 206 88 24 154 + 538026678 := by
-  have hc := table_eq (rowCols 206 132005 (154*178421)) storedCols
-    (fun i hi => (short_values i hi).1)
-  have hf := table_eq (rowFee 206 88 24 154) storedFees
-    (fun i hi => (short_values i hi).2)
-  have hc' := (rows_cols (show 0 < 132005 by decide) 206 88 24 (154*178421)).symm.trans hc
-  have hf' := (rows_fee 206 88 24 154).symm.trans hf
-  exact join_short hc' hf' (by decide +kernel)
-
-theorem small_pick {ι : Type} [Fintype ι] (pin msg : ι → k) (hn : Fintype.card ι = 262144) :
-    ∃ F ∈ vault pin msg 154 206 88 24 132005 (154*178421),F ≠ 0 := by
-  apply pick
-  rewrite [hn,surplus]
-  exact Nat.lt_add_of_pos_right (by decide)
-
-end Aster71.Contact
-end
-end
-
-/- AsterSampleJet71 -/
 section
 /-! Sample jets, interpolation order, and the initial physical polynomial. -/
 set_option maxHeartbeats 1000000
@@ -162,8 +45,8 @@ theorem grid_inj (ρ : K →+* k) : Function.Injective (grid ρ) :=
 variable [CharP k 2130706433]
 
 theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
-    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178421)
-    (hf : altitude d F + g*j < m*178421) (ha : accepts (grid ρ) (word ρ fam) m F) :
+    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178411)
+    (hf : altitude d F + g*j < m*178411) (ha : accepts (grid ρ) (word ρ fam) m F) :
     toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine order_at (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans hp)
@@ -172,15 +55,16 @@ theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
   rw [grid,Polynomial.eval_map_apply,fam.mem_hits.mp (hs hi)]
   rfl
 
-theorem new_seed (ρ : K →+* k) (fam : Family) (hcount : 242500000000000000 = fam.labels.card) :
-    ∃ F : Form k,Seed fam (fieldJet E ρ fam) F ∧ accepts (grid ρ) (word ρ fam) 154 F := by
-  obtain ⟨F,hF,hn⟩ := small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
+theorem new_seed (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132006) (hcount : 245600000000000000 = fam.labels.card) :
+    ∃ F : Form k,Seed fam (fieldJet E ρ fam) F ∧ accepts (grid ρ) (word ρ fam) 146 F := by
+  obtain ⟨F,hF,hn⟩ := JointSeed.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
   obtain ⟨hp,ha⟩ := mem_vault.mp hF
   obtain ⟨hb,hh⟩ := (physical_iff (by decide)).mp hp
-  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 24 ≤ 88) hb)
+  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 23 ≤ 84) hb)
   refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_,hcount⟩,ha⟩
   rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=46416) hz (fam.degree hz) (by decide)
+  exact sample_order (j:=0) (g:=46405) hz (hdeg hz) (by decide)
     (by rw [mul_zero,add_zero];exact hh) ha
 
 end Aster71.Contact
@@ -418,15 +302,15 @@ local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
 open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
-def heightAt (m j : ℕ) := m*178421-46416*j
+def heightAt (m j : ℕ) := m*178411-46405*j
 
 def tier (E : Type) [Field E] [Algebra (Polynomial k) E] (ρ : K →+* k)
     (fam : Family) (m a w j : ℕ) :=
-  strata E (grid ρ) (word ρ fam) m a w 132005 (heightAt m j)
+  strata E (grid ρ) (word ρ fam) m a w 132006 (heightAt m j)
 
-theorem short_row (hf : F ∈ physical k 7619 3284 3284 132005 n)
-    (hn : n ≤ 5685*178421) : ShortEq k (toE F) := by
-  refine ⟨F,10903,5685*178421+1*7619,⟨?_,?_⟩,by decide,rfl⟩
+theorem short_row (hf : F ∈ physical k 7619 3284 3284 132006 n)
+    (hn : n ≤ 5684*178411) : ShortEq k (toE F) := by
+  refine ⟨F,10903,5684*178411+50*7619,⟨?_,?_⟩,by decide,rfl⟩
   · intro x hx
     obtain ⟨he,ht⟩ := phys_mem.mp hf x hx
     have hd := (entry.mp he).1
@@ -437,33 +321,36 @@ theorem short_row (hf : F ∈ physical k 7619 3284 3284 132005 n)
 
 variable [CharP k 2130706433]
 
-theorem vault_order (hf : F ∈ vault (grid ρ) (word ρ fam) m a w w 132005 (heightAt m j))
+theorem vault_order (hf : F ∈ vault (grid ρ) (word ρ fam) m a w w 132006 (heightAt m j))
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132006)
     (hz : z ∈ fam.labels) : toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   by_cases hh : 0 < heightAt m j
   · obtain ⟨hp,ha⟩ := mem_vault.mp hf
     have ht := ((physical_iff hh).mp hp).2
-    exact sample_order (g:=46416) hz (fam.degree hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
+    exact sample_order (g:=46405) hz (hdeg hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
   rw [Nat.eq_zero_of_not_pos hh,vault_zero,Submodule.mem_bot] at hf
   rw [hf,map_zero]
   exact zero_mem _
 
-theorem tier_stage (ρ : K →+* k) (fam : Family) (m a w j : ℕ) :
+theorem tier_stage (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132006) (m a w j : ℕ) :
     Stage fam.labels (fieldJet E ρ fam) a w (j+1) (tier E ρ fam m a w j) := by
   refine ⟨strata_cap,?_⟩
   intro R hR z hz
   have hs : tier E ρ fam m a w j ≤ (thick (fieldJet E ρ fam z) (j+1)).restrictScalars E := by
     apply Submodule.span_le.mpr
     rintro _ ⟨F,hF,rfl⟩
-    exact vault_order hF hz
+    exact vault_order hF hdeg hz
   exact hs hR
 
-theorem tier_short (ρ : K →+* k) (fam : Family) (j : ℕ) :
-    tier E ρ fam 5685 7619 3284 j ≤
+theorem tier_short (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132006) (j : ℕ) :
+    tier E ρ fam 5684 7619 3284 j ≤
       Submodule.span E {F | brief k fam.labels (fieldJet E ρ fam) 7619 (j+1) F} := by
   apply Submodule.span_mono
   rintro _ ⟨F,hF,rfl⟩
   exact ⟨(flat_mem.mp (vault_cap (E:=E) hF)).1,
-    short_row (mem_vault.mp hF).1 (Nat.sub_le ..),fun z hz => vault_order hF hz⟩
+    short_row (mem_vault.mp hF).1 (Nat.sub_le ..),fun z hz => vault_order hF hdeg hz⟩
 
 end Aster71.Contact
 end
@@ -525,18 +412,19 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 
 variable [CharP k 2130706433]
 
-theorem tier_bill (ρ : K →+* k) (fam : Family) (m a w : ℕ) :
-    columns a w w 132005 (m*178421) ≤
-      262144*cost a w w m + 46416*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
-  have h := vault_bound (grid ρ) (word ρ fam) m a w w 132005 (m*178421)
+theorem tier_bill (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132006) (m a w : ℕ) :
+    columns a w w 132006 (m*178411) ≤
+      262144*cost a w w m + 46405*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
+  have h := vault_bound (grid ρ) (word ρ fam) m a w w 132006 (m*178411)
   rw [IRSProfile.card_index] at h
   refine h.trans (Nat.add_le_add_left ?_ _)
-  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 132005 n))
-    (fun j => finrank E (tier E ρ fam m a w j)) (m*178421) 46416 a
+  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 132006 n))
+    (fun j => finrank E (tier E ρ fam m a w j)) (m*178411) 46405 a
   · rw [vault_zero,finrank_bot]
   · exact fun j i hi => strata_step hi
   obtain ⟨z,hz,_⟩ := fam.pair
-  rw [(tier_stage ρ fam m a w a).small (Nat.lt_succ_self _) ⟨z,hz⟩,finrank_bot]
+  rw [(tier_stage ρ fam hdeg m a w a).small (Nat.lt_succ_self _) ⟨z,hz⟩,finrank_bot]
 
 end Aster71.Contact
 end
@@ -645,42 +533,45 @@ open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
 structure TwoSurpluses : Prop where
-  one : 262144*cost 7619 3284 3284 5685 + 19351028711322563571 ≤
-    columns 7619 3284 3284 132005 (5685*178421)
-  two : 262144*cost 145656 63000 63000 108704 + 51186998349687982452576841 ≤
-    columns 145656 63000 63000 132005 (108704*178421)
+  one : 262144*cost 7619 3284 3284 5684 + 18980675271044502050 ≤
+    columns 7619 3284 3284 132006 (5684*178411)
+  two : 262144*cost 146600 63000 63000 109325 + 50699707013360357889638163 ≤
+    columns 146600 63000 63000 132006 (109325*178411)
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46416*s≤(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+46416*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46416)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46405*s≤(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+46405*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46405)
   apply he.trans
-  have hx : r ≤ 46416*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  have hx : r ≤ 46405*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 
-def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) :
-    Supply fam.labels (fieldJet E ρ fam) 145656 63000 145656 (fun _ _ => True) longSum where
-  spaces := tier E ρ fam 108704 145656 63000
-  proper := fun j _ => tier_stage ρ fam 108704 145656 63000 j
+def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132006) :
+    Supply fam.labels (fieldJet E ρ fam) 146600 63000 146600 (fun _ _ => True) longSum where
+  spaces := tier E ρ fam 109325 146600 63000
+  proper := fun j _ => tier_stage ρ fam hdeg 109325 146600 63000 j
   rows := fun _ _ _ _ => Submodule.subset_span trivial
-  lower := step_scalar (by unfold longSum;norm_num) h.two (tier_bill ρ fam 108704 145656 63000)
+  lower := step_scalar (by unfold longSum;norm_num) h.two (tier_bill ρ fam hdeg 109325 146600 63000)
 
-def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) :
+def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132006) :
     Supply fam.labels (fieldJet E ρ fam) 7619 3284 7619
       (brief k fam.labels (fieldJet E ρ fam) 7619) shortSum where
-  spaces := tier E ρ fam 5685 7619 3284
-  proper := fun j _ => tier_stage ρ fam 5685 7619 3284 j
-  rows := fun j _ => tier_short ρ fam j
-  lower := step_scalar (by unfold shortSum;norm_num) h.one (tier_bill ρ fam 5685 7619 3284)
+  spaces := tier E ρ fam 5684 7619 3284
+  proper := fun j _ => tier_stage ρ fam hdeg 5684 7619 3284 j
+  rows := fun j _ => tier_short ρ fam hdeg j
+  lower := step_scalar (by unfold shortSum;norm_num) h.one (tier_bill ρ fam hdeg 5684 7619 3284)
 
-theorem realized (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) :
+theorem realized (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132006) :
     Nonempty (Concrete k fam (fieldJet E ρ fam)) := by
   obtain ⟨δ,hd⟩ := natural_exists k E
   obtain ⟨B⟩ := fam.basis
   obtain ⟨rate,hr⟩ := Rate.valid B.range
   exact ⟨⟨⟨B,rate,hr,(lifted E).comp ρ,ν Polynomial.X,δ,sample_data ρ hd fam,
-    long_supply h ρ fam⟩,rfl,sample_base ρ hd,short_supply h ρ fam⟩⟩
+    long_supply h ρ fam hdeg⟩,rfl,sample_base ρ hd,short_supply h ρ fam hdeg⟩⟩
 
 end Aster71.Contact
 end

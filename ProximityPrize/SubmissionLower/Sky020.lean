@@ -90,11 +90,11 @@ namespace Iris71.Dual
 def lowDegree (x : ℚ) := max 10 (val 610000000*x)
 def jetDegree (x : ℚ) := val 364500000*x
 def Phase.lowRate (P : Phase) (x : ℚ) :=
-  9523*reciprocal (P.L₀*lowDegree x) / lowDegree x
+  8585*reciprocal (P.L₀*lowDegree x) / lowDegree x
 def areaCost (x : ℚ) := max (val 3720000000*x) (val 1330000000*x^2+2)
 def Phase.properRate (P : Phase) (x : ℚ) :=
-  52083*reciprocal (P.L₂*x) / areaCost x
-def graphCost (x h : ℚ) := val 154000*x^2+val 1640*h^2+val 190*x*h
+  46931*reciprocal (P.L₂*x) / areaCost x
+def graphCost (x h : ℚ) := val 171022*x^2+val 2193*h^2+val 226*x*h
 def invDegree (x r v : ℚ) :=
   max (jetDegree x) (max (2/r) (val 182300000*x+(1+v)/(2*r)))
 def Phase.Projected (P : Phase) (z : Entry) (D : ℚ → ℚ) : Prop :=
@@ -105,15 +105,11 @@ def Phase.LargePaid (P : Phase) (z : Entry) : Prop :=
 def Phase.Sleeping (P : Phase) (z : Entry) : Prop :=
   ∀ x ≥ z.G, ∀ h ≥ z.J-z.G/2, 0 < reciprocal (P.L₂*x) →
     ∀ y ≥ 0, (x^2*h/reciprocal (P.L₂*x))^3 ≤ y^4 →
-      z.N ≤ val 507000*x*h + val 138600*y
+      z.N ≤ val 546277*x*h + val 146780*y
 inductive LowCase : Family → ℕ → ℕ → Prop where
   | medium : LowCase .weak (246*unit) 0
   | front : LowCase .front (246*unit) 0
-  | cheap : LowCase .base 340913993 0
-  | first : LowCase .back (2*unit) 270000000
-  | second : LowCase .back 1650000000 1190000000
-  | third : LowCase .back (124*unit) (35*unit)
-  | last : LowCase .back (246*unit) (97*unit)
+  | cheap : LowCase .base 362221118 0
 inductive Linked (P : Phase) (z : Entry) : Prop where
   | proper (hf : z.family = .full)
       (hb : ∀ x ≥ z.G, Price z (P.properRate x) 0 246)
@@ -256,11 +252,11 @@ theorem sheet_count (C : Ideal R) (hd : dim C ≤ 2) (N : ℚ) :
 theorem surfaceLoss_nn (hd : dim C ≤ 2) : 0 ≤ surfaceLoss C :=
   add_nonneg (surfaceN_nn hd) (mul_nonneg (by norm_num) (surfaceJ_nn hd))
 theorem p_eq : (p7000:ℚ) = Census.p := by norm_num [p7000,Census.p]
-theorem price_ceiling (hL : P.L ≤ 72769) (hd : D ≤ 3252) :
+theorem price_ceiling (hL : P.L ≤ 72805) (hd : D ≤ 3252) :
     D ≤ 800000*reciprocal (P.L*D) := by
-  have hl : (P.L:ℚ) ≤ 72769 := by exact_mod_cast hL
+  have hl : (P.L:ℚ) ≤ 72805 := by exact_mod_cast hL
   have hx := mul_le_mul_of_nonneg_left hd (Nat.cast_nonneg P.L)
-  have hr := reciprocal_anti (v:=72769*3252) (by linarith only [hl,hx] : P.L*D ≤ _)
+  have hr := reciprocal_anti (v:=72805*3252) (by linarith only [hl,hx] : P.L*D ≤ _)
   apply hd.trans
   apply le_trans _ (mul_le_mul_of_nonneg_left hr (by norm_num : (0:ℚ) ≤ 800000))
   norm_num [reciprocal]
@@ -272,7 +268,7 @@ theorem sheet_after {M : ℚ} (hd : dim C ≤ 2) (hx : 0 ≤ x) (hM : 0 ≤ M)
   rw [mul_max_of_nonneg _ _ hx,mul_zero,max_mul_of_nonneg _ _ scale_pos.le,zero_mul,
     ← mul_div_assoc,div_mul_cancel₀ _ scale_pos.ne']
   exact max_le hM (by linarith only [h])
-theorem sheet_span (hd : dim C ≤ 2) (hL : P.L ≤ 72769) (hD : 0 ≤ D) (hu : D ≤ 3252)
+theorem sheet_span (hd : dim C ≤ 2) (hL : P.L ≤ 72805) (hD : 0 ≤ D) (hu : D ≤ 3252)
     (h : reciprocal (P.L*D)*N ≤ D*(p7000*surfaceH C+surfaceJ C)+reciprocal (P.L*D)*surfaceN C) :
     (surfaceSheet C hd N).Span P D := by
   apply sheet_after hd (reciprocal_nn _) (mul_nonneg (mul_nonneg hD p_pos.le) (surfaceH_nn hd))
@@ -312,11 +308,11 @@ open scoped Polynomial.Bivariate
 variable (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k E] [FiniteDimensional k E]
 structure Receipt (α β : E) (n' H N : ℚ) : Prop where
   generate : Algebra.adjoin k ({α,β} : Set E) = ⊤
-  small : finrank k E ≤ 1000 → N ≤ 10273*H
+  small : finrank k E ≤ 1000 → N ≤ 10276*H
   value : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → horizontal F = 0 →
-    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 10273*H
+    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 10276*H
   span : let A := breadth 9 (finrank k E) 1000
-    support k α β A 1000 = ⊤ → N ≤ 10273/1000*(A*n'+1000*H)
+    support k α β A 1000 = ⊤ → N ≤ 10276/1000*(A*n'+1000*H)
   seed : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → F.natDegree = 0 →
     N ≤ p*horizontal F+n' ∨ n' = p*finrank k E
   relation : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 →
@@ -1057,7 +1053,7 @@ theorem away_cost (hg : 1 ≤ g) (hu : awayDegree g ≤ 3252) (hh : g/2 ≤ h)
   linarith only [mul_le_mul_of_nonneg_left hc hx,
     mul_le_mul_of_nonneg_right (away_slope hg hu hx hd) hH,mul_le_mul_of_nonneg_right h₂ hn]
 theorem away_scalar (hg : 1 ≤ g) (hu : awayDegree g ≤ 3252)
-    (hL : P.L ≤ 72769) (hH : 0 ≤ H) (hn : 0 ≤ N)
+    (hL : P.L ≤ 72805) (hH : 0 ≤ H) (hn : 0 ≤ N)
     (hx : 0 ≤ x) (hd : x*awayDegree g ≤ reciprocal (P.L*awayDegree g))
     (hc : reciprocal (P.L*awayDegree g)*N ≤ awayDegree g*H) :
     x*N ≤ awayRate x*H := by

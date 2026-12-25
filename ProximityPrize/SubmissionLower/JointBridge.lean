@@ -16,18 +16,26 @@ variable {k : Type} [Field k] {a b c d e f h i j l m n p q r t u v w : ℕ}
 local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
-/-- Above the base degrees retain a fixed cap on the last three exponents.
+/-- Above the base degrees retain a nonincreasing cap on the last three exponents.
 At a fixed degree this is equivalent to reserving a minimum first exponent.
 This condition is preserved under translations in the first variable. -/
-def offset (n : ℕ) := if n ≤ 181 then 0 else n-57
+def topCap (n : ℕ) :=
+  if n ≤ 180 then 70 else if n ≤ 186 then 63 else if n ≤ 192 then 57 else 51
 
-def headroom (n g : ℕ) : Prop := n ≤ 181 ∨ g ≤ 57
+theorem top_anti : Antitone topCap := by
+  intro i j hij
+  unfold topCap
+  split_ifs <;> omega
+
+def offset (n : ℕ) := if n ≤ 173 then 0 else n-topCap n
+
+def headroom (n g : ℕ) : Prop := n ≤ 173 ∨ g ≤ topCap n
 instance : Decidable (headroom n m) := by unfold headroom; infer_instance
 
-def tiles := (entries 195 84 23).filter
+def tiles := (entries 197 84 23).filter
   (fun x => x 2 + x 3 ≤ 36 ∧ headroom x.degree (x 1+x 2+x 3))
 
-theorem tile : x ∈ tiles ↔ x.degree ≤ 195 ∧ ord x ≤ 84 ∧
+theorem tile : x ∈ tiles ↔ x.degree ≤ 197 ∧ ord x ≤ 84 ∧
     x 3 ≤ 23 ∧ x 2 + x 3 ≤ 36 ∧ headroom x.degree (x 1+x 2+x 3) := by
   rw [tiles,mem_filter,entry]
   tauto
@@ -59,7 +67,7 @@ theorem key_mem (hx : x ∈ tiles) (hi : i < charge m x) (α : k) :
   Submodule.subset_span (Set.mem_range.mpr
     ⟨⟨⟨x,i⟩,mem_sigma.mpr ⟨hx,mem_range.mpr hi⟩⟩,rfl⟩)
 
-theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 195) (hw : b+2*c+3*d ≤ 84)
+theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 197) (hw : b+2*c+3*d ≤ 84)
     (hd : d ≤ 23) (hc : c+d ≤ 36) (htop : headroom (a+b+c+d) (b+c+d)) : project α m ((unitJet α).raw h a b c d) ∈ targets α m := by
 
   let q := a+b+c+d
@@ -104,12 +112,13 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 195) (hw : b+2*c+3*d ≤
       have heq : i+a+b+c+d = q := by omega
       refine key_mem (x:=vec (i+a) b c d) (tile.mpr ?_) ?_ α
       · have he' : headroom (i+a+b+c+d) (b+c+d) := by
-          have : q ≤ 181 ∨ i = q-57 := by unfold i offset;split <;> omega
+          have : q ≤ 173 ∨ i = q-topCap q := by unfold i offset;split <;> omega
           unfold headroom
+          rw [heq]
           omega
-        have hq : q ≤ 195 := ha
+        have hq : q ≤ 197 := ha
         rw [deg_eq,ord_eq]
-        exact ⟨show i+a+b+c+d ≤ 195 by omega,hw,hd,hc,he'⟩
+        exact ⟨show i+a+b+c+d ≤ 197 by omega,hw,hd,hc,he'⟩
       rw [charge,deg_eq]
       change h < Tickets.Joint.fee 84 23 36 (m-offset (i+a+b+c+d)) (i+a-offset (i+a+b+c+d)) b c d
       rw [heq,show offset q = i by rfl,Nat.add_sub_cancel_left]
@@ -121,7 +130,7 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 195) (hw : b+2*c+3*d ≤
   rw [raw,Nat.add_sub_of_le hi] at hh
   rwa [homogeneousComponent_eq_self (raw_hom ..)] at hh
 
-theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 195) (hw : b+2*c+3*d ≤ 84)
+theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 197) (hw : b+2*c+3*d ≤ 84)
     (hd : d ≤ 23) (hc : c+d ≤ 36) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(unitJet α).raw h a b c d) ∈ targets α m := by
   induction P using Polynomial.induction_on generalizing h with
@@ -140,15 +149,18 @@ theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 195) (hw : b+2*c+3*d �
     rw [he,map_add,map_smul]
     exact Submodule.add_mem _ (ih _) (Submodule.smul_mem _ _ (ih _))
 
-theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 195) (hw : b+2*c+3*d ≤ 84)
+theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 197) (hw : b+2*c+3*d ≤ 84)
     (hd : d ≤ 23) (hc : c+d ≤ 36) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(cc (Polynomial.C β)+lead α)^a*(xx 0)^b*(-xx 1)^c*(xx 2)^d) ∈
       targets α m := by
   rw [add_comm _ (lead α),add_pow,mul_sum,sum_mul,sum_mul,sum_mul,map_sum]
   refine Submodule.sum_mem _ fun i hi => ?_
   have hi' : i ≤ a := Nat.le_of_lt_succ (mem_range.mp hi)
-  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 195) hw hd hc
-    (by unfold headroom at *; omega)
+  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 197) hw hd hc
+    (by
+      rcases htop with hl|hg
+      · exact Or.inl (by omega)
+      exact Or.inr (hg.trans (top_anti (by omega))))
     (P*Polynomial.C β^(a-i)*(a.choose i:Polynomial k))
   rw [map_mul cc,map_mul cc,map_pow cc,map_natCast cc] at ht
   simp only [unitJet,Jet.raw,pow_zero,one_mul] at ht
@@ -179,7 +191,7 @@ def collect (k : Type) [Field k] (d n : ℕ) :=
 def heightSum (d n : ℕ) := ∑ x ∈ tiles,(n-d*x.degree)
 instance collect_finite : Module.Finite k (collect k d n) := space_finite
 
-theorem collect_physical : collect k d n ≤ physical k 195 84 23 d n := by
+theorem collect_physical : collect k d n ≤ physical k 197 84 23 d n := by
   intro F hF
   apply series_mem.mpr
   intro x hx
@@ -193,10 +205,10 @@ theorem collected (α β : k) (m d n : ℕ) :
   exact Submodule.sum_mem _ fun x hx => mono_tile α β m (series_mem.mp hF x hx).1 _
 
 theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
-    heightSum d n ≤ Fintype.card ι * bill m + finrank k (vault pin msg m 195 84 23 d n) := by
+    heightSum d n ≤ Fintype.card ι * bill m + finrank k (vault pin msg m 197 84 23 d n) := by
   rw [show heightSum d n = finrank k (collect k d n) from (series_dim ..).symm]
   refine (simultaneous (P:=fun i => Image (pin i) m) (V:=collect k d n)
-    (W:=vault pin msg m 195 84 23 d n) (fun i => channel (pin i) (msg i) m)
+    (W:=vault pin msg m 197 84 23 d n) (fun i => channel (pin i) (msg i) m)
     (fun G hG he => mem_vault.mpr
       ⟨collect_physical hG,fun i => channel_ker.mp (LinearMap.mem_ker.mpr (he i))⟩)).trans ?_
   apply Nat.add_le_add_right
@@ -205,9 +217,9 @@ theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
     (Submodule.finrank_mono (collected ..)).trans (targets_bound ..)
 
 theorem pick_tile [Fintype ι] (pin msg : ι → k) (hh : Fintype.card ι * bill m < heightSum d n) :
-    ∃ F ∈ vault pin msg m 195 84 23 d n,F ≠ 0 := by
+    ∃ F ∈ vault pin msg m 197 84 23 d n,F ≠ 0 := by
   by_contra! he
-  have hz : vault pin msg m 195 84 23 d n = ⊥ :=
+  have hz : vault pin msg m 197 84 23 d n = ⊥ :=
     eq_bot_iff.mpr fun F hF => (Submodule.mem_bot _).mpr (he F hF)
   have ht := estimate pin msg m d n
   rw [hz,finrank_bot,Nat.add_zero] at ht

@@ -10,7 +10,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7105.Biv
+namespace Scalar7106.Biv
 open Aster71.Biv
 open Finset
 open scoped Classical
@@ -51,31 +51,6 @@ theorem sources : Contact.TwoSurpluses := by
   rewrite [reserve_cost,linear_fast (by decide) (by decide)]
   decide +kernel
 
-end Scalar7105.Biv
+end Scalar7106.Biv
 end
-end
-
-
-noncomputable section
-namespace Scalar7105
-open Koala73.Protocol
-open Aster71.Layers
-open Layers Contact
-open scoped Classical
-set_option maxHeartbeats 1500000 in
-theorem scalar_false (fam : Family) (hcount : 32360000000000000 = fam.labels.card)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) : False := by
-  let k := AlgebraicClosure K
-  let ρ := algebraMap K k
-  let E := FractionRing (Polynomial k)
-  let _ : CharP k 2130706433 := charP_of_injective_ringHom ρ.injective 2130706433
-  let _ : CharP E 2130706433 :=
-    charP_of_injective_ringHom (lifted E (F:=k)).injective 2130706433
-  let _ : Infinite E := Infinite.of_injective (algebraMap (Polynomial k) E)
-    (IsFractionRing.injective ..)
-  obtain ⟨F,hF,_⟩ := Contact.new_seed (E:=E) ρ fam hcount hdeg
-  obtain ⟨g⟩ := Contact.realized (E:=E) Biv.sources ρ fam hdeg
-  exact Raw.scalar_exclusion hF g Tests.complete
-
-end Scalar7105
 end

@@ -78,7 +78,7 @@ theorem chosen (D : Standard P) (hg : GridData A f Γ) (hh : Exact A P q) (hi : 
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 204811*1476+2052*min (Pressure.ht P-4*d₀) 274475 <
+    (hc : 204713*1476+2052*min (Pressure.ht P-4*d₀) 273725 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hx : cnt q 4 ≤ Pressure.ht P-4*d₀) (hm : Frequent A f Γ q E) :
     ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)),
@@ -907,7 +907,7 @@ theorem extra_price (hs : d.Safe) (hm : d.Match) (hex : d.Extra)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
     (hq : ∀ i, q i ≤ 5) (hk : cnt q 5 ≤ d.hi) (hx : ht P ≤ 900000)
     (hc : d.Accounts a (offset q) (cnt q 4) (cnt q 5) (quartic q)
-      (ht P-4*d₀) (d.altitude q a)) : Γ.card ≤ 319972*E := by
+      (ht P-4*d₀) (d.altitude q a)) : Γ.card ≤ 339972*E := by
   obtain ⟨Δ,hΔ,hcost,hl,hr⟩ := d.retain hprofile hi hu.le hv he hz hk
   have ha : a ≤ 21100 := by have := hh.lower; have := hh.cap; omega
   have hd := d.extra_budget hs hm hex hq ha hE (show degreeOf 3 P ≤ E by omega) (quartic_ht hu) hc
@@ -949,14 +949,14 @@ theorem motionJoint_match : motionJoint.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionJoint_extra : motionJoint.Extra := by unfold Extra; decide +kernel
-theorem joint_count {x m v n j a b : ℕ} (hb : a+935 ≤ b)
+theorem joint_count {x m v n j a b : ℕ} (hb : a+936 ≤ b)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (hx : n+b ≤ x)
     (hi : 2*v+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b) :
     2*sites+3*(m-(sites-v))+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b := by
   unfold sites d₀ at *
   omega
 theorem motionJoint_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+935 ≤ b) (hb' : b ≤ a+5309)
+    (hb : a+936 ≤ b) (hb' : b ≤ a+5331)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < sites+j+n+n)
     (hi : 2*sites+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b)
@@ -1008,7 +1008,7 @@ theorem joint_price (h : Input r g t B V F a w) (ho : Output B V F g f w t)
     (hn : cnt q 4 + B.natDegree ≤ Pressure.ht P-4*d₀)
     (hr : 2*cnt q 2+3*cnt q 3+3*cnt q 4+4*cnt q 5 ≤
       8*d₀+5*(Pressure.ht P-4*d₀)+6*a+2*B.natDegree) :
-    Γ.card ≤ 319972*E := by
+    Γ.card ≤ 339972*E := by
   have ha : a ≤ 21100 := by have := h.lower; have := h.cap; omega
   have hm := Miss.Stage.cap (cnt_le q 3) (cnt_le q 4) (cnt_le q 5) ht
   have hj : cnt q 5 ≤ cnt q 4 := by have := Miss.count_four q; omega
@@ -1301,7 +1301,7 @@ theorem many (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hw : ∀ z ∈ t, ∀ y ∈ t, wedge B V F w P z y = 0) (hm : EqualMoments h P)
     (D : Standard P) (hz : z ∈ Γ) (U : Root P (label z))
     (hQ : U.Q = D.Q) (hN : U.N = D.N (label z)) (hf : U.flow ≠ 0)
-    (hl : 319972*E < Γ.card) :
+    (hl : 339972*E < Γ.card) :
     Sheet.lift B ∣ D.Q ∧ ∃ Δ ⊆ Γ, Γ.card ≤ Δ.card+501*E ∧ ∀ y ∈ Δ, Paired h D U y := by
   obtain ⟨Λ,hΛ,hL,hg'⟩ := keep D hg hu.le hv.le hb (by omega : degreeOf 3 P ≤ E) hE hx
   have hD : Sheet.lift B ∣ D.Q := by

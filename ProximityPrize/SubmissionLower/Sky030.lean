@@ -515,7 +515,7 @@ structure Pattern (U : Submodule L Source2) (h : ℕ) {μ : ℚ} (rows : Iris71.
   weight : rows.scale = (3*h*88024:ℕ)
   rank : rows.R = levelRank U h
 theorem Supply.pattern_first (s : Supply g w t h U) : Pattern U h s.first := ⟨rfl,rfl,rfl⟩
-theorem Supply.pattern_second (s : Supply g w t h U) (h' : 1404 ≤ h) :
+theorem Supply.pattern_second (s : Supply g w t h U) (h' : 1486 ≤ h) :
     Pattern U h (s.second h') := ⟨rfl,rfl,rfl⟩
 theorem Scale.factor_pos (r : Scale h a b) : 0 < factor (3*h*b) := by
   have hh : 0 < h := by have := r.low;omega
@@ -646,19 +646,19 @@ theorem seedBox (a b : ℕ) :
     ring
   · change b = 0+a*0+b*1
     ring
-theorem full_face : wideBox = «Y» * S^2816008 * T^198008 := by
+theorem full_face : wideBox = «Y» * S^3040000 * T^220000 := by
   rw [← seedBox]
   change boxSpace slots Ω 88024 28896 _ = _
   congr 1
   funext i; fin_cases i <;> rfl
-theorem left_face : leftBox = liftSystem (Generic 1) (generic slotsS Ω) («Y» * T^198008) := by
-  have he : «Y» * T^198008 = boxSpace slots Ω 88024 28896 ![0,198008] := by
+theorem left_face : leftBox = liftSystem (Generic 1) (generic slotsS Ω) («Y» * T^220000) := by
+  have he : «Y» * T^220000 = boxSpace slots Ω 88024 28896 ![0,220000] := by
     rw [seedBox,pow_zero,mul_one]
   rw [he,alignS.box_eq]
   change boxSpace fourSlots (Generic 1) 88024 28896 _ = _
   congr 1;funext i;fin_cases i;rfl
-theorem right_face : rightBox = liftSystem (Generic 1) (generic slotsT Ω) («Y» * S^2816008) := by
-  have he : «Y» * S^2816008 = boxSpace slots Ω 88024 28896 ![2816008,0] := by
+theorem right_face : rightBox = liftSystem (Generic 1) (generic slotsT Ω) («Y» * S^3040000) := by
+  have he : «Y» * S^3040000 = boxSpace slots Ω 88024 28896 ![3040000,0] := by
     rw [seedBox,pow_zero,mul_one]
   rw [he,alignT.box_eq]
   change boxSpace fourSlots (Generic 1) 88024 28896 _ = _
@@ -790,7 +790,7 @@ def firstPane : Pane where
   h := alignS
   u := S
   v := T
-  m := 198008
+  m := 220000
   pos := by decide
   lim := rfl
   gu := S_good
@@ -808,7 +808,7 @@ def secondPane : Pane where
   h := alignT
   u := T
   v := S
-  m := 2816008
+  m := 3040000
   pos := by decide
   lim := rfl
   gu := T_good

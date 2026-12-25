@@ -1076,6 +1076,7 @@ structure Dues (c : Phase) (z : Entry) (u v : ℚ) : Prop where
   order : 0 ≤ u
   product : z.R = u*v
   cubic : z.N*Census.scale ≤ staticCoefficient*v^3
+  trimmed : v < 11 → z.N ≤ 16/10000*v^3
   incidence : reciprocal (c.L₂*z.G) *
     (z.N*Census.scale - (Census.p+1)*z.G*z.R/Link.c θ) ≤ (Census.p+1)*z.G^2*u/Plane.a θ
 theorem Dues.bill {c : Phase} {z : Entry} {u v : ℚ} (q : Dues c z u v)
@@ -1125,7 +1126,7 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open K1_14 (L liftPoly)
 open MvPolynomial
 variable {P : Ideal R} {F : R} {H : Raw} {x y a d : ℕ}
-def cap (t v : ℚ) := (507/100000)*t*v+(885/100000)*t^2
+def cap (t v : ℚ) := (547/100000)*t*v+(955/100000)*t^2
 theorem cap_pos {t : ℚ} (ht : 0 < t) (v : ℚ) (hv : 0 ≤ v) : 0 < cap t v := by
   unfold cap
   positivity
@@ -1134,29 +1135,29 @@ theorem cap_mono {t t' v : ℚ} (hv : 0 ≤ v) (ht : 0 ≤ t) (h : t ≤ t') :
   exact add_le_add (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h (by norm_num)) hv)
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht h 2) (by norm_num))
 def Balance (l t : ℚ) := ∀ v : ℚ, 0 ≤ v →
-  377/100000*v^3*(cap t v - 303/10000*v) ≤ 303/10000*l/2*cap t v
-theorem balance_small : Balance 1 (5/2) := by
+  16/10000*v^3*(cap t v - 303/10000*v) ≤ 303/10000*l/2*cap t v
+theorem balance_small : Balance (1) (5/2) := by
   intro v hv
   unfold cap
   apply sub_nonneg.mp
-  rw [show 303/10000*(1:ℚ)/2*(507/100000*(5/2)*v+885/100000*(5/2)^2) -
-      377/100000*v^3*(507/100000*(5/2)*v+885/100000*(5/2)^2-303/10000*v) =
-      (v-23/10)^2*(53157/800000000*v^2+776997/8000000000*v+7621809/80000000000)+
-      93192801/800000000000*v+2671938039/8000000000000 by ring]
+  rw [show 303/10000*(1:ℚ)/2*(547/100000*(5/2)*v+955/100000*(5/2)^2) -
+      16/10000*v^3*(547/100000*(5/2)*v+955/100000*(5/2)^2-303/10000*v) =
+      (v-12/5)^2*(133/5000000*v^2+1609/50000000*v+39/31250000)+
+      556197/20000000000*v+179415429/200000000000 by ring]
   positivity
-theorem balance_big : Balance (5/2) 3 := by
+theorem balance_big : Balance (5/2) (3) := by
   intro v hv
   unfold cap
   apply sub_nonneg.mp
-  rw [show 303/10000*(5/2:ℚ)/2*(507/100000*3*v+885/100000*3^2) -
-      377/100000*v^3*(507/100000*3*v+885/100000*3^2-303/10000*v) =
-      (v-19/5)^2*(568893/10000000000*v^2+6603909/50000000000*v+45578169/250000000000)+
-      136115421/2500000000000*v+4801858857/12500000000000 by ring]
+  rw [show 303/10000*(5/2:ℚ)/2*(547/100000*(3)*v+955/100000*(3)^2) -
+      16/10000*v^3*(547/100000*(3)*v+955/100000*(3)^2-303/10000*v) =
+      (v-43/10)^2*(1389/62500000*v^2+1047/19531250*v+313083/6250000000)+
+      30574311/500000000000*v+5822828757/2500000000000 by ring]
   positivity
 theorem Balance.tally {l t v N h G : ℚ} (b : Balance l t)
     (hl : 0 < l) (hl' : l ≤ G) (ht : G ≤ t)
     (hv : 0 ≤ v) (hn : 0 ≤ N) (hh : 0 ≤ h)
-    (hc : N ≤ 377/100000*v^3) (hu : N*v ≤ cap G v*h) :
+    (hc : N ≤ 16/10000*v^3) (hu : N*v ≤ cap G v*h) :
     N ≤ 303/10000 * (h+G/2) := by
   have h₁ := hu.trans (mul_le_mul_of_nonneg_right (cap_mono hv (hl.le.trans hl') ht) hh)
   have h₂ := cap_pos (hl.trans_le (hl'.trans ht)) v hv
@@ -1182,12 +1183,12 @@ namespace Iris71.Geo.Echo
 open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 variable {c : Phase} {z : Entry} {u v : ℚ}
-theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272760)
+theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272804)
     (hg : z.G ≤ 3) : z.N * v ≤ cap z.G v * (z.J-z.G/2) := by
   have h₁ : reciprocal (c.L₂*z.G) = 10/89 := by
     apply le_antisymm (min_le_left _ _)
     apply le_trans _ (reciprocal_anti (mul_le_mul
-      (show (c.L₂:ℚ) ≤ 272760 by exact_mod_cast hl) hg hc.degree (by norm_num)))
+      (show (c.L₂:ℚ) ≤ 272804 by exact_mod_cast hl) hg hc.degree (by norm_num)))
     norm_num [reciprocal,min_def,max_def]
   have h₂ := mul_le_mul_of_nonneg_right b.incidence b.static
   rw [div_mul_eq_mul_div,mul_assoc _ u v,←b.product,h₁] at h₂
@@ -1199,14 +1200,21 @@ theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 2
   norm_num [Census.scale,Census.p,Dual.A,θ,Link.c,Plane.a,cap] at h₂ ⊢
   linarith only [h₂,mul_nonneg (sq_nonneg z.G) h₃,
     mul_nonneg (mul_nonneg hc.degree b.static) h₃]
-theorem Dues.low (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272760)
+theorem Dues.low (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272804)
     (h₁ : 1 ≤ z.G) (hg : z.G ≤ 3) : z.N ≤ val 3030000*z.J := by
   have hn := b.compressed hc hl hg
   have h₂ := sub_nonneg.mpr hc.reverseHalf
-  have hs := b.cubic
-  have h₃ : z.N ≤ 377/100000*v^3 := by
-    norm_num [staticCoefficient,V,Census.scale] at hs
-    linarith only [hs,pow_nonneg b.static 3]
+  by_cases hv : 11 ≤ v
+  · have hcap : cap 3 v ≤ 303/10000*v := by
+      unfold cap
+      linarith only [hv]
+    have ht := (cap_mono b.static hc.degree hg).trans hcap
+    have hu := hn.trans (mul_le_mul_of_nonneg_right ht h₂)
+    have hv' : 0 < v := by linarith only [hv]
+    apply le_of_mul_le_mul_right _ hv'
+    norm_num [val,unit,Certificate.rat]
+    linarith only [hu,mul_nonneg hc.degree b.static]
+  have h₃ := b.trimmed (lt_of_not_ge hv)
   rw [show val 3030000 = 303/10000 by norm_num [val,unit,Certificate.rat],
     show z.J = z.J-z.G/2+z.G/2 by ring]
   rcases le_total z.G (5/2) with h|h
@@ -1260,9 +1268,19 @@ theorem Host.echo_dues (q : Host c E P false z g s t Γ h I D sh cv)
     rw [k.degreeJ_eq] at hj
     exact (le_mul_of_one_le_left hs (show 1 ≤ (j:ℚ) by exact_mod_cast h₁)).trans hj
   have hl : degreeJ P = z.R := q.linkedJ
-  refine ⟨j,_,hs,Nat.cast_nonneg _,hl.symm.trans k.degreeJ_eq,?_,?_⟩
+  refine ⟨j,_,hs,Nat.cast_nonneg _,hl.symm.trans k.degreeJ_eq,?_,?_,?_⟩
   · exact q.number.trans (large_static e.host k he (last_second k e.law e.first) h₂
       q.packet q.tuning.high q.sample q.labels)
+  · intro hsmall
+    obtain ⟨D,hD,rfl,hw'⟩ := static_choice (a:=83472) q.packet (.inr ⟨q.tuning.high,rfl⟩)
+    have h₀ := static_jet hD q.sample hw' hsmall k.prime q.packet q.tuning
+      (fun z hz => q.labels z hz _ k.mem)
+    have hb : trimRate 83472 ≤ 16/10000 * Census.scale := by
+      norm_num [trimRate,V,Census.scale]
+    have h₁ := (q.number.trans h₀).trans (mul_le_mul_of_nonneg_right hb (pow_nonneg hs 3))
+    apply le_of_mul_le_mul_right _ Census.scale_pos
+    rw [mul_right_comm (16/10000:ℚ)]
+    exact h₁
   have h := e.charge hi k (q.linkedG.le.trans hg) hj hr.le q.labels q.packet q.tuning q.sample hw
   rw [q.linkedG,hl] at h
   apply le_trans _ h

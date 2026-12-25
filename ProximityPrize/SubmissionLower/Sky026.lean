@@ -645,8 +645,8 @@ variable {G : Decoders} {Γ t : Finset K} {h l w M N : ℕ} {x m n g η : ℚ}
 theorem direct_weight (ht : Tuning P h) (hc : Frame P η)
     (hm : n ≤ m) (hn : 0 ≤ n) (hg : Plane.fee θ m n ≤ g)
     (hl : (l:ℚ) ≤ 2*m) (hw : (w:ℚ) ≤ 2*n) :
-    ((36373+h:ℕ):ℚ)*l+94698*w ≤ P.L₂*g := by
-  have hu := Link.high_weight (R:=94698+P.L₀) Dual.slope (Nat.cast_nonneg P.L₀)
+    ((36393+h:ℕ):ℚ)*l+94678*w ≤ P.L₂*g := by
+  have hu := Link.high_weight (R:=94678+P.L₀) Dual.slope (Nat.cast_nonneg P.L₀)
     (by linarith) hl hw hm hn hg
   have hg' := hn.trans ((Dual.slope.le_fee hm).trans hg)
   have hy := mul_le_mul_of_nonneg_right ((Nat.cast_le (α:=ℚ)).mpr ht.value) (Nat.cast_nonneg l)
@@ -1086,7 +1086,7 @@ theorem Branch.scalar_bill (q : Branch C F) (hp : C.IsPrime)
     (hs : Nonconstant C 3) (hy : planeY F = 0) (hl : C ≤ J) (hj : J.IsPrime) (hd : dim J = 1)
     (hs' : Nonconstant J 3) (hu : Nonconstant J 0) (hn : lineN J < p7000)
     (hz : On G s J Γ) (pk : Packet G s t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hx : ((36373+h:ℕ):ℚ) * planeX F ≤ x) (hm : (planeX F:ℚ) ≤ D) :
+    (hx : ((36393+h:ℕ):ℚ) * planeX F ≤ x) (hm : (planeX F:ℚ) ≤ D) :
     reciprocal x * Γ.card ≤ D*mixed J [axisU] := by
   apply via_line hj hd hs'
   intro E _ _ _ _ _ f hf
@@ -1103,7 +1103,7 @@ theorem degree_bill (hj : J.IsPrime) (hd : dim J = 1) (hs' : Nonconstant J 3)
   intro E _ _ _ _ _ f hf
   have h₁ : 1 ≤ ⌊D-1⌋₊ := Nat.le_floor (by push_cast;linarith only [hD])
   have h₂ := Nat.floor_le (by linarith only [hD] : 0 ≤ D-1)
-  have hx : ((36373+h:ℕ):ℚ)*⌊D-1⌋₊ ≤ P.L₀*D :=
+  have hx : ((36393+h:ℕ):ℚ)*⌊D-1⌋₊ ≤ P.L₀*D :=
     mul_le_mul (Nat.cast_le.mpr ht.value) (by linarith only [h₂]) (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   rw [hf.degree] at hj'
   have h₃ : finrank (Generic 1) E ≤ ⌊D-1⌋₊+1 := by

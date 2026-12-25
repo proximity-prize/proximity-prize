@@ -41,12 +41,12 @@ def start : ℚ := val 250000
 def middle : ℚ := val 900000
 def stopAt : ℚ := val 5800000
 structure Schedule (p : Parameters) (c : Phase) (E : ℚ) : Prop where
-  minimum : val 12791700 ≤ val p.mass
-  first : val 6241500 ≤ val p.gap
+  minimum : val 12757500 ≤ val p.mass
+  first : val 6207300 ≤ val p.gap
   high : E ≤ Dual.E₁
-  price : c.L ≤ 72769
+  price : c.L ≤ 72805
   frame : Dual.Frame c E
-  cap : ∀ {x : ℚ} {rows : Layers (val p.mass)}, Pressure rows start (val p.gap) Dual.gap x → x ≤ (7568/200)
+  cap : ∀ {x : ℚ} {rows : Layers (val p.mass)}, Pressure rows start (val p.gap) Dual.gap x → x ≤ (7622/200)
 theorem sched880 : Schedule params880 Dual.first Dual.E₁ :=
   by
   refine ⟨le_rfl,le_rfl,le_rfl,by decide,Dual.frame_first,?_⟩
@@ -98,14 +98,14 @@ theorem Survey.deep (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hm : τ ≤ stopAt) (hu : P.IsPrime) (hj : P < J) : τ ≤ age N C P := by
   by_cases hb : P = ⊥
   · rw [hb]
-    exact hm.trans ((Dual.val_le.mpr (by decide : 5800000 ≤ 12791700)).trans (sd.minimum.trans ss.bottom))
+    exact hm.trans ((Dual.val_le.mpr (by decide : 5800000 ≤ 12757500)).trans (sd.minimum.trans ss.bottom))
   have h₀ := low_dim hu hb
   have h₁ := dim_strict hu hj hp.prime.ne_top
   rw [hp.size] at h₁
   rcases (show dim P = 3 ∨ dim P = 4 by omega) with he|he
   · exact le_trans (by linarith : τ ≤ start+(τ-start)) (hl.2.2.1 P hu hj he)
   apply le_trans _ (hl.2.1 P hu hj he)
-  exact hm.trans (le_trans (show stopAt ≤ start+val 6241500 by
+  exact hm.trans (le_trans (show stopAt ≤ start+val 6207300 by
     norm_num [stopAt,start,Dual.val,Dual.unit,Certificate.rat]) (add_le_add_right sd.first _))
 theorem Survey.reading (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hp : Surface J) (hl : Later N C J 1 start (val p.gap) Dual.gap (τ-start))
@@ -578,7 +578,7 @@ structure Marked (J : Ideal R) (G : Decoders) (w : K) (Γ : Finset K) : Prop whe
   reverse : Nonconstant J 4
   small : lineN J < p7000
   samples : On G w J Γ
-  input : ∃ t h, Packet G w t h ∧ 935 ≤ h ∧ h ≤ 5309 ∧ Γ ⊆ t
+  input : ∃ t h, Packet G w t h ∧ 936 ≤ h ∧ h ≤ 5331 ∧ Γ ⊆ t
 theorem Marked.nonnegative (h : Marked J G w Γ) :
     0 ≤ lineH J ∧ 0 ≤ lineR J := by
   constructor
@@ -611,14 +611,14 @@ end Pair
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Marked.scalar_price (h : Marked J G w Γ) (hf : Fibre J f)
     (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ 1001) :
-    (Γ.card : ℚ) ≤ 10273*lineH J := by
+    (Γ.card : ℚ) ≤ 10276*lineH J := by
   obtain ⟨_,_,p,hl,hh,hΓ⟩ := h.input
   exact hf.scalar_price h.size.le h.value h.samples p hl hh hΓ h.small hs
 variable {F : Type} [Field F] [Algebra (Generic 1) F] [Module.Finite (Generic 1) F]
 variable {x y : F} {e : F →ₐ[Generic 1] E}
 theorem Marked.small_price (h : Marked J G w Γ) (hf : Fibre J f)
     (hy : e y = f (MvPolynomial.X 0)) (hs : finrank (Generic 1) F ≤ 1000) :
-    (Γ.card : ℚ) ≤ 10273*lineH J := by
+    (Γ.card : ℚ) ≤ 10276*lineH J := by
   apply h.scalar_price hf
   rw [← hy,minpoly.algHom_eq _ e.injective]
   exact (minpoly.natDegree_le y).trans (hs.trans (by decide))
@@ -626,7 +626,7 @@ theorem Marked.rect_price (h : Marked J G w Γ) (hf : Fibre J f)
     (hx : e x = conjugate f w) (hy : e y = f (MvPolynomial.X 0))
     (hs : Rect.support (Generic 1) x y (Rect.breadth 9 (finrank (Generic 1) F) 1000) 1000 = ⊤) :
     let b := Rect.breadth 9 (finrank (Generic 1) F) 1000
-    (Γ.card : ℚ) ≤ 10273/1000 * (b*lineR J+1000*lineH J) := by
+    (Γ.card : ℚ) ≤ 10276/1000 * (b*lineR J+1000*lineH J) := by
   intro b
   obtain ⟨h₀,h₁⟩ := h.nonnegative
   have hb : 0 ≤ (b:ℚ)*lineR J := mul_nonneg (Nat.cast_nonneg _) h₁

@@ -145,13 +145,13 @@ theorem OnLine.columns (h : OnLine p q i j l) (a w d : ℕ) :
   exact sum_le_sum fun x _ => h.cut (OnLine.fixed p q (d*x.degree))
 
 def allowed (d L m e : ℕ) :=
-  d≤178421 ∧ e*(L+178421-d)+L≤m*178421
+  d≤178411 ∧ e*(L+178411-d)+L≤m*178411
 
 theorem allowed.mono (h : allowed d L m e) (hi : i≤L) : allowed d i m e := by
   exact ⟨h.1,(Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
     (Nat.add_le_add_right hi _) _)) hi).trans h.2⟩
 
-theorem allowed.fee (h : allowed d L m e) : e*(L+178421-d)≤m*178421 :=
+theorem allowed.fee (h : allowed d L m e) : e*(L+178411-d)≤m*178411 :=
   (Nat.le_add_right _ _).trans h.2
 
 theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
@@ -162,7 +162,7 @@ theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
 theorem OnLine.limits (h : OnLine p q i j l) (g : OnLine p q a b c)
     (hi : allowed a i m e) (hj : allowed b j m e) (hl : allowed c l m e) :
     OnLine p q (Contact.limitAt a i m e) (Contact.limitAt b j m e) (Contact.limitAt c l m e) := by
-  have he := (h.add (OnLine.fixed p q 178421)).sub g (hi.1.trans (Nat.le_add_left _ _))
+  have he := (h.add (OnLine.fixed p q 178411)).sub g (hi.1.trans (Nat.le_add_left _ _))
     (hj.1.trans (Nat.le_add_left _ _)) (hl.1.trans (Nat.le_add_left _ _))
   exact (OnLine.fixed p q _).sub (he.scale e) hi.fee hj.fee hl.fee
 
@@ -232,7 +232,7 @@ def Step.passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178421 ∧ e*(j+178421-d)+j ≤ m*178421 ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide (d≤178411 ∧ e*(j+178411-d)+j ≤ m*178411 ∧ Tests.Below b u (a+b) (w+u) n) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def usable (d b u n L : ℕ) :=
@@ -246,11 +246,11 @@ theorem Step.sound {x : Step} (h : x.passes d b u n i=true) (hi : i≤L) (hl : L
   exact ⟨_,_,_,_,_,meter_sound hm,interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hl,hb⟩
 
 def schedule (d b u n : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178421 < i)
+  | i,[] => decide ((b+u)*178411 < i)
   | i,x::xs => x.passes d b u n i && schedule d b u n (x.high+1) xs
 
 theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178421) : usable d b u n L := by
+    (hi : i≤L) (hl : L≤(b+u)*178411) : usable d b u n L := by
   induction xs generalizing i with
   | nil =>
     rw [schedule,decide_eq_true_eq] at h
@@ -262,7 +262,7 @@ theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
     exact ih h.2 (by omega)
 
 def gridTest (d b u n : ℕ) (xs : List Step) :=
-  decide (Tests.Below b u (206+b) (88+u) n) && schedule d b u n (d*b) xs
+  decide (Tests.Below b u (197+b) (84+u) n) && schedule d b u n (d*b) xs
 
 theorem grid_sound {xs : List Step} (h : gridTest d b u n xs=true) :
     Contact.GridCertificate d b u n := by

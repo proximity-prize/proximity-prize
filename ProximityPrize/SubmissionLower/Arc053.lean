@@ -10,12 +10,12 @@ set_option maxRecDepth 18000
 noncomputable section
 namespace Aster71.Tests
 open Layers Raw Census Finset Biv
-def due (u : ℕ) := if u=3 then millionBillion 10 else if u=4 then 47110000000000000 else millionBillion 47
+def due (u : ℕ) := if u=3 then millionBillion 10 else if u=4 then 47400000000000000 else millionBillion 47
 def nextTry (u : ℕ) := if u=3 then afterThree else afterFour
 def lastTry (u v : ℕ) := if u+v≤7 then lastLow else if u+v=8 then lastMiddle else lastHigh
 
-theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤22) :
-    graphI b u (due u) true ∨ Contact.GridCertificate 132005 b u (primary.price u) := by
+theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤26) :
+    graphI b u (due u) true ∨ Contact.GridCertificate 132006 b u (primary.price u) := by
   interval_cases u
   · by_cases he : b ≤ 13
     · left; interval_cases b <;> decide +kernel
@@ -30,6 +30,10 @@ theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤22) :
     · exact box3_20
     · exact box3_21
     · exact box3_22
+    · exact box3_23
+    · exact box3_24
+    · exact box3_25
+    · exact box3_26
   · by_cases he : b ≤ 16
     · left; interval_cases b <;> decide +kernel
     right
@@ -40,6 +44,10 @@ theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤22) :
     · exact box4_20
     · exact box4_21
     · exact box4_22
+    · exact box4_23
+    · exact box4_24
+    · exact box4_25
+    · exact box4_26
 
 theorem next_checked (u : ℕ) : (nextTry u).Checked := by
   unfold nextTry
@@ -76,14 +84,14 @@ theorem last_stop {b t u v : ℕ} (h : possible (lastTry u v) b t) :
 def retryI (b u : ℕ) :=
   let W := nextTry u
   decide (W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u (primary.price u) W.z ∧
-    due u + 206 + W.price (88-u) < target) &&
+    due u + 197 + W.price (84-u) < target) &&
   limits W (fun e v =>
     let V := lastTry u v
     decide (graphI e v (W.price v) true ∨
       (V.r≤b+e ∧ V.t≤u+v ∧
        Ahead b u (primary.price u) V.z ∧ Ahead e v (W.price v) V.z ∧
-       due u + due v + 206 + V.price (88-u-v) < target ∧
-       (e≤22 ∨ (v=3 ∧ e≤25)) ∧ (v≤4 ∨ primary.price v ≤ due v))))
+       due u + due v + 197 + V.price (84-u-v) < target ∧
+       e≤26 ∧ (v≤4 ∨ primary.price v ≤ due v))))
 
 theorem retry_ok {b u : ℕ} (hg : garden b u) (hu : u ≤ 4) : retryI b u = true := by
   unfold garden at hg

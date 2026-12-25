@@ -1,15 +1,3 @@
-import ProximityPrize.SubmissionLower.East00
-import ProximityPrize.SubmissionLower.East01
-import ProximityPrize.SubmissionLower.East02
-import ProximityPrize.SubmissionLower.East03
-import ProximityPrize.SubmissionLower.East04
-import ProximityPrize.SubmissionLower.East05
-import ProximityPrize.SubmissionLower.East06
-import ProximityPrize.SubmissionLower.East07
-import ProximityPrize.SubmissionLower.East08
-import ProximityPrize.SubmissionLower.East09
-import ProximityPrize.SubmissionLower.East10
-import ProximityPrize.SubmissionLower.Arc182
 import ProximityPrize.SubmissionLower.Arc120
 import ProximityPrize.SubmissionLower.Arc121
 import ProximityPrize.SubmissionLower.Arc122
@@ -52,29 +40,28 @@ import ProximityPrize.SubmissionLower.Arc158
 import ProximityPrize.SubmissionLower.Arc159
 import ProximityPrize.SubmissionLower.Arc160
 import ProximityPrize.SubmissionLower.Arc161
-import ProximityPrize.SubmissionLower.Arc162
-import ProximityPrize.SubmissionLower.Arc163
-import ProximityPrize.SubmissionLower.Arc164
-import ProximityPrize.SubmissionLower.Arc165
-import ProximityPrize.SubmissionLower.Arc166
-import ProximityPrize.SubmissionLower.Arc167
-import ProximityPrize.SubmissionLower.Arc168
-import ProximityPrize.SubmissionLower.Arc169
-import ProximityPrize.SubmissionLower.Arc170
-import ProximityPrize.SubmissionLower.Arc171
-import ProximityPrize.SubmissionLower.Arc172
-import ProximityPrize.SubmissionLower.Arc173
-import ProximityPrize.SubmissionLower.Arc174
-import ProximityPrize.SubmissionLower.Arc175
-import ProximityPrize.SubmissionLower.Arc176
-import ProximityPrize.SubmissionLower.Arc184
-import ProximityPrize.SubmissionLower.Arc185
-import ProximityPrize.SubmissionLower.Arc186
-import ProximityPrize.SubmissionLower.Arc188
-import ProximityPrize.SubmissionLower.Arc190
-import ProximityPrize.SubmissionLower.Arc192
-import ProximityPrize.SubmissionLower.Arc194
-import ProximityPrize.SubmissionLower.Arc195
+import ProximityPrize.SubmissionLower.MixedWindow42
+import ProximityPrize.SubmissionLower.MixedWindow43
+import ProximityPrize.SubmissionLower.MixedWindow44
+import ProximityPrize.SubmissionLower.MixedWindow45
+import ProximityPrize.SubmissionLower.MixedWindow46
+import ProximityPrize.SubmissionLower.MixedWindow47
+import ProximityPrize.SubmissionLower.MixedWindow48
+import ProximityPrize.SubmissionLower.MixedWindow49
+import ProximityPrize.SubmissionLower.MixedWindow50
+import ProximityPrize.SubmissionLower.ClipWindow51
+import ProximityPrize.SubmissionLower.ClipWindow52
+import ProximityPrize.SubmissionLower.ClipWindow53
+import ProximityPrize.SubmissionLower.ClipWindow54
+import ProximityPrize.SubmissionLower.ClipWindow55
+import ProximityPrize.SubmissionLower.ClipWindow56
+import ProximityPrize.SubmissionLower.ClipWindow57
+import ProximityPrize.SubmissionLower.TwinWindow58
+import ProximityPrize.SubmissionLower.TwinWindow59
+import ProximityPrize.SubmissionLower.TwinWindow60
+import ProximityPrize.SubmissionLower.TwinWindow61
+import ProximityPrize.SubmissionLower.TwinWindow62
+import ProximityPrize.SubmissionLower.TwinWindow63
 set_option Elab.async true
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -103,17 +90,17 @@ theorem common_plans {b u : ℕ} (h : core b u) : Options b u := by
     · exact Or.inl sailPlan6_2
     · exact Or.inl sailPlan6_3
     · exact Or.inl sailPlan6_4
-    · exact Or.inl sailPlan6_5
-    · exact Or.inr ⟨rfl,by decide,by decide,sailClip6,sailMix6⟩
-    · exact Or.inr ⟨rfl,by decide,by decide,sailClip7,sailMix7⟩
-    · exact Or.inr ⟨rfl,by decide,by decide,sailClip8,sailMix8⟩
-    · exact Or.inr ⟨rfl,by decide,by decide,sailClip9,sailMix9⟩
-    · exact Or.inr ⟨rfl,by decide,by decide,sailClip10,sailMix10⟩
-    · exact Or.inr ⟨rfl,by decide,by decide,sailClip11,sailMix11⟩
-    · exact Or.inr ⟨rfl,by decide,by decide,sailClip12,sailMix12⟩
-    · exact Or.inr ⟨rfl,by decide,by decide,sailClip13,sailMix13⟩
-    · exact Or.inr ⟨rfl,by decide,by decide,sailClip14,sailMix14⟩
-    · exact Or.inl sailPlan6_15
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inl sailClip5,sailMix5⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inl sailClip6,sailMix6⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inl sailClip7,sailMix7⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inl sailClip8,sailMix8⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inr ⟨sailDouble9_2,sailDouble9_3⟩,sailMix9⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inr ⟨sailDouble10_2,sailDouble10_3⟩,sailMix10⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inl sailClip11,sailMix11⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inr ⟨sailDouble12_2,sailDouble12_3⟩,sailMix12⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inl sailClip13,sailMix13⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inl sailClip14,sailMix14⟩
+    · exact Or.inr ⟨rfl,by decide,by decide,Or.inl sailClip15,sailMix15⟩
     · exact Or.inl sailPlan6_16
     · exact Or.inl sailPlan6_17
     · exact Or.inl sailPlan6_18
@@ -169,7 +156,7 @@ theorem common_plans {b u : ℕ} (h : core b u) : Options b u := by
     · exact Or.inl sailPlan8_23
     · exact Or.inl sailPlan8_24
   · have hb : 7 ≤ b := by omega
-    have hc : b ≤ 24 := by omega
+    have hc : b ≤ 25 := by omega
     interval_cases b
     · exact Or.inl sailPlan9_7
     · exact Or.inl sailPlan9_8
@@ -189,13 +176,15 @@ theorem common_plans {b u : ℕ} (h : core b u) : Options b u := by
     · exact Or.inl sailPlan9_22
     · exact Or.inl sailPlan9_23
     · exact Or.inl sailPlan9_24
-  · have hb : 15 ≤ b := by omega
-    have hc : b ≤ 18 := by omega
+    · exact Or.inl sailPlan9_25
+  · have hb : 16 ≤ b := by omega
+    have hc : b ≤ 20 := by omega
     interval_cases b
-    · exact Or.inl sailPlan10_15
     · exact Or.inl sailPlan10_16
     · exact Or.inl sailPlan10_17
     · exact Or.inl sailPlan10_18
+    · exact Or.inl sailPlan10_19
+    · exact Or.inl sailPlan10_20
 
 end Aster71.Swell
 /- AsterCoastClosure71 -/
@@ -233,8 +222,8 @@ theorem Trace.halt (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   refine τ.options g hh hu ?_ (common_plans hh.band)
   intro hp
   let d := 131071+D.natDegree
-  have hd : d≤132005 := (Nat.add_le_add_left τ.short 131071)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178421 := by
+  have hd : d≤132006 := (Nat.add_le_add_left τ.short 131071)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178411 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
@@ -282,7 +271,7 @@ variable {B V : Polynomial K} {F : Decoders} {w₀ : K}
 
 theorem exact_trace [IsAlgClosed k] (ρ : K →+* k)
     (h : Chord fam.r fam.g fam.labels B V F a w₀)
-    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+934) :
+    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+935) :
     ∃ D : Polynomial k,D.natDegree=B.natDegree-a ∧ Trace ρ fam D (axis ρ F V w₀) := by
   have ht : B.natDegree-a ≤ (B.map ρ).natDegree := by
     rw [Polynomial.natDegree_map]

@@ -90,10 +90,10 @@ def baseFee (m b c d : ℕ) :=
   let f := 36-(c+d)
   let r := min (23-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  clippedRamp m (182-(b+c+d)) r f u
+  clippedRamp m (174-(b+c+d)) r f u
 
 theorem base_eq (m b c d : ℕ) :
-    baseFee m b c d = ∑ i ∈ range (182-(b+c+d)),Tickets.Joint.fee 84 23 36 m i b c d := by
+    baseFee m b c d = ∑ i ∈ range (174-(b+c+d)),Tickets.Joint.fee 84 23 36 m i b c d := by
   dsimp only [baseFee]
   rw [clipped_eq _ _ _ _ _ (min_le_right ..)]
   refine sum_congr rfl fun i _ => ?_

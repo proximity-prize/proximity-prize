@@ -230,24 +230,24 @@ theorem Station.cubic_bill (A : Station 2 2 e) (D h : ℕ) :
       simp only [fee₁,orders,extra,width,charge,power,hs,ite_true]
       decide
     rw [h₀,h₁,ite_eq_right (by decide),add_zero]
-theorem cubic_slack {e b D f : ℕ} (he : 42614129160 ≤ e) (hb : 935 ≤ b)
+theorem cubic_slack {e b D f : ℕ} (he : 42614129160 ≤ e) (hb : 936 ≤ b)
     (hd : D ≤ 131071 + b) (hf : f ≤ 262144) :
     262144*(192*(27*e+1)+252*e) + f*(7569*e+285) +
       (Pole.size 41 (27*e) 1 b + Pole.size 41 (27*e) p b) + (27*e+1)*(D*861) <
-      (27*e+1)*(42*(41*b+41*b+(178421*23+f*6))) := by
+      (27*e+1)*(42*(41*b+41*b+(178411*23+f*6))) := by
   rw [size41,size41]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
   have hfe := Nat.mul_le_mul_right e hf
-  have hbe := Nat.mul_le_mul_left (b-935) he
+  have hbe := Nat.mul_le_mul_left (b-936) he
   rw [Nat.mul_sub_right_distrib,Nat.mul_sub_right_distrib] at hbe
   have hm₁ := Nat.mul_le_mul_right 42614129160 hb
   have hm₂ := Nat.mul_le_mul_right e hb
-  have hprod : b*42614129160 + 935*e ≤ b*e + 935*42614129160 := by omega
+  have hprod : b*42614129160 + 936*e ≤ b*e + 936*42614129160 := by omega
   linarith only [hd,hde,hf,hfe,hprod,he,hb]
-def budgetHeight (b f : ℕ) := 41*b+41*b+(178421*23+f*6)
+def budgetHeight (b f : ℕ) := 41*b+41*b+(178411*23+f*6)
 theorem cubic_budget (A : I → Station 2 2 e) {b D : ℕ} (he : 42614129160 ≤ e)
-    (hb : 935 ≤ b) (hd : D ≤ 131071 + b) :
+    (hb : 936 ≤ b) (hd : D ≤ 131071 + b) :
     (∑ i, (A i).bill 41 (27*e) D (budgetHeight b (residue A)) 23 6) +
       (Pole.size 41 (27*e) 1 b + Pole.size 41 (27*e) p b) <
       finrank L (Series 41 (27*e) D (budgetHeight b (residue A))) := by
@@ -286,7 +286,7 @@ theorem Input.cubic_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     Γ.card ≤ 9639*e+41 := by
   have hinj : Function.Injective (fun i => (A i).x) := by
     exact (fun i j hij => anch_injective ((hx i).symm.trans (hij.trans (hx j))))
-  have hb : 935 ≤ B.natDegree := by
+  have hb : 936 ≤ B.natDegree := by
     have := h.lower
     omega
   obtain ⟨P,R,hP,hR,hpr,hu,hv,hz⟩ := posts h
@@ -295,7 +295,7 @@ theorem Input.cubic_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   let D := 131071 + B.natDegree - a
   let L₀ := budgetHeight B.natDegree (residue A)
   obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation_poles P R A hinj hp hr hpr 41 (27*e) D 23 6
-    178421 L₀ (by rw [hP,hR]; exact le_rfl)
+    178411 L₀ (by rw [hP,hR]; exact le_rfl)
     (by rw [hP,hR]; exact cubic_budget A he hb (Nat.sub_le ..))
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'

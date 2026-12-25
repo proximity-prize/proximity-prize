@@ -130,7 +130,7 @@ theorem graph_countC [CharP E 2130706433]
     (hs : s ≤ 17) (hv : 0 < v₀) (hv' : v₀ ≤ 4) (ht : Clipped.endWeight R ≤ 1) (hmix : pderiv 2 (pderiv 3 R)=0) (hy : y ≤ s+1) (hw : v₀ ≤ s)
     (hd : pderiv 3 R ≠ 0) (hshort : ShortEq k R)
     (h₁ : firstCost s v₀ ≤ e) :
-    (T.card:ℚ) ≤ 560660000000000*e + a₀*mixed B₀.a B₀.b y (↑(v₀+2:ℕ)) y (↑(v₀+2:ℕ)) := by
+    (T.card:ℚ) ≤ 563950000000000*e + a₀*mixed B₀.a B₀.b y (↑(v₀+2:ℕ)) y (↑(v₀+2:ℕ)) := by
   obtain ⟨G,rfl,hb⟩ := graph_decompC hm.law hv ht hmix hw hy
   let p := fun z => eval (j₀ z) (pderiv 3 G.law) = 0
   have hh : ∀ z ∈ T.filter (fun z => ¬p z),eval (j₀ z) G.law = 0 := by
@@ -183,7 +183,7 @@ include h
 theorem graph_countC (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 4) (ht : Clipped.endWeight H ≤ 1) (hmix : pderiv 2 (pderiv 3 H)=0) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A) :
-    (T.card:ℚ) ≤ 560660000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 563950000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
   rw [discard,←hg.convert]
@@ -197,10 +197,10 @@ end Aster71.Layers
 namespace Aster71.Tests
 open Layers Raw Census
 
-theorem sixth_cost {b : ℕ} (hl : 6≤b) (hu : b≤14) :
-    560660000000000*firstCost (↑(b-1:ℕ)) 4 + discard b 6 ≤ income b 6 := by
-  have h : 560660000000000*180*(6*(b-1)*4^2)+fee b 6 b 6 ≤
-      720*income b 6+560660000000000*180*(3*4^3) := by
+theorem sixth_cost {b : ℕ} (hl : 5≤b) (hu : b≤15) :
+    563950000000000*firstCost (↑(b-1:ℕ)) 4 + discard b 6 ≤ income b 6 := by
+  have h : 563950000000000*180*(6*(b-1)*4^2)+fee b 6 b 6 ≤
+      720*income b 6+563950000000000*180*(3*4^3) := by
     interval_cases b <;> decide +kernel
   have hh := graph_cleared h
   push_cast at hh

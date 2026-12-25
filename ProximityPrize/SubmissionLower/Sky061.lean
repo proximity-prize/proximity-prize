@@ -227,7 +227,7 @@ theorem collapse (v : ℚ → Ideal R → ℚ) :
   rw [(mem_filter.mp hi).2]
 theorem side (ss : Survey N G C E p tab) (hd : Designed p) (l : Pane)
     (hf : Focus N l.π fourSlots (rest l.o limits) (unitC C) 4 tab) :
-    (∑ P ∈ O₀, ratedH l E P) ≤ 1700 := by
+    (∑ P ∈ O₀, ratedH l E P) ≤ 1500 := by
   let A₀ := O₀.filter (fun P => P ≠ ⊥)
   have h₁ : ∀ P ∈ A₀, P ∈ O₀ ∧ P ≠ ⊥ := fun _ h => mem_filter.mp h
   have h₂ := ss.aggregate hd l hf (U₀:=A₀) (M:=id) (ax:=isAxis) (t:=activeTime N C)
@@ -238,13 +238,13 @@ theorem side (ss : Survey N G C E p tab) (hd : Designed p) (l : Pane)
   simpa only [A₀,id_eq,sum_filter,ite_not,ratedH] using h₂
 theorem fees (ss : Survey N G C E p tab) (hd : Designed p) (sd : Schedule p c E) :
     (∑ P ∈ O₀, (directFee E P + ∑ i ∈ mine I₀ owner P, kidLoss (activeTime N C P) i))
-      ≤ 245/100*Census.scale := by
+      ≤ 256/100*Census.scale := by
   rw [sum_add_distrib,q.collapse kidLoss]
   have h₁ := allowance_sum (q.side ss hd firstPane ss.left) (q.side ss hd secondPane ss.right)
   exact (add_le_add h₁ (q.parts.loss ss sd)).trans (by norm_num [Census.scale])
 theorem retain (ss : Survey N G C E p tab) (hd : Designed p) (sd : Schedule p c E) :
     (∑ P ∈ O₀, ((bag P).card:ℚ)) ≤
-      (∑ P ∈ O₀, (row N C E bag I₀ owner P).N)*Census.scale + 245/100*Census.scale := by
+      (∑ P ∈ O₀, (row N C E bag I₀ owner P).N)*Census.scale + 256/100*Census.scale := by
   apply le_trans _ (add_le_add le_rfl (q.fees ss hd sd))
   rw [Finset.sum_mul,←sum_add_distrib]
   exact sum_le_sum fun _ _ => retained_cover _ _
@@ -298,7 +298,7 @@ theorem assemble (ss : Survey N G C E p tab) (hd : Designed p) (sd : Schedule p 
     (hq : Pressure tab start (val p.gap) Dual.gap
       ((∑ i ∈ I₀, kidPay E (activeTime N C (owner i)) i) + extra))
     (hc : (Γ.card:ℚ) ≤ (∑ P ∈ O₀, ((bag P).card:ℚ)) + extra*Census.scale + cost)
-    {loss : ℚ} (hl : 245/100*Census.scale+cost ≤ loss) :
+    {loss : ℚ} (hl : 256/100*Census.scale+cost ≤ loss) :
     Accounted N C E p tab c D₁ Γ loss := by
   let _ : Nonempty Entry := ⟨row N C E bag I₀ owner ⊥⟩
   have hget := fun P hP => (q.rows P hP).certify ss sd pk ht hd (q.invoice hs ss.scale.large hP) hp
@@ -778,7 +778,7 @@ theorem finish (ss : Survey N G C E p tab) (hd : Designed p) (sd : Schedule p c 
     (hs : StaticPrices p.G g w₀ Γ) (hp : ParentPrices c D₁ E g w₀ Γ h) (hx : 0 ≤ extra)
     (hq : Pressure tab start (val p.gap) Dual.gap (price N C E Δ cut + extra))
     (hc : (Γ.card:ℚ) ≤ Δ.card + extra*Census.scale + cost)
-    {loss : ℚ} (hl : 245/100*Census.scale+cost ≤ loss) :
+    {loss : ℚ} (hl : 256/100*Census.scale+cost ≤ loss) :
     Accounted N C E p tab c D₁ Γ loss := by
   refine q.roster.assemble ss hd sd pk ht hh hs hp hx hq ?_ hl
   rwa [fiber_sum (I₀:=sponsors N C Δ cut) Δ (home N C cut) (fun v hv => mem_insert_of_mem (mem_image_of_mem _ hv))]
@@ -836,8 +836,8 @@ theorem full_simplex (a : ℕ) (ha : a ≤ 14448) : standard (Fin 5) Ω ^ a ≤ 
   refine ⟨by omega, by omega,?_⟩
   intro i
   fin_cases i
-  · change m 3 ≤ 2816007+1;omega
-  change m 4 ≤ 198007+1;omega
+  · change m 3 ≤ 3039999+1;omega
+  change m 4 ≤ 219999+1;omega
 theorem degree_power_sub {a : ℕ} (P : Ideal R) (h : standard (Fin 5) Ω ^ a ≤ wideBox) :
     (a:ℚ)^dim P*deg P (standard (Fin 5) Ω) ≤ deg P wideBox := by
   rw [←deg_pow (standard_good _ _)]

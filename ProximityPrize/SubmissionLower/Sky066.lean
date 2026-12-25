@@ -49,7 +49,7 @@ def small (k : ℕ) := sites*d.F + k*d.p
 def Safe : Prop :=
   4 ≤ d.B ∧ d.B ≤ 200 ∧ 1 ≤ d.w ∧ 1 ≤ d.s ∧ 5 ≤ d.u ∧ d.jet ≤ 450 ∧
   d.f+d.e+d.F+d.p ≤ 10000000 ∧
-  (10000+89000*(d.jet-1))*(d.s+d.w)+10000*d.dropped ≤ 10000*319970
+  (10000+89000*(d.jet-1))*(d.s+d.w)+10000*d.dropped ≤ 10000*339970
 def Match : Prop :=
   cols d.B d.w = d.C ∧ weights d.B d.w = d.H ∧
   cols (d.B-4) (d.w-1) = d.c ∧ weights (d.B-4) (d.w-1) = d.t ∧
@@ -63,7 +63,7 @@ def Budget (r a b k x δ h : ℕ) : Prop :=
   d.s*(d.C*h) + r*(d.small k + d₀*d.t + d.c*(4*d₀+x+δ))
 def Valid : Prop :=
   ∀ (a b k x δ h : ℕ),
-    d.lo ≤ k → k ≤ d.hi → a ≤ sites → a+k ≤ 214794+d.μ+x →
+    d.lo ≤ k → k ≤ d.hi → a ≤ sites → a+k ≤ 214804+d.μ+x →
     b ≤ x+δ → a+k+2*b ≤ d₀+3*x+2*δ → x ≤ 131073+k →
     (δ = 0 ∨ x = 131073+k) → d.m*target+d.u*k ≤ h+d.u*d.μ →
     d₀*d.B+x ≤ h ∧ d.Budget d.s a b k x δ h ∧ d.Budget (d.s-1) a b k x δ h
@@ -155,9 +155,9 @@ theorem fee_small (hm : d.Match) {q : I → ℕ} (hq : ∀ i, q i ≤ 5) :
   simp only [small,cnt,Scheme.subFee,plan,boost]
   exact d.fee_generic (by rw [IRSProfile.card_index]) hm hq
 theorem trim {a b k H μ : ℕ} (ha : a ≤ sites) (hb : b ≤ sites)
-    (hc : a+k ≤ 214794+μ+H) (hd : a+k+b+b ≤ d₀+3*H) (hf : b ≤ H) :
+    (hc : a+k ≤ 214804+μ+H) (hd : a+k+b+b ≤ d₀+3*H) (hf : b ≤ H) :
     ∃ x δ : ℕ, x+δ ≤ H ∧ δ ≤ d₀ ∧
-      a+k ≤ 214794+μ+x ∧ b ≤ x+δ ∧ a+k+2*b ≤ d₀+3*x+2*δ ∧ x ≤ 131073+k ∧
+      a+k ≤ 214804+μ+x ∧ b ≤ x+δ ∧ a+k+2*b ≤ d₀+3*x+2*δ ∧ x ≤ 131073+k ∧
       (δ = 0 ∨ x = 131073+k) := by
   unfold sites d₀ at *
   by_cases he : H ≤ 131073+k
@@ -217,10 +217,10 @@ theorem combine {s E e L M F G B : ℕ} (hs : 1 ≤ s) (hE : 2130706434 ≤ E)
   zify [hs,h₂,he] at h₅ h₆ h₃ h₄ ⊢
   linarith only [h₃,h₄,h₅,h₆]
 theorem rate {E n s w m D R : ℕ} (hE : 2130706434 ≤ E) (hn : n ≤ 450)
-    (hc : (10000+89000*(n-1))*(s+w)+10000*m ≤ 10000*319970)
+    (hc : (10000+89000*(n-1))*(s+w)+10000*m ≤ 10000*339970)
     (hd : D ≤ m*E)
     (hr : 10000*R ≤ 10000*n + 10000*(s*E+w*E+n) + 89000*(n-1)*(s*E+w*E+n)) :
-    D+R ≤ 319972*E := by
+    D+R ≤ 339972*E := by
   have hl := Nat.mul_le_mul_right E hc
   have hx := Nat.mul_le_mul
     (show 10000+89000*(n-1) ≤ 10000+89000*450 by omega) hn
@@ -229,7 +229,7 @@ theorem rebate (a b : ℕ) : a ≤ a-b+b := by omega
 theorem budget {q : I → ℕ} {E e H : ℕ} (hs : d.Safe) (hm : d.Match) (hv : d.Valid)
     (hq : ∀ i, q i ≤ 5) (hl : d.lo ≤ cnt q 5) (hh : cnt q 5 ≤ d.hi)
     (hE : 2130706434 ≤ E) (he : e ≤ E) (hH : 4*d₀ ≤ H)
-    (hc : cnt q 3+cnt q 5 ≤ 214794+d.μ+(H-4*d₀))
+    (hc : cnt q 3+cnt q 5 ≤ 214804+d.μ+(H-4*d₀))
     (ha : cnt q 3+cnt q 5+cnt q 4+cnt q 4 ≤ d₀+3*(H-4*d₀))
     (hb : cnt q 4 ≤ H-4*d₀) :
     let h := d.depth (cnt q 5)
@@ -283,7 +283,7 @@ theorem discard (hh : Exact A P q) (hi : Irreducible P) (hu : jdeg P ≤ 4)
 theorem simple (hs : d.Safe) {D : ℕ} (hd : D ≤ d.dropped*E) (hE : 2130706434 ≤ E)
     (hg : GridData A f Γ) (hn : P ≠ 0) (hv : degreeOf 1 P = 0)
     (hu : jdeg P ≤ 2) (he : degreeOf 3 P ≤ E) (hf : Solves f Γ P) :
-    D + Γ.card ≤ 319972*E := by
+    D + Γ.card ≤ 339972*E := by
   refine rate hE hs.2.2.2.2.2.1 hs.2.2.2.2.2.2.2 hd ?_
   have hn' : 2 ≤ d.jet := by
     have := hs.1
@@ -304,7 +304,7 @@ theorem retained (hs : d.Safe) (hm : d.Match) (hv' : d.Valid)
     (hf : Solves f Γ P) (ha : cnt q 3+cnt q 5+cnt q 4+cnt q 4 ≤ d₀+3*(ht P-4*d₀))
     (ht : ∀ z ∈ Γ, lost₄ A (f z) (label z) q ≤ d.μ)
     {D : ℕ} (hd : D ≤ d.dropped*E) :
-    D + Γ.card ≤ 319972*E := by
+    D + Γ.card ≤ 339972*E := by
   have hs' : degreeOf 3 (tip P) ≤ E :=
     (degreeOf_pderiv_le ..).trans ((degreeOf_pderiv_le ..).trans ((slope_seed P).trans (by omega)))
   by_cases h₁ : Solves f Γ (crown P)
@@ -333,7 +333,7 @@ theorem price (hs : d.Safe) (hm : d.Match) (hv' : d.Valid)
     (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (hf : Solves f Γ P) (ha : cnt q 3+cnt q 5+cnt q 4+cnt q 4 ≤ d₀+3*(ht P-4*d₀)) :
-    Γ.card ≤ 319972*E := by
+    Γ.card ≤ 339972*E := by
   let Δ := Γ.filter fun z => ¬d.μ < lost₄ A (f z) (label z) q
   have hΔ : Δ ⊆ Γ := filter_subset ..
   have ht : ∀ z ∈ Δ, lost₄ A (f z) (label z) q ≤ d.μ :=
@@ -363,7 +363,7 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Axis
-def panelOne : Plate := ⟨97,28,72,5,171,1,0,500,2436,134183,2254,119112,54691,8798,50043,1578,1552,6363⟩
+def panelOne : Plate := ⟨97,28,72,5,183,1,0,500,2436,134183,2254,119112,54691,8798,50043,1578,1552,6363⟩
 theorem panelOne_safe : panelOne.Safe := by unfold Plate.Safe; decide +kernel
 theorem panelOne_match : panelOne.Match := by unfold Plate.Match; decide +kernel
 theorem panelOne_valid : panelOne.Valid := by
@@ -397,7 +397,7 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Axis
-def panelTwo : Plate := ⟨98,28,72,110,157,4,1200,5239,2465,137025,2282,121744,54693,256912,50047,1580,1553,235256⟩
+def panelTwo : Plate := ⟨98,28,72,110,180,1,1200,5239,2465,137025,2282,121744,54693,256912,50047,1580,1553,235256⟩
 theorem panelTwo_safe : panelTwo.Safe := by unfold Plate.Safe; decide +kernel
 theorem panelTwo_match : panelTwo.Match := by unfold Plate.Match; decide +kernel
 theorem panelTwo_valid : panelTwo.Valid := by
@@ -533,14 +533,14 @@ theorem GridData.ordered (hg : GridData A f Γ) (hi : Irreducible P)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
     (hf : Solves f Γ P) (hq : ∀ i, q i ≤ 5) (hh : Exact A P q)
     (ha : cnt q 3+cnt q 5+cnt q 4+cnt q 4 ≤ d₀+3*(ht P-4*d₀)) :
-    Γ.card ≤ 319972*E := by
+    Γ.card ≤ 339972*E := by
   obtain ⟨d,hs,hm,hy,hl,hk⟩ := Axis.choose (cnt_le q 5)
   exact d.price hs hm hy hq hl hk hE he hg hh hi hu hv hb hf ha
 theorem GridData.nonaffine (hg : GridData A f Γ) (hi : Irreducible P)
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
     (hf : Solves f Γ P) {a b c : L} (hn : triangle P a b c ≠ 0) :
-    Γ.card ≤ 319972*E := by
+    Γ.card ≤ 339972*E := by
   obtain ⟨q,hq,hh⟩ := exists_profile₄ A hi hu.le hv
   exact hg.ordered hi hu hv hb he hE hf hq hh (triangle_bound hh hg.injective hu.le hv.le hn)
 end Pressure

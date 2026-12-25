@@ -373,15 +373,15 @@ theorem sharp_fee {q : I → ℕ} (hq : ∀ i, q i ≤ 5) :
 theorem sharp_bound {q : I → ℕ} {E e H : ℕ} (hE : 2130706434 ≤ E) (he : e ≤ E)
     (hq : ∀ i, q i ≤ 5) (hh : 4*d₀ ≤ H)
     (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      204811*1476 + 2052*min (H-4*d₀) 274475) :
+      204713*1476 + 2052*min (H-4*d₀) 273725) :
     (122*E-e)*layers (plan.B-4) (plan.w-1) (depth-H) + (122*E+plan.B)*plan.fullFee <
       122*E*layers plan.B plan.w depth + (122*E-e-plan.B)*plan.subFee q := by
-  let x := min (H-4*d₀) 274475
+  let x := min (H-4*d₀) 273725
   have hd := depth_linear (x := x) (min_le_right ..)
   have ht : layers 96 23 (depth-H) ≤ layers 96 23 (depth-(4*d₀+x)) :=
     layers_mono (Nat.sub_le_sub_left (by unfold x; omega) _)
   have ht' := sharp_fee hq
-  change _ ≤ 204811*1476 + 2052*x at hc
+  change _ ≤ 204713*1476 + 2052*x at hc
   rw [total_fee,show plan.B = 100 by rfl,show plan.w = 24 by rfl,depth_large,
     show 100-4=96 by decide,show 24-1=23 by decide]
   exact comparison hE he (ht.trans (by omega)) (by omega)
@@ -393,7 +393,7 @@ theorem GridData.wide_sharp {A : I → Frame} {f : K → Polynomial L} {Γ : Fin
     (hE : 2130706434 ≤ E) (he : degreeOf 3 P ≤ E)
     (hq : ∀ i, q i ≤ 5)
     (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      204811*1476 + 2052*min (ht P-4*d₀) 274475) :
+      204713*1476 + 2052*min (ht P-4*d₀) 273725) :
     Γ.card ≤ 222344*E := by
   have h := hg.reach hi hu hv hh hz he (p := Wide.plan) (by exact ⟨by decide,by decide⟩)
     (by decide) (fun z hz => Wide.floor (hg.hits z hz))
@@ -423,12 +423,12 @@ variable {A : I → Frame} {P : Panel} {q : I → ℕ} {f : K → Polynomial L}
     {Γ : Finset K} {E : ℕ}
 theorem bias_cut {a b k x : ℕ} (hk : k ≤ b) (hb : b ≤ x)
     (ht : d₀ + 3*x < a+k+b+b) (hs : 3*a + 5*b + k ≤ 4*d₀ + 5*x) :
-    a*1476+b*1452+k*1428 ≤ 204811*1476 + 2052*min x 274475 := by
+    a*1476+b*1452+k*1428 ≤ 204713*1476 + 2052*min x 273725 := by
   unfold d₀ at *
   omega
-theorem index_cut {a b k x : ℕ} (ha : a ≤ sites) (hk : k ≤ b) (hb : b ≤ 6077)
+theorem index_cut {a b k x : ℕ} (ha : a ≤ sites) (hk : k ≤ b) (hb : b ≤ 5902)
     (hs : 2*a + b + 2*k ≤ 3*d₀ + 3*x) :
-    a*1476+b*1452+k*1428 ≤ 204811*1476 + 2052*min x 274475 := by
+    a*1476+b*1452+k*1428 ≤ 204713*1476 + 2052*min x 273725 := by
   unfold sites d₀ at *
   omega
 theorem index_or_price (hg : GridData A f Γ) (hi : Irreducible P)
@@ -436,8 +436,8 @@ theorem index_or_price (hg : GridData A f Γ) (hi : Irreducible P)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
     (hf : Solves f Γ P) (hq : ∀ i, q i ≤ 5) (hh : Exact A P q)
     (ht : d₀ + 3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4) :
-    Γ.card ≤ 319972*E ∨
-      (6077 < cnt q 4 ∧ cnt q 4 ≤ Pressure.ht P-4*d₀ ∧
+    Γ.card ≤ 339972*E ∨
+      (5902 < cnt q 4 ∧ cnt q 4 ≤ Pressure.ht P-4*d₀ ∧
         2*cnt q 3 + cnt q 4 + 2*cnt q 5 ≤ 3*d₀ + 3*(Pressure.ht P-4*d₀) ∧
         ∃ (z : L) (W : Root P z), W.I₀ ≠ 0) := by
   rcases choose_label hg hE (show degreeOf 3 P ≤ E by omega) hu.le hv hb hi with hs|⟨z,hz,hn⟩
@@ -449,14 +449,14 @@ theorem index_or_price (hg : GridData A f Γ) (hi : Irreducible P)
       (show 4 ≤ 5 by decide).trans (mem_filter.mp hil).2⟩
   have hd := crown_cap hh hg.injective (f := 0) (by simp) hz hu.le hv.le
   have hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      204811*1476+2052*min (Pressure.ht P-4*d₀) 274475 → Γ.card ≤ 319972*E :=
+      204713*1476+2052*min (Pressure.ht P-4*d₀) 273725 → Γ.card ≤ 339972*E :=
     fun h => (hg.wide_sharp hi hu hv hh hf hE (by omega) hq h).trans
       (Nat.mul_le_mul_right _ (by decide))
   by_cases hi₀ : W.I₀ = 0
   · have hne := hn.resolve_left (not_not.mpr (W.slope_annihilate hu.le hv.le hi₀))
     exact Or.inl (hc (bias_cut hk hd ht (W.bias_index hh hg.injective hu hv.le hi₀ hne)))
   have hi' := W.index hh hg.injective hu hv.le hi₀
-  by_cases hx : cnt q 4 ≤ 6077
+  by_cases hx : cnt q 4 ≤ 5902
   · exact Or.inl (hc (index_cut (cnt_le ..) hk hx hi'))
   exact Or.inr ⟨Nat.lt_of_not_ge hx,hd,hi',z,W,hi₀⟩
 end Axis
@@ -854,9 +854,9 @@ theorem fixed_cap (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   omega
 theorem moving_cut {m n k x : ℕ}
     (hh : m+k+n ≤ d₀+B.natDegree+a+2*x)
-    (he : 1476*(B.natDegree+a)+900*x ≤ 1476*73740 + 24*n + 48*k)
+    (he : 1476*(B.natDegree+a)+900*x ≤ 1476*73642 + 24*n + 48*k)
     (hn : n ≤ sites) (hk : k ≤ sites) :
-    m*1476+n*1452+k*1428 ≤ 204811*1476 + 2052*min x 274475 := by
+    m*1476+n*1452+k*1428 ≤ 204713*1476 + 2052*min x 273725 := by
   unfold d₀ sites at *
   omega
 end Axis
@@ -1159,7 +1159,7 @@ namespace Pressure
 namespace Axis
 namespace Forced
 open Plate
-def rack : Plate := ⟨129,30,93,66,122,180,6077,262144,3565,255440,3345,232190,101711,209684,94550,2295,2265,192950⟩
+def rack : Plate := ⟨129,30,93,66,122,180,5902,262144,3565,255440,3345,232190,101711,209684,94550,2295,2265,192950⟩
 def extra (d : Plate) :=
   area (d.B-4) (d.w-1) (d.m+d.u-4) + d.v + d.y = d.F+d.p+d.c ∧
     d.f+d.e+d.F+d.p+d.c ≤ 10000000

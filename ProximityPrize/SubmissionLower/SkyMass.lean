@@ -8,6 +8,238 @@ set_option Elab.async true
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasDonor71 -/
+/-! Improve the Pluecker loss in the rank estimate by translating the
+threshold in the dual bound. The displacement can be chosen after computing
+the ordinary table. No new table of polynomial sums is needed. -/
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 18000
+noncomputable section
+namespace Koala7054.Columns.Offset
+open Finset Koala7000.TriNodeRank Koala7000.Plucker
+open scoped BigOperators
+variable {D w q k j : ℕ}
+def due (D w q k j : ℕ) (i : ℕ × ℕ) : ℤ :=
+    ((q:ℤ) - ((k-(w-j):ℕ):ℤ)) * (saving D w q k i : ℤ) +
+      ((k-(w-j)-q:ℕ):ℤ) * (activeCol D w k i : ℤ)
+lemma front (j : ℕ) {i : ℕ × ℕ} (hq : q ≤ D) (hi : i ∈ layer q w) :
+    ∑ k ∈ range (w+(D+w)), ((q:ℤ) - ((k-(w-j):ℕ):ℤ)) * (saving D w q k i : ℤ) =
+      (q:ℤ)*q - ((∑ k ∈ range (w+(D+w)-depth i), ((k-(w-j):ℕ):ℤ)) -
+        ∑ k ∈ range (w+(D+w)-depth i-q), ((k-(w-j):ℕ):ℤ)) := by
+  have hi' : depth i ≤ w := (layer_mem.mp hi).2.2
+  have he :
+      ((range (w+(D+w))).filter (fun k => k + depth i < w+(D+w) ∧ w+(D+w) ≤ k+depth i+q)) =
+        Ico (w+(D+w)-depth i-q) (w+(D+w)-depth i) := by
+    ext k
+    simp only [Finset.mem_filter,Finset.mem_range,Finset.mem_Ico];omega
+  simp only [saving,apply_ite Nat.cast,Nat.cast_one,Nat.cast_zero,mul_ite,mul_one,mul_zero,
+    ←Finset.sum_filter,he]
+  rw [Finset.sum_sub_distrib,sum_const,Finset.sum_Ico_eq_sub _ (by omega)]
+  rw [Nat.card_Ico,show w+(D+w)-depth i - (w+(D+w)-depth i-q) = q by omega]
+  simp
+lemma back (j : ℕ) (i : ℕ × ℕ) :
+    (∑ k ∈ range (w+(D+w)), ((k-(w-j)-q:ℕ):ℤ) * (activeCol D w k i : ℤ)) ≤
+      ∑ k ∈ range (w+(D+w)-depth i), ((k-(w-j+q):ℕ):ℤ) := by
+  have he : (range (w+(D+w))).filter (fun k => k+depth i < w+(D+w)) =
+      range (w+(D+w)-depth i) := by
+    ext k
+    simp only [mem_filter,mem_range];omega
+  rw [←he,sum_filter]
+  refine sum_le_sum fun k _ => ?_
+  unfold activeCol
+  rw [Nat.sub_sub]
+  by_cases h : k+depth i < w+(D+w)
+  · rw [ite_eq_left h]
+    split
+    · simp
+    simp
+  simp only [h,and_false,ite_false,Nat.cast_zero,mul_zero,le_refl]
+
+def correction (D w j q r : ℕ) : ℤ :=
+  j*((2:ℤ)*(2*q+r-D-w)+1-j)
+
+lemma payment {i : ℕ × ℕ} (hj : j ≤ w) (hq : q ≤ D) (hi : i ∈ layer q w) :
+    2 * (∑ k ∈ range (w+(D+w)), due D w q k j i) ≤
+      price D w q (depth i) - correction D w j q (depth i) := by
+  have hr : depth i ≤ w := (layer_mem.mp hi).2.2
+  unfold due price correction
+  rw [Finset.sum_add_distrib,front j hq hi]
+  refine (mul_le_mul_of_nonneg_left (add_le_add_right (back (D:=D) (w:=w) (q:=q) j i) _)
+    (by decide : (0:ℤ) ≤ 2)).trans_eq ?_
+  rw [mul_add,mul_sub,mul_sub,tail_sum,tail_sum,tail_sum]
+  have h1 : ((w+(D+w)-depth i-(w-j) : ℕ):ℤ) = (D:ℤ)+w-depth i+j := by omega
+  have h2 : ((w+(D+w)-depth i-q-(w-j) : ℕ):ℤ) = (D:ℤ)+w-depth i-q+j := by omega
+  have h3 : ((w+(D+w)-depth i-(w-j+q) : ℕ):ℤ) = (D:ℤ)+w-depth i-q+j := by omega
+  rw [h1,h2,h3]
+  ring
+
+lemma total (D w j : ℕ) :
+    (∑ q ∈ range (D+1), ∑ i ∈ layer q w, correction D w j q (depth i)) =
+    (j:ℤ) * (4*triDegreeSum D w w (w/2) + 2*triIndexSum D w w (w/2) +
+      (1-(j:ℤ)-2*D-2*w)*triCount D w w (w/2)) := by
+  simp only [triDegreeSum,triCount,triIndexSum,Nat.cast_sum,Nat.cast_mul,
+    ←layer_depth,←layer_card,Finset.mul_sum,←Finset.sum_add_distrib]
+  refine sum_congr rfl fun q _ => ?_
+  rw [show (fun i => correction D w j q (depth i)) =
+    (fun i => (j:ℤ)*(4*q+1-j-2*D-2*w)+2*j*depth i) from
+      funext fun i => by unfold correction;ring]
+  rw [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,←Finset.mul_sum,←Finset.mul_sum]
+  ring
+
+variable {H a b : ℕ}
+-- A lower sum for a power on the decreasing part of the support.
+lemma dropSum (N d n m C : ℕ) (hd : N ≤ d*n) (hm : 0 < m)
+    (step : ∀ x : ℕ, (x:ℤ)^m - ((x-d:ℕ):ℤ)^m ≤ (C:ℤ)*x^(m-1)) :
+    (N:ℤ)^m ≤ C*∑ i ∈ range n, ((N-d*i:ℕ):ℤ)^(m-1) := by
+  let f (i : ℕ) := ((N-d*i:ℕ):ℤ)^m
+  have h : (N:ℤ)^m = ∑ i ∈ range n, (f i - f (i+1)) := by
+    rw [sum_range_sub']
+    simp [f,Nat.sub_eq_zero_of_le hd,hm.ne']
+  rw [h,Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  unfold f
+  rw [Nat.mul_succ,←Nat.sub_sub]
+  exact step _
+
+lemma sumSq (n u : ℕ) (h : n ≤ u) :
+    (n:ℤ)^3 ≤ 3*∑ q ∈ range u, ((n-q:ℕ):ℤ)^2 := by
+  simpa using dropSum n 1 u 3 3 (by omega) (by decide) (by
+    intro x
+    rcases x with _|x
+    · norm_num
+    simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,Nat.reduceSub,Nat.cast_ofNat]
+    nlinarith [Int.natCast_nonneg x])
+lemma sumCube (n u : ℕ) (h : n ≤ 2*u) :
+    (n:ℤ)^4 ≤ 8*∑ q ∈ range u, ((n-2*q:ℕ):ℤ)^3 := by
+  simpa using dropSum n 2 u 4 8 h (by decide) (by
+    intro x
+    by_cases hx : x < 2
+    · interval_cases x <;> norm_num
+    obtain ⟨y,rfl⟩ := Nat.exists_eq_add_of_le (le_of_not_gt hx)
+    rw [Nat.add_sub_cancel_left]
+    push_cast
+    nlinarith [Int.natCast_nonneg y,sq_nonneg (y:ℤ)])
+lemma sumFourth (n u : ℕ) (h : n ≤ 3*u) :
+    (n:ℤ)^5 ≤ 15*∑ q ∈ range u, ((n-3*q:ℕ):ℤ)^4 := by
+  simpa using dropSum n 3 u 5 15 h (by decide) (by
+    intro x
+    by_cases hx : x < 3
+    · interval_cases x <;> norm_num
+    obtain ⟨y,rfl⟩ := Nat.exists_eq_add_of_le (le_of_not_gt hx)
+    rw [Nat.add_sub_cancel_left]
+    push_cast
+    nlinarith [Int.natCast_nonneg y,sq_nonneg (y:ℤ),show 0 ≤ (y:ℤ)^3 from by positivity])
+
+def extra (H q : ℕ) (i : ℕ × ℕ) : ℤ := ((H-depth i-q:ℕ):ℤ)^2
+
+lemma stripReverse (w : ℕ) (f : ℕ → ℕ → ℤ) :
+    (∑ a ∈ range (w+1), ∑ b ∈ range (radius w a+1), f a b) =
+      ∑ b ∈ range (w/2+1), ∑ a ∈ Ico b (w-b+1), f a b := by
+  have h₁ (a : ℕ) : range (radius w a+1) =
+      (range (w/2+1)).filter (fun b => b ≤ a ∧ b ≤ w-a) := by
+    ext b
+    simp only [mem_range,mem_filter,radius]
+    omega
+  simp only [h₁,sum_filter]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun b hb => ?_
+  rw [←sum_filter]
+  have he : (range (w+1)).filter (fun a => b ≤ a ∧ b ≤ w-a) = Ico b (w-b+1) := by
+    ext a
+    simp only [mem_range,mem_filter,mem_Ico]
+    omega
+  rw [he]
+
+lemma tapered (hD : H ≤ D) (hW : 2*H ≤ 3*w) :
+    (H:ℤ)^5 ≤ 360*∑ q ∈ range (D+1), ∑ i ∈ layer q w, extra H q i := by
+  rw [strip_sum,stripReverse,show (360:ℤ)=15*(8*3) by decide, mul_assoc]
+  refine (sumFourth H (w/2+1) (by omega)).trans (mul_le_mul_of_nonneg_left ?_ (by decide))
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun b hb => ?_
+  rw [mem_range] at hb
+  rw [sum_Ico_eq_sum_range, mul_assoc]
+  refine (sumCube (H-3*b) (w-b+1-b) (by omega)).trans (mul_le_mul_of_nonneg_left ?_ (by decide))
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun r _ => ?_
+  rw [sum_Ico_eq_sum_range]
+  refine (sumSq (H-3*b-2*r) (D+1-(b+r)) (by omega)).trans_eq ?_
+  congr 1
+  refine Finset.sum_congr rfl fun q _ => ?_
+  unfold extra depth
+  dsimp
+  rw [show H-3*b-2*r-q = H-(b+r+b)-(b+r+q) by omega]
+/-- Whenever the translated threshold exceeds D, using D instead removes
+the excess payment on every active column which is not a saving. -/
+def rebate (D w q k j : ℕ) (i : ℕ × ℕ) : ℤ :=
+  if k+depth i+q < w+(D+w) then ((k-(w-j)-D:ℕ):ℤ) else 0
+
+lemma ceilingDual (hw : w ≤ D) (k j : ℕ) :
+    (gradeG D w w (w/2) (D+w) 0 k : ℤ) ≤
+      ∑ q ∈ range (D+1), ∑ i ∈ layer q w, (due D w q k j i - rebate D w q k j i) := by
+  have h := Int.ofNat_le.mpr (grade_dual D w w (w/2) (D+w) 0 k (min D (k-(w-j))))
+  rw [gradeU,gradeNum] at h
+  simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sum] at h
+  apply le_trans (le_sub_iff_add_le.mpr h)
+  rw [Finset.mul_sum,←Finset.sum_add_distrib,←Finset.sum_sub_distrib]
+  apply Finset.sum_le_sum
+  intro q hq
+  rw [mem_range] at hq
+  rw [residual (Nat.le_of_lt_succ hq),cols,Nat.cast_sum,Nat.cast_sum]
+  rw [Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,←Finset.sum_add_distrib,←Finset.sum_sub_distrib]
+  refine Finset.sum_le_sum fun i _ => ?_
+  unfold due rebate saving activeCol
+  split_ifs <;> simp only [Nat.cast_zero,Nat.cast_one,mul_zero,mul_one] <;> omega
+
+lemma clippedPay (hj : j ≤ w) (q : ℕ) (i : ℕ × ℕ) :
+    extra (w+j-1) q i ≤ 2 * ∑ k ∈ range (w+(D+w)), rebate D w q k j i := by
+  have he : (range (w+(D+w))).filter (fun k => k+depth i+q < w+(D+w)) =
+      range (w+(D+w)-depth i-q) := by
+    ext k
+    simp only [mem_filter,mem_range]
+    omega
+  unfold rebate extra
+  simp only [show ∀ a : ℕ, a-(w-j)-D = a-(w-j+D) from fun _ => by omega]
+  rw [←Finset.sum_filter,he,tail_sum]
+  rw [show w+(D+w)-depth i-q-(w-j+D) = w+j-depth i-q by omega]
+  by_cases hh : w+j ≤ depth i+q
+  · rw [show w+j-1-depth i-q=0 by omega,show w+j-depth i-q=0 by omega]
+    norm_num
+  rw [show w+j-depth i-q = w+j-1-depth i-q+1 by omega]
+  push_cast
+  nlinarith [Int.natCast_nonneg (w+j-1-depth i-q)]
+
+lemma trimmed (hw : w ≤ D) (hj : 2*j ≤ w) (hd : w+j ≤ D) :
+    720 * (pluckerG D w w (w/2) (D+w) 0 : ℤ) +
+      360*j*(2*(table D w).degree + (table D w).income +
+        (1-(j:ℤ)-2*D-2*w)*(table D w).count) + ((w+j-1:ℕ):ℤ)^5 ≤ 30*(table D w).loss := by
+  have hb : 2 * (pluckerG D w w (w/2) (D+w) 0 : ℤ) ≤
+      ∑ q ∈ range (D+1), ∑ i ∈ layer q w,
+        (price D w q (depth i) - correction D w j q (depth i) - extra (w+j-1) q i) := by
+    unfold pluckerG
+    rw [Nat.cast_sum]
+    have ht := Finset.sum_le_sum (s:=range (w+(D+w))) (fun k _ => ceilingDual hw k j)
+    refine (mul_le_mul_of_nonneg_left ht (by decide : (0:ℤ) ≤ 2)).trans ?_
+    rw [Finset.sum_comm,Finset.mul_sum]
+    refine sum_le_sum fun q hq => ?_
+    rw [Finset.sum_comm,Finset.mul_sum]
+    refine Finset.sum_le_sum fun i hi => ?_
+    rw [Finset.sum_sub_distrib,mul_sub]
+    exact sub_le_sub (payment (by omega) (Nat.le_of_lt_succ (mem_range.mp hq)) hi) (clippedPay (by omega) q i)
+  simp only [Finset.sum_sub_distrib] at hb
+  rw [total] at hb
+  rw [table_count,table_degree hw,table_income]
+  have hprice : 12 * (∑ q ∈ range (D+1), ∑ i ∈ layer q w,price D w q (depth i)) =
+      (table D w).loss := by
+    rw [strip_sum,Finset.mul_sum]
+    simp only [table,tally_eq]
+    exact Finset.sum_congr rfl fun a ha => price_column ((Nat.le_of_lt_succ (mem_range.mp ha)).trans hw) w
+  have htrim := tapered (D:=D) (w:=w) (H:=w+j-1) (by omega) (by omega)
+  linarith only [hb,hprice,htrim]
+
+end Koala7054.Columns.Offset
+end
+
 section
 set_option maxHeartbeats 3450000
 set_option maxRecDepth 14000
@@ -260,13 +492,13 @@ private theorem sumSpread1 : tally (spread 88021 28892) 28893 = 3699793758060355
   push_cast [Nat.cast_sub ht, Nat.cast_sub hw]
   ring
 
-private theorem sumNodes0 : tally (columnRank 64566 88021 28892) 1812 = 72225034727011152 := by
-  refine extendCols (columnRank 64566 88021 28892) 0 1812
-    (fun i => let x := (i:ℤ); 240*x^4 - 54279480*x^3 + 1416628643880*x^2 + 1416682923600*x)
-    0 72225034727011152 (by rfl) ?_ (by decide)
+private theorem sumNodes0 : tally (columnRank 64563 88021 28892) 1811 = 72143153266211352 := by
+  refine extendCols (columnRank 64563 88021 28892) 0 1811
+    (fun i => let x := (i:ℤ); 240*x^4 - 54278760*x^3 + 1416533580120*x^2 + 1416587859120*x)
+    0 72143153266211352 (by rfl) ?_ (by decide)
   intro k hk
   have hc0 : min (radius 28892 (0+k)+1)
-      (((((64566:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2) = (0+k)+1 := by
+      (((((64563:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2) = (0+k)+1 := by
     unfold radius
     omega
   have hr0 : radius 28892 (0+k) = (0+k) := by unfold radius; omega
@@ -276,51 +508,51 @@ private theorem sumNodes0 : tally (columnRank 64566 88021 28892) 1812 = 72225034
   push_cast
   ring
 
-private theorem sumNodes1 : tally (columnRank 64566 88021 28892) 5436 = 557157782729371464 := by
-  refine extendPairs (columnRank 64566 88021 28892) 1812 1812
-    (fun i => let x := (i:ℤ); 10320*x^4 - 420324000*x^3 + 4505173623480*x^2 + 9212671431912840*x)
-    72225034727011152 557157782729371464 sumNodes0 ?_ (by decide)
+private theorem sumNodes1 : tally (columnRank 64563 88021 28892) 5433 = 556573183923548412 := by
+  refine extendPairs (columnRank 64563 88021 28892) 1811 1811
+    (fun i => let x := (i:ℤ); 10320*x^4 - 420325920*x^3 + 4505439500760*x^2 + 9207491279435640*x)
+    72143153266211352 556573183923548412 sumNodes0 ?_ (by decide)
   intro k hk
-  have hc0 : min (radius 28892 (1812+2*k)+1)
-      (((((64566:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1812+2*k):ℕ)+radius 28892 (1812+2*k)-1)+1).toNat/2) = 1812-k := by
+  have hc0 : min (radius 28892 (1811+2*k)+1)
+      (((((64563:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1811+2*k):ℕ)+radius 28892 (1811+2*k)-1)+1).toNat/2) = 1811-k := by
     unfold radius
     omega
-  have hr0 : radius 28892 (1812+2*k) = (1812+2*k) := by unfold radius; omega
-  have hc1 : min (radius 28892 (1812+2*k+1)+1)
-      (((((64566:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1812+2*k+1):ℕ)+radius 28892 (1812+2*k+1)-1)+1).toNat/2) = 1812-k := by
+  have hr0 : radius 28892 (1811+2*k) = (1811+2*k) := by unfold radius; omega
+  have hc1 : min (radius 28892 (1811+2*k+1)+1)
+      (((((64563:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1811+2*k+1):ℕ)+radius 28892 (1811+2*k+1)-1)+1).toNat/2) = 1811-k := by
     unfold radius
     omega
-  have hr1 : radius 28892 (1812+2*k+1) = (1812+2*k+1) := by unfold radius; omega
+  have hr1 : radius 28892 (1811+2*k+1) = (1811+2*k+1) := by unfold radius; omega
   simp only [columnRank]
   rw [hc0, hc1, hr0, hr1]
   simp only [quadratic]
-  have hp : k ≤ 1812 := by omega
+  have hp : k ≤ 1811 := by omega
   push_cast [Nat.cast_sub hp]
   ring
 
-private theorem sumNodes2 : tally (columnRank 64566 88021 28892) 14447 = 2545004499393811644 := by
-  refine extendCols (columnRank 64566 88021 28892) 5436 9011
-    (fun i => let x := (i:ℤ); 630*x^4 - 43190460*x^3 + 605899254690*x^2 + 10822403911448340*x)
-    557157782729371464 2545004499393811644 sumNodes1 ?_ (by decide)
+private theorem sumNodes2 : tally (columnRank 64563 88021 28892) 14447 = 2544762240798162156 := by
+  refine extendCols (columnRank 64563 88021 28892) 5433 9014
+    (fun i => let x := (i:ℤ); 630*x^4 - 43195860*x^3 + 606222275130*x^2 + 10817861778039780*x)
+    556573183923548412 2544762240798162156 sumNodes1 ?_ (by decide)
   intro k hk
-  have hc0 : min (radius 28892 (5436+k)+1)
-      (((((64566:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5436+k):ℕ)+radius 28892 (5436+k)-1)+1).toNat/2) = 0 := by
+  have hc0 : min (radius 28892 (5433+k)+1)
+      (((((64563:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5433+k):ℕ)+radius 28892 (5433+k)-1)+1).toNat/2) = 0 := by
     unfold radius
     omega
-  have hr0 : radius 28892 (5436+k) = (5436+k) := by unfold radius; omega
+  have hr0 : radius 28892 (5433+k) = (5433+k) := by unfold radius; omega
   simp only [columnRank]
   rw [hc0, hr0]
   simp only [quadratic]
   push_cast
   ring
 
-private theorem sumNodes3 : tally (columnRank 64566 88021 28892) 28893 = 3407073401046658140 := by
-  refine extendCols (columnRank 64566 88021 28892) 14447 14446
-    (fun i => let x := (i:ℤ); -810*x^4 + 51687900*x^3 - 1234112212710*x^2 + 13063812439456980*x)
-    2545004499393811644 3407073401046658140 sumNodes2 ?_ (by decide)
+private theorem sumNodes3 : tally (columnRank 64563 88021 28892) 28893 = 3406697139897898416 := by
+  refine extendCols (columnRank 64563 88021 28892) 14447 14446
+    (fun i => let x := (i:ℤ); -810*x^4 + 51685740*x^3 - 1234011279150*x^2 + 13062248550935820*x)
+    2544762240798162156 3406697139897898416 sumNodes2 ?_ (by decide)
   intro k hk
   have hc0 : min (radius 28892 (14447+k)+1)
-      (((((64566:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2) = 0 := by
+      (((((64563:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2) = 0 := by
     unfold radius
     omega
   have hr0 : radius 28892 (14447+k) = (28892-(14447+k)) := by unfold radius; omega
@@ -334,7 +566,7 @@ private theorem sumNodes3 : tally (columnRank 64566 88021 28892) 28893 = 3407073
 theorem counts : table 88021 28892 =
     ⟨15356474362984,1566271477098913416,577046461684038576,369979375806035561475168⟩ :=
   tableParts sumAtoms1 sumDegree1 sumIncome1 sumSpread1
-theorem grid : nodeFee 88021 28892 64566 = 3407073401046658140 :=
+theorem grid : nodeFee 88021 28892 64563 = 3406697139897898416 :=
   sumNodes3
 end Atlas71.Physical
 end
@@ -352,9 +584,9 @@ open Koala6971.Order2 (Source2)
 open K1 (I K p)
 open K1_14 (L)
 open K1_14_1 (PoleData CRTLift)
-def horizon (h : ℕ) := 64566*178421+2*h*(88021+28892)
-def mass (h : ℕ) : ℤ := 390206820559366899581155027200 * h -94364603398132298927736011023104
-def denominator : ℕ := 51383006416596522229825536
+def horizon (h : ℕ) := 64563*178411+2*h*(88021+28892)
+def mass (h : ℕ) : ℤ := 474058691310778074670483580000 * h -119815990651866325764288000000000
+def denominator : ℕ := 61630991450387251200000000
 theorem count : (triCount 88021 28892 28892 (28892/2) : ℤ) = 15356474362984 := by
   rw [← table_count, counts]
 theorem degree : (triDegreeSum 88021 28892 28892 (28892/2) : ℤ) = 783135738549456708 := by
@@ -367,17 +599,17 @@ theorem income : (triIndexSum 88021 28892 28892 (28892/2) : ℤ) = 2885232308420
   rw [counts] at h
   dsimp only at h
   omega
-theorem rank : (triRank 64566 88021 28892 28892 (28892/2) : ℤ) = 283922783420554845 := by
-  have h := table_rank (D:=88021) (w:=28892) (S:=64566) (by decide) (by decide)
+theorem rank : (triRank 64563 88021 28892 28892 (28892/2) : ℤ) = 283891428324824868 := by
+  have h := table_rank (D:=88021) (w:=28892) (S:=64563) (by decide) (by decide)
   rw [grid] at h
   omega
-theorem loss : (pluckerG 88021 28892 28892 (28892/2) (88021+28892) 0 : ℤ) ≤ 15415807325251481728132 := by
-  have h := table_loss (D:=88021) (w:=28892) (by decide)
+theorem loss : (pluckerG 88021 28892 28892 (28892/2) (88021+28892) 0 : ℤ) ≤ 15246162770275635472367 := by
+  have h := Offset.trimmed (D:=88021) (w:=28892) (j:=4427) (by decide) (by decide) (by decide)
   rw [counts] at h
   dsimp only at h
   omega
 theorem budget (h : ℕ) :
-    mass h ≤ balance h 64566 178421 (131071+h) 88021 28892 28892 (28892/2) 0 0 2816007 198007 := by
+    mass h ≤ balance h 64563 178411 (131071+h) 88021 28892 28892 (28892/2) 0 0 3039999 219999 := by
   have hc : Fintype.card I = 262144 := Fintype.card_fin _
   unfold balance mass
   rw [units,count,degree,income,rank,hc]
@@ -385,25 +617,25 @@ theorem budget (h : ℕ) :
   linarith only [mul_le_mul_of_nonneg_left loss (Int.natCast_nonneg h)]
 def allowed {h : ℕ} {Dpole : PoleData h} (Crt : CRTLift Dpole)
     (word : I → L) : Submodule L Source2 :=
-  impose Crt word 64566 88021 28892 0 0
+  impose Crt word 64563 88021 28892 0 0
 def layer (U : Submodule L Source2) (h i : ℕ) : Submodule L Source2 :=
-  TriWeightedAmbient 88021 28892 28892 (28892/2) 2816007 198007 (131071+h) (horizon h - i) ⊓ U
-theorem layer_rank {h : ℕ} (lo : 935 ≤ h) (hi : h ≤ 5309)
+  TriWeightedAmbient 88021 28892 28892 (28892/2) 3039999 219999 (131071+h) (horizon h - i) ⊓ U
+theorem layer_rank {h : ℕ} (lo : 936 ≤ h) (hi : h ≤ 5331)
     {Dpole : PoleData h} (Crt : CRTLift Dpole) (word : I → L) :
     mass h ≤ (Module.finrank L (layer (allowed Crt word) h 0) : ℤ) := by
   exact (budget h).trans (physical_rank (by omega) (by change h < 2130706433;omega)
-    Dpole Crt word 64566 178421 _ 88021 28892 28892 (28892/2) 0 0 2816007 198007)
-theorem small_height {h : ℕ} (hi : h ≤ 5309) : horizon h < 6*K1.p := by
+    Dpole Crt word 64563 178411 _ 88021 28892 28892 (28892/2) 0 0 3039999 219999)
+theorem small_height {h : ℕ} (hi : h ≤ 5331) : horizon h < 6*K1.p := by
   unfold horizon
   change _ < 6*2130706433
   omega
-theorem level880 {h N : ℕ} (lo : 935 ≤ h) (hn : mass h ≤ N) :
-    (12791700:ℕ)*denominator*(3*h*88024) ≤ 100000000*6*N := by
+theorem level880 {h N : ℕ} (lo : 936 ≤ h) (hn : mass h ≤ N) :
+    (12757500:ℕ)*denominator*(3*h*88024) ≤ 100000000*6*N := by
   unfold mass at hn
   unfold denominator
   omega
-theorem level1080 {h N : ℕ} (lo : 1404 ≤ h) (hn : mass h ≤ N) :
-    (14281000:ℕ)*denominator*(3*h*88024) ≤ 100000000*6*N := by
+theorem level1080 {h N : ℕ} (lo : 1486 ≤ h) (hn : mass h ≤ N) :
+    (14300000:ℕ)*denominator*(3*h*88024) ≤ 100000000*6*N := by
   unfold mass at hn
   unfold denominator
   omega

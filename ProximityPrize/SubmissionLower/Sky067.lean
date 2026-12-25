@@ -422,24 +422,24 @@ theorem flex_bill (A : Relay e) (D h : ℕ) :
       simp only [fee₁,orders,extra,width,charge,power,hs,ite_true]
       decide
     rw [h₀,h₁,ite_eq_right (by decide),add_zero]
-theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 935 ≤ b)
+theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 936 ≤ b)
     (hd : D ≤ 131071 + b) (hf : f ≤ 262144) :
     262144*(1008*(258*e+1)+3078*e) + f*(359441*e+1401) +
       (Pole.size 96 (258*e) 1 b + Pole.size 96 (258*e) p b) + (258*e+1)*(D*4656) <
-      (258*e+1)*(97*(96*b+96*b+(178421*54+f*12))) := by
+      (258*e+1)*(97*(96*b+96*b+(178411*54+f*12))) := by
   rw [size96,size96]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
   have hfe := Nat.mul_le_mul_right e hf
-  have hbe := Nat.mul_le_mul_left (b-935) he
+  have hbe := Nat.mul_le_mul_left (b-936) he
   rw [Nat.mul_sub_right_distrib,Nat.mul_sub_right_distrib] at hbe
   have hm₁ := Nat.mul_le_mul_right 2130706434 hb
   have hm₂ := Nat.mul_le_mul_right e hb
-  have hprod : b*2130706434 + 935*e ≤ b*e + 935*2130706434 := by omega
+  have hprod : b*2130706434 + 936*e ≤ b*e + 936*2130706434 := by omega
   linarith only [hd,hde,hf,hfe,hprod,he,hb]
-def budgetHeight (b f : ℕ) := 96*b+96*b+(178421*54+f*12)
+def budgetHeight (b f : ℕ) := 96*b+96*b+(178411*54+f*12)
 theorem flex_budget (A : I → Relay e) {b D : ℕ} (he : 2130706434 ≤ e)
-    (hb : 935 ≤ b) (hd : D ≤ 131071 + b) :
+    (hb : 936 ≤ b) (hd : D ≤ 131071 + b) :
     (∑ i, (A i).bill 96 (258*e) D (budgetHeight b (residue (grid A))) 54 12) +
       (Pole.size 96 (258*e) 1 b + Pole.size 96 (258*e) p b) <
       finrank L (Series 96 (258*e) D (budgetHeight b (residue (grid A)))) := by
@@ -463,7 +463,7 @@ theorem Input.flex_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     Γ.card ≤ 218397*e+96 := by
   have hinj : Function.Injective (fun i => (A i).base.x) := by
     exact (fun i j hij => anch_injective ((hx i).symm.trans (hij.trans (hx j))))
-  have hb : 935 ≤ B.natDegree := by
+  have hb : 936 ≤ B.natDegree := by
     have := h.lower
     omega
   obtain ⟨P,R,hP,hR,hpr,hu,hv,hz⟩ := posts h
@@ -472,7 +472,7 @@ theorem Input.flex_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   let D := 131071 + B.natDegree - a
   let L₀ := Relay.budgetHeight B.natDegree (residue (Relay.grid A))
   obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Relay.interpolation_poles P R A hinj hp hr hpr 96 (258*e) D 54 12
-    178421 L₀ (by rw [hP,hR]; exact le_rfl)
+    178411 L₀ (by rw [hP,hR]; exact le_rfl)
     (by rw [hP,hR]; exact Relay.flex_budget A he hb (Nat.sub_le ..))
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'

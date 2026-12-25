@@ -32,14 +32,14 @@ theorem cover_second {v : Profile} (hc : v.Condition) (hs : v.second) : Covered 
   rcases miss60 hc h with h60 | h60 | h60 | h60
   · rcases miss54 hc h with h54 | h54 | h54 | h54
     · rcases miss50 hc h with h50 | h50 | h50 | h50
-      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h7 86937279) (Row.mul hb.h8 1518409))) (Row.sum (Row.sum (Row.mul hb.h9 8897682) (Row.mul ht 39724063)) (Row.sum (Row.mul h60 226) (Row.mul h50 780)))) (by decide +kernel)
-      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h5 40986209) (Row.mul hb.h7 92277940))) (Row.sum (Row.sum (Row.mul hb.h9 6853100) (Row.mul ht 42085344)) (Row.sum (Row.mul h54 841) (Row.mul h50 144573)))) (by decide +kernel)
+      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 8676354) (Row.mul hb.h8 255305))) (Row.sum (Row.sum (Row.mul hb.h9 829876) (Row.mul ht 3950026)) (Row.sum (Row.mul h60 21) (Row.mul h50 76)))) (by decide +kernel)
+      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h5 412108866) (Row.mul hb.h7 923987618))) (Row.sum (Row.sum (Row.mul hb.h9 67888149) (Row.mul ht 421232990)) (Row.sum (Row.mul h54 8154) (Row.mul h50 1509050)))) (by decide +kernel)
       · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 200) (Row.mul hb.h4 200)) (Row.sum (Row.mul hb.h15 84) (Row.mul h50 1))) (by decide +kernel)
       · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50) (Row.sum (Row.mul hb.h4 39) (Row.mul hb.h5 2))) (Row.sum (Row.mul hb.h6 18) (Row.sum (Row.mul ht 12) (Row.mul h50 1)))) (by decide +kernel)
-    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000) (Row.sum (Row.mul hb.h5 46300) (Row.mul hb.h9 52391))) (Row.sum (Row.mul ht 20218) (Row.sum (Row.mul h60 1) (Row.mul h54 10204)))) (by decide +kernel)
+    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h5 4632676) (Row.mul hb.h9 5238484))) (Row.sum (Row.mul ht 2023033) (Row.sum (Row.mul h60 97) (Row.mul h54 1023651)))) (by decide +kernel)
     · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h5 516664) (Row.mul hb.h7 1000000)) (Row.sum (Row.mul ht 449218) (Row.sum (Row.mul h60 9) (Row.mul h54 477)))) (by decide +kernel)
     · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 8) (Row.sum (Row.mul hb.h4 20) (Row.mul hb.h5 8))) (Row.sum (Row.mul hb.h6 10) (Row.sum (Row.mul ht 6) (Row.mul h54 1)))) (by decide +kernel)
-  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000) (Row.sum (Row.mul hb.h5 172827) (Row.mul hb.h9 187923))) (Row.sum (Row.mul hb.h12 803) (Row.sum (Row.mul ht 124154) (Row.mul h60 43207)))) (by decide +kernel)
+  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000) (Row.sum (Row.mul hb.h5 432067) (Row.mul hb.h9 469807))) (Row.sum (Row.mul hb.h12 2006) (Row.sum (Row.mul ht 310385) (Row.mul h60 108017)))) (by decide +kernel)
   · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 954) (Row.sum (Row.mul hb.h5 1168) (Row.mul hb.h6 2023))) (Row.sum (Row.mul hb.h7 5000) (Row.sum (Row.mul ht 214) (Row.mul h60 1)))) (by decide +kernel)
   · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20) (Row.sum (Row.mul hb.h4 14) (Row.mul hb.h5 4))) (Row.sum (Row.sum (Row.mul hb.h6 6) (Row.mul hb.h11 1)) (Row.sum (Row.mul ht 5) (Row.mul h60 1)))) (by decide +kernel)
 end Round
@@ -81,11 +81,11 @@ theorem cover_thirdBound {v : Profile} (hc : v.Condition) (hs : v.thirdBound) : 
   rcases miss52 hc h with h52 | h52 | h52 | h52
   · rcases miss48 hc h with h48 | h48 | h48 | h48
     · rcases miss53 hc h with h53 | h53 | h53 | h53
-      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h5 7848292) (Row.mul hb.h9 103574648))) (Row.sum (Row.mul ht 85701407) (Row.sum (Row.mul h48 1615) (Row.mul h53 1096)))) (by decide +kernel)
-      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h5 6868532) (Row.mul hb.h9 100826563))) (Row.sum (Row.mul ht 96693746) (Row.sum (Row.mul h48 2633) (Row.mul h53 3434266)))) (by decide +kernel)
+      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h5 4021552) (Row.mul hb.h9 51772530))) (Row.sum (Row.mul ht 42909879) (Row.sum (Row.mul h48 764) (Row.mul h53 515)))) (by decide +kernel)
+      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h5 3478839) (Row.mul hb.h9 50390537))) (Row.sum (Row.mul ht 48437852) (Row.sum (Row.mul h48 1279) (Row.mul h53 1739419)))) (by decide +kernel)
       · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h4 415395) (Row.sum (Row.mul hb.h5 200) (Row.mul hb.h6 31563))) (Row.sum (Row.mul ht 500000) (Row.sum (Row.mul h52 6) (Row.mul h53 1)))) (by decide +kernel)
       · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3) (Row.mul hb.h4 10)) (Row.sum (Row.mul ht 6) (Row.mul h53 1))) (by decide +kernel)
-    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000) (Row.mul hb.h9 17442)) (Row.sum (Row.mul hb.h12 97) (Row.sum (Row.mul ht 30233) (Row.mul h48 5233)))) (by decide +kernel)
+    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000) (Row.mul hb.h9 174419)) (Row.sum (Row.mul hb.h12 969) (Row.sum (Row.mul ht 302326) (Row.mul h48 52326)))) (by decide +kernel)
     · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h4 367021) (Row.sum (Row.mul hb.h5 131) (Row.mul hb.h8 36228))) (Row.sum (Row.mul ht 500000) (Row.sum (Row.mul h52 7) (Row.mul h48 1)))) (by decide +kernel)
     · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20) (Row.sum (Row.mul hb.h4 2) (Row.mul hb.h8 2))) (Row.sum (Row.mul hb.h10 2) (Row.sum (Row.mul ht 3) (Row.mul h48 1)))) (by decide +kernel)
   · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000) (Row.mul hb.h9 178642)) (Row.sum (Row.mul hb.h12 943) (Row.sum (Row.mul ht 285433) (Row.mul h52 31004)))) (by decide +kernel)
@@ -151,11 +151,17 @@ end Axis
 end Pressure
 variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
 variable {H : Law} {b : ℕ}
+theorem Input.wide_quartic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
+    (hn : Irreducible H) (hx : jetDegree H ≤ 4) (hv : degreeOf 1 H = 1)
+    (ha : degreeOf 2 H ≤ 400000) (hw : 0 < degreeOf 3 H) (hb : degreeOf 3 H ≤ b)
+    (hc : Counts g Γ H) : Γ.card ≤ 340000*(p*b+(degreeOf 2 H+100)) :=
+  h.quartic_of_adjusted hΓ hn hx hv ha hw hb hc Pressure.Axis.Shared.Fixed.approved
 theorem Input.quartic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : Irreducible H) (hx : jetDegree H ≤ 4) (hv : degreeOf 1 H = 1)
     (ha : degreeOf 2 H ≤ 30000) (hw : 0 < degreeOf 3 H) (hb : degreeOf 3 H ≤ b)
-    (hc : Counts g Γ H) : Γ.card ≤ 320000*(p*b+30100) :=
-  h.quartic_of_adjusted hΓ hn hx hv ha hw hb hc Pressure.Axis.Shared.Fixed.approved
+    (hc : Counts g Γ H) : Γ.card ≤ 340000*(p*b+30100) :=
+  (h.wide_quartic hΓ hn hx hv (ha.trans (by decide)) hw hb hc).trans
+    (Nat.mul_le_mul_left _ (Nat.add_le_add_left (by omega) _))
 end Quartz71
 end
 end
@@ -193,7 +199,7 @@ theorem four : DivisorBox.Four := by
   rw [degreeOf_mul_eq hi.ne_zero hw] at hv ha hb
   let A := Δ.filter (fun z => eval (Quartz71.point g z) W = 0)
   let U := Δ.filter (fun z => ¬ eval (Quartz71.point g z) W = 0)
-  have hA : A.card ≤ 240000000000 :=
+  have hA : A.card ≤ 296000000000 :=
     scalar q ((filter_subset ..).trans hs) hw ((Quartz71.degree0_jetDegree W).trans (by omega))
       (by omega) (by omega) (by omega) (fun _ hz => (mem_filter.mp hz).2)
   have hc' : Counts g U H := by
@@ -201,13 +207,13 @@ theorem four : DivisorBox.Four := by
     have hh := hc z (mem_filter.mp hz).1
     rw [map_mul] at hh
     exact (mul_eq_zero.mp hh).resolve_right (mem_filter.mp hz).2
-  have hU : U.card ≤ 3000000000000000 := by
+  have hU : U.card ≤ 3622220000000000 := by
     have hsub : U ⊆ Γ := (filter_subset ..).trans hs
     by_cases hg : degreeOf 3 H = 0
     · exact (active q pk hh hsub ((Quartz71.degree0_jetDegree H).trans (by omega))
         hv' (by omega) hg hc').trans (by decide)
     exact (q.quartic hsub hi (by omega) hv' (by omega) (Nat.pos_of_ne_zero hg)
-      (b:=4) (by omega) hc').trans (by decide)
+      (b:=5) (by omega) hc').trans (by decide)
   have hsum : A.card + U.card = Δ.card := card_filter_add_card_filter_not _
   omega
 theorem slender : DivisorBox.Slender := DivisorBox.slender four

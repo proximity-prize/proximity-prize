@@ -45,18 +45,18 @@ open MvPolynomial
 variable {b₀ w₀ : ℕ}
 
 theorem Rate.Valid.pole_boundFresh (h : r.Valid b.d) :
-    ((r.c+1:ℚ)/l)*((↑(r.surface+1670:ℕ):ℚ)/l) ≤ (89000:ℚ)^2/(l:ℚ)^2 := by
+    ((r.c+1:ℚ)/l)*((↑(r.surface+1400:ℕ):ℚ)/l) ≤ (89000:ℚ)^2/(l:ℚ)^2 := by
   rw [div_mul_div_comm,pow_two (l:ℚ)]
   apply div_le_div_of_nonneg_right _ (by positivity)
   have ht := h.charges.2.2.1
   have hc := h.tight
-  have h' : (r.c+1)*(r.surface+1670) ≤ 89000^2 := by
+  have h' : (r.c+1)*(r.surface+1400) ≤ 89000^2 := by
     rw [mul_add]
     omega
   exact_mod_cast h'
 
 theorem Rate.Valid.pole_checkFresh (h : r.Valid b.d) :
-    r.wt b.d + 23200000 ≤ (r.x-18654)*(r.surface+1670) := by
+    r.wt b.d + 23200000 ≤ (r.x-18689)*(r.surface+1400) := by
   exact h.fresh_cost
 
 theorem Rate.Valid.pole_degFresh (h : r.Valid b.d) (hs : s ≤ 48) :
@@ -65,7 +65,7 @@ theorem Rate.Valid.pole_degFresh (h : r.Valid b.d) (hs : s ≤ 48) :
   exact Nat.mul_le_mul ((Nat.sub_le _ _).trans
     (Nat.add_le_add (Nat.mul_le_mul hx hx) (Nat.mul_le_mul_left _ hx))) hs
 
-theorem Heavy.weakerFresh {c : ℚ} (h : Heavy B₀ D T j₀ s v₀ l c (r.surface+1670)) :
+theorem Heavy.weakerFresh {c : ℚ} (h : Heavy B₀ D T j₀ s v₀ l c (r.surface+1400)) :
     Heavy B₀ D T j₀ s v₀ l c r.surface := by
   refine ⟨h.prime,h.dim_eq,h.sites,h.scale,h.left,h.right,h.pos,h.curves,?_⟩
   intro h'
@@ -75,7 +75,7 @@ theorem Heavy.weakerFresh {c : ℚ} (h : Heavy B₀ D T j₀ s v₀ l c (r.surfa
       (Nat.le_add_right _ _)) (by positivity)) h.pos) (coeff_nonneg h.dim_eq.le))
 
 theorem Heavy.poleFresh [CharP E 2130706433]
-    (h : Heavy B₀ D T j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+1670))
+    (h : Heavy B₀ D T j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+1400))
     (hr : r.Valid b.d) (hn : 2*r.x ≤ n)
     (hJ : JetData f ι u d j₀ T 3 n)
     (hm : ∀ z ∈ T,(scalarMotion d R).Regular d (j₀ z))
@@ -92,9 +92,9 @@ theorem Heavy.poleFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18654 < r.x := by omega
+  have hw : 18689 < r.x := by omega
   have he := hr.pole_checkFresh
-  generalize hδ : (18654:ℕ) = δ₁ at hw he
+  generalize hδ : (18689:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D 23200000 Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)
@@ -310,7 +310,7 @@ theorem JetData.pole_surfaceFresh [CharP E 2130706433]
   have hreg (z : K) (hz : z ∈ U) : (scalarMotion d R).Regular d (j₀ z) :=
     (h.aligned z (hu hz)).full_regular (hv z (hu hz)) (ha z (hu hz))
   by_contra hh
-  have hH : Heavy B₀ D U j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+1670) :=
+  have hH : Heavy B₀ D U j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+1400) :=
     ⟨hp,hd,hsites,hs.pos,hs.horizontal,hs.vertical,by positivity,
       (hcurve.restrict hD).sub hu,hh⟩
   have hD' := hD (Ideal.mem_span_singleton_self R)

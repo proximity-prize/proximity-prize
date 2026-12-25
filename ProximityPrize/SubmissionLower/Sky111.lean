@@ -385,7 +385,7 @@ theorem entries_five_low (hn : H ≠ 0) (hm : degreeOf 3 H = 0) (he : seedDegree
 theorem low_quadratic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1)
     (hm : degreeOf 3 H = 0) (hx : jetDegree H ≤ 2)
-    (hc : Counts g Γ H) : Γ.card ≤ 3936 * seedDegree H + 23 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 3965 * seedDegree H + 23 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Allowed f l (anchor i) (symbol r i) (seedDegree H) := by
@@ -396,7 +396,7 @@ theorem low_quadratic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   exact h.station_count hΓ A hx hy fun z hz i => hw i ⟨z,hz⟩
 def Light (f : K → Polynomial L) (Γ : Finset K) : Prop :=
   ∀ {Δ : Finset K}, Δ ⊆ Γ → ∀ {P : Panel}, P ≠ 0 → degreeOf 1 P ≤ 1 → jdeg P ≤ 2 →
-    Solves f Δ P → Δ.card ≤ 3936*(degreeOf 3 P+2)+23
+    Solves f Δ P → Δ.card ≤ 3965*(degreeOf 3 P+2)+23
 theorem light (ht : Transfer J f g t) (h : Input r g t B V F a w) :
     Light (raw f) t := by
   intro Δ hs P hn hv hu hf

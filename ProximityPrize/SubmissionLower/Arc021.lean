@@ -131,11 +131,11 @@ theorem index_factor (hr : R ≠ 0) (h : H ∣ R) : index H ≤ index R := by
 structure Seed (f : Family) (y : K → Coord → E)
     (R : MvPolynomial Coord (Polynomial k)) : Prop where
   ne : R ≠ 0
-  degree : R.totalDegree ≤ 206
-  order : index R ≤ 88
-  height : altitude 132005 R < 154*178421
+  degree : R.totalDegree ≤ 197
+  order : index R ≤ 84
+  height : altitude 132006 R < 146*178411
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
-  count : 242500000000000000 = f.labels.card
+  count : 245600000000000000 = f.labels.card
 
 structure Atom (R H : MvPolynomial Coord (Polynomial k)) : Prop where
   prime : Prime H
@@ -154,16 +154,16 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 132005 H < 154*178421 :=
+theorem short_height (hr : Seed f y R) : altitude 132006 H < 146*178411 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (154*178421) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (146*178411) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
-theorem degree (hr : Seed f y R) : H.totalDegree ≤ 206 :=
+theorem degree (hr : Seed f y R) : H.totalDegree ≤ 197 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
-theorem bound (hr : Seed f y R) : index H ≤ 88 :=
+theorem bound (hr : Seed f y R) : index H ≤ 84 :=
   (index_factor hr.ne h.divides).trans hr.order
 
 theorem short (hr : Seed f y R) : ShortEq k (toE H) :=
@@ -1038,13 +1038,13 @@ theorem cost_fast (ha : w ≤ a) (m : ℕ) :
   apply asNat_eq
   rw [tone_blend,tone_invert,cost_series ha,hg,hy,sub_eq_add_neg]
 
-theorem primary_cost : Contact.cost 7619 3284 3284 5685 = 9483213672398001 := by
+theorem primary_cost : Contact.cost 7619 3284 3284 5684 = 9479105921458166 := by
   rewrite [cost_fast (by decide)]
   decide +kernel
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 30000 in
-theorem reserve_cost : Contact.cost 145656 63000 63000 108704 = 24358602681562149686518 := by
+theorem reserve_cost : Contact.cost 146600 63000 63000 109325 = 24705084409796949815223 := by
   rewrite [cost_fast (by decide)]
   decide +kernel
 

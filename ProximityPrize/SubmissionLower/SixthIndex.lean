@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionLower.DoubleSelect
+import ProximityPrize.SubmissionLower.Arc180
+import ProximityPrize.SubmissionLower.Arc178
 import ProximityPrize.SubmissionLower.LinearGraph
 import ProximityPrize.SubmissionLower.Arc182
 
@@ -146,8 +149,8 @@ theorem reject6 (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : PageM b u₁ a w l e c)
     (hs : Suitable b u₁ a w l e 3 n r)
-    (hd : d≤934) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47350*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤935) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47340*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -163,7 +166,7 @@ theorem reject6 (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
   have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47350:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47340:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i j h₅ h₆
 
@@ -186,7 +189,7 @@ variable {a b c d e f g h i j k l m n p q r s t u v w z : ℕ}
 variable {L δ i' h' k' : ℕ}
 
 theorem Block.soundM {x : Block} (p : PageM b u a w l d c)
-    (hx : x.passes b u a w l d c i=true) (hh : h≤934) (hl : i≤L) (hr : L≤x.top)
+    (hx : x.passes b u a w l d c i=true) (hh : h≤935) (hl : i≤L) (hr : L≤x.top)
     (hd : (131071+h)*b≤L) :
     Funds b u a w l d c L h := by
   rcases x with ⟨m,e,j,δ⟩
@@ -195,7 +198,7 @@ theorem Block.soundM {x : Block} (p : PageM b u a w l d c)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178421-(131071+h)≤j+178421-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178411-(131071+h)≤j+178411-131071 by omega)
     unfold limitAt
     omega
   exact ⟨m,e,δ,he,allowed_down ha hr hh,meter_sound hm,p.large,p.residual,p.labels,hw,
@@ -204,7 +207,7 @@ theorem Block.soundM {x : Block} (p : PageM b u a w l d c)
       (corner_sound p.large p.residual h₃) hh hl hr hd⟩
 
 def PlanM (b u : ℕ) := ∃ a w l d c,PageM b u a w l d c ∧
-  ∀ h L,h≤934 → (131071+h)*b≤L → L≤(b+u)*178421 → Funds b u a w l d c L h
+  ∀ h L,h≤935 → (131071+h)*b≤L → L≤(b+u)*178411 → Funds b u a w l d c L h
 
 theorem agreeM {xs : List Block} (p : PageM b u a w l d c)
     (hx : pack b u a w l d c j i xs=true) : Coverage b u a w l d c i j := by
@@ -221,12 +224,12 @@ theorem agreeM {xs : List Block} (p : PageM b u a w l d c)
     exact ih hx.2 h L hh hd (by omega) hr
 
 theorem assembleM (p : PageM b u a w l d c)
-    (hg : Coverage b u a w l d c (131071*b) ((b+u)*178421+1)) : PlanM b u := by
+    (hg : Coverage b u a w l d c (131071*b) ((b+u)*178411+1)) : PlanM b u := by
   refine ⟨a,w,l,d,c,p,fun h L hh hd hr => hg h L hh hd ?_ (Nat.lt_succ_of_le hr)⟩
   exact (Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd
 
 def Options (b u : ℕ) : Prop :=
-  Plan b u ∨ u=6 ∧ 6≤b ∧ b≤14 ∧ PlanC b u ∧ PlanM b u
+  Plan b u ∨ u=6 ∧ 5≤b ∧ b≤15 ∧ (PlanC b u ∨ PlanD b u 2 ∧ PlanD b u 3) ∧ PlanM b u
 
 end Aster71.Swell
 end
@@ -278,8 +281,8 @@ theorem Trace.haltC (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
     (hp : PlanC H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132005 := (Nat.add_le_add_left τ.short 131071)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178421 := by
+  have hd : d≤132006 := (Nat.add_le_add_left τ.short 131071)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178411 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,z₀,l,d₀,c,p,hfund⟩ := hp
@@ -298,13 +301,57 @@ theorem Trace.haltC (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     ρ h₀ hroof p (by rw [hq]; exact hs n hn) τ.short he
     (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
 
+theorem topPair_cases (hu : Raw.index H = 6) (htop : endWeight H = 2) :
+    DoubleCut.topPair H = 2 ∨ DoubleCut.topPair H = 3 := by
+  have hlo : 2 ≤ DoubleCut.topPair H := by
+    rw [←htop]
+    refine Finset.sup_le fun x hx => ?_
+    have hj : Finsupp.weight DoubleCut.tag x ≤ DoubleCut.topPair H :=
+      Finset.le_sup (f:=Finsupp.weight DoubleCut.tag) hx
+    rw [Clipped.tag_eq]
+    rw [DoubleCut.tag_eq] at hj
+    omega
+  have hhi : DoubleCut.topPair H ≤ 3 := by
+    refine Finset.sup_le fun x hx => ?_
+    have hh : Contact.ord x ≤ 6 := (show Contact.ord x ≤ Raw.index H from
+      Finset.le_sup (f:=Finsupp.weight Fin.val) hx).trans hu.le
+    rw [DoubleCut.tag_eq]
+    rw [ord_eq] at hh
+    omega
+  omega
+
+theorem Trace.haltD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 10)
+    (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
+    (hpair : DoubleCut.topPair H=r₂) (hp : PlanD H.totalDegree (Raw.index H) r₂) : False := by
+  let d := 131071+D.natDegree
+  have hd : d≤132006 := (Nat.add_le_add_left τ.short 131071)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178411 := by
+    by_contra! he
+    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
+  obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hfund⟩ := hp
+  obtain ⟨m,e,δ,he,hallow,hF⟩ := hfund D.natDegree (altitude d H)
+    τ.short (altitude_degree d hh.prime.ne_zero) hL
+  obtain ⟨r,hr,hs⟩ := p.supply
+  have hq := DoubleCut.span_width (E:=E) htop hu₆ hpair
+  have hr' : ∑ t ∈ range (w+1), DoubleCut.incrementC a w z₀ p₀ r₂ H.totalDegree (Raw.index H) (DoubleCut.spanIndex r₂ (toE H)) t*r t ≤ c := by
+    rw [hq];exact hr
+  obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
+  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
+  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := DoubleCut.interpolateC hh.toAtom τ.positive htop hpair
+    (π:=S.swap l) (fun P hv => DoubleCut.stable_axis S P hv) hμ IRSProfile.card_index hφ hF hr'
+  obtain ⟨table⟩ := g.table
+  exact rejectD hh.full table hh.large hh.band (hh.toAtom.short g.seed) hφ hf
+    ρ h₀ hroof hq hu₆ p (hs n hn) τ.short he
+    (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
+
 theorem Trace.haltM (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 10)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight (toE H) ≤ 1)
     (hmix : pderiv 2 (pderiv 3 (toE H))≠0) (hp : PlanM H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132005 := (Nat.add_le_add_left τ.short 131071)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178421 := by
+  have hd : d≤132006 := (Nat.add_le_add_left τ.short 131071)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178411 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
@@ -329,7 +376,11 @@ theorem Trace.options (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   rcases hp with h|⟨hi,hl,hr,hc,hm⟩
   · exact hreg h
   by_cases htop : endWeight H = 2
-  · exact τ.haltC g hh hu hi htop hc
+  · rcases hc with hc|⟨h₂,h₃⟩
+    · exact τ.haltC g hh hu hi htop hc
+    rcases topPair_cases hi htop with hh'|hh'
+    · exact τ.haltD g hh hu hi htop hh' h₂
+    · exact τ.haltD g hh hu hi htop hh' h₃
   have ht : endWeight (toE H) ≤ 1 := by
     rw [base_top];have := cap₆ hi;omega
   by_cases hd : pderiv 2 (pderiv 3 (toE H))=0

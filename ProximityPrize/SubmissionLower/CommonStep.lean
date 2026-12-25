@@ -53,13 +53,13 @@ theorem low_index_spread (W V : Trial) {cut level : ℕ} (hr : R ≠ 0)
   have := index_le_degree G
   omega
 
-theorem step934 (hr : R ≠ 0) (hj : Set.InjOn (fun z => y z 0) (T : Set K))
-    (hb : R.totalDegree ≤ 195) (hu : index R ≤ 84)
-    (h : ∀ H, Atom R H → (locus y T H).card ≤ 288 * index H * 10000000000000 ∨
-      index H ≤ 3 ∧ 188 ≤ H.totalDegree ∧ (locus y T H).card ≤ 315 * index H * 10000000000000) :
-    (locus y T R).card < 242500000000000000 :=
-  lt_of_le_of_lt (low_index_spread ⟨288,0,0,0,[]⟩ ⟨315,0,0,0,[]⟩
-    (cut:=188) (level:=3) hr hj hb hu (by decide) h)
+theorem step935 (hr : R ≠ 0) (hj : Set.InjOn (fun z => y z 0) (T : Set K))
+    (hb : R.totalDegree ≤ 197) (hu : index R ≤ 84)
+    (h : ∀ H, Atom R H → (locus y T H).card ≤ 292 * index H * 10000000000000 ∨
+      index H ≤ 3 ∧ 185 ≤ H.totalDegree ∧ (locus y T H).card ≤ 370 * index H * 10000000000000) :
+    (locus y T R).card < 245600000000000000 :=
+  lt_of_le_of_lt (low_index_spread ⟨292,0,0,0,[]⟩ ⟨370,0,0,0,[]⟩
+    (cut:=185) (level:=3) hr hj hb hu (by decide) h)
     (by decide +kernel)
 end Aster71.Raw
 end

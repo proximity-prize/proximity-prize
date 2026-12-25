@@ -61,5 +61,15 @@ theorem pageGroupedC (h : pageTest b u a w l e i x xs=true)
   rw [totalC,Contact.loop_eq]
   exact hs
 
+theorem pageGroupedD {q₀ r₀ : ℕ} (h : pageTest b u a w l e i x xs=true)
+    (hf₁ : fitD a w z q₀=true) (hf₂ : fitD (a-b) (w-u) (z-2) (q₀-r₀)=true)
+    (hr : r₀=2 ∨ r₀=3)
+    (hs : rowSeries (countD a w z q₀ r₀ b u) w u u 0 i x xs≤c) (hu : 0<u) :
+    PageD b u a w z q₀ r₀ l e c := by
+  refine pageD h hf₁ hf₂ hr ?_
+  rw [rowSeries_eq _ hu (Nat.zero_le _),←range_eq_Ico] at hs
+  rw [totalD,Contact.loop_eq]
+  exact hs
+
 end Aster71.Swell
 end

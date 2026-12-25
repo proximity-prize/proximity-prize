@@ -865,9 +865,9 @@ structure Caps (u n n' H : ℚ) : Prop where
   height : 0 ≤ H
   cap : u*n' ≤ 49/1000*p
 inductive Price (n n' H N : ℚ) : Prop where
-  | value (bound : N ≤ 10273*H)
+  | value (bound : N ≤ 10276*H)
   | seed (bound : N ≤ p*3*n/1000+n')
-  | rectangle (bound : N ≤ 10273/1000*(9*n*n'/1000+1000*H))
+  | rectangle (bound : N ≤ 10276/1000*(9*n*n'/1000+1000*H))
   | relation {a j δ : ℚ}
       (ha : 1 ≤ a) (hj : 1 ≤ j) (hn : Rect.Narrow 9 v 1000 n a j)
       (hd : δ*n ≤ (a*j+a+j)*(a*n'+j*H))
@@ -881,15 +881,15 @@ theorem Caps.small (h : Caps u n n' H) : n' ≤ 980/171*p := by
 theorem Caps.loss (h : Caps u n n' H) : 10516*H ≤ 600000000*(41/20000)*u*H :=
   mul_le_mul_of_nonneg_right (by linarith only [h.time]) h.height
 theorem Caps.rectangle (h : Caps u n n' H) :
-    10273/1000*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
-  have h₀ : 10273/1000*9*n'/1000 ≤ μ u * p := by
+    10276/1000*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
+  have h₀ : 10276/1000*9*n'/1000 ≤ μ u * p := by
     apply le_trans _ (mul_le_mul_of_nonneg_right (le_max_left _ _) p_pos.le)
     rw [div_mul_eq_mul_div _ u p]
     apply (le_div_iff₀ h.pos).mpr
     linarith only [h.cap,p_pos]
   unfold bill error
   linarith only [mul_le_mul_of_nonneg_right h₀ h.degree.le,h.loss,h.reverse,h.height,h.degree]
-theorem Caps.value (h : Caps u n n' H) : 10273*H ≤ bill u n n' H := by
+theorem Caps.value (h : Caps u n n' H) : 10276*H ≤ bill u n n' H := by
   apply le_trans _ h.rectangle
   linarith only [mul_nonneg h.degree.le h.reverse]
 theorem Caps.seed (h : Caps u n n' H) : p*3*n/1000+n' ≤ bill u n n' H := by
@@ -945,10 +945,10 @@ section
 namespace Iris71.Dual
 open Census
 def θ : ℚ := 28896/88024
-def A : ℚ := 2816008/88024
-def B : ℚ := 198008/88024
+def A : ℚ := 3040000/88024
+def B : ℚ := 220000/88024
 def V : ℚ := 92151602049024/682029720077824
-def E₁ : ℚ := 17215/1000
+def E₁ : ℚ := 17194/1000
 def E₂ : ℚ := 404/27
 def gap : ℚ := 41/20000
 def norm (E : ℚ) := 4*B*V*E
@@ -970,10 +970,10 @@ structure Frame (P : Phase) (E : ℚ) : Prop where
   early : 3*P.early*(23/5000:ℚ)*(171/20000-gap) ≤ P.late*(171/20000:ℚ)^2
   late : 3*P.late*(23/5000:ℚ)*(261/20000-gap) ≤ P.late*(261/20000:ℚ)^2
   eta : P.late*p*norm E*E ≤ 3*gap*scale
-  cap : (7568/200)*reverseNorm E*E ≤ 49/1000*p*gap
-  forward : (7568/200)*norm E*E ≤ 7/2000*p*gap
-  line : P.L₀+94698*θ ≤ P.L
-  high : 2*max (94698+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
+  cap : (7622/200)*reverseNorm E*E ≤ 49/1000*p*gap
+  forward : (7622/200)*norm E*E ≤ 7/2000*p*gap
+  line : P.L₀+94678*θ ≤ P.L
+  high : 2*max (94678+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
 theorem frame_first : Frame first E₁ := by
   constructor <;> norm_num [first,E₁,A,B,V,θ,norm,reverseNorm,gap,p,scale,val,unit,
     Certificate.rat,max_def]
@@ -1040,14 +1040,14 @@ theorem Frame.eta_bill (h : Frame P E) (ha : Active z r) {n : ℚ} (hn : 0 ≤ n
   linarith only [h₁,h₂]
 theorem Frame.census_caps (h : Frame P E) (ha : val 900000 < z.t)
     {n n' H : ℚ} (hn : 0 < n) (hn' : 0 ≤ n') (hh : 0 ≤ H)
-    (hcap : (z.t-9/20000)*gap*n' ≤ (7568/200)*reverseNorm E*E) :
+    (hcap : (z.t-9/20000)*gap*n' ≤ (7622/200)*reverseNorm E*E) :
     Caps (z.t-9/20000) n n' H := by
   norm_num [val,unit,Certificate.rat] at ha
   refine ⟨by linarith only [ha],hn,hn',hh,?_⟩
   apply le_of_mul_le_mul_right _ gap_pos
   linarith only [hcap,h.cap]
 theorem Frame.census_forward (h : Frame P E) (ha : val 900000 < z.t)
-    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ (7568/200)*norm E*E) : n < p := by
+    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ (7622/200)*norm E*E) : n < p := by
   norm_num [val,unit,Certificate.rat] at ha
   have hh := hcap.trans h.forward
   unfold gap at hh
@@ -1139,10 +1139,10 @@ end
 section
 namespace Iris71.Dual
 open Certificate
-def Phase.smallFee (P : Phase) (x : ℚ) := max (val 3420000) (val P.proper*(x+35))
+def Phase.smallFee (P : Phase) (x : ℚ) := max (val 3647557) (val P.proper*(x+35))
 def Phase.curveFee (P : Phase) (x : ℚ) := val P.curve*(x+38)^2
 def Phase.smallN (P : Phase) (W : Window) :=
-  max 3420000 (timesUp P.proper (W.C+35*unit))
+  max 3647557 (timesUp P.proper (W.C+35*unit))
 def Phase.curveN (P : Phase) (W : Window) :=
   let x := max W.G W.H+38*unit
   timesUp P.curve (timesUp x x)

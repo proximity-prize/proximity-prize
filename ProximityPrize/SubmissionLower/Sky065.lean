@@ -55,32 +55,32 @@ theorem Survey.account (ss : Survey N G C E p tab) (hd : Designed p) (sd : Sched
     (hz : ∀ z ∈ Γ, N.top (stamp g w₀ z) = 0)
     (hq : StaticPrices p.G g w₀ Γ) (hp : ParentPrices c D₁ E g w₀ Γ h)
     (hv : DivCost N C p g w₀ Γ x)
-    (hy : 1196/100+x ≤ τ) :
+    (hy : 1234/100+x ≤ τ) :
     Accounted N C E p tab c D₁ Γ (τ*Census.scale) := by
   obtain ⟨cut,sel⟩ := selection (C:=C) p hz
   have hs := sel.irregular
   refine sel.keep.finish ss hd sd pk ht hl hq hp ?_ (hs.joint sel.keep ss sd)
-    (cost:=(951/100+x)*Census.scale) ?_ ?_
+    (cost:=(978/100+x)*Census.scale) ?_ ?_
   · exact sum_nonneg fun i hi => (hs.left hi).rent_nn ss.scale.large
   · linarith only [sel.cover,sel.isolated ss sd,sel.lines ss sd pk ht,sel.dropped ss sd pk ht,
       sel.surfaces ss sd hc hq pk ht,hv cut sel]
   unfold Census.scale
   linarith only [hy]
 def Laws (p : Parameters) (c : Phase) (D₁ : Catalog) (E : ℚ) : Prop :=
-  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 37776 ∨ 1404 ≤ h) →
+  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 37878 ∨ 1486 ≤ h) →
     StaticPrices p.G g w₀ Γ ∧ ParentPrices c D₁ E g w₀ Γ h
 def FirstDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 935 ≤ h) (hi : h ≤ 5309), h ≤ 1403 →
-    DivCost ((scale_first lo hi).net g w Γ) (3*h*1000) params880 g w Γ (692/100)
+    (lo : 936 ≤ h) (hi : h ≤ 5331), h ≤ 1485 →
+    DivCost ((scale_first lo hi).net g w Γ) (3*h*1000) params880 g w Γ (530/100)
 def SecondDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 1404 ≤ h) (hi : h ≤ 5309),
+    (lo : 1486 ≤ h) (hi : h ≤ 5331),
     DivCost ((scale_second lo hi).net g w Γ) (3*h*27) params1080 g w Γ (1992/100)
 open Iris71.Dual.Data
 theorem all_high (l : Laws params880 Dual.first catalog880 Dual.E₁)
     (l' : Laws params1080 Dual.second catalog1080 Dual.E₂)
-    (a : FirstDiv) (b : SecondDiv) : GoalPacket7101.Exclude 935 5309 := by
+    (a : FirstDiv) (b : SecondDiv) : GoalPacket7101.Exclude 936 5331 := by
   apply high_ranges
   · intro g w Γ h U₁ pk d lo hi hm
     have ht := tuning_first lo hm
@@ -129,17 +129,17 @@ open Iris71.Certificate.Data
 variable {p : Parameters} {cut : K → Ideal R} {Δ : Finset K}
 def LightPrice (g : Decoders) (w₀ : K) (Γ : Finset K) :=
   ∀ Δ ⊆ Γ, ∀ F : R, F ≠ 0 → Slim F → (∀ z ∈ Δ, MvPolynomial.aeval (point g w₀ z) F = 0) →
-    (Δ.card:ℚ) ≤ 4*Census.scale
+    (Δ.card:ℚ) ≤ (3623/1000)*Census.scale
 theorem Roots.fixed_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : Tight N t G C)
     (sel : Selection N C p g w₀ Γ cut) (hs₀ : Δ ⊆ Γ) (hm : ∀ z ∈ Δ, cut z ∈ A₀)
     (hf : ∀ P ∈ A₀, Fixed (φ P)) (hq : StaticPrices p.G g w₀ Γ) (hl : p.G.L = 11)
-    (ha : p.G.A ≤ 1/500) : (Δ.card:ℚ) ≤ 28/10*Census.scale := by
+    (ha : 0 ≤ p.G.A) : (Δ.card:ℚ) ≤ p.G.A*1331*Census.scale := by
   have hx := hs.stationary he th
   rw [hs.total] at hx
   have hh (P : Ideal R) (_hP : P ∈ A₀) : 0 ≤ staticFee slots (φ P) := area_pos _ _
   rw [← fiber_sum Δ cut hm]
   calc
-    _ ≤ ∑ P ∈ A₀, (1/500 * 121 * staticFee slots (φ P) * Census.scale) := by
+    _ ≤ ∑ P ∈ A₀, (p.G.A * 121 * staticFee slots (φ P) * Census.scale) := by
       refine sum_le_sum fun P hP => ?_
       have hz := hh P hP
       have hb := (single_le_sum hh hP).trans_lt hx
@@ -151,16 +151,16 @@ theorem Roots.fixed_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P
         ((filter_subset _ Δ).trans hs₀) (fun z hz => sel.fiber_on hs₀ z hz _ he')).trans ?_
       apply mul_le_mul_of_nonneg_right _ (by norm_num [Census.scale])
       rw [pow_succ,mul_assoc]
-      exact mul_le_mul ha (mul_le_mul_of_nonneg_right (by nlinarith) hz)
-        (by positivity) (by norm_num)
+      exact mul_le_mul le_rfl (mul_le_mul_of_nonneg_right (by nlinarith) hz)
+        (by positivity) ha
     _ ≤ _ := by
       rw [← sum_mul,← mul_sum]
       unfold Census.scale
-      linarith only [hx]
+      linarith only [mul_le_mul_of_nonneg_left hx.le ha]
 theorem Roots.moving_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : Tight N t G C)
     (sel : Selection N C p g w₀ Γ cut) (hs₀ : Δ ⊆ Γ) (hm : ∀ z ∈ Δ, cut z ∈ A₀)
     (hf : ∀ P ∈ A₀, ¬ Fixed (φ P)) (hq : LightPrice g w₀ Γ) :
-    (Δ.card:ℚ) ≤ 4*Census.scale := by
+    (Δ.card:ℚ) ≤ (3623/1000)*Census.scale := by
   refine hq Δ hs₀ _ hs.prod_ne (hs.travel he th hf) ?_
   intro z hz
   apply sel.onMark z (hs₀ hz)
@@ -169,8 +169,8 @@ theorem Roots.moving_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t 
     Ideal.mem_span_singleton.mpr (dvd_prod_of_mem _ hp)
   rwa [← hs.span _ hp] at hd
 theorem priced (th : Tight N (gate p*unitC C) G C) (hq : StaticPrices p.G g w₀ Γ)
-    (hl : p.G.L = 11) (ha : p.G.A ≤ 1/500) (hb : LightPrice g w₀ Γ)
-    (hx : 68/10 ≤ x) : DivCost N C p g w₀ Γ x := by
+    (hl : p.G.L = 11) (ha : 0 ≤ p.G.A) (hb : LightPrice g w₀ Γ)
+    (hx : p.G.A*1331+3623/1000 ≤ x) : DivCost N C p g w₀ Γ x := by
   intro cut sel
   let S₀ := divOnly Γ cut
   let I₀ := S₀.image cut
@@ -236,7 +236,7 @@ variable {A₀ : Finset (Ideal R)} {φ : Ideal R → R}
 variable {V₀ : Finset K}
 open Iris71.Certificate.Data Iris71.Dual.Data
 def Slender : Prop :=
-  ∀ {g w Γ h}, Packet g w Γ h → 935 ≤ h → h ≤ 5309 → LightPrice g w Γ
+  ∀ {g w Γ h}, Packet g w Γ h → 936 ≤ h → h ≤ 5331 → LightPrice g w Γ
 theorem first_cost (l : Laws params880 Dual.first catalog880 Dual.E₁) (sl : Slender) :
     FirstDiv := by
   intro g w Γ h U₁ pk d lo hi hm
@@ -244,7 +244,7 @@ theorem first_cost (l : Laws params880 Dual.first catalog880 Dual.E₁) (sl : Sl
     (by norm_num [gate,start,params880,Dual.val,Dual.unit,Certificate.rat])
     (by norm_num [gate,start,params880,Dual.val,Dual.unit,Certificate.rat]) (by decide)
   exact priced th (l pk (tuning_first lo hm) (Or.inl le_rfl)).1 rfl
-    (by norm_num [params880,cfg880G]) (sl pk lo hi) (by norm_num)
+    (by norm_num [params880,cfg880G]) (sl pk lo hi) (by norm_num [params880,cfg880G])
 theorem second_cost (l : Laws params1080 Dual.second catalog1080 Dual.E₂) (sl : Slender) :
     SecondDiv := by
   intro g w Γ h U₁ pk d lo hi
@@ -252,10 +252,10 @@ theorem second_cost (l : Laws params1080 Dual.second catalog1080 Dual.E₂) (sl 
     (by norm_num [gate,start,params1080,Dual.val,Dual.unit,Certificate.rat])
     (by norm_num [gate,start,params1080,Dual.val,Dual.unit,Certificate.rat]) (by decide)
   exact priced th (l pk (tuning_second lo hi) (Or.inr lo)).1 rfl
-    (by norm_num [params1080,cfg1080G]) (sl pk (by omega) hi) (by norm_num)
+    (by norm_num [params1080,cfg1080G]) (sl pk (by omega) hi) (by norm_num [params1080,cfg1080G])
 theorem high (l : Laws params880 Dual.first catalog880 Dual.E₁)
     (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (sl : Slender) :
-    GoalPacket7101.Exclude 935 5309 :=
+    GoalPacket7101.Exclude 936 5331 :=
   all_high l l' (first_cost l sl) (second_cost l' sl)
 end DivisorBox
 end Iris71.Geo
@@ -377,30 +377,30 @@ open Iris71.Certificate.Data Iris71.Dual.Data
 def Four : Prop :=
   ∀ {r : I → K} {g : Decoders} {Γ Δ : Finset K} {B₁ V₁ : Polynomial K} {J : Decoders} {a : ℕ}
     {w₀ : K} {q : Law},
-    Input r g Γ B₁ V₁ J a w₀ → (∃ h ≤ 5309, Packet g w₀ Γ h) → Δ ⊆ Γ → q ≠ 0 → jetDegree q ≤ 4 →
-    degreeOf 1 q ≤ 1 → degreeOf 2 q ≤ 254 → degreeOf 3 q ≤ 4 → Counts g Δ q →
-    Δ.card ≤ 4000000000000000
+    Input r g Γ B₁ V₁ J a w₀ → (∃ h ≤ 5331, Packet g w₀ Γ h) → Δ ⊆ Γ → q ≠ 0 → jetDegree q ≤ 4 →
+    degreeOf 1 q ≤ 1 → degreeOf 2 q ≤ 300 → degreeOf 3 q ≤ 5 → Counts g Δ q →
+    Δ.card ≤ 3623000000000000
 theorem slender (h4 : Four) : Slender := by
   intro g w Γ h pk lo hi Δ hs F hn ht hz
   obtain ⟨r,B₁,V₁,J,a,hI,_⟩ := pk.input lo hi
   obtain ⟨q,hq,hx,hy,ha,hb,hc⟩ := extract_law hn ht hz
   have hu := ha.trans ht.a
   have hv := hb.trans ht.b
-  suffices Δ.card ≤ 4000000000000000 by
-    rw [show 4*Census.scale = 4000000000000000 by norm_num [Census.scale]]
+  suffices Δ.card ≤ 3623000000000000 by
+    rw [show (3623/1000)*Census.scale = 3623000000000000 by norm_num [Census.scale]]
     exact_mod_cast this
   by_cases h₀ : wt (idxF slots) F = 0
-  · have hE : seedDegree q ≤ 36222009700 := by unfold seedDegree Soft.Twist.p;omega
+  · have hE : seedDegree q ≤ 63921222997 := by unfold seedDegree Soft.Twist.p;omega
     have h₁ := hI.value_small hs hq ((Quartz71.degree0_jetDegree q).trans (hx.trans ht.x))
       (Nat.eq_zero_of_le_zero (hy.trans h₀.le)) (hu.trans_lt (by decide)) hE
       (by decide) (by decide) hc
     omega
   rcases ht.rate (Nat.pos_of_ne_zero h₀) with h3|⟨hx',hb'⟩
-  · exact (hI.general_cubic20 hs hq (hx.trans h3) (hy.trans ht.y)
+  · exact (hI.general_cubic30 hs hq (hx.trans h3) (hy.trans ht.y)
       (hu.trans (by decide)) (hv.trans (by decide)) hc).trans (by decide)
   exact h4 hI ⟨_,hi,pk⟩ hs hq (hx.trans hx') (hy.trans ht.y) hu (hb.trans hb') hc
 theorem high_four (l : Laws params880 Dual.first catalog880 Dual.E₁)
-    (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (q : Four) : GoalPacket7101.Exclude 935 5309 :=
+    (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (q : Four) : GoalPacket7101.Exclude 936 5331 :=
   high l l' (slender q)
 end DivisorBox
 end Iris71.Geo

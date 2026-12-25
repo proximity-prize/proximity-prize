@@ -25,26 +25,31 @@ structure Cue where
   t : ℕ
   step : ℕ
   num : ℕ
+  alt : Bool := false
 def scale12 : ℕ := 1000000000000
-def capL (hi : ℕ) := (36373+hi)*1000*scale12/(129*p7000)+1
-def capE (lo : ℕ) := (47352+lo)*scale12/(3*lo)+1
+def capL (hi : ℕ) := (36393+hi)*1000*scale12/(129*p7000)+1
+def cap134 (hi : ℕ) := (36393+hi)*1000*scale12/(134*p7000)+1
+def Cue.slope (u : Cue) (hi : ℕ) := if u.alt then cap134 hi else capL hi
+def capE (lo : ℕ) := (47342+lo)*scale12/(3*lo)+1
 def Cue.tangent (u : Cue) (lo hi : ℕ) : Tangent :=
-  ⟨u.μ,rat scale12 u.α,rat scale12 u.β,rat scale12 (capL hi),
+  ⟨u.μ,rat scale12 u.α,rat scale12 u.β,rat scale12 (u.slope hi),
     rat scale12 u.c,rat scale12 u.t,rat scale12 (capE lo)⟩
 def Cue.box (u : Cue) (r : Ticket) (a b : ℕ) : Tray := ⟨r.x,r.y,a,b,u.A,u.B⟩
 def Cue.basic (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
-  decide (935 ≤ lo ∧ hi ≤ 5309 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
+  decide (936 ≤ lo ∧ hi ≤ 5331 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
     0 < u.A ∧ 0 < u.B ∧ 0 < u.β ∧ 6*r.y*r.ah < p7000 ∧
     r.ah * (r.y*u.A+28892+(2*r.y-1)*14446) < p7000 ∧ r.bh*u.B < p7000)
 def Cue.cubic (u : Cue) (hi : ℕ) : Bool :=
   let lead := u.μ*u.β-scale12
   decide (scale12 ≤ u.μ*u.β ∧
     1000*(u.c*p7000*scale12+u.β*scale12)+8001*p7000*scale12^2 ≤
-      1000*(2*lead*u.t*p7000+u.μ*(capL hi)*u.β*p7000+u.α*scale12*p7000) ∧
-    1000*(lead*u.t^2+4*(capL hi)*scale12^2) ≤ 8001*u.α*scale12^2+2000*u.c*u.t*scale12 ∧
-    u.c*u.t^2 ≤ 4*(capL hi)*u.α*scale12 ∧
-    89*scale12^2 ≤ 40*lead*(u.α+capL hi) ∧
-    u.β ≤ p7000*(u.α+capL hi))
+      1000*(2*lead*u.t*p7000+u.μ*(u.slope hi)*u.β*p7000+u.α*scale12*p7000) ∧
+    1000*(lead*u.t^2+4*(u.slope hi)*scale12^2) ≤ 8001*u.α*scale12^2+2000*u.c*u.t*scale12 ∧
+    u.c*u.t^2 ≤ 4*(u.slope hi)*u.α*scale12 ∧
+    89*scale12^2 ≤ 40*lead*(u.α+u.slope hi) ∧
+    u.β ≤ p7000*(u.α+u.slope hi) ∧
+    (u.alt = true → u.slope hi ≤ u.α ∧
+       10000001*scale12^2 ≤ 4000000*lead*(u.α+u.slope hi)))
 def Cue.fees (u : Cue) (r : Ticket) (hi : ℕ) : Bool :=
   let d := badDegree r.x r.y
   let k := badHeight r.y r.ah r.bh
@@ -56,14 +61,14 @@ def Cue.pre (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.basic r lo hi && u.cubic hi && u.fees r hi
 def Covered (r : Ticket) (a b : ℕ) : Prop := r.al ≤ a ∧ a ≤ r.ah ∧ r.bl ≤ b ∧ b ≤ r.bh
 def Coherent (u : Cue) (r : Ticket) (lo hi : ℕ) : Prop :=
-  935 ≤ lo ∧ hi ≤ 5309 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
+  936 ≤ lo ∧ hi ≤ 5331 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
   ∀ a b h, Covered r a b → lo ≤ h → h ≤ hi →
     Fits (u.tangent lo hi) (u.box r a b) h ∧ a*u.A < p7000 ∧ 6*r.y*a < p7000 ∧
     (let d : ℚ := badDegree r.x r.y
      let k : ℚ := badHeight r.y a b
      let t := u.tangent lo hi
-     t.L*d < 1 ∧
-     t.μ*p7000*b + ((cost (t.L*d)*d+1)*k+d) ≤ Dual.val r.rate*Census.scale)
+     rat scale12 (capL hi)*d < 1 ∧
+     t.μ*p7000*b + ((cost (rat scale12 (capL hi)*d)*d+1)*k+d) ≤ Dual.val r.rate*Census.scale)
 end Iris71.Geo.Radial
 end
 end
@@ -693,13 +698,13 @@ def Cue.pitch (u : Cue) (r : Ticket) (lo hi : ℕ) : Pitch :=
   let y := r.y
   let e := capE lo
   let d := 2*x*y-y^2
-  let α := capL hi + u.α
+  let α := u.slope hi + u.α
   let z := e*(α*(d-x)+u.β*(2*y-1))
-  let c := 2*e*(α*(y*88021+(x-y)*28892)+u.β*(y*u.B+28893))+28892*z
-  let b := 2*e*(α*d+2*u.β*y)+z*y
+  let c := 2*e*(α*(y*88021+(x-y)*28892)+u.β*(y*u.B+28893))
+  let b := 2*e*(α*d+2*u.β*y)
   let v₀ := denRoof-2*e*(α*(2*x-y)+2*u.β)
-  let v := v₀-4*z
-  ⟨c,b,v,v₀-v,z,y⟩
+  let v := max v₀ (2*z)
+  ⟨c,b,v,1,0,y⟩
 def Pitch.roof (d : Pitch) : Roof :=
   ⟨d.c,(denRoof:ℚ)-d.u,d.v,d.t,d.z,d.y⟩
 def Pitch.stop (d : Pitch) (i : ℕ) := d.z*(28892-d.y*i)/d.t
@@ -727,7 +732,7 @@ def Pitch.units (d : Pitch) (q : Tray) (p k : ℕ) :=
   d.z*d.y*d.diag q p k - d.u*d.flat q p k
 def costCheck (lo A B cap wall : ℕ) : Bool :=
   let w := 4*denRoof*88021*wall
-  decide (3*100000000*lo*A*B*cap + w*(12520298500*A*B + 12956932*88021*lo*(A+B))
+  decide (3*100000000*lo*A*B*cap + w*(13253808900*A*B + 12814346*88021*lo*(A+B))
     < w*(57937429*lo*A*B))
 def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   let q := u.box r r.al r.bl
@@ -737,7 +742,7 @@ def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
 def easyCheck (r : Ticket) : Bool :=
   decide (246*Dual.unit ≤ r.rate) ||
   decide (r.x = 4 ∧ r.y = 1 ∧ r.bh ≤ 30 ∧
-    320000*(2130706433*r.bh+30100) ≤ r.rate*10000000) ||
+    340000*(2130706433*r.bh+30100) ≤ r.rate*10000000) ||
   decide (3 ≤ r.y ∧ 0 < tinyFee r.x r.y ∧
     400000*(2130706433*r.bh+30100) ≤ r.rate*10000000)
 def checkBook (v : Book) (w : ℕ → Cue) (lo hi i : ℕ) : Bool :=
@@ -1052,27 +1057,26 @@ open Iris71.Certificate
 variable {r : Ticket} {u : Cue} {lo hi h i j a b : ℕ}
 variable {d : Pitch} {q : Tray} {l p k n : ℕ}
 def Cue.origin (u : Cue) (r : Ticket) (lo hi : ℕ) :=
-  2*capE lo*((capL hi+u.α)*(r.y*88021+(r.x-r.y)*28892)+u.β*(r.y*u.B+28893))
+  2*capE lo*((u.slope hi+u.α)*(r.y*88021+(r.x-r.y)*28892)+u.β*(r.y*u.B+28893))
 def Cue.horiz (u : Cue) (r : Ticket) (lo hi : ℕ) :=
-  2*capE lo*((capL hi+u.α)*(2*r.x*r.y-r.y^2)+2*u.β*r.y)
+  2*capE lo*((u.slope hi+u.α)*(2*r.x*r.y-r.y^2)+2*u.β*r.y)
 def Cue.vert (u : Cue) (r : Ticket) (lo hi : ℕ) :=
-  2*capE lo*((capL hi+u.α)*(2*r.x-r.y)+2*u.β)
+  2*capE lo*((u.slope hi+u.α)*(2*r.x-r.y)+2*u.β)
 def Cue.bend (u : Cue) (r : Ticket) (lo hi : ℕ) :=
-  capE lo*((capL hi+u.α)*(2*r.x*r.y-r.y^2-r.x)+u.β*(2*r.y-1))
-def kink (y i j : ℕ) := max (0:ℚ) ((28892-y*(i:ℚ))/2-2*j)
+  capE lo*((u.slope hi+u.α)*(2*r.x*r.y-r.y^2-r.x)+u.β*(2*r.y-1))
 theorem area_width {x y : ℕ} (hy : 0 < y) (hxy : y ≤ x) : y^2+x ≤ 2*x*y := by
   nlinarith only [Nat.mul_le_mul_right y hxy,Nat.mul_le_mul_left x hy]
-theorem Cue.line (u : Cue) (lo hi a b i j : ℕ) (hy : 0 < r.y) (hxy : r.y ≤ r.x) :
-    (denRoof:ℚ)*envelope (u.tangent lo hi) (u.box r a b) i j =
+theorem Cue.line (u : Cue) (lo hi a b i j τ : ℕ) (hy : 0 < r.y) (hxy : r.y ≤ r.x) :
+    (denRoof:ℚ)*envelope (u.tangent lo hi) (u.box r a b) i j τ =
       u.origin r lo hi + ((denRoof:ℚ)-u.horiz r lo hi)*i +
-      ((denRoof:ℚ)-u.vert r lo hi)*j + 2*u.bend r lo hi*kink r.y i j := by
+      ((denRoof:ℚ)-u.vert r lo hi)*j + 2*u.bend r lo hi*((τ:ℚ)-j) := by
   have h₀ := area_width hy hxy
   have h₁ : r.y^2 ≤ 2*r.x*r.y := by omega
   have h₂ : r.x ≤ 2*r.x*r.y-r.y^2 := by omega
   have h₃ : r.y ≤ 2*r.x := by omega
   have h₄ : 1 ≤ 2*r.y := by omega
   unfold origin horiz vert bend denRoof
-  simp only [tangent,envelope,box,rat,kink,Nat.cast_mul,Nat.cast_add,Nat.cast_pow,Nat.cast_sub h₁,
+  simp only [tangent,envelope,box,rat,Nat.cast_mul,Nat.cast_add,Nat.cast_pow,Nat.cast_sub h₁,
     Nat.cast_sub h₂,Nat.cast_sub h₃,Nat.cast_sub h₄,Nat.cast_sub hxy,Nat.cast_one,Nat.cast_ofNat]
   have hs : (scale12:ℚ) ≠ 0 := by norm_num [scale12]
   field_simp
@@ -1093,33 +1097,30 @@ open scoped Classical
 open Iris71.Certificate
 variable {r : Ticket} {u : Cue} {lo hi h i j a b : ℕ}
 variable {d : Pitch} {q : Tray} {l p k n : ℕ}
-theorem pitch_rise (a b c z y i j : ℕ) :
-    let v₀ := denRoof-c
-    let v := v₀-4*z
-    let d : Pitch := ⟨a+28892*z,b+z*y,v,v₀-v,z,y⟩
-    (a:ℚ)+((denRoof:ℚ)-b)*i+((denRoof:ℚ)-c)*j+(2*(z:ℚ))*kink y i j
-       ≤ d.roof.value i j := by
-  intro v₀ v d
-  have hd : v ≤ v₀ := Nat.sub_le ..
-  have he : (denRoof:ℚ)-c ≤ (v₀:ℚ) := nat_sub_up _ _
-  have hv : (v₀:ℚ)-4*z ≤ v := by
-    simpa only [Nat.cast_mul,Nat.cast_ofNat] using nat_sub_up v₀ (4*z)
-  have hj := Nat.cast_nonneg (α:=ℚ) j
-  simp only [Roof.value,Roof.tail,Pitch.roof,d,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_sub hd]
-  rw [kink]
-  rcases le_total ((28892-y*(i:ℚ))/2-2*j) 0 with h|h
-  · rw [max_eq_left h]
-    have h₀ := le_max_right (0:ℚ) (((v₀:ℚ)-v)*j-z*(28892-y*(i:ℚ)))
-    linarith only [h₀,mul_le_mul_of_nonneg_right he hj]
-  rw [max_eq_right h]
-  have h₀ := le_max_left (0:ℚ) (((v₀:ℚ)-v)*j-z*(28892-y*(i:ℚ)))
-  linarith only [h₀,mul_le_mul_of_nonneg_right he hj,mul_le_mul_of_nonneg_right hv hj]
-theorem Cue.rise (u : Cue) (lo hi a b i j : ℕ) (hy : 0 < r.y) (hxy : r.y ≤ r.x) :
-    (denRoof:ℚ)*envelope (u.tangent lo hi) (u.box r a b) i j ≤
-      (u.pitch r lo hi).roof.value i j := by
-  rw [u.line lo hi a b i j hy hxy]
+/- A vertical polynomial of degree τ has root multiplicity j ≤ τ.
+The two nonnegative lengths j and τ-j pay the two slopes separately. -/
+theorem pitch_rise (a b c z y i j τ : ℕ) (hj : j ≤ τ) :
+    let v := max (denRoof-c) (2*z)
+    let d : Pitch := ⟨a,b,v,1,0,y⟩
+    (a:ℚ)+((denRoof:ℚ)-b)*i+((denRoof:ℚ)-c)*j+(2*(z:ℚ))*((τ:ℚ)-j)
+       ≤ d.roof.value i τ := by
+  intro v d
+  have ha : (denRoof:ℚ)-c ≤ v :=
+    (nat_sub_up _ _).trans (by exact_mod_cast (le_max_left (denRoof-c) (2*z)))
+  have hb : 2*(z:ℚ) ≤ v := by exact_mod_cast (le_max_right (denRoof-c) (2*z))
+  have hc : (j:ℚ) ≤ τ := by exact_mod_cast hj
+  have htail : 0 ≤ d.roof.tail i τ := le_max_left ..
+  have hv : ((denRoof:ℚ)-c)*j+2*(z:ℚ)*((τ:ℚ)-j) ≤ v*(τ:ℚ) := by
+    linarith only [mul_le_mul_of_nonneg_right ha (Nat.cast_nonneg (α:=ℚ) j),
+      mul_le_mul_of_nonneg_right hb (sub_nonneg.mpr hc)]
+  change _ ≤ (a:ℚ)+((denRoof:ℚ)-b)*i+(v:ℚ)*τ+d.roof.tail i τ
+  linarith only [hv,htail]
+theorem Cue.rise (u : Cue) (lo hi a b i j τ : ℕ) (hj : j ≤ τ) (hy : 0 < r.y) (hxy : r.y ≤ r.x) :
+    (denRoof:ℚ)*envelope (u.tangent lo hi) (u.box r a b) i j τ ≤
+      (u.pitch r lo hi).roof.value i τ := by
+  rw [u.line lo hi a b i j τ hy hxy]
   exact pitch_rise (u.origin r lo hi) (u.horiz r lo hi) (u.vert r lo hi)
-    (u.bend r lo hi) r.y i j
+    (u.bend r lo hi) r.y i j τ hj
 end Iris71.Geo.Radial
 end
 end
@@ -1137,8 +1138,8 @@ open Iris71.Certificate
 variable {r : Ticket} {u : Cue} {lo hi h i j a b : ℕ}
 variable {d : Pitch} {q : Tray} {l p k n : ℕ}
 def density (h a b : ℕ) : ℚ :=
-  57937429/100000000 - 125202985/(1000000*h) -
-    (12956932/100000000)*(88021/a+88021/b)
+  57937429/100000000 - 132538089/(1000000*h) -
+    (12814346/100000000)*(88021/a+88021/b)
 theorem density_compare {A B c w : ℕ} (hl : 0 < lo) (ha : 0 < A) (hb : 0 < B)
     (hc : costCheck lo A B c w = true) :
     3*(c:ℚ) < 4*denRoof*88021*(w:ℚ)*density lo A B := by
@@ -1197,11 +1198,11 @@ variable {m W : Form} {k : ℕ}
 theorem Law.paid_step (p : Law F J N D G) (l : PlaneLaw P F d)
     (hu : U ≤ bin (tray F A B) 0 0)
     (hg : Grid (mass (tray F A B))) (hw : Monotone (W i))
-    (ho : ∀ Q ∈ successive U F i, ¬F ∣ Q → (n+1:ℚ) ≤ W i ((vertical F Q).rootMultiplicity G)) :
+    (ho : ∀ Q ∈ successive U F i, ¬F ∣ Q → (n+1:ℚ) ≤ W i ((vertical F Q).natDegree)) :
     6*((finrank Ω (successive U F i):ℚ)-finrank Ω (successive U F (i+1))) ≤
       paid (mass (tray F A B)) W n i * planeA F * planeB F := by
   obtain ⟨k,hk,hg'⟩ : ∃ k, (k = 14447 ∨ (n+1:ℚ) ≤ W i k) ∧
-      ∀ Q ∈ successive U F i, ¬F ∣ Q → k ≤ (vertical F Q).rootMultiplicity G := by
+      ∀ Q ∈ successive U F i, ¬F ∣ Q → k ≤ (vertical F Q).natDegree := by
     by_cases hx : ∃ k, (n+1:ℚ) ≤ W i k
     · exact ⟨Nat.find hx,Or.inr (Nat.find_spec hx),fun Q hQ hn => Nat.find_min' hx (ho Q hQ hn)⟩
     exact ⟨14447,Or.inl rfl,fun Q hQ hn => (hx ⟨_,ho Q hQ hn⟩).elim⟩
@@ -1219,7 +1220,7 @@ theorem Law.paid_all (p : Law F J N D G) (l : PlaneLaw P F d)
     (hu : U ≤ bin (tray F A B) 0 0)
     (hg : Grid (mass (tray F A B))) (hw : ∀ i < k, Monotone (W i))
     (ht : mass (tray F A B) k 0 = 0)
-    (ho : ∀ i < k, ∀ Q ∈ successive U F i, ¬F ∣ Q → (n+1:ℚ) ≤ W i ((vertical F Q).rootMultiplicity G)) :
+    (ho : ∀ i < k, ∀ Q ∈ successive U F i, ¬F ∣ Q → (n+1:ℚ) ≤ W i ((vertical F Q).natDegree)) :
     6*(finrank Ω U:ℚ) ≤ (∑ i ∈ range k, paid (mass (tray F A B)) W n i) * planeA F * planeB F := by
   have hr := sum_le_sum (s:=range k) (fun i hi => p.paid_step l hu hg
     (hw i (mem_range.mp hi)) (ho i (mem_range.mp hi)))
@@ -1242,7 +1243,7 @@ theorem Law.integrate (p : Law F J N D G) (l : PlaneLaw P F d)
     (hw : ∀ i < k, Monotone (W i)) (hw' : ∀ i < k, ∀ j, 0 ≤ W i j)
     (ht : mass (tray F A B) k 0 = 0)
     (ho : ∀ n, ∀ i < k, ∀ Q ∈ successive (V n) F i, ¬F ∣ Q →
-      (n+1:ℚ) ≤ W i ((vertical F Q).rootMultiplicity G)) (t : ℕ) :
+      (n+1:ℚ) ≤ W i ((vertical F Q).natDegree)) (t : ℕ) :
     6*(∑ n ∈ range t, (finrank Ω (V n):ℚ)) ≤ mean (mass (tray F A B)) W k * planeA F * planeB F := by
   have hg := mass_grid (A:=A) (B:=B) l ha hb
   rw [Finset.mul_sum]
@@ -1275,7 +1276,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   apply mem_bin.mpr
   intro e he
   have hb' := sections_le slots ![q.a*q.A-1,q.b*q.B-1] (marks5 g s t)
-    (loadWeights (47352+h) (3*h)) (n+1) hQ
+    (loadWeights (47342+h) (3*h)) (n+1) hQ
   rw [boxSpace,MvPolynomial.mem_restrictSupport_iff] at hb'
   obtain ⟨hx,hy,hs⟩ := hb' he
   have hs₀ : e 3 ≤ q.a*q.A-1 := hs 0
@@ -1284,7 +1285,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   exact ⟨hx,hy,by omega,by omega⟩
 def layerRank (g : Decoders) (s : K) (t : Finset K) (h : ℕ) (q : Tray) :=
   ∑ n ∈ range (horizon h), (finrank Ω (layers g s t h (q.a*q.A) (q.b*q.B) n):ℚ)
-theorem layer_lower (sp : SupplyPrice7101) (pk : Packet g s t h) (hl : 935 ≤ h) (hh : h ≤ 5309)
+theorem layer_lower (sp : SupplyPrice7101) (pk : Packet g s t h) (hl : 936 ≤ h) (hh : h ≤ 5331)
     (ha : 0 < q.a*q.A) (ha' : q.a*q.A < p7000)
     (hb : 0 < q.b*q.B) (hb' : q.b*q.B < p7000) :
     density h (q.a*q.A) (q.b*q.B)*h*88021*wall q*q.a*q.b ≤ 6*layerRank g s t h q := by
@@ -1300,7 +1301,7 @@ theorem Law.layer_upper (p : Law F J N D G) (l : PlaneLaw P F 1)
     (ha : 0 < planeA F) (hb : 0 < planeB F) (hA : 0 < A) (hB : 0 < B)
     (hd : d.good (tray F A B) u.step u.num = true)
     (hu : ∀ n i, ∀ Q ∈ successive (layers g s t h (planeA F*A) (planeB F*B) n) F i,
-       ¬ F ∣ Q → (n+1:ℚ) ≤ load d h i ((vertical F Q).rootMultiplicity G)) :
+       ¬ F ∣ Q → (n+1:ℚ) ≤ load d h i ((vertical F Q).natDegree)) :
     6*layerRank g s t h (tray F A B) ≤
       mean (mass (tray F A B)) (load d h) (u.step*u.num) * planeA F * planeB F := by
   have he := Pitch.stable hd

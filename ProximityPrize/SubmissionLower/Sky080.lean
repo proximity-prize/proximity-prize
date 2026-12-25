@@ -825,7 +825,7 @@ theorem filter_reach (R : Cards P (frame r B V F w) q)
     (hc : fit R m d (s*(degreeOf 3 P+4)) h a u (degreeOf 3 P+4))
     (hd : d.bM ≤ 128)
     (hp' : (10000+89000*(d.B+3*d.w-1))*(s+d.w) + 10000*(outside d R.tags q μ ν+1)
-      ≤ 10000*319863) : Γ.card ≤ 319863*E := by
+      ≤ 10000*339863) : Γ.card ≤ 339863*E := by
   let Ω := Γ.filter fun z => ¬ μ < faults R (raw f z) (label z)
   let Δ := Ω.filter fun z => ¬ ν < R.movingLoss d (raw f z) (label z)
   have hΩ : Ω ⊆ Γ := filter_subset ..
@@ -887,7 +887,7 @@ def Valid (R : Cards C₀.P (frame r B V F w) C₀.q) (m : Bool) (d : Plan) (s H
   Bounds (primary m d R.tags) C₀.P u (s*e) H ∧
   H + d.k*ht C₀.P + limit m d*μ + d.bM*ν ≤ d.m*target + total R m d + u*a ∧
   fit R m d (s*e) H a u e ∧ d.bM ≤ 128 ∧
-  (10000+89000*(d.B+3*d.w-1))*(s+d.w) + 10000*(outside d R.tags C₀.q μ ν+1) ≤ 10000*319863
+  (10000+89000*(d.B+3*d.w-1))*(s+d.w) + 10000*(outside d R.tags C₀.q μ ν+1) ≤ 10000*339863
 def Approved (h : Input r g t B V F a w) (E : ℕ) : Prop :=
   ∀ C : Axis.Shared.Fixed h E, 1000000000 ≤ degreeOf 3 C.P →
     ∀ R : Cards C.P (frame r B V F w) C.q, ∃ m d s H u μ ν, Valid C R m d s H u μ ν
@@ -908,10 +908,10 @@ variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {
 variable {H : Law} {b : ℕ}
 theorem Input.quartic_of_adjusted (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : Irreducible H) (hx : jetDegree H ≤ 4) (hv : degreeOf 1 H = 1)
-    (ha : degreeOf 2 H ≤ 30000) (hw : 0 < degreeOf 3 H) (hb : degreeOf 3 H ≤ b)
+    (ha : degreeOf 2 H ≤ 400000) (hw : 0 < degreeOf 3 H) (hb : degreeOf 3 H ≤ b)
     (hc : Counts g Γ H)
-    (hl : Pressure.Deck.Adjust.Approved h (p*b+30100)) :
-    Γ.card ≤ 320000*(p*b+30100) := by
+    (hl : Pressure.Deck.Adjust.Approved h (p*b+(degreeOf 2 H+100))) :
+    Γ.card ≤ 340000*(p*b+(degreeOf 2 H+100)) := by
   exact h.quartic_of_tall hΓ hn hx hv hw ha hb hc (Pressure.Deck.Adjust.tall hl)
 end Quartz71
 end
@@ -988,7 +988,7 @@ def Safe :=
   4 ≤ p.d.B ∧ p.d.B ≤ 170 ∧ 1 ≤ p.d.w ∧ p.d.w ≤ 45 ∧ p.d.B+3*p.d.w ≤ 450 ∧
   4 ≤ p.u ∧ p.u ≤ 250 ∧ p.d.bM ≤ 128 ∧ p.d.b₁+2 ≤ p.s ∧
   p.d.b₄ = gain p.boost p.d .mobile ∧
-  (10000+89000*(p.d.B+3*p.d.w-1))*(p.s+p.d.w) + 10000*(p.drop+1) ≤ 10000*319863
+  (10000+89000*(p.d.B+3*p.d.w-1))*(p.s+p.d.w) + 10000*(p.drop+1) ≤ 10000*339863
 def Match :=
   cols p.d.B p.d.w = p.full ∧ weights p.d.B p.d.w = p.big ∧
   cols (p.d.B-4) (p.d.w-1) = p.sub ∧ weights (p.d.B-4) (p.d.w-1) = p.small ∧
@@ -1091,14 +1091,14 @@ structure Profile where
   once : ℕ
 namespace Profile
 variable (v : Profile)
-def Condition := v.a+935 ≤ v.b ∧ v.b ≤ v.a+5309 ∧ v.b ≤ 21100 ∧
+def Condition := v.a+936 ≤ v.b ∧ v.b ≤ v.a+5331 ∧ v.b ≤ 21100 ∧
   v.m + v.low = sites ∧ v.n + v.third = v.m ∧ v.j + v.M + v.R + v.once = v.n ∧
   d₀+3*v.x ≤ v.m+2*v.n+v.j ∧ v.n+3*v.b ≤ v.x ∧
   2*v.m+v.n+3*v.j+6*v.b ≤ 3*d₀+3*v.x ∧ 3*v.m+v.n+4*v.j+8*v.b ≤ 4*d₀+5*v.x ∧
   3*d₀+2*v.x+3*v.a+v.b ≤ 2*v.m+v.n+2*v.j ∧
   8*d₀+5*v.x+6*v.a+2*v.b ≤ 2*sites+3*v.m+3*v.n+4*v.j ∧
-  204811*1476+2052*v.x ≤ 1476*v.m+1452*v.n+1428*v.j ∧
-  6077 ≤ v.n ∧ 32000 ≤ v.x
+  204713*1476+2052*v.x ≤ 1476*v.m+1452*v.n+1428*v.j ∧
+  5902 ≤ v.n ∧ 32000 ≤ v.x
 def ordinary := 3*v.m+2*v.n+4*v.j+6*v.b ≤ 4*d₀+5*v.x+v.M
 def balanced := 2*v.m+2*v.n+2*v.j+2*v.b ≤ 3*d₀+3*v.x
 def cubic := 2*v.m+v.n+3*v.j+v.R+4*v.b ≤ 3*d₀+3*v.x

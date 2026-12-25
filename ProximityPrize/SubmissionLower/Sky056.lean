@@ -126,7 +126,7 @@ theorem short_eval (g : Decoders) (s z : K) (H : Raw) :
   down_eval (physicalPoint g s z) H
 theorem senses (hz : ∀ z ∈ Γ, eval (pair g s z) (down (includeRaw H)) = 0)
     (hb : ∀ z ∈ Γ, eval (pair g s z) (down (includeRaw (den H))) ≠ 0) :
-    Reads (pair g s) g Γ (down (includeRaw (den H))) (fun i => down (includeRaw (num H i))) 136381 := by
+    Reads (pair g s) g Γ (down (includeRaw (den H))) (fun i => down (includeRaw (num H i))) 136402 := by
   intro z hm i hi
   have he := hz z hm
   have hn := hb z hm
@@ -174,7 +174,7 @@ theorem exact_eval (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N
   simp only [turn,den,force,map_sub,map_mul,map_pow]
   linear_combination -eval x M*eval x (pderiv 0 F)*hz
 theorem correct (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N + eval x M * dX (x 0) = 0)
-    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136381) :
+    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136402) :
     eval x (num M N i) = eval x (den M) ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x (loss M N) = dX (eval x (den M)) := by
     apply mul_left_cancel₀ hb
@@ -284,7 +284,7 @@ theorem ladder (h : Bound M d 0 ![a,0]) (k : Bound N d 0 ![a,0]) (hd : 1 ≤ d) 
   exact descend_fit (fits_box (Nat.zero_le _) hU (den_tile h) (fun i _ => num_tile h k hd i))
 theorem senses (hz : ∀ z ∈ Γ, eval (short g s z) N + eval (short g s z) M * dX (short g s z 0) = 0)
     (hb : ∀ z ∈ Γ, eval (Still.pair g s z) (down (includeRaw (den M))) ≠ 0) :
-    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136381 := by
+    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136402 := by
   intro z hm i hi
   have he := hz z hm
   have hn := hb z hm
@@ -314,22 +314,22 @@ variable {M N : Raw} {i : ℕ} {x : Fin 5 → BaseField} {y : Polynomial L}
 variable {Γ Δ : Finset K} {g : Decoders} {s z : K} {h : ℕ}
 open Still (down panel panel_good panel_le short short_eval)
 theorem panel_cost :
-    mixed (⊥ : Ideal PairRing) [panel 4 254,panel 4 254] ≤ 32512 := by
+    mixed (⊥ : Ideal PairRing) [panel 4 300,panel 4 300] ≤ 38400 := by
   have hh : dim (⊥ : Ideal PairRing) ≤ 1+1 := by simp
   have hl : ProperList ([]:List (Submodule Ω PairRing)) := by simp [ProperList]
-  have hp := panel_good 4 254
-  have hc := cube_good Ω ![4*254,4*4]
-  refine (mixed_mono (hl.cons hp) hh hp hc (panel_le 4 254)).trans ?_
+  have hp := panel_good 4 300
+  have hc := cube_good Ω ![4*300,4*4]
+  refine (mixed_mono (hl.cons hp) hh hp hc (panel_le 4 300)).trans ?_
   rw [mixed_perm (I:=(⊥ : Ideal PairRing)) ((hl.cons hp).cons hc) hh
-    (List.Perm.swap (panel 4 254) (cube Ω ![4*254,4*4]) [])]
-  refine (mixed_mono (hl.cons hc) hh hp hc (panel_le 4 254)).trans ?_
+    (List.Perm.swap (panel 4 300) (cube Ω ![4*300,4*4]) [])]
+  refine (mixed_mono (hl.cons hc) hh hp hc (panel_le 4 300)).trans ?_
   rw [Radial.mixed_cube]
   norm_num
-theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5309) (hs : Δ ⊆ Γ)
-    (hm : Bound M 4 0 ![254,0]) (hn : Bound N 4 0 ![254,0])
+theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5331) (hs : Δ ⊆ Γ)
+    (hm : Bound M 4 0 ![300,0]) (hn : Bound N 4 0 ![300,0])
     (hz : ∀ z ∈ Δ, eval (short g 0 z) N + eval (short g 0 z) M * dX (short g 0 z 0) = 0)
     (hb : ∀ z ∈ Δ, eval (short g 0 z) M ≠ 0) :
-    Δ.card ≤ 140000000000000 := by
+    Δ.card ≤ 165000000000000 := by
   have hd : ∀ z ∈ Δ, eval (Still.pair g 0 z) (down (includeRaw (den M))) ≠ 0 := by
     intro z he
     rw [short_eval,map_ne_zero_iff _ (algebraMap BaseField Ω).injective,den,map_pow]
@@ -337,8 +337,8 @@ theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5309) (hs : Δ ⊆ Γ)
   have h₁ := (ladder hm hn (by decide) (by decide)).total pk hh hs (senses hz hd)
     hd (Still.pair_inj g 0).injOn (J:=⊥) (by infer_instance) le_rfl (n:=2)
     (by simp) (fun z _ => by simp)
-  change (Δ.card:ℚ) ≤ 65500^2 * mixed ⊥ [panel 4 254,panel 4 254] at h₁
-  have hu : (Δ.card:ℚ) ≤ 140000000000000 := by linarith only [h₁,panel_cost]
+  change (Δ.card:ℚ) ≤ 65500^2 * mixed ⊥ [panel 4 300,panel 4 300] at h₁
+  have hu : (Δ.card:ℚ) ≤ 165000000000000 := by linarith only [h₁,panel_cost]
   exact_mod_cast hu
 end Iris71.Geo.Quill
 end
@@ -387,14 +387,14 @@ theorem bring_free (G : Law) : degreeOf 2 (bring G) = 0 := by
   obtain ⟨i,_,he⟩ := mem_vars_rename _ _ (mem_vars_iff_degreeOf_ne_zero.mpr h)
   exact Fin.succAbove_ne _ _ he
 theorem bring_bound (hu : degreeOf 0 G ≤ 4) (hv : degreeOf 1 G = 0)
-    (ha : degreeOf 2 G ≤ 254) (hb : degreeOf 3 G = 0) :
-    Bound (bring G) 4 0 ![254,0] := by
+    (ha : degreeOf 2 G ≤ 300) (hb : degreeOf 3 G = 0) :
+    Bound (bring G) 4 0 ![300,0] := by
   apply bound_iff.mpr
   intro e he
   have h₀ : e 0 ≤ 4 := (le_degreeOf_of_mem_support (planeVar 0) he).trans ((bring_degree G 0).le.trans hu)
   have h₁ : e 1 ≤ 0 := (le_degreeOf_of_mem_support (planeVar 1) he).trans ((bring_degree G 1).le.trans hv.le)
   have h₂ : e 2 ≤ 0 := (le_degreeOf_of_mem_support 2 he).trans (bring_free G).le
-  have h₃ : e 3 ≤ 254 := (le_degreeOf_of_mem_support (planeVar 2) he).trans ((bring_degree G 2).le.trans ha)
+  have h₃ : e 3 ≤ 300 := (le_degreeOf_of_mem_support (planeVar 2) he).trans ((bring_degree G 2).le.trans ha)
   have h₄ : e 4 ≤ 0 := (le_degreeOf_of_mem_support (planeVar 3) he).trans ((bring_degree G 3).le.trans hb.le)
   exact ⟨by omega,by omega,h₃,h₄⟩
 theorem bring_at (x : Fin 5 → BaseField) (hv : degreeOf 1 G = 0) (hb : degreeOf 3 G = 0) :
@@ -515,24 +515,24 @@ theorem capture (hv : degreeOf 1 G = 1) :
     exact ⟨H,hd.trans (dvd_mul_left ..),hi,hv⟩
 theorem scalar (q : Input r g Γ B₁ V₁ J a s) (hs : Δ ⊆ Γ) (hn : G ≠ 0)
     (hu : degreeOf 0 G ≤ 4) (hv : degreeOf 1 G = 0)
-    (ha : degreeOf 2 G ≤ 254) (hb : degreeOf 3 G ≤ 4) (hc : Counts g Δ G) :
-    Δ.card ≤ 240000000000 := by
-  have he : Quartz71.seedDegree G ≤ 8522825986 := by
+    (ha : degreeOf 2 G ≤ 300) (hb : degreeOf 3 G ≤ 5) (hc : Counts g Δ G) :
+    Δ.card ≤ 296000000000 := by
+  have he : Quartz71.seedDegree G ≤ 10653532465 := by
     unfold Quartz71.seedDegree Soft.Twist.p
     omega
   have ht := q.value_small hs hn hu hv (ha.trans_lt (by decide)) he (by decide) (by decide) hc
   omega
-theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5309)
+theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5331)
     (hs : Δ ⊆ Γ) (hu : degreeOf 0 G ≤ 4) (hv : degreeOf 1 G = 1)
-    (ha : degreeOf 2 G ≤ 254) (hb : degreeOf 3 G = 0) (hc : Counts g Δ G) :
-    Δ.card ≤ 141000000000000 := by
+    (ha : degreeOf 2 G ≤ 300) (hb : degreeOf 3 G = 0) (hc : Counts g Δ G) :
+    Δ.card ≤ 166000000000000 := by
   let A := Δ.filter (fun z => eval (Quartz71.point g z) (slopeQ G) = 0)
   let U := Δ.filter (fun z => ¬ eval (Quartz71.point g z) (slopeQ G) = 0)
   have hm : degreeOf 3 (slopeQ G) = 0 := Nat.eq_zero_of_le_zero ((slope_cap 3 G).trans hb.le)
-  have ht : A.card ≤ 240000000000 :=
+  have ht : A.card ≤ 296000000000 :=
     scalar q ((filter_subset ..).trans hs) (slope_ne hv) ((slope_cap 0 G).trans hu) (slope_low hv.le)
       ((slope_cap 2 G).trans ha) (hm.le.trans (by decide)) (fun _ hz => (mem_filter.mp hz).2)
-  have hU : U.card ≤ 140000000000000 := by
+  have hU : U.card ≤ 165000000000000 := by
     refine cost pk hh ((filter_subset ..).trans hs)
       (bring_bound ((slope_cap 0 G).trans hu) (slope_low hv.le) ((slope_cap 2 G).trans ha) hm)
       (bring_bound ((bias_cap (by decide) G).trans hu) (bias_low hv.le) ((bias_cap (by decide) G).trans ha)
@@ -650,10 +650,10 @@ def Heavy (H : R) (u v α β : ℕ) : Prop :=
   u ≤ wt (jetF slots) H ∧ v ≤ wt (idxF slots) H ∧
   α ≤ wt (seedF slots 0) H ∧ β ≤ wt (seedF slots 1) H
 def fits (u v α β n : ℕ) :=
-  n*u ≤ 88021 ∧ n*v ≤ 28892 ∧ n*α ≤ 2816007 ∧ n*β ≤ 198007
+  n*u ≤ 88021 ∧ n*v ≤ 28892 ∧ n*α ≤ 3039999 ∧ n*β ≤ 219999
 instance (u v α β n : ℕ) : Decidable (fits u v α β n) := by unfold fits;infer_instance
 def room (u v α β n : ℕ) : ℕ :=
-  jetSlots (88021-n*u) (28892-n*v) * ((2816007-n*α+1)*(198007-n*β+1))
+  jetSlots (88021-n*u) (28892-n*v) * ((3039999-n*α+1)*(219999-n*β+1))
 theorem Heavy.lower (hh : Heavy H u v α β) (hn : H ≠ 0) (n : ℕ) :
     n*u ≤ wt (jetF slots) (H^n) ∧ n*v ≤ wt (idxF slots) (H^n) ∧
     ∀ i, n*(![α,β] i) ≤ wt (seedF slots i) (H^n) := by
@@ -730,16 +730,16 @@ theorem price56_4 : Cheap 56 0 35 0 0 := by
   exact ⟨825,by decide +kernel,by decide +kernel⟩
 theorem price3_0 : Cheap 3 5 1 0 0 := by
   exact ⟨17604,by decide +kernel,by decide +kernel⟩
-theorem price3_1 : Cheap 3 4 1 0 5 := by
+theorem price3_1 : Cheap 3 4 1 0 6 := by
   exact ⟨22005,by decide +kernel,by decide +kernel⟩
 theorem price3_2 : Cheap 3 0 2 0 0 := by
   exact ⟨14446,by decide +kernel,by decide +kernel⟩
 theorem price3_3 : Cheap 3 7 0 0 0 := by
   exact ⟨12574,by decide +kernel,by decide +kernel⟩
-theorem price3_4 : Cheap 3 0 0 0 18 := by
-  exact ⟨11000,by decide +kernel,by decide +kernel⟩
-theorem price3_5 : Cheap 3 0 0 255 0 := by
-  exact ⟨11043,by decide +kernel,by decide +kernel⟩
+theorem price3_4 : Cheap 3 0 0 0 21 := by
+  exact ⟨10476,by decide +kernel,by decide +kernel⟩
+theorem price3_5 : Cheap 3 0 0 282 0 := by
+  exact ⟨10780,by decide +kernel,by decide +kernel⟩
 end DivisorBox
 end Iris71.Geo
 end
@@ -1088,10 +1088,10 @@ theorem Tight.cheap_static (th : Tight N t G C) (hf : Force N t G F) :
 structure Slim (F : R) : Prop where
   x : wt (jetF slots) F ≤ 6
   y : wt (idxF slots) F ≤ 1
-  a : wt (seedF slots 0) F ≤ 254
-  b : wt (seedF slots 1) F ≤ 17
+  a : wt (seedF slots 0) F ≤ 300
+  b : wt (seedF slots 1) F ≤ 30
   rate : 0 < wt (idxF slots) F → wt (jetF slots) F ≤ 3 ∨
-    (wt (jetF slots) F ≤ 4 ∧ wt (seedF slots 1) F ≤ 4)
+    (wt (jetF slots) F ≤ 4 ∧ wt (seedF slots 1) F ≤ 5)
 theorem Tight.moving (th : Tight N t G C) (hf : Force N t C F) : Slim F := by
   have h₀ := th.forbid hf price3_0
   have h₁ := th.forbid hf price3_1
@@ -1235,22 +1235,22 @@ open Koala6971.Order2 (Source2)
 variable {g : Decoders} {w₀ : K} {Γ : Finset K} {h : ℕ} {U₁ : Submodule K1_14.L Source2}
 variable {J₁ : Ideal R} {Γ' : Finset K} {τ : ℚ}
 open Iris71.Dual (Charged Active Frame Allocation Sheet Curve θ)
-def allowance (x y : ℚ) := 460000000000*x+40000000000*y
+def allowance (x y : ℚ) := 510000000000*x+41000000000*y
 theorem allowance_nn {y : ℚ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     0 ≤ allowance x y := by unfold allowance;positivity
-theorem allowance_sum (ha : (∑ i ∈ U₀, w i) ≤ 1700) (hb : (∑ i ∈ U₀, t i) ≤ 1700) :
-    (∑ i ∈ U₀, allowance (w i) (t i)) ≤ 85/100*Census.scale := by
+theorem allowance_sum (ha : (∑ i ∈ U₀, w i) ≤ 1500) (hb : (∑ i ∈ U₀, t i) ≤ 1500) :
+    (∑ i ∈ U₀, allowance (w i) (t i)) ≤ 83/100*Census.scale := by
   simp only [allowance,sum_add_distrib,← mul_sum,Census.scale]
   linarith only [ha,hb]
-theorem direct_limit (q : Charged c ρ) (hh : ρ.H ≤ 1700) (hj : ρ.J ≤ 1700) :
+theorem direct_limit (q : Charged c ρ) (hh : ρ.H ≤ 1500) (hj : ρ.J ≤ 1500) :
     debit ρ ≤ allowance ρ.H ρ.J := by
   have hn := q.degree
   have hi : 0 ≤ ρ.I := mul_nonneg (mul_pos (by norm_num) Dual.B_pos).le (sub_nonneg.mpr q.front)
   have hr : 0 ≤ ρ.R := mul_nonneg (mul_pos (by norm_num) Dual.A_pos).le (sub_nonneg.mpr q.reverseHalf)
-  have hg : ρ.G ≤ 3400 := by linarith only [hh,q.front]
-  have hi' : ρ.I ≤ 4*Dual.B*1700 :=
+  have hg : ρ.G ≤ 3000 := by linarith only [hh,q.front]
+  have hi' : ρ.I ≤ 4*Dual.B*1500 :=
     mul_le_mul_of_nonneg_left (by linarith only [hh,hn]) (mul_pos (by norm_num) Dual.B_pos).le
-  have hr' : ρ.R ≤ 4*Dual.A*1700 :=
+  have hr' : ρ.R ≤ 4*Dual.A*1500 :=
     mul_le_mul_of_nonneg_left (by linarith only [hj,hn]) (mul_pos (by norm_num) Dual.A_pos).le
   have hx := mul_le_mul_of_nonneg_right hg hn
   have hy := mul_le_mul_of_nonneg_right hi' hi

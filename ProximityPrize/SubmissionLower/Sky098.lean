@@ -99,12 +99,12 @@ theorem Host.hollow_static (q : Host c E P false z g s t Γ h I D sh cv)
   have hw := jet_free q.parent hv b
   have hu := jet_size b hi
   rw [← jet_width,q.linkedI] at hu
-  have hx : (planeX (fromJet f):ℚ) ≤ 168*z.H := by
+  have hx : (planeX (fromJet f):ℚ) ≤ 186*z.H := by
     norm_num [Dual.B,Link.c,θ] at hu
     linarith only [hu,q.charged.degree,q.charged.height]
   have hl : planeX (fromJet f) < p7000 := by
     exact_mod_cast ((hx.trans (mul_le_mul_of_nonneg_left q.grades.H (by norm_num))).trans_lt
-      (show (168:ℚ)*1700 < p7000 by norm_num [p7000]))
+      (show (186:ℚ)*1500 < p7000 by norm_num [p7000]))
   have hn := static_plane_count q.packet q.tuning q.sample b.prime.ne_zero hw
     (fixed_jet f) hl (fun _ hm => q.labels _ hm _ b.mem)
   have h₁ := mul_le_mul hx
@@ -125,7 +125,7 @@ theorem Host.hollow_dormant (q : Host c E P false z g s t Γ h I D sh cv)
   rw [q.linkedJ] at hj
   norm_num [θ,Dual.A] at hu hj
   have hx : (planeX F:ℚ) ≤ 22000 := by linarith only [hu,q.linked_limit]
-  have ha : (planeA F:ℚ) ≤ 800*z.J := by
+  have ha : (planeA F:ℚ) ≤ 842*z.J := by
     linarith only [hj,q.charged.degree,q.charged.reverse]
   have hl : planeX F < p7000 := by
     exact_mod_cast hx.trans_lt (show (22000:ℚ) < p7000 by norm_num [p7000])
@@ -183,14 +183,14 @@ theorem Host.axisJ (q : Host c E P true z g s t Γ h I D sh cv) :
   ring
 theorem Host.axis_height (q : Host c E P true z g s t Γ h I D sh cv)
     (he : 14 ≤ E) {y : ℚ} (hy : 0 ≤ y) (hi : θ/2*y ≤ degreeI P) :
-    y ≤ 4*(z.H-z.G/2) := by
+    y ≤ (22/5)*(z.H-z.G/2) := by
   have h₁ := (mul_le_mul he hi
     (mul_nonneg (by norm_num [θ]) hy) q.frame.positive.le).trans_eq q.axisI.symm
   norm_num [θ,Entry.I,Dual.B] at h₁
   linarith only [h₁,hy]
 theorem Host.axis_reverse (q : Host c E P true z g s t Γ h I D sh cv)
     (he : 14 ≤ E) {y : ℚ} (hy : 0 ≤ y) (hi : θ/2*y ≤ degreeJ P) :
-    y ≤ 56*z.J := by
+    y ≤ 61*z.J := by
   have h₁ := (mul_le_mul he hi
     (mul_nonneg (by norm_num [θ]) hy) q.frame.positive.le).trans_eq q.axisJ.symm
   norm_num [θ,Entry.R,Dual.A] at h₁
@@ -205,7 +205,7 @@ theorem Host.axis_width (q : Host c E P true z g s t Γ h I D sh cv)
 theorem Host.hollow_widths (q : Host c E P true z g s t Γ h I D sh cv)
     (he : 14 ≤ E) (hv : dim (planeIdeal P) = 2) (p : PlaneLaw (Hollow.swapped P) F d) :
     ((planeX F:ℚ) ≤ z.G/2 ∧ (planeX F:ℚ) ≤ 1500) ∧
-    (planeA F:ℚ) ≤ 56*z.J ∧ (planeB F:ℚ) ≤ 4*(z.H-z.G/2) := by
+    (planeA F:ℚ) ≤ 61*z.J ∧ (planeB F:ℚ) ≤ (22/5)*(z.H-z.G/2) := by
   obtain ⟨h₁,h₂⟩ := Hollow.scalar_heights q.parent hv p
   exact ⟨q.axis_width he (Nat.cast_nonneg _) (Hollow.scalar_degree q.parent p),
     q.axis_reverse he (Nat.cast_nonneg _) h₂,q.axis_height he (Nat.cast_nonneg _) h₁⟩
@@ -248,9 +248,9 @@ theorem Host.hollow_axis (q : Host c E P true z g s t Γ h I D sh cv)
   have hu := Radial.value_one r q.packet q.tuning.low q.tuning.high q.sample
     (Radial.cost_long q.tuning.high (show planeX F ≤ 1500*1 by omega) zero_lt_one)
     p.prime.ne_zero p.free hy h₀ le_rfl le_rfl (fun _ hm => q.labels _ hm _ hf)
-  have h₁ : (14*(planeX F:ℚ)+1)*planeA F ≤ 21001*(56*z.J) := by
+  have h₁ : (14*(planeX F:ℚ)+1)*planeA F ≤ 21001*(61*z.J) := by
     exact mul_le_mul (by linarith only [hx']) ha (Nat.cast_nonneg _) (by norm_num)
-  have h₂ : (14*(planeX F:ℚ)+1)*planeB F ≤ (7*z.G+1)*(4*(z.H-z.G/2)) := by
+  have h₂ : (14*(planeX F:ℚ)+1)*planeB F ≤ (7*z.G+1)*((22/5)*(z.H-z.G/2)) := by
     have := q.charged.degree
     exact mul_le_mul (by linarith only [hx]) hb (Nat.cast_nonneg _) (by positivity)
   apply q.small_flexible hr
@@ -510,10 +510,10 @@ variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
 variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
 variable {family : Family} {top ρ : ℕ}
 theorem Host.drowsy_proper (q : Host c E Z₀ false z g s t Γ h I D sh cv)
-    (hd : z.N*Census.scale+debit z ≤ Γ.card) (hl : c.L₂ ≤ 272760)
+    (hd : z.N*Census.scale+debit z ≤ Γ.card) (hl : c.L₂ ≤ 272804)
     (hv : dim (planeIdeal Z₀) = 3) (p : PlaneLaw Z₀ F d)
     (hy : 1 ≤ planeY F) (ha : 1 ≤ planeA F) (hb : planeB F = 0)
-    (hg : z.G ≤ 460) (hn : ParentProbe Z₀ F) : Outcome c A₀ Z₀ z := by
+    (hg : z.G ≤ 530) (hn : ParentProbe Z₀ F) : Outcome c A₀ Z₀ z := by
   obtain ⟨Γ',b⟩ := q.drowsy_trial hd hv p (hy.trans p.xy) ha hb hn
   have hm := depth_width q.parent.size p
   have hh := depth_height p
@@ -526,7 +526,7 @@ theorem Host.drowsy_proper (q : Host c E Z₀ false z g s t Γ h I D sh cv)
     (high_direct hi hm hh (depth_order q.parent.size) hv₀ he.le)
   have hk : (1:ℚ)/100 ≤ reciprocal (c.L₂*z.G) := by
     apply le_trans _ (reciprocal_anti
-      (mul_le_mul (show (c.L₂:ℚ) ≤ 272760 by exact_mod_cast hl) hg q.charged.degree (by norm_num)))
+      (mul_le_mul (show (c.L₂:ℚ) ≤ 272804 by exact_mod_cast hl) hg q.charged.degree (by norm_num)))
     norm_num [reciprocal,max_def,min_def]
   have hu' := (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hk q.charged.samples)
     Census.scale_pos.le).trans (hu.trans (mul_le_mul_of_nonneg_left
@@ -659,7 +659,7 @@ theorem Host.echo_pair (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : planeY F = 1)
-    (hx : planeX F ≤ 5) (hg : 460 ≤ z.G) (r : Radial.ValuePrice) :
+    (hx : planeX F ≤ 5) (hg : 530 ≤ z.G) (r : Radial.ValuePrice) :
     Outcome c A₀ P z := by
   have hw : MvPolynomial.degreeOf 2 (twist F) = 0 := (twist_deg F 2).trans p.free
   have hu : planeY (twist F) = 1 := (twist_deg F 1).trans hy

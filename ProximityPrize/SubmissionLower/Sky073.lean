@@ -184,7 +184,7 @@ structure Safe : Prop where
   miss : d.miss ≤ 100000
   upper : d.upper ≤ 1000000
   depth : d.m*target+(d.u+d.l)*sites+d.k*21100 ≤ 80000000
-  rate : (10000+89000*(d.jet-1))*(d.s+d.w)+10000*(d.dropped+d.omitted) ≤ 10000*319970
+  rate : (10000+89000*(d.jet-1))*(d.s+d.w)+10000*(d.dropped+d.omitted) ≤ 10000*339970
 structure Match : Prop where
   base : d.toPlate.Match
   full : area d.B d.w (d.m+d.l) = d.f+d.f₄
@@ -457,7 +457,7 @@ theorem price (hs : d.Safe) (hm : d.Match)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
     (hq : ∀ i, q i ≤ 5) (hk : cnt q 5 ≤ d.hi) (hx : ht P ≤ 900000)
     (hc : d.Accounts a (cnt q 3) (cnt q 4) (cnt q 5) (quartic q)
-      (ht P-4*d₀) (d.altitude q a)) : Γ.card ≤ 319972*E := by
+      (ht P-4*d₀) (d.altitude q a)) : Γ.card ≤ 339972*E := by
   obtain ⟨Δ,hΔ,hcost,hl,hr⟩ := d.retain hprofile hi hu.le hv he hz hk
   have ha : a ≤ 21100 := by have := hh.lower; have := hh.cap; omega
   have hd := d.budget hs hm hq ha hE (show degreeOf 3 P ≤ E by omega) (quartic_ht hu) hc
@@ -492,8 +492,8 @@ open Axis
 namespace Stage
 variable (d : Stage)
 def Motion (a m n j x : ℕ) : Prop :=
-  m ≤ sites ∧ n ≤ x ∧ x ≤ 131073+j ∧ x ≤ n+5309+2*a ∧
-    m+j+n ≤ d₀+5309+2*a+2*x
+  m ≤ sites ∧ n ≤ x ∧ x ≤ 131073+j ∧ x ≤ n+5331+2*a ∧
+    m+j+n ≤ d₀+5331+2*a+2*x
 def Valid : Prop :=
   ∀ (a m n j t x h : ℕ),
     d.lo ≤ j → j ≤ d.hi → a ≤ 21100 → Motion a m n j x → t+j = n →
@@ -505,7 +505,7 @@ theorem lower_bound (q : I → ℕ) (a : ℕ) :
   omega
 theorem motion {a m n j x b : ℕ} (hm : m ≤ sites) (hn : n ≤ x)
     (ho : d₀+3*x < m+j+n+n)
-    (hb : b ≤ a+5309) (hr : m+j+n ≤ d₀+b+a+2*x) :
+    (hb : b ≤ a+5331) (hr : m+j+n ≤ d₀+b+a+2*x) :
     Motion a m n j x := by
   unfold Motion
   unfold sites d₀ at *
@@ -540,7 +540,7 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionOne : Stage := ⟨⟨84,22,61,164,217,0,0,95,1702,80339,1551,69740,31855,270756,28622,1067,1045,244970⟩,2,26,97,2369,2112,47,8073,5566⟩
+def motionOne : Stage := ⟨⟨84,22,61,164,232,0,0,95,1702,80339,1551,69740,31855,270756,28622,1067,1045,244970⟩,2,26,93,2369,2112,47,8073,5566⟩
 theorem motionOne_safe : motionOne.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -552,7 +552,7 @@ theorem motionOne_valid : motionOne.Valid := by
     d₀,target,motionOne]
   intro a m n j t x h hlo hhi ha hv ht hh
   omega
-def motionThreshold : Stage := ⟨⟨80,21,58,141,229,0,95,175,1551,69740,1407,60116,27555,211354,24626,966,945,190127⟩,2,26,72,2156,1911,45,7722,5313⟩
+def motionThreshold : Stage := ⟨⟨80,22,58,154,238,0,95,175,1610,72749,1463,62832,28474,240097,25487,1001,979,216502⟩,2,26,65,2230,1980,47,8073,5566⟩
 theorem motionThreshold_safe : motionThreshold.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -590,7 +590,7 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionBridge : Stage := ⟨⟨72,19,52,207,258,0,175,700,1270,51420,1140,43605,20150,257360,17784,779,760,229710⟩,2,26,76,1760,1539,41,7020,4807⟩
+def motionBridge : Stage := ⟨⟨72,20,52,212,268,0,175,700,1323,53858,1190,45780,20888,274526,18470,810,790,245560⟩,2,26,81,1826,1600,43,7371,5060⟩
 theorem motionBridge_safe : motionBridge.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -628,7 +628,7 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionTwo : Stage := ⟨⟨74,19,53,180,251,0,700,5000,1310,54360,1178,46246,21020,229850,18582,798,779,205333⟩,2,26,120,1800,1577,41,7020,4807⟩
+def motionTwo : Stage := ⟨⟨74,19,53,180,269,0,700,5000,1310,54360,1178,46246,21020,229850,18582,798,779,205333⟩,2,26,178,1800,1577,41,7020,4807⟩
 theorem motionTwo_safe : motionTwo.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -730,7 +730,7 @@ theorem moving (hh : Input r g t B V F a w) (ho : Output B V F g f w t)
     (hord : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
     (hn : cnt q 4 ≤ ht P-4*d₀)
     (hr : cnt q 3+cnt q 5+cnt q 4 ≤ d₀+B.natDegree+a+2*(ht P-4*d₀)) :
-    Γ.card ≤ 319972*E := by
+    Γ.card ≤ 339972*E := by
   obtain ⟨e,hs,hm,hv',hl,hj⟩ := schedules (cnt q 5) (cnt_le q 5)
   have ha : a ≤ 21100 := by have := hh.lower; have := hh.cap; omega
   have hc := motion (cnt_le q 3) hn hord hh.upper hr
@@ -1357,7 +1357,7 @@ theorem motionShared_match : motionShared.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionShared_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+935 ≤ b) (hb' : b ≤ a+5309)
+    (hb : a+936 ≤ b) (hb' : b ≤ a+5331)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < m+j+n+n) (hi : 2*m+n+2*j ≤ 3*d₀+2*x+3*a+b)
     (hh : motionShared.m*target+motionShared.u*j+motionShared.l*t+motionShared.k*a ≤
@@ -1407,7 +1407,7 @@ theorem price (h : Input r g t B V F a w) (ho : Output B V F g f w t)
     (ht : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
     (hn : cnt q 4 + B.natDegree ≤ Pressure.ht P-4*d₀)
     (hr : 2*cnt q 3+cnt q 4+2*cnt q 5 ≤ 3*d₀+2*(Pressure.ht P-4*d₀)+3*a+B.natDegree) :
-    Γ.card ≤ 319972*E := by
+    Γ.card ≤ 339972*E := by
   have ha : a ≤ 21100 := by have := h.lower; have := h.cap; omega
   have hm := Miss.Stage.cap (cnt_le q 3) (cnt_le q 4) (cnt_le q 5) ht
   have hj : cnt q 5 ≤ cnt q 4 := by have := Miss.count_four q; omega

@@ -40,7 +40,7 @@ theorem law_le {n u d : ℕ} (hu : 2 ≤ u)
     have hh : (10000:ℚ)*n ≤ 10000*u+10000*d+89000*((u-1:ℕ):ℚ)*d := by exact_mod_cast hn
     rwa [Nat.cast_sub (show 1 ≤ u by omega),Nat.cast_one] at hh
   linarith only [hh,show (0:ℚ) ≤ d from Nat.cast_nonneg _]
-theorem Packet.value_price (p : Packet G w t h) (hl : 935 ≤ h) (hh : h ≤ 5309)
+theorem Packet.value_price (p : Packet G w t h) (hl : 936 ≤ h) (hh : h ≤ 5331)
     (hΓ : Γ ⊆ t) {P : Polynomial (Polynomial Ω)} (hP : P ≠ 0) (hg : Iris71.Rect.Grid P d u)
     (hd : 1 ≤ d) (hu : 1 ≤ u) (ht : u ≤ 450)
     (hv : ∀ z ∈ Γ, Polynomial.aevalAeval (label z) (point G w z 0) P = 0) :
@@ -283,7 +283,7 @@ theorem Survey.individual (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (l : Pane) (hf : Focus N l.π fourSlots (rest l.o limits) (unitC C) 4 tab)
     (hp : Child J k) (hl : Later N C J k start (val p.gap) Dual.gap (τ-start))
     (hm : τ ≤ stopAt) (hn : middle ≤ τ) :
-    l.payment E Dual.gap (τ-start) J k ≤ (7568/200) := by
+    l.payment E Dual.gap (τ-start) J k ≤ (7622/200) := by
   have hh := l.pressure (U₀:=univ (α:=Unit)) (M:=fun _ => J) (d₀:=fun _ => k)
     (t:=fun _ => τ-start) ss.weights ss.scale ss.recipe.gap Dual.gap_pos.le hf
     (fun _ _ _ _ _ => Subsingleton.elim ..) (fun _ _ => hp) (fun _ _ => hl)
@@ -295,7 +295,7 @@ theorem Survey.sizes (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hm : τ ≤ stopAt) (hn : middle ≤ τ) :
     surfaceJ J ≤ 3490000 ∧ surfaceN J < p7000 := by
   have h := ss.individual sd secondPane ss.right (.inr ⟨rfl,hp⟩) hl hm hn
-  change (τ-start)*((surfaceJ J+Dual.A*surfaceN J)/(4*Dual.A*Dual.V*E)) ≤ (7568/200) at h
+  change (τ-start)*((surfaceJ J+Dual.A*surfaceN J)/(4*Dual.A*Dual.V*E)) ≤ (7622/200) at h
   rw [← mul_div_assoc,div_le_iff₀ (show 0 < 4*Dual.A*Dual.V*E by
     have := Dual.A_pos;have := Dual.V_pos;have := ss.scale.large;positivity)] at h
   have hj : 0 ≤ surfaceJ J := secondPane.surf_nn hp
@@ -356,11 +356,11 @@ theorem timeL_lo (hn : middle ≤ τ) : 171/20000 ≤ timeL τ := by
   rw [timeL_eq,Dual.gap]
   linarith only [step_size hn]
 theorem line_capacity (l : Pane) (he : 0 < E)
-    (hc : l.payment E Dual.gap (τ-start) P 0 ≤ (7568/200)) :
-    timeL τ * l.count P * Dual.gap ≤ (7568/200)*(4*l.β*Dual.V*E)*E := by
+    (hc : l.payment E Dual.gap (τ-start) P 0 ≤ (7622/200)) :
+    timeL τ * l.count P * Dual.gap ≤ (7622/200)*(4*l.β*Dual.V*E)*E := by
   have hh := l.β_pos
   have hv := Dual.V_pos
-  change (τ-start+Dual.gap)*Dual.gap*(l.count P/(4*l.β*Dual.V*E^2)) ≤ (7568/200) at hc
+  change (τ-start+Dual.gap)*Dual.gap*(l.count P/(4*l.β*Dual.V*E^2)) ≤ (7622/200) at hc
   rw [← mul_div_assoc,div_le_iff₀ (by positivity)] at hc
   rw [timeL_eq]
   linarith only [hc]
@@ -506,8 +506,8 @@ open Iris71.Certificate.Data
 open Koala6971.Order2 (Source2)
 variable {g : Decoders} {w₀ : K} {Γ : Finset K} {h : ℕ} {U₁ : Submodule K1_14.L Source2}
 variable {J₁ : Ideal R} {Γ' : Finset K} {τ : ℚ}
-def minCut : ℚ := start + val 6241500
-def minTime : ℚ := val 12791700
+def minCut : ℚ := start + val 6207300
+def minTime : ℚ := val 12757500
 theorem minCut_le : minCut ≤ minTime := by
   norm_num [minCut,minTime,start,Dual.val,Dual.unit,Certificate.rat]
 theorem stop_lt : stopAt < minCut := by
@@ -518,7 +518,7 @@ theorem middle_lt : middle < stopAt := by
 theorem start_lt : start < middle := by
   norm_num [middle,start,Dual.val,Dual.unit,Certificate.rat]
 theorem Early.minCut (ht : Early N C P start (val p.gap) τ) (sd : Schedule p c E) :
-    Early N C P start (val 6241500) τ :=
+    Early N C P start (val 6207300) τ :=
   ⟨ht.1,fun J hj hl hd => (add_le_add_right sd.first _).trans (ht.2 J hj hl hd)⟩
 local instance : Infinite (Generic 1) := Infinite.of_injective _ (algebraMap Ω (Generic 1)).injective
 theorem Survey.parents (ss : Survey N G C E p tab) (sd : Schedule p c E)
@@ -530,7 +530,7 @@ theorem Survey.parents (ss : Survey N G C E p tab) (sd : Schedule p c E)
   have ha := hs.trans minCut_le
   have he := hf.total (L:=fun i => l.image (M i)) (z:=fun _ => τ) (k:=fun _ => 2)
     (q:=fun i => l.actual E (ax i) (M i)/(E*Dual.V)) (a:=minTime)
-    (low:=fun _ => parentFloor minTime start (val 6241500))
+    (low:=fun _ => parentFloor minTime start (val 6207300))
     (minTime_pos.trans_le sd.minimum)
     (U:=U₀)
     (by
@@ -542,7 +542,7 @@ theorem Survey.parents (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (fun i hi => l.site_parent ss.weights ss.scale (hp i hi) ((ht i hi).minCut sd) _)
     (fun _ _ j hj hk => by interval_cases j;exact hs;exact ha)
     (fun _ _ => sd.minimum) (fun _ _ => ha)
-  simp only [parent_rise,show min minTime (start+val 6241500) = minCut from min_eq_right minCut_le,
+  simp only [parent_rise,show min minTime (start+val 6207300) = minCut from min_eq_right minCut_le,
     ← sum_mul,← sum_div,div_mul_eq_mul_div] at he
   exact (div_le_one (mul_pos ss.scale.large Dual.V_pos)).mp he
 theorem Survey.ceiling (ss : Survey N G C E p tab) (sd : Schedule p c E)
@@ -736,9 +736,9 @@ variable {J₁ : Ideal R} {Γ' : Finset K} {τ : ℚ}
 open Certificate (Bin Table PayTable Prefix)
 variable {b₀ : Bin}
 def Designed (p : Parameters) := ∃ b₀ : Bin,
-  Bin.Valid.{0,0,0,0,0,0,0,0,0} b₀ p ∧ ∀ L : Layers (val p.mass), PayTable L 1024 100000000 b₀.X
-theorem designed880 : Designed params880 := ⟨bin880 0,validBin880_0,fun _ => X880_0pay⟩
-theorem designed1080 : Designed params1080 := ⟨bin1080 0,validBin1080_0,fun _ => X1080_0pay⟩
+  Bin.Valid.{0,0,0,0,0,0,0,0,0} b₀ p ∧ b₀.table.H (b₀.table.size-1) ≤ 640*100000000 ∧ ∀ L : Layers (val p.mass), PayTable L 1024 100000000 b₀.X
+theorem designed880 : Designed params880 := ⟨bin880 0,validBin880_0,by decide +kernel,fun _ => X880_0pay⟩
+theorem designed1080 : Designed params1080 := ⟨bin1080 0,validBin1080_0,by decide +kernel,fun _ => X1080_0pay⟩
 theorem end_sum {T : Certificate.Table} {f : ℕ → ℕ} (hT : T.Valid)
     (hw : Prefix U₀ w t 100000000 T.size T.right f)
     (ht : ∀ i ∈ U₀, t i ≤ stopAt) (hf : ∀ i < T.size, f i ≤ n*100000000) :
@@ -750,26 +750,31 @@ theorem end_sum {T : Certificate.Table} {f : ℕ → ℕ} (hT : T.Valid)
   exact hh.trans ((Dual.val_le.mpr (hf _ hn)).trans_eq (Dual.val_whole n))
 theorem Designed.coarse (h : Designed p) (hm : Mass U₀ w t start stopAt)
     (hh : CoarseSource tab start (val p.gap) (p.G.E*p.G.V) U₀ w t) :
-    (∑ i ∈ U₀, w i) ≤ 1700 := by
-  obtain ⟨b,hv,hx⟩ := h
+    (∑ i ∈ U₀, w i) ≤ 1500 := by
+  obtain ⟨b,hv,_,hx⟩ := h
   have q := hv.coarse (hx tab) hh hm
-  exact_mod_cast end_sum (n:=1700) hv.grid q.pref hm.hi (fun i hi => (hv.grid.row i hi).2.2.2.2.2.2.2.2)
+  exact_mod_cast end_sum (n:=1500) hv.grid q.pref hm.hi (fun i hi => (hv.grid.row i hi).2.2.2.2.2.2.2.2)
 theorem Designed.strongG (h : Designed p) (hh : p.G.Source ℕ tab U₀ w t count)
     (ht : ∀ i ∈ U₀, t i ≤ stopAt) :
     (∑ i ∈ U₀, w i) ≤ 413 := by
-  obtain ⟨b,hv,hx⟩ := h
+  obtain ⟨b,hv,_,hx⟩ := h
   have q := hv.strongG (hx tab) hh
   exact_mod_cast end_sum (n:=413) hv.grid q ht (fun i hi => (hv.grid.row i hi).2.2.2.2.1)
 theorem Designed.strongH (h : Designed p) (hh : p.H.Source ℕ tab U₀ w t count)
     (ht : ∀ i ∈ U₀, t i ≤ stopAt) :
-    (∑ i ∈ U₀, w i) ≤ 694 := by
-  obtain ⟨b,hv,hx⟩ := h
+    (∑ i ∈ U₀, w i) ≤ 640 := by
+  obtain ⟨b,hv,hc,hx⟩ := h
   have q := hv.strongH (hx tab) hh
-  exact_mod_cast end_sum (n:=694) hv.grid q ht (fun i hi => (hv.grid.row i hi).2.2.2.2.2.1)
+  have hn := Nat.sub_lt hv.grid.pos (show 0 < 1 by decide)
+  have hm := q _ hn
+  change (∑ j ∈ U₀ with t j ≤ val (b.table.right (b.table.size-1)), w j) ≤
+    val (b.table.H (b.table.size-1)) at hm
+  rw [filter_true_of_mem (fun i hi => (ht i hi).trans (Dual.val_le.mpr hv.grid.last))] at hm
+  exact_mod_cast hm.trans ((Dual.val_le.mpr hc).trans_eq (Dual.val_whole 640))
 theorem Designed.weakG (h : Designed p) (hh : p.g.Source ℕ tab U₀ w t count)
     (ht : ∀ i ∈ U₀, t i ≤ stopAt) (hl : ∀ i ∈ U₀, start ≤ t i) :
     (∑ i ∈ U₀, w i) ≤ 831 := by
-  obtain ⟨b,hv,hx⟩ := h
+  obtain ⟨b,hv,_,hx⟩ := h
   have q := hv.weakG (hx tab) hh ⟨hh.nonneg,hl,ht⟩
   exact_mod_cast end_sum (n:=831) hv.grid q.pref ht (fun i hi => (hv.grid.row i hi).2.2.2.2.2.2.1)
 theorem Survey.aggregate (ss : Survey N G C E p tab) (hd : Designed p)
@@ -777,14 +782,14 @@ theorem Survey.aggregate (ss : Survey N G C E p tab) (hd : Designed p)
     (hn : Set.InjOn M U₀) (hp : ∀ i ∈ U₀, Parent (M i) (ax i))
     (ht : ∀ i ∈ U₀, Early N C (M i) start (val p.gap) (t i))
     (hz : ∀ i ∈ U₀, start ≤ t i) (hm : ∀ i ∈ U₀, t i ≤ stopAt) :
-    (∑ i ∈ U₀, l.actual E (ax i) (M i)) ≤ 1700 := by
+    (∑ i ∈ U₀, l.actual E (ax i) (M i)) ≤ 1500 := by
   apply hd.coarse (tab:=tab) ⟨fun i hi => l.actual_nn ss.scale.large (hp i hi),hz,hm⟩
   rw [ss.recipe.G.heavy,ss.recipe.G.volume]
   exact l.coarse ss.weights ss.scale (Dual.val_nn _) ss.recipe.gap hf hn hp ht hz
 theorem Survey.peak (ss : Survey N G C E p tab) (hd : Designed p)
     (l : Pane) (hf : Focus N l.π fourSlots (rest l.o limits) (unitC C) 4 tab)
     (hp : Parent P axis) (ht : Early N C P start (val p.gap) τ) (hz : start ≤ τ)
-    (hm : τ ≤ stopAt) : l.actual E axis P ≤ 1700 := by
+    (hm : τ ≤ stopAt) : l.actual E axis P ≤ 1500 := by
   simpa using ss.aggregate hd l hf (U₀:=univ (α:=Unit)) (M:=fun _ => P) (ax:=fun _ => axis)
     (t:=fun _ => τ) (fun _ _ _ _ _ => Subsingleton.elim ..) (fun _ _ => hp)
     (fun _ _ => ht) (fun _ _ => hz) (fun _ _ => hm)
