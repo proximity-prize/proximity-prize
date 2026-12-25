@@ -111,8 +111,9 @@ def Limits (n:TerminalPointNumbers) (N O:ℤ):Prop:=
  let r:=2*n.terminalDenominator+e
  let q:=n.wronskianOrder
  let h:=a+3*N+e-4*w
- 0≤O∧h≤O∧2*(N+n.secondNumerator-w+r)-e-q<O ∧
- 4*q-2*a+h-(n.middle+N)≤2*O+1∧8*q-5*a+h≤4*O+3
+ let d:=2*(N+n.secondNumerator-w+r)-e-q
+ 0≤O∧(h≤O∨h+(n.middle+N)≤2*O)∧d<O ∧
+ 4*q-2*a+h-(n.middle+N)+4*d+3≤6*O∧8*q-5*a+h+8*d+5≤12*O
 theorem valid (data:A.TerminalData B r) (bn:D.gj 1≠0) (qn:q≠0)
  (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
  {x:L} {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
@@ -157,10 +158,10 @@ theorem valid (data:A.TerminalData B r) (bn:D.gj 1≠0) (qn:q≠0)
  rw[hform s] at eq hn vn hvv ⊢
  rw[dform s]
  apply bound x (nzL D.g2_ne_zero) (nzL bn) (nzL qn) (wr 2 1 q2) (wr 2 0 p2) eq hn vn dn
- ·rw[hvv];exact hc
+ ·rw[hvv,bv];exact hc
  ·rw[val];exact dc
- ·rw[hvv,av,bv,qv];exact rb
- ·rw[hvv,av,qv];exact ra
+ ·rw[hvv,av,bv,qv,val];exact rb
+ ·rw[hvv,av,qv,val];exact ra
 end
 section
 open B6430Wall1R
@@ -230,12 +231,13 @@ def ZeroLimit (a w r i v:ℤ):ℤ:=
  max (max (3+v-2*i) (a+3-4*w)) (max (3*r-2*a+3) (max ((7*a-12*w-4*r+3)/2) (3*a-5*w-2*r+1)))
 def HighLimit (a w r e i v:ℤ):ℤ:=max (2*r-w+1+e-a) (3*e+v-2*i)
 def SZ (k r w a e i v ρ:ℤ):Prop:=
- k≤a-2*w∨0≤2*a-2*w-r∧Cost k r w a e i ρ 1 (ZeroLimit a w r i v)
+ k≤a-2*w∨0≤2*a-2*w-r∧(e=1→a≤2*r)∧Cost k r w a e i ρ 1 (ZeroLimit a w r i v)
 def SH (k r w a e i v ρ:ℤ):Prop:=
  5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*HighLimit a w r e i v+(if 1<a then 10 else 0)≤2*ρ ∧
  (2*r-w+e-a<0→3*e+v-2*i≤1→5*(8*k-4*w+a+e)+35*e-25-21*i≤ρ)
 theorem zero {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
  (pr:TerminalPointRows kind n) (pay:Meter kind n ρ)
+ (ext0:kind.isNode=0 → 0<n.firstNumerator → n.initialSource=0)
  (hz:n.secondNumerator=0):
  let w:=n.secondNumerator-n.firstDirection
  let r:=2*n.terminalDenominator+n.finalSource
@@ -263,7 +265,26 @@ theorem zero {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
  have l:=pr.leading_nonneg
  have z:=pr.second_source_simple
  have qe:0≤n.wronskianOrder:=by have:=pr.effective_pole_nonneg;have:=pr.effective_pole_cap;omega
- refine ⟨by omega,?_⟩
+ refine ⟨by omega,?_,?_⟩
+ ·intro he
+  have away:kind.isNode=0:=by
+   by_contra bad
+   have either:kind.isNode=0∨kind.isNode=1:=by cases kind<;>decide
+   have node:kind.isNode=1:=either.resolve_left bad
+   have eq:=pr.originY1 node
+   rw[hz,ite_eq_right (by decide)] at eq
+   omega
+  have hw:w<r:=((plainShape52 pr).atZero hz).2.1 he
+  have hw0:=pr.wronskian
+  have hs:=pr.second_factor
+  have cd:=pr.D_eq
+  have non:=pr.cross_polynomial_nonneg
+  have fac:=pr.first_factor
+  have head:=pr.first_source_simple
+  have source:=ext0 away
+  clear * - r w wh hw hw0 hs cd non fac head h jp l0 away source
+  unfold r at *
+  omega
  have ie:n.finalSource+kind.lowAllowance≤1:=by
   by_cases j:kind.isNode=1
   ·have o:=pr.originY1 j
@@ -292,6 +313,91 @@ theorem zero {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
  change 5*(8*n.determinantRoot-4*w+n.leading+n.finalSource)+15*1-42*kind.lowAllowance-31-15*n.leading-20*O≤_
  dsimp[w] at *
  split_ifs at bill<;>omega
+def cap67 (a w r e i v:ℤ):ℤ:=
+ let N:=1-e
+ max (3*N+v-2*i) (max (min (a+3*N+e-4*w) (2*N+r+1-2*w))
+   (max (3*r-2*a+2*N-e+1)
+    (max ((-a-12*w+8*r+10*N-3*e+i+8)/6) ((-4*a-20*w+16*r+19*N-7*e+16)/12))))
+def SZ67 (k r w a e i v ρ:ℤ):Prop:=
+ k≤a-2*w ∨ 5*(8*k-4*w+a+e)+15*(1-e)-42*i-31-15*a-20*cap67 a w r e i v+
+ (if 1<a then 10 else 0)≤2*ρ
+private theorem safe67 (a w r e i v N b:ℤ)
+ (ee:0≤e∧e≤1) (nn:0≤N) (en:N+e≤1) (ni:i≤N) (vn:0≤v)
+ (bl:-i≤b) (bh:b≤2*r+1-a):
+ let O:=cap67 a w r e i v+N+e-1
+ let h:=a+3*N+e-4*w
+ let q:=2*a-2*w-r
+ let d:=2*(N-w+r)-e-q
+ (3*N+v-2*i≤O) ∧ 0≤O ∧ (h≤O∨h+(b+N)≤2*O)∧d<O ∧
+ 4*q-2*a+h-(b+N)+4*d+3≤6*O∧8*q-5*a+h+8*d+5≤12*O:=by
+ let F:=cap67 a w r e i v
+ let M:=1-e
+ have lo:3*M+v-2*i≤F ∧ min (a+3*M+e-4*w) (2*M+r+1-2*w)≤F ∧
+     3*r-2*a+2*M-e+1≤F ∧
+     -a-12*w+8*r+10*M-3*e+i+3≤6*F ∧ -4*a-20*w+16*r+19*M-7*e+5≤12*F:=by
+  unfold F M cap67
+  dsimp only
+  omega
+ dsimp only
+ unfold F M at lo
+ omega
+theorem light_zero67 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
+ (pr:TerminalPointRows kind n) (pay:Meter kind n ρ)
+ (ext0:kind.isNode=0 → 0<n.firstNumerator → n.initialSource=0)
+ (hz:n.secondNumerator=0):
+ let w:=n.secondNumerator-n.firstDirection
+ let r:=2*n.terminalDenominator+n.finalSource
+ SZ67 n.determinantRoot r w n.leading n.finalSource kind.lowAllowance kind.threeCredit ρ:=by
+ intro w r
+ by_cases k:n.determinantRoot≤n.leading-2*w
+ ·exact .inl k
+ right
+ have wh:n.wronskianOrder=2*n.leading-2*w-r:=by
+  have p:=pr.polar_eq
+  have u:=pr.polar_triangle
+  have v:=pr.shift_triangle
+  have a:=pr.phi_eq
+  have b:=pr.w_eq
+  have d:=pr.D_eq
+  have f:=pr.second_factor
+  have e:=pr.wronskian
+  dsimp[w,r] at *
+  clear * - k hz p u v a b d f e
+  omega
+ have ne:kind.isNode≤1:=by cases kind<;>decide
+ have l0:0≤kind.isNode:=by cases kind<;>decide
+ have jp:kind.lowAllowance≤kind.isNode:=by cases kind<;>decide
+ have h:=pr.middle_lower
+ have l:=pr.leading_nonneg
+ have z:=pr.second_source_simple
+ have qe:0≤n.wronskianOrder:=by have:=pr.effective_pole_nonneg;have:=pr.effective_pole_cap;omega
+ have en:n.finalSource+kind.isNode≤1:=by
+  by_cases j:kind.isNode=1
+  ·have o:=pr.originY1 j
+   rw[hz,ite_eq_right (by decide)] at o
+   omega
+  omega
+ have vn:0≤kind.threeCredit:=by cases kind<;>decide
+ have bh:n.middle≤2*r+1-n.leading:=by
+  have h0:=pr.first_factor
+  have h1:=pr.second_factor
+  have h2:=pr.D_eq
+  have h3:=pr.cross_polynomial_nonneg
+  have h4:=pr.first_source_simple
+  clear * - r h0 h1 h2 h3 h4
+  unfold r
+  omega
+ have sm:=safe67 n.leading w r n.finalSource kind.lowAllowance kind.threeCredit kind.isNode
+    n.middle (by omega) l0 (by omega) jp vn h bh
+ let O:=cap67 n.leading w r n.finalSource kind.lowAllowance kind.threeCredit
+ have li:Limits n kind.isNode (O+kind.isNode+n.finalSource-1):=by
+  unfold Limits
+  dsimp only
+  rw[wh]
+  simpa only [O,w,r,hz,add_zero] using sm.2
+ have bill:=(pay _ li (by have:=sm.1;unfold O;omega)).1
+ dsimp only [O,w,r] at bill ⊢
+ omega
 theorem high {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
  (pr:TerminalPointRows kind n) (pay:Meter kind n ρ)
  (pos:0<n.secondNumerator):
@@ -359,6 +465,7 @@ structure Reserve53 (k r w e v i a G ρ T u:ℤ):Prop where
  floor:8*k-4*w-34-31*i+a+e≤ρ
  large:0<8*k-4*w-34-31*i → 5*(8*k-4*w-34-31*i)-40*r+66≤3*(ρ+8*T+4*u)
  fixed:0<T → 5*(8*k-4*w+a+e)-18*T+10*u≤ρ
+ fixed67:0<T → 5*(8*k-4*w+a+e)-4*T+10*u+48*i-28≤ρ
  tight:G=0 → 2*w-2*i≤a∧a≤2*r+1+i
  zero:G=0 → T=0 → 0≤8*k-4*w-34-31*i+a+e →
   5*(8*k-4*w+a+e)-40*r+10*a-2≤3*(ρ+34+31*i)
@@ -367,6 +474,7 @@ structure Reserve53 (k r w e v i a G ρ T u:ℤ):Prop where
  direct:0<G → r+i<w → T=0 → e=0 → 34≤8*k-4*w+a+e →
   5*(8*k-4*w+a+e)-104-20*(2*r-w)-10*a≤3*ρ
  litZ:G=0 → T=0 → Light54.SZ k r w a e i v ρ
+ litZ67:G=0 → T=0 → Light54.SZ67 k r w a e i v ρ
  litH:0<G → r<w → w=2*G+a-r → T=0 → Light54.SH k r w a e i v ρ
 theorem Reserve53.raw {ρ:ℤ} (pos:0≤ρ): Reserve53 0 0 0 0 0 0 0 0 ρ 0 0:=by
  constructor<;>intros<;>(first | omega | left;omega)
@@ -477,7 +585,8 @@ private theorem ticketCore53 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   (guard:guarded51 x A B R (34+11*N+31*kind.lowAllowance.toNat+20*c+8*p) (9*p)≤ρ)
   (pole:p≠0 → poleCash53 R c p kind.lowAllowance.toNat≤ρ)
   (meter:c=0→p=0→Light54.Meter kind n ρ)
-  (direct:Direct53 kind n c p ρ):Ticket53 kind n c p ρ:=by
+  (direct:Direct53 kind n c p ρ)
+  (ext0:kind.isNode=0 → 0<n.firstNumerator → n.initialSource=0):Ticket53 kind n c p ρ:=by
  intro d m c0 p2 dn v0 odd sh
  have cp:c=0:=Int.ofNat_eq_zero.mp c0
  have de:=pr.det_eq
@@ -498,7 +607,7 @@ private theorem ticketCore53 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   (by clear * - ro sr de;omega) (middleHigh52 sh) (Int.ofNat_le.mpr guard)
  obtain ⟨floor,large,z,mid⟩:=po
  rw[p2] at large mid
- refine ⟨by omega,?_,floor,large,?_,tight53 sh,fun _ h=>z (by omega),mid,?_,?_,?_⟩
+ refine ⟨by omega,?_,floor,large,?_,?_,tight53 sh,fun _ h=>z (by omega),mid,?_,?_,?_,?_⟩
  ·have lo:=sh.low
   clear * - add odd v0 dn lo
   refine ⟨by omega,by omega,fun h=>v0 (by omega),?_,by omega,by omega⟩
@@ -514,6 +623,12 @@ private theorem ticketCore53 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   rw[poleCash53,ite_eq_right hn,cp] at h
   clear * - ro sr de p2 h ni
   omega
+ ·intro hp
+  have hn:p≠0:=by omega
+  have h:=pole hn
+  rw[poleCash53,ite_eq_right hn,cp] at h
+  clear * - ro sr de p2 h ni
+  omega
  ·intro gp up zz fe hi
   have dz:d=0:=by omega
   subst d
@@ -521,7 +636,12 @@ private theorem ticketCore53 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   exact direct c0 (by omega) gp up fe hi
  ·intro z t
   have dz:d=0:=by omega
-  have l:=Light54.zero pr (meter cp (by omega)) z
+  have l:=Light54.zero pr (meter cp (by omega)) ext0 z
+  subst d
+  simpa only [Int.zero_emod,mul_zero,sub_zero,add_zero] using l
+ ·intro z t
+  have dz:d=0:=by omega
+  have l:=Light54.light_zero67 pr (meter cp (by omega)) ext0 z
   subst d
   simpa only [Int.zero_emod,mul_zero,sub_zero,add_zero] using l
  ·intro gp hw he ht
@@ -556,7 +676,50 @@ theorem NativeAlphaData.TerminalData.ticket53 {D:KerD45Data} {s:KerD45Syzygy D}
  have nb:(D.gj 1).map jK≠0:=fun h=>bn ((Polynomial.map_injective jK (jK).injective) (by simpa using h))
  rw[extended_polynomial_order] at node
  have ni:kind.lowAllowance≤kind.isNode:=by cases kind<;>decide
- apply ticketCore53 nb pr aa bb ro (ni.trans node.ge) _ _ (Light54.income data bn qn p2 q2 r2 cut pole atSite pr) direct
+ have ext0:kind.isNode=0 → 0<(data.pointNumbers x m).firstNumerator → (data.pointNumbers x m).initialSource=0:=by
+  intro away ha
+  have loc:Ndom*A.layer.den^4=(C A.gamma)^4*A.Y+A.G^4:=A.layer.locator
+  have cp:IsCoprime A.G A.layer.den:=by
+   obtain ⟨u,v,h⟩:=A.layer.coprime
+   let iv:=C A.gamma⁻¹
+   have unit:iv*C A.gamma=1:=by rw[show iv=C A.gamma⁻¹ from rfl,←C_mul,inv_mul_cancel₀ A.gamma_ne,map_one]
+   refine ⟨u*iv,v-u*iv*A.nu,?_⟩
+   unfold NativeAlphaData.G alphaG
+   calc
+    _=u*(iv*C A.gamma)*A.layer.num+v*A.layer.den:=by ring
+    _=_:=by rw[unit,mul_one,h]
+  have mn:Ndom≠0:=by
+   intro z
+   have h:=locator_degree
+   rw[z,natDegree_zero] at h
+   omega
+  have O:ord x (ext (planeMap Ndom))=0:=atSite.site_values.1.trans away
+  change 0<ord x (ext (planeMap A.G)) at ha
+  change ord x (ext (planeMap A.Y))=0
+  rw[extended_polynomial_order] at ha O ⊢
+  have gm:(A.G.map jK).eval x=0:=by
+   by_contra nx
+   rw[rootMultiplicity_eq_zero nx,Nat.cast_zero] at ha
+   exact lt_irrefl _ ha
+  have dm:(A.layer.den.map jK).eval x≠0:=by
+   intro en
+   obtain ⟨u,v,h⟩:=cp.map (Polynomial.mapRingHom jK)
+   have H:=congrArg (eval x) h
+   change (u*A.G.map jK+v*A.layer.den.map jK).eval x=(1:L[X]).eval x at H
+   simp only[eval_add,eval_mul,eval_one,gm,en,mul_zero,add_zero] at H
+   exact zero_ne_one H
+  have mm:(Ndom.map jK).eval x≠0:=by
+   intro z
+   have u:=(rootMultiplicity_pos ((Polynomial.map_ne_zero_iff (jK).injective).mpr mn)).mpr z
+   omega
+  have ym:(A.Y.map jK).eval x≠0:=by
+   intro z
+   have H:=congrArg (fun p:K[X]=> (p.map jK).eval x) loc
+   simp only[Polynomial.map_mul,Polynomial.map_add,Polynomial.map_pow,eval_mul,eval_pow,eval_add,
+    z,gm,mul_zero,zero_pow (by decide:(4:ℕ)≠0),add_zero] at H
+   exact mul_ne_zero mm (pow_ne_zero 4 dm) H
+  rw[rootMultiplicity_eq_zero ym,Nat.cast_zero]
+ apply ticketCore53 nb pr aa bb ro (ni.trans node.ge) _ _ (Light54.income data bn qn p2 q2 r2 cut pole atSite pr) direct ext0
  ·unfold refund49
   rw[low]
   exact le_max_left _ _

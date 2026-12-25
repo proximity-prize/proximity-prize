@@ -49,8 +49,8 @@ private theorem remainder64 (f:Frame S P D h l p) (sep:S.U.Separable)
  have:=Nat.mul_le_mul_left r db
  omega
 
-private theorem separate64 (f:Frame S P D h l p) (sep:S.U.Separable)
-    {M B k c:ℕ} (w:Witness S M) (room:M+k<S.U.natDegree)
+private theorem separate64 (f:Frame S P D h l p)
+    {B k c:ℕ} (drop:∀ b:K[X], b.natDegree≤k → S.U∣S.J*b → b=0)
     (cc:max S.e.natDegree p.natDegree≤c) (cheap:c+k≤B)
     (no:¬Witness S B) {a b:K[X]} (da:a.natDegree≤k) (db:b.natDegree≤k)
     (div:S.U∣a+h*b):a=0∧b=0:=by
@@ -72,15 +72,16 @@ private theorem separate64 (f:Frame S P D h l p) (sep:S.U.Separable)
   change (S.e*(S.U*z)-S.J*b).eval₂ σ x=_
   rw[eval₂_sub,eval₂_mul,eval₂_mul,eval₂_mul,hJ,hU,zero_mul,zero_mul,mul_zero,sub_zero]
  have zero:b=0:=by
-  apply remainder64 f sep w room db
+  apply drop b db
   rw[←sub_eq_zero.mp (eq.symm.trans short)]
   exact dvd_mul_of_dvd_right div _
  rw[zero,mul_zero,sub_zero] at short
  exact ⟨(mul_eq_zero.mp short).resolve_left f.en,zero⟩
 
-theorem Frame.layer64 (f:Frame S P D h l p) (sep:S.U.Separable)
-    (hd:h.natDegree=D) {M:ℕ} (w:Witness S M) (c k n r B:ℕ)
-    (cc:max S.e.natDegree p.natDegree≤c) (room:M+k<S.U.natDegree)
+theorem Frame.layer66 (f:Frame S P D h l p)
+    (hd:h.natDegree=D) (c k n r B:ℕ)
+    (drop:∀ b:K[X], b.natDegree≤k → S.U∣S.J*b → b=0)
+    (cc:max S.e.natDegree p.natDegree≤c)
     (cheap:c+k≤B) (pos:0<r) (low:r≤P)
     (high:D+k+n*S.U.natDegree<(B+1)*r)
     (count:(c+k+1)*r<(n+1)*(2*(k+1))):Witness S B:=by
@@ -137,7 +138,7 @@ theorem Frame.layer64 (f:Frame S P D h l p) (sep:S.U.Separable)
     intro i _
     ring
    rw[eq] at div
-   obtain ⟨a,b⟩:=separate64 f sep w room cc cheap no (row_deg _) (row_deg _) div
+   obtain ⟨a,b⟩:=separate64 f drop cc cheap no (row_deg _) (row_deg _) div
    rintro ⟨i,z⟩
    cases i
    ·exact row_zero _ b z
@@ -163,5 +164,16 @@ theorem Frame.layer64 (f:Frame S P D h l p) (sep:S.U.Separable)
   simpa only[I,Fintype.card_prod,Fintype.card_fin,Fintype.card_bool] using count
  obtain ⟨g,gn,dg,hg⟩:=interpolateWith S R 1 (n*S.ℓ) (c+k) r _ pk top inj (by rwa[f.len]) nc
  exact no (f.witness ⟨r,pos,g,gn,dg.trans_lt high,hg⟩)
+
+theorem Frame.layer64 (f:Frame S P D h l p) (sep:S.U.Separable)
+    (hd:h.natDegree=D) {M:ℕ} (w:Witness S M) (c k n r B:ℕ)
+    (cc:max S.e.natDegree p.natDegree≤c) (room:M+k<S.U.natDegree)
+    (cheap:c+k≤B) (pos:0<r) (low:r≤P)
+    (high:D+k+n*S.U.natDegree<(B+1)*r)
+    (count:(c+k+1)*r<(n+1)*(2*(k+1))):Witness S B:=by
+ apply f.layer66 hd c k n r B ?_ cc cheap pos low high count
+ intro b db div
+ exact remainder64 f sep w room db div
+
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet

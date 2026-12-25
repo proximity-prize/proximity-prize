@@ -101,7 +101,7 @@ private theorem fanFee54 (r:I→I→Prop) [DecidableRel r] (u:I→ℝ)
  linarith only[aux,sq_nonneg (a+row r u i)]
 theorem cover54 {g:L[X][X]} {d w k:ℕ} (t:Trial g d P Q p w)
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
-  (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p k) (nk:k=1∨k=5∨k=3) (η:ℝ) (u:I→ℝ):
+  (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p k) (nk:k=1∨k=5∨k=3∨k=2) (η:ℝ) (u:I→ℝ):
   0≤η^2*((k:ℝ)/(k+1))+2*η*(∑i,u i*p i)+∑i,u i*(∑j,kernel P Q M i j*u j):=by
  have eq:∃x:L,∀i,p i=1→(P i).eval 0=x*(Q i).eval 0:=by
   rcases t with h|⟨T,_,_,e⟩
@@ -145,10 +145,11 @@ theorem cover54 {g:L[X][X]} {d w k:ℕ} (t:Trial g d P Q p w)
      (fun i _=>s i)
   linarith only[ac,mul_le_mul_of_nonneg_right (show (S.card:ℝ)≤k by exact_mod_cast sk) (sq_nonneg a)]
  have v:=initial53 P Q M pq u
- rcases nk with h|h|h<;>subst k<;>norm_num at two ⊢
+ rcases nk with h|h|h|h<;>subst k<;>norm_num at two ⊢
  ·linarith only[v,one (η/2),two (η/2)]
  ·linarith only[v,one (5*η/6),two (η/6)]
  ·linarith only[v,one (3*η/4),two (η/4)]
+ ·linarith only[v,one (2*η/3),two (η/3)]
 end
 section
 variable {I:Type} {g B:L[X][X]} {d e w:ℕ} {P Q:I→ L[X]} {a p k M:I→ℕ} {W:ℝ}
@@ -253,7 +254,7 @@ namespace Inputs
 variable {I:Type} [Fintype I] {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w V c:ℕ}
 theorem tangentPos54 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
-  (pm:∀i,2*p i≤ M i) {m:ℕ} {W:ℝ} (sh:fan54 P Q p m) (nk:m=1∨m=5∨m=3) (b:Route54 g d P Q p w W) (trial:Trial g d P Q p w)
+  (pm:∀i,2*p i≤ M i) {m:ℕ} {W:ℝ} (sh:fan54 P Q p m) (nk:m=1∨m=5∨m=3∨m=2) (b:Route54 g d P Q p w W) (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
   (η z:ℝ) (le:(c:ℝ)≤6*η):
@@ -302,7 +303,7 @@ theorem tangentPos54 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   rw[Fintype.card_fin] at eq ⊢
   linarith only[eq]
 theorem tangent545 [Infinite L] (v:Inputs g B d e P Q a k M)
-  (pm:∀i,2*p i≤ M i) {m:ℕ} {W:ℝ} (sh:fan54 P Q p m) (nk:m=1∨m=5∨m=3) (b:Route54 g d P Q p w W) (trial:Trial g d P Q p w)
+  (pm:∀i,2*p i≤ M i) {m:ℕ} {W:ℝ} (sh:fan54 P Q p m) (nk:m=1∨m=5∨m=3∨m=2) (b:Route54 g d P Q p w W) (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
   (η z:ℝ) (le:(c:ℝ)≤6*η):
@@ -332,7 +333,7 @@ namespace Repair
 variable {I:Type} {h B:L[X][X]} {e:ℕ} {P Q:I→ L[X]} {a p k M:I→ℕ} {w V c u:ℕ}
 variable (r:Repair h B e P Q a p w V c u)
 include r
-theorem tariff54 [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:∀i,2*p i≤ M i) {m:ℕ} {W:ℝ} (sh:fan54 P Q p m) (nk:m=1∨m=5∨m=3) (b:Route54 h 4 P Q p w W)
+theorem tariff54 [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:∀i,2*p i≤ M i) {m:ℕ} {W:ℝ} (sh:fan54 P Q p m) (nk:m=1∨m=5∨m=3∨m=2) (b:Route54 h 4 P Q p w W)
   (η z:ℝ) (le:(c:ℝ)≤6*η):
   6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*((m:ℝ)/(m+1))+((c:ℝ)-6*η)*(W+V/3)
   ≤ ((resultant h B 4 e).rootMultiplicity 0:ℝ)+4*u+(V:ℝ)/3*e+

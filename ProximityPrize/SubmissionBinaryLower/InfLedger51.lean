@@ -28,48 +28,48 @@ def Pulse51 (D:KerD45Data) (t:K[X]) (gain o d i β:ℕ):Prop:=
  Pressure51 (D.W_F-5242874) D.n0 D.n1 D.n3 0 (Tloss47 D t) t.natDegree gain o d i β
 theorem Pulse51.upper52 {D:KerD45Data} {t:K[X]} {B o d i β:ℕ}
   (h:Pulse51 D t B o d i β) (tn:t≠0):
-  31014121000000+121333500*D.n3 ≤
-   100000000*(D.W_F-5242874)+140534000*D.n0+129877100*D.n1+410347000*t.natDegree+
-   176830000*i+81673*B:=by
+  31188426638301+120384272*D.n3 ≤
+   100000000*(D.W_F-5242874)+138335700*D.n0+129265986*D.n1+411828069*t.natDegree+
+   176831448*i+81673*B:=by
  have jt:=Tloss47_t D tn
  unfold Pulse51 Pressure51 at h
  split_ifs at h<;>omega
 structure Bound51 (D:KerD45Data) (t:K[X]) (db ix:ℕ) (lite:Bool):Prop where
  marked:∀ B o d β:ℕ,Pulse51 D t B o d ix β →
-  352*(D.n0+D.n1+D.n3+nativeExceptional D)≤352*290000+B+8800*t.natDegree
- toll:8800*t.natDegree≤36500000 ∨
-  2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree≤2200*(239040+2*D.n3)+196000000
- pass:31014121000000+121333500*D.n3+3042058411+453633968*db+1+81673*(8800*t.natDegree) ≤
-   100000000*(D.W_F-5242874)+140534000*D.n0+129877100*D.n1+148449000*t.natDegree+81673*36500000
- eff:9176*1477780+352*2097152+2300*D.n3+10346*Tloss47 D t+8800*t.natDegree+
-  6224*D.n0+7500*db+2200*(D.W_F-1048574)≤24380000000+1+352*(D.n0+D.n1+D.n3+nativeExceptional D)
- mid:9176*1477780+352*2097152+2300*D.n3+10346*Tloss47 D t+8800*t.natDegree+
-  6224*D.n0+7500*db+2200*(D.W_F-1048574)+5000*(D.n0+D.n1+D.n3)≤
-  24580000000+1+352*(D.n0+D.n1+D.n3+nativeExceptional D)+5000*13000
- blend:9176*1477780+352*2097152+2300*D.n3+10346*Tloss47 D t+8800*t.natDegree+
-  6224*D.n0+7500*db+2200*(D.W_F-1048574)+15776*(D.n0+D.n1+D.n3)≤
-  24822000000+1+352*(D.n0+D.n1+D.n3+nativeExceptional D)+15776*13000
+  392*(D.n0+D.n1+D.n3+nativeExceptional D)≤392*325000+B+8800*t.natDegree
+ toll:8800*t.natDegree≤40400000 ∨
+  2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree≤2200*(238320+2*D.n3)+205000000
+ pass:31188426638301+120384272*D.n3+3212444070+456493694*db+1+81673*(8800*t.natDegree) ≤
+   100000000*(D.W_F-5242874)+138335700*D.n0+129265986*D.n1+148448064*t.natDegree+81673*40400000
+ eff:9138*1477540+392*2097152+2200*D.n3+10384*Tloss47 D t+8800*t.natDegree+
+  6262*D.n0+7540*db+2200*(D.W_F-1048574)≤24405000000+1+392*(D.n0+D.n1+D.n3+nativeExceptional D)
+ mid:9138*1477540+392*2097152+2200*D.n3+10384*Tloss47 D t+8800*t.natDegree+
+  6262*D.n0+7540*db+2200*(D.W_F-1048574)+5000*(D.n0+D.n1+D.n3)≤
+  24580000000+1+392*(D.n0+D.n1+D.n3+nativeExceptional D)+5000*13000
+ blend:9138*1477540+392*2097152+2200*D.n3+10384*Tloss47 D t+8800*t.natDegree+
+  6262*D.n0+7540*db+2200*(D.W_F-1048574)+15776*(D.n0+D.n1+D.n3)≤
+  24965000000+1+392*(D.n0+D.n1+D.n3+nativeExceptional D)+15776*13000
 theorem Bound51.reduce {D:KerD45Data} {t:K[X]} {db B o d i β:ℕ} {lite:Bool}
   (h:Bound51 D t db i lite) (ps:Pulse51 D t B o (Pole48.Count.charged53 lite d) i β)
   (op:o≤1) (dd:d≤ db):
   ∃C:ℕ,C≤ B∧Pulse51 D t C o (Pole48.Count.charged53 lite d) i β ∧
-   (8800*t.natDegree+C≤36500000 ∨
-    2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree+C≤2200*(239040+2*D.n3)+196000000):=by
- by_cases ok:8800*t.natDegree+B≤36500000
+   (8800*t.natDegree+C≤40400000 ∨
+    2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree+C≤2200*(238320+2*D.n3)+205000000):=by
+ by_cases ok:8800*t.natDegree+B≤40400000
  ·exact ⟨B,le_rfl,ps,.inl ok⟩
  have hp:=h.pass
  have ht:=h.toll
- refine ⟨36500000-8800*t.natDegree,by omega,?_,by omega⟩
+ refine ⟨40400000-8800*t.natDegree,by omega,?_,by omega⟩
  unfold Pulse51 Pressure51 Pole48.Count.charged53
  split_ifs<;>omega
 structure Ledger52 (D:KerD45Data) (t:K[X]) (db du ix:ℕ) (cut U:K[X]) (eligible:ℕ→ℕ→Prop) (lite:Bool):Prop where
  room:3*(db+t.natDegree+ix)+2*(D.n0+t.natDegree)≤22120
- small:100*db+150*t.natDegree≤605000∧t.natDegree≤3600
- few:D.n0+t.natDegree≤7226
+ small:100*db+150*t.natDegree≤710000∧t.natDegree≤4200
+ few:D.n0+t.natDegree≤8450
  active:∀ (loss gap:ℕ),loss≤ D.n0 →
-  ¬Graph47.Ledger.shade49 D cut t U ix (1281+loss+Tloss47 D t) gap 510→Bound51 D t db ix lite
+  ¬Graph47.Ledger.shade49 D cut t U ix (1521+loss+Tloss47 D t) gap 510→Bound51 D t db ix lite
  offer:∀ (loss gap:ℕ),loss≤ D.n0 → eligible loss gap →
-  ((¬Pulse51 D t (6224*loss) 0 0 ix 0)∧db≤36 ∨
-   (¬Pulse51 D t (6224*loss) 0 0 ix 1)∧gap=db ∨
-   (36≤ db∧¬Pulse51 D t (6224*loss+(5*Pole48.Count.factor53 lite*db-4*Pole48.Count.factor53 lite*gap)) 1 (Pole48.Count.charged53 lite db) ix 0)) →
-  Graph47.Ledger.shade49 D cut t U ix (1281+loss+Tloss47 D t) gap 510
+  ((¬Pulse51 D t (6262*loss) 0 0 ix 0)∧db≤36 ∨
+   (¬Pulse51 D t (6262*loss) 0 0 ix 1)∧gap=db ∨
+   (36≤ db∧¬Pulse51 D t (6262*loss+(5*Pole48.Count.factor53 lite*db-4*Pole48.Count.factor53 lite*gap)) 1 (Pole48.Count.charged53 lite db) ix 0)) →
+  Graph47.Ledger.shade49 D cut t U ix (1521+loss+Tloss47 D t) gap 510

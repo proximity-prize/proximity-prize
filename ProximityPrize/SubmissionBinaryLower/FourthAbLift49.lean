@@ -118,12 +118,60 @@ private theorem one_scale60 (i:K→+*F) (x:F) {U V:K[X]} (un:U≠0) (vn:V≠0)
  refine ⟨a,an,au,b,?_⟩
  rw[he,hf]
  ring
+-- Each first column is a multiple of the common triple locator.
+theorem row_factor65 {z w:K} (hz:z∈l.V) (hw:w∈l.V):
+ l.triple60 hz∣b.m w:=by
+ rw[l.trip60 hz hw]
+ apply at4_dvd47 i (loc_nonzero _)
+ intro x _
+ have v:=l.mv60 hw x
+ have h:=(b.triple_score50 (l.sub hw) x).2
+ have:=vnn i x (f.b w)
+ have:=vnn i x r.l
+ have:=vnn i x (b.m w)
+ omega
+theorem column65 (u v w a:Fin 4→K[X]) (T:K[X]) (d:∀j,T∣a j):
+ T∣μ u v w a:=by
+ choose c e using d
+ rw[show a=T • c from funext e]
+ let R:=Matrix.of fun j:Fin 4=> ![a j,u j,v j,w j]
+ have mm (y:Fin 4→K[X]):(R.updateCol 0 y).det=μ u v w y:=by
+  unfold μ
+  congr 1;ext j k:1
+  fin_cases k<;>simp[R]
+ rw[←mm,Matrix.det_updateCol_smul]
+ exact dvd_mul_right _ _
+theorem carry65 {z y:K} (hz:z∈l.V) (hy:y∈l.V) {m n:K[X]}
+ (o:Orth g p m n (g.t*l.triple60 hz)) (dm:l.triple60 hz∣m) (dn:l.triple60 hz∣n):
+ g.t*l.triple60 hz^3∣(n+C (y^q)*m)*b.cross z y*p.FF z ∧
+ g.t*l.triple60 hz^3∣(n+C (y^q)*m)*b.cross z y*p.dd g z:=by
+ let T:=l.triple60 hz
+ have d (x:K):T∣n-C (x^q)*m:=dvd_sub dn (dvd_mul_of_dvd_right dm _)
+ have fy:g.t*T∣b.A y*p.dd g y+b.β y*p.FF y:=by
+  unfold T
+  rw[l.trip60 hz hy]
+  exact b.fd0 (l.sub hy)
+ obtain ⟨ds,fs⟩:=o.shift z y
+ have h:g.t*T*T∣(n-C (y^q)*m)*(b.A y*p.dd g z+b.β y*p.FF z):=by
+  convert dvd_add (mul_dvd_mul ds (b.common54 (l.sub hz) (l.sub hy)).1)
+   (mul_dvd_mul fy (d z)) using 1 <;> try rfl
+  linear_combination b.β y*fs
+ have r0:=mul_dvd_mul (b.fd0 (l.sub hz)) (d y)
+ rw[sub_eq_add_neg,CharTwo.neg_eq] at h r0
+ rw[show g.t*l.triple60 hz^3=g.t*T*T*T by unfold T;ring]
+ constructor
+ ·convert dvd_sub (mul_dvd_mul h (b.common54 (l.sub hz) (l.sub hz)).1)
+   (mul_dvd_mul r0 (b.common54 (l.sub hz) (l.sub hy)).1) using 1 <;> try rfl
+  unfold cross;ring
+ ·convert dvd_sub (mul_dvd_mul r0 (b.common54 (l.sub hz) (l.sub hy)).2)
+   (mul_dvd_mul h (b.common54 (l.sub hz) (l.sub hz)).2) using 1 <;> try rfl
+  unfold cross;ring
 theorem pierce (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
   (vy:y≠v) (vz:v≠z) (S0:K[X]) (ls:l.L v∣l.L y*S0) (Q:K[X]) (ok:Q=p.FF z∨Q=p.dd g z)
-  (m n:K[X]) (o:Orth g p m n (g.t*l.triple60 hz)):
-  g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2∣b.cross z y*S0*Q*n∧g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2∣b.cross z y*S0*Q*m:=by
- have c (w:K) (h:w∈l.V):g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2∣(n+C (w^q)*m)*b.cross z w*Q:=by
-  have e:=o.carry (l.sub hz) (l.sub h) rfl
+  (m n:K[X]) (o:Orth g p m n (g.t*l.triple60 hz)) (dm:l.triple60 hz∣m) (dn:l.triple60 hz∣n):
+  g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^3∣b.cross z y*S0*Q*n∧g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^3∣b.cross z y*S0*Q*m:=by
+ have c (w:K) (h:w∈l.V):g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^3∣(n+C (w^q)*m)*b.cross z w*Q:=by
+  have e:=l.carry65 hz h o dm dn
   rcases ok with rfl|rfl
   ·exact e.1
   ·exact e.2
@@ -200,14 +248,16 @@ theorem six (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
   (w:Fin 6→ K) (hw:∀j,w j∈l.V) (inj:Function.Injective w)
   (same:∀j k,(l.L (w j)).natDegree=(l.L (w k)).natDegree)
   (R:K[X]) (rv: ∀j,l.L (w j)^2∣l.L (w 0)^2*R):
-  g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2∣b.cross z y*S0*b.m (w 0)*R*Q:=by
+  g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^3∣b.cross z y*S0*b.m (w 0)*R*Q:=by
  let G:=b.cross z y*S0*Q
  choose c hc using rv
  have h0:c 0=R:=mul_left_cancel₀ (pow_ne_zero _ (l.ln (hw 0))) (hc 0).symm
  have e (k:Fin 4→Fin 6):=l.pierce hq hz hy hv vy vz S0 ls Q ok _ _
   (l.orthScaled51 hz (fun j=>w (k j)) (fun j=>hw _) (fun j=>c (k j)) _ (fun j=>hc (k j))
    (fun j h=>same _ _))
- have s:=ab_six47 hq w inj (fun j=>c j*b.m (w j)) (fun _=>1) (g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^2) G 1 (by simp)
+  (column65 _ _ _ _ _ (fun j=>dvd_mul_of_dvd_right (l.row_factor65 hz (hw _)) _))
+  (column65 _ _ _ _ _ (fun j=>dvd_mul_of_dvd_right (dvd_mul_of_dvd_right (l.row_factor65 hz (hw _)) _) _))
+ have s:=ab_six47 hq w inj (fun j=>c j*b.m (w j)) (fun _=>1) (g.t*loc (Twin.triple49 (b.row z (l.sub hz)).D)^3) G 1 (by simp)
   (fun _=>one_ne_zero)
   (fun k=>by simpa only [one_pow,mul_one,μ] using (e k).2)
   (fun k=>by simpa only [one_pow,mul_one,μ] using (e k).1)
@@ -225,8 +275,8 @@ theorem flux_nn (x:F) (z w:K):0≤l.flux60 x z w:=by
 theorem cheap49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
  {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
  (same:∀j∈U,∀k∈U,(l.L j).natDegree=(l.L k).natDegree) (x:F) (ht:0< v4 i x b.T):
- ∃A:K[X],A≠0∧g.t*l.triple60 hz^2∣A*p.FF z∧g.t*l.triple60 hz^2∣A*p.dd g z∧l.triple60 hz^2∣A ∧
-   3*v4 i x (l.triple60 hz)≤v4 i x A ∧
+ ∃A:K[X],A≠0∧g.t*l.triple60 hz^3∣A*p.FF z∧g.t*l.triple60 hz^3∣A*p.dd g z∧l.triple60 hz^3∣A ∧
+   4*v4 i x (l.triple60 hz)≤v4 i x A ∧
    1995*(4*v4 i x A+4*v4 i x (l.triple60 hz))≤1995*(2*v4 i x b.B+2*v4 i x r.l)
     +∑w∈U,l.flux60 x z w:=by
  obtain ⟨w,inj,su,lim,pay⟩:=choose_six49 U card (l.flux60 x z) (fun y=>v4 i x (l.L y)) (l.flux_nn x z)
@@ -248,9 +298,16 @@ theorem cheap49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
   have t:l.triple60 hz^2∣b.cross z (w 0):=by
    rw[sq]
    exact dvd_sub (mul_dvd_mul a.1 c.2) (mul_dvd_mul c.1 a.2)
-  exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left t _) _) _
+  rw[pow_succ]
+  exact dvd_mul_of_dvd_left (mul_dvd_mul (dvd_mul_of_dvd_left t _) (l.row_factor65 hz (hw 0))) _
  ·rw[vmul i x a0 rn,vmul i x (mul_ne_zero dn un) m0]
-  have p:=vnn i x (b.cross z (w 0)*u)
+  have t:l.triple60 hz^2∣b.cross z (w 0):=by
+   have a:=b.common54 (l.sub hz) (l.sub hz)
+   have c:=b.common54 (l.sub hz) (l.sub (hw 0))
+   rw[sq]
+   exact dvd_sub (mul_dvd_mul a.1 c.2) (mul_dvd_mul c.1 a.2)
+  have p:=vdvd i x (mul_ne_zero dn un) (dvd_mul_of_dvd_left t u)
+  rw[vpow i x (show l.triple60 hz≠0 from loc_nonzero _)] at p
   have q:=vnn i x R
   have v:=vnn i x (b.m (w 0))
   by_cases tr:0<v4 i x (l.triple60 hz)

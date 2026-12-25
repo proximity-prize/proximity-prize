@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.JointMain67
 import ProximityPrize.SubmissionBinaryLower.EvenCoupon52Wide
 import ProximityPrize.SubmissionBinaryLower.NativeEven53
 import ProximityPrize.SubmissionBinaryLower.EvenPlus128Upper49
@@ -745,11 +746,11 @@ theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
    have d:=(A.second_G_degree B input.bn input.width).2
    rw[gPow,natDegree_pow] at d
    exact d
-  refine row 10012 (-1416) 10486 4703 4108 2665 5297 760 1797 (by decide) (by decide)
+  refine row 10012 (-1416) 10616 4703 4108 2665 5298 760 1797 (by decide) (by decide)
     2986 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul] using AstraLog6430.evenLow16_64 (P:=16) rfl st)
   intro sites
   rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at large ⊢
-  rcases B6444Jet.joint16_64 A B J e Jn en gPow dPow num sites with high|low
+  rcases B6444Jet.joint16_67 A B J e Jn en gPow dPow num sites with high|low
   ·exact False.elim (large (by exact_mod_cast high))
   have qlow:=Int.cast_le (R:=ℚ).mpr low
   push_cast at qlow ⊢

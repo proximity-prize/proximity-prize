@@ -64,7 +64,7 @@ theorem siteE128x0x60 {P:ℤ} (hp:128≤P):EvenRules53 P ⟨3807284291,109817797
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have hw:r+1≤w:=high.hw
   rcases evenDelta53 h.q.hH hb0 with s0|s0|s0
   ·linarith only[lev,F,h.q.hv.1,B,D,J,A,un,ay,I,hg,high.eq,lm,la,s0]
@@ -127,7 +127,7 @@ theorem siteE128x1x60 {P:ℤ} (hp:128≤P):EvenRules53 P ⟨23297190208,18028088
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have hw:r+1≤w:=high.hw
   rcases evenDelta53 h.q.hH hb0 with s0|s0|s0
   ·linarith only[lev,B,h.b0,h.q.hv.1,h.q.he.2,I,A,un,ya,h.q.hc,hg,high.eq,lm,la,s0]
@@ -583,7 +583,7 @@ theorem siteE64x0x60:EvenRules53 64 ⟨483223508,166051726,-462289094,139969942,
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have hw:r+1≤w:=high.hw
   rcases splitMultiple53 hb0 (by have:=N;omega) (2) with s0|s0
   ·rcases splitGap53 Q (by decide) (25) with s1|s1
@@ -675,7 +675,7 @@ theorem siteE64x1x60:EvenRules53 64 ⟨1005517523,676406247,-717060416,356120739
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have hw:r+1≤w:=high.hw
   rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (2) with s0|s0
   ·rcases splitGap53 h.q.hp (by decide) (25) with s1|s1

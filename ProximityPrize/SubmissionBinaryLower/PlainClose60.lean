@@ -43,18 +43,19 @@ theorem blocked60 {loss:ℕ} (sloss:loss≤gapLoss63 D) (δ:ℤ) (pos:0≤δ) (g
  (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1281))
- (strong:∀y∈U,1477780≤(fitsProjective47 D (P y) (1*1) 1 \
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1521))
+ (mass:∀y∈U,FullSignal67 D (fitsProjective47 D (P y) 1 1))
+ (strong:∀y∈U,1477540≤(fitsProjective47 D (P y) (1*1) 1 \
   (Finset.univ.filter fun i=>D.k i=0)).card+loss+Tloss47 D 1)
  (many:59000000000≤U.card)
  (input:AbInput47 s) (le:ℓ≤D.n0) (half:2*ℓ≤D.n0+2) (quarter:4*ℓ≤D.n0+300)
- (bad:4300000000000+1600000000*δ≤340784128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+ (bad:((if ((D.n0:ℤ)+D.n1+D.n3)≤7707 ∧ (D.n0:ℤ)-δ≤132 then 4400000000000 else 4300000000000):ℤ)+1600000000*δ≤342728128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)):False:=by
  obtain ⟨ok,pr,gate⟩:=price60 ct input le half quarter sloss δ pos gl bad
  obtain ⟨t,fc,_⟩:=input
  obtain ⟨d,N⟩:=FifthJet.native_exists K
  obtain ⟨dL,NL⟩:=FifthJet.native_exists L
- obtain ⟨V,A,a,recov,k,sd⟩:=field60 N NL (sloss.trans (gapLoss63_le D)) ct cap inj deg graph fits strong many ok t fc pr
+ obtain ⟨V,A,a,recov,k,sd⟩:=field60 N NL (sloss.trans (gapLoss63_le D)) ct cap inj deg graph fits mass strong many ok t fc pr
  obtain ⟨H,M⟩:=unitRoof60 D
  obtain ⟨tp,jet⟩:=unitInput60 D
  exact k.solve60 (limit:=0) NL sd (fun he=>Survey.leadingDiv60 k t recov he)
@@ -68,11 +69,11 @@ theorem priceAB60 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
  (C₀:Finset I) (low:∀i∈C₀,D.k i=0) (le:ℓ≤C₀.card) (subHalf:2*ℓ≤C₀.card) (sm:C₀.card≤D.n0) (half:2*ℓ≤D.n0+2) (quarter:4*ℓ≤D.n0+300)
- (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C₀).card+(ℓ+1281))
- (signal:∀y∈U,1477780≤(fitsProjective47 D (P y) 1 1 \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D)
+ (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C₀).card+(ℓ+1521))
+ (signal:∀y∈U,FullSignal67 D (fitsProjective47 D (P y) 1 1))
  (many:59000000000≤U.card):
- 340784128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
-    1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)<4300000000000+1600000000*((D.n0:ℤ)-C₀.card):=by
+ 342728128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
+    1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)<((if ((D.n0:ℤ)+D.n1+D.n3)≤7707 ∧ (D.n0:ℤ)-((D.n0:ℤ)-C₀.card)≤132 then 4400000000000 else 4300000000000):ℤ)+1600000000*((D.n0:ℤ)-C₀.card):=by
  have n:=D.hWF_lo
  have nc:(cost D:ℤ)=(D.W_F:ℤ)-5242874:=by unfold cost;rw[show wY=1048575 from rfl] at n ⊢;omega
  rw[←nc]
@@ -88,7 +89,7 @@ theorem priceAB60 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
   clear * - k subHalf sm
   omega
  have improve (y:K) (hy:y∈U):
-   1477780≤(fitsProjective47 D (P y) 1 1 \ Z₀).card+loss:=by
+   1477540≤(fitsProjective47 D (P y) 1 1 \ Z₀).card+loss:=by
   let A:=fitsProjective47 D (P y) 1 1
   have cover:A \ C₀⊆(A \ Z₀)∪(Z₀ \ C₀):=by
    intro i hi
@@ -98,12 +99,12 @@ theorem priceAB60 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
    exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨ia,iz⟩)
   have bound:=(Finset.card_le_card cover).trans (Finset.card_union_le _ _)
   rw[diff] at bound
-  have h:1479061≤(A \ C₀).card+(ℓ+1281):=fits y hy
-  have k:1477780≤(A \ Z₀).card+gapLoss63 D:=signal y hy
-  change 1477780≤(A \ Z₀).card+loss
+  have h:1479061≤(A \ C₀).card+(ℓ+1521):=fits y hy
+  have k:1477540≤(A \ Z₀).card+gapLoss63 D:=(signal y hy).1
+  change 1477540≤(A \ Z₀).card+loss
   unfold loss
   clear * - bound h k
   omega
  exact lt_of_not_ge (blocked60 (ℓ:=ℓ) sloss ((D.n0:ℤ)-C₀.card) (by omega) gl ct cap inj deg graph
    (fun i hi=>(fits _ hi).trans (Nat.add_le_add_right (Finset.card_le_card Finset.sdiff_subset) _))
-   (fun y hy=>by rw[one_mul];exact (improve y hy).trans (Nat.le_add_right _ _)) many input (le.trans sm) half quarter)
+   signal (fun y hy=>by rw[one_mul];exact (improve y hy).trans (Nat.le_add_right _ _)) many input (le.trans sm) half quarter)

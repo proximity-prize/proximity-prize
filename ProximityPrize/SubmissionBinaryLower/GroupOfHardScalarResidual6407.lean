@@ -133,7 +133,7 @@ local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-def A:ℕ:=1477780
+def A:ℕ:=1477540
 def BadOn6407 (u₀ u₁:Idx→Fld) (Az:Finset Idx):Prop:=
  ¬ ∃ p₀ p₁:Fld[X],p₀.natDegree≤wY∧p₁.natDegree≤wY ∧
   ∀ i∈Az,p₀.eval (BinaryIRSProfile.domain i)=u₀ i ∧
@@ -262,30 +262,6 @@ theorem card_le_of_biPoly_pow
  have hexcard':(ex.card:ℚ)≤ordinaryUnifiedPowerFactorAtOrHeight N wY q B H A (wY+1):=by
   simpa only [show BinaryIRSProfile.domainSize=N from rfl] using hexcard
  exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
-theorem cert220000_6407:
-  ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1853252 804675 1233880 24 36 637:=by
- refine ⟨by norm_num,by norm_num,by norm_num, ?_, ?_⟩
- ·simp only[ReedSolomon.HiddenDerivative.johnsonWeightedR,
-   ReedSolomon.HiddenDerivative.johnsonWeightedU,
-   ReedSolomon.HiddenDerivative.johnsonWeightedN,
-   Finset.sum_range_succ,Finset.sum_range_zero]
-  norm_num
- ·simp only[ReedSolomon.HiddenDerivative.johnsonWeightedHeight,
-   ReedSolomon.HiddenDerivative.johnsonWeightedHeightInt,
-   ReedSolomon.HiddenDerivative.johnsonWeightedMoment,
-   ReedSolomon.HiddenDerivative.johnsonWeightedSlope,
-   ReedSolomon.HiddenDerivative.johnsonWeightedR,
-   ReedSolomon.HiddenDerivative.johnsonWeightedU,
-   ReedSolomon.HiddenDerivative.johnsonWeightedN,
-   ReedSolomon.HiddenDerivative.johnsonWeightedW,
-   ReedSolomon.HiddenDerivative.johnsonWeightedT,
-   Finset.sum_range_succ,Finset.sum_range_zero]
-  norm_num
-theorem count220000_6407:
-  ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1853252 804675 1233880 36 637 ≤
-   177859009404:=by
- simp only[ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount]
- norm_num
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
 end

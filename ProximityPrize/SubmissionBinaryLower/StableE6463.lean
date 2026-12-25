@@ -83,8 +83,8 @@ theorem stableE64_0_63:EvenRules53 64 ⟨113790800,6885905,-101354266,47186337,3
   have hg:=high.hi
   have ie:=high.src
   have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
+  rcases h.mains60 high.toHigh53 with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
   ·rcases h.uCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩
    ·rcases splitGap53 h.modT (by decide) (0) with d2x0|d2x0
     ·linarith only[d0x0,d1x0,d2x0]
@@ -285,7 +285,7 @@ theorem stableE64_1_63:EvenRules53 64 ⟨2353081449,1076425475,-1210371682,56401
   have hg:=high.hi
   have ie:=high.src
   have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
   ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
    ·rcases splitGap53 h.q.hp (by decide) (25) with d2x0|d2x0
@@ -296,7 +296,7 @@ theorem stableE64_1_63:EvenRules53 64 ⟨2353081449,1076425475,-1210371682,56401
      ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hw,high.eq,d1x0,d3x0]
      ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hw,high.eq,d1x0,d3x0]
    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
+    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
      ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,av,yn,ay,lm,high.eq,d0x0,d1x0,d2x0,d3x0]
      ·rcases splitGap53 h.q.hp (by decide) (21) with d4x0|d4x0
       ·rcases step53 b (0) with d5x0|d5x0
@@ -387,7 +387,7 @@ theorem stableE64_1_63:EvenRules53 64 ⟨2353081449,1076425475,-1210371682,56401
       ·rcases splitMultiple53 hb0 (by decide) (7) with d5x0|d5x0
        ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,un,ut,yn,la,high.eq,d2x0,d2x1,d5x0]
        ·linarith only[h.q.hi,h.bi,h.so,un,ut,yn,d0x0,d2x0,d2x1,d3x0,d4x0,d5x0]
-     ·rcases h.mains60 high with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
+     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
       ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,av,ay,lm,high.eq,d0x0,d2x0,d2x1,d3x0,d4x0]
       ·linarith only[h.q.he.2,h.q.hv.1,h.bi,h.so,h.pay.pole.1,ut,ay,high.eq,d2x0,d2x1,d3x0,d4x1,d4x2]
       ·rcases step53 b (0) with d5x0|d5x0

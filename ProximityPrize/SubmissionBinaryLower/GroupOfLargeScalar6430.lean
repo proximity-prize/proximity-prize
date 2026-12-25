@@ -59,14 +59,14 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<241200)
+  (charge:B6407LabelAlphabet.charge f<252000)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (hl:5242874≤ f.WF) (hu:BLarge0X42.shortBand f.WF f.k)
-  (gap: ∀ P∈S,72501≤ G_val f.WF f.k (fits u P)):
-  S.card≤13146:=by
+  (gap: ∀ P∈S,74501≤ G_val f.WF f.k (fits u P)):
+  S.card≤16900:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
@@ -82,7 +82,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z hz P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:E.card+35055524*1<Fintype.card K:=by
+  have room:E.card+39072828*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    have he:=cert.exceptions
    norm_num at he ⊢
@@ -153,9 +153,9 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5242874≤ f.WF) (hu:f.WF<5561974)
-  (gap: ∀ P∈S,80501≤ G_val f.WF f.k (fits u P)):
-  S.card≤14511:=by
+  (hl:5242874≤ f.WF) (hu:f.WF<5563674)
+  (gap: ∀ P∈S,82501≤ G_val f.WF f.k (fits u P)):
+  S.card≤15983:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
@@ -171,7 +171,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+32052752*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+24064008*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
@@ -241,9 +241,9 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5561974≤ f.WF) (hu:f.WF<5872020)
-  (gap: ∀ P∈S,80501≤ G_val f.WF f.k (fits u P)):
-  S.card≤12756:=by
+  (hl:5563674≤ f.WF) (hu:f.WF<5872020)
+  (gap: ∀ P∈S,82501≤ G_val f.WF f.k (fits u P)):
+  S.card≤13127:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
@@ -259,7 +259,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+24046368*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+20052920*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans (cert.degree.trans (by decide))
@@ -285,15 +285,15 @@ local notation (priority := high) "X" => Polynomial.X
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<241200)
+  (charge:B6407LabelAlphabet.charge f<252000)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 72501 else 80501)≤ G_val f.WF f.k (fits u P)):
-  S.card≤14511:=by
+  (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 74501 else 82501)≤ G_val f.WF f.k (fits u P)):
+  S.card≤16900:=by
  by_cases h0:BLarge0X42.shortBand f.WF f.k
  ·exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi charge S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)
- by_cases h1:f.WF<5561974
+ by_cases h1:f.WF<5563674
  ·exact (BLarge1X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
  exact (BLarge2X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)

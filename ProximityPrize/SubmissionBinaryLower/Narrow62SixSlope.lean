@@ -83,4 +83,3 @@ theorem degree16 (η : BF64 →+* F) {e p:F[X]} (he : 0<e.natDegree)
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
-

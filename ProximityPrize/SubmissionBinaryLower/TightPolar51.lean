@@ -9,14 +9,14 @@ set_option maxRecDepth 4200
 section
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-theorem general_polar_mass_high_three51 (x:F) {p q r V M J k:E}
+theorem general_polar_signed_three66 (x:F) {p q r V M J k:E}
   (qn:q≠0) (Mn:M≠0) (kn:k≠0)
   (line:M*J=q*V+p) (det:M^2*k=p^2+q*r) (me:ord x M=1)
-  (q0:0≤ ord x q) (p2s:p=0∨2≤ ord x p) (r2:r=0∨4≤ ord x r)
+  (jn:J≠0) (q1:1≤ ord x q) (p2s:p=0∨2≤ ord x p) (r2:r=0∨4≤ ord x r)
   (mixed:V≠0 → ord x V≤0 →
    (p=0∨7≤2*ord x p+ord x V)∧(5≤2*ord x q+ord x V) ∧
    (r=0∨9≤2*ord x r+ord x V)) :
-  2*max 0 (-ord x J)+2≤ ord x k:=by
+  4≤ ord x k+2*ord x J:=by
  have p1:p=0∨1≤ ord x p:=p2s.imp_right (by omega)
  let m := -ord x V
  have p2min:p^2=0∨4≤ ord x (p^2):=by
@@ -31,20 +31,17 @@ theorem general_polar_mass_high_three51 (x:F) {p q r V M J k:E}
   exact Or.inr (by have r:=r2.resolve_left z; omega)
  have knn:=general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) p2min qr2min
  rw[min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn,me] at knn
- by_cases jz:J=0
- ·rw[jz,general_ord_zero,neg_zero,max_self,mul_zero]
-  omega
- have close (h:V=0∨1≤ ord x V):0≤ ord x J:=by
-  have qV:q*V=0∨1≤ ord x (q*V):=by
+ have close (h:V=0∨1≤ ord x V):1≤ ord x J:=by
+  have qV:q*V=0∨2≤ ord x (q*V):=by
    by_cases z:V=0
    ·exact Or.inl (by rw[z,mul_zero])
    rw[ord_mul x qn z]
    exact Or.inr (by have h:=h.resolve_left z; omega)
-  have o:=general_ord_add_lower x (line ▸ mul_ne_zero Mn jz) qV p1
-  rw[min_self,←line,ord_mul x Mn jz,me] at o
+  have o:=general_ord_add_lower x (line ▸ mul_ne_zero Mn jn) qV p2s
+  rw[min_self,←line,ord_mul x Mn jn,me] at o
   omega
  by_cases e:V=0∨1≤ ord x V
- ·rw[max_eq_left (by have h:=close e; omega),mul_zero]
+ ·have h:=close e
   omega
  have Vn:V≠0:=fun z => e (Or.inl z)
  have v0:ord x V≤0:=by by_contra! h; exact e (Or.inr (by omega))
@@ -66,18 +63,10 @@ theorem general_polar_mass_high_three51 (x:F) {p q r V M J k:E}
  have qV:q*V=0∨ord x q-m≤ ord x (q*V):=by
   rw[ord_mul x qn Vn,vm]
   exact Or.inr (by omega)
- have jj:=general_ord_add_lower x (line ▸ mul_ne_zero Mn jz) qV p1
- rw[←line,ord_mul x Mn jz,me] at jj
- by_cases pole:ord x J<0
- ·rw[max_eq_right (by omega)]
-  have g:ord x q-m≤1:=by
-   by_contra! contr
-   rw[min_eq_right contr.le] at jj
-   omega
-  rw[min_eq_left g] at jj
-  omega
- ·rw[max_eq_left (by omega),mul_zero]
-  omega
+ have jj:=general_ord_add_lower x (line ▸ mul_ne_zero Mn jn) qV p1
+ rw[←line,ord_mul x Mn jn,me] at jj
+ have mn:0≤m:=by omega
+ omega
 end
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -114,13 +103,23 @@ theorem native_shifted_p_order_two51 {D:KerD45Data} (i:I) (hk3:D.k i=3)
  have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 2*c) x dn
  rw[rootMultiplicity_mul (mul_ne_zero D.g2_ne_zero cn),←eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
  exact Or.inr (by change 2≤ r_y.rootMultiplicity x; omega)
-theorem native_polar_tight_site51 {D:KerD45Data} (S:KerD45Syzygy D)
+private theorem translated_q_order66 {D:KerD45Data} (i:I) (hk:D.k i=3)
+  (bn:D.gj 1≠0) (q:K[X]) (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative):
+  1≤q.rootMultiplicity (BinaryIRSProfile.domain i):=by
+ have dn:(D.gj 2*D.gj 1).derivative≠0:=q2 ▸ pow_ne_zero _ qn
+ have low:=(le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact i)
+ change 2*D.k i-3≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) at low
+ have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero
+   (D.gj 2*D.gj 1) (BinaryIRSProfile.domain i) dn
+ rw[rootMultiplicity_mul (mul_ne_zero D.g2_ne_zero bn),←q2,pow_two,rootMultiplicity_mul (mul_ne_zero qn qn)] at d
+ omega
+theorem native_polar_signed_site66 {D:KerD45Data} (S:KerD45Syzygy D)
   (p q r:K[X]) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cap:∀ i,D.k i≤3) (x:L) :
-  2*max 0 (-ord x (ext (nativePolarQuotient S p q)))+2*threeSiteIndicator D x≤
-   ord x (ext (nativeDeterminantValue p q r))+4*squarePolarAllowance D x:=by
+  (cap:∀ i,D.k i≤3) (jn:nativePolarQuotient S p q≠0) (x:L) :
+  4*threeSiteIndicator D x≤ord x (ext (nativeDeterminantValue p q r))+
+   2*ord x (ext (nativePolarQuotient S p q))+4*squarePolarAllowance D x:=by
  let P:=ext (planeMap p)
  let Q:=ext (planeMap q)
  let R:=ext (planeMap r)
@@ -142,8 +141,8 @@ theorem native_polar_tight_site51 {D:KerD45Data} (S:KerD45Syzygy D)
    unfold nativeDeterminantValue
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,k,P,Q,R,map_mul,map_pow,map_add] using congrArg ext h
- have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[extended_polynomial_order]; positivity
- change 2*max 0 (-ord x J)+2*threeSiteIndicator D x≤ ord x k+4*squarePolarAllowance D x
+ have Jn:J≠0:=(_root_.map_ne_zero ext).mpr jn
+ change 4*threeSiteIndicator D x≤ord x k+2*ord x J+4*squarePolarAllowance D x
  by_cases hh:x∈threePolarNodes D
  ·have one:threeSiteIndicator D x=1:=by unfold threeSiteIndicator; simp[hh]
   have al:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance; split<;>omega
@@ -172,36 +171,44 @@ theorem native_polar_tight_site51 {D:KerD45Data} (S:KerD45Syzygy D)
    have d:=native_high_shifted_r_order_four_three i hk3 bn p q r p2 q2 r2
    exact d.imp (by intro z; rw[z,map_zero]) (by intro z; rw[ord_algebraMap]; exact_mod_cast z)
   obtain ⟨_,mix⟩:=shifted_mixture_three41 S p q r qn bn p2 q2 r2 i (by omega) hk3 x ix
-  have q:=general_polar_mass_high_three51 x Qn Mne kn line' det' Mo Q0 P2 R4 mix
+  have Q1:1≤ord x Q:=by
+   rw[ix]
+   have h:Q=0∨1≤ord (jK (BinaryIRSProfile.domain i)) Q:=by
+    apply extended_order_at_least _ _ 1
+    exact Or.inr (by rw[ord_algebraMap];exact_mod_cast translated_q_order66 i hk3 bn q qn q2)
+   exact h.resolve_left Qn
+  have bound:=general_polar_signed_three66 x Qn Mne kn line' det' Mo Jn Q1 P2 R4 mix
   rw[one]
   omega
  ·have none:threeSiteIndicator D x=0:=by unfold threeSiteIndicator; simp[hh]
-  rw[none,mul_zero,add_zero]
-  exact native_polar_mass_site S p q r bn qn p2 q2 r2 cap x
-theorem native_polar_tight_degree51 {D:KerD45Data} (S:KerD45Syzygy D)
+  have h:=native_polar_mass_site S p q r bn qn p2 q2 r2 cap x
+  change 2*max 0 (-ord x J)≤ord x k+4*squarePolarAllowance D x at h
+  omega
+theorem native_polar_signed_degree66 {D:KerD45Data} (S:KerD45Syzygy D)
   (p q r:K[X]) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cap:∀ i,D.k i≤3) :
-  2*(nativePolarDenDegree S p q:ℤ)+2*(D.n3:ℤ)≤
-   spatialDegree (nativeDeterminantValue p q r)+4*((D.n0+D.n1:ℕ):ℤ):=by
+  (cap:∀ i,D.k i≤3) (jn:nativePolarQuotient S p q≠0):
+  4*(D.n3:ℤ)≤spatialDegree (nativeDeterminantValue p q r)+
+   2*spatialDegree (nativePolarQuotient S p q)+4*((D.n0+D.n1:ℕ):ℤ):=by
  let J:=ext (nativePolarQuotient S p q)
  let k:=ext (nativeDeterminantValue p q r)
- let A:=(ratModel J).denom.roots.toFinset
- let B:=(ratModel k).num.roots.toFinset
- let C:=(ratModel k).denom.roots.toFinset
- let U:=(A∪(B∪C))∪threePolarNodes D
- have row (x:L) (_:x∈U):2*((-ord x J).toNat:ℤ)+2*threeSiteIndicator D x≤ ord x k+4*squarePolarAllowance D x:=by
-  have h:=native_polar_tight_site51 S p q r bn qn p2 q2 r2 cap x
-  change 2*max 0 (-ord x J)+2*threeSiteIndicator D x≤ ord x k+4*squarePolarAllowance D x at h
-  omega
+ let A:=(ratModel J).num.roots.toFinset ∪ (ratModel J).denom.roots.toFinset
+ let B:=(ratModel k).num.roots.toFinset ∪ (ratModel k).denom.roots.toFinset
+ let U:=(A∪B)∪threePolarNodes D
+ have row (x:L) (_:x∈U):4*threeSiteIndicator D x≤ord x k+2*ord x J+4*squarePolarAllowance D x:=
+  native_polar_signed_site66 S p q r bn qn p2 q2 r2 cap jn x
  have sum:=Finset.sum_le_sum row
- have n:(ratModel J).denom.roots.toFinset⊆U:=Finset.subset_union_left.trans Finset.subset_union_left
- have b:(ratModel k).num.roots.toFinset⊆U:=Finset.subset_union_left.trans (Finset.subset_union_right.trans Finset.subset_union_left)
- have c:(ratModel k).denom.roots.toFinset⊆U:=Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left)
- rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,sum_threeSiteIndicator_eq D cap U Finset.subset_union_right,←Nat.cast_sum,sum_neg_ord_eq_denom_degree J U n,Finset.sum_add_distrib,
-  sum_ord_eq_intDegree k U b c,←Finset.mul_sum] at sum
+ have a:A⊆U:=Finset.subset_union_left.trans Finset.subset_union_left
+ have b:B⊆U:=Finset.subset_union_right.trans Finset.subset_union_left
+ have jk:(∑ x∈U,ord x k)=(ratModel k).intDegree:=
+  sum_ord_eq_intDegree k U (Finset.subset_union_left.trans b) (Finset.subset_union_right.trans b)
+ have jj:(∑ x∈U,ord x J)=(ratModel J).intDegree:=
+  sum_ord_eq_intDegree J U (Finset.subset_union_left.trans a) (Finset.subset_union_right.trans a)
+ rw[←Finset.mul_sum,sum_threeSiteIndicator_eq D cap U Finset.subset_union_right,
+  Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,jk,jj] at sum
  have g:=sum_allowance_le D U
- rw[←spatialDegree_extend jK _ (native_determinant_nonzero S p q r p2 q2 r2)]
- change 2*((ratModel J).denom.natDegree:ℤ)+2*(D.n3:ℤ)≤(ratModel k).intDegree+4*((D.n0+D.n1:ℕ):ℤ)
+ rw[←spatialDegree_extend jK _ (native_determinant_nonzero S p q r p2 q2 r2),
+  ←spatialDegree_extend jK _ jn]
+ change 4*(D.n3:ℤ)≤(ratModel k).intDegree+2*(ratModel J).intDegree+4*((D.n0+D.n1:ℕ):ℤ)
  omega

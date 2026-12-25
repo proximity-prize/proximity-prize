@@ -41,8 +41,8 @@ namespace Plain60
 variable {U:Finset K} {P:K→ K[X]} {ℓ:ℕ} {s:KerD45Syzygy D}
 local notation "τ" => (fun y:K=>φ (P y))
 theorem strongOne60 {C₀:Finset I} (low:∀i∈C₀,D.k i=0) (le:ℓ≤C₀.card)
- (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C₀).card+(ℓ+1281)):
- ∀y∈U,1477780≤(fitsProjective47 D (P y) (1*1) 1 \
+ (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C₀).card+(ℓ+1521)):
+ ∀y∈U,1477540≤(fitsProjective47 D (P y) (1*1) 1 \
   (Finset.univ.filter fun i=>D.k i=0)).card+D.n0+Tloss47 D 1:=by
  let Z₀:Finset I:=Finset.univ.filter fun i=>D.k i=0
  have ce:C₀⊆Z₀:=fun i hi=>Finset.mem_filter.mpr ⟨Finset.mem_univ _,low i hi⟩
@@ -56,11 +56,11 @@ theorem strongOne60 {C₀:Finset I} (low:∀i∈C₀,D.k i=0) (le:ℓ≤C₀.car
   exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hf,e⟩)
  have n:=(Finset.card_le_card ss).trans (Finset.card_union_le _ _)
  rw[Finset.card_sdiff_of_subset ce] at n
- have h:1479061≤(F\C₀).card+(ℓ+1281):=fits _ hy
+ have h:1479061≤(F\C₀).card+(ℓ+1521):=fits _ hy
  have m:=Finset.card_le_card ce
  rw[one_mul]
  have eq:D.n0=Z₀.card:=by unfold n0; rfl
- have a:1477780≤(F\Z₀).card+Z₀.card+Tloss47 D 1:=by omega
+ have a:1477540≤(F\Z₀).card+Z₀.card+Tloss47 D 1:=by omega
  rw[←eq] at a
  exact a
 theorem unitGcd60 (D:KerD45Data):(EuclideanDomain.gcd 1 (D.gj 0)).natDegree=0:=by

@@ -146,6 +146,7 @@ structure Normal (D:KerD45Data) (t:K[X]) where
  c:D.gj 0=G*C₀
  m2:t^2*G^2∣Mi D 2
  m1:G^2∣Mi D 1
+ simple67:IsCoprime G G.derivative
 private theorem sqfac {g p:K[X]} (cp:IsCoprime g g.derivative) (dg:g∣p)
   (fp:p.derivative=0):g^2∣p:=by
  obtain ⟨a,rfl⟩:=dg
@@ -200,7 +201,7 @@ theorem normal47 (ct:ChartNative47 D) (tp:TInput47 D t):Nonempty (Normal D t):=b
   rw[e]
   exact mul_dvd_mul_left _ (sqfac cop (gt.trans (dvd_mul_right _ _))
    ((mul_eq_zero.mp d).resolve_left (pow_ne_zero _ tp.tn)))
- refine ⟨⟨g,A,B,C₀,tp.tn,gt,gn,?_,by rw[ea,hA],by rw[eb,hB],hC,m2',m1'⟩⟩
+ refine ⟨⟨g,A,B,C₀,tp.tn,gt,gn,?_,by rw[ea,hA],by rw[eb,hB],hC,m2',m1',cop⟩⟩
  intro x h
  by_contra! no
  have ha:zmap x a=0:=by rw[hA,map_mul,no.1,mul_zero]
@@ -366,6 +367,7 @@ attribute [local irreducible] Ndom
 open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 section
 def Power52 (D:KerD45Data) (t g:K[X]):Prop:=
+ IsCoprime g g.derivative ∧
  t^19*g^6∣D.ResY∧∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→
   t^19*g^6*(X-C (BinaryIRSProfile.domain i))^6∣D.ResY
 structure Graph47 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X]) (ix loss:ℕ):Prop where

@@ -50,7 +50,7 @@ theorem plan60 (D:KerD45Data) (tag:K→ RatK)
   (bw:(1:K[X]).natDegree≤1048575+0)
   (F:Planting L I₀ J₀) (R:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (S₀ T:ℕ) (st:4*T≤ S₀)
   (offer:Offer44 (cost D) (1:K[X]).natDegree
-   (1:K[X]).natDegree 0 δ S₀ T (F.cost+R.cost))
+   (1:K[X]).natDegree 0 δ S₀ T (F.cost+R.cost) 0)
   (ok:
      ∀y∈U,earns44 F R D.f1 D.f0 h' f' (1:K[X]) (1:K[X]) (1:K[X]) dL (tag y)
        (1048575+0) ((1:K[X]).natDegree+(1:K[X]).natDegree) (1:K[X]).natDegree S₀ T):
@@ -97,7 +97,7 @@ theorem plan60 (D:KerD45Data) (tag:K→ RatK)
   have plan:=ok y hy
   rw[←dd] at plan
   exact pay44 N NL span view F R kp (one_ne_zero: (1:K[X])≠0) rfl trav (md.trans bw) (one_ne_zero: (1:K[X])≠0) (one_ne_zero: (1:K[X])≠0) rfl dy st
-   p₀ p₁ plan W (fun a ha=>(valid a ha).2) (fun a ha=>(valid a ha).1)
+   (cut:=0) (by rw[dd];simp) p₀ p₁ plan W (fun a ha=>(valid a ha).2) (fun a ha=>(valid a ha).1)
 include N NL in
 theorem plans60 (D:KerD45Data) (tag:K→ RatK)
   (U:Finset K) (dy:∀y∈U,E(tag y) D.f0=E(tag y) D.f1*d.d1 (tag y)∧E(tag y) D.f1≠0) (many:12000<(U.image tag).card)
@@ -110,9 +110,9 @@ theorem plans60 (D:KerD45Data) (tag:K→ RatK)
   (bw:(1:K[X]).natDegree≤1048575+0)
   (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
   (funds:Funds44 (cost D) (1:K[X]).natDegree (1:K[X]).natDegree 0)
-  (e:E₀+3*1477780=4*1048575+cost D+5540)
-  (s:64978000+8*E₀≤ S₀+Debt) (sd:Debt≤90000)
-  (tr:7377820+2*E₀+Debt≤ T+161000) (tmax:T≤12000000)
+  (e:E₀+3*1477540=4*1048575+cost D+19820)
+  (s:64853200+8*E₀≤ S₀+Debt) (sd:Debt≤96500)
+  (tr:7348060+2*E₀+Debt≤ T+191000) (tmax:T≤12000000)
   (tax:Funds44.scheme52 (cost D) (1:K[X]).natDegree (1:K[X]).natDegree
    0 δ S₀ T E₀ 0 (P₀.cost+R₀.cost) (P₁.cost+R₁.cost))
   (pay₀:
@@ -120,7 +120,7 @@ theorem plans60 (D:KerD45Data) (tag:K→ RatK)
        (1048575+0) ((1:K[X]).natDegree+(1:K[X]).natDegree) (1:K[X]).natDegree S₀ T)
   (pay₁:
      ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (1:K[X]) (1:K[X]) (1:K[X]) dL (tag y)
-       (1048575+0) ((1:K[X]).natDegree+(1:K[X]).natDegree) (1:K[X]).natDegree (S₀+T-(7377820+2*E₀)) T):
+       (1048575+0) ((1:K[X]).natDegree+(1:K[X]).natDegree) (1:K[X]).natDegree (S₀+T-(7348060+2*E₀)) T):
   ∃ V:Finset RatK,V⊆U.image tag∧(U.image tag).card≤V.card ∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
   rcases funds.offers de e s sd tr tax with a|b

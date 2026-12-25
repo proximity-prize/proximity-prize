@@ -273,9 +273,9 @@ noncomputable def drop50 (g:Model u₀ u₁ q):=Finset.univ.filter fun i=>u.devi
 theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
   (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
   {A:K[X]} (move:u.shift47 a y=u.denom y*A):
-  1477780≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
+  1477540≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1477780≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+ have n:1477540≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
  have sub:Az y ⊆ fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1 \u.drop50 g ∪u.bad47 x y:=by
   intro i hi
   by_cases t:u.deviation47 g i=0
@@ -782,7 +782,7 @@ theorem scalar (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
   (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+loss) :
   Graph47 D U P (fun _=>1) 1 1 1 1 0 loss:=by
  refine ⟨one_ne_zero,one_ne_zero,one_ne_zero,one_ne_zero,one_dvd _,one_dvd _,
-  isCoprime_one_left,isCoprime_one_left,by simp,by simp,by simp[Power52],one_dvd _,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  isCoprime_one_left,isCoprime_one_left,by simp,by simp,by simp[Power52,isCoprime_one_left],one_dvd _,?_,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro j hj
   exact ⟨one_ne_zero,le_rfl,isCoprime_one_left,isCoprime_one_left,isCoprime_one_left,isCoprime_one_left⟩
  ·exact fun _ _=>isCoprime_one_right

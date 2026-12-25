@@ -27,12 +27,12 @@ set_option maxHeartbeats 1950000
 set_option maxRecDepth 6500
 local notation "I" => BinaryIRSProfile.Index
 def depth (k:ℕ):ℕ:=
- if k=0 then 2962 else if k=1 then 2960 else if k=2 then 2958 else 3686
-def sourceWeight (t v:ℕ):ℕ:=8743185561+1460*v-2*t
+ if k=0 then 2874 else if k=1 then 2872 else if k=2 then 2870 else 3438
+def sourceWeight (t v:ℕ):ℕ:=8481721241+1140*v-2*t
 noncomputable def orderCount (k:I→ℕ) (j:ℕ):ℕ:=
  (Finset.univ.filter fun i=> k i=j).card
 theorem sourceWeight_cast (t v:ℕ) (ht:t≤629145):
-  (sourceWeight t v:ℤ)=8743185561-2*(t:ℤ)+1460*(v:ℤ):=by
+  (sourceWeight t v:ℤ)=8481721241-2*(t:ℤ)+1140*(v:ℤ):=by
  unfold sourceWeight
  rw[Nat.cast_sub (by omega)]
  push_cast
@@ -79,33 +79,33 @@ private theorem moments_eq_affineMoments (w s n:ℕ):
   exact Finset.sum_congr rfl (fun d hd=> by rw[hterm d hd];rfl)
  ext<;>assumption
 private theorem source_rank0:
-  rankKerD 2962 1104=8111100867∧localMoment 2962 1104=19198639674398:=
+  rankKerD 2874 1260=8465400345∧localMoment 2874 1260=20055708958025:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem source_rank1:
-  rankKerD 2960 1104=8099236880∧localMoment 2960 1104=19159903546700:=
+  rankKerD 2872 1260=8452501018∧localMoment 2872 1260=20014090050747:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem source_rank2:
-  rankKerD 2958 1104=8087381729∧localMoment 2958 1104=19121219728122:=
+  rankKerD 2870 1260=8439611775∧localMoment 2870 1260=19972529065965:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem source_rank3:
-  rankKerD 3686 1104=12986415869∧localMoment 3686 1104=36939745108050:=
+  rankKerD 3438 1260=12505392411∧localMoment 3438 1260=34255890762933:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem cofactor_rank0:
-  rankKerD 2962 1103=8104985653∧localMoment 2962 1103=19181088125802:=
+  rankKerD 2874 1259=8459965665∧localMoment 2874 1259=20039546813665:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem cofactor_rank1:
-  rankKerD 2959 1103=8087207440∧localMoment 2959 1103=19123056143060:=
+  rankKerD 2871 1259=8440633914∧localMoment 2871 1259=19977189687525:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem cofactor_rank2:
-  rankKerD 2956 1103=8069449090∧localMoment 2956 1103=19065141709552:=
+  rankKerD 2868 1259=8421324834∧localMoment 2868 1259=19914962738267:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem cofactor_rank3:
-  rankKerD 3683 1103=12953714258∧localMoment 3683 1103=36816245111500:=
+  rankKerD 3435 1259=12473513940∧localMoment 3435 1259=34139215730405:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private def localCost (q T H k:ℕ):ℤ:=
- (rankKerD (depth k) 1104:ℤ)*((T:ℤ)+1)-q*localMoment (depth k) 1104 -
-  ((rankKerD (depth k-k) 1103:ℤ)*((T:ℤ)-H+1) -
-   q*localMoment (depth k-k) 1103)
+ (rankKerD (depth k) 1260:ℤ)*((T:ℤ)+1)-q*localMoment (depth k) 1260 -
+  ((rankKerD (depth k-k) 1259:ℤ)*((T:ℤ)-H+1) -
+   q*localMoment (depth k-k) 1259)
 private def groupedCost (q T H:ℕ) (n₀ n₁ v:ℤ):ℤ:=
  let c:=localCost q T H 2
  2097152*c+n₀*(localCost q T H 0-c)+n₁*(localCost q T H 1-c) +
@@ -127,61 +127,61 @@ private theorem grouped_cost (q T H:ℕ) (k:I→ℕ) (cap: ∀ i,k i≤3):
  rfl
 namespace Low35
 private theorem source_early:
-  affineMoments 1048575 1104 8336 1105 =
-   ![611065,449743840,0,471589922156080,390594353025773260,0,0,0]:=
+  affineMoments 1048575 1260 8088 1261 =
+   ![795691,668380440,0,700846685682780,662475329641647795,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem source_mid:
-  affineMoments 1048575 1104 8336 8335 =
-   ![8596600,38137478080,0,39990001446844240,223373045169890320900,0,0,0]:=by
- apply extendPairReceipt 1048575 1104 8336 1105 3615 0 1104 0 1105 0 0 (by decide) _ _ source_early
+  affineMoments 1048575 1260 8088 8087 =
+   ![9399864,40879984662,0,42865724164287630,232751636350370860005,0,0,0]:=by
+ apply extendPairReceipt 1048575 1260 8088 1261 3413 0 1260 0 1261 0 0 (by decide) _ _ source_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem source_full:
-  affineMoments 1048575 1104 8336 8336 =
-   ![8597704,38146679920,0,39999650265613384,223453468074331136140,0,0,0]:=by
- rw[show (8336:ℕ)=8335+1 by decide,momentsNext,source_mid]
+  affineMoments 1048575 1260 8088 8088 =
+   ![9401124,40890174282,0,42876408744285960,232838042548817354715,0,0,0]:=by
+ rw[show (8088:ℕ)=8087+1 by decide,momentsNext,source_mid]
  decide +kernel
 private theorem source_moments:
-  moments 1048575 1104 8336 =
-   (8597704,38146679920,39999650265613384,223453468074331136140):=by
+  moments 1048575 1260 8088 =
+   (9401124,40890174282,42876408744285960,232838042548817354715):=by
  rw[moments_eq_affineMoments,source_full];rfl
 private theorem cofactor_early:
-  affineMoments 1048575 1103 8331 1104 =
-   ![609960,448523920,0,470310745152040,389182141613313100,0,0,0]:=
+  affineMoments 1048575 1259 8083 1260 =
+   ![794430,666791580,0,699180647602710,660376121660759595,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactor_mid:
-  affineMoments 1048575 1103 8331 8330 =
-   ![8583851,38057382628,0,39906015369284823,222769514707317322000,0,0,0]:=by
- apply extendPairReceipt 1048575 1103 8331 1104 3613 0 1103 0 1104 0 0 (by decide) _ _ cofactor_early
+  affineMoments 1048575 1259 8083 8082 =
+   ![9386739,40797172470,0,42778889382623169,232135969970834131755,0,0,0]:=by
+ apply extendPairReceipt 1048575 1259 8083 1260 3411 0 1259 0 1260 0 0 (by decide) _ _ cofactor_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem cofactor_full:
-  affineMoments 1048575 1103 8331 8331 =
-   ![8584954,38066570618,0,39915649665291320,222849768393051442010,0,0,0]:=by
- rw[show (8331:ℕ)=8330+1 by decide,momentsNext,cofactor_mid]
+  affineMoments 1048575 1259 8083 8083 =
+   ![9387998,40807347708,0,42789558882017108,232222200864935946753,0,0,0]:=by
+ rw[show (8083:ℕ)=8082+1 by decide,momentsNext,cofactor_mid]
  decide +kernel
 private theorem cofactor_moments:
-  moments 1048575 1103 8331 =
-   (8584954,38066570618,39915649665291320,222849768393051442010):=by
+  moments 1048575 1259 8083 =
+   (9387998,40807347708,42789558882017108,232222200864935946753):=by
  rw[moments_eq_affineMoments,cofactor_full];rfl
 private def sourceDimension (q T:ℕ) (W:ℤ):ℤ:=
- (W+1)*(((T:ℤ)+1)*8597704-q*38146679920) -
-  (((T:ℤ)+1)*39999650265613384-q*223453468074331136140)
+ (W+1)*(((T:ℤ)+1)*9401124-q*40890174282) -
+  (((T:ℤ)+1)*42876408744285960-q*232838042548817354715)
 private def cofactorDimension (q T H:ℕ) (W WF:ℤ):ℤ:=
- (W-WF+2)*(((T:ℤ)-H+1)*8584954-q*38066570618) -
-  (((T:ℤ)-H+1)*39915649665291320-q*222849768393051442010)
+ (W-WF+2)*(((T:ℤ)-H+1)*9387998-q*40807347708) -
+  (((T:ℤ)-H+1)*42789558882017108-q*232222200864935946753)
 private def margin (q H:ℕ) (W WF n₀ n₁ v:ℤ):ℤ:=
- let T:=24000000*q
+ let T:=20000000*q
  sourceDimension q T W-cofactorDimension q T H W WF-2*groupedCost q T H n₀ n₁ v
 private theorem endpoint_positive (q:ℕ) (hq:q=1∨q=2) (upper:Bool)
-  (t n₀ n₁ v:ℕ) (tHigh:t≤629145) (lower:319100≤ t) (gap:319541+2*v≤ t+4*n₀+2*n₁):
+  (t n₀ n₁ v:ℕ) (tHigh:t≤629145) (lower:320800≤ t) (gap:320821+2*v≤ t+4*n₀+2*n₁):
   0 < margin q ((if upper then 42 else 0)*q)
-   (8743185561-2*(t:ℤ)+1460*(v:ℤ)) ((t:ℤ)+5242874) n₀ n₁ v:=by
+   (8481721241-2*(t:ℤ)+1140*(v:ℤ)) ((t:ℤ)+5242874) n₀ n₁ v:=by
  have hhigh:(t:ℤ)≤629145:=by exact_mod_cast tHigh
- have hl:(319100:ℤ)≤(t:ℤ):=by exact_mod_cast lower
- have hg:319541+2*(v:ℤ)≤(t:ℤ)+4*(n₀:ℤ)+2*(n₁:ℤ):=by
+ have hl:(320800:ℤ)≤(t:ℤ):=by exact_mod_cast lower
+ have hg:320821+2*(v:ℤ)≤(t:ℤ)+4*(n₀:ℤ)+2*(n₁:ℤ):=by
   exact_mod_cast gap
  have hn₀:0≤(n₀:ℤ):=by positivity
  have hn₁:0≤(n₁:ℤ):=by positivity
@@ -194,7 +194,7 @@ private theorem endpoint_positive (q:ℕ) (hq:q=1∨q=2) (upper:Bool)
    cofactor_rank3.1,cofactor_rank3.2] <;>
   linarith only[hl,hhigh,hg,hn₀,hn₁,hv]
 private theorem margin_positive (q H:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
-  (t n₀ n₁ v:ℕ) (ht:t≤629145) (tHigh:t≤629145) (lower:319100≤ t) (gap:319541+2*v≤ t+4*n₀+2*n₁):
+  (t n₀ n₁ v:ℕ) (ht:t≤629145) (tHigh:t≤629145) (lower:320800≤ t) (gap:320821+2*v≤ t+4*n₀+2*n₁):
   0 < margin q H (sourceWeight t v) (t+5242874:ℕ) n₀ n₁ v:=by
  let M:=fun H=> margin q H (sourceWeight t v) (t+5242874:ℕ) n₀ n₁ v
  have p0:0<M 0:=by
@@ -217,9 +217,9 @@ private theorem margin_positive (q H:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
   ·exact add_pos_of_pos_of_nonneg (mul_pos h p0) (mul_nonneg h₁ p1.le)
  have hpM:0<(42*(q:ℤ))*M H:=by rw[eq];exact hR
  exact pos_of_mul_pos_right hpM hp.le
-private theorem source_linear (W q T:ℕ) (hW:1048575*8335≤ W) (r:q*8335≤ T+1):
-  (linearDimension 1048575 W 1104 q T 8335 1:ℤ)=sourceDimension q T W:=by
- have h:=dimension_eq_moments 1048575 W 1104 q T 8335 1 (by decide) (by decide) hW r
+private theorem source_linear (W q T:ℕ) (hW:1048575*8087≤ W) (r:q*8087≤ T+1):
+  (linearDimension 1048575 W 1260 q T 8087 1:ℤ)=sourceDimension q T W:=by
+ have h:=dimension_eq_moments 1048575 W 1260 q T 8087 1 (by decide) (by decide) hW r
  dsimp only at h
  rw[source_moments] at h
  dsimp only at h
@@ -227,10 +227,10 @@ private theorem source_linear (W q T:ℕ) (hW:1048575*8335≤ W) (r:q*8335≤ T+
  unfold sourceDimension
  linear_combination h
 private theorem cofactor_linear (W WF q T H:ℕ) (hWF:WF≤ W) (hT:H≤ T)
-  (hW:1048575*8330≤ W-WF) (r:q*8330≤ T-H+1):
-  (linearDimension 1048575 (W-WF) 1103 q (T-H) 8330 2:ℤ) =
+  (hW:1048575*8082≤ W-WF) (r:q*8082≤ T-H+1):
+  (linearDimension 1048575 (W-WF) 1259 q (T-H) 8082 2:ℤ) =
    cofactorDimension q T H W WF:=by
- have h:=dimension_eq_moments 1048575 (W-WF) 1103 q (T-H) 8330 2
+ have h:=dimension_eq_moments 1048575 (W-WF) 1259 q (T-H) 8082 2
   (by decide) (by decide) hW r
  dsimp only at h
  rw[cofactor_moments] at h
@@ -239,60 +239,60 @@ private theorem cofactor_linear (W WF q T H:ℕ) (hWF:WF≤ W) (hT:H≤ T)
  unfold cofactorDimension
  linear_combination h
 theorem slot_surplus (q H WF:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
-  (lo:5242874≤ WF) (hl:5561974≤ WF) (hi:WF<5872020) (k:I→ℕ) (cap: ∀ i,k i≤3)
-  (gap:319541+2*orderCount k 3≤ WF-5242874+4*orderCount k 0+2*orderCount k 1):
+  (lo:5242874≤ WF) (hl:5563674≤ WF) (hi:WF<5872020) (k:I→ℕ) (cap: ∀ i,k i≤3)
+  (gap:320821+2*orderCount k 3≤ WF-5242874+4*orderCount k 0+2*orderCount k 1):
   let W:=sourceWeight (WF-5242874) (orderCount k 3)
-  let T:=24000000*q
-  (∑ i,Fintype.card (Seeds (depth (k i)) 1104 q T)) +
-    Fintype.card (TotalSlots wY (W-WF) 1103 q (T-H) 8330) <
-   Fintype.card (TotalSlots wY W 1104 q T 8335) +
-    ∑ i,Fintype.card (Seeds (depth (k i)-k i) 1103 q (T-H)):=by
+  let T:=20000000*q
+  (∑ i,Fintype.card (Seeds (depth (k i)) 1260 q T)) +
+    Fintype.card (TotalSlots wY (W-WF) 1259 q (T-H) 8082) <
+   Fintype.card (TotalSlots wY W 1260 q T 8087) +
+    ∑ i,Fintype.card (Seeds (depth (k i)-k i) 1259 q (T-H)):=by
  dsimp only
  let W:=sourceWeight (WF-5242874) (orderCount k 3)
- let T:=24000000*q
- change (∑ i,Fintype.card (Seeds (depth (k i)) 1104 q T)) +
-   Fintype.card (TotalSlots wY (W-WF) 1103 q (T-H) 8330) <
-  Fintype.card (TotalSlots wY W 1104 q T 8335) +
-   ∑ i,Fintype.card (Seeds (depth (k i)-k i) 1103 q (T-H))
+ let T:=20000000*q
+ change (∑ i,Fintype.card (Seeds (depth (k i)) 1260 q T)) +
+   Fintype.card (TotalSlots wY (W-WF) 1259 q (T-H) 8082) <
+  Fintype.card (TotalSlots wY W 1260 q T 8087) +
+   ∑ i,Fintype.card (Seeds (depth (k i)-k i) 1259 q (T-H))
  have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
- have hsW:1048575*8335≤ W:=by dsimp[W,sourceWeight];omega
- have hcW:1048575*8330≤ W-WF:=by dsimp[W,sourceWeight];omega
+ have hsW:1048575*8087≤ W:=by dsimp[W,sourceWeight];omega
+ have hcW:1048575*8082≤ W-WF:=by dsimp[W,sourceWeight];omega
  have hWF:WF≤ W:=by omega
- have hsT:q*8335≤ T+1:=by unfold T;rcases hq with rfl | rfl<;>decide
- have hcT:q*8330≤ T-H+1:=by unfold T;rcases hq with rfl | rfl<;>omega
+ have hsT:q*8087≤ T+1:=by unfold T;rcases hq with rfl | rfl<;>decide
+ have hcT:q*8082≤ T-H+1:=by unfold T;rcases hq with rfl | rfl<;>omega
  have hloc (i:I):
    localCost q T H (k i) =
-    (Fintype.card (Seeds (depth (k i)) 1104 q T):ℤ) -
-     Fintype.card (Seeds (depth (k i)-k i) 1103 q (T-H)):=by
-  have hd:depth (k i)≤3686:=by unfold depth;split_ifs<;>decide
+    (Fintype.card (Seeds (depth (k i)) 1260 q T):ℤ) -
+     Fintype.card (Seeds (depth (k i)-k i) 1259 q (T-H)):=by
+  have hd:depth (k i)≤3438:=by unfold depth;split_ifs<;>decide
   have hc:=Nat.sub_le (depth (k i)) (k i)
-  have hrs:q*(1104+2*depth (k i))≤ T+1:=by
+  have hrs:q*(1260+2*depth (k i))≤ T+1:=by
    unfold T;rcases hq with rfl | rfl<;>omega
-  have hrc:q*(1103+2*(depth (k i)-k i))≤ T-H+1:=by
+  have hrc:q*(1259+2*(depth (k i)-k i))≤ T-H+1:=by
    unfold T;rcases hq with rfl | rfl<;>omega
   have a:=seeds_exact _ _ _ _ hrs
   have b:=seeds_exact _ _ _ _ hrc
   unfold localCost
   zify [hT] at a b
   linarith only[a,b]
- have low:=(linearDimension_bounds 1048575 W 1104 q T 8335 (by decide) hsW).1
- have high:=(linearDimension_bounds 1048575 (W-WF) 1103 q (T-H) 8330 (by decide) hcW).2
+ have low:=(linearDimension_bounds 1048575 W 1260 q T 8087 (by decide) hsW).1
+ have high:=(linearDimension_bounds 1048575 (W-WF) 1259 q (T-H) 8082 (by decide) hcW).2
  have hp:=margin_positive q H hq height (WF-5242874) (orderCount k 0) (orderCount k 1)
   (orderCount k 3) (by omega) (by omega) (by omega) gap
  rw[Nat.sub_add_cancel lo] at hp
  change 0 < margin q H W WF (orderCount k 0) (orderCount k 1) (orderCount k 3) at hp
- have hlin:(linearDimension 1048575 (W-WF) 1103 q (T-H) 8330 2:ℤ) +
-   2*(∑ i,localCost q T H (k i))<(linearDimension 1048575 W 1104 q T 8335 1:ℤ):=by
+ have hlin:(linearDimension 1048575 (W-WF) 1259 q (T-H) 8082 2:ℤ) +
+   2*(∑ i,localCost q T H (k i))<(linearDimension 1048575 W 1260 q T 8087 1:ℤ):=by
   rw[source_linear W q T hsW hsT,cofactor_linear W WF q T H hWF hT hcW hcT,
    grouped_cost q T H k cap]
   unfold margin at hp
   dsimp only[T]
   linarith only[hp]
  simp only[hloc,Finset.sum_sub_distrib,← Nat.cast_sum] at hlin
- change (∑ i,Fintype.card (Seeds (depth (k i)) 1104 q T)) +
-   Fintype.card (TotalSlots 1048575 (W-WF) 1103 q (T-H) 8330) <
-  Fintype.card (TotalSlots 1048575 W 1104 q T 8335) +
-   ∑ i,Fintype.card (Seeds (depth (k i)-k i) 1103 q (T-H))
+ change (∑ i,Fintype.card (Seeds (depth (k i)) 1260 q T)) +
+   Fintype.card (TotalSlots 1048575 (W-WF) 1259 q (T-H) 8082) <
+  Fintype.card (TotalSlots 1048575 W 1260 q T 8087) +
+   ∑ i,Fintype.card (Seeds (depth (k i)-k i) 1259 q (T-H))
  omega
 end Low35
 end ProximityPrize.SubmissionBinaryLower.BLarge2X42
@@ -333,9 +333,9 @@ theorem gap_eq_charge (WF:ℕ) (k:I→ℕ) (Az:Finset I):
  rw[hsum,show ((wY-1:ℕ):ℤ)=1048574 by decide]
  ring
 theorem profile_room (WF:ℕ) (lo:5242874≤ WF) (k:I→ℕ) (cap: ∀ i,k i≤3)
-  (Az:Finset I) (many:1477780≤ Az.card) (forced: ∀ i,k i=3→i∈Az)
-  (gap:80501≤ G_val WF k Az):
-  319541+2*orderCount k 3≤ WF-5242874+4*orderCount k 0+2*orderCount k 1:=by
+  (Az:Finset I) (many:1477540≤ Az.card) (forced: ∀ i,k i=3→i∈Az)
+  (gap:82501≤ G_val WF k Az):
+  320821+2*orderCount k 3≤ WF-5242874+4*orderCount k 0+2*orderCount k 1:=by
  have term (i:I):charge (k i)=3-(if k i=0 then 4 else 0) -
    (if k i=1 then 2 else 0)+(if k i=3 then 2 else 0):=by
   have h:=cap i
@@ -353,9 +353,9 @@ theorem profile_room (WF:ℕ) (lo:5242874≤ WF) (k:I→ℕ) (cap: ∀ i,k i≤3
  rw[gap_eq_charge,hsum] at gap
  omega
 theorem profileUpper43 (WF:ℕ) (lo:5242874≤ WF) (k:I→ℕ) (cap: ∀ i,k i≤3)
-  (Az:Finset I) (many:1477780≤ Az.card) (forced: ∀ i,k i=3→i∈Az)
+  (Az:Finset I) (many:1477540≤ Az.card) (forced: ∀ i,k i=3→i∈Az)
   (narrow43:WF-5242874+4*orderCount k 0+2*orderCount k 1<429000):
-  G_val WF k Az≤189959:=by
+  G_val WF k Az≤190679:=by
  have term (i:I):charge (k i)=3-(if k i=0 then 4 else 0) -
    (if k i=1 then 2 else 0)+(if k i=3 then 2 else 0):=by
   have h:=cap i
@@ -374,15 +374,15 @@ theorem profileUpper43 (WF:ℕ) (lo:5242874≤ WF) (k:I→ℕ) (cap: ∀ i,k i�
  omega
 theorem fit_load (WF:ℕ) (lo:5242874≤ WF) (hi:WF<5872020)
   (k:I→ℕ) (cap: ∀ i,k i≤3)
-  (Az:Finset I) (many:1477780≤ Az.card) (forced: ∀ i,k i=3→i∈Az)
-  (gap:80501≤ G_val WF k Az):
+  (Az:Finset I) (many:1477540≤ Az.card) (forced: ∀ i,k i=3→i∈Az)
+  (gap:82501≤ G_val WF k Az):
   sourceWeight (WF-5242874) (orderCount k 3) < ∑ i∈Az,2*depth (k i):=by
  have term (i:I):((2*depth (k i):ℕ):ℤ) =
-   5922-2*charge (k i)+(if k i=3 then 1460 else 0):=by
+   5746-2*charge (k i)+(if k i=3 then 1140 else 0):=by
   have h:=cap i
   interval_cases hki:k i<;>norm_num[charge,depth]
  have hsum:((∑ i∈Az,2*depth (k i):ℕ):ℤ) =
-   5922*(Az.card:ℤ)-2*(∑ i∈Az,charge (k i))+1460*(orderCount k 3:ℤ):=by
+   5746*(Az.card:ℤ)-2*(∑ i∈Az,charge (k i))+1140*(orderCount k 3:ℤ):=by
   rw[Nat.cast_sum]
   simp only[term,Finset.sum_add_distrib,Finset.sum_sub_distrib,
    Finset.sum_const,nsmul_eq_mul,← Finset.mul_sum,sum_indicator,third_filter k Az forced,orderCount]
@@ -392,38 +392,38 @@ theorem fit_load (WF:ℕ) (lo:5242874≤ WF) (hi:WF<5872020)
  omega
 theorem fit_order (k:I→ℕ) (cap: ∀ i,k i≤3)
   (Az:Finset I) (forced: ∀ i,k i=3→i∈Az) (ord:I→ℕ)
-  (hord: ∀ i,resultantOrder (depth (k i)) (k i) 1104≤ ord i):
-  5922*(Az.card:ℤ)+1102*(∑ i∈Az,charge (k i))+1460*(orderCount k 3:ℤ) ≤
+  (hord: ∀ i,resultantOrder (depth (k i)) (k i) 1260≤ ord i):
+  5746*(Az.card:ℤ)+1258*(∑ i∈Az,charge (k i))+1140*(orderCount k 3:ℤ) ≤
    ∑ i∈Az,(ord i:ℤ):=by
- have term (i:I):5922+1102*charge (k i)+(if k i=3 then 1460 else 0) ≤
+ have term (i:I):5746+1258*charge (k i)+(if k i=3 then 1140 else 0) ≤
    (ord i:ℤ):=by
-  have h:(resultantOrder (depth (k i)) (k i) 1104:ℤ)≤(ord i:ℤ):=by
+  have h:(resultantOrder (depth (k i)) (k i) 1260:ℤ)≤(ord i:ℤ):=by
    exact_mod_cast hord i
   have hk:=cap i
   interval_cases hki:k i<;>norm_num[charge,depth,resultantOrder] at h ⊢<;>exact h
  have h:=Finset.sum_le_sum (s:=Az) (fun i _=> term i)
  simp only[Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,← Finset.mul_sum,
   sum_indicator,third_filter k Az forced] at h
- rw[orderCount,mul_comm 5922 (Az.card:ℤ),mul_comm 1460]
+ rw[orderCount,mul_comm 5746 (Az.card:ℤ),mul_comm 1140]
  exact h
-theorem weight_cap (WF v W:ℕ) (hi:WF<5872020) (hv:v≤80400)
-  (hW:W≤ sourceWeight (WF-5242874) v+1104*(WF-(wY-1))):
-  W≤14184394551:=by
- change W≤ sourceWeight (WF-5242874) v+1104*(WF-1048574) at hW
+theorem weight_cap (WF v W:ℕ) (hi:WF<5872020) (hv:v≤84000)
+  (hW:W≤ sourceWeight (WF-5242874) v+1260*(WF-(wY-1))):
+  W≤14653763651:=by
+ change W≤ sourceWeight (WF-5242874) v+1260*(WF-1048574) at hW
  unfold sourceWeight at hW
  omega
 theorem deficit (WF W:ℕ) (lo:5242874≤ WF) (hi:WF<5872020)
   (k:I→ℕ) (Az:Finset I) (ord:I→ℕ)
-  (hW:W≤ sourceWeight (WF-5242874) (orderCount k 3)+1104*(WF-(wY-1)))
-  (bounded:G_val WF k Az≤189959)
-  (hord:5922*(Az.card:ℤ)+1102*(∑ i∈Az,charge (k i))+1460*(orderCount k 3:ℤ) ≤
+  (hW:W≤ sourceWeight (WF-5242874) (orderCount k 3)+1260*(WF-(wY-1)))
+  (bounded:G_val WF k Az≤190679)
+  (hord:5746*(Az.card:ℤ)+1258*(∑ i∈Az,charge (k i))+1140*(orderCount k 3:ℤ) ≤
    ∑ i∈Az,(ord i:ℤ)):
-  (W:ℤ)-(∑ i∈Az,(ord i:ℤ))+2*(2961:ℤ)*((Az.card:ℤ)-1477780) ≤
-   209495819:=by
+  (W:ℤ)-(∑ i∈Az,(ord i:ℤ))+2*(2873:ℤ)*((Az.card:ℤ)-1477540) ≤
+   240039183:=by
  have hg:=bounded
  rw[gap_eq_charge] at hg
  have hWs:=sourceWeight_cast (WF-5242874) (orderCount k 3) (by omega)
- change W≤_+1104*(WF-1048574) at hW
+ change W≤_+1260*(WF-1048574) at hW
  omega
 end
 section
@@ -446,53 +446,53 @@ theorem model_order_cap {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):
  BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
 structure Capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (Q:BiPoly (Polynomial K)):Prop where
  nonzero:Q≠0
- degree:Q.natDegree≤12751
- seed: ∀ j a,((Q.coeff j).coeff a).natDegree≤24046368*q
+ degree:Q.natDegree≤13127
+ seed: ∀ j a,((Q.coeff j).coeff a).natDegree≤20052920*q
  spatial:weightedSupportDegree Q wY ≤
-  sourceWeight (f.WF-5242874) (orderCount f.k 3)+1104*(f.WF-(wY-1))
- order: ∀ i,resultantOrder (depth (f.k i)) (f.k i) 1104 ≤
+  sourceWeight (f.WF-5242874) (orderCount f.k 3)+1260*(f.WF-(wY-1))
+ order: ∀ i,resultantOrder (depth (f.k i)) (f.k i) 1260 ≤
   lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)
  roots: ∀ (z:K) (P:K[X]) (Az:Finset I),P.natDegree≤ wY →
   evalContact (evalZContact f.F z) P=0 →
   (∀ i,i∈Az↔P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
-  1477780≤ Az.card→(∀ i,f.k i=3→i∈Az) →
-  80501≤ G_val f.WF f.k Az→triEval Q z P=0
+  1477540≤ Az.card→(∀ i,f.k i=3→i∈Az) →
+  82501≤ G_val f.WF f.k Az→triEval Q z P=0
 theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
-  (f:Model u₀ u₁ q) (lo:5242874≤ f.WF) (hi:f.WF<5872020) (hl:5561974≤ f.WF) (band:f.WF<5872020)
+  (f:Model u₀ u₁ q) (lo:5242874≤ f.WF) (hi:f.WF<5872020) (hl:5563674≤ f.WF) (band:f.WF<5872020)
   (height:mixed q f.F≤42*q)
-  (profile:319541+2*orderCount f.k 3 ≤
+  (profile:320821+2*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1):
   ∃ Q,Capture f Q:=by
  let H:=mixed q f.F
- let T:=24000000*q
+ let T:=20000000*q
  let W:=sourceWeight (f.WF-5242874) (orderCount f.k 3)
  let m:=fun i=> depth (f.k i)
  let JB:=W/(wY-1)
  have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
  have excess:=Low35.slot_surplus q H f.WF hq height lo hl band f.k (model_order_cap f) profile
- change (∑ i,Fintype.card (Seeds (m i) 1104 q T)) +
-   Fintype.card (TotalSlots wY (W-f.WF) 1103 q (T-H) 8330) <
-  Fintype.card (TotalSlots wY W 1104 q T 8335) +
-   ∑ i,Fintype.card (Seeds (m i-f.k i) 1103 q (T-H)) at excess
- have exRows:Fintype.card (ExceptionalRows Empty 1104 JB T H Empty.elim)=0:=by
+ change (∑ i,Fintype.card (Seeds (m i) 1260 q T)) +
+   Fintype.card (TotalSlots wY (W-f.WF) 1259 q (T-H) 8082) <
+  Fintype.card (TotalSlots wY W 1260 q T 8087) +
+   ∑ i,Fintype.card (Seeds (m i-f.k i) 1259 q (T-H)) at excess
+ have exRows:Fintype.card (ExceptionalRows Empty 1260 JB T H Empty.elim)=0:=by
   simp only[ExceptionalRows,Fintype.card_sigma,Fintype.sum_empty]
  have exCols:
-   Fintype.card (ExceptionalColumns Empty 1104 JB T H Empty.elim Empty.elim)=0:=by
+   Fintype.card (ExceptionalColumns Empty 1260 JB T H Empty.elim Empty.elim)=0:=by
   simp only[ExceptionalColumns,Fintype.card_sigma,Fintype.sum_empty]
  have surplus:
-   (∑ i,Fintype.card (Seeds (m i) 1104 q T)) +
+   (∑ i,Fintype.card (Seeds (m i) 1260 q T)) +
     (∑ r:Empty,Fintype.card (B6402RegularSystem.Tests (m (r.elim:I))
-     1104 (r.elim:ℕ) 8335 (T+1104*H))) +
-    Fintype.card (ExceptionalRows Empty 1104 JB T H Empty.elim) +
-    Fintype.card (TotalSlots wY (W-wdeg wY f.F) 1103 q (T-mixed q f.F) 8330) <
-   Fintype.card (TotalSlots wY W 1104 q T 8335) +
-    (∑ i,Fintype.card (Seeds (m i-f.k i) 1103 q (T-H))) +
-    Fintype.card (ExceptionalColumns Empty 1104 JB T H Empty.elim Empty.elim):=by
+     1260 (r.elim:ℕ) 8087 (T+1260*H))) +
+    Fintype.card (ExceptionalRows Empty 1260 JB T H Empty.elim) +
+    Fintype.card (TotalSlots wY (W-wdeg wY f.F) 1259 q (T-mixed q f.F) 8082) <
+   Fintype.card (TotalSlots wY W 1260 q T 8087) +
+    (∑ i,Fintype.card (Seeds (m i-f.k i) 1259 q (T-H))) +
+    Fintype.card (ExceptionalColumns Empty 1260 JB T H Empty.elim Empty.elim):=by
   rw[exRows,exCols,f.fw]
   simpa only [Finset.sum_empty,Finset.univ_eq_empty,add_zero] using excess
  obtain ⟨u,v,proper,total,primary,regular,_⟩:=
   B6407MixedTotal.interpolate (w:=wY) (W:=W) (WF:=f.WF)
-   (s:=1104) (q:=q) (T:=T) (H:=H) (J:=8335) (JB:=JB)
+   (s:=1260) (q:=q) (T:=T) (H:=H) (J:=8087) (JB:=JB)
    (by decide) (by decide) hT (le_refl JB)
    BinaryIRSProfile.domain (linePow u₀ u₁ q) (B6407HybridP64.linePow_natDegree_le u₀ u₁ q)
    f.k m (Empty.elim:Empty→I) (Empty.elim:Empty→I) Empty.elim Empty.elim
@@ -500,12 +500,12 @@ theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
    (slope_one_quartic f.F f.slope (f.degree 0) f.quartic) f.degree f.ord f.exactOrd
    Empty.elim Empty.elim Empty.elim (fun r=> r.elim) (fun r=> r.elim)
    (fun r=> r.elim) (fun r=> r.elim) surplus
- have resultDegree:=B6407MixedTotal.resultant_ordinate_cap f.F (source q T u) 1104 8335
+ have resultDegree:=B6407MixedTotal.resultant_ordinate_cap f.F (source q T u) 1260 8087
   (f.degree 0) f.quartic.le total
  obtain ⟨Q,E,nonzero,degree,ecard,seed,spatial,order,root⟩:=
   cleared_from_solution
-   (w:=wY) (W:=W) (WF:=f.WF) (s:=1104) (q:=q) (T:=T) (H:=H)
-   (J:=8335) (by decide) (by decide)
+   (w:=wY) (W:=W) (WF:=f.WF) (s:=1260) (q:=q) (T:=T) (H:=H)
+   (J:=8087) (by decide) (by decide)
    BinaryIRSProfile.domain (linePow u₀ u₁ q)
    (Empty.elim:Empty→I) (Empty.elim:Empty→I)
    ∅ 0 f.k m (fun _=> 0) Empty.elim Empty.elim Empty.elim
@@ -516,9 +516,9 @@ theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have he:E = ∅ :=by
   apply Finset.card_eq_zero.mp
   simpa only [Fintype.card_empty,zero_mul,nonpos_iff_eq_zero] using ecard
- have hseed:T+1104*H≤24046368*q:=by
+ have hseed:T+1260*H≤20052920*q:=by
   calc
-   T+1104*H≤ T+1104*(42*q):=Nat.add_le_add_left (Nat.mul_le_mul_left 1104 height) _
+   T+1260*H≤ T+1260*(42*q):=Nat.add_le_add_left (Nat.mul_le_mul_left 1260 height) _
    _=_:=by unfold T;ring
  refine ⟨Q, ?_⟩
  constructor
@@ -537,10 +537,10 @@ theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
 end
 section
 open B6407IntFarkas (CapWitness)
-def priceWitness (q:ℕ):CapWitness:=if q=1 then ⟨true,800,1815596762,500,200,429005,8211746654,10025246264,0,0⟩ else ⟨true,800,1815596762,500,200,429005,8211746654,15945694832,0,0⟩
+def priceWitness (q:ℕ):CapWitness:=if q=1 then ⟨true,914,1875659195,500,183,428782,9411097597,11284659640,0,0⟩ else ⟨true,914,1875659195,500,183,428782,9411097597,17864847007,0,0⟩
 theorem allowance_receipt (q:ℕ) (hq:q=1∨q=2):
-  Binary6407NativeCaps.allowance 2961 12751 14184394551 209495819 q
-   (24046368*q) (200000000000000000*q) (priceWitness q)=true:=by
+  Binary6407NativeCaps.allowance 2873 13127 14653763651 240039183 q
+   (20052920*q) (200000000000000000*q) (priceWitness q)=true:=by
  rcases hq with rfl | rfl<;>decide +kernel
 end
 section
@@ -559,13 +559,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f<241200)
+  (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f<252000)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-  (hl:5561974≤ f.WF) (hu:f.WF<5872020)
+  (hl:5563674≤ f.WF) (hu:f.WF<5872020)
   (narrow43:f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1<429000)
-  (gap: ∀ z∈S,80501≤ G_val f.WF f.k (Az z)):
+  (gap: ∀ z∈S,82501≤ G_val f.WF f.k (Az z)):
   S.card≤200000000000000000*q:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨z₀,hz₀⟩:=nonempty
@@ -584,8 +584,8 @@ theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   have forced (z:K) (hz:z∈S) (i:I) (h:f.k i=3):i∈Az z:=by
    rw[← (d z hz).fitSet]
    exact (d z hz).forcedFits i ((d z hz).orders ▸ h)
-  have hv:orderCount f.k 3≤80400:=by
-   change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<241200 at charge
+  have hv:orderCount f.k 3≤84000:=by
+   change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<252000 at charge
    omega
   have cap:=model_order_cap f
   have profile:=profile_room f.WF lo f.k cap (Az z₀) (many z₀ hz₀) (forced z₀ hz₀) (gap z₀ hz₀)
@@ -596,11 +596,11 @@ theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   have defBound (z:K) (hz:z∈S):
     (weightedSupportDegree Q wY:ℤ) -
      (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-     2*(2961:ℤ)*((Az z).card-(A:ℤ))≤209495819:=
+     2*(2873:ℤ)*((Az z).card-(A:ℤ))≤240039183:=
    deficit f.WF _ lo hi f.k (Az z) _ cert.spatial
     (profileUpper43 f.WF lo f.k cap (Az z) (many z hz) (forced z hz) narrow43) (fit_order f.k cap (Az z) (forced z hz) _ cert.order)
   have ticket:SliceTicket u₀ u₁ q S P Az (200000000000000000*q):=
-   .lineOrder Q 2961 12751 (24046368*q) 14184394551 209495819 (priceWitness q)
+   .lineOrder Q 2873 13127 (20052920*q) 14653763651 240039183 (priceWitness q)
     (allowance_receipt q hq) cert.nonzero cert.degree cert.seed
     (weight_cap f.WF _ _ hi hv cert.spatial) van defBound
   exact ticket.card_le hq deg many agree bad
@@ -624,16 +624,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f<241200)
+  (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f<252000)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
   (narrow43:f.WF-5242874+4*BLarge0X42.orderCount f.k 0+2*BLarge0X42.orderCount f.k 1<429000)
-  (gap: ∀ z∈S,(if BLarge0X42.shortBand f.WF f.k then 72501 else 80501)≤ G_val f.WF f.k (Az z)):
+  (gap: ∀ z∈S,(if BLarge0X42.shortBand f.WF f.k then 74501 else 82501)≤ G_val f.WF f.k (Az z)):
   S.card≤200000000000000000*q:=by
  by_cases h0:BLarge0X42.shortBand f.WF f.k
  ·exact BLarge0X42.labels hq f lo hi height charge S P Az native bad lo h0 narrow43 (by simpa only [if_pos h0] using gap)
- by_cases h1:f.WF<5561974
+ by_cases h1:f.WF<5563674
  ·exact BLarge1X42.labels hq f lo hi height charge S P Az native bad (by omega) (by omega) narrow43 (by simpa only [if_neg h0] using gap)
  exact BLarge2X42.labels hq f lo hi height charge S P Az native bad (by omega) (by omega) narrow43 (by simpa only [if_neg h0] using gap)
 end ProximityPrize.SubmissionBinaryLower.B6430Large
@@ -673,7 +673,7 @@ private theorem retained_bound (core:JetStabilizedPricing)
   {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (seed:wYZ q f.F≤1902) (lo:5242874≤ f.WF)
   (hi:f.WF<5872020) (height:mixed q f.F≤42*q)
-  (charge:B6407LabelAlphabet.charge f<241200)
+  (charge:B6407LabelAlphabet.charge f<252000)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤ wY)
   (onF: ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
@@ -687,10 +687,19 @@ private theorem retained_bound (core:JetStabilizedPricing)
  let retained:=S \ excluded
  let very:Prop:=540000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
  let ultra:Prop:=429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
- let threshold:ℤ:=if ultra then ((if very then (36000-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-540000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (54600-((min 17300 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3) else (if BLarge0X42.shortBand f.WF f.k then 72501 else 80501)
- have gt:threshold≤(if BLarge0X42.shortBand f.WF f.k then 72501 else 80501):=by unfold threshold;split_ifs<;>omega
- let large:=retained.filter fun z=> threshold≤ G_val f.WF f.k (Az z)+(if ultra then (((Az z).card-1477780:ℕ):ℤ) else 0)
- let small:=retained.filter fun z=> G_val f.WF f.k (Az z)+(if ultra then (((Az z).card-1477780:ℕ):ℤ) else 0)<threshold
+ let threshold:ℤ:=if ultra then ((if very then (36000-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-540000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (54600-(B6407GateOrdinary.count f.k 3:ℤ)/40-((min 17300 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3) else (if BLarge0X42.shortBand f.WF f.k then 74501 else 82501)
+ have gt:threshold≤(if BLarge0X42.shortBand f.WF f.k then 74501 else 82501):=by
+  unfold threshold
+  by_cases hu:ultra
+  ·rw [if_pos hu]
+   have bound (a b c:ℕ) :
+     (if very then (36000-(a:ℤ)-(c:ℤ)/204) else (54600-(c:ℤ)/40-(b:ℤ)))-(c:ℤ)/3≤54600:=by
+    split<;>omega
+   refine le_trans (bound _ _ _) ?_
+   split<;>decide
+  ·rw [if_neg hu]
+ let large:=retained.filter fun z=> threshold≤ G_val f.WF f.k (Az z)+(if ultra then (((Az z).card-1477540:ℕ):ℤ) else 0)
+ let small:=retained.filter fun z=> G_val f.WF f.k (Az z)+(if ultra then (((Az z).card-1477540:ℕ):ℤ) else 0)<threshold
  have largeBound:large.card≤200_000_000_000_000_000*q:=by
   by_cases hu:ultra
   ·by_cases hv:very
@@ -720,7 +729,7 @@ private theorem retained_bound (core:JetStabilizedPricing)
     (fun z hz=> native z (Finset.mem_filter.mp hz).1) (fun z hz=> bad z (back hz))
     (fun z hz=> by
      have raw:=lt_of_lt_of_le (Finset.mem_filter.mp hz).2 gt
-     have pos:0≤(if ultra then (((Az z).card-1477780:ℕ):ℤ) else 0):=by split<;>positivity
+     have pos:0≤(if ultra then (((Az z).card-1477540:ℕ):ℤ) else 0):=by split<;>positivity
      exact lt_of_le_of_lt (le_add_of_nonneg_right pos) raw)
     (fun hu z hz=> by
      have hu':ultra:=hu
@@ -733,7 +742,7 @@ private theorem retained_bound (core:JetStabilizedPricing)
   ·exact Finset.mem_union_left _ he
   ·have hr:z∈retained:=Finset.mem_sdiff.mpr ⟨hz,he⟩
    apply Finset.mem_union_right
-   rcases lt_or_ge (G_val f.WF f.k (Az z)+(if ultra then (((Az z).card-1477780:ℕ):ℤ) else 0)) threshold with gap | gap
+   rcases lt_or_ge (G_val f.WF f.k (Az z)+(if ultra then (((Az z).card-1477540:ℕ):ℤ) else 0)) threshold with gap | gap
    ·exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hr,gap⟩)
    ·exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hr,gap⟩)
  have total:=(Finset.card_le_card cover).trans
@@ -750,18 +759,18 @@ private theorem hard_quartic_model_bound (core:JetStabilizedPricing)
   (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z)):
   S.card≤6_140_000_000_000_000_000*q:=by
  have fitted z hz i hi:=(agree z hz i).mp hi
- by_cases dense:118*q+1≤ mixed q f.F
+ by_cases dense:120*q+1≤ mixed q f.F
  ·have bound:=BinaryHighFactor6410.high_factor hq f seed lo hi.le dense
    S P Az deg many fitted onF bad
   omega
  rcases B6410GroupedAlphabet.labels_or_small hq f (by omega) S P Az deg onF many agree bad with
   bound | twiceCharge
  ·omega
- have charge:B6407LabelAlphabet.charge f<241200:=by
+ have charge:B6407LabelAlphabet.charge f<252000:=by
   unfold B6407LabelAlphabet.charge B6410GroupedAlphabet.twiceCharge at *
   omega
  by_cases sparse:42*q+1≤ mixed q f.F
- ·have threes:(B6407LabelAlphabet.forced f).card≤80400:=by
+ ·have threes:(B6407LabelAlphabet.forced f).card≤84000:=by
    unfold B6407LabelAlphabet.charge at charge
    omega
   rcases sparse_width60 f lo hi.le seed S P Az deg onF many agree with small | orders
@@ -834,13 +843,13 @@ set_option maxRecDepth 65536
 def checkT3Entry (c:T3Cert):Bool:=
  B6410TiltedT3.recoveryRow c || B6410PointSurplus.checkT3Cert c
 def certsT3_2B:List T3_2BCert:=[
- ⟨11534323,1048575,284,25,14,6,0,0,0,0,9783294761,0,0,4071122757,5259835893,100000000000,631180307,1367557332,58718556703512,1935911,5957728051,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨284,25,287,25,99,14,0,0,0,0,5010720118,0,371164453,0,2386057199,100000000000,477211440,768840653,2367826244329333,72746253076,1000000000000000,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
+ ⟨11534323,1048575,284,25,30,8,0,0,0,0,8442439863,0,0,2392038947,4538946163,100000000000,544673540,1180126003,240601030913200,1765747,5360909209,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨284,25,287,25,95,14,0,0,0,0,5204660258,0,1376894249,0,2478409647,100000000000,495681930,798598664,2195929411720050,286317,2781137137,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
 theorem certsT3_2B_ok:certsT3_2B.all B6410PointSurplus.checkT3_2BCert=true:=by decide +kernel
 def certsT3_0Block0:List T3Cert:=[
- ⟨2,2,2,false,0,0,4194298,1048575,1979,100,361,53,17109370651,5703123551,5703123551,0,13678148572,13678148572,0,0,0,100000000000,0,27994849999948388,1336411,6625503231,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨2,2,3,true,4,0,4194298,1048575,1979,100,170,12,0,0,0,0,0,56153211,0,0,14038303,1000000000,0,58114344404200,3782495,993084856,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨2,2,2,false,0,0,4194298,1048575,1979,100,310,56,20989833051,6996611017,6996611017,0,16694588970,16694588970,0,0,0,100000000000,0,20989249999983000,1843721,9288348945,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨2,2,3,true,4,0,4194298,1048575,1979,100,170,12,0,0,0,0,0,56153211,0,0,14038303,1000000000,0,58114344404200,14519565,7758545129,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨2,2,3,true,6,0,6291448,1048575,1979,100,100,12,0,0,0,0,0,75112501,0,0,12518751,1000000000,0,21088499970000,5600345,635826496,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨2,2,3,true,8,0,8388598,1048575,1979,100,100,12,0,0,0,0,0,80120000,0,0,10015000,1000000000,0,21288800000000,15471251,623313022,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨2,2,3,true,10,0,10485748,1048575,1979,100,10,2,0,0,0,0,0,240,0,0,24,10000,0,2118000,1958505,536628131,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -856,9 +865,9 @@ def certsT3_0Block0:List T3Cert:=[
  ⟨2,2,4,true,14,0,14680048,1048575,1979,100,8,2,0,0,0,0,0,0,2278964748,0,162783196,100000000000,0,14016515047424,72872764,5892795459,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨2,2,4,true,16,0,16777198,1048575,1979,100,8,6,0,0,0,0,0,0,125000000,0,7812500,1000000000,0,243000000000,117403983,734237987,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨2,2,4,true,18,0,18874348,1048575,1979,100,8,2,0,0,0,0,0,0,2109375000,0,117187500,100000000000,0,14140000000000,112029884,8045006241,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨2,2,6,false,0,0,7340023,1048575,1979,100,100,12,8239291360,3962145680,105000001,0,9910000000,3857145680,9910000000,0,0,100000000000,0,2211100000000000,1288586,2124310171,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨2,2,8,false,0,0,9437173,1048575,1979,100,8,6,0,0,0,0,244444031,0,244444031,0,0,1000000000,0,212422328064,1626781,2400595764,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨2,2,10,false,0,0,11534323,1048575,1979,100,10,2,0,0,0,0,28,0,28,0,0,1000,0,214200,4790088,5865126367,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨2,2,6,false,0,0,7340023,1048575,1979,100,100,12,8239291360,3962145680,105000001,0,9910000000,3857145680,9910000000,0,0,100000000000,0,2211100000000000,1360979,6636862366,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨2,2,8,false,0,0,9437173,1048575,1979,100,8,6,0,0,0,0,24366393261,0,24366393261,0,0,100000000000,0,21262203325184,6046213,6076100769,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨2,2,10,false,0,0,11534323,1048575,1979,100,10,2,0,0,0,0,28,0,28,0,0,1000,0,214200,488591,1421691544,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨2,2,12,false,0,0,13631473,1048575,1979,100,8,2,0,0,0,0,28194357,0,28194357,0,0,1000000000,0,140173366912,5620951,644204786,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨2,2,14,false,0,0,15728623,1048575,1979,100,8,6,0,0,0,0,140625000,0,140625000,0,0,1000000000,0,247000000000,35293193,244626041,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨2,2,16,false,0,0,17825773,1048575,1979,100,8,6,0,0,0,0,140625000,0,140625000,0,0,1000000000,0,247000000000,35293193,244626041,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -874,22 +883,22 @@ def certsT3_0Block1:List T3Cert:=[
  ⟨4,2,3,true,14,0,14680048,1048575,1979,100,8,2,0,0,0,0,0,2278964748,0,0,162783196,100000000000,0,14016515047424,99072431,8011406223,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,3,true,16,0,16777198,1048575,1979,100,8,6,0,0,0,0,0,125000000,0,0,7812500,1000000000,0,243000000000,159023899,994526444,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,3,true,18,0,18874348,1048575,1979,100,8,2,0,0,0,0,0,2109375000,0,0,117187500,100000000000,0,14140000000000,113013413,8115631759,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨4,2,4,true,6,0,6291448,1048575,1979,100,100,12,0,0,0,0,54627273,0,0,27313637,9104546,1000000000,0,21361636340000,4008369,8417684488,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨4,2,4,true,6,0,6291448,1048575,1979,100,100,12,0,0,0,0,54627273,0,0,27313637,9104546,1000000000,0,21361636340000,224779,5729545782,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,4,true,8,0,8388598,1048575,1979,100,50,7,0,0,0,0,0,0,0,22800001,11400001,1000000000,0,5373999990000,11874052,744466111,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,4,true,10,0,10485748,1048575,1979,100,10,2,0,0,0,0,0,0,0,729166667,291666667,100000000000,0,21012499999400,33993902,8457743009,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,4,true,12,0,12582898,1048575,1979,100,10,2,0,0,0,0,0,0,0,6,2,1000,0,213800,3004926,405554897,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,4,true,14,0,14680048,1048575,1979,100,100,12,0,0,0,0,0,0,0,21448438,6128125,1000000000,0,22091718740000,747088,10932799,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,4,true,16,0,16777198,1048575,1979,100,8,6,0,0,0,0,0,0,0,31250000,7812500,1000000000,0,247000000000,105702110,732647927,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,4,true,18,0,18874348,1048575,1979,100,8,6,0,0,0,0,0,0,0,31640626,7031250,1000000000,0,247449999872,28351592,198935845,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨4,2,5,true,6,0,6291448,1048575,1979,100,100,15,0,0,0,0,3958285560,0,0,3013794619,1349482153,100000000000,0,2181434464560000,3291322,9533317121,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨4,2,5,true,6,0,6291448,1048575,1979,100,100,16,0,0,0,0,4256805118,0,0,3231063300,1444574681,100000000000,0,2195087240380000,2508775,8644592912,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,5,true,8,0,8388598,1048575,1979,100,50,7,0,0,0,0,0,0,0,20019513,12512196,1000000000,0,5382341455000,8646256,904927625,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,5,true,10,0,10485748,1048575,1979,100,8,6,0,0,0,0,0,0,0,37867740,18933870,1000000000,0,216835151360,4822790,126393223,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,5,true,12,0,12582898,1048575,1979,100,10,2,2,2,2,2,2,2,2,4510113,1879215,1000000000,2,215515275700,3025271,762667704,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,5,true,14,0,14680048,1048575,1979,100,100,12,0,0,0,0,0,0,0,17158750,6128125,1000000000,0,22349100000000,20644528,333514055,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,5,true,16,0,16777198,1048575,1979,100,8,6,0,0,0,0,0,0,0,21693406,6779190,1000000000,0,258605556736,129559229,958544384,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,5,true,18,0,18874348,1048575,1979,100,8,6,0,0,0,0,0,0,0,15661528,4350425,1000000000,0,276233586688,77712415,577794719,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨4,2,6,true,7,0,7340023,1048575,1979,100,170,15,0,0,0,0,0,13084499,0,12234586,10486788,1000000000,0,61063704709200,579953,8463582187,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨4,2,6,true,8,0,8388598,1048575,1979,100,28,4,106717687,21343537,21343537,0,0,0,0,10374150,7780612,1000000000,0,1711000004544,4176273,5870959195,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
+ ⟨4,2,6,true,7,0,7340023,1048575,1979,100,170,16,0,0,0,0,0,1405615442,0,1312087135,1124646116,100000000000,0,6130756818092200,1771474,9891405947,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨4,2,6,true,8,0,8388598,1048575,1979,100,28,4,106717687,21343537,21343537,0,0,0,0,10374150,7780612,1000000000,0,1711000004544,827644,3499150395,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
 theorem certsT3_0Block1_ok:certsT3_0Block1.all checkT3Entry=true:=by decide +kernel
 def certsT3_0Block2:List T3Cert:=[
@@ -906,7 +915,7 @@ def certsT3_0Block2:List T3Cert:=[
  ⟨4,2,8,true,18,0,18874348,1048575,1979,100,8,6,0,0,0,0,0,0,0,9788455,4350425,1000000000,0,278488846720,101574654,808144679,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,10,false,0,0,11534323,1048575,1979,100,100,12,79676102,39838051,0,0,98050000,39838051,0,9805000,0,1000000000,0,23525700000000,8335453,878328466,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,12,false,0,0,13631473,1048575,1979,100,100,12,78626102,39313051,0,0,98050000,39313051,0,8170834,0,1000000000,0,23623749960000,10209194,368014023,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨4,2,14,false,0,0,15728623,1048575,1979,100,10,2,0,0,0,0,226,0,0,16,0,10000,0,2216000,2994395,6153670059,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨4,2,14,false,0,0,15728623,1048575,1979,100,10,2,911009544,455504772,0,0,2500000000,455504772,0,178571429,0,100000000000,0,21992857142600,6443725,2040055044,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,16,false,0,0,17825773,1048575,1979,100,8,2,0,0,0,0,20357896,0,0,1272368,0,1000000000,0,145693981696,4716671,982553422,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,2,18,false,0,0,19922923,1048575,1979,100,8,6,171875001,85937501,0,0,85937500,85937500,0,4774306,0,1000000000,0,284166666496,90657645,853194133,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,4,true,6,0,6291448,1048575,1979,100,100,12,0,0,0,0,0,60090001,0,0,10015001,1000000000,0,21088499950000,8510107,966181343,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -922,7 +931,7 @@ def certsT3_0Block2:List T3Cert:=[
 ]
 theorem certsT3_0Block2_ok:certsT3_0Block2.all checkT3Entry=true:=by decide +kernel
 def certsT3_0Block3a:List T3Cert:=[
- ⟨4,4,5,true,8,0,8388598,1048575,1979,100,28,4,15943878,3188776,3188776,0,0,51870748,0,0,6483844,1000000000,0,1711000001408,4736509,9509833125,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
+ ⟨4,4,5,true,8,0,8388598,1048575,1979,100,28,4,15943878,3188776,3188776,0,0,51870748,0,0,6483844,1000000000,0,1711000001408,28323,938694733,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
 theorem certsT3_0Block3a_ok:certsT3_0Block3a.all checkT3Entry=true:=by decide +kernel
 def certsT3_0Block3b:List T3Cert:=[
@@ -932,8 +941,8 @@ def certsT3_0Block3b:List T3Cert:=[
  ⟨4,4,5,true,16,0,16777198,1048575,1979,100,100,12,0,0,0,0,0,77600000,0,0,4850000,1000000000,0,22992000000000,63643633,944645352,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,5,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,79363637,0,0,4409091,1000000000,0,23097818140000,5965816,70436239,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,6,true,7,0,7340023,1048575,71,10,264,56,0,0,0,0,0,8137642311,12359585003,0,1765655000,100000000000,0,16565281818880000,62400361477,250000000000000,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨4,4,6,true,7,0,71,10,1979,100,264,56,0,0,0,0,0,0,12359585003,0,1765655000,100000000000,0,16565281818880000,6582786,5729566573,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨4,4,6,true,8,0,8388598,1048575,1979,100,28,4,15943878,3188776,3188776,0,0,0,51870748,0,6483844,1000000000,0,1711000001408,3746530,7522352063,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨4,4,6,true,7,0,71,10,1979,100,264,56,0,0,0,0,0,0,12359585003,0,1765655000,100000000000,0,16565281818880000,329937,557326679,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨4,4,6,true,8,0,8388598,1048575,1979,100,28,4,15943878,3188776,3188776,0,0,0,51870748,0,6483844,1000000000,0,1711000001408,237551,7875998665,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,6,true,10,0,10485748,1048575,1979,100,50,7,0,0,0,0,0,0,71714286,0,7171429,1000000000,0,5627714280000,13315911,706422268,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,6,true,12,0,12582898,1048575,1979,100,10,2,0,0,0,0,0,0,22500000,0,1875000,1000000000,0,214500000000,519501,156631588,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,6,true,14,0,14680048,1048575,1979,100,8,2,0,0,0,0,0,0,20409847,0,1457846,1000000000,0,142042994176,4274359,689141114,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -945,10 +954,10 @@ def certsT3_0Block3b:List T3Cert:=[
  ⟨4,4,8,true,14,0,14680048,1048575,1979,100,8,2,0,0,0,0,0,0,20409847,0,1457846,1000000000,0,142042994176,4274359,689141114,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,8,true,16,0,16777198,1048575,1979,100,100,12,0,0,0,0,0,0,77600001,0,4850001,1000000000,0,22991999860000,47823343,709829629,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,8,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,79363637,0,4409091,1000000000,0,23097818140000,78135209,922514445,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨4,4,10,false,0,0,11534323,1048575,1979,100,100,12,159352203,39838051,0,0,98050001,39838051,98050000,0,0,1000000000,0,24114000000000,7984729,7569164377,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨4,4,10,false,0,0,11534323,1048575,1979,100,100,12,159352203,39838051,0,0,98050001,39838051,98050000,0,0,1000000000,0,24114000000000,4057123,8054414626,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,12,false,0,0,13631473,1048575,1979,100,100,12,161452203,40363051,0,0,97000000,40363051,97000001,0,0,1000000000,0,24156000000000,9148939,385700126,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,14,false,0,0,15728623,1048575,1979,100,10,2,18113009,4528252,0,0,25000000,4528252,25000000,0,0,1000000000,0,221000000100,3449601,1824737504,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨4,4,16,false,0,0,17825773,1048575,1979,100,8,2,190655752,47663938,0,0,156250000,47663938,156250000,0,0,10000000000,0,1480000000000,2158114,592668011,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨4,4,16,false,0,0,17825773,1048575,1979,100,8,2,190655752,47663938,0,0,156250000,47663938,156250000,0,0,10000000000,0,1480000000000,17176348,9942737635,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨4,4,18,false,0,0,19922923,1048575,1979,100,8,6,343750001,85937500,0,0,85937500,85937501,85937500,0,0,1000000000,0,286000000064,97460405,834926648,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
 theorem certsT3_0Block3b_ok:certsT3_0Block3b.all checkT3Entry=true:=by decide +kernel
@@ -959,36 +968,37 @@ def certsT3_0Block4:List T3Cert:=[
  ⟨6,2,2,false,0,0,8388598,1048575,1979,100,8,6,0,0,0,0,262259118,262259118,0,0,0,1000000000,0,191077082240,25952944,731957023,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,3,false,0,0,8388598,1048575,1979,100,100,12,79151102,39575551,0,0,99100000,0,39575551,19820000,0,1000000000,0,22111000000000,7105868,563772431,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,4,true,8,0,8388598,1048575,1979,100,170,12,0,0,0,0,0,0,0,8901705,6676279,1000000000,0,60459592524800,5140049,928198204,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,2,4,true,10,0,10485748,1048575,1979,100,8,2,0,0,0,0,0,0,0,469183224,281509935,100000000000,0,13811179300224,246613,4147350287,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,2,4,true,10,0,10485748,1048575,1979,100,8,3,0,0,0,0,0,0,0,1300964393,780578636,100000000000,0,15735453053824,40541476,2429646721,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,4,true,12,0,12582898,1048575,1979,100,8,2,0,0,0,0,0,0,0,4289711,2144856,1000000000,0,139469256576,2913520,416929093,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,4,true,14,0,14680048,1048575,1979,100,8,2,0,0,0,0,0,0,0,3809419,1632608,1000000000,0,141108572288,970784,95690749,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,4,true,16,0,16777198,1048575,1979,100,8,2,0,0,0,0,0,0,0,3472223,1302084,1000000000,0,142222219776,10962365,886604109,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,4,true,18,0,18874348,1048575,1979,100,8,2,0,0,0,0,0,0,0,3515626,1171875,1000000000,0,142299999872,10521351,872372083,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,2,5,true,8,0,8388598,1048575,1979,100,50,7,147257143,29451429,29451429,0,0,0,0,11474286,10040000,1000000000,0,5584685710000,854395,1830054498,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,2,5,true,8,0,8388598,1048575,1979,100,50,7,147257143,29451429,29451429,0,0,0,0,11474286,10040000,1000000000,0,5584685710000,182287,4307977441,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,5,true,10,0,10485748,1048575,1979,100,50,7,0,0,0,0,0,0,0,11952381,8366667,1000000000,0,5627714277500,14318392,759604467,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,5,true,12,0,12582898,1048575,1979,100,10,2,0,0,0,0,0,0,0,367346939,214285715,100000000000,0,21422448978100,30991977,7972768675,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,5,true,14,0,14680048,1048575,1979,100,8,2,0,0,0,0,0,0,0,3277159,1638579,1000000000,0,141771522688,6442527,879943891,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,5,true,16,0,16777198,1048575,1979,100,100,12,0,0,0,0,0,0,0,12317461,5388889,1000000000,0,22770285580000,13701153,187903532,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,5,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,0,12471429,4850000,1000000000,0,22825714260000,44634737,487807630,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,2,6,true,8,0,8388598,1048575,1979,100,170,37,29194838052,5838967611,5838967611,0,4570323632,0,0,2285161816,1713871362,100000000000,0,7122682352764000,444064,5413185015,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,2,6,true,8,0,8388598,1048575,1979,100,310,75,34193736068,6838747214,6838747214,0,5194099284,0,0,2597049642,1947787232,100000000000,0,24283552940864800,1271327,8944112465,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,6,true,10,0,10485748,1048575,1979,100,40,6,0,0,0,0,0,0,0,11470171,9176137,1000000000,0,3609045440000,10720797,732156491,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,6,true,12,0,12582898,1048575,1979,100,10,2,0,0,0,0,0,0,0,321428572,214285715,100000000000,0,21514285712000,7984511,5017577516,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,6,true,14,0,14680048,1048575,1979,100,8,3,0,0,0,0,0,0,0,768067366,438895638,100000000000,0,16968586372096,213971165,7174332947,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,6,true,16,0,16777198,1048575,1979,100,100,12,0,0,0,0,0,0,0,10777778,5388889,1000000000,0,23078222120000,38157332,585078351,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,6,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,0,10912500,4850000,1000000000,0,23137500000000,65522817,782772763,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,2,7,true,8,0,8388598,1048575,1979,100,240,56,19978953667,3995790734,3995790734,0,7459558824,0,0,2486519608,1864889706,100000000000,0,14427947058688000,855179,5989043085,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,2,7,true,8,0,8388598,1048575,202,25,310,75,22309940626,4461988126,4461988126,0,7791148926,0,0,2597049642,1947787232,100000000000,0,24283552940864800,496614,2886948851,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,2,7,true,8,0,202,25,1979,100,240,56,0,0,0,0,4973039216,0,0,2486519608,1864889706,100000000000,0,14427947058688000,600399,6435952097,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,7,true,10,0,10485748,1048575,1979,100,50,7,0,0,0,0,0,0,0,10680852,9612766,1000000000,0,5641446780000,9576823,957686521,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,7,true,12,0,12582898,1048575,1979,100,40,6,0,0,0,0,0,0,0,9345239,7008929,1000000000,0,3732523769600,15529833,674570579,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,7,true,14,0,14680048,1048575,1979,100,10,2,0,0,0,0,0,0,0,23,15,10000,0,2195500,304681,289717139,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,7,true,16,0,16777198,1048575,1979,100,8,2,0,0,0,0,0,0,0,2204034,1239769,1000000000,0,144196457472,6008969,878886997,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,7,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,0,9700000,4850000,1000000000,0,23380000000000,38327415,493632991,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,2,8,true,9,0,9437173,1048575,1979,100,50,9,0,0,0,0,1991176471,252904265,0,1592941177,1194705883,100000000000,0,583764705860000,4922486,6934279993,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,2,8,true,9,0,9437173,1048575,1979,100,50,9,0,0,0,0,1991176471,252904265,0,1592941177,1194705883,100000000000,0,583764705860000,578023,7067835685,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,8,true,10,0,10485748,1048575,1979,100,40,6,0,0,0,0,0,0,0,10093750,10093750,1000000000,0,3629600000000,5793411,977717639,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,8,true,12,0,12582898,1048575,1979,100,40,6,0,0,0,0,0,0,0,8410715,7008929,1000000000,0,3762428537600,11369920,619641803,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
 theorem certsT3_0Block4_ok:certsT3_0Block4.all checkT3Entry=true:=by decide +kernel
 def certsT3_0Block5:List T3Cert:=[
- ⟨6,2,8,true,14,0,14680048,1048575,1979,100,10,2,0,0,0,0,0,0,0,21,15,10000,0,2198000,7480187,9331003081,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,2,8,true,14,0,14680048,1048575,1979,100,10,2,0,0,0,0,0,0,0,21,15,10000,0,2198000,3032050,9446184763,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,8,true,16,0,16777198,1048575,1979,100,8,2,0,0,0,0,0,0,0,1984903,1240564,1000000000,0,144472467712,5620487,980721004,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,8,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,0,8730000,4850000,1000000000,0,23574000000000,13112693,180135397,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,10,true,11,0,11534323,1048575,1979,100,28,5,0,0,0,0,0,3239871115,0,748669033,898402840,100000000000,0,187591304340736,21388052,8522612865,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -996,7 +1006,7 @@ def certsT3_0Block5:List T3Cert:=[
  ⟨6,2,10,true,14,0,14680048,1048575,1979,100,8,6,0,0,0,0,0,0,0,11438511,9804438,1000000000,0,256239472384,47912386,700265795,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,10,true,16,0,16777198,1048575,1979,100,8,3,2,2,2,2,2,2,2,2218360,1663771,1000000000,2,189956818304,7587519,5856596995,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,10,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,0,7275000,4850000,1000000000,0,23865000000000,57481423,877330774,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,2,12,false,0,0,13631473,1048575,1979,100,100,13,8795740592,4397870296,0,0,10595000000,4397870296,0,756785715,0,100000000000,0,2515142857000000,6507611,9245758725,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,2,12,false,0,0,13631473,1048575,1979,100,100,13,8795740592,4397870296,0,0,10595000000,4397870296,0,756785715,0,100000000000,0,2515142857000000,1093011,9787195885,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,14,false,0,0,15728623,1048575,1979,100,100,12,79676102,39838051,0,0,97000001,39838051,0,6062500,0,1000000000,0,24883500000000,17932337,998849857,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,16,false,0,0,17825773,1048575,1979,100,50,7,78635704,39317852,0,0,93800001,39317852,0,5211112,0,1000000000,0,6332444390000,31008329,901247141,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,2,18,false,0,0,19922923,1048575,1979,100,9,2,3703703704,1851851852,0,0,1851851852,1851851852,0,92592593,0,100000000000,0,18549999999292,2159321,1214357335,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -1006,45 +1016,45 @@ def certsT3_0Block5:List T3Cert:=[
  ⟨6,4,4,true,14,0,14680048,1048575,1979,100,8,6,0,0,0,0,0,122010782,0,0,8715056,1000000000,0,239646006656,109528192,822045523,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,4,true,16,0,16777198,1048575,1979,100,8,6,0,0,0,0,0,112500001,0,0,7031250,1000000000,0,247000000000,107975917,748408182,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,4,true,18,0,18874348,1048575,1979,100,8,6,0,0,0,0,0,115056819,0,0,6392046,1000000000,0,247818181312,24872959,176306382,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,5,true,8,0,8388598,1048575,1979,100,28,4,15943877,3188775,3188775,0,0,51870748,0,0,6483843,1000000000,0,1711000020224,4095553,8222949157,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,5,true,8,0,8388598,1048575,1979,100,28,4,15943877,3188775,3188775,0,0,51870748,0,0,6483843,1000000000,0,1711000020224,277501,9197257596,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,5,true,10,0,10485748,1048575,1979,100,40,6,0,0,0,0,0,72098215,0,0,7209822,1000000000,0,3611142851200,16897059,893876716,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,5,true,12,0,12582898,1048575,1979,100,10,2,0,0,0,0,0,22500000,0,0,1875000,1000000000,0,214500000000,26715109,8054697062,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,5,true,14,0,14680048,1048575,1979,100,8,2,0,0,0,0,0,20409847,0,0,1457846,1000000000,0,142042994176,1756531,283199605,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,5,true,16,0,16777198,1048575,1979,100,100,12,0,0,0,0,0,77600000,0,0,4850001,1000000000,0,22991999920000,65373678,970324579,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,5,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,79363637,0,0,4409091,1000000000,0,23097818140000,15931632,188099035,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,6,true,8,0,8388598,1048575,17,2,52,10,138529339,27705868,27705868,0,28965093,0,0,24562377,12281188,1000000000,0,6433833360288,226337,200000000,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,6,true,8,0,17,2,1979,100,52,10,0,0,0,0,0,0,0,24562377,12281189,1000000000,0,6433833325920,4238754,981062635,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,6,true,8,0,17,2,1979,100,52,10,0,0,0,0,0,0,0,24562377,12281189,1000000000,0,6433833325920,6310841,2935637679,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,6,true,10,0,10485748,1048575,1979,100,40,6,0,0,0,0,0,0,0,18024554,7209822,1000000000,0,3668821420800,123977,12534544,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,6,true,12,0,12582898,1048575,1979,100,40,6,0,0,0,0,0,0,0,18398438,6132813,1000000000,0,3720374982400,24365737,977755965,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,6,true,14,0,14680048,1048575,1979,100,10,2,0,0,0,0,0,0,0,46,13,10000,0,2197400,8250356,9150284817,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,6,true,14,0,14680048,1048575,1979,100,10,2,0,0,0,0,0,0,0,46,13,10000,0,2197400,3433301,8155441064,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,6,true,16,0,16777198,1048575,1979,100,8,2,0,0,0,0,0,0,0,4462204,1115551,1000000000,0,144290244096,3963323,611617830,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
 theorem certsT3_0Block5_ok:certsT3_0Block5.all checkT3Entry=true:=by decide +kernel
 def certsT3_0Block6:List T3Cert:=[
  ⟨6,4,6,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,0,19840910,4409091,1000000000,0,23494636260000,56647757,757549515,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,7,true,8,0,8388598,1048575,17,2,60,10,119791667,23958333,23958333,0,26397852,4800630,0,21597222,10798611,1000000000,0,8384500017600,1446923,1000000000,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,7,true,8,0,17,2,1979,100,59,13,0,0,0,0,2925404578,0,0,2925404578,1462702289,100000000000,0,853466666639820,1753975,7595626114,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,7,true,10,0,10485748,1048575,1979,100,28,4,0,0,0,0,0,0,0,11115160,5557580,1000000000,0,1763285720320,688603,1464615964,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,7,true,8,0,17,2,1979,100,59,14,0,0,0,0,3164799388,0,0,3164799388,1582399694,100000000000,0,867033333303720,242661,2670799417,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,7,true,10,0,10485748,1048575,1979,100,28,4,0,0,0,0,0,0,0,11115160,5557580,1000000000,0,1763285720320,27863,490978754,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,7,true,12,0,12582898,1048575,1979,100,40,6,0,0,0,0,0,0,0,14718750,6132813,1000000000,0,3755699996800,2593058,133659217,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,7,true,14,0,14680048,1048575,1979,100,10,2,0,0,0,0,0,0,0,466666667,166666667,100000000000,0,21686666666000,1022289,387966023,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,7,true,16,0,16777198,1048575,1979,100,8,2,0,0,0,0,0,0,0,35751230,11172259,10000000000,0,1446188775168,2980726,580913701,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,7,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,0,15872728,4409091,1000000000,0,23732727160000,6077612,88304847,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,8,true,9,0,9437173,1048575,9508,1000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,8,true,9,0,9508,1000,120753889,8388600,80,15,0,0,0,0,0,0,0,1792067308,1194711539,100000000000,0,1581507692275200,2714635,9813040443,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,8,true,9,0,9508,1000,120753889,8388600,80,16,0,0,0,0,0,0,0,1918269231,1278846154,100000000000,0,1603530769216000,105387,1022982904,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,8,true,9,0,120753889,8388600,1979,100,96,18,0,0,0,0,0,0,0,18154046,12102698,1000000000,0,22909923247616,39576419,469003253,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,8,true,10,0,10485748,1048575,1979,100,40,7,0,0,0,0,0,0,0,1458333333,875000000,100000000000,0,384200000012800,2990465,7181001688,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,8,true,10,0,10485748,1048575,1979,100,40,8,0,0,0,0,0,0,0,1711309524,1026785715,100000000000,0,395699999993600,4402775,4480610949,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,8,true,12,0,12582898,1048575,1979,100,40,6,0,0,0,0,0,0,0,12265625,6132813,1000000000,0,3779249996800,14707059,935514335,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,8,true,14,0,14680048,1048575,1979,100,8,6,0,0,0,0,0,0,0,20294705,8697731,1000000000,0,255354308992,60922324,838674363,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,8,true,16,0,16777198,1048575,1979,100,8,3,2,2,2,2,2,2,2,3993047,1497394,1000000000,2,189900031616,13203063,8701389646,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,8,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,0,13227273,4409091,1000000000,0,23891454460000,40545839,625155871,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,10,true,11,0,11534323,1048575,1979,100,8,5,0,0,0,0,0,421525574,0,1575520834,1145833334,100000000000,0,21648333331968,6459452,9753041063,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,10,true,11,0,11534323,1048575,1979,100,8,5,0,0,0,0,0,421525574,0,1575520834,1145833334,100000000000,0,21648333331968,9319477,9734838521,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,10,true,12,0,12582898,1048575,1979,100,40,6,0,0,0,0,0,0,0,9199219,6132813,1000000000,0,3808687484800,928108,83453819,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,10,true,14,0,14680048,1048575,1979,100,8,6,0,0,0,0,0,0,0,15255672,8717527,1000000000,0,257203144960,23263907,360417653,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,10,true,16,0,16777198,1048575,1979,100,8,3,2,2,2,2,2,2,2,2994786,1497394,1000000000,2,190283360640,110607,5533620751,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,10,true,16,0,16777198,1048575,1979,100,8,3,0,0,0,0,0,0,0,586403715,293201858,100000000000,0,17773150058368,90912343,3672000920,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,10,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,0,9920455,4409091,1000000000,0,24089863540000,52414258,875074211,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,12,true,13,0,13631473,1048575,1979,100,24,4,0,0,0,0,0,26804431,0,6438930,4953023,1000000000,0,1365452937984,8168439,647054293,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,12,true,14,0,14680048,1048575,1979,100,40,6,0,0,0,0,0,0,0,7631945,5451389,1000000000,0,3858622211200,23062935,977620156,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,4,12,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,0,0,17,11,10000,0,2230200,3038665,9027562007,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,4,12,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,0,0,200000000,125000000,100000000000,0,22080000000000,4652959,1825899651,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,12,true,18,0,18874348,1048575,1979,100,50,7,0,0,0,0,0,0,0,7674546,4263637,1000000000,0,6136790800000,22895859,408649771,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,14,false,0,0,15728623,1048575,1979,100,10,6,344943279,86235820,0,0,130000001,86235820,0,10833334,0,1000000000,0,421499999200,15107839,518520316,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,4,16,false,0,0,17825773,1048575,1979,100,10,6,254943279,63735820,0,0,130000000,63735820,0,9285715,0,1000000000,0,422428571000,69225715,906180892,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
@@ -1052,37 +1062,37 @@ def certsT3_0Block6:List T3Cert:=[
 theorem certsT3_0Block6_ok:certsT3_0Block6.all checkT3Entry=true:=by decide +kernel
 def certsT3_0Block7:List T3Cert:=[
  ⟨6,4,18,false,0,0,19922923,1048575,1979,100,8,3,2,2,2,2,14280803,2,2,892553,2,1000000000,2,200345488512,4162814,648128741,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,6,6,true,8,0,8388598,1048575,1979,100,28,4,31887755,6377551,0,0,6377551,49016034,0,0,5329810,1000000000,0,1716000021776,1046564,1954279603,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,6,6,true,8,0,8388598,1048575,1979,100,28,4,31887755,6377551,0,0,6377551,49016034,0,0,5329810,1000000000,0,1716000021776,305533,4600281637,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,6,true,10,0,10485748,1048575,1979,100,8,6,0,0,0,0,0,141757104,0,0,14175711,1000000000,0,222379762688,11523469,652412636,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,6,true,12,0,12582898,1048575,1979,100,8,6,0,0,0,0,0,127902905,0,0,10658576,1000000000,0,235513712640,63648581,998273159,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,6,6,true,14,0,14680048,1048575,1979,100,8,3,0,0,0,0,0,4922640655,0,0,351617190,100000000000,0,17004642985920,7051647875,125000000000,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,6,6,true,14,0,14680048,1048575,1979,100,8,3,0,0,0,0,0,4922640655,0,0,351617190,100000000000,0,17004642985920,196207133,6979073604,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,6,true,16,0,16777198,1048575,1979,100,8,2,0,0,0,0,0,16226197,0,0,1014137,1000000000,0,144134475264,1321845,186476464,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,6,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,72750000,0,0,4041667,1000000000,0,23428500000000,59842964,782966823,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,7,true,8,0,8388598,1048575,89,10,160,13,29402050,0,29402050,0,29402050,39564733,0,0,4945592,1000000000,0,55904857049600,1077753,10000000000,⟨false,0,0,0,0,0,0,0,2088124268254092,197823385912313382⟩⟩,
  ⟨6,6,7,true,8,0,89,10,1979,100,80,16,0,0,0,0,0,95000000,0,0,11875000,1000000000,0,15743000000000,8434356,7274776021,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,6,7,true,10,0,10485748,1048575,1979,100,40,7,0,0,0,0,0,7656250000,0,0,765625000,100000000000,0,384200000000000,3302015,7928811487,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,6,7,true,10,0,10485748,1048575,1979,100,40,8,0,0,0,0,0,8984375001,0,0,898437501,100000000000,0,395699999988800,6821496,6941955847,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,7,true,12,0,12582898,1048575,1979,100,40,6,0,0,0,0,0,65416667,0,0,5451389,1000000000,0,3792333331200,3613166,264186471,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,7,true,14,0,14680048,1048575,1979,100,8,6,0,0,0,0,0,109684794,0,0,7834629,1000000000,0,256875374080,47909287,721818861,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,6,7,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,16,0,0,1,1000,0,222400,2561784,747103915,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,6,7,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,16,0,0,1,1000,0,222400,14955820,9659466611,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,7,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,72750000,0,0,4041667,1000000000,0,24156000000000,54511092,935916905,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,8,true,9,0,9437173,1048575,19,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,6,8,true,9,0,19,2,1979,100,100,14,0,0,0,0,0,0,70410000,0,7823333,1000000000,0,23451800160000,122557,4982686960,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,6,8,true,10,0,10485748,1048575,1979,100,40,7,0,0,0,0,0,0,7656250000,0,765625000,100000000000,0,384200000000000,3743455,8989192971,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,6,8,true,9,0,19,2,1979,100,100,15,0,0,0,0,0,0,7584000000,0,842666667,100000000000,0,2372520000000000,447581,4425811075,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,6,8,true,10,0,10485748,1048575,1979,100,40,8,0,0,0,0,0,0,8984375000,0,898437501,100000000000,0,395699999990400,8116156,8259657949,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,8,true,12,0,12582898,1048575,1979,100,40,6,0,0,0,0,0,0,65416667,0,5451389,1000000000,0,3792333331200,12860078,940300677,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,8,true,14,0,14680048,1048575,1979,100,8,6,0,0,0,0,0,0,109653663,0,7832405,1000000000,0,256887897728,43351113,652554560,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,6,8,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,0,16,0,1,1000,0,222400,2703041,788300169,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,6,8,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,0,16,0,1,1000,0,222400,4313638,2786042149,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,8,true,18,0,18874348,1048575,1979,100,100,12,0,0,0,0,0,0,72750000,0,4041667,1000000000,0,24156000000000,34925598,599647985,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,10,true,11,0,11534323,1048575,1979,100,40,6,0,0,0,0,37287846,37287846,63492648,0,5772059,1000000000,0,3767705873600,5691710,860346811,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,10,true,12,0,12582898,1048575,1979,100,20,4,0,0,0,0,0,0,64166667,0,5347223,1000000000,0,964333332800,5625398,425077713,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,10,true,14,0,14680048,1048575,1979,100,8,6,0,0,0,0,0,0,109653663,0,7832405,1000000000,0,256887897728,22616347,340438770,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,6,10,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,0,16,0,1,1000,0,222400,2703041,788300169,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
+ ⟨6,6,10,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,0,16,0,1,1000,0,222400,4313638,2786042149,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
 theorem certsT3_0Block7_ok:certsT3_0Block7.all checkT3Entry=true:=by decide +kernel
 def certsT3_0Block8:List T3Cert:=[
  ⟨6,6,10,true,18,0,18874348,1048575,1979,100,50,7,0,0,0,0,0,0,72000001,0,4000001,1000000000,0,6090999980000,46131070,804979633,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,12,true,13,0,13631473,1048575,1979,100,20,4,0,0,0,0,28313756,28313756,65855264,0,5065790,1000000000,0,969736839200,16781436,850291475,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,12,true,14,0,14680048,1048575,1979,100,8,6,0,0,0,0,0,0,109653663,0,7832405,1000000000,0,256887897728,50505475,760247483,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
- ⟨6,6,12,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,0,16,0,1,1000,0,222400,2703041,788300169,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+ ⟨6,6,12,true,16,0,16777198,1048575,1979,100,10,2,0,0,0,0,0,0,16,0,1,1000,0,222400,4313638,2786042149,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,12,true,18,0,18874348,1048575,1979,100,40,6,0,0,0,0,0,0,71484375,0,3971355,1000000000,0,3915000000000,46049549,811702478,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,14,false,0,0,15728623,1048575,1979,100,10,6,517414919,86235820,0,0,130000000,86235820,130000000,0,0,1000000000,0,428000000000,2047459,66950592,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
  ⟨6,6,16,false,0,0,17825773,1048575,1979,100,10,3,12589057471,2098176245,0,0,5500000000,2098176245,5500000000,0,0,100000000000,0,28100000000100,19693295,1580426286,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,

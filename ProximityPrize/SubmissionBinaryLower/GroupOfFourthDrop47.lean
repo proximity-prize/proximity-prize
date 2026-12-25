@@ -16,7 +16,7 @@ structure Caps (t l v D u T e:ℤ):Prop where
  u0:0≤u
  T0:0≤T
  high:3*v≤e
- short:1000*t+1289*l≤309965000+1210*v
+ short:1000*t+1289*l≤311701000+1210*v
  syz:D+2*(l+u)+T≤2*t+4*l-4*v-5
  raw:e≤3*t-2097156+2*(D+2*(l+u)+T)
 structure Site (d h e n l u a r A B y s:ℤ):Prop where
@@ -75,19 +75,19 @@ namespace Caps
 variable {t l v D u T e:ℤ}
 private theorem unpack (b:Caps t l v D u T e) :
   0≤ t∧0≤ l∧0≤ v∧0≤ D∧0≤ u∧0≤ T∧3*v≤ e ∧
-  1000*t+1289*l≤309965000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
+  1000*t+1289*l≤311701000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
   e≤3*t-2097156+2*(D+2*(l+u)+T) :=
  ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 theorem smallWr (b:Caps t l v D u T e)
-  (sh63:1000*t+1276*l≤310254000+1186*v)
+  (sh63:1000*t+1276*l≤312004000+1186*v)
   (_top:2*T≤ t+l) {g j p:ℤ}
   (dg:g≤ t+l-2*T) (dj:j≤ D+2*(l+u)+2*t-1048576)
-  (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):3*p+3*e<3*D+6*u+9*v:=by
+  (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):3*p+3*e<3*D+6*u+12*v:=by
  have:=unpack b
  omega
 theorem zeroG_large (b:Caps t l v D u T e)
-  (sh63:1000*t+1276*l≤310254000+1186*v) {a h:ℤ}
-  (cross:1000*t+1200*l≤291000000+1090*v+68*e)
+  (sh63:1000*t+1276*l≤312004000+1186*v) {a h:ℤ}
+  (cross:1000*t+1200*l≤292375000+1090*v+68*e)
   (ad:a≤ t) (ee:e≤2*a+t-2097156+2*(D+2*(l+u)+T))
   (hd:D+2*u+2*v≤ h) (hh:2*h≤ a+e) :
   0< T∧t< a+2*T∧3*2097152+2*t-5-T<2*a+4*1048575+4*T:=by
@@ -546,43 +546,6 @@ theorem order43_loss (x:F) (U:F[X]) (n i:ℕ) :
    ·rw[map_sub,hasseDeriv_X _ (by omega),hasseDeriv_C _ _ (by omega)]
     simp
 end CharTwoHasse
-variable {F:Type*} [Field F]
-theorem hasseD_loss (x:F) (A B:F[X]) (k:ℕ) (nz:hasseD k A B≠0) :
-  mult x A+mult x B-k ≤ mult x (hasseD k A B):=by
- let p:=A.rootMultiplicity x
- let q:=B.rootMultiplicity x
- have ha:=pow_rootMultiplicity_dvd A x
- have hb:=pow_rootMultiplicity_dvd B x
- have bd:(X-C x)^(p+q-k)∣hasseD k A B:=by
-  obtain ⟨P,hP⟩:=ha
-  obtain ⟨Q,hQ⟩:=hb
-  apply dvd_add
-  ·have h:(X-C x)^(p-k)∣hasseDeriv k A:=by
-    simpa only [p,←hP] using order43_loss x P p k
-   apply dvd_trans (pow_dvd_pow _ (show p+q-k≤ q+(p-k) by omega))
-   rw[pow_add]
-   exact mul_dvd_mul (pow_rootMultiplicity_dvd B x) h
-  ·have h:(X-C x)^(q-k)∣hasseDeriv k B:=by
-    simpa only [q,←hQ] using order43_loss x Q q k
-   apply dvd_trans (pow_dvd_pow _ (show p+q-k≤ p+(q-k) by omega))
-   rw[pow_add]
-   exact mul_dvd_mul (pow_rootMultiplicity_dvd A x) h
- have:=(le_rootMultiplicity_iff nz).mpr bd
- unfold mult
- dsimp only[p,q] at this
- omega
-variable [CharP F 2]
-theorem order_zero (x:F) (A B:F[X]) (an:A≠0) (bn:B≠0) (k:ℕ)
-  (hz:∀ i:ℕ,i<k → hasseD (2 ^ i) A B=0)
-  (hB:mult x B=0) :
-  mult x A % ((2^k:ℕ):ℤ)=0:=by
- have h:B.eval x≠0:=by
-  intro e
-  have hpos:=(rootMultiplicity_pos bn).mpr (show B.IsRoot x from e)
-  unfold mult at hB
-  omega
- have:=order43_div x A B an h k hz
- exact Int.emod_eq_zero_of_dvd (by exact_mod_cast this:((2^k:ℕ):ℤ)∣((A.rootMultiplicity x:ℕ):ℤ))
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
@@ -592,81 +555,14 @@ open Polynomial B6401Params
 open scoped BigOperators Classical
 set_option maxHeartbeats 1950000
 set_option maxRecDepth 4400
-section
-variable {F:Type*} [Field F] [CharP F 2]
-private theorem lift54 (A B J:F[X]) (bn:B≠0) (eq:J=A*B^3)
-  (i:ℕ) (hi:1≤ i) (hu:i≤2)
-  (low:∀j:ℕ,1≤j→j< i→hasseDeriv j J=0)
-  (hz:hasseD i A B=0):hasseDeriv i J=0:=by
- have r:hasseDeriv i (B*J)=B*hasseDeriv i J+hasseDeriv i B*J:=by
-  rw[hasseDeriv_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,Finset.sum_range_succ,
-    Finset.sum_eq_single_of_mem 0 (Finset.mem_range.mpr hi)]
-  ·simp
-  intro j hj jp
-  rw[low (i-j) (by have:=Finset.mem_range.mp hj;omega) (by omega),mul_zero]
- have b:B*J=B^(2^2)*A:=by rw[eq];norm_num;ring
- rw[b,order43_frob _ _ _ _ (by norm_num;omega),ite_eq_right (by norm_num;omega),add_zero] at r
- have h0:B^4*hasseDeriv i A=hasseDeriv i B*J:=by
-  rw[eq]
-  unfold hasseD at hz
-  have hh:B*hasseDeriv i A=A*hasseDeriv i B:=by
-   rw[eq_neg_of_add_eq_zero_left hz,CharTwo.neg_eq]
-  rw[show (4:ℕ)=3+1 by decide,pow_succ,mul_assoc,hh]
-  ring
- apply (mul_eq_zero.mp _).resolve_left bn
- rw[show (2:ℕ)^2=4 by decide,h0] at r
- exact add_right_cancel (r.symm.trans (zero_add _).symm)
-theorem difference60 (x:F) (A B:F[X]) (an:A≠0) (bn:B≠0)
-  (d1:hasseD 1 A B=0) (d2:hasseD 2 A B=0):
-  (mult x A-mult x B)%4=0:=by
- let J:=A*B^3
- have jn:J≠0:=mul_ne_zero an (pow_ne_zero _ bn)
- have der (i:ℕ) (hi:1≤ i) (hu:i≤2):hasseDeriv i J=0:=by
-  induction i using Nat.strong_induction_on with
-  | ind i ih =>
-   have low (j:ℕ) (a:1≤j) (b:j< i):=ih j b a (by omega)
-   rcases (show i=1∨i=2 by omega) with rfl|rfl
-   ·exact lift54 A B J bn rfl _ hi hu low d1
-   ·exact lift54 A B J bn rfl _ hi hu low d2
- have flat:mult x J % 4=0:=by
-  refine order_zero x J 1 jn one_ne_zero 2 ?_ (by simp[mult])
-  intro i hi
-  have hp:1≤2^i:=by exact Nat.one_le_pow _ _ (by decide)
-  have hl:2^i≤2:=Nat.pow_le_pow_right (by decide:0<2) (by omega:i≤1)
-  rw[hasseD,der _ hp hl,hasseDeriv_apply_one _ hp,mul_zero,mul_zero,add_zero]
- rw[show J=A*B^3 from rfl,mult_mul x an (pow_ne_zero _ bn),mult_pow x bn] at flat
- norm_num at flat
- omega
-end
 namespace Site
 variable {d h e n l u a r A B y s v:ℤ}
 def Triple54 (B u e n a v:ℤ):Prop:=
  v=0∨(v=1∧1≤B∧3+u≤e∧n=1∧1≤a)
-theorem drop2 (p:Site d h e n l u a r A B y s)
-  (tri:min (4*A) (n+4*B)≤a+e)
-  (tr:Triple54 B u e n a v)
-  (flat:B=0→A%2=0) (w:ℤ) (wn:0≤w) (lo:A+B-2≤w):
-  d+2*u+2*v≤2*e+2*s+w:=by
- obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
- by_cases dd:0<d
- ·have c:=co dd
-  specialize pole dd
-  specialize odd dd
-  specialize ev dd
-  have rr:0<u → r=0:=fun h=>off h dd
-  clear co off out
-  rcases (show n=0∨n=1 by omega) with rfl|rfl <;>
-   rcases (show r=0∨r=1 by omega) with rfl|rfl <;>
-   rcases tr with hv|⟨hv,he,hn,hn',ha⟩<;>omega
- ·have de:d=0:=by omega
-  by_cases uu:u=1
-  ·have ht:=out uu de
-   rcases tr with hv|⟨hv,he,hn,hn',ha⟩<;>omega
-  rcases tr with hv|⟨hv,he,hn,hn',ha⟩<;>omega
-theorem drop4 (p:Site d h e n l u a r A B y s)
-  (tri:min (4*A) (n+4*B)≤a+e)
-  (tr:Triple54 B u e n a v)
-  (flat:(A-B)%4=0): 6*(d+2*u)+14*v≤5*A+3*B+4*e:=by
+/-- Retain the order of A and charge marked points only where the pole needs it. -/
+theorem charge66 (p:Site d h e n l u a r A B y s)
+  (tr:Triple54 B u e n a v):
+  5*(d+2*u)+10*v ≤ 4*A+4*e+2*s:=by
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  by_cases dd:0<d
  ·have c:=co dd
@@ -694,59 +590,13 @@ set_option maxRecDepth 5500
 attribute [local irreducible] Ndom
 variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 local notation "K" => BinaryIRSProfile.Field
-private theorem caps {t l v D u T e A B s:ℤ}
- (b:Caps t l v D u T e) (top:2*T≤t+l)
- (da:4*A+T≤2*D+4*(l+u)+4*t) (db:4*B+T≤2*D+4*(l+u)+4*t-2097152)
- (an:0≤A) (bn:0≤B) (mark:952*t+1268*l+86*s≤303235000+1095*v):
- max (8*B) (t+e+4*B)<2*(D+2*u) ∧
- max (8*B) (t+e+4*B)<4*(D+2*u+2*v-(2*e+2*s)) ∧
- 5*A+3*B+4*e<6*(D+2*u)+14*v:=by
+private theorem caps66 {t l v D u T e A s:ℤ}
+ (b:Caps t l v D u T e)
+ (da:4*A+3*T≤2*D+4*(l+u)+4*t)
+ (mark:952*t+1268*l+86*s≤305608000+1095*v):
+ 4*A+4*e+2*s<5*(D+2*u)+10*v:=by
  obtain ⟨t0,l0,v0,D0,u0,T0,h,sh,y,r⟩:=b
- refine ⟨max_lt ?_ ?_,max_lt ?_ ?_,?_⟩<;>linarith
-omit [CharP F 2] [IsAlgClosed F] in
-private theorem ldeg (i:K →+* F):(Ndom.map i).natDegree=2097152:=by
- rw[natDegree_map,locator_degree]
-omit [CharP F 2] [IsAlgClosed F] in
-private theorem map_lin (i:K →+* F) (M:K[X]) (lin:IsLinearized M)
-  (n:ℕ) (nz:(M.map i).coeff n≠0): ∃ r:ℕ,n=2^r:=
- lin n (fun he=> nz (by rw[coeff_map,he,map_zero]))
-omit [CharP F 2] [IsAlgClosed F] in
-private theorem llin (i:K →+* F) (n:ℕ) (nz:(Ndom.map i).coeff n≠0):
-  ∃ r:ℕ,n=2^r:=
- map_lin i Ndom (Eq.mp (congrArg IsLinearized subDomPoly_21)
-  (subDomPoly_linearized_and_coeff1 21 le_rfl).1) n nz
-omit [CharP F 2] [IsAlgClosed F] in
-private theorem lower (i:K →+* F) (a E A B:F[X]) (μ:F) (bn:B≠0)
-  (pell:C μ*a*E=A^4+Ndom.map i*B^4)
-  {t v T D l u:ℤ} (cap:Caps t l v D u T E.natDegree)
-  (ad:(a.natDegree:ℤ)≤t) (da:4*(A.natDegree:ℤ)+T≤2*D+4*(l+u)+4*t):
-  4*(B.natDegree:ℤ)+T≤2*D+4*(l+u)+4*t-2097152:=by
- have ln:Ndom.map i≠0:=by
-  intro e
-  have:=ldeg i
-  rw[e,natDegree_zero] at this
-  omega
- have ee:Ndom.map i*B^4=C μ*a*E-A^4:=by rw[pell,add_sub_cancel_left]
- have bd:=(natDegree_sub_le (C μ*a*E) (A^4))
- rw[←ee,natDegree_mul ln (pow_ne_zero _ bn),ldeg,natDegree_pow,natDegree_pow] at bd
- have pc:=natDegree_mul_le (p:=C μ*a) (q:=E)
- have pd:=natDegree_mul_le (p:=C μ) (q:=a)
- rw[natDegree_C] at pd
- obtain ⟨t0,l0,v0,D0,u0,T0,h,s,y,r⟩:=cap
- omega
-omit [IsAlgClosed F] in
-private theorem cost (i:K →+* F) (a E A B:F[X]) (μ:F)
-  (pell:C μ*a*E=A^4+Ndom.map i*B^4)
-  {t:ℤ} (ad:(a.natDegree:ℤ)≤t) (k:ℕ):
-  4*((hasseD k A B).natDegree:ℤ)≤max (8*(B.natDegree:ℤ)) (t+E.natDegree+4*(B.natDegree:ℤ)):=by
- have rel:A^(2^(0+2:ℕ))=Ndom.map i*B^(2^(0+2:ℕ))+C μ*a*E:=by
-  rw[show 2^(0+2:ℕ)=(4:ℕ) by decide,pell,add_comm (_*B^_),add_assoc,CharTwo.add_self_eq_zero,add_zero]
- have cd:=hasseD_degree_cap _ _ _ _ 0 k (llin i) rel
- simp only[pow_zero,one_mul] at cd
- have pc:=natDegree_mul_le (p:=C μ*a) (q:=E)
- have pd:=natDegree_mul_le (p:=C μ) (q:=a)
- rw[natDegree_C] at pd
- omega
+ linarith only[l0,h,sh,y,r,da,mark]
 omit [CharP F 2] [IsAlgClosed F] in
 private theorem sum_bound (P:F[X]) (s:Finset F):
   (∑ x∈s,mult x P)≤(P.natDegree:ℤ):=by
@@ -764,23 +614,6 @@ private theorem sum_mark (marked s:Finset F):
  have ss:(s.filter fun x=> x∈marked) ⊆ marked:=fun x hx=> (Finset.mem_filter.mp hx).2
  have sm':=Finset.card_le_card ss
  omega
-omit [CharP F 2] [IsAlgClosed F] in
-private theorem site_tri (i:K →+* F) (a E A B:F[X]) (μ:F)
-  (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
-  (pell:C μ*a*E=A^4+Ndom.map i*B^4) (x:F):
-  min (4*mult x A) (mult x (Ndom.map i)+4*mult x B)≤mult x a+mult x E:=by
- have ln:Ndom.map i≠0:=by
-  intro e
-  have:=ldeg i
-  rw[e,natDegree_zero] at this
-  omega
- have cn:=C_ne_zero.mpr mn
- have hh:=(mult_triangle x (mul_ne_zero (mul_ne_zero cn aa) en) (pow_ne_zero 4 an)
-  (mul_ne_zero ln (pow_ne_zero 4 bn)) pell).1
- rw[mult_mul x (mul_ne_zero cn aa) en,mult_mul x cn aa,mult_C,zero_add,
-  mult_pow x an,mult_mul x ln (pow_ne_zero 4 bn),mult_pow x bn] at hh
- norm_num only [Nat.cast_ofNat] at hh
- exact hh
 set_option maxHeartbeats 1950000 in
 theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
@@ -789,8 +622,8 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (cap:Caps t L.natDegree v δ.natDegree O.natDegree T E.natDegree)
   (top:2*T≤t+(L.natDegree:ℤ))
   (ad:(a.natDegree:ℤ)≤t)
-  (upper:4*(A.natDegree:ℤ)+T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
-  (mark:952*t+1268*(L.natDegree:ℤ)+86*(marked.card:ℤ)≤303235000+1095*v)
+  (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
+  (mark:952*t+1268*(L.natDegree:ℤ)+86*(marked.card:ℤ)≤305608000+1095*v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
    3+mult x O≤mult x E∧mult x (Ndom.map i)=1∧1≤mult x a)
@@ -798,50 +631,19 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
    Site (mult x δ) h (mult x E) (mult x (Ndom.map i)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
   False:=by
- have db:=lower i a E A B μ bn pell cap ad upper
- obtain ⟨first,second,last⟩:=caps cap top upper db (Int.natCast_nonneg _) (Int.natCast_nonneg _) mark
+ have bound:=caps66 cap upper mark
  let s:=δ.roots.toFinset ∪ O.roots.toFinset ∪ P.roots.toFinset
  have ds:=sum_exact δ s (Finset.Subset.trans Finset.subset_union_left Finset.subset_union_left)
  have os:=sum_exact O s (Finset.Subset.trans Finset.subset_union_right Finset.subset_union_left)
  have ps:=sum_exact P s Finset.subset_union_right
- have ls:=sum_bound L s
  have es:=sum_bound E s
  have ms:=sum_mark marked s
- have step1:hasseD 1 A B=0:=by
-  by_contra hn
-  have bd:=cost i a E A B μ pell ad 1
-  have su:=sum_bound (hasseD 1 A B) s
-  have est (x:F) (_:x∈s):
-    mult x δ+2*mult x O≤2*mult x (hasseD 1 A B):=by
-   obtain ⟨h,r,y,p⟩:=sites x
-   exact p.first _ (mult_nonneg x _) (hasseD_loss x A B 1 hn)
-  have h:=Finset.sum_le_sum est
-  rw[Finset.sum_add_distrib,← Finset.mul_sum,← Finset.mul_sum,ds,os] at h
-  omega
- have tri (x:F):Site.Triple54 (mult x B) (mult x O) (mult x E) (mult x (Ndom.map i)) (mult x a) (mult x P) :=
-  (mult_nonneg x P).eq_or_lt.imp Eq.symm (triple x)
  have su:=sum_bound A s
- have sv:=sum_bound B s
- have step2:hasseD 2 A B=0:=by
-  by_contra hn
-  have bd:=cost i a E A B μ pell ad 2
-  have sf:=sum_bound (hasseD 2 A B) s
-  have est (x:F) (_:x∈s):
-    mult x δ+2*mult x O+2*mult x P≤2*mult x E+2*(if x∈marked then 1 else 0:ℤ)+mult x (hasseD 2 A B):=by
-   obtain ⟨h,r,y,p⟩:=sites x
-   apply p.drop2 (site_tri i a E A B μ an bn aa en mn pell x) (tri x) _ _ (mult_nonneg x _) (hasseD_loss x A B 2 hn)
-   refine order_zero x A B an bn 1 ?_
-   intro j hj
-   have:j=0:=by omega
-   subst j
-   exact step1
-  have h:=Finset.sum_le_sum est
-  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at h
-  omega
  have est (x:F) (_:x∈s):
-   6*(mult x δ+2*mult x O)+14*mult x P≤5*mult x A+3*mult x B+4*mult x E:=by
+   5*(mult x δ+2*mult x O)+10*mult x P ≤
+    4*mult x A+4*mult x E+2*(if x∈marked then 1 else 0:ℤ):=by
   obtain ⟨h,r,y,p⟩:=sites x
-  exact p.drop4 (site_tri i a E A B μ an bn aa en mn pell x) (tri x) (difference60 x A B an bn step1 step2)
+  exact p.charge66 ((mult_nonneg x P).eq_or_lt.imp Eq.symm (triple x))
  have h:=Finset.sum_le_sum est
  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at h
  omega

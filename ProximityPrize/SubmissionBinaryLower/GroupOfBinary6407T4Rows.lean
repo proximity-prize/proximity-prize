@@ -163,7 +163,6 @@ def checkSideP64 (d m B W_Phi DeltaMax q₀:ℕ) (w:CapWitness):Bool:=
  (2*N_eff*N*4+N*w.M0≤w.Cd*w.M0) &&
  (16*N_eff*N+N*10000^2≤w.Cd*10000^2) &&
  (q₀*(w.q_aux+M_W)≤w.Ch) &&
- (177859009404≤w.Ch*(w.h0+1)) &&
  (q₀*(tNum+(N-wY-1)*tDen)≤w.Ch*tDen) &&
  (2*N_eff*N*(2*q₀+2)≤w.Ch*w.M0) &&
  (2*N_eff*(4*q₀+1)≤w.Ch*10000)
@@ -186,7 +185,7 @@ def allowance (m B W D q H cap:ℕ) (c:CapWitness):Bool:=
   checkSideP64 1 m B W D q c &&
   decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
  else
-  let den:=1477780-1048575
+  let den:=1477540-1048575
   let num:=2097152-1048575
   let psi:=1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
   decide (1≤ B∧(((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den≤cap*den))

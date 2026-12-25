@@ -14,7 +14,7 @@ open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 1950000
-set_option maxRecDepth 6300
+set_option maxRecDepth 8500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
@@ -310,7 +310,7 @@ theorem Q2_lower47 (S:KerD45Syzygy D):
  omega
 theorem residual_caps (S:KerD45Syzygy D) (κ E:K[X]) (kd:κ.natDegree≤0)
   (en:E≠0) (he:OpSite S κ=loc (highPlaneSites S)^4*E) (eh:3*D.n3≤E.natDegree)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤309965000+1210*D.n3):
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤311701000+1210*D.n3):
   Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
    (loc (off S)).natDegree (over47 S) E.natDegree ∧
   (E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
@@ -907,7 +907,7 @@ structure Twin {D:KerD45Data} (S:KerD45Syzygy D) where
    (loc (off S)).natDegree (over47 S) E.natDegree
  slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
    2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
- width63:1000*(cost D:ℤ)+1276*((loc (low D)).natDegree:ℤ)≤310254000+1186*D.n3
+ width63:1000*(cost D:ℤ)+1276*((loc (low D)).natDegree:ℤ)≤312004000+1186*D.n3
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
 noncomputable def H:=loc (off S)^2*(D.gj 2*f.Δ*loc (low D)*f.B).derivative
@@ -984,12 +984,12 @@ structure Frame {D:KerD45Data} (S:KerD45Syzygy D) where
    (loc (off S)).natDegree (over47 S) E.natDegree
  slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
    2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
- width63:1000*(cost D:ℤ)+1276*((loc (low D)).natDegree:ℤ)≤310254000+1186*D.n3
+ width63:1000*(cost D:ℤ)+1276*((loc (low D)).natDegree:ℤ)≤312004000+1186*D.n3
 theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤309965000+1210*D.n3)
-  (sh63:1000*cost D+1276*(D.n0+D.n1)≤310254000+1186*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤311701000+1210*D.n3)
+  (sh63:1000*cost D+1276*(D.n0+D.n1)≤312004000+1186*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Frame S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -1141,7 +1141,7 @@ theorem high_lost (cross:ShortCross64 D) (hh:C f.μ*D.gj 2*f.E=f.H^2):
  have dd:=natDegree_le_of_dvd
    (shortCross64_dvd _ _ _ _ D.g2_ne_zero f.mn hh) f.en
  have fc:1000*(cost D:ℤ)+1200*((loc (low D)).natDegree:ℤ)≤
-   291000000+1090*(D.n3:ℤ)+68*f.E.natDegree:=by
+   292375000+1090*(D.n3:ℤ)+68*f.E.natDegree:=by
   unfold ShortCross64 at cross
   have cost_eq : cost D=D.W_F-5242874:=by
    unfold cost
