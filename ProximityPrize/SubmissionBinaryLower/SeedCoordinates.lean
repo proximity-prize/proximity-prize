@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.B6401ResLineOrd
+set_option linter.all false
 
 set_option Elab.async false
 section

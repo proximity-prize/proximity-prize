@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62Tall
 import ProximityPrize.SubmissionBinaryLower.Narrow62SixSlope
+set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 7500

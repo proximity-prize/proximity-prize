@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFirstOrderBonus46
 import ProximityPrize.SubmissionBinaryLower.FirstShallow6430
+set_option linter.all false
 
 
 
@@ -14,6 +15,92 @@ private theorem penalty_bound_311 (x h:ℤ) (hx:0≤x) (hh:0≤h) :
  rcases le_total 0 (x-h) with h₁ | h₁
  ·rw[max_eq_right h₁]; omega
  ·rw[max_eq_left h₁]; omega
+-- Simultaneous charge of the second discriminant and the odd leading sites.
+private theorem seven66 (i o g a h y m k P Q C loss R:ℤ)
+  (site:i=0∨i=1)
+  (orders : -i≤o∧0≤g∧0≤a ∧ -i≤h ∧
+   a+h=2*o+y∧0≤y∧y≤1)
+  (plane:let th:=o+2*g
+       0 ≤ m∧m≤2*th∧2*((m+1)/2)-2*i≤k ∧
+        loss ≤ max 0 (2*m-th)+2*i)
+  (payers:0≤P∧o/2≤P∧o/2≤Q ∧
+   o/2+(P-o/2)/2≤C∧o/2+(Q-o/2)/2≤C)
+  (oddMin:o % 2≠0 → min P Q≤o/2+2*g)
+  (pole:let th:=o+2*g
+      let e:=(m+1)/2
+      th < m → th-m-i-a=2*R ∧
+       g-i-R-(max 0 (th-e-h-i)+1)/2≤P ∧
+       o+g-a-R-(max 0 (th-e-a)+1)/2≤Q)
+  (neg:o = -1 → a=0 → k= -2 → loss=2 → False)
+  (pos:i=0 → o=1 → a≤1 → k=0 → loss=0 → False) :
+  7*loss+4*o+4*(a%2)≤7*k+2*P+10*C+32*i+4*a:=by
+ dsimp only at plane pole
+ rcases orders with ⟨ho,hg,ha,hh,hah,hy,hy'⟩
+ rcases plane with ⟨hm,hm',hk,hl⟩
+ rcases payers with ⟨hp,hp',hq,hcp,hcq⟩
+ by_cases deep:o+2*g < m
+ ·let sig:=m-(o+2*g)
+  let x:=o+2*g-(m+1)/2
+  let e:=2*((m+1)/2)-m
+  obtain ⟨hr,hb,hw⟩:=pole deep
+  have hx:0≤x:=by dsimp[x]; clear * - hm hm'; omega
+  have he:e=0∨e=1:=by dsimp[e]; clear * - m; omega
+  have hB:=penalty_bound_311 x (h+i) hx (by linarith only[hh])
+  rw[show x-(h+i)=x-h-i by ring] at hB
+  have hA:=penalty_bound_311 x a hx ha
+  change g-i-R-(max 0 (x-h-i)+1)/2≤P at hb
+  change o+g-a-R-(max 0 (x-a)+1)/2≤Q at hw
+  have ht:o+2*g=sig+2*x+e:=by dsimp[x,sig,e]; ring
+  have hr':2*R = -sig-i-a:=by dsimp[sig]; linarith only[hr]
+  have hP:2*sig+a+e-o-i≤2*P:=by linarith only[hr',ht,hB,hb]
+  have hQ:2*sig+o+e+i-a≤2*Q:=by linarith only[hr',ht,hA,hw]
+  have hpos:0≤2*m-(o+2*g):=by linarith only[deep,hm]
+  rw[max_eq_right hpos] at hl
+  have extra:0<a → 0<x → 2*sig+o+e+i-a+2≤2*Q:=by
+   intro ap xp
+   have hpa:(max 0 (x-a)+1)/2≤x-1:=by clear * - ap xp; omega
+   linarith only[hr',ht,hpa,hw]
+  have hs:0<sig:=by unfold sig; omega
+  have boost:0<h+i → 0<x → 2*sig+a+e-o-i+2≤2*P:=by
+   intro h0 xp
+   have hpa:(max 0 (x-h-i)+1)/2≤x-1:=by clear * - h0 xp;omega
+   linarith only[hr',ht,hpa,hb]
+  have core:7*sig+4*o+4*(a%2)≤2*P+10*C+4*i+4*a+7*e:=by
+   clear * - site ha hh hah hy hy' ho he ht hcq hcp hP hQ oddMin hs extra boost hr' hx hp hp' hq hg
+   by_cases xp:0<x
+   ·by_cases ah:0<a
+    ·have qa:=extra ah xp
+     clear * - qa hP hr' site he hcq hcp ah hs
+     rcases site with hi|hi<;>omega
+    have P0:0<h+i→2*sig+a+e-o-i+2≤2*P:=fun h=>boost h xp
+    clear * - P0 ah hP hQ hcq hcp he hr' site hh hah hy ha hy' hs hp
+    rcases site with hi|hi<;>omega
+   have x0:x=0:=by omega
+   by_cases oo:o%2=0
+   ·clear * - site ha he hP hQ hcq hcp hr' ht x0 oo hs
+    rcases site with hi|hi<;>omega
+   have m:=oddMin oo
+   clear * - site ha he hP hQ hcq hcp hr' ht x0 oo hs m
+   rcases site with hi|hi<;>omega
+  dsimp[sig,e] at core
+  linarith only[hl,hk,core]
+ have bound:loss≤k+4*i:=by clear * - hk hl hm deep;omega
+ have co:o/2≤C:=by omega
+ by_cases one:i=0∧o=1∧a≤1
+ ·obtain ⟨i0,o1,a1⟩:=one
+  have lt:loss<k:=by
+   by_contra! b
+   apply pos i0 o1 a1 <;>clear * - b hm hk hl deep i0 o1<;>omega
+  omega
+ by_cases old:o= -1∧a=0
+ ·obtain ⟨o1,a0⟩:=old
+  have lt:loss<k+4:=by
+   by_contra! b
+   apply neg o1 a0 <;>clear * - b hm hk hl deep site o1 ho<;>omega
+  omega
+ clear * - site bound co hp hp' ha ho one old hah hh hy'
+ rcases site with h|h<;>omega
+
 theorem first_four6436 (i o g a h y m k P Q C loss R:ℤ)
   (site:i=0∨i=1)
   (orders : -i≤o∧0≤g∧0≤a ∧ -i≤h ∧
@@ -118,6 +205,41 @@ private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  have h:=locator_degree
  rw[z,natDegree_zero] at h
  omega)
+-- At a triple site the leading order is exactly one. Two more
+-- orders of room in the plane estimate reduce both pole penalties.
+private theorem triple_pay65 (o g h y m k P Q C loss R:ℤ)
+ (hh:2≤h) (ha:1+h=2*o+y) (hy:y≤1)
+ (m0:0≤m) (mc:m+4≤2*(o+2*g))
+ (hk:2*((m+1)/2)≤k) (hl:loss≤max 0 (2*m-(o+2*g)))
+ (hp:o/2≤P) (hcp:o/2+(P-o/2)/2≤C) (hcq:o/2+(Q-o/2)/2≤C)
+ (pole:o+2*g<m → o+2*g-m-1=2*R ∧
+  g-R-(max 0 (o+2*g-(m+1)/2-h)+1)/2≤P ∧
+  o+g-1-R-(max 0 (o+2*g-(m+1)/2-1)+1)/2≤Q)
+ (pos:o=1 → k=0 → loss=0 → False):
+ 4*loss+2*o+1≤4*k+P+6*C:=by
+ have op:1≤o:=by omega
+ by_cases deep:o+2*g<m
+ ·obtain ⟨hr,bp,bq⟩:=pole deep
+  let X₀:=o+2*g-(m+1)/2
+  have x:2≤X₀:=by unfold X₀;omega
+  have v:(max 0 (X₀-h)+1)/2≤X₀-2:=by clear * - x hh;omega
+  have u:(max 0 (X₀-1)+1)/2≤X₀-1:=by clear * - x;omega
+  have p1:2*m-2*(o+2*g)+5-o≤2*P:=by unfold X₀ at v;clear * - v bp hr;omega
+  have q1:2*m-2*(o+2*g)+1+o≤2*Q:=by unfold X₀ at u;clear * - u bq hr;omega
+  have c1:2*Q+o-3≤4*C:=by clear * - hcq;omega
+  clear * - m0 p1 q1 c1 op deep hk hl hr hcq
+  by_cases oa:o≥3
+  ·omega
+  have oo:o=1∨o=2:=by omega
+  rcases oo with rfl|rfl<;>omega
+ have hm:loss≤k:=by omega
+ have co:o/2≤C:=by omega
+ by_cases oe:o=1
+ ·have st:loss<k:=by
+   by_contra! h
+   apply pos oe <;> clear * - h oe hk hl deep m0 <;> omega
+  omega
+ omega
 theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0) (r:K[X])
@@ -133,16 +255,16 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    4*ord x (ext (nativeDeterminantValue p q r))+2*ord x (ext A.P) +
     4*ord x (ext A.discriminant)+17*squarePolarAllowance D x -
     16*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))) ∧
-  -5*ord x (ext (nativeShiftedQuotient s q r))+2*ord x (ext A.layer.next)+(
-   ord x (ext (planeMap (D.gj 2)))%2) ≤
-   5*ord x (ext (nativeDeterminantValue p q r))+2*ord x (ext A.P) +
-    6*ord x (ext A.discriminant)+22*squarePolarAllowance D x-orderOneCredit D x -
-    20*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))) ∧
+  -7*ord x (ext (nativeShiftedQuotient s q r))+4*ord x (ext A.layer.next)+
+   4*(ord x (ext (planeMap (D.gj 2)))%2) ≤
+   7*ord x (ext (nativeDeterminantValue p q r))+2*ord x (ext A.P) +
+    10*ord x (ext A.discriminant)+32*squarePolarAllowance D x -
+    28*alphaThreeCredit D x+4*ord x (ext (planeMap (D.gj 2))) ∧
   -4*ord x (ext (nativeShiftedQuotient s q r))+2*ord x (ext A.layer.next)+(
    ord x (ext (planeMap (D.gj 2)))%2) ≤
    4*ord x (ext (nativeDeterminantValue p q r))+ord x (ext A.P) +
     6*ord x (ext A.discriminant)+18*squarePolarAllowance D x-orderOneCredit D x -
-    16*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))):=by
+    17*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let M:=ext (planeMap Ndom)
@@ -220,20 +342,21 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
  let shiftedR (y:K):=ext (planeMap (r+q*(C y) ^ 2))
  change -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
-    -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a ∧
-    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-16*c₀+ord x a
+    -7*ord x u+4*ord x f₁+4*(ord x a%2)≤7*ord x k+2*ord x P+10*ord x C₀+32*i₀-28*c₀+4*ord x a ∧
+    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-17*c₀+ord x a
  have row (e m:ℤ) (y:K) (me:ord x M=e) (sh:i₀≤e) (site:i₀=0∨i₀=1)
    (bH : -i₀≤ord x b-e)
    (m0:0 ≤ m) (mC:m≤2*ord x Q₀) (kC:2*((m+1)/2)-2*i₀+4*c₀≤ord x k)
    (uC : -ord x u ≤ max 0 (2*m-ord x Q₀)+2*i₀)
    (deep:ord x Q₀ < m → shiftedV y≠0∧ord x (shiftedV y)=e-i₀-m ∧
     (shiftedP y=0∨(m+1)/2+(e-i₀)≤ord x (shiftedP y)))
+   (bonus:c₀≠0 → c₀=1∧i₀=0∧ord x a=1∧2≤ord x b-e∧m+4≤2*ord x Q₀)
    (ad:rationalDerivative (a*shiftedV y)=0∨0≤ord x (rationalDerivative (a*shiftedV y)))
    (bd:rationalDerivative (b*shiftedV y)=0∨2*(e-i₀)≤ord x (rationalDerivative (b*shiftedV y))) :
    -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
-    -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a ∧
-    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-16*c₀+ord x a:=by
+    -7*ord x u+4*ord x f₁+4*(ord x a%2)≤7*ord x k+2*ord x P+10*ord x C₀+32*i₀-28*c₀+4*ord x a ∧
+    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-17*c₀+ord x a:=by
   let h:=ord x b-e
   have ha:ord x a+h=2*ord x f₁+ord x Y₀:=by
    unfold h; rw[me] at abOrd; linarith only[abOrd]
@@ -269,20 +392,34 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
    site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ oddMin payoff shal.1 shal.2
   have limit:=A.first_min41 x fN gN mN YN pn Qn
-  have H₅:=first_order_bonus46 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
+  have H₅:=seven66 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
    (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
-   site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ limit payoff shal.1 shal.2
-   (orderOneCredit D x) (one_allowance6430 D x) (first_order_one46 A p0 bn qn r p2 q2 r2 Rn Tn norm cap x)
+   site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ oddMin payoff shal.1 shal.2
   have H₆:=first_four_six6461 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
    (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
    site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ limit payoff shal.1 shal.2
    (orderOneCredit D x) (one_allowance6430 D x) (first_order_one46 A p0 bn qn r p2 q2 r2 Rn Tn norm cap x)
-  exact ⟨by linarith only[H₂], by linarith only[H₅], by linarith only[H₆]⟩
+  refine ⟨by linarith only[H₂], by linarith only[H₅], ?_⟩
+  by_cases cz:c₀=0
+  ·linarith only[H₆,cz]
+  obtain ⟨cv,iz,az,hb,mc⟩:=bonus cz
+  have hh:2≤h:=hb
+  rw[θ] at mc
+  rw[az] at ha
+  rw[iz,az] at payoff
+  rw[iz] at hC uC
+  simp only[sub_zero,zero_add,mul_zero,add_zero] at hC uC payoff
+  have pay65:=triple_pay65 _ _ _ _ _ _ _ _ _ _ _ hh ha Yhi m0 mc hC uC yp cp cq payoff
+   (shal.2 iz · az.le)
+  have on:=one_allowance6430 D x
+  change 0≤orderOneCredit D x∧orderOneCredit D x ≤ i₀ at on
+  have ap:ord x a%2=1:=by rw[az];decide
+  linarith only[pay65,cv,iz,az,on.2,ap]
  have off (e:ℤ) (me:ord x M=e) (low:i₀=e) (site:e=0∨e=1) (credit:c₀=0) :
    -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
-    -5*ord x u+2*ord x f₁+(ord x a%2)≤5*ord x k+2*ord x P+6*ord x C₀+22*i₀-orderOneCredit D x-20*c₀+ord x a ∧
-    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-16*c₀+ord x a:=by
+    -7*ord x u+4*ord x f₁+4*(ord x a%2)≤7*ord x k+2*ord x P+10*ord x C₀+32*i₀-28*c₀+4*ord x a ∧
+    -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-17*c₀+ord x a:=by
   have Pv:0≤ord x (P₀ ^ 2*v):=polynomial_product_regular s 2 0 p p2 x
   have Qv:0≤ord x (Q₀ ^ 2*v):=polynomial_product_regular s 2 1 q q2 x
   have Bv:0≤ord x (B₀ ^ 2*v):=polynomial_product_regular s 1 0 r r2 x
@@ -301,7 +438,7 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
   have bd':rationalDerivative (b*shiftedV 0)=0∨2*(e-i₀)≤ord x (rationalDerivative (b*shiftedV 0)):=by
    right; rw[low,sub_self,mul_zero]; simpa only [shiftedV,C_0,map_zero,add_zero] using bd
   exact row e m 0 me (by rw[low]) (by rw[low]; exact site) (by rw[low]; linarith only[b0])
-   m0 mC kC' uC' deep' ad' bd'
+   m0 mC kC' uC' deep' (fun ne=>False.elim (ne credit)) ad' bd'
  by_cases loc:∃ j:I,x=jK (BinaryIRSProfile.domain j)
  ·obtain ⟨j,ix⟩:=loc
   have me:ord x M=1:=square_polar_order_locator x ⟨j,ix⟩
@@ -335,9 +472,27 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
        (shiftedR y=0∨5+4*c₀≤2*ord x (shiftedR y)+ord x (shiftedV y))):=by
     rw[credit]; exact co
    obtain ⟨pC,qC,rC,mix⟩:=co'
-   obtain ⟨m,m0,mC,kC,uC,deep⟩:=alpha_plane_high (p:=shiftedP y) (q:=Q₀)
+   obtain ⟨m,m0,mt,kC,uC,_,ps,vs⟩:=alpha_plane_high_full (p:=shiftedP y) (q:=Q₀)
     (r:=shiftedR y) (V:=shiftedV y) (M:=M) (k:=k) (U:=u)
     x qN mN kN uN dY uY me c₀ c0 pC qC rC mix
+   have mC:m≤2*ord x Q₀:=by linarith only[mt,c0]
+   have deep (hh:ord x Q₀<m):shiftedV y≠0∧ord x (shiftedV y)=1-m∧
+     (shiftedP y=0∨(m+1)/2+1≤ord x (shiftedP y)):=by
+    obtain ⟨vn,vo⟩:=vs (by linarith only[hh,qC,c0])
+    exact ⟨vn,vo,ps⟩
+   have bonus (ne:c₀≠0):c₀=1∧i₀=0∧ord x a=1∧2≤ord x b-1∧m+4≤2*ord x Q₀:=by
+    have jk:D.k j=3:=by by_contra hn;exact ne (credit.trans (if_neg hn))
+    have cv:c₀=1:=credit.trans (if_pos jk)
+    refine ⟨cv,low,?_,?_,by linarith only[mt,cv]⟩
+    ·dsimp only[a]
+     rw[ix,extended_polynomial_order,← eq_rootMultiplicity_map (jK).injective,
+        (B6407HighThreeProfile.order_three_fibre j jk (primitive j)).2.2.2]
+     norm_num
+    ·dsimp only[b]
+     rw[ix,extended_polynomial_order,← eq_rootMultiplicity_map (jK).injective]
+     have v:=(le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact (D:=D) j)
+     rw[jk] at v
+     omega
    have b1:1≤ord x b:=by
     dsimp only[b]
     rw[ix,extended_polynomial_order,← eq_rootMultiplicity_map (jK).injective]
@@ -356,7 +511,7 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    exact row 1 m y me (by rw[low]; omega) (Or.inl low) (by rw[low]; linarith only[b1]) m0 mC
     (by simpa only [low,mul_zero,sub_zero] using kC)
     (by simpa only [low,mul_zero,add_zero] using uC)
-    (by simpa only [low,sub_zero] using deep) ad' bd'
+    (by simpa only [low,sub_zero] using deep) bonus ad' bd'
   ·have low:i₀=1:=by
     unfold i₀ squarePolarAllowance
     apply if_pos

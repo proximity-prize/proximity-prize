@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PEMoveP48
 import ProximityPrize.SubmissionBinaryLower.EDApplyFast47
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R

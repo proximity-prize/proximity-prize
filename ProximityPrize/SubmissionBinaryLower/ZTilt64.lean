@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Z45ExteriorCommon49
 import ProximityPrize.SubmissionBinaryLower.ExteriorPlanDefs6412
 import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleProfile
+set_option linter.all false
 
 
 set_option Elab.async false

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
 import ProximityPrize.SubmissionBinaryLower.Res53
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
+set_option linter.all false
 
 
 set_option Elab.async false
@@ -332,6 +333,16 @@ structure Rules53 (m:Mode53) (P:ℤ) (d:Line53):Prop where
   Frame53 k r e w a H G c b v i p T u z L xT → Level53 P H → H∣4*(k-r+w) →
   High53 k r e w a H G b v i → m.main H (k-r+w) G L xT yT →
   0≤d.price k r e w a G c b v i p T u z L xT yT e
+structure EvenHigh66 (k r e w a H G b v i T:ℤ) : Prop extends High53 k r e w a H G b v i where
+ edge:i=0 → e=0 → T=0 → 4*G+4*r<5*w → a%4=0
+theorem EvenHigh66.step66 {k r e w a H G b v i T:ℤ}
+ (h:EvenHigh66 k r e w a H G b v i T) (z:ℤ) (hi:0≤ i) (he:0≤e) (ht:0≤T):
+ 5*w≤4*G+4*r+7*i+2*T ∨ a≤4*z ∨ 4*z+4≤a:=by
+ have bound:=h.w5
+ by_cases b0:4*G+4*r+7*i+2*T<5*w
+ ·have z0:=h.edge (by omega) (by omega) (by omega) (by omega)
+  omega
+ omega
 structure EvenRules53 (P:ℤ) (d:Line53):Prop where
  zero:∀ {k r e w a H c b v i p T u:ℤ},
   Frame53 k r e w a H 0 c b v i p T u 0 0 0 → Level53 P H → H∣2*(k-r+w) →
@@ -342,7 +353,7 @@ structure EvenRules53 (P:ℤ) (d:Line53):Prop where
   H≤G → i+v≤e → w≤r+i → 0≤d.price k r e w a G c b v i p T u 0 0 0 0 e
  main:∀ {k r e w a H G c b v i p T u:ℤ},
   Frame53 k r e w a H G c b v i p T u 0 0 0 → Level53 P H → H∣2*(k-r+w) →
-  High53 k r e w a H G b v i → 0≤d.price k r e w a G c b v i p T u 0 0 0 0 e
+  EvenHigh66 k r e w a H G b v i T → 0≤d.price k r e w a G c b v i p T u 0 0 0 0 e
 end
 section
 set_option maxHeartbeats 1700000
@@ -596,7 +607,7 @@ theorem siteE32x0x60:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have hw:r+1≤w:=high.hw
   rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (2) with s0|s0
   ·rcases splitGap53 h.q.hp (by decide) (12) with s1|s1
@@ -663,7 +674,7 @@ theorem siteE32x1x60:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,1545
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have hw:r+1≤w:=high.hw
   rcases splitMultiple53 hb0 (by have:=R;omega) (2) with s0|s0
   ·rcases splitGap53 M (by decide) (12) with s1|s1
@@ -797,7 +808,7 @@ theorem siteE32x2x60:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have hw:r+1≤w:=high.hw
   rcases splitMultiple53 hb0 (by have:=Q;omega) (2) with s0|s0
   ·rcases splitGap53 M (by decide) (12) with s1|s1

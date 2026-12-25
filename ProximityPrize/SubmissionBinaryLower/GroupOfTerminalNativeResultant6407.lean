@@ -3,6 +3,7 @@ import Mathlib.FieldTheory.Minpoly.Field
 import ProximityPrize.SubmissionBinaryLower.ProfileSecant
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.Rat.Defs
+set_option linter.all false
 
 
 
@@ -129,8 +130,8 @@ private lemma checkSideP64_card_le
    ((((w.Cd+max ((4*W_Phi)/wY) (4*B)+B)*q₀*B+w.Ch*B:ℕ):ℚ)/(1:ℕ)):=by
  unfold checkSideP64 at hside_b
  simp only[Bool.and_eq_true,Bool.or_eq_true,beq_iff_eq,decide_eq_true_eq] at hside_b
- rcases hside_b with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨_,_⟩,hFΦ⟩,hFaux⟩,hh0⟩,hqaux⟩,hM0pos⟩,hBmul⟩,hC0h⟩,h4Bq⟩,
-  hslack⟩,hP0⟩,hM0eq⟩,hMh⟩,hCd_ark⟩,hCd_light⟩,hCd_c7⟩,hCd_c6⟩,hCh_aux⟩,hCh_light⟩,
+ rcases hside_b with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨_,_⟩,hFΦ⟩,hFaux⟩,hh0⟩,hqaux⟩,hM0pos⟩,hBmul⟩,hC0h⟩,h4Bq⟩,
+  hslack⟩,hP0⟩,hM0eq⟩,hMh⟩,hCd_ark⟩,hCd_light⟩,hCd_c7⟩,hCd_c6⟩,hCh_aux⟩,
   hCh_ark⟩,hCh_c7⟩,hCh_c6⟩
  set M_W:ℕ:=(4*W_Phi)/wY
  set M_B:ℕ:=max M_W (4*B)
@@ -185,8 +186,6 @@ private lemma checkSideP64_card_le
   rw[show ((16*N_eff*N:ℕ):ℚ)/(10000^2:ℚ)+(N:ℚ) =
     (((16*N_eff*N:ℕ):ℚ)+(N:ℚ)*(10000^2:ℚ))/(10000^2:ℚ) by ring]
   rw[div_le_iff₀ (by norm_num)];push_cast at hQ ⊢;linarith
- have hCh_lightQ:((177859009404:ℕ):ℚ)/((w.h0+1:ℕ):ℚ)≤(w.Ch:ℚ):=by
-  rw[div_le_iff₀ (by positivity)];exact_mod_cast hCh_light
  have hCh_arkQ:(q₀:ℚ)*((((N-wY:ℕ):ℚ)/((B6407HybridP64.A-wY:ℕ):ℚ))+((N-wY-1:ℕ):ℚ))≤(w.Ch:ℚ):=by
   have hQ:((q₀*(tNum+(N-wY-1)*tDen):ℕ):ℚ)≤(w.Ch:ℚ)*(tDen:ℚ):=by exact_mod_cast hCh_ark
   change (q₀:ℚ)*(((tNum:ℚ)/(tDen:ℚ))+((N-wY-1:ℕ):ℚ))≤(w.Ch:ℚ)
@@ -245,10 +244,9 @@ private lemma checkSideP64_card_le
       push_cast at hQ ⊢; linarith
  have hp64:=hybrid_p64_card_le u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
   S P Az hP hcurve hcard hmatch hbad hΦgap
-  24 36 637 177859009404 cert220000_6407 count220000_6407 (by norm_num)
   w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ
   (w.Cd:ℚ) (w.Ch:ℚ) hMhQ hCd_arkQ (by exact_mod_cast hCd_light) hCd_c7Q hCd_c6Q
-  (by exact_mod_cast hCh_aux) hCh_lightQ hCh_arkQ hCh_c7Q hCh_c6Q
+  (by exact_mod_cast hCh_aux) hCh_arkQ hCh_c7Q hCh_c6Q
  dsimp only at hp64
  have hrew':(w.Cd:ℚ)*((H:ℚ)+(q₀:ℚ)*(B:ℚ)) +
    ((max (4*W_Phi/wY:ℕ) (4*B):ℕ)+(B:ℚ))*((H:ℚ)+(q₀:ℚ)*(B:ℚ)) +

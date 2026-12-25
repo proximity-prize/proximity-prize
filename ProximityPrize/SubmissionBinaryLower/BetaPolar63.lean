@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BetaSite62
+set_option linter.all false
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60

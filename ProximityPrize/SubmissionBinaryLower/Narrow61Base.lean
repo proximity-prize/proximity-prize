@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.JClose53
+set_option linter.all false
 
 set_option Elab.async false
 set_option autoImplicit false

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ArkLib.Data.Polynomial.ResultantDegree
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
+set_option linter.all false
 
 
 set_option Elab.async false

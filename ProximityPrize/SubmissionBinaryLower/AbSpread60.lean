@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTwinEndLoc47
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
+set_option linter.all false
 
 
 
@@ -25,40 +26,107 @@ attribute [local irreducible] Ndom
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 include f
-theorem endContradiction (i:K →+* F) (small:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3101500000+10611*D.n3)
-  (nz:f.C0.derivative≠0)
-  (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
-  (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative)
-  (wz:f.Δ*f.C0*f.W=C f.γ*D.gj 2*loc (low D)*loc (off S)*f.Z0*f.C0.derivative):
-  False:=by
- apply f.endDeg nz hk wz small
- let s:=(((delta S).map i).roots.toFinset ∪ ((loc (off S)).map i).roots.toFinset) ∪ ((loc (Frame.triple49 D)).map i).roots.toFinset
- have h:=Finset.sum_le_sum (s:=s) (fun x _=> f.endLocal i x nz hk kc)
- simp only[Finset.sum_add_distrib,←Finset.mul_sum] at h
- rw[vFull i (delta S) s (Finset.subset_union_left.trans Finset.subset_union_left),
-   vFull i (loc (off S)) s (Finset.subset_union_right.trans Finset.subset_union_left),
-   vFull i (loc (Frame.triple49 D)) s Finset.subset_union_right,Frame.triple_degree49] at h
+omit f in
+/-- Once the two products involving K0 are known, every reduced pole
+    away from the evaluation set must be a zero of C0 or E. -/
+private theorem poleSupport65 {K₀:Type*} [Field K₀] [CharP K₀ 2]
+    (a E H J M c:K₀[X]) (μ:K₀) (an:a≠0)
+    (hc:a∣H*c) (sq:C μ*a*E=H^2+M*J^2) (js:J^2=(a*E).derivative) :
+    denominator a∣M*c*E:=by
+ have dv:a∣M*J^2*c:=by
+  rw[show M*J^2=C μ*a*E-H^2 by rw[sq,add_sub_cancel_left],sub_mul,pow_two,mul_assoc H H]
+  exact dvd_sub (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_left _ _) _) _)
+    (dvd_mul_of_dvd_right hc _)
+ rw[js,derivative_mul] at dv
+ have dn:a∣a.derivative*(M*c*E):=by
+  rw[show a.derivative*(M*c*E)=M*(a.derivative*E+a*E.derivative)*c-a*(M*c*E.derivative) by ring]
+  exact dvd_sub dv (dvd_mul_right _ _)
+ obtain ⟨r,hr⟩:=dn
+ obtain ⟨_,rel⟩:=denominator_nonzero_and_relation a an
+ apply (reduced_coprime a an).dvd_of_dvd_mul_left
+ refine ⟨r,?_⟩
+ apply mul_left_cancel₀ an
+ linear_combination denominator a*hr-(M*c*E)*rel
+
+private theorem poleBound65 (i:K →+* F)
+    (dv:denominator (D.gj 2)∣Ndom*f.C0*f.E):
+    (denominator (D.gj 2)).natDegree≤
+      (tags47 D).card+(loc (low D)).natDegree+f.C0.natDegree+f.E.natDegree:=by
+ let a:=D.gj 2
+ let b:=denominator a
+ have bn:b≠0:=(denominator_nonzero_and_relation a D.g2_ne_zero).1
+ have ba:b∣a:=by
+  obtain ⟨g,_,_,hg⟩:=denominator_factor a D.g2_ne_zero
+  exact ⟨g,by rw[mul_comm];exact hg.symm⟩
+ let s:=(b.map i).roots.toFinset
+ have localBound (x:F) (_:x∈s) :
+    v4 i x b ≤ (if x∈marked47 i D then 1 else 0:ℤ) + v4 i x (loc (low D)) +
+      v4 i x f.C0 + v4 i x f.E:=by
+  have bl:=vdvd i x (mul_ne_zero (mul_ne_zero ndomN f.cn) f.en) dv
+  rw[vmul i x (mul_ne_zero ndomN f.cn) f.en,vmul i x ndomN f.cn] at bl
+  have ap:=vdvd i x D.g2_ne_zero ba
+  have np:=vnode i x
+  have el:=vnn i x f.E
+  have cl:=vnn i x f.C0
+  have ll:=vnn i x (loc (low D))
+  change v4 i x b≤_ at bl ap
+  split
+  ·omega
+  ·rename_i miss
+   by_contra! high
+   exact miss (marked_site i x (by omega) (by omega) (by omega))
  have ms:(∑ x∈s,(if x∈marked47 i D then 1 else 0:ℤ))≤(tags47 D).card:=by
   rw[← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
   have ss:(s.filter fun x=> x∈marked47 i D) ⊆ marked47 i D:=fun _ hx=> (Finset.mem_filter.mp hx).2
   have sc:=Finset.card_le_card ss
-  have mc:(marked47 i D).card≤(tags47 D).card:=by
-   unfold marked47
-   exact Finset.card_image_le
+  have mc:(marked47 i D).card≤(tags47 D).card:=Finset.card_image_le
   omega
- have a:=vSum i f.Z0 s
- have b:=vSum i f.E s
+ have h:=Finset.sum_le_sum localBound
+ simp only [Finset.sum_add_distrib,vFull i b s (Finset.Subset.refl _)] at h
  have l:=vSum i (loc (low D)) s
- have c:=vSum i f.C0.derivative s
+ have c:=vSum i f.C0 s
+ have e:=vSum i f.E s
+ change b.natDegree≤_
  omega
+
+omit f in
+private theorem charge65 {t l v d u T e c s τ:ℤ}
+  (cap:Caps t l v d u T e)
+  (cd:c+d+2*u+T+5≤2*t+2*l)
+  (bound:τ≤s+l+c+e)
+  (small:9589*t+12849*l+1114*s≤3119140000+10611*v)
+  (unpaid:1000000*t+1208279*l-1107703*v-74453*τ+33295*(s-v)<288668000000):False:=by
+ rcases cap with ⟨_,l0,v0,_,_,_,hi,_,syz,raw⟩
+ linarith only [l0,v0,hi,syz,raw,cd,bound,small,unpaid]
+
+theorem endContradiction65 (i:K →+* F)
+    (small:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3119140000+10611*D.n3)
+    (unpaid:1000000*(cost D:ℤ)+1208279*((D.n0:ℤ)+D.n1)-1107703*D.n3-
+      74453*((denominator (D.gj 2)).natDegree:ℤ)+33295*(((tags47 D).card:ℤ)-D.n3)<288668000000)
+    (nz:f.C0.derivative≠0):False:=by
+ have hc:D.gj 2 ∣ f.H*f.C0:=by
+  refine ⟨loc (off S)^2*f.Δ*loc (low D)*f.B*f.C0.derivative,?_⟩
+  apply mul_left_cancel₀ f.γn
+  rw[←mul_assoc (C f.γ) f.H,f.HK nz,←f.dd]
+  linear_combination (loc (off S))^2*f.Δ*(f.KC nz)
+ have dv:=poleSupport65 _ _ _ _ _ _ _ D.g2_ne_zero hc f.Hsq f.js
+ have upper:=f.poleBound65 i dv
+ have cd:=f.cd
+ have l:(loc (low D)).natDegree=D.n0+D.n1:=by rw[loc_deg,low_card]
+ apply charge65 (c:=(f.C0.natDegree:ℤ)) (s:=((tags47 D).card:ℤ))
+   (τ:=((denominator (D.gj 2)).natDegree:ℤ)) f.cap
+ ·exact_mod_cast cd
+ ·exact_mod_cast upper
+ ·rw[l];exact_mod_cast small
+ ·rw[l];push_cast;exact unpaid
 end Twin
 end
 section
 open B6407NativeLabelAssembly
 theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
-  (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f<241200):
-  (tags47 d.D).card≤241199:=by
+  (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f<248400):
+  (tags47 d.D).card≤248399:=by
  have sub:tags47 d.D ⊆ B6407LabelAlphabet.exceptions f ∪ B6407LabelAlphabet.forced f:=by
   intro i hi
   obtain ⟨hb,ha⟩:=(Finset.mem_filter.mp hi).2
@@ -72,7 +140,7 @@ theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁
  unfold B6407LabelAlphabet.charge at charge
  omega
 theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
-  (sh:cost D+2*(D.n0+D.n1)<502501)
+  (sh:cost D+2*(D.n0+D.n1)<506021)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   op (D.gj 2) κ (Ndom*D.gj 0)=0:=by
  by_contra hn
@@ -97,7 +165,7 @@ theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
  norm_num[wY] at *
  omega
 theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
-  (sh:cost D+2*(D.n0+D.n1)<502501)
+  (sh:cost D+2*(D.n0+D.n1)<506021)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   OpSite S κ=0:=by
  unfold OpSite
@@ -105,9 +173,9 @@ theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
   op_mul_flat _ _ _ _ (derivative_square _) (by rw[hasse2_square,derivative_comp_square];simp),
   middle_zero_op D κ mid sh mh kd,mul_zero]
 theorem op_zero_p0 (cross:ShortCross64 D) (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤309965000+1210*D.n3)
-  (sh63:1000*cost D+1276*(D.n0+D.n1)≤310254000+1186*D.n3)
-  (plane:cost D+2*(D.n0+D.n1)<502501) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤303235000+1095*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤311143000+1210*D.n3)
+  (sh63:1000*cost D+1276*(D.n0+D.n1)≤311425000+1186*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<506021) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤304817000+1095*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   OpSite S κ=0:=by
  by_cases mid:D.gj 1=0
@@ -149,15 +217,16 @@ open B6407NativeLabelAssembly
 open B6407GateOrdinary (count)
 attribute [local irreducible] Ndom
 section
-theorem Twin.deriv_zero {S:KerD45Syzygy D} (f:Twin S) (small:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3101500000+10611*D.n3):
+theorem Twin.deriv_zero {S:KerD45Syzygy D} (f:Twin S) (small:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3119140000+10611*D.n3)
+  (unpaid:1000000*(cost D:ℤ)+1208279*((D.n0:ℤ)+D.n1)-1107703*D.n3-
+      74453*((denominator (D.gj 2)).natDegree:ℤ)+33295*(((tags47 D).card:ℤ)-D.n3)<288668000000):
   f.C0.derivative=0:=by
  by_contra nz
- exact f.endContradiction (algebraMap K (AlgebraicClosure K)) small nz
-  (f.HK nz) (f.KC nz) (f.WZ nz)
+ exact f.endContradiction65 (algebraMap K (AlgebraicClosure K)) small unpaid nz
 theorem form47 (D:KerD45Data) (cross:ShortCross64 D)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤309965000+1210*D.n3)
-  (sh63:1000*cost D+1276*(D.n0+D.n1)≤310254000+1186*D.n3)
-  (plane:cost D+2*(D.n0+D.n1)<502501) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤303235000+1095*D.n3):
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤311143000+1210*D.n3)
+  (sh63:1000*cost D+1276*(D.n0+D.n1)≤311425000+1186*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<506021) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤304817000+1095*D.n3):
   FourthForm47 D:=by
  intro S
  by_cases gate:FourthGate47 S
@@ -211,12 +280,12 @@ theorem tags_tight48 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u�
  change (tags47 d.D).card≤(B6407LabelAlphabet.exceptions f).card+count f.k 3 at this
  omega
 theorem native47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
-  (charge:B6407LabelAlphabet.charge f<241200)
-  (short:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤309965000+1210*count f.k 3)
-  (short63:1000*(f.WF-5242874)+1276*(2*count f.k 0+count f.k 1)≤310254000+1186*count f.k 3)
-  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500)
+  (charge:B6407LabelAlphabet.charge f<248400)
+  (short:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤311143000+1210*count f.k 3)
+  (short63:1000*(f.WF-5242874)+1276*(2*count f.k 0+count f.k 1)≤311425000+1186*count f.k 3)
+  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
   (save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-   952*(f.WF-5242874)+1268*(count f.k 0+count f.k 1)+86*(exceptionalCount f+count f.k 3)≤303235000+1095*count f.k 3)
+   952*(f.WF-5242874)+1268*(count f.k 0+count f.k 1)+86*(exceptionalCount f+count f.k 3)≤304817000+1095*count f.k 3)
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
   (cap: ∀ i,d.D.k i≤3) (cross:ShortCross64 d.D):FourthForm47 d.D:=by
  have hc: ∀i,f.k i≤3:=fun i=> d.orders ▸ cap i

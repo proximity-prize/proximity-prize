@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.P64GSGeneric
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
+set_option linter.all false
 
 
 set_option Elab.async false

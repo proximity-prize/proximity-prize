@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushSignal51
+set_option linter.all false
 
 
 

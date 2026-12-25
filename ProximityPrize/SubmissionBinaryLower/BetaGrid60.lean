@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BetaPolar63
 import ProximityPrize.SubmissionBinaryLower.BetaRaw60
 import ProximityPrize.SubmissionBinaryLower.BetaInfinity48
+set_option linter.all false
 
 
 set_option Elab.async false

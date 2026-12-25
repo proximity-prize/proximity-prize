@@ -1,8 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.FreshA6464
+import ProximityPrize.SubmissionBinaryLower.LocalA64At1024x65
+import ProximityPrize.SubmissionBinaryLower.LocalA64At128x65
+import ProximityPrize.SubmissionBinaryLower.LocalA64At2048x65
+import ProximityPrize.SubmissionBinaryLower.LocalA64At256x65
+import ProximityPrize.SubmissionBinaryLower.LocalA64At512x65
+import ProximityPrize.SubmissionBinaryLower.LocalA64At64x65
 import ProximityPrize.SubmissionBinaryLower.PointA6463
 import ProximityPrize.SubmissionBinaryLower.PriceSiteExtra61
 import ProximityPrize.SubmissionBinaryLower.PriceSiteA64y60
 import ProximityPrize.SubmissionBinaryLower.Price60
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -10,7 +17,7 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 7200
 theorem activeA64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<277380000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
+ (fit65:Fits60 x z) (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<278300000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
  (w:Witness53 .a P db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
@@ -35,46 +42,59 @@ theorem activeA64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
   have fresh2:=prices ⟨18568269,17508275,-16443695,5063789,8523645,-7329507,0,0,5088514,3612093,247198,3526531,-8030294,2462300,406732,82571,410380⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact freshA64_2_64 hp⟩
   norm_num[Line53.total,Line53.offset] at fresh2
   constructor
-  ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p15,b.p17,b.cor,b.op3,b.op1,b.tn,b.un,b.sn,b.ht,b.ha,b.hb,pp,mn,band.cc,p1,fee]
-  ·linarith only[b.hz,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,b.s,b.op3,b.op1,b.dn,b.tn,b.un,pp,mn,band.cc,p1,fee]
+  ·linarith only[b.n0,b.n1,b.p8,b.p10,b.p15,b.p16,b.op1,b.tn,b.un,b.sn,b.ht,b.ha,b.ixn,b.r0,b.r6,fit65.high,fit65.variation,pp,mn,band.cc,p1,fee]
+  ·linarith only[b.hz,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.cor,b.op1,b.ixn,b.r6,fit65.low,ri]
   ·intro db0 dt0 du0 ix0
-   linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,b.op1,b.bn,b.dn,b.tn,b.un,pp,mn,band.cap,band.cc,band.xx,p2,p3,low,new0,fresh2,fee]
+   linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.low,fit65.range,pp,mn,band.cap,band.cc,band.xx,p2,p3,new0,fresh2,fee]
   intro j l g jn jt jo ln lm gn gm failure
   refine ⟨?_,?_,?_⟩
   ·have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
    rcases levels with heq|heq|heq|heq|heq|heq
    ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
+    have locpi0:=prices ⟨18650133,17480972,-16417866,4930079,8636101,8635801,0,0,5406240,50,246812,3655024,-8176213,2601200,398850,25955,433533⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalA64At64x65_0⟩
+    norm_num[Line53.total,Line53.offset] at locpi0
+    have locpi1:=prices ⟨1452297203,1754129611,-1647478201,510369286,850900773,-1361263040,-12191001,0,554642103,2199970842,24766195,139784649,-806519407,266238200,35239227,0,44371367⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalA64At64x65_1⟩
+    norm_num[Line53.total,Line53.offset] at locpi1
     rcases band.layer64 heq with layer|layer|layer
-    ·linarith only[b.n1,b.p10,b.p15,b.p17,b.op1,b.dn,b.sn,b.ht,b.ha,b.ixn,b.r4,u0,pp,mn,band.cap,band.cc,band.xx,p2,fresh2,jn,jt,lm,gn,failure,fee,layer]
-    ·linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.op1,b.bn,b.dn,b.tn,b.un,b.sn,b.ht,b.ha,b.hb,b.hm,b.ixn,b.r0,b.r4,b.r6,u0,low,crs3,ri,le,pp,mn,band.cc,band.xx,band.mn,band.cap,p1,p2,p3,new0,fresh0,fresh1,fresh2,jn,jt,jo,ln,lm,gn,gm,failure,fee,hpp,layer]
-    ·linarith only[b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.tn,b.un,b.sn,b.ht,b.ha,b.r4,b.r6,u0,pp,mn,band.cc,band.xx,p2,fresh1,fresh2,jn,lm,gn,failure,fee,layer]
+    ·linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,pp,mn,band.cap,band.cc,band.xx,p2,jn,lm,gn,failure,fee,locpi0,layer]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.un,b.ht,b.r0,b.r4,b.r6,fit65.variation,mn,band.cap,band.cc,band.xx,p1,fresh0,jt,jo,lm,gn,failure,fee,hpp,layer]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p15,b.p17,b.op1,b.tn,b.sn,b.ht,b.hb,b.ixn,b.r0,u0,pp,mn,band.cc,band.xx,p2,fresh1,jn,lm,gn,failure,fee,locpi1,layer]
    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
+    have locpi0:=prices ⟨1856333212,1750982119,-1644500558,507145820,851673963,-1358812763,0,0,479419312,10,24721644,351891787,-798233262,233610604,42686987,14497267,38933434⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalA64At128x65_0⟩
+    norm_num[Line53.total,Line53.offset] at locpi0
+    have locpi1:=prices ⟨1861387531,1714236277,-1642905854,498890462,858617053,-1357500495,0,0,499773498,1642935864,24697785,359825042,-807726815,242416276,42570387,10479192,40401046⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalA64At128x65_1⟩
+    norm_num[Line53.total,Line53.offset] at locpi1
     rcases band.p128 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2,i3⟩|i0
-    ·linarith only[b.n1,b.p9,b.p10,b.p14,b.p15,b.p17,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,u0,band.cap,p2,fresh2,jn,lm,gn,failure,fee,hpp,i0,i3,i4]
-    ·linarith only[b.n1,b.p9,b.p10,b.p14,b.p15,b.p17,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,u0,band.xx,p2,fresh2,jn,lm,gn,failure,fee,hpp,i0,i1,i3]
-    ·linarith only[b.n1,b.p8,b.p9,b.p15,b.p17,b.op1,b.dn,b.tn,b.sn,b.ht,b.hb,b.ixn,b.r0,u0,band.cc,band.xx,band.mn,p2,fresh2,jn,lm,gn,failure,fee,hpp,i0,i1]
-    ·linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,fresh1,fresh2,jn,lm,gn,failure,fee,hpp,i2]
-    ·linarith only[b.n1,b.p9,b.p10,b.p14,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,band.cc,band.xx,p2,fresh1,jn,lm,gn,failure,fee,hpp,i0,i2]
-    ·linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,fresh1,jn,lm,gn,failure,fee,hpp,fine,i0]
+    ·linarith only[b.hz,b.n1,b.p8,b.p11,b.p14,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ha,b.hb,b.ixn,b.r6,u0,band.cap,p2,jn,lm,gn,failure,fee,hpp,locpi1,i0,i3,i4]
+    ·linarith only[b.hz,b.n1,b.p8,b.p11,b.p14,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ha,b.hb,b.ixn,b.r6,u0,band.xx,p2,jn,lm,gn,failure,fee,hpp,locpi1,i0,i1,i3]
+    ·linarith only[b.hz,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ha,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,lm,gn,failure,fee,hpp,locpi1,i0,i1]
+    ·linarith only[b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.hb,b.r4,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,lm,gn,failure,fee,hpp,locpi1,i1,i2]
+    ·linarith only[b.n1,b.p9,b.p10,b.p14,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.r0,b.r4,b.r6,u0,band.cc,band.xx,p2,jn,lm,gn,failure,fee,hpp,locpi1,i1,i2]
+    ·linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,lm,gn,failure,fee,hpp,fine,locpi0,i0]
    ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
-    rcases band.p256 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2⟩|i0
-    ·linarith only[b.n1,b.p9,b.p10,b.p14,b.p15,b.p17,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,u0,p2,fresh2,jn,lm,gn,failure,fee,hpp,i0,i1,i3,i4]
-    ·linarith only[b.n1,b.p9,b.p10,b.p14,b.p15,b.p17,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,u0,band.xx,p2,fresh1,jn,lm,gn,failure,fee,hpp,i0,i1,i3]
-    ·linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.hb,b.r0,b.r4,b.r6,u0,band.cc,band.xx,band.mn,p2,fresh1,jn,lm,gn,failure,fee,hpp,i0,i1]
-    ·linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,fresh1,jn,lm,gn,failure,fee,hpp,i0,i2]
-    ·linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,fresh1,jn,lm,gn,failure,fee,hpp,i0,i2]
-    ·linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,fresh1,jn,lm,gn,failure,fee,hpp,i0,i2]
-    ·linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.bn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,fresh1,jn,lm,gn,failure,fee,hpp,fine,i0]
+    have fine256:=band.fine256 (by omega)
+    have locpi0:=prices ⟨18615896,15706420,-16428668,4985999,8589070,-13574469,0,0,4640071,50,246974,3601286,-8033214,2269730,456859,177168,378288⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalA64At256x65_0⟩
+    norm_num[Line53.total,Line53.offset] at locpi0
+    linarith only[b.n1,b.p14,b.p15,b.p17,b.op1,b.tn,b.un,b.sn,b.ht,b.ha,b.hb,b.ixn,b.r4,u0,band.cap,band.cc,band.xx,band.mn,p2,jn,lm,gn,failure,fee,hpp,locpi0]
    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
-    linarith only[b.n1,b.p9,b.p10,b.p15,b.p17,b.op1,b.bn,b.tn,b.sn,b.ht,b.ha,b.hm,u0,band.cc,band.xx,band.mn,p2,fresh1,fresh2,jn,lm,gn,failure,fee,hpp,fine]
+    have fine256:=band.fine256 (by omega)
+    have locpi0:=prices ⟨1862931600,1748791500,-1642443400,496408000,860750500,-1357098500,0,0,454013300,5000,24691005,362235100,-803183250,222827600,46243500,20390300,37136300⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalA64At512x65_0⟩
+    norm_num[Line53.total,Line53.offset] at locpi0
+    linarith only[b.n1,b.p14,b.p15,b.p17,b.op1,b.tn,b.un,b.sn,b.ht,b.ha,b.hb,b.ixn,b.r4,u0,band.cap,band.cc,band.xx,band.mn,p2,jn,lm,gn,failure,fee,hpp,locpi0]
    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
-    linarith only[b.n1,b.p9,b.p10,b.p15,b.p17,b.op1,b.bn,b.tn,b.sn,b.ht,b.ha,b.hm,u0,band.cc,band.xx,band.mn,p2,fresh1,fresh2,jn,lm,gn,failure,fee,hpp,fine]
+    have fine256:=band.fine256 (by omega)
+    have locpi0:=prices ⟨18639843,17484404,-16421113,4946886,8621966,-13568252,0,0,4505203,50,246860,3638874,-8037976,2213976,464825,214595,368996⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalA64At1024x65_0⟩
+    norm_num[Line53.total,Line53.offset] at locpi0
+    linarith only[b.n1,b.p14,b.p15,b.p17,b.op1,b.tn,b.un,b.sn,b.ht,b.ha,b.hb,b.ixn,b.r4,u0,band.cap,band.cc,band.xx,band.mn,p2,jn,lm,gn,failure,fee,hpp,locpi0]
    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
-    linarith only[b.n1,b.p9,b.p10,b.p15,b.p17,b.op1,b.bn,b.tn,b.sn,b.ht,b.ha,b.hm,u0,band.cc,band.xx,band.mn,p2,fresh1,fresh2,jn,lm,gn,failure,fee,hpp,fine]
-  ·linarith only[b.p9,b.p15,b.p16,b.op1,b.bn,b.tn,b.un,b.sn,b.ht,b.ha,b.hb,b.r0,b.r4,b.r6,pp,mn,band.cap,band.cc,band.xx,p2,low,fresh0,jt,ln,lm,gn,failure,fee]
-  ·linarith only[b.n1,b.p15,b.p16,b.op1,b.bn,b.un,b.sn,b.ht,b.ha,b.hb,b.ixn,b.r0,b.r4,b.r6,pp,mn,band.cap,band.cc,band.xx,p2,fresh0,jt,jo,ln,lm,gn,failure,fee]
+    have fine256:=band.fine256 (by omega)
+    have locpi0:=prices ⟨1864460724,1748271510,-1641936221,493870932,862838681,-1356702593,0,0,447693488,10,24683277,364648723,-804163387,2883519037,46960473,21971481,36694337⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact cLocalA64At2048x65_0 (by omega)⟩
+    norm_num[Line53.total,Line53.offset] at locpi0
+    linarith only[b.n1,b.p9,b.p10,b.p15,b.p16,b.op1,b.dn,b.tn,b.sn,b.ht,b.ha,b.hm,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,fresh1,jn,lm,gn,failure,fee,hpp,fine256,locpi0]
+  ·linarith only[b.p15,b.p16,b.op1,b.tn,b.un,b.sn,b.ha,b.hb,b.hm,b.r0,b.r4,b.r6,fit65.low,fit65.range,pp,mn,band.cap,band.cc,band.xx,p2,new0,fresh0,jt,ln,lm,gn,failure,fee]
+  ·linarith only[b.n1,b.p15,b.p16,b.op1,b.bn,b.un,b.sn,b.ht,b.ha,b.hb,b.hm,b.ixn,b.r0,b.r6,fit65.variation,pp,mn,band.cap,band.cc,p2,jt,jo,ln,lm,gn,failure,fee]

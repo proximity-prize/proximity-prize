@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BlendDouble63
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxReflectSky51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxSceneLoad51
+set_option linter.all false
 
 
 set_option Elab.async false

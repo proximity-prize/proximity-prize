@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.G48Move
 import ProximityPrize.SubmissionBinaryLower.Strong53
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -26,15 +27,15 @@ structure Base53 (x:ℕ→ℚ) (z ee db dt du ix sl back:ℚ):Prop where
  p17:x 8+(x 15-2*x 19)+4*(x 10+x 14-(524288+(x 18-x 19)/2))+2097176≤9*x 1
  odd:2*x 18+1≤x 15
  s:4*x 6-2*x 5-3*x 4≤x 10+x 14-(524288+(x 18-x 19)/2)
- short39:1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6
+ short39:1000*x 1+1310*(2*x 4+x 5)≤312014000+1197*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤314300000+1145*x 6
  cor:524288+(x 18-x 19)/2+2*(x 15-2*x 19)≤x 10/2+(x 17+x 15-x 19)+x 14+2*x 6+2*(x 4+x 5)
- op3:(1000000*x 1+2436490*x 4+1218181*x 5-1087331*x 6-67688*z)/1000000<290397
- op2:(1000000*x 1+2490636*x 4+1245221*x 5-1108016*x 6-63613*z)/1000000<292469
- op1:(1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000<285609
+ op3:(1000000*x 1+2436490*x 4+1218181*x 5-1087331*x 6-67688*z)/1000000<291672
+ op2:(1000000*x 1+2490636*x 4+1245221*x 5-1108016*x 6-63613*z)/1000000<293800
+ op1:(1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000<286766
  bn:0≤back
  en:0≤ee
- tail:1000000*x 1+2416768*x 4+1208279*x 5-1107703*x 6-74453*z+33295*ee<287500000000
+ tail:1000000*x 1+2416768*x 4+1208279*x 5-1107703*x 6-74453*z+33295*ee<288668000000
  dn:0≤db
  tn:0≤dt
  un:0≤du
@@ -77,7 +78,7 @@ inductive Miss53 (x:ℕ→ℚ) (db dt du ix back:ℚ):Prop where
    8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)):Miss53 x db dt du ix back
 variable {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
 theorem Move48.base53 (m:Move48 x z ee db dt du ix sl back):Base53 x z ee db dt du ix sl back:=by
- obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
+ obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn⟩:=m
  have disj:=roof.cut base.row
  obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof
  obtain ⟨row,hz,short39,tight42,cor,op1,op2,op3⟩:=base
@@ -100,7 +101,7 @@ theorem Move48.base53 (m:Move48 x z ee db dt du ix sl back):Base53 x z ee db dt 
  unfold terminalSmall.Predicate17 at p17
  unfold sRow qDegree at s
  unfold wall1Correction qDegree uDegree yDegree at cor
- refine ⟨hz,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,by linarith only[p16],p17,odd,s,short39,tight42,cor,op3,op2,op1,bn,en,tail,dn,tn,un,sn,si,ht,ha,hb,hm,ixn,r0,r1,r2,r3,r4,r5,?_,?_⟩
+ refine ⟨hz,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,by linarith only[p16],p17,odd,s,(by linarith only[short39]),(by linarith only[tight42]),cor,(by linarith only[op3]),(by linarith only[op2]),(by linarith only[op1]),bn,en,tail,dn,tn,un,sn,si,ht,ha,hb,hm,ixn,r0,r1,r2,r3,r4,r5,?_,?_⟩
  ·rcases disj with cc|⟨c1,c2,c3⟩
   ·linarith only[p13,p15,sn,ha,hb,cc]
   unfold terminalSmall.Predicate33 at c1
@@ -114,11 +115,11 @@ theorem Move48.base53 (m:Move48 x z ee db dt du ix sl back):Base53 x z ee db dt 
 end
 section
 structure Price60 (t n m v db dt du ix back:ℚ):Prop where
- span:3*(db+dt+ix)+2*(n+dt)≤27000
- few:n≤10000
- unit:db=0→dt=0→du=0→ix=0→336484128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v≤0
+ span:3*(db+dt+ix)+2*(n+dt)≤29840
+ few:n≤15000
+ unit:db=0→dt=0→du=0→ix=0→337780128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v≤0
  work:∀j l g:ℚ,0≤ j → j≤dt → j≤m → 0≤ l → l≤n → 0≤ g → g≤db→
-   -335684128000+1100000*t+20000*back+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1364082866475392-4398268400*t-80038480*back-4242926921*n-5673945640*m+5315269879*v-3379257800*db-1284463680*dt+4478306880*du-6403078400*ix-17925472081*j-10000000000*l+4800000000*g<0 ∧
-   -1744237133524608+3601731600*t-80038480*back+9757073079*n+34526054360*m+12915269879*v-3379257800*db-6883309280*dt-3521693120*du+8003848000*ix-10525472081*j≤0 ∧
-   -439717600000+900000*t-20000*back+1100000*n+3550250*m+8200000*v-2000000*db-1720000*dt-880000*du+2000000*ix-2580250*j≤0
+   -336980128000+1100000*t+20000*back+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1369267122475392-4398268400*t-80038480*back-4242926921*n-5673945640*m+5315269879*v-3379257800*db-1284463680*dt+4478306880*du-6403078400*ix-17925472081*j-10000000000*l+4800000000*g<0 ∧
+   -1735212877524608+3601731600*t-80038480*back+9757073079*n+34526054360*m+12915269879*v-3379257800*db-6883309280*dt-3521693120*du+8003848000*ix-10525472081*j≤0 ∧
+   -449717600000+900000*t-20000*back+1100000*n+3550250*m+8200000*v-2000000*db-1720000*dt-880000*du+2000000*ix-2580250*j≤0

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.InfLedger51
+set_option linter.all false
 
 
 
@@ -12,31 +13,35 @@ theorem toll50 (t n m v e b u z i a J:ℤ)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
   (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
+  (width65:1000*t+1289*(2*n+m)≤311143000+1210*v)
   (big:2097163+11*v≤ 7*t+8*(n+m))
-  (small:1000*t+1310*(2*n+m)≤ 310710000+1197*v)
+  (small:1000*t+1310*(2*n+m)≤ 312014000+1197*v)
   (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m))
   (τ c:ℤ) (de:τ+4*z+4*i+a≤t) (ec:e≤c)
-  (ct:n+m+v≤64077) (mu:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<283509000000)
-  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<287604000000)
-  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<287500000000):
-  z≤3600 ∧ (∀B:ℤ,0≤ B →
-   31014121000000+121333500*v≤100000000*t+140534000*n+129877100*m+410347000*z+
-    176830000*i+81673*B → 352*(n+m+v+e)≤352*290000+B+8800*z) ∧
+  (mp:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<284611000000)
+  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<288776000000)
+  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<288668000000):
+  z≤4000 ∧ (∀B:ℤ,0≤ B →
+   31133950000000+121333500*v≤100000000*t+140534000*n+129877100*m+410347000*z+
+    176830000*i+81673*B → 356*(n+m+v+e)≤356*302000+B+8800*z) ∧
   (8800*z≤36500000 ∨
-   2200*(t+4*n+2*m)+8800*z≤2200*(239040+2*v)+196000000) ∧
-  31014121000000+121333500*v+3042058411+453633968*b+1+81673*(8800*z) ≤
+   2200*(t+4*n+2*m)+8800*z≤2200*(238560+2*v)+198200000) ∧
+  31133950000000+121333500*v+3500000000+437000000*b+1+81673*(8800*z) ≤
    100000000*t+140534000*n+129877100*m+148449000*z+81673*36500000 ∧
-  9176*1477780+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+7500*b+
+  9176*1477620+356*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+7250*b+
    2200*(4194300+t)≤24380000000 ∧
-  9176*1477780+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+7500*b+
+  9176*1477620+356*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+7250*b+
    2200*(4194300+t)+5000*(n+m+v)≤24580000000+5000*13000 ∧
-  9176*1477780+352*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+7500*b+
-   2200*(4194300+t)+15776*(n+m+v)≤24822000000+15776*13000:=by
+  (820250000*n+5100000000000+2580250000*J≤
+    330408028000000-1100000000*t-3050000000*n-1420000000*m+1329750000*v+
+    7000000*(n+m+v)+8000000000*b+9500000000*z+8400000000*i+1100000000*u+8100000000*(1441+n+J) →
+  9176*1477620+356*(2097152-n-m-v-e)+2300*v+10346*J-1+8800*z+6224*n+7250*b+
+   2200*(4194300+t)+15776*(n+m+v)≤24882000000+15776*13000):=by
  refine ⟨by linarith,?_,?_,?_,?_,?_,?_⟩
  ·intro B bp hp
   linarith
  ·exact .inl (by linarith)
- all_goals linarith
+ all_goals first | linarith | intro h;linarith
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.AbForce48
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -181,31 +186,37 @@ open B6407Prefix.Sphere47 Family47.LinearJet.Pencil.Reduced.Roof47
 open AlphaTerminalLog6430
 open B6407H16Total (nativeExceptional)
 open B6430StrongFourthGates.Motion48 (Pressure)
-theorem limits49 (t n m v e b u z i a J:ℤ)
-  (width:1000*t+1289*(2*n+m)≤309965000+1210*v) (ct:n+m+v≤64077)
+theorem limits49 (t n m v e b u z i a J τ c:ℤ)
+  (width:1000*t+1289*(2*n+m)≤311143000+1210*v) (ct:n+m+v≤71357)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
   (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
   (big:2097163+11*v≤ 7*t+8*(n+m))
-  (small:1000*t+1310*(2*n+m)≤ 310710000+1197*v)
-  (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m)):
-  n+m+v≤64077∧3*(b+z+i)+2*(n+z)≤22120∧100*b+150*z≤605000∧n+z≤7226:=by
+  (small:1000*t+1310*(2*n+m)≤ 312014000+1197*v)
+  (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m))
+  (de:τ+4*z+4*i+a≤t) (ec:e≤c)
+  (mp:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<284611000000)
+  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<288776000000)
+  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<288668000000):
+  n+m+v≤71357∧3*(b+z+i)+2*(n+z)≤22120∧100*b+150*z≤680000∧n+z≤8200:=by
  refine ⟨?_,?_,?_,?_⟩<;>linarith
 theorem active60 (unpaid:AbInput47 s) (tp:TInput47 D t)
   (r U:K[X]) (i:ℕ) (jG:Tloss47 D t≤(EuclideanDomain.gcd t (D.gj 0)).natDegree)
   (H:JetRoof48 D i)
   (cap:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1)):
-  D.n0+D.n1+D.n3≤64077 ∧
+  D.n0+D.n1+D.n3≤71357 ∧
   3*(r.natDegree+t.natDegree+i)+2*(D.n0+t.natDegree)≤22120 ∧
-  (100*r.natDegree+150*t.natDegree≤605000∧t.natDegree≤3600)∧D.n0+t.natDegree≤7226 ∧
-  Bound51 D t r.natDegree i (decide (D.W_F≤5512874)):=by
+  (100*r.natDegree+150*t.natDegree≤680000∧t.natDegree≤4000)∧D.n0+t.natDegree≤8200 ∧
+  (∀loss gap:ℕ,loss≤D.n0→
+   ¬Graph47.Ledger.shade49 D r t U i (1441+loss+Tloss47 D t) gap 510→
+   Bound51 D t r.natDegree i false):=by
+ have mp:=unpaid.mu63
  have ct:=unpaid.all60.2.1
- have mu:=unpaid.mu63
  obtain ⟨fr,_,bad,high,short,_,wd,tail⟩:=unpaid
- unfold cost wY at wd mu
+ unfold cost wY at wd mp
  have bonus:1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+
-   1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ)<287604000000:=by
+   1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ)<288776000000:=by
   by_contra! paid
   apply bad
   unfold CrossObjective6430
@@ -222,25 +233,36 @@ theorem active60 (unpaid:AbInput47 s) (tp:TInput47 D t)
  unfold cost at high short cap
  rw[show wY=1048575 from rfl] at high short lo cap
  have hi:2097163+11*(D.n3:ℤ)≤7*((D.W_F:ℤ)-5242874)+8*((D.n0:ℤ)+D.n1):=by clear * - high lo;lia
- have sh:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+D.n1)≤310710000+1197*(D.n3:ℤ):=by clear * - short lo;lia
+ have sh:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+D.n1)≤312014000+1197*(D.n3:ℤ):=by clear * - short lo;lia
  have cp:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)≤7*((D.W_F:ℤ)-5242874)-2097166+8*((D.n0:ℤ)+D.n1):=by clear * - cap lo jG;lia
- obtain ⟨_,rm,sm,few⟩:=limits49 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (nativeExceptional D) r.natDegree U.natDegree t.natDegree i (HeightSlack47 D i) (Tloss47 D t)
+ obtain ⟨_,_,a0,_,e0,_⟩:=tp.charges
+ have ht:=Family47.LinearJet.Pencil.move_core47 (D:=D) (T₀:=t) ⟨a0,e0⟩
+ have rt:=H.1
+ obtain ⟨_,rm,sm,few⟩:=limits49 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (nativeExceptional D) r.natDegree U.natDegree t.natDegree i (HeightSlack47 D i) (Tloss47 D t) (denominator (D.gj 2)).natDegree (tags47 D).card
   (by clear * - wd lo;omega) (by exact_mod_cast ct)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by exact_mod_cast jn) (by exact_mod_cast jt)
   hi sh cp
- obtain ⟨_,_,a0,_,e0,_⟩:=tp.charges
- have ht:=Family47.LinearJet.Pencil.move_core47 (D:=D) (T₀:=t) ⟨a0,e0⟩
- have rt:=H.1
+  (by clear * - ht rt;unfold HeightSlack47;lia) (by exact_mod_cast en) (by clear * - mp lo;lia) bonus tail
  obtain ⟨zt,ma,tl,ps,eff,mid,blend⟩:=toll50 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (nativeExceptional D) r.natDegree U.natDegree t.natDegree i (HeightSlack47 D i) (Tloss47 D t)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by exact_mod_cast jn) (by exact_mod_cast jt)
-  hi sh cp (denominator (D.gj 2)).natDegree (tags47 D).card
-  (by clear * - ht rt;unfold HeightSlack47;lia) (by exact_mod_cast en) (by exact_mod_cast ct) (by clear * - mu lo;lia) bonus tail
+  (by clear * - wd lo;lia) hi sh cp (denominator (D.gj 2)).natDegree (tags47 D).card
+  (by clear * - ht rt;unfold HeightSlack47;lia) (by exact_mod_cast en) (by clear * - mp lo;lia) bonus tail
  refine ⟨ct,by clear * - rm;lia,by clear * - sm zt;lia,by clear * - few;lia,?_⟩
+ -- The larger interpolation budget is only needed where the cheaper Gram bound failed.
+ intro loss gap hl unpaid65
+ have pass65 : 820250000*(D.n0:ℤ)+5100000000000+2580250000*Tloss47 D t ≤
+    330408028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*D.n0-1420000000*D.n1+1329750000*D.n3+
+    7000000*((D.n0:ℤ)+D.n1+D.n3)+8000000000*r.natDegree+9500000000*t.natDegree+
+    8400000000*i+1100000000*U.natDegree+8100000000*(1441+(D.n0:ℤ)+Tloss47 D t):=by
+  unfold Graph47.Ledger.shade49 at unpaid65
+  clear * - unpaid65 hl
+  lia
+ specialize blend pass65
  refine ⟨?_,by clear * - lo tl;lia,by clear * - lo ps;lia,by clear * - lo eff;lia,
   by clear * - lo mid;lia,by clear * - lo blend;lia⟩
  intro B o d β pass

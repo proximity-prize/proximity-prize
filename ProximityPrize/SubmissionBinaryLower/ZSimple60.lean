@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62
+set_option linter.all false
 
 set_option Elab.async false
 section
@@ -162,7 +163,7 @@ theorem make_jet60 [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   (eq:M=linear η low6+(linear η high6)^(2^8))
   (deg:M.natDegree=2097152) (dn:D≠0) (jn:J≠0)
   (mn:M≠0) (nn:μ≠0)
-  (small:B.natDegree≤370000)
+  (small:B.natDegree≤390000)
   (id:J=M*D+C μ*B) (zero: ∀ i,i<8→hasseD (2^i) J D=0):
   ∃ (S:Source F) (p g:F[X]),Split60 S η p∧g≠0 ∧
    J=g*S.J^(2^8)∧D=g*S.e^(2^8)∧S.U.natDegree+g.natDegree=B.natDegree:=by
@@ -213,7 +214,7 @@ theorem finish_jet60 [IsAlgClosed F] (price:JointPrice62 F) (η:BF64 →+* F) (M
   (hit4: ∀ x∈outside,4≤B.rootMultiplicity x)
   (bn:B≠0) (derB:D=B.derivative) (hit3: ∀ x∈triples,16≤ B.rootMultiplicity x)
   (bd:B.natDegree≤ s.card+h)
-  (small:s.card+h ≤370000)
+  (small:s.card+h ≤390000)
   (der:D.derivative=0)
   (id:J=M*D+C μ*B) (zero: ∀ i,i<8→hasseD (2^i) J D=0)
   (hit: ∀ x∈R,M.eval x=0∧B.eval x=0∧D.eval x≠0)
@@ -381,7 +382,7 @@ theorem low_price60 (a j h d r n m v u w p:ℕ)
   (der:h+m≤d+1)
   (unit:m=0→h≤1→0<j→d=0)
   (hi:p≤4∨p=8∨p=16) (div:d=0→(p=8→8∣j)∧(p=16→16∣j)) (loss:j+d≤r+p):
-  2*j+156*v≤5*a+16*n+27*m+10*h+4*r:=by
+  10*j+780*v≤23*a+80*n+137*m+50*h+20*r:=by
  have ph:p≤16:=by clear * - hi;omega
  have gap:j≤16+r:=by clear * - ph loss;omega
  by_cases big:4≤h
@@ -416,7 +417,7 @@ theorem low_price60 (a j h d r n m v u w p:ℕ)
   by_cases z:q=0
   ·clear * - vz eq z dv grad m0 loss hi d8 d16
    rcases hi with hi|hi|hi
-   ·omega
+   ·by_cases a0:a=0<;>omega
    ·have h8:=d8 hi
     omega
    ·have h16:=d16 hi
@@ -463,14 +464,14 @@ theorem small_hasse60 [IsAlgClosed F] (a M J B H W:F[X]) (μ:F) (s₀ s tr:Finse
   (slim:∀ x∉s₀,x∉s→H.rootMultiplicity x=1→0<J.rootMultiplicity x→a.rootMultiplicity x=0)
   (k:ℕ) (low:k<5) (nz:hasseD (2^k) J B.derivative≠0)
   (van:∀ i,i<k→hasseD (2^i) J B.derivative=0):
-  2*J.natDegree+156*tr.card≤5*a.natDegree+16*s₀.card+27*s.card+10*H.natDegree+
-    4*(hasseD (2^k) J B.derivative).natDegree:=by
+  10*J.natDegree+780*tr.card≤23*a.natDegree+80*s₀.card+137*s.card+50*H.natDegree+
+    20*(hasseD (2^k) J B.derivative).natDegree:=by
  let roots:=J.roots.toFinset ∪ tr
  let num (S:Finset F) (x:F):ℕ:=if x∈S then 1 else 0
  have numle (S:Finset F) (x:F):num S x≤1:=by unfold num;split<;>decide
- have pt (x:F) (_:x∈roots):2*J.rootMultiplicity x+156*num tr x≤
-    5*a.rootMultiplicity x+16*num s₀ x+27*num s x+10*H.rootMultiplicity x+
-    4*(hasseD (2^k) J B.derivative).rootMultiplicity x:=by
+ have pt (x:F) (_:x∈roots):10*J.rootMultiplicity x+780*num tr x≤
+    23*a.rootMultiplicity x+80*num s₀ x+137*num s x+50*H.rootMultiplicity x+
+    20*(hasseD (2^k) J B.derivative).rootMultiplicity x:=by
   have bv:B.rootMultiplicity x=H.rootMultiplicity x+num s x:=by
    rw[bo,rootMultiplicity_mul (mul_ne_zero hn (z43_poly_n _)),z43_poly_ord]
   have d:=der_order48 B x dn
@@ -618,7 +619,7 @@ private theorem short_order60 (M B A a n m J W r:F[X]) (μ:F) (x:F)
   (Ae:C μ*A^4=(a*n)^4*B.derivative)
   (der:M^2*(M*A).derivative=n^4*m^2*W*r)
   (grad:a^2*M^10*J=W^5*n^12*m^8)
-  (cost:ℕ) (good:cost=0∨(cost=32∧16≤B.rootMultiplicity x))
+  (cost:ℕ) (good:cost=0∨(cost=40∧16≤B.rootMultiplicity x))
   (en:(A*B).derivative≠0):
   2*a.rootMultiplicity x+J.rootMultiplicity x+cost≤5*(A*B).derivative.rootMultiplicity x:=by
  have An:A≠0:=by intro e;apply en;rw[e,zero_mul,derivative_zero]
@@ -637,7 +638,7 @@ private theorem short_order60 (M B A a n m J W r:F[X]) (μ:F) (x:F)
  rw[rootMultiplicity_mul (mul_ne_zero cn (pow_ne_zero 4 An)),rootMultiplicity_C_ne_zero _ mn,
   rootMultiplicity_pow_eq _ An,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 4 (mul_ne_zero an nn)) bn),
   rootMultiplicity_pow_eq _ (mul_ne_zero an nn),rootMultiplicity_mul (mul_ne_zero an nn)] at ao
- have pay:cost=0∨(cost=32∧15≤J.rootMultiplicity x∧15≤B.derivative.rootMultiplicity x):=by
+ have pay:cost=0∨(cost=40∧15≤J.rootMultiplicity x∧15≤B.derivative.rootMultiplicity x):=by
   rcases good with hz|⟨c,hb⟩
   ·exact .inl hz
   have b0:B≠0:=by intro e;rw[e,rootMultiplicity_zero] at hb;omega
@@ -686,18 +687,18 @@ theorem short_zero60 [IsAlgClosed F] (M B A a n m J W r:F[X]) (μ:F)
   (grad:a^2*M^10*J=W^5*n^12*m^8)
   (tr:Finset F) (hit:∀ y∈tr,16≤B.rootMultiplicity y)
   (sz:B.natDegree<M.natDegree)
-  (space:12*a.natDegree+20*n.natDegree+21*B.natDegree<4*M.natDegree+128*tr.card):
+  (space:12*a.natDegree+20*n.natDegree+21*B.natDegree<4*M.natDegree+160*tr.card):
   M^2*A*J=B*(n^4*m^2*W*r):=by
  have flat:(A*B).derivative=0:=by
   by_contra en
   let s:=a.roots.toFinset ∪ J.roots.toFinset ∪ tr
   have hv (x:F) (_:x∈s):=short_order60 M B A a n m J W r μ x mn md je jn wn M0 an nn mm (simple x) Ae der grad
-    (if x∈tr then 32 else 0) (by
+    (if x∈tr then 40 else 0) (by
      split
      ·exact .inr ⟨rfl,hit x (by assumption)⟩
      ·exact .inl rfl) en
   have cost:=Finset.sum_le_sum hv
-  have sum:(∑ x∈s,if x∈tr then (32:ℕ) else 0)=tr.card*32:=by
+  have sum:(∑ x∈s,if x∈tr then (40:ℕ) else 0)=tr.card*40:=by
    rw[←Finset.sum_filter,Finset.sum_const,smul_eq_mul]
    have f:s.filter (fun x=>x∈tr)=tr:=by ext;simp[s];tauto
    rw[f]
@@ -789,7 +790,7 @@ theorem simple60 [IsAlgClosed F] (a c W M P V u l n m H d v:F[X]) (μ:F) (x:F)
   (vp:V=a*l+c*u) (ud:u.derivative=0) (ld:l.derivative=0)
   (tr:Finset F) (hit:∀ y∈tr,16≤(H*m).rootMultiplicity y)
   (sz:(H*m).natDegree<M.natDegree)
-  (space:12*a.natDegree+20*n.natDegree+21*(H*m).natDegree<4*M.natDegree+128*tr.card)
+  (space:12*a.natDegree+20*n.natDegree+21*(H*m).natDegree<4*M.natDegree+160*tr.card)
   (mp:M.rootMultiplicity x=1) (np:n.rootMultiplicity x=0)
   (bp:H.rootMultiplicity x+m.rootMultiplicity x=1)
   (κ:ℕ) (kt:κ+2*m.rootMultiplicity x=3)

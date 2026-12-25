@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthJetRule49
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

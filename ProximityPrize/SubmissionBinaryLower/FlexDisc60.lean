@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFan60
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertEarth51
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -21,7 +22,7 @@ variable {D:KerD45Data}
 open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
 open Darboux51.Push
 namespace Twin
-noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 31 else 35)/3
+noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 31 else 1497/50)/3
 noncomputable def extra60 (D:KerD45Data) (i:I) (q e:ℕ):ℝ:=
  if markFour51 D i∧q=1 then 22-unit60 e else 0
 variable {s:KerD45Syzygy D} (f:Twin s)

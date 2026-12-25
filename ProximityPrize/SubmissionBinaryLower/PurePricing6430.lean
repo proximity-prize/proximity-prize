@@ -1,9 +1,11 @@
+import ProximityPrize.SubmissionBinaryLower.TailFinish65
 import ProximityPrize.SubmissionBinaryLower.FirstPlaces6430
 import ProximityPrize.SubmissionBinaryLower.NativePlaceNonflatRatioCost6407
 import ProximityPrize.SubmissionBinaryLower.ScoreJoin60
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCloseCost47
 import ProximityPrize.SubmissionBinaryLower.FirstPlan60
 import ProximityPrize.SubmissionBinaryLower.GroupOfSquarePayment6430
+set_option linter.all false
 
 
 
@@ -46,7 +48,7 @@ theorem first_finite6430 {D:KerD45Data} {s:KerD45Syzygy D}
   (Cn:A.discriminant≠0) (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
   4*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
    spatialDegree A.layer.next+((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
@@ -54,17 +56,17 @@ theorem first_finite6430 {D:KerD45Data} {s:KerD45Syzygy D}
    4*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P +
     4*spatialDegree A.discriminant+17*((D.n0+D.n1:ℕ):ℤ)-16*(D.n3:ℤ) +
      ((D.gj 2).natDegree:ℤ) ∧
-  5*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
-   2*spatialDegree A.layer.next+((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
-   5*spatialDegree (planeMap q*nativeShiftedQuotient s q r) +
-   5*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P +
-    6*spatialDegree A.discriminant+22*((D.n0+D.n1:ℕ):ℤ)-(D.n1:ℤ)-20*(D.n3:ℤ) +
-     ((D.gj 2).natDegree:ℤ) ∧
+  7*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
+   4*spatialDegree A.layer.next+4*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
+   7*spatialDegree (planeMap q*nativeShiftedQuotient s q r) +
+   7*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P +
+    10*spatialDegree A.discriminant+32*((D.n0+D.n1:ℕ):ℤ)-28*(D.n3:ℤ) +
+     4*((D.gj 2).natDegree:ℤ) ∧
   4*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
    2*spatialDegree A.layer.next+((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
    4*spatialDegree (planeMap q*nativeShiftedQuotient s q r) +
    4*spatialDegree (nativeDeterminantValue p q r)+spatialDegree A.P +
-    6*spatialDegree A.discriminant+18*((D.n0+D.n1:ℕ):ℤ)-(D.n1:ℤ)-16*(D.n3:ℤ) +
+    6*spatialDegree A.discriminant+18*((D.n0+D.n1:ℕ):ℤ)-(D.n1:ℤ)-17*(D.n3:ℤ) +
      ((D.gj 2).natDegree:ℤ):=by
  let a:=planeMap (D.gj 2)
  let lead:=((D.gj 2).map jK).roots.toFinset
@@ -111,13 +113,13 @@ theorem first_finite6430 {D:KerD45Data} {s:KerD45Syzygy D}
  have h:=Finset.sum_le_sum (s:=set) (fun x _=> (row x).1)
  have h₂:=Finset.sum_le_sum (s:=set) (fun x _=> (row x).2.1)
  have h₃:=Finset.sum_le_sum (s:=set) (fun x _=> (row x).2.2)
- change (∑ x∈set,(-5*ord x (ext u)+2*ord x (ext A.layer.next)+odd x)) ≤
-   ∑ x∈set,(5*ord x (ext k)+2*ord x (ext A.P)+6*ord x (ext A.discriminant) +
-    22*squarePolarAllowance D x-orderOneCredit D x-20*alphaThreeCredit D x+ord x (ext a)) at h₂
+ change (∑ x∈set,(-7*ord x (ext u)+4*ord x (ext A.layer.next)+4*odd x)) ≤
+   ∑ x∈set,(7*ord x (ext k)+2*ord x (ext A.P)+10*ord x (ext A.discriminant) +
+    32*squarePolarAllowance D x-28*alphaThreeCredit D x+4*ord x (ext a)) at h₂
  simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,osum,xs,asum'] at h₂
  change (∑ x∈set,(-4*ord x (ext u)+2*ord x (ext A.layer.next)+odd x)) ≤
    ∑ x∈set,(4*ord x (ext k)+ord x (ext A.P)+6*ord x (ext A.discriminant) +
-    18*squarePolarAllowance D x-orderOneCredit D x-16*alphaThreeCredit D x+ord x (ext a)) at h₃
+    18*squarePolarAllowance D x-orderOneCredit D x-17*alphaThreeCredit D x+ord x (ext a)) at h₃
  simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,osum,xs,asum'] at h₃
  change (∑ x∈set,(-4*ord x (ext u)+ord x (ext A.layer.next)+odd x)) ≤
    ∑ x∈set,(4*ord x (ext k)+2*ord x (ext A.P)+4*ord x (ext A.discriminant) +
@@ -128,7 +130,7 @@ theorem first_finite6430 {D:KerD45Data} {s:KerD45Syzygy D}
   sum_extension311 A.P (A.P_ne_of_discriminant_ne Cn) set pw,
   sum_extension311 A.discriminant Cn set cw,
   sum_three_credit D cap set tw] at h h₂ h₃
- rw[sum_one_credit D set one] at h₂ h₃
+ rw[sum_one_credit D set one] at h₃
  have hlow:=sum_allowance_le D set
  have un:=native_shifted_quotient_nonzero s p0 q r q2 r2
  rw[spatialDegree_mul (nz _ qn) un,spatialDegree_algebraMap,
@@ -143,9 +145,9 @@ theorem first_finite6430 {D:KerD45Data} {s:KerD45Syzygy D}
 private theorem first_project {t l n0 n1 n3 z a h k e eps phi rho d1 dy dp fo dc:ℤ}
   (hn0:0≤n0) (hn1:0≤n1) (hn3:0≤n3) (hz:0≤z)
   (hzCap:z≤a) (hl:l=n0+n1)
-  (h2:5*(1048576+phi)+2*d1+z≤5*e+5*k+2*dp+6*dc+22*l-n1-20*n3+a)
-  (h3:4*(1048576+phi)+2*d1+z≤4*e+4*k+dp+6*dc+18*l-n1-16*n3+a)
-  (short46:1000*t+1310*(2*n0+n1)≤310710000+1197*n3)
+  (h2:7*(1048576+phi)+4*d1+4*z≤7*e+7*k+2*dp+10*dc+32*l-28*n3+4*a)
+  (h3:4*(1048576+phi)+2*d1+z≤4*e+4*k+dp+6*dc+18*l-n1-17*n3+a)
+  (short46:1000*t+1310*(2*n0+n1)≤312014000+1197*n3)
   (ha:a≤t) (hh:h+2≤t) (heps:0≤eps)
   (hk:k+eps+5≤2*t) (hphi:2*phi+eps+3≤2*t)
   (hfdeg:phi=d1+2*dy) (hdy:0≤dy)
@@ -156,14 +158,14 @@ private theorem first_project {t l n0 n1 n3 z a h k e eps phi rho d1 dy dp fo dc
   (hpol:e≤k∨e≤2*a+4*rho)
   (hsp:2*(a+rho+fo-d1-dy)≤t-2∨4*(a+rho+fo-d1-dy)≤2*(a+t-phi)-eps-7)
   (hfp:2*(dp+rho)≤2*dy+t-4∨4*(dp+rho)≤4*dy+2*(h+t-phi)-eps-7):
-  286566*1000000≤1000000*t+2377302*n0+1188543*n1-1089606*n3-77161*z:=by
+  284611*1000000≤1000000*t+2350477*n0+1175133*n1-1103560*n3-85519*z:=by
  have sp:4*(a+rho+fo-d1-dy-t)+2*phi+eps+7≤0:=by
   rcases hsp with u | u
   ·linarith only[u,hphi]
   ·linarith only[u,ha]
  rcases hcomp with hc | hc<;>rcases hpol with hp | hp<;>rcases hfp with hf | hf<;>linarith
 def Line60 (D:KerD45Data):Prop:=
- 286566*1000000≤1000000*((D.W_F:ℤ)-5242874)+2377302*(D.n0:ℤ)+1188543*(D.n1:ℤ)-
+ 287725*1000000≤1000000*((D.W_F:ℤ)-5242874)+2377302*(D.n0:ℤ)+1188543*(D.n1:ℤ)-
   1089606*(D.n3:ℤ)-77161*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 theorem first_objective6430 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
@@ -172,15 +174,15 @@ theorem first_objective6430 {D:KerD45Data} {s:KerD45Syzygy D}
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (gateI:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
-  (short46:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310710000+1197*(D.n3:ℤ))
+  (gateI:300*((D.W_F:ℤ)-5242874)+403*((D.n0+D.n1:ℕ):ℤ)<103400000+220*(D.n3:ℤ))
+  (short46:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤312014000+1197*(D.n3:ℤ))
   (cn:A.discriminant≠0) (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
-  Line60 D:=by
- unfold Line60
+  284611*1000000≤1000000*((D.W_F:ℤ)-5242874)+2350477*(D.n0:ℤ)+1175133*(D.n1:ℤ)-
+   1103560*(D.n3:ℤ)-85519*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)
  let a:ℤ:=(D.gj 2).natDegree
@@ -358,28 +360,9 @@ private theorem plane_agreement_count {D:KerD45Data} (S:KerD45Syzygy D) (n d:K[X
  change D.P.natDegree≤1048575 at cap
  change diff.natDegree≤ max (d*D.P).natDegree n.natDegree at p
  omega
-private def p0Limit51 (p v:ℕ):ℤ:=
- (if 540000≤p then (36000-((min 8300 (3*(p-540000)/10):ℕ):ℤ)-(v:ℤ)/204) else (54600-((min 17300 ((p-429000)/5):ℕ):ℤ)))-(v:ℤ)/3
-private theorem p0LimitBound51 (p v:ℕ) (lo:429000≤p) (hi:p<502501) (cap:v≤80400)
-  (plane:p+2*v≤590401):
-  p0Limit51 p v≤619370-(p:ℤ)-2*v:=by
- unfold p0Limit51
- split<;>omega
-private theorem p0LimitAnti51 (p r v:ℕ) (pr:p≤r):p0Limit51 r v≤p0Limit51 p v:=by
- have lowScaled:min 17300 ((p-429000)/5) ≤ min 17300 ((r-429000)/5):=
-  min_le_min le_rfl (Nat.div_le_div_right (Nat.sub_le_sub_right pr _))
- have scaled:min 8300 (3*(p-540000)/10) ≤ min 8300 (3*(r-540000)/10):=
-  min_le_min le_rfl (Nat.div_le_div_right (Nat.mul_le_mul_left 3 (Nat.sub_le_sub_right pr _)))
- have ints:((min 8300 (3*(p-540000)/10):ℕ):ℤ)≤((min 8300 (3*(r-540000)/10):ℕ):ℤ):=by
-  exact_mod_cast scaled
- have nn:0≤(v:ℤ)/204:=by omega
- have cn:0≤((min 8300 (3*(r-540000)/10):ℕ):ℤ):=by positivity
- unfold p0Limit51
- split_ifs<;>first | linarith only[ints,nn,cn] | omega
 theorem native_zero_P0_nonflat_ratio_impossible {D:KerD45Data} (S:KerD45Syzygy D)
-  (p0:S.P0=0) (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
-  (gap:B6401FactorBound.G_val D.W_F D.k D.Az<72501) (strong:429000≤D.W_F+1-5242875+2*(D.n0+D.n1)→B6401FactorBound.G_val D.W_F D.k D.Az+((D.Az.card-1477780:ℕ):ℤ)<((if 540000≤D.W_F+1-5242875+2*(D.n0+D.n1) then (36000-((min 8300 (3*((D.W_F+1-5242875+2*(D.n0+D.n1))-540000)/10):ℕ):ℤ)-(D.n3:ℤ)/204) else (54600-((min 17300 (((D.W_F+1-5242875+2*(D.n0+D.n1))-429000)/5):ℕ):ℤ)))-(D.n3:ℤ)/3)) (cap3:D.n3≤80400)
-  (plane:(D.W_F+1-5242875+2*(D.n0+D.n1))+2*D.n3≤590401) (few:D.Az.card≤1483004)
+  (p0:S.P0=0) (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (gap:B6401FactorBound.G_val D.W_F D.k D.Az<73501) (few:D.Az.card≤1483004)
   (p q r:K[X]) (qn:q≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (ratioRoot:E) (ratio:ratioRoot^2=planeMap q/rationalOdd (nativeBetaCoefficient D))
@@ -391,7 +374,7 @@ theorem native_zero_P0_nonflat_ratio_impossible {D:KerD45Data} (S:KerD45Syzygy D
   apply nonflat
   rw[h]
   exact (rational_derivative_eq_zero_iff_square _).mpr ⟨0,by simp⟩
- have width74:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501:=by omega
+ have width74:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021:=by omega
  obtain ⟨data⟩:=native_nonflat_ratio_data S p0 bn width74 q r qn q2 r2 On ratioRoot ratio nonflat
  obtain ⟨n,d,dn,cop,rep⟩:=common_fraction_representation (planeValue S)
  have nz (P:K[X]) (pn:P≠0):planeMap P≠0:=fun z=> pn
@@ -402,38 +385,34 @@ theorem native_zero_P0_nonflat_ratio_impossible {D:KerD45Data} (S:KerD45Syzygy D
  have cost:=native_nonflat_plane_cost S q data bn qn p r n d dn cop rep p2 q2 r2 centre small
  have count:=plane_agreement_count S n d dn rep
  have fit:=D.hAz_card
- change 1477780≤ D.Az.card at fit
+ change 1477620≤ D.Az.card at fit
  have lo:=D.hWF_lo
  change 5242875≤ D.W_F+1 at lo
- change D.W_F+1-5242875+2*(D.n0+D.n1)<502501 at width
- rw[gap_native] at gap strong
+ change D.W_F+1-5242875+2*(D.n0+D.n1)<506021 at width
+ rw[gap_native] at gap
  have sum:=D.a_sum_eq_card
  obtain ⟨a0,a1,_,a3⟩:=D.a_le_n
- have low:429000≤D.W_F+1-5242875+2*(D.n0+D.n1):=by omega
- have bound:=lt_of_lt_of_le (strong low) (p0LimitBound51 _ _ low width cap3 plane)
- clear strong
  omega
 theorem native_zero_P0_square_or_flat_beta {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (high:FourthForm47 D)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
-  (gap:B6401FactorBound.G_val D.W_F D.k D.Az<72501) (strong:429000≤D.W_F+1-5242875+2*(D.n0+D.n1)→B6401FactorBound.G_val D.W_F D.k D.Az+((D.Az.card-1477780:ℕ):ℤ)<((if 540000≤D.W_F+1-5242875+2*(D.n0+D.n1) then (36000-((min 8300 (3*((D.W_F+1-5242875+2*(D.n0+D.n1))-540000)/10):ℕ):ℤ)-(D.n3:ℤ)/204) else (54600-((min 17300 (((D.W_F+1-5242875+2*(D.n0+D.n1))-429000)/5):ℕ):ℤ)))-(D.n3:ℤ)/3)) (cap3:D.n3≤80400)
-  (plane:(D.W_F+1-5242875+2*(D.n0+D.n1))+2*D.n3≤590401) (few:D.Az.card≤1483004)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (gap:B6401FactorBound.G_val D.W_F D.k D.Az<73501) (few:D.Az.card≤1483004)
   (p q r:K[X]) (qn:q≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (small: ∀ i,D.k i≤3):(∃ u:E,nativeBetaCoefficient D=u^2)∨Nonempty (NativeFlatBetaData S p q r):=by
- have width74:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501:=by omega
+ have width74:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021:=by omega
  rcases native_zero_P0_beta_trichotomy S p0 bn high width74 p q r p2 q2 r2 with sq|⟨L,eq,nf⟩|data
  ·exact Or.inl sq
- ·exact (native_zero_P0_nonflat_ratio_impossible S p0 bn width gap strong cap3 plane few p q r qn p2 q2 r2 L eq nf small).elim
+ ·exact (native_zero_P0_nonflat_ratio_impossible S p0 bn width gap few p q r qn p2 q2 r2 L eq nf small).elim
  ·exact Or.inr data
 theorem low_representative_square_or_flat_beta {u₀ u₁:I→ K} {seedPower:ℕ} {f:Model u₀ u₁ seedPower}
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:LowRepresentative native) (geometry:B6407SmallGateOrdinary.Geometry f)
-  (plane6410:f.WF-5242874+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1)<502501)
-  (gap:B6401FactorBound.G_val f.WF f.k Az<72501) (window:ResidualWindow f)
+  (plane6410:f.WF-5242874+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1)<506021)
+  (gap:B6401FactorBound.G_val f.WF f.k Az<73501) (window:ResidualWindow f)
   (gap49:429000≤f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 →
-   B6401FactorBound.G_val f.WF f.k Az+((Az.card-1477780:ℕ):ℤ)<((if 540000≤f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (36000-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-540000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (54600-((min 17300 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3))
+   B6401FactorBound.G_val f.WF f.k Az+((Az.card-1477620:ℕ):ℤ)<((if 540000≤f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (36000-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-540000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (54600-(B6407GateOrdinary.count f.k 3:ℤ)/40-((min 17300 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3))
   (S:KerD45Syzygy native.D) (p0:S.P0=0) (bn:native.D.gj 1≠0)
   (cross:B6407NativePlace.ShortCross64 native.D):
   let D:=native.D
@@ -442,40 +421,18 @@ theorem low_representative_square_or_flat_beta {u₀ u₁:I→ K} {seedPower:ℕ
    ((∃ u:E,nativeBetaCoefficient D=u^2)∨Nonempty (NativeFlatBetaData S p q r)):=by
  obtain ⟨high,width74⟩:=native_representative_beta_gates native ⟨low.gapLo,low.degreeHi,low.orderCap⟩ geometry
  specialize high cross
- have width:native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<502501:=by
+ have width:native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<506021:=by
   have tight:=geometry.plane6408
   have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
   have hs:=B6407GateOrdinary.same_counts native cap
   rw[native.weight,hs.1,hs.2.1]
   norm_num[wY]
   omega
- have plane:(native.D.W_F+1-5242875+2*(native.D.n0+native.D.n1))+2*native.D.n3≤590401:=by
-  have tight:=geometry.plane52
-  have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
-  have hs:=B6407GateOrdinary.same_counts native cap
-  rw[native.weight,hs.1,hs.2.1,hs.2.2.2]
-  omega
- have cap3:native.D.n3≤80400:=by
-  have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
-  rw[(B6407GateOrdinary.same_counts native cap).2.2.2]
-  have hc:=window.charge
-  unfold B6407LabelAlphabet.charge B6407LabelAlphabet.forced at hc
-  unfold B6407GateOrdinary.count
-  omega
- have gapD:B6401FactorBound.G_val native.D.W_F native.D.k native.D.Az<72501:=by
+ have gapD:B6401FactorBound.G_val native.D.W_F native.D.k native.D.Az<73501:=by
   rw[native.weight,native.orders,native.fitSet]
   exact gap
- have strong:429000≤native.D.W_F+1-5242875+2*(native.D.n0+native.D.n1) →
-   B6401FactorBound.G_val native.D.W_F native.D.k native.D.Az+((native.D.Az.card-1477780:ℕ):ℤ)<((if 540000≤native.D.W_F+1-5242875+2*(native.D.n0+native.D.n1) then (36000-((min 8300 (3*((native.D.W_F+1-5242875+2*(native.D.n0+native.D.n1))-540000)/10):ℕ):ℤ)-(native.D.n3:ℤ)/204) else (54600-((min 17300 (((native.D.W_F+1-5242875+2*(native.D.n0+native.D.n1))-429000)/5):ℕ):ℤ)))-(native.D.n3:ℤ)/3):=by
-  have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
-  have hs:=B6407GateOrdinary.same_counts native cap
-  rw[native.weight,native.orders,native.fitSet,hs.1,hs.2.1,hs.2.2.2]
-  intro h
-  have pr:f.WF+1-5242875+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1) ≤
-    f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1:=by omega
-  exact lt_of_lt_of_le (gap49 (h.trans pr)) (p0LimitAnti51 _ _ _ pr)
  obtain ⟨p,q,r,qn,p2,q2,r2⟩:=native_wronskian_square_roots bn width74
- exact ⟨p,q,r,qn,p2,q2,r2,native_zero_P0_square_or_flat_beta S p0 bn high width gapD strong cap3 plane low.shell p q r qn p2 q2 r2 low.orderCap⟩
+ exact ⟨p,q,r,qn,p2,q2,r2,native_zero_P0_square_or_flat_beta S p0 bn high width gapD low.shell p q r qn p2 q2 r2 low.orderCap⟩
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -507,13 +464,13 @@ theorem stationary60 (input:NativeInputs A r) (zero:A.secondPhi B=0)
   ·exact (not_le.mpr base.op3) t
   ·exact (not_le.mpr base.op2) t
   exact (not_le.mpr base.op1) t
- have hs:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310710000+1197*(D.n3:ℤ):=by
+ have hs:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤312014000+1197*(D.n3:ℤ):=by
   have h:=base.short39
   simp only[terminalCoordinates] at h
   apply (Int.cast_le (R:=ℚ)).mp
   push_cast at h ⊢
   exact h
- have ht:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312890000+1145*(D.n3:ℤ):=by
+ have ht:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤314300000+1145*(D.n3:ℤ):=by
   have h:=base.tight42
   simp only[terminalCoordinates] at h
   apply (Int.cast_le (R:=ℚ)).mp
@@ -523,8 +480,8 @@ theorem stationary60 (input:NativeInputs A r) (zero:A.secondPhi B=0)
   intro x m kind site pr
   left
   simp[planeMap]
- obtain ⟨_,proof,_⟩:=(terminal_move_reduction47 1 1 1 one_ne_zero one_ne_zero one_ne_zero
-  free input zero hs ht e8gate).resolve_left no
+ obtain ⟨_,proof⟩:=(terminal_move_reduction47 1 1 1 one_ne_zero one_ne_zero one_ne_zero
+  free input zero hs ht gate e8gate).resolve_left no
  simp only[natDegree_one,Nat.cast_zero] at proof
  exact stationaryCases60 base gate proof
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -547,10 +504,10 @@ set_option maxRecDepth 12400
 def PureSquarePricing:Prop:=
  ∀ {u₀ u₁:I→ K} {q:ℕ},q=1∨q=2 → ∀ f:Model u₀ u₁ q,
   ResidualWindow f→Geometry f→DerivativeGate f →
-  (f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500) →
+  (f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020) →
   ∀ (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
    (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-   (∀ z∈S,G_val f.WF f.k (Az z)<72501) →
+   (∀ z∈S,G_val f.WF f.k (Az z)<73501) →
    ∀ z∈S,∀ d:NativeAt f z (P z) (Az z),LowRepresentative d →
     ∀ s:KerD45Syzygy d.D,s.P0=0→d.D.gj 1≠0 →
      rationalDerivative (nativeBetaCoefficient d.D)=0 → ShortCross64 d.D →
@@ -575,10 +532,10 @@ private theorem fourth_ab_make47 {D:KerD45Data} {s:KerD45Syzygy D}
   (wronskians:D.gj 1≠0 → ∃ p qWr r:K[X],qWr≠0 ∧
     p^2=(D.gj 2*D.gj 0).derivative∧qWr^2=(D.gj 2*D.gj 1).derivative ∧
     r^2=(D.gj 1*D.gj 0).derivative)
-  (obj: ¬ CrossObjective6430 D) (sm:(tags47 D).card≤241199)
-  (sh:1000*cost D+1310*(2*D.n0+D.n1)≤310710000+1197*D.n3)
-  (sh41b:1000*cost D+1289*(2*D.n0+D.n1)≤309965000+1210*D.n3)
-  (sh63:1000*cost D+1276*(2*D.n0+D.n1)≤310254000+1186*D.n3):AbProto48 s:=by
+  (obj: ¬ CrossObjective6430 D) (sm:(tags47 D).card≤248399)
+  (sh:1000*cost D+1310*(2*D.n0+D.n1)≤312014000+1197*D.n3)
+  (sh41b:1000*cost D+1289*(2*D.n0+D.n1)≤311143000+1210*D.n3)
+  (sh63:1000*cost D+1276*(2*D.n0+D.n1)≤311425000+1186*D.n3):AbProto48 s:=by
  obtain ⟨κ,kd,mh⟩:=locator_operator_coefficient
  obtain ⟨p,Q,r,qn,p2,q2,r2⟩:=wronskians mid
  obtain ⟨twin⟩:=twin47 s p Q r κ p0 p2 q2 r2 mid qn (by omega) (by omega) mh kd
@@ -598,19 +555,19 @@ private theorem formOrAb47 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
  ·right
   have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
   have hs:=B6407GateOrdinary.same_counts d cap
-  have sh:1000*cost d.D+1310*(2*d.D.n0+d.D.n1)≤310710000+1197*d.D.n3:=by
+  have sh:1000*cost d.D+1310*(2*d.D.n0+d.D.n1)≤312014000+1197*d.D.n3:=by
    rw[cost,d.weight,hs.1,hs.2.1,hs.2.2.2]
    norm_num[wY]
    have sh:=gates.short39
    clear * - sh
    omega
-  have sh41b:1000*cost d.D+1289*(2*d.D.n0+d.D.n1)≤309965000+1210*d.D.n3:=by
+  have sh41b:1000*cost d.D+1289*(2*d.D.n0+d.D.n1)≤311143000+1210*d.D.n3:=by
    rw[cost,d.weight,hs.1,hs.2.1,hs.2.2.2]
    norm_num[wY]
    have sh:=gates.short41b
    clear * - sh
    omega
-  have sh63:1000*cost d.D+1276*(2*d.D.n0+d.D.n1)≤310254000+1186*d.D.n3:=by
+  have sh63:1000*cost d.D+1276*(2*d.D.n0+d.D.n1)≤311425000+1186*d.D.n3:=by
    rw[cost,d.weight,hs.1,hs.2.1,hs.2.2.2]
    norm_num[wY]
    have sh:=gates.short63
@@ -620,10 +577,10 @@ private theorem formOrAb47 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 open B6407GateOrdinary B6407MixedTotal B6407SmallGateOrdinary B6407H16Total B6407HomogeneousShear in
 private theorem payment_of_untame47 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K} (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312890000+1145*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤314300000+1145*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -640,7 +597,7 @@ private theorem payment_of_untame47 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u�
  have wl:=window.lower
  unfold Tame47 at untame
  rw[d.weight,counts.1,counts.2.1,counts.2.2.2,stable,←exceptional_eq_native d] at untame
- have row:287500*1000000≤1000000*((f.WF:ℤ)-5242874)+2416768*(count f.k 0:ℤ)+1208279*(count f.k 1:ℤ)
+ have row:288668*1000000≤1000000*((f.WF:ℤ)-5242874)+2416768*(count f.k 0:ℤ)+1208279*(count f.k 1:ℤ)
    -1107703*(count f.k 3:ℤ)-74453*(den.natDegree:ℤ)+33295*(exceptionalCount f:ℤ):=by omega
  rcases freshSplit64 hq window plane tight42 native gap cap den red with paid|saved
  ·exact paid
@@ -655,10 +612,10 @@ private theorem payment_of_untame47 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u�
 open B6407GateOrdinary B6407MixedTotal B6407SmallGateOrdinary B6407H16Total B6407HomogeneousShear in
 private theorem payment_of_first60 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K} (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312890000+1145*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤314300000+1145*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -698,7 +655,10 @@ theorem native_cases6430 (price:B6445Zero.JointPrice62 (AlgebraicClosure K))
   have h:=not_or.mp obj |>.1
   have hw:5242874≤d.D.W_F:=by rw[d.weight];exact window.lower
   unfold ShortCross64
-  clear * - h hw
+  have h2:=not_or.mp (not_or.mp obj).2 |>.2
+  have u:=(not_or.mp h2).1
+  have ex:=Int.natCast_nonneg (B6407H16Total.nativeExceptional d.D)
+  clear * - h hw u ex
   omega
  rcases formOrAb47 window gates d low s wronskians obj cross with ⟨κ,kd,mh,kill⟩|ab
  case inr=>
@@ -723,7 +683,7 @@ theorem native_cases6430 (price:B6445Zero.JointPrice62 (AlgebraicClosure K))
      intro alt
      apply obj
      unfold CrossObjective6430
-     right;right;left
+     right;right;right;right;right;left
      unfold BetaDirect6430.J60.other BetaDirect6430.betaWeight at alt
      exact le_trans alt (le_add_of_nonneg_right (by positivity)))
  obtain ⟨high,width⟩:=native_representative_beta_gates d ⟨low.gapLo,low.degreeHi,low.orderCap⟩ gates
@@ -760,18 +720,18 @@ theorem native_cases6430 (price:B6445Zero.JointPrice62 (AlgebraicClosure K))
   change (rationalOdd (nativeBetaCoefficient D))^2=0
   rw[zero,zero_pow (by decide:(2:ℕ)≠0)]
  have loD:5242874≤ D.W_F:=by rw[show D.W_F=f.WF from d.weight];exact window.lower
- have gateI:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ):=by
+ have gateI:300*((D.W_F:ℤ)-5242874)+403*((D.n0+D.n1:ℕ):ℤ)<103400000+220*(D.n3:ℤ):=by
   have bound:=native_pure_square_derivative_gate d ⟨low.gapLo,low.degreeHi,low.orderCap⟩ derivativeGate
-  have asI:((3*(D.W_F-5242874)+4*(D.n0+D.n1):ℕ):ℤ)<1048576+2*(D.n3:ℤ):=by exact_mod_cast bound
+  have asI:((300*(D.W_F-5242874)+403*(D.n0+D.n1):ℕ):ℤ)<103400000+220*(D.n3:ℤ):=by exact_mod_cast bound
   simpa only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub loD,Nat.cast_ofNat] using asI
- have short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310710000+1197*(D.n3:ℤ):=by
+ have short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤312014000+1197*(D.n3:ℤ):=by
   have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
   have hs:=B6407GateOrdinary.same_counts d cap
   have b:=gates.short39
   unfold D
   rw[d.weight,hs.1,hs.2.1,hs.2.2.2]
   omega
- have tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤312890000+1145*(D.n3:ℤ):=by
+ have tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤314300000+1145*(D.n3:ℤ):=by
   have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
   have hs:=B6407GateOrdinary.same_counts d cap
   have b:=gates.tight42
@@ -786,107 +746,114 @@ theorem native_cases6430 (price:B6445Zero.JointPrice62 (AlgebraicClosure K))
  have flat:nativeDifferentiatedProduct D Q=0:=by
   by_contra ne
   exact native_differentiated_branch_excluded s pn middle0 p Q r qn p2 q2 r2 R T normal
-   low.orderCap width gateI ne
+   low.orderCap width gateI Tn ne
  by_cases qd:Q.derivative=0
  ·exfalso;apply obj
   exact flat_objective6430 s pn p Q r qn p2 q2 r2 On qd flat R T Tn normal width gateI
    low.orderCap d.primitiveFibre
  obtain ⟨A,_,first⟩:=native_alpha_discriminant_split s p Q p2 q2 On flat qd R T normal
  rcases first with ⟨Cn,_⟩ | ⟨B,_,_⟩
- ·exfalso;apply hit
+ ·exfalso;apply obj
+  unfold CrossObjective6430
+  iterate 9 right
+  left
+  iterate 6 right
+  left
+  apply le_trans _ (le_add_of_nonneg_right (by positivity))
   exact FirstDiscriminant6430.first_objective6430 A pn qn r p2 q2 r2 Tn normal gateI short39 Cn
    low.orderCap d.primitiveFibre width On
  ·have input:AlphaTerminalLog6430.NativeInputs A r:=⟨pn,middle0,qn,p2,q2,r2,Tn,normal,width,low.orderCap,d.primitiveFibre⟩
-  obtain ⟨zero,base,_⟩:=(second_objective_or_cap_6430 A B r input On gateI short39 tight42).resolve_left obj
-  refine ⟨p,Q,r,R,T,A,B,input,On,gateI,short39,tight42,obj,zero,
-   AlphaTerminalLog6430.stationary60 input zero (by by_contra h;exact obj (eighth_or_paid64 A B r h)) ?_ base⟩
-  constructor
-  · have key:1000*((D.W_F:ℤ)-5242874)+1289*(2*(D.n0:ℤ)+(D.n1:ℤ))≤309965000+1210*(D.n3:ℤ):=by
-     have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
-     have hs:=B6407GateOrdinary.same_counts d cap
-     have b:=gates.short41b
-     unfold D
-     rw[d.weight,hs.1,hs.2.1,hs.2.2.2]
-     omega
-    have cast:=(Int.cast_le (R:=ℚ)).mpr key
-    simp only[AlphaTerminalLog6430.terminalCoordinates]
-    push_cast at cast ⊢
-    exact cast
-  · have key:1000*((D.W_F:ℤ)-5242874)+1276*(2*(D.n0:ℤ)+(D.n1:ℤ))≤310254000+1186*(D.n3:ℤ):=by
-     have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
-     have hs:=B6407GateOrdinary.same_counts d cap
-     have b:=gates.short63
-     unfold D
-     rw[d.weight,hs.1,hs.2.1,hs.2.2.2]
-     omega
-    have cast:=(Int.cast_le (R:=ℚ)).mpr key
-    simp only[AlphaTerminalLog6430.terminalCoordinates]
-    push_cast at cast ⊢
-    exact cast
-  · have key:1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-1101832*(D.n3:ℤ)-109671*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<277380000000:=by
-     have en:=Int.natCast_nonneg (B6407H16Total.nativeExceptional D)
-     apply lt_of_not_ge
-     intro paid
-     apply obj
-     unfold CrossObjective6430
-     iterate 3 right
-     left
-     unfold D at paid en
-     clear * - paid en
-     omega
-    have cast:=(Int.cast_lt (R:=ℚ)).mpr key
-    simp only[AlphaTerminalLog6430.terminalCoordinates]
-    push_cast at cast ⊢
-    exact cast
-  · have key:1000000*((D.W_F:ℤ)-5242874)+2409906*(D.n0:ℤ)+1204858*(D.n1:ℤ)-1123419*(D.n3:ℤ)-78860*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<285922000000:=by
-     have en:=Int.natCast_nonneg (B6407H16Total.nativeExceptional D)
-     apply lt_of_not_ge
-     intro paid
-     apply obj
-     unfold CrossObjective6430
-     iterate 9 right
-     left
-     iterate 4 right
-     left
-     unfold D at paid en
-     clear * - paid en
-     omega
-    have cast:=(Int.cast_lt (R:=ℚ)).mpr key
-    simp only[AlphaTerminalLog6430.terminalCoordinates]
-    push_cast at cast ⊢
-    exact cast
-  · have key:1000000*((D.W_F:ℤ)-5242874)+2350477*(D.n0:ℤ)+1175133*(D.n1:ℤ)-1103560*(D.n3:ℤ)-85519*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<283509000000:=by
-     have en:=Int.natCast_nonneg (B6407H16Total.nativeExceptional D)
-     apply lt_of_not_ge
-     intro paid
-     apply obj
-     unfold CrossObjective6430
-     iterate 9 right
-     left
-     iterate 6 right
-     left
-     unfold D at paid en
-     clear * - paid en
-     omega
-    have cast:=(Int.cast_lt (R:=ℚ)).mpr key
-    simp only[AlphaTerminalLog6430.terminalCoordinates]
-    push_cast at cast ⊢
-    exact cast
-  · have key:1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-1098466*(D.n3:ℤ)-78933*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<285769000000:=by
-     have en:=Int.natCast_nonneg (B6407H16Total.nativeExceptional D)
-     apply lt_of_not_ge
-     intro paid
-     apply obj
-     unfold CrossObjective6430
-     iterate 11 right
-     left
-     unfold D at paid en
-     clear * - paid en
-     omega
-    have cast:=(Int.cast_lt (R:=ℚ)).mpr key
-    simp only[AlphaTerminalLog6430.terminalCoordinates]
-    push_cast at cast ⊢
-    exact cast
+  have extra65:AlphaTerminalLog6430.StableGuard63 (AlphaTerminalLog6430.terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
+   constructor
+   · have key:1000*((D.W_F:ℤ)-5242874)+1289*(2*(D.n0:ℤ)+(D.n1:ℤ))≤311143000+1210*(D.n3:ℤ):=by
+      have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
+      have hs:=B6407GateOrdinary.same_counts d cap
+      have b:=gates.short41b
+      unfold D
+      rw[d.weight,hs.1,hs.2.1,hs.2.2.2]
+      omega
+     have cast:=(Int.cast_le (R:=ℚ)).mpr key
+     simp only[AlphaTerminalLog6430.terminalCoordinates]
+     push_cast at cast ⊢
+     exact cast
+   · have key:1000*((D.W_F:ℤ)-5242874)+1276*(2*(D.n0:ℤ)+(D.n1:ℤ))≤311425000+1186*(D.n3:ℤ):=by
+      have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
+      have hs:=B6407GateOrdinary.same_counts d cap
+      have b:=gates.short63
+      unfold D
+      rw[d.weight,hs.1,hs.2.1,hs.2.2.2]
+      omega
+     have cast:=(Int.cast_le (R:=ℚ)).mpr key
+     simp only[AlphaTerminalLog6430.terminalCoordinates]
+     push_cast at cast ⊢
+     exact cast
+   · have key:1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-1101832*(D.n3:ℤ)-109671*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<278300000000:=by
+      have en:=Int.natCast_nonneg (B6407H16Total.nativeExceptional D)
+      apply lt_of_not_ge
+      intro paid
+      apply obj
+      unfold CrossObjective6430
+      iterate 3 right
+      left
+      unfold D at paid en
+      clear * - paid en
+      omega
+     have cast:=(Int.cast_lt (R:=ℚ)).mpr key
+     simp only[AlphaTerminalLog6430.terminalCoordinates]
+     push_cast at cast ⊢
+     exact cast
+   · have key:1000000*((D.W_F:ℤ)-5242874)+2409906*(D.n0:ℤ)+1204858*(D.n1:ℤ)-1123419*(D.n3:ℤ)-78860*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<287077000000:=by
+      have en:=Int.natCast_nonneg (B6407H16Total.nativeExceptional D)
+      apply lt_of_not_ge
+      intro paid
+      apply obj
+      unfold CrossObjective6430
+      iterate 9 right
+      left
+      iterate 4 right
+      left
+      unfold D at paid en
+      clear * - paid en
+      omega
+     have cast:=(Int.cast_lt (R:=ℚ)).mpr key
+     simp only[AlphaTerminalLog6430.terminalCoordinates]
+     push_cast at cast ⊢
+     exact cast
+   · have key:1000000*((D.W_F:ℤ)-5242874)+2350477*(D.n0:ℤ)+1175133*(D.n1:ℤ)-1103560*(D.n3:ℤ)-85519*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<284611000000:=by
+      have en:=Int.natCast_nonneg (B6407H16Total.nativeExceptional D)
+      apply lt_of_not_ge
+      intro paid
+      apply obj
+      unfold CrossObjective6430
+      iterate 9 right
+      left
+      iterate 6 right
+      left
+      unfold D at paid en
+      clear * - paid en
+      omega
+     have cast:=(Int.cast_lt (R:=ℚ)).mpr key
+     simp only[AlphaTerminalLog6430.terminalCoordinates]
+     push_cast at cast ⊢
+     exact cast
+   · have key:1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-1098466*(D.n3:ℤ)-78933*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<287004000000:=by
+      have en:=Int.natCast_nonneg (B6407H16Total.nativeExceptional D)
+      apply lt_of_not_ge
+      intro paid
+      apply obj
+      unfold CrossObjective6430
+      iterate 11 right
+      left
+      unfold D at paid en
+      clear * - paid en
+      omega
+     have cast:=(Int.cast_lt (R:=ℚ)).mpr key
+     simp only[AlphaTerminalLog6430.terminalCoordinates]
+     push_cast at cast ⊢
+     exact cast
+  obtain ⟨zero,base⟩:=(second_objective_or_cap_6430 A B r input On gateI short39 extra65 tight42).resolve_left obj
+  refine ⟨p,Q,r,R,T,A,B,input,On,gateI,short39,tight42,obj,zero,extra65,
+   AlphaTerminalLog6430.stationary60 input zero (by by_contra h;exact obj (eighth_or_paid64 A B r h)) extra65 base⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 end
@@ -900,44 +867,9 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5000
-private theorem pure_resultant {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
-  (data:NativePureSquareData s p q r):
-  10*spatialDegree data.rootK-2*((D.gj 2).natDegree:ℤ)≤8*((D.W_F:ℤ)-5242874)-2097176:=by
- have nz (P:K[X]) (pn:P≠0):planeMap P≠0:=
-  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
- have mn:Ndom≠0:=fun z=> by have h:=locator_degree;rw[z,natDegree_zero] at h;omega
- have a:=nz _ D.g2_ne_zero
- have rr:=nz _ D.ResY_ne_zero
- have lam:=nz _ (C_ne_zero.mpr locator_structure.2.1)
- have e:=congrArg spatialDegree data.resultant_eq
- rw[spatialDegree_mul (mul_ne_zero rr a) lam,spatialDegree_mul rr a,
-  spatialDegree_mul (pow_ne_zero 11 (nz _ mn)) (pow_ne_zero 10 data.rootK_ne),
-  spatialDegree_pow (nz _ mn),spatialDegree_pow data.rootK_ne,
-  spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,
-  spatialDegree_algebraMap,natDegree_C,locator_degree] at e
- have lo:=D.hWF_lo
- have hi:=D.natDegree_ResY_le_col1
- change 5242875≤ D.W_F+1 at lo
- change D.ResY.natDegree≤8*D.W_F-20971500+4+(D.gj 2).natDegree at hi
- clear * - e hi lo;omega
-private theorem pure_arithmetic (k a t n m v z exc:ℤ) (ht:0≤t) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
-  (resultant:10*k-2*a≤8*t-2097176) (lower:exc-n≤k)
-  (finite:3*a≤10*k+9*(n+m)+4*n-27*v) (den:z≤ k+2*n):
-  Square6430.pureSquareBounds64 t n m v z exc:=by
- intro e₂ f₁ sz nn eq high nf cash
- rcases cash with paid|paid<;>linarith
 theorem pure_pricing6430:PureSquarePricing:=by
  intro u₀ u₁ q hq f window geom gate plane S P Az native gap z hz d low s p0 bn flat cross den red stable
  apply payment_of_pure_beta64 hq window (Nat.le_of_lt_succ geom.plane6408) geom.short39 native gap d low den red stable
- obtain ⟨p,Q,r,data,qn,_,p2,q2,r2,_,finite⟩:=
-  low_representative_pure_square_rows d low geom s p0 bn flat cross
- have lower:=data.root_degree_lower6430 bn qn p2 q2 r2 low.orderCap d.primitiveFibre
- have zle:=data.odd_degree_budget6434 bn qn p2 q2 r2 low.orderCap d.primitiveFibre
- rw[Nat.cast_add] at finite
- unfold Square6430.PureBetaObjective64
- have hlow:=d.D.hWF_lo
- norm_num[wY] at hlow
- exact pure_arithmetic _ _ _ _ _ _ _ _ (by omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-  (Int.natCast_nonneg _) (pure_resultant data) lower finite zle
+ exact Square6430.pure_objective65 d low geom s p0 bn flat cross
 theorem native_pricing6430
   (close:Close47):JetStabilizedPricing:=⟨native_cases6430 (B6445Zero.jointPrice62 _) pure_pricing6430,close⟩

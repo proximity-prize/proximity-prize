@@ -1,7 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.G48Envelope
+import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Ring
+set_option linter.all false
 
 
 
@@ -9,42 +10,44 @@ set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 section
-abbrev Grows45:=Grows48
-end
-section
+/- At level sixteen keep a second valuation inequality before discarding the motion. -/
+def ledgerF65 (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop:=
+ 0≤600496274*(nLow-nOne)+300248277*nOne-281846351*nThree+100000200*(degK/2)+132931248*degU-232930848*degY-48721459*(524288+zDen-degR)+31234555*(zDen+degY/4)+160425736*degY-89588448*(524288+zDen)+16708008*zDen+9382748*(-16)+1735250*(6*(4*zDen+degY)+2*max 0 (8*zDen+2*degK-4*degU-4*degR))
+def ledgerA65 (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop:=
+ 0≤488259969*(nLow-nOne)+244130124*nOne-229167493*nThree+100000200*(degK/2)+89395055*degU-54735020*degY-29262109*(524288+zDen-degR)+36387816*(zDen+degY/4)+50*degY-83726257*(524288+zDen)+18102465*zDen+7629055*(-16)+2651324*(2*zDen+degY/4)+3017074*(8*zDen+5*degY/2)
+def ledgerP65 (degR zDen degK degU degY nLow nOne nThree a65:ℚ):Prop:=
+ 0≤560588055*(nLow-nOne)+280249196*nOne-263977135*nThree+100000200*(degK/2)+118268338*degU-218267938*degY-71822490*(524288+zDen-degR)+5514864*a65+17966444*(zDen+degY/4)+160792812*degY-57733685*(524288+zDen)+15812170*zDen+5450237*(-16)+3166738*(2*zDen+degY/4)+4405429*(4*zDen+5*degY/2+max 0 (8*zDen+2*degK-4*degU-4*degR))
 inductive Prows45 (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop where
  | p16m1 (b0:4*zDen+32≤degY) (sign:0≤8*zDen+2*degK-4*degU-4*degR)
-   (row:30761090304+16464*zDen+23028*degY+118064*nThree+129428*nOne≤24118*degK+50696*degU+14928*degR+258984*nLow):Prows45 degR zDen degK degU degY nLow nOne nThree
+   (row:30761090304+16464*zDen+23028*degY+118064*nThree+129428*nOne≤24118*degK+50696*degU+14928*degR+258984*nLow)
+   (credit65:ledgerF65 degR zDen degK degU degY nLow nOne nThree):Prows45 degR zDen degK degU degY nLow nOne nThree
  | p16m0 (b0:4*zDen+32≤degY) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
-   (row:30761090304+28112*zDen+23028*degY+118064*nThree+129428*nOne≤21206*degK+56520*degU+20752*degR+258984*nLow):Prows45 degR zDen degK degU degY nLow nOne nThree
+   (row:30761090304+28112*zDen+23028*degY+118064*nThree+129428*nOne≤21206*degK+56520*degU+20752*degR+258984*nLow)
+   (credit65:ledgerF65 degR zDen degK degU degY nLow nOne nThree):Prows45 degR zDen degK degU degY nLow nOne nThree
 end
 section
-inductive Erows45 (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop where
+inductive Erows45 (degR zDen degK degU degY nLow nOne nThree a65:ℚ):Prop where
  | aux16m0 (b0:4*zDen+32≤degY)
-   (row:30813519104+3696*zDen+23719*degY+118064*nThree+129428*nOne≤24760*degK+49520*degU+11572*degR+259096*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
+   (row:30813519104+3696*zDen+23719*degY+118064*nThree+129428*nOne≤24760*degK+49520*degU+11572*degR+259096*nLow)
+   (credit65:ledgerA65 degR zDen degK degU degY nLow nOne nThree):Erows45 degR zDen degK degU degY nLow nOne nThree a65
  | upper16m1 (b0:4*zDen+32≤degY) (tall:31000≤degY) (sign:0≤8*zDen+2*degK-4*degU-4*degR)
-   (row:46446755904+34714*zDen+147437*degY+190922*nThree≤44073*degK+70646*degU+29438*degR+200000*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
+   (row:46446755904+34714*zDen+147437*degY+190922*nThree≤44073*degK+70646*degU+29438*degR+200000*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree a65
  | upper16m0 (b0:4*zDen+32≤degY) (tall:31000≤degY) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
-   (row:46446755904+68538*zDen+147437*degY+190922*nThree≤35617*degK+87558*degU+46350*degR+200000*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
+   (row:46446755904+68538*zDen+147437*degY+190922*nThree≤35617*degK+87558*degU+46350*degR+200000*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree a65
  | lower16m1 (b0:4*zDen+32≤degY) (sign:0≤8*zDen+2*degK-4*degU-4*degR)
-   (row:1970069770240+1078848*zDen+1186859*degY+7626240*nThree≤1826304*degK+2691072*degU+1353984*degR+7680000*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
+   (row:1970069770240+1078848*zDen+1186859*degY+7626240*nThree≤1826304*degK+2691072*degU+1353984*degR+7680000*nLow)
+   (credit65:ledgerP65 degR zDen degK degU degY nLow nOne nThree a65):Erows45 degR zDen degK degU degY nLow nOne nThree a65
  | lower16m0 (b0:4*zDen+32≤degY) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
-   (row:1970069770240+2519616*zDen+1186859*degY+7626240*nThree≤1466112*degK+3411456*degU+2074368*degR+7680000*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
+   (row:1970069770240+2519616*zDen+1186859*degY+7626240*nThree≤1466112*degK+3411456*degU+2074368*degR+7680000*nLow)
+   (credit65:ledgerP65 degR zDen degK degU degY nLow nOne nThree a65):Erows45 degR zDen degK degU degY nLow nOne nThree a65
  | flat16m1 (b0:4*zDen+32≤degY) (sign:0≤8*zDen+2*degK-4*degU-4*degR)
-   (row:30821943552+28696*zDen+22657*degY+118064*nThree+129428*nOne≤26358*degK+46216*degU+10784*degR+258984*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
+   (row:30821943552+28696*zDen+22657*degY+118064*nThree+129428*nOne≤26358*degK+46216*degU+10784*degR+258984*nLow)
+   (credit65:ledgerP65 degR zDen degK degU degY nLow nOne nThree a65):Erows45 degR zDen degK degU degY nLow nOne nThree a65
  | flat16m0 (b0:4*zDen+32≤degY) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
-   (row:30821943552+47064*zDen+22657*degY+118064*nThree+129428*nOne≤21766*degK+55400*degU+19968*degR+258984*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
+   (row:30821943552+47064*zDen+22657*degY+118064*nThree+129428*nOne≤21766*degK+55400*degU+19968*degR+258984*nLow)
+   (credit65:ledgerP65 degR zDen degK degU degY nLow nOne nThree a65):Erows45 degR zDen degK degU degY nLow nOne nThree a65
  | skip (b0:4*zDen+32≤degY)
-   (row:171966464+244*zDen+134*degY+640*nThree≤118*degK+304*degU+152*degR+640*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree
-end
-section
-def WallRows45 (_count:ℕ) (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop :=
- Grows45 degR zDen degK degU degY nLow nOne nThree ∨
-  Prows45 degR zDen degK degU degY nLow nOne nThree ∨
-  Erows45 degR zDen degK degU degY nLow nOne nThree
-def WallRows_x45 (count:ℕ) (x:ℕ → ℚ):Prop :=
- WallRows45 count (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
-  (x 4+x 5) (x 5) (x 6)
+   (row:171966464+244*zDen+134*degY+640*nThree≤118*degK+304*degU+152*degR+640*nLow):Erows45 degR zDen degK degU degY nLow nOne nThree a65
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
@@ -117,7 +120,7 @@ def directObjective (x:ℕ → ℚ) (z:ℚ):ℚ :=
 def evenObjective47 (x:ℕ → ℚ) (z:ℚ):ℚ :=
  (1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000
 def terminalPrices (x:ℕ → ℚ) (z:ℚ):Prop :=
- 290397≤directObjective x z∨292469≤leadingObjective x z∨285609≤evenObjective47 x z
+ 291672≤directObjective x z∨293800≤leadingObjective x z∨286766≤evenObjective47 x z
 def qDegree (x:ℕ → ℚ):ℚ:=524288+(x 18-x 19)/2
 def uDegree (x:ℕ → ℚ):ℚ:=x 17+x 15-x 19
 def yDegree (x:ℕ → ℚ):ℚ:=x 15-2*x 19
@@ -202,6 +205,14 @@ structure Site (i b v K r e w:ℤ):Prop where
  rn:0 ≤ r
  k : -i≤K
  so:4*v-3*i+b≤2*K-w
+structure EvenSite47 (P i b v kd r e w a G c:ℤ):Prop extends Site i b v kd r e w where
+ an:0≤a
+ av:v=1→a=1
+ cn:0≤c
+ gap:P∣2*(kd-r+w)
+ gdiv:P∣G
+ cases:w≤ r+i∨(w=2*G+a-r∧w≤2*r+i-4*v∧5*w≤4*G+4*r-2*e+5*i+2 ∧
+  (G=P∨(2*P≤ G∧2*G≤3*c)))
 def gain (side:Bool) (j l:ℕ) (i b v K r e w G L a:ℤ):ℤ :=
  if l=0 then 64*K+110*r-37*w-46*e-64*G+64*L-208*v+250*i-23*b
  else if j=3 then (if side then 8*K+2*r+2*e-4*w-2*G+2*L+(G-G%16)+20*i-12*v+(a-a%2)
@@ -364,10 +375,12 @@ open BetaKernel.Table B6430Wall1R
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 8000
 def wall1RowII48 (x:ℕ → ℚ):Prop :=
- 1056*524288+128*(qDegree x-524288)≤120*x 10+1544*uDegree x-772*yDegree x+1872*(x 4+x 5)-2160*x 6 ∨
- (yDegree x≤3072 ∧ 48*524288+4*(qDegree x-524288)≤8*x 10+64*uDegree x+41*yDegree x+16*(x 4+x 5)-96*x 6) ∨
- (9344≤yDegree x ∧ 384*524288+48*(qDegree x-524288)≤44*x 10+568*uDegree x-516*yDegree x+88*(x 4+x 5)-792*x 6) ∨
- (3072≤yDegree x ∧ yDegree x≤9344 ∧ 48*524288+4*(qDegree x-524288)≤8*x 10+64*uDegree x-71*yDegree x+16*(x 4+x 5)-96*x 6+112*((8319+164*yDegree x)/256))
+ 10464*524288+1504*(qDegree x-524288)≤1164*x 10+15304*uDegree x-7652*yDegree x+16248*(x 4+x 5)-21328*x 6 ∨
+ (yDegree x≤2560 ∧ 1*(48*524288+4*(qDegree x-524288))≤1*(8*x 10+64*uDegree x+17*yDegree x+16*(x 4+x 5)-96*x 6)+24*(0+1*yDegree x)) ∨
+ (2560≤yDegree x ∧ yDegree x≤32768 ∧ 20*(432*524288+60*(qDegree x-524288))≤20*(48*x 10+632*uDegree x-557*yDegree x+96*(x 4+x 5)-888*x 6)+416*(0+11*yDegree x)) ∨
+ (32768≤yDegree x ∧ 96*524288+8*(qDegree x-524288)≤12*x 10+144*uDegree x-142*yDegree x+24*(x 4+x 5)-336*x 6) ∨
+ (256≤yDegree x ∧ yDegree x≤6144 ∧ 2*(816*524288+36*(qDegree x-524288))≤2*(96*x 10+1176*uDegree x-1087*yDegree x+1512*(x 4+x 5)-1648*x 6)+1464*(300+1*yDegree x)) ∨
+ (6400≤yDegree x ∧ 240*524288+4*(qDegree x-524288)≤32*x 10+344*uDegree x-351*yDegree x+408*(x 4+x 5)-504*x 6)
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
 namespace ProximityPrize.SubmissionBinaryLower.T60
@@ -377,16 +390,22 @@ set_option maxRecDepth 6000
 inductive Bill (x:ℕ→ℚ) (z:ℚ):Prop where
  | sm (row:0≤21*(x 10/2)+39*uDegree x-15*yDegree x-40*(qDegree x-x 14)+20*((x 18-x 19)/2+yDegree x/4)+100*(x 4+x 5)-11*x 5-42*x 6+8*(x 8-z)):Bill x z
  | sp (row:0≤43*(x 10/2)+42*uDegree x-18*yDegree x-56*(qDegree x-x 14)+27*((x 18-x 19)/2+yDegree x/4)+100*(x 4+x 5)-86*x 6+8*(x 8-z)):Bill x z
- | f2 (row:0≤21*(x 10/2)+6*uDegree x-1*yDegree x-11*(qDegree x-x 14)-5*qDegree x+42*(x 4+x 5)-9*x 5-34*x 6+2*(x 8-z)+3*((x 18-x 19)/2+yDegree x/4)):Bill x z
+ | f2 (row:0≤25*(x 10/2)+7*uDegree x-1*yDegree x-14*(qDegree x-x 14)-5*qDegree x+50*(x 4+x 5)-9*x 5-39*x 6+3*(x 8-z)+4*((x 18-x 19)/2+yDegree x/4)):Bill x z
  | f3 (row:0≤3*(x 10/2)+7*uDegree x-3*yDegree x-3*(qDegree x-x 14)-3*qDegree x+13*(x 4+x 5)-12*x 6+1*((x 18-x 19)/2+yDegree x/4)):Bill x z
- | zh (row:0≤30*(x 10/2)+51*uDegree x-21*yDegree x-18*(qDegree x-x 14)-30*qDegree x+100*(x 4+x 5)-100*x 6):Bill x z
- | uhstd63 (row:0≤16*(x 10/2)+16*uDegree x-7*yDegree x-4*(qDegree x-x 14)-15*qDegree x+37*(x 4+x 5)+5*x 5-38*x 6+1*(x 8-z)):Bill x z
- | z3 (row:0≤146*(x 10/2)+52*uDegree x-18*yDegree x-50*(qDegree x-x 14)-72*qDegree x+396*(x 4+x 5)-124*x 5-196*x 6+4*(x 8-z)+36*((x 18-x 19)/2+yDegree x/4)):Bill x z
- | u3lo63 (row:0≤8*(x 10/2)+5*uDegree x-4*yDegree x-5*(qDegree x-x 14)-3*qDegree x+24*(x 4+x 5)-7*x 5-15*x 6+1*(x 8-z)+2*((x 18-x 19)/2+yDegree x/4)+3*((x 18-x 19+yDegree x/4)/8)+6*((2097152+35*yDegree x)/96)):Bill x z
- | u3de64 (high:59920≤yDegree x) (row:0≤39*(x 10/2)+33*uDegree x-21*yDegree x-24*(qDegree x-x 14)-18*qDegree x+123*(x 4+x 5)-29*x 5-84*x 6+5*(x 8-z)+5*((x 18-x 19)/2+yDegree x/4)+24*((x 18-x 19+yDegree x/4)/8)+3*((262208+17*((x 18-x 19)/2))/8)):Bill x z
- | u3hi63 (high:63488≤yDegree x) (row:0≤21*(x 10/2)+16*uDegree x-21*yDegree x-14*(qDegree x-x 14)-6*qDegree x+65*(x 4+x 5)-17*x 5-44*x 6+2*(x 8-z)+1*((x 18-x 19)/2+yDegree x/4)+8*((x 18-x 19+yDegree x/4)/8)):Bill x z
- | ll (row:0≤316*(x 10/2)+316*uDegree x-143*yDegree x-63*(qDegree x-x 14)-311*qDegree x+775*(x 4+x 5)+44*x 5-759*x 6+54*(x 8-z)):Bill x z
- | e8lo63 (row:0≤78*(x 10/2)+42*uDegree x-11*yDegree x-54*(qDegree x-x 14)-17*qDegree x+132*(x 4+x 5)+22*x 5-145*x 6+10*(x 8-z)+14*((x 18-x 19)/2+yDegree x/4)+3*x 7):Bill x z
+ | zhnilnew66 (row:0≤1*(x 10/2)+4*uDegree x-2*yDegree x-1*(qDegree x-x 14)-2*qDegree x+6*(x 4+x 5)-6*x 6):Bill x z
+ | zhfirstnew66 (row:0≤13*(x 10/2)+19*uDegree x-8*yDegree x-8*(qDegree x-x 14)-11*qDegree x+35*(x 4+x 5)+6*x 5-39*x 6+1*((x 18-x 19)/2+yDegree x/4)):Bill x z
+ | zhlastnew66 (row:0≤16*(x 10/2)+16*uDegree x-7*yDegree x-4*(qDegree x-x 14)-15*qDegree x+28*(x 4+x 5)-39*x 6):Bill x z
+ | zh4new66 (row:0≤4*(x 10/2)+6*uDegree x-3*yDegree x-3*(qDegree x-x 14)-3*qDegree x+15*(x 4+x 5)-2*x 5-12*x 6+1*(x 8-z)+2*((x 18-x 19)/2+yDegree x/4)):Bill x z
+ | zh5new66 (row:0≤45*(x 10/2)+78*uDegree x-33*yDegree x-28*(qDegree x-x 14)-45*qDegree x+139*(x 4+x 5)+5*x 5-149*x 6+1*((x 18-x 19)/2+yDegree x/4)):Bill x z
+ | zh6new66 (row:0≤17*(x 10/2)+30*uDegree x-13*yDegree x-11*(qDegree x-x 14)-17*qDegree x+66*(x 4+x 5)-5*x 5-56*x 6+1*(x 8-z)+1*((x 18-x 19)/2+yDegree x/4)):Bill x z
+ | uhstd63 (row:0≤30*(x 10/2)+34*uDegree x-15*yDegree x-8*(qDegree x-x 14)-30*qDegree x+71*(x 4+x 5)+11*x 5-79*x 6+6*(x 8-z)):Bill x z
+ | z3 (row:0≤79*(x 10/2)+28*uDegree x-9*yDegree x-27*(qDegree x-x 14)-39*qDegree x+214*(x 4+x 5)-71*x 5-106*x 6+1*(x 8-z)+20*((x 18-x 19)/2+yDegree x/4)):Bill x z
+ | u3lo63 (row:0≤18*(x 10/2)+13*uDegree x-10*yDegree x-12*(qDegree x-x 14)-7*qDegree x+55*(x 4+x 5)-16*x 5-37*x 6+1*(x 8-z)+4*((x 18-x 19)/2+yDegree x/4)+8*((x 18-x 19+yDegree x/4)/8)+14*((2097152+35*yDegree x)/96)):Bill x z
+ | u3de66 (high:59920≤yDegree x) (row:0≤22*(x 10/2)+21*uDegree x-12*yDegree x-11*(qDegree x-x 14)-11*qDegree x+69*(x 4+x 5)-14*x 5-50*x 6+16*((x 18-x 19+yDegree x/4)/8)-31*(yDegree x-5500)):Bill x z
+ | u3hi63 (high:66000≤yDegree x) (row:0≤38*(x 10/2)+28*uDegree x-52*yDegree x-27*(qDegree x-x 14)-7*qDegree x+121*(x 4+x 5)-35*x 5-76*x 6+2*(x 8-z)+8*((x 18-x 19+yDegree x/4)/8)):Bill x z
+ | llone65 (row:0≤5*(x 10/2)+5*uDegree x-3*yDegree x-1*(qDegree x-x 14)-5*qDegree x+13*(x 4+x 5)-12*x 6):Bill x z
+ | llmany65 (row:0≤16*(x 10/2)+16*uDegree x-8*yDegree x-3*(qDegree x-x 14)-16*qDegree x+40*(x 4+x 5)+1*x 5-39*x 6+1*(x 8-z)):Bill x z
+ | e8lo63 (row:0≤68*(x 10/2)+33*uDegree x-8*yDegree x-46*(qDegree x-x 14)-14*qDegree x+121*(x 4+x 5)+9*x 5-122*x 6+9*(x 8-z)+12*((x 18-x 19)/2+yDegree x/4)+9*x 20):Bill x z
  | d8 (row:0≤3*(x 10/2)+10*uDegree x-5*yDegree x-8*(qDegree x-x 14)+4*((x 18-x 19)/2+yDegree x/4)+13*(x 4+x 5)+3*x 5-15*x 6+1*(x 8-z)):Bill x z
 structure Account (x:ℕ→ℚ) (z:ℚ) (i b v k r e w g a z0 c:ℤ):Prop where
  ii:(i:ℚ)≤x 4+x 5
@@ -416,7 +435,7 @@ theorem Account.sp (ac:Account x z i b v k r e w g a z0 c)
  push_cast at h
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h]
 theorem Account.f2 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
-  (pay:0≤21*k+6*(2*r+e)-1*e-11*(g-w)-5*g+42*i-9*b-34*v+5*d+2*(a-z0)+3*c):Bill x z:=by
+  (pay:0≤25*k+7*(2*r+e)-1*e-14*(g-w)-5*g+50*i-9*b-39*v+5*d+3*(a-z0)+4*c):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.f2
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -433,17 +452,66 @@ theorem Account.f3 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
-theorem Account.zh (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
-  (pay:0≤30*k+51*(2*r+e)-21*e-18*(g-w)-30*g+30*d+100*i-100*v):Bill x z:=by
+theorem Account.zhnilnew66 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
+  (pay:0≤1*k+4*(2*r+e)-2*e-1*(g-w)-2*g+6*i-6*v+2*d):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.zh
+ apply Bill.zhnilnew66
+ have h:=Int.cast_le (R:=ℚ).mpr pay
+ push_cast at h
+ have dn:=Int.cast_le (R:=ℚ).mpr dn
+ push_cast at dn
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
+theorem Account.zhfirstnew66 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:y≤0)
+  (pay:0≤13*k+19*(2*r+e)-8*e-8*(g-w)-11*g+35*i+6*b-39*v+11*d+1*c+2*y):Bill x z:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ apply Bill.zhfirstnew66
+ have h:=Int.cast_le (R:=ℚ).mpr pay
+ push_cast at h
+ have dn:=Int.cast_le (R:=ℚ).mpr dn
+ push_cast at dn
+ have yn:=Int.cast_le (R:=ℚ).mpr yn
+ push_cast at yn
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,yn]
+theorem Account.zhlastnew66 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:y≤0)
+  (pay:0≤16*k+16*(2*r+e)-7*e-4*(g-w)-15*g+28*i-39*v+9*d+7*y):Bill x z:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ apply Bill.zhlastnew66
+ have h:=Int.cast_le (R:=ℚ).mpr pay
+ push_cast at h
+ have dn:=Int.cast_le (R:=ℚ).mpr dn
+ push_cast at dn
+ have yn:=Int.cast_le (R:=ℚ).mpr yn
+ push_cast at yn
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,yn]
+theorem Account.zh4new66 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
+  (pay:0≤4*k+6*(2*r+e)-3*e-3*(g-w)-3*g+15*i-2*b-12*v+3*d+1*(a-z0)+2*c):Bill x z:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ apply Bill.zh4new66
+ have h:=Int.cast_le (R:=ℚ).mpr pay
+ push_cast at h
+ have dn:=Int.cast_le (R:=ℚ).mpr dn
+ push_cast at dn
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
+theorem Account.zh5new66 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
+  (pay:0≤45*k+78*(2*r+e)-33*e-28*(g-w)-45*g+139*i+5*b-149*v+45*d+1*c):Bill x z:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ apply Bill.zh5new66
+ have h:=Int.cast_le (R:=ℚ).mpr pay
+ push_cast at h
+ have dn:=Int.cast_le (R:=ℚ).mpr dn
+ push_cast at dn
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
+theorem Account.zh6new66 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
+  (pay:0≤17*k+30*(2*r+e)-13*e-11*(g-w)-17*g+66*i-5*b-56*v+17*d+1*(a-z0)+1*c):Bill x z:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ apply Bill.zh6new66
  have h:=Int.cast_le (R:=ℚ).mpr pay
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
 theorem Account.uhstd63 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:y≤0)
-  (pay:0≤16*k+16*(2*r+e)-7*e-4*(g-w)-15*g+37*i+5*b-38*v+9*d+1*(a-z0)+6*y):Bill x z:=by
+  (pay:0≤30*k+34*(2*r+e)-15*e-8*(g-w)-30*g+71*i+11*b-79*v+19*d+6*(a-z0)+11*y):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.uhstd63
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -454,7 +522,7 @@ theorem Account.uhstd63 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:y
  push_cast at yn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,yn]
 theorem Account.z3 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
-  (pay:0≤146*k+52*(2*r+e)-18*e-50*(g-w)-72*g+48*d+396*i-124*b-196*v+4*(a-z0)+36*c):Bill x z:=by
+  (pay:0≤79*k+28*(2*r+e)-9*e-27*(g-w)-39*g+214*i-71*b-106*v+26*d+1*(a-z0)+20*c):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.z3
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -463,7 +531,7 @@ theorem Account.z3 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
 theorem Account.u3lo63 {j8:ℤ} (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:(32:ℚ)*y≤4*(x 18-x 19)+yDegree x) (fee:(96:ℚ)*j8≤2097152+35*yDegree x)
-  (pay:0≤8*k+5*(2*r+e)-4*e-5*(g-w)-3*g+24*i-7*b-15*v+2*d+1*(a-z0)+2*c+3*y+6*j8):Bill x z:=by
+  (pay:0≤18*k+13*(2*r+e)-10*e-12*(g-w)-7*g+55*i-16*b-37*v+4*d+1*(a-z0)+4*c+8*y+14*j8):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.u3lo63
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -471,17 +539,17 @@ theorem Account.u3lo63 {j8:ℤ} (ac:Account x z i b v k r e w g a z0 c) (dn:d≤
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,yn,fee]
-theorem Account.u3de64 {j8:ℤ} (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:(32:ℚ)*y≤4*(x 18-x 19)+yDegree x) (high:59920≤yDegree x) (fee:(8:ℚ)*j8≤262208+17*((x 18-x 19)/2))
-  (pay:0≤39*k+33*(2*r+e)-21*e-24*(g-w)-18*g+123*i-29*b-84*v+9*d+5*(a-z0)+5*c+24*y+3*j8):Bill x z:=by
+theorem Account.u3de66 {j8:ℤ} (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:(32:ℚ)*y≤4*(x 18-x 19)+yDegree x) (high:59920≤yDegree x) (fee:yDegree x-5500≤(j8:ℚ))
+  (pay:0≤22*k+21*(2*r+e)-12*e-11*(g-w)-11*g+69*i-14*b-50*v+5*d+16*y-31*j8):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.u3de64 high
+ apply Bill.u3de66 high
  have h:=Int.cast_le (R:=ℚ).mpr pay
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,yn,fee]
-theorem Account.u3hi63 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:(32:ℚ)*y≤4*(x 18-x 19)+yDegree x) (high:63488≤yDegree x)
-  (pay:0≤21*k+16*(2*r+e)-21*e-14*(g-w)-6*g+65*i-17*b-44*v+3*d+2*(a-z0)+1*c+8*y):Bill x z:=by
+theorem Account.u3hi63 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:(32:ℚ)*y≤4*(x 18-x 19)+yDegree x) (high:66000≤yDegree x)
+  (pay:0≤38*k+28*(2*r+e)-52*e-27*(g-w)-7*g+121*i-35*b-76*v+4*d+2*(a-z0)+8*y):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.u3hi63 high
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -489,17 +557,26 @@ theorem Account.u3hi63 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (yn:(3
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,yn]
-theorem Account.ll (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
-  (pay:0≤316*k+316*(2*r+e)-143*e-63*(g-w)-311*g+775*i+44*b-759*v+316*d+54*(a-z0)):Bill x z:=by
+theorem Account.llone65 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
+  (pay:0≤5*k+5*(2*r+e)-3*e-1*(g-w)-5*g+13*i-12*v+5*d):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.ll
+ apply Bill.llone65
  have h:=Int.cast_le (R:=ℚ).mpr pay
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
-theorem Account.e8lo63 {j8:ℤ} (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (fee:(j8:ℚ)≤x 7)
-  (pay:0≤78*k+42*(2*r+e)-11*e-54*(g-w)-17*g+132*i+22*b-145*v+17*d+10*(a-z0)+14*c+3*j8):Bill x z:=by
+theorem Account.llmany65 (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0)
+  (pay:0≤16*k+16*(2*r+e)-8*e-3*(g-w)-16*g+40*i+1*b-39*v+16*d+1*(a-z0)):Bill x z:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ apply Bill.llmany65
+ have h:=Int.cast_le (R:=ℚ).mpr pay
+ push_cast at h
+ have dn:=Int.cast_le (R:=ℚ).mpr dn
+ push_cast at dn
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
+theorem Account.e8lo63 {j8:ℤ} (ac:Account x z i b v k r e w g a z0 c) (dn:d≤0) (fee:(j8:ℚ)≤x 20)
+  (pay:0≤68*k+33*(2*r+e)-8*e-46*(g-w)-14*g+121*i+9*b-122*v+14*d+9*(a-z0)+12*c+9*j8):Bill x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  apply Bill.e8lo63
  have h:=Int.cast_le (R:=ℚ).mpr pay
@@ -522,175 +599,10 @@ set_option maxHeartbeats 3600000
 set_option maxRecDepth 8000
 open T60
 def eighthGuard64 (x:ℕ→ℚ) (z:ℚ):Prop:=
- 1000000*x 1+2362333*x 4+1181086*x 5-1103926*x 6-82689*z+25066*x 7<284528000000
-private theorem expense_cut_d0 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
-  (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6)
-  (cc:x 11-x 13-x 1+7/2-x 12/2≤0)
-  (direct:directObjective x z < 290397) (lead:leadingObjective x z < 292469) (even:evenObjective47 x z < 285609)
-  (e8gate:eighthGuard64 x z)
-  (log:Bill x z∨wall1RowII48 x):False:=by
- simp only [directObjective, leadingObjective, evenObjective47] at direct lead even
- obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
- unfold terminalSmall.Predicate0 at n0; unfold terminalSmall.Predicate1 at n1; unfold terminalSmall.Predicate2 at n3
- unfold terminalSmall.Predicate8 at p8; unfold terminalSmall.Predicate9 at p9; unfold terminalSmall.Predicate10 at p10
- unfold terminalSmall.Predicate11 at p11; unfold terminalSmall.Predicate12 at p12; unfold terminalSmall.Predicate13 at p13
- unfold terminalSmall.Predicate14 at p14; unfold terminalSmall.Predicate15 at p15; unfold terminalSmall.Predicate16 at p16
- unfold terminalSmall.Predicate17 at p17; unfold sRow qDegree at s
- rcases log with h|h
- ·cases h with
-  | sm log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | sp log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | f2 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | f3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | zh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | uhstd63 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | z3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | u3lo63 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | u3de64 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;linarith only[log,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | u3hi63 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;linarith only[log,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | ll log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | e8lo63 log => unfold eighthGuard64 at e8gate;unfold qDegree uDegree yDegree at log;linarith only[e8gate,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | d8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
- ·unfold wall1RowII48 qDegree uDegree yDegree at h
-  rcases h with a|⟨a,d⟩|⟨a,d⟩|⟨a,d,h⟩ <;> linarith [direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-private theorem expense_cut_d1 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
-  (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6)
-  (c:terminalSmall.Predicate33 x) (p:terminalSmall.Predicate35 x)
-  (bb:4*(x 17+x 14-x 16)-4*x 1+2*x 13+x 12+11≤0)
-  (direct:directObjective x z < 290397) (lead:leadingObjective x z < 292469) (even:evenObjective47 x z < 285609)
-  (e8gate:eighthGuard64 x z)
-  (log:Bill x z∨wall1RowII48 x):False:=by
- simp only [directObjective, leadingObjective, evenObjective47] at direct lead even
- obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
- unfold terminalSmall.Predicate0 at n0; unfold terminalSmall.Predicate1 at n1; unfold terminalSmall.Predicate2 at n3
- unfold terminalSmall.Predicate8 at p8; unfold terminalSmall.Predicate9 at p9; unfold terminalSmall.Predicate10 at p10
- unfold terminalSmall.Predicate11 at p11; unfold terminalSmall.Predicate12 at p12; unfold terminalSmall.Predicate13 at p13
- unfold terminalSmall.Predicate14 at p14; unfold terminalSmall.Predicate15 at p15; unfold terminalSmall.Predicate16 at p16
- unfold terminalSmall.Predicate17 at p17; unfold sRow qDegree at s
- unfold terminalSmall.Predicate33 at c; unfold terminalSmall.Predicate35 at p
- rcases log with h|h
- ·cases h with
-  | sm log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | sp log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | f2 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | f3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | zh log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | uhstd63 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | z3 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | u3lo63 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | u3de64 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;linarith only[log,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | u3hi63 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;linarith only[log,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | ll log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | e8lo63 log => unfold eighthGuard64 at e8gate;unfold qDegree uDegree yDegree at log;linarith only[e8gate,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | d8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
- ·unfold wall1RowII48 qDegree uDegree yDegree at h
-  rcases h with a|⟨a,d⟩|⟨a,d⟩|⟨a,d,h⟩ <;> linarith [direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-theorem expense_cut {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
-  (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6)
-  (e8gate:eighthGuard64 x z)
-  (log:Bill x z∨wall1RowII48 x):terminalPrices x z:=by
- unfold terminalPrices
- by_contra fail
- push Not at fail
- obtain ⟨direct,lead,even⟩:=fail
- rcases cut_disjunction row with cc | ⟨c,p,bb⟩
- ·exact expense_cut_d0 row hz short39 tight42 cc direct lead even e8gate log
- ·exact expense_cut_d1 row hz short39 tight42 c p bb direct lead even e8gate log
+ 1000000*x 1+2362333*x 4+1181086*x 5-1103926*x 6-82689*z+90000*x 20<285614000000
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-section
-open BetaKernel.Table B6430Wall1R
-set_option maxHeartbeats 1800000
-set_option maxRecDepth 6200
-def EvenRow49 (A0 A1 V D0 U F W AA C0 JT:ℤ) (x:ℕ→ℚ) (z m db dt:ℚ):Prop:=
- 2*(V*x 6-A0*(x 4+x 5)+A1*x 5)+2*(2*D0+U+W)*db+(2*D0+3*U-W)*dt ≤
-  2*(D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
-  F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+JT*m)
-inductive EvenRows49 (x:ℕ→ℚ) (z db dt:ℚ):Prop where
- | s32Tiny {m:ℚ} (h0:64+4*(qDegree x-524288)≤ yDegree x)
-   (pay:EvenRow49 46067 23035 21210 10655 7005 11670 10000 1443 2523 0 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt) (ym:m≤ yDegree x):EvenRows49 x z db dt
- | s64Tiny {m:ℚ} (h0:128+4*(qDegree x-524288)≤ yDegree x)
-   (pay:EvenRow49 45716 22860 21048 9924 7600 12696 10000 1432 2576 0 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt) (ym:m≤ yDegree x):EvenRows49 x z db dt
- | s128Lower {m:ℚ} (h0:256+4*(qDegree x-524288)≤ yDegree x) (h1:yDegree x≤2048) (h2:5*m≤4100+yDegree x)
-   (pay:EvenRow49 19330 9666 8900 4407 3003 3375 4267 605 1130 11889 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt)
-   (more:EvenRow49 6266 4578 6011 2968 2034 2093 2875 284 753 7104 x z m db dt):EvenRows49 x z db dt
- | s128Upper {m:ℚ} (h0:256+4*(qDegree x-524288)≤ yDegree x) (h1:2304≤ yDegree x) (h2:5*m≤500+3*yDegree x)
-   (pay:EvenRow49 9671 4836 4447 2108 1597 2655 2122 262 547 2655 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt)
-   (more:EvenRow49 5914 2663 3608 1712 1289 2145 1715 89 432 1896 x z m db dt):EvenRows49 x z db dt
- | s128Mid {m:ℚ} (h0:256+4*(qDegree x-524288)≤ yDegree x) (h1:3584≤ yDegree x) (h2:100*m≤43000+59*yDegree x)
-   (pay:EvenRow49 51547 25776 23733 11231 8529 14183 11317 1615 2909 13743 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt)
-   (more:EvenRow49 5914 2663 3608 1712 1289 2145 1715 89 432 1896 x z m db dt):EvenRows49 x z db dt
- | s128Big {m:ℚ} (h0:256+4*(qDegree x-524288)≤ yDegree x) (h1:4608≤ yDegree x)
-   (pay:EvenRow49 1933 967 890 420 321 541 421 61 108 0 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt)
-   (more:EvenRow49 1965 886 1202 569 432 726 568 30 142 0 x z m db dt) (ym:m≤ yDegree x):EvenRows49 x z db dt
- | s256One {m:ℚ} (h0:512+4*(qDegree x-524288)≤ yDegree x) (h1:yDegree x=512) (h2:(qDegree x-524288)=0) (h3:m≤1)
-   (pay:EvenRow49 1289 644 593 281 213 353 283 40 75 364 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt):EvenRows49 x z db dt
- | s256Two {m:ℚ} (h0:512+4*(qDegree x-524288)≤ yDegree x) (h1:yDegree x=1024) (h2:(qDegree x-524288)=0) (h3:m≤128)
-   (pay:EvenRow49 1289 644 593 281 213 353 283 40 75 364 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt):EvenRows49 x z db dt
- | s256Three {m:ℚ} (h0:512+4*(qDegree x-524288)≤ yDegree x) (h1:yDegree x=1536) (h2:(qDegree x-524288)=256) (h3:m≤480)
-   (pay:EvenRow49 1289 644 593 281 213 353 283 40 75 364 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt):EvenRows49 x z db dt
- | s256Four {m:ℚ} (h0:512+4*(qDegree x-524288)≤ yDegree x) (h1:yDegree x=2048) (h2:m≤880)
-   (pay:EvenRow49 1289 644 593 281 213 353 283 40 75 364 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt):EvenRows49 x z db dt
- | s256Five {m:ℚ} (h0:512+4*(qDegree x-524288)≤ yDegree x) (h1:yDegree x=2560) (h2:(qDegree x-524288)=512) (h3:m≤1600)
-   (pay:EvenRow49 4514 2256 2075 983 747 1247 987 121 252 0 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt):EvenRows49 x z db dt
- | s256Big {m:ℚ} (h0:512+4*(qDegree x-524288)≤ yDegree x) (h1:3072≤ yDegree x)
-   (pay:EvenRow49 4514 2256 2075 983 747 1247 987 121 252 0 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt) (ym:m≤ yDegree x):EvenRows49 x z db dt
- | s512One {m:ℚ} (h0:1024+4*(qDegree x-524288)≤ yDegree x) (h1:yDegree x=1024) (h2:(qDegree x-524288)=0) (h3:m≤1)
-   (pay:EvenRow49 1934 967 890 426 315 523 424 54 110 672 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt):EvenRows49 x z db dt
- | s512Two {m:ℚ} (h0:1024+4*(qDegree x-524288)≤ yDegree x) (h1:yDegree x=2048) (h2:(qDegree x-524288)=0) (h3:m≤256)
-   (pay:EvenRow49 1934 967 890 426 315 523 424 54 110 672 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt):EvenRows49 x z db dt
- | s512Big {m:ℚ} (h0:1024+4*(qDegree x-524288)≤ yDegree x) (h1:3072≤ yDegree x)
-   (pay:EvenRow49 1933 967 890 425 316 527 423 61 109 0 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt) (ym:m≤ yDegree x):EvenRows49 x z db dt
- | s1024One {m:ℚ} (h0:2048+4*(qDegree x-524288)≤ yDegree x) (h1:yDegree x=2048) (h2:(qDegree x-524288)=0) (h3:m≤1)
-   (pay:EvenRow49 2579 1289 1186 564 424 705 565 71 145 705 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt):EvenRows49 x z db dt
- | s1024Big {m:ℚ} (h0:2048+4*(qDegree x-524288)≤ yDegree x) (h1:4096≤ yDegree x)
-   (pay:EvenRow49 1289 645 593 282 212 353 282 35 74 0 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt) (ym:m≤ yDegree x):EvenRows49 x z db dt
- | s2048Big {m:ℚ} (h0:4096+4*(qDegree x-524288)≤ yDegree x)
-   (pay:EvenRow49 1295 647 590 283 212 353 282 0 74 0 x z m db dt)
-   (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
-   (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt) (ym:m≤ yDegree x):EvenRows49 x z db dt
-end
 section
 open B6430Wall1R BetaKernel.Table
 section
@@ -699,15 +611,12 @@ set_option maxRecDepth 6300
 structure Core48 (x:ℕ→ℚ) (z:ℚ):Prop where
  row:DegreeRows x
  hz:z≤x 8
- short39:1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6
+ short39:1000*x 1+1310*(2*x 4+x 5)≤312014000+1197*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤314300000+1145*x 6
  cor:wall1Correction x
- op1:evenObjective47 x z<285609
- op2:leadingObjective x z<292469
- op3:directObjective x z<290397
-def Core48.still (x:ℕ→ℚ) (z:ℚ):=(wall1RowI x∧lossE x∧Grows48 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19)
- (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)) ∨
-  (wall1RowIII x∧lossEven72 x∧EvenRows49 x z 0 0)
+ op1:evenObjective47 x z<286766
+ op2:leadingObjective x z<293800
+ op3:directObjective x z<291672
 end
 section
 set_option maxHeartbeats 1800000
@@ -731,12 +640,12 @@ structure Plain53 (x:ℕ→ℚ) (z:ℚ):Prop where
  p17:x 8+(x 15-2*x 19)+4*(x 10+x 14-(524288+(x 18-x 19)/2))+2097176≤9*x 1
  odd:2*x 18+1≤x 15
  s:4*x 6-2*x 5-3*x 4≤x 10+x 14-(524288+(x 18-x 19)/2)
- short39:1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6
+ short39:1000*x 1+1310*(2*x 4+x 5)≤312014000+1197*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤314300000+1145*x 6
  cor:524288+(x 18-x 19)/2+2*(x 15-2*x 19)≤x 10/2+(x 17+x 15-x 19)+x 14+2*x 6+2*(x 4+x 5)
- op3:(1000000*x 1+2436490*x 4+1218181*x 5-1087331*x 6-67688*z)/1000000<290397
- op2:(1000000*x 1+2490636*x 4+1245221*x 5-1108016*x 6-63613*z)/1000000<292469
- op1:(1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000<285609
+ op3:(1000000*x 1+2436490*x 4+1218181*x 5-1087331*x 6-67688*z)/1000000<291672
+ op2:(1000000*x 1+2490636*x 4+1245221*x 5-1108016*x 6-63613*z)/1000000<293800
+ op1:(1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000<286766
  r0:52+8*x 11+16*x 17≤17*x 1+7*x 8+4*x 12+16*x 16
  r1:70+16*x 11+9*x 17+3*x 18≤22*x 1+3*x 8+15*x 12+13*x 13+6*x 16
  r2:9+2*x 11+x 17+x 18≤3*x 1+x 12+2*x 13

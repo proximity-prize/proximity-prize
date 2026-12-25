@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthJetMint49
 import ProximityPrize.SubmissionBinaryLower.LightIdentity54
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 900000

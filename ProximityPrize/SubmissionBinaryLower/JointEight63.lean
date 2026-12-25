@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.JLinear53
 import ProximityPrize.SubmissionBinaryLower.JMass48
+set_option linter.all false
 
 set_option Elab.async false
 section
