@@ -120,7 +120,7 @@ def priceBand (b u : ℕ) : ℕ :=
   if u=8 then (if b≤5 then 1156 else if b≤12 then 1171 else if b≤18 then 1201 else 1231) else
   (1232)
 
-def income (b u : ℕ) : ℕ := (priceBand b u + 450) * 100000000000000
+def income (b u : ℕ) : ℕ := (priceBand b u + 585) * 100000000000000
 def night (b u e v : ℕ) : Trial := (dusk (b+e) (u+v)).val
 def schedule (b u : ℕ) :=
   passesI (day b u).val (night b u) b u (income b u) = true ∧
@@ -284,7 +284,7 @@ theorem priced_prime (src : Source ρ fam R E)
   by_contra hx
   exact hr.large.not_ge (hr.graph q src.seed (graph_sound (graph hu)) (fun he => (hx he).elim))
 
-theorem main_alternatives (ρ : K →+* k) (fam : Family) (hcount : 245500000000000000 = fam.labels.card) :
+theorem main_alternatives (ρ : K →+* k) (fam : Family) (hcount : 245350000000000000 = fam.labels.card) :
     ∃ R H, Source ρ fam R E ∧ First fam (fieldJet E ρ fam) R H ∧
       MaximalHit fam (fieldJet E ρ fam) R H ∧
       (PrimeCase fam (fieldJet E ρ fam) R H ∨ crest H.totalDegree (Raw.index H)) := by

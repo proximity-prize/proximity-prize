@@ -1193,13 +1193,13 @@ def On (g : Decoders) (w : K) (P : Ideal R) (U : Finset K) : Prop :=
   ∀ z ∈ U, ∀ f ∈ P, aeval (point g w z) f = 0
 def Packet (g : Decoders) (w : K) (U : Finset K) (h : ℕ) : Prop :=
   ∃ (r : I → K) (B V : Polynomial K) (F : Decoders) (a : ℕ),
-    Chord r g U B V F a w ∧ (∀ z ∈ U, 178450 ≤ (marks r (g z)).card) ∧
-    a+h = B.natDegree ∧ 245500000000000000 = U.card
+    Chord r g U B V F a w ∧ (∀ z ∈ U, 178440 ≤ (marks r (g z)).card) ∧
+    a+h = B.natDegree ∧ 245350000000000000 = U.card
 def slots : (Fin 3 ⊕ Fin 2) ≃ Fin 5 := finSumFinEquiv
 abbrev Generic (d : ℕ) := FractionRing (MvPolynomial (Fin d) Ω)
 def slotsT : (Fin 4 ⊕ Fin 1) ≃ Fin 5 := finSumFinEquiv
 def slotsS : (Fin 4 ⊕ Fin 1) ≃ Fin 5 := slotsT.trans (Equiv.swap 3 4)
-def «Y» : System := boxSpace slots Ω 11003 3612 ![0,0]
+def «Y» : System := boxSpace slots Ω 44012 14448 ![0,0]
 def S : System := boxSpace slots Ω 0 0 ![1,0]
 def T : System := boxSpace slots Ω 0 0 ![0,1]
 def jetIdeal (P : Ideal R) : Ideal (MvPolynomial (Fin 3) Ω) :=
@@ -1231,15 +1231,15 @@ structure Line (L : Ideal R) : Prop where
   seed : Nonconstant L 3
   other : Nonconstant L 4
   light : TwoLight L
-def degreeG (P : Ideal R) := mixed P [«Y»,S,T] / 11003
-def degreeI (P : Ideal R) := mixed P [«Y»,«Y»,S] / 11003^2
-def degreeJ (P : Ideal R) := mixed P [«Y»,«Y»,T] / 11003^2
+def degreeG (P : Ideal R) := mixed P [«Y»,S,T] / 44012
+def degreeI (P : Ideal R) := mixed P [«Y»,«Y»,S] / 44012^2
+def degreeJ (P : Ideal R) := mixed P [«Y»,«Y»,T] / 44012^2
 def surfaceN (C : Ideal R) := mixed C [S,T]
-def surfaceH (C : Ideal R) := mixed C [«Y»,S] / 11003
-def surfaceJ (C : Ideal R) := mixed C [«Y»,T] / 11003
+def surfaceH (C : Ideal R) := mixed C [«Y»,S] / 44012
+def surfaceJ (C : Ideal R) := mixed C [«Y»,T] / 44012
 def lineN (L : Ideal R) := mixed L [S]
 def lineR (L : Ideal R) := mixed L [T]
-def lineH (L : Ideal R) := mixed L [«Y»] / 11003
+def lineH (L : Ideal R) := mixed L [«Y»] / 44012
 end Iris71.Geo
 end
 end

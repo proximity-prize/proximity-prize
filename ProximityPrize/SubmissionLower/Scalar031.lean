@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.02. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.03. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Scalar030
 
 open Aster71
@@ -16,7 +16,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7103.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -30,23 +30,24 @@ local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
 def shortValues : List (ℕ × ℕ) := [
-  (129308147943,441885),
-  (110536495158,391672),
-  (92868437960,341706),
-  (76734173607,293684),
-  (61797423064,246236),
-  (48502877467,201474),
-  (36508545660,158191),
-  (26273743728,118932),
-  (17450637323,82635),
-  (10513298550,52300),
+  (129960103968,442056),
+  (111461191509,392772),
+  (94356656576,345202),
+  (78329265070,297888),
+  (63795601961,252587),
+  (50433031220,208019),
+  (38672452575,166359),
+  (28185696996,126487),
+  (19418110040,91014),
+  (12035858605,58962),
+  (6498865148,33400),
   (0,0),
   (0,0)]
 
 def storedCols (i : ℕ) := (shortValues[i]?.getD (0,0)).1
 def storedFees (i : ℕ) := (shortValues[i]?.getD (0,0)).2
 
-theorem short_values (i : ℕ) (hi : i<12) :
+theorem short_values (i : ℕ) (hi : i<13) :
     shortCols i = storedCols i ∧ shortFees i = storedFees i := by
   interval_cases i
   · exact sr0
@@ -61,34 +62,35 @@ theorem short_values (i : ℕ) (hi : i<12) :
   · exact sr9
   · exact sr10
   · exact sr11
+  · exact sr12
 
-theorem table_eq (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i : ℕ,i<12 → shortRow g i = data i) :
-    rows 35 9 g = loop data 12 := by
+theorem table_eq (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i : ℕ,i<13 → shortRow g i = data i) :
+    rows 36 10 g = loop data 13 := by
   unfold rows
-  rw [show 35/3+1=12 by decide,loop_eq,loop_eq]
+  rw [show 36/3+1=13 by decide,loop_eq,loop_eq]
   exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-theorem join_short {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+35115500) :
-    a = 262144*b+35115500 := by rw [ha,hb,he]
+theorem join_short {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+135658244) :
+    a = 262144*b+135658244 := by rw [ha,hb,he]
 
 theorem surplus :
-    columns 92 35 9 131071 (68*178450) =
-      262144*cost 92 35 9 68 + 35115500 := by
-  have hc := table_eq (rowCols 92 131071 (68*178450)) storedCols
+    columns 90 36 10 131071 (67*178440) =
+      262144*cost 90 36 10 67 + 135658244 := by
+  have hc := table_eq (rowCols 90 131071 (67*178440)) storedCols
     (fun i hi => (short_values i hi).1)
-  have hf := table_eq (rowFee 92 35 9 68) storedFees
+  have hf := table_eq (rowFee 90 36 10 67) storedFees
     (fun i hi => (short_values i hi).2)
-  have hc' := (rows_cols (show 0 < 131071 by decide) 92 35 9 (68*178450)).symm.trans hc
-  have hf' := (rows_fee 92 35 9 68).symm.trans hf
+  have hc' := (rows_cols (show 0 < 131071 by decide) 90 36 10 (67*178440)).symm.trans hc
+  have hf' := (rows_fee 90 36 10 67).symm.trans hf
   exact join_short hc' hf' (by decide +kernel)
 
 theorem small_pick {ι : Type} [Fintype ι] (pin msg : ι → k) (hn : Fintype.card ι = 262144) :
-    ∃ F ∈ vault pin msg 68 92 35 9 131071 (68*178450),F ≠ 0 := by
+    ∃ F ∈ vault pin msg 67 90 36 10 131071 (67*178440),F ≠ 0 := by
   apply pick
   rewrite [hn,surplus]
   exact Nat.lt_add_of_pos_right (by decide)
 
-end Scalar7102.Contact
+end Scalar7103.Contact
 end
 end
 
@@ -99,7 +101,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7103.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -132,8 +134,8 @@ theorem grid_inj (ρ : K →+* k) : Function.Injective (grid ρ) :=
 variable [CharP k 2130706433]
 
 theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
-    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178450)
-    (hf : altitude d F + g*j < m*178450) (ha : accepts (grid ρ) (word ρ fam) m F) :
+    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178440)
+    (hf : altitude d F + g*j < m*178440) (ha : accepts (grid ρ) (word ρ fam) m F) :
     toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine order_at (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans hp)
@@ -142,18 +144,18 @@ theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
   rw [grid,Polynomial.eval_map_apply,fam.mem_hits.mp (hs hi)]
   rfl
 
-theorem new_seed (ρ : K →+* k) (fam : Family) (hcount : 29390000000000000 = fam.labels.card) (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) :
-    ∃ F : Form k,Seed fam (fieldJet E ρ fam) F ∧ accepts (grid ρ) (word ρ fam) 68 F := by
+theorem new_seed (ρ : K →+* k) (fam : Family) (hcount : 29530000000000000 = fam.labels.card) (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) :
+    ∃ F : Form k,Seed fam (fieldJet E ρ fam) F ∧ accepts (grid ρ) (word ρ fam) 67 F := by
   obtain ⟨F,hF,hn⟩ := small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
   obtain ⟨hp,ha⟩ := mem_vault.mp hF
   obtain ⟨hb,hh⟩ := (physical_iff (by decide)).mp hp
-  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 9 ≤ 35) hb)
+  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 10 ≤ 36) hb)
   refine ⟨F,⟨hn,hd,hi,hh,(fun z hz => ?_),hcount⟩,ha⟩
   rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=47379) hz (hdeg hz) (by decide)
+  exact sample_order (j:=0) (g:=47369) hz (hdeg hz) (by decide)
     (by rw [mul_zero,add_zero];exact hh) ha
 
-end Scalar7102.Contact
+end Scalar7103.Contact
 end
 end
 
@@ -164,7 +166,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7103.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -214,7 +216,7 @@ theorem boundary_rank (pin msg : ι → k) (m a w l d n : ℕ) :
       finrank k (vault pin msg m a w l d n) :=
   cut_dim _ fun _ hf he => boundary_fall hf he
 
-end Scalar7102.Contact
+end Scalar7103.Contact
 end
 end
 
@@ -225,7 +227,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7103.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -288,7 +290,7 @@ theorem boundary_independent (hf : ∀ i,W i ∈ physical k a w l d (n+1))
   have he := physical_relation hf hi p hh i
   exact (mul_eq_zero.mp ((hp i).symm.trans (by rw [he,map_zero]))).resolve_left hq
 
-end Scalar7102.Contact
+end Scalar7103.Contact
 end
 end
 
@@ -299,7 +301,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7103.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -363,7 +365,7 @@ theorem strata_step (hn : n < t) :
   rw [finrank_span_eq_card hj,Fintype.card_fin] at h
   exact h
 
-end Scalar7102.Contact
+end Scalar7103.Contact
 end
 end
 
@@ -374,7 +376,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7103.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -396,15 +398,15 @@ local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
 open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
-def heightAt (m j : ℕ) := m*178450-47379*j
+def heightAt (m j : ℕ) := m*178440-47369*j
 
 def tier (E : Type) [Field E] [Algebra (Polynomial k) E] (ρ : K →+* k)
     (fam : Family) (m a w j : ℕ) :=
   strata E (grid ρ) (word ρ fam) m a w 131071 (heightAt m j)
 
 theorem short_row (hf : F ∈ physical k 7619 3284 3284 131071 n)
-    (hn : n ≤ 5650*178450) : ShortEq k (toE F) := by
-  refine ⟨F,10903,5650*178450+881*7619,⟨?_,?_⟩,by decide,rfl⟩
+    (hn : n ≤ 5650*178440) : ShortEq k (toE F) := by
+  refine ⟨F,10903,5650*178440+881*7619,⟨?_,?_⟩,by decide,rfl⟩
   · intro x hx
     obtain ⟨he,ht⟩ := phys_mem.mp hf x hx
     have hd := (entry.mp he).1
@@ -420,7 +422,7 @@ theorem vault_order (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree �
   by_cases hh : 0 < heightAt m j
   · obtain ⟨hp,ha⟩ := mem_vault.mp hf
     have ht := ((physical_iff hh).mp hp).2
-    exact sample_order (g:=47379) hz (hdeg hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
+    exact sample_order (g:=47369) hz (hdeg hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
   rw [Nat.eq_zero_of_not_pos hh,vault_zero,Submodule.mem_bot] at hf
   rw [hf,map_zero]
   exact zero_mem _
@@ -443,7 +445,7 @@ theorem tier_short (ρ : K →+* k) (fam : Family) (hdeg : ∀ {z}, z ∈ fam.la
   exact ⟨(flat_mem.mp (vault_cap (E:=E) hF)).1,
     short_row (mem_vault.mp hF).1 (Nat.sub_le ..),fun z hz => vault_order hdeg hF hz⟩
 
-end Scalar7102.Contact
+end Scalar7103.Contact
 end
 end
 
@@ -454,7 +456,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7103.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -506,19 +508,19 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 variable [CharP k 2130706433]
 
 theorem tier_bill (ρ : K →+* k) (fam : Family) (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) (m a w : ℕ) :
-    columns a w w 131071 (m*178450) ≤
-      262144*cost a w w m + 47379*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
-  have h := vault_bound (grid ρ) (word ρ fam) m a w w 131071 (m*178450)
+    columns a w w 131071 (m*178440) ≤
+      262144*cost a w w m + 47369*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
+  have h := vault_bound (grid ρ) (word ρ fam) m a w w 131071 (m*178440)
   rw [IRSProfile.card_index] at h
   refine h.trans (Nat.add_le_add_left ?_ _)
   apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 131071 n))
-    (fun j => finrank E (tier E ρ fam m a w j)) (m*178450) 47379 a
+    (fun j => finrank E (tier E ρ fam m a w j)) (m*178440) 47369 a
   · rw [vault_zero,finrank_bot]
   · exact fun j i hi => strata_step hi
   obtain ⟨z,hz,_⟩ := fam.pair
   rw [(tier_stage ρ fam hdeg m a w a).small (Nat.lt_succ_self _) ⟨z,hz⟩,finrank_bot]
 
-end Scalar7102.Contact
+end Scalar7103.Contact
 end
 end
 
@@ -529,7 +531,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7103.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -595,7 +597,7 @@ theorem sample_data (ρ : K →+* k) (hd : NaturalDeriv k δ) (fam : Family) :
   ⟨fun c => hd.constant (ρ c),hd.var,sample_char,sample_fresh ρ,Subset.rfl,
     sample_inj ρ fam,fun z _ => sample_init ρ fam z,fun _ _ => point_aligned hd _⟩
 
-end Scalar7102.Contact
+end Scalar7103.Contact
 end
 end
 
@@ -606,7 +608,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7103.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -629,26 +631,26 @@ open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
 structure TwoSurpluses : Prop where
-  one : 262144*cost 7619 3284 3284 5650 + 45781322277396569133 ≤
-    columns 7619 3284 3284 131071 (5650*178450)
-  two : 262144*cost 15988 6891 6891 11930 + 1876926560688902192446 ≤
-    columns 15988 6891 6891 131071 (11930*178450)
+  one : 262144*cost 7619 3284 3284 5650 + 45440349025433367133 ≤
+    columns 7619 3284 3284 131071 (5650*178440)
+  two : 262144*cost 15988 6816 6816 11914 + 1797841704808574727166 ≤
+    columns 15988 6816 6816 131071 (11914*178440)
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47379*s=(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+47379*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47379)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47369*s=(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+47369*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47369)
   rw [he]
-  have hx : r ≤ 47379*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  have hx : r ≤ 47369*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 
 def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) :
-    Supply fam.labels (fieldJet E ρ fam) 15988 6891 15988 (fun _ _ => True) longSum where
-  spaces := tier E ρ fam 11930 15988 6891
-  proper := fun j _ => tier_stage ρ fam hdeg 11930 15988 6891 j
+    Supply fam.labels (fieldJet E ρ fam) 15988 6816 15988 (fun _ _ => True) longSum where
+  spaces := tier E ρ fam 11914 15988 6816
+  proper := fun j _ => tier_stage ρ fam hdeg 11914 15988 6816 j
   rows := fun _ _ _ _ => Submodule.subset_span trivial
-  lower := step_scalar (by unfold longSum;norm_num) h.two (tier_bill ρ fam hdeg 11930 15988 6891)
+  lower := step_scalar (by unfold longSum;norm_num) h.two (tier_bill ρ fam hdeg 11914 15988 6816)
 
 def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) :
     Supply fam.labels (fieldJet E ρ fam) 7619 3284 7619
@@ -666,7 +668,7 @@ theorem realized (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) (hdeg : ∀ 
   exact ⟨⟨⟨B,rate,hr,(lifted E).comp ρ,ν Polynomial.X,δ,sample_data ρ hd fam,
     long_supply h ρ fam hdeg⟩,rfl,sample_base ρ hd,short_supply h ρ fam hdeg⟩⟩
 
-end Scalar7102.Contact
+end Scalar7103.Contact
 end
 end
 
@@ -677,7 +679,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -744,7 +746,7 @@ theorem first_diff (x : ℤ) : firstCut x - firstCut (x-2) = stair x := by
     show (x-2)%2=x%2 by omega]
   ring
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -755,7 +757,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -797,7 +799,7 @@ theorem slice_cut (a b : ℕ) :
     push_cast
     linear_combination -(1/864)*stair_diff ((b:ℤ)-a)
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -808,7 +810,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -849,7 +851,7 @@ theorem extra_diff (a b : ℤ) :
     show b-2*(a+1)=b-2*a-1-1 by ring,show b+3-3*(a+1+1)=b-3*(a+1) by ring]
   ring
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -860,7 +862,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -895,7 +897,7 @@ theorem raw_cut (a b : ℕ) :
     rw [portion_step _ _ _ (by omega)]
     linarith only [he]
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -906,7 +908,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -945,7 +947,7 @@ theorem mid_eq {f : ℕ → ℤ} (h : Fourth n f) :
     intro i hi
     simpa only [Nat.add_right_comm _ 1] using h (i+1) (by omega)
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -956,7 +958,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -1011,7 +1013,7 @@ theorem amt_series {f : ℕ → PairN} (h : Fourth n (fun i => amt (f i))) :
   push_cast
   ring
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -1022,7 +1024,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -1066,7 +1068,7 @@ theorem amt_grouped {f : ℕ → PairN} (hm : 0 < m)
   rw [grouped,ite_eq_right hn,amt_total,←by_lane hm (fun i => amt (f i)) n]
   exact sum_congr rfl fun r hr => amt_series (h r (mem_range.mp hr))
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -1077,7 +1079,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -1145,7 +1147,7 @@ theorem adj_three : ∀ x : ℕ,amt (adjThree x) = thirdCut x := by
   push_cast
   rw [show ((x:ℤ)%6).toNat = x%6 by omega]
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -1156,7 +1158,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -1213,7 +1215,7 @@ theorem amt_rubric (a b : ℕ) : amt (rubric a b) = 864*raw 1 3 a b := by
   push_cast
   ring
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -1224,7 +1226,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -1295,7 +1297,7 @@ theorem reg_three : Regular 6 adjThree := by
   rw [amt_three,lane_mod (m:=6) (hx i hi),lane_mod (m:=3) he,hx i hi]
   rfl
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -1306,7 +1308,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -1356,7 +1358,7 @@ theorem Regular.group {f : ℕ → PairN} {x : ℕ → ℕ} (h : Regular m f) (h
   intro i hi
   rw [hx _ ((lane_lt hm).mp hi)];push_cast;ring
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -1367,7 +1369,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -1419,7 +1421,7 @@ theorem sum_interval {M : Type} [AddCommMonoid M] {lo hi : ℕ} {g : ℕ → M}
   refine sum_subset (filter_subset _ _) fun i hi hn => hz i (mem_range.mp hi) ?_
   exact fun h => hn (mem_filter.mpr ⟨hi,h⟩)
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -1430,7 +1432,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -1471,7 +1473,7 @@ theorem amt_clipped {f : ℕ → PairN} (hf : Regular m f) (hm : 0 < m)
   push_cast
   ring
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -1482,7 +1484,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Census
+namespace Scalar7103.Census
 open Aster71.Census
 open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
 open scoped Classical
@@ -1520,7 +1522,7 @@ theorem amt_running (ha : ∀ i : ℕ,i<n → i*b ≤ a) (hw : ∀ i : ℕ,i<n �
     (a:=w) (b:=3*(a+1)) (p:=3*b) (q:=u) reg_three (by decide) (hh 3)
   simp only [running,rubric,amt_plus,amt_flip,hs,h₁,h₂,h₃,sum_add_distrib,sum_neg_distrib]
 
-end Scalar7102.Census
+end Scalar7103.Census
 end
 end
 
@@ -1531,7 +1533,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Tests
+namespace Scalar7103.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -1578,7 +1580,7 @@ theorem tailI_eq (hb : 0 < b) (hu : 0 < u) (a w n : ℕ) :
   rw [debit,ite_eq_right (by tauto)]
   simp
 
-end Scalar7102.Tests
+end Scalar7103.Tests
 end
 end
 

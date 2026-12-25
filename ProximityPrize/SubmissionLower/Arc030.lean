@@ -747,12 +747,12 @@ def drift (b u l : ℕ) := l*billRate b u
 
 structure Offer (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 879*k<y
-  cap : y≤879*l
+  above : 873*k<y
+  cap : y≤873*l
   gain : Cut (cash b u) (both b u a w l) (drift b u l)
-    (879*both b u a w l*47379) (k+1) (y-879*k) y
+    (873*both b u a w l*47369) (k+1) (y-873*k) y
   bend : Cut (cash b u) (both b u a w l) (drift b u l)
-    (879*both b u a w l*hazard u) (k+1) (y-879*k) e
+    (873*both b u a w l*hazard u) (k+1) (y-873*k) e
 
 theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : Offer b u a w l e x y) (h₁ : Offer b u a w l e x' y') :
@@ -767,7 +767,7 @@ theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
   have hS : blend θ (x+1) (x'+1)=blend θ x x'+1 := by unfold blend;ring
-  have hD : blend θ (y-879*x) (y'-879*x') = blend θ y y'-879*blend θ x x' := by unfold blend;ring
+  have hD : blend θ (y-873*x) (y'-873*x') = blend θ y y'-873*blend θ x x' := by unfold blend;ring
   constructor
   · exact (blend.self θ 0).symm.le.trans (blend.mono h h' hx hx')
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
@@ -800,9 +800,9 @@ variable {μ τ κ y : ℚ}
 def nodeTest (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
-  decide (879*k<y ∧ y≤879*l) &&
-    cutTest (cash b u) m n (879*m*47379) (k+1) (y-879*k) y &&
-    cutTest (cash b u) m n (879*m*hazard u) (k+1) (y-879*k) e
+  decide (873*k<y ∧ y≤873*l) &&
+    cutTest (cash b u) m n (873*m*47369) (k+1) (y-873*k) y &&
+    cutTest (cash b u) m n (873*m*hazard u) (k+1) (y-873*k) e
 
 theorem node_sound (he : 0<e) (h : nodeTest b u a w l e k j=true) :
     Offer b u a w l e k j := by
@@ -818,13 +818,13 @@ def Slash (c m n k : ℕ) (μ τ : ℚ) :=
   (m:ℚ)/((k+1:ℚ)*(k+1))+n/(k+1:ℚ)+m/(μ*τ*(τ-k))<c
 
 theorem slash (hp : 0<y) (he : 0<e)
-    (hc : Cut c m n (879*m*47379) (k+1:ℚ) (y-879*k) y)
-    (hd : Cut c m n (879*m*t) (k+1:ℚ) (y-879*k) e) :
-    Slash c m n k (879/max 47379 ((t:ℚ)*y/e)) (y/879) := by
+    (hc : Cut c m n (873*m*47369) (k+1:ℚ) (y-873*k) y)
+    (hd : Cut c m n (873*m*t) (k+1:ℚ) (y-873*k) e) :
+    Slash c m n k (873/max 47369 ((t:ℚ)*y/e)) (y/873) := by
   unfold Cut at hc hd
   unfold Slash
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/879-k=(y-879*k)/879 := by ring
+  have hR : y/873-k=(y-873*k)/873 := by ring
   rw [hR,max_def]
   split
   · rename_i h
@@ -834,27 +834,27 @@ theorem slash (hp : 0<y) (he : 0<e)
       rw [h',zero_mul,zero_div] at hq
       exact hq.false
     refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hd
-    by_cases hz : y-879*k=0
+    by_cases hz : y-873*k=0
     · simp [hz]
     · push_cast
       field_simp
   · refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hc
-    by_cases hz : y-879*k=0
+    by_cases hz : y-873*k=0
     · simp [hz]
     · push_cast
       field_simp
 
 theorem Offer.slope (he : 0<e) (h : Offer b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47379≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 879=κ*μ ∧
+    ∃ κ μ τ : ℚ,47369≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 873=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash (cash b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47379 ((hazard u:ℚ)*y/e)
-  have hk : 47379≤κ := le_max_left ..
+  let κ : ℚ := max 47369 ((hazard u:ℚ)*y/e)
+  have hk : 47369≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,879/κ,y/879,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,873/κ,y/873,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -1275,8 +1275,8 @@ theorem reject (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Page b u₁ a w l e c)
     (hs : Suitable b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤879) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47379*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤873) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47369*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -1289,7 +1289,7 @@ theorem reject (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
   have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47379:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47369:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i j h₅ h₆
 
@@ -1446,7 +1446,7 @@ end
 
 /- AsterSmallRows71 -/
 section
-/-! Positive exact surplus for the bounded short interpolant through degree 131950. -/
+/-! Positive exact surplus for the bounded short interpolant through degree 131944. -/
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1466,34 +1466,34 @@ def shortRow (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
   if d ≤ 23 then
     loop (fun c => loop (fun b => g b c d) (83-3*d-2*c+1)) ((83-3*d)/2+1) else 0
 
-def shortCols (d : ℕ) := shortRow (rowCols 194 131950 (145*178450)) d
+def shortCols (d : ℕ) := shortRow (rowCols 194 131944 (145*178440)) d
 def shortFees (d : ℕ) := shortRow (rowFee 194 83 23 145) d
 
 set_option maxHeartbeats 3500000
-theorem sr0 : shortCols 0 = 2901803292500 ∧ shortFees 0 = 9758331 := by decide +kernel
-theorem sr1 : shortCols 1 = 2715867726250 ∧ shortFees 1 = 9277960 := by decide +kernel
-theorem sr2 : shortCols 2 = 2534350078000 ∧ shortFees 2 = 8799281 := by decide +kernel
-theorem sr3 : shortCols 3 = 2358943651950 ∧ shortFees 3 = 8328461 := by decide +kernel
-theorem sr4 : shortCols 4 = 2188129091700 ∧ shortFees 4 = 7858696 := by decide +kernel
-theorem sr5 : shortCols 5 = 2023624785000 ∧ shortFees 5 = 7396655 := by decide +kernel
-theorem sr6 : shortCols 6 = 1863895132550 ∧ shortFees 6 = 6935610 := by decide +kernel
-theorem sr7 : shortCols 7 = 1710683737600 ∧ shortFees 7 = 6482750 := by decide +kernel
-theorem sr8 : shortCols 8 = 1562438626000 ∧ shortFees 8 = 6031405 := by decide +kernel
-theorem sr9 : shortCols 9 = 1420928748450 ∧ shortFees 9 = 5589302 := by decide +kernel
-theorem sr10 : shortCols 10 = 1284585624000 ∧ shortFees 10 = 5149811 := by decide +kernel
-theorem sr11 : shortCols 11 = 1155203682750 ∧ shortFees 11 = 4721215 := by decide +kernel
-theorem sr12 : shortCols 12 = 1031197805000 ∧ shortFees 12 = 4296906 := by decide +kernel
-theorem sr13 : shortCols 13 = 914388032200 ∧ shortFees 13 = 3885741 := by decide +kernel
-theorem sr14 : shortCols 14 = 803172473950 ∧ shortFees 14 = 3481116 := by decide +kernel
-theorem sr15 : shortCols 15 = 699396915000 ∧ shortFees 15 = 3092480 := by decide +kernel
-theorem sr16 : shortCols 16 = 601442562300 ∧ shortFees 16 = 2713215 := by decide +kernel
-theorem sr17 : shortCols 17 = 511181075850 ∧ shortFees 17 = 2353380 := by decide +kernel
-theorem sr18 : shortCols 18 = 426976628000 ∧ shortFees 18 = 2006325 := by decide +kernel
-theorem sr19 : shortCols 19 = 350726885950 ∧ shortFees 19 = 1682737 := by decide +kernel
-theorem sr20 : shortCols 20 = 280778855500 ∧ shortFees 20 = 1375917 := by decide +kernel
-theorem sr21 : shortCols 21 = 219056343000 ∧ shortFees 21 = 1097205 := by decide +kernel
-theorem sr22 : shortCols 22 = 163889055750 ∧ shortFees 22 = 839842 := by decide +kernel
-theorem sr23 : shortCols 23 = 117227071200 ∧ shortFees 23 = 615840 := by decide +kernel
+theorem sr0 : shortCols 0 = 2901595548320 ∧ shortFees 0 = 9758331 := by decide +kernel
+theorem sr1 : shortCols 1 = 2715673453080 ∧ shortFees 1 = 9277960 := by decide +kernel
+theorem sr2 : shortCols 2 = 2534168940160 ∧ shortFees 2 = 8799281 := by decide +kernel
+theorem sr3 : shortCols 3 = 2358775192744 ∧ shortFees 3 = 8328461 := by decide +kernel
+theorem sr4 : shortCols 4 = 2187972963984 ∧ shortFees 4 = 7858696 := by decide +kernel
+theorem sr5 : shortCols 5 = 2023480519200 ∧ shortFees 5 = 7396655 := by decide +kernel
+theorem sr6 : shortCols 6 = 1863762369656 ∧ shortFees 6 = 6935610 := by decide +kernel
+theorem sr7 : shortCols 7 = 1710561994752 ∧ shortFees 7 = 6482750 := by decide +kernel
+theorem sr8 : shortCols 8 = 1562327531920 ∧ shortFees 8 = 6031405 := by decide +kernel
+theorem sr9 : shortCols 9 = 1420827806584 ∧ shortFees 9 = 5589302 := by decide +kernel
+theorem sr10 : shortCols 10 = 1284494450400 ∧ shortFees 10 = 5149811 := by decide +kernel
+theorem sr11 : shortCols 11 = 1155121766760 ∧ shortFees 11 = 4721215 := by decide +kernel
+theorem sr12 : shortCols 12 = 1031124749600 ∧ shortFees 12 = 4296906 := by decide +kernel
+theorem sr13 : shortCols 13 = 914323312224 ∧ shortFees 13 = 3885741 := by decide +kernel
+theorem sr14 : shortCols 14 = 803115678904 ∧ shortFees 14 = 3481116 := by decide +kernel
+theorem sr15 : shortCols 15 = 699347504800 ∧ shortFees 15 = 3092480 := by decide +kernel
+theorem sr16 : shortCols 16 = 601400112576 ∧ shortFees 16 = 2713215 := by decide +kernel
+theorem sr17 : shortCols 17 = 511145031192 ∧ shortFees 17 = 2353380 := by decide +kernel
+theorem sr18 : shortCols 18 = 426946549760 ∧ shortFees 18 = 2006325 := by decide +kernel
+theorem sr19 : shortCols 19 = 350702202984 ∧ shortFees 19 = 1682737 := by decide +kernel
+theorem sr20 : shortCols 20 = 280759114480 ∧ shortFees 20 = 1375917 := by decide +kernel
+theorem sr21 : shortCols 21 = 219040956640 ∧ shortFees 21 = 1097205 := by decide +kernel
+theorem sr22 : shortCols 22 = 163877555640 ∧ shortFees 22 = 839842 := by decide +kernel
+theorem sr23 : shortCols 23 = 117218853504 ∧ shortFees 23 = 615840 := by decide +kernel
 theorem sr24 : shortCols 24 = 0 ∧ shortFees 24 = 0 := by decide +kernel
 theorem sr25 : shortCols 25 = 0 ∧ shortFees 25 = 0 := by decide +kernel
 theorem sr26 : shortCols 26 = 0 ∧ shortFees 26 = 0 := by decide +kernel

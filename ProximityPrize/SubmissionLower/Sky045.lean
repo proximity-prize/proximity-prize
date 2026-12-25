@@ -39,14 +39,14 @@ variable {g : Decoders} {w₀ : K} {Γ : Finset K} {h : ℕ} {U₁ : Submodule K
 variable {J₁ : Ideal R} {Γ' : Finset K} {τ : ℚ}
 def start : ℚ := val 250000
 def middle : ℚ := val 900000
-def stopAt : ℚ := val 6200000
+def stopAt : ℚ := val 6000000
 structure Schedule (p : Parameters) (c : Phase) (E : ℚ) : Prop where
-  minimum : val 13084000 ≤ val p.mass
-  first : val 6533800 ≤ val p.gap
+  minimum : val 12978000 ≤ val p.mass
+  first : val 6427800 ≤ val p.gap
   high : E ≤ Dual.E₁
-  price : c.L ≤ 72738
+  price : c.L ≤ 72739
   frame : Dual.Frame c E
-  cap : ∀ {x : ℚ} {rows : Layers (val p.mass)}, Pressure rows start (val p.gap) Dual.gap x → x ≤ 36
+  cap : ∀ {x : ℚ} {rows : Layers (val p.mass)}, Pressure rows start (val p.gap) Dual.gap x → x ≤ (7281/200)
 theorem sched880 : Schedule params880 Dual.first Dual.E₁ :=
   by
   refine ⟨le_rfl,le_rfl,le_rfl,by decide,Dual.frame_first,?_⟩
@@ -98,14 +98,14 @@ theorem Survey.deep (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hm : τ ≤ stopAt) (hu : P.IsPrime) (hj : P < J) : τ ≤ age N C P := by
   by_cases hb : P = ⊥
   · rw [hb]
-    exact hm.trans ((Dual.val_le.mpr (by decide : 6200000 ≤ 13084000)).trans (sd.minimum.trans ss.bottom))
+    exact hm.trans ((Dual.val_le.mpr (by decide : 6000000 ≤ 12978000)).trans (sd.minimum.trans ss.bottom))
   have h₀ := low_dim hu hb
   have h₁ := dim_strict hu hj hp.prime.ne_top
   rw [hp.size] at h₁
   rcases (show dim P = 3 ∨ dim P = 4 by omega) with he|he
   · exact le_trans (by linarith : τ ≤ start+(τ-start)) (hl.2.2.1 P hu hj he)
   apply le_trans _ (hl.2.1 P hu hj he)
-  exact hm.trans (le_trans (show stopAt ≤ start+val 6533800 by
+  exact hm.trans (le_trans (show stopAt ≤ start+val 6427800 by
     norm_num [stopAt,start,Dual.val,Dual.unit,Certificate.rat]) (add_le_add_right sd.first _))
 theorem Survey.reading (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hp : Surface J) (hl : Later N C J 1 start (val p.gap) Dual.gap (τ-start))
@@ -121,7 +121,7 @@ theorem Survey.reading (ss : Survey N G C E p tab) (sd : Schedule p c E)
     have hz : 0 ≤ start := Dual.val_nn _
     linarith only [hm,hh,hz,ss.scale.large]
   apply hp.reading ss.weights hj (ss.box _) hi hd
-  have heq : ((G+2*C:ℕ):ℚ)*11003 = (E+2)*unitC C := by
+  have heq : ((G+2*C:ℕ):ℚ)*44012 = (E+2)*unitC C := by
     push_cast
     rw [ss.scale.ratio,Atlas71.Physical.factor]
     ring
@@ -578,7 +578,7 @@ structure Marked (J : Ideal R) (G : Decoders) (w : K) (Γ : Finset K) : Prop whe
   reverse : Nonconstant J 4
   small : lineN J < p7000
   samples : On G w J Γ
-  input : ∃ t h, Packet G w t h ∧ 880 ≤ h ∧ h ≤ 5310 ∧ Γ ⊆ t
+  input : ∃ t h, Packet G w t h ∧ 874 ≤ h ∧ h ≤ 5304 ∧ Γ ⊆ t
 theorem Marked.nonnegative (h : Marked J G w Γ) :
     0 ≤ lineH J ∧ 0 ≤ lineR J := by
   constructor

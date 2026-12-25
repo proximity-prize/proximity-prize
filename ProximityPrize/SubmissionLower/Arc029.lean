@@ -1103,7 +1103,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 245500000000000000
+def target : ℕ := 245350000000000000
 def millionBillion (n : ℕ) := n*1000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)

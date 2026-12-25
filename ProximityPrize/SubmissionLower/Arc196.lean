@@ -193,8 +193,8 @@ local notation "jets" => fieldJet E ρ fam
 theorem Trace.halt (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 9) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤131950 := (Nat.add_le_add_left τ.short 131071)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178450 := by
+  have hd : d≤131944 := (Nat.add_le_add_left τ.short 131071)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178440 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := common_plans hh.band
@@ -242,7 +242,7 @@ variable {B V : Polynomial K} {F : Decoders} {w₀ : K}
 
 theorem exact_trace [IsAlgClosed k] (ρ : K →+* k)
     (h : Chord fam.r fam.g fam.labels B V F a w₀)
-    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+879) :
+    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+873) :
     ∃ D : Polynomial k,D.natDegree=B.natDegree-a ∧ Trace ρ fam D (axis ρ F V w₀) := by
   have ht : B.natDegree-a ≤ (B.map ρ).natDegree := by
     rw [Polynomial.natDegree_map]

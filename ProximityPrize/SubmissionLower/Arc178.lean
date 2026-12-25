@@ -41,7 +41,7 @@ theorem Trace.further (τ : Trace ρ fam D S)
       (S.swap l) l a w (131071+D.natDegree)
       (limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e+D.natDegree*a) r)
     (hz : z ∈ clearSet (toE H) jets (hits fam jets H))
-    (h₁ : 47379*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
+    (h₁ : 47369*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
     y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
   obtain ⟨hz',hr⟩ := mem_filter.mp hz
   obtain ⟨hl,hv⟩ := mem_filter.mp hz'
@@ -106,8 +106,8 @@ theorem full_width (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 9) :
 theorem Trace.finish (τ : Trace ρ fam D S) (g : Source ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 9) (hp : Plan H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤131950 := (Nat.add_le_add_left τ.short 131071)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178450 := by
+  have hd : d≤131944 := (Nat.add_le_add_left τ.short 131071)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178440 := by
     by_contra! he
     exact hh.high.not_ge (tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp

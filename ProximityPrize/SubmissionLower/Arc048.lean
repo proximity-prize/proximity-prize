@@ -25,7 +25,7 @@ def crest (b u : ℕ) :=
 
 theorem routes {b u : ℕ} (p : remaining b u) :
     garden b u ∨ crest b u ∨ graphI b u (primary.price u) true ∨
-      Contact.GridCertificate 131950 b u (primary.price u) := by
+      Contact.GridCertificate 131944 b u (primary.price u) := by
   obtain ⟨⟨hl,hu,hb,hx⟩,hp⟩ := p
   rcases hp with he | ⟨he,hj⟩
   · interval_cases u
@@ -229,7 +229,7 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 
 open Tests
-theorem confined (ρ : K →+* k) (fam : Family) (hcount : 245500000000000000 = fam.labels.card) :
+theorem confined (ρ : K →+* k) (fam : Family) (hcount : 245350000000000000 = fam.labels.card) :
     ∃ R H, Source ρ fam R E ∧ First fam (fieldJet E ρ fam) R H ∧
       (garden H.totalDegree (Raw.index H) ∨ crest H.totalDegree (Raw.index H)) := by
   obtain ⟨R,H,g,h⟩ := alternatives (E:=E) Biv.sources ρ fam hcount

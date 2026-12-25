@@ -42,7 +42,7 @@ structure Fixed (h : Input r g t B V F a w) (E : ℕ) where
   ordered : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4
   high : 6200 < cnt q 4
   height_lower : cnt q 4 + B.natDegree ≤ ht P-4*d₀
-  range : 205000*1476+2052*min (ht P-4*d₀) 276650 <
+  range : 204995*1476+2052*min (ht P-4*d₀) 275900 <
     cnt q 3*1476+cnt q 4*1452+cnt q 5*1428
   moment : 2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(ht P-4*d₀)
   flow : 3*cnt q 3+cnt q 4+4*cnt q 5 ≤ 4*d₀+5*(ht P-4*d₀)
@@ -1282,7 +1282,7 @@ theorem center_tall (h : Input r g t B V F a w) (hE : 2130706434 ≤ E)
   rcases index_or_price hg hi hu hv hb he hE hp hq hh ht with hcost|⟨hn,hx,_,hz⟩
   · exact hcost
   by_cases hl : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      205000*1476+2052*min (Pressure.ht P-4*d₀) 276650
+      204995*1476+2052*min (Pressure.ht P-4*d₀) 275900
   · exact (hg.wide_sharp hi hu hv hh hp hE (by omega) hq hl).trans
       (Nat.mul_le_mul_right _ (by decide))
   by_cases hbad : Γ.card ≤ 299972*E

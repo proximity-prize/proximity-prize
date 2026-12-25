@@ -6,7 +6,7 @@ set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
 open Raw
-theorem large9_11 : Contact.GridCertificate 131950 11 9 (millionBillion 116) :=
+theorem large9_11 : Contact.GridCertificate 131944 11 9 (millionBillion 116) :=
   grid_sound (xs:=[
     ⟨12000,4574,10381,151,1732391,509661812611130⟩,
     ⟨11995,4614,10389,147,1808942,523799712886274⟩,
@@ -34,7 +34,7 @@ theorem large9_11 : Contact.GridCertificate 131950 11 9 (millionBillion 116) :=
     ⟨9213,5634,9137,131,3159335,591122644396685⟩,
     ⟨9121,5714,9223,132,3352931,618103389099300⟩,
     ⟨8771,5748,8991,124,3569200,606936848380402⟩]) (by decide +kernel)
-theorem large9_12 : Contact.GridCertificate 131950 12 9 (millionBillion 116) :=
+theorem large9_12 : Contact.GridCertificate 131944 12 9 (millionBillion 116) :=
   grid_sound (xs:=[
     ⟨12000,4512,10410,147,1815404,504810841108762⟩,
     ⟨12000,4496,10423,144,1879329,506570001394682⟩,

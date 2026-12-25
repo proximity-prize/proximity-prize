@@ -330,8 +330,8 @@ structure Family where
   g : Decoders
   labels : Finset K
   many : 1 < labels.card
-  mass : ∀ z ∈ labels, 178450 ≤ (marks r (g z)).card
-  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 131950
+  mass : ∀ z ∈ labels, 178440 ≤ (marks r (g z)).card
+  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 131944
   inj : Set.InjOn g (labels : Set K)
 
 namespace Family
@@ -349,17 +349,17 @@ theorem mem_hits : i ∈ f.hits z ↔ eval (P1.node i) (f.g z) = f.r i := by
 theorem mem_misses : i ∈ f.misses z ↔ eval (P1.node i) (f.g z) ≠ f.r i := by
   rw [misses, mem_compl, mem_hits]
 
-theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83694 := by
-  have hh : 178450 ≤ (f.hits z).card := f.mass z hz
+theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83704 := by
+  have hh : 178440 ≤ (f.hits z).card := f.mass z hz
   rw [misses, card_compl, IRSProfile.card_index]
   omega
 
 theorem choose_hits (hz : z ∈ f.labels) :
-    ∃ s ⊆ f.hits z, s.card = 178450 :=
+    ∃ s ⊆ f.hits z, s.card = 178440 :=
   exists_subset_card_eq (f.mass z hz)
 
 theorem pair_hits (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
-    (f.hits z ∩ f.hits y).card ≤ 131950 := by
+    (f.hits z ∩ f.hits y).card ≤ 131944 := by
   have h : (f.hits z ∩ f.hits y).card ≤ (f.g z - f.g y).natDegree := by
     apply Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero
       (sub_ne_zero.mpr (f.distinct hz hy hne)) P1.node.injective.injOn
@@ -369,7 +369,7 @@ theorem pair_hits (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
   exact h.trans ((natDegree_sub_le ..).trans (max_le (f.degree hz) (f.degree hy)))
 
 theorem pair_misses (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
-    130194 ≤ (f.misses z ∪ f.misses y).card := by
+    130200 ≤ (f.misses z ∪ f.misses y).card := by
   have h := f.pair_hits hz hy hne
   rw [misses, misses, ← compl_inter, card_compl, IRSProfile.card_index]
   omega
@@ -439,7 +439,7 @@ theorem miss_eval (z : K) (i : I) :
     eval (P1.node i) (f.missLoc z) = 0 ↔ i ∈ f.misses z :=
   locator_eval P1.node _ P1.node.injective i
 
-theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83694 := by
+theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83704 := by
   rw [missLoc, locator_degree]
   exact f.size_misses hz
 
@@ -822,7 +822,7 @@ namespace Family
 variable (f : Family) {z y : K}
 
 theorem fits (hz : z ∈ f.labels) :
-    Fit 131952 215646 (f.g z*f.missLoc z) (f.missLoc z) := by
+    Fit 131952 215656 (f.g z*f.missLoc z) (f.missLoc z) := by
   have h := f.miss_degree hz
   refine ⟨natDegree_mul_le.trans ?_, .inr (by omega)⟩
   have := f.degree hz
@@ -883,8 +883,8 @@ variable {f : Family} (b : f.Basis) {z : K}
 structure Locator (z : K) where
   L : Polynomial K
   M : Polynomial K
-  smallL : Small b.a 215646 L
-  smallM : Small b.b 215646 M
+  smallL : Small b.a 215656 L
+  smallM : Small b.b 215656 M
   numerator : f.g z * f.missLoc z = L*b.P + M*b.R
   denominator : f.missLoc z = L*b.Q + M*b.S
 

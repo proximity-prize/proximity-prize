@@ -133,9 +133,9 @@ structure Seed (f : Family) (y : K → Coord → E)
   ne : R ≠ 0
   degree : R.totalDegree ≤ 194
   order : index R ≤ 83
-  height : altitude 131950 R < 145*178450
+  height : altitude 131944 R < 145*178440
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
-  count : 245500000000000000 = f.labels.card
+  count : 245350000000000000 = f.labels.card
 
 structure Atom (R H : MvPolynomial Coord (Polynomial k)) : Prop where
   prime : Prime H
@@ -154,10 +154,10 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 131950 H < 145*178450 :=
+theorem short_height (hr : Seed f y R) : altitude 131944 H < 145*178440 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (145*178450) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (145*178440) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
 theorem degree (hr : Seed f y R) : H.totalDegree ≤ 194 :=

@@ -78,7 +78,7 @@ theorem chosen (D : Standard P) (hg : GridData A f Γ) (hh : Exact A P q) (hi : 
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 205000*1476+2052*min (Pressure.ht P-4*d₀) 276650 <
+    (hc : 204995*1476+2052*min (Pressure.ht P-4*d₀) 275900 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hx : cnt q 4 ≤ Pressure.ht P-4*d₀) (hm : Frequent A f Γ q E) :
     ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)),
@@ -949,14 +949,14 @@ theorem motionJoint_match : motionJoint.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionJoint_extra : motionJoint.Extra := by unfold Extra; decide +kernel
-theorem joint_count {x m v n j a b : ℕ} (hb : a+880 ≤ b)
+theorem joint_count {x m v n j a b : ℕ} (hb : a+874 ≤ b)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (hx : n+b ≤ x)
     (hi : 2*v+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b) :
     2*sites+3*(m-(sites-v))+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b := by
   unfold sites d₀ at *
   omega
 theorem motionJoint_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+880 ≤ b) (hb' : b ≤ a+5310)
+    (hb : a+874 ≤ b) (hb' : b ≤ a+5304)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < sites+j+n+n)
     (hi : 2*sites+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b)

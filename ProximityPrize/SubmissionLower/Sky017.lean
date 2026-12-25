@@ -652,23 +652,23 @@ theorem frame_mem {a b c : ℕ} (hd : a+b+c ≤ d) (hw : b+2*c ≤ w) :
     simp [e]
   · change e 4 ≤ 0
     simp [e]
-theorem frame_power {n m : ℕ} (hd : n*d ≤ m*11003) (hw : n*w ≤ m*3612) :
+theorem frame_power {n m : ℕ} (hd : n*d ≤ m*44012) (hw : n*w ≤ m*14448) :
     frame d w ^ n ≤ «Y» ^ m := by
-  change _ ≤ (boxSpace slots Ω 11003 (2*1806) ![0,0])^m
+  change _ ≤ (boxSpace slots Ω 44012 (2*7224) ![0,0])^m
   rw [box_power_eq slots (by decide)]
   intro x hx
   exact box_incl slots hd hw (by intro i;fin_cases i <;> simp) (box_pow slots hx)
 theorem frame_degree_mul (h : dim J ≤ 1) {n m : ℕ}
-    (hd : n*d ≤ m*11003) (hw : n*w ≤ m*3612) :
+    (hd : n*d ≤ m*44012) (hw : n*w ≤ m*14448) :
     n*mixed J [frame d w] ≤ m*mixed J [«Y»] := by
   have hl : ProperList ([] : List System) := by simp [ProperList]
   have hy : Good «Y» := box_good ..
   have hh := mixed_mono hl h ((frame_good d w).pow n) (hy.pow m) (frame_power hd hw)
   rw [mixed_pow hl h (frame_good d w),mixed_pow hl h hy] at hh
   exact hh
-theorem frame_degree (h : dim J ≤ 1) (hd : d ≤ q) (hw : 11003*w ≤ 3612*q) :
+theorem frame_degree (h : dim J ≤ 1) (hd : d ≤ q) (hw : 44012*w ≤ 14448*q) :
     mixed J [frame d w] ≤ q * lineH J := by
-  have hh := frame_degree_mul (d:=d) (w:=w) (n:=11003) (m:=q) h (by omega) (by omega)
+  have hh := frame_degree_mul (d:=d) (w:=w) (n:=44012) (m:=q) h (by omega) (by omega)
   unfold lineH
   norm_num at hh
   linarith
@@ -808,13 +808,13 @@ theorem value_le (hd : dim J ≤ 1) : mixed J [U] ≤ lineH J := by
   exact hh.trans (by simpa using frame_degree (d:=1) (w:=0) (q:=1) hd (by decide) (by decide))
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Fibre.direct (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet G w t h) (hl : 880 ≤ h) (hh : h ≤ 5310) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet G w t h) (hl : 874 ≤ h) (hh : h ≤ 5304) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178450 (131071 + h) s < 129*p7000) {q : ℕ}
-    (hD : s.1 ≤ q) (hW : 11003*s.2.2.2 ≤ 3612*q)
+    (heps : 1000 * lamMode1 178440 (131071 + h) s < 129*p7000) {q : ℕ}
+    (hD : s.1 ≤ q) (hW : 44012*s.2.2.2 ≤ 14448*q)
     (hspan : ∀ p, aeval (R:=Generic 1) (jet f (pick s)) p ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178450 (131071 + h) s : ℚ)*(q*lineH J) :=
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178440 (131071 + h) s : ℚ)*(q*lineH J) :=
   (hf.jet_price hd hu hz p hl hh hΓ hn hch hp heps (frame_good ..) (frame_value f s) hspan).trans
     (mul_le_mul_of_nonneg_left (frame_degree hd hD hW) (Nat.cast_nonneg _))
 end Iris71.Geo
@@ -893,28 +893,28 @@ namespace Iris71.Geo
 open Module Submodule Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height
 variable {C J : Ideal R} {d w r p : ℕ} {D : ℚ} {l : List System}
 theorem mixed_frame (hl : ProperList l) (hd : dim J ≤ l.length+1)
-    (hD : (d:ℚ) ≤ D) (hw : 11003*(w:ℚ) ≤ 3612*D) :
-    mixed J (frame d w :: l) ≤ D * (mixed J («Y» :: l) / 11003) := by
+    (hD : (d:ℚ) ≤ D) (hw : 44012*(w:ℚ) ≤ 14448*D) :
+    mixed J (frame d w :: l) ≤ D * (mixed J («Y» :: l) / 44012) := by
   have hy : Good «Y» := box_good ..
   have hn := mixed_nonneg (hl.cons hy) hd
-  have hh (n m : ℕ) (h₁ : n*d ≤ m*11003) (h₂ : n*w ≤ m*3612) :
+  have hh (n m : ℕ) (h₁ : n*d ≤ m*44012) (h₂ : n*w ≤ m*14448) :
       n*mixed J (frame d w :: l) ≤ m*mixed J («Y» :: l) := by
     have ht := mixed_mono hl hd ((frame_good d w).pow n) (hy.pow m) (frame_power h₁ h₂)
     rw [mixed_pow hl hd (frame_good d w),mixed_pow hl hd hy] at ht
     exact ht
-  rcases le_total (11003*w) (3612*d) with h|h
-  · have he := hh 11003 d (by omega) (by omega)
+  rcases le_total (44012*w) (14448*d) with h|h
+  · have he := hh 44012 d (by omega) (by omega)
     norm_num at he
     linarith only [he,mul_le_mul_of_nonneg_right hD hn]
-  · have he := hh 3612 w (by omega) (by omega)
+  · have he := hh 14448 w (by omega) (by omega)
     norm_num at he
     linarith only [he,mul_le_mul_of_nonneg_right hw hn]
 theorem mixed_frame_line (hd : dim J ≤ 1)
-    (hD : (d:ℚ) ≤ D) (hw : 11003*(w:ℚ) ≤ 3612*D) :
+    (hD : (d:ℚ) ≤ D) (hw : 44012*(w:ℚ) ≤ 14448*D) :
     mixed J [frame d w] ≤ D*lineH J :=
   mixed_frame (l:=[]) (by simp [ProperList]) hd hD hw
 theorem mixed_frame_surface (hd : dim C ≤ 2)
-    (hD : (d:ℚ) ≤ D) (hw : 11003*(w:ℚ) ≤ 3612*D) :
+    (hD : (d:ℚ) ≤ D) (hw : 44012*(w:ℚ) ≤ 14448*D) :
     mixed C [T,frame d w] ≤ D*surfaceJ C := by
   have hl : ProperList [T] := by simpa [ProperList] using (show Good T from box_good ..)
   rw [← mixed_perm (hl.cons (frame_good d w)) hd (List.Perm.swap _ _ _)]
@@ -925,11 +925,11 @@ variable {E : Type} [Field E] [Algebra Ω E] [Algebra (Generic 1) E]
 variable [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E] {f : R →ₐ[Ω] E}
 theorem Fibre2.padded (hf₀ : Fibre2 C f₀) (hC : C.IsPrime) (hd : dim C = 2)
     (hi : seedIdeal C = ⊥) (hz : span (Generic 2) (f₀ '' (frame d w : Set R)) = ⊤)
-    (hD : (d:ℚ) ≤ D) (hw : 11003*(w:ℚ) ≤ 3612*D) (hH : surfaceJ C ≤ 3490000)
+    (hD : (d:ℚ) ≤ D) (hw : 44012*(w:ℚ) ≤ 14448*D) (hH : surfaceJ C ≤ 3490000)
     (hf : Fibre J f) (hJ : J.IsPrime) (hdJ : dim J = 1)
     (hs : Nonconstant J 3) (hl : C ≤ J)
     (he : f (MvPolynomial.X 3)^p7000 = f (MvPolynomial.X 4)) :
-    ∃ d' w' : ℕ, d ≤ d' ∧ (d':ℚ) ≤ 101/100*D ∧ 11003*(w':ℚ) ≤ 3612*(101/100*D) ∧
+    ∃ d' w' : ℕ, d ≤ d' ∧ (d':ℚ) ≤ 101/100*D ∧ 44012*(w':ℚ) ≤ 14448*(101/100*D) ∧
       lifted f d' w' = ⊤ := by
   have h := hf₀.graph_bound hC hd hi (frame_good ..) hz hf hJ hdJ hs hl (by decide) he
   let n := finrank (Generic 1) E
@@ -964,39 +964,39 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open Koala7014.Bezout4Cap (Cap4 Chamber4)
 open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
 structure Tuning (P : Phase) (h : ℕ) : Prop where
-  low : 880 ≤ h
-  high : h ≤ 5310
-  value : 36315+h ≤ P.L₀
-  jet : 11003*(36315+h)+94756*3612 ≤ 11003*P.L
+  low : 874 ≤ h
+  high : h ≤ 5304
+  value : 36335+h ≤ P.L₀
+  jet : 44012*(36335+h)+94736*14448 ≤ 44012*P.L
   doubled : 2*(131071+h) ≤ P.L₂
 variable {P : Phase} {h : ℕ} {d w : ℕ} {D x : ℚ}
-theorem tuning_first (hl : 880 ≤ h) (hh : h ≤ 1236) : Tuning Dual.first h := by
+theorem tuning_first (hl : 874 ≤ h) (hh : h ≤ 1257) : Tuning Dual.first h := by
   constructor <;> (try simp only [Dual.first]) <;> omega
-theorem tuning_second (hl : 1237 ≤ h) (hh : h ≤ 5310) : Tuning Dual.second h := by
+theorem tuning_second (hl : 1258 ≤ h) (hh : h ≤ 5304) : Tuning Dual.second h := by
   constructor <;> (try simp only [Dual.second]) <;> omega
 theorem lam_formula {s : Cap4} (hs : s.2.1 ≤ s.1) (h : ℕ) :
-    lamMode1 178450 (131071+h) s = (36315+h)*s.1+94756*s.2.1 := by
-  change (262144+(131071+h)-2*178450)*(s.1-s.2.1)+(131071+h)*s.2.1 = _
-  rw [show 262144+(131071+h)-2*178450 = 36315+h by omega,
-    show 131071+h = (36315+h)+94756 by omega,Nat.mul_sub,Nat.add_mul (36315+h) 94756]
-  have h₁ := Nat.mul_le_mul_left (36315+h) hs
+    lamMode1 178440 (131071+h) s = (36335+h)*s.1+94736*s.2.1 := by
+  change (262144+(131071+h)-2*178440)*(s.1-s.2.1)+(131071+h)*s.2.1 = _
+  rw [show 262144+(131071+h)-2*178440 = 36335+h by omega,
+    show 131071+h = (36335+h)+94736 by omega,Nat.mul_sub,Nat.add_mul (36335+h) 94736]
+  have h₁ := Nat.mul_le_mul_left (36335+h) hs
   omega
 theorem Tuning.jet_lam (ht : Tuning P h) {s : Cap4} (hs : s.2.1 ≤ s.1)
-    (hd : (s.1:ℚ) ≤ D) (hw : 11003*(s.2.1:ℚ) ≤ 3612*D) :
-    (lamMode1 178450 (131071+h) s : ℚ) ≤ P.L*D := by
+    (hd : (s.1:ℚ) ≤ D) (hw : 44012*(s.2.1:ℚ) ≤ 14448*D) :
+    (lamMode1 178440 (131071+h) s : ℚ) ≤ P.L*D := by
   rw [lam_formula hs]
   push_cast
   have hn := (Nat.cast_nonneg _).trans hd
-  have hk : 11003*(36315+(h:ℚ))+94756*3612 ≤ 11003*P.L := by exact_mod_cast ht.jet
+  have hk : 44012*(36335+(h:ℚ))+94736*14448 ≤ 44012*P.L := by exact_mod_cast ht.jet
   linarith only [mul_le_mul_of_nonneg_right hk hn,
-    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ 36315+h by positivity),hw]
+    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ 36335+h by positivity),hw]
 variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E] [Algebra (Generic 1) E]
 variable [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 variable {f : R →ₐ[Ω] E} {b : K} {G : Decoders} {Γ t : Finset K}
 theorem Fibre.weighted (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G b J Γ) (p : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (hx : (lamMode1 178450 (131071+h) s:ℚ) ≤ x) {W : System} (hW : Good W)
+    (hx : (lamMode1 178440 (131071+h) s:ℚ) ≤ x) {W : System} (hW : Good W)
     (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
     (hspan : ∀ q, MvPolynomial.aeval (R:=Generic 1) (jet f (pick s)) q ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
@@ -1009,7 +1009,7 @@ theorem Fibre.weighted (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0
   linarith only [mul_le_mul_of_nonneg_left hh he.le,mul_le_mul_of_nonneg_right hc h₀]
 theorem Fibre.full_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G b J Γ) (p : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hn : lineN J < p7000) (hp : 1 ≤ d) (hD : (d:ℚ) ≤ D) (hw : 11003*(w:ℚ) ≤ 3612*D)
+    (hn : lineN J < p7000) (hp : 1 ≤ d) (hD : (d:ℚ) ≤ D) (hw : 44012*(w:ℚ) ≤ 14448*D)
     (hspan : lifted f d w = ⊤) :
     reciprocal (P.L*D) * Γ.card ≤ D*lineH J := by
   have h₀ := (Nat.cast_nonneg _).trans hD

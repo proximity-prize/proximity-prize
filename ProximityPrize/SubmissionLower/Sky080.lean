@@ -1091,13 +1091,13 @@ structure Profile where
   once : ℕ
 namespace Profile
 variable (v : Profile)
-def Condition := v.a+880 ≤ v.b ∧ v.b ≤ v.a+5310 ∧ v.b ≤ 21100 ∧
+def Condition := v.a+874 ≤ v.b ∧ v.b ≤ v.a+5304 ∧ v.b ≤ 21100 ∧
   v.m + v.low = sites ∧ v.n + v.third = v.m ∧ v.j + v.M + v.R + v.once = v.n ∧
   d₀+3*v.x ≤ v.m+2*v.n+v.j ∧ v.n+3*v.b ≤ v.x ∧
   2*v.m+v.n+3*v.j+6*v.b ≤ 3*d₀+3*v.x ∧ 3*v.m+v.n+4*v.j+8*v.b ≤ 4*d₀+5*v.x ∧
   3*d₀+2*v.x+3*v.a+v.b ≤ 2*v.m+v.n+2*v.j ∧
   8*d₀+5*v.x+6*v.a+2*v.b ≤ 2*sites+3*v.m+3*v.n+4*v.j ∧
-  205000*1476+2052*v.x ≤ 1476*v.m+1452*v.n+1428*v.j ∧
+  204995*1476+2052*v.x ≤ 1476*v.m+1452*v.n+1428*v.j ∧
   6200 ≤ v.n ∧ 32000 ≤ v.x
 def ordinary := 3*v.m+2*v.n+4*v.j+6*v.b ≤ 4*d₀+5*v.x+v.M
 def balanced := 2*v.m+2*v.n+2*v.j+2*v.b ≤ 3*d₀+3*v.x
@@ -1290,7 +1290,7 @@ variable {h : Input r g t B V F a w} (C₀ : Fixed h E)
 open Projection Deck Deck.Adjust
 variable (R : Cards C₀.P (frame r B V F w) C₀.q)
 abbrev facts := profile R a B.natDegree
-theorem ceiling : ht C₀.P-4*d₀ ≤ 243664 := by
+theorem ceiling : ht C₀.P-4*d₀ ≤ 243787 := by
   have := C₀.ordered
   have := C₀.triple_height
   have := C₀.moment_paid

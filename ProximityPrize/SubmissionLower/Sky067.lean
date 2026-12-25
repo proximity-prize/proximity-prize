@@ -403,8 +403,8 @@ variable {B C D h m v e : ℕ}
 namespace Relay
 open Station (orders extra width power)
 theorem flex_bill (A : Relay e) (D h : ℕ) :
-    A.bill 96 (250*e) D h 54 12 ≤
-      1008*(250*e+1) + 3078*e + (if A.base.slope ≠ true then 348233*e+1401 else 0) := by
+    A.bill 96 (258*e) D h 54 12 ≤
+      1008*(258*e+1) + 3078*e + (if A.base.slope ≠ true then 359441*e+1401 else 0) := by
   refine (A.bill_le ..).trans ?_
   cases hs : A.base.slope
   · have h₀ : A.fee₀ 96 54 12 = 2409 := by
@@ -422,27 +422,27 @@ theorem flex_bill (A : Relay e) (D h : ℕ) :
       simp only [fee₁,orders,extra,width,charge,power,hs,ite_true]
       decide
     rw [h₀,h₁,ite_eq_right (by decide),add_zero]
-theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 880 ≤ b)
+theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 874 ≤ b)
     (hd : D ≤ 131071 + b) (hf : f ≤ 262144) :
-    262144*(1008*(250*e+1)+3078*e) + f*(348233*e+1401) +
-      (Pole.size 96 (250*e) 1 b + Pole.size 96 (250*e) p b) + (250*e+1)*(D*4656) <
-      (250*e+1)*(97*(96*b+96*b+(178450*54+f*12))) := by
+    262144*(1008*(258*e+1)+3078*e) + f*(359441*e+1401) +
+      (Pole.size 96 (258*e) 1 b + Pole.size 96 (258*e) p b) + (258*e+1)*(D*4656) <
+      (258*e+1)*(97*(96*b+96*b+(178440*54+f*12))) := by
   rw [size96,size96]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
   have hfe := Nat.mul_le_mul_right e hf
-  have hbe := Nat.mul_le_mul_left (b-880) he
+  have hbe := Nat.mul_le_mul_left (b-874) he
   rw [Nat.mul_sub_right_distrib,Nat.mul_sub_right_distrib] at hbe
   have hm₁ := Nat.mul_le_mul_right 2130706434 hb
   have hm₂ := Nat.mul_le_mul_right e hb
-  have hprod : b*2130706434 + 880*e ≤ b*e + 880*2130706434 := by omega
+  have hprod : b*2130706434 + 874*e ≤ b*e + 874*2130706434 := by omega
   linarith only [hd,hde,hf,hfe,hprod,he,hb]
-def budgetHeight (b f : ℕ) := 96*b+96*b+(178450*54+f*12)
+def budgetHeight (b f : ℕ) := 96*b+96*b+(178440*54+f*12)
 theorem flex_budget (A : I → Relay e) {b D : ℕ} (he : 2130706434 ≤ e)
-    (hb : 880 ≤ b) (hd : D ≤ 131071 + b) :
-    (∑ i, (A i).bill 96 (250*e) D (budgetHeight b (residue (grid A))) 54 12) +
-      (Pole.size 96 (250*e) 1 b + Pole.size 96 (250*e) p b) <
-      finrank L (Series 96 (250*e) D (budgetHeight b (residue (grid A)))) := by
+    (hb : 874 ≤ b) (hd : D ≤ 131071 + b) :
+    (∑ i, (A i).bill 96 (258*e) D (budgetHeight b (residue (grid A))) 54 12) +
+      (Pole.size 96 (258*e) 1 b + Pole.size 96 (258*e) p b) <
+      finrank L (Series 96 (258*e) D (budgetHeight b (residue (grid A)))) := by
   have hw : residue (grid A) ≤ 262144 := by
     unfold residue
     exact (card_filter_le _ _).trans (by rw [card_univ,IRSProfile.card_index])
@@ -460,10 +460,10 @@ theorem Input.flex_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (A : I → Relay e) (he : 2130706434 ≤ e)
     (hx : ∀ i, (A i).base.x = anchor i) (hy : ∀ i, (A i).base.y = symbol r i)
     (hw : ∀ z ∈ Γ, ∀ i, (A i).covers (liftPoly (g z)) (algebraMap K L z)) :
-    Γ.card ≤ 211625*e+96 := by
+    Γ.card ≤ 218397*e+96 := by
   have hinj : Function.Injective (fun i => (A i).base.x) := by
     exact (fun i j hij => anch_injective ((hx i).symm.trans (hij.trans (hx j))))
-  have hb : 880 ≤ B.natDegree := by
+  have hb : 874 ≤ B.natDegree := by
     have := h.lower
     omega
   obtain ⟨P,R,hP,hR,hpr,hu,hv,hz⟩ := posts h
@@ -471,8 +471,8 @@ theorem Input.flex_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   have hr : avoids R (Relay.grid A) := fun i => by rw [hx]; exact hv i
   let D := 131071 + B.natDegree - a
   let L₀ := Relay.budgetHeight B.natDegree (residue (Relay.grid A))
-  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Relay.interpolation_poles P R A hinj hp hr hpr 96 (250*e) D 54 12
-    178450 L₀ (by rw [hP,hR]; exact le_rfl)
+  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Relay.interpolation_poles P R A hinj hp hr hpr 96 (258*e) D 54 12
+    178440 L₀ (by rw [hP,hR]; exact le_rfl)
     (by rw [hP,hR]; exact Relay.flex_budget A he hb (Nat.sub_le ..))
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
@@ -488,7 +488,7 @@ theorem Input.quartic_flex (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     {H : Law} {e : ℕ} (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1)
     (hm : degreeOf 2 H < p) (hx : jetDegree H ≤ 4) (hl : degreeOf 0 (pderiv 1 H) ≤ 1)
     (he : seedDegree H ≤ e) (he₀ : 2130706434 ≤ e)
-    (hc : Counts g Γ H) : Γ.card ≤ 211625*e+96 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 218397*e+96 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Seven.Allowed f l (anchor i) (symbol r i) e := by
@@ -534,7 +534,7 @@ theorem weak_four (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1) (hm : degreeOf 3 H = 0)
     (hx : jetDegree H ≤ 4) (hl : degreeOf 0 (pderiv 1 H) ≤ 1)
     (he : seedDegree H ≤ E) (hE : 2130706434 ≤ E)
-    (hc : Counts g Γ H) : Γ.card ≤ 211625*E+96 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 218397*E+96 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Seven.Allowed f l (anchor i) (symbol r i) E := by
@@ -546,7 +546,7 @@ theorem weak_four (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
 theorem raw_weak_four (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : P ≠ 0) (hv : degreeOf 1 P ≤ 1) (hx : jdeg P ≤ 4) (ht : Thin P)
     (he : degreeOf 3 P ≤ E) (hE : 2130706434 ≤ E)
-    (hf : Solves (raw g) Γ P) : Γ.card ≤ 211625*E+96 :=
+    (hf : Solves (raw g) Γ P) : Γ.card ≤ 218397*E+96 :=
   weak_four h hΓ (place_ne hn) ((place_deg₁ P).trans hv) (place_deg₃ P)
     ((place_jdeg P).trans hx) (place_slope ht) ((place_seed P).trans he) hE (place_count hf)
 variable {J : Switch} {f : Decoders}
@@ -554,7 +554,7 @@ theorem Transfer.weak_four (ht : Transfer J f g t) (h : Input r g t B V F a w)
     (hE : 2130706434 ≤ E) (hΓ : Γ ⊆ t)
     (hn : P ≠ 0) (hv : degreeOf 1 P = 1) (hu : jdeg P ≤ 4)
     (hl : degreeOf 0 (slope P) ≤ 1) (he : degreeOf 3 P + 4 ≤ E)
-    (hf : Solves (raw f) Γ P) : Γ.card ≤ 211625*E+96 := by
+    (hf : Solves (raw f) Γ P) : Γ.card ≤ 218397*E+96 := by
   have hb := ht.toBase
   have hc := hb.base_linear
   have hd : degreeOf 3 (J.map2.lift (jdeg P+degreeOf 1 P) P) ≤ E :=

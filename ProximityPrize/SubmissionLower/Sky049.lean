@@ -28,7 +28,7 @@ theorem first_partial (hf : f ∈ J) {y : Fin 3 → Ω} (hy : y ∈ zeroLocus Ω
   exact hi (hy _ (he i))
 theorem visible_curve (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet f)
     (hq : Bound H d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 1) (hm : f ∈ J)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5310) (hs : Γ ⊆ t)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5304) (hs : Γ ⊆ t)
     (hv : ∀ z ∈ Γ, visible f (jets g s z)) :
     mass (jets g s) Γ 1 J ≤ 65501 * mixed J [stage d w] := by
   let U := Γ.filter fun z => jets g s z ∈ zeroLocus Ω J
@@ -61,7 +61,7 @@ theorem visible_curve (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet
   linarith only [h₂,h₃]
 theorem visible_singular (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet f)
     (hq : Bound H d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 2) (hm : f ∈ J)
-    (hu : pderiv 2 f ∉ J) (hg : Geo.Packet g s t h) (hh : h ≤ 5310) (hs : Γ ⊆ t)
+    (hu : pderiv 2 f ∉ J) (hg : Geo.Packet g s t h) (hh : h ≤ 5304) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
     (hv : ∀ z ∈ Γ, visible f (jets g s z))
     (he : ∀ z ∈ Γ, aeval (jets g s z) (pderiv 2 f) = 0) :
@@ -250,7 +250,7 @@ variable {J : Ideal JetRing} {d w h : ℕ}
 theorem singular_price (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet f)
     (hq : Bound H d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 2)
     (he : J = Ideal.span {f}) (hu : pderiv 2 f ∉ J) (hc : f.totalDegree < p7000)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5310) (hs : Γ ⊆ t)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5304) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
     (h₀ : ∀ z ∈ Γ, aeval (point g s z) (pderiv 2 (includeRaw H)) = 0) :
     (Γ.card:ℚ) ≤ 65501 / 4 * mixed J [stage d w,stage d w] + (f.totalDegree:ℚ)^2 := by
@@ -486,7 +486,7 @@ theorem pair_tile (hp : Parent P axis) (hE : Good E) (hw : w ≤ d) (a : Fin 2 �
   push_cast
   ring
 theorem pair_jet (hd : dim P = 3) (hE : Good E) :
-    pair P «Y» E = 7391*pair P U E+1806*pair P M E :=
+    pair P «Y» E = 29564*pair P U E+7224*pair P M E :=
   jet_mixed ((proper1 S_good).cons hE) hd.le
 theorem pair_order (hd : dim P = 3) (hE : Good E) : 2*pair P U E ≤ pair P M E := by
   have h := (proper1 S_good).cons hE
@@ -511,7 +511,7 @@ variable {k l : ℚ}
 theorem tile_major (hp : Parent P axis) (hE : Good E) (hw : w ≤ d)
     (hu : (d:ℚ) ≤ k) (hv : (w:ℚ) ≤ θ*k) (a : Fin 2 → ℕ) :
     pair P (tile slots d w a 2) E ≤
-    2*k/11003*pair P «Y» E + 2*a 1*pair P T E := by
+    2*k/44012*pair P «Y» E + 2*a 1*pair P T E := by
   rw [pair_tile hp hE hw,pair_jet hp.size hE]
   have h₁ := mul_le_mul_of_nonneg_right hu (pair_nn hp.size axisU_good hE)
   have h₂ := mul_le_mul_of_nonneg_right hv (sub_nonneg.mpr (pair_order hp.size hE))
@@ -572,7 +572,7 @@ theorem changeX_bound (hp : Parent P axis) (hv : dim (planeIdeal P) = 3)
     (show (1:ℚ) ≤ d by exact_mod_cast q.pos)) (by norm_num)).trans h
 theorem changeI (hp : Parent P axis) :
     degreeI P = Link.c θ * changeY P + Plane.a θ * changeX P := by
-  change pair P «Y» «Y» / 11003^2 = _
+  change pair P «Y» «Y» / 44012^2 = _
   rw [pair_jet hp.size jet_good,pair_flip hp.size axisU_good jet_good,
     pair_flip hp.size (frame_good 2 2) jet_good,pair_jet hp.size axisU_good,
     pair_jet hp.size (frame_good 2 2),pair_flip hp.size axisU_good (frame_good 2 2),

@@ -944,11 +944,11 @@ end
 section
 namespace Iris71.Dual
 open Census
-def θ : ℚ := 3612/11003
-def A : ℚ := 352001/11003
-def B : ℚ := 24751/11003
-def V : ℚ := 179983597752/1332089297027
-def E₁ : ℚ := 1207/66
+def θ : ℚ := 14448/44012
+def A : ℚ := 1408004/44012
+def B : ℚ := 99004/44012
+def V : ℚ := 11518950256128/85253715009728
+def E₁ : ℚ := 1841/100
 def E₂ : ℚ := 404/27
 def gap : ℚ := 41/20000
 def norm (E : ℚ) := 4*B*V*E
@@ -970,10 +970,10 @@ structure Frame (P : Phase) (E : ℚ) : Prop where
   early : 3*P.early*(23/5000:ℚ)*(171/20000-gap) ≤ P.late*(171/20000:ℚ)^2
   late : 3*P.late*(23/5000:ℚ)*(261/20000-gap) ≤ P.late*(261/20000:ℚ)^2
   eta : P.late*p*norm E*E ≤ 3*gap*scale
-  cap : 36*reverseNorm E*E ≤ 49/1000*p*gap
-  forward : 36*norm E*E ≤ 7/2000*p*gap
-  line : P.L₀+94756*θ ≤ P.L
-  high : 2*max (94756+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
+  cap : (7281/200)*reverseNorm E*E ≤ 49/1000*p*gap
+  forward : (7281/200)*norm E*E ≤ 7/2000*p*gap
+  line : P.L₀+94736*θ ≤ P.L
+  high : 2*max (94736+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
 theorem frame_first : Frame first E₁ := by
   constructor <;> norm_num [first,E₁,A,B,V,θ,norm,reverseNorm,gap,p,scale,val,unit,
     Certificate.rat,max_def]
@@ -1040,14 +1040,14 @@ theorem Frame.eta_bill (h : Frame P E) (ha : Active z r) {n : ℚ} (hn : 0 ≤ n
   linarith only [h₁,h₂]
 theorem Frame.census_caps (h : Frame P E) (ha : val 900000 < z.t)
     {n n' H : ℚ} (hn : 0 < n) (hn' : 0 ≤ n') (hh : 0 ≤ H)
-    (hcap : (z.t-9/20000)*gap*n' ≤ 36*reverseNorm E*E) :
+    (hcap : (z.t-9/20000)*gap*n' ≤ (7281/200)*reverseNorm E*E) :
     Caps (z.t-9/20000) n n' H := by
   norm_num [val,unit,Certificate.rat] at ha
   refine ⟨by linarith only [ha],hn,hn',hh,?_⟩
   apply le_of_mul_le_mul_right _ gap_pos
   linarith only [hcap,h.cap]
 theorem Frame.census_forward (h : Frame P E) (ha : val 900000 < z.t)
-    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ 36*norm E*E) : n < p := by
+    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ (7281/200)*norm E*E) : n < p := by
   norm_num [val,unit,Certificate.rat] at ha
   have hh := hcap.trans h.forward
   unfold gap at hh
@@ -1205,16 +1205,16 @@ theorem Score.small_sound (hp : 0 < P.C) (hw : W.Inside z)
     · exact Score.sound hw.right hb.samples ⟨hf,hg,hu,hj,hq'⟩ h₃
     · exact Score.sound hw.right hb.samples ⟨hf,hg,hu,hj,hq'⟩ h₃
 def Weights.free (w : Weights) (P : Phase) :=
-  decide (unit*unit ≤ w.X * P.payoutN 5950000 0)
+  decide (unit*unit ≤ w.X * P.payoutN 5750000 0)
 theorem Weights.free_sound (hp : 0 < P.C)
-    (h : w.free P = true) (ht : z.t = val 6200000)
+    (h : w.free P = true) (ht : z.t = val 6000000)
     (hb : z.Basic) (hf : z.family = .base)
     (hq : P.Plain z) : z.N ≤ w.charge p z := by
-  have ha : Active z (val 5950000) := by
+  have ha : Active z (val 5750000) := by
     unfold Active
     rw [ht]
     norm_num [val,unit,rat]
-  have hh : val (P.payoutN 5950000 0)*z.N ≤ z.Q := by
+  have hh : val (P.payoutN 5750000 0)*z.N ≤ z.Q := by
     apply le_trans _ (hq _ ha)
     apply mul_le_mul_of_nonneg_right _ hb.samples
     unfold Phase.payoutN Phase.payout

@@ -121,15 +121,15 @@ end
 
 /- AtlasTally71 -/
 section
-set_option maxHeartbeats 4200000
-set_option maxRecDepth 38000
+set_option maxHeartbeats 16800000
+set_option maxRecDepth 152000
 namespace Atlas71.Physical
 open Koala7054.Columns
 open Koala7000.TriNodeRank Koala7000.Plucker
-theorem counts : table 11000 3608 =
-    ⟨29964055925,381890651456600,140598861337220,11278843698072453888⟩ := by
+theorem counts : table 44009 14444 =
+    ⟨1919293566452,97873680493789460,36055098937602104,11560095107723790725424⟩ := by
   decide +kernel
-theorem grid : nodeFee 11000 3608 8070 = 831289543833552 := by
+theorem grid : nodeFee 44009 14444 32284 = 212945632471315836 := by
   decide +kernel
 end Atlas71.Physical
 end
@@ -147,32 +147,32 @@ open Koala6971.Order2 (Source2)
 open K1 (I K p)
 open K1_14 (L)
 open K1_14_1 (PoleData CRTLift)
-def horizon (h : ℕ) := 8070*178450+2*h*(11000+3608)
-def mass (h : ℕ) : ℤ := 1486532328215021681619476 * h -314860308335396990619182314
-def denominator : ℕ := 1568084912615860663752
-theorem count : (triCount 11000 3608 3608 (3608/2) : ℤ) = 29964055925 := by
+def horizon (h : ℕ) := 32284*178440+2*h*(44009+14444)
+def mass (h : ℕ) : ℤ := 6095817535746955662311931872 * h -1319696805570213307369696518240
+def denominator : ℕ := 1605718950518641319682048
+theorem count : (triCount 44009 14444 14444 (14444/2) : ℤ) = 1919293566452 := by
   rw [← table_count, counts]
-theorem degree : (triDegreeSum 11000 3608 3608 (3608/2) : ℤ) = 190945325728300 := by
-  have h := table_degree (D:=11000) (w:=3608) (by decide)
+theorem degree : (triDegreeSum 44009 14444 14444 (14444/2) : ℤ) = 48936840246894730 := by
+  have h := table_degree (D:=44009) (w:=14444) (by decide)
   rw [counts] at h
   dsimp only at h
   omega
-theorem income : (triIndexSum 11000 3608 3608 (3608/2) : ℤ) = 70299430668610 := by
-  have h := table_income 11000 3608
+theorem income : (triIndexSum 44009 14444 14444 (14444/2) : ℤ) = 18027549468801052 := by
+  have h := table_income 44009 14444
   rw [counts] at h
   dsimp only at h
   omega
-theorem rank : (triRank 8070 11000 3608 3608 (3608/2) : ℤ) = 69274128652796 := by
-  have h := table_rank (D:=11000) (w:=3608) (S:=8070) (by decide) (by decide)
+theorem rank : (triRank 32284 44009 14444 14444 (14444/2) : ℤ) = 17745469372609653 := by
+  have h := table_rank (D:=44009) (w:=14444) (S:=32284) (by decide) (by decide)
   rw [grid] at h
   omega
-theorem loss : (pluckerG 11000 3608 3608 (3608/2) (11000+3608) 0 : ℤ) ≤ 469951820753018912 := by
-  have h := table_loss (D:=11000) (w:=3608) (by decide)
+theorem loss : (pluckerG 44009 14444 14444 (14444/2) (44009+14444) 0 : ℤ) ≤ 481670629488491280226 := by
+  have h := table_loss (D:=44009) (w:=14444) (by decide)
   rw [counts] at h
   dsimp only at h
   omega
 theorem budget (h : ℕ) :
-    mass h ≤ balance h 8070 178450 (131071+h) 11000 3608 3608 (3608/2) 0 0 352000 24750 := by
+    mass h ≤ balance h 32284 178440 (131071+h) 44009 14444 14444 (14444/2) 0 0 1408003 99003 := by
   have hc : Fintype.card I = 262144 := Fintype.card_fin _
   unfold balance mass
   rw [units,count,degree,income,rank,hc]
@@ -180,25 +180,25 @@ theorem budget (h : ℕ) :
   linarith only [mul_le_mul_of_nonneg_left loss (Int.natCast_nonneg h)]
 def allowed {h : ℕ} {Dpole : PoleData h} (Crt : CRTLift Dpole)
     (word : I → L) : Submodule L Source2 :=
-  impose Crt word 8070 11000 3608 0 0
+  impose Crt word 32284 44009 14444 0 0
 def layer (U : Submodule L Source2) (h i : ℕ) : Submodule L Source2 :=
-  TriWeightedAmbient 11000 3608 3608 (3608/2) 352000 24750 (131071+h) (horizon h - i) ⊓ U
-theorem layer_rank {h : ℕ} (lo : 880 ≤ h) (hi : h ≤ 5310)
+  TriWeightedAmbient 44009 14444 14444 (14444/2) 1408003 99003 (131071+h) (horizon h - i) ⊓ U
+theorem layer_rank {h : ℕ} (lo : 874 ≤ h) (hi : h ≤ 5304)
     {Dpole : PoleData h} (Crt : CRTLift Dpole) (word : I → L) :
     mass h ≤ (Module.finrank L (layer (allowed Crt word) h 0) : ℤ) := by
   exact (budget h).trans (physical_rank (by omega) (by change h < 2130706433;omega)
-    Dpole Crt word 8070 178450 _ 11000 3608 3608 (3608/2) 0 0 352000 24750)
-theorem small_height {h : ℕ} (hi : h ≤ 5310) : horizon h < K1.p := by
+    Dpole Crt word 32284 178440 _ 44009 14444 14444 (14444/2) 0 0 1408003 99003)
+theorem small_height {h : ℕ} (hi : h ≤ 5304) : horizon h < 3*K1.p := by
   unfold horizon
-  change _ < 2130706433
+  change _ < 3*2130706433
   omega
-theorem level880 {h N : ℕ} (lo : 880 ≤ h) (hn : mass h ≤ N) :
-    (13084000:ℕ)*denominator*(3*h*11003) ≤ 100000000*6*N := by
+theorem level880 {h N : ℕ} (lo : 874 ≤ h) (hn : mass h ≤ N) :
+    (12978000:ℕ)*denominator*(3*h*44012) ≤ 100000000*6*N := by
   unfold mass at hn
   unfold denominator
   omega
-theorem level1080 {h N : ℕ} (lo : 1237 ≤ h) (hn : mass h ≤ N) :
-    (14281000:ℕ)*denominator*(3*h*11003) ≤ 100000000*6*N := by
+theorem level1080 {h N : ℕ} (lo : 1258 ≤ h) (hn : mass h ≤ N) :
+    (14281000:ℕ)*denominator*(3*h*44012) ≤ 100000000*6*N := by
   unfold mass at hn
   unfold denominator
   omega

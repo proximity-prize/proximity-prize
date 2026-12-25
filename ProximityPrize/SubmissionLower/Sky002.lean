@@ -925,7 +925,7 @@ section
 open Finset
 namespace Iris71.Certificate
 def Table.ok (A : Table) : Bool :=
-  decide (0 < A.size ∧ 6200000 ≤ A.right (A.size-1)) &&
+  decide (0 < A.size ∧ 6000000 ≤ A.right (A.size-1)) &&
   allN A.size fun i =>
     decide (250000 ≤ A.left i ∧ A.left i ≤ A.right i ∧ A.right i ≤ 6200000 ∧
       A.left i ≤ (if i = 0 then 250000 else A.right (i-1)) ∧
@@ -933,7 +933,7 @@ def Table.ok (A : Table) : Bool :=
       A.h i ≤ 1700*100000000 ∧ A.B i ≤ 1700*100000000)
 structure Table.Valid (A : Table) : Prop where
   pos : 0 < A.size
-  last : 6200000 ≤ A.right (A.size-1)
+  last : 6000000 ≤ A.right (A.size-1)
   row : ∀ i < A.size, 250000 ≤ A.left i ∧ A.left i ≤ A.right i ∧ A.right i ≤ 6200000 ∧
     A.left i ≤ (if i = 0 then 250000 else A.right (i-1)) ∧
     A.G i ≤ 413*100000000 ∧ A.H i ≤ 694*100000000 ∧ A.g i ≤ 831*100000000 ∧
@@ -942,7 +942,7 @@ theorem Table.ok.sound {A : Table} (h : A.ok = true) : A.Valid := by
   simp only [ok,Bool.and_eq_true,allN_eq,decide_eq_true_eq] at h
   exact ⟨h.1.1,h.1.2,h.2⟩
 theorem Table.Valid.cover {A : Table} (h : A.Valid) {t : ℚ}
-    (hlo : rat 100000000 250000 ≤ t) (hhi : t ≤ rat 100000000 6200000) :
+    (hlo : rat 100000000 250000 ≤ t) (hhi : t ≤ rat 100000000 6000000) :
     ∃ i < A.size, rat 100000000 (A.left i) ≤ t ∧ t ≤ rat 100000000 (A.right i) := by
   have hs : 0 < (100000000 : ℕ) := by decide
   by_contra! hfail
@@ -966,10 +966,18 @@ structure Parameters where
   gap : ℕ
   U₀ : ℕ
   U₁ : ℕ
+  h₀ : ℕ
+  h₁ : ℕ
+  B₀ : ℕ
+  B₁ : ℕ
   G : Motion
   H : Motion
   g : Motion
   h : Motion
+def Parameters.forHeight (p : Parameters) : Parameters :=
+  { p with U₀ := p.h₀, U₁ := p.h₁ }
+def Parameters.forBoth (p : Parameters) : Parameters :=
+  { p with U₀ := p.B₀, U₁ := p.B₁ }
 structure Bin where
   upper : ℕ
   «X» : ℕ → ℕ
@@ -989,20 +997,20 @@ structure Bin.Valid (b : Bin) (p : Parameters) : Prop where
   weakG : ∀ {ι κ : Type*} {I : Finset ι} {w t N : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     Motion.Source κ p.g L I w t N →
-    Mass I w t (rat 100000000 250000) (rat 100000000 6200000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 6000000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.g p.U₀ p.U₁
       (b.table.moments 0) (b.table.moments 1)
   weakH : ∀ {ι κ : Type*} {I : Finset ι} {w t N : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     Motion.Source κ p.h L I w t N →
-    Mass I w t (rat 100000000 250000) (rat 100000000 6200000) →
-    Guard I w t 100000000 b.table.size b.table.right b.table.h p.U₀ p.U₁
+    Mass I w t (rat 100000000 250000) (rat 100000000 6000000) →
+    Guard I w t 100000000 b.table.size b.table.right b.table.h p.forHeight.U₀ p.forHeight.U₁
       (b.table.moments 2) (b.table.moments 3)
   coarse : ∀ {ι : Type*} {I : Finset ι} {w t : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     CoarseSource L (rat 100000000 250000) (rat 100000000 p.gap) (p.G.E*p.G.V) I w t →
-    Mass I w t (rat 100000000 250000) (rat 100000000 6200000) →
-    Guard I w t 100000000 b.table.size b.table.right b.table.B p.U₀ p.U₁
+    Mass I w t (rat 100000000 250000) (rat 100000000 6000000) →
+    Guard I w t 100000000 b.table.size b.table.right b.table.B p.forBoth.U₀ p.forBoth.U₁
       (b.table.moments 4) (b.table.moments 5)
 end Iris71.Certificate
 end
@@ -1049,7 +1057,7 @@ def Entry.sH (z : Entry) := if z.family.strongH then z.H else 0
 def Entry.sJ (z : Entry) := if z.family.strongJ then z.J else 0
 structure Entry.Basic (z : Entry) : Prop where
   time : val 250000 ≤ z.t
-  endTime : z.t ≤ val 6200000
+  endTime : z.t ≤ val 6000000
   samples : 0 ≤ z.N
   charge : 0 ≤ z.Q
   degree : 0 ≤ z.G
@@ -1074,8 +1082,8 @@ def Weights.objective (w : Weights) (b : Bin) :=
     w.H.objective b.table 4 + w.J.objective b.table 4
 def Weights.charge (w : Weights) (p : Parameters) (z : Entry) :=
   val w.X * z.Q +
-    w.g.coeff p z.t * z.g + w.h.coeff p z.t * z.h +
-    w.H.coeff p z.t * z.H + w.J.coeff p z.t * z.J
+    w.g.coeff p z.t * z.g + w.h.coeff p.forHeight z.t * z.h +
+    w.H.coeff p.forBoth z.t * z.H + w.J.coeff p.forBoth z.t * z.J
 variable {ι : Type*} {I : Finset ι} {r : ι → Entry} {p : Parameters} {b : Bin}
 def Moment (p : Parameters) (A : Table) (r : ι → Entry) (I : Finset ι)
     (f : Entry → ℚ) (i : ℕ) : Prop :=
@@ -1084,9 +1092,9 @@ def Moment (p : Parameters) (A : Table) (r : ι → Entry) (I : Finset ι)
 structure Totals (p : Parameters) (b : Bin) (r : ι → Entry) (I : Finset ι) : Prop where
   Q : (∑ z ∈ I, (r z).Q) ≤ rat 200 b.upper
   g : Moment p b.table r I Entry.g 0
-  h : Moment p b.table r I Entry.h 2
-  H : Moment p b.table r I Entry.H 4
-  J : Moment p b.table r I Entry.J 4
+  h : Moment p.forHeight b.table r I Entry.h 2
+  H : Moment p.forBoth b.table r I Entry.H 4
+  J : Moment p.forBoth b.table r I Entry.J 4
 theorem Moment.charge {A : Table} {f : Entry → ℚ} {i : ℕ}
     (h : Moment p A r I f i) (c : Pair) :
     (∑ z ∈ I, c.coeff p (r z).t * f (r z)) ≤ c.objective A i := by
@@ -1228,7 +1236,7 @@ structure Score where
 def Pair.atTime (c : Pair) (p : Parameters) (t : ℕ) :=
   times c.u (p.U₀-t) + times c.v (p.U₁-t)
 def Weights.atTime (w : Weights) (p : Parameters) (t : ℕ) : Score :=
-  ⟨w.X,w.g.atTime p t,w.h.atTime p t,w.H.atTime p t,w.J.atTime p t⟩
+  ⟨w.X,w.g.atTime p t,w.h.atTime p.forHeight t,w.H.atTime p.forBoth t,w.J.atTime p.forBoth t⟩
 def Score.pass (s : Score) (f : Family) (g h j q : ℕ) : Bool :=
   decide (unit*unit ≤ s.X*q +
     s.g*(if f.useG then g else 0) + s.h*(if f.useH then h else 0) + s.H*h + s.J*j)
@@ -1284,9 +1292,9 @@ theorem Score.sound (ht : z.t ≤ val t) (hn : 0 ≤ z.N) (hl : Lower z f g h j 
   rw [one_mul] at he
   simp only [add_mul] at he
   apply he.trans
-  apply add_le_add _ (w.J.payment ht hn hl.reverse)
-  apply add_le_add _ (w.H.payment ht hn hl.height)
-  apply add_le_add _ (w.h.payment ht hn hh)
+  apply add_le_add _ (w.J.payment (p:=p.forBoth) ht hn hl.reverse)
+  apply add_le_add _ (w.H.payment (p:=p.forBoth) ht hn hl.height)
+  apply add_le_add _ (w.h.payment (p:=p.forHeight) ht hn hh)
   apply add_le_add _ (w.g.payment ht hn hg)
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left hl.charge (val_nn _)

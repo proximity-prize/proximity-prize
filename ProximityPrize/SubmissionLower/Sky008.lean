@@ -132,24 +132,24 @@ theorem box_enlarge {V : Submodule K (MvPolynomial σ K)} (hv : V ≤ boxSpace E
 variable [Fintype σ] [Fintype ι] [Infinite K] {φ : MvPolynomial σ K →ₐ[K] L}
 variable {V : Submodule K (MvPolynomial σ K)}
 abbrev ambient (φ : MvPolynomial σ K →ₐ[K] L) (A : ι → ℕ) :=
-  (boxSpace E K 11003 3612 (fun i => A i+1)).map φ.toLinearMap
+  (boxSpace E K 44012 14448 (fun i => A i+1)).map φ.toLinearMap
 structure Geometry (φ : MvPolynomial σ K →ₐ[K] L) (A : ι → ℕ)
     (V : Submodule K (MvPolynomial σ K)) where
   c : L
   nc : c ≠ 0
   p : Profile (ambient E φ A) (scaled φ (enlarge V) c) (Fintype.card σ)
   rank : ∀ m, finrank K V * m ^ Fintype.card σ ≤ Rk (scaled φ (enlarge V) c) m
-  volume : p.d 0 = (Fintype.card σ).factorial * (1806^2*9197*∏ i, (A i + 1))
-def geometry (ord : MonomialOrder σ) (mod : RationalModel φ) (hv : V ≤ boxSpace E K 11000 3608 A)
+  volume : p.d 0 = (Fintype.card σ).factorial * (7224^2*36788*∏ i, (A i + 1))
+def geometry (ord : MonomialOrder σ) (mod : RationalModel φ) (hv : V ≤ boxSpace E K 44009 14444 A)
     (hn : V ≠ ⊥) : Geometry E φ A V := by
-  let M := boxSpace E K 11003 3612 (fun i => A i + 1)
-  have hM : Module.Finite K M := finite_boxSpace E K (m:=1806) (by decide : 2*1806 ≤ 11003) _
+  let M := boxSpace E K 44012 14448 (fun i => A i + 1)
+  have hM : Module.Finite K M := finite_boxSpace E K (m:=7224) (by decide : 2*7224 ≤ 44012) _
   have hV : Module.Finite K V := Submodule.finiteDimensional_of_le
-    (hv.trans (box_incl E (by decide : 11000 ≤ 11003) (by decide : 3608 ≤ 3612)
+    (hv.trans (box_incl E (by decide : 44009 ≤ 44012) (by decide : 14444 ≤ 14448)
       (A':=fun i => A i + 1) (fun i => Nat.le_succ _)))
   have hv' : enlarge V ≤ M := box_enlarge E hv (by decide) (by decide) (fun i => le_rfl)
   have law := box_law E mod.injective (fun i => A i+1) (by simp)
-    (by decide : 2*1806 ≤ 11003) (by decide)
+    (by decide : 2*7224 ≤ 44012) (by decide)
   have hp := polynomial_profile ord mod M V (box_one E)
     (box_X E (fun i => Nat.succ_pos (A i)) (by decide) (by decide)) hn hv' law.growth
   let c := hp.choose
@@ -184,7 +184,7 @@ theorem general_monomial (a n : ℕ) :
 variable {E}
 omit [Infinite K]
 theorem Geometry.bound (G : Geometry E φ A V) :
-    6 * (finrank K V : ℚ) / (179983597752*∏ i, ((A i:ℚ)+1)) ≤ G.p.val (Fintype.card σ) := by
+    6 * (finrank K V : ℚ) / (11518950256128*∏ i, ((A i:ℚ)+1)) ≤ G.p.val (Fintype.card σ) := by
   have h := G.p.rank_bound (general_monomial (finrank K V) _)
     (fun q => by unfold term; exact_mod_cast G.rank q)
   rw [G.volume] at h
@@ -194,7 +194,7 @@ theorem Geometry.bound (G : Geometry E φ A V) :
   exact le_trans (le_of_eq (by field_simp; ring)) h
 theorem Geometry.bound_drop (G : Geometry E φ A V) {b r : ℕ}
     (hr : r ≤ b * finrank K V) (hb : 0 < b) :
-    6 * (r:ℚ) / ((b:ℚ)*179983597752*∏ i, ((A i:ℚ)+1)) ≤ G.p.val (Fintype.card σ) := by
+    6 * (r:ℚ) / ((b:ℚ)*11518950256128*∏ i, ((A i:ℚ)+1)) ≤ G.p.val (Fintype.card σ) := by
   refine le_trans ?_ G.bound
   rw [mul_assoc,div_mul_eq_div_div]
   have hq : (r:ℚ) ≤ (b:ℚ) * finrank K V := by exact_mod_cast hr
@@ -724,7 +724,7 @@ variable (E : (Fin 3 ⊕ ι) ≃ σ) {D w m : ℕ} {A : ι → ℕ}
 variable [Fintype ι] [Infinite K] {L : Type uK} [Field L] [Algebra K L]
 variable {φ : MvPolynomial σ K →ₐ[K] L} {n : ℕ}
 abbrev paddedBox (K : Type uK) [Field K] (A : ι → ℕ) :=
-  boxSpace E K 11003 3612 (fun i => A i+1)
+  boxSpace E K 44012 14448 (fun i => A i+1)
 theorem padded_good (K : Type uK) [Field K] (A : ι → ℕ) : Good (paddedBox E K A) :=
   box_good E K _ _ _
 theorem padded_coords (K : Type uK) [Field K] (A : ι → ℕ) (i : σ) :
@@ -736,7 +736,7 @@ omit [Infinite K] [Fintype ι] in
 theorem dim_zero_ideal (K σ : Type*) [Field K] [Fintype σ] :
     dim (⊥ : Ideal (MvPolynomial σ K)) = Fintype.card σ := by
   rw [dim,natDegree_affineHilbertPolynomial_bot,Nat.card_eq_fintype_card]
-theorem prepared (mod : RationalModel φ) (hv : M ≤ boxSpace E K 11000 3608 A)
+theorem prepared (mod : RationalModel φ) (hv : M ≤ boxSpace E K 44009 14444 A)
     (G : Geometry E φ A M) (hn : Fintype.card σ = n) :
     Stage (paddedBox E K A) (enlarge M) ⊥ n G.p.d := by
   subst n

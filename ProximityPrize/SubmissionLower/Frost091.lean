@@ -624,7 +624,7 @@ theorem sites {a₀ : Fin 3} (h : LiftsPair π p q r.tp r.tq c₀)
     (hreg : ∀ z ∈ T,M.Regular d (u z))
     (hsee : ∀ z ∈ T,Sees π M r.deriv (u z))
     (hx : ∀ z ∈ T,u z ∈ MvPolynomial.zeroLocus E (RingHom.ker π))
-    (hs : s ≤ 41626) (hn : 242912 < n) :
+    (hs : s ≤ 2*f.gap) (hn : 242912 < n) :
     Sites f (RingHom.ker π) (pool p q) T u (gridValue ρ v q) := by
   have hphy := r.physical hjet.constant hjet.unit hjet.fresh (by omega : 0<n) hs
   have hp : p.natDegree ≤ 242912 := h.psize.trans (by rw [tp,natDegree_taylor];exact hphy.num)
@@ -787,7 +787,7 @@ theorem cover_theta (hjet : JetData f ρ v d u T a₀ n) (hval : M.value = 0)
     (hreg : ∀ z ∈ T,M.Regular d (u z))
     (hsee : ∀ z ∈ T,Sees θ.toRingHom M r.deriv (u z))
     (hx : ∀ z ∈ T,u z ∈ MvPolynomial.zeroLocus E (RingHom.ker θ.toRingHom))
-    (hs : s ≤ 41626) (hn : 242912 < n) :
+    (hs : s ≤ 2*f.gap) (hn : 242912 < n) :
     Covered (RingHom.ker θ.toRingHom) T u (coeffRank k r.A r.B) := by
   obtain ⟨p,q,c,h⟩ := r.clear.lifts_pair r.tp r.tq
   apply (r.sites h hjet hval hreg hsee hx hs hn).cover _ (inv_ne_zero h.unit) (r.lifted_span h)
@@ -807,7 +807,7 @@ theorem Reconstruction.covered (r : Reconstruction π b ρ v M d n s)
     (hreg : ∀ z ∈ T,M.Regular d (u z))
     (hsee : ∀ z ∈ T,Sees π M r.deriv (u z))
     (hx : ∀ z ∈ T,u z ∈ MvPolynomial.zeroLocus E (RingHom.ker π))
-    (hs : s ≤ 41626) (hn : 242912 < n) :
+    (hs : s ≤ 2*f.gap) (hn : 242912 < n) :
     Covered (RingHom.ker π) T u (coeffRank k₀ r.A r.B) := by
   letI := κ.toAlgebra
   letI := (baseMap π).toAlgebra
@@ -1174,7 +1174,7 @@ theorem Active.closed (h : Active P T j m)
     (hx : basis.d < r.x)
     (hι : ι = (lifted E).comp κ₀) (hd : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
-    (hr : r.Valid basis.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
+    (hr : r.Valid basis.d) (hgap : r.x ≤ 2*f.gap) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
     (hv : 0 < v) (hW : (scalarMotion d R).Small Fin.val (2*v))
     (hR : R ∈ P) (hR' : ShortEq k R)
     (hcut : ChartBound k P ((scalarMotion d R).check d basis ι (ν Polynomial.X) n r.x) m) :
@@ -1186,11 +1186,11 @@ theorem Active.closed (h : Active P T j m)
   have hsee : ∀ z ∈ T,Sees φ (scalarMotion d R) g.deriv (j z) := by
     intro z _ A _ _ he
     exact point_le fun i => he i (g.orbit.lower i)
-  have hg := g.covered (lifted E) hbase hj rfl hreg hsee h.data hr.upper (by omega)
+  have hg := g.covered (lifted E) hbase hj rfl hreg hsee h.data hgap (by omega)
   let L := (MvPolynomial.affineHilbertPolynomial (RingHom.ker φ)).leadingCoeff
   have hp : 0 < L := MvPolynomial.leadingCoeff_affineHilbertPolynomial_pos h.prime.ne_top
   have hu : Cap (coeffRank k g.A g.B) (m+1) (4*L*(130000*v:ℚ)^m) := by
-    refine g.scalar_rank hbase hι hd hj.fresh hchar hr hn hn' hW
+    refine g.scalar_rank hbase hι hd hj.fresh hchar hr hgap hn hn' hW
       (fun i hi' => by omega) (by omega) hR hR' hcut h.dimension
       (e:=2*L) (by change L<2*L;linarith) ?_
     rcases (show m = 0 ∨ m = 1 by have := h.range;omega) with rfl|rfl <;>

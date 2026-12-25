@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.02. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.03. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Scalar024
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
@@ -18,7 +18,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7103.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -91,7 +91,7 @@ theorem spread (W : Trial) (hr : R ≠ 0)
       index_mul hp.ne_zero hF,W.price_add]
     exact (card_union_le ..).trans (by omega)
 
-end Scalar7102.Raw
+end Scalar7103.Raw
 end
 end
 
@@ -102,7 +102,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7103.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -153,7 +153,7 @@ theorem sum_rest (f : Family) (y : K → Coord → E) (D : MvPolynomial Coord (P
 structure Reserve (f : Family) (y : K → Coord → E)
     (R D : MvPolynomial Coord (Polynomial k)) (W : Trial) : Prop where
   divides : D ∣ R
-  prior : Prior (toE D) f.labels y 15988 6891 W.r W.t W.z
+  prior : Prior (toE D) f.labels y 15988 6816 W.r W.t W.z
 
 structure Excess (f : Family) (y : K → Coord → E)
     (R D H : MvPolynomial Coord (Polynomial k)) (W : Trial) : Prop extends Atom R H where
@@ -161,7 +161,7 @@ structure Excess (f : Family) (y : K → Coord → E)
   large : W.price (index H) < (sites f y D H).card
 
 theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : 92 + W.price (35-index D) < (rest f y D).card) :
+    (hl : 90 + W.price (36-index D) < (rest f y D).card) :
     ∃ H, Excess f y R D H W := by
   obtain ⟨F,rfl⟩ := hd
   have hn := h.ne
@@ -175,7 +175,7 @@ theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
   have hb := (degree_factor hn (dvd_mul_left F D)).trans h.degree
   have hi := h.order
   rw [index_mul (left_ne_zero_of_mul hn) ht] at hi
-  have hu := W.price_mono (show index F ≤ 35-index D by omega)
+  have hu := W.price_mono (show index F ≤ 36-index D by omega)
   by_contra! hh
   have ht' : ∀ H,Atom F H → (locus y (rest f y D) H).card ≤ W.price (index H) := by
     intro H hH
@@ -187,7 +187,7 @@ theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
   rw [hx] at hm
   exact hl.not_ge (hm.trans (Nat.add_le_add hb hu))
 
-end Scalar7102.Raw
+end Scalar7103.Raw
 end
 end
 
@@ -198,7 +198,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7103.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -218,7 +218,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   [CharP E 2130706433] [Infinite E]
 
 def Offset (b u n z : ℕ) :=
-  slice b u 15988 6891 < ((z:ℚ)+1)*((n:ℚ)-discard b u)
+  slice b u 15988 6816 < ((z:ℚ)+1)*((n:ℚ)-discard b u)
 
 structure Rich (f : Family) (y : K → Coord → E) (R H : MvPolynomial Coord (Polynomial k))
     (n : ℕ) : Prop extends Atom R H where
@@ -264,7 +264,7 @@ variable (h : Rich f y R H n)
 include h
 
 theorem prior (g : Setup f y) {z : ℕ} (ho : Offset H.totalDegree (index H) n z) :
-    Prior (toE H) f.labels y 15988 6891 H.totalDegree (index H) z := by
+    Prior (toE H) f.labels y 15988 6816 H.totalDegree (index H) z := by
   apply h.full.prior g
   exact lt_of_lt_of_le ho (mul_le_mul_of_nonneg_left
     (sub_le_sub (Nat.cast_le.mpr h.large.le) le_rfl) (by positivity))
@@ -274,7 +274,7 @@ theorem reserve (g : Setup f y) (hb : W.r ≤ H.totalDegree) (hu : W.t ≤ index
   ⟨h.divides,(h.prior g ho).narrow le_rfl le_rfl hb hu le_rfl⟩
 
 end Rich
-end Scalar7102.Raw
+end Scalar7103.Raw
 end
 end
 
@@ -285,7 +285,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7103.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -304,11 +304,11 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 29390000000000000
+def target : ℕ := 29530000000000000
 def millionBillion (n : ℕ) := n*1000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : (hits f y D).card + 92 + W.price (35-index D) < target) :
+    (hl : (hits f y D).card + 90 + W.price (36-index D) < target) :
     ∃ H, Excess f y R D H W := by
   apply h.search g hd
   have he := sum_rest f y D
@@ -338,7 +338,7 @@ theorem Seed.retry_two {V : Trial}
     (hr : Seed f y R) (g : Setup f y)
     (h : Excess f y R D H W) (hD : Rich f y R D n)
     (hl : (hits f y D).card ≤ i) (hh : (hits f y H).card ≤ j)
-    (he : i+j+92+V.price (35-index D-index H) < target) :
+    (he : i+j+90+V.price (36-index D-index H) < target) :
     ∃ G,Excess f y R (D*H) G V := by
   apply hr.retry g h.joint
   rw [hits,locus_mul,index_mul hD.prime.ne_zero h.prime.ne_zero,←Nat.sub_sub]
@@ -346,7 +346,7 @@ theorem Seed.retry_two {V : Trial}
   unfold hits at hb
   omega
 
-end Scalar7102.Raw
+end Scalar7103.Raw
 end
 end
 
@@ -357,7 +357,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7103.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -425,7 +425,7 @@ theorem force_mixed (g : Concrete k f y) (hr : Seed f y R)
   Classical.byContradiction fun hn => h.large.not_ge (h.graph g hr hx (fun he => (hn he).elim))
 
 end Rich
-end Scalar7102.Raw
+end Scalar7103.Raw
 end
 end
 
@@ -436,7 +436,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7103.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -455,10 +455,10 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def primary : Trial := ⟨82,0,0,0,[13,9,3]⟩
+def primary : Trial := ⟨81,0,0,0,[13,9,3]⟩
 
 def possible (W : Trial) (b u : ℕ) :=
-  3 ≤ u ∧ u ≤ 35 ∧ u ≤ 3*b ∧ b ≤ W.limit u
+  3 ≤ u ∧ u ≤ 36 ∧ u ≤ 3*b ∧ b ≤ W.limit u
 
 theorem Rich.possible (h : Rich f y R H n) (hr : Seed f y R)
     (hw : H.totalDegree ≤ W.limit (index H)) :
@@ -481,7 +481,7 @@ theorem Seed.initial (hr : Seed f y R) (g : Setup f y) :
     locus_unit isUnit_one _ _
   rw [he,card_empty]
   exact lt_of_le_of_lt (Nat.add_le_add_left
-    (primary.price_mono (Nat.sub_le 35 _)) _) (by decide)
+    (primary.price_mono (Nat.sub_le 36 _)) _) (by decide)
 
 theorem Seed.select (hr : Seed f y R) (g : Concrete k f y) (hp : primary.Checked) :
     ∃ H,Leader f y R H := by
@@ -496,7 +496,7 @@ theorem Seed.select (hr : Seed f y R) (g : Concrete k f y) (hp : primary.Checked
   obtain ⟨h₁,h₂⟩ := hH.focus g hr hp (Reserve.one _ _ _ rfl rfl)
   exact ⟨H,h₁,h₁.possible hr h₂,hc⟩
 
-end Scalar7102.Raw
+end Scalar7103.Raw
 end
 end
 
@@ -507,7 +507,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7103.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -533,14 +533,14 @@ structure Pair (W V : Trial) (b u n e v : ℕ) : Prop where
   order : V.t ≤ u+v
   first : Offset b u (primary.price u) V.z
   second : Offset e v (W.price v) V.z
-  fee : ∃ m : ℕ,n+m+92+V.price (35-u-v) < target ∧
+  fee : ∃ m : ℕ,n+m+90+V.price (36-u-v) < target ∧
     (GraphStop e v m true ∨ u ≤ 4 ∧ 5 ≤ v ∧ primary.price v ≤ m)
 
 structure Cascade (W V : Trial) (b u n : ℕ) : Prop where
   degree : W.r ≤ b
   order : W.t ≤ u
   initial : Offset b u (primary.price u) W.z
-  need : n+92+W.price (35-u) < target
+  need : n+90+W.price (36-u) < target
   candidates : ∀ e v,possible W e v → GraphStop e v (W.price v) true ∨ Pair W V b u n e v
   last : ∀ e v,possible V e v → GraphStop e v (V.price v) true
 
@@ -552,7 +552,7 @@ theorem second_fee (g : Concrete k f y)
     (hg : Rich f y R G (W.price (index G)))
     (hp : Pair W V H.totalDegree (index H) n G.totalDegree (index G)) :
     ∃ m : ℕ,(hits f y G).card ≤ m ∧
-      n+m+92+V.price (35-index H-index G) < target := by
+      n+m+90+V.price (36-index H-index G) < target := by
   obtain ⟨m,hm,hg'⟩ := hp.fee
   refine ⟨m,?_,hm⟩
   rcases hg' with he|⟨hu,hv,he⟩
@@ -564,7 +564,7 @@ theorem accumulate (g : Concrete k f y) (hw : W.Checked) (hv : V.Checked)
   refine ⟨h.toAtom,h.full,lt_of_not_ge fun hn => ?_⟩
   have hd := h.toRich.reserve g.toSetup hc.degree hc.order hc.initial
   obtain ⟨G,hG⟩ := hr.retry g.toSetup h.divides
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 92) _) hc.need)
+    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 90) _) hc.need)
   obtain ⟨hg,hg'⟩ := hG.focus g hr hw hd
   rcases hc.candidates _ _ (hg.possible hr hg') with he|hp
   · exact hg.reject g hr he
@@ -575,7 +575,7 @@ theorem accumulate (g : Concrete k f y) (hw : W.Checked) (hv : V.Checked)
   exact hq.reject g hr (hc.last _ _ (hq.possible hr hq'))
 
 end Leader
-end Scalar7102.Raw
+end Scalar7103.Raw
 end
 end
 
@@ -586,7 +586,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Tests
+namespace Scalar7103.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -631,7 +631,7 @@ theorem fee_eq (b u a w : ℕ) : (fee b u a w:ℚ) = 720*slice b u a w := by
 
 def Below (b u a w n : ℕ) := fee b u a w < 720*n
 def Ahead (b u n z : ℕ) :=
-  fee b u 15988 6891 + (z+1)*fee b u b u < (z+1)*720*n
+  fee b u 15988 6816 + (z+1)*fee b u b u < (z+1)*720*n
 
 instance : Decidable (Below b u a w n) := by unfold Below;infer_instance
 instance : Decidable (Ahead b u n z) := by unfold Ahead;infer_instance
@@ -642,14 +642,14 @@ theorem Below.sound (h : Below b u a w n) : slice b u a w < n := by
   linarith only [he]
 
 theorem Ahead.sound (h : Ahead b u n z) : Offset b u n z := by
-  have he : (fee b u 15988 6891:ℚ)+((z:ℚ)+1)*fee b u b u < ((z:ℚ)+1)*720*n := by
+  have he : (fee b u 15988 6816:ℚ)+((z:ℚ)+1)*fee b u b u < ((z:ℚ)+1)*720*n := by
     unfold Ahead at h
     exact_mod_cast h
   rw [fee_eq,fee_eq] at he
   unfold Offset Layers.discard
   linarith only [he]
 
-end Scalar7102.Tests
+end Scalar7103.Tests
 end
 end
 
@@ -660,7 +660,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Tests
+namespace Scalar7103.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -717,7 +717,7 @@ theorem projected_sound (h : projectedI b u s v n) : projectedCost b u s v < n :
   unfold projectedCost
   linarith only [ht]
 
-end Scalar7102.Tests
+end Scalar7103.Tests
 end
 end
 

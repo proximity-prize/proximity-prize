@@ -518,7 +518,7 @@ variable {φ : MvPolynomial (Fin 3) E →+* F}
 def width (f : Family) : Rate := ⟨2*f.gap⟩
 def precision : ℕ := 1100000
 def Window (f : Family) (a : ℕ) :=
-  (f.gap = 18789 ∧ a = 75184) ∨ (f.gap = 20813 ∧ a = 83272)
+  (f.gap = 18797 ∧ a = 75210) ∨ (f.gap = 20820 ∧ a = 83300)
 theorem Window.allow (q : Window f a) : 75184 ≤ a := by rcases q with h|h <;> omega
 theorem width_order (b : f.Basis) : b.d < (width f).x := by
   have := b.range
@@ -529,12 +529,12 @@ theorem Window.slack (q : Window f a) (b : f.Basis) :
     (width f).wt b.d + 330000 ≤ a*((width f).x-f.gap) := by
   rcases q with ⟨h,rfl⟩|⟨h,rfl⟩ <;> simp only [Rate.wt,width,h] <;> omega
 theorem width_max (b : f.Basis) : (width f).wt b.d ≤ 1750000000 := by
-  have hx : (width f).x ≤ 41626 := by have := f.high; simp only [width];omega
+  have hx : (width f).x ≤ 41640 := by have := f.high; simp only [width];omega
   have hh := Nat.mul_le_mul hx hx
   unfold Rate.wt
   omega
 theorem width_valid (b : f.Basis) : (width f).Valid b.d := by
-  have hx : (width f).x ≤ 41626 := by have := f.high; simp only [width];omega
+  have hx : (width f).x ≤ 41640 := by have := f.high; simp only [width];omega
   have hd := b.range.trans f.high
   exact ⟨hd,hx,by have := width_max b;omega⟩
 theorem width_length (f : Family) : 2*(width f).x + 1000000 ≤ precision := by
@@ -616,7 +616,7 @@ theorem RegularPacket.rank (p : RegularPacket k f j ι d R T) (q : Duty B d R v)
     exact fun he => Nat.not_dvd_of_pos_of_lt (by omega) hi ((CharP.cast_eq_zero_iff _ _ _).mp he)
   have hw := q.speed
   rw [q.index,q.height] at hw
-  exact h.closed p.jets p.regular ht hs (width_order b) hι p.natural hh (width_valid b)
+  exact h.closed p.jets p.regular ht hs (width_order b) hι p.natural hh (width_valid b) (show (width f).x ≤ 2*f.gap from le_rfl)
     (width_length f) (by decide) q.pos hw hm p.short hc
 theorem RegularPacket.transverse (p : RegularPacket k f j ι d R T)
     (w : Window f a) (b : f.Basis)

@@ -325,7 +325,7 @@ theorem panel_cost :
   refine (mixed_mono (hl.cons hc) hh hp hc (panel_le 4 254)).trans ?_
   rw [Radial.mixed_cube]
   norm_num
-theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5310) (hs : Δ ⊆ Γ)
+theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5304) (hs : Δ ⊆ Γ)
     (hm : Bound M 4 0 ![254,0]) (hn : Bound N 4 0 ![254,0])
     (hz : ∀ z ∈ Δ, eval (short g 0 z) N + eval (short g 0 z) M * dX (short g 0 z 0) = 0)
     (hb : ∀ z ∈ Δ, eval (short g 0 z) M ≠ 0) :
@@ -522,7 +522,7 @@ theorem scalar (q : Input r g Γ B₁ V₁ J a s) (hs : Δ ⊆ Γ) (hn : G ≠ 0
     omega
   have ht := q.value_small hs hn hu hv (ha.trans_lt (by decide)) he (by decide) (by decide) hc
   omega
-theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5310)
+theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5304)
     (hs : Δ ⊆ Γ) (hu : degreeOf 0 G ≤ 4) (hv : degreeOf 1 G = 1)
     (ha : degreeOf 2 G ≤ 254) (hb : degreeOf 3 G = 0) (hc : Counts g Δ G) :
     Δ.card ≤ 141000000000000 := by
@@ -650,10 +650,10 @@ def Heavy (H : R) (u v α β : ℕ) : Prop :=
   u ≤ wt (jetF slots) H ∧ v ≤ wt (idxF slots) H ∧
   α ≤ wt (seedF slots 0) H ∧ β ≤ wt (seedF slots 1) H
 def fits (u v α β n : ℕ) :=
-  n*u ≤ 11000 ∧ n*v ≤ 3608 ∧ n*α ≤ 352000 ∧ n*β ≤ 24750
+  n*u ≤ 44009 ∧ n*v ≤ 14444 ∧ n*α ≤ 1408003 ∧ n*β ≤ 99003
 instance (u v α β n : ℕ) : Decidable (fits u v α β n) := by unfold fits;infer_instance
 def room (u v α β n : ℕ) : ℕ :=
-  jetSlots (11000-n*u) (3608-n*v) * ((352000-n*α+1)*(24750-n*β+1))
+  jetSlots (44009-n*u) (14444-n*v) * ((1408003-n*α+1)*(99003-n*β+1))
 theorem Heavy.lower (hh : Heavy H u v α β) (hn : H ≠ 0) (n : ℕ) :
     n*u ≤ wt (jetF slots) (H^n) ∧ n*v ≤ wt (idxF slots) (H^n) ∧
     ∀ i, n*(![α,β] i) ≤ wt (seedF slots i) (H^n) := by
@@ -666,7 +666,7 @@ theorem Heavy.lower (hh : Heavy H u v α β) (hn : H ≠ 0) (n : ℕ) :
   · exact hh.2.2.1
   exact hh.2.2.2
 theorem Heavy.priced (hh : Heavy H u v α β) (hn : H ≠ 0)
-    (hs : V ≤ boxSpace slots Ω 11000 3608 limits)
+    (hs : V ≤ boxSpace slots Ω 44009 14444 limits)
     (hd : ∀ f ∈ V, H^n ∣ f) (hv : V ≠ ⊥) :
     fits u v α β n ∧ finrank Ω V ≤ room u v α β n := by
   obtain ⟨f,hf,hf0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hv
@@ -674,7 +674,7 @@ theorem Heavy.priced (hh : Heavy H u v α β) (hn : H ≠ 0)
   obtain ⟨hd₁,hd₂,hd₃⟩ := hh.lower hn n
   refine ⟨⟨hd₁.trans hx,hd₂.trans hy,(hd₃ 0).trans (hz 0),(hd₃ 1).trans (hz 1)⟩,?_⟩
   let A₀ := fun i => limits i - n * (![α,β] i)
-  let W := boxSpace slots Ω (11000-n*u) (3608-n*v) A₀
+  let W := boxSpace slots Ω (44009-n*u) (14444-n*v) A₀
   have hw : Module.Finite Ω W := (box_good slots Ω _ _ A₀).2
   have le : V ≤ W.map (LinearMap.mulLeft Ω (H^n)) := by
     intro p hp
@@ -683,7 +683,7 @@ theorem Heavy.priced (hh : Heavy H u v α β) (hn : H ≠ 0)
     exact ⟨q,box_incl slots (Nat.sub_le_sub_left hd₁ _) (Nat.sub_le_sub_left hd₂ _)
       (fun i => Nat.sub_le_sub_left (hd₃ i) _) hq,rfl⟩
   refine (Submodule.finrank_mono le).trans ((Submodule.finrank_map_le _ _).trans ?_)
-  have ht := fold_rank slots Ω (11000-n*u) (3608-n*v) A₀
+  have ht := fold_rank slots Ω (44009-n*u) (14444-n*v) A₀
   rw [Fin.prod_univ_two] at ht
   exact ht
 end DivisorBox
@@ -715,30 +715,31 @@ variable {u v α β m : ℕ}
 open Iris71.Certificate (sumN)
 def Cheap (w u v α β : ℕ) : Prop :=
   ∃ m : ℕ, ¬ fits u v α β (m+1) ∧
-    1000*6*w*sumN m (fun i => room u v α β (i+1)) < 63*3*11003*denominator
-set_option maxHeartbeats 5800000
-theorem price55_0 : Cheap 55 125 0 0 0 := by
-  exact ⟨88,by decide +kernel,by decide +kernel⟩
-theorem price55_1 : Cheap 55 91 18 0 0 := by
-  exact ⟨120,by decide +kernel,by decide +kernel⟩
-theorem price55_2 : Cheap 55 65 25 0 0 := by
-  exact ⟨144,by decide +kernel,by decide +kernel⟩
-theorem price55_3 : Cheap 55 20 31 0 0 := by
-  exact ⟨116,by decide +kernel,by decide +kernel⟩
-theorem price55_4 : Cheap 55 0 35 0 0 := by
-  exact ⟨103,by decide +kernel,by decide +kernel⟩
+    1000*6*w*sumN m (fun i => room u v α β (i+1)) < 63*3*44012*denominator
+set_option maxRecDepth 56000
+set_option maxHeartbeats 16000000
+theorem price56_0 : Cheap 56 131 0 0 0 := by
+  exact ⟨335,by decide +kernel,by decide +kernel⟩
+theorem price56_1 : Cheap 56 99 17 0 0 := by
+  exact ⟨444,by decide +kernel,by decide +kernel⟩
+theorem price56_2 : Cheap 56 76 24 0 0 := by
+  exact ⟨579,by decide +kernel,by decide +kernel⟩
+theorem price56_3 : Cheap 56 49 29 0 0 := by
+  exact ⟨498,by decide +kernel,by decide +kernel⟩
+theorem price56_4 : Cheap 56 0 35 0 0 := by
+  exact ⟨412,by decide +kernel,by decide +kernel⟩
 theorem price3_0 : Cheap 3 5 1 0 0 := by
-  exact ⟨2200,by decide +kernel,by decide +kernel⟩
+  exact ⟨8801,by decide +kernel,by decide +kernel⟩
 theorem price3_1 : Cheap 3 4 1 0 5 := by
-  exact ⟨2750,by decide +kernel,by decide +kernel⟩
+  exact ⟨11002,by decide +kernel,by decide +kernel⟩
 theorem price3_2 : Cheap 3 0 2 0 0 := by
-  exact ⟨1804,by decide +kernel,by decide +kernel⟩
+  exact ⟨7222,by decide +kernel,by decide +kernel⟩
 theorem price3_3 : Cheap 3 7 0 0 0 := by
-  exact ⟨1571,by decide +kernel,by decide +kernel⟩
+  exact ⟨6287,by decide +kernel,by decide +kernel⟩
 theorem price3_4 : Cheap 3 0 0 0 18 := by
-  exact ⟨1375,by decide +kernel,by decide +kernel⟩
+  exact ⟨5500,by decide +kernel,by decide +kernel⟩
 theorem price3_5 : Cheap 3 0 0 255 0 := by
-  exact ⟨1380,by decide +kernel,by decide +kernel⟩
+  exact ⟨5521,by decide +kernel,by decide +kernel⟩
 end DivisorBox
 end Iris71.Geo
 end
@@ -814,7 +815,7 @@ theorem icount (rows : Layers μ) (m L₀ W : ℕ) (cap : ℕ → ℚ)
   exact rows.total.trans (first.trans (aux m le_rfl))
 def RankPay (x : ℕ) : ℚ := 6*(x:ℚ)/denominator
 theorem Cheap.contra (ht : Cheap w u v α β) (hh : 0 < h)
-    (hs : rows.scale = (3*h*11003:ℕ)) (hz : 0 ≤ z) (hm : z+63/1000 ≤ μ)
+    (hs : rows.scale = (3*h*44012:ℕ)) (hz : 0 ≤ z) (hm : z+63/1000 ≤ μ)
     (hb : ∀ i < rows.n, 0 < rows.R i → ∀ j : ℕ,
       z*rows.scale+(j:ℚ)*(w*h:ℕ) < (i:ℚ)+1 →
       fits u v α β (j+1) ∧ rows.R i ≤ RankPay (room u v α β (j+1))) : False := by
@@ -843,7 +844,7 @@ theorem Cheap.contra (ht : Cheap w u v α β) (hh : 0 < h)
   have hS : ∑ j ∈ range m, (room u v α β (j+1):ℚ) = (S:ℚ) := by
     unfold S;rw [sumN_eq,Nat.cast_sum]
   rw [hS,← mul_div_assoc,le_div_iff₀ hd] at hh₁
-  have hh₂ : 1000*6*(w:ℚ)*S < 63*3*11003*(denominator:ℚ) := by exact_mod_cast hc
+  have hh₂ : 1000*6*(w:ℚ)*S < 63*3*44012*(denominator:ℚ) := by exact_mod_cast hc
   push_cast at hh₁
   linarith only [hh₁,mul_lt_mul_of_pos_right hh₂ (show 0 < (h:ℚ) by positivity)]
 end DivisorBox
@@ -1036,9 +1037,9 @@ structure Tight (N : Net Ω (Fin 5)) (t : ℚ) (G C : ℕ) : Prop where
   weights : Weigh N G C
   rich : ∃ i ≤ N.T, t < (i:ℚ) ∧ ∃ f ∈ N.V i, f ≠ 0 ∧ SmallFactor f
   forbid : ∀ {H u v α β}, Force N t C H → Cheap 3 u v α β → ¬ Heavy H u v α β
-  reserve : ∀ {H u v α β}, Force N t G H → Cheap 55 u v α β → ¬ Heavy H u v α β
+  reserve : ∀ {H u v α β}, Force N t G H → Cheap 56 u v α β → ¬ Heavy H u v α β
 theorem tight (s₀ : Supply g w₀ Γ h U₁) (sc : Scale h a₀ b₀) (sa : Pattern U₁ h rows)
-    (hz : 0 ≤ z) (hm : z+63/1000 ≤ μ) (hw : 3*a₀ ≤ b₀*55) :
+    (hz : 0 ≤ z) (hm : z+63/1000 ≤ μ) (hw : 3*a₀ ≤ b₀*56) :
     Tight (sc.net g w₀ Γ) (z*unitC (3*h*b₀)) (3*h*a₀) (3*h*b₀) := by
   let L := sc.net g w₀ Γ
   have hh : 0 < h := by have := sc.low;omega
@@ -1073,13 +1074,13 @@ theorem tight (s₀ : Supply g w₀ Γ h U₁) (sc : Scale h a₀ b₀) (sa : Pa
   exact hf.heavy (by nlinarith only [Nat.mul_le_mul_right h hw]) s₀ sc sa rfl hz hm le_rfl hc
 theorem Tight.cheap_static (th : Tight N t G C) (hf : Force N t G F) :
     staticFee slots F < 11 := by
-  have h₀ := th.reserve hf price55_0
-  have h₁ := th.reserve hf price55_1
-  have h₂ := th.reserve hf price55_2
-  have h₃ := th.reserve hf price55_3
-  have h₄ := th.reserve hf price55_4
+  have h₀ := th.reserve hf price56_0
+  have h₁ := th.reserve hf price56_1
+  have h₂ := th.reserve hf price56_2
+  have h₃ := th.reserve hf price56_3
+  have h₄ := th.reserve hf price56_4
   rw [staticFee,jetArea,div_lt_iff₀ (by norm_num)]
-  suffices jetCoef (wt (jetF slots) F) (wt (idxF slots) F) < 11*11003^2 by exact_mod_cast this
+  suffices jetCoef (wt (jetF slots) F) (wt (idxF slots) F) < 11*44012^2 by exact_mod_cast this
   unfold jetCoef
   unfold Heavy at *
   norm_num

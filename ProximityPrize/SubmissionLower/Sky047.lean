@@ -154,7 +154,7 @@ structure Host (c : Phase) (E : ℚ) (P : Ideal R) (axis : Bool) (ρ : Entry)
   packet : Packet g w₀ Γ h
   tuning : Tuning c h
   frame : Frame c E
-  price : c.L ≤ 72738
+  price : c.L ≤ 72739
   high : E ≤ Dual.E₁
   labels : On g w₀ P Γ'
   sample : Γ' ⊆ Γ
@@ -524,7 +524,7 @@ theorem Reads.test (q : Reads x g u B G d) (hz : z ∈ u) (hd : (g z).natDegree 
   · rw [mul_comm]
 local instance (priority := high) : DecidableEq I := Classical.typeDecidableEq _
 variable {P : Ideal (MvPolynomial σ Ω)} {v : σ → ℕ}
-theorem Reads.screen (hg : Geo.Packet g s t h) (hd : h ≤ 5310) (hs : u ⊆ t)
+theorem Reads.screen (hg : Geo.Packet g s t h) (hd : h ≤ 5304) (hs : u ⊆ t)
     (hc : Reads x g u B G 136381) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136381, WeightCap v (10+l*2) (G l))
     (hon : ∀ q ∈ P, ∀ z ∈ u, eval (x z) q = 0)
@@ -588,7 +588,7 @@ def Allowance (u : Finset K) (x : K → σ → Ω) (v : σ → ℕ) (P : Ideal (
   ∀ {f : MvPolynomial σ Ω} {n : ℕ}, f ∉ P → WeightCap v n f →
     ∀ t : K → ℕ, (∀ z ∈ u, t z ≤ 262144) → (∀ z ∈ u, f ∈ thick (x z) (t z)) →
       4 * (∑ z ∈ u, μ z*t z) ≤ (n : ℚ)*b
-theorem Reads.tariff (hg : Geo.Packet g s t h) (hd : h ≤ 5310) (hs : u ⊆ t)
+theorem Reads.tariff (hg : Geo.Packet g s t h) (hd : h ≤ 5304) (hs : u ⊆ t)
     (hc : Reads x g u B G 136381) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136381, WeightCap v (10+l*2) (G l))
     (hon : ∀ q ∈ P, ∀ z ∈ u, eval (x z) q = 0)
@@ -625,7 +625,7 @@ def inputs (U B : MvPolynomial σ Ω) (G : ℕ → MvPolynomial σ Ω) : Sensors
 theorem input_slot {l : ℕ} (hl : l ≤ 136381) :
     inputs U B G (some (slot71 l)) = G l := by
   simp only [slot71,inputs,min_eq_left hl]
-theorem Reads.recover (hg : Geo.Packet g s t h) (hd : h ≤ 5310) (hs : u ⊆ t)
+theorem Reads.recover (hg : Geo.Packet g s t h) (hd : h ≤ 5304) (hs : u ⊆ t)
     (hc : Reads x g u B G 136381) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hon : ∀ z ∈ u, x z ∈ zeroLocus Ω P) (hv : ∀ y : Ω, U - C y ∉ P)
     (hm : ∀ z ∈ u, 0 ≤ μ z) (hn : 0 ≤ b)
@@ -757,7 +757,7 @@ theorem thick_four {f : A} {y : σ → Ω} (h : f ∈ thick y n) : f^4 ∈ thick
   rw [thick_eq_pow,mul_comm,pow_mul,←thick_eq_pow]
   exact Ideal.pow_mem_pow h _
 theorem Ladder.mass_bound (q : Ladder P D B G)
-    (hg : Geo.Packet g s t h) (hd : h ≤ 5310) (hs : u ⊆ t)
+    (hg : Geo.Packet g s t h) (hd : h ≤ 5304) (hs : u ⊆ t)
     (hc : Reads x g u B G 136381) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hi : Set.InjOn x ↑u) (hp : J.IsPrime) (hle : P ≤ J) (hdim : dim J = n) :
     mass x u n J ≤ 65500^n * mixed J (List.replicate n D) := by
@@ -797,7 +797,7 @@ theorem Ladder.mass_bound (q : Ladder P D B G)
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun z _ => by dsimp [m];push_cast;ring
 theorem Ladder.total (q : Ladder P D B G)
-    (hg : Geo.Packet g s t h) (hd : h ≤ 5310) (hs : u ⊆ t)
+    (hg : Geo.Packet g s t h) (hd : h ≤ 5304) (hs : u ⊆ t)
     (hc : Reads x g u B G 136381) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hi : Set.InjOn x ↑u) (hp : J.IsPrime) (hle : P ≤ J) (hdim : dim J = n)
     (hon : ∀ z ∈ u, x z ∈ zeroLocus Ω J) :
@@ -929,7 +929,7 @@ theorem Coverage.ladder (q : Coverage P E d w a) (hw : w ≤ d)
     ((Set.finite_singleton _).subset hf))
 theorem Coverage.price (q : Coverage P E d w a) (hw : w ≤ d)
     (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136381, G l ∈ tile E d w a (5+l))
-    (hg : Geo.Packet g s t h) (hd : h ≤ 5310) (hs : u ⊆ t)
+    (hg : Geo.Packet g s t h) (hd : h ≤ 5304) (hs : u ⊆ t)
     (hc : Reads x g u B G 136381) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hi : Set.InjOn x ↑u) (hp : J.IsPrime) (hle : P ≤ J) (hdim : dim J = n)
     (hon : ∀ z ∈ u, x z ∈ zeroLocus Ω J) :

@@ -599,8 +599,8 @@ theorem first_115 : first.checked 115000 := by decide +kernel
 theorem second_115 : second.checked 115000 := by decide +kernel
 theorem second_155 : second.checked 155000 := by decide +kernel
 theorem third_155 : third.checked 155000 := by decide +kernel
-theorem third_195 : third.checked 195000 := by decide +kernel
-theorem fourth_195 : fourth.checked 195000 := by decide +kernel
+theorem third_180 : third.checked 180000 := by decide +kernel
+theorem fourth_180 : fourth.checked 180000 := by decide +kernel
 theorem fourth_cap : fourth.checked cap := by decide +kernel
 theorem choose {x : ℤ} (hx : 0 ≤ x) (hc : x ≤ cap) : ∃ p : Plan, p.regular ∧ p.checked x := by
   by_cases h₀ : x ≤ slack
@@ -611,11 +611,11 @@ theorem choose {x : ℤ} (hx : 0 ≤ x) (hc : x ≤ cap) : ∃ p : Plan, p.regul
   by_cases h₂ : x ≤ 155000
   · exact ⟨second,second_ok,checked_pass second_ok (le_of_not_ge h₁) h₂
       (.inr (by decide)) second_115 second_155⟩
-  by_cases h₃ : x ≤ 195000
+  by_cases h₃ : x ≤ 180000
   · exact ⟨third,third_ok,checked_pass third_ok (le_of_not_ge h₂) h₃
-      (.inr (by decide)) third_155 third_195⟩
+      (.inr (by decide)) third_155 third_180⟩
   exact ⟨fourth,fourth_ok,checked_pass fourth_ok (le_of_not_ge h₃) hc
-    (.inr (by decide)) fourth_195 fourth_cap⟩
+    (.inr (by decide)) fourth_180 fourth_cap⟩
 end Plan
 end Pressure
 end Quartz71

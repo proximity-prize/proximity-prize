@@ -81,7 +81,7 @@ variable {A : System} {i : Fin 5}
 theorem jet_cap (f : JetRing) {n : ℕ}
     (hn : wt (jetF slots) (fromJet f)+wt (idxF slots) (fromJet f) ≤ n) :
     fromJet f ∈ «Y»^n := by
-  rw [«Y»,show 3612=2*1806 from rfl,box_power_eq slots (by decide : 2*1806 ≤ 11003),
+  rw [«Y»,show 14448=2*7224 from rfl,box_power_eq slots (by decide : 2*7224 ≤ 44012),
     box_mem slots]
   refine ⟨by omega,by omega,fun i => ?_⟩
   rw [seed_wt]
@@ -95,7 +95,7 @@ theorem test_cost (r : Fin (a+1) → JetRing) (h : Good A) (hi : v i ∈ A) :
   exact Submodule.mul_mem_mul (jet_cap _ (Finset.le_sup (f:=u) hj))
     (power_inc h.1 (show j.val ≤ a from Nat.le_of_lt_succ j.isLt) (A.pow_mem_pow hi _))
 theorem fee_left (hp : Parent P false) (hz : degreeI P = 0) (n a : ℕ) :
-    mixed P [«Y»^n*T^a,«Y»,S] = a*(degreeG P*11003) := by
+    mixed P [«Y»^n*T^a,«Y»,S] = a*(degreeG P*44012) := by
   have h := repeat_pair jet_good S_good
   rw [mixed_mul h hp.size.le (jet_good.pow n) (T_good.pow a),
     mixed_pow h hp.size.le jet_good,mixed_pow h hp.size.le T_good,
@@ -105,7 +105,7 @@ theorem fee_left (hp : Parent P false) (hz : degreeI P = 0) (n a : ℕ) :
   unfold degreeI at hz
   exact by rw [(div_eq_zero_iff.mp hz).resolve_right (by norm_num)];ring
 theorem fee_right (hp : Parent P false) (hz : degreeJ P = 0) (n a : ℕ) :
-    mixed P [«Y»^n*S^a,«Y»,T] = a*(degreeG P*11003) := by
+    mixed P [«Y»^n*S^a,«Y»,T] = a*(degreeG P*44012) := by
   have h := repeat_pair jet_good T_good
   rw [mixed_mul h hp.size.le (jet_good.pow n) (S_good.pow a),
     mixed_pow h hp.size.le jet_good,mixed_pow h hp.size.le S_good,
@@ -154,8 +154,8 @@ theorem subsum {ι : Type} {s : List ι} {t : Finset ι} {f : ι → ℚ}
     exact (List.mem_cons.mp (h _ hj)).resolve_left (by rintro rfl;exact hi hj)
 theorem list_fee (q : Divisor P F 2 L) (ht : ∀ C ∈ U, C ∈ L)
     (ha : Good A) (hb : Good B) (hf : F ∈ B)
-    (he : mixed P [B,«Y»,A] = y*(degreeG P*11003)) :
-    (∑ C ∈ U, mixed C [«Y»,A]/11003) ≤ y*degreeG P := by
+    (he : mixed P [B,«Y»,A] = y*(degreeG P*44012)) :
+    (∑ C ∈ U, mixed C [«Y»,A]/44012) ≤ y*degreeG P := by
   have h := (subsum ht (f:=fun C => mixed C [«Y»,A]) (fun C h =>
     mixed_nonneg (repeat_pair jet_good ha) (q.has C h).2.2.2.le)).trans
       (q.globals _ _ (repeat_pair jet_good ha) rfl hb hf)
@@ -848,7 +848,7 @@ theorem Data.surface (e : Data P F) (hm : M.IsPrime) (hd : dim M = 2)
   obtain ⟨L,hL⟩ := proper_cut hm hp (show dim M = 1+1 from hd)
   have he (l : List (Ideal R)) :
       (l.map (fun J => degreeG P / Plane.a θ * lineH J)).sum =
-        degreeG P / Plane.a θ * ((l.map (fun J => mixed J [«Y»])).sum/11003) := by
+        degreeG P / Plane.a θ * ((l.map (fun J => mixed J [«Y»])).sum/44012) := by
     induction l with
     | nil => simp
     | cons a l ih =>
@@ -938,7 +938,7 @@ theorem cross_total {C : Finset (Ideal R)}
     (has : ∀ J ∈ C, J.IsPrime ∧ P ≤ J ∧ image twist P ≤ J ∧ dim J = 1)
     (hN : (∑ J ∈ C, lineN J) ≤ degreeG P * degreeJ P / Link.c θ)
     (hR : (∑ J ∈ C, lineR J) ≤ degreeG P * degreeJ P / Link.c θ)
-    (hY : (∑ J ∈ C, mixed J [«Y»]) ≤ 11003*degreeJ P*degreeJ P / Link.c θ)
+    (hY : (∑ J ∈ C, mixed J [«Y»]) ≤ 44012*degreeJ P*degreeJ P / Link.c θ)
     (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
     (g : Decoders) (s : K) (Γ : Finset K) :
     (∑ J ∈ C, ((taken g s Γ J).card:ℚ)) ≤
@@ -958,7 +958,7 @@ theorem cross_total {C : Finset (Ideal R)}
   apply (add_le_add (add_le_add (mul_le_mul_of_nonneg_left hN
     (show 0 ≤ Census.p by norm_num [Census.p])) hR)
     (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hY
-      (show (0:ℚ) ≤ 11003 by norm_num)) (show (0:ℚ) ≤ 7 by norm_num))).trans
+      (show (0:ℚ) ≤ 44012 by norm_num)) (show (0:ℚ) ≤ 7 by norm_num))).trans
   exact le_of_eq (by ring)
 theorem Data.sheet_total {U : Finset (Ideal R)} (e : Data P F)
     (b : Ledger P (image twist P) a U)
@@ -1182,12 +1182,12 @@ namespace Iris71.Geo.Echo
 open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 variable {c : Phase} {z : Entry} {u v : ℚ}
-theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272762)
+theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272750)
     (hg : z.G ≤ 3) : z.N * v ≤ cap z.G v * (z.J-z.G/2) := by
   have h₁ : reciprocal (c.L₂*z.G) = 10/89 := by
     apply le_antisymm (min_le_left _ _)
     apply le_trans _ (reciprocal_anti (mul_le_mul
-      (show (c.L₂:ℚ) ≤ 272762 by exact_mod_cast hl) hg hc.degree (by norm_num)))
+      (show (c.L₂:ℚ) ≤ 272750 by exact_mod_cast hl) hg hc.degree (by norm_num)))
     norm_num [reciprocal,min_def,max_def]
   have h₂ := mul_le_mul_of_nonneg_right b.incidence b.static
   rw [div_mul_eq_mul_div,mul_assoc _ u v,←b.product,h₁] at h₂
@@ -1199,7 +1199,7 @@ theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 2
   norm_num [Census.scale,Census.p,Dual.A,θ,Link.c,Plane.a,cap] at h₂ ⊢
   linarith only [h₂,mul_nonneg (sq_nonneg z.G) h₃,
     mul_nonneg (mul_nonneg hc.degree b.static) h₃]
-theorem Dues.low (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272762)
+theorem Dues.low (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272750)
     (h₁ : 1 ≤ z.G) (hg : z.G ≤ 3) : z.N ≤ val 3030000*z.J := by
   have hn := b.compressed hc hl hg
   have h₂ := sub_nonneg.mpr hc.reverseHalf

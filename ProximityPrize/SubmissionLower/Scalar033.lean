@@ -10,7 +10,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Biv
+namespace Scalar7103.Biv
 open Aster71.Biv
 open Finset
 open scoped Classical
@@ -51,19 +51,19 @@ theorem sources : Contact.TwoSurpluses := by
   rewrite [reserve_cost,linear_fast (by decide) (by decide)]
   decide +kernel
 
-end Scalar7102.Biv
+end Scalar7103.Biv
 end
 end
 
 
 noncomputable section
-namespace Scalar7102
+namespace Scalar7103
 open Koala73.Protocol
 open Aster71.Layers
 open Layers Contact
 open scoped Classical
 set_option maxHeartbeats 1500000 in
-theorem scalar_false (fam : Family) (hcount : 29390000000000000 = fam.labels.card)
+theorem scalar_false (fam : Family) (hcount : 29530000000000000 = fam.labels.card)
     (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) : False := by
   let k := AlgebraicClosure K
   let ρ := algebraMap K k
@@ -77,5 +77,5 @@ theorem scalar_false (fam : Family) (hcount : 29390000000000000 = fam.labels.car
   obtain ⟨g⟩ := Contact.realized (E:=E) Biv.sources ρ fam hdeg
   exact Raw.scalar_exclusion hF g Tests.complete
 
-end Scalar7102
+end Scalar7103
 end

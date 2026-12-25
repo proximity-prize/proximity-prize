@@ -778,7 +778,7 @@ theorem Surface.degree_base (hj : Surface J) :
   rw [deg,show dim (J.map (generic slots Ω)) = 0 by omega,List.replicate_zero]
   exact (mixed_slots hj.prime hj.seeds (l:=[]) (by simp [ProperList]) hj.size.le).symm
 theorem count_cancel (hs : ScaleEq G C E) (h :
-    x*r*unitC C*normal2 axis G C ≤ 11003*degreeG P * ((C*C*G:ℕ):ℚ)) :
+    x*r*unitC C*normal2 axis G C ≤ 44012*degreeG P * ((C*C*G:ℕ):ℚ)) :
     x*r ≤ multiplier axis E * degreeG P := by
   have hc : (0:ℚ) < C := Nat.cast_pos.mpr hs.pos
   have hm := Pane.mass_positive hs axis
@@ -787,7 +787,7 @@ theorem count_cancel (hs : ScaleEq G C E) (h :
   refine h.trans_eq ?_
   push_cast
   rw [hs.ratio,Atlas71.Physical.factor]
-  linear_combination -(11003*C*degreeG P)*hs.mass axis
+  linear_combination -(44012*C*degreeG P)*hs.mass axis
 theorem Survey.surfaceN_bound (ss : Survey N G C E p tab)
     (hp : Parent P axis) (hj : Surface J) (h₀ : 0 ≤ r) (ht : z+r ≤ age N C P)
     (hu : age N C J ≤ z) (he : P ≤ J) :
@@ -1085,29 +1085,29 @@ variable {E : Type} [Field E] [Algebra Ω E] [Algebra (Generic 2) E] [IsScalarTo
 variable {f : R →ₐ[Ω] E}
 variable {D : ℚ}
 theorem cart_floors {r B : ℕ} (hB : 0 < B) (hD : 1 ≤ D)
-    (hc : (B:ℚ)*11003 ≤ (r:ℚ)*D) :
-    ∃ d w : ℕ, 1 ≤ d ∧ (d:ℚ) ≤ D ∧ 11003*(w:ℚ) ≤ 3612*D ∧
-    B*11000 < r*(d+1) ∧ B*3608 < r*(w+1) := by
+    (hc : (B:ℚ)*44012 ≤ (r:ℚ)*D) :
+    ∃ d w : ℕ, 1 ≤ d ∧ (d:ℚ) ≤ D ∧ 44012*(w:ℚ) ≤ 14448*D ∧
+    B*44009 < r*(d+1) ∧ B*14444 < r*(w+1) := by
   have hr : 0 < (r:ℚ) := by
     by_contra! hn
     have : 0 < (B:ℚ) := by exact_mod_cast hB
     linarith only [hc,this,mul_nonpos_of_nonpos_of_nonneg hn (by linarith : 0 ≤ D)]
-  refine ⟨⌊D⌋₊,⌊3612*D/11003⌋₊,Nat.le_floor (by simpa using hD),
+  refine ⟨⌊D⌋₊,⌊14448*D/44012⌋₊,Nat.le_floor (by simpa using hD),
     Nat.floor_le (by linarith),?_,?_,?_⟩
-  · have h := Nat.floor_le (show 0 ≤ 3612*D/11003 by linarith)
+  · have h := Nat.floor_le (show 0 ≤ 14448*D/44012 by linarith)
     linarith only [h]
   · have h := mul_lt_mul_of_pos_left (Nat.lt_floor_add_one D) hr
-    have hu : (B:ℚ)*11000 < (r:ℚ)*(⌊D⌋₊+1:ℚ) := by linarith only [h,hc,Nat.cast_nonneg (α:=ℚ) B]
+    have hu : (B:ℚ)*44009 < (r:ℚ)*(⌊D⌋₊+1:ℚ) := by linarith only [h,hc,Nat.cast_nonneg (α:=ℚ) B]
     exact_mod_cast hu
-  · have h := mul_lt_mul_of_pos_left (Nat.lt_floor_add_one (3612*D/11003)) hr
-    have hu : (B:ℚ)*3608 < (r:ℚ)*(⌊3612*D/11003⌋₊+1:ℚ) := by
+  · have h := mul_lt_mul_of_pos_left (Nat.lt_floor_add_one (14448*D/44012)) hr
+    have hu : (B:ℚ)*14444 < (r:ℚ)*(⌊14448*D/44012⌋₊+1:ℚ) := by
       linarith only [h,hc,Nat.cast_nonneg (α:=ℚ) B]
     exact_mod_cast hu
 theorem Surface.represent (hJ : Surface J) (q : Weigh N G C) (ht : j ≤ N.T)
-    (hs : N.V j ≤ boxSpace slots Ω 11000 3608 limits)
+    (hs : N.V j ≤ boxSpace slots Ω 44009 14444 limits)
     (hi : ∀ M : Ideal R, M.IsPrime → M < J → j ≤ N.top M)
-    (hα : (G+2*C)*11000 < (j-N.top J)*(d+1))
-    (hβ : (G+2*C)*3608 < (j-N.top J)*(w+1)) :
+    (hα : (G+2*C)*44009 < (j-N.top J)*(d+1))
+    (hβ : (G+2*C)*14444 < (j-N.top J)*(w+1)) :
     ∀ x : Jet3, covered (jetF threeSlots) (idxF threeSlots) d w (J.map (generic slots Ω)) x := by
   let := hJ.prime
   obtain ⟨u,hu,hd,hc⟩ := hJ.normal_cost q
@@ -1117,7 +1117,7 @@ theorem Surface.represent (hJ : Surface J) (q : Weigh N G C) (ht : j ≤ N.T)
   have h₀ := Height.generic_zero slots hJ.prime (independent_slots hJ.seeds) (by simp [hJ.size])
   have hδ : RingHom.ker (geomPoint J) = (J.map (generic slots Ω)).comap (generic slots Ω) := by
     rw [ker_geomPoint,he]
-  refine N.cartier q.valid ht (jetF_add threeSlots) (idxF_add threeSlots) (D:=11000) (W:=3608)
+  refine N.cartier q.valid ht (jetF_add threeSlots) (idxF_add threeSlots) (D:=44009) (W:=14444)
     ?_ hp h₀ hδ hu hd ?_ ?_ ?_
   · intro f hf
     have hz := (box_mem threeSlots).mp (alignBoth.box_le hs (change_mem (Generic 2) (generic slots Ω) hf))
@@ -1128,9 +1128,9 @@ theorem Surface.represent (hJ : Surface J) (q : Weigh N G C) (ht : j ≤ N.T)
   · rw [ker_geomPoint]
     exact (Nat.mul_le_mul_right _ hc).trans_lt hβ
 theorem Surface.reading (hJ : Surface J) (q : Weigh N G C) (ht : j ≤ N.T)
-    (hs : N.V j ≤ boxSpace slots Ω 11000 3608 limits)
+    (hs : N.V j ≤ boxSpace slots Ω 44009 14444 limits)
     (hi : ∀ M : Ideal R, M.IsPrime → M < J → j ≤ N.top M)
-    (hD : 1 ≤ D) (hc : ((G+2*C:ℕ):ℚ)*11003 ≤ ((j-N.top J:ℕ):ℚ)*D) :
+    (hD : 1 ≤ D) (hc : ((G+2*C:ℕ):ℚ)*44012 ≤ ((j-N.top J:ℕ):ℚ)*D) :
     Reading J D := by
   have hB : 0 < G+2*C := by have := q.pos;omega
   obtain ⟨d,w,h₁,hd,hw,hα,hβ⟩ := cart_floors hB hD hc

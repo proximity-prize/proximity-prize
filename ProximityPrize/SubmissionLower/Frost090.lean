@@ -95,7 +95,7 @@ theorem Reconstruction.scalar_rank
     (hi : ι = (lifted E).comp κ₀) (hd : NaturalDeriv k d)
     (hf : ∀ i,nodeAt ι (ν Polynomial.X) i ≠ 0)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
-    (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
+    (hr : r.Valid b.d) (hgap : r.x ≤ 2*f.gap) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
     (hW : (scalarMotion d R).Small W s) (hw : ∀ j,j ≠ 0 → 1 ≤ W j) (hs : 0 < s)
     (hR : R ∈ RingHom.ker φ) (hR' : ShortEq k R)
     (hcut : ChartBound k (RingHom.ker φ)
@@ -111,7 +111,7 @@ theorem Reconstruction.scalar_rank
   let θ := newPoint E H g.num g.den
   have hp : 0 < n := by omega
   have hι (a : K) : d (ι a) = 0 := by rw [hi,RingHom.comp_apply,hd.constant]
-  have ho := g.old hd hc hι hf hp hr.upper
+  have ho := g.old hd hc hι hf hp hgap
   have hker := ho.specialize h
   have hgen : ∀ S ∈ RingHom.ker φ,ShortEq k S → S ∈ RingHom.ker θ.toRingHom :=
     fun _ => ho.extend h hchar

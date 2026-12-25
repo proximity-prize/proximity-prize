@@ -214,11 +214,11 @@ theorem Tandem.step (h : Tandem f g n a b) (x z : ℤ) :
     rw [he]
     convert coeff_plus (coeff_affine h.lower x (1-z)) (scale_coeff h.top z) using 1
     rw [Nat.factorial_succ n];push_cast;ring
-def jetCoef (x y : ℕ) : ℤ := 1806^2 * (2*x-y) + 2*1806*9197*y
+def jetCoef (x y : ℕ) : ℤ := 7224^2 * (2*x-y) + 2*7224*36788*y
 theorem Tandem.jets (x y : ℕ) :
-    Tandem (fun q => (q*1806+1:ℤ)^2 * (q*9197+1))
-      (fun q => (q*1806+1-y:ℤ)^2 * (q*9197+1-2*x+y)) 2 (1806^2*9197) (jetCoef x y) := by
-  have h := ((Tandem.start 9197 (2*x-y)).step 1806 y).step 1806 y
+    Tandem (fun q => (q*7224+1:ℤ)^2 * (q*36788+1))
+      (fun q => (q*7224+1-y:ℤ)^2 * (q*36788+1-2*x+y)) 2 (7224^2*36788) (jetCoef x y) := by
+  have h := ((Tandem.start 36788 (2*x-y)).step 7224 y).step 7224 y
   convert h using 1 <;> first | funext i;ring | unfold jetCoef;ring | ring
 theorem Tandem.none (A : Fin 0 → ℕ) (x y : ℕ) (z : Fin 0 → ℕ) :
     Coeff (tariffPoly A x y z) 2 (2*jetCoef x y) := by
@@ -226,7 +226,7 @@ theorem Tandem.none (A : Fin 0 → ℕ) (x y : ℕ) (z : Fin 0 → ℕ) :
   simpa [Nat.factorial] using (Tandem.jets x y).lower
 theorem Tandem.one (A : Fin 1 → ℕ) (x y : ℕ) (z : Fin 1 → ℕ) :
     Coeff (tariffPoly A x y z) 3
-      (6*(((A 0:ℤ)+1)*jetCoef x y + 2*z 0*(1806^2*9197))) := by
+      (6*(((A 0:ℤ)+1)*jetCoef x y + 2*z 0*(7224^2*36788))) := by
   have hh := ((Tandem.jets x y).step ((A 0:ℤ)+1) (2*z 0)).lower
   convert hh using 1
   · funext q
@@ -235,8 +235,8 @@ theorem Tandem.one (A : Fin 1 → ℕ) (x y : ℕ) (z : Fin 1 → ℕ) :
   · norm_num [Nat.factorial]
 theorem Tandem.two (A : Fin 2 → ℕ) (x y : ℕ) (z : Fin 2 → ℕ) :
     Coeff (tariffPoly A x y z) 4
-      (24*(((A 1:ℤ)+1)*(((A 0:ℤ)+1)*jetCoef x y + 2*z 0*(1806^2*9197)) +
-        2*z 1*(((A 0:ℤ)+1)*(1806^2*9197)))) := by
+      (24*(((A 1:ℤ)+1)*(((A 0:ℤ)+1)*jetCoef x y + 2*z 0*(7224^2*36788)) +
+        2*z 1*(((A 0:ℤ)+1)*(7224^2*36788)))) := by
   have hh := (((Tandem.jets x y).step ((A 0:ℤ)+1) (2*z 0)).step
     ((A 1:ℤ)+1) (2*z 1)).lower
   convert hh using 1
@@ -258,8 +258,8 @@ open Finset Iris71
 open scoped Classical
 variable {ι : Type} {U : Finset ι} {W b cost a val : ι → ℚ}
 variable {G V D C y H «Y» : ℚ}
-def charge (G V D C W : ℚ) : ℚ := W * D / (G * V * (C*11003)^2)
-def normalized (y D : ℚ) : ℚ := y * 11003 / D
+def charge (G V D C W : ℚ) : ℚ := W * D / (G * V * (C*44012)^2)
+def normalized (y D : ℚ) : ℚ := y * 44012 / D
 theorem charge_positive (hG : 0 < G) (hV : 0 < V) (hD : 0 < D) (hC : 0 < C)
     {w : ℚ} (hw : 0 ≤ w) : 0 ≤ charge G V D C w := by unfold charge;positivity
 theorem cost_normal (hG : 0 < G) (hV : 0 < V) (hD : 0 < D) (hC : 0 < C)
@@ -267,7 +267,7 @@ theorem cost_normal (hG : 0 < G) (hV : 0 < V) (hD : 0 < D) (hC : 0 < C)
     (ha : ∀ i ∈ U, 0 ≤ a i)
     (ht : D * (∑ i ∈ U, a i * val i) ≤ y^2) :
     (∑ i ∈ U, W i * (a i * b i / C^2)) ≤ G * V * normalized y D ^ 2 := by
-  let m := G * V * 11003^2 / D
+  let m := G * V * 44012^2 / D
   have he : G * V * normalized y D ^ 2 = m * (y^2 / D) := by
     unfold m normalized
     field_simp
@@ -307,14 +307,14 @@ theorem partial_cost {a b C : ℕ} {v : ℚ} (h : (a:ℚ) * ((a - C:ℕ):ℚ) �
   exact_mod_cast (show a ≤ a - C + C by omega)
 theorem price_normal {k : ℕ} {q : ℕ → ℚ}
     (hD : 0 < D) (h : (∑ i ∈ range k, q i) + H ≤ D) :
-    (∑ i ∈ range k, 1/11003 * normalized (q i) D) ≤ 1-H/D := by
+    (∑ i ∈ range k, 1/44012 * normalized (q i) D) ≤ 1-H/D := by
   simp only [normalized,div_eq_mul_inv,← Finset.mul_sum,← Finset.sum_mul]
   field_simp
   linarith
 theorem square_normal {«X» «Z» : ℚ}
     (hG : 0 < G) (hV : 0 < V) (hD : 0 < D) (hC : 0 < C)
     (hw : ∀ i ∈ U, 0 ≤ W i)
-    (hv : ∀ i ∈ U, a i ≤ cost i / (C*11003))
+    (hv : ∀ i ∈ U, a i ≤ cost i / (C*44012))
     (hn : ∀ i ∈ U, 0 ≤ a i)
     (h : (∑ i ∈ U, charge G V D C (W i) * cost i ^ 2) ≤ H)
     (hb : D * (H + «Z») ≤ «X» ^ 2) :
@@ -332,11 +332,11 @@ theorem square_normal {«X» «Z» : ℚ}
   unfold charge
   field_simp
 theorem cost_le_normal {k : ℕ} {q : ℕ → ℕ} {a t z : ℕ} {v l : ℚ} (hC : 0 < C)
-    (he : (∑ i ∈ range k, q i) = a) (hv : v ≤ t / (C*11003)) (hl : z / (C*11003) ≤ l) :
-    max 0 (v-l-∑ i ∈ range k, 1/11003*((q i:ℚ)/C)) ≤ ((t-z-a:ℕ):ℚ)/(C*11003) := by
-  have hpos : 0 < C*11003 := by positivity
+    (he : (∑ i ∈ range k, q i) = a) (hv : v ≤ t / (C*44012)) (hl : z / (C*44012) ≤ l) :
+    max 0 (v-l-∑ i ∈ range k, 1/44012*((q i:ℚ)/C)) ≤ ((t-z-a:ℕ):ℚ)/(C*44012) := by
+  have hpos : 0 < C*44012 := by positivity
   refine max_le (by positivity) ?_
-  have hs : (∑ i ∈ range k, 1/11003*((q i:ℚ)/C)) = (a:ℚ)/(C*11003) := by
+  have hs : (∑ i ∈ range k, 1/44012*((q i:ℚ)/C)) = (a:ℚ)/(C*44012) := by
     rw [← he,Nat.cast_sum]
     simp only [div_eq_mul_inv,← Finset.mul_sum,← Finset.sum_mul]
     field_simp
@@ -373,12 +373,12 @@ theorem tariff_match {s : ℤ} (A : ι → ℕ) (hf : f ≠ 0) (hd : Fintype.car
   have he := le_antisymm (h.compare ht ⟨k,fun i hi => (hk i hi).le⟩)
     (ht.compare h ⟨k,fun i hi => (hk i hi).ge⟩)
   unfold price mixed;rw [he]
-def jetArea (x y : ℕ) : ℚ := (jetCoef x y:ℚ) / 11003^2
-def spaceVolume : ℚ := 179983597752/1332089297027
+def jetArea (x y : ℕ) : ℚ := (jetCoef x y:ℚ) / 44012^2
+def spaceVolume : ℚ := 11518950256128/85253715009728
 def spaceMass (d : ℕ) {κ : Type} [Fintype κ] (A : κ → ℕ) :=
-  d.factorial * (1806^2*9197*∏ i, (A i+1))
+  d.factorial * (7224^2*36788*∏ i, (A i+1))
 theorem area_formula (x y : ℕ) :
-    jetArea x y = 2*1806^2 / 11003^2 * x + 1806*(2*9197-1806)/11003^2 * y := by
+    jetArea x y = 2*7224^2 / 44012^2 * x + 7224*(2*36788-7224)/44012^2 * y := by
   unfold jetArea jetCoef
   push_cast
   ring
@@ -398,7 +398,7 @@ theorem unit3 {E : (Fin 3 ⊕ Fin 0) ≃ σ} (A : Fin 0 → ℕ) (hf : f ≠ 0) 
 theorem unit4 {E : (Fin 3 ⊕ Fin 1) ≃ σ} (A : Fin 1 → ℕ) (hf : f ≠ 0) :
     normalized (price E (paddedBox E K A) 3 f) (spaceMass 4 A) =
       3/4 * (jetArea (wt (jetF E) f) (wt (idxF E) f) / spaceVolume) +
-      (wt (seedF E 0) f : ℚ)*11003 / (4*((A 0:ℚ)+1)) := by
+      (wt (seedF E 0) f : ℚ)*44012 / (4*((A 0:ℚ)+1)) := by
   have hd : Fintype.card σ = 3+1 := by rw [← Fintype.card_congr E];simp
   have h := tariff_match E A hf hd (Tandem.one _ _ _ _)
   push_cast at h
@@ -411,8 +411,8 @@ theorem unit4 {E : (Fin 3 ⊕ Fin 1) ≃ σ} (A : Fin 1 → ℕ) (hf : f ≠ 0) 
 theorem unit5 {E : (Fin 3 ⊕ Fin 2) ≃ σ} (A : Fin 2 → ℕ) (hf : f ≠ 0) :
     normalized (price E (paddedBox E K A) 4 f) (spaceMass 5 A) =
       3/5 * (jetArea (wt (jetF E) f) (wt (idxF E) f) / spaceVolume) +
-      (wt (seedF E 0) f : ℚ)*11003 / (5*((A 0:ℚ)+1)) +
-      (wt (seedF E 1) f : ℚ)*11003 / (5*((A 1:ℚ)+1)) := by
+      (wt (seedF E 0) f : ℚ)*44012 / (5*((A 0:ℚ)+1)) +
+      (wt (seedF E 1) f : ℚ)*44012 / (5*((A 1:ℚ)+1)) := by
   have hd : Fintype.card σ = 4+1 := by rw [← Fintype.card_congr E];simp
   have h := tariff_match E A hf hd (Tandem.two _ _ _ _)
   push_cast at h
@@ -509,13 +509,13 @@ variable {g : Decoders} {t : Finset K} {w z : K} {d : Fin 5 →₀ ℕ}
 open Module
 variable {μ : ℚ} {rows : Iris71.Layers μ}
 variable {N : Net Ω (Fin 5)} {G C : ℕ}
-def factor (C : ℕ) : ℚ := C * 11003
+def factor (C : ℕ) : ℚ := C * 44012
 structure Pattern (U : Submodule L Source2) (h : ℕ) {μ : ℚ} (rows : Iris71.Layers μ) : Prop where
   num : rows.n = horizon h
-  weight : rows.scale = (3*h*11003:ℕ)
+  weight : rows.scale = (3*h*44012:ℕ)
   rank : rows.R = levelRank U h
 theorem Supply.pattern_first (s : Supply g w t h U) : Pattern U h s.first := ⟨rfl,rfl,rfl⟩
-theorem Supply.pattern_second (s : Supply g w t h U) (h' : 1237 ≤ h) :
+theorem Supply.pattern_second (s : Supply g w t h U) (h' : 1258 ≤ h) :
     Pattern U h (s.second h') := ⟨rfl,rfl,rfl⟩
 theorem Scale.factor_pos (r : Scale h a b) : 0 < factor (3*h*b) := by
   have hh : 0 < h := by have := r.low;omega
@@ -530,12 +530,12 @@ theorem Scale.level (r : Scale h a b) (p : Pattern U h rows) (i : ℕ) :
   field_simp
   <;> ring
 theorem Scale.box (r : Scale h a b) (g w t j) :
-    (r.net g w t).V j ≤ boxSpace slots Ω 11000 3608 limits := sections_le _ _ _ _ _
+    (r.net g w t).V j ≤ boxSpace slots Ω 44009 14444 limits := sections_le _ _ _ _ _
 variable {τ κ F : Type} [Fintype τ] [Fintype κ] [Field F] [Algebra Ω F]
 variable {E : (Fin 3 ⊕ κ) ≃ τ} {lim : κ → ℕ} {n : ℕ}
 variable {π : R →ₐ[Ω] MvPolynomial τ F}
 theorem Scale.focus (r : Scale h a b) (p : Pattern U h rows)
-    (hc : ∀ j, liftSystem F π ((r.net g w t).V j) ≤ boxSpace E F 11000 3608 lim)
+    (hc : ∀ j, liftSystem F π ((r.net g w t).V j) ≤ boxSpace E F 44009 14444 lim)
     (hd : ∀ i < horizon h, 0 < levelRank U h i →
       ∃ d, LayerData E lim (liftSystem F π (full r g w t i)) n (levelRank U h i) d) :
     Focus (r.net g w t) π E lim (factor (3*h*b)) n rows := by
@@ -635,9 +635,9 @@ abbrev baseBox := paddedBox threeSlots (Generic 2) (rest orderBoth limits)
 abbrev leftBox := paddedBox fourSlots (Generic 1) (rest orderS limits)
 abbrev rightBox := paddedBox fourSlots (Generic 1) (rest orderT limits)
 theorem seedBox (a b : ℕ) :
-    boxSpace slots Ω 11003 3612 ![a,b] = «Y» * S^a * T^b := by
+    boxSpace slots Ω 44012 14448 ![a,b] = «Y» * S^a * T^b := by
   rw [«Y»,S,T,seeds_pow,seeds_pow,← box_seed_add]
-  change _ = boxSpace slots Ω 11003 3612 (![0,0]+(fun i => a*(![1,0] i))) *
+  change _ = boxSpace slots Ω 44012 14448 (![0,0]+(fun i => a*(![1,0] i))) *
     boxSpace slots Ω 0 0 (fun i => b*(![0,1] i))
   rw [← box_seed_add]
   congr 1
@@ -646,26 +646,26 @@ theorem seedBox (a b : ℕ) :
     ring
   · change b = 0+a*0+b*1
     ring
-theorem full_face : wideBox = «Y» * S^352001 * T^24751 := by
+theorem full_face : wideBox = «Y» * S^1408004 * T^99004 := by
   rw [← seedBox]
-  change boxSpace slots Ω 11003 3612 _ = _
+  change boxSpace slots Ω 44012 14448 _ = _
   congr 1
   funext i; fin_cases i <;> rfl
-theorem left_face : leftBox = liftSystem (Generic 1) (generic slotsS Ω) («Y» * T^24751) := by
-  have he : «Y» * T^24751 = boxSpace slots Ω 11003 3612 ![0,24751] := by
+theorem left_face : leftBox = liftSystem (Generic 1) (generic slotsS Ω) («Y» * T^99004) := by
+  have he : «Y» * T^99004 = boxSpace slots Ω 44012 14448 ![0,99004] := by
     rw [seedBox,pow_zero,mul_one]
   rw [he,alignS.box_eq]
-  change boxSpace fourSlots (Generic 1) 11003 3612 _ = _
+  change boxSpace fourSlots (Generic 1) 44012 14448 _ = _
   congr 1;funext i;fin_cases i;rfl
-theorem right_face : rightBox = liftSystem (Generic 1) (generic slotsT Ω) («Y» * S^352001) := by
-  have he : «Y» * S^352001 = boxSpace slots Ω 11003 3612 ![352001,0] := by
+theorem right_face : rightBox = liftSystem (Generic 1) (generic slotsT Ω) («Y» * S^1408004) := by
+  have he : «Y» * S^1408004 = boxSpace slots Ω 44012 14448 ![1408004,0] := by
     rw [seedBox,pow_zero,mul_one]
   rw [he,alignT.box_eq]
-  change boxSpace fourSlots (Generic 1) 11003 3612 _ = _
+  change boxSpace fourSlots (Generic 1) 44012 14448 _ = _
   congr 1;funext i;fin_cases i;rfl
 theorem base_face : baseBox = liftSystem (Generic 2) (generic slots Ω) «Y» := by
   rw [«Y»,alignBoth.box_eq]
-  change boxSpace threeSlots (Generic 2) 11003 3612 _ = _
+  change boxSpace threeSlots (Generic 2) 44012 14448 _ = _
   congr 1;funext i;exact Fin.elim0 i
 end Iris71.Geo
 end
@@ -751,7 +751,7 @@ theorem seed_other (hi : seedIdeal J = ⊥) : Nonconstant J 4 := by
   have he := congrArg (MvPolynomial.aeval (R:=Ω) (![0,a+1] : Fin 2 → Ω)) hq
   simp [q] at he
 theorem degree_base (hp : Parent P axis) :
-    deg (P.map (generic slots Ω)) baseBox = 11003*degreeG P := by
+    deg (P.map (generic slots Ω)) baseBox = 44012*degreeG P := by
   have hd := generic_dimension slots hp.prime (independent_slots hp.seeds)
   rw [hp.size,Fintype.card_fin] at hd
   have he : dim (P.map (generic slots Ω)) = 1 := by omega
@@ -790,7 +790,7 @@ def firstPane : Pane where
   h := alignS
   u := S
   v := T
-  m := 24751
+  m := 99004
   pos := by decide
   lim := rfl
   gu := S_good
@@ -808,7 +808,7 @@ def secondPane : Pane where
   h := alignT
   u := T
   v := S
-  m := 352001
+  m := 1408004
   pos := by decide
   lim := rfl
   gu := T_good
@@ -1176,14 +1176,14 @@ abbrev π := generic p.e Ω
 abbrev image (P : Ideal R) := P.map p.π
 abbrev D := paddedBox fourSlots (Generic 1) (rest p.o limits)
 abbrev jet := liftSystem (Generic 1) p.π «Y»
-def β : ℚ := p.m / 11003
-def I (P : Ideal R) := mixed P [«Y»,«Y»,p.u] / 11003^2
+def β : ℚ := p.m / 44012
+def I (P : Ideal R) := mixed P [«Y»,«Y»,p.u] / 44012^2
 def H (P : Ideal R) := degreeG P / 2 + p.I P / (4*p.β)
-def surf (P : Ideal R) := mixed P [«Y»,p.u] / 11003
+def surf (P : Ideal R) := mixed P [«Y»,p.u] / 44012
 def count (P : Ideal R) := mixed P [p.u]
 def W : ℕ := spaceMass 4 (rest p.o limits)
 theorem β_pos : 0 < p.β := div_pos (Nat.cast_pos.mpr p.pos) (by norm_num)
-theorem W_expr : (p.W:ℚ) = 4*p.β*Dual.V*11003^4 := by
+theorem W_expr : (p.W:ℚ) = 4*p.β*Dual.V*44012^4 := by
   rw [W,spaceMass,Fin.prod_univ_one,p.lim,β,Dual.V]
   norm_num [Nat.factorial]
   ring
@@ -1195,7 +1195,7 @@ theorem center (hp : P.IsPrime) (hi : independent p.e P) :
 theorem prime (hp : P.IsPrime) (hi : independent p.e P) :
     (p.image P).IsPrime := (generic_prime p.e hp hi).1
 theorem degree_parent (hp : Parent P axis) :
-    deg (p.image P) p.D = 11003^2 * (p.I P + 2*p.β*degreeG P) := by
+    deg (p.image P) p.D = 44012^2 * (p.I P + 2*p.β*degreeG P) := by
   have hi := p.ind hp.prime hp.seeds
   have hd := p.dimension hp.prime hi
   rw [hp.size] at hd
@@ -1209,13 +1209,13 @@ theorem degree_parent (hp : Parent P axis) :
     p.drop hp.prime hp.size hp.seeds,p.both hp.size,degreeG,I,β]
   ring
 theorem degree_H (hp : Parent P axis) :
-    deg (p.image P) p.D = 11003^2 * (4*p.β*p.H P) := by
+    deg (p.image P) p.D = 44012^2 * (4*p.β*p.H P) := by
   rw [p.degree_parent hp,H]
   have := p.β_pos
   field_simp
   ring
 theorem cross_parent (hp : Parent P axis) :
-    mixed (p.image P) [p.D,p.jet] = 11003^2 * (p.I P + p.β*degreeG P) := by
+    mixed (p.image P) [p.D,p.jet] = 44012^2 * (p.I P + p.β*degreeG P) := by
   have hi := p.ind hp.prime hp.seeds
   have hf := jet_good.mul (p.gv.pow p.m)
   have hh := p.proj hp.prime hi (repeat_pair hf jet_good) hp.size.le
@@ -1223,7 +1223,7 @@ theorem cross_parent (hp : Parent P axis) :
   rw [D,p.frame]
   exact hh.symm.trans (by rw [cross_seed p.gu jet_good p.gv hp.size,p.both hp.size,degreeG,I,β];ring)
 theorem degree_surf (hp : Surface P) :
-    deg (p.image P) p.D = 11003 * (p.surf P + p.β*surfaceN P) := by
+    deg (p.image P) p.D = 44012 * (p.surf P + p.β*surfaceN P) := by
   have hi := p.ind hp.prime hp.seeds
   have hd := p.dimension hp.prime hi
   rw [hp.size] at hd
@@ -1232,7 +1232,7 @@ theorem degree_surf (hp : Surface P) :
   have hh := p.proj hp.prime hi (L:=[«Y» * p.v^p.m]) (by simpa [ProperList] using hf) hp.size.le
   rw [deg,he,D,p.frame,List.replicate_succ,List.replicate_zero]
   exact hh.symm.trans (by rw [single_seed p.gu jet_good p.gv hp.size,p.pair hp.size,surf,surfaceN,β];ring)
-theorem surf_jet (hp : Surface P) : deg (p.image P) p.jet = 11003*p.surf P := by
+theorem surf_jet (hp : Surface P) : deg (p.image P) p.jet = 44012*p.surf P := by
   have hi := p.ind hp.prime hp.seeds
   have hd := p.dimension hp.prime hi
   rw [hp.size] at hd

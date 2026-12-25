@@ -37,7 +37,7 @@ def ShortPick (f : Family) (y : K → Coord → E) (R H : MvPolynomial Coord (Po
     (hits f y G).card ≤ primary.price (index G)
 
 theorem Seed.small_start (hr : Seed f y R) (g : Concrete k f y)
-    (hb : R.totalDegree ≤ 187) (hu : index R ≤ 77) :
+    (hb : R.totalDegree ≤ 194) (hu : index R ≤ 83) :
     ∃ H,Excess f y R 1 H primary ∧ index H ≤ 11 := by
   by_contra! h
   have cap (H) (hH : Atom R H) : (locus y f.labels H).card ≤ bay.price (index H) := by
@@ -71,10 +71,10 @@ theorem Seed.small_start (hr : Seed f y R) (g : Concrete k f y)
   have hx : locus y f.labels R = f.labels := filter_true_of_mem fun z hz => hr.vanishes z hz
   rw [hx,←hr.count] at hlim
   have hq := hlim.trans (Nat.add_le_add hb (bay.price_mono hu))
-  exact (by decide +kernel : ¬245500000000000000 ≤ 187 + bay.price 77) hq
+  exact (by decide +kernel : ¬245350000000000000 ≤ 194 + bay.price 83) hq
 
 theorem Seed.start_max (hr : Seed f y R) (g : Concrete k f y)
-    (hb : R.totalDegree ≤ 187) (hu : index R ≤ 77) :
+    (hb : R.totalDegree ≤ 194) (hu : index R ≤ 83) :
     ∃ H,Rich f y R H (primary.price (index H)) ∧ possible broad H.totalDegree (index H) ∧
       index H ≤ 11 ∧ ShortPick f y R H := by
   classical

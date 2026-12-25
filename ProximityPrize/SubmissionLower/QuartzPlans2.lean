@@ -23,444 +23,422 @@ variable {f : Decoders} {z : K} {s n o : ℕ}
 variable {m : Bool}
 namespace Adjust
 namespace Round
-def r38 : Round := ⟨⟨123,30,104,5,0,0,0,20,22⟩,true,125,11,60,1000000,7253,3379,231911,3165,210140,29915,151590,⟨1007624,1189625,1837710,1837710,1837710,2064953⟩⟩
-theorem sound38 : r38.Sound := by
+def r42 : Round := ⟨⟨118,28,80,0,23,25,12,23,24⟩,false,132,75,47,41,13478,3045,199955,2842,180264,29638,1534392,⟨787074,1023660,1868837,1939412,1605245,2171239⟩⟩
+theorem sound42 : r42.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r38.by_tests (by decide +kernel)
-theorem miss38 {v : Profile} (hc : v.Condition) (h : ¬Covered v true) :
-    Row.Holds ⟨177475,0,-182001,-49785,-167413,242885,0,0,34107545119⟩ v ∨
-    Row.Holds ⟨11,0,0,20,2,-6,0,0,-185673⟩ v ∨
-    Row.Holds ⟨0,0,0,-2000002,0,0,-244,0,442311442311⟩ v ∨
-    Row.Holds ⟨-11,0,0,-20,-2,5,0,0,64063940⟩ v := by
-  have hh := r38.omitted v hc h sound38 rfl
+  · exact r42.by_tests (by decide +kernel)
+theorem miss42 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨688458,0,-236586,-174802,-261465,372302,11299,-51127,47581160632⟩ v ∨
+    Row.Holds ⟨75,0,0,25,-1,-1,-2,-13,-1193296⟩ v ∨
+    Row.Holds ⟨0,0,0,-84,0,0,-1296,0,27167616⟩ v ∨
+    Row.Holds ⟨-75,0,0,-25,1,0,2,13,65726918⟩ v := by
+  have hh := r42.omitted v hc h sound42 rfl
   unfold Conflict at hh
-  rw [show r38.margin = ⟨177475,0,-182001,-49785,-167413,242885,0,0,34107545119⟩ by
+  rw [show r42.margin = ⟨688458,0,-236586,-174802,-261465,372302,11299,-51127,47581160632⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r38.floorRow = ⟨11,0,0,20,2,-6,0,0,-185673⟩ by
+      show r42.floorRow = ⟨75,0,0,25,-1,-1,-2,-13,-1193296⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r38.lossRow = ⟨0,0,0,-2000002,0,0,-244,0,442311442311⟩ by
+      show r42.lossRow = ⟨0,0,0,-84,0,0,-1296,0,27167616⟩ by
         decide +kernel,
-      show r38.ceilingRow = ⟨-11,0,0,-20,-2,5,0,0,64063940⟩ by
+      show r42.ceilingRow = ⟨-75,0,0,-25,1,0,2,13,65726918⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r39 : Round := ⟨⟨118,29,95,3,0,0,0,12,14⟩,true,132,66,60,1000000,7389,3135,206570,2929,186441,30121,1336113,⟨952756,1166090,1657537,1657537,1657537,1919882⟩⟩
-theorem sound39 : r39.Sound := by
+def r43 : Round := ⟨⟨118,28,80,0,25,26,12,25,24⟩,false,134,75,45,41,9898,3045,199955,2842,180264,30044,1556556,⟨798034,1038232,1955450,1998150,1628291,2202501⟩⟩
+theorem sound43 : r43.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r39.by_tests (by decide +kernel)
-theorem miss39 {v : Profile} (hc : v.Condition) (h : ¬Covered v true) :
-    Row.Holds ⟨651873,0,-213334,-129995,-202103,293336,0,0,41943258371⟩ v ∨
-    Row.Holds ⟨66,0,0,12,2,-4,0,0,-87320⟩ v ∨
+  · exact r43.by_tests (by decide +kernel)
+theorem miss43 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨696744,0,-240198,-178774,-264439,377986,12656,-50757,48318812430⟩ v ∨
+    Row.Holds ⟨75,0,0,26,-2,-1,-1,-14,-1193373⟩ v ∨
+    Row.Holds ⟨0,0,0,-84,0,0,-1334,0,19119072⟩ v ∨
+    Row.Holds ⟨-75,0,0,-26,2,0,1,14,65726995⟩ v := by
+  have hh := r43.omitted v hc h sound43 rfl
+  unfold Conflict at hh
+  rw [show r43.margin = ⟨696744,0,-240198,-178774,-264439,377986,12656,-50757,48318812430⟩ by
+        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r43.floorRow = ⟨75,0,0,26,-2,-1,-1,-14,-1193373⟩ by
+        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r43.lossRow = ⟨0,0,0,-84,0,0,-1334,0,19119072⟩ by
+        decide +kernel,
+      show r43.ceilingRow = ⟨-75,0,0,-26,2,0,1,14,65726995⟩ by
+        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
+  exact hh
+def r44 : Round := ⟨⟨118,28,107,9,29,25,8,29,13⟩,false,124,102,28,52,27797,3045,199955,2842,180264,28014,2182944,⟨886856,965372,1713522,1829348,1613864,1273186⟩⟩
+theorem sound44 : r44.Sound := by
+  refine ⟨?_,?_,?_⟩
+  · simp only [Safe,gain,charge_eq]; decide +kernel
+  · unfold Match; decide +kernel
+  · exact r44.by_tests (by decide +kernel)
+theorem miss44 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨674484,0,-78516,88500,-32132,97440,-24244,-8628,9744536068⟩ v ∨
+    Row.Holds ⟨102,0,0,34,-21,-10,-5,-8,-1094314⟩ v ∨
+    Row.Holds ⟨0,0,0,-106,0,0,-957,0,42720915⟩ v ∨
+    Row.Holds ⟨-102,0,0,-34,21,9,5,8,65627936⟩ v := by
+  have hh := r44.omitted v hc h sound44 rfl
+  unfold Conflict at hh
+  rw [show r44.margin = ⟨674484,0,-78516,88500,-32132,97440,-24244,-8628,9744536068⟩ by
+        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r44.floorRow = ⟨102,0,0,34,-21,-10,-5,-8,-1094314⟩ by
+        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r44.lossRow = ⟨0,0,0,-106,0,0,-957,0,42720915⟩ by
+        decide +kernel,
+      show r44.ceilingRow = ⟨-102,0,0,-34,21,9,5,8,65627936⟩ by
+        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
+  exact hh
+def r45 : Round := ⟨⟨118,28,107,9,29,25,8,29,13⟩,false,131,102,28,51,15267,3045,199955,2842,180264,29435,2298507,⟨932335,1016374,1801428,1925654,1699635,1342234⟩⟩
+theorem sound45 : r45.Sound := by
+  refine ⟨?_,?_,?_⟩
+  · simp only [Safe,gain,charge_eq]; decide +kernel
+  · unfold Match; decide +kernel
+  · exact r45.by_tests (by decide +kernel)
+theorem miss45 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨703863,0,-84039,91510,-34715,104545,-22949,-9461,10609718120⟩ v ∨
+    Row.Holds ⟨102,0,0,34,-21,-10,-5,-8,-1094285⟩ v ∨
+    Row.Holds ⟨0,0,0,-104,0,0,-957,0,23019620⟩ v ∨
+    Row.Holds ⟨-102,0,0,-34,21,9,5,8,65627907⟩ v := by
+  have hh := r45.omitted v hc h sound45 rfl
+  unfold Conflict at hh
+  rw [show r45.margin = ⟨703863,0,-84039,91510,-34715,104545,-22949,-9461,10609718120⟩ by
+        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r45.floorRow = ⟨102,0,0,34,-21,-10,-5,-8,-1094285⟩ by
+        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r45.lossRow = ⟨0,0,0,-104,0,0,-957,0,23019620⟩ by
+        decide +kernel,
+      show r45.ceilingRow = ⟨-102,0,0,-34,21,9,5,8,65627907⟩ by
+        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
+  exact hh
+def r46 : Round := ⟨⟨118,28,107,9,30,25,8,30,13⟩,false,131,102,28,49,15267,3045,199955,2842,180264,29435,2298507,⟨932335,1016374,1832032,1925654,1699635,1342234⟩⟩
+theorem sound46 : r46.Sound := by
+  refine ⟨?_,?_,?_⟩
+  · simp only [Safe,gain,charge_eq]; decide +kernel
+  · unfold Match; decide +kernel
+  · exact r46.by_tests (by decide +kernel)
+theorem miss46 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨703863,0,-84039,91510,-34715,104545,-24118,-9461,10609983035⟩ v ∨
+    Row.Holds ⟨102,0,0,34,-21,-10,-4,-8,-1094276⟩ v ∨
+    Row.Holds ⟨0,0,0,-100,0,0,-986,0,22134250⟩ v ∨
+    Row.Holds ⟨-102,0,0,-34,21,9,4,8,65627898⟩ v := by
+  have hh := r46.omitted v hc h sound46 rfl
+  unfold Conflict at hh
+  rw [show r46.margin = ⟨703863,0,-84039,91510,-34715,104545,-24118,-9461,10609983035⟩ by
+        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r46.floorRow = ⟨102,0,0,34,-21,-10,-4,-8,-1094276⟩ by
+        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r46.lossRow = ⟨0,0,0,-100,0,0,-986,0,22134250⟩ by
+        decide +kernel,
+      show r46.ceilingRow = ⟨-102,0,0,-34,21,9,4,8,65627898⟩ by
+        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
+  exact hh
+def r47 : Round := ⟨⟨118,29,80,0,21,26,11,21,20⟩,false,129,75,19,31,12839,3135,206570,2929,186441,29503,1541628,⟨782635,1020203,1805832,1963909,1571539,2051278⟩⟩
+theorem sound47 : r47.Sound := by
+  refine ⟨?_,?_,?_⟩
+  · simp only [Safe,gain,charge_eq]; decide +kernel
+  · unfold Match; decide +kernel
+  · exact r47.by_tests (by decide +kernel)
+theorem miss47 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨671097,0,-237568,-176628,-264387,374912,10562,-50175,47742397411⟩ v ∨
+    Row.Holds ⟨75,0,0,26,-6,-1,-5,-15,-1192323⟩ v ∨
+    Row.Holds ⟨0,0,0,-64,0,0,-500,0,8215680⟩ v ∨
+    Row.Holds ⟨-75,0,0,-26,6,0,5,15,65725945⟩ v := by
+  have hh := r47.omitted v hc h sound47 rfl
+  unfold Conflict at hh
+  rw [show r47.margin = ⟨671097,0,-237568,-176628,-264387,374912,10562,-50175,47742397411⟩ by
+        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r47.floorRow = ⟨75,0,0,26,-6,-1,-5,-15,-1192323⟩ by
+        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r47.lossRow = ⟨0,0,0,-64,0,0,-500,0,8215680⟩ by
+        decide +kernel,
+      show r47.ceilingRow = ⟨-75,0,0,-26,6,0,5,15,65725945⟩ by
+        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
+  exact hh
+def r48 : Round := ⟨⟨118,29,95,3,0,0,0,12,14⟩,true,132,66,60,1000000,7389,3135,206570,2929,186441,30121,1336113,⟨952756,1166090,1657537,1657537,1657537,1919882⟩⟩
+theorem sound48 : r48.Sound := by
+  refine ⟨?_,?_,?_⟩
+  · simp only [Safe,gain,charge_eq]; decide +kernel
+  · unfold Match; decide +kernel
+  · exact r48.by_tests (by decide +kernel)
+theorem miss48 {v : Profile} (hc : v.Condition) (h : ¬Covered v true) :
+    Row.Holds ⟨651873,0,-213334,-129995,-202103,293336,0,0,41914643421⟩ v ∨
+    Row.Holds ⟨66,0,0,12,2,-4,0,0,-88270⟩ v ∨
     Row.Holds ⟨0,0,0,-2000002,0,0,-244,0,450607450607⟩ v ∨
-    Row.Holds ⟨-66,0,0,-12,-2,3,0,0,64620942⟩ v := by
-  have hh := r39.omitted v hc h sound39 rfl
+    Row.Holds ⟨-66,0,0,-12,-2,3,0,0,64621892⟩ v := by
+  have hh := r48.omitted v hc h sound48 rfl
   unfold Conflict at hh
-  rw [show r39.margin = ⟨651873,0,-213334,-129995,-202103,293336,0,0,41943258371⟩ by
+  rw [show r48.margin = ⟨651873,0,-213334,-129995,-202103,293336,0,0,41914643421⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r39.floorRow = ⟨66,0,0,12,2,-4,0,0,-87320⟩ by
+      show r48.floorRow = ⟨66,0,0,12,2,-4,0,0,-88270⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r39.lossRow = ⟨0,0,0,-2000002,0,0,-244,0,450607450607⟩ by
+      show r48.lossRow = ⟨0,0,0,-2000002,0,0,-244,0,450607450607⟩ by
         decide +kernel,
-      show r39.ceilingRow = ⟨-66,0,0,-12,-2,3,0,0,64620942⟩ by
+      show r48.ceilingRow = ⟨-66,0,0,-12,-2,3,0,0,64621892⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r51 : Round := ⟨⟨122,28,85,0,14,21,7,14,72⟩,false,131,75,16,41,9607,3161,213933,2954,193312,30071,1523310,⟨863749,1116729,1731677,1940177,1568328,3746584⟩⟩
+def r49 : Round := ⟨⟨118,29,107,9,28,25,8,28,13⟩,false,128,102,28,62,14655,3135,206570,2929,186441,29297,2305287,⟨926412,1012787,1767178,1919244,1695379,1340447⟩⟩
+theorem sound49 : r49.Sound := by
+  refine ⟨?_,?_,?_⟩
+  · simp only [Safe,gain,charge_eq]; decide +kernel
+  · unfold Match; decide +kernel
+  · exact r49.by_tests (by decide +kernel)
+theorem miss49 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨683007,0,-86375,89641,-36440,108310,-23716,-10511,11079054473⟩ v ∨
+    Row.Holds ⟨102,0,0,34,-21,-10,-6,-8,-1094542⟩ v ∨
+    Row.Holds ⟨0,0,0,-126,0,0,-928,0,26771031⟩ v ∨
+    Row.Holds ⟨-102,0,0,-34,21,9,6,8,65628164⟩ v := by
+  have hh := r49.omitted v hc h sound49 rfl
+  unfold Conflict at hh
+  rw [show r49.margin = ⟨683007,0,-86375,89641,-36440,108310,-23716,-10511,11079054473⟩ by
+        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r49.floorRow = ⟨102,0,0,34,-21,-10,-6,-8,-1094542⟩ by
+        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r49.lossRow = ⟨0,0,0,-126,0,0,-928,0,26771031⟩ by
+        decide +kernel,
+      show r49.ceilingRow = ⟨-102,0,0,-34,21,9,6,8,65628164⟩ by
+        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
+  exact hh
+def r50 : Round := ⟨⟨122,27,87,0,0,41,10,0,76⟩,false,106,75,30,146,60621,3066,206808,2862,186642,24486,1212540,⟨729813,933933,1135218,2147272,1374427,3169530⟩⟩
+theorem sound50 : r50.Sound := by
+  refine ⟨?_,?_,?_⟩
+  · simp only [Safe,gain,charge_eq]; decide +kernel
+  · unfold Match; decide +kernel
+  · exact r50.by_tests (by decide +kernel)
+theorem miss50 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨623910,0,-204120,-209413,-165248,300510,8128,13779,41666978870⟩ v ∨
+    Row.Holds ⟨75,0,0,41,35,-1,-41,-31,-468662⟩ v ∨
+    Row.Holds ⟨0,0,0,-294,0,0,-124,0,276240783⟩ v ∨
+    Row.Holds ⟨-75,0,0,-41,-35,0,41,31,64478000⟩ v := by
+  have hh := r50.omitted v hc h sound50 rfl
+  unfold Conflict at hh
+  rw [show r50.margin = ⟨623910,0,-204120,-209413,-165248,300510,8128,13779,41666978870⟩ by
+        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r50.floorRow = ⟨75,0,0,41,35,-1,-41,-31,-468662⟩ by
+        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
+      show r50.lossRow = ⟨0,0,0,-294,0,0,-124,0,276240783⟩ by
+        decide +kernel,
+      show r50.ceilingRow = ⟨-75,0,0,-41,-35,0,41,31,64478000⟩ by
+        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
+  exact hh
+def r51 : Round := ⟨⟨122,28,87,0,0,48,11,0,48⟩,false,105,75,36,267,57070,3161,213933,2954,193312,24689,1235178,⟨734860,943068,1148364,2378318,1415640,2510950⟩⟩
 theorem sound51 : r51.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
   · exact r51.by_tests (by decide +kernel)
 theorem miss51 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨732015,0,-252980,-191957,-272786,384020,-1997,-49145,51574092955⟩ v ∨
-    Row.Holds ⟨75,0,0,21,51,-1,-7,-14,-824138⟩ v ∨
-    Row.Holds ⟨0,0,0,-84,0,0,-306,0,6857970⟩ v ∨
-    Row.Holds ⟨-75,0,0,-21,-51,0,7,14,64833476⟩ v := by
+    Row.Holds ⟨616497,0,-208208,-250178,-132632,307216,44882,49185,42531398125⟩ v ∨
+    Row.Holds ⟨75,0,0,48,0,-1,-48,-37,-468110⟩ v ∨
+    Row.Holds ⟨0,0,0,-536,0,0,-148,0,565886288⟩ v ∨
+    Row.Holds ⟨-75,0,0,-48,0,0,48,37,64477448⟩ v := by
   have hh := r51.omitted v hc h sound51 rfl
   unfold Conflict at hh
-  rw [show r51.margin = ⟨732015,0,-252980,-191957,-272786,384020,-1997,-49145,51574092955⟩ by
+  rw [show r51.margin = ⟨616497,0,-208208,-250178,-132632,307216,44882,49185,42531398125⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r51.floorRow = ⟨75,0,0,21,51,-1,-7,-14,-824138⟩ by
+      show r51.floorRow = ⟨75,0,0,48,0,-1,-48,-37,-468110⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r51.lossRow = ⟨0,0,0,-84,0,0,-306,0,6857970⟩ by
+      show r51.lossRow = ⟨0,0,0,-536,0,0,-148,0,565886288⟩ by
         decide +kernel,
-      show r51.ceilingRow = ⟨-75,0,0,-21,-51,0,7,14,64833476⟩ by
+      show r51.ceilingRow = ⟨-75,0,0,-48,0,0,48,37,64477448⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r52 : Round := ⟨⟨126,29,88,0,23,36,8,23,70⟩,false,125,75,17,25,9140,3375,235970,3161,213933,29911,1496124,⟨889787,1148699,2026277,2450178,1634661,3717200⟩⟩
+def r52 : Round := ⟨⟨123,30,104,5,0,0,0,20,22⟩,true,125,11,60,1000000,7253,3379,231911,3165,210140,29915,151590,⟨1007624,1189625,1837710,1837710,1837710,2064953⟩⟩
 theorem sound52 : r52.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
   · exact r52.by_tests (by decide +kernel)
-theorem miss52 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨747201,0,-258912,-224683,-250048,391964,35058,-21991,52812851515⟩ v ∨
-    Row.Holds ⟨75,0,0,36,34,-1,-13,-28,-813111⟩ v ∨
-    Row.Holds ⟨0,0,0,-52,0,0,-486,0,4276584⟩ v ∨
-    Row.Holds ⟨-75,0,0,-36,-34,0,13,28,64298165⟩ v := by
+theorem miss52 {v : Profile} (hc : v.Condition) (h : ¬Covered v true) :
+    Row.Holds ⟨177475,0,-182001,-49785,-167413,242885,0,0,34076433519⟩ v ∨
+    Row.Holds ⟨11,0,0,20,2,-6,0,0,-186713⟩ v ∨
+    Row.Holds ⟨0,0,0,-2000002,0,0,-244,0,442311442311⟩ v ∨
+    Row.Holds ⟨-11,0,0,-20,-2,5,0,0,64064980⟩ v := by
   have hh := r52.omitted v hc h sound52 rfl
   unfold Conflict at hh
-  rw [show r52.margin = ⟨747201,0,-258912,-224683,-250048,391964,35058,-21991,52812851515⟩ by
+  rw [show r52.margin = ⟨177475,0,-182001,-49785,-167413,242885,0,0,34076433519⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r52.floorRow = ⟨75,0,0,36,34,-1,-13,-28,-813111⟩ by
+      show r52.floorRow = ⟨11,0,0,20,2,-6,0,0,-186713⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r52.lossRow = ⟨0,0,0,-52,0,0,-486,0,4276584⟩ by
+      show r52.lossRow = ⟨0,0,0,-2000002,0,0,-244,0,442311442311⟩ by
         decide +kernel,
-      show r52.ceilingRow = ⟨-75,0,0,-36,-34,0,13,28,64298165⟩ by
+      show r52.ceilingRow = ⟨-11,0,0,-20,-2,5,0,0,64064980⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r144 : Round := ⟨⟨90,21,65,1,21,20,6,21,6⟩,false,148,129,10,88,71069,1771,88550,1617,77231,24409,2991435,⟨523943,664790,1260988,1271572,979228,1056299⟩⟩
-theorem sound144 : r144.Sound := by
+def r53 : Round := ⟨⟨124,29,104,5,0,2,0,20,22⟩,true,125,11,93,1000375,11882,3315,228440,3103,206886,29603,146812,⟨993299,1169162,1804889,1857256,1804889,2025380⟩⟩
+theorem sound53 : r53.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r144.by_tests (by decide +kernel)
-theorem miss144 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨157326,0,-140847,-94193,-150862,213290,10584,-24973,27856423643⟩ v ∨
-    Row.Holds ⟨129,0,0,21,-15,-2,0,-13,-723482⟩ v ∨
-    Row.Holds ⟨0,0,0,-178,0,0,-275,0,69574593⟩ v ∨
-    Row.Holds ⟨-129,0,0,-21,15,1,0,13,68927092⟩ v := by
-  have hh := r144.omitted v hc h sound144 rfl
+  · exact r53.by_tests (by decide +kernel)
+theorem miss53 {v : Profile} (hc : v.Condition) (h : ¬Covered v true) :
+    Row.Holds ⟨178821,0,-175863,-36828,-168124,236757,-6839,-6839,32789538818⟩ v ∨
+    Row.Holds ⟨11,0,0,22,0,-6,-2,-2,-318510⟩ v ∨
+    Row.Holds ⟨0,0,0,-2000752,0,0,-376,0,1117139886720⟩ v ∨
+    Row.Holds ⟨-11,0,0,-22,0,5,2,2,64065706⟩ v := by
+  have hh := r53.omitted v hc h sound53 rfl
   unfold Conflict at hh
-  rw [show r144.margin = ⟨157326,0,-140847,-94193,-150862,213290,10584,-24973,27856423643⟩ by
+  rw [show r53.margin = ⟨178821,0,-175863,-36828,-168124,236757,-6839,-6839,32789538818⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r144.floorRow = ⟨129,0,0,21,-15,-2,0,-13,-723482⟩ by
+      show r53.floorRow = ⟨11,0,0,22,0,-6,-2,-2,-318510⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r144.lossRow = ⟨0,0,0,-178,0,0,-275,0,69574593⟩ by
+      show r53.lossRow = ⟨0,0,0,-2000752,0,0,-376,0,1117139886720⟩ by
         decide +kernel,
-      show r144.ceilingRow = ⟨-129,0,0,-21,15,1,0,13,68927092⟩ by
+      show r53.ceilingRow = ⟨-11,0,0,-22,0,5,2,2,64065706⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r145 : Round := ⟨⟨104,25,73,0,22,22,8,22,7⟩,false,119,68,36,14,71593,2405,139360,2225,123950,23645,1122524,⟨586094,760144,1408772,1416020,1117003,1257335⟩⟩
-theorem sound145 : r145.Sound := by
+def r54 : Round := ⟨⟨125,29,90,0,12,12,12,12,38⟩,false,122,10,60,200,16148,3345,232190,3132,210395,29118,127611,⟨903560,1163226,1724398,1726156,1767131,2754308⟩⟩
+theorem sound54 : r54.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r145.by_tests (by decide +kernel)
-theorem miss145 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨485336,0,-174050,-135686,-195990,262550,7248,-32013,35399657874⟩ v ∨
-    Row.Holds ⟨68,0,0,22,-15,-1,0,-14,-605634⟩ v ∨
-    Row.Holds ⟨0,0,0,-30,0,0,-962,0,39733005⟩ v ∨
-    Row.Holds ⟨-68,0,0,-22,15,0,0,14,66974250⟩ v := by
-  have hh := r145.omitted v hc h sound145 rfl
+  · exact r54.by_tests (by decide +kernel)
+theorem miss54 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨163569,0,-259666,-213514,-271084,378972,1758,-40975,53219122633⟩ v ∨
+    Row.Holds ⟨10,0,0,12,26,-1,0,0,-328955⟩ v ∨
+    Row.Holds ⟨0,0,0,-402,0,0,-976,0,197966106⟩ v ∨
+    Row.Holds ⟨-10,0,0,-12,-26,0,0,0,63945080⟩ v := by
+  have hh := r54.omitted v hc h sound54 rfl
   unfold Conflict at hh
-  rw [show r145.margin = ⟨485336,0,-174050,-135686,-195990,262550,7248,-32013,35399657874⟩ by
+  rw [show r54.margin = ⟨163569,0,-259666,-213514,-271084,378972,1758,-40975,53219122633⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r145.floorRow = ⟨68,0,0,22,-15,-1,0,-14,-605634⟩ by
+      show r54.floorRow = ⟨10,0,0,12,26,-1,0,0,-328955⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r145.lossRow = ⟨0,0,0,-30,0,0,-962,0,39733005⟩ by
+      show r54.lossRow = ⟨0,0,0,-402,0,0,-976,0,197966106⟩ by
         decide +kernel,
-      show r145.ceilingRow = ⟨-68,0,0,-22,15,0,0,14,66974250⟩ by
+      show r54.ceilingRow = ⟨-10,0,0,-12,-26,0,0,0,63945080⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r146 : Round := ⟨⟨102,25,94,8,28,18,9,28,28⟩,false,128,36,42,32,60049,2353,133978,2175,118975,24959,540048,⟨699345,763030,1414024,1344966,1331244,1396776⟩⟩
-theorem sound146 : r146.Sound := by
+def r55 : Round := ⟨⟨125,30,86,0,23,26,11,23,25⟩,false,125,75,91,80,4494,3441,239630,3225,217370,30225,1535430,⟨869240,1127780,2008473,2108416,1707270,2362448⟩⟩
+theorem sound55 : r55.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r146.by_tests (by decide +kernel)
-theorem miss146 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨358476,0,-63685,66998,-1892,76553,-19140,-11237,8122632535⟩ v ∨
-    Row.Holds ⟨36,0,0,26,2,-9,2,-1,-791286⟩ v ∨
-    Row.Holds ⟨0,0,0,-66,0,0,-1376,0,85206693⟩ v ∨
-    Row.Holds ⟨-36,0,0,-26,-2,8,-2,1,67422044⟩ v := by
-  have hh := r146.omitted v hc h sound146 rfl
+  · exact r55.by_tests (by decide +kernel)
+theorem miss55 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨731445,0,-258540,-194786,-284257,399900,9268,-52229,52299047920⟩ v ∨
+    Row.Holds ⟨75,0,0,26,-1,-1,-3,-15,-1042241⟩ v ∨
+    Row.Holds ⟨0,0,0,-162,0,0,-2484,0,33474384⟩ v ∨
+    Row.Holds ⟨-75,0,0,-26,1,0,3,15,64658366⟩ v := by
+  have hh := r55.omitted v hc h sound55 rfl
   unfold Conflict at hh
-  rw [show r146.margin = ⟨358476,0,-63685,66998,-1892,76553,-19140,-11237,8122632535⟩ by
+  rw [show r55.margin = ⟨731445,0,-258540,-194786,-284257,399900,9268,-52229,52299047920⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r146.floorRow = ⟨36,0,0,26,2,-9,2,-1,-791286⟩ by
+      show r55.floorRow = ⟨75,0,0,26,-1,-1,-3,-15,-1042241⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r146.lossRow = ⟨0,0,0,-66,0,0,-1376,0,85206693⟩ by
+      show r55.lossRow = ⟨0,0,0,-162,0,0,-2484,0,33474384⟩ by
         decide +kernel,
-      show r146.ceilingRow = ⟨-36,0,0,-26,-2,8,-2,1,67422044⟩ by
+      show r55.ceilingRow = ⟨-75,0,0,-26,1,0,3,15,64658366⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r147 : Round := ⟨⟨113,25,80,0,19,22,11,19,22⟩,false,124,75,15,24,51732,2639,164866,2450,147575,25886,1328700,⟨708285,911235,1553662,1639287,1392664,1859852⟩⟩
-theorem sound147 : r147.Sound := by
+def r56 : Round := ⟨⟨126,28,88,0,20,20,15,20,18⟩,false,111,75,78,63,41169,3277,228375,3066,206808,26487,1301670,⟨787350,1010650,1704895,1708481,1624291,1903277⟩⟩
+theorem sound56 : r56.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r147.by_tests (by decide +kernel)
-theorem miss147 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨612750,0,-202950,-158560,-220565,301350,7967,-38123,41477473175⟩ v ∨
-    Row.Holds ⟨75,0,0,22,0,-1,-3,-11,-535809⟩ v ∨
-    Row.Holds ⟨0,0,0,-50,0,0,-368,0,20692000⟩ v ∨
-    Row.Holds ⟨-75,0,0,-22,0,0,3,11,65724786⟩ v := by
-  have hh := r147.omitted v hc h sound147 rfl
+  · exact r56.by_tests (by decide +kernel)
+theorem miss56 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨684855,0,-223300,-168091,-247770,337260,3586,-48245,45380946845⟩ v ∨
+    Row.Holds ⟨75,0,0,20,-2,-1,0,-5,-815046⟩ v ∨
+    Row.Holds ⟨0,0,0,-128,0,0,-1896,0,208140352⟩ v ∨
+    Row.Holds ⟨-75,0,0,-20,2,0,0,5,64300100⟩ v := by
+  have hh := r56.omitted v hc h sound56 rfl
   unfold Conflict at hh
-  rw [show r147.margin = ⟨612750,0,-202950,-158560,-220565,301350,7967,-38123,41477473175⟩ by
+  rw [show r56.margin = ⟨684855,0,-223300,-168091,-247770,337260,3586,-48245,45380946845⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r147.floorRow = ⟨75,0,0,22,0,-1,-3,-11,-535809⟩ by
+      show r56.floorRow = ⟨75,0,0,20,-2,-1,0,-5,-815046⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r147.lossRow = ⟨0,0,0,-50,0,0,-368,0,20692000⟩ by
+      show r56.lossRow = ⟨0,0,0,-128,0,0,-1896,0,208140352⟩ by
         decide +kernel,
-      show r147.ceilingRow = ⟨-75,0,0,-22,0,0,3,11,65724786⟩ by
+      show r56.ceilingRow = ⟨-75,0,0,-20,2,0,0,5,64300100⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r148 : Round := ⟨⟨102,24,94,8,30,22,9,30,28⟩,false,108,36,88,53,96489,2275,129025,2100,114400,21000,442296,⟨588496,636772,1232135,1207783,1108822,1159443⟩⟩
-theorem sound148 : r148.Sound := by
+def r57 : Round := ⟨⟨126,30,87,0,21,26,10,21,25⟩,false,96,127,11,12,58635,3472,243536,3255,221030,24087,2454828,⟨699278,900203,1553652,1676396,1330388,1870106⟩⟩
+theorem sound57 : r57.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r148.by_tests (by decide +kernel)
-theorem miss148 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨313704,0,-48276,58989,6340,56700,-24352,-6039,5605510476⟩ v ∨
-    Row.Holds ⟨36,0,0,30,-2,-9,0,-5,-793444⟩ v ∨
-    Row.Holds ⟨0,0,0,-108,0,0,-3026,0,463716522⟩ v ∨
-    Row.Holds ⟨-36,0,0,-30,2,8,0,5,67424202⟩ v := by
-  have hh := r148.omitted v hc h sound148 rfl
+  · exact r57.by_tests (by decide +kernel)
+theorem miss57 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨604221,0,-200925,-149931,-217797,309225,2309,-39384,40570081396⟩ v ∨
+    Row.Holds ⟨127,0,0,26,-1,-1,-5,-16,-991204⟩ v ∨
+    Row.Holds ⟨0,0,0,-26,0,0,-300,0,9146748⟩ v ∨
+    Row.Holds ⟨-127,0,0,-26,1,0,5,16,64476258⟩ v := by
+  have hh := r57.omitted v hc h sound57 rfl
   unfold Conflict at hh
-  rw [show r148.margin = ⟨313704,0,-48276,58989,6340,56700,-24352,-6039,5605510476⟩ by
+  rw [show r57.margin = ⟨604221,0,-200925,-149931,-217797,309225,2309,-39384,40570081396⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r148.floorRow = ⟨36,0,0,30,-2,-9,0,-5,-793444⟩ by
+      show r57.floorRow = ⟨127,0,0,26,-1,-1,-5,-16,-991204⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r148.lossRow = ⟨0,0,0,-108,0,0,-3026,0,463716522⟩ by
+      show r57.lossRow = ⟨0,0,0,-26,0,0,-300,0,9146748⟩ by
         decide +kernel,
-      show r148.ceilingRow = ⟨-36,0,0,-30,2,8,0,5,67424202⟩ by
+      show r57.ceilingRow = ⟨-127,0,0,-26,1,0,5,16,64476258⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r149 : Round := ⟨⟨102,23,94,8,23,20,10,23,28⟩,false,120,36,87,78,83360,2196,124048,2024,109802,22664,472944,⟨636865,687958,1158488,1257251,1220933,1250743⟩⟩
-theorem sound149 : r149.Sound := by
+def r58 : Round := ⟨⟨126,30,87,0,27,27,14,27,25⟩,false,88,127,37,34,73951,3472,243536,3255,221030,22351,2269324,⟨647774,831779,1577381,1572791,1319414,1725522⟩⟩
+theorem sound58 : r58.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r149.by_tests (by decide +kernel)
-theorem miss149 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨342960,0,-51093,65299,6508,59544,-14557,-9010,5883140554⟩ v ∨
-    Row.Holds ⟨36,0,0,28,0,-9,-5,-2,-793444⟩ v ∨
-    Row.Holds ⟨0,0,0,-158,0,0,-2376,0,579504816⟩ v ∨
-    Row.Holds ⟨-36,0,0,-28,0,8,5,2,67424202⟩ v := by
-  have hh := r149.omitted v hc h sound149 rfl
+  · exact r58.by_tests (by decide +kernel)
+theorem miss58 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨569253,0,-184005,-137535,-197433,283185,-4590,-37186,37038223879⟩ v ∨
+    Row.Holds ⟨127,0,0,27,-2,-1,0,-13,-992583⟩ v ∨
+    Row.Holds ⟨0,0,0,-70,0,0,-1178,0,98352170⟩ v ∨
+    Row.Holds ⟨-127,0,0,-27,2,0,0,13,64477637⟩ v := by
+  have hh := r58.omitted v hc h sound58 rfl
   unfold Conflict at hh
-  rw [show r149.margin = ⟨342960,0,-51093,65299,6508,59544,-14557,-9010,5883140554⟩ by
+  rw [show r58.margin = ⟨569253,0,-184005,-137535,-197433,283185,-4590,-37186,37038223879⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r149.floorRow = ⟨36,0,0,28,0,-9,-5,-2,-793444⟩ by
+      show r58.floorRow = ⟨127,0,0,27,-2,-1,0,-13,-992583⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r149.lossRow = ⟨0,0,0,-158,0,0,-2376,0,579504816⟩ by
+      show r58.lossRow = ⟨0,0,0,-70,0,0,-1178,0,98352170⟩ by
         decide +kernel,
-      show r149.ceilingRow = ⟨-36,0,0,-28,0,8,5,2,67424202⟩ by
+      show r58.ceilingRow = ⟨-127,0,0,-27,2,0,0,13,64477637⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r150 : Round := ⟨⟨102,25,95,8,20,20,7,20,28⟩,false,117,36,38,36,77291,2353,133978,2175,118975,23001,494772,⟨657901,716602,1135116,1302602,1194491,1304100⟩⟩
-theorem sound150 : r150.Sound := by
+def r59 : Round := ⟨⟨126,30,89,0,28,21,13,28,26⟩,false,121,75,30,27,10772,3472,243536,3255,221030,29512,1488750,⟨893225,1154225,2180970,1975391,1792677,2409015⟩⟩
+theorem sound59 : r59.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r150.by_tests (by decide +kernel)
-theorem miss150 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨333264,0,-58701,58028,-1498,68292,-16522,-6894,7557989004⟩ v ∨
-    Row.Holds ⟨36,0,0,28,0,-9,-8,-5,-612548⟩ v ∨
-    Row.Holds ⟨0,0,0,-74,0,0,-936,0,111528027⟩ v ∨
-    Row.Holds ⟨-36,0,0,-28,0,8,8,5,67243306⟩ v := by
-  have hh := r150.omitted v hc h sound150 rfl
+  · exact r59.by_tests (by decide +kernel)
+theorem miss59 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨724650,0,-261000,-201414,-286064,390600,1005,-53382,53361870592⟩ v ∨
+    Row.Holds ⟨75,0,0,21,5,-1,7,-8,-635382⟩ v ∨
+    Row.Holds ⟨0,0,0,-56,0,0,-992,0,9348360⟩ v ∨
+    Row.Holds ⟨-75,0,0,-21,-5,0,-7,8,64120436⟩ v := by
+  have hh := r59.omitted v hc h sound59 rfl
   unfold Conflict at hh
-  rw [show r150.margin = ⟨333264,0,-58701,58028,-1498,68292,-16522,-6894,7557989004⟩ by
+  rw [show r59.margin = ⟨724650,0,-261000,-201414,-286064,390600,1005,-53382,53361870592⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r150.floorRow = ⟨36,0,0,28,0,-9,-8,-5,-612548⟩ by
+      show r59.floorRow = ⟨75,0,0,21,5,-1,7,-8,-635382⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r150.lossRow = ⟨0,0,0,-74,0,0,-936,0,111528027⟩ by
+      show r59.lossRow = ⟨0,0,0,-56,0,0,-992,0,9348360⟩ by
         decide +kernel,
-      show r150.ceilingRow = ⟨-36,0,0,-28,0,8,8,5,67243306⟩ by
+      show r59.ceilingRow = ⟨-75,0,0,-21,-5,0,-7,8,64120436⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
-def r151 : Round := ⟨⟨96,23,76,3,21,18,10,21,18⟩,false,147,45,31,7,51560,2052,109720,1886,96623,26288,760242,⟨642514,779410,1389196,1392031,1288897,1437600⟩⟩
-theorem sound151 : r151.Sound := by
+def r60 : Round := ⟨⟨128,30,95,1,14,17,12,14,43⟩,false,116,48,60,200,17746,3534,251441,3315,228440,28719,813396,⟨925226,1169138,1754806,1864103,1792919,2830743⟩⟩
+theorem sound60 : r60.Sound := by
   refine ⟨?_,?_,?_⟩
   · simp only [Safe,gain,charge_eq]; decide +kernel
   · unfold Match; decide +kernel
-  · exact r151.by_tests (by decide +kernel)
-theorem miss151 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨422718,0,-136896,-60573,-124433,196492,2835,-28306,26077461866⟩ v ∨
-    Row.Holds ⟨45,0,0,21,-3,-4,0,-5,-594266⟩ v ∨
-    Row.Holds ⟨0,0,0,-16,0,0,-800,0,13198848⟩ v ∨
-    Row.Holds ⟨-45,0,0,-21,3,3,0,5,68011450⟩ v := by
-  have hh := r151.omitted v hc h sound151 rfl
+  · exact r60.by_tests (by decide +kernel)
+theorem miss60 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
+    Row.Holds ⟨565116,0,-243912,-178023,-248665,352506,-5579,-43692,49299555664⟩ v ∨
+    Row.Holds ⟨48,0,0,18,25,-2,-4,-4,-354952⟩ v ∨
+    Row.Holds ⟨0,0,0,-402,0,0,-1098,0,217559184⟩ v ∨
+    Row.Holds ⟨-48,0,0,-18,-25,1,4,4,63577864⟩ v := by
+  have hh := r60.omitted v hc h sound60 rfl
   unfold Conflict at hh
-  rw [show r151.margin = ⟨422718,0,-136896,-60573,-124433,196492,2835,-28306,26077461866⟩ by
+  rw [show r60.margin = ⟨565116,0,-243912,-178023,-248665,352506,-5579,-43692,49299555664⟩ by
         simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r151.floorRow = ⟨45,0,0,21,-3,-4,0,-5,-594266⟩ by
+      show r60.floorRow = ⟨48,0,0,18,25,-2,-4,-4,-354952⟩ by
         simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r151.lossRow = ⟨0,0,0,-16,0,0,-800,0,13198848⟩ by
+      show r60.lossRow = ⟨0,0,0,-402,0,0,-1098,0,217559184⟩ by
         decide +kernel,
-      show r151.ceilingRow = ⟨-45,0,0,-21,3,3,0,5,68011450⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-def r152 : Round := ⟨⟨105,25,71,0,25,21,7,25,15⟩,false,143,87,11,74,32053,2431,142090,2250,126475,28133,1857204,⟨663908,866258,1707023,1605596,1254795,1665361⟩⟩
-theorem sound152 : r152.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r152.by_tests (by decide +kernel)
-theorem miss152 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨590367,0,-202350,-148545,-228563,319500,11105,-43061,40600621153⟩ v ∨
-    Row.Holds ⟨87,0,0,21,-6,-1,4,-14,-1094630⟩ v ∨
-    Row.Holds ⟨0,0,0,-150,0,0,-348,0,28845900⟩ v ∨
-    Row.Holds ⟨-87,0,0,-21,6,0,-4,14,67332175⟩ v := by
-  have hh := r152.omitted v hc h sound152 rfl
-  unfold Conflict at hh
-  rw [show r152.margin = ⟨590367,0,-202350,-148545,-228563,319500,11105,-43061,40600621153⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r152.floorRow = ⟨87,0,0,21,-6,-1,4,-14,-1094630⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r152.lossRow = ⟨0,0,0,-150,0,0,-348,0,28845900⟩ by
-        decide +kernel,
-      show r152.ceilingRow = ⟨-87,0,0,-21,6,0,-4,14,67332175⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-def r153 : Round := ⟨⟨105,25,71,0,26,21,7,26,15⟩,false,147,87,25,74,25676,2431,142090,2250,126475,28857,1906716,⟨681232,889282,1781112,1648188,1288431,1710165⟩⟩
-theorem sound153 : r153.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r153.by_tests (by decide +kernel)
-theorem miss153 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨603843,0,-208050,-152909,-235119,328500,11361,-44241,41749648344⟩ v ∨
-    Row.Holds ⟨87,0,0,21,-6,-1,5,-14,-1095079⟩ v ∨
-    Row.Holds ⟨0,0,0,-150,0,0,-780,0,50064300⟩ v ∨
-    Row.Holds ⟨-87,0,0,-21,6,0,-5,14,67332624⟩ v := by
-  have hh := r153.omitted v hc h sound153 rfl
-  unfold Conflict at hh
-  rw [show r153.margin = ⟨603843,0,-208050,-152909,-235119,328500,11361,-44241,41749648344⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r153.floorRow = ⟨87,0,0,21,-6,-1,5,-14,-1095079⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r153.lossRow = ⟨0,0,0,-150,0,0,-780,0,50064300⟩ by
-        decide +kernel,
-      show r153.ceilingRow = ⟨-87,0,0,-21,6,0,-5,14,67332624⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-def r154 : Round := ⟨⟨105,25,71,0,26,21,10,26,15⟩,false,150,87,23,97,20894,2431,142090,2250,126475,29400,1943850,⟨694225,906550,1814883,1680132,1403805,1743768⟩⟩
-theorem sound154 : r154.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r154.by_tests (by decide +kernel)
-theorem miss154 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨613950,0,-212325,-156182,-240036,335250,12249,-47073,42604840125⟩ v ∨
-    Row.Holds ⟨87,0,0,21,-6,-1,5,-11,-1095625⟩ v ∨
-    Row.Holds ⟨0,0,0,-196,0,0,-720,0,49137984⟩ v ∨
-    Row.Holds ⟨-87,0,0,-21,6,0,-5,11,67333170⟩ v := by
-  have hh := r154.omitted v hc h sound154 rfl
-  unfold Conflict at hh
-  rw [show r154.margin = ⟨613950,0,-212325,-156182,-240036,335250,12249,-47073,42604840125⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r154.floorRow = ⟨87,0,0,21,-6,-1,5,-11,-1095625⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r154.lossRow = ⟨0,0,0,-196,0,0,-720,0,49137984⟩ by
-        decide +kernel,
-      show r154.ceilingRow = ⟨-87,0,0,-21,6,0,-5,11,67333170⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-def r155 : Round := ⟨⟨105,25,71,0,26,21,10,26,15⟩,false,143,87,6,68,32053,2431,142090,2250,126475,28133,1857204,⟨663908,866258,1736084,1605596,1340973,1665361⟩⟩
-theorem sound155 : r155.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r155.by_tests (by decide +kernel)
-theorem miss155 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨590367,0,-202350,-148545,-228563,319500,10177,-44840,40606275886⟩ v ∨
-    Row.Holds ⟨87,0,0,21,-6,-1,5,-11,-1094429⟩ v ∨
-    Row.Holds ⟨0,0,0,-138,0,0,-210,0,15480633⟩ v ∨
-    Row.Holds ⟨-87,0,0,-21,6,0,-5,11,67331974⟩ v := by
-  have hh := r155.omitted v hc h sound155 rfl
-  unfold Conflict at hh
-  rw [show r155.margin = ⟨590367,0,-202350,-148545,-228563,319500,10177,-44840,40606275886⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r155.floorRow = ⟨87,0,0,21,-6,-1,5,-11,-1094429⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r155.lossRow = ⟨0,0,0,-138,0,0,-210,0,15480633⟩ by
-        decide +kernel,
-      show r155.ceilingRow = ⟨-87,0,0,-21,6,0,-5,11,67331974⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-def r156 : Round := ⟨⟨118,29,107,9,28,25,8,28,13⟩,false,126,102,28,62,18289,3135,206570,2929,186441,28885,2271465,⟨913240,997955,1741960,1891236,1670405,1320305⟩⟩
-theorem sound156 : r156.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r156.by_tests (by decide +kernel)
-theorem miss156 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨674805,0,-84715,88809,-35654,106160,-24034,-10249,10847126405⟩ v ∨
-    Row.Holds ⟨102,0,0,34,-21,-10,-6,-8,-1093472⟩ v ∨
-    Row.Holds ⟨0,0,0,-126,0,0,-928,0,33410349⟩ v ∨
-    Row.Holds ⟨-102,0,0,-34,21,9,6,8,65627094⟩ v := by
-  have hh := r156.omitted v hc h sound156 rfl
-  unfold Conflict at hh
-  rw [show r156.margin = ⟨674805,0,-84715,88809,-35654,106160,-24034,-10249,10847126405⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r156.floorRow = ⟨102,0,0,34,-21,-10,-6,-8,-1093472⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r156.lossRow = ⟨0,0,0,-126,0,0,-928,0,33410349⟩ by
-        decide +kernel,
-      show r156.ceilingRow = ⟨-102,0,0,-34,21,9,6,8,65627094⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-def r157 : Round := ⟨⟨105,25,71,0,27,21,8,27,15⟩,false,146,87,20,74,27270,2431,142090,2250,126475,28676,1894338,⟨676901,883526,1799638,1637540,1308980,1698964⟩⟩
-theorem sound157 : r157.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r157.by_tests (by decide +kernel)
-theorem miss157 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨600474,0,-206625,-151818,-233480,326250,9958,-44228,41460265953⟩ v ∨
-    Row.Holds ⟨87,0,0,21,-6,-1,6,-13,-1095043⟩ v ∨
-    Row.Holds ⟨0,0,0,-150,0,0,-651,0,42947100⟩ v ∨
-    Row.Holds ⟨-87,0,0,-21,6,0,-6,13,67332588⟩ v := by
-  have hh := r157.omitted v hc h sound157 rfl
-  unfold Conflict at hh
-  rw [show r157.margin = ⟨600474,0,-206625,-151818,-233480,326250,9958,-44228,41460265953⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r157.floorRow = ⟨87,0,0,21,-6,-1,6,-13,-1095043⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r157.lossRow = ⟨0,0,0,-150,0,0,-651,0,42947100⟩ by
-        decide +kernel,
-      show r157.ceilingRow = ⟨-87,0,0,-21,6,0,-6,13,67332588⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-def r158 : Round := ⟨⟨110,26,75,0,23,21,7,23,20⟩,false,139,10,9,36,25087,2646,161910,2457,144846,28728,131067,⟨719226,936300,1746867,1700317,1343354,1914139⟩⟩
-theorem sound158 : r158.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r158.by_tests (by decide +kernel)
-theorem miss158 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨156213,0,-217074,-160729,-242550,339066,10906,-45229,43811844038⟩ v ∨
-    Row.Holds ⟨10,0,0,21,-1,-1,2,-14,-1035095⟩ v ∨
-    Row.Holds ⟨0,0,0,-74,0,0,-270,0,9281450⟩ v ∨
-    Row.Holds ⟨-10,0,0,-21,1,0,-2,14,66617285⟩ v := by
-  have hh := r158.omitted v hc h sound158 rfl
-  unfold Conflict at hh
-  rw [show r158.margin = ⟨156213,0,-217074,-160729,-242550,339066,10906,-45229,43811844038⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r158.floorRow = ⟨10,0,0,21,-1,-1,2,-14,-1035095⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r158.lossRow = ⟨0,0,0,-74,0,0,-270,0,9281450⟩ by
-        decide +kernel,
-      show r158.ceilingRow = ⟨-10,0,0,-21,1,0,-2,14,66617285⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-def r159 : Round := ⟨⟨108,26,73,0,22,24,9,22,19⟩,false,138,24,30,21,29672,2592,155997,2405,139360,28211,369780,⟨683568,891945,1654311,1723892,1343841,1814424⟩⟩
-theorem sound159 : r159.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r159.by_tests (by decide +kernel)
-theorem miss159 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨307284,0,-208377,-154883,-231587,329485,13159,-43114,41823834010⟩ v ∨
-    Row.Holds ⟨24,0,0,24,-5,-1,-2,-15,-1130000⟩ v ∨
-    Row.Holds ⟨0,0,0,-44,0,0,-806,0,20234940⟩ v ∨
-    Row.Holds ⟨-24,0,0,-24,5,0,2,15,66974332⟩ v := by
-  have hh := r159.omitted v hc h sound159 rfl
-  unfold Conflict at hh
-  rw [show r159.margin = ⟨307284,0,-208377,-154883,-231587,329485,13159,-43114,41823834010⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r159.floorRow = ⟨24,0,0,24,-5,-1,-2,-15,-1130000⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r159.lossRow = ⟨0,0,0,-44,0,0,-806,0,20234940⟩ by
-        decide +kernel,
-      show r159.ceilingRow = ⟨-24,0,0,-24,5,0,2,15,66974332⟩ by
+      show r60.ceilingRow = ⟨-48,0,0,-18,-25,1,4,4,63577864⟩ by
         simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
   exact hh
 end Round

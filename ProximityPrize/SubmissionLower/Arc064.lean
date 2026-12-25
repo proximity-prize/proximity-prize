@@ -65,7 +65,7 @@ theorem test_ready {b u : ℕ} (hg : garden b u) (hu : 5 ≤ u) : boostI b u = t
     interval_cases b <;> decide +kernel
 
 theorem reduce_pairs {b u : ℕ} (hg : garden b u) (hu : 5 ≤ u) :
-    narrow b u ∨ Contact.GridCertificate 131950 b u (boostPrice b u) := by
+    narrow b u ∨ Contact.GridCertificate 131944 b u (boostPrice b u) := by
   by_cases hn : narrow b u
   · exact Or.inl hn
   right
@@ -146,7 +146,7 @@ theorem improve (src : Source ρ fam R E)
   obtain ⟨hg',hk⟩ := hG.focus q src.seed checked hd
   exact hg'.reject q src.seed (stopped halt (hg'.possible src.seed hk))
 
-theorem focused (ρ : K →+* k) (fam : Family) (hcount : 245500000000000000 = fam.labels.card) :
+theorem focused (ρ : K →+* k) (fam : Family) (hcount : 245350000000000000 = fam.labels.card) :
     ∃ R H, Source ρ fam R E ∧ First fam (fieldJet E ρ fam) R H ∧
       ((narrow H.totalDegree (Raw.index H) ∧ Rich fam (fieldJet E ρ fam) R H (boostPrice H.totalDegree (Raw.index H))) ∨
        crest H.totalDegree (Raw.index H)) := by

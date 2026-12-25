@@ -412,8 +412,8 @@ structure Rate where
   x : ℕ
 def Rate.wt (r : Rate) (d : ℕ) := r.x*r.x + 2*r.x - d*d
 structure Rate.Valid (r : Rate) (d : ℕ) : Prop where
-  degree : d ≤ 20813
-  upper : r.x ≤ 41626
+  degree : d ≤ 20820
+  upper : r.x ≤ 41640
   charges : (r.x+d+2)*1000000 + r.wt d ≤ 65000000000
 end Dew71
 end
@@ -703,7 +703,7 @@ variable (h : Reconstruction φ b ι u M d n x)
 theorem pair_deg :
     h.A.natDegree = h.pair.A.natDegree ∧ h.B.natDegree = h.pair.B.natDegree :=
   ⟨back_degree _ _ h.normalizer _,back_degree _ _ h.normalizer _⟩
-theorem fit (hx : x ≤ 41626) : Fit (94756+2*f.gap) (178450+f.gap+41626) h.num h.den := by
+theorem fit (hx : x ≤ 2*f.gap) : Fit (94736+2*f.gap) (178440+f.gap+2*f.gap) h.num h.den := by
   let g := b.lift ((baseMap φ).comp ι)
   apply g.fitL.combine g.fitR h.A h.B
   · change b.a + h.A.natDegree ≤ _
@@ -719,7 +719,7 @@ theorem fit (hx : x ≤ 41626) : Fit (94756+2*f.gap) (178450+f.gap+41626) h.num 
     have := h.upper
     omega
 theorem physical (hc : ∀ a,d (ι a) = 0) (hu : d u = 1)
-    (hf : ∀ i, nodeAt ι u i ≠ 0) (hn : 0 < n) (hx : x ≤ 41626) :
+    (hf : ∀ i, nodeAt ι u i ≠ 0) (hn : 0 < n) (hx : x ≤ 2*f.gap) :
     Physical h.deriv (baseMap φ u) (φ (MvPolynomial.X M.value)) h.num h.den := by
   obtain ⟨ha,hb⟩ := h.constants hc hu
   have hq := h.unit hf hn
@@ -1203,7 +1203,7 @@ theorem Reconstruction.old (h : Reconstruction φ b ι (ν Polynomial.X)
     (scalarMotion d R) d n s) (he : NaturalDeriv k d)
     (hc : ∀ c : k,baseMap φ (lifted E c) = algebraMap k F c)
     (hc' : ∀ a,d (ι a) = 0) (hf : ∀ i,nodeAt ι (ν Polynomial.X) i ≠ 0)
-    (hn : 0 < n) (hs : s ≤ 41626) :
+    (hn : 0 < n) (hs : s ≤ 2*f.gap) :
     OldPoint k φ h.deriv h.num h.den := by
   refine ⟨h.physical hc' he.var hf hn hs,hc,?_,h.orbit.lower⟩
   intro c

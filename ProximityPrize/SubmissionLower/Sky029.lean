@@ -25,21 +25,21 @@ open scoped Classical
 variable {h i m a b : ℕ} {U : Submodule L Source2} {P : Source2}
 variable {g : Decoders} {t : Finset K} {w z : K} {d : Fin 5 →₀ ℕ}
 open Module
-def limits : Fin 2 → ℕ := ![352000,24750]
+def limits : Fin 2 → ℕ := ![1408003,99003]
 def marks5 (g : Decoders) (w : K) (t : Finset K) := point g w '' (t : Set K)
 structure Scale (h a b : ℕ) : Prop where
-  low : 880 ≤ h
-  high : h ≤ 5310
+  low : 874 ≤ h
+  high : h ≤ 5304
   pos : 0 < b
   heavy : b < a
-  cover : b*(47381+h) ≤ 3*h*a
-theorem scale_first (lo : 880 ≤ h) (hi : h ≤ 5310) : Scale h 1207 66 :=
+  cover : b*(47371+h) ≤ 3*h*a
+theorem scale_first (lo : 874 ≤ h) (hi : h ≤ 5304) : Scale h 1841 100 :=
   ⟨lo,hi,by decide,by decide,by omega⟩
-theorem scale_second (lo : 1237 ≤ h) (hi : h ≤ 5310) : Scale h 404 27 :=
+theorem scale_second (lo : 1258 ≤ h) (hi : h ≤ 5304) : Scale h 404 27 :=
   ⟨by omega,hi,by decide,by decide,by omega⟩
 def weights (h a b : ℕ) := loadWeights (3*h*a) (3*h*b)
 theorem Scale.dominates (s : Scale h a b) (j : Fin 5) :
-    b * loadWeights (47381+h) (3*h) j ≤ weights h a b j := by
+    b * loadWeights (47371+h) (3*h) j ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> first | exact s.cover | exact (mul_comm _ _).le
 theorem Scale.le (s : Scale h a b) (j : Fin 5) : 3*h*b ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> exact Nat.mul_le_mul_left _ s.heavy.le
@@ -110,8 +110,8 @@ abbrev full (r : Scale h a b) (g : Decoders) (w : K) (t : Finset K) (i : ℕ) :=
   sections slots limits (marks5 g w t) (weights h a b) (b*(i+1))
 theorem Supply.bound_at (s : Supply g w t h U) (r : Scale h a b) (hi : i < horizon h) :
     levelRank U h i ≤ 6 * (finrank Ω (full r g w t i):ℚ) /
-      (179983597752 * ∏ j, ((limits j:ℚ)+1)) := by
-  have hx : (179983597752 * ∏ j, ((limits j:ℚ)+1)) = (denominator:ℚ) := by
+      (11518950256128 * ∏ j, ((limits j:ℚ)+1)) := by
+  have hx : (11518950256128 * ∏ j, ((limits j:ℚ)+1)) = (denominator:ℚ) := by
     norm_num [limits,Fin.prod_univ_two,denominator]
   rw [hx,levelRank]
   apply div_le_div_of_nonneg_right _ (by positivity)

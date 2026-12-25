@@ -126,7 +126,7 @@ inductive Linked (P : Phase) (z : Entry) : Prop where
       (hb : ∀ x ≥ z.G, Price z (P.lowRate x) (val ρ) (val top))
       (hq : ∀ x ≥ z.G, P.Projected z (fun _ => lowDegree x))
 inductive Local (P : Phase) (D : Catalog) (z : Entry) : Prop where
-  | free (ht : z.t = val 6200000) (hf : z.family = .base) (hq : P.Plain z)
+  | free (ht : z.t = val 6000000) (hf : z.family = .base) (hq : P.Plain z)
   | small (hc : Small P z) (hq : P.Plain z)
   | axis (hc : Charged P z) (ha : D.Contains P z)
   | linked (hc : Charged P z) (hg : val 15000000 ≤ z.G) (hl : Linked P z)
@@ -256,11 +256,11 @@ theorem sheet_count (C : Ideal R) (hd : dim C ≤ 2) (N : ℚ) :
 theorem surfaceLoss_nn (hd : dim C ≤ 2) : 0 ≤ surfaceLoss C :=
   add_nonneg (surfaceN_nn hd) (mul_nonneg (by norm_num) (surfaceJ_nn hd))
 theorem p_eq : (p7000:ℚ) = Census.p := by norm_num [p7000,Census.p]
-theorem price_ceiling (hL : P.L ≤ 72738) (hd : D ≤ 3252) :
+theorem price_ceiling (hL : P.L ≤ 72739) (hd : D ≤ 3252) :
     D ≤ 800000*reciprocal (P.L*D) := by
-  have hl : (P.L:ℚ) ≤ 72738 := by exact_mod_cast hL
+  have hl : (P.L:ℚ) ≤ 72739 := by exact_mod_cast hL
   have hx := mul_le_mul_of_nonneg_left hd (Nat.cast_nonneg P.L)
-  have hr := reciprocal_anti (v:=72738*3252) (by linarith only [hl,hx] : P.L*D ≤ _)
+  have hr := reciprocal_anti (v:=72739*3252) (by linarith only [hl,hx] : P.L*D ≤ _)
   apply hd.trans
   apply le_trans _ (mul_le_mul_of_nonneg_left hr (by norm_num : (0:ℚ) ≤ 800000))
   norm_num [reciprocal]
@@ -272,7 +272,7 @@ theorem sheet_after {M : ℚ} (hd : dim C ≤ 2) (hx : 0 ≤ x) (hM : 0 ≤ M)
   rw [mul_max_of_nonneg _ _ hx,mul_zero,max_mul_of_nonneg _ _ scale_pos.le,zero_mul,
     ← mul_div_assoc,div_mul_cancel₀ _ scale_pos.ne']
   exact max_le hM (by linarith only [h])
-theorem sheet_span (hd : dim C ≤ 2) (hL : P.L ≤ 72738) (hD : 0 ≤ D) (hu : D ≤ 3252)
+theorem sheet_span (hd : dim C ≤ 2) (hL : P.L ≤ 72739) (hD : 0 ≤ D) (hu : D ≤ 3252)
     (h : reciprocal (P.L*D)*N ≤ D*(p7000*surfaceH C+surfaceJ C)+reciprocal (P.L*D)*surfaceN C) :
     (surfaceSheet C hd N).Span P D := by
   apply sheet_after hd (reciprocal_nn _) (mul_nonneg (mul_nonneg hD p_pos.le) (surfaceH_nn hd))
@@ -283,7 +283,7 @@ variable {E₀ : Type} [Field E₀] [Algebra Ω E₀] [Algebra (Generic 2) E₀]
 variable [IsScalarTower Ω (Generic 2) E₀] {f₀ : R →ₐ[Ω] E₀}
 theorem Fibre2.samples (hf₀ : Fibre2 C f₀) (hC : C.IsPrime) (hd : dim C = 2)
     (hi : seedIdeal C = ⊥) (hz : span (Generic 2) (f₀ '' (frame d w : Set R)) = ⊤)
-    (h₁ : 1 ≤ d) (hD : (d:ℚ) ≤ D) (hw : 11003*(w:ℚ) ≤ 3612*D)
+    (h₁ : 1 ≤ d) (hD : (d:ℚ) ≤ D) (hw : 44012*(w:ℚ) ≤ 14448*D)
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t) :
     reciprocal (P.L*(101/100*D))*Γ.card ≤ (101/100*D)*(p7000*surfaceH C+surfaceJ C)+
@@ -449,20 +449,20 @@ section
 namespace Iris71.Dual
 open Census
 theorem reciprocal_tangent {x : ℚ} (hx : 0 ≤ x) :
-    (1-151/100*x/274860000)/(891/100) ≤ reciprocal x := by
+    (1-126/100*x/274860000)/(891/100) ≤ reciprocal x := by
   let e := max 0 (1-x/274860000)
   have he : 0 ≤ e := le_max_left _ _
-  have hv : 1-151/100*x/274860000 ≤ 151/100*e-51/100 := by
+  have hv : 1-126/100*x/274860000 ≤ 126/100*e-26/100 := by
     linarith only [show 1-x/274860000 ≤ e from le_max_right _ _]
   apply le_min
   · linarith only [hx]
   apply le_trans (div_le_div_of_nonneg_right hv (by norm_num : (0:ℚ) ≤ 891/100))
   change _ ≤ e^2/(4001/1000*(1+e))
   rw [div_le_div_iff₀ (by norm_num) (by positivity)]
-  linarith only [sq_nonneg (e-7/10),sq_nonneg e]
+  linarith only [sq_nonneg (e-13/25),sq_nonneg e]
 def Phase.Tangent (P : Phase) : Prop :=
   ∀ d : ℚ, 0 ≤ d → (52152-val P.loss*d)*val 101000000*p ≤
-    (1-151/100*(P.L*(val 101000000*d))/274860000)/(891/100)*scale
+    (1-126/100*(P.L*(val 101000000*d))/274860000)/(891/100)*scale
 theorem tangent_first : first.Tangent := by
   intro d hd
   norm_num [first,val,Certificate.rat,unit,p,scale]
@@ -695,7 +695,7 @@ theorem Slope.large_fee (h : Slope θ) (hxy : y ≤ x) (hy : 1 ≤ y)
   · have h₁ := h.fee_mono hb hy
     unfold fee at *
     linarith only [h₁,h.lo]
-theorem Slope.actual : Slope (3612/11003) := by constructor <;> norm_num
+theorem Slope.actual : Slope (14448/44012) := by constructor <;> norm_num
 end Iris71.Plane
 end
 
@@ -1057,7 +1057,7 @@ theorem away_cost (hg : 1 ≤ g) (hu : awayDegree g ≤ 3252) (hh : g/2 ≤ h)
   linarith only [mul_le_mul_of_nonneg_left hc hx,
     mul_le_mul_of_nonneg_right (away_slope hg hu hx hd) hH,mul_le_mul_of_nonneg_right h₂ hn]
 theorem away_scalar (hg : 1 ≤ g) (hu : awayDegree g ≤ 3252)
-    (hL : P.L ≤ 72738) (hH : 0 ≤ H) (hn : 0 ≤ N)
+    (hL : P.L ≤ 72739) (hH : 0 ≤ H) (hn : 0 ≤ N)
     (hx : 0 ≤ x) (hd : x*awayDegree g ≤ reciprocal (P.L*awayDegree g))
     (hc : reciprocal (P.L*awayDegree g)*N ≤ awayDegree g*H) :
     x*N ≤ awayRate x*H := by

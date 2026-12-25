@@ -84,9 +84,9 @@ theorem scale_pos : 0 < (scale12:ℚ) := by norm_num [scale12]
 theorem capL_pos (hi : ℕ) : 0 < rat scale12 (capL hi) :=
   div_pos (by unfold capL; positivity) scale_pos
 theorem capL_bound (hh : h ≤ hi) :
-    (36315+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
+    (36335+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
   have hp : 0 < 129*p7000 := by decide
-  have hn : (36315+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
+  have hn : (36335+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
     (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.add_le_add_left hh _))).trans
       (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
@@ -96,10 +96,10 @@ theorem capL_bound (hh : h ≤ hi) :
   field_simp
   norm_num [p7000]
   linarith only [ht]
-theorem capE_bound (hl : 880 ≤ lo) (hm : lo ≤ h) :
-    (47381+h:ℚ) ≤ rat scale12 (capE lo) * (3*h) := by
+theorem capE_bound (hl : 874 ≤ lo) (hm : lo ≤ h) :
+    (47371+h:ℚ) ≤ rat scale12 (capE lo) * (3*h) := by
   have hp : 0 < 3*lo := by omega
-  have hn : (47381+lo)*scale12 ≤ (3*lo)*capE lo := (Nat.lt_mul_div_succ _ hp).le
+  have hn : (47371+lo)*scale12 ≤ (3*lo)*capE lo := (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
   push_cast at ht
   have hs := scale_pos
@@ -129,18 +129,20 @@ theorem Cue.as_fit (hb : u.basic r lo hi = true) (hc : u.cubic hi = true)
     (hx : Covered r a b) (hl : lo ≤ h) (hh : h ≤ hi) :
     Fits (u.tangent lo hi) (u.box r a b) h := by
   obtain ⟨hlo,_,_,_,ha,hb,hA,hB,hu,_,hf,hs⟩ := of_decide_eq_true hb
-  obtain ⟨hp,hsq,hline,hbase⟩ := of_decide_eq_true hc
+  obtain ⟨hp,hsq,hline,hbase,hdisc,hpole⟩ := of_decide_eq_true hc
   obtain ⟨ha',ha'',hb',hb''⟩ := hx
   have hd := scale_pos
   have hm := Nat.cast_le (α:=ℚ) |>.mpr hp
   have h₂ := Nat.cast_le (α:=ℚ) |>.mpr hsq
   have h₁ := Nat.cast_le (α:=ℚ) |>.mpr hline
   have h₀ := Nat.cast_le (α:=ℚ) |>.mpr hbase
-  simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,Nat.cast_sub hp] at hm h₂ h₁ h₀
+  have hdisc' := Nat.cast_le (α:=ℚ) |>.mpr hdisc
+  have hpole' := Nat.cast_le (α:=ℚ) |>.mpr hpole
+  simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,Nat.cast_sub hp] at hm h₂ h₁ h₀ hdisc' hpole'
   refine ⟨ha.trans_le ha',hb.trans_le hb',hA,hB,
     (Nat.mul_le_mul_right _ ha'').trans_lt hf,(Nat.mul_le_mul_right _ hb'').trans_lt hs,
     capL_pos hi,capL_bound hh,capE_bound hlo hl,rat_nonneg ..,?_,rat_nonneg ..,rat_nonneg ..,
-    ?_,?_,?_,?_⟩
+    ?_,?_,?_,?_,?_,?_⟩
   · exact div_pos (by exact_mod_cast hu : (0:ℚ) < u.β) hd
   · dsimp only [Cue.tangent,rat]
     field_simp
@@ -153,9 +155,17 @@ theorem Cue.as_fit (hb : u.basic r lo hi = true) (hc : u.cubic hi = true)
   · dsimp only [Cue.tangent,rat]
     field_simp
     linarith only [h₁]
-  dsimp only [Cue.tangent,rat]
-  field_simp
-  linarith only [h₀]
+  · dsimp only [Cue.tangent,rat]
+    field_simp
+    linarith only [h₀]
+  · dsimp only [Cue.tangent,rat]
+    field_simp
+    linarith only [hdisc']
+  · dsimp only [Cue.tangent,rat]
+    have hpp : 0 < (p7000:ℚ) := by norm_num [p7000]
+    field_simp
+    rw [show (p7000:ℚ) = 2130706433 by norm_num [p7000]]
+    linarith only [hpole']
 end Iris71.Geo.Radial
 end
 end
@@ -180,10 +190,13 @@ theorem scaled_fee {S L d k m n : ℕ} (h : L*d < S)
   have hl : (L:ℚ)*d < S := by exact_mod_cast h
   have hv := sub_pos.mpr hl
   have hr : 1-rat S L*d = (S-L*(d:ℚ))/S := by unfold rat;field_simp
-  have hc : cost (rat S L*d)*(S-L*(d:ℚ))^2 = 4*(S:ℚ)^2+5*S*(S-L*(d:ℚ)) := by
-    unfold cost
-    rw [hr]
-    field_simp
+  have hc : cost (rat S L*d)*(S-L*(d:ℚ))^2 ≤ 4*(S:ℚ)^2+5*S*(S-L*(d:ℚ)) := by
+    have hi : 0 ≤ rat S L*d := mul_nonneg (rat_nonneg ..) (Nat.cast_nonneg _)
+    have hj : rat S L*d < 1 := sub_pos.mp (hr.symm ▸ (div_pos hv hs))
+    have hk := cost_legacy hi hj
+    rw [hr] at hk
+    field_simp at hk
+    linarith only [hk]
   have ht' := Nat.cast_le (α:=ℚ) |>.mpr ht
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_sub h.le,Nat.cast_ofNat] at ht'
   have hn : Dual.val n*Census.scale = (n:ℚ)*10000000 := by
@@ -193,7 +206,8 @@ theorem scaled_fee {S L d k m n : ℕ} (h : L*d < S)
   refine ⟨sub_pos.mp (hr.symm ▸ (div_pos hv hs)),?_⟩
   rw [hn]
   apply le_of_mul_le_mul_right _ (sq_pos_of_pos hv)
-  linarith only [ht',congrArg (fun x : ℚ => x*d*k) hc]
+  linarith only [ht',mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right hc (Nat.cast_nonneg (α:=ℚ) d)) (Nat.cast_nonneg (α:=ℚ) k)]
 end Iris71.Geo.Radial
 end
 end
@@ -217,7 +231,7 @@ theorem coherent (h : u.pre r lo hi = true) : Coherent u r lo hi := by
   intro a b h h₁ h₂ h₃
   have fit := Cue.as_fit hd hc h₁ h₂ h₃
   obtain ⟨_,ha',_,hb'⟩ := h₁
-  have hU : u.A ≤ r.y*u.A+3608+(2*r.y-1)*1804 :=
+  have hU : u.A ≤ r.y*u.A+14444+(2*r.y-1)*7222 :=
     (Nat.le_mul_of_pos_left _ hy).trans (by omega)
   refine ⟨fit,(Nat.mul_le_mul_left a hU).trans_lt fit.first,
     (Nat.mul_le_mul_left _ ha').trans_lt hs,?_⟩

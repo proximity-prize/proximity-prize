@@ -576,12 +576,12 @@ def drift (b u l : ℕ) := l*billRate b u
 
 structure Offer (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 879*k<y
-  cap : y≤879*l
+  above : 873*k<y
+  cap : y≤873*l
   gain : Cut (cash b u) (both b u a w l) (drift b u l)
-    (879*both b u a w l*47379) (k+1) (y-879*k) y
+    (873*both b u a w l*47369) (k+1) (y-873*k) y
   bend : Cut (cash b u) (both b u a w l) (drift b u l)
-    (879*both b u a w l*hazard u) (k+1) (y-879*k) e
+    (873*both b u a w l*hazard u) (k+1) (y-873*k) e
 
 theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : Offer b u a w l e x y) (h₁ : Offer b u a w l e x' y') :
@@ -596,7 +596,7 @@ theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
   have hS : blend θ (x+1) (x'+1)=blend θ x x'+1 := by unfold blend;ring
-  have hD : blend θ (y-879*x) (y'-879*x') = blend θ y y'-879*blend θ x x' := by unfold blend;ring
+  have hD : blend θ (y-873*x) (y'-873*x') = blend θ y y'-873*blend θ x x' := by unfold blend;ring
   constructor
   · exact (blend.self θ 0).symm.le.trans (blend.mono h h' hx hx')
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
@@ -629,9 +629,9 @@ variable {μ τ κ y : ℚ}
 def nodeTest (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
-  decide (879*k<y ∧ y≤879*l) &&
-    cutTest (cash b u) m n (879*m*47379) (k+1) (y-879*k) y &&
-    cutTest (cash b u) m n (879*m*hazard u) (k+1) (y-879*k) e
+  decide (873*k<y ∧ y≤873*l) &&
+    cutTest (cash b u) m n (873*m*47369) (k+1) (y-873*k) y &&
+    cutTest (cash b u) m n (873*m*hazard u) (k+1) (y-873*k) e
 
 theorem node_sound (he : 0<e) (h : nodeTest b u a w l e k j=true) :
     Offer b u a w l e k j := by
@@ -647,13 +647,13 @@ def Slash (c m n k : ℕ) (μ τ : ℚ) :=
   (m:ℚ)/((k+1:ℚ)*(k+1))+n/(k+1:ℚ)+m/(μ*τ*(τ-k))<c
 
 theorem slash (hp : 0<y) (he : 0<e)
-    (hc : Cut c m n (879*m*47379) (k+1:ℚ) (y-879*k) y)
-    (hd : Cut c m n (879*m*t) (k+1:ℚ) (y-879*k) e) :
-    Slash c m n k (879/max 47379 ((t:ℚ)*y/e)) (y/879) := by
+    (hc : Cut c m n (873*m*47369) (k+1:ℚ) (y-873*k) y)
+    (hd : Cut c m n (873*m*t) (k+1:ℚ) (y-873*k) e) :
+    Slash c m n k (873/max 47369 ((t:ℚ)*y/e)) (y/873) := by
   unfold Cut at hc hd
   unfold Slash
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/879-k=(y-879*k)/879 := by ring
+  have hR : y/873-k=(y-873*k)/873 := by ring
   rw [hR,max_def]
   split
   · rename_i h
@@ -663,27 +663,27 @@ theorem slash (hp : 0<y) (he : 0<e)
       rw [h',zero_mul,zero_div] at hq
       exact hq.false
     refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hd
-    by_cases hz : y-879*k=0
+    by_cases hz : y-873*k=0
     · simp [hz]
     · push_cast
       field_simp
   · refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hc
-    by_cases hz : y-879*k=0
+    by_cases hz : y-873*k=0
     · simp [hz]
     · push_cast
       field_simp
 
 theorem Offer.slope (he : 0<e) (h : Offer b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47379≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 879=κ*μ ∧
+    ∃ κ μ τ : ℚ,47369≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 873=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash (cash b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47379 ((hazard u:ℚ)*y/e)
-  have hk : 47379≤κ := le_max_left ..
+  let κ : ℚ := max 47369 ((hazard u:ℚ)*y/e)
+  have hk : 47369≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,879/κ,y/879,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,873/κ,y/873,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -1104,8 +1104,8 @@ theorem reject (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Page b u₁ a w l e c)
     (hs : Suitable b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤879) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47379*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤873) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47369*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -1118,7 +1118,7 @@ theorem reject (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
   have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47379:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47369:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i j h₅ h₆
 

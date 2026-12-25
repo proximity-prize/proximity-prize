@@ -12,9 +12,9 @@ local notation "embedK" => algebraMap K baseK
 
 
 set_option maxHeartbeats 1500000 in
-theorem through879 : GoalPacket7101.Exclude 1 879 := by
+theorem through873 : GoalPacket7101.Exclude 1 873 := by
   intro r g t B V F a w h hn hm lo hi
-  have hd : 131071+B.natDegree-a≤131950 := by omega
+  have hd : 131071+B.natDegree-a≤131944 := by omega
   let fam : Family := ⟨r,g,t,by rw [← hn];decide,hm,fun {_} hz => (h.degree _ hz).trans hd,h.inj⟩
   let k := AlgebraicClosure K
   let ρ := algebraMap K k
@@ -26,8 +26,7 @@ theorem through879 : GoalPacket7101.Exclude 1 879 := by
     (IsFractionRing.injective ..)
   obtain ⟨D,hD,τ⟩ := Swell.exact_trace (fam:=fam) ρ h lo (by omega)
 
-  have ht : Contact.Fits fam 131950 := fun z hz => (h.degree z hz).trans (by omega)
-  obtain ⟨R,H,src,h',pick,hh⟩ := Inlet.short_branch (E:=E) ρ fam hn ht
+  obtain ⟨R,H,src,h',pick,hh⟩ := Inlet.short_branch (E:=E) ρ fam hn
   exact τ.halt src hh (Swell.bounds hh.band).2.2.2.1
 end Aster71
 end

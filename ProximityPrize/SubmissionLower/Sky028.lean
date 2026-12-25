@@ -192,11 +192,11 @@ open Module Finset
 variable {h i j : ℕ} {U : Submodule L Source2}
 instance finite_layer (U : Submodule L Source2) (h i : ℕ) : Module.Finite L (layer U h i) := by
   unfold layer
-  have hf : Module.Finite L (TriWeightedAmbient 11000 3608 3608 (3608/2) 352000
-    24750 (131071+h) (horizon h - i)) := (triWeightedAmbient_finite_and_finrank 11000 3608 3608 (3608/2) 352000
-    24750 (131071+h) (horizon h - i)).1
+  have hf : Module.Finite L (TriWeightedAmbient 44009 14444 14444 (14444/2) 1408003
+    99003 (131071+h) (horizon h - i)) := (triWeightedAmbient_finite_and_finrank 44009 14444 14444 (14444/2) 1408003
+    99003 (131071+h) (horizon h - i)).1
   exact Submodule.finiteDimensional_of_le (K:=L) (V:=Source2)
-    (S₂:=TriWeightedAmbient 11000 3608 3608 (3608/2) 352000 24750 (131071+h) (horizon h-i)) inf_le_left
+    (S₂:=TriWeightedAmbient 44009 14444 14444 (14444/2) 1408003 99003 (131071+h) (horizon h-i)) inf_le_left
 theorem layer_le (hij : i ≤ j) : layer U h j ≤ layer U h i := by
   exact inf_le_inf_right _ (down_amb (Nat.sub_le_sub_left hij _))
 theorem vanish (U : Submodule L Source2) (h : ℕ) : layer U h (horizon h) = ⊥ := by
@@ -248,7 +248,7 @@ theorem choose_layer (hi : i < horizon h) :
     ∃ f : Fin (drop U h i) → Source2, (∀ a, f a ∈ layer U h i) ∧
       LinearIndependent BaseField (fun a (j l : ℕ) => slice (f a) j l) := by
   let W := horizon h - (i+1)
-  let T := Amb 11000 3608 352000 24750 (131071+h)
+  let T := Amb 44009 14444 1408003 99003 (131071+h)
   have le : layer U h i ≤ T (W+1) := by
     rw [show W+1 = horizon h-i by unfold W; omega]
     exact inf_le_left
@@ -316,7 +316,7 @@ theorem raw_bound {D w A B k W n : ℕ} {f : Fin n → Source2}
     card_triSupportFinset] using li.fintype_card_le_finrank
 theorem drop_cap (hi : i < horizon h) : 6 * drop U h i ≤ denominator := by
   let W := horizon h - (i+1)
-  let T := Amb 11000 3608 352000 24750 (131071+h)
+  let T := Amb 44009 14444 1408003 99003 (131071+h)
   have le : layer U h i ≤ T (W+1) := by
     rw [show W+1 = horizon h-i by unfold W; omega]
     exact inf_le_left
@@ -328,7 +328,7 @@ theorem drop_cap (hi : i < horizon h) : 6 * drop U h i ≤ denominator := by
     · exact le_inf (layer_le (Nat.le_succ _)) inf_le_left
   rw [eq] at hn
   rw [show drop U h i = n by unfold drop; omega]
-  have he : triCount 11000 3608 3608 (3608/2) = 29964055925 := by
+  have he : triCount 44009 14444 14444 (14444/2) = 1919293566452 := by
     exact_mod_cast count
   rw [he] at li
   unfold denominator
@@ -354,19 +354,19 @@ open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K}
 variable {a h : ℕ} {w : K} {U : Submodule L Source2}
 structure Supply (g : Decoders) (w : K) (t : Finset K) (h : ℕ) (U : Submodule L Source2) : Prop where
-  lo : 880 ≤ h
-  hi : h ≤ 5310
+  lo : 874 ≤ h
+  hi : h ≤ 5304
   rank : mass h ≤ (finrank L (layer U h 0) : ℤ)
   contact : ∀ i < horizon h, ∀ P ∈ layer U h i, ∀ z ∈ t,
-    ∀ a b m : ℕ, (47381+h)*m + 3*h*(a+b) ≤ i →
+    ∀ a b m : ℕ, (47371+h)*m + 3*h*(a+b) ≤ i →
       OrderAt (specialize (mixed a b P) (z-w)) (liftPoly (g z)) (m+1)
 theorem obtain_supply (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178450 ≤ (marks r (g z)).card)
-    (lo : a+880 ≤ B.natDegree) (hi : B.natDegree ≤ a+5310) :
+    (agree : ∀ z ∈ t, 178440 ≤ (marks r (g z)).card)
+    (lo : a+874 ≤ B.natDegree) (hi : B.natDegree ≤ a+5304) :
     ∃ U, Supply g w t (B.natDegree-a) U := by
   let h := B.natDegree-a
-  have hlo : 880 ≤ h := by unfold h; omega
-  have hhi : h ≤ 5310 := by unfold h; omega
+  have hlo : 874 ≤ h := by unfold h; omega
+  have hhi : h ≤ 5304 := by unfold h; omega
   obtain ⟨Dpole,⟨Crt⟩,hnode,hres⟩ := Paired7101.charts c (c:=h) (Nat.sub_le _ _)
   let word : I → L := fun i => algebraMap K L (r i)
   refine ⟨allowed Crt word,hlo,hhi,layer_rank hlo hhi Crt word,?_⟩
@@ -382,7 +382,7 @@ theorem obtain_supply (c : Chord r g t B V F a w)
     dsimp only [liftPoly,nodeL,word]
     rw [Polynomial.eval_map_apply,he]
   obtain ⟨ha,⟨hp,h₀⟩,h₁⟩ := hP
-  apply two_order (τ:=47381+h) (a:=u) (b:=v) (v:=i) (r:=0) (l:=0) ha
+  apply two_order (τ:=47371+h) (a:=u) (b:=v) (v:=i) (r:=0) (l:=0) ha
     (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz) hit (hres z hz)
     hnode h₀ h₁ le_rfl le_rfl
   · omega
@@ -391,13 +391,13 @@ theorem obtain_supply (c : Chord r g t B V F a w)
 def levelRank (U : Submodule L Source2) (h i : ℕ) : ℚ :=
   6 * (drop U h i : ℚ) / denominator
 def Supply.layers (s : Supply g w t h U) (M : ℕ)
-    (hl : M*denominator*(3*h*11003) ≤ 100000000*6*finrank L (layer U h 0)) :
+    (hl : M*denominator*(3*h*44012) ≤ 100000000*6*finrank L (layer U h 0)) :
     Iris71.Layers (M/100000000 : ℚ) where
   n := horizon h
-  scale := (3*h*11003 : ℕ)
+  scale := (3*h*44012 : ℕ)
   R := levelRank U h
   pos := by
-    exact_mod_cast (show 0 < 3*h*11003 by have := s.lo; omega)
+    exact_mod_cast (show 0 < 3*h*44012 by have := s.lo; omega)
   lower := fun i _ => by unfold levelRank; positivity
   upper := by
     intro i hi
@@ -413,9 +413,9 @@ def Supply.layers (s : Supply g w t h U) (M : ℕ)
     have hq := (Nat.cast_le (α:=ℚ)).mpr hl
     push_cast at hq ⊢
     linarith only [hq]
-def Supply.first (s : Supply g w t h U) : Iris71.Layers (13084000/100000000 : ℚ) :=
-  s.layers 13084000 (level880 s.lo s.rank)
-def Supply.second (s : Supply g w t h U) (h' : 1237 ≤ h) :
+def Supply.first (s : Supply g w t h U) : Iris71.Layers (12978000/100000000 : ℚ) :=
+  s.layers 12978000 (level880 s.lo s.rank)
+def Supply.second (s : Supply g w t h U) (h' : 1258 ≤ h) :
     Iris71.Layers (14281000/100000000 : ℚ) :=
   s.layers 14281000 (level1080 h' s.rank)
 end Atlas71.Physical
@@ -751,12 +751,12 @@ theorem entry_independent {f : Fin n → Source2}
       MvPolynomial.coeff_smul,Polynomial.coeff_zero,Finsupp.zero_apply,AddMonoidAlgebra.coeff_zero] using h'
   · simp
 theorem entry_box (hp : P ∈ layer U h i) :
-    entry P ∈ boxSpace slots BaseField 11000 3608 ![352000,24750] := by
+    entry P ∈ boxSpace slots BaseField 44009 14444 ![1408003,99003] := by
   have hh := sourceToPoly5_caps (triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ hp.1)
   apply (mem_restrictSupport_iff _).mpr
   intro r hr
-  obtain ⟨hd,_,hw,ha,hb⟩ := box5 (d:=11000) (w:=3608) (t:=3608)
-    (u:=3608/2) (a:=352000) (b:=24750) hh hr
+  obtain ⟨hd,_,hw,ha,hb⟩ := box5 (d:=44009) (w:=14444) (t:=14444)
+    (u:=14444/2) (a:=1408003) (b:=99003) hh hr
   refine ⟨hd,hw,?_⟩
   intro j; fin_cases j
   · exact ha
@@ -881,23 +881,21 @@ theorem v_mixed (P : Source2) (a b : ℕ) :
   rw [label_v,Koala7054.Contact.mixed,Koala7054.Contact.mixed,Function.iterate_succ_apply']
 theorem Supply.tag_support (s : Supply g w t h U) (hi : i < horizon h) (hp : P ∈ layer U h i)
     (hz : z ∈ t) (ht : tailSize d = m)
-    (hm : (47381+h)*headSize d + 3*h*(m+a+b) ≤ i)
+    (hm : (47371+h)*headSize d + 3*h*(m+a+b) ≤ i)
     (hd : d ∈ (around (physicalPoint g w z) (entry (mixed a b P))).support) : False := by
-  have hx : i < p7000 := by
-    have := s.hi
-    unfold horizon at hi
-    change i < 2130706433; omega
-  have hh : 1 ≤ 3*h := by have := s.lo;omega
+  have hx : i < 3*p7000 := hi.trans (small_height s.hi)
+  have hh : 3 ≤ 3*h := by have := s.lo;omega
   induction m generalizing a b d with
   | zero =>
-    have hm' : headSize d < p7000 :=
-      lt_of_le_of_lt ((Nat.le_mul_of_pos_left _ (by omega : 0 < 47381+h)).trans
-        ((Nat.le_add_right _ _).trans hm)) hx
+    have hm' : headSize d < p7000 := by
+      have h₀ := Nat.mul_le_mul_right (headSize d) (by omega : 3 ≤ 47371+h)
+      omega
     exact jet_support ht rfl hm' (s.contact i hi P hp z hz a b _ (by simpa using hm)) hd
   | succ m ih =>
-    have hc : m+1 < p7000 :=
-      lt_of_le_of_lt ((Nat.le_add_right _ _).trans ((Nat.le_add_right _ _).trans
-        ((Nat.le_mul_of_pos_left _ hh).trans ((Nat.le_add_left _ _).trans hm)))) hx
+    have hc : m+1 < p7000 := by
+      have h₀ := Nat.mul_le_mul_left (3*h) (by omega : m+1 ≤ m+1+a+b)
+      have h₁ := Nat.mul_le_mul_right (m+1) hh
+      omega
     unfold tailSize at ht
     by_cases hz₃ : 0 < d 3
     · have hd' := remove_support hd hz₃ (by omega)
@@ -919,7 +917,7 @@ theorem weight_formula (G C : ℕ) (d : Fin 5 →₀ ℕ) :
   ring
 theorem Supply.level_order (s : Supply g w t h U) (hi : i < horizon h) (hp : P ∈ layer U h i)
     (hz : z ∈ t) :
-    WOrd (loadWeights (47381+h) (3*h)) (physicalPoint g w z) (entry P) (i+1) := by
+    WOrd (loadWeights (47371+h) (3*h)) (physicalPoint g w z) (entry P) (i+1) := by
   intro d hd
   rw [weight_formula]
   by_contra! hc
@@ -942,15 +940,15 @@ variable {w : σ → ℕ} {d : σ →₀ ℕ} {f g : MvPolynomial σ K} {s t : �
 variable {I J : Ideal (MvPolynomial σ K)}
 variable (e : (Fin 3 ⊕ ι) ≃ σ) (A : ι → ℕ) (Γ : Set (σ → K))
 def sections (w : σ → ℕ) (t : ℕ) : Submodule K R where
-  carrier := {f | f ∈ boxSpace e K 11000 3608 A ∧ ∀ x ∈ Γ, WOrd w x f t}
+  carrier := {f | f ∈ boxSpace e K 44009 14444 A ∧ ∀ x ∈ Γ, WOrd w x f t}
   zero_mem' := ⟨Submodule.zero_mem _,fun _ _ => WOrd.zero _ _ _⟩
   add_mem' hf hg := ⟨Submodule.add_mem _ hf.1 hg.1,fun x hx => (hf.2 x hx).add (hg.2 x hx)⟩
   smul_mem' c _ hf := ⟨Submodule.smul_mem _ c hf.1,fun x hx => (hf.2 x hx).smul c⟩
 theorem sections_le (w : σ → ℕ) (t : ℕ) :
-    sections e A Γ w t ≤ boxSpace e K 11000 3608 A := fun _ hf => hf.1
+    sections e A Γ w t ≤ boxSpace e K 44009 14444 A := fun _ hf => hf.1
 instance finite_sections [Fintype σ] [Fintype ι] (w : σ → ℕ) (t : ℕ) :
     Module.Finite K (sections e A Γ w t) := by
-  have := (box_good e K 11000 3608 A).2
+  have := (box_good e K 44009 14444 A).2
   exact Submodule.finiteDimensional_of_le (sections_le e A Γ w t)
 def filtration (T : ℕ) (hw : ∀ i, 0 < w i) : Net K σ where
   w := w
@@ -972,7 +970,7 @@ theorem sample_top {x : σ → K} (hx : x ∈ Γ) (T : ℕ) (hw : ∀ i, 0 < w i
   exact Nat.eq_zero_of_not_pos fun ht => hn ((hf.2 x hx).vanish ht)
 theorem sections_rank [Fintype σ] [Fintype ι] [Algebra L K] (ord : MonomialOrder σ)
     (n : ℕ) (p : Fin n → MvPolynomial σ L)
-    (li : LinearIndependent L p) (hb : ∀ j, p j ∈ boxSpace e L 11000 3608 A)
+    (li : LinearIndependent L p) (hb : ∀ j, p j ∈ boxSpace e L 44009 14444 A)
     (ho : ∀ j x, x ∈ Γ → ∃ y : σ → L, algebraMap L K ∘ y = x ∧ WOrd w y (p j) t) :
     n ≤ Module.finrank K (sections e A Γ w t) := by
   let V := Submodule.span L (Set.range p)

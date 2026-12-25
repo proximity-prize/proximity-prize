@@ -809,7 +809,7 @@ structure LayerData (E : (Fin 3 ⊕ ι) ≃ σ) (A : ι → ℕ) (V : Submodule 
     (n : ℕ) (R : ℚ) (d : ℕ → ℕ) : Prop where
   size : Fintype.card σ = n
   large : 2 ≤ n
-  volume : d 0 = n.factorial * (1806^2*9197*∏ i, (A i+1))
+  volume : d 0 = n.factorial * (7224^2*36788*∏ i, (A i+1))
   stage : Stage (paddedBox E K A) (enlarge V) ⊥ n d
   second : IndexTwo (paddedBox E K A) (n-2)
   sub : enlarge V ≤ paddedBox E K A
@@ -819,8 +819,8 @@ structure LayerData (E : (Fin 3 ⊕ ι) ≃ σ) (A : ι → ℕ) (V : Submodule 
   bound : R ≤ ratio d n
 variable [Infinite K]
 theorem data_exists (ord : MonomialOrder σ) (hcard : Fintype.card σ = n)
-    (hv : V ≤ boxSpace E K 11000 3608 A) (hn : V ≠ ⊥)
-    (hr : R ≤ 6 * (finrank K V : ℚ) / (179983597752*∏ i, ((A i:ℚ)+1))) :
+    (hv : V ≤ boxSpace E K 44009 14444 A) (hn : V ≠ ⊥)
+    (hr : R ≤ 6 * (finrank K V : ℚ) / (11518950256128*∏ i, ((A i:ℚ)+1))) :
     ∃ d, LayerData E A V n R d := by
   subst n
   let φ := coeffMap K σ
@@ -890,8 +890,8 @@ variable {V : Submodule K (MvPolynomial σ K)}
 variable [Fintype σ] [Infinite K] {n : ℕ} {R : ℚ}
 theorem Aligned.data (h : Aligned E F e j) (ord : MonomialOrder τ)
     (hcard : Fintype.card τ = n) [Module.Finite K V]
-    (hv : V ≤ boxSpace E K 11000 3608 A) (hp : 0 < R)
-    (hr : R ≤ 6 * (finrank K V : ℚ) / (179983597752*∏ i, ((A i:ℚ)+1))) :
+    (hv : V ≤ boxSpace E K 44009 14444 A) (hp : 0 < R)
+    (hr : R ≤ 6 * (finrank K V : ℚ) / (11518950256128*∏ i, ((A i:ℚ)+1))) :
     ∃ d, LayerData F (rest j A) (liftSystem (Param K ν) (generic e K) V) n R d := by
   have : Infinite (Param K ν) := Infinite.of_injective _ (algebraMap K (Param K ν)).injective
   let W := liftSystem (Param K ν) (generic e K) V
@@ -903,9 +903,9 @@ theorem Aligned.data (h : Aligned E F e j) (ord : MonomialOrder τ)
   rw [he] at hr
   have hq : (finrank K V:ℚ) ≤ (b:ℚ) * finrank (Param K ν) W := by exact_mod_cast hc
   have hw : R ≤ 6 * (finrank (Param K ν) W:ℚ) /
-      (179983597752 * ∏ i, ((rest j A i:ℚ)+1)) := by
+      (11518950256128 * ∏ i, ((rest j A i:ℚ)+1)) := by
     refine hr.trans ?_
-    rw [mul_left_comm (179983597752:ℚ),div_mul_eq_div_div]
+    rw [mul_left_comm (11518950256128:ℚ),div_mul_eq_div_div]
     apply div_le_div_of_nonneg_right _ (by positivity)
     apply (div_le_iff₀ hb).mpr
     linarith only [hq]

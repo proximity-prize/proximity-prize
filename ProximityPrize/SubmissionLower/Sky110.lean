@@ -240,7 +240,7 @@ theorem residual_price (T : ∀ i, Chip f Γ (A i) E (D i)) (hg : GridData A f �
   residual_test T hg hB hd le_rfl ((site_total hD hs E).trans_lt (residual_room hf ht he hh hz hc))
 theorem pure_31 (T : ∀ i, Chip f Γ (A i) E (D i)) (hg : GridData A f Γ)
     (hD : ∀ i, D i ≤ 2) (hf : 10000 ≤ E) (hc : 174500 ≤ ∑ i, D i) :
-    Γ.card ≤ 13760*E := by
+    Γ.card ≤ 13825*E := by
   have hs : ∀ r ≤ 2, pureSite r 51 31 17 7 ≤ 7803+9065*r := by
     intro r hr
     interval_cases r <;> decide +kernel
@@ -601,25 +601,25 @@ variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
 def c220 : Rule := ⟨2,2,0,174500,29,7,22,10,0,524288,⟨5051396,1293604,271198⟩,⟨3892662,1437338,301331⟩⟩
-theorem c220_ok : c220.Checked 13760 := by
+theorem c220_ok : c220.Checked 13825 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
 def c320 : Rule := ⟨3,2,0,174500,33,7,25,7,0,655361,⟨5128834,955166,484834⟩,⟨3603639,1114361,565639⟩⟩
-theorem c320_ok : c320.Checked 13760 := by
+theorem c320_ok : c320.Checked 13825 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c321a : Rule := ⟨3,2,1,174500,27,6,20,10,0,349400,⟨4480000,1305000,0⟩,⟨3710000,1450000,0⟩⟩
-theorem c321a_ok : c321a.Checked 13760 := by
+def c321a : Rule := ⟨3,2,1,174500,28,7,21,9,0,349400,⟨5042143,1069858,185072⟩,⟨4097411,1203590,208206⟩⟩
+theorem c321a_ok : c321a.Checked 13825 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c321b : Rule := ⟨3,2,1,174500,27,6,20,10,349401,524288,⟨5740000,45000,630000⟩,⟨5110000,50000,700000⟩⟩
-theorem c321b_ok : c321b.Checked 13760 := by
+def c321b : Rule := ⟨3,2,1,174500,28,7,21,9,349401,524288,⟨6064000,48000,696000⟩,⟨5247000,54000,783000⟩⟩
+theorem c321b_ok : c321b.Checked 13825 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
@@ -738,13 +738,13 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c532a : Rule := ⟨5,3,2,155000,103,23,76,33,0,601990,⟨360002873,58256564,10855719⟩,⟨316006837,60077082,11194960⟩⟩
+def c532a : Rule := ⟨5,3,2,155000,103,23,76,33,0,602500,⟨360002873,58256564,10855719⟩,⟨316006837,60077082,11194960⟩⟩
 theorem c532a_ok : c532a.Checked 385000 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c532b : Rule := ⟨5,3,2,155000,103,23,73,33,601991,786432,⟨443240000,672000,37632000⟩,⟨406560000,693000,38808000⟩⟩
+def c532b : Rule := ⟨5,3,2,155000,103,23,73,33,602501,786432,⟨443240000,672000,37632000⟩,⟨406560000,693000,38808000⟩⟩
 theorem c532b_ok : c532b.Checked 385000 := by
   apply by_tests
   · unfold regular; decide +kernel
@@ -815,7 +815,7 @@ variable {a b l r x z h k c e n lo hi : ℕ}
 def Small (d y : ℕ) : Prop :=
   (y=2 ∧ 2 ≤ d ∧ d ≤ 3) ∨ (3 ≤ y ∧ y ≤ 4 ∧ y ≤ d ∧ d ≤ 5)
 def cap (y : ℕ) := if y = 2 then 174500 else 155000
-def charge (y : ℕ) := if y = 2 then 13760 else 385000
+def charge (y : ℕ) := if y = 2 then 13825 else 385000
 theorem choose_rule (hs : Small d y) (ha : a+y ≤ d) (hx : x ≤ limit d y a) :
     ∃ R : Rule, R.Checked (charge y) ∧ R.d = d ∧ R.y = y ∧ R.a = a ∧
       R.cap = cap y ∧ R.lo ≤ x ∧ x ≤ R.hi := by
@@ -836,7 +836,7 @@ theorem choose_rule (hs : Small d y) (ha : a+y ≤ d) (hx : x ≤ limit d y a) :
     · exact ⟨Rule.c431,Rule.c431_ok,rfl,rfl,rfl,rfl,Nat.zero_le _,hx⟩
     · exact ⟨Rule.c530,Rule.c530_ok,rfl,rfl,rfl,rfl,Nat.zero_le _,hx⟩
     · exact ⟨Rule.c531,Rule.c531_ok,rfl,rfl,rfl,rfl,Nat.zero_le _,hx⟩
-    · by_cases hh : x ≤ 601990
+    · by_cases hh : x ≤ 602500
       · exact ⟨Rule.c532a,Rule.c532a_ok,rfl,rfl,rfl,rfl,Nat.zero_le _,hh⟩
       exact ⟨Rule.c532b,Rule.c532b_ok,rfl,rfl,rfl,rfl,Nat.lt_of_not_ge hh,hx⟩
   · have h₀ : (d = 4 ∧ a = 0) ∨ (d = 5 ∧ a = 0) ∨ (d = 5 ∧ a = 1) := by omega

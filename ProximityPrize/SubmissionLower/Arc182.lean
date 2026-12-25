@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.Arc179
 import ProximityPrize.SubmissionLower.Arc181
 set_option Elab.async true
 set_option autoImplicit false
@@ -42,8 +41,8 @@ variable {δ : ℕ}
 local notation "jets" => fieldJet E ρ fam
 open Tests
 theorem tall_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178450 ≤ altitude d H)
-    (hd : d ≤ 131950) (ht : Fits fam d) :
+    (hh : (H.totalDegree+Raw.index H)*178440 ≤ altitude d H)
+    (hd : d ≤ 131944) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (194+H.totalDegree) (83+Raw.index H) := by
   obtain ⟨P₀,hs,h₀⟩ := new_seed (E:=E) ρ fam g.seed.count
@@ -80,8 +79,8 @@ theorem grid_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
 
 theorem grid_reject (g : Inlet ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
-    (hd : d ≤ 131950) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178450 ≤ altitude d H
+    (hd : d ≤ 131944) (hf : Fits fam d) : False := by
+  by_cases he : (H.totalDegree+Raw.index H)*178440 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)
@@ -205,13 +204,13 @@ theorem priced_prime (src : Inlet ρ fam R E)
   exact hr.large.not_ge (hr.graph q src.seed (graph_sound (graph hu)) (fun he => (hx he).elim))
 
 
-theorem short_branch (ρ : K →+* k) (fam : Family) (hcount : 245500000000000000 = fam.labels.card) (ht : Fits fam 131950) :
+theorem short_branch (ρ : K →+* k) (fam : Family) (hcount : 245350000000000000 = fam.labels.card) :
     ∃ R H, Inlet ρ fam R E ∧ First fam (fieldJet E ρ fam) R H ∧
       ShortPick fam (fieldJet E ρ fam) R H ∧ PrimeCase fam (fieldJet E ρ fam) R H := by
-  obtain ⟨R,hr,hb,hu⟩ := shoal_seed (E:=E) ρ fam hcount ht
+  obtain ⟨R,hr,_⟩ := new_seed (E:=E) ρ fam hcount
   obtain ⟨q⟩ := realized (E:=E) Biv.sources ρ fam
   have src : Inlet ρ fam R E := ⟨hr,⟨q⟩⟩
-  obtain ⟨H,h,cap,hi,pick⟩ := hr.start_max q hb hu
+  obtain ⟨H,h,cap,hi,pick⟩ := hr.start_max q hr.degree hr.order
   rcases routes (b:=H.totalDegree) (u:=Raw.index H) ⟨cap,Or.inl hi⟩ with hg|hg|hg|hg
   · have hlo := beyond_four src h pick hg
     have hh : First fam (fieldJet E ρ fam) R H := ⟨h,cap,fun h => False.elim (by omega)⟩

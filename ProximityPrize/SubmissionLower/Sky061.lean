@@ -238,13 +238,13 @@ theorem side (ss : Survey N G C E p tab) (hd : Designed p) (l : Pane)
   simpa only [A₀,id_eq,sum_filter,ite_not,ratedH] using h₂
 theorem fees (ss : Survey N G C E p tab) (hd : Designed p) (sd : Schedule p c E) :
     (∑ P ∈ O₀, (directFee E P + ∑ i ∈ mine I₀ owner P, kidLoss (activeTime N C P) i))
-      ≤ 240/100*Census.scale := by
+      ≤ 245/100*Census.scale := by
   rw [sum_add_distrib,q.collapse kidLoss]
   have h₁ := allowance_sum (q.side ss hd firstPane ss.left) (q.side ss hd secondPane ss.right)
   exact (add_le_add h₁ (q.parts.loss ss sd)).trans (by norm_num [Census.scale])
 theorem retain (ss : Survey N G C E p tab) (hd : Designed p) (sd : Schedule p c E) :
     (∑ P ∈ O₀, ((bag P).card:ℚ)) ≤
-      (∑ P ∈ O₀, (row N C E bag I₀ owner P).N)*Census.scale + 240/100*Census.scale := by
+      (∑ P ∈ O₀, (row N C E bag I₀ owner P).N)*Census.scale + 245/100*Census.scale := by
   apply le_trans _ (add_le_add le_rfl (q.fees ss hd sd))
   rw [Finset.sum_mul,←sum_add_distrib]
   exact sum_le_sum fun _ _ => retained_cover _ _
@@ -298,7 +298,7 @@ theorem assemble (ss : Survey N G C E p tab) (hd : Designed p) (sd : Schedule p 
     (hq : Pressure tab start (val p.gap) Dual.gap
       ((∑ i ∈ I₀, kidPay E (activeTime N C (owner i)) i) + extra))
     (hc : (Γ.card:ℚ) ≤ (∑ P ∈ O₀, ((bag P).card:ℚ)) + extra*Census.scale + cost)
-    {loss : ℚ} (hl : 240/100*Census.scale+cost ≤ loss) :
+    {loss : ℚ} (hl : 245/100*Census.scale+cost ≤ loss) :
     Accounted N C E p tab c D₁ Γ loss := by
   let _ : Nonempty Entry := ⟨row N C E bag I₀ owner ⊥⟩
   have hget := fun P hP => (q.rows P hP).certify ss sd pk ht hd (q.invoice hs ss.scale.large hP) hp
@@ -778,7 +778,7 @@ theorem finish (ss : Survey N G C E p tab) (hd : Designed p) (sd : Schedule p c 
     (hs : StaticPrices p.G g w₀ Γ) (hp : ParentPrices c D₁ E g w₀ Γ h) (hx : 0 ≤ extra)
     (hq : Pressure tab start (val p.gap) Dual.gap (price N C E Δ cut + extra))
     (hc : (Γ.card:ℚ) ≤ Δ.card + extra*Census.scale + cost)
-    {loss : ℚ} (hl : 240/100*Census.scale+cost ≤ loss) :
+    {loss : ℚ} (hl : 245/100*Census.scale+cost ≤ loss) :
     Accounted N C E p tab c D₁ Γ loss := by
   refine q.roster.assemble ss hd sd pk ht hh hs hp hx hq ?_ hl
   rwa [fiber_sum (I₀:=sponsors N C Δ cut) Δ (home N C cut) (fun v hv => mem_insert_of_mem (mem_image_of_mem _ hv))]
@@ -824,7 +824,7 @@ variable {t₀ : Ideal R → ℚ}
 variable {O₀ : Finset (Ideal R)} {owner : Ideal R → Ideal R} {bag : Ideal R → Finset K}
 variable {Q : Motion} {u₀ : Ideal R → Entry} {cost extra : ℚ}
 variable {cut : K → Ideal R} {z₀ : K} {Δ Λ : Finset K} {M₀ : Ideal R}
-theorem full_simplex (a : ℕ) (ha : a ≤ 1806) : standard (Fin 5) Ω ^ a ≤ wideBox := by
+theorem full_simplex (a : ℕ) (ha : a ≤ 7224) : standard (Fin 5) Ω ^ a ≤ wideBox := by
   rw [standard_pow]
   intro f hf
   rw [MvPolynomial.mem_restrictTotalDegree,MvPolynomial.totalDegree] at hf
@@ -832,24 +832,24 @@ theorem full_simplex (a : ℕ) (ha : a ≤ 1806) : standard (Fin 5) Ω ^ a ≤ w
   intro m hm
   have hh := (Finset.sup_le_iff.mp hf) m hm
   rw [Finsupp.sum_fintype _ _ (fun _ => rfl),Fin.sum_univ_five] at hh
-  change m 0 + m 1 + m 2 ≤ 11003 ∧ m 1 + 2*m 2 ≤ 3612 ∧ _
+  change m 0 + m 1 + m 2 ≤ 44012 ∧ m 1 + 2*m 2 ≤ 14448 ∧ _
   refine ⟨by omega, by omega,?_⟩
   intro i
   fin_cases i
-  · change m 3 ≤ 352000+1;omega
-  change m 4 ≤ 24750+1;omega
+  · change m 3 ≤ 1408003+1;omega
+  change m 4 ≤ 99003+1;omega
 theorem degree_power_sub {a : ℕ} (P : Ideal R) (h : standard (Fin 5) Ω ^ a ≤ wideBox) :
     (a:ℚ)^dim P*deg P (standard (Fin 5) Ω) ≤ deg P wideBox := by
   rw [←deg_pow (standard_good _ _)]
   exact deg_mono P ((standard_good _ _).pow a) (padded_good slots Ω limits) h
 theorem area5_standard (hp : P.IsPrime) (hd : dim P = d) :
-    (1806/11003:ℚ)^d*deg P (standard (Fin 5) Ω) ≤ area5 P d := by
-  have h := degree_power_sub P (full_simplex 1806 le_rfl)
+    (7224/44012:ℚ)^d*deg P (standard (Fin 5) Ω) ≤ area5 P d := by
+  have h := degree_power_sub P (full_simplex 7224 le_rfl)
   rw [hd] at h
   rw [div_pow,div_mul_eq_mul_div,area5]
   exact div_le_div_of_nonneg_right h (by positivity)
 theorem area5_floor (hp : P.IsPrime) (hd : dim P = d) :
-    (1806/11003:ℚ)^d ≤ area5 P d := by
+    (7224/44012:ℚ)^d ≤ area5 P d := by
   let D := standard (Fin 5) Ω
   have hh : 0 < deg P D := deg_positive hp.ne_top (standard_good ..) (standard_ample _ _)
   have h : 1 ≤ deg P D := by
@@ -858,7 +858,7 @@ theorem area5_floor (hp : P.IsPrime) (hd : dim P = d) :
     exact_mod_cast (show (1:ℤ) ≤ symbol P (List.replicate (dim P) D) by omega)
   exact le_trans (le_mul_of_one_le_right (by positivity) h) (area5_standard hp hd)
 theorem parts_count (hp : ∀ P ∈ I₀, P.IsPrime) (hd : ∀ P ∈ I₀, dim P = d)
-    (hs : (∑ P ∈ I₀, area5 P d) ≤ x) : (I₀.card:ℚ)*(1806/11003:ℚ)^d ≤ x := by
+    (hs : (∑ P ∈ I₀, area5 P d) ≤ x) : (I₀.card:ℚ)*(7224/44012:ℚ)^d ≤ x := by
   simpa using (sum_le_sum (s:=I₀) fun i hi => area5_floor (hp i hi) (hd i hi)).trans hs
 end Iris71.Geo
 end
