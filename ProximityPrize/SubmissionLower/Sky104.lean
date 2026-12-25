@@ -24,7 +24,7 @@ variable {X₀ : K → Fin 2 → Ω} {z : K} {x : Fin 2 → Ω}
 variable {g : Decoders} {w : K}
 variable {a b u v r c : ℚ}
 variable {μ : ℚ}
-theorem samples (pk : Packet g w Γ h) (lo : 874 ≤ h) (hi : h ≤ 5304)
+theorem samples (pk : Packet g w Γ h) (lo : 926 ≤ h) (hi : h ≤ 5304)
     (hs : Δ ⊆ Γ) : PointPrice (pair g w) Δ (weight h) := by
   intro f hf hl
   rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one]

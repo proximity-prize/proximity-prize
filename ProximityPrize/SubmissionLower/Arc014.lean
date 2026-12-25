@@ -131,19 +131,19 @@ theorem Derived.total (h : Derived d R S) (hR : R.totalDegree ≤ w₀) :
   | up h i ih => exact dr_cap d _ _ WeightCap.one (after_one i) ih
 
 theorem PolyBox.short (h : PolyBox k w₀ R)
-    (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 194) : ShortEq k R := by
+    (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 201) : ShortEq k R := by
   obtain ⟨F,rfl,hF⟩ := h.descent
   have hf : F.support = (MvPolynomial.map ν F).support :=
     (support_map_of_injective _ (IsFractionRing.injective ..)).symm
-  have hm (i) (hi : i ∈ F.support) : Finsupp.degree i ≤ 194 :=
+  have hm (i) (hi : i ∈ F.support) : Finsupp.degree i ≤ 201 :=
     (le_totalDegree (hf ▸ hi)).trans ht
-  refine ⟨F,776,1126000000,⟨?_,?_⟩,by decide,rfl⟩
+  refine ⟨F,804,1127000000,⟨?_,?_⟩,by decide,rfl⟩
   · intro i hi
     have he := hm i hi
     have hw' := hF i
     omega
   · intro i hi
-    have ht' : WeightCap Fin.val (194*3) (MvPolynomial.map ν F) :=
+    have ht' : WeightCap Fin.val (201*3) (MvPolynomial.map ν F) :=
       (weight_ordinary (k:=3) (fun j : Coord => by omega) _).mono
         (Nat.mul_le_mul_right _ ht)
     have hx := ht' i (hf ▸ hi)
@@ -151,7 +151,7 @@ theorem PolyBox.short (h : PolyBox k w₀ R)
     omega
 
 theorem Derived.short (h : Derived d R S) (hd : NaturalDeriv k d)
-    (hR : PolyBox k w₀ R) (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 194) :
+    (hR : PolyBox k w₀ R) (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 201) :
     ShortEq k S := (h.polyBox hd hR).short hw (h.total ht)
 
 end Aster71
@@ -193,7 +193,7 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
   [Infinite E]
 
 theorem scale_price (c r l q v : ℕ) (L C₀ : ℚ)
-    (hc : 95000 ≤ c) (hr : 49584 ≤ r) (hl : 0 < l)
+    (hc : 100000 ≤ c) (hr : 49584 ≤ r) (hl : 0 < l)
     (hs : l = 3*q) (hv : 0 < v) (hp : 0 < L) (he : L*((q*v:ℕ):ℚ)^2 ≤ C₀) :
     30000000*v*L ≤ ((c+1:ℚ)/l)*(r/l)*C₀ := by
   apply le_trans _ (mul_le_mul_of_nonneg_left he (by positivity :
@@ -201,12 +201,12 @@ theorem scale_price (c r l q v : ℕ) (L C₀ : ℚ)
   rw [div_mul_div_comm,div_mul_eq_mul_div,le_div_iff₀ (by positivity)]
   rw [hs]
   push_cast
-  have hc' : (95000:ℚ) ≤ c := by exact_mod_cast hc
+  have hc' : (100000:ℚ) ≤ c := by exact_mod_cast hc
   have hr' : (49584:ℚ) ≤ r := by exact_mod_cast hr
   have hv' : (1:ℚ) ≤ v := by exact_mod_cast (show 1 ≤ v from hv)
   have hh : (270000000 : ℚ) ≤ (c+1:ℚ)*r*v :=
     calc
-      _ ≤ (95000:ℚ)*49584*1 := by norm_num
+      _ ≤ (100000:ℚ)*49584*1 := by norm_num
       _ ≤ _ := mul_le_mul (mul_le_mul (by linarith only [hc']) hr'
           (by norm_num) (by positivity)) hv' (by norm_num) (by positivity)
   calc
@@ -312,11 +312,11 @@ theorem JetData.solid [CharP E 2130706433]
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
     (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hQ : Law R 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(w₀-3)+1 ≤ v₀)
-    (hi : 3 ∈ R.vars) (bmax : b₀ ≤ 194) (hq : Prime R)
+    (hi : 3 ∈ R.vars) (bmax : b₀ ≤ 201) (hq : Prime R)
     (hR : PolyBox k h₀ R) (h₀' : h₀ ≤ 1100000000)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧ ShortEq k F ∧
       ∀ z ∈ T, eval (j₀ z) F = 0) :
-    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7700000000/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7720000000/(l:ℚ)^2) := by
   obtain ⟨F,hF,hF',hS,hFs⟩ := haux
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   have hc := hr.bounds.2.2.2.1
@@ -796,7 +796,7 @@ theorem Reconstruction.graph_old (g : Reconstruction φ b ι (ν Polynomial.X)
     (G.motion d) d n s) (he : NaturalDeriv k d)
     (hc : ∀ c : k,baseMap φ (lifted E c) = algebraMap k F c)
     (hc' : ∀ a,d (ι a) = 0) (hf : ∀ i,nodeAt ι (ν Polynomial.X) i ≠ 0)
-    (hn : 0 < n) (hs : s ≤ 37236) :
+    (hn : 0 < n) (hs : s ≤ 37278) :
     OldPoint k (Graph.jets φ g.deriv) g.deriv g.num g.den := by
   have hb : baseMap (Graph.jets φ g.deriv) = baseMap φ :=
     RingHom.ext fun c => Graph.jet_C c
@@ -1173,7 +1173,7 @@ theorem Bounded.test [CharP E p] [Infinite E] (h : G.Bounded s v)
     exact (Motion.controlled h₁ h₂ hm).samples z hz _ (thick_one.mpr (hh.sites z hz _ hq'))
   have hy : basis.d ≤ r.x := by omega
   apply h.transverse hh.prime hG hu he ((h.ordinary d).check _ basis ι u hy hn) ht h₀ _ hf
-  have hn' : r.x*r.x+2*r.x-basis.d*basis.d ≤ 37236*37236+2*37236 :=
+  have hn' : r.x*r.x+2*r.x-basis.d*basis.d ≤ 37278*37278+2*37278 :=
     (Nat.sub_le _ _).trans (Nat.add_le_add (Nat.mul_le_mul hx' hx') (Nat.mul_le_mul_left _ hx'))
   have hmax := Nat.mul_le_mul hn' hs
   omega
@@ -1258,16 +1258,16 @@ structure PhysicalBase (k : Type) [Field k] {E : Type} [Field E]
   inclusion : ∃ κ₀ : K →+* k,ι = (lifted E).comp κ₀
   deriv : NaturalDeriv k d
   char : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0
-  length : 1074472 ≤ n
+  length : 1074556 ≤ n
   upper : n ≤ 2130706433
 
-theorem graph_load_aux {c L C₀ : ℚ} (hv : 0 < v₀) (hv' : v₀ ≤ 3)
+theorem graph_load_aux {c L C₀ : ℚ} (hv : 0 < v₀) (hv' : v₀ ≤ 4)
     (hl : 0 < L) (h₂ : m=1 ∨ m=2)
     (hC : L*((if v₀=1 then 1 else 2:ℕ):ℚ)^(m+1) ≤ C₀)
-    (hc : 95000/2*(64000/2:ℚ)^m ≤ c) :
+    (hc : 100000/2*(64000/2:ℚ)^m ≤ c) :
     (2*L*2^(m+1)*((51000*v₀:ℕ):ℚ)^m / ((m+1:ℕ):ℚ)) *
       ((7*(m+1)+1:ℕ):ℚ)^(m+1) < c*C₀*((m+1).factorial:ℚ) := by
-  have h0 : 0 ≤ 95000/2*(64000/2:ℚ)^m := by positivity
+  have h0 : 0 ≤ 100000/2*(64000/2:ℚ)^m := by positivity
   apply lt_of_lt_of_le _ (mul_le_mul_of_nonneg_right
     (mul_le_mul hc hC (by positivity) (h0.trans hc)) (by positivity))
   rcases h₂ with rfl|rfl <;> interval_cases v₀ <;>
@@ -1277,14 +1277,14 @@ theorem graph_load (hb : PhysicalBase k d ι n)
     (g : Reconstruction φ b ι (ν Polynomial.X) (G.motion d) d n r.x)
     (h : JetData f ι (ν Polynomial.X) d j₀ T 2 n)
     (hreg : ∀ z ∈ T,(G.motion d).Regular d (j₀ z))
-    (hr : r.Valid b.d) (hx : G.Bounded s v₀) (hv : v₀ ≤ 3)
+    (hr : r.Valid b.d) (hx : G.Bounded s v₀) (hv : v₀ ≤ 4)
     (hB : B₀.S = four s) (hV : B₀.T = three v₀) (ha : 2*s ≤ B₀.a) (hb' : 2*v₀ ≤ B₀.b)
     (hG : G.eqn ∈ RingHom.ker φ) (hG' : ShortEq k G.law)
     (hs : ∀ z ∈ T,j₀ z ∈ MvPolynomial.zeroLocus E (RingHom.ker φ))
     (hcut : ∀ I : Ideal (MvPolynomial Coord E), I.IsPrime → I ≤ RingHom.ker φ →
       G.eqn ∈ I → (G.motion d).check d b ι (ν Polynomial.X) n r.x ∈ I → dim I ≤ m+1)
     (hm : dim (RingHom.ker φ) = m+1) (h₂ : m=1 ∨ m=2)
-    {c : ℚ} (hc : 95000/2*(64000/2:ℚ)^m ≤ c) :
+    {c : ℚ} (hc : 100000/2*(64000/2:ℚ)^m ≤ c) :
     Cap (load (RingHom.ker φ) T j₀ (fun _ => 1)) (m+1)
       (c*coeff (B₀.chart E) (RingHom.ker φ) (m+1)) := by
   letI := ((baseMap φ).comp (lifted E : k →+* E)).toAlgebra

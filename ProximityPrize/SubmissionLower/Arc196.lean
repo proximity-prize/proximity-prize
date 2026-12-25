@@ -1,74 +1,113 @@
-import ProximityPrize.SubmissionLower.Arc182
-import ProximityPrize.SubmissionLower.Arc120
-import ProximityPrize.SubmissionLower.Arc121
-import ProximityPrize.SubmissionLower.Arc122
-import ProximityPrize.SubmissionLower.Arc123
-import ProximityPrize.SubmissionLower.Arc124
-import ProximityPrize.SubmissionLower.Arc125
-import ProximityPrize.SubmissionLower.Arc126
-import ProximityPrize.SubmissionLower.Arc127
-import ProximityPrize.SubmissionLower.Arc128
-import ProximityPrize.SubmissionLower.Arc129
-import ProximityPrize.SubmissionLower.Arc130
-import ProximityPrize.SubmissionLower.Arc131
-import ProximityPrize.SubmissionLower.Arc132
-import ProximityPrize.SubmissionLower.Arc133
-import ProximityPrize.SubmissionLower.Arc134
-import ProximityPrize.SubmissionLower.Arc135
-import ProximityPrize.SubmissionLower.Arc136
-import ProximityPrize.SubmissionLower.Arc137
-import ProximityPrize.SubmissionLower.Arc138
-import ProximityPrize.SubmissionLower.Arc139
-import ProximityPrize.SubmissionLower.Arc140
-import ProximityPrize.SubmissionLower.Arc141
-import ProximityPrize.SubmissionLower.Arc142
-import ProximityPrize.SubmissionLower.Arc143
-import ProximityPrize.SubmissionLower.Arc144
-import ProximityPrize.SubmissionLower.Arc145
-import ProximityPrize.SubmissionLower.Arc146
-import ProximityPrize.SubmissionLower.Arc147
-import ProximityPrize.SubmissionLower.Arc148
-import ProximityPrize.SubmissionLower.Arc149
-import ProximityPrize.SubmissionLower.Arc150
-import ProximityPrize.SubmissionLower.Arc151
-import ProximityPrize.SubmissionLower.Arc152
-import ProximityPrize.SubmissionLower.Arc153
-import ProximityPrize.SubmissionLower.Arc154
-import ProximityPrize.SubmissionLower.Arc155
-import ProximityPrize.SubmissionLower.Arc156
-import ProximityPrize.SubmissionLower.Arc157
-import ProximityPrize.SubmissionLower.Arc158
-import ProximityPrize.SubmissionLower.Arc159
-import ProximityPrize.SubmissionLower.Arc160
-import ProximityPrize.SubmissionLower.Arc161
-import ProximityPrize.SubmissionLower.Arc162
-import ProximityPrize.SubmissionLower.Arc163
-import ProximityPrize.SubmissionLower.Arc164
-import ProximityPrize.SubmissionLower.Arc165
-import ProximityPrize.SubmissionLower.Arc166
-import ProximityPrize.SubmissionLower.Arc167
-import ProximityPrize.SubmissionLower.Arc168
-import ProximityPrize.SubmissionLower.Arc169
-import ProximityPrize.SubmissionLower.Arc170
-import ProximityPrize.SubmissionLower.Arc171
-import ProximityPrize.SubmissionLower.Arc172
-import ProximityPrize.SubmissionLower.Arc173
-import ProximityPrize.SubmissionLower.Arc174
-import ProximityPrize.SubmissionLower.Arc175
-import ProximityPrize.SubmissionLower.Arc176
-import ProximityPrize.SubmissionLower.Arc184
-import ProximityPrize.SubmissionLower.Arc185
-import ProximityPrize.SubmissionLower.Arc186
-import ProximityPrize.SubmissionLower.Arc188
-import ProximityPrize.SubmissionLower.Arc190
-import ProximityPrize.SubmissionLower.Arc192
-import ProximityPrize.SubmissionLower.Arc194
-import ProximityPrize.SubmissionLower.Arc195
+import ProximityPrize.SubmissionLower.Arc178
+import ProximityPrize.SubmissionLower.Arc200
+import ProximityPrize.SubmissionLower.Arc201
+import ProximityPrize.SubmissionLower.Arc202
+import ProximityPrize.SubmissionLower.Arc203
+import ProximityPrize.SubmissionLower.Arc204
+import ProximityPrize.SubmissionLower.Arc205
+import ProximityPrize.SubmissionLower.Arc206
+import ProximityPrize.SubmissionLower.Arc207
+import ProximityPrize.SubmissionLower.Arc208
+import ProximityPrize.SubmissionLower.Arc209
+import ProximityPrize.SubmissionLower.Arc210
+import ProximityPrize.SubmissionLower.Arc211
+import ProximityPrize.SubmissionLower.Arc212
+import ProximityPrize.SubmissionLower.Arc213
+import ProximityPrize.SubmissionLower.Arc214
+import ProximityPrize.SubmissionLower.Arc215
+import ProximityPrize.SubmissionLower.Arc216
+import ProximityPrize.SubmissionLower.Arc217
+import ProximityPrize.SubmissionLower.Arc218
+import ProximityPrize.SubmissionLower.Arc219
+import ProximityPrize.SubmissionLower.Arc220
+import ProximityPrize.SubmissionLower.Arc221
+import ProximityPrize.SubmissionLower.Arc222
+import ProximityPrize.SubmissionLower.Arc223
+import ProximityPrize.SubmissionLower.Arc224
+import ProximityPrize.SubmissionLower.Arc225
+import ProximityPrize.SubmissionLower.Arc226
+import ProximityPrize.SubmissionLower.Arc227
+import ProximityPrize.SubmissionLower.Arc228
+import ProximityPrize.SubmissionLower.Arc229
+import ProximityPrize.SubmissionLower.Arc230
+import ProximityPrize.SubmissionLower.Arc231
+import ProximityPrize.SubmissionLower.Arc232
+import ProximityPrize.SubmissionLower.Arc233
+import ProximityPrize.SubmissionLower.Arc234
+import ProximityPrize.SubmissionLower.Arc235
+import ProximityPrize.SubmissionLower.Arc236
+import ProximityPrize.SubmissionLower.Arc237
+import ProximityPrize.SubmissionLower.Arc238
+import ProximityPrize.SubmissionLower.Arc239
+import ProximityPrize.SubmissionLower.Arc240
+import ProximityPrize.SubmissionLower.Arc241
+import ProximityPrize.SubmissionLower.Arc242
+import ProximityPrize.SubmissionLower.Arc243
+import ProximityPrize.SubmissionLower.Arc244
+import ProximityPrize.SubmissionLower.Arc245
+import ProximityPrize.SubmissionLower.Arc246
+import ProximityPrize.SubmissionLower.Arc247
+import ProximityPrize.SubmissionLower.Arc248
+import ProximityPrize.SubmissionLower.Arc249
+import ProximityPrize.SubmissionLower.Arc250
+import ProximityPrize.SubmissionLower.Arc251
+import ProximityPrize.SubmissionLower.Arc252
+import ProximityPrize.SubmissionLower.Arc253
+import ProximityPrize.SubmissionLower.Arc254
+import ProximityPrize.SubmissionLower.Arc255
+import ProximityPrize.SubmissionLower.Arc256
+import ProximityPrize.SubmissionLower.Arc257
+import ProximityPrize.SubmissionLower.Arc258
+import ProximityPrize.SubmissionLower.Arc259
+import ProximityPrize.SubmissionLower.Arc260
+import ProximityPrize.SubmissionLower.Arc261
+import ProximityPrize.SubmissionLower.Arc262
+import ProximityPrize.SubmissionLower.Arc263
+import ProximityPrize.SubmissionLower.Arc264
+import ProximityPrize.SubmissionLower.Arc265
+import ProximityPrize.SubmissionLower.Arc266
+import ProximityPrize.SubmissionLower.Arc267
+import ProximityPrize.SubmissionLower.Arc268
+import ProximityPrize.SubmissionLower.Arc269
+import ProximityPrize.SubmissionLower.Arc270
+import ProximityPrize.SubmissionLower.Arc271
+import ProximityPrize.SubmissionLower.Arc272
+import ProximityPrize.SubmissionLower.Arc273
+import ProximityPrize.SubmissionLower.Arc274
+import ProximityPrize.SubmissionLower.Arc275
+import ProximityPrize.SubmissionLower.Arc276
+import ProximityPrize.SubmissionLower.Arc277
+import ProximityPrize.SubmissionLower.Arc278
+import ProximityPrize.SubmissionLower.Arc279
+import ProximityPrize.SubmissionLower.Arc280
+import ProximityPrize.SubmissionLower.Arc281
+import ProximityPrize.SubmissionLower.Arc282
+import ProximityPrize.SubmissionLower.Arc283
+import ProximityPrize.SubmissionLower.Arc284
+import ProximityPrize.SubmissionLower.Arc285
+import ProximityPrize.SubmissionLower.Arc286
+import ProximityPrize.SubmissionLower.Arc287
+import ProximityPrize.SubmissionLower.Arc288
+import ProximityPrize.SubmissionLower.Arc289
+import ProximityPrize.SubmissionLower.Arc290
+import ProximityPrize.SubmissionLower.Arc291
+import ProximityPrize.SubmissionLower.Arc292
+import ProximityPrize.SubmissionLower.Arc293
+import ProximityPrize.SubmissionLower.Arc294
+import ProximityPrize.SubmissionLower.Arc295
+import ProximityPrize.SubmissionLower.Arc296
+import ProximityPrize.SubmissionLower.Arc297
+import ProximityPrize.SubmissionLower.Arc298
+import ProximityPrize.SubmissionLower.Arc299
+import ProximityPrize.SubmissionLower.Arc300
+import ProximityPrize.SubmissionLower.Arc301
+import ProximityPrize.SubmissionLower.Arc302
+import ProximityPrize.SubmissionLower.Arc303
+import ProximityPrize.SubmissionLower.Arc304
+import ProximityPrize.SubmissionLower.Arc305
+import ProximityPrize.SubmissionLower.Arc306
 set_option Elab.async true
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option autoImplicit false
-set_option Elab.async true
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 2000000
 namespace Aster71.Swell
@@ -76,148 +115,124 @@ open Tests
 theorem common_plans {b u : ℕ} (h : core b u) : Plan b u := by
   unfold core narrow at h
   have hl : 5 ≤ u := by omega
-  have hu : u ≤ 9 := by omega
+  have hu : u ≤ 10 := by omega
   interval_cases u
   · have hb : 14 ≤ b := by omega
     have hc : b ≤ 18 := by omega
     interval_cases b
-    · exact sailPlan5_14
-    · exact sailPlan5_15
-    · exact sailPlan5_16
-    · exact sailPlan5_17
-    · exact sailPlan5_18
+    · exact Plan.single sail5_14Plan
+    · exact Plan.single sail5_15Plan
+    · exact Plan.single sail5_16Plan
+    · exact Plan.single sail5_17Plan
+    · exact Plan.single sail5_18Plan
   · have hb : 2 ≤ b := by omega
     have hc : b ≤ 20 := by omega
     interval_cases b
-    · exact sailPlan6_2
-    · exact sailPlan6_3
-    · exact sailPlan6_4
-    · exact sailPlan6_5
-    · exact sailPlan6_6
-    · exact sailPlan6_7
-    · exact sailPlan6_8
-    · exact sailPlan6_9
-    · exact sailPlan6_10
-    · exact sailPlan6_11
-    · exact sailPlan6_12
-    · exact sailPlan6_13
-    · exact sailPlan6_14
-    · exact sailPlan6_15
-    · exact sailPlan6_16
-    · exact sailPlan6_17
-    · exact sailPlan6_18
-    · exact sailPlan6_19
-    · exact sailPlan6_20
+    · exact Plan.single sail6_2Plan
+    · exact Plan.single sail6_3Plan
+    · exact Plan.single sail6_4Plan
+    · exact Plan.single sail6_5Plan
+    · exact Plan.single sail6_6Plan
+    · exact Plan.single sail6_7Plan
+    · exact Plan.u6Split rfl (by decide) (by decide) sail6_8_LMPlan sail6_8_M2Plan sail6_8_NMPlan
+    · exact Plan.u6Split rfl (by decide) (by decide) sail6_9_LMPlan sail6_9_M2Plan sail6_9_NMPlan
+    · exact Plan.u6Split rfl (by decide) (by decide) sail6_10_LMPlan sail6_10_M2Plan sail6_10_NMPlan
+    · exact Plan.u6Split rfl (by decide) (by decide) sail6_11_LMPlan sail6_11_M2Plan sail6_11_NMPlan
+    · exact Plan.u6Split rfl (by decide) (by decide) sail6_12_LMPlan sail6_12_M2Plan sail6_12_NMPlan
+    · exact Plan.u6Split rfl (by decide) (by decide) sail6_13_LMPlan sail6_13_M2Plan sail6_13_NMPlan
+    · exact Plan.u6Split rfl (by decide) (by decide) sail6_14_LMPlan sail6_14_M2Plan sail6_14_NMPlan
+    · exact Plan.single sail6_15Plan
+    · exact Plan.single sail6_16Plan
+    · exact Plan.single sail6_17Plan
+    · exact Plan.single sail6_18Plan
+    · exact Plan.single sail6_19Plan
+    · exact Plan.single sail6_20Plan
   · have hb : 3 ≤ b := by omega
     have hc : b ≤ 21 := by omega
     interval_cases b
-    · exact sailPlan7_3
-    · exact sailPlan7_4
-    · exact sailPlan7_5
-    · exact sailPlan7_6
-    · exact sailPlan7_7
-    · exact sailPlan7_8
-    · exact sailPlan7_9
-    · exact sailPlan7_10
-    · exact sailPlan7_11
-    · exact sailPlan7_12
-    · exact sailPlan7_13
-    · exact sailPlan7_14
-    · exact sailPlan7_15
-    · exact sailPlan7_16
-    · exact sailPlan7_17
-    · exact sailPlan7_18
-    · exact sailPlan7_19
-    · exact sailPlan7_20
-    · exact sailPlan7_21
+    · exact Plan.single sail7_3Plan
+    · exact Plan.single sail7_4Plan
+    · exact Plan.single sail7_5Plan
+    · exact Plan.single sail7_6Plan
+    · exact Plan.single sail7_7Plan
+    · exact Plan.single sail7_8Plan
+    · exact Plan.single sail7_9Plan
+    · exact Plan.single sail7_10Plan
+    · exact Plan.single sail7_11Plan
+    · exact Plan.single sail7_12Plan
+    · exact Plan.single sail7_13Plan
+    · exact Plan.single sail7_14Plan
+    · exact Plan.single sail7_15Plan
+    · exact Plan.single sail7_16Plan
+    · exact Plan.single sail7_17Plan
+    · exact Plan.single sail7_18Plan
+    · exact Plan.single sail7_19Plan
+    · exact Plan.single sail7_20Plan
+    · exact Plan.single sail7_21Plan
+  · have hb : 3 ≤ b := by omega
+    have hc : b ≤ 22 := by omega
+    interval_cases b
+    · exact Plan.single sail8_3Plan
+    · exact Plan.single sail8_4Plan
+    · exact Plan.single sail8_5Plan
+    · exact Plan.single sail8_6Plan
+    · exact Plan.single sail8_7Plan
+    · exact Plan.single sail8_8Plan
+    · exact Plan.single sail8_9Plan
+    · exact Plan.single sail8_10Plan
+    · exact Plan.single sail8_11Plan
+    · exact Plan.single sail8_12Plan
+    · exact Plan.single sail8_13Plan
+    · exact Plan.single sail8_14Plan
+    · exact Plan.single sail8_15Plan
+    · exact Plan.single sail8_16Plan
+    · exact Plan.single sail8_17Plan
+    · exact Plan.single sail8_18Plan
+    · exact Plan.single sail8_19Plan
+    · exact Plan.single sail8_20Plan
+    · exact Plan.single sail8_21Plan
+    · exact Plan.single sail8_22Plan
   · have hb : 3 ≤ b := by omega
     have hc : b ≤ 21 := by omega
     interval_cases b
-    · exact sailPlan8_3
-    · exact sailPlan8_4
-    · exact sailPlan8_5
-    · exact sailPlan8_6
-    · exact sailPlan8_7
-    · exact sailPlan8_8
-    · exact sailPlan8_9
-    · exact sailPlan8_10
-    · exact sailPlan8_11
-    · exact sailPlan8_12
-    · exact sailPlan8_13
-    · exact sailPlan8_14
-    · exact sailPlan8_15
-    · exact sailPlan8_16
-    · exact sailPlan8_17
-    · exact sailPlan8_18
-    · exact sailPlan8_19
-    · exact sailPlan8_20
-    · exact sailPlan8_21
-  · have hb : 16 ≤ b := by omega
-    have hc : b ≤ 18 := by omega
+    · exact Plan.single sail9_3Plan
+    · exact Plan.single sail9_4Plan
+    · exact Plan.single sail9_5Plan
+    · exact Plan.single sail9_6Plan
+    · exact Plan.single sail9_7Plan
+    · exact Plan.single sail9_8Plan
+    · exact Plan.single sail9_9Plan
+    · exact Plan.single sail9_10Plan
+    · exact Plan.single sail9_11Plan
+    · exact Plan.single sail9_12Plan
+    · exact Plan.single sail9_13Plan
+    · exact Plan.single sail9_14Plan
+    · exact Plan.single sail9_15Plan
+    · exact Plan.single sail9_16Plan
+    · exact Plan.single sail9_17Plan
+    · exact Plan.single sail9_18Plan
+    · exact Plan.single sail9_19Plan
+    · exact Plan.single sail9_20Plan
+    · exact Plan.single sail9_21Plan
+  · have hb : 6 ≤ b := by omega
+    have hc : b ≤ 16 := by omega
     interval_cases b
-    · exact sailPlan9_16
-    · exact sailPlan9_17
-    · exact sailPlan9_18
-
+    · exact Plan.single sail10_6Plan
+    · exact Plan.single sail10_7Plan
+    · exact Plan.single sail10_8Plan
+    · exact Plan.single sail10_9Plan
+    · exact Plan.single sail10_10Plan
+    · exact Plan.single sail10_11Plan
+    · exact Plan.single sail10_12Plan
+    · exact Plan.single sail10_13Plan
+    · exact Plan.single sail10_14Plan
+    · exact Plan.single sail10_15Plan
+    · exact Plan.single sail10_16Plan
 end Aster71.Swell
-/- AsterCoastClosure71 -/
+
+/- AsterCoastChordExact71 -/
 section
-/-! Fund the simultaneous interpolant and eliminate all possible tails. -/
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 14000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Aster71.Swell
-open Finset
-open scoped Classical
-variable {a b c d e h i j l m n p q r s t u v w : ℕ}
-
-open MvPolynomial Module Koala73.Geometry Koala73.Loom
-open Layers Raw Census Contact Banner Tests
-open ProximityPrize.Benchmark Koala73.Protocol
-open scoped Pointwise
-local notation "Coord" => Fin 4
-variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
-  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
-  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
-
-variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
-  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
-  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
-  {φ : MvPolynomial Coord E →ₐ[E] Φ}
-  {y : Polynomial Φ}
-
-local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
-local notation "jets" => fieldJet E ρ fam
-
-theorem Trace.halt (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 9) : False := by
-  let d := 131071+D.natDegree
-  have hd : d≤131944 := (Nat.add_le_add_left τ.short 131071)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178440 := by
-    by_contra! he
-    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
-  obtain ⟨a,w,l,d₀,c,p,hfund⟩ := common_plans hh.band
-  obtain ⟨m,e,δ,he,hallow,hF⟩ := hfund D.natDegree (altitude d H)
-    τ.short (altitude_degree d hh.prime.ne_zero) hL
-  have hq := (Banner.width_bound (toE H)).trans hh.full.index.le
-  obtain ⟨r,hr,hs⟩ := p.supply _ (full_width hh hu) hq
-  obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
-  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
-  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Banner.interpolate hh.toAtom τ.positive
-    (π:=S.swap l) (fun P hv => S.stable P hv) hμ IRSProfile.card_index hφ hF hr
-  obtain ⟨table⟩ := g.table
-  exact reject hh.full table hh.large hh.band (hh.toAtom.short g.seed) hh.mixed hφ hf
-    ρ h₀ hroof p (hs n hn) τ.short he
-    (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
-
-end Aster71.Swell
-end
-end
-
-/- AsterCoastChord71 -/
-section
-/-! Pass a chord to a split divisor of degree exactly equal to the gap. -/
+/-! Pass a chord to a split divisor of degree exactly equal to the gap (up to 925). -/
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
@@ -242,13 +257,13 @@ variable {B V : Polynomial K} {F : Decoders} {w₀ : K}
 
 theorem exact_trace [IsAlgClosed k] (ρ : K →+* k)
     (h : Chord fam.r fam.g fam.labels B V F a w₀)
-    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+873) :
-    ∃ D : Polynomial k,D.natDegree=B.natDegree-a ∧ Trace ρ fam D (axis ρ F V w₀) := by
-  have ht : B.natDegree-a ≤ (B.map ρ).natDegree := by
+    (lo : a + 1 ≤ B.natDegree) (hi : B.natDegree ≤ a + 925) :
+    ∃ D : Polynomial k, D.natDegree = B.natDegree - a ∧ Trace ρ fam D (axis ρ F V w₀) := by
+  have ht : B.natDegree - a ≤ (B.map ρ).natDegree := by
     rw [Polynomial.natDegree_map]
     exact Nat.sub_le ..
-  obtain ⟨D,hD,he⟩ := split_factor ht
-  refine ⟨D,he,by omega,by omega,?_,?_,?_,?_⟩
+  obtain ⟨D, hD, he⟩ := split_factor ht
+  refine ⟨D, he, by omega, by omega, ?_, ?_, ?_, ?_⟩
   · intro z hz
     exact (h.degree z hz).trans (by omega)
   · intro i
@@ -256,17 +271,17 @@ theorem exact_trace [IsAlgClosed k] (ρ : K →+* k)
     apply IsCoprime.symm
     refine (Polynomial.irreducible_X_sub_C _).coprime_iff_not_dvd.mpr ?_
     intro hx
-    have hv : (B.map ρ).eval (grid ρ i)=0 := Polynomial.dvd_iff_isRoot.mp hx
-    rw [grid,Polynomial.eval_map_apply] at hv
+    have hv : (B.map ρ).eval (grid ρ i) = 0 := Polynomial.dvd_iff_isRoot.mp hx
+    rw [grid, Polynomial.eval_map_apply] at hv
     exact (h.sites i) (ρ.injective (hv.trans (map_zero ρ).symm))
   · have ha := (Polynomial.isCoprime_map ρ).mpr (h.clean w₀ h.anchor)
-    rw [h.affine w₀,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C] at ha
+    rw [h.affine w₀, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C] at ha
     exact IsCoprime.of_isCoprime_of_dvd_left
       (((Polynomial.isCoprime_map ρ).mpr h.slope).mul_right ha) hD
   · intro z hz
     have ht := (Polynomial.map_dvd_map' ρ).mpr (h.residue z hz)
-    rw [h.affine z,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,map_sub ρ,
-      Polynomial.map_mul,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C] at ht
+    rw [h.affine z, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C, map_sub ρ,
+      Polynomial.map_mul, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C] at ht
     unfold Axis.residue Axis.factorAt axis
     dsimp only
     apply hD.trans

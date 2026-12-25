@@ -10,23 +10,23 @@ local notation "baseK" => AlgebraicClosure K
 local notation "extK" => FractionRing (Polynomial baseK)
 local notation "embedK" => algebraMap K baseK
 
-
 set_option maxHeartbeats 1500000 in
-theorem through873 : GoalPacket7101.Exclude 1 873 := by
+theorem through925 : GoalPacket7101.Exclude 1 925 := by
   intro r g t B V F a w h hn hm lo hi
-  have hd : 131071+B.natDegree-a≤131944 := by omega
-  let fam : Family := ⟨r,g,t,by rw [← hn];decide,hm,fun {_} hz => (h.degree _ hz).trans hd,h.inj⟩
+  have hd : 131071 + B.natDegree - a ≤ 131996 := by omega
+  let fam : Family := ⟨r, g, t, by rw [← hn]; decide, hm, fun {_} hz => (h.degree _ hz).trans hd, h.inj⟩
   let k := AlgebraicClosure K
   let ρ := algebraMap K k
   let E := FractionRing (Polynomial k)
   let _ : CharP k 2130706433 := charP_of_injective_ringHom ρ.injective 2130706433
   let _ : CharP E 2130706433 :=
-    charP_of_injective_ringHom (lifted E (F:=k)).injective 2130706433
+    charP_of_injective_ringHom (lifted E (F := k)).injective 2130706433
   let _ : Infinite E := Infinite.of_injective (algebraMap (Polynomial k) E)
     (IsFractionRing.injective ..)
-  obtain ⟨D,hD,τ⟩ := Swell.exact_trace (fam:=fam) ρ h lo (by omega)
+  obtain ⟨D, hD, τ⟩ := Swell.exact_trace (fam := fam) ρ h lo (by omega)
+  obtain ⟨R, H, src, _, _, hh⟩ := Contact.main_alternatives (E := E) ρ fam hn
+  exact τ.finish src hh (Swell.bounds hh.band).2.2.2.1 (Swell.common_plans hh.band)
 
-  obtain ⟨R,H,src,h',pick,hh⟩ := Inlet.short_branch (E:=E) ρ fam hn
-  exact τ.halt src hh (Swell.bounds hh.band).2.2.2.1
+theorem through873 : GoalPacket7101.Exclude 1 925 := through925
 end Aster71
 end

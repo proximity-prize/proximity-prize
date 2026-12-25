@@ -702,7 +702,7 @@ open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
 variable {j₀ : Fin 5} {S₀ : Finset (Ideal R)}
 local notation "whole" => AlgHom.id Ω R
 variable {l₀ : Pane} {L₁ : Finset (Ideal R)}
-def CheapStatic (p : Parameters) : Prop := p.G.A ≤ 15206/10000000
+def CheapStatic (p : Parameters) : Prop := p.G.A ≤ 1522/1000000
 theorem cheap_first : CheapStatic params880 := by
   change (cfg880G.A:ℚ) ≤ _
   norm_num [cfg880G]
@@ -725,7 +725,7 @@ theorem Late.defective (hl : Late N C P 2 middle) (ss : Survey N G C E p tab)
   have ht : jetMass P ^ 3 ≤ (3621/1000)^2*jetMass P := by
     rw [show 3=2+1 from rfl,pow_succ]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx he _) hx
-  have hu := mul_le_mul_of_nonneg_right (show p.G.A ≤ 15206/10000000 from hc) (pow_nonneg hx 3)
+  have hu := mul_le_mul_of_nonneg_right (show p.G.A ≤ 1522/1000000 from hc) (pow_nonneg hx 3)
   norm_num [Census.scale] at hv
   linarith only [h,hx,ht,hu,hv]
 theorem Late.still (hl : Late N C P 2 middle) (ss : Survey N G C E p tab)

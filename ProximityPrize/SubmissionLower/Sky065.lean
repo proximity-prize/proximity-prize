@@ -67,20 +67,20 @@ theorem Survey.account (ss : Survey N G C E p tab) (hd : Designed p) (sd : Sched
   unfold Census.scale
   linarith only [hy]
 def Laws (p : Parameters) (c : Phase) (D₁ : Catalog) (E : ℚ) : Prop :=
-  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 37592 ∨ 1258 ≤ h) →
+  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 37592 ∨ 1240 ≤ h) →
     StaticPrices p.G g w₀ Γ ∧ ParentPrices c D₁ E g w₀ Γ h
 def FirstDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 874 ≤ h) (hi : h ≤ 5304), h ≤ 1257 →
+    (lo : 926 ≤ h) (hi : h ≤ 5304), h ≤ 1239 →
     DivCost ((scale_first lo hi).net g w Γ) (3*h*100) params880 g w Γ (692/100)
 def SecondDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 1258 ≤ h) (hi : h ≤ 5304),
+    (lo : 1240 ≤ h) (hi : h ≤ 5304),
     DivCost ((scale_second lo hi).net g w Γ) (3*h*27) params1080 g w Γ (1992/100)
 open Iris71.Dual.Data
 theorem all_high (l : Laws params880 Dual.first catalog880 Dual.E₁)
     (l' : Laws params1080 Dual.second catalog1080 Dual.E₂)
-    (a : FirstDiv) (b : SecondDiv) : GoalPacket7101.Exclude 874 5304 := by
+    (a : FirstDiv) (b : SecondDiv) : GoalPacket7101.Exclude 926 5304 := by
   apply high_ranges
   · intro g w Γ h U₁ pk d lo hi hm
     have ht := tuning_first lo hm
@@ -236,7 +236,7 @@ variable {A₀ : Finset (Ideal R)} {φ : Ideal R → R}
 variable {V₀ : Finset K}
 open Iris71.Certificate.Data Iris71.Dual.Data
 def Slender : Prop :=
-  ∀ {g w Γ h}, Packet g w Γ h → 874 ≤ h → h ≤ 5304 → LightPrice g w Γ
+  ∀ {g w Γ h}, Packet g w Γ h → 926 ≤ h → h ≤ 5304 → LightPrice g w Γ
 theorem first_cost (l : Laws params880 Dual.first catalog880 Dual.E₁) (sl : Slender) :
     FirstDiv := by
   intro g w Γ h U₁ pk d lo hi hm
@@ -255,7 +255,7 @@ theorem second_cost (l : Laws params1080 Dual.second catalog1080 Dual.E₂) (sl 
     (by norm_num [params1080,cfg1080G]) (sl pk (by omega) hi) (by norm_num)
 theorem high (l : Laws params880 Dual.first catalog880 Dual.E₁)
     (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (sl : Slender) :
-    GoalPacket7101.Exclude 874 5304 :=
+    GoalPacket7101.Exclude 926 5304 :=
   all_high l l' (first_cost l sl) (second_cost l' sl)
 end DivisorBox
 end Iris71.Geo
@@ -400,7 +400,7 @@ theorem slender (h4 : Four) : Slender := by
       (hu.trans (by decide)) (hv.trans (by decide)) hc).trans (by decide)
   exact h4 hI ⟨_,hi,pk⟩ hs hq (hx.trans hx') (hy.trans ht.y) hu (hb.trans hb') hc
 theorem high_four (l : Laws params880 Dual.first catalog880 Dual.E₁)
-    (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (q : Four) : GoalPacket7101.Exclude 874 5304 :=
+    (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (q : Four) : GoalPacket7101.Exclude 926 5304 :=
   high l l' (slender q)
 end DivisorBox
 end Iris71.Geo

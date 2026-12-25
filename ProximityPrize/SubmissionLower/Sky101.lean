@@ -577,8 +577,8 @@ def Voting (D₁ : Catalog) (E : ℚ) (lo hi : ℕ) : Prop :=
     (3 ≤ planeY F → 0 < tinyFee (planeX F) (planeY F) →
        Γ.card ≤ 400000*(2130706433*planeB F+30100)) →
     ∃ i < D₁.size, Vote (D₁.item i) E (planeX F) (planeY F) (planeA F) (planeB F) N
-def FirstVote := Voting Dual.Data.catalog880 E₁ 874 1257
-def SecondVote := Voting Dual.Data.catalog1080 E₂ 1258 5304
+def FirstVote := Voting Dual.Data.catalog880 E₁ 926 1239
+def SecondVote := Voting Dual.Data.catalog1080 E₂ 1240 5304
 end Radial
 end Iris71.Geo
 end

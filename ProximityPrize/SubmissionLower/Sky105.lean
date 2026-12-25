@@ -26,14 +26,14 @@ structure Cue where
   step : ℕ
   num : ℕ
 def scale12 : ℕ := 1000000000000
-def capL (hi : ℕ) := (36335+hi)*1000*scale12/(129*p7000)+1
-def capE (lo : ℕ) := (47371+lo)*scale12/(3*lo)+1
+def capL (hi : ℕ) := (36353+hi)*1000*scale12/(129*p7000)+1
+def capE (lo : ℕ) := (47362+lo)*scale12/(3*lo)+1
 def Cue.tangent (u : Cue) (lo hi : ℕ) : Tangent :=
   ⟨u.μ,rat scale12 u.α,rat scale12 u.β,rat scale12 (capL hi),
     rat scale12 u.c,rat scale12 u.t,rat scale12 (capE lo)⟩
 def Cue.box (u : Cue) (r : Ticket) (a b : ℕ) : Tray := ⟨r.x,r.y,a,b,u.A,u.B⟩
 def Cue.basic (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
-  decide (874 ≤ lo ∧ hi ≤ 5304 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
+  decide (926 ≤ lo ∧ hi ≤ 5304 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
     0 < u.A ∧ 0 < u.B ∧ 0 < u.β ∧ 6*r.y*r.ah < p7000 ∧
     r.ah * (r.y*u.A+14444+(2*r.y-1)*7222) < p7000 ∧ r.bh*u.B < p7000)
 def Cue.cubic (u : Cue) (hi : ℕ) : Bool :=
@@ -56,7 +56,7 @@ def Cue.pre (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.basic r lo hi && u.cubic hi && u.fees r hi
 def Covered (r : Ticket) (a b : ℕ) : Prop := r.al ≤ a ∧ a ≤ r.ah ∧ r.bl ≤ b ∧ b ≤ r.bh
 def Coherent (u : Cue) (r : Ticket) (lo hi : ℕ) : Prop :=
-  874 ≤ lo ∧ hi ≤ 5304 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
+  926 ≤ lo ∧ hi ≤ 5304 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
   ∀ a b h, Covered r a b → lo ≤ h → h ≤ hi →
     Fits (u.tangent lo hi) (u.box r a b) h ∧ a*u.A < p7000 ∧ 6*r.y*a < p7000 ∧
     (let d : ℚ := badDegree r.x r.y
@@ -724,7 +724,7 @@ def Pitch.units (d : Pitch) (q : Tray) (p k : ℕ) :=
   d.z*d.y*d.diag q p k - d.u*d.flat q p k
 def costCheck (lo A B cap wall : ℕ) : Bool :=
   let w := 4*denRoof*44009*wall
-  decide (3*100000000*lo*A*B*cap + w*(11208167900*A*B + 12957636*44009*lo*(A+B))
+  decide (3*100000000*lo*A*B*cap + w*(11868387400*A*B + 12957636*44009*lo*(A+B))
     < w*(57936601*lo*A*B))
 def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   let q := u.box r r.al r.bl
@@ -1134,7 +1134,7 @@ open Iris71.Certificate
 variable {r : Ticket} {u : Cue} {lo hi h i j a b : ℕ}
 variable {d : Pitch} {q : Tray} {l p k n : ℕ}
 def density (h a b : ℕ) : ℚ :=
-  57936601/100000000 - 112081679/(1000000*h) -
+  57936601/100000000 - 118683874/(1000000*h) -
     (12957636/100000000)*(44009/a+44009/b)
 theorem density_compare {A B c w : ℕ} (hl : 0 < lo) (ha : 0 < A) (hb : 0 < B)
     (hc : costCheck lo A B c w = true) :
@@ -1272,7 +1272,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   apply mem_bin.mpr
   intro e he
   have hb' := sections_le slots ![q.a*q.A-1,q.b*q.B-1] (marks5 g s t)
-    (loadWeights (47371+h) (3*h)) (n+1) hQ
+    (loadWeights (47362+h) (3*h)) (n+1) hQ
   rw [boxSpace,MvPolynomial.mem_restrictSupport_iff] at hb'
   obtain ⟨hx,hy,hs⟩ := hb' he
   have hs₀ : e 3 ≤ q.a*q.A-1 := hs 0
@@ -1281,7 +1281,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   exact ⟨hx,hy,by omega,by omega⟩
 def layerRank (g : Decoders) (s : K) (t : Finset K) (h : ℕ) (q : Tray) :=
   ∑ n ∈ range (horizon h), (finrank Ω (layers g s t h (q.a*q.A) (q.b*q.B) n):ℚ)
-theorem layer_lower (sp : SupplyPrice7101) (pk : Packet g s t h) (hl : 874 ≤ h) (hh : h ≤ 5304)
+theorem layer_lower (sp : SupplyPrice7101) (pk : Packet g s t h) (hl : 926 ≤ h) (hh : h ≤ 5304)
     (ha : 0 < q.a*q.A) (ha' : q.a*q.A < p7000)
     (hb : 0 < q.b*q.B) (hb' : q.b*q.B < p7000) :
     density h (q.a*q.A) (q.b*q.B)*h*44009*wall q*q.a*q.b ≤ 6*layerRank g s t h q := by

@@ -645,17 +645,17 @@ structure AxisRate (w u : ℚ) : Prop where
   positive : 0 < 101/100*w
   ceiling : 101/100*w ≤ 3252
   seven : 7 ≤ u
-  pay : 101/100*w ≤ reciprocal (72739*(101/100*w))*u
+  pay : 101/100*w ≤ reciprocal (72752*(101/100*w))*u
 theorem axis_rate (hv : 1 ≤ v) (ha : v ≤ a) (hb : 0 < b) (hr : 7 ≤ r)
     (h₁ : 101/100*b*a ≤ 3252)
-    (h₂ : 101/100*b ≤ reciprocal (72739*(101/100*b*a))*r) :
+    (h₂ : 101/100*b ≤ reciprocal (72752*(101/100*b*a))*r) :
     AxisRate (b*v) (r*v) := by
   have h₀ : 0 < v := by linarith only [hv]
   have hr' : 0 < r := by linarith only [hr]
   have hl := mul_le_mul_of_nonneg_left ha (show (0:ℚ) ≤ 101/100*b by positivity)
   rw [mul_assoc (101/100:ℚ) b v] at hl
   refine ⟨by positivity,hl.trans h₁,hr.trans (le_mul_of_one_le_right hr'.le hv),?_⟩
-  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72739))
+  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72752))
   rw [←mul_assoc,←mul_assoc _ r]
   rw [←mul_assoc (101/100:ℚ) b v] at he
   exact mul_le_mul_of_nonneg_right (h₂.trans (mul_le_mul_of_nonneg_right he hr'.le)) h₀.le
@@ -671,13 +671,13 @@ theorem axis_rate_full (hv : 1 ≤ v) (ha : v ≤ 28) :
     AxisRate (v/Plane.a θ) (34*v) := by
   rw [show v/Plane.a θ = 1/Plane.a θ*v by ring]
   apply axis_rate hv ha <;> norm_num [Plane.a,θ,reciprocal,max_def,min_def]
-theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72739)
+theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72752)
     {D : Sheet} (hd : D.Span c (val 101000000*w)) :
     D.N*Census.scale ≤ u*Census.p*D.H := by
   rw [Sheet.Span,show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]] at hd
   have hw := r.positive
   have hp := r.pay
-  have hL : (c.L:ℚ) ≤ 72739 := by exact_mod_cast hc
+  have hL : (c.L:ℚ) ≤ 72752 := by exact_mod_cast hc
   have h₁ := reciprocal_anti (mul_le_mul_of_nonneg_right hL hw.le)
   have hu : 0 ≤ u := by linarith only [r.seven]
   have h₂ := hp.trans (mul_le_mul_of_nonneg_right h₁ hu)

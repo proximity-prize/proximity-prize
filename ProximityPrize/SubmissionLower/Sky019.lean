@@ -865,9 +865,9 @@ structure Caps (u n n' H : ℚ) : Prop where
   height : 0 ≤ H
   cap : u*n' ≤ 49/1000*p
 inductive Price (n n' H N : ℚ) : Prop where
-  | value (bound : N ≤ 10270*H)
+  | value (bound : N ≤ 10272*H)
   | seed (bound : N ≤ p*3*n/1000+n')
-  | rectangle (bound : N ≤ 1027/100*(9*n*n'/1000+1000*H))
+  | rectangle (bound : N ≤ 10272/1000*(9*n*n'/1000+1000*H))
   | relation {a j δ : ℚ}
       (ha : 1 ≤ a) (hj : 1 ≤ j) (hn : Rect.Narrow 9 v 1000 n a j)
       (hd : δ*n ≤ (a*j+a+j)*(a*n'+j*H))
@@ -881,15 +881,15 @@ theorem Caps.small (h : Caps u n n' H) : n' ≤ 980/171*p := by
 theorem Caps.loss (h : Caps u n n' H) : 10516*H ≤ 600000000*(41/20000)*u*H :=
   mul_le_mul_of_nonneg_right (by linarith only [h.time]) h.height
 theorem Caps.rectangle (h : Caps u n n' H) :
-    1027/100*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
-  have h₀ : 1027/100*9*n'/1000 ≤ μ u * p := by
+    10272/1000*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
+  have h₀ : 10272/1000*9*n'/1000 ≤ μ u * p := by
     apply le_trans _ (mul_le_mul_of_nonneg_right (le_max_left _ _) p_pos.le)
     rw [div_mul_eq_mul_div _ u p]
     apply (le_div_iff₀ h.pos).mpr
     linarith only [h.cap,p_pos]
   unfold bill error
   linarith only [mul_le_mul_of_nonneg_right h₀ h.degree.le,h.loss,h.reverse,h.height,h.degree]
-theorem Caps.value (h : Caps u n n' H) : 10270*H ≤ bill u n n' H := by
+theorem Caps.value (h : Caps u n n' H) : 10272*H ≤ bill u n n' H := by
   apply le_trans _ h.rectangle
   linarith only [mul_nonneg h.degree.le h.reverse]
 theorem Caps.seed (h : Caps u n n' H) : p*3*n/1000+n' ≤ bill u n n' H := by
@@ -972,8 +972,8 @@ structure Frame (P : Phase) (E : ℚ) : Prop where
   eta : P.late*p*norm E*E ≤ 3*gap*scale
   cap : (7281/200)*reverseNorm E*E ≤ 49/1000*p*gap
   forward : (7281/200)*norm E*E ≤ 7/2000*p*gap
-  line : P.L₀+94736*θ ≤ P.L
-  high : 2*max (94736+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
+  line : P.L₀+94718*θ ≤ P.L
+  high : 2*max (94718+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
 theorem frame_first : Frame first E₁ := by
   constructor <;> norm_num [first,E₁,A,B,V,θ,norm,reverseNorm,gap,p,scale,val,unit,
     Certificate.rat,max_def]

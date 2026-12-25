@@ -154,7 +154,7 @@ structure Host (c : Phase) (E : ℚ) (P : Ideal R) (axis : Bool) (ρ : Entry)
   packet : Packet g w₀ Γ h
   tuning : Tuning c h
   frame : Frame c E
-  price : c.L ≤ 72739
+  price : c.L ≤ 72752
   high : E ≤ Dual.E₁
   labels : On g w₀ P Γ'
   sample : Γ' ⊆ Γ

@@ -131,9 +131,9 @@ theorem index_factor (hr : R ≠ 0) (h : H ∣ R) : index H ≤ index R := by
 structure Seed (f : Family) (y : K → Coord → E)
     (R : MvPolynomial Coord (Polynomial k)) : Prop where
   ne : R ≠ 0
-  degree : R.totalDegree ≤ 194
-  order : index R ≤ 83
-  height : altitude 131944 R < 145*178440
+  degree : R.totalDegree ≤ 201
+  order : index R ≤ 85
+  height : altitude 131996 R < 150*178431
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
   count : 245350000000000000 = f.labels.card
 
@@ -154,16 +154,16 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 131944 H < 145*178440 :=
+theorem short_height (hr : Seed f y R) : altitude 131996 H < 150*178431 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (145*178440) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (150*178431) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
-theorem degree (hr : Seed f y R) : H.totalDegree ≤ 194 :=
+theorem degree (hr : Seed f y R) : H.totalDegree ≤ 201 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
-theorem bound (hr : Seed f y R) : index H ≤ 83 :=
+theorem bound (hr : Seed f y R) : index H ≤ 85 :=
   (index_factor hr.ne h.divides).trans hr.order
 
 theorem short (hr : Seed f y R) : ShortEq k (toE H) :=
@@ -1042,7 +1042,7 @@ theorem primary_cost : Contact.cost 7619 3284 3284 5685 = 9483213672398001 := by
   rewrite [cost_fast (by decide)]
   decide +kernel
 
-theorem reserve_cost : Contact.cost 15988 6891 6891 11930 = 385140171716603698 := by
+theorem reserve_cost : Contact.cost 47964 20673 20673 35790 = 93483318017757432235 := by
   rewrite [cost_fast (by decide)]
   decide +kernel
 

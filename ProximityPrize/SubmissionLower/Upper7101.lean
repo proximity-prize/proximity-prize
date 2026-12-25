@@ -8,16 +8,16 @@ set_option maxRecDepth 22000
 open Finset
 def scan (u q : ℕ) : Bool :=
   (List.range 42).all fun k => (List.range (42-k)).all fun j =>
-    decide (k*(k*262144 + 2*u*k + 2*k*(28*178440-j*(131071-u))
+    decide (k*(k*262144 + 2*u*k + 2*k*(28*178431-j*(131071-u))
       - k*k*(131071-u) - 262144*Quota71.loss k (28-j)) ≤ q)
 theorem of_scan {u q : ℕ} (h : scan u q = true) :
-    Pin71.Quota 41 28 262144 u 178440 (131071-u) q := by
+    Pin71.Quota 41 28 262144 u 178431 (131071-u) q := by
   intro k j _ hkj
   have h₁ := List.all_eq_true.mp h k (List.mem_range.mpr (by omega))
   exact of_decide_eq_true (List.all_eq_true.mp h₁ j (List.mem_range.mpr (by omega)))
 theorem below {u q b a : ℕ} (hu : b+a ≤ u)
-    (hc : Pin71.Quota 41 28 262144 u 178440 (131071-u) q) :
-    Pin71.Quota 41 28 262144 b 178440 (131071+b-a-2*b) q := by
+    (hc : Pin71.Quota 41 28 262144 u 178431 (131071-u) q) :
+    Pin71.Quota 41 28 262144 b 178431 (131071+b-a-2*b) q := by
   have hb : b ≤ u := by omega
   have hd : 131071-u ≤ 131071+b-a-2*b := by omega
   intro k j hk hkj
@@ -25,7 +25,7 @@ theorem below {u q b a : ℕ} (hu : b+a ≤ u)
   apply Nat.mul_le_mul_left
   have h₁ := Nat.mul_le_mul_right k (Nat.mul_le_mul_left 2 hb)
   have h₂ := Nat.mul_le_mul_left (2*k)
-    (Nat.sub_le_sub_left (Nat.mul_le_mul_left j hd) (28*178440))
+    (Nat.sub_le_sub_left (Nat.mul_le_mul_left j hd) (28*178431))
   have h₃ := Nat.mul_le_mul_left (k*k) hd
   omega
 theorem toll_c (n H : ℕ) : toll 41 H n 28 0 = 406*n*(H+1) := by
@@ -40,22 +40,22 @@ theorem room_enough (b a H : ℕ)
     (hh : 41*2130706433 ≤ H)
     (hc : 406*262144*(H+1)+(861*b*(H+1)+12341*b*1+
        (861*b*(H+1)+12341*b*2130706433))+861*(131071+b-a)*(H+1) <
-        42*(28*178440+2*41*b)*(H+1)) :
-    fastSpace 41 (28*178440+2*41*b) (131071+b-a) H 262144 28 b 41 1 b 2130706433 := by
+        42*(28*178431+2*41*b)*(H+1)) :
+    fastSpace 41 (28*178431+2*41*b) (131071+b-a) H 262144 28 b 41 1 b 2130706433 := by
   rw [fastSpace,toll_c,toll_p b H 1 (by omega),toll_p b H _ hh]
   exact Nat.add_lt_add_iff_right.mp (hc.trans_le (supply_lower ..))
-theorem scan12500 : Pin71.Quota 41 28 262144 12500 178440 (131071-12500) 1434614807 :=
+theorem scan12500 : Pin71.Quota 41 28 262144 12500 178431 (131071-12500) 1434130463 :=
   of_scan (by decide +kernel)
-theorem scan15091 : Pin71.Quota 41 28 262144 15091 178440 (131071-15091) 1566582210 :=
+theorem scan15091 : Pin71.Quota 41 28 262144 15091 178431 (131071-15091) 1566097866 :=
   of_scan (by decide +kernel)
 theorem covers {b a : ℕ} (hl : 11220 ≤ b+a) (hu : b+a ≤ 15091) :
-    ∃ H q, Pin71.Profile 2130706433 Box71.fieldSize73 245350000000000000 262144 b 178440
-      (131071+b-a) 28 41 (28*178440+2*41*b) H 500000000 q := by
+    ∃ H q, Pin71.Profile 2130706433 Box71.fieldSize73 245350000000000000 262144 b 178431
+      (131071+b-a) 28 41 (28*178431+2*41*b) H 500000000 q := by
   by_cases case12501 : 12501 ≤ b+a
-  · refine ⟨957900000000,1566582210,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
+  · refine ⟨957900000000,1566097866,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
       ?_,?_,by decide,?_,?_,below (by omega) scan15091,by decide,?_,?_,?_,?_⟩ <;>
       (try simp only [Box71.fieldSize73]) <;> omega
-  refine ⟨1330000000000,1434614807,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
+  refine ⟨1400000000000,1434130463,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
       ?_,?_,by decide,?_,?_,below (by omega) scan12500,by decide,?_,?_,?_,?_⟩ <;>
       (try simp only [Box71.fieldSize73]) <;> omega
 end Koala73.Polar.Full7101

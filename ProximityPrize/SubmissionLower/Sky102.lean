@@ -67,11 +67,11 @@ theorem Book.voting {idx : ℕ → ℕ} (v : b.Valid lo hi) (hd : 0 < d)
   obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆⟩ := hu
   have hz := v i hi pk hl hh hs on₀ p ig light h₁ h₂ h₃ h₄ h₅ h₆ hn hN hn₀ quart tiny
   exact ⟨j,hj,hv.relax (by positivity) hcls (by rw [h₁,h₂]) h₃ h₅ hz (Or.inr (by rw [h₁,h₂]))⟩
-theorem first_vote (v : book880.Valid 874 1257) : FirstVote := by
+theorem first_vote (v : book880.Valid 926 1239) : FirstVote := by
   unfold FirstVote
   rw [show E₁ = ((1841:ℕ):ℚ)/↑(100:ℕ) by norm_num [E₁]]
   exact Book.voting v (by decide) verified880 outside880
-theorem second_vote (v : book1080.Valid 1258 5304) : SecondVote := by
+theorem second_vote (v : book1080.Valid 1240 5304) : SecondVote := by
   unfold SecondVote
   rw [show E₂ = ((404:ℕ):ℚ)/↑(27:ℕ) by norm_num [E₂]]
   exact Book.voting v (by decide) verified1080 outside1080
@@ -97,7 +97,7 @@ def TinyLinear : Prop :=
     dim (planeIdeal P) = 3 → PlaneLaw P F 1 → InGraph P F H →
     1 ≤ planeA F → 1 ≤ planeB F → planeA F ≤ 11000 → planeB F ≤ 2000 →
     0 < tinyFee (planeX F) (planeY F) →
-    Γ.card ≤ (if planeY F = 2 then 14000 else 400000) * (2130706433*planeB F+30100)
+    Γ.card ≤ (if planeY F = 2 then 14550 else 400000) * (2130706433*planeB F+30100)
 end Iris71.Geo.Radial
 end
 end
@@ -260,7 +260,7 @@ theorem Host.vote_apply (q : Host c E P true z g s t Γ h I D sh cv)
 theorem Host.tiny_front (q : Host c E P true z g s t Γ h I D sh cv)
     (he : 1496/100 ≤ E) (hv : dim (planeIdeal P) = 3)
     (p : PlaneLaw P F 1) (hy : 1 ≤ planeY F)
-    (hc : Γ.card ≤ 14000*(2130706433*planeB F+30100)) : Outcome c A₀ P z := by
+    (hc : Γ.card ≤ 14550*(2130706433*planeB F+30100)) : Outcome c A₀ P z := by
   apply q.small_front
   have b := q.axis_bounds he hv p hy
   have hi := q.axisI
@@ -658,8 +658,8 @@ structure Fits (r : Tangent) (q : Tray) (h : ℕ) : Prop where
   first : q.a*(q.y*q.A+14444+(2*q.y-1)*7222) < p7000
   second : q.b*q.B < p7000
   Lpos : 0 < r.L
-  Lbound : (36335+h:ℚ) ≤ r.L*((129/1000)*p7000)
-  ebound : (47371+h:ℚ) ≤ r.e*(3*h)
+  Lbound : (36353+h:ℚ) ≤ r.L*((129/1000)*p7000)
+  ebound : (47362+h:ℚ) ≤ r.e*(3*h)
   α : 0 ≤ r.α
   β : 0 < r.β
   c : 0 ≤ r.c
@@ -680,7 +680,7 @@ def envelope (r : Tangent) (q : Tray) (i j : ℕ) : ℚ :=
 def OrderPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h n i A B d : ℕ}
     {P : Ideal R} {F Q : R} {G : Root F} {H : Raw} {r : Tangent},
-    Packet g s t h → 874 ≤ h → h ≤ 5304 → Γ ⊆ t →
+    Packet g s t h → 926 ≤ h → h ≤ 5304 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     Fits r (tray F A B) h →
     (∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z)) →
@@ -690,10 +690,10 @@ def OrderPrice : Prop :=
 def BadPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h d : ℕ}
     {P : Ideal R} {F : R} {G : Root F} {H : Raw} {L : ℚ},
-    Packet g s t h → 874 ≤ h → h ≤ 5304 → Γ ⊆ t →
+    Packet g s t h → 926 ≤ h → h ≤ 5304 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     TwoLight P → On g s P Γ → (∀ z ∈ Γ, ¬Regular F (jetH H) (botH H) (point g s z)) →
-    6*planeY F*planeA F < p7000 → (36335+h:ℚ) ≤ L*((129/1000)*p7000) →
+    6*planeY F*planeA F < p7000 → (36353+h:ℚ) ≤ L*((129/1000)*p7000) →
     L*badDegree (planeX F) (planeY F) < 1 →
     let m : ℚ := badDegree (planeX F) (planeY F)
     let k : ℚ := badHeight (planeY F) (planeA F) (planeB F)
@@ -897,7 +897,7 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 theorem radius_cap {u : ℚ} (hp : 0 < m)
-    (hu : (36335+h:ℚ) ≤ u*((129/1000)*p7000)) :
+    (hu : (36353+h:ℚ) ≤ u*((129/1000)*p7000)) :
     radius h d m ≤ u*d/m := by
   have h₀ : 0 < (129/1000:ℚ)*p7000 := by unfold p7000;norm_num
   have h₁ : 0 < (m:ℚ) := by positivity

@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.SummitBanks7101
 import ProximityPrize.SubmissionLower.SummitRect7101
 import ProximityPrize.SubmissionLower.SummitFactor7101
 
-/- Adapted from eylonyogev’s 71.00 proof for the 178440 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178431 agreement threshold. -/
 set_option linter.unusedSectionVars false
 set_option Elab.async false
 /- RangeRescue71 -/
@@ -25,7 +25,7 @@ open scoped Polynomial Classical
 noncomputable section
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 9000
-abbrev cap : ℕ := 73000000000000000
+abbrev cap : ℕ := 86200000000000000
 def axisCap (e : ℕ) : ℕ := (witness e).order 1-1
 private theorem budget (i : Fin 74) :
     (rate (max 3 i.val)+(2*i.val-1))*(p+1)*axisCap i.val+(max 3 i.val-1)*i.val≤cap ∧
@@ -152,7 +152,7 @@ open K1_13_5_3
 open K1_14_2_5 (clear_equation factor_cover)
 open K1_14_3_6 (power totalCap topCap)
 open scoped Classical BigOperators
-private abbrev agreement : ℕ := 178440
+private abbrev agreement : ℕ := 178431
 private abbrev blockLength : ℕ := 262144
 abbrev endpointDegree : ℕ := 142290
 structure FixedWord (w : I → K) (U : Finset K) (s : K → (Polynomial K)) (d : ℕ) : Prop where
@@ -251,7 +251,7 @@ private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 142290
     have hp : (0 : ℚ) < ((agreement - d : ℕ) : ℚ) := by exact_mod_cast Nat.sub_pos_of_lt hdA
     apply (div_le_iff₀ hp).mpr
     rw [Nat.cast_sub hdN, Nat.cast_sub hdA.le]
-    change (262144 : ℚ) - d ≤ 17 * ((178440 : ℚ) - d)
+    change (262144 : ℚ) - d ≤ 17 * ((178431 : ℚ) - d)
     have hQ : (d : ℚ) ≤ 142290 := by exact_mod_cast hh
     linarith only [hQ]
   have hDensity : 1 ≤ density := by
@@ -888,18 +888,18 @@ private def rescueHistTables : List (List Mass) := [
     ![(1217 : ℚ) / 2, 16592, 57647, 501670],
     ![(1217 : ℚ) / 2, 16592, 57647, 501670],
     ![(1414 : ℚ) / 3, (38068 : ℚ) / 3, (133438 : ℚ) / 3, 375360],
-    ![(1728 : ℚ) / 5, (46558 : ℚ) / 5, (163093 : ℚ) / 5, 275621],
-    ![(2057 : ℚ) / 7, (55355 : ℚ) / 7, 27725, (1634550 : ℚ) / 7],
-    ![(2718 : ℚ) / 11, (73474 : ℚ) / 11, (256734 : ℚ) / 11, (2184840 : ℚ) / 11],
-    ![(383 : ℚ) / 2, (64701 : ℚ) / 10, (193901 : ℚ) / 10, (2184840 : ℚ) / 11],
-    ![(2195 : ℚ) / 13, (81813 : ℚ) / 13, (229883 : ℚ) / 13, (2184840 : ℚ) / 11],
-    ![(2195 : ℚ) / 13, (91275 : ℚ) / 17, (229883 : ℚ) / 13, 182250],
-    ![(2195 : ℚ) / 13, (91275 : ℚ) / 17, (229883 : ℚ) / 13, 167790],
-    ![(2143 : ℚ) / 15, (29495 : ℚ) / 6, 14552, 167790],
-    ![(2143 : ℚ) / 15, (29495 : ℚ) / 6, 14552, 167790],
-    ![(2143 : ℚ) / 15, (29495 : ℚ) / 6, 14552, (1139153 : ℚ) / 7],
-    ![(5751 : ℚ) / 43, (208353 : ℚ) / 43, (596378 : ℚ) / 43, (1139153 : ℚ) / 7],
-    ![(5751 : ℚ) / 43, (208353 : ℚ) / 43, (596378 : ℚ) / 43, (1139153 : ℚ) / 7]
+    ![(1728 : ℚ) / 5, 9423, 32730, 285090],
+    ![(2057 : ℚ) / 7, (56584 : ℚ) / 7, (195304 : ℚ) / 7, (1739015 : ℚ) / 7],
+    ![(2718 : ℚ) / 11, (75706 : ℚ) / 11, (258966 : ℚ) / 11, (2374560 : ℚ) / 11],
+    ![(383 : ℚ) / 2, (64701 : ℚ) / 10, (193901 : ℚ) / 10, (2374560 : ℚ) / 11],
+    ![(2195 : ℚ) / 13, (81813 : ℚ) / 13, (229883 : ℚ) / 13, (2374560 : ℚ) / 11],
+    ![(2195 : ℚ) / 13, (94897 : ℚ) / 17, (229883 : ℚ) / 13, 200360],
+    ![(2195 : ℚ) / 13, (94897 : ℚ) / 17, (229883 : ℚ) / 13, (4796125 : ℚ) / 26],
+    ![(2143 : ℚ) / 15, (25663 : ℚ) / 5, (443063 : ℚ) / 30, (4796125 : ℚ) / 26],
+    ![(2143 : ℚ) / 15, (25663 : ℚ) / 5, (443063 : ℚ) / 30, (4796125 : ℚ) / 26],
+    ![(2143 : ℚ) / 15, (25663 : ℚ) / 5, (443063 : ℚ) / 30, (1251370 : ℚ) / 7],
+    ![(5751 : ℚ) / 43, (218963 : ℚ) / 43, 14116, (1251370 : ℚ) / 7],
+    ![(5751 : ℚ) / 43, (218963 : ℚ) / 43, 14116, (1251370 : ℚ) / 7]
   ],
   [
     ![1422, 22424, 134036, 945984],
@@ -980,20 +980,20 @@ private def seedRunTables : List (List Mass) := [
 [![0, 0, 0, 0],
 ![11849, 966, 251, 0],
 ![11849, 1019, 265, 0],
-![11856, 1083, 282, 0],
+![11863, 1083, 282, 0],
 ![13248, 1122, 292, 0],
-![16213, 1371, 357, 0],
-![19230, 1632, 425, 0],
-![25704, 2156, 562, 0],
+![16770, 1371, 357, 0],
+![20459, 1632, 425, 0],
+![27936, 2156, 562, 0],
 ![31126, 2156, 562, 0],
 ![43308, 2156, 562, 0],
 ![43308, 2482, 645, 0],
-![51324, 4020, 1048, 0],
-![72250, 4020, 1048, 0],
-![72250, 4596, 1200, 0],
-![72250, 5284, 1379, 0],
-![107543, 5284, 1379, 0],
-![107543, 5819, 1533, 0],
+![56425, 4020, 1048, 0],
+![78753, 4020, 1048, 0],
+![78753, 4596, 1200, 0],
+![78753, 5284, 1379, 0],
+![118153, 5284, 1379, 0],
+![118153, 5819, 1533, 0],
 ![420000, 5819, 1533, 0]],
 [![0, 0, 0, 0],
 ![13848, 565, 150, 0],
@@ -1024,7 +1024,7 @@ private theorem seedRun_step (rect : Fin 4) (i : Fin 17) (k : Fin 4) :
   fin_cases rect <;> fin_cases i <;> fin_cases k <;> decide +kernel
 private theorem seedRun_len (rect : Fin 4) : (seedRunTable rect).length = 18 := by
   fin_cases rect <;> decide
-private def seedLimitVals : List ℚ := [(1050863044922017 : ℚ) / 4594590, (167559627033151 : ℚ) / 765765, (1351066037028657 : ℚ) / 7317310, (1948087362319 : ℚ) / 12155]
+private def seedLimitVals : List ℚ := [(1050863044922017 : ℚ) / 4594590, (167559627033151 : ℚ) / 765765, (61910959899812 : ℚ) / 332605, (1948087362319 : ℚ) / 12155]
 private def seedLimitVal (rect : Fin 4) : ℚ := seedLimitVals.getD rect.val 0
 private theorem seedLimit_eq_val (rect : Fin 4) : seedLimit rect = seedLimitVal rect := by
   have hR : ∀ i ≤ 17, ∀ k, P1_7_4.running (cutWeight rect 0) i k = (seedRunTable rect).getD i (fun _ => 0) k := by
@@ -1057,8 +1057,8 @@ theorem rate_spec (rect : Fin 4) {i : ℕ} (hi : i < 17) :
     have hq : ((p + 1 : ℕ) : ℚ) ≤ ((81 * degreeRate rect i : ℕ) : ℚ) := by exact_mod_cast base
     push_cast at hq ⊢; linarith
   exact ⟨⟨hbase, Nat.cast_nonneg _, fun g hp hg => height_of_checkNat _ _ height g hp hg⟩, degree⟩
-def lambda : ℚ := ((262144 : ℚ)/178440)*endpointDegree
-def mu : ℚ := ((262144-endpointDegree : ℕ) : ℚ)/(178440-endpointDegree : ℕ)
+def lambda : ℚ := ((262144 : ℚ)/178431)*endpointDegree
+def mu : ℚ := ((262144-endpointDegree : ℕ) : ℚ)/(178431-endpointDegree : ℕ)
 def rankB (rect : Fin 4) : ℕ := initialCap rect 2+2
 def rankJ (rect : Fin 4) : ℕ := initialCap rect 1+1
 def tau : ℚ := 49/100
@@ -1118,20 +1118,20 @@ private def lossRunTables : List (List Mass) := [
 ![0, (rankWeight 2 1), (rankWeight 2 2), 0],
 ![779663915624, 141284692701, 16515793976, 1646400615],
 ![803286693300, 144183486785, 18033799875, 1680123850],
-![803286693300, 149404867311, 18033799890, 1906340022],
+![803286693300, 149452187808, 18033799890, 1906340022],
 ![818191035072, 162046792362, 18033799988, 2044364416],
-![946442013926, 200329268631, 20840054214, 2648851821],
-![1122560903460, 237950669454, 24809588350, 3153395025],
-![1352288005488, 325657167192, 29566832364, 4640259780],
-![1352288005488, 384567655348, 29566832364, 4640259780],
+![978957168540, 204462071052, 20840054214, 2648851821],
+![1194304395418, 247069545891, 24809588350, 3153395025],
+![1469713574592, 344086099272, 29566832364, 4640259780],
+![1469713574592, 384567655348, 29566832364, 4640259780],
 ![2843472143376, 399050401928, 29742608316, 4640259780],
-![2930725289700, 399050401928, 51860570970, 4640259780],
-![4604889721068, 604927229556, 94028610936, 4987310432],
-![5508773789000, 666468792354, 94028610936, 4987310432],
-![7258916194036, 784075452265, 160415083200, 4987310432],
-![7794963246981, 857018131482, 160415083311, 4987310706],
-![10857980162983, 913135691301, 160415083311, 4987310706],
-![10857980162983, 913135691301, 196873837167, 4987310706],
+![3221948526992, 413020306596, 51860570970, 4640259780],
+![5062561423725, 629202296840, 94028610936, 4987310432],
+![6004601553012, 703115661991, 94028610936, 4987310432],
+![7880658320672, 798609404024, 160415083200, 4987310432],
+![8562838493490, 880891400496, 160415083311, 4987310706],
+![11929209062393, 957752354021, 160415083311, 4987310706],
+![11929209062393, 957752354021, 196873837167, 4987310706],
 ![68111212260000, 1510851266561, 196873837167, 4987310706]],
 [![0, 0, 0, 0],
 ![0, (rankWeight 3 1), (rankWeight 3 2), 0],
@@ -1194,20 +1194,20 @@ private def pointRunTables : List (List Mass) := [
 [![0, 0, 0, 0],
 ![0, 0, 11849, 1217],
 ![0, 0, 11849, 1284],
-![0, 0, 11856, 1365],
+![0, 0, 11863, 1365],
 ![0, 0, 13248, 1414],
-![0, 0, 16213, 1728],
-![0, 0, 19230, 2057],
-![0, 0, 25704, 2718],
+![0, 0, 16770, 1728],
+![0, 0, 20459, 2057],
+![0, 0, 27936, 2718],
 ![0, 0, 31126, 2718],
 ![0, 0, 43308, 2718],
 ![0, 0, 43308, 3127],
-![0, 0, 51324, 5068],
-![0, 0, 72250, 5068],
-![0, 0, 72250, 5796],
-![0, 0, 72250, 6663],
-![0, 0, 107543, 6663],
-![0, 0, 107543, 7352],
+![0, 0, 56425, 5068],
+![0, 0, 78753, 5068],
+![0, 0, 78753, 5796],
+![0, 0, 78753, 6663],
+![0, 0, 118153, 6663],
+![0, 0, 118153, 7352],
 ![0, 0, 420000, 7352]],
 [![0, 0, 0, 0],
 ![0, 0, 13848, 715],
@@ -1455,7 +1455,7 @@ theorem exceptional_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M 
   by_cases small : K1_14_2_2_2_1.jetDegree G ≤ 1 ∧ K1_14_2_2_2_1.seedDegree G ≤ 19
   · let T := Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ)=0)
     have sub : T ⊆ Γ := Finset.filter_subset _ _
-    have words : RetainedShortening.Word 178440 142290 M.word F.scalar T := by
+    have words : RetainedShortening.Word 178431 142290 M.word F.scalar T := by
       refine ⟨F.distinct.mono sub,?_,?_⟩
       · intro γ hγ
         rcases (F.mark γ (sub hγ)).scalar_degree with zero|degree
@@ -1468,7 +1468,7 @@ theorem exceptional_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M 
         exact ⟨mark.bad.support,mark.bad.agreement,mark.scalar_hits⟩
     have ng := (FarSummitHelperSource.helper_common_caps Crt (word M) lo (by omega)
       common.1 common.2.2.1 common.2.1 common.2.2.2).1
-    have priced := Lower6960.ShortOde.jet_count (a:=178440) (d:=142290) (u:=19)
+    have priced := Lower6960.ShortOde.jet_count (a:=178431) (d:=142290) (u:=19)
       (by decide) (by decide) (by decide) words M.label (label_injective M) small.1 ng small.2
       (fun _ hγ => (Finset.mem_filter.mp hγ).2)
     refine ⟨T,∅,priced.trans (by decide +kernel),?_,?_⟩

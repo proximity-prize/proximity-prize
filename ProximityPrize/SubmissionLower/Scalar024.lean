@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.03. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.02. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Scalar023
 
 open Aster71
@@ -16,7 +16,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7103.Contact
+namespace Scalar7102.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -86,7 +86,7 @@ theorem read_order [CharP k 2130706433] (hp : P.eval α = β)
   rw [hp] at ht
   exact moves.passes (RingHom.id (Polynomial k)) ht hh
 
-end Scalar7103.Contact
+end Scalar7102.Contact
 end
 end
 
@@ -97,7 +97,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7103.Contact
+namespace Scalar7102.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -150,7 +150,7 @@ theorem regular_sum (hi : Function.Injective pin)
   have hh' := sum_adjust J μ
   omega
 
-end Scalar7103.Contact
+end Scalar7102.Contact
 end
 end
 
@@ -161,7 +161,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7103.Contact
+namespace Scalar7102.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -231,7 +231,7 @@ theorem quotient_pick {δ : ℕ} (h₁ : ∀ i,finrank k ((physical k a w w d n)
   rw [←card_univ,←smul_eq_mul,←sum_const]
   exact sum_le_sum fun i _ => h₁ i
 
-end Scalar7103.Contact
+end Scalar7102.Contact
 end
 end
 
@@ -242,7 +242,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7103.Contact
+namespace Scalar7102.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -262,7 +262,7 @@ variable {J : Finset ι} {P : Polynomial k} {μ : ι → ℕ}
 def congruent (pin msg : ι → k) (μ : ι → ℕ) (H F : Form k) :=
   ∀ i,∃ G,lineX (pin i)^(μ i) ∣ tube (pin i) (msg i) (F-H*G)
 
-def limitAt (d L m e : ℕ) := m*178440-e*(L+178440-d)
+def limitAt (d L m e : ℕ) := m*178431-e*(L+178431-d)
 
 variable [CharP k 2130706433]
 
@@ -279,7 +279,7 @@ theorem read_congruent (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
   rwa [map_sub,map_mul,hz,zero_mul,sub_zero] at hh
 
 theorem regular_vanish (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
-    (hits : ∀ i ∈ J,P.eval (pin i) = msg i) (hc : J.card=178440)
+    (hits : ∀ i ∈ J,P.eval (pin i) = msg i) (hc : J.card=178431)
     (hh : ∀ i,Precision (pin i) (msg i) H (μ i))
     (hF : congruent pin msg (fun i => m-e*μ i) H F)
     (hz : eval (state P) H = 0) (hs : eval (state P) (pderiv 3 H) ≠ 0)
@@ -288,14 +288,14 @@ theorem regular_vanish (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
   have he := regular_sum hi hp hits hh hs
   rw [hc] at he
   have hw := Nat.mul_le_mul_left e
-    (show ∑ i ∈ J,μ i ≤ altitude d H+178440-d by omega)
+    (show ∑ i ∈ J,μ i ≤ altitude d H+178431-d by omega)
   have hx := sum_shortfall J μ e m
   rw [hc] at hx
   apply read_congruent hi hp hits hF hz
   unfold limitAt at ht
   omega
 
-end Scalar7103.Contact
+end Scalar7102.Contact
 end
 end
 
@@ -306,7 +306,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7103.Contact
+namespace Scalar7102.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -354,7 +354,7 @@ theorem Meter.pick [Fintype ι] {μ : ι → ℕ} (h : Meter H.totalDegree (Raw.
       ¬H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F :=
   quotient_pick (r₀:=fun i => m-e*μ i) (fun i => h.fee hH (hp i) _ _) (by rw [hc];exact hg)
 
-end Scalar7103.Contact
+end Scalar7102.Contact
 end
 end
 

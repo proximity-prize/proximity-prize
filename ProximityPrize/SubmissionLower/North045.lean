@@ -170,8 +170,8 @@ theorem curve_count (keep : Keep) (hk₂ : keep.second = false) (M : Model) {Γ 
     {x y : Class4} (hx : Chamber4 x.1) (hy : Chamber4 y.1)
     (hfx : HasCap4 f x) (hgy : HasCap4 g y)
     {l : Cap4} (hkeep : Admissible keep l) (hch : Chamber4 l) (hpos : 1 ≤ l.1)
-    {R : ℕ} (heps : 1000 * lamMode1 178440 (131071 + M.overhead.toNat) l < 129 * p7000)
-    (hk : Kcost1 178440 (131071 + M.overhead.toNat) l ≤ R)
+    {R : ℕ} (heps : 1000 * lamMode1 178431 (131071 + M.overhead.toNat) l < 129 * p7000)
+    (hk : Kcost1 178431 (131071 + M.overhead.toNat) l ≤ R)
     (h1 : x.1.1 + y.1.1 ≤ l.1 + 2)
     (h2 : x.1.2.1 + y.1.2.1 ≤ l.2.1 + 1)
     (h3 : x.1.2.2.1 + y.1.2.2.1 = 0)
@@ -253,13 +253,13 @@ theorem curve_count (keep : Keep) (hk₂ : keep.second = false) (M : Model) {Γ 
       (by change 1 + _ + _ ≤ l.2.2.1 + 1;omega)
       (by change 2 + _ + _ ≤ l.2.2.2 + 3;omega)
       hasCap4_X_2 hfx hgy hc
-    have hi' := selected_jet keep M F hlo hhi l C hkeep (retune (T' := 178440) (k' := 131071 + M.overhead.toNat) hi heps)
+    have hi' := selected_jet keep M F hlo hhi l C hkeep (retune (T' := 178431) (k' := 131071 + M.overhead.toNat) hi heps)
       (pts C) hsub (fun γ hγ f hf => by
         have h0 : C ≤ pointKer4 (Q γ) := (Finset.mem_filter.mp hγ).2
         exact RingHom.mem_ker.mp (h0 hf))
     rw [deg4Cap_eq_curveDeg4 hc1 hch] at hi'
     push_cast at hi'
-    have hkk : (Kcost1 178440 k l : ℚ) ≤ (R : ℚ) := by exact_mod_cast hk
+    have hkk : (Kcost1 178431 k l : ℚ) ≤ (R : ℚ) := by exact_mod_cast hk
     have hll := mul_le_mul_of_nonneg_right hkk hL
     unfold k at hll
     linarith

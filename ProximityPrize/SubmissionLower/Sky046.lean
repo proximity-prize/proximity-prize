@@ -40,7 +40,7 @@ theorem law_le {n u d : ℕ} (hu : 2 ≤ u)
     have hh : (10000:ℚ)*n ≤ 10000*u+10000*d+89000*((u-1:ℕ):ℚ)*d := by exact_mod_cast hn
     rwa [Nat.cast_sub (show 1 ≤ u by omega),Nat.cast_one] at hh
   linarith only [hh,show (0:ℚ) ≤ d from Nat.cast_nonneg _]
-theorem Packet.value_price (p : Packet G w t h) (hl : 874 ≤ h) (hh : h ≤ 5304)
+theorem Packet.value_price (p : Packet G w t h) (hl : 926 ≤ h) (hh : h ≤ 5304)
     (hΓ : Γ ⊆ t) {P : Polynomial (Polynomial Ω)} (hP : P ≠ 0) (hg : Iris71.Rect.Grid P d u)
     (hd : 1 ≤ d) (hu : 1 ≤ u) (ht : u ≤ 451)
     (hv : ∀ z ∈ Γ, Polynomial.aevalAeval (label z) (point G w z 0) P = 0) :

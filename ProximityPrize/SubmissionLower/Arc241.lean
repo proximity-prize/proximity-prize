@@ -1,0 +1,55 @@
+import ProximityPrize.SubmissionLower.Arc119
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 24000000
+set_option maxRecDepth 26000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell
+open Finset
+open scoped Classical
+theorem sail7_6 : Page .std 6 7 7000 2606 31500 77 28599683220873594 := by
+  refine run_page (i:=157) (x:=527320) (xs:=[
+    ⟨180,529924⟩,
+    ⟨252,556533⟩,
+    ⟨371,622014⟩,
+    ⟨538,730947⟩,
+    ⟨752,886470⟩,
+    ⟨1014,1092256⟩,
+    ⟨1324,1349344⟩,
+    ⟨1681,1656343⟩,
+    ⟨2086,2021608⟩,
+    ⟨2539,2440588⟩,
+    ⟨3040,2903981⟩]) (by decide +kernel) ?_
+  intro q hi hq
+  change 3≤q at hi
+  interval_cases q <;> decide +kernel
+theorem sail7_6blk0 : Coverage 6 7 7000 2606 31500 77 28599683220873594 786426 2009318 :=
+  agree (xs:=[
+    ⟨5905,115,1133431,41139011179210⟩,
+    ⟨5975,112,1275312,42680274301901⟩,
+    ⟨6018,109,1381135,43822969684304⟩,
+    ⟨6054,107,1467066,44759866810963⟩,
+    ⟨6093,106,1546255,45625045437050⟩,
+    ⟨6134,106,1614626,46381596242552⟩,
+    ⟨6155,104,1681969,47106823621010⟩,
+    ⟨6181,103,1743205,47778586674888⟩,
+    ⟨6194,101,1801055,48404315930828⟩,
+    ⟨6227,101,1858783,49034588721617⟩,
+    ⟨6258,101,1913012,49633337520651⟩,
+    ⟨6285,101,1960244,50157601065495⟩,
+    ⟨6290,99,2009317,50684422423935⟩]) sail7_6 (by decide +kernel)
+theorem sail7_6blk13 : Coverage 6 7 7000 2606 31500 77 28599683220873594 2009318 2319604 :=
+  agree (xs:=[
+    ⟨6304,98,2055324,51186662693226⟩,
+    ⟨6329,98,2100383,51682356429653⟩,
+    ⟨6328,96,2142827,52140325854180⟩,
+    ⟨6352,96,2186975,52621524005652⟩,
+    ⟨6375,96,2229283,53086623075392⟩,
+    ⟨6397,96,2269752,53533231403976⟩,
+    ⟨6169,77,2312609,53920289887076⟩,
+    ⟨6173,77,2319603,54001934558198⟩]) sail7_6 (by decide +kernel)
+theorem sail7_6Plan : ModePlan .std 6 7 :=
+  assemble sail7_6 (Coverage.join sail7_6blk0 sail7_6blk13)
+end Aster71.Swell
+end

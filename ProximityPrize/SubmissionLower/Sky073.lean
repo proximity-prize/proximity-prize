@@ -498,6 +498,267 @@ end Quartz71
 end
 end
 
+/- QuartzMissTenth -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+open Module
+namespace Miss
+open Congruence Axis.Flank Germ Sheet
+open Axis
+namespace Stage
+variable (d : Stage)
+def omittedTenth := (131073 + d.hi + d.ν) / (d.ν + 1)
+structure SafeTenth : Prop where
+  bLo : 4 ≤ d.B
+  bHi : d.B ≤ 120
+  wLo : 1 ≤ d.w
+  wHi : d.w ≤ 32
+  sLo : 10 ≤ d.s
+  uLo : 5 ≤ d.u
+  jet : d.jet ≤ 451
+  fee : d.f + d.e + d.F + d.p ≤ 500000
+  cols : d.C ≤ 3000
+  short : d.l ≤ 4
+  low : 4 ≤ d.k
+  high : d.k ≤ 64
+  miss : d.miss ≤ 1000
+  upper : d.upper ≤ 50000
+  lower : d.lower ≤ d.upper
+  depth : d.m * target + (d.u + d.l) * sites + d.k * 21100 ≤ 80000000
+  rate : (10000 + 89000 * (d.jet - 1)) * (d.s + 10 * d.w) +
+      100000 * (d.dropped + d.omittedTenth) ≤ 100000 * 299971
+def BudgetTenth (r a m b j n x h : ℕ) : Prop :=
+  d.s * (d.allFees j n + d₀ * d.H + a * d.upper) + (d.s + 10 * d.B) * (n * d.miss) +
+    r * (d.c * h + d.w * (d₀ * d.B + x - h) + m * d.v + b * d.y) + 1000000 ≤
+  d.s * (d.C * h) + r * (d.subFees j n + d₀ * d.t + d.c * (4 * d₀ + x) + a * d.lower)
+def AccountsTenth (a m b j n x h : ℕ) : Prop :=
+  d₀ * d.B + x ≤ h + d₀ ∧ d.BudgetTenth d.s a m b j n x h ∧ d.BudgetTenth (d.s - 10) a m b j n x h
+def ValidTenth : Prop :=
+  ∀ (a m n j t x h : ℕ),
+    d.lo ≤ j → j ≤ d.hi → a ≤ 21100 → Motion a m n j x → t + j = n →
+    204995 * 1476 + 2052 * x < m * 1476 + n * 1452 + j * 1428 →
+    d.m * target + d.u * j + d.l * t + d.k * a ≤ h + d.u * d.μ + d.l * d.ν →
+    d.AccountsTenth a m n j t x h
+theorem layers_le_cols (B w h : ℕ) : layers B w h ≤ cols B w * h := by
+  rw [layers, cols, sum_mul]
+  exact sum_le_sum fun i _ => Nat.mul_le_mul_left _ (Nat.sub_le _ _)
+theorem max_at_tenth (hs : d.SafeTenth) (hm : d.Match) {i : ℕ} (hi : i ≤ 5) :
+    area d.B d.w (need i d.m d.u d.l) +
+    area (d.B - 4) (d.w - 1) (need i d.m d.u d.l - i) ≤ 500000 := by
+  have h1 : need i d.m d.u d.l ≤ d.m + d.u := by
+    have := hs.uLo; have := hs.short
+    unfold need alt; split_ifs <;> omega
+  have h2 : need i d.m d.u d.l - i ≤ d.m + d.u - 5 := by
+    have := hs.uLo; have := hs.short
+    unfold need alt; split_ifs <;> omega
+  obtain ⟨_, _, _, _, _, he, _, _, _, hp⟩ := hm.base
+  have ha : area d.B d.w (need i d.m d.u d.l) ≤ d.f + d.e :=
+    (Plan.area_mono h1).trans he.le
+  have hb : area (d.B - 4) (d.w - 1) (need i d.m d.u d.l - i) ≤ d.F + d.p :=
+    (Plan.area_mono h2).trans (by omega)
+  have hfee := hs.fee
+  omega
+theorem sum_bound_tenth (hs : d.SafeTenth) (hm : d.Match) {q : I → ℕ} (hq : ∀ i, q i ≤ 5) :
+    (d.scheme q).fullFee + (d.scheme q).subFee q ≤ 262144 * 500000 := by
+  simp only [Scheme.fullFee, Scheme.subFee, scheme, Miss.plan, ← sum_add_distrib]
+  refine (sum_le_sum fun i _ => d.max_at_tenth hs hm (hq i)).trans ?_
+  rw [sum_const, card_univ, IRSProfile.card_index, smul_eq_mul]
+theorem interior_tenth (hs : d.SafeTenth) (hm : d.Match)
+    {q : I → ℕ} (hq : ∀ i, q i ≤ 5) {a H x h r : ℕ}
+    (hd : d₀ * d.B + x ≤ h + d₀) (hh : 4 * d₀ + x ≤ H)
+    (hb : d.BudgetTenth r a (cnt q 3) (cnt q 4) (cnt q 5) (quartic q) x h) :
+    d.s * ((d.scheme q).fullFee + a * d.upper) + (d.s + 10 * d.B) * (quartic q * d.miss) +
+      r * layers (d.B - 4) (d.w - 1) (h - H) + 1000000 ≤
+    d.s * layers d.B d.w h + r * ((d.scheme q).subFee q + a * d.lower) := by
+  have hc := layers_cut hs.bLo hs.wLo hd hh
+  obtain ⟨hC, hH, hcc, htt, _⟩ := hm.base
+  rw [hcc, htt] at hc
+  have hl := layer_floor d.B d.w h
+  rw [hC, hH] at hl
+  have hm' := d.small hm hq
+  rw [d.full hm]
+  unfold BudgetTenth at hb
+  linarith only [hb, Nat.mul_le_mul_left r hc, Nat.mul_le_mul_left r hm',
+    Nat.mul_le_mul_left d.s hl]
+theorem altitude_le_tenth (hs : d.SafeTenth) {a : ℕ} (ha : a ≤ 21100) (q : I → ℕ) :
+    d.altitude q a ≤ 80000000 := by
+  have hn : quartic q ≤ sites := by have := count_four q; have := cnt_le q 4; omega
+  have he := hs.depth
+  rw [add_mul, ← add_assoc] at he
+  exact (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add_left
+    (Nat.mul_le_mul_left d.u ((Nat.sub_le ..).trans (cnt_le q 5))) _)
+    (Nat.mul_le_mul_left d.l ((Nat.sub_le ..).trans hn))) (Nat.mul_le_mul_left d.k ha)).trans he
+theorem error_bound_tenth {q : I → ℕ} (hs : d.SafeTenth) (hm : d.Match)
+    (hq : ∀ i, q i ≤ 5) {a E : ℕ} (ha : a ≤ 21100) (hE : 2130706434 ≤ E) :
+    10 * d.B * ((d.scheme q).fullFee + (d.scheme q).subFee q + a * d.upper + quartic q * d.miss)
+      + 10 * ((d.w + 1) * d.k * (d.k * 100000000))
+      + 9 * (layers d.B d.w (d.altitude q a) + (d.scheme q).subFee q + a * d.lower) < 1000000 * E := by
+  have hn : quartic q ≤ 262144 := by
+    have hh := count_four q
+    have hl := cnt_le q 4
+    unfold sites at *
+    omega
+  have hsum := d.sum_bound_tenth hs hm hq
+  have hL : layers d.B d.w (d.altitude q a) ≤ 3000 * 80000000 := by
+    refine (layers_le_cols d.B d.w (d.altitude q a)).trans ?_
+    rw [hm.base.1]
+    exact Nat.mul_le_mul hs.cols (d.altitude_le_tenth hs ha q)
+  have hx := Nat.mul_le_mul (Nat.mul_le_mul_left 10 hs.bHi) (Nat.add_le_add
+    (Nat.add_le_add hsum (Nat.mul_le_mul ha hs.upper))
+    (Nat.mul_le_mul hn hs.miss))
+  have hy := Nat.mul_le_mul_left 10 (Nat.mul_le_mul
+    (Nat.mul_le_mul (Nat.add_le_add_right hs.wHi 1) hs.high)
+    (Nat.mul_le_mul_right 100000000 hs.high))
+  have hz := Nat.mul_le_mul_left 9 (Nat.add_le_add
+    (Nat.add_le_add hL (show (d.scheme q).subFee q ≤ 262144 * 500000 by omega))
+    (Nat.mul_le_mul ha (hs.lower.trans hs.upper)))
+  exact (Nat.add_le_add (Nat.add_le_add hx hy) hz).trans_lt (by omega)
+theorem combine_tenth {s E e L M F G b α β c τ : ℕ} (hs : 10 ≤ s)
+    (he : e ≤ E)
+    (ht : 10 * b * (F + G + α + c) + 10 * τ + 9 * (L + G + β) < 1000000 * E)
+    (h₀ : s * (F + α) + (s + 10 * b) * c + s * M + 1000000 ≤ s * L + s * (G + β))
+    (h₁ : s * (F + α) + (s + 10 * b) * c + (s - 10) * M + 1000000 ≤ s * L + (s - 10) * (G + β)) :
+    let S := (s * E) / 10
+    (S - e) * M + (S + b) * F + ((S + b) * α + τ) + (S + b + b * E) * c <
+      S * L + (S - e - b) * G + (S - e) * β := by
+  intro S
+  have hdiv : 10 * S + (s * E) % 10 = s * E := Nat.div_add_mod (s * E) 10
+  have hmod : (s * E) % 10 ≤ 9 := Nat.lt_succ_iff.mp (Nat.mod_lt (s * E) (by decide : 0 < 10))
+  have hS : e ≤ S := by
+    have h10 : 10 * e ≤ s * E := Nat.mul_le_mul hs he
+    omega
+  have hG : (S - e) * G ≤ (S - e - b) * G + b * G := by
+    rw [Nat.sub_mul (S - e) b G]
+    omega
+  have h₅ := Nat.mul_le_mul_left (E - e) h₀
+  have h₆ := Nat.mul_le_mul_left e h₁
+  zify [hs, hS, he] at h₅ h₆ hG ht ⊢
+  have hcomb : (s : ℤ) * E * (F + α) + ((s : ℤ) * E + 10 * b * E) * c +
+      ((s : ℤ) * E - 10 * e) * M + 1000000 * E ≤
+      (s : ℤ) * E * L + ((s : ℤ) * E - 10 * e) * (G + β) := by
+    linarith only [h₅, h₆]
+  have hE_eq : (s : ℤ) * E = 10 * (S : ℤ) + ((s * E) % 10 : ℤ) := by
+    exact_mod_cast hdiv.symm
+  rw [hE_eq] at hcomb
+  have hmodZ : ((s * E) % 10 : ℤ) ≤ 9 := by exact_mod_cast hmod
+  have hr : ((s * E) % 10 : ℤ) * ((L : ℤ) + G + β) ≤ 9 * ((L : ℤ) + G + β) :=
+    mul_le_mul_of_nonneg_right hmodZ (by positivity)
+  have hnonneg : (0 : ℤ) ≤ ((s * E) % 10 : ℤ) * ((M : ℤ) + F + α + c) :=
+    mul_nonneg (by omega) (by positivity)
+  linarith only [hG, ht, hcomb, hr, hnonneg]
+theorem budget_tenth (hs : d.SafeTenth) (hm : d.Match) {q : I → ℕ}
+    (hq : ∀ i, q i ≤ 5) {a E : ℕ} {P : Panel}
+    (ha : a ≤ 21100) (hE : 2130706434 ≤ E) (he : degreeOf 3 P ≤ E)
+    (hH : 4 * d₀ ≤ ht P)
+    (hc : d.AccountsTenth a (cnt q 3) (cnt q 4) (cnt q 5) (quartic q)
+      (ht P - 4 * d₀) (d.altitude q a)) :
+    fits P (d.scheme q) q ((d.s * E) / 10) (d.altitude q a) a d.k
+      (Miss.fee q d.B d.w ((d.s * E) / 10) d.l E) := by
+  have hh : 4 * d₀ + (ht P - 4 * d₀) ≤ ht P := by omega
+  change ((d.s * E) / 10 - degreeOf 3 P) * layers (d.B - 4) (d.w - 1) (d.altitude q a - ht P) +
+    ((d.s * E) / 10 + d.B) * (d.scheme q).fullFee +
+    Congruence.fee d.k d.w ((d.s * E) / 10 + d.B) a +
+    Miss.fee q d.B d.w ((d.s * E) / 10) d.l E <
+    (d.s * E) / 10 * layers d.B d.w (d.altitude q a) +
+    ((d.s * E) / 10 - degreeOf 3 P - d.B) * (d.scheme q).subFee q +
+    Congruence.rebate d.k d.w ((d.s * E) / 10 - degreeOf 3 P) a
+  rw [d.fee_eq hm, d.rebate_eq hm, Miss.fee, hm.rank]
+  exact combine_tenth hs.sLo he (d.error_bound_tenth hs hm hq ha hE)
+    (d.interior_tenth hs hm hq hc.1 hh hc.2.1) (d.interior_tenth hs hm hq hc.1 hh hc.2.2)
+variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
+variable {f : Decoders} {P Q : Panel} {q : I → ℕ} {z : K}
+  {b v m u k l S h E μ ν : ℕ}
+theorem gap_tenth : 131073 + d.hi ≤ (d.ν + 1) * d.omittedTenth := by
+  have hh := Nat.div_add_mod (131073 + d.hi + d.ν) (d.ν + 1)
+  have ht : (131073 + d.hi + d.ν) % (d.ν + 1) < d.ν + 1 := Nat.mod_lt _ (Nat.succ_pos d.ν)
+  unfold omittedTenth
+  omega
+theorem discard_tenth {A : I → Frame} {g : K → Polynomial L} (hh : Exact A P q)
+    (hi : Irreducible P) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P = 1)
+    (he : degreeOf 3 P + 4 ≤ E) (hf : Solves g Γ P) (hn : cnt q 4 ≤ 131073 + d.hi) :
+    (bad d.ν P A q g Γ).card ≤ d.omittedTenth * E := by
+  apply Nat.le_of_mul_le_mul_left _ (Nat.succ_pos d.ν)
+  rw [← Nat.mul_assoc]
+  exact (bad_price hi hu hv he hh hf d.ν).trans
+    (Nat.mul_le_mul_right _ (hn.trans d.gap_tenth))
+theorem retain_tenth {A : I → Frame} {g : K → Polynomial L} (hh : Exact A P q)
+    (hi : Irreducible P) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P = 1)
+    (he : degreeOf 3 P + 4 ≤ E) (hf : Solves g Γ P)
+    (hk : cnt q 5 ≤ d.hi) (hn : cnt q 4 ≤ 131073 + d.hi) :
+    ∃ Δ ⊆ Γ, Γ.card - Δ.card ≤ (d.dropped + d.omittedTenth) * E ∧
+      (∀ z ∈ Δ, lost₄ A (g z) (label z) q ≤ d.μ) ∧
+      (∀ z ∈ Δ, lost P A q (g z) (label z) ≤ d.ν) := by
+  let Λ := Γ.filter fun z => ¬d.μ < lost₄ A (g z) (label z) q
+  let Δ := Λ.filter fun z => ¬d.ν < lost P A q (g z) (label z)
+  have hΛ : Λ ⊆ Γ := filter_subset ..
+  have hΔ : Δ ⊆ Λ := filter_subset ..
+  have h₁ : (bad₄ d.μ A q g Γ).card + Λ.card = Γ.card :=
+    card_filter_add_card_filter_not _
+  have h₂ : (bad d.ν P A q g Λ).card + Δ.card = Λ.card :=
+    card_filter_add_card_filter_not _
+  refine ⟨Δ, hΔ.trans hΛ, ?_, fun _ hz => le_of_not_gt (mem_filter.mp (hΔ hz)).2,
+    fun _ hz => le_of_not_gt (mem_filter.mp hz).2⟩
+  have ht := d.toPlate.discard hh hi hu hv he hf hk
+  have hs := d.discard_tenth hh hi hu hv he (Γ := Λ) (g := g) (fun z hz => hf z (hΛ hz)) hn
+  rw [add_mul]
+  omega
+theorem bounds_tenth (hs : d.SafeTenth) (ha : a ≤ 21100) (hE : 2130706434 ≤ E)
+    (hx : ht P ≤ 900000) (q : I → ℕ) :
+    Bounds (d.scheme q) P d.k ((d.s * E) / 10) (d.altitude q a) := by
+  have hg : d.k ≤ (d.s * E) / 10 := by
+    have h1 := Nat.mul_le_mul hs.sLo hE
+    have h2 := hs.high
+    omega
+  refine ⟨⟨hs.bLo, hs.wLo⟩, hs.jet, hs.low, hs.high.trans (by decide),
+    hg.trans (Nat.le_add_right ..), hx, d.altitude_le_tenth hs ha q⟩
+theorem rate_tenth {E n s w m D R : ℕ} (hE : 2130706434 ≤ E) (hn : n ≤ 451)
+    (hc : (10000 + 89000 * (n - 1)) * (s + 10 * w) + 100000 * m ≤ 100000 * 299971)
+    (hd : D ≤ m * E)
+    (hr : 10000 * R ≤ 10000 * n + 10000 * ((s * E) / 10 + w * E + n) +
+      89000 * (n - 1) * ((s * E) / 10 + w * E + n)) :
+    D + R ≤ 299972 * E := by
+  have hS : 10 * ((s * E) / 10) ≤ s * E := Nat.mul_div_le (s * E) 10
+  have hl := Nat.mul_le_mul_right E hc
+  have hmul : (10000 + 89000 * (n - 1)) * (10 * ((s * E) / 10)) ≤
+      (10000 + 89000 * (n - 1)) * (s * E) := Nat.mul_le_mul_left _ hS
+  have hx := Nat.mul_le_mul
+    (show 10000 + 89000 * (n - 1) ≤ 10000 + 89000 * 450 by omega) hn
+  have h10 := Nat.mul_le_mul_left 10 hr
+  linarith only [hl, hmul, hx, h10, hn, hd, hE]
+theorem price_tenth (hs : d.SafeTenth) (hm : d.Match)
+    (hh : Input r g t B V F a w) (ho : Output B V F g f w t)
+    (hΓ : Γ ⊆ t) (hg : GridData (frame r B V F w) (raw f) Γ)
+    (hi : Irreducible P) (hu : jdeg P = 4) (hv : degreeOf 1 P = 1)
+    (hprofile : Exact (frame r B V F w) P q) (hz : Solves (raw f) Γ P)
+    (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
+    (hq : ∀ i, q i ≤ 5) (hk : cnt q 5 ≤ d.hi) (hn : cnt q 4 ≤ 131073 + d.hi)
+    (hx : ht P ≤ 900000)
+    (hc : d.AccountsTenth a (cnt q 3) (cnt q 4) (cnt q 5) (quartic q)
+      (ht P - 4 * d₀) (d.altitude q a)) : Γ.card ≤ 299972 * E := by
+  obtain ⟨Δ, hΔ, hcost, hl, hr⟩ := d.retain_tenth hprofile hi hu.le hv he hz hk hn
+  have ha : a ≤ 21100 := by have := hh.lower; have := hh.cap; omega
+  have hd := d.budget_tenth hs hm hq ha hE (show degreeOf 3 P ≤ E by omega) (quartic_ht hu) hc
+  have ht := reach hh ho (hΔ.trans hΓ) (hg.mono hΔ) hi hu hv hprofile
+    (fun z hz' => hz z (hΔ hz')) he (d.bounds_tenth hs ha hE hx q) le_rfl hl hr hd
+  exact (show Γ.card ≤ Γ.card - Δ.card + Δ.card by omega).trans
+    (rate_tenth hE hs.jet hs.rate hcost ht)
+end Stage
+end Miss
+end Pressure
+end Quartz71
+end
+end
+
 /- QuartzMissOne -/
 section
 set_option maxHeartbeats 1250000
@@ -517,18 +778,42 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionOne : Stage := ⟨⟨84,22,61,5,202,10,0,95,1702,80339,1551,69740,31855,6088,28622,1067,1045,4311⟩,2,26,120,2369,2112,47,8073,5566⟩
-theorem motionOne_safe : motionOne.Safe := by
-  exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
-    by decide,by decide,by decide,by decide⟩
+def motionZero : Stage := ⟨⟨84,22,61,80,2028,0,0,10,1702,80339,1551,69740,31855,127788,28622,1067,1045,114686⟩,2,26,80,2369,2112,47,8073,5566⟩
+theorem motionZero_safe : motionZero.SafeTenth := by
+  exact ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide,
+    by decide,by decide,by decide,by decide,by decide,by decide,by decide,by decide,
+    by decide +kernel,by decide +kernel⟩
+theorem motionZero_match : motionZero.Match := by
+  exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
+    by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem motionZero_valid : motionZero.ValidTenth := by
+  simp only [ValidTenth,Motion,AccountsTenth,BudgetTenth,allFees,subFees,Plate.total,Plate.small,sites,
+    d₀,target,motionZero]
+  intro a m n j t x h hlo hhi ha hv ht hcut hh
+  rcases hv with ⟨hv1,hv2,hv3,hv4,hv5⟩
+  by_cases hc : 131071*84+x ≤ h
+  · rw [Nat.sub_eq_zero_of_le hc]
+    exact ⟨by omega, by linarith, by linarith⟩
+  · have hd : (131071*84+x-h)+h = 131071*84+x := Nat.sub_add_cancel (by omega)
+    exact ⟨by linarith, by linarith, by linarith⟩
+def motionOne : Stage := ⟨⟨80,21,58,150,2148,0,10,95,1551,69740,1407,60116,27555,225313,24626,966,945,202790⟩,2,26,80,2156,1911,45,7722,5313⟩
+theorem motionOne_safe : motionOne.SafeTenth := by
+  exact ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide,
+    by decide,by decide,by decide,by decide,by decide,by decide,by decide,by decide,
+    by decide +kernel,by decide +kernel⟩
 theorem motionOne_match : motionOne.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel⟩
-theorem motionOne_valid : motionOne.Valid := by
-  simp only [Valid,Motion,Accounts,Budget,allFees,subFees,Plate.total,Plate.small,sites,
+theorem motionOne_valid : motionOne.ValidTenth := by
+  simp only [ValidTenth,Motion,AccountsTenth,BudgetTenth,allFees,subFees,Plate.total,Plate.small,sites,
     d₀,target,motionOne]
-  intro a m n j t x h hlo hhi ha hv ht hh
-  omega
+  intro a m n j t x h hlo hhi ha hv ht hcut hh
+  rcases hv with ⟨hv1,hv2,hv3,hv4,hv5⟩
+  by_cases hc : 131071*80+x ≤ h
+  · rw [Nat.sub_eq_zero_of_le hc]
+    exact ⟨by omega, by linarith, by linarith⟩
+  · have hd : (131071*80+x-h)+h = 131071*80+x := Nat.sub_add_cancel (by omega)
+    exact ⟨by linarith, by linarith, by linarith⟩
 def motionThreshold : Stage := ⟨⟨80,21,58,127,214,6,95,175,1551,69740,1407,60116,27555,189640,24626,966,945,170429⟩,2,26,96,2156,1911,45,7722,5313⟩
 theorem motionThreshold_safe : motionThreshold.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
@@ -567,7 +852,7 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionBridge : Stage := ⟨⟨76,20,55,132,227,6,175,700,1407,60116,1270,51420,23660,179333,21020,870,850,160420⟩,2,26,120,1953,1720,43,7371,5060⟩
+def motionBridge : Stage := ⟨⟨76,19,55,132,231,0,175,700,1350,57380,1216,48963,22820,172250,20235,836,817,153767⟩,2,24,60,1880,1653,41,6000,3990⟩
 theorem motionBridge_safe : motionBridge.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -684,13 +969,17 @@ variable (d : Stage)
 variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
 variable {f : Decoders} {P Q : Panel} {q : I → ℕ} {z : K}
   {b v m u k l S h E μ ν : ℕ}
-theorem schedules (j : ℕ) (hj : j ≤ sites) :
+theorem schedules_tenth (j : ℕ) (hj : j ≤ 95) :
+    ∃ d : Stage, d.SafeTenth ∧ d.Match ∧ d.ValidTenth ∧ d.lo ≤ j ∧ j ≤ d.hi := by
+  by_cases h0 : j ≤ 10
+  · exact ⟨motionZero,motionZero_safe,motionZero_match,motionZero_valid,Nat.zero_le _,h0⟩
+  exact ⟨motionOne,motionOne_safe,motionOne_match,motionOne_valid,
+    (lt_of_not_ge h0).le,hj⟩
+theorem schedules_high (j : ℕ) (hlo : 95 < j) (hj : j ≤ sites) :
     ∃ d : Stage, d.Safe ∧ d.Match ∧ d.Valid ∧ d.lo ≤ j ∧ j ≤ d.hi := by
-  by_cases hs : j ≤ 95
-  · exact ⟨motionOne,motionOne_safe,motionOne_match,motionOne_valid,Nat.zero_le _,hs⟩
   by_cases h₁ : j ≤ 175
   · exact ⟨motionThreshold,motionThreshold_safe,motionThreshold_match,motionThreshold_valid,
-      (lt_of_not_ge hs).le,h₁⟩
+      hlo.le,h₁⟩
   by_cases h₀ : j ≤ 700
   · exact ⟨motionBridge,motionBridge_safe,motionBridge_match,motionBridge_valid,
       (lt_of_not_ge h₁).le,h₀⟩
@@ -706,14 +995,26 @@ theorem moving (hh : Input r g t B V F a w) (ho : Output B V F g f w t)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hq : ∀ i, q i ≤ 5)
     (hord : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
     (hn : cnt q 4 ≤ ht P-4*d₀)
-    (hr : cnt q 3+cnt q 5+cnt q 4 ≤ d₀+B.natDegree+a+2*(ht P-4*d₀)) :
+    (hr : cnt q 3+cnt q 5+cnt q 4 ≤ d₀+B.natDegree+a+2*(ht P-4*d₀))
+    (hcut : 204995*1476+2052*min (ht P-4*d₀) 275225 <
+      cnt q 3*1476+cnt q 4*1452+cnt q 5*1428) :
     Γ.card ≤ 299972*E := by
-  obtain ⟨e,hs,hm,hv',hl,hj⟩ := schedules (cnt q 5) (cnt_le q 5)
   have ha : a ≤ 21100 := by have := hh.lower; have := hh.cap; omega
   have hc := motion (cnt_le q 3) hn hord hh.upper hr
   have hx := cap (cnt_le q 3) (cnt_le q 4) (cnt_le q 5) hord
-  exact e.price hs hm hh ho hΓ hg hi hu hv hprofile hz he hE hq hj hx
-    (hv' _ _ _ _ _ _ _ hl hj ha hc (count_four q) (e.lower_bound q a))
+  by_cases hlow : cnt q 5 ≤ 95
+  · obtain ⟨e,hs,hm,hv',hl,hj⟩ := schedules_tenth (cnt q 5) hlow
+    have hcut' : 204995*1476+2052*(ht P-4*d₀) <
+        cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 := by
+      rw [min_eq_left (by have := hc.2.2.1; omega)] at hcut
+      exact hcut
+    have hn' : cnt q 4 ≤ 131073+e.hi := by
+      have := hc.2.1; have := hc.2.2.1; omega
+    exact e.price_tenth hs hm hh ho hΓ hg hi hu hv hprofile hz he hE hq hj hn' hx
+      (hv' _ _ _ _ _ _ _ hl hj ha hc (count_four q) hcut' (e.lower_bound q a))
+  · obtain ⟨e,hs,hm,hv',hl,hj⟩ := schedules_high (cnt q 5) (lt_of_not_ge hlow) (cnt_le q 5)
+    exact e.price hs hm hh ho hΓ hg hi hu hv hprofile hz he hE hq hj hx
+      (hv' _ _ _ _ _ _ _ hl hj ha hc (count_four q) (e.lower_bound q a))
 end Stage
 end Miss
 end Pressure
@@ -1334,7 +1635,7 @@ theorem motionShared_match : motionShared.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionShared_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+874 ≤ b) (hb' : b ≤ a+5304)
+    (hb : a+926 ≤ b) (hb' : b ≤ a+5304)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < m+j+n+n) (hi : 2*m+n+2*j ≤ 3*d₀+2*x+3*a+b)
     (hh : motionShared.m*target+motionShared.u*j+motionShared.l*t+motionShared.k*a ≤

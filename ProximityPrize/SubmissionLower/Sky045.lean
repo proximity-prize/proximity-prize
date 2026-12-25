@@ -44,7 +44,7 @@ structure Schedule (p : Parameters) (c : Phase) (E : ℚ) : Prop where
   minimum : val 12978000 ≤ val p.mass
   first : val 6427800 ≤ val p.gap
   high : E ≤ Dual.E₁
-  price : c.L ≤ 72739
+  price : c.L ≤ 72752
   frame : Dual.Frame c E
   cap : ∀ {x : ℚ} {rows : Layers (val p.mass)}, Pressure rows start (val p.gap) Dual.gap x → x ≤ (7281/200)
 theorem sched880 : Schedule params880 Dual.first Dual.E₁ :=
@@ -578,7 +578,7 @@ structure Marked (J : Ideal R) (G : Decoders) (w : K) (Γ : Finset K) : Prop whe
   reverse : Nonconstant J 4
   small : lineN J < p7000
   samples : On G w J Γ
-  input : ∃ t h, Packet G w t h ∧ 874 ≤ h ∧ h ≤ 5304 ∧ Γ ⊆ t
+  input : ∃ t h, Packet G w t h ∧ 926 ≤ h ∧ h ≤ 5304 ∧ Γ ⊆ t
 theorem Marked.nonnegative (h : Marked J G w Γ) :
     0 ≤ lineH J ∧ 0 ≤ lineR J := by
   constructor
@@ -611,14 +611,14 @@ end Pair
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Marked.scalar_price (h : Marked J G w Γ) (hf : Fibre J f)
     (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ 1001) :
-    (Γ.card : ℚ) ≤ 10270*lineH J := by
+    (Γ.card : ℚ) ≤ 10272*lineH J := by
   obtain ⟨_,_,p,hl,hh,hΓ⟩ := h.input
   exact hf.scalar_price h.size.le h.value h.samples p hl hh hΓ h.small hs
 variable {F : Type} [Field F] [Algebra (Generic 1) F] [Module.Finite (Generic 1) F]
 variable {x y : F} {e : F →ₐ[Generic 1] E}
 theorem Marked.small_price (h : Marked J G w Γ) (hf : Fibre J f)
     (hy : e y = f (MvPolynomial.X 0)) (hs : finrank (Generic 1) F ≤ 1000) :
-    (Γ.card : ℚ) ≤ 10270*lineH J := by
+    (Γ.card : ℚ) ≤ 10272*lineH J := by
   apply h.scalar_price hf
   rw [← hy,minpoly.algHom_eq _ e.injective]
   exact (minpoly.natDegree_le y).trans (hs.trans (by decide))
@@ -626,7 +626,7 @@ theorem Marked.rect_price (h : Marked J G w Γ) (hf : Fibre J f)
     (hx : e x = conjugate f w) (hy : e y = f (MvPolynomial.X 0))
     (hs : Rect.support (Generic 1) x y (Rect.breadth 9 (finrank (Generic 1) F) 1000) 1000 = ⊤) :
     let b := Rect.breadth 9 (finrank (Generic 1) F) 1000
-    (Γ.card : ℚ) ≤ 1027/100 * (b*lineR J+1000*lineH J) := by
+    (Γ.card : ℚ) ≤ 10272/1000 * (b*lineR J+1000*lineH J) := by
   intro b
   obtain ⟨h₀,h₁⟩ := h.nonnegative
   have hb : 0 ≤ (b:ℚ)*lineR J := mul_nonneg (Nat.cast_nonneg _) h₁

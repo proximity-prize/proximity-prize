@@ -1,0 +1,55 @@
+import ProximityPrize.SubmissionLower.Arc119
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 24000000
+set_option maxRecDepth 26000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell
+open Finset
+open scoped Classical
+theorem sail6_11_LM : Page .u6LinMix 11 6 10000 3939 60000 110 72871399022627519 := by
+  refine run_page (i:=173) (x:=581337) (xs:=[
+    ⟨187,582275⟩,
+    ⟨232,594214⟩,
+    ⟨306,627654⟩,
+    ⟨410,686546⟩,
+    ⟨544,772574⟩,
+    ⟨707,886878⟩,
+    ⟨900,1031825⟩,
+    ⟨1122,1207708⟩,
+    ⟨1375,1416464⟩,
+    ⟨1657,1656250⟩,
+    ⟨1969,1927396⟩]) (by decide +kernel) ?_
+  intro q hi hq
+  change 5≤q at hi
+  interval_cases q <;> decide +kernel
+theorem sail6_11_LMblk0 : Coverage 11 6 10000 3939 60000 110 72871399022627519 1441781 2551817 :=
+  agree (xs:=[
+    ⟨9054,178,1663776,199691723039413⟩,
+    ⟨9111,173,1771398,205284031949445⟩,
+    ⟨9124,167,1850161,209380710103286⟩,
+    ⟨9214,168,1933955,213849872751038⟩,
+    ⟨9227,163,2008505,217732354888404⟩,
+    ⟨9296,163,2083577,221724270874724⟩,
+    ⟨9358,163,2151032,225353587578965⟩,
+    ⟨9358,158,2220164,228918363313179⟩,
+    ⟨9418,158,2287497,232514112352749⟩,
+    ⟨9423,154,2353507,235953126151069⟩,
+    ⟨9482,154,2421426,239557656925647⟩,
+    ⟨9538,154,2485891,243013859172942⟩,
+    ⟨9537,150,2551816,246429041538414⟩]) sail6_11_LM (by decide +kernel)
+theorem sail6_11_LMblk13 : Coverage 11 6 10000 3939 60000 110 72871399022627519 2551817 3033328 :=
+  agree (xs:=[
+    ⟨9592,150,2616807,249891498773210⟩,
+    ⟨9644,150,2678253,253191516892556⟩,
+    ⟨9636,146,2742709,256516830011415⟩,
+    ⟨9688,146,2805828,259888107757719⟩,
+    ⟨9738,146,2866519,263146600186547⟩,
+    ⟨9723,142,2929309,266389712075383⟩,
+    ⟨9773,142,2991698,269716604233533⟩,
+    ⟨9254,110,3033327,271386160944991⟩]) sail6_11_LM (by decide +kernel)
+theorem sail6_11_LMPlan : ModePlan .u6LinMix 11 6 :=
+  assemble sail6_11_LM (Coverage.join sail6_11_LMblk0 sail6_11_LMblk13)
+end Aster71.Swell
+end

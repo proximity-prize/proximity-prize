@@ -101,7 +101,7 @@ theorem mono_three (x : Shape) (P : Polynomial k) (v : Coord → Form k) (Q : Fo
   rw [mono_eq]
   exact top_three (bottom_der x P) v Q (bottom_fix x P v Q) hi
 
-theorem cubic (hh : Raw.index H≤9) (v : Coord → Form k) (Q : Form k) :
+theorem cubic (hh : Raw.index H≤10) (v : Coord → Form k) (Q : Form k) :
     6*aeval (raise v Q) H=6*aeval v H+
       (6*aeval v (pderiv 3 H))*Q+
       3*aeval v (pderiv 3 (pderiv 3 H))*Q^2+
@@ -109,11 +109,11 @@ theorem cubic (hh : Raw.index H≤9) (v : Coord → Form k) (Q : Form k) :
   rw [H.as_sum]
   simp only [map_sum,mul_sum,sum_mul,←sum_add_distrib]
   refine sum_congr rfl fun x hx => mono_three x _ v Q ?_
-  have h₀ : ord x ≤9 := (Finset.le_sup (f:=Finsupp.weight Fin.val) hx).trans hh
+  have h₀ : ord x ≤10 := (Finset.le_sup (f:=Finsupp.weight Fin.val) hx).trans hh
   rw [ord_eq] at h₀
   omega
 
-theorem cleared_three (hh : Raw.index H≤9)
+theorem cleared_three (hh : Raw.index H≤10)
     {Z₀ : Polynomial k}
     (hf : cc B*F=2*aeval (perturb P Z₀) H)
     (hg : cc B*G=2*(cc W*aeval (perturb P Z₀) (pderiv 3 H)))
@@ -150,7 +150,7 @@ theorem third : ∃ P₃ : Form k,cc (bundle pin J μ)*P₃=
     omega)
   exact ⟨P₃,hz,hZ.mono (by push_cast;omega)⟩
 
-theorem lift_three (hh : Raw.index H≤9) (n : ℕ) :
+theorem lift_three (hh : Raw.index H≤10) (n : ℕ) :
     ∃ A Q,Lift P Z₀ (locator pin J) H γ g (2*δ) n A Q := by
   obtain ⟨F,hf,hF,hf₀⟩ := ctx.low
   obtain ⟨G,hg,hG,hg₀⟩ := ctx.middle
@@ -215,7 +215,7 @@ variable [CharP k 2130706433] (ctx : Hit pin msg J μ H P Z₀ d γ δ g)
 include ctx
 
 theorem here_three (hz : Z₀ ≠ 0) (hφ : φ (toE H)=0)
-    (hh : Raw.index H≤9)
+    (hh : Raw.index H≤10)
     (hd : D≠0) (hz' : D∣Z₀) (hs : ∀ i∈J,IsCoprime D (localX (pin i)))
     (hc : IsCoprime D S.determinant) (hr : S.residue D z P)
     (hp : T ∈ layer (archive pin msg (fun i=>m-e*μ i) H D (S.swap l) l a w d b) H l a w d b r)
@@ -230,7 +230,7 @@ theorem here_three (hz : Z₀ ≠ 0) (hφ : φ (toE H)=0)
     ((Nat.mul_le_mul_left 2 hu).trans h₂)
 
 theorem triangle_three (hz : Z₀ ≠ 0) (hφ : φ (toE H)=0)
-    (hh : Raw.index H≤9)
+    (hh : Raw.index H≤10)
     (hd : D≠0) (hz' : D∣Z₀) (hs : ∀ i∈J,IsCoprime D (localX (pin i)))
     (hc : IsCoprime D S.determinant) (hr : S.residue D z P)
     (hb : b+e*(altitude d H+γ)=m*J.card+D.natDegree*a)

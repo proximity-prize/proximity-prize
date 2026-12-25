@@ -858,7 +858,7 @@ variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
 def ShortEq (k : Type) [Field k] [Algebra (Polynomial k) E]
     (R : MvPolynomial Coord E) : Prop :=
   ∃ (S : MvPolynomial Coord (Polynomial k)) (N g : ℕ),
-    Sheet Fin.val N g S ∧ g + N*102332 < 2130706433 ∧
+    Sheet Fin.val N g S ∧ g + N*102352 < 2130706433 ∧
     R = MvPolynomial.map (algebraMap (Polynomial k) E) S
 
 def ChartBound (k : Type) [Field k] [Algebra (Polynomial k) E]
@@ -1189,39 +1189,39 @@ structure Layered (P : Ideal (MvPolynomial σ E)) (V : Submodule E (MvPolynomial
     (T : Finset ι) (u : ι → σ → E) (z : ι) (l : ℕ)
     (U B : Submodule E (MvPolynomial σ E)) : Prop where
   small : U ≤ V
-  large : B ≤ V^159810
+  large : B ≤ V^159792
   point : LocalGen P (thick (u z) 1) (thick (u z) 1*forms V^(l+1)) (forms U*forms V^l)
-  block : LocalGen P (thick (u z) 1) (forms V^159810) (forms B)
-  rest : ∀ y ∈ T,y ≠ z → forms B ≤ lands P (forms V^159810) (u y) 26635
+  block : LocalGen P (thick (u z) 1) (forms V^159792) (forms B)
+  rest : ∀ y ∈ T,y ≠ z → forms B ≤ lands P (forms V^159792) (u y) 26632
 
 variable (h : Layered P V T u z l U B)
 include h
 
-theorem Layered.approx (hn : l + i + 159810*k ≤ n) :
+theorem Layered.approx (hn : l + i + 159792*k ≤ n) :
     LocalGen P (thick (u z) 1) (thick (u z) 1 ^ i * forms V^n)
-      (forms (U^i * V^(n-i-159810*k) * B^k)) := by
-  have hh := (h.point.layer (n:=n-i-159810*k) (by omega) i).mul (h.block.pow k)
-  rw [←pow_mul,mul_assoc,←pow_add,show n-i-159810*k+i+159810*k=n by omega] at hh
+      (forms (U^i * V^(n-i-159792*k) * B^k)) := by
+  have hh := (h.point.layer (n:=n-i-159792*k) (by omega) i).mul (h.block.pow k)
+  rw [←pow_mul,mul_assoc,←pow_add,show n-i-159792*k+i+159792*k=n by omega] at hh
   rw [forms_mul,forms_mul,forms_pow,forms_pow,forms_pow]
   exact hh
 
-theorem Layered.sub (hn : l + i + 159810*k ≤ n) :
-    U^i * V^(n-i-159810*k) * B^k ≤ V^n := by
+theorem Layered.sub (hn : l + i + 159792*k ≤ n) :
+    U^i * V^(n-i-159792*k) * B^k ≤ V^n := by
   have hh := mul_le_mul' (mul_le_mul' (pow_le_pow_left' h.small i)
-    (le_refl (V^(n-i-159810*k)))) (pow_le_pow_left' h.large k)
-  rwa [←pow_mul,←pow_add,←pow_add,show i+(n-i-159810*k)+159810*k=n by omega] at hh
+    (le_refl (V^(n-i-159792*k)))) (pow_le_pow_left' h.large k)
+  rwa [←pow_mul,←pow_add,←pow_add,show i+(n-i-159792*k)+159792*k=n by omega] at hh
 
-theorem Layered.other (hn : l + i + 159810*k ≤ n) (ht : t ≤ 26635*k)
+theorem Layered.other (hn : l + i + 159792*k ≤ n) (ht : t ≤ 26632*k)
     (y : ι) (hy : y ∈ T) (h' : y ≠ z) :
-    forms (U^i * V^(n-i-159810*k) * B^k) ≤ lands P (forms V^n) (u y) t := by
+    forms (U^i * V^(n-i-159792*k) * B^k) ≤ lands P (forms V^n) (u y) t := by
   have hb := below_power (h.rest y hy h') k
   rw [mul_pow,←pow_mul,thick_eq_pow (u y),←pow_mul,←thick_eq_pow] at hb
   have hs := forms_mono (mul_le_mul' (pow_le_pow_left' h.small i)
-    (le_refl (V^(n-i-159810*k))))
+    (le_refl (V^(n-i-159792*k))))
   rw [←pow_add,forms_pow] at hs
   rw [forms_mul,forms_pow B]
   have hh := below_product (hs.trans (le_sup_right (a:=P))) hb
-  rw [mul_left_comm,←pow_add,show i+(n-i-159810*k)+159810*k=n by omega] at hh
+  rw [mul_left_comm,←pow_add,show i+(n-i-159792*k)+159792*k=n by omega] at hh
   exact hh.trans (sup_le_sup le_rfl (Ideal.mul_mono (thick_anti _ ht) le_rfl))
 
 end Aster71
@@ -1251,7 +1251,7 @@ variable {W U B : Submodule E (MvPolynomial σ E)} {l m r : ℕ}
 variable {z : ι} {k i : ℕ} {A' B' : Ideal (MvPolynomial σ E)}
 
 theorem Layered.lift (h : Layered P V T u z l U B)
-    (hn : l + t + 159810*k ≤ n) (ht : t ≤ 26635*k)
+    (hn : l + t + 159792*k ≤ n) (ht : t ≤ 26632*k)
     (j : ℕ) (hi : i+j=t)
     (hg : g ∈ thick (u z) 1 ^ i * forms V^n) :
     ∃ p ∈ V^n,g-p ∈ lands P (forms V^n) (u z) t ∧
@@ -1263,7 +1263,7 @@ theorem Layered.lift (h : Layered P V T u z l U B)
     exact ⟨0,zero_mem _,by rw [sub_zero];exact Ideal.mem_sup_right hg,
       fun _ _ _ => zero_mem _⟩
   | succ j ih =>
-    have hl : l+i+159810*k ≤ n := by omega
+    have hl : l+i+159792*k ≤ n := by omega
     obtain ⟨p,hp,he⟩ := (h.approx hl).lift hg
     rw [←mul_assoc,←pow_succ'] at he
     obtain ⟨a,ha,b,hb,hab⟩ := Submodule.mem_sup.mp he
@@ -1278,19 +1278,19 @@ theorem Layered.separate (h : ∀ z ∈ T,∃ l U B,Layered P V T u z l U B) :
     ∃ L : ℕ,∀ t n : ℕ,7*t+L ≤ n → Separates P (forms V ^ n) (V^n) T u t := by
   choose! l U B h' using h
   let a := T.sup l
-  refine ⟨a+159810,fun t n hn => ⟨forms_le.mp (forms_pow V n).le,?_⟩⟩
+  refine ⟨a+159792,fun t n hn => ⟨forms_le.mp (forms_pow V n).le,?_⟩⟩
   intro z hz p hp
-  let k := t/26635+1
-  have ht : t ≤ 26635*k := by unfold k;omega
+  let k := t/26632+1
+  have ht : t ≤ 26632*k := by unfold k;omega
   have hl : l z ≤ a := le_sup hz
-  have hk : l z+t+159810*k ≤ n := by
-    have hv : 159810*k ≤ 6*t+159810 := by
+  have hk : l z+t+159792*k ≤ n := by
+    have hv : 159792*k ≤ 6*t+159792 := by
       unfold k
       rw [mul_add,mul_one]
-      exact Nat.add_le_add_right ((show 159810*(t/26635) = 6*(26635*(t/26635))
-        by rw [←mul_assoc,show 6*26635=159810 by decide]).trans_le (Nat.mul_le_mul_left _ (Nat.mul_div_le _ _))) _
-    generalize (159810*k) = b at hv ⊢
-    generalize (159810:ℕ) = c at hv hn
+      exact Nat.add_le_add_right ((show 159792*(t/26632) = 6*(26632*(t/26632))
+        by rw [←mul_assoc,show 6*26632=159792 by decide]).trans_le (Nat.mul_le_mul_left _ (Nat.mul_div_le _ _))) _
+    generalize (159792*k) = b at hv ⊢
+    generalize (159792:ℕ) = c at hv hn
     omega
   have hh : p ∈ thick (u z) 1 ^ 0 * forms V ^ n := by simpa using hp
   exact (h' z hz).lift hk ht t (zero_add _) hh
