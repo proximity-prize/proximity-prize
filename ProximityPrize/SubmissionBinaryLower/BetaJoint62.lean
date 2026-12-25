@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.ZGlobal60
 import ProximityPrize.SubmissionBinaryLower.BetaBase60
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data B6407Table4K
 open B6407NativePlace B6407TerminalResultant B6407ExteriorNative B6407ExteriorHasse
@@ -74,4 +75,3 @@ theorem jointBound62 (F:NativeRootLevel data) (five:F.j=5) :
    _ = _:=by rw[← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
  omega
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalTransportBonuses6407
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -591,7 +592,7 @@ lemma wall1_fourth_error_near
 lemma wall1_global_degrees (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141):
   spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ) ∧
   2*spatialDegree (ext A.terminalK)=spatialDegree (nativeDeterminantValue p q r) ∧
   spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthAbFibre47
 import Mathlib.Algebra.Squarefree.Basic
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxSceneLoad51
+set_option linter.all false
 
 
 

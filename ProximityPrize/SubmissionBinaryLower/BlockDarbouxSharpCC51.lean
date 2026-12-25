@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxTiltPeak51
+set_option linter.all false
 set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
 section

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFan60
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertEarth51
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -21,7 +22,7 @@ variable {D:KerD45Data}
 open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
 open Darboux51.Push
 namespace Twin
-noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 31 else 35)/3
+noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 1401/50 else 1401/50)/3
 noncomputable def extra60 (D:KerD45Data) (i:I) (q e:ℕ):ℝ:=
  if markFour51 D i∧q=1 then 22-unit60 e else 0
 variable {s:KerD45Syzygy D} (f:Twin s)
@@ -32,7 +33,7 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
    tag60 e*(if i∈tags47 D then (1:ℝ) else 0)+
    unit60 e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):ℝ)-
     11*(if 3≤ D.k i then 1 else 0))+
-    40*(if 3≤ D.k i then 1 else 0)+
+    37*(if 3≤ D.k i then 1 else 0)+
    extra60 D i ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)) e:=by
   let x:=BinaryIRSProfile.domain i
   let l:=X-C x
@@ -88,7 +89,7 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
    have h2:(2:ℝ)≤q:=by exact_mod_cast (by omega:2≤q)
    dsimp only[q,x] at h2
    refine le_trans ?_ (le_add_of_nonneg_right exn)
-   norm_num[debt60,unit60];split_ifs<;>linarith only[h2]
+   norm_num[debt60,unit60];linarith only[h2]
   refine le_trans ?_ (le_add_of_nonneg_right exn)
   have hh:3≤ q:=f.m4Triple i hi m ((dvd_pow_self _ hd).trans (div 2))
   have ht:3*d≤ q+4:=f.m4Tall i d div
@@ -96,12 +97,12 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
   have ht':3*(d:ℝ)≤ q+4:=by exact_mod_cast ht
   dsimp only[q,x] at hq' ht'
   by_cases d1:d=1
-  ·norm_num[debt60,unit60,d1,h3]<;>split_ifs<;>linarith only[hq']
+  ·norm_num[debt60,unit60,d1,h3]<;>linarith only[hq']
   by_cases deep:deepFour54 D i d
   ·have s0:(3:ℝ)*d≤q:=by exact_mod_cast f.deepCost54 i hi d deep div
    dsimp only[q,x] at s0
    norm_num[debt60,unit60,hd,d1,deep]
-   split_ifs<;>linarith only[s0]
+   linarith only[s0]
   norm_num[debt60,unit60,hd,d1,deep]
   split_ifs<;>linarith only[hq',ht']
 end Twin
@@ -168,7 +169,7 @@ theorem single60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    40*(if 3≤ D.k j then 1 else 0)+
+    37*(if 3≤ D.k j then 1 else 0)+
    extra60 D j ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)) t.tier.e:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)

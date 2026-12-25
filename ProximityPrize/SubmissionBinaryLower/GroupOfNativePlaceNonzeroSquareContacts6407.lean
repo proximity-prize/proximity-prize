@@ -4,6 +4,7 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Data.Int.Basic
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaPoleForms6407
+set_option linter.all false
 
 
 

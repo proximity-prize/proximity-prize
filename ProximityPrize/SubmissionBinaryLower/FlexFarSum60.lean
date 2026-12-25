@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFarCard60
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -55,7 +56,7 @@ theorem finiteFarOne60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1):
   t.excess60 (some x)+(if x∈remote60 D r T then (1:ℝ) else 0)≤(if x∈lowSet D then lowBase60 t.tier.e else 0)+
-   ((if t.tier.e=13 then 21 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 39 else 55)*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q))+(ordK(x,m.q):ℝ)/3:=by
+   ((if t.tier.e=13 then 25 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then (-15:ℝ) else 3)*ordK(x,T)-(if t.tier.e=13 then 4459/100 else if t.tier.e=14 then 121851/2000 else 40)*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q))+(ordK(x,m.q):ℝ)/3:=by
   have fee:=t.finiteShare60 NL sd m tp rn ur rt aux x hx
   simp only [if_pos he] at fee ⊢
   split
@@ -85,7 +86,7 @@ theorem finiteFarOne60
     rw[rootMultiplicity_eq_zero (show ¬(μ r).IsRoot x from rx)]
     refine le_trans (b:=0) (by linarith only[z]) ?_
     rw[Nat.cast_zero,mul_zero,sub_zero]
-    unfold unit60 lowBase60;split_ifs <;>positivity
+    rw[he];unfold unit60 lowBase60;norm_num;split_ifs <;>positivity
    have cv:(C (X^1):BiPoly L)∣Push.chart W₀ H₀ h₀ (some x):=by
     rw[pow_one]
     apply (C_dvd_iff_dvd_coeff _ _).mpr
@@ -105,7 +106,7 @@ theorem finiteFar60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   let S:=t.W.filter (fun x=>¬token D (some x)=1)
   ∃C₁:ℕ,(∑x∈S,t.excess60 (some x))+(remote60 D r T).card≤lowBase60 t.tier.e*D.n1+
-   (if t.tier.e=13 then 21 else 30)*U.natDegree+3*T.natDegree-(if t.tier.e=13 then 39 else 55)*r.natDegree+unit60 t.tier.e*(C₁:ℝ)+(C₁:ℝ)/3 ∧
+   (if t.tier.e=13 then 25 else 55/2)*U.natDegree+(if t.tier.e=14 then (-15:ℝ) else 3)*T.natDegree-(if t.tier.e=13 then 4459/100 else if t.tier.e=14 then 121851/2000 else 40)*r.natDegree+unit60 t.tier.e*(C₁:ℝ)+(C₁:ℝ)/3 ∧
    earmark D T r U+C₁+
    (∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2))
    ≤f.E.natDegree+2*f.C0.natDegree:=by
@@ -125,6 +126,7 @@ theorem finiteFar60
    simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.sum_div,←Finset.mul_sum,←Nat.cast_sum] at a
    have bound(p:K[X]):((∑x∈S₁,ordK(x,p):ℕ):ℝ)≤p.natDegree:=by exact_mod_cast Clip.ord_bound S₁ p
    have r':((∑x∈S₁,ordK(x,r):ℕ):ℝ)=r.natDegree:=by exact_mod_cast t.mass60 sd
-   split_ifs at a ⊢<;>linarith only[a,b,bound U,bound T,r']
+   have tm:((∑x∈S₁,ordK(x,T):ℕ):ℝ)=T.natDegree:=by exact_mod_cast t.massT67 tp
+   split_ifs at a ⊢<;>linarith only[a,b,bound U,tm,r']
   rw[add_assoc]
   exact (Nat.add_le_add_left (m.pool S₁ no) _).trans m.deg.le

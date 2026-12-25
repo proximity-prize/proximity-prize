@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthProjectiveGrid47
 import ProximityPrize.SubmissionBinaryLower.DarbouxM4Lift51
 import ProximityPrize.SubmissionBinaryLower.BlockFourthTJetInput50
+set_option linter.all false
 
 
 

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthNatPass48
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxMirrorGauge51
+set_option linter.all false
 
 
 

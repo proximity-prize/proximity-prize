@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 import ProximityPrize.SubmissionBinaryLower.ExteriorLocator6407
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxReflectBox51
 import Mathlib.Algebra.BigOperators.Option
+set_option linter.all false
 
 
 

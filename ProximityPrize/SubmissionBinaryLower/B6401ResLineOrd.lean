@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNonzeroScalar6432
 import ProximityPrize.SubmissionBinaryLower.ProtocolBridge6410
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
+set_option linter.all false
 
 
 

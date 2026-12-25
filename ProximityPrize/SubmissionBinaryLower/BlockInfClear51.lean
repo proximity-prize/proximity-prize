@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FlexRow60
+set_option linter.all false
 set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxBrightAll51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxSharpCC51
+set_option linter.all false
 
 
 set_option Elab.async false

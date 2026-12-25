@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthWeightedSlack47
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
@@ -155,7 +156,7 @@ theorem weighted_upper47 (u:K[X]) (D:KerD45Data) :
  ·unfold H47 large47
   rw[S47.hsc,natDegree_map_eq_of_injective (map_injective ι ι.injective),
    natDegree_scaleRoots,D.f1_natDegree_eq]
-theorem weighted_inf47 (ct:ChartNative47 D) (u:K[X]) (un:u≠0) (ix:ℕ) (small:ix≤9000)
+theorem weighted_inf47 (ct:ChartNative47 D) (u:K[X]) (un:u≠0) (ix:ℕ) (small:ix≤10000)
   (_ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
   (_hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F) :
   ∃ (d:Deck L) (v:ℕ),v≤4*ix ∧
@@ -258,7 +259,7 @@ theorem ground:∃M:Finset L,Ground M U D P S r t u g:=by
  apply whole
  exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
   (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hj)))))
-theorem infReady47 (ct:ChartNative47 D) (sm:ix≤9000)
+theorem infReady47 (ct:ChartNative47 D) (sm:ix≤10000)
   (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
   (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F):InfReady D ix :=
  fun c cn=>⟨weighted_height47 ct c cn ix sm,weighted_inf47 ct c cn ix sm ha hb⟩
@@ -403,7 +404,7 @@ section
 def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
 def bad (D:KerD45Data):=D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D):bad D≤64077:=by
+theorem bad_cap (ar:Area D):bad D≤75146:=by
  obtain ⟨l,h,e,_⟩:=ar
  rw[bad]
  omega

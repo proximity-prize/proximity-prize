@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthJetMint49
 import ProximityPrize.SubmissionBinaryLower.LightIdentity54
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 900000
@@ -15,7 +16,7 @@ noncomputable section
 section
 open B6407Prefix.Jet49
 def poleCash53 (R c p i:ℕ):ℕ :=
- if p=0 then 0 else 5*R-(100*c+58*p+7*i)
+ if p=0 then 0 else 5*R-(100*c+44*p+min (14*p) 28+7*i)
 def refund49 (D:KerD45Data) (r pole:K[X]) (v:L):=
  max (guarded51 v ((D.gj 2).map jK) ((D.gj 1).map jK) (rootMultiplicity v (D.ResY.map jK))
   (34+11*rootMultiplicity v (Ndom.map jK)+31*(squarePolarAllowance D v).toNat+

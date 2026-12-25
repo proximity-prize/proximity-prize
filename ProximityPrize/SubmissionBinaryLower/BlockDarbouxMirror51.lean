@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxNativeFour51
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthQuinticBase47
+set_option linter.all false
 
 
 

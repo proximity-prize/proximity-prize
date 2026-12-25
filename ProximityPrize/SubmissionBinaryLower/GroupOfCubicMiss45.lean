@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
+set_option linter.all false
 set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
 set_option autoImplicit false

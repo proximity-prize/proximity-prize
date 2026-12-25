@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxCellGarden51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxReflectClip51
+set_option linter.all false
 
 set_option Elab.async false
 section
@@ -538,12 +539,13 @@ theorem reserve44' (P:Planting L I J) (R:Rack L) (r m:K[X]):
   (P.reserve q (μ r) (μ m) (h.map μ) (f.map μ) v.pl dL).add
    (reserveUp NL a R h' f' (μ r) (μ m))
 include N NL a v in
-theorem pay44 (P:Planting L I J) (R:Rack L) {k S T:ℕ} (kp:0< k)
+theorem pay44 (P:Planting L I J) (R:Rack L) {k S T cut:ℕ} (kp:0< k)
   {t:K[X]} (tn:t≠0) (tz:t.natDegree=z)
   (tt:Travel51 d h f r m B y q.D q.ws q.R q.W)
   (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b)
   (dy:equiv44 h f y dL) (st:4*T≤ S)
-  (p₀:2*q.L+12*q.D<2*S+60*z)
+  (red:B.natDegree+cut≤q.D)
+  (p₀:2*q.L+12*q.D<2*S+60*z+64*cut)
   (p₁:2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+60*z)
   (ok:earns44 P R h f h' f' r B t dL y w q.D z S T)
   (U:Submodule L (q.space L)) (pad:∀a∈U,q.Padded (μ t) a) (all:∀u∈U,work44 P R h f h' f' r m dL q w H z δ u):

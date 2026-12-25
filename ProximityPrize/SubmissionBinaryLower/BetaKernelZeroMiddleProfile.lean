@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorGraphCapture6411
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle
 open B6407Table4Common B6407NativePlace B6407ScaledShearPullback

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallGlobal6435
+set_option linter.all false
 
 
 

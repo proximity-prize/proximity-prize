@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import Mathlib.FieldTheory.Finite.Basic
+set_option linter.all false
 
 
 set_option Elab.async false
