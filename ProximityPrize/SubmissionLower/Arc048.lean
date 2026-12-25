@@ -8,9 +8,6 @@ import ProximityPrize.SubmissionLower.Grid06
 import ProximityPrize.SubmissionLower.Grid07
 import ProximityPrize.SubmissionLower.Grid08
 import ProximityPrize.SubmissionLower.Grid09
-import ProximityPrize.SubmissionLower.Grid10
-import ProximityPrize.SubmissionLower.Grid11
-import ProximityPrize.SubmissionLower.Grid12
 set_option autoImplicit false
 set_option Elab.async true
 set_option maxHeartbeats 3500000
@@ -30,7 +27,7 @@ def garden (b u : ℕ) :=
 
 theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     garden b u ∨ graphI b u (primary.price u) true ∨
-      Contact.GridCertificate 132006 b u (primary.price u) := by
+      Contact.GridCertificate 132001 b u (primary.price u) := by
   obtain ⟨hl,hu,hb,hx⟩ := p
   interval_cases u
   · have hx' : broad.limit 3 = 43 := by decide +kernel

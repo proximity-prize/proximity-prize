@@ -4,7 +4,7 @@ import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.RingTheory.Filtration
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 
 section

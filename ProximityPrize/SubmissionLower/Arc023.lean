@@ -738,7 +738,7 @@ end
 section
 /-! The full pole map is finite rank, with an exact recurrence over the contact depth. -/
 set_option maxHeartbeats 250000
-set_option synthInstance.maxHeartbeats 1400
+set_option synthInstance.maxHeartbeats 1190
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -777,7 +777,7 @@ end
 section
 /-! The full pole map is finite rank, with an exact recurrence over the contact depth. -/
 set_option maxHeartbeats 120000
-set_option synthInstance.maxHeartbeats 1400
+set_option synthInstance.maxHeartbeats 1190
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section

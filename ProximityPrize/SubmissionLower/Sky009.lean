@@ -557,4 +557,3 @@ theorem mixed_slotsT (hp : P.IsPrime) (hi : Nonconstant P 4) (hl : ProperList l)
 end Iris71.Geo
 end
 end
-

@@ -9,7 +9,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -39,7 +39,7 @@ structure Source (ρ : K →+* k) (fam : Family) (R : Form k) (E : Type)
   fits : accepts (grid ρ) (word ρ fam) 66 R
   table : Nonempty (Concrete k fam (fieldJet E ρ fam))
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -50,7 +50,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -105,7 +105,7 @@ theorem regular_section (h : Rich fam jets R H n) (g : Setup fam jets)
   exact or_iff_not_imp_right.mpr fun ht =>
     read_zero.mpr (hz z hl (read_zero.mp he) (mt read_zero.mpr ht))
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -116,7 +116,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -133,13 +133,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178411 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178411) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178402 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178402) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178411 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178402 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178411 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178411 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178402 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178402 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -164,7 +164,7 @@ theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178411 ≤
         (hj.cancel.mp (hp i))
     exact ⟨F,hb,he,m,ha,hp⟩
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -175,7 +175,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -206,7 +206,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178411 ∧
+    ∃ s : Finset I,s.card=178402 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -214,7 +214,7 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178411 ≤ altitude d H)
+    (hh : (H.totalDegree+Raw.index H)*178402 ≤ altitude d H)
     (hd : d ≤ 131071) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (89+H.totalDegree) (36+Raw.index H) := by
@@ -249,7 +249,7 @@ theorem grid_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
   exact regular_vanish (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans (hd z hz))
     hs hc hμ he h₁ h₂ hh
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -260,7 +260,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -291,18 +291,18 @@ open Tests
 
 structure GridCertificate (d b u n : ℕ) : Prop where
   tall : Below b u (89+b) (36+u) n
-  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178411 →
+  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178402 →
     ∃ a w m e δ,Meter b u a w m e δ ∧ Gain d L b u a w m e δ ∧ Below b u (a+b) (w+u) n
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
     (hd : d ≤ 131071) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178411 ≤ altitude d H
+  by_cases he : (H.totalDegree+Raw.index H)*178402 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)
   exact hc.sound.not_ge (grid_cost h g hf hm hg).le
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end

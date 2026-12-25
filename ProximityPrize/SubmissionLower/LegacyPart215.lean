@@ -1,6 +1,20 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart214
-import ProximityPrize.SubmissionLower.LegacyPart183
+import ProximityPrize.SubmissionLower.LegacyPart163
+import ArkLib.Data.MvPolynomial.WeightAtMost
+import ArkLib.ToMathlib.Polynomial.HasseTaylor.Shift
+import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineDegree
+import ArkLib.ToMathlib.RingTheory.MvPolynomial.CoefficientEvaluation
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.MvPolynomial.Degrees
+import Mathlib.Algebra.MvPolynomial.Polynomial
+import Mathlib.Algebra.Squarefree.Basic
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.RingTheory.EuclideanDomain
+import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+import Mathlib.Tactic.ClearExcept
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.FieldTheory.IsSepClosed
 import Mathlib.FieldTheory.Minpoly.IsConjRoot

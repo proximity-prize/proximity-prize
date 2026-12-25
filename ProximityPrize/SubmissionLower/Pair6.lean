@@ -56,14 +56,14 @@ theorem disjoint_charge (hr : Seed f y R) (g : Concrete k f y)
   have paid : Plain G.totalDegree (index G) H.totalDegree (index H) 2 90600000000000000 := by
     rw [hb₂,hu₂,hb₁,hu₁]
     let w : Window := ⟨10,10,360,360,2167416702,1,1⟩
-    have hwnd : windowI w 5 2 6 2 90600000000000000 (117034^2) := by decide +kernel
+    have hwnd : windowI w 5 2 6 2 90600000000000000 (116980^2) := by decide +kernel
     exact hwnd.sound (by decide) le_rfl le_rfl
   exact (full.plain g.toSetup prior hz acc (by decide) paid).le
 
 theorem Seed.retry_sites {V : Trial} (hr : Seed f y R) (g : Setup f y)
     (hG : Excess f y R H G W) (h : Rich f y R H n)
     (hl : (hits f y H).card ≤ i) (hh : (sites f y H G).card ≤ j)
-    (he : i+j+197+V.price (84-index H-index G) < target) :
+    (he : i+j+198+V.price (85-index H-index G) < target) :
     ∃ Q,Excess f y R (H*G) Q V := by
   apply hr.retry g hG.joint
   rw [index_mul h.prime.ne_zero hG.prime.ne_zero,←Nat.sub_sub]

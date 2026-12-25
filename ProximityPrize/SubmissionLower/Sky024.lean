@@ -144,7 +144,7 @@ end Curve
 theorem Reading.flat (q : Reading (projected k C) D) (hp : C.IsPrime) (hd : dim C = 2)
     (hi : seedIdeal C = ⊥) (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72805) (hu : 101/100*D ≤ 3252) :
+    (hL : P.L ≤ 72835) (hu : 101/100*D ≤ 3252) :
     (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
   have hp' : (projected k C).IsPrime := hp.comap _
   have hd' := projected_dimension hp hd hi k
@@ -386,7 +386,7 @@ structure Panel (C : Ideal R) (P : Phase) (G : Decoders) (b : K) (Γ : Finset K)
   small : surfaceN C < p7000
   samples : On G b C Γ
   packet : ∃ t h, Packet G b t h ∧ Tuning P h ∧ Γ ⊆ t
-  weight : P.L ≤ 72805
+  weight : P.L ≤ 72835
   baseline : (surfaceSheet C size.le Γ.card).Span P 3252
 theorem Panel.flat (a : Panel C P G b Γ) {k : Bool} (qr : Reading (projected k C) D) :
     (surfaceSheet C a.size.le Γ.card).Span P (val 101000000*D) := by
@@ -415,13 +415,13 @@ def lowDegreeN (g : ℕ) := max (10*unit) (timesUp 610000000 g)
 def jetDegreeN (g : ℕ) := timesUp 364500000 g
 def areaCostN (g : ℕ) := max (timesUp 3720000000 g) (timesUp 1330000000 (timesUp g g)+2*unit)
 def graphCostN (g h : ℕ) :=
-  timesUp 171022 (timesUp g g)+timesUp 2193 (timesUp h h)+timesUp 226 (timesUp g h)
+  timesUp 203952 (timesUp g g)+timesUp 3719 (timesUp h h)+timesUp 321 (timesUp g h)
 def invDegreeN (g r v : ℕ) :=
   max (jetDegreeN g) (max (overUp (2*unit) r) (timesUp 182300000 g+overUp (unit+v) (2*r)))
 def Phase.lowRateN (P : Phase) (g : ℕ) :=
-  «over» (8585*reciprocalN (P.L₀*lowDegreeN g)) (lowDegreeN g)
+  «over» (7198*reciprocalN (P.L₀*lowDegreeN g)) (lowDegreeN g)
 def Phase.properRateN (P : Phase) (g : ℕ) :=
-  «over» (46931*reciprocalN (P.L₂*g)) (areaCostN g)
+  «over» (39354*reciprocalN (P.L₂*g)) (areaCostN g)
 theorem timesUp₂ (a b c : ℕ) : val a * (val b * val c) ≤ val (timesUp a (timesUp b c)) :=
   (mul_le_mul_of_nonneg_left (le_timesUp _ _) (val_nn _)).trans (le_timesUp _ _)
 theorem lowDegreeN_bound (g : ℕ) : lowDegree (val g) ≤ val (lowDegreeN g) := by
@@ -484,9 +484,9 @@ theorem graphRateN_bound {g : ℕ} (h : ℕ) (hg : 0 < val g) :
     val («over» unit (graphCostN g h)) ≤ 1/graphCost (val g) (val h) := by
   have hh : 0 < graphCost (val g) (val h) := by
     unfold graphCost
-    have h₀ := val_pos (show 0 < 171022 by decide)
-    have h₁ := val_nn 2193
-    have h₂ := val_nn 226
+    have h₀ := val_pos (show 0 < 203952 by decide)
+    have h₁ := val_nn 3719
+    have h₂ := val_nn 321
     have h₃ := val_nn h
     positivity
   apply (le_div_iff₀ hh).mpr

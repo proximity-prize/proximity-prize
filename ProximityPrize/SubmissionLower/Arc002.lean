@@ -1288,7 +1288,7 @@ open scoped Classical
 
 variable {E F σ : Type} [Field E] [Field F]
   {f : Family} {b : f.Basis} {z : K} {ι : K →+* E} {u : E}
-  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132056}
+  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132002}
   {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}
   {j : σ → E} {A B : Polynomial F} {n t y a k m : ℕ}
 
@@ -1315,7 +1315,7 @@ theorem Sample.present (h : b.Sample ι u D V W n z j) (l : b.Locator z) :
   exact h
 
 theorem Locator.short (l : b.Locator z) (ι : K →+* E) (u : E) (hy : b.d ≤ y) :
-    Short (translate ι u l.M) (translate ι u (-l.L)) (y+b.d) (y-b.d) (y+18689) := by
+    Short (translate ι u l.M) (translate ι u (-l.L)) (y+b.d) (y-b.d) (y+18671) := by
   constructor
   · rw [translate_degree]
     have := l.heightM
@@ -1325,7 +1325,7 @@ theorem Locator.short (l : b.Locator z) (ι : K →+* E) (u : E) (hy : b.d ≤ y
   omega
 
 theorem Sample.square (h : b.Sample ι u D V W n z j) (hz : z ∈ f.labels)
-    {δ : ℕ} (hδ : 18689=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
+    {δ : ℕ} (hδ : 18671=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
     (Aster71.square V W (y+b.d) (y-b.d)).det ∈ thick j (y-δ) := by
   let l : b.Locator z := Classical.choice (b.exists_locator hz)
   have hb : b.d ≤ δ := b.range.trans_eq hδ
@@ -1442,7 +1442,7 @@ open scoped Classical
 
 variable {E F σ : Type} [Field E] [Field F]
   {f : Family} {b : f.Basis} {z : K} {ι : K →+* E} {u : E}
-  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132056}
+  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132002}
   {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}
   {φ : MvPolynomial σ E →+* F} {A B : Polynomial F} {n t y x : ℕ}
 
@@ -1461,12 +1461,12 @@ namespace Family.Basis
 theorem rectangular_witness
     (r : (b.shift ι u).Residual (g.shift ι u) ρ A B t)
     (hnz : ∀ i, nodeAt ι u i ≠ 0)
-    (hx : b.d ≤ x) (hxy : x < y) (hy : 18689 ≤ y) (hn : 2*y ≤ n)
+    (hx : b.d ≤ x) (hxy : x < y) (hy : 18671 ≤ y) (hn : 2*y ≤ n)
     (e : (Fin (x+y) ⊕ Fin (y-x)) ≃ Col (y+b.d) (y-b.d))
     (h : Common φ ρ e D V W A B) {i : I} (hi : i ∈ s) :
     ∃ P, φ P ≠ 0 ∧ Cost D V W n (x*x-b.d*b.d+2*x+(y-x)*(t+1)) P ∧
       ∀ z ∈ f.labels, ∀ j, b.Sample ι u D V W n z j →
-        Near φ j (if i ∈ f.hits z then x-18689 else y-18689) P := by
+        Near φ j (if i ∈ f.hits z then x-18671 else y-18671) P := by
   obtain ⟨L,M,hLM⟩ := r.make hnz i (t+(y-x))
   let v := nodeAt ι u i
   have hd : b.d ≤ y := hx.trans hxy.le
@@ -1483,7 +1483,7 @@ theorem rectangular_witness
   let l : b.Locator z := Classical.choice (b.exists_locator hz)
   have ht := l.short ι u hd
   have hh := hj.present l
-  generalize hδ : (18689:ℕ) = δ at ht hy ⊢
+  generalize hδ : (18671:ℕ) = δ at ht hy ⊢
   split_ifs with hm
   · apply Ideal.mem_sup_right
     by_cases hl : δ ≤ x

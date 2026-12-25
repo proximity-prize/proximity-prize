@@ -1,4 +1,7 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.LegacyPart104
+import ProximityPrize.SubmissionLower.LegacyPart135
+import ProximityPrize.SubmissionLower.LegacyPart136
 import ProximityPrize.SubmissionLower.LegacyPart144
 
 set_option Elab.async true

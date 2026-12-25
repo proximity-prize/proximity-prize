@@ -34,7 +34,7 @@ local notation "jets" => fieldJet E ρ fam
 
 structure Trace (ρ : K →+* k) (fam : Family) (D : Polynomial k) (S : Axis k) : Prop where
   positive : 0<D.natDegree
-  short : D.natDegree≤935
+  short : D.natDegree≤930
   fits : Contact.Fits fam (131071+D.natDegree)
   sites : ∀ i,IsCoprime D (localX (grid ρ i))
   clean : IsCoprime D S.determinant
@@ -49,15 +49,15 @@ theorem nonzero : D≠0 := fun he => τ.positive.ne' (by rw [he,Polynomial.natDe
 theorem hit (hz : z∈fam.labels) (hμ : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
     (hv : eval (state ((fam.g z).map ρ)) H=0)
     (hr : eval (state ((fam.g z).map ρ)) (pderiv 3 H)≠0) :
-    ∃ J : Finset I,∃ δ : ℕ,J.card=178411 ∧
+    ∃ J : Finset I,∃ δ : ℕ,J.card=178402 ∧
       Sprig.Hit (grid ρ) (word ρ fam) J μ H ((fam.g z).map ρ) (locator (grid ρ) J*D)
-        (131071+D.natDegree) (178411-(131071+D.natDegree)) δ 47340 := by
+        (131071+D.natDegree) (178402-(131071+D.natDegree)) δ 47331 := by
   obtain ⟨J,hJ,hits⟩ := chosen ρ fam hz
   have hp : ((fam.g z).map ρ).natDegree ≤ 131071+D.natDegree := (Polynomial.natDegree_map_le ..).trans (τ.fits z hz)
   have hs := regular_sum (grid_inj ρ) hp hits hμ hr
   change (∑ i ∈ J,μ i)+(131071+D.natDegree) ≤ altitude (131071+D.natDegree) H+J.card at hs
   have hn := τ.short
-  have hh : (∑ i ∈ J,μ i)≤altitude (131071+D.natDegree) H+(178411-(131071+D.natDegree)) := by
+  have hh : (∑ i ∈ J,μ i)≤altitude (131071+D.natDegree) H+(178402-(131071+D.natDegree)) := by
     omega
   obtain ⟨δ,he⟩ := Nat.exists_eq_add_of_le hh
   refine ⟨J,δ,hJ,grid_inj ρ,by omega,hp,?_,hits,?_,hμ,he.symm,hv,hr⟩
@@ -68,9 +68,9 @@ theorem hit (hz : z∈fam.labels) (hμ : ∀ i,Precision (grid ρ i) (word ρ fa
     rw [Polynomial.eval_mul,(locator_eval _ _ (grid_inj ρ) i).mpr hi,zero_mul]
 
 theorem cost_eq (ha : Biv.allowed (131071+D.natDegree)
-    (altitude (131071+D.natDegree) H) m e) (hc : J.card=178411) (a : ℕ) :
+    (altitude (131071+D.natDegree) H) m e) (hc : J.card=178402) (a : ℕ) :
     limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e + D.natDegree*a +
-      e*(altitude (131071+D.natDegree) H+(178411-(131071+D.natDegree))) =
+      e*(altitude (131071+D.natDegree) H+(178402-(131071+D.natDegree))) =
       m*J.card+D.natDegree*a := by
   rw [hc,←Nat.add_sub_assoc ha.1]
   unfold limitAt
@@ -112,30 +112,6 @@ variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
 local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
 local notation "jets" => fieldJet E ρ fam
 
-theorem Trace.triangle (τ : Trace ρ fam D S)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 8)
-    (hμ : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
-    (hφ : principal φ (toE H))
-    (ha : Biv.allowed (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e)
-    (hy : y ∈ towerSpace φ (grid ρ) (word ρ fam) (fun i => m-e*μ i) H D
-      (S.swap l) l a w (131071+D.natDegree)
-      (limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e+D.natDegree*a) r)
-    (hz : z ∈ clearSet (toE H) jets (hits fam jets H))
-    (h₁ : 47340*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
-    y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
-  obtain ⟨hz',hr⟩ := mem_filter.mp hz
-  obtain ⟨hl,hv⟩ := mem_filter.mp hz'
-  rw [pderiv_map] at hr
-  obtain ⟨J,δ,hc,ctx⟩ := τ.hit hl hμ (read_zero.mp hv) (mt read_zero.mpr hr)
-  have hε : hazard (Raw.index H)=1 ∧ Raw.index H≤5 ∨ hazard (Raw.index H)=2 := by
-    unfold hazard
-    split <;> omega
-  have hzero : φ (toE H)=0 := (hφ _).mpr dvd_rfl
-  have hne := mul_ne_zero (locator_ne (grid ρ) J) τ.nonzero
-  exact ctx.triangle hne hzero hu hε τ.nonzero
-    (dvd_mul_left ..) (fun i _ => τ.sites i) τ.clean (τ.residue z hl)
-    (τ.cost_eq ha hc a) h₁ h₂ hy
-
 end Aster71.Swell
 end
 end
@@ -175,18 +151,18 @@ theorem Good.linear (hp : 0<p+q)
     (hh.right (derBox (a-b) (w-u)))).scale (l+1)).add (hh.right (poleBox (a-b) (w-u)))
   exact hr.below.strict hs hp h₀ h₁
 
-theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤935) :
+theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤930) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178411-(131071+h)≤j+178411-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178402-(131071+h)≤j+178402-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
-theorem lower_line (hh : h≤935) (hline : OnLine p q 0 h 935) (hi : i=131071*b ∨ 132006*b≤ i) :
-    OnLine p q i (max i ((131071+h)*b)) (max i (132006*b)) := by
+theorem lower_line (hh : h≤930) (hline : OnLine p q 0 h 930) (hi : i=131071*b ∨ 132001*b≤ i) :
+    OnLine p q i (max i ((131071+h)*b)) (max i (132001*b)) := by
   rcases hi with hi|hi
   · rw [hi,max_eq_right (Nat.mul_le_mul_right b (Nat.le_add_right ..)),
-      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132006))]
+      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132001))]
     exact ((OnLine.fixed p q 131071).add hline).right b
-  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132006 by omega)).trans hi
+  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132001 by omega)).trans hi
     rw [max_eq_left hx,max_eq_left hi]
     exact OnLine.fixed ..
 
@@ -210,10 +186,10 @@ open Biv Banner Contact
 variable {L δ : ℕ}
 
 theorem Good.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132006*b≤ i) (hj : max i (132006*b)≤j)
-    (h₀ : Good b u a w l m e δ c i 0) (h₁ : Good b u a w l m e δ c (max i (132006*b)) 935)
-    (h₂ : Good b u a w l m e δ c j 0) (h₃ : Good b u a w l m e δ c j 935)
-    (hh : h≤935) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132001*b≤ i) (hj : max i (132001*b)≤j)
+    (h₀ : Good b u a w l m e δ c i 0) (h₁ : Good b u a w l m e δ c (max i (132001*b)) 930)
+    (h₂ : Good b u a w l m e δ c j 0) (h₃ : Good b u a w l m e δ c j 930)
+    (hh : h≤930) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     Good b u a w l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -273,17 +249,17 @@ def Block.passes (b u a w l d c i : ℕ) (x : Block) :=
   let e := x.scale
   let j := x.top
   let δ := x.charge
-  decide (d≤e ∧ (i=131071*b ∨ 132006*b≤ i) ∧ max i (132006*b)≤j ∧
-    e*(j+178411-131071)+j+131071*(a-b)≤m*178411) &&
-    corner b u a w l m e δ c i 0 && corner b u a w l m e δ c (max i (132006*b)) 935 &&
-    corner b u a w l m e δ c j 0 && corner b u a w l m e δ c j 935 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132001*b≤ i) ∧ max i (132001*b)≤j ∧
+    e*(j+178402-131071)+j+131071*(a-b)≤m*178402) &&
+    corner b u a w l m e δ c i 0 && corner b u a w l m e δ c (max i (132001*b)) 930 &&
+    corner b u a w l m e δ c j 0 && corner b u a w l m e δ c j 930 &&
     meterTest b u a w m e δ
 
 def Funds (b u a w l d c L h : ℕ) :=
   ∃ m e δ,d≤e ∧ allowed (131071+h) L m e ∧ Funding b u L h l a w m e δ c
 
 theorem Block.sound {x : Block} (p : Page b u a w l d c)
-    (hx : x.passes b u a w l d c i=true) (hh : h≤935) (hl : i≤L) (hr : L≤x.top)
+    (hx : x.passes b u a w l d c i=true) (hh : h≤930) (hl : i≤L) (hr : L≤x.top)
     (hd : (131071+h)*b≤L) :
     Funds b u a w l d c L h := by
   rcases x with ⟨m,e,j,δ⟩
@@ -292,7 +268,7 @@ theorem Block.sound {x : Block} (p : Page b u a w l d c)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178411-(131071+h)≤j+178411-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178402-(131071+h)≤j+178402-131071 by omega)
     unfold limitAt
     omega
   exact ⟨m,e,δ,he,allowed_down ha hr hh,meter_sound hm,p.large,p.residual,p.labels,hw,
@@ -301,29 +277,11 @@ theorem Block.sound {x : Block} (p : Page b u a w l d c)
       (corner_sound p.large p.residual h₃) hh hl hr hd⟩
 
 def finance (b u a w l d c : ℕ) : ℕ → List Block → Bool
-  | i,[] => decide ((b+u)*178411< i)
+  | i,[] => decide ((b+u)*178402< i)
   | i,x::xs => x.passes b u a w l d c i && finance b u a w l d c (x.top+1) xs
 
-theorem finance_sound {xs : List Block} (p : Page b u a w l d c)
-    (hx : finance b u a w l d c i xs=true) (hh : h≤935) (hl : i≤L) (hr : L≤(b+u)*178411)
-    (hd : (131071+h)*b≤L) : Funds b u a w l d c L h := by
-  induction xs generalizing i with
-  | nil =>
-    rw [finance,decide_eq_true_eq] at hx
-    omega
-  | cons x xs ih =>
-    rw [finance,Bool.and_eq_true] at hx
-    by_cases h : L≤x.top
-    · exact x.sound p hx.1 hh hl h hd
-    exact ih hx.2 (by omega)
-
 def Plan (b u : ℕ) := ∃ a w l d c,Page b u a w l d c ∧
-  ∀ h L,h≤935 → (131071+h)*b≤L → L≤(b+u)*178411 → Funds b u a w l d c L h
-
-theorem plan {xs : List Block} (p : Page b u a w l d c)
-    (hx : finance b u a w l d c (131071*b) xs=true) : Plan b u := by
-  refine ⟨a,w,l,d,c,p,fun h L hh hd hr => finance_sound p hx hh ?_ hr hd⟩
-  exact (Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd
+  ∀ h L,h≤930 → (131071+h)*b≤L → L≤(b+u)*178402 → Funds b u a w l d c L h
 
 end Aster71.Swell
 end
@@ -358,35 +316,6 @@ variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
 
 local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
 local notation "jets" => fieldJet E ρ fam
-
-theorem lower_width (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 8) :
-    start (Raw.index H) ≤ Banner.width (toE H) := by
-  unfold start
-  split
-  · rename_i h
-    exact Plane.mixed_width (hh.mixed h)
-  exact Plane.partial_width hh.full.derivative
-
-theorem Trace.close (τ : Trace ρ fam D S) (g : Source ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 8) (hp : Plan H.totalDegree (Raw.index H)) : False := by
-  let d := 131071+D.natDegree
-  have hd : d≤132006 := (Nat.add_le_add_left τ.short 131071)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178411 := by
-    by_contra! he
-    exact hh.high.not_ge (tall_cost hh.toRich g he.le hd τ.fits).le
-  obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
-  obtain ⟨m,e,δ,he,hallow,hF⟩ := hfund D.natDegree (altitude d H)
-    τ.short (altitude_degree d hh.prime.ne_zero) hL
-  have hq := (Banner.width_bound (toE H)).trans hh.full.index.le
-  obtain ⟨r,hr,hs⟩ := p.supply _ (lower_width hh hu) hq
-  obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
-  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
-  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Banner.interpolate hh.toAtom τ.positive
-    (π:=S.swap l) (fun P hv => S.stable P hv) hμ IRSProfile.card_index hφ hF hr
-  obtain ⟨table⟩ := g.table
-  exact reject hh.full table hh.large hh.band (hh.toAtom.short g.seed) hh.mixed hφ hf
-    ρ h₀ hroof p (hs n hn) τ.short he
-    (fun z hz i j h₁ h₂ => τ.triangle hh hu hμ hφ hallow hy hz h₁ h₂)
 
 end Aster71.Swell
 end
@@ -439,40 +368,6 @@ def axis (ρ : K →+* k) (F : Decoders) (V : Polynomial K) (w : K) : Axis k :=
   ⟨(F 0).map ρ,(F 1-F 0).map ρ,V.map ρ,ρ w⟩
 
 variable {B V : Polynomial K} {F : Decoders} {w₀ : K}
-
-theorem chord_trace [IsAlgClosed k] (ρ : K →+* k)
-    (h : Chord fam.r fam.g fam.labels B V F a w₀)
-    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+935) :
-    ∃ D,Trace ρ fam D (axis ρ F V w₀) := by
-  have ht : B.natDegree-a ≤ (B.map ρ).natDegree := by
-    rw [Polynomial.natDegree_map]
-    exact Nat.sub_le ..
-  obtain ⟨D,hD,he⟩ := split_factor ht
-  refine ⟨D,by omega,by omega,?_,?_,?_,?_⟩
-  · intro z hz
-    exact (h.degree z hz).trans (by omega)
-  · intro i
-    apply IsCoprime.of_isCoprime_of_dvd_left _ hD
-    apply IsCoprime.symm
-    refine (Polynomial.irreducible_X_sub_C _).coprime_iff_not_dvd.mpr ?_
-    intro hx
-    have hv : (B.map ρ).eval (grid ρ i)=0 := Polynomial.dvd_iff_isRoot.mp hx
-    rw [grid,Polynomial.eval_map_apply] at hv
-    exact (h.sites i) (ρ.injective (hv.trans (map_zero ρ).symm))
-  · have ha := (Polynomial.isCoprime_map ρ).mpr (h.clean w₀ h.anchor)
-    rw [h.affine w₀,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C] at ha
-    exact IsCoprime.of_isCoprime_of_dvd_left
-      (((Polynomial.isCoprime_map ρ).mpr h.slope).mul_right ha) hD
-  · intro z hz
-    have ht := (Polynomial.map_dvd_map' ρ).mpr (h.residue z hz)
-    rw [h.affine z,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,map_sub ρ,
-      Polynomial.map_mul,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C] at ht
-    unfold Axis.residue Axis.factorAt axis
-    dsimp only
-    apply hD.trans
-    convert dvd_neg.mpr ht using 1
-    rw [map_sub]
-    ring
 
 end Aster71.Swell
 end
@@ -568,7 +463,7 @@ open scoped Classical
 variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
 
 def Coverage (b u a w l d c i j : ℕ) :=
-  ∀ h L,h≤935 → (131071+h)*b≤L → i≤L → L<j → Funds b u a w l d c L h
+  ∀ h L,h≤930 → (131071+h)*b≤L → i≤L → L<j → Funds b u a w l d c L h
 
 def pack (b u a w l d c j : ℕ) : ℕ → List Block → Bool
   | i,[] => decide (j≤ i)
@@ -596,7 +491,7 @@ theorem Coverage.join (h₀ : Coverage b u a w l d c i j) (h₁ : Coverage b u a
   exact h₁ h L hh hd he hr
 
 theorem assemble (p : Page b u a w l d c)
-    (hg : Coverage b u a w l d c (131071*b) ((b+u)*178411+1)) : Plan b u := by
+    (hg : Coverage b u a w l d c (131071*b) ((b+u)*178402+1)) : Plan b u := by
   refine ⟨a,w,l,d,c,p,fun h L hh hd hr => hg h L hh hd ?_ (Nat.lt_succ_of_le hr)⟩
   exact (Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd
 

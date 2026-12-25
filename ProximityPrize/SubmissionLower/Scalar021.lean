@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.06. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.07. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Scalar020
 import Mathlib.Algebra.Polynomial.Homogenize
 
@@ -17,7 +17,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Raw
+namespace Scalar7107.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -82,7 +82,7 @@ theorem altitude_factors (d : ℕ) (hF : F ≠ 0) (hH : H ∣ F) :
   rw [altitude_mul (left_ne_zero_of_mul hF) (right_ne_zero_of_mul hF)]
   exact Nat.le_add_right ..
 
-end Scalar7106.Raw
+end Scalar7107.Raw
 end
 end
 
@@ -93,7 +93,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Raw
+namespace Scalar7107.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -138,9 +138,9 @@ structure Seed (f : Family) (y : K → Coord → E)
   ne : R ≠ 0
   degree : R.totalDegree ≤ 89
   order : index R ≤ 36
-  height : altitude 131071 R < 66*178411
+  height : altitude 131071 R < 66*178402
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
-  count : 28930000000000000 = f.labels.card
+  count : 29120000000000000 = f.labels.card
 
 structure Atom (R H : MvPolynomial Coord (Polynomial k)) : Prop where
   prime : Prime H
@@ -159,10 +159,10 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 131071 H < 66*178411 :=
+theorem short_height (hr : Seed f y R) : altitude 131071 H < 66*178402 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (66*178411) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (66*178402) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
 theorem degree (hr : Seed f y R) : H.totalDegree ≤ 89 :=
@@ -175,7 +175,7 @@ theorem short (hr : Seed f y R) : ShortEq k (toE H) :=
   (h.box hr).short (by decide) (((base_degree H).le.trans (h.degree hr)).trans (by decide))
 
 end Atom
-end Scalar7106.Raw
+end Scalar7107.Raw
 end
 end
 
@@ -186,7 +186,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -245,7 +245,7 @@ theorem full_box : F ∈ box k a w w ↔ F.totalDegree ≤ a ∧ Raw.index F ≤
   have hi : ord x ≤ w := hw _ hx
   exact entry.mpr ⟨ha _ hx,hi,by rw [ord_eq] at hi;omega⟩
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -256,7 +256,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -323,7 +323,7 @@ theorem channel_ker :
   change Ideal.Quotient.mk (closed α m) (tube α β F) = 0 ↔ _
   rw [Ideal.Quotient.eq_zero_iff_mem,closed,Ideal.mem_span_singleton]
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -334,7 +334,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -389,7 +389,7 @@ theorem col_mem (hx : x ∈ entries a w l) (hi : i < loss w l m x) (α : k) :
   Submodule.subset_span (Set.mem_range.mpr
     ⟨⟨⟨x,i⟩,mem_sigma.mpr ⟨hx,mem_range.mpr hi⟩⟩,rfl⟩)
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -400,7 +400,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -467,7 +467,7 @@ theorem raw_mem (α : k) (h m : ℕ) (ha : a+b+c+d ≤ n) (hw : b+2*c+3*d ≤ w)
   change project α m (homogeneousComponent q ((unitJet α).raw h a b c d)) ∈ selected α n w l m at hh
   rwa [homogeneousComponent_eq_self (raw_hom ..)] at hh
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -478,7 +478,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -534,7 +534,7 @@ theorem shifted_multiple (α β : k) (m : ℕ) (ha : a+b+c+d ≤ n) (hw : b+2*c+
   convert ht using 2
   ring
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -545,7 +545,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -597,7 +597,7 @@ theorem upper_dim (α β : k) (a w l m : ℕ) :
     finrank k (rangeAt α β a w l m) ≤ cost a w l m :=
   (Submodule.finrank_mono (upper ..)).trans (selected_bound ..)
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -608,7 +608,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -679,7 +679,7 @@ theorem series_dim (k : Type) [Field k] (S : Finset Shape) (g : Shape → ℕ) :
     finrank k (seriesSpace k S g) = ∑ x ∈ S,g x := by
   rw [seriesSpace,LinearMap.finrank_range_of_inj (pack_inj ..),tape_dim]
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -690,7 +690,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -764,7 +764,7 @@ theorem physical_iff (hn : 0 < n) :
   rintro ⟨h₁,h₂⟩
   exact phys_mem.mpr fun x hx => ⟨mem_box.mp h₁ x hx,(ceiling d F x hx).trans_lt h₂⟩
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -775,7 +775,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -825,7 +825,7 @@ theorem simultaneous (g : ∀ i,M →ₗ[k] P i) (h : ∀ x ∈ V,(∀ i,g i x=0
   (cut_dim (LinearMap.pi g) (fun x hx he => h x hx (fun i => congrFun he i))).trans
     (Nat.add_le_add_right (pi_dim g V) _)
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -836,7 +836,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -902,7 +902,7 @@ theorem pick [Fintype ι] (pin msg : ι → k)
   rw [hz,finrank_bot,Nat.add_zero] at ht
   exact hh.not_ge ht
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -913,7 +913,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -964,7 +964,7 @@ theorem rows_eq {g : ℕ → ℕ → ℕ → ℕ} {f : Shape → ℕ}
   refine sum_eq_zero fun c _ => sum_eq_zero fun b _ => sum_eq_zero fun i _ => ?_
   exact ite_eq_right (show ¬vec i b c d 3 ≤ l from hh)
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -975,7 +975,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Aster71.Biv
 open Finset
 open scoped Classical
@@ -1030,7 +1030,7 @@ theorem cost_series (ha : w ≤ a) (m : ℕ) :
   simp only [f,charge,Nat.cast_sum,Tickets.fee,Tickets.unbounded (by omega : b+2*c+3*d≤w),
     discount,gap,show w-(b+2*c+3*d)=s by omega]
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end
 
@@ -1041,7 +1041,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Aster71.Biv
 open Finset
 open scoped Classical
@@ -1067,15 +1067,15 @@ theorem cost_fast (ha : w ≤ a) (m : ℕ) :
   apply asNat_eq
   rw [tone_blend,tone_invert,cost_series ha,hg,hy,sub_eq_add_neg]
 
-theorem primary_cost : Contact.cost 7619 3284 3284 5646 = 9323705593321840 := by
+theorem primary_cost : Contact.cost 7619 3284 3284 5645 = 9319634408498572 := by
   rewrite [cost_fast (by decide)]
   decide +kernel
 
-theorem reserve_cost : Contact.cost 42660 18000 18000 31750 = 49000830868417406346 := by
+theorem reserve_cost : Contact.cost 42660 18000 18000 31749 = 48997034843574971759 := by
   rewrite [cost_fast (by decide)]
   decide +kernel
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end
 
@@ -1086,7 +1086,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Aster71.Biv
 open Finset
 open scoped Classical
@@ -1138,7 +1138,7 @@ theorem der_sheet (a w : ℕ) :
   change ∑ _ ∈ range (a+1-(b+c+d)),(b+c+d)=(a+1-(b+c+d))*(b+c+d)
   rw [sum_const,card_range,smul_eq_mul]
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end
 
@@ -1149,7 +1149,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Aster71.Biv
 open Finset
 open scoped Classical
@@ -1200,7 +1200,7 @@ theorem deg_fast (ha : w≤a) : degBox a w=degFast a w := by
     exact deg_tally ((prefix_le hx).trans ha)
   rw [degFast,←he,Nat.add_sub_cancel,Nat.mul_div_cancel_left _ (by decide)]
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end
 
@@ -1211,7 +1211,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Aster71.Biv
 open Finset
 open scoped Classical
@@ -1250,7 +1250,7 @@ theorem linear_fast (ha : w≤a) (hn : d*a≤n) :
     Contact.columns a w w d n=n*massFast a w-d*degFast a w := by
   rw [←mass_fast ha,←deg_fast ha,linear_exact hn,Nat.add_sub_cancel]
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end
 
@@ -1261,7 +1261,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -1315,7 +1315,7 @@ theorem Stable.in_box {f : Form k →ₐ[Polynomial k] Form k}
   refine hF.2.substitute f.toRingHom (fun c => ?_) (fun i => (box_caps.mp (hf i)).2)
   exact (show f (cc c) = cc c from algHom_C ..).symm ▸ WeightCap.const c
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 

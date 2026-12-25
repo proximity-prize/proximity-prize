@@ -41,7 +41,7 @@ theorem Trace.further (τ : Trace ρ fam D S)
       (S.swap l) l a w (131071+D.natDegree)
       (limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e+D.natDegree*a) r)
     (hz : z ∈ clearSet (toE H) jets (hits fam jets H))
-    (h₁ : 47340*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
+    (h₁ : 47331*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
     y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
   obtain ⟨hz',hr⟩ := mem_filter.mp hz
   obtain ⟨hl,hv⟩ := mem_filter.mp hz'

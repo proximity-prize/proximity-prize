@@ -1,5 +1,2716 @@
+import ProximityPrize.SubmissionLower.Sky069
+
+set_option Elab.async true
+
+section VolumeSky070
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky071
+
+set_option autoImplicit false
+set_option Elab.async true
+set_option synthInstance.maxHeartbeats 100000
+set_option linter.unusedSectionVars false
+/- QuartzAxisExist -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+variable {P Q : Panel} {d : Exp} {E : ℕ}
+theorem find_value (hv : degreeOf 0 P = 1) :
+    ∃ Q : Panel, Q ∣ P ∧ Irreducible Q ∧ degreeOf 0 Q = 1 := by
+  induction P using WfDvdMonoid.induction_on_irreducible with
+  | zero => simp at hv
+  | unit u hu =>
+    have he := deg_dvd 0 (hu.dvd : u ∣ (1 : Panel)) one_ne_zero
+    simp [hv] at he
+  | mul Q J hQ hJ ih =>
+    rw [degreeOf_mul_eq hJ.ne_zero hQ] at hv
+    by_cases he : degreeOf 0 J = 1
+    · exact ⟨J,dvd_mul_right ..,hJ,he⟩
+    obtain ⟨R,hR,hi,hr⟩ := ih (by omega)
+    exact ⟨R,dvd_mul_of_dvd_right hR _,hi,hr⟩
+theorem tip_exact (hu : jdeg P ≤ 4) (hb : degreeOf 0 (slope P) = 3) :
+    degreeOf 0 (tip P) = 1 := by
+  have hh := (degree0 _).trans ((tip_deg P).trans (show jdeg P-3 ≤ 1 by omega))
+  by_contra hn
+  exact crown_ne hb (pderiv_eq_zero_of_degreeOf_eq_zero
+    (show degreeOf 0 (tip P) = 0 by omega))
+theorem erase_ne (hi : Irreducible P) (hu : jdeg P ≤ 4)
+    (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3) :
+    erase P (slope P) ≠ 0 ∨ erase P (negBias P) ≠ 0 := by
+  by_contra! hn
+  obtain ⟨J,hj,hi',hd⟩ := find_value (tip_exact hu hb)
+  have hlead : ¬ J ∣ crown P := by
+    intro h
+    have he := (deg_dvd 0 h (crown_ne hb)).trans
+      ((degree0 _).trans (crown_fixed hu).le)
+    omega
+  have step {Q : Panel} (hu' : degreeOf 0 Q ≤ 4) (hv' : degreeOf 1 Q = 0)
+      (hz : erase P Q = 0) : J ∣ Q := by
+    have hf := hj.trans (erase_divide P hu' hv')
+    rw [hz,sub_zero] at hf
+    exact (hi'.prime.dvd_or_dvd hf).resolve_left fun h =>
+      hlead (hi'.prime.dvd_of_dvd_pow h)
+  have h₁ := step (by omega) (slope_low hv.le) hn.1
+  have h₂ := step ((bias_degree (by decide) P).trans ((degree0 _).trans hu))
+    (bias_low hv.le) hn.2
+  have hp : J ∣ P := (dvd_sub_right (dvd_mul_of_dvd_right h₁ vVar)).mp h₂
+  have hs := (hi'.associated_of_dvd hi hp).symm.dvd
+  have ht := (deg_dvd 1 hs hi'.ne_zero).trans
+    ((deg_dvd 1 hj (fun hz => crown_ne hb (by rw [crown,hz,map_zero]))).trans (tip_low hv.le).le)
+  omega
+theorem choose_label {A : I → Frame} {f : K → Polynomial L} {Γ : Finset K}
+    (hg : GridData A f Γ) (hE : 2130706434 ≤ E)
+    (he : degreeOf 3 P ≤ E) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P = 1)
+    (hb : degreeOf 0 (slope P) = 3) (hi : Irreducible P) :
+    Γ.card ≤ 60*E ∨ ∃ z : L, sample 0 z (crown P) ≠ 0 ∧
+      (sample 0 z (erase P (slope P)) ≠ 0 ∨ sample 0 z (erase P (negBias P)) ≠ 0) := by
+  have step {Q : Panel} (hu' : degreeOf 0 Q ≤ 4) (hv' : degreeOf 1 Q = 0)
+      (he' : degreeOf 3 Q ≤ degreeOf 3 P) (hz : erase P Q ≠ 0) :
+      Γ.card ≤ 60*E ∨ ∃ z : L, sample 0 z (crown P) ≠ 0 ∧ sample 0 z (erase P Q) ≠ 0 := by
+    let H := crown P*erase P Q
+    have hfix : jdeg H = 0 := Nat.eq_zero_of_le_zero ((weightedTotalDegree_mul_le ..).trans
+      (Nat.add_le_add (crown_fixed hu).le (erase_fixed hu hv.le Q).le))
+    have hdeg : degreeOf 3 H ≤ 6*E := by
+      have ht := crown_seed P
+      have hr := erase_seed P hu' hv' he'
+      exact (degreeOf_mul_le ..).trans (by omega)
+    by_cases hs : Solves f Γ H
+    · have hc := hg.values (Subset.refl _) (mul_ne_zero (crown_ne hb) hz)
+        (Nat.eq_zero_of_le_zero ((degree1 _).trans hfix.le))
+        ((degree0 _).trans (hfix.le.trans (show 0 ≤ 2 by decide))) hdeg (by decide) (by decide) hs
+      left
+      omega
+    unfold Solves at hs
+    push Not at hs
+    obtain ⟨z,hz,hs⟩ := hs
+    rw [sample_fixed hfix (f z) 0] at hs
+    unfold H at hs
+    rw [map_mul] at hs
+    exact Or.inr ⟨label z,left_ne_zero_of_mul hs,right_ne_zero_of_mul hs⟩
+  rcases erase_ne hi hu hv hb with ha|ha
+  · rcases step (by omega) (slope_low hv.le) (slope_seed P) ha with hl|⟨z,hz,ht⟩
+    · exact Or.inl hl
+    exact Or.inr ⟨z,hz,.inl ht⟩
+  · rcases step ((bias_degree (by decide) P).trans ((degree0 _).trans hu))
+        (bias_low hv.le) (bias_degree (by decide) P) ha with hl|⟨z,hz,ht⟩
+    · exact Or.inl hl
+    exact Or.inr ⟨z,hz,.inr ht⟩
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisBridge -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+theorem six_ne : (6 : Polynomial L) ≠ 0 := by
+  have hs : (6 : L) ≠ 0 := by
+    change ((6 : ℕ) : L) ≠ 0
+    rw [Ne,CharP.cast_eq_zero_iff L K1.p]
+    decide
+  rw [← show Polynomial.C (6 : L) = 6 from map_ofNat _ _]
+  exact Polynomial.C_ne_zero.mpr hs
+theorem zero_of_adjust {R : Polynomial L} (h : ∀ u, W.adjust u ∣ R) : R = 0 := by
+  by_contra hn
+  let d := R.natDegree+W.N.natDegree+1
+  have hh := Polynomial.natDegree_le_of_dvd (h (Polynomial.X^d)) hn
+  have ht : W.N.natDegree < (W.Q*Polynomial.X^d).natDegree := by
+    rw [Polynomial.natDegree_mul W.q_ne (pow_ne_zero _ Polynomial.X_ne_zero),
+      Polynomial.natDegree_X_pow]
+    unfold d
+    omega
+  rw [adjust,Polynomial.natDegree_add_eq_right_of_natDegree_lt ht,
+    Polynomial.natDegree_mul W.q_ne (pow_ne_zero _ Polynomial.X_ne_zero),
+    Polynomial.natDegree_X_pow] at hh
+  unfold d at hh
+  omega
+theorem residual {Q : Panel} (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (h₀ : degreeOf 0 Q ≤ 4) (h₁ : degreeOf 1 Q = 0) (u : Polynomial L) :
+    W.R*W.adjust u ∣ (W.R*W.Q)^4*sample u z Q - sample 0 z (erase P Q) := by
+  have h := map_dvd (sample u z) (erase_divide P h₀ h₁)
+  rw [W.line hu hv,map_sub,map_mul,map_pow,sample_fixed (crown_fixed hu) u 0,
+    ← W.lead,sample_fixed (erase_fixed hu hv Q) u 0] at h
+  exact h
+theorem slope_annihilate (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hi : W.I₀ = 0) : sample 0 z (erase P (slope P)) = 0 := by
+  apply (mul_eq_zero.mp (show (6:Polynomial L)*sample 0 z (erase P (slope P)) = 0 from ?_)).resolve_left six_ne
+  apply W.zero_of_adjust
+  intro u
+  have ht := W.residual hu hv ((slope_deg P).trans (by omega)) (slope_low hv) u
+  have hr := dvd_trans (dvd_mul_left _ _) ht
+  have ha : W.adjust u ∣ W.Q^2*(6*sample u z (slope P)) := by
+    have hh := W.moment_eq hu hv u
+    rw [hi,eq_comm,sub_eq_zero] at hh
+    rw [hh]
+    exact dvd_mul_right ..
+  have he : W.adjust u ∣ 6*((W.R*W.Q)^4*sample u z (slope P)) := by
+    rw [show 6*((W.R*W.Q)^4*sample u z (slope P)) =
+      W.R^4*W.Q^2*(W.Q^2*(6*sample u z (slope P))) by ring]
+    exact dvd_mul_of_dvd_right ha _
+  have hz := dvd_mul_of_dvd_right hr 6
+  rw [mul_sub] at hz
+  exact (dvd_sub_right he).mp hz
+theorem fourth_factor {Q : Panel}
+    (h₀ : degreeOf 0 Q ≤ 4) (h₁ : degreeOf 1 Q = 0) :
+    W.R^4 ∣ sample 0 z (erase P Q) := by
+  unfold erase Map2.lift
+  rw [map_sum]
+  refine Finset.dvd_sum fun d hd => ?_
+  have hx := degreeOf_le_iff.mp h₀ _ hd
+  have hz := Nat.eq_zero_of_le_zero (degreeOf_le_iff.mp h₁.le _ hd)
+  have hh : sample 0 z (stem P) = W.R*(-W.N) := by
+    rw [stem,map_sub,map_mul,sample,insert_U,zero_mul,zero_sub,mul_neg,W.low]
+    rfl
+  rw [erase_mono P _ hz,map_mul,map_mul,map_mul,map_mul,map_pow,map_pow,map_pow,map_pow,hh,← W.lead]
+  conv_lhs => rw [← Nat.add_sub_of_le hx,pow_add]
+  exact mul_dvd_mul (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left
+    (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd (dvd_mul_right ..) _) _) _) _)
+    (pow_dvd_pow_of_dvd (dvd_mul_right ..) _)
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisResidue -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+variable (A : Frame)
+theorem bias_good {n r : ℕ} (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hi : W.I₀ = 0) (hg : W.Good A) (hn : 1 ≤ n) (ht : xVar^n ∣ A.shift P)
+    (hr : (Polynomial.X - Polynomial.C A.α)^r ∣ W.R) :
+    (Polynomial.X - Polynomial.C A.α)^(n+4*r) ∣ sample 0 z (erase P (negBias P)) := by
+  let T := Polynomial.X - Polynomial.C A.α
+  obtain ⟨u,hh,hd⟩ := W.right_lift A hg (show 1 ≤ n+4*r by omega)
+  have hd' : T^n ∣ W.adjust u := (pow_dvd_pow _ (Nat.le_add_right ..)).trans hd
+  have hs : T^n ∣ W.Q^2 * 6 * sample u z (slope P) := by
+    have hh' := W.moment_eq hu hv u
+    rw [hi,eq_comm,sub_eq_zero] at hh'
+    rw [mul_assoc,hh']
+    exact dvd_mul_of_dvd_left hd' _
+  have hc : IsCoprime T (W.Q^2 * 6) := by
+    apply (Polynomial.irreducible_X_sub_C _).coprime_iff_not_dvd.mpr
+    intro h
+    have he := Polynomial.dvd_iff_isRoot.mp h
+    change (W.Q^2 * 6).eval A.α = 0 at he
+    rw [Polynomial.eval_mul,Polynomial.eval_pow,
+      ← show Polynomial.C (6:L) = 6 from map_ofNat _ _,Polynomial.eval_C] at he
+    have h6 : (6 : L) ≠ 0 := by
+      intro hh
+      exact six_ne (by rw [← show Polynomial.C (6:L) = 6 from map_ofNat _ _,hh,map_zero])
+    exact mul_ne_zero (pow_ne_zero _ (W.good_ne A hg)) h6 he
+  have ha : T^n ∣ sample u z (slope P) := hc.pow_left.dvd_of_dvd_mul_left hs
+  have hb : T^n ∣ sample u z (negBias P) := by
+    rw [negBias,map_sub,map_mul]
+    exact dvd_sub (dvd_mul_of_dvd_right ha _) (A.contact_at hh ht)
+  have hr' : T^(n+4*r) ∣ (W.R*W.Q)^4 * sample u z (negBias P) := by
+    rw [add_comm n, Nat.mul_comm 4, pow_add,pow_mul]
+    exact mul_dvd_mul (pow_dvd_pow_of_dvd (dvd_mul_of_dvd_left hr _) _) hb
+  have hu' := (bias_degree (by decide : (0 : Fin 4) ≠ 1) P).trans ((degree0 P).trans hu)
+  have he := W.residual hu hv hu' (bias_low hv) u
+  exact (dvd_sub_right hr').mp ((dvd_mul_of_dvd_right hd _).trans he)
+theorem bias_bad {r : ℕ} (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hr : (Polynomial.X - Polynomial.C A.α)^r ∣ W.R) :
+    (Polynomial.X - Polynomial.C A.α)^(4*r) ∣ sample 0 z (erase P (negBias P)) := by
+  rw [Nat.mul_comm,pow_mul]
+  exact (pow_dvd_pow_of_dvd hr _).trans (W.fourth_factor
+    ((bias_degree (by decide) P).trans ((degree0 _).trans hu)) (bias_low hv))
+theorem bias₃ (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hi : W.I₀ = 0) (ht : xVar^3 ∣ A.shift P) :
+    (Polynomial.X - Polynomial.C A.α)^3 ∣ sample 0 z (erase P (negBias P)) := by
+  by_cases hg : W.Good A
+  · exact W.bias_good A (r := 0) hu hv hi hg (by decide) ht (by rw [pow_zero]; exact one_dvd _)
+  · have hr := W.irregular A hu hv (A.tip_dvd₃ hv ht) hg
+    exact (pow_dvd_pow _ (show 3 ≤ 4*1 by decide)).trans (W.bias_bad A hu hv hr)
+theorem bias₄ (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hi : W.I₀ = 0) (ht : xVar^4 ∣ A.shift P) :
+    (Polynomial.X - Polynomial.C A.α)^8 ∣ sample 0 z (erase P (negBias P)) := by
+  by_cases hg : W.Good A
+  · exact W.bias_good A (r := 1) hu hv hi hg (by decide) ht (by rw [pow_one]; exact W.trace₄ A hu hv ht)
+  · exact W.bias_bad A (r := 2) hu hv (W.irregular_power A hu hv ht hg hi)
+theorem bias₅ (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hi : W.I₀ = 0) (ht : xVar^5 ∣ A.shift P) :
+    (Polynomial.X - Polynomial.C A.α)^9 ∣ sample 0 z (erase P (negBias P)) := by
+  by_cases hg : W.Good A
+  · exact W.bias_good A (r := 1) hu hv hi hg (by decide) ht (by
+      rw [pow_one]
+      exact W.trace₄ A hu hv ((pow_dvd_pow _ (by decide : 4 ≤ 5)).trans ht))
+  · exact (pow_dvd_pow _ (show 9 ≤ 4*3 by decide)).trans
+      (W.bias_bad A hu hv (W.irregular_power A hu hv ht hg hi))
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisBias -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+def bend (n : ℕ) := (if 3 ≤ n then 3 else 0) + (if 4 ≤ n then 5 else 0) +
+  (if 5 ≤ n then 1 else 0)
+theorem bend_sum {ι : Type} [Fintype ι] (q : ι → ℕ) :
+    ∑ i, bend (q i) = 3*(univ.filter fun i => 3 ≤ q i).card +
+      5*(univ.filter fun i => 4 ≤ q i).card + (univ.filter fun i => 5 ≤ q i).card := by
+  simp only [bend,sum_add_distrib,← sum_filter,sum_const,smul_eq_mul,mul_one,mul_comm 3,mul_comm 5]
+theorem bias_index {A : I → Frame} {q : I → ℕ}
+    (hh : Exact A P q) (ha : Function.Injective fun i => (A i).α)
+    (hu : jdeg P = 4) (hv : degreeOf 1 P ≤ 1) (hi : W.I₀ = 0)
+    (hn : sample 0 z (erase P (negBias P)) ≠ 0) :
+    3*cnt q 3 + 5*cnt q 4 + cnt q 5 ≤ 4*d₀ + 5*(ht P-4*d₀) := by
+  unfold cnt
+  rw [← bend_sum]
+  refine (divisibility_bound ha hn _ ?_).trans ((sample_degree (f := 0) (by simp) z _).trans
+    (erase_ht P ((bias_degree (by decide) P).trans ((degree0 _).trans hu.le)) (bias_low hv)
+      (neg_weight P (by have := quartic_ht hu; unfold d₀ at *; omega))))
+  intro i
+  by_cases h₅ : 5 ≤ q i
+  · have he : bend (q i) = 9 := by unfold bend; split_ifs <;> omega
+    rw [he]
+    exact W.bias₅ (A i) hu.le hv hi ((pow_dvd_pow _ h₅).trans (hh.vanish i))
+  by_cases h₄ : 4 ≤ q i
+  · have he : bend (q i) = 8 := by unfold bend; split_ifs <;> omega
+    rw [he]
+    exact W.bias₄ (A i) hu.le hv hi ((pow_dvd_pow _ h₄).trans (hh.vanish i))
+  by_cases h₃ : 3 ≤ q i
+  · have he : bend (q i) = 3 := by unfold bend; split_ifs <;> omega
+    rw [he]
+    exact W.bias₃ (A i) hu.le hv hi ((pow_dvd_pow _ h₃).trans (hh.vanish i))
+  · have he : bend (q i) = 0 := by unfold bend; split_ifs <;> omega
+    rw [he,pow_zero]
+    exact one_dvd _
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisSharp -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Wide
+theorem sharp_lower {d : ℕ} (hd : d ≤ 5) :
+    49000 ≤ area 96 23 (75-d) + (if 3 ≤ d then 1476 else 0) +
+      (if 4 ≤ d then 1452 else 0) + (if 5 ≤ d then 1428 else 0) := by
+  by_cases hv : d ≤ 2
+  · have h : area 96 23 73 ≤ area 96 23 (75-d) := Plan.area_mono (by omega)
+    rw [area₂] at h
+    exact h.trans (((Nat.le_add_right _ _).trans (Nat.le_add_right _ _)).trans
+      (Nat.le_add_right _ _))
+  rcases show d = 3 ∨ d = 4 ∨ d = 5 by omega with rfl|rfl|rfl
+  · rw [show 75-3 = 72 by decide,area₃]; decide
+  · rw [show 75-4 = 71 by decide,area₄]; decide
+  · rw [show 75-5 = 70 by decide,area₅]; decide
+theorem sharp_generic {ι : Type} [Fintype ι] (hi : Fintype.card ι = 262144)
+    {q : ι → ℕ} (hq : ∀ i, q i ≤ 5) :
+    12845056000 ≤ (∑ i, area 96 23 (75-q i)) +
+      ((univ.filter fun i => 3 ≤ q i).card * 1476 + (univ.filter fun i => 4 ≤ q i).card * 1452 +
+        (univ.filter fun i => 5 ≤ q i).card * 1428) := by
+  have h := sum_le_sum (s := univ) fun i _ => sharp_lower (hq i)
+  simp only [sum_add_distrib,← sum_filter,sum_const,smul_eq_mul,card_univ,hi] at h
+  rw [← Nat.add_assoc,← Nat.add_assoc]
+  exact h
+theorem sharp_fee {q : I → ℕ} (hq : ∀ i, q i ≤ 5) :
+    12845056000 ≤ plan.subFee q + (cnt q 3*1476+cnt q 4*1452+cnt q 5*1428) :=
+  sharp_generic (by rw [IRSProfile.card_index]) hq
+theorem sharp_bound {q : I → ℕ} {E e H : ℕ} (hE : 2130706434 ≤ E) (he : e ≤ E)
+    (hq : ∀ i, q i ≤ 5) (hh : 4*d₀ ≤ H)
+    (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
+      205733*1476 + 2052*min (H-4*d₀) 273050) :
+    (192*E-e)*layers (plan.B-4) (plan.w-1) (depth-H) + (192*E+plan.B)*plan.fullFee <
+      192*E*layers plan.B plan.w depth + (192*E-e-plan.B)*plan.subFee q := by
+  let x := min (H-4*d₀) 273050
+  have hd := depth_linear (x := x) (min_le_right ..)
+  have ht : layers 96 23 (depth-H) ≤ layers 96 23 (depth-(4*d₀+x)) :=
+    layers_mono (Nat.sub_le_sub_left (by unfold x; omega) _)
+  have ht' := sharp_fee hq
+  change _ ≤ 205733*1476 + 2052*x at hc
+  rw [total_fee,show plan.B = 100 by rfl,show plan.w = 24 by rfl,depth_large,
+    show 100-4=96 by decide,show 24-1=23 by decide]
+  exact comparison hE he (ht.trans (by omega)) (by omega)
+end Wide
+theorem GridData.wide_sharp {A : I → Frame} {f : K → Polynomial L} {Γ : Finset K}
+    {E : ℕ} {P : Panel} {q : I → ℕ}
+    (hg : GridData A f Γ) (hi : Irreducible P) (hu : jdeg P = 4)
+    (hv : degreeOf 1 P = 1) (hh : Exact A P q) (hz : Solves f Γ P)
+    (hE : 2130706434 ≤ E) (he : degreeOf 3 P ≤ E)
+    (hq : ∀ i, q i ≤ 5)
+    (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
+      205733*1476 + 2052*min (ht P-4*d₀) 273050) :
+    Γ.card ≤ 328947*E := by
+  have h := hg.reach hi hu hv hh hz he (p := Wide.plan) (by exact ⟨by decide,by decide⟩)
+    (by decide) (fun z hz => Wide.floor (hg.hits z hz))
+    (Wide.sharp_bound hE he hq (quartic_ht hu) hc)
+  change 10000*Γ.card ≤ 10000*172+10000*(192*E+24*E+172)+89000*171*(192*E+24*E+172) at h
+  omega
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisNarrow -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+variable {A : I → Frame} {P : Panel} {q : I → ℕ} {f : K → Polynomial L}
+    {Γ : Finset K} {E : ℕ}
+theorem bias_cut {a b k x : ℕ} (hk : k ≤ b) (hb : b ≤ x)
+    (ht : d₀ + 3*x < a+k+b+b) (hs : 3*a + 5*b + k ≤ 4*d₀ + 5*x) :
+    a*1476+b*1452+k*1428 ≤ 205733*1476 + 2052*min x 273050 := by
+  unfold d₀ at *
+  omega
+theorem index_cut {a b k x : ℕ} (ha : a ≤ sites) (hk : k ≤ b) (hb : b ≤ 5902)
+    (hs : 2*a + b + 2*k ≤ 3*d₀ + 3*x) :
+    a*1476+b*1452+k*1428 ≤ 205733*1476 + 2052*min x 273050 := by
+  unfold sites d₀ at *
+  omega
+theorem index_or_price (hg : GridData A f Γ) (hi : Irreducible P)
+    (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
+    (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
+    (hf : Solves f Γ P) (hq : ∀ i, q i ≤ 5) (hh : Exact A P q)
+    (ht : d₀ + 3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4) :
+    Γ.card ≤ 339972*E ∨
+      (5902 < cnt q 4 ∧ cnt q 4 ≤ Pressure.ht P-4*d₀ ∧
+        2*cnt q 3 + cnt q 4 + 2*cnt q 5 ≤ 3*d₀ + 3*(Pressure.ht P-4*d₀) ∧
+        ∃ (z : L) (W : Root P z), W.I₀ ≠ 0) := by
+  rcases choose_label hg hE (show degreeOf 3 P ≤ E by omega) hu.le hv hb hi with hs|⟨z,hz,hn⟩
+  · left
+    omega
+  obtain ⟨W⟩ := obtain_root hz
+  have hk : cnt q 5 ≤ cnt q 4 :=
+    card_le_card fun i hil => mem_filter.mpr ⟨mem_univ _,
+      (show 4 ≤ 5 by decide).trans (mem_filter.mp hil).2⟩
+  have hd := crown_cap hh hg.injective (f := 0) (by simp) hz hu.le hv.le
+  have hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
+      205733*1476+2052*min (Pressure.ht P-4*d₀) 273050 → Γ.card ≤ 339972*E :=
+    fun h => (hg.wide_sharp hi hu hv hh hf hE (by omega) hq h).trans
+      (Nat.mul_le_mul_right _ (by decide))
+  by_cases hi₀ : W.I₀ = 0
+  · have hne := hn.resolve_left (not_not.mpr (W.slope_annihilate hu.le hv.le hi₀))
+    exact Or.inl (hc (bias_cut hk hd ht (W.bias_index hh hg.injective hu hv.le hi₀ hne)))
+  have hi' := W.index hh hg.injective hu hv.le hi₀
+  by_cases hx : cnt q 4 ≤ 5902
+  · exact Or.inl (hc (index_cut (cnt_le ..) hk hx hi'))
+  exact Or.inr ⟨Nat.lt_of_not_ge hx,hd,hi',z,W,hi₀⟩
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisWedge -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Sheet
+variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
+variable {P : Panel} {q : I → ℕ} {z y : K}
+def datum (B V : Polynomial K) (w z : K) :=
+  Polynomial.C (label (z-w)) * Sheet.lift (V%B)
+def rawTip (B V : Polynomial K) (w : K) (P : Panel) (z : K) :=
+  Sheet.lift B * sample 0 (label z) (tip P) + datum B V w z * sample 0 (label z) (crown P)
+def rawLead (F : Decoders) (P : Panel) (z : K) :=
+  Sheet.lift (F z) * sample 0 (label z) (crown P)
+def wedge (B V : Polynomial K) (F : Decoders) (w : K) (P : Panel) (z y : K) :=
+  rawTip B V w P z * rawLead F P y - rawTip B V w P y * rawLead F P z
+theorem rawTip_height (h : Input r g t B V F a w) (P : Panel) (z : K) :
+    (rawTip B V w P z).natDegree ≤ B.natDegree + d₀ + (ht P-4*d₀) := by
+  have hh := h.width
+  have hm := Polynomial.natDegree_mod_lt V (show B.natDegree ≠ 0 by omega)
+  have hs := (sample_degree (f := 0) (by simp) (label z) _).trans (crown_ht P)
+  have hu := (sample_degree (f := 0) (by simp) (label z) _).trans (tip_ht P)
+  apply Polynomial.natDegree_add_le_of_degree_le
+  · refine Polynomial.natDegree_mul_le.trans ?_
+    rw [lift_degree]
+    unfold d₀ at *
+    omega
+  · refine Polynomial.natDegree_mul_le.trans (Nat.add_le_add ?_ hs)
+    exact (Polynomial.natDegree_C_mul_le ..).trans (by rw [lift_degree]; omega)
+theorem rawLead_height (h : Input r g t B V F a w) (P : Panel) (hz : z ∈ t) :
+    (rawLead F P z).natDegree ≤ a + (ht P-4*d₀) := by
+  refine Polynomial.natDegree_mul_le.trans ?_
+  rw [lift_degree,h.height z hz]
+  exact Nat.add_le_add_left ((sample_degree (f := 0) (by simp) (label z) _).trans (crown_ht P)) _
+theorem wedge_height (h : Input r g t B V F a w) (P : Panel) (hz : z ∈ t) (hy : y ∈ t) :
+    (wedge B V F w P z y).natDegree ≤ d₀+B.natDegree+a+2*(ht P-4*d₀) := by
+  refine (Polynomial.natDegree_sub_le ..).trans (max_le ?_ ?_)
+  · refine Polynomial.natDegree_mul_le.trans
+      ((Nat.add_le_add (rawTip_height h P z) (rawLead_height h P hy)).trans ?_)
+    omega
+  · refine Polynomial.natDegree_mul_le.trans
+      ((Nat.add_le_add (rawTip_height h P y) (rawLead_height h P hz)).trans ?_)
+    omega
+theorem touching (h : Input r g t B V F a w) (z : K) (i : I) :
+    Polynomial.X - Polynomial.C (frame r B V F w i).α ∣
+      datum B V w z + Polynomial.C (label (r i)) * Sheet.lift (F z) -
+        Sheet.lift B * Polynomial.C ((frame r B V F w i).c (label z)) := by
+  apply Polynomial.dvd_iff_isRoot.mpr
+  change ((Polynomial.C (label (z-w)) * (V%B).map label +
+      Polynomial.C (label (r i)) * (F z).map label - B.map label * Polynomial.C
+        (label (((F 0).eval (P1.node i) * r i - w*(V%B).eval (P1.node i)) /
+          B.eval (P1.node i)) + label (((F 1-F 0).eval (P1.node i) * r i +
+          (V%B).eval (P1.node i))/B.eval (P1.node i))*label z))).eval
+      (label (P1.node i)) = 0
+  rw [Polynomial.eval_sub,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_mul,
+    Polynomial.eval_mul,Polynomial.eval_C,Polynomial.eval_C,Polynomial.eval_C,
+    Polynomial.eval_map_apply,Polynomial.eval_map_apply,Polynomial.eval_map_apply]
+  have hs : B.eval (P1.node i) ≠ 0 := h.sites i
+  rw [← map_mul,← map_mul,← map_add,← map_mul,← map_add,← map_mul,← map_sub]
+  suffices hh : (z-w) * (V%B).eval (P1.node i) + r i * (F z).eval (P1.node i) -
+      B.eval (P1.node i) * (((F 0).eval (P1.node i) * r i - w*(V%B).eval (P1.node i)) /
+        B.eval (P1.node i) + ((F 1-F 0).eval (P1.node i) * r i + (V%B).eval (P1.node i)) /
+          B.eval (P1.node i) * z) = 0 by rw [hh,map_zero]
+  rw [h.affine z,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_C]
+  field_simp
+  ring
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisRawCap -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Sheet
+variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
+variable {P : Panel} {q : I → ℕ} {z y : K}
+def rawOrder (n : ℕ) :=
+  ((if 3 ≤ n then 1 else 0) + (if 5 ≤ n then 1 else 0)) + (if 4 ≤ n then 1 else 0)
+theorem rawLead_local (A : Frame) {n : ℕ} (hq : xVar^n ∣ A.shift P)
+    (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (l : L) :
+    (Polynomial.X - Polynomial.C A.α)^(if 4 ≤ n then 1 else 0) ∣
+      sample 0 l (crown P) := by
+  split
+  · rename_i ht
+    exact A.contact_fixed (A.crown_dvd hv ((pow_dvd_pow _ ht).trans hq)) (crown_fixed hu)
+  · rw [pow_zero]
+    exact one_dvd _
+theorem rawTip_local (h : Input r g t B V F a w) (i : I) {n : ℕ}
+    (hq : xVar^n ∣ (frame r B V F w i).shift P)
+    (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (z : K) :
+    (Polynomial.X - Polynomial.C (frame r B V F w i).α)^
+        ((if 3 ≤ n then 1 else 0) + (if 5 ≤ n then 1 else 0)) ∣
+      rawTip B V w P z + Polynomial.C (label (r i)) * rawLead F P z := by
+  let A := frame r B V F w i
+  have h₁ : xVar^((if 3 ≤ n then 1 else 0) + (if 5 ≤ n then 1 else 0)) ∣ A.shift (tip P) := by
+    by_cases hh : 5 ≤ n
+    · rw [ite_eq_left (show 3 ≤ n by omega),ite_eq_left hh]
+      exact A.tip_dvd₅ hv ((pow_dvd_pow _ hh).trans hq)
+    rw [ite_eq_right hh,add_zero]
+    split
+    · rename_i ht
+      exact A.tip_dvd₃ hv ((pow_dvd_pow _ ht).trans hq)
+    · rw [pow_zero]; exact one_dvd _
+  have h₂ : ((if 3 ≤ n then 1 else 0) + (if 5 ≤ n then 1 else 0) : ℕ) ≤
+      1+(if 4 ≤ n then 1 else 0) := by split_ifs <;> omega
+  have he : rawTip B V w P z + Polynomial.C (label (r i)) * rawLead F P z =
+      Sheet.lift B * sample (Polynomial.C (A.c (label z))) (label z) (tip P) +
+      (datum B V w z + Polynomial.C (label (r i)) * Sheet.lift (F z) -
+        Sheet.lift B * Polynomial.C (A.c (label z))) * sample 0 (label z) (crown P) := by
+    rw [tip_affine hu hv]
+    unfold rawTip rawLead
+    ring
+  rw [he]
+  apply dvd_add
+  · exact dvd_mul_of_dvd_right (A.contact_at Polynomial.eval_C h₁) _
+  · refine (pow_dvd_pow _ h₂).trans ?_
+    rw [pow_add,pow_one]
+    exact mul_dvd_mul (touching h z i) (rawLead_local A hq hu hv _)
+theorem wedge_local (h : Input r g t B V F a w) (i : I) {n : ℕ}
+    (hq : xVar^n ∣ (frame r B V F w i).shift P)
+    (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (z y : K) :
+    (Polynomial.X - Polynomial.C (frame r B V F w i).α)^(rawOrder n) ∣
+      wedge B V F w P z y := by
+  have he : wedge B V F w P z y =
+      (rawTip B V w P z + Polynomial.C (label (r i)) * rawLead F P z) * rawLead F P y -
+      (rawTip B V w P y + Polynomial.C (label (r i)) * rawLead F P y) * rawLead F P z := by
+    unfold wedge
+    ring
+  rw [he,rawOrder,pow_add]
+  exact dvd_sub (mul_dvd_mul (rawTip_local h i hq hu hv z)
+    (dvd_mul_of_dvd_right (rawLead_local _ hq hu hv _) _))
+    (mul_dvd_mul (rawTip_local h i hq hu hv y)
+    (dvd_mul_of_dvd_right (rawLead_local _ hq hu hv _) _))
+theorem raw_sum (q : I → ℕ) :
+    ∑ i, rawOrder (q i) = cnt q 3 + cnt q 5 + cnt q 4 := by
+  unfold rawOrder cnt
+  rw [sum_add_distrib,sum_add_distrib]
+  simp only [Finset.card_filter]
+theorem wedge_cap (h : Input r g t B V F a w) (hh : Exact (frame r B V F w) P q)
+    (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (hz : z ∈ t) (hy : y ∈ t)
+    (hn : wedge B V F w P z y ≠ 0) :
+    cnt q 3 + cnt q 5 + cnt q 4 ≤ d₀+B.natDegree+a+2*(ht P-4*d₀) := by
+  rw [← raw_sum]
+  refine (divisibility_bound (A := frame r B V F w)
+    ((algebraMap K L).injective.comp P1.node.injective) hn _ ?_).trans
+      (wedge_height h P hz hy)
+  intro i
+  exact wedge_local h i (hh.vanish i) hu hv _ _
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFraction -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Sheet
+variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
+variable {P : Panel} {q : I → ℕ} {z y : K}
+structure Fraction (H T : Polynomial L) where
+  J : Polynomial L
+  R : Polynomial L
+  clean : IsCoprime J R
+  divides : J ∣ H
+  cross : H * R = T * J
+namespace Fraction
+variable {H T U : Polynomial L}
+theorem of_ne (h : H ≠ 0) (T : Polynomial L) : Nonempty (Fraction H T) := by
+  obtain ⟨J,R,G,hc,hj,hr⟩ := UniqueFactorizationMonoid.exists_reduced_factors _ h T
+  refine ⟨⟨J,R,hc.isCoprime,⟨G,?_⟩,?_⟩⟩
+  · rw [mul_comm,hj]
+  · rw [← hj,← hr]
+    ring
+theorem prime (W : Fraction H T) (U' : Fraction H U) (hh : H ≠ 0)
+    {M A D : Polynomial L} (hM : IsCoprime H M)
+    (he : H * (A * T - D * U) = M * (T * U)) :
+    IsCoprime W.J U'.J := by
+  have hx : M * (W.R * U'.R) = A * W.R * U'.J - D * U'.R * W.J := by
+    apply mul_left_cancel₀ (mul_ne_zero hh hh)
+    calc
+      (H * H) * (M * (W.R * U'.R)) = M * ((H*W.R) * (H*U'.R)) := by ring
+      _ = M * (T * U) * W.J * U'.J := by rw [W.cross,U'.cross]; ring
+      _ = H * (A * (T * W.J) * U'.J - D * (U * U'.J) * W.J) := by rw [← he]; ring
+      _ = _ := by rw [← W.cross,← U'.cross]; ring
+  apply IsRelPrime.isCoprime
+  intro p hp hq
+  have h₁ := hM.of_isCoprime_of_dvd_left (hp.trans W.divides)
+  have h₂ := W.clean.of_isCoprime_of_dvd_left hp
+  have h₃ := U'.clean.of_isCoprime_of_dvd_left hq
+  apply (h₁.mul_right (h₂.mul_right h₃)).isUnit_of_dvd
+  rw [hx]
+  exact dvd_sub (dvd_mul_of_dvd_right hq _) (dvd_mul_of_dvd_right hp _)
+theorem many {ι : Type} [Fintype ι] {T : ι → Polynomial L} (W : ∀ i, Fraction H (T i))
+    (hh : H ≠ 0) (hm : H.natDegree < Fintype.card ι)
+    (hp : Pairwise fun i j => IsCoprime (W i).J (W j).J) : ∃ i, H ∣ T i := by
+  by_contra! he
+  have hd : (∏ i, (W i).J) ∣ H :=
+    Fintype.prod_dvd_of_coprime hp (fun i => (W i).divides)
+  have hdeg := Polynomial.natDegree_le_of_dvd hd hh
+  have hn (i : ι) : (W i).J ≠ 0 := by
+    intro hz
+    have h := (W i).divides
+    rw [hz,zero_dvd_iff] at h
+    exact hh h
+  rw [Polynomial.natDegree_prod _ _ (fun i _ => hn i)] at hdeg
+  have h₁ (i : ι) : 1 ≤ (W i).J.natDegree := by
+    by_contra! hz
+    have hu : IsUnit (W i).J := by
+      have hi := Polynomial.eq_C_of_natDegree_eq_zero (show (W i).J.natDegree = 0 by omega)
+      have hn' := hn i
+      rw [hi] at hn' ⊢
+      exact (isUnit_iff_ne_zero.mpr (Polynomial.C_ne_zero.mp hn')).map Polynomial.C
+    have hh' : H ∣ T i * (W i).J := ⟨(W i).R,(W i).cross.symm⟩
+    exact he i ((hu.dvd_mul_right).mp hh')
+  have h₂ := (sum_le_sum (s := univ) (fun i _ => h₁ i)).trans hdeg
+  simpa using hm.not_ge (by simpa using h₂)
+end Fraction
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisPair -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Sheet
+variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
+variable {P : Panel} {q : I → ℕ} {z y : K}
+theorem datum_pair (h : Input r g t B V F a w) (hne : z ≠ y) :
+    IsCoprime (Sheet.lift B) (datum B V w z * Sheet.lift (F y) -
+      datum B V w y * Sheet.lift (F z)) := by
+  have hv : IsCoprime B (V%B) := by
+    apply IsCoprime.of_add_mul_left_right (z := V/B)
+    rw [EuclideanDomain.mod_add_div]
+    exact h.slope
+  have hu : IsUnit (Polynomial.C (z-y)) :=
+    (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hne)).map Polynomial.C
+  have hc : IsCoprime B (Polynomial.C (z-y) * (V%B) * F w) :=
+    (((isCoprime_zero_left.mpr hu).of_isCoprime_of_dvd_left (dvd_zero B)).mul_right hv).mul_right (h.clean w h.anchor)
+  have he : datum B V w z * Sheet.lift (F y) - datum B V w y * Sheet.lift (F z) =
+      Sheet.lift (Polynomial.C (z-y) * (V%B) * F w) := by
+    change Polynomial.C (algebraMap K L (z-w)) * Sheet.lift (V%B) * Sheet.lift (F y) -
+      Polynomial.C (algebraMap K L (y-w)) * Sheet.lift (V%B) * Sheet.lift (F z) = _
+    rw [← lift_C,← lift_C,← map_mul,← map_mul,← map_mul,← map_mul,← map_sub]
+    congr 1
+    rw [h.affine y,h.affine z,h.affine w,map_sub,map_sub,map_sub]
+    ring
+  rw [he]
+  exact hc.map Sheet.lift
+theorem wedge_prime (h : Input r g t B V F a w) (hne : z ≠ y)
+    (he : wedge B V F w P z y = 0)
+    (U : Root P (label z)) (T : Root P (label y))
+    (W : Fraction (Sheet.lift B) U.Q) (W' : Fraction (Sheet.lift B) T.Q) :
+    IsCoprime W.J W'.J := by
+  have hn : Sheet.lift B ≠ 0 := (map_ne_zero_iff _ lift_inj).mpr h.nonzero
+  apply W.prime W' hn (datum_pair h hne) (A := T.N * Sheet.lift (F z))
+    (D := U.N * Sheet.lift (F y))
+  apply mul_left_cancel₀ (mul_ne_zero U.r_ne T.r_ne)
+  unfold wedge rawTip rawLead at he
+  rw [← U.low,← T.low,← U.lead,← T.lead] at he
+  linear_combination -he
+theorem wedge_divisor (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
+    (hw : ∀ z ∈ t, ∀ y ∈ t, wedge B V F w P z y = 0)
+    (hl : B.natDegree < Γ.card) (hm : ∀ z ∈ Γ, sample 0 (label z) (crown P) ≠ 0) :
+    ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)), Sheet.lift B ∣ W.Q := by
+  have hn : Sheet.lift B ≠ 0 := (map_ne_zero_iff _ lift_inj).mpr h.nonzero
+  let U : ∀ z : Γ, Root P (label z.val) :=
+    fun z => Classical.choice (obtain_root (hm z.val z.property))
+  let J : ∀ z : Γ, Fraction (Sheet.lift B) (U z).Q :=
+    fun z => Classical.choice (Fraction.of_ne hn _)
+  have hp : Pairwise fun z y : Γ => IsCoprime (J z).J (J y).J :=
+    fun z y hne => wedge_prime h (fun e => hne (Subtype.ext e))
+      (hw z.val (hΓ z.property) y.val (hΓ y.property)) (U z) (U y) (J z) (J y)
+  obtain ⟨z,hz⟩ := Fraction.many J hn (by rw [lift_degree,Fintype.card_coe]; exact hl) hp
+  exact ⟨z.val,z.property,U z,hz⟩
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFixed -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Sheet
+variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
+variable {P : Panel} {q : I → ℕ} {z y : K}
+variable {E : ℕ} {f : K → Polynomial L}
+theorem Root.trace_cap {A : I → Frame} (W : Root P (label z))
+    (hh : Exact A P q) (ha : Function.Injective fun i => (A i).α)
+    (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) :
+    cnt q 4 ≤ W.R.natDegree := by
+  have hs : ∑ i, (if 4 ≤ q i then 1 else 0) = cnt q 4 := by
+    simp only [cnt,Finset.card_filter]
+  rw [← hs]
+  refine divisibility_bound ha W.r_ne _ ?_
+  intro i
+  split
+  · rename_i hi
+    rw [pow_one]
+    exact W.trace₄ (A i) hu hv ((pow_dvd_pow _ hi).trans (hh.vanish i))
+  · rw [pow_zero]
+    exact one_dvd _
+theorem fixed_cap (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
+    (hg : GridData (frame r B V F w) f Γ) (hh : Exact (frame r B V F w) P q)
+    (he : degreeOf 3 P ≤ E) (hE : 2130706434 ≤ E)
+    (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (hb : degreeOf 0 (slope P) = 3)
+    (hw : ∀ z ∈ t, ∀ y ∈ t, wedge B V F w P z y = 0) :
+    Γ.card ≤ 11*E ∨ cnt q 4 + B.natDegree ≤ ht P-4*d₀ := by
+  let Δ := Γ.filter fun z => sample (f z) (label z) (crown P) = 0
+  let Ω := Γ.filter fun z => ¬sample (f z) (label z) (crown P) = 0
+  have hs : Δ ⊆ Γ := filter_subset ..
+  have hsize : Δ.card + Ω.card = Γ.card := card_filter_add_card_filter_not _
+  by_cases hm : B.natDegree < Ω.card
+  · have hn (z : K) (hz : z ∈ Ω) : sample 0 (label z) (crown P) ≠ 0 := by
+      rw [sample_fixed (crown_fixed hu) 0 (f z)]
+      exact (mem_filter.mp hz).2
+    obtain ⟨z,hz,W,hW⟩ := wedge_divisor h (Subset.trans (filter_subset ..) hΓ) hw hm hn
+    have hd := Polynomial.natDegree_le_of_dvd hW W.q_ne
+    rw [lift_degree] at hd
+    exact Or.inr ((Nat.add_le_add (W.trace_cap hh hg.injective hu hv) hd).trans W.degQ)
+  have hz : degreeOf 3 (crown P) ≤ E := (degreeOf_pderiv_le ..).trans
+    ((degreeOf_pderiv_le ..).trans ((degreeOf_pderiv_le ..).trans ((slope_seed P).trans (by omega))))
+  have hc := hg.values hs (crown_ne hb)
+    (Nat.eq_zero_of_le_zero ((degree1 _).trans (crown_fixed hu).le))
+    ((degree0 _).trans ((crown_fixed hu).le.trans (show 0 ≤ 2 by decide))) hz
+    (by decide) (by decide) (fun _ h => (mem_filter.mp h).2)
+  left
+  have hc' := h.cap
+  omega
+theorem moving_cut {m n k x : ℕ}
+    (hh : m+k+n ≤ d₀+B.natDegree+a+2*x)
+    (he : 1476*(B.natDegree+a)+900*x ≤ 1476*74662 + 24*n + 48*k)
+    (hn : n ≤ sites) (hk : k ≤ sites) :
+    m*1476+n*1452+k*1428 ≤ 205733*1476 + 2052*min x 273050 := by
+  unfold d₀ sites at *
+  omega
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlow -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+def velocity := W.N * W.Q.derivative - W.Q * W.N.derivative
+def flow :=
+  W.R^4 * (W.I₀ * W.velocity) - 6 * sample 0 z (erase P (negBias P))
+theorem degree_velocity :
+    (W.R^2 * W.velocity).natDegree ≤ d₀ + 2*(ht P-4*d₀) := by
+  have hq := W.degQ
+  have hn := W.degN
+  have hs : W.velocity.natDegree ≤ W.N.natDegree + W.Q.natDegree := by
+    refine (Polynomial.natDegree_sub_le ..).trans (max_le ?_ ?_)
+    · exact Polynomial.natDegree_mul_le.trans (Nat.add_le_add_left
+        ((Polynomial.natDegree_derivative_le _).trans (Nat.sub_le ..)) _)
+    · rw [add_comm]
+      exact Polynomial.natDegree_mul_le.trans (Nat.add_le_add_left
+        ((Polynomial.natDegree_derivative_le _).trans (Nat.sub_le ..)) _)
+  refine Polynomial.natDegree_mul_le.trans ?_
+  rw [Polynomial.natDegree_pow]
+  omega
+theorem degree_flow (hu : jdeg P = 4) (hv : degreeOf 1 P ≤ 1) :
+    W.flow.natDegree ≤ 4*d₀ + 5*(ht P-4*d₀) := by
+  have hh := quartic_ht hu
+  refine (Polynomial.natDegree_sub_le ..).trans (max_le ?_ ?_)
+  · rw [show W.R^4 * (W.I₀ * W.velocity) = W.test * (W.R^2 * W.velocity) by
+      unfold test; ring]
+    refine Polynomial.natDegree_mul_le.trans
+      ((Nat.add_le_add (W.degree_test hh) W.degree_velocity).trans ?_)
+    omega
+  · have he := (sample_degree (f := 0) (by simp) z _).trans
+      (erase_ht P ((bias_degree (by decide) P).trans ((degree0 _).trans hu.le)) (bias_low hv)
+        (neg_weight P (by unfold d₀ at *; omega)))
+    refine Polynomial.natDegree_mul_le.trans ?_
+    rw [show (6:Polynomial L).natDegree = 0 by simp,zero_add]
+    exact he
+theorem approximate_velocity {u T : Polynomial L} {n : ℕ} (hd : T^(n+1) ∣ W.adjust u) :
+    T^n ∣ W.velocity - W.Q^2 * u.derivative := by
+  have h₁ := (pow_dvd_pow _ (Nat.le_succ n)).trans hd
+  have h₂ := Polynomial.pow_sub_one_dvd_derivative_of_pow_dvd hd
+  rw [Nat.add_sub_cancel] at h₂
+  rw [show W.velocity - W.Q^2 * u.derivative =
+      W.adjust u * W.Q.derivative - W.Q * (W.adjust u).derivative by
+    unfold velocity adjust
+    rw [Polynomial.derivative_add,Polynomial.derivative_mul]
+    ring]
+  exact dvd_sub (dvd_mul_of_dvd_left h₁ _) (dvd_mul_of_dvd_right h₂ _)
+theorem approximate_flow {u T : Polynomial L} {n : ℕ}
+    (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (hd : T^(n+1) ∣ W.adjust u)
+    (hh : T^n ∣ sample u z P) :
+    T^n ∣ W.I₀ * W.velocity - 6 * W.Q^4 * sample u z (negBias P) := by
+  have hq : T^n ∣ W.I₀ - W.Q^2*(6*sample u z (slope P)) := by
+    rw [W.moment_eq hu hv u,sub_right_comm,sub_self,zero_sub]
+    exact dvd_neg.mpr (dvd_mul_of_dvd_left ((pow_dvd_pow _ (Nat.le_succ n)).trans hd) _)
+  have he : sample u z (negBias P) = u.derivative * sample u z (slope P) - sample u z P := by
+    rw [negBias,map_sub,map_mul,show sample u z vVar = _ from insert_V u u.derivative z]
+  rw [he]
+  have hvel := dvd_mul_of_dvd_right (W.approximate_velocity hd) W.I₀
+  have hm := dvd_mul_of_dvd_right hq (W.Q^2 * u.derivative)
+  have hp := dvd_mul_of_dvd_right hh (6 * W.Q^4)
+  convert dvd_add (dvd_add hvel hm) hp using 1
+  ring
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlowLocal -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+variable (A : Frame)
+theorem flow_good {n r : ℕ} (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hg : W.Good A) (ht : xVar^n ∣ A.shift P)
+    (hr : (Polynomial.X - Polynomial.C A.α)^r ∣ W.R) :
+    (Polynomial.X - Polynomial.C A.α)^(n+4*r) ∣ W.flow := by
+  let T := Polynomial.X - Polynomial.C A.α
+  obtain ⟨u,hh,hd⟩ := W.right_lift A hg (show 1 ≤ n+4*r+1 by omega)
+  have h₁ : T^(n+1) ∣ W.adjust u := (pow_dvd_pow _ (by omega)).trans hd
+  have h₂ : T^(n+4*r) ∣ W.adjust u := (pow_dvd_pow _ (Nat.le_succ _)).trans hd
+  have h₃ : T^(n+4*r) ∣ W.R^4 * (W.I₀ * W.velocity -
+      6 * W.Q^4 * sample u z (negBias P)) := by
+    rw [add_comm n,Nat.mul_comm 4,pow_add,pow_mul]
+    exact mul_dvd_mul (pow_dvd_pow_of_dvd hr _)
+      (W.approximate_flow hu hv h₁ (A.contact_at hh ht))
+  have he := W.residual hu hv ((bias_degree (by decide) P).trans
+    ((degree0 _).trans hu)) (bias_low hv) u
+  have h₄ := dvd_mul_of_dvd_right ((dvd_mul_of_dvd_right h₂ _).trans he) 6
+  unfold flow
+  convert dvd_add h₃ h₄ using 1
+  ring
+theorem flow_bad {r : ℕ} (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hr : (Polynomial.X - Polynomial.C A.α)^r ∣ W.R) :
+    (Polynomial.X - Polynomial.C A.α)^(4*r) ∣ W.flow := by
+  refine dvd_sub (dvd_mul_of_dvd_left ?_ _) (dvd_mul_of_dvd_right (W.bias_bad A hu hv hr) _)
+  rw [Nat.mul_comm,pow_mul]
+  exact pow_dvd_pow_of_dvd hr _
+theorem flow₃ (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (ht : xVar^3 ∣ A.shift P) :
+    (Polynomial.X - Polynomial.C A.α)^3 ∣ W.flow := by
+  by_cases hg : W.Good A
+  · exact W.flow_good A (r := 0) hu hv hg ht (by rw [pow_zero]; exact one_dvd _)
+  · have hr := W.irregular A hu hv (A.tip_dvd₃ hv ht) hg
+    exact (pow_dvd_pow _ (show 3 ≤ 4*1 by decide)).trans (W.flow_bad A hu hv hr)
+theorem flow₄ (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (ht : xVar^4 ∣ A.shift P) :
+    (Polynomial.X - Polynomial.C A.α)^4 ∣ W.flow :=
+  W.flow_bad A (r := 1) hu hv (by rw [pow_one]; exact W.trace₄ A hu hv ht)
+theorem flow₅ (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (ht : xVar^5 ∣ A.shift P) :
+    (Polynomial.X - Polynomial.C A.α)^8 ∣ W.flow := by
+  by_cases hg : W.Good A
+  · refine (pow_dvd_pow _ (show 8 ≤ 5+4*1 by decide)).trans
+      (W.flow_good A hu hv hg ht ?_)
+    rw [pow_one]
+    exact W.trace₄ A hu hv ((pow_dvd_pow _ (by decide : 4 ≤ 5)).trans ht)
+  · exact W.flow_bad A (r := 2) hu hv (W.irregular A hu hv (A.tip_dvd₅ hv ht) hg)
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlowCount -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+def charge (n : ℕ) := (if 3 ≤ n then 3 else 0) + (if 4 ≤ n then 1 else 0) +
+  (if 5 ≤ n then 4 else 0)
+theorem charge_sum {ι : Type} [Fintype ι] (q : ι → ℕ) :
+    ∑ i, charge (q i) = 3*(univ.filter fun i => 3 ≤ q i).card +
+      (univ.filter fun i => 4 ≤ q i).card + 4*(univ.filter fun i => 5 ≤ q i).card := by
+  simp only [charge,sum_add_distrib,← sum_filter,sum_const,smul_eq_mul,mul_one,mul_comm 3,mul_comm 4]
+theorem flow_index {A : I → Frame} {q : I → ℕ}
+    (hh : Exact A P q) (ha : Function.Injective fun i => (A i).α)
+    (hu : jdeg P = 4) (hv : degreeOf 1 P ≤ 1)
+    (hn : W.flow ≠ 0) :
+    3*cnt q 3 + cnt q 4 + 4*cnt q 5 ≤ 4*d₀ + 5*(ht P-4*d₀) := by
+  unfold cnt
+  rw [← charge_sum]
+  refine (divisibility_bound ha hn _ ?_).trans (W.degree_flow hu hv)
+  intro i
+  by_cases h₅ : 5 ≤ q i
+  · have he : charge (q i) = 8 := by unfold charge; split_ifs <;> omega
+    rw [he]
+    exact W.flow₅ (A i) hu.le hv ((pow_dvd_pow _ h₅).trans (hh.vanish i))
+  by_cases h₄ : 4 ≤ q i
+  · have he : charge (q i) = 4 := by unfold charge; split_ifs <;> omega
+    rw [he]
+    exact W.flow₄ (A i) hu.le hv ((pow_dvd_pow _ h₄).trans (hh.vanish i))
+  by_cases h₃ : 3 ≤ q i
+  · have he : charge (q i) = 3 := by unfold charge; split_ifs <;> omega
+    rw [he]
+    exact W.flow₃ (A i) hu.le hv ((pow_dvd_pow _ h₃).trans (hh.vanish i))
+  · have he : charge (q i) = 0 := by unfold charge; split_ifs <;> omega
+    rw [he,pow_zero]
+    exact one_dvd _
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisStrong -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+theorem index_dvd (A : Frame) {n : ℕ} (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (ht : xVar^(n+1+1) ∣ A.shift P) (hr : (Polynomial.X - Polynomial.C A.α)^n ∣ W.R) :
+    (Polynomial.X - Polynomial.C A.α)^n ∣ W.I₀ := by
+  let u := Polynomial.C (A.c z)
+  let T := Polynomial.X - Polynomial.C A.α
+  have hh : A.hit u z := Polynomial.eval_C
+  have hs : T^n ∣ sample u z (slope P) :=
+    A.contact_at hh ((pow_dvd_pow _ (Nat.le_succ n)).trans (slope_contact A ht))
+  have hm : T^n ∣ sample u z (mixed P) := A.contact_at hh (mixed_contact A hv ht)
+  rw [W.identity hu hv u]
+  exact dvd_add (dvd_sub
+    (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right hs _) _)
+    (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right hm _) _)) (dvd_mul_of_dvd_left hr _)
+theorem test_six (A : Frame) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hq : xVar^5 ∣ A.shift P) : (Polynomial.X - Polynomial.C A.α)^6 ∣ W.test := by
+  have h₄ := (pow_dvd_pow _ (by decide : 4 ≤ 5)).trans hq
+  by_cases hg : W.Good A
+  · rw [show 6 = 2 + 4 by decide,pow_add]
+    exact mul_dvd_mul (pow_dvd_pow_of_dvd (W.trace₄ A hu hv h₄) _)
+      (W.contact A hg (by decide : 1 ≤ 4) hu hv hq)
+  · have hr := W.irregular A hu hv (A.tip_dvd₅ hv hq) hg
+    rw [show 6 = 2*2 + 2 by decide,pow_add,pow_mul]
+    exact mul_dvd_mul (pow_dvd_pow_of_dvd hr _) (W.index_dvd A hu hv h₄ hr)
+def stars (n : ℕ) := (if 3 ≤ n then 2 else 0) + (if 4 ≤ n then 1 else 0) +
+  (if 5 ≤ n then 3 else 0)
+theorem star_sum {ι : Type} [Fintype ι] (q : ι → ℕ) :
+    ∑ i, stars (q i) = 2*(univ.filter fun i => 3 ≤ q i).card +
+      (univ.filter fun i => 4 ≤ q i).card + 3*(univ.filter fun i => 5 ≤ q i).card := by
+  simp only [stars,sum_add_distrib,← sum_filter,sum_const,smul_eq_mul,mul_one,mul_comm 2,mul_comm 3]
+theorem strong_index {A : I → Frame} {q : I → ℕ}
+    (hh : Exact A P q) (ha : Function.Injective fun i => (A i).α)
+    (hu : jdeg P = 4) (hv : degreeOf 1 P ≤ 1) (hi : W.I₀ ≠ 0) :
+    2*cnt q 3 + cnt q 4 + 3*cnt q 5 ≤ 3*d₀ + 3*(ht P-4*d₀) := by
+  unfold cnt
+  rw [← star_sum]
+  refine (divisibility_bound ha (W.test_ne hi) _ ?_).trans (W.degree_test (quartic_ht hu))
+  intro i
+  by_cases h₅ : 5 ≤ q i
+  · have he : stars (q i) = 6 := by unfold stars; split_ifs <;> omega
+    rw [he]
+    exact W.test_six (A i) hu.le hv ((pow_dvd_pow _ h₅).trans (hh.vanish i))
+  by_cases h₄ : 4 ≤ q i
+  · have he : stars (q i) = 3 := by unfold stars; split_ifs <;> omega
+    rw [he]
+    exact W.test₄ (A i) hu.le hv ((pow_dvd_pow _ h₄).trans (hh.vanish i))
+  by_cases h₃ : 3 ≤ q i
+  · have he : stars (q i) = 2 := by unfold stars; split_ifs <;> omega
+    rw [he]
+    exact W.test₃ (A i) hu.le hv ((pow_dvd_pow _ h₃).trans (hh.vanish i))
+  · have he : stars (q i) = 0 := by unfold stars; split_ifs <;> omega
+    rw [he,pow_zero]
+    exact one_dvd _
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisForcedPlan -/
+section
+set_option maxHeartbeats 4600000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Forced
+open Plate
+def rack : Plate := ⟨129,30,93,66,122,180,5902,262144,3565,255440,3345,232190,101711,209684,94550,2295,2265,192950⟩
+def extra (d : Plate) :=
+  area (d.B-4) (d.w-1) (d.m+d.u-4) + d.v + d.y = d.F+d.p+d.c ∧
+    d.f+d.e+d.F+d.p+d.c ≤ 10000000
+def account (d : Plate) (r a b k x h : ℕ) : Prop :=
+  d.s*(d.total b+d₀*d.H) + r*(d.c*h + a*d.v + b*d.y + k*d.c) + 1000000 ≤
+  d.s*(d.C*h) + r*(d.small b + b*d.c + d₀*d.t + d.c*(4*d₀+x))
+def fits (d : Plate) : Prop :=
+  ∀ (a b k x h : ℕ), d.lo ≤ b → b ≤ d.hi → k ≤ b → a ≤ sites →
+    b ≤ x → x ≤ 43693 + 2*b → 2*a+b+3*k ≤ 3*d₀+3*x →
+    d.m*target+d.u*b ≤ h+d.u*d.μ →
+    d₀*d.B+x ≤ h ∧ account d d.s a b k x h ∧ account d (d.s-1) a b k x h
+theorem rack_safe : rack.Safe := by unfold Plate.Safe; decide +kernel
+theorem rack_match : rack.Match := by unfold Plate.Match; decide +kernel
+theorem rack_extra : extra rack := by unfold extra; decide +kernel
+theorem rack_fits : fits rack := by
+  simp only [fits,account,Plate.total,Plate.small,sites,d₀,target,rack]
+  intro a b k x h hlo hhi hk ha hb hx hc hh
+  omega
+end Forced
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisForcedFee -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Forced
+open Plate
+variable (d : Plate)
+def bump (q : I → ℕ) (i : I) := q i+1
+theorem bump_eq (q : I → ℕ) : cnt (bump q) 5 = cnt q 4 := by
+  simp only [cnt,bump,show 5 = 4+1 by decide,Nat.add_le_add_iff_right]
+theorem low (hm : d.Match) (he : extra d) {i : ℕ} (hi : i ≤ 5) :
+    d.F + (if 4 ≤ i then d.p else 0) + (if 4 ≤ i then d.c else 0) ≤
+      area (d.B-4) (d.w-1) (d.m + (if 4 ≤ i then d.u else 0) - i) +
+      (if 3 ≤ i then d.v else 0) + (if 4 ≤ i then d.y else 0) +
+      (if 5 ≤ i then d.c else 0) := by
+  have hs := d.sub_at hm hi
+  by_cases hh : i < 4
+  · simpa only [ite_eq_right (show ¬4 ≤ i by omega),ite_eq_right (show ¬5 ≤ i by omega),
+      Nat.add_zero] using hs
+  rcases show i = 4 ∨ i = 5 by omega with rfl|rfl
+  · simpa using he.1.ge
+  · simpa using Nat.add_le_add_right hs d.c
+theorem top (hs : d.Safe) (hm : d.Match) (he : extra d) {i : ℕ} (hi : i ≤ 5) :
+    area d.B d.w (d.m + if 4 ≤ i then d.u else 0) +
+      area (d.B-4) (d.w-1) (d.m + (if 4 ≤ i then d.u else 0) - i) ≤ 10000000 := by
+  by_cases hh : i = 4
+  · subst i
+    simp only [le_refl,ite_true,hm.2.2.2.2.2.1]
+    unfold extra at he
+    omega
+  simpa only [show (4 ≤ i) = (5 ≤ i) by apply propext; omega] using d.max_at hs hm hi
+theorem total_generic {ι : Type} [Fintype ι] (hi : Fintype.card ι = 262144) (hs : d.Safe) (hm : d.Match) (he : extra d) {q : ι → ℕ} (hq : ∀ i, q i ≤ 5) :
+    (∑ i, area d.B d.w (d.m + if 4 ≤ q i then d.u else 0)) +
+    (∑ i, area (d.B-4) (d.w-1) (d.m + (if 4 ≤ q i then d.u else 0) - q i)) ≤
+      262144 * 10000000 := by
+  rw [← hi]
+  exact sum_abstract _ _ (fun i => top d hs hm he (hq i))
+theorem total_bound (hs : d.Safe) (hm : d.Match) (he : extra d) {q : I → ℕ} (hq : ∀ i, q i ≤ 5) :
+    (d.plan (bump q)).fullFee + (d.plan (bump q)).subFee q ≤ 262144*10000000 := by
+  simp only [Scheme.fullFee,Scheme.subFee,plan,boost,bump,show 5 = 4+1 by decide,Nat.add_le_add_iff_right]
+  exact total_generic d (by rw [IRSProfile.card_index]) hs hm he hq
+theorem slim_generic {ι : Type} [Fintype ι] (hi : Fintype.card ι = sites) (hm : d.Match) (he : extra d) {q : ι → ℕ}
+    (hq : ∀ i, q i ≤ 5) :
+    sites*d.F + (univ.filter fun i => 4 ≤ q i).card * d.p +
+      (univ.filter fun i => 4 ≤ q i).card * d.c ≤
+      (∑ i, area (d.B-4) (d.w-1) (d.m + (if 4 ≤ q i then d.u else 0) - q i)) +
+      (univ.filter fun i => 3 ≤ q i).card * d.v +
+      (univ.filter fun i => 4 ≤ q i).card * d.y + (univ.filter fun i => 5 ≤ q i).card * d.c := by
+  have hh := sum_le_sum (s := univ) fun i _ => low d hm he (hq i)
+  simp only [sum_add_distrib,← sum_filter,sum_const,smul_eq_mul,card_univ] at hh
+  rw [hi] at hh
+  exact hh
+theorem slim (hm : d.Match) (he : extra d) {q : I → ℕ} (hq : ∀ i, q i ≤ 5) :
+    d.small (cnt q 4) + cnt q 4*d.c ≤ (d.plan (bump q)).subFee q + cnt q 3*d.v + cnt q 4*d.y + cnt q 5*d.c := by
+  simp only [small,cnt,Scheme.subFee,plan,boost,bump,show 5 = 4+1 by decide,Nat.add_le_add_iff_right]
+  exact slim_generic d (by rw [IRSProfile.card_index]) hm he hq
+end Forced
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisForcedCheck -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Forced
+open Plate
+variable (d : Plate)
+theorem main (hs : d.Safe) (hm : d.Match) (he : extra d)
+    {q : I → ℕ} (hq : ∀ i, q i ≤ 5) {H x h r : ℕ}
+    (hd : d₀*d.B+x ≤ h) (hh : 4*d₀+x ≤ H)
+    (hb : account d r (cnt q 3) (cnt q 4) (cnt q 5) x h) :
+    d.s*(d.plan (bump q)).fullFee + r*layers (d.B-4) (d.w-1) (h-H) + 1000000 ≤
+    d.s*layers d.B d.w h + r*(d.plan (bump q)).subFee q := by
+  have hc := cut hs.1 hs.2.2.1 hd (Nat.zero_le d₀) hh
+  rw [hm.2.2.1,hm.2.2.2.1] at hc
+  have hl := linear (w := d.w) ((Nat.le_add_right _ _).trans hd)
+  rw [hm.1,hm.2.1] at hl
+  have hm' := slim d hm he hq
+  rw [d.fee hm,bump_eq]
+  simp only [Nat.mul_zero,Nat.add_zero] at hc
+  unfold account at hb
+  linarith only [hb,Nat.mul_le_mul_left r hc,Nat.mul_le_mul_left r hm',
+    congrArg (d.s * ·) hl]
+theorem cut_x {a b k H : ℕ} (ha : a ≤ sites) (hk : k ≤ b) (hb : b ≤ H)
+    (hi : 2*a+b+3*k ≤ 3*d₀+3*H) :
+    ∃ x, x ≤ H ∧ b ≤ x ∧ x ≤ 43693+2*b ∧ 2*a+b+3*k ≤ 3*d₀+3*x := by
+  refine ⟨min H (43693+2*b),?_⟩
+  unfold sites d₀ at *
+  omega
+theorem budget {q : I → ℕ} {E e H : ℕ} (hs : d.Safe) (hm : d.Match) (he : extra d)
+    (hv : fits d) (hq : ∀ i, q i ≤ 5) (hl : d.lo ≤ cnt q 4) (hh : cnt q 4 ≤ d.hi)
+    (hE : 2130706434 ≤ E) (he' : e ≤ E) (hH : 4*d₀ ≤ H)
+    (ha : 2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(H-4*d₀))
+    (hb : cnt q 4 ≤ H-4*d₀) :
+    let h := d.depth (cnt q 4)
+    (d.s*E-e)*layers (d.B-4) (d.w-1) (h-H) + (d.s*E+d.B)*(d.plan (bump q)).fullFee <
+      d.s*E*layers d.B d.w h + (d.s*E-e-d.B)*(d.plan (bump q)).subFee q := by
+  have hk : cnt q 5 ≤ cnt q 4 :=
+    card_le_card fun i hil => mem_filter.mpr ⟨mem_univ _,
+      (show 4 ≤ 5 by decide).trans (mem_filter.mp hil).2⟩
+  obtain ⟨x,hx,hb',hc,ha'⟩ := cut_x (cnt_le ..) hk hb ha
+  have hh' : 4*d₀+x ≤ H := by omega
+  have hh'' : d.m*target+d.u*cnt q 4 ≤ d.depth (cnt q 4)+d.u*d.μ := by
+    unfold Plate.depth
+    rw [Nat.mul_sub,Nat.add_assoc]
+    exact Nat.add_le_add_left (rebate _ _) _
+  obtain ⟨hd,h₁,h₂⟩ := hv _ _ _ _ _ hl hh hk (cnt_le ..) hb' hc ha' hh''
+  exact combine hs.2.2.2.1 hE he' hs.2.1 (total_bound d hs hm he hq)
+    (main d hs hm he hq hd hh' h₁) (main d hs hm he hq hd hh' h₂)
+end Forced
+end Axis
+end Pressure
+end Quartz71
+end
+end
+end VolumeSky070
+
+section VolumeSky071
+-- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+
+set_option autoImplicit false
+set_option Elab.async true
+set_option synthInstance.maxHeartbeats 100000
+set_option linter.unusedSectionVars false
+/- QuartzAxisForcedPrice -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Forced
+open Plate
+variable {A : I → Frame} {P : Panel} {q : I → ℕ}
+  {f : K → Polynomial L} {Γ : Finset K} {E : ℕ}
+def Sparse (A : I → Frame) (f : K → Polynomial L) (Γ : Finset K) (q : I → ℕ) (E : ℕ) :=
+  ∀ i, 4 ≤ q i → (Γ.filter fun z => ¬(A i).hit (f z) (label z)).card ≤ 2*E
+theorem discard (h : Sparse A f Γ q E) :
+    (bad₄ rack.μ A (bump q) f Γ).card ≤ 3000*E := by
+  let R (z : K) (i : I) := 5 ≤ bump q i ∧ ¬(A i).hit (f z) (label z)
+  have hb (i : I) : (Γ.filter fun z => R z i).card ≤
+      if 5 ≤ bump q i then 2*E else 0 := by
+    by_cases hi : 5 ≤ bump q i
+    · have he : 4 ≤ q i := by unfold bump at hi; omega
+      simpa only [R,hi,true_and,ite_true] using h i he
+    · simp [R,hi]
+  have hc : (rack.μ+1)*(bad₄ rack.μ A (bump q) f Γ).card ≤ cnt (bump q) 5*(2*E) :=
+    charge_select Γ (bump q) R hb
+  have hd := hc.trans (Nat.mul_le_mul_right _ (cnt_le ..))
+  simp only [rack,sites] at hd ⊢
+  omega
+theorem result_safe : (10000+89000*(rack.jet-1))*(rack.s+rack.w)+10000*3500 ≤
+    10000*339970 := by decide
+theorem price (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
+    (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (he : degreeOf 3 P ≤ E)
+    (hE : 2130706434 ≤ E) (hq : ∀ i, q i ≤ 5)
+    (hf : Solves f Γ P) (hm : Sparse A f Γ q E)
+    (hl : 5902 ≤ cnt q 4) (hb : cnt q 4 ≤ ht P-4*d₀)
+    (ha : 2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(ht P-4*d₀))
+    {D : ℕ} (hd : D ≤ 500*E) :
+    D + Γ.card ≤ 339972*E := by
+  let Δ := Γ.filter fun z => ¬rack.μ < lost₄ A (f z) (label z) (bump q)
+  have hΔ : Δ ⊆ Γ := filter_subset ..
+  have hs : (bad₄ rack.μ A (bump q) f Γ).card + Δ.card = Γ.card :=
+    card_filter_add_card_filter_not _
+  have hm' := budget rack rack_safe rack_match rack_extra rack_fits hq hl
+    (cnt_le ..) hE he (quartic_ht hu) ha hb
+  have hδ : D + (bad₄ rack.μ A (bump q) f Γ).card ≤ 3500*E :=
+    (Nat.add_le_add hd (discard hm)).trans (by omega)
+  rw [← hs,← add_assoc]
+  have hr := rate (R := Δ.card) hE rack_safe.2.2.2.2.2.1 result_safe hδ
+  refine hr ((hg.mono hΔ).reach hi hu hv hh (fun z hz => hf z (hΔ hz)) he
+    (p := rack.plan (bump q)) ⟨rack_safe.1,rack_safe.2.2.1⟩ rack_safe.2.2.2.2.2.1 ?_ hm')
+  intro z hz
+  have hl' : lost₄ A (f z) (label z) (bump q) ≤ rack.μ := le_of_not_gt (mem_filter.mp hz).2
+  have hc := gain_floor (hg.hits z (hΔ hz)) hl' rack.B rack.w rack.m rack.u
+  rw [bump_eq] at hc
+  exact hc
+end Forced
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisForcedLimit -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Forced
+open Plate
+variable {A : I → Frame} {P : Panel} {q : I → ℕ}
+  {f : K → Polynomial L} {Γ : Finset K} {E : ℕ}
+def Frequent (A : I → Frame) (f : K → Polynomial L) (Γ : Finset K) (q : I → ℕ) (E : ℕ) :=
+  ∀ Δ : Finset K, Δ ⊆ Γ → Γ.card ≤ Δ.card + 500*E →
+    ∃ i, 4 ≤ q i ∧ 2*E < (Δ.filter fun z => ¬(A i).hit (f z) (label z)).card
+theorem price_or_frequent (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
+    (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (he : degreeOf 3 P ≤ E)
+    (hE : 2130706434 ≤ E) (hq : ∀ i, q i ≤ 5) (hf : Solves f Γ P)
+    (hl : 5902 ≤ cnt q 4) (hb : cnt q 4 ≤ ht P-4*d₀)
+    (hz : ∃ (z : L) (W : Root P z), W.I₀ ≠ 0) :
+    Γ.card ≤ 339972*E ∨
+      2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(ht P-4*d₀) ∧ Frequent A f Γ q E := by
+  obtain ⟨z,W,hz⟩ := hz
+  have ha := W.strong_index hh hg.injective hu hv.le hz
+  by_cases hc : Γ.card ≤ 339972*E
+  · exact Or.inl hc
+  refine Or.inr ⟨ha,?_⟩
+  intro Δ hΔ hs
+  by_contra! hm
+  have hh' := price (hg.mono hΔ) hh hi hu hv he hE hq (fun z hz => hf z (hΔ hz))
+    hm hl hb ha (D := Γ.card-Δ.card) (by omega)
+  omega
+theorem flow_limit {a b k x : ℕ} (hk : k ≤ b) (hb : b ≤ x)
+    (ht : 205733*1476+2052*min x 273050 < a*1476+b*1452+k*1428)
+    (hf : 3*a+b+4*k ≤ 4*d₀+5*x) :
+    32000 < x := by
+  unfold d₀ at *
+  omega
+end Forced
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisDifference -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+theorem difference {u T : Polynomial L} {n : ℕ}
+    (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (hd : T^(n+1) ∣ W.adjust u) :
+    T^n ∣ W.I₀ * W.velocity - 6 * W.Q^4 * sample u z (negBias P) -
+      6 * W.Q^4 * sample u z P := by
+  have hq : T^n ∣ W.I₀ - W.Q^2*(6*sample u z (slope P)) := by
+    rw [W.moment_eq hu hv u,sub_right_comm,sub_self,zero_sub]
+    exact dvd_neg.mpr (dvd_mul_of_dvd_left ((pow_dvd_pow _ (Nat.le_succ n)).trans hd) _)
+  have he : sample u z (negBias P) = u.derivative * sample u z (slope P) - sample u z P := by
+    rw [negBias,map_sub,map_mul,show sample u z vVar = _ from insert_V u u.derivative z]
+  rw [he]
+  have hvel := dvd_mul_of_dvd_right (W.approximate_velocity hd) W.I₀
+  have hm := dvd_mul_of_dvd_right hq (W.Q^2 * u.derivative)
+  convert dvd_add hvel hm using 1
+  ring
+theorem residue {u T : Polynomial L} {n : ℕ}
+    (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (hd : T^(n+1) ∣ W.adjust u) :
+    T^n ∣ W.flow - 6*(W.R*W.Q)^4 * sample u z P := by
+  have he := W.residual hu hv ((bias_degree (by decide) P).trans
+    ((degree0 _).trans hu)) (bias_low hv) u
+  have h₁ := dvd_mul_of_dvd_right ((dvd_mul_of_dvd_right
+    ((pow_dvd_pow _ (Nat.le_succ n)).trans hd) _).trans he) 6
+  have h₂ := dvd_mul_of_dvd_right (W.difference hu hv hd) (W.R^4)
+  unfold flow
+  convert dvd_add h₁ h₂ using 1
+  ring
+theorem lift_at {α : L} (hq : W.Q.eval α ≠ 0) (n : ℕ) :
+    ∃ u, (Polynomial.X - Polynomial.C α)^n ∣ W.adjust u := by
+  let T := Polynomial.X - Polynomial.C α
+  have hc : IsCoprime T W.Q := (Polynomial.irreducible_X_sub_C _).coprime_iff_not_dvd.mpr
+    fun hd => hq (Polynomial.dvd_iff_isRoot.mp hd)
+  have hh : IsCoprime (T^n) W.Q := hc.pow_left
+  obtain ⟨a,b,hb⟩ := hh
+  refine ⟨-b*W.N,a*W.N,?_⟩
+  unfold adjust
+  linear_combination -W.N*hb
+theorem lift_flow {α : L} (hq : W.Q.eval α ≠ 0) (hu : jdeg P ≤ 4)
+    (hv : degreeOf 1 P ≤ 1) (hf : W.flow = 0) (n : ℕ) :
+    ∃ u, (Polynomial.X - Polynomial.C α)^n ∣ W.adjust u ∧
+      (Polynomial.X - Polynomial.C α)^n ∣ sample u z P := by
+  let T := Polynomial.X - Polynomial.C α
+  let D := 6 * (W.R * W.Q)^4
+  have hd : D ≠ 0 := mul_ne_zero six_ne (pow_ne_zero _ (mul_ne_zero W.r_ne W.q_ne))
+  let m := Polynomial.rootMultiplicity α D
+  obtain ⟨u,hu'⟩ := W.lift_at hq (m+n+1)
+  refine ⟨u,(pow_dvd_pow _ (show n ≤ m+n+1 by omega)).trans hu',?_⟩
+  by_cases hz : sample u z P = 0
+  · rw [hz]
+    exact dvd_zero _
+  have hc := W.residue hu hv hu'
+  rw [hf,zero_sub,dvd_neg] at hc
+  have h := (Polynomial.le_rootMultiplicity_iff (mul_ne_zero hd hz)).mpr hc
+  rw [Polynomial.rootMultiplicity_mul (mul_ne_zero hd hz)] at h
+  exact (Polynomial.le_rootMultiplicity_iff hz).mp (Nat.le_of_add_le_add_left h)
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisBlend -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+section
+variable {R : Type} [CommRing R]
+def blend (n q x₀ x₁ x₂ x₃ x₄ : R) :=
+  (n-q)*(n-2*q)*(n-3*q)*(n-4*q)*x₀ -
+  4*n*(n-2*q)*(n-3*q)*(n-4*q)*x₁ +
+  6*n*(n-q)*(n-3*q)*(n-4*q)*x₂ -
+  4*n*(n-q)*(n-2*q)*(n-4*q)*x₃ +
+  n*(n-q)*(n-2*q)*(n-3*q)*x₄
+theorem blend_mono (n q a : R) {i : ℕ} (hi : i ≤ 4) :
+    blend n q (a*0^i) (a*1^i) (a*2^i) (a*3^i) (a*4^i) =
+      24*a*n^i*q^(4-i) := by
+  unfold blend
+  interval_cases i <;> norm_num <;> ring
+theorem blend_line (n q c b k : R) :
+    let f := fun t => (t-c)^3*(k-b*(t-c))
+    blend n q (f 0) (f 1) (f 2) (f 3) (f 4) =
+      24*(n-c*q)^3*(k*q-b*(n-c*q)) := by
+  dsimp [blend]
+  ring
+theorem blend_map {S : Type} [CommRing S] (φ : R →+* S) (n q x₀ x₁ x₂ x₃ x₄ : R) :
+    φ (blend n q x₀ x₁ x₂ x₃ x₄) = blend (φ n) (φ q)
+      (φ x₀) (φ x₁) (φ x₂) (φ x₃) (φ x₄) := by simp only [blend,map_sub,map_add,map_mul,map_ofNat]
+end
+theorem blend_term (n q r a : Polynomial L) {i : ℕ} (hi : i ≤ 4) :
+    24 * (a * (r*n)^i * (r*q)^(4-i)) =
+      r^4 * blend n q (a*0^i) (a*1^i) (a*2^i) (a*3^i) (a*4^i) := by
+  rw [blend_mono n q a hi,mul_pow,mul_pow]
+  have h : r^4 = r^i*r^(4-i) := by rw [← pow_add,Nat.add_sub_of_le hi]
+  rw [h]
+  ring
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisBlendErase -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+theorem blend_erase {Q : Panel} (hu : degreeOf 0 Q ≤ 4) (hv : degreeOf 1 Q = 0) :
+    24*sample 0 z (erase P Q) = W.R^4 *
+      blend (-W.N) W.Q (insert 0 0 z Q) (insert 1 0 z Q) (insert 2 0 z Q)
+        (insert 3 0 z Q) (insert 4 0 z Q) := by
+  conv_rhs => rw [Q.as_sum]
+  unfold erase Map2.lift
+  simp only [map_sum,blend,mul_sum,← sum_add_distrib,← sum_sub_distrib]
+  refine sum_congr rfl fun d hd => ?_
+  have hx := degreeOf_le_iff.mp hu _ hd
+  have hz := Nat.eq_zero_of_le_zero (degreeOf_le_iff.mp hv.le _ hd)
+  have hh : sample 0 z (stem P) = W.R*(-W.N) := by
+    rw [stem,map_sub,map_mul,sample,insert_U,zero_mul,zero_sub,mul_neg,W.low]
+    rfl
+  have he (u : Polynomial L) :
+      insert u 0 z (monomial d (Q.coeff d)) =
+        (Polynomial.C (Q.coeff d) * Polynomial.X^(d 2) * Polynomial.C z^(d 3)) * u^(d 0) := by
+    rw [insert_monomial,hz,pow_zero]
+    ring
+  rw [erase_mono P _ hz,map_mul,map_mul,map_mul,map_mul,map_pow,map_pow,map_pow,map_pow,hh,← W.lead]
+  simp only [he]
+  have ht : sample 0 z (MvPolynomial.C (Q.coeff d)) = _ := insert_C 0 (Polynomial.derivative 0) z (Q.coeff d)
+  have hu' : sample 0 z xVar = Polynomial.X := insert_X ..
+  have hv' : sample 0 z zVar = Polynomial.C z := insert_Z ..
+  rw [ht,hu',hv']
+  refine Eq.trans ?_ (blend_term (-W.N) W.Q W.R
+    (Polynomial.C (Q.coeff d) * Polynomial.X^(d 2) * Polynomial.C z^(d 3)) hx)
+  ring
+def read (W : Root P z) (Q : Panel) :=
+  blend (-W.N) W.Q (insert 0 0 z Q) (insert 1 0 z Q) (insert 2 0 z Q)
+    (insert 3 0 z Q) (insert 4 0 z Q)
+theorem read_flow (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hf : W.flow = 0) :
+    24*(W.I₀*W.velocity) = 6*W.read (negBias P) := by
+  have he := W.blend_erase
+    ((bias_degree (by decide : (0:Fin 4) ≠ 1) P).trans ((degree0 _).trans hu)) (bias_low hv)
+  change _ = W.R^4 * W.read _ at he
+  apply mul_left_cancel₀ (pow_ne_zero 4 W.r_ne)
+  unfold flow at hf
+  linear_combination 24*hf + 6*he
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlank -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Apex
+namespace Flank
+variable {P : Panel} {z : L} {A : Frame}
+structure Ready (P : Panel) : Prop where
+  jet : jdeg P ≤ 4
+  slope : degreeOf 1 P ≤ 1
+  visible : ∃ d ∈ P.support, d 2 = 0
+  order : xVar^4 ∣ scale P
+theorem ready (hi : Irreducible P) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P = 1)
+    (ht : xVar^4 ∣ A.shift P) : Ready (A.move P) := by
+  rw [A.shift_scale] at ht
+  exact ⟨(A.move_jdeg P).trans hu,(A.move_slope P).trans hv.le,A.boundary hi hv,ht⟩
+def line (P : Panel) := face P 2 1 1
+def top (P : Panel) := face P 4 0 0
+def turn (P : Panel) := face P 3 1 1
+theorem Ready.nonempty (h : Ready P) : line P ≠ 0 ∨ top P ≠ 0 := by
+  obtain ⟨d,hd,hx⟩ := h.visible
+  have h₀ := jdeg_le.mp h.jet _ hd
+  have h₁ := degreeOf_le_iff.mp h.slope _ hd
+  have ht := scale_bottom (n := 3) h.slope h.order hd
+  have hv : d 1 = 0 := by
+    by_contra! hn
+    have he : d 1 = 1 := by omega
+    have hb : d 0 = 3 := by omega
+    exact face_ne hd (by rw [hb,he,hx]; exact lead_face (i := 3) h.slope h.order)
+  have hne := face_ne hd
+  rw [hv,hx] at hne
+  rcases show d 0 = 3 ∨ d 0 = 4 by omega with he|he
+  · left
+    rw [he,border_face (i := 2) (k := 0) h.slope h.order,neg_ne_zero] at hne
+    exact hne
+  · rw [he] at hne
+    exact Or.inr hne
+def lower (P : Panel) (z : L) (u : Polynomial L) :=
+  u^3 * (Polynomial.C ((top P).eval z)*u - Polynomial.C ((line P).eval z))
+def small (P : Panel) (z : L) (u : Polynomial L) :=
+  Polynomial.C ((face P 2 0 1).eval z) * u^2 +
+  Polynomial.C ((face P 3 0 1).eval z) * u^3 +
+  Polynomial.C ((face P 4 0 1).eval z) * u^4
+def ramp (P : Panel) (z : L) (u : Polynomial L) :=
+  u^2 * (Polynomial.C ((line P).eval z) + Polynomial.C ((turn P).eval z)*u)
+theorem Ready.film_two (h : Ready P) (u v : Polynomial L) (z : L) :
+    insert u v z (film P 2) =
+      lower P z u + Polynomial.X*(small P z u + ramp P z u * v) := by
+  have h000 : face P 0 0 0 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h001 : face P 0 0 1 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h010 : face P 0 1 0 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h011 : face P 0 1 1 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h100 : face P 1 0 0 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h101 : face P 1 0 1 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h110 : face P 1 1 0 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h111 : face P 1 1 1 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h200 : face P 2 0 0 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h210 : face P 2 1 0 = 0 := vanish_high (r := 3) h.slope h.order (by decide)
+  have h310 : face P 3 1 0 = 0 := lead_face (i := 3) h.slope h.order
+  have h41 (i : ℕ) : face P 4 1 i = 0 := by
+    refine face_zero fun d hd h₀ h₁ _ => ?_
+    have ht := jdeg_le.mp h.jet d hd
+    omega
+  have h300 := border_face (i := 2) (k := 0) h.slope h.order
+  rw [film_insert]
+  simp only [sum_range_succ,range_zero,sum_empty,h000,h001,h010,h011,h100,h101,h110,h111,
+    h200,h210,h310,h41,h300,Polynomial.eval_zero,map_zero,pow_zero,pow_one,one_mul,mul_one,
+    zero_mul,add_zero,zero_add,Polynomial.eval_neg,map_neg]
+  unfold lower top small ramp line turn
+  ring
+theorem Ready.form (h : Ready P) :
+    ∃ Q : Panel, ∀ (u v : Polynomial L) (z : L), insert u v z P =
+      lower P z u + Polynomial.X*(small P z u + ramp P z u * v) +
+      Polynomial.X^2 * insert u v z Q := by
+  obtain ⟨Q,hQ⟩ := truncate h.jet h.slope 2
+  refine ⟨Q,fun u v z => ?_⟩
+  have he := congrArg (insert u v z) hQ
+  rw [map_sub,h.film_two,map_mul,map_pow,insert_X] at he
+  rw [sub_eq_iff_eq_add'.mp he]
+end Flank
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlankRead -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Apex
+namespace Flank
+variable {P : Panel} {z : L} {A : Frame}
+open Germ Sheet
+theorem Ready.value (h : Ready P) (u v : Polynomial L) (z : L) :
+    (insert u v z P).eval 0 =
+      (u.eval 0)^3*((top P).eval z * u.eval 0 - (line P).eval z) := by
+  obtain ⟨Q,hQ⟩ := h.form
+  rw [hQ]
+  simp [lower]
+theorem delta_zero (A : Frame) (u : Polynomial L) (z : L) :
+    (delta A u z).eval 0 = u.eval A.α - A.c z := by
+  rw [delta,Polynomial.eval_sub,taylor_0,Polynomial.eval_C]
+theorem value (h : Ready (A.move P)) (u : Polynomial L) (z : L) :
+    (sample u z P).eval A.α =
+      (u.eval A.α - A.c z)^3*((top (A.move P)).eval z * (u.eval A.α - A.c z) -
+        (line (A.move P)).eval z) := by
+  rw [← taylor_0,← moved,sample,h.value,delta_zero]
+theorem neg_value (h : Ready (A.move P)) (u z : L) :
+    (insert (Polynomial.C u) 0 z (negBias P)).eval A.α =
+      (u - A.c z)^3*((line (A.move P)).eval z - (top (A.move P)).eval z * (u - A.c z)) := by
+  have hv := value h (Polynomial.C u) z
+  rw [sample,Polynomial.derivative_C,Polynomial.eval_C] at hv
+  rw [negBias,map_sub,map_mul,insert_V,zero_mul,zero_sub,Polynomial.eval_neg,hv]
+  ring
+theorem residual_root (h : Ready (A.move P)) {u : Polynomial L}
+    (hs : sample u z P = 0) (hm : ¬A.hit u z) :
+    (top (A.move P)).eval z * (u.eval A.α - A.c z) = (line (A.move P)).eval z := by
+  have hh := value h u z
+  rw [hs,Polynomial.eval_zero,eq_comm] at hh
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hh).resolve_left (pow_ne_zero _ (sub_ne_zero.mpr hm)))
+theorem first_coefficient (h : Ready P) (u v : Polynomial L) (z : L) :
+    (insert u v z P).coeff 1 =
+      (lower P z u).coeff 1 + (small P z u).eval 0 +
+        (u.eval 0)^2*((line P).eval z + (turn P).eval z*u.eval 0)*v.eval 0 := by
+  obtain ⟨Q,hQ⟩ := h.form
+  rw [hQ,Polynomial.coeff_add,Polynomial.coeff_add,Polynomial.coeff_X_mul,
+    Polynomial.coeff_X_pow_mul',Polynomial.coeff_zero_eq_eval_zero]
+  simp [ramp,add_assoc]
+end Flank
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlankBias -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+open Flank
+theorem read_at {A : Frame} (h : Ready (A.move P)) :
+    (W.read (negBias P)).eval A.α =
+      24*(-W.N.eval A.α - A.c z*W.Q.eval A.α)^3*
+        ((Flank.line (A.move P)).eval z * W.Q.eval A.α -
+        (top (A.move P)).eval z * (-W.N.eval A.α - A.c z*W.Q.eval A.α)) := by
+  change Polynomial.evalRingHom A.α _ = _
+  rw [read,blend_map]
+  simp only [Polynomial.coe_evalRingHom,Polynomial.eval_neg]
+  have ht (u : L) := neg_value h u z
+  have h₀ := ht 0
+  have h₁ := ht 1
+  have h₂ := ht 2
+  have h₃ := ht 3
+  have h₄ := ht 4
+  rw [map_zero] at h₀
+  rw [map_one] at h₁
+  rw [map_ofNat] at h₂ h₃ h₄
+  rw [h₀,h₁,h₂,h₃,h₄]
+  exact blend_line _ _ _ _ _
+theorem at_flow {A : Frame} (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (ht : xVar^4 ∣ A.shift P) (h : Ready (A.move P)) (hf : W.flow = 0) :
+    W.Good A ∨ (Flank.line (A.move P)).eval z * W.Q.eval A.α =
+      (top (A.move P)).eval z * (-W.N.eval A.α - A.c z*W.Q.eval A.α) := by
+  have h₀ : W.I₀.eval A.α = 0 := Polynomial.dvd_iff_isRoot.mp (W.vertical A hu hv ht)
+  have he := congrArg (Polynomial.eval A.α) (W.read_flow hu hv hf)
+  have h₆ : (6:L) ≠ 0 := by
+    change ((6:ℕ) : L) ≠ 0
+    rw [Ne,CharP.cast_eq_zero_iff L K1.p]
+    decide
+  have h₂₄ : (24:L) ≠ 0 := by
+    change ((24:ℕ) : L) ≠ 0
+    rw [Ne,CharP.cast_eq_zero_iff L K1.p]
+    decide
+  rw [Polynomial.eval_mul,Polynomial.eval_mul,Polynomial.eval_mul,h₀,zero_mul,mul_zero,
+    ← show Polynomial.C (6:L) = 6 from map_ofNat _ _,Polynomial.eval_C,W.read_at h,eq_comm] at he
+  by_cases hg : W.Good A
+  · exact Or.inl hg
+  have hn : -W.N.eval A.α - A.c z*W.Q.eval A.α ≠ 0 := by
+    unfold Good adjust at hg
+    rw [Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_C,mul_comm] at hg
+    rw [← neg_add']
+    exact neg_ne_zero.mpr hg
+  exact Or.inr (sub_eq_zero.mp ((mul_eq_zero.mp ((mul_eq_zero.mp he).resolve_left h₆)).resolve_left
+    (mul_ne_zero h₂₄ (pow_ne_zero _ hn))))
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlankSlope -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Apex
+namespace Flank
+variable {P : Panel} {z : L} {A : Frame}
+open Germ Sheet
+theorem slope_as_sub (hv : degreeOf 1 P ≤ 1) (u : Polynomial L) (z : L) :
+    sample u z (slope P) = insert u 1 z P - insert u 0 z P := by
+  rw [P.as_sum,slope,map_sum,map_sum,map_sum,map_sum,← sum_sub_distrib]
+  refine sum_congr rfl fun d hd => ?_
+  have h := degreeOf_le_iff.mp hv d hd
+  rw [pderiv_monomial,sample,insert_monomial,insert_monomial,insert_monomial]
+  rcases show d 1 = 0 ∨ d 1 = 1 by omega with he|he <;> simp [he]
+theorem slope_derivative (h : Ready (A.move P)) (u : Polynomial L) (z : L) :
+    (sample u z (slope P)).derivative.eval A.α =
+      (u.eval A.α - A.c z)^2 * ((line (A.move P)).eval z +
+        (turn (A.move P)).eval z * (u.eval A.α - A.c z)) := by
+  rw [← taylor_0,Polynomial.taylor_derivative,← moved,← slope_move,Rigid.deriv₁,
+    slope_as_sub h.slope,Polynomial.coeff_sub,first_coefficient h,first_coefficient h,
+    Polynomial.eval_one,Polynomial.eval_zero,delta_zero]
+  ring
+theorem tip_as_sub (W : Root P z) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (u : Polynomial L) :
+    sample u z (tip P) = sample (u+1) z (slope P) + sample (u-1) z (slope P) -
+      2*sample u z (slope P) := by
+  apply mul_left_cancel₀ Root.six_ne
+  rw [W.line hu hv]
+  unfold Root.adjust
+  linear_combination -(W.cubic_eq hu hv (u+1)) - (W.cubic_eq hu hv (u-1)) +
+    2*(W.cubic_eq hu hv u)
+theorem tip_derivative (W : Root P z) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (h : Ready (A.move P)) (u : Polynomial L) :
+    (sample u z (tip P)).derivative.eval A.α =
+      2*(line (A.move P)).eval z + 6*(turn (A.move P)).eval z * (u.eval A.α - A.c z) := by
+  rw [tip_as_sub W hu hv,two_mul,Polynomial.derivative_sub,Polynomial.derivative_add,
+    Polynomial.derivative_add,Polynomial.eval_sub,Polynomial.eval_add,Polynomial.eval_add,
+    slope_derivative h,slope_derivative h,slope_derivative h,
+    Polynomial.eval_add,Polynomial.eval_sub,Polynomial.eval_one]
+  ring
+theorem overlap (W : Root P z) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (ht : xVar^4 ∣ A.shift P) (h : Ready (A.move P))
+    {u : Polynomial L} (he : (W.adjust u).eval A.α = 0) :
+    (line (A.move P)).eval z + 3*(turn (A.move P)).eval z * (u.eval A.α - A.c z) = 0 := by
+  have hr : W.R.eval A.α = 0 := Polynomial.dvd_iff_isRoot.mp (W.trace₄ A hu hv ht)
+  have hh := tip_derivative W hu hv h u
+  rw [W.line hu hv,Polynomial.derivative_mul,Polynomial.eval_add,Polynomial.eval_mul,
+    Polynomial.eval_mul,hr,he,mul_zero,zero_mul,add_zero] at hh
+  apply mul_left_cancel₀ Rigid.double_nz
+  linear_combination -hh
+end Flank
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlankMiss -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Apex
+namespace Flank
+variable {P : Panel} {z : L} {A : Frame}
+theorem miss_contact (W : Root P z) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (ht : xVar^4 ∣ A.shift P) (h : Ready (A.move P)) (hf : W.flow = 0)
+    {u : Polynomial L} (hs : sample u z P = 0) (hm : ¬ A.hit u z)
+    (hn : (line (A.move P)).eval z ≠ 0) :
+    (W.adjust u).eval A.α = 0 ∧ W.Q.eval A.α ≠ 0 := by
+  have hl := residual_root h hs hm
+  have hne := left_ne_zero_of_mul (hl.trans_ne hn)
+  rcases W.at_flow hu hv ht h hf with he|he
+  · have hh := overlap W hu hv ht h (u := Polynomial.C (A.c z)) he
+    rw [Polynomial.eval_C,sub_self,mul_zero,add_zero] at hh
+    exact (hn hh).elim
+  have ha : (W.adjust u).eval A.α = 0 := by
+    apply mul_left_cancel₀ hne
+    rw [Root.adjust,Polynomial.eval_add,Polynomial.eval_mul]
+    linear_combination he + W.Q.eval A.α*hl
+  refine ⟨ha,?_⟩
+  intro hz
+  rw [Root.adjust,Polynomial.eval_add,Polynomial.eval_mul,hz,zero_mul,add_zero] at ha
+  exact Polynomial.not_isUnit_X_sub_C _ (W.primitive
+    (Polynomial.dvd_iff_isRoot.mpr hz) (Polynomial.dvd_iff_isRoot.mpr ha))
+theorem miss_factor (h : Ready (A.move P)) {u : Polynomial L}
+    (hs : sample u z P = 0) (hm : ¬ A.hit u z)
+    (hn : (line (A.move P)).eval z ≠ 0)
+    (hl : (line (A.move P)).eval z + 3*(turn (A.move P)).eval z * (u.eval A.α - A.c z) = 0) :
+    (top (A.move P)).eval z = -(3*(turn (A.move P)).eval z) := by
+  have h₁ := residual_root h hs hm
+  have h₂ := right_ne_zero_of_mul (h₁.trans_ne hn)
+  apply mul_right_cancel₀ h₂
+  linear_combination h₁ + hl
+end Flank
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlankDiff -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Apex
+namespace Flank
+variable {P : Panel} {z : L} {A : Frame}
+variable {u v d : Polynomial L} {n : ℕ}
+theorem sub_product {a b c e : Polynomial L} (h₁ : d ∣ a-b) (h₂ : d ∣ c-e) :
+    d ∣ a*c - b*e := by
+  rw [show a*c - b*e = (a-b)*c + b*(c-e) by ring]
+  exact dvd_add (dvd_mul_of_dvd_left h₁ _) (dvd_mul_of_dvd_right h₂ _)
+theorem sample_congr (hu : d ∣ u-v) (hv : d ∣ u.derivative-v.derivative)
+    (Q : Panel) (z : L) :
+    d ∣ sample u z Q - sample v z Q := by
+  induction Q using MvPolynomial.induction_on with
+  | C a => rw [sample,sample,insert_C,insert_C,sub_self]; exact dvd_zero _
+  | add P Q hP hQ =>
+    rw [map_add,map_add,add_sub_add_comm]
+    exact dvd_add hP hQ
+  | mul_X P i hP =>
+    rw [map_mul,map_mul]
+    apply sub_product hP
+    fin_cases i
+    · change d ∣ sample u z uVar - sample v z uVar
+      rw [sample,sample,insert_U,insert_U]
+      exact hu
+    · change d ∣ sample u z vVar - sample v z vVar
+      rw [sample,sample,insert_V,insert_V]
+      exact hv
+    · change d ∣ sample u z xVar - sample v z xVar
+      rw [sample,sample,insert_X,insert_X,sub_self]
+      exact dvd_zero _
+    · change d ∣ sample u z zVar - sample v z zVar
+      rw [sample,sample,insert_Z,insert_Z,sub_self]
+      exact dvd_zero _
+theorem small_congr (hu : d ∣ u-v) (P : Panel) (z : L) :
+    d ∣ small P z u - small P z v := by
+  unfold small
+  rw [add_sub_add_comm,add_sub_add_comm]
+  have hp (a : Polynomial L) (i : ℕ) : d ∣ a*u^i - a*v^i := by
+    rw [← mul_sub]
+    exact dvd_mul_of_dvd_right (hu.trans (sub_dvd_pow_sub_pow ..)) _
+  exact dvd_add (dvd_add (hp ..) (hp ..)) (hp ..)
+theorem ramp_congr (hu : d ∣ u-v) (P : Panel) (z : L) :
+    d ∣ ramp P z u - ramp P z v := by
+  unfold ramp
+  apply sub_product (hu.trans (sub_dvd_pow_sub_pow ..))
+  rw [add_sub_add_left_eq_sub,← mul_sub]
+  exact dvd_mul_of_dvd_right hu _
+def difference (P : Panel) (z : L) (u v : Polynomial L) :=
+  u^3*Polynomial.C ((top P).eval z) +
+   (u^2+u*v+v^2)*(Polynomial.C ((top P).eval z)*v-Polynomial.C ((line P).eval z))
+theorem lower_diff (P : Panel) (z : L) (u v : Polynomial L) :
+    lower P z u - lower P z v = (u-v)*difference P z u v := by
+  unfold lower difference
+  ring
+def leading (n : ℕ) (d : Polynomial L) :=
+  Polynomial.C ((n:L)+1)*d + Polynomial.X*d.derivative
+theorem derivative_diff (hu : u-v = Polynomial.X^(n+1)*d) :
+    u.derivative-v.derivative = Polynomial.X^n * leading n d := by
+  rw [← Polynomial.derivative_sub,hu,Polynomial.derivative_mul,
+    Polynomial.derivative_pow_succ,Polynomial.derivative_X,pow_succ]
+  unfold leading
+  ring
+end Flank
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlankOrder -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Apex
+namespace Flank
+variable {P : Panel} {z : L} {A : Frame}
+variable {u v d : Polynomial L} {n : ℕ}
+theorem principal (h : Ready P) (hu : u-v = Polynomial.X^(n+1)*d)
+    (hs : Polynomial.X^(n+1+1) ∣ sample u z P)
+    (ht : Polynomial.X^(n+1+1) ∣ sample v z P) :
+    Polynomial.X ∣ d * difference P z u v + ramp P z u * leading n d := by
+  obtain ⟨Q,hQ⟩ := h.form
+  have hd : Polynomial.X^(n+1) ∣ u-v := ⟨d,hu⟩
+  have hh := derivative_diff hu
+  have hd' : Polynomial.X^n ∣ u.derivative-v.derivative := ⟨_,hh⟩
+  have hh' := sample_congr ((pow_dvd_pow _ (Nat.le_succ _)).trans hd) hd' Q z
+  have h₁ : Polynomial.X^(n+1+1) ∣ Polynomial.X *
+      ((small P z u-small P z v) + (ramp P z u-ramp P z v)*v.derivative) := by
+    rw [pow_succ']
+    exact mul_dvd_mul dvd_rfl (dvd_add (small_congr hd ..)
+      (dvd_mul_of_dvd_left (ramp_congr hd ..) _))
+  have h₂ : Polynomial.X^(n+1+1) ∣ Polynomial.X^2 * (sample u z Q - sample v z Q) := by
+    rw [show n+1+1 = 2+n by omega,pow_add]
+    exact mul_dvd_mul dvd_rfl hh'
+  have h₃ := dvd_sub (dvd_sub (dvd_sub hs ht) h₁) h₂
+  have he : (sample u z P-sample v z P -
+      Polynomial.X*((small P z u-small P z v) + (ramp P z u-ramp P z v)*v.derivative)) -
+      Polynomial.X^2*(sample u z Q-sample v z Q) =
+      Polynomial.X^(n+1) * (d*difference P z u v + ramp P z u*leading n d) := by
+    simp only [sample]
+    rw [hQ u u.derivative,hQ v v.derivative]
+    rw [pow_succ]
+    linear_combination lower_diff P z u v + difference P z u v*hu +
+      Polynomial.X*ramp P z u*hh
+  rw [he,pow_succ _ (n+1)] at h₃
+  exact (mul_dvd_mul_iff_left (pow_ne_zero _ Polynomial.X_ne_zero)).mp h₃
+end Flank
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFlankSolve -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+open Apex
+namespace Flank
+variable {P : Panel} {z : L} {A : Frame}
+variable {u v d : Polynomial L} {n : ℕ}
+theorem obstruction (h : Ready P) (hu : u-v = Polynomial.X^(n+1)*d)
+    (hs : Polynomial.X^(n+1+1) ∣ sample u z P)
+    (ht : Polynomial.X^(n+1+1) ∣ sample v z P)
+    (hy : u.eval 0 ≠ 0) (hd : d.eval 0 ≠ 0)
+    (hl : (top P).eval z * u.eval 0 = (line P).eval z) :
+    u.eval 0 * (top P).eval z + ((line P).eval z + (turn P).eval z*u.eval 0)*
+      ((n:L)+1) = 0 := by
+  have he : u.eval 0 = v.eval 0 := by
+    have ht := congrArg (Polynomial.eval 0) hu
+    apply sub_eq_zero.mp
+    simpa using ht
+  have hh := Polynomial.X_dvd_iff.mp (principal h hu hs ht)
+  rw [Polynomial.coeff_zero_eq_eval_zero] at hh
+  simp only [difference,ramp,leading,Polynomial.eval_add,Polynomial.eval_mul,
+    Polynomial.eval_pow,Polynomial.eval_sub,Polynomial.eval_C,Polynomial.eval_X,← he,
+    hl,sub_self,mul_zero,zero_mul,add_zero] at hh
+  apply mul_left_cancel₀ (mul_ne_zero hd (pow_ne_zero 2 hy))
+  linear_combination hh
+theorem conflict (h : Ready P) (hu : u-v = Polynomial.X^(n+1)*d)
+    (hs : Polynomial.X^(n+1+1) ∣ sample u z P)
+    (ht : Polynomial.X^(n+1+1) ∣ sample v z P)
+    (hy : u.eval 0 ≠ 0) (hd : d.eval 0 ≠ 0)
+    (hl : (top P).eval z * u.eval 0 = (line P).eval z)
+    (ha : (line P).eval z + 3*(turn P).eval z * u.eval 0 = 0)
+    (hn : (line P).eval z ≠ 0) (hp : 2*n+5 < K1.p) : False := by
+  have he := obstruction h hu hs ht hy hd hl
+  have hc : ((2*n+5:ℕ) : L) ≠ 0 := by
+    rw [Ne,CharP.cast_eq_zero_iff L K1.p]
+    exact Nat.not_dvd_of_pos_of_lt (by omega) hp
+  apply mul_ne_zero hc hn
+  push_cast
+  linear_combination 3*he - 3*hl - ((n:L)+1)*ha
+end Flank
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisOrderCompare -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+open Flank Germ Sheet
+theorem strict_degree {u : Polynomial L} (hu : u.natDegree ≤ d₀)
+    (hn : W.adjust u ≠ 0) (α : L) :
+    Polynomial.rootMultiplicity α (W.adjust u) ≤ d₀ + (ht P-4*d₀) := by
+  have hh := Polynomial.natDegree_le_of_dvd (Polynomial.pow_rootMultiplicity_dvd _ α) hn
+  rw [Polynomial.natDegree_pow,Polynomial.natDegree_X_sub_C,mul_one] at hh
+  have hq := W.degQ
+  have hd := W.degN
+  exact hh.trans (Polynomial.natDegree_add_le_of_degree_le (by omega)
+    (Polynomial.natDegree_mul_le.trans (by omega)))
+theorem translate {u : Polynomial L} {α : L} {n : ℕ}
+    (hd : (Polynomial.X - Polynomial.C α)^n ∣ u) :
+    Polynomial.X^n ∣ Polynomial.taylor α u := by
+  obtain ⟨v,rfl⟩ := hd
+  rw [Polynomial.taylor_mul,Polynomial.taylor_pow,Polynomial.taylor_X_sub_C]
+  exact dvd_mul_right ..
+theorem compare {A : Frame} {u v : Polynomial L} {n : ℕ}
+    (hq : W.Q.eval A.α ≠ 0) (hn : W.adjust u ≠ 0)
+    (hh : Polynomial.rootMultiplicity A.α (W.adjust u) = n)
+    (hv : (Polynomial.X-Polynomial.C A.α)^(n+1) ∣ W.adjust v) :
+    ∃ d : Polynomial L, delta A u z - delta A v z = Polynomial.X^n*d ∧ d.eval 0 ≠ 0 := by
+  let T := Polynomial.X - Polynomial.C A.α
+  have hu : T^n ∣ W.adjust u := (Polynomial.le_rootMultiplicity_iff hn).mp hh.ge
+  have hm : W.adjust u - W.adjust v = W.Q * (u-v) := by
+    unfold adjust
+    ring
+  have he : delta A u z - delta A v z = Polynomial.taylor A.α (u-v) := by
+    rw [delta,delta,sub_sub_sub_cancel_right,map_sub]
+  have hc : IsCoprime T W.Q := (Polynomial.irreducible_X_sub_C _).coprime_iff_not_dvd.mpr
+    fun hd => hq (Polynomial.dvd_iff_isRoot.mp hd)
+  have hd := dvd_sub hu ((pow_dvd_pow _ (Nat.le_succ _)).trans hv)
+  rw [hm] at hd
+  obtain ⟨d,hd⟩ := translate (hc.pow_left.dvd_of_dvd_mul_left hd)
+  refine ⟨d,he.trans hd,?_⟩
+  intro hz
+  have hj : Polynomial.X ∣ d := Polynomial.X_dvd_iff.mpr
+    (by rw [Polynomial.coeff_zero_eq_eval_zero]; exact hz)
+  have h₁ : T^(n+1) ∣ u-v := by
+    apply remove_taylor
+    rw [hd,pow_succ]
+    exact mul_dvd_mul dvd_rfl hj
+  have h₂ : T^(n+1) ∣ W.adjust u := by
+    apply (dvd_sub_left hv).mp
+    rw [hm]
+    exact dvd_mul_of_dvd_right h₁ _
+  have h₃ := (Polynomial.le_rootMultiplicity_iff hn).mpr h₂
+  omega
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisUnique -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Root
+variable {P : Panel} {z : L} (W : Root P z)
+open Flank Germ Sheet
+theorem unique {A : Frame} (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hx : ht P-4*d₀ ≤ 305835)
+    (ht : xVar^4 ∣ A.shift P) (h : Ready (A.move P)) (hf : W.flow = 0)
+    {u : Polynomial L} (hd : u.natDegree ≤ d₀) (hs : sample u z P = 0)
+    (hm : ¬ A.hit u z) (hn : (Flank.line (A.move P)).eval z ≠ 0) :
+    W.adjust u = 0 := by
+  obtain ⟨hc,hq⟩ := miss_contact W hu hv ht h hf hs hm hn
+  have ha := overlap W hu hv ht h hc
+  have hl := residual_root h hs hm
+  by_contra he
+  have hh : 1 ≤ Polynomial.rootMultiplicity A.α (W.adjust u) := by
+    rw [Polynomial.le_rootMultiplicity_iff he,pow_one]
+    exact Polynomial.dvd_iff_isRoot.mpr hc
+  obtain ⟨n,hn'⟩ : ∃ n, Polynomial.rootMultiplicity A.α (W.adjust u) = n+1 :=
+    ⟨Polynomial.rootMultiplicity A.α (W.adjust u)-1,by omega⟩
+  obtain ⟨v,hv',ht'⟩ := W.lift_flow hq hu hv hf (n+1+1)
+  obtain ⟨d,hδ,hd'⟩ := W.compare (A := A) hq he hn' hv'
+  refine conflict h hδ ?_ ?_ ?_ hd' ?_ ?_ hn ?_
+  · rw [moved,hs,map_zero]
+    exact dvd_zero _
+  · rw [moved]
+    exact translate ht'
+  · rw [delta_zero]
+    exact sub_ne_zero.mpr hm
+  · rw [delta_zero]
+    exact hl
+  · rw [delta_zero]
+    exact ha
+  · have hn'' := W.strict_degree hd he A.α
+    change _ < 2130706433
+    unfold d₀ at *
+    omega
+theorem same {A : Frame} (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hx : ht P-4*d₀ ≤ 305835) (ht : xVar^4 ∣ A.shift P)
+    (h : Ready (A.move P)) (hf : W.flow = 0)
+    {u : Polynomial L} (hd : u.natDegree ≤ d₀) (hs : sample u z P = 0)
+    (hm : ¬ A.hit u z) (hn : (Flank.line (A.move P)).eval z ≠ 0) :
+    sample u z (tip P) = 0 := by
+  rw [W.line hu hv,W.unique hu hv hx ht h hf hd hs hm hn,mul_zero]
+end Root
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisFrequent -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Forced
+open Plate
+variable {A : I → Frame} {P : Panel} {q : I → ℕ}
+  {f : K → Polynomial L} {Γ : Finset K} {E : ℕ}
+theorem large (hg : GridData A f Γ) (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1)
+    (hb : degreeOf 0 (slope P) = 3) (he : degreeOf 3 P ≤ E)
+    (hE : 2130706434 ≤ E) :
+    ∃ Δ ⊆ Γ, Γ.card ≤ Δ.card + 500*E ∧
+      ∀ z ∈ Δ, sample 0 (label z) (crown P) ≠ 0 ∧ sample (f z) (label z) (tip P) ≠ 0 := by
+  let Q := crown P * tip P
+  let Δ := Γ.filter fun z => ¬ sample (f z) (label z) Q = 0
+  let Ω := Γ.filter fun z => sample (f z) (label z) Q = 0
+  have hs : Ω ⊆ Γ := filter_subset ..
+  have hsize : Ω.card + Δ.card = Γ.card := card_filter_add_card_filter_not _
+  have ht : tip P ≠ 0 := fun hz => crown_ne hb (by rw [crown,hz,map_zero])
+  have h₀ : degreeOf 0 Q ≤ 2 := by
+    refine (degreeOf_mul_le ..).trans ?_
+    have hh := (degree0 _).trans (crown_fixed hu).le
+    have h₁ := tip_exact hu hb
+    omega
+  have h₁ : degreeOf 1 Q = 0 := by
+    apply Nat.eq_zero_of_le_zero
+    refine (degreeOf_mul_le ..).trans ?_
+    have hh := (degree1 _).trans (crown_fixed hu).le
+    rw [tip_low hv]
+    omega
+  have h₂ : degreeOf 3 Q ≤ 2*E := by
+    have hh := crown_seed P
+    have hn : degreeOf 3 (tip P) ≤ E := (degreeOf_pderiv_le ..).trans
+      ((degreeOf_pderiv_le ..).trans ((slope_seed P).trans he))
+    exact (degreeOf_mul_le ..).trans (by omega)
+  have hc := hg.values hs (mul_ne_zero (crown_ne hb) ht) h₁ h₀ h₂
+    (by decide) (by decide) (fun _ h => (mem_filter.mp h).2)
+  refine ⟨Δ,filter_subset ..,by omega,?_⟩
+  intro z hz
+  have ha := (mem_filter.mp hz).2
+  change sample (f z) (label z) (crown P * tip P) ≠ 0 at ha
+  rw [map_mul,sample_fixed (crown_fixed hu) (f z) 0] at ha
+  exact ⟨left_ne_zero_of_mul ha,right_ne_zero_of_mul ha⟩
+open Flank
+theorem line_at {Δ : Finset K} (P : Panel) (hu : jdeg P ≤ 4)
+    (he : degreeOf 3 P + 4 ≤ E) (hf : Solves f Δ P)
+    (i : I) (h : Ready ((A i).move P))
+    (hh : 2*E < (Δ.filter fun z => ¬(A i).hit (f z) (label z)).card) :
+    ∃ z ∈ Δ, ¬(A i).hit (f z) (label z) ∧
+      (Flank.line ((A i).move P)).eval (label z) ≠ 0 := by
+  by_contra! hn
+  have hd := ((A i).move_seed P).trans ((Nat.add_le_add_left hu _).trans he)
+  have hl (Q : Polynomial L) (hne : Q ≠ 0) (hq : Q.natDegree ≤ degreeOf 3 ((A i).move P))
+      (hz : ∀ z ∈ Δ, ¬(A i).hit (f z) (label z) → Q.eval (label z) = 0) : False := by
+    refine hh.not_ge ((Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero hne
+      label.injective.injOn ?_).trans (hq.trans (hd.trans (by omega))))
+    intro z hz'
+    obtain ⟨h₀,h₁⟩ := mem_filter.mp hz'
+    exact hz z h₀ h₁
+  rcases h.nonempty with hc|hc
+  · exact hl _ hc (Apex.face_degree ..) hn
+  refine hl _ hc (Apex.face_degree ..) ?_
+  intro z hz hm
+  have hh := residual_root h (hf z hz) hm
+  rw [hn z hz hm] at hh
+  exact (mul_eq_zero.mp hh).resolve_right (sub_ne_zero.mpr hm)
+end Forced
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzAxisActive -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+namespace Axis
+namespace Forced
+open Plate
+variable {A : I → Frame} {P : Panel} {q : I → ℕ}
+  {f : K → Polynomial L} {Γ : Finset K} {E : ℕ}
+theorem active (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
+    (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
+    (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
+    (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
+    (hc : 205733*1476+2052*min (Pressure.ht P-4*d₀) 273050 <
+      cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
+    (hx : cnt q 4 ≤ Pressure.ht P-4*d₀) (hm : Frequent A f Γ q E) :
+    ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)),
+      W.I₀ ≠ 0 ∧ W.flow ≠ 0 ∧ sample (f z) (label z) (tip P) ≠ 0 := by
+  obtain ⟨Δ,hΔ,hsize,hlarge⟩ := large hg hu.le hv.le hb (show degreeOf 3 P ≤ E by omega) hE
+  obtain ⟨i,h₄,hm⟩ := hm Δ hΔ hsize
+  have hlim : Pressure.ht P-4*d₀ ≤ 305835 := by
+    have ht₁ := cnt_le q 3
+    have ht₂ := cnt_le q 4
+    have ht₃ := cnt_le q 5
+    unfold sites d₀ at *
+    omega
+  have hd := (pow_dvd_pow _ h₄).trans (hh.vanish i)
+  have hr := Flank.ready hi hu.le hv hd
+  obtain ⟨z,hz,hmiss,hline⟩ := line_at P hu.le he (fun z hz => hf z (hΔ hz)) i hr hm
+  obtain ⟨hcrown,htip⟩ := hlarge z hz
+  obtain ⟨W⟩ := obtain_root hcrown
+  have hflow : W.flow ≠ 0 := fun h0 => htip (W.same hu.le hv.le hlim hd hr h0
+    (hg.degree z (hΔ hz)) (hf z (hΔ hz)) hmiss hline)
+  refine ⟨z,hΔ hz,W,?_,hflow,htip⟩
+  intro h0
+  have hn : sample 0 (label z) (erase P (negBias P)) ≠ 0 := by
+    intro hn
+    exact hflow (by rw [Root.flow,h0,hn,zero_mul,mul_zero,mul_zero,sub_zero])
+  have hk : cnt q 5 ≤ cnt q 4 :=
+    card_le_card fun i hil => mem_filter.mpr ⟨mem_univ _,
+      (show 4 ≤ 5 by decide).trans (mem_filter.mp hil).2⟩
+  exact hc.not_ge (bias_cut hk hx ht (W.bias_index hh hg.injective hu hv.le h0 hn))
+theorem pressure (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
+    (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
+    (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
+    (hq : ∀ i, q i ≤ 5)
+    (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
+    (hc : 205733*1476+2052*min (Pressure.ht P-4*d₀) 273050 <
+      cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
+    (hl : 5902 ≤ cnt q 4) (hx : cnt q 4 ≤ Pressure.ht P-4*d₀)
+    (hz : ∃ (z : L) (W : Root P z), W.I₀ ≠ 0) :
+    Γ.card ≤ 339972*E ∨
+      2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(Pressure.ht P-4*d₀) ∧
+      3*cnt q 3+cnt q 4+4*cnt q 5 ≤ 4*d₀+5*(Pressure.ht P-4*d₀) ∧
+      32000 < Pressure.ht P-4*d₀ ∧ Frequent A f Γ q E := by
+  rcases price_or_frequent hg hh hi hu hv (show degreeOf 3 P ≤ E by omega) hE hq hf hl hx hz
+    with hp|⟨ha,hm⟩
+  · exact Or.inl hp
+  obtain ⟨z,hz,W,hW,hf',_⟩ := active hg hh hi hu hv hb he hE hf ht hc hx hm
+  have hs := W.flow_index hh hg.injective hu hv.le hf'
+  have hk : cnt q 5 ≤ cnt q 4 :=
+    card_le_card fun i hil => mem_filter.mpr ⟨mem_univ _,
+      (show 4 ≤ 5 by decide).trans (mem_filter.mp hil).2⟩
+  exact Or.inr ⟨ha,hs,flow_limit hk hx hc hs,hm⟩
+end Forced
+end Axis
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzCongruence -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+open Module
+namespace Congruence
+variable {P Q F G B R : Panel} {d : Exp} {i : Fin 4} {k n a : ℕ}
+def mask (f : ℕ → Panel) : Panel →ₗ[L] Panel :=
+  (MvPolynomial.basisMonomials (Fin 4) L).constr L (fun d => f (d 0) * monomial d 1)
+theorem mask_one (f : ℕ → Panel) (d : Exp) :
+    mask f (monomial d 1) = f (d 0)*monomial d 1 := by
+  simpa only [mask,coe_basisMonomials] using
+    (MvPolynomial.basisMonomials (Fin 4) L).constr_basis L
+      (fun d => f (d 0) * monomial d 1) d
+theorem mask_mono (f : ℕ → Panel) (d : Exp) (a : L) :
+    mask f (monomial d a) = f (d 0)*monomial d a := by
+  have he : monomial d a = a • (monomial d 1 : Panel) := by
+    rw [smul_monomial,smul_eq_mul,mul_one]
+  rw [he,map_smul,mask_one,mul_smul_comm]
+theorem mask_sum (f : ℕ → Panel) (P : Panel) :
+    mask f P = ∑ d ∈ P.support, f (d 0)*monomial d (P.coeff d) := by
+  conv_lhs => rw [P.as_sum,map_sum]
+  exact sum_congr rfl fun d _ => mask_mono ..
+theorem mask_mul_mono (f : ℕ → Panel) (hd : d 0 = 0) (a : L) (P : Panel) :
+    mask f (monomial d a * P) = monomial d a * mask f P := by
+  rw [P.as_sum,mul_sum,map_sum,map_sum,mul_sum]
+  refine sum_congr rfl fun e _ => ?_
+  rw [monomial_mul_monomial,mask_mono,mask_mono,Finsupp.add_apply,hd,zero_add,mul_left_comm,monomial_mul_monomial]
+theorem mask_mul (f : ℕ → Panel) (h : degreeOf 0 G = 0) (P : Panel) :
+    mask f (G*P) = G*mask f P := by
+  rw [G.as_sum,sum_mul,map_sum,sum_mul]
+  exact sum_congr rfl fun d hd => mask_mul_mono f
+    (Nat.eq_zero_of_le_zero ((le_degreeOf_of_mem_support 0 hd).trans h.le)) _ _
+def changeU (U : Panel) : Panel →ₐ[L] Panel := bind₁ ![U,vVar,xVar,zVar]
+theorem change_mono (U : Panel) (d : Exp) (a : L) :
+    changeU U (monomial d a) = MvPolynomial.C a *
+      (U^(d 0) * vVar^(d 1) * xVar^(d 2) * zVar^(d 3)) := by
+  exact subst_monomial ![U,vVar,xVar,zVar] d a
+theorem change_fixed (U : Panel) (h : degreeOf 0 P = 0) : changeU U P = P := by
+  rw [P.as_sum,map_sum]
+  refine sum_congr rfl fun d hd => ?_
+  have h₀ := Nat.eq_zero_of_le_zero ((le_degreeOf_of_mem_support 0 hd).trans h.le)
+  rw [change_mono,monomial4,h₀]
+  ring
+theorem change_back (h : degreeOf 0 R = 0) (P : Panel) :
+    changeU (uVar-R) (changeU (uVar+R) P) = P := by
+  have hu : changeU (uVar-R) uVar = uVar-R := bind₁_X_right ..
+  have hv : changeU (uVar-R) vVar = vVar := bind₁_X_right ..
+  have hx : changeU (uVar-R) xVar = xVar := bind₁_X_right ..
+  have hz : changeU (uVar-R) zVar = zVar := bind₁_X_right ..
+  rw [P.as_sum,map_sum,map_sum]
+  refine sum_congr rfl fun d _ => ?_
+  rw [change_mono,map_mul,map_mul,map_mul,map_mul,map_pow,map_pow,map_pow,map_pow,
+    map_add,change_fixed _ h,hu,hv,hx,hz,sub_add_cancel,monomial4]
+  have hc : changeU (uVar-R) (MvPolynomial.C (P.coeff d)) =
+        MvPolynomial.C (P.coeff d) := bind₁_C_right ..
+  rw [hc]
+end Congruence
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzCongruencePad -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+open Module
+namespace Congruence
+variable {P Q F G B R : Panel} {d : Exp} {i : Fin 4} {k n a : ℕ}
+def pad (F : Panel) (k : ℕ) := mask (fun i => F^(k-i))
+def inflate (F : Panel) := changeU (F*uVar)
+theorem inflate_mono (F : Panel) (d : Exp) (a : L) :
+    inflate F (monomial d a) = F^(d 0)*monomial d a := by
+  rw [inflate,change_mono,monomial4,mul_pow]
+  ring
+theorem pad_mono (F : Panel) (k : ℕ) (d : Exp) (a : L) :
+    pad F k (monomial d a) = F^(k-d 0)*monomial d a := mask_mono ..
+theorem degree_free (h : degreeOf 0 F = 0) (n : ℕ) : degreeOf 0 (F^n) = 0 :=
+  Nat.eq_zero_of_le_zero ((degreeOf_pow_le ..).trans (by rw [h,mul_zero]))
+theorem inflate_pad (h : degreeOf 0 F = 0) (hp : degreeOf 0 P ≤ k) :
+    inflate F (pad F k P) = F^k * P := by
+  rw [P.as_sum,map_sum,map_sum,mul_sum]
+  refine sum_congr rfl fun d hd => ?_
+  have ha := degreeOf_le_iff.mp hp d hd
+  rw [pad_mono,map_mul,inflate_mono,← mul_assoc,inflate,change_fixed _ (degree_free h _),
+    ← pow_add,Nat.sub_add_cancel ha]
+theorem pad_inflate (h : degreeOf 0 F = 0) (hp : degreeOf 0 P ≤ k) :
+    pad F k (inflate F P) = F^k * P := by
+  rw [P.as_sum,map_sum,map_sum,mul_sum]
+  refine sum_congr rfl fun d hd => ?_
+  have ha := degreeOf_le_iff.mp hp d hd
+  rw [inflate_mono,pad,mask_mul _ (degree_free h _),mask_mono,
+    ← mul_assoc,← pow_add,Nat.add_sub_of_le ha]
+theorem inflate_ne (h : degreeOf 0 F = 0) (hf : F ≠ 0) (hp : P ≠ 0) :
+    inflate F P ≠ 0 := by
+  intro he
+  have hh := pad_inflate h (P := P) le_rfl
+  rw [he,map_zero] at hh
+  exact mul_ne_zero (pow_ne_zero _ hf) hp hh.symm
+theorem pad_ne (h : degreeOf 0 F = 0) (hf : F ≠ 0) (hp : P ≠ 0)
+    (hk : degreeOf 0 P ≤ k) : pad F k P ≠ 0 := by
+  intro he
+  have hh := inflate_pad h hk
+  rw [he,map_zero] at hh
+  exact mul_ne_zero (pow_ne_zero _ hf) hp hh.symm
+theorem monomial_degree (i : Fin 4) (d : Exp) (a : L) : degreeOf i (monomial d a) ≤ d i := by
+  refine degreeOf_le_iff.mpr fun e he => ?_
+  rw [support_monomial] at he
+  split at he
+  · exact (notMem_empty _ he).elim
+  · rw [mem_singleton.mp he]
+theorem degree_pad (h : degreeOf i F = 0) (P : Panel) (k : ℕ) :
+    degreeOf i (pad F k P) ≤ degreeOf i P := by
+  rw [pad,mask_sum]
+  refine (degreeOf_sum_le ..).trans (Finset.sup_le_iff.mpr ?_)
+  intro d hd
+  refine (degreeOf_mul_le ..).trans (Nat.add_le_add (degreeOf_pow_le ..)
+    (monomial_degree ..) |>.trans ?_)
+  rw [h,mul_zero,zero_add]
+  exact le_degreeOf_of_mem_support i hd
+theorem degree_change (hr : degreeOf i R = 0) (P : Panel) :
+    degreeOf i (changeU (uVar+R) P) ≤ degreeOf i P := by
+  rw [← weightedTotalDegree_piSingle,← weightedTotalDegree_piSingle]
+  apply wt_subst
+  intro d hd
+  have hu : weightedTotalDegree (Pi.single i 1) (uVar+R) ≤
+      (Pi.single i 1 : Fin 4 → ℕ) 0 := by
+    refine (wt_add ..).trans ?_
+    rw [weightedTotalDegree_piSingle,weightedTotalDegree_piSingle,hr,max_eq_left (Nat.zero_le _),
+      ← weightedTotalDegree_piSingle,wt_var]
+  refine (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
+    (Nat.mul_le_mul_left _ hu)
+    (Nat.mul_le_mul_left _ (le_of_eq (wt_var _ 1))))
+    (Nat.mul_le_mul_left _ (le_of_eq (wt_var _ 2))))
+    (Nat.mul_le_mul_left _ (le_of_eq (wt_var _ 3)))).trans ?_
+  rw [← exp_weight]
+  exact Finset.le_sup hd
+end Congruence
+end Pressure
+end Quartz71
+end
+end
+
+/- QuartzCongruenceCatch -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open Finset MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Pressure
+open Module
+namespace Congruence
+variable {P Q F G B R : Panel} {d : Exp} {i : Fin 4} {k n a : ℕ}
+def transform (B R : Panel) (k : ℕ) : Panel →ₗ[L] Panel :=
+  (changeU (uVar+R)).toLinearMap.comp (pad B k)
+theorem degree_transform (hb : degreeOf i B = 0) (hr : degreeOf i R = 0)
+    (k : ℕ) (P : Panel) : degreeOf i (transform B R k P) ≤ degreeOf i P :=
+  (degree_change hr _).trans (degree_pad hb P k)
+theorem catch_common {J : Panel} (hf : F ≠ 0) (h₀ : degreeOf 0 F = 0)
+    (hb : degreeOf 0 B = 0) (hr : degreeOf 0 R = 0)
+    (hu : degreeOf 0 P ≤ k)
+    (hc : IsRelPrime F B) (hp : IsRelPrime F P) (hj : J ∣ F^n)
+    (hd : J ∣ inflate F (transform B R k P)) :
+    J ∣ F^k := by
+  have hj' : degreeOf 0 J = 0 := Nat.eq_zero_of_le_zero ((deg_dvd 0 hj
+    (pow_ne_zero n hf)).trans (degree_free h₀ n).le)
+  have hh : J ∣ F^k * transform B R k P := by
+    rw [← pad_inflate h₀ ((degree_transform hb hr k P).trans hu)]
+    obtain ⟨Q,hQ⟩ := hd
+    rw [hQ,pad,mask_mul _ hj']
+    exact dvd_mul_right ..
+  have ht := map_dvd (changeU (uVar-R)) hh
+  change changeU (uVar-R) J ∣ changeU (uVar-R)
+    (F^k*changeU (uVar+R) (pad B k P)) at ht
+  rw [change_fixed _ hj',map_mul,map_pow,change_fixed _ h₀,change_back hr] at ht
+  have ha := map_dvd (inflate B) ht
+  rw [map_mul,map_pow,inflate_pad hb hu] at ha
+  unfold inflate at ha
+  rw [change_fixed _ hj',change_fixed _ h₀] at ha
+  have he : IsRelPrime (F^n) (B^k * P) := (hc.pow_right.mul_right hp).pow_left
+  exact (he.of_dvd_left hj).dvd_of_dvd_mul_right ha
+theorem catch_product (hf : F ≠ 0) (h₀ : degreeOf 0 F = 0)
+    (hb : degreeOf 0 B = 0) (hr : degreeOf 0 R = 0) (hu : degreeOf 0 P ≤ k)
+    (hc : IsRelPrime F B) (hp : IsRelPrime F P) (hk : k ≤ n)
+    (hd : F^n ∣ inflate F (transform B R k P * Q)) :
+    F^(n-k) ∣ inflate F Q := by
+  rw [map_mul] at hd
+  obtain ⟨J,M,hj,hm,he⟩ := exists_dvd_and_dvd_of_dvd_mul hd
+  have hh : J ∣ F^n := by rw [he]; exact dvd_mul_right ..
+  have hd' := mul_dvd_mul (catch_common hf h₀ hb hr hu hc hp hh hj) hm
+  apply (mul_dvd_mul_iff_left (pow_ne_zero k hf)).mp
+  rw [← pow_add,Nat.add_sub_of_le hk,he]
+  exact hd'
+theorem prime_slope (hi : Irreducible P) (hv : degreeOf 1 P = 1)
+    (hf : F ≠ 0) (hl : degreeOf 1 F = 0) : IsRelPrime F P := by
+  apply IsRelPrime.symm
+  apply hi.isRelPrime_iff_not_dvd.mpr
+  intro hd
+  have hdeg := deg_dvd 1 hd hf
+  omega
+end Congruence
+end Pressure
+end Quartz71
+end
+end
+end VolumeSky071
+
+section VolumeSky072
+-- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -1293,3 +4004,4 @@ end Pressure
 end Quartz71
 end
 end
+end VolumeSky072

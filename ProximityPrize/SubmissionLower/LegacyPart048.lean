@@ -1,10 +1,30 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart047
+import ProximityPrize.SubmissionLower.LegacyPart038
+import Mathlib.Algebra.Algebra.Subalgebra.Tower
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.FieldTheory.Galois.Basic
+import Mathlib.FieldTheory.SeparableDegree
+import Mathlib.LinearAlgebra.Dimension.DivisionRing
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.RingTheory.AdicCompletion.Algebra
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.AdicCompletion.RingHom
+import Mathlib.RingTheory.Conductor
+import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.RingTheory.Localization.Integral
+import Mathlib.RingTheory.Localization.NormTrace
+import Mathlib.RingTheory.RootsOfUnity.Basic
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import Mathlib.RingTheory.Trace.Basic
+import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.RingTheory.KrullDimension.Polynomial
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.Ideal.GoingUp
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

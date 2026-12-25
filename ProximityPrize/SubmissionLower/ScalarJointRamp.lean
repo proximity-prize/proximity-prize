@@ -6,7 +6,7 @@ set_option maxHeartbeats 1500000
 set_option maxRecDepth 16000
 noncomputable section
 open Aster71
-namespace Scalar7106.Contact.JointSeed
+namespace Scalar7107.Contact.JointSeed
 open Finset Koala73.Geometry.Halyard71 Koala73.Geometry Koala73.Pivot7101
 open scoped Classical
 
@@ -91,15 +91,15 @@ def baseFee (m b c d : ℕ) :=
   let f := 16-(c+d)
   let r := min (10-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  clippedRamp m (83-(b+c+d)) r f u
+  clippedRamp m (82-(b+c+d)) r f u
 
 theorem base_eq (m b c d : ℕ) :
-    baseFee m b c d = ∑ i ∈ range (83-(b+c+d)),Tickets.Joint.fee 36 10 16 m i b c d := by
+    baseFee m b c d = ∑ i ∈ range (82-(b+c+d)),Tickets.Joint.fee 36 10 16 m i b c d := by
   dsimp only [baseFee]
   rw [clipped_eq _ _ _ _ _ (min_le_right ..)]
   refine sum_congr rfl fun i _ => ?_
   dsimp only [Tickets.Joint.fee,Tickets.Joint.saved,Tickets.pairedGain,Tickets.gain]
   simp only [min_assoc,min_comm,min_left_comm]
 
-end Scalar7106.Contact.JointSeed
+end Scalar7107.Contact.JointSeed
 end

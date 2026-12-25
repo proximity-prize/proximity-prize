@@ -11,7 +11,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Finset
 open scoped Classical
 variable {a b c d e f g h i j l m n p q r s t u v w : ℕ}
@@ -44,7 +44,7 @@ theorem meter_sound (h : meterTest b u a w m e δ=true) :
   rw [cost_fast hw,cost_fast ht]
   exact of_decide_eq_true (Tests.checked hj (Nat.lt_succ_of_le h))
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end
 
@@ -56,7 +56,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Finset
 open scoped Classical
 variable {a b c d e f g h i j l m n p q r s t u v w : ℕ}
@@ -118,7 +118,7 @@ theorem BelowLine.strict (h : BelowLine p q a b c) (k : OnLine p q i j l)
   unfold BelowLine at h
   omega
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end
 
@@ -129,7 +129,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Finset
 open scoped Classical
 variable {a b c d e f g h i j l m n p q r s t u v w : ℕ}
@@ -146,13 +146,13 @@ theorem OnLine.columns (h : OnLine p q i j l) (a w d : ℕ) :
   exact sum_le_sum fun x _ => h.cut (OnLine.fixed p q (d*x.degree))
 
 def allowed (d L m e : ℕ) :=
-  d≤178411 ∧ e*(L+178411-d)+L≤m*178411
+  d≤178402 ∧ e*(L+178402-d)+L≤m*178402
 
 theorem allowed.mono (h : allowed d L m e) (hi : i≤L) : allowed d i m e := by
   exact ⟨h.1,(Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
     (Nat.add_le_add_right hi _) _)) hi).trans h.2⟩
 
-theorem allowed.fee (h : allowed d L m e) : e*(L+178411-d)≤m*178411 :=
+theorem allowed.fee (h : allowed d L m e) : e*(L+178402-d)≤m*178402 :=
   (Nat.le_add_right _ _).trans h.2
 
 theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
@@ -163,7 +163,7 @@ theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
 theorem OnLine.limits (h : OnLine p q i j l) (g : OnLine p q a b c)
     (hi : allowed a i m e) (hj : allowed b j m e) (hl : allowed c l m e) :
     OnLine p q (Contact.limitAt a i m e) (Contact.limitAt b j m e) (Contact.limitAt c l m e) := by
-  have he := (h.add (OnLine.fixed p q 178411)).sub g (hi.1.trans (Nat.le_add_left _ _))
+  have he := (h.add (OnLine.fixed p q 178402)).sub g (hi.1.trans (Nat.le_add_left _ _))
     (hj.1.trans (Nat.le_add_left _ _)) (hl.1.trans (Nat.le_add_left _ _))
   exact (OnLine.fixed p q _).sub (he.scale e) hi.fee hj.fee hl.fee
 
@@ -187,7 +187,7 @@ theorem interpolate {δ : ℕ} (h₁ : relaxed d i b u a w m e δ)
     (he.columns (a-b) (w-u) d)).add (OnLine.fixed p q (d*degBox a w)).below)
   exact relaxed.sound (hr.strict (hx.right _) hp h₁ h₂)
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end
 
@@ -198,7 +198,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Finset
 open scoped Classical
 variable {a b c d e f g h i j l m n p q r s t u v w : ℕ}
@@ -233,7 +233,7 @@ def Step.passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178411 ∧ e*(j+178411-d)+j ≤ m*178411 ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide (d≤178402 ∧ e*(j+178402-d)+j ≤ m*178402 ∧ Tests.Below b u (a+b) (w+u) n) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def usable (d b u n L : ℕ) :=
@@ -247,11 +247,11 @@ theorem Step.sound {x : Step} (h : x.passes d b u n i=true) (hi : i≤L) (hl : L
   exact ⟨_,_,_,_,_,meter_sound hm,interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hl,hb⟩
 
 def schedule (d b u n : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178411 < i)
+  | i,[] => decide ((b+u)*178402 < i)
   | i,x::xs => x.passes d b u n i && schedule d b u n (x.high+1) xs
 
 theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178411) : usable d b u n L := by
+    (hi : i≤L) (hl : L≤(b+u)*178402) : usable d b u n L := by
   induction xs generalizing i with
   | nil =>
     rw [schedule,decide_eq_true_eq] at h
@@ -270,31 +270,32 @@ theorem grid_sound {xs : List Step} (h : gridTest d b u n xs=true) :
   rw [gridTest,Bool.and_eq_true] at h
   exact ⟨of_decide_eq_true h.1,fun _ hi hl => schedule_sound h.2 hi hl⟩
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end
 
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 24000 in
 theorem terminal : Contact.GridCertificate 131071 10 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨5164,2275,4911,137,1410218,13425084173563⟩,
-    ⟨5399,2571,5193,142,1509954,19458064957264⟩,
-    ⟨4634,2207,4557,123,1641741,11097572071632⟩,
-    ⟨1111,635,1125,30,1846061,57088766100⟩,
-    ⟨673,443,696,17,2194350,11369686742⟩,
-    ⟨3772,2733,4107,96,2497754,15596166662235⟩]) (by decide +kernel)
-end Scalar7106.Biv
+    ⟨5411,2384,5110,143,1371967,15941367076451⟩,
+    ⟨5711,2516,5422,151,1403755,20034989056281⟩,
+    ⟨5411,2384,5132,136,1484628,16550179220287⟩,
+    ⟨4496,2141,4398,119,1611897,9719494587899⟩,
+    ⟨1353,694,1345,35,1791439,98201883153⟩,
+    ⟨852,561,890,23,2087889,28670491580⟩,
+    ⟨3531,2655,3884,93,2497628,12950625528719⟩]) (by decide +kernel)
+end Scalar7107.Biv
 
 noncomputable section
-namespace Scalar7106
+namespace Scalar7107
 open Koala73.Protocol
 open Aster71.Layers
 open Layers Contact
 open scoped Classical
 set_option maxHeartbeats 1500000 in
-theorem scalar_false (fam : Family) (hcount : 28930000000000000 = fam.labels.card)
+theorem scalar_false (fam : Family) (hcount : 29120000000000000 = fam.labels.card)
     (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) : False := by
   let k := AlgebraicClosure K
   let ρ := algebraMap K k
@@ -312,5 +313,5 @@ theorem scalar_false (fam : Family) (hcount : 28930000000000000 = fam.labels.car
   rw [hb,hu]
   exact Biv.terminal
 
-end Scalar7106
+end Scalar7107
 end

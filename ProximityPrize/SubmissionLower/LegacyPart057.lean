@@ -1,8 +1,10 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.LegacyPart047
+import ProximityPrize.SubmissionLower.LegacyPart053
 import ProximityPrize.SubmissionLower.LegacyPart056
 import Mathlib.RingTheory.Localization.Away.Basic
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

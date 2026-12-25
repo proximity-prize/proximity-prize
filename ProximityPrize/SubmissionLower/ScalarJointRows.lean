@@ -6,7 +6,7 @@ set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Aster71
-namespace Scalar7106.Contact.JointSeed
+namespace Scalar7107.Contact.JointSeed
 open Finset Koala73.Geometry.Halyard71 Koala73.Geometry Koala73.Pivot7101
 open scoped Classical
 
@@ -16,16 +16,17 @@ def chunk (extra : ExtraFn) (b c d n v l : ℕ) :=
 
 def clipped (base : ℕ → ℕ → ℕ → ℕ) (extra : ExtraFn) (b c d : ℕ) :=
   if c+d ≤ 16 then
-    base b c d + chunk extra b c d 83 26 7
+    base b c d + chunk extra b c d 82 28 4 +
+      chunk extra b c d 86 25 2 + chunk extra b c d 88 23 2
   else 0
 
-def validSegment (n v l : ℕ) : Prop := v ≤ n ∧ 82 < n ∧ ∀ j<l, topCap (n+j) = v
+def validSegment (n v l : ℕ) : Prop := v ≤ n ∧ 81 < n ∧ ∀ j<l, topCap (n+j) = v
 def extendsRows (F : Shape → ℕ) (extra : ExtraFn) : Prop :=
   ∀ b c d n v l, validSegment n v l → b+c+d ≤ v →
     extra b c d n v l = ∑ j ∈ range l, F (vec (n-(b+c+d)+j) b c d)
 
 theorem count_rows (F : Shape → ℕ) (base : ℕ → ℕ → ℕ → ℕ) (extra : ExtraFn)
-    (hs : ∀ b c d, base b c d = ∑ i ∈ range (83-(b+c+d)),F (vec i b c d))
+    (hs : ∀ b c d, base b c d = ∑ i ∈ range (82-(b+c+d)),F (vec i b c d))
     (he : extendsRows F extra) :
     rows 36 10 (clipped base extra) = ∑ x ∈ tiles,F x := by
   rw [tiles,sum_filter]
@@ -53,13 +54,19 @@ theorem count_rows (F : Shape → ℕ) (base : ℕ → ℕ → ℕ → ℕ) (ext
       symm
       refine sum_eq_zero fun j hj => ?_
       rw [ite_eq_right (mt (cond j hj).mp hv)]
-    rw [show 89+1-(b+c+d)=83-(b+c+d)+7 by omega,sum_range_add]
-    refine congrArg₂ Nat.add ?_ ?_
+    rw [show 89+1-(b+c+d)=88-(b+c+d)+2 by omega,sum_range_add,
+        show 88-(b+c+d)=86-(b+c+d)+2 by omega,sum_range_add,
+        show 86-(b+c+d)=82-(b+c+d)+4 by omega,sum_range_add]
+    refine congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add ?_ ?_) ?_) ?_
     · rw [hs]
       refine sum_congr rfl fun i hi => ?_
       rw [mem_range] at hi
       rw [ite_eq_left (show headroom (i+b+c+d) (b+c+d) from Or.inl (by omega))]
-    · exact each 83 26 7 (by unfold validSegment;decide)
+    · exact each 82 28 4 (by unfold validSegment;decide)
+    · rw [show 82-(b+c+d)+4=86-(b+c+d) by omega]
+      exact each 86 25 2 (by unfold validSegment;decide)
+    · rw [show 82-(b+c+d)+4+2=88-(b+c+d) by omega]
+      exact each 88 23 2 (by unfold validSegment;decide)
   simp only [hc,false_and,ite_false,sum_const_zero]
 
 def extraFee (m b c d n v l : ℕ) :=
@@ -89,7 +96,7 @@ theorem fee_rows (m : ℕ) : rows 36 10 (clipped (baseFee m) (extraFee m)) = bil
   omega
 
 theorem col_rows {p : ℕ} (hp : 0 < p) (q : ℕ) :
-    rows 36 10 (clipped (rowCols 82 p q) (extraCol p q)) = heightSum p q := by
+    rows 36 10 (clipped (rowCols 81 p q) (extraCol p q)) = heightSum p q := by
   refine count_rows _ _ _ ?_ ?_
   · intro b c d
     rw [rowCols,ramp_eq hp]
@@ -107,5 +114,5 @@ theorem col_rows {p : ℕ} (hp : 0 < p) (q : ℕ) :
   rw [show n-(b+c+d)+j+b+c+d=n+j by omega]
   rw [show n*p+j*p=p*(n+j) by ring]
 
-end Scalar7106.Contact.JointSeed
+end Scalar7107.Contact.JointSeed
 end

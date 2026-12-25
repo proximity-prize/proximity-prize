@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.BendGuard
 import ProximityPrize.SubmissionLower.CroppedPages
 
 set_option autoImplicit false
@@ -130,7 +131,7 @@ theorem graph_countC [CharP E 2130706433]
     (hs : s ≤ 17) (hv : 0 < v₀) (hv' : v₀ ≤ 4) (ht : Clipped.endWeight R ≤ 1) (hmix : pderiv 2 (pderiv 3 R)=0) (hy : y ≤ s+1) (hw : v₀ ≤ s)
     (hd : pderiv 3 R ≠ 0) (hshort : ShortEq k R)
     (h₁ : firstCost s v₀ ≤ e) :
-    (T.card:ℚ) ≤ 563950000000000*e + a₀*mixed B₀.a B₀.b y (↑(v₀+2:ℕ)) y (↑(v₀+2:ℕ)) := by
+    (T.card:ℚ) ≤ 562300000000000*e + a₀*mixed B₀.a B₀.b y (↑(v₀+2:ℕ)) y (↑(v₀+2:ℕ)) := by
   obtain ⟨G,rfl,hb⟩ := graph_decompC hm.law hv ht hmix hw hy
   let p := fun z => eval (j₀ z) (pderiv 3 G.law) = 0
   have hh : ∀ z ∈ T.filter (fun z => ¬p z),eval (j₀ z) G.law = 0 := by
@@ -183,7 +184,7 @@ include h
 theorem graph_countC (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 4) (ht : Clipped.endWeight H ≤ 1) (hmix : pderiv 2 (pderiv 3 H)=0) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A) :
-    (T.card:ℚ) ≤ 563950000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 562300000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
   rw [discard,←hg.convert]
@@ -198,9 +199,9 @@ namespace Aster71.Tests
 open Layers Raw Census
 
 theorem sixth_cost {b : ℕ} (hl : 5≤b) (hu : b≤15) :
-    563950000000000*firstCost (↑(b-1:ℕ)) 4 + discard b 6 ≤ income b 6 := by
-  have h : 563950000000000*180*(6*(b-1)*4^2)+fee b 6 b 6 ≤
-      720*income b 6+563950000000000*180*(3*4^3) := by
+    562300000000000*firstCost (↑(b-1:ℕ)) 4 + discard b 6 ≤ income b 6 := by
+  have h : 562300000000000*180*(6*(b-1)*4^2)+fee b 6 b 6 ≤
+      720*income b 6+562300000000000*180*(3*4^3) := by
     interval_cases b <;> decide +kernel
   have hh := graph_cleared h
   push_cast at hh
@@ -339,13 +340,13 @@ theorem select6 (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (hp : core b u₁) (hr : ShortEq k₀ H)
     (htop : Clipped.endWeight H ≤ 1) (hm : pderiv 2 (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
-    (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
+    (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roofLin φ l a w (n+1))
     (hsmall : b*a<2130706433) (hl : l<1000000)
     (hμ : 0<μ) (hk : (k:ℚ)<τ) (hτ : τ≤l)
-    (hu : Banner.width H*n<6*2*(k+1))
+    (hu : Banner.widthLin H*n<2*2*(k+1))
     (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((cash b u₁:ℚ)+1) < toll l k μ τ (price b u₁ a w)
-      (price b u₁ (horizontal b u₁) (vertical u₁)) := by
+    1000000*((cash b u₁:ℚ)+1) < shared l k μ τ (price b u₁ a w)
+      (price b u₁ (b-1) (u₁-2)) := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
     partial_out hh.derivative (Ideal.mem_span_singleton.mpr ((hφ _).mp he))
@@ -354,13 +355,13 @@ theorem select6 (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   have hv : Plane.Multiplicity φ δ 2 := Plane.linear_multiplicity hφ hf hsep hd htop hm
   have hb : H.totalDegree<2130706433 := hh.degree.le.trans_lt (hh.small.trans_lt (by decide))
   rw [←hh.degree] at hsmall
-  have hguard := Plane.guarded hφ hf hsep hd hb hsmall hv hu h₀ hroof
-  obtain ⟨_,_,_,_,_,_,hs,ht,_⟩ := bounds hp
+  have hguard := Plane.guardLin hφ hf hsep hd hb hsmall hv hu h₀ hroof
+  obtain ⟨_,_,hu₀,_,_,_,hs,ht,_⟩ := bounds hp
   let ζ : K →+* E := (lifted E).comp ρ
   have hz : ∀ z,g.d (ζ z)=0 := fun _ => g.properties.deriv.constant _
-  have hsum := hSet.bound hf hd ζ.injective hz
+  have hsum := hSet.combined hf hd ζ.injective hz
     (fun z he => g.jets.aligned z (hh.inside (mem_filter.mp he).1))
-    hs ht h₀ hroof (hl.trans (by decide)) hμ hk hτ hguard
+    le_rfl (show u₁-3+1 ≤ u₁-2 by omega) h₀ (Plane.bend_full hroof) (hl.trans (by decide)) hμ hk hτ hguard
     hslant
   rw [hB.price_eq,hB.price_eq] at hsum
   exact lt_of_lt_of_le (clear_price hh g hn hx).1 hsum

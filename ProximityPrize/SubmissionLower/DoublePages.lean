@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.FacetChain
 import ProximityPrize.SubmissionLower.DoubleMomentCount
 import ProximityPrize.SubmissionLower.DoubleMomentDepth
 import ProximityPrize.SubmissionLower.DoubleMomentDegree
@@ -55,7 +56,7 @@ structure PageD (b u a w z q₀ r₀ l e c : ℕ) : Prop where
   rule : r₀=2 ∨ r₀=3
   supply : ∃ r : ℕ → ℕ,
     (∑ t ∈ range (w+1),incrementC a w z q₀ r₀ b u (2*r₀) t*r t)≤c ∧
-      ∀ t≤w,Suitable b u a w l e u t (r t)
+      ∀ t≤w,Suitable b u a w l e u t (r t) ∨ SuitableF b u a w l e u t (r t)
 
 theorem pageD {x : ℕ} {xs : List Node}
     (h : pageTest b u a w l e i x xs=true)
@@ -67,7 +68,20 @@ theorem pageD {x : ℕ} {xs : List Node}
   obtain ⟨⟨⟨hf,hb,hl,hh,he,_,_⟩,hn⟩,hc⟩ := h
   have ha := fitD_sound hf₁
   have ht := fitD_sound hf₂
-  refine ⟨hf,hb,hl,hh,he,ha,ht,hr,bdr u u i x xs,?_,fun t hw => bdr_sound he le_rfl hw hc hn⟩
+  refine ⟨hf,hb,hl,hh,he,ha,ht,hr,bdr u u i x xs,?_,fun t hw => Or.inl (bdr_sound he le_rfl hw hc hn)⟩
+  exact (totalD_eq ha ht hr i x xs).le.trans hs
+
+theorem pageF {x : ℕ} {xs : List Node}
+    (h : pageTestF b u a w l e i x xs=true)
+    (hf₁ : fitD a w z q₀=true) (hf₂ : fitD (a-b) (w-u) (z-2) (q₀-r₀)=true)
+    (hr : r₀=2 ∨ r₀=3)
+    (hs : totalD a w z q₀ r₀ b u i x xs≤c) :
+    PageD b u a w z q₀ r₀ l e c := by
+  simp only [pageTestF,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨hf,hb,hl,hh,he,_,_⟩,hn⟩,hc⟩ := h
+  have ha := fitD_sound hf₁
+  have ht := fitD_sound hf₂
+  refine ⟨hf,hb,hl,hh,he,ha,ht,hr,bdr u u i x xs,?_,fun t hw => Or.inr (bdr_soundF he le_rfl hw hc hn)⟩
   exact (totalD_eq ha ht hr i x xs).le.trans hs
 
 theorem heated (h : hotC a w z=true) (hf : WindowFit a w z q₀) :
@@ -116,10 +130,10 @@ theorem GoodD.linear (hp : 0<p+q)
   exact hr.below.strict hs hp h₀ h₁
 
 theorem GoodD.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132006*b≤ i) (hj : max i (132006*b)≤j)
-    (h₀ : GoodD b u a w z q₀ r₀ l m e δ c i 0) (h₁ : GoodD b u a w z q₀ r₀ l m e δ c (max i (132006*b)) 935)
-    (h₂ : GoodD b u a w z q₀ r₀ l m e δ c j 0) (h₃ : GoodD b u a w z q₀ r₀ l m e δ c j 935)
-    (hh : h≤935) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132001*b≤ i) (hj : max i (132001*b)≤j)
+    (h₀ : GoodD b u a w z q₀ r₀ l m e δ c i 0) (h₁ : GoodD b u a w z q₀ r₀ l m e δ c (max i (132001*b)) 930)
+    (h₂ : GoodD b u a w z q₀ r₀ l m e δ c j 0) (h₃ : GoodD b u a w z q₀ r₀ l m e δ c j 930)
+    (hh : h≤930) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     GoodD b u a w z q₀ r₀ l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -160,17 +174,17 @@ def Block.passesD (b u a w z q₀ r₀ l d c i : ℕ) (x : Block) :=
   let e := x.scale
   let j := x.top
   let δ := x.charge
-  decide (d≤e ∧ (i=131071*b ∨ 132006*b≤ i) ∧ max i (132006*b)≤j ∧
-    e*(j+178411-131071)+j+131071*(a-b)≤m*178411) &&
-    cornerD b u a w z q₀ r₀ l m e δ c i 0 && cornerD b u a w z q₀ r₀ l m e δ c (max i (132006*b)) 935 &&
-    cornerD b u a w z q₀ r₀ l m e δ c j 0 && cornerD b u a w z q₀ r₀ l m e δ c j 935 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132001*b≤ i) ∧ max i (132001*b)≤j ∧
+    e*(j+178402-131071)+j+131071*(a-b)≤m*178402) &&
+    cornerD b u a w z q₀ r₀ l m e δ c i 0 && cornerD b u a w z q₀ r₀ l m e δ c (max i (132001*b)) 930 &&
+    cornerD b u a w z q₀ r₀ l m e δ c j 0 && cornerD b u a w z q₀ r₀ l m e δ c j 930 &&
     meterTestD b u a w z q₀ r₀ m e δ
 
 def FundsD (b u a w z q₀ r₀ l d c L h : ℕ) :=
   ∃ m e δ,d≤e ∧ allowed (131071+h) L m e ∧ Funded b u L h l a w z q₀ r₀ m e δ c
 
 theorem Block.soundD {x : Block} (p : PageD b u a w z q₀ r₀ l d c)
-    (hx : x.passesD b u a w z q₀ r₀ l d c i=true) (hh : h≤935) (hl : i≤L) (hr : L≤x.top)
+    (hx : x.passesD b u a w z q₀ r₀ l d c i=true) (hh : h≤930) (hl : i≤L) (hr : L≤x.top)
     (hd : (131071+h)*b≤L) :
     FundsD b u a w z q₀ r₀ l d c L h := by
   rcases x with ⟨m,e,j,δ⟩
@@ -179,7 +193,7 @@ theorem Block.soundD {x : Block} (p : PageD b u a w z q₀ r₀ l d c)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178411-(131071+h)≤j+178411-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178402-(131071+h)≤j+178402-131071 by omega)
     unfold limitAt
     omega
   exact ⟨m,e,δ,he,allowed_down ha hr hh,meter_soundD hm p.large p.residual,p.labels,hw,
@@ -188,10 +202,10 @@ theorem Block.soundD {x : Block} (p : PageD b u a w z q₀ r₀ l d c)
       (corner_soundD p.large p.residual h₃) hh hl hr hd⟩
 
 def PlanD (b u r₀ : ℕ) := ∃ a w z q₀ l d c,PageD b u a w z q₀ r₀ l d c ∧
-  ∀ h L,h≤935 → (131071+h)*b≤L → L≤(b+u)*178411 → FundsD b u a w z q₀ r₀ l d c L h
+  ∀ h L,h≤930 → (131071+h)*b≤L → L≤(b+u)*178402 → FundsD b u a w z q₀ r₀ l d c L h
 
 def CoverageD (b u a w z q₀ r₀ l d c i j : ℕ) :=
-  ∀ h L,h≤935 → (131071+h)*b≤L → i≤L → L<j → FundsD b u a w z q₀ r₀ l d c L h
+  ∀ h L,h≤930 → (131071+h)*b≤L → i≤L → L<j → FundsD b u a w z q₀ r₀ l d c L h
 
 def packD (b u a w z q₀ r₀ l d c j : ℕ) : ℕ → List Block → Bool
   | i,[] => decide (j≤ i)
@@ -219,7 +233,7 @@ theorem CoverageD.join (h₀ : CoverageD b u a w z q₀ r₀ l d c i j) (h₁ : 
   exact h₁ h L hh hd he hr
 
 theorem assembleD (p : PageD b u a w z q₀ r₀ l d c)
-    (hg : CoverageD b u a w z q₀ r₀ l d c (131071*b) ((b+u)*178411+1)) : PlanD b u r₀ := by
+    (hg : CoverageD b u a w z q₀ r₀ l d c (131071*b) ((b+u)*178402+1)) : PlanD b u r₀ := by
   refine ⟨a,w,z,q₀,l,d,c,p,fun h L hh hd hr => hg h L hh hd ?_ (Nat.lt_succ_of_le hr)⟩
   exact (Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd
 

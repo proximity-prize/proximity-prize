@@ -1,5 +1,30 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart041
+import ProximityPrize.SubmissionLower.LegacyPart034
+import Mathlib.Algebra.Algebra.Subalgebra.Tower
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.FieldTheory.PrimitiveElement
+import Mathlib.FieldTheory.SeparableClosure
+import Mathlib.LinearAlgebra.Dimension.DivisionRing
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.RingTheory.Adjoin.Basic
+import Mathlib.RingTheory.Conductor
+import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.RingTheory.Filtration
+import Mathlib.RingTheory.FiniteType
+import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import Mathlib.RingTheory.Jacobson.Ring
+import Mathlib.RingTheory.KrullDimension.Basic
+import Mathlib.RingTheory.LocalRing.Basic
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Nakayama
+import Mathlib.RingTheory.NoetherNormalization
+import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.SeparableDegree
 import Mathlib.RingTheory.Localization.Integral
@@ -8,7 +33,7 @@ import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.Trace.Basic
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

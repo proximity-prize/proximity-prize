@@ -44,12 +44,17 @@ theorem rowSeries_eq (f : ℕ → ℕ) (hq : 0<q) (hr : r≤w+1) (i x : ℕ) (xs
       simp only [bdr,march,ite_eq_right (mt (stop_iff hq ht).mpr (not_lt.mpr hj))]
 
 theorem pageGroupedM (h : mixedPageTest b u a w l e i x xs=true)
-    (hs : ∀ q,5≤q → q≤u → rowSeries (count a w b u q) w u 3 0 i x xs≤c) :
+    (hs : ∀ q,3≤q → q≤3 → rowSeries (LinearRows.count a w b u q) w 5 9 0 i x xs≤c) :
     PageM b u a w l e c := by
   refine pageM h fun q hi hq => ?_
   have hv := hs q hi hq
   rw [rowSeries_eq _ (by decide) (Nat.zero_le _),←range_eq_Ico] at hv
   rw [sumMixed,Contact.loop_eq]
+  have he : bdr 5 9 i x xs = bdrLin i x xs := by
+    funext t
+    unfold bdr bdrLin
+    rw [show 6*radius 5 = 12 by decide,show 9*t/12=3*t/4 by omega]
+  rw [he] at hv
   exact hv
 
 theorem pageGroupedC (h : pageTest b u a w l e i x xs=true)
@@ -67,6 +72,16 @@ theorem pageGroupedD {q₀ r₀ : ℕ} (h : pageTest b u a w l e i x xs=true)
     (hs : rowSeries (countD a w z q₀ r₀ b u) w u u 0 i x xs≤c) (hu : 0<u) :
     PageD b u a w z q₀ r₀ l e c := by
   refine pageD h hf₁ hf₂ hr ?_
+  rw [rowSeries_eq _ hu (Nat.zero_le _),←range_eq_Ico] at hs
+  rw [totalD,Contact.loop_eq]
+  exact hs
+
+theorem pageGroupedF {q₀ r₀ : ℕ} (h : pageTestF b u a w l e i x xs=true)
+    (hf₁ : fitD a w z q₀=true) (hf₂ : fitD (a-b) (w-u) (z-2) (q₀-r₀)=true)
+    (hr : r₀=2 ∨ r₀=3)
+    (hs : rowSeries (countD a w z q₀ r₀ b u) w u u 0 i x xs≤c) (hu : 0<u) :
+    PageD b u a w z q₀ r₀ l e c := by
+  refine pageF h hf₁ hf₂ hr ?_
   rw [rowSeries_eq _ hu (Nat.zero_le _),←range_eq_Ico] at hs
   rw [totalD,Contact.loop_eq]
   exact hs

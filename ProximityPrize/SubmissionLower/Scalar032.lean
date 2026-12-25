@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.06. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.07. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Scalar031
 
 open Aster71
@@ -16,7 +16,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -64,7 +64,7 @@ theorem occI_eq (hb : 0 < b) (hu : 0 < u) (ha : z*b ≤ a) (hw : z*u ≤ w) (r t
   dsimp only
   omega
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -75,7 +75,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -123,7 +123,7 @@ theorem powerI_score (hk : 0 < k) (hm : m=3 ∨ m=4) (z n : ℕ) :
   rw [Nat.sub_eq_zero_of_le (by omega),Nat.cast_zero,max_eq_left]
   exact sub_nonpos.mpr (by exact_mod_cast (show z ≤ i*k by omega))
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -134,7 +134,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -178,7 +178,7 @@ theorem gross_shift (hk : 0 < k) (hf : 0 < f) (h z q n : ℕ) :
   rw [mul_div_mul_right _ _ (by positivity : (2*(f:ℚ))^4 ≠ 0)]
   norm_num
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -189,7 +189,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -243,7 +243,7 @@ theorem centerI_ok (hh : 0 < h) (hk : 0 < k) (hf : 0 < f) (hq : 0 < q) (z n : �
     (show 0 < normI h*(2*f)^4*q by positivity)
   simpa only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat] using he
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -254,7 +254,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -276,7 +276,7 @@ theorem premI_ok (hh : 0 < h) (hk : 0 < k) (z n : ℕ) :
   simp only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact div_le_div_of_nonneg_right (le_max_right ..) (by positivity)
 
-def budget := 4864324624368099572
+def budget := 4831575028929814635
 
 theorem budget_lt : (budget:ℚ) < longSum := by norm_num [budget,longSum]
 
@@ -295,7 +295,7 @@ theorem pay_ok (hd : 0 < d) (hf : 0 < f) (ha : A+a+2 ≤ budget)
     exact_mod_cast (show A+a+2+(budget-A-a-2)=budget by omega)
   linarith only [ha',hx.2,ht',budget_lt]
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -306,7 +306,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -360,7 +360,7 @@ theorem centeredI.sound (hg : centeredI A h k c z d f κ n) (hh : 0 < h)
   exact (centered_bound (Nat.cast_nonneg c) hr (by positivity : 0 < (h:ℚ)) (by positivity)
     (Nat.cast_nonneg _) ht m).valid hr (pay_ok hd hf ha hb κ)
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -371,7 +371,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -425,7 +425,7 @@ theorem outsideI.sound (hg : outsideI h k c z d f n t e) (hh : 0 < h)
   have hf' : (0:ℚ) < f := by exact_mod_cast hf
   field_simp
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -436,7 +436,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -482,7 +482,7 @@ theorem validI.sound (hg : validI A h k c z d f κ n l j) :
   · exact centeredI.sound he hh hk hd hf l
   exact splitI.sound he hh hk hd hf
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -493,7 +493,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -505,9 +505,9 @@ theorem density_eq (n f : ℕ) : density f n = (↑(720*n:ℕ):ℚ)/f := by
   rw [density,div_mul_eq_mul_div,Nat.cast_mul,Nat.cast_ofNat]
 
 theorem marginI (hf : 0 < f) (hq : 0 < q)
-    (hh : 117034*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f)) :
-    117034*(y:ℚ)*(p/q)*(density f n+κ/2) ≤ (ε:ℚ)^2*f := by
-  have he : 117034*(y:ℚ)*p*(2*(720*n)+κ*f) ≤ (ε:ℚ)^2*f*(q*2*f) := by exact_mod_cast hh
+    (hh : 116980*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f)) :
+    116980*(y:ℚ)*(p/q)*(density f n+κ/2) ≤ (ε:ℚ)^2*f := by
+  have he : 116980*(y:ℚ)*p*(2*(720*n)+κ*f) ≤ (ε:ℚ)^2*f*(q*2*f) := by exact_mod_cast hh
   have hf' : (0:ℚ) < f := by exact_mod_cast hf
   have hq' : (0:ℚ) < q := by exact_mod_cast hq
   rw [density_eq,Nat.cast_mul,Nat.cast_ofNat]
@@ -526,7 +526,7 @@ theorem verticalI (hq : 0 < q) (hh : 18003*q ≤ p*v) :
   rw [div_mul_eq_mul_div,le_div_iff₀ hq']
   exact_mod_cast hh
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -537,7 +537,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -552,7 +552,7 @@ def gateI (b u r t z n m s f κ ε p q j : ℕ) :=
   0 < b ∧ 0 < u ∧ z*b ≤ 42660 ∧ z*u ≤ 18000 ∧
     33*vRate u ≤ s ∧ 40*b ≤ s+40 ∧ k ≤ κ ∧
     0 < q ∧ 42663*20*q ≤ p*s ∧ 18003*q ≤ p*vRate u ∧
-    117034*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f) ∧
+    116980*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f) ∧
     validI (occI 42660 18000 b u r t z) (hv b u s) k c (y+ε+z*c) (720*n) f κ 42660 m j
 
 instance : Decidable (gateI b u r t z n m s f κ ε p q j) := by
@@ -578,7 +578,7 @@ theorem gateI.sound (hg : gateI b u r t z n m s f κ ε p q j) :
   intro J
   exact hh'
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -589,7 +589,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -612,7 +612,7 @@ def windowI (D : Window) (u r t z n f : ℕ) :=
   let v := vRate u
   let p := max (42663*20*v) (18003*s)
   let q := s*v
-  D.hi ≤ 197 ∧ 0 < D.eps ∧
+  D.hi ≤ 198 ∧ 0 < D.eps ∧
     gateI D.lo u r t z n D.hi D.left f κ D.eps p q D.first ∧
     gateI D.hi u r t z n D.hi D.right f κ D.eps p q D.last
 
@@ -626,7 +626,7 @@ theorem windowI.sound (h : windowI D u r t z n f) (hu : 3 ≤ u) (hl : D.lo ≤ 
 
 def light (l u r t z : ℕ) :=
   0 < l ∧ 0 < u ∧ z*l ≤ 7619 ∧ z*u ≤ 3284 ∧
-    occI 7619 3284 l u r t z*47340 < 44416148448705196805
+    occI 7619 3284 l u r t z*47331 < 44100083796962913669
 
 instance : Decidable (light l u r t z) := by unfold light;infer_instance
 
@@ -642,7 +642,7 @@ theorem fee_mono (h : b ≤ v) (u : ℕ) : fee b u b u ≤ fee v u v u := by
   dsimp only
   gcongr
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -653,7 +653,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -667,8 +667,8 @@ def testI (W : Trial) (foreign : Bool) (u : ℕ) (D : Window) :=
   let n := prize W foreign u
   if foreign = true ∧ D.first=0 then Below D.hi u D.hi u n
   else if foreign = false ∧ light D.lo u W.r W.t W.z then
-    windowI D u W.r W.t W.z n 7756600000
-  else windowI D u W.r W.t W.z n (117034^2)
+    windowI D u W.r W.t W.z n 7744000000
+  else windowI D u W.r W.t W.z n (116980^2)
 
 instance : Decidable (testI W foreign u D) := by unfold testI;dsimp only;infer_instance
 
@@ -713,7 +713,7 @@ theorem covered (h : coverI W foreign u v l L = true)
     · exact h.1.2.sound hu (h.1.1.trans hl) he
     exact ih h.2 he
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -724,7 +724,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -787,7 +787,7 @@ theorem verify_trial (hp : trials.all checkProjection = true) (hw : W ∈ trials
   exact scan_ok h.2 hu hu ht (b:=b)
     (by simp [lowerI];omega) (by simp [upperI];omega)
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end
 
@@ -797,62 +797,62 @@ section
 set_option maxHeartbeats 9000000
 set_option maxRecDepth 32000
 noncomputable section
-namespace Scalar7106.Tests
+namespace Scalar7107.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
 theorem projection_checked : trials.all checkProjection = true := by decide +kernel
 private def primary0g0 : List (List Window) := [
-  [⟨15,33,560,1280,232511244,1,1⟩,⟨34,89,1320,3520,384934155,1,1⟩],
-  [⟨11,30,400,1160,310831272,1,1⟩,⟨31,89,1200,3520,539251348,1,1⟩],
-  [⟨4,5,165,165,109499531,1,1⟩,⟨6,26,200,1000,405602780,1,1⟩,⟨27,89,1040,3520,694555769,1,1⟩],
-  [⟨2,23,231,880,514805083,1,1⟩,⟨24,89,920,3520,851683862,1,1⟩]]
+  [⟨15,24,560,920,197626535,1,1⟩,⟨25,89,960,3520,385471194,1,1⟩],
+  [⟨11,20,400,760,252992070,1,1⟩,⟨21,89,800,3520,540002065,1,1⟩],
+  [⟨5,15,165,560,338149519,1,1⟩,⟨16,89,600,3520,695519387,1,1⟩],
+  [⟨2,23,231,880,515521886,1,1⟩,⟨24,89,920,3520,852860003,1,1⟩]]
 private theorem primary0g0_ok : scanChunk primary false 7 3 primary0g0 = true := by decide +kernel
 private def primary0g4 : List (List Window) := [
-  [⟨3,46,297,1800,865784088,1,1⟩,⟨47,89,1840,3520,1011238340,1,1⟩],
-  [⟨3,89,363,3520,1406628390,1,1⟩],
-  [⟨3,89,429,3520,1605432058,1,1⟩],
-  [⟨4,89,495,3520,1808811227,1,1⟩]]
+  [⟨3,46,297,1800,866982608,1,1⟩,⟨47,89,1840,3520,1012626740,1,1⟩],
+  [⟨3,89,363,3520,1408546385,1,1⟩],
+  [⟨3,89,429,3520,1607603900,1,1⟩],
+  [⟨4,89,495,3520,1811236683,1,1⟩]]
 private theorem primary0g4_ok : scanChunk primary false 11 7 primary0g4 = true := by decide +kernel
 private def primary0g8 : List (List Window) := [
-  [⟨4,89,561,3520,2017234257,1,1⟩],
-  [⟨4,89,627,3520,2231135364,1,1⟩],
-  [⟨5,89,693,3520,2450916375,1,1⟩],
-  [⟨5,89,759,3520,2676947936,1,1⟩]]
+  [⟨4,89,561,3520,2019913137,1,1⟩],
+  [⟨4,89,627,3520,2234067539,1,1⟩],
+  [⟨5,89,693,3520,2454101799,1,1⟩],
+  [⟨5,89,759,3520,2680386671,1,1⟩]]
 private theorem primary0g8_ok : scanChunk primary false 15 11 primary0g8 = true := by decide +kernel
 private def primary0g12 : List (List Window) := [
-  [⟨5,89,825,3520,2909570558,1,1⟩],
-  [⟨6,89,891,3520,3149095671,1,1⟩],
-  [⟨6,89,957,3520,3395806731,1,1⟩],
-  [⟨6,89,1023,3520,3649960419,1,1⟩]]
+  [⟨5,89,825,3520,2913262790,1,1⟩],
+  [⟨6,89,891,3520,3153041731,1,1⟩],
+  [⟨6,89,957,3520,3400007109,1,1⟩],
+  [⟨6,89,1023,3520,3654415773,1,1⟩]]
 private theorem primary0g12_ok : scanChunk primary false 19 15 primary0g12 = true := by decide +kernel
 private def primary0g16 : List (List Window) := [
-  [⟨7,89,1089,3520,3911787890,1,1⟩],
-  [⟨7,89,1155,3520,4181496094,1,1⟩],
-  [⟨7,89,1221,3520,4459269107,1,1⟩],
-  [⟨8,89,1287,3520,4745269480,1,1⟩]]
+  [⟨7,89,1089,3520,3916499060,1,1⟩],
+  [⟨7,89,1155,3520,4186464104,1,1⟩],
+  [⟨7,89,1221,3520,4464495169,1,1⟩],
+  [⟨8,89,1287,3520,4750754999,1,1⟩]]
 private theorem primary0g16_ok : scanChunk primary false 23 19 primary0g16 = true := by decide +kernel
 private def primary0g20 : List (List Window) := [
-  [⟨8,89,1353,3520,5039639575,1,1⟩],
-  [⟨8,89,1419,3520,5342502875,1,1⟩],
-  [⟨9,89,1485,3520,5653965247,1,1⟩],
-  [⟨9,89,1551,3520,5974116159,1,1⟩]]
+  [⟨8,89,1353,3520,5045386145,1,1⟩],
+  [⟨8,89,1419,3520,5348512275,1,1⟩],
+  [⟨9,89,1485,3520,5660239438,1,1⟩],
+  [⟨9,89,1551,3520,5980657281,1,1⟩]]
 private theorem primary0g20_ok : scanChunk primary false 27 23 primary0g20 = true := by decide +kernel
 private def primary0g24 : List (List Window) := [
-  [⟨9,89,1617,3520,6303029840,1,1⟩],
-  [⟨10,89,1683,3520,6640766373,1,1⟩],
-  [⟨10,89,1749,3520,6987372723,1,1⟩],
-  [⟨10,89,1815,3520,7342883699,1,1⟩]]
+  [⟨9,89,1617,3520,6309840201,1,1⟩],
+  [⟨10,89,1683,3520,6647848443,1,1⟩],
+  [⟨10,89,1749,3520,6994729127,1,1⟩],
+  [⟨10,89,1815,3520,7350517206,1,1⟩]]
 private theorem primary0g24_ok : scanChunk primary false 31 27 primary0g24 = true := by decide +kernel
 private def primary0g28 : List (List Window) := [
-  [⟨11,89,1881,3520,7707322847,1,1⟩],
-  [⟨11,89,1947,3520,8080703278,1,1⟩],
-  [⟨11,89,2013,3520,8463028434,1,1⟩],
-  [⟨12,89,2079,3520,8854292791,1,1⟩]]
+  [⟨11,89,1881,3520,7715236364,1,1⟩],
+  [⟨11,89,1947,3520,8088899839,1,1⟩],
+  [⟨11,89,2013,3520,8471511191,1,1⟩],
+  [⟨12,89,2079,3520,8863065006,1,1⟩]]
 private theorem primary0g28_ok : scanChunk primary false 35 31 primary0g28 = true := by decide +kernel
 private def primary0g32 : List (List Window) := [
-  [⟨12,89,2145,3520,9254482502,1,1⟩],
-  [⟨12,89,2211,3520,9663575993,1,1⟩]]
+  [⟨12,89,2145,3520,9263547537,1,1⟩],
+  [⟨12,89,2211,3520,9672937302,1,1⟩]]
 private theorem primary0g32_ok : scanChunk primary false 37 35 primary0g32 = true := by decide +kernel
 def primary0 : List (List Window) := (primary0g0++(primary0g4++(primary0g8++(primary0g12++(primary0g16++(primary0g20++(primary0g24++(primary0g28++(primary0g32++[])))))))))
 private def primary1g0 : List (List Window) := [
@@ -884,51 +884,51 @@ theorem scan_primary : scans primary primary0 primary1 = true := by
   rw [scans,Bool.and_eq_true,Bool.and_eq_true]
   exact ⟨⟨by decide +kernel,(scanJoin primary0g0_ok (scanJoin primary0g4_ok (scanJoin primary0g8_ok (scanJoin primary0g12_ok (scanJoin primary0g16_ok (scanJoin primary0g20_ok (scanJoin primary0g24_ok (scanJoin primary0g28_ok (scanJoin primary0g32_ok (by decide +kernel))))))))))⟩,(scanJoin primary1g0_ok (scanJoin primary1g4_ok (scanJoin primary1g8_ok (scanJoin primary1g12_ok (by decide +kernel)))))⟩
 private def backup0g0 : List (List Window) := [
-  [⟨1,6,33,200,56340828,5,1⟩,⟨7,87,240,3440,191747630,5,5⟩],
-  [⟨2,44,99,1720,228452994,5,5⟩,⟨45,87,1760,3440,270036325,5,5⟩],
-  [⟨2,87,165,3440,420259295,5,5⟩],
-  [⟨2,87,231,3440,520967565,5,5⟩]]
+  [⟨1,6,33,200,56419468,5,1⟩,⟨7,87,240,3440,192014699,5,5⟩],
+  [⟨2,44,99,1720,228770246,5,5⟩,⟨45,87,1760,3440,270409362,5,5⟩],
+  [⟨2,87,165,3440,420832463,5,5⟩],
+  [⟨2,87,231,3440,521666169,5,5⟩]]
 private theorem backup0g0_ok : scanChunk backup false 7 3 backup0g0 = true := by decide +kernel
 private def backup0g4 : List (List Window) := [
-  [⟨3,87,297,3440,626773603,5,5⟩],
-  [⟨3,87,363,3440,738564914,5,5⟩],
-  [⟨3,87,429,3440,857108674,5,5⟩],
-  [⟨4,87,495,3440,983062865,5,5⟩]]
+  [⟨3,87,297,3440,627597112,5,5⟩],
+  [⟨3,87,363,3440,739512996,5,5⟩],
+  [⟨3,87,429,3440,858181275,5,5⟩],
+  [⟨4,87,495,3440,984260279,5,5⟩]]
 private theorem backup0g4_ok : scanChunk backup false 11 7 backup0g4 = true := by decide +kernel
 private def backup0g8 : List (List Window) := [
-  [⟨4,87,561,3440,1116985609,5,5⟩],
-  [⟨4,87,627,3440,1259344737,5,6⟩],
-  [⟨5,87,693,3440,1410527677,5,6⟩],
-  [⟨5,87,759,3440,1570851302,5,7⟩]]
+  [⟨4,87,561,3440,1118308528,5,5⟩],
+  [⟨4,87,627,3440,1260794281,5,6⟩],
+  [⟨5,87,693,3440,1412105408,5,6⟩],
+  [⟨5,87,759,3440,1572559213,5,7⟩]]
 private theorem backup0g8_ok : scanChunk backup false 15 11 backup0g8 = true := by decide +kernel
 private def backup0g12 : List (List Window) := [
-  [⟨5,87,825,3440,1740571319,5,8⟩],
-  [⟨6,87,891,3440,1919890940,5,8⟩],
-  [⟨6,87,957,3440,2108968642,5,9⟩],
-  [⟨6,87,1023,3440,2307924995,5,10⟩]]
+  [⟨5,87,825,3440,1742411819,5,8⟩],
+  [⟨6,87,891,3440,1921866823,5,8⟩],
+  [⟨6,87,957,3440,2111083059,5,9⟩],
+  [⟨6,87,1023,3440,2310181414,5,10⟩]]
 private theorem backup0g12_ok : scanChunk backup false 19 15 backup0g12 = true := by decide +kernel
 private def backup0g16 : List (List Window) := [
-  [⟨7,87,1089,3440,2516848546,5,10⟩],
-  [⟨7,87,1155,3440,2735800839,5,11⟩],
-  [⟨7,87,1221,3440,2964820660,5,12⟩],
-  [⟨8,87,1287,3440,3203927586,5,12⟩]]
+  [⟨7,87,1089,3440,2519250721,5,10⟩],
+  [⟨7,87,1155,3440,2738352776,5,11⟩],
+  [⟨7,87,1221,3440,2967526580,5,12⟩],
+  [⟨8,87,1287,3440,3206791899,5,12⟩]]
 private theorem backup0g16_ok : scanChunk backup false 23 19 backup0g16 = true := by decide +kernel
 private def backup0g20 : List (List Window) := [
-  [⟨8,87,1353,3440,3453124954,5,12⟩],
-  [⟨8,87,1419,3440,3712402329,5,12⟩],
-  [⟨9,87,1485,3440,3981737551,5,12⟩],
-  [⟨9,87,1551,3440,4261098427,6,12⟩]]
+  [⟨8,87,1353,3440,3456152231,5,12⟩],
+  [⟨8,87,1419,3440,3715597279,5,12⟩],
+  [⟨9,87,1485,3440,3985104993,5,12⟩],
+  [⟨9,87,1551,3440,4264643277,6,12⟩]]
 private theorem backup0g20_ok : scanChunk backup false 27 23 backup0g20 = true := by decide +kernel
 private def backup0g24 : List (List Window) := [
-  [⟨9,87,1617,3440,4550444139,6,12⟩],
-  [⟨10,87,1683,3440,4849726403,6,12⟩],
-  [⟨10,87,1749,3440,5158890435,7,12⟩],
-  [⟨10,87,1815,3440,5477875749,7,12⟩]]
+  [⟨9,87,1617,3440,4554171387,6,12⟩],
+  [⟨10,87,1683,3440,4853641102,6,12⟩],
+  [⟨10,87,1749,3440,5162997685,7,12⟩],
+  [⟨10,87,1815,3440,5482180683,7,12⟩]]
 private theorem backup0g24_ok : scanChunk backup false 31 27 backup0g24 = true := by decide +kernel
 private def backup0g28 : List (List Window) := [
-  [⟨11,87,1881,3440,5806616818,8,12⟩],
-  [⟨11,87,1947,3440,6145043627,8,12⟩],
-  [⟨11,87,2013,3440,6493082131,8,12⟩]]
+  [⟨11,87,1881,3440,5811124596,8,12⟩],
+  [⟨11,87,1947,3440,6149759423,8,12⟩],
+  [⟨11,87,2013,3440,6498011124,8,12⟩]]
 private theorem backup0g28_ok : scanChunk backup false 34 31 backup0g28 = true := by decide +kernel
 def backup0 : List (List Window) := (backup0g0++(backup0g4++(backup0g8++(backup0g12++(backup0g16++(backup0g20++(backup0g24++(backup0g28++[]))))))))
 private def backup1g0 : List (List Window) := [
@@ -958,50 +958,50 @@ theorem scan_backup : scans backup backup0 backup1 = true := by
   rw [scans,Bool.and_eq_true,Bool.and_eq_true]
   exact ⟨⟨by decide +kernel,(scanJoin backup0g0_ok (scanJoin backup0g4_ok (scanJoin backup0g8_ok (scanJoin backup0g12_ok (scanJoin backup0g16_ok (scanJoin backup0g20_ok (scanJoin backup0g24_ok (scanJoin backup0g28_ok (by decide +kernel)))))))))⟩,(scanJoin backup1g0_ok (scanJoin backup1g4_ok (scanJoin backup1g8_ok (scanJoin backup1g12_ok (by decide +kernel)))))⟩
 private def corner0g0 : List (List Window) := [
-  [⟨1,10,33,360,67785612,5,1⟩,⟨11,80,400,3160,166271848,5,5⟩],
-  [⟨2,80,99,3160,280904173,5,5⟩],
-  [⟨2,80,165,3160,365310129,5,5⟩],
-  [⟨2,80,231,3160,453661507,5,5⟩]]
+  [⟨1,10,33,360,68169894,5,1⟩,⟨11,80,400,3160,167211204,5,5⟩],
+  [⟨2,80,99,3160,282468806,5,5⟩],
+  [⟨2,80,165,3160,367300247,5,5⟩],
+  [⟨2,80,231,3160,456061311,5,5⟩]]
 private theorem corner0g0_ok : scanChunk corner false 7 3 corner0g0 = true := by decide +kernel
 private def corner0g4 : List (List Window) := [
-  [⟨3,80,297,3160,546928759,5,5⟩],
-  [⟨3,80,363,3160,645940455,5,5⟩],
-  [⟨3,80,429,3160,751403760,5,5⟩],
-  [⟨4,80,495,3160,863916083,5,5⟩]]
+  [⟨3,80,297,3160,549720454,5,5⟩],
+  [⟨3,80,363,3160,649105080,5,5⟩],
+  [⟨3,80,429,3160,754922045,5,5⟩],
+  [⟨4,80,495,3160,867769183,5,5⟩]]
 private theorem corner0g4_ok : scanChunk corner false 11 7 corner0g4 = true := by decide +kernel
 private def corner0g8 : List (List Window) := [
-  [⟨4,80,561,3160,983975634,5,6⟩],
-  [⟨4,80,627,3160,1111992271,5,6⟩],
-  [⟨5,80,693,3160,1248298447,5,7⟩],
-  [⟨5,80,759,3160,1393159804,5,7⟩]]
+  [⟨4,80,561,3160,988145702,5,6⟩],
+  [⟨4,80,627,3160,1116462851,5,6⟩],
+  [⟨5,80,693,3160,1253054717,5,7⟩],
+  [⟨5,80,759,3160,1398188682,5,7⟩]]
 private theorem corner0g8_ok : scanChunk corner false 15 11 corner0g8 = true := by decide +kernel
 private def corner0g12 : List (List Window) := [
-  [⟨5,80,825,3160,1546784986,5,8⟩],
-  [⟨6,80,891,3160,1709334458,5,9⟩],
-  [⟨6,80,957,3160,1880928217,5,9⟩],
-  [⟨6,80,1023,3160,2061652413,5,10⟩]]
+  [⟨5,80,825,3160,1552075143,5,8⟩],
+  [⟨6,80,891,3160,1714876268,5,9⟩],
+  [⟨6,80,957,3160,1886713656,5,9⟩],
+  [⟨6,80,1023,3160,2067674935,5,10⟩]]
 private theorem corner0g12_ok : scanChunk corner false 19 15 corner0g12 = true := by decide +kernel
 private def corner0g16 : List (List Window) := [
-  [⟨7,80,1089,3160,2251564935,5,11⟩],
-  [⟨7,80,1155,3160,2450700094,5,12⟩],
-  [⟨7,80,1221,3160,2659072499,5,12⟩],
-  [⟨8,80,1287,3160,2876680260,5,12⟩]]
+  [⟨7,80,1089,3160,2257819341,5,11⟩],
+  [⟨7,80,1155,3160,2457182391,5,12⟩],
+  [⟨7,80,1221,3160,2665779773,5,12⟩],
+  [⟨8,80,1287,3160,2883610545,5,12⟩]]
 private theorem corner0g16_ok : scanChunk corner false 23 19 corner0g16 = true := by decide +kernel
 private def corner0g20 : List (List Window) := [
-  [⟨8,80,1353,3160,3103507612,5,12⟩],
-  [⟨8,80,1419,3160,3339527073,5,12⟩],
-  [⟨9,80,1485,3160,3584701208,6,12⟩],
-  [⟨9,80,1551,3160,3838984072,6,12⟩]]
+  [⟨8,80,1353,3160,3110659780,5,12⟩],
+  [⟨8,80,1419,3160,3346900732,5,12⟩],
+  [⟨9,80,1485,3160,3592296605,6,12⟩],
+  [⟨9,80,1551,3160,3846802013,6,12⟩]]
 private theorem corner0g20_ok : scanChunk corner false 27 23 corner0g20 = true := by decide +kernel
 private def corner0g24 : List (List Window) := [
-  [⟨9,80,1617,3160,4102322390,6,12⟩],
-  [⟨10,80,1683,3160,4374656527,7,12⟩],
-  [⟨10,80,1749,3160,4655921276,7,12⟩],
-  [⟨10,80,1815,3160,4946046512,8,12⟩]]
+  [⟨9,80,1617,3160,4110364164,6,12⟩],
+  [⟨10,80,1683,3160,4382923844,7,12⟩],
+  [⟨10,80,1749,3160,4664416211,7,12⟩],
+  [⟨10,80,1815,3160,4954771455,8,12⟩]]
 private theorem corner0g24_ok : scanChunk corner false 31 27 corner0g24 = true := by decide +kernel
 private def corner0g28 : List (List Window) := [
-  [⟨11,80,1881,3160,5244957727,8,12⟩],
-  [⟨11,80,1947,3160,5552576463,9,12⟩]]
+  [⟨11,80,1881,3160,5253915335,8,12⟩],
+  [⟨11,80,1947,3160,5561769629,9,12⟩]]
 private theorem corner0g28_ok : scanChunk corner false 33 31 corner0g28 = true := by decide +kernel
 def corner0 : List (List Window) := (corner0g0++(corner0g4++(corner0g8++(corner0g12++(corner0g16++(corner0g20++(corner0g24++(corner0g28++[]))))))))
 private def corner1g0 : List (List Window) := [
@@ -1040,6 +1040,6 @@ theorem complete : Complete := by
   · exact verify_trial projection_checked hw scan_backup
   · exact verify_trial projection_checked hw scan_corner
 
-end Scalar7106.Tests
+end Scalar7107.Tests
 end
 end

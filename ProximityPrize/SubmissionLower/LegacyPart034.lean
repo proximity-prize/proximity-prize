@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart033
 import Mathlib.RingTheory.Finiteness.Basic
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 
 section

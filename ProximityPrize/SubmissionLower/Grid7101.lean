@@ -26,7 +26,7 @@ open scoped Polynomial Classical
 local instance (priority := high) : DecidableEq I := Classical.typeDecidableEq _
 variable {r : I → K} {g : Decoders} {t u : Finset K} {d : ℕ} {S : Finset I}
 def Present (r : I → K) (g : Decoders) (t : Finset K) (S : Finset I) : Prop :=
-  ∀ z ∈ t, 178411 ≤ (S ∩ marks r (g z)).card
+  ∀ z ∈ t, 178402 ≤ (S ∩ marks r (g z)).card
 section
 open Sail
 attribute [local irreducible] Trim.width Trim.count Trim.supply
@@ -35,8 +35,8 @@ section
 open Screen (OnCurve sees readErrors baseF shift_inj shift_ne)
 open Koala73.Window (errors spanCost span_le)
 variable {J : Type} {x : K → J → Generic} {B : Screen.Forms J} {G : ℕ → Screen.Forms J}
-def level (d : ℕ) := (178411-d)*(178411-d)
-def price (e m n : ℕ) := 178411*(e*m + spanCost e*n)
+def level (d : ℕ) := (178402-d)*(178402-d)
+def price (e m n : ℕ) := 178402*(e*m + spanCost e*n)
 def priced (d e m n : ℕ) := price e m n + level d*(m+n)
 theorem error_eq (h : OnCurve x g u B G d) {z : K} (hz : z ∈ sees x B u)
     (hd : (g z).natDegree ≤ d) :
@@ -47,8 +47,8 @@ theorem error_eq (h : OnCurve x g u B G d) {z : K} (hz : z ∈ sees x B u)
     Screen.value h hu hd,mul_ne_zero_iff,pow_ne_zero _ hb,ne_eq,(map_eq_zero_iff _ baseF.injective),
     sub_eq_zero,not_false_eq_true]
 theorem separate (hg : Packet r g t d) {y z : K} (hz : z ∈ t) (hy : y ∈ t)
-    (hne : g z ≠ g y) {H : Finset I} (hs : H ⊆ S ∩ marks r (g y)) (hc : H.card = 178411) :
-    178411-d ≤ (H ∩ (S \ marks r (g z))).card := by
+    (hne : g z ≠ g y) {H : Finset I} (hs : H ⊆ S ∩ marks r (g y)) (hc : H.card = 178402) :
+    178402-d ≤ (H ∩ (S \ marks r (g z))).card := by
   have hp : (H ∩ marks r (g z)).card ≤ (g z - g y).natDegree := by
     apply Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero (sub_ne_zero.mpr hne)
       P1.node.injective.injOn
@@ -65,7 +65,7 @@ theorem separate (hg : Packet r g t d) {y z : K} (hz : z ∈ t) (hy : y ∈ t)
   omega
 theorem active (hg : Packet r g t d) (hp : Present r g t S) (hd : d ≤ 136304) (hs : u ⊆ t)
     (h : OnCurve x g u B G d) (hn : (sees x B u).Nonempty) :
-    ∃ e, e+178411 ≤ S.card ∧ ∃ z ∈ sees x B u, ∃ q : Screen.Forms J, eval (x z) q ≠ 0 ∧
+    ∃ e, e+178402 ≤ S.card ∧ ∃ z ∈ sees x B u, ∃ q : Screen.Forms J, eval (x z) q ≠ 0 ∧
       (∀ (w : J → ℕ) m n, WeightCap w n B → (∀ l ≤ d, WeightCap w (m+l*n) (G l)) →
         WeightCap w (price e m n) q) ∧
       ∀ y ∈ sees x B u, g y ≠ g z → q ∈ thick (x y) (level d) := by
@@ -75,10 +75,10 @@ theorem active (hg : Packet r g t d) (hp : Present r g t S) (hd : d ≤ 136304) 
     fun y hy => error_eq h hy (hg.degree y (ht y hy))
   have hmass := hp _ (ht _ hz)
   obtain ⟨H,hH,hc⟩ := exists_subset_card_eq hmass
-  have he : (S \ marks r (g z)).card + 178411 ≤ S.card := by
+  have he : (S \ marks r (g z)).card + 178402 ≤ S.card := by
     have := card_sdiff_add_card_inter S (marks r (g z))
     omega
-  have hcount : (S \ marks r (g z)).card + d + (178411-d) ≤ S.card := by omega
+  have hcount : (S \ marks r (g z)).card + d + (178402-d) ≤ S.card := by omega
   have hsep : Disjoint H (errors S (readErrors d r B G) (x z)) := by
     rw [hh _ hz]
     exact disjoint_left.mpr fun _ hi hj => (mem_sdiff.mp hj).2 (mem_inter.mp (hH hi)).2
@@ -86,7 +86,7 @@ theorem active (hg : Packet r g t d) (hp : Present r g t S) (hd : d ≤ 136304) 
     shift_inj (fun i _ => shift_ne i)
     (congrArg Finset.card (hh z hz) : (errors S (readErrors d r B G) (x z)).card =
       (S \ marks r (g z)).card)
-    (mem_filter.mp hz).2 (by decide : 0 < 178411) (Nat.sub_le 178411 d) hcount hc
+    (mem_filter.mp hz).2 (by decide : 0 < 178402) (Nat.sub_le 178402 d) hcount hc
     (hH.trans inter_subset_left) hsep
   refine ⟨_,he,z,hz,q,hq,hq',?_⟩
   intro y hy hne
@@ -102,7 +102,7 @@ theorem capture (hg : Packet r g t d) (hpres : Present r g t S) (hd : d ≤ 1363
     (j : J) (hx : ∀ z, x z j = toGeneric (g z))
     (P : Ideal (Screen.Forms J)) (hp : P.IsPrime)
     (hon : ∀ {q}, q ∈ P → ∀ {z}, z ∈ u → eval (x z) q = 0) :
-    ∃ e, e+178411 ≤ S.card ∧ ∃ q : Screen.Forms J, q ∉ P ∧ (∀ z ∈ u, q ∈ thick (x z) (level d)) ∧
+    ∃ e, e+178402 ≤ S.card ∧ ∃ q : Screen.Forms J, q ∉ P ∧ (∀ z ∈ u, q ∈ thick (x z) (level d)) ∧
       ∀ (w : J → ℕ) m n, w j ≤ m → WeightCap w n B →
       (∀ l ≤ d, WeightCap w (m+l*n) (G l)) → WeightCap w (priced d e m n) q := by
   obtain ⟨e,he,z,hz,q,hq,hw,hm⟩ := ChallisGrid7101.active hg hpres hd hs h hn
@@ -168,25 +168,25 @@ theorem load_cost : width 77 242 (count 77 185) = 18068114 := by
   have hh := charged (W:=77) (B:=242) (m:=185)
   rw [show tally 77 (debit 77 242 185) = 36136228 by decide +kernel] at hh
   omega
-theorem zero_degree : width 77 242 (supply (185*178411) 0) = 10529601203420 := by
-  have hh := earned (E:=185*178411) (d:=0) (by decide : 77 ≤ 242) (by decide)
-  rw [show tally 77 (credit 242 (185*178411) 0) = 21059202406840 by decide +kernel] at hh
+theorem zero_degree : width 77 242 (supply (185*178402) 0) = 10529070035120 := by
+  have hh := earned (E:=185*178402) (d:=0) (by decide : 77 ≤ 242) (by decide)
+  rw [show tally 77 (credit 242 (185*178402) 0) = 21058140070240 by decide +kernel] at hh
   omega
-theorem one_degree : width 77 242 (supply (185*178411) 1) = 10529556663600 := by
-  have hh := earned (E:=185*178411) (d:=1) (by decide : 77 ≤ 242) (by decide)
-  rw [show tally 77 (credit 242 (185*178411) 1) = 21059113327200 by decide +kernel] at hh
+theorem one_degree : width 77 242 (supply (185*178402) 1) = 10529025495300 := by
+  have hh := earned (E:=185*178402) (d:=1) (by decide : 77 ≤ 242) (by decide)
+  rw [show tally 77 (credit 242 (185*178402) 1) = 21058050990600 by decide +kernel] at hh
   omega
 theorem slope_cost (d : ℕ) :
-    10529601203420 ≤ width 77 242 (supply (185*178411) d) + d*44539820 := by
-  have hstep (i b c : ℕ) (hi : i+b+c ≤ 185*178411) :
-      supply (185*178411) 0 i b c + d*supply (185*178411) 1 i b c ≤
-        supply (185*178411) d i b c + d*supply (185*178411) 0 i b c := by
+    10529070035120 ≤ width 77 242 (supply (185*178402) d) + d*44539820 := by
+  have hstep (i b c : ℕ) (hi : i+b+c ≤ 185*178402) :
+      supply (185*178402) 0 i b c + d*supply (185*178402) 1 i b c ≤
+        supply (185*178402) d i b c + d*supply (185*178402) 0 i b c := by
     unfold supply
     rw [zero_mul,Nat.sub_zero,one_mul,Nat.mul_sub]
-    have := Nat.mul_le_mul_left d (by omega : i+b+c ≤ 185*178411+(b+2*c))
+    have := Nat.mul_le_mul_left d (by omega : i+b+c ≤ 185*178402+(b+2*c))
     omega
-  have hh : width 77 242 (supply (185*178411) 0) + d*width 77 242 (supply (185*178411) 1) ≤
-      width 77 242 (supply (185*178411) d) + d*width 77 242 (supply (185*178411) 0) := by
+  have hh : width 77 242 (supply (185*178402) 0) + d*width 77 242 (supply (185*178402) 1) ≤
+      width 77 242 (supply (185*178402) d) + d*width 77 242 (supply (185*178402) 0) := by
     simp only [width,mul_sum,← sum_add_distrib]
     apply sum_le_sum
     intro c hc
@@ -201,7 +201,7 @@ theorem slope_cost (d : ℕ) :
   rw [zero_degree,one_degree] at hh
   omega
 theorem site_price {n d : ℕ} (hd : d ≤ 135438) (hs : n+d ≤ 382938) :
-    n * width 77 242 (count 77 185) < width 77 242 (supply (185*178411) d) := by
+    n * width 77 242 (count 77 185) < width 77 242 (supply (185*178402) d) := by
   rw [load_cost]
   have := slope_cost d
   omega
@@ -228,7 +228,7 @@ theorem shortened (h : Packet r g t d) (hm : Present r g t S)
   let x : ↥S → K := fun i => P1.node i.val
   let y : ↥S → K := fun i => r i.val
   have hx : Function.Injective x := fun i j h => Subtype.ext (P1.node.injective h)
-  obtain ⟨p,hp,hc,hv⟩ := Trim.equation (m:=185) (n:=178411) (d:=d) (W:=77) (B:=242)
+  obtain ⟨p,hp,hc,hv⟩ := Trim.equation (m:=185) (n:=178402) (d:=d) (W:=77) (B:=242)
     x y hx (by omega) (by decide) (by decide)
     (by rw [Fintype.card_coe]; exact site_price hu hs)
   have hh := fee_simple hc
@@ -253,14 +253,14 @@ end
 section
 open Screen (OnCurve sees readErrors baseF shift_inj shift_ne)
 open Koala73.Window (errors spanCost span_le)
-theorem quote_ok {e : ℕ} (he : e+178411 ≤ S.card)
+theorem quote_ok {e : ℕ} (he : e+178402 ≤ S.card)
     (hd : 127607 ≤ d) (hu : d ≤ 135438) (hs : S.card+d ≤ 382938) :
     ChallisGrid7101.priced d e 18634 37268 < Sail.budget * ChallisGrid7101.level d := by
-  have hr : 3*(e+1) ≤ 5*(178411-d) := by omega
+  have hr : 3*(e+1) ≤ 5*(178402-d) := by omega
   have ht : 9*(e*e)+18*e+9 ≤ 25*ChallisGrid7101.level d := by
     calc
       _ = 3*(e+1)*(3*(e+1)) := by ring
-      _ ≤ 5*(178411-d)*(5*(178411-d)) := Nat.mul_le_mul hr hr
+      _ ≤ 5*(178402-d)*(5*(178402-d)) := Nat.mul_le_mul hr hr
       _ = 25*ChallisGrid7101.level d := by unfold ChallisGrid7101.level; ring
   have hh := span_le e
   have hp : 0 < ChallisGrid7101.level d := by

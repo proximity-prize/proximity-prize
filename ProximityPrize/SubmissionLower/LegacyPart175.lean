@@ -1,5 +1,7 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart174
+import ProximityPrize.SubmissionLower.LegacyPart168
+import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineDegree
+import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Algebra.MvPolynomial.Degrees
 import Mathlib.Algebra.TrivSqZeroExt.Basic

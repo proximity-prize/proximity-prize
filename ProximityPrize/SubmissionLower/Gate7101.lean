@@ -8,13 +8,13 @@ def ExcludeAt (budget lower upper : ℕ) : Prop :=
     {F : Decoders} {a : ℕ} {w : K},
     Chord r g t B V F a w →
     budget = t.card →
-    (∀ z ∈ t, 178411 ≤ (marks r (g z)).card) →
+    (∀ z ∈ t, 178402 ≤ (marks r (g z)).card) →
     a + lower ≤ B.natDegree →
     B.natDegree ≤ a + upper → False
 
-abbrev Exclude (lower upper : ℕ) := ExcludeAt 245950000000000000 lower upper
+abbrev Exclude (lower upper : ℕ) := ExcludeAt 245700000000000000 lower upper
 
-def Low : Prop := ExcludeAt 245600000000000000 1 935
-def High : Prop := Exclude 936 5331
+def Low : Prop := ExcludeAt 245700000000000000 1 930
+def High : Prop := Exclude 931 5349
 end GoalPacket7101
 end GateDefinitions

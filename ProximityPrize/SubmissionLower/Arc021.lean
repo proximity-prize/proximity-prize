@@ -131,11 +131,11 @@ theorem index_factor (hr : R ≠ 0) (h : H ∣ R) : index H ≤ index R := by
 structure Seed (f : Family) (y : K → Coord → E)
     (R : MvPolynomial Coord (Polynomial k)) : Prop where
   ne : R ≠ 0
-  degree : R.totalDegree ≤ 197
-  order : index R ≤ 84
-  height : altitude 132006 R < 146*178411
+  degree : R.totalDegree ≤ 198
+  order : index R ≤ 85
+  height : altitude 132001 R < 147*178402
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
-  count : 245600000000000000 = f.labels.card
+  count : 245700000000000000 = f.labels.card
 
 structure Atom (R H : MvPolynomial Coord (Polynomial k)) : Prop where
   prime : Prime H
@@ -154,16 +154,16 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 132006 H < 146*178411 :=
+theorem short_height (hr : Seed f y R) : altitude 132001 H < 147*178402 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (146*178411) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (147*178402) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
-theorem degree (hr : Seed f y R) : H.totalDegree ≤ 197 :=
+theorem degree (hr : Seed f y R) : H.totalDegree ≤ 198 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
-theorem bound (hr : Seed f y R) : index H ≤ 84 :=
+theorem bound (hr : Seed f y R) : index H ≤ 85 :=
   (index_factor hr.ne h.divides).trans hr.order
 
 theorem short (hr : Seed f y R) : ShortEq k (toE H) :=
@@ -1044,7 +1044,7 @@ theorem primary_cost : Contact.cost 7619 3284 3284 5684 = 9479105921458166 := by
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 30000 in
-theorem reserve_cost : Contact.cost 146600 63000 63000 109325 = 24705084409796949815223 := by
+theorem reserve_cost : Contact.cost 144500 63000 63000 107530 = 23712371000258606425945 := by
   rewrite [cost_fast (by decide)]
   decide +kernel
 

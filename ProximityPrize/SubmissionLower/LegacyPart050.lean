@@ -1,9 +1,10 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.LegacyPart048
 import ProximityPrize.SubmissionLower.LegacyPart049
 import Mathlib.FieldTheory.IntermediateField.Basic
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

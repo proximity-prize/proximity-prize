@@ -1,5 +1,13 @@
-import ProximityPrize.SubmissionLower.LegacyPart214
+import ProximityPrize.SubmissionLower.LegacyPart103
+import ProximityPrize.SubmissionLower.LegacyPart135
 import ArkLib.Data.CodingTheory.HiddenDerivative.NormalizedSubstitution
+import ArkLib.Data.Polynomial.ResultantSpecialization
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.LinearAlgebra.Dimension.Finite
+import Mathlib.LinearAlgebra.FreeModule.Basic
+import Mathlib.RingTheory.EuclideanDomain
+import Mathlib.Tactic.Linarith
 
 /- The order-three pivot is shared by both interpolation problems. -/
 set_option linter.unusedSectionVars false

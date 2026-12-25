@@ -47,7 +47,8 @@ theorem sources : Contact.TwoSurpluses := by
   constructor
   · rewrite [primary_cost,linear_fast (by decide) (by decide)]
     decide +kernel
-  rewrite [reserve_cost,linear_fast (by decide) (by decide)]
+  rewrite [reserve_cost,linear_fast (by decide) (by decide),
+    linear_fast (by decide) (by decide),linear_fast (by decide) (by decide)]
   decide +kernel
 
 end Aster71.Biv

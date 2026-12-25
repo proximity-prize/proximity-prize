@@ -161,21 +161,6 @@ theorem coefficient_le {a b c d : ℚ} (h : ∀ n : ℕ,c+n*a ≤ n*b+d) : a≤b
   rw [div_lt_iff₀ (sub_pos.mpr hr)] at hn
   linarith only [h n,hn]
 
-theorem Setting.amount (hb : Setting B₀ H φ b₀ u₀ l₀ I₀ j₀ v₀ A₀ C₀)
-    (hp : Asymptotic φ B₀.S B₀.T a b S) (hm : x∈S) (hx : x≠0)
-    (hs : I₁⊆I₀) (hv : ∀ z∈I₁,Holds (v₀ z) x τ) :
-    (I₁.card:ℚ)*τ ≤ A₀/720 * charge B₀ l₀ b₀ u₀ a b := by
-  obtain ⟨y,c,hy,hp⟩ := hp
-  refine coefficient_le (c:=∑ z∈I₁,(v₀ z).val y) (d:=A₀/720 * charge B₀ l₀ b₀ u₀ c c) ?_
-  intro n
-  have hn := mul_ne_zero hy (pow_ne_zero n hx)
-  have hu := hb.order_bound (hp n _ (Submodule.pow_mem_pow _ hm n)) hn hs
-  rw [charge_add,charge_mul] at hu
-  have hv' : (∑ z∈I₁,((v₀ z).val y+n*τ)) ≤ ∑ z∈I₁,(v₀ z).val (y*x^n) :=
-    Finset.sum_le_sum fun z hz => ((Holds.self _ _).mul ((hv z hz).pow n)) hn
-  rw [sum_add_distrib,sum_const,nsmul_eq_mul] at hv'
-  linarith only [hu,hv']
-
 end Aster71.Deck
 end
 end
@@ -283,58 +268,6 @@ def ticket (B₀ : Box Coord) (l₀ b₀ u₀ : ℕ) (A₀ : ℚ) (a b : ℕ) :=
 
 def toll (l k : ℕ) (μ τ M N : ℚ) :=
   (l:ℚ)+2*l*M/(μ*τ*(τ-k))+(2*l*M+(k+1:ℚ)*l*N)/(k+1:ℚ)^2
-
-theorem split_card {P Q R : J → Prop} {L M N : ℚ} (hi : ∀ z∈I₀,P z ∨ Q z ∨ R z)
-    (hp : ∀ I⊆I₀,(∀ z∈I,P z) → (I.card:ℚ)≤L)
-    (hq : ∀ I⊆I₀,(∀ z∈I,Q z) → (I.card:ℚ)≤M)
-    (hr : ∀ I⊆I₀,(∀ z∈I,R z) → (I.card:ℚ)≤N) :
-    (I₀.card:ℚ) ≤ L+M+N := by
-  let I := I₀.filter fun z => ¬ P z
-  have hs : I⊆I₀ := filter_subset ..
-  have hx := hp _ (I₀.filter_subset P) (fun z hz => (mem_filter.mp hz).2)
-  have hy := hq _ ((I.filter_subset Q).trans hs) (fun z hz => (mem_filter.mp hz).2)
-  have hz := hr _ ((I.filter_subset (fun z => ¬ Q z)).trans hs) (fun z hz => by
-    obtain ⟨hi',hq'⟩ := mem_filter.mp hz
-    obtain ⟨hi'',hp'⟩ := mem_filter.mp hi'
-    exact ((hi z hi'').resolve_left hp').resolve_left hq')
-  have hu : ((I₀.filter P).card:ℚ)+I.card=I₀.card :=
-    by exact_mod_cast card_filter_add_card_filter_not (s:=I₀) P
-  have hv : ((I.filter Q).card:ℚ)+(I.filter (fun z => ¬ Q z)).card=I.card :=
-    by exact_mod_cast card_filter_add_card_filter_not (s:=I) Q
-  linarith only [hx,hy,hz,hu,hv]
-
-theorem Setting.pairs [CharP Φ 2130706433]
-    (hb : Setting B₀ H φ b₀ u₀ l₀ I₀ j₀ v₀ A₀ C₀)
-    (hφ : Fractions φ.toRingHom) (hh : h≠0) (hl : h.natDegree≤l) (hd : l<2130706433)
-    (hμ : 0<μ) (hk : (k:ℚ)<τ)
-    (hp : cloud E h≤sheet φ B₀.S B₀.T a b)
-    (hg : ∀ n,cloud E (turn δ n h)≤sheet φ B₀.S B₀.T (a+n*s) (b+n*t))
-    (hi : Function.Injective ζ)
-    (hv : ∀ z∈I₀,h.eval (algebraMap E Φ (ζ z))=0 ∨
-       Holds (v₀ z) (collision h l) (μ*τ*(τ-k)) ∨
-       Holds (v₀ z) (moving δ h l (k+1)) ((k+1:ℚ)^2)) :
-    (I₀.card:ℚ) ≤ toll l k μ τ (ticket B₀ l₀ b₀ u₀ A₀ a b) (ticket B₀ l₀ b₀ u₀ A₀ s t) := by
-  refine split_card hv ?_ ?_ ?_
-  · intro I _ he
-    have hf := (algebraMap E Φ).injective.comp hi
-    exact Nat.cast_le.mpr ((Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero
-      hh hf.injOn he).trans hl)
-  · intro I hI he
-    have ht := lt_of_le_of_lt (Nat.cast_nonneg k) hk
-    rw [le_div_iff₀ (mul_pos (mul_pos hμ ht) (sub_pos.mpr hk))]
-    have hu := hb.amount ((asymptotic_spread hφ hh hp).pow (2*l)) (collision_space E hh hl)
-      (collision_ne hh (hl.trans_lt hd) l) hI he
-    rw [charge_mul,Nat.cast_mul,Nat.cast_ofNat] at hu
-    unfold ticket
-    linarith only [hu]
-  intro I hI he
-  rw [le_div_iff₀ (by positivity)]
-  have hu := hb.amount (moving_cost hφ hh hl (k+1) hp hg) (moving_space E hh δ l (k+1))
-    (moving_ne hh (hl.trans_lt hd) hl δ (k+1)) hI he
-  rw [charge_add,charge_mul,charge_mul] at hu
-  push_cast at hu
-  unfold ticket
-  linarith only [hu]
 
 end Aster71.Deck
 end
@@ -507,30 +440,6 @@ theorem has_setting (hp : Banner.principal φ H) (hf : Fractions φ.toRingHom)
   haveI : Nonempty (Scale Φ) := ⟨(ho z hz).choose⟩
   choose! v₀ hv using ho
   exact ⟨v₀,hl,hm,hc,ker_span hp,hv⟩
-
-theorem Setting.bound [CharP Φ 2130706433]
-    (hb : Setting B₀ H φ b₀ u₀ l₀ I₀ j₀ v₀ A₀ C₀)
-    (hf : Fractions φ.toRingHom) (hd : Follows φ H d₀ δ)
-    (hi : Function.Injective ζ) (hz : ∀ z,d₀ (ζ z)=0)
-    (ha : ∀ z∈I₀,Aligned d₀ (j₀ z) 3) (hs : b₀-1≤s) (ht : u₀-3+1≤t)
-    (hh : h≠0) (hp : h∈Banner.roof φ l a b n) (hl : l<2130706433)
-    (hμ : 0<μ) (hk : (k:ℚ)<τ) (hτ : τ≤l)
-    (hguard : Guarded E δ h k)
-    (hslant : ∀ z∈I₀,slanted φ (j₀ z) μ τ (algebraMap E Φ (ζ z)) h) :
-    (I₀.card:ℚ) ≤ toll l k μ τ (ticket B₀ l₀ b₀ u₀ A₀ a b) (ticket B₀ l₀ b₀ u₀ A₀ s t) := by
-  have hcap := main_cap hb.scene.standard hp
-  have hlen := (Banner.mem_palette.mp hp).1
-  refine hb.pairs hf hh hlen hl hμ hk hcap
-    (hd.growth hb.scene.standard hb.model.law hs ht hcap) hi ?_
-  intro z hZ
-  apply or_iff_not_imp_left.mpr
-  intro he
-  have hv := hb.points z hZ
-  have hh₀ := hb.scene.orders z hZ
-  rw [thick_one,aeval_eq_eval] at hh₀
-  exact hv.choice (hv.steady hf hd (shift_site (ha z hZ) hh₀)) (hd.constant (hz z))
-    (hv.constant _) (isAlgebraic_algebraMap _) hμ hh (hv.roof hh hp) hlen he hguard hk.le hτ
-    (hslant z hZ)
 
 end Aster71.Deck
 end
@@ -1235,14 +1144,6 @@ theorem tensor_reverse {I J : Type} [Fintype I] [Fintype J] {u : I → Φ} {v : 
     LinearIndependent K (fun ij : J×I => v ij.1*u ij.2) := by
   simpa only [Function.comp_def,Prod.fst_swap,Prod.snd_swap,mul_comm]
     using (tensor hu hv hm).comp Prod.swap (Equiv.prodComm J I).injective
-
-theorem Cut.simple (hc : Cut φ ι w₁ q) (hφ : Fractions φ.toRingHom)
-    (hz : Ribbon φ w₁ z m t) (ht : Transcendental (base φ ι) z) :
-    m*(w₁ ι*w₁ 3) ≤ q*t := by
-  have he := hc.width_bound hφ hz (l:=1) (u:=fun _ => 1) (fun r => by
-    simp only [one_mul]
-    exact (trans_powers ht r).comp Prod.snd (fun i j hij => Prod.ext (Subsingleton.elim _ _) hij))
-  rwa [one_mul] at he
 
 end Aster71.Plane
 end

@@ -1,0 +1,81 @@
+import ProximityPrize.SubmissionLower.RowSeries
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 46000000
+set_option maxRecDepth 32000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell
+open Finset
+open scoped Classical
+
+theorem leadDouble13_3 : PageD 13 6 43820 17500 2800 7578 3 269493 505 50083532295022130777 := by
+  refine pageGroupedD (i:=457) (x:=3467966) (xs:=[
+    ⟨473,3468231⟩,
+    ⟨520,3471920⟩,
+    ⟨598,3485399⟩,
+    ⟨708,3514980⟩,
+    ⟨849,3564353⟩,
+    ⟨1021,3635471⟩,
+    ⟨1224,3729344⟩,
+    ⟨1459,3847227⟩,
+    ⟨1725,3989449⟩,
+    ⟨2023,4157529⟩,
+    ⟨2351,4351436⟩,
+    ⟨2711,4573561⟩,
+    ⟨3102,4824570⟩,
+    ⟨3525,5106355⟩,
+    ⟨3979,5419404⟩,
+    ⟨4464,5764689⟩,
+    ⟨4980,6143008⟩,
+    ⟨5528,6555728⟩,
+    ⟨6107,7002538⟩,
+    ⟨6718,7484464⟩,
+    ⟨7359,8000006⟩,
+    ⟨8032,8550718⟩,
+    ⟨8736,9135649⟩,
+    ⟨9472,9755419⟩,
+    ⟨10239,10408925⟩,
+    ⟨11037,11095860⟩,
+    ⟨11866,11815905⟩,
+    ⟨12727,12607575⟩,
+    ⟨13619,13436932⟩,
+    ⟨14543,14296073⟩,
+    ⟨15497,15183135⟩,
+    ⟨16483,16099975⟩,
+    ⟨17500,17045660⟩]) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide)
+
+theorem fundDouble13_3At0 : CoverageD 13 6 43820 17500 2800 7578 3 269493 505 50083532295022130777 1703923 2237906 :=
+  agreeD (xs:=[
+    ⟨39216,667,1830562,74188301790859387⟩,
+    ⟨39523,655,1948404,76184814152741049⟩,
+    ⟨39671,637,2046094,77831189248461806⟩,
+    ⟨40038,639,2141855,79489859034366762⟩,
+    ⟨40152,621,2237905,81101992821202231⟩]) leadDouble13_3 (by decide +kernel)
+
+theorem fundDouble13_3At5 : CoverageD 13 6 43820 17500 2800 7578 3 269493 505 50083532295022130777 2237906 2706336 :=
+  agreeD (xs:=[
+    ⟨40501,623,2330360,82706396775374768⟩,
+    ⟨40600,606,2426048,84311569314382873⟩,
+    ⟨40941,608,2517818,85906017445855051⟩,
+    ⟨41032,592,2614407,87525095853049133⟩,
+    ⟨41353,593,2706335,89122689891872648⟩]) leadDouble13_3 (by decide +kernel)
+
+theorem fundDouble13_3At10 : CoverageD 13 6 43820 17500 2800 7578 3 269493 505 50083532295022130777 2706336 3193959 :=
+  agreeD (xs:=[
+    ⟨41454,579,2803869,90759279445214614⟩,
+    ⟨41513,564,2898195,92357164062894476⟩,
+    ⟨41860,566,2996986,94055182675883871⟩,
+    ⟨41923,552,3094381,95703603464674033⟩,
+    ⟨42268,554,3193958,97420002106105287⟩]) leadDouble13_3 (by decide +kernel)
+
+theorem fundDouble13_3At15 : CoverageD 13 6 43820 17500 2800 7578 3 269493 505 50083532295022130777 3193959 3389639 :=
+  agreeD (xs:=[
+    ⟨42318,540,3294324,99113047242047702⟩,
+    ⟨42646,542,3389638,100765030231530205⟩]) leadDouble13_3 (by decide +kernel)
+
+theorem sailDouble13_3 : PlanD 13 6 3 :=
+  assembleD leadDouble13_3 (CoverageD.join (CoverageD.join fundDouble13_3At0 fundDouble13_3At5) (CoverageD.join fundDouble13_3At10 fundDouble13_3At15))
+
+end Aster71.Swell
+end

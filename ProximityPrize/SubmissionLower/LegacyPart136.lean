@@ -1,6 +1,7 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart135
-import ProximityPrize.SubmissionLower.LegacyPart111
+import ProximityPrize.SubmissionLower.LegacyPart030
+import ProximityPrize.SubmissionLower.LegacyPart114
+import Mathlib.RingTheory.Valuation.LocalSubring
 import ArkLib.Data.Finset.PairwiseIntersection
 import Mathlib.Algebra.AffineMonoid.Basic
 import Mathlib.Algebra.Order.Monoid.Prod
@@ -27,7 +28,7 @@ import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
 import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

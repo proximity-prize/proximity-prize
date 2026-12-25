@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart043
 import Mathlib.Algebra.CharP.Lemmas
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

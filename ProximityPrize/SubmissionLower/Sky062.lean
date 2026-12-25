@@ -89,7 +89,7 @@ theorem Fast.site (hf : Fast N C p P) (q : Weigh N G C) (hs : ScaleEq G C E)
   exact (hf.early.minCut sd).2 J hj hJ he
 theorem Survey.early_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hp : ∀ P ∈ I₀, Fast N C p P) :
-    (∑ P ∈ I₀, area5 P 3) ≤ 161833000 := by
+    (∑ P ∈ I₀, area5 P 3) ≤ 201523800 := by
   have hk := ss.five.total (L:=id) (z:=fun _ => stopAt) (k:=fun _ => 3)
     (q:=fun P => fiveCost 0 E P 3) (a:=minTime) (low:=fun _ => pairBottom 5)
     (minTime_pos.trans_le sd.minimum) (U:=I₀)
@@ -178,7 +178,7 @@ theorem jet_cost (hp : P.IsPrime) (h : ¬TwoLight P) (hd : dim P = dim (jetIdeal
   rw [area5,jetMass,←hd,←mul_div_assoc]
   exact div_le_div_of_nonneg_right hh (by positivity)
 theorem Fast.small (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Schedule p c E) :
-    area5 P 3 ≤ 161833000 := by
+    area5 P 3 ≤ 201523800 := by
   simpa using ss.early_total (I₀:={P}) sd (by simpa using hf)
 theorem Fast.axis_light (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hd : dim (jetIdeal P) = 3) : TwoLight P := by
@@ -623,7 +623,7 @@ theorem jetMass_floor (hp : P.IsPrime) :
   apply div_le_div_of_nonneg_right _ (by positivity)
   push_cast at he
   exact (le_mul_of_one_le_right (by positivity) h).trans he
-theorem segment_wide (hk : k ≤ 220000) (hs : i₀ = 3 ∨ i₀ = 4) : segment i₀ ^ k ≤ wideBox := by
+theorem segment_wide (hk : k ≤ 262360) (hs : i₀ = 3 ∨ i₀ = 4) : segment i₀ ^ k ≤ wideBox := by
   have hb (f : R) (a : Fin 2 → ℕ) (ha : ∀ i, a i ≤ limits i+1)
       (hf : f ∈ boxSpace slots Ω 0 0 a) : f ∈ wideBox := by
     obtain ⟨h₁,h₂,h₃⟩ := (box_mem slots).mp hf
@@ -634,7 +634,7 @@ theorem segment_wide (hk : k ≤ 220000) (hs : i₀ = 3 ∨ i₀ = 4) : segment 
     exact fun f hf => hb f _ (by intro i;fin_cases i <;> simp [limits];omega) hf
   rw [segment,← T_varied,T,seeds_pow]
   exact fun f hf => hb f _ (by intro i;fin_cases i <;> simp [limits];omega) hf
-theorem segment_mass_aux (hk : k ≤ 220000) (hs : i₀ = 3 ∨ i₀ = 4) (hd : dim P = d+1) :
+theorem segment_mass_aux (hk : k ≤ 262360) (hs : i₀ = 3 ∨ i₀ = 4) (hd : dim P = d+1) :
     (k:ℚ)*mixed P (segment i₀::List.replicate d «Y») ≤ deg P wideBox := by
   have h₁ := ProperList.replicate jet_good d
   have h₂ : Good (segment i₀) := varied_good _
@@ -699,7 +699,7 @@ theorem seed_price (hp : P.IsPrime) (he : dim P = dim (jetIdeal P)+1)
   have ha (i : Fin 5) (hs : i = 3 ∨ i = 4) (hd : dim (removeOne i P) = dim (jetIdeal P)+1) :
       Dual.B*(n:ℚ)*jetMass P ≤ area5 P (dim P) := by
     have hh := (mul_le_mul_of_nonneg_left (seed_deg hp he (he.trans hd.symm) hs hn)
-      (show (0:ℚ) ≤ (220000:ℕ) by norm_num)).trans (segment_mass_aux (by decide : 220000 ≤ 220000) hs he)
+      (show (0:ℚ) ≤ (262360:ℕ) by norm_num)).trans (segment_mass_aux (by decide : 262360 ≤ 262360) hs he)
     push_cast at hh
     unfold Dual.B jetMass area5
     rw [he,pow_succ]
@@ -712,8 +712,8 @@ theorem seed_price (hp : P.IsPrime) (he : dim P = dim (jetIdeal P)+1)
 /-- In dimension three there are two copies of the chosen segment in
 the linear part of the expansion with one fixed jet factor. -/
 private theorem twice_segment_aux (hu : Good U) (hv : Good V) (hd : dim P = 3)
-    (e : wideBox = «Y» * U^k * V^n) (hn : 220000 ≤ n) :
-    (440000:ℚ) * mixed P [V,«Y»,«Y»] ≤ deg P wideBox := by
+    (e : wideBox = «Y» * U^k * V^n) (hn : 262360 ≤ n) :
+    (524720:ℚ) * mixed P [V,«Y»,«Y»] ≤ deg P wideBox := by
   have hw : Good wideBox := padded_good ..
   have h₀ := mixed_mono (I:=P) (repeat_pair hw hw) hd.le jet_good hw jet_wide
   rw [deg,hd]
@@ -724,7 +724,7 @@ private theorem twice_segment_aux (hu : Good U) (hv : Good V) (hd : dim P = 3)
   have h₂ := mixed_nonneg (I:=P) ((repeat_pair jet_good hv).cons hv) hd.le
   have h₃ := mixed_nonneg (I:=P) ((repeat_pair jet_good hv).cons hu) hd.le
   have h₄ := mixed_nonneg (I:=P) ((repeat_pair jet_good hv).cons jet_good) hd.le
-  have h₅ : (440000:ℚ) ≤ 2*(n:ℚ) := by exact_mod_cast (show 440000 ≤ 2*n by omega)
+  have h₅ : (524720:ℚ) ≤ 2*(n:ℚ) := by exact_mod_cast (show 524720 ≤ 2*n by omega)
   have he := mixed_perm (I:=P) ((repeat_pair jet_good jet_good).cons hv) hd.le
     ((List.Perm.swap «Y» V [«Y»]).trans ((List.Perm.swap «Y» V []).cons «Y»))
   rw [he,mixed_plus (repeat_pair jet_good hv) hd.le jet_good hu]
@@ -732,11 +732,11 @@ private theorem twice_segment_aux (hu : Good U) (hv : Good V) (hd : dim P = 3)
     mul_nonneg (show 0 ≤ 2*(n:ℚ) by positivity) (mul_nonneg (Nat.cast_nonneg k) h₃),
     mul_le_mul_of_nonneg_right h₅ h₄]
 private theorem twice_segment (hs : i₀ = 3 ∨ i₀ = 4) (hd : dim P = 3) :
-    (440000:ℚ) * mixed P [segment i₀,«Y»,«Y»] ≤ deg P wideBox := by
+    (524720:ℚ) * mixed P [segment i₀,«Y»,«Y»] ≤ deg P wideBox := by
   rcases hs with rfl | rfl
   · rw [segment,← S_varied]
     exact twice_segment_aux T_good S_good hd
-      (show wideBox = «Y» * T^220000 * S^3040000 by rw [full_face,mul_right_comm]) (by decide)
+      (show wideBox = «Y» * T^262360 * S^3042400 by rw [full_face,mul_right_comm]) (by decide)
   rw [segment,← T_varied]
   exact twice_segment_aux S_good T_good hd full_face (by decide)
 theorem double_seed_price (hp : P.IsPrime) (hd : dim P = 3) (hj : dim (jetIdeal P) = 2)
@@ -747,7 +747,7 @@ theorem double_seed_price (hp : P.IsPrime) (hd : dim P = 3) (hj : dim (jetIdeal 
       2*Dual.B*(p7000:ℚ)*jetMass P ≤ area5 P 3 := by
     have hs' := seed_deg hp he (he.trans h.symm) hs (.inr ⟨rfl,hn⟩)
     rw [hj] at hs'
-    have h₁ := (mul_le_mul_of_nonneg_left hs' (show (0:ℚ) ≤ 440000 by norm_num)).trans
+    have h₁ := (mul_le_mul_of_nonneg_left hs' (show (0:ℚ) ≤ 524720 by norm_num)).trans
       (twice_segment hs hd)
     rw [Dual.B,jetMass,area5,hj]
     apply (le_div_iff₀ (by norm_num)).mpr
@@ -851,7 +851,7 @@ theorem Fast.advance_one (hf : Fast N C p P) (q : Weigh N G C) (hh : OneLight P)
 theorem Survey.fast_sum (ss : Survey N G C E p tab) (sd : Schedule p c E) (hb : 3+n ≤ 5)
     (hl : ∀ P ∈ I₀, Fast N C p P)
     (hp : ∀ P ∈ I₀, Nonempty (Probe N whole P 5 (normal5 n G C 3))) :
-    (∑ P ∈ I₀, area5 P 3) ≤ 2656/1000 * (house*Dual.E₁^(5-3-n)) / (minCut-stopAt) := by
+    (∑ P ∈ I₀, area5 P 3) ≤ 2623/1000 * (house*Dual.E₁^(5-3-n)) / (minCut-stopAt) := by
   have hh (i) (_hi : i ∈ I₀) := mul_nonneg (fiveCost_nn (b₁:=n) (d:=3) (P:=i) ss.scale.large)
     (sub_nonneg.mpr stop_lt.le)
   have hk := ss.five.fifth (L:=id) (U:=I₀) (b₀:=minCut) (x₀:=stopAt)
@@ -871,8 +871,8 @@ theorem Survey.fast_sum (ss : Survey N G C E p tab) (sd : Schedule p c E) (hb : 
       simp [fastStep,rise,min_eq_right ha.le];exact le_of_eq (by ring))
   have hu := (mul_le_mul_of_nonneg_right (sub_le_sub sd.minimum (le_refl minCut))
     (sum_nonneg hh)).trans hk
-  have hu' : (∑ i ∈ I₀, fiveCost n E i 3 * (minCut-stopAt)) ≤ 2656/1000 := by
-    have he : val 12757500 - minCut = 63002/1000000 := by
+  have hu' : (∑ i ∈ I₀, fiveCost n E i 3 * (minCut-stopAt)) ≤ 2623/1000 := by
+    have he : val 12771900 - minCut = 63802/1000000 := by
       norm_num [minCut,start,Dual.val,Dual.unit,Certificate.rat]
     rw [he] at hu
     linarith only [hu]
@@ -1138,7 +1138,7 @@ theorem edge_t (hd : dim P = d+1) :
   have hh := edge_low (jet_good.mul (S_good.pow _)) T_good full_face hd
   push_cast at hh
   exact hh
-theorem other_face : wideBox = «Y» * T^220000 * S^3040000 := by
+theorem other_face : wideBox = «Y» * T^262360 * S^3042400 := by
   rw [full_face,mul_right_comm]
 theorem edge_s (hd : dim P = d+1) :
     Dual.A * edgeCost S P d ≤ area5 P (d+1) := by
@@ -1220,11 +1220,11 @@ theorem edge_expand (hp : P.IsPrime) (hd : dim P = 3) (hs : Nonconstant P 3)
 theorem edge_three (hp : P.IsPrime) (hd : dim P = 3) (hs : Nonconstant P 3) :
     3*Dual.A * edgeCost S P 2 ≤ area5 P 3 ∧
     2*Dual.B*degreeG P ≤ edgeCost S P 2 := by
-  have hh := edge_expand hp hd hs (jet_good.mul (T_good.pow 220000)) 3040000
+  have hh := edge_expand hp hd hs (jet_good.mul (T_good.pow 262360)) 3042400
   rw [←other_face] at hh
   have hh' := hh.1
   have he := hh.2
-  have hw : mixed P [«Y»*T^220000,«Y»*T^220000,S] = mixed P [S,«Y»*T^220000,«Y»*T^220000] :=
+  have hw : mixed P [«Y»*T^262360,«Y»*T^262360,S] = mixed P [S,«Y»*T^262360,«Y»*T^262360] :=
     mixed_perm ((repeat_pair (jet_good.mul (T_good.pow _)) S_good).cons
       (jet_good.mul (T_good.pow _))) hd.le
       (((List.Perm.swap S _ []).cons _).trans (List.Perm.swap S _ [_]))

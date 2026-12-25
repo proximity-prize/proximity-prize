@@ -92,9 +92,9 @@ open BranchContactCore7000 MobileSystem7000 CoreMode0Hodge7000 CoreMode1Hodge701
 open Koala7014.IsolatedJet22J (IsolatedCurve22J_7014 lamMode1 Kcost134 scaled_max_le_Kcost134)
 lemma positive_different134 (keep : Keep)
     (M : Model) {Γ : Finset K} (F : Family M Γ)
-    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5331)
+    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5349)
     {L0 : Cap4} {C : Ideal Poly4}
-    (hC : IsolatedCurve22J_7014 178411 (131071 + M.overhead.toNat) L0 C)
+    (hC : IsolatedCurve22J_7014 178402 (131071 + M.overhead.toNat) L0 C)
     (hkeep : Admissible keep L0)
     (hG_pos : 0 < Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
       (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))))
@@ -109,12 +109,12 @@ lemma positive_different134 (keep : Keep)
       (evalFX hC p - algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
         (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet keep M F γ) p))) < 1) :
     let k_deg : ℕ := 131071 + M.overhead.toNat
-    let ε : ℚ := 1 - (1000 * (lamMode1 178411 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
+    let ε : ℚ := 1 - (1000 * (lamMode1 178402 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
     (Γ_C.card : ℚ) ≤ max (100 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) := by
   dsimp only
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode1 178411 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode1 178402 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
   have ha_pos_z : 1 ≤ Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) :=
     one_le_deg_poleDiv4Cap hC
   let a : ℕ := (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC)).toNat
@@ -134,15 +134,15 @@ lemma positive_different134 (keep : Keep)
       omega
   have hsL_match : ∀ (γ : K) (hγ : γ ∈ Γ_C),
       let S_γ : Finset (Fin (2 ^ 18)) := (F.mark γ (hΓ_sub hγ)).bad.support
-      178411 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
+      178402 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
     intro γ hγ
     refine ⟨(F.mark γ (hΓ_sub hγ)).bad.agreement, fun i hi => ?_⟩
     dsimp only [liftPoly, nodeL, wordL]
     rw [Polynomial.eval_map_apply, (F.mark γ (hΓ_sub hγ)).scalar_hits i hi]
-  have hkT : k_deg < 178411 := by dsimp only [k_deg]; omega
-  have hpos_gap : 0 < 2 ^ 18 + k_deg - 2 * 178411 := by dsimp only [k_deg]; omega
+  have hkT : k_deg < 178402 := by dsimp only [k_deg]; omega
+  have hpos_gap : 0 < 2 ^ 18 + k_deg - 2 * 178402 := by dsimp only [k_deg]; omega
   obtain ⟨B, hBranchA | hBranchB⟩ :=
-    shifted_basis_dichotomy (n := 2 ^ 18) (k := k_deg) (T := 178411) hnode_inj wordL hkT hpos_gap
+    shifted_basis_dichotomy (n := 2 ^ 18) (k := k_deg) (T := 178402) hnode_inj wordL hkT hpos_gap
   ·
     obtain ⟨_, hunique⟩ := hBranchA
     have hcard_le1 : Γ_C.card ≤ 1 := Finset.card_le_one.mpr fun γ₁ hγ₁ γ₂ hγ₂ => by
@@ -250,12 +250,12 @@ lemma positive_different134 (keep : Keep)
         omega
       · rw [inter_poleDivX_single_horiz_eq_place_deg S hnoX (C_i γ) (C_pair γ).2,
           Equiv.apply_symm_apply, hdeg1]; rfl
-    have hlam_eq : (2 ^ 18 + k_deg - 2 * 178411) * (L0.1 - L0.2.1) + k_deg * L0.2.1 =
-        lamMode1 178411 k_deg L0 := rfl
+    have hlam_eq : (2 ^ 18 + k_deg - 2 * 178402) * (L0.1 - L0.2.1) + k_deg * L0.2.1 =
+        lamMode1 178402 k_deg L0 := rfl
     have hpoly_lift : ∀ γ ∈ Γ_rat, ∃ g : L[X],
         (∃ m₀ ∈ S_fin, ∃ hm₀ : m₀ ∈ (C_i γ).1, IsLocalRing.residue (C_i γ).1 ⟨m₀, hm₀⟩ ≠ 0) ∧
         (∀ m ∈ S_fin, ∃ (q : L[X]) (hmC : m ∈ (C_i γ).1) (hXC : Xk L (CurveK4 C hC) ∈ (C_i γ).1),
-          q.natDegree ≤ lamMode1 178411 k_deg L0 ∧
+          q.natDegree ≤ lamMode1 178402 k_deg L0 ∧
           IsLocalRing.residue (C_i γ).1 ⟨m, hmC⟩ =
             Polynomial.aeval (IsLocalRing.residue (C_i γ).1 ⟨Xk L (CurveK4 C hC), hXC⟩)
               (g * q)) := by
@@ -359,10 +359,10 @@ lemma positive_different134 (keep : Keep)
           residue_eq_aeval_of_place_val_lt S hnoX (C_pair γ) _ (g * q) hx_le hx_lt
         exact ⟨q, hmC, hXC, hlam_eq ▸ hq_deg, hres⟩
     have hp_pos : 0 < ringChar L := by rw [ringChar_L]; decide
-    have heps_char : 1000 * lamMode1 178411 k_deg L0 < 134 * ringChar L := by
+    have heps_char : 1000 * lamMode1 178402 k_deg L0 < 134 * ringChar L := by
       rw [ringChar_L]; exact lt_trans hC.eps_pos (by decide)
     have hcore := CoreMode1Hodge7014.Balanced.core_mode1_surface_bound hnoX hnoZ (CurveK4.tame_K0 C hC) hnef hAA hBB hAB_pos
-      hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178411 k_deg L0)
+      hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178402 k_deg L0)
       heps_char Γ_rat z_of C_i hz_inj hG_lift hpoly_lift Γ_miss.card hmiss_S
     rw [hcard_split, ringChar_L] at hcore
     rw [← ha_cast]
@@ -371,15 +371,15 @@ lemma positive_different134 (keep : Keep)
 theorem selected_jet134 (keep : Keep) :
   ∀ (M : Model) {Γ : Finset K}
     (F : Family M Γ),
-    0 ≤ M.overhead → M.overhead ≤ 5331 →
+    0 ≤ M.overhead → M.overhead ≤ 5349 →
     ∀ (L0 : Cap4) (C : Ideal Poly4),
       (Admissible keep L0) →
-      IsolatedCurve22J_7014 178411 (131071 + M.overhead.toNat) L0 C →
+      IsolatedCurve22J_7014 178402 (131071 + M.overhead.toNat) L0 C →
       ∀ (Γ_C : Finset K),
         Γ_C ⊆ Γ →
         (∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (selectedJet keep M F γ) f = 0) →
         ((10000 * Γ_C.card : ℕ) : ℚ) ≤
-          (Kcost134 178411 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0 := by
+          (Kcost134 178402 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0 := by
   intro M Γ F hoh_lo hoh_hi L0 C hkeep hC Γ_C hΓ_sub hΓ_vanish
   by_cases hΓ_empty : Γ_C = ∅
   · rw [hΓ_empty, Finset.card_empty, mul_zero, Nat.cast_zero]
@@ -414,7 +414,7 @@ theorem selected_jet134 (keep : Keep) :
         (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet keep M F γ) p))) < 1 :=
     fun γ hγ => by dsimp only [v_of]; rw [dite_eq_left hγ]; exact (hex_place γ hγ).choose_spec.2.2
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode1 178411 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode1 178402 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
   have hdeg_nn : (0 : ℚ) ≤
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) := by
     have := one_le_deg_poleDiv4Cap hC
@@ -461,7 +461,7 @@ theorem selected_jet134 (keep : Keep) :
     · exact positive_different134 keep M F hoh_lo hoh_hi hC hkeep
         (lt_of_le_of_ne hG_nn (Ne.symm hG0)) Γ_C hΓ_sub hΓ_vanish v_of hv_under hv_le hv_lt
   rw [deg4Cap_eq_poleDiv4Cap_deg hC]
-  have hK := scaled_max_le_Kcost134 178411 k_deg L0 (hC.eps_pos.trans (by decide))
+  have hK := scaled_max_le_Kcost134 178402 k_deg L0 (hC.eps_pos.trans (by decide))
   calc ((10000 * Γ_C.card : ℕ) : ℚ)
       = (10000 : ℚ) * (Γ_C.card : ℚ) := by push_cast; ring
     _ ≤ (10000 : ℚ) * (max (100 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
@@ -470,7 +470,7 @@ theorem selected_jet134 (keep : Keep) :
     _ = ((10000 : ℚ) * max (100 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2)) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) :=
         (mul_assoc _ _ _).symm
-    _ ≤ (Kcost134 178411 k_deg L0 : ℚ) *
+    _ ≤ (Kcost134 178402 k_deg L0 : ℚ) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) :=
         mul_le_mul_of_nonneg_right hK hdeg_nn
 end

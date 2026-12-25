@@ -22,16 +22,18 @@ structure Phase where
   proper : ℕ
   curve : ℕ
 def first : Phase :=
-  ⟨1938594000,68959,37878,265112,20207,232314604,5,7,4305681,1670000000,8400,157⟩
+  ⟨1947381000,68971,37896,265112,16859,233490094,4,6,3592320,1670000000,8400,157⟩
 def second : Phase :=
-  ⟨1713300000,72805,41724,272804,23220,202000000,6,9,4947675,2110000000,12700,270⟩
+  ⟨1713300000,72835,41760,272840,19471,202000000,6,8,4148836,2110000000,12700,270⟩
 def Window.r (W : Window) : ℕ := if W.l ≤ 900000 then 0 else W.l-250000
 def Active (z : Entry) (r : ℚ) : Prop :=
   val 900000 < z.t ∧ 0 < r ∧ r ≤ z.t-val 250000
 def Phase.eta (P : Phase) (r : ℚ) :=
-  if r ≤ val 1100000 then P.early*r else P.late*r
+  if r ≤ val 1100000 then P.early*r
+  else if val 1175000 ≤ r then P.late*(r+val 205000) else P.late*r
 def Phase.etaN (P : Phase) (r : ℕ) :=
-  if r ≤ 1100000 then P.early*r else P.late*r
+  if r ≤ 1100000 then P.early*r
+  else if 1175000 ≤ r then P.late*(r+205000) else P.late*r
 def Phase.line (P : Phase) (r d : ℚ) :=
   P.base*r*reciprocal (P.L*d)/d
 def Phase.lineN (P : Phase) (r d : ℕ) :=
@@ -63,7 +65,11 @@ theorem Window.active (hw : W.Inside z) (hr : 0 < W.r) : Active z (val W.r) := b
 theorem Phase.etaN_eq (P : Phase) (r : ℕ) : val (P.etaN r) = P.eta (val r) := by
   unfold etaN eta
   simp only [val_le]
-  split <;> rw [val_scale]
+  split
+  · rw [val_scale]
+  split
+  · rw [val_scale,val_add]
+  rw [val_scale]
 theorem Phase.lineN_le (P : Phase) (r : ℕ) (hx : 0 < x) (hd : x ≤ val d) :
     val (P.lineN r d) ≤ P.line (val r) x := by
   unfold lineN line

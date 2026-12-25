@@ -7,7 +7,7 @@ set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Aster71
-namespace Scalar7106.Contact.JointSeed
+namespace Scalar7107.Contact.JointSeed
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -22,13 +22,16 @@ local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 /-- Above the base degrees retain a nonincreasing cap on the last three exponents.
 At a fixed degree this is equivalent to reserving a minimum first exponent.
 This condition is preserved under translations in the first variable. -/
-def topCap (_ : ℕ) := 26
+def topCap (n : ℕ) :=
+  if n ≤ 85 then 28 else if n ≤ 87 then 25 else 23
 
-theorem top_anti : Antitone topCap := fun _ _ _ => le_rfl
+theorem top_anti : Antitone topCap := by
+  intro i j hij
+  unfold topCap
+  split_ifs <;> omega
+def offset (n : ℕ) := if n ≤ 81 then 0 else n-topCap n
 
-def offset (n : ℕ) := if n ≤ 82 then 0 else n-topCap n
-
-def headroom (n g : ℕ) : Prop := n ≤ 82 ∨ g ≤ topCap n
+def headroom (n g : ℕ) : Prop := n ≤ 81 ∨ g ≤ topCap n
 instance : Decidable (headroom n m) := by unfold headroom; infer_instance
 
 def tiles := (entries 89 36 10).filter
@@ -111,7 +114,7 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 89) (hw : b+2*c+3*d ≤ 
       have heq : i+a+b+c+d = q := by omega
       refine key_mem (x:=vec (i+a) b c d) (tile.mpr ?_) ?_ α
       · have he' : headroom (i+a+b+c+d) (b+c+d) := by
-          have : q ≤ 82 ∨ i = q-topCap q := by unfold i offset;split <;> omega
+          have : q ≤ 81 ∨ i = q-topCap q := by unfold i offset;split <;> omega
           unfold headroom
           rw [heq]
           omega
@@ -224,5 +227,5 @@ theorem pick_tile [Fintype ι] (pin msg : ι → k) (hh : Fintype.card ι * bill
   rw [hz,finrank_bot,Nat.add_zero] at ht
   exact hh.not_ge ht
 
-end Scalar7106.Contact.JointSeed
+end Scalar7107.Contact.JointSeed
 end

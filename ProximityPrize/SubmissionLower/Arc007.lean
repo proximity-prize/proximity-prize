@@ -1311,10 +1311,27 @@ def amplify (n : ℕ) (a : Note) : Note := (n*a.1,n*a.2)
   simp only [tone,amplify,Nat.cast_mul]
   ring
 
-def chooseFast (d n : ℕ) := (n+1).ascFactorial d/d.factorial
+/- These six orders recur throughout the finite volume tests. -/
+def chooseFast (d n : ℕ) : ℕ :=
+  match d with
+  | 0 => 1
+  | 1 => n+1
+  | 2 => (n+1)*(n+2)/2
+  | 3 => (n+1)*(n+2)*(n+3)/6
+  | 4 => (n+1)*(n+2)*(n+3)*(n+4)/24
+  | 5 => (n+1)*(n+2)*(n+3)*(n+4)*(n+5)/120
+  | _ => (n+1).ascFactorial d/d.factorial
 
-theorem rise_fast (d n : ℕ) : (chooseFast d n:ℤ) = rise d n :=
-  congrArg Nat.cast (Nat.choose_eq_asc_factorial_div_factorial n d).symm
+theorem chooseFast_eq (d n : ℕ) :
+    chooseFast d n = (n+1).ascFactorial d/d.factorial := by
+  by_cases h : d ≤ 5
+  · interval_cases d <;> norm_num [chooseFast, Nat.ascFactorial, Nat.factorial] <;> ring_nf
+  · obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le' (show 6≤d by omega)
+    rfl
+
+theorem rise_fast (d n : ℕ) : (chooseFast d n:ℤ) = rise d n := by
+  rw [chooseFast_eq]
+  exact congrArg Nat.cast (Nat.choose_eq_asc_factorial_div_factorial n d).symm
 
 def linePoly (δ : Bool) (p : ℕ) : List Note → Stamp
   | [] => Stamp.zero
@@ -1370,9 +1387,53 @@ def ridge (δ : Bool) (p : ℕ) : List (List Note) → Stamp
   | [] => Stamp.zero
   | x::xs => (linePoly δ p x).add ((token δ 0 1).mul (ridge δ p xs))
 
+/- On the frequent row lengths, read both coordinates at once.
+   Writing n as q plus the row length guarantees that every recursive
+   call on a nonempty row has positive index. All other inputs follow
+   the original recursion, including the truncation at index zero. -/
+def shortTune (k : ℕ) (xs : List Note) (n : ℕ) : Note :=
+  match k, xs, n with
+  | 3, [a,b,c], q+3 =>
+      (((q+4)*(q+5)*(q+6)/6) * a.1 + (((q+3)*(q+4)*(q+5)/6) * b.1 + (((q+2)*(q+3)*(q+4)/6) * c.1 + (0))),
+       ((q+4)*(q+5)*(q+6)/6) * a.2 + (((q+3)*(q+4)*(q+5)/6) * b.2 + (((q+2)*(q+3)*(q+4)/6) * c.2 + (0))))
+  | 4, [a,b,c,d], q+4 =>
+      (((q+5)*(q+6)*(q+7)*(q+8)/24) * a.1 + (((q+4)*(q+5)*(q+6)*(q+7)/24) * b.1 + (((q+3)*(q+4)*(q+5)*(q+6)/24) * c.1 + (((q+2)*(q+3)*(q+4)*(q+5)/24) * d.1 + (0)))),
+       ((q+5)*(q+6)*(q+7)*(q+8)/24) * a.2 + (((q+4)*(q+5)*(q+6)*(q+7)/24) * b.2 + (((q+3)*(q+4)*(q+5)*(q+6)/24) * c.2 + (((q+2)*(q+3)*(q+4)*(q+5)/24) * d.2 + (0)))))
+  | 5, [a,b,c,d], q+4 =>
+      (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * a.1 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * b.1 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * c.1 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * d.1 + (0)))),
+       ((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * a.2 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * b.2 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * c.2 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * d.2 + (0)))))
+  | 5, [a,b,c,d,e], q+5 =>
+      (((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * a.1 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * b.1 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * c.1 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * d.1 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * e.1 + (0))))),
+       ((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * a.2 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * b.2 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * c.2 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * d.2 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * e.2 + (0))))))
+  | 5, [a,b,c,d,e,f], q+6 =>
+      (((q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120) * a.1 + (((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * b.1 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * c.1 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * d.1 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * e.1 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * f.1 + (0)))))),
+       ((q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120) * a.2 + (((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * b.2 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * c.2 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * d.2 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * e.2 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * f.2 + (0)))))))
+  | 5, [a,b,c,d,e,f,g], q+7 =>
+      (((q+8)*(q+9)*(q+10)*(q+11)*(q+12)/120) * a.1 + (((q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120) * b.1 + (((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * c.1 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * d.1 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * e.1 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * f.1 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * g.1 + (0))))))),
+       ((q+8)*(q+9)*(q+10)*(q+11)*(q+12)/120) * a.2 + (((q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120) * b.2 + (((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * c.2 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * d.2 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * e.2 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * f.2 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * g.2 + (0))))))))
+  | 4, [a,b,c], q+3 =>
+      (((q+4)*(q+5)*(q+6)*(q+7)/24) * a.1 + (((q+3)*(q+4)*(q+5)*(q+6)/24) * b.1 + (((q+2)*(q+3)*(q+4)*(q+5)/24) * c.1 + (0))),
+       ((q+4)*(q+5)*(q+6)*(q+7)/24) * a.2 + (((q+3)*(q+4)*(q+5)*(q+6)/24) * b.2 + (((q+2)*(q+3)*(q+4)*(q+5)/24) * c.2 + (0))))
+  | 4, [a,b,c,d,e], q+5 =>
+      (((q+6)*(q+7)*(q+8)*(q+9)/24) * a.1 + (((q+5)*(q+6)*(q+7)*(q+8)/24) * b.1 + (((q+4)*(q+5)*(q+6)*(q+7)/24) * c.1 + (((q+3)*(q+4)*(q+5)*(q+6)/24) * d.1 + (((q+2)*(q+3)*(q+4)*(q+5)/24) * e.1 + (0))))),
+       ((q+6)*(q+7)*(q+8)*(q+9)/24) * a.2 + (((q+5)*(q+6)*(q+7)*(q+8)/24) * b.2 + (((q+4)*(q+5)*(q+6)*(q+7)/24) * c.2 + (((q+3)*(q+4)*(q+5)*(q+6)/24) * d.2 + (((q+2)*(q+3)*(q+4)*(q+5)/24) * e.2 + (0))))))
+  | 5, [a,b,c,d,e,f,g,h], q+8 =>
+      (((q+9)*(q+10)*(q+11)*(q+12)*(q+13)/120) * a.1 + (((q+8)*(q+9)*(q+10)*(q+11)*(q+12)/120) * b.1 + (((q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120) * c.1 + (((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * d.1 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * e.1 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * f.1 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * g.1 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * h.1 + (0)))))))),
+       ((q+9)*(q+10)*(q+11)*(q+12)*(q+13)/120) * a.2 + (((q+8)*(q+9)*(q+10)*(q+11)*(q+12)/120) * b.2 + (((q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120) * c.2 + (((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * d.2 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * e.2 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * f.2 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * g.2 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * h.2 + (0)))))))))
+  | 5, [a,b,c,d,e,f,g,h,i], q+9 =>
+      (((q+10)*(q+11)*(q+12)*(q+13)*(q+14)/120) * a.1 + (((q+9)*(q+10)*(q+11)*(q+12)*(q+13)/120) * b.1 + (((q+8)*(q+9)*(q+10)*(q+11)*(q+12)/120) * c.1 + (((q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120) * d.1 + (((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * e.1 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * f.1 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * g.1 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * h.1 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * i.1 + (0))))))))),
+       ((q+10)*(q+11)*(q+12)*(q+13)*(q+14)/120) * a.2 + (((q+9)*(q+10)*(q+11)*(q+12)*(q+13)/120) * b.2 + (((q+8)*(q+9)*(q+10)*(q+11)*(q+12)/120) * c.2 + (((q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120) * d.2 + (((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120) * e.2 + (((q+5)*(q+6)*(q+7)*(q+8)*(q+9)/120) * f.2 + (((q+4)*(q+5)*(q+6)*(q+7)*(q+8)/120) * g.2 + (((q+3)*(q+4)*(q+5)*(q+6)*(q+7)/120) * h.2 + (((q+2)*(q+3)*(q+4)*(q+5)*(q+6)/120) * i.2 + (0))))))))))
+  | _, _, _ => tune k xs n
+
+set_option maxHeartbeats 10000000 in
+theorem shortTune_eq (d n : ℕ) (xs : List Note) :
+    shortTune d xs n = tune d xs n := by
+  unfold shortTune
+  split <;> rfl
+
 def toneAt (d n : ℕ) : List (List Note) → ℕ → Note
   | [],_ => quiet
-  | x::_,0 => tune d x n
+  | x::_,0 => shortTune d x n
   | _::xs,t+1 => toneAt d n xs t
 
 theorem toneAt_end (d n : ℕ) {xs : List (List Note)} (h : xs.length ≤ t) :
@@ -1418,7 +1479,7 @@ theorem fetch_ridge_aux (δ : Bool) (hp : 0<p) (d n : ℕ) {xs : List (List Note
     have hl : xs.length ≤ p := by omega
     cases r with
     | zero =>
-      rw [toneAt]
+      rw [toneAt,shortTune_eq]
       simp only [and_true,zero_add]
       cases k with
       | zero =>

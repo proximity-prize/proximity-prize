@@ -625,15 +625,15 @@ theorem JetData.surface [CharP E p] (h : JetData f ι u d j T i n)
     (hQ : Law Q i b w) (hi : i ∈ Q.vars) (hchar : b < p)
     (hc : Speeds B l s v) (hb : 2*(b-1) ≤ s) (hw : 2*(w-i.val)+1 ≤ v)
     (hr : r.Valid basis.d) (hn : 2*r.beta ≤ n) (hl : l ≤ r.c) :
-    RateCap (B.chart E) (Ideal.span {Q}) T j (fun _ => 1) 2 (((117034:ℚ)/l)^2) := by
+    RateCap (B.chart E) (Ideal.span {Q}) T j (fun _ => 1) 2 (((116980:ℚ)/l)^2) := by
   have h₁ : RateCap (B.chart E) (Ideal.span {Q}) T j (fun _ => 1) 1 (↑(r.c+1:ℕ)/(l:ℚ)) :=
     by simpa using h.curve hQ hi hchar hc hb hw hr hn hl
   refine (h₁.surface (by omega) hc.pos).mono ?_
   have h₂ := hr.bounds
-  have h₃ : (r.c:ℚ) + 1 ≤ 117034 := by exact_mod_cast h₂.2.2.2.2.1
+  have h₃ : (r.c:ℚ) + 1 ≤ 116980 := by exact_mod_cast h₂.2.2.2.2.1
   rw [Nat.cast_add,Nat.cast_one,pow_two,div_mul_div_comm,div_mul_div_comm]
   apply div_le_div_of_nonneg_right _ (by positivity)
-  have h₄ : (r.c:ℚ)+2 ≤ 117034 := by
+  have h₄ : (r.c:ℚ)+2 ≤ 116980 := by
     exact_mod_cast hr.tight
   exact mul_le_mul h₃ (by linarith) (by positivity) (by positivity)
 

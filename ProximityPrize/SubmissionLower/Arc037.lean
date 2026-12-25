@@ -145,13 +145,13 @@ theorem OnLine.columns (h : OnLine p q i j l) (a w d : ℕ) :
   exact sum_le_sum fun x _ => h.cut (OnLine.fixed p q (d*x.degree))
 
 def allowed (d L m e : ℕ) :=
-  d≤178411 ∧ e*(L+178411-d)+L≤m*178411
+  d≤178402 ∧ e*(L+178402-d)+L≤m*178402
 
 theorem allowed.mono (h : allowed d L m e) (hi : i≤L) : allowed d i m e := by
   exact ⟨h.1,(Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
     (Nat.add_le_add_right hi _) _)) hi).trans h.2⟩
 
-theorem allowed.fee (h : allowed d L m e) : e*(L+178411-d)≤m*178411 :=
+theorem allowed.fee (h : allowed d L m e) : e*(L+178402-d)≤m*178402 :=
   (Nat.le_add_right _ _).trans h.2
 
 theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
@@ -162,7 +162,7 @@ theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
 theorem OnLine.limits (h : OnLine p q i j l) (g : OnLine p q a b c)
     (hi : allowed a i m e) (hj : allowed b j m e) (hl : allowed c l m e) :
     OnLine p q (Contact.limitAt a i m e) (Contact.limitAt b j m e) (Contact.limitAt c l m e) := by
-  have he := (h.add (OnLine.fixed p q 178411)).sub g (hi.1.trans (Nat.le_add_left _ _))
+  have he := (h.add (OnLine.fixed p q 178402)).sub g (hi.1.trans (Nat.le_add_left _ _))
     (hj.1.trans (Nat.le_add_left _ _)) (hl.1.trans (Nat.le_add_left _ _))
   exact (OnLine.fixed p q _).sub (he.scale e) hi.fee hj.fee hl.fee
 
@@ -232,7 +232,7 @@ def Step.passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178411 ∧ e*(j+178411-d)+j ≤ m*178411 ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide (d≤178402 ∧ e*(j+178402-d)+j ≤ m*178402 ∧ Tests.Below b u (a+b) (w+u) n) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def usable (d b u n L : ℕ) :=
@@ -246,11 +246,11 @@ theorem Step.sound {x : Step} (h : x.passes d b u n i=true) (hi : i≤L) (hl : L
   exact ⟨_,_,_,_,_,meter_sound hm,interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hl,hb⟩
 
 def schedule (d b u n : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178411 < i)
+  | i,[] => decide ((b+u)*178402 < i)
   | i,x::xs => x.passes d b u n i && schedule d b u n (x.high+1) xs
 
 theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178411) : usable d b u n L := by
+    (hi : i≤L) (hl : L≤(b+u)*178402) : usable d b u n L := by
   induction xs generalizing i with
   | nil =>
     rw [schedule,decide_eq_true_eq] at h
@@ -262,7 +262,7 @@ theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
     exact ih h.2 (by omega)
 
 def gridTest (d b u n : ℕ) (xs : List Step) :=
-  decide (Tests.Below b u (197+b) (84+u) n) && schedule d b u n (d*b) xs
+  decide (Tests.Below b u (198+b) (85+u) n) && schedule d b u n (d*b) xs
 
 theorem grid_sound {xs : List Step} (h : gridTest d b u n xs=true) :
     Contact.GridCertificate d b u n := by
@@ -270,5 +270,80 @@ theorem grid_sound {xs : List Step} (h : gridTest d b u n xs=true) :
   exact ⟨of_decide_eq_true h.1,fun _ hi hl => schedule_sound h.2 hi hl⟩
 
 end Aster71.Biv
+end
+end
+
+/- Shared terms of the ordinary and terminal tests. -/
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 18000000
+set_option maxRecDepth 24000
+noncomputable section
+namespace Aster71.Tests
+open Layers Raw Census Finset Biv
+def income (b u : ℕ) : ℕ :=
+  (if u=5 then (if b≤6 then 5000 else if b≤7 then 7520 else if b≤8 then 8860 else if b≤9 then 8980 else if b≤10 then 10340 else if b≤11 then 11710 else if b≤12 then 13070 else if b≤13 then 14430 else if b≤14 then 15650 else if b≤15 then 11200 else if b≤16 then 11510 else if b≤17 then 11770 else 11880) else
+  if u=6 then (if b≤2 then 9060 else if b≤3 then 9200 else if b≤4 then 11600 else if b≤5 then 11910 else if b≤6 then 14700 else if b≤7 then 15100 else if b≤8 then 15400 else if b≤9 then 16195 else if b≤10 then 16511 else if b≤11 then 16827 else if b≤12 then 17140 else if b≤15 then 17000 else if b≤16 then 17300 else 11600) else
+  if u=7 then (if b≤3 then 10930 else if b≤4 then 14660 else if b≤7 then 14970 else if b≤9 then 15120 else if b≤10 then 12900 else if b≤12 then 11620 else if b≤13 then 13400 else 11620) else
+  if u=8 then (if b≤5 then 11560 else if b≤12 then 11710 else if b≤18 then 12010 else if b≤21 then 12310 else 12240) else
+  if u=9 then (if b≤5 then 16600 else if b≤10 then 14700 else if b≤11 then 13800 else 12320) else (12320)) * 10000000000000
+def middle (b u : ℕ) : ℕ :=
+  (if u=5 then (if b≤6 then 5000 else if b≤7 then 7520 else if b≤8 then 8860 else if b≤9 then 8980 else if b≤13 then 8000 else if b≤14 then 10880 else if b≤15 then 11200 else if b≤16 then 11510 else if b≤17 then 11770 else 11880) else
+  if u=6 then (if b≤2 then 7450 else if b≤3 then 9200 else if b≤4 then 11600 else if b≤5 then 11910 else if b≤6 then 14700 else if b≤7 then 15100 else if b≤8 then 15400 else if b≤12 then 15500 else if b≤15 then 17000 else if b≤16 then 17300 else 11600) else
+  if u=7 then (if b≤3 then 10930 else if b≤4 then 14660 else if b≤7 then 14970 else if b≤9 then 15120 else if b≤10 then 12900 else if b≤12 then 11620 else if b≤13 then 13400 else 11620) else
+  if u=8 then (if b≤5 then 11560 else if b≤12 then 11710 else if b≤18 then 12010 else if b≤21 then 12310 else 12240) else
+  if u=9 then (if b≤5 then 16600 else if b≤10 then 14700 else if b≤11 then 13800 else 12320) else (12320)) * 10000000000000
+
+def narrow (b u : ℕ) :=
+  (u=5 ∧ 2≤b ∧ b≤18) ∨
+  (u=6 ∧ 2≤b ∧ b≤21) ∨
+  (u=7 ∧ 3≤b ∧ b≤22) ∨
+  (u=8 ∧ 3≤b ∧ b≤24) ∨
+  (u=9 ∧ 3≤b ∧ b≤25) ∨
+  (u=10 ∧ 16≤b ∧ b≤20)
+
+def core (b u : ℕ) := narrow b u ∧ (u=5 → 15≤b)
+
+end Aster71.Tests
+end
+/- AsterAlternatives71 -/
+section
+/-! After the arithmetic surplus checks a physical ordinary or terminal factor must exist. -/
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
+
+open ProximityPrize.Benchmark Koala73.Protocol
+variable {fam : Family} {ρ : K →+* k} {z : K}
+
+variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+
+
+open Tests
+local notation "jets" => fieldJet E ρ fam
+structure PrimeCase (fam : Family) (y : K → Coord → E) (R H : Form k) : Prop
+    extends Rich fam y R H (income H.totalDegree (Raw.index H)) where
+  band : core H.totalDegree (Raw.index H)
+  mixed : Raw.index H = 5 → mixedLead E H
+  high : slice H.totalDegree (Raw.index H) (198+H.totalDegree) (85+Raw.index H) <
+    income H.totalDegree (Raw.index H)
+end Aster71.Contact
 end
 end

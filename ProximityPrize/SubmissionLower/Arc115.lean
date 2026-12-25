@@ -38,7 +38,7 @@ namespace Aster71.Tests
 open Layers Raw Census Finset
 def goodLast (V : Trial) := V.Checked ∧ limits V (fun e v => decide (graphI e v (V.price v) true)) = true
 def secondI (W V : Trial) (b u n floor e v : ℕ) :=
-  let burden := n+197+V.price (84-u-v)
+  let burden := n+198+V.price (85-u-v)
   let m := target-burden-1
   decide (graphI e v (W.price v) true ∨
     (V.r≤b+e ∧ V.t≤u+v ∧ Ahead b u floor V.z ∧ Ahead e v (W.price v) V.z ∧
@@ -50,7 +50,7 @@ def secondI (W V : Trial) (b u n floor e v : ℕ) :=
 
 def passesI (W : Trial) (next : ℕ → ℕ → Trial) (b u n floor : ℕ) :=
   decide (W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u floor W.z ∧
-      n+197+W.price (84-u) < target) &&
+      n+198+W.price (85-u) < target) &&
     limits W (fun e v => secondI W (next e v) b u n floor e v)
 end Aster71.Tests
 end

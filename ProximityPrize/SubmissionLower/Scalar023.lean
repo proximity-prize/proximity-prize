@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.06. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.07. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Scalar022
 
 open Aster71
@@ -16,7 +16,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -67,7 +67,7 @@ theorem partial_drop [CharP k 2130706433] (hh : lineX α^m ∣ tube α β F) :
   have ht := dvd_mul_of_dvd_right h q
   rwa [←mul_assoc,hq,one_mul] at ht
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -78,7 +78,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -124,7 +124,7 @@ theorem perturb_pass [CharP k 2130706433] {P Z₀ : Polynomial k}
     lineX α^m ∣ aeval (perturb P Z₀) F :=
   (perturb_moves hp hz).passes cc he
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -135,7 +135,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -182,7 +182,7 @@ theorem undo_arc (h₀ : IsUnit (v₀ 0)) (h₂ : IsUnit (2:M)) (h₆ : IsUnit (
   · linear_combination ez
   linear_combination ew
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -193,7 +193,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -252,7 +252,7 @@ theorem inverse [CharP k 2130706433] {Z₀ : Polynomial k} (hz : Z₀ ≠ 0) :
     simpa only [map_ofNat] using (isUnit_iff_ne_zero.mpr hh).map (((CE).comp ν).comp Polynomial.C)
   exact fun i => Ideal.subset_span ⟨i,rfl⟩
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -263,7 +263,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -339,7 +339,7 @@ theorem TiltBound.coord {P : Polynomial k} (hp : P.natDegree ≤ h+g) (i : Coord
     exact hp
   simp
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -350,7 +350,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -406,7 +406,7 @@ theorem perturb_total (hp : P.natDegree ≤ d) (hz : Z₀.natDegree ≤ d+g)
   exact (((((TiltBound.const (P:=F.coeff x) le_rfl g).mul ((ht 0).pow _)).mul
     ((ht 1).pow _)).mul ((ht 2).pow _)).mul ((ht 3).pow _)).mono he
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -417,7 +417,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -463,7 +463,7 @@ theorem perturb_zero [CharP k 2130706433] (hi : Function.Injective pin)
     ((locator_eval pin J hi i).mpr hj) (ha i)) ?_ hx
   exact perturb_total hp (by rw [locator_degree,hz]) hf
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 
@@ -474,7 +474,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Contact
+namespace Scalar7107.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -517,7 +517,7 @@ theorem order_at (hi : Function.Injective pin)
   rw [mul_comm J.card]
   exact (Nat.add_le_add_left (Nat.mul_le_mul_left g (Nat.le_of_lt_succ hx)) _).trans_lt hf
 
-end Scalar7106.Contact
+end Scalar7107.Contact
 end
 end
 

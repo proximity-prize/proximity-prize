@@ -47,13 +47,13 @@ variable {j₀ : Fin 5} {S₀ : Finset (Ideal R)}
 local notation "whole" => AlgHom.id Ω R
 open Atlas71.Last
 theorem Survey.small_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
-    (hl : ∀ P ∈ I₀, Fast N C p P) : (∑ P ∈ I₀, area5 P 3) ≤ 27864000 :=
+    (hl : ∀ P ∈ I₀, Fast N C p P) : (∑ P ∈ I₀, area5 P 3) ≤ 36854000 :=
   (ss.fast_sum (n:=0) sd (by decide) hl (fun P hP => (hl P hP).advance_raw ss.weights)).trans (by
     norm_num [house,Dual.A,Dual.B,Dual.E₁,Dual.V,minCut,stopAt,start,Dual.val,Dual.unit,Certificate.rat])
 theorem Fast.nograph (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hs : Nonconstant P 3) (hm : P ≤ stamp g w₀ z₀) : pEquation ∉ P := by
   intro he
-  have h₀ : area5 P 3 ≤ 27864000 := by
+  have h₀ : area5 P 3 ≤ 36854000 := by
     simpa using ss.small_total (I₀:={P}) sd (by simpa using hf)
   have h := graph_minimum (d:=2) hf.prime hf.dimP hs he hm
   have hh := (mul_le_mul_of_nonneg_left h Dual.B_pos.le).trans
@@ -61,7 +61,7 @@ theorem Fast.nograph (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Sched
   norm_num [p7000,Dual.B] at hh
 theorem Survey.surf_light_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hl : ∀ J ∈ I₀, Late N C J 2 middle) (hv : ∀ J ∈ I₀, TwoLight J) :
-    (∑ J ∈ I₀, area5 J 2) ≤ 26401000 :=
+    (∑ J ∈ I₀, area5 J 2) ≤ 31610000 :=
   (ss.late_flat (d:=2) (b₁:=2) (M:=id) (U₀:=I₀) sd (by decide) (by decide)
     Function.injective_id.injOn hl (fun J hJ =>
       (hl J hJ).both ss.weights (by decide) (hv J hJ))).trans (by
@@ -70,14 +70,14 @@ theorem Survey.surf_light_total (ss : Survey N G C E p tab) (sd : Schedule p c E
 theorem Late.nograph (hl : Late N C P 2 middle) (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hv : TwoLight P) (hs : Nonconstant P 3) (hm : P ≤ stamp g w₀ z₀) : pEquation ∉ P := by
   intro he
-  have hl' : area5 P 2 ≤ 26401000 := by
+  have hl' : area5 P 2 ≤ 31610000 := by
     simpa using ss.surf_light_total (I₀:={P}) sd (by simpa using hl) (by simpa using hv)
   have h := graph_minimum (d:=1) hl.prime hl.dimP hs he hm
   have hh := (mul_le_mul_of_nonneg_left h Dual.B_pos.le).trans ((edge_t hl.dimP).trans hl')
   norm_num [p7000,Dual.B] at hh
 theorem Survey.small_light (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hl : ∀ P ∈ I₀, Fast N C p P) (hv : ∀ P ∈ I₀, OneLight P) :
-    (∑ P ∈ I₀, area5 P 3) ≤ 1621000 :=
+    (∑ P ∈ I₀, area5 P 3) ≤ 2133000 :=
   (ss.fast_sum (n:=1) sd (by decide) hl
     (fun P hP => (hl P hP).advance_one ss.weights (hv P hP))).trans (by
       norm_num [house,Dual.A,Dual.B,Dual.E₁,Dual.V,minCut,stopAt,start,Dual.val,Dual.unit,Certificate.rat])
@@ -415,7 +415,7 @@ theorem doubled {F : R} (hF : F ∈ tile slots (2*d) (2*w₁) (fun i => 2*seedCa
   simp only [tile,←mul_assoc] at hF ⊢
   exact tr.lift (n:=n*2) hF
 theorem regular (hw : 1 ≤ w₁) (hd : w₁ ≤ d) (hm : w₁ = 2*m)
-    (hs : Γ' ⊆ Γ) (pk : Packet g w₀ Δ h) (hh : h ≤ 5331) (hΓ : Γ ⊆ Δ)
+    (hs : Γ' ⊆ Γ) (pk : Packet g w₀ Δ h) (hh : h ≤ 5349) (hΓ : Γ ⊆ Δ)
     (hF : Bound Q₁ d w₁ (seedCap a₁))
     (hz : ∀ z ∈ Γ', eval (physicalPoint g w₀ z) Q₁ = 0)
     (hv : ∀ z ∈ Γ', eval (physicalPoint g w₀ z) (pderiv 2 Q₁) ≠ 0) :
@@ -800,7 +800,7 @@ theorem grant_motion (hg : ∃ Q : Raw, Grant g w₀ Γ d w₁ a₁ Q)
     exact doubled_nonzero hz'
   exact ⟨H,hH.2.1.mono_idx (by omega),hH.2.2,hH.usable hm hd (.inr (.inr rfl)) hw⟩
 theorem Trace.payment (tr : Trace g w₀ Γ k d (2*m+2) a₁ q)
-    (pk : Packet g w₀ Δ h) (hh : h ≤ 5331) (hΓ : Γ ⊆ Δ)
+    (pk : Packet g w₀ Δ h) (hh : h ≤ 5349) (hΓ : Γ ⊆ Δ)
     (hd : 2*m+2 ≤ d) (hl : d < p7000) (hq : 0 ≤ q)
     (hn : q+1 < grantSize d m a₁) (hc : a₁ < Γ.card) :
     (Γ.card:ℚ) ≤ 262001*q := by
@@ -884,7 +884,7 @@ theorem jet_trace (pk : Packet g w₀ Δ h) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
   intro n F hF
   obtain ⟨f,hf,rfl⟩ := pull_jet (d:=11003) (w:=3612) (n:=n) hF
   exact ⟨f,hf,fun z => jets_eval ..⟩
-theorem jet_count (pk : Packet g w₀ Δ h) (hh : h ≤ 5331) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+theorem jet_count (pk : Packet g w₀ Δ h) (hh : h ≤ 5349) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) (hc : jetMass P ≤ 2600000) :
     (Γ.card:ℚ) ≤ 2882800000 * jetMass P := by
   have hx := jetMass_nn P
@@ -895,6 +895,43 @@ theorem jet_count (pk : Packet g w₀ Δ h) (hh : h ≤ 5331) (hs : Γ ⊆ Δ) (
   have hm : 11003*jetMass P+1 < grantSize 11003 1805 0 := by
     norm_num [grantSize];linarith only [hc]
   have hu := Trace.payment (m:=1805) tr pk hh hs (by decide) (by decide)
+    (mul_nonneg (by norm_num) hx) hm (card_pos.mpr h₀)
+  linarith only [hu,hx]
+
+/-- On the forward side the larger edge bound requires more interpolation slots.
+Here the fourth power of the test box is the full jet box. -/
+theorem jet_trace_four (pk : Packet g w₀ Δ h) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+    (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) :
+    Nonempty (Trace g w₀ Γ 0 22006 7224 0 (22006*jetMass P)) := by
+  refine ⟨threeSlots,(fun _ => 0),fun i => Fin.elim0 i,jetIdeal P,hp.comap _,hd,
+    jets g w₀,jets_inj pk hs,?_,?_,?_⟩
+  · intro z h' f hf
+    rw [MvPolynomial.aeval_eq_eval,jets_eval,← MvPolynomial.aeval_eq_eval]
+    exact hz z h' (fromJet f) hf
+  · let D := boxSpace threeSlots Ω 22006 7224 (fun _ => 0)
+    have hd' : Good D := box_good ..
+    have he : D^4 = jetBox := by
+      unfold D jetBox paddedBox
+      rw [show 7224=2*3612 from rfl,box_power_eq threeSlots (by decide : 2*3612 ≤ 22006)]
+      congr 1
+      funext i
+      exact Fin.elim0 i
+    rw [jetMass,←he,deg_pow hd',hd,deg,hd,List.replicate_one]
+    exact le_of_eq (by simp only [D]; norm_num; ring)
+  intro n F hF
+  obtain ⟨f,hf,rfl⟩ := pull_jet (d:=22006) (w:=7224) (n:=n) hF
+  exact ⟨f,hf,fun z => jets_eval ..⟩
+theorem jet_count_four (pk : Packet g w₀ Δ h) (hh : h ≤ 5349) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+    (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) (hc : jetMass P ≤ 2835000) :
+    (Γ.card:ℚ) ≤ 5765600000 * jetMass P := by
+  have hx := jetMass_nn P
+  rcases Γ.eq_empty_or_nonempty with rfl | h₀
+  · simp only [card_empty,Nat.cast_zero]
+    exact mul_nonneg (by norm_num) hx
+  obtain ⟨tr⟩ := jet_trace_four pk hs hp hd hz
+  have hm : 22006*jetMass P+1 < grantSize 22006 3611 0 := by
+    norm_num [grantSize];linarith only [hc]
+  have hu := Trace.payment (m:=3611) tr pk hh hs (by decide) (by decide)
     (mul_nonneg (by norm_num) hx) hm (card_pos.mpr h₀)
   linarith only [hu,hx]
 end Iris71.Geo
@@ -1059,7 +1096,7 @@ theorem carry_room (n : ℕ) (hn : n ≤ 224) : carry (incl Ω 4) (reverseBox^n)
   · change n*(2*64) ≤ 28896;omega
   intro i
   fin_cases i
-  · change n*12570 ≤ 3040000;omega
+  · change n*12570 ≤ 3042400;omega
   exact Nat.zero_le _
 theorem reverse_bound (hp : P.IsPrime) (hd : dim P = 2) (hb : dim (base (n:=4) P) = 1) :
     mixed (base P) [reverseBox] ≤ 88024/224 * edgeCost T P 1 := by
@@ -1163,9 +1200,9 @@ theorem trace_reverse (hp : P.IsPrime) (hd : dim P = 2) (ht : dim (jetIdeal P) =
   rw [ht,pow_one] at hx
   rw [←first_base]
   exact ⟨by omega,hx.trans he⟩
-theorem reverse_fee (pk : Packet g w₀ Δ h) (hh : h ≤ 5331) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+theorem reverse_fee (pk : Packet g w₀ Δ h) (hh : h ≤ 5349) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim P = 2) (ht : dim (jetIdeal P) = 1) (hi : dim (removeOne 3 P) ≠ 2)
-    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 32353000) :
+    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 32875000) :
     (Γ.card:ℚ) ≤ 102958000 * edgeCost T P 1 := by
   obtain ⟨hb,h₀⟩ := trace_reverse hp hd ht hi
   by_cases hΓ : 12570 < Γ.card

@@ -10,7 +10,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7106.Biv
+namespace Scalar7107.Biv
 open Aster71.Biv
 open Finset
 open scoped Classical
@@ -51,6 +51,6 @@ theorem sources : Contact.TwoSurpluses := by
   rewrite [reserve_cost,linear_fast (by decide) (by decide)]
   decide +kernel
 
-end Scalar7106.Biv
+end Scalar7107.Biv
 end
 end

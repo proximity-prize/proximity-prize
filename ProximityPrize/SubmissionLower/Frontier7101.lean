@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Query7106
+import ProximityPrize.SubmissionLower.Query7107
 import ProximityPrize.SubmissionLower.LegacyPart115
 
 set_option linter.unusedSectionVars false
@@ -13,18 +13,18 @@ open Code CoreDefinitions LinearCode ToyProblem FrobeniusLocator ProximityPrize.
 open Sol1.OneCount Sol1.FiniteRowProjection
 open scoped NNReal
 noncomputable section
-abbrev A : ℕ := 178411
+abbrev A : ℕ := 178402
 abbrev I := P1.I
 abbrev K := P1.K
 abbrev Words := P1.Words
-def queryRadius : ℝ≥0 := Koala7106.radius
+def queryRadius : ℝ≥0 := Koala7107.radius
 def radius : ℝ := queryRadius
 abbrev countBudget : ℕ := 274980728111395087
 theorem threshold {s : ℕ} (h : (Fintype.card I : ℝ) * (1 - radius) ≤ s) : A ≤ s := by
   rw [IRSProfile.card_index] at h
-  exact Koala7106.threshold h
-theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 7106 :=
-  Koala7106.query_score
+  exact Koala7107.threshold h
+theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 7107 :=
+  Koala7107.query_score
 private theorem close_agreement_ge (f w : I → A16) (hd : (δᵣ(w, f) : ℝ) ≤ radius) :
     A ≤ agreementCard f w := by
   classical
@@ -83,7 +83,7 @@ private theorem mca_bound {cap : ℕ} (room : cap + 1 ≤ Fintype.card K)
 theorem claim_of_list_and_marks {lCap mCap : ℕ}
     (budget : mCap + lCap ≤ countBudget)
     (hList : CJ0.ScalarList A lCap) (hMarks : MarkBound mCap) :
-    ProtocolClaim 7106 176 551 := by
+    ProtocolClaim 7107 468 1465 := by
   have scalarRoom : mCap + 1 ≤ Fintype.card K := by
     rw [Sol1.C64.native_field_card]
     have h : mCap ≤ countBudget := by omega
@@ -109,7 +109,7 @@ theorem claim_of_list_and_marks {lCap mCap : ℕ}
       ENNReal.ofReal_natCast, ENNReal.ofReal_div_of_pos (by positivity)] at h
     simpa using h
   refine ⟨?_, ?_, query_score⟩
-  · exact Koala7106.admissible
+  · exact Koala7107.admissible
   · change ToyProblem.certifiedGammaError IRSProfile.code queryRadius ≤ reductionTarget
     rw [← ENNReal.coe_le_coe, ToyProblem.coe_certifiedGammaError]
     calc
@@ -120,11 +120,11 @@ theorem claim_of_list_and_marks {lCap mCap : ℕ}
       _ ≤ (1 : ENNReal) / 2 ^ 128 := hENN
       _ = (reductionTarget : ENNReal) := by norm_num [reductionTarget, ProximityGap.prizeThreshold]
 
-/-- The two remaining combinatorial estimates for the 71.06 profile. -/
+/-- The two remaining combinatorial estimates for the 71.07 profile. -/
 theorem frontier
-    (hl : CJ0.ScalarList 178411 28929999999999999)
-    (hm : MarkBound 246050728111395088) :
-    ProtocolClaim 7106 176 551 :=
+    (hl : CJ0.ScalarList 178402 29119999999999999)
+    (hm : MarkBound 245860728111395088) :
+    ProtocolClaim 7107 468 1465 :=
   claim_of_list_and_marks (by decide +kernel) hl hm
 
 end

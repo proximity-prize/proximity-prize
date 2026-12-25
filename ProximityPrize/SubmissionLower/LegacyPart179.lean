@@ -1,5 +1,12 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart178
+import ProximityPrize.SubmissionLower.LegacyPart166
+import ProximityPrize.SubmissionLower.LegacyPart171
+import ArkLib.Data.MvPolynomial.WeightAtMost
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.MvPolynomial.Degrees
+import Mathlib.Algebra.MvPolynomial.Polynomial
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.Data.Nat.Choose.Sum
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

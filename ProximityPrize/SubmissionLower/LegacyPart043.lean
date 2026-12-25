@@ -1,10 +1,11 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.LegacyPart039
 import ProximityPrize.SubmissionLower.LegacyPart042
 import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib.RingTheory.AdicCompletion.RingHom
 import Mathlib.RingTheory.Valuation.LocalSubring
 
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -12,7 +13,7 @@ section
 set_option autoImplicit false
 namespace SurfaceCover7000
 open IsLocalRing LocalSurface2D7000 HirzebruchJung7000 TameAbhyankar7000
-open SurfaceAtlas7000 SurfaceBlowup7000 PointBlowup7000 EmbeddedSNC7000
+open SurfaceAtlas7000 SurfaceBlowup7000 PointBlowup7000
 section AdicCompletionSmooth2D
 private lemma ideal_pow_le_pow_left {R : Type*} [CommRing R] {I J : Ideal R} (h : I ≤ J) (n : ℕ) :
     I ^ n ≤ J ^ n := by

@@ -1,5 +1,29 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart032
+import ProximityPrize.SubmissionLower.LegacyPart030
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.Algebra.Polynomial.HasseDeriv
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.RatFunc.Basic
+import Mathlib.FieldTheory.RatFunc.Degree
+import Mathlib.FieldTheory.RatFunc.Valuation
+import Mathlib.LinearAlgebra.Dimension.RankNullity
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.Span.Basic
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification
+import Mathlib.RingTheory.DedekindDomain.Different
+import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+import Mathlib.RingTheory.Ideal.Norm.RelNorm
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.RingTheory.RamificationInertia.Basic
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.RingTheory.Valuation.Discrete.Basic
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
@@ -25,7 +49,7 @@ import Mathlib.RingTheory.Regular.Free
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 
-set_option Elab.async false
+set_option Elab.async true
 
 section
 set_option autoImplicit false

@@ -59,7 +59,7 @@ noncomputable section
 namespace Koala7101.Protocol
 open Polynomial ProximityPrize.Benchmark FrobeniusLocator Koala73.Slices.Orbit
 open scoped Classical
-abbrev mereScalarCap : ℕ := 28929999999999999
+abbrev mereScalarCap : ℕ := 29119999999999999
 theorem scalar_list : CJ0.ScalarList A mereScalarCap := by
   intro w
   have hfin : (CJ0.close A w).Finite :=
@@ -85,10 +85,10 @@ theorem scalar_list : CJ0.ScalarList A mereScalarCap := by
     · simp [hz]
     exact Nat.le_of_lt_succ ((natDegree_lt_iff_degree_lt hz).mpr (hs' _ (hg _ hx)).1 :
       (g x).natDegree < 131072)
-  have hm : ∀ x ∈ t, 178411 ≤ (marks w (g x)).card :=
+  have hm : ∀ x ∈ t, 178402 ≤ (marks w (g x)).card :=
     fun x hx => (hs' _ (hg x hx)).2
   let fam : Aster71.Family := ⟨w,g,t,by rw [ht]; decide,hm,
     fun {x} hx => (hd x hx).trans (by decide),hn⟩
-  exact Scalar7106.scalar_false fam ht.symm (fun {x} hx => hd x hx)
+  exact Scalar7107.scalar_false fam ht.symm (fun {x} hx => hd x hx)
 end Koala7101.Protocol
 end

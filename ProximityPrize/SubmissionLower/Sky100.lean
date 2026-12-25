@@ -1,5 +1,8 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky099
+import ProximityPrize.SubmissionLower.Sky063
+import ProximityPrize.SubmissionLower.North055
+import ProximityPrize.SubmissionLower.Sky102
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -22,7 +25,7 @@ theorem Host.echo_graph (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : 1 ≤ planeY F)
-    (hl : c.L₂ ≤ 272804) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 272840) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (u : InGraph P F H) : Outcome c A₀ P z := by
   obtain rfl := Pin.graph_one q.parent p u hy
   have e : Echo.Data P F := ⟨q.parent,base_dim q.parent p u hb,hv,p,ha,hb,hy,
@@ -51,7 +54,7 @@ theorem Host.dormant (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : 1 ≤ planeY F)
-    (hl : c.L₂ ≤ 272804) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 272840) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (r : Radial.ValuePrice) : Outcome c A₀ P z := by
   rcases p.branch q.parent.prime ((p.xy.trans (q.direct_width p)).trans_lt
       (by decide)) with h|⟨H,u⟩
@@ -110,7 +113,7 @@ theorem Host.static_link (q : Host c E P false z g s t Γ h I D sh cv)
   linarith only [hd,hh,h₂,h₃,sq_nonneg (planeX F:ℚ)]
 theorem Host.linked (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
-    (hl : c.L₂ ≤ 272804) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 272840) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (r : Radial.ValuePrice) (v : Slope.QuarticPrice) : Outcome c A₀ P z := by
   rcases q.parent.projection with h|⟨hv,F,d,p⟩
   · exact q.hollow h
@@ -361,7 +364,7 @@ theorem axis_cross (hp : Parent P true) :
     ((List.Perm.swap S T []).cons _)
 theorem axis_seed_s (hp : Parent P true) :
     mixed P [S,wideBox,wideBox] = 88024^2*(degreeI P + 2*Dual.B*degreeG P) := by
-  have hv := jet_good.mul (T_good.pow 220000)
+  have hv := jet_good.mul (T_good.pow 262360)
   rw [other_face,full_seed S_good hv S_good hp.size,
     rotate3 hp.size.le hv S_good S_good,rotate3 hp.size.le S_good S_good hv,
     edge_square hp.prime hp.size (seed_first hp.seeds) hv,
@@ -373,7 +376,7 @@ theorem axis_seed_s (hp : Parent P true) :
   ring
 theorem axis_seed_t (hp : Parent P true) :
     mixed P [T,wideBox,wideBox] = 88024^2*(degreeJ P + 2*Dual.A*degreeG P) := by
-  have hv := jet_good.mul (S_good.pow 3040000)
+  have hv := jet_good.mul (S_good.pow 3042400)
   rw [full_face,full_seed T_good hv T_good hp.size,
     rotate3 hp.size.le hv T_good T_good,rotate3 hp.size.le T_good T_good hv,
     axis_zero hp hv,axis_zero hp T_good,
@@ -515,13 +518,13 @@ theorem axis_area (hp : P.IsPrime) (hd : dim P = 2) (hi : seedIdeal P ≠ ⊥) :
   have h₂ := (axis_edges hp hd hi).2
   simp only [edgeCost,List.replicate_succ,List.replicate_zero,pow_one,surfaceH,surfaceJ] at h₁ h₂
   have he : mixed P [wideBox,wideBox] = mixed P [«Y»,wideBox]+
-      3040000*mixed P [S,wideBox]+220000*mixed P [T,wideBox] := by
+      3042400*mixed P [S,wideBox]+262360*mixed P [T,wideBox] := by
     conv_lhs => arg 2; lhs; rw [full_face]
     rw [mixed_plus (proper1 hw) hd.le (jet_good.mul (S_good.pow _)) T_good,
       mixed_plus (proper1 hw) hd.le jet_good S_good]
     push_cast
     rfl
-  have ht : mixed P [«Y»,wideBox] = mixed P [«Y»,«Y»]+3040000*mixed P [«Y»,S]+220000*mixed P [«Y»,T] := by
+  have ht : mixed P [«Y»,wideBox] = mixed P [«Y»,«Y»]+3042400*mixed P [«Y»,S]+262360*mixed P [«Y»,T] := by
     rw [full_face,single_seed jet_good (jet_good.mul (S_good.pow _)) T_good hd,
       mixed_plus (proper1 jet_good) hd.le jet_good S_good,
       mixed_perm (repeat_pair S_good jet_good) hd.le (List.Perm.swap _ _ _)]
@@ -645,17 +648,17 @@ structure AxisRate (w u : ℚ) : Prop where
   positive : 0 < 101/100*w
   ceiling : 101/100*w ≤ 3252
   seven : 7 ≤ u
-  pay : 101/100*w ≤ reciprocal (72805*(101/100*w))*u
+  pay : 101/100*w ≤ reciprocal (72835*(101/100*w))*u
 theorem axis_rate (hv : 1 ≤ v) (ha : v ≤ a) (hb : 0 < b) (hr : 7 ≤ r)
     (h₁ : 101/100*b*a ≤ 3252)
-    (h₂ : 101/100*b ≤ reciprocal (72805*(101/100*b*a))*r) :
+    (h₂ : 101/100*b ≤ reciprocal (72835*(101/100*b*a))*r) :
     AxisRate (b*v) (r*v) := by
   have h₀ : 0 < v := by linarith only [hv]
   have hr' : 0 < r := by linarith only [hr]
   have hl := mul_le_mul_of_nonneg_left ha (show (0:ℚ) ≤ 101/100*b by positivity)
   rw [mul_assoc (101/100:ℚ) b v] at hl
   refine ⟨by positivity,hl.trans h₁,hr.trans (le_mul_of_one_le_right hr'.le hv),?_⟩
-  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72805))
+  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72835))
   rw [←mul_assoc,←mul_assoc _ r]
   rw [←mul_assoc (101/100:ℚ) b v] at he
   exact mul_le_mul_of_nonneg_right (h₂.trans (mul_le_mul_of_nonneg_right he hr'.le)) h₀.le
@@ -671,13 +674,13 @@ theorem axis_rate_full (hv : 1 ≤ v) (ha : v ≤ 28) :
     AxisRate (v/Plane.a θ) (34*v) := by
   rw [show v/Plane.a θ = 1/Plane.a θ*v by ring]
   apply axis_rate hv ha <;> norm_num [Plane.a,θ,reciprocal,max_def,min_def]
-theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72805)
+theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72835)
     {D : Sheet} (hd : D.Span c (val 101000000*w)) :
     D.N*Census.scale ≤ u*Census.p*D.H := by
   rw [Sheet.Span,show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]] at hd
   have hw := r.positive
   have hp := r.pay
-  have hL : (c.L:ℚ) ≤ 72805 := by exact_mod_cast hc
+  have hL : (c.L:ℚ) ≤ 72835 := by exact_mod_cast hc
   have h₁ := reciprocal_anti (mul_le_mul_of_nonneg_right hL hw.le)
   have hu : 0 ≤ u := by linarith only [r.seven]
   have h₂ := hp.trans (mul_le_mul_of_nonneg_right h₁ hu)
@@ -804,7 +807,7 @@ structure AxisBounds (P : Ideal R) (F : R) : Prop where
   width : degreeG P ≤ 228
   front : 0 ≤ degreeI P
   reverse : 0 ≤ degreeJ P
-  maxI : degreeI P ≤ 1024
+  maxI : degreeI P ≤ 1200
   maxJ : degreeJ P ≤ 14550
   seedA : (planeA F:ℚ) ≤ 11800
   paired : (planeA F:ℚ)*degreeG P ≤ 11800*93
@@ -872,7 +875,7 @@ theorem AxisBounds.jets (b : AxisBounds P F) (hp : Parent P true) :
     add_nonneg (add_nonneg b.front b.reverse) (mul_nonneg
       (by norm_num [Dual.A,Dual.B]) h₀)
   have hu : degreeI P+degreeJ P+2*(Dual.A+Dual.B)*degreeG P ≤ 16000+75*degreeG P := by
-    rw [Dual.A,Dual.B]; linarith only [b.maxI,b.maxJ,h₀]
+    rw [Dual.A,Dual.B]; linarith only [b.maxI,b.maxJ,h₀,b.width]
   have hh := (axis_index hp h₀).trans (sq_le_sq' (by linarith only [hl,hu]) hu)
   apply le_of_mul_le_mul_right _ (show 0 < 2*degreeG P by linarith only [b.one])
   linarith only [hh,mul_le_mul_of_nonneg_right b.width h₀,b.one]
@@ -882,7 +885,7 @@ structure AxisExtra (L : List (Ideal R)) : Prop where
   jets : axisPairSum L «Y» «Y»/88024^2 ≤ 14000000000
 theorem AxisSums.extra (h : AxisSums L P F k) (b : AxisBounds P F)
     (hp : Parent P true) (hk : 0 ≤ k) (hk' : k ≤ 90) : AxisExtra L := by
-  have hs : (planeB F:ℚ) ≤ 1900 := by linarith only [b.seedB,b.maxI]
+  have hs : (planeB F:ℚ) ≤ 2200 := by linarith only [b.seedB,b.maxI]
   constructor
   · exact h.count.trans ((mul_le_mul hk' b.width (degreeG_nn hp) (by norm_num)).trans (by norm_num))
   · linarith only [h.reverse,mul_le_mul hk' b.maxJ b.reverse (by norm_num),
@@ -968,8 +971,8 @@ variable {a b v u k i y : ℚ}
 structure AxisRoom (v i y : ℚ) : Prop where
   one : 1 ≤ v
   front : 0 ≤ i
-  spare : 37/5*v ≤ y
-  price : i ≤ 67/100*(y-37/5*v)
+  spare : 149/20*v ≤ y
+  price : i ≤ 4/5*(y-149/20*v)
 theorem Host.axis_room (q : Host c E P true z g s t Γ h I D sh cv)
     (he : 1496/100 ≤ E) (b : AxisBounds P F) :
     AxisRoom (degreeG P) (degreeI P) z.H := by
@@ -982,31 +985,31 @@ theorem Host.axis_room (q : Host c E P true z g s t Γ h I D sh cv)
   exact ⟨b.one,b.front,by linarith only [h₂,h₃,b.one],by linarith only [h₀,h₁,h₂,h₃,b.one,b.front]⟩
 theorem AxisRoom.low (q : AxisRoom v i y) : 7 ≤ y :=
   by linarith only [q.one,q.spare]
-theorem AxisRoom.prod (q : AxisRoom v i y) : v*i ≤ 23/1000*y^2 := by
+theorem AxisRoom.prod (q : AxisRoom v i y) : v*i ≤ 27/1000*y^2 := by
   have hv : 0 ≤ v := by linarith only [q.one]
-  linarith only [mul_le_mul_of_nonneg_left q.price hv,sq_nonneg (y-74/5*v),sq_nonneg y]
+  linarith only [mul_le_mul_of_nonneg_left q.price hv,sq_nonneg (y-149/10*v),sq_nonneg y]
 theorem AxisRoom.cap (q : AxisRoom v i y) (h : y ≤ 1500) (hv : 1496/100*v ≤ 2*y) : v ≤ 228 :=
   by linarith only [h,hv]
-theorem axis_base_a (q : AxisRoom v i y) (h₁ : 17/2*v ≤ y) (h₂ : i ≤ 59/100*(y-17/2*v)) (hb : b ≤ 18)
+theorem axis_base_a (q : AxisRoom v i y) (h₁ : 43/5*v ≤ y) (h₂ : i ≤ 69/100*(y-43/5*v)) (hb : b ≤ 18)
     (h : u*Census.scale ≤ 105*v*Census.p*(2/θ*i+b*v)+3500000000000) :
     u ≤ val 8400*(y+35)*y := by
   have hv : 0 ≤ v := by linarith only [q.one]
   have hy : 0 ≤ y := by linarith only [q.low]
-  have hm : 2/θ*i+b*v ≤ 18/5*y-12*v := by
+  have hm : 2/θ*i+b*v ≤ 421/100*y-18*v := by
     rw [θ]; linarith only [mul_le_mul_of_nonneg_right hb hv,h₁,h₂,hv]
   have hp := mul_le_mul_of_nonneg_left hm hv
   norm_num [val,Certificate.rat,unit,Census.p,Census.scale] at h ⊢
-  linarith only [h,hp, sq_nonneg (3*y-20*v),q.low,sq_nonneg y]
+  linarith only [h,hp, sq_nonneg (421*y-3600*v),q.low,sq_nonneg y]
 theorem axis_base_b (q : AxisRoom v i y) (hb : b ≤ 18)
     (h : u*Census.scale ≤ 105*v*Census.p*(2/θ*i+b*v)+3500000000000) :
     u ≤ val 12700*(y+35)*y := by
   have hv : 0 ≤ v := by linarith only [q.one]
   have hy : 0 ≤ y := by linarith only [q.low]
-  have hm : 2/θ*i+b*v ≤ 41/10*y := by
+  have hm : 2/θ*i+b*v ≤ 49/10*y-18*v := by
     rw [θ]; linarith only [mul_le_mul_of_nonneg_right hb hv,q.spare,q.price,hv]
   have hp := mul_le_mul_of_nonneg_left hm hv
   norm_num [val,Certificate.rat,unit,Census.p,Census.scale] at h ⊢
-  linarith only [h,hp,mul_le_mul_of_nonneg_right q.spare hy,q.low,sq_nonneg y]
+  linarith only [h,hp,sq_nonneg (49*y-360*v),q.low,sq_nonneg y]
 end Iris71.Geo
 end
 end
@@ -1031,7 +1034,7 @@ theorem axis_heavy (q : AxisRoom v i y) (hx : y ≤ x)
     n ≤ val 157*(x+38)^2*y := by
   have hv : 0 ≤ v := by linarith only [q.one]
   have hy : 0 ≤ y := by linarith only [q.low]
-  have ht : 380+167*v ≤ 23*(x+38) := by linarith only [q.spare,hx,hv]
+  have ht : 380+167*v ≤ 45/2*(x+38) := by linarith only [q.spare,hx,hv]
   have hp := mul_le_mul_of_nonneg_left h₁ hv
   have h₂ := mul_le_mul ht q.prod (mul_nonneg hv q.front) (by linarith only [hx,hy])
   have h₃ : y^2 ≤ (x+38)*y := by
@@ -1165,6 +1168,820 @@ theorem Host.axis_proper (q : Host c E P true z g s t Γ h I D sh cv)
     exact q.axis_strong (.inr rfl) ht (by rcases hc with ⟨rfl,_⟩|⟨rfl,_⟩ <;> decide)
       (fun _ h => (q.axis_room he b).large b.seedB h₂ h)
   exact q.axis_mild hc he b p (by omega) (by omega) hn
+end Iris71.Geo
+end
+end
+
+/- QuartzAxis -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open MvPolynomial Finset Module
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Sheet
+abbrev Spot (e : ℕ) := Fin 5 × Fin (e+1)
+variable {e : ℕ}
+section Algebra
+variable {R : Type} [CommRing R]
+def jets (u v : R) : Fin 5 → R := ![1,u,u^2,v,u*v]
+def entry (e : ℕ) (u v z : R) (i : Spot e) := z^(i.2 : ℕ) * jets u v i.1
+def coef (P : Spot e → R) (z : R) (i : Fin 5) := ∑ k : Fin (e+1), P (i,k) * z^(k:ℕ)
+def value5 (P : Spot e → R) (u v z : R) :=
+  coef P z 0 + coef P z 1 * u + coef P z 2 * u^2 + coef P z 3 * v + coef P z 4 * (u*v)
+theorem entry_eq (P : Spot e → R) (u v z : R) :
+    ∑ i, P i * entry e u v z i = value5 P u v z := by
+  rw [Fintype.sum_prod_type]
+  have h (i : Fin 5) :
+      (∑ k, P (i,k) * entry e u v z (i,k)) = coef P z i * jets u v i := by
+    simp only [entry,coef,sum_mul,mul_assoc]
+  simp_rw [h]
+  rw [Fin.sum_univ_five]
+  change coef P z 0 * 1 + _ + _ + _ + _ = _
+  rw [mul_one]
+  rfl
+theorem entry_map {S : Type} [CommRing S] (j : R →+* S) (u v z : R) (i : Spot e) :
+    j (entry e u v z i) = entry e (j u) (j v) (j z) i := by
+  have h (a : Fin 5) : j (jets u v a) = jets (j u) (j v) a := by
+    fin_cases a <;> simp [jets]
+  rw [entry,entry,map_mul,map_pow,h]
+def center (P : Spot e → R) (y : R) (i : Spot e) :=
+  ![P (0,i.2) + P (1,i.2)*y + P (2,i.2)*y^2,
+    P (1,i.2) + 2*P (2,i.2)*y, P (2,i.2), P (3,i.2) + P (4,i.2)*y,P (4,i.2)] i.1
+theorem center_ne {P : Spot e → R} (hn : P ≠ 0) (y : R) : center P y ≠ 0 := by
+  intro hz
+  apply hn
+  funext i
+  obtain ⟨a,k⟩ := i
+  have h₂ : P (2,k) = 0 := congrFun hz (2,k)
+  have h₄ : P (4,k) = 0 := congrFun hz (4,k)
+  have h₁ : P (1,k) + 2*P (2,k)*y = 0 := congrFun hz (1,k)
+  have h₃ : P (3,k) + P (4,k)*y = 0 := congrFun hz (3,k)
+  simp only [h₂,h₄,mul_zero,zero_mul,add_zero] at h₁ h₃
+  have h₀ : P (0,k) + P (1,k)*y + P (2,k)*y^2 = 0 := congrFun hz (0,k)
+  simp only [h₁,h₂,zero_mul,add_zero] at h₀
+  fin_cases a
+  · exact h₀
+  · exact h₁
+  · exact h₂
+  · exact h₃
+  · exact h₄
+theorem center_eq (P : Spot e → R) (y u v z : R) :
+    value5 (center P y) (u-y) v z = value5 P u v z := by
+  have h₀ : coef (center P y) z 0 = coef P z 0 + coef P z 1*y + coef P z 2*y^2 := by
+    simp only [coef,sum_mul,← sum_add_distrib]
+    refine sum_congr rfl fun i _ => ?_
+    change (P (0,i) + P (1,i)*y + P (2,i)*y^2) * z^(i:ℕ) = _
+    ring
+  have h₁ : coef (center P y) z 1 = coef P z 1 + 2*coef P z 2*y := by
+    simp only [coef,mul_sum,sum_mul,← sum_add_distrib]
+    refine sum_congr rfl fun i _ => ?_
+    change (P (1,i) + 2*P (2,i)*y) * z^(i:ℕ) = _
+    ring
+  have h₃ : coef (center P y) z 3 = coef P z 3 + coef P z 4*y := by
+    simp only [coef,sum_mul,← sum_add_distrib]
+    refine sum_congr rfl fun i _ => ?_
+    change (P (3,i) + P (4,i)*y) * z^(i:ℕ) = _
+    ring
+  have h₂ : coef (center P y) z 2 = coef P z 2 := rfl
+  have h₄ : coef (center P y) z 4 = coef P z 4 := rfl
+  rw [value5,value5,h₀,h₁,h₂,h₃,h₄]
+  ring
+end Algebra
+theorem produce_primitive {κ : Type} (x y : L)
+    (f : κ → Polynomial L) (a : κ → L) (P : Spot e → XField)
+    (hn : P ≠ 0) (h : ∀ z, value5 P
+      (algebraMap (Polynomial L) XField (f z))
+      (algebraMap (Polynomial L) XField (f z).derivative) (RatFunc.C (a z)) = 0) :
+    ∃ Q : Spot e → Polynomial L, (∃ i, (Q i).eval x ≠ 0) ∧
+    ∀ z, value5 Q (f z - Polynomial.C y) (f z).derivative (Polynomial.C (a z)) = 0 := by
+  let M (z : κ) := entry e (f z - Polynomial.C y) (f z).derivative (Polynomial.C (a z))
+  let P' := center P (RatFunc.C y)
+  have hv (z : κ) : ∑ j, P' j * algebraMap (Polynomial L) XField (M z j) = 0 := by
+    simp only [M,P',entry_map,map_sub,RatFunc.algebraMap_C]
+    rw [entry_eq,center_eq]
+    exact h z
+  obtain ⟨Q,hQ,hw⟩ := normalize M x P' (center_ne hn _) hv
+  refine ⟨Q,hQ,fun z => ?_⟩
+  rw [← entry_eq]
+  exact hw z
+end Sheet
+end Quartz71
+end
+end
+
+/- QuartzCast -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open MvPolynomial Finset Module
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Sheet
+def jetsPair : Fin 5 → ℕ × ℕ := ![(0,0),(1,0),(2,0),(0,1),(1,1)]
+def jetsSmall : Finset (ℕ × ℕ) := {(0,0),(1,0),(2,0),(0,1),(1,1)}
+variable {e : ℕ} {H : Law}
+theorem jetsSmall_index (hx : jetDegree H ≤ 2) (hv : degreeOf 1 H ≤ 1) :
+    ∀ d ∈ H.support, jetIndex d ∈ jetsSmall := by
+  intro d hd
+  have h₀ := (jet_index hd).trans hx
+  have h₁ := (le_degreeOf_of_mem_support 1 hd).trans hv
+  simp only [jetsSmall,jetIndex,mem_insert,mem_singleton,Prod.mk.injEq]
+  omega
+theorem jetsSmall_exists (d : ℕ × ℕ) (hd : d ∈ jetsSmall) : ∃ i : Fin 5, jetsPair i = d := by
+  simp only [jetsSmall,mem_insert,mem_singleton] at hd
+  rcases hd with rfl|rfl|rfl|rfl|rfl
+  · exact ⟨0,rfl⟩
+  · exact ⟨1,rfl⟩
+  · exact ⟨2,rfl⟩
+  · exact ⟨3,rfl⟩
+  · exact ⟨4,rfl⟩
+def entries (e : ℕ) (H : Law) (j : Spot e) :=
+  (slice H (jetsPair j.1).1 (jetsPair j.1).2).coeff j.2
+theorem entries_ne (hn : H ≠ 0) (hm : degreeOf 2 H < p) (he : seedDegree H ≤ e)
+    (hx : jetDegree H ≤ 2) (hv : degreeOf 1 H ≤ 1) : entries e H ≠ 0 := by
+  intro hz
+  obtain ⟨d,hd⟩ := support_nonempty.mpr hn
+  obtain ⟨i,hi⟩ := jetsSmall_exists _ (jetsSmall_index hx hv d hd)
+  have hh := slice_ne hm hd
+  let P := slice H (d 0) (d 1)
+  have ht : P.natDegree < e+1 := Nat.lt_succ_of_le ((slice_degree ..).trans he)
+  apply Polynomial.leadingCoeff_ne_zero.mpr hh
+  have hv' : entries e H (i,⟨P.natDegree,ht⟩) = 0 := congrFun hz _
+  simp only [entries,hi,jetIndex] at hv'
+  exact hv'
+theorem entries_coef (he : seedDegree H ≤ e) (i : Fin 5) (z : K) :
+    coef (entries e H) (seed z) i = atom H (jetsPair i).1 (jetsPair i).2 z := by
+  rw [atom,Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le ((slice_degree ..).trans he)),
+    ← Fin.sum_univ_eq_sum_range]
+  rfl
+theorem entries_eval (he : seedDegree H ≤ e) (hx : jetDegree H ≤ 2) (hv : degreeOf 1 H ≤ 1)
+    (u v : XField) (z : K) : value5 (entries e H) u v (seed z) =
+    eval ![u,v,seed z,seed (σ z)] H := by
+  rw [value5,eval_slices _ (jetsSmall_index hx hv)]
+  simp only [entries_coef he,jetsSmall,sum_insert (by decide : (0,0) ∉
+    ({(1,0),(2,0),(0,1),(1,1)} : Finset (ℕ × ℕ))),
+    sum_insert (by decide : (1,0) ∉ ({(2,0),(0,1),(1,1)} : Finset (ℕ × ℕ))),
+    sum_insert (by decide : (2,0) ∉ ({(0,1),(1,1)} : Finset (ℕ × ℕ))),
+    sum_insert (by decide : (0,1) ∉ ({(1,1)} : Finset (ℕ × ℕ))),sum_singleton]
+  change atom H 0 0 z + atom H 1 0 z * u + atom H 2 0 z * u^2 +
+    atom H 0 1 z * v + atom H 1 1 z * (u*v) = _
+  unfold atom
+  ring
+theorem entries_apply (he : seedDegree H ≤ e) (hx : jetDegree H ≤ 2) (hv : degreeOf 1 H ≤ 1)
+    {g : Decoders} {z : K} (hz : eval (point g z) H = 0) :
+    value5 (entries e H) (algebraMap (Polynomial L) XField (liftPoly (g z)))
+      (algebraMap (Polynomial L) XField (liftPoly (g z)).derivative)
+      (RatFunc.C (algebraMap K L z)) = 0 := by
+  change value5 (entries e H) _ _ (seed z) = 0
+  have hh : (liftPoly (g z)).derivative = liftPoly (g z).derivative := Polynomial.derivative_map ..
+  rw [entries_eval he hx hv,hh]
+  exact hz
+end Sheet
+end Quartz71
+end
+end
+
+/- QuartzLocal -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open MvPolynomial Finset Module
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Sheet
+variable {e : ℕ}
+def sp (Q : Spot e → Polynomial L) (x : L) (i : Fin 5) : Vec e :=
+  fun k => (Q (i,k)).eval x
+def spD (Q : Spot e → Polynomial L) (x : L) (i : Fin 5) : Vec e :=
+  fun k => (Q (i,k)).derivative.eval x
+theorem coef_sp (Q : Spot e → Polynomial L) (x z : L) (i : Fin 5) :
+    (coef Q (Polynomial.C z) i).eval x = atZ (sp Q x i) z := by
+  rw [coef,Polynomial.eval_finsetSum]
+  simp only [Polynomial.eval_mul,Polynomial.eval_pow,Polynomial.eval_C,atZ,sp]
+theorem coef_spD (Q : Spot e → Polynomial L) (x z : L) (i : Fin 5) :
+    (coef Q (Polynomial.C z) i).derivative.eval x = atZ (spD Q x i) z := by
+  rw [coef,Polynomial.derivative_sum,Polynomial.eval_finsetSum]
+  refine sum_congr rfl fun j _ => ?_
+  rw [← map_pow,Polynomial.derivative_mul,Polynomial.derivative_C,mul_zero,add_zero,
+    Polynomial.eval_mul,Polynomial.eval_C]
+  rfl
+variable {Q : Spot e → Polynomial L} {f : Polynomial L} {x y z : L}
+theorem hit₀ (hh : f.eval x = y)
+    (he : value5 Q (f - Polynomial.C y) f.derivative (Polynomial.C z) = 0) :
+    form (b := 2) ![sp Q x 0,sp Q x 3,0] (f.derivative.eval x) z = 0 := by
+  have ha : (value5 Q (f - Polynomial.C y) f.derivative (Polynomial.C z)).eval x = 0 := by
+    rw [he,Polynomial.eval_zero]
+  rw [form2,atZ_zero,zero_mul,add_zero]
+  simpa only [value5,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_sub,Polynomial.eval_pow,
+    Polynomial.eval_C,hh,sub_self,mul_zero,zero_mul,add_zero,zero_pow (by decide : 2 ≠ 0),
+    coef_sp] using ha
+theorem hit₁ (hh : f.eval x = y) (hd : sp Q x 3 = 0)
+    (he : value5 Q (f - Polynomial.C y) f.derivative (Polynomial.C z) = 0) :
+    form (b := 2) ![spD Q x 0,sp Q x 1 + spD Q x 3,sp Q x 4] (f.derivative.eval x) z = 0 := by
+  have ha : (value5 Q (f - Polynomial.C y) f.derivative (Polynomial.C z)).derivative.eval x = 0 := by
+    rw [he,map_zero,Polynomial.eval_zero]
+  rw [form2,atZ_add]
+  simp only [value5,pow_two,map_add,Polynomial.derivative_mul,map_sub,Polynomial.derivative_C,
+    Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_sub,Polynomial.eval_C,
+    hh,sub_self,sub_zero,mul_zero,zero_mul,add_zero,zero_add,coef_spD,coef_sp,hd,atZ_zero] at ha
+  linear_combination ha
+theorem miss₀ (hh : f.eval x ≠ y) (ha : sp Q x 0 = 0) (hd : sp Q x 3 = 0)
+    (hr : sp Q x 4 = 0)
+    (he : value5 Q (f - Polynomial.C y) f.derivative (Polynomial.C z) = 0) :
+    form (b := 1) ![sp Q x 1 - y • sp Q x 2,sp Q x 2] (f.eval x) z = 0 := by
+  have hv : (value5 Q (f - Polynomial.C y) f.derivative (Polynomial.C z)).eval x = 0 := by
+    rw [he,Polynomial.eval_zero]
+  simp only [value5,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_sub,Polynomial.eval_pow,
+    Polynomial.eval_C,coef_sp,ha,hd,hr,atZ_zero,zero_mul,zero_add,add_zero] at hv
+  rw [form1,atZ_sub,atZ_smul]
+  apply (mul_eq_zero.mp (show (f.eval x-y)*(atZ (sp Q x 1) z - y*atZ (sp Q x 2) z +
+    atZ (sp Q x 2) z * f.eval x) = 0 from ?_)).resolve_left (sub_ne_zero.mpr hh)
+  linear_combination hv
+end Sheet
+end Quartz71
+end
+end
+
+/- QuartzChoose -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open MvPolynomial Finset Module
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical
+namespace Sheet
+variable {e : ℕ} {κ : Type}
+def Allowed (f : κ → Polynomial L) (a : κ → L) (x y : L) (e : ℕ) : Prop :=
+  ∃ A : Station 2 1 e, A.x = x ∧ A.y = y ∧ ∀ z, A.covers (f z) (a z)
+variable {f : κ → Polynomial L} {a : κ → L} {x y : L}
+theorem of_slope {P : Mat 2 e} (hn : P ≠ 0)
+    (hh : ∀ z, (f z).eval x = y → form P ((f z).derivative.eval x) (a z) = 0) :
+    Allowed f a x y e := by
+  refine ⟨⟨x,y,true,poly P,poly_ne hn,(poly_deg P).1,(poly_deg P).2⟩,rfl,rfl,?_⟩
+  intro z hz
+  change eval ![(f z).derivative.eval x,a z] (poly P) = 0
+  rw [poly_eval]
+  exact hh z hz
+theorem of_value {P : Mat 1 e} (hn : P ≠ 0)
+    (hh : ∀ z, (f z).eval x ≠ y → form P ((f z).eval x) (a z) = 0) :
+    Allowed f a x y e := by
+  refine ⟨⟨x,y,false,poly P,poly_ne hn,(poly_deg P).1,(poly_deg P).2⟩,rfl,rfl,?_⟩
+  intro z hz
+  change eval ![(f z).eval x,a z] (poly P) = 0
+  rw [poly_eval]
+  exact hh z hz
+theorem allowed_of_primitive {Q : Spot e → Polynomial L}
+    (hn : ∃ i, (Q i).eval x ≠ 0)
+    (hq : ∀ z, value5 Q (f z - Polynomial.C y) (f z).derivative (Polynomial.C (a z)) = 0) :
+    Allowed f a x y e := by
+  by_contra hall
+  have h₀ : (![sp Q x 0,sp Q x 3,0] : Mat 2 e) = 0 := by
+    by_contra hn'
+    exact hall (of_slope hn' fun z hz => hit₀ hz (hq z))
+  have ha : sp Q x 0 = 0 := congrFun h₀ 0
+  have hd : sp Q x 3 = 0 := congrFun h₀ 1
+  have h₁ : (![spD Q x 0,sp Q x 1 + spD Q x 3,sp Q x 4] : Mat 2 e) = 0 := by
+    by_contra hn'
+    exact hall (of_slope hn' fun z hz => hit₁ hz hd (hq z))
+  have hr : sp Q x 4 = 0 := congrFun h₁ 2
+  have h₂ : (![sp Q x 1 - y • sp Q x 2,sp Q x 2] : Mat 1 e) = 0 := by
+    by_contra hn'
+    exact hall (of_value hn' fun z hz => miss₀ hz ha hd hr (hq z))
+  have hc : sp Q x 2 = 0 := congrFun h₂ 1
+  have hb : sp Q x 1 - y • sp Q x 2 = 0 := congrFun h₂ 0
+  rw [hc,smul_zero,sub_zero] at hb
+  obtain ⟨⟨i,j⟩,hh⟩ := hn
+  apply hh
+  fin_cases i
+  · exact congrFun ha j
+  · exact congrFun hb j
+  · exact congrFun hc j
+  · exact congrFun hd j
+  · exact congrFun hr j
+theorem allowed_of_value5 {P : Spot e → XField} (hn : P ≠ 0)
+    (hp : ∀ z, value5 P (algebraMap (Polynomial L) XField (f z))
+      (algebraMap (Polynomial L) XField (f z).derivative) (RatFunc.C (a z)) = 0)
+    (x y : L) : Allowed f a x y e := by
+  obtain ⟨Q,hu,hw⟩ := produce_primitive x y f a P hn hp
+  exact allowed_of_primitive hu hw
+end Sheet
+end Quartz71
+end
+end
+
+/- QuartzQuadratic -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Quartz71
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
+open MvPolynomial
+open K1_14 (L liftPoly)
+open Soft.Twist (p σ)
+open scoped Classical Polynomial
+variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
+open Sheet
+theorem Input.quadratic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
+    {H : Law} (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1)
+    (hm : degreeOf 2 H < p) (hx : jetDegree H ≤ 2)
+    (hc : Counts g Γ H) : Γ.card ≤ 4009 * seedDegree H + 23 := by
+  let f (z : Γ) := liftPoly (g z)
+  let l (z : Γ) := algebraMap K L z
+  have ht (i : I) : Allowed f l (anchor i) (symbol r i) (seedDegree H) := by
+    exact allowed_of_value5 (f := f) (a := l) (entries_ne hn hm le_rfl hx hv)
+      (fun z => entries_apply le_rfl hx hv (hc z z.property)) _ _
+  unfold Allowed at ht
+  choose A hx hy hw using ht
+  exact h.station_count hΓ A hx hy fun z hz i => hw i ⟨z,hz⟩
+theorem Input.quadratic_direct (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
+    {H : Law} {N : ℕ} (hir : Irreducible H) (hv : degreeOf 1 H = 1)
+    (hx : jetDegree H ≤ 2)
+    (hf : Fee (jetDegree H) (degreeOf 2 H) (degreeOf 3 H) N)
+    (hc : Counts g Γ H) : Γ.card ≤ N := by
+  have caps : degreeOf 2 H ≤ 750 ∧ degreeOf 3 H ≤ 30 ∧ 397*10^12 ≤ N := by
+    generalize jetDegree H = x at hx hf
+    generalize degreeOf 2 H = b at hf ⊢
+    generalize degreeOf 3 H = c at hf ⊢
+    cases hf <;> omega
+  have hc' := h.quadratic hΓ hir.ne_zero hv.le (caps.1.trans_lt (by decide)) hx hc
+  unfold seedDegree Soft.Twist.p at hc'
+  omega
+end Quartz71
+end
+end
+
+/- IrisAxisCubic -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+variable {P : Ideal R} {c : Phase} {z : Entry} {E : ℚ} {F : R} {d : ℕ} {H : Raw}
+variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
+variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
+theorem Host.axis_cubic (q : Host c E P true z g s t Γ h I D sh cv)
+    (he : 1496/100 ≤ E) (hv : dim (planeIdeal P) = 3)
+    (p : PlaneLaw P F d) (l : InGraph P F H) (hy : planeY F = 1)
+    (hx : planeX F ≤ 3) : Outcome c A₀ P z := by
+  have b := q.axis_bounds he hv p hy.ge
+  have ha : planeA F ≤ 11800 := by exact_mod_cast b.seedA
+  have hb := b.seedB
+  have hi := q.axisI
+  rw [Entry.I,Dual.B] at hi
+  have hi' := mul_le_mul_of_nonneg_right he b.front
+  have hg := q.axisG
+  have hg' := mul_le_mul_of_nonneg_right he (degreeG_nn q.parent)
+  obtain ⟨G,j⟩ := Slope.represent l.lift l.proportional p q.labels
+  obtain ⟨_,_,_,_,_,u,_⟩ := q.packet.input q.tuning.low q.tuning.high
+  have hn := q.number
+  have ha' := j.first.trans_lt (ha.trans_lt (show 11800 < p7000 by decide))
+  apply q.small_front
+  norm_num [val,unit,Certificate.rat,Census.scale] at hn ⊢
+  by_cases h₂ : planeX F ≤ 2
+  · have hh := u.quadratic q.sample j.irred.ne_zero ((j.slope.trans hy).le)
+      ha' (j.width.trans_le h₂) j.samples
+    unfold Quartz71.seedDegree Soft.Twist.p at hh
+    rw [j.first,j.second] at hh
+    have hv' := Nat.cast_le (α:=ℚ) |>.mpr hh
+    push_cast at hv'
+    have ha'' := b.seedA
+    linarith only [hi,hg,hi',hg',hn,hb,b.one,hv',ha'',b.front]
+  have h₃ : planeX F = 3 := by omega
+  have hu := p.fee_le q.parent.size
+  rw [hy,h₃,Plane.fee,θ] at hu
+  norm_num at hu
+  have hm : 42614129160 ≤ p7000*max (planeB F) 20+400010 :=
+    (show 42614129160 ≤ p7000*20+400010 by decide).trans
+      (Nat.add_le_add_right (Nat.mul_le_mul_left _ (le_max_right ..)) _)
+  have hh := u.general_cubic q.sample hm j.irred.ne_zero ha' (j.width.trans_le hx)
+    (j.slope.trans hy).le (by
+      unfold Quartz71.seedDegree Soft.Twist.p p7000
+      rw [j.first,j.second];omega) j.samples
+  have hv' := Nat.cast_le (α:=ℚ) |>.mpr hh
+  unfold p7000 at hv'
+  push_cast at hv'
+  rcases le_total (planeB F:ℚ) 20 with hl|hl
+  · rw [max_eq_right hl] at hv'
+    linarith only [hi,hg,hi',hg',hn,b.front,hv',hu]
+  rw [max_eq_left hl] at hv'
+  linarith only [hi,hg,hi',hg',hn,hb,b.one,hv',b.front]
+end Iris71.Geo
+end
+end
+
+/- IrisAxisClip -/
+section
+set_option maxHeartbeats 1250000
+namespace Iris71.Dual
+open Finset Census
+variable {P : Phase} {C : Sheet} {z : Entry} {E r x f d : ℚ}
+variable {ι κ : Type*} {I : Finset ι} {J : Finset κ} {s : ι → Sheet} {l : κ → Curve}
+def Sheet.clip (C : Sheet) (h : 0 ≤ z.N) : Sheet :=
+  ⟨min C.N z.N,C.n,C.H,le_min C.samples h,C.degree,C.height⟩
+theorem Sheet.Span.clip (hc : C.Span P d) (h : 0 ≤ z.N) : (C.clip h).Span P d :=
+  (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (min_le_left C.N z.N) (reciprocal_nn _)) scale_pos.le).trans hc
+theorem Allocation.clip (a : Allocation P E z I J s l) (h : 0 ≤ z.N) :
+    Allocation P E z I J (fun i => (s i).clip h) l := by
+  refine ⟨fun i hi ht => Sheet.Span.clip (a.cart i hi ht) h,a.curve,?_,a.charge⟩
+  intro ht
+  by_cases hb : ∀ i ∈ I, (s i).N ≤ z.N
+  · apply (a.samples ht).trans
+    apply add_le_add_left
+    exact Finset.sum_le_sum (fun i hi => le_min le_rfl (hb i hi))
+  push Not at hb
+  obtain ⟨i,hi,hb⟩ := hb
+  refine le_trans ?_ (le_add_of_nonneg_right (Finset.sum_nonneg (fun j _ => (l j).samples)))
+  exact (show z.N ≤ ((s i).clip h).N from le_min hb.le le_rfl).trans
+    (Finset.single_le_sum (fun j _ => ((s j).clip h).samples) hi)
+theorem Allocation.axis_parent (a : Allocation P E z I J s l)
+    (hf : Frame P E) (hp : P.Tangent) (h : 0 ≤ z.N)
+    (hx : 0 ≤ x) (hb : x*z.N ≤ B*f)
+    (hs : ∀ i ∈ I, ∀ r, Active z r → (s i).Axis P r f) :
+    P.AxisPaid z x := by
+  apply (a.clip h).axis hf hp (fun i _ =>
+    (mul_le_mul_of_nonneg_left (min_le_right (s i).N z.N) hx).trans hb)
+  intro i hi r hr
+  obtain ⟨d,hd,hc,hn,he⟩ := (hs i hi r hr).span
+  exact ⟨d,hd,hc,hn,he.clip h⟩
+end Iris71.Dual
+end
+
+/- IrisAxisPayment -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+variable {P : Ideal R} {c : Phase} {z : Entry} {E : ℚ} {F : R} {d : ℕ} {H : Raw}
+variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
+variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
+theorem Host.axis_paid (q : Host c E P true z g s t Γ h I D sh cv)
+    (p : PlaneLaw P F d) (hy : 1 ≤ planeY F) (ht : c.Tangent)
+    {x f : ℚ} (hx : 0 ≤ x) (hf : f = Plane.fee θ (planeX F) (planeY F))
+    (h₆ : f ≤ 6) (hb : x*z.N ≤ B*f) : c.AxisPaid z x := by
+  apply q.alloc.axis_parent q.frame ht q.charged.samples hx hb
+  intro i hi r hr
+  obtain ⟨J,Γ',s',a,he,hl,_⟩ := q.panels i hi hr.1
+  have hs := q.alloc.cart i hi hr.1
+  rw [he] at hs ⊢
+  have hje := projected_dimension a.prime a.size a.seeds true
+  exact (a.reads p.prime (hl p.mem) p.free hy).axis q.frame hs hr
+    (by exact_mod_cast p.xy) (by exact_mod_cast hy) (surfaceN_nn hje.le)
+    (projected_N a.prime a.size a.seeds true) hf h₆
+end Iris71.Geo
+end
+end
+
+/- QuartzTinyLinear -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial
+open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+def TinyLinear : Prop :=
+  ∀ {P : Ideal R} {c : Phase} {z : Entry} {E : ℚ} {F : R} {H : Raw}
+    {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ}
+    {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve},
+    Host c E P true z g s t Γ h I D sh cv →
+    ((c = Dual.first ∧ E = E₁) ∨ (c = Dual.second ∧ E = E₂)) →
+    dim (planeIdeal P) = 3 → PlaneLaw P F 1 → InGraph P F H →
+    1 ≤ planeA F → 1 ≤ planeB F → planeA F ≤ 11000 → planeB F ≤ 2000 →
+    0 < tinyFee (planeX F) (planeY F) →
+    Γ.card ≤ (if planeY F = 2 then 14000 else 400000) * (2130706433*planeB F+30100)
+end Iris71.Geo.Radial
+end
+end
+
+/- AtlasRelaySeeds71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+variable {P : Ideal R} {c : Phase} {z : Entry} {E : ℚ} {F : R} {d : ℕ} {H : Raw}
+variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
+variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
+namespace Radial
+open MvPolynomial
+theorem seed_positive (p : PlaneLaw P F d) (v : InGraph P F H) (l : TwoLight P)
+    (hy : 1 ≤ planeY F) : 1 ≤ planeA F ∧ 1 ≤ planeB F := by
+  obtain ⟨G,u⟩ := make_law p v hy
+  have hn : tangent F (jetH H) ∉ P := axis_det l v
+  have h₃ : degreeOf 3 (jetH H) ≤ planeA F := by
+    rw [u.shift]
+    refine (degreeOf_add_le ..).trans (max_le ((degreeOf_mul_le ..).trans ?_) ?_)
+    · rw [degreeOf_X_of_ne (by decide : (3:Fin 5) ≠ 2),add_zero]
+      exact degreeOf_le_iff.mpr fun e he => (u.balance.bottom _ he).2.2.1
+    exact degreeOf_le_iff.mpr fun e he => (u.balance.top _ he).2.2.1
+  have h₄ : degreeOf 4 (jetH H) ≤ planeB F := by
+    rw [u.shift]
+    refine (degreeOf_add_le ..).trans (max_le ((degreeOf_mul_le ..).trans ?_) ?_)
+    · rw [degreeOf_X_of_ne (by decide : (4:Fin 5) ≠ 2),add_zero]
+      exact degreeOf_le_iff.mpr fun e he => (u.balance.bottom _ he).2.2.2
+    exact degreeOf_le_iff.mpr fun e he => (u.balance.top _ he).2.2.2
+  rw [tangent_apply] at hn
+  constructor
+  · by_contra! ha
+    apply hn
+    rw [pderiv_eq_zero_of_degreeOf_eq_zero (show degreeOf 3 F = 0 from Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ ha)),
+      pderiv_eq_zero_of_degreeOf_eq_zero (show degreeOf 3 (jetH H) = 0 by omega),
+      zero_mul,mul_zero,sub_zero]
+    exact P.zero_mem
+  by_contra! hb
+  apply hn
+  rw [pderiv_eq_zero_of_degreeOf_eq_zero (show degreeOf 4 F = 0 from Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hb)),
+    pderiv_eq_zero_of_degreeOf_eq_zero (show degreeOf 4 (jetH H) = 0 by omega),
+    zero_mul,mul_zero,sub_zero]
+  exact P.zero_mem
+end Radial
+theorem Host.vote_caps (q : Host c E P true z g s t Γ h I D sh cv)
+    (he : 1496/100 ≤ E) (hv : dim (planeIdeal P) = 3)
+    (p : PlaneLaw P F 1) (hy : 1 ≤ planeY F) :
+    planeA F ≤ 11000 ∧ planeB F ≤ 2000 := by
+  have b := q.axis_bounds he hv p hy
+  constructor
+  · by_cases h₀ : 500 ≤ planeA F
+    · have hj := q.axisJ
+      rw [Entry.R,Dual.A] at hj
+      have hu := p.lowerJ q.parent.prime q.parent.size hv
+      norm_num [θ] at hu
+      have ht : (planeA F:ℚ) ≤ 11000 := by
+        linarith only [q.grades.back (p.back h₀),q.charged.degree,hj,hu,
+          mul_le_mul_of_nonneg_right he b.reverse]
+      exact_mod_cast ht
+    omega
+  by_cases h₀ : 17 ≤ planeB F
+  · have hi := q.axisI
+    rw [Entry.I,Dual.B] at hi
+    have hf := p.front hy (.inl ⟨hy.trans p.xy,h₀⟩)
+    have ht : (planeB F:ℚ) ≤ 2000 := by
+      linarith only [q.grades.front hf,q.charged.degree,hi,b.seedB,
+        mul_le_mul_of_nonneg_right he b.front]
+    exact_mod_cast ht
+  omega
+end Iris71.Geo
+end
+end
+
+/- AtlasRelayClass71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+variable {P : Ideal R} {c : Phase} {z : Entry} {E : ℚ} {F : R} {d : ℕ} {H : Raw}
+variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
+variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
+theorem PlaneLaw.family_vote (p : PlaneLaw P F d) (hy : 1 ≤ planeY F)
+    (hx : planeY F ≤ 2 → 4 ≤ planeX F) (hb : 1 ≤ planeB F) :
+    Classified (Radial.family (planeX F) (planeY F) (planeB F)) P := by
+  unfold Radial.family
+  split
+  · rename_i hh
+    rcases hh with hl|hl
+    · exact p.full (.inl hl)
+    exact p.full (.inr (.inl ⟨hy,hl⟩))
+  rename_i hh
+  split
+  · rename_i hh'
+    exact p.weak hy hh'.ge hb
+  split
+  · rename_i h₀
+    exact p.front hy (.inr (.inr (.inr ⟨hx (by omega),h₀⟩)))
+  exact .inl rfl
+theorem Host.vote_floors (q : Host c E P true z g s t Γ h I D sh cv)
+    (he : 0 ≤ E) (hv : dim (planeIdeal P) = 3)
+    (p : PlaneLaw P F 1) :
+    Radial.floorG E (planeX F) (planeY F) ≤ z.G ∧
+    Radial.floorH E (planeX F) (planeY F) (planeB F) ≤ z.H ∧
+    Radial.floorJ E (planeX F) (planeY F) (planeA F) ≤ z.J := by
+  have hG : Radial.floorG E (planeX F) (planeY F) ≤ z.G := by
+    rw [q.axisG]
+    exact mul_le_mul_of_nonneg_left (p.fee_le q.parent.size) he
+  refine ⟨hG,?_,?_⟩
+  · have hi := mul_le_mul_of_nonneg_left (p.lowerI q.parent.prime q.parent.size hv) he
+    rw [← q.axisI,Entry.I] at hi
+    norm_num [Dual.B] at hi
+    rw [Radial.floorH,add_comm,←le_sub_iff_add_le,div_le_iff₀ (mul_pos (by norm_num) Dual.B_pos)]
+    unfold Plane.a Dual.B
+    linarith only [hG,hi]
+  have hj := mul_le_mul_of_nonneg_left (p.lowerJ q.parent.prime q.parent.size hv) he
+  rw [← q.axisJ,Entry.R] at hj
+  norm_num [Dual.A] at hj
+  rw [Radial.floorJ,add_comm,←le_sub_iff_add_le,div_le_iff₀ (mul_pos (by norm_num) Dual.A_pos)]
+  unfold Plane.a Dual.A
+  linarith only [hG,hj]
+end Iris71.Geo
+end
+end
+
+/- AtlasRelayPaid71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+variable {P : Ideal R} {c : Phase} {z : Entry} {E : ℚ} {F : R} {d : ℕ} {H : Raw}
+variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
+variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
+theorem Host.vote_apply (q : Host c E P true z g s t Γ h I D sh cv)
+    (he : 0 ≤ E) (ht : c.Tangent) (hv : dim (planeIdeal P) = 3)
+    (p : PlaneLaw P F 1) (hy : 1 ≤ planeY F)
+    (hx : planeY F ≤ 2 → 4 ≤ planeX F) (hb : 1 ≤ planeB F)
+    {i : ℕ} (hi : i < A₀.size)
+    (v : Radial.Vote (A₀.item i) E (planeX F) (planeY F) (planeA F) (planeB F) z.N) :
+    Outcome c A₀ P z := by
+  let f := Radial.family (planeX F) (planeY F) (planeB F)
+  have u := q.refresh f
+  obtain ⟨hg,hh,hj⟩ := q.vote_floors he hv p
+  refine ⟨f,p.family_vote hy hx hb,.axis u.charged
+    ⟨i,hi,v.cls.symm,v.G.trans hg,v.H.trans hh,v.J.trans hj,
+      v.g.trans hg,v.h.trans hh,v.j.trans hj,?_⟩⟩
+  split
+  · exact u.plain
+  rename_i hz
+  obtain ⟨hf,hn⟩ := v.paid.resolve_left hz
+  exact u.axis_paid p hy ht (val_nn _) rfl hf hn
+theorem Host.tiny_front (q : Host c E P true z g s t Γ h I D sh cv)
+    (he : 1496/100 ≤ E) (hv : dim (planeIdeal P) = 3)
+    (p : PlaneLaw P F 1) (hy : 1 ≤ planeY F)
+    (hc : Γ.card ≤ 14000*(2130706433*planeB F+30100)) : Outcome c A₀ P z := by
+  apply q.small_front
+  have b := q.axis_bounds he hv p hy
+  have hi := q.axisI
+  rw [Entry.I,Dual.B] at hi
+  have hi' := mul_le_mul_of_nonneg_right he b.front
+  have hg := q.axisG
+  have hg' := mul_le_mul_of_nonneg_right he (degreeG_nn q.parent)
+  have hn := q.number
+  have ht := Nat.cast_le (α:=ℚ) |>.mpr hc
+  push_cast at ht
+  norm_num [val,unit,Certificate.rat,Census.scale] at hn ⊢
+  have hb := p.lowerI q.parent.prime q.parent.size hv
+  norm_num [θ] at hb
+  linarith only [hi,hi',hg,hg',b.one,hb,b.front,ht,hn]
+end Iris71.Geo
+end
+end
+
+/- AtlasRelayDecision71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+variable {P : Ideal R} {c : Phase} {z : Entry} {E : ℚ} {F : R} {d : ℕ} {H : Raw}
+variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
+variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
+variable {lo hi : ℕ}
+open Radial (Voting tinyFee TinyLinear)
+theorem Host.vote_graph (q : Host c E P true z g s t Γ h I D sh cv)
+    (hc : (c = Dual.first ∧ E = E₁) ∨ (c = Dual.second ∧ E = E₂))
+    (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d) (v : InGraph P F H)
+    (hy : 1 ≤ planeY F) (hl : lo ≤ h) (hh : h ≤ hi)
+    (vote : Voting A₀ E lo hi) (rv : Radial.ValuePrice) (vq : Slope.QuarticPrice) (tn : TinyLinear) :
+    Outcome c A₀ P z := by
+  have he : 1496/100 ≤ E := by
+    rcases hc with ⟨_,rfl⟩|⟨_,rfl⟩ <;> norm_num [E₁,E₂]
+  have ht : c.Tangent := by
+    rcases hc with ⟨rfl,_⟩|⟨rfl,_⟩
+    · exact tangent_first
+    exact tangent_second
+  have hd := p.degree_one q.parent.prime q.parent.size ((v.lift.fits p.free).polar p.xy hy)
+    v.graph.law v.graph.live
+  subst d
+  have h₂ : TwoLight P := q.parent.light
+  obtain ⟨ha,hb⟩ := Radial.seed_positive p v h₂ hy
+  obtain ⟨ha',hb'⟩ := q.vote_caps he hv p hy
+  have nt := tn q hc hv p v ha hb ha' hb'
+  by_cases hx : planeY F ≤ 2 → 4 ≤ planeX F
+  · have hq (hx' : planeX F = 4) (hy' : planeY F = 1) (hb₀ : planeB F ≤ 30) :
+        Γ.card ≤ 340000*(2130706433*planeB F+30100) :=
+      Slope.quartic rv vq q.packet q.tuning q.sample p hy' hx' (by omega) hb le_rfl hb₀ q.labels
+    have hm (h₃ : 3 ≤ planeY F) (hu : 0 < tinyFee (planeX F) (planeY F)) :
+        Γ.card ≤ 400000*(2130706433*planeB F+30100) := by
+      have ht' := nt hu
+      rw [ite_eq_right (by omega : planeY F ≠ 2)] at ht'
+      exact ht'
+    obtain ⟨i,hi',vi⟩ := vote q.packet hl hh q.sample q.labels p v h₂ hy hx ha hb (by omega) hb'
+      q.charged.samples q.charged.limit q.number hq hm
+    exact q.vote_apply (by linarith only [he]) ht hv p hy hx hb hi' vi
+  push Not at hx
+  by_cases hy' : planeY F = 1
+  · exact q.axis_cubic he hv p v hy' (by omega)
+  have h₀ : planeY F = 2 := by omega
+  have h₁ := p.xy
+  have h₃ : 0 < tinyFee (planeX F) (planeY F) := by
+    rcases (show planeX F = 2 ∨ planeX F = 3 by omega) with ha|ha <;>
+      rw [ha,h₀] <;> decide
+  have hsmall := nt h₃
+  rw [ite_eq_left h₀] at hsmall
+  exact q.tiny_front he hv p hy hsmall
+end Iris71.Geo
+end
+end
+
+/- AtlasRelayParents71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+variable {P : Ideal R} {c : Phase} {z : Entry} {E : ℚ} {F : R} {d : ℕ} {H : Raw}
+variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
+variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
+variable {lo hi : ℕ}
+open Radial (Voting tinyFee TinyLinear)
+theorem Host.vote_axis (q : Host c E P true z g s t Γ h I D sh cv)
+    (hd : z.N*Census.scale+debit z ≤ Γ.card)
+    (hc : (c = Dual.first ∧ E = E₁) ∨ (c = Dual.second ∧ E = E₂))
+    (hl : lo ≤ h) (hh : h ≤ hi)
+    (vote : Voting A₀ E lo hi) (rv : Radial.ValuePrice) (vq : Slope.QuarticPrice) (tn : TinyLinear) :
+    Outcome c A₀ P z := by
+  have he : 1496/100 ≤ E := by
+    rcases hc with ⟨_,rfl⟩|⟨_,rfl⟩ <;> norm_num [E₁,E₂]
+  have he' : 14 ≤ E := by linarith only [he]
+  rcases q.parent.projection with hv|⟨hv,F,d,p⟩
+  · exact q.hollow_axis hd he' (by rcases hc with ⟨rfl,_⟩|⟨rfl,_⟩ <;> decide) hv rv
+  by_cases hy : planeY F = 0
+  · exact q.scalar_axis hd he' hv p hy rv
+  have hy' := Nat.pos_of_ne_zero hy
+  have hy₀ : planeY F < p7000 := by
+    have hb := (q.axis_bounds he hv p hy').width
+    have hx : (planeY F:ℚ) ≤ planeX F := by exact_mod_cast p.xy
+    have hy₁ : (planeY F:ℚ) ≤ θ*planeX F + (1-θ)*planeY F := by
+      unfold θ
+      linarith only [hx]
+    have ht := (le_mul_of_one_le_left (le_trans (Nat.cast_nonneg _) hy₁)
+      (show (1:ℚ) ≤ d by exact_mod_cast p.pos)).trans (p.lowerG q.parent.size)
+    have h₂ : (planeY F:ℚ) ≤ 228 := hy₁.trans (ht.trans hb)
+    exact lt_of_le_of_lt (show planeY F ≤ 228 by exact_mod_cast h₂) (by decide)
+  rcases p.branch q.parent.prime hy₀ with hp|⟨H,v⟩
+  · exact q.axis_proper hd he' hc hv p hy' hp
+  exact q.vote_graph hc hv p v hy' hl hh vote rv vq tn
+theorem parents (hc : (c = Dual.first ∧ E = E₁) ∨ (c = Dual.second ∧ E = E₂))
+    (hl : lo ≤ h) (hh : h ≤ hi)
+    (vote : Voting A₀ E lo hi) (rv : Radial.ValuePrice) (vq : Slope.QuarticPrice) (tn : TinyLinear) :
+    ParentPrices c A₀ E g s t h := by
+  intro P axis z Γ ι κ I D sh cv q hd
+  cases axis
+  · exact q.linked_phases hd (hc.imp And.left And.left) rv vq
+  exact q.vote_axis hd hc hl hh vote rv vq tn
 end Iris71.Geo
 end
 end
