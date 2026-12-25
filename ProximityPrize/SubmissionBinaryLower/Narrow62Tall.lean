@@ -265,4 +265,3 @@ theorem thirtytwo62 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
-

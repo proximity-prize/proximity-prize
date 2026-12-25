@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.BetaPolar63
-import ProximityPrize.SubmissionBinaryLower.BetaDeep64
 set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
@@ -8,7 +7,7 @@ set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 theorem chigh16L34_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤l∧l≤4):
- 818064*(a%2)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16)+7132035+150352*i+910372*m:=by
+ 819148*(a%2)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16)+7141486+149236*i+911578*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -48,7 +47,7 @@ theorem chigh16L34_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh16L34_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤l∧l≤4):
- 818064*(a%2)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16)+3528589+150352*i+910372*m:=by
+ 819148*(a%2)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16)+3533265+149236*i+911578*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -121,7 +120,7 @@ theorem chigh16L34_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh16L34_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤l∧l≤4):
- 818064*(a%2)+(if 1≤a then 72489 else 0)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16)+150352*i+910372*m:=by
+ 819148*(a%2)+(if 1≤a then 72584 else 0)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16)+149236*i+911578*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -168,7 +167,7 @@ theorem chigh16L34_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh16L34_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤l∧l≤4):
- 818064*(a%2)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16)-3865897:=by
+ 819148*(a%2)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16)-3873808:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -182,7 +181,7 @@ theorem chigh16L34_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh16L34_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3≤l∧l≤4):
- 818064*(a%2)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16):=by
+ 819148*(a%2)≤490820*(8*a+20*ρ-8*τ)+202138*H-128698*a+419620*y-143140*τ+226404*max 0 (τ-16):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -260,7 +259,7 @@ theorem payhigh16L34 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=16) (jl:3≤l∧l≤4):
- Rate.paid tall 4033966 W n0 n1 v den E i m:=by
+ Rate.paid tall 4039761 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certhigh16L34 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

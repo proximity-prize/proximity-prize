@@ -1,5 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.LightIdentity54
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthErrorOrders6407
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.sub (.sub (.add (.add (.add (.v 4) (.v 5)) (.mul 2 (.sub (.v 6) (.mul 3 (.v 7))))) (.v 2)) (.mul 2 (.v 1))) (.v 3)) (.sub (.v 0) (.add (.add (.v 1) (.v 2)) (.v 3)))
+private noncomputable def fr1:FQ.R:=.eq (.v 0) (.sub (.add (.add (.add (.v 4) (.v 5)) (.mul 2 (.sub (.v 6) (.mul 3 (.v 7))))) (.mul 2 (.v 2))) (.v 1))
+private noncomputable def fr2:FQ.R:=.lt (.sub (.v 0) (.add (.add (.v 1) (.v 2)) (.v 3))) (.sub (.sub (.add (.add (.add (.v 4) (.v 5)) (.mul 2 (.sub (.v 6) (.mul 3 (.v 7))))) (.v 2)) (.mul 2 (.v 1))) (.v 3))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1],[1,1]⟩,⟨[fr2,fr1],[1,(-1)]⟩]
+private theorem frk0:FQ.allOk 8 frc0=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 
 set_option Elab.async false
@@ -159,7 +167,7 @@ theorem rho_error_orders (data:A.TerminalData B r) (z:L):
   rw[eq,map_div₀,map_mul,map_mul,
    ord_div z (lift _ data.fourthErrA_ne) (mul_ne_zero (mul_ne_zero (lift _ vn) (lift _ sn)) (lift _ yn)),
    ord_mul z (mul_ne_zero (lift _ vn) (lift _ sn)) (lift _ yn),ord_mul z (lift _ vn) (lift _ sn)]
-  linarith only[row]
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f8 frk0 0 ⟨ζ,row,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f8 frk0 1 ⟨ζ,row,trivial⟩)
  ·unfold rhoErrorB
   rw[map_div₀,map_mul,ord_div z
    (mul_ne_zero (lift _ (plane_ne data.secondG_ne)) (lift _ (plane_ne A.layer.den_ne)))

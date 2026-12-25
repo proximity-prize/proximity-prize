@@ -109,7 +109,7 @@ theorem finiteOne60
   have dc:0≤(if x∈lowSet D then lowBase60 t.tier.e else 0):=by
    unfold lowBase60;split_ifs<;>norm_num
   refine pay.trans (le_trans ?_ (le_add_of_nonneg_left dc))
-  change (if t.tier.e=13 then 30 else 28)*(d:ℝ)+19*ordK(x,T)≤_
+  change (if t.tier.e=13 then 28 else 28)*(d:ℝ)+19*ordK(x,T)≤_
   have b':3*(d:ℝ)≤3*ordK(x,U)+3*ordK(x,T)+ordK(x,m.q):=by exact_mod_cast b
   unfold unit60
   split_ifs<;>linarith only[b',Nat.cast_nonneg (α:=ℝ) d,Nat.cast_nonneg (α:=ℝ) (ordK(x,U)),

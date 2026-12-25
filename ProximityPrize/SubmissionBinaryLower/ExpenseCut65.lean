@@ -10,10 +10,10 @@ set_option maxRecDepth 8000
 open T60
 private theorem expense_cut_d0 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤312014000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤314300000+1145*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤312578000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤315000000+1145*x 6)
   (cc:x 11-x 13-x 1+7/2-x 12/2≤0)
-  (direct:directObjective x z < 291672) (lead:leadingObjective x z < 293800) (even:evenObjective47 x z < 286766)
+  (direct:directObjective x z < 292375) (lead:leadingObjective x z < 294594) (even:evenObjective47 x z < 287448)
   (extra65:StableGuard63 x z)
   (e8gate:eighthGuard64 x z)
   (log:Bill x z∨wall1RowII48 x):False:=by
@@ -34,26 +34,31 @@ private theorem expense_cut_d0 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   | zhfirstnew66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
   | zhlastnew66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
   | zh4new66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | zh5new66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | zh5plain67 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | zh5ratio67 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | zh5log67 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
   | zh6new66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
   | uhstd63 log => unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | z3 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | z3low67 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | z3high67 high log => unfold qDegree uDegree yDegree at log;unfold yDegree at high;unfold eighthGuard64 at e8gate;linarith only[high,e8gate,log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
   | u3lo63 log => unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | u3de66 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | u3de66 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;unfold eighthGuard64 at e8gate;linarith only[e8gate,log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
   | u3hi63 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
   | llone65 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
-  | llmany65 log => unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | llsmall67 log => unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | llmiddle67 hy log => unfold qDegree uDegree yDegree at log;unfold yDegree at hy;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,hy,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  | lltall67 hy log => unfold qDegree uDegree yDegree at log;unfold yDegree at hy;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,hy,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
   | e8lo63 log => unfold eighthGuard64 at e8gate;unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,e8gate,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
   | d8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
  ·unfold wall1RowII48 qDegree uDegree yDegree at h
-  rcases h with a|⟨a,d⟩|⟨a,d,h⟩|⟨a,d⟩|⟨a,d,h⟩|⟨a,d⟩ <;> linarith [extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
+  rcases h with a|⟨a,d⟩|⟨a,d,h⟩|⟨a,d⟩|⟨a,d,h⟩|⟨a,d⟩|a|⟨a,d⟩|⟨a,d⟩ <;> linarith [extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,cc]
 private theorem expense_cut_d1 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤312014000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤314300000+1145*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤312578000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤315000000+1145*x 6)
   (c:terminalSmall.Predicate33 x) (p:terminalSmall.Predicate35 x)
   (bb:4*(x 17+x 14-x 16)-4*x 1+2*x 13+x 12+11≤0)
-  (direct:directObjective x z < 291672) (lead:leadingObjective x z < 293800) (even:evenObjective47 x z < 286766)
+  (direct:directObjective x z < 292375) (lead:leadingObjective x z < 294594) (even:evenObjective47 x z < 287448)
   (extra65:StableGuard63 x z)
   (e8gate:eighthGuard64 x z)
   (log:Bill x z∨wall1RowII48 x):False:=by
@@ -75,23 +80,28 @@ private theorem expense_cut_d1 {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   | zhfirstnew66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
   | zhlastnew66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
   | zh4new66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | zh5new66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | zh5plain67 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | zh5ratio67 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | zh5log67 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
   | zh6new66 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
   | uhstd63 log => unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | z3 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | z3low67 log => unfold qDegree uDegree yDegree at log;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | z3high67 high log => unfold qDegree uDegree yDegree at log;unfold yDegree at high;unfold eighthGuard64 at e8gate;linarith only[high,e8gate,log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
   | u3lo63 log => unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | u3de66 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | u3de66 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;unfold eighthGuard64 at e8gate;linarith only[e8gate,log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
   | u3hi63 high log => unfold qDegree uDegree yDegree at log; unfold yDegree at high;linarith only[log,extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,high,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
   | llone65 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
-  | llmany65 log => unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | llsmall67 log => unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | llmiddle67 hy log => unfold qDegree uDegree yDegree at log;unfold yDegree at hy;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,hy,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  | lltall67 hy log => unfold qDegree uDegree yDegree at log;unfold yDegree at hy;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,hy,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
   | e8lo63 log => unfold eighthGuard64 at e8gate;unfold qDegree uDegree yDegree at log;linarith only[extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,e8gate,log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
   | d8 log => unfold qDegree uDegree yDegree at log;linarith only[log,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
  ·unfold wall1RowII48 qDegree uDegree yDegree at h
-  rcases h with a|⟨a,d⟩|⟨a,d,h⟩|⟨a,d⟩|⟨a,d,h⟩|⟨a,d⟩ <;> linarith [extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
+  rcases h with a|⟨a,d⟩|⟨a,d,h⟩|⟨a,d⟩|⟨a,d,h⟩|⟨a,d⟩|a|⟨a,d⟩|⟨a,d⟩ <;> linarith [extra65.short41b,extra65.short63,extra65.cross3,extra65.cross13,extra65.cross15,extra65.cross18,direct,lead,even,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
 theorem expense_cut {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤312014000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤314300000+1145*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤312578000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤315000000+1145*x 6)
   (extra65:StableGuard63 x z)
   (e8gate:eighthGuard64 x z)
   (log:Bill x z∨wall1RowII48 x):terminalPrices x z:=by

@@ -1,4 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.add (.v 0) (.add (.sub (.v 2) (.v 3)) (.v 4))) (.v 1)
+private noncomputable def fr1:FQ.R:=.eq (.v 1) (.add (.sub (.add (.v 0) (.v 2)) (.v 3)) (.v 4))
+private noncomputable def fr2:FQ.R:=.lt (.v 1) (.add (.v 0) (.add (.sub (.v 2) (.v 3)) (.v 4)))
+private noncomputable def fr3:FQ.R:=.le (.sub (.sub (.add (.v 0) (.mul 2 (.v 1))) (.v 3)) (.v 2)) (.k 0)
+private noncomputable def fr4:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def fr5:FQ.R:=.lt (.add (.v 3) (.v 2)) (.mul 2 (.v 1))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1],[1,1]⟩,⟨[fr2,fr1],[1,(-1)]⟩]
+private theorem frk0:FQ.allOk 5 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr3,fr4,fr5],[1,1,1]⟩]
+private theorem frk1:FQ.allOk 4 frc1=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 
 set_option Elab.async false
@@ -155,7 +168,7 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
  by_cases g0:n.secondNumerator=0
  ·obtain ⟨_,_,_,hw,hneg,hthree⟩:=wall1_caseA_bounds pr g0
   exact Or.inl ⟨g0,hw,hneg,hthree,AstraLog6430.away_log_bound hh (h2.trans zdiv)
-    (by linarith only[hord]) lo⟩
+    (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f5 frk0 0 ⟨ζ,hord,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f5 frk0 1 ⟨ζ,hord,trivial⟩)) lo⟩
  have gpos:0<n.secondNumerator:=lt_of_le_of_ne pr.second_numerator_nonneg (Ne.symm g0)
  have ve (hv:kind.threeCredit=1):n.finalSource=1:=by
   have nd:∀ k:TerminalSiteKind,k.threeCredit=1 → k.isNode=1:=by
@@ -249,7 +262,7 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
    linarith only[hb,far0,sI.iv,sI.vn,G8]
   left
   apply near hC
-  ·linarith only[pr.leading_nonneg,far1 hwr]
+  ·exact Int.not_le.mp fun ζ=>FQ.f4 frk1 0 ⟨ζ,pr.leading_nonneg,(far1 hwr),trivial⟩
   ·intro st hK
    have hl:=(val st).2
    have hG4:=hG4 st

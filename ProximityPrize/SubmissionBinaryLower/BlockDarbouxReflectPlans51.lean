@@ -557,9 +557,9 @@ theorem tagPlans44 {cut:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   (bw:(p.r u.z).natDegree≤1048575+Roof47.excess v u.z)
   (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
   (funds:Funds44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z))
-  (e:E₀+3*1477620=4*1048575+cost (x.d u.z u.hz.mem).D+14560)
-  (s:64898800+8*E₀≤ S₀+Debt) (sd:Debt≤95000)
-  (tr:7358980+2*E₀+Debt≤ T+190000) (tmax:T≤12000000)
+  (e:E₀+3*1477540=4*1048575+cost (x.d u.z u.hz.mem).D+19820)
+  (s:64853200+8*E₀≤ S₀+Debt) (sd:Debt≤96500)
+  (tr:7348060+2*E₀+Debt≤ T+191000) (tmax:T≤12000000)
   (tax:Funds44.scheme52 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree
    (Roof47.excess v u.z) δ S₀ T E₀ cut (P₀.cost+R₀.cost) (P₁.cost+R₁.cost))
   (pay₀:let D:=(x.d u.z u.hz.mem).D
@@ -567,7 +567,7 @@ theorem tagPlans44 {cut:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
        (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree S₀ T)
   (pay₁:let D:=(x.d u.z u.hz.mem).D
      ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
-       (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7358980+2*E₀)) T):
+       (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7348060+2*E₀)) T):
   let D:=(x.d u.z u.hz.mem).D
   ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤V.card ∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by

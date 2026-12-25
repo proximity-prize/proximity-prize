@@ -1,5 +1,84 @@
+import ProximityPrize.SubmissionBinaryLower.TSourceMin67
 import ProximityPrize.SubmissionBinaryLower.WallPrice64
 import ProximityPrize.SubmissionBinaryLower.JClose53
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.add (.add (.mul 5 (.v 0)) (.mul 3 (.v 1))) (.mul 11 (.v 2))) (.k 3)
+private noncomputable def fr1:FQ.R:=.le (.mul (-4) (.add (.sub (.v 0) (.v 3)) (.v 4))) (.mul 3 (.v 1))
+private noncomputable def fr2:FQ.R:=.le (.add (.sub (.v 0) (.v 3)) (.v 4)) (.v 0)
+private noncomputable def fr3:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def fr4:FQ.R:=.lt (.k 3) (.v 0)
+private noncomputable def fr5:FQ.R:=.lt (.add (.add (.sub (.sub (.add (.mul 44 (.v 0)) (.mul 293 (.v 3))) (.mul 198 (.v 6))) (.mul 249 (.v 7))) (.mul 120 (.v 2))) (.mul 33 (.v 1))) (.sub (.mul 405 (.v 4)) (.mul 439 (.v 5)))
+private noncomputable def fr6:FQ.R:=.le (.v 6) (.v 3)
+private noncomputable def fr7:FQ.R:=.le (.v 8) (.v 6)
+private noncomputable def fr8:FQ.R:=.le (.k 16) (.v 8)
+private noncomputable def fr9:FQ.R:=.le (.neg (.v 5)) (.v 0)
+private noncomputable def fr10:FQ.R:=.le (.v 7) (.k 1)
+private noncomputable def fr11:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def fr12:FQ.R:=.le (.add (.v 4) (.v 5)) (.k 1)
+private noncomputable def fr13:FQ.R:=.le (.neg (.v 8)) (.v 1)
+private noncomputable def fr14:FQ.R:=.lt (.sub (.add (.mul 2 (.v 1)) (.mul 3 (.v 4))) (.mul 4 (.v 3))) (.mul 3 (.v 2))
+private noncomputable def fr15:FQ.R:=.eq (.v 0) (.sub (.v 1) (.v 2))
+private noncomputable def fr16:FQ.R:=.le (.sub (.mul 4 (.v 3)) (.mul 3 (.v 4))) (.sub (.mul 2 (.v 0)) (.v 2))
+private noncomputable def fr17:FQ.R:=.lt (.add (.add (.sub (.sub (.add (.mul 44 (.v 0)) (.mul 293 (.v 3))) (.mul 198 (.v 7))) (.mul 249 (.v 8))) (.mul 120 (.v 2))) (.mul 33 (.v 1))) (.sub (.mul 405 (.v 5)) (.mul 439 (.v 6)))
+private noncomputable def fr18:FQ.R:=.le (.mul 4 (.sub (.sub (.mul 2 (.v 7)) (.v 4)) (.v 3))) (.mul 3 (.v 9))
+private noncomputable def fr19:FQ.R:=.eq (.v 0) (.sub (.v 3) (.v 4))
+private noncomputable def fr20:FQ.R:=.eq (.v 7) (.v 9)
+private noncomputable def fr21:FQ.R:=.le (.mul 3 (.v 4)) (.sub (.add (.mul 2 (.v 3)) (.mul 3 (.v 6))) (.mul 4 (.v 5)))
+private noncomputable def fr22:FQ.R:=.le (.k 16) (.v 9)
+private noncomputable def fr23:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def fr24:FQ.R:=.le (.v 8) (.k 1)
+private noncomputable def fr25:FQ.R:=.le (.add (.v 5) (.v 6)) (.k 1)
+private noncomputable def fr26:FQ.R:=.le (.mul 2 (.v 9)) (.v 1)
+private noncomputable def fr27:FQ.R:=.le (.mul 4 (.add (.sub (.v 0) (.v 3)) (.v 4))) (.v 7)
+private noncomputable def fr28:FQ.R:=.le (.sub (.mul 4 (.v 5)) (.mul 3 (.v 6))) (.sub (.mul 2 (.v 0)) (.v 4))
+private noncomputable def fr29:FQ.R:=.le (.neg (.v 9)) (.v 1)
+private noncomputable def fr30:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def fr31:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def fr32:FQ.R:=.eq (.v 4) (.sub (.add (.mul 2 (.v 7)) (.v 10)) (.v 3))
+private noncomputable def fr33:FQ.R:=.le (.v 4) (.sub (.add (.mul 2 (.v 3)) (.v 6)) (.mul 4 (.v 5)))
+private noncomputable def fr34:FQ.R:=.le (.v 5) (.v 10)
+private noncomputable def fr35:FQ.R:=.le (.v 5) (.k 1)
+private noncomputable def fr36:FQ.R:=.eq (.add (.sub (.v 0) (.v 3)) (.v 4)) (.v 7)
+private noncomputable def fr37:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def fr38:FQ.R:=.le (.mul 5 (.v 4)) (.add (.add (.sub (.add (.mul 4 (.v 7)) (.mul 4 (.v 3))) (.mul 2 (.v 8))) (.mul 5 (.v 6))) (.k 2))
+private noncomputable def fr39:FQ.R:=.lt (.mul 10 (.v 1)) (.sub (.add (.add (.mul 7 (.v 6)) (.mul 6 (.v 7))) (.mul 8 (.v 3))) (.mul 6 (.v 4)))
+private noncomputable def fr40:FQ.R:=.eq (.v 5) (.v 6)
+private noncomputable def fr41:FQ.R:=.eq (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 2))) (.mul 5 (.v 5))
+private noncomputable def fr42:FQ.R:=.eq (.v 2) (.sub (.add (.mul 2 (.v 5)) (.v 7)) (.v 1))
+private noncomputable def fr43:FQ.R:=.le (.mul 2 (.v 7)) (.add (.sub (.v 0) (.v 3)) (.v 4))
+private noncomputable def fr44:FQ.R:=.le (.mul 2 (.v 7)) (.mul 3 (.v 2))
+private noncomputable def fr45:FQ.R:=.le (.add (.mul 15 (.v 7)) (.mul 12 (.v 9))) (.mul 30 (.v 2))
+private noncomputable def fr46:FQ.R:=.le (.mul 2 (.v 9)) (.v 7)
+private noncomputable def fr47:FQ.R:=.lt (.add (.add (.sub (.sub (.add (.mul 44 (.v 0)) (.mul 291 (.v 3))) (.mul 198 (.v 6))) (.mul 150 (.v 7))) (.mul 124 (.v 2))) (.mul 33 (.v 1))) (.sub (.mul 420 (.v 4)) (.mul 320 (.v 5)))
+private noncomputable def fr48:FQ.R:=.lt (.add (.add (.sub (.sub (.add (.mul 44 (.v 0)) (.mul 291 (.v 3))) (.mul 198 (.v 7))) (.mul 150 (.v 8))) (.mul 124 (.v 2))) (.mul 33 (.v 1))) (.sub (.mul 420 (.v 5)) (.mul 320 (.v 6)))
+private noncomputable def fr49:FQ.R:=.lt (.add (.add (.sub (.sub (.add (.mul 44 (.v 0)) (.mul 293 (.v 2))) (.mul 198 (.v 4))) (.mul 249 (.v 5))) (.mul 120 (.v 1))) (.mul 33 (.add (.v 7) (.v 8)))) (.sub (.mul 405 (.v 3)) (.mul 439 (.v 6)))
+private noncomputable def fr50:FQ.R:=.le (.sub (.mul 405 (.v 3)) (.mul 439 (.v 6))) (.add (.add (.sub (.sub (.add (.mul 44 (.v 0)) (.mul 293 (.v 2))) (.mul 198 (.v 4))) (.mul 249 (.v 5))) (.mul 120 (.v 1))) (.mul 33 (.v 7)))
+private noncomputable def fr51:FQ.R:=.lt (.add (.add (.sub (.sub (.add (.mul 44 (.v 0)) (.mul 291 (.v 2))) (.mul 198 (.v 4))) (.mul 150 (.v 5))) (.mul 124 (.v 1))) (.mul 33 (.add (.v 7) (.v 8)))) (.sub (.mul 420 (.v 3)) (.mul 320 (.v 6)))
+private noncomputable def fr52:FQ.R:=.le (.sub (.mul 420 (.v 3)) (.mul 320 (.v 6))) (.add (.add (.sub (.sub (.add (.mul 44 (.v 0)) (.mul 291 (.v 2))) (.mul 198 (.v 4))) (.mul 150 (.v 5))) (.mul 124 (.v 1))) (.mul 33 (.v 7)))
+private noncomputable def fr53:FQ.R:=.lt (.v 3) (.add (.sub (.v 0) (.v 1)) (.v 2))
+private noncomputable def fr54:FQ.R:=.eq (.mulr (.v 4) 4) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def fr55:FQ.R:=.eq (.v 3) (.v 4)
+private noncomputable def fr56:FQ.R:=.lt (.add (.sub (.v 0) (.v 1)) (.v 2)) (.v 3)
+private noncomputable def fr57:FQ.R:=.lt (.mul 5 (.v 3)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def fr58:FQ.R:=.eq (.mulr (.v 4) 5) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def fr59:FQ.R:=.lt (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 2))) (.mul 5 (.v 3))
+private noncomputable def fr60:FQ.R:=.lt (.add (.mul 12 (.v 0)) (.v 1)) (.mul 8 (.add (.v 2) (.v 0)))
+private noncomputable def fr61:FQ.R:=.eq (.mul 2 (.v 2)) (.v 3)
+private noncomputable def fr62:FQ.R:=.le (.mul 4 (.v 3)) (.add (.mul 4 (.v 0)) (.v 1))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1,fr2,fr3,fr4],[1,1,4,11,1]⟩,⟨[fr14,fr15,fr16],[1,2,1]⟩,⟨[fr14,fr15,fr16],[1,2,1]⟩,⟨[fr53,fr54,fr55],[4,(-1),(-4)]⟩,⟨[fr56,fr54,fr55],[4,1,4]⟩,⟨[fr57,fr58,fr55],[1,(-1),(-5)]⟩,⟨[fr59,fr58,fr55],[1,1,5]⟩]
+private theorem frk0:FQ.allOk 5 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr5,fr6,fr7,fr8,fr9,fr10,fr11,fr12,fr13,fr3],[1,293,95,62,44,249,800,405,33,120]⟩,⟨[fr47,fr6,fr7,fr8,fr9,fr10,fr11,fr12,fr13,fr3],[1,291,93,60,44,150,696,420,33,124]⟩,⟨[fr49,fr50,fr30],[1,1,33]⟩,⟨[fr51,fr52,fr30],[1,1,33]⟩]
+private theorem frk1:FQ.allOk 9 frc1=true:=by decide +kernel
+@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr17,fr18,fr19,fr20,fr21,fr3,fr22,fr11,fr23,fr24,fr25,fr26],[20,923,(-880),(-3424),1524,2400,1975,0,6212,4980,2004,660]⟩,⟨[fr48,fr18,fr19,fr20,fr21,fr3,fr22,fr11,fr23,fr24,fr25,fr26],[20,917,(-880),(-3376),1516,2480,1945,0,4188,3000,2336,660]⟩]
+private theorem frk2:FQ.allOk 10 frc2=true:=by decide +kernel
+@[reducible] private noncomputable def frc3:List FQ.C:=[⟨[fr17,fr20,fr27,fr28,fr3,fr29,fr30,fr24,fr31,fr22,fr32,fr11,fr25,fr23,fr33,fr34,fr35],[10,(-1441),271,762,1200,330,0,2490,844,1111,(-1846),0,0,2104,0,1002,0]⟩,⟨[fr17,fr20,fr36,fr37,fr28,fr3,fr30,fr24,fr31,fr22,fr32,fr11,fr25,fr23,fr33,fr38,fr34,fr35],[5,(-314),542,165,381,600,0,1245,422,314,(-923),0,0,1052,0,0,501,0]⟩,⟨[fr17,fr20,fr43,fr28,fr3,fr29,fr30,fr24,fr31,fr22,fr32,fr11,fr25,fr23,fr33,fr38,fr34,fr35],[5,(-280),220,0,600,165,0,1059,0,115,(-601),0,0,1374,356,93,601,0]⟩,⟨[fr17,fr44,fr45,fr46,fr28,fr3,fr29,fr30,fr24,fr31,fr22,fr32,fr11,fr25,fr23,fr33,fr38,fr34,fr35],[3,0,12,260,66,0,99,0,653,0,565,(-431),0,0,754,130,47,431,0]⟩,⟨[fr48,fr20,fr27,fr28,fr3,fr29,fr30,fr24,fr31,fr22,fr32,fr11,fr25,fr23,fr33,fr34,fr35],[10,(-1419),269,758,1240,330,0,1500,666,1089,(-1834),0,0,926,0,1168,0]⟩,⟨[fr48,fr20,fr36,fr37,fr28,fr3,fr30,fr24,fr31,fr22,fr32,fr11,fr25,fr23,fr33,fr38,fr34,fr35],[5,(-306),538,165,379,620,0,750,333,306,(-917),0,0,463,0,0,584,0]⟩,⟨[fr48,fr20,fr43,fr28,fr3,fr29,fr30,fr24,fr31,fr22,fr32,fr11,fr25,fr23,fr33,fr38,fr34,fr35],[30,(-1640),1320,0,3720,990,0,3494,0,650,(-3476),0,0,4804,2281,503,3476,0]⟩,⟨[fr48,fr44,fr45,fr46,fr28,fr3,fr29,fr30,fr24,fr31,fr22,fr32,fr11,fr25,fr23,fr33,fr38,fr34,fr35],[30,0,124,2620,660,0,990,0,3670,0,5738,(-4180),0,0,4100,1445,415,4180,0]⟩]
+private theorem frk3:FQ.allOk 11 frc3=true:=by decide +kernel
+@[reducible] private noncomputable def frc4:List FQ.C:=[⟨[fr39,fr40,fr41,fr42,fr16],[1,(-7),1,(-6),2]⟩,⟨[fr39,fr40,fr41,fr42,fr16],[1,(-7),1,(-6),2]⟩]
+private theorem frk4:FQ.allOk 8 frc4=true:=by decide +kernel
+@[reducible] private noncomputable def frc5:List FQ.C:=[⟨[fr60,fr61,fr62],[1,4,1]⟩]
+private theorem frk5:FQ.allOk 4 frc5=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 
 
@@ -57,7 +136,7 @@ theorem WallPoint6434.zero (q:WallPoint6434 K r w e v i a H 0)
   ·by_cases sm:K≤3
    ·have z:K-r+w=0:=by omega
     omega
-   linarith only[h,bnd,hc,sm]
+   exact Int.not_lt.mp fun ζ=>FQ.f5 frk0 0 ⟨ζ,h,bnd,hc,(Int.not_le.mp sm),trivial⟩
   ·omega
   ·omega
  by_cases wi0:w<0<;>rcases cost with h|h|h <;>
@@ -67,7 +146,7 @@ theorem WallPoint6434.far53 (q:WallPoint6434 K r w e v i a H G)
   (hl : -H≤L) (hh:2*G≤w+r∨2*G-i≤r) :
   wallPrice53 H K r w G e c L i v:=by
  unfold wallPrice53
- linarith only[hr,hg,q.hH,q.hK,q.he.2,q.hi.1,q.hv.2,hl,hc]
+ exact Int.not_lt.mp fun ζ=>FQ.f9 frk1 0 ⟨ζ,hr,hg,q.hH,q.hK,q.he.2,q.hi.1,q.hv.2,hl,hc,trivial⟩
 theorem WallPoint6434.near (q:WallPoint6434 K r w e v i a H G)
   (hd:16∣H) (so:4*v-3*i≤2*K-w) (sv:v=1 → e=1)
   (pos:H≤G)
@@ -81,7 +160,7 @@ theorem WallPoint6434.near (q:WallPoint6434 K r w e v i a H G)
   wallPrice53 H K r w G e c L i v:=by
  rcases q with ⟨hH,ha,hi,hv,he,hr,hp,hK,hshift,hv1,hm,_⟩
  unfold wallPrice53
- have rw:3*w≤2*r+3*i-4*v:=by linarith only[kr,so]
+ have rw:3*w≤2*r+3*i-4*v:=by exact Int.not_lt.mp fun ζ=>FQ.f5 frk0 1 ⟨ζ,kr,so,trivial⟩
  have re:e+2*v≤ r:=by
   clear * - hp hr he hv hi sv hvr
   by_cases x:v=1
@@ -91,7 +170,7 @@ theorem WallPoint6434.near (q:WallPoint6434 K r w e v i a H G)
  rcases casesG with h|h
  ·have hh:=l1 h
   rcases l3 h with h3|h3|h3
-  ·linarith only[h3,kr,h,rw,hc,hH,hv.1,hi.1,he.2,hv.2,hh]
+  ·exact Int.not_lt.mp fun ζ=>FQ.f10 frk2 0 ⟨ζ,h3,kr,h,rw,hc,hH,hv.1,hi.1,he.2,hv.2,hh,trivial⟩
   ·have eo:H+2*e≤2*r+4*i:=by
     obtain ⟨n,hn⟩:=hd
     clear * - hn hp h3 h he hi
@@ -122,14 +201,14 @@ theorem WallPoint6434.main (q:WallPoint6434 K r w e v i a H G)
  unfold wallPrice53
  rcases casesG with h|h
  ·rcases g1 h with p|p|p|p
-  ·linarith only[h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,va,hu]
-  ·linarith only[h,p.1,p.2,so,hc,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu]
-  ·have low:7*H+6*a+8*v-6*i≤10*r:=by linarith only[h,p,we,so]
+  ·exact Int.not_lt.mp fun ζ=>FQ.f11 frk3 0 ⟨ζ,h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,va,hu,trivial⟩
+  ·exact Int.not_lt.mp fun ζ=>FQ.f11 frk3 1 ⟨ζ,h,p.1,p.2,so,hc,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu,trivial⟩
+  ·have low:7*H+6*a+8*v-6*i≤10*r:=by exact Int.not_lt.mp fun ζ=>FQ.f8 frk4 0 ⟨ζ,h,p,we,so,trivial⟩
    clear * - hd hH size low p h we l0 hc he hp hi hv ha va hu
    by_cases vv:v=1<;>by_cases ii:i=1<;>by_cases ee:e=1<;>first | omega | rcases size with h16|h32|h64<;>first | omega | by_cases sm:r≤11<;>by_cases hd:r≤22<;>first | omega | by_cases hh:H≤80<;>first | omega | by_cases hx:H=64<;>first | omega | by_cases hy:r≤45<;>first | omega | by_cases hz:r=45<;>omega
-  ·linarith only[h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu]
+  ·exact Int.not_lt.mp fun ζ=>FQ.f11 frk3 2 ⟨ζ,h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu,trivial⟩
  ·obtain ⟨h2,h4⟩:=hc2 h
-  linarith only[h2,h4,h,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu]
+  exact Int.not_lt.mp fun ζ=>FQ.f11 frk3 3 ⟨ζ,h2,h4,h,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu,trivial⟩
 theorem WallPoint6434.zero61 (q:WallPoint6434 K r w e v i a H 0)
   (wi:w ≤ r+i) (ei:i=1 → e=0)
   (neg:w<0 → -w≤K)
@@ -153,7 +232,7 @@ theorem WallPoint6434.far61 (q:WallPoint6434 K r w e v i a H G)
   (hl : -H≤L) (hh:2*G≤w+r∨2*G-i≤r) :
   wallPrice61 H K r w G e c L i v:=by
  unfold wallPrice61
- linarith only[hr,hg,q.hH,q.hK,q.he.2,q.hi.1,q.hv.2,hl,hc]
+ exact Int.not_lt.mp fun ζ=>FQ.f9 frk1 1 ⟨ζ,hr,hg,q.hH,q.hK,q.he.2,q.hi.1,q.hv.2,hl,hc,trivial⟩
 theorem WallPoint6434.near61 (q:WallPoint6434 K r w e v i a H G)
   (hd:16∣H) (so:4*v-3*i≤2*K-w) (sv:v=1 → e=1)
   (pos:H≤G)
@@ -167,7 +246,7 @@ theorem WallPoint6434.near61 (q:WallPoint6434 K r w e v i a H G)
   wallPrice61 H K r w G e c L i v:=by
  rcases q with ⟨hH,ha,hi,hv,he,hr,hp,hK,hshift,hv1,hm,_⟩
  unfold wallPrice61
- have rw:3*w≤2*r+3*i-4*v:=by linarith only[kr,so]
+ have rw:3*w≤2*r+3*i-4*v:=by exact Int.not_lt.mp fun ζ=>FQ.f5 frk0 2 ⟨ζ,kr,so,trivial⟩
  have re:e+2*v≤ r:=by
   clear * - hp hr he hv hi sv hvr
   by_cases x:v=1
@@ -177,7 +256,7 @@ theorem WallPoint6434.near61 (q:WallPoint6434 K r w e v i a H G)
  rcases casesG with h|h
  ·have hh:=l1 h
   rcases l3 h with h3|h3|h3
-  ·linarith only[h3,kr,h,rw,hc,hH,hv.1,hi.1,he.2,hv.2,hh]
+  ·exact Int.not_lt.mp fun ζ=>FQ.f10 frk2 1 ⟨ζ,h3,kr,h,rw,hc,hH,hv.1,hi.1,he.2,hv.2,hh,trivial⟩
   ·have eo:H+2*e≤2*r+4*i:=by
     obtain ⟨n,hn⟩:=hd
     clear * - hn hp h3 h he hi
@@ -207,14 +286,14 @@ theorem WallPoint6434.main61 (q:WallPoint6434 K r w e v i a H G)
  unfold wallPrice61
  rcases casesG with h|h
  ·rcases g1 h with p|p|p|p
-  ·linarith only[h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,va,hu]
-  ·linarith only[h,p.1,p.2,so,hc,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu]
-  ·have low:7*H+6*a+8*v-6*i≤10*r:=by linarith only[h,p,we,so]
+  ·exact Int.not_lt.mp fun ζ=>FQ.f11 frk3 4 ⟨ζ,h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,va,hu,trivial⟩
+  ·exact Int.not_lt.mp fun ζ=>FQ.f11 frk3 5 ⟨ζ,h,p.1,p.2,so,hc,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu,trivial⟩
+  ·have low:7*H+6*a+8*v-6*i≤10*r:=by exact Int.not_lt.mp fun ζ=>FQ.f8 frk4 1 ⟨ζ,h,p,we,so,trivial⟩
    clear * - hd hH size low p h we l0 hc he hp hi hv ha va hu
    by_cases vv:v=1<;>by_cases ii:i=1<;>by_cases ee:e=1<;>first | omega | rcases size with h16|h32|h64<;>first | omega | by_cases sm:r≤11<;>by_cases hd:r≤22<;>first | omega | by_cases hh:H≤80<;>first | omega | by_cases hx:H=64<;>first | omega | by_cases hy:r≤45<;>first | omega | by_cases hz:r=45<;>omega
-  ·linarith only[h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu]
+  ·exact Int.not_lt.mp fun ζ=>FQ.f11 frk3 6 ⟨ζ,h,p,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu,trivial⟩
  ·obtain ⟨h2,h4⟩:=hc2 h
-  linarith only[h2,h4,h,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu]
+  exact Int.not_lt.mp fun ζ=>FQ.f11 frk3 7 ⟨ζ,h2,h4,h,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu,trivial⟩
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -341,11 +420,36 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   logarithmic order. It can be added to that order at coefficient 33. -/
   have shift: -4*(K-r+w)≤3*(Λ+extra)∨4*(K-r+w)≤Λ+extra∨ -c≤Λ+extra:=by
    rcases cost with h|h|h<;>omega
+  have pdiv (d:ℤ) (dvd:4*d∣H) : d∣K-r+w:=by
+   obtain ⟨u,hu⟩:=dvd
+   obtain ⟨v,hv⟩:=hz
+   have h4:H*b=4*(H*v+K-r+w):=by rw[←hv];exact hb
+   rw[hu] at h4
+   refine ⟨u*(b-4*v),?_⟩
+   linarith only[h4]
+  have p8:64≤H → 8∣K-r+w:=by
+   intro high
+   have up:5≤j:=by
+    by_contra! k
+    have pp:(2:ℕ)^j≤2^4:=Nat.pow_le_pow_right (by decide) (by omega)
+    unfold H at high;omega
+   apply pdiv
+   have dd:(2:ℤ)^5∣(2:ℤ)^j:=pow_dvd_pow _ up
+   unfold H;push_cast;exact dd
+  have p32:128≤H → 32∣K-r+w:=by
+   intro high
+   have up:7≤j:=by
+    by_contra! k
+    have pp:(2:ℕ)^j≤2^6:=Nat.pow_le_pow_right (by decide) (by omega)
+    unfold H at high;omega
+   apply pdiv
+   have dd:(2:ℤ)^7∣(2:ℤ)^j:=pow_dvd_pow _ up
+   unfold H;push_cast;exact dd
   exact ⟨q.zero wi ei neg vh shift hc0, q.zero61 wi ei neg vh shift hc0,
-    q.zero65 wi ei neg vh shift hc0⟩
+    q.zero65 p8 p32 wi ei neg vh shift hc0⟩
  suffices good:wallPrice53 H K r w G e c Λ δ v ∧ wallPrice61 H K r w G e c Λ δ v ∧ wallPrice65 H K r w G e c Λ δ v by
   unfold wallPrice53 wallPrice61 at good ⊢
-  exact ⟨by linarith only[good.1,extra0], by linarith only[good.2.1,extra0],good.2.2.increase extra0⟩
+  exact ⟨by exact Int.not_lt.mp fun ζ=>FQ.f9 frk1 2 ⟨ζ,good.1,extra0,trivial⟩, by exact Int.not_lt.mp fun ζ=>FQ.f9 frk1 3 ⟨ζ,good.2.1,extra0,trivial⟩,good.2.2.increase extra0⟩
  have hgH:H≤G:=by omega
  have hp:0<G:=by omega
  have hz0:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>omega
@@ -441,9 +545,9 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     nlinarith only[hb,hb1,gh,hH]
    obtain ⟨hno2,hno3⟩:=hno gh (by omega)
    by_cases hb4:b=4
-   ·exact Or.inr (Or.inl ⟨by rw[hb4] at hb;linarith only[hb,gh],hev (by omega)⟩)
+   ·exact Or.inr (Or.inl ⟨by rw[hb4] at hb;exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f5 frk0 3 ⟨ζ,hb,gh,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f5 frk0 4 ⟨ζ,hb,gh,trivial⟩),hev (by omega)⟩)
    by_cases hb5:b=5
-   ·exact Or.inr (Or.inr (Or.inl (by rw[hb5] at hb;linarith only[hb,gh])))
+   ·exact Or.inr (Or.inr (Or.inl (by rw[hb5] at hb;exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f5 frk0 5 ⟨ζ,hb,gh,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f5 frk0 6 ⟨ζ,hb,gh,trivial⟩))))
    have hb8:8≤b:=by omega
    exact Or.inr (Or.inr (Or.inr (by nlinarith only[hb,hb8,hH,gh])))
   have hei:δ=1→e=1:=(wall1_basic pr).2.2.2.2.2.2.2.2.2 hp
@@ -461,12 +565,15 @@ def Wall1RowI6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
  Wall1PoleRow6435 degR zDen degK degU degY nLow nThree ∧
  524288+zDen+2*degY≤degK/2+degU+degR+2*nThree+2*nLow
 def Wall1RowII6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
- 10464*524288+1504*zDen≤1164*degK+15304*degU-7652*degY+16248*nLow-21328*nThree ∨
+ 1584*524288+228*zDen≤176*degK+2312*degU-1159*degY+2048*nLow-3224*nThree ∨
  (degY≤2560 ∧ 1*(48*524288+4*zDen)≤1*(8*degK+64*degU+17*degY+16*nLow-96*nThree)+24*(0+1*degY)) ∨
- (2560≤degY ∧ degY≤32768 ∧ 20*(432*524288+60*zDen)≤20*(48*degK+632*degU-557*degY+96*nLow-888*nThree)+416*(0+11*degY)) ∨
+ (2560≤degY ∧ degY≤32768 ∧ 20*(528*524288+76*zDen)≤20*(64*degK+760*degU-773*degY+128*nLow-1080*nThree)+712*(0+11*degY)) ∨
  (32768≤degY ∧ 96*524288+8*zDen≤12*degK+144*degU-142*degY+24*nLow-336*nThree) ∨
- (256≤degY ∧ degY≤6144 ∧ 2*(816*524288+36*zDen)≤2*(96*degK+1176*degU-1087*degY+1512*nLow-1648*nThree)+1464*(300+1*degY)) ∨
- (6400≤degY ∧ 240*524288+4*zDen≤32*degK+344*degU-351*degY+408*nLow-504*nThree)
+ (256≤degY ∧ degY≤6144 ∧ 2*(864*524288+120*zDen)≤2*(100*degK+1248*degU-1298*degY+1208*nLow-1760*nThree)+1792*(300+1*degY)) ∨
+ (6400≤degY ∧ 528*524288+76*zDen≤60*degK+776*degU-773*degY+808*nLow-1088*nThree) ∨
+ 528*524288+76*zDen≤60*degK+768*degU-389*degY+784*nLow-1072*nThree ∨
+ (1024≤degY ∧ 1872*524288+268*zDen+159744≤208*degK+2736*degU-2221*degY+416*nLow-3816*nThree) ∨
+ (2048≤degY ∧ 384*524288+48*zDen+65536≤44*degK+560*degU-580*degY+88*nLow-784*nThree)
 private theorem simple54 {F:Type*} [Field F] (x:F) {J E P Q:F[X]}
   (Jn:J≠0) (Pn:P≠0) (Qn:Q≠0) (cop:IsCoprime P Q) (Rz:hasseR J E P Q=0)
   (hJ:J.rootMultiplicity x=0)
@@ -573,7 +680,7 @@ theorem native_terminal_wall1_mass_global_6435
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -659,7 +766,7 @@ theorem native_terminal_wall1_I_global_6434
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -688,7 +795,7 @@ theorem native_terminal_wall1_II_global_6434
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -899,7 +1006,7 @@ theorem native_terminal_wall1_II_global_6434
     exact_mod_cast hmul
    linarith only[congrArg (H*·) hmulZ]
   dsimp only[H,JL,eL] at hev_sum ⊢
-  linarith only[hev_sum,deriv54 A B j J e Jn en df gPow dPow sites]
+  exact Int.not_lt.mp fun ζ=>FQ.f4 frk5 0 ⟨ζ,hev_sum,(deriv54 A B j J e Jn en df gPow dPow sites),trivial⟩
  push_cast
  let ySrc:=alphaY (C A.eta) B.num B.den
  have num:2^j*J.natDegree=524288+B.den.natDegree:=by
@@ -969,14 +1076,15 @@ theorem native_terminal_wall1_II_global_6434
     change 20*B6444Jet.Mass (A.secondG B) ySrc sites≤11*(ySrc.natDegree:ℤ)
     exact hh
    unfold ySrc at hfee
-   have concl:20*(432*524288+60*(B.den.natDegree:ℤ))≤20*(48*spatialDegree (nativeDeterminantValue p q r)+632*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-557*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+96*((D.n0+D.n1:ℕ):ℤ)-888*(D.n3:ℤ))+416*(0+11*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+   have concl:20*(528*524288+76*(B.den.natDegree:ℤ))≤20*(64*spatialDegree (nativeDeterminantValue p q r)+760*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-773*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+128*((D.n0+D.n1:ℕ):ℤ)-1080*(D.n3:ℤ))+712*(0+11*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
     linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD,hfee]
    have out:=Int.cast_le (R:=ℚ).mpr concl
    push_cast at out
    linarith only[out]
  by_cases eq128:H=128
  ·have rows:=caps.p128 eq128
-  change (256≤(ySrc.natDegree:ℤ)∧(ySrc.natDegree:ℤ)≤768∧B6444Jet.Mass (A.secondG B) ySrc sites≤278)∨
+  change (256≤(ySrc.natDegree:ℤ)∧(ySrc.natDegree:ℤ)≤768∧B6444Jet.Mass (A.secondG B) ySrc sites≤278∧
+    ((ySrc.natDegree:ℤ)=256→B6444Jet.Mass (A.secondG B) ySrc sites≤1))∨
    (1024≤(ySrc.natDegree:ℤ)∧(ySrc.natDegree:ℤ)≤3840∧2*B6444Jet.Mass (A.secondG B) ySrc sites+160≤(ySrc.natDegree:ℤ))∨
    (4096≤(ySrc.natDegree:ℤ)∧(ySrc.natDegree:ℤ)≤6144∧2*B6444Jet.Mass (A.secondG B) ySrc sites+(B.den.natDegree:ℤ)≤(ySrc.natDegree:ℤ)+120)∨
    6400≤(ySrc.natDegree:ℤ) at rows
@@ -986,14 +1094,15 @@ theorem native_terminal_wall1_II_global_6434
    right
    right
    right
+   left
    refine ⟨by exact_mod_cast (show 6400≤ySrc.natDegree by omega),?_⟩
-   have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => ((hpoint x hx).2.2.2.2 eq128).2)
+   have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => ((hpoint x hx).2.2.2.2.1 eq128).2)
    simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
      terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
      terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
      terminal_sum_degree log sites hsub_log] at pay
    rw[hth_sum,hdG,hdY] at pay
-   have concl:240*524288+4*(B.den.natDegree:ℤ)≤32*spatialDegree (nativeDeterminantValue p q r)+344*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-351*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+408*((D.n0+D.n1:ℕ):ℤ)-504*(D.n3:ℤ):=by
+   have concl:528*524288+76*(B.den.natDegree:ℤ)≤60*spatialDegree (nativeDeterminantValue p q r)+776*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-773*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+808*((D.n0+D.n1:ℕ):ℤ)-1088*(D.n3:ℤ):=by
     linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
    have out:=Int.cast_le (R:=ℚ).mpr concl
    push_cast at out
@@ -1006,7 +1115,7 @@ theorem native_terminal_wall1_II_global_6434
    left
    refine ⟨by exact_mod_cast (show 256≤ySrc.natDegree by omega),?_⟩
    refine ⟨by exact_mod_cast (show ySrc.natDegree≤6144 by omega),?_⟩
-   have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => ((hpoint x hx).2.2.2.2 eq128).1)
+   have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => ((hpoint x hx).2.2.2.2.1 eq128).1)
    simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
      terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
      terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
@@ -1016,21 +1125,108 @@ theorem native_terminal_wall1_II_global_6434
     change 2*B6444Jet.Mass (A.secondG B) ySrc sites≤300+(ySrc.natDegree:ℤ)
     exact mass
    unfold ySrc at hfee
-   have concl:2*(816*524288+36*(B.den.natDegree:ℤ))≤2*(96*spatialDegree (nativeDeterminantValue p q r)+1176*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-1087*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+1512*((D.n0+D.n1:ℕ):ℤ)-1648*(D.n3:ℤ))+1464*(300+1*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+   have concl:2*(864*524288+120*(B.den.natDegree:ℤ))≤2*(100*spatialDegree (nativeDeterminantValue p q r)+1248*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-1298*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+1208*((D.n0+D.n1:ℕ):ℤ)-1760*(D.n3:ℤ))+1792*(300+1*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
     linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD,hfee]
    have out:=Int.cast_le (R:=ℚ).mpr concl
    push_cast at out
    linarith only[out]
- have other:=And.intro eq64 eq128
- left
- have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.1 other.1 other.2)
- simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
-   terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
-   terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-   terminal_sum_degree log sites hsub_log] at pay
- rw[hth_sum,hdG,hdY] at pay
- have concl:10464*524288+1504*(B.den.natDegree:ℤ)≤1164*spatialDegree (nativeDeterminantValue p q r)+15304*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-7652*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+16248*((D.n0+D.n1:ℕ):ℤ)-21328*(D.n3:ℤ):=by
-  linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
- have out:=Int.cast_le (R:=ℚ).mpr concl
- push_cast at out
- linarith only[out]
+ have levels:(H=16 ∨ H=32) ∨ H=256 ∨ H=512 ∨ 1024≤H:=by
+  by_cases up:10≤j
+  ·have b:(2:ℕ)^10≤2^j:=Nat.pow_le_pow_right (by decide) up
+   unfold H;omega
+  unfold H at eq64 eq128 ⊢
+  clear * - level eq64 eq128 up
+  interval_cases j <;> norm_num at *
+ have inputs:AlphaTerminalLog6430.NativeInputs A r:=
+   ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩
+ rcases levels with tiny|mid|high|tall
+ ·left
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.1 tiny)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:1584*524288+228*(B.den.natDegree:ℤ)≤176*spatialDegree (nativeDeterminantValue p q r)+2312*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-1159*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+2048*((D.n0+D.n1:ℕ):ℤ)-3224*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right
+  right
+  right
+  right
+  right
+  right
+  left
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.1 mid)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:528*524288+76*(B.den.natDegree:ℤ)≤60*spatialDegree (nativeDeterminantValue p q r)+768*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-389*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+784*((D.n0+D.n1:ℕ):ℤ)-1072*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right
+  right
+  right
+  right
+  right
+  right
+  right
+  left
+  have jl:9≤j:=by
+   by_contra! k
+   have b:(2:ℕ)^j≤2^8:=Nat.pow_le_pow_right (by decide) (by omega)
+   unfold H at high;omega
+  have lower:=T60.source_lower9_67 (B:=B) inputs j jl J e Jn en gPow dPow
+  rw[←AlphaTerminalLog6430.source_coordinate (A:=A) (B:=B) (r:=r)] at lower
+  refine ⟨?_,?_⟩
+  ·push_cast; exact lower
+  have hs:H*spatialDegree log ≤ -512:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.1 high)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:1872*524288+268*(B.den.natDegree:ℤ)+159744≤208*spatialDegree (nativeDeterminantValue p q r)+2736*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-2221*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+416*((D.n0+D.n1:ℕ):ℤ)-3816*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right
+  right
+  right
+  right
+  right
+  right
+  right
+  right
+  have jl:10≤j:=by
+   by_contra! k
+   have b:(2:ℕ)^j≤2^9:=Nat.pow_le_pow_right (by decide) (by omega)
+   unfold H at tall;omega
+  have lower:=T60.source_lower10_67 (B:=B) inputs j jl J e Jn en gPow dPow
+  rw[←AlphaTerminalLog6430.source_coordinate (A:=A) (B:=B) (r:=r)] at lower
+  refine ⟨?_,?_⟩
+  ·push_cast; exact lower
+  have hs:H*spatialDegree log ≤ -1024:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2 tall)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:384*524288+48*(B.den.natDegree:ℤ)+65536≤44*spatialDegree (nativeDeterminantValue p q r)+560*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-580*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+88*((D.n0+D.n1:ℕ):ℤ)-784*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]

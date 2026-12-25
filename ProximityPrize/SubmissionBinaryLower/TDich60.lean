@@ -1,4 +1,16 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalTransportBonuses6407
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.le (.v 0) (.k 0)
+private noncomputable def fr1:FQ.R:=.le (.k 16) (.v 0)
+private noncomputable def fr2:FQ.R:=.lt (.v 1) (.mul 4 (.v 0))
+private noncomputable def fr3:FQ.R:=.le (.v 0) (.v 2)
+private noncomputable def fr4:FQ.R:=.eq (.mul 4 (.v 2)) (.v 1)
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1],[1,1]⟩]
+private theorem frk0:FQ.allOk 1 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr2,fr3,fr4],[1,4,1]⟩]
+private theorem frk1:FQ.allOk 3 frc1=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -40,7 +52,7 @@ lemma charge_properties (H G c:ℤ) (hH:16≤H) (hG0:0≤G)
   0≤c∧(G=0∨G=H∨2*H≤G) ∧
   (2*H≤G→2*G≤3*c∧15*G+12*H≤30*c):=by
  obtain ⟨q,rfl⟩:=hGdiv
- have hHpos:0<H:=by linarith only[hH]
+ have hHpos:0<H:=by exact Int.not_le.mp fun ζ=>FQ.f1 frk0 0 ⟨ζ,hH,trivial⟩
  have hq0:0≤q:=by nlinarith only[hHpos,hG0]
  have hdiv:H*q/H=q:=Int.mul_ediv_cancel_left q (ne_of_gt hHpos)
  rw[hdiv] at hc
@@ -588,11 +600,11 @@ lemma wall1_fourth_error_near
   (ratModel_root_relations root rn).2.2.2.2.2.2 hr1 x hb0
  rw[hν_eq] at hord_u4 hpos_r1
  rw[hordA,hordB] at hmin_le
- exact ⟨hb0,by omega,by linarith only[hmin_le,hord_u4]⟩
+ exact ⟨hb0,by omega,by exact Int.not_lt.mp fun ζ=>FQ.f3 frk1 0 ⟨ζ,hmin_le,hord_u4,trivial⟩⟩
 lemma wall1_global_degrees (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141):
   spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ) ∧
   2*spatialDegree (ext A.terminalK)=spatialDegree (nativeDeterminantValue p q r) ∧
   spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧

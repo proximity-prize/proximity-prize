@@ -13,20 +13,28 @@ local notation "I" => BinaryIRSProfile.Index
 
 /-- Upper bound on the number of missing agreements after removing the locations of order zero. -/
 noncomputable def gapLoss63 (D:KerD45Data) :=
- min D.n0 ((312060 + 2*D.n3 - (D.W_F + 1 - 5*wY))/4)
+ min D.n0 ((312821 + 2*D.n3 - (D.W_F + 1 - 5*wY))/4)
 
 theorem gapLoss63_le (D:KerD45Data) : gapLoss63 D ≤ D.n0 := min_le_left _ _
 
 theorem gapLoss63_or (D:KerD45Data) :
-  gapLoss63 D=0 ∨ 4*gapLoss63 D + (D.W_F + 1 - 5*wY) ≤ 312060 + 2*D.n3 := by
+  gapLoss63 D=0 ∨ 4*gapLoss63 D + (D.W_F + 1 - 5*wY) ≤ 312821 + 2*D.n3 := by
  unfold gapLoss63
  omega
 
+/-- Keep a witness to the original agreements, so the scalar argument
+can account for their orders even after the zero-order sites are removed. -/
+def FullSignal67 (D:KerD45Data) (F:Finset I):Prop:=
+ 1477540≤(F \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D ∧
+ ∃A:Finset I,1477540≤A.card ∧ G_val D.W_F D.k A<74501 ∧
+  ∀i∈A,D.k i≠0→i∈F
+
 theorem gapSignal63 (D:KerD45Data) (A F:Finset I)
-  (many:1477620≤A.card)
-  (gap:G_val D.W_F D.k A<73501)
+  (many:1477540≤A.card)
+  (gap:G_val D.W_F D.k A<74501)
   (covers:∀i∈A,D.k i≠0→i∈F):
-  1477620≤(F \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D:=by
+  FullSignal67 D F:=by
+ refine ⟨?_,A,many,gap,covers⟩
  classical
  let Z₀:=Finset.univ.filter fun i=>D.k i=0
  let A₀:=A.filter fun i=>D.k i=0
@@ -61,8 +69,8 @@ theorem gapSignal63 (D:KerD45Data) (A F:Finset I)
   ·exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hi,h⟩)
   exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨covers i hi h,fun g=>h (Finset.mem_filter.mp g).2⟩)
  have n:=many.trans ((Finset.card_le_card whole).trans (Finset.card_union_le _ _))
- change (D.W_F:ℤ)-((1048574:ℕ):ℤ)-((A₁.card+3*A₂.card+5*A₃.card:ℕ):ℤ)+(A₀.card:ℤ)<73501 at gap
- change 1477620≤(F\Z₀).card + min D.n0 ((312060 + 2*D.n3 - (D.W_F+1-5*1048575))/4)
+ change (D.W_F:ℤ)-((1048574:ℕ):ℤ)-((A₁.card+3*A₂.card+5*A₃.card:ℕ):ℤ)+(A₀.card:ℤ)<74501 at gap
+ change 1477540≤(F\Z₀).card + min D.n0 ((312821 + 2*D.n3 - (D.W_F+1-5*1048575))/4)
  have hw:D.W_F+1≥5*1048575:=D.hWF_lo
  omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

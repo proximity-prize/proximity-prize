@@ -67,7 +67,7 @@ theorem pole64
   {f:Twin s} (m:Clip f T r U) (tp:TInput47 D T)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1) (tx:(μ T).eval x=0) (ux:ordK(x,U)=0):
-  t.excess60 (some x)≤3*(ordK(x,T):ℝ)+unit60 t.tier.e*ordK(x,m.q):=by
+  t.excess60 (some x)≤(if t.tier.e=14 then (-15:ℝ) else 3)*(ordK(x,T):ℝ)+unit60 t.tier.e*ordK(x,m.q):=by
   have z:token D (some x)=0:=by have := token_le D (some x);omega
   have ml:marksLow D T x=0:=by
    by_cases ongrid:∃j:I,point j=x
@@ -114,11 +114,27 @@ theorem pole64
    have k':=Finset.sum_le_sum (s:=Finset.univ) fun i _=>
      Finset.sum_le_sum (s:=Finset.univ) fun j _=>kl i j
    simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N,mul_assoc] using k'
+  by_cases he:t.tier.e=14
+  ·obtain ⟨c',dv,rate⟩:=t.frame.poleT67 n he (some x) (ordK(x,T)) (rootMultiplicity x G)
+     (t.raw NL (some x)) p px va ke
+   have ch':=m.finite t.ct tp aux x hx dv
+   rw[ux,mul_zero,zero_add] at ch'
+   have bound:=rate (ordK(x,m.q)) (Nat.cast_nonneg _) (by exact_mod_cast ch') gd
+   unfold excess60
+   simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,z,
+    Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
+   simp only[metric,px] at bound
+   have drop (a b : ↥t.labels → ℕ) (u : ℕ) : capW a b u 0 = capV a b u := by
+    funext i
+    simp [capW]
+   simp [he,unit60,drop] at bound ⊢
+   convert bound using 1 <;> ring
+  rw[if_neg he]
   have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
-   (Nat.cast_nonneg _) te ke fee
-  have e:(if t.tier.e=13 then 1/2 else 16)*(c:ℝ)+19*tord (μ T) (some x)+
-    (if t.tier.e=13 then 2376/100 else 303/25)*rootMultiplicity x G-
-    (if t.tier.e=13 then 2649/50 else 45)*ordK(x,T)≤3*(ordK(x,T):ℝ)+unit60 t.tier.e*ordK(x,m.q):=by
+   (Nat.cast_nonneg _) (Nat.cast_nonneg _) te ke fee
+  have e:(if t.tier.e=13 then 1/2 else 31/2)*(c:ℝ)+19*tord (μ T) (some x)+
+    (if t.tier.e=13 then 543/25 else 12)*rootMultiplicity x G-
+    (if t.tier.e=13 then 4459/100 else 44)*ordK(x,T)≤3*(ordK(x,T):ℝ)+unit60 t.tier.e*ordK(x,m.q):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
    rw[ux,mul_zero,zero_add] at ch
    have hc:3*(c:ℝ)≤3*ordK(x,T)+ordK(x,m.q):=by exact_mod_cast ch
@@ -137,7 +153,7 @@ theorem finiteShare60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1):
   t.excess60 (some x)≤(if x∈lowSet D then lowBase60 t.tier.e else 0)+
-   ((if t.tier.e=13 then 25 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
+   ((if t.tier.e=13 then 25 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then (-15:ℝ) else 3)*ordK(x,T)-(if t.tier.e=13 then 4459/100 else if t.tier.e=14 then 121851/2000 else 40)*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
   by_cases h:(μ r).eval x=0
   ·have z:=t.rebate60 NL sd rt aux x h
    have nn:0≤(if x∈lowSet D then lowBase60 t.tier.e else 0):=by
@@ -156,13 +172,31 @@ theorem finiteShare60
   have p:=t.finiteOne60 NL m tp rn aux x hx 0 (.inl rfl)
   simp only[h',uz,tz,Nat.cast_zero,mul_zero,zero_add,sub_zero,add_zero] at p ⊢
   exact p
+/-- Every root of T is retained.  This equality allows the coefficient
+of its degree to be negative in the global estimate. -/
+theorem massT67 (tp:TInput47 D T):
+ (∑x∈t.W.filter (fun x=>¬token D (some x)=1),ordK(x,T))=T.natDegree:=by
+  have inc:(μ T).roots.toFinset⊆t.W.filter (fun x=>¬token D (some x)=1):=by
+   intro x h
+   have tx:(μ T).eval x=0:=isRoot_of_mem_roots (Multiset.mem_toFinset.mp h)
+   refine Finset.mem_filter.mpr ⟨by simp only[W,Finset.mem_union];tauto,?_⟩
+   by_cases ongrid:∃j:I,point j=x
+   case neg=>rw[token,off_marks D ongrid];omega
+   obtain ⟨j,rfl⟩:=ongrid
+   change eval (ι (BinaryIRSProfile.domain j)) (T.map ι)=0 at tx
+   rw[eval_map_apply] at tx
+   have miss:¬2≤D.k j:=fun h=>tp.clear j h ((_root_.map_eq_zero_iff ι (ι).injective).mp tx)
+   rw[token,marks_eq,badge,if_neg miss];omega
+  have z:=sumRoot _ (μ T) inc
+  rw[coe_mapRingHom,natDegree_map] at z
+  exact z
 include NL sd in
 theorem finiteJoined60
   {f:Twin s} (m:Clip f T r U) (tp:TInput47 D T) (rn:r≠0) (ur:U∣r^98000) (rt:IsCoprime r T)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   let S:=t.W.filter (fun x=>¬token D (some x)=1)
   ∃C₁:ℕ,(∑x∈S,t.excess60 (some x))≤lowBase60 t.tier.e*D.n1+
-   (if t.tier.e=13 then 25 else 30)*U.natDegree+3*T.natDegree-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*r.natDegree+unit60 t.tier.e*(C₁:ℝ) ∧
+   (if t.tier.e=13 then 25 else 55/2)*U.natDegree+(if t.tier.e=14 then (-15:ℝ) else 3)*T.natDegree-(if t.tier.e=13 then 4459/100 else if t.tier.e=14 then 121851/2000 else 40)*r.natDegree+unit60 t.tier.e*(C₁:ℝ) ∧
    earmark D T r U+C₁+
    (∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2))
    ≤f.E.natDegree+2*f.C0.natDegree:=by
@@ -181,16 +215,17 @@ theorem finiteJoined60
    simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,←Nat.cast_sum] at a
    have bound(p:K[X]):((∑x∈S₁,ordK(x,p):ℕ):ℝ)≤p.natDegree:=by exact_mod_cast Clip.ord_bound S₁ p
    have r':((∑x∈S₁,ordK(x,r):ℕ):ℝ)=r.natDegree:=by exact_mod_cast t.mass60 sd
-   split_ifs at a ⊢<;>linarith only[a,b,bound U,bound T,r']
+   have tm:((∑x∈S₁,ordK(x,T):ℕ):ℝ)=T.natDegree:=by exact_mod_cast t.massT67 tp
+   split_ifs at a ⊢<;>linarith only[a,b,bound U,tm,r']
   rw[add_assoc]
   exact (Nat.add_le_add_left (m.pool S₁ no) _).trans m.deg.le
 theorem mergeJoined60 (u b t i a h j f n e c g v q l:ℕ)
   (x y:ℝ) (k:ℕ)
-  (fee:x≤lowBase60 k*n+(if k=13 then 25 else 30)*u+3*t-(if k=13 then 2649/50 else if k=14 then 1558/25 else 40)*b+unit60 k*(q:ℝ))
+  (fee:x≤lowBase60 k*n+(if k=13 then 25 else 55/2)*u+(if k=14 then (-15:ℝ) else 3)*t-(if k=13 then 4459/100 else if k=14 then 121851/2000 else 40)*b+unit60 k*(q:ℝ))
   (fin:12*b+3*u+18*t+5*g+5*j+q+l≤e+2*c)
-  (sky:y≤(if k=13 then 30 else 28)*(v:ℝ))
+  (sky:y≤(if k=13 then 28 else 28)*(v:ℝ))
   (upper:(e:ℤ)+2*c+18*i+2*h+3*((v-5*i:ℕ):ℤ)≤7*(a:ℤ)-2097166+8*((f:ℤ)+n)):
-  y+x+unit60 k*(l:ℝ)≤(if k=13 then 25 else 30)*(u:ℝ)+15*unit60 k*i+3*t-(if k=13 then 2649/50 else if k=14 then 1558/25 else 40)*b+
+  y+x+unit60 k*(l:ℝ)≤(if k=13 then 25 else 55/2)*(u:ℝ)+15*unit60 k*i+(if k=14 then (-15:ℝ) else 3)*t-(if k=13 then 4459/100 else if k=14 then 121851/2000 else 40)*b+
   unit60 k*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j)+lowBase60 k*n:=by
   have r:3*(v:ℤ)+q+l≤15*i+
     (7*(a:ℤ)-2097166+8*((f:ℤ)+n)-(12*b+3*(u:ℤ)+18*t+18*i+2*h+5*g)-5*j):=by omega
@@ -208,7 +243,7 @@ theorem unmarkedJoined60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   (∑x∈(places t.W).filter (fun x=>¬token D x=1),t.excess60 x)+
    unit60 t.tier.e*((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
-   ≤(if t.tier.e=13 then 25 else 30)*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+3*T.natDegree-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*r.natDegree+
+   ≤(if t.tier.e=13 then 25 else 55/2)*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+(if t.tier.e=14 then (-15:ℝ) else 3)*T.natDegree-(if t.tier.e=13 then 4459/100 else if t.tier.e=14 then 121851/2000 else 40)*r.natDegree+
    unit60 t.tier.e*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+lowBase60 t.tier.e*D.n1:=by
@@ -230,11 +265,11 @@ theorem pricedJoined60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0):
   (∑x∈places t.W,t.excess60 x)
-   ≤(if t.tier.e=13 then 25 else 30)*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+3*T.natDegree-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*r.natDegree+
+   ≤(if t.tier.e=13 then 25 else 55/2)*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+(if t.tier.e=14 then (-15:ℝ) else 3)*T.natDegree-(if t.tier.e=13 then 4459/100 else if t.tier.e=14 then 121851/2000 else 40)*r.natDegree+
    unit60 t.tier.e*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+
-   tag60 t.tier.e*(tags47 D).card+40*D.n3+lowBase60 t.tier.e*D.n1:=by
+   tag60 t.tier.e*(tags47 D).card+37*D.n3+lowBase60 t.tier.e*D.n1:=by
   have a:=t.unmarkedJoined60 NL sd f fc tp jet nodes rn un ur rt cp d H M aux
   have b:=t.markedSum60 NL clear f
   have c:=Finset.sum_filter_add_sum_filter_not (s:=places t.W)

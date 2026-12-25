@@ -1,4 +1,395 @@
 import ProximityPrize.SubmissionBinaryLower.CpTree60a
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.le (.k 0) (.sub (.neg (.k 2)) (.v 0))
+private noncomputable def fr1:FQ.R:=.le (.k 0) (.add (.sub (.sub (.add (.sub (.v 1) (.v 2)) (.mul 2 (.v 3))) (.v 4)) (.mul 2 (.v 5))) (.v 0))
+private noncomputable def fr2:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def fr3:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 2)) (.mul 4 (.v 5))) (.v 6))
+private noncomputable def fr4:FQ.R:=.le (.add (.sub (.add (.add (.sub (.add (.mul 3 (.v 7)) (.v 1)) (.mul 2 (.v 8))) (.mul 3 (.v 2))) (.mul 10 (.v 9))) (.mul 3 (.v 4))) (.mul 4 (.v 10))) (.neg (.k 1))
+private noncomputable def fr5:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 1)) (.mul 2 (.v 8))) (.mul 3 (.v 2))) (.v 9))
+private noncomputable def fr6:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.v 3)) (.v 4)) (.v 10))
+private noncomputable def fr7:FQ.R:=.le (.k 0) (.add (.add (.v 7) (.mul 3 (.v 9))) (.v 4))
+private noncomputable def fr8:FQ.R:=.le (.k 0) (.add (.v 5) (.mul 2 (.v 7)))
+private noncomputable def fr9:FQ.R:=.le (.k 0) (.neg (.v 9))
+private noncomputable def fr10:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 2)) (.v 3)) (.v 8)) (.v 9))
+private noncomputable def fr11:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 0)) (.mul 2 (.v 7))) (.mul 4 (.v 2))) (.v 4))
+private noncomputable def fr12:FQ.R:=.le (.add (.sub (.add (.add (.sub (.add (.mul 3 (.v 5)) (.v 0)) (.mul 2 (.v 6))) (.mul 3 (.v 1))) (.mul 10 (.v 7))) (.mul 3 (.v 3))) (.mul 4 (.v 8))) (.neg (.k 1))
+private noncomputable def fr13:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 0)) (.mul 2 (.v 6))) (.mul 3 (.v 1))) (.v 7))
+private noncomputable def fr14:FQ.R:=.le (.k 0) (.sub (.add (.v 5) (.mul 2 (.v 7))) (.v 4))
+private noncomputable def fr15:FQ.R:=.le (.k 0) (.add (.add (.v 5) (.mul 3 (.v 7))) (.v 3))
+private noncomputable def fr16:FQ.R:=.le (.k 0) (.add (.neg (.v 3)) (.v 4))
+private noncomputable def fr17:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 4 (.v 3)) (.v 4)) (.mul 4 (.v 1))) (.v 5))
+private noncomputable def fr18:FQ.R:=.le (.k 0) (.add (.sub (.add (.k 1) (.mul 4 (.v 0))) (.v 4)) (.v 5))
+private noncomputable def fr19:FQ.R:=.le (.k 0) (.neg (.v 4))
+private noncomputable def fr20:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 0))
+private noncomputable def fr21:FQ.R:=.le (.k 0) (.neg (.v 2))
+private noncomputable def fr22:FQ.R:=.le (.k 0) (.sub (.add (.v 2) (.mul 2 (.v 3))) (.v 1))
+private noncomputable def fr23:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 4)) (.mul 2 (.v 0))) (.mul 4 (.v 2))) (.mul 4 (.v 8))) (.mul 2 (.v 9)))
+private noncomputable def fr24:FQ.R:=.le (.add (.sub (.add (.add (.sub (.add (.mul 3 (.v 4)) (.v 0)) (.mul 2 (.v 5))) (.mul 3 (.v 1))) (.mul 10 (.v 6))) (.mul 3 (.v 3))) (.mul 4 (.v 7))) (.neg (.k 1))
+private noncomputable def fr25:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 0)) (.mul 2 (.v 5))) (.mul 3 (.v 1))) (.v 6))
+private noncomputable def fr26:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.v 2)) (.v 3)) (.v 7))
+private noncomputable def fr27:FQ.R:=.le (.k 0) (.add (.neg (.k 2)) (.v 4))
+private noncomputable def fr28:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def fr29:FQ.R:=.le (.k 0) (.add (.add (.v 4) (.mul 3 (.v 6))) (.v 3))
+private noncomputable def fr30:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 4)) (.v 5))
+private noncomputable def fr31:FQ.R:=.le (.k 0) (.neg (.v 3))
+private noncomputable def fr32:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 0)) (.v 6))
+private noncomputable def fr33:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 3)) (.v 1))
+private noncomputable def fr34:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 0)) (.mul 2 (.v 3))) (.mul 3 (.v 1))) (.v 4))
+private noncomputable def fr35:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def fr36:FQ.R:=.le (.k 0) (.neg (.v 1))
+private noncomputable def fr37:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 1))
+private noncomputable def fr38:FQ.R:=.le (.k 0) (.add (.sub (.neg (.k 1)) (.mul 2 (.v 2))) (.v 0))
+private noncomputable def fr39:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 0))
+private noncomputable def fr40:FQ.R:=.le (.k 0) (.neg (.v 0))
+private noncomputable def fr41:FQ.R:=.le (.k 0) (.add (.v 4) (.mul 2 (.v 6)))
+private noncomputable def fr42:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 4)) (.mul 2 (.v 0))) (.mul 4 (.v 2))) (.mul 4 (.v 9))) (.mul 2 (.v 10)))
+private noncomputable def fr43:FQ.R:=.le (.k 0) (.neg (.v 8))
+private noncomputable def fr44:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 2)) (.v 3)) (.v 7)) (.v 8))
+private noncomputable def fr45:FQ.R:=.le (.k 0) (.neg (.v 10))
+private noncomputable def fr46:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def fr47:FQ.R:=.le (.k 0) (.neg (.v 7))
+private noncomputable def fr48:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 5)) (.mul 2 (.v 0))) (.mul 4 (.v 2))) (.mul 4 (.v 9))) (.mul 2 (.v 10)))
+private noncomputable def fr49:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 5)) (.mul 2 (.v 0))) (.v 11)) (.mul 20 (.v 7))) (.v 12)) (.mul 3 (.v 9))) (.mul 4 (.v 8)))
+private noncomputable def fr50:FQ.R:=.le (.k 0) (.add (.add (.mul (-2) (.v 13)) (.mul 4 (.v 7))) (.mul 3 (.v 4)))
+private noncomputable def fr51:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 6))) (.v 1))
+private noncomputable def fr52:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 13)) (.v 1))
+private noncomputable def fr53:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.v 2)) (.v 3)) (.v 8))
+private noncomputable def fr54:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 2))
+private noncomputable def fr55:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def fr56:FQ.R:=.le (.k 0) (.v 12)
+private noncomputable def fr57:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 3)) (.mul 2 (.v 0))) (.mul 4 (.v 1))) (.mul 4 (.v 5))) (.mul 2 (.v 6)))
+private noncomputable def fr58:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 0)) (.mul 2 (.v 4))) (.mul 4 (.v 1))) (.v 2))
+private noncomputable def fr59:FQ.R:=.le (.k 0) (.sub (.neg (.v 0)) (.v 7))
+private noncomputable def fr60:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 1))
+private noncomputable def fr61:FQ.R:=.le (.k 0) (.neg (.v 6))
+private noncomputable def fr62:FQ.R:=.le (.k 0) (.v 7)
+private noncomputable def fr63:FQ.R:=.le (.k 0) (.sub (.add (.v 3) (.mul 2 (.v 4))) (.v 2))
+private noncomputable def fr64:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 3)) (.v 4))
+private noncomputable def fr65:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 2))) (.v 3))
+private noncomputable def fr66:FQ.R:=.le (.k 0) (.add (.add (.neg (.k 2)) (.v 0)) (.v 5))
+private noncomputable def fr67:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 0)) (.mul 2 (.v 2))) (.mul 3 (.v 1))) (.v 3))
+private noncomputable def fr68:FQ.R:=.le (.k 0) (.sub (.v 0) (.v 5))
+private noncomputable def fr69:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def fr70:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 6)) (.v 9))
+private noncomputable def fr71:FQ.R:=.le (.k 0) (.neg (.v 5))
+private noncomputable def fr72:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 8))
+private noncomputable def fr73:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.k 2)) (.v 0)) (.v 1)) (.v 2)) (.v 8))
+private noncomputable def fr74:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 4)) (.mul 2 (.v 0))) (.v 11)) (.mul 20 (.v 6))) (.v 12)) (.mul 3 (.v 9))) (.mul 4 (.v 7)))
+private noncomputable def fr75:FQ.R:=.le (.k 0) (.add (.add (.neg (.k 2)) (.v 0)) (.v 11))
+private noncomputable def fr76:FQ.R:=.le (.k 0) (.sub (.v 0) (.v 11))
+private noncomputable def fr77:FQ.R:=.le (.k 0) (.add (.neg (.v 0)) (.v 1))
+private noncomputable def fr78:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def fr79:FQ.R:=.le (.k 0) (.add (.v 6) (.mul 2 (.v 8)))
+private noncomputable def fr80:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.neg (.v 1)) (.v 2)) (.mul 2 (.v 3))) (.v 4)) (.mul 2 (.v 5))) (.v 0))
+private noncomputable def fr81:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 1) (.v 2)) (.v 3)) (.v 10))
+private noncomputable def fr82:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 10))
+private noncomputable def fr83:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 3)) (.v 4)) (.v 9)) (.v 10))
+private noncomputable def fr84:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 7)) (.v 2))
+private noncomputable def fr85:FQ.R:=.le (.add (.sub (.add (.add (.sub (.add (.mul 3 (.v 6)) (.v 1)) (.mul 2 (.v 7))) (.mul 3 (.v 2))) (.mul 10 (.v 8))) (.mul 3 (.v 4))) (.mul 4 (.v 9))) (.neg (.k 1))
+private noncomputable def fr86:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 1)) (.mul 2 (.v 7))) (.mul 3 (.v 2))) (.v 8))
+private noncomputable def fr87:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 3)) (.v 6))
+private noncomputable def fr88:FQ.R:=.le (.k 0) (.sub (.neg (.k 2)) (.v 2))
+private noncomputable def fr89:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 6))
+private noncomputable def fr90:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 13) (.mul 2 (.v 0))) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.mul 2 (.v 14)))
+private noncomputable def fr91:FQ.R:=.le (.k 0) (.neg (.v 15))
+private noncomputable def fr92:FQ.R:=.le (.k 0) (.add (.neg (.v 14)) (.v 16))
+private noncomputable def fr93:FQ.R:=.le (.k 0) (.add (.sub (.add (.neg (.k 2)) (.v 5)) (.v 13)) (.v 1))
+private noncomputable def fr94:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.neg (.v 0)) (.v 1)) (.v 15)) (.v 2)) (.v 4)) (.v 16))
+private noncomputable def fr95:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 6)) (.v 8))
+private noncomputable def fr96:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 5))
+private noncomputable def fr97:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 5))) (.v 6))
+private noncomputable def fr98:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def fr99:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 4) (.mul 2 (.v 0))) (.mul 4 (.v 2))) (.mul 4 (.v 8)))
+private noncomputable def fr100:FQ.R:=.le (.k 0) (.add (.neg (.v 6)) (.v 8))
+private noncomputable def fr101:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.v 6)) (.v 8)) (.v 3))
+private noncomputable def fr102:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def fr103:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.mul 6 (.v 4)) (.mul 3 (.v 0))) (.v 9)) (.mul 20 (.v 6))) (.mul 2 (.v 10))) (.mul 4 (.v 7)))
+private noncomputable def fr104:FQ.R:=.le (.add (.sub (.add (.add (.sub (.add (.mul 3 (.v 4)) (.v 0)) (.mul 2 (.v 5))) (.mul 3 (.v 1))) (.mul 10 (.v 6))) (.mul 3 (.v 2))) (.mul 4 (.v 7))) (.neg (.k 1))
+private noncomputable def fr105:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 0)) (.v 1)) (.v 2))
+private noncomputable def fr106:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def fr107:FQ.R:=.le (.k 0) (.add (.neg (.v 10)) (.v 9))
+private noncomputable def fr108:FQ.R:=.le (.k 0) (.add (.sub (.sub (.add (.neg (.k 2)) (.v 0)) (.v 1)) (.v 2)) (.v 8))
+private noncomputable def fr109:FQ.R:=.le (.k 0) (.add (.add (.add (.neg (.k 2)) (.v 0)) (.v 1)) (.v 3))
+private noncomputable def fr110:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 4) (.mul 2 (.v 0))) (.mul 4 (.v 2))) (.mul 4 (.v 10)))
+private noncomputable def fr111:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 4)) (.mul 2 (.v 0))) (.v 10)) (.mul 20 (.v 6))) (.v 11)) (.mul 3 (.v 8))) (.mul 4 (.v 7)))
+private noncomputable def fr112:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 6)) (.v 1))
+private noncomputable def fr113:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 5)) (.mul 2 (.v 0))) (.v 10)) (.mul 20 (.v 7))) (.v 11)) (.mul 3 (.v 9))) (.mul 4 (.v 8)))
+private noncomputable def fr114:FQ.R:=.le (.k 0) (.neg (.v 11))
+private noncomputable def fr115:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 7)) (.mul 2 (.v 1))) (.v 12)) (.mul 20 (.v 9))) (.v 13)) (.mul 3 (.v 11))) (.mul 4 (.v 10)))
+private noncomputable def fr116:FQ.R:=.le (.k 0) (.sub (.v 7) (.v 0))
+private noncomputable def fr117:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 7) (.mul 2 (.v 1))) (.mul 4 (.v 3))) (.mul 4 (.v 11)))
+private noncomputable def fr118:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def fr119:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 8)) (.v 10))
+private noncomputable def fr120:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 8))
+private noncomputable def fr121:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def fr122:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 7)) (.v 2))
+private noncomputable def fr123:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.v 3)) (.v 4)) (.v 9))
+private noncomputable def fr124:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 6) (.mul 2 (.v 1))) (.mul 4 (.v 3))) (.mul 4 (.v 10)))
+private noncomputable def fr125:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 6)) (.mul 2 (.v 1))) (.mul 4 (.v 3))) (.mul 4 (.v 10))) (.mul 2 (.v 11)))
+private noncomputable def fr126:FQ.R:=.le (.k 0) (.add (.neg (.k 2)) (.v 6))
+private noncomputable def fr127:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 0)) (.mul 2 (.v 8))) (.mul 4 (.v 2))) (.v 5))
+private noncomputable def fr128:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 4))
+private noncomputable def fr129:FQ.R:=.le (.k 0) (.add (.sub (.neg (.k 1)) (.mul 2 (.v 7))) (.v 1))
+private noncomputable def fr130:FQ.R:=.le (.add (.sub (.add (.add (.sub (.add (.mul 3 (.v 6)) (.v 0)) (.mul 2 (.v 7))) (.mul 3 (.v 1))) (.mul 10 (.v 8))) (.mul 3 (.v 3))) (.mul 4 (.v 9))) (.neg (.k 1))
+private noncomputable def fr131:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.v 2)) (.v 3)) (.v 9))
+private noncomputable def fr132:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.add (.sub (.mul 9 (.v 6)) (.mul 4 (.v 12))) (.mul 3 (.v 0))) (.v 7)) (.v 10)) (.mul 30 (.v 8))) (.mul 2 (.v 11))) (.mul 4 (.v 9)))
+private noncomputable def fr133:FQ.R:=.le (.k 0) (.sub (.add (.v 6) (.mul 2 (.v 8))) (.v 5))
+private noncomputable def fr134:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 8)) (.v 2))
+private noncomputable def fr135:FQ.R:=.le (.k 0) (.neg (.v 12))
+private noncomputable def fr136:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 7)) (.mul 2 (.v 1))) (.v 13)) (.mul 20 (.v 9))) (.v 14)) (.mul 3 (.v 12))) (.mul 4 (.v 10)))
+private noncomputable def fr137:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 3)) (.v 4)) (.v 10)) (.v 11))
+private noncomputable def fr138:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 3)) (.v 4)) (.v 11))
+private noncomputable def fr139:FQ.R:=.le (.k 0) (.v 14)
+private noncomputable def fr140:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 11))
+private noncomputable def fr141:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 15)) (.mul 2 (.v 16))) (.v 2))
+private noncomputable def fr142:FQ.R:=.le (.k 0) (.add (.neg (.v 1)) (.v 13))
+private noncomputable def fr143:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 8))) (.v 9))
+private noncomputable def fr144:FQ.R:=.le (.k 0) (.add (.add (.add (.neg (.k 2)) (.v 3)) (.v 4)) (.v 11))
+private noncomputable def fr145:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.add (.sub (.mul 15 (.v 7)) (.mul 20 (.v 16))) (.mul 3 (.v 1))) (.mul 6 (.v 8))) (.mul 2 (.v 2))) (.v 13)) (.mul 50 (.v 9))) (.mul 2 (.v 14)))
+private noncomputable def fr146:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.v 4))
+private noncomputable def fr147:FQ.R:=.le (.k 0) (.add (.sub (.add (.neg (.v 8)) (.v 2)) (.v 13)) (.v 9))
+private noncomputable def fr148:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.v 7) (.v 15)) (.v 2)) (.mul 4 (.v 12))) (.mul 2 (.v 5)))
+private noncomputable def fr149:FQ.R:=.le (.k 0) (.add (.v 7) (.mul 2 (.v 9)))
+private noncomputable def fr150:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 1)) (.v 12))
+private noncomputable def fr151:FQ.R:=.le (.k 0) (.add (.add (.mul (-2) (.v 13)) (.mul 4 (.v 9))) (.mul 3 (.v 6)))
+private noncomputable def fr152:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.v 7) (.v 13)) (.v 2)) (.mul 4 (.v 11))) (.mul 2 (.v 5)))
+private noncomputable def fr153:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 7)) (.mul 2 (.v 1))) (.mul 4 (.v 3))) (.mul 4 (.v 11))) (.mul 2 (.v 12)))
+private noncomputable def fr154:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 5))
+private noncomputable def fr155:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 2))) (.v 9))
+private noncomputable def fr156:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 5)) (.mul 2 (.v 0))) (.mul 4 (.v 2))) (.mul 4 (.v 10))) (.mul 2 (.v 11)))
+private noncomputable def fr157:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 5)) (.mul 2 (.v 0))) (.v 12)) (.mul 20 (.v 7))) (.v 13)) (.mul 3 (.v 10))) (.mul 4 (.v 8)))
+private noncomputable def fr158:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.v 7)) (.v 9)) (.v 4))
+private noncomputable def fr159:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 9))
+private noncomputable def fr160:FQ.R:=.le (.k 0) (.add (.v 0) (.mul 2 (.v 1)))
+private noncomputable def fr161:FQ.R:=.le (.k 0) (.add (.neg (.v 1)) (.v 2))
+private noncomputable def fr162:FQ.R:=.le (.k 0) (.add (.v 3) (.mul 2 (.v 4)))
+private noncomputable def fr163:FQ.R:=.le (.k 0) (.sub (.sub (.sub (.neg (.k 2)) (.v 3)) (.v 0)) (.v 6))
+private noncomputable def fr164:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 8)) (.mul 2 (.v 2))) (.mul 2 (.v 4))) (.v 5))
+private noncomputable def fr165:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.add (.neg (.v 0)) (.v 1)) (.v 8)) (.mul 2 (.v 2))) (.mul 2 (.v 4))) (.v 5))
+private noncomputable def fr166:FQ.R:=.le (.k 0) (.sub (.neg (.k 2)) (.v 6))
+private noncomputable def fr167:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 7)) (.v 1))
+private noncomputable def fr168:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.mul 6 (.v 6)) (.mul 3 (.v 0))) (.v 10)) (.mul 20 (.v 8))) (.mul 2 (.v 11))) (.mul 4 (.v 9)))
+private noncomputable def fr169:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 3)) (.mul 2 (.v 0))) (.mul 4 (.v 2))) (.mul 4 (.v 6))) (.mul 2 (.v 7)))
+private noncomputable def fr170:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 4))) (.v 5))
+private noncomputable def fr171:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.add (.sub (.mul 15 (.v 3)) (.mul 20 (.v 10))) (.mul 3 (.v 0))) (.mul 6 (.v 4))) (.mul 2 (.v 1))) (.v 8)) (.mul 50 (.v 5))) (.mul 2 (.v 9)))
+private noncomputable def fr172:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 0)) (.mul 2 (.v 4))) (.mul 3 (.v 1))) (.v 5))
+private noncomputable def fr173:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.sub (.v 1) (.v 2)) (.v 9)) (.mul 2 (.v 3))) (.mul 2 (.v 5))) (.v 6))
+private noncomputable def fr174:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.add (.neg (.v 1)) (.v 2)) (.v 9)) (.mul 2 (.v 3))) (.mul 2 (.v 5))) (.v 6))
+private noncomputable def fr175:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 8))) (.v 2))
+private noncomputable def fr176:FQ.R:=.le (.k 0) (.add (.neg (.k 2)) (.v 0))
+private noncomputable def fr177:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 10))
+private noncomputable def fr178:FQ.R:=.le (.k 0) (.sub (.add (.v 7) (.mul 2 (.v 9))) (.v 6))
+private noncomputable def fr179:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 7)) (.mul 2 (.v 1))) (.v 13)) (.mul 20 (.v 9))) (.v 14)) (.mul 3 (.v 11))) (.mul 4 (.v 10)))
+private noncomputable def fr180:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 7)) (.v 0))
+private noncomputable def fr181:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 0)) (.mul 2 (.v 7))) (.mul 3 (.v 1))) (.v 8))
+private noncomputable def fr182:FQ.R:=.le (.k 0) (.add (.add (.v 6) (.mul 3 (.v 8))) (.v 3))
+private noncomputable def fr183:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.add (.sub (.mul 15 (.v 4)) (.mul 20 (.v 10))) (.mul 3 (.v 0))) (.mul 6 (.v 5))) (.mul 2 (.v 1))) (.v 8)) (.mul 50 (.v 6))) (.mul 2 (.v 9)))
+private noncomputable def fr184:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 2))
+private noncomputable def fr185:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.add (.sub (.mul 9 (.v 4)) (.mul 4 (.v 10))) (.mul 3 (.v 0))) (.v 5)) (.v 8)) (.mul 30 (.v 6))) (.mul 2 (.v 9))) (.mul 4 (.v 7)))
+private noncomputable def fr186:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 7))
+private noncomputable def fr187:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 7)) (.v 1))
+private noncomputable def fr188:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 9) (.mul 2 (.v 0))) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.mul 2 (.v 10)))
+private noncomputable def fr189:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 9)) (.mul 2 (.v 11))) (.v 1))
+private noncomputable def fr190:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 6)) (.v 1))
+private noncomputable def fr191:FQ.R:=.le (.k 0) (.add (.sub (.neg (.k 1)) (.mul 2 (.v 6))) (.v 1))
+private noncomputable def fr192:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 0))) (.v 1))
+private noncomputable def fr193:FQ.R:=.le (.k 0) (.add (.neg (.v 9)) (.v 10))
+private noncomputable def fr194:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 9)) (.mul 2 (.v 10))) (.v 1))
+private noncomputable def fr195:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 4)) (.v 1))
+private noncomputable def fr196:FQ.R:=.le (.k 0) (.add (.sub (.neg (.v 3)) (.v 9)) (.v 1))
+private noncomputable def fr197:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.mul 6 (.v 3)) (.mul 3 (.v 0))) (.v 7)) (.mul 20 (.v 5))) (.mul 2 (.v 8))) (.mul 4 (.v 6)))
+private noncomputable def fr198:FQ.R:=.le (.k 0) (.sub (.sub (.v 9) (.v 0)) (.v 2))
+private noncomputable def fr199:FQ.R:=.le (.add (.sub (.add (.add (.sub (.add (.mul 3 (.v 3)) (.v 0)) (.mul 2 (.v 4))) (.mul 3 (.v 1))) (.mul 10 (.v 5))) (.mul 3 (.v 2))) (.mul 4 (.v 6))) (.neg (.k 1))
+private noncomputable def fr200:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.add (.sub (.mul 9 (.v 3)) (.mul 4 (.v 10))) (.mul 3 (.v 0))) (.v 4)) (.v 7)) (.mul 30 (.v 5))) (.mul 2 (.v 8))) (.mul 4 (.v 6)))
+private noncomputable def fr201:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 9)) (.v 11))
+private noncomputable def fr202:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 13) (.mul 2 (.v 1))) (.v 2)) (.mul 4 (.v 3))) (.mul 2 (.v 5))) (.mul 2 (.v 14)))
+private noncomputable def fr203:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 9))
+private noncomputable def fr204:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 13)) (.mul 2 (.v 15))) (.v 2))
+private noncomputable def fr205:FQ.R:=.le (.k 0) (.add (.sub (.neg (.v 7)) (.v 13)) (.v 2))
+private noncomputable def fr206:FQ.R:=.le (.k 0) (.sub (.v 12) (.v 14))
+private noncomputable def fr207:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.v 7) (.mul 2 (.v 1))) (.mul 4 (.v 3))) (.mul 4 (.v 11))) (.mul 2 (.v 12)))
+private noncomputable def fr208:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 14) (.mul 2 (.v 1))) (.v 2)) (.mul 4 (.v 3))) (.mul 2 (.v 5))) (.mul 2 (.v 15)))
+private noncomputable def fr209:FQ.R:=.le (.k 0) (.v 16)
+private noncomputable def fr210:FQ.R:=.le (.k 0) (.add (.neg (.v 11)) (.v 15))
+private noncomputable def fr211:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.add (.sub (.mul 15 (.v 6)) (.mul 20 (.v 16))) (.mul 3 (.v 1))) (.mul 6 (.v 7))) (.mul 2 (.v 2))) (.v 12)) (.mul 50 (.v 8))) (.mul 2 (.v 13)))
+private noncomputable def fr212:FQ.R:=.le (.k 0) (.add (.sub (.sub (.neg (.k 2)) (.v 14)) (.v 2)) (.v 0))
+private noncomputable def fr213:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 14)) (.mul 2 (.v 16))) (.v 2))
+private noncomputable def fr214:FQ.R:=.le (.k 0) (.neg (.v 16))
+private noncomputable def fr215:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 6)) (.mul 2 (.v 1))) (.v 12)) (.mul 20 (.v 8))) (.v 13)) (.mul 3 (.v 10))) (.mul 4 (.v 9)))
+private noncomputable def fr216:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.sub (.neg (.v 14)) (.mul 2 (.v 1))) (.v 2)) (.mul 4 (.v 3))) (.mul 2 (.v 5))) (.mul 2 (.v 15)))
+private noncomputable def fr217:FQ.R:=.le (.k 0) (.sub (.add (.v 14) (.v 2)) (.v 0))
+private noncomputable def fr218:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 12) (.mul 2 (.v 1))) (.v 2)) (.mul 4 (.v 3))) (.mul 2 (.v 5))) (.mul 2 (.v 13)))
+private noncomputable def fr219:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 12)) (.mul 2 (.v 14))) (.v 2))
+private noncomputable def fr220:FQ.R:=.le (.k 0) (.neg (.v 14))
+private noncomputable def fr221:FQ.R:=.le (.k 0) (.add (.sub (.neg (.v 6)) (.v 12)) (.v 2))
+private noncomputable def fr222:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.v 6) (.mul 2 (.v 1))) (.mul 4 (.v 3))) (.mul 4 (.v 10))) (.mul 2 (.v 11)))
+private noncomputable def fr223:FQ.R:=.le (.k 0) (.neg (.v 13))
+private noncomputable def fr224:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 11) (.mul 2 (.v 0))) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.mul 2 (.v 12)))
+private noncomputable def fr225:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 11)) (.mul 2 (.v 13))) (.v 1))
+private noncomputable def fr226:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.mul 6 (.v 5)) (.mul 3 (.v 0))) (.v 9)) (.mul 20 (.v 7))) (.mul 2 (.v 10))) (.mul 4 (.v 8)))
+private noncomputable def fr227:FQ.R:=.le (.k 0) (.sub (.add (.add (.neg (.k 2)) (.v 6)) (.v 12)) (.v 2))
+private noncomputable def fr228:FQ.R:=.le (.k 0) (.add (.neg (.v 11)) (.v 13))
+private noncomputable def fr229:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 2))) (.v 8))
+private noncomputable def fr230:FQ.R:=.le (.k 0) (.sub (.add (.v 2) (.v 3)) (.v 8))
+private noncomputable def fr231:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 0)) (.v 4)) (.v 1))
+private noncomputable def fr232:FQ.R:=.le (.k 0) (.add (.sub (.add (.neg (.v 2)) (.v 0)) (.v 4)) (.v 3))
+private noncomputable def fr233:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.mul 2 (.v 6))) (.v 1))
+private noncomputable def fr234:FQ.R:=.le (.k 0) (.sub (.sub (.v 5) (.v 0)) (.v 2))
+private noncomputable def fr235:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 5)) (.v 1))
+private noncomputable def fr236:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 12) (.mul 2 (.v 0))) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.mul 2 (.v 13)))
+private noncomputable def fr237:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 12)) (.mul 2 (.v 14))) (.v 1))
+private noncomputable def fr238:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 1)) (.mul 4 (.v 4))) (.v 5))
+private noncomputable def fr239:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.add (.mul 6 (.v 6)) (.mul 4 (.v 0))) (.mul 2 (.v 7))) (.mul 4 (.v 10))) (.mul 22 (.v 8))) (.mul 2 (.v 11))) (.mul 4 (.v 9)))
+private noncomputable def fr240:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 6)) (.v 7))
+private noncomputable def fr241:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 8) (.mul 2 (.v 0))) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 3))) (.mul 2 (.v 9)))
+private noncomputable def fr242:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 1)) (.mul 4 (.v 3))) (.mul 3 (.v 4)))
+private noncomputable def fr243:FQ.R:=.le (.k 0) (.add (.add (.mul (-2) (.v 8)) (.mul 4 (.v 6))) (.mul 3 (.v 4)))
+private noncomputable def fr244:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 5))) (.v 1))
+private noncomputable def fr245:FQ.R:=.le (.k 0) (.add (.neg (.v 8)) (.v 10))
+private noncomputable def fr246:FQ.R:=.le (.k 0) (.add (.sub (.v 14) (.mul 2 (.v 16))) (.v 2))
+private noncomputable def fr247:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 6)) (.mul 2 (.v 1))) (.v 12)) (.mul 20 (.v 8))) (.v 13)) (.mul 3 (.v 11))) (.mul 4 (.v 9)))
+private noncomputable def fr248:FQ.R:=.le (.k 0) (.add (.neg (.v 11)) (.v 10))
+private noncomputable def fr249:FQ.R:=.le (.k 0) (.sub (.v 15) (.v 0))
+private noncomputable def fr250:FQ.R:=.le (.k 0) (.add (.neg (.v 9)) (.v 11))
+private noncomputable def fr251:FQ.R:=.le (.k 0) (.sub (.add (.add (.v 1) (.mul 3 (.v 9))) (.mul 2 (.v 6))) (.v 12))
+private noncomputable def fr252:FQ.R:=.le (.k 0) (.add (.sub (.add (.k 1) (.mul 4 (.v 3))) (.v 11)) (.v 12))
+private noncomputable def fr253:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 8)) (.v 2))
+private noncomputable def fr254:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 4))
+private noncomputable def fr255:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 2))
+private noncomputable def fr256:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 3))
+private noncomputable def fr257:FQ.R:=.le (.k 0) (.sub (.v 10) (.v 0))
+private noncomputable def fr258:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 0)) (.mul 4 (.v 1))) (.mul 3 (.v 2)))
+private noncomputable def fr259:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 3)) (.v 0))
+private noncomputable def fr260:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 0))
+private noncomputable def fr261:FQ.R:=.le (.k 0) (.add (.neg (.k 2)) (.v 2))
+private noncomputable def fr262:FQ.R:=.le (.k 0) (.add (.add (.v 6) (.mul 3 (.v 8))) (.v 4))
+private noncomputable def fr263:FQ.R:=.le (.k 0) (.add (.sub (.neg (.k 1)) (.mul 2 (.v 7))) (.v 2))
+private noncomputable def fr264:FQ.R:=.le (.k 0) (.sub (.neg (.v 9)) (.v 1))
+private noncomputable def fr265:FQ.R:=.le (.k 0) (.add (.neg (.v 7)) (.v 9))
+private noncomputable def fr266:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 13)) (.mul 2 (.v 14))) (.v 1))
+private noncomputable def fr267:FQ.R:=.le (.k 0) (.sub (.add (.add (.v 0) (.mul 3 (.v 7))) (.mul 2 (.v 4))) (.v 10))
+private noncomputable def fr268:FQ.R:=.le (.k 0) (.add (.sub (.add (.k 1) (.mul 4 (.v 2))) (.v 9)) (.v 10))
+private noncomputable def fr269:FQ.R:=.le (.k 0) (.add (.add (.neg (.k 2)) (.v 13)) (.v 1))
+private noncomputable def fr270:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.sub (.add (.sub (.sub (.mul 12 (.v 5)) (.v 13)) (.mul 6 (.v 14))) (.mul 4 (.v 0))) (.v 1)) (.v 11)) (.mul 40 (.v 7))) (.mul 3 (.v 12))) (.mul 4 (.v 8)))
+private noncomputable def fr271:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 4 (.v 8)) (.v 10)) (.mul 4 (.v 5))) (.v 11))
+private noncomputable def fr272:FQ.R:=.le (.k 0) (.add (.sub (.add (.k 1) (.mul 4 (.v 2))) (.v 10)) (.v 11))
+private noncomputable def fr273:FQ.R:=.le (.k 0) (.add (.add (.mul (-2) (.v 12)) (.mul 4 (.v 8))) (.mul 3 (.v 5)))
+private noncomputable def fr274:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 10) (.mul 2 (.v 0))) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.mul 2 (.v 11)))
+private noncomputable def fr275:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 1)) (.mul 4 (.v 4))) (.mul 3 (.v 5)))
+private noncomputable def fr276:FQ.R:=.le (.k 0) (.add (.add (.mul (-2) (.v 10)) (.mul 4 (.v 8))) (.mul 3 (.v 5)))
+private noncomputable def fr277:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 15) (.mul 2 (.v 1))) (.v 2)) (.mul 4 (.v 3))) (.mul 2 (.v 5))) (.mul 2 (.v 16)))
+private noncomputable def fr278:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 1) (.v 9)) (.v 11)) (.v 6))
+private noncomputable def fr279:FQ.R:=.le (.k 0) (.add (.neg (.v 12)) (.v 11))
+private noncomputable def fr280:FQ.R:=.le (.k 0) (.add (.add (.mul (-2) (.v 15)) (.mul 4 (.v 9))) (.mul 3 (.v 6)))
+private noncomputable def fr281:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.mul 6 (.v 6)) (.mul 3 (.v 1))) (.v 10)) (.mul 20 (.v 8))) (.mul 2 (.v 11))) (.mul 4 (.v 9)))
+private noncomputable def fr282:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.v 8)) (.v 10)) (.v 5))
+private noncomputable def fr283:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 7))) (.v 8))
+private noncomputable def fr284:FQ.R:=.le (.k 0) (.add (.add (.mul (-2) (.v 13)) (.mul 4 (.v 8))) (.mul 3 (.v 5)))
+private noncomputable def fr285:FQ.R:=.le (.k 0) (.sub (.add (.add (.neg (.k 2)) (.v 6)) (.v 13)) (.v 1))
+private noncomputable def fr286:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 10))
+private noncomputable def fr287:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.add (.mul 6 (.v 6)) (.mul 4 (.v 0))) (.mul 2 (.v 7))) (.mul 4 (.v 11))) (.mul 22 (.v 8))) (.mul 2 (.v 12))) (.mul 4 (.v 9)))
+private noncomputable def fr288:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 3)) (.v 9))
+private noncomputable def fr289:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.mul 6 (.v 5)) (.mul 3 (.v 0))) (.v 10)) (.mul 20 (.v 7))) (.mul 2 (.v 11))) (.mul 4 (.v 8)))
+private noncomputable def fr290:FQ.R:=.le (.k 0) (.add (.sub (.v 13) (.mul 2 (.v 15))) (.v 2))
+private noncomputable def fr291:FQ.R:=.le (.k 0) (.sub (.v 14) (.v 0))
+private noncomputable def fr292:FQ.R:=.le (.k 0) (.v 15)
+private noncomputable def fr293:FQ.R:=.le (.k 0) (.add (.add (.add (.neg (.k 2)) (.v 3)) (.v 4)) (.v 10))
+private noncomputable def fr294:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.mul 6 (.v 6)) (.mul 3 (.v 1))) (.v 11)) (.mul 20 (.v 8))) (.mul 2 (.v 12))) (.mul 4 (.v 9)))
+private noncomputable def fr295:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.sub (.neg (.v 13)) (.mul 2 (.v 1))) (.v 2)) (.mul 4 (.v 3))) (.mul 2 (.v 5))) (.mul 2 (.v 14)))
+private noncomputable def fr296:FQ.R:=.le (.k 0) (.add (.add (.add (.neg (.k 2)) (.v 2)) (.v 3)) (.v 8))
+private noncomputable def fr297:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 5))
+private noncomputable def fr298:FQ.R:=.le (.k 0) (.add (.sub (.v 7) (.mul 2 (.v 11))) (.v 1))
+private noncomputable def fr299:FQ.R:=.le (.k 0) (.sub (.v 8) (.v 10))
+private noncomputable def fr300:FQ.R:=.le (.k 0) (.add (.add (.add (.neg (.k 2)) (.v 2)) (.v 3)) (.v 5))
+private noncomputable def fr301:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.sub (.neg (.v 7)) (.mul 2 (.v 0))) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.mul 2 (.v 8)))
+private noncomputable def fr302:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 1)) (.v 6)) (.v 3))
+private noncomputable def fr303:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.sub (.v 0) (.v 1)) (.v 9)) (.v 2)) (.v 4)) (.v 10))
+private noncomputable def fr304:FQ.R:=.le (.k 0) (.add (.sub (.v 10) (.mul 2 (.v 12))) (.v 1))
+private noncomputable def fr305:FQ.R:=.le (.k 0) (.add (.add (.add (.neg (.k 2)) (.v 2)) (.v 3)) (.v 9))
+private noncomputable def fr306:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.sub (.add (.sub (.sub (.mul 12 (.v 5)) (.v 11)) (.mul 6 (.v 13))) (.mul 4 (.v 0))) (.v 1)) (.v 9)) (.mul 40 (.v 7))) (.mul 3 (.v 10))) (.mul 4 (.v 8)))
+private noncomputable def fr307:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 0)) (.mul 4 (.v 1))) (.v 2))
+private noncomputable def fr308:FQ.R:=.le (.k 0) (.sub (.neg (.v 7)) (.v 0))
+private noncomputable def fr309:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.mul 6 (.v 6)) (.mul 2 (.v 0))) (.v 12)) (.mul 20 (.v 8))) (.v 13)) (.mul 3 (.v 11))) (.mul 4 (.v 9)))
+private noncomputable def fr310:FQ.R:=.le (.k 0) (.sub (.sub (.sub (.neg (.k 2)) (.v 1)) (.v 12)) (.v 3))
+private noncomputable def fr311:FQ.R:=.le (.k 0) (.add (.add (.neg (.k 2)) (.v 7)) (.v 0))
+private noncomputable def fr312:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 3)) (.v 5))
+private noncomputable def fr313:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.v 3)) (.v 4)) (.v 2))
+private noncomputable def fr314:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 0)) (.mul 2 (.v 3))) (.mul 4 (.v 1))) (.v 2))
+private noncomputable def fr315:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 4))
+private noncomputable def fr316:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 6)) (.mul 2 (.v 2))) (.mul 2 (.v 3))) (.v 4))
+private noncomputable def fr317:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.add (.neg (.v 0)) (.v 1)) (.v 6)) (.mul 2 (.v 2))) (.mul 2 (.v 3))) (.v 4))
+private noncomputable def fr318:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 7))
+private noncomputable def fr319:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 5)) (.v 1))
+private noncomputable def fr320:FQ.R:=.le (.k 0) (.add (.neg (.v 8)) (.v 1))
+private noncomputable def fr321:FQ.R:=.le (.k 0) (.add (.sub (.sub (.neg (.v 0)) (.v 1)) (.v 2)) (.v 7))
+private noncomputable def fr322:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 7)) (.v 9))
+private noncomputable def fr323:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 10) (.mul 2 (.v 1))) (.v 2)) (.mul 4 (.v 3))) (.mul 2 (.v 5))) (.mul 2 (.v 11)))
+private noncomputable def fr324:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 6)) (.v 2))
+private noncomputable def fr325:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 10)) (.v 2))
+private noncomputable def fr326:FQ.R:=.le (.k 0) (.add (.sub (.sub (.neg (.v 1)) (.v 2)) (.v 3)) (.v 8))
+private noncomputable def fr327:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 1)) (.mul 2 (.v 6))) (.mul 3 (.v 2))) (.v 7))
+private noncomputable def fr328:FQ.R:=.le (.k 0) (.sub (.add (.sub (.neg (.k 2)) (.v 10)) (.v 1)) (.v 4))
+private noncomputable def fr329:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 8)) (.mul 2 (.v 10))) (.v 1))
+private noncomputable def fr330:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 1)) (.mul 4 (.v 3))) (.v 4))
+private noncomputable def fr331:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 8)) (.v 1))
+private noncomputable def fr332:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 6)) (.mul 2 (.v 7))) (.v 1))
+private noncomputable def fr333:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 0)) (.v 5))
+private noncomputable def fr334:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 6)) (.v 1))
+private noncomputable def fr335:FQ.R:=.le (.k 0) (.sub (.neg (.v 0)) (.v 1))
+private noncomputable def fr336:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 1)) (.v 0))
+private noncomputable def fr337:FQ.R:=.le (.k 0) (.sub (.add (.sub (.neg (.v 3)) (.v 4)) (.v 0)) (.v 10))
+private noncomputable def fr338:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.sub (.add (.sub (.sub (.mul 12 (.v 6)) (.v 13)) (.mul 6 (.v 15))) (.mul 4 (.v 1))) (.v 2)) (.v 11)) (.mul 40 (.v 8))) (.mul 3 (.v 12))) (.mul 4 (.v 9)))
+private noncomputable def fr339:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 1))
+private noncomputable def fr340:FQ.R:=.le (.k 0) (.sub (.add (.add (.add (.neg (.k 2)) (.v 0)) (.v 1)) (.v 2)) (.v 7))
+private noncomputable def fr341:FQ.R:=.le (.k 0) (.add (.neg (.k 2)) (.v 1))
+private noncomputable def fr342:FQ.R:=.le (.k 0) (.add (.sub (.v 14) (.mul 2 (.v 15))) (.v 2))
+private noncomputable def fr343:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.k 2)) (.v 3)) (.v 4)) (.v 0)) (.v 11))
+private noncomputable def fr344:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.sub (.add (.sub (.sub (.mul 12 (.v 7)) (.v 14)) (.mul 6 (.v 15))) (.mul 4 (.v 1))) (.v 2)) (.v 12)) (.mul 40 (.v 9))) (.mul 3 (.v 13))) (.mul 4 (.v 10)))
+private noncomputable def fr345:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.k 2)) (.v 0)) (.v 7)) (.v 9)) (.v 4))
+private noncomputable def fr346:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 14) (.mul 2 (.v 0))) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.mul 2 (.v 15)))
+private noncomputable def fr347:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 14)) (.mul 2 (.v 16))) (.v 1))
+private noncomputable def fr348:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.k 2)) (.v 0)) (.v 8)) (.v 10)) (.v 5))
+private noncomputable def fr349:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.sub (.add (.sub (.sub (.mul 12 (.v 6)) (.v 14)) (.mul 6 (.v 16))) (.mul 4 (.v 0))) (.v 1)) (.v 12)) (.mul 40 (.v 8))) (.mul 3 (.v 13))) (.mul 4 (.v 9)))
+private noncomputable def fr350:FQ.R:=.le (.k 0) (.add (.neg (.v 7)) (.v 10))
+private noncomputable def fr351:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.k 2)) (.v 0)) (.v 7)) (.v 10)) (.v 4))
+private noncomputable def fr352:FQ.R:=.le (.k 0) (.sub (.add (.sub (.neg (.v 0)) (.v 1)) (.v 2)) (.v 9))
+private noncomputable def fr353:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 1))) (.v 7))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1,fr2,fr3,fr4,fr5,fr6,fr7],[2,2,1,1,1,1,4,3]⟩,⟨[fr41,fr42,fr43,fr44,fr24,fr25,fr45,fr46,fr29],[3,1,4,4,1,1,2,4,1]⟩,⟨[fr47,fr78,fr79,fr80,fr81,fr82,fr83,fr71,fr84,fr85,fr86],[2,1,3,1,6,2,4,2,4,1,4]⟩,⟨[fr0,fr1,fr2,fr3,fr4,fr5,fr6,fr7],[2,2,1,1,1,1,4,3]⟩,⟨[fr35,fr100,fr101,fr102,fr43,fr103,fr104,fr105,fr25,fr46,fr19,fr106],[2,9,3,3,12,1,1,3,2,1,3,2]⟩,⟨[fr35,fr72,fr2,fr107,fr108,fr9,fr24,fr109,fr25,fr26,fr98,fr110],[6,10,6,12,10,12,1,1,4,4,26,3]⟩,⟨[fr119,fr78,fr120,fr80,fr121,fr122,fr71,fr84,fr85,fr86,fr123,fr102,fr124],[24,2,43,2,17,1,4,0,2,1,8,36,6]⟩,⟨[fr71,fr169,fr60,fr170,fr106,fr171,fr172,fr21,fr47,fr28,fr46,fr2],[113,15,101,30,20,1,33,60,30,1,2,60]⟩,⟨[fr71,fr78,fr69,fr106,fr183,fr24,fr25,fr184,fr26,fr185,fr28,fr46],[140,337,87,476,9,296,290,888,888,74,83,166]⟩,⟨[fr0,fr1,fr2,fr3,fr4,fr5,fr6,fr7],[2,2,1,1,1,1,4,3]⟩,⟨[fr41,fr23,fr120,fr193,fr24,fr25,fr26,fr45,fr29],[3,1,4,2,1,1,4,2,1]⟩,⟨[fr71,fr194,fr78,fr195,fr196,fr197,fr198,fr199,fr200,fr62,fr31,fr28],[90,4,7,8,17,5,21,7,2,7,10,14]⟩,⟨[fr61,fr78,fr44,fr230,fr103,fr24,fr31,fr25,fr46,fr106],[2,1,4,4,1,2,6,2,1,2]⟩,⟨[fr0,fr1,fr2,fr3,fr4,fr5,fr6,fr7],[2,2,1,1,1,1,4,3]⟩,⟨[fr79,fr35,fr1,fr71,fr84,fr257,fr69,fr255,fr85,fr86,fr123,fr256,fr45],[3,10,5,0,3,5,6,1,1,4,4,6,5]⟩,⟨[fr35,fr1,fr257,fr261,fr85,fr86,fr123,fr45,fr262],[4,2,2,2,1,1,4,2,3]⟩,⟨[fr62,fr1,fr154,fr263,fr257,fr85,fr86,fr123,fr45,fr262],[4,2,4,2,2,1,1,4,2,3]⟩,⟨[fr188,fr8,fr69,fr19,fr190,fr264,fr12,fr13,fr53,fr54,fr45,fr15],[2,2,4,0,2,2,1,3,4,4,4,1]⟩,⟨[fr188,fr8,fr128,fr191,fr51,fr264,fr12,fr13,fr53,fr54,fr45,fr15],[2,2,4,0,2,2,1,3,4,4,4,1]⟩,⟨[fr240,fr241,fr35,fr329,fr69,fr330,fr45,fr331,fr25,fr54,fr9,fr62],[4,2,8,7,1,1,14,5,4,8,4,4]⟩,⟨[fr350,fr78,fr351,fr10,fr12,fr13,fr352,fr353,fr14,fr15],[2,8,2,4,1,1,4,2,2,1]⟩]
+private theorem frk0:FQ.allOk 11 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr8,fr9,fr10,fr11,fr12,fr13,fr14,fr15],[1,4,4,1,1,1,1,1]⟩,⟨[fr23,fr2,fr24,fr25,fr26,fr9,fr27,fr28,fr29],[1,6,1,1,4,2,3,4,1]⟩,⟨[fr89,fr23,fr69,fr24,fr25,fr26,fr9,fr28,fr29],[6,1,3,1,1,4,2,4,1]⟩,⟨[fr23,fr2,fr24,fr25,fr26,fr9,fr27,fr28,fr29],[1,6,1,1,4,2,3,4,1]⟩,⟨[fr41,fr23,fr120,fr24,fr25,fr26,fr9,fr29],[3,1,4,1,1,4,2,1]⟩,⟨[fr8,fr9,fr10,fr11,fr12,fr13,fr14,fr15],[1,4,4,1,1,1,1,1]⟩,⟨[fr164,fr165,fr128,fr121,fr130,fr181,fr131,fr133,fr182],[2,0,4,2,1,1,4,2,1]⟩,⟨[fr89,fr23,fr69,fr24,fr25,fr26,fr9,fr28,fr29],[6,1,3,1,1,4,2,4,1]⟩,⟨[fr186,fr164,fr165,fr69,fr187,fr130,fr181,fr131,fr133,fr182],[4,2,0,4,2,1,1,4,2,1]⟩,⟨[fr128,fr158,fr159,fr12,fr13,fr53,fr98,fr71,fr14,fr15],[6,2,2,1,1,4,4,2,4,1]⟩,⟨[fr240,fr241,fr96,fr242,fr243,fr244,fr25,fr54,fr9,fr62],[8,2,16,1,1,12,4,8,4,8]⟩,⟨[fr8,fr9,fr10,fr11,fr12,fr13,fr14,fr15],[1,4,4,1,1,1,1,1]⟩,⟨[fr241,fr316,fr317,fr318,fr102,fr69,fr31,fr319,fr320,fr321,fr25,fr54,fr9],[5,0,2,6,6,2,0,2,5,6,2,10,10]⟩,⟨[fr164,fr165,fr69,fr341,fr130,fr181,fr131,fr133,fr182],[2,0,4,2,1,1,4,2,1]⟩,⟨[fr62,fr164,fr165,fr128,fr129,fr130,fr181,fr131,fr133,fr182],[4,2,0,4,2,1,1,4,2,1]⟩]
+private theorem frk1:FQ.allOk 10 frc1=true:=by decide +kernel
+@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr16,fr17,fr18,fr19,fr20,fr21,fr22],[12,1,1,10,4,4,4]⟩,⟨[fr64,fr60,fr65,fr66,fr67,fr68,fr69],[4,6,2,1,2,1,4]⟩,⟨[fr16,fr17,fr18,fr19,fr20,fr21,fr22],[12,1,1,10,4,4,4]⟩,⟨[fr16,fr17,fr18,fr19,fr20,fr21,fr22],[12,1,1,10,4,4,4]⟩,⟨[fr312,fr313,fr314,fr40,fr315,fr60,fr35],[1,1,1,3,1,4,1]⟩]
+private theorem frk2:FQ.allOk 6 frc2=true:=by decide +kernel
+@[reducible] private noncomputable def frc3:List FQ.C:=[⟨[fr30,fr31,fr32,fr21,fr33,fr34,fr2,fr35],[1,4,1,0,3,1,1,1]⟩,⟨[fr87,fr16,fr17,fr88,fr18,fr20,fr2,fr22],[10,2,1,4,1,4,10,4]⟩,⟨[fr30,fr31,fr32,fr21,fr33,fr34,fr2,fr35],[1,4,1,0,3,1,1,1]⟩,⟨[fr30,fr162,fr58,fr163,fr60,fr2,fr35,fr63],[6,1,1,2,4,2,6,1]⟩,⟨[fr102,fr19,fr233,fr78,fr61,fr234,fr184,fr34],[2,1,3,4,6,3,3,1]⟩]
+private theorem frk3:FQ.allOk 7 frc3=true:=by decide +kernel
+@[reducible] private noncomputable def frc4:List FQ.C:=[⟨[fr36,fr37,fr38],[1,1,0]⟩,⟨[fr37,fr38,fr36],[1,0,1]⟩,⟨[fr160,fr161,fr0,fr21],[1,2,1,2]⟩,⟨[fr20,fr161,fr192,fr21],[2,1,1,1]⟩]
+private theorem frk4:FQ.allOk 3 frc4=true:=by decide +kernel
+@[reducible] private noncomputable def frc5:List FQ.C:=[⟨[fr39,fr40],[1,1]⟩]
+private theorem frk5:FQ.allOk 1 frc5=true:=by decide +kernel
+@[reducible] private noncomputable def frc6:List FQ.C:=[⟨[fr47,fr48,fr49,fr50,fr51,fr12,fr52,fr13,fr53,fr54,fr45,fr55,fr56,fr46,fr14],[182,12,1,18,18,4,36,22,12,36,24,1,1,45,54]⟩,⟨[fr9,fr114,fr115,fr1,fr2,fr3,fr116,fr4,fr5,fr117,fr56,fr47,fr118],[22,18,2,6,3,3,6,2,2,3,2,15,2]⟩,⟨[fr78,fr149,fr80,fr114,fr61,fr46,fr150,fr151,fr4,fr5,fr6,fr102,fr152,fr56],[2,4,2,8,3,6,6,1,2,2,8,12,2,6]⟩,⟨[fr78,fr80,fr153,fr121,fr154,fr114,fr61,fr151,fr4,fr5,fr155,fr6,fr102,fr135,fr152],[10,10,8,14,56,120,57,19,10,10,14,40,28,16,38]⟩,⟨[fr156,fr157,fr128,fr158,fr159,fr12,fr13,fr53,fr98,fr114,fr56,fr118,fr106,fr14],[5,2,19,2,2,8,8,24,4,10,2,2,14,17]⟩,⟨[fr224,fr8,fr225,fr69,fr223,fr112,fr62,fr226,fr12,fr37,fr53,fr98,fr135,fr46,fr106],[1,12,1,2,2,8,16,2,8,18,24,20,2,2,4]⟩,⟨[fr236,fr62,fr245,fr271,fr272,fr273,fr128,fr129,fr130,fr181,fr131,fr223,fr61,fr133,fr182],[2,12,2,1,1,1,4,8,3,1,12,4,1,7,3]⟩,⟨[fr282,fr283,fr284,fr128,fr129,fr256,fr285,fr40,fr286,fr130,fr131,fr287,fr98,fr55,fr56],[45,71,15,0,102,4,30,49,45,24,68,7,68,28,14]⟩,⟨[fr224,fr89,fr8,fr225,fr69,fr112,fr62,fr226,fr12,fr306,fr53,fr98,fr135,fr46,fr106],[4,160,48,3,8,116,64,8,36,1,108,92,8,9,19]⟩,⟨[fr245,fr19,fr309,fr127,fr238,fr248,fr45,fr130,fr310,fr181,fr131,fr56,fr118],[4,4,1,1,1,3,7,2,2,2,4,3,1]⟩]
+private theorem frk6:FQ.allOk 14 frc6=true:=by decide +kernel
+@[reducible] private noncomputable def frc7:List FQ.C:=[⟨[fr30,fr57,fr58,fr59,fr60,fr61,fr62,fr35,fr63],[4,1,1,4,8,2,4,8,1]⟩,⟨[fr256,fr39,fr24,fr25,fr26,fr98,fr29],[2,2,1,1,4,4,3]⟩,⟨[fr64,fr98,fr332,fr333,fr318,fr334,fr67,fr35,fr69],[2,4,3,2,6,3,2,2,2]⟩,⟨[fr316,fr317,fr186,fr69,fr31,fr319,fr339,fr340,fr25],[0,1,2,1,2,1,5,2,1]⟩]
+private theorem frk7:FQ.allOk 8 frc7=true:=by decide +kernel
+@[reducible] private noncomputable def frc8:List FQ.C:=[⟨[fr70,fr71,fr41,fr72,fr42,fr73,fr74,fr75,fr24,fr76,fr26,fr45,fr56,fr46],[8,16,24,24,12,24,2,3,8,1,24,24,2,50]⟩,⟨[fr62,fr79,fr28,fr127,fr128,fr129,fr56,fr130,fr131,fr132,fr98,fr106,fr55,fr133],[30,5,6,1,0,24,8,8,24,2,20,2,4,1]⟩,⟨[fr9,fr173,fr174,fr80,fr153,fr35,fr175,fr176,fr4,fr177,fr5,fr6,fr135,fr55,fr178],[8,11,0,7,2,8,2,7,3,4,5,16,4,8,11]⟩,⟨[fr78,fr250,fr80,fr134,fr251,fr61,fr252,fr71,fr253,fr254,fr116,fr255,fr4,fr6,fr256],[7,5,4,1,5,10,5,8,0,3,3,2,1,4,8]⟩,⟨[fr274,fr61,fr8,fr159,fr69,fr304,fr62,fr56,fr305,fr12,fr177,fr53,fr98,fr114],[1,4,6,2,2,7,8,14,2,2,8,8,2,2]⟩]
+private theorem frk8:FQ.allOk 13 frc8=true:=by decide +kernel
+@[reducible] private noncomputable def frc9:List FQ.C:=[⟨[fr39,fr77,fr36],[1,1,1]⟩,⟨[fr20,fr36,fr192],[2,1,1]⟩,⟨[fr20,fr36,fr192],[2,1,1]⟩,⟨[fr39,fr335,fr121],[1,1,1]⟩,⟨[fr37,fr336,fr260],[2,1,1]⟩]
+private theorem frk9:FQ.allOk 2 frc9=true:=by decide +kernel
+@[reducible] private noncomputable def frc10:List FQ.C:=[⟨[fr90,fr61,fr48,fr49,fr62,fr51,fr91,fr12,fr92,fr93,fr94,fr53,fr54,fr45,fr55,fr56,fr46],[7,12,1,1,20,2,14,4,14,7,14,12,6,2,1,1,1]⟩,⟨[fr78,fr80,fr140,fr141,fr71,fr135,fr2,fr142,fr3,fr143,fr144,fr145,fr4,fr146,fr147,fr6,fr148,fr139],[50,50,400,90,808,360,222,277,222,32,400,9,75,375,268,300,90,18]⟩,⟨[fr208,fr79,fr43,fr80,fr125,fr82,fr209,fr210,fr211,fr85,fr212,fr86,fr123,fr91,fr56,fr118],[22,47,2,22,11,44,40,22,2,22,22,28,88,66,2,4]⟩,⟨[fr43,fr213,fr125,fr35,fr214,fr215,fr1,fr55,fr216,fr210,fr85,fr217,fr21,fr86,fr56,fr61,fr118],[44,3,3,6,6,4,12,12,9,18,4,12,6,4,4,9,4]⟩,⟨[fr245,fr35,fr246,fr247,fr1,fr248,fr45,fr249,fr209,fr216,fr85,fr86,fr56,fr61,fr118],[22,6,3,2,6,6,28,6,6,3,2,2,2,6,2]⟩,⟨[fr277,fr78,fr250,fr80,fr136,fr278,fr279,fr280,fr114,fr254,fr4,fr5,fr6,fr102,fr214,fr118,fr139],[4,4,12,4,5,6,15,2,33,14,10,10,20,12,8,5,5]⟩,⟨[fr346,fr245,fr347,fr78,fr19,fr187,fr309,fr348,fr238,fr248,fr130,fr349,fr131,fr91,fr56,fr118,fr55,fr133],[12,26,9,12,88,16,1,34,28,8,16,3,48,24,4,10,5,6]⟩]
+private theorem frk10:FQ.allOk 17 frc10=true:=by decide +kernel
+@[reducible] private noncomputable def frc11:List FQ.C:=[⟨[fr95,fr96,fr78,fr97,fr24,fr25,fr26,fr98,fr99,fr29],[8,28,6,14,1,1,4,12,2,1]⟩,⟨[fr41,fr78,fr60,fr44,fr97,fr230,fr24,fr25,fr26,fr98],[6,7,9,2,3,2,2,5,6,6]⟩,⟨[fr41,fr89,fr78,fr235,fr121,fr44,fr230,fr24,fr26,fr98],[3,4,1,1,2,1,1,1,3,3]⟩,⟨[fr41,fr72,fr78,fr60,fr97,fr296,fr24,fr25,fr26,fr98],[6,2,7,9,3,2,2,5,8,6]⟩]
+private theorem frk11:FQ.allOk 9 frc11=true:=by decide +kernel
+@[reducible] private noncomputable def frc12:List FQ.C:=[⟨[fr23,fr111,fr2,fr24,fr25,fr26,fr9,fr106,fr27,fr55,fr28],[3,1,16,4,4,12,6,1,9,1,9]⟩,⟨[fr89,fr8,fr112,fr9,fr113,fr11,fr12,fr53,fr98,fr106,fr71,fr55,fr14],[16,8,12,3,1,1,4,12,8,1,3,1,1]⟩,⟨[fr78,fr79,fr80,fr125,fr122,fr82,fr28,fr71,fr84,fr85,fr86,fr123,fr102,fr114],[4,17,4,5,2,20,4,8,0,4,2,16,4,10]⟩,⟨[fr78,fr80,fr125,fr122,fr28,fr71,fr84,fr85,fr86,fr123,fr102,fr114,fr126,fr106],[4,4,5,2,38,8,0,4,2,16,4,10,17,20]⟩,⟨[fr47,fr79,fr164,fr165,fr78,fr35,fr166,fr19,fr167,fr168,fr130,fr131,fr98,fr106,fr55],[4,1,0,2,2,2,1,4,2,0,0,0,4,0,0]⟩,⟨[fr188,fr8,fr189,fr69,fr114,fr19,fr190,fr12,fr13,fr53,fr54,fr45,fr15],[2,2,2,4,4,0,2,1,3,4,4,4,1]⟩,⟨[fr188,fr8,fr189,fr114,fr128,fr191,fr51,fr12,fr13,fr53,fr54,fr45,fr15],[2,2,2,4,4,0,2,1,3,4,4,4,1]⟩,⟨[fr274,fr275,fr28,fr276,fr130,fr181,fr131,fr114,fr126,fr182],[2,1,8,1,2,2,8,4,4,2]⟩,⟨[fr78,fr80,fr121,fr122,fr71,fr84,fr254,fr281,fr85,fr123,fr102,fr106,fr55],[4,4,3,2,8,0,6,1,2,4,12,1,2]⟩,⟨[fr8,fr10,fr11,fr102,fr288,fr289,fr12,fr13,fr98,fr106,fr55,fr14],[11,32,7,34,32,2,10,10,36,2,4,7]⟩,⟨[fr297,fr298,fr121,fr299,fr55,fr300,fr301,fr46,fr302,fr303,fr2],[2,1,2,2,2,2,1,2,2,2,2]⟩,⟨[fr322,fr323,fr78,fr80,fr72,fr71,fr324,fr325,fr326,fr327,fr328,fr114,fr46],[2,3,4,4,4,2,2,1,4,2,4,6,2]⟩,⟨[fr265,fr156,fr78,fr345,fr12,fr13,fr53,fr114,fr106,fr14,fr15],[3,1,3,3,1,1,4,2,4,3,1]⟩]
+private theorem frk12:FQ.allOk 12 frc12=true:=by decide +kernel
+@[reducible] private noncomputable def frc13:List FQ.C:=[⟨[fr78,fr80,fr121,fr71,fr134,fr135,fr136,fr137,fr2,fr3,fr138,fr4,fr102,fr118,fr139],[2,2,2,8,2,3,1,4,1,1,4,2,12,1,1]⟩,⟨[fr173,fr174,fr153,fr179,fr46,fr1,fr2,fr180,fr4,fr5,fr6,fr135,fr118,fr139,fr55],[0,9,6,5,8,9,9,9,11,11,24,12,5,5,9]⟩,⟨[fr119,fr218,fr78,fr120,fr80,fr219,fr121,fr220,fr221,fr55,fr85,fr222,fr86,fr123,fr102,fr223],[28,2,2,46,2,1,16,2,1,14,2,7,2,8,32,4]⟩,⟨[fr218,fr78,fr80,fr219,fr125,fr220,fr227,fr228,fr85,fr86,fr229,fr123,fr223,fr61,fr106],[2,2,2,19,1,38,17,2,2,2,18,8,6,10,4]⟩,⟨[fr236,fr237,fr220,fr28,fr127,fr238,fr168,fr130,fr181,fr131,fr239,fr98,fr223,fr106,fr126,fr55],[30,30,60,228,15,15,8,72,82,216,10,36,60,48,108,36]⟩,⟨[fr265,fr266,fr112,fr267,fr268,fr50,fr9,fr269,fr12,fr270,fr13,fr53,fr55,fr71,fr56,fr14],[34,3,1,3,3,1,31,6,4,1,3,12,1,9,3,9]⟩,⟨[fr250,fr173,fr174,fr136,fr1,fr2,fr279,fr114,fr308,fr4,fr5,fr118,fr139],[8,0,3,1,3,3,3,11,3,1,1,1,1]⟩,⟨[fr28,fr173,fr174,fr80,fr154,fr136,fr46,fr278,fr279,fr114,fr311,fr4,fr5,fr6,fr118,fr139,fr178],[12,24,0,6,36,1,10,6,3,9,6,10,16,36,1,1,18]⟩]
+private theorem frk13:FQ.allOk 15 frc13=true:=by decide +kernel
+@[reducible] private noncomputable def frc14:List FQ.C:=[⟨[fr201,fr202,fr78,fr203,fr80,fr204,fr121,fr91,fr2,fr3,fr205,fr206,fr4,fr207,fr5,fr6,fr102],[48,12,2,66,2,6,6,12,5,5,6,24,2,12,2,8,12]⟩,⟨[fr47,fr78,fr286,fr121,fr35,fr290,fr1,fr291,fr292,fr293,fr294,fr295,fr85,fr123,fr55,fr56],[4,6,16,5,12,12,18,24,24,16,1,12,2,4,1,2]⟩,⟨[fr202,fr80,fr204,fr121,fr122,fr82,fr83,fr71,fr84,fr337,fr85,fr338,fr102,fr220,fr55,fr56],[4,16,3,8,4,4,12,24,0,16,4,1,44,8,1,3]⟩,⟨[fr173,fr174,fr140,fr121,fr342,fr134,fr46,fr1,fr2,fr71,fr253,fr343,fr292,fr4,fr344,fr6,fr56,fr118],[0,36,28,8,1,4,36,28,36,16,0,28,8,4,1,12,1,3]⟩]
+private theorem frk14:FQ.allOk 16 frc14=true:=by decide +kernel
+@[reducible] private noncomputable def frc15:List FQ.C:=[⟨[fr98,fr31,fr231,fr37,fr232],[1,1,1,1,1]⟩]
+private theorem frk15:FQ.allOk 5 frc15=true:=by decide +kernel
+@[reducible] private noncomputable def frc16:List FQ.C:=[⟨[fr258,fr184,fr36,fr259,fr260],[1,3,4,0,2]⟩,⟨[fr256,fr98,fr307,fr36,fr259],[4,1,1,4,2]⟩]
+private theorem frk16:FQ.allOk 4 frc16=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
@@ -128,41 +519,41 @@ theorem tree_b {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz rA:ℤ}
    ·rcases n with n|n
     ·rcases C with C|C
      ·rcases E with E|E
-      ·linarith only[E,a8,b0,b3,f,h,j,y]
+      ·exact FQ.f11 frk0 0 ⟨E,a8,b0,b3,f,h,j,y,trivial⟩
       ·rcases f2 with f2|f2
-       {rcases a3 with a3|a3;{linarith only[F,a3,a9,b1,f,h,x,y]};{rcases U with U|U;{rcases c with c|c|c;{rcases t with t|t;{rcases X with X|X;{rcases q with q|q<;>linarith only[I,Q,X,b5,b7,b9,c,c7,h,n,q,t,x]};{linarith only[I,X,b7,c,n,t,x]}};{linarith only[N,a6,f,h,j,p,t,w,y]}};{rcases b2 with b2|b2;{rcases d9 with d9|d9<;>linarith only[A,C,J,L,N,U,a3,b1,b2,c,d9,h,h8,n,p,w,x]};{linarith only[A,C,b2,c,h,r,w]}};{linarith only[U,c]}};{rcases d1 with d1|d1;{linarith only[U,d1]};{rcases b4 with b4|b4<;>linarith only[A,N,U,a8,b4,d1,f,f2,h,h9,j,n,p,w,y]}}}}
-       {rcases a3 with a3|a3;{linarith only[F,N,a3,a9,f,h,p,w,y]};{rcases f9 with f9|f9;{rcases G with G|G;{linarith only[G,N,a4,b9,c7,f,f9,h,j,n,p,r,u,w,x]};{rcases b4 with b4|b4;{rcases d4 with d4|d4;{linarith only[A,N,b1,d4,n,p,r,w,x]};{rcases X with X|X;{rcases a1 with a1|a1;{linarith only[A,a1,b6,d4,h,h4,w]};{rcases a2 with a2|a2;{linarith only[A,C,F,L,N,a2,a4,d4,f,h4,j,p,u,w]};{rcases c with c|c|c;{linarith only[G,I,c]};{linarith only[C,E,F,K,a2,a3,a9,c,f,h]};{rcases q with q|q<;>linarith only[A,I,X,a1,a2,a3,b4,b7,b9,c,e0,q,x]}}}};{linarith only[A,I,X,b4,b7,n,w,x]}}};{linarith only[G,N,b4,f,h,j,p,w,y]}}};{rcases d1 with d1|d1;{rcases c with c|c|c;{rcases t with t|t;{rcases X with X|X;{rcases q with q|q<;>linarith only[I,Q,X,b5,b7,c,f9,n,q,t,x]};{linarith only[I,X,b7,c,n,t,x]}};{linarith only[N,a6,f,h,j,p,t,w,y]}};{rcases b2 with b2|b2;{rcases d9 with d9|d9<;>linarith only[A,C,J,L,N,a3,b1,b2,c,d1,d9,h,h8,n,p,w,x]};{linarith only[A,C,b2,c,h,r,w]}};{linarith only[c,d1]}};{linarith only[B,C,N,a4,a6,c7,d1,f,f2,f9,h9,j,n,p,r,u,w]}}}}
+       {rcases a3 with a3|a3;{exact FQ.f10 frk1 0 ⟨F,a3,a9,b1,f,h,x,y,trivial⟩};{rcases U with U|U;{rcases c with c|c|c;{rcases t with t|t;{rcases X with X|X;{rcases q with q|q<;>linarith only[I,Q,X,b5,b7,b9,c,c7,h,n,q,t,x]};{exact FQ.f6 frk2 0 ⟨I,X,b7,c,n,t,x,trivial⟩}};{exact FQ.f10 frk1 1 ⟨N,a6,f,h,j,p,t,w,y,trivial⟩}};{rcases b2 with b2|b2;{rcases d9 with d9|d9<;>linarith only[A,C,J,L,N,U,a3,b1,b2,c,d9,h,h8,n,p,w,x]};{exact FQ.f7 frk3 0 ⟨A,C,b2,c.1,c.2,h,r,w,trivial⟩}};{exact FQ.f3 frk4 0 ⟨U,c.1,c.2,trivial⟩}};{rcases d1 with d1|d1;{exact FQ.f1 frk5 0 ⟨U,d1,trivial⟩};{rcases b4 with b4|b4<;>linarith only[A,N,U,a8,b4,d1,f,f2,h,h9,j,n,p,w,y]}}}}
+       {rcases a3 with a3|a3;{exact FQ.f11 frk0 1 ⟨F,N,a3,a9,f,h,p,w,y,trivial⟩};{rcases f9 with f9|f9;{rcases G with G|G;{exact FQ.f14 frk6 0 ⟨G,N,a4,b9,c7,f,f9,h,j,n,p,r,u,w,x,trivial⟩};{rcases b4 with b4|b4;{rcases d4 with d4|d4;{exact FQ.f8 frk7 0 ⟨A,N,b1,d4,n,p,r,w,x,trivial⟩};{rcases X with X|X;{rcases a1 with a1|a1;{exact FQ.f6 frk2 1 ⟨A,a1,b6,d4,h,h4,w,trivial⟩};{rcases a2 with a2|a2;{exact FQ.f13 frk8 0 ⟨A,C,F,L,N,a2,a4,d4,f,h4,j,p,u,w,trivial⟩};{rcases c with c|c|c;{exact FQ.f2 frk9 0 ⟨G,I,c,trivial⟩};{exact FQ.f11 frk0 2 ⟨C,E,F,K,a2,a3,a9,c.1,c.2,f,h,trivial⟩};{rcases q with q|q<;>linarith only[A,I,X,a1,a2,a3,b4,b7,b9,c,e0,q,x]}}}};{exact FQ.f7 frk3 1 ⟨A,I,X,b4,b7,n,w,x,trivial⟩}}};{exact FQ.f10 frk1 2 ⟨G,N,b4,f,h,j,p,w,y,trivial⟩}}};{rcases d1 with d1|d1;{rcases c with c|c|c;{rcases t with t|t;{rcases X with X|X;{rcases q with q|q<;>linarith only[I,Q,X,b5,b7,c,f9,n,q,t,x]};{exact FQ.f6 frk2 2 ⟨I,X,b7,c,n,t,x,trivial⟩}};{exact FQ.f10 frk1 3 ⟨N,a6,f,h,j,p,t,w,y,trivial⟩}};{rcases b2 with b2|b2;{rcases d9 with d9|d9<;>linarith only[A,C,J,L,N,a3,b1,b2,c,d1,d9,h,h8,n,p,w,x]};{exact FQ.f7 frk3 2 ⟨A,C,b2,c.1,c.2,h,r,w,trivial⟩}};{exact FQ.f3 frk4 1 ⟨c.1,c.2,d1,trivial⟩}};{exact FQ.f17 frk10 0 ⟨B,C,N,a4,a6,c7,d1,f,f2,f9,h9,j,n,p,r,u,w,trivial⟩}}}}
      ·rcases W with W|W|W<;>linarith only[C,F,I,N,V,W,a4,b5,b7,f,h,j,p,r,u,w,x,y]
     ·rcases E with E|E
-     ·linarith only[E,a8,b0,b3,f,h,j,y]
+     ·exact FQ.f11 frk0 3 ⟨E,a8,b0,b3,f,h,j,y,trivial⟩
      ·rcases q with q|q
-      {rcases D with D|D;{linarith only[A,D,P,b6,f,h,j,n,q,y]};{rcases c with c|c|c;{rcases t with t|t;{rcases f6 with f6|f6;{linarith only[D,I,a7,b0,c,d3,f,f6,h,r,t,u]};{rcases b8 with b8|b8;{rcases C with C|C<;>linarith only[C,F,N,P,V,a4,a6,a7,a9,b1,b8,c,f,f6,j,n,p,r,u,x]};{linarith only[D,L,a6,b5,b8,c,f,f6,h,j,n,q]}}};{linarith only[N,a4,a6,f,h,j,p,r,t,u,w]}};{rcases t with t|t;{rcases a0 with a0|a0;{rcases G with G|G;{rcases c2 with c2|c2;{rcases C with C|C;{rcases b8 with b8|b8<;>linarith only[C,D,F,G,K,L,P,a0,a6,a9,b1,b8,c,c2,f,h,n,q,t,x]};{linarith only[C,F,V,a0,a4,b1,f,j,n,r,t,u,x]}};{linarith only[G,a0,a4,a8,b0,b3,c2,f,h,q,r,t,u]}};{linarith only[A,E,G,K,P,V,c,f,h,j,n,q]}};{linarith only[E,F,K,N,V,a0,a6,c,f,h,j,n,p]}};{linarith only[E,K,N,V,a6,c,f,h,j,n,p,t,w]}};{linarith only[D,F,a6,b1,c,c4,f,j,j1,n,r,u,x]}}}
-      {rcases a5 with a5|a5;{rcases a0 with a0|a0;{rcases U with U|U;{rcases c9 with c9|c9;{linarith only[E,K,P,U,V,a0,a4,a9,b0,b3,c9,f,n,r,u]};{rcases b2 with b2|b2;{rcases g4 with g4|g4;{rcases c3 with c3|c3<;>linarith only[F,K,L,M,N,P,Q,U,V,a8,a9,b2,c3,c4,e4,f,g4,h,j,n,p,q,u]};{linarith only[E,K,L,M,U,a0,b0,b2,b3,b6,c9,e4,f,g4,h6,j,q,u]}};{linarith only[E,F,K,a0,a5,a6,b2,b9,f,h,j,n,q,r]}}};{linarith only[E,K,N,P,U,a0,a5,b9,f,h,h5,j,n,p,q]}};{linarith only[F,N,a0,f,h,j,p,y]}};{linarith only[N,a4,a5,a7,e0,f,h,j,n,p,r,u,w,x]}}
-   {rcases C with C|C;{rcases a3 with a3|a3;{linarith only[F,a3,a9,b1,f,h,x,y]};{rcases b4 with b4|b4;{rcases c with c|c|c;{linarith only[F,I,b4,c]};{rcases n with n|n;{rcases g6 with g6|g6;{linarith only[A,F,b1,g6,n,r,w,x]};{rcases g9 with g9|g9<;>linarith only[C,J,L,N,a3,b0,b3,c,g6,g9,h,h4,p,w]}};{linarith only[C,F,J,P,b0,b4,c,d3,f,j,n,r,u]}};{rcases q with q|q<;>linarith only[A,I,J,a7,b4,b6,b9,c,e0,h,q,w,x]}};{rcases h0 with h0|h0;{rcases G with G|G;{rcases a1 with a1|a1;{linarith only[G,N,a1,b6,c4,e4,h,h0,p,r,u,w]};{rcases U with U|U;{rcases d5 with d5|d5;{rcases e8 with e8|e8;{rcases c with c|c|c<;>linarith only[C,G,J,N,U,a4,a8,b0,b5,c,d5,e8,f,h,p,r,u]};{rcases g3 with g3|g3;{linarith only[G,J,K,N,Q,c7,e8,f,g3,h,j,p,w,x]};{rcases a2 with a2|a2<;>linarith only[C,F,G,J,K,L,N,P,Q,U,a2,a3,a6,a9,c7,e8,f,g3,h,p,w,x]}}};{linarith only[J,N,a4,a6,a8,b0,d5,f,h,j,p,r,u,w]}};{linarith only[J,U,a1,f,h,j,x,y]}}};{linarith only[G,N,b4,f,h,j,p,w,y]}};{linarith only[C,P,b4,c4,e4,f,h,h0,j,j1,r,u]}}}};{linarith only[C,J,Q,V,f,h,j,x,y]}}
+      {rcases D with D|D;{exact FQ.f9 frk11 0 ⟨A,D,P,b6,f,h,j,n,q,y,trivial⟩};{rcases c with c|c|c;{rcases t with t|t;{rcases f6 with f6|f6;{exact FQ.f11 frk0 4 ⟨D,I,a7,b0,c,d3,f,f6,h,r,t,u,trivial⟩};{rcases b8 with b8|b8;{rcases C with C|C<;>linarith only[C,F,N,P,V,a4,a6,a7,a9,b1,b8,c,f,f6,j,n,p,r,u,x]};{exact FQ.f11 frk0 5 ⟨D,L,a6,b5,b8,c,f,f6,h,j,n,q,trivial⟩}}};{exact FQ.f12 frk12 0 ⟨N,a4,a6,f,h,j,p,r,t,u,w,trivial⟩}};{rcases t with t|t;{rcases a0 with a0|a0;{rcases G with G|G;{rcases c2 with c2|c2;{rcases C with C|C;{rcases b8 with b8|b8<;>linarith only[C,D,F,G,K,L,P,a0,a6,a9,b1,b8,c,c2,f,h,n,q,t,x]};{exact FQ.f12 frk12 1 ⟨C,F,V,a0,a4,b1,f,j,n,r,t,u,x,trivial⟩}};{exact FQ.f14 frk6 1 ⟨G,a0,a4,a8,b0,b3,c2,f,h,q,r,t,u,trivial⟩}};{exact FQ.f11 frk0 6 ⟨A,E,G,K,P,V,c.1,c.2,f,h,j,n,q,trivial⟩}};{exact FQ.f12 frk12 2 ⟨E,F,K,N,V,a0,a6,c.1,c.2,f,h,j,n,p,trivial⟩}};{exact FQ.f12 frk12 3 ⟨E,K,N,V,a6,c.1,c.2,f,h,j,n,p,t,w,trivial⟩}};{exact FQ.f13 frk8 1 ⟨D,F,a6,b1,c.1,c.2,c4,f,j,j1,n,r,u,x,trivial⟩}}}
+      {rcases a5 with a5|a5;{rcases a0 with a0|a0;{rcases U with U|U;{rcases c9 with c9|c9;{exact FQ.f15 frk13 0 ⟨E,K,P,U,V,a0,a4,a9,b0,b3,c9,f,n,r,u,trivial⟩};{rcases b2 with b2|b2;{rcases g4 with g4|g4;{rcases c3 with c3|c3<;>linarith only[F,K,L,M,N,P,Q,U,V,a8,a9,b2,c3,c4,e4,f,g4,h,j,n,p,q,u]};{exact FQ.f17 frk10 1 ⟨E,K,L,M,U,a0,b0,b2,b3,b6,c9,e4,f,g4,h6,j,q,u,trivial⟩}};{exact FQ.f14 frk6 2 ⟨E,F,K,a0,a5,a6,b2,b9,f,h,j,n,q,r,trivial⟩}}};{exact FQ.f14 frk6 3 ⟨E,K,N,P,U,a0,a5,b9,f,h,h5,j,n,p,q,trivial⟩}};{exact FQ.f10 frk1 4 ⟨F,N,a0,f,h,j,p,y,trivial⟩}};{exact FQ.f14 frk6 4 ⟨N,a4,a5,a7,e0,f,h,j,n,p,r,u,w,x,trivial⟩}}
+   {rcases C with C|C;{rcases a3 with a3|a3;{exact FQ.f10 frk1 5 ⟨F,a3,a9,b1,f,h,x,y,trivial⟩};{rcases b4 with b4|b4;{rcases c with c|c|c;{exact FQ.f3 frk4 2 ⟨F,I,b4,c,trivial⟩};{rcases n with n|n;{rcases g6 with g6|g6;{exact FQ.f7 frk3 3 ⟨A,F,b1,g6,n,r,w,x,trivial⟩};{rcases g9 with g9|g9<;>linarith only[C,J,L,N,a3,b0,b3,c,g6,g9,h,h4,p,w]}};{exact FQ.f12 frk12 4 ⟨C,F,J.1,J.2,P,b0,b4,c.1,c.2,d3,f,j,n,r,u,trivial⟩}};{rcases q with q|q<;>linarith only[A,I,J,a7,b4,b6,b9,c,e0,h,q,w,x]}};{rcases h0 with h0|h0;{rcases G with G|G;{rcases a1 with a1|a1;{exact FQ.f11 frk0 7 ⟨G,N,a1,b6,c4,e4,h,h0,p,r,u,w,trivial⟩};{rcases U with U|U;{rcases d5 with d5|d5;{rcases e8 with e8|e8;{rcases c with c|c|c<;>linarith only[C,G,J,N,U,a4,a8,b0,b5,c,d5,e8,f,h,p,r,u]};{rcases g3 with g3|g3;{exact FQ.f13 frk8 2 ⟨G,J.1,J.2,K,N,Q,c7,e8,f,g3,h,j,p,w,x,trivial⟩};{rcases a2 with a2|a2<;>linarith only[C,F,G,J,K,L,N,P,Q,U,a2,a3,a6,a9,c7,e8,f,g3,h,p,w,x]}}};{exact FQ.f15 frk13 1 ⟨J.1,J.2,N,a4,a6,a8,b0,d5,f,h,j,p,r,u,w,trivial⟩}};{exact FQ.f10 frk1 6 ⟨J.1,J.2,U,a1,f,h,j,x,y,trivial⟩}}};{exact FQ.f10 frk1 7 ⟨G,N,b4,f,h,j,p,w,y,trivial⟩}};{exact FQ.f11 frk0 8 ⟨C,P,b4,c4,e4,f,h,h0,j,j1,r,u,trivial⟩}}}};{exact FQ.f10 frk1 8 ⟨C,J.1,J.2,Q,V,f,h,j,x,y,trivial⟩}}
   ·rcases S with S|S
    ·rcases n with n|n
-    {rcases c with c|c|c;{rcases q with q|q<;>linarith only[B,I,M,Q,S,a4,b5,c,c7,f,h,j,n,p,q,r,u]};{linarith only[B,F,M,Q,S,c,f,h,j,n,p,y]};{linarith only[B,F,M,S,c,c7,f,h,j,n,p,y]}}
+    {rcases c with c|c|c;{rcases q with q|q<;>linarith only[B,I,M,Q,S,a4,b5,c,c7,f,h,j,n,p,q,r,u]};{exact FQ.f12 frk12 5 ⟨B,F,M,Q,S,c.1,c.2,f,h,j,n,p,y,trivial⟩};{exact FQ.f12 frk12 6 ⟨B,F,M,S,c.1,c.2,c7,f,h,j,n,p,y,trivial⟩}}
     ·rcases t with t|t
      ·rcases a5 with a5|a5
       ·rcases E with E|E
-       ·linarith only[E,a8,b0,b3,f,h,j,y]
+       ·exact FQ.f11 frk0 9 ⟨E,a8,b0,b3,f,h,j,y,trivial⟩
        ·rcases e3 with e3|e3
-        {rcases c5 with c5|c5;{rcases f8 with f8|f8;{rcases d6 with d6|d6;{rcases G with G|G;{rcases d7 with d7|d7;{rcases a0 with a0|a0;{rcases D with D|D;{linarith only[D,G,b6]};{rcases h2 with h2|h2<;>linarith only[B,D,F,K,L,M,Q,S,a0,a8,a9,b0,b3,c5,d6,d7,f,f1,h,h2,j,n,p,t]}};{linarith only[F,N,a0,e3,f,h,j,p,y]}};{linarith only[G,M,P,V,c5,d3,d7,f,j1,r,t,u]}};{linarith only[A,B,E,G,K,M,P,S,b0,b3,c5,d6,f,f1,h,j,n]}};{rcases G with G|G;{rcases f5 with f5|f5;{rcases a0 with a0|a0;{rcases b8 with b8|b8<;>linarith only[B,G,K,L,P,V,a0,a9,b6,b8,c4,d6,e4,f,f1,f5,f8,h,n,p,r,t,u]};{linarith only[B,F,G,K,N,a0,c4,e3,e4,f,f5,h,j,p,r,u]}};{linarith only[G,M,N,Q,S,a4,a8,d6,e2,e3,f,f5,f8,h,r,t,u]}};{linarith only[A,B,E,G,K,M,P,S,c5,d6,f,f1,h,j,n,p]}}};{linarith only[B,F,M,Q,S,V,a6,d3,f,f8,j,n,p,r,u]}};{linarith only[B,E,K,M,N,S,c5,e3,f,h,h5,j,p,t,w]}}
-        {rcases d2 with d2|d2;{rcases q with q|q<;>rcases W with W|W|W<;>linarith only[A,B,E,I,K,L,M,P,S,W,a5,a7,b6,d2,e2,e3,e7,f,h,j,n,p,q]};{rcases a1 with a1|a1;{linarith only[F,P,a1,a9,b6,d2,f,h,j,n]};{rcases G with G|G;{rcases g2 with g2|g2;{linarith only[G,P,a9,d2,d3,f,g2,h,r,u]};{rcases D with D|D;{linarith only[D,G,b6]};{rcases d7 with d7|d7;{rcases g0 with g0|g0;{linarith only[D,G,g0,g2,h6]};{rcases b8 with b8|b8<;>linarith only[B,D,F,L,P,Q,V,a6,a9,b8,d7,f,g0,h,j,n,p,r,t]}};{linarith only[D,G,M,P,S,d7,g2,h]}}}};{linarith only[F,G,P,V,a1,a9,d2,f,j,n]}}}}
-      ·linarith only[a5,a7,e0,f,h,j,n,t,x,y]
-     ·linarith only[B,M,S,a6,b1,b3,d3,f,h,j,j0,n,p,r,t,u]
+        {rcases c5 with c5|c5;{rcases f8 with f8|f8;{rcases d6 with d6|d6;{rcases G with G|G;{rcases d7 with d7|d7;{rcases a0 with a0|a0;{rcases D with D|D;{exact FQ.f2 frk9 1 ⟨D,G,b6,trivial⟩};{rcases h2 with h2|h2<;>linarith only[B,D,F,K,L,M,Q,S,a0,a8,a9,b0,b3,c5,d6,d7,f,f1,h,h2,j,n,p,t]}};{exact FQ.f11 frk0 10 ⟨F,N,a0,e3,f,h,j,p,y,trivial⟩}};{exact FQ.f11 frk0 11 ⟨G,M,P,V,c5,d3,d7,f,j1,r,t,u,trivial⟩}};{exact FQ.f16 frk14 0 ⟨A,B,E,G,K,M,P,S,b0,b3,c5,d6,f,f1,h,j,n,trivial⟩}};{rcases G with G|G;{rcases f5 with f5|f5;{rcases a0 with a0|a0;{rcases b8 with b8|b8<;>linarith only[B,G,K,L,P,V,a0,a9,b6,b8,c4,d6,e4,f,f1,f5,f8,h,n,p,r,t,u]};{exact FQ.f17 frk10 2 ⟨B,F,G,K,N,a0,c4,e3,e4,f,f5,h,j,p,r,u,trivial⟩}};{exact FQ.f17 frk10 3 ⟨G,M,N,Q,S,a4,a8,d6,e2,e3,f,f5,f8,h,r,t,u,trivial⟩}};{exact FQ.f15 frk13 2 ⟨A,B,E,G,K,M,P,S,c5,d6,f,f1,h,j,n,p,trivial⟩}}};{exact FQ.f14 frk6 5 ⟨B,F,M,Q,S,V,a6,d3,f,f8,j,n,p,r,u,trivial⟩}};{exact FQ.f15 frk13 3 ⟨B,E,K,M,N,S,c5,e3,f,h,h5,j,p,t,w,trivial⟩}}
+        {rcases d2 with d2|d2;{rcases q with q|q<;>rcases W with W|W|W<;>linarith only[A,B,E,I,K,L,M,P,S,W,a5,a7,b6,d2,e2,e3,e7,f,h,j,n,p,q]};{rcases a1 with a1|a1;{exact FQ.f9 frk11 1 ⟨F,P,a1,a9,b6,d2,f,h,j,n,trivial⟩};{rcases G with G|G;{rcases g2 with g2|g2;{exact FQ.f11 frk0 12 ⟨G,P,a9,d2,d3,f,g2,h,r,u,trivial⟩};{rcases D with D|D;{exact FQ.f2 frk9 2 ⟨D,G,b6,trivial⟩};{rcases d7 with d7|d7;{rcases g0 with g0|g0;{exact FQ.f5 frk15 0 ⟨D,G,g0,g2,h6,trivial⟩};{rcases b8 with b8|b8<;>linarith only[B,D,F,L,P,Q,V,a6,a9,b8,d7,f,g0,h,j,n,p,r,t]}};{exact FQ.f7 frk3 4 ⟨D,G,M,P,S,d7,g2,h,trivial⟩}}}};{exact FQ.f9 frk11 2 ⟨F,G,P,V,a1,a9,d2,f,j,n,trivial⟩}}}}
+      ·exact FQ.f10 frk1 9 ⟨a5,a7,e0,f,h,j,n,t,x,y,trivial⟩
+     ·exact FQ.f15 frk13 4 ⟨B,M,S,a6,b1,b3,d3,f,h,j,j0,n,p,r,t,u,trivial⟩
    ·rcases E with E|E
-    ·linarith only[E,a8,b0,b3,f,h,j,y]
+    ·exact FQ.f11 frk0 13 ⟨E,a8,b0,b3,f,h,j,y,trivial⟩
     ·rcases J with J|J
      ·rcases n with n|n
-      {rcases t with t|t;{rcases D with D|D;{linarith only[A,B,D,J,b9,c7,h,n,p,w]};{rcases X with X|X;{rcases c0 with c0|c0;{rcases c with c|c|c;{linarith only[I,Q,S,a4,a8,b5,c,c0,c4,e2,f,h,r,t,u]};{rcases c6 with c6|c6;{rcases d0 with d0|d0;{rcases a5 with a5|a5;{rcases c1 with c1|c1;{rcases c2 with c2|c2;{rcases g8 with g8|g8<;>linarith only[A,B,F,I,K,L,M,X,a5,a9,b7,c,c1,c2,c6,f,g8,h,n,p,w,y]};{linarith only[E,I,K,V,X,a5,b7,c,c1,c2,d0,f,j,n]}};{linarith only[F,Q,a8,c,c0,c1,d0,f,h,j,n,p]}};{linarith only[J,a5,c,d0]}};{linarith only[Q,a8,c0,d0,f,h,j,p,y]}};{rcases c2 with c2|c2<;>linarith only[A,E,I,J,Q,S,V,X,a8,b7,c,c0,c2,c6,e2,e7,f,j,p,w,y]}};{linarith only[D,a8,c,c0,f,h,j,p,y]}};{rcases d8 with d8|d8;{rcases c with c|c|c;{rcases q with q|q<;>linarith only[B,D,E,K,Q,b5,c,d8,f,h,j,n,p,q,t]};{linarith only[B,F,Q,c,d8,f,h,j,n,p,y]};{linarith only[B,F,c,c7,d8,f,h,j,n,p,y]}};{rcases c with c|c|c;{linarith only[I,M,V,X,b7,b9,c,d8,f,f4,h,j,r,t,u,x]};{rcases a2 with a2|a2<;>linarith only[F,L,Q,a2,a9,c,c0,f,f0,h,h7,p,y]};{rcases q with q|q<;>linarith only[A,B,D,b9,c,d8,f,h,j,p,q,x,y]}}}};{rcases c with c|c|c;{linarith only[I,X,b7,c,n,t,x]};{rcases a5 with a5|a5<;>linarith only[A,B,I,J,M,V,X,a5,b7,c,f,f4,j,n,p,r,t,u,w,x,y]};{linarith only[B,D,I,X,b7,b9,c,f,h,j,p,t,x,y]}}}};{linarith only[B,J,a6,b9,f,h,j,p,t,y]}}
-      {rcases c1 with c1|c1;{rcases c with c|c|c;{linarith only[B,E,I,K,a4,a7,b5,b9,c,c1,f,h,j,n,p,r,u]};{linarith only[E,K,P,V,c,c1,d3,f,j,n,r,u]};{rcases c8 with c8|c8;{rcases c5 with c5|c5;{rcases q with q|q<;>linarith only[A,B,S,c,c1,c4,c5,c8,d3,f,j,p,q,r,u,y]};{linarith only[a7,b6,b9,c,c1,c5,c8,e0,f,j,j0,n,r,u]}};{linarith only[c1,c8,f,h,j,n,y]}}};{rcases C with C|C;{rcases c9 with c9|c9;{linarith only[F,a9,b1,c1,c9,d3,f,h,n,r,u,x]};{rcases c0 with c0|c0;{linarith only[C,E,L,P,Q,S,a8,c0,c4,c9,d3,e2,f,j,r,u]};{rcases a1 with a1|a1;{linarith only[F,L,P,a1,b6,c9,f,h,j,n]};{rcases g1 with g1|g1;{linarith only[L,S,a1,c0,c4,c9,e2,f0,g1,h7,r]};{rcases f7 with f7|f7;{linarith only[B,C,F,L,Q,S,a6,c4,c9,f,f7,j,n,p]};{rcases c3 with c3|c3<;>linarith only[B,F,K,L,M,Q,S,a8,a9,c0,c3,c4,e2,e4,f,f0,f7,g1,h,h6,h7,j,n,p,u]}}}}}};{linarith only[B,C,F,M,Q,V,a6,d3,f,f4,j,n,p,r,u]}}}
+      {rcases t with t|t;{rcases D with D|D;{exact FQ.f10 frk1 10 ⟨A,B,D,J,b9,c7,h,n,p,w,trivial⟩};{rcases X with X|X;{rcases c0 with c0|c0;{rcases c with c|c|c;{exact FQ.f17 frk10 4 ⟨I,Q,S,a4,a8,b5,c,c0,c4,e2,f,h,r,t,u,trivial⟩};{rcases c6 with c6|c6;{rcases d0 with d0|d0;{rcases a5 with a5|a5;{rcases c1 with c1|c1;{rcases c2 with c2|c2;{rcases g8 with g8|g8<;>linarith only[A,B,F,I,K,L,M,X,a5,a9,b7,c,c1,c2,c6,f,g8,h,n,p,w,y]};{exact FQ.f13 frk8 3 ⟨E,I,K,V,X,a5,b7,c.1,c.2,c1,c2,d0,f,j,n,trivial⟩}};{exact FQ.f11 frk0 14 ⟨F,Q,a8,c.1,c.2,c0,c1,d0,f,h,j,n,p,trivial⟩}};{exact FQ.f4 frk16 0 ⟨J,a5,c.1,c.2,d0,trivial⟩}};{exact FQ.f11 frk0 15 ⟨Q,a8,c0,d0,f,h,j,p,y,trivial⟩}};{rcases c2 with c2|c2<;>linarith only[A,E,I,J,Q,S,V,X,a8,b7,c,c0,c2,c6,e2,e7,f,j,p,w,y]}};{exact FQ.f11 frk0 16 ⟨D,a8,c.1,c.2,c0,f,h,j,p,y,trivial⟩}};{rcases d8 with d8|d8;{rcases c with c|c|c;{rcases q with q|q<;>linarith only[B,D,E,K,Q,b5,c,d8,f,h,j,n,p,q,t]};{exact FQ.f11 frk0 17 ⟨B,F,Q,c.1,c.2,d8,f,h,j,n,p,y,trivial⟩};{exact FQ.f11 frk0 18 ⟨B,F,c.1,c.2,c7,d8,f,h,j,n,p,y,trivial⟩}};{rcases c with c|c|c;{exact FQ.f15 frk13 5 ⟨I,M,V,X,b7,b9,c,d8,f,f4,h,j,r,t,u,x,trivial⟩};{rcases a2 with a2|a2<;>linarith only[F,L,Q,a2,a9,c,c0,f,f0,h,h7,p,y]};{rcases q with q|q<;>linarith only[A,B,D,b9,c,d8,f,h,j,p,q,x,y]}}}};{rcases c with c|c|c;{exact FQ.f6 frk2 3 ⟨I,X,b7,c,n,t,x,trivial⟩};{rcases a5 with a5|a5<;>linarith only[A,B,I,J,M,V,X,a5,b7,c,f,f4,j,n,p,r,t,u,w,x,y]};{exact FQ.f14 frk6 6 ⟨B,D,I,X,b7,b9,c.1,c.2,f,h,j,p,t,x,y,trivial⟩}}}};{exact FQ.f12 frk12 7 ⟨B,J,a6,b9,f,h,j,p,t,y,trivial⟩}}
+      {rcases c1 with c1|c1;{rcases c with c|c|c;{exact FQ.f17 frk10 5 ⟨B,E,I,K,a4,a7,b5,b9,c,c1,f,h,j,n,p,r,u,trivial⟩};{exact FQ.f12 frk12 8 ⟨E,K,P,V,c.1,c.2,c1,d3,f,j,n,r,u,trivial⟩};{rcases c8 with c8|c8;{rcases c5 with c5|c5;{rcases q with q|q<;>linarith only[A,B,S,c,c1,c4,c5,c8,d3,f,j,p,q,r,u,y]};{exact FQ.f14 frk6 7 ⟨a7,b6,b9,c.1,c.2,c1,c5,c8,e0,f,j,j0,n,r,u,trivial⟩}};{exact FQ.f8 frk7 1 ⟨c1,c8,f,h,j,n,y,trivial⟩}}};{rcases C with C|C;{rcases c9 with c9|c9;{exact FQ.f12 frk12 9 ⟨F,a9,b1,c1,c9,d3,f,h,n,r,u,x,trivial⟩};{rcases c0 with c0|c0;{exact FQ.f16 frk14 1 ⟨C,E,L,P,Q,S,a8,c0,c4,c9,d3,e2,f,j,r,u,trivial⟩};{rcases a1 with a1|a1;{exact FQ.f9 frk11 3 ⟨F,L,P,a1,b6,c9,f,h,j,n,trivial⟩};{rcases g1 with g1|g1;{exact FQ.f12 frk12 10 ⟨L,S,a1,c0,c4,c9,e2,f0,g1,h7,r,trivial⟩};{rcases f7 with f7|f7;{exact FQ.f13 frk8 4 ⟨B,C,F,L,Q,S,a6,c4,c9,f,f7,j,n,p,trivial⟩};{rcases c3 with c3|c3<;>linarith only[B,F,K,L,M,Q,S,a8,a9,c0,c3,c4,e2,e4,f,f0,f7,g1,h,h6,h7,j,n,p,u]}}}}}};{exact FQ.f14 frk6 8 ⟨B,C,F,M,Q,V,a6,d3,f,f4,j,n,p,r,u,trivial⟩}}}
      ·rcases D with D|D
-      {rcases c with c|c|c;{linarith only[D,I,b6,c]};{linarith only[D,b0,b3,c]};{rcases q with q|q<;>linarith only[A,D,E,J,K,a7,b6,b9,c,c7,e0,f,h,j,q]}}
+      {rcases c with c|c|c;{exact FQ.f3 frk4 3 ⟨D,I,b6,c,trivial⟩};{exact FQ.f4 frk16 1 ⟨D,b0,b3,c.1,c.2,trivial⟩};{rcases q with q|q<;>linarith only[A,D,E,J,K,a7,b6,b9,c,c7,e0,f,h,j,q]}}
       ·rcases c with c|c|c
-       {rcases e9 with e9|e9;{linarith only[I,J,a4,a8,b0,b5,c,e9,f,h,r,u]};{rcases U with U|U;{rcases t with t|t;{rcases a2 with a2|a2<;>linarith only[D,F,I,J,K,L,Q,V,a2,a7,a9,c,e9,f,h,j,t,x]};{rcases g7 with g7|g7;{linarith only[I,U,a4,b1,b3,b5,c,f,g7,h,j,r,u]};{rcases d5 with d5|d5<;>linarith only[J,K,Q,a4,a6,a8,b1,b3,b5,c,d5,f,g7,h,j,t,u,x]}}};{linarith only[D,J,K,U,a4,a6,a7,b5,c,e9,f,h,j,r,u,x]}}}
-       {rcases a3 with a3|a3;{linarith only[F,a3,a9,b1,f,h,x,y]};{rcases c3 with c3|c3;{rcases d0 with d0|d0;{rcases e6 with e6|e6;{rcases n with n|n;{rcases c8 with c8|c8;{linarith only[A,a7,b1,c8,e0,n,w]};{rcases e5 with e5|e5;{linarith only[B,J,L,Q,b0,c,e5,e6,h,n,p]};{rcases h3 with h3|h3;{linarith only[A,B,E,K,L,c,e5,e6,h,h3,p,w]};{rcases e1 with e1|e1|e1;{linarith only[A,B,D,M,b0,b3,e1,e5,h,n,p,w]};{rcases c6 with c6|c6;{rcases b2 with b2|b2;{rcases a2 with a2|a2<;>linarith only[A,B,D,L,M,Q,a2,a3,b2,c6,c8,e5,h,h8,n,p,w]};{linarith only[A,D,M,b2,c6,e5,h,r,w]}};{rcases W with W|W|W<;>linarith only[A,B,I,J,L,M,S,W,a7,b3,b7,b9,c,c6,e1,e6,f0,h,j2,p,w]}};{rcases d4 with d4|d4;{linarith only[c8,d4,r]};{rcases C with C|C;{rcases g5 with g5|g5<;>linarith only[A,C,E,J,K,L,M,a3,b0,b1,b3,b9,c,d4,e1,e5,g5,h,h3,h4,n,w]};{linarith only[C,V,d0]}}}}}}};{linarith only[B,K,M,P,V,a3,a9,c,c3,f,f4,n,p,r,u]}};{linarith only[J,a3,b0,c,d0,e6,h]}};{linarith only[J,Q,d0,f,h,j,x,y]}};{linarith only[J,L,P,S,V,a6,a8,b0,c,c3,c4,f,f4,j,r,u]}}}
-       ·linarith only[D,J,c,f,h,j,x,y]
+       {rcases e9 with e9|e9;{exact FQ.f15 frk13 6 ⟨I,J.1,J.2,a4,a8,b0,b5,c,e9,f,h,r,u,trivial⟩};{rcases U with U|U;{rcases t with t|t;{rcases a2 with a2|a2<;>linarith only[D,F,I,J,K,L,Q,V,a2,a7,a9,c,e9,f,h,j,t,x]};{rcases g7 with g7|g7;{exact FQ.f14 frk6 9 ⟨I,U,a4,b1,b3,b5,c,f,g7,h,j,r,u,trivial⟩};{rcases d5 with d5|d5<;>linarith only[J,K,Q,a4,a6,a8,b1,b3,b5,c,d5,f,g7,h,j,t,u,x]}}};{exact FQ.f15 frk13 7 ⟨D,J.1,J.2,K,U,a4,a6,a7,b5,c,e9,f,h,j,r,u,x,trivial⟩}}}
+       {rcases a3 with a3|a3;{exact FQ.f10 frk1 11 ⟨F,a3,a9,b1,f,h,x,y,trivial⟩};{rcases c3 with c3|c3;{rcases d0 with d0|d0;{rcases e6 with e6|e6;{rcases n with n|n;{rcases c8 with c8|c8;{exact FQ.f6 frk2 4 ⟨A,a7,b1,c8,e0,n,w,trivial⟩};{rcases e5 with e5|e5;{exact FQ.f10 frk1 12 ⟨B,J.1,J.2,L,Q,b0,c.1,c.2,e5,e6,h,n,p,trivial⟩};{rcases h3 with h3|h3;{exact FQ.f12 frk12 11 ⟨A,B,E,K,L,c.1,c.2,e5,e6,h,h3,p,w,trivial⟩};{rcases e1 with e1|e1|e1;{exact FQ.f11 frk0 19 ⟨A,B,D,M,b0,b3,e1,e5,h,n,p,w,trivial⟩};{rcases c6 with c6|c6;{rcases b2 with b2|b2;{rcases a2 with a2|a2<;>linarith only[A,B,D,L,M,Q,a2,a3,b2,c6,c8,e5,h,h8,n,p,w]};{exact FQ.f8 frk7 2 ⟨A,D,M,b2,c6,e5,h,r,w,trivial⟩}};{rcases W with W|W|W<;>linarith only[A,B,I,J,L,M,S,W,a7,b3,b7,b9,c,c6,e1,e6,f0,h,j2,p,w]}};{rcases d4 with d4|d4;{exact FQ.f2 frk9 3 ⟨c8,d4,r,trivial⟩};{rcases C with C|C;{rcases g5 with g5|g5<;>linarith only[A,C,E,J,K,L,M,a3,b0,b1,b3,b9,c,d4,e1,e5,g5,h,h3,h4,n,w]};{exact FQ.f2 frk9 4 ⟨C,V,d0,trivial⟩}}}}}}};{exact FQ.f16 frk14 2 ⟨B,K,M,P,V,a3,a9,c.1,c.2,c3,f,f4,n,p,r,u,trivial⟩}};{exact FQ.f8 frk7 3 ⟨J.1,J.2,a3,b0,c.1,c.2,d0,e6,h,trivial⟩}};{exact FQ.f10 frk1 13 ⟨J.1,J.2,Q,d0,f,h,j,x,y,trivial⟩}};{exact FQ.f16 frk14 3 ⟨J.1,J.2,L,P,S,V,a6,a8,b0,c.1,c.2,c3,c4,f,f4,j,r,u,trivial⟩}}}
+       ·exact FQ.f10 frk1 14 ⟨D,J.1,J.2,c.1,c.2,f,h,j,x,y,trivial⟩
  ·rcases f3 with f3|f3
   ·rcases p with p|p<;>linarith only[B,I,N,P,a7,b3,f,f0,f3,h,h5,j,j0,p,r,u,w,x,y]
-  {rcases p with p|p;{linarith only[I,N,P,a7,f,h,j,p,w,x,y]};{rcases U with U|U;{linarith only[B,I,M,P,U,V,a4,a7,b3,b5,f,f4,j,p,r,u,w,x]};{rcases h1 with h1|h1;{linarith only[I,P,a7,a9,f,h,h1,h5,x,y]};{rcases a1 with a1|a1<;>linarith only[A,B,L,U,a1,b1,b3,c7,f,f3,h,h1,j,p,w,y]}}}}
+  {rcases p with p|p;{exact FQ.f12 frk12 12 ⟨I,N,P,a7,f,h,j,p,w,x,y,trivial⟩};{rcases U with U|U;{exact FQ.f17 frk10 6 ⟨B,I,M,P,U,V,a4,a7,b3,b5,f,f4,j,p,r,u,w,x,trivial⟩};{rcases h1 with h1|h1;{exact FQ.f11 frk0 20 ⟨I,P,a7,a9,f,h,h1,h5,x,y,trivial⟩};{rcases a1 with a1|a1<;>linarith only[A,B,L,U,a1,b1,b3,c7,f,f3,h,h1,j,p,w,y]}}}}

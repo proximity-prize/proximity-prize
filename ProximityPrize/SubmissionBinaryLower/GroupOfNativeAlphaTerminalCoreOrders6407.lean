@@ -1,4 +1,28 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.sub (.add (.v 0) (.v 2)) (.v 3)) (.add (.v 0) (.v 1))
+private noncomputable def fr1:FQ.R:=.eq (.v 2) (.add (.v 3) (.v 1))
+private noncomputable def fr2:FQ.R:=.lt (.add (.v 0) (.v 1)) (.sub (.add (.v 0) (.v 2)) (.v 3))
+private noncomputable def fr3:FQ.R:=.lt (.sub (.sub (.v 1) (.v 2)) (.v 3)) (.v 0)
+private noncomputable def fr4:FQ.R:=.eq (.v 1) (.add (.add (.v 2) (.v 3)) (.v 0))
+private noncomputable def fr5:FQ.R:=.lt (.v 0) (.sub (.sub (.v 1) (.v 2)) (.v 3))
+private noncomputable def fr6:FQ.R:=.lt (.sub (.add (.v 4) (.v 1)) (.v 2)) (.v 3)
+private noncomputable def fr7:FQ.R:=.eq (.v 1) (.add (.v 2) (.v 0))
+private noncomputable def fr8:FQ.R:=.eq (.v 3) (.add (.v 4) (.v 0))
+private noncomputable def fr9:FQ.R:=.lt (.v 3) (.sub (.add (.v 4) (.v 1)) (.v 2))
+private noncomputable def fr10:FQ.R:=.lt (.neg (.add (.v 1) (.mul 2 (.v 0)))) (.neg (.v 3))
+private noncomputable def fr11:FQ.R:=.eq (.add (.v 4) (.v 3)) (.mul 2 (.add (.add (.v 1) (.v 2)) (.v 0)))
+private noncomputable def fr12:FQ.R:=.eq (.v 4) (.add (.v 1) (.mul 2 (.v 2)))
+private noncomputable def fr13:FQ.R:=.lt (.neg (.v 3)) (.neg (.add (.v 1) (.mul 2 (.v 0))))
+private noncomputable def fr14:FQ.R:=.lt (.add (.v 2) (.v 4)) (.add (.v 3) (.v 1))
+private noncomputable def fr15:FQ.R:=.eq (.v 4) (.add (.v 3) (.v 0))
+private noncomputable def fr16:FQ.R:=.lt (.add (.v 3) (.v 1)) (.add (.v 2) (.v 4))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1],[1,(-1)]⟩,⟨[fr2,fr1],[1,1]⟩,⟨[fr3,fr4],[1,(-1)]⟩,⟨[fr5,fr4],[1,1]⟩]
+private theorem frk0:FQ.allOk 4 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr6,fr7,fr8],[1,(-1),1]⟩,⟨[fr9,fr7,fr8],[1,1,(-1)]⟩,⟨[fr10,fr11,fr12],[1,(-1),1]⟩,⟨[fr13,fr11,fr12],[1,1,(-1)]⟩,⟨[fr14,fr7,fr15],[1,1,(-1)]⟩,⟨[fr16,fr7,fr15],[1,(-1),1]⟩]
+private theorem frk1:FQ.allOk 5 frc1=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 set_option Elab.async false
 section
@@ -195,18 +219,18 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   simpa only [Function.comp_apply,map_pow,ord_pow x kap,Nat.cast_ofNat] using eq
  ·unfold TerminalData.S
   rw[map_mul,ord_mul x k u]
-  linarith only[rw₁]
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f4 ProximityPrize.SubmissionBinaryLower.frk0 0 ⟨ζ,rw₁,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f4 ProximityPrize.SubmissionBinaryLower.frk0 1 ⟨ζ,rw₁,trivial⟩)
  ·unfold terminalPolar
   rw[map_mul,map_mul,map_pow,map_pow,ord_mul x (mul_ne_zero (pow_ne_zero 2 gamma) a) (pow_ne_zero 2 ρ),
    ord_mul x (pow_ne_zero 2 gamma) a,ord_pow x gamma,ord_pow x ρ,gamma0,mul_zero,zero_add]
   rfl
- ·linarith only[wOrd]
- ·linarith only[rw₁,rw₃]
+ ·exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f4 ProximityPrize.SubmissionBinaryLower.frk0 2 ⟨ζ,wOrd,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f4 ProximityPrize.SubmissionBinaryLower.frk0 3 ⟨ζ,wOrd,trivial⟩)
+ ·exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f5 ProximityPrize.SubmissionBinaryLower.frk1 0 ⟨ζ,rw₁,rw₃,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f5 ProximityPrize.SubmissionBinaryLower.frk1 1 ⟨ζ,rw₁,rw₃,trivial⟩)
  ·exact qOrd
  ·have e:ord x (ext (planeMap q))+ord x (ext (nativeShiftedQuotient s q r))=
     2*(ord x (ext A.layer.next)+ord x (ext (planeMap A.G))+ord x (ext A.phi)):=Eq
   have qr:ord x (ext (planeMap q))=ord x (ext A.layer.next)+2*ord x (ext (planeMap A.G)):=by
    simpa only [Nat.cast_ofNat] using qOrd
-  linarith only[e,qr]
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f5 ProximityPrize.SubmissionBinaryLower.frk1 2 ⟨ζ,e,qr,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f5 ProximityPrize.SubmissionBinaryLower.frk1 3 ⟨ζ,e,qr,trivial⟩)
  ·exact tri
- ·linarith only[rw₁,rw₂]
+ ·exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f5 ProximityPrize.SubmissionBinaryLower.frk1 4 ⟨ζ,rw₁,rw₂,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f5 ProximityPrize.SubmissionBinaryLower.frk1 5 ⟨ζ,rw₁,rw₂,trivial⟩)

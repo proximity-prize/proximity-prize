@@ -27,8 +27,8 @@ private theorem scalarLayer65 (gprice:UnitPriceG60) {D:KerD45Data} (ct:ChartNati
   (U:Finset K) (P:K→ K[X]) (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
   (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
   (l:ℕ) (C:Finset I) (loC:∀i∈C,D.k i=0)
-  (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1441))
-  (signal:∀y∈U,1477620≤(fitsProjective47 D (P y) 1 1 \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D)
+  (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1521))
+  (signal:∀y∈U,FullSignal67 D (fitsProjective47 D (P y) 1 1))
   (sm:C.card≤D.n0) (none:C.card=0) (nl:l=0):
   U.card≤6600000000000000:=by
  have buy:Credit54 0 l C.card:=by rw[none,nl];simp[Credit54]
@@ -44,24 +44,24 @@ private theorem scalarLayer65 (gprice:UnitPriceG60) {D:KerD45Data} (ct:ChartNati
   have p:=Plain60.priceAB60 (ℓ:=l) ct cap t inj deg graph C loC (by omega) h sm (by omega) (by omega) fits signal many
   unfold PaidSubset64
   clear * - p
-  omega
+  split_ifs at * <;> omega
 
  have ex:=pair.1.exc
  have ht:=pair.1.ok.2
- have pay (s:ℤ) (ka:430000-((D.n0:ℤ)+D.n1+D.n3)≤1000*s) :
-     Graph47.Ledger.rate D 1 1 1 0 (l+1441) s 0:=by
-   have hx:HeightSlack47 D 0=0:=by unfold HeightSlack47;omega
+ have pay (s:ℤ) (ka:((if ((D.n0:ℤ)+D.n1+D.n3)≤7707 then 440000 else 430000):ℤ)-((D.n0:ℤ)+D.n1+D.n3)≤1000*s) :
+     Graph47.Ledger.rate D 1 1 1 0 (l+1521) s 0:=by
+   have hx:HeightSlack47 D 0=0:=by unfold HeightSlack47;exact min_eq_left (Nat.zero_le _)
    unfold Graph47.Ledger.rate
    simp only [hx,natDegree_one]
    rcases pair.2 with ps|ps
    ·unfold Paid60 at ps
     clear * - ps ka nl
-    split at ps <;> omega
+    split_ifs at ps ka <;> omega
    unfold PaidSubset64 at ps
    clear * - ps ka none nl
-   omega
- obtain ⟨s',q,b⟩:=jointQuote65 (D:=D) (loss:=l+1441) (by omega) (by clear * - ex;omega) (by clear * - ht ex;omega) pay
- have b' : Graph47.Ledger.rate D 1 1 1 0 (l+1441) s' C.card:=by rw[none];exact b
+   split_ifs at ps ka <;> omega
+ obtain ⟨s',q,b⟩:=jointQuote65 (D:=D) (loss:=l+1521) (by omega) (by clear * - ex;omega) (by clear * - ht ex;omega) pay
+ have b' : Graph47.Ledger.rate D 1 1 1 0 (l+1521) s' C.card:=by rw[none];exact b
  exact (scalarLayer66 ct cap U P inj deg graph _ C loC fits _ _ q b').trans (by decide)
 
 open B6401FactorBound (G_val)
@@ -69,13 +69,13 @@ open B6407NativePlace in
 def ScalarLaw65:Prop:=
  ∀ {u:I→ K} (f:Model u (fun _=>0) 1) (U:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
   5242874≤f.WF → (∀z y,evalZContact f.F z=evalZContact f.F y) → 21000000000<U.card →
-  (∀z∈U,G_val f.WF f.k (Az z)<73501) →
+  (∀z∈U,G_val f.WF f.k (Az z)<74501) →
   (∀z∈U,∃d:NativeAt f z (P z) (Az z),∃s:KerD45Syzygy d.D,
    (∀i,d.D.k i≤3)∧(GTame47 s∨AbInput47 s)) →
   (U.image P).card<6600000000000001
 theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
  intro u g U P Az low same many gap63 live
- have cap:g.WF≤5646950:=by
+ have cap:g.WF≤5649000:=by
   obtain ⟨j,hj⟩:=Finset.card_pos.mp (by omega:0<U.card)
   obtain ⟨d,s,_,t⟩:=live j hj
   have ar:Area d.D:=by
@@ -96,7 +96,7 @@ theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
  have each (y:K) (hy:y∈U):
    (P y).natDegree≤1048575 ∧
    (d.D.f0.eval (P y)=d.D.f1.eval (P y)*(P y).derivative∧d.D.f1.eval (P y)≠0) ∧
-   1479061≤((fitsProjective47 d.D (P y) 1 1)\(∅:Finset I)).card+1441:=by
+   1479061≤((fitsProjective47 d.D (P y) 1 1)\(∅:Finset I)).card+1521:=by
   obtain ⟨e,_,_⟩:=live y hy
   rw[←e.message]
   have hh:d.D.F=e.D.F:=d.contact.trans ((same z y).trans e.contact.symm)
@@ -117,7 +117,7 @@ theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simp,by
      rw[e.D.hagree i hi,e.received,d.received,eval_one,mul_one,mul_zero,mul_zero]⟩
    rw[Finset.sdiff_empty]
-   have ha:1477620≤e.D.Az.card:=e.D.hAz_card
+   have ha:1477540≤e.D.Az.card:=e.D.hAz_card
    have:=Finset.card_le_card sub
    omega
  let T:=U.image P
@@ -134,7 +134,7 @@ theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
   rw[he Q hQ,he R hR] at e
   exact congrArg r e
  have sur:T⊆V.image P:=fun Q hQ=>Finset.mem_image.mpr ⟨r Q,Finset.mem_image_of_mem _ hQ,he Q hQ⟩
- have sig63:∀y∈V,1477620≤(fitsProjective47 d.D (P y) 1 1 \ (Finset.univ.filter fun i=>d.D.k i=0)).card+gapLoss63 d.D:=by
+ have sig63:∀y∈V,FullSignal67 d.D (fitsProjective47 d.D (P y) 1 1):=by
   intro y hy
   obtain ⟨e,_,_⟩:=live y (sub hy)
   refine gapSignal63 d.D (Az y) _ ?_ ?_ ?_

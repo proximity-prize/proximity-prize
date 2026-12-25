@@ -1,4 +1,23 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfCutC45
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.add (.sub (.add (.sub (.add (.add (.sub (.mul 234 (.v 0)) (.mul 260 (.v 1))) (.mul 72 (.v 2))) (.mul 104 (.v 3))) (.mul 36 (.v 4))) (.mul 780 (.v 5))) (.mul 36 (.v 6))) (.mul 26 (.v 7))) (.k 0)
+private noncomputable def fr1:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.add (.sub (.mul 117 (.v 0)) (.mul 130 (.v 1))) (.mul 36 (.v 2))) (.mul 52 (.v 3))) (.mul 18 (.v 4))) (.mul 390 (.v 5))) (.mul 18 (.v 6))) (.mul 13 (.v 7)))
+private noncomputable def fr2:FQ.R:=.lt (.add (.add (.sub (.add (.sub (.add (.add (.add (.sub (.mul 8 (.v 0)) (.mul 12 (.v 1))) (.mul 3 (.v 2))) (.mul 6 (.v 3))) (.v 8)) (.mul 2 (.v 4))) (.mul 31 (.v 5))) (.mul 4 (.v 6))) (.mul 8 (.v 9))) (.mul 4 (.v 7))) (.k 0)
+private noncomputable def fr3:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.add (.sub (.v 0) (.mul 2 (.v 1))) (.v 2)) (.mul 2 (.v 3))) (.v 4)) (.mul 6 (.v 5))) (.mul 2 (.v 6))) (.mul 4 (.v 9))) (.mul 2 (.v 7)))
+private noncomputable def fr4:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.mul 6 (.v 0)) (.mul 8 (.v 1))) (.v 2)) (.mul 4 (.v 3))) (.v 10)) (.mul 19 (.v 5)))
+private noncomputable def fr5:FQ.R:=.eq (.v 8) (.add (.mul 2 (.v 3)) (.v 10))
+private noncomputable def fr6:FQ.R:=.lt (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 37 (.v 0)) (.mul 6 (.v 11))) (.mul 38 (.v 1))) (.mul 7 (.v 2))) (.mul 14 (.v 3))) (.v 4)) (.mul 124 (.v 5))) (.mul 4 (.v 6))) (.mul 4 (.v 9))) (.mul 2 (.v 7))) (.k 0)
+private noncomputable def fr7:FQ.R:=.le (.v 11) (.sub (.mul 2 (.v 1)) (.v 8))
+private noncomputable def fr8:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def fr9:FQ.R:=.le (.v 6) (.v 5)
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1],[1,2]⟩]
+private theorem frk0:FQ.allOk 8 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr2,fr3,fr4,fr5],[1,2,1,(-1)]⟩]
+private theorem frk1:FQ.allOk 11 frc1=true:=by decide +kernel
+@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr6,fr3,fr4,fr5,fr7,fr8,fr9],[1,1,6,(-6),6,2,4]⟩]
+private theorem frk2:FQ.allOk 12 frc2=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 set_option Elab.async false
 section
@@ -233,7 +252,7 @@ theorem cutProduct37 (p:Rows) (bs:0  ≤  b∧b  ≤  i)
     omega
    clear * - small lo q extra hi ha bs kd
    by_cases aa:a=0<;>by_cases it:i=0<;>omega
- linarith only[P]
+ exact Int.not_lt.mp fun ζ=>FQ.f8 frk0 0 ⟨ζ,P,trivial⟩
 end
 section
 set_option maxHeartbeats 2500000
@@ -440,7 +459,7 @@ theorem rowQuotient (p:Rows) (bs:0≤ b∧b≤ i)
       omega
      ·omega
     suffices bound:0≤6*k-8*Z+a+4*d+y+19*i by
-     linarith only[sharp,bound,ho]
+     exact Int.not_lt.mp fun ζ=>FQ.f11 frk1 0 ⟨ζ,sharp,bound,ho,trivial⟩
     by_cases heavy:θ-m<(m+1)/2
     ·obtain ⟨pp,f⟩:=hard heavy
      clear * - pp f ke ho fee hθ ha hi hy kk zy
@@ -551,7 +570,7 @@ theorem cutQuotient37 (p:Rows) (bs:0≤b∧b ≤ i)
       omega
      ·omega
     suffices bound:0≤6*k-8*Z+a+4*d+y+19*i by
-     linarith only[sharp,bound,ho,rel,bs.1,bs.2]
+     exact Int.not_lt.mp fun ζ=>FQ.f12 frk2 0 ⟨ζ,sharp,bound,ho,rel,bs.1,bs.2,trivial⟩
     by_cases heavy:θ-m<(m+1)/2
     ·obtain ⟨pp,f⟩:=hard heavy
      clear * - pp f ke ho fee hθ ha hi hy kk zy

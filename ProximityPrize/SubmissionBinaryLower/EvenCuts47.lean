@@ -62,7 +62,7 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
   F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost
 abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
  (yDegree x ≤ 31000 ∧ EvenRow47 10012 (-1416) 10616 4703 4108 2665 5298 760 1797 x z
-    (2986*((2097152+67*yDegree x)/192))) ∨
+    (2986*((2097152+133*yDegree x)/320))) ∨
  (31000 ≤ yDegree x ∧ EvenRow47 10012 (-2040) 11065 4823 4468 7857 5177 359 1075 x z 0)
 theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)):
@@ -199,171 +199,6 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
  push_cast
  linarith only[qRow,paid]
 end
-section
-private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n) (hx:kind.threeCredit=1):
-  n.finalSource=(if 0< n.secondNumerator then 1 else 0):=by
- apply pr.originY1
- cases kind<;>simp[TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n) (hg:n.secondNumerator=0) (he:n.finalSource=1):
-  n.secondNumerator-n.firstDirection≤2*n.terminalDenominator+n.finalSource:=by
- obtain ⟨wf,hr,src,hw,_,_⟩:=wall1_caseA_bounds pr hg
- have hi:kind.lowAllowance=0:=by
-  have hh:kind.lowAllowance=0∨kind.lowAllowance=1:=by cases kind<;>decide
-  rcases hh with h|h
-  ·exact h
-  exact (by have:=src h;omega)
- rw[hi,add_zero] at hw
- exact hw
-theorem evenReal48 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b c P:ℤ}
-  (pr:TerminalPointRows kind n)
-  (s:AstraLog6430.Site kind.lowAllowance b kind.threeCredit n.determinantRoot
-   (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection))
-  (p0:P=8∨16≤ P)
-  (hg:P∣n.secondNumerator)
-  (hc:c=n.secondNumerator-P*((n.secondNumerator/P)%2))
-  (hp:P∣2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
-   (n.secondNumerator-n.firstDirection))):
-  AstraLog6430.EvenReal48 P kind.lowAllowance b kind.threeCredit n.determinantRoot
-   (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection)
-   n.leading n.secondNumerator c:=by
- have atzero:=wall1_caseA_bounds pr
- obtain ⟨_,_,_,_,_,_,_,_,_,src⟩:=wall1_basic pr
- refine ⟨evenSite pr s p0 hg hc hp,pr.second_numerator_nonneg,fun h=> (atzero h).2.2.1,fun h=> (atzero h).2.2.2.2.1,?_,zero_gap43 pr,?_⟩
- ·intro h hv
-  have e0:=threeSource pr hv
-  rw[h] at e0
-  exact ⟨by simpa using e0,(atzero h).2.2.2.2.2 hv⟩
- intro h
- by_cases hv:kind.threeCredit=1
- ·have hs:=threeSource pr hv
-  rw[ite_eq_left h] at hs
-  have ii:=s.iv
-  clear * - ii hs;omega
- have h1:=s.vn
- have h2:=s.en
- have h3:=s.iv
- have h4:=s.ii
- have h5:=src h
- clear * - h1 h2 h3 h4 h5 hv;omega
-end
-section
-open AstraLog6430
-section
-theorem tEven49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {bc c P d B m:ℤ}
-  (pr:TerminalPointRows kind n)
-  (raw:TPoint47 d kind n B m)
-  (bcz:kind=.zero→bc=0)
-  (st:EvenReal48 P kind.lowAllowance bc kind.threeCredit n.determinantRoot
-   (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection)
-   n.leading n.secondNumerator c)
-  (hP:16≤ P) (hc:c=n.secondNumerator-P*((n.secondNumerator/P)%2)):
-  EvenReal48 P kind.lowAllowance bc kind.threeCredit (n.determinantRoot-2*d)
-   (2*n.terminalDenominator+n.finalSource-3*d+d%2) n.finalSource (n.secondNumerator-n.firstDirection-d+d%2)
-   (n.leading-4*d+2*(d%2)) n.secondNumerator c:=by
- let G:=n.secondNumerator
- let w:=n.secondNumerator-n.firstDirection-d+d%2
- let r:=2*n.terminalDenominator+n.finalSource-3*d+d%2
- let kd:=n.determinantRoot-2*d
- let a:=n.leading-4*d+2*(d%2)
- let δ:=kind.lowAllowance
- have sh:=raw.normalize pr
- have vn:=raw.three
- have i0:0≤δ:=st.ii
- have bp:=sh.basic st.gnon
- refine ⟨⟨⟨st.ii,st.bi,st.bn,st.vn,st.iv,st.en,st.eu,sh.parity,bp.1,bp.2.1,raw.so pr bc st.bi bcz⟩,
-  sh.lead,fun h=> by omega,st.cn,?_,st.gdiv,?_⟩,st.gnon,st.zsrc,fun z=>(sh.atZero z).2.2,fun _ h=> by omega,
-  fun z hz=>((sh.atZero z).2.1 hz).le,st.gsrc⟩
- ·change P∣2*(kd-r+w)
-  rw[show kd-r+w=n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection) by unfold kd r w;ring]
-  exact st.gap
- by_cases hw:w≤ r+δ
- ·exact Or.inl hw
- have gn:0< G:=by
-  have ne:G≠0:=fun z=>hw (sh.atZero z).1
-  exact lt_of_le_of_ne st.gnon (Ne.symm ne)
- have he:n.crossPolynomial< G:=by
-  by_contra! h
-  exact hw ((sh.atFar gn h).2.trans (le_add_of_nonneg_right i0))
- have ge:16≤ G:=by
-  obtain ⟨q,hq⟩:=st.gdiv
-  change G=P*q at hq
-  have qp:0< q:=by by_contra! h;nlinarith only[h,hq,hP,gn]
-  exact hP.trans (by nlinarith only[hq,hP,show 1≤ q from qp])
- have hf:a+2*G-w-r≤0:=by
-  by_contra! h
-  have eq:kd=r-w:=by
-   have t:=sh.triP
-   have u:=sh.triK
-   have b:=(sh.cross gn).1 he
-   have g:=sh.pay
-   change r=_ at g
-   change min kd (_-w)≤ a+2*G-2*w at t
-   change min (a+2*G-2*w) (_-w)≤ kd at u
-   have y:=sh.triS
-   change min kd (a+2*G-2*w)≤_-w at y
-   clear * - h t u b g y
-   omega
-  have:=sh.atNear gn he eq
-  change 3*w≤2*r+3*δ at this
-  have br:0≤ r:=bp.1
-  omega
- obtain ⟨we,wu,wp⟩:=sh.atMain ge he hf (by change r< w;omega)
- right
- refine ⟨we,by rw[vn,mul_zero,sub_zero];exact wu,wp,?_⟩
- obtain ⟨_,hg,hc⟩:=charge_properties P _ c hP st.gnon st.gdiv hc
- rcases hg with h|h|h
- ·exact False.elim (by change G=0 at h;omega)
- ·exact Or.inl h
- exact Or.inr ⟨h,(hc h).1⟩
-end
-section
-theorem sweep49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  {bc c P db dt A0 A1 V D0 U F W AA C0 JT Q ρ lev52:ℤ}
-  (pr:TerminalPointRows kind n)
-  (raw:MoveAt48 db dt kind n)
-  (bcz:kind=.zero→bc=0)
-  (st:EvenReal48 P kind.lowAllowance bc kind.threeCredit n.determinantRoot
-   (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection)
-   n.leading n.secondNumerator c)
-  (hP:16≤ P) (hc:c=n.secondNumerator-P*((n.secondNumerator/P)%2))
-  (hC:0≤ C0) (hAA:0≤ AA) (hW:U≤ W)
-  (hQ:0≤ Q) (nn:0≤ρ)
-  (rb:8*(n.determinantRoot-2*db-dt)-4*(n.secondNumerator-n.firstDirection+db)+n.leading-34-31*kind.lowAllowance≤ρ)
-  (mid:MidTicket52 kind n db dt (ρ+8*dt)) (hZ:0≤lev52)
-  (pay:∀ {i b v k t y w a G c bck τ:ℤ},
-    EvenReal48 P i b v k t y w a G c→0≤ bck→8*k-4*w-34-31*i≤ bck →
-     0≤τ → MidBill52 i k t w a y G (bck+8*τ) →
-     V*v-A0*i+A1*b≤D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)+Q*(bck+lev52*τ)):
-  2*(V*kind.threeCredit-A0*kind.lowAllowance+A1*bc)+
-   2*(2*D0+U+W)*db+(2*D0+3*U-W)*dt ≤
-  2*(D0*n.determinantRoot+U*(2*n.terminalDenominator+n.finalSource)-
-   W*(n.secondNumerator-n.firstDirection)-F*n.finalSource+AA*(n.leading-n.leading%2)+
-   C0*c+JT*(if 0< n.secondNumerator then n.finalSource else 0)+Q*(ρ+lev52*dt)):=by
- rcases raw with ⟨rfl,rfl⟩|⟨rfl,h⟩|⟨rfl,d,B,m,rfl,h⟩
- ·have ms:=mid 0 n.effectivePole rfl (by decide) (by
-   simpa only [mul_zero,Int.zero_emod,sub_zero,add_zero] using plainShape52 pr)
-  simp only[mul_zero,Int.zero_emod,sub_zero,add_zero] at ms
-  simpa only [mul_zero,add_zero] using mul_le_mul_of_nonneg_left
-   (pay (τ:=0) st nn (by have:=st.an;omega) le_rfl (by simpa only [mul_zero,add_zero] using ms)) (show (0:ℤ)≤2 by decide)
- ·obtain ⟨kd,r,w,e⟩:=h.paid pr
-  have z:bc=0:=by have:=st.bi;have:=st.bn;have:=h.low;omega
-  have aa:=mul_nonneg hAA (show 0≤ n.leading-n.leading%2 by have:=st.an;omega)
-  have cc:=mul_nonneg hC st.cn
-  have ww:=mul_nonneg (sub_nonneg.mpr hW) st.an
-  rw[h.low,h.three,z,ite_eq_right (not_lt.mpr h.noG.le)]
-  have nonneg:=mul_nonneg hQ (add_nonneg nn (mul_nonneg hZ st.an))
-  linarith only[nonneg,aa,cc,ww,congrArg (D0*·) kd,congrArg (U*·) r,congrArg (W*·) w,
-   congrArg (F*·) e]
- have z:=pay (τ:=2*d) (tEven49 pr h bcz st hP hc) nn (by have:=h.a;omega)
-  (by have:=h.pos;omega) (mid d _ rfl rfl (h.normalize pr))
- have ss:=mul_nonneg (sub_nonneg.mpr hW) (show 0≤ d%2 by omega)
- have aa:=mul_le_mul_of_nonneg_left (show n.leading-4*d+2*(d%2)-(n.leading-4*d+2*(d%2))%2≤ n.leading-n.leading%2 by
-  have:=h.pos;omega) hAA
- linarith only[z,ss,aa]
-end
-end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open BetaKernel.Table B6430Wall1R
@@ -371,8 +206,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤312014000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤314300000+1145*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤312578000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤315000000+1145*x 6)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
  have disj:=cut_disjunction row
@@ -402,7 +237,13 @@ theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   push Not at fail
   obtain ⟨objD,objL,objE⟩:=fail
   rcases disj with cc | ⟨c,p,bb⟩
-  ·unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row;rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩ <;>linarith
+  ·unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
+   rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩
+   ·linarith only[n0,p8,p9,p10,p11,p13,p15,p16,odd,riii,le,mass,objE,cc,hy,hrow]
+   ·linarith only[short39,n0,n1,p8,p9,p10,p11,p13,p15,p16,odd,objD,objE,cc,hy,hrow]
   ·unfold terminalSmall.Predicate33 at c
    unfold terminalSmall.Predicate35 at p
-   unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row;rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩ <;>linarith
+   unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
+   rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩
+   ·linarith only[n0,p9,p11,p12,p16,p17,odd,riii,le,mass,objE,c,p,bb,hy,hrow]
+   ·linarith only[short39,n0,n1,p9,p11,p12,p16,p17,odd,objD,objE,c,p,bb,hy,hrow]

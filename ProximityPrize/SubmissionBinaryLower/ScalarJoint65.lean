@@ -109,11 +109,11 @@ set_option maxRecDepth 8000
 
 private def band65 (cheap : Bool) (z s m : ℤ) : Prop :=
  if cheap then s = 330 ∧ m = 725000
- else 430000-z ≤ 1000*s ∧
-      548313628000000 + 2987000000*z < 1100000000*(m-s+1)
+ else ((if z≤7707 then 440000 else 430000):ℤ)-z ≤ 1000*s ∧
+      549137628000000 + 2987000000*z < 1100000000*(m-s+1)
 
 private def chain65 (cheap : Bool) (lo : ℤ) : Prop :=
- ∀ z : ℤ, lo ≤ z → z ≤ 72000 →
+ ∀ z : ℤ, lo ≤ z → z ≤ 75146 →
  ∃ (N : ℕ), 2097152 ≤ (N:ℤ)+z ∧ ∃ (s d m e : ℤ) (x y p : ℝ),
    m ≤ 725000 ∧ s ≤ 516 ∧ 2*d+z ≤ 871000 ∧
    10000*s ≤ e+7*z ∧ band65 cheap z s m ∧
@@ -158,7 +158,7 @@ private def check65 (cheap : Bool) (N : ℕ) (lo hi s d m e x y p : ℤ) : Prop 
  2097152≤(N:ℤ)+lo ∧ m≤725000 ∧ s≤516 ∧ 2*d+hi≤871000 ∧
  10000*s≤e+7*lo ∧
  (if cheap then s=330 ∧ m=725000 else
-   430000-lo≤1000*s ∧ 548313628000000+2987000000*hi<1100000000*(m-s+1)) ∧
+   ((if lo≤7707 then 440000 else 430000):ℤ)-lo≤1000*s ∧ 549137628000000+2987000000*hi<1100000000*(m-s+1)) ∧
  ScalarCheck66 N d m e x y p
 private theorem step65 {cheap : Bool} {lo : ℤ} (N : ℕ) (hi s d m e x y p : ℤ)
   (v : check65 cheap N lo hi s d m e x y p)
@@ -170,65 +170,77 @@ private theorem step65 {cheap : Bool} {lo : ℤ} (N : ℕ) (hi s d m e x y p : �
  refine ⟨N,by omega,s,d,m,e,x,y,p,u1,u2,by omega,by omega,?_,scalarCheck66 N d m e x y p lv⟩
  · unfold band65
    split_ifs at bd ⊢ <;> omega
-private theorem end65 {cheap : Bool} : chain65 cheap 72001 := by
+private theorem end65 {cheap : Bool} : chain65 cheap 75147 := by
  intro z a b
  omega
 
 private theorem lowChain65 : chain65 true 0 := by
  refine step65 2097152 23884 330 423558 725000 3300000 2411 539453 256635 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  refine step65 2073267 57738 330 406631 725000 3132805 2708 609631 239258 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2039413 72000 330 399500 725000 2895827 8007 2085584 234773 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2039413 75146 330 397927 725000 2895827 7166 1843704 232928 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  exact end65
 
 private theorem highChain65 : chain65 false 0 := by
- refine step65 2097152 7707 430 431646 519824 4300000 795 75414 266530 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2089444 13508 423 428746 535570 4176044 850 91093 263930 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2083643 18198 417 426401 548299 4075437 901 105654 261778 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2078953 22096 412 424452 558879 3992607 950 119537 259976 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2075055 25319 408 422840 567627 3925321 995 132246 258489 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2071832 27892 405 421554 574611 3872760 1034 143235 257319 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2069259 29800 403 420600 579790 3834749 1064 151716 256474 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2067351 31470 401 419765 584323 3801393 1092 159606 255693 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2065681 33068 399 418966 588660 3769703 1120 167492 254926 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2064083 34659 397 418170 592978 3738517 1149 175656 254155 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2062492 35790 396 417605 596049 3717380 1171 181799 253664 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2061361 36742 395 417129 598633 3699463 1189 186879 253225 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2060409 37628 394 416686 601038 3682799 1207 191912 252804 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2059523 38494 393 416253 603388 3666597 1225 196945 252388 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2058657 39361 392 415819 605741 3650535 1243 201993 251968 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2057790 40236 391 415382 608116 3634466 1261 207068 251544 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2056915 41122 390 414939 610521 3618341 1281 212636 251115 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2056029 42023 389 414488 612967 3602139 1301 218235 250677 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2055128 42940 388 414030 615456 3585832 1322 224104 250233 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2054211 43349 388 413825 616567 3579413 1331 226629 250097 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2053802 44060 387 413470 618496 3566550 1348 231369 249718 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2053091 44914 386 413043 620814 3551573 1369 237209 249289 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2052237 45302 386 412849 621868 3545595 1378 239733 249158 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2051849 46021 385 412489 623819 3532879 1396 244746 248771 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2051130 46900 384 412050 626205 3517846 1419 251120 248329 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2050251 47310 384 411845 627319 3511693 1429 253919 248188 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2049841 48059 383 411470 629351 3498823 1449 259465 247786 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2049092 48977 382 411011 631843 3483580 1473 266154 247324 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2048174 49417 382 410791 633038 3477154 1485 269476 247170 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2047734 50201 381 410399 635166 3464074 1507 275570 246751 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2046950 51164 380 409918 637780 3448586 1534 283060 246267 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2045987 52229 379 409385 640671 3431845 1565 291634 245743 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2044922 53361 378 408819 643744 3414390 1598 300785 245191 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2043790 54547 377 408226 646963 3396466 1634 310735 244616 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2042604 55781 376 407609 650313 3378164 1673 321487 244019 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2041370 57064 375 406968 653796 3359526 1714 332801 243399 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2040087 59051 373 405974 659190 3330545 1782 351467 242364 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2038100 61498 371 404751 665832 3296636 1869 375330 241141 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2035653 64312 369 403344 673472 3259507 1974 404078 239755 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2032839 68236 366 401382 684124 3209809 2134 447647 237757 (by unfold check65 ScalarCheck66;decide +kernel) ?_
- refine step65 2028915 72000 362 399500 694341 3142341 2454 535652 235988 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2097152 3262 440 433869 508513 4400000 760 65281 269282 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2093889 5762 437 432619 515299 4347159 780 70995 268150 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2091389 7539 435 431730 520122 4309659 795 75282 267368 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2089612 9043 433 430978 524204 4277220 808 79029 266664 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2088108 14669 421 428165 539470 4146692 864 95134 263384 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2082482 18878 416 426061 550894 4057310 912 108769 261506 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2078273 22175 412 424412 559843 3987847 954 120669 260012 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2074976 25173 408 422913 567980 3924768 996 132547 258588 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2071978 27660 405 421670 574730 3873782 1034 143244 257443 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2069491 29534 403 420733 579817 3836373 1063 151471 256608 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2067617 31190 401 419905 584312 3803255 1091 159348 255830 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2065961 32782 399 419109 588633 3771663 1119 167227 255066 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2064369 33896 398 418552 591657 3750519 1139 172856 254584 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2063255 34826 397 418087 594181 3732721 1157 177877 254156 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2062325 35688 396 417656 596521 3716211 1173 182397 253747 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2061463 36529 395 417235 598803 3700177 1190 187140 253341 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2060622 37368 394 416816 601081 3684290 1206 191672 252936 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2059783 38214 393 416393 603377 3668417 1224 196683 252526 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2058937 39071 392 415964 605703 3652495 1242 201723 252109 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2058080 39941 391 415529 608064 3636496 1260 206793 251687 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2057210 40316 391 415342 609083 3630406 1268 209029 251567 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2056835 40988 390 415006 610907 3617781 1283 213222 251206 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2056163 41282 390 414859 611705 3613077 1289 214917 251110 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2055869 41926 389 414537 613453 3601019 1304 219094 250756 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2055225 42210 389 414395 614224 3596511 1310 220786 250663 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2054941 42856 388 414072 615977 3584523 1326 225213 250307 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2054295 43144 388 413928 616759 3580001 1332 226915 250211 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2054007 43800 387 413600 618539 3567985 1348 231365 249850 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2053351 44096 387 413452 619343 3563393 1355 233314 249751 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2053055 44763 386 413118 621153 3551321 1371 237791 249383 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2052388 45067 386 412966 621979 3546652 1378 239755 249281 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2052084 45747 385 412626 623824 3534524 1395 244493 248908 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2051404 46061 385 412469 624677 3529764 1403 246709 248801 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2051090 46754 384 412123 626558 3517566 1421 251712 248421 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2050397 47078 384 411961 627438 3512715 1429 253945 248310 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2050073 47786 383 411607 629359 3500447 1448 259213 247923 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2049365 48120 383 411440 630266 3495491 1456 261467 247807 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2049031 48843 382 411078 632228 3483153 1476 267002 247412 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2048308 49189 382 410905 633168 3478092 1485 269513 247291 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2047962 49928 381 410536 635174 3465670 1506 275321 246888 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2047223 50288 381 410356 636151 3460497 1515 277852 246761 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2046863 51045 380 409977 638206 3447977 1537 283933 246349 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2046106 52008 379 409496 640820 3432678 1565 291685 245862 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2045143 53090 378 408955 643757 3415937 1597 300540 245328 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2044061 54248 377 408376 646901 3398363 1632 310223 244763 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2042903 55467 376 407766 650210 3380257 1671 320956 244171 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2041684 56740 375 407130 653665 3361724 1711 332020 243555 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2040411 58066 374 406467 657265 3342813 1755 344135 242914 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2039085 60114 372 405443 662824 3313531 1827 363883 241849 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2037037 62646 370 404177 669698 3279195 1919 389107 240583 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2034505 65572 368 402714 677641 3241471 2033 420240 239141 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2031579 69660 365 400670 688739 3190989 2205 467018 237061 (by unfold check65 ScalarCheck66;decide +kernel) ?_
+ refine step65 2027491 75146 361 397927 703632 3122373 2507 548972 234298 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  exact end65
 
 private theorem failedRate65 {D : KerD45Data} {loss : ℕ}
-    (hl : loss ≤ 1441)
+    (hl : loss ≤ 1521)
     (failed : ¬Graph47.Ledger.rate D 1 1 1 0 loss 330 0) :
     1100000000*((H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*loss)-4006697) <
-    548313628000000 + 2987000000*((D.n0:ℤ)+D.n1+D.n3) := by
+    549137628000000 + 2987000000*((D.n0:ℤ)+D.n1+D.n3) := by
  have hx : HeightSlack47 D 0=0 := by unfold HeightSlack47; omega
  unfold Graph47.Ledger.rate at failed
  simp only [hx,natDegree_one] at failed
@@ -238,7 +250,7 @@ private theorem failedRate65 {D : KerD45Data} {loss : ℕ}
  omega
 
 private theorem jointBranch65 {D : KerD45Data} {loss : ℕ}
-    (ex : D.n0+D.n1+D.n3 ≤ 72000) (cheap : Bool)
+    (ex : D.n0+D.n1+D.n3 ≤ 75146) (cheap : Bool)
     (rate : ∀ s m : ℤ, band65 cheap ((D.n0:ℤ)+D.n1+D.n3) s m →
      (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*loss)+s ≤ m+2*1479061+1048575 ∧
      Graph47.Ledger.rate D 1 1 1 0 loss s 0) :
@@ -263,9 +275,9 @@ private theorem jointBranch65 {D : KerD45Data} {loss : ℕ}
 
 /-- The rate implication is needed only when the direct test at 330 fails. -/
 theorem jointQuote65 {D : KerD45Data} {loss : ℕ}
-    (hl : loss ≤ 1441) (ex : D.n0+D.n1+D.n3 ≤ 72000)
+    (hl : loss ≤ 1521) (ex : D.n0+D.n1+D.n3 ≤ 75146)
     (diag : H D + 4*(D.n0+D.n1) ≤ 4720000)
-    (pay : ∀ s : ℤ, 430000-((D.n0:ℤ)+D.n1+D.n3) ≤ 1000*s →
+    (pay : ∀ s : ℤ, ((if ((D.n0:ℤ)+D.n1+D.n3)≤7707 then 440000 else 430000):ℤ)-((D.n0:ℤ)+D.n1+D.n3) ≤ 1000*s →
      Graph47.Ledger.rate D 1 1 1 0 loss s 0) :
     ∃ s : ℤ, Graph47.Ledger.quote66 D (2*loss) s 6599999999992749 ∧
       Graph47.Ledger.rate D 1 1 1 0 loss s 0 := by

@@ -1,5 +1,19 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalResultantOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSourceOrders6407
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.add (.v 1) (.sub (.v 2) (.v 3))) (.v 0)
+private noncomputable def fr1:FQ.R:=.eq (.v 0) (.sub (.add (.v 1) (.v 2)) (.v 3))
+private noncomputable def fr2:FQ.R:=.lt (.v 0) (.add (.v 1) (.sub (.v 2) (.v 3)))
+private noncomputable def fr3:FQ.R:=.lt (.add (.v 3) (.mul 4 (.sub (.v 0) (.v 1)))) (.v 2)
+private noncomputable def fr4:FQ.R:=.eq (.v 4) (.add (.add (.add (.v 5) (.mul 3 (.v 6))) (.v 3)) (.mul 4 (.sub (.v 0) (.v 1))))
+private noncomputable def fr5:FQ.R:=.eq (.v 4) (.add (.add (.v 5) (.mul 3 (.v 6))) (.v 2))
+private noncomputable def fr6:FQ.R:=.lt (.v 2) (.add (.v 3) (.mul 4 (.sub (.v 0) (.v 1))))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1],[1,1]⟩,⟨[fr2,fr1],[1,(-1)]⟩]
+private theorem frk0:FQ.allOk 4 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr3,fr4,fr5],[1,1,(-1)]⟩,⟨[fr6,fr4,fr5],[1,(-1),1]⟩]
+private theorem frk1:FQ.allOk 7 frc1=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 
 set_option Elab.async false
@@ -249,7 +263,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
@@ -300,7 +314,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
  have sourceU:=(data.source_orders x)
  have phiC:n.firstCompanion=n.crossPolynomial+(n.firstDirection-n.secondNumerator):=by
   change n.firstCompanion=n.crossPolynomial+n.firstDirection-n.secondNumerator at fwEq'
-  linarith only[fwEq']
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f4 ProximityPrize.SubmissionBinaryLower.frk0 0 ⟨ζ,fwEq',trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f4 ProximityPrize.SubmissionBinaryLower.frk0 1 ⟨ζ,fwEq',trivial⟩)
  have rBound:=data.resultant_order p2 q2 r2 x
  have ordRes:ord x (ext (planeMap D.ResY))=11*kind.isNode+n.leading+n.finalSource+
    4*n.resultantDirection:=by
@@ -324,7 +338,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   rw[ord_mul x (mul_ne_zero an (pow_ne_zero 3 mn)) Wn,ord_mul x an (pow_ne_zero 3 mn),
    ord_pow x mn,me'] at wh
   change ord x H=n.leading+3*kind.isNode+ord x W at wh
-  linarith only[hSlope',wh]
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f7 ProximityPrize.SubmissionBinaryLower.frk1 0 ⟨ζ,hSlope',wh,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f7 ProximityPrize.SubmissionBinaryLower.frk1 1 ⟨ζ,hSlope',wh,trivial⟩)
  let piLimit:=max (n.leading+3*kind.lowAllowance)
   (max (4*n.effectivePole+4*kind.lowAllowance-kind.isNode)
    (2*n.effectivePole+n.leading+2*kind.lowAllowance-n.middle))
@@ -635,9 +649,9 @@ theorem bound (x:F) {a b c V P p q:W} (an:a≠0) (bn:b≠0) (qn:q≠0)
  (eq:(V+P)*∂ (a*P^4+b*P^2+c)=(a*P^4+b*P^2+c)*∂ (V+P))
  (hn:a*P^4+b*P^2+c≠0) (vn:a*V^4+b*V^2+c≠0)
  (dn:∂ (b*(V+p/q))≠0) (O:ℤ)
- (hv:ord x (a*V^4+b*V^2+c)≤O) (ds:ord x (∂ (b*(V+p/q)))<O)
- (rb:4*ord x q-2*ord x a+ord x (a*V^4+b*V^2+c)-ord x b≤2*O+1)
- (ra:8*ord x q-5*ord x a+ord x (a*V^4+b*V^2+c)≤4*O+3):
+ (hv:ord x (a*V^4+b*V^2+c)≤O∨ord x (a*V^4+b*V^2+c)+ord x b≤2*O) (ds:ord x (∂ (b*(V+p/q)))<O)
+ (rb:4*ord x q-2*ord x a+ord x (a*V^4+b*V^2+c)-ord x b+4*ord x (∂ (b*(V+p/q)))+3≤6*O)
+ (ra:8*ord x q-5*ord x a+ord x (a*V^4+b*V^2+c)+8*ord x (∂ (b*(V+p/q)))+5≤12*O):
  ord x (a*P^4+b*P^2+c)≤O∨ord x (a*P^4+b*P^2+c)+ord x b≤2*O ∨
  (∂ (b*(V+P))≠0∧ord x (∂ (b*(V+P)))<O):=by
  by_cases low:ord x (a*P^4+b*P^2+c)≤O
@@ -653,16 +667,23 @@ theorem bound (x:F) {a b c V P p q:W} (an:a≠0) (bn:b≠0) (qn:q≠0)
   by_cases z:∂ (b*U)=0
   ·exact .inl z
   exact .inr (le_of_not_gt fun t=>bad ⟨z,t⟩)
- obtain ⟨un,up⟩:=capU x an bn hn vn (hplus a b c P V) (hv.trans_lt (lt_of_not_ge low))
+ obtain ⟨un,up⟩:=capU x an bn hn vn (hplus a b c P V) (by clear * - hv low med;omega)
  have qu:=mul_ne_zero (pow_ne_zero 2 qn) un
- have la:a*∂ (b*U)=0∨ord x (q^2*U)≤ord x (a*∂ (b*U)):=by
+ let d:ℤ:=ord x (∂ (b*(V+p/q)))
+ have ds' : d<O:=ds
+ have la:a*∂ (b*U)=0∨ord x a+O≤ord x (a*∂ (b*U)):=by
   by_cases z:∂ (b*U)=0
   ·exact .inl (by rw[z,mul_zero])
-  have lo:=dl.resolve_left z
   right
-  rw[ord_mul x an z,ord_mul x (pow_ne_zero 2 qn) un,ord_pow x qn]
+  rw[ord_mul x an z]
+  have lo:=dl.resolve_left z
+  clear * - lo
+  omega
+ have uq:2*(d+1)+ord x (q^2*U)≤3*O+ord x a:=by
+  rw[ord_mul x (pow_ne_zero 2 qn) un,ord_pow x qn]
   norm_num only [Nat.cast_ofNat]
-  dsimp only[U] at lo ⊢
+  unfold d
+  clear * - up rb ra
   omega
  have nz:∂ phiZ≠0:=by
   intro t
@@ -675,14 +696,20 @@ theorem bound (x:F) {a b c V P p q:W} (an:a≠0) (bn:b≠0) (qn:q≠0)
   rw[z,mul_zero] at id
   exact mul_ne_zero (pow_ne_zero 2 zn) qu id
  have add:=general_ord_add_lower x rn (.inr le_rfl) la
- rw[min_self] at add
  have r:=congrArg (ord x) id
  rw[ord_mul x (pow_ne_zero 2 zn) qu,ord_pow x zn,ord_mul x (mul_ne_zero hn bn) rn,ord_mul x hn bn] at r
  norm_num only [Nat.cast_ofNat] at r
- dsimp only[U] at r add
- have lg:O+1≤ord x phiZ:=by omega
- have zlo:=rational_derivative_lower_of_bound x zn nz (O+1) lg
- rw[qsum b V P] at dn ds
- have l:=general_ord_add_lower x dn dl (.inr (show O≤ord x (∂ phiZ) by omega))
- rw[min_self] at l
- exact not_le.mpr ds l
+ have lg:d+2≤ord x phiZ:=by
+  change ¬ord x h+ord x b≤2*O at med
+  simp only [h,U,d,min_def] at med uq r add ds' ⊢
+  clear * - med uq r add ds'
+  split_ifs at add <;> omega
+ have zlo:=rational_derivative_lower_of_bound x zn nz (d+2) lg
+ have hi:d+1≤ord x (∂ phiZ):=by omega
+ have du:∂ (b*U)=0∨d+1≤ord x (∂ (b*U)):=by
+  exact dl.imp_right fun hh=>by omega
+ have deq:ord x (∂ (b*(V+p/q)))=d:=rfl
+ rw[qsum b V P] at dn deq
+ have l:=general_ord_add_lower x dn du (.inr hi)
+ rw[deq,min_self] at l
+ omega

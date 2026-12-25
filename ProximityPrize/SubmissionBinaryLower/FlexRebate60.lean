@@ -52,7 +52,7 @@ variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem rebate60 (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (rx:(μ r).eval x=0):
-  t.excess60 (some x)≤(if t.tier.e=13 then 25 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*ordK(x,r):=by
+  t.excess60 (some x)≤(if t.tier.e=13 then 25 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then (-15:ℝ) else 3)*ordK(x,T)-(if t.tier.e=13 then 4459/100 else if t.tier.e=14 then 121851/2000 else 40)*ordK(x,r):=by
   have off:=t.miss60 sd x rx
   have tx:token D (some x)=0:=by rw[token,off_marks D off]
   let p:=wage t.P t.Q (target D) (marksLow D T)
@@ -102,12 +102,12 @@ theorem rebate60 (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
    rw[tz,Nat.cast_zero,mul_zero,add_zero]
    simp [he] at bound ⊢
    exact bound
-  rw[ite_eq_right he]
+  simp only [if_neg he]
   have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
-   (Nat.cast_nonneg _) te ke fee
-  have e:(if t.tier.e=13 then 1/2 else 16)*(c:ℝ)+19*tord (μ T) (some x)+
-    (if t.tier.e=13 then 2376/100 else 303/25)*ordK(x,U)-(if t.tier.e=13 then 2649/50 else 45)*ordK(x,r)≤
-    (if t.tier.e=13 then 25 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 2649/50 else 40)*ordK(x,r):=by
+   (Nat.cast_nonneg _) (Nat.cast_nonneg _) te ke fee
+  have e:(if t.tier.e=13 then 1/2 else 31/2)*(c:ℝ)+19*tord (μ T) (some x)+
+    (if t.tier.e=13 then 543/25 else 12)*ordK(x,U)-(if t.tier.e=13 then 4459/100 else 44)*ordK(x,r)≤
+    (if t.tier.e=13 then 25 else 55/2)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 4459/100 else 40)*ordK(x,r):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
    have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
    have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _

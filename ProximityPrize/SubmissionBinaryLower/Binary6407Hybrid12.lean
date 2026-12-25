@@ -1,5 +1,49 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64StripOrders41
 import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.v 1) (.v 0)
+private noncomputable def fr1:FQ.R:=.le (.sub (.add (.v 2) (.v 3)) (.v 4)) (.v 1)
+private noncomputable def fr2:FQ.R:=.eq (.sub (.add (.v 2) (.v 3)) (.v 4)) (.add (.add (.v 0) (.v 5)) (.v 6))
+private noncomputable def fr3:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def fr4:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def fr5:FQ.R:=.lt (.sub (.v 1) (.mul 2 (.v 2))) (.k 0)
+private noncomputable def fr6:FQ.R:=.le (.mul 2 (.sub (.v 0) (.v 3))) (.v 1)
+private noncomputable def fr7:FQ.R:=.le (.v 2) (.sub (.v 0) (.v 3))
+private noncomputable def fr8:FQ.R:=.lt (.sub (.v 1) (.mul 2 (.sub (.v 0) (.v 2)))) (.k 0)
+private noncomputable def fr9:FQ.R:=.le (.mul 2 (.sub (.v 0) (.v 2))) (.v 1)
+private noncomputable def fr10:FQ.R:=.lt (.mul 2 (.v 0)) (.k 0)
+private noncomputable def fr11:FQ.R:=.le (.k 2) (.v 0)
+private noncomputable def fr12:FQ.R:=.lt (.sub (.v 0) (.v 1)) (.k 0)
+private noncomputable def fr13:FQ.R:=.le (.v 1) (.v 0)
+private noncomputable def fr14:FQ.R:=.ge (.v 1) (.sub (.v 2) (.v 3))
+private noncomputable def fr15:FQ.R:=.eq (.sub (.v 2) (.v 3)) (.add (.add (.v 0) (.v 4)) (.v 5))
+private noncomputable def fr16:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def fr17:FQ.R:=.lt (.sub (.add (.v 0) (.v 1)) (.v 2)) (.sub (.add (.v 3) (.v 1)) (.v 2))
+private noncomputable def fr18:FQ.R:=.le (.v 3) (.v 0)
+private noncomputable def fr19:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def fr20:FQ.R:=.lt (.add (.sub (.v 1) (.v 4)) (.sub (.v 5) (.v 0))) (.sub (.v 3) (.sub (.v 0) (.v 2)))
+private noncomputable def fr21:FQ.R:=.eq (.v 3) (.add (.sub (.sub (.v 1) (.v 2)) (.v 4)) (.v 5))
+private noncomputable def fr22:FQ.R:=.lt (.sub (.v 3) (.sub (.v 0) (.v 2))) (.add (.sub (.v 1) (.v 4)) (.sub (.v 5) (.v 0)))
+private noncomputable def fr23:FQ.R:=.lt (.v 4) (.sub (.sub (.v 5) (.v 3)) (.v 6))
+private noncomputable def fr24:FQ.R:=.le (.sub (.v 7) (.v 0)) (.v 6)
+private noncomputable def fr25:FQ.R:=.le (.add (.sub (.v 5) (.v 7)) (.sub (.v 0) (.v 1))) (.v 2)
+private noncomputable def fr26:FQ.R:=.eq (.v 4) (.add (.sub (.v 1) (.v 3)) (.v 2))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1,fr2,fr3,fr4],[1,1,(-1),1,1]⟩]
+private theorem frk0:FQ.allOk 7 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr5,fr6,fr7],[1,1,2]⟩,⟨[fr17,fr18],[1,1]⟩]
+private theorem frk1:FQ.allOk 4 frc1=true:=by decide +kernel
+@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr8,fr9],[1,1]⟩]
+private theorem frk2:FQ.allOk 3 frc2=true:=by decide +kernel
+@[reducible] private noncomputable def frc3:List FQ.C:=[⟨[fr10,fr11],[1,2]⟩,⟨[fr10,fr19],[1,2]⟩]
+private theorem frk3:FQ.allOk 1 frc3=true:=by decide +kernel
+@[reducible] private noncomputable def frc4:List FQ.C:=[⟨[fr12,fr13],[1,1]⟩,⟨[fr12,fr0],[1,1]⟩]
+private theorem frk4:FQ.allOk 2 frc4=true:=by decide +kernel
+@[reducible] private noncomputable def frc5:List FQ.C:=[⟨[fr0,fr14,fr15,fr16,fr3],[1,1,(-1),1,1]⟩,⟨[fr20,fr21],[1,1]⟩,⟨[fr22,fr21],[1,(-1)]⟩]
+private theorem frk5:FQ.allOk 6 frc5=true:=by decide +kernel
+@[reducible] private noncomputable def frc6:List FQ.C:=[⟨[fr23,fr24,fr25,fr26],[1,1,1,(-1)]⟩]
+private theorem frk6:FQ.allOk 8 frc6=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 
 set_option Elab.async false
@@ -11,7 +55,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -173,7 +217,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -265,7 +309,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -486,7 +530,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -677,7 +721,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -812,7 +856,7 @@ theorem mass_lower_frob_brkb (h w Nz Δ Δ_prof pow2 P₀ M₀ N_eff : ℕ) (μ 
             2 * (h : ℤ) * ((Nz : ℤ) - ((A : ℤ) - wY)) := by
           have hP0 : (P₀ : ℤ) = (A : ℤ) - wY - M₀ := by linarith
           rw [hP0]; ring
-         linarith only [hmass0, hid, hEA, h2h]
+         exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f7 ProximityPrize.SubmissionBinaryLower.frk0 0 ⟨ζ,hmass0,hid,hEA,h2h,trivial⟩
         have hM_nn : (0 : ℤ) ≤ (M₀ : ℤ) * h ^ 2 := by positivity
         have h2 : (M₀ : ℤ) * h ^ 2 * Nz ≤ (N_eff : ℤ) * P64C7Aggregate.mass h μ Aset := by
          nlinarith only [h1, hNz_le, hM_nn, hNeff_nn]
@@ -821,9 +865,9 @@ theorem mass_lower_frob_brkb (h w Nz Δ Δ_prof pow2 P₀ M₀ N_eff : ℕ) (μ 
         have hu_nn : 0 ≤ u := by dsimp [u]; linarith
         have hu_le : u ≤ (A : ℤ) - wY := by dsimp [u]; linarith [Nat.cast_nonneg (α := ℤ) Nz]
         have ht1 : 0 ≤ (Δ : ℤ) * ((M₀ : ℤ) * h - 2 * u) :=
-         mul_nonneg (Nat.cast_nonneg Δ) (by linarith only [hMhAZ, hu_le])
+         mul_nonneg (Nat.cast_nonneg Δ) (by exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f4 ProximityPrize.SubmissionBinaryLower.frk1 0 ⟨ζ,hMhAZ,hu_le,trivial⟩)
         have ht2 : 0 ≤ u * ((M₀ : ℤ) * h - 2 * ((A : ℤ) - wY)) :=
-         mul_nonneg hu_nn (by linarith only [hMhAZ])
+         mul_nonneg hu_nn (by exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f3 ProximityPrize.SubmissionBinaryLower.frk2 0 ⟨ζ,hMhAZ,trivial⟩)
         have hEA : 0 ≤ (N_eff : ℤ) * (((h : ℤ) ^ 2 - 2 * h) * ((Aset.card : ℤ) - A)) :=
          mul_nonneg hNeff_nn (mul_nonneg hh2_nn hE_nn)
         have hid : (N_eff : ℤ) * (((h : ℤ) ^ 2 - 2 * h) * ((Aset.card : ℤ) - wY) + 2 * h * Nz - P₀ * h ^ 2) -
@@ -839,7 +883,7 @@ theorem mass_lower_frob_brkb (h w Nz Δ Δ_prof pow2 P₀ M₀ N_eff : ℕ) (μ 
     · have hEA : 0 ≤ (pow2 : ℤ) * (((h : ℤ) ^ 2 - 2 * h) * ((Aset.card : ℤ) - A)) :=
        mul_nonneg hpow2_pos.le (mul_nonneg hh2_nn hE_nn)
       have h2h : 0 ≤ 2 * (h : ℤ) * ((pow2 : ℤ) * ((Nz : ℤ) - ((A : ℤ) - wY)) - (Δ_prof : ℤ)) :=
-       mul_nonneg (by linarith only [hh2Z]) (by linarith only [hlow])
+       mul_nonneg (by exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f1 ProximityPrize.SubmissionBinaryLower.frk3 0 ⟨ζ,hh2Z,trivial⟩) (by exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f2 ProximityPrize.SubmissionBinaryLower.frk4 0 ⟨ζ,hlow,trivial⟩)
       have hid : (pow2 : ℤ) * (((h : ℤ) ^ 2 - 2 * h) * ((Aset.card : ℤ) - wY) + 2 * h * Nz - P₀ * h ^ 2) -
         2 * (Δ_prof : ℤ) * h =
         (pow2 : ℤ) * ((M₀ : ℤ) * h ^ 2) +
@@ -848,7 +892,7 @@ theorem mass_lower_frob_brkb (h w Nz Δ Δ_prof pow2 P₀ M₀ N_eff : ℕ) (μ 
        have hP0 : (P₀ : ℤ) = (A : ℤ) - wY - M₀ := by linarith
        rw [hP0]; ring
       have hmass_ge : (pow2 : ℤ) * ((M₀ : ℤ) * h ^ 2) ≤ (pow2 : ℤ) * (P64C7Aggregate.mass h μ Aset : ℤ) := by
-       linarith only [hmass_lb, hid, hEA, h2h]
+       exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f6 ProximityPrize.SubmissionBinaryLower.frk5 0 ⟨ζ,hmass_lb,hid,hEA,h2h,trivial⟩
       have hM_nn : (0 : ℤ) ≤ (pow2 : ℤ) * ((M₀ : ℤ) * h ^ 2) := by positivity
       have hmul := mul_le_mul_of_nonneg_left hmass_ge hNeff_nn
       nlinarith only [hmul, hNz_le, hM_nn]
@@ -863,17 +907,17 @@ theorem mass_lower_frob_brkb (h w Nz Δ Δ_prof pow2 P₀ M₀ N_eff : ℕ) (μ 
       (pow2 : ℤ) * (P64C7Aggregate.mass h μ Aset : ℤ) := by
      have h1 : (pow2 : ℤ) * (((h : ℤ) ^ 2 - 2 * h) * Nz + 2 * h * Nz - P₀ * h ^ 2) ≤
        (pow2 : ℤ) * (((h : ℤ) ^ 2 - 2 * h) * ((Aset.card : ℤ) - wY) + 2 * h * Nz - P₀ * h ^ 2) :=
-      mul_le_mul_of_nonneg_left (by linarith only [hterm_ge]) hpow2_pos.le
+      mul_le_mul_of_nonneg_left (by exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f4 ProximityPrize.SubmissionBinaryLower.frk1 1 ⟨ζ,hterm_ge,trivial⟩) hpow2_pos.le
      have h2 : ((h : ℤ) ^ 2 - 2 * h) * Nz + 2 * h * Nz - P₀ * h ^ 2 = (h : ℤ) ^ 2 * Nz - P₀ * h ^ 2 := by ring
      linarith only [hmass_lb, h1, h2]
     have hmul := mul_le_mul_of_nonneg_left hmass_ge2 hNeff_nn
     have hΔ_leZ : (Δ_prof : ℤ) ≤ Δ := by exact_mod_cast hΔ_le
     have hP0_term : 0 ≤ (pow2 : ℤ) * P₀ * h ^ 2 * ((Nz : ℤ) - N_eff) := by
      have : (0 : ℤ) ≤ (pow2 : ℤ) * P₀ * h ^ 2 := by positivity
-     exact mul_nonneg this (by linarith only [hNz_gt])
+     exact mul_nonneg this (by exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f2 ProximityPrize.SubmissionBinaryLower.frk4 1 ⟨ζ,hNz_gt,trivial⟩)
     have hΔ_term : 2 * (Δ_prof : ℤ) * N_eff ≤ (pow2 : ℤ) * Δ * h * Nz := by
      have h1 : (Δ_prof : ℤ) * (2 * N_eff) ≤ (Δ : ℤ) * (2 * N_eff) :=
-      mul_le_mul_of_nonneg_right hΔ_leZ (by linarith only [hNeff_nn])
+      mul_le_mul_of_nonneg_right hΔ_leZ (by exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f1 ProximityPrize.SubmissionBinaryLower.frk3 1 ⟨ζ,hNeff_nn,trivial⟩)
      have h2 : 2 * (N_eff : ℤ) ≤ (pow2 : ℤ) * h * Nz := by
       have hp1 : (2 : ℤ) ≤ (pow2 : ℤ) * h := by nlinarith only [hpow2Z, hh2Z]
       nlinarith only [hp1, hNz_gt, hNeff_nn]
@@ -899,7 +943,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1111,7 +1155,7 @@ theorem tight_c7_separable_brkb (R : Tri) (hirr : Irreducible R) (hh : 2 ≤ R.n
       have hldz := hld z hzS
       have heq_z : (Nz z : ℤ) - ((A : ℤ) - wY) =
         (w : ℤ) - (∑ i ∈ Aset z, (μ i : ℤ)) + ((Aset z).card - (A : ℤ)) := by
-       linarith only [hNz_id]
+       exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f6 ProximityPrize.SubmissionBinaryLower.frk5 1 ⟨ζ,hNz_id,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f6 ProximityPrize.SubmissionBinaryLower.frk5 2 ⟨ζ,hNz_id,trivial⟩)
       rwa [heq_z]
    have hl := mass_lower_frob_brkb h w (Nz z) Δ Δ_prof pow2 P₀ M₀ N_eff μ (Aset z)
     hh hpow2 hΔ_le hμh (hμgood z hz) (hcard z hzS) (hNeq z hz) hM0 hNeff hMhA hNb hNlow_z hprofile
@@ -1149,7 +1193,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1342,7 +1386,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1788,7 +1832,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1991,7 +2035,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -2051,7 +2095,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -2154,7 +2198,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477620`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477540`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -2358,7 +2402,7 @@ theorem hybrid_p64_card_le
        _≤_:=Finset.sum_le_sum hpt
      have hd0:=hdef_R z hz
      change (wd R wY:ℤ)-wY-_≤_
-     linarith only[hsum_ge,hd0,hNeff]
+     exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f8 ProximityPrize.SubmissionBinaryLower.frk6 0 ⟨ζ,hsum_ge,hd0,hNeff,trivial⟩
     have hFR:2*R.natDegree*wd R wY<Fintype.card Fld:=
      (Nat.mul_le_mul (Nat.mul_le_mul_left 2 hRleB) hRw_le).trans_lt hFΦ
     by_cases hbias:10000*R.natDegree ≤

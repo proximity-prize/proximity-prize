@@ -1,4 +1,61 @@
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 0))
+private noncomputable def fr1:FQ.R:=.le (.k 0) (.sub (.v 1) (.v 0))
+private noncomputable def fr2:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 2)) (.mul 2 (.v 1))) (.mul 4 (.v 3))) (.mul 4 (.v 4))) (.mul 2 (.v 5)))
+private noncomputable def fr3:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 6))) (.v 7))
+private noncomputable def fr4:FQ.R:=.lt (.add (.add (.sub (.add (.sub (.add (.add (.sub (.mul 7 (.v 2)) (.mul 9 (.v 8))) (.mul 2 (.v 1))) (.mul 3 (.v 6))) (.mul 2 (.v 0))) (.mul 24 (.v 9))) (.mul 8 (.v 10))) (.mul 1 (.v 3))) (.mul 2 (.v 4))) (.k 0)
+private noncomputable def fr5:FQ.R:=.le (.k 0) (.sub (.add (.add (.neg (.k 4)) (.v 2)) (.mul 2 (.v 0))) (.v 5))
+private noncomputable def fr6:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def fr7:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.add (.sub (.mul 15 (.v 2)) (.mul 20 (.v 8))) (.mul 3 (.v 1))) (.mul 6 (.v 6))) (.mul 2 (.v 7))) (.v 0)) (.mul 50 (.v 9))) (.mul 2 (.v 10)))
+private noncomputable def fr8:FQ.R:=.le (.k 0) (.neg (.v 8))
+private noncomputable def fr9:FQ.R:=.le (.k 0) (.neg (.v 10))
+private noncomputable def fr10:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def fr11:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def fr12:FQ.R:=.le (.k 0) (.sub (.add (.v 2) (.mul 2 (.v 9))) (.v 11))
+private noncomputable def fr13:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 1)) (.mul 2 (.v 9))) (.mul 4 (.v 3))) (.v 11))
+private noncomputable def fr14:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.v 2) (.mul 2 (.v 1))) (.mul 4 (.v 3))) (.mul 4 (.v 4))) (.mul 2 (.v 5)))
+private noncomputable def fr15:FQ.R:=.le (.k 0) (.add (.sub (.neg (.v 2)) (.mul 2 (.v 0))) (.v 5))
+private noncomputable def fr16:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 1)) (.mul 2 (.v 8))) (.mul 4 (.v 3))) (.v 10))
+private noncomputable def fr17:FQ.R:=.le (.k 0) (.add (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 9 (.v 2)) (.v 11)) (.mul 10 (.v 7))) (.mul 2 (.v 1))) (.mul 4 (.v 5))) (.v 6)) (.mul 3 (.v 0))) (.mul 31 (.v 8))) (.mul 3 (.v 4)))
+private noncomputable def fr18:FQ.R:=.lt (.add (.add (.sub (.add (.sub (.add (.add (.sub (.mul 7 (.v 2)) (.mul 9 (.v 7))) (.mul 2 (.v 1))) (.mul 3 (.v 5))) (.mul 2 (.v 0))) (.mul 24 (.v 8))) (.mul 8 (.v 9))) (.mul 1 (.v 3))) (.mul 2 (.v 4))) (.k 0)
+private noncomputable def fr19:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 7 (.v 2)) (.v 11)) (.mul 7 (.v 7))) (.mul 2 (.v 1))) (.mul 3 (.v 5))) (.v 6)) (.v 0)) (.mul 23 (.v 8))) (.mul 8 (.v 9))) (.v 4)) (.v 3))
+private noncomputable def fr20:FQ.R:=.le (.k 0) (.add (.sub (.v 11) (.mul 2 (.v 7))) (.v 6))
+private noncomputable def fr21:FQ.R:=.le (.k 0) (.neg (.v 9))
+private noncomputable def fr22:FQ.R:=.le (.k 0) (.sub (.add (.v 2) (.mul 2 (.v 8))) (.v 10))
+private noncomputable def fr23:FQ.R:=.le (.k 0) (.neg (.v 11))
+private noncomputable def fr24:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 6)) (.mul 4 (.v 11))) (.v 10))
+private noncomputable def fr25:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 5))) (.v 6))
+private noncomputable def fr26:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def fr27:FQ.R:=.le (.k 0) (.neg (.v 7))
+private noncomputable def fr28:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 9))
+private noncomputable def fr29:FQ.R:=.le (.k 0) (.sub (.v 8) (.k 1))
+private noncomputable def fr30:FQ.R:=.le (.k 0) (.neg (.v 12))
+private noncomputable def fr31:FQ.R:=.le (.k 0) (.add (.sub (.k 0) (.v 11)) (.v 12))
+private noncomputable def fr32:FQ.R:=.le (.k 0) (.add (.add (.v 2) (.mul 3 (.v 8))) (.v 13))
+private noncomputable def fr33:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 1)) (.mul 2 (.v 5))) (.mul 3 (.v 6))) (.v 8))
+private noncomputable def fr34:FQ.R:=.le (.k 0) (.add (.neg (.v 14)) (.v 15))
+private noncomputable def fr35:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.neg (.v 1)) (.v 6)) (.v 12)) (.v 3)) (.v 11)) (.v 15))
+private noncomputable def fr36:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.add (.sub (.mul 15 (.v 2)) (.mul 20 (.v 7))) (.mul 3 (.v 1))) (.mul 6 (.v 5))) (.mul 2 (.v 6))) (.v 0)) (.mul 50 (.v 8))) (.mul 2 (.v 9)))
+private noncomputable def fr37:FQ.R:=.le (.k 0) (.add (.sub (.sub (.add (.sub (.v 1) (.v 6)) (.mul 2 (.v 3))) (.v 13)) (.mul 2 (.v 11))) (.v 14))
+private noncomputable def fr38:FQ.R:=.le (.k 0) (.sub (.sub (.v 11) (.v 12)) (.k 8))
+private noncomputable def fr39:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def fr40:FQ.R:=.le (.k 0) (.neg (.v 13))
+private noncomputable def fr41:FQ.R:=.le (.k 0) (.add (.neg (.v 15)) (.v 14))
+private noncomputable def fr42:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.add (.v 11) (.mul 2 (.v 1))) (.v 6)) (.mul 4 (.v 3))) (.mul 2 (.v 12))) (.mul 2 (.v 15)))
+private noncomputable def fr43:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.neg (.v 1)) (.v 6)) (.v 13)) (.v 3)) (.v 12)) (.v 14))
+private noncomputable def fr44:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 7 (.v 2)) (.v 10)) (.mul 7 (.v 7))) (.mul 2 (.v 1))) (.mul 3 (.v 5))) (.v 6)) (.v 0)) (.mul 23 (.v 8))) (.mul 8 (.v 9))) (.v 4)) (.v 3))
+private noncomputable def fr45:FQ.R:=.le (.k 0) (.add (.sub (.v 10) (.mul 2 (.v 7))) (.v 6))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1,fr2,fr3,fr4,fr5,fr6,fr7,fr8,fr9,fr10,fr11,fr12],[42,12,5,12,20,10,45,6,60,148,90,60,45]⟩,⟨[fr13,fr14,fr1,fr3,fr4,fr15,fr6,fr7,fr8,fr9,fr10,fr11,fr12],[21,11,24,24,40,22,90,12,120,296,96,36,111]⟩,⟨[fr16,fr17,fr18,fr19,fr20,fr21,fr22],[1,3,5,1,4,32,1]⟩,⟨[fr0,fr16,fr1,fr23,fr24,fr25,fr18,fr26,fr27,fr28,fr29,fr11,fr22],[2,1,6,12,3,6,4,30,36,32,38,8,28]⟩]
+private theorem frk0:FQ.allOk 12 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr0,fr16,fr1,fr30,fr24,fr25,fr18,fr26,fr27,fr28,fr29,fr31,fr11,fr22],[2,1,6,12,3,6,4,30,36,32,38,12,8,28]⟩]
+private theorem frk1:FQ.allOk 13 frc1=true:=by decide +kernel
+@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr1,fr32,fr33,fr25,fr34,fr18,fr35,fr26,fr36,fr37,fr27,fr28,fr29,fr38,fr11,fr22],[11,6,2,8,6,6,6,21,1,6,34,46,32,6,12,21]⟩,⟨[fr1,fr39,fr40,fr33,fr25,fr41,fr18,fr42,fr43,fr26,fr19,fr27,fr28,fr29,fr11,fr22],[11,1,4,3,9,4,6,2,4,28,2,40,32,39,10,28]⟩]
+private theorem frk2:FQ.allOk 16 frc2=true:=by decide +kernel
+@[reducible] private noncomputable def frc3:List FQ.C:=[⟨[fr0,fr18,fr44,fr45,fr29,fr11],[1,1,1,1,1,1]⟩]
+private theorem frk3:FQ.allOk 11 frc3=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
@@ -40,18 +97,18 @@ private theorem tree64eightF {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz
  rcases plusaug30 with plusaug30|plusaug30
  ·rcases p with p|p
   ·rcases c5 with c5|c5
-   ·linarith only[B,G,a4,b8,bad62,c5,d2,d3,p,plusaug30,plusnnI,w,y]
-   ·linarith only[D,E,G,b8,bad62,c5,d2,d3,p,plusaug30,plusnnI,w,y]
-  ·linarith only[D,b2,bad62,old62,p,plusaug30,y]
+   ·exact FQ.f12 frk0 0 ⟨B,G,a4,b8,bad62,c5,d2,d3,p,plusaug30,plusnnI,w,y,trivial⟩
+   ·exact FQ.f12 frk0 1 ⟨D,E,G,b8,bad62,c5,d2,d3,p,plusaug30,plusnnI,w,y,trivial⟩
+  ·exact FQ.f12 frk0 2 ⟨D,b2,bad62,old62,p,plusaug30,y,trivial⟩
  ·rcases p with p|p
   ·rcases a2 with a2|a2
-   ·linarith only[B,D,G,a2,b6,b8,bad62,d2,p,plusaug29,plusaug30,w,y]
+   ·exact FQ.f12 frk0 3 ⟨B,D,G,a2,b6,b8,bad62,d2,p,plusaug29,plusaug30,w,y,trivial⟩
    ·rcases plusgflat3 with plusgflat3|plusgflat3
-    ·linarith only[B,D,G,a2,b6,b8,bad62,d2,p,plusaug29,plusaug30,plusgflat3,w,y]
+    ·exact FQ.f13 frk1 0 ⟨B,D,G,a2,b6,b8,bad62,d2,p,plusaug29,plusaug30,plusgflat3,w,y,trivial⟩
     ·rcases b9 with b9|b9
-     ·linarith only[G,W,a7,b8,b9,bad62,d1,d2,d3,d6,p,plusaug29,plusaug30,plusgflat3,w,y]
-     ·linarith only[G,V,a2,a7,b8,b9,bad62,d0,d1,d2,old62,p,plusaug29,plusaug30,w,y]
-  ·linarith only[B,bad62,old62,p,plusaug30,w]
+     ·exact FQ.f16 frk2 0 ⟨G,W,a7,b8,b9,bad62,d1,d2,d3,d6,p,plusaug29,plusaug30,plusgflat3,w,y,trivial⟩
+     ·exact FQ.f16 frk2 1 ⟨G,V,a2,a7,b8,b9,bad62,d0,d1,d2,old62,p,plusaug29,plusaug30,w,y,trivial⟩
+  ·exact FQ.f11 frk3 0 ⟨B,bad62,old62,p,plusaug30,w,trivial⟩
 
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in

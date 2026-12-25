@@ -1,4 +1,20 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.sub (.add (.v 0) (.v 1)) (.k 1)) (.k 0)
+private noncomputable def fr1:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def fr2:FQ.R:=.le (.k 1) (.v 1)
+private noncomputable def fr3:FQ.R:=.lt (.v 0) (.k 0)
+private noncomputable def fr4:FQ.R:=.le (.k 0) (.mul 2 (.v 0))
+private noncomputable def fr5:FQ.R:=.lt (.sub (.add (.v 0) (.v 1)) (.v 2)) (.neg (.v 2))
+private noncomputable def fr6:FQ.R:=.le (.k 0) (.v 1)
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1,fr2],[1,1,1]⟩,⟨[fr0,fr1,fr2],[1,1,1]⟩]
+private theorem frk0:FQ.allOk 2 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr3,fr4],[2,1]⟩,⟨[fr3,fr4],[2,1]⟩]
+private theorem frk1:FQ.allOk 1 frc1=true:=by decide +kernel
+@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr5,fr1,fr6],[1,1,1]⟩]
+private theorem frk2:FQ.allOk 3 frc2=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 set_option Elab.async false
 section
@@ -274,11 +290,11 @@ theorem native_general_differentiated_place_three41 {D:KerD45Data} (S:KerD45Syzy
   have e:=(rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i hi)
   omega
  have O0:0≤ ord x O:=by
-  have raw:0≤ ord x f:=by rw[fDegreeOrder,mo]; linarith only[a0,b1]
+  have raw:0≤ ord x f:=by rw[fDegreeOrder,mo]; exact Int.not_lt.mp fun ζ=>FQ.f2 frk0 0 ⟨ζ,a0,b1,trivial⟩
   have hd:=rational_derivative_lower_of_bound x fn fdn 0 raw
   rw[fd,ord_pow x On] at hd
   change 0≤2*ord x O at hd
-  linarith only[hd]
+  exact Int.not_lt.mp fun ζ=>FQ.f1 frk1 0 ⟨ζ,hd,trivial⟩
  have Vdef:V=v+ext (planeMap yy):=by
   simp only[V,v,map_add]
  have Pdef:P₀=P+Q*ext (planeMap yy):=by
@@ -402,7 +418,7 @@ theorem native_general_differentiated_place {D:KerD45Data} (S:KerD45Syzygy D)
   rw[allow]
   have lower : -e≤ ord x f:=by
    rw[fDegreeOrder,mo]
-   linarith only[a0,b0]
+   exact Int.not_lt.mp fun ζ=>FQ.f3 frk2 0 ⟨ζ,a0,b0,trivial⟩
   exact general_pole_off_high (a:=a) (b:=b) (p:=P) (q:=Q) (r:=B) (v:=v) (M:=M)
    (f:=f) (O:=O) (g:=g) (R:=R₀) (k:=k) (U:=U)
    x an bn' qn' Mn' gn kn Un g0 ds lin ksq kd usq fEq fd e mo e01 a0 b0 p0' q0 bW
@@ -432,11 +448,11 @@ theorem native_general_differentiated_place {D:KerD45Data} (S:KerD45Syzygy D)
     have e:=(rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i hi)
     omega
    have O0:0≤ ord x O:=by
-    have raw:0≤ ord x f:=by rw[fDegreeOrder,mo]; linarith only[a0,b1]
+    have raw:0≤ ord x f:=by rw[fDegreeOrder,mo]; exact Int.not_lt.mp fun ζ=>FQ.f2 frk0 1 ⟨ζ,a0,b1,trivial⟩
     have hd:=rational_derivative_lower_of_bound x fn fdn 0 raw
     rw[fd,ord_pow x On] at hd
     change 0≤2*ord x O at hd
-    linarith only[hd]
+    exact Int.not_lt.mp fun ζ=>FQ.f1 frk1 1 ⟨ζ,hd,trivial⟩
    have Vdef:V=v+ext (planeMap yy):=by
     simp only[V,v,map_add]
    have Pdef:P₀=P+Q*ext (planeMap yy):=by

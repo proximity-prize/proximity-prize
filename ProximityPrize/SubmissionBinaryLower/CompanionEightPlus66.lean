@@ -1,5 +1,32 @@
 import ProximityPrize.SubmissionBinaryLower.CompanionEight63
 import ProximityPrize.SubmissionBinaryLower.CompanionEight65
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 0))
+private noncomputable def fr1:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.neg (.v 1)) (.mul 2 (.v 2))) (.mul 4 (.v 3))) (.mul 4 (.v 4))) (.mul 2 (.v 5)))
+private noncomputable def fr2:FQ.R:=.le (.k 0) (.add (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 9 (.v 1)) (.v 6)) (.mul 10 (.v 7))) (.mul 2 (.v 2))) (.mul 4 (.v 8))) (.v 9)) (.mul 3 (.v 0))) (.mul 31 (.v 10))) (.mul 3 (.v 4)))
+private noncomputable def fr3:FQ.R:=.lt (.add (.add (.sub (.add (.sub (.sub (.add (.add (.add (.sub (.mul 7 (.v 1)) (.mul 5 (.v 6))) (.mul 1 (.v 7))) (.mul 2 (.v 2))) (.mul 3 (.v 8))) (.mul 5 (.v 9))) (.mul 4 (.v 0))) (.mul 26 (.v 10))) (.mul 8 (.v 11))) (.mul 1 (.v 3))) (.mul 4 (.v 4))) (.k 0)
+private noncomputable def fr4:FQ.R:=.le (.k 0) (.sub (.add (.add (.neg (.k 4)) (.v 1)) (.mul 2 (.v 0))) (.v 5))
+private noncomputable def fr5:FQ.R:=.le (.k 0) (.neg (.v 11))
+private noncomputable def fr6:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def fr7:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 6)) (.mul 2 (.v 7))) (.v 9))
+private noncomputable def fr8:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def fr9:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 2)) (.mul 2 (.v 10))) (.mul 4 (.v 3))) (.v 12))
+private noncomputable def fr10:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.v 1) (.mul 2 (.v 2))) (.mul 4 (.v 3))) (.mul 4 (.v 4))) (.mul 2 (.v 5)))
+private noncomputable def fr11:FQ.R:=.le (.k 0) (.add (.sub (.neg (.v 1)) (.mul 2 (.v 0))) (.v 5))
+private noncomputable def fr12:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 7 (.v 1)) (.v 6)) (.mul 7 (.v 7))) (.mul 2 (.v 2))) (.mul 3 (.v 8))) (.v 9)) (.v 0)) (.mul 23 (.v 10))) (.mul 8 (.v 11))) (.v 4)) (.v 3))
+private noncomputable def fr13:FQ.R:=.le (.k 0) (.sub (.add (.v 1) (.mul 2 (.v 10))) (.v 12))
+private noncomputable def fr14:FQ.R:=.lt (.add (.add (.sub (.add (.sub (.sub (.add (.add (.add (.sub (.mul 7 (.v 1)) (.mul 5 (.v 5))) (.mul 1 (.v 6))) (.mul 2 (.v 2))) (.mul 3 (.v 7))) (.mul 5 (.v 8))) (.mul 4 (.v 0))) (.mul 26 (.v 9))) (.mul 8 (.v 10))) (.mul 1 (.v 3))) (.mul 4 (.v 4))) (.k 0)
+private noncomputable def fr15:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 7 (.v 1)) (.v 5)) (.mul 7 (.v 6))) (.mul 2 (.v 2))) (.mul 3 (.v 7))) (.v 8)) (.v 0)) (.mul 23 (.v 9))) (.mul 8 (.v 10))) (.v 4)) (.v 3))
+private noncomputable def fr16:FQ.R:=.le (.k 0) (.sub (.v 9) (.k 1))
+private noncomputable def fr17:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.mul 2 (.v 6))) (.v 8))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1,fr2,fr3,fr4,fr5,fr6,fr7,fr8],[11,1,3,4,2,32,11,17,11]⟩]
+private theorem frk0:FQ.allOk 12 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr9,fr10,fr3,fr11,fr12,fr7,fr13],[3,3,4,6,4,16,3]⟩]
+private theorem frk1:FQ.allOk 13 frc1=true:=by decide +kernel
+@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr0,fr14,fr15,fr16,fr17,fr8],[3,1,1,3,4,3]⟩]
+private theorem frk2:FQ.allOk 11 frc2=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
@@ -25,9 +52,9 @@ private theorem tree66beight {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz
  by_contra! bad62
  rcases plusaug30 with plusaug30|plusaug30
  ·rcases c5 with c5|c5
-  ·linarith only[B,a4,b2,bad62,c5,plusaug30,plusnnI,v,w]
-  ·linarith only[D,E,bad62,c5,old62,v,y]
- ·linarith only[B,bad62,old62,plusaug30,v,w]
+  ·exact FQ.f12 frk0 0 ⟨B,a4,b2,bad62,c5,plusaug30,plusnnI,v,w,trivial⟩
+  ·exact FQ.f13 frk1 0 ⟨D,E,bad62,c5,old62,v,y,trivial⟩
+ ·exact FQ.f11 frk2 0 ⟨B,bad62,old62,plusaug30,v,w,trivial⟩
 
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in

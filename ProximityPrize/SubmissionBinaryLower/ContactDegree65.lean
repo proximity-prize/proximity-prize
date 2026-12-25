@@ -55,13 +55,27 @@ theorem collect65 (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   (cu:c≤u) (det:n*n*j≤K) (vol:v=0 ∨ 12*j+3*u+2*v≤14*(1/n)^2*K)
   (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+19*0):
   6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
-   30*u-1558/25*j:=by
+   55/2*u-121851/2000*j:=by
   have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
   have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
   have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
   rw[eq,sq] at fee ⊢
   norm_num[zFlex60,recovery60] at fee k vol ⊢
   rcases vol with h|h <;>linarith only[h,k,fee,jj,uu,cu]
+
+/-- On the denominator divisor the lost order is exactly twice its
+multiplicity.  The residual contact still forces a negative contribution. -/
+theorem collectT67 (n j u c v K R qcost:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
+  (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0 ∨ 10*j+3*u+2*v≤14*(1/n)^2*K)
+  (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+19*j):
+  6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
+   (-15)*j+467/50*qcost:=by
+  have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
+  have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
+  have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
+  rw[eq,sq] at fee ⊢
+  norm_num[zFlex60,recovery60] at fee k vol ⊢
+  rcases vol with h|h <;>linarith only[h,k,fee,jj,uu,cu,nn,uj]
 
 namespace Frame
 variable {w G H J e:ℕ} {g h:L[X][X]} (f:Frame w G H J e g h B P Q)
@@ -78,7 +92,7 @@ theorem pole65 (pos:0< Fintype.card I) (he:e=14)
    let n:ℝ:=Fintype.card I
    6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
     varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤30*u₀-1558/25*j):=by
+      ≤55/2*u₀-121851/2000*j):=by
   subst e
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
@@ -127,6 +141,72 @@ theorem pole65 (pos:0< Fintype.card I) (he:e=14)
    pos (.inr ⟨rfl,rfl,rfl,rfl⟩) (by decide) (by decide) hd bd rn pr (f.posPrim x)
    (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn (by simpa using raw)
   simpa only[N,Nat.cast_zero] using pay
+include f in
+theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
+  (x:Option L) (j u₀:ℕ)
+  (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
+    X^(2*j)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
+  (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
+  (val:∀i,valueG w H 4 h P Q x i=4*j+u₀)
+  (ke:(Fintype.card I:ℝ)*Fintype.card I*j≤∑i,∑l,metric w G H g h P Q p x i l):
+  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
+  (∀qcost:ℝ,0≤qcost → 3*(c:ℝ)≤3*j+qcost → u₀≤j →
+   let n:ℝ:=Fintype.card I
+   6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
+    varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
+      ≤(-15)*j+467/50*qcost):=by
+  subst e
+  have n:=chart_ne f.hSheet.gn w H x
+  obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
+  have bd:(chart w J B x).natDegree≤ 14:=by
+   by_cases bn:B=0
+   ·subst B
+    cases x
+    ·exact (infinity_ordinate _ _ _).trans f.sheet.bd
+    exact natDegree_map_le.trans f.sheet.bd
+   exact (chart_ne bn w J x).2.trans_le f.sheet.bd
+  have hd:=n.2.trans f.hd
+  have rn:=f.chart_rn x
+  have fn (i:I):form (chart w H h x) 4 (up w P Q x i) (dn Q x i)≠0:=by
+   rw[up,dn,form_place 4 f.hc (f.sheet.pd i)]
+   exact uni_ne (f.fn i) _ _
+  refine ⟨c,⟨u,v⟩,?_⟩
+  intro qcost nn cu uj N
+  have sum:(∑i,(valueG w H 4 h P Q x i:ℝ))=N*(4*j+u₀):=by
+   simp only[val,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
+  rw[sum]
+  refine collectT67 N j u₀ c _ _ _ qcost (by unfold N;exact_mod_cast pos) (by positivity)
+   (by positivity) cu nn (by exact_mod_cast uj) ke ?_ ?_
+  ·by_cases zero:varG w G g x=0
+   ·exact Or.inl (by rw[zero,Nat.cast_zero])
+   right
+   have prB:=f.posPrim x (Nat.pos_of_ne_zero zero)
+   unfold metric
+   rw[pe]
+   have d:=contactDegree65 (P:=up w P Q x) (Q:=dn Q x)
+     (M:=capV (valueG w H 4 h P Q x) (fun _=>0) (varG w G g x))
+     pos bd prB (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x)
+     (10*j+3*u₀+2*varG w G g x)
+     (fun i=>by rw[capV,val];omega)
+     (fun i=>by
+       have h0:=raw i
+       rw[val,show 3*(4*j+u₀)+2*varG w G g x=2*j+(10*j+3*u₀+2*varG w G g x) by omega,
+         pow_add,mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)] at h0
+       exact h0)
+   dsimp only[N] at d ⊢
+   push_cast at d
+   linarith only[d]
+  rw[←sum]
+  rw[v] at hd rn
+  unfold valueG at raw
+  rw[v] at fn raw
+  unfold metric valueG varRes
+  rw[pe,v]
+  have pay:=Outside.billed65 (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x)
+   (v:=varG w G g x) (t:=j) (e:=14) (bound:=2) (z:=14/3) (rate:=28/3)
+   pos (.inr ⟨rfl,rfl,rfl,rfl⟩) (by decide) (by decide) hd bd rn pr (f.posPrim x)
+   (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn (by simpa using raw)
+  simpa only[N] using pay
 end Frame
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

@@ -1,6 +1,16 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import Mathlib.FieldTheory.Finite.Basic
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.sub (.sub (.sub (.sub (.v 2) (.v 3)) (.v 4)) (.v 5)) (.v 6)) (.add (.v 0) (.v 1))
+private noncomputable def fr1:FQ.R:=.eq (.v 0) (.sub (.sub (.v 7) (.v 3)) (.v 5))
+private noncomputable def fr2:FQ.R:=.eq (.v 1) (.sub (.sub (.v 8) (.v 4)) (.v 6))
+private noncomputable def fr3:FQ.R:=.eq (.add (.v 8) (.v 7)) (.v 2)
+private noncomputable def fr4:FQ.R:=.lt (.add (.v 0) (.v 1)) (.sub (.sub (.sub (.sub (.v 2) (.v 3)) (.v 4)) (.v 5)) (.v 6))
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1,fr2,fr3],[1,1,1,1]⟩,⟨[fr4,fr1,fr2,fr3],[1,(-1),(-1),(-1)]⟩]
+private theorem frk0:FQ.allOk 9 frc0=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 
 
@@ -573,7 +583,7 @@ theorem pow_dvd_resultant_exact {R:Type*} [CommRing R] (t:R)
      have hsumZ:(∑ r'∈Aset,((σ (Fin.castAdd dg r')).val:ℤ)) +
        (∑ r∈Bset,((σ (Fin.natAdd df r)).val:ℤ)) = ∑ i∈Top,(i.val:ℤ):=by
       exact_mod_cast hsum_AB
-     linarith only[h1,h2,hsumZ]
+     exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f9 ProximityPrize.SubmissionBinaryLower.frk0 0 ⟨ζ,h1,h2,hsumZ,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f9 ProximityPrize.SubmissionBinaryLower.frk0 1 ⟨ζ,h1,h2,hsumZ,trivial⟩)
     have hexcess:(a:ℤ)*b≤((∑ r:Fin dg,(ir r-mf))+(∑ r':Fin df,(jr r' - mg)):ℤ):=by
      have hsq:(0:ℤ)≤((Aset.card:ℤ)-a) ^ 2:=sq_nonneg _
      have htopZ:2*(∑ i∈Top,(i.val:ℤ))=((a:ℤ)+b)*(2*((mf:ℤ)+mg)+((a:ℤ)+b)-1):=by

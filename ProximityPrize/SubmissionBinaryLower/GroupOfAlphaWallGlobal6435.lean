@@ -1,4 +1,40 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfGGlobal45
+import ProximityPrize.SubmissionBinaryLower.GroupOfHasseCap41
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.mul 4 (.v 1)) (.mul 4 (.v 0))
+private noncomputable def fr1:FQ.R:=.eq (.mulr (.v 1) 4) (.mul 4 (.v 0))
+private noncomputable def fr2:FQ.R:=.lt (.mul 4 (.v 0)) (.mul 4 (.v 1))
+private noncomputable def fr3:FQ.R:=.lt (.mul 5 (.v 1)) (.mul 4 (.v 0))
+private noncomputable def fr4:FQ.R:=.eq (.mulr (.v 1) 5) (.mul 4 (.v 0))
+private noncomputable def fr5:FQ.R:=.lt (.mul 4 (.v 0)) (.mul 5 (.v 1))
+private noncomputable def fr6:FQ.R:=.lt (.mul 6 (.v 1)) (.mul 4 (.v 0))
+private noncomputable def fr7:FQ.R:=.eq (.mulr (.v 1) 6) (.mul 4 (.v 0))
+private noncomputable def fr8:FQ.R:=.lt (.mul 4 (.v 0)) (.mul 6 (.v 1))
+private noncomputable def fr9:FQ.R:=.lt (.mul 4 (.add (.v 1) (.add (.sub (.v 2) (.v 3)) (.v 4)))) (.v 0)
+private noncomputable def fr10:FQ.R:=.eq (.v 0) (.mul 4 (.add (.sub (.add (.v 1) (.v 2)) (.v 3)) (.v 4)))
+private noncomputable def fr11:FQ.R:=.lt (.v 0) (.mul 4 (.add (.v 1) (.add (.sub (.v 2) (.v 3)) (.v 4))))
+private noncomputable def fr12:FQ.R:=.lt (.add (.add (.add (.add (.sub (.sub (.sub (.add (.mul 104 (.v 1)) (.mul 95 (.v 2))) (.mul 57 (.v 3))) (.mul 54 (.k 0))) (.mul 38 (.v 6))) (.mul 15 (.v 7))) (.mul 6 (.v 8))) (.mul 10 (.v 9))) (.mul 10 (.v 0))) (.sub (.mul 260 (.v 4)) (.mul 260 (.v 5)))
+private noncomputable def fr13:FQ.R:=.le (.k 0) (.add (.sub (.add (.add (.add (.add (.sub (.sub (.sub (.add (.mul 104 (.v 1)) (.mul 95 (.v 2))) (.mul 57 (.v 3))) (.mul 54 (.k 0))) (.mul 38 (.v 6))) (.mul 15 (.v 7))) (.mul 6 (.v 8))) (.mul 10 (.v 9))) (.mul 260 (.v 5))) (.mul 260 (.v 4))) (.mul 10 (.v 0)))
+private noncomputable def fr14:FQ.R:=.lt (.sub (.v 2) (.v 3)) (.v 1)
+private noncomputable def fr15:FQ.R:=.eq (.mulr (.v 0) 0) (.mul 4 (.add (.sub (.add (.k 0) (.v 1)) (.v 2)) (.v 3)))
+private noncomputable def fr16:FQ.R:=.lt (.v 1) (.sub (.v 2) (.v 3))
+private noncomputable def fr17:FQ.R:=.lt (.mul 4 (.add (.sub (.v 2) (.v 3)) (.v 4))) (.v 0)
+private noncomputable def fr18:FQ.R:=.eq (.v 1) (.k 0)
+private noncomputable def fr19:FQ.R:=.lt (.v 0) (.mul 4 (.add (.sub (.v 2) (.v 3)) (.v 4)))
+private noncomputable def fr20:FQ.R:=.lt (.add (.add (.add (.add (.sub (.sub (.sub (.add (.mul 104 (.v 1)) (.mul 95 (.v 2))) (.mul 57 (.v 3))) (.mul 54 (.v 9))) (.mul 38 (.v 6))) (.mul 15 (.v 7))) (.mul 6 (.v 8))) (.mul 10 (.v 10))) (.mul 10 (.v 0))) (.sub (.mul 260 (.v 4)) (.mul 260 (.v 5)))
+private noncomputable def fr21:FQ.R:=.le (.k 0) (.sub (.add (.add (.add (.add (.sub (.sub (.sub (.add (.mul 104 (.v 1)) (.mul 95 (.v 2))) (.mul 57 (.v 3))) (.mul 54 (.v 9))) (.mul 38 (.v 6))) (.mul 15 (.v 7))) (.mul 6 (.v 8))) (.mul 10 (.v 10))) (.mul 260 (.v 5))) (.mul 260 (.v 4)))
+private noncomputable def fr22:FQ.R:=.le (.k 0) (.v 0)
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1],[1,(-1)]⟩,⟨[fr2,fr1],[1,1]⟩,⟨[fr3,fr4],[1,(-1)]⟩,⟨[fr5,fr4],[1,1]⟩,⟨[fr6,fr7],[1,(-1)]⟩,⟨[fr8,fr7],[1,1]⟩]
+private theorem frk0:FQ.allOk 2 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr9,fr10],[1,1]⟩,⟨[fr11,fr10],[1,(-1)]⟩,⟨[fr17,fr18,fr10],[1,4,1]⟩,⟨[fr19,fr18,fr10],[1,(-4),(-1)]⟩]
+private theorem frk1:FQ.allOk 5 frc1=true:=by decide +kernel
+@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr12,fr13],[1,1]⟩]
+private theorem frk2:FQ.allOk 10 frc2=true:=by decide +kernel
+@[reducible] private noncomputable def frc3:List FQ.C:=[⟨[fr14,fr15],[4,(-1)]⟩,⟨[fr16,fr15],[4,1]⟩]
+private theorem frk3:FQ.allOk 4 frc3=true:=by decide +kernel
+@[reducible] private noncomputable def frc4:List FQ.C:=[⟨[fr20,fr21,fr22],[1,1,10]⟩]
+private theorem frk4:FQ.allOk 11 frc4=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 set_option Elab.async false
 section
@@ -53,11 +89,11 @@ private theorem cost_main (H b L h t:ℤ)
  have hs:b≤3∨b=4∨b=5∨b=6∨7≤b:=by omega
  rcases hs with hb'|rfl|rfl|rfl|hb'
  ·exact Or.inl (by nlinarith only[hH,hb,hb'])
- ·exact Or.inr (Or.inl ⟨by linarith only[hb],hL0 (by decide),
+ ·exact Or.inr (Or.inl ⟨by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f2 frk0 0 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f2 frk0 1 ⟨ζ,hb,trivial⟩),hL0 (by decide),
    by nlinarith only[hH,hh4 (by decide)]⟩)
- ·exact Or.inr (Or.inr (Or.inl ⟨by linarith only[hb],
+ ·exact Or.inr (Or.inr (Or.inl ⟨by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f2 frk0 2 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f2 frk0 3 ⟨ζ,hb,trivial⟩),
    mul_nonneg (by omega) (hh1 (by decide) (by decide))⟩))
- ·exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith only[hb],hL0 (by decide)⟩)))
+ ·exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f2 frk0 4 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f2 frk0 5 ⟨ζ,hb,trivial⟩),hL0 (by decide)⟩)))
  ·exact Or.inr (Or.inr (Or.inr (Or.inr (by nlinarith only[hH,hb,hb']))))
 private theorem cost_charge (H G c:ℤ) (hh:16≤H) (hd:H∣G)
   (hc:c=G-H*((G/H)%2)) (hg:G=H∨2*H≤G)
@@ -132,9 +168,9 @@ theorem local_wall1_I_6435 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  ·obtain ⟨_,_,_,hw,hn,hv3⟩:=wall1_caseA_bounds pr h0
   rw[h0] at q ⊢
   have h:=q.zero n.secondDenominator hz hw hn hv3
-   (cost_zero H b Λ h _ _ hH hz hzdiv (by linarith only[hb]) hL hL0 hh (hh0 h0) (hp h0))
+   (cost_zero H b Λ h _ _ hH hz hzdiv (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f5 frk1 0 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f5 frk1 1 ⟨ζ,hb,trivial⟩)) hL hL0 hh (hh0 h0) (hp h0))
   unfold cost6435 at h
-  linarith only[h]
+  exact Int.not_lt.mp fun ζ=>FQ.f10 frk2 0 ⟨ζ,h,trivial⟩
  have gp:0<G:=by omega
  have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>omega
  have hgh:H≤G:=by omega
@@ -146,7 +182,7 @@ theorem local_wall1_I_6435 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (by omega)
   by_cases hLf:0<n.leading+2*G-w-r
   ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4⟩:=hnear gp hLf hLs
-   have hkw:K=r-w:=by rw[hb0,zz] at hb; linarith only[hb]
+   have hkw:K=r-w:=by rw[hb0,zz] at hb; exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f4 frk3 0 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f4 frk3 1 ⟨ζ,hb,trivial⟩)
    have h3w:3*w≤2*r+3*δ-4*v:=by
     rcases hv with h|h
     ·by_cases hgt:2*w>r+2*δ
@@ -188,11 +224,11 @@ theorem local_wall1_I_6435 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by omega) (by omega)
   rcases hcase with ⟨hwr,_,h2r,h2K,h5,hodd⟩|bad
   ·exact q.main hm (by omega) hwr h2r h2K h5 hodd (fun eq =>
-    cost_main H b Λ h (K-r+w) hH (by linarith only[zz,hb]) hL0 hh4 (hh1 eq))
+    cost_main H b Λ h (K-r+w) hH (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQ.f5 frk1 2 ⟨ζ,zz,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQ.f5 frk1 3 ⟨ζ,zz,hb,trivial⟩)) hL0 hh4 (hh1 eq))
   have:=bad.2.2.2.2.2.1
   omega
  unfold cost6435 at hcost
- linarith only[hcost,hz]
+ exact Int.not_lt.mp fun ζ=>FQ.f11 frk4 0 ⟨ζ,hcost,hz,trivial⟩
 end
 section
 open scoped BigOperators Classical
@@ -219,7 +255,7 @@ theorem native_terminal_wall1_pole_global_6435
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)

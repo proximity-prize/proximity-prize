@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.CubicLayer67
+import ProximityPrize.SubmissionBinaryLower.JointMain67
+import ProximityPrize.SubmissionBinaryLower.JointInject67
 import ProximityPrize.SubmissionBinaryLower.JointSixteen65
 import ProximityPrize.SubmissionBinaryLower.JLayer65
 import ProximityPrize.SubmissionBinaryLower.JointLayer64
@@ -632,6 +635,7 @@ private theorem fine64 (J U:K[X]) (j:ℕ) (jn:J≠0) (ys:U.Separable)
  exact_mod_cast (sum_rootMultiplicity_le_natDegree (W:=J.map jK) sites).trans natDegree_map_le
 structure Joint53 (H z y m:ℤ):Prop where
  direct:m≤y
+ fine2048:2048≤H→2048*m≤524288+z
  fine256:256≤H→256*m≤524288+z
  fine:128≤H→128*m≤524288+z
  band66:H=32→y≤5504 ∨ 7424<y ∨ (5568≤y∧640*m≤2097152+261*y)
@@ -643,7 +647,7 @@ structure Joint53 (H z y m:ℤ):Prop where
   (15808≤y∧y≤18560∧3*m≤16819+y)∨18624≤y
  p64:H=64→(128≤y∧y≤3072)∨(3200≤y∧y≤9344∧256*m≤8319+164*y)∨
   (9472≤y∧y≤10880∧3*m≤8319+y)∨11008≤y
- p128:H=128→(256≤y∧y≤768∧m≤278)∨(1024≤y∧y≤3840∧2*m+160≤y)∨
+ p128:H=128→(256≤y∧y≤768∧m≤278∧(y=256→m≤1))∨(1024≤y∧y≤3840∧2*m+160≤y)∨
   (4096≤y∧y≤6144∧2*m+z≤y+120)∨6400≤y
  p256:H=256→(y=512∧m≤1)∨(y=1024∧m≤64)∨(y=1536∧m≤172)∨
   (2048≤y∧y≤2560∧m≤266)∨(3072≤y∧y≤3584∧m≤834)∨(4096≤y∧y≤4608∧m≤1240)∨5120≤y
@@ -651,7 +655,9 @@ structure Joint53 (H z y m:ℤ):Prop where
   (y=4096∧2*m+z≤2048)∨5120≤y
  p1024:H=1024→(y=2048∧z=0∧m≤1)∨4096≤y
  pow:1024<H→2048≤H
- layer16:H=16→y≤18560 ∨ 27000≤y ∨ 4*m≤3*y
+ layer16:H=16→y≤18560 ∨ 31000≤y ∨ 4*m≤3*y
+ joint16:H=16→31000≤y ∨ 320*m≤2097152+133*y
+ cubic67:H=32→y≤3200 ∨ 7040<y ∨ 896*m≤2097152+391*y
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_joint53 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
@@ -667,7 +673,16 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  have cap:=caps A B j J e jn en gd ed num sites
- refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_⟩
+ refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_⟩
+ ·intro large
+  rw[gd]
+  have ys:U.Separable:=alphaY_separable (c:=C A.eta) B.coprime
+  have b:=fine64 J U j jn ys sites
+  have hi:2048≤(2^j:ℕ):=by exact_mod_cast large
+  have c:2048*J.natDegree≤524288+B.den.natDegree:=by
+   rw[←num]
+   exact Nat.mul_le_mul_right _ hi
+  omega
  ·intro large
   rw[gd]
   have ys:U.Separable:=alphaY_separable (c:=C A.eta) B.coprime
@@ -961,6 +976,10 @@ theorem joint53 (A:NativeAlphaData s p q R T)
   by_cases l768:S.U.natDegree≤768
   ·left
    have v:=bound _ (f.witness (Uniform53.price7a emb f (by omega)))
+   have v1:S.U.natDegree=256 → Mass (A.secondG B) U sites≤1:=by
+    intro hy
+    have vb:=bound _ (f.single (by omega) (by omega) (inject7 _))
+    omega
    omega
   right
   by_cases l3840:S.U.natDegree≤3840
@@ -1069,4 +1088,38 @@ theorem joint53 (A:NativeAlphaData s p q R T)
  ·intro eq
   have h:j=4:=pow_joint53 _ 4 eq
   subst j
-  exact middleSixteen65 A B J e jn en gd ed num sites
+  have old:=middleSixteen65 A B J e jn en gd ed num sites
+  have fresh:=joint16_67 A B J e jn en gd ed num sites
+  change (U.natDegree:ℤ)≤18560 ∨ 27000≤(U.natDegree:ℤ) ∨
+   4*Mass (A.secondG B) U sites≤3*(U.natDegree:ℤ) at old
+  change 31000≤(U.natDegree:ℤ) ∨
+   320*Mass (A.secondG B) U sites≤2097152+133*(U.natDegree:ℤ) at fresh
+  omega
+
+ ·intro eq
+  have h:j=4:=pow_joint53 _ 4 eq
+  subst j
+  exact joint16_67 A B J e jn en gd ed num sites
+ ·intro eq
+  have h:j=5:=pow_joint53 _ 5 eq
+  subst j
+  obtain ⟨S,a,f,dy,_,_,bound⟩:=prepareFresh64 A B 5 J e jn en gd ed num sites low5 high5 16384
+   (by decide) (linear_degree emb low5 6 (by decide) (by decide +kernel)) split5
+  change S.U.natDegree=U.natDegree at dy
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have t:S.U.natDegree=max (128*S.e.natDegree+64) (128*a.natDegree):=f.top
+  by_cases sm:S.U.natDegree≤3200
+  ·left;omega
+  right
+  by_cases big:7040<S.U.natDegree
+  ·left;omega
+  right
+  let c:=S.U.natDegree/128
+  have cc:c≤55:=by unfold c;omega
+  have mid:max S.e.natDegree a.natDegree≤c:=by unfold c;omega
+  let M:=(16384+7*c+3*S.U.natDegree)/7
+  have small:=f.cubic67 (by omega) (by omega) (7*c) 3 c 7 M (by omega) rfl cc mid
+    (by unfold M;omega) (by decide) (by decide) (by unfold M;omega) (by omega)
+  have pay:=bound M small
+  unfold M c at pay
+  omega

@@ -1,5 +1,24 @@
 import ProximityPrize.SubmissionBinaryLower.Fits60
 import ProximityPrize.SubmissionBinaryLower.TDich60
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fr0:FQ.R:=.lt (.add (.mul 2 (.v 0)) (.v 1)) (.k 0)
+private noncomputable def fr1:FQ.R:=.le (.sub (.mul 2 (.v 2)) (.v 3)) (.add (.mul 2 (.v 0)) (.v 1))
+private noncomputable def fr2:FQ.R:=.le (.v 3) (.k 1)
+private noncomputable def fr3:FQ.R:=.le (.k 1) (.v 2)
+private noncomputable def fr4:FQ.R:=.lt (.add (.v 2) (.sub (.v 3) (.k 2097152))) (.add (.add (.mul 2 (.v 0)) (.v 1)) (.k 1))
+private noncomputable def fr5:FQ.R:=.le (.mul 2 (.v 0)) (.sub (.sub (.sub (.add (.v 2) (.v 3)) (.k 2097152)) (.v 1)) (.k 1))
+private noncomputable def fr6:FQ.R:=.lt (.mul 4 (.v 2)) (.sub (.add (.mul 6 (.v 6)) (.mul 4 (.v 3))) (.mul 4 (.v 4)))
+private noncomputable def fr7:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def fr8:FQ.R:=.le (.v 1) (.v 0)
+private noncomputable def fr9:FQ.R:=.le (.mul 6 (.v 6)) (.v 5)
+private noncomputable def fr10:FQ.R:=.eq (.v 5) (.mul 4 (.add (.sub (.add (.v 7) (.v 2)) (.v 3)) (.v 4)))
+private noncomputable def fr11:FQ.R:=.eq (.v 7) (.k 0)
+@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr0,fr1,fr2,fr3],[1,1,1,2]⟩,⟨[fr4,fr5],[1,1]⟩]
+private theorem frk0:FQ.allOk 4 frc0=true:=by decide +kernel
+@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr6,fr7,fr8,fr9,fr10,fr11],[1,0,0,1,1,4]⟩]
+private theorem frk1:FQ.allOk 8 frc1=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 set_option linter.all false
 
 set_option Elab.async false
@@ -64,7 +83,7 @@ variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem native_terminal_high_degrees (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0) (p0:s.P0≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021) :
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141) :
   TerminalHighDegrees (terminalCoordinates A B r)
    (spatialDegree (planeMap (A.secondG B))) (spatialDegree (A.terminalD B))
    (spatialDegree A.terminalK) (spatialDegree (terminalCost s p q r))
@@ -162,7 +181,7 @@ structure NativeInputs (A:NativeAlphaData s p q R T) (r:K[X]):Prop where
  Tn:T≠0
  norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4
- width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021
+ width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141
  cap:∀ i,D.k i≤3
  primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0
@@ -208,7 +227,7 @@ theorem arithmetic_site (data:A.TerminalData B r) (input:NativeInputs A r)
   ·have hh:=(wall1_caseB_ge pr gp (le_of_not_gt hc)).2.1
    have i1:kind.lowAllowance≤1:=by omega
    have gp1:1≤n.secondNumerator:=by omega
-   linarith only[hh,i1,gp1]
+   exact Int.not_lt.mp fun ζ=>FQ.f4 frk0 0 ⟨ζ,hh,i1,gp1,trivial⟩
  refine ⟨by omega,one,one0,by omega,hie,by omega,by omega,by omega,rn,hk, ?_⟩
  have hS:=pr.S_eq
  have hK:=pr.det_eq
@@ -358,7 +377,7 @@ theorem native_degree_rows (data:A.TerminalData B r) (input:NativeInputs A r) :
  have base15:terminalSmall.Predicate15 x:=by
   change 2*(dp:ℚ)+(d₁:ℚ)+1≤(a:ℚ)+(h:ℚ)
   have b:=A.first_cross_degree bn Pn
-  have intH:2*dp+d₁+1≤ a+h:=by unfold a h dp d₁; linarith only[b]
+  have intH:2*dp+d₁+1≤ a+h:=by unfold a h dp d₁; exact Int.not_lt.mp fun ζ=>FQ.f4 frk0 1 ⟨ζ,b,trivial⟩
   exact_mod_cast intH
  have base16:terminalSmall.Predicate16 x:=by
   change (e:ℚ)=2*(d₁:ℚ)+2*(dy:ℚ)+(dp:ℚ)+(-(fo:ℚ))+2*(ρ:ℚ)
@@ -602,7 +621,7 @@ theorem local_wall1_III_6438 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
        linarith only[b0,bi,hGH,hH16,hc0,hw_eq,h2Kw,h10r8',ha1,hv1',hδ0,he_le1]
      ·have h4K6:6*H+4*r-4*w≤4*K:=by
        have hHb6:6*H≤H*b:=by nlinarith only[hb6,hH16]
-       linarith only[b0,bi,hHb6,hb_eq,hz0]
+       exact Int.not_lt.mp fun ζ=>FQ.f8 frk1 0 ⟨ζ,b0,bi,hHb6,hb_eq,hz0,trivial⟩
       let t:=3*r-2*H
       have ht_lo:n.leading-δ+4*v≤t:=by
        dsimp only[t]; linarith only[b0,bi,hw_2r,hw_eq,hGH]
@@ -706,7 +725,7 @@ theorem native_terminal_wall1_III_global_6438
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)

@@ -174,6 +174,87 @@ theorem tangentFar60 [Infinite L] (v:Inputs g B d e P Q a k M)
  simp only[se]
  exact (v.restrict r).tangentFarPos60 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (trial.restrict r)
   (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) gd pr low top (fun i=>qu i) η z le
+theorem tangentPairPos67 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
+  (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p 2) (trial:Trial g d P Q p w)
+  (ks:∀i,k i=a i+V+c*p i)
+  (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
+  (gd:g.natDegree=d) (pr:g.map (evalRingHom 0)≠0) (low:(g.coeff d).eval 0=0)
+  (top:(B.coeff e).eval 0=0) (qu:∀i,(Q i).eval 0≠0)
+  (η z:ℝ) (le:(c:ℝ)≤6*η):
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*((2:ℝ)/(2+1))+((c:ℝ)-6*η)*((w:ℝ)+V/3)
+  ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)-1+(V:ℝ)/3*e+
+   3*z^2*∑i,∑j,kernel P Q M i j:=by
+ obtain ⟨m,_⟩:=measure_zero_exists L
+ obtain ⟨h,r⟩:=fac_pad m v.gn v.gd
+ let R:ℝ:=1+∑i,(M i:ℝ)
+ have rp:0< R:=by unfold R;positivity
+ have mr (i:I):(M i:ℝ)≤ R:=by
+  exact le_add_of_nonneg_of_le zero_le_one (Finset.single_le_sum (f:=fun i=>(M i:ℝ))
+   (fun i _=>by positivity) (Finset.mem_univ _))
+ have eq:kernel P Q M =
+   fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j):=by
+  ext i j;exact (v.depth m pos i j).symm
+ have ex (i:I):(a i:ℝ)+V/3=m.val h.z+V/3 +
+   ∑j,(Point.paths m).d (v.tag m pos i) (h.points R rp j):=by
+  rw[v.exacts m pos h rp mr i]
+  change _=_ + ∑j,(v.tag m pos i).depth (h.points R rp j)
+  ring
+ have vn:0≤(V:ℝ)/3:=by positivity
+ obtain ⟨l,ln,lv,lu,lc⟩:=(Point.paths m).projectPlus (F:=Fin e)
+  (v.tag m pos) (fun i=>2*(a i:ℝ)+(k i:ℝ)) (fun i=>(a i:ℝ)+V/3)
+  (h.points R rp) (m.val h.z+V/3)
+  (fun j=>m.val (form (B.map ι) e (h.α j).x (h.α j).y)-min 1 (m.val (h.α j).y))
+  (add_nonneg h.nn vn) ex (v.saveFar60 m pos h r rp mr top qu)
+  (by
+   intro up
+   by_cases vh:0< V
+   ·exact v.chargeExtra m pos (vert vh).2 rp mr (vert vh).1
+   have vv:V=0:=Nat.eq_zero_of_not_pos vh
+   exact v.chargeVert m pos h rp mr (by simpa [vv] using up))
+ have cov:=cover54 trial v.pq pm sh (.inr (.inr (.inr rfl))) η
+ norm_num only [Nat.cast_ofNat] at cov
+ rw[eq] at cov ⊢
+ refine tangent54 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+  (a:=fun i=>(a i:ℝ)+V/3) (p:=fun i=>(p i:ℝ)) l
+  (fun _ _=>Point.sym _ _) lv _ _ _ _ _ _ (trial.upper v m pos h rp vn ln lu) ?_ le (by norm_num;exact cov)
+ apply le_trans _ (lc.trans _)
+ ·apply Finset.sum_le_sum
+  intro i _
+  rw[ks]
+  push_cast
+  exact le_of_eq (by ring)
+ ·have eq:=(credit h r v.bd v.rn).2
+  rw[Fintype.card_fin] at eq ⊢
+  rw[Finset.sum_sub_distrib]
+  linarith only[eq,topSum60 h gd pr low]
+theorem tangentPair67 [Infinite L] (v:Inputs g B d e P Q a k M)
+  (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p 2) (trial:Trial g d P Q p w)
+  (ks:∀i,k i=a i+V+c*p i)
+  (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
+  (gd:g.natDegree=d) (pr:g.map (evalRingHom 0)≠0) (low:(g.coeff d).eval 0=0)
+  (top:(B.coeff e).eval 0=0) (qu:∀i,(Q i).eval 0≠0)
+  (η z:ℝ) (le:(c:ℝ)≤6*η):
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*((2:ℝ)/(2+1))+((c:ℝ)-6*η)*((w:ℝ)+V/3)
+  ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)-1+(V:ℝ)/3*e+
+   3*z^2*∑i,∑j,kernel P Q M i j:=by
+ let r:=fun i=>0< M i
+ letI:DecidablePred r:=fun i=>Nat.decLt 0 (M i)
+ have zero (i:I) (hi:¬r i):M i=0:=Nat.eq_zero_of_not_pos hi
+ have sm (i:I) (hi:¬r i):(a i:ℝ)+V/3=0:=by
+  have hc:=v.cap i
+  rw[ks,zero i hi] at hc
+  simp[show a i=0 by omega,show V=0 by omega]
+ have sp (i:I) (hi:¬r i):(p i:ℝ)=0:=by
+  have hc:=pm i;rw[zero i hi] at hc
+  simp[show p i=0 by omega]
+ have sn (i:I) (hi:¬r i):(∑j,kernel P Q M i j)=0:=by
+  simp[kernel,zero i hi]
+ have se (i:I):(∑j,kernel P Q M i j)=∑j:Subtype r,kernel P Q M i j:=
+  trim r _ (fun j hj=>by simp[kernel,zero j hj])
+ rw[trim r _ sm,trim r _ sp,trim r _ sn]
+ simp only[se]
+ exact (v.restrict r).tangentPairPos67 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (trial.restrict r)
+  (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) gd pr low top (fun i=>qu i) η z le
 end Inputs
 
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push

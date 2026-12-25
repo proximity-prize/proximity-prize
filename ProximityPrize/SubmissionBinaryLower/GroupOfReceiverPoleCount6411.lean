@@ -228,23 +228,23 @@ set_option linter.unusedSimpArgs false
 private theorem fourth_add (a b:K):(a+b)^4=a^4+b^4:=by
  rw[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,
   ← pow_mul,← pow_mul]
-private theorem term_bound (l:K) (c a b:K[X]) (hc:c.natDegree≤4598376)
-  (ha:a.natDegree≤404076) (hb:b.natDegree≤404076):(C l*c*a*b).natDegree≤5406528:=by
+private theorem term_bound (l:K) (c a b:K[X]) (hc:c.natDegree≤4600426)
+  (ha:a.natDegree≤406126) (hb:b.natDegree≤406126):(C l*c*a*b).natDegree≤5412678:=by
  have t:=natDegree_mul_le (p:=C l*c*a) (q:=b)
  have u:=natDegree_mul_le (p:=C l*c) (q:=a)
  have v:=natDegree_C_mul_le l c
  omega
 private theorem determinant_zero (A B C₀ a b c:K[X]) (l m n:K)
-  (degA:A.natDegree≤4598376) (degB:B.natDegree≤4598376) (degC:C₀.natDegree≤4598376)
-  (dega:a.natDegree≤404076) (degb:b.natDegree≤404076) (degc:c.natDegree≤404076)
-  (T:Finset I) (many:5406528<3*T.card)
+  (degA:A.natDegree≤4600426) (degB:B.natDegree≤4600426) (degC:C₀.natDegree≤4600426)
+  (dega:a.natDegree≤406126) (degb:b.natDegree≤406126) (degc:c.natDegree≤406126)
+  (T:Finset I) (many:5412678<3*T.card)
   (atSite:∀ i∈T,∃ y₀ y₁ y₂:K,
    (X-C (BinaryIRSProfile.domain i))^3∣A+a*C y₀ ∧
    (X-C (BinaryIRSProfile.domain i))^3∣B+b*C y₁ ∧
    (X-C (BinaryIRSProfile.domain i))^3∣C₀+c*C y₂∧l*y₀+m*y₁+n*y₂=0):
   C l*A*b*c+C m*B*c*a+C n*C₀*a*b=0:=by
  let Q:=C l*A*b*c+C m*B*c*a+C n*C₀*a*b
- have deg:Q.natDegree≤5406528:=
+ have deg:Q.natDegree≤5412678:=
   (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans
    (max_le (term_bound l A b c degA degb degc) (term_bound m B c a degB degc dega)))
     (term_bound n C₀ a b degC dega degb))
@@ -264,8 +264,8 @@ private theorem determinant_zero (A B C₀ a b c:K[X]) (l m n:K)
   Q bad (fun _=> 3) van
  have exactCount:T.card*3≤ Q.natDegree:=by simpa using h
  omega
-private theorem source_degrees (D:KerD45Data) (hi:D.W_F≤5646950):
-  (D.gj 0).natDegree≤4598376∧(D.gj 2).natDegree≤404076:=by
+private theorem source_degrees (D:KerD45Data) (hi:D.W_F≤5649000):
+  (D.gj 0).natDegree≤4600426∧(D.gj 2).natDegree≤406126:=by
  have c:=D.natDegree_gj_le 0
  have a:=D.natDegree_gj_le 2
  change (D.gj 0).natDegree≤ D.W_F+1-1048575 at c
@@ -303,17 +303,18 @@ theorem zero_middle_seed_secant6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u�
   unfold T KerD45Data.n2 KerD45Data.n3
   exact high_count Finset.univ d₀.D.k
  have plane:=(native_representative_beta_gates d₀ ⟨low.gapLo,low.degreeHi,low.orderCap⟩ geom).2
- change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<506021 at plane
+ have plane:d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<508141:=by unfold wY at plane;omega
  have part:=d₀.D.n_sum_eq_N
  change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
  have lo:=d₀.D.hWF_lo
  change 5242875≤ d₀.D.W_F+1 at lo
- have many:5406528<3*T.card:=by omega
+ have many:5412678<3*T.card:=by omega
  have hz:=d₀.generic_middle_zero clean mid
  have m₁:d₁.D.gj 1=0:=by rw[d₁.middle_specialization,hz,Polynomial.map_zero]
  have m₂:d₂.D.gj 1=0:=by rw[d₂.middle_specialization,hz,Polynomial.map_zero]
- have b₀:=source_degrees d₀.D low.degreeHi
- have cap:f.WF≤5646950:=d₀.weight ▸ low.degreeHi
+ have dh:d₀.D.W_F≤5649000:=by have:=low.degreeHi;omega
+ have b₀:=source_degrees d₀.D dh
+ have cap:f.WF≤5649000:=d₀.weight ▸ dh
  have b₁:=source_degrees d₁.D (d₁.weight.trans_le cap)
  have b₂:=source_degrees d₂.D (d₂.weight.trans_le cap)
  apply determinant_zero _ _ _ _ _ _ _ _ _ b₀.1 b₁.1 b₂.1 b₀.2 b₁.2 b₂.2 T many
@@ -425,7 +426,7 @@ theorem receiver_at_seed {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   unfold KerD45Data.n2 KerD45Data.n3
   exact countHigh _ _
  have plane:=(native_representative_beta_gates d₀ ⟨low.gapLo,low.degreeHi,low.orderCap⟩ geom).2
- change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<506021 at plane
+ have plane:d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<508141:=by unfold wY at plane;omega
  have part:=d₀.D.n_sum_eq_N
  change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
  have wf:d.D.W_F=d₀.D.W_F:=d.weight.trans d₀.weight.symm

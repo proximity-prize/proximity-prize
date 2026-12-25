@@ -19,8 +19,8 @@ section
 /-- The net order after removing both vertical factors is V-k.
 The opposite shifts in the resultant account for the factor on the right. -/
 theorem fee63 {n z bound:ℝ} (pos:0<n)
-  (ze:(z=zFlex60 e ∧ bound=(if e=13 then 30 else 28)) ∨
-      (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 16)))
+  (ze:(z=zFlex60 e ∧ bound=(if e=13 then 28 else 28)) ∨
+      (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2)))
   (lo:13≤e) (hi:e≤15) {a b K R S:ℝ} (r V k:ℕ)
   (te:a=b+n*c) (sp:v=0∨r=0)
   (net:V+2*t+r=3*c+2*v+k)
@@ -47,8 +47,8 @@ theorem fee63 {n z bound:ℝ} (pos:0<n)
     linarith only[p,rt,sum,h0,cp,vp',tp,kp,vp]
 
 theorem billed65 [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.card I)
-  (ze:(((z=zFlex60 e ∧ bound=(if e=13 then 30 else 28)) ∨
-      (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 16))) ∧ rate=recovery60 e) ∨ (e=14 ∧ z=14/3 ∧ bound=2 ∧ rate=28/3)) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
+  (ze:(((z=zFlex60 e ∧ bound=(if e=13 then 28 else 28)) ∨
+      (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2))) ∧ rate=recovery60 e) ∨ (e=14 ∧ z=14/3 ∧ bound=2 ∧ rate=28/3)) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
@@ -136,8 +136,8 @@ theorem billed65 [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.car
   norm_num at cost sum
   linarith only[q,cost,sum,Nat.cast_nonneg (α:=ℝ) t,Nat.cast_nonneg (α:=ℝ) c,Nat.cast_nonneg (α:=ℝ) k]
 theorem billed63 [Fintype I] [Infinite L] {z bound:ℝ} (pos:0< Fintype.card I)
-  (ze:(z=zFlex60 e ∧ bound=(if e=13 then 30 else 28)) ∨
-      (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 16))) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
+  (ze:(z=zFlex60 e ∧ bound=(if e=13 then 28 else 28)) ∨
+      (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2))) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)

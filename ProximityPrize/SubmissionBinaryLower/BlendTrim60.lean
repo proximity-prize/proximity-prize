@@ -10,7 +10,7 @@ set_option maxRecDepth 6300
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 theorem scaleBlend60 (N d z r G w k L budget:ℝ)
   (n:72000000≤ N) (dl:0≤ d) (du:d≤8) (sl:0≤ z) (su:z≤4*d+18)
-  (rl:0≤ r) (ru:r≤6800) (wl:0≤ w) (wu:w≤1051800)
+  (rl:0≤ r) (ru:r≤7100) (wl:0≤ w) (wu:w≤1052000)
   (gl:0≤ G-d*w) (ll:0≤ L) (lu:L≤15100000) (kl:N*L≤ k)
   (win:2*(z/N)*(4*(N*G+d*(N*r))+k) ≤
     budget+(z/N)^2*(2*(N*G+d*(N*r))+k+(N-1)*(N*w+2*(N*r)))):
@@ -36,7 +36,7 @@ theorem scaleBlend60 (N d z r G w k L budget:ℝ)
   linarith only[q,h,mul_le_mul_of_nonneg_right n (sub_nonneg.mpr dl),n,dl]
  have prod:=mul_le_mul_of_nonneg_right dec (show 0≤2*(G+d*r)+L by positivity)
  have bot:2*(G+d*r)+L≤2*(G-d*w)+32500000:=by
-  linarith only[lu,mul_le_mul_of_nonneg_left (show w+r≤1058600 by linarith) dn,du]
+  linarith only[lu,mul_le_mul_of_nonneg_left (show w+r≤1059100 by linarith) dn,du]
  have end1:=mul_le_mul_of_nonneg_left bot dn
  linarith only[norm,prod,end1,bot,mul_le_mul_of_nonneg_right du gl,gl,dl]
 structure Rates60 (t w r L C:ℝ):Prop where
@@ -49,7 +49,7 @@ structure Rates60 (t w r L C:ℝ):Prop where
 theorem choose60 {t w r L C:ℝ} (price:Rates60 t w r L C)
  (N d e G J k f:ℝ)
  (nn:72000000≤N) (dl:d=0∨1≤d) (du:d≤8)
- (fl:0≤f) (fr:f≤r) (ru:r≤6800) (wl:0≤ w) (wu:w≤1051800)
+ (fl:0≤f) (fr:f≤r) (ru:r≤7100) (wl:0≤ w) (wu:w≤1052000)
  (gl:0≤G-d*w) (em:e=2*d+14∨e=2*d+15∧2*(d*w)+2*w≤2*G+3*t+6)
  (jl:J≤2*G+13*w+3*t+5)
  (kl:N*(L+8*f)≤k)
@@ -85,17 +85,17 @@ end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 set_option maxHeartbeats 1850000
-noncomputable def minimum60 (t b u z ℓ J credit fee:ℝ):ℝ:=(2*(4*1048575+t-4*b-u-5*z)+4*1477620-4*ℓ-4*J+credit-fee+11*(b+z))
+noncomputable def minimum60 (t b u z ℓ J credit fee:ℝ):ℝ:=(2*(4*1048575+t-4*b-u-5*z)+4*1477540-4*ℓ-4*J+credit-fee+11*(b+z))
 noncomputable def ceiling60 (t n m v i b u z J hG:ℝ):ℝ:=(4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG)+121*(b+z))
 def Criteria60 (credit fee t n m v b u z i J ℓ hG limit:ℕ):Prop:=
- ℓ+J≤1477620∧Rates60 t (1048575+(i:ℝ)) ((b:ℝ)+z-limit)
+ ℓ+J≤1477540∧Rates60 t (1048575+(i:ℝ)) ((b:ℝ)+z-limit)
    (minimum60 t b u z ℓ J credit fee) (ceiling60 t n m v i b u z J hG)
-theorem rates60 (credit fee t n m v b u z i J ℓ hG limit:ℤ) (h:ℓ+J≤1477620∧0≤(2*(4*1048575+t-4*b-u-5*z)+4*1477620-4*ℓ-4*J+credit-fee+11*(b+z))∧(2*(4*1048575+t-4*b-u-5*z)+4*1477620-4*ℓ-4*J+credit-fee+11*(b+z))+8*(b+z-limit)≤15100000∧
-  104*(1048575+i)+24*t+80*(b+z-limit)+500≤8*(2*(4*1048575+t-4*b-u-5*z)+4*1477620-4*ℓ-4*J+credit-fee+11*(b+z))∧
-  (4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG)+121*(b+z))+200+324*(1048575+i)+360*(b+z-limit)<36*(2*(4*1048575+t-4*b-u-5*z)+4*1477620-4*ℓ-4*J+credit-fee+11*(b+z))+23999900∧
-  10000*(4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG)+121*(b+z))+3900000+3002801*(1048575+i)+2164802*(b+z-limit)+240000*t<360200*(2*(4*1048575+t-4*b-u-5*z)+4*1477620-4*ℓ-4*J+credit-fee+11*(b+z))∧
-  100*(4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG)+121*(b+z))+39000+36321*(1048575+i)+32562*(b+z-limit)+2400*t<4020*(2*(4*1048575+t-4*b-u-5*z)+4*1477620-4*ℓ-4*J+credit-fee+11*(b+z))+439*(2*(1048575+i)-3*t-6)):
- ℓ+J≤1477620∧Rates60 t (1048575+(i:ℝ)) ((b:ℝ)+z-limit)
+theorem rates60 (credit fee t n m v b u z i J ℓ hG limit:ℤ) (h:ℓ+J≤1477540∧0≤(2*(4*1048575+t-4*b-u-5*z)+4*1477540-4*ℓ-4*J+credit-fee+11*(b+z))∧(2*(4*1048575+t-4*b-u-5*z)+4*1477540-4*ℓ-4*J+credit-fee+11*(b+z))+8*(b+z-limit)≤15100000∧
+  104*(1048575+i)+24*t+80*(b+z-limit)+500≤8*(2*(4*1048575+t-4*b-u-5*z)+4*1477540-4*ℓ-4*J+credit-fee+11*(b+z))∧
+  (4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG)+121*(b+z))+200+324*(1048575+i)+360*(b+z-limit)<36*(2*(4*1048575+t-4*b-u-5*z)+4*1477540-4*ℓ-4*J+credit-fee+11*(b+z))+23999900∧
+  10000*(4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG)+121*(b+z))+3900000+3002801*(1048575+i)+2164802*(b+z-limit)+240000*t<360200*(2*(4*1048575+t-4*b-u-5*z)+4*1477540-4*ℓ-4*J+credit-fee+11*(b+z))∧
+  100*(4*(20*1048575+9*t+20*i+14-20*b-9*u-19*z)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*b-3*u-18*z-18*i-5*J-5*hG)+121*(b+z))+39000+36321*(1048575+i)+32562*(b+z-limit)+2400*t<4020*(2*(4*1048575+t-4*b-u-5*z)+4*1477540-4*ℓ-4*J+credit-fee+11*(b+z))+439*(2*(1048575+i)-3*t-6)):
+ ℓ+J≤1477540∧Rates60 t (1048575+(i:ℝ)) ((b:ℝ)+z-limit)
    (minimum60 t b u z ℓ J credit fee) (ceiling60 t n m v i b u z J hG):=by
  rcases h with ⟨j,a,c,d,e,f,g⟩
  unfold minimum60 ceiling60
@@ -118,10 +118,10 @@ local notation (priority:=high) "X" => Polynomial.X
 theorem force60 {credit fee t n m v b u z i J ℓ hG limit:ℕ}
  {g A:L[X][X]} (c:Tier (1048575+i) (t+2) g A)
  (price:Criteria60 credit fee t n m v b u z i J ℓ hG limit)
- (sz:b+z≤6800) (ix:i≤3200)
+ (sz:b+z≤7100) (ix:i≤3400)
  (Q:I→ L[X]) (M:I→ℕ) (cp:ℕ) (large:72000000≤Fintype.card I)
  (dq:∀j,(Q j).natDegree+limit≤b+z)
- (signal:∀j,2*(4*1048575+t)+4*1477620+credit+8*(Q j).natDegree+11*(b+z)≤M j+2*(4*b+u+5*z)+4*(ℓ+J)+fee)
+ (signal:∀j,2*(4*1048575+t)+4*1477540+credit+8*(Q j).natDegree+11*(b+z)≤M j+2*(4*b+u+5*z)+4*(ℓ+J)+fee)
  (charge:cp+56*n+44*m+224*v+24*(2097166+12*b+3*u+18*z+18*i+5*J+5*hG)≤
     56*2097152+24*(7*t+8*(n+m)))
  (win:∀s:ℝ,2*s*(4*massV c.G c.d Q+(∑j,(M j:ℝ)))≤
@@ -141,7 +141,7 @@ theorem force60 {credit fee t n m v b u z i J ℓ hG limit:ℕ}
   simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N] using
     Finset.sum_le_sum (s:=Finset.univ) (fun j _=>s j)
  have a (j:I):minimum60 t b u z ℓ J credit fee+8*((Q j).natDegree:ℝ)≤(M j:ℝ):=by
-  have p:2*(4*1048575+(t:ℝ))+4*1477620+credit+8*(Q j).natDegree+11*((b:ℝ)+z)≤
+  have p:2*(4*1048575+(t:ℝ))+4*1477540+credit+8*(Q j).natDegree+11*((b:ℝ)+z)≤
     (M j:ℝ)+2*(4*(b:ℝ)+u+5*z)+4*((ℓ:ℝ)+J)+fee:=by exact_mod_cast signal j
   unfold minimum60
   linarith only[p]
@@ -165,11 +165,11 @@ theorem force60 {credit fee t n m v b u z i J ℓ hG limit:ℕ}
  have jl:(c.J:ℝ)≤2*c.G+13*(1048575+(i:ℝ))+3*t+5:=by
   have h:=c.le
   exact_mod_cast (show c.J≤2*c.G+13*(1048575+i)+3*t+5 by omega)
- have ru:(b:ℝ)+z-limit≤6800:=by
-  have k:(b:ℝ)+z≤6800:=by exact_mod_cast sz
+ have ru:(b:ℝ)+z-limit≤7100:=by
+  have k:(b:ℝ)+z≤7100:=by exact_mod_cast sz
   linarith only[k,Nat.cast_nonneg (α:=ℝ) limit]
  have h:=choose60 price.2 N c.d c.e c.G c.J _ f nn dj (by exact_mod_cast c.dm)
-   (by unfold f;positivity) fr ru (by positivity) (by exact_mod_cast (by omega:1048575+i≤1051800))
+   (by unfold f;positivity) fr ru (by positivity) (by exact_mod_cast (by omega:1048575+i≤1052000))
    (sub_nonneg.mpr (by exact_mod_cast c.lead)) ee jl p
  have g:=h (by
   intro s
@@ -223,7 +223,7 @@ theorem globalBound60 {limit credit fee:ℕ} {B A:BiPoly L}
  (clean:∀j∈U,IsCoprime (S j) D.ResY)
  (red:∀j∈U,(S j).natDegree+limit≤r.natDegree)
  (sub:U₀⊆U) (large:72000000≤U₀.card)
- (strong:∀j∈U₀,4*1477620+credit≤(∑i∈fitsProjective47 D (P j) (S j*t) t,unitFee60 D i)+4*(ℓ+Tloss47 D t)+fee)
+ (strong:∀j∈U₀,4*1477540+credit≤(∑i∈fitsProjective47 D (P j) (S j*t) t,unitFee60 D i)+4*(ℓ+Tloss47 D t)+fee)
  (costs:(∑v∈Graph47.strip44 D r t,capAt60 D v)+56*D.n0+44*D.n1+224*D.n3+
     24*(2097166+12*r.natDegree+3*u.natDegree+18*t.natDegree+18*ix+5*Tloss47 D t+
     5*(EuclideanDomain.gcd t (D.gj 0)).natDegree)≤56*2097152+24*(7*cost D+8*(D.n0+D.n1)))
@@ -385,8 +385,8 @@ theorem thin60 (U:Finset K) (P S:K→ K[X]) (t:K[X]) (nn:t≠0)
  ·exact Or.inl tx
 theorem strong60 {ℓ:ℕ} {p q A B c T:K[X]} (D:KerD45Data)
   (pa:p=c*A) (qb:q*T=c*B) (unit:IsCoprime q Ndom)
-  (many:4*1477620+cost D≤(∑i∈fitsProjective47 D p (q*T) T,unitFee60 D i)+4*(ℓ+Tloss47 D T)+(312060+2*D.n3)):
-  4*1477620+cost D≤(∑i∈fitsProjective47 D A B T,unitFee60 D i)+4*(ℓ+Tloss47 D T)+(312060+2*D.n3):=by
+  (many:4*1477540+cost D≤(∑i∈fitsProjective47 D p (q*T) T,unitFee60 D i)+4*(ℓ+Tloss47 D T)+(312821+2*D.n3)):
+  4*1477540+cost D≤(∑i∈fitsProjective47 D A B T,unitFee60 D i)+4*(ℓ+Tloss47 D T)+(312821+2*D.n3):=by
   have sub:fitsProjective47 D p (q*T) T⊆fitsProjective47 D A B T:=by
    intro i hi
    obtain ⟨m,tn,a⟩:=Finset.mem_filter.mp hi

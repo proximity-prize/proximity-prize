@@ -75,4 +75,3 @@ theorem jointBound62 (F:NativeRootLevel data) (five:F.j=5) :
    _ = _:=by rw[← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
  omega
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-
