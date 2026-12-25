@@ -1,8 +1,16 @@
+import ProximityPrize.SubmissionBinaryLower.TLongSmall67
+import ProximityPrize.SubmissionBinaryLower.TLongMiddle67
+import ProximityPrize.SubmissionBinaryLower.TLongTall67
+import ProximityPrize.SubmissionBinaryLower.TSourceMin67
+import ProximityPrize.SubmissionBinaryLower.TPolar67
 import ProximityPrize.SubmissionBinaryLower.TZHNilNew66
 import ProximityPrize.SubmissionBinaryLower.TZHFirstNew66
 import ProximityPrize.SubmissionBinaryLower.TZHLastNew66
 import ProximityPrize.SubmissionBinaryLower.TZH4New66
-import ProximityPrize.SubmissionBinaryLower.TZH5New66
+import ProximityPrize.SubmissionBinaryLower.TZ5Locator67
+import ProximityPrize.SubmissionBinaryLower.TZ5Plain67
+import ProximityPrize.SubmissionBinaryLower.TZ5Ratio67
+import ProximityPrize.SubmissionBinaryLower.TZ5Log67
 import ProximityPrize.SubmissionBinaryLower.TZH6New66
 import ProximityPrize.SubmissionBinaryLower.TDeep66
 import ProximityPrize.SubmissionBinaryLower.TZThree66
@@ -15,7 +23,6 @@ import ProximityPrize.SubmissionBinaryLower.TLocalUhstd63
 import ProximityPrize.SubmissionBinaryLower.TLocalU3hi63
 import ProximityPrize.SubmissionBinaryLower.TLocalE8lo63
 import ProximityPrize.SubmissionBinaryLower.TLocalU3lo63
-import ProximityPrize.SubmissionBinaryLower.TLocalE8hi63
 import ProximityPrize.SubmissionBinaryLower.JointEight63
 import ProximityPrize.SubmissionBinaryLower.TThird60
 import ProximityPrize.SubmissionBinaryLower.EvenCuts47
@@ -538,10 +545,30 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllone65 (hp x) (by omega) hl lj (by omega))
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
- ·apply ac.llmany65 (mul_nonpos_of_nonneg_of_nonpos (show 0≤(2:ℤ)^l by positivity) dn)
-  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllmany65 (hp x) (by omega) hl lj (by omega))
+ have bound (w:ℤ) (hw:w≤(2:ℤ)^l) :
+   (2:ℤ)^l*(∑ x∈S,ord x (rationalDerivative f/f))≤ -w:=by
+  have logdeg:(∑ x∈S,ord x (rationalDerivative f/f))≤ -1:=by
+   rw[terminal_sum_degree _ S Finset.subset_union_right]
+   exact terminal_log_degree fn df
+  have u:=mul_le_mul_of_nonneg_left logdeg (show 0≤(2:ℤ)^l by positivity)
+  rw[mul_neg_one] at u
+  exact u.trans (neg_le_neg hw)
+ by_cases hs:l≤5
+ ·apply ac.llsmall67 (mul_nonpos_of_nonneg_of_nonpos (show 0≤(2:ℤ)^l by positivity) dn)
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllsmall67 (source_at_zero67 data input x) (hp x) (by omega) hl lj (by omega) hs)
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
+ by_cases hm:l=6
+ ·apply ac.llmiddle67 (bound 64 (by rw[hm];decide))
+    (source_lower9_67 (B:=B) input j (by omega) J e Jn en gPow dPow)
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllmiddle67 (source_at_zero67 data input x) (hp x) (by omega) hl lj (by omega) hm)
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ have bl:(2:ℤ)^7≤2^l:=pow_le_pow_right₀ (by decide) (by omega)
+ apply ac.lltall67 (bound 128 bl) (source_lower10_67 (B:=B) input j (by omega) J e Jn en gPow dPow)
+ have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frlltall67 (source_at_zero67 data input x) (hp x) (by omega) hl lj (by omega))
+ simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+ exact pay
 
 end
 end
@@ -852,7 +879,7 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
    rw[mo] at lo ⊢
    have step:=Int.le_of_dvd (show 0<ord x (rationalDerivative M)-(ord x G+d) by omega) (dvd_sub dv gt)
    omega
-  have pt (x:L):=frzhfirstnew66 (hp x) j7 (tw x) hb (charges x).2.2.1 (charges x).2.2.2
+  have pt (x:L):=frzhfirstnew66 (polar_at67 data input x) (hp x) j7 (tw x) hb (charges x).2.2.1 (charges x).2.2.2
     hh (charges x).1 (charges x).2.1 (yr x) (rise x)
   apply ac.zhfirstnew66 dn yn₁
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
@@ -901,11 +928,76 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
     rw[mul_comm,←pow_succ];exact pow_dvd_pow _ (by omega)
    have t:=Deep66.small_zero x mn dz dr l form _ (dvd_trans dv (hp x).zd)
    dsimp only[tax];rw[←mo];exact t
-  have pt (x:L):=frzhlastnew66 (hp x) j7 (tw x) hb (charges x).2.2.1 (charges x).2.2.2
+  have pt (x:L):=frzhlastnew66 (polar_at67 data input x) (hp x) j7 (tw x) hb (charges x).2.2.1 (charges x).2.2.2
    hh (yl x) (ny x) (zy x)
   unfold tax at pt
   apply ac.zhlastnew66 dn yn₁
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
+set_option maxHeartbeats 2700000 in
+theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
+  (J e:K[X]) (Jn:J≠0) (en:e≠0)
+  (gPow:A.secondG B=J^(2^5)) (dPow:B.den=e^(2^5))
+  (df₂:(J*e).derivative≠0)
+  (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^0))
+  (tw:∀x:L,(ord x (ext (A.terminalY B))+ord x f)%4≤1) :
+  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
+ let y₀:=ext (A.terminalY B)
+ let S:=basicSites A B ∪ terminalSupport (rationalDerivative f/f)
+ have hp:=at_frame data input 5 0 (by decide) (.inr (by decide)) J e Jn en gPow dPow f df hf
+ have sp:=z5split67 J e en gPow dPow
+ have fn:f≠0:=Z5.nz df
+ have mo (x:L):ord x (y₀*f)=ord x y₀+ord x f:=ord_mul x sp.nz fn
+ have tw' (x:L):ord x (y₀*f)%4≤1:=by rw[mo];exact tw x
+ have ce (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 5 J x=g-g%64:=by
+  have t:=terminal_power_order 5 J Jn x
+  dsimp only at t
+  rw[←gPow] at t
+  have ce:=t.2.2.1
+  have g0:=t.2.1
+  clear * - ce g0
+  dsimp only
+  norm_num at ce g0 ⊢
+  omega
+ rcases Z5.three sp df tw' with plain|⟨T₀,deg,alt⟩
+ ·have ac:=account data input 5 J e Jn en gPow dPow df₂ S Finset.subset_union_left
+  have dn:=log_sum f fn df S Finset.subset_union_right
+  have pt (x:L):=z5_plain67 (hp x) (tw x) (ce x) (fun _=>by
+   have t:=plain x
+   rw[mo] at t
+   exact t)
+  apply ac.zh5plain67 dn
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
+ let S' := S ∪ terminalSupport T₀
+ have ac:=account data input 5 J e Jn en gPow dPow df₂ S'
+   (Finset.subset_union_left.trans Finset.subset_union_left)
+ have dn:=log_sum f fn df S' (Finset.subset_union_right.trans Finset.subset_union_left)
+ have dy:(∑ x∈S',ord x T₀)≤0:=by
+  rw[terminal_sum_degree _ S' Finset.subset_union_right]
+  exact deg
+ have near (x:L) (hu:ord x f=0) (hn:0<ord x (f+1)) (hg:0<ord x (ext (planeMap (A.secondG B)))) :
+   Z5.Near y₀ f x:=by
+  have t:=hp x
+  refine ⟨t.st.en,t.st.eu,?_,hu,hn⟩
+  have nn:B.den≠0:=by rw[dPow];exact pow_ne_zero _ en
+  dsimp only[y₀]
+  rw[z5dy67,ord_pow x (extN5 nn)]
+  rcases t.cases with l|r
+  ·exact False.elim ((ne_of_gt hg) l.1)
+  rw[r.2.1,mul_zero]
+ rcases alt with ⟨yl,ny⟩|⟨yl,ny⟩
+ ·have pt (x:L):=z5_ratio67 (hp x) (tw x) (ce x) (y:=ord x T₀)
+    (by have t:=yl x;rw[mo] at t;exact t)
+    (fun hu hn hg=>ny x (near x hu hn hg))
+  apply ac.zh5ratio67 dn dy
+  have pay:=Finset.sum_le_sum (s:=S') (fun x _ => pt x)
+  simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
+ ·have pt (x:L):=z5_log67 (hp x) (tw x) (y:=ord x T₀)
+    (by have t:=yl x;rw[mo] at t;exact t)
+    (fun hu hn hg=>ny x (near x hu hn hg))
+  apply ac.zh5log67 dn dy
+  have pay:=Finset.sum_le_sum (s:=S') (fun x _ => pt x)
   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
 theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
@@ -951,20 +1043,7 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
   ·subst j
-   have ce (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 5 J x=g-g%64:=by
-    have t:=terminal_power_order 5 J Jn x
-    dsimp only at t
-    rw[←gPow] at t
-    have ce:=t.2.2.1
-    have g0:=t.2.1
-    clear * - ce g0
-    dsimp only
-    norm_num at ce g0 ⊢
-    omega
-   have pt (x:L):=frzh5new66 (hp x) (tw x) (ce x)
-   apply ac.zh5new66 dn
-   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
-   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
+   exact fifth67 data input J e Jn en gPow dPow df₂ f df hf tw
   ·subst j
    have ce (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 6 J x=g-g%128:=by
     have t:=terminal_power_order 6 J Jn x
@@ -976,12 +1055,12 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
     dsimp only
     norm_num at ce g0 ⊢
     omega
-   have pt (x:L):=frzh6new66 (hp x) (tw x) (ce x)
+   have pt (x:L):=frzh6new66 (polar_at67 data input x) (hp x) (tw x) (ce x)
    apply ac.zh6new66 dn
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
   exact zero_high66 data input j J e Jn en gPow dPow df₂ jh f df hf tw
- ·have pt (x:L):=fruhstd63 (hp x) j4 ((tw_local yn fn x a).2 zero).1
+ ·have pt (x:L):=fruhstd63 (polar_at67 data input x) (hp x) j4 ((tw_local yn fn x a).2 zero).1
     (by rw[ey];exact ((tw_local yn fn x a).2 zero).2)
     (by rw[ey];intro hu;exact tw_near yn fn (add_one df) x a hu ty zero)
   have yn':(∑x∈S,twcost a P x)≤0:=tw_sum a P S Finset.subset_union_right
@@ -1014,12 +1093,20 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
    ((Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr Jn)
    ((Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr en) f fn df _ _ (gm x) (em x)
  by_cases mz:m=0
- ·have pt (x:L):=frz3strong66 (hp x) ((aux x).2 mz)
-  apply ac.z3 dn
-  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
-  simp only[←eq] at pay
-  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
-  exact pay
+ ·rcases eight_cases63 input J e Jn en gPow dPow S with high|fee
+  ·have nn (x:L):0≤e8Credit64 D x:=by unfold e8Credit64;split <;> decide
+   have pt (x:L):=frz3high67 (polar_at67 data input x) (hp x) ((aux x).2 mz) (nn x) (sourceCredit64 data input x)
+   apply ac.z3high67 dn high (creditSum64 (A:=A) (B:=B) (r:=r) S)
+   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+   simp only[←eq] at pay
+   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+   exact pay
+  ·have pt (x:L):=frz3low67 (hp x) ((aux x).2 mz)
+   apply ac.z3low67 dn fee
+   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+   simp only[←eq] at pay
+   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+   exact pay
  have cp:=native_hasseR_global_divisor_cap A B 3 J e Jn gPow dPow f fn mz S
   (Finset.subset_union_left.trans Finset.subset_union_right)
   (Finset.subset_union_right.trans Finset.subset_union_right)
@@ -1034,14 +1121,16 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
  rcases eight_cases63 input J e Jn en gPow dPow S with high|fee
  ·rcases eight_middle66 input J e Jn en gPow dPow S
    ((Finset.subset_union_right.trans Finset.subset_union_left).trans Finset.subset_union_left) with high64|der|fee
-  ·have pt (x:L):=fru3hi63 (hp x) ((aux x).1 mz)
+  ·have pt (x:L):=fru3hi63 (polar_at67 data input x) (hp x) ((aux x).1 mz)
    apply ac.u3hi63 dn ym high64
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
    exact pay
-  ·have pt (x:L):=fru3de66 (hp x) ((aux x).1 mz)
-   apply ac.u3de66 dn ym high der
+  ·have nn (x:L):0≤e8Credit64 D x:=by unfold e8Credit64;split <;> decide
+   have pt (x:L):=fru3de66 (polar_at67 data input x) (hp x) ((aux x).1 mz) (nn x) (sourceCredit64 data input x)
+   apply ac.u3de66 dn ym high der (creditSum64 (A:=A) (B:=B) (r:=r) S)
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+   simp only[←eq] at pay
    simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
    exact pay
   ·have pt (x:L):=fru3lo63 (hp x) ((aux x).1 mz)

@@ -35,7 +35,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
   (reward:ℝ) (paid:reward=0∨reward=1∧A₄.eval 0=0∧(B.coeff e).eval 0=0∧∀i,(Q i).eval 0≠0):
   lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-   (if e=13 then (31:ℝ) else 1497/50)*d₀:=by
+   (if e=13 then (1401/50:ℝ) else 1401/50)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=forced53 N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -50,9 +50,9 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   exact pp
  have nn:=lowMarkerNN60 d₀ A₂ h x
  have lift (fee:lowScope60 h B e P Q a p g≤lowCorePrice62 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (31:ℝ) else 1497/50)*d₀):
+      (if e=13 then (1401/50:ℝ) else 1401/50)*d₀):
     lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (31:ℝ) else 1497/50)*d₀:=by
+      (if e=13 then (1401/50:ℝ) else 1401/50)*d₀:=by
    have r1:reward≤1:=by rcases paid with u|⟨u,_⟩<;>rw[u]<;>norm_num
    unfold lowBase60 lowCorePrice62 at *
    split_ifs at * <;>linarith only[fee,r1]
@@ -63,20 +63,26 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
     have h2:h.coeff 2=A₂:=by rw[src];simp[coeff_C_mul,coeff_X_pow]
     rw[←h2,fac,coeff_C_mul]
     exact dvd_mul_of_dvd_left (dvd_pow_self _ lo.ne') _
+   have ho:=base53 x src bb cc
+   have fc:X^2∣(f.comp (C (C x)+X)).coeff 1:=by
+    rw[fe,X_pow_dvd_iff]
+    intro i hi
+    rw[coeff_derivative,ho (i+1) 0 (by omega),zero_mul]
+   have via:=trialTwo63 (P:=P) (Q:=Q) (x:=x) (f:=f) fd v.hit (ex.resolve_right (fun no=>no ho)) fc
    exact v.lowCore60 he fac pr (makeTrial (w:=4) v'.hd v.hit (slope4 (split51 src fac) pr x))
-    (.inl lo) nn (ρ:=1/2) (.inr (.inr (.inr ⟨rfl,rfl,.inr lo,unique bb cc⟩))) fd fp fa
+    (.inl lo) nn (ρ:=1/2) (.inr (.inr (.inr ⟨rfl,rfl,.inr lo,unique bb cc⟩))) fd fp fa (fun _ _=>via)
   have no:¬X^2∣H.eval (C x):=by
    intro k
    apply cc
    rw[fac,eval_mul,eval_C,show (3:ℕ)=1+2 by decide,pow_add]
    exact mul_dvd_mul (pow_dvd_pow _ lo) k
   exact v.lowCore60 he fac pr (makeTrial (w:=1) v'.hd v.hit ⟨C x,eval_C,no⟩)
-   (.inl lo) nn (ρ:=1) (.inl ⟨rfl,rfl⟩) fd fp fa
+   (.inl lo) nn (ρ:=1) (.inl ⟨rfl,rfl⟩) fd fp fa (by intro _ h;omega)
  have dz:d₀=0:=by omega
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (31:ℝ) else 1497/50)*(0:ℕ):=by
+ have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (1401/50:ℝ) else 1401/50)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -85,7 +91,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   have tr:=makeTrial (w:=1) v.hd v.hit ⟨C x,eval_C,two⟩
   rcases Nat.eq_zero_or_pos g with rfl|gg
   ·exact (lowOne60 (v.repair (fun _=>pr) tr (fun _=>rfl) (by omega))).trans base
-  exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1) (.inl ⟨rfl,rfl⟩) fd fp fa
+  exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1) (.inl ⟨rfl,rfl⟩) fd fp fa (by intro;omega)
  by_cases thick:X∣A₂∧X^3∣h.eval (C x)
  case neg=>
   have s:∃T:L[X],T.eval 0=x∧¬X^3∣h.eval T:=by
@@ -96,10 +102,10 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   have tr:=makeTrial (w:=2) v.hd v.hit s
   rcases Nat.eq_zero_or_pos g with rfl|gg
   ·have rr:Repair h B e P Q a p 2 0 0 0:=v.repair (fun _=>pr) tr (fun _=>rfl) (by omega)
-   apply lift
-   refine le_trans ?_ base
    by_cases lb:∀i,p i=1→a i≤2
-   ·obtain ⟨S,c,k⟩:=fan
+   ·apply lift
+    refine le_trans ?_ base
+    obtain ⟨S,c,k⟩:=fan
     exact lowSimple66 rr ⟨S,by omega,k⟩ lb
    push Not at lb
    obtain ⟨i,ip,hi⟩:=lb
@@ -110,14 +116,32 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
     exact t
    have high3:high 3 (V(y i) h):=(valForm (h:=h) (k:=a i) qn (v.qn i) (ye i) v.hd.le (kh i)).down hi
    have twoFan:=slopeFanLow66 N src two thick fe fd v.hd.le v.pq ye slo v.hit ⟨i,ip,high3⟩
-   exact lowZero60 (F:=lowCorePrice62 e) (W:=2) rr (by decide) twoFan
-     (.inr (.inr (.inr rfl))) (.inl (by norm_num))
-     (by unfold etaFlex60 lowCorePrice62;split_ifs<;>norm_num)
+   have light:lowScope60 h B e P Q a p 0+reward≤lowBase60 e:=by
+    have bill:2*(etaFlex60 e)^2+12*etaFlex60 e≤lowBase60 e:=by
+     unfold etaFlex60 lowBase60;split_ifs<;>norm_num
+    rcases paid with paid|⟨rfl,low,top,qu⟩
+    ·rw[paid,add_zero]
+     exact lowZero60 (F:=lowBase60 e) (W:=2) rr (by decide) twoFan
+      (.inr (.inr (.inr rfl))) (.inl (by norm_num))
+      (by linarith only[bill])
+    let M:=capW a p 0 0
+    have cap (j:I):3*a j+2*0+0*p j≤M j:=by unfold M capW capV;omega
+    have pm (j:I):2*p j≤M j:=by unfold M capW capV;omega
+    have data:Inputs h B 4 e P Q a a M:=by
+     have same:demand a p 0 0=a:=by funext j;simp[demand]
+     simpa only [same,pow_zero,map_one,one_mul] using rr.inputs cap
+    have low':(h.coeff 4).eval 0=0:=by rw[src];simp[coeff_C_mul,coeff_X_pow,low]
+    have fee:=data.tangentPair67 pm twoFan tr (c:=0) (V:=0) (fun j=>by simp)
+     (by omega) v.hd pr low' top qu (etaFlex60 e) (zFlex60 e/Fintype.card I)
+     (by unfold etaFlex60;split<;>norm_num)
+    norm_num [lowScope60,M] at fee ⊢
+    linarith only[fee,bill]
+   exact light.trans (by rw[Nat.cast_zero,mul_zero,add_zero];linarith only[nn])
   apply lift
   have fan5:fan54 P Q p 5:=by
    obtain ⟨S,h,k⟩:=fan
    exact ⟨S,by omega,k⟩
-  exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=5/6) (.inr (.inl ⟨rfl,rfl,rfl,fan5⟩)) fd fp fa
+  exact v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=5/6) (.inr (.inl ⟨rfl,rfl,rfl,fan5⟩)) fd fp fa (by intro;omega)
  have ne:A₄.eval 0≠0:=by
   intro a4
   apply pr
@@ -161,13 +185,13 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  by_cases m:X^2∣A₂∧X^4∣h.eval (C x)
  case neg=>
   have tr:=makeTrial (w:=3) v.hd v.hit (slope3 (x:=x) src (fun a b=>m ⟨a,b⟩))
-  refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa) (by linarith only[lift'])
+  refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa (by intro;omega)) (by linarith only[lift'])
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
- have extra:499/50≤lowMarker60 0 A₂ h x:=by
+ have extra:467/50≤lowMarker60 0 A₂ h x:=by
   simp[lowMarker60,m]
   split<;>norm_num
  refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2)
-   (.inr (.inr (.inr ⟨rfl,rfl,.inl extra,sh⟩))) fd fp fa) (by linarith only[lift'])
+   (.inr (.inr (.inr ⟨rfl,rfl,.inl extra,sh⟩))) fd fp fa (by intro;omega)) (by linarith only[lift'])
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -220,8 +244,8 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
   (reward:ℝ) (paid:reward=0∨reward=1∧(μ (D.gj 2)).eval (point j)=0∧t.tier.e=13∧μ (D.gj 2)∣A.coeff 13):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.excess60 (some (point j))+reward≤lowBase60 t.tier.e+
-    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 499/50) else 0)+
-    (if t.tier.e=13 then (31:ℝ) else 1497/50)*d:=by
+    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 467/50) else 0)+
+    (if t.tier.e=13 then (1401/50:ℝ) else 1401/50)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)

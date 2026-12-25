@@ -13,7 +13,6 @@ import ProximityPrize.SubmissionBinaryLower.BetaLocal64high16L34
 import ProximityPrize.SubmissionBinaryLower.BetaLocal64high32L4
 import ProximityPrize.SubmissionBinaryLower.BetaHigh65
 import ProximityPrize.SubmissionBinaryLower.BetaLocal10bStep63
-import ProximityPrize.SubmissionBinaryLower.BetaDeep64
 import ProximityPrize.SubmissionBinaryLower.BetaOutside63
 import ProximityPrize.SubmissionBinaryLower.BetaFifteen62
 import ProximityPrize.SubmissionBinaryLower.BetaJoint62
@@ -363,7 +362,7 @@ theorem aggregate65 (F:NativeRootLevel data) (D₁:Lab data g)
 theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
  (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
  (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (five:F.j=5) (three:level F D₁=3):
- Rate.paid tall 4033966 (betaWeight D) D.n0 D.n1 D.n3
+ Rate.paid tall 4039761 (betaWeight D) D.n0 D.n1 D.n3
    (denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card J.card J₄.card:=by
  obtain ⟨hsa,hsr,hsτ,hsy,hso⟩:=betaPlaceSet_sums data
  let s:=betaPlaceSet data
@@ -391,7 +390,7 @@ theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
  have hdisj:Disjoint nodes ext:=Finset.disjoint_sdiff
  have hnode (i:I):
    w.den*(leadingOrder D (nativeDomainEmbedding i)%2)+w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i))≤
-   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+1329701*sourceOrder data (nativeDomainEmbedding i):=
+   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+1313000*sourceOrder data (nativeDomainEmbedding i):=
   node15 (atNode F D₁ c G M i) (M.cap i) levelEq (F.order_divides _) three
  have hext (x:L) (hx:x∈ext):w.den*(leadingOrder D x%2)≤cost x:=by
   have hout:Outside x:=fun i hi=>
@@ -401,12 +400,12 @@ theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
  have hx:=Finset.sum_le_sum (s:=ext) hext
  have hp:(∑ i:I,(w.i*mark J i+w.m*mark J₄ i))=w.i*J.card+w.m*J₄.card:=by
   rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,sum_mark,sum_mark]
- have hyMark:(∑ i:I,1329701*sourceOrder data (nativeDomainEmbedding i))=
-   1329701*∑ i:I,sourceOrder data (nativeDomainEmbedding i):=by rw[Finset.mul_sum]
+ have hyMark:(∑ i:I,1313000*sourceOrder data (nativeDomainEmbedding i))=
+   1313000*∑ i:I,sourceOrder data (nativeDomainEmbedding i):=by rw[Finset.mul_sum]
  have all:
     (∑ x∈s,w.den*(leadingOrder D x%2))+w.e*(nativeExceptionalTwoSites D).card≤
     (∑ x∈s,cost x)+(w.z*D.n0+w.o*D.n1-w.v*D.n3)+(w.i*J.card+w.m*J₄.card)+
-     1329701*(∑ i:I,sourceOrder data (nativeDomainEmbedding i)):=by
+     1313000*(∑ i:I,sourceOrder data (nativeDomainEmbedding i)):=by
   rw[←hs_union,Finset.sum_union hdisj,Finset.sum_union hdisj,Finset.sum_map,Finset.sum_map]
   rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
    Finset.sum_add_distrib,hp,hyMark,sum_pen,sum_node D M.cap] at hn
@@ -420,17 +419,17 @@ end
 section
 section
 def other (D:KerD45Data):Prop:=
- 279387*1000000≤1000000*betaWeight D+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
+ 279857*1000000≤1000000*betaWeight D+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
    1125920*(D.n3:ℤ)-108072*((denominator (D.gj 2)).natDegree:ℤ)
 private theorem tall_order64 (F:NativeRootLevel data) (h:6≤F.j):(64:ℤ)∣(F.order:ℤ):=by
  have hh:64∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 h
  exact_mod_cast hh
 theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I}
  (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (no:¬other D):
- (F.j≤2 ∧ Rate.paid corrected65 3999240
+ (F.j≤2 ∧ Rate.paid corrected65 3998904
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card) ∨
- (¬F.j≤2 ∧ Rate.paid tall 4033966
+ (¬F.j≤2 ∧ Rate.paid tall 4039761
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card):=by
  obtain ⟨g,c,_⟩:=data.rootK_form
@@ -455,7 +454,7 @@ theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I
   by_cases active:level F T≤2
   ·apply False.elim
    apply no
-   have pay:Rate.paid cross 4263070 (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
+   have pay:Rate.paid cross 4270241 (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
       (nativeExceptionalTwoSites D).card J.card J₄.card:=by
     rcases b₁.alt with h0|h1
     ·by_cases ll:level F T=0

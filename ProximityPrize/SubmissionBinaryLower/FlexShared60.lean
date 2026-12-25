@@ -28,7 +28,7 @@ theorem billedShared60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤(if e=13 then 1/2 else 16)*(c:ℝ)+19*t:=by
+    ≤(if e=13 then 1/2 else 31/2)*(c:ℝ)+19*t:=by
   exact billed63 pos (.inr ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
 end
 end Outside
@@ -58,7 +58,7 @@ theorem shared60 [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤(if e=13 then 1/2 else 16)*(c:ℝ)+19*tord T x:=by
+    ≤(if e=13 then 1/2 else 31/2)*(c:ℝ)+19*tord T x:=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -90,14 +90,15 @@ end
 end
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 section
-theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j)
+theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   (te:a=n*(4*j+u)) (ke:n*n*j≤k)
-  (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 1/2 else 16)*c+19*t):
+  (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 1/2 else 31/2)*c+19*t):
   6*(zFlex60 e/n)*a+v-q-3*(zFlex60 e/n)^2*k≤
-    (if e=13 then 1/2 else 16)*c+19*t+(if e=13 then 2376/100 else 303/25)*u-(if e=13 then 2649/50 else 45)*j:=by
+    (if e=13 then 1/2 else 31/2)*c+19*t+(if e=13 then 543/25 else 12)*u-(if e=13 then 4459/100 else 44)*j:=by
   rw[te] at fee ⊢
   have p:=mul_nonneg (sq_nonneg n) jj
-  interval_cases e <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,ke,fee]
+  have pu:=mul_nonneg (sq_nonneg n) uu
+  interval_cases e <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,pu,ke,fee]
 end
 section
 open Polynomial B6401ContactKerD B6407Prefix Sections51.Grove

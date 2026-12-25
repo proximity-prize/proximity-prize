@@ -138,7 +138,7 @@ theorem flat_native65 {D:KerD45Data} (S:KerD45Syzygy D)
   (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   {H:L[X]} (hn:H≠0) (eq:z43_rhs D=z43_lhs D*H)
-  (cap:D.W_F-5242874≤404076)
+  (cap:D.W_F-5242874≤406126)
   (flat:(H*z43_poly (z43_sites D 1)).derivative=0):
   ((D.gj 2).map ι).natDegree≤D.n0+(H*z43_poly (z43_sites D 1)).natDegree ∧
   2097172≤3*((D.gj 2).map ι).natDegree+5*(D.W_F-5242874)+12*D.n0+8*D.n1:=by

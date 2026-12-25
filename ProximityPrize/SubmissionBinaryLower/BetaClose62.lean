@@ -47,22 +47,22 @@ private theorem limit60 {D:KerD45Data} {p Q r:Fld[X]}
  change (D.gj 2).natDegree≤ D.W_F+1-5242875 at f2
  change (D.gj 1).natDegree≤ D.W_F+1-3145725 at f1
  omega
-private def shared65:J60.Rate:=⟨6741690,3296835,3712289,888940,36852,145530,97154⟩
+private def shared65:J60.Rate:=⟨6696512,3266639,3636077,904418,3342,160876,8324⟩
 theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q)
-  (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5646950) (height:mixed q f.F≤42*q)
+  (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5649000) (height:mixed q f.F≤42*q)
   (cap: ∀ i,f.k i≤3)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
-  (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤314300000+1145*count f.k 3)
-  (ev38:exceptionalCount f+3*(three f).card≤248400)
-  (deriv:300*(f.WF-5242874)+403*(count f.k 0+count f.k 1)<103400000+220*count f.k 3)
-  (h01:count f.k 0+count f.k 1≤253010)
-  (hEn3:exceptionalCount f+(three f).card≤248400)
-  (hn3:(three f).card≤82800)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤508140)
+  (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤315000000+1145*count f.k 3)
+  (ev38:exceptionalCount f+3*(three f).card≤252000)
+  (deriv:3000*(f.WF-5242874)+4059*(count f.k 0+count f.k 1)<1017480000+2473*count f.k 3)
+  (h01:count f.k 0+count f.k 1≤254070)
+  (hEn3:exceptionalCount f+(three f).card≤252000)
+  (hn3:(three f).card≤84000)
   (den:Fld[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (S:Finset Fld) (P:Fld→Fld[X]) (Az:Fld→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<74501)
   {z:Fld} (d:NativeAt f z (P z) (Az z))
   (s:KerD45Syzygy d.D) (p0:s.P0=0) (m21:s.M21≠0)
   {p Q r:Fld[X]} (data:NativeFlatBetaData s p Q r) (G:PlaceInputs d.D p Q r)
@@ -126,7 +126,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
   rfl
  rw[hwt,hn0_eq,hn1_eq,hn3_eq,stable,exc] at raw
  rcases raw with ⟨sm,raw⟩ | ⟨sm,raw⟩
- ·have common:J60.Rate.paid shared65 3999240 ((f.WF:ℤ)-5242874)
+ ·have common:J60.Rate.paid shared65 3998904 ((f.WF:ℤ)-5242874)
     (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
     (selected46 f).card (tightMarked54 f).card:=by
    clear * - raw b1 b2 sm
@@ -139,7 +139,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
     (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega) common
   exact UnifiedPayer42.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
    (UnifiedPayer42.surplus_of_affine hq f wfLo height cap den red hpass)
- ·have common:J60.Rate.paid J60.tall 4033966 ((f.WF:ℤ)-5242874)
+ ·have common:J60.Rate.paid J60.tall 4039761 ((f.WF:ℤ)-5242874)
    (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
    (selected46 f).card (tightMarked54 f).card:=by
    clear * - raw b1 b2 sm

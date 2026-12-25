@@ -70,7 +70,7 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<248400)
+  (charge:B6407LabelAlphabet.charge f<252000)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤wY)
   (many: ∀ P∈S,A≤(fits u P).card)
@@ -79,7 +79,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (low:orderCount f.k 0+orderCount f.k 1≤350000)
   (profile:429000+0*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-  (gap: ∀ P∈S,((54600-(orderCount f.k 3:ℤ)/40-((min 17300 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-429000)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (fits u P)+(((fits u P).card-1477620:ℕ):ℤ)):
+  (gap: ∀ P∈S,((54600-(orderCount f.k 3:ℤ)/40-((min 17300 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-429000)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (fits u P)+(((fits u P).card-1477540:ℕ):ℤ)):
   S.card≤5422:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
@@ -117,7 +117,7 @@ set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-abbrev agreement:ℕ:=1477620
+abbrev agreement:ℕ:=1477540
 abbrev weight:ℕ:=20653757
 def Agrees (u:I→K) (P:K[X]):Prop:=
  P.natDegree≤wY ∧
@@ -240,9 +240,9 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
   (shell: ∀ P∈S,LowFits6410 u P):
   S.card≤6_600_000_000_016_901:=by
  classical
- by_cases bigCharge:496800≤ B6410GroupedAlphabet.twiceCharge f
+ by_cases bigCharge:504000≤ B6410GroupedAlphabet.twiceCharge f
  ·exact (B6412ScalarAlphabet.grouped_alphabet_scalar_6412 f lift bigCharge S deg many roots).trans (by decide)
- have charge:B6407LabelAlphabet.charge f<248400:=by
+ have charge:B6407LabelAlphabet.charge f<252000:=by
   unfold B6407LabelAlphabet.charge B6410GroupedAlphabet.twiceCharge at *
   omega
  have hi:f.WF<5872020:=by
@@ -254,8 +254,8 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
   omega
  let very:Prop:=540000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
  let ultra:Prop:=429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
- let threshold:ℤ:=if ultra then ((if very then (36000-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-540000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (54600-(B6407GateOrdinary.count f.k 3:ℤ)/40-((min 17300 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3) else (if BLarge0X42.shortBand f.WF f.k then 73501 else 81501)
- have gt:threshold≤(if BLarge0X42.shortBand f.WF f.k then 73501 else 81501):=by
+ let threshold:ℤ:=if ultra then ((if very then (36000-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-540000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (54600-(B6407GateOrdinary.count f.k 3:ℤ)/40-((min 17300 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3) else (if BLarge0X42.shortBand f.WF f.k then 74501 else 82501)
+ have gt:threshold≤(if BLarge0X42.shortBand f.WF f.k then 74501 else 82501):=by
   unfold threshold
   by_cases hu:ultra
   ·rw [if_pos hu]
@@ -265,8 +265,8 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
    refine le_trans (bound _ _ _) ?_
    split<;>decide
   ·rw [if_neg hu]
- let large:=S.filter fun P=> threshold≤ G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1477620:ℕ):ℤ) else 0)
- let small:=S.filter fun P=> G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1477620:ℕ):ℤ) else 0)<threshold
+ let large:=S.filter fun P=> threshold≤ G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1477540:ℕ):ℤ) else 0)
+ let small:=S.filter fun P=> G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1477540:ℕ):ℤ) else 0)<threshold
  have largeBound:large.card≤16900:=by
   by_cases hu:ultra
   ·by_cases hv:very
@@ -298,7 +298,7 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
    (fun P hP=> roots P (Finset.mem_filter.mp hP).1)
    (fun P hP=> by
     have raw:=lt_of_lt_of_le (Finset.mem_filter.mp hP).2 gt
-    have pos:0≤(if ultra then (((fits u P).card-1477620:ℕ):ℤ) else 0):=by split<;>positivity
+    have pos:0≤(if ultra then (((fits u P).card-1477540:ℕ):ℤ) else 0):=by split<;>positivity
     exact lt_of_le_of_lt (le_add_of_nonneg_right pos) raw)
    (fun hu P hP=> by
     have hu':ultra:=hu
@@ -306,7 +306,7 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
    (fun P hP=> shell P (Finset.mem_filter.mp hP).1)
  have cover:S ⊆ large ∪ small:=by
   intro P hP
-  rcases lt_or_ge (G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1477620:ℕ):ℤ) else 0)) threshold with gap | gap
+  rcases lt_or_ge (G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1477540:ℕ):ℤ) else 0)) threshold with gap | gap
   ·exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hP,gap⟩)
   ·exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hP,gap⟩)
  exact (Finset.card_le_card cover).trans
@@ -721,7 +721,7 @@ end
 namespace ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 1200000
-theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolClaim 6466 79300112 268435456:=by
+theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolClaim 6467 79310354 268435456:=by
  have core:B6407NativeLabelAssembly.JetStabilizedPricing:=B6407NativeLabelAssembly.native_pricing6430 cls
  have hquad:B6410FactorCases.QuadraticCount 9_000_000_000_000_000_000:=by
   intro u₀ u₁ F hirr hD hdeg hf1 hW hZ S P Az hP hmatch hvan

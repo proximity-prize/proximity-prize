@@ -26,7 +26,7 @@ private theorem clip65 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
  (pol:a≤D∨4*a≤D+4*H+16)
  (pole:Pole65 a ρ τ) :
  (a≤D ∨ 4*a≤D+12*y ∨ 4*a≤2*H+D+14*y+4 ∨
-   14*a≤10*H+3*D+40*y+20-16*τ ∨ (1004≤D∧2*a≤5*D+100)):=by
+   (14*a≤10*H+3*D+40*y+20-16*τ ∧ a≤D+24*τ+20) ∨ (1004≤D∧2*a≤5*D+100)):=by
  by_cases sm:a≤D
  ·exact Or.inl sm
  by_cases h:4*a≤D+12*y
@@ -44,12 +44,12 @@ private theorem clip65 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
 private theorem ample65 {a H τ y D:ℤ}
  (big:64≤τ) (y1:y≤1) (lo:4≤D) (pol:a≤D∨4*a≤D+4*H+16) (mh:-1≤H)
  (cc:a≤D ∨ 4*a≤D+12*y ∨ 4*a≤2*H+D+14*y+4 ∨
-   14*a≤10*H+3*D+40*y+20-16*τ ∨ (1004≤D∧2*a≤5*D+100)):
- 890553≤505000*D+100000*H-140000*a+6000*τ:=by
+   (14*a≤10*H+3*D+40*y+20-16*τ ∧ a≤D+24*τ+20) ∨ (1004≤D∧2*a≤5*D+100)):
+ 891732≤505351*D+100000*H-142808*a+2899*τ:=by
  omega
 theorem uniform65_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 818064*(a%2)≤505000*(8*a+20*ρ-8*τ)+100000*H-140000*a+6000*τ+7132035+150352*i+910372*m:=by
+ 819148*(a%2)≤505351*(8*a+20*ρ-8*τ)+100000*H-142808*a+2899*τ+7141486+149236*i+911578*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -79,7 +79,7 @@ theorem uniform65_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem uniform65_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 818064*(a%2)≤505000*(8*a+20*ρ-8*τ)+100000*H-140000*a+6000*τ+3528589+150352*i+910372*m:=by
+ 819148*(a%2)≤505351*(8*a+20*ρ-8*τ)+100000*H-142808*a+2899*τ+3533265+149236*i+911578*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -96,8 +96,12 @@ theorem uniform65_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    simp at hy pol ⊢;subst y
    have ex:8*a+20*ρ-8*0≠ -8:=by intro hh;have:=(pos hh).1;omega
    have first0:8*a+20*ρ-8*0= -4→a=7→5≤H:=fun eq=> (first eq).1 rfl
-   clear * - ha tt hn mn mh d pol hrz az sz hru ex first0
-   omega
+   have dk:8*a+20*ρ-8*0= -4 ∨ 0≤8*a+20*ρ-8*0:=by clear * - ex d;omega
+   clear * - ha hn mn mh pol dk first0
+   rcases dk with dk|dk
+   · have alt:a≤2 ∨ a=7:=by clear * - ha pol dk;omega
+     rcases alt with alt|rfl <;> omega
+   ·omega
  have big:64≤τ:=by clear * - dv ht zero;omega
  rw[ite_eq_left (by omega:0<τ)] at hy
  rcases pol with ⟨z,_⟩|⟨_,pol⟩
@@ -147,15 +151,31 @@ theorem uniform65_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have pattern64:(τ-a-1)%10=0:=by clear * - az hy de dv;omega
    clear * - ha hn mn tt mh de dv big hy hH hru stopB tip more pay compact64 pattern64
    by_contra! no
-   have top:τ≤255:=by clear * - ha hn mn mh de big hy hH no tip tt;omega
-   have branches:τ=64∨τ=128∨τ=192:=by clear * - big dv top;omega
-   rcases branches with rfl|rfl|rfl
-   · have pick64:a=3∨a=13:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl <;> omega
-   · have pick64:a=7∨a=17∨a=27:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl|rfl <;> omega
-   · have pick64:a=1∨a=11∨a=21∨a=31∨a=41:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl|rfl|rfl|rfl <;> omega
+   have top:τ≤511:=by
+    clear * - ha hn mn mh de big hy hH no tip tt pay
+    by_cases high:2≤a
+    ·have hi:=pay high
+     have ta:=tip high
+     clear * - hi ta mn de big hy hH no tt
+     omega
+    ·omega
+   have small67:a≤26:=by clear * - ha hn mn mh de big hy hH no tip tt pay;omega
+   have branches:τ=64∨τ=128∨τ=192∨τ=256∨τ=320∨τ=384∨τ=448:=by clear * - big dv top;omega
+   rcases branches with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   · have pick:a=3∨a=13∨a=23:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl|rfl <;> omega
+   · have pick:a=7∨a=17:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl <;> omega
+   · have pick:a=1∨a=11∨a=21:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl|rfl <;> omega
+   · have pick:a=5∨a=15∨a=25:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl|rfl <;> omega
+   · have pick:a=9∨a=19:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl <;> omega
+   · have pick:a=3∨a=13∨a=23:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl|rfl <;> omega
+   · have pick:a=7∨a=17:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl <;> omega
 
  have ge12:-4≤8*a+20*ρ-8*τ:=by clear * - d de;omega
  by_cases good:4≤8*a+20*ρ-8*τ
@@ -165,7 +185,7 @@ theorem uniform65_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem uniform65_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 818064*(a%2)+(if 1≤a then 72489 else 0)≤505000*(8*a+20*ρ-8*τ)+100000*H-140000*a+6000*τ+150352*i+910372*m:=by
+ 819148*(a%2)+(if 1≤a then 72584 else 0)≤505351*(8*a+20*ρ-8*τ)+100000*H-142808*a+2899*τ+149236*i+911578*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -194,21 +214,32 @@ theorem uniform65_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have pay:1≤a→1≤ i:=fun aa=>s.two rfl aa (by omega) (by omega)
    clear * - ha hn mn tt de dv big hy hH hru az sz cc pay
    by_contra! no
-   have top:τ≤191:=by clear * - no hn mn big hH cc de hy ha pay;omega
-   have cases:τ=64∨τ=128:=by clear * - big top dv;omega
-   have small:a≤20:=by clear * - no hn mn big hH cc de hy ha pay;omega
-   have pattern:(τ-a-5)%10=0:=by clear * - az de hy dv;omega
-   rcases cases with rfl|rfl
-   · have pick:a=9∨a=19:=by clear * - pattern small ha;omega
+   have top:τ≤383:=by
+    clear * - no hn mn big hH cc de hy ha pay
+    rcases cc with c|c|c|c|c <;> omega
+   have small67:a≤25:=by
+    clear * - no hn mn big hH cc de hy ha pay
+    rcases cc with c|c|c|c|c <;> omega
+   have pattern64:(τ-a-5)%10=0:=by clear * - az de hy dv;omega
+   clear * - ha hn mn tt de big hy hH hru az sz pay no top dv small67 pattern64 cc
+   have branches:τ=64∨τ=128∨τ=192∨τ=256∨τ=320:=by clear * - big dv top;omega
+   rcases branches with rfl|rfl|rfl|rfl|rfl
+   · have pick:a=9∨a=19:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl <;> rcases cc with c|c|c|c|c <;> omega
+   · have pick:a=3∨a=13∨a=23:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl|rfl <;> rcases cc with c|c|c|c|c <;> omega
+   · have pick:a=7∨a=17:=by clear * - ha small67 pattern64;omega
      rcases pick with rfl|rfl <;> omega
-   · have pick:a=3∨a=13:=by clear * - pattern small ha;omega
-     rcases pick with rfl|rfl <;> omega
+   · have pick:a=1∨a=11∨a=21:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl|rfl <;> omega
+   · have pick:a=5∨a=15∨a=25:=by clear * - ha small67 pattern64;omega
+     rcases pick with rfl|rfl|rfl <;> omega
  have good:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
  have h:=ample65 big (by omega) good pol' (by omega) cc
  clear * - h hn mn;omega
 theorem uniform65_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 818064*(a%2)≤505000*(8*a+20*ρ-8*τ)+100000*H-140000*a+6000*τ-3865897:=by
+ 819148*(a%2)≤505351*(8*a+20*ρ-8*τ)+100000*H-142808*a+2899*τ-3873808:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -224,7 +255,7 @@ theorem uniform65_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem uniform65_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 818064*(a%2)≤505000*(8*a+20*ρ-8*τ)+100000*H-140000*a+6000*τ:=by
+ 819148*(a%2)≤505351*(8*a+20*ρ-8*τ)+100000*H-142808*a+2899*τ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -254,7 +285,7 @@ theorem uniform65_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h:=ample65 big (by omega) good pol' (by omega) cc
  clear * - h;omega
 theorem certUniform65 {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=4):
- CheckCut65 ⟨505000,100000,-140000,0,6000,0,0⟩ tall h l:=by
+ CheckCut65 ⟨505351,100000,-142808,0,2899,0,0⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv pole
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=level.trans dv
@@ -269,7 +300,7 @@ theorem payUniform65 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),CheckCut65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:64∣h) (jl:l=4):
- Rate.paid tall 4033966 W n0 n1 v den E i m:=by
+ Rate.paid tall 4039761 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certUniform65 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

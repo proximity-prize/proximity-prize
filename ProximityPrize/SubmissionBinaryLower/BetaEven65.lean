@@ -14,9 +14,9 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "jK" => algebraMap Fld L
 
-/- At an exact double root of the reduced numerator the derivative
-   contributes both orders in characteristic two. -/
-def excess65 (h u : ℤ) := if u = 2*h then u else max 0 (u-h)
+/- At a double root or a fourth-order root (when the root level has order two) of the reduced numerator the derivative
+   retains the full multiplicity in characteristic two. -/
+def excess65 (h u : ℤ) := if u = 2*h then u else if h = 2 ∧ u = 8 then u else max 0 (u-h)
 
 theorem derivative_excess65 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
   {data:NativeFlatBetaData S p q r} (F:NativeRootLevel data) (s:Finset L) :
@@ -36,9 +36,14 @@ theorem derivative_excess65 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
   rw[F.root_order]
   generalize (F.d0.map jK).rootMultiplicity x = n
   unfold excess65
-  split_ifs with e
+  split_ifs with e v
   · have en:(n:ℤ)=2:=mul_left_cancel₀ pos.ne' (e.trans (mul_comm _ _))
     rw[en];norm_num
+  · have en:(n:ℤ)=4:=by
+      obtain ⟨h₂,h₈⟩:=v
+      rw[h₂] at h₈
+      omega
+    rw[en,v.1];norm_num
   refine max_le (mul_nonneg pos.le (by omega)) ?_
   rw[← mul_sub_one]
   exact mul_le_mul_of_nonneg_left (by omega) pos.le
@@ -63,7 +68,7 @@ def Check65 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
 
-def corrected65:Rate:=⟨6741690,3296835,3712289,888940,18426,145530,48577⟩
+def corrected65:Rate:=⟨6696512,3266639,3636077,904418,1671,160876,4162⟩
 
 def Total65 (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
  ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧

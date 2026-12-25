@@ -29,12 +29,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
-private theorem vcap49 {e v:ℕ} (h:e+3*v≤248399):e+3*v≤248400∧v≤82800:=by omega
+private theorem vcap49 {e v:ℕ} (h:e+3*v≤251999):e+3*v≤252000∧v≤84000:=by omega
 theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosure K)) (hq:q=1∨q=2) (window:ResidualWindow f)
   (geom:Geometry f) (derivativeGate:B6407SmallGateOrdinary.DerivativeGate f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤508140)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<74501)
   (hz:z∈S) (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (s:KerD45Syzygy d.D) (mid:d.D.gj 1=0) (clean:MiddleStable f z)
   (R T:E) (normal:(d.D.f1.map planeMap).eval (planeValue s)/planeMap (d.D.gj 2) =
@@ -71,7 +71,7 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
      plane derivativeGate (vcap49 ev).1 (vcap49 ev).2 geom S P Az native agreement gap hz d low s mid clean
      R T normal band den red stable large
    have ticket:SliceTicket u₀ u₁ q (S \ F) P Az (5929000000000000000*q):=
-    SliceTicket.lineOrder Q 3088 16796 (450209671*q) 18140676087 336182799
+    SliceTicket.lineOrder Q 3088 16796 (444535636*q) 18146430107 340416999
      (B6445Outer.jetcap1Witness q)
      (B6445Outer.jetcap1_allowance_receipt q hq) qn qd seed wt
      (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
@@ -101,8 +101,8 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
   let AtSite:=fun outside:Finset (AlgebraicClosure K)=>
    ∀ x∈outside,(∀ i:I,B6407ExteriorNative.ι (BinaryIRSProfile.domain i)≠x) ∧
     ((d.D.gj 2).map B6407ExteriorNative.ι).eval x=0∧((d.D.gj 0).map B6407ExteriorNative.ι).eval x=0
-  have bound:d.D.W_F-5242874≤404076:=by
-   have hi:f.WF≤5646950:=le_trans window.weightCap (by decide)
+  have bound:d.D.W_F-5242874≤406126:=by
+   have hi:f.WF≤5649000:=le_trans window.weightCap (by decide)
    rw[d.weight]
    exact Nat.sub_le_sub_right hi 5242874
   have loc:=B6443Zero.interior65 s mid low.orderCap R T normal bound h upper lowerN space
@@ -120,7 +120,7 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
     (by intro t ht;norm_num) gap
     hz d low s mid clean R T normal band den red stable large
   have ticket:SliceTicket u₀ u₁ q (S \ F) P Az (5926000000000000000*q):=
-   SliceTicket.lineOrder Q 2197 16176 (713519424*q) 17196372987 211816199
+   SliceTicket.lineOrder Q 2197 16176 (705553168*q) 17196021467 214174199
     (B6445Interior65.jetcap1Witness q)
     (by rcases hq with rfl | rfl<;>decide +kernel) qn qd seed wt
     (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)

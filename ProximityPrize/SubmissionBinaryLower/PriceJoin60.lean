@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.H16PassP367
+import ProximityPrize.SubmissionBinaryLower.H16PassF367
 import ProximityPrize.SubmissionBinaryLower.PriceCaseG32y60
 import ProximityPrize.SubmissionBinaryLower.PriceCaseG64y60
 import ProximityPrize.SubmissionBinaryLower.PriceCaseP32y60
@@ -19,9 +21,14 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6600
 theorem spend60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<278300000000) (mv:Move48 x z ee db dt du ix sl back) (bound:du≤db)
+ (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<278761000000) (mv:Move48 x z ee db dt du ix sl back) (bound:du≤db)
   (pr:Strong53 x z db (2*dt+du) back dt):
    Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
+ rcases or_comm.mp pr with ⟨ri,le,w|w⟩|pr
+ ·obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  exact passF367 gate fit65 mv.base53 bound ri le band fee prices band.cap
+ ·obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  exact passP367 gate fit65 mv.base53 bound ri le band fee prices band.cap
  rcases pr with ⟨ri,le,early|⟨m,P,ne,lev,gg,w⟩⟩|⟨ri,le,P,lev,_,w⟩
  ·exact priceEarly65 gate fit65 mv bound early
  ·cases m with
@@ -37,7 +44,7 @@ theorem spend60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
    rcases split with rfl|rfl|hp
    ·exact activeF32y60 fit65 low crs3 mv bound ri le w
    ·exact activeF64y60 fit65 low crs3 mv bound ri le w
-   exact activeF128y60 hp lev fit65 low crs3 mv bound ri le w
+   exact activeF128y60 hp lev gate.short63 fit65 low crs3 mv bound ri le w
   | p =>
    have split:P=32∨64≤P:=by unfold Levels53 at lev;omega
    rcases split with rfl|hp

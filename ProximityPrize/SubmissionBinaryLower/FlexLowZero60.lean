@@ -18,15 +18,15 @@ def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*zFlex60 e-(e:ℝ)-(if e=13 then (547/100:ℝ) else 467/50)≤(if e=13 then (31:ℝ) else 1497/50):=by
+ 6*zFlex60 e-(e:ℝ)-(if e=13 then (31/5:ℝ) else 219/20)≤(if e=13 then (1401/50:ℝ) else 1401/50):=by
  interval_cases e<;>norm_num[zFlex60]
 private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (rn:0≤R)
  (nn:0≤F) (ar:A≤R) (aw:A≤w) (ut:U≤T) (uo:U≤ρ)
- (kind:(w=1∧ρ=1)∨(w=4∧ρ=1/2))
+ (kind:(w=1∧ρ=1)∨(w=4∧ρ=1/2)) (atZero:g=0→A≤2)
  (vol:3*R+(2*(g:ℝ)+3*d)*T≤(if g=0 then (15:ℝ) else e))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*A+recovery60 e*g-
      (2*(g:ℝ)+3*d)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
- S+(if e=13 then (547/100:ℝ) else 467/50)*d≤lowCorePrice62 e+F:=by
+ S+(if e=13 then (31/5:ℝ) else 219/20)*d≤lowCorePrice62 e+F:=by
  have ev:(if g=0 then (15:ℝ) else e)≤15:=by split<;>norm_cast<;>omega
  have vn:0≤2*(g:ℝ)+3*d:=by positivity
  have box:=vol.trans ev
@@ -47,10 +47,11 @@ private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:
     linarith only[b,aw,bx,vp,nn,gh,gd,gn]
  by_cases zero:g=0
  ·have eq:(g:ℝ)=0:=by rw[zero,Nat.cast_zero]
-  have r:=bd (17/20*(2*(g:ℝ)+3*d))
+  have marked:=atZero zero
+  have r:=bd (7/10*(2*(g:ℝ)+3*d))
   have floor:=mul_le_mul_of_nonneg_right (show 3≤2*(g:ℝ)+3*d by linarith only[gn,gd]) rn
   interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vp aw ⊢<;>
-    linarith only[r,ar,aw,bx,vp,nn,eq,gd,floor]
+    linarith only[r,ar,marked,bx,vp,nn,eq,gd,floor]
  have go:(1:ℝ)≤g:=by exact_mod_cast (by omega:1≤g)
  have r:=bd (3/4*(2*(g:ℝ)+3*d))
  have floor:=mul_le_mul_of_nonneg_right (show 5≤2*(g:ℝ)+3*d by linarith only[go,gd]) rn
@@ -62,11 +63,12 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   {ρ F:ℝ} (nn:0≤F)
   (kind:(w=1∧ρ=1)∨(w=2∧ρ=5/6∧d=0∧fan54 P Q p 5) ∨
    (w=3∧ρ=1/2∧d=0∧shared53 P Q p) ∨
-   (w=4∧ρ=1/2∧(499/50≤F∨0<d)∧shared53 P Q p))
+   (w=4∧ρ=1/2∧(467/50≤F∨0<d)∧shared53 P Q p))
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
-  (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i)):
-  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (31:ℝ) else 1497/50)*d:=by
+  (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i))
+  (via:0<d→w=4→Trial f 5 P Q p 2):
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (1401/50:ℝ) else 1401/50)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -103,8 +105,8 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
- have transfer (r:S+(if e=13 then (547/100:ℝ) else 467/50)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
-    lowCorePrice62 e+F+(if e=13 then (31:ℝ) else 1497/50)*d:=by
+ have transfer (r:S+(if e=13 then (31/5:ℝ) else 219/20)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
+    lowCorePrice62 e+F+(if e=13 then (1401/50:ℝ) else 1401/50)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -126,7 +128,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   push_cast at vol bd
   have vo:3*R+2*(g:ℝ)*T≤e:=by linarith only[vol,mul_nonneg (Nat.cast_nonneg (α:=ℝ) d) tn]
   by_cases wide:0<d
-  ·refine highVertical63 (g:=g) v.room he wide rn nn ar aw ut uo ?_ (by rw[if_neg (by omega)];exact vol) ?_
+  ·refine highVertical63 (g:=g) v.room he wide rn nn ar aw ut uo ?_ (by intro;omega) (by rw[if_neg (by omega)];exact vol) ?_
    ·rcases kind with h|⟨_,_,h,_⟩|⟨_,_,h,_⟩|⟨u,r,_⟩
     ·exact .inl h
     ·omega
@@ -137,7 +139,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    rw[zn] at b
    unfold S
    linarith only[b]
-  have flat:(if e=13 then (547/100:ℝ) else 467/50)*d=0:=by
+  have flat:(if e=13 then (31/5:ℝ) else 219/20)*d=0:=by
    rw[show d=0 by omega]
    simp
   rw[flat,add_zero]
@@ -158,16 +160,26 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
  have pay(i:I):X^(1*shade a d i+d)∣form f 5 (P i) (Q i):=by
   apply dvd_trans _ (fa hd i)
   exact pow_dvd_pow _ (by have:=eq i;omega)
- obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,ut,uo,vol,bd⟩:=data.lowDual60 mp tr ks (.inl rfl)
+ obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,via2,ut,uo,vol,bd⟩:=data.lowProjectedPair67 mp tr ks (.inl rfl)
    (show d≤V by unfold V;omega) fd (fp hd) pay (etaFlex60 e) ρ en cov
  have g0:g=0:=by omega
  have he':=v.room
- refine highVertical63 (g:=g) he' he hd rn nn ar aw ut uo ?_ ?_ ?_
+ refine highVertical63 (g:=g) he' he hd rn nn ar aw ut uo ?_ ?_ ?_ ?_
  ·rcases kind with h|⟨_,_,h,_⟩|⟨_,_,h,_⟩|⟨u,r,_⟩
   ·exact .inl h
   ·omega
   ·omega
   exact .inr ⟨u,r⟩
+ ·intro _
+  rcases kind with ⟨hw,_⟩|⟨_,_,h,_⟩|⟨_,_,h,_⟩|⟨u,_⟩
+  ·rw[hw] at aw
+   norm_num at aw
+   linarith only[aw]
+  ·omega
+  ·omega
+  refine via2 ⟨f,fd,?_,via hd u⟩
+  intro i
+  exact dvd_trans (pow_dvd_pow _ (by have:=eq i;omega:shade a d i≤a i)) (fa hd i)
  ·rw[g0]
   norm_num at vol ⊢
   linarith only[vol]
@@ -273,7 +285,7 @@ theorem liftFee60 {w n:ℕ}
  rw[show Q i*(R*Q j-P j)=(R-T)*(Q i*Q j)+(T*Q i-P i)*Q j+(P i*Q j-Q i*P j) by ring]
  exact dvd_add (dvd_add (dvd_mul_of_dvd_left rt _) (dvd_mul_of_dvd_left t _)) (sh i j hi hj)
 def lowMarker60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):ℝ:=
- if d=0∧X^2∣A₂∧X^4∣h.eval (C x) then (if X^3∣A₂ then 23 else 499/50) else 0
+ if d=0∧X^2∣A₂∧X^4∣h.eval (C x) then (if X^3∣A₂ then 23 else 467/50) else 0
 theorem lowMarkerNN60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):
  0≤lowMarker60 d A₂ h x:=by unfold lowMarker60;split_ifs<;>norm_num
 theorem lowOne60 (r:Repair h B e P Q a p 1 0 0 0):

@@ -94,15 +94,15 @@ private theorem charge65 {t l v d u T e c s τ:ℤ}
   (cap:Caps t l v d u T e)
   (cd:c+d+2*u+T+5≤2*t+2*l)
   (bound:τ≤s+l+c+e)
-  (small:9589*t+12849*l+1114*s≤3119140000+10611*v)
-  (unpaid:1000000*t+1208279*l-1107703*v-74453*τ+33295*(s-v)<288668000000):False:=by
+  (small:9589*t+12849*l+1114*s≤3128010000+10611*v)
+  (unpaid:1000000*t+1208279*l-1107703*v-74453*τ+33295*(s-v)<289252000000):False:=by
  rcases cap with ⟨_,l0,v0,_,_,_,hi,_,syz,raw⟩
  linarith only [l0,v0,hi,syz,raw,cd,bound,small,unpaid]
 
 theorem endContradiction65 (i:K →+* F)
-    (small:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3119140000+10611*D.n3)
+    (small:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3128010000+10611*D.n3)
     (unpaid:1000000*(cost D:ℤ)+1208279*((D.n0:ℤ)+D.n1)-1107703*D.n3-
-      74453*((denominator (D.gj 2)).natDegree:ℤ)+33295*(((tags47 D).card:ℤ)-D.n3)<288668000000)
+      74453*((denominator (D.gj 2)).natDegree:ℤ)+33295*(((tags47 D).card:ℤ)-D.n3)<289252000000)
     (nz:f.C0.derivative≠0):False:=by
  have hc:D.gj 2 ∣ f.H*f.C0:=by
   refine ⟨loc (off S)^2*f.Δ*loc (low D)*f.B*f.C0.derivative,?_⟩
@@ -125,8 +125,8 @@ section
 open B6407NativeLabelAssembly
 theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
-  (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f<248400):
-  (tags47 d.D).card≤248399:=by
+  (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f<252000):
+  (tags47 d.D).card≤251999:=by
  have sub:tags47 d.D ⊆ B6407LabelAlphabet.exceptions f ∪ B6407LabelAlphabet.forced f:=by
   intro i hi
   obtain ⟨hb,ha⟩:=(Finset.mem_filter.mp hi).2
@@ -140,7 +140,7 @@ theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁
  unfold B6407LabelAlphabet.charge at charge
  omega
 theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
-  (sh:cost D+2*(D.n0+D.n1)<506021)
+  (sh:cost D+2*(D.n0+D.n1)<508141)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   op (D.gj 2) κ (Ndom*D.gj 0)=0:=by
  by_contra hn
@@ -165,7 +165,7 @@ theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
  norm_num[wY] at *
  omega
 theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
-  (sh:cost D+2*(D.n0+D.n1)<506021)
+  (sh:cost D+2*(D.n0+D.n1)<508141)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   OpSite S κ=0:=by
  unfold OpSite
@@ -173,9 +173,9 @@ theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
   op_mul_flat _ _ _ _ (derivative_square _) (by rw[hasse2_square,derivative_comp_square];simp),
   middle_zero_op D κ mid sh mh kd,mul_zero]
 theorem op_zero_p0 (cross:ShortCross64 D) (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤311143000+1210*D.n3)
-  (sh63:1000*cost D+1276*(D.n0+D.n1)≤311425000+1186*D.n3)
-  (plane:cost D+2*(D.n0+D.n1)<506021) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤304817000+1095*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤311701000+1210*D.n3)
+  (sh63:1000*cost D+1276*(D.n0+D.n1)≤312004000+1186*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<508141) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤305608000+1095*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   OpSite S κ=0:=by
  by_cases mid:D.gj 1=0
@@ -217,16 +217,16 @@ open B6407NativeLabelAssembly
 open B6407GateOrdinary (count)
 attribute [local irreducible] Ndom
 section
-theorem Twin.deriv_zero {S:KerD45Syzygy D} (f:Twin S) (small:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3119140000+10611*D.n3)
+theorem Twin.deriv_zero {S:KerD45Syzygy D} (f:Twin S) (small:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3128010000+10611*D.n3)
   (unpaid:1000000*(cost D:ℤ)+1208279*((D.n0:ℤ)+D.n1)-1107703*D.n3-
-      74453*((denominator (D.gj 2)).natDegree:ℤ)+33295*(((tags47 D).card:ℤ)-D.n3)<288668000000):
+      74453*((denominator (D.gj 2)).natDegree:ℤ)+33295*(((tags47 D).card:ℤ)-D.n3)<289252000000):
   f.C0.derivative=0:=by
  by_contra nz
  exact f.endContradiction65 (algebraMap K (AlgebraicClosure K)) small unpaid nz
 theorem form47 (D:KerD45Data) (cross:ShortCross64 D)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤311143000+1210*D.n3)
-  (sh63:1000*cost D+1276*(D.n0+D.n1)≤311425000+1186*D.n3)
-  (plane:cost D+2*(D.n0+D.n1)<506021) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤304817000+1095*D.n3):
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤311701000+1210*D.n3)
+  (sh63:1000*cost D+1276*(D.n0+D.n1)≤312004000+1186*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<508141) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤305608000+1095*D.n3):
   FourthForm47 D:=by
  intro S
  by_cases gate:FourthGate47 S
@@ -280,12 +280,12 @@ theorem tags_tight48 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u�
  change (tags47 d.D).card≤(B6407LabelAlphabet.exceptions f).card+count f.k 3 at this
  omega
 theorem native47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
-  (charge:B6407LabelAlphabet.charge f<248400)
-  (short:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤311143000+1210*count f.k 3)
-  (short63:1000*(f.WF-5242874)+1276*(2*count f.k 0+count f.k 1)≤311425000+1186*count f.k 3)
-  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
+  (charge:B6407LabelAlphabet.charge f<252000)
+  (short:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤311701000+1210*count f.k 3)
+  (short63:1000*(f.WF-5242874)+1276*(2*count f.k 0+count f.k 1)≤312004000+1186*count f.k 3)
+  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤508140)
   (save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-   952*(f.WF-5242874)+1268*(count f.k 0+count f.k 1)+86*(exceptionalCount f+count f.k 3)≤304817000+1095*count f.k 3)
+   952*(f.WF-5242874)+1268*(count f.k 0+count f.k 1)+86*(exceptionalCount f+count f.k 3)≤305608000+1095*count f.k 3)
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
   (cap: ∀ i,d.D.k i≤3) (cross:ShortCross64 d.D):FourthForm47 d.D:=by
  have hc: ∀i,f.k i≤3:=fun i=> d.orders ▸ cap i
@@ -395,6 +395,92 @@ theorem even60:
   omega
  have h:=(Finset.sum_le_sum (s:=M) (fun x _=>f.valuation60 j x)).trans (vSum j f.E M)
  rw[Finset.sum_sub_distrib,val,vFull j _ M Finset.Subset.rfl] at h
+ have bd:=(degABC D).1
+ have b:=f.slack
+ have d:=f.cap.syz
+ have card:(loc (low D)).natDegree=D.n0+D.n1:=by rw[loc_deg,low_card]
+ omega
+
+/-- At a triple site the even part of the leading order survives the
+three compulsory zeros.  In the order-two case remove a common square
+before applying the fourth-power invariance of the operator. -/
+private theorem order_two67 {a κ J g:K[X]} (ag:g^2∣a) (jg:g^6∣J):
+    g^10∣op a κ J:=by
+ obtain ⟨u,rfl⟩:=ag
+ obtain ⟨w,rfl⟩:=jg
+ rw[show g^6*w=g^2*(g^4*w) by ring, B6407ZeroMiddle.op_common_factor,
+    op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _)]
+ exact ⟨op u κ w,by ring⟩
+
+private theorem pull_order67 {p:K[X]} (pn:p≠0) (y:K) (hy:x=i y)
+    (m:ℕ) (hm:(m:ℤ)≤v4 i x p): (X-C y)^m∣p:=by
+ apply (le_rootMultiplicity_iff pn).mp
+ rw[eq_rootMultiplicity_map i.injective,←hy]
+ unfold v4 mult at hm
+ exact Int.ofNat_le.mp hm
+
+theorem joined67:
+ v4 i x (D.gj 2)-v4 i x (D.gj 2)%2+3*v4 i x (loc (Frame.triple49 D))≤v4 i x f.E:=by
+ by_cases hit:0<v4 i x (loc (Frame.triple49 D))
+ case neg => have h:=f.valuation60 i x;omega
+ obtain ⟨vn,vt⟩:=Frame.vtriple49 i x hit
+ have te:=f.tE60 i x hit
+ have bn:D.gj 1≠0:=left_ne_zero_of_mul (show D.gj 1*loc (low D)^2≠0 by
+  rw[f.mm];exact mul_ne_zero ndomN f.m0)
+ obtain ⟨j,hj,hx⟩:=vloc i x hit
+ obtain ⟨r,c,b,a⟩:=Frame.shiftCore52 (S:=S) i x bn j hx (Finset.mem_filter.mp hj).2
+ let J:=Ndom*(D.gj 1*(S.R+delta S*C (D.y j))^2+
+   (D.gj 2*(C (D.y j))^4+D.gj 1*(C (D.y j))^2+D.gj 0)*(delta S)^2)
+ have he:op (D.gj 2) f.κ J=loc (highPlaneSites S)^4*f.E:=f.shift60 (D.y j)
+ have hn:op (D.gj 2) f.κ J≠0:=by
+  rw[he];exact mul_ne_zero (pow_ne_zero _ (loc_nonzero _)) f.en
+ have jn:J≠0:=by intro z;simp[z,op] at hn
+ have va:=vnn i x (loc (low D))
+ have vb:=vnn i x (loc (off S))
+ have vc:=vnn i x (loc (highPlaneSites S))
+ have vs:=vsplit i x S
+ have vj:4+2*v4 i x (loc (highPlaneSites S))≤v4 i x J:=by
+  have b2:=(a4 i x (D.gj 1)).mul (r.pow 2)
+  have c2:=c.mul ((a40 i x (delta S)).pow 2)
+  have hv:=((a4 i x Ndom).mul ((b2.weaken (min_le_left _ _)).add (c2.weaken (min_le_right _ _)))) jn
+  unfold J
+  norm_num at hv
+  omega
+ have vo:=vop i x (D.gj 2) f.κ J hn
+ have eq:=congrArg (v4 i x) he
+ rw[vmul i x (pow_ne_zero _ (loc_nonzero _)) f.en,vpow i x (loc_nonzero _)] at eq
+ norm_num at eq
+ by_cases special:v4 i x (D.gj 2)=2∧v4 i x (loc (highPlaneSites S))=1
+ case neg => omega
+ let g:=X-C (BinaryIRSProfile.domain j)
+ have gn:g≠0:=X_sub_C_ne_zero _
+ have gt:0<v4 i x g:=by
+  apply (vroot i x gn).mpr
+  rw[hx,veval];simp[g]
+ have dv:g^10∣op (D.gj 2) f.κ J:=order_two67
+  (pull_order67 i x D.g2_ne_zero _ hx 2 (by omega))
+  (pull_order67 i x jn _ hx 6 (by omega))
+ have w:=vdvd i x hn dv
+ rw[vpow i x gn] at w
+ norm_num at w
+ omega
+
+include f in
+theorem even67:
+ (cost D:ℤ)-(denominator (D.gj 2)).natDegree+2097166+11*(D.n3:ℤ)≤
+  7*cost D+8*((D.n0:ℤ)+D.n1):=by
+ let j:=algebraMap K (AlgebraicClosure K)
+ let M:=((D.gj 2).map j).roots.toFinset ∪ ((loc (Frame.triple49 D)).map j).roots.toFinset
+ have odd:=reduced_leading_degree_eq_odd_sum j (D.gj 2) D.g2_ne_zero M Finset.subset_union_left
+ have val:(∑x∈M,v4 j x (D.gj 2)%2)=((denominator (D.gj 2)).natDegree:ℤ):=by
+  rw[odd,Nat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro x _
+  unfold v4 mult
+  omega
+ have h:=(Finset.sum_le_sum (s:=M) (fun x _=>f.joined67 j x)).trans (vSum j f.E M)
+ rw[Finset.sum_add_distrib,Finset.sum_sub_distrib,val,vFull j _ M Finset.subset_union_left,
+    ← Finset.mul_sum,vFull j _ M Finset.subset_union_right,Frame.triple_degree49] at h
  have bd:=(degABC D).1
  have b:=f.slack
  have d:=f.cap.syz

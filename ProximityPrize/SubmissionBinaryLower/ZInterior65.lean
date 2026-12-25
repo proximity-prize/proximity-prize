@@ -166,7 +166,7 @@ theorem interior65 {D:KerD45Data} (S:KerD45Syzygy D)
   (R T:E)
   (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (bound:D.W_F-5242874≤404076)
+  (bound:D.W_F-5242874≤406126)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤h+2097176)
   (small:D.n1+h≤390000)
   (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3):

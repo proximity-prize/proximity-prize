@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Dual67
 import ProximityPrize.SubmissionBinaryLower.AuxExact64
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertPrice51
 set_option linter.all false
@@ -153,9 +154,9 @@ theorem flexPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   push_cast
   exact le_of_eq (by ring)
 end Inputs
-def zFlex60 (e:ℕ):ℝ:=if e=13 then 821/100 else 222/25
-def etaFlex60 (e:ℕ):ℝ:=if e=13 then 559/200 else 32213/10000
-def recovery60 (e:ℕ):ℝ:=if e=13 then 801/100 else if e=14 then 171029/10000 else 23/2
+def zFlex60 (e:ℕ):ℝ:=if e=13 then 787/100 else 22069/2500
+def etaFlex60 (e:ℕ):ℝ:=if e=13 then 51/20 else 31829/10000
+def recovery60 (e:ℕ):ℝ:=if e=13 then 801/100 else if e=14 then 339833/20000 else 23/2
 theorem flexBound60 {e g:ℕ} (lo:13≤e) (he:e≤15) (hg:0<g)
  {R T H U S:ℝ} (un:0≤U)
  (hr:H≤R) {F:ℝ} (fnn:0≤F) (hw:H≤3∨2≤g∨14≤F) (ut:U≤T) (uo:U≤1)
@@ -172,7 +173,7 @@ theorem flexBound60 {e g:ℕ} (lo:13≤e) (he:e≤15) (hg:0<g)
     ·linarith only[bound (1),vol,un,hr,hw,ut,uo,fnn]
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound hw
     rcases hw with hw|hw
-    ·linarith only[bound (1329/1000),vol,un,hr,hw,ut,uo,fnn]
+    ·linarith only[bound (13224/10000),vol,un,hr,hw,ut,uo,fnn]
     ·linarith only[bound (2),vol,un,hr,hw,ut,uo,fnn]
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound hw
     rcases hw with hw|hw
@@ -184,7 +185,7 @@ theorem flexBound60 {e g:ℕ} (lo:13≤e) (he:e≤15) (hg:0<g)
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
     linarith only[bound (2),vol,un,hr,ut,uo,fnn]
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
-    linarith only[bound (26587/10000),vol,un,hr,ut,uo,fnn]
+    linarith only[bound (26447/10000),vol,un,hr,ut,uo,fnn]
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
     linarith only[bound (7/3),vol,un,hr,ut,uo,fnn]
   ·interval_cases e
@@ -300,8 +301,8 @@ def tag60 (e:ℕ):ℝ:=max ((13:ℝ)-(e:ℝ)) 0
 theorem tag60nn (top:e≤15):0≤tag60 e:=by
  exact le_max_right _ _
 def debt60 (e d:ℕ) (peak deep:Prop):ℝ:=
- if d=0 then (if e=13 then 20 else 399/20) else if d=1 then (if peak then 40 else (if e=13 then 31 else 1497/50)) else if deep then (if e=13 then 31 else 1497/50)*d
- else if d=2 then (if e=13 then 31 else 1497/50) else (if e=13 then 31 else 1497/50)/3*(3*(d:ℝ)-4)
+ if d=0 then (if e=13 then 467/25 else 467/25) else if d=1 then (if peak then 37 else (if e=13 then 1401/50 else 1401/50)) else if deep then (if e=13 then 1401/50 else 1401/50)*d
+ else if d=2 then (if e=13 then 1401/50 else 1401/50) else (if e=13 then 1401/50 else 1401/50)/3*(3*(d:ℝ)-4)
 
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
@@ -455,8 +456,8 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
   (fd:f.natDegree≤5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i)∣form f 5 (P i) (Q i))
   (peak:Prop) (test:d=1→¬peak→Trial f 5 P Q p 4∨Trial H 4 P Q p 3):
-  scope60 h B e P Q a p 0≤(if d=1∧peak then 40 else (if e=13 then 31 else 1497/50)*(d:ℝ))-
-    (if 3≤d then (if e=13 then 31 else 1497/50)/3*4 else if d=2∧w=2 then (if e=13 then 31 else 1497/50) else 0):=by
+  scope60 h B e P Q a p 0≤(if d=1∧peak then 37 else (if e=13 then 1401/50 else 1401/50)*(d:ℝ))-
+    (if 3≤d then (if e=13 then 1401/50 else 1401/50)/3*4 else if d=2∧w=2 then (if e=13 then 1401/50 else 1401/50) else 0):=by
  obtain ⟨_,eq,rc⟩:=v.reduce fac
  have pos (i:I):0<capW a p 0 1 i:=by unfold capW;omega
  have pm (i:I):p i≤capW a p 0 1 i:=by unfold capW capV;omega
@@ -552,7 +553,7 @@ theorem paintFour60 {x:L} {w d:ℕ} {z:ℝ}
     split_ifs at fee ⊢<;>linarith only[fee,nn,dl]
    have fee:=heavyQuote62 (D:=2) le_rfl lo (.inr ⟨rfl,.inr ⟨by decide,by decide⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test
    norm_num[debt60,wd (by omega) rfl] at fee ⊢
-   split_ifs at fee ⊢<;>linarith only[fee,nn]
+   linarith only[fee,nn]
   by_cases d2:d=2
   ·subst d
    have fee:=heavyQuote62 (D:=2) le_rfl lo (.inr ⟨rfl,.inl ⟨rfl,rfl⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test
@@ -707,9 +708,43 @@ local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type} {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w c u b g:ℕ} {z:ℝ} {x:L}
+/-- The same projected mass has total contact at most four at the
+    marked point and marked unit mass at most five sixths.  At order
+    one of the denominator the degree of B bounds the unmarked mass. -/
+theorem thinOne67 [Infinite L] [Fintype I] [Nonempty I]
+ (r:Repair h B e P Q a p 4 (2*1) 0 0) (he:e=14) (fan:fan54 P Q p 5):
+ scope60 h B e P Q a p 1≤467/25:=by
+ subst e
+ let M:=capW a p 1 1
+ have cap (i:I):3*a i+2*1+0*p i≤M i:=by unfold M capW capV;omega
+ have pm (i:I):2*p i≤M i:=by unfold M capW capV;omega
+ have data:Inputs h B 4 14 P Q a (fun i=>a i+2) M:=by
+  have eq:demand a p (2*1) 0=(fun i=>a i+2):=by
+   funext i
+   simp [demand]
+  simpa only [eq,pow_zero,map_one,one_mul,mul_one] using r.inputs cap
+ have cov:lowCover60 p (5/6) (kernel P Q M):=by
+  intro η
+  have h0:=cover54 r.trial r.pq pm fan (.inr (.inl rfl)) η
+  norm_num at h0 ⊢
+  exact h0
+ obtain ⟨R,T,H,U,_,tn,_,_,ar,aw,ut,uo,vol,bill⟩:=data.lowDual60
+  (fun i=>by have:=cap i;omega) r.trial (V:=2) (fun _=>rfl) (.inr rfl)
+  (le_refl 2) r.bdeg (r.extra (by decide)).2 (fun i=>by simpa using r.raw i)
+  (etaFlex60 14) (5/6) (by norm_num[etaFlex60]) cov
+ have q:=bill (zFlex60 14/Fintype.card I) 2
+ have n:(Fintype.card I:ℝ)≠0:=by positivity
+ rw[div_mul_cancel₀ _ n] at q
+ unfold scope60
+ norm_num [zFlex60,etaFlex60,recovery60,M] at q aw vol ⊢
+ linarith only [ar,aw,ut,uo,vol,q,tn]
+
 theorem thin60 [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (2*g) 0 0)
  (lo:13≤e) (he:e≤15) (le:g≤1) (fan:fan54 P Q p 5):
- scope60 h B e P Q a p g≤(if e=13 then 20 else 399/20):=by
+ scope60 h B e P Q a p g≤(if e=13 then 467/25 else 467/25):=by
+ by_cases critical:e=14∧g=1
+ ·obtain ⟨rfl,rfl⟩:=critical
+  exact thinOne67 r rfl fan
  have cap (i:I):3*a i+2*g+0*p i≤capW a p g 1 i:=by unfold capW capV;omega
  have pm (i:I):2*p i≤capW a p g 1 i:=by unfold capW capV;omega
  have v:=r.tariff54 cap pm fan (.inr (.inl rfl)) (W:=4) (.inl (by norm_num))
@@ -719,10 +754,10 @@ theorem thin60 [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (
  have k:=div_mul_cancel₀ (zFlex60 e) n
  unfold scope60
  rcases show g=0∨g=1 by omega with rfl|rfl
- ·interval_cases e<;>norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v]
+ ·interval_cases e<;>first | exact (critical ⟨rfl,rfl⟩).elim | (norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v])
  rw[mul_add,show 6*(zFlex60 e/(Fintype.card I:ℝ))*((Fintype.card I:ℝ)*(((2*1:ℕ):ℝ)/3))=4*zFlex60 e by
    rw[←mul_assoc,mul_assoc 6,k];norm_num;ring] at v
- interval_cases e<;>norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v]
+ interval_cases e<;>first | exact (critical ⟨rfl,rfl⟩).elim | (norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v])
 namespace Bench
 variable (v:Bench h B e P Q a p x g)
 include v
@@ -750,7 +785,7 @@ theorem four60 [Infinite L] [Fintype I] [Nonempty I]
    (by linarith only[hi]) (.inr (.inr hi))
  have z0:d=0:=by omega
  subst d
- rw[show debt60 e 0 peak deep=(if e=13 then 20 else 399/20) by simp[debt60]]
+ rw[show debt60 e 0 peak deep=(if e=13 then 467/25 else 467/25) by simp[debt60]]
  exact thin60 (v.repair pr tr (fun _=>rfl) (by omega)) v.room he (by omega) (fan rfl)
 theorem settle60 [Infinite L] [Fintype I] [Nonempty I]
   (he:e≤15)

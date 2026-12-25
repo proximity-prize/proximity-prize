@@ -296,7 +296,7 @@ theorem t_power52 (s:KerD45Syzygy D) (n:Projective47.Normal D t) (jet:Jet50 D t)
   (tp:TInput47 D t) (ct:B6407Prefix.ChartNative47 D)
   (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i)))):
   B6407Prefix.Sphere47.Power52 D t n.G:=by
- refine ⟨t_resultant50 s n jet,?_⟩
+ refine ⟨n.simple67,t_resultant50 s n jet,?_⟩
  intro i hk hx
  obtain ⟨p⟩:=nodes i hk hx
  have div:n.G∣EuclideanDomain.gcd t (D.gj 0):=EuclideanDomain.dvd_gcd n.gt ⟨_,n.c⟩

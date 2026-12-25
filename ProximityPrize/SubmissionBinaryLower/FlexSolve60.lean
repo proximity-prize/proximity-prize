@@ -7,26 +7,26 @@ set_option maxRecDepth 6300
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Darboux51.Push
 theorem flexPrice60 (t n m v b u z i a J τ tags ℓ hG limit G j:ℝ) (e:ℕ)
-  (blo:b≤6800) (tl:224000≤ t) (pn:0≤ n) (pm:0≤ m) (il:0≤ i) (iu:i≤ 5000) (al:0≤ a) (pJ:0≤ J) (pl:0≤ ℓ) (gl:0≤ G)
+  (blo:b≤7100) (zm:z≤10000) (tl:218500≤ t) (pn:0≤ n) (pm:0≤ m) (il:0≤ i) (iu:i≤ 5000) (al:0≤ a) (pJ:0≤ J) (pl:0≤ ℓ) (gl:0≤ G)
   (lo:13≤ e) (hi:e≤ 15) (ge:13< e→ (e:ℝ)*(1048575+i)≤ j)
   (jhi:j+1≤ 2*G+3*(4*(1048575+i)+t)+(1048575+i))
-  (p13:3780500000*t+1094044375*n+4806544375*m+2355345000*b+1903845000*z+1962922500*i+6451127500*J+75000000*tags+10326127500*ℓ <
-    5525000000*v+450000000*u+75000000*τ+3875000000*hG+15553845000*limit+1154930180232500)
-  (p14:5623433500*t+6092627893*m+7792640000*b+6000000*u+8336640000*z+4095175500*i+12173086400*J+17163086400*ℓ <
-    727372107*n+6978000000*v+4990000000*hG+26000640000*limit+1750881612660736)
+  (p13:1364800*t+449375*n+1728875*m+812142*b+558642*z+627321*i+2211330*J+30000*tags+3612330*ℓ <
+    1972200*v+90600*u+30000*τ+1401000*hG+5482242*limit+417477435625)
+  (p14:5190186000*t+5723524277*m+8269123056*b+7257673056*z+4140134528*i+12188420824*J+16858420824*ℓ <
+    1096475723*n+6574000000*v+52000000*u+4670000000*hG+25569673056*limit+1618993285736464)
   (pay:let w:ℝ:=1048575+i
   let ht:ℝ:=4*w+t
   let q:ℝ:=zFlex60 e
   let η:ℝ:=etaFlex60 e
   let width':ℝ:=(b-limit)+z
-  let budget:ℝ:=(if e=13 then 25 else 30)*(u:ℝ)+15*Twin.unit60 e*i+3*z-(if e=13 then 2649/50 else if e=14 then 1558/25 else 40)*b+
+  let budget:ℝ:=(if e=13 then 25 else 55/2)*(u:ℝ)+15*Twin.unit60 e*i+(if e=14 then (-15:ℝ) else 3)*z-(if e=13 then 4459/100 else if e=14 then 121851/2000 else 40)*b+
    Twin.unit60 e*(7*(t:ℝ)-2097166+8*((n:ℝ)+m)-11*v-
       (12*(b:ℝ)+3*u+18*z+18*i+2*a+
        5*hG)-5*J)+
-   tag60 e*tags+40*v+lowBase60 e*m+
+   tag60 e*tags+37*v+lowBase60 e*m+
    (if e=13 then ((7*(t:ℝ)-2097166+8*((n:ℝ)+m))/3+tags+
        n+b+z-τ) else 0)
-  6*q*(ht+4*width'+η*(1477620-(ℓ:ℝ)-J))-3*q^2*(w+2*width')≤
+  6*q*(ht+4*width'+η*(1477540-(ℓ:ℝ)-J))-3*q^2*(w+2*width')≤
    budget-(29-3*(η+3)^2)*(2097152-(n:ℝ)-m)-
    recovery60 e*G+
    ((e:ℝ)*ht+4*j-4*e*w)+70+(G:ℝ)/100000):False:=by
@@ -38,16 +38,16 @@ theorem flexPrice60 (t n m v b u z i a J τ tags ℓ hG limit G j:ℝ) (e:ℕ)
    linarith only[al,p14,k,jhi,pay,il,tl,pn,pm,pJ,pl]
   ·have k:=ge (by decide)
    norm_num[zFlex60,etaFlex60,Twin.unit60,tag60,lowBase60,recovery60,max_def] at pay k
-   linarith only[blo,al,p14,k,jhi,pay,il,tl,iu,pn,pm,pJ,pl]
+   linarith only[blo,zm,al,p14,k,jhi,pay,il,tl,iu,pn,pm,pJ,pl]
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
 def Gate60 (t n m v b u z i J τ tags ℓ hG limit:ℕ):Prop:=
-  (3780500000*t+1094044375*n+4806544375*m+2355345000*b+1903845000*z+1962922500*i+6451127500*J+75000000*tags+10326127500*ℓ <
-    5525000000*v+450000000*u+75000000*τ+3875000000*hG+15553845000*limit+1154930180232500) ∧
-  (5623433500*t+6092627893*m+7792640000*b+6000000*u+8336640000*z+4095175500*i+12173086400*J+17163086400*ℓ <
-    727372107*n+6978000000*v+4990000000*hG+26000640000*limit+1750881612660736)
+  (1364800*t+449375*n+1728875*m+812142*b+558642*z+627321*i+2211330*J+30000*tags+3612330*ℓ <
+    1972200*v+90600*u+30000*τ+1401000*hG+5482242*limit+417477435625) ∧
+  (5190186000*t+5723524277*m+8269123056*b+7257673056*z+4140134528*i+12188420824*J+16858420824*ℓ <
+    1096475723*n+6574000000*v+52000000*u+4670000000*hG+25569673056*limit+1618993285736464)
 end
 section
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -106,23 +106,26 @@ theorem solve60 (sd:Joined60 D T r U ℓ t.P t.Q)
   (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
-  (j:ℓ+Tloss47 D T≤1477620)
+  (j:ℓ+Tloss47 D T≤1477540)
   (db:limit≤r.natDegree)
   (gate:Gate60 (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree T.natDegree ix (Tloss47 D T)
     (denominator (D.gj 2)).natDegree (tags47 D).card ℓ (EuclideanDomain.gcd T (D.gj 0)).natDegree limit):False:=by
-  have w:r.natDegree-limit+T.natDegree≤6800:=by have:=fund.mix;omega
-  have h:H₀≤4553000:=by have:=fund.thi;have:=fund.ilo;omega
+  have w:r.natDegree-limit+T.natDegree≤7100:=by have:=fund.mix;omega
+  have h:H₀≤4553900:=by have:=fund.thi;have:=fund.ilo;omega
   have pay:=t.global60 NL sd top f fc tp jet nodes rn un ur rt cp d H M aux w h j
   rw[Nat.cast_sub db] at pay
   obtain ⟨p13,p14⟩:=gate
   apply flexPrice60 (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree T.natDegree ix (HeightSlack47 D ix)
     (Tloss47 D T) (denominator (D.gj 2)).natDegree (tags47 D).card ℓ
     (EuclideanDomain.gcd T (D.gj 0)).natDegree limit t.tier.G t.tier.J t.tier.e
-    _ _ (Nat.cast_nonneg _) (Nat.cast_nonneg _) (Nat.cast_nonneg _) _ (Nat.cast_nonneg _)
+    _ _ _ (Nat.cast_nonneg _) (Nat.cast_nonneg _) (Nat.cast_nonneg _) _ (Nat.cast_nonneg _)
     (Nat.cast_nonneg _) (Nat.cast_nonneg _) (Nat.cast_nonneg _) t.tier.low t.tier.high _ _ _ _ pay
-  ·exact_mod_cast fund.blo
+  ·have bd:=fund.blo
+   exact_mod_cast (show r.natDegree≤7100 by omega)
+  ·have zd:=fund.zlo
+   exact_mod_cast (show T.natDegree≤10000 by omega)
   ·exact_mod_cast fund.tlo
-  ·exact_mod_cast fund.ilo.trans (by decide:3200≤5000)
+  ·exact_mod_cast fund.ilo.trans (by decide:3400≤5000)
   ·intro he;exact_mod_cast t.tier.lower he
   ·exact_mod_cast t.tier.le
   ·exact_mod_cast p13

@@ -47,7 +47,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
      linarith only[b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,band.cap,band.cc,band.xx,dn,tn,un,mn,fee,mfee,h,base.ixn,base.r6,small,gate.cross15,s4_3_01,s4_high_01,s4_joint_01,s4_range_01]
     ·intro j l g jn jt jo ln0 ln gn gd failure
      refine ⟨?_,?_,?_⟩
-     ·linarith only[b.n1,b.p10,b.p14,b.p15,b.p16,b.p17,band.cap,band.cc,band.xx,dn,fee,mfee,h,base.sn,base.ht,base.ha,base.ixn,base.r0,base.r6,bound,jn,gn,failure,small,gate.cross15,s4_3_01,s4_high_01,s4_joint_01]
+     ·linarith only[b.n1,b.p10,b.p14,b.p15,b.p16,b.p17,band.cap,band.cc,band.xx,dn,fee,mfee,h,base.sn,base.ht,base.ha,base.ixn,base.r0,base.r6,bound,jn,gn,failure,small,gate.cross15,s4_3_01,s4_high_01,s4_joint_01,b.n0,b.n3,b.p8,b.p9,b.p11,b.r0,tn,un,mn,cut,base.hm,base.r4,jt,jo,ln0,ln,gd,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross18,s4_big_01,s4_range_01]
      ·linarith only[b.n3,b.p8,b.p10,b.p15,b.p16,band.cap,band.cc,dn,un,mn,fee,mfee,h,base.sn,base.ht,base.ha,base.ixn,base.r0,base.r6,jt,ln,gn,failure,small,gate.cross15,s4_3_01,s4_range_01]
      ·linarith only[b.p8,b.p10,b.p15,b.p16,band.cap,band.cc,band.xx,dn,un,mn,fee,mfee,h,base.sn,base.ht,base.ha,base.ixn,base.r0,base.r6,jt,ln,gn,failure,small,gate.cross15,s4_3_01,s4_high_01,s4_range_01]
    ·exfalso
@@ -63,7 +63,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
      linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,band.cap,band.cc,band.xx,dn,tn,un,mn,fee,mfee,cut,h,small,gate.cross15,s4_3_01,s4_high_01,s4_joint_01,s4_range_01]
     ·intro j l g jn jt jo ln0 ln gn gd failure
      refine ⟨?_,?_,?_⟩
-     ·linarith only[b.n1,b.p10,b.p15,band.cap,band.cc,band.xx,dn,mn,fee,mfee,cut,h,base.sn,base.ht,base.ha,base.hm,base.ixn,bound,jn,gn,failure,small,gate.cross15,s4_3_01,s4_high_01,s4_joint_01]
+     ·linarith only[b.n1,b.p10,b.p15,band.cap,band.cc,band.xx,dn,mn,fee,mfee,cut,h,base.sn,base.ht,base.ha,base.hm,base.ixn,bound,jn,gn,failure,small,gate.cross15,s4_3_01,s4_high_01,s4_joint_01,b.n0,b.n3,b.p8,b.p9,b.p11,b.p14,b.p16,b.p17,b.r0,tn,un,base.r0,base.r4,base.r6,jt,jo,ln0,ln,gd,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross18,s4_big_01,s4_range_01]
      ·linarith only[b.n3,b.p10,b.p15,band.cap,band.cc,dn,un,mn,fee,mfee,cut,h,base.sn,base.ht,base.ha,base.hm,base.ixn,jt,ln,gn,failure,small,gate.cross15,s4_3_01,s4_range_01]
      ·linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,band.cap,band.cc,band.xx,dn,un,mn,fee,mfee,cut,h,base.ht,base.r4,jt,ln,gn,failure,small,gate.cross15,s4_3_01,s4_high_01,s4_range_01]
    ·exfalso
@@ -104,7 +104,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
      linarith only[b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,band.cap,band.cc,band.xx,dn,tn,un,mn,fee,h,base.ixn,base.r6,small,gate.cross15,s6_3_01,s6_5_01,s6_joint_01,s6_range_01]
     ·intro j l g jn jt jo ln0 ln gn gd failure
      refine ⟨?_,?_,?_⟩
-     ·linarith only[b.n1,b.p10,b.p15,b.p16,b.p17,band.cap,band.cc,band.xx,dn,mn,fee,h,base.sn,base.ht,base.ha,base.ixn,base.r0,base.r6,bound,jn,gn,failure,small,gate.cross15,s6_3_01,s6_high_01,s6_joint_01]
+     ·linarith only[b.n1,b.p10,b.p15,b.p16,b.p17,band.cap,band.cc,band.xx,dn,mn,fee,h,base.sn,base.ht,base.ha,base.ixn,base.r0,base.r6,bound,jn,gn,failure,small,gate.cross15,s6_3_01,s6_high_01,s6_joint_01,b.n0,b.n3,b.p8,b.p9,b.p11,b.p14,b.r0,tn,un,mfee,cut,base.hm,base.r4,jt,jo,ln0,ln,gd,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross18,s6_big_01,s6_range_01]
      ·linarith only[b.n3,b.p10,b.p15,b.p16,b.p17,band.cap,band.cc,band.xx,dn,un,mn,fee,h,base.sn,base.ht,base.ha,base.ixn,base.r0,base.r6,jt,ln,gn,failure,small,gate.cross15,s6_3_01,s6_range_01]
      ·linarith only[b.p10,b.p15,b.p16,band.cap,band.cc,band.xx,dn,un,mn,fee,h,base.sn,base.ht,base.ha,base.ixn,base.r0,base.r4,base.r6,jt,ln,gn,failure,small,gate.cross15,s6_3_01,s6_5_01,s6_high_01]
    ·exfalso
@@ -120,7 +120,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
      linarith only[b.p9,b.p10,b.p15,band.cap,band.cc,band.xx,dn,tn,un,mn,fee,cut,h,base.sn,base.hm,base.ixn,small,gate.cross15,s6_3_01,s6_5_01,s6_joint_01,s6_range_01]
     ·intro j l g jn jt jo ln0 ln gn gd failure
      refine ⟨?_,?_,?_⟩
-     ·linarith only[b.n1,b.p9,b.p10,b.p15,band.cap,band.cc,band.xx,dn,mn,fee,cut,h,base.ht,base.ixn,base.r4,bound,jn,gn,failure,small,gate.cross15,s6_3_01,s6_high_01,s6_joint_01]
+     ·linarith only[b.n1,b.p9,b.p10,b.p15,band.cap,band.cc,band.xx,dn,mn,fee,cut,h,base.ht,base.ixn,base.r4,bound,jn,gn,failure,small,gate.cross15,s6_3_01,s6_high_01,s6_joint_01,b.n0,b.n3,b.p8,b.p11,b.p14,b.p16,b.p17,b.r0,tn,un,mfee,base.sn,base.ha,base.hm,base.r0,base.r6,jt,jo,ln0,ln,gd,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross18,s6_big_01,s6_range_01]
      ·linarith only[b.n3,b.p15,band.cap,band.cc,band.xx,dn,un,mn,fee,cut,h,base.sn,base.ht,base.ha,base.hb,base.ixn,base.r4,jt,ln,gn,failure,small,gate.cross15,s6_3_01,s6_range_01]
      ·linarith only[b.p10,b.p15,band.cap,band.cc,band.xx,dn,un,mn,fee,cut,h,base.sn,base.ht,base.ha,base.ixn,base.r4,jt,ln,gn,failure,small,gate.cross15,s6_3_01,s6_5_01,s6_high_01]
    ·exfalso

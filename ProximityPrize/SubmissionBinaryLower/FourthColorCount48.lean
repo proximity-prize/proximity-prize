@@ -186,7 +186,7 @@ private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:Window63 (H D) D.n0 D
   omega
  obtain ⟨low,hi⟩:=Next65.joined65 bound (by omega)
  have su:unitShade65 D.n0 D.n1 D.n3≤510:=by unfold unitShade65;split<;>decide
- have edge:68000≤D.n0+D.n1+D.n3 → unitShade65 D.n0 D.n1 D.n3≤489:=by
+ have edge:72400≤D.n0+D.n1+D.n3 → unitShade65 D.n0 D.n1 D.n3≤489:=by
   intro h;unfold unitShade65;rw[if_pos h]
  obtain ⟨N,u,l,m,e,a,b,p,ml,sl,dl,tl,el,lv⟩:=
   Next65.panel65 low hi (by unfold bad at ex;omega) rg su edge

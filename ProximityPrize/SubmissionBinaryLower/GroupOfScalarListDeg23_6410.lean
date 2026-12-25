@@ -61,21 +61,21 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<248400) (S:Finset (K[X]))
+  (charge:B6407LabelAlphabet.charge f<252000) (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (hl:5242874≤ f.WF) (hu:f.WF<5872020)
   (profile:540000+0*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-  (gap: ∀ P∈S,((36000-((min 8300 (3*((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-540000)/10):ℕ):ℤ)-(orderCount f.k 3:ℤ)/204)-(orderCount f.k 3:ℤ)/3)≤ G_val f.WF f.k (fits u P)+(((fits u P).card-1477620:ℕ):ℤ)):
+  (gap: ∀ P∈S,((36000-((min 8300 (3*((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-540000)/10):ℕ):ℤ)-(orderCount f.k 3:ℤ)/204)-(orderCount f.k 3:ℤ)/3)≤ G_val f.WF f.k (fits u P)+(((fits u P).card-1477540:ℕ):ℤ)):
   S.card≤5304:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
    Finset.mem_filter.mpr ⟨Finset.mem_univ _,scalar_order_three_fits f lift i h P (roots P hP)⟩
-  have cap3:orderCount f.k 3≤82800:=by
-   change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<248400 at charge
+  have cap3:orderCount f.k 3≤84000:=by
+   change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3<252000 at charge
    omega
   obtain ⟨Q,cert⟩:=capture (Or.inl rfl) f lo hi hl hu
    ((scalar_mixed_le_five f lift).trans (by decide)) cap3 profile
@@ -175,7 +175,7 @@ private theorem ticket_scalar_bounds {u₀ u₁:I→K} {S:Finset K}
    exact ⟨Q,deg,height,nonzero,hdeg,hseed,hcap,hH,hD⟩
   ·simp only[Binary6407NativeCaps.allowance,ite_eq_right hp64,decide_eq_true_eq] at chk
    rcases chk with ⟨hdeg1,hprice⟩
-   set den:ℕ:=1477620-1048575
+   set den:ℕ:=1477540-1048575
    have hden_pos:0<den:=by decide
    have hH:height≤ budget:=by
     have h1:1≤2*deg-1:=by omega
@@ -523,7 +523,7 @@ theorem card_le_of_degZ_zero_surplus_6410 (u:I→K)
     simpa [Fpoly,fc] using B6401PointSurplus.evalZContact_sum_kerD fc z
    rw[heq];exact (hT P hP).2.2
   have hGz:evalContact (evalZContact G z) P=0:=by
-   refine hGvan A (by unfold W A;have h1:1≤2*1477620*m:=Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm);omega)
+   refine hGvan A (by unfold W A;have h1:1≤2*1477540*m:=Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm);omega)
     z P (hT P hP).1 (fits u P) (hT P hP).2.1 (fun i hi=> by simpa [fits] using (Finset.mem_filter.mp hi).2) hFP
   exact triEval_resultant_eq_zero Fpoly G d s hFdeg.le hGdeg (by omega) z P hFP hGz
  exact (B6402ScalarEquation.count Φ hΦne 0 hHZ ∅ hroom T hvan).trans (hB.trans hdeg_cap)
@@ -576,13 +576,13 @@ theorem scalar_wYZ_le_192 {u:I→K} {F₀:ContactPoly K}
  omega
 theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
-  (big:496800≤ B6410GroupedAlphabet.twiceCharge f)
+  (big:504000≤ B6410GroupedAlphabet.twiceCharge f)
   (S:Finset (K[X])) (deg: ∀ P∈S,P.natDegree≤ wY)
-  (many: ∀ P∈S,1477620≤(fits u P).card)
+  (many: ∀ P∈S,1477540≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0):
   S.card≤31942:=by
  classical
- have Hcap:mixed 1 f.F≤118*1:=(scalar_mixed_le_five f lift).trans (by decide)
+ have Hcap:mixed 1 f.F≤120*1:=(scalar_mixed_le_five f lift).trans (by decide)
  obtain ⟨E,F,B,half,sE,sF,sB,cF,charge⟩:=
   B6410GroupedAlphabet.select (B6407LabelAlphabet.exceptions f) (B6407BetaMarked.finiteOnes f)
    (B6407LabelAlphabet.forced f) big
@@ -609,7 +609,7 @@ theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
  have tn (i:I) (hi:i∈tails):Tfun i≠0:=by
   rw[lookup i hi];apply Polynomial.leadingCoeff_ne_zero.mp
   rw[tlead ⟨i,hi⟩];exact leading_ne f i (tex i hi)
- have tb (i:I) (hi:i∈tails):InBox (Tfun i) (B6410GroupedAlphabet.degreeCap E i) (118*1):=by
+ have tb (i:I) (hi:i∈tails):InBox (Tfun i) (B6410GroupedAlphabet.degreeCap E i) (120*1):=by
   rw[lookup i hi]
   refine ⟨?_,tail_seed_cap f i Hcap (tex i hi) _ (tform ⟨i,hi⟩)⟩
   by_cases e:i∈E
@@ -619,7 +619,7 @@ theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
  have seedRoom:1*B6410GroupedAlphabet.dG≤ B6410GroupedAlphabet.seedG 1:=by decide
  have width (i:I) (_:i∈tails):B6410GroupedAlphabet.degreeCap E i*B6410GroupedAlphabet.tailDepth E i≤ B6410GroupedAlphabet.dG:=by
   unfold B6410GroupedAlphabet.degreeCap B6410GroupedAlphabet.tailDepth;split_ifs<;>decide
- have heightRoom (i:I) (_:i∈tails):118*1*B6410GroupedAlphabet.tailDepth E i≤ B6410GroupedAlphabet.seedG 1:=by
+ have heightRoom (i:I) (_:i∈tails):120*1*B6410GroupedAlphabet.tailDepth E i≤ B6410GroupedAlphabet.seedG 1:=by
   unfold B6410GroupedAlphabet.tailDepth;split_ifs<;>decide +kernel
  have fee:=B6410GroupedAlphabet.dimension BinaryLargeGap.index_card 1 (Or.inl rfl) E F B ef eb fb half cF charge
  obtain ⟨G,Gn,Gd,Gz,Gspace,_,Gord,Gjet⟩:=
@@ -629,22 +629,22 @@ theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
    (by decide:1048575*B6410GroupedAlphabet.dG≤ B6410GroupedAlphabet.WG) seedRoom width heightRoom fee
  let sites:=tails ∪ B
  let Ebad:=sites.biUnion fun i=> (leading f i).roots.toFinset
- have hEbad:Ebad.card≤496800*(118*1):=by
+ have hEbad:Ebad.card≤504000*(120*1):=by
   calc
    Ebad.card
     ≤ ∑ i∈sites,(leading f i).roots.toFinset.card:=Finset.card_biUnion_le
-   _ ≤ ∑ _i∈sites,(118*1):=by
+   _ ≤ ∑ _i∈sites,(120*1):=by
      apply Finset.sum_le_sum;intro i hi
      exact (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans (leading_seed_cap f Hcap i))
-   _=sites.card*(118*1):=by simp
-   _≤496800*(118*1):=Nat.mul_le_mul_right _
+   _=sites.card*(120*1):=by simp
+   _≤504000*(120*1):=Nat.mul_le_mul_right _
      ((Finset.card_union_le tails B).trans ((Nat.add_le_add_right (Finset.card_union_le E F) _).trans
       (by rcases charge with h | ⟨he,hh,hb⟩<;>omega)))
  have hroom:Ebad.card+B6410GroupedAlphabet.seedG 1<Fintype.card K:=by
   rw[BF64.card_ext3]
   exact (Nat.add_le_add_right hEbad _).trans_lt (by norm_num)
- have tailLoad:1600*248400≤(∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+4800*B.card:=by
-  change 1600*248400≤(∑ i∈E ∪ F,B6410GroupedAlphabet.tailDepth E i)+4800*B.card
+ have tailLoad:1600*252000≤(∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+4800*B.card:=by
+  change 1600*252000≤(∑ i∈E ∪ F,B6410GroupedAlphabet.tailDepth E i)+4800*B.card
   rw[Finset.sum_union ef]
   have ee:(∑ i∈E,B6410GroupedAlphabet.tailDepth E i)=1600*E.card:=by
    rw[show 1600*E.card = ∑ _i∈E,1600 by simp[nsmul_eq_mul,Nat.mul_comm]]
@@ -681,7 +681,7 @@ theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
   have load:B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*(fits u P).card +
     (∑ i∈tails,B6410GroupedAlphabet.tailDepth E i)+4800*B.card:=by
    rw[add_assoc]
-   exact (by decide:B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*1477620+1600*248400).trans_le
+   exact (by decide:B6410GroupedAlphabet.WG<B6410GroupedAlphabet.mG*1477540+1600*252000).trans_le
     (Nat.add_le_add (Nat.mul_le_mul_left B6410GroupedAlphabet.mG (many P hP)) tailLoad)
   exact B6407GroupedTail.capture BinaryIRSProfile.domain (linePow u (fun _=> 0) 1) G z P
    B6410GroupedAlphabet.mG 4800 B6410GroupedAlphabet.WG (fits u P) tails B bfit Tfun
@@ -810,7 +810,7 @@ private theorem escape_equation_of_large {u₀ u₁:I→K} {q:ℕ}
   (S:Finset K) (hSbig:5706<S.card) (P:K→K[X]) (Az:K→Finset I)
   (d: ∀ z∈S,NativeAt f z (P z) (Az z))
   (detLoad:3*f.WF-8*wY+1<2*(∑ i:I,KerD45Data.detOrd (f.k i)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501):
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<74501):
   ∃ (Q:BiPoly (Polynomial K)) (E₀:Finset K),
    Q≠0∧Q.natDegree≤1∧(∀ j a,((Q.coeff j).coeff a).natDegree≤3804) ∧
    E₀.card≤3804 ∧
@@ -1023,13 +1023,13 @@ theorem small_gap_scalar_6430 (core:JetStabilizedPricing)
   {u:I→K} {F₀:ContactPoly K} (f:Model u (fun _=> 0) 1)
   (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<248400)
+  (charge:B6407LabelAlphabet.charge f<252000)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (gap: ∀ P∈S,G_val f.WF f.k (fits u P)<(if BLarge0X42.shortBand f.WF f.k then 73501 else 81501))
-  (gap49:429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 → ∀ P∈S,G_val f.WF f.k (fits u P)+(((fits u P).card-1477620:ℕ):ℤ)<((if 540000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (36000-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-540000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (54600-(B6407GateOrdinary.count f.k 3:ℤ)/40-((min 17300 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3))
+  (gap: ∀ P∈S,G_val f.WF f.k (fits u P)<(if BLarge0X42.shortBand f.WF f.k then 74501 else 82501))
+  (gap49:429000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 → ∀ P∈S,G_val f.WF f.k (fits u P)+(((fits u P).card-1477540:ℕ):ℤ)<((if 540000≤ f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (36000-((min 8300 (3*((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-540000)/10):ℕ):ℤ)-(B6407GateOrdinary.count f.k 3:ℤ)/204) else (54600-(B6407GateOrdinary.count f.k 3:ℤ)/40-((min 17300 (((f.WF-5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-429000)/5):ℕ):ℤ)))-(B6407GateOrdinary.count f.k 3:ℤ)/3))
   (shell: ∀ P∈S,LowFits6410 u P):
   S.card≤6_600_000_000_000_001:=by
  classical
@@ -1052,7 +1052,7 @@ theorem small_gap_scalar_6430 (core:JetStabilizedPricing)
  have hpa (z:K) (hz:z∈Sz):A≤(Az z).card:=many _ (hmemS z hz)
  have hagree (z:K) (_:z∈Sz) (i:I):
    i∈Az z↔(P_map z).eval (BinaryIRSProfile.domain i)=u i+z^1*0:=by simp[Az,fits]
- have hgapz (z:K) (hz:z∈Sz):G_val f.WF f.k (Az z)<(if BLarge0X42.shortBand f.WF f.k then 73501 else 81501):=gap _ (hmemS z hz)
+ have hgapz (z:K) (hz:z∈Sz):G_val f.WF f.k (Az z)<(if BLarge0X42.shortBand f.WF f.k then 74501 else 82501):=gap _ (hmemS z hz)
  have hlowfit (z:K) (hz:z∈Sz):(Az z).card<1483005:=
   shell _ (hmemS z hz)
  obtain ⟨E_ret,hEret_card,hsupply⟩:=
@@ -1068,7 +1068,7 @@ theorem small_gap_scalar_6430 (core:JetStabilizedPricing)
   have h1:(B P).card≤(B1 P).card+E_ret.card:=Finset.card_le_card_sdiff_add_card
   have h2:=hBcard P hP
   unfold bud6410 M at *;omega
- have lowGap44 (z:K) (hz:z∈Sz \ E_ret):G_val f.WF f.k (Az z)<(if BLarge0X42.shortBand f.WF f.k then 73501 else 81501):=
+ have lowGap44 (z:K) (hz:z∈Sz \ E_ret):G_val f.WF f.k (Az z)<(if BLarge0X42.shortBand f.WF f.k then 74501 else 82501):=
   hgapz z (Finset.mem_sdiff.mp hz).1
  rcases gates_or_payment_6430 (Or.inl rfl) f lo hi seed ht.le charge
    (Sz \ E_ret) P_map Az hsupply lowGap44 with paid | ⟨lowGap,window,geometry,derivativeGate,plane⟩
@@ -1183,7 +1183,7 @@ theorem small_gap_scalar_6430 (core:JetStabilizedPricing)
    obtain ⟨s⟩:=(native_plane_or_escape r.D dt ft).resolve_left hnoEsc
    have cap (i:I):f.k i≤3:=r.orders ▸ rLow.orderCap i
    have cs:=B6407GateOrdinary.same_counts r cap
-   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<506021:=by
+   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<508141:=by
     rw[r.weight,cs.1,cs.2.1];have pl:=geometry.plane;norm_num[wY];omega
    refine ⟨r,s,rLow.orderCap,Or.resolve_left ?_ no⟩
    exact core.1 (Or.inl rfl) f window geometry derivativeGate plane
@@ -1392,8 +1392,10 @@ theorem cubic_scalar_6410 (u:I→K) (F₀:ContactPoly K)
  have hTf3:Tf3.card≤16:=
   (card_roots_biPoly_le hf3 Tf3 (fun P hP=> (Finset.mem_filter.mp hP).2)).trans hdeg3
  have hclean:clean.card≤50_000_000_000:=by
-  by_cases hnon:clean.Nonempty
-  ·obtain ⟨P₀,hP₀⟩:=hnon
+  have pNonzero : CubicPolar67.polar F₀ ≠ 0 :=
+   CubicPolar67.polar_ne F₀ hirr hdeg hirr.prime
+  by_cases hnon:∃ P∈clean,(CubicPolar67.polar F₀).eval P ≠ 0
+  ·obtain ⟨P₀,hP₀,hgood⟩:=hnon
    obtain ⟨hP₀T,hP₀ne⟩:=Finset.mem_filter.mp hP₀
    obtain ⟨f_coord,hF0_eq,_⟩:=
     (mem_kerD_iff_exists_unique_coords (wY:=wY) (W:=W) (s:=3) (by decide) F₀).mp ⟨hD,hdeg.le,le_rfl⟩
@@ -1433,9 +1435,22 @@ theorem cubic_scalar_6410 (u:I→K) (F₀:ContactPoly K)
     (Polynomial.leadingCoeff_ne_zero.mpr hf3) (fun i=> B6410KerD3Orders.leadingMultiplicity b (k i)) (by
      intro i _
      exact B6410KerD3Orders.leadingCoeff_pow_dvd (by decide) _ _ _ (by simpa [eval_linePow] using hloc i) hFz hdb)
+   have hWmin:3*(wY-1)≤ W:=by rw[hw] at hlo ⊢;omega
+   have hsum : (∑ i, if i∈fits u P₀ then 4*k i-3 else 0) ≤ 2*W-3*(wY-1) := by
+    refine CubicPolar67.hit_bound BinaryIRSProfile.domain u (fits u P₀) (hT P₀ hP₀T).1
+      (fun i hi=> (Finset.mem_filter.mp hi).2)
+      f_coord F₀ hF0_eq hdeg.le le_rfl hWmin hgood k ?_
+    intro i
+    simpa only [fc,eval_C,eval_linePow,pow_one,mul_zero,add_zero] using hloc i
    obtain ⟨c,hc,hcb,hcl,hcu⟩:=B6410CubicCase.interval_cover b W hb8 hlo hW
    obtain ⟨t,ht,hs,hcredit,b5⟩:=B6410CubicCase.choose65 c hc k (fits u P₀) BinaryIRSProfile.card_index (hT P₀ hP₀T).2.1
-    (by rw[hcb];exact hm.trans (Nat.sub_le_sub_right hcu _)) (by
+    (by
+     rw [hcb]
+     by_cases hb5 : b=5
+     ·simpa only [B6410CubicCase.fitOrder67,B6410CubicCase.missOrder67,B6410CubicCase.cap67,if_pos hb5] using
+       hsum.trans (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 hcu) (3*(wY-1)))
+     ·simpa only [B6410CubicCase.fitOrder67,B6410CubicCase.missOrder67,B6410CubicCase.cap67,if_neg hb5] using
+       hm.trans (Nat.sub_le_sub_right hcu (3*(wY-1)))) (by
      rw[hcb]
      exact hlead.trans (hdlc.trans (Nat.sub_le_sub_right (Nat.sub_le_sub_right hcu _) _)))
    have ht':=List.all_eq_true.mp hc.1 t ht
@@ -1443,7 +1458,6 @@ theorem cubic_scalar_6410 (u:I→K) (F₀:ContactPoly K)
    unfold B6410CubicCase.Ticket.valid at ht_valid
    obtain ⟨hm_pos,hdeg_t,hH_t,hwidth_t,hcap_t⟩:=of_decide_eq_true ht_valid
    have hN:Fintype.card I=N:=BinaryIRSProfile.card_index
-   have hWmin:3*(wY-1)≤ W:=by rw[hw] at hlo ⊢;omega
    obtain ⟨Φ,hΦ,hB,hHZ,hvan⟩:=B6410CubicCase.cubicRecovery60 u (fun _=>0) fc F hF hirrF hDF hWF (hZ.trans (by decide)) k hk c t ht'
     hcl hcu hWmin hs hcredit
    have hH_le:t.resultantHeight≤ B6410CubicCase.quotCap:=by
@@ -1478,7 +1492,9 @@ theorem cubic_scalar_6410 (u:I→K) (F₀:ContactPoly K)
      rw[←hz] at hdeg5
      simpa only [evalZContact,coeff_map,coe_mapRingHom,B6401ListAndMCA.evalZBiPoly] using hdeg5
    exact (B6402ScalarEquation.count Φ hΦ t.resultantHeight hHZ ∅ hroom clean hΦvan).trans (hB.trans hdeg_le)
-  ·rw[Finset.not_nonempty_iff_eq_empty.mp hnon,Finset.card_empty];omega
+  ·push Not at hnon
+   exact (card_roots_biPoly_le pNonzero clean hnon).trans
+     ((CubicPolar67.y_bound (B:=19) F₀ hW (by decide)).trans (by decide))
  have hcov:T ⊆ clean ∪ Tf3:=by
   intro P hP
   by_cases h0:f3.eval P=0

@@ -13,9 +13,9 @@ local notation "E" => FractionRing K[X]
 set_option maxHeartbeats 1900000
 set_option maxRecDepth 5000
 def pureSquareBounds64 (t n m v z exc:ℤ):Prop:=
- ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂≤248400→0≤f₁→(241132≤f₁∨e₂-z≤f₁)→
- 10*z≤24*t+46*n+18*m-54*v-6291528 ∧
- 4009490*262144+10000000+876872*z≤4000000*t+6879009*n+3375024*m-3588749*v+5754*f₁-126503*e₂
+ ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂≤252000→0≤f₁→(241132≤f₁∨e₂-z≤f₁)→
+ 2674*z+1904*(n+m+e₂)+302*v≤570795401+10*f₁ ∧
+ 4031451*262144+10000000+835424*z≤4000000*t+7059217*n+3484978*m-3930097*v+5270*f₁-87048*e₂
 def PureBetaObjective64 (D:KerD45Data):Prop:=
   pureSquareBounds64 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3
    (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card
@@ -42,18 +42,18 @@ private theorem pure_resultant {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
 private theorem pure_arithmetic (k a t n m v z exc:ℤ) (ht:0≤t) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
   (resultant:10*k-2*a≤8*t-2097176) (lower:exc-n≤k)
   (finite:3*a≤10*k+9*(n+m)+4*n-27*v) (den:z≤ k+2*n)
-  (short:1000*t+1310*(2*n+m)≤312014000+1197*v)
-  (degree:a≤61000→190000≤t→t≤264000→ -45000≤k→k≤3800→1048576≤3*t+4*a-5*k):
+  (short:1000*t+1310*(2*n+m)≤312578000+1197*v)
+  (degree:a≤52000→190000≤t→t≤267000→ -45000≤k→k≤12000→1048576≤3*t+4*a-5*k):
   pureSquareBounds64 t n m v z exc:=by
  intro e₂ f₁ sz nn eq high nf cash
  constructor
- · linarith only [resultant,finite,den]
+ · linarith only [resultant,finite,den,lower,short,eq,hn,hm,hv,nf,sz,nn]
  by_contra! bad
- have hi:a≤61000:=by linarith
+ have hi:a≤52000:=by linarith
  have lo:190000≤t:=by linarith
- have th:t≤264000:=by linarith
+ have th:t≤267000:=by linarith
  have kl: -45000≤k:=by linarith
- have kh:k≤3800:=by linarith
+ have kh:k≤12000:=by linarith
  have h:=degree hi lo th kl kh
  linarith
 

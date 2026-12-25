@@ -363,7 +363,7 @@ theorem wr_eq:p.wr^2=C f.μ*D.gj 2*(p.g^2*f.E+p.m*p.J^2):=by
  rw[add_pow_char _ _ 2,mul_pow,mul_pow,p.qq]
  linear_combination -p.g^2*p.hj
 theorem wr_small (wn:p.wr≠0):
-  3*p.wr.natDegree+3*f.E.natDegree<3*(delta S).natDegree+6*(loc (off S)).natDegree+9*D.n3:=by
+  3*p.wr.natDegree+3*f.E.natDegree<3*(delta S).natDegree+6*(loc (off S)).natDegree+12*D.n3:=by
  have v:=congrArg natDegree p.wr_eq
  rw[natDegree_pow] at v
  have vd:2*p.wr.natDegree≤cost D+(p.g^2*f.E+p.m*p.J^2).natDegree:=by

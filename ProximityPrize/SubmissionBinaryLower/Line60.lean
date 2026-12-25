@@ -46,38 +46,38 @@ theorem scale_bill (a:ℕ) (h:10000≤a∧5∣a):
  rw[hs]
  nlinarith only[ha]
 def level (F n j r reg n3:ℕ):ℕ:=
- (10485680511*1000000000000+1000481*F+2809183250000000*n+
-  10000123080000000*j+1156147550000000*r-
-  2196610000000*reg-4682650000000*n3)/1000000000000
+ (10485659364*1000000000000+1000478*F+3108241040000000*n+
+  10000123080000000*j+194667960000000*r-
+  2196610000000*reg-4682640000000*n3)/1000000000000
 def crate (F n j r reg n3:ℕ):Box:=⟨1048575,level F n j r reg n3,20000,364799000,by decide⟩
 structure Range (F n j r k reg n3 n1:ℕ):Prop where
  n0:n≤15000
  joint:j≤10000
  motion:r≤k
- extra:k≤10000
+ extra:k≤10666
  many:reg+n3≤2097152
  joint1:j≤n1
  ex:F≤4970250000*reg+240000000000000
- defic:level F n j r reg n3+3500*n+10050*(n1-j)≤14100*1477620+299000000
+ defic:level F n j r reg n3+2950*n+10050*(n1-j)≤14100*1477540+299000000
 theorem ceiling {F n j r k reg n3 n1:ℕ} (h:Range F n j r k reg n3 n1):level F n j r reg n3≤21500000000:=by
  have:=h.defic
  omega
 private theorem level_bounds (F n j r reg n3:ℕ) (h56:reg+n3≤2097152):
  let L:=level F n j r reg n3
- 1000000000000*L+2196610000000*reg+4682650000000*n3 ≤
-   10485680511*1000000000000+1000481*F+2809183250000000*n+
-   10000123080000000*j+1156147550000000*r ∧
- 10485680511*1000000000000+1000481*F+2809183250000000*n+
-   10000123080000000*j+1156147550000000*r <
-   1000000000000*(L+1)+2196610000000*reg+4682650000000*n3:=by
+ 1000000000000*L+2196610000000*reg+4682640000000*n3 ≤
+   10485659364*1000000000000+1000478*F+3108241040000000*n+
+   10000123080000000*j+194667960000000*r ∧
+ 10485659364*1000000000000+1000478*F+3108241040000000*n+
+   10000123080000000*j+194667960000000*r <
+   1000000000000*(L+1)+2196610000000*reg+4682640000000*n3:=by
  dsimp only
- set S:=10485680511*1000000000000+1000481*F+2809183250000000*n+
-   10000123080000000*j+1156147550000000*r
- have hs:2196610000000*reg+4682650000000*n3≤S:=by dsimp only[S];linarith only[h56]
- have eq:S-2196610000000*reg-4682650000000*n3+2196610000000*reg+4682650000000*n3=S:=by
+ set S:=10485659364*1000000000000+1000478*F+3108241040000000*n+
+   10000123080000000*j+194667960000000*r
+ have hs:2196610000000*reg+4682640000000*n3≤S:=by dsimp only[S];linarith only[h56]
+ have eq:S-2196610000000*reg-4682640000000*n3+2196610000000*reg+4682640000000*n3=S:=by
   rw[Nat.sub_sub,add_assoc,Nat.sub_add_cancel hs]
- have hd1:=Nat.div_mul_le_self (S-2196610000000*reg-4682650000000*n3) 1000000000000
- have hd2:=Nat.lt_div_mul_add (a:=S-2196610000000*reg-4682650000000*n3) (b:=1000000000000) (by decide)
+ have hd1:=Nat.div_mul_le_self (S-2196610000000*reg-4682640000000*n3) 1000000000000
+ have hd2:=Nat.lt_div_mul_add (a:=S-2196610000000*reg-4682640000000*n3) (b:=1000000000000) (by decide)
  unfold level
  constructor<;>linarith only[eq,hd1,hd2]
 theorem fieldEnough {F n j r k reg n3 n1 A:ℕ} (h:Range F n j r k reg n3 n1)
@@ -85,16 +85,16 @@ theorem fieldEnough {F n j r k reg n3 n1 A:ℕ} (h:Range F n j r k reg n3 n1)
     (3*(364799000+1)*213262500000+2500000*14099*14100*14101)*reg+
     (3*(364799000+1)*450000000000+2500000*19999*20000*20001)*n3 ≤
     3*(364799000+1)*100050*F+
-    2500000*((3*(364799000+1)*10600*10601-10599*10600*10601)*n+
+    2500000*((3*(364799000+1)*11150*11151-11149*11150*11151)*n+
              (3*(364799000+1)*20000*20001-19999*20000*20001)*j)):
- A+Fintype.card (TriangleW 6800 (level F n j r reg n3+364799000*r+20000*k) 1048575)<
+ A+Fintype.card (TriangleW 2790 (level F n j r reg n3+364799000*r+20000*k) 1048575)<
  Fintype.card (Col (crate F n j r reg n3)):=by
  have c:=columns (crate F n j r reg n3)
  simp only[crate] at c ⊢
  rcases h with ⟨h1,h2,h3,h4,h56,h7,h8,h9⟩
  obtain ⟨_,hhi⟩:=level_bounds F n j r reg n3 h56
- have hcap:1048575*6800≤level F n j r reg n3+364799000*r+20000*k+1:=by linarith only[a,hhi,h56]
- have mw:=rows_sizeW_eq 6800 (level F n j r reg n3+364799000*r+20000*k) 1048575 hcap
+ have hcap:1048575*2790≤level F n j r reg n3+364799000*r+20000*k+1:=by linarith only[a,hhi,h56]
+ have mw:=rows_sizeW_eq 2790 (level F n j r reg n3+364799000*r+20000*k) 1048575 hcap
  linarith only[c,mw,a,hhi,h4]
 end
 end
@@ -117,19 +117,19 @@ variable {D:KerD45Data}
 set_option maxHeartbeats 2000000
 open Family47
 def Paid60 (D:KerD45Data):Prop :=
- 342080128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
+ 342728128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)≤
       (4300000000000+(if D.n0≤2000 then 0 else 300000000000))+20000000*(back49 D 1 1 1:ℤ)
 def UnitPriceG60:Prop :=
  ∀{D:KerD45Data} {s:KerD45Syzygy D},GTame47 s → Paid60 D
 def PaidSubset64 (D:KerD45Data) (c:ℕ):Prop :=
- 342080128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
+ 342728128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)≤
-      4300000000000+1600000000*((D.n0:ℤ)-c)+20000000*(back49 D 1 1 1:ℤ)
+      ((if ((D.n0:ℤ)+D.n1+D.n3)≤7707 ∧ c≤132 then 4400000000000 else 4300000000000):ℤ)+1600000000*((D.n0:ℤ)-c)+20000000*(back49 D 1 1 1:ℤ)
 theorem Area.price54 (ar:Area D) (l c:ℕ) (ps:Paid60 D ∨ PaidSubset64 D c) (sm:c≤D.n0) {a:ℤ} {B:ℕ}
   (ticket:Ticket54 a B) (buy:Credit54 a l c):
-  ∃s:ℤ,Graph47.Ledger.quote51 D (2*(l+1441)) s (B-7251) ∧
-   Graph47.Ledger.rate D 1 1 1 0 (l+1441) s c:=by
+  ∃s:ℤ,Graph47.Ledger.quote51 D (2*(l+1521)) s (B-7251) ∧
+   Graph47.Ledger.rate D 1 1 1 0 (l+1521) s c:=by
  obtain ⟨ll,_,cc,ia⟩:=buy
  have ht:=ar.ok.2
  have hx:HeightSlack47 D 0=0:=by unfold HeightSlack47;omega
@@ -149,16 +149,16 @@ theorem Area.price54 (ar:Area D) (l c:ℕ) (ps:Paid60 D ∨ PaidSubset64 D c) (s
  rcases ps with ps|ps
  · unfold Paid60 at ps
    clear * - ps ka sm ia
-   split at ps <;> omega
+   split_ifs at ps ka <;> omega
  unfold PaidSubset64 at ps
- clear * - ps ka sm ia
- omega
+ clear * - ps ka sm ia cc
+ split_ifs at ps ka <;> omega
 theorem layered51 (gprice:UnitPriceG60) {D:KerD45Data} (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (rt:Route47 D)
   (U:Finset K) (P:K→ K[X]) (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
   (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
   (l:ℕ) (C:Finset I) (loC:∀i∈C,D.k i=0)
-  (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1441))
-  (signal:∀y∈U,1477620≤(fitsProjective47 D (P y) 1 1 \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D)
+  (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1521))
+  (signal:∀y∈U,FullSignal67 D (fitsProjective47 D (P y) 1 1))
   (sm:C.card≤D.n0) (B:ℕ) (ok:Coupon54 l C.card B):
   U.card≤B:=by
  obtain ⟨a,tk,buy⟩:=ok
@@ -175,13 +175,13 @@ theorem layered51 (gprice:UnitPriceG60) {D:KerD45Data} (ct:ChartNative47 D) (cap
   have p:=Plain60.priceAB60 (ℓ:=l) ct cap t inj deg graph C loC (by omega) h sm (by omega) (by omega) fits signal many
   unfold PaidSubset64
   clear * - p
-  omega
+  split_ifs at * <;> omega
  obtain ⟨s',q,b⟩:=pair.1.price54 l C.card pair.2 sm tk buy
  refine le_trans (layer51 ct cap U P inj deg graph _ C loC fits _ _ q b) ?_
  omega
 theorem scalar51 (gprice:UnitPriceG60):ScalarLaw51:=by
  intro u g U P Az low same many gap63 live
- have cap:g.WF≤5646950:=by
+ have cap:g.WF≤5649000:=by
   obtain ⟨j,hj⟩:=Finset.card_pos.mp (by omega:0<U.card)
   obtain ⟨d,s,_,t⟩:=live j hj
   have ar:Area d.D:=by
@@ -202,7 +202,7 @@ theorem scalar51 (gprice:UnitPriceG60):ScalarLaw51:=by
  have each (y:K) (hy:y∈U):
    (P y).natDegree≤1048575 ∧
    (d.D.f0.eval (P y)=d.D.f1.eval (P y)*(P y).derivative∧d.D.f1.eval (P y)≠0) ∧
-   1479061≤((fitsProjective47 d.D (P y) 1 1)\(∅:Finset I)).card+1441:=by
+   1479061≤((fitsProjective47 d.D (P y) 1 1)\(∅:Finset I)).card+1521:=by
   obtain ⟨e,_,_⟩:=live y hy
   rw[←e.message]
   have hh:d.D.F=e.D.F:=d.contact.trans ((same z y).trans e.contact.symm)
@@ -223,7 +223,7 @@ theorem scalar51 (gprice:UnitPriceG60):ScalarLaw51:=by
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simp,by
      rw[e.D.hagree i hi,e.received,d.received,eval_one,mul_one,mul_zero,mul_zero]⟩
    rw[Finset.sdiff_empty]
-   have ha:1477620≤e.D.Az.card:=e.D.hAz_card
+   have ha:1477540≤e.D.Az.card:=e.D.hAz_card
    have:=Finset.card_le_card sub
    omega
  let T:=U.image P
@@ -240,7 +240,7 @@ theorem scalar51 (gprice:UnitPriceG60):ScalarLaw51:=by
   rw[he Q hQ,he R hR] at e
   exact congrArg r e
  have sur:T⊆V.image P:=fun Q hQ=>Finset.mem_image.mpr ⟨r Q,Finset.mem_image_of_mem _ hQ,he Q hQ⟩
- have sig63:∀y∈V,1477620≤(fitsProjective47 d.D (P y) 1 1 \ (Finset.univ.filter fun i=>d.D.k i=0)).card+gapLoss63 d.D:=by
+ have sig63:∀y∈V,FullSignal67 d.D (fitsProjective47 d.D (P y) 1 1):=by
   intro y hy
   obtain ⟨e,_,_⟩:=live y (sub hy)
   refine gapSignal63 d.D (Az y) _ ?_ ?_ ?_
@@ -276,12 +276,12 @@ def Account60 (D:KerD45Data) (r t u:K[X]) (i:ℕ):Prop :=
  Price60 ((D.W_F:ℚ)-5242874) D.n0 D.n1 D.n3 r.natDegree t.natDegree u.natDegree i
    (rebate49 D r (t^2*u))
 def Terms60 (t n m v db dt du ix back j l g:ℤ):Prop:=
-   1369267122475392-4398268400*t-80038480*back-4242926921*n-5673945640*m+5315269879*v-3379257800*db-1284463680*dt+4478306880*du-6403078400*ix-17925472081*j-10000000000*l+4800000000*g<0 ∧
-   -1735212877524608+3601731600*t-80038480*back+9757073079*n+34526054360*m+12915269879*v-3379257800*db-6883309280*dt-3521693120*du+8003848000*ix-10525472081*j≤0 ∧
+   1371651970649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0 ∧
+   -1730908029350144+3601720800*t-80038240*back+8753350682*n+34526071400*m+12915231162*v-7225152160*db-6883288640*dt-3521682560*du+8003824000*ix-10525441118*j≤0 ∧
    -449717600000+900000*t-20000*back+1100000*n+3550250*m+8200000*v-2000000*db-1720000*dt-880000*du+2000000*ix-2580250*j≤0
 variable {r t u:K[X]} {i:ℕ}
 theorem Account60.bounds (ac:Account60 D r t u i):
-  3*(r.natDegree+t.natDegree+i)+2*(D.n0+t.natDegree)≤29840∧D.n0≤15000:=by
+  15*(r.natDegree+t.natDegree+i)+10*(D.n0+t.natDegree)+i≤160000∧D.n0≤15000:=by
  exact ⟨by exact_mod_cast ac.span,by exact_mod_cast ac.few⟩
 theorem Account60.paid (ac:Account60 D 1 1 1 0):Paid60 D:=by
  have p:=ac.unit (by simp) (by simp) (by simp) rfl
@@ -293,14 +293,14 @@ theorem Account60.paid (ac:Account60 D 1 1 1 0):Paid60 D:=by
   linarith only[p]
 theorem Account60.work (ac:Account60 D r t u i) (tn:t≠0)
  (l g:ℕ) (lm:l≤D.n0) (gm:g≤r.natDegree)
- (no:¬Graph47.Ledger.shade49 D r t u i (1441+l+Tloss47 D t) g 510):
+ (no:¬Graph47.Ledger.shade49 D r t u i (1521+l+Tloss47 D t) g 510):
  Terms60 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 r.natDegree t.natDegree u.natDegree i
    (rebate49 D r (t^2*u)) (Tloss47 D t) l g:=by
  have p:=Price60.work ac (Tloss47 D t) l g (by positivity)
    (by exact_mod_cast Tloss47_t D tn) (by exact_mod_cast Tloss47_n D t)
    (by positivity) (by exact_mod_cast lm) (by positivity) (by exact_mod_cast gm)
  unfold Graph47.Ledger.shade49 back49 at no
- have x: -336980128000+1100000*((D.W_F:ℤ)-5242874)+20000*(rebate49 D r (t^2*u):ℤ)+
+ have x: -337628128000+1100000*((D.W_F:ℤ)-5242874)+20000*(rebate49 D r (t^2*u):ℤ)+
     3863250*D.n0+1413000*D.n1-1336750*D.n3-8000000*r.natDegree-9680000*t.natDegree-
     1120000*u.natDegree-8400000*i-5519750*Tloss47 D t-8100000*l+12000000*g≤0:=by
   clear * - no
@@ -327,52 +327,52 @@ theorem directBound60 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  (ps:Terms60 ((w:ℤ)-5242874) n m v db dt du ix back j l g)
  (wf:5242874≤w)
  (shape:reg+n+m+v=2097152)
- (sm:3*(db+dt+ix)+2*(n+dt)≤29840) (few:n≤15000)
+ (sm:15*(db+dt+ix)+10*(n+dt)+ix≤160000) (few:n≤15000)
  (jt:j≤dt) (jm:j≤m) (sl:h≤4*ix) (gg:q≤dt)
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n ≤
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+40500*1477620+9500*v ≤
+ (earned:10000*(w-1048574+4*(a+dt+ix))+40500*1477540+9500*v ≤
     E+10000*(4*db+du+4*dt+q+h)+40500*(l+j)) (degree:db≤g+a):
  Range F n j db (db+dt+ix) reg v m ∧
- 5*level F n j db reg v<E+5*(10600*l+20000*j+6800*g):=by
+ 5*level F n j db reg v<E+5*(11150*l+20000*j+2790*g):=by
  obtain ⟨p1,p2,p3⟩:=ps
- have h56:reg+v≤2097152:=by omega
+ have h56:reg+v≤2097152:=by clear * - shape;omega
  obtain ⟨hlo,_⟩:=level_bounds F n j db reg v h56
- have hbk:(back:ℤ)-(du:ℤ)-9*(dt:ℤ)≤(back-(du+9*dt):ℕ):=by omega
+ have hbk:(back:ℤ)-(du:ℤ)-9*(dt:ℤ)≤(back-(du+9*dt):ℕ):=by clear * - back du dt;omega
  have hmon:(F:ℤ)+20000000*((back-(du+9*dt):ℕ):ℤ)+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n ≤
     10000^2*(4*w+5*((w:ℤ)-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v:=by
-  have h0:((4*w+5*(w-1048574)-20971500:ℕ):ℤ)=4*w+5*((w:ℤ)-1048574)-20971500:=by omega
+  have h0:((4*w+5*(w-1048574)-20971500:ℕ):ℤ)=4*w+5*((w:ℤ)-1048574)-20971500:=by clear * - wf;omega
   have h1:=Int.ofNat_le.mpr money
   push_cast at h1
   linarith only[h1,h0]
- have hloZ:(1000000000000:ℤ)*(level F n j db reg v:ℤ)+2196610000000*reg+4682650000000*v ≤
-   10485680511*1000000000000+1000481*F+2809183250000000*n+
-   10000123080000000*j+1156147550000000*db:=by exact_mod_cast hlo
+ have hloZ:(1000000000000:ℤ)*(level F n j db reg v:ℤ)+2196610000000*reg+4682640000000*v ≤
+   10485659364*1000000000000+1000478*F+3108241040000000*n+
+   10000123080000000*j+194667960000000*db:=by exact_mod_cast hlo
  have hshZ:(reg:ℤ)+n+m+v=2097152:=by exact_mod_cast shape
- refine ⟨⟨few,by omega,by omega,by omega,h56,jm,?_,?_⟩,?_⟩
+ refine ⟨⟨few,by clear * - sm jt;omega,by clear * - sm;omega,by clear * - sm;omega,h56,jm,?_,?_⟩,?_⟩
  ·clear * - p3 hmon hbk hshZ
   have hq0:(0:ℤ)≤q:=by positivity
   have hh0:(0:ℤ)≤h:=by positivity
   have:(F:ℤ)≤4970250000*reg+240000000000000:=by linarith only[p3,hmon,hbk,hshZ,hq0,hh0]
   exact_mod_cast this
- ·have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by omega
+ ·have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)≤q:=by positivity
   have hh0:(0:ℤ)≤h:=by positivity
-  have:(level F n j db reg v:ℤ)+3500*n+10050*((m-j:ℕ):ℤ)≤14100*1477620+299000000:=by
+  have:(level F n j db reg v:ℤ)+2950*n+10050*((m-j:ℕ):ℤ)≤14100*1477540+299000000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0]
   exact_mod_cast this
- ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+40500*1477620+9500*v ≤
+ ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+40500*1477540+9500*v ≤
      E+10000*(4*db+du+4*dt+q+h)+40500*(l+j):=by
-   have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by omega
+   have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
    push_cast at h1
    linarith only[h1,h0]
   have hslZ:(h:ℤ)≤4*ix:=by exact_mod_cast sl
   have hggZ:(q:ℤ)≤dt:=by exact_mod_cast gg
   have hdegZ:(db:ℤ)≤g+a:=by exact_mod_cast degree
-  have:5*(level F n j db reg v:ℤ)<E+5*(10600*l+20000*j+6800*g):=by
+  have:5*(level F n j db reg v:ℤ)<E+5*(11150*l+20000*j+2790*g):=by
    linarith only[p1,hmon,hbk,hloZ,hshZ,hearn,hslZ,hggZ,hdegZ]
   exact_mod_cast this
 end
@@ -507,16 +507,16 @@ abbrev Rows60 (M:Finset L):Type:=
 variable (f h:Option L→List L→ L[X]) (u₀ u₁:I→ K)
 def marks60 (M:Finset L):b.Rows60 M→Center L:=
  Sum.elim (fun z=>(b.d z.1.val).center60 z.1.val (f z.1.val) (h z.1.val) z.2.val)
-  (Sum.elim (fun i=>Mark (x i.val) (ι (u₀ i.val)) (ι (u₁ i.val)) 10600)
+  (Sum.elim (fun i=>Mark (x i.val) (ι (u₀ i.val)) (ι (u₁ i.val)) 11150)
    (fun i=>Mark (x i.val) (ι (u₀ i.val)) (ι (u₁ i.val)) 20000))
 theorem billT60 (M:Finset L):
  Affine60.billT 364799000 (b.marks60 f h u₀ u₁ M)=
    (∑v∈places M,(b.d v).sizeT60 364799000)+
-   Z₀.card*Fintype.card (TriangleT 10600 364799000)+
+   Z₀.card*Fintype.card (TriangleT 11150 364799000)+
    Tloss47 D t*Fintype.card (TriangleT 20000 364799000):=by
  rw[Affine60.billT,Fintype.sum_sum_type,Fintype.sum_sigma,Fintype.sum_sum_type]
  have h1:∀(x:places M) (y:(b.d x.val).d.keys),(b.marks60 f h u₀ u₁ M (Sum.inl ⟨x,y⟩)).m=(b.d x.val).mass60 y.val:=fun _ _=>rfl
- have h2:∀(a:Z₀),(b.marks60 f h u₀ u₁ M (Sum.inr (Sum.inl a))).m=10600:=fun _=>rfl
+ have h2:∀(a:Z₀),(b.marks60 f h u₀ u₁ M (Sum.inr (Sum.inl a))).m=11150:=fun _=>rfl
  have h3:∀(a:J60 D t),(b.marks60 f h u₀ u₁ M (Sum.inr (Sum.inr a))).m=20000:=fun _=>rfl
  simp_rw[h1,h2,h3]
  rw[Finset.sum_const,Finset.sum_const,Finset.card_univ,Finset.card_univ,Fintype.card_coe,Fintype.card_coe,
@@ -587,17 +587,17 @@ theorem price60 (cl:∀i,2≤D.k i→t.eval (BinaryIRSProfile.domain i)≠0) (kc
    (r.natDegree+t.natDegree+ix) (regular D).card D.n3 D.n1):
  let B:=crate (b.funds M) D.n0 (Tloss47 D t) r.natDegree (regular D).card D.n3
  Affine60.billT B.T (b.marks60 f h u₀ u₁ M)+
-  Fintype.card (TriangleW 6800 (B.W+364799000*r.natDegree+20000*(r.natDegree+t.natDegree+ix)) 1048575)<
+  Fintype.card (TriangleW 2790 (B.W+364799000*r.natDegree+20000*(r.natDegree+t.natDegree+ix)) 1048575)<
   Fintype.card (Col B):=by
  apply fieldEnough a
  dsimp only[crate]
  rw[b.billT60,zn]
  have sv:=b.save60 w cl kcap
- have htn:=rows_sizeT_eq 10600 364799000 (by decide)
+ have htn:=rows_sizeT_eq 11150 364799000 (by decide)
  have htj:=rows_sizeT_eq 20000 364799000 (by decide)
- have hn:6*(D.n0*Fintype.card (TriangleT 10600 364799000))+D.n0*((10600-1)*10600*(10600+1))=D.n0*(3*10600*(10600+1)*(364799000+1)):=by
-  calc 6*(D.n0*Fintype.card (TriangleT 10600 364799000))+D.n0*((10600-1)*10600*(10600+1))
-      = D.n0*(6*Fintype.card (TriangleT 10600 364799000)+(10600-1)*10600*(10600+1)):=by ring
+ have hn:6*(D.n0*Fintype.card (TriangleT 11150 364799000))+D.n0*((11150-1)*11150*(11150+1))=D.n0*(3*11150*(11150+1)*(364799000+1)):=by
+  calc 6*(D.n0*Fintype.card (TriangleT 11150 364799000))+D.n0*((11150-1)*11150*(11150+1))
+      = D.n0*(6*Fintype.card (TriangleT 11150 364799000)+(11150-1)*11150*(11150+1)):=by ring
     _ = _:=by rw[htn]
  have hj:6*(Tloss47 D t*Fintype.card (TriangleT 20000 364799000))+Tloss47 D t*((20000-1)*20000*(20000+1))=Tloss47 D t*(3*20000*(20000+1)*(364799000+1)):=by
   calc 6*(Tloss47 D t*Fintype.card (TriangleT 20000 364799000))+Tloss47 D t*((20000-1)*20000*(20000+1))
@@ -640,7 +640,7 @@ theorem insured1_60
  rfl
 omit w in
 theorem insured0_60 (i:I) (hi:i∈Z₀):
- ∃j,b.marks60 f h u₀ u₁ M j=Mark (x i) (ι (u₀ i)) (ι (u₁ i)) 10600:=
+ ∃j,b.marks60 f h u₀ u₁ M j=Mark (x i) (ι (u₀ i)) (ι (u₁ i)) 11150:=
  ⟨.inr (.inl ⟨i,hi⟩),rfl⟩
 omit w in
 theorem insuredJ_60 (i:I) (hi:i∈J60 D t):
@@ -651,7 +651,7 @@ section
 def bonus60 (T:Finset I) (n:ℕ) (v:L):ℕ:=if v∈T.image x then n else 0
 def tally60 (T:Finset I) (i:K):Option L→ℕ
  | none=>(b.d none).value60 i
- | some v=>(b.d (some v)).value60 i+bonus60 T 10600 v+bonus60 (J60 D t) 20000 v
+ | some v=>(b.d (some v)).value60 i+bonus60 T 11150 v+bonus60 (J60 D t) 20000 v
 def active60 (M:Finset L):= (M.filter (fun v=>(b.d (some v)).d.keys.Nonempty))∪Finset.univ.image x
 theorem live60 (T:Finset I) (i:K) (v:L) (hv:v∈M) (h:0<b.tally60 T i (some v)):
  v∈b.active60 M:=by
@@ -698,14 +698,14 @@ theorem overlay60 {T:Finset I} (cost:ℕ) (grid:Finset.univ.image x⊆M):
   Finset.card_image_of_injective _ x_inj,smul_eq_mul,mul_comm]
 include w in
 theorem credit60 (T:Finset I) (i:K):
- b.reward M i+5*(10600*T.card+20000*Tloss47 D t)≤
+ b.reward M i+5*(11150*T.card+20000*Tloss47 D t)≤
   5*(b.tally60 T i none+∑v∈M,b.tally60 T i (some v)):=by
  have z:=(Finset.sum_le_sum (s:=places M) fun v _=>(b.d v).value_le i)
  rw[←Finset.mul_sum,split_inf M (fun v=>(b.d v).value60 i)] at z
  change b.reward M i≤_ at z
  simp only[tally60,Finset.sum_add_distrib,overlay60 _ w.grid]
  change _≤5*((b.d none).value60 i+
-   ((∑v∈M,(b.d (some v)).value60 i)+10600*T.card+20000*Tloss47 D t))
+   ((∑v∈M,(b.d (some v)).value60 i)+11150*T.card+20000*Tloss47 D t))
  omega
 def localP60 (A:L[X]):Option L→ L[X]
  | none=>reflect 1048575 A
@@ -820,14 +820,14 @@ theorem overlay_dvd60
     (check (.inr (.inr ⟨m,hm⟩)) z)
   ·simpa using step
 include w in
-theorem sweep60 (N:Motion L (b.box60 M)) (m:N.m=6800)
+theorem sweep60 (N:Motion L (b.box60 M)) (m:N.m=2790)
  (p:b.Proof60 f h u₀ u₁ M i z A T)
  {c:Col (b.box60 M)→ L}
  (check:Meets (b.marks60 f h u₀ u₁ M) c) (ok:tests c N.matrix)
  (G:L[X]) (pd:A.natDegree≤1048575) (cut:G∣N.cut z)
  (cu:IsCoprime G N.u) (cv:IsCoprime G N.v) (gap:G∣N.v*A-N.num z)
  (ex:∀x∈b.active60 M,IsCoprime (X-C x) G)
- (many:5*(b.box60 M).W<b.reward M i+5*(10600*T.card+20000*Tloss47 D t+6800*G.natDegree)):
+ (many:5*(b.box60 M).W<b.reward M i+5*(11150*T.card+20000*Tloss47 D t+2790*G.natDegree)):
  sectionValue c z A=0:=by
  refine vanish N c ok z A G pd cut cu cv gap M (b.tally60 T i)
   (fun x hx e=>ex x (b.live60 T i x hx e)) ?_ ?_ ?_
@@ -846,9 +846,9 @@ include w in
 theorem rebate60 (a:Graph47 D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:Account60 D r t u ix) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l≤D.n0) (kg:k≤r.natDegree) (deg:r.natDegree≤k+(S i).natDegree)
- (ok:1477620≤good D P S t i Z₀+l+Tloss47 D t)
- (no:¬shade49 D r t u ix (1441+l+Tloss47 D t) k 510):
- b.Room60 M∧5*(b.box60 M).W<b.reward M i+5*(10600*l+20000*Tloss47 D t+6800*k):=by
+ (ok:1477540≤good D P S t i Z₀+l+Tloss47 D t)
+ (no:¬shade49 D r t u ix (1521+l+Tloss47 D t) k 510):
+ b.Room60 M∧5*(b.box60 M).W<b.reward M i+5*(11150*l+20000*Tloss47 D t+2790*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
  have er:=(b.right w i hi).1
@@ -870,13 +870,13 @@ open B6407IntFarkas (CapWitness)
 open B6407NativeLabelAssembly P64LineOrder P64Caps.Weighted BCHKSSubstitutionVanish
 open B6407HybridP64 (linePow)
 def cap60 (q:ℕ):CapWitness:=
- if q=1 then ⟨true,1140,9173334317,150,115,428930,11714080329,20885317494,0,0⟩ else ⟨true,1140,9173334317,150,115,428930,11714080329,35914684407,0,0⟩
+ if q=1 then ⟨true,1140,9173334317,150,115,428850,11716262000,20887499165,0,0⟩ else ⟨true,1140,9173334317,150,115,428850,11716262000,35917956914,0,0⟩
 theorem deficit60 {W:ℕ} {T z0 z1:Finset I} (v:I→ℕ)
  (disj:Disjoint z0 z1)
- (h:W+3500*z0.card+10050*z1.card≤14100*1477620+299000000)
- (k0:∀i∈z0,10600≤v i) (k1:∀i∈z1,4050≤v i) (k2:∀i:I,i∉z0→i∉z1→14100≤v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(7050:ℤ)*((T.card:ℤ)-1477620)≤299000000:=by
- have lb (i:I):14100≤v i+(if i∈z0 then 3500 else 0)+(if i∈z1 then 10050 else 0):=by
+ (h:W+2950*z0.card+10050*z1.card≤14100*1477540+299000000)
+ (k0:∀i∈z0,11150≤v i) (k1:∀i∈z1,4050≤v i) (k2:∀i:I,i∉z0→i∉z1→14100≤v i):
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(7050:ℤ)*((T.card:ℤ)-1477540)≤299000000:=by
+ have lb (i:I):14100≤v i+(if i∈z0 then 2950 else 0)+(if i∈z1 then 10050 else 0):=by
   by_cases h0:i∈z0
   ·have h1:i∉z1:=Finset.disjoint_left.mp disj h0
    simp only[h0,h1,ite_true,ite_false];have:=k0 i h0;omega
@@ -885,9 +885,9 @@ theorem deficit60 {W:ℕ} {T z0 z1:Finset I} (v:I→ℕ)
    ·simp only[h0,h1,ite_false];have:=k2 i h0 h1;omega
  have hsum:=Finset.sum_le_sum (s:=T) fun i _=>lb i
  simp only[Finset.sum_const,smul_eq_mul,Finset.sum_add_distrib] at hsum
- have c0:(∑i∈T,if i∈z0 then 3500 else 0)≤3500*z0.card:=by
+ have c0:(∑i∈T,if i∈z0 then 2950 else 0)≤2950*z0.card:=by
   rw[←Finset.sum_filter,Finset.sum_const,smul_eq_mul,mul_comm]
-  exact Nat.mul_le_mul_left 3500 (Finset.card_le_card fun i hi=>(Finset.mem_filter.mp hi).2)
+  exact Nat.mul_le_mul_left 2950 (Finset.card_le_card fun i hi=>(Finset.mem_filter.mp hi).2)
  have c1:(∑i∈T,if i∈z1 then 10050 else 0)≤10050*z1.card:=by
   rw[←Finset.sum_filter,Finset.sum_const,smul_eq_mul,mul_comm]
   exact Nat.mul_le_mul_left 10050 (Finset.card_le_card fun i hi=>(Finset.mem_filter.mp hi).2)
@@ -900,14 +900,14 @@ theorem pay60 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  (ht:∀j i,((Q.coeff j).coeff i).natDegree≤q*364799000)
  (wt:weightedSupportDegree Q wY≤(b.box60 M).W)
  (van:∀z∈E,triEval Q z (P z)=0)
- (k0:∀i∈z0,10600≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
+ (k0:∀i∈z0,11150≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
  (k1:∀i∈oneLive60 D t,4050≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
  (k2:∀i:I,i∉z0→i∉oneLive60 D t→14100≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)):
  FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q):=by
  have sz:weightedSupportDegree Q wY≤21500000000:=wt.trans (ceiling ok)
  have debt:=ok.defic
  have h1c:=oneLive_card60 D t
- have hd:weightedSupportDegree Q wY+3500*z0.card+10050*(oneLive60 D t).card≤14100*1477620+299000000:=by
+ have hd:weightedSupportDegree Q wY+2950*z0.card+10050*(oneLive60 D t).card≤14100*1477540+299000000:=by
   rw[z0c]
   change weightedSupportDegree Q wY≤level _ _ _ _ _ _ at wt
   clear * - wt debt h1c

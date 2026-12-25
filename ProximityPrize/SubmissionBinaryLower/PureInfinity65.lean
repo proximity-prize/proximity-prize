@@ -73,7 +73,7 @@ private theorem trunc (lam:E) (eq:lam=ι (C (Ndom.coeff 1))):
 private theorem at_infinity (A B C₀ V M R:E) (a t k:ℤ)
   (an:A≠0) (bn:B≠0) (mn:M≠0) (rn:R≠0) (ad:d A=a) (md:d M=2097152)
   (bc:d B≤2097150+t) (cc:d C₀≤4194300+t) (rd:k=a+2*d R)
-  (ac:0≤a) (ah:a≤61000) (th:t≤264000) (kl: -45000≤k) (kh:k≤3800)
+  (ac:0≤a) (ah:a≤52000) (th:t≤267000) (kl: -45000≤k) (kh:k≤12000)
   (form:C₀=A*V^4+B*V^2+A*M^3*R^4):
   V≠0 ∧ 4*d V=6291456+2*k-2*a:=by
  have nn:=mul_ne_zero (mul_ne_zero an (pow_ne_zero 3 mn)) (pow_ne_zero 4 rn)
@@ -108,7 +108,7 @@ private theorem first (A P V H C₀:E) (a t k:ℤ)
   (an:A≠0) (pn:P≠0) (vn:V≠0)
   (ad:d A=a) (pd:d P=2097152+k) (vd:1519000≤d V)
   (cc:d C₀≤4194300+t) (h0:d H≤5242874+t)
-  (th:t≤264000) (tl:190000≤t) (ah:a≤61000) (kl: -45000≤k) (al:0≤a)
+  (th:t≤267000) (tl:190000≤t) (ah:a≤52000) (kl: -45000≤k) (al:0≤a)
   (wr:P^2*V=A*H+C₀*δ (A*V)):
   δ (A*V)≠0 ∧ 4+2*k+d V-t≤d (δ (A*V)):=by
  have high:d (P^2*V)=4194304+2*k+d V:=by
@@ -128,8 +128,8 @@ private theorem first (A P V H C₀:E) (a t k:ℤ)
 private theorem high_derivative (U Q M W L g lam:E) (a k:ℤ)
   (un:U≠0) (qn:Q≠0) (ln:L≠0) (du:δ U≠0)
   (ud:1519000≤d U) (qd:0≤d Q) (qh:d Q≤163000)
-  (dd:1165000≤d (δ U)) (dh:d (δ U)≤1313000)
-  (wd:d W=a+k) (ah:a≤61000) (kh:k≤3800)
+  (dd:1162000≤d (δ U)) (dh:d (δ U)≤1316000)
+  (wd:d W=a+k) (ah:a≤52000) (kh:k≤12000)
   (ld:d L=1048576) (sd:d (δ L)≤0) (md:δ M=lam) (lc:d lam=0)
   (small:d (M*W+Q*U)≤2162000)
   (flat:δ W=0) (gd:δ g=0)
@@ -163,14 +163,14 @@ private theorem high_derivative (U Q M W L g lam:E) (a k:ℤ)
 private theorem last (U Q M W L g lam A C₀:E) (a t k v:ℤ)
   (un:U≠0) (qn:Q≠0) (ln:L≠0) (du:δ U≠0)
   (ud:1519000≤d U) (qd:0≤d Q) (qh:d Q≤163000)
-  (dd:4+2*k+v-t≤d (δ U)) (dh:d (δ U)≤1313000)
-  (wd:d W=a+k) (ah:a≤61000) (kh:k≤3800) (kl: -45000≤k)
+  (dd:4+2*k+v-t≤d (δ U)) (dh:d (δ U)≤1316000)
+  (wd:d W=a+k) (ah:a≤52000) (kh:k≤12000) (kl: -45000≤k)
   (ld:d L=1048576) (sd:d (δ L)≤0) (md:δ M=lam) (lc:d lam=0)
   (small:d (M*W+Q*U)=2097152+k+a)
   (flat:δ W=0) (gd:δ g=0)
   (pq:δ Q≠0→0≤d (δ Q))
   (ad:d A=a) (ac:0≤a) (an:A≠0) (cc:d C₀≤4194300+t)
-  (th:t≤264000) (tl:190000≤t) (vd:1519000≤v) (ve:4*v=6291456+2*k-2*a)
+  (th:t≤267000) (tl:190000≤t) (vd:1519000≤v) (ve:4*v=6291456+2*k-2*a)
   (sq:(g*U^2+L*(M*W+Q*U))^2=lam*A^3*C₀+lam*ι X*(M*W+Q*U)^2):
   1048576≤3*t+4*a-5*k:=by
  let B:=g*U^2+L*(M*W+Q*U)
@@ -216,7 +216,7 @@ theorem bound {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (a t k:ℤ) (ad:((D.gj 2).natDegree:ℤ)=a) (td:(D.W_F:ℤ)-5242874=t) (kd:d data.rootK=k)
-  (ah:a≤61000) (tl:190000≤t) (th:t≤264000) (kl: -45000≤k) (kh:k≤3800):
+  (ah:a≤52000) (tl:190000≤t) (th:t≤267000) (kl: -45000≤k) (kh:k≤12000):
   1048576≤3*t+4*a-5*k:=by
  let A:=ι (D.gj 2)
  let B:=ι (D.gj 1)
@@ -295,7 +295,7 @@ theorem bound {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   rw[native_plane_coefficient_derivative s 2]
   exact h
  obtain ⟨du,dd⟩:=first A P V _ C₀ a t k an pp.1 vn Ad pd vd cc hr th tl ah kl ac wr
- have dh:d (δ U)≤1313000:=by
+ have dh:d (δ U)≤1316000:=by
   dsimp only[U,A]
   rw[native_plane_coefficient_derivative s 2,spatialDegree_algebraMap,natDegree_comp_X_sq]
   have z:=D.two_mul_natDegree_Pj_le 2

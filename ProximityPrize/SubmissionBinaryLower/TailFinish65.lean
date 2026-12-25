@@ -50,13 +50,13 @@ theorem tags_tight47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u�
 def AbProto48 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
  ∃f:Twin s,¬ CrossObjective6430 D ∧
  2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1) ∧
- 1000*cost D+1310*(2*D.n0+D.n1)≤312014000+1197*D.n3∧D.gj 1≠0 ∧
- 1000*cost D+1289*(2*D.n0+D.n1)≤311143000+1210*D.n3
+ 1000*cost D+1310*(2*D.n0+D.n1)≤312578000+1197*D.n3∧D.gj 1≠0 ∧
+ 1000*cost D+1289*(2*D.n0+D.n1)≤311701000+1210*D.n3
 theorem payment_of_tail47 (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤314300000+1145*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤508140)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤315000000+1145*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<74501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -77,16 +77,16 @@ theorem payment_of_tail47 (hq:q=1∨q=2) (window:ResidualWindow f)
  norm_num[wY] at wu
  have wl:=window.lower
  by_cases sm:abTail48 d.D
- ·by_cases ip:9589*(f.WF-5242874)+12849*(count f.k 0+count f.k 1)+1114*(exceptionalCount f+count f.k 3)≤3119140000+10611*count f.k 3
+ ·by_cases ip:9589*(f.WF-5242874)+12849*(count f.k 0+count f.k 1)+1114*(exceptionalCount f+count f.k 3)≤3128010000+10611*count f.k 3
   case neg=>exact Or.inl (twinPayment64 hq window plane tight42 native gap cap (by omega) ip)
-  have hs:9589*cost d.D+12849*(d.D.n0+d.D.n1)+1114*(tags47 d.D).card≤3119140000+10611*d.D.n3:=by
+  have hs:9589*cost d.D+12849*(d.D.n0+d.D.n1)+1114*(tags47 d.D).card≤3128010000+10611*d.D.n3:=by
    rw[cost,d.weight,counts.1,counts.2.1,counts.2.2.2]
    norm_num[wY]
    omega
   have unpaid:=sm.2
   have wl':5242874≤d.D.W_F:=by rw[d.weight];exact wl
   have unpaid' : 1000000*(cost d.D:ℤ)+1208279*((d.D.n0:ℤ)+d.D.n1)-1107703*d.D.n3-
-      74453*((denominator (d.D.gj 2)).natDegree:ℤ)+33295*(((tags47 d.D).card:ℤ)-d.D.n3)<288668000000:=by
+      74453*((denominator (d.D.gj 2)).natDegree:ℤ)+33295*(((tags47 d.D).card:ℤ)-d.D.n3)<289252000000:=by
    have ct:cost d.D=d.D.W_F-5242874:=by
     unfold cost
     rw[show 5*wY=5242875 by decide]
@@ -99,7 +99,7 @@ theorem payment_of_tail47 (hq:q=1∨q=2) (window:ResidualWindow f)
  left
  have sm:=(not_and.mp sm) short41b
  rw[d.weight,counts.1,counts.2.1,counts.2.2.2,stable] at sm
- have row:288668*1000000≤1000000*((f.WF:ℤ)-5242874)+2416768*(count f.k 0:ℤ)+1208279*(count f.k 1:ℤ)
+ have row:289252*1000000≤1000000*((f.WF:ℤ)-5242874)+2416768*(count f.k 0:ℤ)+1208279*(count f.k 1:ℤ)
    -1107703*(count f.k 3:ℤ)-74453*(den.natDegree:ℤ)+33295*(exceptionalCount f:ℤ):=by omega
  rcases freshSplit64 hq window plane tight42 native gap cap den red with paid|saved
  ·exact paid
