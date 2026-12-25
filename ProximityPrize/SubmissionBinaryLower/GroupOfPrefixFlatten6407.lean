@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.BlockDarbouxMotionYield51
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixForestResultant6407
 import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.RingTheory.PowerSeries.Inverse
+set_option linter.all false
 
 
 

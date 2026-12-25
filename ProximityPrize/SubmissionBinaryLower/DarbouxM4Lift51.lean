@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.FourthRoofDet48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushRank51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxNativeFour51
+set_option linter.all false
 
 
 

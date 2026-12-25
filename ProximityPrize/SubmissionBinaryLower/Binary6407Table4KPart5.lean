@@ -1,5 +1,6 @@
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
+set_option linter.all false
 
 
 

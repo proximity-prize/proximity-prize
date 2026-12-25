@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.ZMiss63
+set_option linter.all false
 set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
@@ -25,7 +26,7 @@ theorem short_native60 {D:KerD45Data} (S:KerD45Syzygy D)
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
   {H:L[X]} (hn:H≠0) (eq:z43_rhs D=z43_lhs D*H)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤h+2097176)
-  (small:D.n1+h≤370000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3)
+  (small:D.n1+h≤390000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3)
   (triples:(z43_sites D 3).card=D.n3) (hit:∀ x∈z43_sites D 3,16≤H.rootMultiplicity x)
   (i:I)
   (case1:(D.k i=1∧H.rootMultiplicity (z43_node i)=0)∨
@@ -94,7 +95,7 @@ theorem short_native60 {D:KerD45Data} (S:KerD45Syzygy D)
  have hits (x:L) (hx:x∈z43_sites D 3):16≤(H*m).rootMultiplicity x:=by
   rw[rootMultiplicity_mul (mul_ne_zero hn mm)]
   exact (hit x hx).trans (Nat.le_add_right _ _)
- have space:12*a.natDegree+20*n.natDegree+21*(H*m).natDegree<4*M.natDegree+128*(z43_sites D 3).card:=by
+ have space:12*a.natDegree+20*n.natDegree+21*(H*m).natDegree<4*M.natDegree+160*(z43_sites D 3).card:=by
   rw[triples]
   unfold n m M a
   rw[natDegree_mul hn mm,z43_poly_deg,z43_poly_deg,z43_zero,z43_first,z43_M]
@@ -143,8 +144,8 @@ theorem jet60 [IsAlgClosed F] (price:MassPrice63 F)
   (dirty:hasseD 2 (M*(H*z43_poly s)).derivative (H*z43_poly s).derivative=0 →
     ∀ x∈s,x∉R→4≤(H*z43_poly s).rootMultiplicity x)
   (split:M=linear η low6+(linear η high6)^(2^8))
-  (deg:M.natDegree=2097152) (small:s.card+h≤370000)
-  (room:5*t+16*s₀.card+33*s.card+16*h<2*M.natDegree+156*v)
+  (deg:M.natDegree=2097152) (small:s.card+h≤390000)
+  (room:23*t+80*s₀.card+167*s.card+80*h<10*M.natDegree+780*v)
   (exc:Finset F) (eCount:exc.card=ex)
   (two:2*s.card+2*ex+16*v+4*off≤2*(s.filter fun x=>H.rootMultiplicity x=0).card+h)
   (strong:hasseD 2 (M*(H*z43_poly s)).derivative (H*z43_poly s).derivative=0→
@@ -499,9 +500,10 @@ theorem z45_global (price:MassPrice63 L) {D:KerD45Data} (S:KerD45Syzygy D)
   (outside:Finset L) (common: ∀ x∈outside,(∀ i:I,ι (BinaryIRSProfile.domain i)≠x) ∧
    ((D.gj 2).map ι).eval x=0∧((D.gj 0).map ι).eval x=0)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤ h+2097176)
-  (low:D.n1+h≤370000)
-  (room:5*(D.W_F-5242874)+16*D.n0+33*D.n1+16*h<2*2097152+156*D.n3)
-  (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3):
+  (low:D.n1+h≤390000)
+  (ad:((D.gj 2).map ι).natDegree≤D.n0+D.n1+h)
+  (room:103*D.n0+190*D.n1+103*h<10*2097152+780*D.n3)
+  (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3):
   2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤h ∨ (D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤512+h ∧ 2*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1024+h ∧ 3*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1536+h) ∨
    93*D.n1+32*(2*nativeExceptional D+16*D.n3+4*outside.card)≤35*h:=by
  obtain ⟨H,hn,eq⟩:=z43_construct S mid cap R T normal
@@ -674,9 +676,9 @@ theorem z45_global (price:MassPrice63 L) {D:KerD45Data} (S:KerD45Syzygy D)
   rw[rootMultiplicity_Ndom_node]
   decide
  have bd:=jet60 price (Ndom.map ι) ((D.gj 2).map ι) H (z43W D) (ι (Ndom.coeff 1))
-  (z43_sites D 0) (z43_sites D 1) (D.W_F-5242874) h z43_mn hn nn' z43_linear md' deg (z43_t D)
+  (z43_sites D 0) (z43_sites D 1) (D.n0+D.n1+h) h z43_mn hn nn' z43_linear md' deg ad
   _ (simple_sites D H) (nativeExceptional D) D.n3 outside.card dirty split60 z43_M
-  (by rw[z43_first];exact low) (by rw[z43_zero,z43_first,z43_M];exact room)
+  (by rw[z43_first];exact low) (by rw[z43_zero,z43_first,z43_M];clear * - room;omega)
   exc count (by rw[z43_first];clear * - payExc weighted;omega) (by
    intro hz
    rw[z43_first]

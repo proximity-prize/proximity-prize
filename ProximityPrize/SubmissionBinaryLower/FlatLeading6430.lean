@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthAb47
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant

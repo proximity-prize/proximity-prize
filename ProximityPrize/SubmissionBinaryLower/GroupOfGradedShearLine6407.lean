@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.QuarticPencil6407
 import ProximityPrize.SubmissionBinaryLower.ScalarLift
+set_option linter.all false
 
 set_option Elab.async false
 section

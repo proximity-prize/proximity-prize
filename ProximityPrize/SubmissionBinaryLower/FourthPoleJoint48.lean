@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BlockFourthPoleDuoCount50
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd

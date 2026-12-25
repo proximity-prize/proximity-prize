@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlendPatch60
 import ProximityPrize.SubmissionBinaryLower.BlendStamp60
+set_option linter.all false
 
 set_option Elab.async false
 section

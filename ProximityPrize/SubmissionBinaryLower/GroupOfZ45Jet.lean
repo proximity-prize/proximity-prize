@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetRank9144
 import ProximityPrize.SubmissionBinaryLower.Z43Native
+set_option linter.all false
 
 set_option Elab.async false
 section

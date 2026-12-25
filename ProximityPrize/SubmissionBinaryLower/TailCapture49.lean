@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
+set_option linter.all false
 
 
 

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
@@ -142,14 +143,14 @@ private theorem tie_of_integral_sum (x:F) (a b c:E) (an:a≠0) (bn:b≠0)
  ·have e:=(ord_add_of_lt x bn an ls).2
   rw[add_comm,←sum] at e
   omega
-theorem beta_exterior_off_numerator_pole_strong (x:F) (a b c V M d e R lam:E) (yn:ℤ)
+theorem beta_exterior_off_numerator_pole_strong (x:F) (a b c V M d e R lam:E) (yn τ:ℤ)
   (an:a≠0) (bn:b≠0) (vn:V≠0) (Mn:M≠0) (dn:d≠0) (rn:R≠0) (ln:lam≠0)
   (Munit:ord x M=0) (lunit:ord x lam=0) (md:rationalDerivative M=lam)
   (bo:0≤ ord x b) (co:0≤ ord x c) (pole:ord x R<0)
   (rshape:c=a*V^4+b*V^2+a*M^3*(M*e^8+d^8)*R^4/d^8)
-  (wr:5*(-ord x V)≤ ord x a+ord x b-yn)
+  (wr:5*(-ord x V)≤ ord x a+ord x b-yn+8*τ)
   (parity:(ord x a+ord x b-yn)%2=0) (ynBound:0≤ yn∧yn≤1):
-  3*(-ord x R)≤ ord x a∨20*(-ord x R)+3*ord x b-3*yn≤7*ord x a:=by
+  3*(-ord x R)≤ ord x a∨20*(-ord x R)+3*ord x b-3*yn≤7*ord x a+16*τ:=by
  let U:=(V+M*e^2*R/d^2)/R
  let Xi:=U^4+M^3
  obtain ⟨zn,zo⟩:=exterior_tail_order x U M lam Mn ln Munit lunit md
@@ -166,7 +167,7 @@ theorem beta_exterior_off_numerator_pole_strong (x:F) (a b c V M d e R lam:E) (y
  have tie:=tie_of_integral_sum x _ _ _ (mul_ne_zero (mul_ne_zero an (pow_ne_zero 4 rn)) zn)
   (mul_ne_zero bn (pow_ne_zero 2 vn)) form low
  rw[aXi,bV] at tie
- have bill:20*(-ord x R)≤7*ord x a-3*ord x b+5*ord x Xi-2*yn:=by omega
+ have bill:20*(-ord x R)≤7*ord x a-3*ord x b+5*ord x Xi-2*yn+16*τ:=by omega
  by_cases yy:yn=0
  ·have xiEven:ord x Xi%2=0:=by omega
   exact Or.inr (by omega)

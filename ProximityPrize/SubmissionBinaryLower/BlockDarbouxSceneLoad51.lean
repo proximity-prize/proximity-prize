@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthJetMint49
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxReflectPay51
+set_option linter.all false
 
 set_option Elab.async false
 section

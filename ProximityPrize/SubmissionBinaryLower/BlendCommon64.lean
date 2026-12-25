@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BlendFinite60
+set_option linter.all false
 set_option Elab.async false
 section
 set_option maxHeartbeats 1600000

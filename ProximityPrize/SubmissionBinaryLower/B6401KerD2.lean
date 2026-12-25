@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import Mathlib.FieldTheory.SplittingField.Construction
+set_option linter.all false
 
 
 set_option Elab.async false

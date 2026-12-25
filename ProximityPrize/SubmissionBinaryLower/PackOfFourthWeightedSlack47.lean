@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthProjectiveGrid47
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -230,7 +231,7 @@ theorem covered (v:L) (e:¬openAt r t v) :
   obtain ⟨ro,uo⟩:=a.rzero v hr
   rw[ro,uo]
   constructor
-  ·have h:=ord_dvd v D.ResY_ne_zero a.trs.1
+  ·have h:=ord_dvd v D.ResY_ne_zero a.trs.2.1
    rw[ord_add v (mul_ne_zero (pow_ne_zero _ a.tn) (pow_ne_zero _ a.gn)),
      ord_pow v a.tn,ord_pow v a.gn] at h
    omega
@@ -303,12 +304,16 @@ include a
 theorem closed53 (v:L) (h:openAt r t v):ord v (t^2*u)=0:=by
  rw[ord_add v (mul_ne_zero (pow_ne_zero 2 a.tn) a.un),ord_pow v a.tn,
   (a.rzero v h.1).2,(a.tzero v h.2).1]
+theorem simple67 (v:L):ord v g≤1:=by
+ have sep:g.Separable:=a.trs.1
+ exact rootMultiplicity_le_one_of_separable (sep.map (f:=algebraMap K L)) v
 theorem covered_fee49 (v:L)
   (e:fee r t u g v≤ rootMultiplicity v (resultant47 D)):
   gain49 D r t u v+10000^2*fee r t u g v≤10000^2*rootMultiplicity v (resultant47 D):=by
  have pole:=ord_add v (mul_ne_zero (pow_ne_zero 2 a.tn) a.un)
  rw[ord_pow v a.tn] at pole
  have tg:=ord_dvd v a.tn a.gt
+ have sg:=a.simple67 v
  unfold gain49
  rw[show (10000:ℕ)^2=20000000*5 by decide,mul_assoc,mul_assoc,←Nat.mul_add]
  apply Nat.mul_le_mul_left
@@ -355,8 +360,9 @@ theorem pilot_fee52 (i:I) (hk:D.k i=1) (ht:t.eval (BinaryIRSProfile.domain i)=0)
   exact (rootMultiplicity_pos hn).mpr (by simp[h,IsRoot])
  have t0:=ord_dvd (x i) a.tn (show h∣t from dvd_iff_isRoot.mpr ht)
  have tg:=ord_dvd (x i) a.tn a.gt
+ have sg:=a.simple67 (x i)
  obtain ⟨ro,uo⟩:=a.rzero (x i) rn
- have e:=ord_dvd (x i) D.ResY_ne_zero (a.trs.2 i hk ht)
+ have e:=ord_dvd (x i) D.ResY_ne_zero (a.trs.2.2 i hk ht)
  have n:=mul_ne_zero (pow_ne_zero 19 a.tn) (pow_ne_zero 6 a.gn)
  rw[ord_add _ (mul_ne_zero n (pow_ne_zero 6 hn)),ord_add _ n,
   ord_pow _ a.tn,ord_pow _ a.gn,ord_pow _ hn] at e
@@ -662,7 +668,7 @@ theorem large_lower47 (un:u≠0) (ix w j:ℕ) (n:(p.map (mapRingHom ι)).coeff j
 end large
 end
 section
-theorem weighted_height47 (ct:ChartNative47 D) (u:K[X]) (_un:u≠0) (ix:ℕ) (_small:ix≤9000) :
+theorem weighted_height47 (ct:ChartNative47 D) (u:K[X]) (_un:u≠0) (ix:ℕ) (_small:ix≤10000) :
   ∀P:L[X],P.natDegree≤1048575+ix+u.natDegree→
   ((H47 D u).eval P).natDegree≤ H D+4*(ix+u.natDegree):=by
  intro P pd

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.ZFlat63
 import ProximityPrize.SubmissionBinaryLower.ZFlat64
 import ProximityPrize.SubmissionBinaryLower.ZMiss63
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 1550000

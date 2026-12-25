@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CpNative60
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionSite6432
+set_option linter.all false
 
 
 set_option Elab.async false
@@ -57,11 +58,13 @@ theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) {c:Tag} {v l:G} (h:Pass A r c v l):
-  ∃ e m π₀:ℤ,ord x (ext (planeMap Ndom))=e∧Cell c (ord x (ext A.layer.next)) (ord x (ext (planeMap A.G)))
+  ∃ e m π₀:ℤ,ord x (ext (planeMap Ndom))=e∧
+    (e=1→squarePolarAllowance D x=0→ ord x (ext (planeMap (D.gj 2)))=1→
+      ∀ j:ℤ,ord x (ext (planeMap (D.gj 1)))-e=4*j→2*j<m→m≤1)∧Cell c (ord x (ext A.layer.next)) (ord x (ext (planeMap A.G)))
     (ord x (ext (planeMap (D.gj 2)))) (ord x (ext (planeMap (D.gj 1)))-e)
     (ord x (ext (planeMap A.Y))) m
     (ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x)
@@ -71,7 +74,7 @@ theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
     (ord x (ext B.next)) (max 0 (-ord x (ext (A.secondPhi B)))) π₀
     (ord x (ext (planeMap B.den))) (squarePolarAllowance D x) e (orderOneCredit D x)
     (alphaThreeCredit D x) (ord x (ext (planeMap A.layer.den))) (ord x (ext A.P)) (ord x v) (ord x l):=by
- obtain ⟨e,m,piBound,data,sharp,right41,sharper,me,pay,node,boost⟩:=native_alpha_companion_order_rows40 A B p0 bn qn r p2 q2 r2
+ obtain ⟨e,m,piBound,data,sharp,right41,sharper,me,pay,node,pole66,boost⟩:=native_alpha_companion_order_rows66 A B p0 bn qn r p2 q2 r2
   Rn Tn Φn norm width cap primitive x
  have phin:=(_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
  have ueq:=congrArg ext (A.shifted_eq r p2 q2 r2 norm)
@@ -114,7 +117,7 @@ theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
   ·rw[square_polar_order_locator x n]
    unfold alphaThreeCredit;split<;>decide
   rw[square_polar_order_locator_exterior x n,alphaThreeCredit_exterior D x n]
- refine ⟨e,m,piBound,me,⟨data,bs,g0,g1,node,par,le_max_left _ _,boost,h0,h1,he,
+ refine ⟨e,m,piBound,me,pole66,⟨data,bs,g0,g1,node,par,le_max_left _ _,boost,h0,h1,he,
   te,right41,one_regular39 A qn r p2 q2 r2 Rn x,sharp,sharper,
   by rw[extended_polynomial_order];positivity,
   reduced54 x _ _ (fun z=>Gn (by rw[z,map_zero,map_zero])) A.layer.den_ne (cop A),?_,?_,?_⟩⟩
@@ -176,7 +179,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) {c:Tag} {v l:G} (h:Pass A r c v l):
@@ -190,5 +193,5 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
     (ord x (ext B.next)) (max 0 (-ord x (ext (A.secondPhi B)))) π₀
     (ord x (ext (planeMap B.den))) (squarePolarAllowance D x) e (orderOneCredit D x)
     (alphaThreeCredit D x) (ord x (ext (planeMap A.layer.den))) (ord x (ext A.P)) (ord x v) (ord x l):=by
- obtain ⟨e,m,k,_,pr⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x h
+ obtain ⟨e,m,k,_,_,pr⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x h
  exact ⟨e,m,k,pr⟩

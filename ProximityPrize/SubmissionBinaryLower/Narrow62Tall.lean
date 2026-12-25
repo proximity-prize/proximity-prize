@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62Eight
 import ProximityPrize.SubmissionBinaryLower.Narrow62LowSlope
 import ProximityPrize.SubmissionBinaryLower.Narrow62Cubic
+set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 7500
@@ -264,4 +265,3 @@ theorem thirtytwo62 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
-

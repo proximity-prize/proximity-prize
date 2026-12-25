@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthPanel47
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushFinish51
+set_option linter.all false
 
 set_option Elab.async false
 section

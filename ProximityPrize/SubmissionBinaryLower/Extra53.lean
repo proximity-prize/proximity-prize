@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 import ProximityPrize.SubmissionBinaryLower.JClose53
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -575,6 +576,30 @@ theorem TMove51.local53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termin
   clear * - hk il vn wr
   omega
  exact valid.main fr lev hd ⟨hg,ie,lt_of_not_ge wr,wq,w2,w5⟩ (book.main hH ht mg ht0 hL0 hh4 hh1)
+private theorem edge66 {a h o y g G p m K w r:ℤ}
+  (s:TShape47 0 a h o y g G 0 p m K w r)
+  (src:0<g → y=0) (gp:0<G) (hw:r<w)
+  (we:w=2*G+a-r) (up:w≤2*r) (hi:4*G+4*r<5*w):a%4=0:=by
+ have pg:p<G:=by
+  by_contra! ge
+  exact (not_le.mpr hw) (s.atFar gp ge).2
+ have gg:=(s.cross gp).1 pg
+ have ur:=s.pay
+ have sh:=s.shift
+ have he:=s.mid
+ have mp:=s.midpay
+ have par:=s.parity
+ have me:=s.factor
+ have yo:=s.org
+ have gn:=s.num
+ have bound:w≤m:=by omega
+ have zero:h=0:=by
+  by_contra ne
+  have tight:4*((max 0 (o+2*g-(m+1)/2-h-0)+1)/2)≤2*r-w:=by omega
+  omega
+ have gp0:0<g:=by omega
+ have zy:=src gp0
+ omega
 theorem TMove51.even53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (mv:TMove51 db dt δ kind n) (pr:TerminalPointRows kind n)
   (bc0:0≤bc) (bci:bc≤kind.lowAllowance) (bcz:kind=.zero → bc=0)
@@ -585,7 +610,8 @@ theorem TMove51.even53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termina
   (hc:c=n.secondNumerator-H*((n.secondNumerator/H)%2))
   (km:H∣2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
    (n.secondNumerator-n.firstDirection)))
-  {P:ℤ} {d:Line53} (dz:d.z=0) (lev:Level53 P H) (valid:EvenRules53 P d):
+  {P:ℤ} {d:Line53} (dz:d.z=0) (lev:Level53 P H) (valid:EvenRules53 P d)
+  (src:0<n.secondNumerator → n.finalSource=0 → 0<n.firstNumerator → n.initialSource=0):
   0≤d.atSite n db dt δ bc kind.threeCredit kind.lowAllowance cash c 0 0 0:=by
  obtain ⟨a,pl,le,ll,lim,eq⟩:=mv.place53 pr bc0 bci bcz so pn ticket
  apply Line53.lift ll le
@@ -626,15 +652,41 @@ theorem TMove51.even53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termina
  ·exact valid.small fr lev hd hg ie up
  have hw:r<w:=by have t:0≤ i:=pl.low.1;clear * - up t;omega
  obtain ⟨wq,w2,w5⟩:=pl.peak (hH.trans hg) hw (.inr (lt_of_not_ge up))
- exact valid.main fr lev hd ⟨hg,ie,hw,wq,w2,w5⟩
+ have edge:i=0 → e=0 → 2*δ=0 → 4*G+4*r<5*w → a%4=0:=by
+  intro il yl tl hi
+  have d0:δ=0:=by omega
+  have free:db=0∧dt=0:=by
+   rcases mv with mv|⟨_,_,raw⟩|⟨_,_,_,_,raw⟩
+   ·exact ⟨mv.1,mv.2.1⟩
+   ·exact (absurd raw.noG (ne_of_gt gp))
+   ·have :=raw.pos;omega
+  have aa:=(eq gp).2
+  have vn:0≤v:=pl.low.2.1
+  have up0:w≤2*r:=by clear * - w2 vn il;omega
+  have hh:=plainShape52 pr
+  change kind.lowAllowance=0 at il
+  change n.finalSource=0 at yl
+  rw[il,yl] at hh
+  have a0:a=n.leading:=by clear * - aa free d0;omega
+  rw[a0]
+  apply edge66 hh (src gp yl) gp
+  all_goals
+   clear * - free d0 yl a0 hi hw up0 wq
+   dsimp only[G,w,r] at *
+   omega
+ exact valid.main fr lev hd ⟨⟨hg,ie,hw,wq,w2,w5⟩,edge⟩
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  zn:0≤z
+ fine2048:2048≤P→2048*j≤524288+z
+ fine256:256≤P→256*j≤524288+z
  fine:128≤P→128*j≤524288+z
- layer32:P=32→y≤8384 ∨ 32768≤y ∨ 20*j≤11*y
+ band66:P=32→y≤5504 ∨ 7424<y ∨ (5568≤y∧640*j≤2097152+261*y)
+ layer32:P=32→y≤7040 ∨ 32768≤y ∨ 20*j≤11*y
+ sharp64:P=64→y≤9344 ∨ 32768≤y ∨ 25*j≤13*y
  layer64:P=64→y≤2560 ∨ 32768≤y ∨ 20*j≤11*y
  rev32:P=32→18624≤y→19200≤y ∨ 3*j≤16834+y
  mn:4*z+2*P≤y
@@ -656,7 +708,7 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
   (9472≤y∧y≤10880∧3*j≤8319+y) ∨
   (11008≤y)
  p128:P=128→
-  (y=256∧j≤278∧z=0∧c≤0∧x≤0) ∨
+  (y=256∧j≤1∧z=0∧c≤0∧x≤0) ∨
   (y=512∧j≤278∧z=0∧c≤0) ∨
   (y=768∧j≤278) ∨
   (1024≤y∧y≤3840∧2*j+160≤y) ∨
@@ -679,7 +731,71 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  p1024:P=1024→
   (y=2048∧j≤1∧z=0∧c≤0∧x≤0) ∨
   (4096≤y)
+ layer16:P=16→y≤18560 ∨ 31000≤y ∨ 4*j≤3*y
+ joint16:P=16→31000≤y ∨ 320*j≤2097152+133*y
+ cubic67:P=32→y≤3200 ∨ 7040<y ∨ 896*j≤2097152+391*y
 def Levels53 (P:ℤ):Prop:=P=32∨P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048
+
+theorem Band53.over256 {P:ℤ} {z y j c x:ℚ}
+ (band:Band53 P z y j c x) (level:Levels53 P) (big:256≤P):
+ 2*j≤y ∨ 4096≤y:=by
+ have zn:=band.zn
+ have mn:=band.mn
+ unfold Levels53 at level
+ rcases level with hp|hp|hp|hp|hp|hp|hp
+ ·omega
+ ·omega
+ ·omega
+ ·rcases band.p256 hp with ⟨a,b,_⟩|⟨a,b,_⟩|⟨a,b⟩|⟨a,_,b⟩|⟨a,_,b⟩|⟨a,_⟩|a
+  ·left;linarith only[a,b]
+  ·left;linarith only[a,b]
+  ·left;linarith only[a,b]
+  ·left;linarith only[a,b]
+  ·left;linarith only[a,b]
+  ·exact Or.inr a
+  ·right;linarith only[a]
+ ·rcases band.p512 hp with ⟨a,b,_⟩|⟨a,b,_⟩|⟨a,b⟩|⟨a,_⟩|a
+  ·left;linarith only[a,b]
+  ·left;linarith only[a,b]
+  ·left;linarith only[a,b]
+  ·right;linarith only[a]
+  ·right;linarith only[a]
+ ·rcases band.p1024 hp with ⟨a,b,_⟩|a
+  ·left;linarith only[a,b]
+  ·exact Or.inr a
+ ·rw[hp] at mn
+  norm_num at mn
+  right;linarith only[zn,mn]
+theorem Band53.over128 {P:ℤ} {z y j c x:ℚ}
+ (band:Band53 P z y j c x) (level:Levels53 P) (hp:128≤P):
+ 2*j≤y+300 ∨ 6400≤y:=by
+ have zn:=band.zn
+ have mn:=band.mn
+ have rg:P=128 ∨ 256≤P:=by unfold Levels53 at level;omega
+ rcases rg with h128|big
+ ·rcases band.p128 h128 with ⟨a,b,_⟩|⟨a,b,_⟩|⟨a,b⟩|⟨_,_,b⟩|⟨_,_,b,_⟩|a
+  ·left;linarith only[a,b]
+  ·left;linarith only[a,b]
+  ·left;linarith only[a,b]
+  ·left;linarith only[b]
+  ·left;linarith only[b,zn]
+  ·exact Or.inr a
+ have f:=band.fine256 big
+ have pp:256≤(P:ℚ):=by exact_mod_cast big
+ left
+ rcases band.over256 level big with h|h
+ ·linarith only[h]
+ ·linarith only[h,pp,mn,f]
+theorem Band53.cut32 {z y j c x:ℚ} (band:Band53 32 z y j c x):
+ y≤5504 ∨ (5568≤y ∧ 640*j≤2097152+261*y) ∨ 20*j≤11*y ∨ 32768≤y:=by
+ rcases band.band66 rfl with h|h|h
+ ·exact Or.inl h
+ ·right;right
+  rcases band.layer32 rfl with a|a|a
+  ·exfalso;linarith only[h,a]
+  ·exact Or.inr a
+  ·exact Or.inl a
+ ·exact Or.inr (.inl h)
 theorem choose53 (j:ℕ) (H:ℤ) (eq:H=((2^j:ℕ):ℤ)) (lo:32≤H):
   Levels53 (min H 2048)∧Level53 (min H 2048) H∧min H 2048≤H:=by
  refine ⟨?_,?_,min_le_left _ _⟩
@@ -701,14 +817,24 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
   Band53 (min H 2048) z y j c x:=by
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
- refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
-  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_⟩
+ refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
+  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+ ·intro hp
+  exact_mod_cast caps.fine2048 (by omega)
+ ·intro hp
+  exact_mod_cast caps.fine256 (by omega)
  ·intro hp
   exact_mod_cast caps.fine (by omega)
  ·intro hp
+  exact_mod_cast caps.band66 (by omega)
+ ·intro hp
   exact_mod_cast caps.layer32 (by omega)
  ·intro hp
-  exact_mod_cast caps.layer64 (by omega)
+  have v:=caps.layer64 (by omega)
+  exact_mod_cast (show y≤9344 ∨ 32768≤y ∨ 25*j≤13*y from by omega)
+ ·intro hp
+  have v:=caps.layer64 (by omega)
+  exact_mod_cast (show y≤2560 ∨ 32768≤y ∨ 20*j≤11*y from by omega)
  ·intro hp lo
   have eq:H=32:=by omega
   exact_mod_cast caps.rev32 eq (by exact_mod_cast lo)
@@ -746,7 +872,7 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
   clear * - h eq mn cc xx dz dy dc dx zn
   subst H
   have local53:
-    (y=256∧j≤278∧z=0∧c≤0∧x≤0) ∨
+    (y=256∧j≤1∧z=0∧c≤0∧x≤0) ∨
     (y=512∧j≤278∧z=0∧c≤0) ∨
     (y=768∧j≤278) ∨
     (1024≤y∧y≤3840∧2*j+160≤y) ∨
@@ -792,6 +918,12 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
     (4096≤y):=by
    rcases h with h|h<;>omega
   exact_mod_cast local53
+ ·intro hp
+  exact_mod_cast caps.layer16 (by omega)
+ ·intro hp
+  exact_mod_cast caps.joint16 (by omega)
+ ·intro hp
+  exact_mod_cast caps.cubic67 (by omega)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -803,7 +935,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree

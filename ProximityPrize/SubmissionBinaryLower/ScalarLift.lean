@@ -1,6 +1,7 @@
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401PointSurplus
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
+set_option linter.all false
 
 
 

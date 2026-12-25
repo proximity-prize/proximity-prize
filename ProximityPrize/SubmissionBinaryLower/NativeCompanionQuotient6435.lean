@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative

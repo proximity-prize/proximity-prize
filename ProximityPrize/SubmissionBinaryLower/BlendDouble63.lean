@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxBrightAll51
+set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6700

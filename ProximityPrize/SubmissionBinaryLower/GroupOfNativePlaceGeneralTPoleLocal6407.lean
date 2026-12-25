@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralPolarMassLocal6407
+set_option linter.all false
 set_option Elab.async false
 section
 section

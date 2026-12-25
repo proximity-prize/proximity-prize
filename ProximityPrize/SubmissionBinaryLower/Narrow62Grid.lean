@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62Coord
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxRecDepth 9200
@@ -489,4 +490,3 @@ theorem peakOuter62 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:ℕ}
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
-

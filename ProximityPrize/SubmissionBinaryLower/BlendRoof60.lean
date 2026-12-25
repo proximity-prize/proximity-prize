@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BlendStamp60
 import ProximityPrize.SubmissionBinaryLower.FlexDisc60
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertContradiction51
+set_option linter.all false
 
 
 set_option Elab.async false

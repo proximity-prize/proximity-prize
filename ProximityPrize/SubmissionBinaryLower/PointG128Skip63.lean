@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PriceSiteF128y60
 import ProximityPrize.SubmissionBinaryLower.Extra53
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false

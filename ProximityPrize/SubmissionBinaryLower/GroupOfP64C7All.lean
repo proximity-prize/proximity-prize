@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7Residual
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import ProximityPrize.SubmissionBinaryLower.GroupOfScalarSecant6407
+set_option linter.all false
 
 
 
