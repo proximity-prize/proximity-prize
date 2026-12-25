@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.CrossExtra66
+import ProximityPrize.SubmissionBinaryLower.PureBudget65
+import ProximityPrize.SubmissionBinaryLower.CrossExtra65
 import ProximityPrize.SubmissionBinaryLower.CrossEighth64
 import ProximityPrize.SubmissionBinaryLower.CrossResidue64
 import ProximityPrize.SubmissionBinaryLower.CrossLo63
@@ -137,12 +140,12 @@ private theorem mn₀:Ndom≠0:=fun z=> by
  rw[z,natDegree_zero] at d
  omega
 private theorem mn:planeMap Ndom≠0:=nz _ mn₀
-private theorem pure_polar_arithmetic (t l a φ ρ k Δ v:ℤ)
-  (strict:3*t+4*l<1048576+2*v) (v0:0≤ v) (l0:0≤ l) (aCap:a≤ t)
-  (φMin:v-l≤φ) (kMin:4*v-2*l≤ k) (Jmin: -Δ≤ a+2*ρ)
-  (mass:2*Δ+2*v≤ k+4*l) (res:a+4*ρ+4*k+2097152≤9*t-24)
+private theorem pure_polar_arithmetic (t l a φ ρ k v:ℤ)
+  (strict:300*t+403*l<103400000+220*v) (v0:0≤ v) (l0:0≤ l) (aCap:a≤ t)
+  (φMin:v-l≤φ) (kMin:4*v-2*l≤ k)
+  (mass:4*v≤k+2*(a+2*ρ)+4*l) (res:a+4*ρ+4*k+2097152≤9*t-24)
   (degree:1048576+2*φ+2*ρ≤ k∨1048576+2*φ+2*ρ≤2*a+4*ρ):False:=by
- rcases degree with h|h<;>omega
+ rcases degree with h|h<;>linarith
 theorem native_odd_degree_lower41 {D:KerD45Data}
   (bn:D.gj 1≠0) (cap: ∀ i,D.k i≤3) (O₀:rationalOdd (nativeBetaCoefficient D)≠0):
   (D.n3:ℤ)-((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (rationalOdd (nativeBetaCoefficient D)):=by
@@ -249,8 +252,8 @@ theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   (R:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4)
   (O_ne:rationalOdd (nativeBetaCoefficient D)≠0)
-  (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
-  (gate:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ)):False:=by
+  (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (gate:300*((D.W_F:ℤ)-5242874)+403*((D.n0+D.n1:ℕ):ℤ)<103400000+220*(D.n3:ℤ)):False:=by
  let a:=planeMap (D.gj 2)
  let M:=planeMap Ndom
  let Q:=planeMap q
@@ -259,7 +262,6 @@ theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
  let H:=(D.f1.map planeMap).eval (planeValue S)
  let u:=nativeShiftedQuotient S q r
  let J:=nativePolarQuotient S p q
- let Δ:ℤ:=nativePolarDenDegree S p q
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)
  have aN:a≠0:=nz _ D.g2_ne_zero
@@ -312,13 +314,9 @@ theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   dsimp only[a,g]
   rw[spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C]
   norm_num
- have Jlower: -Δ≤((D.gj 2).natDegree:ℤ)+2*spatialDegree R:=by
-  rw[←degJ,←spatialDegree_extend jK J Jn]
-  change -((ratModel (ext J)).denom.natDegree:ℤ)≤
-   ((ratModel (ext J)).num.natDegree:ℤ)-(ratModel (ext J)).denom.natDegree
-  have n:0≤((ratModel (ext J)).num.natDegree:ℤ):=by positivity
-  omega
- have mass:2*Δ+2*(D.n3:ℤ)≤ spatialDegree k+4*l:=native_polar_tight_degree51 S p q r bn qn p2 q2 r2 cap
+ have mass:4*(D.n3:ℤ)≤spatialDegree k+2*(((D.gj 2).natDegree:ℤ)+2*spatialDegree R)+4*l:=by
+  rw[←degJ]
+  exact native_polar_signed_degree66 S p q r bn qn p2 q2 r2 cap Jn
  have kMin:4*(D.n3:ℤ)-2*l≤ spatialDegree k:=native_determinant_degree_lower51 S p q r p2 q2 r2
  have φMin:(D.n3:ℤ)-l≤ spatialDegree O:=native_odd_degree_lower41 bn cap O_ne
  have uq:=(native_general_companion S p q r p2 q2 r2 R 0 norm0).1
@@ -346,8 +344,8 @@ theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
  have castb:1048576+2*spatialDegree O+2*spatialDegree R≤
    max (spatialDegree k) (2*((D.gj 2).natDegree:ℤ)+4*spatialDegree R):=by
   simpa only [Nat.cast_zero,Nat.cast_ofNat,zero_add] using b
- exact pure_polar_arithmetic t l _ _ _ _ Δ (D.n3:ℤ) gate (by positivity) (by unfold l;positivity) aCap
-  φMin kMin Jlower mass resCap (le_max_iff.mp castb)
+ exact pure_polar_arithmetic t l _ _ _ _ (D.n3:ℤ) gate (by positivity) (by unfold l;positivity) aCap
+  φMin kMin mass resCap (le_max_iff.mp castb)
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 namespace ProximityPrize.SubmissionBinaryLower.Square6430
@@ -379,28 +377,61 @@ private theorem sum_extension (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)�
   (∑ x∈s,ord x (ext u))=spatialDegree u:=by
  rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
  exact spatialDegree_extend jK u un
+/-- In the square branch the determinant and the product of the
+shifted quotient with q have even order at every geometric point.
+This lets a point of odd leading order count twice in the sum. -/
+private theorem pair_order66 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
+  (d:NativeNonzeroSquareData s p q r)
+  (kn:nativeDeterminantValue p q r≠0) (un:nativeShiftedQuotient s q r≠0)
+  (qn:planeMap q≠0) (x:L):
+  (ord x (ext (nativeDeterminantValue p q r))+
+    ord x (ext (nativeShiftedQuotient s q r))+ord x (ext (planeMap q)))%2=0:=by
+ have det:nativeDeterminantValue p q r=d.determinant^2:=by
+  unfold nativeDeterminantValue
+  rw[d.determinant_sq,mul_comm, mul_div_cancel_right₀ _ (pow_ne_zero _ Mn)]
+ have shift:nativeShiftedQuotient s q r*planeMap q=(planeMap q*d.T)^2:=by
+  unfold nativeShiftedQuotient
+  rw[add_comm,d.centre]
+  rw[show planeMap q*(planeMap Ndom)^2*d.T^2=planeMap q*d.T^2*(planeMap Ndom)^2 by ring,
+    mul_div_cancel_right₀ _ (pow_ne_zero 2 Mn)]
+  ring
+ have h:=mul_ne_zero kn (mul_ne_zero un qn)
+ have prod:nativeDeterminantValue p q r*(nativeShiftedQuotient s q r*planeMap q)=
+    (d.determinant*(planeMap q*d.T))^2:=by rw[det,shift,←mul_pow]
+ have ne:ext (d.determinant*(planeMap q*d.T))≠0:=by
+  apply (_root_.map_ne_zero ext).mpr
+  intro eq
+  rw[eq,zero_pow (by decide:(2:ℕ)≠0)] at prod
+  exact h prod
+ have eq:=congrArg (fun u:E=>ord x (ext u)) prod
+ simp only[map_mul,map_pow] at eq
+ rw[ord_mul x ((_root_.map_ne_zero ext).mpr kn)
+      (mul_ne_zero ((_root_.map_ne_zero ext).mpr un) ((_root_.map_ne_zero ext).mpr qn)),
+    ord_mul x ((_root_.map_ne_zero ext).mpr un) ((_root_.map_ne_zero ext).mpr qn)] at eq
+ simp only[map_mul] at ne
+ rw[ord_pow x ne] at eq
+ omega
+private theorem pair_round66 (u c i a:ℤ)
+  (hi:0≤ i) (hc:0≤ c) (par:u%2=0) (raw:5*c+a%2≤u+5*i):
+  4*c+2*(a%2)≤u+6*i:=by omega
+
 def squareBounds53 (t n m v z exc:ℤ):Prop:=
- ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂≤241200→0≤f₁→(241132≤f₁∨e₂-z≤f₁)→
- 3995056*262144+10000000+868553*z≤4000000*t+6728953*n+3297371*m-3639889*v+132384*f₁-131471*e₂
+ ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂≤248400→0≤f₁→(241132≤f₁∨e₂-z≤f₁)→
+ (2638*z+2022*(n+m+e₂)+908*v≤739248228+564*f₁ ∧
+ 1047914415251+886800*z≤4000000*t+6627448*n+3236179*m-3532377*v+157349*f₁-152796*e₂)
 def BetaObjective (D:KerD45Data):Prop:=
   squareBounds53 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3
    (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card
-def pureSquareBounds64 (t n m v z exc:ℤ):Prop:=
- ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂≤241200→0≤f₁→(241132≤f₁∨e₂-z≤f₁)→
- 3999462*262144+10000000+876560*z≤4000000*t+6876568*n+3373826*m-3587074*v+5758*f₁-126458*e₂
-def PureBetaObjective64 (D:KerD45Data):Prop:=
-  pureSquareBounds64 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3
-   (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card
 private theorem project (t k e l n m v z exc:ℤ) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
-  (hw:t+2*(n+m)<502501) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
-  (second:5*v+z≤ k+e+5*l) (upper:k+e≤4*t-1048576)
-  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2436490*n+1218181*m-1087331*v-67688*z<290397*1000000)
-  (noLead:1000000*t+2490636*n+1245221*m-1108016*v-63613*z<292469*1000000)
+  (hw:t+2*(n+m)<506021) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
+  (pair:4*v+2*z≤k+e+6*l) (second:5*v+z≤ k+e+5*l) (upper:k+e≤4*t-1048576)
+  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2436490*n+1218181*m-1087331*v-67688*z<291672*1000000)
+  (noLead:1000000*t+2490636*n+1245221*m-1108016*v-63613*z<293800*1000000)
   (cap:k+e≤6*t+2*l-2097152∨e≤2*t-1048576):
   squareBounds53 t n m v z exc:=by
  intro e₂ f₁ sz nn _ high nf cash
  subst l
- rcases cap with c|c<;>rcases cash with paid|paid<;>linarith
+ rcases cap with c|c<;>rcases cash with paid|paid<;>constructor<;>linarith
 private theorem upper {D:KerD45Data} (S:KerD45Syzygy D)
   (q r:K[X]) (qn:q≠0) (un:nativeShiftedQuotient S q r≠0)
   (capr:(r.natDegree:ℤ)≤(D.W_F:ℤ)-5242874+3*wY-1)
@@ -448,7 +479,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (cap: ∀ i,D.k i≤3)
   (zcap:(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree≤D.W_F+1-5242875)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501):
+   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021):
   CrossObjective6430 D∨BetaObjective D:=by
  let a:=planeMap (D.gj 2)
  let k:=nativeDeterminantValue p q r
@@ -480,6 +511,12 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   dsimp only[odd,a]
   rw[extended_polynomial_order];omega
  have row (x:L):=square_places d p0 bn qn p2 q2 r2 cap primitive x
+ have pair (x:L):4*alphaThreeCredit D x+2*odd x≤
+    ord x (ext k)+ord x (ext u)+ord x (ext Q)+6*squarePolarAllowance D x:=by
+  exact pair_round66 _ _ _ (ord x (ext a)) (by unfold squarePolarAllowance;split<;>decide)
+    (by unfold alphaThreeCredit;split<;>decide) (pair_order66 d kn un (nz _ qn) x) (row x).2.1
+ have joint:=Finset.sum_le_sum (s:=set) (fun x _=>pair x)
+ simp only[Finset.sum_add_distrib,←Finset.mul_sum,ks,us,qs,three,osum] at joint
  have h:=Finset.sum_le_sum (s:=set) (fun x _=> (row x).1)
  have h₂:=Finset.sum_le_sum (s:=set) (fun x _=> (row x).2.1)
  have h₃:=Finset.sum_le_sum (s:=set) (fun x _=> (row x).2.2.1)
@@ -503,7 +540,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   unfold t;linarith only[hk]
  have ep:ε≤1048576:=by
   have hk: -2*((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree k:=native_determinant_degree_lower s p q r p2 q2 r2
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<502501 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<506021 at width
   unfold t at kc
   clear * - kc hk width;omega
  have qc:(q.natDegree:ℤ)≤ t:=by
@@ -526,16 +563,16 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   have lo:=D.hWF_lo
   change 5242875≤D.W_F+1 at lo
   unfold z t;clear * - zcap lo;omega
- by_cases matchCross:290397*1000000≤1000000*t+2436490*(D.n0:ℤ)+1218181*(D.n1:ℤ)-
+ by_cases matchCross:291672*1000000≤1000000*t+2436490*(D.n0:ℤ)+1218181*(D.n1:ℤ)-
    1087331*(D.n3:ℤ)-67688*z
  ·exact Or.inl (Or.inl matchCross)
- by_cases matchLead:292469*1000000≤1000000*t+2490636*(D.n0:ℤ)+1245221*(D.n1:ℤ)-1108016*(D.n3:ℤ)-63613*z
+ by_cases matchLead:293800*1000000≤1000000*t+2490636*(D.n0:ℤ)+1245221*(D.n1:ℤ)-1108016*(D.n3:ℤ)-63613*z
  ·exact Or.inl (Or.inr (Or.inl matchLead))
  right
  exact project t (spatialDegree k) (spatialDegree Q+spatialDegree u) l D.n0 D.n1 D.n3 z (nativeExceptionalTwoSites D).card
   (by positivity) (by positivity) (by positivity)
   (by unfold t;norm_num[wY] at width;omega) hz (by simp[l])
-  (by linarith only[h,slots]) (by linarith only[h₂,slots]) hu (by linarith only[h₃,slots,ql]) (by linarith only[h₄,slots,ql]) (lt_of_not_ge matchCross) (lt_of_not_ge matchLead) hi.2
+  (by linarith only[h,slots]) (by linarith only[joint,slots]) (by linarith only[h₂,slots]) hu (by linarith only[h₃,slots,ql]) (by linarith only[h₄,slots,ql]) (lt_of_not_ge matchCross) (lt_of_not_ge matchLead) hi.2
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.Square6430
 section
@@ -562,10 +599,10 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem payment_of_flat_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   (derivativeGate:B6407SmallGateOrdinary.DerivativeGate f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312890000+1145*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤314300000+1145*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (s:KerD45Syzygy d.D) (p0:s.P0=0)
   {p Q r:K[X]} (data:NativeFlatBetaData s p Q r) (G:PlaceInputs d.D p Q r)
@@ -575,17 +612,14 @@ theorem payment_of_flat_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
  have ev:=window_charge6430 window
  have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
  have counts:=same_counts d cap
- have width:d.D.W_F+1-5*wY+2*(d.D.n0+d.D.n1)<502501:=by
+ have width:d.D.W_F+1-5*wY+2*(d.D.n0+d.D.n1)<506021:=by
   rw[d.weight,counts.1,counts.2.1]
   norm_num[wY]
   omega
  have threeCount:(three f).card=count f.k 3:=rfl
- have triples:count f.k 3≤80400:=by clear * - threeCount ev;omega
- have middleBound:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤313000000+1144*count f.k 3:=by
-  clear * - tight42 triples
-  omega
+ have triples:count f.k 3≤82800:=by clear * - threeCount ev;omega
  exact BetaDirect6430.beta_direct_close_6430 hq f window.lower (le_trans window.weightCap (by decide))
-  (window.height.trans (Nat.mul_le_mul_right _ (by decide))) cap plane middleBound (by omega) derivativeGate (by omega)
+  (window.height.trans (Nat.mul_le_mul_right _ (by decide))) cap plane tight42 (by omega) derivativeGate (by omega)
   (by omega) (by omega) den red S P Az native gap d s p0
   (native_M21_nonzero_of_middle s G.middle width) data G stable no
 end
@@ -601,10 +635,10 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   (gate:DerivativeGate f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312890000+1145*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤314300000+1145*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -624,7 +658,7 @@ theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
  rw[d.weight,counts.1,counts.2.1,counts.2.2.2,stable,← B6407H16Total.exceptional_eq_native d] at row
  rcases freshSplit64 hq window plane tight42 native gap cap den red with paid|saved
  ·exact paid
- rcases row with row | row | row | row | row | row | row | row | row | (row | row | row | row | row | row | row | row | row) | (row | row | row)
+ rcases row with row | row | row | row | row | row | row | row | row | (row | row | row | row | row | row | row | row | row | row | row) | (row | row | row)
  ·have pass:=B6430CrossDirectShear.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
    (by omega) (by omega) (by omega) (by omega) (by omega) saved row
@@ -769,6 +803,22 @@ theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
   unfold coreBudget6430 escapeReserve denominatorReserve
   omega
+ ·have pass:=B65CrossExtra.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   (by omega) (by omega) (by omega) (by omega) (by omega) saved row
+  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+   B65CrossExtra.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+  unfold coreBudget6430 escapeReserve denominatorReserve
+  omega
+ ·have pass:=B66CrossExtra.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   (by omega) (by omega) (by omega) (by omega) (by omega) row
+  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+   B66CrossExtra.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
+  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+  unfold coreBudget6430 escapeReserve denominatorReserve
+  omega
  ·have pass:=B6447Even.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
    (by omega) (by omega) (by omega) (by omega) (by omega) saved row
@@ -785,9 +835,10 @@ theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
   unfold coreBudget6430 escapeReserve denominatorReserve
   omega
- ·have pass:=B64CrossE8.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+ ·rw[B64CrossE8.narrow_eq65 d] at row
+  have pass:=B64CrossE8.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (thinTwos46 f).card (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-   (by omega) (by omega) (by omega) (by omega) (by omega) saved row
+   (by omega) (by omega) (by omega) (by omega) (by omega) saved (Int.natCast_nonneg _) (B64CrossE8.thin_count65 f) row
   obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
    B64CrossE8.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
   refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
@@ -854,10 +905,10 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 set_option maxHeartbeats 900000 in
 theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500)
-  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤310710000+1197*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
+  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤312014000+1197*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -880,7 +931,7 @@ theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   rfl
  have cov:=square_odd54 d
  rw[ex,stable] at cov
- have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤241200:=by clear * - ev eq;omega
+ have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤248400:=by clear * - ev eq;omega
  have cash:(241132:ℤ)≤(selected60 f).card ∨
    (exceptionalCount f:ℤ)-den.natDegree≤(selected60 f).card:=by
   rw[selected60_card]
@@ -892,16 +943,16 @@ theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (by clear * - plane ht;omega) (by clear * - en;omega)
    (by clear * - w;omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-   (by clear * - short ht;omega) en (by linarith only[bill,Int.natCast_nonneg (tightMarked60 f).card])
+   (by clear * - short ht;omega) en bill.1 (by linarith only[bill.2,Int.natCast_nonneg (tightMarked60 f).card])
  exact SquarePayer60.payment_6430_of_surplus hq f window.lower (le_trans window.weightCap (by decide)) height
   den red cap (by omega) (by omega) S P Az native gap
   (SquarePayer60.surplus_of_affine hq f window.lower height cap den red paid)
 
 theorem payment_of_pure_beta64 (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500)
-  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤310710000+1197*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤506020)
+  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤312014000+1197*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<73501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -924,7 +975,7 @@ theorem payment_of_pure_beta64 (hq:q=1∨q=2) (window:ResidualWindow f)
   rfl
  have cov:=square_odd54 d
  rw[ex,stable] at cov
- have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤241200:=by clear * - ev eq;omega
+ have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤248400:=by clear * - ev eq;omega
  have cash:(241132:ℤ)≤(selected60 f).card ∨
    (exceptionalCount f:ℤ)-den.natDegree≤(selected60 f).card:=by
   rw[selected60_card]
@@ -936,7 +987,7 @@ theorem payment_of_pure_beta64 (hq:q=1∨q=2) (window:ResidualWindow f)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (by clear * - plane ht;omega) (by clear * - en;omega)
    (by clear * - w;omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-   (by clear * - short ht;omega) en (by linarith only[bill,Int.natCast_nonneg (tightMarked60 f).card])
+   (by clear * - short ht;omega) en bill.1 (by linarith only[bill.2,Int.natCast_nonneg (tightMarked60 f).card])
  exact SquarePure64.payment_6430_of_surplus hq f window.lower (le_trans window.weightCap (by decide)) height
   den red cap (by omega) (by omega) S P Az native gap
   (SquarePure64.surplus_of_affine hq f window.lower height cap den red paid)

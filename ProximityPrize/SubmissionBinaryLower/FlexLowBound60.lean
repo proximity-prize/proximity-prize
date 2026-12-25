@@ -14,13 +14,14 @@ local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f:BiPoly L} {x:L} {a b c:L[X]}
-private theorem fanTermLow60
+private theorem fanTermLow66
   (src:h=C a*X^4+C b*X^2+C c)
   (cc:X^2∣h.eval (C x)) (small:¬(X∣b∧X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
   (fd:f.natDegree≤5) (hd:h.natDegree≤4):
   ∃G:BiPoly L,G.natDegree≤5∧(∃k,¬X^3∣G.coeff k) ∧
-    (∀i:ℕ,3< i→X^3∣G.coeff i)∧∀v y:E,y=φ (C x)+φ X*v→V(v) G=V(y) f+v*V(y) h:=by
+    (∀i:ℕ,3< i→X^3∣G.coeff i)∧
+    G=(f.comp (C (C x)+X)).comp (C X*X)+X*(h.comp (C (C x)+X)).comp (C X*X)∧∀v y:E,y=φ (C x)+φ X*v→V(v) G=V(y) f+v*V(y) h:=by
  let R:=C (C x)+(X:BiPoly L)
  let F:=f.comp R
  let H:=h.comp R
@@ -36,7 +37,7 @@ private theorem fanTermLow60
   rw[natDegree_comp,natDegree_C_mul X_ne_zero,natDegree_X,mul_one,natDegree_comp]
   exact (Nat.mul_le_mul_left _ small).trans_eq (mul_one _)
  refine ⟨blow F+X*blow H,(natDegree_add_le _ _).trans (max_le ((deg f).trans fd)
-   (natDegree_mul_le.trans ?_)),?_,?_,?_⟩
+   (natDegree_mul_le.trans ?_)),?_,?_,rfl,?_⟩
  ·rw[natDegree_X];have h':(blow H).natDegree≤4:=(deg h).trans hd
   omega
  ·by_cases bb:X∣b
@@ -71,7 +72,7 @@ private theorem fanTermLow60
  change eval₂ φ v (F.comp (C X*X)+X*H.comp (C X*X))=_
  unfold F H R
  simp only[eval₂_comp,eval₂_mul,eval₂_add,eval₂_C,eval₂_X,←e,coe_eval₂RingHom]
-private theorem fanRootLow60 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
+private theorem fanRootLow66 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
   (pr:T.map (evalRingHom 0)≠0) (td:T.natDegree≤5)
   (je:G=C (X^j)*T) (jl:j<3) (qn:Q.eval 0≠0)
   (ve:φ Q*v=φ R) (hv:high 3 (V(v) G)):
@@ -92,7 +93,7 @@ private theorem fanRootLow60 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
     form_eval _ _ _ _ qn (natDegree_map_le.trans td)] at zm
  exact Multiset.mem_toFinset.mpr ((mem_roots pr).mpr ((mul_eq_zero.mp zm).resolve_left (pow_ne_zero _ qn)))
 include N in
-private theorem fanHighLow60 {v y:E}
+private theorem fanHighLow66 {v y:E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (yv:y=φ (C x)+φ X*v) (hv:high 0 v) (slo:V(y) f=V(y) h*d.d1 y):
   high 3 (V(y) f+v*V(y) h):=by
@@ -123,6 +124,157 @@ private theorem fanHighLow60 {v y:E}
  have ra:=high.mul he (high.mul hX der)
  norm_num only [Nat.add_zero,show (2:ℕ)+1=3 from rfl] at ra
  exact ra
+private theorem degreeDrop66 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
+  (deg:p.natDegree≤3) (v:L) (hv:v∈p.roots.toFinset) (dz:p.derivative.eval v=0):
+  p.roots.toFinset.card≤2:=by
+ have vr:IsRoot p v:=(mem_roots nz).mp (Multiset.mem_toFinset.mp hv)
+ obtain ⟨q,hq⟩:=dvd_iff_isRoot.mpr vr
+ have qn:q≠0:=by intro e;apply nz;rw[hq,e,mul_zero]
+ have qv:q.eval v=0:=by
+  rw[hq,derivative_mul,derivative_sub,derivative_X,derivative_C] at dz
+  simpa using dz
+ have sub:p.roots.toFinset⊆q.roots.toFinset:=by
+  intro z zh
+  have ze:=((mem_roots nz).mp (Multiset.mem_toFinset.mp zh))
+  change p.eval z=0 at ze
+  rw[hq,eval_mul,eval_sub,eval_X,eval_C,mul_eq_zero,sub_eq_zero] at ze
+  exact Multiset.mem_toFinset.mpr ((mem_roots qn).mpr (ze.elim (fun t=>t.symm ▸ qv) id))
+ have qd:q.natDegree≤2:=by
+  rw[hq,natDegree_mul (X_sub_C_ne_zero _) qn,natDegree_X_sub_C] at deg
+  omega
+ exact (Finset.card_le_card sub).trans ((Multiset.toFinset_card_le _).trans ((card_roots' _).trans qd))
+
+private theorem derivativeHigh66 {v y:E}
+ (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
+ (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
+ (yv:y=φ (C x)+φ X*v) (hv:high 0 v)
+ (he:high 3 (V(y) h)):
+ high 3 (V(v) (derivative ((f.comp (C (C x)+X)).comp (C X*X)+
+    X*(h.comp (C (C x)+X)).comp (C X*X)))):=by
+ have hX:high 1 (φ X):=by simpa only [pow_one] using (high.axis (K:=L) 1)
+ have hy:h.derivative=0:=by
+  rw[src,derivative_add,derivative_add,derivative_mul,derivative_mul,derivative_C,derivative_C,
+    derivative_C,show (4:ℕ)=2*2 from rfl,pow_mul]
+  have dy(p:BiPoly L):derivative (p^2)=0:=by rw[pow_two,derivative_mul,mul_comm p,CharTwo.add_self_eq_zero]
+  simp only[dy,mul_zero,zero_mul,add_zero]
+ have fh:high 2 (V(y) f.derivative):=by
+  have hi:=high.mul hX hv
+  rw[Nat.add_zero,←show y-φ (C x)=φ X*v by rw[yv,add_sub_cancel_left]] at hi
+  apply high.chartOrder (P:=C x) (k:=1) _ hi
+  have hb:OrdinaryOrder (f.derivative.comp (C (C x)+X)) 2:=by
+   have co:(h.comp (C (C x)+X)).coeff 0=h.eval (C x):=by
+    rw[coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero]
+   have eq:derivative (f.comp (C (C x)+X))=f.derivative.comp (C (C x)+X):=by
+    rw[derivative_comp,derivative_add,derivative_C,derivative_X,zero_add,one_mul]
+   rw[←eq]
+   intro i j ij
+   rcases show j=0∨j=1 by omega with rfl|rfl
+   ·rw[coeff_derivative,show (0:ℕ)+1=1 by decide,fe,co]
+    norm_num
+    rw[coeff_derivative]
+    rcases show i=0∨i=1 by omega with rfl|rfl
+    ·rw[X_pow_dvd_iff.mp cc 1 (by decide),zero_mul]
+    ·norm_num;right;rw[← one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
+   ·rw[coeff_derivative]
+    norm_num;right;rw[← one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
+  have r:=blow_divisible _ _ hb
+  change C (X:L[X])^2∣(f.derivative.comp (C (C x)+X)).comp (C X*X) at r
+  rw[comp_assoc,add_comp,C_comp,X_comp,←map_pow] at r
+  rw[order,chartApply,pow_one]
+  exact r
+ have hs:high 3 (φ X*V(y) f.derivative+V(y) h):=(hX.mul fh).add he
+ simpa only [derivative_add,derivative_mul,derivative_comp,derivative_C,derivative_X,hy,
+   zero_mul,one_mul,zero_add,add_zero,mul_zero,zero_comp,comp_zero,coe_eval₂RingHom,
+   eval₂_add,eval₂_mul,eval₂_C,eval₂_X,eval₂_one,mul_one,eval₂_comp,yv] using hs
+
+include N in
+theorem slopeFanLow66 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
+  (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
+  (small:¬(X∣b∧X^3∣h.eval (C x)))
+  (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
+  (fd:f.natDegree≤5) (hd:h.natDegree≤4)
+  (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
+  (ye:∀i,φ (Q i)*y i=φ (P i))
+  (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
+  (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
+  (tall:∃i,p i=1∧high 3 (V(y i) h)):
+  fan54 P Q p 2:=by
+ obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=fanTermLow66 src cc small fe fd hd
+ have gn:G≠0:=fun z=>gg (by rw[z,coeff_zero];exact dvd_zero _)
+ obtain ⟨j,T,fac,tn⟩:=primitiveFactor gn
+ have td:T.natDegree≤5:=by rw[fac,natDegree_C_mul (pow_ne_zero _ X_ne_zero)] at gd;exact gd
+ have jl:j<3:=by
+  by_contra! bad
+  apply gg
+  rw[fac,coeff_C_mul]
+  exact dvd_mul_of_dvd_left (pow_dvd_pow _ bad) _
+ have dec (i:I):∃R:L[X],p i=1→(Q i).eval 0≠0∧P i=C x*Q i+X*R:=by
+  by_cases ip:p i=1
+  case neg=>exact ⟨0,fun u=>False.elim (ip u)⟩
+  have e:(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[hit,ne] at ip
+  have qn:(Q i).eval 0≠0:=by
+   rcases pq i with o|o
+   ·exact right_ne_zero_of_mul (e ▸ o)
+   exact o
+  have dv:X∣P i-C x*Q i:=by rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_C,e,sub_self]
+  obtain ⟨R,eq⟩:=dv
+  exact ⟨R,fun _=>⟨qn,by rw[←eq];ring⟩⟩
+ choose R de using dec
+ have deg:(T.map (evalRingHom 0)).natDegree≤3:=by
+  apply natDegree_le_iff_coeff_eq_zero.mpr
+  intro i hi
+  rw[coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero,←X_dvd_iff]
+  apply (mul_dvd_mul_iff_left (pow_ne_zero j (X_ne_zero (R:=L)))).mp
+  rw[←coeff_C_mul,←fac,←pow_succ]
+  -- All high powers of the slope carry at least three factors of X.
+  exact dvd_trans (pow_dvd_pow X (show j+1≤3 by omega)) (ge.1 i hi)
+ have root (i:I) (ip:p i=1):
+   (R i).eval 0/(Q i).eval 0∈(T.map (evalRingHom 0)).roots.toFinset:=by
+  obtain ⟨qn,e⟩:=de i ip
+  have n:φ (Q i)≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective L[X] E)).mpr
+    (by intro z;apply qn;rw[z,eval_zero])
+  let v:=φ (R i)/φ (Q i)
+  have ve:φ (Q i)*v=φ (R i):=mul_div_cancel₀ _ n
+  have hv:high 0 v:=divreg qn (by rw[ve];exact high.basic _)
+  have yv:y i=φ (C x)+φ X*v:=by
+   apply mul_left_cancel₀ n
+   rw[ye,e,map_add,map_mul,map_mul,mul_add,←ve]
+   ring
+  apply fanRootLow66 tn td fac jl qn ve
+  rw[ge.2.2 v _ yv]
+  exact fanHighLow66 N src cc yv hv (slo i)
+ obtain ⟨i,ip,he⟩:=tall
+ have der:(derivative (T.map (evalRingHom 0))).eval ((R i).eval 0/(Q i).eval 0)=0:=by
+  rw[derivative_map]
+  by_cases nz:T.derivative.map (evalRingHom 0)=0
+  ·rw[nz,eval_zero]
+  obtain ⟨qn,e⟩:=de i ip
+  have n:φ (Q i)≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective L[X] E)).mpr
+    (by intro z;apply qn;rw[z,eval_zero])
+  let v:=φ (R i)/φ (Q i)
+  have ve:φ (Q i)*v=φ (R i):=mul_div_cancel₀ _ n
+  have hv:high 0 v:=divreg qn (by rw[ve];exact high.basic _)
+  have yv:y i=φ (C x)+φ X*v:=by
+   apply mul_left_cancel₀ n
+   rw[ye,e,map_add,map_mul,map_mul,mul_add,←ve]
+   ring
+  have jt:T.derivative.natDegree≤5:=(natDegree_derivative_le T).trans (by omega)
+  have je:G.derivative=C (X^j)*T.derivative:=by
+   rw[fac,derivative_mul,derivative_C,zero_mul,zero_add]
+  have hg:high 3 (V(v) G.derivative):=by
+   rw[ge.2.1]
+   exact derivativeHigh66 src cc fe yv hv he
+  exact (mem_roots nz).mp (Multiset.mem_toFinset.mp (fanRootLow66 nz jt je jl qn ve hg))
+ refine ⟨(T.map (evalRingHom 0)).roots.toFinset,degreeDrop66 tn deg _ (root i ip) der,
+   fun i=>(R i).eval 0/(Q i).eval 0,root,?_⟩
+ intro i l ip lp same
+ obtain ⟨n,e⟩:=de i ip
+ obtain ⟨m,a⟩:=de l lp
+ have d:X∣R i*Q l-Q i*R l:=by
+  rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_mul,sub_eq_zero,mul_comm ((Q i).eval 0)]
+  exact (div_eq_div_iff n m).mp same
+ rw[e,a,show (C x*Q i+X*R i)*Q l-Q i*(C x*Q l+X*R l)=X*(R i*Q l-Q i*R l) by ring,sq]
+ exact mul_dvd_mul dvd_rfl d
 include N in
 theorem slopeFanLow60 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
@@ -134,7 +286,7 @@ theorem slopeFanLow60 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0):
   fan54 P Q p 3:=by
- obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=fanTermLow60 src cc small fe fd hd
+ obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=fanTermLow66 src cc small fe fd hd
  have gn:G≠0:=fun z=>gg (by rw[z,coeff_zero];exact dvd_zero _)
  obtain ⟨j,T,fac,tn⟩:=primitiveFactor gn
  have td:T.natDegree≤5:=by rw[fac,natDegree_C_mul (pow_ne_zero _ X_ne_zero)] at gd;exact gd
@@ -176,9 +328,9 @@ theorem slopeFanLow60 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
    apply mul_left_cancel₀ n
    rw[ye,e,map_add,map_mul,map_mul,mul_add,←ve]
    ring
-  apply fanRootLow60 tn td fac jl qn ve
-  rw[ge.2 v _ yv]
-  exact fanHighLow60 N src cc yv hv (slo i)
+  apply fanRootLow66 tn td fac jl qn ve
+  rw[ge.2.2 v _ yv]
+  exact fanHighLow66 N src cc yv hv (slo i)
  intro i l ip lp same
  obtain ⟨n,e⟩:=de i ip
  obtain ⟨m,a⟩:=de l lp
@@ -376,14 +528,14 @@ theorem lowDual60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
 end Inputs
 end
 section
-def lowBase60 (e:ℕ):ℝ:=if e=13 then 42 else 86
-def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 41 else 85
+def lowBase60 (e:ℕ):ℝ:=if e=13 then 101/2 else 341/5
+def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 99/2 else 336/5
 theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13≤e) (hi:e≤15) (rn:0≤R) (hn:0≤H) (hr:H≤R) (tn:0≤T)
  (ut:U≤T) (dn:0≤D) (vol:3*R+2*(g:ℝ)*T≤e)
  {W ρ F:ℝ} (hw:H≤W) (hu:U≤ρ) (fn:0≤F)
  (kind:(W=1∧ρ=1)∨(W=2∧ρ=5/6)∨(W=3∧ρ=1/2) ∨
-  (W=4∧ρ=1/2∧10≤F)∨(W=4∧ρ=1/2∧3≤D))
+  (W=4∧ρ=1/2∧499/50≤F)∨(W=4∧ρ=1/2∧3≤D))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*H+recovery60 e*g-
      (2*(g:ℝ)+D)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
  S≤lowCorePrice62 e+F:=by
@@ -394,65 +546,65 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  have gr:=mul_le_mul_of_nonneg_left hr gn
  have gv:=mul_le_mul_of_nonneg_left vol gn
  have gl:(1:ℝ)≤g:=by exact_mod_cast hg
- by_cases large:7≤g
- ·have gg:(7:ℝ)≤g:=by exact_mod_cast large
+ by_cases large:6≤g
+ ·have gg:(6:ℝ)≤g:=by exact_mod_cast large
   have ru:ρ≤1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩|⟨_,rfl⟩|⟨_,rfl,_⟩|⟨_,rfl,_⟩<;>norm_num
-  have r:=bd (7/10*g)
+  have r:=bd (2/3*g)
   have rr:=mul_nonneg gn rn
   interval_cases e
   all_goals norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol gv ⊢;linarith only[gg,r,ru,rr,rn,ut',vol,hr,dr,gv,fn]
- have gh:(g:ℝ)≤6:=by exact_mod_cast (by omega:g≤6)
+ have gh:(g:ℝ)≤5:=by exact_mod_cast (by omega:g≤5)
  have box:=mul_nonneg (sub_nonneg.mpr gh) (sub_nonneg.mpr hw)
  have floor:=mul_nonneg (sub_nonneg.mpr gl) hn
  rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl,hf⟩|⟨rfl,rfl,hd⟩
  ·interval_cases e
-  ·have r:=bd (1/2*g)
+  ·have r:=bd (887/1000*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (17/20*g)
+  ·have r:=bd (847/1000*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (1/2*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
- ·interval_cases e
-  ·have r:=bd (1/2*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (17/20*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (1/2*g)
+  ·have r:=bd (97/125*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
  ·interval_cases e
-  ·have r:=bd (8/5*g)
+  ·have r:=bd (223/200*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (1*g)
+  ·have r:=bd (1049/1000*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (3/5*g)
+  ·have r:=bd (233/250*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
  ·interval_cases e
-  ·have r:=bd (19/10*g)
+  ·have r:=bd (48/25*g)
+   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
+  ·have r:=bd (427/250*g)
+   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
+  ·have r:=bd (1423/1000*g)
+   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
+ ·interval_cases e
+  ·have r:=bd (262/125*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
-  ·have r:=bd (8/5*g)
+  ·have r:=bd (39/20*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
-  ·have r:=bd (27/20*g)
+  ·have r:=bd (487/250*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
  ·have dr':=mul_le_mul_of_nonneg_right hd rn
   interval_cases e
-  ·have r:=bd (18/10*g)
+  ·have r:=bd (1019/500*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
-  ·have r:=bd (27/20*g)
+  ·have r:=bd (236/125*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
-  ·have r:=bd (1*g)
+  ·have r:=bd (473/250*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']

@@ -7,7 +7,7 @@ set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 theorem chigh32L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)+7132034+150354*i+910372*m:=by
+ 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)+7132035+150352*i+910372*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -64,7 +64,7 @@ theorem chigh32L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh32L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)+3528588+150354*i+910372*m:=by
+ 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)+3528589+150352*i+910372*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -158,7 +158,7 @@ theorem chigh32L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh32L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818063*(a%2)+(if 1≤a then 72489 else 0)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)+150354*i+910372*m:=by
+ 818064*(a%2)+(if 1≤a then 72489 else 0)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)+150352*i+910372*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -229,7 +229,7 @@ theorem chigh32L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh32L4_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)-3865898:=by
+ 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)-3865897:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -245,7 +245,7 @@ theorem chigh32L4_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem chigh32L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32):=by
+ 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -352,7 +352,7 @@ theorem payhigh32L4 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=32) (jl:l=4):
- Rate.paid tall 4023772 W n0 n1 v den E i m:=by
+ Rate.paid tall 4033966 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certhigh32L4 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

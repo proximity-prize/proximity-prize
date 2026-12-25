@@ -127,7 +127,7 @@ theorem pointE64_0_63:EvenRules53 64 ⟨48819126,46734500,-44578460,18874260,181
   have hg:=high.hi
   have ie:=high.src
   have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
   ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
    ·rcases step53 r (50) with d2x0|d2x0
@@ -146,7 +146,7 @@ theorem pointE64_0_63:EvenRules53 64 ⟨48819126,46734500,-44578460,18874260,181
        ·linarith only[h.q.he.2,d1x0,d3x0,d4x0,d5x0]
        ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,ay,cm,hg,high.eq,d1x0,d5x0]
    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
+    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.pay.floor,un,ay,lm,high.eq,high.w5,d0x0,d1x0,d2x0,d3x1]
      ·rcases splitGap53 h.q.hp (by decide) (20) with d4x0|d4x0
       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,hg,lm,d4x0]
@@ -234,7 +234,7 @@ theorem pointE64_0_63:EvenRules53 64 ⟨48819126,46734500,-44578460,18874260,181
   ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,cm,hg,high.eq,d0x0,d0x1,d1x0]
    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
+    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
      ·linarith only[d0x4,d3x0]
      ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,yn,high.eq,high.w2,d0x0,d0x1,d1x0,d2x0,d3x3]
      ·linarith only[h.q.he.2,h.q.hi,high.w2,d0x0,d0x1,d3x2]
@@ -298,14 +298,14 @@ theorem pointE64_1_63:EvenRules53 64 ⟨32504625,30918210,-29340872,11730924,123
   have hg:=high.hi
   have ie:=high.src
   have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   rcases splitGap53 h.q.hp (by decide) (21) with d0x0|d0x0
   ·rcases step53 r (42) with d1x0|d1x0
    ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,hg,ie,lm,d1x0]
    ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
     ·rcases splitMultiple53 hb0 (by decide) (2) with d3x0|d3x0
      ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d0x0,d3x0]
-     ·rcases h.mains60 high with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
+     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
       ·rcases h.bucket hg with d5x0|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩
        ·rcases step53 k (52) with d6x0|d6x0
         ·linarith only[h.q.hv.1,h.q.hv.2,ie,lm,high.eq,d3x0,d5x0,d6x0]
@@ -348,7 +348,7 @@ theorem pointE64_1_63:EvenRules53 64 ⟨32504625,30918210,-29340872,11730924,123
        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,ut,yn,ay,high.eq,d1x0,d2x0,d4x0,d5x0]
        ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,yn,ie,high.eq,d1x0,d3x0,d5x0,d5x1,d5x5]
     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·rcases h.mains60 high with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
+     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d5x0|d5x0
        ·rcases step53 k (53) with d6x0|d6x0
         ·linarith only[h.q.hv.1,ay,ie,lm,high.eq,d0x0,d1x0,d2x0,d5x0,d6x0]

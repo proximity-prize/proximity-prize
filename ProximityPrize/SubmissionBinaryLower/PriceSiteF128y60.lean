@@ -5,6 +5,18 @@ section
 open B6407NativePlace
 set_option maxHeartbeats 2000000
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
+theorem zero66 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
+ 2≤T ∨ k≤a-2*w ∨ e≤0 ∨ a≤2*r:=by
+ rcases h.fix with t|⟨t,_,_⟩
+ ·right
+  by_cases sz:k≤a-2*w
+  ·exact .inl sz
+  right
+  have eq:=(h.pay.litZ rfl (le_antisymm t h.pay.pole.1)).resolve_left sz
+  have s:=eq.2.1
+  have u0:=h.q.he.2
+  omega
+ exact .inl t
 theorem zeros60 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
  (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨
  (T≤0∧k≤a-2*w) ∨
@@ -19,7 +31,7 @@ theorem zeros60 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
   ·exact .inl ⟨t,sz⟩
   right
   have l:=h.pay.litZ rfl (le_antisymm t h.pay.pole.1)
-  obtain ⟨d,hc⟩:=l.resolve_left sz
+  obtain ⟨d,_,hc⟩:=l.resolve_left sz
   unfold Light54.Cost Light54.ZeroLimit at hc
   simp only[max_def] at hc
   split_ifs at hc<;>omega

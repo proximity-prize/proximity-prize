@@ -15,6 +15,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "ext" => extend (algebraMap K L)
+/-- For the fourth-root case we only need sites with a linear residual fibre. -/
+noncomputable def narrowSites65 (D:KerD45Data):Finset BinaryIRSProfile.Index:=
+ Finset.univ.filter fun i => D.k i=2 ∧ D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0 ∧
+  ((D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 3=0 ∨
+   (D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 5=0)
 noncomputable def terminalCoordinates {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
   (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -40,6 +45,7 @@ noncomputable def terminalCoordinates {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X
  | 17 => spatialDegree A.P
  | 18 => spatialDegree (rationalOdd A.layer.next)
  | 19 => spatialDegree B.next
+ | 20 => (narrowSites65 D).card
  | _ => 0
 noncomputable def terminalCost {D:KerD45Data} (s:KerD45Syzygy D) (p q r:K[X]):E :=
  (nativeShiftedQuotient s q r*nativeDeterminantValue p q r)⁻¹
@@ -57,7 +63,7 @@ variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem native_terminal_high_degrees (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0) (p0:s.P0≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501) :
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021) :
   TerminalHighDegrees (terminalCoordinates A B r)
    (spatialDegree (planeMap (A.secondG B))) (spatialDegree (A.terminalD B))
    (spatialDegree A.terminalK) (spatialDegree (terminalCost s p q r))
@@ -155,7 +161,7 @@ structure NativeInputs (A:NativeAlphaData s p q R T) (r:K[X]):Prop where
  Tn:T≠0
  norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4
- width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501
+ width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021
  cap:∀ i,D.k i≤3
  primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0
@@ -699,7 +705,7 @@ theorem native_terminal_wall1_III_global_6438
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)

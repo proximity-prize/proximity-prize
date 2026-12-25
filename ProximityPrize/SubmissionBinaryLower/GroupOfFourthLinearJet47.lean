@@ -328,11 +328,11 @@ theorem demand60 (hq:q=1∨q=2) (su:U⊆l.V) (sz:6≤U.card)
  (nf:¬(f.restrict (su.trans (l.sub.trans b.sub))).Dependent)
  {z:K} (hz:z∈l.V):
  let y:=b.row z (l.sub hz)
- 4*(106505+(b.β z).natDegree)+3*b.B.natDegree+5*r.l.natDegree+4*y.E.natDegree+
-    4*(p.BB z).natDegree+3000<2*y.J.natDegree+2*y.Δ.natDegree+15*y.D.n3:=by
+ 4*(110000+(b.β z).natDegree)+3*b.B.natDegree+5*r.l.natDegree+4*y.E.natDegree+
+    4*(p.BB z).natDegree+3000<2*y.J.natDegree+2*y.Δ.natDegree+17*y.D.n3:=by
  intro y
  obtain ⟨h,u⟩:=b.cheap60 (l.sub hz)
- have bill:=(b.meas z (l.sub hz)).bill60 h (by positivity) u (l.narrow60 hq su sz same nf hz)
+ have bill:=(b.meas z (l.sub hz)).bill60 h (by positivity) u (by have:=b.localbd65 (l.sub hz);omega) (l.narrow60 hq su sz same nf hz)
  unfold y;omega
 end
 end
@@ -342,10 +342,10 @@ theorem light60 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
  {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
  (x:F) (ht:0<v4 i x b.T) (small:v4 i x (b.row z (l.sub hz)).J≤1+v4 i x (b.row z (l.sub hz)).E):
  let a:=b.row z (l.sub hz)
- 1995*(2*v4 i x a.J+2*v4 i x a.Δ+15*v4 i x (l.triple60 hz))≤
+ 1995*(2*v4 i x a.J+2*v4 i x a.Δ+17*v4 i x (l.triple60 hz))≤
    1995*(3*v4 i x b.B+5*v4 i x r.l+2*v4 i x a.E)+∑w∈U,l.flux60 x z w:=by
  intro a
- let lhs:=2*v4 i x a.J+2*v4 i x a.Δ+15*v4 i x (l.triple60 hz)
+ let lhs:=2*v4 i x a.J+2*v4 i x a.Δ+17*v4 i x (l.triple60 hz)
  let rhs:=3*v4 i x b.B+5*v4 i x r.l+2*v4 i x a.E
  have h (w:K) (hw:w∈U):lhs≤rhs+l.flux60 x z w:=by
   obtain ⟨ne,hy⟩:=Finset.mem_erase.mp (sub hw)
@@ -378,7 +378,7 @@ theorem point49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
  {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
  (same:∀j∈U,∀k∈U,(l.L j).natDegree=(l.L k).natDegree) (x:F):
  let a:=b.row z (l.sub hz)
- 1995*(2*v4 i x a.J+2*v4 i x a.Δ+15*v4 i x (l.triple60 hz)+2*l.inE60 x z)≤
+ 1995*(2*v4 i x a.J+2*v4 i x a.Δ+17*v4 i x (l.triple60 hz)+2*l.inE60 x z)≤
    1995*(3*v4 i x b.B+5*v4 i x r.l+4*v4 i x a.E+4*v4 i x (p.BB z))+
    ∑w∈U,(4*v4 i x (b.cross z w)+2*l.inE60 x w):=by
  intro a
@@ -400,7 +400,7 @@ theorem point49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
   by_cases hi:1+v4 i x a.E<v4 i x a.J
   ·obtain ⟨A,an,fd,dd,dv,reserve,pay⟩:=l.cheap49 hq ok hz U card sub same x h
    obtain ⟨M,eM⟩:=dv
-   have mn:M≠0:=right_ne_zero_of_mul (show l.triple60 hz^2*M≠0 by rw[←eM];exact an)
+   have mn:M≠0:=right_ne_zero_of_mul (show l.triple60 hz^3*M≠0 by rw[←eM];exact an)
    have tn:l.triple60 hz≠0:=loc_nonzero _
    rw[eM,mul_assoc,mul_comm g.t] at fd dd
    rw[eM,vmul i x (pow_ne_zero _ tn) mn,vpow i x tn] at pay
@@ -415,7 +415,7 @@ theorem point49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
    have n0:=vnn i x (l.triple60 hz)
    omega
   have p0:=l.light60 hq ok hz U card sub x h (le_of_not_gt hi)
-  change 1995*(2*v4 i x a.J+2*v4 i x a.Δ+15*v4 i x (l.triple60 hz))≤
+  change 1995*(2*v4 i x a.J+2*v4 i x a.Δ+17*v4 i x (l.triple60 hz))≤
    1995*(3*v4 i x b.B+5*v4 i x r.l+2*v4 i x a.E)+_ at p0
   omega
  ·simp only[inE60,ite_eq_right h,mul_zero,add_zero]
@@ -440,9 +440,9 @@ theorem sum60 {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.er
  (le:∀w∈U,(b.β w).natDegree≤(b.β z).natDegree)
  (maxe:∀w∈U,l.price60 w≤l.price60 z):
  (∑x∈l.mesh60,∑w∈U,(4*v4 i x (b.cross z w)+2*l.inE60 x w))≤
- 1995*(4*(106505+((b.β z).natDegree:ℤ))+2*l.price60 z+3000):=by
+ 1995*(4*(110000+((b.β z).natDegree:ℤ))+2*l.price60 z+3000):=by
  rw[Finset.sum_comm]
- let d:ℤ:=106505+((b.β z).natDegree:ℤ)
+ let d:ℤ:=110000+((b.β z).natDegree:ℤ)
  have bound (w:K) (hw:w∈U):
    (∑x∈l.mesh60,(4*v4 i x (b.cross z w)+2*l.inE60 x w))≤4*d+2*l.price60 z:=by
   rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum]
@@ -455,8 +455,8 @@ theorem sum60 {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.er
  rw[Finset.sum_const,card,nsmul_eq_mul] at q
  have cb:=b.βdg (l.sub hz)
  let a:=b.row z (l.sub hz)
- have ec:a.E.natDegree≤82964:=a.acaps.2.2.1
- have wc:l.price60 z≤82964:=by
+ have ec:a.E.natDegree≤92079:=a.acaps.2.2.1
+ have wc:l.price60 z≤92079:=by
   have cut (x:F) (_:x∈l.mesh60):l.inE60 x z≤v4 i x a.E:=by
    rw[inE60,e49,dite_eq_left hz]
    split
@@ -474,8 +474,8 @@ theorem totals60 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
  (le:∀w∈U,(b.β w).natDegree≤(b.β z).natDegree)
  (maxe:∀w∈U,l.price60 w≤l.price60 z):
  let y:=b.row z (l.sub hz)
- 2*y.J.natDegree+2*y.Δ.natDegree+15*y.D.n3≤
-  4*(106505+(b.β z).natDegree)+3*b.B.natDegree+5*r.l.natDegree+4*y.E.natDegree+
+ 2*y.J.natDegree+2*y.Δ.natDegree+17*y.D.n3≤
+  4*(110000+(b.β z).natDegree)+3*b.B.natDegree+5*r.l.natDegree+4*y.E.natDegree+
     4*(p.BB z).natDegree+3000:=by
  intro y
  have ss:((y.J.map i).roots.toFinset ∪ (y.Δ.map i).roots.toFinset) ∪

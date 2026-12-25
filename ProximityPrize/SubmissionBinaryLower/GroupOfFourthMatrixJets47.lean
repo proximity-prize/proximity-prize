@@ -258,22 +258,22 @@ structure Family47 (S:Finset K) (q:ℕ) where
  Y0:K[X]
  Y1:K[X]
  hn:H≠0
- hd:2033075≤ H.natDegree
+ hd:2025795≤ H.natDegree
  hu:H.natDegree≤2097152
  hs:Squarefree H
  an: ∀ z∈S,a z≠0
- ad: ∀ z∈S,(a z).natDegree≤343053
- bd: ∀ z∈S,(b z).natDegree≤343053
- cd: ∀ z∈S,(c z).natDegree≤4537353
- cf: ∀z∈S,(c z).natDegree≤2440201+H.natDegree
+ ad: ∀ z∈S,(a z).natDegree≤347827
+ bd: ∀ z∈S,(b z).natDegree≤347827
+ cd: ∀ z∈S,(c z).natDegree≤4542127
+ cf: ∀z∈S,(c z).natDegree≤2444975+H.natDegree
  fit: ∀ z∈S,H^3∣c z+a z*(Y0+C (z^q)*Y1)^4+H*b z*(Y0+C (z^q)*Y1)^2
- support: ∀ z∈S,(a z).natDegree+1754099≤H.natDegree
+ support: ∀ z∈S,(a z).natDegree+1749325≤H.natDegree
  noRoot: ∀ z∈S,∀ N T:K[X],T≠0→a z*N^4+H*b z*T^2*N^2+c z*T^4=0→False
  roots52:K[X]
  rootRows52:∀z∈S,roots52∣a z∧roots52^2∣b z ∧
-  (a z).natDegree≤(min 315398 (314500+roots52.natDegree/10))+roots52.natDegree∧(b z).natDegree≤(min 315398 (314500+roots52.natDegree/10))+roots52.natDegree
- support53:∀z∈S,(a z).natDegree+2097152≤(min 315398 (314500+roots52.natDegree/10))+roots52.natDegree+H.natDegree
- cf60:∀z∈S,(c z).natDegree≤2097148+(min 315398 (314500+roots52.natDegree/10))+roots52.natDegree+H.natDegree
+  (a z).natDegree≤(min 317134 (314500+roots52.natDegree/10))+roots52.natDegree∧(b z).natDegree≤(min 317134 (314500+roots52.natDegree/10))+roots52.natDegree
+ support53:∀z∈S,(a z).natDegree+2097152≤(min 317134 (314500+roots52.natDegree/10))+roots52.natDegree+H.natDegree
+ cf60:∀z∈S,(c z).natDegree≤2097148+(min 317134 (314500+roots52.natDegree/10))+roots52.natDegree+H.natDegree
  rootsHigh64:∀ z∈S,roots52∣H
 namespace Family47
 variable {S:Finset K} {q:ℕ} (f:Family47 S q)
@@ -435,7 +435,7 @@ theorem primitive47 {R T U V W:K[X]} (s:Pair47 f lin R T U V W) (hs:4≤ S.card)
 termination_by max R.natDegree T.natDegree
 decreasing_by subst_vars;exact lt
 theorem Pair47.control (s:Pair47 f lin R T U V W) (hq:q=1∨q=2) (hs:4≤ S.card):
-  ∃ M:K[X],M≠0∧M.natDegree≤343053+3*max R.natDegree T.natDegree ∧
+  ∃ M:K[X],M≠0∧M.natDegree≤347827+3*max R.natDegree T.natDegree ∧
    ∀z∈S,∀d:K[X],d∣ax47 (zc47 q z) R T→d∣bx47 (zc47 q z) U V W→d∣M:=by
  by_cases l:lin
  ·obtain ⟨ht,_⟩:=s.low l
@@ -446,7 +446,7 @@ theorem Pair47.control (s:Pair47 f lin R T U V W) (hq:q=1∨q=2) (hs:4≤ S.card
   intro z hz d a b
   simpa only [ax47,ht,mul_zero,add_zero] using a
  obtain ⟨v,n⟩:=s.high l
- let k:=343053+max R.natDegree T.natDegree
+ let k:=347827+max R.natDegree T.natDegree
  have cap (z:K) (hz:z∈S):
    (cubic47 (zc47 q z) U V W 0).natDegree≤ k:=by
   have hz0:(ax47 (zc47 q z) R T).natDegree≤ max R.natDegree T.natDegree:=by
@@ -494,7 +494,7 @@ variable {S:Finset K} {q:ℕ} {f:Family47 S q}
 variable {R T U V W:K[X]} {lin:Prop}
 theorem Pair47.many (s:Pair47 f lin R T U V W) (hq:q=1∨q=2) (hs:100000000≤ S.card)
   (prim:primitivePair47 R T U V W):
-  ∃ Xs⊆S,S.card≤ Xs.card+4116636 ∧
+  ∃ Xs⊆S,S.card≤ Xs.card+4173924 ∧
    ∀z∈Xs,∃ v:K[X],f.a z=v*ax47 (zc47 q z) R T∧f.b z=v*bx47 (zc47 q z) U V W:=by
  obtain ⟨M,mn,md,mf⟩:=s.control hq (by omega)
  have vals (z:K) (hz:z∈S):=scale47 _ _ _ _ (f.an z hz) (s.active z hz) (s.rel z hz)
@@ -532,9 +532,9 @@ theorem Pair47.many (s:Pair47 f lin R T U V W) (hq:q=1∨q=2) (hs:100000000≤ S
   unfold k at low
   omega
  have bound (z:K) (hz:z∈A):
-   (cubic47 (zc47 q z) R T 0 0).natDegree≤ k+343053:=by
+   (cubic47 (zc47 q z) R T 0 0).natDegree≤ k+347827:=by
   obtain ⟨i,j⟩:=Finset.mem_filter.mp hz
-  have le:(n z*ax47 (zc47 q z) R T).natDegree≤ k+343053:=by
+  have le:(n z*ax47 (zc47 q z) R T).natDegree≤ k+347827:=by
    rw[left z i]
    exact natDegree_mul_le.trans (Nat.add_le_add j (f.ad z i))
   rw[natDegree_mul (nn z i) (s.active z i)] at le
@@ -542,7 +542,7 @@ theorem Pair47.many (s:Pair47 f lin R T U V W) (hq:q=1∨q=2) (hs:100000000≤ S
   unfold ax47 at le
   omega
  obtain ⟨r,t,_⟩:=cubic47_deg hq hA bound
- have cost:3*M.natDegree≤4116636:=by unfold k at r t;omega
+ have cost:3*M.natDegree≤4173924:=by unfold k at r t;omega
  refine ⟨_,Finset.filter_subset (fun z=> IsUnit (d z)) S,
   (manyUnit47 mn d div few).trans (Nat.add_le_add_left cost _),?_⟩
  intro z hz
@@ -567,8 +567,8 @@ theorem degCubic47 (q:ℕ) (z:K) {a b c d:K[X]} {n:ℕ}
  exact (natDegree_add_le _ _).trans (max_le
   ((natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le ad (by omega)))
    (by omega))) (by omega))
-theorem vanish47 {H zz:K[X]} (hd:2033075≤ H.natDegree)
-  (zd:zz.natDegree≤5909565) (h:H^3∣zz):zz=0:=by
+theorem vanish47 {H zz:K[X]} (hd:2025795≤ H.natDegree)
+  (zd:zz.natDegree≤5933435) (h:H^3∣zz):zz=0:=by
  by_contra n
  have:=natDegree_le_of_dvd h n
  rw[natDegree_pow] at this
@@ -589,25 +589,25 @@ theorem cog47 {q:ℕ} (hq:q=1∨q=2) {S:Finset K} (hs:4≤ S.card)
  simp only[linCubic47] at e ⊢
  exact cubic47_transfer hq hs e x
 def Token47 (H p r u v g a b c d:K[X]):Prop:=
- g≠0∧g.natDegree≤1372212 ∧
- a.natDegree≤5566512∧b.natDegree≤5566512∧c.natDegree≤5566512∧d.natDegree≤5566512 ∧
+ g≠0∧g.natDegree≤1391308 ∧
+ a.natDegree≤5585608∧b.natDegree≤5585608∧c.natDegree≤5585608∧d.natDegree≤5585608 ∧
  ∀ x:K[X],H^3∣cubic47 x a b c d+g*cubic47 x p r u v
 variable {S:Finset K} {q:ℕ} {f:Family47 S q} {J:Finset K} {h:K→ K[X]} {p r u v:K[X]}
 theorem mkToken47 (hq:q=1∨q=2) (s:J⊆S) (hs:4≤ J.card)
-  (hn: ∀ z∈J,h z≠0) (hd: ∀ z∈J,(h z).natDegree≤343053)
+  (hn: ∀ z∈J,h z≠0) (hd: ∀ z∈J,(h z).natDegree≤347827)
   (fit: ∀ z∈J,f.H^3∣f.c z+h z*cubic47 (zc47 q z) p r u v):
   ∃ g a b c d:K[X],Token47 f.H p r u v g a b c d:=by
  obtain ⟨L,lj,lc⟩:=Finset.exists_subset_card_eq hs
  let g:= ∏ z∈L,h z
  let j:=fun z:K=> ∏ y∈L.erase z,h y
- have pd (U:Finset K) (sub:U⊆J):(∏ i∈U,h i).natDegree≤ U.card*343053:=by
+ have pd (U:Finset K) (sub:U⊆J):(∏ i∈U,h i).natDegree≤ U.card*347827:=by
   apply (natDegree_prod_le U h).trans
-  have d:=Finset.sum_le_sum (s:=U) (f:=fun i=> (h i).natDegree) (g:=fun _=> 343053)
+  have d:=Finset.sum_le_sum (s:=U) (f:=fun i=> (h i).natDegree) (g:=fun _=> 347827)
    (fun z hz=> hd z (sub hz))
   rw[Finset.sum_const,smul_eq_mul] at d
   exact d
  obtain ⟨a,b,c,d,T,tl,tc,sol⟩:=cubic47_solve hq (le_of_eq lc.symm) (fun z=> j z*f.c z)
- have bound (z:K) (hz:z∈T):(cubic47 (zc47 q z) a b c d).natDegree≤5566512:=by
+ have bound (z:K) (hz:z∈T):(cubic47 (zc47 q z) a b c d).natDegree≤5585608:=by
   rw[sol z hz]
   have jd:=pd (L.erase z) ((Finset.erase_subset z L).trans lj)
   rw[Finset.card_erase_of_mem (tl hz),lc] at jd
@@ -630,7 +630,7 @@ theorem mulCap47 {g a:K[X]} {n:ℕ} (gn:g≠0) (h:(g*a).natDegree≤ n):
  rw[natDegree_mul gn an] at h
  omega
 theorem Token47.identity {g a b c d:K[X]} (t:Token47 f.H p r u v g a b c d)
-  {z:K} (hz:z∈S) {h:K[X]} (hd:h.natDegree≤343053)
+  {z:K} (hz:z∈S) {h:K[X]} (hd:h.natDegree≤347827)
   (fit:f.H^3∣f.c z+h*cubic47 (zc47 q z) p r u v):
   g*f.c z=h*cubic47 (zc47 q z) a b c d:=by
  obtain ⟨_,gd,ad,bd,cd,dd,et⟩:=t
@@ -645,10 +645,10 @@ end
 section
 variable {S:Finset K} {q:ℕ} {f:Family47 S q} {J:Finset K} {h:K→ K[X]} {p r u v:K[X]}
 theorem exactCubic47 (hq:q=1∨q=2) (s:J⊆S) (hs:4≤ J.card)
-  (hn: ∀ z∈J,h z≠0) (hd: ∀ z∈J,(h z).natDegree≤343053)
+  (hn: ∀ z∈J,h z≠0) (hd: ∀ z∈J,(h z).natDegree≤347827)
   (fit: ∀ z∈J,f.H^3∣f.c z+h z*cubic47 (zc47 q z) p r u v):
   ∃ g a b c d:K[X],Token47 f.H p r u v g a b c d ∧
-   ∃ L⊆J,J.card≤ L.card+4116636∧∀ z∈L,∃ w:K[X],
+   ∃ L⊆J,J.card≤ L.card+4173924∧∀ z∈L,∃ w:K[X],
     h z=w*g∧f.c z=w*cubic47 (zc47 q z) a b c d:=by
  obtain ⟨g₀,a₀,b₀,c₀,d₀,t₀⟩:=mkToken47 hq s hs hn hd fit
  let P:=fun k:ℕ=> ∃g a b c d:K[X],Token47 f.H p r u v g a b c d∧g.natDegree=k
@@ -730,7 +730,7 @@ structure Pack47 (lin:Prop) where
  c₃:K[X]
  I₀:Finset K
  sub:I₀⊆S
- card:S.card≤ I₀.card+8233272
+ card:S.card≤ I₀.card+8347848
  low:lin→T=0∧W=0
  high: ¬lin→V=0∧rs47 R T U V W≠0
  active: ∀z∈I₀,ax47 (zc47 q z) R T≠0
@@ -739,19 +739,19 @@ structure Pack47 (lin:Prop) where
  contact: ∀ z:K,f.H^3∣cubic47 (zc47 q z) c₀ c₁ c₂ c₃+
   ax47 (zc47 q z) R T*(f.Y0+C (z^q)*f.Y1)^4+
   f.H*bx47 (zc47 q z) U V W*(f.Y0+C (z^q)*f.Y1)^2
- rd:R.natDegree≤343053
- td:T.natDegree≤343053
- ud:U.natDegree≤343053
- vd:V.natDegree≤343053
- wd:W.natDegree≤343053
- c0d:c₀.natDegree≤4537353
- c1d:c₁.natDegree≤4537353
- c2d:c₂.natDegree≤4537353
- c3d:c₃.natDegree≤4537353
- c0f:c₀.natDegree≤2440201+f.H.natDegree
- c1f:c₁.natDegree≤2440201+f.H.natDegree
- c2f:c₂.natDegree≤2440201+f.H.natDegree
- c3f:c₃.natDegree≤2440201+f.H.natDegree
+ rd:R.natDegree≤347827
+ td:T.natDegree≤347827
+ ud:U.natDegree≤347827
+ vd:V.natDegree≤347827
+ wd:W.natDegree≤347827
+ c0d:c₀.natDegree≤4542127
+ c1d:c₁.natDegree≤4542127
+ c2d:c₂.natDegree≤4542127
+ c3d:c₃.natDegree≤4542127
+ c0f:c₀.natDegree≤2444975+f.H.natDegree
+ c1f:c₁.natDegree≤2444975+f.H.natDegree
+ c2f:c₂.natDegree≤2444975+f.H.natDegree
+ c3f:c₃.natDegree≤2444975+f.H.natDegree
 theorem formCubic47 (x Y₀ Y₁ H R T U V W:K[X]):
   ax47 (x^2) R T*(Y₀+x*Y₁)^4+H*bx47 (x^2) U V W*(Y₀+x*Y₁)^2 =
   cubic47 (x^2) (R*Y₀^4+H*U*Y₀^2) (T*Y₀^4+H*(U*Y₁^2+V*Y₀^2))
@@ -769,7 +769,7 @@ theorem Pair47.pack (s:Pair47 f lin R T U V W) (hq:q=1∨q=2) (hs:100000000≤ S
   have e:=f.an z (sub hz)
   rw[ha z hz] at e
   exact left_ne_zero_of_mul e
- have hd (z:K) (hz:z∈J):(h z).natDegree≤343053:=by
+ have hd (z:K) (hz:z∈J):(h z).natDegree≤347827:=by
   have e:=f.ad z (sub hz)
   rw[ha z hz,mul_comm (h z)] at e
   exact mulCap47 (l.active z (sub hz)) e
@@ -795,10 +795,10 @@ theorem Pair47.pack (s:Pair47 f lin R T U V W) (hq:q=1∨q=2) (hs:100000000≤ S
   ·rw[ha z (lj hz),hi];unfold ax47;ring
   ·rw[hb z (lj hz),hi];unfold bx47;ring
  have dn (z:K) (hz:z∈L):
-   (cubic47 (zc47 q z) (g*r) (g*t) 0 0).natDegree≤343053 ∧
-   (cubic47 (zc47 q z) (g*u) (g*v) (g*w) 0).natDegree≤343053 ∧
-   (cubic47 (zc47 q z) a b c d).natDegree≤4537353 ∧
-   (cubic47 (zc47 q z) a b c d).natDegree≤2440201+f.H.natDegree:=by
+   (cubic47 (zc47 q z) (g*r) (g*t) 0 0).natDegree≤347827 ∧
+   (cubic47 (zc47 q z) (g*u) (g*v) (g*w) 0).natDegree≤347827 ∧
+   (cubic47 (zc47 q z) a b c d).natDegree≤4542127 ∧
+   (cubic47 (zc47 q z) a b c d).natDegree≤2444975+f.H.natDegree:=by
   obtain ⟨i,x,y,z'⟩:=factor z hz
   have m:=sub (lj hz)
   have ihn:=f.an z m
@@ -909,14 +909,14 @@ theorem det_degree (A:Matrix (Fin 4) (Fin 4) K[X]) (k:Fin 4→ℕ)
  rw[h,zero_add]
  exact (natDegree_prod_le _ _).trans (Finset.sum_le_sum fun i _=> bounds (σ i) i)
 theorem cramer_degree (h:ℕ) (A:Matrix (Fin 4) (Fin 4) K[X]) (B:Fin 4→K[X])
-  (bounds: ∀ i j,(A i j).natDegree≤343053)
-  (rhs: ∀ i,(B i).natDegree≤2440201+h):
-  A.det.natDegree≤1372212∧∀ j,(A.cramer B j).natDegree≤3469360+h:=by
+  (bounds: ∀ i j,(A i j).natDegree≤347827)
+  (rhs: ∀ i,(B i).natDegree≤2444975+h):
+  A.det.natDegree≤1391308∧∀ j,(A.cramer B j).natDegree≤3488456+h:=by
  constructor
- ·exact (det_degree A (fun _=> 343053) bounds).trans (by decide)
+ ·exact (det_degree A (fun _=> 347827) bounds).trans (by decide)
  intro j
  rw[Matrix.cramer_apply]
- apply (det_degree _ (fun i=> if i=j then 2440201+h else 343053) ?_).trans
+ apply (det_degree _ (fun i=> if i=j then 2444975+h else 347827) ?_).trans
  ·fin_cases j<;>simp[Fin.sum_univ_four]<;>omega
  intro i l
  by_cases e:l=j
@@ -926,9 +926,9 @@ theorem cramer_degree (h:ℕ) (A:Matrix (Fin 4) (Fin 4) K[X]) (B:Fin 4→K[X])
  rw[ite_eq_right e,Matrix.updateCol_ne e]
  exact bounds i l
 theorem row_degree (z:K) (hz:z∈S) (i:Fin 4):
-  (f.row z i).natDegree≤343053:=by
- have aux (n:ℕ) {p:K[X]} (d:p.natDegree≤343053):
-   (C (z^q)^n*p).natDegree≤343053:=by
+  (f.row z i).natDegree≤347827:=by
+ have aux (n:ℕ) {p:K[X]} (d:p.natDegree≤347827):
+   (C (z^q)^n*p).natDegree≤347827:=by
   apply natDegree_mul_le.trans
   rw[←map_pow,natDegree_C,zero_add]
   exact d
@@ -964,15 +964,15 @@ noncomputable def recv:Fin 2→K[X]:= ![f.Y0,f.Y1]
 structure Span47 where
  D:K[X]
  dn:D≠0
- dd:D.natDegree≤1372212
+ dd:D.natDegree≤1391308
  U:Fin 2→K[X]
  V:Fin 2→K[X]
  u:Fin 2→K[X]
  v:Fin 2→K[X]
- ud: ∀ i,(U i).natDegree≤3469360
- vd: ∀ i,(V i).natDegree≤5566512
- sharpU: ∀ i,(U i).natDegree+4194304≤3469360+2*f.H.natDegree
- sharpV: ∀ i,(V i).natDegree≤3469360+f.H.natDegree
+ ud: ∀ i,(U i).natDegree≤3488456
+ vd: ∀ i,(V i).natDegree≤5585608
+ sharpU: ∀ i,(U i).natDegree+4194304≤3488456+2*f.H.natDegree
+ sharpV: ∀ i,(V i).natDegree≤3488456+f.H.natDegree
  ui: ∀ i,U i=D*(f.recv i)^2+f.H^2*u i
  vi: ∀ i,V i=D*(f.recv i)^4+f.H^3*v i
 private theorem v_aux (p D y:K[X]) (h:f.H^3∣p+D*y^4):
@@ -980,8 +980,8 @@ private theorem v_aux (p D y:K[X]) (h:f.H^3∣p+D*y^4):
  obtain ⟨v,e⟩:=h
  exact ⟨v,by rw[←e,add_left_comm,CharTwo.add_self_eq_zero,add_zero]⟩
 private theorem u_aux (p D y:K[X]) (h:f.H^3∣p+D*(f.H*y^2))
-  (d:p.natDegree+4194304≤3469360+3*f.H.natDegree):
-  ∃ U u,U=D*y^2+f.H^2*u∧U.natDegree+4194304≤3469360+2*f.H.natDegree ∧
+  (d:p.natDegree+4194304≤3488456+3*f.H.natDegree):
+  ∃ U u,U=D*y^2+f.H^2*u∧U.natDegree+4194304≤3488456+2*f.H.natDegree ∧
    f.H*U=p∧p+D*(f.H*y^2)=f.H^3*u:=by
  obtain ⟨u,e⟩:=h
  let U:=D*y^2+f.H^2*u
@@ -1083,8 +1083,8 @@ private theorem cramerV64 (A:Matrix (Fin 4) (Fin 4) K[X]) (z:Fin 4→K) (hz:∀ 
  rw[mul_assoc] at hq
  exact ⟨q,mul_left_cancel₀ (pow_ne_zero 3 f.hn) hq⟩
 private theorem detFence52 (A:Matrix (Fin 4) (Fin 4) K[X]) (z:Fin 4→K) (hz:∀ i,z i∈S)
-  (e:∀ i,A i=f.row (z i)) (bd:∀ i j,(A i j).natDegree≤343053)
-  (col:∀ i j,j=0∨j=1 → (A i j).natDegree≤f.H.natDegree-1754099) :
+  (e:∀ i,A i=f.row (z i)) (bd:∀ i j,(A i j).natDegree≤347827)
+  (col:∀ i j,j=0∨j=1 → (A i j).natDegree≤f.H.natDegree-1749325) :
   f.roots52^6∣A.det:=by
  have d0 (i:Fin 4):f.roots52∣A i 0:=by
   rw[e i]
@@ -1118,17 +1118,17 @@ private theorem detTwo52 (A:Matrix (Fin 4) (Fin 4) K[X]) (r s:ℕ)
  have h:=det_degree A _ w
  simpa [Fin.sum_univ_four] using h
 private theorem detNarrow52 (A:Matrix (Fin 4) (Fin 4) K[X])
-  (bd:∀ i j,(A i j).natDegree≤343053)
-  (col:∀ i j,j=0∨j=1 → (A i j).natDegree≤f.H.natDegree-1754099) :
-  A.det.natDegree+4194304≤1372212+2*f.H.natDegree:=by
+  (bd:∀ i j,(A i j).natDegree≤347827)
+  (col:∀ i j,j=0∨j=1 → (A i j).natDegree≤f.H.natDegree-1749325) :
+  A.det.natDegree+4194304≤1391308+2*f.H.natDegree:=by
  have b:=detTwo52 A _ _ bd col
  have hd:=f.hd
  omega
 private theorem detLocal52 (A:Matrix (Fin 4) (Fin 4) K[X]) (z:Fin 4→K) (hz:∀ i,z i∈S)
-  (e:∀ i,A i=f.row (z i)) (bd:∀ i j,(A i j).natDegree≤343053)
-  (col:∀ i j,j=0∨j=1 → (A i j).natDegree≤f.H.natDegree-1754099) :
-  A.det.natDegree+4194304≤4*(min 315398 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+2*f.H.natDegree:=by
- have w:∀ i j,(A i j).natDegree≤(min 315398 (314500+f.roots52.natDegree/10))+f.roots52.natDegree:=by
+  (e:∀ i,A i=f.row (z i)) (bd:∀ i j,(A i j).natDegree≤347827)
+  (col:∀ i j,j=0∨j=1 → (A i j).natDegree≤f.H.natDegree-1749325) :
+  A.det.natDegree+4194304≤4*(min 317134 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+2*f.H.natDegree:=by
+ have w:∀ i j,(A i j).natDegree≤(min 317134 (314500+f.roots52.natDegree/10))+f.roots52.natDegree:=by
   intro i j
   obtain ⟨_,_,a,b⟩:=f.rootRows52 _ (hz i)
   rw[e i]
@@ -1138,7 +1138,7 @@ private theorem detLocal52 (A:Matrix (Fin 4) (Fin 4) K[X]) (z:Fin 4→K) (hz:∀
   ·exact b
   ·exact natDegree_mul_le.trans (by rw[←map_pow,natDegree_C,zero_add];exact b)
  have c (i j:Fin 4) (u:j=0∨j=1):(A i j).natDegree≤
-    (min 315398 (314500+f.roots52.natDegree/10))+f.roots52.natDegree+f.H.natDegree-2097152:=by
+    (min 317134 (314500+f.roots52.natDegree/10))+f.roots52.natDegree+f.H.natDegree-2097152:=by
   have da:=(f.support53 _ (hz i))
   rw[e i]
   rcases u with rfl|rfl
@@ -1152,17 +1152,17 @@ private theorem detLocal52 (A:Matrix (Fin 4) (Fin 4) K[X]) (z:Fin 4→K) (hz:∀
  omega
 structure Span47.Initial52 {S:Finset K} {q:ℕ} {f:Family47 S q} (s:f.Span47):Prop where
  triple52:f.roots52^6∣s.D
- narrow52:s.D.natDegree+4194304≤1372212+2*f.H.natDegree
- local52:s.D.natDegree+4194304≤4*(min 315398 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+2*f.H.natDegree
+ narrow52:s.D.natDegree+4194304≤1391308+2*f.H.natDegree
+ local52:s.D.natDegree+4194304≤4*(min 317134 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+2*f.H.natDegree
  vroot64:∀i,f.roots52^5∣s.v i
  uroot53:∀i,f.roots52^4∣s.u i
- udeg53:∀i,(s.U i).natDegree+4194304≤2097148+4*(min 315398 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+2*f.H.natDegree
- vdeg60:∀i,(s.V i).natDegree≤2097148+4*(min 315398 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+f.H.natDegree
+ udeg53:∀i,(s.U i).natDegree+4194304≤2097148+4*(min 317134 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+2*f.H.natDegree
+ vdeg60:∀i,(s.V i).natDegree≤2097148+4*(min 317134 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+f.H.natDegree
 theorem span47 (no: ¬f.Dependent):∃s:f.Span47,s.Initial52:=by
  obtain ⟨A,an,rows⟩:=f.select_rows no
  choose z hz e using rows
  let B:Fin 4→K[X]:=fun i=> f.c (z i)
- have bd: ∀ i j,(A i j).natDegree≤343053:=by
+ have bd: ∀ i j,(A i j).natDegree≤347827:=by
   intro i j
   rw[e i]
   exact f.row_degree _ (hz i) _
@@ -1171,7 +1171,7 @@ theorem span47 (no: ¬f.Dependent):∃s:f.Span47,s.Initial52:=by
   rw[e i]
   exact f.row_fit _ (hz i)
  have col (i j:Fin 4) (low:j=0∨j=1):
-   (A i j).natDegree≤f.H.natDegree-1754099:=by
+   (A i j).natDegree≤f.H.natDegree-1749325:=by
   have lim:=f.support (z i) (hz i)
   rw[e i]
   rcases low with rfl|rfl
@@ -1182,9 +1182,9 @@ theorem span47 (no: ¬f.Dependent):∃s:f.Span47,s.Initial52:=by
    rw[←map_pow,natDegree_C,zero_add]
    omega
  have uc (j:Fin 4) (hi:j=2∨j=3):
-   (A.cramer B j).natDegree+4194304≤3469360+3*f.H.natDegree:=by
-  let load:Fin 4→ℕ:=fun l=> if l=j then 2440201+f.H.natDegree
-   else if l=0∨l=1 then f.H.natDegree-1754099 else 343053
+   (A.cramer B j).natDegree+4194304≤3488456+3*f.H.natDegree:=by
+  let load:Fin 4→ℕ:=fun l=> if l=j then 2444975+f.H.natDegree
+   else if l=0∨l=1 then f.H.natDegree-1749325 else 347827
   have db (i l:Fin 4):((A.updateCol j B) i l).natDegree≤load l:=by
    by_cases eq:l=j
    ·subst l
@@ -1201,9 +1201,9 @@ theorem span47 (no: ¬f.Dependent):∃s:f.Span47,s.Initial52:=by
   have hd:=f.hd
   rcases hi with rfl|rfl<;>simp[load,Fin.sum_univ_four] at v<;>omega
  have uc53 (j:Fin 4) (hi:j=2∨j=3) (U:K[X]) (eq:f.H*U=A.cramer B j):
-   U.natDegree+4194304≤2097148+4*(min 315398 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+2*f.H.natDegree:=by
-  let m:=(min 315398 (314500+f.roots52.natDegree/10))+f.roots52.natDegree
-  let load:Fin 4→ℕ:=fun l=> if l=j then 2097148+(min 315398 (314500+f.roots52.natDegree/10))+f.roots52.natDegree+f.H.natDegree
+   U.natDegree+4194304≤2097148+4*(min 317134 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+2*f.H.natDegree:=by
+  let m:=(min 317134 (314500+f.roots52.natDegree/10))+f.roots52.natDegree
+  let load:Fin 4→ℕ:=fun l=> if l=j then 2097148+(min 317134 (314500+f.roots52.natDegree/10))+f.roots52.natDegree+f.H.natDegree
    else if l=0∨l=1 then f.H.natDegree+m-2097152 else m
   have db (i l:Fin 4):((A.updateCol j B) i l).natDegree≤load l:=by
    by_cases eq:l=j
@@ -1230,9 +1230,9 @@ theorem span47 (no: ¬f.Dependent):∃s:f.Span47,s.Initial52:=by
   have v:=det_degree _ load db
   rw[←eq,natDegree_mul f.hn un] at v
   rcases hi with rfl|rfl<;>simp[load,m,Fin.sum_univ_four] at v<;>omega
- have vc60 (j:Fin 4):(A.cramer B j).natDegree≤2097148+4*(min 315398 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+f.H.natDegree:=by
+ have vc60 (j:Fin 4):(A.cramer B j).natDegree≤2097148+4*(min 317134 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree+f.H.natDegree:=by
   rw[Matrix.cramer_apply]
-  apply (det_degree _ (fun i=> if i=j then 2097148+(min 315398 (314500+f.roots52.natDegree/10))+f.roots52.natDegree+f.H.natDegree else (min 315398 (314500+f.roots52.natDegree/10))+f.roots52.natDegree) ?_).trans
+  apply (det_degree _ (fun i=> if i=j then 2097148+(min 317134 (314500+f.roots52.natDegree/10))+f.roots52.natDegree+f.H.natDegree else (min 317134 (314500+f.roots52.natDegree/10))+f.roots52.natDegree) ?_).trans
   ·fin_cases j<;>simp[Fin.sum_univ_four]<;>omega
   intro i l
   by_cases eq:l=j
@@ -1259,8 +1259,8 @@ theorem span47 (no: ¬f.Dependent):∃s:f.Span47,s.Initial52:=by
  ·intro i
   have hu:=f.hu
   fin_cases i
-  ·change U0.natDegree≤3469360; omega
-  ·change U1.natDegree≤3469360; omega
+  ·change U0.natDegree≤3488456; omega
+  ·change U1.natDegree≤3488456; omega
  ·intro i;fin_cases i
   ·exact (cap.2 0).trans (Nat.add_le_add_left f.hu _)
   ·exact (cap.2 1).trans (Nat.add_le_add_left f.hu _)
@@ -1356,7 +1356,7 @@ theorem T_eq (i:Fin 2):
    derivative_mul,derivative_square,zero_mul,zero_add,zero_add]
  rfl
 theorem T_flat (i:Fin 2):(s.T i).derivative=0:=derivative_twice_zero _
-theorem W_narrow52 (root:s.Initial52) (i:Fin 2):(s.W i).natDegree≤647268:=by
+theorem W_narrow52 (root:s.Initial52) (i:Fin 2):(s.W i).natDegree≤685460:=by
  by_cases n:s.W i=0
  ·simp[n]
  have d:=congrArg natDegree (s.W_eq i)
@@ -1370,7 +1370,7 @@ theorem W_narrow52 (root:s.Initial52) (i:Fin 2):(s.W i).natDegree≤647268:=by
  have:=root.narrow52
  have:=f.hd
  omega
-theorem W_local54 (root:s.Initial52) (i:Fin 2):(s.W i).natDegree≤8*(min 315398 (314500+f.roots52.natDegree/10))+8*f.roots52.natDegree-2097156:=by
+theorem W_local54 (root:s.Initial52) (i:Fin 2):(s.W i).natDegree≤8*(min 317134 (314500+f.roots52.natDegree/10))+8*f.roots52.natDegree-2097156:=by
  by_cases n:s.W i=0
  ·simp[n]
  have d:=congrArg natDegree (s.W_eq i)
@@ -1384,7 +1384,7 @@ theorem W_local54 (root:s.Initial52) (i:Fin 2):(s.W i).natDegree≤8*(min 315398
  have:=root.local52
  omega
 theorem T_deg (i:Fin 2) (n:s.T i≠0):
-  (s.T i).natDegree+724945≤ s.D.natDegree:=by
+  (s.T i).natDegree+705849≤ s.D.natDegree:=by
  have d:=congrArg natDegree (s.T_eq i)
  rw[natDegree_mul (pow_ne_zero _ f.hn) n,natDegree_pow] at d
  have b:=natDegree_derivative_le (s.D*s.U i)
@@ -1393,7 +1393,7 @@ theorem T_deg (i:Fin 2) (n:s.T i≠0):
  have:=f.hd
  omega
 theorem T_exact64 (root:s.Initial52) (i:Fin 2) (n:s.T i≠0):
-  (s.T i).natDegree+2097157≤s.D.natDegree+4*(min 315398 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree:=by
+  (s.T i).natDegree+2097157≤s.D.natDegree+4*(min 317134 (314500+f.roots52.natDegree/10))+4*f.roots52.natDegree:=by
  have d:=congrArg natDegree (s.T_eq i)
  rw[natDegree_mul (pow_ne_zero _ f.hn) n,natDegree_pow] at d
  have b:=natDegree_derivative_le (s.D*s.U i)
@@ -1402,7 +1402,7 @@ theorem T_exact64 (root:s.Initial52) (i:Fin 2) (n:s.T i≠0):
  have:=f.hd
  omega
 theorem T_local53 (root:s.Initial52) (i:Fin 2) (n:s.T i≠0):
-  (s.T i).natDegree+835565≤s.D.natDegree+4*f.roots52.natDegree:=by
+  (s.T i).natDegree+828621≤s.D.natDegree+4*f.roots52.natDegree:=by
  have d:=congrArg natDegree (s.T_eq i)
  rw[natDegree_mul (pow_ne_zero _ f.hn) n,natDegree_pow] at d
  have b:=natDegree_derivative_le (s.D*s.U i)

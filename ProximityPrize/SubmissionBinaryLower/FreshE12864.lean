@@ -86,7 +86,7 @@ theorem freshE128_0_64 {P:ℤ} (hp0:128≤P):EvenRules53 P ⟨241557883,20528927
   have hg:=high.hi
   have ie:=high.src
   have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have g4:16∣G:=dvd_trans h.hd h.hg
   have hgap:4∣w-r-a+2*e:=by have:=h.q.hp;have:=high.eq;omega
   have htri:2∣3*r-2*G-e:=by have:=h.q.hp;omega
@@ -97,7 +97,7 @@ theorem freshE128_0_64 {P:ℤ} (hp0:128≤P):EvenRules53 P ⟨241557883,20528927
   ·rcases splitMultiple53 hb0 (by omega) (2) with d1x0|d1x0
    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,hmin,hg,la,high.eq,d1x0]
    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
+    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d4x0|d4x0
       ·rcases step53 r (86) with d5x0|d5x0
        ·rcases splitMultiple53 hgap (by decide) (21) with d6x0|d6x0
@@ -112,7 +112,7 @@ theorem freshE128_0_64 {P:ℤ} (hp0:128≤P):EvenRules53 P ⟨241557883,20528927
         ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.pay.floor,un,ya,lm,high.w5,d0x0,d1x0,d2x0,d4x0,d5x0,d6x0]
         ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.pay.floor,un,ya,high.eq,high.w5,d0x0,d1x0,d2x0,d3x1,d4x0,d6x0]
      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.pay.pole.1,un,yn,hmin,high.eq,high.w2,d1x0,d2x0,d3x1,d3x2,d3x3]
-     ·rcases h.highCash64 high with ⟨d4x0,d4x1⟩|d4x0|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩
+     ·rcases h.highCash64 high.toHigh53 with ⟨d4x0,d4x1⟩|d4x0|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩
       ·linarith only[d3x0,d4x0]
       ·linarith only[h.q.hc,h.q.he.2,h.bi,h.pay.pole.1,un,yn,hmin,lm,high.eq,d0x0,d1x0,d2x0,d3x1,d3x3,d4x0]
       ·linarith only[h.q.hc,h.q.he.2,h.bi,h.pay.pole.1,un,ay,hmin,high.eq,d0x0,d1x0,d2x0,d3x1,d4x1,d4x2,d4x3]
@@ -172,7 +172,7 @@ theorem freshE128_0_64 {P:ℤ} (hp0:128≤P):EvenRules53 P ⟨241557883,20528927
     ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,hmin,lm,la,high.eq,d0x0,d2x0,d2x1]
     ·rcases splitMultiple53 hb0 (by omega) (7) with d3x0|d3x0
      ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,cm,hmin,la,high.eq,d2x0,d3x0]
-     ·rcases h.highCash64 high with ⟨d4x0,d4x1⟩|d4x0|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩
+     ·rcases h.highCash64 high.toHigh53 with ⟨d4x0,d4x1⟩|d4x0|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩
       ·rcases splitGap53 h.modT (by decide) (0) with d5x0|d5x0
        ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,av,ay,cm,hmin,lm,high.eq,d0x0,d2x0,d4x0,d5x0]
        ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,un,ay,cm,hmin,lm,high.eq,d0x0,d2x0,d3x0,d5x0]
@@ -209,7 +209,7 @@ theorem freshE128_0_64 {P:ℤ} (hp0:128≤P):EvenRules53 P ⟨241557883,20528927
   ·rcases splitMultiple53 hb0 (by omega) (2) with d1x0|d1x0
    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,hmin,hg,high.eq,d0x0,d0x1,d1x0]
    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
+    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
      ·linarith only[d0x4,d3x0]
      ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,ay,hmin,high.eq,high.w2,d0x0,d0x1,d1x0,d2x0,d3x3]
      ·linarith only[h.q.he.2,h.q.hi,high.w2,d0x0,d0x1,d3x2]
@@ -276,7 +276,7 @@ theorem freshE128_1_64 {P:ℤ} (hp0:128≤P):EvenRules53 P ⟨230511792,18870638
   have hg:=high.hi
   have ie:=high.src
   have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have g4:16∣G:=dvd_trans h.hd h.hg
   have hgap:4∣w-r-a+2*e:=by have:=h.q.hp;have:=high.eq;omega
   have htri:2∣3*r-2*G-e:=by have:=h.q.hp;omega
@@ -286,7 +286,7 @@ theorem freshE128_1_64 {P:ℤ} (hp0:128≤P):EvenRules53 P ⟨230511792,18870638
   rcases splitMultiple53 hb0 (by omega) (2) with d0x0|d0x0
   ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,hmin,hg,high.eq,d0x0]
   ·rcases h.bucket hg with d1x0|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩
-   ·rcases h.mains60 high with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩
+   ·rcases h.mains60 high.toHigh53 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩
     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d4x0|d4x0
       ·rcases splitMultiple53 hkpe (by decide) (27) with d5x0|d5x0
@@ -324,7 +324,7 @@ theorem freshE128_1_64 {P:ℤ} (hp0:128≤P):EvenRules53 P ⟨230511792,18870638
       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,yn,hmin,high.eq,d0x0,d1x0,d2x1,d2x3,d3x0,d4x0]
      ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,hmin,ie,high.eq,high.w2,d0x0,d1x0,d2x3,d3x0,d3x1]
     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·rcases h.highCash64 high with ⟨d4x0,d4x1⟩|d4x0|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩
+     ·rcases h.highCash64 high.toHigh53 with ⟨d4x0,d4x1⟩|d4x0|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩
       ·linarith only[d2x0,d4x0]
       ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,yn,hmin,lm,high.eq,d0x0,d1x0,d2x1,d2x3,d3x0,d4x0]
       ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,hmin,high.eq,d0x0,d1x0,d2x1,d3x0,d4x1,d4x2,d4x3]

@@ -11,7 +11,7 @@ open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 1950000
-set_option maxRecDepth 6300
+set_option maxRecDepth 8500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
@@ -673,7 +673,7 @@ end Twin
 section
 private theorem V_arith {t l v d u T e c z b g q r R k p y h dc:ℕ}
   (cap:Caps t l v (2*d:ℕ) u T e)
-  (sh63:1000*(t:ℤ)+1276*(l:ℤ)≤310254000+1186*v)
+  (sh63:1000*(t:ℤ)+1276*(l:ℤ)≤311425000+1186*v)
   (cd:c+2*d+2*u+T+5≤2*t+2*l)
   (zd:2*z+2097158≤2*t+3*(2*d+T)+4*l+2*u)
   (qq:q+l=1048576+g) (qr:q=d+r) (rd:R≤2*d+1048575+T)
@@ -800,8 +800,8 @@ theorem twin47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (mid:D.gj 1≠0) (qn:q≠0)
-  (sh:1000*cost D+1289*(D.n0+D.n1)≤309965000+1210*D.n3)
-  (sh63:1000*cost D+1276*(D.n0+D.n1)≤310254000+1186*D.n3)
+  (sh:1000*cost D+1289*(D.n0+D.n1)≤311143000+1210*D.n3)
+  (sh63:1000*cost D+1276*(D.n0+D.n1)≤311425000+1186*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Twin S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -1067,7 +1067,44 @@ theorem onSites [CharP F 2] (A B:K[X]) (h:f.H=A^2)
  ·split<;>omega
  ·intro n l a
   rw[if_pos (marked_site i x n l a)]
-theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤303235000+1095*D.n3):
+/-- If the excess degree is large, compare both products with the
+    polynomial on the syzygy. Its first term has strictly largest degree.
+    Otherwise the smaller actual degree of the leading coefficient
+    already saves two more copies of the excess in the old estimate. -/
+theorem paid_excess65 (hn:f.H≠0) (rel:f.Q^2*f.E=p.m*f.H^2) :
+    2*f.H.natDegree+3*over47 S≤2*(delta S).natDegree+
+    4*((loc (low D)).natDegree+(loc (off S)).natDegree)+4*cost D:=by
+ by_cases large:cost D<(D.gj 2).natDegree+2*over47 S
+ ·have t:=(degABC D).1
+  have dr:S.R.natDegree=(delta S).natDegree+wY+over47 S:=by unfold over47 at *;omega
+  have dg:=polyF_deg _ _ _ _ _ (cost D) (over47 S) D.g2_ne_zero (degABC D).2.1 (degABC D).2.2 dr large
+  let Fp:=polyF (D.gj 2) (D.gj 1) (D.gj 0) (delta S) S.R
+  have fn:Fp≠0:=by
+   intro h;change Fp.natDegree=_ at dg
+   rw[h,natDegree_zero] at dg;norm_num[wY] at dr;omega
+  have ff:f.H^2*Fp=Ndom*f.E*(delta S)^4*f.P^2:=by
+   apply mul_left_cancel₀ p.mn
+   unfold Fp
+   linear_combination f.E*p.ff-polyF (D.gj 2) (D.gj 1) (D.gj 0) (delta S) S.R*rel
+  have eq:=congrArg natDegree ff
+  rw[natDegree_mul (pow_ne_zero _ hn) fn,natDegree_pow,
+    natDegree_mul (mul_ne_zero (mul_ne_zero ndomN f.en) (pow_ne_zero _ (delta_nonzero S))) (pow_ne_zero _ f.pn),
+    natDegree_mul (mul_ne_zero ndomN f.en) (pow_ne_zero _ (delta_nonzero S)),
+    natDegree_mul ndomN f.en,locator_degree,natDegree_pow,natDegree_pow] at eq
+  have ub:=f.Pbd
+  have ee:=f.slack
+  change Fp.natDegree=_ at dg
+  norm_num[wY] at dr
+  clear * - t dr dg eq ub ee
+  omega
+ ·have h:=prodD47 (D.gj 2*loc (low D)) f.B
+  have l:=natDegree_mul_le (p:=D.gj 2) (q:=loc (low D))
+  have b:=f.bh
+  have hb:=natDegree_mul_le (p:=delta S*loc (off S)^2) (q:=(D.gj 2*loc (low D)*f.B).derivative)
+  rw[natDegree_mul (delta_nonzero _) (pow_ne_zero 2 (loc_nonzero _)),natDegree_pow] at hb
+  unfold Frame.H flatH
+  omega
+theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤304817000+1095*D.n3):
   False:=by
  obtain ⟨hn,jn,rel⟩:=p.wr_consequence (p.wr_zero i)
  obtain ⟨A,h⟩:=(derivative_eq_zero_iff_sq _).mp f.hflat
@@ -1089,7 +1126,7 @@ theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:952*cost D+1268
  ·rw[mapD47];exact p.boundT
  ·rw[mapD47];exact Int.ofNat_le.mpr (degABC D).1
  ·simp only[mapD47]
-  have d:=p.deg_H
+  have d:=p.paid_excess65 hn rel
   rw[h,natDegree_pow] at d
   omega
  ·have less:(marked47 i D).card≤(tags47 D).card:=Finset.card_image_le
@@ -1099,162 +1136,6 @@ end Panel
 end
 namespace Twin
 section
-theorem kc_num {v d z n g u l a k b q cd s e j:ℤ}
-  (d0:0≤ d) (n0:0≤ n) (n1:n≤1) (g0:0≤ g) (u0:0≤ u) (l0:0≤ l)
-  (n2:n=l+u+g) (a0:0≤ a) (e0:0≤ e) (cd0:0≤ cd)
-  (s0:0≤ s) (mark:n=1→l=0→1≤ a→1≤ s)
-  (ve:2*a-2+n-4*g≤ e) (pell:4*d+4*u≤ a+e∨a+e=n+2*j)
-  (z0:0≤ z) (q0:0≤ q)
-  (ck:d+k≤a+l+b+cd) (kg:d+l+q-1≤ k)
-  (bz:min (u+2*b) (4*d+3*u)≤q+z)
-  (zz:min (4*d-2*g) q≤ z+u)
-  (even:cd%2=0) (tr:0<v→v=1∧3≤e∧n=1∧1≤a∧2*a+2≤e+2*g):
-  2*d+2*u+5*v≤ z+2*s+2*e+2*l+cd:=by
- have step:n=0∧g=0∧l=0∧u=0∨n=1∧g=1∧l=0∧u=0 ∨
-   n=1∧g=0∧l=1∧u=0∨n=1∧g=0∧l=0∧u=1:=by omega
- have sm:n≠1∨l≠0∨a=0∨1≤ s:=by
-  by_cases v:n=1∧l=0∧a≥1
-  ·exact Or.inr (Or.inr (Or.inr (mark v.1 v.2.1 v.2.2)))
-  ·omega
- by_cases hv:0<v
- ·obtain ⟨v1,e3,nn,aa,ee⟩:=tr hv
-  have fee:1≤l+s:=by omega
-  rcases min_le_iff.mp zz with h1|h1 <;> rcases min_le_iff.mp bz with h2|h2 <;> omega
- rcases step with h0|h0|h0|h0<;>rcases pell with h|h<;>try omega
- all_goals
-  rcases (show e=0∨e=1∨e=2∨3≤e by omega) with h2|h2|h2|h2<;>omega
-private theorem kg_num {t l v D u T e a h w z c r tags G:ℤ}
-  (cap:Caps t l v D u T e)
-  (_ad:a≤ t)
-  (ed:e≤2*a+t-2097156+2*(D+2*(l+u)+T))
-  (cd:c+D+2*u+T+5≤2*t+2*l) (rd:r≤ c)
-  (hd:1048576≤ h) (hs:h≤ D+2*u+2*t+2*l)
-  (wd:2*w≤ t+2*l+e)
-  (balance:9589*t+12849*l+1114*tags≤3101500000+10611*v)
-  (zd:D+2*u+5*v≤ z+2*tags+2*e+2*l+r)
-  (rn:0≤r) (hg:h≤D+2*u+G+t+l)
-  (za:T=0∨G+2*T≤t+l∨2*(G+l+2*T+u)+3*D≤2097156+2*z)
-  (wz:2*w+D+2*c=2*(a+l+u+z+r)):False:=by
- rcases cap with ⟨_,_,_,_,_,_,_,_,_,_⟩
- rcases za with y|y|y<;>linarith
--- Only the degree of the larger summand is needed.  The locator
--- partition controls the first summand and the derivative controls the second.
-private theorem reverseZA_count {gd zl off low high q R delta half prod r cost : ℕ}
-  (pos : R - delta - 1048575 ≠ 0)
-  (bound : q + 2 * R ≤ max (half + 2 * high + off + zl) prod)
-  (dr : prod ≤ r + 2 * delta)
-  (cap : r ≤ cost + 3145725)
-  (weight : q + low = 1048576 + gd)
-  (sq : 2 * half = delta)
-  (part : low + off + high = 2097152) :
-  gd + 2 * (R - delta - 1048575) ≤ cost + low ∨
-  2 * (gd + low + 2 * (R - delta - 1048575) + off) + 3 * delta ≤ 2097156 + 2 * zl := by
- have size : R = delta + 1048575 + (R - delta - 1048575) := by omega
- rcases le_max_iff.mp bound with first | second
- · right
-   clear * - first weight sq part size
-   omega
- · left
-   clear * - second dr cap weight size
-   omega
-variable {S:KerD45Syzygy D} (f:Twin S)
-include f
-theorem Hhigh:1048576≤ f.H.natDegree:=by
- have b:Ndom*f.J^2=C f.μ*D.gj 2*f.E-f.H^2:=by rw[f.Hsq,add_sub_cancel_left]
- have v:=natDegree_sub_le (C f.μ*D.gj 2*f.E) (f.H^2)
- rw[←b,natDegree_mul ndomN (pow_ne_zero _ f.Jn),natDegree_pow,natDegree_pow,locator_degree,
-  natDegree_mul (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero) f.en,
-  natDegree_mul (C_ne_zero.mpr f.mn) D.g2_ne_zero,natDegree_C] at v
- have c:=f.cap
- rcases c with ⟨_,_,_,_,_,_,_,_,_,_⟩
- have a:=(degABC D).1
- omega
-theorem smallW:2*f.W.natDegree≤cost D+2*(loc (low D)).natDegree+f.E.natDegree:=by
- have eq:f.W^2=C f.μ*(f.m*f.E).derivative:=by
-  apply mul_left_cancel₀ (pow_ne_zero 2 D.g2_ne_zero)
-  rw[←mul_pow,←f.PW,f.Psq]
-  ring
- have d:=congrArg natDegree eq
- rw[natDegree_pow] at d
- have v:=natDegree_mul_le (p:=C f.μ) (q:=(f.m*f.E).derivative)
- rw[natDegree_C] at v
- have a:=prodD47 f.m f.E
- have m:=f.deg_m
- omega
-private theorem reverseZA :
-  over47 S=0 ∨ f.g.natDegree+2*over47 S≤cost D+(loc (low D)).natDegree ∨
-  2*(f.g.natDegree+(loc (low D)).natDegree+2*over47 S+(loc (off S)).natDegree)+
-    3*(delta S).natDegree≤2097156+2*f.Z0.natDegree:=by
- by_cases z:over47 S=0
- ·exact Or.inl z
- have rn:S.R≠0:=by intro rn;apply z;unfold over47;rw[rn,natDegree_zero];omega
- have eq:f.q*S.R^2=f.Δ*loc (highPlaneSites S)^2*loc (off S)*f.Z0-f.r*(delta S)^2:=by
-  rw[←f.za,add_sub_cancel_left]
- have q:=natDegree_sub_le (f.Δ*loc (highPlaneSites S)^2*loc (off S)*f.Z0) (f.r*(delta S)^2)
- have hn:=pow_ne_zero 2 (loc_nonzero (highPlaneSites S))
- rw[←eq,natDegree_mul f.qn (pow_ne_zero 2 rn),natDegree_pow,
-  natDegree_mul (mul_ne_zero (mul_ne_zero f.dn hn) (loc_nonzero _)) f.zn,
-  natDegree_mul (mul_ne_zero f.dn hn) (loc_nonzero _),natDegree_mul f.dn hn,natDegree_pow] at q
- have d:=natDegree_mul_le (p:=f.r) (q:=(delta S)^2)
- rw[natDegree_pow] at d
- have cap : f.r.natDegree ≤ cost D + 3145725 := by
-  have r := prodD47 (D.gj 1) (D.gj 0)
-  rw[←f.r2,natDegree_pow] at r
-  have a := (degABC D).2
-  norm_num [wY] at a
-  clear * - r a
-  omega
- have dg:=f.deg_Q f.gn
- rw[Q,natDegree_mul f.qn (loc_nonzero _)] at dg
- have dd:=congrArg natDegree f.dd
- rw[natDegree_pow] at dd
- right
- simp only [loc_deg] at q dg ⊢
- exact reverseZA_count z q d cap dg dd (loc_sum S)
-theorem endDeg (nz:f.C0.derivative≠0)
-  (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
-  (wz:f.Δ*f.C0*f.W=C f.γ*D.gj 2*loc (low D)*loc (off S)*f.Z0*f.C0.derivative)
-  (balance:9589*cost D+12849*(D.n0+D.n1)+1114*(tags47 D).card≤3101500000+10611*D.n3)
-  (zd:(delta S).natDegree+2*(loc (off S)).natDegree+5*D.n3≤ f.Z0.natDegree+2*(tags47 D).card+
-   2*f.E.natDegree+2*(loc (low D)).natDegree+f.C0.derivative.natDegree):False:=by
- have ln:=loc_nonzero (low D)
- have onz:=loc_nonzero (off S)
- have h:=congrArg natDegree hk
- have kn:f.K0≠0:=by
-  intro w
-  rw[w,mul_zero] at hk
-  exact mul_ne_zero f.γn f.Hn hk
- rw[natDegree_mul f.γn f.Hn,natDegree_C,
-  natDegree_mul (mul_ne_zero (pow_ne_zero _ onz) (delta_nonzero _)) kn,
-  natDegree_mul (pow_ne_zero _ onz) (delta_nonzero _),natDegree_pow] at h
- have an:=mul_ne_zero f.γn D.g2_ne_zero
- have la:=mul_ne_zero an ln
- have oa:=mul_ne_zero la onz
- have za:=mul_ne_zero oa f.zn
- have wn:f.W≠0:=by
-  intro w
-  rw[w,mul_zero] at wz
-  exact mul_ne_zero za nz wz.symm
- have eq:=congrArg natDegree wz
- rw[natDegree_mul (mul_ne_zero f.dn f.cn) wn,natDegree_mul f.dn f.cn,
-  natDegree_mul za nz,natDegree_mul oa f.zn,natDegree_mul la onz,natDegree_mul an ln,
-  natDegree_mul f.γn D.g2_ne_zero,natDegree_C] at eq
- have d:=congrArg natDegree f.dd
- rw[natDegree_pow] at d
- have a:=(degABC D).1
- have c:=f.cd
- have r:=natDegree_derivative_le f.C0
- have hi:=f.Hhigh
- have dg:=f.deg_g
- have dk:=f.degK0
- have dw:=f.smallW
- have card:(loc (low D)).natDegree=D.n0+D.n1:=by rw[loc_deg,low_card]
- have za:=f.reverseZA
- exact kg_num (G:=f.g.natDegree) (tags:=(tags47 D).card) (h:=f.H.natDegree) (c:=f.C0.natDegree) (r:=f.C0.derivative.natDegree)
-  (z:=f.Z0.natDegree) (w:=f.W.natDegree) (a:=(D.gj 2).natDegree)
-  f.cap (by omega) f.slack (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-  (by omega) (by omega) (by omega) (by omega)
-end
 section
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] (i:K →+* F) (x:F)
 include f
@@ -1278,93 +1159,3 @@ theorem ve_bound [CharP F 2]:
  rw[vmul i x (pow_ne_zero _ (loc_nonzero _)) f.en,vpow i x (loc_nonzero _)] at b
  have locs:=vsplit i x S
  omega
-theorem k_pell (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0):
-  4*v4 i x f.Δ+4*v4 i x (loc (off S))≤v4 i x (D.gj 2)+v4 i x f.E ∨
-  v4 i x (D.gj 2)+v4 i x f.E=v4 i x Ndom+2*v4 i x f.J:=by
- have kn:f.K0≠0:=by
-  intro w
-  rw[w,mul_zero] at hk
-  exact mul_ne_zero f.γn f.Hn hk
- have h:=congrArg (v4 i x) hk
- rw[vmul i x f.γn f.Hn,vconst,
-  vmul i x (mul_ne_zero (pow_ne_zero _ (loc_nonzero _)) (delta_nonzero _)) kn,
-  vmul i x (pow_ne_zero _ (loc_nonzero _)) (delta_nonzero _),vpow i x (loc_nonzero _),
-  f.vΔ] at h
- have t:=vtri i x (mul_ne_zero (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero) f.en)
-  (pow_ne_zero 2 f.Hn) (mul_ne_zero ndomN (pow_ne_zero 2 f.Jn)) f.Hsq
- rw[vmul i x (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero) f.en,
-  vmul i x (C_ne_zero.mpr f.mn) D.g2_ne_zero,vconst,vpow i x f.Hn,
-  vmul i x ndomN (pow_ne_zero _ f.Jn),vpow i x f.Jn] at t
- have k:=vnn i x f.K0
- by_cases b:v4 i x (f.H)*2=v4 i x Ndom+2*v4 i x f.J
- ·omega
- ·have:=t.2 (by omega)
-  omega
-theorem kprice (nz:f.C0.derivative≠0)
-  (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative):
-  v4 i x f.Δ+v4 i x f.K0≤v4 i x (D.gj 2)+v4 i x (loc (low D))+v4 i x f.B+
-   v4 i x f.C0.derivative:=by
- have am:=mul_ne_zero f.γn D.g2_ne_zero
- have lom:=mul_ne_zero am (loc_nonzero (low D))
- have kn:f.K0≠0:=by
-  intro w;rw[w,mul_zero] at kc
-  exact mul_ne_zero (mul_ne_zero lom f.Bn) nz kc.symm
- have h:=congrArg (v4 i x) kc
- rw[vmul i x (mul_ne_zero f.dn f.cn) kn,vmul i x f.dn f.cn,
-  vmul i x (mul_ne_zero lom f.Bn) nz,vmul i x lom f.Bn,vmul i x am (loc_nonzero _),
-  vmul i x f.γn D.g2_ne_zero,vconst] at h
- have c:=vnn i x f.C0
- omega
-theorem zb_cost:
-  min (v4 i x (loc (off S))+2*v4 i x f.B) (4*v4 i x f.Δ+3*v4 i x (loc (off S))) ≤
-   v4 i x f.q1+v4 i x f.Z0:=by
- have eq:f.q1*f.Z0=loc (off S)*f.B^2+(delta S)^2*loc (off S)^3*f.C0:=by
-  rw[f.bz,add_assoc,CharTwo.add_self_eq_zero,add_zero]
- have od:=loc_nonzero (off S)
- have dn:=pow_ne_zero 2 (delta_nonzero S)
- have onz:=pow_ne_zero 3 od
- have v:=(vtri i x (mul_ne_zero f.q1n f.zn) (mul_ne_zero od (pow_ne_zero _ f.Bn))
-  (mul_ne_zero (mul_ne_zero dn onz) f.cn) eq).1
- rw[vmul i x f.q1n f.zn,vmul i x od (pow_ne_zero _ f.Bn),vpow i x f.Bn,
-  vmul i x (mul_ne_zero dn onz) f.cn,vmul i x dn onz,vpow i x (delta_nonzero S),
-  vpow i x od,f.vΔ] at v
- have c:=vnn i x f.C0
- omega
-theorem endLocal [CharP F 2] (nz:f.C0.derivative≠0)
-  (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
-  (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative):
-  v4 i x (delta S)+2*v4 i x (loc (off S))+5*v4 i x (loc (Frame.triple49 D))≤ v4 i x f.Z0+2*(if x∈marked47 i D then 1 else 0)+
-   2*v4 i x f.E+2*v4 i x (loc (low D))+v4 i x f.C0.derivative:=by
- rw[f.vΔ]
- refine kc_num (k:=v4 i x f.K0) (b:=v4 i x f.B) (q:=v4 i x f.q1) (a:=v4 i x (D.gj 2))
-  (g:=v4 i x (loc (highPlaneSites S))) (j:=v4 i x f.J) (n:=v4 i x Ndom)
-  (vnn i x _) (vnn i x _) (vnode i x) (vnn i x _) (vnn i x _) (vnn i x _)
-  (vsplit i x S) (vnn i x _) (vnn i x _) (vnn i x _) ?_ ?_ ?_
-  (f.k_pell i x hk) (vnn i x _) (vnn i x _) (f.kprice i x nz kc) ?_ (f.zb_cost i x) (f.vz i x) ?_
-   ?_
- ·split<;>omega
- ·intro n l a
-  rw[ite_eq_left (marked_site i x n l a)]
- ·have v:=f.ve_bound i x
-  have:=vsplit i x S
-  omega
- ·have kn:f.K0≠0:=by
-   intro w;rw[w,mul_zero] at hk
-   exact mul_ne_zero f.γn f.Hn hk
-  rw[K0,Q,f.qd] at kn ⊢
-  exact ((a40 i x _).mul (((a4 i x _).mul (a4 i x _)).mul (a4 i x _))).deriv.weaken (by omega) kn
- ·obtain ⟨b,h⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero f.C0)
-  have bn:b≠0:=by intro z;apply nz;simp[h,z]
-  rw[h,vpow i x bn]
-  norm_num
- ·intro hit
-  obtain ⟨nn,vv⟩:=Frame.vtriple49 i x hit
-  have bn:D.gj 1≠0:=left_ne_zero_of_mul (show D.gj 1*loc (low D)^2≠0 by
-   rw[f.mm];exact mul_ne_zero ndomN f.m0)
-  obtain ⟨a,b,shift⟩:=Frame.v_bound64 i x f.mh f.oe f.en bn hit
-  refine ⟨vv,f.tE60 i x hit,nn,a,?_⟩
-  have l:=vnn i x (loc (low D))
-  have u:=vnn i x (loc (off S))
-  have d:=vnn i x (delta S)
-  have ss:=vsplit i x S
-  omega

@@ -83,7 +83,8 @@ theorem native_beta_node_orders_k3 {D:KerD45Data} {S:KerD45Syzygy D}
    (D.k i=3→2≤ ord x (planeMap (D.gj 1)/planeMap Ndom)) ∧
    (D.k i=3→((D.gj 2).rootMultiplicity x:ℤ)=1 →
     0 ≤ -ord x (planeValue S+planeMap liftY) →
-    -ord x (planeValue S+planeMap liftY)≤2*ord x B.rootK-5):=by
+    -ord x (planeValue S+planeMap liftY)≤2*ord x B.rootK-5) ∧
+   20*(-ord x B.R)≤7*((D.gj 2).rootMultiplicity x:ℤ)+16*(B.d.rootMultiplicity x:ℤ)+20:=by
  dsimp only
  let x:=BinaryIRSProfile.domain i
  let a:=D.gj 2
@@ -366,29 +367,37 @@ theorem native_beta_node_orders_k3 {D:KerD45Data} {S:KerD45Syzygy D}
     B.R^4/(planeMap B.d)^8:=by
   simpa only [A₁,A₂,A₃,source] using sum
  have co:betaContactConstant k≤ ord x (planeMap h):=by rw[ord_algebraMap];exact c0
- have offRoot (order0:τ=0) (pole:ρ<0):20*(-ρ)≤7*aa+betaNodePoleAllowance k:=by
-  have yo:yₙ=0:=by simp[srcEq,order0]
-  have wr:5*(-ord x V)+betaWronskianConstant k≤ ord x (planeMap a)+ord x (planeMap b)-1:=by
+ have poleBound (pole:ρ<0):20*(-ρ)≤7*aa+betaNodePoleAllowance k+16*τ:=by
+  have yo:0≤yₙ:=Int.natCast_nonneg _
+  have wr:5*(-ord x V)+(betaWronskianConstant k-8*τ)≤ ord x (planeMap a)+ord x (planeMap b)-1:=by
    rw[ord_algebraMap,ord_algebraMap]
-   change 5*m+betaWronskianConstant k≤ aa+(b.rootMultiplicity x:ℤ)-1
-   clear * - Hform rContact yo orderSum order0;omega
+   change 5*m+(betaWronskianConstant k-8*τ)≤ aa+(b.rootMultiplicity x:ℤ)-1
+   clear * - Hform rContact yo orderSum;omega
   have both:=beta_original_off_numerator_pole x (planeMap a) (planeMap b) (planeMap h) V
-   (planeMap M) (planeMap B.d) (planeMap B.e) B.R (betaContactConstant k) (betaWronskianConstant k)
+   (planeMap M) (planeMap B.d) (planeMap B.e) B.R (betaContactConstant k) (betaWronskianConstant k-8*τ)
    (nz _ an) (nz _ bn) Ve (nz _ mn) (nz _ B.d_ne) B.R_ne ordM co full wr
   rw[ord_algebraMap,ord_algebraMap] at both
   change 4*(-ρ)+betaContactConstant k-3≤ aa ∨
-   20*(-ρ)≤7*aa-3*((b.rootMultiplicity x:ℤ)-1)+10-2*betaWronskianConstant k at both
+   20*(-ρ)≤7*aa-3*((b.rootMultiplicity x:ℤ)-1)+10-2*(betaWronskianConstant k-8*τ) at both
   rw[← Hform] at both
   unfold betaContactConstant betaWronskianConstant at both
   unfold betaNodePoleAllowance
   split_ifs at both ⊢ with high one
-  ·have:=Hhigh high;clear * - this aaNon pole both;omega
-  ·clear * - hlo aaNon pole both;omega
-  ·clear * - hlo aaNon pole both;omega
+  ·have:=Hhigh high;clear * - this aaNon pole both τNon;omega
+  ·clear * - hlo aaNon pole both τNon;omega
+  ·clear * - hlo aaNon pole both τNon;omega
+ have offRoot (order0:τ=0) (pole:ρ<0):20*(-ρ)≤7*aa+betaNodePoleAllowance k:=by
+  simpa only[order0,mul_zero,add_zero] using poleBound pole
+ have allRoot:20*(-ρ)≤7*aa+16*τ+20:=by
+  by_cases p:ρ<0
+  ·have b:=poleBound p
+   have h:betaNodePoleAllowance k≤20:=by unfold betaNodePoleAllowance;split_ifs<;>decide
+   clear * - h b;omega
+  clear * - p aaNon τNon;omega
  exact ⟨liftY,flat,jets,Ve,
   ⟨aaNon,hlo,Hhigh,τNon,srcEq,θNon,orderSum,gammaEq,
    bounds.1,bounds.2.1,bounds.2.2,signed,rContact,ap,bp,bh,unique,offRoot⟩,
-  Hthree,k3Pole⟩
+  Hthree,k3Pole,allRoot⟩
 theorem local_node_lower {k:ℕ} {a H ρ τ yₙ θ γ m:ℤ}
   (B:BetaNodeOrders k a H ρ τ yₙ θ γ m) (hk:k≤3)
   (hk3_pos:k=3→a=1∧0<ρ)

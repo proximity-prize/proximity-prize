@@ -662,7 +662,7 @@ theorem large_lower47 (un:u≠0) (ix w j:ℕ) (n:(p.map (mapRingHom ι)).coeff j
 end large
 end
 section
-theorem weighted_height47 (ct:ChartNative47 D) (u:K[X]) (_un:u≠0) (ix:ℕ) (_small:ix≤9000) :
+theorem weighted_height47 (ct:ChartNative47 D) (u:K[X]) (_un:u≠0) (ix:ℕ) (_small:ix≤10000) :
   ∀P:L[X],P.natDegree≤1048575+ix+u.natDegree→
   ((H47 D u).eval P).natDegree≤ H D+4*(ix+u.natDegree):=by
  intro P pd

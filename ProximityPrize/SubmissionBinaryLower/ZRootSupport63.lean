@@ -33,7 +33,7 @@ theorem root_support63 [IsAlgClosed F] (a c W M P V u l n m H d v:F[X]) (μ:F) (
   (vp:V=a*l+c*u) (ud:u.derivative=0) (ld:l.derivative=0)
   (tr:Finset F) (hit:∀ y∈tr,16≤(H*m).rootMultiplicity y)
   (sz:(H*m).natDegree<M.natDegree)
-  (space:12*a.natDegree+20*n.natDegree+21*(H*m).natDegree<4*M.natDegree+128*tr.card)
+  (space:12*a.natDegree+20*n.natDegree+21*(H*m).natDegree<4*M.natDegree+160*tr.card)
   (np:n.eval x≠0) (bp:(H*m).eval x=0) (db:(H*m).derivative.eval x≠0):
   M.eval x=0:=by
  by_contra hx
@@ -84,7 +84,7 @@ theorem native_support63 {D:KerD45Data} (S:KerD45Syzygy D)
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
   {H:L[X]} (hn:H≠0) (eq:z43_rhs D=z43_lhs D*H)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤h+2097176)
-  (small:D.n1+h≤370000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3)
+  (small:D.n1+h≤390000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3)
   (triples:(z43_sites D 3).card=D.n3) (hit:∀ x∈z43_sites D 3,16≤H.rootMultiplicity x)
   (x:L) (bp:(H*z43_poly (z43_sites D 1)).eval x=0)
   (db:(H*z43_poly (z43_sites D 1)).derivative.eval x≠0):
@@ -136,7 +136,7 @@ theorem native_support63 {D:KerD45Data} (S:KerD45Syzygy D)
  have hits (x:L) (hx:x∈z43_sites D 3):16≤(H*m).rootMultiplicity x:=by
   rw[rootMultiplicity_mul (mul_ne_zero hn mm)]
   exact (hit x hx).trans (Nat.le_add_right _ _)
- have space:12*a.natDegree+20*n.natDegree+21*(H*m).natDegree<4*M.natDegree+128*(z43_sites D 3).card:=by
+ have space:12*a.natDegree+20*n.natDegree+21*(H*m).natDegree<4*M.natDegree+160*(z43_sites D 3).card:=by
   rw[triples]
   unfold n m M a
   rw[natDegree_mul hn mm,z43_poly_deg,z43_poly_deg,z43_zero,z43_first,z43_M]

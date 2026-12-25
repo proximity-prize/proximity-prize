@@ -281,7 +281,7 @@ theorem rE64y61 {P:ℤ} (hp:64≤P):EvenRules53 P ⟨3187124529,2864833791,-3672
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have hw:r+1≤w:=high.hw
   rcases evenDelta53 h.q.hH hb0 with s0|s0|s0
   ·rcases step53 e (0) with sb1|sb1
@@ -291,7 +291,7 @@ theorem rE64y61 {P:ℤ} (hp:64≤P):EvenRules53 P ⟨3187124529,2864833791,-3672
     ·rcases splitGap53 (Int.emod_eq_zero_of_dvd h.hd) (by decide) (4) with sh3|sh3
      ·linarith only[h.q.hv.2,h.q.hc,sh3,sb1,h.b0,h.so,sg2,h.pay.pole.1,yn,s0,un,h.q.hi,h.pay.pos]
      ·linarith only[s0,h.q.he.2,un,h.q.hv.1,high.eq,h.pay.pole.1,hg,sh3,h.q.hc,h.so,h.pay.pos,yn,h.q.hi,la,h.b0]
-  ·rcases h.mains60 high with ⟨s1,s11⟩|⟨s1,s11,s12,s13⟩|⟨s1,s11,s12,s13⟩|⟨s1,s11,s12,s13,s14⟩|⟨s1,s11,s12,s13,s14⟩
+  ·rcases h.mains60 high.toHigh53 with ⟨s1,s11⟩|⟨s1,s11,s12,s13⟩|⟨s1,s11,s12,s13⟩|⟨s1,s11,s12,s13,s14⟩|⟨s1,s11,s12,s13,s14⟩
    ·rcases h.bucket hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
     ·have s2c:c=0:=by have hc0:=h.hc;rw[s2,Int.ediv_self (by have:=h.q.hH;omega)] at hc0;omega
      rcases h.fix with s3|⟨s3,s31,s32⟩
@@ -384,7 +384,7 @@ theorem rE64y61 {P:ℤ} (hp:64≤P):EvenRules53 P ⟨3187124529,2864833791,-3672
     ·linarith only[s11,h.so,lev,hw,s2,h.q.hv.1,h.q.he.2,high.eq,ie,h.b0,s0]
     ·linarith only[ay,un,high.w5,s11,lm,h.pay.pos,h.pay.pole.1,h.so,h.b0,s21,ie,hg,lev,h.q.hi,s12]
     ·linarith only[lev,h.pay.pole.1,h.q.hi,h.b0,lm,s11,h.q.he.2,s21,high.w5,h.pay.pos,ie,un,ay,cm,h.so]
-  ·rcases h.mains60 high with ⟨s1,s11⟩|⟨s1,s11,s12,s13⟩|⟨s1,s11,s12,s13⟩|⟨s1,s11,s12,s13,s14⟩|⟨s1,s11,s12,s13,s14⟩
+  ·rcases h.mains60 high.toHigh53 with ⟨s1,s11⟩|⟨s1,s11,s12,s13⟩|⟨s1,s11,s12,s13⟩|⟨s1,s11,s12,s13,s14⟩|⟨s1,s11,s12,s13,s14⟩
    ·rcases h.bucket hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
     ·have s2c:c=0:=by have hc0:=h.hc;rw[s2,Int.ediv_self (by have:=h.q.hH;omega)] at hc0;omega
      linarith only[h.q.ha,un,yn,cm,h.pay.floor,lev,h.q.hv.2,s2c,s11,high.w5,s0,h.q.he.1,high.w2,h.bi,h.q.hi]

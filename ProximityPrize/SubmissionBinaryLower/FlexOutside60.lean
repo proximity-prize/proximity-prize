@@ -28,7 +28,7 @@ theorem billed60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤(if e=13 then 30 else 30)*(c:ℝ)+19*t:=by
+    ≤(if e=13 then 30 else 28)*(c:ℝ)+19*t:=by
   exact billed63 pos (.inl ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
 end
 end Outside
@@ -58,7 +58,7 @@ theorem unmarked60 [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤(if e=13 then 30 else 30)*(c:ℝ)+19*tord T x:=by
+    ≤(if e=13 then 30 else 28)*(c:ℝ)+19*tord T x:=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -133,7 +133,7 @@ local notation "h₀" => (D.f1.map μ)
 include NL in
 theorem unsite60 (x:Option L) (hx:¬token D x=1)
   (zero:∀y,x=some y→ marksLow D T y=0):
-  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.excess60 x≤(if t.tier.e=13 then 30 else 30)*(c:ℝ)+19*tord (μ T) x:=by
+  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.excess60 x≤(if t.tier.e=13 then 30 else 28)*(c:ℝ)+19*tord (μ T) x:=by
   have tx:token D x=0:=by have:=token_le D x;omega
   let p:=wage t.P t.Q (target D) (marksLow D T)
   have px:p x=fun _=>0:=by

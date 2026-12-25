@@ -6,8 +6,8 @@ noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 theorem scale60 (z η n w H G q p N A r budget:ℝ)
   (zl:13/2≤ z) (zu:z≤46/5) (hl:2≤ η) (nn:70000000≤ n) (wl:0≤ w) (hlH:0≤ H)
-  (hu:H≤4545000) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
-  (al:0≤ A) (au:A≤1477780) (ru:r≤6050)
+  (hu:H≤4553000) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
+  (al:0≤ A) (au:A≤1477620) (ru:r≤6800)
   (ql:0≤ q) (qu:q≤ n*r) (pn:n*A≤ p)
   (ineq:6*(z/n)*(n*H+4*q)+6*(z/n)*η*p-
   3*(z/n)^2*(3*(n*H+4*q)+2*n*G+2*p+n*N+(n-1)*(n*w+2*q))≤ budget):
@@ -100,9 +100,9 @@ theorem excessSum60:
   apply sub_le_sub
   ·exact sub_le_sub le_rfl t.totalRes
   ·exact mul_le_mul_of_nonneg_left t.totalMetricW (by positivity)
-theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1477780)
+theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1477620)
  (cnt:(Fintype.card (↥t.labels):ℝ)*ax≤massK t.W (wage t.P t.Q (target D) (marksLow D T)))
- (width:b+T.natDegree≤6050) (hht:H₀≤4545000)
+ (width:b+T.natDegree≤6800) (hht:H₀≤4553000)
  (bound:(∑x∈places t.W,t.excess60 x)≤budget):
  let w:ℝ:=W₀
  let ht:ℝ:=H₀

@@ -62,8 +62,8 @@ theorem stableE128_0_63:EvenRules53 128 ⟨120618320,10299356,-104591076,5010706
   have hg:=high.hi
   have ie:=high.src
   have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
+  rcases h.mains60 high.toHigh53 with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
   ·linarith only[h.q.hv.1,h.q.hv.2,h.bi,h.so,av,ay,cm,hg,ie,lm,la,high.eq,d0x0]
   ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
    ·rcases step53 w (154) with d2x0|d2x0
@@ -341,14 +341,14 @@ theorem stableE128_1_63:EvenRules53 128 ⟨324969157,162472158,-250649348,711753
   have hg:=high.hi
   have ie:=high.src
   have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
   ·rcases splitGap53 h.q.hp (by decide) (42) with d1x0|d1x0
    ·rcases splitMultiple53 hb0 (by decide) (2) with d2x0|d2x0
     ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d1x0,d2x0]
     ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.bi,un,ut,yn,cm,hg,lm,high.w2,d1x0,d2x0]
    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
+    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,av,ay,lm,high.eq,d0x0,d1x0,d2x0,d3x0]
      ·rcases step53 k (85) with d4x0|d4x0
       ·rcases splitMultiple53 hb0 (by decide) (2) with d5x0|d5x0
@@ -489,7 +489,7 @@ theorem stableE128_2_63:EvenRules53 128 ⟨2278871317,1039323764,-1175189937,543
   have hg:=high.hi
   have ie:=high.src
   have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
   ·rcases splitGap53 h.q.hp (by decide) (42) with d1x0|d1x0
    ·rcases splitMultiple53 hb0 (by decide) (2) with d2x0|d2x0
@@ -501,7 +501,7 @@ theorem stableE128_2_63:EvenRules53 128 ⟨2278871317,1039323764,-1175189937,543
      ·linarith only[h.q.hc,h.q.hi,h.bi,un,ut,ay,lm,high.eq,high.w5,d0x0,d1x0,d2x0,d3x0]
     ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,un,ut,yn,lm,la,high.eq,d0x0,d2x0,d2x1]
     ·rcases step53 r (256) with d3x0|d3x0
-     ·rcases h.mains60 high with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
+     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
       ·linarith only[h.q.hv.1,h.q.hv.2,h.bi,av,yn,ie,lm,la,high.eq,d2x0,d2x1,d3x0,d4x0]
       ·rcases splitGap53 h.q.hp (by decide) (127) with d5x0|d5x0
        ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d2x0,d5x0]

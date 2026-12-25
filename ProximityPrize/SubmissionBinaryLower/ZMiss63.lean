@@ -25,7 +25,7 @@ theorem finish_jet63 [IsAlgClosed F] (price:MassPrice63 F) (η:BF64 →+* F) (M 
   (hit4: ∀ x∈outside,4≤B.rootMultiplicity x)
   (bn:B≠0) (derB:D=B.derivative) (hit3: ∀ x∈triples,16≤ B.rootMultiplicity x)
   (bd:B.natDegree≤ s.card+h)
-  (small:s.card+h ≤370000)
+  (small:s.card+h ≤390000)
   (der:D.derivative=0)
   (id:J=M*D+C μ*B) (zero: ∀ i,i<8→hasseD (2^i) J D=0)
   (hit: ∀ x∈R,M.eval x=0∧B.eval x=0∧D.eval x≠0)

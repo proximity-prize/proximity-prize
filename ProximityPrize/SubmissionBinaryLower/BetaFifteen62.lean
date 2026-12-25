@@ -7,7 +7,7 @@ set_option maxRecDepth 7000
 set_option maxHeartbeats 4300000
 theorem cb12_32_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ+7132034+150354*i+910372*m+1329701*y:=by
+ 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ+7132035+150352*i+910372*m+1329701*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
@@ -18,7 +18,7 @@ theorem cb12_32_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring (liaSteps:=2500)
 theorem cb12_32_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ+3528588+150354*i+910372*m+1329701*y:=by
+ 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ+3528589+150352*i+910372*m+1329701*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
@@ -74,7 +74,7 @@ theorem cb12_32_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cb12_32_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3):
- 818063*(a%2)+(if 1≤a then 72489 else 0)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ+150354*i+910372*m+1329701*y:=by
+ 818064*(a%2)+(if 1≤a then 72489 else 0)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ+150352*i+910372*m+1329701*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
@@ -123,7 +123,7 @@ theorem cb12_32_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cb12_32_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ-3865898+1329701*y:=by
+ 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ-3865897+1329701*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
@@ -134,7 +134,7 @@ theorem cb12_32_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring (liaSteps:=2500)
 theorem cb12_32_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3):
- 818063*(a%2)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ:=by
+ 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+146862*H-146862*a-44824*τ+62497*max 0 (τ-32)+47003*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -215,7 +215,7 @@ theorem cost15 {W A R H Y₀ S U C B n0 n1 v den E i m Yn:ℤ}
  (data:tall.den*den+tall.e*E ≤
  mix15.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B+
  (tall.z*n0+tall.o*n1-tall.v*v)+(tall.i*i+tall.m*m)+1329701*Yn):
- Rate.paid tall 4023772 W n0 n1 v den E i m:=by
+ Rate.paid tall 4033966 W n0 n1 v den E i m:=by
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid
  simp only [mix15,Mix.eval] at data

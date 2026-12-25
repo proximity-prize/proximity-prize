@@ -175,13 +175,20 @@ end Project
 variable {k den mid:ℕ} (p:f.Bands k den mid)
 include a p in
 theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (wide:f.Wider)
-  (bn: ∀z∈S,f.b z≠0) (pick:4*k+p.r.l.natDegree≤1048577+den∧k+p.r.l.natDegree≤354518):False:=by
+  (bn: ∀z∈S,f.b z≠0) (pick:4*k+p.r.l.natDegree≤1048577+den∧k+p.r.l.natDegree≤360758):False:=by
  obtain ⟨l⟩:=a.link
  by_cases flat:(a.p false*a.p true).derivative=0
  ·have fl:=a.flat_of flat
   obtain ⟨b⟩:=l.project
   obtain ⟨w,e⟩:=b.weave
-  have s:=b.sqA (a.psmall fl wide hq hs)
+  have small:=a.psmall fl wide hq hs
+  obtain ⟨bound,denom,_,_⟩:=a.pp_cost p fl hq hs
+  have h:=congrArg natDegree p.r.hl
+  rw[natDegree_mul f.hn (right_ne_zero_of_mul (show f.H*p.r.l≠0 by rw[p.r.hl];exact ndomN)),locator_degree] at h
+  have joint:a.e.natDegree+5*ht a.p+5237777≤3*f.H.natDegree:=by
+   clear * - small bound denom pick h
+   omega
+  have s:=b.sqA small joint
   have wn:=b.nonzero hs e s
   obtain ⟨κ,kd,mh⟩:=locator_operator_coefficient
   obtain ⟨cap,wd⟩:=b.price_end p hq hs bn pick.1 fl e wn s κ kd mh
@@ -196,6 +203,12 @@ theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (wide:f.Wider)
   obtain ⟨m,_,he,_⟩:=a.factored z hz
   have n:=bn z (a.t.sub hz)
   have d:=p.bd z (a.t.sub hz)
+  have an:=f.an z (a.t.sub hz)
+  have ad:=p.ad z (a.t.sub hz)
+  have wd:=p.wd z (a.t.sub hz)
+  have adeg:(denominator (f.a z)).natDegree≤(f.a z).natDegree:=by
+   simpa using (denom_add an (one_ne_zero:(1:K[X])≠0)
+    (one_ne_zero:(1:K[X])≠0) derivative_one).1
   rw[he] at n d
   have hn:=left_ne_zero_of_mul n
   rw[natDegree_mul hn (right_ne_zero_of_mul n),natDegree_mul (left_ne_zero_of_mul hn) a.gn] at d

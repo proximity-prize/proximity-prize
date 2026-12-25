@@ -8,7 +8,7 @@ open B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 def Move48.tail51 (x:ℕ→ℚ) (z ee:ℚ):=0≤ee ∧
- 1000000*x 1+2416768*x 4+1208279*x 5-1107703*x 6-74453*z+33295*ee<287500000000
+ 1000000*x 1+2416768*x 4+1208279*x 5-1107703*x 6-74453*z+33295*ee<288668000000
 structure Move48 (x:ℕ→ℚ) (z ee db dt du ix sl back:ℚ):Prop where
  core:Core48 x z
  tail:Move48.tail51 x z ee

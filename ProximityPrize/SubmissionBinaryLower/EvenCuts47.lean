@@ -60,7 +60,7 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
  V*x 6-A0*(x 4+x 5)+A1*x 5≤D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
   F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost
 abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
- (yDegree x ≤ 31000 ∧ EvenRow47 10012 (-1416) 10486 4703 4108 2665 5297 760 1797 x z
+ (yDegree x ≤ 31000 ∧ EvenRow47 10012 (-1416) 10616 4703 4108 2665 5298 760 1797 x z
     (2986*((2097152+67*yDegree x)/192))) ∨
  (31000 ≤ yDegree x ∧ EvenRow47 10012 (-2040) 11065 4823 4468 7857 5177 359 1075 x z 0)
 theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
@@ -370,8 +370,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤312014000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤314300000+1145*x 6)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
  have disj:=cut_disjunction row

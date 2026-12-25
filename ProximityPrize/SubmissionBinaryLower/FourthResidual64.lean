@@ -10,7 +10,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
     until the vanishing derivative determines what divides the residual. -/
 def ShortCross64 (D:KerD45Data):Prop:=
  1000*(D.W_F-5242874)+1200*(D.n0+D.n1) ≤
-   291000000+1090*D.n3+68*(denominator (D.gj 2)).natDegree
+   291672000+1090*D.n3+68*(denominator (D.gj 2)).natDegree
 
 /-- Cancelling the common factor with the derivative leaves a polynomial
     coprime to its own derivative. A square product then forces that

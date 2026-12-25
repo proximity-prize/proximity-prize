@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.FlexShared60
+import ProximityPrize.SubmissionBinaryLower.ContactDegree65
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -51,7 +51,7 @@ variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem rebate60 (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (rx:(μ r).eval x=0):
-  t.excess60 (some x)≤(if t.tier.e=13 then 21 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 39 else 55)*ordK(x,r):=by
+  t.excess60 (some x)≤(if t.tier.e=13 then 25 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*ordK(x,r):=by
   have off:=t.miss60 sd x rx
   have tx:token D (some x)=0:=by rw[token,off_marks D off]
   let p:=wage t.P t.Q (target D) (marksLow D T)
@@ -79,16 +79,7 @@ theorem rebate60 (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
    have k':=Finset.sum_le_sum (s:=Finset.univ) fun i _=>
      Finset.sum_le_sum (s:=Finset.univ) fun j _=>kl i j
    simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N,mul_assoc] using k'
-  have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
-   (Nat.cast_nonneg _) te ke fee
-  have e:(if t.tier.e=13 then 1/2 else 16)*(c:ℝ)+19*tord (μ T) (some x)+
-    (if t.tier.e=13 then 507/25 else 348/25)*ordK(x,U)-(if t.tier.e=13 then 39 else 55)*ordK(x,r)≤
-    (if t.tier.e=13 then 21 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 39 else 55)*ordK(x,r):=by
-   rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
-   have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
-   have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _
-   have ht:0≤(ordK(x,T):ℝ):=Nat.cast_nonneg _
-   have tz:ordK(x,T)=0:=by
+  have tz:ordK(x,T)=0:=by
     apply rootMultiplicity_eq_zero
     intro tx
     have g:=IsCoprime.map rt μ
@@ -97,8 +88,31 @@ theorem rebate60 (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
     simp only [eval_add,eval_mul,rx,mul_zero,zero_add,eval_one] at f
     rw [show (μ T).eval x=0 from tx, mul_zero] at f
     exact zero_ne_one f
+  by_cases he:t.tier.e=14
+  ·have tz':tord (μ T) (some x)=0:=tz
+   obtain ⟨c',dv,rate⟩:=t.frame.pole65 n he (some x) (ordK(x,r)) (ordK(x,U))
+    (by simpa only[tz',mul_zero,pow_zero,one_mul] using t.raw NL (some x)) p px
+    (t.value60 sd x rx) ke
+   have bound:=rate (smallR aux x dv (by rw[zapply];exact rx))
+   unfold excess60
+   simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
+    Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
+   simp only[metric,px] at bound
+   rw[tz,Nat.cast_zero,mul_zero,add_zero]
+   simp [he] at bound ⊢
+   exact bound
+  rw[ite_eq_right he]
+  have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
+   (Nat.cast_nonneg _) te ke fee
+  have e:(if t.tier.e=13 then 1/2 else 16)*(c:ℝ)+19*tord (μ T) (some x)+
+    (if t.tier.e=13 then 2376/100 else 303/25)*ordK(x,U)-(if t.tier.e=13 then 2649/50 else 45)*ordK(x,r)≤
+    (if t.tier.e=13 then 25 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 2649/50 else 40)*ordK(x,r):=by
+   rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
+   have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
+   have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _
+   have ht:0≤(ordK(x,T):ℝ):=Nat.cast_nonneg _
    rw[tz,Nat.cast_zero]
-   split_ifs <;> linarith only[hc,hu]
+   split_ifs <;> linarith only[hc,hu,Nat.cast_nonneg (α:=ℝ) (ordK(x,r))]
   unfold excess60
   simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
    Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]

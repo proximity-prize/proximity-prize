@@ -482,14 +482,14 @@ theorem natDegree_eq_one_of_contactDeriv_ne_zero
  omega
 def QuadraticCount (quadCap:ℕ):Prop:=
  ∀ (u₀ u₁:Idx→Fld) (F:Poly),Irreducible F→contactDeriv F=0 →
-  F.natDegree=2→F.coeff 1≠0→wdeg wY F≤20692293→wYZ 1 F≤468 →
+  F.natDegree=2→F.coeff 1≠0→wdeg wY F≤20692293→wYZ 1 F≤195 →
   ∀ (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx),
    (∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z)) →
    (∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
    (∀ z∈S,evalContact (evalZContact F z) (P z)=0)→S.card≤quadCap
 def CubicCount (cubicCap:ℕ):Prop:=
  ∀ (u₀ u₁:Idx→Fld) (F:Poly),Irreducible F→contactDeriv F=0 →
-  F.natDegree=3→wdeg wY F≤20692293→wYZ 1 F≤130 →
+  F.natDegree=3→wdeg wY F≤20692293→wYZ 1 F≤195 →
   ∀ (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx),
    (∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z)) →
    (∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
@@ -502,7 +502,7 @@ noncomputable def factorPrice (linearCap1 linearCap2 quadCap cubicCap:ℕ) (F:Po
   else cubicCap
 def PositiveFactorCount (linearCap1 linearCap2 quadCap cubicCap:ℕ):Prop:=
  ∀ (u₀ u₁:Idx→Fld) (Q F:Poly),Q≠0→contactDeriv Q=0 →
-  Q.natDegree≤3→wdeg wY Q≤20692293→wYZ 1 Q≤130 →
+  Q.natDegree≤3→wdeg wY Q≤20692293→wYZ 1 Q≤195 →
   F∣Q→Irreducible F→1≤F.natDegree →
   ∀ (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx),
    (∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z)) →
@@ -542,7 +542,7 @@ theorem positive_s3 {linearCap1 linearCap2 quadCap cubicCap:ℕ}
     simp[factorPrice,d,h1]
     exact_mod_cast hl
    ·simpa [factorPrice,d,h1] using
-     quadraticBound u₀ u₁ F hirr hD d h1 fw fz S P Az hP hmatch onF
+     quadraticBound u₀ u₁ F hirr hD d h1 fw (by omega) S P Az hP hmatch onF
   ·simpa [factorPrice,d] using cubicBound u₀ u₁ F hirr hD d fw (by omega) S P Az hP hmatch onF
  ·have d:=natDegree_eq_one_of_contactDeriv_ne_zero hQ hQdeg hDQ hirr ⟨G,eq⟩ hpos hD
   obtain ⟨H,hH⟩:=sq_dvd_of_contactDeriv_ne_zero hDQ hirr ⟨G,eq⟩ hD

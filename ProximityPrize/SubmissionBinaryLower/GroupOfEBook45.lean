@@ -131,8 +131,8 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
     (524288+zDen) degY c Λ xT V zDen nThree low nOne joint ((14-a)*S+a*S2)+Q*back)
   (nskip:k≠.skip) (hh:H≠16)
   (all: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0 →
-   ValidE50 t' (specE45 k) P Q→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back):
-  Erows45 degR zDen degK degU degY nLow nOne nThree ∨
+   ValidE50 t' (specE45 k) P Q→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back) (a65:ℚ):
+  Erows45 degR zDen degK degU degY nLow nOne nThree a65 ∨
   PERows49 db dt back degR zDen degK degU degY nLow nOne nThree:=by
  have hH:16≤ H:=by
   clear * - range
