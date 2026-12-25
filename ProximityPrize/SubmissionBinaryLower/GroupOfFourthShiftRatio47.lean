@@ -175,7 +175,7 @@ end Project
 variable {k den mid:ℕ} (p:f.Bands k den mid)
 include a p in
 theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (wide:f.Wider)
-  (bn: ∀z∈S,f.b z≠0) (pick:4*k+p.r.l.natDegree≤1048577+den∧k+p.r.l.natDegree≤354518):False:=by
+  (bn: ∀z∈S,f.b z≠0) (pick:4*k+p.r.l.natDegree≤1048577+den∧k+p.r.l.natDegree≤358540):False:=by
  obtain ⟨l⟩:=a.link
  by_cases flat:(a.p false*a.p true).derivative=0
  ·have fl:=a.flat_of flat

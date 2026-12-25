@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.SharpF32r44
+import ProximityPrize.SubmissionBinaryLower.SharpF32r46
 import ProximityPrize.SubmissionBinaryLower.PointF3263
 import ProximityPrize.SubmissionBinaryLower.PriceSiteExtra61
 import ProximityPrize.SubmissionBinaryLower.PriceSiteF32y60
@@ -9,7 +11,7 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 7200
 theorem activeF32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<277380000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
+ (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<277833000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
  (w:Witness53 .f 32 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
@@ -41,9 +43,13 @@ theorem activeF32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   ·intro db0 dt0 du0 ix0
    rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
    ·rw[max_eq_left cut] at fee
-    linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.bn,b.dn,b.tn,b.un,b.ixn,b.r6,mn,band.cap,band.cc,band.xx,p2,q0,new0,fee]
+    have row65:=prices ⟨100000060,100000060,-97777867,25999357,53848218,-34556887,-8703086,4,16877386,-398633,1451723,1200000090,-37975566,10,2461674,0,937632⟩ ⟨by decide,by decide,by decide,by rw[if_neg (by decide)];exact sharpF32r44⟩
+    norm_num[Line53.total,Line53.offset] at row65
+    linarith only[b.n0,b.p11,row65,q0,b.n1,b.p9,b.n3,b.p17,mn,b.dn,dt0,b.p15,b.p10,band.cc,b.bn,band.xx,b.p8,b.un,b.s,crs3,fee]
    ·rw[max_eq_right cut] at fee
-    linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,b.bn,b.dn,b.tn,b.un,mn,band.cap,band.cc,band.xx,p2,q0,new0,fee,cut]
+    have row65:=prices ⟨100000060,100000060,-97777867,25999357,53848218,-34556887,-8703086,4,16877386,-398633,1451723,1200000090,-37975566,10,2461674,0,937632⟩ ⟨by decide,by decide,by decide,by rw[if_neg (by decide)];exact sharpF32r46⟩
+    norm_num[Line53.total,Line53.offset] at row65
+    linarith only[new0,b.s,fee,b.p15,b.dn,b.bn,b.n0,q0,crs3,b.p10,dt0,b.p8,row65,b.n1,b.un,band.xx,b.p11,cut,mn,band.cc,b.p9]
   intro j l g jn jt jo ln lm gn gm failure
   refine ⟨?_,?_,?_⟩
   ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut

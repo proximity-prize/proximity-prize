@@ -22,10 +22,10 @@ theorem gapLoss63_or (D:KerD45Data) :
  omega
 
 theorem gapSignal63 (D:KerD45Data) (A F:Finset I)
-  (many:1477780≤A.card)
+  (many:1477700≤A.card)
   (gap:G_val D.W_F D.k A<72501)
   (covers:∀i∈A,D.k i≠0→i∈F):
-  1477780≤(F \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D:=by
+  1477700≤(F \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D:=by
  classical
  let Z₀:=Finset.univ.filter fun i=>D.k i=0
  let A₀:=A.filter fun i=>D.k i=0
@@ -61,7 +61,7 @@ theorem gapSignal63 (D:KerD45Data) (A F:Finset I)
   exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨covers i hi h,fun g=>h (Finset.mem_filter.mp g).2⟩)
  have n:=many.trans ((Finset.card_le_card whole).trans (Finset.card_union_le _ _))
  change (D.W_F:ℤ)-((1048574:ℕ):ℤ)-((A₁.card+3*A₂.card+5*A₃.card:ℕ):ℤ)+(A₀.card:ℤ)<72501 at gap
- change 1477780≤(F\Z₀).card + min D.n0 ((311780 + 2*D.n3 - (D.W_F+1-5*1048575))/4)
+ change 1477700≤(F\Z₀).card + min D.n0 ((311780 + 2*D.n3 - (D.W_F+1-5*1048575))/4)
  have hw:D.W_F+1≥5*1048575:=D.hWF_lo
  omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

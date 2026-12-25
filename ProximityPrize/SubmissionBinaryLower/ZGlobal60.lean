@@ -144,7 +144,7 @@ theorem jet60 [IsAlgClosed F] (price:MassPrice63 F)
     ∀ x∈s,x∉R→4≤(H*z43_poly s).rootMultiplicity x)
   (split:M=linear η low6+(linear η high6)^(2^8))
   (deg:M.natDegree=2097152) (small:s.card+h≤370000)
-  (room:5*t+16*s₀.card+33*s.card+16*h<2*M.natDegree+156*v)
+  (room:23*t+80*s₀.card+167*s.card+80*h<10*M.natDegree+780*v)
   (exc:Finset F) (eCount:exc.card=ex)
   (two:2*s.card+2*ex+16*v+4*off≤2*(s.filter fun x=>H.rootMultiplicity x=0).card+h)
   (strong:hasseD 2 (M*(H*z43_poly s)).derivative (H*z43_poly s).derivative=0→
@@ -500,7 +500,7 @@ theorem z45_global (price:MassPrice63 L) {D:KerD45Data} (S:KerD45Syzygy D)
    ((D.gj 2).map ι).eval x=0∧((D.gj 0).map ι).eval x=0)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤ h+2097176)
   (low:D.n1+h≤370000)
-  (room:5*(D.W_F-5242874)+16*D.n0+33*D.n1+16*h<2*2097152+156*D.n3)
+  (room:23*(D.W_F-5242874)+80*D.n0+167*D.n1+80*h<10*2097152+780*D.n3)
   (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+128*D.n3):
   2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤h ∨ (D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤512+h ∧ 2*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1024+h ∧ 3*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1536+h) ∨
    93*D.n1+32*(2*nativeExceptional D+16*D.n3+4*outside.card)≤35*h:=by

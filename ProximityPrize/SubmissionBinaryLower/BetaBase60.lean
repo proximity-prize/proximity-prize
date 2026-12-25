@@ -619,7 +619,7 @@ theorem betaPlaceSet_sums {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
   (∑ x∈s,leadingOrder D x)=((D.gj 2).natDegree:ℤ) ∧
   (∑ x∈s,ROrder data x)=spatialDegree data.R ∧
   (∑ x∈s,tauOrder data x)=262144+(data.e.natDegree:ℤ) ∧
-  (∑ x∈s,sourceOrder data x)≤(data.source.natDegree:ℤ) ∧
+  (∑ x∈s,sourceOrder data x)=(data.source.natDegree:ℤ) ∧
   (∑ x∈s,leadingOrder D x % 2)=((denominator (D.gj 2)).natDegree:ℤ):=by
  intro s
  have hlead_sub:((D.gj 2).map jK).roots.toFinset ⊆ s:=by
@@ -657,8 +657,12 @@ theorem betaPlaceSet_sums {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
    omega
   rw[← hsub,tau_exact_degree data]
   exact_mod_cast data.degree_d
- have hsum_y:(∑ x∈s,sourceOrder data x)≤(data.source.natDegree:ℤ):=by
-  have h:=sum_multiplicities_le_degree (data.source.map jK) s
+ have hsum_y:(∑ x∈s,sourceOrder data x)=(data.source.natDegree:ℤ):=by
+  have sub:((data.source.map jK).roots.toFinset)⊆s:=by
+   intro x hx
+   simp only[s,betaPlaceSet,Finset.mem_union]
+   exact Or.inl (Or.inl (Or.inr (Or.inl hx)))
+  have h:=sum_multiplicities_eq_degree (data.source.map jK) s sub
   rw[natDegree_map_eq_of_injective (jK).injective] at h
   simp only[sourceOrder,← Nat.cast_sum]
   exact_mod_cast h

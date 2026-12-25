@@ -43,16 +43,16 @@ theorem tagInj60 (inj:Set.InjOn P U):Set.InjOn τ U:=
  fun _ hu _ hv e=>inj hu hv (IsFractionRing.injective K[X] RatK e)
 theorem oneGraph60 (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1281)):
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1361)):
  Graph47 D U P (fun _=>1) 1 1 1 1 0 (loss44 D ℓ 1):=by
- rw[loss44,unitLoss60,add_zero,add_comm 1281]
+ rw[loss44,unitLoss60,add_zero,add_comm 1361]
  exact Graph47.scalar inj deg graph fits
 include N NL in
 theorem recover60
  (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1281))
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1361))
  (many:59000000000≤U.card)
  (ok:Ready44 s 1 1 1 0 0 ℓ):
  ∃ V:Finset RatK,V⊆U.image τ∧73000000≤ V.card ∧
@@ -68,7 +68,7 @@ theorem recover60
     ((tagInj60 inj).mono (show (↑W:Set K)⊆↑U from sw))
  obtain ⟨e₀,e₁,dl,_⟩:=debt_ok44 a ok hw
  have tax:=tax44 a ok tr hw band de c₀ c₁
- have time:7377820+2*chosenE D+(debt44 D ℓ 1 1 1+width)≤Z₀+161000:=by
+ have time:7370300+2*chosenE D+(debt44 D ℓ 1 1 1+width)≤Z₀+161000:=by
   have tm:=ok.time
   clear * - tm tr e₀ hw band
   unfold debt44

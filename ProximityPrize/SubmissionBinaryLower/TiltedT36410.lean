@@ -45,6 +45,7 @@ theorem rankFee_eq (d knee k:ℕ):
  simp only[rankFee,rankKerDFast_eq]
 def fit (hit:Bool) (a:ℕ):=if hit then a else 0
 def Shape (d2 dg d1 ds mode:ℕ):Prop:=
+ (d2=10∧dg=6∧d1=9∧ds=12∧mode=0) ∨
  (d2=6∧dg=6∧d1=7∧ds=8∧mode=0) ∨
  (d2=8∧dg=4∧d1=10∧ds=11∧mode=0) ∨
  (d2=8∧dg=8∧d1=9∧ds=10∧mode=1) ∨
@@ -75,7 +76,7 @@ def rfOrder (p:Plan) (k r:ℕ):ℕ:=
 private theorem shape_bounds (p:Plan) (shape:Shape p.d2 p.dg p.d1 p.ds p.mode):
   (0<p.dg∧p.dg≤10∧2*(p.dg/2)=p.dg) ∧
   (0<p.ds∧p.ds≤13)∧p.mode≠3∧p.dg≤p.d2∧p.dg≤p.d1:=by
- rcases shape with ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ <;>
+ rcases shape with ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ | ⟨h2,hg,h1,hs,hm⟩ <;>
   rw[h2,hg,h1,hs,hm]<;>decide
 private theorem rfOrder_eq (p:Plan) (shape:Shape p.d2 p.dg p.d1 p.ds p.mode) (k r:ℕ):
   rfOrder p k r=t3Vrf0Ord p.mode p.dg p.ds k r:=by
@@ -475,19 +476,19 @@ theorem labels_of_cover {d2 dg d1 ds mode:ℕ} {l u:ℚ} (cover:Covers d2 dg d1 
   many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def plan0_0:Plan:=⟨(8388598/1048575),(136105007/16777200),2,5,6,6,7,8,0,123995341,8506563,857554761,10000000000,45098571428800,(1035581333723/143873814571253760),⟨908482143,153125000,295982143,0,771093750,1791940529,0,17857143⟩⟩
+def plan0_0:Plan:=⟨(8388598/1048575),(136105007/16777200),2,5,6,6,7,8,0,123987821,8506563,857394920,100000000000,450985714286400,(1035559593403/143846997701427200),⟨9084821429,1531250000,2959821429,0,7710937500,17897536000,0,178571429⟩⟩
 theorem plan0_0_valid:Valid plan0_0:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan0_0_cover:Covers 6 6 7 8 0 (8388598/1048575) (136105007/16777200):=
   cover_leaf plan0_0 plan0_0_valid (by unfold Priced;decide +kernel)
-def plan0_1A:Plan:=⟨(136105007/16777200),(274097453/33554400),2,9,6,6,7,8,0,147521855,8565546,740437769,100000000000,616128571424000,(1507784797967/124224843850711040),⟨2142857143,0,2142857143,0,4432787698,4432787698,0,267857143⟩⟩
+def plan0_1A:Plan:=⟨(136105007/16777200),(274097453/33554400),2,9,6,6,7,8,0,147513055,8565546,740299757,100000000000,616128571424000,(1507748854367/124201689279365120),⟨2142857143,0,2142857143,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_1A_valid:Valid plan0_1A:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan0_1A_cover:Covers 6 6 7 8 0 (136105007/16777200) (274097453/33554400):=
   cover_leaf plan0_1A plan0_1A_valid (by unfold Priced;decide +kernel)
-def plan0_1B:Plan:=⟨(274097453/33554400),(22998741/2796200),2,9,6,6,7,8,0,147403891,8624528,740437769,100000000000,616128571424000,(1507302974009/124224843850711040),⟨2142857143,0,2142857143,0,4432787698,4432787698,0,267857143⟩⟩
+def plan0_1B:Plan:=⟨(274097453/33554400),(22998741/2796200),2,9,6,6,7,8,0,147395091,8624528,740299757,100000000000,616128571424000,(1507267030409/124201689279365120),⟨2142857143,0,2142857143,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_1B_valid:Valid plan0_1B:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -495,13 +496,13 @@ theorem plan0_1B_cover:Covers 6 6 7 8 0 (274097453/33554400) (22998741/2796200):
   cover_leaf plan0_1B plan0_1B_valid (by unfold Priced;decide +kernel)
 theorem plan0_1_cover:Covers 6 6 7 8 0 (136105007/16777200) (22998741/2796200):=
   join plan0_1A_cover plan0_1B_cover
-def plan0_2_L:Plan:=⟨(22998741/2796200),(25261121/3050400),2,9,6,6,7,8,0,147285925,8683511,738197407,10000000000,61612857254400,(753410570941/61924486739394560),⟨214285714,0,214285714,0,443278770,443278770,0,26785714⟩⟩
+def plan0_2_L:Plan:=⟨(22998741/2796200),(25261121/3050400),2,9,6,6,7,8,0,147277125,8683511,738059813,100000000000,616128571424000,(753392599141/61912944518103040),⟨2142857143,0,2142857143,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_2_L_valid:Valid plan0_2_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan0_2_L_cover:Covers 6 6 7 8 0 (22998741/2796200) (25261121/3050400):=
   cover_leaf plan0_2_L plan0_2_L_valid (by unfold Priced;decide +kernel)
-def plan0_2_R:Plan:=⟨(25261121/3050400),(27975977/3355440),2,9,6,6,7,8,0,147167961,8742493,738197407,10000000000,61612857254400,(376584829481/30962243369697280),⟨214285714,0,214285714,0,443278770,443278770,0,26785714⟩⟩
+def plan0_2_R:Plan:=⟨(25261121/3050400),(27975977/3355440),2,9,6,6,7,8,0,147159161,8742493,738059813,100000000000,616128571424000,(376575843581/30956472259051520),⟨2142857143,0,2142857143,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_2_R_valid:Valid plan0_2_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -509,13 +510,13 @@ theorem plan0_2_R_cover:Covers 6 6 7 8 0 (25261121/3050400) (27975977/3355440):=
   cover_leaf plan0_2_R plan0_2_R_valid (by unfold Priced;decide +kernel)
 theorem plan0_2_cover:Covers 6 6 7 8 0 (22998741/2796200) (27975977/3355440):=
   join plan0_2_L_cover plan0_2_R_cover
-def plan0_3L:Plan:=⟨(27975977/3355440),(93882403/11184800),2,9,6,6,7,8,0,147049995,8801476,738197407,10000000000,61612857254400,(1505857485797/123848973478789120),⟨214285714,0,214285714,0,443278770,443278770,0,26785714⟩⟩
+def plan0_3L:Plan:=⟨(27975977/3355440),(93882403/11184800),2,9,6,6,7,8,0,147041195,8801476,738059813,100000000000,616128571424000,(1505821542197/123825889036206080),⟨2142857143,0,2142857143,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_3L_valid:Valid plan0_3L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan0_3L_cover:Covers 6 6 7 8 0 (27975977/3355440) (93882403/11184800):=
   cover_leaf plan0_3L plan0_3L_valid (by unfold Priced;decide +kernel)
-def plan0_3R:Plan:=⟨(93882403/11184800),(35441831/4194300),2,9,6,6,7,8,0,146932031,8860458,738197407,10000000000,61612857254400,(1505375661839/123848973478789120),⟨214285714,0,214285714,0,443278770,443278770,0,26785714⟩⟩
+def plan0_3R:Plan:=⟨(93882403/11184800),(35441831/4194300),2,9,6,6,7,8,0,146923231,8860458,738059813,100000000000,616128571424000,(1505339718239/123825889036206080),⟨2142857143,0,2142857143,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_3R_valid:Valid plan0_3R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -523,13 +524,13 @@ theorem plan0_3R_cover:Covers 6 6 7 8 0 (93882403/11184800) (35441831/4194300):=
   cover_leaf plan0_3R plan0_3R_valid (by unfold Priced;decide +kernel)
 theorem plan0_3_cover:Covers 6 6 7 8 0 (27975977/3355440) (35441831/4194300):=
   join plan0_3L_cover plan0_3R_cover
-def plan0_4L:Plan:=⟨(35441831/4194300),(285422087/33554400),2,9,6,6,7,8,0,146814065,8919441,735970561,10000000000,61612857369600,(94055864357/7717210669711360),⟨0,0,0,0,228993056,443278770,0,26785714⟩⟩
+def plan0_4L:Plan:=⟨(35441831/4194300),(285422087/33554400),2,9,6,6,7,8,0,146805265,8919441,735833383,100000000000,616128571424000,(47026808941/3857886127063040),⟨0,0,0,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_4L_valid:Valid plan0_4L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan0_4L_cover:Covers 6 6 7 8 0 (35441831/4194300) (285422087/33554400):=
   cover_leaf plan0_4L plan0_4L_valid (by unfold Priced;decide +kernel)
-def plan0_4R:Plan:=⟨(285422087/33554400),(47884921/5592400),2,9,6,6,7,8,0,146696101,8978423,735970561,10000000000,61612857369600,(30046676033611/2469507414307635200),⟨0,0,0,0,228993056,443278770,0,26785714⟩⟩
+def plan0_4R:Plan:=⟨(285422087/33554400),(47884921/5592400),2,9,6,6,7,8,0,146687301,8978423,735833383,100000000000,616128571424000,(30045967800811/2469047121320345600),⟨0,0,0,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_4R_valid:Valid plan0_4R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -537,13 +538,13 @@ theorem plan0_4R_cover:Covers 6 6 7 8 0 (285422087/33554400) (47884921/5592400):
   cover_leaf plan0_4R plan0_4R_valid (by unfold Priced;decide +kernel)
 theorem plan0_4_cover:Covers 6 6 7 8 0 (35441831/4194300) (47884921/5592400):=
   join plan0_4L_cover plan0_4R_cover
-def plan0_5L:Plan:=⟨(47884921/5592400),(57839393/6710880),2,9,6,6,7,8,0,146578135,9037406,735970561,10000000000,61612857369600,(6007436402393/493901482861527040),⟨0,0,0,0,228993056,443278770,0,26785714⟩⟩
+def plan0_5L:Plan:=⟨(47884921/5592400),(57839393/6710880),2,9,6,6,7,8,0,146569335,9037406,735833383,100000000000,616128571424000,(6007294755833/493809424264069120),⟨0,0,0,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_5L_valid:Valid plan0_5L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan0_5L_cover:Covers 6 6 7 8 0 (47884921/5592400) (57839393/6710880):=
   cover_leaf plan0_5L plan0_5L_valid (by unfold Priced;decide +kernel)
-def plan0_5R:Plan:=⟨(57839393/6710880),(72771101/8388600),2,9,6,6,7,8,0,146460171,9096388,735970561,10000000000,61612857369600,(30027688151281/2469507414307635200),⟨0,0,0,0,228993056,443278770,0,26785714⟩⟩
+def plan0_5R:Plan:=⟨(57839393/6710880),(72771101/8388600),2,9,6,6,7,8,0,146451371,9096388,735833383,100000000000,616128571424000,(30026979918481/2469047121320345600),⟨0,0,0,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_5R_valid:Valid plan0_5R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -551,13 +552,13 @@ theorem plan0_5R_cover:Covers 6 6 7 8 0 (57839393/6710880) (72771101/8388600):=
   cover_leaf plan0_5R plan0_5R_valid (by unfold Priced;decide +kernel)
 theorem plan0_5_cover:Covers 6 6 7 8 0 (47884921/5592400) (72771101/8388600):=
   join plan0_5L_cover plan0_5R_cover
-def plan0_6L:Plan:=⟨(72771101/8388600),(97657281/11184800),2,9,6,6,7,8,0,146342205,9155371,735970561,10000000000,61612857369600,(6003638825927/493901482861527040),⟨0,0,0,0,228993056,443278770,0,26785714⟩⟩
+def plan0_6L:Plan:=⟨(72771101/8388600),(97657281/11184800),2,9,6,6,7,8,0,146333405,9155371,735833383,100000000000,616128571424000,(6003497179367/493809424264069120),⟨0,0,0,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_6L_valid:Valid plan0_6L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan0_6L_cover:Covers 6 6 7 8 0 (72771101/8388600) (97657281/11184800):=
   cover_leaf plan0_6L plan0_6L_valid (by unfold Priced;decide +kernel)
-def plan0_6R:Plan:=⟨(97657281/11184800),(147429641/16777200),2,9,6,6,7,8,0,146224241,9214353,733757110,10000000000,61612857369600,(30008700268951/2462080305201152000),⟨0,0,0,0,228993056,443278770,0,26785714⟩⟩
+def plan0_6R:Plan:=⟨(97657281/11184800),(147429641/16777200),2,9,6,6,7,8,0,146215441,9214353,733620344,100000000000,616128571424000,(30007992036151/2461621394656460800),⟨0,0,0,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_6R_valid:Valid plan0_6R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -565,13 +566,13 @@ theorem plan0_6R_cover:Covers 6 6 7 8 0 (97657281/11184800) (147429641/16777200)
   cover_leaf plan0_6R plan0_6R_valid (by unfold Priced;decide +kernel)
 theorem plan0_6_cover:Covers 6 6 7 8 0 (72771101/8388600) (147429641/16777200):=
   join plan0_6L_cover plan0_6R_cover
-def plan0_7L:Plan:=⟨(147429641/16777200),(296746721/33554400),2,9,6,6,7,8,0,146106275,9273336,733757110,10000000000,61612857369600,(5999841249461/492416061040230400),⟨0,0,0,0,228993056,443278770,0,26785714⟩⟩
+def plan0_7L:Plan:=⟨(147429641/16777200),(296746721/33554400),2,9,6,6,7,8,0,146097475,9273336,733620344,100000000000,616128571424000,(5999699602901/492324278931292160),⟨0,0,0,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_7L_valid:Valid plan0_7L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan0_7L_cover:Covers 6 6 7 8 0 (147429641/16777200) (296746721/33554400):=
   cover_leaf plan0_7L plan0_7L_valid (by unfold Priced;decide +kernel)
-def plan0_7R:Plan:=⟨(296746721/33554400),(89/10),2,9,6,6,7,8,0,145988311,9332318,733757110,10000000000,61612857369600,(29989712386621/2462080305201152000),⟨0,0,0,0,228993056,443278770,0,26785714⟩⟩
+def plan0_7R:Plan:=⟨(296746721/33554400),(89/10),2,9,6,6,7,8,0,145979511,9332318,733620344,100000000000,616128571424000,(29989004153821/2461621394656460800),⟨0,0,0,0,2289930556,4432787698,0,267857143⟩⟩
 theorem plan0_7R_valid:Valid plan0_7R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -580,25 +581,41 @@ theorem plan0_7R_cover:Covers 6 6 7 8 0 (296746721/33554400) (89/10):=
 theorem plan0_7_cover:Covers 6 6 7 8 0 (147429641/16777200) (89/10):=
   join plan0_7L_cover plan0_7R_cover
 theorem cover0:Covers 6 6 7 8 0 (8388598/1048575) (89/10):=(join (join (join plan0_0_cover plan0_1_cover) (join plan0_2_cover plan0_3_cover)) (join (join plan0_4_cover plan0_5_cover) (join plan0_6_cover plan0_7_cover)))
-def plan1_0:Plan:=⟨(11534323/1048575),(31107721/2796200),2,5,8,4,10,11,0,117677675,11665396,822847578,10000000000,46480333358400,(90169061827/12325974599270400),⟨426250000,0,71041667,0,2427291667,2427291667,0,6458333⟩⟩
-theorem plan1_0_valid:Valid plan1_0:=by
+def plan1_0X:Plan:=⟨(11534323/1048575),(185597747/16777200),2,5,8,4,10,11,0,117801227,11599860,822694206,100000000000,464803333364800,(631384297453/86265739975065600),⟨4262500000,0,710416667,0,23562500000,24272916667,0,64583333⟩⟩
+theorem plan1_0X_valid:Valid plan1_0X:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan1_0X_cover:Covers 8 4 10 11 0 (11534323/1048575) (185597747/16777200):=
+  cover_leaf plan1_0X plan1_0X_valid (by unfold Priced;decide +kernel)
+def plan1_0YX:Plan:=⟨(185597747/16777200),(372244073/33554400),2,5,8,4,10,11,0,117735691,11632628,822694206,100000000000,464803333364800,(631277752301/86265739975065600),⟨4262500000,0,710416667,0,23562500000,24272916667,0,64583333⟩⟩
+theorem plan1_0YX_valid:Valid plan1_0YX:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan1_0YX_cover:Covers 8 4 10 11 0 (185597747/16777200) (372244073/33554400):=
+  cover_leaf plan1_0YX plan1_0YX_valid (by unfold Priced;decide +kernel)
+def plan1_0YY:Plan:=⟨(372244073/33554400),(31107721/2796200),2,11,8,4,10,11,0,153134955,11665396,669214552,100000000000,732603333688000,(17467461608229/1122755708924723200),⟨12512500000,0,2085416667,0,1817307692,3902724359,0,189583333⟩⟩
+theorem plan1_0YY_valid:Valid plan1_0YY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan1_0YY_cover:Covers 8 4 10 11 0 (372244073/33554400) (31107721/2796200):=
+  cover_leaf plan1_0YY plan1_0YY_valid (by unfold Priced;decide +kernel)
+theorem plan1_0Y_cover:Covers 8 4 10 11 0 (185597747/16777200) (31107721/2796200):=
+  join plan1_0YX_cover plan1_0YY_cover
 theorem plan1_0_cover:Covers 8 4 10 11 0 (11534323/1048575) (31107721/2796200):=
-  cover_leaf plan1_0 plan1_0_valid (by unfold Priced;decide +kernel)
-def plan1_1a:Plan:=⟨(31107721/2796200),(37538981/3355440),2,9,8,4,10,11,0,141191083,11730932,714419392,10000000000,63693666664000,(294183472747/23971936908345344),⟨976250000,0,162708333,0,580450269,580450269,0,14791667⟩⟩
+  join plan1_0X_cover plan1_0Y_cover
+def plan1_1a:Plan:=⟨(31107721/2796200),(37538981/3355440),2,9,8,4,10,11,0,141182283,11730932,714286230,100000000000,636936666664000,(294176892811/23967468733071360),⟨9762500000,0,1627083333,0,4177419355,5804502688,0,147916667⟩⟩
 theorem plan1_1a_valid:Valid plan1_1a:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_1a_cover:Covers 8 4 10 11 0 (31107721/2796200) (37538981/3355440):=
   cover_leaf plan1_1a plan1_1a_valid (by unfold Priced;decide +kernel)
-def plan1_1bA:Plan:=⟨(37538981/3355440),(125479463/11184800),2,8,8,4,10,11,0,135214427,11763700,738197407,100000000000,591503333419200,(105012201417/9675701053030400),⟨8387500000,0,1397916667,0,6904861111,6904861111,0,127083333⟩⟩
+def plan1_1bA:Plan:=⟨(37538981/3355440),(125479463/11184800),2,8,8,4,10,11,0,135205947,11763700,738059813,100000000000,591503333592000,(105009943617/9673897580953600),⟨8387500000,0,1397916667,0,5506944444,6904861111,0,127083333⟩⟩
 theorem plan1_1bA_valid:Valid plan1_1bA:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_1bA_cover:Covers 8 4 10 11 0 (37538981/3355440) (125479463/11184800):=
   cover_leaf plan1_1bA plan1_1bA_valid (by unfold Priced;decide +kernel)
-def plan1_1bB:Plan:=⟨(125479463/11184800),(47185871/4194300),2,8,8,4,10,11,0,135148891,11796468,738197407,100000000000,591503333419200,(104994752457/9675701053030400),⟨8387500000,0,1397916667,0,6904861111,6904861111,0,127083333⟩⟩
+def plan1_1bB:Plan:=⟨(125479463/11184800),(47185871/4194300),2,8,8,4,10,11,0,135140411,11796468,738059813,100000000000,591503333592000,(104992494657/9673897580953600),⟨8387500000,0,1397916667,0,5506944444,6904861111,0,127083333⟩⟩
 theorem plan1_1bB_valid:Valid plan1_1bB:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -606,13 +623,13 @@ theorem plan1_1bB_cover:Covers 8 4 10 11 0 (125479463/11184800) (47185871/419430
   cover_leaf plan1_1bB plan1_1bB_valid (by unfold Priced;decide +kernel)
 theorem plan1_1b_cover:Covers 8 4 10 11 0 (37538981/3355440) (47185871/4194300):=
   join plan1_1bA_cover plan1_1bB_cover
-def plan1_2L:Plan:=⟨(47185871/4194300),(378535547/33554400),2,9,8,4,10,11,0,140994475,11829236,712333490,10000000000,63693666664000,(7350911625331/597548641288192000),⟨976250000,0,162708333,0,580450269,580450269,0,14791667⟩⟩
+def plan1_2L:Plan:=⟨(47185871/4194300),(378535547/33554400),2,9,8,4,10,11,0,140985675,11829236,712200717,100000000000,636936666664000,(7350747126931/597437263223193600),⟨9762500000,0,1627083333,0,4177419355,5804502688,0,147916667⟩⟩
 theorem plan1_2L_valid:Valid plan1_2L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_2L_cover:Covers 8 4 10 11 0 (47185871/4194300) (378535547/33554400):=
   cover_leaf plan1_2L plan1_2L_valid (by unfold Priced;decide +kernel)
-def plan1_2R:Plan:=⟨(378535547/33554400),(63264021/5592400),2,9,8,4,10,11,0,140928939,11862004,712333490,10000000000,63693666664000,(7349686560883/597548641288192000),⟨976250000,0,162708333,0,580450269,580450269,0,14791667⟩⟩
+def plan1_2R:Plan:=⟨(378535547/33554400),(63264021/5592400),2,9,8,4,10,11,0,140920139,11862004,712200717,100000000000,636936666664000,(7349522062483/597437263223193600),⟨9762500000,0,1627083333,0,4177419355,5804502688,0,147916667⟩⟩
 theorem plan1_2R_valid:Valid plan1_2R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -620,27 +637,35 @@ theorem plan1_2R_cover:Covers 8 4 10 11 0 (378535547/33554400) (63264021/5592400
   cover_leaf plan1_2R plan1_2R_valid (by unfold Priced;decide +kernel)
 theorem plan1_2_cover:Covers 8 4 10 11 0 (47185871/4194300) (63264021/5592400):=
   join plan1_2L_cover plan1_2R_cover
-def plan1_3L:Plan:=⟨(63264021/5592400),(76126541/6710880),2,9,8,4,10,11,0,140863401,11894773,712333490,10000000000,63693666664000,(7348461459049/597548641288192000),⟨976250000,0,162708333,0,580450269,580450269,0,14791667⟩⟩
+def plan1_3L:Plan:=⟨(63264021/5592400),(76126541/6710880),2,11,8,4,10,11,0,152676201,11894773,669214552,100000000000,732603333688000,(1393969224369/89820456713977856),⟨12512500000,0,2085416667,0,1817307692,3902724359,0,189583333⟩⟩
 theorem plan1_3L_valid:Valid plan1_3L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_3L_cover:Covers 8 4 10 11 0 (63264021/5592400) (76126541/6710880):=
   cover_leaf plan1_3L plan1_3L_valid (by unfold Priced;decide +kernel)
-def plan1_3R:Plan:=⟨(76126541/6710880),(95420321/8388600),2,11,8,4,10,11,0,152620105,11927541,667508009,100000000000,732603333438400,(6968862730917/447957041948917760),⟨12512500000,0,2085416667,0,3902724359,3902724359,0,189583333⟩⟩
-theorem plan1_3R_valid:Valid plan1_3R:=by
+def plan1_3RX:Plan:=⟨(76126541/6710880),(254104663/22369600),2,11,8,4,10,11,0,152643433,11911157,667383591,100000000000,732603333688000,(2323090560807/149291182147502080),⟨12512500000,0,2085416667,0,1817307692,3902724359,0,189583333⟩⟩
+theorem plan1_3RX_valid:Valid plan1_3RX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan1_3RX_cover:Covers 8 4 10 11 0 (76126541/6710880) (254104663/22369600):=
+  cover_leaf plan1_3RX plan1_3RX_valid (by unfold Priced;decide +kernel)
+def plan1_3RY:Plan:=⟨(254104663/22369600),(95420321/8388600),2,11,8,4,10,11,0,152610665,11927541,667383591,100000000000,732603333688000,(331842725857/21327311735357440),⟨12512500000,0,2085416667,0,1817307692,3902724359,0,189583333⟩⟩
+theorem plan1_3RY_valid:Valid plan1_3RY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan1_3RY_cover:Covers 8 4 10 11 0 (254104663/22369600) (95420321/8388600):=
+  cover_leaf plan1_3RY plan1_3RY_valid (by unfold Priced;decide +kernel)
 theorem plan1_3R_cover:Covers 8 4 10 11 0 (76126541/6710880) (95420321/8388600):=
-  cover_leaf plan1_3R plan1_3R_valid (by unfold Priced;decide +kernel)
+  join plan1_3RX_cover plan1_3RY_cover
 theorem plan1_3_cover:Covers 8 4 10 11 0 (63264021/5592400) (95420321/8388600):=
   join plan1_3L_cover plan1_3R_cover
-def plan1_4L_part1:Plan:=⟨(95420321/8388600),(764411147/67108800),2,9,8,4,10,11,0,140765097,11943925,712333490,10000000000,63693666664000,(7346623862377/597548641288192000),⟨976250000,0,162708333,0,580450269,580450269,0,14791667⟩⟩
+def plan1_4L_part1:Plan:=⟨(95420321/8388600),(764411147/67108800),2,9,8,4,10,11,0,140756297,11943925,712200717,100000000000,636936666664000,(7346459363977/597437263223193600),⟨9762500000,0,1627083333,0,4177419355,5804502688,0,147916667⟩⟩
 theorem plan1_4L_part1_valid:Valid plan1_4L_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_4L_part1_cover:Covers 8 4 10 11 0 (95420321/8388600) (764411147/67108800):=
   cover_leaf plan1_4L_part1 plan1_4L_part1_valid (by unfold Priced;decide +kernel)
-def plan1_4L_part2:Plan:=⟨(764411147/67108800),(127576621/11184800),2,9,8,4,10,11,0,140732329,11960309,712333490,10000000000,63693666664000,(7346011330153/597548641288192000),⟨976250000,0,162708333,0,580450269,580450269,0,14791667⟩⟩
+def plan1_4L_part2:Plan:=⟨(764411147/67108800),(127576621/11184800),2,13,8,4,10,11,0,164366729,11960309,629493319,100000000000,835620555556800,(45641740101/2357398523084800),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_4L_part2_valid:Valid plan1_4L_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -648,13 +673,13 @@ theorem plan1_4L_part2_cover:Covers 8 4 10 11 0 (764411147/67108800) (127576621/
   cover_leaf plan1_4L_part2 plan1_4L_part2_valid (by unfold Priced;decide +kernel)
 theorem plan1_4L_cover:Covers 8 4 10 11 0 (95420321/8388600) (127576621/11184800):=
   (join plan1_4L_part1_cover plan1_4L_part2_cover)
-def plan1_4RL:Plan:=⟨(127576621/11184800),(153301661/13421760),2,10,8,4,10,11,0,146610681,11976693,688220586,100000000000,683970000024000,(32014290926111/2309285085393715200),⟨11137500000,0,1856250000,0,4815178571,4815178571,0,168750000⟩⟩
+def plan1_4RL:Plan:=⟨(127576621/11184800),(153301661/13421760),2,10,8,4,10,11,0,146601561,11976693,690038826,100000000000,683970000024000,(32013556939391/2315386086437683200),⟨11137500000,0,1856250000,0,2958928571,4815178571,0,168750000⟩⟩
 theorem plan1_4RL_valid:Valid plan1_4RL:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_4RL_cover:Covers 8 4 10 11 0 (127576621/11184800) (153301661/13421760):=
   cover_leaf plan1_4RL plan1_4RL_valid (by unfold Priced;decide +kernel)
-def plan1_4RR:Plan:=⟨(153301661/13421760),(191889221/16777200),2,13,8,4,10,11,0,164311273,11993077,629610673,100000000000,835620555556800,(638896295553/33009732052582400),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_4RR:Plan:=⟨(153301661/13421760),(191889221/16777200),2,13,8,4,10,11,0,164301193,11993077,629493319,100000000000,835620555556800,(319440144099/16501789661593600),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_4RR_valid:Valid plan1_4RR:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -664,19 +689,19 @@ theorem plan1_4R_cover:Covers 8 4 10 11 0 (127576621/11184800) (191889221/167772
   join plan1_4RL_cover plan1_4RR_cover
 theorem plan1_4_cover:Covers 8 4 10 11 0 (95420321/8388600) (191889221/16777200):=
   join plan1_4L_cover plan1_4R_cover
-def plan1_5aL:Plan:=⟨(191889221/16777200),(256201821/22369600),2,13,8,4,10,11,0,164278505,12009461,629610673,100000000000,835620555556800,(127768851789/6601946410516480),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5aL:Plan:=⟨(191889221/16777200),(256201821/22369600),2,13,8,4,10,11,0,164268425,12009461,629493319,100000000000,835620555556800,(63882825159/3300357932318720),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5aL_valid:Valid plan1_5aL:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5aL_cover:Covers 8 4 10 11 0 (191889221/16777200) (256201821/22369600):=
   cover_leaf plan1_5aL plan1_5aL_valid (by unfold Priced;decide +kernel)
-def plan1_5aR_part1:Plan:=⟨(256201821/22369600),(307651901/26843520),2,10,8,4,10,11,0,146528761,12017653,688220586,100000000000,683970000024000,(32007697922591/2309285085393715200),⟨11137500000,0,1856250000,0,4815178571,4815178571,0,168750000⟩⟩
+def plan1_5aR_part1:Plan:=⟨(256201821/22369600),(307651901/26843520),2,10,8,4,10,11,0,146519641,12017653,688092308,100000000000,683970000024000,(32006963935871/2308854655850905600),⟨11137500000,0,1856250000,0,2958928571,4815178571,0,168750000⟩⟩
 theorem plan1_5aR_part1_valid:Valid plan1_5aR_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5aR_part1_cover:Covers 8 4 10 11 0 (256201821/22369600) (307651901/26843520):=
   cover_leaf plan1_5aR_part1 plan1_5aR_part1_valid (by unfold Priced;decide +kernel)
-def plan1_5aR_part2:Plan:=⟨(307651901/26843520),(384827021/33554400),2,13,8,4,10,11,0,164245737,12025845,627990049,100000000000,835620555556800,(638792222337/32924764681011200),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5aR_part2:Plan:=⟨(307651901/26843520),(384827021/33554400),2,13,8,4,10,11,0,164235657,12025845,627872997,100000000000,835620555556800,(106462702497/5486437964185600),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5aR_part2_valid:Valid plan1_5aR_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -686,13 +711,13 @@ theorem plan1_5aR_cover:Covers 8 4 10 11 0 (256201821/22369600) (384827021/33554
   (join plan1_5aR_part1_cover plan1_5aR_part2_cover)
 theorem plan1_5a_cover:Covers 8 4 10 11 0 (191889221/16777200) (384827021/33554400):=
   join plan1_5aL_cover plan1_5aR_cover
-def plan1_5bL_L:Plan:=⟨(384827021/33554400),(513452221/44739200),2,13,8,4,10,11,0,164229353,12034037,627990049,100000000000,835620555556800,(638766204033/32924764681011200),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bL_L:Plan:=⟨(384827021/33554400),(513452221/44739200),2,13,8,4,10,11,0,164219273,12034037,627872997,100000000000,835620555556800,(106458366113/5486437964185600),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bL_L_valid:Valid plan1_5bL_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5bL_L_cover:Covers 8 4 10 11 0 (384827021/33554400) (513452221/44739200):=
   cover_leaf plan1_5bL_L plan1_5bL_L_valid (by unfold Priced;decide +kernel)
-def plan1_5bL_R:Plan:=⟨(513452221/44739200),(770702621/67108800),2,13,8,4,10,11,0,164212969,12042229,627990049,100000000000,835620555556800,(638740185729/32924764681011200),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bL_R:Plan:=⟨(513452221/44739200),(770702621/67108800),2,13,8,4,10,11,0,164202889,12042229,627872997,100000000000,835620555556800,(106454029729/5486437964185600),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bL_R_valid:Valid plan1_5bL_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -700,13 +725,13 @@ theorem plan1_5bL_R_cover:Covers 8 4 10 11 0 (513452221/44739200) (770702621/671
   cover_leaf plan1_5bL_R plan1_5bL_R_valid (by unfold Priced;decide +kernel)
 theorem plan1_5bL_cover:Covers 8 4 10 11 0 (384827021/33554400) (770702621/67108800):=
   join plan1_5bL_L_cover plan1_5bL_R_cover
-def plan1_5bRL_part1:Plan:=⟨(770702621/67108800),(1027953021/89478400),2,13,8,4,10,11,0,164204777,12046325,627990049,100000000000,835620555556800,(638727176577/32924764681011200),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRL_part1:Plan:=⟨(770702621/67108800),(1027953021/89478400),2,13,8,4,10,11,0,164194697,12046325,627872997,100000000000,835620555556800,(106451861537/5486437964185600),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRL_part1_valid:Valid plan1_5bRL_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5bRL_part1_cover:Covers 8 4 10 11 0 (770702621/67108800) (1027953021/89478400):=
   cover_leaf plan1_5bRL_part1 plan1_5bRL_part1_valid (by unfold Priced;decide +kernel)
-def plan1_5bRL_part2:Plan:=⟨(1027953021/89478400),(1542453821/134217600),2,13,8,4,10,11,0,164196585,12050421,627990049,100000000000,835620555556800,(25548566697/1316990587240448),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRL_part2:Plan:=⟨(1027953021/89478400),(1542453821/134217600),2,13,8,4,10,11,0,164186505,12050421,627872997,100000000000,835620555556800,(21289938669/1097287592837120),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRL_part2_valid:Valid plan1_5bRL_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -714,49 +739,49 @@ theorem plan1_5bRL_part2_cover:Covers 8 4 10 11 0 (1027953021/89478400) (1542453
   cover_leaf plan1_5bRL_part2 plan1_5bRL_part2_valid (by unfold Priced;decide +kernel)
 theorem plan1_5bRL_cover:Covers 8 4 10 11 0 (770702621/67108800) (1542453821/134217600):=
   (join plan1_5bRL_part1_cover plan1_5bRL_part2_cover)
-def plan1_5bRR_part1:Plan:=⟨(1542453821/134217600),(10286562673/894784000),2,13,8,4,10,11,0,164188295,12054566,627990049,100000000000,835620555556800,(2043843208467/105359246979235840),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRR_part1:Plan:=⟨(1542453821/134217600),(10286562673/894784000),2,13,8,4,10,11,0,164178215,12054566,627872997,100000000000,835620555556800,(681263994977/35113202970787840),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRR_part1_valid:Valid plan1_5bRR_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5bRR_part1_cover:Covers 8 4 10 11 0 (1542453821/134217600) (10286562673/894784000):=
   cover_leaf plan1_5bRR_part1 plan1_5bRR_part1_valid (by unfold Priced;decide +kernel)
-def plan1_5bRR_part2:Plan:=⟨(10286562673/894784000),(61729987637/5368704000),2,13,8,4,10,11,0,164184149,12056639,627990049,100000000000,835620555556800,(5109555349347/263398117448089600),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRR_part2:Plan:=⟨(10286562673/894784000),(61729987637/5368704000),2,13,8,4,10,11,0,164174069,12056639,627872997,100000000000,835620555556800,(1703142430169/87783007426969600),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRR_part2_valid:Valid plan1_5bRR_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5bRR_part2_cover:Covers 8 4 10 11 0 (10286562673/894784000) (61729987637/5368704000):=
   cover_leaf plan1_5bRR_part2 plan1_5bRR_part2_valid (by unfold Priced;decide +kernel)
-def plan1_5bRR_part3:Plan:=⟨(61729987637/5368704000),(15435149809/1342176000),2,13,8,4,10,11,0,164180005,12058711,627990049,100000000000,835620555556800,(1021900540587/52679623489617920),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRR_part3:Plan:=⟨(61729987637/5368704000),(15435149809/1342176000),2,13,8,4,10,11,0,164169925,12058711,627872997,100000000000,835620555556800,(11745688837/605400051220480),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRR_part3_valid:Valid plan1_5bRR_part3:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5bRR_part3_cover:Covers 8 4 10 11 0 (61729987637/5368704000) (15435149809/1342176000):=
   cover_leaf plan1_5bRR_part3 plan1_5bRR_part3_valid (by unfold Priced;decide +kernel)
-def plan1_5bRR_part4:Plan:=⟨(15435149809/1342176000),(4116747389/357913600),2,13,8,4,10,11,0,164175859,12060784,627990049,100000000000,835620555556800,(10218900062229/526796234896179200),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRR_part4:Plan:=⟨(15435149809/1342176000),(4116747389/357913600),2,13,8,4,10,11,0,164165779,12060784,627872997,100000000000,835620555556800,(3406214648183/175566014853939200),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRR_part4_valid:Valid plan1_5bRR_part4:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5bRR_part4_cover:Covers 8 4 10 11 0 (15435149809/1342176000) (4116747389/357913600):=
   cover_leaf plan1_5bRR_part4 plan1_5bRR_part4_valid (by unfold Priced;decide +kernel)
-def plan1_5bRR_part5:Plan:=⟨(4116747389/357913600),(30880911217/2684352000),2,13,8,4,10,11,0,164171715,12062856,627990049,100000000000,835620555556800,(2043758953881/105359246979235840),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRR_part5:Plan:=⟨(4116747389/357913600),(30880911217/2684352000),2,13,8,4,10,11,0,164161635,12062856,627872997,100000000000,835620555556800,(136247182023/7022640594157568),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRR_part5_valid:Valid plan1_5bRR_part5:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5bRR_part5_cover:Covers 8 4 10 11 0 (4116747389/357913600) (30880911217/2684352000):=
   cover_leaf plan1_5bRR_part5 plan1_5bRR_part5_valid (by unfold Priced;decide +kernel)
-def plan1_5bRR_part6:Plan:=⟨(30880911217/2684352000),(61772434033/5368704000),2,13,8,4,10,11,0,164167569,12064929,627990049,100000000000,835620555556800,(2554672356441/131699058724044800),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRR_part6:Plan:=⟨(30880911217/2684352000),(61772434033/5368704000),2,13,8,4,10,11,0,164157489,12064929,627872997,100000000000,835620555556800,(851536109007/43891503713484800),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRR_part6_valid:Valid plan1_5bRR_part6:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5bRR_part6_cover:Covers 8 4 10 11 0 (30880911217/2684352000) (61772434033/5368704000):=
   cover_leaf plan1_5bRR_part6 plan1_5bRR_part6_valid (by unfold Priced;decide +kernel)
-def plan1_5bRR_part7:Plan:=⟨(61772434033/5368704000),(24711095933/2147481600),2,13,8,4,10,11,0,164165497,12065965,627990049,100000000000,835620555556800,(1277329597419/65849529362022400),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRR_part7:Plan:=⟨(61772434033/5368704000),(24711095933/2147481600),2,13,8,4,10,11,0,164155417,12065965,627872997,100000000000,835620555556800,(425765860903/21945751856742400),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRR_part7_valid:Valid plan1_5bRR_part7:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan1_5bRR_part7_cover:Covers 8 4 10 11 0 (61772434033/5368704000) (24711095933/2147481600):=
   cover_leaf plan1_5bRR_part7 plan1_5bRR_part7_valid (by unfold Priced;decide +kernel)
-def plan1_5bRR_part8:Plan:=⟨(24711095933/2147481600),(11508/1000),2,13,8,4,10,11,0,164163423,12067002,627990049,100000000000,835620555556800,(10218584082123/526796234896179200),⟨16676041667,307291667,2625694444,0,2318402778,2318402778,0,210763889⟩⟩
+def plan1_5bRR_part8:Plan:=⟨(24711095933/2147481600),(11508/1000),2,13,8,4,10,11,0,164153343,12067002,627872997,100000000000,835620555556800,(3406109321481/175566014853939200),⟨16676041667,307291667,2625694444,0,0,2318402778,0,210763889⟩⟩
 theorem plan1_5bRR_part8_valid:Valid plan1_5bRR_part8:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -769,25 +794,25 @@ theorem plan1_5bR_cover:Covers 8 4 10 11 0 (770702621/67108800) (11508/1000):=
 theorem plan1_5b_cover:Covers 8 4 10 11 0 (384827021/33554400) (11508/1000):=
   join plan1_5bL_cover plan1_5bR_cover
 theorem cover1:Covers 8 4 10 11 0 (11534323/1048575) (11508/1000):=(join (join plan1_0_cover (join (join plan1_1a_cover plan1_1b_cover) plan1_2_cover)) (join plan1_3_cover (join plan1_4_cover (join plan1_5a_cover plan1_5b_cover))))
-def plan2_0:Plan:=⟨(10485748/1048575),(458227191/44739200),1,7,8,8,9,10,1,124786853,10739700,806526597,100000000000,474133333376000,(9620552379689/1353127092761395200),⟨28229166667,2864583333,11041666667,0,10832226256,7082226256,0,442708333⟩⟩
+def plan2_0:Plan:=⟨(10485748/1048575),(458227191/44739200),1,7,8,8,9,10,1,124779573,10739700,806376267,100000000000,474133333376000,(960540185683/135287488087326720),⟨28229166667,2864583333,11041666667,0,6406250000,7079405762,0,442708333⟩⟩
 theorem plan2_0_valid:Valid plan2_0:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_0_cover:Covers 8 8 9 10 1 (10485748/1048575) (458227191/44739200):=
   cover_leaf plan2_0 plan2_0_valid (by unfold Priced;decide +kernel)
-def plan2_1:Plan:=⟨(458227191/44739200),(111274759/10737408),2,9,8,8,9,10,1,142919595,10866676,720751043,10000000000,62802222216000,(925857552239/75576224566476800),⟨1767361111,202430556,552777778,0,755034722,527951389,0,12326389⟩⟩
+def plan2_1:Plan:=⟨(458227191/44739200),(111274759/10737408),2,9,8,8,9,10,1,142910795,10866676,720616701,100000000000,628022222216000,(44087445959/3598197037465600),⟨17673611111,2024305556,5527777778,0,4046875000,5279513889,0,123263889⟩⟩
 theorem plan2_1_valid:Valid plan2_1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_1_cover:Covers 8 8 9 10 1 (458227191/44739200) (111274759/10737408):=
   cover_leaf plan2_1 plan2_1_valid (by unfold Priced;decide +kernel)
-def plan2_2_part1:Plan:=⟨(111274759/10737408),(1865414593/178956800),2,11,8,8,9,10,1,154614859,10930164,674894010,10000000000,71456111584000,(7022628236303/452913703315046400),⟨593166035,84738005,84738005,0,0,251972854,0,25197285⟩⟩
+def plan2_2_part1:Plan:=⟨(111274759/10737408),(1865414593/178956800),2,11,8,8,9,10,1,154605419,10930164,674768216,100000000000,714561111096000,(1404491621347/90565856878133248),⟨9802714646,847380051,4718434343,0,2863162879,2519728535,0,251972854⟩⟩
 theorem plan2_2_part1_valid:Valid plan2_2_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_2_part1_cover:Covers 8 8 9 10 1 (111274759/10737408) (1865414593/178956800):=
   cover_leaf plan2_2_part1 plan2_2_part1_valid (by unfold Priced;decide +kernel)
-def plan2_2_part2:Plan:=⟨(1865414593/178956800),(22696571/2164800),2,11,8,8,9,10,1,154487883,10993652,674894010,10000000000,71456111584000,(35101699247179/2264568516575232000),⟨593166035,84738005,84738005,0,0,251972854,0,25197285⟩⟩
+def plan2_2_part2:Plan:=⟨(1865414593/178956800),(22696571/2164800),2,11,8,8,9,10,1,154478443,10993652,674768216,100000000000,714561111096000,(35100848599339/2264146421953331200),⟨5931660354,847380051,847380051,0,0,2519728535,0,251972854⟩⟩
 theorem plan2_2_part2_valid:Valid plan2_2_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -795,13 +820,13 @@ theorem plan2_2_part2_cover:Covers 8 8 9 10 1 (1865414593/178956800) (22696571/2
   cover_leaf plan2_2_part2 plan2_2_part2_valid (by unfold Priced;decide +kernel)
 theorem plan2_2_cover:Covers 8 8 9 10 1 (111274759/10737408) (22696571/2164800):=
   (join plan2_2_part1_cover plan2_2_part2_cover)
-def plan2_3_part1:Plan:=⟨(22696571/2164800),(5661255437/536870400),2,11,8,8,9,10,1,154360907,11057140,674894010,10000000000,71456111584000,(35090257312843/2264568516575232000),⟨593166035,84738005,84738005,0,0,251972854,0,25197285⟩⟩
+def plan2_3_part1:Plan:=⟨(22696571/2164800),(5661255437/536870400),2,11,8,8,9,10,1,154351467,11057140,674768216,100000000000,714561111096000,(35089406665003/2264146421953331200),⟨5931660354,847380051,847380051,0,0,2519728535,0,251972854⟩⟩
 theorem plan2_3_part1_valid:Valid plan2_3_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_3_part1_cover:Covers 8 8 9 10 1 (22696571/2164800) (5661255437/536870400):=
   cover_leaf plan2_3_part1 plan2_3_part1_valid (by unfold Priced;decide +kernel)
-def plan2_3_part2:Plan:=⟨(5661255437/536870400),(23145371/2182400),2,11,8,8,9,10,1,154233931,11120628,673032228,10000000000,71456111584000,(35078815378507/2258321412823449600),⟨593166035,84738005,84738005,0,0,251972854,0,25197285⟩⟩
+def plan2_3_part2:Plan:=⟨(5661255437/536870400),(23145371/2182400),2,11,8,8,9,10,1,154224491,11120628,672906781,100000000000,714561111096000,(35077964730667/2257900482540339200),⟨5931660354,847380051,847380051,0,0,2519728535,0,251972854⟩⟩
 theorem plan2_3_part2_valid:Valid plan2_3_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -809,13 +834,13 @@ theorem plan2_3_part2_cover:Covers 8 8 9 10 1 (5661255437/536870400) (23145371/2
   cover_leaf plan2_3_part2 plan2_3_part2_valid (by unfold Priced;decide +kernel)
 theorem plan2_3_cover:Covers 8 8 9 10 1 (22696571/2164800) (23145371/2182400):=
   (join plan2_3_part1_cover plan2_3_part2_cover)
-def plan2_4990:Plan:=⟨(23145371/2182400),(1145253419/107374080),2,9,8,8,9,10,1,142284715,11184116,718628059,10000000000,61784286038400,(2953961738597/241131563390074880),⟨0,0,0,0,129017857,396875000,0,26785714⟩⟩
+def plan2_4990:Plan:=⟨(23145371/2182400),(1145253419/107374080),2,9,8,8,9,10,1,142275915,11184116,718494113,100000000000,617842857139200,(2953894972997/241086618570588160),⟨0,0,0,0,1290178571,3968750000,0,267857143⟩⟩
 theorem plan2_4990_valid:Valid plan2_4990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_4990_cover:Covers 8 8 9 10 1 (23145371/2182400) (1145253419/107374080):=
   cover_leaf plan2_4990 plan2_4990_valid (by unfold Priced;decide +kernel)
-def plan2_4991:Plan:=⟨(1145253419/107374080),(1439693231/134217600),2,9,8,8,9,10,1,142157739,11247604,718628059,10000000000,61784286038400,(590599674337/48226312678014976),⟨0,0,0,0,129017857,396875000,0,26785714⟩⟩
+def plan2_4991:Plan:=⟨(1145253419/107374080),(1439693231/134217600),2,9,8,8,9,10,1,142148939,11247604,718494113,100000000000,617842857139200,(590586321217/48217323714117632),⟨0,0,0,0,1290178571,3968750000,0,267857143⟩⟩
 theorem plan2_4991_valid:Valid plan2_4991:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -823,13 +848,13 @@ theorem plan2_4991_cover:Covers 8 8 9 10 1 (1145253419/107374080) (1439693231/13
   cover_leaf plan2_4991 plan2_4991_valid (by unfold Priced;decide +kernel)
 theorem plan2_4_cover:Covers 8 8 9 10 1 (23145371/2182400) (1439693231/134217600):=
  join plan2_4990_cover plan2_4991_cover
-def plan2_5_part1:Plan:=⟨(1439693231/134217600),(1930426251/178956800),2,11,8,8,9,10,1,153853003,11311092,673032228,10000000000,71456111584000,(1166625591211/75277380427448320),⟨593166035,84738005,84738005,0,0,251972854,0,25197285⟩⟩
+def plan2_5_part1:Plan:=⟨(1439693231/134217600),(1930426251/178956800),2,11,8,8,9,10,1,153843563,11311092,672906781,100000000000,714561111096000,(3499792838817/225790048254033920),⟨5931660354,847380051,847380051,0,0,2519728535,0,251972854⟩⟩
 theorem plan2_5_part1_valid:Valid plan2_5_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_5_part1_cover:Covers 8 8 9 10 1 (1439693231/134217600) (1930426251/178956800):=
   cover_leaf plan2_5_part1 plan2_5_part1_valid (by unfold Priced;decide +kernel)
-def plan2_5_part2:Plan:=⟨(1930426251/178956800),(264717481/24403200),2,11,8,8,9,10,1,153726027,11374580,673032228,10000000000,71456111584000,(5831246298711/376386902137241600),⟨593166035,84738005,84738005,0,0,251972854,0,25197285⟩⟩
+def plan2_5_part2:Plan:=⟨(1930426251/178956800),(264717481/24403200),2,11,8,8,9,10,1,153716587,11374580,672906781,100000000000,714561111096000,(17493319222053/1128950241270169600),⟨5931660354,847380051,847380051,0,0,2519728535,0,251972854⟩⟩
 theorem plan2_5_part2_valid:Valid plan2_5_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -837,13 +862,13 @@ theorem plan2_5_part2_cover:Covers 8 8 9 10 1 (1930426251/178956800) (264717481/
   cover_leaf plan2_5_part2 plan2_5_part2_valid (by unfold Priced;decide +kernel)
 theorem plan2_5_cover:Covers 8 8 9 10 1 (1439693231/134217600) (264717481/24403200):=
   (join plan2_5_part1_cover plan2_5_part2_cover)
-def plan2_6_part1:Plan:=⟨(264717481/24403200),(5856290411/536870400),2,11,8,8,9,10,1,153599051,11438068,671180690,10000000000,71456111584000,(17488093924101/1126054341115904000),⟨593166035,84738005,84738005,0,0,251972854,0,25197285⟩⟩
+def plan2_6_part1:Plan:=⟨(264717481/24403200),(5856290411/536870400),2,11,8,8,9,10,1,153589611,11438068,671055588,100000000000,714561111102400,(1943074916669/125093828309811200),⟨5931660353,847380050,847380050,0,0,2519728535,0,251972854⟩⟩
 theorem plan2_6_part1_valid:Valid plan2_6_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_6_part1_cover:Covers 8 8 9 10 1 (264717481/24403200) (5856290411/536870400):=
   cover_leaf plan2_6_part1 plan2_6_part1_valid (by unfold Priced;decide +kernel)
-def plan2_6_part2:Plan:=⟨(5856290411/536870400),(24536651/2236960),2,11,8,8,9,10,1,153472075,11501556,671180690,10000000000,71456111584000,(17482448952069/1126054341115904000),⟨593166035,84738005,84738005,0,0,251972854,0,25197285⟩⟩
+def plan2_6_part2:Plan:=⟨(5856290411/536870400),(24536651/2236960),2,11,8,8,9,10,1,153462635,11501556,671055588,100000000000,714561111094400,(5827343092663/375281484929433600),⟨0,0,0,0,0,2519728535,0,251972854⟩⟩
 theorem plan2_6_part2_valid:Valid plan2_6_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -851,13 +876,13 @@ theorem plan2_6_part2_cover:Covers 8 8 9 10 1 (5856290411/536870400) (24536651/2
   cover_leaf plan2_6_part2 plan2_6_part2_valid (by unfold Priced;decide +kernel)
 theorem plan2_6_cover:Covers 8 8 9 10 1 (264717481/24403200) (24536651/2236960):=
   (join plan2_6_part1_cover plan2_6_part2_cover)
-def plan2_7_part1:Plan:=⟨(24536651/2236960),(5921302069/536870400),2,11,8,8,9,10,1,153345099,11565044,671180690,10000000000,71456111584000,(17476803980037/1126054341115904000),⟨0,0,0,0,0,251972854,0,25197285⟩⟩
+def plan2_7_part1:Plan:=⟨(24536651/2236960),(5921302069/536870400),2,11,8,8,9,10,1,153335659,11565044,671055588,100000000000,714561111094400,(5825461435319/375281484929433600),⟨0,0,0,0,0,2519728535,0,251972854⟩⟩
 theorem plan2_7_part1_valid:Valid plan2_7_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_7_part1_cover:Covers 8 8 9 10 1 (24536651/2236960) (5921302069/536870400):=
   cover_leaf plan2_7_part1 plan2_7_part1_valid (by unfold Priced;decide +kernel)
-def plan2_7_part2:Plan:=⟨(5921302069/536870400),(2976903949/268435200),2,11,8,8,9,10,1,153218123,11628532,671180690,10000000000,71456111584000,(3494231801601/225210868223180800),⟨0,0,0,0,0,251972854,0,25197285⟩⟩
+def plan2_7_part2:Plan:=⟨(5921302069/536870400),(2976903949/268435200),2,11,8,8,9,10,1,153208683,11628532,671055588,100000000000,714561111094400,(77647730373/5003753132392448),⟨0,0,0,0,0,2519728535,0,251972854⟩⟩
 theorem plan2_7_part2_valid:Valid plan2_7_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -865,89 +890,105 @@ theorem plan2_7_part2_cover:Covers 8 8 9 10 1 (5921302069/536870400) (2976903949
   cover_leaf plan2_7_part2 plan2_7_part2_valid (by unfold Priced;decide +kernel)
 theorem plan2_7_cover:Covers 8 8 9 10 1 (24536651/2236960) (2976903949/268435200):=
   (join plan2_7_part1_cover plan2_7_part2_cover)
-def plan2_8:Plan:=⟨(2976903949/268435200),(1504704889/134217600),2,13,8,8,9,10,1,164786413,11755507,631239683,100000000000,820733333376000,(20495276904793/1059044450946252800),⟨0,0,0,0,0,1927083333,0,192708333⟩⟩
+def plan2_8:Plan:=⟨(2976903949/268435200),(1504704889/134217600),2,13,8,8,9,10,1,164776333,11755507,631122026,100000000000,820733333376000,(20494758220753/1058847055255961600),⟨0,0,0,0,0,1927083333,0,192708333⟩⟩
 theorem plan2_8_valid:Valid plan2_8:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_8_cover:Covers 8 8 9 10 1 (2976903949/268435200) (1504704889/134217600):=
   cover_leaf plan2_8 plan2_8_valid (by unfold Priced;decide +kernel)
-def plan2_9:Plan:=⟨(1504704889/134217600),(768605359/67108800),0,5,8,8,9,10,1,118222399,12009459,811894507,10000000000,41006666662400,(56745064989/10641663682150400),⟨0,0,0,0,0,776041667,0,77604167⟩⟩
-theorem plan2_9_valid:Valid plan2_9:=by
+def plan2_9X:Plan:=⟨(1504704889/134217600),(1013971869/89478400),2,13,8,8,9,10,1,164522381,11882483,629493319,100000000000,820733333376000,(730550333319/37718376369356800),⟨0,0,0,0,0,1927083333,0,192708333⟩⟩
+theorem plan2_9X_valid:Valid plan2_9X:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan2_9X_cover:Covers 8 8 9 10 1 (1504704889/134217600) (1013971869/89478400):=
+  cover_leaf plan2_9X plan2_9X_valid (by unfold Priced;decide +kernel)
+def plan2_9Y:Plan:=⟨(1013971869/89478400),(768605359/67108800),0,5,8,8,9,10,1,118215999,12009459,811743177,100000000000,410066666662400,(56743764389/10639680169574400),⟨0,0,0,0,0,7760416667,0,776041667⟩⟩
+theorem plan2_9Y_valid:Valid plan2_9Y:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan2_9Y_cover:Covers 8 8 9 10 1 (1013971869/89478400) (768605359/67108800):=
+  cover_leaf plan2_9Y plan2_9Y_valid (by unfold Priced;decide +kernel)
 theorem plan2_9_cover:Covers 8 8 9 10 1 (1504704889/134217600) (768605359/67108800):=
-  cover_leaf plan2_9 plan2_9_valid (by unfold Priced;decide +kernel)
-def plan2_10:Plan:=⟨(768605359/67108800),(200277797/16777200),0,5,8,8,9,10,1,118222399,12517363,803869172,10000000000,41006666662400,(56745064989/10536474011238400),⟨0,0,0,0,0,776041667,0,77604167⟩⟩
+  join plan2_9X_cover plan2_9Y_cover
+def plan2_10:Plan:=⟨(768605359/67108800),(200277797/16777200),0,5,8,8,9,10,1,118215999,12517363,803719338,100000000000,410066666662400,(56743764389/10534510107033600),⟨0,0,0,0,0,7760416667,0,776041667⟩⟩
 theorem plan2_10_valid:Valid plan2_10:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_10_cover:Covers 8 8 9 10 1 (768605359/67108800) (200277797/16777200):=
   cover_leaf plan2_10 plan2_10_valid (by unfold Priced;decide +kernel)
-def plan2_11:Plan:=⟨(200277797/16777200),(38797271/2796200),0,5,8,8,9,10,1,118222399,14548977,763612719,10000000000,41006666662400,(18915021663/3336274876825600),⟨0,0,0,0,0,776041667,0,77604167⟩⟩
+def plan2_11:Plan:=⟨(200277797/16777200),(38797271/2796200),0,5,8,8,9,10,1,118215999,14548977,763470388,100000000000,410066666662400,(56743764389/10006959069593600),⟨5,1,1,0,1,7760416667,0,776041667⟩⟩
 theorem plan2_11_valid:Valid plan2_11:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_11_cover:Covers 8 8 9 10 1 (200277797/16777200) (38797271/2796200):=
   cover_leaf plan2_11 plan2_11_valid (by unfold Priced;decide +kernel)
-def plan2_12:Plan:=⟨(38797271/2796200),(74448821/4194300),0,5,8,8,9,10,1,118222399,18612206,696074766,10000000000,41006666662400,(18915021663/3041197057638400),⟨0,0,0,0,0,776041667,0,77604167⟩⟩
+def plan2_12:Plan:=⟨(38797271/2796200),(74448821/4194300),0,5,8,8,9,10,1,118215999,18612206,695945023,100000000000,410066666662400,(56743764389/9121890605465600),⟨0,0,0,0,0,7760416667,0,776041667⟩⟩
 theorem plan2_12_valid:Valid plan2_12:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan2_12_cover:Covers 8 8 9 10 1 (38797271/2796200) (74448821/4194300):=
   cover_leaf plan2_12 plan2_12_valid (by unfold Priced;decide +kernel)
 theorem cover2:Covers 8 8 9 10 1 (10485748/1048575) (74448821/4194300):=(join (join (join plan2_0_cover (join plan2_1_cover plan2_2_cover)) (join plan2_3_cover (join plan2_4_cover plan2_5_cover))) (join (join plan2_6_cover (join plan2_7_cover plan2_8_cover)) (join (join plan2_9_cover plan2_10_cover) (join plan2_11_cover plan2_12_cover))))
-def plan3_0:Plan:=⟨(9437173/1048575),(25515321/2796200),2,5,6,6,8,9,0,121871975,9568246,845664894,10000000000,45189999995200,(1711108618129/236465043170918400),⟨0,0,0,0,830113636,1883493230,150000000,16666667⟩⟩
+def plan3_0:Plan:=⟨(9437173/1048575),(25515321/2796200),2,5,6,6,8,9,0,121864455,9568246,845507269,100000000000,451899999995200,(5133220848867/709262904079155200),⟨0,0,0,0,8301136364,18813063005,1500000000,166666667⟩⟩
 theorem plan3_0_valid:Valid plan3_0:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan3_0_cover:Covers 6 6 8 9 0 (9437173/1048575) (25515321/2796200):=
   cover_leaf plan3_0 plan3_0_valid (by unfold Priced;decide +kernel)
-def plan3_1:Plan:=⟨(25515321/2796200),(38797271/4194300),2,5,6,6,8,9,0,121609831,9699318,845664894,10000000000,45189999995200,(455340896387/63057344845578240),⟨0,0,0,0,830113636,830113636,150000000,16666667⟩⟩
+def plan3_1:Plan:=⟨(25515321/2796200),(38797271/4194300),2,5,6,6,8,9,0,121602311,9699318,845507269,100000000000,451899999995200,(4097985565563/567410323263324160),⟨0,0,0,0,8301136364,8301136364,1500000000,166666667⟩⟩
 theorem plan3_1_valid:Valid plan3_1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan3_1_cover:Covers 6 6 8 9 0 (25515321/2796200) (38797271/4194300):=
   cover_leaf plan3_1 plan3_1_valid (by unfold Priced;decide +kernel)
-def plan3_2:Plan:=⟨(38797271/4194300),(78643121/8388600),2,9,6,6,8,9,0,144992165,9830391,729369912,10000000000,61750000016000,(2986931767469/244735931150499840),⟨0,0,0,0,235535714,235535714,225000000,25000000⟩⟩
+def plan3_2:Plan:=⟨(38797271/4194300),(78643121/8388600),2,9,6,6,8,9,0,144983365,9830391,729233963,100000000000,617500000000000,(2986861939469/244690314235740160),⟨0,0,0,0,2355357143,2355357143,2250000000,250000000⟩⟩
 theorem plan3_2_valid:Valid plan3_2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan3_2_cover:Covers 6 6 8 9 0 (38797271/4194300) (78643121/8388600):=
   cover_leaf plan3_2 plan3_2_valid (by unfold Priced;decide +kernel)
-def plan3_3:Plan:=⟨(78643121/8388600),(19/2),2,9,6,6,8,9,0,144730021,9961463,727195927,10000000000,61750000016000,(2984851654829/244006462831984640),⟨0,0,0,0,235535714,235535714,225000000,25000000⟩⟩
+def plan3_3:Plan:=⟨(78643121/8388600),(19/2),2,9,6,6,8,9,0,144721221,9961463,727060384,100000000000,617500000000000,(2984781826829/243960982148218880),⟨0,0,0,0,2355357143,2355357143,2250000000,250000000⟩⟩
 theorem plan3_3_valid:Valid plan3_3:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan3_3_cover:Covers 6 6 8 9 0 (78643121/8388600) (19/2):=
   cover_leaf plan3_3 plan3_3_valid (by unfold Priced;decide +kernel)
 theorem cover3:Covers 6 6 8 9 0 (9437173/1048575) (19/2):=(join (join plan3_0_cover plan3_1_cover) (join plan3_2_cover plan3_3_cover))
-def plan4_0:Plan:=⟨(10485748/1048575),(28311521/2796200),2,5,8,4,8,10,0,119774825,10616821,834100220,10000000000,46337142854400,(10181296031867/1399387955658752000),⟨1417857143,153125000,222321429,0,1178125000,0,1247321429,6919643⟩⟩
+def plan4_0:Plan:=⟨(10485748/1048575),(28311521/2796200),2,5,8,4,8,10,0,119767305,10616821,833944751,100000000000,463371428568000,(10181093285147/1399127121959321600),⟨14178571429,1531250000,2223214286,0,11781250000,0,12473214286,69196429⟩⟩
 theorem plan4_0_valid:Valid plan4_0:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_0_cover:Covers 8 4 8 10 0 (10485748/1048575) (28311521/2796200):=
   cover_leaf plan4_0 plan4_0_valid (by unfold Priced;decide +kernel)
-def plan4_1990:Plan:=⟨(28311521/2796200),(34183541/3355440),2,5,8,4,8,10,0,119643753,10682357,834100220,10000000000,46337142854400,(407110487987/55975518226350080),⟨1417857143,153125000,222321429,0,1247321429,0,1247321429,6919643⟩⟩
+def plan4_1990:Plan:=⟨(28311521/2796200),(34183541/3355440),2,5,8,4,8,10,0,119636233,10682357,833944751,100000000000,463371428568000,(2035511890591/279825424391864320),⟨14178571429,1531250000,2223214286,0,11781250000,0,12473214286,69196429⟩⟩
 theorem plan4_1990_valid:Valid plan4_1990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_1990_cover:Covers 8 4 8 10 0 (28311521/2796200) (34183541/3355440):=
   cover_leaf plan4_1990 plan4_1990_valid (by unfold Priced;decide +kernel)
-def plan4_1991:Plan:=⟨(34183541/3355440),(42991571/4194300),2,9,8,4,8,10,0,143157161,10747893,720751043,10000000000,63365714508800,(3705718088319/302304898265907200),⟨1864285714,153125000,311607143,0,404687500,0,563169643,15848214⟩⟩
-theorem plan4_1991_valid:Valid plan4_1991:=by
+def plan4_1991X:Plan:=⟨(34183541/3355440),(114294663/11184800),2,9,8,4,8,10,0,143213897,10715125,722751867,100000000000,633657142854400,(1235421494789/101048034892185600),⟨18642857143,1531250000,3116071429,0,4046875000,0,5631696429,158482143⟩⟩
+theorem plan4_1991X_valid:Valid plan4_1991X:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan4_1991X_cover:Covers 8 4 8 10 0 (34183541/3355440) (114294663/11184800):=
+  cover_leaf plan4_1991X plan4_1991X_valid (by unfold Priced;decide +kernel)
+def plan4_1991Y:Plan:=⟨(114294663/11184800),(42991571/4194300),2,9,8,4,8,10,0,143148361,10747893,720616701,100000000000,633657142854400,(529376191417/43178364449587200),⟨18642857143,1531250000,3116071429,0,4046875000,0,5631696429,158482143⟩⟩
+theorem plan4_1991Y_valid:Valid plan4_1991Y:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan4_1991Y_cover:Covers 8 4 8 10 0 (114294663/11184800) (42991571/4194300):=
+  cover_leaf plan4_1991Y plan4_1991Y_valid (by unfold Priced;decide +kernel)
 theorem plan4_1991_cover:Covers 8 4 8 10 0 (34183541/3355440) (42991571/4194300):=
-  cover_leaf plan4_1991 plan4_1991_valid (by unfold Priced;decide +kernel)
+  join plan4_1991X_cover plan4_1991Y_cover
 theorem plan4_1_cover:Covers 8 4 8 10 0 (28311521/2796200) (42991571/4194300):=
  join plan4_1990_cover plan4_1991_cover
-def plan4_2_part1:Plan:=⟨(42991571/4194300),(344981147/33554400),2,9,8,4,8,10,0,143091625,10780661,720751043,10000000000,63365714508800,(3705086943871/302304898265907200),⟨1864285714,153125000,311607143,0,404687500,0,563169643,15848214⟩⟩
+def plan4_2_part1:Plan:=⟨(42991571/4194300),(344981147/33554400),2,9,8,4,8,10,0,143082825,10780661,720616701,100000000000,633657142854400,(3705002195471/302248551147110400),⟨18642857143,1531250000,3116071429,0,4046875000,0,5631696429,158482143⟩⟩
 theorem plan4_2_part1_valid:Valid plan4_2_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_2_part1_cover:Covers 8 4 8 10 0 (42991571/4194300) (344981147/33554400):=
   cover_leaf plan4_2_part1 plan4_2_part1_valid (by unfold Priced;decide +kernel)
-def plan4_2_part2:Plan:=⟨(344981147/33554400),(57671621/5592400),2,9,8,4,8,10,0,143026089,10813429,720751043,10000000000,63365714508800,(3704455799423/302304898265907200),⟨1864285714,153125000,311607143,0,404687500,0,563169643,15848214⟩⟩
+def plan4_2_part2:Plan:=⟨(344981147/33554400),(57671621/5592400),2,9,8,4,8,10,0,143017289,10813429,720616701,100000000000,633657142854400,(1234790350341/100749517049036800),⟨18642857143,1531250000,3116071429,0,4046875000,0,5631696429,158482143⟩⟩
 theorem plan4_2_part2_valid:Valid plan4_2_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -955,13 +996,13 @@ theorem plan4_2_part2_cover:Covers 8 4 8 10 0 (344981147/33554400) (57671621/559
   cover_leaf plan4_2_part2 plan4_2_part2_valid (by unfold Priced;decide +kernel)
 theorem plan4_2_cover:Covers 8 4 8 10 0 (42991571/4194300) (57671621/5592400):=
   (join plan4_2_part1_cover plan4_2_part2_cover)
-def plan4_3L:Plan:=⟨(57671621/5592400),(69415661/6710880),2,9,8,4,8,10,0,142960551,10846198,720751043,10000000000,63365714508800,(1851912317857/151152449132953600),⟨1864285714,153125000,311607143,0,404687500,0,563169643,15848214⟩⟩
+def plan4_3L:Plan:=⟨(57671621/5592400),(69415661/6710880),2,9,8,4,8,10,0,142951751,10846198,720616701,100000000000,633657142854400,(617289981219/50374758524518400),⟨18642857143,1531250000,3116071429,0,4046875000,0,5631696429,158482143⟩⟩
 theorem plan4_3L_valid:Valid plan4_3L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_3L_cover:Covers 8 4 8 10 0 (57671621/5592400) (69415661/6710880):=
   cover_leaf plan4_3L plan4_3L_valid (by unfold Priced;decide +kernel)
-def plan4_3R:Plan:=⟨(69415661/6710880),(87031721/8388600),2,10,8,4,8,10,0,148806135,10878966,698066401,100000000000,680228571801600,(32278498741197/2342322158383923200),⟨19758928571,1531250000,3339285714,0,2878289474,0,4686325188,180803571⟩⟩
+def plan4_3R:Plan:=⟨(69415661/6710880),(87031721/8388600),2,13,8,4,8,10,0,166529415,10878966,636059110,100000000000,829542857156800,(5153060371189/266782526930944000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_3R_valid:Valid plan4_3R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -969,13 +1010,13 @@ theorem plan4_3R_cover:Covers 8 4 8 10 0 (69415661/6710880) (87031721/8388600):=
   cover_leaf plan4_3R plan4_3R_valid (by unfold Priced;decide +kernel)
 theorem plan4_3_cover:Covers 8 4 8 10 0 (57671621/5592400) (87031721/8388600):=
   join plan4_3L_cover plan4_3R_cover
-def plan4_4L_part1:Plan:=⟨(87031721/8388600),(697302347/67108800),2,9,8,4,8,10,0,142862247,10895350,720751043,10000000000,63365714508800,(1851438959521/151152449132953600),⟨1864285714,153125000,311607143,0,404687500,0,563169643,15848214⟩⟩
+def plan4_4L_part1:Plan:=⟨(87031721/8388600),(697302347/67108800),2,9,8,4,8,10,0,142853447,10895350,720616701,100000000000,633657142854400,(617132195107/50374758524518400),⟨18642857143,1531250000,3116071429,0,4046875000,0,5631696429,158482143⟩⟩
 theorem plan4_4L_part1_valid:Valid plan4_4L_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_4L_part1_cover:Covers 8 4 8 10 0 (87031721/8388600) (697302347/67108800):=
   cover_leaf plan4_4L_part1 plan4_4L_part1_valid (by unfold Priced;decide +kernel)
-def plan4_4L_part2:Plan:=⟨(697302347/67108800),(116391821/11184800),2,9,8,4,8,10,0,142829479,10911734,720751043,10000000000,63365714508800,(1851281173409/151152449132953600),⟨1864285714,153125000,311607143,0,404687500,0,563169643,15848214⟩⟩
+def plan4_4L_part2:Plan:=⟨(697302347/67108800),(116391821/11184800),2,13,8,4,8,10,0,166463879,10911734,636059110,100000000000,829542857156800,(5152206109429/266782526930944000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_4L_part2_valid:Valid plan4_4L_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -983,13 +1024,13 @@ theorem plan4_4L_part2_cover:Covers 8 4 8 10 0 (697302347/67108800) (116391821/1
   cover_leaf plan4_4L_part2 plan4_4L_part2_valid (by unfold Priced;decide +kernel)
 theorem plan4_4L_cover:Covers 8 4 8 10 0 (87031721/8388600) (116391821/11184800):=
   (join plan4_4L_part1_cover plan4_4L_part2_cover)
-def plan4_4R_L:Plan:=⟨(116391821/11184800),(139879901/13421760),2,10,8,4,8,10,0,148707831,10928118,696074766,100000000000,680228571801600,(10756785161199/778546446755430400),⟨19758928571,1531250000,3339285714,0,2878289474,0,4686325188,180803571⟩⟩
+def plan4_4R_L:Plan:=⟨(116391821/11184800),(139879901/13421760),2,10,8,4,8,10,0,148698711,10928118,697936287,100000000000,680228571801600,(10756533335199/780628522749132800),⟨19758928571,1531250000,3339285714,0,2878289474,0,4686325188,180803571⟩⟩
 theorem plan4_4R_L_valid:Valid plan4_4R_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_4R_L_cover:Covers 8 4 8 10 0 (116391821/11184800) (139879901/13421760):=
   cover_leaf plan4_4R_L plan4_4R_L_valid (by unfold Priced;decide +kernel)
-def plan4_4R_R:Plan:=⟨(139879901/13421760),(175112021/16777200),2,13,8,4,8,10,0,166408423,10944502,636177688,100000000000,829542857156800,(5151483240469/266832262148915200),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_4R_R:Plan:=⟨(139879901/13421760),(175112021/16777200),2,13,8,4,8,10,0,166398343,10944502,636059110,100000000000,829542857156800,(5151351847669/266782526930944000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_4R_R_valid:Valid plan4_4R_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -999,19 +1040,19 @@ theorem plan4_4R_cover:Covers 8 4 8 10 0 (116391821/11184800) (175112021/1677720
   join plan4_4R_L_cover plan4_4R_R_cover
 theorem plan4_4_cover:Covers 8 4 8 10 0 (87031721/8388600) (175112021/16777200):=
   join plan4_4L_cover plan4_4R_cover
-def plan4_5990L:Plan:=⟨(175112021/16777200),(233832221/22369600),2,13,8,4,8,10,0,166375655,10960886,636177688,100000000000,829542857156800,(5151056109589/266832262148915200),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5990L:Plan:=⟨(175112021/16777200),(233832221/22369600),2,13,8,4,8,10,0,166365575,10960886,636059110,100000000000,829542857156800,(5150924716789/266782526930944000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5990L_valid:Valid plan4_5990L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5990L_cover:Covers 8 4 8 10 0 (175112021/16777200) (233832221/22369600):=
   cover_leaf plan4_5990L plan4_5990L_valid (by unfold Priced;decide +kernel)
-def plan4_5990R_part1:Plan:=⟨(233832221/22369600),(280808381/26843520),2,10,8,4,8,10,0,148625911,10969078,696074766,100000000000,680228571801600,(10754523145199/778546446755430400),⟨19758928571,1531250000,3339285714,0,2878289474,0,4686325188,180803571⟩⟩
+def plan4_5990R_part1:Plan:=⟨(233832221/22369600),(280808381/26843520),2,10,8,4,8,10,0,148616791,10969078,695945023,100000000000,680228571801600,(32262813957597/2335203994999193600),⟨19758928571,1531250000,3339285714,0,2878289474,0,4686325188,180803571⟩⟩
 theorem plan4_5990R_part1_valid:Valid plan4_5990R_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5990R_part1_cover:Covers 8 4 8 10 0 (233832221/22369600) (280808381/26843520):=
   cover_leaf plan4_5990R_part1 plan4_5990R_part1_valid (by unfold Priced;decide +kernel)
-def plan4_5990R_part2:Plan:=⟨(280808381/26843520),(351272621/33554400),2,13,8,4,8,10,0,166342887,10977270,634523125,100000000000,829542857156800,(5150628978709/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5990R_part2:Plan:=⟨(280808381/26843520),(351272621/33554400),2,13,8,4,8,10,0,166332807,10977270,634404855,100000000000,829542857156800,(5150497585909/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5990R_part2_valid:Valid plan4_5990R_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1021,19 +1062,19 @@ theorem plan4_5990R_cover:Covers 8 4 8 10 0 (233832221/22369600) (351272621/3355
   (join plan4_5990R_part1_cover plan4_5990R_part2_cover)
 theorem plan4_5990_cover:Covers 8 4 8 10 0 (175112021/16777200) (351272621/33554400):=
   join plan4_5990L_cover plan4_5990R_cover
-def plan4_5991L_L:Plan:=⟨(351272621/33554400),(468713021/44739200),2,13,8,4,8,10,0,166326503,10985462,634523125,100000000000,829542857156800,(5150415413269/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991L_L:Plan:=⟨(351272621/33554400),(468713021/44739200),2,13,8,4,8,10,0,166316423,10985462,634404855,100000000000,829542857156800,(735754860067/38012668870656000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991L_L_valid:Valid plan4_5991L_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5991L_L_cover:Covers 8 4 8 10 0 (351272621/33554400) (468713021/44739200):=
   cover_leaf plan4_5991L_L plan4_5991L_L_valid (by unfold Priced;decide +kernel)
-def plan4_5991L_R_part1:Plan:=⟨(468713021/44739200),(562665341/53687040),2,13,8,4,8,10,0,166318311,10989558,634523125,100000000000,829542857156800,(5150308630549/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991L_R_part1:Plan:=⟨(468713021/44739200),(562665341/53687040),2,13,8,4,8,10,0,166308231,10989558,634404855,100000000000,829542857156800,(5150177237749/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991L_R_part1_valid:Valid plan4_5991L_R_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5991L_R_part1_cover:Covers 8 4 8 10 0 (468713021/44739200) (562665341/53687040):=
   cover_leaf plan4_5991L_R_part1 plan4_5991L_R_part1_valid (by unfold Priced;decide +kernel)
-def plan4_5991L_R_part2:Plan:=⟨(562665341/53687040),(703593821/67108800),2,13,8,4,8,10,0,166310119,10993654,634523125,100000000000,829542857156800,(5150201847829/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991L_R_part2:Plan:=⟨(562665341/53687040),(703593821/67108800),2,13,8,4,8,10,0,166300039,10993654,634404855,100000000000,829542857156800,(5150070455029/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991L_R_part2_valid:Valid plan4_5991L_R_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1043,19 +1084,19 @@ theorem plan4_5991L_R_cover:Covers 8 4 8 10 0 (468713021/44739200) (703593821/67
   (join plan4_5991L_R_part1_cover plan4_5991L_R_part2_cover)
 theorem plan4_5991L_cover:Covers 8 4 8 10 0 (351272621/33554400) (703593821/67108800):=
   join plan4_5991L_L_cover plan4_5991L_R_cover
-def plan4_5991RL_part1:Plan:=⟨(703593821/67108800),(938474621/89478400),2,13,8,4,8,10,0,166301927,10997750,634523125,100000000000,829542857156800,(5150095065109/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991RL_part1:Plan:=⟨(703593821/67108800),(938474621/89478400),2,13,8,4,8,10,0,166291847,10997750,634404855,100000000000,829542857156800,(5149963672309/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991RL_part1_valid:Valid plan4_5991RL_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5991RL_part1_cover:Covers 8 4 8 10 0 (703593821/67108800) (938474621/89478400):=
   cover_leaf plan4_5991RL_part1 plan4_5991RL_part1_valid (by unfold Priced;decide +kernel)
-def plan4_5991RL_part2:Plan:=⟨(938474621/89478400),(1126379261/107374080),2,13,8,4,8,10,0,166297831,10999798,634523125,100000000000,829542857156800,(5150041673749/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991RL_part2:Plan:=⟨(938474621/89478400),(1126379261/107374080),2,13,8,4,8,10,0,166287751,10999798,634404855,100000000000,829542857156800,(735701468707/38012668870656000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991RL_part2_valid:Valid plan4_5991RL_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5991RL_part2_cover:Covers 8 4 8 10 0 (938474621/89478400) (1126379261/107374080):=
   cover_leaf plan4_5991RL_part2 plan4_5991RL_part2_valid (by unfold Priced;decide +kernel)
-def plan4_5991RL_part3:Plan:=⟨(1126379261/107374080),(1408236221/134217600),2,13,8,4,8,10,0,166293735,11001846,634523125,100000000000,829542857156800,(5149988282389/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991RL_part3:Plan:=⟨(1126379261/107374080),(1408236221/134217600),2,13,8,4,8,10,0,166283655,11001846,634404855,100000000000,829542857156800,(5149856889589/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991RL_part3_valid:Valid plan4_5991RL_part3:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1063,13 +1104,13 @@ theorem plan4_5991RL_part3_cover:Covers 8 4 8 10 0 (1126379261/107374080) (14082
   cover_leaf plan4_5991RL_part3 plan4_5991RL_part3_valid (by unfold Priced;decide +kernel)
 theorem plan4_5991RL_cover:Covers 8 4 8 10 0 (703593821/67108800) (1408236221/134217600):=
   (join (join plan4_5991RL_part1_cover plan4_5991RL_part2_cover) plan4_5991RL_part3_cover)
-def plan4_5991RR_L_part1:Plan:=⟨(1408236221/134217600),(1877997821/178956800),2,13,8,4,8,10,0,166289639,11003894,634523125,100000000000,829542857156800,(5149934891029/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991RR_L_part1:Plan:=⟨(1408236221/134217600),(1877997821/178956800),2,13,8,4,8,10,0,166279559,11003894,634404855,100000000000,829542857156800,(5149803498229/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991RR_L_part1_valid:Valid plan4_5991RR_L_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5991RR_L_part1_cover:Covers 8 4 8 10 0 (1408236221/134217600) (1877997821/178956800):=
   cover_leaf plan4_5991RR_L_part1 plan4_5991RR_L_part1_valid (by unfold Priced;decide +kernel)
-def plan4_5991RR_L_part2:Plan:=⟨(1877997821/178956800),(2817521021/268435200),2,13,8,4,8,10,0,166285543,11005942,634523125,100000000000,829542857156800,(5149881499669/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991RR_L_part2:Plan:=⟨(1877997821/178956800),(2817521021/268435200),2,13,8,4,8,10,0,166275463,11005942,634404855,100000000000,829542857156800,(5149750106869/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991RR_L_part2_valid:Valid plan4_5991RR_L_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1077,25 +1118,25 @@ theorem plan4_5991RR_L_part2_cover:Covers 8 4 8 10 0 (1877997821/178956800) (281
   cover_leaf plan4_5991RR_L_part2 plan4_5991RR_L_part2_valid (by unfold Priced;decide +kernel)
 theorem plan4_5991RR_L_cover:Covers 8 4 8 10 0 (1408236221/134217600) (2817521021/268435200):=
   (join plan4_5991RR_L_part1_cover plan4_5991RR_L_part2_cover)
-def plan4_5991RR_R_part1:Plan:=⟨(2817521021/268435200),(3757044221/357913600),2,13,8,4,8,10,0,166283495,11006966,634523125,100000000000,829542857156800,(5149854803989/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991RR_R_part1:Plan:=⟨(2817521021/268435200),(3757044221/357913600),2,13,8,4,8,10,0,166273415,11006966,634404855,100000000000,829542857156800,(735674773027/38012668870656000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991RR_R_part1_valid:Valid plan4_5991RR_R_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5991RR_R_part1_cover:Covers 8 4 8 10 0 (2817521021/268435200) (3757044221/357913600):=
   cover_leaf plan4_5991RR_R_part1 plan4_5991RR_R_part1_valid (by unfold Priced;decide +kernel)
-def plan4_5991RR_R_part2:Plan:=⟨(3757044221/357913600),(5636090621/536870400),2,13,8,4,8,10,0,166281447,11007990,634523125,100000000000,829542857156800,(5149828108309/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991RR_R_part2:Plan:=⟨(3757044221/357913600),(5636090621/536870400),2,13,8,4,8,10,0,166271367,11007990,634404855,100000000000,829542857156800,(5149696715509/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991RR_R_part2_valid:Valid plan4_5991RR_R_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5991RR_R_part2_cover:Covers 8 4 8 10 0 (3757044221/357913600) (5636090621/536870400):=
   cover_leaf plan4_5991RR_R_part2 plan4_5991RR_R_part2_valid (by unfold Priced;decide +kernel)
-def plan4_5991RR_R_part3:Plan:=⟨(5636090621/536870400),(11273229821/1073740800),2,13,8,4,8,10,0,166279399,11009014,634523125,100000000000,829542857156800,(5149801412629/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991RR_R_part3:Plan:=⟨(5636090621/536870400),(11273229821/1073740800),2,13,8,4,8,10,0,166269319,11009014,634404855,100000000000,829542857156800,(5149670019829/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991RR_R_part3_valid:Valid plan4_5991RR_R_part3:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan4_5991RR_R_part3_cover:Covers 8 4 8 10 0 (5636090621/536870400) (11273229821/1073740800):=
   cover_leaf plan4_5991RR_R_part3 plan4_5991RR_R_part3_valid (by unfold Priced;decide +kernel)
-def plan4_5991RR_R_part4:Plan:=⟨(11273229821/1073740800),(21/2),2,13,8,4,8,10,0,166277351,11010038,634523125,100000000000,829542857156800,(5149774716949/266138288128000000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
+def plan4_5991RR_R_part4:Plan:=⟨(11273229821/1073740800),(21/2),2,13,8,4,8,10,0,166267271,11010038,634404855,100000000000,829542857156800,(5149643324149/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,0,2477678571,247767857⟩⟩
 theorem plan4_5991RR_R_part4_valid:Valid plan4_5991RR_R_part4:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1112,27 +1153,35 @@ theorem plan4_5991_cover:Covers 8 4 8 10 0 (351272621/33554400) (21/2):=
 theorem plan4_5_cover:Covers 8 4 8 10 0 (175112021/16777200) (21/2):=
  join plan4_5990_cover plan4_5991_cover
 theorem cover4:Covers 8 4 8 10 0 (10485748/1048575) (21/2):=(join (join plan4_0_cover (join plan4_1_cover plan4_2_cover)) (join plan4_3_cover (join plan4_4_cover plan4_5_cover)))
-def plan5_0_part1:Plan:=⟨(10485748/1048575),(169239977/16777200),2,9,8,4,9,10,0,143497949,10577499,722886607,10000000000,63365714355200,(3709000047153/303200618728652800),⟨1864285714,153125000,311607143,0,563169643,563169643,0,15848214⟩⟩
+def plan5_0_part1:Plan:=⟨(10485748/1048575),(169239977/16777200),2,9,8,4,9,10,0,143489149,10577499,722751867,100000000000,633657142854400,(3708915298753/303144104676556800),⟨18642857143,1531250000,3116071429,0,4046875000,21552780281,0,158482143⟩⟩
 theorem plan5_0_part1_valid:Valid plan5_0_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan5_0_part1_cover:Covers 8 4 9 10 0 (10485748/1048575) (169239977/16777200):=
   cover_leaf plan5_0_part1 plan5_0_part1_valid (by unfold Priced;decide +kernel)
-def plan5_0_part2:Plan:=⟨(169239977/16777200),(28451331/2796200),2,9,8,4,9,10,0,143314447,10669250,722886607,10000000000,63365714355200,(1853616415571/151600309364326400),⟨1864285714,153125000,311607143,0,563169643,563169643,0,15848214⟩⟩
-theorem plan5_0_part2_valid:Valid plan5_0_part2:=by
+def plan5_0_part2X:Plan:=⟨(169239977/16777200),(339947963/33554400),2,9,8,4,9,10,0,143397399,10623374,722751867,100000000000,633657142854400,(1854015850189/151572052338278400),⟨18642857143,1531250000,3116071429,0,4046875000,5631696429,0,158482143⟩⟩
+theorem plan5_0_part2X_valid:Valid plan5_0_part2X:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_0_part2X_cover:Covers 8 4 9 10 0 (169239977/16777200) (339947963/33554400):=
+  cover_leaf plan5_0_part2X plan5_0_part2X_valid (by unfold Priced;decide +kernel)
+def plan5_0_part2Y:Plan:=⟨(339947963/33554400),(28451331/2796200),2,9,8,4,9,10,0,143305647,10669250,722751867,100000000000,633657142854400,(1853574041371/151572052338278400),⟨18642857143,1531250000,3116071429,0,4046875000,5631696429,0,158482143⟩⟩
+theorem plan5_0_part2Y_valid:Valid plan5_0_part2Y:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_0_part2Y_cover:Covers 8 4 9 10 0 (339947963/33554400) (28451331/2796200):=
+  cover_leaf plan5_0_part2Y plan5_0_part2Y_valid (by unfold Priced;decide +kernel)
 theorem plan5_0_part2_cover:Covers 8 4 9 10 0 (169239977/16777200) (28451331/2796200):=
-  cover_leaf plan5_0_part2 plan5_0_part2_valid (by unfold Priced;decide +kernel)
+  join plan5_0_part2X_cover plan5_0_part2Y_cover
 theorem plan5_0_cover:Covers 8 4 9 10 0 (10485748/1048575) (28451331/2796200):=
   (join plan5_0_part1_cover plan5_0_part2_cover)
-def plan5_1L:Plan:=⟨(28451331/2796200),(31171271/3050400),2,9,8,4,9,10,0,143222697,10715125,722886607,10000000000,63365714355200,(3706349232767/303200618728652800),⟨1864285714,153125000,311607143,0,563169643,563169643,0,15848214⟩⟩
+def plan5_1L:Plan:=⟨(28451331/2796200),(31171271/3050400),2,9,8,4,9,10,0,143213897,10715125,722751867,100000000000,633657142854400,(1235421494789/101048034892185600),⟨18642857143,1531250000,3116071429,0,4046875000,5631696429,0,158482143⟩⟩
 theorem plan5_1L_valid:Valid plan5_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan5_1L_cover:Covers 8 4 9 10 0 (28451331/2796200) (31171271/3050400):=
   cover_leaf plan5_1L plan5_1L_valid (by unfold Priced;decide +kernel)
-def plan5_1R:Plan:=⟨(31171271/3050400),(34435199/3355440),2,9,8,4,9,10,0,143130947,10761000,720751043,10000000000,63365714355200,(463183204299/37788112283238400),⟨1864285714,153125000,311607143,0,563169643,563169643,0,15848214⟩⟩
+def plan5_1R:Plan:=⟨(31171271/3050400),(34435199/3355440),2,9,8,4,9,10,0,143122147,10761000,720616701,100000000000,633657142854400,(463172610749/37781068893388800),⟨18642857143,1531250000,3116071429,0,4046875000,5631696429,0,158482143⟩⟩
 theorem plan5_1R_valid:Valid plan5_1R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1140,27 +1189,35 @@ theorem plan5_1R_cover:Covers 8 4 9 10 0 (31171271/3050400) (34435199/3355440):=
   cover_leaf plan5_1R plan5_1R_valid (by unfold Priced;decide +kernel)
 theorem plan5_1_cover:Covers 8 4 9 10 0 (28451331/2796200) (34435199/3355440):=
   join plan5_1L_cover plan5_1R_cover
-def plan5_2L:Plan:=⟨(34435199/3355440),(115273333/11184800),2,9,8,4,9,10,0,143039197,10806875,720751043,10000000000,63365714355200,(3704582036017/302304898265907200),⟨1864285714,153125000,311607143,0,563169643,563169643,0,15848214⟩⟩
+def plan5_2L:Plan:=⟨(34435199/3355440),(115273333/11184800),2,9,8,4,9,10,0,143030397,10806875,720616701,100000000000,633657142854400,(529213898231/43178364449587200),⟨18642857143,1531250000,3116071429,0,4046875000,5631696429,0,158482143⟩⟩
 theorem plan5_2L_valid:Valid plan5_2L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan5_2L_cover:Covers 8 4 9 10 0 (34435199/3355440) (115273333/11184800):=
   cover_leaf plan5_2L plan5_2L_valid (by unfold Priced;decide +kernel)
-def plan5_2R:Plan:=⟨(115273333/11184800),(43411001/4194300),2,12,8,4,9,10,0,160680805,10852751,654964199,100000000000,778171428568000,(7625299670833/439539033555599360),⟨21991071429,1531250000,3785714286,0,2968952922,2968952922,0,225446429⟩⟩
-theorem plan5_2R_valid:Valid plan5_2R:=by
+def plan5_2RX:Plan:=⟨(115273333/11184800),(693108007/67108800),2,12,8,4,9,10,0,160716921,10829813,654842119,100000000000,778171428568000,(38130026544263/2197285535272140800),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
+theorem plan5_2RX_valid:Valid plan5_2RX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_2RX_cover:Covers 8 4 9 10 0 (115273333/11184800) (693108007/67108800):=
+  cover_leaf plan5_2RX plan5_2RX_valid (by unfold Priced;decide +kernel)
+def plan5_2RY:Plan:=⟨(693108007/67108800),(43411001/4194300),2,12,8,4,9,10,0,160671045,10852751,654842119,100000000000,778171428568000,(7625108978977/439457107054428160),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
+theorem plan5_2RY_valid:Valid plan5_2RY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_2RY_cover:Covers 8 4 9 10 0 (693108007/67108800) (43411001/4194300):=
+  cover_leaf plan5_2RY plan5_2RY_valid (by unfold Priced;decide +kernel)
 theorem plan5_2R_cover:Covers 8 4 9 10 0 (115273333/11184800) (43411001/4194300):=
-  cover_leaf plan5_2R plan5_2R_valid (by unfold Priced;decide +kernel)
+  join plan5_2RX_cover plan5_2RY_cover
 theorem plan5_2_cover:Covers 8 4 9 10 0 (34435199/3355440) (43411001/4194300):=
   join plan5_2L_cover plan5_2R_cover
-def plan5_3LA:Plan:=⟨(43411001/4194300),(9280587/894784),2,12,8,4,9,10,0,160634931,10875688,654964199,100000000000,778171428568000,(4765252112521/274711895972249600),⟨21991071429,1531250000,3785714286,0,2968952922,2968952922,0,225446429⟩⟩
+def plan5_3LA:Plan:=⟨(43411001/4194300),(9280587/894784),2,12,8,4,9,10,0,160625171,10875688,654842119,100000000000,778171428568000,(4765132930111/274660691909017600),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
 theorem plan5_3LA_valid:Valid plan5_3LA:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan5_3LA_cover:Covers 8 4 9 10 0 (43411001/4194300) (9280587/894784):=
   cover_leaf plan5_3LA plan5_3LA_valid (by unfold Priced;decide +kernel)
-def plan5_3LB:Plan:=⟨(9280587/894784),(348756017/33554400),2,12,8,4,9,10,0,160589055,10898626,654964199,100000000000,778171428568000,(3811753525079/219769516777799680),⟨21991071429,1531250000,3785714286,0,2968952922,2968952922,0,225446429⟩⟩
+def plan5_3LB:Plan:=⟨(9280587/894784),(348756017/33554400),2,12,8,4,9,10,0,160579295,10898626,654842119,100000000000,778171428568000,(3811658179151/219728553527214080),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
 theorem plan5_3LB_valid:Valid plan5_3LB:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1168,13 +1225,13 @@ theorem plan5_3LB_cover:Covers 8 4 9 10 0 (9280587/894784) (348756017/33554400):
   cover_leaf plan5_3LB plan5_3LB_valid (by unfold Priced;decide +kernel)
 theorem plan5_3L_cover:Covers 8 4 9 10 0 (43411001/4194300) (348756017/33554400):=
   join plan5_3LA_cover plan5_3LB_cover
-def plan5_3Rl:Plan:=⟨(348756017/33554400),(698980043/67108800),2,12,8,4,9,10,0,160543179,10921564,654964199,100000000000,778171428568000,(9528263400353/549423791944499200),⟨21991071429,1531250000,3785714286,0,2968952922,2968952922,0,225446429⟩⟩
+def plan5_3Rl:Plan:=⟨(348756017/33554400),(698980043/67108800),2,12,8,4,9,10,0,160533419,10921564,654842119,100000000000,778171428568000,(9528025035533/549321383818035200),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
 theorem plan5_3Rl_valid:Valid plan5_3Rl:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan5_3Rl_cover:Covers 8 4 9 10 0 (348756017/33554400) (698980043/67108800):=
   cover_leaf plan5_3Rl plan5_3Rl_valid (by unfold Priced;decide +kernel)
-def plan5_3Rr:Plan:=⟨(698980043/67108800),(58370671/5592400),2,13,8,4,9,10,0,166408425,10944501,636177688,100000000000,829542857152000,(5151483266539/266832262148915200),⟨23107142857,1531250000,4008928571,0,2477678571,2477678571,0,247767857⟩⟩
+def plan5_3Rr:Plan:=⟨(698980043/67108800),(58370671/5592400),2,13,8,4,9,10,0,166398345,10944501,636059110,100000000000,829542857156800,(5151351873739/266782526930944000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
 theorem plan5_3Rr_valid:Valid plan5_3Rr:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1184,13 +1241,13 @@ theorem plan5_3R_cover:Covers 8 4 9 10 0 (348756017/33554400) (58370671/5592400)
   join plan5_3Rl_cover plan5_3Rr_cover
 theorem plan5_3_cover:Covers 8 4 9 10 0 (43411001/4194300) (58370671/5592400):=
   join plan5_3L_cover plan5_3R_cover
-def plan5_4990_L:Plan:=⟨(58370671/5592400),(63810551/6100800),2,11,8,4,9,10,0,154540309,10967439,674894010,10000000000,72840000000000,(7021284681293/452913703315046400),⟨2087500000,153125000,356250000,0,380357143,380357143,0,20312500⟩⟩
+def plan5_4990_L:Plan:=⟨(58370671/5592400),(63810551/6100800),2,11,8,4,9,10,0,154530869,10967439,674768216,100000000000,728400000000000,(1404222910345/90565856878133248),⟨20875000000,1531250000,3562500000,0,1772321429,3803571429,0,203125000⟩⟩
 theorem plan5_4990_L_valid:Valid plan5_4990_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan5_4990_L_cover:Covers 8 4 9 10 0 (58370671/5592400) (63810551/6100800):=
   cover_leaf plan5_4990_L plan5_4990_L_valid (by unfold Priced;decide +kernel)
-def plan5_4990_R:Plan:=⟨(63810551/6100800),(70338407/6710880),2,11,8,4,9,10,0,154494433,10990377,674894010,10000000000,72840000000000,(35102289474229/2264568516575232000),⟨2087500000,153125000,356250000,0,380357143,380357143,0,20312500⟩⟩
+def plan5_4990_R:Plan:=⟨(63810551/6100800),(70338407/6710880),2,13,8,4,9,10,0,166306593,10990377,634404855,100000000000,829542857156800,(5150155886419/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
 theorem plan5_4990_R_valid:Valid plan5_4990_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1198,13 +1255,13 @@ theorem plan5_4990_R_cover:Covers 8 4 9 10 0 (63810551/6100800) (70338407/671088
   cover_leaf plan5_4990_R plan5_4990_R_valid (by unfold Priced;decide +kernel)
 theorem plan5_4990_cover:Covers 8 4 9 10 0 (58370671/5592400) (70338407/6710880):=
   join plan5_4990_L_cover plan5_4990_R_cover
-def plan5_4991_part1:Plan:=⟨(70338407/6710880),(234950693/22369600),2,12,8,4,9,10,0,160359679,11013314,654964199,10000000000,77817142854400,(2377826701027/137355947986124800),⟨2199107143,153125000,378571429,0,296895292,296895292,0,22544643⟩⟩
+def plan5_4991_part1:Plan:=⟨(70338407/6710880),(234950693/22369600),2,12,8,4,9,10,0,160349919,11013314,654842119,100000000000,778171428568000,(2377767870187/137330345954508800),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
 theorem plan5_4991_part1_valid:Valid plan5_4991_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan5_4991_part1_cover:Covers 8 4 9 10 0 (70338407/6710880) (234950693/22369600):=
   cover_leaf plan5_4991_part1 plan5_4991_part1_valid (by unfold Priced;decide +kernel)
-def plan5_4991_part2:Plan:=⟨(234950693/22369600),(88290011/8388600),2,12,8,4,9,10,0,160313803,11036252,654964199,10000000000,77817142854400,(37149221437/2146186687283200),⟨2199107143,153125000,378571429,0,296895292,296895292,0,22544643⟩⟩
+def plan5_4991_part2:Plan:=⟨(234950693/22369600),(88290011/8388600),2,12,8,4,9,10,0,160304043,11036252,654842119,100000000000,778171428568000,(297186417641/17166293244313600),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
 theorem plan5_4991_part2_valid:Valid plan5_4991_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1214,13 +1271,13 @@ theorem plan5_4991_cover:Covers 8 4 9 10 0 (70338407/6710880) (88290011/8388600)
   (join plan5_4991_part1_cover plan5_4991_part2_cover)
 theorem plan5_4_cover:Covers 8 4 9 10 0 (58370671/5592400) (88290011/8388600):=
  join plan5_4990_cover plan5_4991_cover
-def plan5_5990_L:Plan:=⟨(88290011/8388600),(707788097/67108800),2,12,8,4,9,10,0,160267927,11059190,653210608,10000000000,77817142854400,(2377273642909/136988193298841600),⟨2199107143,153125000,378571429,0,296895292,296895292,0,22544643⟩⟩
+def plan5_5990_L:Plan:=⟨(88290011/8388600),(707788097/67108800),2,12,8,4,9,10,0,160258167,11059190,653088855,100000000000,778171428568000,(2377214812069/136962659844096000),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
 theorem plan5_5990_L_valid:Valid plan5_5990_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan5_5990_L_cover:Covers 8 4 9 10 0 (88290011/8388600) (707788097/67108800):=
   cover_leaf plan5_5990_L plan5_5990_L_valid (by unfold Priced;decide +kernel)
-def plan5_5990_R:Plan:=⟨(707788097/67108800),(118209351/11184800),2,12,8,4,9,10,0,160222053,11082127,653210608,10000000000,77817142854400,(4753994251811/273976386597683200),⟨2199107143,153125000,378571429,0,296895292,296895292,0,22544643⟩⟩
+def plan5_5990_R:Plan:=⟨(707788097/67108800),(118209351/11184800),2,12,8,4,9,10,0,160212293,11082127,653088855,100000000000,778171428568000,(4753876590131/273925319688192000),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
 theorem plan5_5990_R_valid:Valid plan5_5990_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1228,13 +1285,13 @@ theorem plan5_5990_R_cover:Covers 8 4 9 10 0 (707788097/67108800) (118209351/111
   cover_leaf plan5_5990_R plan5_5990_R_valid (by unfold Priced;decide +kernel)
 theorem plan5_5990_cover:Covers 8 4 9 10 0 (88290011/8388600) (118209351/11184800):=
   join plan5_5990_L_cover plan5_5990_R_cover
-def plan5_5991L:Plan:=⟨(118209351/11184800),(142144823/13421760),2,12,8,4,9,10,0,160176177,11105065,653210608,10000000000,77817142854400,(4753441193693/273976386597683200),⟨2199107143,153125000,378571429,0,296895292,296895292,0,22544643⟩⟩
+def plan5_5991L:Plan:=⟨(118209351/11184800),(142144823/13421760),2,13,8,4,9,10,0,166077217,11105065,634404855,100000000000,829542857156800,(5147165970259/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
 theorem plan5_5991L_valid:Valid plan5_5991L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan5_5991L_cover:Covers 8 4 9 10 0 (118209351/11184800) (142144823/13421760):=
   cover_leaf plan5_5991L plan5_5991L_valid (by unfold Priced;decide +kernel)
-def plan5_5991R:Plan:=⟨(142144823/13421760),(178048031/16777200),2,12,8,4,9,10,0,160130303,11128002,653210608,10000000000,77817142854400,(2376444079843/136988193298841600),⟨2199107143,153125000,378571429,0,296895292,296895292,0,22544643⟩⟩
+def plan5_5991R:Plan:=⟨(142144823/13421760),(178048031/16777200),2,13,8,4,9,10,0,166031343,11128002,634404855,100000000000,829542857156800,(5146568002669/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
 theorem plan5_5991R_valid:Valid plan5_5991R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1244,48 +1301,80 @@ theorem plan5_5991_cover:Covers 8 4 9 10 0 (118209351/11184800) (178048031/16777
   join plan5_5991L_cover plan5_5991R_cover
 theorem plan5_5_cover:Covers 8 4 9 10 0 (88290011/8388600) (178048031/16777200):=
  join plan5_5990_cover plan5_5991_cover
-def plan5_6aL:Plan:=⟨(178048031/16777200),(237886711/22369600),2,12,8,4,9,10,0,160084427,11150940,653210608,10000000000,77817142854400,(37127617981/2140440520294400),⟨2199107143,153125000,378571429,0,296895292,296895292,0,22544643⟩⟩
-theorem plan5_6aL_valid:Valid plan5_6aL:=by
+def plan5_6aLX:Plan:=⟨(178048031/16777200),(1425852257/134217600),2,12,8,4,9,10,0,160097605,11139471,653088855,100000000000,778171428568000,(4752493968947/273925319688192000),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
+theorem plan5_6aLX_valid:Valid plan5_6aLX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_6aLX_cover:Covers 8 4 9 10 0 (178048031/16777200) (1425852257/134217600):=
+  cover_leaf plan5_6aLX plan5_6aLX_valid (by unfold Priced;decide +kernel)
+def plan5_6aLY:Plan:=⟨(1425852257/134217600),(237886711/22369600),2,12,8,4,9,10,0,160074667,11150940,653088855,100000000000,778171428568000,(297013589993/17120332480512000),⟨21991071429,1531250000,3785714286,0,714488636,2968952922,0,225446429⟩⟩
+theorem plan5_6aLY_valid:Valid plan5_6aLY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_6aLY_cover:Covers 8 4 9 10 0 (1425852257/134217600) (237886711/22369600):=
+  cover_leaf plan5_6aLY plan5_6aLY_valid (by unfold Priced;decide +kernel)
 theorem plan5_6aL_cover:Covers 8 4 9 10 0 (178048031/16777200) (237886711/22369600):=
-  cover_leaf plan5_6aL plan5_6aL_valid (by unfold Priced;decide +kernel)
-def plan5_6aR:Plan:=⟨(237886711/22369600),(357564071/33554400),2,13,8,4,9,10,0,165949671,11173878,634523125,100000000000,829542857152000,(5145503408149/266138288128000000),⟨23107142857,1531250000,4008928571,0,2477678571,2477678571,0,247767857⟩⟩
-theorem plan5_6aR_valid:Valid plan5_6aR:=by
+  join plan5_6aLX_cover plan5_6aLY_cover
+def plan5_6aRX:Plan:=⟨(237886711/22369600),(57151531/5368704),2,13,8,4,9,10,0,165962529,11162409,634404855,100000000000,829542857156800,(5145671012179/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
+theorem plan5_6aRX_valid:Valid plan5_6aRX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_6aRX_cover:Covers 8 4 9 10 0 (237886711/22369600) (57151531/5368704):=
+  cover_leaf plan5_6aRX plan5_6aRX_valid (by unfold Priced;decide +kernel)
+def plan5_6aRY:Plan:=⟨(57151531/5368704),(357564071/33554400),2,13,8,4,9,10,0,165939591,11173878,634404855,100000000000,829542857156800,(5145372015349/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
+theorem plan5_6aRY_valid:Valid plan5_6aRY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_6aRY_cover:Covers 8 4 9 10 0 (57151531/5368704) (357564071/33554400):=
+  cover_leaf plan5_6aRY plan5_6aRY_valid (by unfold Priced;decide +kernel)
 theorem plan5_6aR_cover:Covers 8 4 9 10 0 (237886711/22369600) (357564071/33554400):=
-  cover_leaf plan5_6aR plan5_6aR_valid (by unfold Priced;decide +kernel)
+  join plan5_6aRX_cover plan5_6aRY_cover
 theorem plan5_6a_cover:Covers 8 4 9 10 0 (178048031/16777200) (357564071/33554400):=
   join plan5_6aL_cover plan5_6aR_cover
-def plan5_6bL:Plan:=⟨(357564071/33554400),(716596151/67108800),2,13,8,4,9,10,0,165903797,11196815,634523125,100000000000,829542857152000,(5144905440559/266138288128000000),⟨23107142857,1531250000,4008928571,0,2477678571,2477678571,0,247767857⟩⟩
-theorem plan5_6bL_valid:Valid plan5_6bL:=by
+def plan5_6bLX:Plan:=⟨(357564071/33554400),(477241431/44739200),2,13,8,4,9,10,0,165916653,11185347,634404855,100000000000,829542857156800,(735010431217/38012668870656000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
+theorem plan5_6bLX_valid:Valid plan5_6bLX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_6bLX_cover:Covers 8 4 9 10 0 (357564071/33554400) (477241431/44739200):=
+  cover_leaf plan5_6bLX plan5_6bLX_valid (by unfold Priced;decide +kernel)
+def plan5_6bLY:Plan:=⟨(477241431/44739200),(716596151/67108800),2,13,8,4,9,10,0,165893717,11196815,634404855,100000000000,829542857156800,(5144774047759/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
+theorem plan5_6bLY_valid:Valid plan5_6bLY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_6bLY_cover:Covers 8 4 9 10 0 (477241431/44739200) (716596151/67108800):=
+  cover_leaf plan5_6bLY plan5_6bLY_valid (by unfold Priced;decide +kernel)
 theorem plan5_6bL_cover:Covers 8 4 9 10 0 (357564071/33554400) (716596151/67108800):=
-  cover_leaf plan5_6bL plan5_6bL_valid (by unfold Priced;decide +kernel)
-def plan5_6bR:Plan:=⟨(716596151/67108800),(107/10),2,13,8,4,9,10,0,165857921,11219753,634523125,100000000000,829542857152000,(5144307446899/266138288128000000),⟨23107142857,1531250000,4008928571,0,2477678571,2477678571,0,247767857⟩⟩
-theorem plan5_6bR_valid:Valid plan5_6bR:=by
+  join plan5_6bLX_cover plan5_6bLY_cover
+def plan5_6bRX:Plan:=⟨(716596151/67108800),(1434660311/134217600),2,13,8,4,9,10,0,165870779,11208284,634404855,100000000000,829542857156800,(5144475050929/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
+theorem plan5_6bRX_valid:Valid plan5_6bRX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_6bRX_cover:Covers 8 4 9 10 0 (716596151/67108800) (1434660311/134217600):=
+  cover_leaf plan5_6bRX plan5_6bRX_valid (by unfold Priced;decide +kernel)
+def plan5_6bRY:Plan:=⟨(1434660311/134217600),(107/10),2,13,8,4,9,10,0,165847841,11219753,634404855,100000000000,829542857156800,(5144176054099/266088682094592000),⟨23107142857,1531250000,4008928571,0,0,2477678571,0,247767857⟩⟩
+theorem plan5_6bRY_valid:Valid plan5_6bRY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan5_6bRY_cover:Covers 8 4 9 10 0 (1434660311/134217600) (107/10):=
+  cover_leaf plan5_6bRY plan5_6bRY_valid (by unfold Priced;decide +kernel)
 theorem plan5_6bR_cover:Covers 8 4 9 10 0 (716596151/67108800) (107/10):=
-  cover_leaf plan5_6bR plan5_6bR_valid (by unfold Priced;decide +kernel)
+  join plan5_6bRX_cover plan5_6bRY_cover
 theorem plan5_6b_cover:Covers 8 4 9 10 0 (357564071/33554400) (107/10):=
   join plan5_6bL_cover plan5_6bR_cover
 theorem cover5:Covers 8 4 9 10 0 (10485748/1048575) (107/10):=(join (join plan5_0_cover (join plan5_1_cover plan5_2_cover)) (join (join plan5_3_cover plan5_4_cover) (join plan5_5_cover (join plan5_6a_cover plan5_6b_cover))))
-def plan6_0:Plan:=⟨(9437173/1048575),(25515321/2796200),2,5,6,4,8,9,0,121871975,9568246,845664894,10000000000,45762307764800,(1711108618129/236465043170918400),⟨692307692,0,173076923,0,830113636,1883493230,0,19230769⟩⟩
+def plan6_0:Plan:=⟨(9437173/1048575),(25515321/2796200),2,5,6,4,8,9,0,121864455,9568246,845507269,100000000000,457623077004800,(5133220848867/709262904079155200),⟨6923076923,0,1730769231,0,8301136364,18813063005,0,192307692⟩⟩
 theorem plan6_0_valid:Valid plan6_0:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan6_0_cover:Covers 6 4 8 9 0 (9437173/1048575) (25515321/2796200):=
   cover_leaf plan6_0 plan6_0_valid (by unfold Priced;decide +kernel)
-def plan6_1L:Plan:=⟨(25515321/2796200),(30828101/3355440),2,9,6,4,8,9,0,145385383,9633782,731556933,10000000000,62608461534400,(80812214927/6634318206074880),⟨1038461538,0,259615385,0,495151099,495151099,0,28846154⟩⟩
+def plan6_1L:Plan:=⟨(25515321/2796200),(30828101/3355440),2,9,6,4,8,9,0,145376583,9633782,731420577,100000000000,626084615740800,(2989982124299/245424020143472640),⟨10384615385,0,2596153846,0,2355357143,4951510989,0,288461538⟩⟩
 theorem plan6_1L_valid:Valid plan6_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan6_1L_cover:Covers 6 4 8 9 0 (25515321/2796200) (30828101/3355440):=
   cover_leaf plan6_1L plan6_1L_valid (by unfold Priced;decide +kernel)
-def plan6_1R:Plan:=⟨(30828101/3355440),(38797271/4194300),2,9,6,4,8,9,0,145254311,9699318,729369912,10000000000,62608461534400,(2989011895979/244735931150499840),⟨1038461538,0,259615385,0,495151099,495151099,0,28846154⟩⟩
+def plan6_1R:Plan:=⟨(30828101/3355440),(38797271/4194300),2,9,6,4,8,9,0,145245511,9699318,729233963,100000000000,626084615740800,(2988942067979/244690314235740160),⟨10384615385,0,2596153846,0,2355357143,4951510989,0,288461538⟩⟩
 theorem plan6_1R_valid:Valid plan6_1R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1293,13 +1382,13 @@ theorem plan6_1R_cover:Covers 6 4 8 9 0 (30828101/3355440) (38797271/4194300):=
   cover_leaf plan6_1R plan6_1R_valid (by unfold Priced;decide +kernel)
 theorem plan6_1_cover:Covers 6 4 8 9 0 (25515321/2796200) (38797271/4194300):=
  join plan6_1L_cover plan6_1R_cover
-def plan6_2A:Plan:=⟨(38797271/4194300),(311426747/33554400),2,11,6,4,8,9,0,157011015,9732086,684359591,100000000000,719915384609600,(7085278985403/459265947195146240),⟨12115384615,0,3028846154,0,3193090340,3193090340,0,336538462⟩⟩
+def plan6_2A:Plan:=⟨(38797271/4194300),(311426747/33554400),2,11,6,4,8,9,0,157001575,9732086,684232032,100000000000,719915384609600,(1417020829999/91836068759863296),⟨12115384615,0,3028846154,0,164244186,3193090340,0,336538462⟩⟩
 theorem plan6_2A_valid:Valid plan6_2A:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan6_2A_cover:Covers 6 4 8 9 0 (38797271/4194300) (311426747/33554400):=
   cover_leaf plan6_2A plan6_2A_valid (by unfold Priced;decide +kernel)
-def plan6_2B:Plan:=⟨(311426747/33554400),(52079221/5592400),2,11,6,4,8,9,0,156945479,9764854,684359591,100000000000,719915384609600,(35420326064039/2296329735975731200),⟨12115384615,0,3028846154,0,3193090340,3193090340,0,336538462⟩⟩
+def plan6_2B:Plan:=⟨(311426747/33554400),(52079221/5592400),2,11,6,4,8,9,0,156936039,9764854,684232032,100000000000,719915384609600,(11806483962333/765300572998860800),⟨12115384615,0,3028846154,0,164244186,3193090340,0,336538462⟩⟩
 theorem plan6_2B_valid:Valid plan6_2B:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1307,13 +1396,13 @@ theorem plan6_2B_cover:Covers 6 4 8 9 0 (311426747/33554400) (52079221/5592400):
   cover_leaf plan6_2B plan6_2B_valid (by unfold Priced;decide +kernel)
 theorem plan6_2_cover:Covers 6 4 8 9 0 (38797271/4194300) (52079221/5592400):=
   join plan6_2A_cover plan6_2B_cover
-def plan6_3_L:Plan:=⟨(52079221/5592400),(62704781/6710880),2,9,6,4,8,9,0,145057701,9797623,729369912,10000000000,62608461534400,(2987451795629/244735931150499840),⟨1038461538,0,259615385,0,495151099,495151099,0,28846154⟩⟩
+def plan6_3_L:Plan:=⟨(52079221/5592400),(62704781/6710880),2,9,6,4,8,9,0,145048901,9797623,729233963,100000000000,626084615740800,(2987381967629/244690314235740160),⟨10384615385,0,2596153846,0,2355357143,4951510989,0,288461538⟩⟩
 theorem plan6_3_L_valid:Valid plan6_3_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan6_3_L_cover:Covers 6 4 8 9 0 (52079221/5592400) (62704781/6710880):=
   cover_leaf plan6_3_L plan6_3_L_valid (by unfold Priced;decide +kernel)
-def plan6_3_R:Plan:=⟨(62704781/6710880),(78643121/8388600),2,9,6,4,8,9,0,144992165,9830391,729369912,10000000000,62608461534400,(2986931767469/244735931150499840),⟨1038461538,0,259615385,0,495151099,495151099,0,28846154⟩⟩
+def plan6_3_R:Plan:=⟨(62704781/6710880),(78643121/8388600),2,9,6,4,8,9,0,144983365,9830391,729233963,100000000000,626084615740800,(2986861939469/244690314235740160),⟨10384615385,0,2596153846,0,2355357143,4951510989,0,288461538⟩⟩
 theorem plan6_3_R_valid:Valid plan6_3_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1321,13 +1410,13 @@ theorem plan6_3_R_cover:Covers 6 4 8 9 0 (62704781/6710880) (78643121/8388600):=
   cover_leaf plan6_3_R plan6_3_R_valid (by unfold Priced;decide +kernel)
 theorem plan6_3_cover:Covers 6 4 8 9 0 (52079221/5592400) (78643121/8388600):=
   join plan6_3_L_cover plan6_3_R_cover
-def plan6_4L:Plan:=⟨(78643121/8388600),(105207021/11184800),2,9,6,4,8,9,0,144926629,9863159,729369912,10000000000,62608461534400,(2986411739309/244735931150499840),⟨1038461538,0,259615385,0,495151099,495151099,0,28846154⟩⟩
+def plan6_4L:Plan:=⟨(78643121/8388600),(105207021/11184800),2,9,6,4,8,9,0,144917829,9863159,729233963,100000000000,626084615740800,(2986341911309/244690314235740160),⟨10384615385,0,2596153846,0,2355357143,4951510989,0,288461538⟩⟩
 theorem plan6_4L_valid:Valid plan6_4L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan6_4L_cover:Covers 6 4 8 9 0 (78643121/8388600) (105207021/11184800):=
   cover_leaf plan6_4L plan6_4L_valid (by unfold Priced;decide +kernel)
-def plan6_4R:Plan:=⟨(105207021/11184800),(158334821/16777200),2,9,6,4,8,9,0,144861093,9895927,729369912,10000000000,62608461534400,(2985891711149/244735931150499840),⟨1038461538,0,259615385,0,495151099,495151099,0,28846154⟩⟩
+def plan6_4R:Plan:=⟨(105207021/11184800),(158334821/16777200),2,13,6,4,8,9,0,168495493,9895927,642763310,100000000000,824480769238400,(1298176555971/67398618054656000),⟨20324519231,1531250000,3932692308,0,0,2401442308,0,266826923⟩⟩
 theorem plan6_4R_valid:Valid plan6_4R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1335,19 +1424,19 @@ theorem plan6_4R_cover:Covers 6 4 8 9 0 (105207021/11184800) (158334821/16777200
   cover_leaf plan6_4R plan6_4R_valid (by unfold Priced;decide +kernel)
 theorem plan6_4_cover:Covers 6 4 8 9 0 (78643121/8388600) (158334821/16777200):=
   join plan6_4L_cover plan6_4R_cover
-def plan6_5L:Plan:=⟨(158334821/16777200),(317718221/33554400),2,12,6,4,8,9,0,162528917,9928695,662073735,100000000000,771630769228800,(6393182841871/370258468667392000),⟨16567725753,847826087,3506061873,0,2658235786,2658235786,0,295359532⟩⟩
+def plan6_5L:Plan:=⟨(158334821/16777200),(317718221/33554400),2,12,6,4,8,9,0,162519157,9928695,661950330,100000000000,771630769228800,(19179065298253/1110568366768128000),⟨16567725753,847826087,3506061873,0,0,2658235786,0,295359532⟩⟩
 theorem plan6_5L_valid:Valid plan6_5L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan6_5L_cover:Covers 6 4 8 9 0 (158334821/16777200) (317718221/33554400):=
   cover_leaf plan6_5L plan6_5L_valid (by unfold Priced;decide +kernel)
-def plan6_5R_part1:Plan:=⟨(317718221/33554400),(3183767281/335544000),2,9,6,4,8,9,0,144754401,9949273,727195927,10000000000,62608461534400,(2985045110129/244006462831984640),⟨1038461538,0,259615385,0,495151099,495151099,0,28846154⟩⟩
+def plan6_5R_part1:Plan:=⟨(317718221/33554400),(3183767281/335544000),2,13,6,4,8,9,0,168388801,9949273,641074045,100000000000,824480769238400,(1297819937961/67221485780992000),⟨20324519231,1531250000,3932692308,0,0,2401442308,0,266826923⟩⟩
 theorem plan6_5R_part1_valid:Valid plan6_5R_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan6_5R_part1_cover:Covers 6 4 8 9 0 (317718221/33554400) (3183767281/335544000):=
   cover_leaf plan6_5R_part1 plan6_5R_part1_valid (by unfold Priced;decide +kernel)
-def plan6_5R_part2:Plan:=⟨(3183767281/335544000),(9508/1000),2,10,6,4,8,9,0,150624363,9969852,704110282,100000000000,672200000000000,(8129620121909/590650514446745600),⟨11250000000,0,2812500000,0,4046474359,4046474359,0,312500000⟩⟩
+def plan6_5R_part2:Plan:=⟨(3183767281/335544000),(9508/1000),2,10,6,4,8,9,0,150615243,9969852,703979042,100000000000,672200000000000,(625340446313/45426186335027200),⟨11250000000,0,2812500000,0,1233974359,4046474359,0,312500000⟩⟩
 theorem plan6_5R_part2_valid:Valid plan6_5R_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1358,13 +1447,13 @@ theorem plan6_5R_cover:Covers 6 4 8 9 0 (317718221/33554400) (9508/1000):=
 theorem plan6_5_cover:Covers 6 4 8 9 0 (158334821/16777200) (9508/1000):=
   join plan6_5L_cover plan6_5R_cover
 theorem cover6:Covers 6 4 8 9 0 (9437173/1048575) (9508/1000):=(join (join plan6_0_cover (join plan6_1_cover plan6_2_cover)) (join plan6_3_cover (join plan6_4_cover plan6_5_cover)))
-def plan7_0A:Plan:=⟨(8388598/1048575),(135266147/16777200),2,5,6,4,6,8,0,124100197,8454135,857554761,100000000000,454033333376000,(1035884472419/143873814571253760),⟨12656250000,1531250000,3197916667,0,17924383073,0,9377604167,208333333⟩⟩
+def plan7_0A:Plan:=⟨(8388598/1048575),(135266147/16777200),2,5,6,4,6,8,0,124092677,8454135,857394920,100000000000,454033333452800,(1035862732099/143846997701427200),⟨12656250000,1531250000,3197916667,0,7710937500,0,9377604167,208333333⟩⟩
 theorem plan7_0A_valid:Valid plan7_0A:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan7_0A_cover:Covers 6 4 6 8 0 (8388598/1048575) (135266147/16777200):=
   cover_leaf plan7_0A plan7_0A_valid (by unfold Priced;decide +kernel)
-def plan7_0B:Plan:=⟨(135266147/16777200),(22719121/2796200),2,5,6,4,6,8,0,123969125,8519671,857554761,100000000000,454033333376000,(1035505543267/143873814571253760),⟨5000000000,0,1666666667,0,9377604167,0,9377604167,208333333⟩⟩
+def plan7_0B:Plan:=⟨(135266147/16777200),(22719121/2796200),2,5,6,4,6,8,0,123961605,8519671,857394920,100000000000,454033333452800,(1035483802947/143846997701427200),⟨5000000000,0,1666666667,0,7710937500,0,9377604167,208333333⟩⟩
 theorem plan7_0B_valid:Valid plan7_0B:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1372,13 +1461,13 @@ theorem plan7_0B_cover:Covers 6 4 6 8 0 (135266147/16777200) (22719121/2796200):
   cover_leaf plan7_0B plan7_0B_valid (by unfold Priced;decide +kernel)
 theorem plan7_0_cover:Covers 6 4 6 8 0 (8388598/1048575) (22719121/2796200):=
   join plan7_0A_cover plan7_0B_cover
-def plan7_1990:Plan:=⟨(22719121/2796200),(27472661/3355440),2,9,6,4,6,8,0,147482533,8585207,740437769,10000000000,62070000000000,(753812093629/62112421925355520),⟨750000000,0,250000000,0,478993056,0,478993056,31250000⟩⟩
+def plan7_1990:Plan:=⟨(22719121/2796200),(27472661/3355440),2,9,6,4,6,8,0,147473733,8585207,740299757,100000000000,620700000000000,(753794121829/62100844639682560),⟨7500000000,0,2500000000,0,2289930556,0,4789930556,312500000⟩⟩
 theorem plan7_1990_valid:Valid plan7_1990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan7_1990_cover:Covers 6 4 6 8 0 (22719121/2796200) (27472661/3355440):=
   cover_leaf plan7_1990 plan7_1990_valid (by unfold Priced;decide +kernel)
-def plan7_1991:Plan:=⟨(27472661/3355440),(34602971/4194300),2,9,6,4,6,8,0,147351461,8650743,738197407,10000000000,62070000000000,(753544411837/61924486739394560),⟨750000000,0,250000000,0,478993056,0,478993056,31250000⟩⟩
+def plan7_1991:Plan:=⟨(27472661/3355440),(34602971/4194300),2,9,6,4,6,8,0,147342661,8650743,738059813,100000000000,620700000000000,(753526440037/61912944518103040),⟨7500000000,0,2500000000,0,2289930556,0,4789930556,312500000⟩⟩
 theorem plan7_1991_valid:Valid plan7_1991:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1386,13 +1475,13 @@ theorem plan7_1991_cover:Covers 6 4 6 8 0 (27472661/3355440) (34602971/4194300):
   cover_leaf plan7_1991 plan7_1991_valid (by unfold Priced;decide +kernel)
 theorem plan7_1_cover:Covers 6 4 6 8 0 (22719121/2796200) (34602971/4194300):=
  join plan7_1990_cover plan7_1991_cover
-def plan7_2990:Plan:=⟨(34602971/4194300),(46486821/5592400),2,11,6,4,6,8,0,159042629,8716279,692125395,10000000000,70896666990400,(5952391595847/387064575033344000),⟨0,0,0,0,16051136,291666667,16051136,36458333⟩⟩
+def plan7_2990:Plan:=⟨(34602971/4194300),(46486821/5592400),2,11,6,4,6,8,0,159033189,8716279,691996388,100000000000,708966666939200,(17856725773941/1160977287269580800),⟨0,0,0,0,160511364,2916666667,160511364,364583333⟩⟩
 theorem plan7_2990_valid:Valid plan7_2990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan7_2990_cover:Covers 6 4 6 8 0 (34602971/4194300) (46486821/5592400):=
   cover_leaf plan7_2990 plan7_2990_valid (by unfold Priced;decide +kernel)
-def plan7_2991:Plan:=⟨(46486821/5592400),(70254521/8388600),2,11,6,4,6,8,0,158911555,8781816,690167467,10000000000,70896666990400,(17850940252731/1157908867003187200),⟨0,0,0,0,16051136,291666667,16051136,36458333⟩⟩
+def plan7_2991:Plan:=⟨(46486821/5592400),(70254521/8388600),2,11,6,4,6,8,0,158902115,8781816,690038826,100000000000,708966666939200,(5950163746377/385897681072947200),⟨0,0,0,0,160511364,2916666667,160511364,364583333⟩⟩
 theorem plan7_2991_valid:Valid plan7_2991:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1400,13 +1489,13 @@ theorem plan7_2991_cover:Covers 6 4 6 8 0 (46486821/5592400) (70254521/8388600):
   cover_leaf plan7_2991 plan7_2991_valid (by unfold Priced;decide +kernel)
 theorem plan7_2_cover:Covers 6 4 6 8 0 (34602971/4194300) (70254521/8388600):=
  join plan7_2990_cover plan7_2991_cover
-def plan7_3L:Plan:=⟨(70254521/8388600),(141557621/16777200),2,11,6,4,6,8,0,158780483,8847352,690167467,10000000000,70896666990400,(17844705813051/1157908867003187200),⟨0,0,0,0,16051136,291666667,16051136,36458333⟩⟩
+def plan7_3L:Plan:=⟨(70254521/8388600),(141557621/16777200),2,11,6,4,6,8,0,158771043,8847352,690038826,100000000000,708966666939200,(5948085599817/385897681072947200),⟨0,0,0,0,160511364,2916666667,160511364,364583333⟩⟩
 theorem plan7_3L_valid:Valid plan7_3L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan7_3L_cover:Covers 6 4 6 8 0 (70254521/8388600) (141557621/16777200):=
   cover_leaf plan7_3L plan7_3L_valid (by unfold Priced;decide +kernel)
-def plan7_3R:Plan:=⟨(141557621/16777200),(17/2),2,11,6,4,6,8,0,158649411,8912888,690167467,10000000000,70896666990400,(1621679215761/105264442454835200),⟨0,0,0,0,16051136,291666667,16051136,36458333⟩⟩
+def plan7_3R:Plan:=⟨(141557621/16777200),(17/2),2,11,6,4,6,8,0,158639971,8912888,690038826,100000000000,708966666939200,(5946007453257/385897681072947200),⟨0,0,0,0,160511364,2916666667,160511364,364583333⟩⟩
 theorem plan7_3R_valid:Valid plan7_3R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1415,13 +1504,13 @@ theorem plan7_3R_cover:Covers 6 4 6 8 0 (141557621/16777200) (17/2):=
 theorem plan7_3_cover:Covers 6 4 6 8 0 (70254521/8388600) (17/2):=
   join plan7_3L_cover plan7_3R_cover
 theorem cover7:Covers 6 4 6 8 0 (8388598/1048575) (17/2):=(join (join plan7_0_cover plan7_1_cover) (join plan7_2_cover plan7_3_cover))
-def plan8_0A:Plan:=⟨(8388598/1048575),(135266147/16777200),2,5,6,4,7,8,0,124100197,8454135,857554761,100000000000,454033333350400,(1035884472419/143873814571253760),⟨12656250000,1531250000,3197916667,0,17924383073,17924383073,0,208333333⟩⟩
+def plan8_0A:Plan:=⟨(8388598/1048575),(135266147/16777200),2,5,6,4,7,8,0,124092677,8454135,857394920,100000000000,454033333452800,(1035862732099/143846997701427200),⟨12656250000,1531250000,3197916667,0,7710937500,17922926334,0,208333333⟩⟩
 theorem plan8_0A_valid:Valid plan8_0A:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan8_0A_cover:Covers 6 4 7 8 0 (8388598/1048575) (135266147/16777200):=
   cover_leaf plan8_0A plan8_0A_valid (by unfold Priced;decide +kernel)
-def plan8_0B:Plan:=⟨(135266147/16777200),(22719121/2796200),2,5,6,4,7,8,0,123969125,8519671,857554761,100000000000,454033333376000,(1035505543267/143873814571253760),⟨5000000000,0,1666666667,0,9377604167,9377604167,0,208333333⟩⟩
+def plan8_0B:Plan:=⟨(135266147/16777200),(22719121/2796200),2,5,6,4,7,8,0,123961605,8519671,857394920,100000000000,454033333452800,(1035483802947/143846997701427200),⟨5000000000,0,1666666667,0,7710937500,9377604167,0,208333333⟩⟩
 theorem plan8_0B_valid:Valid plan8_0B:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1429,13 +1518,13 @@ theorem plan8_0B_cover:Covers 6 4 7 8 0 (135266147/16777200) (22719121/2796200):
   cover_leaf plan8_0B plan8_0B_valid (by unfold Priced;decide +kernel)
 theorem plan8_0_cover:Covers 6 4 7 8 0 (8388598/1048575) (22719121/2796200):=
   join plan8_0A_cover plan8_0B_cover
-def plan8_1990:Plan:=⟨(22719121/2796200),(27472661/3355440),2,9,6,4,7,8,0,147482533,8585207,740437769,10000000000,62070000000000,(753812093629/62112421925355520),⟨750000000,0,250000000,0,478993056,478993056,0,31250000⟩⟩
+def plan8_1990:Plan:=⟨(22719121/2796200),(27472661/3355440),2,9,6,4,7,8,0,147473733,8585207,740299757,100000000000,620700000000000,(753794121829/62100844639682560),⟨7500000000,0,2500000000,0,2289930556,4789930556,0,312500000⟩⟩
 theorem plan8_1990_valid:Valid plan8_1990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan8_1990_cover:Covers 6 4 7 8 0 (22719121/2796200) (27472661/3355440):=
   cover_leaf plan8_1990 plan8_1990_valid (by unfold Priced;decide +kernel)
-def plan8_1991:Plan:=⟨(27472661/3355440),(34602971/4194300),2,9,6,4,7,8,0,147351461,8650743,738197407,10000000000,62070000000000,(753544411837/61924486739394560),⟨750000000,0,250000000,0,478993056,478993056,0,31250000⟩⟩
+def plan8_1991:Plan:=⟨(27472661/3355440),(34602971/4194300),2,9,6,4,7,8,0,147342661,8650743,738059813,100000000000,620700000000000,(753526440037/61912944518103040),⟨7500000000,0,2500000000,0,2289930556,4789930556,0,312500000⟩⟩
 theorem plan8_1991_valid:Valid plan8_1991:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1443,13 +1532,13 @@ theorem plan8_1991_cover:Covers 6 4 7 8 0 (27472661/3355440) (34602971/4194300):
   cover_leaf plan8_1991 plan8_1991_valid (by unfold Priced;decide +kernel)
 theorem plan8_1_cover:Covers 6 4 7 8 0 (22719121/2796200) (34602971/4194300):=
  join plan8_1990_cover plan8_1991_cover
-def plan8_2990:Plan:=⟨(34602971/4194300),(46486821/5592400),2,11,6,4,7,8,0,159042629,8716279,692125395,10000000000,71363333446400,(5952391595847/387064575033344000),⟨875000000,0,291666667,0,307717803,307717803,0,36458333⟩⟩
+def plan8_2990:Plan:=⟨(34602971/4194300),(46486821/5592400),2,11,6,4,7,8,0,159033189,8716279,691996388,100000000000,713633333606400,(17856725773941/1160977287269580800),⟨8750000000,0,2916666667,0,160511364,3077178030,0,364583333⟩⟩
 theorem plan8_2990_valid:Valid plan8_2990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan8_2990_cover:Covers 6 4 7 8 0 (34602971/4194300) (46486821/5592400):=
   cover_leaf plan8_2990 plan8_2990_valid (by unfold Priced;decide +kernel)
-def plan8_2991:Plan:=⟨(46486821/5592400),(70254521/8388600),2,11,6,4,7,8,0,158911555,8781816,690167467,10000000000,71363333446400,(17850940252731/1157908867003187200),⟨875000000,0,291666667,0,307717803,307717803,0,36458333⟩⟩
+def plan8_2991:Plan:=⟨(46486821/5592400),(70254521/8388600),2,11,6,4,7,8,0,158902115,8781816,690038826,100000000000,713633333606400,(5950163746377/385897681072947200),⟨8750000000,0,2916666667,0,160511364,3077178030,0,364583333⟩⟩
 theorem plan8_2991_valid:Valid plan8_2991:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1457,26 +1546,42 @@ theorem plan8_2991_cover:Covers 6 4 7 8 0 (46486821/5592400) (70254521/8388600):
   cover_leaf plan8_2991 plan8_2991_valid (by unfold Priced;decide +kernel)
 theorem plan8_2_cover:Covers 6 4 7 8 0 (34602971/4194300) (70254521/8388600):=
  join plan8_2990_cover plan8_2991_cover
-def plan8_3a:Plan:=⟨(70254521/8388600),(141557621/16777200),2,11,6,4,7,8,0,158780483,8847352,690167467,10000000000,71363333446400,(17844705813051/1157908867003187200),⟨875000000,0,291666667,0,307717803,307717803,0,36458333⟩⟩
-theorem plan8_3a_valid:Valid plan8_3a:=by
+def plan8_3aX:Plan:=⟨(70254521/8388600),(94022221/11184800),2,11,6,4,7,8,0,158836579,8814584,690038826,100000000000,713633333606400,(5949124673097/385897681072947200),⟨8750000000,0,2916666667,0,160511364,3077178030,0,364583333⟩⟩
+theorem plan8_3aX_valid:Valid plan8_3aX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan8_3aX_cover:Covers 6 4 7 8 0 (70254521/8388600) (94022221/11184800):=
+  cover_leaf plan8_3aX plan8_3aX_valid (by unfold Priced;decide +kernel)
+def plan8_3aY:Plan:=⟨(94022221/11184800),(141557621/16777200),2,11,6,4,7,8,0,158771043,8847352,690038826,100000000000,713633333606400,(5948085599817/385897681072947200),⟨8750000000,0,2916666667,0,160511364,3077178030,0,364583333⟩⟩
+theorem plan8_3aY_valid:Valid plan8_3aY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan8_3aY_cover:Covers 6 4 7 8 0 (94022221/11184800) (141557621/16777200):=
+  cover_leaf plan8_3aY plan8_3aY_valid (by unfold Priced;decide +kernel)
 theorem plan8_3a_cover:Covers 6 4 7 8 0 (70254521/8388600) (141557621/16777200):=
-  cover_leaf plan8_3a plan8_3a_valid (by unfold Priced;decide +kernel)
-def plan8_3b:Plan:=⟨(141557621/16777200),(17/2),2,11,6,4,7,8,0,158649411,8912888,690167467,10000000000,71363333446400,(1621679215761/105264442454835200),⟨875000000,0,291666667,0,307717803,307717803,0,36458333⟩⟩
-theorem plan8_3b_valid:Valid plan8_3b:=by
+  join plan8_3aX_cover plan8_3aY_cover
+def plan8_3bX:Plan:=⟨(141557621/16777200),(284163821/33554400),2,11,6,4,7,8,0,158705507,8880120,690038826,100000000000,713633333606400,(5947046526537/385897681072947200),⟨8750000000,0,2916666667,0,160511364,3077178030,0,364583333⟩⟩
+theorem plan8_3bX_valid:Valid plan8_3bX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan8_3bX_cover:Covers 6 4 7 8 0 (141557621/16777200) (284163821/33554400):=
+  cover_leaf plan8_3bX plan8_3bX_valid (by unfold Priced;decide +kernel)
+def plan8_3bY:Plan:=⟨(284163821/33554400),(17/2),2,11,6,4,7,8,0,158639971,8912888,690038826,100000000000,713633333606400,(5946007453257/385897681072947200),⟨8750000000,0,2916666667,0,160511364,3077178030,0,364583333⟩⟩
+theorem plan8_3bY_valid:Valid plan8_3bY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan8_3bY_cover:Covers 6 4 7 8 0 (284163821/33554400) (17/2):=
+  cover_leaf plan8_3bY plan8_3bY_valid (by unfold Priced;decide +kernel)
 theorem plan8_3b_cover:Covers 6 4 7 8 0 (141557621/16777200) (17/2):=
-  cover_leaf plan8_3b plan8_3b_valid (by unfold Priced;decide +kernel)
+  join plan8_3bX_cover plan8_3bY_cover
 theorem cover8:Covers 6 4 7 8 0 (8388598/1048575) (17/2):=(join (join plan8_0_cover plan8_1_cover) (join plan8_2_cover (join plan8_3a_cover plan8_3b_cover)))
-def plan9_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,6,10,12,0,121491645,12713971,783224009,10000000000,50940000000000,(884522868745/105122547003031552),⟨1153125000,128125000,128125000,0,1209375000,0,1209375000,0⟩⟩
+def plan9_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,6,10,12,0,121483805,12713971,783078022,100000000000,509400000000000,(884505666217/105102952959574016),⟨11531250000,1281250000,1281250000,0,12093750000,0,12093750000,0⟩⟩
 theorem plan9_0L_valid:Valid plan9_0L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan9_0L_cover:Covers 10 6 10 12 0 (12582898/1048575) (33903921/2796200):=
   cover_leaf plan9_0L plan9_0L_valid (by unfold Priced;decide +kernel)
-def plan9_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,6,10,6,10,12,0,121229501,12845043,780717686,10000000000,50940000000000,(4419738361901/523930770121687040),⟨1153125000,128125000,128125000,0,1209375000,0,1209375000,0⟩⟩
+def plan9_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,6,10,6,10,12,0,121221661,12845043,780572167,100000000000,509400000000000,(4419652349261/523833113973882880),⟨11531250000,1281250000,1281250000,0,12093750000,0,12093750000,0⟩⟩
 theorem plan9_0R_valid:Valid plan9_0R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1484,13 +1589,13 @@ theorem plan9_0R_cover:Covers 10 6 10 12 0 (33903921/2796200) (51380171/4194300)
   cover_leaf plan9_0R plan9_0R_valid (by unfold Priced;decide +kernel)
 theorem plan9_0_cover:Covers 10 6 10 12 0 (12582898/1048575) (51380171/4194300):=
  join plan9_0L_cover plan9_0R_cover
-def plan9_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,6,10,12,0,138831789,12910579,704110282,10000000000,64160000435200,(1823056936649/147662628611686400),⟨1607291667,153125000,198958333,0,595000000,0,640833333,3819444⟩⟩
+def plan9_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,6,10,12,0,138822989,12910579,703979042,100000000000,641600000435200,(1823017042949/147635105588838400),⟨16072916667,1531250000,1989583333,0,5950000000,0,6408333333,38194444⟩⟩
 theorem plan9_1L_valid:Valid plan9_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan9_1L_cover:Covers 10 6 10 12 0 (51380171/4194300) (68856421/5592400):=
   cover_leaf plan9_1L plan9_1L_valid (by unfold Priced;decide +kernel)
-def plan9_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,6,10,12,0,138700715,12976116,704110282,10000000000,64160000435200,(7289850916217/590650514446745600),⟨1607291667,153125000,198958333,0,595000000,0,640833333,3819444⟩⟩
+def plan9_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,6,10,12,0,138691915,12976116,703979042,100000000000,641600000435200,(7289691341417/590540422355353600),⟨16072916667,1531250000,1989583333,0,5950000000,0,6408333333,38194444⟩⟩
 theorem plan9_1R_valid:Valid plan9_1R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1498,13 +1603,13 @@ theorem plan9_1R_cover:Covers 10 6 10 12 0 (68856421/5592400) (103808921/8388600
   cover_leaf plan9_1R plan9_1R_valid (by unfold Priced;decide +kernel)
 theorem plan9_1_cover:Covers 10 6 10 12 0 (51380171/4194300) (103808921/8388600):=
   join plan9_1L_cover plan9_1R_cover
-def plan9_2990:Plan:=⟨(103808921/8388600),(208666421/16777200),2,11,10,6,10,12,0,150391883,13041652,660281920,10000000000,73720000000000,(8640686648789/553884619636736000),⟨1815625000,153125000,240625000,0,347697368,0,435197368,7291667⟩⟩
+def plan9_2990:Plan:=⟨(103808921/8388600),(208666421/16777200),2,11,10,6,10,12,0,150382443,13041652,660158849,100000000000,737200000000000,(8640485510709/553781380199219200),⟨18156250000,1531250000,2406250000,0,3476973684,0,4351973684,72916667⟩⟩
 theorem plan9_2990_valid:Valid plan9_2990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan9_2990_cover:Covers 10 6 10 12 0 (103808921/8388600) (208666421/16777200):=
   cover_leaf plan9_2990 plan9_2990_valid (by unfold Priced;decide +kernel)
-def plan9_2991:Plan:=⟨(208666421/16777200),(25/2),2,12,10,6,10,12,0,156171931,13107188,641193558,100000000000,787400000003200,(9364098796697/537872141018726400),⟨19197916667,1531250000,2614583333,0,2352678571,0,3436011905,90277778⟩⟩
+def plan9_2991:Plan:=⟨(208666421/16777200),(25/2),2,13,10,6,10,12,0,162072971,13107188,621474272,100000000000,839199999996800,(20280567407399/1042660809978675200),⟨20239583333,1531250000,2822916667,0,1277173913,0,2568840580,107638889⟩⟩
 theorem plan9_2991_valid:Valid plan9_2991:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1513,13 +1618,13 @@ theorem plan9_2991_cover:Covers 10 6 10 12 0 (208666421/16777200) (25/2):=
 theorem plan9_2_cover:Covers 10 6 10 12 0 (103808921/8388600) (25/2):=
  join plan9_2990_cover plan9_2991_cover
 theorem cover9:Covers 10 6 10 12 0 (12582898/1048575) (25/2):=(join plan9_0_cover (join plan9_1_cover plan9_2_cover))
-def plan10_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,6,11,12,0,121491645,12713971,783224009,10000000000,50940000000000,(884522868745/105122547003031552),⟨1153125000,128125000,128125000,0,1209375000,1930802352,0,0⟩⟩
+def plan10_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,6,11,12,0,121483805,12713971,783078022,100000000000,509400000000000,(884505666217/105102952959574016),⟨11531250000,1281250000,1281250000,0,12093750000,19348700283,0,0⟩⟩
 theorem plan10_0L_valid:Valid plan10_0L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan10_0L_cover:Covers 10 6 11 12 0 (12582898/1048575) (33903921/2796200):=
   cover_leaf plan10_0L plan10_0L_valid (by unfold Priced;decide +kernel)
-def plan10_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,8,10,6,11,12,0,133051741,12845043,729369912,100000000000,596200000115200,(3333535246673/305919913938124800),⟨15031250000,1531250000,1781250000,0,7640625000,7640625000,0,20833333⟩⟩
+def plan10_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,8,10,6,11,12,0,133043261,12845043,729233963,100000000000,596200000268800,(3333465261233/305862892794675200),⟨15031250000,1531250000,1781250000,0,7390625000,7640625000,0,20833333⟩⟩
 theorem plan10_0R_valid:Valid plan10_0R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1527,13 +1632,13 @@ theorem plan10_0R_cover:Covers 10 6 11 12 0 (33903921/2796200) (51380171/4194300
   cover_leaf plan10_0R plan10_0R_valid (by unfold Priced;decide +kernel)
 theorem plan10_0_cover:Covers 10 6 11 12 0 (12582898/1048575) (51380171/4194300):=
  join plan10_0L_cover plan10_0R_cover
-def plan10_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,6,11,12,0,138831789,12910579,704110282,10000000000,64160000195200,(1823056936649/147662628611686400),⟨1607291667,153125000,198958333,0,640833333,640833333,0,3819444⟩⟩
+def plan10_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,6,11,12,0,138822989,12910579,703979042,100000000000,641600000435200,(1823017042949/147635105588838400),⟨16072916667,1531250000,1989583333,0,5950000000,6408333333,0,38194444⟩⟩
 theorem plan10_1L_valid:Valid plan10_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan10_1L_cover:Covers 10 6 11 12 0 (51380171/4194300) (68856421/5592400):=
   cover_leaf plan10_1L plan10_1L_valid (by unfold Priced;decide +kernel)
-def plan10_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,6,11,12,0,138700715,12976116,704110282,10000000000,64160000195200,(7289850916217/590650514446745600),⟨1607291667,153125000,198958333,0,640833333,640833333,0,3819444⟩⟩
+def plan10_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,6,11,12,0,138691915,12976116,703979042,100000000000,641600000435200,(7289691341417/590540422355353600),⟨16072916667,1531250000,1989583333,0,5950000000,6408333333,0,38194444⟩⟩
 theorem plan10_1R_valid:Valid plan10_1R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1541,13 +1646,13 @@ theorem plan10_1R_cover:Covers 10 6 11 12 0 (68856421/5592400) (103808921/838860
   cover_leaf plan10_1R plan10_1R_valid (by unfold Priced;decide +kernel)
 theorem plan10_1_cover:Covers 10 6 11 12 0 (51380171/4194300) (103808921/8388600):=
   join plan10_1L_cover plan10_1R_cover
-def plan10_2990:Plan:=⟨(103808921/8388600),(208666421/16777200),2,11,10,6,11,12,0,150391883,13041652,660281920,10000000000,73720000000000,(8640686648789/553884619636736000),⟨1815625000,153125000,240625000,0,435197368,435197368,0,7291667⟩⟩
+def plan10_2990:Plan:=⟨(103808921/8388600),(208666421/16777200),2,11,10,6,11,12,0,150382443,13041652,660158849,100000000000,737200000000000,(8640485510709/553781380199219200),⟨18156250000,1531250000,2406250000,0,3476973684,4351973684,0,72916667⟩⟩
 theorem plan10_2990_valid:Valid plan10_2990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan10_2990_cover:Covers 10 6 11 12 0 (103808921/8388600) (208666421/16777200):=
   cover_leaf plan10_2990 plan10_2990_valid (by unfold Priced;decide +kernel)
-def plan10_2991:Plan:=⟨(208666421/16777200),(25/2),2,12,10,6,11,12,0,156171931,13107188,641193558,100000000000,787400000003200,(9364098796697/537872141018726400),⟨19197916667,1531250000,2614583333,0,3436011905,3436011905,0,90277778⟩⟩
+def plan10_2991:Plan:=⟨(208666421/16777200),(25/2),2,13,10,6,11,12,0,162072971,13107188,621474272,100000000000,839199999996800,(20280567407399/1042660809978675200),⟨20239583333,1531250000,2822916667,0,1277173913,2568840580,0,107638889⟩⟩
 theorem plan10_2991_valid:Valid plan10_2991:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1556,13 +1661,13 @@ theorem plan10_2991_cover:Covers 10 6 11 12 0 (208666421/16777200) (25/2):=
 theorem plan10_2_cover:Covers 10 6 11 12 0 (103808921/8388600) (25/2):=
  join plan10_2990_cover plan10_2991_cover
 theorem cover10:Covers 10 6 11 12 0 (12582898/1048575) (25/2):=(join plan10_0_cover (join plan10_1_cover plan10_2_cover))
-def plan11_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,8,10,12,1,121491645,12713971,783224009,10000000000,50940000000000,(884522868745/105122547003031552),⟨1153125000,128125000,128125000,0,1209375000,0,1209375000,0⟩⟩
+def plan11_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,8,10,12,1,121483805,12713971,783078022,100000000000,509400000000000,(884505666217/105102952959574016),⟨11531250000,1281250000,1281250000,0,12093750000,0,12093750000,0⟩⟩
 theorem plan11_0L_valid:Valid plan11_0L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan11_0L_cover:Covers 10 8 10 12 1 (12582898/1048575) (33903921/2796200):=
   cover_leaf plan11_0L plan11_0L_valid (by unfold Priced;decide +kernel)
-def plan11_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,6,10,8,10,12,1,121229501,12845043,780717686,10000000000,50940000000000,(4419738361901/523930770121687040),⟨1153125000,128125000,128125000,0,1209375000,0,1209375000,0⟩⟩
+def plan11_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,6,10,8,10,12,1,121221661,12845043,780572167,100000000000,503142105241600,(4419652349261/523833113973882880),⟨2023026316,0,674342105,0,10055921053,134868421,10730263158,67434211⟩⟩
 theorem plan11_0R_valid:Valid plan11_0R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1570,13 +1675,13 @@ theorem plan11_0R_cover:Covers 10 8 10 12 1 (33903921/2796200) (51380171/4194300
   cover_leaf plan11_0R plan11_0R_valid (by unfold Priced;decide +kernel)
 theorem plan11_0_cover:Covers 10 8 10 12 1 (12582898/1048575) (51380171/4194300):=
  join plan11_0L_cover plan11_0R_cover
-def plan11_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,8,10,12,1,138831789,12910579,704110282,10000000000,63109473664000,(1823056936649/147662628611686400),⟨0,0,0,0,419210526,140131579,419210526,11677632⟩⟩
+def plan11_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,8,10,12,1,138822989,12910579,703979042,100000000000,631094736832000,(1823017042949/147635105588838400),⟨0,0,0,0,4192105263,1401315789,4192105263,116776316⟩⟩
 theorem plan11_1L_valid:Valid plan11_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan11_1L_cover:Covers 10 8 10 12 1 (51380171/4194300) (68856421/5592400):=
   cover_leaf plan11_1L plan11_1L_valid (by unfold Priced;decide +kernel)
-def plan11_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,8,10,12,1,138700715,12976116,704110282,10000000000,63109473664000,(7289850916217/590650514446745600),⟨0,0,0,0,419210526,140131579,419210526,11677632⟩⟩
+def plan11_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,8,10,12,1,138691915,12976116,703979042,100000000000,631094736832000,(7289691341417/590540422355353600),⟨0,0,0,0,4192105263,1401315789,4192105263,116776316⟩⟩
 theorem plan11_1R_valid:Valid plan11_1R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1584,13 +1689,13 @@ theorem plan11_1R_cover:Covers 10 8 10 12 1 (68856421/5592400) (103808921/838860
   cover_leaf plan11_1R plan11_1R_valid (by unfold Priced;decide +kernel)
 theorem plan11_1_cover:Covers 10 8 10 12 1 (51380171/4194300) (103808921/8388600):=
   join plan11_1L_cover plan11_1R_cover
-def plan11_2L:Plan:=⟨(103808921/8388600),(208666421/16777200),2,9,10,8,10,12,1,138569643,13041652,704110282,10000000000,63109473664000,(1457494824421/118130102889349120),⟨0,0,0,0,419210526,140131579,419210526,11677632⟩⟩
+def plan11_2L:Plan:=⟨(103808921/8388600),(208666421/16777200),2,9,10,8,10,12,1,138560843,13041652,703979042,100000000000,631094736832000,(112112531497/9085237267005440),⟨0,0,0,0,4192105263,1401315789,4192105263,116776316⟩⟩
 theorem plan11_2L_valid:Valid plan11_2L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan11_2L_cover:Covers 10 8 10 12 1 (103808921/8388600) (208666421/16777200):=
   cover_leaf plan11_2L plan11_2L_valid (by unfold Priced;decide +kernel)
-def plan11_2R:Plan:=⟨(208666421/16777200),(25/2),2,9,10,8,10,12,1,138438571,13107188,702084060,10000000000,63109473664000,(7285097327993/588950796238848000),⟨0,0,0,0,419210526,140131579,419210526,11677632⟩⟩
+def plan11_2R:Plan:=⟨(208666421/16777200),(25/2),2,9,10,8,10,12,1,138429771,13107188,701953198,100000000000,631094736832000,(7284937753193/588841021236838400),⟨0,0,0,0,4192105263,1401315789,4192105263,116776316⟩⟩
 theorem plan11_2R_valid:Valid plan11_2R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1599,13 +1704,13 @@ theorem plan11_2R_cover:Covers 10 8 10 12 1 (208666421/16777200) (25/2):=
 theorem plan11_2_cover:Covers 10 8 10 12 1 (103808921/8388600) (25/2):=
   join plan11_2L_cover plan11_2R_cover
 theorem cover11:Covers 10 8 10 12 1 (12582898/1048575) (25/2):=(join plan11_0_cover (join plan11_1_cover plan11_2_cover))
-def plan12_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,8,11,12,1,121491645,12713971,783224009,10000000000,50940000000000,(884522868745/105122547003031552),⟨1153125000,128125000,128125000,0,1209375000,1930802352,0,0⟩⟩
+def plan12_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,8,11,12,1,121483805,12713971,783078022,100000000000,509400000000000,(884505666217/105102952959574016),⟨11531250000,1281250000,1281250000,0,12093750000,19348700283,0,0⟩⟩
 theorem plan12_0L_valid:Valid plan12_0L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan12_0L_cover:Covers 10 8 11 12 1 (12582898/1048575) (33903921/2796200):=
   cover_leaf plan12_0L plan12_0L_valid (by unfold Priced;decide +kernel)
-def plan12_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,9,10,8,11,12,1,138962861,12845043,704110282,10000000000,63275555550400,(1823651135177/147662628611686400),⟨369791667,0,123263889,0,528634259,553287037,0,12326389⟩⟩
+def plan12_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,9,10,8,11,12,1,138954061,12845043,703979042,100000000000,640720000000000,(1823611241477/147635105588838400),⟨15431250000,1600000000,1943750000,0,5950000000,6362500000,0,34375000⟩⟩
 theorem plan12_0R_valid:Valid plan12_0R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1613,13 +1718,13 @@ theorem plan12_0R_cover:Covers 10 8 11 12 1 (33903921/2796200) (51380171/4194300
   cover_leaf plan12_0R plan12_0R_valid (by unfold Priced;decide +kernel)
 theorem plan12_0_cover:Covers 10 8 11 12 1 (12582898/1048575) (51380171/4194300):=
  join plan12_0L_cover plan12_0R_cover
-def plan12_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,8,11,12,1,138831789,12910579,704110282,10000000000,63275555550400,(1823056936649/147662628611686400),⟨369791667,0,123263889,0,528634259,553287037,0,12326389⟩⟩
+def plan12_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,8,11,12,1,138822989,12910579,703979042,100000000000,632755555550400,(1823017042949/147635105588838400),⟨3697916667,0,1232638889,0,4053703704,5532870370,0,123263889⟩⟩
 theorem plan12_1L_valid:Valid plan12_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan12_1L_cover:Covers 10 8 11 12 1 (51380171/4194300) (68856421/5592400):=
   cover_leaf plan12_1L plan12_1L_valid (by unfold Priced;decide +kernel)
-def plan12_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,8,11,12,1,138700715,12976116,704110282,10000000000,63275555550400,(7289850916217/590650514446745600),⟨369791667,0,123263889,0,528634259,553287037,0,12326389⟩⟩
+def plan12_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,8,11,12,1,138691915,12976116,703979042,100000000000,632755555550400,(7289691341417/590540422355353600),⟨3697916667,0,1232638889,0,4053703704,5532870370,0,123263889⟩⟩
 theorem plan12_1R_valid:Valid plan12_1R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1627,13 +1732,13 @@ theorem plan12_1R_cover:Covers 10 8 11 12 1 (68856421/5592400) (103808921/838860
   cover_leaf plan12_1R plan12_1R_valid (by unfold Priced;decide +kernel)
 theorem plan12_1_cover:Covers 10 8 11 12 1 (51380171/4194300) (103808921/8388600):=
   join plan12_1L_cover plan12_1R_cover
-def plan12_2990:Plan:=⟨(103808921/8388600),(208666421/16777200),2,9,10,8,11,12,1,138569643,13041652,704110282,10000000000,63275555550400,(1457494824421/118130102889349120),⟨369791667,0,123263889,0,528634259,553287037,0,12326389⟩⟩
+def plan12_2990:Plan:=⟨(103808921/8388600),(208666421/16777200),2,9,10,8,11,12,1,138560843,13041652,703979042,100000000000,632755555550400,(112112531497/9085237267005440),⟨3697916667,0,1232638889,0,4053703704,5532870370,0,123263889⟩⟩
 theorem plan12_2990_valid:Valid plan12_2990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan12_2990_cover:Covers 10 8 11 12 1 (103808921/8388600) (208666421/16777200):=
   cover_leaf plan12_2990 plan12_2990_valid (by unfold Priced;decide +kernel)
-def plan12_2991:Plan:=⟨(208666421/16777200),(25/2),2,14,10,8,11,12,1,167994171,13107188,604644624,100000000000,888691538736000,(15218309389/704462045839360),⟨17666105769,1549639423,2789423077,0,1239783654,1487740385,0,123978365⟩⟩
+def plan12_2991:Plan:=⟨(208666421/16777200),(25/2),2,14,10,8,11,12,1,167983771,13107188,604531923,100000000000,888691539136000,(136961308301/6338976656916480),⟨17666105769,1549639423,2789423077,0,0,1487740385,0,123978365⟩⟩
 theorem plan12_2991_valid:Valid plan12_2991:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1642,31 +1747,31 @@ theorem plan12_2991_cover:Covers 10 8 11 12 1 (208666421/16777200) (25/2):=
 theorem plan12_2_cover:Covers 10 8 11 12 1 (103808921/8388600) (25/2):=
  join plan12_2990_cover plan12_2991_cover
 theorem cover12:Covers 10 8 11 12 1 (12582898/1048575) (25/2):=(join plan12_0_cover (join plan12_1_cover plan12_2_cover))
-def plan13_0a:Plan:=⟨(12582898/1048575),(33903921/2796200),2,7,10,10,11,12,1,127402765,12713971,754170807,10000000000,54291000000000,(4869457120141/506115461197332480),⟨63750000,0,63750000,0,724305556,2030084141,0,7968750⟩⟩
+def plan13_0a:Plan:=⟨(12582898/1048575),(33903921/2796200),2,7,10,10,11,12,1,127394605,12713971,756368320,100000000000,542910000000000,(4869357890461/507590187207884800),⟨637500000,0,637500000,0,7243055556,20340587562,0,79687500⟩⟩
 theorem plan13_0a_valid:Valid plan13_0a:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan13_0a_cover:Covers 10 10 11 12 1 (12582898/1048575) (33903921/2796200):=
   cover_leaf plan13_0a plan13_0a_valid (by unfold Priced;decide +kernel)
-def plan13_0b:Plan:=⟨(33903921/2796200),(51380171/4194300),2,9,10,10,11,12,1,138962861,12845043,704110282,10000000000,63031000000000,(1823651135177/147662628611686400),⟨88750000,0,88750000,0,496750000,541125000,0,11093750⟩⟩
+def plan13_0b:Plan:=⟨(33903921/2796200),(51380171/4194300),2,9,10,10,11,12,1,138954061,12845043,703979042,100000000000,630310000000000,(1823611241477/147635105588838400),⟨887500000,0,887500000,0,4080000000,5411250000,0,110937500⟩⟩
 theorem plan13_0b_valid:Valid plan13_0b:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan13_0b_cover:Covers 10 10 11 12 1 (33903921/2796200) (51380171/4194300):=
   cover_leaf plan13_0b plan13_0b_valid (by unfold Priced;decide +kernel)
-def plan13_1:Plan:=⟨(51380171/4194300),(103808921/8388600),2,10,10,10,11,12,1,144611835,12976116,682445293,100000000000,676410000025600,(3971657108077/286238302221107200),⟨1012500000,0,1012500000,0,3790441176,4296691176,0,126562500⟩⟩
+def plan13_1:Plan:=⟨(51380171/4194300),(103808921/8388600),2,11,10,10,11,12,1,150513515,12976116,660158849,100000000000,724110000000000,(8643278261813/553781380199219200),⟨1137500000,0,1137500000,0,1565789474,3272039474,0,142187500⟩⟩
 theorem plan13_1_valid:Valid plan13_1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan13_1_cover:Covers 10 10 11 12 1 (51380171/4194300) (103808921/8388600):=
   cover_leaf plan13_1 plan13_1_valid (by unfold Priced;decide +kernel)
-def plan13_2L:Plan:=⟨(103808921/8388600),(208666421/16777200),2,9,10,10,11,12,1,138569643,13041652,704110282,10000000000,63031000000000,(1457494824421/118130102889349120),⟨88750000,0,88750000,0,496750000,541125000,0,11093750⟩⟩
+def plan13_2L:Plan:=⟨(103808921/8388600),(208666421/16777200),2,9,10,10,11,12,1,138560843,13041652,703979042,100000000000,630310000000000,(112112531497/9085237267005440),⟨887500000,0,887500000,0,4080000000,5411250000,0,110937500⟩⟩
 theorem plan13_2L_valid:Valid plan13_2L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan13_2L_cover:Covers 10 10 11 12 1 (103808921/8388600) (208666421/16777200):=
   cover_leaf plan13_2L plan13_2L_valid (by unfold Priced;decide +kernel)
-def plan13_2R:Plan:=⟨(208666421/16777200),(25/2),2,9,10,10,11,12,1,138438571,13107188,702084060,10000000000,63031000000000,(7285097327993/588950796238848000),⟨88750000,0,88750000,0,496750000,541125000,0,11093750⟩⟩
+def plan13_2R:Plan:=⟨(208666421/16777200),(25/2),2,9,10,10,11,12,1,138429771,13107188,701953198,100000000000,630310000000000,(7284937753193/588841021236838400),⟨0,0,0,0,4080000000,5411250000,0,110937500⟩⟩
 theorem plan13_2R_valid:Valid plan13_2R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1675,19 +1780,19 @@ theorem plan13_2R_cover:Covers 10 10 11 12 1 (208666421/16777200) (25/2):=
 theorem plan13_2_cover:Covers 10 10 11 12 1 (103808921/8388600) (25/2):=
   join plan13_2L_cover plan13_2R_cover
 theorem cover13:Covers 10 10 11 12 1 (12582898/1048575) (25/2):=(join (join plan13_0a_cover plan13_0b_cover) (join plan13_1_cover plan13_2_cover))
-def plan14_0:Plan:=⟨(10485748/1048575),(28311521/2796200),2,5,8,6,8,10,1,119774825,10616821,834100220,10000000000,46140624993600,(10181296031867/1399387955658752000),⟨1271679687,171289062,195507812,0,1178125000,36328125,1202343750,6054688⟩⟩
+def plan14_0:Plan:=⟨(10485748/1048575),(28311521/2796200),2,5,8,6,8,10,1,119767305,10616821,833944751,100000000000,461406250000000,(10181093285147/1399127121959321600),⟨12716796875,1712890625,1955078125,0,11781250000,363281250,12023437500,60546875⟩⟩
 theorem plan14_0_valid:Valid plan14_0:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan14_0_cover:Covers 8 6 8 10 1 (10485748/1048575) (28311521/2796200):=
   cover_leaf plan14_0 plan14_0_valid (by unfold Priced;decide +kernel)
-def plan14_1_L:Plan:=⟨(28311521/2796200),(34183541/3355440),2,9,8,6,8,10,1,143288233,10682357,722886607,10000000000,62826875457600,(741396075443/60640123745730560),⟨1363085938,194726563,194726563,0,404687500,138671875,404687500,13867187⟩⟩
+def plan14_1_L:Plan:=⟨(28311521/2796200),(34183541/3355440),2,9,8,6,8,10,1,143279433,10682357,722751867,100000000000,629156250000000,(741379125763/60628820935311360),⟨15294921875,1947265625,2501953125,0,4046875000,832031250,4601562500,138671875⟩⟩
 theorem plan14_1_L_valid:Valid plan14_1_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan14_1_L_cover:Covers 8 6 8 10 1 (28311521/2796200) (34183541/3355440):=
   cover_leaf plan14_1_L plan14_1_L_valid (by unfold Priced;decide +kernel)
-def plan14_1_R:Plan:=⟨(34183541/3355440),(42991571/4194300),2,9,8,6,8,10,1,143157161,10747893,720751043,10000000000,62826875457600,(3705718088319/302304898265907200),⟨1363085938,194726563,194726563,0,404687500,138671875,404687500,13867187⟩⟩
+def plan14_1_R:Plan:=⟨(34183541/3355440),(42991571/4194300),2,9,8,6,8,10,1,143148361,10747893,720616701,100000000000,629156250000000,(529376191417/43178364449587200),⟨15294921875,1947265625,2501953125,0,4046875000,832031250,4601562500,138671875⟩⟩
 theorem plan14_1_R_valid:Valid plan14_1_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1695,13 +1800,13 @@ theorem plan14_1_R_cover:Covers 8 6 8 10 1 (34183541/3355440) (42991571/4194300)
   cover_leaf plan14_1_R plan14_1_R_valid (by unfold Priced;decide +kernel)
 theorem plan14_1_cover:Covers 8 6 8 10 1 (28311521/2796200) (42991571/4194300):=
   join plan14_1_L_cover plan14_1_R_cover
-def plan14_2L:Plan:=⟨(42991571/4194300),(57671621/5592400),2,9,8,6,8,10,1,143026089,10813429,720751043,10000000000,62826875457600,(3704455799423/302304898265907200),⟨1363085938,194726563,194726563,0,404687500,138671875,404687500,13867187⟩⟩
+def plan14_2L:Plan:=⟨(42991571/4194300),(57671621/5592400),2,9,8,6,8,10,1,143017289,10813429,720616701,100000000000,628268750000000,(1234790350341/100749517049036800),⟨13630859375,1947265625,1947265625,0,4046875000,1386718750,4046875000,138671875⟩⟩
 theorem plan14_2L_valid:Valid plan14_2L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan14_2L_cover:Covers 8 6 8 10 1 (42991571/4194300) (57671621/5592400):=
   cover_leaf plan14_2L plan14_2L_valid (by unfold Priced;decide +kernel)
-def plan14_2R:Plan:=⟨(57671621/5592400),(87031721/8388600),2,9,8,6,8,10,1,142895015,10878966,720751043,10000000000,62826875457600,(1851596745633/151152449132953600),⟨1363085938,194726563,194726563,0,404687500,138671875,404687500,13867187⟩⟩
+def plan14_2R:Plan:=⟨(57671621/5592400),(87031721/8388600),2,9,8,6,8,10,1,142886215,10878966,720616701,100000000000,628268750000000,(1851554371433/151124275573555200),⟨13630859375,1947265625,1947265625,0,4046875000,1386718750,4046875000,138671875⟩⟩
 theorem plan14_2R_valid:Valid plan14_2R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1709,38 +1814,38 @@ theorem plan14_2R_cover:Covers 8 6 8 10 1 (57671621/5592400) (87031721/8388600):
   cover_leaf plan14_2R plan14_2R_valid (by unfold Priced;decide +kernel)
 theorem plan14_2_cover:Covers 8 6 8 10 1 (42991571/4194300) (87031721/8388600):=
   join plan14_2L_cover plan14_2R_cover
-def plan14_3a:Plan:=⟨(87031721/8388600),(175112021/16777200),2,9,8,6,8,10,1,142763943,10944502,720751043,10000000000,62826875457600,(370193120237/30230489826590720),⟨1363085938,194726563,194726563,0,404687500,138671875,404687500,13867187⟩⟩
+def plan14_3a:Plan:=⟨(87031721/8388600),(175112021/16777200),2,9,8,6,8,10,1,142755143,10944502,720616701,100000000000,627318750000000,(17627840257/1439278814986240),⟨12208984375,1744140625,1744140625,0,3781250000,1542968750,3781250000,154296875⟩⟩
 theorem plan14_3a_valid:Valid plan14_3a:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan14_3a_cover:Covers 8 6 8 10 1 (87031721/8388600) (175112021/16777200):=
   cover_leaf plan14_3a plan14_3a_valid (by unfold Priced;decide +kernel)
-def plan14_3b:Plan:=⟨(175112021/16777200),(21/2),2,13,8,6,8,10,1,166277351,11010038,634523125,100000000000,821118750000000,(5149774716949/266138288128000000),⟨15271484375,2181640625,2181640625,0,0,2167968750,0,216796875⟩⟩
+def plan14_3b:Plan:=⟨(175112021/16777200),(21/2),2,13,8,6,8,10,1,166267271,11010038,634404855,100000000000,821118750000000,(5149643324149/266088682094592000),⟨15271484375,2181640625,2181640625,0,0,2167968750,0,216796875⟩⟩
 theorem plan14_3b_valid:Valid plan14_3b:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan14_3b_cover:Covers 8 6 8 10 1 (175112021/16777200) (21/2):=
   cover_leaf plan14_3b plan14_3b_valid (by unfold Priced;decide +kernel)
 theorem cover14:Covers 8 6 8 10 1 (10485748/1048575) (21/2):=(join (join plan14_0_cover plan14_1_cover) (join plan14_2_cover (join plan14_3a_cover plan14_3b_cover)))
-def plan15_0:Plan:=⟨(10485748/1048575),(28311521/2796200),2,5,8,6,9,10,1,119774825,10616821,834100220,10000000000,46198749987200,(10181296031867/1399387955658752000),⟨1253515625,153125000,213671875,0,1178125000,1822555730,0,6054688⟩⟩
+def plan15_0:Plan:=⟨(10485748/1048575),(28311521/2796200),2,5,8,6,9,10,1,119767305,10616821,833944751,100000000000,461987500000000,(10181093285147/1399127121959321600),⟨12535156250,1531250000,2136718750,0,11781250000,18203688005,0,60546875⟩⟩
 theorem plan15_0_valid:Valid plan15_0:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan15_0_cover:Covers 8 6 9 10 1 (10485748/1048575) (28311521/2796200):=
   cover_leaf plan15_0 plan15_0_valid (by unfold Priced;decide +kernel)
-def plan15_1L:Plan:=⟨(28311521/2796200),(34183541/3355440),2,5,8,6,9,10,1,119643753,10682357,834100220,10000000000,46198749987200,(407110487987/55975518226350080),⟨1253515625,153125000,213671875,0,1238671875,1238671875,0,6054688⟩⟩
+def plan15_1L:Plan:=⟨(28311521/2796200),(34183541/3355440),2,5,8,6,9,10,1,119636233,10682357,833944751,100000000000,461987500000000,(2035511890591/279825424391864320),⟨12535156250,1531250000,2136718750,0,11781250000,12386718750,0,60546875⟩⟩
 theorem plan15_1L_valid:Valid plan15_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan15_1L_cover:Covers 8 6 9 10 1 (28311521/2796200) (34183541/3355440):=
   cover_leaf plan15_1L plan15_1L_valid (by unfold Priced;decide +kernel)
-def plan15_1R_L:Plan:=⟨(34183541/3355440),(114294663/11184800),2,5,8,6,9,10,1,119578217,10715125,834100220,10000000000,46198749987200,(10175995283579/1399387955658752000),⟨1253515625,153125000,213671875,0,1238671875,1238671875,0,6054688⟩⟩
+def plan15_1R_L:Plan:=⟨(34183541/3355440),(114294663/11184800),2,5,8,6,9,10,1,119570697,10715125,833944751,100000000000,461987500000000,(10175792536859/1399127121959321600),⟨12535156250,1531250000,2136718750,0,11781250000,12386718750,0,60546875⟩⟩
 theorem plan15_1R_L_valid:Valid plan15_1R_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan15_1R_L_cover:Covers 8 6 9 10 1 (34183541/3355440) (114294663/11184800):=
   cover_leaf plan15_1R_L plan15_1R_L_valid (by unfold Priced;decide +kernel)
-def plan15_1R_R:Plan:=⟨(114294663/11184800),(42991571/4194300),2,7,8,6,9,10,1,131334921,10747893,773294045,100000000000,543037500000000,(6180738773537/648686061223936000),⟨13707031250,1531250000,2527343750,0,7712002841,7712002841,0,99609375⟩⟩
+def plan15_1R_R:Plan:=⟨(114294663/11184800),(42991571/4194300),2,7,8,6,9,10,1,131326761,10747893,773149909,100000000000,543037500000000,(882943757291/92652164454809600),⟨13707031250,1531250000,2527343750,0,6715909091,7712002841,0,99609375⟩⟩
 theorem plan15_1R_R_valid:Valid plan15_1R_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1750,13 +1855,13 @@ theorem plan15_1R_cover:Covers 8 6 9 10 1 (34183541/3355440) (42991571/4194300):
   join plan15_1R_L_cover plan15_1R_R_cover
 theorem plan15_1_cover:Covers 8 6 9 10 1 (28311521/2796200) (42991571/4194300):=
   join plan15_1L_cover plan15_1R_cover
-def plan15_2L:Plan:=⟨(42991571/4194300),(57671621/5592400),2,11,8,6,9,10,1,154848329,10813429,676766121,10000000000,72433750240000,(7026835879337/454170055739965440),⟨1605078125,153125000,330859375,0,354966518,354966518,0,17773437⟩⟩
+def plan15_2L:Plan:=⟨(42991571/4194300),(57671621/5592400),2,11,8,6,9,10,1,154838889,10813429,676639977,100000000000,724337500000000,(7026665749769/454085401934561280),⟨16050781250,1531250000,3308593750,0,1772321429,3549665179,0,177734375⟩⟩
 theorem plan15_2L_valid:Valid plan15_2L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan15_2L_cover:Covers 8 6 9 10 1 (42991571/4194300) (57671621/5592400):=
   cover_leaf plan15_2L plan15_2L_valid (by unfold Priced;decide +kernel)
-def plan15_2R:Plan:=⟨(57671621/5592400),(87031721/8388600),2,11,8,6,9,10,1,154717255,10878966,674894010,10000000000,72433750240000,(35122368187471/2264568516575232000),⟨1605078125,153125000,330859375,0,354966518,354966518,0,17773437⟩⟩
+def plan15_2R:Plan:=⟨(57671621/5592400),(87031721/8388600),2,11,8,6,9,10,1,154707815,10878966,674768216,100000000000,724337500000000,(35121517539631/2264146421953331200),⟨16050781250,1531250000,3308593750,0,1772321429,3549665179,0,177734375⟩⟩
 theorem plan15_2R_valid:Valid plan15_2R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1764,19 +1869,19 @@ theorem plan15_2R_cover:Covers 8 6 9 10 1 (57671621/5592400) (87031721/8388600):
   cover_leaf plan15_2R plan15_2R_valid (by unfold Priced;decide +kernel)
 theorem plan15_2_cover:Covers 8 6 9 10 1 (42991571/4194300) (87031721/8388600):=
   join plan15_2L_cover plan15_2R_cover
-def plan15_3990:Plan:=⟨(87031721/8388600),(175112021/16777200),2,11,8,6,9,10,1,154586183,10944502,674894010,10000000000,72433750240000,(35110557158479/2264568516575232000),⟨1605078125,153125000,330859375,0,354966518,354966518,0,17773437⟩⟩
+def plan15_3990:Plan:=⟨(87031721/8388600),(175112021/16777200),2,13,8,6,9,10,1,166398343,10944502,636059110,100000000000,824587500000000,(5151351847669/266782526930944000),⟨17222656250,1531250000,3699218750,0,0,2167968750,0,216796875⟩⟩
 theorem plan15_3990_valid:Valid plan15_3990:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan15_3990_cover:Covers 8 6 9 10 1 (87031721/8388600) (175112021/16777200):=
   cover_leaf plan15_3990 plan15_3990_valid (by unfold Priced;decide +kernel)
-def plan15_3991_part1:Plan:=⟨(175112021/16777200),(351440393/33554400),2,11,8,6,9,10,1,154510161,10982513,674894010,10000000000,72433750240000,(35103706740037/2264568516575232000),⟨1605078125,153125000,330859375,0,354966518,354966518,0,17773437⟩⟩
+def plan15_3991_part1:Plan:=⟨(175112021/16777200),(351440393/33554400),2,11,8,6,9,10,1,154500721,10982513,674768216,100000000000,724337500000000,(35102856092197/2264146421953331200),⟨16050781250,1531250000,3308593750,0,1772321429,3549665179,0,177734375⟩⟩
 theorem plan15_3991_part1_valid:Valid plan15_3991_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan15_3991_part1_cover:Covers 8 6 9 10 1 (175112021/16777200) (351440393/33554400):=
   cover_leaf plan15_3991_part1 plan15_3991_part1_valid (by unfold Priced;decide +kernel)
-def plan15_3991_part2:Plan:=⟨(351440393/33554400),(10510/1000),2,11,8,6,9,10,1,154434139,11020524,674894010,10000000000,72433750240000,(7019371264319/452913703315046400),⟨1605078125,153125000,330859375,0,354966518,354966518,0,17773437⟩⟩
+def plan15_3991_part2:Plan:=⟨(351440393/33554400),(10510/1000),2,11,8,6,9,10,1,154424699,11020524,674768216,100000000000,724337500000000,(7019201134751/452829284390666240),⟨16050781250,1531250000,3308593750,0,1772321429,3549665179,0,177734375⟩⟩
 theorem plan15_3991_part2_valid:Valid plan15_3991_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1787,13 +1892,13 @@ theorem plan15_3991_cover:Covers 8 6 9 10 1 (175112021/16777200) (10510/1000):=
 theorem plan15_3_cover:Covers 8 6 9 10 1 (87031721/8388600) (10510/1000):=
  join plan15_3990_cover plan15_3991_cover
 theorem cover15:Covers 8 6 9 10 1 (10485748/1048575) (10510/1000):=(join (join plan15_0_cover plan15_1_cover) (join plan15_2_cover plan15_3_cover))
-def plan16_0L:Plan:=⟨(6291448/1048575),(105770743/17318400),2,5,4,4,5,6,0,128200291,6404088,882366526,10000000000,44122000000000,(458363525457/64363712164659200),⟨241875000,0,241875000,0,538636364,1908618391,0,40312500⟩⟩
+def plan16_0L:Plan:=⟨(6291448/1048575),(105770743/17318400),2,5,4,4,5,6,0,128192771,6404088,882202060,100000000000,441220000012800,(10542128514471/1480089451626496000),⟨2418750000,0,2418750000,0,5386363636,19118864833,0,403125000⟩⟩
 theorem plan16_0L_valid:Valid plan16_0L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan16_0L_cover:Covers 4 4 5 6 0 (6291448/1048575) (105770743/17318400):=
   cover_leaf plan16_0L plan16_0L_valid (by unfold Priced;decide +kernel)
-def plan16_0R:Plan:=⟨(105770743/17318400),(111218823/17895680),2,5,4,4,5,6,0,127975011,6516728,882366526,10000000000,44122000000000,(10535393850951/1480365379787161600),⟨241875000,0,241875000,0,780511364,780511364,0,40312500⟩⟩
+def plan16_0R:Plan:=⟨(105770743/17318400),(111218823/17895680),2,5,4,4,5,6,0,127967491,6516728,882202060,100000000000,441220000012800,(10535161279911/1480089451626496000),⟨2418750000,0,2418750000,0,5386363636,7805113636,0,403125000⟩⟩
 theorem plan16_0R_valid:Valid plan16_0R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1801,37 +1906,37 @@ theorem plan16_0R_cover:Covers 4 4 5 6 0 (105770743/17318400) (111218823/1789568
   cover_leaf plan16_0R plan16_0R_valid (by unfold Priced;decide +kernel)
 theorem plan16_0_cover:Covers 4 4 5 6 0 (6291448/1048575) (111218823/17895680):=
  join plan16_0L_cover plan16_0R_cover
-def plan16_1:Plan:=⟨(111218823/17895680),(3394236347/536870400),2,10,4,4,5,6,0,157305331,6629368,731556933,100000000000,649220000000000,(10514969311/771917527121920),⟨3356250000,0,3356250000,0,3356250000,3356250000,0,559375000⟩⟩
+def plan16_1:Plan:=⟨(111218823/17895680),(3394236347/536870400),2,10,4,4,5,6,0,157296211,6629368,731420577,100000000000,649220000000000,(557279100683/40904003357245440),⟨3356250000,0,3356250000,0,0,3356250000,0,559375000⟩⟩
 theorem plan16_1_valid:Valid plan16_1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan16_1_cover:Covers 4 4 5 6 0 (111218823/17895680) (3394236347/536870400):=
   cover_leaf plan16_1 plan16_1_valid (by unfold Priced;decide +kernel)
-def plan16_2:Plan:=⟨(3394236347/536870400),(862977001/134217600),2,9,4,4,5,6,0,151168931,6742008,756509327,10000000000,60442000028800,(957336995533/79325752406835200),⟨0,0,0,0,63815789,380690789,0,52812500⟩⟩
+def plan16_2:Plan:=⟨(3394236347/536870400),(862977001/134217600),2,9,4,4,5,6,0,151160131,6742008,756368320,100000000000,604420000000000,(957313215733/79310966751232000),⟨3168750000,0,3168750000,0,638157895,3806907895,0,528125000⟩⟩
 theorem plan16_2_valid:Valid plan16_2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan16_2_cover:Covers 4 4 5 6 0 (3394236347/536870400) (862977001/134217600):=
   cover_leaf plan16_2 plan16_2_valid (by unfold Priced;decide +kernel)
-def plan16_3:Plan:=⟨(862977001/134217600),(1169859887/178956800),2,9,4,4,5,6,0,150943651,6854648,754170807,10000000000,60442000028800,(1528560159289/126528865299333120),⟨0,0,0,0,63815789,380690789,0,52812500⟩⟩
+def plan16_3:Plan:=⟨(862977001/134217600),(1169859887/178956800),2,9,4,4,5,6,0,150934851,6854648,754030236,100000000000,604420000000000,(1528522658969/126505281399029760),⟨0,0,0,0,638157895,3806907895,0,528125000⟩⟩
 theorem plan16_3_valid:Valid plan16_3:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan16_3_cover:Covers 4 4 5 6 0 (862977001/134217600) (1169859887/178956800):=
   cover_leaf plan16_3 plan16_3_valid (by unfold Priced;decide +kernel)
-def plan16_4:Plan:=⟨(1169859887/178956800),(1783625659/268435200),2,9,4,4,5,6,0,150718371,6967288,754170807,10000000000,60442000028800,(1527600151097/126528865299333120),⟨0,0,0,0,63815789,380690789,0,52812500⟩⟩
+def plan16_4:Plan:=⟨(1169859887/178956800),(1783625659/268435200),2,9,4,4,5,6,0,150709571,6967288,754030236,100000000000,604420000000000,(509187550259/42168427133009920),⟨0,0,0,0,638157895,3806907895,0,528125000⟩⟩
 theorem plan16_4_valid:Valid plan16_4:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan16_4_cover:Covers 4 4 5 6 0 (1169859887/178956800) (1783625659/268435200):=
   cover_leaf plan16_4 plan16_4_valid (by unfold Priced;decide +kernel)
-def plan16_5A:Plan:=⟨(1783625659/268435200),(144996919/21474816),2,8,4,4,5,6,0,144581971,7079928,780717686,100000000000,561220000000000,(996793760383/93559066093158400),⟨0,0,0,0,1704044118,4685294118,0,496875000⟩⟩
+def plan16_5A:Plan:=⟨(1783625659/268435200),(144996919/21474816),2,8,4,4,5,6,0,144573491,7079928,780572167,100000000000,561220000000000,(6977390626661/654791392467353600),⟨0,0,0,0,1704044118,4685294118,0,496875000⟩⟩
 theorem plan16_5A_valid:Valid plan16_5A:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan16_5A_cover:Covers 4 4 5 6 0 (1783625659/268435200) (144996919/21474816):=
   cover_leaf plan16_5A plan16_5A_valid (by unfold Priced;decide +kernel)
-def plan16_5B:Plan:=⟨(144996919/21474816),(153441443/22369600),0,5,4,4,5,6,0,118222399,7192568,925898933,100000000000,361940000000000,(56745064989/12135942494617600),⟨0,0,0,0,0,8868750000,0,1478125000⟩⟩
+def plan16_5B:Plan:=⟨(144996919/21474816),(153441443/22369600),0,5,4,4,5,6,0,118215999,7192568,925726354,100000000000,361940000000000,(56743764389/12133680467148800),⟨0,0,0,0,0,8868750000,0,1478125000⟩⟩
 theorem plan16_5B_valid:Valid plan16_5B:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1839,26 +1944,26 @@ theorem plan16_5B_cover:Covers 4 4 5 6 0 (144996919/21474816) (153441443/2236960
   cover_leaf plan16_5B plan16_5B_valid (by unfold Priced;decide +kernel)
 theorem plan16_5_cover:Covers 4 4 5 6 0 (1783625659/268435200) (153441443/22369600):=
   join plan16_5A_cover plan16_5B_cover
-def plan16_6:Plan:=⟨(153441443/22369600),(258997993/33554400),0,5,4,4,5,6,0,118222399,8093688,901938469,10000000000,36194000000000,(56745064989/11821887900876800),⟨0,0,0,0,0,886875000,0,147812500⟩⟩
+def plan16_6:Plan:=⟨(153441443/22369600),(258997993/33554400),0,5,4,4,5,6,0,118215999,8093688,901770355,100000000000,361940000000000,(56743764389/11819684397056000),⟨0,0,0,0,0,8868750000,0,1478125000⟩⟩
 theorem plan16_6_valid:Valid plan16_6:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan16_6_cover:Covers 4 4 5 6 0 (153441443/22369600) (258997993/33554400):=
   cover_leaf plan16_6 plan16_6_valid (by unfold Priced;decide +kernel)
-def plan16_7:Plan:=⟨(258997993/33554400),(151/16),0,5,4,4,5,6,0,118222399,9895927,860579652,10000000000,36194000000000,(18915021663/3759929871564800),⟨0,0,0,0,0,886875000,0,147812500⟩⟩
+def plan16_7:Plan:=⟨(258997993/33554400),(151/16),0,5,4,4,5,6,0,118215999,9895927,860419247,100000000000,361940000000000,(56743764389/11277687154278400),⟨0,0,0,0,0,8868750000,0,1478125000⟩⟩
 theorem plan16_7_valid:Valid plan16_7:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan16_7_cover:Covers 4 4 5 6 0 (258997993/33554400) (151/16):=
   cover_leaf plan16_7 plan16_7_valid (by unfold Priced;decide +kernel)
 theorem cover16:Covers 4 4 5 6 0 (6291448/1048575) (151/16):=(join (join (join plan16_0_cover plan16_1_cover) (join plan16_2_cover plan16_3_cover)) (join (join plan16_4_cover plan16_5_cover) (join plan16_6_cover plan16_7_cover)))
-def plan17_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,4,10,12,0,121491645,12713971,783224009,10000000000,50940000000000,(884522868745/105122547003031552),⟨1153125000,128125000,128125000,0,1209375000,0,1209375000,0⟩⟩
+def plan17_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,4,10,12,0,121483805,12713971,783078022,100000000000,509400000000000,(884505666217/105102952959574016),⟨11531250000,1281250000,1281250000,0,12093750000,0,12093750000,0⟩⟩
 theorem plan17_0L_valid:Valid plan17_0L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan17_0L_cover:Covers 10 4 10 12 0 (12582898/1048575) (33903921/2796200):=
   cover_leaf plan17_0L plan17_0L_valid (by unfold Priced;decide +kernel)
-def plan17_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,6,10,4,10,12,0,121229501,12845043,780717686,10000000000,50940000000000,(4419738361901/523930770121687040),⟨1153125000,128125000,128125000,0,1209375000,0,1209375000,0⟩⟩
+def plan17_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,6,10,4,10,12,0,121221661,12845043,780572167,100000000000,509400000000000,(4419652349261/523833113973882880),⟨11531250000,1281250000,1281250000,0,12093750000,0,12093750000,0⟩⟩
 theorem plan17_0R_valid:Valid plan17_0R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1866,27 +1971,35 @@ theorem plan17_0R_cover:Covers 10 4 10 12 0 (33903921/2796200) (51380171/4194300
   cover_leaf plan17_0R plan17_0R_valid (by unfold Priced;decide +kernel)
 theorem plan17_0_cover:Covers 10 4 10 12 0 (12582898/1048575) (51380171/4194300):=
  join plan17_0L_cover plan17_0R_cover
-def plan17_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,4,10,12,0,138831789,12910579,704110282,10000000000,64270000000000,(1823056936649/147662628611686400),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
+def plan17_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,4,10,12,0,138822989,12910579,703979042,100000000000,642700000000000,(1823017042949/147635105588838400),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
 theorem plan17_1L_valid:Valid plan17_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan17_1L_cover:Covers 10 4 10 12 0 (51380171/4194300) (68856421/5592400):=
   cover_leaf plan17_1L plan17_1L_valid (by unfold Priced;decide +kernel)
-def plan17_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,4,10,12,0,138700715,12976116,704110282,10000000000,64270000000000,(7289850916217/590650514446745600),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
-theorem plan17_1R_valid:Valid plan17_1R:=by
+def plan17_1RX:Plan:=⟨(68856421/5592400),(82837421/6710880),2,9,10,4,10,12,0,138757451,12943348,703979042,100000000000,642700000000000,(7290879738473/590540422355353600),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
+theorem plan17_1RX_valid:Valid plan17_1RX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan17_1RX_cover:Covers 10 4 10 12 0 (68856421/5592400) (82837421/6710880):=
+  cover_leaf plan17_1RX plan17_1RX_valid (by unfold Priced;decide +kernel)
+def plan17_1RY:Plan:=⟨(82837421/6710880),(103808921/8388600),2,9,10,4,10,12,0,138691915,12976116,703979042,100000000000,642700000000000,(7289691341417/590540422355353600),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
+theorem plan17_1RY_valid:Valid plan17_1RY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan17_1RY_cover:Covers 10 4 10 12 0 (82837421/6710880) (103808921/8388600):=
+  cover_leaf plan17_1RY plan17_1RY_valid (by unfold Priced;decide +kernel)
 theorem plan17_1R_cover:Covers 10 4 10 12 0 (68856421/5592400) (103808921/8388600):=
-  cover_leaf plan17_1R plan17_1R_valid (by unfold Priced;decide +kernel)
+  join plan17_1RX_cover plan17_1RY_cover
 theorem plan17_1_cover:Covers 10 4 10 12 0 (51380171/4194300) (103808921/8388600):=
   join plan17_1L_cover plan17_1R_cover
-def plan17_2_L:Plan:=⟨(103808921/8388600),(138761421/11184800),2,9,10,4,10,12,0,138635179,13008884,704110282,10000000000,64270000000000,(7288662519161/590650514446745600),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
+def plan17_2_L:Plan:=⟨(103808921/8388600),(138761421/11184800),2,9,10,4,10,12,0,138626379,13008884,703979042,100000000000,642700000000000,(7288502944361/590540422355353600),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
 theorem plan17_2_L_valid:Valid plan17_2_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan17_2_L_cover:Covers 10 4 10 12 0 (103808921/8388600) (138761421/11184800):=
   cover_leaf plan17_2_L plan17_2_L_valid (by unfold Priced;decide +kernel)
-def plan17_2_R:Plan:=⟨(138761421/11184800),(208666421/16777200),2,9,10,4,10,12,0,138569643,13041652,704110282,10000000000,64270000000000,(1457494824421/118130102889349120),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
+def plan17_2_R:Plan:=⟨(138761421/11184800),(208666421/16777200),2,9,10,4,10,12,0,138560843,13041652,703979042,100000000000,642700000000000,(112112531497/9085237267005440),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
 theorem plan17_2_R_valid:Valid plan17_2_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1894,13 +2007,13 @@ theorem plan17_2_R_cover:Covers 10 4 10 12 0 (138761421/11184800) (208666421/167
   cover_leaf plan17_2_R plan17_2_R_valid (by unfold Priced;decide +kernel)
 theorem plan17_2_cover:Covers 10 4 10 12 0 (103808921/8388600) (208666421/16777200):=
   join plan17_2_L_cover plan17_2_R_cover
-def plan17_3L:Plan:=⟨(208666421/16777200),(418381421/33554400),2,9,10,4,10,12,0,138504107,13074420,704110282,10000000000,64270000000000,(7286285725049/590650514446745600),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
+def plan17_3L:Plan:=⟨(208666421/16777200),(418381421/33554400),2,13,10,4,10,12,0,162138507,13074420,621474272,100000000000,842300000003200,(4056762432059/208532161995735040),⟨23953125000,1531250000,2984375000,0,1277173913,0,2730298913,121093750⟩⟩
 theorem plan17_3L_valid:Valid plan17_3L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan17_3L_cover:Covers 10 4 10 12 0 (208666421/16777200) (418381421/33554400):=
   cover_leaf plan17_3L plan17_3L_valid (by unfold Priced;decide +kernel)
-def plan17_3R:Plan:=⟨(418381421/33554400),(25/2),2,14,10,4,10,12,0,167994171,13107188,604644624,100000000000,896200000000000,(15218309389/704462045839360),⟨25593750000,1531250000,3218750000,0,238750000,0,1926250000,140625000⟩⟩
+def plan17_3R:Plan:=⟨(418381421/33554400),(25/2),2,14,10,4,10,12,0,167983771,13107188,604531923,100000000000,896200000000000,(136961308301/6338976656916480),⟨25593750000,1531250000,3218750000,0,238750000,0,1926250000,140625000⟩⟩
 theorem plan17_3R_valid:Valid plan17_3R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1909,19 +2022,19 @@ theorem plan17_3R_cover:Covers 10 4 10 12 0 (418381421/33554400) (25/2):=
 theorem plan17_3_cover:Covers 10 4 10 12 0 (208666421/16777200) (25/2):=
   join plan17_3L_cover plan17_3R_cover
 theorem cover17:Covers 10 4 10 12 0 (12582898/1048575) (25/2):=(join (join plan17_0_cover plan17_1_cover) (join plan17_2_cover plan17_3_cover))
-def plan18_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,4,11,12,0,121491645,12713971,783224009,10000000000,50940000000000,(884522868745/105122547003031552),⟨1153125000,128125000,128125000,0,1209375000,1930802352,0,0⟩⟩
+def plan18_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,4,11,12,0,121483805,12713971,783078022,100000000000,509400000000000,(884505666217/105102952959574016),⟨11531250000,1281250000,1281250000,0,12093750000,19348700283,0,0⟩⟩
 theorem plan18_0L_valid:Valid plan18_0L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan18_0L_cover:Covers 10 4 11 12 0 (12582898/1048575) (33903921/2796200):=
   cover_leaf plan18_0L plan18_0L_valid (by unfold Priced;decide +kernel)
-def plan18_0R_part1:Plan:=⟨(33903921/2796200),(40894421/3355440),2,9,10,4,11,12,0,139093933,12779507,706148234,10000000000,64270000000000,(364849066741/29618003624591360),⟨1739062500,153125000,204687500,0,646562500,646562500,0,4296875⟩⟩
+def plan18_0R_part1:Plan:=⟨(33903921/2796200),(40894421/3355440),2,9,10,4,11,12,0,139085133,12779507,706016614,100000000000,642700000000000,(364841088001/29612483081666560),⟨17390625000,1531250000,2046875000,0,5950000000,6465625000,0,42968750⟩⟩
 theorem plan18_0R_part1_valid:Valid plan18_0R_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan18_0R_part1_cover:Covers 10 4 11 12 0 (33903921/2796200) (40894421/3355440):=
   cover_leaf plan18_0R_part1 plan18_0R_part1_valid (by unfold Priced;decide +kernel)
-def plan18_0R_part2:Plan:=⟨(40894421/3355440),(51380171/4194300),2,9,10,4,11,12,0,138962861,12845043,704110282,10000000000,64270000000000,(1823651135177/147662628611686400),⟨1739062500,153125000,204687500,0,646562500,646562500,0,4296875⟩⟩
+def plan18_0R_part2:Plan:=⟨(40894421/3355440),(51380171/4194300),2,9,10,4,11,12,0,138954061,12845043,703979042,100000000000,642700000000000,(1823611241477/147635105588838400),⟨17390625000,1531250000,2046875000,0,5950000000,6465625000,0,42968750⟩⟩
 theorem plan18_0R_part2_valid:Valid plan18_0R_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1931,27 +2044,35 @@ theorem plan18_0R_cover:Covers 10 4 11 12 0 (33903921/2796200) (51380171/4194300
   (join plan18_0R_part1_cover plan18_0R_part2_cover)
 theorem plan18_0_cover:Covers 10 4 11 12 0 (12582898/1048575) (51380171/4194300):=
  join plan18_0L_cover plan18_0R_cover
-def plan18_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,4,11,12,0,138831789,12910579,704110282,10000000000,64270000000000,(1823056936649/147662628611686400),⟨1739062500,153125000,204687500,0,646562500,646562500,0,4296875⟩⟩
+def plan18_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,4,11,12,0,138822989,12910579,703979042,100000000000,642700000000000,(1823017042949/147635105588838400),⟨17390625000,1531250000,2046875000,0,5950000000,6465625000,0,42968750⟩⟩
 theorem plan18_1L_valid:Valid plan18_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan18_1L_cover:Covers 10 4 11 12 0 (51380171/4194300) (68856421/5592400):=
   cover_leaf plan18_1L plan18_1L_valid (by unfold Priced;decide +kernel)
-def plan18_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,4,11,12,0,138700715,12976116,704110282,10000000000,64270000000000,(7289850916217/590650514446745600),⟨1739062500,153125000,204687500,0,646562500,646562500,0,4296875⟩⟩
-theorem plan18_1R_valid:Valid plan18_1R:=by
+def plan18_1RX:Plan:=⟨(68856421/5592400),(82837421/6710880),2,9,10,4,11,12,0,138757451,12943348,703979042,100000000000,642700000000000,(7290879738473/590540422355353600),⟨17390625000,1531250000,2046875000,0,5950000000,6465625000,0,42968750⟩⟩
+theorem plan18_1RX_valid:Valid plan18_1RX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan18_1RX_cover:Covers 10 4 11 12 0 (68856421/5592400) (82837421/6710880):=
+  cover_leaf plan18_1RX plan18_1RX_valid (by unfold Priced;decide +kernel)
+def plan18_1RY:Plan:=⟨(82837421/6710880),(103808921/8388600),2,9,10,4,11,12,0,138691915,12976116,703979042,100000000000,642700000000000,(7289691341417/590540422355353600),⟨17390625000,1531250000,2046875000,0,5950000000,6465625000,0,42968750⟩⟩
+theorem plan18_1RY_valid:Valid plan18_1RY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan18_1RY_cover:Covers 10 4 11 12 0 (82837421/6710880) (103808921/8388600):=
+  cover_leaf plan18_1RY plan18_1RY_valid (by unfold Priced;decide +kernel)
 theorem plan18_1R_cover:Covers 10 4 11 12 0 (68856421/5592400) (103808921/8388600):=
-  cover_leaf plan18_1R plan18_1R_valid (by unfold Priced;decide +kernel)
+  join plan18_1RX_cover plan18_1RY_cover
 theorem plan18_1_cover:Covers 10 4 11 12 0 (51380171/4194300) (103808921/8388600):=
   join plan18_1L_cover plan18_1R_cover
-def plan18_2_L:Plan:=⟨(103808921/8388600),(138761421/11184800),2,9,10,4,11,12,0,138635179,13008884,704110282,10000000000,64270000000000,(7288662519161/590650514446745600),⟨1739062500,153125000,204687500,0,646562500,646562500,0,4296875⟩⟩
+def plan18_2_L:Plan:=⟨(103808921/8388600),(138761421/11184800),2,9,10,4,11,12,0,138626379,13008884,703979042,100000000000,642700000000000,(7288502944361/590540422355353600),⟨17390625000,1531250000,2046875000,0,5950000000,6465625000,0,42968750⟩⟩
 theorem plan18_2_L_valid:Valid plan18_2_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan18_2_L_cover:Covers 10 4 11 12 0 (103808921/8388600) (138761421/11184800):=
   cover_leaf plan18_2_L plan18_2_L_valid (by unfold Priced;decide +kernel)
-def plan18_2_R:Plan:=⟨(138761421/11184800),(208666421/16777200),2,9,10,4,11,12,0,138569643,13041652,704110282,10000000000,64270000000000,(1457494824421/118130102889349120),⟨1739062500,153125000,204687500,0,646562500,646562500,0,4296875⟩⟩
+def plan18_2_R:Plan:=⟨(138761421/11184800),(208666421/16777200),2,9,10,4,11,12,0,138560843,13041652,703979042,100000000000,642700000000000,(112112531497/9085237267005440),⟨17390625000,1531250000,2046875000,0,5950000000,6465625000,0,42968750⟩⟩
 theorem plan18_2_R_valid:Valid plan18_2_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1959,13 +2080,13 @@ theorem plan18_2_R_cover:Covers 10 4 11 12 0 (138761421/11184800) (208666421/167
   cover_leaf plan18_2_R plan18_2_R_valid (by unfold Priced;decide +kernel)
 theorem plan18_2_cover:Covers 10 4 11 12 0 (103808921/8388600) (208666421/16777200):=
   join plan18_2_L_cover plan18_2_R_cover
-def plan18_3L:Plan:=⟨(208666421/16777200),(418381421/33554400),2,9,10,4,11,12,0,138504107,13074420,704110282,10000000000,64270000000000,(7286285725049/590650514446745600),⟨1739062500,153125000,204687500,0,646562500,646562500,0,4296875⟩⟩
+def plan18_3L:Plan:=⟨(208666421/16777200),(418381421/33554400),2,13,10,4,11,12,0,162138507,13074420,621474272,100000000000,842300000003200,(4056762432059/208532161995735040),⟨23953125000,1531250000,2984375000,0,1277173913,2730298913,0,121093750⟩⟩
 theorem plan18_3L_valid:Valid plan18_3L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan18_3L_cover:Covers 10 4 11 12 0 (208666421/16777200) (418381421/33554400):=
   cover_leaf plan18_3L plan18_3L_valid (by unfold Priced;decide +kernel)
-def plan18_3R:Plan:=⟨(418381421/33554400),(25/2),2,14,10,4,11,12,0,167994171,13107188,604644624,100000000000,896200000000000,(15218309389/704462045839360),⟨25593750000,1531250000,3218750000,0,1926250000,1926250000,0,140625000⟩⟩
+def plan18_3R:Plan:=⟨(418381421/33554400),(25/2),2,14,10,4,11,12,0,167983771,13107188,604531923,100000000000,896200000000000,(136961308301/6338976656916480),⟨25593750000,1531250000,3218750000,0,238750000,1926250000,0,140625000⟩⟩
 theorem plan18_3R_valid:Valid plan18_3R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1974,13 +2095,13 @@ theorem plan18_3R_cover:Covers 10 4 11 12 0 (418381421/33554400) (25/2):=
 theorem plan18_3_cover:Covers 10 4 11 12 0 (208666421/16777200) (25/2):=
   join plan18_3L_cover plan18_3R_cover
 theorem cover18:Covers 10 4 11 12 0 (12582898/1048575) (25/2):=(join (join plan18_0_cover plan18_1_cover) (join plan18_2_cover plan18_3_cover))
-def plan19_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,4,9,12,0,121491645,12713971,783224009,10000000000,50940000000000,(884522868745/105122547003031552),⟨1153125000,128125000,128125000,0,1209375000,0,1209375000,0⟩⟩
+def plan19_0L:Plan:=⟨(12582898/1048575),(33903921/2796200),2,6,10,4,9,12,0,121483805,12713971,783078022,100000000000,509400000000000,(884505666217/105102952959574016),⟨11531250000,1281250000,1281250000,0,12093750000,0,12093750000,0⟩⟩
 theorem plan19_0L_valid:Valid plan19_0L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan19_0L_cover:Covers 10 4 9 12 0 (12582898/1048575) (33903921/2796200):=
   cover_leaf plan19_0L plan19_0L_valid (by unfold Priced;decide +kernel)
-def plan19_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,6,10,4,9,12,0,121229501,12845043,780717686,10000000000,50940000000000,(4419738361901/523930770121687040),⟨1153125000,128125000,128125000,0,1209375000,0,1209375000,0⟩⟩
+def plan19_0R:Plan:=⟨(33903921/2796200),(51380171/4194300),2,6,10,4,9,12,0,121221661,12845043,780572167,100000000000,509400000000000,(4419652349261/523833113973882880),⟨11531250000,1281250000,1281250000,0,12093750000,0,12093750000,0⟩⟩
 theorem plan19_0R_valid:Valid plan19_0R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -1988,27 +2109,35 @@ theorem plan19_0R_cover:Covers 10 4 9 12 0 (33903921/2796200) (51380171/4194300)
   cover_leaf plan19_0R plan19_0R_valid (by unfold Priced;decide +kernel)
 theorem plan19_0_cover:Covers 10 4 9 12 0 (12582898/1048575) (51380171/4194300):=
  join plan19_0L_cover plan19_0R_cover
-def plan19_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,4,9,12,0,138831789,12910579,704110282,10000000000,64270000000000,(1823056936649/147662628611686400),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
+def plan19_1L:Plan:=⟨(51380171/4194300),(68856421/5592400),2,9,10,4,9,12,0,138822989,12910579,703979042,100000000000,642700000000000,(1823017042949/147635105588838400),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
 theorem plan19_1L_valid:Valid plan19_1L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan19_1L_cover:Covers 10 4 9 12 0 (51380171/4194300) (68856421/5592400):=
   cover_leaf plan19_1L plan19_1L_valid (by unfold Priced;decide +kernel)
-def plan19_1R:Plan:=⟨(68856421/5592400),(103808921/8388600),2,9,10,4,9,12,0,138700715,12976116,704110282,10000000000,64270000000000,(7289850916217/590650514446745600),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
-theorem plan19_1R_valid:Valid plan19_1R:=by
+def plan19_1RX:Plan:=⟨(68856421/5592400),(82837421/6710880),2,9,10,4,9,12,0,138757451,12943348,703979042,100000000000,642700000000000,(7290879738473/590540422355353600),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
+theorem plan19_1RX_valid:Valid plan19_1RX:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan19_1RX_cover:Covers 10 4 9 12 0 (68856421/5592400) (82837421/6710880):=
+  cover_leaf plan19_1RX plan19_1RX_valid (by unfold Priced;decide +kernel)
+def plan19_1RY:Plan:=⟨(82837421/6710880),(103808921/8388600),2,9,10,4,9,12,0,138691915,12976116,703979042,100000000000,642700000000000,(7289691341417/590540422355353600),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
+theorem plan19_1RY_valid:Valid plan19_1RY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan19_1RY_cover:Covers 10 4 9 12 0 (82837421/6710880) (103808921/8388600):=
+  cover_leaf plan19_1RY plan19_1RY_valid (by unfold Priced;decide +kernel)
 theorem plan19_1R_cover:Covers 10 4 9 12 0 (68856421/5592400) (103808921/8388600):=
-  cover_leaf plan19_1R plan19_1R_valid (by unfold Priced;decide +kernel)
+  join plan19_1RX_cover plan19_1RY_cover
 theorem plan19_1_cover:Covers 10 4 9 12 0 (51380171/4194300) (103808921/8388600):=
   join plan19_1L_cover plan19_1R_cover
-def plan19_2_L:Plan:=⟨(103808921/8388600),(138761421/11184800),2,9,10,4,9,12,0,138635179,13008884,704110282,10000000000,64270000000000,(7288662519161/590650514446745600),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
+def plan19_2_L:Plan:=⟨(103808921/8388600),(138761421/11184800),2,9,10,4,9,12,0,138626379,13008884,703979042,100000000000,642700000000000,(7288502944361/590540422355353600),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
 theorem plan19_2_L_valid:Valid plan19_2_L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan19_2_L_cover:Covers 10 4 9 12 0 (103808921/8388600) (138761421/11184800):=
   cover_leaf plan19_2_L plan19_2_L_valid (by unfold Priced;decide +kernel)
-def plan19_2_R:Plan:=⟨(138761421/11184800),(208666421/16777200),2,9,10,4,9,12,0,138569643,13041652,704110282,10000000000,64270000000000,(1457494824421/118130102889349120),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
+def plan19_2_R:Plan:=⟨(138761421/11184800),(208666421/16777200),2,9,10,4,9,12,0,138560843,13041652,703979042,100000000000,642700000000000,(112112531497/9085237267005440),⟨17390625000,1531250000,2046875000,0,5950000000,0,6465625000,42968750⟩⟩
 theorem plan19_2_R_valid:Valid plan19_2_R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -2016,13 +2145,13 @@ theorem plan19_2_R_cover:Covers 10 4 9 12 0 (138761421/11184800) (208666421/1677
   cover_leaf plan19_2_R plan19_2_R_valid (by unfold Priced;decide +kernel)
 theorem plan19_2_cover:Covers 10 4 9 12 0 (103808921/8388600) (208666421/16777200):=
   join plan19_2_L_cover plan19_2_R_cover
-def plan19_3L:Plan:=⟨(208666421/16777200),(418381421/33554400),2,9,10,4,9,12,0,138504107,13074420,704110282,10000000000,64270000000000,(7286285725049/590650514446745600),⟨1739062500,153125000,204687500,0,595000000,0,646562500,4296875⟩⟩
+def plan19_3L:Plan:=⟨(208666421/16777200),(418381421/33554400),2,13,10,4,9,12,0,162138507,13074420,621474272,100000000000,842300000003200,(4056762432059/208532161995735040),⟨23953125000,1531250000,2984375000,0,1277173913,0,2730298913,121093750⟩⟩
 theorem plan19_3L_valid:Valid plan19_3L:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem plan19_3L_cover:Covers 10 4 9 12 0 (208666421/16777200) (418381421/33554400):=
   cover_leaf plan19_3L plan19_3L_valid (by unfold Priced;decide +kernel)
-def plan19_3R:Plan:=⟨(418381421/33554400),(25/2),2,14,10,4,9,12,0,167994171,13107188,604644624,100000000000,896200000000000,(15218309389/704462045839360),⟨25593750000,1531250000,3218750000,0,1926250000,0,1926250000,140625000⟩⟩
+def plan19_3R:Plan:=⟨(418381421/33554400),(25/2),2,14,10,4,9,12,0,167983771,13107188,604531923,100000000000,896200000000000,(136961308301/6338976656916480),⟨25593750000,1531250000,3218750000,0,238750000,0,1926250000,140625000⟩⟩
 theorem plan19_3R_valid:Valid plan19_3R:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -2031,49 +2160,57 @@ theorem plan19_3R_cover:Covers 10 4 9 12 0 (418381421/33554400) (25/2):=
 theorem plan19_3_cover:Covers 10 4 9 12 0 (208666421/16777200) (25/2):=
   join plan19_3L_cover plan19_3R_cover
 theorem cover19:Covers 10 4 9 12 0 (12582898/1048575) (25/2):=(join (join plan19_0_cover plan19_1_cover) (join plan19_2_cover plan19_3_cover))
-def coverX20:Plan:=⟨(7340023/1048575),(71/10),2,4,4,4,6,7,0,120207581,7444883,905285186,10000000000,40571818225600,(9419879938863/1518816510712217600),⟨0,0,0,0,756250000,1768773654,236647727,33806818⟩⟩
+def coverX20:Plan:=⟨(7340023/1048575),(71/10),2,4,4,4,6,7,0,120200381,7444883,905116449,100000000000,405718181817600,(3139895273221/506177805667532800),⟨0,0,0,0,7562500000,17680745361,2366477273,338068182⟩⟩
 theorem coverX20_valid:Valid coverX20:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX20_cover:Covers 4 4 6 7 0 (7340023/1048575) (71/10):=
   cover_leaf coverX20 coverX20_valid (by unfold Priced;decide +kernel)
-def coverX21_part1:Plan:=⟨(11534323/1048575),(185681633/16777200),2,8,8,6,10,11,0,135531621,11605103,738197407,100000000000,588608823529600,(26940277544203/2476979469575782400),⟨4933823529,0,1233455882,0,5506944444,21655584470,0,112132353⟩⟩
+def coverX21_part1:Plan:=⟨(11534323/1048575),(185681633/16777200),2,8,8,6,10,11,0,135523141,11605103,738059813,100000000000,588608823529600,(26939690656123/2476517780724121600),⟨4933823529,0,1233455882,0,5506944444,21652299059,0,112132353⟩⟩
 theorem coverX21_part1_valid:Valid coverX21_part1:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX21_part1_cover:Covers 8 6 10 11 0 (11534323/1048575) (185681633/16777200):=
   cover_leaf coverX21_part1 coverX21_part1_valid (by unfold Priced;decide +kernel)
-def coverX21_part2:Plan:=⟨(185681633/16777200),(31135683/2796200),2,8,8,6,10,11,0,135390063,11675882,738197407,100000000000,588608823529600,(2629929739/241892526325760),⟨4933823529,0,1233455882,0,5506944444,6740400327,0,112132353⟩⟩
+def coverX21_part2:Plan:=⟨(185681633/16777200),(31135683/2796200),2,8,8,6,10,11,0,135381583,11675882,738059813,100000000000,588608823529600,(336623670491/30956472259051520),⟨4933823529,0,1233455882,0,5506944444,6740400327,0,112132353⟩⟩
 theorem coverX21_part2_valid:Valid coverX21_part2:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX21_part2_cover:Covers 8 6 10 11 0 (185681633/16777200) (31135683/2796200):=
   cover_leaf coverX21_part2 coverX21_part2_valid (by unfold Priced;decide +kernel)
-def coverX21_part3:Plan:=⟨(31135683/2796200),(187946563/16777200),2,8,8,6,10,11,0,135248505,11746661,738197407,100000000000,588608823529600,(210042549369/19351402106060800),⟨4933823529,0,1233455882,0,6740400327,6740400327,0,112132353⟩⟩
+def coverX21_part3:Plan:=⟨(31135683/2796200),(187946563/16777200),2,8,8,6,10,11,0,135240025,11746661,738059813,100000000000,588608823529600,(210038033769/19347795161907200),⟨4933823529,0,1233455882,0,5506944444,6740400327,0,112132353⟩⟩
 theorem coverX21_part3_valid:Valid coverX21_part3:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX21_part3_cover:Covers 8 6 10 11 0 (31135683/2796200) (187946563/16777200):=
   cover_leaf coverX21_part3 coverX21_part3_valid (by unfold Priced;decide +kernel)
-def coverX21_part4:Plan:=⟨(187946563/16777200),(47269757/4194300),2,9,8,6,10,11,0,141018067,11817440,712333490,100000000000,633567647056000,(7351352630587/597548641288192000),⟨5742647059,0,1435661765,0,5613081120,5613081120,0,130514706⟩⟩
+def coverX21_part4:Plan:=⟨(187946563/16777200),(47269757/4194300),2,9,8,6,10,11,0,141009267,11817440,712200717,100000000000,633567647056000,(7351188132187/597437263223193600),⟨5742647059,0,1435661765,0,4177419355,5613081120,0,130514706⟩⟩
 theorem coverX21_part4_valid:Valid coverX21_part4:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX21_part4_cover:Covers 8 6 10 11 0 (187946563/16777200) (47269757/4194300):=
   cover_leaf coverX21_part4 coverX21_part4_valid (by unfold Priced;decide +kernel)
-def coverX21_part5:Plan:=⟨(47269757/4194300),(63403831/5592400),2,11,8,6,10,11,0,152698749,11888219,669339311,100000000000,728285294115200,(6970241399559/449186007917527040),⟨7360294118,0,1840073529,0,3657381222,3657381222,0,167279412⟩⟩
-theorem coverX21_part5_valid:Valid coverX21_part5:=by
+def coverX21_part5X:Plan:=⟨(47269757/4194300),(379290521/33554400),2,11,8,6,10,11,0,152760089,11852829,669214552,100000000000,728285294115200,(6971316720429/449102283569889280),⟨7360294118,0,1840073529,0,1817307692,3657381222,0,167279412⟩⟩
+theorem coverX21_part5X_valid:Valid coverX21_part5X:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem coverX21_part5X_cover:Covers 8 6 10 11 0 (47269757/4194300) (379290521/33554400):=
+  cover_leaf coverX21_part5X coverX21_part5X_valid (by unfold Priced;decide +kernel)
+def coverX21_part5Y:Plan:=⟨(379290521/33554400),(63403831/5592400),2,11,8,6,10,11,0,152689309,11888219,669214552,100000000000,728285294115200,(6970075911639/449102283569889280),⟨7360294118,0,1840073529,0,1817307692,3657381222,0,167279412⟩⟩
+theorem coverX21_part5Y_valid:Valid coverX21_part5Y:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem coverX21_part5Y_cover:Covers 8 6 10 11 0 (379290521/33554400) (63403831/5592400):=
+  cover_leaf coverX21_part5Y coverX21_part5Y_valid (by unfold Priced;decide +kernel)
 theorem coverX21_part5_cover:Covers 8 6 10 11 0 (47269757/4194300) (63403831/5592400):=
-  cover_leaf coverX21_part5 coverX21_part5_valid (by unfold Priced;decide +kernel)
-def coverX21_part6A:Plan:=⟨(63403831/5592400),(381555451/33554400),2,13,8,6,10,11,0,164450211,11923608,629610673,100000000000,829402941174400,(10225870935021/528155712841318400),⟨8977941176,0,2244485294,0,2244485294,2244485294,0,204044118⟩⟩
+  join coverX21_part5X_cover coverX21_part5Y_cover
+def coverX21_part6A:Plan:=⟨(63403831/5592400),(381555451/33554400),2,13,8,6,10,11,0,164440131,11923608,629493319,100000000000,829402941174400,(1460802116763/75436752738713600),⟨8977941176,0,2244485294,0,0,2244485294,0,204044118⟩⟩
 theorem coverX21_part6A_valid:Valid coverX21_part6A:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX21_part6A_cover:Covers 8 6 10 11 0 (63403831/5592400) (381555451/33554400):=
   cover_leaf coverX21_part6A coverX21_part6A_valid (by unfold Priced;decide +kernel)
-def coverX21_part6B:Plan:=⟨(381555451/33554400),(95671979/8388600),2,13,8,6,10,11,0,164379431,11958998,629610673,100000000000,829402941174400,(10224072521391/528155712841318400),⟨8977941176,0,2244485294,0,2244485294,2244485294,0,204044118⟩⟩
+def coverX21_part6B:Plan:=⟨(381555451/33554400),(95671979/8388600),2,13,8,6,10,11,0,164369351,11958998,629493319,100000000000,829402941174400,(10223816403711/528057269170995200),⟨8977941176,0,2244485294,0,0,2244485294,0,204044118⟩⟩
 theorem coverX21_part6B_valid:Valid coverX21_part6B:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -2081,13 +2218,13 @@ theorem coverX21_part6B_cover:Covers 8 6 10 11 0 (381555451/33554400) (95671979/
   cover_leaf coverX21_part6B coverX21_part6B_valid (by unfold Priced;decide +kernel)
 theorem coverX21_part6_cover:Covers 8 6 10 11 0 (63403831/5592400) (95671979/8388600):=
   join coverX21_part6A_cover coverX21_part6B_cover
-def coverX21_part7A:Plan:=⟨(95671979/8388600),(127940127/11184800),2,13,8,6,10,11,0,164308653,11994387,629610673,100000000000,830820098166400,(5111137079289/264077856420659200),⟨10948223039,307291667,2352941176,0,2045649510,2045649510,0,185968137⟩⟩
+def coverX21_part7A:Plan:=⟨(95671979/8388600),(127940127/11184800),2,13,8,6,10,11,0,164298573,11994387,629493319,100000000000,830820098392000,(5111009020449/264028634585497600),⟨10948223039,307291667,2352941176,0,0,2045649510,0,185968137⟩⟩
 theorem coverX21_part7A_valid:Valid coverX21_part7A:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX21_part7A_cover:Covers 8 6 10 11 0 (95671979/8388600) (127940127/11184800):=
   cover_leaf coverX21_part7A coverX21_part7A_valid (by unfold Priced;decide +kernel)
-def coverX21_part7B:Plan:=⟨(127940127/11184800),(192476423/16777200),2,13,8,6,10,11,0,164237873,12029777,627990049,100000000000,830820098166400,(2555118936237/131699058724044800),⟨10948223039,307291667,2352941176,0,2045649510,2045649510,0,185968137⟩⟩
+def coverX21_part7B:Plan:=⟨(127940127/11184800),(192476423/16777200),2,13,8,6,10,11,0,164227793,12029777,627872997,100000000000,830820098392000,(851684968939/43891503713484800),⟨10948223039,307291667,2352941176,0,0,2045649510,0,185968137⟩⟩
 theorem coverX21_part7B_valid:Valid coverX21_part7B:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -2095,13 +2232,13 @@ theorem coverX21_part7B_cover:Covers 8 6 10 11 0 (127940127/11184800) (192476423
   cover_leaf coverX21_part7B coverX21_part7B_valid (by unfold Priced;decide +kernel)
 theorem coverX21_part7_cover:Covers 8 6 10 11 0 (95671979/8388600) (192476423/16777200):=
   join coverX21_part7A_cover coverX21_part7B_cover
-def coverX21_part8A:Plan:=⟨(192476423/16777200),(386085311/33554400),2,13,8,6,10,11,0,164167095,12065166,627990049,100000000000,830820098166400,(2043735476427/105359246979235840),⟨10948223039,307291667,2352941176,0,2045649510,2045649510,0,185968137⟩⟩
+def coverX21_part8A:Plan:=⟨(192476423/16777200),(386085311/33554400),2,13,8,6,10,11,0,164157015,12065166,627872997,100000000000,830820098392000,(681228084297/35113202970787840),⟨10948223039,307291667,2352941176,0,0,2045649510,0,185968137⟩⟩
 theorem coverX21_part8A_valid:Valid coverX21_part8A:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX21_part8A_cover:Covers 8 6 10 11 0 (192476423/16777200) (386085311/33554400):=
   cover_leaf coverX21_part8A coverX21_part8A_valid (by unfold Priced;decide +kernel)
-def coverX21_part8B:Plan:=⟨(386085311/33554400),(577/50),2,13,8,6,10,11,0,164096315,12100556,627990049,100000000000,830820098166400,(2043375793701/105359246979235840),⟨10948223039,307291667,2352941176,0,2045649510,2045649510,0,185968137⟩⟩
+def coverX21_part8B:Plan:=⟨(386085311/33554400),(577/50),2,13,8,6,10,11,0,164086235,12100556,627872997,100000000000,830820098392000,(136221638011/7022640594157568),⟨10948223039,307291667,2352941176,0,0,2045649510,0,185968137⟩⟩
 theorem coverX21_part8B_valid:Valid coverX21_part8B:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
@@ -2111,18 +2248,66 @@ theorem coverX21_part8_cover:Covers 8 6 10 11 0 (192476423/16777200) (577/50):=
   join coverX21_part8A_cover coverX21_part8B_cover
 theorem coverX21_cover:Covers 8 6 10 11 0 (11534323/1048575) (577/50):=
   (join (join (join (join (join (join (join coverX21_part1_cover coverX21_part2_cover) coverX21_part3_cover) coverX21_part4_cover) coverX21_part5_cover) coverX21_part6_cover) coverX21_part7_cover) coverX21_part8_cover)
-def coverX22:Plan:=⟨(13631473/1048575),(13200/1000),2,7,10,8,12,13,0,125148327,13841190,744959538,100000000000,552404762201600,(2415130641551/249966941605724160),⟨13936011905,1531250000,1569940476,0,9788461538,19535331857,0,2976190⟩⟩
+def coverX22:Plan:=⟨(13631473/1048575),(13200/1000),2,7,10,8,12,13,0,125140167,13841190,744820683,100000000000,552404762201600,(483016534435/49984069919834112),⟨13936011905,1531250000,1569940476,0,9788461538,19533751140,0,2976190⟩⟩
 theorem coverX22_valid:Valid coverX22:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX22_cover:Covers 10 8 12 13 0 (13631473/1048575) (13200/1000):=
   cover_leaf coverX22 coverX22_valid (by unfold Priced;decide +kernel)
-def coverX23:Plan:=⟨(25/2),(63/5),2,13,10,10,11,12,1,161873337,13212045,621590131,10000000000,82792576032000,(810827333137/41714207565021184),⟨535227273,59469697,59469697,0,0,172443182,0,14370265⟩⟩
+def coverX23:Plan:=⟨(25/2),(63/5),2,13,10,10,11,12,1,161863257,13212045,621474272,100000000000,827925757545600,(4054036851509/208532161995735040),⟨5352272727,594696970,594696970,0,0,1724431818,0,143702652⟩⟩
 theorem coverX23_valid:Valid coverX23:=by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
 theorem coverX23_cover:Covers 10 10 11 12 1 (25/2) (63/5):=
   cover_leaf coverX23 coverX23_valid (by unfold Priced;decide +kernel)
+def plan24_0XX:Plan:=⟨(12582898/1048575),(33903921/2796200),2,7,10,6,9,12,0,127394605,12713971,756368320,100000000000,552400000128000,(4869357890461/507590187207884800),⟨13989583333,1531250000,1572916667,0,9132812500,0,9174479167,3472222⟩⟩
+theorem plan24_0XX_valid:Valid plan24_0XX:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan24_0XX_cover:Covers 10 6 9 12 0 (12582898/1048575) (33903921/2796200):=
+  cover_leaf plan24_0XX plan24_0XX_valid (by unfold Priced;decide +kernel)
+def plan24_0XY:Plan:=⟨(33903921/2796200),(51380171/4194300),2,7,10,6,9,12,0,127132461,12845043,754030236,100000000000,552266666793600,(4866170088349/506021125596119040),⟨13781250000,1531250000,1531250000,0,9132812500,41666667,9132812500,3472222⟩⟩
+theorem plan24_0XY_valid:Valid plan24_0XY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan24_0XY_cover:Covers 10 6 9 12 0 (33903921/2796200) (51380171/4194300):=
+  cover_leaf plan24_0XY plan24_0XY_valid (by unfold Priced;decide +kernel)
+theorem plan24_0X_cover:Covers 10 6 9 12 0 (12582898/1048575) (51380171/4194300):=
+  join plan24_0XX_cover plan24_0XY_cover
+def plan24_0YXX:Plan:=⟨(51380171/4194300),(68856421/5592400),2,7,10,6,9,12,0,127001389,12910579,754030236,100000000000,552266666793600,(4864576187293/506021125596119040),⟨13781250000,1531250000,1531250000,0,9132812500,41666667,9132812500,3472222⟩⟩
+theorem plan24_0YXX_valid:Valid plan24_0YXX:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan24_0YXX_cover:Covers 10 6 9 12 0 (51380171/4194300) (68856421/5592400):=
+  cover_leaf plan24_0YXX plan24_0YXX_valid (by unfold Priced;decide +kernel)
+def plan24_0YXY:Plan:=⟨(68856421/5592400),(103808921/8388600),2,13,10,6,9,12,0,162335115,12976116,623061695,100000000000,835066666665600,(20293546418983/1045324063834112000),⟨13781250000,1531250000,1531250000,0,1277173913,1291666667,1277173913,107638889⟩⟩
+theorem plan24_0YXY_valid:Valid plan24_0YXY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan24_0YXY_cover:Covers 10 6 9 12 0 (68856421/5592400) (103808921/8388600):=
+  cover_leaf plan24_0YXY plan24_0YXY_valid (by unfold Priced;decide +kernel)
+theorem plan24_0YX_cover:Covers 10 6 9 12 0 (51380171/4194300) (103808921/8388600):=
+  join plan24_0YXX_cover plan24_0YXY_cover
+def plan24_0YYX:Plan:=⟨(103808921/8388600),(208666421/16777200),2,13,10,6,9,12,0,162204043,13041652,623061695,100000000000,828538888998400,(20287056913191/1045324063834112000),⟨2765625000,307291667,307291667,0,0,2107638889,0,175636574⟩⟩
+theorem plan24_0YYX_valid:Valid plan24_0YYX:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan24_0YYX_cover:Covers 10 6 9 12 0 (103808921/8388600) (208666421/16777200):=
+  cover_leaf plan24_0YYX plan24_0YYX_valid (by unfold Priced;decide +kernel)
+def plan24_0YYY:Plan:=⟨(208666421/16777200),(25/2),2,13,10,6,9,12,0,162072971,13107188,621474272,100000000000,828538888998400,(20280567407399/1042660809978675200),⟨2765625000,307291667,307291667,0,0,2107638889,0,175636574⟩⟩
+theorem plan24_0YYY_valid:Valid plan24_0YYY:=by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals first | decide +kernel | (unfold Shape;decide +kernel) | (unfold Corners;decide +kernel)
+theorem plan24_0YYY_cover:Covers 10 6 9 12 0 (208666421/16777200) (25/2):=
+  cover_leaf plan24_0YYY plan24_0YYY_valid (by unfold Priced;decide +kernel)
+theorem plan24_0YY_cover:Covers 10 6 9 12 0 (103808921/8388600) (25/2):=
+  join plan24_0YYX_cover plan24_0YYY_cover
+theorem plan24_0Y_cover:Covers 10 6 9 12 0 (51380171/4194300) (25/2):=
+  join plan24_0YX_cover plan24_0YY_cover
+theorem plan24_0_cover:Covers 10 6 9 12 0 (12582898/1048575) (25/2):=
+  join plan24_0X_cover plan24_0Y_cover
+def recovery24 (c:T3Cert):Bool:=
+ c.d2 == 10 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 25 && c.cHiDen == 2
 def recovery0 (c:T3Cert):Bool:=
  c.d2 == 6 && c.dg == 6 && c.d1 == 7 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 8388598 && c.cLoDen == 1048575 && c.cHiNum == 89 && c.cHiDen == 10
 def recovery1 (c:T3Cert):Bool:=
@@ -2172,7 +2357,7 @@ def recovery22 (c:T3Cert):Bool:=
 def recovery23 (c:T3Cert):Bool:=
  c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 25 && c.cLoDen == 2 && c.cHiNum == 63 && c.cHiDen == 5
 def recoveryRow (c:T3Cert):Bool:=
- recovery0 c || (recovery1 c || (recovery2 c || (recovery3 c || (recovery4 c || (recovery5 c || (recovery6 c || (recovery7 c || (recovery8 c || (recovery9 c || (recovery10 c || (recovery11 c || (recovery12 c || (recovery13 c || (recovery14 c || (recovery15 c || (recovery16 c || (recovery17 c || (recovery18 c || (recovery19 c || (recovery20 c || (recovery21 c || (recovery22 c || recovery23 c))))))))))))))))))))))
+ recovery24 c || (recovery0 c || (recovery1 c || (recovery2 c || (recovery3 c || (recovery4 c || (recovery5 c || (recovery6 c || (recovery7 c || (recovery8 c || (recovery9 c || (recovery10 c || (recovery11 c || (recovery12 c || (recovery13 c || (recovery14 c || (recovery15 c || (recovery16 c || (recovery17 c || (recovery18 c || (recovery19 c || (recovery20 c || (recovery21 c || (recovery22 c || recovery23 c)))))))))))))))))))))))
 def t2RecoveryRow (c:T2Cert):Bool:=
  c.d1 == 1 && c.d2 == 0 &&
   c.cLoNum == 229 && c.cLoDen == 100 && c.cHiNum == 29 && c.cHiDen == 10
@@ -2232,7 +2417,30 @@ theorem recovery_of_row {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
     ((c.dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-(dStarEff:ℚ))+(dStarEff:ℚ)*cgVal)*(wY:ℚ)):
   Recovery W_F k Az:=by
  simp only[recoveryRow,Bool.or_eq_true_iff] at recover
- rcases recover with tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag
+ rcases recover with tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag
+ ·simp only[recovery24,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=10:=by clear * - tag;tauto
+  have eg:c.dg=6:=by clear * - tag;tauto
+  have e1:c.d1=9:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=12:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=12582898:=by clear * - tag;tauto
+  have loD:c.cLoDen=1048575:=by clear * - tag;tauto
+  have hiN:c.cHiNum=25:=by clear * - tag;tauto
+  have hiD:c.cHiDen=2:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,plan24_0_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
  ·simp only[recovery0,Bool.and_eq_true,beq_iff_eq] at tag
   have e2:c.d2=6:=by clear * - tag;tauto
   have eg:c.dg=6:=by clear * - tag;tauto
@@ -2830,16 +3038,16 @@ private theorem t2_point_sound (k:ℕ) (hit:Bool):t2Point k hit:=by
 def t2RawLinear (c:ℚ):ℚ:=
  -(2:ℚ)*A+2*((c-1)*wY+1)+2*((c-2)*wY+1)
 def t2Objective (c:ℚ):ℚ:=
- (4024336620805:ℚ)/219722576475193344+(26200000000000:ℚ)/(441*10000000000) +
+ (6541672315537:ℚ)/439186155928289280+(26200000000000:ℚ)/(441*10000000000) +
   t2RawLinear c/((N:ℚ)*10000000000)
-def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 106429481 2 21 8 c
+def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 106423481 2 21 8 c
 private theorem t2Endpoints_ok:
   t2Objective (229/100)<t2Quotient (229/100)∧t2Objective (12/5)<t2Quotient (12/5):=by
  decide +kernel
 private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card E=N)
   (k:E→ℕ) (S:Finset E) (c:ℚ) (lo:(229:ℚ)/100≤c) (hi:c≤12/5)
   (h:T2Profile k S c):
-  (4024336620805:ℚ)/219722576475193344+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
+  (6541672315537:ℚ)/439186155928289280+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
  classical
  let u (i:E):=t2Rhs (k i) (decide (i∈S))
  have pt:=Finset.sum_le_sum (s:=Finset.univ) (fun (i:E) _=> t2_point_sound (k i) (decide (i∈S)))
@@ -2881,16 +3089,16 @@ private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card
  have aff:t2Objective c=(1-t)*t2Objective (229/100)+t*t2Objective (12/5):=by
   rw[cl];unfold t2Objective t2RawLinear;ring
  have sec:(1-t)*t2Quotient (229/100)+t*t2Quotient (12/5)≤t2Quotient c:=
-  B6402ProfileSecant.vquotLbQ_ge_secant 106429481 2 21 8 (by decide) lo hi (by norm_num)
+  B6402ProfileSecant.vquotLbQ_ge_secant 106423481 2 21 8 (by decide) lo hi (by norm_num)
  have objLt:t2Objective c<t2Quotient c:=by
   rw[aff]
   exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
  unfold t2Objective at objLt
  linarith only[objLt,un]
 private def t2Loss:ℕ:=
- varsKerDExact wY 106429481 8*(106429481/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
+ varsKerDExact wY 106423481 8*(106423481/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
 private theorem t2Loss_ok:
-  (t2Loss:ℚ)≤((4024336620805:ℚ)/219722576475193344)*N*441*949931830:=by
+  (t2Loss:ℚ)≤((6541672315537:ℚ)/439186155928289280)*N*441*949751830:=by
  decide +kernel
 private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
   localSize (mult 21 3 7 k) 8 1 T-localSize (mult 21 3 7 k-k) 6 1 (T-H) ≤
@@ -2918,8 +3126,8 @@ private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
  dsimp only[a] at LC ⊢
  simp only[Nat.cast_one,one_mul]
  nlinarith only[LC,nn]
-def t2Degree:ℕ:=(2*106429481+8*(2516580-2*(wY-1)))/wY
-def t2Height:ℕ:=2*949931830+8*470
+def t2Degree:ℕ:=(2*106423481+8*(2516580-2*(wY-1)))/wY
+def t2Height:ℕ:=2*949751830+8*470
 theorem t2Priced:
   max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
   t2Degree≤99950∧t2Height<2^192:=by
@@ -2939,64 +3147,64 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   rw[div_mul_cancel₀ _ pos.ne'] at h
   exact h.trans (by norm_num[wY])
  have wf:f.WF≤2516580:=by exact_mod_cast wfQ
- have ww:f.WF≤106429481:=wf.trans (by decide)
+ have ww:f.WF≤106423481:=wf.trans (by decide)
  have n:Fintype.card I=N:=by rw[BinaryIRSProfile.card_index];rfl
  have span:=t2_spatial n f.k S ((f.WF:ℚ)/wY) lo hi geom
- have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 106429481 2 21 8 f.WF (by decide) ww
+ have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 106423481 2 21 8 f.WF (by decide) ww
   (show (f.WF:ℚ)/wY*wY≤f.WF by rw[div_mul_cancel₀ _ pos.ne'])
- have hs:(4024336620805:ℚ)/219722576475193344+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
-   ((varsKerDExact wY 106429481 8:ℚ)-varsKerDExact wY (106429481-f.WF) 6)/((N:ℚ)*441):=by
-  change _≤((varsKerDExact wY 106429481 8:ℚ)-varsKerDExact wY (106429481-f.WF) 6)/((N:ℚ)*21*21) at hQ
+ have hs:(6541672315537:ℚ)/439186155928289280+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
+   ((varsKerDExact wY 106423481 8:ℚ)-varsKerDExact wY (106423481-f.WF) 6)/((N:ℚ)*441):=by
+  change _≤((varsKerDExact wY 106423481 8:ℚ)-varsKerDExact wY (106423481-f.WF) 6)/((N:ℚ)*21*21) at hQ
   rw[show (N:ℚ)*21*21=(N:ℚ)*441 by ring] at hQ
   exact span.trans_le hQ
- have ht:mixed 1 f.F≤949931830:=seed.trans (by decide)
+ have ht:mixed 1 f.F≤949751830:=seed.trans (by decide)
  have budget:
-   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-mixed 1 f.F))) <
-   sourceSize wY 106429481 8 1 949931830-sourceSize wY (106429481-f.WF) 6 1 (949931830-mixed 1 f.F):=by
+   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-mixed 1 f.F))) <
+   sourceSize wY 106423481 8 1 949751830-sourceSize wY (106423481-f.WF) 6 1 (949751830-mixed 1 f.F):=by
   let H:=mixed 1 f.F
-  let V:ℤ:=(varsKerDExact wY 106429481 8:ℤ)-varsKerDExact wY (106429481-f.WF) 6
-  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-H))) ≤
-    (∑ i,(t2RankFee (f.k i):ℤ))*(949931830+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
-   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 949931830 H ht seed)
+  let V:ℤ:=(varsKerDExact wY 106423481 8:ℤ)-varsKerDExact wY (106423481-f.WF) 6
+  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-H))) ≤
+    (∑ i,(t2RankFee (f.k i):ℤ))*(949751830+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
+   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 949751830 H ht seed)
    simp only[Finset.sum_add_distrib,← Finset.sum_mul,Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at each
    exact each
-  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-H):ℤ):ℚ)) ≤
-    (∑ i,(t2RankFee (f.k i):ℚ))*(949931830+1) +
+  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-H):ℤ):ℚ)) ≤
+    (∑ i,(t2RankFee (f.k i):ℚ))*(949751830+1) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ):=by
    have hq:=(Int.cast_le (R:=ℚ)).mpr lc
    push_cast at hq ⊢;nlinarith only[hq]
-  have gc:(gMoment wY 106429481 8:ℚ)≤(varsKerDExact wY 106429481 8:ℚ)*(106429481/(wY-1):ℕ):=by
-   exact_mod_cast global_cost 106429481 8
-  have cof:(varsKerDExact wY (106429481-f.WF) 6:ℚ)*((949931830:ℚ)-H+1) ≤
-    (varsKerDExact wY (106429481-f.WF) 6:ℚ)*(949931830+1):=by
+  have gc:(gMoment wY 106423481 8:ℚ)≤(varsKerDExact wY 106423481 8:ℚ)*(106423481/(wY-1):ℕ):=by
+   exact_mod_cast global_cost 106423481 8
+  have cof:(varsKerDExact wY (106423481-f.WF) 6:ℚ)*((949751830:ℚ)-H+1) ≤
+    (varsKerDExact wY (106423481-f.WF) 6:ℚ)*(949751830+1):=by
    apply mul_le_mul_of_nonneg_left _ (by positivity)
    have hH:(0:ℚ)≤H:=by positivity
    linarith
-  have cm:(0:ℚ)≤(gMoment wY (106429481-f.WF) 6:ℚ):=by positivity
-  have slack:(t2Loss:ℚ)<((4024336620805:ℚ)/219722576475193344)*N*441*(949931830+1):=by
-   have hpos:(0:ℚ)<((4024336620805:ℚ)/219722576475193344)*N*441:=by norm_num[N]
+  have cm:(0:ℚ)≤(gMoment wY (106423481-f.WF) 6:ℚ):=by positivity
+  have slack:(t2Loss:ℚ)<((6541672315537:ℚ)/439186155928289280)*N*441*(949751830+1):=by
+   have hpos:(0:ℚ)<((6541672315537:ℚ)/439186155928289280)*N*441:=by norm_num[N]
    linarith only[t2Loss_ok,hpos]
-  have lossOK:(varsKerDExact wY 106429481 8:ℚ)*(106429481/(wY-1):ℕ) +
+  have lossOK:(varsKerDExact wY 106423481 8:ℚ)*(106423481/(wY-1):ℕ) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ)=(t2Loss:ℚ):=by
    unfold t2Loss;push_cast;rfl
-  have strict:((4024336620805:ℚ)/219722576475193344)*N*441*(949931830+1) +
-    (∑ i,(t2RankFee (f.k i):ℚ))*(949931830+1)<(V:ℚ)*(949931830+1):=by
+  have strict:((6541672315537:ℚ)/439186155928289280)*N*441*(949751830+1) +
+    (∑ i,(t2RankFee (f.k i):ℚ))*(949751830+1)<(V:ℚ)*(949751830+1):=by
    have nm:(0:ℚ)<(N:ℚ)*441:=by norm_num[N]
    have step:=mul_lt_mul_of_pos_left hs nm
    rw[mul_add,mul_div_cancel₀ _ nm.ne',mul_div_cancel₀ _ nm.ne'] at step
-   have tp:(0:ℚ)<949931830+1:=by positivity
+   have tp:(0:ℚ)<949751830+1:=by positivity
    have fin:=mul_lt_mul_of_pos_right step tp
    dsimp only[V];push_cast at fin ⊢;nlinarith only[fin]
-  have sc:((sourceSize wY 106429481 8 1 949931830 -
-    sourceSize wY (106429481-f.WF) 6 1 (949931830-H):ℤ):ℚ) =
-    (varsKerDExact wY 106429481 8:ℚ)*(949931830+1)-gMoment wY 106429481 8 -
-    ((varsKerDExact wY (106429481-f.WF) 6:ℚ)*((949931830:ℚ)-H+1) -
-     gMoment wY (106429481-f.WF) 6):=by
+  have sc:((sourceSize wY 106423481 8 1 949751830 -
+    sourceSize wY (106423481-f.WF) 6 1 (949751830-H):ℤ):ℚ) =
+    (varsKerDExact wY 106423481 8:ℚ)*(949751830+1)-gMoment wY 106423481 8 -
+    ((varsKerDExact wY (106423481-f.WF) 6:ℚ)*((949751830:ℚ)-H+1) -
+     gMoment wY (106423481-f.WF) 6):=by
    unfold sourceSize
-   have ht':H≤949931830:=ht
+   have ht':H≤949751830:=ht
    push_cast [Nat.cast_sub ht']
    ring
   apply (Int.cast_lt (R:=ℚ)).mp
@@ -3004,11 +3212,11 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   push_cast at localQ ⊢
   dsimp only[V] at strict;push_cast at strict
   nlinarith only[strict,slack,lossOK,localQ,gc,cof,cm]
- have cg:106429481/(wY-1)≤949931830-mixed 1 f.F+1:=by
-  have hcap:470+106429481/(wY-1)≤949931830:=by decide
+ have cg:106423481/(wY-1)≤949751830-mixed 1 f.F+1:=by
+  have hcap:470+106423481/(wY-1)≤949751830:=by decide
   omega
- have cl:8+2*(21+(7-1)*3)≤949931830-mixed 1 f.F+1:=by omega
- exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 106429481 949931830 2516580 (by decide) (by decide)
+ have cl:8+2*(21+(7-1)*3)≤949751830-mixed 1 f.F+1:=by omega
+ exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 106423481 949751830 2516580 (by decide) (by decide)
   wf (by decide) seed ht cg cl budget (by decide)
 theorem labels_of_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤470)
   (fits:Finset I) (lo:(229:ℚ)/100≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤12/5)
@@ -3070,16 +3278,16 @@ private theorem t2_point_sound (k:ℕ) (hit:Bool):t2Point k hit:=by
 def t2RawLinear (c:ℚ):ℚ:=
  -(2:ℚ)*A+2*((c-1)*wY+1)+2*((c-2)*wY+1)
 def t2Objective (c:ℚ):ℚ:=
- (16084081684075:ℚ)/878890305900773376+(26200000000000:ℚ)/(441*10000000000) +
+ (13070079831929:ℚ)/878372311856578560+(26200000000000:ℚ)/(441*10000000000) +
   t2RawLinear c/((N:ℚ)*10000000000)
-def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 106114907 2 21 8 c
+def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 106108907 2 21 8 c
 private theorem t2Endpoints_ok:
   t2Objective (12/5)<t2Quotient (12/5)∧t2Objective (5/2)<t2Quotient (5/2):=by
  decide +kernel
 private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card E=N)
   (k:E→ℕ) (S:Finset E) (c:ℚ) (lo:(12:ℚ)/5≤c) (hi:c≤5/2)
   (h:T2Profile k S c):
-  (16084081684075:ℚ)/878890305900773376+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
+  (13070079831929:ℚ)/878372311856578560+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
  classical
  let u (i:E):=t2Rhs (k i) (decide (i∈S))
  have pt:=Finset.sum_le_sum (s:=Finset.univ) (fun (i:E) _=> t2_point_sound (k i) (decide (i∈S)))
@@ -3121,16 +3329,16 @@ private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card
  have aff:t2Objective c=(1-t)*t2Objective (12/5)+t*t2Objective (5/2):=by
   rw[cl];unfold t2Objective t2RawLinear;ring
  have sec:(1-t)*t2Quotient (12/5)+t*t2Quotient (5/2)≤t2Quotient c:=
-  B6402ProfileSecant.vquotLbQ_ge_secant 106114907 2 21 8 (by decide) lo hi (by norm_num)
+  B6402ProfileSecant.vquotLbQ_ge_secant 106108907 2 21 8 (by decide) lo hi (by norm_num)
  have objLt:t2Objective c<t2Quotient c:=by
   rw[aff]
   exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
  unfold t2Objective at objLt
  linarith only[objLt,un]
 private def t2Loss:ℕ:=
- varsKerDExact wY 106114907 8*(106114907/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
+ varsKerDExact wY 106108907 8*(106108907/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
 private theorem t2Loss_ok:
-  (t2Loss:ℚ)≤((16084081684075:ℚ)/878890305900773376)*N*441*949931830:=by
+  (t2Loss:ℚ)≤((13070079831929:ℚ)/878372311856578560)*N*441*949751830:=by
  decide +kernel
 private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
   localSize (mult 21 3 7 k) 8 1 T-localSize (mult 21 3 7 k-k) 6 1 (T-H) ≤
@@ -3158,8 +3366,8 @@ private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
  dsimp only[a] at LC ⊢
  simp only[Nat.cast_one,one_mul]
  nlinarith only[LC,nn]
-def t2Degree:ℕ:=(2*106114907+8*(2621438-2*(wY-1)))/wY
-def t2Height:ℕ:=2*949931830+8*470
+def t2Degree:ℕ:=(2*106108907+8*(2621438-2*(wY-1)))/wY
+def t2Height:ℕ:=2*949751830+8*470
 theorem t2Priced:
   max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
   t2Degree≤99950∧t2Height<2^192:=by
@@ -3179,64 +3387,64 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   rw[div_mul_cancel₀ _ pos.ne'] at h
   exact h.trans (by norm_num[wY])
  have wf:f.WF≤2621438:=by exact_mod_cast wfQ
- have ww:f.WF≤106114907:=wf.trans (by decide)
+ have ww:f.WF≤106108907:=wf.trans (by decide)
  have n:Fintype.card I=N:=by rw[BinaryIRSProfile.card_index];rfl
  have span:=t2_spatial n f.k S ((f.WF:ℚ)/wY) lo hi geom
- have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 106114907 2 21 8 f.WF (by decide) ww
+ have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 106108907 2 21 8 f.WF (by decide) ww
   (show (f.WF:ℚ)/wY*wY≤f.WF by rw[div_mul_cancel₀ _ pos.ne'])
- have hs:(16084081684075:ℚ)/878890305900773376+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
-   ((varsKerDExact wY 106114907 8:ℚ)-varsKerDExact wY (106114907-f.WF) 6)/((N:ℚ)*441):=by
-  change _≤((varsKerDExact wY 106114907 8:ℚ)-varsKerDExact wY (106114907-f.WF) 6)/((N:ℚ)*21*21) at hQ
+ have hs:(13070079831929:ℚ)/878372311856578560+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
+   ((varsKerDExact wY 106108907 8:ℚ)-varsKerDExact wY (106108907-f.WF) 6)/((N:ℚ)*441):=by
+  change _≤((varsKerDExact wY 106108907 8:ℚ)-varsKerDExact wY (106108907-f.WF) 6)/((N:ℚ)*21*21) at hQ
   rw[show (N:ℚ)*21*21=(N:ℚ)*441 by ring] at hQ
   exact span.trans_le hQ
- have ht:mixed 1 f.F≤949931830:=seed.trans (by decide)
+ have ht:mixed 1 f.F≤949751830:=seed.trans (by decide)
  have budget:
-   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-mixed 1 f.F))) <
-   sourceSize wY 106114907 8 1 949931830-sourceSize wY (106114907-f.WF) 6 1 (949931830-mixed 1 f.F):=by
+   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-mixed 1 f.F))) <
+   sourceSize wY 106108907 8 1 949751830-sourceSize wY (106108907-f.WF) 6 1 (949751830-mixed 1 f.F):=by
   let H:=mixed 1 f.F
-  let V:ℤ:=(varsKerDExact wY 106114907 8:ℤ)-varsKerDExact wY (106114907-f.WF) 6
-  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-H))) ≤
-    (∑ i,(t2RankFee (f.k i):ℤ))*(949931830+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
-   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 949931830 H ht seed)
+  let V:ℤ:=(varsKerDExact wY 106108907 8:ℤ)-varsKerDExact wY (106108907-f.WF) 6
+  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-H))) ≤
+    (∑ i,(t2RankFee (f.k i):ℤ))*(949751830+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
+   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 949751830 H ht seed)
    simp only[Finset.sum_add_distrib,← Finset.sum_mul,Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at each
    exact each
-  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-H):ℤ):ℚ)) ≤
-    (∑ i,(t2RankFee (f.k i):ℚ))*(949931830+1) +
+  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-H):ℤ):ℚ)) ≤
+    (∑ i,(t2RankFee (f.k i):ℚ))*(949751830+1) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ):=by
    have hq:=(Int.cast_le (R:=ℚ)).mpr lc
    push_cast at hq ⊢;nlinarith only[hq]
-  have gc:(gMoment wY 106114907 8:ℚ)≤(varsKerDExact wY 106114907 8:ℚ)*(106114907/(wY-1):ℕ):=by
-   exact_mod_cast global_cost 106114907 8
-  have cof:(varsKerDExact wY (106114907-f.WF) 6:ℚ)*((949931830:ℚ)-H+1) ≤
-    (varsKerDExact wY (106114907-f.WF) 6:ℚ)*(949931830+1):=by
+  have gc:(gMoment wY 106108907 8:ℚ)≤(varsKerDExact wY 106108907 8:ℚ)*(106108907/(wY-1):ℕ):=by
+   exact_mod_cast global_cost 106108907 8
+  have cof:(varsKerDExact wY (106108907-f.WF) 6:ℚ)*((949751830:ℚ)-H+1) ≤
+    (varsKerDExact wY (106108907-f.WF) 6:ℚ)*(949751830+1):=by
    apply mul_le_mul_of_nonneg_left _ (by positivity)
    have hH:(0:ℚ)≤H:=by positivity
    linarith
-  have cm:(0:ℚ)≤(gMoment wY (106114907-f.WF) 6:ℚ):=by positivity
-  have slack:(t2Loss:ℚ)<((16084081684075:ℚ)/878890305900773376)*N*441*(949931830+1):=by
-   have hpos:(0:ℚ)<((16084081684075:ℚ)/878890305900773376)*N*441:=by norm_num[N]
+  have cm:(0:ℚ)≤(gMoment wY (106108907-f.WF) 6:ℚ):=by positivity
+  have slack:(t2Loss:ℚ)<((13070079831929:ℚ)/878372311856578560)*N*441*(949751830+1):=by
+   have hpos:(0:ℚ)<((13070079831929:ℚ)/878372311856578560)*N*441:=by norm_num[N]
    linarith only[t2Loss_ok,hpos]
-  have lossOK:(varsKerDExact wY 106114907 8:ℚ)*(106114907/(wY-1):ℕ) +
+  have lossOK:(varsKerDExact wY 106108907 8:ℚ)*(106108907/(wY-1):ℕ) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ)=(t2Loss:ℚ):=by
    unfold t2Loss;push_cast;rfl
-  have strict:((16084081684075:ℚ)/878890305900773376)*N*441*(949931830+1) +
-    (∑ i,(t2RankFee (f.k i):ℚ))*(949931830+1)<(V:ℚ)*(949931830+1):=by
+  have strict:((13070079831929:ℚ)/878372311856578560)*N*441*(949751830+1) +
+    (∑ i,(t2RankFee (f.k i):ℚ))*(949751830+1)<(V:ℚ)*(949751830+1):=by
    have nm:(0:ℚ)<(N:ℚ)*441:=by norm_num[N]
    have step:=mul_lt_mul_of_pos_left hs nm
    rw[mul_add,mul_div_cancel₀ _ nm.ne',mul_div_cancel₀ _ nm.ne'] at step
-   have tp:(0:ℚ)<949931830+1:=by positivity
+   have tp:(0:ℚ)<949751830+1:=by positivity
    have fin:=mul_lt_mul_of_pos_right step tp
    dsimp only[V];push_cast at fin ⊢;nlinarith only[fin]
-  have sc:((sourceSize wY 106114907 8 1 949931830 -
-    sourceSize wY (106114907-f.WF) 6 1 (949931830-H):ℤ):ℚ) =
-    (varsKerDExact wY 106114907 8:ℚ)*(949931830+1)-gMoment wY 106114907 8 -
-    ((varsKerDExact wY (106114907-f.WF) 6:ℚ)*((949931830:ℚ)-H+1) -
-     gMoment wY (106114907-f.WF) 6):=by
+  have sc:((sourceSize wY 106108907 8 1 949751830 -
+    sourceSize wY (106108907-f.WF) 6 1 (949751830-H):ℤ):ℚ) =
+    (varsKerDExact wY 106108907 8:ℚ)*(949751830+1)-gMoment wY 106108907 8 -
+    ((varsKerDExact wY (106108907-f.WF) 6:ℚ)*((949751830:ℚ)-H+1) -
+     gMoment wY (106108907-f.WF) 6):=by
    unfold sourceSize
-   have ht':H≤949931830:=ht
+   have ht':H≤949751830:=ht
    push_cast [Nat.cast_sub ht']
    ring
   apply (Int.cast_lt (R:=ℚ)).mp
@@ -3244,11 +3452,11 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   push_cast at localQ ⊢
   dsimp only[V] at strict;push_cast at strict
   nlinarith only[strict,slack,lossOK,localQ,gc,cof,cm]
- have cg:106114907/(wY-1)≤949931830-mixed 1 f.F+1:=by
-  have hcap:470+106114907/(wY-1)≤949931830:=by decide
+ have cg:106108907/(wY-1)≤949751830-mixed 1 f.F+1:=by
+  have hcap:470+106108907/(wY-1)≤949751830:=by decide
   omega
- have cl:8+2*(21+(7-1)*3)≤949931830-mixed 1 f.F+1:=by omega
- exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 106114907 949931830 2621438 (by decide) (by decide)
+ have cl:8+2*(21+(7-1)*3)≤949751830-mixed 1 f.F+1:=by omega
+ exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 106108907 949751830 2621438 (by decide) (by decide)
   wf (by decide) seed ht cg cl budget (by decide)
 theorem labels_of_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤470)
   (fits:Finset I) (lo:(12:ℚ)/5≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤5/2)
@@ -3310,16 +3518,16 @@ private theorem t2_point_sound (k:ℕ) (hit:Bool):t2Point k hit:=by
 def t2RawLinear (c:ℚ):ℚ:=
  -(2:ℚ)*A+2*((c-1)*wY+1)+2*((c-2)*wY+1)
 def t2Objective (c:ℚ):ℚ:=
- (4012394751145:ℚ)/219722576475193344+(26200000000000:ℚ)/(441*10000000000) +
+ (1629449604859:ℚ)/109796538982072320+(26200000000000:ℚ)/(441*10000000000) +
   t2RawLinear c/((N:ℚ)*10000000000)
-def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 105800336 2 21 8 c
+def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 105794336 2 21 8 c
 private theorem t2Endpoints_ok:
   t2Objective (5/2)<t2Quotient (5/2)∧t2Objective (13/5)<t2Quotient (13/5):=by
  decide +kernel
 private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card E=N)
   (k:E→ℕ) (S:Finset E) (c:ℚ) (lo:(5:ℚ)/2≤c) (hi:c≤13/5)
   (h:T2Profile k S c):
-  (4012394751145:ℚ)/219722576475193344+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
+  (1629449604859:ℚ)/109796538982072320+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
  classical
  let u (i:E):=t2Rhs (k i) (decide (i∈S))
  have pt:=Finset.sum_le_sum (s:=Finset.univ) (fun (i:E) _=> t2_point_sound (k i) (decide (i∈S)))
@@ -3361,16 +3569,16 @@ private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card
  have aff:t2Objective c=(1-t)*t2Objective (5/2)+t*t2Objective (13/5):=by
   rw[cl];unfold t2Objective t2RawLinear;ring
  have sec:(1-t)*t2Quotient (5/2)+t*t2Quotient (13/5)≤t2Quotient c:=
-  B6402ProfileSecant.vquotLbQ_ge_secant 105800336 2 21 8 (by decide) lo hi (by norm_num)
+  B6402ProfileSecant.vquotLbQ_ge_secant 105794336 2 21 8 (by decide) lo hi (by norm_num)
  have objLt:t2Objective c<t2Quotient c:=by
   rw[aff]
   exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
  unfold t2Objective at objLt
  linarith only[objLt,un]
 private def t2Loss:ℕ:=
- varsKerDExact wY 105800336 8*(105800336/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
+ varsKerDExact wY 105794336 8*(105794336/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
 private theorem t2Loss_ok:
-  (t2Loss:ℚ)≤((4012394751145:ℚ)/219722576475193344)*N*441*949931830:=by
+  (t2Loss:ℚ)≤((1629449604859:ℚ)/109796538982072320)*N*441*949751830:=by
  decide +kernel
 private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
   localSize (mult 21 3 7 k) 8 1 T-localSize (mult 21 3 7 k-k) 6 1 (T-H) ≤
@@ -3398,8 +3606,8 @@ private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
  dsimp only[a] at LC ⊢
  simp only[Nat.cast_one,one_mul]
  nlinarith only[LC,nn]
-def t2Degree:ℕ:=(2*105800336+8*(2726295-2*(wY-1)))/wY
-def t2Height:ℕ:=2*949931830+8*470
+def t2Degree:ℕ:=(2*105794336+8*(2726295-2*(wY-1)))/wY
+def t2Height:ℕ:=2*949751830+8*470
 theorem t2Priced:
   max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
   t2Degree≤99950∧t2Height<2^192:=by
@@ -3419,64 +3627,64 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   rw[div_mul_cancel₀ _ pos.ne'] at h
   exact h.trans (by norm_num[wY])
  have wf:f.WF≤2726295:=by exact_mod_cast wfQ
- have ww:f.WF≤105800336:=wf.trans (by decide)
+ have ww:f.WF≤105794336:=wf.trans (by decide)
  have n:Fintype.card I=N:=by rw[BinaryIRSProfile.card_index];rfl
  have span:=t2_spatial n f.k S ((f.WF:ℚ)/wY) lo hi geom
- have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 105800336 2 21 8 f.WF (by decide) ww
+ have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 105794336 2 21 8 f.WF (by decide) ww
   (show (f.WF:ℚ)/wY*wY≤f.WF by rw[div_mul_cancel₀ _ pos.ne'])
- have hs:(4012394751145:ℚ)/219722576475193344+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
-   ((varsKerDExact wY 105800336 8:ℚ)-varsKerDExact wY (105800336-f.WF) 6)/((N:ℚ)*441):=by
-  change _≤((varsKerDExact wY 105800336 8:ℚ)-varsKerDExact wY (105800336-f.WF) 6)/((N:ℚ)*21*21) at hQ
+ have hs:(1629449604859:ℚ)/109796538982072320+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
+   ((varsKerDExact wY 105794336 8:ℚ)-varsKerDExact wY (105794336-f.WF) 6)/((N:ℚ)*441):=by
+  change _≤((varsKerDExact wY 105794336 8:ℚ)-varsKerDExact wY (105794336-f.WF) 6)/((N:ℚ)*21*21) at hQ
   rw[show (N:ℚ)*21*21=(N:ℚ)*441 by ring] at hQ
   exact span.trans_le hQ
- have ht:mixed 1 f.F≤949931830:=seed.trans (by decide)
+ have ht:mixed 1 f.F≤949751830:=seed.trans (by decide)
  have budget:
-   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-mixed 1 f.F))) <
-   sourceSize wY 105800336 8 1 949931830-sourceSize wY (105800336-f.WF) 6 1 (949931830-mixed 1 f.F):=by
+   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-mixed 1 f.F))) <
+   sourceSize wY 105794336 8 1 949751830-sourceSize wY (105794336-f.WF) 6 1 (949751830-mixed 1 f.F):=by
   let H:=mixed 1 f.F
-  let V:ℤ:=(varsKerDExact wY 105800336 8:ℤ)-varsKerDExact wY (105800336-f.WF) 6
-  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-H))) ≤
-    (∑ i,(t2RankFee (f.k i):ℤ))*(949931830+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
-   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 949931830 H ht seed)
+  let V:ℤ:=(varsKerDExact wY 105794336 8:ℤ)-varsKerDExact wY (105794336-f.WF) 6
+  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-H))) ≤
+    (∑ i,(t2RankFee (f.k i):ℤ))*(949751830+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
+   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 949751830 H ht seed)
    simp only[Finset.sum_add_distrib,← Finset.sum_mul,Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at each
    exact each
-  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-H):ℤ):ℚ)) ≤
-    (∑ i,(t2RankFee (f.k i):ℚ))*(949931830+1) +
+  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-H):ℤ):ℚ)) ≤
+    (∑ i,(t2RankFee (f.k i):ℚ))*(949751830+1) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ):=by
    have hq:=(Int.cast_le (R:=ℚ)).mpr lc
    push_cast at hq ⊢;nlinarith only[hq]
-  have gc:(gMoment wY 105800336 8:ℚ)≤(varsKerDExact wY 105800336 8:ℚ)*(105800336/(wY-1):ℕ):=by
-   exact_mod_cast global_cost 105800336 8
-  have cof:(varsKerDExact wY (105800336-f.WF) 6:ℚ)*((949931830:ℚ)-H+1) ≤
-    (varsKerDExact wY (105800336-f.WF) 6:ℚ)*(949931830+1):=by
+  have gc:(gMoment wY 105794336 8:ℚ)≤(varsKerDExact wY 105794336 8:ℚ)*(105794336/(wY-1):ℕ):=by
+   exact_mod_cast global_cost 105794336 8
+  have cof:(varsKerDExact wY (105794336-f.WF) 6:ℚ)*((949751830:ℚ)-H+1) ≤
+    (varsKerDExact wY (105794336-f.WF) 6:ℚ)*(949751830+1):=by
    apply mul_le_mul_of_nonneg_left _ (by positivity)
    have hH:(0:ℚ)≤H:=by positivity
    linarith
-  have cm:(0:ℚ)≤(gMoment wY (105800336-f.WF) 6:ℚ):=by positivity
-  have slack:(t2Loss:ℚ)<((4012394751145:ℚ)/219722576475193344)*N*441*(949931830+1):=by
-   have hpos:(0:ℚ)<((4012394751145:ℚ)/219722576475193344)*N*441:=by norm_num[N]
+  have cm:(0:ℚ)≤(gMoment wY (105794336-f.WF) 6:ℚ):=by positivity
+  have slack:(t2Loss:ℚ)<((1629449604859:ℚ)/109796538982072320)*N*441*(949751830+1):=by
+   have hpos:(0:ℚ)<((1629449604859:ℚ)/109796538982072320)*N*441:=by norm_num[N]
    linarith only[t2Loss_ok,hpos]
-  have lossOK:(varsKerDExact wY 105800336 8:ℚ)*(105800336/(wY-1):ℕ) +
+  have lossOK:(varsKerDExact wY 105794336 8:ℚ)*(105794336/(wY-1):ℕ) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ)=(t2Loss:ℚ):=by
    unfold t2Loss;push_cast;rfl
-  have strict:((4012394751145:ℚ)/219722576475193344)*N*441*(949931830+1) +
-    (∑ i,(t2RankFee (f.k i):ℚ))*(949931830+1)<(V:ℚ)*(949931830+1):=by
+  have strict:((1629449604859:ℚ)/109796538982072320)*N*441*(949751830+1) +
+    (∑ i,(t2RankFee (f.k i):ℚ))*(949751830+1)<(V:ℚ)*(949751830+1):=by
    have nm:(0:ℚ)<(N:ℚ)*441:=by norm_num[N]
    have step:=mul_lt_mul_of_pos_left hs nm
    rw[mul_add,mul_div_cancel₀ _ nm.ne',mul_div_cancel₀ _ nm.ne'] at step
-   have tp:(0:ℚ)<949931830+1:=by positivity
+   have tp:(0:ℚ)<949751830+1:=by positivity
    have fin:=mul_lt_mul_of_pos_right step tp
    dsimp only[V];push_cast at fin ⊢;nlinarith only[fin]
-  have sc:((sourceSize wY 105800336 8 1 949931830 -
-    sourceSize wY (105800336-f.WF) 6 1 (949931830-H):ℤ):ℚ) =
-    (varsKerDExact wY 105800336 8:ℚ)*(949931830+1)-gMoment wY 105800336 8 -
-    ((varsKerDExact wY (105800336-f.WF) 6:ℚ)*((949931830:ℚ)-H+1) -
-     gMoment wY (105800336-f.WF) 6):=by
+  have sc:((sourceSize wY 105794336 8 1 949751830 -
+    sourceSize wY (105794336-f.WF) 6 1 (949751830-H):ℤ):ℚ) =
+    (varsKerDExact wY 105794336 8:ℚ)*(949751830+1)-gMoment wY 105794336 8 -
+    ((varsKerDExact wY (105794336-f.WF) 6:ℚ)*((949751830:ℚ)-H+1) -
+     gMoment wY (105794336-f.WF) 6):=by
    unfold sourceSize
-   have ht':H≤949931830:=ht
+   have ht':H≤949751830:=ht
    push_cast [Nat.cast_sub ht']
    ring
   apply (Int.cast_lt (R:=ℚ)).mp
@@ -3484,11 +3692,11 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   push_cast at localQ ⊢
   dsimp only[V] at strict;push_cast at strict
   nlinarith only[strict,slack,lossOK,localQ,gc,cof,cm]
- have cg:105800336/(wY-1)≤949931830-mixed 1 f.F+1:=by
-  have hcap:470+105800336/(wY-1)≤949931830:=by decide
+ have cg:105794336/(wY-1)≤949751830-mixed 1 f.F+1:=by
+  have hcap:470+105794336/(wY-1)≤949751830:=by decide
   omega
- have cl:8+2*(21+(7-1)*3)≤949931830-mixed 1 f.F+1:=by omega
- exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 105800336 949931830 2726295 (by decide) (by decide)
+ have cl:8+2*(21+(7-1)*3)≤949751830-mixed 1 f.F+1:=by omega
+ exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 105794336 949751830 2726295 (by decide) (by decide)
   wf (by decide) seed ht cg cl budget (by decide)
 theorem labels_of_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤470)
   (fits:Finset I) (lo:(5:ℚ)/2≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤13/5)
@@ -3550,16 +3758,16 @@ private theorem t2_point_sound (k:ℕ) (hit:Bool):t2Point k hit:=by
 def t2RawLinear (c:ℚ):ℚ:=
  -(2:ℚ)*A+2*((c-1)*wY+1)+2*((c-2)*wY+1)
 def t2Objective (c:ℚ):ℚ:=
- (1002285710605:ℚ)/54930644118798336+(26200000000000:ℚ)/(441*10000000000) +
+ (3255647300993:ℚ)/219593077964144640+(26200000000000:ℚ)/(441*10000000000) +
   t2RawLinear c/((N:ℚ)*10000000000)
-def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 105485762 2 21 8 c
+def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 105479762 2 21 8 c
 private theorem t2Endpoints_ok:
   t2Objective (13/5)<t2Quotient (13/5)∧t2Objective (27/10)<t2Quotient (27/10):=by
  decide +kernel
 private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card E=N)
   (k:E→ℕ) (S:Finset E) (c:ℚ) (lo:(13:ℚ)/5≤c) (hi:c≤27/10)
   (h:T2Profile k S c):
-  (1002285710605:ℚ)/54930644118798336+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
+  (3255647300993:ℚ)/219593077964144640+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
  classical
  let u (i:E):=t2Rhs (k i) (decide (i∈S))
  have pt:=Finset.sum_le_sum (s:=Finset.univ) (fun (i:E) _=> t2_point_sound (k i) (decide (i∈S)))
@@ -3601,16 +3809,16 @@ private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card
  have aff:t2Objective c=(1-t)*t2Objective (13/5)+t*t2Objective (27/10):=by
   rw[cl];unfold t2Objective t2RawLinear;ring
  have sec:(1-t)*t2Quotient (13/5)+t*t2Quotient (27/10)≤t2Quotient c:=
-  B6402ProfileSecant.vquotLbQ_ge_secant 105485762 2 21 8 (by decide) lo hi (by norm_num)
+  B6402ProfileSecant.vquotLbQ_ge_secant 105479762 2 21 8 (by decide) lo hi (by norm_num)
  have objLt:t2Objective c<t2Quotient c:=by
   rw[aff]
   exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
  unfold t2Objective at objLt
  linarith only[objLt,un]
 private def t2Loss:ℕ:=
- varsKerDExact wY 105485762 8*(105485762/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
+ varsKerDExact wY 105479762 8*(105479762/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
 private theorem t2Loss_ok:
-  (t2Loss:ℚ)≤((1002285710605:ℚ)/54930644118798336)*N*441*949931830:=by
+  (t2Loss:ℚ)≤((3255647300993:ℚ)/219593077964144640)*N*441*949751830:=by
  decide +kernel
 private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
   localSize (mult 21 3 7 k) 8 1 T-localSize (mult 21 3 7 k-k) 6 1 (T-H) ≤
@@ -3638,8 +3846,8 @@ private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
  dsimp only[a] at LC ⊢
  simp only[Nat.cast_one,one_mul]
  nlinarith only[LC,nn]
-def t2Degree:ℕ:=(2*105485762+8*(2831153-2*(wY-1)))/wY
-def t2Height:ℕ:=2*949931830+8*470
+def t2Degree:ℕ:=(2*105479762+8*(2831153-2*(wY-1)))/wY
+def t2Height:ℕ:=2*949751830+8*470
 theorem t2Priced:
   max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
   t2Degree≤99950∧t2Height<2^192:=by
@@ -3659,64 +3867,64 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   rw[div_mul_cancel₀ _ pos.ne'] at h
   exact h.trans (by norm_num[wY])
  have wf:f.WF≤2831153:=by exact_mod_cast wfQ
- have ww:f.WF≤105485762:=wf.trans (by decide)
+ have ww:f.WF≤105479762:=wf.trans (by decide)
  have n:Fintype.card I=N:=by rw[BinaryIRSProfile.card_index];rfl
  have span:=t2_spatial n f.k S ((f.WF:ℚ)/wY) lo hi geom
- have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 105485762 2 21 8 f.WF (by decide) ww
+ have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 105479762 2 21 8 f.WF (by decide) ww
   (show (f.WF:ℚ)/wY*wY≤f.WF by rw[div_mul_cancel₀ _ pos.ne'])
- have hs:(1002285710605:ℚ)/54930644118798336+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
-   ((varsKerDExact wY 105485762 8:ℚ)-varsKerDExact wY (105485762-f.WF) 6)/((N:ℚ)*441):=by
-  change _≤((varsKerDExact wY 105485762 8:ℚ)-varsKerDExact wY (105485762-f.WF) 6)/((N:ℚ)*21*21) at hQ
+ have hs:(3255647300993:ℚ)/219593077964144640+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
+   ((varsKerDExact wY 105479762 8:ℚ)-varsKerDExact wY (105479762-f.WF) 6)/((N:ℚ)*441):=by
+  change _≤((varsKerDExact wY 105479762 8:ℚ)-varsKerDExact wY (105479762-f.WF) 6)/((N:ℚ)*21*21) at hQ
   rw[show (N:ℚ)*21*21=(N:ℚ)*441 by ring] at hQ
   exact span.trans_le hQ
- have ht:mixed 1 f.F≤949931830:=seed.trans (by decide)
+ have ht:mixed 1 f.F≤949751830:=seed.trans (by decide)
  have budget:
-   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-mixed 1 f.F))) <
-   sourceSize wY 105485762 8 1 949931830-sourceSize wY (105485762-f.WF) 6 1 (949931830-mixed 1 f.F):=by
+   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-mixed 1 f.F))) <
+   sourceSize wY 105479762 8 1 949751830-sourceSize wY (105479762-f.WF) 6 1 (949751830-mixed 1 f.F):=by
   let H:=mixed 1 f.F
-  let V:ℤ:=(varsKerDExact wY 105485762 8:ℤ)-varsKerDExact wY (105485762-f.WF) 6
-  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-H))) ≤
-    (∑ i,(t2RankFee (f.k i):ℤ))*(949931830+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
-   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 949931830 H ht seed)
+  let V:ℤ:=(varsKerDExact wY 105479762 8:ℤ)-varsKerDExact wY (105479762-f.WF) 6
+  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-H))) ≤
+    (∑ i,(t2RankFee (f.k i):ℤ))*(949751830+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
+   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 949751830 H ht seed)
    simp only[Finset.sum_add_distrib,← Finset.sum_mul,Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at each
    exact each
-  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 949931830 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949931830-H):ℤ):ℚ)) ≤
-    (∑ i,(t2RankFee (f.k i):ℚ))*(949931830+1) +
+  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 949751830 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (949751830-H):ℤ):ℚ)) ≤
+    (∑ i,(t2RankFee (f.k i):ℚ))*(949751830+1) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ):=by
    have hq:=(Int.cast_le (R:=ℚ)).mpr lc
    push_cast at hq ⊢;nlinarith only[hq]
-  have gc:(gMoment wY 105485762 8:ℚ)≤(varsKerDExact wY 105485762 8:ℚ)*(105485762/(wY-1):ℕ):=by
-   exact_mod_cast global_cost 105485762 8
-  have cof:(varsKerDExact wY (105485762-f.WF) 6:ℚ)*((949931830:ℚ)-H+1) ≤
-    (varsKerDExact wY (105485762-f.WF) 6:ℚ)*(949931830+1):=by
+  have gc:(gMoment wY 105479762 8:ℚ)≤(varsKerDExact wY 105479762 8:ℚ)*(105479762/(wY-1):ℕ):=by
+   exact_mod_cast global_cost 105479762 8
+  have cof:(varsKerDExact wY (105479762-f.WF) 6:ℚ)*((949751830:ℚ)-H+1) ≤
+    (varsKerDExact wY (105479762-f.WF) 6:ℚ)*(949751830+1):=by
    apply mul_le_mul_of_nonneg_left _ (by positivity)
    have hH:(0:ℚ)≤H:=by positivity
    linarith
-  have cm:(0:ℚ)≤(gMoment wY (105485762-f.WF) 6:ℚ):=by positivity
-  have slack:(t2Loss:ℚ)<((1002285710605:ℚ)/54930644118798336)*N*441*(949931830+1):=by
-   have hpos:(0:ℚ)<((1002285710605:ℚ)/54930644118798336)*N*441:=by norm_num[N]
+  have cm:(0:ℚ)≤(gMoment wY (105479762-f.WF) 6:ℚ):=by positivity
+  have slack:(t2Loss:ℚ)<((3255647300993:ℚ)/219593077964144640)*N*441*(949751830+1):=by
+   have hpos:(0:ℚ)<((3255647300993:ℚ)/219593077964144640)*N*441:=by norm_num[N]
    linarith only[t2Loss_ok,hpos]
-  have lossOK:(varsKerDExact wY 105485762 8:ℚ)*(105485762/(wY-1):ℕ) +
+  have lossOK:(varsKerDExact wY 105479762 8:ℚ)*(105479762/(wY-1):ℕ) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ)=(t2Loss:ℚ):=by
    unfold t2Loss;push_cast;rfl
-  have strict:((1002285710605:ℚ)/54930644118798336)*N*441*(949931830+1) +
-    (∑ i,(t2RankFee (f.k i):ℚ))*(949931830+1)<(V:ℚ)*(949931830+1):=by
+  have strict:((3255647300993:ℚ)/219593077964144640)*N*441*(949751830+1) +
+    (∑ i,(t2RankFee (f.k i):ℚ))*(949751830+1)<(V:ℚ)*(949751830+1):=by
    have nm:(0:ℚ)<(N:ℚ)*441:=by norm_num[N]
    have step:=mul_lt_mul_of_pos_left hs nm
    rw[mul_add,mul_div_cancel₀ _ nm.ne',mul_div_cancel₀ _ nm.ne'] at step
-   have tp:(0:ℚ)<949931830+1:=by positivity
+   have tp:(0:ℚ)<949751830+1:=by positivity
    have fin:=mul_lt_mul_of_pos_right step tp
    dsimp only[V];push_cast at fin ⊢;nlinarith only[fin]
-  have sc:((sourceSize wY 105485762 8 1 949931830 -
-    sourceSize wY (105485762-f.WF) 6 1 (949931830-H):ℤ):ℚ) =
-    (varsKerDExact wY 105485762 8:ℚ)*(949931830+1)-gMoment wY 105485762 8 -
-    ((varsKerDExact wY (105485762-f.WF) 6:ℚ)*((949931830:ℚ)-H+1) -
-     gMoment wY (105485762-f.WF) 6):=by
+  have sc:((sourceSize wY 105479762 8 1 949751830 -
+    sourceSize wY (105479762-f.WF) 6 1 (949751830-H):ℤ):ℚ) =
+    (varsKerDExact wY 105479762 8:ℚ)*(949751830+1)-gMoment wY 105479762 8 -
+    ((varsKerDExact wY (105479762-f.WF) 6:ℚ)*((949751830:ℚ)-H+1) -
+     gMoment wY (105479762-f.WF) 6):=by
    unfold sourceSize
-   have ht':H≤949931830:=ht
+   have ht':H≤949751830:=ht
    push_cast [Nat.cast_sub ht']
    ring
   apply (Int.cast_lt (R:=ℚ)).mp
@@ -3724,11 +3932,11 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   push_cast at localQ ⊢
   dsimp only[V] at strict;push_cast at strict
   nlinarith only[strict,slack,lossOK,localQ,gc,cof,cm]
- have cg:105485762/(wY-1)≤949931830-mixed 1 f.F+1:=by
-  have hcap:470+105485762/(wY-1)≤949931830:=by decide
+ have cg:105479762/(wY-1)≤949751830-mixed 1 f.F+1:=by
+  have hcap:470+105479762/(wY-1)≤949751830:=by decide
   omega
- have cl:8+2*(21+(7-1)*3)≤949931830-mixed 1 f.F+1:=by omega
- exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 105485762 949931830 2831153 (by decide) (by decide)
+ have cl:8+2*(21+(7-1)*3)≤949751830-mixed 1 f.F+1:=by omega
+ exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 105479762 949751830 2831153 (by decide) (by decide)
   wf (by decide) seed ht cg cl budget (by decide)
 theorem labels_of_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤470)
   (fits:Finset I) (lo:(13:ℚ)/5≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤27/10)
@@ -3790,16 +3998,16 @@ private theorem t2_point_sound (k:ℕ) (hit:Bool):t2Point k hit:=by
 def t2RawLinear (c:ℚ):ℚ:=
  -(2:ℚ)*A+2*((c-1)*wY+1)+2*((c-2)*wY+1)
 def t2Objective (c:ℚ):ℚ:=
- (4005890965345:ℚ)/218658542491533312+(26200000000000:ℚ)/(441*10000000000) +
+ (3252395422643:ℚ)/218529469639950336+(26200000000000:ℚ)/(441*10000000000) +
   t2RawLinear c/((N:ℚ)*10000000000)
-def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 105171191 2 21 8 c
+def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 105165191 2 21 8 c
 private theorem t2Endpoints_ok:
   t2Objective (27/10)<t2Quotient (27/10)∧t2Objective (14/5)<t2Quotient (14/5):=by
  decide +kernel
 private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card E=N)
   (k:E→ℕ) (S:Finset E) (c:ℚ) (lo:(27:ℚ)/10≤c) (hi:c≤14/5)
   (h:T2Profile k S c):
-  (4005890965345:ℚ)/218658542491533312+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
+  (3252395422643:ℚ)/218529469639950336+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
  classical
  let u (i:E):=t2Rhs (k i) (decide (i∈S))
  have pt:=Finset.sum_le_sum (s:=Finset.univ) (fun (i:E) _=> t2_point_sound (k i) (decide (i∈S)))
@@ -3841,16 +4049,16 @@ private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card
  have aff:t2Objective c=(1-t)*t2Objective (27/10)+t*t2Objective (14/5):=by
   rw[cl];unfold t2Objective t2RawLinear;ring
  have sec:(1-t)*t2Quotient (27/10)+t*t2Quotient (14/5)≤t2Quotient c:=
-  B6402ProfileSecant.vquotLbQ_ge_secant 105171191 2 21 8 (by decide) lo hi (by norm_num)
+  B6402ProfileSecant.vquotLbQ_ge_secant 105165191 2 21 8 (by decide) lo hi (by norm_num)
  have objLt:t2Objective c<t2Quotient c:=by
   rw[aff]
   exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
  unfold t2Objective at objLt
  linarith only[objLt,un]
 private def t2Loss:ℕ:=
- varsKerDExact wY 105171191 8*(105171191/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
+ varsKerDExact wY 105165191 8*(105165191/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
 private theorem t2Loss_ok:
-  (t2Loss:ℚ)≤((4005890965345:ℚ)/218658542491533312)*N*441*945331667:=by
+  (t2Loss:ℚ)≤((3252395422643:ℚ)/218529469639950336)*N*441*945151667:=by
  decide +kernel
 private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
   localSize (mult 21 3 7 k) 8 1 T-localSize (mult 21 3 7 k-k) 6 1 (T-H) ≤
@@ -3878,8 +4086,8 @@ private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
  dsimp only[a] at LC ⊢
  simp only[Nat.cast_one,one_mul]
  nlinarith only[LC,nn]
-def t2Degree:ℕ:=(2*105171191+8*(2936010-2*(wY-1)))/wY
-def t2Height:ℕ:=2*945331667+8*470
+def t2Degree:ℕ:=(2*105165191+8*(2936010-2*(wY-1)))/wY
+def t2Height:ℕ:=2*945151667+8*470
 theorem t2Priced:
   max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
   t2Degree≤99950∧t2Height<2^192:=by
@@ -3899,64 +4107,64 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   rw[div_mul_cancel₀ _ pos.ne'] at h
   exact h.trans (by norm_num[wY])
  have wf:f.WF≤2936010:=by exact_mod_cast wfQ
- have ww:f.WF≤105171191:=wf.trans (by decide)
+ have ww:f.WF≤105165191:=wf.trans (by decide)
  have n:Fintype.card I=N:=by rw[BinaryIRSProfile.card_index];rfl
  have span:=t2_spatial n f.k S ((f.WF:ℚ)/wY) lo hi geom
- have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 105171191 2 21 8 f.WF (by decide) ww
+ have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 105165191 2 21 8 f.WF (by decide) ww
   (show (f.WF:ℚ)/wY*wY≤f.WF by rw[div_mul_cancel₀ _ pos.ne'])
- have hs:(4005890965345:ℚ)/218658542491533312+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
-   ((varsKerDExact wY 105171191 8:ℚ)-varsKerDExact wY (105171191-f.WF) 6)/((N:ℚ)*441):=by
-  change _≤((varsKerDExact wY 105171191 8:ℚ)-varsKerDExact wY (105171191-f.WF) 6)/((N:ℚ)*21*21) at hQ
+ have hs:(3252395422643:ℚ)/218529469639950336+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
+   ((varsKerDExact wY 105165191 8:ℚ)-varsKerDExact wY (105165191-f.WF) 6)/((N:ℚ)*441):=by
+  change _≤((varsKerDExact wY 105165191 8:ℚ)-varsKerDExact wY (105165191-f.WF) 6)/((N:ℚ)*21*21) at hQ
   rw[show (N:ℚ)*21*21=(N:ℚ)*441 by ring] at hQ
   exact span.trans_le hQ
- have ht:mixed 1 f.F≤945331667:=seed.trans (by decide)
+ have ht:mixed 1 f.F≤945151667:=seed.trans (by decide)
  have budget:
-   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 945331667 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945331667-mixed 1 f.F))) <
-   sourceSize wY 105171191 8 1 945331667-sourceSize wY (105171191-f.WF) 6 1 (945331667-mixed 1 f.F):=by
+   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 945151667 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945151667-mixed 1 f.F))) <
+   sourceSize wY 105165191 8 1 945151667-sourceSize wY (105165191-f.WF) 6 1 (945151667-mixed 1 f.F):=by
   let H:=mixed 1 f.F
-  let V:ℤ:=(varsKerDExact wY 105171191 8:ℤ)-varsKerDExact wY (105171191-f.WF) 6
-  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 945331667 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945331667-H))) ≤
-    (∑ i,(t2RankFee (f.k i):ℤ))*(945331667+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
-   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 945331667 H ht seed)
+  let V:ℤ:=(varsKerDExact wY 105165191 8:ℤ)-varsKerDExact wY (105165191-f.WF) 6
+  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 945151667 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945151667-H))) ≤
+    (∑ i,(t2RankFee (f.k i):ℤ))*(945151667+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
+   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 945151667 H ht seed)
    simp only[Finset.sum_add_distrib,← Finset.sum_mul,Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at each
    exact each
-  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 945331667 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945331667-H):ℤ):ℚ)) ≤
-    (∑ i,(t2RankFee (f.k i):ℚ))*(945331667+1) +
+  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 945151667 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945151667-H):ℤ):ℚ)) ≤
+    (∑ i,(t2RankFee (f.k i):ℚ))*(945151667+1) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ):=by
    have hq:=(Int.cast_le (R:=ℚ)).mpr lc
    push_cast at hq ⊢;nlinarith only[hq]
-  have gc:(gMoment wY 105171191 8:ℚ)≤(varsKerDExact wY 105171191 8:ℚ)*(105171191/(wY-1):ℕ):=by
-   exact_mod_cast global_cost 105171191 8
-  have cof:(varsKerDExact wY (105171191-f.WF) 6:ℚ)*((945331667:ℚ)-H+1) ≤
-    (varsKerDExact wY (105171191-f.WF) 6:ℚ)*(945331667+1):=by
+  have gc:(gMoment wY 105165191 8:ℚ)≤(varsKerDExact wY 105165191 8:ℚ)*(105165191/(wY-1):ℕ):=by
+   exact_mod_cast global_cost 105165191 8
+  have cof:(varsKerDExact wY (105165191-f.WF) 6:ℚ)*((945151667:ℚ)-H+1) ≤
+    (varsKerDExact wY (105165191-f.WF) 6:ℚ)*(945151667+1):=by
    apply mul_le_mul_of_nonneg_left _ (by positivity)
    have hH:(0:ℚ)≤H:=by positivity
    linarith
-  have cm:(0:ℚ)≤(gMoment wY (105171191-f.WF) 6:ℚ):=by positivity
-  have slack:(t2Loss:ℚ)<((4005890965345:ℚ)/218658542491533312)*N*441*(945331667+1):=by
-   have hpos:(0:ℚ)<((4005890965345:ℚ)/218658542491533312)*N*441:=by norm_num[N]
+  have cm:(0:ℚ)≤(gMoment wY (105165191-f.WF) 6:ℚ):=by positivity
+  have slack:(t2Loss:ℚ)<((3252395422643:ℚ)/218529469639950336)*N*441*(945151667+1):=by
+   have hpos:(0:ℚ)<((3252395422643:ℚ)/218529469639950336)*N*441:=by norm_num[N]
    linarith only[t2Loss_ok,hpos]
-  have lossOK:(varsKerDExact wY 105171191 8:ℚ)*(105171191/(wY-1):ℕ) +
+  have lossOK:(varsKerDExact wY 105165191 8:ℚ)*(105165191/(wY-1):ℕ) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ)=(t2Loss:ℚ):=by
    unfold t2Loss;push_cast;rfl
-  have strict:((4005890965345:ℚ)/218658542491533312)*N*441*(945331667+1) +
-    (∑ i,(t2RankFee (f.k i):ℚ))*(945331667+1)<(V:ℚ)*(945331667+1):=by
+  have strict:((3252395422643:ℚ)/218529469639950336)*N*441*(945151667+1) +
+    (∑ i,(t2RankFee (f.k i):ℚ))*(945151667+1)<(V:ℚ)*(945151667+1):=by
    have nm:(0:ℚ)<(N:ℚ)*441:=by norm_num[N]
    have step:=mul_lt_mul_of_pos_left hs nm
    rw[mul_add,mul_div_cancel₀ _ nm.ne',mul_div_cancel₀ _ nm.ne'] at step
-   have tp:(0:ℚ)<945331667+1:=by positivity
+   have tp:(0:ℚ)<945151667+1:=by positivity
    have fin:=mul_lt_mul_of_pos_right step tp
    dsimp only[V];push_cast at fin ⊢;nlinarith only[fin]
-  have sc:((sourceSize wY 105171191 8 1 945331667 -
-    sourceSize wY (105171191-f.WF) 6 1 (945331667-H):ℤ):ℚ) =
-    (varsKerDExact wY 105171191 8:ℚ)*(945331667+1)-gMoment wY 105171191 8 -
-    ((varsKerDExact wY (105171191-f.WF) 6:ℚ)*((945331667:ℚ)-H+1) -
-     gMoment wY (105171191-f.WF) 6):=by
+  have sc:((sourceSize wY 105165191 8 1 945151667 -
+    sourceSize wY (105165191-f.WF) 6 1 (945151667-H):ℤ):ℚ) =
+    (varsKerDExact wY 105165191 8:ℚ)*(945151667+1)-gMoment wY 105165191 8 -
+    ((varsKerDExact wY (105165191-f.WF) 6:ℚ)*((945151667:ℚ)-H+1) -
+     gMoment wY (105165191-f.WF) 6):=by
    unfold sourceSize
-   have ht':H≤945331667:=ht
+   have ht':H≤945151667:=ht
    push_cast [Nat.cast_sub ht']
    ring
   apply (Int.cast_lt (R:=ℚ)).mp
@@ -3964,11 +4172,11 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   push_cast at localQ ⊢
   dsimp only[V] at strict;push_cast at strict
   nlinarith only[strict,slack,lossOK,localQ,gc,cof,cm]
- have cg:105171191/(wY-1)≤945331667-mixed 1 f.F+1:=by
-  have hcap:470+105171191/(wY-1)≤945331667:=by decide
+ have cg:105165191/(wY-1)≤945151667-mixed 1 f.F+1:=by
+  have hcap:470+105165191/(wY-1)≤945151667:=by decide
   omega
- have cl:8+2*(21+(7-1)*3)≤945331667-mixed 1 f.F+1:=by omega
- exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 105171191 945331667 2936010 (by decide) (by decide)
+ have cl:8+2*(21+(7-1)*3)≤945151667-mixed 1 f.F+1:=by omega
+ exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 105165191 945151667 2936010 (by decide) (by decide)
   wf (by decide) seed ht cg cl budget (by decide)
 theorem labels_of_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤470)
   (fits:Finset I) (lo:(27:ℚ)/10≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤14/5)
@@ -4030,16 +4238,16 @@ private theorem t2_point_sound (k:ℕ) (hit:Bool):t2Point k hit:=by
 def t2RawLinear (c:ℚ):ℚ:=
  -(2:ℚ)*A+2*((c-1)*wY+1)+2*((c-2)*wY+1)
 def t2Objective (c:ℚ):ℚ:=
- (1000659764155:ℚ)/54664635622883328+(26200000000000:ℚ)/(441*10000000000) +
+ (12975703883929:ℚ)/874117878559801344+(26200000000000:ℚ)/(441*10000000000) +
   t2RawLinear c/((N:ℚ)*10000000000)
-def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 104856617 2 21 8 c
+def t2Quotient (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ 104850617 2 21 8 c
 private theorem t2Endpoints_ok:
   t2Objective (14/5)<t2Quotient (14/5)∧t2Objective (29/10)<t2Quotient (29/10):=by
  decide +kernel
 private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card E=N)
   (k:E→ℕ) (S:Finset E) (c:ℚ) (lo:(14:ℚ)/5≤c) (hi:c≤29/10)
   (h:T2Profile k S c):
-  (1000659764155:ℚ)/54664635622883328+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
+  (12975703883929:ℚ)/874117878559801344+(∑ i,(t2RankFee (k i):ℚ))/((N:ℚ)*441)<t2Quotient c:=by
  classical
  let u (i:E):=t2Rhs (k i) (decide (i∈S))
  have pt:=Finset.sum_le_sum (s:=Finset.univ) (fun (i:E) _=> t2_point_sound (k i) (decide (i∈S)))
@@ -4081,16 +4289,16 @@ private theorem t2_spatial {E:Type*} [Fintype E] [DecidableEq E] (n:Fintype.card
  have aff:t2Objective c=(1-t)*t2Objective (14/5)+t*t2Objective (29/10):=by
   rw[cl];unfold t2Objective t2RawLinear;ring
  have sec:(1-t)*t2Quotient (14/5)+t*t2Quotient (29/10)≤t2Quotient c:=
-  B6402ProfileSecant.vquotLbQ_ge_secant 104856617 2 21 8 (by decide) lo hi (by norm_num)
+  B6402ProfileSecant.vquotLbQ_ge_secant 104850617 2 21 8 (by decide) lo hi (by norm_num)
  have objLt:t2Objective c<t2Quotient c:=by
   rw[aff]
   exact (between t0 t1 t2Endpoints_ok.1 t2Endpoints_ok.2).trans_le sec
  unfold t2Objective at objLt
  linarith only[objLt,un]
 private def t2Loss:ℕ:=
- varsKerDExact wY 104856617 8*(104856617/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
+ varsKerDExact wY 104850617 8*(104850617/(wY-1))+N*rankKerD 39 6*(470+8+2*39)
 private theorem t2Loss_ok:
-  (t2Loss:ℚ)≤((1000659764155:ℚ)/54664635622883328)*N*441*945331667:=by
+  (t2Loss:ℚ)≤((12975703883929:ℚ)/874117878559801344)*N*441*945151667:=by
  decide +kernel
 private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
   localSize (mult 21 3 7 k) 8 1 T-localSize (mult 21 3 7 k-k) 6 1 (T-H) ≤
@@ -4118,8 +4326,8 @@ private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤470):
  dsimp only[a] at LC ⊢
  simp only[Nat.cast_one,one_mul]
  nlinarith only[LC,nn]
-def t2Degree:ℕ:=(2*104856617+8*(3040868-2*(wY-1)))/wY
-def t2Height:ℕ:=2*945331667+8*470
+def t2Degree:ℕ:=(2*104850617+8*(3040868-2*(wY-1)))/wY
+def t2Height:ℕ:=2*945151667+8*470
 theorem t2Priced:
   max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
   t2Degree≤99950∧t2Height<2^192:=by
@@ -4139,64 +4347,64 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   rw[div_mul_cancel₀ _ pos.ne'] at h
   exact h.trans (by norm_num[wY])
  have wf:f.WF≤3040868:=by exact_mod_cast wfQ
- have ww:f.WF≤104856617:=wf.trans (by decide)
+ have ww:f.WF≤104850617:=wf.trans (by decide)
  have n:Fintype.card I=N:=by rw[BinaryIRSProfile.card_index];rfl
  have span:=t2_spatial n f.k S ((f.WF:ℚ)/wY) lo hi geom
- have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 104856617 2 21 8 f.WF (by decide) ww
+ have hQ:=B6402ProfileSecant.vquotLbQ_le_exact 104850617 2 21 8 f.WF (by decide) ww
   (show (f.WF:ℚ)/wY*wY≤f.WF by rw[div_mul_cancel₀ _ pos.ne'])
- have hs:(1000659764155:ℚ)/54664635622883328+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
-   ((varsKerDExact wY 104856617 8:ℚ)-varsKerDExact wY (104856617-f.WF) 6)/((N:ℚ)*441):=by
-  change _≤((varsKerDExact wY 104856617 8:ℚ)-varsKerDExact wY (104856617-f.WF) 6)/((N:ℚ)*21*21) at hQ
+ have hs:(12975703883929:ℚ)/874117878559801344+(∑ i,(t2RankFee (f.k i):ℚ))/((N:ℚ)*441) <
+   ((varsKerDExact wY 104850617 8:ℚ)-varsKerDExact wY (104850617-f.WF) 6)/((N:ℚ)*441):=by
+  change _≤((varsKerDExact wY 104850617 8:ℚ)-varsKerDExact wY (104850617-f.WF) 6)/((N:ℚ)*21*21) at hQ
   rw[show (N:ℚ)*21*21=(N:ℚ)*441 by ring] at hQ
   exact span.trans_le hQ
- have ht:mixed 1 f.F≤945331667:=seed.trans (by decide)
+ have ht:mixed 1 f.F≤945151667:=seed.trans (by decide)
  have budget:
-   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 945331667 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945331667-mixed 1 f.F))) <
-   sourceSize wY 104856617 8 1 945331667-sourceSize wY (104856617-f.WF) 6 1 (945331667-mixed 1 f.F):=by
+   (∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 945151667 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945151667-mixed 1 f.F))) <
+   sourceSize wY 104850617 8 1 945151667-sourceSize wY (104850617-f.WF) 6 1 (945151667-mixed 1 f.F):=by
   let H:=mixed 1 f.F
-  let V:ℤ:=(varsKerDExact wY 104856617 8:ℤ)-varsKerDExact wY (104856617-f.WF) 6
-  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 945331667 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945331667-H))) ≤
-    (∑ i,(t2RankFee (f.k i):ℤ))*(945331667+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
-   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 945331667 H ht seed)
+  let V:ℤ:=(varsKerDExact wY 104850617 8:ℤ)-varsKerDExact wY (104850617-f.WF) 6
+  have lc:(∑ i,(localSize (mult 21 3 7 (f.k i)) 8 1 945151667 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945151667-H))) ≤
+    (∑ i,(t2RankFee (f.k i):ℤ))*(945151667+1)+(N:ℤ)*(rankKerD 39 6:ℤ)*((470+8+2*39:ℕ):ℤ):=by
+   have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=> t2_fee (f.k i) 945151667 H ht seed)
    simp only[Finset.sum_add_distrib,← Finset.sum_mul,Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at each
    exact each
-  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 945331667 -
-    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945331667-H):ℤ):ℚ)) ≤
-    (∑ i,(t2RankFee (f.k i):ℚ))*(945331667+1) +
+  have localQ:(∑ i,((localSize (mult 21 3 7 (f.k i)) 8 1 945151667 -
+    localSize (mult 21 3 7 (f.k i)-f.k i) 6 1 (945151667-H):ℤ):ℚ)) ≤
+    (∑ i,(t2RankFee (f.k i):ℚ))*(945151667+1) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ):=by
    have hq:=(Int.cast_le (R:=ℚ)).mpr lc
    push_cast at hq ⊢;nlinarith only[hq]
-  have gc:(gMoment wY 104856617 8:ℚ)≤(varsKerDExact wY 104856617 8:ℚ)*(104856617/(wY-1):ℕ):=by
-   exact_mod_cast global_cost 104856617 8
-  have cof:(varsKerDExact wY (104856617-f.WF) 6:ℚ)*((945331667:ℚ)-H+1) ≤
-    (varsKerDExact wY (104856617-f.WF) 6:ℚ)*(945331667+1):=by
+  have gc:(gMoment wY 104850617 8:ℚ)≤(varsKerDExact wY 104850617 8:ℚ)*(104850617/(wY-1):ℕ):=by
+   exact_mod_cast global_cost 104850617 8
+  have cof:(varsKerDExact wY (104850617-f.WF) 6:ℚ)*((945151667:ℚ)-H+1) ≤
+    (varsKerDExact wY (104850617-f.WF) 6:ℚ)*(945151667+1):=by
    apply mul_le_mul_of_nonneg_left _ (by positivity)
    have hH:(0:ℚ)≤H:=by positivity
    linarith
-  have cm:(0:ℚ)≤(gMoment wY (104856617-f.WF) 6:ℚ):=by positivity
-  have slack:(t2Loss:ℚ)<((1000659764155:ℚ)/54664635622883328)*N*441*(945331667+1):=by
-   have hpos:(0:ℚ)<((1000659764155:ℚ)/54664635622883328)*N*441:=by norm_num[N]
+  have cm:(0:ℚ)≤(gMoment wY (104850617-f.WF) 6:ℚ):=by positivity
+  have slack:(t2Loss:ℚ)<((12975703883929:ℚ)/874117878559801344)*N*441*(945151667+1):=by
+   have hpos:(0:ℚ)<((12975703883929:ℚ)/874117878559801344)*N*441:=by norm_num[N]
    linarith only[t2Loss_ok,hpos]
-  have lossOK:(varsKerDExact wY 104856617 8:ℚ)*(104856617/(wY-1):ℕ) +
+  have lossOK:(varsKerDExact wY 104850617 8:ℚ)*(104850617/(wY-1):ℕ) +
     (N:ℚ)*(rankKerD 39 6:ℚ)*((470+8+2*39:ℕ):ℚ)=(t2Loss:ℚ):=by
    unfold t2Loss;push_cast;rfl
-  have strict:((1000659764155:ℚ)/54664635622883328)*N*441*(945331667+1) +
-    (∑ i,(t2RankFee (f.k i):ℚ))*(945331667+1)<(V:ℚ)*(945331667+1):=by
+  have strict:((12975703883929:ℚ)/874117878559801344)*N*441*(945151667+1) +
+    (∑ i,(t2RankFee (f.k i):ℚ))*(945151667+1)<(V:ℚ)*(945151667+1):=by
    have nm:(0:ℚ)<(N:ℚ)*441:=by norm_num[N]
    have step:=mul_lt_mul_of_pos_left hs nm
    rw[mul_add,mul_div_cancel₀ _ nm.ne',mul_div_cancel₀ _ nm.ne'] at step
-   have tp:(0:ℚ)<945331667+1:=by positivity
+   have tp:(0:ℚ)<945151667+1:=by positivity
    have fin:=mul_lt_mul_of_pos_right step tp
    dsimp only[V];push_cast at fin ⊢;nlinarith only[fin]
-  have sc:((sourceSize wY 104856617 8 1 945331667 -
-    sourceSize wY (104856617-f.WF) 6 1 (945331667-H):ℤ):ℚ) =
-    (varsKerDExact wY 104856617 8:ℚ)*(945331667+1)-gMoment wY 104856617 8 -
-    ((varsKerDExact wY (104856617-f.WF) 6:ℚ)*((945331667:ℚ)-H+1) -
-     gMoment wY (104856617-f.WF) 6):=by
+  have sc:((sourceSize wY 104850617 8 1 945151667 -
+    sourceSize wY (104850617-f.WF) 6 1 (945151667-H):ℤ):ℚ) =
+    (varsKerDExact wY 104850617 8:ℚ)*(945151667+1)-gMoment wY 104850617 8 -
+    ((varsKerDExact wY (104850617-f.WF) 6:ℚ)*((945151667:ℚ)-H+1) -
+     gMoment wY (104850617-f.WF) 6):=by
    unfold sourceSize
-   have ht':H≤945331667:=ht
+   have ht':H≤945151667:=ht
    push_cast [Nat.cast_sub ht']
    ring
   apply (Int.cast_lt (R:=ℚ)).mp
@@ -4204,11 +4412,11 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
   push_cast at localQ ⊢
   dsimp only[V] at strict;push_cast at strict
   nlinarith only[strict,slack,lossOK,localQ,gc,cof,cm]
- have cg:104856617/(wY-1)≤945331667-mixed 1 f.F+1:=by
-  have hcap:470+104856617/(wY-1)≤945331667:=by decide
+ have cg:104850617/(wY-1)≤945151667-mixed 1 f.F+1:=by
+  have hcap:470+104850617/(wY-1)≤945151667:=by decide
   omega
- have cl:8+2*(21+(7-1)*3)≤945331667-mixed 1 f.F+1:=by omega
- exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 104856617 945331667 3040868 (by decide) (by decide)
+ have cl:8+2*(21+(7-1)*3)≤945151667-mixed 1 f.F+1:=by omega
+ exact B6410WeightedQuadratic.resultant_bound f 21 8 3 7 104850617 945151667 3040868 (by decide) (by decide)
   wf (by decide) seed ht cg cl budget (by decide)
 theorem labels_of_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤470)
   (fits:Finset I) (lo:(14:ℚ)/5≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)

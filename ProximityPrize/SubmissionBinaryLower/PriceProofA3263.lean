@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.SharpA32r38
 import ProximityPrize.SubmissionBinaryLower.PointA3263
 import ProximityPrize.SubmissionBinaryLower.PriceSiteExtra61
 import ProximityPrize.SubmissionBinaryLower.PriceSiteA32y60
@@ -9,7 +10,7 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 7200
 theorem activeA32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<277380000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
+ (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<277833000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
  (w:Witness53 .a 32 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
@@ -35,7 +36,9 @@ theorem activeA32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   ·linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p11,b.p15,b.p16,b.cor,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.r6,mn,band.cc,p2,fee]
   ·linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,b.cor,b.op1,b.dn,b.tn,b.un,mn,band.cc,p2,fee]
   ·intro db0 dt0 du0 ix0
-   linarith only[b.hz,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,mn,band.cap,band.cc,band.xx,p0,p2,p3,q1,fee]
+   have row65:=prices ⟨100000060,100000060,-103749465,32228345,50456686,-39385369,13167,4,31461136,-21822717,1503362,1200000090,-47939576,15101353,2546580,0,2516890⟩ ⟨by decide,by decide,by decide,by rw[if_neg (by decide)];exact sharpA32r38⟩
+   norm_num[Line53.total,Line53.offset] at row65
+   linarith only[b.p10,row65,b.un,mn,p0,b.n3,b.dn,b.p11,b.p15,b.s,b.op3,b.p9,dt0,b.bn,b.p17,b.p8,fee,b.n0,band.cc,b.n1]
   intro j l g jn jt jo ln lm gn gm failure
   refine ⟨?_,?_,?_⟩
   ·rcases band.layer32 rfl with layer|layer|layer

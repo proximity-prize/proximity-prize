@@ -104,6 +104,21 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
+private theorem eval_ne_zero_of_coprime {F:Type*} [Field F] {a b:F[X]}
+  (cop:IsCoprime a b) {x:F} (hb:b.eval x=0):a.eval x≠0:=by
+ intro ha
+ obtain ⟨u,v,h⟩:=cop
+ have e:=congrArg (eval x) h
+ rw[eval_add,eval_mul,eval_mul,eval_one,ha,hb,mul_zero,mul_zero,add_zero] at e
+ exact zero_ne_one e
+private theorem locator_order_one_for_ratio (i:I):Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
+ obtain ⟨line,mu,_⟩:=locator_structure
+ have dn:Ndom.derivative≠0:=by rw[line];exact C_ne_zero.mpr mu
+ have mn:Ndom≠0:=fun z=> dn (by rw[z,derivative_zero])
+ have p:=(rootMultiplicity_pos mn).mpr (locator_root i)
+ have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero Ndom (BinaryIRSProfile.domain i) dn
+ rw[line,rootMultiplicity_C] at d
+ omega
 structure NativeNonflatRatioData {D:KerD45Data} (S:KerD45Syzygy D) (q:K[X]) where
  num:K[X]
  den:K[X]
@@ -115,6 +130,7 @@ structure NativeNonflatRatioData {D:KerD45Data} (S:KerD45Syzygy D) (q:K[X]) wher
  derivative_ne:(num*den).derivative≠0
  wronskian_form:planeMap q=(planeMap auxiliary/planeMap Ndom)*(planeMap num)^2
  auxiliary_high_roots: ∀ i:I,2≤ D.k i→auxiliary.eval (BinaryIRSProfile.domain i)=0
+ triple: ∀ i:I,3≤D.k i→2≤auxiliary.rootMultiplicity (BinaryIRSProfile.domain i)
  auxiliary_degree:spatialDegree (planeMap auxiliary/planeMap Ndom)=
   spatialDegree (rationalOdd (nativeBetaCoefficient D))-2*(den.natDegree:ℤ)
  derivative_degree:2*((num*den).derivative.natDegree:ℤ)+
@@ -123,7 +139,7 @@ structure NativeNonflatRatioData {D:KerD45Data} (S:KerD45Syzygy D) (q:K[X]) wher
  plane_excess:5*max 0 (spatialDegree (planeValue S)-1048575)≤
   2*((D.W_F:ℤ)-5242874-spatialDegree (rationalOdd (nativeBetaCoefficient D)))
 theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<504801)
   (q r:K[X]) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (O_ne:rationalOdd (nativeBetaCoefficient D)≠0)
@@ -188,7 +204,7 @@ theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
   have dom:spatialDegree (lam*f)< spatialDegree (planeMap Ndom*O^2):=by
    rw[spatialDegree_mul lamNe fne,lamDegree,zero_add,spatialDegree_mul Mne (pow_ne_zero 2 O_ne),
     spatialDegree_algebraMap,locator_degree,spatialDegree_pow O_ne,Nat.cast_ofNat]
-   change D.W_F+1-5242875+2*(D.n0+D.n1)<502501 at width
+   change D.W_F+1-5242875+2*(D.n0+D.n1)<504801 at width
    have lo:=D.hWF_lo
    change 5242875≤ D.W_F+1 at lo
    dsimp only[ell,t] at lower fw
@@ -287,7 +303,37 @@ theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
    omega
   norm_num only [Nat.cast_ofNat] at Edeg
   omega
- exact ⟨⟨d,e,A,dne,en,An,cop,diff,by rw[qform,←Af],highRoots,by rw[←Af];exact O₀deg,
+ -- At a triple site the middle factor vanishes at least three times.
+ -- The separable factor can account for at most one of the remaining zeros.
+ have triple (i:I) (hi:3≤D.k i):2≤A.rootMultiplicity (BinaryIRSProfile.domain i):=by
+  let x:=BinaryIRSProfile.domain i
+  have yl:Y₀.rootMultiplicity x≤1:=by
+   by_cases zero:e.eval x=0
+   ·have nzY:Y₀.eval x≠0:=by
+     simp only[Y₀,eval_add,eval_mul,eval_pow,zero,zero_pow (by decide:(4:ℕ)≠0),mul_zero,zero_add]
+     exact pow_ne_zero _ (eval_ne_zero_of_coprime cop zero)
+    rw[rootMultiplicity_eq_zero nzY];omega
+   have nd:Y₀.derivative.eval x≠0:=by
+    rw[Yd,eval_mul,eval_C,eval_pow]
+    exact mul_ne_zero lamCoeffNe (pow_ne_zero _ zero)
+   have bd:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero Y₀ x
+    (fun z=>nd (by simp[z]))
+   rw[rootMultiplicity_eq_zero nd] at bd;omega
+  have bo:2*D.k i-3≤b.rootMultiplicity x:=(le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact (D:=D) i)
+  change O₀=planeMap A/planeMap Ndom at Af
+  have h:=congrArg (ord x) yf
+  rw[ord_mul _ lamNe fne,ord_mul _ (pow_ne_zero _ O₀n) (nz _ Yn),ord_pow _ O₀n,
+   Af,ord_fraction _ An Mn,ord_algebraMap,ord_algebraMap] at h
+  unfold f nativeBetaCoefficient x at h
+  change D.gj 2*D.gj 1≠0 at abn
+  rw[ord_fraction _ abn Mn,rootMultiplicity_C,rootMultiplicity_mul abn,
+   locator_order_one_for_ratio i] at h
+  change 2*D.k i-3≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) at bo
+  unfold x at yl
+  clear * - yl bo h hi
+  norm_num only [Nat.cast_ofNat,Nat.cast_zero,Nat.cast_one,Nat.cast_add] at h
+  omega
+ exact ⟨⟨d,e,A,dne,en,An,cop,diff,by rw[qform,←Af],highRoots,triple,by rw[←Af];exact O₀deg,
   degBound,phiUpper,planeBound⟩⟩
 end
 section
@@ -305,21 +351,6 @@ local notation "Lx" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "J" => (algebraMap L[X] Lx)
 local notation (priority := high) "X" => Polynomial.X
-private theorem eval_ne_zero_of_coprime {F:Type*} [Field F] {a b:F[X]}
-  (cop:IsCoprime a b) {x:F} (hb:b.eval x=0):a.eval x≠0:=by
- intro ha
- obtain ⟨u,v,h⟩:=cop
- have e:=congrArg (eval x) h
- rw[eval_add,eval_mul,eval_mul,eval_one,ha,hb,mul_zero,mul_zero,add_zero] at e
- exact zero_ne_one e
-private theorem locator_order_one_for_ratio (i:I):Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
- obtain ⟨line,mu,_⟩:=locator_structure
- have dn:Ndom.derivative≠0:=by rw[line];exact C_ne_zero.mpr mu
- have mn:Ndom≠0:=fun z=> dn (by rw[z,derivative_zero])
- have p:=(rootMultiplicity_pos mn).mpr (locator_root i)
- have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero Ndom (BinaryIRSProfile.domain i) dn
- rw[line,rootMultiplicity_C] at d
- omega
 noncomputable def nativeHighMiss (D:KerD45Data) (n d:K[X]):Finset I:=
  (nativeHighSites D).filter fun i=> n.eval (BinaryIRSProfile.domain i)≠D.y i*d.eval (BinaryIRSProfile.domain i)
 private theorem high_miss_price {D:KerD45Data} (S:KerD45Syzygy D) (p q r n d:K[X])
@@ -327,7 +358,7 @@ private theorem high_miss_price {D:KerD45Data} (S:KerD45Syzygy D) (p q r n d:K[X
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative) (centre:planeMap r=planeMap q*(planeValue S)^2)
   (i:I) (hi:2≤ D.k i) (small:D.k i≤4) (miss:i∈nativeHighMiss D n d):
-  5*((d.rootMultiplicity (BinaryIRSProfile.domain i):ℤ)+1)≤2*(q.rootMultiplicity (BinaryIRSProfile.domain i):ℤ):=by
+  5*((d.rootMultiplicity (BinaryIRSProfile.domain i):ℤ)+1)+(4*(D.k i:ℤ)-8)≤2*(q.rootMultiplicity (BinaryIRSProfile.domain i):ℤ):=by
  let x:=BinaryIRSProfile.domain i
  let v:=planeValue S
  let B:=D.gj 1
@@ -379,12 +410,12 @@ private theorem high_miss_price {D:KerD45Data} (S:KerD45Syzygy D) (p q r n d:K[X
    2*(R.rootMultiplicity x:ℤ)+ord x (planeMap U/planeMap δ) at cr
  rw[←Vq,V₀ord] at cr
  have cOrder:=(le_rootMultiplicity_iff hn).mpr (native_horizontal_slope_contact_flat_lift i small y jets)
- have bOrder:=(le_rootMultiplicity_iff bn).mpr (native_middle_contact (D:=D) i)
+ have bOrder:=(le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact (D:=D) i)
  change 2*D.k i-1≤ h.rootMultiplicity x at cOrder
  change 2*D.k i-3≤ B.rootMultiplicity x at bOrder
  have ro:=congrArg (ord x) unshifted
  rw[ord_algebraMap,ord_mul _ (nz _ qn) (pow_ne_zero 2 V₀n),ord_pow _ V₀n,ord_algebraMap,V₀ord] at ro
- change 5*((d.rootMultiplicity x:ℤ)+1)≤2*(q.rootMultiplicity x:ℤ)
+ change 5*((d.rootMultiplicity x:ℤ)+1)+(4*(D.k i:ℤ)-8)≤2*(q.rootMultiplicity x:ℤ)
  omega
 private theorem pole_price {D:KerD45Data} (S:KerD45Syzygy D) (q r n d:K[X])
   (qn:q≠0) (dn:d≠0) (cop:IsCoprime n d)
@@ -436,7 +467,7 @@ theorem native_nonflat_plane_cost {D:KerD45Data} (S:KerD45Syzygy D) (dataq:K[X])
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:dataq^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative) (centre:planeMap r=planeMap dataq*(planeValue S)^2)
   (small: ∀ i,D.k i≤3):
-  ((d.natDegree+(nativeHighMiss D n d).card:ℕ):ℤ)+max 0 (spatialDegree (planeValue S)-1048575)≤
+  ((d.natDegree+(nativeHighMiss D n d).card:ℕ):ℤ)+D.n3+max 0 (spatialDegree (planeValue S)-1048575)≤
    (D.W_F:ℤ)-5242874+((D.n0+D.n1:ℕ):ℤ):=by
  let lift:=nativeDomainEmbedding
  let miss:=(nativeHighMiss D n d).map lift
@@ -448,7 +479,8 @@ theorem native_nonflat_plane_cost {D:KerD45Data} (S:KerD45Syzygy D) (dataq:K[X])
  let M₀:=Ndom.map jK
  let aux:=J A₀/J M₀
  let diff:=(P₀*Q₀).derivative
- let sites:=d₀.roots.toFinset∪miss
+ let triples:=(Finset.univ.filter fun i:I=>3≤D.k i).map lift
+ let sites:=(d₀.roots.toFinset∪miss)∪triples
  let low:=((Finset.univ:Finset I)\nativeHighSites D).map lift
  have nz (p:K[X]) (pn:p≠0):p.map jK≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr pn
  have nzF (p:L[X]) (pn:p≠0):J p≠0:=fun z=> pn
@@ -485,25 +517,70 @@ theorem native_nonflat_plane_cost {D:KerD45Data} (S:KerD45Syzygy D) (dataq:K[X])
     2*((q₀.rootMultiplicity (jK (BinaryIRSProfile.domain i))):ℤ)
    unfold q₀
    simp only[←eq_rootMultiplicity_map (jK).injective]
-   exact e
+   clear * - e nh;omega
   ·have e:=pole_price S dataq r n d qn dn cop vRep r2 centre x
    simp only[add_zero]
    exact e
- have point (x:L) (_:x∈sites):cost x≤(ord x aux).toNat+(diff.rootMultiplicity x:ℤ):=by
-  have e:=divisor_price (cost x) (q₀.rootMultiplicity x) (ord x aux) (P₀.rootMultiplicity x)
-   (diff.rootMultiplicity x) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (qOrd x) (lowerCost x) (contact x)
-  omega
+ have point (x:L) (_:x∈sites):cost x+(if x∈triples then (1:ℤ) else 0)≤(ord x aux).toNat+(diff.rootMultiplicity x:ℤ):=by
+  split_ifs with tr
+  ·obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp tr
+   have ki:3≤D.k i:=(Finset.mem_filter.mp hi).2
+   have pos:1≤ord (lift i) aux:=by
+    unfold aux
+    rw[ord_fraction _ (nz _ data.auxiliary_ne) (nz _ Mn)]
+    change 1≤(A₀.rootMultiplicity (jK (BinaryIRSProfile.domain i)):ℤ)-
+     (M₀.rootMultiplicity (jK (BinaryIRSProfile.domain i)):ℤ)
+    unfold A₀ M₀
+    simp only[←eq_rootMultiplicity_map (jK).injective]
+    rw[locator_order_one_for_ratio i]
+    have :=data.triple i ki
+    omega
+   by_cases mi:i∈nativeHighMiss D n d
+   ·have h:=high_miss_price S p dataq r n d bn qn dn vRep p2 q2 r2 centre i (by omega) (by have:=small i;omega) mi
+    have hh:5*cost (lift i)+4≤2*(q₀.rootMultiplicity (lift i):ℤ):=by
+     unfold cost
+     rw[if_pos (show lift i∈miss from Finset.mem_map.mpr ⟨i,mi,rfl⟩)]
+     change 5*((d₀.rootMultiplicity (jK (BinaryIRSProfile.domain i)):ℤ)+1)+4≤2*(q₀.rootMultiplicity (jK (BinaryIRSProfile.domain i)):ℤ)
+     unfold d₀ q₀
+     simp only[←eq_rootMultiplicity_map (jK).injective]
+     omega
+    have eq:=qOrd (lift i)
+    by_cases tp:0<(P₀.rootMultiplicity (lift i):ℤ)
+    ·have :=contact (lift i) tp;omega
+    ·omega
+   ·have dnz:d.eval (BinaryIRSProfile.domain i)≠0:=by
+     intro z
+     apply mi
+     refine Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩,?_⟩
+     rw[z,mul_zero]
+     exact eval_ne_zero_of_coprime cop z
+    have zero:d₀.rootMultiplicity (lift i)=0:=by
+     change (d.map jK).rootMultiplicity (jK (BinaryIRSProfile.domain i))=0
+     rw[←eq_rootMultiplicity_map (jK).injective,rootMultiplicity_eq_zero dnz]
+    have out:lift i∉miss:=by simpa only[miss,Finset.mem_map' ] using mi
+    rw[show cost (lift i)=0 by simp[cost,zero,out]]
+    omega
+  ·have e:=divisor_price (cost x) (q₀.rootMultiplicity x) (ord x aux) (P₀.rootMultiplicity x)
+    (diff.rootMultiplicity x) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (qOrd x) (lowerCost x) (contact x)
+   omega
  have all:=Finset.sum_le_sum point
- have ds:=sum_multiplicities_eq_degree d₀ sites Finset.subset_union_left
+ have ds:=sum_multiplicities_eq_degree d₀ sites (Finset.subset_union_left.trans Finset.subset_union_left)
  have ds':d₀.natDegree=d.natDegree:=natDegree_map_eq_of_injective (jK).injective _
  have ms:(sites.filter (fun x=> x∈miss))=miss:=by
   ext x
   exact ⟨fun h=> (Finset.mem_filter.mp h).2,
-   fun h=> Finset.mem_filter.mpr ⟨Finset.mem_union_right _ h,h⟩⟩
+   fun h=> Finset.mem_filter.mpr ⟨Finset.mem_union_left _ (Finset.mem_union_right _ h),h⟩⟩
  have part:(∑ x∈sites,cost x)=(d.natDegree:ℤ)+miss.card:=by
   simp only[cost,Finset.sum_add_distrib,←Nat.cast_sum,Finset.sum_ite,Finset.sum_const_zero,add_zero,
    Finset.sum_const,nsmul_eq_mul,mul_one,ms,ds,ds']
- rw[part,Finset.sum_add_distrib,←Nat.cast_sum,←Nat.cast_sum] at all
+ have ts:(∑ x∈sites,if x∈triples then (1:ℤ) else 0)=D.n3:=by
+  have ht:sites.filter (fun x=>x∈triples)=triples:=by
+   ext x; exact ⟨fun h=>(Finset.mem_filter.mp h).2,fun h=>Finset.mem_filter.mpr ⟨Finset.mem_union_right _ h,h⟩⟩
+  simp only[Finset.sum_ite,Finset.sum_const_zero,add_zero,Finset.sum_const,nsmul_eq_mul,mul_one,ht]
+  unfold triples;rw[Finset.card_map]
+  unfold KerD45Data.n3
+  congr 2
+ rw[Finset.sum_add_distrib,part,ts,Finset.sum_add_distrib,←Nat.cast_sum,←Nat.cast_sum] at all
  have diffDeg:=sum_multiplicities_le_degree diff sites
  have diffDeg':diff.natDegree=(data.num*data.den).derivative.natDegree:=by rw[df,natDegree_map_eq_of_injective (jK).injective]
  have auxLower (x:L): -(if x∈low then (1:ℤ) else 0)≤ ord x aux:=by

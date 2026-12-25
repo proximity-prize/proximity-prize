@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Side65
 import ProximityPrize.SubmissionBinaryLower.Special53
 import ProximityPrize.SubmissionBinaryLower.PEMoveP48
 import ProximityPrize.SubmissionBinaryLower.AlphaApplyZ48
@@ -40,7 +41,7 @@ theorem native_terminal_wall1_window_global_P45
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<504801)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -63,8 +64,7 @@ theorem native_terminal_wall1_window_global_P45
   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
   let nOne:ℚ:=(D.n1:ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
-  Prows45 degR zDen degK degU degY nLow nOne nThree ∨
-  PERows49 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) degR zDen degK degU degY nLow nOne nThree ∧
+  Point39.Side65 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
   Point39.Extra53 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)):=by
  let H:ℤ:=((2 ^ j:ℕ):ℤ)
  let JL:=J.map jK
@@ -538,59 +538,10 @@ theorem native_terminal_wall1_window_global_P45
   unfold H
   rw[add_comm]
   exact_mod_cast minY43
- have paid:=Point39.beginP53 t mode sel H (spatialDegree R) (B.den.natDegree:ℤ)
-   (spatialDegree (nativeDeterminantValue p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-   ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (rebate49 D cut pole:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul jetCap hlow_sum
-   (by positivity) capG (fun ret => by
-    have hsum:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.1 ret)
-    simp only[Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
-     Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
-     terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree W sites hsub_W,
-     hone_sum,hth_sum,hdZ] at hsum
-    rw[hdG,hdY,hdR,hdD] at hsum
-    exact hsum) (fun n16 md ks => by
-    have sum41:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.2.2 n16 md ks)
-    simp only[Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
-     Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
-     terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree R2 sites hsub_2,
-     hone_sum,hth_sum,hdZ] at sum41
-    rw[hdG,hdY,hdR,hdD] at sum41
-    simp only[Point39.twoWeight] at sum41
-    unfold U
-    linarith only[sum41,hdK,hc_cap,hlow_sum,cap2])
-   range hrange min43 caps44 (fun isZ => by
-    have sum43:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.1 isZ)
-    simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,
-     Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
-     terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree log sites hsub_log,
-     hone_sum,hth_sum] at sum43
-    rw[hdG,hdY,hdR,hdD] at sum43
-    exact sum43)
-   (fun t' P' Q' qp rg sp vz val plus => by
-    have sum43:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.2.1 t' P' Q' qp rg sp vz val plus)
-    simp only[Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
-     Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
-     terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree Wg sites hsub_Wg,
-     terminal_sum_degree dc sites hsub_dc,hdC,terminal_sum_degree dp sites hsub_dp,hdP,hone_sum,hth_sum,hdZ] at sum43
-    rw[hdG,hdY,hdR,hdD] at sum43
-    have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
-     exact_mod_cast refund49_sum D cut pole sites
-    exact sum43.trans (add_le_add_right (mul_le_mul_of_nonneg_left rec49 qp) _))
+ have h16:(16:ℤ)≤H:=by
+  unfold H
+  exact_mod_cast Nat.pow_le_pow_right (by decide:0<2) level
  dsimp only
- rcases paid with early|⟨old,lo⟩
- ·left;unfold U at early;push_cast at early ⊢;exact early
- refine Or.inr ⟨by unfold U at old;push_cast at old ⊢;exact old,?_⟩
- have levels:=(Point39.choose53 j H rfl lo).1
- right
- refine ⟨.f,min H 2048,by decide,levels,(fun h=>by cases h),?_⟩
  obtain ⟨mn,dz,dy,dc'⟩:=sourceParts53 A B bn width j J e gPow dPow sites
  have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num43 sites
  have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
@@ -616,7 +567,21 @@ theorem native_terminal_wall1_window_global_P45
    exact total)
  unfold U at claim
  push_cast at claim ⊢
- exact claim
+ by_cases hh:H=16
+ ·left
+  refine ⟨.f,?_,?_⟩
+  ·exact Or.inl rfl
+  ·rw[show min (2^j:ℤ) 2048=16 by unfold H at hh; push_cast at hh; omega] at claim
+   exact claim
+ have lo:32≤H:=by
+  clear * - range hh
+  cases t<;>simp only[Point39.Window.bound] at range<;>omega
+ have levels:=(Point39.choose53 j H rfl lo).1
+ unfold H at levels
+ push_cast at levels
+ right
+ right
+ refine ⟨.f,min (2^j:ℤ) 2048,by decide,levels,(fun h=>by cases h),claim⟩
 end GlobalBridge
 end
 section

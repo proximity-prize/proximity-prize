@@ -11,7 +11,7 @@ Use two interpolants. The cubic controls the number of factors, while the
 second interpolant controls the seed degree of any common factor.
 -/
 theorem first_6410_surplus:
-  (2097152:ℤ)*localSize 7 3 1 512<sourceSize 1048575 20688919 3 1 512:=by
+  (2097152:ℤ)*localSize 7 3 1 528<sourceSize 1048575 20687799 3 1 528:=by
  unfold sourceSize localSize
  rw[fmE_eq,fmG_eq,fmR_eq,fmL_eq]
  decide +kernel
@@ -19,13 +19,13 @@ theorem first_6410 {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (n:Fintype.card I=2097152) (x:I ↪ K) (y:I→K[X])
   (hy: ∀ i,(y i).natDegree≤1):
   ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤3 ∧
-   wdeg 1048575 Q≤20688919∧wYZ 1 Q≤512 ∧
+   wdeg 1048575 Q≤20687799∧wYZ 1 Q≤528 ∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→A≤S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
- exact mixed_first x y hy 1048575 20688919 7 3 A 512
+ exact mixed_first x y hy 1048575 20687799 7 3 A 528
   (by decide) (by decide) (by decide) (by decide) (by rw[n];exact first_6410_surplus)
 theorem second_6410_surplus:
-  (2097152:ℤ)*localSize 12 8 1 130<sourceSize 1048575 35466719 8 1 130:=by
+  (2097152:ℤ)*localSize 12 8 1 131<sourceSize 1048575 35464799 8 1 131:=by
  unfold sourceSize localSize
  rw[fmE_eq,fmG_eq,fmR_eq,fmL_eq]
  decide +kernel
@@ -33,10 +33,10 @@ theorem second_6410 {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (n:Fintype.card I=2097152) (x:I ↪ K) (y:I→K[X])
   (hy: ∀ i,(y i).natDegree≤1):
   ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤8 ∧
-   wdeg 1048575 Q≤35466719∧wYZ 1 Q≤130 ∧
+   wdeg 1048575 Q≤35464799∧wYZ 1 Q≤131 ∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→A≤S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
- exact mixed_first x y hy 1048575 35466719 12 8 A 130
+ exact mixed_first x y hy 1048575 35464799 12 8 A 131
   (by decide) (by decide) (by decide) (by decide) (by rw[n];exact second_6410_surplus)
 end ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 namespace ProximityPrize.SubmissionBinaryLower.B6410FactorAssembly
@@ -55,10 +55,10 @@ local notation "Poly" => ContactPoly (Polynomial Fld)
 /- A common irreducible factor belongs to a small invariant divisor of both
 interpolants. In characteristic two a non-invariant factor occurs squared. -/
 private theorem common_divisor {Q G F:Poly}
-  (hQ:Q≠0) (dQ:contactDeriv Q=0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20688919)
-  (hG:G≠0) (dG:contactDeriv G=0) (zG:wYZ 1 G≤130)
+  (hQ:Q≠0) (dQ:contactDeriv Q=0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20687799)
+  (hG:G≠0) (dG:contactDeriv G=0) (zG:wYZ 1 G≤131)
   (irr:Irreducible F) (q:F∣Q) (g:F∣G):
-  ∃ H:Poly,H≠0∧contactDeriv H=0∧H.natDegree≤3∧wdeg wY H≤20688919∧wYZ 1 H≤130∧F∣H:=by
+  ∃ H:Poly,H≠0∧contactDeriv H=0∧H.natDegree≤3∧wdeg wY H≤20687799∧wYZ 1 H≤131∧F∣H:=by
  have common:∃ H:Poly,H≠0∧contactDeriv H=0∧F∣H∧H∣Q∧H∣G:=by
   by_cases h:contactDeriv F=0
   ·exact ⟨F,irr.ne_zero,h,dvd_refl F,q,g⟩
@@ -73,22 +73,22 @@ private theorem common_divisor {Q G F:Poly}
  exact ⟨H,nH,dH,by omega,by omega,by omega,dvd⟩
 /- Factors absent from the second interpolant give a nonzero resultant. -/
 private theorem separate_bound (u₀ u₁:Idx→Fld) {Q G F:Poly}
-  (hQ:Q≠0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20688919) (zQ:wYZ 1 Q≤512)
-  (hG:G≠0) (sG:G.natDegree≤8) (wG:wdeg wY G≤35466719) (zG:wYZ 1 G≤130)
+  (hQ:Q≠0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20687799) (zQ:wYZ 1 Q≤528)
+  (hG:G≠0) (sG:G.natDegree≤8) (wG:wdeg wY G≤35464799) (zG:wYZ 1 G≤131)
   (irr:Irreducible F) (hp:1≤F.natDegree) (q:F∣Q) (g:¬F∣G)
   (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx)
   (spec:∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z))
   (fit:∀ z∈S,∀ i:Idx,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i)
   (onF:∀ z∈S,evalContact (evalZContact F z) (P z)=0)
   (onG:∀ z∈S,evalContact (evalZContact G z) (P z)=0):
-  S.card≤12000000000000:=by
+  S.card≤13000000000000:=by
  obtain ⟨J,j⟩:=q
  have nJ:J≠0:=fun h=>hQ (by rw[j,h,mul_zero])
  rw[j,natDegree_mul irr.ne_zero nJ] at sQ
  rw[j,wdeg_mul wY irr.ne_zero nJ] at wQ
  rw[j,wYZ_mul 1 irr.ne_zero nJ] at zQ
- have wF:wdeg wY F≤20688919:=by omega
- have zF:wYZ 1 F≤512:=by omega
+ have wF:wdeg wY F≤20687799:=by omega
+ have zF:wYZ 1 F≤528:=by omega
  let R:=Polynomial.resultant F G F.natDegree 8
  have nR:R≠0:=by
   apply resultant_ne_zero_of_not_dvd F G F.natDegree 8
@@ -96,23 +96,23 @@ private theorem separate_bound (u₀ u₁:Idx→Fld) {Q G F:Poly}
   exact fun h=>g (B6402Cofactor.true_polynomial_multiple irr hp h)
  have bR:R.natDegree≤260:=by
   have hw:wY=1048575:=rfl
-  have h:=weightedSupportDegree_resultant_le F G wY 20688919 35466719 F.natDegree 8
+  have h:=weightedSupportDegree_resultant_le F G wY 20687799 35464799 F.natDegree 8
    wF wG (by rw[hw];omega)
   refine (natDegree_le_weightedSupportDegree_div R wY (by decide)).trans
    ((Nat.div_le_div_right h).trans ?_)
   rw[hw]
   omega
- have zR:∀ j a,((R.coeff j).coeff a).natDegree≤4486:=by
+ have zR:∀ j a,((R.coeff j).coeff a).natDegree≤4617:=by
   intro k a
-  exact (degZ_resultant_le F G F.natDegree 8 512 130
+  exact (degZ_resultant_le F G F.natDegree 8 528 131
    (natDegree_Z_le_of_wYZ zF) (natDegree_Z_le_of_wYZ zG) k a).trans (by omega)
  have curve:∀ z∈S,triEval R z (P z)=0:=fun z hz=>
   triEval_resultant_eq_zero F G F.natDegree 8 le_rfl sG (by omega) z (P z) (onF z hz) (onG z hz)
- have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R 260 4486 nR bR zR S P Az
+ have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R 260 4617 nR bR zR S P Az
   (fun z hz=>(spec z hz).1) curve (fun z hz=>(spec z hz).2.1)
   (fun z hz i hi=>by simpa only [pow_one] using (fit z hz i).mp hi)
   (fun z hz=>(spec z hz).2.2)
- have pay:(S.card:ℚ)≤(12000000000000:ℚ):=by
+ have pay:(S.card:ℚ)≤(13000000000000:ℚ):=by
   refine hark.trans (max_le (by norm_num) ?_)
   unfold B6410CubicCase.arklibBoundPowQ
   norm_num[N,wY,A]
@@ -123,13 +123,13 @@ private def degreeBudget (linearCap1 linearCap2 quadCap cubicCap d:ℕ):ℕ:=
  else if d=2 then max (2*linearCap1) (max (linearCap2+1000000000000) quadCap)
  else max (3*linearCap1) (max (linearCap1+max (linearCap2+1000000000000) quadCap) cubicCap)
 def lineCap (linearCap1 linearCap2 quadCap cubicCap:ℕ):ℕ:=
- 81336630980+degreeBudget linearCap1 linearCap2 quadCap cubicCap 3
+ 83893510284+degreeBudget linearCap1 linearCap2 quadCap cubicCap 3
 
 /- The outer degree of the positive factors is charged against the same
    weight as the Y-degree of the remaining curve. -/
 private lemma joint_degree64 {R:BiPoly (Polynomial Fld)} {U:Poly}
   (hr:R≠0) (hu:U≠0) (e:Polyˣ)
-  (bound:wdeg wY (Polynomial.C R*U*(e:Poly))≤20688919) :
+  (bound:wdeg wY (Polynomial.C R*U*(e:Poly))≤20687799) :
   R.natDegree≤19 ∧ (U.natDegree=3 → R.natDegree≤16):=by
  rw[wdeg_mul wY (mul_ne_zero (Polynomial.C_ne_zero.mpr hr) hu) e.ne_zero,
     wdeg_mul wY (Polynomial.C_ne_zero.mpr hr) hu] at bound
@@ -140,13 +140,13 @@ private lemma joint_degree64 {R:BiPoly (Polynomial Fld)} {U:Poly}
  have u:=B6401FactorBound.wdegBiDom_coeff_le_of_wdeg (wY:=wY) (Fpoly:=U)
    le_rfl U.natDegree (by rw[Polynomial.coeff_natDegree]; exact Polynomial.leadingCoeff_ne_zero.mpr hu)
  -- Keep the weight expressions opaque to arithmetic.
- have total:R.natDegree*1048575 + U.natDegree*1048574≤20688919:=by
-  change R.natDegree*wY + U.natDegree*(wY-1)≤20688919
+ have total:R.natDegree*1048575 + U.natDegree*1048574≤20687799:=by
+  change R.natDegree*wY + U.natDegree*(wY-1)≤20687799
   omega
  omega
 
-private lemma joint_budget64 (l₁ l₂ q c d:ℕ) (h:d≤3) (hl:12000000000000≤l₁) :
-  (if d=3 then 81336630980 else 97079103001)+degreeBudget l₁ l₂ q c d≤lineCap l₁ l₂ q c:=by
+private lemma joint_budget64 (l₁ l₂ q c d:ℕ) (h:d≤3) (hl:13000000000000≤l₁) :
+  (if d=3 then 83893510284 else 100130862163)+degreeBudget l₁ l₂ q c d≤lineCap l₁ l₂ q c:=by
  interval_cases d <;> simp [lineCap,degreeBudget] <;> omega
 
 private lemma degreeBudget_add (l₁ l₂ q c:ℕ) {a b:ℕ} (h:a+b≤3):
@@ -179,7 +179,7 @@ private theorem union_degree (l₁ l₂ q c:ℕ) (m:Multiset Poly) (f:Poly→Fin
   ·exact ih hl (fun a ha=> hp a (Multiset.mem_cons_of_mem ha)) (by omega)
     (fun a ha=> hc a (Multiset.mem_cons_of_mem ha))
 theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
-  (hlinear1:12000000000000≤linearCap1)
+  (hlinear1:13000000000000≤linearCap1)
   (count:PositiveFactorCount linearCap1 linearCap2 quadCap cubicCap):
   LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A
    (lineCap linearCap1 linearCap2 quadCap cubicCap:ℝ):=by
@@ -202,7 +202,7 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    exact Classical.choose_spec ((hS_mem z).mp hz)
   have hmatch: ∀ z∈S,∀ i:Idx,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i:=
    fun z _ i=> by simp only[Az,agr,mem_polynomialAgreementSet]
-  let W0:ℕ:=20688919
+  let W0:ℕ:=20687799
   obtain ⟨Q,hQ_ne,hQ_D,hQ_deg,hQ_wdeg,hQ_wYZ,van⟩:=
    BinaryHeadroom.first_6410 BinaryIRSProfile.card_index
     BinaryIRSProfile.domain (linePow u₀ u₁ 1) (fun i=> linePow_natDegree_le u₀ u₁ 1 i)
@@ -244,28 +244,28 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
   have hf1p_ne:facs1.prod≠0:=fun h0=> hQ_ne (by rw[← hQ_fac,h0,mul_zero,zero_mul])
   obtain ⟨deg19,deg16⟩:=joint_degree64 hG0_ne hf1p_ne uQ (by
    rw[← hfacs0_eq,hQ_fac];exact hQ_wdeg)
-  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤512:=by
+  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤528:=by
    have h1:=wYZ_mul 1 (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hf1p_ne uQ.ne_zero)
    rw[← mul_assoc,show Polynomial.C G0*facs1.prod*(uQ:ContactPoly (Polynomial Fld))=Q by
     rw[← hfacs0_eq,hQ_fac]] at h1;omega
   let S0:=S.filter fun z=> triEval G0 z (P z)=0
   have residual (b:ℕ) (h:G0.natDegree≤b) :
-    (S0.card:ℚ)≤max (512:ℚ) (B6410CubicCase.arklibBoundPowQ 1 b 512):=by
-   exact B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 b 512 hG0_ne h
+    (S0.card:ℚ)≤max (528:ℚ) (B6410CubicCase.arklibBoundPowQ 1 b 528):=by
+   exact B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 b 528 hG0_ne h
     (fun j a=> by simpa only [Polynomial.coeff_C_zero] using natDegree_Z_le_of_wYZ hG0_wYZ 0 j a) S0 P Az
     (fun z hz=> (hPspec z (Finset.mem_filter.mp hz).1).1)
     (fun z hz=> (Finset.mem_filter.mp hz).2)
     (fun z hz=> (hPspec z (Finset.mem_filter.mp hz).1).2.1)
     (fun z hz i hi=> by simpa only [pow_one] using (hmatch z (Finset.mem_filter.mp hz).1 i).mp hi)
     (fun z hz=> (hPspec z (Finset.mem_filter.mp hz).1).2.2)
-  have hs0:S0.card≤(if facs1.prod.natDegree=3 then 81336630980 else 97079103001):=by
+  have hs0:S0.card≤(if facs1.prod.natDegree=3 then 83893510284 else 100130862163):=by
    split
    ·rename_i full
-    have strict:(S0.card:ℚ)<81336630981:=by
+    have strict:(S0.card:ℚ)<83893510285:=by
      refine (residual 16 (deg16 full)).trans_lt (max_lt (by norm_num) ?_)
      unfold B6410CubicCase.arklibBoundPowQ;norm_num[N,wY,A]
     exact Nat.le_of_lt_succ (by exact_mod_cast strict)
-   ·have strict:(S0.card:ℚ)<97079103002:=by
+   ·have strict:(S0.card:ℚ)<100130862164:=by
      refine (residual 19 deg19).trans_lt (max_lt (by norm_num) ?_)
      unfold B6410CubicCase.arklibBoundPowQ;norm_num[N,wY,A]
     exact Nat.le_of_lt_succ (by exact_mod_cast strict)
@@ -386,8 +386,8 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
 theorem assemble_s3 {linearCap1 linearCap2 quadCap cubicCap listCap:ℕ}
   (linearBound:LinearFactorBound linearCap1 linearCap2)
   (quadraticBound:QuadraticCount quadCap) (cubicBound:CubicCount cubicCap)
-  (hlinear1:12000000000000≤linearCap1) (hlinear2:10000000000000≤linearCap2)
+  (hlinear1:13000000000000≤linearCap1) (hlinear2:10000000000000≤linearCap2)
   (hbudget:lineCap linearCap1 linearCap2 quadCap cubicCap+listCap≤2^64):
   ∃ mcaCap:ℕ,mcaCap+listCap≤2^64 ∧
    LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A (mcaCap:ℝ):=
- ⟨_,hbudget,line_bound_of_factors hlinear1 (positive_s3 linearBound quadraticBound cubicBound ((by decide : 10000000000000≤12000000000000).trans hlinear1) hlinear2)⟩
+ ⟨_,hbudget,line_bound_of_factors hlinear1 (positive_s3 linearBound quadraticBound cubicBound ((by decide : 10000000000000≤13000000000000).trans hlinear1) hlinear2)⟩

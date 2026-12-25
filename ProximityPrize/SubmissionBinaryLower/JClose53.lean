@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.QuadraticEnd65
+import ProximityPrize.SubmissionBinaryLower.Layer16_65
 import ProximityPrize.SubmissionBinaryLower.JointLayer64
 import ProximityPrize.SubmissionBinaryLower.JAffine53
 import ProximityPrize.SubmissionBinaryLower.JMass52
@@ -351,7 +353,7 @@ variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
 theorem relax {u v:ℕ} (h:Cut S u) (le:u≤v):Cut S v:=by
  obtain ⟨r,pos,g,gn,d,w⟩:=h
  exact ⟨r,pos,g,gn,d.trans_le (Nat.mul_le_mul_right _ (Nat.add_le_add_right le 1)),w⟩
-private theorem separate64 (y:ℕ) (lo:2816≤y) (dy:256∣y) (a:y≠4096) (b:y≠8192) :
+private theorem separate64 (y:ℕ) (lo:2304≤y) (dy:256∣y) (a:y≠4096) (b:y≠8192) :
   Function.Injective (fun z:Fin (1+1) × Fin (16+1) × Fin (0+1) × Fin (255+1) =>
    z.1.val*8192+z.2.1.val*y+z.2.2.1.val*0+z.2.2.2.val):=by
  have aux (i j i' j' x x':ℕ) (li:i≤1) (lxx:x≤255) (lx:x'≤255)
@@ -359,9 +361,9 @@ private theorem separate64 (y:ℕ) (lo:2816≤y) (dy:256∣y) (a:y≠4096) (b:y�
   by_contra! ne
   obtain ⟨v,hv⟩:=Nat.exists_eq_add_of_le ne.le
   rw[hv,add_mul] at h
-  have sm:v≤2:=by
+  have sm:v≤3:=by
    by_contra! bad
-   have bound:3*2816≤v*y:=Nat.mul_le_mul bad lo
+   have bound:4*2304≤v*y:=Nat.mul_le_mul bad lo
    omega
   have big:1≤v:=by omega
   interval_cases v<;>omega
@@ -424,8 +426,8 @@ private theorem special6b (f:Frame S 256 8192 (linear η high6) (linear η low6)
  ·omega
  ·decide
 theorem first64 (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
-  (lo:2688≤S.U.natDegree) (hi:S.U.natDegree≤3072):
-  Cut S (2*S.U.natDegree/3):=by
+  (lo:2176≤S.U.natDegree) (hi:S.U.natDegree≤3072):
+  Cut S (3*S.U.natDegree/4):=by
  by_cases ep:0<S.e.natDegree
  ·exact relax (Pole53.at6_9344 η f ep (by omega)) (by omega)
  have e:S.e.natDegree=0:=by omega
@@ -630,8 +632,10 @@ private theorem fine64 (J U:K[X]) (j:ℕ) (jn:J≠0) (ys:U.Separable)
 structure Joint53 (H z y m:ℤ):Prop where
  direct:m≤y
  fine:128≤H→128*m≤524288+z
- layer32:H=32→y≤8384 ∨ 32768≤y ∨ 20*m≤11*y
- layer64:H=64→y≤2560 ∨ 32768≤y ∨ 20*m≤11*y
+ fine16:H=16→16*m≤524288+z
+ layer16:H=16→y≤17536 ∨ 31232≤y ∨ 5*m≤4*y
+ layer32:H=32→y≤7168 ∨ 32768≤y ∨ 20*m≤11*y
+ layer64:H=64→y≤2048 ∨ 32768≤y ∨ 1000*m≤529*y
  rev32:H=32→18624≤y→19200≤y ∨ 3*m≤16834+y
  p32:H=32→(64≤y∧y≤12736∧1152*m≤8388608+164*y)∨(12800≤y∧y≤14016∧896*m≤6291456+149*y)∨
   (14080≤y∧y≤15104∧640*m≤4194304+138*y)∨(15168≤y∧y≤15744∧384*m≤2097152+131*y)∨
@@ -661,7 +665,7 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  have cap:=caps A B j J e jn en gd ed num sites
- refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow⟩
+ refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow⟩
  ·intro large
   rw[gd]
   have ys:U.Separable:=alphaY_separable (c:=C A.eta) B.coprime
@@ -672,6 +676,17 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    exact Nat.mul_le_mul_right _ hi
   omega
  ·intro hh
+  have hp:j=4:=pow_joint53 _ 4 hh
+  subst j
+  rw[gd]
+  have ys:U.Separable:=alphaY_separable (c:=C A.eta) B.coprime
+  have u:=fine64 J U 4 jn ys sites
+  omega
+ ·intro hh
+  have hp:j=4:=pow_joint53 _ 4 hh
+  subst j
+  exact layer16_65 A B J e jn en gd ed num sites
+ ·intro hh
   have hp:j=5:=pow_joint53 _ 5 hh
   subst j
   obtain ⟨S,a,f,dy,sep,dz,bound⟩:=prepareFresh64 A B 5 J e jn en gd ed num sites low5 high5 16384
@@ -679,13 +694,17 @@ theorem joint53 (A:NativeAlphaData s p q R T)
   change S.U.natDegree=U.natDegree at dy
   change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
   have t:S.U.natDegree=max (128*S.e.natDegree+64) (128*a.natDegree):=f.top
-  by_cases sm:S.U.natDegree≤8384
+  by_cases sm:S.U.natDegree≤7168
   ·left;omega
   right
   by_cases far:32768≤S.U.natDegree
   ·left;omega
   right
   have hd:(linear emb high5).natDegree=16384:=linear_degree emb high5 14 (by decide) (by decide +kernel)
+  by_cases ub8384:S.U.natDegree≤8384
+  ·obtain ⟨b,w,v⟩:=f.improve65 hd sep (by omega) ub8384
+   have x:=bound _ w
+   omega
   by_cases ub8832:S.U.natDegree≤8832
   ·let M:=(16384+207+S.U.natDegree)/3
    have cut:=f.splitCut63 hd 1 69 207 3 M (by omega) (.inl ⟨by omega,by omega⟩)
@@ -746,7 +765,7 @@ theorem joint53 (A:NativeAlphaData s p q R T)
   change S.U.natDegree=U.natDegree at dy
   change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
   have t:S.U.natDegree=max (256*S.e.natDegree+128) (256*a.natDegree):=f.top
-  by_cases sm:S.U.natDegree≤2560
+  by_cases sm:S.U.natDegree≤2048
   ·left;omega
   right
   by_cases far:32768≤S.U.natDegree
@@ -755,8 +774,8 @@ theorem joint53 (A:NativeAlphaData s p q R T)
   have hd:(linear emb high6).natDegree=8192:=linear_degree emb high6 13 (by decide) (by decide +kernel)
   by_cases ub3072:S.U.natDegree≤3072
   ·have u0:=f.witness (Uniform53.first64 emb f (by omega) (by omega))
-   let B0:=(9087+129*S.U.natDegree)/256
-   have u1:=f.layer64 sep hd u0 12 895 129 256 B0 (by omega)
+   let B0:=(8692+131*S.U.natDegree)/256
+   have u1:=f.layer64 sep hd u0 12 500 131 256 B0 (by omega)
     (by omega) (by unfold B0;omega) (by decide) (by decide)
     (by unfold B0;omega) (by decide)
    have v:=bound _ u1

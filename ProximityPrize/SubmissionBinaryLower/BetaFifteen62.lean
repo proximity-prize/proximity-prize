@@ -215,7 +215,7 @@ theorem cost15 {W A R H Y₀ S U C B n0 n1 v den E i m Yn:ℤ}
  (data:tall.den*den+tall.e*E ≤
  mix15.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B+
  (tall.z*n0+tall.o*n1-tall.v*v)+(tall.i*i+tall.m*m)+1329701*Yn):
- Rate.paid tall 4023772 W n0 n1 v den E i m:=by
+ Rate.paid tall 4028856 W n0 n1 v den E i m:=by
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid
  simp only [mix15,Mix.eval] at data

@@ -376,8 +376,8 @@ theorem lowDual60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
 end Inputs
 end
 section
-def lowBase60 (e:ℕ):ℝ:=if e=13 then 42 else 86
-def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 41 else 85
+def lowBase60 (e:ℕ):ℝ:=if e=13 then 863/20 else 86
+def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 843/20 else 85
 theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13≤e) (hi:e≤15) (rn:0≤R) (hn:0≤H) (hr:H≤R) (tn:0≤T)
  (ut:U≤T) (dn:0≤D) (vol:3*R+2*(g:ℝ)*T≤e)

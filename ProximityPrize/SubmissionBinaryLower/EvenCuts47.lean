@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.StableGuard63
+import ProximityPrize.SubmissionBinaryLower.Bills65
 import ProximityPrize.SubmissionBinaryLower.JointEight63
 import ProximityPrize.SubmissionBinaryLower.EvenSmall1663
 import ProximityPrize.SubmissionBinaryLower.JMass48
@@ -370,10 +372,14 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤310710000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤312890000+1145*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤311357926+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤313582256+1145*x 6)
+  (hard:StableGuard63 x z) (z0:0≤z) (x7p:0≤x 7)
+  (e8gate:eighthGuard64 x z)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
+ rcases hard with ⟨shB,sh63,c3,c13,c15,c18⟩
+ unfold eighthGuard64 at e8gate
  have disj:=cut_disjunction row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
  unfold terminalSmall.Predicate0 at n0

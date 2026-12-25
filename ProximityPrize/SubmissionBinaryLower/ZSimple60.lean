@@ -381,7 +381,7 @@ theorem low_price60 (a j h d r n m v u w p:ℕ)
   (der:h+m≤d+1)
   (unit:m=0→h≤1→0<j→d=0)
   (hi:p≤4∨p=8∨p=16) (div:d=0→(p=8→8∣j)∧(p=16→16∣j)) (loss:j+d≤r+p):
-  2*j+156*v≤5*a+16*n+27*m+10*h+4*r:=by
+  10*j+780*v≤23*a+80*n+137*m+50*h+20*r:=by
  have ph:p≤16:=by clear * - hi;omega
  have gap:j≤16+r:=by clear * - ph loss;omega
  by_cases big:4≤h
@@ -416,7 +416,7 @@ theorem low_price60 (a j h d r n m v u w p:ℕ)
   by_cases z:q=0
   ·clear * - vz eq z dv grad m0 loss hi d8 d16
    rcases hi with hi|hi|hi
-   ·omega
+   ·clear * - vz eq z dv loss hi;omega
    ·have h8:=d8 hi
     omega
    ·have h16:=d16 hi
@@ -463,14 +463,14 @@ theorem small_hasse60 [IsAlgClosed F] (a M J B H W:F[X]) (μ:F) (s₀ s tr:Finse
   (slim:∀ x∉s₀,x∉s→H.rootMultiplicity x=1→0<J.rootMultiplicity x→a.rootMultiplicity x=0)
   (k:ℕ) (low:k<5) (nz:hasseD (2^k) J B.derivative≠0)
   (van:∀ i,i<k→hasseD (2^i) J B.derivative=0):
-  2*J.natDegree+156*tr.card≤5*a.natDegree+16*s₀.card+27*s.card+10*H.natDegree+
-    4*(hasseD (2^k) J B.derivative).natDegree:=by
+  10*J.natDegree+780*tr.card≤23*a.natDegree+80*s₀.card+137*s.card+50*H.natDegree+
+    20*(hasseD (2^k) J B.derivative).natDegree:=by
  let roots:=J.roots.toFinset ∪ tr
  let num (S:Finset F) (x:F):ℕ:=if x∈S then 1 else 0
  have numle (S:Finset F) (x:F):num S x≤1:=by unfold num;split<;>decide
- have pt (x:F) (_:x∈roots):2*J.rootMultiplicity x+156*num tr x≤
-    5*a.rootMultiplicity x+16*num s₀ x+27*num s x+10*H.rootMultiplicity x+
-    4*(hasseD (2^k) J B.derivative).rootMultiplicity x:=by
+ have pt (x:F) (_:x∈roots):10*J.rootMultiplicity x+780*num tr x≤
+    23*a.rootMultiplicity x+80*num s₀ x+137*num s x+50*H.rootMultiplicity x+
+    20*(hasseD (2^k) J B.derivative).rootMultiplicity x:=by
   have bv:B.rootMultiplicity x=H.rootMultiplicity x+num s x:=by
    rw[bo,rootMultiplicity_mul (mul_ne_zero hn (z43_poly_n _)),z43_poly_ord]
   have d:=der_order48 B x dn

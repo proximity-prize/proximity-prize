@@ -24,15 +24,15 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
     payment fails, its strict inequality supplies the two support
     bounds needed by the remaining interpolation problems. -/
 theorem freshSplit64 (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤502500)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤312890000+1145*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤504800)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤313582256+1145*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72501)
   (cap: ∀ i,f.k i≤3)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den):
   FamilyPayment u₀ u₁ q S P Az (coreBudget6430 q) ∨
   1000000*((f.WF:ℤ)-5242874)+2434298*(count f.k 0:ℤ)+1217079*(count f.k 1:ℤ)-
-    1122903*(count f.k 3:ℤ)-74742*(den.natDegree:ℤ)+31034*(exceptionalCount f:ℤ)<287604*1000000:=by
+    1122903*(count f.k 3:ℤ)-74742*(den.natDegree:ℤ)+31034*(exceptionalCount f:ℤ)<288181*1000000:=by
  apply or_iff_not_imp_left.mpr
  intro unpaid
  by_contra! row

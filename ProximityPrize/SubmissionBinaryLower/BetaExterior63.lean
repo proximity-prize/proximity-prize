@@ -99,7 +99,7 @@ theorem exclude62 {a H ρ τ y θ γ m:ℤ} {x:L} {A T V W J:G}
  (B:BetaExteriorOrders a H ρ τ y θ γ m)
  (D₁:Tape A T) (R:0<τ→Ready x A T V W J a ρ τ y θ)
  (hx:0<τ→0<a→betaD a ρ τ=0→a=H→Ge x (∂ V) 1→False)
- (level:2≤D₁.j) (ht:8≤τ) (ha:3≤a) (e:betaD a ρ τ=0) (eq:a=H):False:=by
+ (level:2≤D₁.j) (ht:4≤τ) (ha:3≤a) (e:betaD a ρ τ=0) (eq:a=H):False:=by
  have sy:=B.source_unit_at_denominator_root (by omega)
  have hw:=B.wronskian_order
  have tt0:tt θ τ y=a:=by unfold tt;omega
