@@ -518,7 +518,7 @@ variable {φ : MvPolynomial (Fin 3) E →+* F}
 def width (f : Family) : Rate := ⟨2*f.gap⟩
 def precision : ℕ := 1100000
 def Window (f : Family) (a : ℕ) :=
-  (f.gap = 18797 ∧ a = 75210) ∨ (f.gap = 20829 ∧ a = 83336)
+  (f.gap = 18889 ∧ a = 75578) ∨ (f.gap = 20842 ∧ a = 83388)
 theorem Window.allow (q : Window f a) : 75184 ≤ a := by rcases q with h|h <;> omega
 theorem width_order (b : f.Basis) : b.d < (width f).x := by
   have := b.range
@@ -529,12 +529,12 @@ theorem Window.slack (q : Window f a) (b : f.Basis) :
     (width f).wt b.d + 330000 ≤ a*((width f).x-f.gap) := by
   rcases q with ⟨h,rfl⟩|⟨h,rfl⟩ <;> simp only [Rate.wt,width,h] <;> omega
 theorem width_max (b : f.Basis) : (width f).wt b.d ≤ 1750000000 := by
-  have hx : (width f).x ≤ 41658 := by have := f.high; simp only [width];omega
+  have hx : (width f).x ≤ 41684 := by have := f.high; simp only [width];omega
   have hh := Nat.mul_le_mul hx hx
   unfold Rate.wt
   omega
 theorem width_valid (b : f.Basis) : (width f).Valid b.d := by
-  have hx : (width f).x ≤ 41658 := by have := f.high; simp only [width];omega
+  have hx : (width f).x ≤ 41684 := by have := f.high; simp only [width];omega
   have hd := b.range.trans f.high
   exact ⟨hd,hx,by have := width_max b;omega⟩
 theorem width_length (f : Family) : 2*(width f).x + 1000000 ≤ precision := by

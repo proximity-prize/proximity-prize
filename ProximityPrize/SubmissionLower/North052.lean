@@ -595,20 +595,20 @@ namespace Pressure
 namespace Plan
 theorem first_0 : first.checked 0 := by decide +kernel
 theorem first_slack : first.checked slack := by decide +kernel
-theorem first_115 : first.checked 115000 := by decide +kernel
-theorem second_115 : second.checked 115000 := by decide +kernel
-theorem second_155 : second.checked 155000 := by decide +kernel
-theorem third_155 : third.checked 155000 := by decide +kernel
+theorem first_115 : first.checked 116000 := by decide +kernel
+theorem second_115 : second.checked 116000 := by decide +kernel
+theorem second_155 : second.checked 155090 := by decide +kernel
+theorem third_155 : third.checked 155090 := by decide +kernel
 theorem third_180 : third.checked 180000 := by decide +kernel
 theorem fourth_180 : fourth.checked 180000 := by decide +kernel
 theorem fourth_cap : fourth.checked cap := by decide +kernel
 theorem choose {x : ℤ} (hx : 0 ≤ x) (hc : x ≤ cap) : ∃ p : Plan, p.regular ∧ p.checked x := by
   by_cases h₀ : x ≤ slack
   · exact ⟨first,first_ok,checked_pass first_ok hx h₀ (.inl le_rfl) first_0 first_slack⟩
-  by_cases h₁ : x ≤ 115000
+  by_cases h₁ : x ≤ 116000
   · exact ⟨first,first_ok,checked_pass first_ok (le_of_not_ge h₀) h₁
       (.inr le_rfl) first_slack first_115⟩
-  by_cases h₂ : x ≤ 155000
+  by_cases h₂ : x ≤ 155090
   · exact ⟨second,second_ok,checked_pass second_ok (le_of_not_ge h₁) h₂
       (.inr (by decide)) second_115 second_155⟩
   by_cases h₃ : x ≤ 180000

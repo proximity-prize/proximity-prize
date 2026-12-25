@@ -865,9 +865,9 @@ structure Caps (u n n' H : ℚ) : Prop where
   height : 0 ≤ H
   cap : u*n' ≤ 49/1000*p
 inductive Price (n n' H N : ℚ) : Prop where
-  | value (bound : N ≤ 10272*H)
+  | value (bound : N ≤ 10273*H)
   | seed (bound : N ≤ p*3*n/1000+n')
-  | rectangle (bound : N ≤ 10272/1000*(9*n*n'/1000+1000*H))
+  | rectangle (bound : N ≤ 10273/1000*(9*n*n'/1000+1000*H))
   | relation {a j δ : ℚ}
       (ha : 1 ≤ a) (hj : 1 ≤ j) (hn : Rect.Narrow 9 v 1000 n a j)
       (hd : δ*n ≤ (a*j+a+j)*(a*n'+j*H))
@@ -881,15 +881,15 @@ theorem Caps.small (h : Caps u n n' H) : n' ≤ 980/171*p := by
 theorem Caps.loss (h : Caps u n n' H) : 10516*H ≤ 600000000*(41/20000)*u*H :=
   mul_le_mul_of_nonneg_right (by linarith only [h.time]) h.height
 theorem Caps.rectangle (h : Caps u n n' H) :
-    10272/1000*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
-  have h₀ : 10272/1000*9*n'/1000 ≤ μ u * p := by
+    10273/1000*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
+  have h₀ : 10273/1000*9*n'/1000 ≤ μ u * p := by
     apply le_trans _ (mul_le_mul_of_nonneg_right (le_max_left _ _) p_pos.le)
     rw [div_mul_eq_mul_div _ u p]
     apply (le_div_iff₀ h.pos).mpr
     linarith only [h.cap,p_pos]
   unfold bill error
   linarith only [mul_le_mul_of_nonneg_right h₀ h.degree.le,h.loss,h.reverse,h.height,h.degree]
-theorem Caps.value (h : Caps u n n' H) : 10272*H ≤ bill u n n' H := by
+theorem Caps.value (h : Caps u n n' H) : 10273*H ≤ bill u n n' H := by
   apply le_trans _ h.rectangle
   linarith only [mul_nonneg h.degree.le h.reverse]
 theorem Caps.seed (h : Caps u n n' H) : p*3*n/1000+n' ≤ bill u n n' H := by
@@ -944,11 +944,11 @@ end
 section
 namespace Iris71.Dual
 open Census
-def θ : ℚ := 14448/44012
-def A : ℚ := 1408004/44012
-def B : ℚ := 99004/44012
-def V : ℚ := 11518950256128/85253715009728
-def E₁ : ℚ := 1841/100
+def θ : ℚ := 28896/88024
+def A : ℚ := 2816008/88024
+def B : ℚ := 198008/88024
+def V : ℚ := 92151602049024/682029720077824
+def E₁ : ℚ := 17215/1000
 def E₂ : ℚ := 404/27
 def gap : ℚ := 41/20000
 def norm (E : ℚ) := 4*B*V*E
@@ -970,10 +970,10 @@ structure Frame (P : Phase) (E : ℚ) : Prop where
   early : 3*P.early*(23/5000:ℚ)*(171/20000-gap) ≤ P.late*(171/20000:ℚ)^2
   late : 3*P.late*(23/5000:ℚ)*(261/20000-gap) ≤ P.late*(261/20000:ℚ)^2
   eta : P.late*p*norm E*E ≤ 3*gap*scale
-  cap : (7281/200)*reverseNorm E*E ≤ 49/1000*p*gap
-  forward : (7281/200)*norm E*E ≤ 7/2000*p*gap
-  line : P.L₀+94718*θ ≤ P.L
-  high : 2*max (94718+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
+  cap : (7568/200)*reverseNorm E*E ≤ 49/1000*p*gap
+  forward : (7568/200)*norm E*E ≤ 7/2000*p*gap
+  line : P.L₀+94698*θ ≤ P.L
+  high : 2*max (94698+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
 theorem frame_first : Frame first E₁ := by
   constructor <;> norm_num [first,E₁,A,B,V,θ,norm,reverseNorm,gap,p,scale,val,unit,
     Certificate.rat,max_def]
@@ -1040,14 +1040,14 @@ theorem Frame.eta_bill (h : Frame P E) (ha : Active z r) {n : ℚ} (hn : 0 ≤ n
   linarith only [h₁,h₂]
 theorem Frame.census_caps (h : Frame P E) (ha : val 900000 < z.t)
     {n n' H : ℚ} (hn : 0 < n) (hn' : 0 ≤ n') (hh : 0 ≤ H)
-    (hcap : (z.t-9/20000)*gap*n' ≤ (7281/200)*reverseNorm E*E) :
+    (hcap : (z.t-9/20000)*gap*n' ≤ (7568/200)*reverseNorm E*E) :
     Caps (z.t-9/20000) n n' H := by
   norm_num [val,unit,Certificate.rat] at ha
   refine ⟨by linarith only [ha],hn,hn',hh,?_⟩
   apply le_of_mul_le_mul_right _ gap_pos
   linarith only [hcap,h.cap]
 theorem Frame.census_forward (h : Frame P E) (ha : val 900000 < z.t)
-    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ (7281/200)*norm E*E) : n < p := by
+    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ (7568/200)*norm E*E) : n < p := by
   norm_num [val,unit,Certificate.rat] at ha
   have hh := hcap.trans h.forward
   unfold gap at hh
@@ -1205,16 +1205,16 @@ theorem Score.small_sound (hp : 0 < P.C) (hw : W.Inside z)
     · exact Score.sound hw.right hb.samples ⟨hf,hg,hu,hj,hq'⟩ h₃
     · exact Score.sound hw.right hb.samples ⟨hf,hg,hu,hj,hq'⟩ h₃
 def Weights.free (w : Weights) (P : Phase) :=
-  decide (unit*unit ≤ w.X * P.payoutN 5750000 0)
+  decide (unit*unit ≤ w.X * P.payoutN 5550000 0)
 theorem Weights.free_sound (hp : 0 < P.C)
-    (h : w.free P = true) (ht : z.t = val 6000000)
+    (h : w.free P = true) (ht : z.t = val 5800000)
     (hb : z.Basic) (hf : z.family = .base)
     (hq : P.Plain z) : z.N ≤ w.charge p z := by
-  have ha : Active z (val 5750000) := by
+  have ha : Active z (val 5550000) := by
     unfold Active
     rw [ht]
     norm_num [val,unit,rat]
-  have hh : val (P.payoutN 5750000 0)*z.N ≤ z.Q := by
+  have hh : val (P.payoutN 5550000 0)*z.N ≤ z.Q := by
     apply le_trans _ (hq _ ha)
     apply mul_le_mul_of_nonneg_right _ hb.samples
     unfold Phase.payoutN Phase.payout

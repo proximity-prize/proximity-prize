@@ -535,7 +535,7 @@ theorem price_coeff (A : ι → ℕ) (hf : f ≠ 0) (hd : Fintype.card σ = n+1)
   have hd' : dim (⊥ : Ideal R) ≤ n+1 := by rw [dim_zero_ideal,hd]
   have hx := (NZ.bot hf).cut_dim hd'
   rw [bot_sup_eq] at hx
-  have he := (box_sharp E (D:=44012) (m:=7224) (by decide) (fun i => A i + 1) hf).symbol
+  have he := (box_sharp E (D:=88024) (m:=14448) (by decide) (fun i => A i + 1) hf).symbol
     (padded_ample E K A) (padded_good E K A) (envelope_good E f) hd'
   rw [he]
   exact pure_symbol _ (padded_good E K A) (padded_ample E K A) hx
@@ -548,7 +548,7 @@ theorem price_double (A : ι → ℕ) (hf : f ≠ 0) (hd : Fintype.card σ = n+1
         refine ⟨0,?_⟩
         intro i _
         have := (hB.pow i).2
-        have hh := (box_sharp E (D:=44012) (m:=7224) (by decide)
+        have hh := (box_sharp E (D:=88024) (m:=14448) (by decide)
           (fun i => A i + 1) hf).trim (envelope_good E f).1 i
         simpa using col_power (A:=(paddedBox E K A)^i) f hh 2)
     unfold price mixed
@@ -590,8 +590,8 @@ theorem box_rank_one (hd : 2*m ≤ D) (A : ι → ℕ) :
   rw [pow_one] at hp
   simpa only [one_mul] using hp
 def tariffPoly (A : ι → ℕ) (x y : ℕ) (z : ι → ℕ) (q : ℕ) : ℤ :=
-  (q*7224+1:ℤ)^2 * (q*36788+1) * (∏ i, ((q:ℤ)*((A i:ℤ)+1)+1)) -
-    ((q:ℤ)*7224+1-y)^2 * ((q:ℤ)*36788+1-2*x+y) * (∏ i, ((q:ℤ)*((A i:ℤ)+1)+1-2*z i))
+  (q*14448+1:ℤ)^2 * (q*73576+1) * (∏ i, ((q:ℤ)*((A i:ℤ)+1)+1)) -
+    ((q:ℤ)*14448+1-y)^2 * ((q:ℤ)*73576+1-2*x+y) * (∏ i, ((q:ℤ)*((A i:ℤ)+1)+1-2*z i))
 omit [Infinite K] in
 theorem tariff_formula (A : ι → ℕ) (hf : f ≠ 0) :
     ∃ k, ∀ q ≥ k, col (Ideal.span {f^2}) (paddedBox E K A ^ q) =
@@ -604,26 +604,26 @@ theorem tariff_formula (A : ι → ℕ) (hf : f ≠ 0) :
   have hs (i : ι) : 2*z i ≤ q*(A i+1) := by
     have hx : z i ≤ univ.sup z := Finset.le_sup (f:=z) (mem_univ i)
     rw [Nat.mul_succ];omega
-  have hd : 2*(q*7224-y) ≤ q*44012 - 2*x := by omega
-  have hw : q*14448-2*y = 2*(q*7224-y) := by omega
-  rw [paddedBox,box_power_eq E (m:=7224) (by decide)]
+  have hd : 2*(q*14448-y) ≤ q*88024 - 2*x := by omega
+  have hw : q*28896-2*y = 2*(q*14448-y) := by omega
+  rw [paddedBox,box_power_eq E (m:=14448) (by decide)]
   rw [shrink_col E (pow_ne_zero 2 hf) (by rw [wt_pow (jetF_add E) hf];change 2*x ≤ _;omega)
     (by rw [wt_pow (idxF_add E) hf];change 2*y ≤ _;omega)
     (fun i => by rw [wt_pow (seedF_add E i) hf];exact hs i)]
   rw [wt_pow (jetF_add E) hf,wt_pow (idxF_add E) hf,
     show (fun i => q*(A i+1)-wt (seedF E i) (f^2)) = (fun i => q*(A i+1)-2*z i) by
       funext i;rw [wt_pow (seedF_add E i) hf]]
-  change (finrank K (boxSpace E K (q*44012) (q*14448) (fun i => q*(A i+1))):ℤ) -
-    finrank K (boxSpace E K (q*44012-2*x) (q*14448-2*y) (fun i => q*(A i+1)-2*z i)) =
+  change (finrank K (boxSpace E K (q*88024) (q*28896) (fun i => q*(A i+1))):ℤ) -
+    finrank K (boxSpace E K (q*88024-2*x) (q*28896-2*y) (fun i => q*(A i+1)-2*z i)) =
     tariffPoly A x y z q
-  rw [hw,box_rank_one E hd,show q*14448=2*(q*7224) by omega,box_rank_one E (by omega),
-    show q*44012-q*7224 = q*36788 by rw [← Nat.mul_sub]]
-  have hv : q*7224-y ≤ q*44012-2*x := by omega
+  rw [hw,box_rank_one E hd,show q*28896=2*(q*14448) by omega,box_rank_one E (by omega),
+    show q*88024-q*14448 = q*73576 by rw [← Nat.mul_sub]]
+  have hv : q*14448-y ≤ q*88024-2*x := by omega
   have hs' : ∀ i, ((q*(A i+1)-2*z i+1:ℕ):ℤ) = (q:ℤ)*((A i:ℤ)+1)+1-2*z i := by
     intro i;rw [Nat.cast_add,Nat.cast_sub (hs i)];push_cast;ring
   unfold tariffPoly
-  simp only [Nat.cast_sub hv,Nat.cast_sub (show y ≤ q*7224 by omega),
-    Nat.cast_sub (show 2*x ≤ q*44012 by omega),Nat.cast_mul,Nat.cast_pow,Nat.cast_prod,
+  simp only [Nat.cast_sub hv,Nat.cast_sub (show y ≤ q*14448 by omega),
+    Nat.cast_sub (show 2*x ≤ q*88024 by omega),Nat.cast_mul,Nat.cast_pow,Nat.cast_prod,
     hs',Nat.cast_add,Nat.cast_one,Nat.cast_ofNat]
   ring
 end Atlas71.Multi

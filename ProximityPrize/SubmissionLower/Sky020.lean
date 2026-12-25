@@ -109,7 +109,7 @@ def Phase.Sleeping (P : Phase) (z : Entry) : Prop :=
 inductive LowCase : Family → ℕ → ℕ → Prop where
   | medium : LowCase .weak (246*unit) 0
   | front : LowCase .front (246*unit) 0
-  | cheap : LowCase .base 320000000 0
+  | cheap : LowCase .base 340913993 0
   | first : LowCase .back (2*unit) 270000000
   | second : LowCase .back 1650000000 1190000000
   | third : LowCase .back (124*unit) (35*unit)
@@ -126,7 +126,7 @@ inductive Linked (P : Phase) (z : Entry) : Prop where
       (hb : ∀ x ≥ z.G, Price z (P.lowRate x) (val ρ) (val top))
       (hq : ∀ x ≥ z.G, P.Projected z (fun _ => lowDegree x))
 inductive Local (P : Phase) (D : Catalog) (z : Entry) : Prop where
-  | free (ht : z.t = val 6000000) (hf : z.family = .base) (hq : P.Plain z)
+  | free (ht : z.t = val 5800000) (hf : z.family = .base) (hq : P.Plain z)
   | small (hc : Small P z) (hq : P.Plain z)
   | axis (hc : Charged P z) (ha : D.Contains P z)
   | linked (hc : Charged P z) (hg : val 15000000 ≤ z.G) (hl : Linked P z)
@@ -256,11 +256,11 @@ theorem sheet_count (C : Ideal R) (hd : dim C ≤ 2) (N : ℚ) :
 theorem surfaceLoss_nn (hd : dim C ≤ 2) : 0 ≤ surfaceLoss C :=
   add_nonneg (surfaceN_nn hd) (mul_nonneg (by norm_num) (surfaceJ_nn hd))
 theorem p_eq : (p7000:ℚ) = Census.p := by norm_num [p7000,Census.p]
-theorem price_ceiling (hL : P.L ≤ 72752) (hd : D ≤ 3252) :
+theorem price_ceiling (hL : P.L ≤ 72769) (hd : D ≤ 3252) :
     D ≤ 800000*reciprocal (P.L*D) := by
-  have hl : (P.L:ℚ) ≤ 72752 := by exact_mod_cast hL
+  have hl : (P.L:ℚ) ≤ 72769 := by exact_mod_cast hL
   have hx := mul_le_mul_of_nonneg_left hd (Nat.cast_nonneg P.L)
-  have hr := reciprocal_anti (v:=72752*3252) (by linarith only [hl,hx] : P.L*D ≤ _)
+  have hr := reciprocal_anti (v:=72769*3252) (by linarith only [hl,hx] : P.L*D ≤ _)
   apply hd.trans
   apply le_trans _ (mul_le_mul_of_nonneg_left hr (by norm_num : (0:ℚ) ≤ 800000))
   norm_num [reciprocal]
@@ -272,7 +272,7 @@ theorem sheet_after {M : ℚ} (hd : dim C ≤ 2) (hx : 0 ≤ x) (hM : 0 ≤ M)
   rw [mul_max_of_nonneg _ _ hx,mul_zero,max_mul_of_nonneg _ _ scale_pos.le,zero_mul,
     ← mul_div_assoc,div_mul_cancel₀ _ scale_pos.ne']
   exact max_le hM (by linarith only [h])
-theorem sheet_span (hd : dim C ≤ 2) (hL : P.L ≤ 72752) (hD : 0 ≤ D) (hu : D ≤ 3252)
+theorem sheet_span (hd : dim C ≤ 2) (hL : P.L ≤ 72769) (hD : 0 ≤ D) (hu : D ≤ 3252)
     (h : reciprocal (P.L*D)*N ≤ D*(p7000*surfaceH C+surfaceJ C)+reciprocal (P.L*D)*surfaceN C) :
     (surfaceSheet C hd N).Span P D := by
   apply sheet_after hd (reciprocal_nn _) (mul_nonneg (mul_nonneg hD p_pos.le) (surfaceH_nn hd))
@@ -283,7 +283,7 @@ variable {E₀ : Type} [Field E₀] [Algebra Ω E₀] [Algebra (Generic 2) E₀]
 variable [IsScalarTower Ω (Generic 2) E₀] {f₀ : R →ₐ[Ω] E₀}
 theorem Fibre2.samples (hf₀ : Fibre2 C f₀) (hC : C.IsPrime) (hd : dim C = 2)
     (hi : seedIdeal C = ⊥) (hz : span (Generic 2) (f₀ '' (frame d w : Set R)) = ⊤)
-    (h₁ : 1 ≤ d) (hD : (d:ℚ) ≤ D) (hw : 44012*(w:ℚ) ≤ 14448*D)
+    (h₁ : 1 ≤ d) (hD : (d:ℚ) ≤ D) (hw : 88024*(w:ℚ) ≤ 28896*D)
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t) :
     reciprocal (P.L*(101/100*D))*Γ.card ≤ (101/100*D)*(p7000*surfaceH C+surfaceJ C)+
@@ -312,11 +312,11 @@ open scoped Polynomial.Bivariate
 variable (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k E] [FiniteDimensional k E]
 structure Receipt (α β : E) (n' H N : ℚ) : Prop where
   generate : Algebra.adjoin k ({α,β} : Set E) = ⊤
-  small : finrank k E ≤ 1000 → N ≤ 10272*H
+  small : finrank k E ≤ 1000 → N ≤ 10273*H
   value : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → horizontal F = 0 →
-    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 10272*H
+    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 10273*H
   span : let A := breadth 9 (finrank k E) 1000
-    support k α β A 1000 = ⊤ → N ≤ 10272/1000*(A*n'+1000*H)
+    support k α β A 1000 = ⊤ → N ≤ 10273/1000*(A*n'+1000*H)
   seed : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → F.natDegree = 0 →
     N ≤ p*horizontal F+n' ∨ n' = p*finrank k E
   relation : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 →
@@ -695,7 +695,7 @@ theorem Slope.large_fee (h : Slope θ) (hxy : y ≤ x) (hy : 1 ≤ y)
   · have h₁ := h.fee_mono hb hy
     unfold fee at *
     linarith only [h₁,h.lo]
-theorem Slope.actual : Slope (14448/44012) := by constructor <;> norm_num
+theorem Slope.actual : Slope (28896/88024) := by constructor <;> norm_num
 end Iris71.Plane
 end
 
@@ -1057,7 +1057,7 @@ theorem away_cost (hg : 1 ≤ g) (hu : awayDegree g ≤ 3252) (hh : g/2 ≤ h)
   linarith only [mul_le_mul_of_nonneg_left hc hx,
     mul_le_mul_of_nonneg_right (away_slope hg hu hx hd) hH,mul_le_mul_of_nonneg_right h₂ hn]
 theorem away_scalar (hg : 1 ≤ g) (hu : awayDegree g ≤ 3252)
-    (hL : P.L ≤ 72752) (hH : 0 ≤ H) (hn : 0 ≤ N)
+    (hL : P.L ≤ 72769) (hH : 0 ≤ H) (hn : 0 ≤ N)
     (hx : 0 ≤ x) (hd : x*awayDegree g ≤ reciprocal (P.L*awayDegree g))
     (hc : reciprocal (P.L*awayDegree g)*N ≤ awayDegree g*H) :
     x*N ≤ awayRate x*H := by

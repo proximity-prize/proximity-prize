@@ -7,11 +7,11 @@ def Exclude (lower upper : ℕ) : Prop :=
   ∀ {r : I → K} {g : Decoders} {t : Finset K} {B V : Polynomial K}
     {F : Decoders} {a : ℕ} {w : K},
     Chord r g t B V F a w →
-    245350000000000000 = t.card →
-    (∀ z ∈ t, 178431 ≤ (marks r (g z)).card) →
+    242500000000000000 = t.card →
+    (∀ z ∈ t, 178421 ≤ (marks r (g z)).card) →
     a + lower ≤ B.natDegree →
     B.natDegree ≤ a + upper → False
-def Low : Prop := Exclude 1 925
-def High : Prop := Exclude 926 5304
+def Low : Prop := Exclude 1 934
+def High : Prop := Exclude 935 5309
 end GoalPacket7101
 end GateDefinitions

@@ -54,8 +54,8 @@ open MvPolynomial
 
 def price (r : Rate) (m : ℕ) := ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^m
 
-theorem price_ge (hr : r.Valid b.d) (m : ℕ) : 100000/2*(64000/2:ℚ)^m ≤ price r m := by
-  have hc : (100000:ℚ) ≤ r.c := by exact_mod_cast hr.bounds.2.2.2.1
+theorem price_ge (hr : r.Valid b.d) (m : ℕ) : 95000/2*(64000/2:ℚ)^m ≤ price r m := by
+  have hc : (95000:ℚ) ≤ r.c := by exact_mod_cast hr.bounds.2.2.2.1
   have hg : (64000:ℚ) ≤ r.graph := by exact_mod_cast hr.bounds.2.2.2.2.2.2.1
   exact mul_le_mul (by linarith) (pow_le_pow_left₀ (by norm_num) (by linarith) _)
     (by positivity) (by positivity)
@@ -168,8 +168,8 @@ section
 namespace Aster71.Graph
 
 theorem price_max {d : ℕ} {r : Rate} (hr : r.Valid d) :
-    ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^2 ≤ 560000000000000/8 := by
-  have hh : (r.c+1:ℚ)*r.graph*r.graph ≤ 560000000000000 := by
+    ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^2 ≤ 560660000000000/8 := by
+  have hh : (r.c+1:ℚ)*r.graph*r.graph ≤ 560660000000000 := by
     exact_mod_cast hr.charges.2.2.2.1
   linarith only [hh]
 
@@ -246,9 +246,9 @@ theorem volume [CharP E 2130706433] :
   have h' : b.d ≤ r.x := hd.trans (le_trans (by decide) hx)
   have hfee : Tariff B₀ s v₀ ((G.motion d).check d b ι (ν Polynomial.X) n r.x) (r.wt b.d) :=
     ⟨h.first.check _ _ _ _ h' h.length,h.second.check _ _ _ _ h' h.length⟩
-  have hw : 18639 < r.x := by omega
+  have hw : 18654 < r.x := by omega
   have hc := h.rate.charges.2.1
-  generalize hδ : (18639:ℕ) = δ₁ at hw hc
+  generalize hδ : (18654:ℕ) = δ₁ at hw hc
   have hcheck := h.jet.check h.regular rfl b hδ hw.le h.length
   have hs : price r 1 * ((r.wt b.d:ℚ)/2) ≤ ↑(r.x-δ₁:ℕ)*price r 2 := by
     have h₀ : price r 2 = price r 1 * ((r.graph:ℚ)/2) := by unfold price;ring
@@ -262,7 +262,7 @@ theorem volume [CharP E 2130706433] :
     (fun z hz => Ideal.mem_sup_right (hcheck _ hz)) (by omega) hs
 
 theorem count [CharP E 2130706433] :
-    (T.card:ℚ) ≤ 560000000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
+    (T.card:ℚ) ≤ 560660000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
   apply le_trans (cap_points (d:=3) (by simp) h.sites h.volume)
   rw [show Nat.factorial 3 = 6 by decide,Nat.cast_ofNat]
   exact mul_le_mul_of_nonneg_right

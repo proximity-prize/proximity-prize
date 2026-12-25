@@ -33,7 +33,7 @@ theorem piece_tall (ho : Output B V F g f w t) (h : Input r g t B V F a w)
     (hw : 0 < degreeOf 3 H) (huH : jetDegree H ≤ 4)
     (ha : degreeOf 2 H ≤ 30000) (hs : seedDegree H ≤ E)
     (hc : Counts g Γ H) (hl : Tall h E) :
-    Γ.card ≤ 299972*E := by
+    Γ.card ≤ 319972*E := by
   by_cases hb : degreeOf 0 (slope P) ≤ 2
   · refine quartic_piece ho h hΓ hg hp hi hu hv hb he hE (by decide) ?_
     intro _ _ _ _ _ _ _ _ _ _ _ _ hn
@@ -65,7 +65,7 @@ theorem grid_tall (ho : Output B V F g f w t) (h : Input r g t B V F a w)
     (hw : 0 < degreeOf 3 H) (huH : jetDegree H ≤ 4)
     (ha : degreeOf 2 H ≤ 30000) (hs : seedDegree H ≤ E)
     (hc : Counts g Γ H) (hl : Tall h E) :
-    Γ.card ≤ (299972+28)*E := by
+    Γ.card ≤ (319972+28)*E := by
   rw [Nat.add_mul]
   by_cases hz : degreeOf 1 P = 0
   · have hm : degreeOf 3 P ≤ E := by omega
@@ -123,7 +123,7 @@ theorem tall_bound (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hx : jetDegree H ≤ 4) (hv : degreeOf 1 H = 1)
     (hw : 0 < degreeOf 3 H) (ha : degreeOf 2 H ≤ 30000)
     (he : seedDegree H + 9 ≤ E) (hc : Counts g Γ H) (hl : Axis.Shared.Tall h E) :
-    Γ.card ≤ 300000*E := by
+    Γ.card ≤ 320000*E := by
   obtain ⟨f,hf⟩ := output_exists h
   have ht := bank_transfer h hf
   have hs : degreeOf 0 (pderiv 1 H) ≤ 3 := by
@@ -146,7 +146,7 @@ theorem Input.quartic_of_tall (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hw : 0 < degreeOf 3 H) (ha : degreeOf 2 H ≤ 30000) (hb : degreeOf 3 H ≤ b)
     (hc : Counts g Γ H)
     (hl : Pressure.Axis.Shared.Tall h (p*b+30100)) :
-    Γ.card ≤ 300000*(p*b+30100) := by
+    Γ.card ≤ 320000*(p*b+30100) := by
   exact Pressure.tall_bound h hΓ (by unfold Soft.Twist.p; omega) hn hx hv hw ha
     (by unfold seedDegree Soft.Twist.p; omega) hc hl
 end Quartz71

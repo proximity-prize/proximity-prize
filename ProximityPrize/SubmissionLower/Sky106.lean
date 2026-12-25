@@ -84,9 +84,9 @@ theorem scale_pos : 0 < (scale12:ℚ) := by norm_num [scale12]
 theorem capL_pos (hi : ℕ) : 0 < rat scale12 (capL hi) :=
   div_pos (by unfold capL; positivity) scale_pos
 theorem capL_bound (hh : h ≤ hi) :
-    (36353+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
+    (36373+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
   have hp : 0 < 129*p7000 := by decide
-  have hn : (36353+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
+  have hn : (36373+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
     (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.add_le_add_left hh _))).trans
       (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
@@ -96,10 +96,10 @@ theorem capL_bound (hh : h ≤ hi) :
   field_simp
   norm_num [p7000]
   linarith only [ht]
-theorem capE_bound (hl : 926 ≤ lo) (hm : lo ≤ h) :
-    (47362+h:ℚ) ≤ rat scale12 (capE lo) * (3*h) := by
+theorem capE_bound (hl : 935 ≤ lo) (hm : lo ≤ h) :
+    (47352+h:ℚ) ≤ rat scale12 (capE lo) * (3*h) := by
   have hp : 0 < 3*lo := by omega
-  have hn : (47362+lo)*scale12 ≤ (3*lo)*capE lo := (Nat.lt_mul_div_succ _ hp).le
+  have hn : (47352+lo)*scale12 ≤ (3*lo)*capE lo := (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
   push_cast at ht
   have hs := scale_pos
@@ -231,7 +231,7 @@ theorem coherent (h : u.pre r lo hi = true) : Coherent u r lo hi := by
   intro a b h h₁ h₂ h₃
   have fit := Cue.as_fit hd hc h₁ h₂ h₃
   obtain ⟨_,ha',_,hb'⟩ := h₁
-  have hU : u.A ≤ r.y*u.A+14444+(2*r.y-1)*7222 :=
+  have hU : u.A ≤ r.y*u.A+28892+(2*r.y-1)*14446 :=
     (Nat.le_mul_of_pos_left _ hy).trans (by omega)
   refine ⟨fit,(Nat.mul_le_mul_left a hU).trans_lt fit.first,
     (Nat.mul_le_mul_left _ ha').trans_lt hs,?_⟩

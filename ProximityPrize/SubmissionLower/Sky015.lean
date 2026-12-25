@@ -851,15 +851,15 @@ theorem Data.jet {keep : Keep} {s : Cap4} (c : Data J g y (point4 keep G) Γ)
     {v : Ω} (hv : seed E = src E v) (hn : finrank (FieldOf Ω) E < p7000)
     (h0 : Transcendental BaseField (y 0))
     (hk : Admissible keep s) (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178431 (131071 + (B.natDegree-a)) s < 129*p7000)
+    (heps : 1000 * lamMode1 178421 (131071 + (B.natDegree-a)) s < 129*p7000)
     (hy : ∀ i, y i = 0 ∨ Finsupp.single i 1 ∈ Quartz71.Census.Slice s)
     (hW : Good W) (hw : ∀ m ∈ Quartz71.Census.Slice s, value y m ∈ W.map g.toLinearMap)
     (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Quartz71.Census.Slice s)) :
-    (10000 : ℚ) * Γ.card ≤ (Kcost1 178431 (131071 + (B.natDegree-a)) s : ℚ) * mixed J [W] := by
+    (10000 : ℚ) * Γ.card ≤ (Kcost1 178421 (131071 + (B.natDegree-a)) s : ℚ) * mixed J [W] := by
   rcases c.alternative hv hn h0 (zero_mem_Support4Cap3 ..) (Support4Cap3_finite ..) hy hW hw hspan
     with hl|hr
-  · have hmin : (89000:ℚ) ≤ Kcost1 178431 (131071 + (B.natDegree-a)) s := by
-      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178431 (131071 + (B.natDegree-a)) s)
+  · have hmin : (89000:ℚ) ≤ Kcost1 178421 (131071 + (B.natDegree-a)) s := by
+      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178421 (131071 + (B.natDegree-a)) s)
     have hh := mixed_nonneg (l:=[W]) (I:=J) (by simpa [ProperList] using hW) c.small
     linarith only [hl,hh,mul_le_mul_of_nonneg_right hmin hh]
   · have he := h.spanning hΓ keep hk hch hp heps hr.core hr.spans c.evaluation
@@ -935,7 +935,7 @@ theorem Data.rectangle {U T : Submodule Ω (MvPolynomial σ Ω)} {b : ℕ}
     (h0 : Transcendental BaseField (y 0)) (h1 : Transcendental BaseField (y 1)) (h2 : y 2 = 0)
     (hU : Good U) (hu : y 0 ∈ U.map g.toLinearMap) (hT : Good T) (ht : y 1 ∈ T.map g.toLinearMap)
     (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Rectangle 1000 b)) :
-    (10000 : ℚ)*Γ.card ≤ 102720 * (1000*mixed J [U] + b*mixed J [T]) := by
+    (10000 : ℚ)*Γ.card ≤ 102730 * (1000*mixed J [U] + b*mixed J [T]) := by
   obtain ⟨M,hm,he,hw⟩ := rectangle_system 1000 b c.small hU hu hT ht
   have hy (i : Fin 3) : y i = 0 ∨ Finsupp.single i 1 ∈ Rectangle 1000 b := by
     fin_cases i
@@ -1002,14 +1002,14 @@ theorem conjugate_mem (f : R →ₐ[Ω] E) (w : K) : conjugate f w ∈ T.map f.t
     exact congrArg (_ + ·) (f.commutes _)
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Fibre.jet_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet G w t h) (hl : 926 ≤ h) (hh : h ≤ 5304) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet G w t h) (hl : 935 ≤ h) (hh : h ≤ 5309) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178431 (131071 + h) s < 129*p7000)
+    (heps : 1000 * lamMode1 178421 (131071 + h) s < 129*p7000)
     {W : System} (hW : Good W)
     (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
     (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick s)) q ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178431 (131071 + h) s : ℚ)*mixed J [W] := by
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178421 (131071 + h) s : ℚ)*mixed J [W] := by
   obtain ⟨r,B,V,F,a,hI,he⟩ := p.input hl hh
   rw [← he] at heps ⊢
   rw [hf.degree] at hn
@@ -1021,11 +1021,11 @@ theorem Fibre.jet_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 
     (pick_ok s) hch hp heps (pick_coords f hch hp) hW hw hspan
 theorem Fibre.rectangle_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (ht : Nonconstant J 4) (hz : On G w J Γ) (p : Packet G w t h)
-    (hl : 926 ≤ h) (hh : h ≤ 5304) (hΓ : Γ ⊆ t)
+    (hl : 935 ≤ h) (hh : h ≤ 5309) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {b : ℕ} (hb : 1 ≤ b)
     (hspan : ∀ q, aeval (R:=Generic 1) (pair f w) q ∈
       space (Generic 1) (pair f w) (Rectangle 1000 b)) :
-    (10000 : ℚ)*Γ.card ≤ 102720 * (1000*mixed J [U] + b*lineR J) := by
+    (10000 : ℚ)*Γ.card ≤ 102730 * (1000*mixed J [U] + b*lineR J) := by
   obtain ⟨r,B,V,F,a,hI,_⟩ := p.input hl hh
   rw [hf.degree] at hn
   apply with_seed E (trans (label w))

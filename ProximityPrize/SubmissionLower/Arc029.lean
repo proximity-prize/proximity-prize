@@ -956,7 +956,7 @@ theorem sum_rest (f : Family) (y : K → Coord → E) (D : MvPolynomial Coord (P
 structure Reserve (f : Family) (y : K → Coord → E)
     (R D : MvPolynomial Coord (Polynomial k)) (W : Trial) : Prop where
   divides : D ∣ R
-  prior : Prior (toE D) f.labels y 47964 20673 W.r W.t W.z
+  prior : Prior (toE D) f.labels y 145656 63000 W.r W.t W.z
 
 structure Excess (f : Family) (y : K → Coord → E)
     (R D H : MvPolynomial Coord (Polynomial k)) (W : Trial) : Prop extends Atom R H where
@@ -964,7 +964,7 @@ structure Excess (f : Family) (y : K → Coord → E)
   large : W.price (index H) < (sites f y D H).card
 
 theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : 201 + W.price (85-index D) < (rest f y D).card) :
+    (hl : 206 + W.price (88-index D) < (rest f y D).card) :
     ∃ H, Excess f y R D H W := by
   obtain ⟨F,rfl⟩ := hd
   have hn := h.ne
@@ -978,7 +978,7 @@ theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
   have hb := (degree_factor hn (dvd_mul_left F D)).trans h.degree
   have hi := h.order
   rw [index_mul (left_ne_zero_of_mul hn) ht] at hi
-  have hu := W.price_mono (show index F ≤ 85-index D by omega)
+  have hu := W.price_mono (show index F ≤ 88-index D by omega)
   by_contra! hh
   have ht' : ∀ H,Atom F H → (locus y (rest f y D) H).card ≤ W.price (index H) := by
     intro H hH
@@ -1019,7 +1019,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   [CharP E 2130706433] [Infinite E]
 
 def Offset (b u n z : ℕ) :=
-  slice b u 47964 20673 < ((z:ℚ)+1)*((n:ℚ)-discard b u)
+  slice b u 145656 63000 < ((z:ℚ)+1)*((n:ℚ)-discard b u)
 
 structure Rich (f : Family) (y : K → Coord → E) (R H : MvPolynomial Coord (Polynomial k))
     (n : ℕ) : Prop extends Atom R H where
@@ -1065,7 +1065,7 @@ variable (h : Rich f y R H n)
 include h
 
 theorem prior (g : Setup f y) {z : ℕ} (ho : Offset H.totalDegree (index H) n z) :
-    Prior (toE H) f.labels y 47964 20673 H.totalDegree (index H) z := by
+    Prior (toE H) f.labels y 145656 63000 H.totalDegree (index H) z := by
   apply h.full.prior g
   exact lt_of_lt_of_le ho (mul_le_mul_of_nonneg_left
     (sub_le_sub (Nat.cast_le.mpr h.large.le) le_rfl) (by positivity))
@@ -1103,11 +1103,11 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 245350000000000000
+def target : ℕ := 242500000000000000
 def millionBillion (n : ℕ) := n*1000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : (hits f y D).card + 201 + W.price (85-index D) < target) :
+    (hl : (hits f y D).card + 206 + W.price (88-index D) < target) :
     ∃ H, Excess f y R D H W := by
   apply h.search g hd
   have he := sum_rest f y D
@@ -1137,7 +1137,7 @@ theorem Seed.retry_two {V : Trial}
     (hr : Seed f y R) (g : Setup f y)
     (h : Excess f y R D H W) (hD : Rich f y R D n)
     (hl : (hits f y D).card ≤ i) (hh : (hits f y H).card ≤ j)
-    (he : i+j+201+V.price (85-index D-index H) < target) :
+    (he : i+j+206+V.price (88-index D-index H) < target) :
     ∃ G,Excess f y R (D*H) G V := by
   apply hr.retry g h.joint
   rw [hits,locus_mul,index_mul hD.prime.ne_zero h.prime.ne_zero,←Nat.sub_sub]
@@ -1179,9 +1179,9 @@ structure GraphStop (b u n : ℕ) (both : Bool) : Prop where
   low : 3 ≤ u
   high : u ≤ 5
   degree : b ≤ 18
-  main : 560000000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+  main : 560660000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
   mixed : both = true → u=5 →
-     560000000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+     560660000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
 
 def mixedLead (L : Type) [Field L] [Algebra (Polynomial k) L]
     (H : MvPolynomial Coord (Polynomial k)) :=
@@ -1196,7 +1196,7 @@ theorem graph {both : Bool} (g : Concrete k f y) (hr : Seed f y R)
     (hb : mixedLead E H → both = true) : (hits f y H).card ≤ n := by
   let u := index H
   let b := H.totalDegree
-  let A := ((n:ℚ)-discard b u)/560000000000000
+  let A := ((n:ℚ)-discard b u)/560660000000000
   have hu : 3 ≤ u := hx.low
   have hu' : u ≤ 5 := hx.high
   have h₀ : b ≤ 18 := hx.degree
@@ -1250,10 +1250,10 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def primary : Trial := ⟨288,0,0,0,[40,36,34,32,29,26,22,16,9]⟩
+def primary : Trial := ⟨224,0,0,0,[34,31,29,27,24,20,14,7]⟩
 
 def possible (W : Trial) (b u : ℕ) :=
-  3 ≤ u ∧ u ≤ 85 ∧ u ≤ 3*b ∧ b ≤ W.limit u
+  3 ≤ u ∧ u ≤ 88 ∧ u ≤ 3*b ∧ b ≤ W.limit u
 
 theorem Rich.possible (h : Rich f y R H n) (hr : Seed f y R)
     (hw : H.totalDegree ≤ W.limit (index H)) :
@@ -1276,7 +1276,7 @@ theorem Seed.initial (hr : Seed f y R) (g : Setup f y) :
     locus_unit isUnit_one _ _
   rw [he,card_empty]
   exact lt_of_le_of_lt (Nat.add_le_add_left
-    (primary.price_mono (Nat.sub_le 85 _)) _) (by decide)
+    (primary.price_mono (Nat.sub_le 88 _)) _) (by decide)
 
 theorem Seed.select (hr : Seed f y R) (g : Concrete k f y) (hp : primary.Checked) :
     ∃ H,Leader f y R H := by
@@ -1326,14 +1326,14 @@ structure Pair (W V : Trial) (b u n e v : ℕ) : Prop where
   order : V.t ≤ u+v
   first : Offset b u (primary.price u) V.z
   second : Offset e v (W.price v) V.z
-  fee : ∃ m : ℕ,n+m+201+V.price (85-u-v) < target ∧
+  fee : ∃ m : ℕ,n+m+206+V.price (88-u-v) < target ∧
     (GraphStop e v m true ∨ u ≤ 4 ∧ 5 ≤ v ∧ primary.price v ≤ m)
 
 structure Cascade (W V : Trial) (b u n : ℕ) : Prop where
   degree : W.r ≤ b
   order : W.t ≤ u
   initial : Offset b u (primary.price u) W.z
-  need : n+201+W.price (85-u) < target
+  need : n+206+W.price (88-u) < target
   candidates : ∀ e v,possible W e v → GraphStop e v (W.price v) true ∨ Pair W V b u n e v
   last : ∀ e v,possible V e v → GraphStop e v (V.price v) true
 
@@ -1345,7 +1345,7 @@ theorem second_fee (g : Concrete k f y)
     (hg : Rich f y R G (W.price (index G)))
     (hp : Pair W V H.totalDegree (index H) n G.totalDegree (index G)) :
     ∃ m : ℕ,(hits f y G).card ≤ m ∧
-      n+m+201+V.price (85-index H-index G) < target := by
+      n+m+206+V.price (88-index H-index G) < target := by
   obtain ⟨m,hm,hg'⟩ := hp.fee
   refine ⟨m,?_,hm⟩
   rcases hg' with he|⟨hu,hv,he⟩
@@ -1357,7 +1357,7 @@ theorem accumulate (g : Concrete k f y) (hw : W.Checked) (hv : V.Checked)
   refine ⟨h.toAtom,h.full,lt_of_not_ge fun hn => ?_⟩
   have hd := h.toRich.reserve g.toSetup hc.degree hc.order hc.initial
   obtain ⟨G,hG⟩ := hr.retry g.toSetup h.divides
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 201) _) hc.need)
+    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 206) _) hc.need)
   obtain ⟨hg,hg'⟩ := hG.focus g hr hw hd
   rcases hc.candidates _ _ (hg.possible hr hg') with he|hp
   · exact hg.reject g hr he
@@ -1391,7 +1391,7 @@ def mv (b u s a w : ℕ) :=
   let v := vRate u
   v*(20*v*(6*u*a+6*w*b)+12*u*w*s-220*u*w*v)
 
-def fee (b u a w : ℕ) := 116800^2*mv b u (originRate b u) a w
+def fee (b u a w : ℕ) := 116830^2*mv b u (originRate b u) a w
 
 theorem hv_eq (hs : 33*vRate u ≤ s) (b : ℕ) : (hv b u s:ℚ) = costH b u s := by
   have he : 220*u*vRate u ≤ 120*b*vRate u+18*u*s := by
@@ -1422,7 +1422,7 @@ theorem fee_eq (b u a w : ℕ) : (fee b u a w:ℚ) = 720*slice b u a w := by
 
 def Below (b u a w n : ℕ) := fee b u a w < 720*n
 def Ahead (b u n z : ℕ) :=
-  fee b u 47964 20673 + (z+1)*fee b u b u < (z+1)*720*n
+  fee b u 145656 63000 + (z+1)*fee b u b u < (z+1)*720*n
 
 instance : Decidable (Below b u a w n) := by unfold Below;infer_instance
 instance : Decidable (Ahead b u n z) := by unfold Ahead;infer_instance
@@ -1433,7 +1433,7 @@ theorem Below.sound (h : Below b u a w n) : slice b u a w < n := by
   linarith only [he]
 
 theorem Ahead.sound (h : Ahead b u n z) : Offset b u n z := by
-  have he : (fee b u 47964 20673:ℚ)+((z:ℚ)+1)*fee b u b u < ((z:ℚ)+1)*720*n := by
+  have he : (fee b u 145656 63000:ℚ)+((z:ℚ)+1)*fee b u b u < ((z:ℚ)+1)*720*n := by
     unfold Ahead at h
     exact_mod_cast h
   rw [fee_eq,fee_eq] at he
@@ -1459,11 +1459,11 @@ def graphI (b u n : ℕ) (both : Bool) :=
   let s := graphSpeed b u
   let v := u-2
   3 ≤ u ∧ u ≤ 5 ∧ b ≤ 18 ∧
-  560000000000000*180*(6*s*v^2)+fee b u b u ≤
-    720*n + 560000000000000*180*(3*v^3) ∧
+  560660000000000*180*(6*s*v^2)+fee b u b u ≤
+    720*n + 560660000000000*180*(3*v^3) ∧
   (both = true → u = 5 →
-    560000000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
-      720*n + 560000000000000*180*((2*v-1)*(3*v^2)))
+    560660000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
+      720*n + 560660000000000*180*((2*v-1)*(3*v^2)))
 
 instance {both : Bool} : Decidable (graphI b u n both) := by
   unfold graphI
@@ -1471,9 +1471,9 @@ instance {both : Bool} : Decidable (graphI b u n both) := by
   infer_instance
 
 theorem graph_cleared {p q : ℕ}
-    (h : 560000000000000*180*p+fee b u b u ≤ 720*n+560000000000000*180*q) :
-    560000000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
-  have he : (560000000000000:ℚ)*180*p+fee b u b u ≤ 720*n+560000000000000*180*q := by
+    (h : 560660000000000*180*p+fee b u b u ≤ 720*n+560660000000000*180*q) :
+    560660000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
+  have he : (560660000000000:ℚ)*180*p+fee b u b u ≤ 720*n+560660000000000*180*q := by
     exact_mod_cast h
   rw [fee_eq] at he
   unfold Layers.discard
@@ -1494,13 +1494,13 @@ theorem graph_sound {both : Bool} (h : graphI b u n both) :
   linarith only [ht]
 
 def projectedI (b u s v n : ℕ) :=
-  116800^2*(2*b*v^2+4*u*v*s) < 4*n + 116800^2*(3*u*v^2)
+  116830^2*(2*b*v^2+4*u*v*s) < 4*n + 116830^2*(3*u*v^2)
 
 instance : Decidable (projectedI b u s v n) := by unfold projectedI;infer_instance
 
 theorem projected_sound (h : projectedI b u s v n) : projectedCost b u s v < n := by
-  have ht : (116800:ℚ)^2*(2*b*(v:ℚ)^2+4*u*v*s) <
-      4*n+116800^2*(3*u*(v:ℚ)^2) := by
+  have ht : (116830:ℚ)^2*(2*b*(v:ℚ)^2+4*u*v*s) <
+      4*n+116830^2*(3*u*(v:ℚ)^2) := by
     unfold projectedI at h
     exact_mod_cast h
   unfold projectedCost

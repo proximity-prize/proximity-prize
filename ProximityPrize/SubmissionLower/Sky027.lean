@@ -346,7 +346,7 @@ theorem graph_incl (hd : dim Z₀ = 3) (ha : Good A) :
     (mixed_mono ((proper1 S_good).cons ha) hd.le axisU_good (frame_good ..) hu)
     (Nat.cast_nonneg _)) (mixed_mono ((proper1 T_good).cons ha) hd.le axisU_good (frame_good ..) hu)
 theorem graph_jet (hd : dim Z₀ = 3) (ha : Good A) :
-    graphArea Z₀ «Y» A = 29564*graphArea Z₀ U A+7224*graphArea Z₀ B₂ A := by
+    graphArea Z₀ «Y» A = 59128*graphArea Z₀ U A+14448*graphArea Z₀ B₂ A := by
   unfold graphArea
   rw [jet_mixed ((proper1 S_good).cons ha) hd.le,jet_mixed ((proper1 T_good).cons ha) hd.le]
   ring
@@ -366,7 +366,7 @@ theorem graph_price (hd : dim Z₀ = 3) :
   have hh := graph_jet hd jet_good
   rw [graph_swap hd axisU_good jet_good,graph_swap hd (frame_good 2 2) jet_good,
     graph_jet hd axisU_good,graph_jet hd (frame_good 2 2),graph_swap hd axisU_good (frame_good 2 2)] at hh
-  have he : graphArea Z₀ «Y» «Y» / 44012^2 = p7000*degreeI Z₀+degreeJ Z₀ := by
+  have he : graphArea Z₀ «Y» «Y» / 88024^2 = p7000*degreeI Z₀+degreeJ Z₀ := by
     unfold graphArea degreeI degreeJ;ring
   rw [← he,hh]
   unfold Link.jet Link.c Plane.a θ indexS indexX

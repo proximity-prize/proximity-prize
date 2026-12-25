@@ -101,13 +101,13 @@ local notation "bX" => algebraMap (Polynomial L) BaseField
 local notation "x₀" => (2:BaseField)⁻¹
 open Iris71.Certificate.Data
 theorem static_choice (p : Geo.Packet g s t h)
-    (hw : (h ≤ 1239 ∧ a = 75210) ∨ (h ≤ 5304 ∧ a = 83336)) :
+    (hw : (h ≤ 1403 ∧ a = 75578) ∨ (h ≤ 5309 ∧ a = 83388)) :
     ∃ D : Dew71.Family, D.g = g ∧ D.labels = t ∧ Dew71.Window D a := by
   obtain ⟨r,B,U,F,b,q,hm,hd,ht⟩ := p
-  let m := if a = 75210 then 18797 else 20829
-  have hl : 18797 ≤ m := by unfold m;split <;> decide
-  have hu : m ≤ 20829 := by unfold m;split <;> decide
-  have hf : ∀ {z}, z ∈ t → (g z).natDegree ≤ 94717+2*m := by
+  let m := if a = 75578 then 18889 else 20842
+  have hl : 18889 ≤ m := by unfold m;split <;> decide
+  have hu : m ≤ 20842 := by unfold m;split <;> decide
+  have hf : ∀ {z}, z ∈ t → (g z).natDegree ≤ 94697+2*m := by
     intro z hz
     refine (q.degree z hz).trans ?_
     unfold m
@@ -116,11 +116,11 @@ theorem static_choice (p : Geo.Packet g s t h)
     intro z hz
     exact (q.degree z hz).trans (by omega)
   refine ⟨⟨r,g,t,ht,hm,m,hl,hu,hf,q.inj,htight⟩,rfl,rfl,?_⟩
-  change (m = 18797 ∧ a = 75210) ∨ (m = 20829 ∧ a = 83336)
+  change (m = 18889 ∧ a = 75578) ∨ (m = 20842 ∧ a = 83388)
   unfold m
   split <;> omega
 theorem static_prices {Q : Iris71.Motion} (p : Geo.Packet g s t h) (hh : Tuning c h)
-    (hw : (h ≤ 1239 ∧ a = 75210) ∨ (h ≤ 5304 ∧ a = 83336))
+    (hw : (h ≤ 1403 ∧ a = 75578) ∨ (h ≤ 5309 ∧ a = 83388))
     (hl : Q.L = 11) (hq : 0 ≤ Q.A) (ha : trimRate a ≤ Q.A * Census.scale) :
     StaticPrices Q g s t := by
   obtain ⟨D,hD,rfl,hw'⟩ := static_choice p hw
@@ -134,15 +134,15 @@ theorem static_prices {Q : Iris71.Motion} (p : Geo.Packet g s t h) (hh : Tuning 
   exact hh'.trans (mul_le_mul_of_nonneg_right ha (pow_nonneg hn _))
 theorem static_first (p : Geo.Packet g s t h) (hh : Tuning Dual.first h) :
     StaticPrices cfg880G g s t := by
-  have hl : h ≤ 1239 := by
+  have hl : h ≤ 1403 := by
     have h₀ := hh.value
-    change 36353+h ≤ 37592 at h₀
+    change 36373+h ≤ 37776 at h₀
     omega
-  exact static_prices (a:=75210) p hh (.inl ⟨hl,rfl⟩) rfl
+  exact static_prices (a:=75578) p hh (.inl ⟨hl,rfl⟩) rfl
     (by norm_num [cfg880G]) (by norm_num [cfg880G,trimRate,V,Census.scale])
 theorem static_second (p : Geo.Packet g s t h) (hh : Tuning Dual.second h) :
     StaticPrices cfg1080G g s t :=
-  static_prices (a:=83336) p hh (.inr ⟨hh.high,rfl⟩) rfl
+  static_prices (a:=83388) p hh (.inr ⟨hh.high,rfl⟩) rfl
     (by norm_num [cfg1080G]) (by norm_num [cfg1080G,trimRate,V,Census.scale])
 end Iris71.Geo.Ruling
 end

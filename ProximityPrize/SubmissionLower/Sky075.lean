@@ -40,9 +40,9 @@ structure Fixed (h : Input r g t B V F a w) (E : ℕ) where
   max : ∀ i, q i ≤ 5
   exact_order : Exact (frame r B V F w) P q
   ordered : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4
-  high : 6200 < cnt q 4
+  high : 6077 < cnt q 4
   height_lower : cnt q 4 + B.natDegree ≤ ht P-4*d₀
-  range : 204995*1476+2052*min (ht P-4*d₀) 275225 <
+  range : 204811*1476+2052*min (ht P-4*d₀) 274475 <
     cnt q 3*1476+cnt q 4*1452+cnt q 5*1428
   moment : 2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(ht P-4*d₀)
   flow : 3*cnt q 3+cnt q 4+4*cnt q 5 ≤ 4*d₀+5*(ht P-4*d₀)
@@ -68,7 +68,7 @@ structure Fixed (h : Input r g t B V F a w) (E : ℕ) where
   reduction : Γ.card ≤ Δ.card + 501*E
   pairs : ∀ y ∈ Δ, Paired h D U y
   lower : 2130706434 ≤ E
-  size : 299972*E < Γ.card
+  size : 319972*E < Γ.card
 end Shared
 end Axis
 end Pressure
@@ -1132,7 +1132,7 @@ variable {H J : Law} {i : Fin 4} {d : Exp4} {x y u v s q D E : ℕ}
 theorem Input.pair (h : Input r g t B V F a w) (hΓ : Γ ⊆ t) (hir : Irreducible H)
     (hv : degreeOf 1 H = 1) (hw : degreeOf 1 J ≤ 1) (hnd : ¬ H ∣ J)
     (hx : jetDegree H ≤ x) (hy : jetDegree J ≤ y)
-    (hp : 1 ≤ x) (hq : 1 ≤ y) (hD : x + y - 1 ≤ D) (hlo : 2 ≤ D) (hhi : D ≤ 451)
+    (hp : 1 ≤ x) (hq : 1 ≤ y) (hD : x + y - 1 ≤ D) (hlo : 2 ≤ D) (hhi : D ≤ 450)
     (hm : degreeOf 2 H + degreeOf 2 J < p) (he : seedDegree H + seedDegree J ≤ E)
     (hH : Counts g Γ H) (hJ : Counts g Γ J) :
     10000 * Γ.card ≤ 10000 * D + 10000 * E + 89000 * (D-1) * E :=
@@ -1141,7 +1141,7 @@ theorem Input.pair (h : Input r g t B V F a w) (hΓ : Γ ⊆ t) (hir : Irreducib
     ((eliminate_height H J).trans he) hlo hhi (eliminate_counts hH hJ)
 theorem Input.critical (h : Input r g t B V F a w) (hΓ : Γ ⊆ t) (hir : Irreducible H)
     (hv : degreeOf 1 H = 1) (hp : 0 < degreeOf i H) (hq : degreeOf i H < p)
-    (hx : jetDegree H ≤ x) (hlo : 2 ≤ x) (hhi : x ≤ 226)
+    (hx : jetDegree H ≤ x) (hlo : 2 ≤ x) (hhi : x ≤ 225)
     (hm : 2 * degreeOf 2 H < p) (he : seedDegree H ≤ E)
     (hH : Counts g Γ H) (hJ : Counts g Γ (pderiv i H)) :
     10000 * Γ.card ≤ 10000 * (2*x-1) + 10000 * (2*E) + 89000 * (2*x-2) * (2*E) := by
@@ -1167,7 +1167,7 @@ theorem Input.critical_small (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   omega
 theorem Input.critical_slope (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hv : degreeOf 1 H = 1) (hx : jetDegree H ≤ x) (hlo : 2 ≤ D)
-    (hhi : D ≤ 451) (hx' : x ≤ D+1) (hm : degreeOf 2 H < p) (he : seedDegree H ≤ E)
+    (hhi : D ≤ 450) (hx' : x ≤ D+1) (hm : degreeOf 2 H < p) (he : seedDegree H ≤ E)
     (hJ : Counts g Γ (pderiv 1 H)) :
     10000 * Γ.card ≤ 10000 * D + 10000 * E + 89000 * (D-1) * E := by
   refine h.value_small hΓ (pderiv_ne (i := 1) (by omega) (by rw [hv]; decide))
@@ -1278,21 +1278,21 @@ theorem center_tall (h : Input r g t B V F a w) (hE : 2130706434 ≤ E)
     (htall : 1000000000 ≤ degreeOf 3 P)
     (hq : ∀ i, q i ≤ 5) (hh : Exact (frame r B V F w) P q) (C : Centered P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4) :
-    Γ.card ≤ 299972*E := by
+    Γ.card ≤ 319972*E := by
   rcases index_or_price hg hi hu hv hb he hE hp hq hh ht with hcost|⟨hn,hx,_,hz⟩
   · exact hcost
   by_cases hl : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      204995*1476+2052*min (Pressure.ht P-4*d₀) 275225
+      204811*1476+2052*min (Pressure.ht P-4*d₀) 274475
   · exact (hg.wide_sharp hi hu hv hh hp hE (by omega) hq hl).trans
       (Nat.mul_le_mul_right _ (by decide))
-  by_cases hbad : Γ.card ≤ 299972*E
+  by_cases hbad : Γ.card ≤ 319972*E
   · exact hbad
   have hw : ∀ z ∈ t, ∀ y ∈ t, wedge B V F w P z y = 0 := by
     by_contra! hneg
     obtain ⟨z,hz',y,hy',hw⟩ := hneg
     have hm := wedge_cap h hh hu.le hv.le hz' hy' hw
     exact hbad
-      (Miss.Stage.moving h ho hΓ hg hi hu hv hh hp he hE hq ht hx hm (lt_of_not_ge hl))
+      (Miss.Stage.moving h ho hΓ hg hi hu hv hh hp he hE hq ht hx hm)
   rcases fixed_cap h hΓ hg hh (show degreeOf 3 P ≤ E by omega) hE hu.le hv.le hb hw
     with hsmall|hnx
   · omega

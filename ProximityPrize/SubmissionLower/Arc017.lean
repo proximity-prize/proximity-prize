@@ -625,7 +625,7 @@ theorem regular_count [CharP E 2130706433]
     (hshort : ShortEq k G.law)
     (h₁ : firstCost s v₀ ≤ e)
     (h₂ : G.a ≠ 0 → 3 ≤ v₀ → secondCost s v₀ ≤ e) :
-    (T.card:ℚ) ≤ 560000000000000*e := by
+    (T.card:ℚ) ≤ 560660000000000*e := by
   rcases T.eq_empty_or_nonempty with ht|⟨z,hz⟩
   · have h₀ : (v₀:ℚ) ≤ s := by exact_mod_cast hb.wide
     have hn : 0 ≤ e := le_trans (by

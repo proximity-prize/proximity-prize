@@ -634,7 +634,7 @@ def budget (P : Panel) (q : I → ℕ) (d y B w m S : ℕ) :=
 theorem reach (hg : GridData A f Γ) (hi : Irreducible P) (hu : jdeg P = d)
     (hv : degreeOf 1 P = y) (hy : 0 < y) (hh : Exact A P q) (hz : Solves f Γ P)
     (he : degreeOf 3 P ≤ E) (hB : d ≤ B) (hw : y ≤ w)
-    (hn : 2 ≤ y*B+(d-y)*w) (hd : y*B+(d-y)*w ≤ 451)
+    (hn : 2 ≤ y*B+(d-y)*w) (hd : y*B+(d-y)*w ≤ 450)
     (hc : budget P q d y B w m S) :
     let n := y*B+(d-y)*w
     let c := y*S+w*E+n

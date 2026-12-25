@@ -32,13 +32,13 @@ theorem ScaleEq.mass (hs : ScaleEq G C E) (axis : Bool) :
   cases axis <;> simp [multiplier,normal2,hs.ratio,pow_two,mul_assoc]
 theorem ScaleEq.norm (hs : ScaleEq G C E) (axis : Bool) (m x : ℚ) :
     multiplier axis E*x/(E*Dual.V) * m / (Atlas71.Physical.factor C)^2 * normal2 axis G C =
-      x * m / (Dual.V*44012^2) := by
+      x * m / (Dual.V*88024^2) := by
   have hc : (0:ℚ) < C := Nat.cast_pos.mpr hs.pos
   have := hs.large
   calc
     _ = multiplier axis E * (normal2 axis G C:ℚ) * x * m / (E*Dual.V*(Atlas71.Physical.factor C)^2) := by ring
     _ = _ := by rw [hs.mass,Atlas71.Physical.factor];field_simp
-theorem base_mass : (spaceMass 3 (rest orderBoth limits):ℚ) = Dual.V * 44012^3 := by
+theorem base_mass : (spaceMass 3 (rest orderBoth limits):ℚ) = Dual.V * 88024^3 := by
   norm_num [spaceMass,Dual.V,Nat.factorial]
 theorem degree_jet (hs : ScaleEq G C E) (hp : Parent P axis) :
     multiplier axis E*degreeG P / (E*Dual.V) * (spaceMass 3 (rest orderBoth limits):ℚ) /
@@ -387,8 +387,8 @@ structure Targets (N : Net K σ) (π : A →ₐ[K] B) (J' : ι → Ideal B)
   weight : ∀ i ∈ U, charge P.E P.V D₀ C (W i) * m i ≤ deg (J' i) D
 theorem layer_motion (p : LayerData E lim (liftSystem F π (N.V t)) (n+2) R d)
     (hh : Targets N π J' U P n C (paddedBox E F lim) (d 0) W m)
-    (hr : 0 < R) (ht : t ≤ N.T) (hv : v ≤ t / ((C:ℚ)*44012))
-    (hz : ∀ i ∈ U, (N.top ((J' i).comap π):ℚ)/((C:ℚ)*44012) ≤ «Z» i)
+    (hr : 0 < R) (ht : t ≤ N.T) (hv : v ≤ t / ((C:ℚ)*88024))
+    (hz : ∀ i ∈ U, (N.top ((J' i).comap π):ℚ)/((C:ℚ)*88024) ≤ «Z» i)
     (hf : ∀ f : A, Prime f → (∀ x ∈ enlarge (liftSystem F π (N.V t)), π f ∣ x) →
       P.Factor U W count (orders N π J' C f) (rate E (paddedBox E F lim) n (d 0) (π f))) :
     P.Layer ℕ U W «Z» count R v := by
@@ -400,11 +400,11 @@ theorem layer_motion (p : LayerData E lim (liftSystem F π (N.V t)) (n+2) R d)
   have hg : 0 < P.E := lt_trans zero_lt_one P.heavy
   have hV := P.volume
   have hi : IndexTwo D n := p.second
-  obtain ⟨x,hx,hdiv,hprice,S,hS,hfee⟩ := separated E (m:=7224) (D:=44012) (by decide)
+  obtain ⟨x,hx,hdiv,hprice,S,hS,hfee⟩ := separated E (m:=14448) (D:=88024) (by decide)
     p.stage p.pos p.sub hi
   obtain ⟨g,y,hg',he,hy⟩ := hh.direct.clear hx
   obtain ⟨k,q,hq,hm,ho⟩ := make_factors E N hh.direct hD hd hg'
-  refine ⟨ratio d 1,ratio d 2,p.profile hh.size hr,range k,fun _ => 1/44012,
+  refine ⟨ratio d 1,ratio d 2,p.profile hh.size hr,range k,fun _ => 1/88024,
     fun i => rate E D n (d 0) (π (q i)),fun i => orders N π J' C (q i),?_,?_,?_⟩
   · intro i h
     obtain ⟨hq₁,hq₂⟩ := hq i (mem_range.mp h)
@@ -543,7 +543,7 @@ theorem Aligned.first_rate {F : (Fin 3 ⊕ Fin 0) ≃ τ} {j : (Fin 0 ⊕ ν) �
 theorem Aligned.other_rate {F : (Fin 3 ⊕ Fin 1) ≃ τ} {j : (Fin 1 ⊕ ν) ≃ ι}
     (h : Aligned E F e j) (B : Fin 1 → ℕ) (hf : f ≠ 0) :
     faceRate F e B f = 3/4 * (staticFee E f / spaceVolume) +
-      (wt (seedF E (j (.inl 0))) f:ℚ)*44012 / (4*((B 0:ℚ)+1)) := by
+      (wt (seedF E (j (.inl 0))) f:ℚ)*88024 / (4*((B 0:ℚ)+1)) := by
   letI : Infinite (Param K ν) := Infinite.of_injective (algebraMap K (Param K ν))
     (algebraMap K _).injective
   have ht : Fintype.card τ = 4 := by rw [← Fintype.card_congr F]; simp
@@ -586,19 +586,19 @@ theorem factorBox {m w : ℕ} {A₀ : Fin 2 → ℕ}
   exact ⟨(wt_divisor (jetF_add slots) hd hn).trans hb.1,
     (wt_divisor (idxF_add slots) hd hn).trans hb.2.1,
     fun i => (wt_divisor (seedF_add slots i) hd hn).trans (hb.2.2 i)⟩
-def SmallFactor (F : R) := F ∈ boxSpace slots Ω 44009 14444 limits
+def SmallFactor (F : R) := F ∈ boxSpace slots Ω 88021 28892 limits
 theorem small_var (h : SmallFactor F) (i : Fin 5) : degreeOf i F < p7000 := by
   obtain ⟨hx,_,hs⟩ := (box_mem slots).mp h
   have h₁ := hs 0
   have h₂ := hs 1
   rw [seed_wt] at h₁ h₂
-  change degreeOf 3 F ≤ 1408003 at h₁
-  change degreeOf 4 F ≤ 99003 at h₂
-  apply Nat.lt_of_le_of_lt _ (show 1408003 < p7000 by decide)
+  change degreeOf 3 F ≤ 2816007 at h₁
+  change degreeOf 4 F ≤ 198007 at h₂
+  apply Nat.lt_of_le_of_lt _ (show 2816007 < p7000 by decide)
   apply MvPolynomial.degreeOf_le_iff.mpr
   intro d hd
   have he := (Finset.le_sup (f:=jetF slots) hd).trans hx
-  change d 0+d 1+d 2 ≤ 44009 at he
+  change d 0+d 1+d 2 ≤ 88021 at he
   have hv := MvPolynomial.degreeOf_le_iff.mp h₁ d hd
   have hw := MvPolynomial.degreeOf_le_iff.mp h₂ d hd
   fin_cases i
@@ -872,9 +872,9 @@ variable {u v : Submodule Ω (MvPolynomial (Fin 3) Ω)}
 variable {m : ℕ}
 theorem jet_box_good : Good jetBox := padded_good ..
 theorem jet_area_eq (hf : f ≠ 0) :
-    mixed (Ideal.span {f}) [jetBox,jetBox] = 44012^2 * staticFee slots (fromJet f) := by
+    mixed (Ideal.span {f}) [jetBox,jetBox] = 88024^2 * staticFee slots (fromJet f) := by
   have hs : Sharp jetBox (envelope threeSlots f) f :=
-    box_sharp threeSlots (D:=44012) (m:=7224) (by decide) _ hf
+    box_sharp threeSlots (D:=88024) (m:=14448) (by decide) _ hf
   have he : price threeSlots jetBox 2 f = mixed (Ideal.span {f}) [jetBox,jetBox] := by
     unfold price mixed
     rw [hs.symbol (n:=2) (padded_ample threeSlots Ω (rest orderBoth limits)) jet_box_good (envelope_good ..) (by rw [dim_zero_ideal];decide)]

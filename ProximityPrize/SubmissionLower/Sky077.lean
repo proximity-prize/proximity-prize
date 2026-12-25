@@ -566,9 +566,9 @@ variable {f : Decoders} {s n o : ℕ}
 def lost (d : Plan) (t : I → Tag) (μ ν : ℕ) :=
   (Cards.count t Cards.still + μ)/(μ+1) +
     (Cards.count t Tag.moving*(d.bM+4)+ν)/(ν+1)
-theorem price {e : ℕ} (hmin : 1000000000 ≤ e) (hE : e ≤ E) (hn : n ≤ 451)
-    (hprice : (10000+89000*(n-1))*s + 10000*(o+1) ≤ 10000*299863) :
-    usage n (s*e+n) + 10000*(o*E) ≤ 10000*(299863*E) := by
+theorem price {e : ℕ} (hmin : 1000000000 ≤ e) (hE : e ≤ E) (hn : n ≤ 450)
+    (hprice : (10000+89000*(n-1))*s + 10000*(o+1) ≤ 10000*319863) :
+    usage n (s*e+n) + 10000*(o*E) ≤ 10000*(319863*E) := by
   have hsmall : 10000*n+10000*n+89000*(n-1)*n ≤ 10000*E := by
     have hc := Nat.mul_le_mul (show n-1 ≤ 450 by omega) hn
     rw [mul_assoc]
@@ -580,7 +580,7 @@ theorem price {e : ℕ} (hmin : 1000000000 ≤ e) (hE : e ≤ E) (hn : n ≤ 451
   calc
     _ = 10000*n+10000*n+89000*(n-1)*n + (10000+89000*(n-1))*s*e + 10000*(o*E) := by ring
     _ ≤ _ := by
-      rw [mul_assoc 10000 299863] at hs
+      rw [mul_assoc 10000 319863] at hs
       rw [Nat.mul_add 10000 (o*E) E] at hs
       omega
 end Deck

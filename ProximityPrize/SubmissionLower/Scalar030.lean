@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.02. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.05. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Scalar029
 
 open Aster71
@@ -16,7 +16,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Tests
+namespace Scalar7105.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -46,7 +46,7 @@ theorem limits_sound {p : ℕ → ℕ → Bool} (h : limits W p = true)
   obtain ⟨i,rfl⟩ : ∃ i,u = i+3 := ⟨u-3,by omega⟩
   obtain ⟨j,rfl⟩ : ∃ j,b = j+1 := ⟨b-1,by omega⟩
   have hh := checked h (show i < 34 by omega)
-  have he := checked hh (show j < W.limit (i+3) by omega)
+  have he := checked hh (show j < W.limit (i+3) from hb)
   exact (ite_eq_left ht).symm.trans he
 
 def checkProjection (W : Trial) :=
@@ -82,7 +82,7 @@ theorem pair_sound (h : pairI W V b u n a v) : Pair W V b u n a v := by
   refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+92+V.price (36-u-v))-1,by omega,?_⟩
   exact h₄.imp_left graph_sound
 
-end Scalar7102.Tests
+end Scalar7105.Tests
 end
 end
 
@@ -93,15 +93,15 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Tests
+namespace Scalar7105.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
-def backup : Trial := ⟨20,2,3,15,[]⟩
-def backup4 : Trial := ⟨18,9,4,12,[]⟩
-def trials := [primary,backup,backup4]
+def backup : Trial := ⟨20,2,3,6,[]⟩
+def corner : Trial := ⟨17,10,4,6,[]⟩
+def trials := [primary,backup,corner]
 def Complete := ∀ W ∈ trials,W.Checked
 
 def cascadeI (W V : Trial) (b u n : ℕ) :=
@@ -119,14 +119,15 @@ theorem cascade_sound (h : cascadeI W V b u n) (hc : Complete) :
   · exact (of_decide_eq_true (limits_sound h₃ he)).imp graph_sound pair_sound
   exact graph_sound (of_decide_eq_true (limits_sound h₄ he))
 
-def scalarCap (u : ℕ) :=
-  if u = 3 then 10000000000000000 else if u = 4 then 20500000000000000 else 22000000000000000
+def reserveFor (b u : ℕ) := if b = 10 ∧ u = 4 then corner else backup
+
+def scalarCap (b u : ℕ) :=
+  if u = 3 then 11000000000000000 else if u = 4 then
+    (if b = 10 then 26919000000000000 else 23600000000000000) else 22000000000000000
 
 def doneI (b u : ℕ) :=
   graphI b u (primary.price u) true ∨
-    (cascadeI backup backup b u (scalarCap u) ∧ graphI b u (scalarCap u) true) ∨
-    (b = 9 ∧ u = 4 ∧ cascadeI backup4 backup4 9 4 23600000000000000 ∧ graphI 9 4 23600000000000000 true) ∨
-    (b = 10 ∧ u = 4 ∧ cascadeI backup backup 10 4 18000000000000000)
+    (cascadeI (reserveFor b u) backup b u (scalarCap b u) ∧ graphI b u (scalarCap b u) true)
 
 instance : Decidable (doneI b u) := by unfold doneI;infer_instance
 
@@ -137,7 +138,7 @@ theorem allocation_table : limits primary finalI = true := by decide +kernel
 theorem allocation_done (ha : possible primary b u) : doneI b u := by
   exact of_decide_eq_true (limits_sound allocation_table ha)
 
-end Scalar7102.Tests
+end Scalar7105.Tests
 end
 end
 
@@ -146,7 +147,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7105.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -166,22 +167,15 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   [CharP E 2130706433] [Infinite E]
 
 open Tests
-theorem scalar_exclusion (hr : Seed f y R) (g : Concrete k f y) (hc : Complete)
-    (h10 : Plain 10 4 0 0 0 18000000000000000) : False := by
+theorem scalar_exclusion (hr : Seed f y R) (g : Concrete k f y) (hc : Complete) : False := by
   obtain ⟨H,h⟩ := hr.select g (hc primary (by decide))
-  rcases allocation_done h.cap with h₀ | ⟨h₁,h₂⟩ | ⟨hb,hu,h₁,h₂⟩ | ⟨hb,hu,h₁⟩
+  rcases allocation_done h.cap with h₀ | ⟨h₁,h₂⟩
   · exact h.toRich.reject g hr (graph_sound h₀)
-  · obtain ⟨hw,hv,hh⟩ := cascade_sound h₁ hc
-    exact (h.accumulate hr g hw hv hh).reject g hr (graph_sound h₂)
-  · obtain ⟨hw,hv,hh⟩ := cascade_sound h₁ hc
-    exact (h.accumulate hr g hw hv (hb ▸ hu ▸ hh)).reject g hr (hb ▸ hu ▸ graph_sound h₂)
-  · obtain ⟨hw,hv,hh⟩ := cascade_sound h₁ hc
-    have hr' := h.accumulate hr g hw hv (hb ▸ hu ▸ hh)
-    have hlt := hr'.full.plain g.toSetup (Prior.none f.labels y 47964 20240 0)
-      (fun _ _ => by simp) hr'.access (by decide) (hb ▸ hu ▸ h10)
-    exact hr'.large.not_ge hlt.le
+  obtain ⟨hw,hv,hh⟩ := cascade_sound h₁ hc
+  have hrich := h.accumulate hr g hw hv hh
+  exact hrich.reject g hr (graph_sound h₂)
 
-end Scalar7102.Raw
+end Scalar7105.Raw
 end
 end
 
@@ -192,7 +186,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Tests
+namespace Scalar7105.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -204,7 +198,7 @@ theorem complete_projection (ht : trials.all checkProjection = true) (hw : W ∈
       projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u :=
   fun _ hu hv => projection_sound (List.all_eq_true.mp ht W hw) hu hv
 
-end Scalar7102.Tests
+end Scalar7105.Tests
 end
 end
 
@@ -215,7 +209,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7105.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -259,7 +253,7 @@ theorem cut_range (f : ℕ → ℕ) (hl : l ≤ m) (hm : m ≤ n) :
       ∑ i ∈ range (n-m),f (m+i) := by
   rw [←sum_range_add,Nat.add_sub_of_le hl,←sum_range_add,Nat.add_sub_of_le hm]
 
-end Scalar7102.Contact
+end Scalar7105.Contact
 end
 end
 
@@ -270,7 +264,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7105.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -334,7 +328,7 @@ theorem rows_cols (hd : 0 < d) (a w l n : ℕ) :
   change n-((b+c+r)*d+i*d)=n-d*(i+b+c+r)
   rw [show (b+c+r)*d+i*d=d*(i+b+c+r) by ring]
 
-end Scalar7102.Contact
+end Scalar7105.Contact
 end
 end
 
@@ -345,7 +339,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Contact
+namespace Scalar7105.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -359,28 +353,28 @@ local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
 def shortRow (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
-  if d ≤ 9 then
+  if d ≤ 10 then
     loop (fun c => loop (fun b => g b c d) (36-3*d-2*c+1)) ((36-3*d)/2+1) else 0
 
-def shortCols (d : ℕ) := shortRow (rowCols 92 131071 (68*178431)) d
-def shortFees (d : ℕ) := shortRow (rowFee 92 36 9 68) d
+def shortCols (d : ℕ) := shortRow (rowCols 92 131071 (68*178421)) d
+def shortFees (d : ℕ) := shortRow (rowFee 92 36 10 68) d
 
 set_option maxHeartbeats 3500000
-theorem sr0 : shortCols 0 = 134747710155 ∧ shortFees 0 = 459626 := by decide +kernel
-theorem sr1 : shortCols 1 = 115546591695 ∧ shortFees 1 = 408344 := by decide +kernel
-theorem sr2 : shortCols 2 = 97797269696 ∧ shortFees 2 = 358838 := by decide +kernel
-theorem sr3 : shortCols 3 = 81170314960 ∧ shortFees 3 = 309621 := by decide +kernel
-theorem sr4 : shortCols 4 = 66096997148 ∧ shortFees 4 = 262526 := by decide +kernel
-theorem sr5 : shortCols 5 = 52242307304 ∧ shortFees 5 = 216241 := by decide +kernel
-theorem sr6 : shortCols 6 = 40052007675 ∧ shortFees 6 = 173020 := by decide +kernel
-theorem sr7 : shortCols 7 = 29185378476 ∧ shortFees 7 = 131708 := by decide +kernel
-theorem sr8 : shortCols 8 = 20102805611 ∧ shortFees 8 = 94998 := by decide +kernel
-theorem sr9 : shortCols 9 = 12457727395 ∧ shortFees 9 = 61875 := by decide +kernel
-theorem sr10 : shortCols 10 = 0 ∧ shortFees 10 = 0 := by decide +kernel
+theorem sr0 : shortCols 0 = 134729299155 ∧ shortFees 0 = 458890 := by decide +kernel
+theorem sr1 : shortCols 1 = 115530881655 ∧ shortFees 1 = 407576 := by decide +kernel
+theorem sr2 : shortCols 2 = 97784039616 ∧ shortFees 2 = 358038 := by decide +kernel
+theorem sr3 : shortCols 3 = 81159390760 ∧ shortFees 3 = 308789 := by decide +kernel
+theorem sr4 : shortCols 4 = 66088148308 ∧ shortFees 4 = 261662 := by decide +kernel
+theorem sr5 : shortCols 5 = 52235350904 ∧ shortFees 5 = 215345 := by decide +kernel
+theorem sr6 : shortCols 6 = 40046703675 ∧ shortFees 6 = 172092 := by decide +kernel
+theorem sr7 : shortCols 7 = 29181535116 ∧ shortFees 7 = 130748 := by decide +kernel
+theorem sr8 : shortCols 8 = 20100173331 ∧ shortFees 8 = 94006 := by decide +kernel
+theorem sr9 : shortCols 9 = 12456105595 ∧ shortFees 9 = 60851 := by decide +kernel
+theorem sr10 : shortCols 10 = 6724414060 ∧ shortFees 10 = 34440 := by decide +kernel
 theorem sr11 : shortCols 11 = 0 ∧ shortFees 11 = 0 := by decide +kernel
 theorem sr12 : shortCols 12 = 0 ∧ shortFees 12 = 0 := by decide +kernel
 
-end Scalar7102.Contact
+end Scalar7105.Contact
 end
 end
 

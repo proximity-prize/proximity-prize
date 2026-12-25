@@ -62,10 +62,10 @@ open Twin
 variable {P Q R : Form3} {z : K} {i : I}
 variable {E : Type} [CommRing E]
 open Koala73.Square
-theorem glen_second_cost7101 {m n : ℕ} (hs : 173500000000000000 ≤ m) (hj : n ≤ 83713) :
+theorem glen_second_cost7101 {m n : ℕ} (hs : 173500000000000000 ≤ m) (hj : n ≤ 83723) :
     8+p*8+n*(1+p*1) ≤ m-173316889118321015 :=
   le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ hj) _)
-      ((show 8+p*8+83713*(1+p*1) ≤ 173500000000000000-173316889118321015 by decide +kernel).trans
+      ((show 8+p*8+83723*(1+p*1) ≤ 173500000000000000-173316889118321015 by decide +kernel).trans
         (Nat.sub_le_sub_right hs 173316889118321015))
 end Koala73.Slices.Orbit
 end
@@ -86,7 +86,7 @@ open Koala73.Square
 theorem glen_twice7101 (h₀ : Koala7101.Slices.Family u f s) (hsize : 173500000000000000 ≤ s.card) :
     ∃ t ⊆ s, ∃ P Q R, 173316889118321015 ≤ t.card ∧ Marked u f t P Q R := by
   have h : Family u f s :=
-    ⟨h₀.deg,fun z hz => (show 176547 ≤ 178431 by decide).trans (h₀.mass z hz),h₀.bad⟩
+    ⟨h₀.deg,fun z hz => (show 176547 ≤ 178421 by decide).trans (h₀.mass z hz),h₀.bad⟩
   obtain ⟨e,he,hcard⟩ := Finset.exists_subset_card_eq
     (show criticalSize ≤ s.card from le_trans (by decide) hsize)
   have hh : Critical u f e := critical_of_size (h.sub he) hcard
@@ -96,10 +96,10 @@ theorem glen_twice7101 (h₀ : Koala7101.Slices.Family u f s) (hsize : 173500000
     hbase le_rfl (fun i ↦ hr.cost u i s)
   obtain ⟨z,hz⟩ := card_pos.mp (lt_of_lt_of_le (by decide) hv)
   let J := univ \ zeros u f z
-  have hj : J.card ≤ 83713 := by
+  have hj : J.card ≤ 83723 := by
     unfold J
     rw [card_sdiff_of_subset (subset_univ _),card_univ,IRSProfile.card_index]
-    have hv : 178431 ≤ (zeros u f z).card := h₀.mass z (hvsub hz)
+    have hv : 178421 ≤ (zeros u f z).card := h₀.mass z (hvsub hz)
     exact (Nat.sub_le_sub_left hv 262144).trans (by decide +kernel)
   have hs (i : I) (hi : defect u P Q R i ≠ 0) : i ∈ J :=
     mem_sdiff.mpr ⟨mem_univ _,fun hm ↦ hi (h₁.marked z hz i hm)⟩
@@ -130,9 +130,9 @@ theorem restrict_works {P : Post K} {c : ℕ} {Y₀ : Finset K}
   have hw : nodes Y₀ ∣ nodes arena := prod_dvd_prod_of_subset _ _ _ hy
   exact ⟨h.nonzero,h.free.of_isCoprime_of_dvd_right hw,h.first,h.second,h.clean,h.residue⟩
 theorem on_grid (h : Chord r g t B V F a w)
-    (hp : ∀ z ∈ t, 178431 ≤ (S ∩ marks r (g z)).card)
+    (hp : ∀ z ∈ t, 178421 ≤ (S ∩ marks r (g z)).card)
     {Y₀ L : Finset K} (hy : S.image (P1.node : I → K) ⊆ Y₀) (hl : L ⊆ t) :
-    ∃ U : Polynomial K, Instance Y₀ U g L 178431 (131071+B.natDegree-a) := by
+    ∃ U : Polynomial K, Instance Y₀ U g L 178421 (131071+B.natDegree-a) := by
   let U := Lagrange.interpolate univ (P1.node : I → K) r
   refine ⟨U,h.inj.mono hl,fun z hz => h.degree z (hl hz),?_⟩
   intro z hz
@@ -146,7 +146,7 @@ theorem on_grid (h : Chord r g t B V F a w)
     (Lagrange.eval_interpolate_at_node r P1.node.injective.injOn (mem_univ _)).symm
 theorem large_pole {e : ℕ} (h : Chord r g t B V F a w)
     (ht : 173268438984718289 ≤ t.card)
-    (hp : ∀ z ∈ t, 178431 ≤ (S ∩ marks r (g z)).card)
+    (hp : ∀ z ∈ t, 178421 ≤ (S ∩ marks r (g z)).card)
     (hb : 4368 ≤ B.natDegree) (hb' : B.natDegree+a ≤ 15091)
     (hd : 127607 ≤ 131071+B.natDegree-a)
     (he : e = 0)
@@ -162,8 +162,8 @@ theorem large_pole {e : ℕ} (h : Chord r g t B V F a w)
     turn_degree _
   have hT : L.Nonempty := card_pos.mp (by omega)
   have hq' : Pin71.Profile p (Fintype.card K) L.card Y₀.card
-      (primary B V F w).D.natDegree 178431 (131071+B.natDegree-a)
-      39 54 (39*178431+108*B.natDegree) H 600000000 q := by
+      (primary B V F w).D.natDegree 178421 (131071+B.natDegree-a)
+      39 54 (39*178421+108*B.natDegree) H 600000000 q := by
     rw [hv,hcard,hc]
     exact hq
   have hI : Pin71.Impossible K p := Pin71.impossible
@@ -192,7 +192,7 @@ namespace Hemlock7101
 local instance (priority := high) : DecidableEq I := Classical.typeDecidableEq _
 theorem joint {r : I → K} {F : Decoders} {B V : Polynomial K} {a : ℕ}
     (h : Chord r g t B V F a w) (ht : 173268438984718289 ≤ t.card)
-    (hm : ∀ z ∈ t, 178431 ≤ (zeros u f z).card)
+    (hm : ∀ z ∈ t, 178421 ≤ (zeros u f z).card)
     (hx : ∀ z ∈ t, zeros u f z ⊆ marks r (g z))
     (ho : ∀ z ∈ t, zeros u f z ⊆ univ \ J) :
     J.card + a ≤ 14643 ∧ B.natDegree + a ≤ 15091 := by
@@ -231,9 +231,9 @@ variable {w : K} {J : Finset I}
 namespace Hemlock7101
 local instance (priority := high) mereDecidableI : DecidableEq I := Classical.typeDecidableEq _
 theorem mere_pass (hf : Koala7101.Slices.Family u f s)
-    (hsize : 245450728111395089 ≤ s.card) :
+    (hsize : 242620728111395089 ≤ s.card) :
     ∃ S ⊆ s, ∃ P Q R, Marked u f S P Q R ∧
-      ∃ U ⊆ S, 245350000000000000 ≤ U.card ∧ ∀ z ∈ U, Clear P Q z := by
+      ∃ U ⊆ S, 242500000000000000 ≤ U.card ∧ ∀ z ∈ U, Clear P Q z := by
   obtain ⟨s',hs',P,Q,R,hm,h₁⟩ := glen_twice7101 hf (by omega)
   obtain ⟨t,ht,ht',hc⟩ := glen_clear_many71 h₁ hm
   obtain ⟨w,hw⟩ := card_pos.mp (lt_of_lt_of_le (by decide) ht')
@@ -257,7 +257,7 @@ theorem mere_pass (hf : Koala7101.Slices.Family u f s)
     rw [width_eq h₁]
     omega
   have h : Family u f s :=
-    ⟨hf.deg,fun z hz => (show 176547 ≤ 178431 by decide).trans (hf.mass z hz),hf.bad⟩
+    ⟨hf.deg,fun z hz => (show 176547 ≤ 178421 by decide).trans (hf.mass z hz),hf.bad⟩
   obtain ⟨S,hS,hcard,hmark⟩ := Challis71.restore_marked h₁ h (by omega) hJ hj'
   obtain ⟨U,hU,hcost,hgood⟩ := Challis71.clear_cost G S
   refine ⟨S,hS,P,Q,R,hmark,U,hU,?_,hgood⟩
@@ -266,9 +266,9 @@ theorem mere_pass (hf : Koala7101.Slices.Family u f s)
   omega
 end Hemlock7101
 theorem mere_chord_large7101 (h : Koala7101.Slices.Family u f s)
-    (hsize : 245450728111395089 ≤ s.card) :
-    ∃ r g t B V F a w, Chord r g t B V F a w ∧ 245350000000000000 ≤ t.card ∧
-      ∀ z ∈ t, 178431 ≤ (marks r (g z)).card := by
+    (hsize : 242620728111395089 ≤ s.card) :
+    ∃ r g t B V F a w, Chord r g t B V F a w ∧ 242500000000000000 ≤ t.card ∧
+      ∀ z ∈ t, 178421 ≤ (marks r (g z)).card := by
   obtain ⟨s',hs',P,Q,R,h₁,t,ht,ht',hc⟩ := Hemlock7101.mere_pass h hsize
   obtain ⟨w,hw⟩ := card_pos.mp (lt_of_lt_of_le (by decide) ht')
   let T : Tower u f s' t P Q R w :=

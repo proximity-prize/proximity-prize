@@ -471,7 +471,7 @@ theorem split_solves (hs : Solves f Γ (P*Q)) :
   rw [map_mul] at he
   exact (mul_eq_zero.mp he).resolve_left (mem_filter.mp hz).2
 theorem scalar (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
-    (hu : jdeg P ≤ 5) (hv : degreeOf 1 P = 0) (hz : 14450 ≤ z) :
+    (hu : jdeg P ≤ 5) (hv : degreeOf 1 P = 0) (hz : 13825 ≤ z) :
     Γ.card ≤ z*weight P+1024 := by
   have hc := hg.grid.values (Subset.refl _) hn hv ((degree0 P).trans hu) le_rfl
     (by decide) (by decide) hf
@@ -479,7 +479,7 @@ theorem scalar (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
   unfold weight at *
   omega
 theorem strong (hg : FieldData A f Γ) (hi : Irreducible P) (hf : Solves f Γ P)
-    (hs : Small (jdeg P) (degreeOf 1 P)) (hz : 14450 ≤ z)
+    (hs : Small (jdeg P) (degreeOf 1 P)) (hz : 13825 ≤ z)
     (hh : 2 < degreeOf 1 P → 385000 ≤ z) :
     Γ.card ≤ z*weight P := by
   have hp : 2 ≤ degreeOf 1 P ∧ jdeg P ≤ 5 := by unfold Small at hs;omega
@@ -512,7 +512,7 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {Δ Ω : Finset K} {n z a b h e : ℕ}
 theorem near_prime (hg : FieldData A f Γ) (hi : Irreducible P) (hf : Solves f Γ P)
     (hp : 0 < degreeOf 1 P) (hv : degreeOf 1 P ≤ 4)
-    (hu : jdeg P ≤ degreeOf 1 P+1) (hz : 14450 ≤ z)
+    (hu : jdeg P ≤ degreeOf 1 P+1) (hz : 13825 ≤ z)
     (hh : 2 < degreeOf 1 P → 385000 ≤ z) :
     Γ.card ≤ z*weight P := by
   by_cases h₁ : degreeOf 1 P = 1
@@ -522,7 +522,7 @@ theorem near_prime (hg : FieldData A f Γ) (hi : Irreducible P) (hf : Solves f �
   have hm := degree1 P
   exact strong hg hi hf (by unfold Small; omega) hz hh
 theorem near_count (n : ℕ) (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
-    (he : degreeOf 1 P = n) (hv : n ≤ 4) (hu : jdeg P ≤ n+1) (hz : 14450 ≤ z)
+    (he : degreeOf 1 P = n) (hv : n ≤ 4) (hu : jdeg P ≤ n+1) (hz : 13825 ≤ z)
     (hh : 2 < n → 385000 ≤ z) : Γ.card ≤ z*weight P+1024 := by
   induction n using Nat.strong_induction_on generalizing Γ P with
   | ind n ih =>
@@ -542,7 +542,7 @@ theorem near_count (n : ℕ) (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves
     exact scalar hg hn hf (by omega) (by omega) hz
 theorem near_pair (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
     (hv : degreeOf 1 P ≤ 2) (hu : jdeg P ≤ 3) :
-    Γ.card ≤ 14450*weight P+411250000000000 := by
+    Γ.card ≤ 13825*weight P+411250000000000 := by
   by_cases hp : degreeOf 1 P ≤ 1
   · let E := max 42614129160 (degreeOf 3 P + 3)
     have ht : 42614129160 ≤ E := le_max_left ..
@@ -574,8 +574,8 @@ namespace Tiny
 variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
   {f : K → Polynomial L} {Γ : Finset K}
 variable {Δ Ω : Finset K} {n z a b h e : ℕ}
-def whole (y m : ℕ) := if y = 2 then 14450*m+1024 else
-  max (385000*m+1024) (14450*m+411250000001024)
+def whole (y m : ℕ) := if y = 2 then 13825*m+1024 else
+  max (385000*m+1024) (13825*m+822500000000000)
 theorem fifth (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
     (hv : degreeOf 1 P = 3) (hu : jdeg P ≤ 5) (hl : Line.legal P) :
     Γ.card ≤ whole 3 (weight P) := by
@@ -589,18 +589,14 @@ theorem fifth (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
   rw [whole,ite_eq_right (by decide),weight_mul hi.ne_zero hR,mul_add,mul_add]
   by_cases hz : degreeOf 1 Q = 3
   · have hc := strong (hg.mono hΔ) hi h₁ (by unfold Small;omega)
-      (show 14450 ≤ 385000 by decide) (by omega)
-    have hd := scalar (hg.mono hΩ) hR h₂ (by omega) (by omega) (show 14450 ≤ 385000 by decide)
+      (show 13825 ≤ 385000 by decide) (by omega)
+    have hd := scalar (hg.mono hΩ) hR h₂ (by omega) (by omega) (show 13825 ≤ 385000 by decide)
     omega
   have hl₁ : ¬(jdeg Q ≤ 1 ∧ degreeOf 1 Q = 1) := fun he => hl Q (dvd_mul_right ..) he.1 he.2
   have hl₂ : ¬(jdeg R ≤ 1 ∧ degreeOf 1 R = 1) := fun he => hl R (dvd_mul_left ..) he.1 he.2
-  by_cases hq₁ : degreeOf 1 Q = 1
-  · have hc := near_pair (hg.mono hΔ) hi.ne_zero h₁ (by omega) (by omega)
-    have hd := near_count 2 (hg.mono hΩ) hR h₂ (by omega) (by omega) (by omega) le_rfl (by omega)
-    omega
-  · have hc := near_count 2 (hg.mono hΔ) hi.ne_zero h₁ (by omega) (by omega) (by omega) le_rfl (by omega)
-    have hd := near_pair (hg.mono hΩ) hR h₂ (by omega) (by omega)
-    omega
+  have hc := near_pair (hg.mono hΔ) hi.ne_zero h₁ (by omega) (by omega)
+  have hd := near_pair (hg.mono hΩ) hR h₂ (by omega) (by omega)
+  omega
 theorem all_count (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
     (hv : degreeOf 1 P = y) (hu : jdeg P ≤ d) (hs : Small d y)
     (hl : d = 5 → y = 3 → Line.legal P) :
@@ -616,7 +612,7 @@ theorem all_count (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
   exact le_max_of_le_left (near_count y hg hn hf hv (by omega) (by omega) (by decide) (by omega))
 theorem final_count (hy : y ≤ 4) (hb : 1 ≤ b)
     (he : e ≤ 2130706433*b+11010+5000000*y) (hc : n ≤ whole y e) :
-    n ≤ (if y = 2 then 14550 else 400000)*(2130706433*b+30100) := by
+    n ≤ (if y = 2 then 14000 else 400000)*(2130706433*b+30100) := by
   unfold whole at hc
   split at hc
   next h => rw [ite_eq_left h];omega
@@ -684,7 +680,7 @@ theorem direct (line : LineLaw) (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hi : Irreducible H) (hs : Small (jetDegree H) (degreeOf 1 H))
     (ha : degreeOf 2 H ≤ 11000) (hb : 1 ≤ b) (he : degreeOf 3 H ≤ b)
     (hc : Counts g Γ H) :
-    Γ.card ≤ (if degreeOf 1 H = 2 then 14550 else 400000)*(2130706433*b+30100) := by
+    Γ.card ≤ (if degreeOf 1 H = 2 then 14000 else 400000)*(2130706433*b+30100) := by
   obtain ⟨f,ho⟩ := output_exists h
   obtain ⟨Q,hq,hf,hv,hu,hd,hl⟩ := angular line (bank_transfer h ho) hΓ hi hs ha hc
   have hg := (field_data ho h).mono hΓ

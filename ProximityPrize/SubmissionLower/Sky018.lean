@@ -362,7 +362,7 @@ theorem graph_budget (h : Divisor C pEquation 1 L) (hp : C.IsPrime)
       y*(p7000*surfaceH C+surfaceJ C)+z*surfaceN C := by
   have h₁ (l : List (Ideal R)) :
       (l.map (fun J => y*lineH J+z*lineN J)).sum =
-        y*((l.map (fun J => mixed J [«Y»])).sum/44012)+z*(l.map lineN).sum := by
+        y*((l.map (fun J => mixed J [«Y»])).sum/88024)+z*(l.map lineN).sum := by
     induction l with
     | nil => simp
     | cons a l ih =>

@@ -22,7 +22,7 @@ theorem Host.echo_graph (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : 1 ≤ planeY F)
-    (hl : c.L₂ ≤ 272750) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 272760) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (u : InGraph P F H) : Outcome c A₀ P z := by
   obtain rfl := Pin.graph_one q.parent p u hy
   have e : Echo.Data P F := ⟨q.parent,base_dim q.parent p u hb,hv,p,ha,hb,hy,
@@ -51,7 +51,7 @@ theorem Host.dormant (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : 1 ≤ planeY F)
-    (hl : c.L₂ ≤ 272750) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 272760) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (r : Radial.ValuePrice) : Outcome c A₀ P z := by
   rcases p.branch q.parent.prime ((p.xy.trans (q.direct_width p)).trans_lt
       (by decide)) with h|⟨H,u⟩
@@ -110,7 +110,7 @@ theorem Host.static_link (q : Host c E P false z g s t Γ h I D sh cv)
   linarith only [hd,hh,h₂,h₃,sq_nonneg (planeX F:ℚ)]
 theorem Host.linked (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
-    (hl : c.L₂ ≤ 272750) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 272760) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (r : Radial.ValuePrice) (v : Slope.QuarticPrice) : Outcome c A₀ P z := by
   rcases q.parent.projection with h|⟨hv,F,d,p⟩
   · exact q.hollow h
@@ -360,8 +360,8 @@ theorem axis_cross (hp : Parent P true) :
   mixed_perm ((repeat_pair T_good S_good).cons jet_good) hp.size.le
     ((List.Perm.swap S T []).cons _)
 theorem axis_seed_s (hp : Parent P true) :
-    mixed P [S,wideBox,wideBox] = 44012^2*(degreeI P + 2*Dual.B*degreeG P) := by
-  have hv := jet_good.mul (T_good.pow 99004)
+    mixed P [S,wideBox,wideBox] = 88024^2*(degreeI P + 2*Dual.B*degreeG P) := by
+  have hv := jet_good.mul (T_good.pow 198008)
   rw [other_face,full_seed S_good hv S_good hp.size,
     rotate3 hp.size.le hv S_good S_good,rotate3 hp.size.le S_good S_good hv,
     edge_square hp.prime hp.size (seed_first hp.seeds) hv,
@@ -372,8 +372,8 @@ theorem axis_seed_s (hp : Parent P true) :
   push_cast
   ring
 theorem axis_seed_t (hp : Parent P true) :
-    mixed P [T,wideBox,wideBox] = 44012^2*(degreeJ P + 2*Dual.A*degreeG P) := by
-  have hv := jet_good.mul (S_good.pow 1408004)
+    mixed P [T,wideBox,wideBox] = 88024^2*(degreeJ P + 2*Dual.A*degreeG P) := by
+  have hv := jet_good.mul (S_good.pow 2816008)
   rw [full_face,full_seed T_good hv T_good hp.size,
     rotate3 hp.size.le hv T_good T_good,rotate3 hp.size.le T_good T_good hv,
     axis_zero hp hv,axis_zero hp T_good,
@@ -407,7 +407,7 @@ theorem axis_subset : «Y» ≤ wideBox := by
   apply (box_mem slots).mpr
   exact ⟨h₁,h₂,fun i => (h₃ i).trans (by fin_cases i <;> exact Nat.zero_le _)⟩
 theorem axis_double (hp : Parent P true) :
-    2*44012*degreeG P ≤ mixed P [S*T,S*T,wideBox] := by
+    2*88024*degreeG P ≤ mixed P [S*T,S*T,wideBox] := by
   have hd := hp.size.le
   have hg := S_good.mul T_good
   have he := mixed_mono (repeat_pair hg hg) hd jet_good (show Good wideBox from padded_good ..)
@@ -420,7 +420,7 @@ theorem axis_double (hp : Parent P true) :
     rotate3 hd T_good jet_good S_good,rotate3 hd S_good jet_good T_good,axis_cross hp,degreeG]
   linarith only [mixed_nonneg (I:=P) ((repeat_pair jet_good S_good).cons S_good) hd,
     mixed_nonneg (I:=P) ((repeat_pair jet_good T_good).cons T_good) hd]
-def thirdJet (P : Ideal R) : ℚ := mixed P [«Y»,«Y»,«Y»]/44012^3
+def thirdJet (P : Ideal R) : ℚ := mixed P [«Y»,«Y»,«Y»]/88024^3
 theorem axis_index (hp : Parent P true) (h : 0 ≤ degreeG P) :
     thirdJet P * (2*degreeG P) ≤
       (degreeI P + degreeJ P + 2*(Dual.A+Dual.B)*degreeG P)^2 := by
@@ -505,7 +505,7 @@ open scoped Classical Pointwise
 variable {P : Ideal R} {c : Phase} {z : Entry} {E : ℚ} {F : R} {d : ℕ} {H : Raw}
 variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
 variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
-def secondJet (P : Ideal R) : ℚ := mixed P [«Y»,«Y»]/44012^2
+def secondJet (P : Ideal R) : ℚ := mixed P [«Y»,«Y»]/88024^2
 theorem secondJet_nn (hd : dim P = 2) : 0 ≤ secondJet P :=
   div_nonneg (mixed_nonneg (repeat_pair jet_good jet_good) hd.le) (by positivity)
 theorem axis_area (hp : P.IsPrime) (hd : dim P = 2) (hi : seedIdeal P ≠ ⊥) :
@@ -515,13 +515,13 @@ theorem axis_area (hp : P.IsPrime) (hd : dim P = 2) (hi : seedIdeal P ≠ ⊥) :
   have h₂ := (axis_edges hp hd hi).2
   simp only [edgeCost,List.replicate_succ,List.replicate_zero,pow_one,surfaceH,surfaceJ] at h₁ h₂
   have he : mixed P [wideBox,wideBox] = mixed P [«Y»,wideBox]+
-      1408004*mixed P [S,wideBox]+99004*mixed P [T,wideBox] := by
+      2816008*mixed P [S,wideBox]+198008*mixed P [T,wideBox] := by
     conv_lhs => arg 2; lhs; rw [full_face]
     rw [mixed_plus (proper1 hw) hd.le (jet_good.mul (S_good.pow _)) T_good,
       mixed_plus (proper1 hw) hd.le jet_good S_good]
     push_cast
     rfl
-  have ht : mixed P [«Y»,wideBox] = mixed P [«Y»,«Y»]+1408004*mixed P [«Y»,S]+99004*mixed P [«Y»,T] := by
+  have ht : mixed P [«Y»,wideBox] = mixed P [«Y»,«Y»]+2816008*mixed P [«Y»,S]+198008*mixed P [«Y»,T] := by
     rw [full_face,single_seed jet_good (jet_good.mul (S_good.pow _)) T_good hd,
       mixed_plus (proper1 jet_good) hd.le jet_good S_good,
       mixed_perm (repeat_pair S_good jet_good) hd.le (List.Perm.swap _ _ _)]
@@ -645,17 +645,17 @@ structure AxisRate (w u : ℚ) : Prop where
   positive : 0 < 101/100*w
   ceiling : 101/100*w ≤ 3252
   seven : 7 ≤ u
-  pay : 101/100*w ≤ reciprocal (72752*(101/100*w))*u
+  pay : 101/100*w ≤ reciprocal (72769*(101/100*w))*u
 theorem axis_rate (hv : 1 ≤ v) (ha : v ≤ a) (hb : 0 < b) (hr : 7 ≤ r)
     (h₁ : 101/100*b*a ≤ 3252)
-    (h₂ : 101/100*b ≤ reciprocal (72752*(101/100*b*a))*r) :
+    (h₂ : 101/100*b ≤ reciprocal (72769*(101/100*b*a))*r) :
     AxisRate (b*v) (r*v) := by
   have h₀ : 0 < v := by linarith only [hv]
   have hr' : 0 < r := by linarith only [hr]
   have hl := mul_le_mul_of_nonneg_left ha (show (0:ℚ) ≤ 101/100*b by positivity)
   rw [mul_assoc (101/100:ℚ) b v] at hl
   refine ⟨by positivity,hl.trans h₁,hr.trans (le_mul_of_one_le_right hr'.le hv),?_⟩
-  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72752))
+  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72769))
   rw [←mul_assoc,←mul_assoc _ r]
   rw [←mul_assoc (101/100:ℚ) b v] at he
   exact mul_le_mul_of_nonneg_right (h₂.trans (mul_le_mul_of_nonneg_right he hr'.le)) h₀.le
@@ -671,13 +671,13 @@ theorem axis_rate_full (hv : 1 ≤ v) (ha : v ≤ 28) :
     AxisRate (v/Plane.a θ) (34*v) := by
   rw [show v/Plane.a θ = 1/Plane.a θ*v by ring]
   apply axis_rate hv ha <;> norm_num [Plane.a,θ,reciprocal,max_def,min_def]
-theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72752)
+theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72769)
     {D : Sheet} (hd : D.Span c (val 101000000*w)) :
     D.N*Census.scale ≤ u*Census.p*D.H := by
   rw [Sheet.Span,show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]] at hd
   have hw := r.positive
   have hp := r.pay
-  have hL : (c.L:ℚ) ≤ 72752 := by exact_mod_cast hc
+  have hL : (c.L:ℚ) ≤ 72769 := by exact_mod_cast hc
   have h₁ := reciprocal_anti (mul_le_mul_of_nonneg_right hL hw.le)
   have hu : 0 ≤ u := by linarith only [r.seven]
   have h₂ := hp.trans (mul_le_mul_of_nonneg_right h₁ hu)
@@ -724,8 +724,8 @@ def axisPairSum (L : List (Ideal R)) (A B : System) :=
   (L.map (fun J => mixed J [A,B])).sum
 theorem axis_list (L : List (Ideal R)) (u : ℚ) :
     (L.map (axisBill u)).sum =
-      u*Census.p*(axisPairSum L «Y» S/44012) + axisPairSum L S T +
-        800000*(axisPairSum L «Y» T/44012)+38*(axisPairSum L «Y» «Y»/44012^2) := by
+      u*Census.p*(axisPairSum L «Y» S/88024) + axisPairSum L S T +
+        800000*(axisPairSum L «Y» T/88024)+38*(axisPairSum L «Y» «Y»/88024^2) := by
   induction L with
   | nil => simp [axisPairSum]
   | cons J L ih =>
@@ -752,16 +752,16 @@ variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv 
 variable {Q N D₀ : R} {k : ℚ} {L : List (Ideal R)}
 structure AxisSums (L : List (Ideal R)) (P : Ideal R) (F : R) (k : ℚ) : Prop where
   count : axisPairSum L S T ≤ k*degreeG P
-  front : axisPairSum L «Y» S/44012 ≤ k*degreeI P+planeB F*degreeG P
-  reverse : axisPairSum L «Y» T/44012 ≤ k*degreeJ P+planeA F*degreeG P
-  jets : axisPairSum L «Y» «Y»/44012^2 ≤ k*thirdJet P+planeA F*degreeI P+planeB F*degreeJ P
+  front : axisPairSum L «Y» S/88024 ≤ k*degreeI P+planeB F*degreeG P
+  reverse : axisPairSum L «Y» T/88024 ≤ k*degreeJ P+planeA F*degreeG P
+  jets : axisPairSum L «Y» «Y»/88024^2 ≤ k*thirdJet P+planeA F*degreeI P+planeB F*degreeJ P
 theorem axis_sums (hp : Parent P true) (r : Flow.Probe P F Q N D₀) (q : Divisor P Q 2 L)
     {v : ℚ} (hx : θ*(planeX F:ℚ) ≤ v) (hy : (planeY F:ℚ)+1 ≤ v) :
     AxisSums L P F (v/θ) := by
   have hd := hp.size.le
   have hy' : (↑(planeY F+1):ℚ) ≤ v := by simpa using hy
   have ht (A B : System) (ha : Good A) (hb : Good B) :
-      axisPairSum L A B ≤ v/θ*(mixed P [«Y»,A,B]/44012)+
+      axisPairSum L A B ≤ v/θ*(mixed P [«Y»,A,B]/88024)+
         ((planeA F:ℚ)*mixed P [S,A,B]+(planeB F:ℚ)*mixed P [T,A,B]) :=
     (q.globals _ _ (repeat_pair ha hb) rfl (budget_good ..) r.polar.budget).trans
       (budget_bound (repeat_pair ha hb) hd hx hy' _ _)
@@ -878,8 +878,8 @@ theorem AxisBounds.jets (b : AxisBounds P F) (hp : Parent P true) :
   linarith only [hh,mul_le_mul_of_nonneg_right b.width h₀,b.one]
 structure AxisExtra (L : List (Ideal R)) : Prop where
   count : axisPairSum L S T ≤ 20520
-  reverse : axisPairSum L «Y» T/44012 ≤ 3490000
-  jets : axisPairSum L «Y» «Y»/44012^2 ≤ 14000000000
+  reverse : axisPairSum L «Y» T/88024 ≤ 3490000
+  jets : axisPairSum L «Y» «Y»/88024^2 ≤ 14000000000
 theorem AxisSums.extra (h : AxisSums L P F k) (b : AxisBounds P F)
     (hp : Parent P true) (hk : 0 ≤ k) (hk' : k ≤ 90) : AxisExtra L := by
   have hs : (planeB F:ℚ) ≤ 1900 := by linarith only [b.seedB,b.maxI]
@@ -920,7 +920,7 @@ theorem AxisExtra.piece (a : AxisExtra L) (hd : ∀ J ∈ L, dim J = 2) (hj : J 
   constructor
   · have h₀ := list_bound (f:=fun C => mixed C [«Y»,T]) hj
       (fun C hc => mixed_nonneg (repeat_pair jet_good T_good) (hd C hc).le)
-    exact (div_le_div_of_nonneg_right h₀ (by norm_num : (0:ℚ) ≤ 44012)).trans a.reverse
+    exact (div_le_div_of_nonneg_right h₀ (by norm_num : (0:ℚ) ≤ 88024)).trans a.reverse
   have h₀ := list_bound (f:=fun C => mixed C [S,T]) hj
     (fun C hc => mixed_nonneg (repeat_pair S_good T_good) (hd C hc).le)
   exact (h₀.trans a.count).trans_lt (by norm_num [p7000])
@@ -987,16 +987,16 @@ theorem AxisRoom.prod (q : AxisRoom v i y) : v*i ≤ 21/1000*y^2 := by
   linarith only [mul_le_mul_of_nonneg_left q.price hv,sq_nonneg (y-74/5*v),sq_nonneg y]
 theorem AxisRoom.cap (q : AxisRoom v i y) (h : y ≤ 1700) (hv : 1496/100*v ≤ 2*y) : v ≤ 228 :=
   by linarith only [h,hv]
-theorem axis_base_a (q : AxisRoom v i y) (h₁ : 9*v ≤ y) (h₂ : i ≤ (y-9*v)/2) (hb : b ≤ 18)
+theorem axis_base_a (q : AxisRoom v i y) (h₁ : 8*v ≤ y) (h₂ : i ≤ 9/16*(y-8*v)) (hb : b ≤ 18)
     (h : u*Census.scale ≤ 105*v*Census.p*(2/θ*i+b*v)+3500000000000) :
     u ≤ val 8400*(y+35)*y := by
   have hv : 0 ≤ v := by linarith only [q.one]
   have hy : 0 ≤ y := by linarith only [q.low]
-  have hm : 2/θ*i+b*v ≤ 31/10*y := by
+  have hm : 2/θ*i+b*v ≤ 7/2*y-10*v := by
     rw [θ]; linarith only [mul_le_mul_of_nonneg_right hb hv,h₁,h₂,hv]
   have hp := mul_le_mul_of_nonneg_left hm hv
   norm_num [val,Certificate.rat,unit,Census.p,Census.scale] at h ⊢
-  linarith only [h,hp, mul_le_mul_of_nonneg_right h₁ hy,q.low,sq_nonneg y]
+  linarith only [h,hp, sq_nonneg (7*y-40*v),q.low,sq_nonneg y]
 theorem axis_base_b (q : AxisRoom v i y) (hb : b ≤ 18)
     (h : u*Census.scale ≤ 105*v*Census.p*(2/θ*i+b*v)+3500000000000) :
     u ≤ val 12700*(y+35)*y := by

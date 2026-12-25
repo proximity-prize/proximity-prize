@@ -26,16 +26,16 @@ structure Cue where
   step : ℕ
   num : ℕ
 def scale12 : ℕ := 1000000000000
-def capL (hi : ℕ) := (36353+hi)*1000*scale12/(129*p7000)+1
-def capE (lo : ℕ) := (47362+lo)*scale12/(3*lo)+1
+def capL (hi : ℕ) := (36373+hi)*1000*scale12/(129*p7000)+1
+def capE (lo : ℕ) := (47352+lo)*scale12/(3*lo)+1
 def Cue.tangent (u : Cue) (lo hi : ℕ) : Tangent :=
   ⟨u.μ,rat scale12 u.α,rat scale12 u.β,rat scale12 (capL hi),
     rat scale12 u.c,rat scale12 u.t,rat scale12 (capE lo)⟩
 def Cue.box (u : Cue) (r : Ticket) (a b : ℕ) : Tray := ⟨r.x,r.y,a,b,u.A,u.B⟩
 def Cue.basic (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
-  decide (926 ≤ lo ∧ hi ≤ 5304 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
+  decide (935 ≤ lo ∧ hi ≤ 5309 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
     0 < u.A ∧ 0 < u.B ∧ 0 < u.β ∧ 6*r.y*r.ah < p7000 ∧
-    r.ah * (r.y*u.A+14444+(2*r.y-1)*7222) < p7000 ∧ r.bh*u.B < p7000)
+    r.ah * (r.y*u.A+28892+(2*r.y-1)*14446) < p7000 ∧ r.bh*u.B < p7000)
 def Cue.cubic (u : Cue) (hi : ℕ) : Bool :=
   let lead := u.μ*u.β-scale12
   decide (scale12 ≤ u.μ*u.β ∧
@@ -56,7 +56,7 @@ def Cue.pre (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.basic r lo hi && u.cubic hi && u.fees r hi
 def Covered (r : Ticket) (a b : ℕ) : Prop := r.al ≤ a ∧ a ≤ r.ah ∧ r.bl ≤ b ∧ b ≤ r.bh
 def Coherent (u : Cue) (r : Ticket) (lo hi : ℕ) : Prop :=
-  926 ≤ lo ∧ hi ≤ 5304 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
+  935 ≤ lo ∧ hi ≤ 5309 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
   ∀ a b h, Covered r a b → lo ≤ h → h ≤ hi →
     Fits (u.tangent lo hi) (u.box r a b) h ∧ a*u.A < p7000 ∧ 6*r.y*a < p7000 ∧
     (let d : ℚ := badDegree r.x r.y
@@ -179,10 +179,10 @@ open scoped Classical Pointwise
 variable {P : Ideal R} {d w A B i j n : ℕ} {F Q J D N : R} {G : Root F}
 variable {q : Tray} {e : Vector5} {U : System}
 def rawMass (x y A B i j : ℕ) :=
-  jets6 (44010-x*i-j) (14445-y*i-2*j) * (A-i)*(B-i)
+  jets6 (88022-x*i-j) (28893-y*i-2*j) * (A-i)*(B-i)
 def mass (q : Tray) (i j : ℕ) : ℚ := rawMass q.x q.y q.A q.B i j
 def ShelfBox (q : Tray) (i j : ℕ) :=
-  Shelf (44010-q.x*i-j) (14445-q.y*i-2*j) × Fin (q.a*(q.A-i)) × Fin (q.b*(q.B-i))
+  Shelf (88022-q.x*i-j) (28893-q.y*i-2*j) × Fin (q.a*(q.A-i)) × Fin (q.b*(q.B-i))
 instance (q : Tray) (i j : ℕ) : Fintype (ShelfBox q i j) := by
   unfold ShelfBox; infer_instance
 def toShelf (q : Tray) (i j : ℕ) (e : ↥({e | allowed q i j e} : Set Vector5)) : ShelfBox q i j := by
@@ -195,7 +195,7 @@ def toShelf (q : Tray) (i j : ℕ) (e : ↥({e | allowed q i j e} : Set Vector5)
 def ofShelf (q : Tray) (i j : ℕ) (z : ShelfBox q i j) : ↥({e | allowed q i j e} : Set Vector5) := by
   rcases z with ⟨⟨⟨w,hw⟩,⟨v,hv⟩,⟨u,hu⟩⟩,⟨a,ha⟩,⟨b,hb⟩⟩
   refine ⟨Finsupp.equivFunOnFinite.symm ![u,v,w,a,b],?_⟩
-  change u+v+w+q.x*i+j ≤ 44009 ∧ v+2*w+q.y*i+2*j ≤ 14444 ∧
+  change u+v+w+q.x*i+j ≤ 88021 ∧ v+2*w+q.y*i+2*j ≤ 28892 ∧
     a+q.a*i < q.a*q.A ∧ b+q.b*i < q.b*q.B
   rw [Nat.mul_sub] at ha hb
   dsimp only at hv hu
@@ -335,17 +335,17 @@ variable {P : Ideal R} {d w A B i j n : ℕ} {F Q J D N : R} {G : Root F}
 variable {q : Tray} {e : Vector5} {U : System}
 abbrev Form := ℕ → ℕ → ℚ
 variable {m W : Form} {k t : ℕ}
-theorem grid_zero_at (q : Tray) (h : q.x*i+j ≥ 44010 ∨ q.y*i+2*j ≥ 14445 ∨
+theorem grid_zero_at (q : Tray) (h : q.x*i+j ≥ 88022 ∨ q.y*i+2*j ≥ 28893 ∨
     q.A ≤ i ∨ q.B ≤ i) : mass q i j = 0 := by
   unfold mass rawMass
   rcases h with h|h|h|h
-  · rw [show 44010-q.x*i-j = 0 by omega];simp [jets6,three]
-  · rw [show 14445-q.y*i-2*j = 0 by omega]
-    generalize 44010-q.x*i-j = l
+  · rw [show 88022-q.x*i-j = 0 by omega];simp [jets6,three]
+  · rw [show 28893-q.y*i-2*j = 0 by omega]
+    generalize 88022-q.x*i-j = l
     cases l <;> simp [jets6,three]
   · simp [Nat.sub_eq_zero_of_le h]
   simp [Nat.sub_eq_zero_of_le h]
-theorem last_column (q : Tray) (i : ℕ) (hj : 7223 ≤ j) : first (mass q) i j = 0 := by
+theorem last_column (q : Tray) (i : ℕ) (hj : 14447 ≤ j) : first (mass q) i j = 0 := by
   have hf (l : ℕ) : mass q l j = 0 := grid_zero_at _ (Or.inr (Or.inl (by omega)))
   rw [first,hf,hf,sub_zero]
 theorem Grid.cell_nonneg (h : Grid m) (i j : ℕ) : 0 ≤ cellMass m i j :=
@@ -357,20 +357,20 @@ theorem sum_backward (f : ℕ → ℚ) (k t : ℕ) :
   | succ t ih =>
     rw [sum_range_succ,ih,show k+t.succ=k+t+1 by omega];ring
 def paid (m W : Form) (n i : ℕ) :=
-  ∑ j ∈ range 7223, if (n+1:ℚ) ≤ W i j then cellMass m i j else 0
+  ∑ j ∈ range 14447, if (n+1:ℚ) ≤ W i j then cellMass m i j else 0
 theorem paid_le (hg : Grid (mass q)) (hw : Monotone (W i))
-    (hk : k = 7223 ∨ (n+1:ℚ) ≤ W i k) : first (mass q) i k ≤ paid (mass q) W n i := by
+    (hk : k = 14447 ∨ (n+1:ℚ) ≤ W i k) : first (mass q) i k ≤ paid (mass q) W n i := by
   have hp (j : ℕ) : 0 ≤ if (n+1:ℚ) ≤ W i j then cellMass (mass q) i j else 0 :=
     ite_nonneg (hg.cell_nonneg ..) le_rfl
-  by_cases hl : 7223 ≤ k
+  by_cases hl : 14447 ≤ k
   · rw [last_column q i hl]
     exact sum_nonneg (fun j _ => hp j)
   have hk' := hk.resolve_left (fun h => hl h.ge)
-  have he : 7223 = k + (7223-k) := (Nat.add_sub_of_le (by omega)).symm
+  have he : 14447 = k + (14447-k) := (Nat.add_sub_of_le (by omega)).symm
   unfold paid
   rw [he,sum_range_add]
   apply le_add_of_nonneg_of_le (sum_nonneg fun j _ => hp j)
-  trans ∑ j ∈ range (7223-k), cellMass (mass q) i (k+j)
+  trans ∑ j ∈ range (14447-k), cellMass (mass q) i (k+j)
   · unfold cellMass
     rw [sum_backward,←he,last_column q i le_rfl,sub_zero]
   apply sum_le_sum
@@ -387,7 +387,7 @@ theorem steps_le {t : ℕ} {c w : ℚ} (hc : 0 ≤ c) (hw : 0 ≤ w) :
   | succ t =>
     rw [sum_range_succ,ite_eq_right (show ¬ (t+1:ℚ) ≤ w by simpa using h),add_zero]
     exact steps_le hc hw
-def mean (m W : Form) (k : ℕ) := ∑ i ∈ range k, ∑ j ∈ range 7223, W i j * cellMass m i j
+def mean (m W : Form) (k : ℕ) := ∑ i ∈ range k, ∑ j ∈ range 14447, W i j * cellMass m i j
 theorem payments (hg : Grid m) (hw : ∀ i < k, ∀ j, 0 ≤ W i j) :
     (∑ n ∈ range t, ∑ i ∈ range k, paid m W n i) ≤ mean m W k := by
   unfold paid mean
@@ -412,7 +412,7 @@ open scoped Classical
 variable {m W V : Form} {k l n i j a b : ℕ}
 structure Placed (m : Form) (n : ℕ) : Prop extends Grid m where
   right : ∀ i j, n ≤ i → m i j = 0
-  top : ∀ i j, 7223 ≤ j → m i j = 0
+  top : ∀ i j, 14447 ≤ j → m i j = 0
 def flag (a b : ℕ) : Form := fun i j => if a ≤ i ∧ b ≤ j then 1 else 0
 theorem sum_tail (f : ℕ → ℚ) (a n : ℕ) (ht : ∀ i, n ≤ i → f i = 0) :
     ∑ i ∈ range n, (if a ≤ i then f i-f (i+1) else 0) = f a := by
@@ -434,12 +434,12 @@ theorem Placed.flag_sum (p : Placed m n) (a b : ℕ) : mean m (flag a b) n = m a
   by_cases h : a ≤ i
   · rw [ite_eq_left h]
     change _ = first m i b
-    rw [← sum_tail (first m i) b 7223 (fun j hj => by rw [first,p.top i j hj,p.top (i+1) j hj,sub_zero])]
+    rw [← sum_tail (first m i) b 14447 (fun j hj => by rw [first,p.top i j hj,p.top (i+1) j hj,sub_zero])]
     apply sum_congr rfl
     intro j _
     simp [flag,h,cellMass,ite_mul]
   simp [flag,h]
-theorem Grid.mean_le (p : Grid m) (h : ∀ i < n, ∀ j < 7223, W i j ≤ V i j) :
+theorem Grid.mean_le (p : Grid m) (h : ∀ i < n, ∀ j < 14447, W i j ≤ V i j) :
     mean m W n ≤ mean m V n := by
   exact sum_le_sum fun i hi => sum_le_sum fun j hj => mul_le_mul_of_nonneg_right
     (h i (mem_range.mp hi) j (mem_range.mp hj)) (p.cell_nonneg i j)
@@ -480,7 +480,7 @@ open Finset
 open scoped Classical
 variable {m W V : Form} {k l n i j a b : ℕ}
 def squareSum (n : ℕ) := n*(n-1)*(2*n-1)
-def column (A B j : ℕ) := A*B*36788*squareSum (7223-j)
+def column (A B j : ℕ) := A*B*73576*squareSum (14447-j)
 theorem squares6 (n : ℕ) : ∑ i ∈ range n, 6*(n-(i+1))^2 = squareSum n := by
   induction n with
   | zero => simp [squareSum]
@@ -495,23 +495,23 @@ theorem squares6 (n : ℕ) : ∑ i ∈ range n, 6*(n-(i+1))^2 = squareSum n := b
         show 2*(n+1)-1=2*n+1 by omega]
       ring
 theorem initial_jets (j : ℕ) :
-    jets6 (44010-j) (14445-2*j) = 6*(7223-j)^2*36788 := by
-  by_cases h : j ≤ 7222
-  · rw [jets6,ite_eq_right (by omega),show (14445-2*j+1)/2=7223-j by omega,
-      show (14445-2*j+2)/2=7223-j by omega,show 2*(44010-j)+1-(14445-2*j)=73576 by omega,
-      show 14445-2*j-(44010-j)-1=0 by omega]
+    jets6 (88022-j) (28893-2*j) = 6*(14447-j)^2*73576 := by
+  by_cases h : j ≤ 14446
+  · rw [jets6,ite_eq_right (by omega),show (28893-2*j+1)/2=14447-j by omega,
+      show (28893-2*j+2)/2=14447-j by omega,show 2*(88022-j)+1-(28893-2*j)=147152 by omega,
+      show 28893-2*j-(88022-j)-1=0 by omega]
     unfold three;ring
-  rw [show 14445-2*j=0 by omega,show 7223-j=0 by omega]
-  cases 44010-j <;> simp [jets6,three]
+  rw [show 28893-2*j=0 by omega,show 14447-j=0 by omega]
+  cases 88022-j <;> simp [jets6,three]
 theorem first_mass (q : Tray) :
-    mass q 0 0 = 6*(q.A:ℚ)*q.B*1919293566452 := by
+    mass q 0 0 = 6*(q.A:ℚ)*q.B*15356474362984 := by
   unfold mass rawMass
   simp only [Nat.mul_zero,Nat.sub_zero]
-  rw [show jets6 44010 14445 = 6*1919293566452 by decide]
+  rw [show jets6 88022 28893 = 6*15356474362984 by decide]
   push_cast
   ring
 theorem first_column (q : Tray) (k : ℕ) :
-    series (7223-k) (fun j => mass q 0 (k+j)) = column q.A q.B k := by
+    series (14447-k) (fun j => mass q 0 (k+j)) = column q.A q.B k := by
   unfold series column
   rw [← squares6,Finset.mul_sum,Nat.cast_sum]
   apply sum_congr rfl
@@ -521,7 +521,7 @@ theorem first_column (q : Tray) (k : ℕ) :
   simp only [← Nat.sub_sub]
   push_cast
   ring
-theorem first_full (q : Tray) : series 7223 (mass q 0) = column q.A q.B 0 := by
+theorem first_full (q : Tray) : series 14447 (mass q 0) = column q.A q.B 0 := by
   simpa only [Nat.sub_zero,Nat.zero_add] using first_column q 0
 end Iris71.Geo.Radial
 end
@@ -545,7 +545,7 @@ structure Roof where
   z : ℚ
   y : ℕ
 def Roof.tail (r : Roof) (i j : ℕ) :=
-  max (0:ℚ) (r.t*j - r.z*(14444-r.y*(i:ℚ)))
+  max (0:ℚ) (r.t*j - r.z*(28892-r.y*(i:ℚ)))
 def Roof.value (r : Roof) (i j : ℕ) := r.c + r.u*i + r.v*j + r.tail i j
 structure Stable (r : Roof) (n : ℕ) : Prop where
   c : 0 ≤ r.c
@@ -554,7 +554,7 @@ structure Stable (r : Roof) (n : ℕ) : Prop where
   t : 0 ≤ r.t
   z : 0 ≤ r.z
 def Stops (r : Roof) (L : ℕ → ℕ) (n : ℕ) : Prop :=
-  ∀ i ≤ n, L i = 0 ∨ r.t*(L i) ≤ r.z*(14444-r.y*(i:ℚ))
+  ∀ i ≤ n, L i = 0 ∨ r.t*(L i) ≤ r.z*(28892-r.y*(i:ℚ))
 variable {r : Roof} {L : ℕ → ℕ}
 theorem Stable.mono (p : Stable r n) (i : ℕ) : Monotone (r.value i) := by
   intro a b h
@@ -567,17 +567,17 @@ theorem Stable.nonneg (p : Stable r n) (hi : i ≤ n) (j : ℕ) : 0 ≤ r.value 
   rcases le_total 0 r.u with h|h
   · exact add_nonneg p.c (mul_nonneg h (Nat.cast_nonneg _))
   exact p.endPt.trans (add_le_add le_rfl (mul_le_mul_of_nonpos_left (by exact_mod_cast hi) h))
-theorem Stable.baseline (p : Stable r n) (h : Stops r L n) (hj : j ≤ 7223) :
-    r.tail 0 j ≤ r.t * (∑ b ∈ range (7223-L 0), flag 0 (L 0+(b+1)) i j) := by
-  have he : ∑ b ∈ range (7223-L 0), flag 0 (L 0+(b+1)) i j = ((j-L 0:ℕ):ℚ) := by
-    rw [← tally (j-L 0) (7223-L 0) (by omega)]
+theorem Stable.baseline (p : Stable r n) (h : Stops r L n) (hj : j ≤ 14447) :
+    r.tail 0 j ≤ r.t * (∑ b ∈ range (14447-L 0), flag 0 (L 0+(b+1)) i j) := by
+  have he : ∑ b ∈ range (14447-L 0), flag 0 (L 0+(b+1)) i j = ((j-L 0:ℕ):ℚ) := by
+    rw [← tally (j-L 0) (14447-L 0) (by omega)]
     apply sum_congr rfl
     intro b _
     have hb : L 0+(b+1) ≤ j ↔ b+1 ≤ j-L 0 := by omega
     simp [flag,hb]
   rw [he,Roof.tail,Nat.cast_zero,mul_zero,sub_zero]
   apply max_le (mul_nonneg p.t (Nat.cast_nonneg _))
-  have he' : r.t*L 0 ≤ r.z*14444 := by
+  have he' : r.t*L 0 ≤ r.z*28892 := by
     rcases h 0 (Nat.zero_le _) with hl|hl
     · rw [hl,Nat.cast_zero,mul_zero];exact mul_nonneg p.z (by norm_num)
     simpa using hl
@@ -592,7 +592,7 @@ theorem Stable.advance (p : Stable r n) (h : Stops r L n)
   next =>
     rw [mul_one,Nat.cast_add,Nat.cast_one]
     apply max_le (add_nonneg (le_max_left ..) hz)
-    linarith only [le_max_right (0:ℚ) (r.t*j-r.z*(14444-r.y*(i:ℚ)))]
+    linarith only [le_max_right (0:ℚ) (r.t*j-r.z*(28892-r.y*(i:ℚ)))]
   next hh =>
     rw [mul_zero,add_zero]
     have hl : j < L (i+1) := by omega
@@ -632,21 +632,24 @@ variable {r : Roof} {L : ℕ → ℕ}
 def counter (r : Roof) (n : ℕ) (L : ℕ → ℕ) : Form := fun i j =>
   r.c*flag 0 0 i j +
   r.u*(∑ a ∈ range n, flag (a+1) 0 i j) +
-  r.v*(∑ b ∈ range 7223, flag 0 (b+1) i j) +
-  (r.t*(∑ b ∈ range (7223-L 0), flag 0 (L 0+(b+1)) i j) +
+  r.v*(∑ b ∈ range 14447, flag 0 (b+1) i j) +
+  (r.t*(∑ b ∈ range (14447-L 0), flag 0 (L 0+(b+1)) i j) +
    r.z*r.y*(∑ a ∈ range n, flag (a+1) (L (a+1)) i j))
 def ledger (r : Roof) (m : Form) (n : ℕ) (L : ℕ → ℕ) :=
   r.c*m 0 0 +
   r.u*series n (fun i => m i 0) +
-  r.v*series 7223 (m 0) +
-  (r.t*series (7223-L 0) (fun j => m 0 (L 0+j)) +
+  r.v*series 14447 (m 0) +
+  (r.t*series (14447-L 0) (fun j => m 0 (L 0+j)) +
    r.z*r.y*series n (fun i => m i (L i)))
+private theorem tally_column (i j m : ℕ) (hj : j ≤ m) :
+    ∑ b ∈ range m, flag 0 (b+1) i j = j := by
+  simpa only [flag, Nat.zero_le, true_and] using tally j m hj
 theorem Stable.to_counter (p : Stable r n) (h : Stops r L n)
-    (hi : i ≤ n) (hj : j ≤ 7223) : r.value i j ≤ counter r n L i j := by
+    (hi : i ≤ n) (hj : j ≤ 14447) : r.value i j ≤ counter r n L i j := by
   have he : ∑ a ∈ range n, flag (a+1) 0 i j = i := by
     simpa [flag] using tally _ _ hi
-  have hf : ∑ b ∈ range 7223, flag 0 (b+1) i j = j := by
-    simpa [flag] using tally _ _ hj
+  have hf : ∑ b ∈ range 14447, flag 0 (b+1) i j = j := by
+    exact tally_column i j _ hj
   unfold counter Roof.value
   rw [he,hf,show flag 0 0 i j = 1 by simp [flag],mul_one]
   refine add_le_add le_rfl ((p.tails h hi j).trans (add_le_add (p.baseline h hj)
@@ -692,18 +695,18 @@ def Cue.pitch (u : Cue) (r : Ticket) (lo hi : ℕ) : Pitch :=
   let d := 2*x*y-y^2
   let α := capL hi + u.α
   let z := e*(α*(d-x)+u.β*(2*y-1))
-  let c := 2*e*(α*(y*44009+(x-y)*14444)+u.β*(y*u.B+14445))+14444*z
+  let c := 2*e*(α*(y*88021+(x-y)*28892)+u.β*(y*u.B+28893))+28892*z
   let b := 2*e*(α*d+2*u.β*y)+z*y
   let v₀ := denRoof-2*e*(α*(2*x-y)+2*u.β)
   let v := v₀-4*z
   ⟨c,b,v,v₀-v,z,y⟩
 def Pitch.roof (d : Pitch) : Roof :=
   ⟨d.c,(denRoof:ℚ)-d.u,d.v,d.t,d.z,d.y⟩
-def Pitch.stop (d : Pitch) (i : ℕ) := d.z*(14444-d.y*i)/d.t
+def Pitch.stop (d : Pitch) (i : ℕ) := d.z*(28892-d.y*i)/d.t
 def Pitch.good (d : Pitch) (q : Tray) (p k : ℕ) : Bool :=
   let n := p*k
   decide (0 < d.t ∧ 3 ≤ p ∧ p%2=1 ∧ d.u*n ≤ d.c+denRoof*n ∧
-    (44010 ≤ q.x*n ∨ 14445 ≤ q.y*n ∨ q.A ≤ n ∨ q.B ≤ n))
+    (88022 ≤ q.x*n ∨ 28893 ≤ q.y*n ∨ q.A ≤ n ∨ q.B ≤ n))
 def ink (q : Tray) : ℕ → ℕ → ℕ := rawMass q.x q.y q.A q.B
 def flatUnits (q : Tray) (p l : ℕ) (up : Bool) : ℕ :=
   if up then 2*((p-1)*ink q l 0+(p+1)*ink q (l+p) 0)
@@ -717,15 +720,15 @@ def Pitch.diag (d : Pitch) (q : Tray) (p k : ℕ) :=
     let l := p*i
     let j := d.stop (l+p)
     diagUnits q p l (if j = 0 then 0 else d.stop l-1) (j-1)
-def wall (q : Tray) := 6*q.A*q.B*1919293566452
+def wall (q : Tray) := 6*q.A*q.B*15356474362984
 def Pitch.units (d : Pitch) (q : Tray) (p k : ℕ) :=
   4*d.c*wall q + denRoof*d.flat q p k +
   4*d.v*column q.A q.B 0 + 4*d.t*column q.A q.B (d.stop 0) +
   d.z*d.y*d.diag q p k - d.u*d.flat q p k
 def costCheck (lo A B cap wall : ℕ) : Bool :=
-  let w := 4*denRoof*44009*wall
-  decide (3*100000000*lo*A*B*cap + w*(11868387400*A*B + 12957636*44009*lo*(A+B))
-    < w*(57936601*lo*A*B))
+  let w := 4*denRoof*88021*wall
+  decide (3*100000000*lo*A*B*cap + w*(12520298500*A*B + 12956932*88021*lo*(A+B))
+    < w*(57937429*lo*A*B))
 def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   let q := u.box r r.al r.bl
   let d := u.pitch r lo hi
@@ -734,7 +737,7 @@ def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
 def easyCheck (r : Ticket) : Bool :=
   decide (246*Dual.unit ≤ r.rate) ||
   decide (r.x = 4 ∧ r.y = 1 ∧ r.bh ≤ 30 ∧
-    300000*(2130706433*r.bh+30100) ≤ r.rate*10000000) ||
+    320000*(2130706433*r.bh+30100) ≤ r.rate*10000000) ||
   decide (3 ≤ r.y ∧ 0 < tinyFee r.x r.y ∧
     400000*(2130706433*r.bh+30100) ≤ r.rate*10000000)
 def checkBook (v : Book) (w : ℕ → Cue) (lo hi i : ℕ) : Bool :=
@@ -897,12 +900,12 @@ theorem Pitch.stop_anti (d : Pitch) : Antitone d.stop := by
   intro i j h
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left
     (Nat.mul_le_mul_left d.y h) _))
-theorem Pitch.stop_cap (h : d.stop i ≠ 0) : d.y*i ≤ 14444 := by
+theorem Pitch.stop_cap (h : d.stop i ≠ 0) : d.y*i ≤ 28892 := by
   by_contra! hh
   exact h (by simp [stop,Nat.sub_eq_zero_of_le hh.le])
-theorem Pitch.left_stop (hi : d.y*i ≤ 14444) :
-    (d.t:ℚ)*d.stop i ≤ d.z*(14444-d.y*(i:ℚ)) := by
-  have h : d.t*d.stop i ≤ d.z*(14444-d.y*i) := Nat.mul_div_le _ _
+theorem Pitch.left_stop (hi : d.y*i ≤ 28892) :
+    (d.t:ℚ)*d.stop i ≤ d.z*(28892-d.y*(i:ℚ)) := by
+  have h : d.t*d.stop i ≤ d.z*(28892-d.y*i) := Nat.mul_div_le _ _
   have hh := Nat.cast_le (α:=ℚ) |>.mpr h
   rw [Nat.cast_mul,Nat.cast_mul,Nat.cast_sub hi,Nat.cast_mul,Nat.cast_ofNat] at hh
   exact hh
@@ -911,9 +914,9 @@ theorem Pitch.stops (d : Pitch) (n : ℕ) : Stops d.roof d.stop n := by
   by_cases h : d.stop i = 0
   · exact .inl h
   exact .inr (left_stop (stop_cap h))
-theorem Pitch.right_stop (ht : 0 < d.t) (hi : d.y*i ≤ 14444) :
-    d.z*(14444-d.y*(i:ℚ)) ≤ (d.t:ℚ)*(d.stop i+1) := by
-  have h : d.z*(14444-d.y*i) < (d.stop i+1)*d.t :=
+theorem Pitch.right_stop (ht : 0 < d.t) (hi : d.y*i ≤ 28892) :
+    d.z*(28892-d.y*(i:ℚ)) ≤ (d.t:ℚ)*(d.stop i+1) := by
+  have h : d.z*(28892-d.y*i) < (d.stop i+1)*d.t :=
     (Nat.div_lt_iff_lt_mul ht).mp (Nat.lt_succ_self _)
   have hh := Nat.cast_le (α:=ℚ) |>.mpr h.le
   rw [Nat.cast_mul,Nat.cast_sub hi,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_mul,Nat.cast_add,
@@ -1049,14 +1052,14 @@ open Iris71.Certificate
 variable {r : Ticket} {u : Cue} {lo hi h i j a b : ℕ}
 variable {d : Pitch} {q : Tray} {l p k n : ℕ}
 def Cue.origin (u : Cue) (r : Ticket) (lo hi : ℕ) :=
-  2*capE lo*((capL hi+u.α)*(r.y*44009+(r.x-r.y)*14444)+u.β*(r.y*u.B+14445))
+  2*capE lo*((capL hi+u.α)*(r.y*88021+(r.x-r.y)*28892)+u.β*(r.y*u.B+28893))
 def Cue.horiz (u : Cue) (r : Ticket) (lo hi : ℕ) :=
   2*capE lo*((capL hi+u.α)*(2*r.x*r.y-r.y^2)+2*u.β*r.y)
 def Cue.vert (u : Cue) (r : Ticket) (lo hi : ℕ) :=
   2*capE lo*((capL hi+u.α)*(2*r.x-r.y)+2*u.β)
 def Cue.bend (u : Cue) (r : Ticket) (lo hi : ℕ) :=
   capE lo*((capL hi+u.α)*(2*r.x*r.y-r.y^2-r.x)+u.β*(2*r.y-1))
-def kink (y i j : ℕ) := max (0:ℚ) ((14444-y*(i:ℚ))/2-2*j)
+def kink (y i j : ℕ) := max (0:ℚ) ((28892-y*(i:ℚ))/2-2*j)
 theorem area_width {x y : ℕ} (hy : 0 < y) (hxy : y ≤ x) : y^2+x ≤ 2*x*y := by
   nlinarith only [Nat.mul_le_mul_right y hxy,Nat.mul_le_mul_left x hy]
 theorem Cue.line (u : Cue) (lo hi a b i j : ℕ) (hy : 0 < r.y) (hxy : r.y ≤ r.x) :
@@ -1093,7 +1096,7 @@ variable {d : Pitch} {q : Tray} {l p k n : ℕ}
 theorem pitch_rise (a b c z y i j : ℕ) :
     let v₀ := denRoof-c
     let v := v₀-4*z
-    let d : Pitch := ⟨a+14444*z,b+z*y,v,v₀-v,z,y⟩
+    let d : Pitch := ⟨a+28892*z,b+z*y,v,v₀-v,z,y⟩
     (a:ℚ)+((denRoof:ℚ)-b)*i+((denRoof:ℚ)-c)*j+(2*(z:ℚ))*kink y i j
        ≤ d.roof.value i j := by
   intro v₀ v d
@@ -1104,12 +1107,12 @@ theorem pitch_rise (a b c z y i j : ℕ) :
   have hj := Nat.cast_nonneg (α:=ℚ) j
   simp only [Roof.value,Roof.tail,Pitch.roof,d,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_sub hd]
   rw [kink]
-  rcases le_total ((14444-y*(i:ℚ))/2-2*j) 0 with h|h
+  rcases le_total ((28892-y*(i:ℚ))/2-2*j) 0 with h|h
   · rw [max_eq_left h]
-    have h₀ := le_max_right (0:ℚ) (((v₀:ℚ)-v)*j-z*(14444-y*(i:ℚ)))
+    have h₀ := le_max_right (0:ℚ) (((v₀:ℚ)-v)*j-z*(28892-y*(i:ℚ)))
     linarith only [h₀,mul_le_mul_of_nonneg_right he hj]
   rw [max_eq_right h]
-  have h₀ := le_max_left (0:ℚ) (((v₀:ℚ)-v)*j-z*(14444-y*(i:ℚ)))
+  have h₀ := le_max_left (0:ℚ) (((v₀:ℚ)-v)*j-z*(28892-y*(i:ℚ)))
   linarith only [h₀,mul_le_mul_of_nonneg_right he hj,mul_le_mul_of_nonneg_right hv hj]
 theorem Cue.rise (u : Cue) (lo hi a b i j : ℕ) (hy : 0 < r.y) (hxy : r.y ≤ r.x) :
     (denRoof:ℚ)*envelope (u.tangent lo hi) (u.box r a b) i j ≤
@@ -1134,11 +1137,11 @@ open Iris71.Certificate
 variable {r : Ticket} {u : Cue} {lo hi h i j a b : ℕ}
 variable {d : Pitch} {q : Tray} {l p k n : ℕ}
 def density (h a b : ℕ) : ℚ :=
-  57936601/100000000 - 118683874/(1000000*h) -
-    (12957636/100000000)*(44009/a+44009/b)
+  57937429/100000000 - 125202985/(1000000*h) -
+    (12956932/100000000)*(88021/a+88021/b)
 theorem density_compare {A B c w : ℕ} (hl : 0 < lo) (ha : 0 < A) (hb : 0 < B)
     (hc : costCheck lo A B c w = true) :
-    3*(c:ℚ) < 4*denRoof*44009*(w:ℚ)*density lo A B := by
+    3*(c:ℚ) < 4*denRoof*88021*(w:ℚ)*density lo A B := by
   have hx := Nat.cast_lt (α:=ℚ) |>.mpr (of_decide_eq_true hc)
   push_cast at hx
   unfold density
@@ -1162,14 +1165,14 @@ theorem Pitch.deficit {a b : ℕ}
     (hc : costCheck lo a b (d.units q p n) (wall q) = true)
     (htt : lo ≤ h) (ha' : a ≤ q.a*q.A) (hb' : b ≤ q.b*q.B) :
     mean (mass q) (fun i j => (3*h:ℚ)/denRoof*d.roof.value i j) (p*n) <
-      density h (q.a*q.A) (q.b*q.B)*h*44009*wall q := by
+      density h (q.a*q.A) (q.b*q.B)*h*88021*wall q := by
   have hh := density_compare hl ha hb hc
   have hm := d.mean_bound he hg
   have ht := density_mono hl ha hb htt ha' hb'
   have hw := mul_le_mul_of_nonneg_left ht
-    (show 0 ≤ (4:ℚ)*denRoof*44009*wall q by positivity)
+    (show 0 ≤ (4:ℚ)*denRoof*88021*wall q by positivity)
   have hf : 3*mean (mass q) d.roof.value (p*n) <
-      (denRoof:ℚ)*44009*wall q*density h (q.a*q.A) (q.b*q.B) := by
+      (denRoof:ℚ)*88021*wall q*density h (q.a*q.A) (q.b*q.B) := by
     linarith only [hh,hm,hw]
   rw [mean_mul,div_mul_eq_mul_div]
   apply (div_lt_iff₀ denRoof_pos).mpr
@@ -1197,11 +1200,11 @@ theorem Law.paid_step (p : Law F J N D G) (l : PlaneLaw P F d)
     (ho : ∀ Q ∈ successive U F i, ¬F ∣ Q → (n+1:ℚ) ≤ W i ((vertical F Q).rootMultiplicity G)) :
     6*((finrank Ω (successive U F i):ℚ)-finrank Ω (successive U F (i+1))) ≤
       paid (mass (tray F A B)) W n i * planeA F * planeB F := by
-  obtain ⟨k,hk,hg'⟩ : ∃ k, (k = 7223 ∨ (n+1:ℚ) ≤ W i k) ∧
+  obtain ⟨k,hk,hg'⟩ : ∃ k, (k = 14447 ∨ (n+1:ℚ) ≤ W i k) ∧
       ∀ Q ∈ successive U F i, ¬F ∣ Q → k ≤ (vertical F Q).rootMultiplicity G := by
     by_cases hx : ∃ k, (n+1:ℚ) ≤ W i k
     · exact ⟨Nat.find hx,Or.inr (Nat.find_spec hx),fun Q hQ hn => Nat.find_min' hx (ho Q hQ hn)⟩
-    exact ⟨7223,Or.inl rfl,fun Q hQ hn => (hx ⟨_,ho Q hQ hn⟩).elim⟩
+    exact ⟨14447,Or.inl rfl,fun Q hQ hn => (hx ⟨_,ho Q hQ hn⟩).elim⟩
   let q := tray F A B
   have hh : 6*((finrank Ω (successive U F i):ℚ) - finrank Ω (successive U F (i+1))) ≤
       6*(finrank Ω (bin q i k):ℚ)-6*(finrank Ω (bin q (i+1) k):ℚ) := by
@@ -1272,7 +1275,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   apply mem_bin.mpr
   intro e he
   have hb' := sections_le slots ![q.a*q.A-1,q.b*q.B-1] (marks5 g s t)
-    (loadWeights (47362+h) (3*h)) (n+1) hQ
+    (loadWeights (47352+h) (3*h)) (n+1) hQ
   rw [boxSpace,MvPolynomial.mem_restrictSupport_iff] at hb'
   obtain ⟨hx,hy,hs⟩ := hb' he
   have hs₀ : e 3 ≤ q.a*q.A-1 := hs 0
@@ -1281,12 +1284,12 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   exact ⟨hx,hy,by omega,by omega⟩
 def layerRank (g : Decoders) (s : K) (t : Finset K) (h : ℕ) (q : Tray) :=
   ∑ n ∈ range (horizon h), (finrank Ω (layers g s t h (q.a*q.A) (q.b*q.B) n):ℚ)
-theorem layer_lower (sp : SupplyPrice7101) (pk : Packet g s t h) (hl : 926 ≤ h) (hh : h ≤ 5304)
+theorem layer_lower (sp : SupplyPrice7101) (pk : Packet g s t h) (hl : 935 ≤ h) (hh : h ≤ 5309)
     (ha : 0 < q.a*q.A) (ha' : q.a*q.A < p7000)
     (hb : 0 < q.b*q.B) (hb' : q.b*q.B < p7000) :
-    density h (q.a*q.A) (q.b*q.B)*h*44009*wall q*q.a*q.b ≤ 6*layerRank g s t h q := by
+    density h (q.a*q.A) (q.b*q.B)*h*88021*wall q*q.a*q.b ≤ 6*layerRank g s t h q := by
   have he := sp pk hl hh ha ha' hb hb'
-  change density h (q.a*q.A) (q.b*q.B)*(h*44009)*(((q.a*q.A:ℕ):ℚ)*((q.b*q.B:ℕ):ℚ)*1919293566452)
+  change density h (q.a*q.A) (q.b*q.B)*(h*88021)*(((q.a*q.A:ℕ):ℚ)*((q.b*q.B:ℕ):ℚ)*15356474362984)
     ≤ layerRank g s t h q at he
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left he (by norm_num : (0:ℚ) ≤ 6))
   unfold wall

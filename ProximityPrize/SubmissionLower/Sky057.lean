@@ -311,7 +311,7 @@ variable {J₁ : Ideal R} {Γ' : Finset K} {τ : ℚ}
 variable {b₁ m : ℕ}
 local notation "whole" => AlgHom.id Ω R
 def house : ℚ := 20*Dual.A*Dual.B*Dual.V
-def area5 (P : Ideal R) (d : ℕ) := deg P wideBox/44012^d
+def area5 (P : Ideal R) (d : ℕ) := deg P wideBox/88024^d
 def normal5 (b₁ G C d : ℕ) := C^b₁*G^(5-d-b₁)
 def fiveCost (b₁ : ℕ) (E : ℚ) (P : Ideal R) (d : ℕ) :=
   area5 P d/(house*E^(5-d-b₁))
@@ -320,7 +320,7 @@ theorem area5_nn (P : Ideal R) (d : ℕ) : 0 ≤ area5 P d :=
   div_nonneg (deg_nonneg (padded_good ..) _) (by positivity)
 theorem fiveCost_nn (he : 0 < E) : 0 ≤ fiveCost b₁ E P d :=
   div_nonneg (area5_nn ..) (mul_pos house_pos (pow_pos he _)).le
-theorem house_eq : (spaceMass 5 limits:ℚ) = house*44012^5 := by
+theorem house_eq : (spaceMass 5 limits:ℚ) = house*88024^5 := by
   norm_num [spaceMass,Nat.factorial,Fin.prod_univ_two,house,Dual.A,Dual.B,Dual.V,limits]
 theorem five_mass (hs : ScaleEq G C E) (hd : d+b₁ ≤ 5) :
     fiveCost b₁ E P d * (spaceMass 5 limits:ℚ) / (unitC C)^(5-d) * normal5 b₁ G C d =
@@ -333,7 +333,7 @@ theorem five_mass (hs : ScaleEq G C E) (hd : d+b₁ ≤ 5) :
   have hm := house_pos
   have he₁ : (C:ℚ)^(5-d) = C^b₁*C^(5-d-b₁) :=
     by rw [←pow_add,show b₁+(5-d-b₁)=5-d by omega]
-  have he₂ : (44012:ℚ)^5 = 44012^d * 44012^(5-d) :=
+  have he₂ : (88024:ℚ)^5 = 88024^d * 88024^(5-d) :=
     by rw [← pow_add,show d+(5-d) = 5 by omega]
   rw [he₁,he₂]
   field_simp
@@ -584,7 +584,7 @@ theorem Survey.late_sum (ss : Survey N G C E p tab) (sd : Schedule p c E)
   have hu := (mul_le_mul_of_nonneg_right (sub_le_sub sd.minimum (le_refl minCut))
     (sum_nonneg hh)).trans hk
   have hu' : (∑ i ∈ U₀, fiveCost b₁ E (M i) d * width5 d (t i)) ≤ 2656/1000 := by
-    have he : val 12978000 - minCut = 63002/1000000 := by
+    have he : val 12791700 - minCut = 63002/1000000 := by
       norm_num [minCut,start,Dual.val,Dual.unit,Certificate.rat]
     rw [he] at hu
     linarith only [hu]
@@ -676,7 +676,7 @@ theorem wide_ge (hp : P.IsPrime) : 1 ≤ deg P wideBox := by
   exact_mod_cast (show (1:ℤ) ≤ symbol P (List.replicate (dim P) wideBox) by omega)
 theorem Survey.points (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hl : ∀ v ∈ Γ, Late N C (stamp g w₀ v) 0 middle) :
-    (Γ.card:ℚ) ≤ 477/100*Census.scale := by
+    (Γ.card:ℚ) ≤ 440/100*Census.scale := by
   have hh := ss.late_flat (M:=stamp g w₀) (d:=0) (b₁:=2) sd (by decide) (by decide)
     (stamp_inj g w₀).injOn hl (fun v hv => (hl v hv).both ss.weights (by decide) (stamp_light ..))
   calc

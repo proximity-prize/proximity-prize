@@ -33,15 +33,15 @@ structure Sites (f : Family) (P : Ideal (MvPolynomial σ E)) (V : Submodule E (M
     (T : Finset K) (u : K → σ → E) (F : I → MvPolynomial σ E) : Prop where
   labels : T ⊆ f.labels
   entry : ∀ i,F i ∈ V
-  generate : ∀ z ∈ T,∀ c : Finset I,102353 ≤ c.card →
+  generate : ∀ z ∈ T,∀ c : Finset I,102333 ≤ c.card →
     forms V ≤ P ⊔ siteIdeal F c ⊔ thick (u z) 1*forms V
   dead : ∀ z ∈ T,∀ i ∈ f.misses z,F i ∈ P ⊔ thick (u z) 1*forms V
   point : ∀ z ∈ T,∃ l U,U ≤ V ∧
     LocalGen P (thick (u z) 1) (thick (u z) 1*forms V^(l+1)) (forms U*forms V^l)
 
 theorem Family.many_misses (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hn : y ≠ z)
-    (b : Finset I) (hb : b ⊆ f.hits z) (he : b.card=159792) :
-    26632 ≤ (b ∩ f.misses y).card := by
+    (b : Finset I) (hb : b ⊆ f.hits z) (he : b.card=159810) :
+    26635 ≤ (b ∩ f.misses y).card := by
   have hu : b ∩ f.hits y ⊆ f.hits z ∩ f.hits y := inter_subset_inter hb (Subset.refl _)
   have hh := (card_le_card hu).trans (f.pair_hits hz hy hn.symm)
   have ha := card_inter_add_card_sdiff b (f.hits y)
@@ -49,7 +49,7 @@ theorem Family.many_misses (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hn : y �
   omega
 
 theorem Family.large_set (f : Family) (z : K) (c : Finset I) (hc : c ⊆ f.hits z)
-    (hs : (f.hits z).card < c.card+159792) : 102353 ≤ (c ∪ f.misses z).card := by
+    (hs : (f.hits z).card < c.card+159810) : 102333 ≤ (c ∪ f.misses z).card := by
   have hd : Disjoint c (f.hits z)ᶜ := Finset.disjoint_left.mpr fun _ hi hi' =>
     mem_compl.mp hi' (hc hi)
   rw [Family.misses,card_union_of_disjoint hd,card_compl,IRSProfile.card_index]
@@ -60,8 +60,8 @@ theorem Sites.separate (h : Sites f P V T u F) :
   apply Layered.separate
   intro z hz
   obtain ⟨l,U,hu,hg⟩ := h.point z hz
-  obtain ⟨n,hn⟩ : ∃ n : ℕ,n=159792 := ⟨_,rfl⟩
-  obtain ⟨t,ht⟩ : ∃ t : ℕ,t=26632 := ⟨_,rfl⟩
+  obtain ⟨n,hn⟩ : ∃ n : ℕ,n=159810 := ⟨_,rfl⟩
+  obtain ⟨t,ht⟩ : ∃ t : ℕ,t=26635 := ⟨_,rfl⟩
   refine ⟨l,U,picks F (f.hits z) n,hu,?_,hg,?_,?_⟩
   · rw [←hn]
     exact picks_sub h.entry (f.hits z) n
@@ -537,9 +537,9 @@ variable {L : MvPolynomial σ E} {H : ℕ → MvPolynomial σ E}
 structure LocalData (P : Ideal (MvPolynomial σ E)) (x : σ → E)
     (p q : Polynomial (MvPolynomial σ E)) (w : Polynomial E)
     (L : MvPolynomial σ E) (H : ℕ → MvPolynomial σ E) (n : ℕ) : Prop where
-  small : q.natDegree ≤ 102352
+  small : q.natDegree ≤ 102332
   bound : (wrong p q w).natDegree < n
-  long : 102356 ≤ n
+  long : 102336 ≤ n
   live : MvPolynomial.eval x L ≠ 0
   vanish : ∀ i,H i ∈ thick x 1
   cover : thick x 1 ≤ rows H 4 ⊔ (P ⊔ (thick x 1)^2)
@@ -575,8 +575,8 @@ theorem LocalData.inside (i : ℕ) :
 theorem LocalData.point :
     ∃ l U,U ≤ pool p q ∧ LocalGen P (thick x 1)
       (thick x 1*forms (pool p q)^(l+1)) (forms U*forms (pool p q)^l) := by
-  have hr (i : ℕ) : q.coeff i ∈ rows q.coeff 102353 := by
-    by_cases hi : i < 102353
+  have hr (i : ℕ) : q.coeff i ∈ rows q.coeff 102333 := by
+    by_cases hi : i < 102333
     · exact row_mem _ hi
     rw [coeff_eq_zero_of_natDegree_lt (by have := h.small;omega)]
     exact zero_mem _
@@ -678,12 +678,12 @@ theorem at_regular (hM : M.Regular d x) (hd : π M.D ≠ 0)
       (MvPolynomial.eval x M.D)^i * w.coeff i)
     (hc : CoveredRows (RingHom.ker π) x M d w n)
     (h : ∀ i<n,π (p.coeff i) = ((q.map π)*unwind π M.D (M.flow d) n).coeff i)
-    (hp : p.natDegree ≤ 234348) (hq : q.natDegree ≤ 102352) (hw' : w.natDegree ≤ 131996)
-    (hn : 234348 < n) :
+    (hp : p.natDegree ≤ 234338) (hq : q.natDegree ≤ 102332) (hw' : w.natDegree ≤ 132005)
+    (hn : 234338 < n) :
     LocalData (RingHom.ker π) x p q w (M.D^n) (rawError M d w n) n := by
   refine ⟨hq,?_,by omega,?_,rawError_zero hw,hc.enough,fun i hi =>
     cleared_convolution hd w i hi (h i hi)⟩
-  · have h' : (w.map (MvPolynomial.C (σ:=σ))).natDegree ≤ 131996 := (natDegree_map_le ..).trans hw'
+  · have h' : (w.map (MvPolynomial.C (σ:=σ))).natDegree ≤ 132005 := (natDegree_map_le ..).trans hw'
     exact (natDegree_sub_le ..).trans_lt (max_lt (hp.trans_lt hn)
       ((natDegree_mul_le ..).trans_lt (by omega)))
   · rw [map_pow]
@@ -917,11 +917,11 @@ theorem sites {a₀ : Fin 4} (h : LiftsPair π p q r.tp r.tq c₀)
     (hreg : ∀ z ∈ T,M.Regular d (u z))
     (hsee : ∀ z ∈ T,Sees π M r.deriv (u z))
     (hx : ∀ z ∈ T,u z ∈ MvPolynomial.zeroLocus E (RingHom.ker π))
-    (hs : s ≤ 37278) (hn : 234348 < n) :
+    (hs : s ≤ 37236) (hn : 234338 < n) :
     Sites f (RingHom.ker π) (pool p q) T u (gridValue ρ v q) := by
   have hphy := r.physical hjet.constant hjet.unit hjet.fresh (by omega : 0<n) hs
-  have hp : p.natDegree ≤ 234348 := h.psize.trans (by rw [tp,natDegree_taylor];exact hphy.num)
-  have hq : q.natDegree ≤ 102352 := h.qsize.trans (by rw [tq,natDegree_taylor];exact hphy.den)
+  have hp : p.natDegree ≤ 234338 := h.psize.trans (by rw [tp,natDegree_taylor];exact hphy.num)
+  have hq : q.natDegree ≤ 102332 := h.qsize.trans (by rw [tq,natDegree_taylor];exact hphy.den)
   apply local_sites (n:=n) hjet.inside _ (r.lifted_grid h)
   intro z hz
   have hw := (hreg z hz).run (fun i => (translate ρ v (f.g z)).coeff i)
@@ -929,7 +929,7 @@ theorem sites {a₀ : Fin 4} (h : LiftsPair π p q r.tp r.tq c₀)
     (translated_derivative hjet.constant hjet.unit (f.g z)) hjet.char
   have ho := r.orbit.covers hjet.char (by omega : 4 ≤ n) (hx _ hz)
     (hreg z hz).unit hw (hsee _ hz)
-  have hw' : (translate ρ v (f.g z)).natDegree ≤ 131996 := by
+  have hw' : (translate ρ v (f.g z)).natDegree ≤ 132005 := by
     rw [translate,natDegree_taylor]
     exact (natDegree_map_le ..).trans (f.degree (hjet.inside hz))
   exact ⟨_,_,at_regular (hreg z hz) r.orbit.denom hw ho (r.lifted_contact h) hp hq hw' hn⟩
@@ -1109,7 +1109,7 @@ theorem cover_theta (hjet : JetData f ρ v d u T a₀ n) (hval : M.value = 0)
     (hreg : ∀ z ∈ T,M.Regular d (u z))
     (hsee : ∀ z ∈ T,Sees θ.toRingHom M r.deriv (u z))
     (hx : ∀ z ∈ T,u z ∈ MvPolynomial.zeroLocus E (RingHom.ker θ.toRingHom))
-    (hs : s ≤ 37278) (hn : 234348 < n) :
+    (hs : s ≤ 37236) (hn : 234338 < n) :
     Covered (RingHom.ker θ.toRingHom) T u (coeffRank k r.A r.B) := by
   obtain ⟨p,q,c,h⟩ := r.clear.lifts_pair r.tp r.tq
   apply (r.sites h hjet hval hreg hsee hx hs hn).cover _ (inv_ne_zero h.unit) (r.lifted_span h)
@@ -1132,7 +1132,7 @@ theorem Reconstruction.covered (r : Reconstruction π b ρ v M d n s)
     (hreg : ∀ z ∈ T,M.Regular d (u z))
     (hsee : ∀ z ∈ T,Sees π M r.deriv (u z))
     (hx : ∀ z ∈ T,u z ∈ MvPolynomial.zeroLocus E (RingHom.ker π))
-    (hs : s ≤ 37278) (hn : 234348 < n) :
+    (hs : s ≤ 37236) (hn : 234338 < n) :
     Covered (RingHom.ker π) T u (coeffRank k₀ r.A r.B) := by
   letI := κ.toAlgebra
   letI := (baseMap π).toAlgebra

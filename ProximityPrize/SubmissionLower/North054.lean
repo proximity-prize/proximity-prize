@@ -997,12 +997,12 @@ theorem finrank_lower (C D h : ℕ) :
   exact h₀
 theorem slack (e f : ℕ) (hf : f ≤ 262144) :
     262144*(65*(20*e+1)+50*e) + f*(121*(20*e+1)+5*e) + (20*e+1)*(136381*276) <
-      (20*e+1)*(24*(178431*13+f*5)) := by
+      (20*e+1)*(24*(178421*13+f*5)) := by
   have hn := Nat.mul_le_mul_right e hf
   linarith only [hn,hf,Nat.zero_le e]
 theorem budget (A : I → Station 2 1 e) :
-    ∑ i, (A i).bill 23 (20*e) 136381 (178431*13+residue A*5) 13 5 <
-      finrank L (Series 23 (20*e) 136381 (178431*13+residue A*5)) := by
+    ∑ i, (A i).bill 23 (20*e) 136381 (178421*13+residue A*5) 13 5 <
+      finrank L (Series 23 (20*e) 136381 (178421*13+residue A*5)) := by
   have hw : residue A ≤ 262144 := by
     unfold residue
     exact (card_filter_le _ _).trans (by rw [card_univ,IRSProfile.card_index])
@@ -1032,7 +1032,7 @@ theorem Input.station_count (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     Γ.card ≤ 3936*e+23 := by
   have hinj : Function.Injective (fun i => (A i).x) := by
     exact (fun i j hij => anch_injective ((hx i).symm.trans (hij.trans (hx j))))
-  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation A hinj 23 (20*e) 136381 13 5 178431 (budget A)
+  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation A hinj 23 (20*e) 136381 13 5 178421 (budget A)
   have he : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz
     apply hh g z _ _ (hw z hz)

@@ -41,6 +41,8 @@ theorem columns_fast (hd : 0<d) (ha : w≤a) (hw : d*w≤n) :
       (Nat.mul_div_le n d))]
   rfl
 
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 30000 in
 theorem sources : Contact.TwoSurpluses := by
   constructor
   · rewrite [primary_cost,linear_fast (by decide) (by decide)]
@@ -51,4 +53,3 @@ theorem sources : Contact.TwoSurpluses := by
 end Aster71.Biv
 end
 end
-

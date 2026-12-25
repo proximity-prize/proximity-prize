@@ -149,14 +149,14 @@ variable {cut : K → Ideal R} {z₀ : K} {Δ Λ : Finset K} {M₀ : Ideal R}
 open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
 variable {j₀ : Fin 5} {S₀ : Finset (Ideal R)}
 local notation "whole" => AlgHom.id Ω R
-def jetMass (P : Ideal R) := deg (jetIdeal P) jetBox/44012^(dim (jetIdeal P))
+def jetMass (P : Ideal R) := deg (jetIdeal P) jetBox/88024^(dim (jetIdeal P))
 theorem jetMass_nn (P : Ideal R) : 0 ≤ jetMass P :=
   div_nonneg (deg_nonneg jet_box_good _) (by positivity)
 theorem jetMass_top (hp : P.IsPrime) (hd : dim (jetIdeal P) = 3) :
     jetMass P = Dual.V := by
   have hz : jetIdeal P = ⊥ := (prime_eq_of_dim (show (⊥ : Ideal JetRing).IsPrime from inferInstance)
     (hp.comap fromJet).ne_top bot_le (by rw [dim_zero_ideal,Fintype.card_fin];exact hd.ge)).symm
-  let V := boxSpace threeSlots Ω 44009 14444 (rest orderBoth limits)
+  let V := boxSpace threeSlots Ω 88021 28892 (rest orderBoth limits)
   have hn : V ≠ ⊥ := by
     have he : (1:JetRing) ∈ V := box_one threeSlots
     intro h
@@ -595,7 +595,7 @@ open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
 variable {j₀ : Fin 5} {S₀ : Finset (Ideal R)}
 local notation "whole" => AlgHom.id Ω R
 open Atlas71.Last
-theorem jet_simplex (hk : k ≤ 7224) : standard (Fin 3) Ω ^ k ≤ jetBox := by
+theorem jet_simplex (hk : k ≤ 14448) : standard (Fin 3) Ω ^ k ≤ jetBox := by
   rw [standard_pow]
   intro f hf
   rw [MvPolynomial.mem_restrictTotalDegree,MvPolynomial.totalDegree] at hf
@@ -603,14 +603,14 @@ theorem jet_simplex (hk : k ≤ 7224) : standard (Fin 3) Ω ^ k ≤ jetBox := by
   intro m hm
   have hh := (Finset.sup_le_iff.mp hf) m hm
   rw [Finsupp.sum_fintype _ _ (fun _ => rfl),Fin.sum_univ_three] at hh
-  change m 0 + m 1 + m 2 ≤ 44012 ∧ m 1 + 2*m 2 ≤ 14448 ∧ _
+  change m 0 + m 1 + m 2 ≤ 88024 ∧ m 1 + 2*m 2 ≤ 28896 ∧ _
   exact ⟨by omega,by omega,fun i => Fin.elim0 i⟩
 theorem jetSimplex_power {J : Ideal JetRing} (h : standard (Fin 3) Ω ^ k ≤ jetBox) :
     (k:ℚ)^dim J * deg J (standard (Fin 3) Ω) ≤ deg J jetBox := by
   rw [←deg_pow (standard_good ..)]
   exact deg_mono _ ((standard_good ..).pow k) jet_box_good h
 theorem jetMass_floor (hp : P.IsPrime) :
-    (7224/44012:ℚ)^dim (jetIdeal P) ≤ jetMass P := by
+    (14448/88024:ℚ)^dim (jetIdeal P) ≤ jetMass P := by
   let D := standard (Fin 3) Ω
   have hh : 0 < deg (jetIdeal P) D := deg_positive
     (show (jetIdeal P).IsPrime from hp.comap _).ne_top (standard_good ..) (standard_ample _ _)
@@ -618,12 +618,12 @@ theorem jetMass_floor (hp : P.IsPrime) :
     unfold deg mixed at hh ⊢
     have hcast : (0:ℤ) < symbol (jetIdeal P) (List.replicate (dim (jetIdeal P)) D) := by exact_mod_cast hh
     exact_mod_cast (show (1:ℤ) ≤ symbol (jetIdeal P) (List.replicate (dim (jetIdeal P)) D) by omega)
-  have he := jetSimplex_power (J:=jetIdeal P) (k:=7224) (jet_simplex le_rfl)
+  have he := jetSimplex_power (J:=jetIdeal P) (k:=14448) (jet_simplex le_rfl)
   rw [jetMass,div_pow]
   apply div_le_div_of_nonneg_right _ (by positivity)
   push_cast at he
   exact (le_mul_of_one_le_right (by positivity) h).trans he
-theorem segment_wide (hk : k ≤ 99004) (hs : i₀ = 3 ∨ i₀ = 4) : segment i₀ ^ k ≤ wideBox := by
+theorem segment_wide (hk : k ≤ 198008) (hs : i₀ = 3 ∨ i₀ = 4) : segment i₀ ^ k ≤ wideBox := by
   have hb (f : R) (a : Fin 2 → ℕ) (ha : ∀ i, a i ≤ limits i+1)
       (hf : f ∈ boxSpace slots Ω 0 0 a) : f ∈ wideBox := by
     obtain ⟨h₁,h₂,h₃⟩ := (box_mem slots).mp hf
@@ -634,7 +634,7 @@ theorem segment_wide (hk : k ≤ 99004) (hs : i₀ = 3 ∨ i₀ = 4) : segment i
     exact fun f hf => hb f _ (by intro i;fin_cases i <;> simp [limits];omega) hf
   rw [segment,← T_varied,T,seeds_pow]
   exact fun f hf => hb f _ (by intro i;fin_cases i <;> simp [limits];omega) hf
-theorem segment_mass_aux (hk : k ≤ 99004) (hs : i₀ = 3 ∨ i₀ = 4) (hd : dim P = d+1) :
+theorem segment_mass_aux (hk : k ≤ 198008) (hs : i₀ = 3 ∨ i₀ = 4) (hd : dim P = d+1) :
     (k:ℚ)*mixed P (segment i₀::List.replicate d «Y») ≤ deg P wideBox := by
   have h₁ := ProperList.replicate jet_good d
   have h₂ : Good (segment i₀) := varied_good _
@@ -699,7 +699,7 @@ theorem seed_price (hp : P.IsPrime) (he : dim P = dim (jetIdeal P)+1)
   have ha (i : Fin 5) (hs : i = 3 ∨ i = 4) (hd : dim (removeOne i P) = dim (jetIdeal P)+1) :
       Dual.B*(n:ℚ)*jetMass P ≤ area5 P (dim P) := by
     have hh := (mul_le_mul_of_nonneg_left (seed_deg hp he (he.trans hd.symm) hs hn)
-      (show (0:ℚ) ≤ (99004:ℕ) by norm_num)).trans (segment_mass_aux (by decide : 99004 ≤ 99004) hs he)
+      (show (0:ℚ) ≤ (198008:ℕ) by norm_num)).trans (segment_mass_aux (by decide : 198008 ≤ 198008) hs he)
     push_cast at hh
     unfold Dual.B jetMass area5
     rw [he,pow_succ]
@@ -712,8 +712,8 @@ theorem seed_price (hp : P.IsPrime) (he : dim P = dim (jetIdeal P)+1)
 /-- In dimension three there are two copies of the chosen segment in
 the linear part of the expansion with one fixed jet factor. -/
 private theorem twice_segment_aux (hu : Good U) (hv : Good V) (hd : dim P = 3)
-    (e : wideBox = «Y» * U^k * V^n) (hn : 99004 ≤ n) :
-    (198008:ℚ) * mixed P [V,«Y»,«Y»] ≤ deg P wideBox := by
+    (e : wideBox = «Y» * U^k * V^n) (hn : 198008 ≤ n) :
+    (396016:ℚ) * mixed P [V,«Y»,«Y»] ≤ deg P wideBox := by
   have hw : Good wideBox := padded_good ..
   have h₀ := mixed_mono (I:=P) (repeat_pair hw hw) hd.le jet_good hw jet_wide
   rw [deg,hd]
@@ -724,7 +724,7 @@ private theorem twice_segment_aux (hu : Good U) (hv : Good V) (hd : dim P = 3)
   have h₂ := mixed_nonneg (I:=P) ((repeat_pair jet_good hv).cons hv) hd.le
   have h₃ := mixed_nonneg (I:=P) ((repeat_pair jet_good hv).cons hu) hd.le
   have h₄ := mixed_nonneg (I:=P) ((repeat_pair jet_good hv).cons jet_good) hd.le
-  have h₅ : (198008:ℚ) ≤ 2*(n:ℚ) := by exact_mod_cast (show 198008 ≤ 2*n by omega)
+  have h₅ : (396016:ℚ) ≤ 2*(n:ℚ) := by exact_mod_cast (show 396016 ≤ 2*n by omega)
   have he := mixed_perm (I:=P) ((repeat_pair jet_good jet_good).cons hv) hd.le
     ((List.Perm.swap «Y» V [«Y»]).trans ((List.Perm.swap «Y» V []).cons «Y»))
   rw [he,mixed_plus (repeat_pair jet_good hv) hd.le jet_good hu]
@@ -732,11 +732,11 @@ private theorem twice_segment_aux (hu : Good U) (hv : Good V) (hd : dim P = 3)
     mul_nonneg (show 0 ≤ 2*(n:ℚ) by positivity) (mul_nonneg (Nat.cast_nonneg k) h₃),
     mul_le_mul_of_nonneg_right h₅ h₄]
 private theorem twice_segment (hs : i₀ = 3 ∨ i₀ = 4) (hd : dim P = 3) :
-    (198008:ℚ) * mixed P [segment i₀,«Y»,«Y»] ≤ deg P wideBox := by
+    (396016:ℚ) * mixed P [segment i₀,«Y»,«Y»] ≤ deg P wideBox := by
   rcases hs with rfl | rfl
   · rw [segment,← S_varied]
     exact twice_segment_aux T_good S_good hd
-      (show wideBox = «Y» * T^99004 * S^1408004 by rw [full_face,mul_right_comm]) (by decide)
+      (show wideBox = «Y» * T^198008 * S^2816008 by rw [full_face,mul_right_comm]) (by decide)
   rw [segment,← T_varied]
   exact twice_segment_aux S_good T_good hd full_face (by decide)
 theorem double_seed_price (hp : P.IsPrime) (hd : dim P = 3) (hj : dim (jetIdeal P) = 2)
@@ -747,7 +747,7 @@ theorem double_seed_price (hp : P.IsPrime) (hd : dim P = 3) (hj : dim (jetIdeal 
       2*Dual.B*(p7000:ℚ)*jetMass P ≤ area5 P 3 := by
     have hs' := seed_deg hp he (he.trans h.symm) hs (.inr ⟨rfl,hn⟩)
     rw [hj] at hs'
-    have h₁ := (mul_le_mul_of_nonneg_left hs' (show (0:ℚ) ≤ 198008 by norm_num)).trans
+    have h₁ := (mul_le_mul_of_nonneg_left hs' (show (0:ℚ) ≤ 396016 by norm_num)).trans
       (twice_segment hs hd)
     rw [Dual.B,jetMass,area5,hj]
     apply (le_div_iff₀ (by norm_num)).mpr
@@ -872,7 +872,7 @@ theorem Survey.fast_sum (ss : Survey N G C E p tab) (sd : Schedule p c E) (hb : 
   have hu := (mul_le_mul_of_nonneg_right (sub_le_sub sd.minimum (le_refl minCut))
     (sum_nonneg hh)).trans hk
   have hu' : (∑ i ∈ I₀, fiveCost n E i 3 * (minCut-stopAt)) ≤ 2656/1000 := by
-    have he : val 12978000 - minCut = 63002/1000000 := by
+    have he : val 12791700 - minCut = 63002/1000000 := by
       norm_num [minCut,start,Dual.val,Dual.unit,Certificate.rat]
     rw [he] at hu
     linarith only [hu]
@@ -1029,13 +1029,13 @@ variable {j₀ : Fin 5} {S₀ : Finset (Ideal R)}
 local notation "whole" => AlgHom.id Ω R
 open Atlas71.Last
 theorem solid_standard (hp : P ≠ ⊤) (hd : dim P = d) :
-    (7224/44012:ℚ)^d*deg P (standard (Fin 5) Ω) ≤ area5 P d := by
-  have h := degree_power_sub P (full_simplex 7224 le_rfl)
+    (14448/88024:ℚ)^d*deg P (standard (Fin 5) Ω) ≤ area5 P d := by
+  have h := degree_power_sub P (full_simplex 14448 le_rfl)
   rw [hd] at h
   rw [div_pow,div_mul_eq_mul_div,area5]
   exact div_le_div_of_nonneg_right h (by positivity)
 theorem solid_floor (hp : P ≠ ⊤) (hd : dim P = d) :
-    (7224/44012:ℚ)^d ≤ area5 P d := by
+    (14448/88024:ℚ)^d ≤ area5 P d := by
   let D := standard (Fin 5) Ω
   have hh : 0 < deg P D := deg_positive hp (standard_good ..) (standard_ample _ _)
   have h : 1 ≤ deg P D := by
@@ -1044,13 +1044,13 @@ theorem solid_floor (hp : P ≠ ⊤) (hd : dim P = d) :
     exact_mod_cast (show (1:ℤ) ≤ symbol P (List.replicate (dim P) D) by omega)
   exact le_trans (le_mul_of_one_le_right (by positivity) h) (solid_standard hp hd)
 def edgeCost (U : System) (P : Ideal R) (d : ℕ) :=
-  mixed P (U::List.replicate d wideBox) / 44012^d
+  mixed P (U::List.replicate d wideBox) / 88024^d
 theorem edge_nn (hu : Good U) (hd : dim P = d+1) : 0 ≤ edgeCost U P d :=
   div_nonneg (mixed_nonneg ((ProperList.replicate (padded_good ..) _).cons hu) (by simp [hd]))
     (by positivity)
 theorem graph_minimum (hp : P.IsPrime) (hd : dim P = d+1) (hs : Nonconstant P 3)
     (he : pEquation ∈ P) (hm : P ≤ stamp g w₀ z₀) :
-    p7000*(7224/44012:ℚ)^d ≤ edgeCost T P d := by
+    p7000*(14448/88024:ℚ)^d ≤ edgeCost T P d := by
   let F := shiftCoord 3 (point g w₀ z₀)
   let H := shiftCoord 4 (point g w₀ z₀)
   have hn : F ∉ P := hs _
@@ -1123,7 +1123,7 @@ variable {j₀ : Fin 5} {S₀ : Finset (Ideal R)}
 local notation "whole" => AlgHom.id Ω R
 open Atlas71.Last
 theorem edge_low (hu : Good U) (hv : Good V) (h : wideBox = U*V^n) (hd : dim P = d+1) :
-    ((n:ℚ)/44012) * edgeCost V P d ≤ area5 P (d+1) := by
+    ((n:ℚ)/88024) * edgeCost V P d ≤ area5 P (d+1) := by
   have hl := ProperList.replicate (show Good wideBox from padded_good ..) d
   have hv' : n*mixed P (V::List.replicate d wideBox) ≤ deg P wideBox := by
     rw [deg,hd,List.replicate_succ]
@@ -1131,14 +1131,14 @@ theorem edge_low (hu : Good U) (hv : Good V) (h : wideBox = U*V^n) (hd : dim P =
     rw [mixed_plus hl (by simp [hd]) hu hv]
     exact le_add_of_nonneg_left (mixed_nonneg (hl.cons hu) (by simp [hd]))
   rw [edgeCost,area5,pow_succ]
-  convert div_le_div_of_nonneg_right hv' (show (0:ℚ) ≤ 44012^d*44012 by positivity) using 1
+  convert div_le_div_of_nonneg_right hv' (show (0:ℚ) ≤ 88024^d*88024 by positivity) using 1
   ring
 theorem edge_t (hd : dim P = d+1) :
     Dual.B * edgeCost T P d ≤ area5 P (d+1) := by
   have hh := edge_low (jet_good.mul (S_good.pow _)) T_good full_face hd
   push_cast at hh
   exact hh
-theorem other_face : wideBox = «Y» * T^99004 * S^1408004 := by
+theorem other_face : wideBox = «Y» * T^198008 * S^2816008 := by
   rw [full_face,mul_right_comm]
 theorem edge_s (hd : dim P = d+1) :
     Dual.A * edgeCost S P d ≤ area5 P (d+1) := by
@@ -1220,11 +1220,11 @@ theorem edge_expand (hp : P.IsPrime) (hd : dim P = 3) (hs : Nonconstant P 3)
 theorem edge_three (hp : P.IsPrime) (hd : dim P = 3) (hs : Nonconstant P 3) :
     3*Dual.A * edgeCost S P 2 ≤ area5 P 3 ∧
     2*Dual.B*degreeG P ≤ edgeCost S P 2 := by
-  have hh := edge_expand hp hd hs (jet_good.mul (T_good.pow 99004)) 1408004
+  have hh := edge_expand hp hd hs (jet_good.mul (T_good.pow 198008)) 2816008
   rw [←other_face] at hh
   have hh' := hh.1
   have he := hh.2
-  have hw : mixed P [«Y»*T^99004,«Y»*T^99004,S] = mixed P [S,«Y»*T^99004,«Y»*T^99004] :=
+  have hw : mixed P [«Y»*T^198008,«Y»*T^198008,S] = mixed P [S,«Y»*T^198008,«Y»*T^198008] :=
     mixed_perm ((repeat_pair (jet_good.mul (T_good.pow _)) S_good).cons
       (jet_good.mul (T_good.pow _))) hd.le
       (((List.Perm.swap S _ []).cons _).trans (List.Perm.swap S _ [_]))

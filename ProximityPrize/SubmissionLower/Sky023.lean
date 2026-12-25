@@ -869,7 +869,7 @@ theorem axisU_cap (m : ℕ) : axisU^m ≤ frame 1 0^m := by
     rw [pow_succ,pow_succ]
     exact (mul_le_mul_left ih axisU).trans (mul_le_mul_right axisU_in _)
 set_option backward.isDefEq.respectTransparency true in
-theorem axis_slab_gen (r s : ℕ) (hr : r+s ≤ 44012) (hs : s ≤ 14448) :
+theorem axis_slab_gen (r s : ℕ) (hr : r+s ≤ 88024) (hs : s ≤ 28896) :
     axisU^r * frame 1 1^s ≤ «Y» := by
   apply Submodule.mul_le.mpr
   intro f hf g hg
@@ -877,19 +877,19 @@ theorem axis_slab_gen (r s : ℕ) (hr : r+s ≤ 44012) (hs : s ≤ 14448) :
   have h₁ := box_pow slots (m:=r) (D:=1) (w:=0) (A:=![0,0]) h₀
   have h₂ := box_pow slots (m:=s) (D:=1) (w:=1) (A:=![0,0]) hg
   have h₃ := box_mul slots h₁ h₂
-  exact box_incl slots (D':=44012) (w':=14448) (A':=![0,0]) (by simpa using hr)
+  exact box_incl slots (D':=88024) (w':=28896) (A':=![0,0]) (by simpa using hr)
     (by simpa using hs) (by intro i;fin_cases i <;> simp) h₃
-theorem axis_mix_gen (r s : ℕ) (hr : r+s ≤ 44012) (hs : s ≤ 14448)
+theorem axis_mix_gen (r s : ℕ) (hr : r+s ≤ 88024) (hs : s ≤ 28896)
     {l : List System} (hl : ProperList l) (hd : dim P ≤ l.length+1) :
     r * mixed P (axisU::l) + s * mixed P (frame 1 1::l) ≤ mixed P («Y»::l) := by
   have hh := mixed_mono hl hd ((axisU_good.pow r).mul ((frame_good 1 1).pow s))
-    (frame_good 44012 14448) (axis_slab_gen r s hr hs)
+    (frame_good 88024 28896) (axis_slab_gen r s hr hs)
   rw [mixed_mul hl hd (axisU_good.pow r) ((frame_good 1 1).pow s),mixed_pow hl hd axisU_good,
     mixed_pow hl hd (frame_good 1 1)] at hh
   exact hh
 theorem axis_mix {l : List System} (hl : ProperList l) (hd : dim P ≤ l.length+1) :
-    29564 * mixed P (axisU::l) + 14448 * mixed P (frame 1 1::l) ≤ mixed P («Y»::l) := by
-  simpa only [Nat.cast_ofNat] using axis_mix_gen 29564 14448 (by decide) (by decide) hl hd
+    59128 * mixed P (axisU::l) + 28896 * mixed P (frame 1 1::l) ≤ mixed P («Y»::l) := by
+  simpa only [Nat.cast_ofNat] using axis_mix_gen 59128 28896 (by decide) (by decide) hl hd
 end Iris71.Geo
 end
 end
@@ -915,8 +915,8 @@ theorem three_swap (hd : dim P = 3) (hD : Good D) (hD' : Good D') (hZ : Good D�
 theorem axis_bilinear (hd : dim P = 3) (hZ : Good D₀)
     (hw : mixed P [axisU,frame 1 1,D₀] = mixed P [frame 1 1,frame 1 1,D₀]) :
     (2*θ-θ^2)*mixed P [frame 1 1,frame 1 1,D₀] ≤
-      mixed P [«Y»,«Y»,D₀] / 44012^2 := by
-  have hD : Good «Y» := frame_good 44012 14448
+      mixed P [«Y»,«Y»,D₀] / 88024^2 := by
+  have hD : Good «Y» := frame_good 88024 28896
   have hU := axisU_good
   have hV := frame_good 1 1
   have ht : ProperList [D₀] := by simp [ProperList,hZ]
@@ -1115,11 +1115,11 @@ structure Reading (C : Ideal R) (D : ℚ) : Prop where
   basis : ∀ (E : Type) [Field E] [Algebra Ω E] [Algebra (Generic 2) E]
     [IsScalarTower Ω (Generic 2) E] [Module.Finite (Generic 2) E]
     (f : R →ₐ[Ω] E), Fibre2 C f → ∃ d w : ℕ, 1 ≤ d ∧ (d:ℚ) ≤ D ∧
-      44012*(w:ℚ) ≤ 14448*D ∧ span (Generic 2) (f '' (frame d w : Set R)) = ⊤
+      88024*(w:ℚ) ≤ 28896*D ∧ span (Generic 2) (f '' (frame d w : Set R)) = ⊤
 theorem Reading.payment (q : Reading C D) (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥)
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72752) (hu : 101/100*D ≤ 3252) :
+    (hL : P.L ≤ 72769) (hu : 101/100*D ≤ 3252) :
     (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
   apply via_surface hp hd hi
   intro E _ _ _ _ _ f hf
@@ -1141,7 +1141,7 @@ theorem cartesian_size (hη : η ≤ E₁) (hτ : val 900000 < τ) :
 theorem Surface.cartesian (s : Surface C) (q : Reading C (cartDegree η τ))
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72752) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
+    (hL : P.L ≤ 72769) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
     (surfaceSheet C s.size.le Γ.card).Cartesian P η τ :=
   q.payment s.prime s.size s.seeds hH hn hg pk ht hΓ hL (cartesian_size hη hτ)
 end Iris71.Geo
@@ -1285,11 +1285,11 @@ theorem projected_N (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥) (
 theorem projected_J (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥) (k : Bool) :
     surfaceJ (projected k C) ≤ surfaceJ C :=
   div_le_div_of_nonneg_right (projected_mixed hp hd hi k jet_good T_good
-    (mask_frame k 44012 14448) (mask_carry_T k)) (by norm_num)
+    (mask_frame k 88024 28896) (mask_carry_T k)) (by norm_num)
 theorem projected_H (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥) (k : Bool) :
     surfaceH (projected k C) ≤ surfaceH C :=
   div_le_div_of_nonneg_right (projected_mixed hp hd hi k jet_good S_good
-    (mask_frame k 44012 14448) (mask_carry_S k)) (by norm_num)
+    (mask_frame k 88024 28896) (mask_carry_S k)) (by norm_num)
 end Iris71.Geo
 end
 end

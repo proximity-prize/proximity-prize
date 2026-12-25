@@ -416,7 +416,7 @@ theorem proper_jet : Good jetBoth := both_good jet_good jet_good
 theorem dims (hp : Parent P false) (hq : Parent Q false) : dim (outer P Q) = 6 := by
   rw [outer_dim hp.prime hq.prime,hp.size,hq.size]
 theorem atom (J : Ideal B₀) (i : Fin 3)
-    (hn : n ≤ 44012) (hd : n*i.val ≤ 14448) :
+    (hn : n ≤ 88024) (hd : n*i.val ≤ 28896) :
     Price J (facet (xSlot slots i)) jetBoth n := by
   let A := boxSpace slots Ω 1 i.val ![0,0]
   have ha : Good A := box_good ..
@@ -426,14 +426,14 @@ theorem atom (J : Ideal B₀) (i : Fin 3)
     fin_cases i <;> simp [box,xSlot,seedSlot]
   apply xprice _ _ ha hx jet_good
   intro f hf
-  exact box_incl slots (show n*1 ≤ 44012 by omega) hd
+  exact box_incl slots (show n*1 ≤ 88024 by omega) hd
     (show ∀ k, n*(![0,0] : Fin 2 → ℕ) k ≤ (![0,0] : Fin 2 → ℕ) k by
       intro k;fin_cases k <;> simp) (box_pow slots hf)
-theorem price0' (J : Ideal B₀) : Price J (facet 0) jetBoth 44012 :=
+theorem price0' (J : Ideal B₀) : Price J (facet 0) jetBoth 88024 :=
   atom J 0 le_rfl (by decide)
-theorem price1' (J : Ideal B₀) : Price J (facet 1) jetBoth 14448 :=
+theorem price1' (J : Ideal B₀) : Price J (facet 1) jetBoth 28896 :=
   atom J 1 (by decide) (by decide)
-theorem price2' (J : Ideal B₀) : Price J (facet 2) jetBoth 7224 :=
+theorem price2' (J : Ideal B₀) : Price J (facet 2) jetBoth 14448 :=
   atom J 2 (by decide) (by decide)
 theorem price3' (J : Ideal B₀) : Price J (facet 3) (dual S S) 1 :=
   Atlas71.Multi.External.seed_price J 3 S_good (by rw [S_varied];exact Submodule.subset_span (by simp))
@@ -464,7 +464,7 @@ local notation "ι" => Fin 5
 local notation "B₀" => MvPolynomial (Fin 5 ⊕ Fin 5) Ω
 variable {P Q : Ideal R} {A H : System} {U V : Submodule Ω (MvPolynomial (Fin 5 ⊕ Fin 5) Ω)}
 variable {d n : ℕ} {i : Fin 5} {C : Finset (Ideal R)}
-def scale : ℚ := 7224*14448*44012
+def scale : ℚ := 14448*28896*88024
 def bill (P Q : Ideal R) (U : Submodule Ω B₀) :=
   mixed (outer P Q) [dual S S,dual T T,U,jetBoth,jetBoth,jetBoth]
 theorem shared_bound (hp : Parent P false) (hq : Parent Q false)
@@ -620,7 +620,7 @@ theorem first_bound (hp : Parent P false) (hq : Parent Q false) (hi : degreeI P 
   rw [cost_seed hp hq S_good hj,h₄,zero_mul,add_zero] at hm
   unfold scale at hm
   unfold lineN degreeG degreeI Link.c θ
-  refine ((le_div_iff₀' (show (0:ℚ) < 7224*14448*44012 by norm_num)).mpr hm).trans_eq ?_
+  refine ((le_div_iff₀' (show (0:ℚ) < 14448*28896*88024 by norm_num)).mpr hm).trans_eq ?_
   ring
 theorem second_bound (hp : Parent P false) (hq : Parent Q false)
     (hj : degreeJ Q = 0) (hc : Shared P Q row C) :
@@ -631,16 +631,16 @@ theorem second_bound (hp : Parent P false) (hq : Parent Q false)
   rw [cost_seed hp hq T_good hj,h₄,zero_mul,zero_add] at hm
   unfold scale at hm
   unfold lineR degreeG degreeJ Link.c θ
-  refine ((le_div_iff₀' (show (0:ℚ) < 7224*14448*44012 by norm_num)).mpr hm).trans_eq ?_
+  refine ((le_div_iff₀' (show (0:ℚ) < 14448*28896*88024 by norm_num)).mpr hm).trans_eq ?_
   ring
 theorem third_bound (hp : Parent P false) (hq : Parent Q false)
     (hj : degreeJ Q = 0) (hc : Shared P Q row C) :
-    ∑ J ∈ C, mixed J [«Y»] ≤ 44012*degreeJ P*degreeI Q / Link.c θ := by
+    ∑ J ∈ C, mixed J [«Y»] ≤ 88024*degreeJ P*degreeI Q / Link.c θ := by
   have hm := jet_bound hp hq hc
   rw [cost_jet hp hq hj] at hm
   unfold scale at hm
   unfold degreeJ degreeI Link.c θ
-  refine ((le_div_iff₀' (show (0:ℚ) < 7224*14448*44012 by norm_num)).mpr hm).trans_eq ?_
+  refine ((le_div_iff₀' (show (0:ℚ) < 14448*28896*88024 by norm_num)).mpr hm).trans_eq ?_
   ring
 end Iris71.Geo.Pairing
 end
@@ -670,7 +670,7 @@ theorem incidence (hp : Parent P false) (hq : Parent Q false)
         ∃ J : Ideal R, J.IsPrime ∧ P ≤ J ∧ Q ≤ J ∧ 2 ≤ dim J ∧ x ∈ zeroLocus Ω J) ∧
       (∑ J ∈ C, lineN J) ≤ degreeG P * degreeI Q / Link.c θ ∧
       (∑ J ∈ C, lineR J) ≤ degreeG Q * degreeJ P / Link.c θ ∧
-      (∑ J ∈ C, mixed J [«Y»]) ≤ 44012*degreeJ P*degreeI Q / Link.c θ := by
+      (∑ J ∈ C, mixed J [«Y»]) ≤ 88024*degreeJ P*degreeI Q / Link.c θ := by
   obtain ⟨C,hc⟩ := shared (v:=row) hp.prime hq.prime
     (by intro i;fin_cases i <;> simp [row]) (by rw [hp.size,hq.size];rfl)
   exact ⟨C,hc.has,hc.covers,first_bound hp hq hi hj hc,second_bound hp hq hj hc,
@@ -774,7 +774,7 @@ theorem derivative_cut (l : Lift (up f) H) (hd : f ∣ down (includeRaw H))
   have hh := hc.trans (degreeOf_pderiv_le_sub_one ..)
   rw [ht] at hh
   omega
-theorem price (hg : Geo.Packet g s t h) (hh : h ≤ 5304) (hs : Γ ⊆ t)
+theorem price (hg : Geo.Packet g s t h) (hh : h ≤ 5309) (hs : Γ ⊆ t)
     (hf : Prime f) (hj : dim (Ideal.span {f}) = 1)
     (ha : 1 ≤ degreeOf 0 f) (hu : 1 ≤ degreeOf 1 f) (hl : degreeOf 1 f < p7000)
     (hz : ∀ z ∈ Γ, aeval (pair g s z) f = 0) :
@@ -1025,31 +1025,31 @@ theorem projected (hp : P.IsPrime) (hd : dim P = 3) (hl : ProperList l) (hn : l.
   rw [h₂ l hl h₀]
   exact le_mul_of_one_le_left (mixed_nonneg hl h₀) (by exact_mod_cast h₁)
 theorem front_scale_gen (hd : dim P = 3) (hl : ProperList l) (hn : l.length = 2)
-    (k : ℕ) (h₀ : k ≤ 7224) :
+    (k : ℕ) (h₀ : k ≤ 14448) :
     k*mixed P (carry flipMap (frame 1 1)::l) ≤ mixed P («Y»::l) := by
   have hd' : dim P ≤ l.length+1 := by rw [hd,hn]
   have h₁ := mixed_mono hl hd' (carry_good _ (frame_good 1 1)) (frame_good 1 2) carry_frame
-  have hy : Good «Y» := frame_good 44012 14448
+  have hy : Good «Y» := frame_good 88024 28896
   have h₂ := frame_power (n:=k) (d:=1) (w:=2) (m:=1) (by omega) (by omega)
   have h₃ := mixed_mono hl hd' ((frame_good 1 2).pow k) (hy.pow 1) h₂
   rw [mixed_pow hl hd' (frame_good 1 2),pow_one] at h₃
   exact (mul_le_mul_of_nonneg_left h₁ (Nat.cast_nonneg k)).trans h₃
 theorem front_scale (hd : dim P = 3) (hl : ProperList l) (hn : l.length = 2) :
-    7224*mixed P (carry flipMap (frame 1 1)::l) ≤ mixed P («Y»::l) := by
-  simpa only [Nat.cast_ofNat] using front_scale_gen hd hl hn 7224 le_rfl
+    14448*mixed P (carry flipMap (frame 1 1)::l) ≤ mixed P («Y»::l) := by
+  simpa only [Nat.cast_ofNat] using front_scale_gen hd hl hn 14448 le_rfl
 theorem base_scale_gen (hd : dim P = 3) (hl : ProperList l) (hn : l.length = 2)
-    (k : ℕ) (hk : k ≤ 44012) :
+    (k : ℕ) (hk : k ≤ 88024) :
     k*mixed P (axisU::l) ≤ mixed P («Y»::l) := by
   have hd' : dim P ≤ l.length+1 := by rw [hd,hn]
-  have hy : Good «Y» := frame_good 44012 14448
+  have hy : Good «Y» := frame_good 88024 28896
   have h₂ := (axisU_cap k).trans
     (frame_power (n:=k) (d:=1) (w:=0) (m:=1) (by omega) (by omega))
   have h₃ := mixed_mono hl hd' (axisU_good.pow k) (hy.pow 1) h₂
   rw [mixed_pow hl hd' axisU_good,pow_one] at h₃
   exact h₃
 theorem base_scale (hd : dim P = 3) (hl : ProperList l) (hn : l.length = 2) :
-    44012*mixed P (axisU::l) ≤ mixed P («Y»::l) := by
-  simpa only [Nat.cast_ofNat] using base_scale_gen hd hl hn 44012 le_rfl
+    88024*mixed P (axisU::l) ≤ mixed P («Y»::l) := by
+  simpa only [Nat.cast_ofNat] using base_scale_gen hd hl hn 88024 le_rfl
 end Iris71.Geo.Hollow
 end
 end
@@ -1080,7 +1080,7 @@ theorem scalar_degree (h : Parent P axis) (q : PlaneLaw (swapped P) F d) :
   linarith only [he,hu,hd]
 theorem scalar_side (h : Parent P axis) {L : System} (hl : Good L) (hc : carry flipMap L = L)
     (hw : mixed (swapped P) [axisU,frame 1 1,L] = mixed (swapped P) [frame 1 1,frame 1 1,L]) :
-    θ/2*mixed (swapped P) [frame 1 1,frame 1 1,L] ≤ mixed P [«Y»,«Y»,L]/44012^2 := by
+    θ/2*mixed (swapped P) [frame 1 1,frame 1 1,L] ≤ mixed P [«Y»,«Y»,L]/88024^2 := by
   have hv := frame_good 1 1
   have hy : Good «Y» := frame_good ..
   have hp := proper1 hl
@@ -1166,7 +1166,7 @@ theorem pair_dim (hp : Parent P axis) (hf : Prime f) (hm : up f ∈ P) :
   exact hp.value a ht
 theorem scalar_price (hp : Parent P axis) (hf : Prime F) (hm : F ∈ P)
     (hw : degreeOf 2 F = 0) (hy : planeY F = 0) (hb : planeB F = 0)
-    (hd : planeX F < p7000) (pk : Packet g s t h) (hl : h ≤ 5304)
+    (hd : planeX F < p7000) (pk : Packet g s t h) (hl : h ≤ 5309)
     (hs : Γ ⊆ t) (hz : On g s P Γ) :
     (Γ.card:ℚ) ≤ 524002*(planeA F:ℚ)*planeX F := by
   have hu : 0 < degreeOf 0 F := by

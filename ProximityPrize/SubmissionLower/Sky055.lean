@@ -23,7 +23,7 @@ def QuarticPrice : Prop :=
     {a : ℕ} {w : K} {Γ : Finset K} {H : Law} {b : ℕ},
   Input r g t B V F a w → Γ ⊆ t → Irreducible H → jetDegree H = 4 →
   degreeOf 1 H = 1 → degreeOf 2 H ≤ 30000 → 0 < degreeOf 3 H → degreeOf 3 H ≤ b →
-  b ≤ 30 → Counts g Γ H → Γ.card ≤ 300000*(p7000*b+30100)
+  b ≤ 30 → Counts g Γ H → Γ.card ≤ 320000*(p7000*b+30100)
 theorem cubic (r : Radial.ValuePrice) (p : Packet g s t h) (hh : Tuning c h) (ht : Γ ⊆ t)
     (q : PlaneLaw P F d) (hy : planeY F = 1) (hx : planeX F ≤ 3)
     (ha : planeA F ≤ 400000) (hb : planeB F ≤ b) (hu : b ≤ 30) (hf : On g s P Γ) :
@@ -43,10 +43,10 @@ theorem quartic (r : Radial.ValuePrice) (v : QuarticPrice) (p : Packet g s t h)
     (hh : Tuning c h) (ht : Γ ⊆ t) (q : PlaneLaw P F d)
     (hy : planeY F = 1) (hx : planeX F = 4) (ha : planeA F ≤ 30000)
     (hl : 1 ≤ planeB F) (hb : planeB F ≤ b) (hu : b ≤ 30) (hf : On g s P Γ) :
-    Γ.card ≤ 300000*(p7000*b+30100) := by
+    Γ.card ≤ 320000*(p7000*b+30100) := by
   rcases first_order r p hh ht q hy (hx.trans_le (by decide)) (ha.trans (by decide))
       (hb.trans hu) hf with h|⟨G,l⟩
-  · exact h.trans ((show 15000000000000 ≤ 300000*(p7000*1+30100) by decide).trans
+  · exact h.trans ((show 15000000000000 ≤ 320000*(p7000*1+30100) by decide).trans
       (Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.mul_le_mul_left _ (hl.trans hb)) _)))
   obtain ⟨_,_,_,_,_,u,_⟩ := p.input hh.low hh.high
   exact v u ht l.irred (l.width.trans hx) (l.slope.trans hy) (l.first.trans_le ha)
@@ -126,8 +126,8 @@ theorem Host.low_samples (q : Host c E P false z g s t Γ h I D sh cv)
     (hx : planeX F ≤ 4) (hy : planeY F = 1) (hb : 1 ≤ planeB F)
     (hs : planeB F ≤ 20) (hm : planeX F = 4 → planeB F ≤ 5)
     (ha : planeA F ≤ 30000) (r : Radial.ValuePrice) (v : Slope.QuarticPrice) :
-    z.N ≤ val 320000000 := by
-  have hh : Γ.card ≤ 3200000000000000 := by
+    z.N ≤ val 340913993 := by
+  have hh : Γ.card ≤ 3409139930000000 := by
     by_cases hu : planeX F = 4
     · exact (Slope.quartic r v q.packet q.tuning q.sample p hy hu ha hb (hm hu)
         (by decide) q.labels).trans (by decide)

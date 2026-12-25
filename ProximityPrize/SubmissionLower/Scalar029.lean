@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.02. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.05. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Scalar024
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
@@ -18,7 +18,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7105.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -91,7 +91,7 @@ theorem spread (W : Trial) (hr : R ≠ 0)
       index_mul hp.ne_zero hF,W.price_add]
     exact (card_union_le ..).trans (by omega)
 
-end Scalar7102.Raw
+end Scalar7105.Raw
 end
 end
 
@@ -102,7 +102,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7105.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -153,7 +153,7 @@ theorem sum_rest (f : Family) (y : K → Coord → E) (D : MvPolynomial Coord (P
 structure Reserve (f : Family) (y : K → Coord → E)
     (R D : MvPolynomial Coord (Polynomial k)) (W : Trial) : Prop where
   divides : D ∣ R
-  prior : Prior (toE D) f.labels y 47964 20240 W.r W.t W.z
+  prior : Prior (toE D) f.labels y 42660 18000 W.r W.t W.z
 
 structure Excess (f : Family) (y : K → Coord → E)
     (R D H : MvPolynomial Coord (Polynomial k)) (W : Trial) : Prop extends Atom R H where
@@ -187,7 +187,7 @@ theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
   rw [hx] at hm
   exact hl.not_ge (hm.trans (Nat.add_le_add hb hu))
 
-end Scalar7102.Raw
+end Scalar7105.Raw
 end
 end
 
@@ -198,7 +198,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7105.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -218,12 +218,11 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   [CharP E 2130706433] [Infinite E]
 
 def Offset (b u n z : ℕ) :=
-  slice b u 47964 20240 < ((z:ℚ)+1)*((n:ℚ)-discard b u)
+  slice b u 42660 18000 < ((z:ℚ)+1)*((n:ℚ)-discard b u)
 
 structure Rich (f : Family) (y : K → Coord → E) (R H : MvPolynomial Coord (Polynomial k))
     (n : ℕ) : Prop extends Atom R H where
   full : Full f y (toE H) H.totalDegree (index H) (hits f y H)
-  access : Accessible (Ideal.span {toE H})
   large : n < (hits f y H).card
 
 namespace Excess
@@ -250,12 +249,12 @@ theorem focus (g : Concrete k f y) (hr : Seed f y R) (hw : W.Checked)
   have hu := hd.prior.index
   rw [base_degree] at hb
   rw [base_index] at hu
-  obtain ⟨hf,ha,hl⟩ := hw.focus g h.incidence hd.prior
+  obtain ⟨hf,_,hl⟩ := hw.focus g h.incidence hd.prior
     (fun _ hx => (site_mem.mp hx).1.2) h.positive (by omega) (by omega)
     (h.toAtom.box hr) (by decide) h.large.le
   have he := sites_subset f y D H
   exact ⟨⟨h.toAtom,⟨⟨h.typeCap,filter_subset _ _,hf.nonempty.mono he,
-    fun _ hz => (mem_filter.mp hz).2⟩,hf.active,hf.small⟩,ha,
+    fun _ hz => (mem_filter.mp hz).2⟩,hf.active,hf.small⟩,
     h.large.trans_le (card_le_card he)⟩,hl⟩
 
 end Excess
@@ -265,7 +264,7 @@ variable (h : Rich f y R H n)
 include h
 
 theorem prior (g : Setup f y) {z : ℕ} (ho : Offset H.totalDegree (index H) n z) :
-    Prior (toE H) f.labels y 47964 20240 H.totalDegree (index H) z := by
+    Prior (toE H) f.labels y 42660 18000 H.totalDegree (index H) z := by
   apply h.full.prior g
   exact lt_of_lt_of_le ho (mul_le_mul_of_nonneg_left
     (sub_le_sub (Nat.cast_le.mpr h.large.le) le_rfl) (by positivity))
@@ -275,7 +274,7 @@ theorem reserve (g : Setup f y) (hb : W.r ≤ H.totalDegree) (hu : W.t ≤ index
   ⟨h.divides,(h.prior g ho).narrow le_rfl le_rfl hb hu le_rfl⟩
 
 end Rich
-end Scalar7102.Raw
+end Scalar7105.Raw
 end
 end
 
@@ -286,7 +285,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7105.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -305,7 +304,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 29500000000000000
+def target : ℕ := 32360000000000000
 def millionBillion (n : ℕ) := n*1000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
@@ -347,7 +346,7 @@ theorem Seed.retry_two {V : Trial}
   unfold hits at hb
   omega
 
-end Scalar7102.Raw
+end Scalar7105.Raw
 end
 end
 
@@ -358,7 +357,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7105.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -383,9 +382,9 @@ structure GraphStop (b u n : ℕ) (both : Bool) : Prop where
   low : 3 ≤ u
   high : u ≤ 5
   degree : b ≤ 18
-  main : 560000000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+  main : 560660000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
   mixed : both = true → u=5 →
-     560000000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+     560660000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
 
 def mixedLead (L : Type) [Field L] [Algebra (Polynomial k) L]
     (H : MvPolynomial Coord (Polynomial k)) :=
@@ -400,7 +399,7 @@ theorem graph {both : Bool} (g : Concrete k f y) (hr : Seed f y R)
     (hb : mixedLead E H → both = true) : (hits f y H).card ≤ n := by
   let u := index H
   let b := H.totalDegree
-  let A := ((n:ℚ)-discard b u)/560000000000000
+  let A := ((n:ℚ)-discard b u)/560660000000000
   have hu : 3 ≤ u := hx.low
   have hu' : u ≤ 5 := hx.high
   have h₀ : b ≤ 18 := hx.degree
@@ -426,7 +425,7 @@ theorem force_mixed (g : Concrete k f y) (hr : Seed f y R)
   Classical.byContradiction fun hn => h.large.not_ge (h.graph g hr hx (fun he => (hn he).elim))
 
 end Rich
-end Scalar7102.Raw
+end Scalar7105.Raw
 end
 end
 
@@ -437,7 +436,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7105.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -456,7 +455,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def primary : Trial := ⟨81,0,0,0,[13,10,3]⟩
+def primary : Trial := ⟨81,0,0,0,[14,10,3]⟩
 
 def possible (W : Trial) (b u : ℕ) :=
   3 ≤ u ∧ u ≤ 36 ∧ u ≤ 3*b ∧ b ≤ W.limit u
@@ -497,7 +496,7 @@ theorem Seed.select (hr : Seed f y R) (g : Concrete k f y) (hp : primary.Checked
   obtain ⟨h₁,h₂⟩ := hH.focus g hr hp (Reserve.one _ _ _ rfl rfl)
   exact ⟨H,h₁,h₁.possible hr h₂,hc⟩
 
-end Scalar7102.Raw
+end Scalar7105.Raw
 end
 end
 
@@ -508,7 +507,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Raw
+namespace Scalar7105.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -562,7 +561,7 @@ theorem second_fee (g : Concrete k f y)
 
 theorem accumulate (g : Concrete k f y) (hw : W.Checked) (hv : V.Checked)
     (hc : Cascade W V H.totalDegree (index H) n) : Rich f y R H n := by
-  refine ⟨h.toAtom,h.full,h.access,lt_of_not_ge fun hn => ?_⟩
+  refine ⟨h.toAtom,h.full,lt_of_not_ge fun hn => ?_⟩
   have hd := h.toRich.reserve g.toSetup hc.degree hc.order hc.initial
   obtain ⟨G,hG⟩ := hr.retry g.toSetup h.divides
     (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 92) _) hc.need)
@@ -576,7 +575,7 @@ theorem accumulate (g : Concrete k f y) (hw : W.Checked) (hv : V.Checked)
   exact hq.reject g hr (hc.last _ _ (hq.possible hr hq'))
 
 end Leader
-end Scalar7102.Raw
+end Scalar7105.Raw
 end
 end
 
@@ -587,7 +586,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Tests
+namespace Scalar7105.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -601,7 +600,7 @@ def mv (b u s a w : ℕ) :=
   let v := vRate u
   v*(20*v*(6*u*a+6*w*b)+12*u*w*s-220*u*w*v)
 
-def fee (b u a w : ℕ) := 116800^2*mv b u (originRate b u) a w
+def fee (b u a w : ℕ) := 116830^2*mv b u (originRate b u) a w
 
 theorem hv_eq (hs : 33*vRate u ≤ s) (b : ℕ) : (hv b u s:ℚ) = costH b u s := by
   have he : 220*u*vRate u ≤ 120*b*vRate u+18*u*s := by
@@ -632,7 +631,7 @@ theorem fee_eq (b u a w : ℕ) : (fee b u a w:ℚ) = 720*slice b u a w := by
 
 def Below (b u a w n : ℕ) := fee b u a w < 720*n
 def Ahead (b u n z : ℕ) :=
-  fee b u 47964 20240 + (z+1)*fee b u b u < (z+1)*720*n
+  fee b u 42660 18000 + (z+1)*fee b u b u < (z+1)*720*n
 
 instance : Decidable (Below b u a w n) := by unfold Below;infer_instance
 instance : Decidable (Ahead b u n z) := by unfold Ahead;infer_instance
@@ -643,14 +642,14 @@ theorem Below.sound (h : Below b u a w n) : slice b u a w < n := by
   linarith only [he]
 
 theorem Ahead.sound (h : Ahead b u n z) : Offset b u n z := by
-  have he : (fee b u 47964 20240:ℚ)+((z:ℚ)+1)*fee b u b u < ((z:ℚ)+1)*720*n := by
+  have he : (fee b u 42660 18000:ℚ)+((z:ℚ)+1)*fee b u b u < ((z:ℚ)+1)*720*n := by
     unfold Ahead at h
     exact_mod_cast h
   rw [fee_eq,fee_eq] at he
   unfold Offset Layers.discard
   linarith only [he]
 
-end Scalar7102.Tests
+end Scalar7105.Tests
 end
 end
 
@@ -661,7 +660,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7102.Tests
+namespace Scalar7105.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -671,11 +670,11 @@ def graphI (b u n : ℕ) (both : Bool) :=
   let s := graphSpeed b u
   let v := u-2
   3 ≤ u ∧ u ≤ 5 ∧ b ≤ 18 ∧
-  560000000000000*180*(6*s*v^2)+fee b u b u ≤
-    720*n + 560000000000000*180*(3*v^3) ∧
+  560660000000000*180*(6*s*v^2)+fee b u b u ≤
+    720*n + 560660000000000*180*(3*v^3) ∧
   (both = true → u = 5 →
-    560000000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
-      720*n + 560000000000000*180*((2*v-1)*(3*v^2)))
+    560660000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
+      720*n + 560660000000000*180*((2*v-1)*(3*v^2)))
 
 instance {both : Bool} : Decidable (graphI b u n both) := by
   unfold graphI
@@ -683,9 +682,9 @@ instance {both : Bool} : Decidable (graphI b u n both) := by
   infer_instance
 
 theorem graph_cleared {p q : ℕ}
-    (h : 560000000000000*180*p+fee b u b u ≤ 720*n+560000000000000*180*q) :
-    560000000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
-  have he : (560000000000000:ℚ)*180*p+fee b u b u ≤ 720*n+560000000000000*180*q := by
+    (h : 560660000000000*180*p+fee b u b u ≤ 720*n+560660000000000*180*q) :
+    560660000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
+  have he : (560660000000000:ℚ)*180*p+fee b u b u ≤ 720*n+560660000000000*180*q := by
     exact_mod_cast h
   rw [fee_eq] at he
   unfold Layers.discard
@@ -706,19 +705,19 @@ theorem graph_sound {both : Bool} (h : graphI b u n both) :
   linarith only [ht]
 
 def projectedI (b u s v n : ℕ) :=
-  116800^2*(2*b*v^2+4*u*v*s) < 4*n + 116800^2*(3*u*v^2)
+  116830^2*(2*b*v^2+4*u*v*s) < 4*n + 116830^2*(3*u*v^2)
 
 instance : Decidable (projectedI b u s v n) := by unfold projectedI;infer_instance
 
 theorem projected_sound (h : projectedI b u s v n) : projectedCost b u s v < n := by
-  have ht : (116800:ℚ)^2*(2*b*(v:ℚ)^2+4*u*v*s) <
-      4*n+116800^2*(3*u*(v:ℚ)^2) := by
+  have ht : (116830:ℚ)^2*(2*b*(v:ℚ)^2+4*u*v*s) <
+      4*n+116830^2*(3*u*(v:ℚ)^2) := by
     unfold projectedI at h
     exact_mod_cast h
   unfold projectedCost
   linarith only [ht]
 
-end Scalar7102.Tests
+end Scalar7105.Tests
 end
 end
 

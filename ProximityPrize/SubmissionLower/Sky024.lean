@@ -121,7 +121,7 @@ variable {E' : Type} [Field E'] [Algebra Ω E'] [Algebra (Generic 1) E']
 variable [IsScalarTower Ω (Generic 1) E'] {g : R →ₐ[Ω] E'}
 theorem Fibre.flat_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G b J Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hn : lineN J < p7000) (hp : 1 ≤ d) (hD : (d:ℚ) ≤ D) (hw : 44012*(w:ℚ) ≤ 14448*D)
+    (hn : lineN J < p7000) (hp : 1 ≤ d) (hD : (d:ℚ) ≤ D) (hw : 88024*(w:ℚ) ≤ 28896*D)
     (hg : Fibre (projected k J) g) (hspan : lifted g d w = ⊤) :
     reciprocal (P.L*D) * Γ.card ≤ D*lineH J := by
   have h₀ := (Nat.cast_nonneg _).trans hD
@@ -131,7 +131,7 @@ theorem Fibre.flat_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J
     exact max_le hD (by linarith only [hw,h₀])
   have hs : lifted g n w = ⊤ :=
     top_unique (hspan.ge.trans (lifted_order (le_max_left _ _) le_rfl))
-  have hw' : 44012*((if k then w else 0:ℕ) : ℚ) ≤ 14448*D := by
+  have hw' : 88024*((if k then w else 0:ℕ) : ℚ) ≤ 28896*D := by
     split
     · exact hw
     simp only [Nat.cast_zero,mul_zero];positivity
@@ -144,7 +144,7 @@ end Curve
 theorem Reading.flat (q : Reading (projected k C) D) (hp : C.IsPrime) (hd : dim C = 2)
     (hi : seedIdeal C = ⊥) (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72752) (hu : 101/100*D ≤ 3252) :
+    (hL : P.L ≤ 72769) (hu : 101/100*D ≤ 3252) :
     (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
   have hp' : (projected k C).IsPrime := hp.comap _
   have hd' := projected_dimension hp hd hi k
@@ -386,7 +386,7 @@ structure Panel (C : Ideal R) (P : Phase) (G : Decoders) (b : K) (Γ : Finset K)
   small : surfaceN C < p7000
   samples : On G b C Γ
   packet : ∃ t h, Packet G b t h ∧ Tuning P h ∧ Γ ⊆ t
-  weight : P.L ≤ 72752
+  weight : P.L ≤ 72769
   baseline : (surfaceSheet C size.le Γ.card).Span P 3252
 theorem Panel.flat (a : Panel C P G b Γ) {k : Bool} (qr : Reading (projected k C) D) :
     (surfaceSheet C a.size.le Γ.card).Span P (val 101000000*D) := by
@@ -797,9 +797,9 @@ theorem jet_mixed_gen {l : List System} (hl : ProperList l) (hd : dim Z₀ ≤ l
     mixed_pow hl hd axisU_good,mixed_pow hl hd (frame_good _ _)]
 theorem jet_mixed {l : List System} (hl : ProperList l) (hd : dim Z₀ ≤ l.length+1) :
     mixed Z₀ («Y»::l) =
-      29564*mixed Z₀ (axisU::l) + 7224*mixed Z₀ (frame 2 2::l) := by
-  simpa only [show 44012-7224*2 = 29564 by decide, Nat.cast_ofNat] using!
-    jet_mixed_gen hl hd 7224 44012 (by decide)
+      59128*mixed Z₀ (axisU::l) + 14448*mixed Z₀ (frame 2 2::l) := by
+  simpa only [show 88024-14448*2 = 59128 by decide, Nat.cast_ofNat] using!
+    jet_mixed_gen hl hd 14448 88024 (by decide)
 theorem jet_index {l : List System} (hl : ProperList l) (hd : dim Z₀ ≤ l.length+1) :
     2*mixed Z₀ (frame 1 1::l) ≤ mixed Z₀ (frame 2 2::l) := by
   have hh := mixed_mono hl hd ((frame_good _ _).pow _) (frame_good _ _) pair_plane
@@ -1034,7 +1034,7 @@ theorem PolarData.budget (h : PolarData Q N D x y a b) : Q ∈ Geo.budget x (y+1
   exact hl (mul_mem_mul hw (slab_budget (by omega : y-1 ≤ x-1) le_rfl a b h.bottom))
 theorem budget_bound {l : List System} (hl : ProperList l) (hd : dim J ≤ l.length+1)
     (hx : θ*(x:ℚ) ≤ g) (hy : (y:ℚ) ≤ g) (a b : ℕ) :
-    mixed J (budget x y a b::l) ≤ g/θ*(mixed J («Y»::l)/44012) +
+    mixed J (budget x y a b::l) ≤ g/θ*(mixed J («Y»::l)/88024) +
       (a*mixed J (S::l) + b*mixed J (T::l)) := by
   rw [budget,mixed_mul hl hd (frame_good _ _) ((S_good.pow _).mul (T_good.pow _)),
     mixed_mul hl hd (S_good.pow _) (T_good.pow _),mixed_pow hl hd S_good,mixed_pow hl hd T_good]
@@ -1043,7 +1043,7 @@ theorem budget_bound {l : List System} (hl : ProperList l) (hd : dim J ≤ l.len
 theorem PlaneLaw.polar_bound (q : PlaneLaw Z₀ F d) (hd : dim Z₀ = 3) (hg : degreeG Z₀ ≤ g)
     {l : List System} (hl : ProperList l) (hj : dim J ≤ l.length+1) (a b : ℕ) :
     mixed J (budget (planeX F) (planeY F+1) a b::l) ≤
-      (g+1)/θ*(mixed J («Y»::l)/44012) + (a*mixed J (S::l) + b*mixed J (T::l)) := by
+      (g+1)/θ*(mixed J («Y»::l)/88024) + (a*mixed J (S::l) + b*mixed J (T::l)) := by
   have hf := (q.fee_le hd).trans hg
   have hy := (Dual.slope.le_fee (by exact_mod_cast q.xy)).trans hf
   unfold Plane.fee at hf
