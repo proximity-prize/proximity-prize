@@ -970,10 +970,10 @@ structure Frame (P : Phase) (E : ℚ) : Prop where
   early : 3*P.early*(23/5000:ℚ)*(171/20000-gap) ≤ P.late*(171/20000:ℚ)^2
   late : 3*P.late*(23/5000:ℚ)*(261/20000-gap) ≤ P.late*(261/20000:ℚ)^2
   eta : P.late*p*norm E*E ≤ 3*gap*scale
-  cap : 34*reverseNorm E*E ≤ 49/1000*p*gap
-  forward : 34*norm E*E ≤ 7/2000*p*gap
-  line : P.L₀+94776*θ ≤ P.L
-  high : 2*max (94776+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
+  cap : 36*reverseNorm E*E ≤ 49/1000*p*gap
+  forward : 36*norm E*E ≤ 7/2000*p*gap
+  line : P.L₀+94756*θ ≤ P.L
+  high : 2*max (94756+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
 theorem frame_first : Frame first E₁ := by
   constructor <;> norm_num [first,E₁,A,B,V,θ,norm,reverseNorm,gap,p,scale,val,unit,
     Certificate.rat,max_def]
@@ -1040,14 +1040,14 @@ theorem Frame.eta_bill (h : Frame P E) (ha : Active z r) {n : ℚ} (hn : 0 ≤ n
   linarith only [h₁,h₂]
 theorem Frame.census_caps (h : Frame P E) (ha : val 900000 < z.t)
     {n n' H : ℚ} (hn : 0 < n) (hn' : 0 ≤ n') (hh : 0 ≤ H)
-    (hcap : (z.t-9/20000)*gap*n' ≤ 34*reverseNorm E*E) :
+    (hcap : (z.t-9/20000)*gap*n' ≤ 36*reverseNorm E*E) :
     Caps (z.t-9/20000) n n' H := by
   norm_num [val,unit,Certificate.rat] at ha
   refine ⟨by linarith only [ha],hn,hn',hh,?_⟩
   apply le_of_mul_le_mul_right _ gap_pos
   linarith only [hcap,h.cap]
 theorem Frame.census_forward (h : Frame P E) (ha : val 900000 < z.t)
-    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ 34*norm E*E) : n < p := by
+    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ 36*norm E*E) : n < p := by
   norm_num [val,unit,Certificate.rat] at ha
   have hh := hcap.trans h.forward
   unfold gap at hh
@@ -1063,7 +1063,7 @@ structure Charged (P : Phase) (z : Entry) : Prop extends z.Basic where
   inside : val P.s * z.Q ≤ z.H
   front : z.G/2 ≤ z.H
   reverseHalf : z.G/2 ≤ z.J
-  limit : z.N ≤ 187
+  limit : z.N ≤ 246
 structure Price (z : Entry) (u ρ top : ℚ) : Prop where
   cost : z.G/2+u*z.N ≤ z.H
   side : z.G/2+ρ*u*z.N ≤ z.J

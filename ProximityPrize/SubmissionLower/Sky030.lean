@@ -515,7 +515,7 @@ structure Pattern (U : Submodule L Source2) (h : ℕ) {μ : ℚ} (rows : Iris71.
   weight : rows.scale = (3*h*11003:ℕ)
   rank : rows.R = levelRank U h
 theorem Supply.pattern_first (s : Supply g w t h U) : Pattern U h s.first := ⟨rfl,rfl,rfl⟩
-theorem Supply.pattern_second (s : Supply g w t h U) (h' : 1155 ≤ h) :
+theorem Supply.pattern_second (s : Supply g w t h U) (h' : 1237 ≤ h) :
     Pattern U h (s.second h') := ⟨rfl,rfl,rfl⟩
 theorem Scale.factor_pos (r : Scale h a b) : 0 < factor (3*h*b) := by
   have hh : 0 < h := by have := r.low;omega

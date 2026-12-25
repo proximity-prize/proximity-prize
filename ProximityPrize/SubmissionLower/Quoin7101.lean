@@ -73,14 +73,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 def credit (p : ℚ) :=
   if p ≤ μ then ρ*(p-μ) else if p ≤ Λ then ρ*(p-μ)/(1-p) else p-μ
@@ -139,14 +139,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {x r y l u a c v t : ℚ}
 theorem test_bound (hx : 0 ≤ x) (hx' : x ≤ 80/1000)
@@ -191,14 +191,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {ι : Type*} [DecidableEq ι] {s b w : Finset ι} {p f g : ι → ℚ}
 def frac (s : Finset ι) : ℚ := s.card / N₀
@@ -262,14 +262,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {ι : Type*} [DecidableEq ι] {s b w : Finset ι} {p f g : ι → ℚ}
 theorem pick_top (h : frac b ≤ 22/100) (hf : ∀ i ∈ b, 0 ≤ f i) :
@@ -327,14 +327,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {ι : Type*} [DecidableEq ι] {s b w : Finset ι} {p f g : ι → ℚ}
 variable {x r y t : ℚ}
@@ -391,14 +391,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {ι : Type*} [DecidableEq ι] {s b w : Finset ι} {p f g : ι → ℚ}
 def Pass (w b : Finset ι) (p : ι → ℚ) : Prop :=
@@ -407,7 +407,7 @@ def Pass (w b : Finset ι) (p : ι → ℚ) : Prop :=
 def score (w b : Finset ι) (p : ι → ℚ) :=
   part b (fun i => credit (p i)) + part (w \ b) (fun i => debit (p i))
 theorem label_bound (hw : w.card = 262144) (hb : b ⊆ w)
-    (hmin : 178460 ≤ b.card) (hmax : b.card ≤ 199262)
+    (hmin : 178450 ≤ b.card) (hmax : b.card ≤ 199262)
     (ha : part w (fun i => loss (p i)) ≤ 15/100)
     (hh : frac (hot p w) ≤ 22/100)
     (hy : part w p ≤ μ) (htest : Pass w b p) :
@@ -423,7 +423,7 @@ theorem label_bound (hw : w.card = 262144) (hb : b ⊆ w)
     unfold x
     rw [frac_sdiff hb,hw']
     unfold frac
-    linarith [show (178460 : ℚ) ≤ b.card by exact_mod_cast hmin]
+    linarith [show (178450 : ℚ) ≤ b.card by exact_mod_cast hmin]
   have hx' : x ≤ 80/1000 := by
     unfold x
     rw [frac_sdiff hb,hw']
@@ -472,14 +472,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {ι : Type*} [DecidableEq ι] {s b w : Finset ι} {p f g : ι → ℚ}
 theorem second (hw : w.card = 262144)
@@ -522,14 +522,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {«Z» : Type*} {c : Finset «Z»}
 structure Law (c : Finset «Z») where
@@ -623,21 +623,21 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {«Z» : Type*} {c : Finset «Z»}
 variable {ι : Type*} [DecidableEq ι] {w : Finset ι} {b : «Z» → Finset ι}
 structure Codes (c : Finset «Z») (w : Finset ι) (b : «Z» → Finset ι) : Prop where
   size : w.card = 262144
   contained : ∀ z ∈ c, b z ⊆ w
-  many : ∀ z ∈ c, 178460 ≤ (b z).card
+  many : ∀ z ∈ c, 178450 ≤ (b z).card
   few : ∀ z ∈ c, (b z).card ≤ 199262
   pair : ∀ z ∈ c, ∀ y ∈ c, y ≠ z → (b z ∩ b y).card ≤ 136381
 namespace Codes
@@ -649,8 +649,8 @@ theorem mean : part w (d.miss b) ≤ μ := by
   intro z hz
   unfold frac
   rw [card_sdiff_of_subset (h.contained z hz),h.size]
-  have hc : (262144 - (b z).card : ℕ) ≤ 83684 := by have := h.many z hz; omega
-  linarith [show (((262144 - (b z).card : ℕ) : ℚ)) ≤ 83684 by exact_mod_cast hc]
+  have hc : (262144 - (b z).card : ℕ) ≤ 83694 := by have := h.many z hz; omega
+  linarith [show (((262144 - (b z).card : ℕ) : ℚ)) ≤ 83694 by exact_mod_cast hc]
 theorem row {z : «Z»} (hz : z ∈ c) :
     4792/10000 ≤ frac (w \ b z) + part (b z) (d.miss b) := by
   classical
@@ -693,14 +693,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {«Z» : Type*} {c : Finset «Z»}
 variable {ι : Type*} [DecidableEq ι] {w : Finset ι} {b : «Z» → Finset ι}
@@ -728,14 +728,14 @@ noncomputable section
 namespace Koala73.Quoin71
 open Finset
 open scoped Classical
-local notation "μ" => (83684 / 262144 : ℚ)
+local notation "μ" => (83694 / 262144 : ℚ)
 local notation "ρ" => (211 / 1000 : ℚ)
 local notation "Λ" => (789 / 1000 : ℚ)
-local notation "α₀" => (178460 / 262144 : ℚ)
-local notation "γ₀" => (178460 / 262144 - 141401 / 262144 : ℚ)
+local notation "α₀" => (178450 / 262144 : ℚ)
+local notation "γ₀" => (178450 / 262144 - 141401 / 262144 : ℚ)
 local notation "κ₀" => (5005 / 10000 : ℚ)
-local notation "η₀" => (178460 / 262144 : ℚ)
-local notation "ε₀" => (5 / 100000 : ℚ)
+local notation "η₀" => (178450 / 262144 : ℚ)
+local notation "ε₀" => (1 / 50000 : ℚ)
 local notation "N₀" => (262144 : ℚ)
 variable {«Z» : Type*} {c : Finset «Z»}
 variable {ι : Type*} [DecidableEq ι] {w : Finset ι} {b : «Z» → Finset ι}
@@ -814,16 +814,16 @@ theorem expect_cut_quoin71 (hp : 0 < W.total) (ha : ∀ z ∈ c, 1000 * W.m z �
   change W.m z / W.total * (t z : ℚ) * W.total = _
   field_simp
 theorem fit_quoin71 {a m n q : ℕ} {u M : ℚ} (ha : 0 < a) (hm : m ≤ 10*a) (hn : n ≤ 2*a)
-    (hq : q ≤ 262144) (ht : 261900*(a : ℚ) ≤ M) (hu : 0 ≤ u)
+    (hq : q ≤ 120743) (ht : 261900*(a : ℚ) ≤ M) (hu : 0 ≤ u)
     (he : u*M ≤ ↑(q*m + Window.spanCost (q-min q 5020)*n)+1) :
-    u/262144 ≤ 5005/10000 * ((q : ℚ)/262144-5020/262144)^2 + 5/100000 := by
+    u/262144 ≤ 5005/10000 * ((q : ℚ)/262144-5020/262144)^2 + 1/50000 := by
   have ha' : (1 : ℚ) ≤ a := by exact_mod_cast ha
-  have hh : 4*(q*m + Window.spanCost (q-min q 5020)*n) ≤ 4*(262144*(10*a))+ (q-min q 5020)*(q-min q 5020)*(2*a) := by
+  have hh : 4*(q*m + Window.spanCost (q-min q 5020)*n) ≤ 4*(120743*(10*a))+ (q-min q 5020)*(q-min q 5020)*(2*a) := by
     rw [mul_add,← mul_assoc 4 (Window.spanCost (q-min q 5020)),mul_comm 4 (Window.spanCost (q-min q 5020))]
     exact Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.mul_le_mul hq hm))
       (Nat.mul_le_mul (Window.span_le (q-min q 5020)) hn)
   have hh' : 4*((q : ℚ)*m + Window.spanCost (q-min q 5020)*(n : ℚ)) ≤
-      4*(262144*(10*(a : ℚ)))+ ((q-min q 5020 : ℕ) : ℚ)*↑(q-min q 5020 : ℕ)*(2*a) := by exact_mod_cast hh
+      4*(120743*(10*(a : ℚ)))+ ((q-min q 5020 : ℕ) : ℚ)*↑(q-min q 5020 : ℕ)*(2*a) := by exact_mod_cast hh
   have lower : ((q-min q 5020 : ℕ) : ℚ)*↑(q-min q 5020 : ℕ) ≤ ((q:ℚ)-5020)^2 := by
     rcases le_total q 5020 with h|h
     · rw [min_eq_left h,Nat.sub_self,Nat.cast_zero,mul_zero]
@@ -867,12 +867,13 @@ theorem Weights.contradiction_quoin71 (W : Weights c j w P 262144) (h : Codes c 
   apply Quoin71.force h D
   intro z hz T ht e hs he'
   obtain ⟨g,hg',hc',ho⟩ := Lough.test_weight v r hv hv' hb hon he hc hg ht hs hz he'
-  have hq : e ≤ 262144 := by have := (card_le_card ht).trans_eq h.size; omega
+  -- The compulsory 141401 sites leave at most 120743 extras.
+  have hq : e ≤ 120743 := by have := (card_le_card ht).trans_eq h.size; omega
   let t (y : «Z») := e - (T \ A y).card
   have hd : 0 ≤ D.expect (fun y => (t y : ℚ)) :=
     sum_nonneg fun i hi => mul_nonneg (D.nonneg i hi) (Nat.cast_nonneg _)
   exact fit_quoin71 ha hm hn hq htot hd (W.expect_cut_quoin71 hp ha' hg' hc' t
-    (fun y _ => (Nat.sub_le _ _).trans hq) ho)
+    (fun y _ => (Nat.sub_le _ _).trans (hq.trans (by decide))) ho)
 end Koala73.Geometry
 end
 end
@@ -992,4 +993,3 @@ variable {B : Forms J} {G : ℕ → Forms J}
 end Koala73.Slices.Orbit.QuoinScreen71
 end
 end
-

@@ -939,12 +939,12 @@ theorem cross_total {C : Finset (Ideal R)}
     (hN : (∑ J ∈ C, lineN J) ≤ degreeG P * degreeJ P / Link.c θ)
     (hR : (∑ J ∈ C, lineR J) ≤ degreeG P * degreeJ P / Link.c θ)
     (hY : (∑ J ∈ C, mixed J [«Y»]) ≤ 11003*degreeJ P*degreeJ P / Link.c θ)
-    (hg : degreeG P ≤ 401) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
+    (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
     (g : Decoders) (s : K) (Γ : Finset K) :
     (∑ J ∈ C, ((taken g s Γ J).card:ℚ)) ≤
       (Census.p+1)*degreeG P * degreeJ P / Link.c θ + 7*degreeJ P^2 / Link.c θ := by
   have h₀ : degreeG P * degreeJ P / Link.c θ < Census.p := by
-    have hu := mul_le_mul hg hj hr (by norm_num : (0:ℚ) ≤ 401)
+    have hu := mul_le_mul hg hj hr (by norm_num : (0:ℚ) ≤ 413)
     norm_num [Link.c,θ,Census.p]
     linarith only [hu]
   have h (J : Ideal R) (h : J ∈ C) : ((taken g s Γ J).card:ℚ) ≤
@@ -1004,7 +1004,7 @@ open Finset
 open scoped Classical
 theorem Data.incidence (e : Data P F) (hi : degreeI P = 0)
     {f : JetRing} {b : ℕ} (j : JetLaw P f b a)
-    (hg : degreeG P ≤ 401) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
+    (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
     (hz : On g s P Γ) (pk : Packet g s t h) (ht : Tuning c h) (hΓ : Γ ⊆ t)
     (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (h₀ : ∀ z ∈ Γ, ∀ J : Ideal R, J.IsPrime → dim J = 1 → P ≤ J → pEquation ∈ J →
@@ -1037,7 +1037,7 @@ theorem Data.incidence (e : Data P F) (hi : degreeI P = 0)
   linarith only [hd,hcard]
 theorem Data.charge (e : Data P F) (hi : degreeI P = 0)
     {f : JetRing} {b : ℕ} (j : JetLaw P f b a)
-    (hg : degreeG P ≤ 401) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
+    (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
     (hz : On g s P Γ) (pk : Packet g s t h) (ht : Tuning c h) (hΓ : Γ ⊆ t)
     (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ) :
     reciprocal (c.L₂ * degreeG P) * ((Γ.card:ℚ) - (planeX F:ℚ)^2 -
@@ -1242,7 +1242,7 @@ theorem Host.echo_fees (q : Host c E P false z g s t Γ h I D sh cv)
   linarith only [sq_nonneg z.R]
 theorem Host.echo_dues (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
-    (e : Echo.Data P F) (b : InGraph P F H) (hg : z.G ≤ 401)
+    (e : Echo.Data P F) (b : InGraph P F H) (hg : z.G ≤ 413)
     (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ) : ∃ u v, Dues c z u v := by
   have hr := q.drowsy_height e.plane e.law e.first
   have hi := q.drowsy_free e.law e.first e.second

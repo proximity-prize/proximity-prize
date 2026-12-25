@@ -329,9 +329,9 @@ structure Family where
   r : I → K
   g : Decoders
   labels : Finset K
-  count : 186150464405449706 = labels.card
-  mass : ∀ z ∈ labels, 178460 ≤ (marks r (g z)).card
-  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 132011
+  many : 1 < labels.card
+  mass : ∀ z ∈ labels, 178450 ≤ (marks r (g z)).card
+  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 131950
   inj : Set.InjOn g (labels : Set K)
 
 namespace Family
@@ -349,17 +349,17 @@ theorem mem_hits : i ∈ f.hits z ↔ eval (P1.node i) (f.g z) = f.r i := by
 theorem mem_misses : i ∈ f.misses z ↔ eval (P1.node i) (f.g z) ≠ f.r i := by
   rw [misses, mem_compl, mem_hits]
 
-theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83684 := by
-  have hh : 178460 ≤ (f.hits z).card := f.mass z hz
+theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83694 := by
+  have hh : 178450 ≤ (f.hits z).card := f.mass z hz
   rw [misses, card_compl, IRSProfile.card_index]
   omega
 
 theorem choose_hits (hz : z ∈ f.labels) :
-    ∃ s ⊆ f.hits z, s.card = 178460 :=
+    ∃ s ⊆ f.hits z, s.card = 178450 :=
   exists_subset_card_eq (f.mass z hz)
 
 theorem pair_hits (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
-    (f.hits z ∩ f.hits y).card ≤ 132011 := by
+    (f.hits z ∩ f.hits y).card ≤ 131950 := by
   have h : (f.hits z ∩ f.hits y).card ≤ (f.g z - f.g y).natDegree := by
     apply Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero
       (sub_ne_zero.mpr (f.distinct hz hy hne)) P1.node.injective.injOn
@@ -369,13 +369,13 @@ theorem pair_hits (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
   exact h.trans ((natDegree_sub_le ..).trans (max_le (f.degree hz) (f.degree hy)))
 
 theorem pair_misses (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
-    130133 ≤ (f.misses z ∪ f.misses y).card := by
+    130194 ≤ (f.misses z ∪ f.misses y).card := by
   have h := f.pair_hits hz hy hne
   rw [misses, misses, ← compl_inter, card_compl, IRSProfile.card_index]
   omega
 
 theorem outside_misses (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y)
-    {zeros : Finset I} (hzero : f.misses y ⊆ zeros) (hsmall : zeros.card ≤ 102302) :
+    {zeros : Finset I} (hzero : f.misses y ⊆ zeros) (hsmall : zeros.card ≤ 102332) :
     27830 ≤ (f.misses z \ zeros).card := by
   have h := f.pair_misses hz hy hne
   have sub : f.misses z ∪ f.misses y ⊆ f.misses z \ zeros ∪ zeros := by
@@ -389,7 +389,7 @@ theorem outside_misses (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ 
   omega
 
 theorem pair : ∃ z ∈ f.labels, ∃ y ∈ f.labels, z ≠ y := by
-  exact Finset.one_lt_card.mp (show 1 < f.labels.card by rw [← f.count]; decide)
+  exact Finset.one_lt_card.mp f.many
 
 end Family
 
@@ -439,7 +439,7 @@ theorem miss_eval (z : K) (i : I) :
     eval (P1.node i) (f.missLoc z) = 0 ↔ i ∈ f.misses z :=
   locator_eval P1.node _ P1.node.injective i
 
-theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83684 := by
+theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83694 := by
   rw [missLoc, locator_degree]
   exact f.size_misses hz
 
@@ -451,46 +451,6 @@ theorem interpolate (z : K) (i : I) :
   · rw [not_not.mp (mt f.mem_misses.mpr h)]
 
 end Family
-
-structure Sector (f : Family) where
-  pole : Polynomial K
-  lift : Polynomial K
-  denom : Decoders
-  loss : ℕ
-  center : K
-  chord : Chord f.r f.g f.labels pole lift denom loss center
-  upper : pole.natDegree ≤ loss + 940
-
-namespace Sector
-
-variable {f : Family} (s : Sector f)
-
-def gap : ℕ := s.pole.natDegree - s.loss
-
-theorem gap_le : s.gap ≤ 940 := by
-  unfold gap
-  have := s.upper
-  omega
-
-theorem cap {z : K} (hz : z ∈ f.labels) : (f.g z).natDegree ≤ 131071 + s.gap := by
-  have hd := s.chord.degree z hz
-  unfold gap
-  omega
-
-end Sector
-
-theorem low_of_exclude (exclude : ∀ (f : Family), Sector f → False) :
-    GoalPacket7101.Exclude 0 940 := by
-  intro r g t B V F a w h nt mass lo hi
-  have degree : ∀ {z}, z ∈ t → (g z).natDegree ≤ 132011 := by
-    intro z hz
-    have hd := h.degree z hz
-    omega
-  exact exclude ⟨r,g,t,nt,mass,degree,h.inj⟩ ⟨B,V,F,a,w,h,hi⟩
-
-theorem restrict_low (h : GoalPacket7101.Exclude 0 940) : GoalPacket7101.Low := by
-  intro r g t B V F a w hc nt mass lo hi
-  exact h hc nt mass (by omega) hi
 
 end Aster71
 end
@@ -862,7 +822,7 @@ namespace Family
 variable (f : Family) {z y : K}
 
 theorem fits (hz : z ∈ f.labels) :
-    Fit 132012 215696 (f.g z*f.missLoc z) (f.missLoc z) := by
+    Fit 131952 215646 (f.g z*f.missLoc z) (f.missLoc z) := by
   have h := f.miss_degree hz
   refine ⟨natDegree_mul_le.trans ?_, .inr (by omega)⟩
   have := f.degree hz
@@ -879,20 +839,20 @@ theorem independent (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) 
   exact mul_ne_zero (mul_ne_zero (sub_ne_zero.mpr (f.distinct hz hy hne)) (f.miss_ne z))
     (f.miss_ne y)
 
-structure Basis extends Duo P1.node f.r univ 132012 where
+structure Basis extends Duo P1.node f.r univ 131952 where
   d : ℕ
-  leftSize : a + d = 197078
-  rightSize : b = 197078 + d
+  leftSize : a + d = 197048
+  rightSize : b = 197048 + d
   range : d ≤ 18618
 
 theorem basis : Nonempty f.Basis := by
-  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ 132012
+  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ 131952
   obtain ⟨z,hz,y,hy,hne⟩ := f.pair
   have bound := b.bound P1.node.injective (f.fits_matches z) (f.fits hz)
     (f.fits_matches y) (f.fits hy) (f.independent hz hy hne)
   have ht := b.sum
   rw [card_univ, IRSProfile.card_index] at ht
-  exact ⟨⟨b,b.b-197078,by omega,by omega, by omega⟩⟩
+  exact ⟨⟨b,b.b-197048,by omega,by omega, by omega⟩⟩
 
 theorem one_simple_root {i : I} (hi : i ∈ f.misses z) :
     ¬ (Polynomial.X-C (P1.node i))*(Polynomial.X-C (P1.node i)) ∣ f.missLoc z := by
@@ -923,8 +883,8 @@ variable {f : Family} (b : f.Basis) {z : K}
 structure Locator (z : K) where
   L : Polynomial K
   M : Polynomial K
-  smallL : Small b.a 215696 L
-  smallM : Small b.b 215696 M
+  smallL : Small b.a 215646 L
+  smallM : Small b.b 215646 M
   numerator : f.g z * f.missLoc z = L*b.P + M*b.R
   denominator : f.missLoc z = L*b.Q + M*b.S
 

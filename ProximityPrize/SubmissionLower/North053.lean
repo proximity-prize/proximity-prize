@@ -951,10 +951,10 @@ theorem find_slope (hv : degreeOf 1 P = 1) :
 def WeakPrices (f : K → Polynomial L) (Γ : Finset K) (E : ℕ) : Prop :=
   ∀ {Δ : Finset K}, Δ ⊆ Γ → ∀ {P : Panel}, P ≠ 0 → degreeOf 1 P = 1 →
     jdeg P ≤ 3 → degreeOf 0 (slope P) ≤ 1 → degreeOf 3 P + 3 ≤ E →
-    Solves f Δ P → Δ.card ≤ 9282*E+41
+    Solves f Δ P → Δ.card ≤ 9639*E+41
 theorem GridData.full (h : GridData A f Γ) (hE : 42614129160 ≤ E)
     (hw : WeakPrices f Γ E) (hn : P ≠ 0) (hv : degreeOf 1 P ≤ 1) (hu : jdeg P ≤ 3)
-    (he : degreeOf 3 P + 3 ≤ E) (hf : Solves f Γ P) : Γ.card ≤ 9300*E := by
+    (he : degreeOf 3 P + 3 ≤ E) (hf : Solves f Γ P) : Γ.card ≤ 9650*E := by
   by_cases hz : degreeOf 1 P = 0
   · have hc := ValuePrices.cubic h.values hE hn hz hu (by omega) hf
     omega

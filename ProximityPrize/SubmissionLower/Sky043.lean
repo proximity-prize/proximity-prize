@@ -75,32 +75,32 @@ set_option maxHeartbeats 16000000
 set_option maxRecDepth 24000
 namespace Iris71.Certificate.Data
 def params880 : Parameters :=
-  ⟨13409300, 6859000, 5261000, 7161000,
+  ⟨13084000, 6533800, 5300000, 6775000,
     cfg880G, cfg880H, cfg880g, cfg880h⟩
 def bin880 : ℕ → Bin
-  | 0 => ⟨1625, X880_0, table880_0⟩
-  | 1 => ⟨2925, X880_1, table880_1⟩
-  | 2 => ⟨3575, X880_2, table880_2⟩
-  | 3 => ⟨3900, X880_3, table880_3⟩
-  | 4 => ⟨4225, X880_4, table880_4⟩
-  | 5 => ⟨4550, X880_5, table880_5⟩
-  | 6 => ⟨4750, X880_6, table880_6⟩
-  | 7 => ⟨4900, X880_7, table880_7⟩
-  | 8 => ⟨5020, X880_8, table880_8⟩
-  | 9 => ⟨5120, X880_9, table880_9⟩
-  | 10 => ⟨5200, X880_10, table880_10⟩
-  | 11 => ⟨5280, X880_11, table880_11⟩
-  | 12 => ⟨5360, X880_12, table880_12⟩
-  | 13 => ⟨5440, X880_13, table880_13⟩
-  | 14 => ⟨5520, X880_14, table880_14⟩
-  | 15 => ⟨5600, X880_15, table880_15⟩
-  | 16 => ⟨5680, X880_16, table880_16⟩
-  | 17 => ⟨5760, X880_17, table880_17⟩
-  | 18 => ⟨5860, X880_18, table880_18⟩
-  | 19 => ⟨5980, X880_19, table880_19⟩
-  | 20 => ⟨6150, X880_20, table880_20⟩
-  | 21 => ⟨6400, X880_21, table880_21⟩
-  | _ => ⟨6700, X880_22, table880_22⟩
+  | 0 => ⟨1728, X880_0, table880_0⟩
+  | 1 => ⟨3111, X880_1, table880_1⟩
+  | 2 => ⟨3802, X880_2, table880_2⟩
+  | 3 => ⟨4147, X880_3, table880_3⟩
+  | 4 => ⟨4493, X880_4, table880_4⟩
+  | 5 => ⟨4839, X880_5, table880_5⟩
+  | 6 => ⟨5051, X880_6, table880_6⟩
+  | 7 => ⟨5211, X880_7, table880_7⟩
+  | 8 => ⟨5338, X880_8, table880_8⟩
+  | 9 => ⟨5445, X880_9, table880_9⟩
+  | 10 => ⟨5530, X880_10, table880_10⟩
+  | 11 => ⟨5615, X880_11, table880_11⟩
+  | 12 => ⟨5700, X880_12, table880_12⟩
+  | 13 => ⟨5785, X880_13, table880_13⟩
+  | 14 => ⟨5870, X880_14, table880_14⟩
+  | 15 => ⟨5955, X880_15, table880_15⟩
+  | 16 => ⟨6040, X880_16, table880_16⟩
+  | 17 => ⟨6125, X880_17, table880_17⟩
+  | 18 => ⟨6232, X880_18, table880_18⟩
+  | 19 => ⟨6359, X880_19, table880_19⟩
+  | 20 => ⟨6540, X880_20, table880_20⟩
+  | 21 => ⟨6806, X880_21, table880_21⟩
+  | _ => ⟨7125, X880_22, table880_22⟩
 theorem validBin880_0 : (bin880 0).Valid params880 :=
   ⟨Table.ok.sound (by decide +kernel),
     fun x h => rows880_0Gbound x h, fun x h => rows880_0Hbound x h,
@@ -219,49 +219,49 @@ theorem validBin880_22 : (bin880 22).Valid params880 :=
 theorem select880 {Q : ℚ} {L : Layers (rat 100000000 params880.mass)}
     (H : Pressure L (rat 100000000 250000) (rat 100000000 params880.gap) (rat 100000000 205000) Q) :
     ∃ i < 23, (bin880 i).Selected L Q ∧ (bin880 i).Valid params880 := by
-  rcases lt_or_ge Q (rat 200 1625) with hi|lo1
+  rcases lt_or_ge Q (rat 200 1728) with hi|lo1
   · exact ⟨0,by decide,⟨hi.le,X880_0pay⟩,validBin880_0⟩
-  rcases lt_or_ge Q (rat 200 2925) with hi|lo2
+  rcases lt_or_ge Q (rat 200 3111) with hi|lo2
   · exact ⟨1,by decide,⟨hi.le,X880_1pay H lo1⟩,validBin880_1⟩
-  rcases lt_or_ge Q (rat 200 3575) with hi|lo3
+  rcases lt_or_ge Q (rat 200 3802) with hi|lo3
   · exact ⟨2,by decide,⟨hi.le,X880_2pay H lo2⟩,validBin880_2⟩
-  rcases lt_or_ge Q (rat 200 3900) with hi|lo4
+  rcases lt_or_ge Q (rat 200 4147) with hi|lo4
   · exact ⟨3,by decide,⟨hi.le,X880_3pay H lo3⟩,validBin880_3⟩
-  rcases lt_or_ge Q (rat 200 4225) with hi|lo5
+  rcases lt_or_ge Q (rat 200 4493) with hi|lo5
   · exact ⟨4,by decide,⟨hi.le,X880_4pay H lo4⟩,validBin880_4⟩
-  rcases lt_or_ge Q (rat 200 4550) with hi|lo6
+  rcases lt_or_ge Q (rat 200 4839) with hi|lo6
   · exact ⟨5,by decide,⟨hi.le,X880_5pay H lo5⟩,validBin880_5⟩
-  rcases lt_or_ge Q (rat 200 4750) with hi|lo7
+  rcases lt_or_ge Q (rat 200 5051) with hi|lo7
   · exact ⟨6,by decide,⟨hi.le,X880_6pay H lo6⟩,validBin880_6⟩
-  rcases lt_or_ge Q (rat 200 4900) with hi|lo8
+  rcases lt_or_ge Q (rat 200 5211) with hi|lo8
   · exact ⟨7,by decide,⟨hi.le,X880_7pay H lo7⟩,validBin880_7⟩
-  rcases lt_or_ge Q (rat 200 5020) with hi|lo9
+  rcases lt_or_ge Q (rat 200 5338) with hi|lo9
   · exact ⟨8,by decide,⟨hi.le,X880_8pay H lo8⟩,validBin880_8⟩
-  rcases lt_or_ge Q (rat 200 5120) with hi|lo10
+  rcases lt_or_ge Q (rat 200 5445) with hi|lo10
   · exact ⟨9,by decide,⟨hi.le,X880_9pay H lo9⟩,validBin880_9⟩
-  rcases lt_or_ge Q (rat 200 5200) with hi|lo11
+  rcases lt_or_ge Q (rat 200 5530) with hi|lo11
   · exact ⟨10,by decide,⟨hi.le,X880_10pay H lo10⟩,validBin880_10⟩
-  rcases lt_or_ge Q (rat 200 5280) with hi|lo12
+  rcases lt_or_ge Q (rat 200 5615) with hi|lo12
   · exact ⟨11,by decide,⟨hi.le,X880_11pay H lo11⟩,validBin880_11⟩
-  rcases lt_or_ge Q (rat 200 5360) with hi|lo13
+  rcases lt_or_ge Q (rat 200 5700) with hi|lo13
   · exact ⟨12,by decide,⟨hi.le,X880_12pay H lo12⟩,validBin880_12⟩
-  rcases lt_or_ge Q (rat 200 5440) with hi|lo14
+  rcases lt_or_ge Q (rat 200 5785) with hi|lo14
   · exact ⟨13,by decide,⟨hi.le,X880_13pay H lo13⟩,validBin880_13⟩
-  rcases lt_or_ge Q (rat 200 5520) with hi|lo15
+  rcases lt_or_ge Q (rat 200 5870) with hi|lo15
   · exact ⟨14,by decide,⟨hi.le,X880_14pay H lo14⟩,validBin880_14⟩
-  rcases lt_or_ge Q (rat 200 5600) with hi|lo16
+  rcases lt_or_ge Q (rat 200 5955) with hi|lo16
   · exact ⟨15,by decide,⟨hi.le,X880_15pay H lo15⟩,validBin880_15⟩
-  rcases lt_or_ge Q (rat 200 5680) with hi|lo17
+  rcases lt_or_ge Q (rat 200 6040) with hi|lo17
   · exact ⟨16,by decide,⟨hi.le,X880_16pay H lo16⟩,validBin880_16⟩
-  rcases lt_or_ge Q (rat 200 5760) with hi|lo18
+  rcases lt_or_ge Q (rat 200 6125) with hi|lo18
   · exact ⟨17,by decide,⟨hi.le,X880_17pay H lo17⟩,validBin880_17⟩
-  rcases lt_or_ge Q (rat 200 5860) with hi|lo19
+  rcases lt_or_ge Q (rat 200 6232) with hi|lo19
   · exact ⟨18,by decide,⟨hi.le,X880_18pay H lo18⟩,validBin880_18⟩
-  rcases lt_or_ge Q (rat 200 5980) with hi|lo20
+  rcases lt_or_ge Q (rat 200 6359) with hi|lo20
   · exact ⟨19,by decide,⟨hi.le,X880_19pay H lo19⟩,validBin880_19⟩
-  rcases lt_or_ge Q (rat 200 6150) with hi|lo21
+  rcases lt_or_ge Q (rat 200 6540) with hi|lo21
   · exact ⟨20,by decide,⟨hi.le,X880_20pay H lo20⟩,validBin880_20⟩
-  rcases lt_or_ge Q (rat 200 6400) with hi|lo22
+  rcases lt_or_ge Q (rat 200 6806) with hi|lo22
   · exact ⟨21,by decide,⟨hi.le,X880_21pay H lo21⟩,validBin880_21⟩
   exact ⟨22,by decide,⟨(cap880 H).le,X880_22pay H lo22⟩,validBin880_22⟩
 def params1080 : Parameters :=
@@ -612,10 +612,10 @@ theorem survey (d : Supply g w₀ Γ h U₁) (l : Scale h a₁ b₁)
   refine ⟨l.weigh g w₀ Γ,⟨by positivity,by positivity,?_⟩,hc,l.box g w₀ Γ,
     d.eyesAll l h',d.eyesBoth l h',d.eyesS l h',d.eyesT l h'⟩
   push_cast;field_simp
-theorem first_survey (d : Supply g w₀ Γ h U₁) (lo : 891 ≤ h) (hi : h ≤ 5310) :
+theorem first_survey (d : Supply g w₀ Γ h U₁) (lo : 880 ≤ h) (hi : h ≤ 5310) :
     Survey ((scale_first lo hi).net g w₀ Γ) (3*h*1207) (3*h*66) Dual.E₁ params880 d.first :=
   survey d (scale_first lo hi) d.pattern_first recipe880
-theorem second_survey (d : Supply g w₀ Γ h U₁) (lo : 1155 ≤ h) (hi : h ≤ 5310) :
+theorem second_survey (d : Supply g w₀ Γ h U₁) (lo : 1237 ≤ h) (hi : h ≤ 5310) :
     Survey ((scale_second lo hi).net g w₀ Γ) (3*h*404) (3*h*27) Dual.E₂ params1080 (d.second lo) :=
   survey d (scale_second lo hi) (d.pattern_second lo) recipe1080
 end Iris71.Geo

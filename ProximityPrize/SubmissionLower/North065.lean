@@ -518,7 +518,7 @@ theorem strength₄_sum (A : I → Frame) (f : Polynomial L) (z : L) (q : I → 
 theorem tip_cap₅ (hh : Exact A P q) (ha : Function.Injective fun i => (A i).α)
     (hf : f.natDegree ≤ d₀) (hn : sample f z (tip P) ≠ 0)
     (hv : degreeOf 1 P ≤ 1) (hs : target ≤ score A f z) (hl : lost₄ A f z q ≤ μ) :
-    cnt q 3 + cnt q 5 ≤ 214755 + μ + (ht P - 4*d₀) := by
+    cnt q 3 + cnt q 5 ≤ 214765 + μ + (ht P - 4*d₀) := by
   have hu : ∑ i, strength₄ A f z q i ≤ ht (tip P) := by
     apply degree_floor ha hf hn
     intro i
@@ -798,8 +798,8 @@ theorem area₂ : area 96 23 73 = 49000 := by decide +kernel
 theorem area₃ : area 96 23 72 = 47524 := by decide +kernel
 theorem area₄ : area 96 23 71 = 46072 := by decide +kernel
 theorem area₅ : area 96 23 70 = 44644 := by decide +kernel
-theorem depth_large : layers 100 24 depth = 13534262050 := by decide +kernel
-theorem depth_small : layers 96 23 (depth-4*d₀) = 12008053112 := by decide +kernel
+theorem depth_large : layers 100 24 depth = 13532593300 := by decide +kernel
+theorem depth_small : layers 96 23 (depth-4*d₀) = 12006514112 := by decide +kernel
 theorem cols_small : cols 96 23 = 2052 := by decide +kernel
 end Wide
 end Pressure
@@ -830,8 +830,8 @@ theorem slide {B w L x : ℕ} (h : x + d₀*B ≤ L) :
   have hu : i ≤ B := Nat.le_of_lt_succ (mem_range.mp hi)
   have hd := Nat.mul_le_mul_left d₀ hu
   exact congrArg (fun r => (min i w + 1)*r) (by omega : L-x-d₀*i+x = L-d₀*i)
-theorem depth_linear {x : ℕ} (hx : x ≤ 277400) :
-    layers 96 23 (depth-(4*d₀+x)) + 2052*x = 12008053112 := by
+theorem depth_linear {x : ℕ} (hx : x ≤ 276650) :
+    layers 96 23 (depth-(4*d₀+x)) + 2052*x = 12006514112 := by
   have he := slide (B := 96) (w := 23) (L := depth-4*d₀)
     (x := x) (by unfold depth target d₀; omega)
   rw [cols_small,depth_small,Nat.sub_sub] at he

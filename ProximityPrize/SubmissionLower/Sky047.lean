@@ -42,10 +42,10 @@ def reclass (ρ : Entry) (f : Family) : Entry := {ρ with family := f}
 structure Grades (P : Ideal R) (ρ : Entry) : Prop where
   H : ρ.H ≤ 1700
   J : ρ.J ≤ 1700
-  full : Classified .full P → ρ.G ≤ 401 ∧ ρ.H ≤ 550 ∧ ρ.J ≤ 550
-  front : Classified .front P → ρ.H ≤ 550
-  back : Classified .back P → ρ.J ≤ 550
-  weak : Classified .weak P → ρ.G ≤ 750
+  full : Classified .full P → ρ.G ≤ 413 ∧ ρ.H ≤ 694 ∧ ρ.J ≤ 694
+  front : Classified .front P → ρ.H ≤ 694
+  back : Classified .back P → ρ.J ≤ 694
+  weak : Classified .weak P → ρ.G ≤ 831
 def Invoice (Q : Motion) (P : Ideal R) (x : ℚ) : Prop :=
   0 ≤ Q.A ∧ ∀ F : R, Prime F → Fixed F → SmallFactor F → staticFee slots F < Q.L → F ∈ P →
     x ≤ Q.A * staticFee slots F ^ 3
@@ -63,8 +63,8 @@ theorem Stated.one (h : Stated N C E s P axis ρ) :
   ⟨fun _ _ => h,fun _ _ _ _ _ => Subsingleton.elim ..⟩
 theorem Stated.ceilings (h : Stated N C E (val p.gap) P axis ρ)
     (ss : Survey N G C E p tab) (hd : Designed p) (hc : Invoice p.G P ρ.N) :
-    (ρ.family.strongG → ρ.G ≤ 401) ∧ (ρ.family.strongH → ρ.H ≤ 550) ∧
-      (ρ.family.strongJ → ρ.J ≤ 550) ∧ (ρ.family.useG → ρ.G ≤ 750) := by
+    (ρ.family.strongG → ρ.G ≤ 413) ∧ (ρ.family.strongH → ρ.H ≤ 694) ∧
+      (ρ.family.strongJ → ρ.J ≤ 694) ∧ (ρ.family.useG → ρ.G ≤ 831) := by
   have r := ss.recipe
   have hs := hc.singleton h.basic.samples
   have hH := invoice_equal (Q':=p.H) hs (r.L.2.1.trans r.L.1.symm) r.A.1
@@ -154,7 +154,7 @@ structure Host (c : Phase) (E : ℚ) (P : Ideal R) (axis : Bool) (ρ : Entry)
   packet : Packet g w₀ Γ h
   tuning : Tuning c h
   frame : Frame c E
-  price : c.L ≤ 72718
+  price : c.L ≤ 72738
   high : E ≤ Dual.E₁
   labels : On g w₀ P Γ'
   sample : Γ' ⊆ Γ
@@ -247,7 +247,7 @@ theorem Host.direct_width (q : Host c E Z₀ false z g s t Γ h I D sh cv) (p : 
   · have hg := (q.grades.full (p.full (.inr (.inr hx)))).1
     have hu := Flow.depth_global p q.parent.size (q.linkedG.le.trans hg)
     exact_mod_cast ((Flow.depth_width q.parent.size p).trans hu).trans
-      (show (401:ℚ)/θ ≤ 2000 by norm_num [θ])
+      (show (413:ℚ)/θ ≤ 2000 by norm_num [θ])
   omega
 theorem Host.reverse_limit (q : Host c E Z₀ false z g s t Γ h I D sh cv) (p : PlaneLaw Z₀ F d) :
     (planeX F:ℚ)*degreeJ Z₀ ≤ 570000000 := by

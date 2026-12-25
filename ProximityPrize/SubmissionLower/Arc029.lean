@@ -950,8 +950,8 @@ theorem sites_one (f : Family) (y : K → Coord → E) (H : MvPolynomial Coord (
   simp [sites,rest,hits]
 
 theorem sum_rest (f : Family) (y : K → Coord → E) (D : MvPolynomial Coord (Polynomial k)) :
-    (hits f y D).card + (rest f y D).card = 186150464405449706 :=
-  (card_filter_add_card_filter_not (fun z => eval (y z) (toE D) = 0)).trans f.count.symm
+    (hits f y D).card + (rest f y D).card = f.labels.card :=
+  (card_filter_add_card_filter_not (fun z => eval (y z) (toE D) = 0))
 
 structure Reserve (f : Family) (y : K → Coord → E)
     (R D : MvPolynomial Coord (Polynomial k)) (W : Trial) : Prop where
@@ -1103,7 +1103,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 186150464405449706
+def target : ℕ := 245500000000000000
 def millionBillion (n : ℕ) := n*1000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
@@ -1111,6 +1111,7 @@ theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
     ∃ H, Excess f y R D H W := by
   apply h.search g hd
   have he := sum_rest f y D
+  rw [← h.count] at he
   unfold target at hl
   omega
 

@@ -120,11 +120,11 @@ def priceBand (b u : ℕ) : ℕ :=
   if u=8 then (if b≤5 then 1156 else if b≤12 then 1171 else if b≤18 then 1201 else 1231) else
   (1232)
 
-def income (b u : ℕ) : ℕ := priceBand b u * 100000000000000
+def income (b u : ℕ) : ℕ := (priceBand b u + 450) * 100000000000000
 def night (b u e v : ℕ) : Trial := (dusk (b+e) (u+v)).val
 def schedule (b u : ℕ) :=
   passesI (day b u).val (night b u) b u (income b u) = true ∧
-  (u=5 → graphI b u (income b u) (decide (b≤9))) ∧
+  (u=5 → graphI b u (income b u) (decide (b≤13))) ∧
   Below b u (194+b) (83+u) (income b u)
 instance {b u : ℕ} : Decidable (schedule b u) := by unfold schedule; infer_instance
 
@@ -224,7 +224,7 @@ theorem priced {b u : ℕ} (hg : narrow b u) : schedule b u := by
   · exact priced8 hl hu
   exact priced9 hl hu
 
-def core (b u : ℕ) := narrow b u ∧ (u=5 → 10≤b)
+def core (b u : ℕ) := narrow b u ∧ (u=5 → 14≤b)
 
 end Aster71.Tests
 end
@@ -278,17 +278,17 @@ theorem priced_prime (src : Source ρ fam R E)
   · intro hu
     by_contra! hsmall
     have hh := graph hu
-    rw [decide_eq_true (by omega : H.totalDegree ≤ 9)] at hh
+    rw [decide_eq_true (by omega : H.totalDegree ≤ 13)] at hh
     exact hr.reject q src.seed (graph_sound hh)
   intro hu
   by_contra hx
   exact hr.large.not_ge (hr.graph q src.seed (graph_sound (graph hu)) (fun he => (hx he).elim))
 
-theorem main_alternatives (ρ : K →+* k) (fam : Family) :
+theorem main_alternatives (ρ : K →+* k) (fam : Family) (hcount : 245500000000000000 = fam.labels.card) :
     ∃ R H, Source ρ fam R E ∧ First fam (fieldJet E ρ fam) R H ∧
       MaximalHit fam (fieldJet E ρ fam) R H ∧
       (PrimeCase fam (fieldJet E ρ fam) R H ∨ crest H.totalDegree (Raw.index H)) := by
-  obtain ⟨R,hr,ha⟩ := new_seed (E:=E) ρ fam
+  obtain ⟨R,hr,ha⟩ := new_seed (E:=E) ρ fam hcount
   obtain ⟨q⟩ := realized (E:=E) Biv.sources ρ fam
   have src : Source ρ fam R E := ⟨hr,ha,⟨q⟩⟩
   obtain ⟨H,h,pick⟩ := hr.choose_maximum q

@@ -12,10 +12,10 @@ def FirstParents : Prop :=
   ∀ {g w Γ h}, Packet g w Γ h → Tuning Dual.first h →
     ParentPrices Dual.first catalog880 Dual.E₁ g w Γ h
 def SecondParents : Prop :=
-  ∀ {g w Γ h}, Packet g w Γ h → Tuning Dual.second h → 1155 ≤ h →
+  ∀ {g w Γ h}, Packet g w Γ h → Tuning Dual.second h → 1237 ≤ h →
     ParentPrices Dual.second catalog1080 Dual.E₂ g w Γ h
 theorem finish (l : FirstParents) (l' : SecondParents) :
-    GoalPacket7101.Exclude 891 5310 := by
+    GoalPacket7101.Exclude 880 5310 := by
   refine DivisorBox.high ?_ ?_ Quill.slender
   · intro g w Γ h pk ht _
     exact ⟨Ruling.static_first pk ht,l pk ht⟩
@@ -32,13 +32,13 @@ namespace Iris71.Geo
 open ProximityPrize.Benchmark
 open Iris71.Dual.Data
 open Radial
-theorem claim (l : book880.Valid 891 1154) (u : book1080.Valid 1155 5310)
-    (tn : TinyLinear) : GoalPacket7101.Exclude 891 5310 := by
+theorem claim (l : book880.Valid 880 1236) (u : book1080.Valid 1237 5310)
+    (tn : TinyLinear) : GoalPacket7101.Exclude 880 5310 := by
   apply finish
   · intro g w Γ h _ ht
-    have hu : h ≤ 1154 := by
+    have hu : h ≤ 1236 := by
       have hm := ht.value
-      change 36295+h ≤ 37449 at hm
+      change 36315+h ≤ 37551 at hm
       omega
     intro P axis z Γ' ι κ I D sh cv q hd
     exact parents (A₀:=catalog880) (.inl ⟨rfl,rfl⟩) ht.low hu (first_vote l) radial_value Quartz71.quarticPrice tn q hd
@@ -54,12 +54,12 @@ set_option maxHeartbeats 1250000
 set_option maxRecDepth 26000
 namespace Iris71.Geo
 open ProximityPrize.Benchmark
-theorem claim_of_tiny (tn : Radial.TinyLinear) : GoalPacket7101.Exclude 891 5310 :=
+theorem claim_of_tiny (tn : Radial.TinyLinear) : GoalPacket7101.Exclude 880 5310 :=
   claim Radial.book880_valid Radial.book1080_valid tn
 end Iris71.Geo
 end
 
-theorem Iris71.Geo.high891 : GoalPacket7101.Exclude 891 5310 :=
+theorem Iris71.Geo.high891 : GoalPacket7101.Exclude 880 5310 :=
   Iris71.Geo.claim_of_tiny Quartz71.tinyLinear
 
 theorem Iris71.Geo.high7101 : GoalPacket7101.Exclude 941 5310 := by

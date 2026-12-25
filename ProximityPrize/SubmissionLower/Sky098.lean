@@ -513,7 +513,7 @@ theorem Host.drowsy_proper (q : Host c E Z₀ false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card) (hl : c.L₂ ≤ 272762)
     (hv : dim (planeIdeal Z₀) = 3) (p : PlaneLaw Z₀ F d)
     (hy : 1 ≤ planeY F) (ha : 1 ≤ planeA F) (hb : planeB F = 0)
-    (hg : z.G ≤ 401) (hn : ParentProbe Z₀ F) : Outcome c A₀ Z₀ z := by
+    (hg : z.G ≤ 460) (hn : ParentProbe Z₀ F) : Outcome c A₀ Z₀ z := by
   obtain ⟨Γ',b⟩ := q.drowsy_trial hd hv p (hy.trans p.xy) ha hb hn
   have hm := depth_width q.parent.size p
   have hh := depth_height p
@@ -659,7 +659,7 @@ theorem Host.echo_pair (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : planeY F = 1)
-    (hx : planeX F ≤ 5) (hg : 401 ≤ z.G) (r : Radial.ValuePrice) :
+    (hx : planeX F ≤ 5) (hg : 460 ≤ z.G) (r : Radial.ValuePrice) :
     Outcome c A₀ P z := by
   have hw : MvPolynomial.degreeOf 2 (twist F) = 0 := (twist_deg F 2).trans p.free
   have hu : planeY (twist F) = 1 := (twist_deg F 1).trans hy

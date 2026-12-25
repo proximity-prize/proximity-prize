@@ -439,8 +439,8 @@ def Phase.argument (P : Phase) (g h : ℕ) :=
 def Step.root (a : Step) (P : Phase) (h : ℕ) : Bool :=
   decide (P.recN a.g = 0 ∨ (P.argument a.g h)^3 * unit ≤ a.y^4)
 def Step.top (a : Step) (P : Phase) (h : ℕ) : ℕ :=
-  if P.recN a.g = 0 then 187*unit else
-    min (187*unit) (timesUp 507000 (timesUp a.g h)+timesUp 138600 a.y)
+  if P.recN a.g = 0 then 246*unit else
+    min (246*unit) (timesUp 507000 (timesUp a.g h)+timesUp 138600 a.y)
 variable {a : Step} {P : Phase} {z : Entry} {h t y : ℕ}
 theorem Step.large_bound (hv : a.large = true) :
     1+val 119700000 * val a.g ≤ (val a.v)^2 := by
@@ -474,7 +474,7 @@ theorem Phase.argument_bound (P : Phase) (g h : ℕ) (hu : 0 < P.recN g) :
 theorem Step.top_bound (hz : Charged P z) (hb : P.Sleeping z)
     (hg : z.G ≤ val a.g) (hh : z.J - z.G/2 ≤ val h)
     (hu : a.root P h = true) : z.N ≤ val (a.top P h) := by
-  have hn : z.N ≤ val (187*unit) := by rw [val_whole]; norm_num; exact hz.limit
+  have hn : z.N ≤ val (246*unit) := by rw [val_whole]; norm_num; exact hz.limit
   unfold top
   split
   · exact hn
@@ -553,10 +553,10 @@ def Score.low (s : Score) (P : Phase) (W : Window) (l g : ℕ) : Bool :=
   let q := P.projectN W (lowDegreeN g) W.C
   let back := fun n r => s.direct P .back l u W.C n r q
   s.direct P .base l u W.C 320000000 0 q &&
-    (if l ≤ W.g then s.direct P .weak l u (min W.C W.h) (187*unit) 0 q else true) &&
-    (if l ≤ 2*W.H then s.direct P .front l u W.H (187*unit) 0 q &&
+    (if l ≤ W.g then s.direct P .weak l u (min W.C W.h) (246*unit) 0 q else true) &&
+    (if l ≤ 2*W.H then s.direct P .front l u W.H (246*unit) 0 q &&
       back (2*unit) 270000000 && back 1650000000 1190000000 &&
-      back (124*unit) (35*unit) && back (187*unit) (97*unit) else true)
+      back (124*unit) (35*unit) && back (246*unit) (97*unit) else true)
 variable {P : Phase} {W : Window} {z : Entry} {p : Parameters} {w : Weights}
 variable {l g n ρ : ℕ}
 theorem Score.low_sound (hp : 0 < P.C) (hi : W.Inside z) (hz : Charged P z)
@@ -605,18 +605,18 @@ def Score.high (s : Score) (P : Phase) (W : Window) (l : ℕ) (a : Step) : Bool 
     let h := W.H-l/2
     let q := P.projectN W (invDegreeN a.g W.r a.v) W.H
     a.large && a.root P h &&
-      s.direct P .full l (P.properRateN a.g) W.H (187*unit) 0
+      s.direct P .full l (P.properRateN a.g) W.H (246*unit) 0
         (P.projectN W (jetDegreeN a.g) W.H) &&
-      s.direct P .full l («over» unit (graphCostN a.g h)) W.H (187*unit) 0 q &&
+      s.direct P .full l («over» unit (graphCostN a.g h)) W.H (246*unit) 0 q &&
       s.direct P .full l 0 W.H (a.top P h) 0 q
   else true
 def Step.check (a : Step) (s : Score) (P : Phase) (W : Window) (l : ℕ) :=
   s.low P W l a.g && s.high P W l a
 variable {P : Phase} {W : Window} {z : Entry} {p : Parameters} {w : Weights}
 variable {a : Step} {l : ℕ}
-theorem Price.round_zero {x : ℚ} {u : ℕ} (h : Price z x 0 187)
-    (hn : 0 ≤ z.N) (hu : val u ≤ x) : Price z (val u) (val 0) (val (187*unit)) := by
-  have hr : Price z x 0 (val (187*unit)) := by rw [val_whole]; norm_num; exact h
+theorem Price.round_zero {x : ℚ} {u : ℕ} (h : Price z x 0 246)
+    (hn : 0 ≤ z.N) (hu : val u ≤ x) : Price z (val u) (val 0) (val (246*unit)) := by
+  have hr : Price z x 0 (val (246*unit)) := by rw [val_whole]; norm_num; exact h
   exact hr.round hn hu val_zero.le
 theorem Step.sound (hp : 0 < P.C) (hi : W.Inside z) (hz : Charged P z)
     (hc : 0 < W.C) (hd : 0 < W.H) (hl : val l ≤ z.G)

@@ -89,7 +89,7 @@ theorem Fast.site (hf : Fast N C p P) (q : Weigh N G C) (hs : ScaleEq G C E)
   exact (hf.early.minCut sd).2 J hj hJ he
 theorem Survey.early_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hp : ∀ P ∈ I₀, Fast N C p P) :
-    (∑ P ∈ I₀, area5 P 3) ≤ 99250000 := by
+    (∑ P ∈ I₀, area5 P 3) ≤ 161833000 := by
   have hk := ss.five.total (L:=id) (z:=fun _ => stopAt) (k:=fun _ => 3)
     (q:=fun P => fiveCost 0 E P 3) (a:=minTime) (low:=fun _ => pairBottom 5)
     (minTime_pos.trans_le sd.minimum) (U:=I₀)
@@ -105,6 +105,113 @@ theorem Survey.early_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
   norm_num [minCut,minTime,start,stopAt,Dual.val,Dual.unit,Certificate.rat,house,Dual.A,Dual.B,
     Dual.V,Dual.E₁] at h'
   linarith only [h']
+end Iris71.Geo
+end
+end
+
+/- AtlasFastTotal71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open scoped Classical
+variable {J P : Ideal R} {L : List System} {U V : System}
+variable {n i j G C : ℕ} {N : Net Ω (Fin 5)}
+open Iris71.Dual (A B)
+variable {axis : Bool} {d : ℕ}
+variable {E z s r b a x : ℚ}
+variable {μ : ℚ} {rows : Layers μ}
+variable {k l : ℕ}
+local notation "unitC" => Atlas71.Physical.factor
+open MvPolynomial (degreeOf pderiv rename)
+variable {F H : R} {i₀ : Fin 5}
+open Iris71.Dual (Entry Family Phase Catalog val)
+open Iris71.Certificate (Parameters)
+variable {p : Parameters} {c : Phase} {D₁ : Catalog}
+variable {ρ : Entry}
+variable {tab : Layers (val p.mass)}
+variable {κ : Type} {U₀ : Finset κ} {M : κ → Ideal R} {ax : κ → Bool}
+variable {w t count : κ → ℚ} {u : κ → Entry} {B₀ : Finset κ}
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Iris71.Certificate.Data
+open Koala6971.Order2 (Source2)
+variable {g : Decoders} {w₀ : K} {Γ : Finset K} {h : ℕ} {U₁ : Submodule K1_14.L Source2}
+variable {J₁ : Ideal R} {Γ' : Finset K} {τ : ℚ}
+open Iris71.Dual (Charged Active Frame Allocation Sheet Curve θ)
+variable {J₀ I₀ : Finset (Ideal R)} {f : Ideal R → Finset K}
+variable {t₀ : Ideal R → ℚ}
+variable {O₀ : Finset (Ideal R)} {owner : Ideal R → Ideal R} {bag : Ideal R → Finset K}
+variable {Q : Motion} {u₀ : Ideal R → Entry} {cost extra : ℚ}
+variable {cut : K → Ideal R} {z₀ : K} {Δ Λ : Finset K} {M₀ : Ideal R}
+open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
+variable {j₀ : Fin 5} {S₀ : Finset (Ideal R)}
+local notation "whole" => AlgHom.id Ω R
+open Atlas71.Last
+def fastStep (a : ℚ) (j : ℕ) : ℚ := if j = 4 then minCut else a
+theorem Fast.advance (hf : Fast N C p P) (hs : ScaleEq G C E) (sd : Schedule p c E)
+    (hb : 3+n ≤ 5) (hq : Nonempty (Probe N whole P 5 (normal5 n G C 3))) (a : ℚ) :
+    Site N whole wideBox (unitC C) (spaceMass 5 limits) 5 P stopAt (fiveCost n E P 3)
+      3 (fastStep a) := by
+  refine ⟨hf.dimP,fiveCost_nn hs.large,⟨_,hq,(five_mass hs hb).le⟩,hf.early.1,?_⟩
+  intro J hj hJ hu
+  have hd := dim_strict hj hJ hf.prime.ne_top
+  rw [hf.dimP] at hd
+  have he : dim J = 4 := by omega
+  rw [he]
+  exact (hf.early.minCut sd).2 J hj hJ he
+theorem Fast.advance_raw (hf : Fast N C p P) (q : Weigh N G C) :
+    Nonempty (Probe N whole P 5 (normal5 0 G C 3)) := by
+  letI := hf.prime.comap whole
+  refine get_probe (u:=univ) (restriction_id ..) hf.prime q.valid
+    (solves_all _ _) (fun i _ => q.high i)
+    (by change dim P ≤ _;simp [hf.dimP]) (r:=0) rfl (Fintype.card_fin _) ?_
+  change normalProduct N.w univ * G ^ ((univ : Finset (Fin 5)).card - dim P) ≤ _
+  simp [normalProduct,hf.dimP,normal5]
+theorem Fast.advance_one (hf : Fast N C p P) (q : Weigh N G C) (hh : OneLight P) :
+    Nonempty (Probe N whole P 5 (normal5 1 G C 3)) := by
+  obtain ⟨Q,_⟩ := q.one (π:=whole) (restriction_id ..) hf.prime hh hf.dimP (n:=5) (r:=0) rfl rfl
+  rw [normal5,show 5-3-1=1 from rfl,pow_one,pow_one,mul_comm]
+  exact ⟨Q⟩
+theorem Survey.fast_sum (ss : Survey N G C E p tab) (sd : Schedule p c E) (hb : 3+n ≤ 5)
+    (hl : ∀ P ∈ I₀, Fast N C p P)
+    (hp : ∀ P ∈ I₀, Nonempty (Probe N whole P 5 (normal5 n G C 3))) :
+    (∑ P ∈ I₀, area5 P 3) ≤ 2656/1000 * (house*Dual.E₁^(5-3-n)) / (minCut-stopAt) := by
+  have hh (i) (_hi : i ∈ I₀) := mul_nonneg (fiveCost_nn (b₁:=n) (d:=3) (P:=i) ss.scale.large)
+    (sub_nonneg.mpr stop_lt.le)
+  have hk := ss.five.fifth (L:=id) (U:=I₀) (b₀:=minCut) (x₀:=stopAt)
+    (q:=fun i => fiveCost n E i 3) (k:=fun _ => 3) (y₀:=fun _ => fastStep)
+    (ℓ:=fun i => fiveCost n E i 3 * (minCut-stopAt))
+    (fun i hi j hj h => prime_eq_of_dim (hl i hi).prime (hl j hj).prime.ne_top h
+        (by change dim i ≤ dim j;rw [(hl i hi).dimP,(hl j hj).dimP]))
+    (fun a _ i hi => (hl i hi).advance ss.scale sd hb (hp i hi) a)
+    (fun _ ha _ _ j hj hh' => by
+      interval_cases j
+      · exact stop_lt.le
+      exact stop_lt.le.trans ha.le)
+    (fun _ _ _ _ => le_rfl)
+    (fun _ _ _ _ j _ h₁ h₂ => by interval_cases j;rfl)
+    stop_lt.le minCut_pos.le hh
+    (fun a ha i _ => by
+      simp [fastStep,rise,min_eq_right ha.le];exact le_of_eq (by ring))
+  have hu := (mul_le_mul_of_nonneg_right (sub_le_sub sd.minimum (le_refl minCut))
+    (sum_nonneg hh)).trans hk
+  have hu' : (∑ i ∈ I₀, fiveCost n E i 3 * (minCut-stopAt)) ≤ 2656/1000 := by
+    have he : val 13084000 - minCut = 63002/1000000 := by
+      norm_num [minCut,start,Dual.val,Dual.unit,Certificate.rat]
+    rw [he] at hu
+    linarith only [hu]
+  simp only [fiveCost,div_mul_eq_mul_div,← sum_div,← sum_mul] at hu'
+  apply (le_div_iff₀ (sub_pos.mpr stop_lt)).mpr
+  exact ((div_le_iff₀ (mul_pos house_pos (pow_pos ss.scale.large _))).mp hu').trans
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+      (pow_le_pow_left₀ ss.scale.large.le sd.high _) house_pos.le) (by norm_num))
+theorem Survey.small_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
+    (hl : ∀ P ∈ I₀, Fast N C p P) : (∑ P ∈ I₀, area5 P 3) ≤ 29590000 :=
+  (ss.fast_sum (n:=0) sd (by decide) hl (fun P hP => (hl P hP).advance_raw ss.weights)).trans (by
+    norm_num [house,Dual.A,Dual.B,Dual.E₁,Dual.V,minCut,stopAt,start,Dual.val,Dual.unit,Certificate.rat])
 end Iris71.Geo
 end
 end
@@ -178,8 +285,8 @@ theorem jet_cost (hp : P.IsPrime) (h : ¬TwoLight P) (hd : dim P = dim (jetIdeal
   rw [area5,jetMass,←hd,←mul_div_assoc]
   exact div_le_div_of_nonneg_right hh (by positivity)
 theorem Fast.small (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Schedule p c E) :
-    area5 P 3 ≤ 99250000 := by
-  simpa using ss.early_total (I₀:={P}) sd (by simpa using hf)
+    area5 P 3 ≤ 29590000 := by
+  simpa using ss.small_total (I₀:={P}) sd (by simpa using hf)
 theorem Fast.axis_light (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hd : dim (jetIdeal P) = 3) : TwoLight P := by
   by_contra hn
@@ -731,109 +838,6 @@ theorem Fast.is_parent (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Sch
   rcases this with h | h
   · exact ⟨false,hf.prime,he,hs,hv,h,hf.linked_light ss sd h⟩
   exact ⟨true,hf.prime,he,hs,hv,h,hf.axis_light ss sd h⟩
-end Iris71.Geo
-end
-end
-
-/- AtlasFastTotal71 -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo
-open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
-open scoped Classical
-variable {J P : Ideal R} {L : List System} {U V : System}
-variable {n i j G C : ℕ} {N : Net Ω (Fin 5)}
-open Iris71.Dual (A B)
-variable {axis : Bool} {d : ℕ}
-variable {E z s r b a x : ℚ}
-variable {μ : ℚ} {rows : Layers μ}
-variable {k l : ℕ}
-local notation "unitC" => Atlas71.Physical.factor
-open MvPolynomial (degreeOf pderiv rename)
-variable {F H : R} {i₀ : Fin 5}
-open Iris71.Dual (Entry Family Phase Catalog val)
-open Iris71.Certificate (Parameters)
-variable {p : Parameters} {c : Phase} {D₁ : Catalog}
-variable {ρ : Entry}
-variable {tab : Layers (val p.mass)}
-variable {κ : Type} {U₀ : Finset κ} {M : κ → Ideal R} {ax : κ → Bool}
-variable {w t count : κ → ℚ} {u : κ → Entry} {B₀ : Finset κ}
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Iris71.Certificate.Data
-open Koala6971.Order2 (Source2)
-variable {g : Decoders} {w₀ : K} {Γ : Finset K} {h : ℕ} {U₁ : Submodule K1_14.L Source2}
-variable {J₁ : Ideal R} {Γ' : Finset K} {τ : ℚ}
-open Iris71.Dual (Charged Active Frame Allocation Sheet Curve θ)
-variable {J₀ I₀ : Finset (Ideal R)} {f : Ideal R → Finset K}
-variable {t₀ : Ideal R → ℚ}
-variable {O₀ : Finset (Ideal R)} {owner : Ideal R → Ideal R} {bag : Ideal R → Finset K}
-variable {Q : Motion} {u₀ : Ideal R → Entry} {cost extra : ℚ}
-variable {cut : K → Ideal R} {z₀ : K} {Δ Λ : Finset K} {M₀ : Ideal R}
-open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
-variable {j₀ : Fin 5} {S₀ : Finset (Ideal R)}
-local notation "whole" => AlgHom.id Ω R
-open Atlas71.Last
-def fastStep (a : ℚ) (j : ℕ) : ℚ := if j = 4 then minCut else a
-theorem Fast.advance (hf : Fast N C p P) (hs : ScaleEq G C E) (sd : Schedule p c E)
-    (hb : 3+n ≤ 5) (hq : Nonempty (Probe N whole P 5 (normal5 n G C 3))) (a : ℚ) :
-    Site N whole wideBox (unitC C) (spaceMass 5 limits) 5 P stopAt (fiveCost n E P 3)
-      3 (fastStep a) := by
-  refine ⟨hf.dimP,fiveCost_nn hs.large,⟨_,hq,(five_mass hs hb).le⟩,hf.early.1,?_⟩
-  intro J hj hJ hu
-  have hd := dim_strict hj hJ hf.prime.ne_top
-  rw [hf.dimP] at hd
-  have he : dim J = 4 := by omega
-  rw [he]
-  exact (hf.early.minCut sd).2 J hj hJ he
-theorem Fast.advance_raw (hf : Fast N C p P) (q : Weigh N G C) :
-    Nonempty (Probe N whole P 5 (normal5 0 G C 3)) := by
-  letI := hf.prime.comap whole
-  refine get_probe (u:=univ) (restriction_id ..) hf.prime q.valid
-    (solves_all _ _) (fun i _ => q.high i)
-    (by change dim P ≤ _;simp [hf.dimP]) (r:=0) rfl (Fintype.card_fin _) ?_
-  change normalProduct N.w univ * G ^ ((univ : Finset (Fin 5)).card - dim P) ≤ _
-  simp [normalProduct,hf.dimP,normal5]
-theorem Fast.advance_one (hf : Fast N C p P) (q : Weigh N G C) (hh : OneLight P) :
-    Nonempty (Probe N whole P 5 (normal5 1 G C 3)) := by
-  obtain ⟨Q,_⟩ := q.one (π:=whole) (restriction_id ..) hf.prime hh hf.dimP (n:=5) (r:=0) rfl rfl
-  rw [normal5,show 5-3-1=1 from rfl,pow_one,pow_one,mul_comm]
-  exact ⟨Q⟩
-theorem Survey.fast_sum (ss : Survey N G C E p tab) (sd : Schedule p c E) (hb : 3+n ≤ 5)
-    (hl : ∀ P ∈ I₀, Fast N C p P)
-    (hp : ∀ P ∈ I₀, Nonempty (Probe N whole P 5 (normal5 n G C 3))) :
-    (∑ P ∈ I₀, area5 P 3) ≤ 2656/1000 * (house*Dual.E₁^(5-3-n)) / (minCut-stopAt) := by
-  have hh (i) (_hi : i ∈ I₀) := mul_nonneg (fiveCost_nn (b₁:=n) (d:=3) (P:=i) ss.scale.large)
-    (sub_nonneg.mpr stop_lt.le)
-  have hk := ss.five.fifth (L:=id) (U:=I₀) (b₀:=minCut) (x₀:=stopAt)
-    (q:=fun i => fiveCost n E i 3) (k:=fun _ => 3) (y₀:=fun _ => fastStep)
-    (ℓ:=fun i => fiveCost n E i 3 * (minCut-stopAt))
-    (fun i hi j hj h => prime_eq_of_dim (hl i hi).prime (hl j hj).prime.ne_top h
-        (by change dim i ≤ dim j;rw [(hl i hi).dimP,(hl j hj).dimP]))
-    (fun a _ i hi => (hl i hi).advance ss.scale sd hb (hp i hi) a)
-    (fun _ ha _ _ j hj hh' => by
-      interval_cases j
-      · exact stop_lt.le
-      exact stop_lt.le.trans ha.le)
-    (fun _ _ _ _ => le_rfl)
-    (fun _ _ _ _ j _ h₁ h₂ => by interval_cases j;rfl)
-    stop_lt.le minCut_pos.le hh
-    (fun a ha i _ => by
-      simp [fastStep,rise,min_eq_right ha.le];exact le_of_eq (by ring))
-  have hu := (mul_le_mul_of_nonneg_right (sub_le_sub sd.minimum (le_refl minCut))
-    (sum_nonneg hh)).trans hk
-  have hu' : (∑ i ∈ I₀, fiveCost n E i 3 * (minCut-stopAt)) ≤ 2656/1000 := by
-    have he : val 13409300 - minCut = 63003/1000000 := by
-      norm_num [minCut,start,Dual.val,Dual.unit,Certificate.rat]
-    rw [he] at hu
-    linarith only [hu]
-  simp only [fiveCost,div_mul_eq_mul_div,← sum_div,← sum_mul] at hu'
-  apply (le_div_iff₀ (sub_pos.mpr stop_lt)).mpr
-  exact ((div_le_iff₀ (mul_pos house_pos (pow_pos ss.scale.large _))).mp hu').trans
-    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-      (pow_le_pow_left₀ ss.scale.large.le sd.high _) house_pos.le) (by norm_num))
 end Iris71.Geo
 end
 end

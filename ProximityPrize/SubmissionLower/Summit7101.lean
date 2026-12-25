@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.SummitRescue7101
 import ProximityPrize.SubmissionLower.SummitChart7101
 
-/- Adapted from eylonyogev’s 71.00 proof for the 178460 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178450 agreement threshold. -/
 set_option linter.unusedSectionVars false
 set_option Elab.async false
 /- RangeGeometry71 -/
@@ -102,8 +102,8 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     · exact contact_at_mark F Crt noPole residues (inside i) (FarSummitFreeSource.cutoff_fit lo (by omega) i) γ mem
     · intro H hm
       have wh := FarSummitHelperSource.helper_width lo (by omega)
-      have width : helperCutoff M.E.natDegree+2*M.E.natDegree*10 < helperBank.shape.m*178460 :=
-        FreeSource.buffered_fit helperBank 178460 _ 10 wh
+      have width : helperCutoff M.E.natDegree+2*M.E.natDegree*10 < helperBank.shape.m*178450 :=
+        FreeSource.buffered_fit helperBank 178450 _ 10 wh
       exact contact_at_mark F Crt noPole residues hm width γ mem
   · intro i
     exact Classical.choice (K1_14_2_2_1.proof _ _ (out.free_ne i) (out.free_caps i))
@@ -549,7 +549,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178460)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178450)) (by decide : 0<1)) γ hγ
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
@@ -1281,12 +1281,12 @@ private theorem reject {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→
     (ep : 0<e) (en : e≤f.natDegree) (U d : Fin 2→ℕ)
     (box : U 0+U 1≤terminalShape.U)
     (gain : rectDebit h terminalBank.nodeRows terminalBank.poleMoment U <
-      rectGain 178460 h terminalShape e U d)
+      rectGain 178450 h terminalShape e U d)
     (slots : ∀ r,rectSlots U (axisDegree f) r≤rectSlots U d r) : False := by
-  have width : terminalShape.B*(131071-h)≤terminalShape.m*178460 :=
+  have width : terminalShape.B*(131071-h)≤terminalShape.m*178450 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lo 131071)).trans (by decide +kernel)
   exact (not_le_of_gt gain) (KoalaRect.rectLoss (h:=h) (by omega) (by omega)
-    (lt_of_le_of_lt hi (by decide)) Crt w 178460 terminalShape U d (by decide) (by decide)
+    (lt_of_le_of_lt hi (by decide)) Crt w 178450 terminalShape U d (by decide) (by decide)
     box bank_checked.moment.2 width bank_checked.nodes.le bank_checked.moment.1 ep
     (fun q hq=>(parents q hq).1) (fun q hq=>(parents q hq).2.original)
     product.primitive.ne_zero en product slots)
@@ -1334,9 +1334,9 @@ theorem degrees {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
     apply Nat.mul_le_mul _ (Nat.sub_le_sub_left (Nat.mul_le_mul_left r bad) _)
     change _≤_+1-r*t.order 0
     rw [z0,Nat.mul_zero,Nat.sub_zero]; exact Nat.sub_le _ _
-theorem count {u deleted} (M : P1.ModelAt 11304 u deleted) {Γ : Finset K} (F : P1.FamilyAt 178460 M Γ)
+theorem count {u deleted} (M : P1.ModelAt 11304 u deleted) {Γ : Finset K} (F : P1.FamilyAt 178450 M Γ)
     (lo : 5311≤M.E.natDegree) (hi : M.E.natDegree≤11219) :
-    Γ.card≤141780000000000000 := by
+    Γ.card≤159750000000000000 := by
   classical
   have hlo : 5311≤M.E.natDegree := by omega
   have hhi : M.E.natDegree≤11219 := by omega
@@ -1347,7 +1347,7 @@ theorem count {u deleted} (M : P1.ModelAt 11304 u deleted) {Γ : Finset K} (F : 
     obtain ⟨grade,axes⟩ := degrees Crt (word M) hlo hhi geom project
     let T := Γ\paid
     have sub : T⊆Γ := sdiff_subset
-    have words : RetainedShortening.Word 178460 142375 M.word F.scalar T := by
+    have words : RetainedShortening.Word 178450 142375 M.word F.scalar T := by
       refine ⟨F.distinct.mono sub,?_,?_⟩
       · intro γ hγ
         rcases (F.mark γ (sub hγ)).scalar_degree with zero|degree
@@ -1383,16 +1383,12 @@ open Koala73.Protocol
 open scoped Classical
 theorem pole_bound {r : I → K} {g F : Decoders} {t : Finset K}
     {B V : Polynomial K} {a : ℕ} {w : K} (h : Chord r g t B V F a w)
-    (ht : 141780000000000001 ≤ t.card)
-    (hm : ∀ z ∈ t, 178460 ≤ (marks r (g z)).card)
+    (ht : 159750000000000001 ≤ t.card)
+    (hm : ∀ z ∈ t, 178450 ≤ (marks r (g z)).card)
     (hb : B.natDegree+a ≤ 11219) : B.natDegree ≤ 5310 := by
   obtain ⟨u,M,U,_,he,_⟩ := Paired7101.family h hb hm
   by_contra! hwide
   have hc := Research7000.FarSummitTerminalCount.count M U (by omega) (by omega)
   omega
 
-theorem terminal : Range 5311 11219 := by
-  intro r g t B V F a w h ht hm hb hl _ _ _
-  have := pole_bound h (by omega) hm hb
-  omega
 end Koala73.Slices.Orbit.Hemlock7101

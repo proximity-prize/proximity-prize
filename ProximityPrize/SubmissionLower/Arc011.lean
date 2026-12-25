@@ -182,8 +182,8 @@ structure Physical (δ : Derivation ℤ F F) (v z : F) (P Q : Polynomial F) : Pr
   right : coeffDer δ Q = 0
   live : eval v Q ≠ 0
   value : eval v P = z * eval v Q
-  num : P.natDegree ≤ 234314
-  den : Q.natDegree ≤ 102302
+  num : P.natDegree ≤ 234284
+  den : Q.natDegree ≤ 102332
 
 namespace Reconstruction
 variable (h : Reconstruction φ b ι u M d n x)
@@ -192,7 +192,7 @@ theorem pair_deg :
     h.A.natDegree = h.pair.A.natDegree ∧ h.B.natDegree = h.pair.B.natDegree :=
   ⟨back_degree _ _ h.normalizer _,back_degree _ _ h.normalizer _⟩
 
-theorem fit (hx : x ≤ 37236) : Fit 132012 234314 h.num h.den := by
+theorem fit (hx : x ≤ 37236) : Fit 131952 234284 h.num h.den := by
   let g := b.lift ((baseMap φ).comp ι)
   apply g.fitL.combine g.fitR h.A h.B
   · change b.a + h.A.natDegree ≤ _
@@ -270,8 +270,8 @@ theorem rawJet_fixed (hP : coeffDer δ P = 0) (hQ : coeffDer δ Q = 0) (i : ℕ)
       hQ,const_derivative ih,ih,const_derivative hQ,coeffDer_C]
     simp
 
-theorem rawJet_degree (hp : P.natDegree ≤ 234314) (hq : Q.natDegree ≤ 102302)
-    (i : ℕ) : (rawJet P Q i).natDegree ≤ 132012 + (i+1)*102302 := by
+theorem rawJet_degree (hp : P.natDegree ≤ 234284) (hq : Q.natDegree ≤ 102332)
+    (i : ℕ) : (rawJet P Q i).natDegree ≤ 131952 + (i+1)*102332 := by
   induction i with
   | zero => exact hp
   | succ i ih =>
@@ -403,7 +403,7 @@ variable {l t : ℕ}
 
 def Cleared (δ₀ : Derivation ℤ F F) (v : F) (Q : Polynomial F) (n g : ℕ)
     (x : F) (a : H) :=
-  ∃ R : Polynomial F, coeffDer δ₀ R = 0 ∧ R.natDegree ≤ g+n*102302 ∧
+  ∃ R : Polynomial F, coeffDer δ₀ R = 0 ∧ R.natDegree ≤ g+n*102332 ∧
     eval v R = x*(eval v Q)^n ∧ κ R = a*(κ Q)^n
 
 namespace Cleared
@@ -435,7 +435,7 @@ theorem add (h : Cleared δ₀ v Q n i x a) (g : Cleared δ₀ v Q n i y b) :
   · rw [map_add,ha,hb,add_mul]
 
 theorem pad (h : Cleared δ₀ v Q n i x a) (hn : n ≤ m)
-    (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 102302) :
+    (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 102332) :
     Cleared δ₀ v Q m i x a := by
   have hu : Cleared δ₀ v Q 1 0 1 (1:H) := ⟨Q,hQ,by omega,by simp,by simp⟩
   induction hn with
@@ -497,12 +497,12 @@ variable {P Q : Polynomial F} {δ₀ : Derivation ℤ F F}
 variable {r : σ → ℕ} {N g : ℕ}
 
 theorem Physical.jet_cleared (h : Physical δ₀ v x P Q) (i : ℕ) :
-    Cleared δ₀ v Q (i+1) 132012 (δ₀^[i] x) (newJet H P Q i) :=
+    Cleared δ₀ v Q (i+1) 131952 (δ₀^[i] x) (newJet H P Q i) :=
   ⟨rawJet P Q i,rawJet_fixed h.left h.right _,rawJet_degree h.num h.den _,
     rawJet_value h _,(div_mul_cancel₀ _ (pow_ne_zero _ h.new_live)).symm⟩
 
 theorem Cleared.continue_value (h : Cleared δ₀ v Q N g x a)
-    (hv : δ₀ v = 1) (hq : Q ≠ 0) (hn : ∀ i < g+N*102302,(i+1:F) ≠ 0)
+    (hv : δ₀ v = 1) (hq : Q ≠ 0) (hn : ∀ i < g+N*102332,(i+1:F) ≠ 0)
     (hx : x = 0) : a = 0 := by
   obtain ⟨R,hR,hd,he,ha⟩ := h
   rw [hx,zero_mul] at he
@@ -511,9 +511,9 @@ theorem Cleared.continue_value (h : Cleared δ₀ v Q N g x a)
     (pow_ne_zero _ ((map_ne_zero_iff κ (IsFractionRing.injective ..)).mpr hq))
 
 theorem clear_product [Fintype σ]
-    (hc : ∀ j,Cleared δ₀ v Q (r j+1) 132012
+    (hc : ∀ j,Cleared δ₀ v Q (r j+1) 131952
       (φ (MvPolynomial.X j)) (ψ (MvPolynomial.X j))) (a : σ →₀ ℕ) :
-    Cleared δ₀ v Q (a.degree+Finsupp.weight r a) (132012*a.degree)
+    Cleared δ₀ v Q (a.degree+Finsupp.weight r a) (131952*a.degree)
       (φ (∏ j,MvPolynomial.X j ^ a j)) (ψ (∏ j,MvPolynomial.X j ^ a j)) := by
   rw [map_prod,map_prod]
   simp_rw [map_pow]
@@ -523,21 +523,21 @@ theorem clear_product [Fintype σ]
     simp
   rw [Finsupp.weight_eq_sum,he]
   simp only [mul_add,mul_one,sum_add_distrib,←sum_mul] at h
-  rw [add_comm,mul_comm 132012]
+  rw [add_comm,mul_comm 131952]
   exact h
 
 def Height (t g : ℕ) (R : MvPolynomial σ (Polynomial k)) :=
   ∀ a ∈ R.support, (R.coeff a).natDegree+t*a.degree ≤ g
 
 def Sheet (r : σ → ℕ) (N g : ℕ) (R : MvPolynomial σ (Polynomial k)) :=
-  Height 132012 g R ∧ ∀ a ∈ R.support, a.degree+Finsupp.weight r a ≤ N
+  Height 131952 g R ∧ ∀ a ∈ R.support, a.degree+Finsupp.weight r a ≤ N
 
 theorem clear_terms [Fintype σ] {R : MvPolynomial σ (Polynomial k)}
     (hc : ∀ p : Polynomial k,Cleared δ₀ v Q 0 p.natDegree
       (φ (MvPolynomial.C (ν p))) (ψ (MvPolynomial.C (ν p))))
-    (hv : ∀ j,Cleared δ₀ v Q (r j+1) 132012
+    (hv : ∀ j,Cleared δ₀ v Q (r j+1) 131952
       (φ (MvPolynomial.X j)) (ψ (MvPolynomial.X j)))
-    (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 102302)
+    (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 102332)
     (h : Sheet r N g R) :
     Cleared δ₀ v Q N g (φ (MvPolynomial.map ν R)) (ψ (MvPolynomial.map ν R)) := by
   rw [MvPolynomial.as_sum R,map_sum,map_sum,map_sum]
@@ -613,7 +613,7 @@ theorem OldPoint.specialize :
 include h hf in
 theorem OldPoint.lift (R : MvPolynomial Coord (Polynomial k))
     (hR : Sheet Fin.val N g R) (hs : φ (MvPolynomial.map ν R) = 0)
-    (hn : ∀ i < g+N*102302,(i+1:F) ≠ 0) :
+    (hn : ∀ i < g+N*102332,(i+1:F) ≠ 0) :
     newPoint E H P Q (MvPolynomial.map ν R) = 0 := by
   have hq : Q ≠ 0 := fun hh => h.old.live (by rw [hh,eval_zero])
   refine Cleared.continue_value (clear_terms (φ:=φ)

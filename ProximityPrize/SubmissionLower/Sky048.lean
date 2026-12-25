@@ -1066,7 +1066,7 @@ theorem fixed_lift (hp : Parent P false) (_hd : dim (planeIdeal P) = 3)
   obtain ⟨_,_,_,_,_,_,_,_,hΓ⟩ := pk
   rw [←hΓ] at hh
   rw [card_empty,zero_add]
-  exact hh.trans (le_trans (by decide : 186150464405449706 ≤ 546000*p7000^2)
+  exact hh.trans (le_trans (by decide : 245500000000000000 ≤ 546000*p7000^2)
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hl 2)))
 end Iris71.Geo
 end

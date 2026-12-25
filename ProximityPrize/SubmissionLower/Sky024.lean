@@ -144,7 +144,7 @@ end Curve
 theorem Reading.flat (q : Reading (projected k C) D) (hp : C.IsPrime) (hd : dim C = 2)
     (hi : seedIdeal C = ⊥) (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72718) (hu : 101/100*D ≤ 3252) :
+    (hL : P.L ≤ 72738) (hu : 101/100*D ≤ 3252) :
     (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
   have hp' : (projected k C).IsPrime := hp.comap _
   have hd' := projected_dimension hp hd hi k
@@ -386,7 +386,7 @@ structure Panel (C : Ideal R) (P : Phase) (G : Decoders) (b : K) (Γ : Finset K)
   small : surfaceN C < p7000
   samples : On G b C Γ
   packet : ∃ t h, Packet G b t h ∧ Tuning P h ∧ Γ ⊆ t
-  weight : P.L ≤ 72718
+  weight : P.L ≤ 72738
   baseline : (surfaceSheet C size.le Γ.card).Span P 3252
 theorem Panel.flat (a : Panel C P G b Γ) {k : Bool} (qr : Reading (projected k C) D) :
     (surfaceSheet C a.size.le Γ.card).Span P (val 101000000*D) := by

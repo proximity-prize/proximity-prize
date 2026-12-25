@@ -55,32 +55,32 @@ theorem Survey.account (ss : Survey N G C E p tab) (hd : Designed p) (sd : Sched
     (hz : ∀ z ∈ Γ, N.top (stamp g w₀ z) = 0)
     (hq : StaticPrices p.G g w₀ Γ) (hp : ParentPrices c D₁ E g w₀ Γ h)
     (hv : DivCost N C p g w₀ Γ x)
-    (hy : 1122/100+x ≤ τ) :
+    (hy : 1220/100+x ≤ τ) :
     Accounted N C E p tab c D₁ Γ (τ*Census.scale) := by
   obtain ⟨cut,sel⟩ := selection (C:=C) p hz
   have hs := sel.irregular
   refine sel.keep.finish ss hd sd pk ht hl hq hp ?_ (hs.joint sel.keep ss sd)
-    (cost:=(888/100+x)*Census.scale) ?_ ?_
+    (cost:=(980/100+x)*Census.scale) ?_ ?_
   · exact sum_nonneg fun i hi => (hs.left hi).rent_nn ss.scale.large
   · linarith only [sel.cover,sel.isolated ss sd,sel.lines ss sd pk ht,sel.dropped ss sd pk ht,
       sel.surfaces ss sd hc hq pk ht,hv cut sel]
   unfold Census.scale
   linarith only [hy]
 def Laws (p : Parameters) (c : Phase) (D₁ : Catalog) (E : ℚ) : Prop :=
-  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 37449 ∨ 1155 ≤ h) →
+  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 37551 ∨ 1237 ≤ h) →
     StaticPrices p.G g w₀ Γ ∧ ParentPrices c D₁ E g w₀ Γ h
 def FirstDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 891 ≤ h) (hi : h ≤ 5310), h ≤ 1154 →
+    (lo : 880 ≤ h) (hi : h ≤ 5310), h ≤ 1236 →
     DivCost ((scale_first lo hi).net g w Γ) (3*h*66) params880 g w Γ (692/100)
 def SecondDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 1155 ≤ h) (hi : h ≤ 5310),
+    (lo : 1237 ≤ h) (hi : h ≤ 5310),
     DivCost ((scale_second lo hi).net g w Γ) (3*h*27) params1080 g w Γ (1992/100)
 open Iris71.Dual.Data
 theorem all_high (l : Laws params880 Dual.first catalog880 Dual.E₁)
     (l' : Laws params1080 Dual.second catalog1080 Dual.E₂)
-    (a : FirstDiv) (b : SecondDiv) : GoalPacket7101.Exclude 891 5310 := by
+    (a : FirstDiv) (b : SecondDiv) : GoalPacket7101.Exclude 880 5310 := by
   apply high_ranges
   · intro g w Γ h U₁ pk d lo hi hm
     have ht := tuning_first lo hm
@@ -236,7 +236,7 @@ variable {A₀ : Finset (Ideal R)} {φ : Ideal R → R}
 variable {V₀ : Finset K}
 open Iris71.Certificate.Data Iris71.Dual.Data
 def Slender : Prop :=
-  ∀ {g w Γ h}, Packet g w Γ h → 891 ≤ h → h ≤ 5310 → LightPrice g w Γ
+  ∀ {g w Γ h}, Packet g w Γ h → 880 ≤ h → h ≤ 5310 → LightPrice g w Γ
 theorem first_cost (l : Laws params880 Dual.first catalog880 Dual.E₁) (sl : Slender) :
     FirstDiv := by
   intro g w Γ h U₁ pk d lo hi hm
@@ -255,7 +255,7 @@ theorem second_cost (l : Laws params1080 Dual.second catalog1080 Dual.E₂) (sl 
     (by norm_num [params1080,cfg1080G]) (sl pk (by omega) hi) (by norm_num)
 theorem high (l : Laws params880 Dual.first catalog880 Dual.E₁)
     (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (sl : Slender) :
-    GoalPacket7101.Exclude 891 5310 :=
+    GoalPacket7101.Exclude 880 5310 :=
   all_high l l' (first_cost l sl) (second_cost l' sl)
 end DivisorBox
 end Iris71.Geo
@@ -400,10 +400,9 @@ theorem slender (h4 : Four) : Slender := by
       (hu.trans (by decide)) (hv.trans (by decide)) hc).trans (by decide)
   exact h4 hI ⟨_,hi,pk⟩ hs hq (hx.trans hx') (hy.trans ht.y) hu (hb.trans hb') hc
 theorem high_four (l : Laws params880 Dual.first catalog880 Dual.E₁)
-    (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (q : Four) : GoalPacket7101.Exclude 891 5310 :=
+    (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (q : Four) : GoalPacket7101.Exclude 880 5310 :=
   high l l' (slender q)
 end DivisorBox
 end Iris71.Geo
 end
 end
-

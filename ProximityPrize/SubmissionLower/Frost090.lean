@@ -32,7 +32,7 @@ variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
 def ShortEq (k : Type) [Field k] [Algebra (Polynomial k) E]
     (R : MvPolynomial Coord E) : Prop :=
   ∃ (S : MvPolynomial Coord (Polynomial k)) (N g : ℕ),
-    Sheet Fin.val N g S ∧ g + N*106502 < 2130706433 ∧
+    Sheet Fin.val N g S ∧ g + N*106531 < 2130706433 ∧
     R = MvPolynomial.map (algebraMap (Polynomial k) E) S
 def ChartBound (k : Type) [Field k] [Algebra (Polynomial k) E]
     (D : Ideal (MvPolynomial Coord E)) (R : MvPolynomial Coord E) (m : ℕ) : Prop :=
@@ -1155,7 +1155,7 @@ structure Sites (f : Family) (P : Ideal (MvPolynomial σ E)) (V : Submodule E (M
     (T : Finset K) (u : K → σ → E) (F : I → MvPolynomial σ E) : Prop where
   labels : T ⊆ f.labels
   entry : ∀ i,F i ∈ V
-  generate : ∀ z ∈ T,∀ c : Finset I,106503 ≤ c.card →
+  generate : ∀ z ∈ T,∀ c : Finset I,106532 ≤ c.card →
     forms V ≤ P ⊔ siteIdeal F c ⊔ thick (u z) 1*forms V
   dead : ∀ z ∈ T,∀ i ∈ f.misses z,F i ∈ P ⊔ thick (u z) 1*forms V
   point : ∀ z ∈ T,∃ l U,U ≤ V ∧
@@ -1169,7 +1169,7 @@ theorem Family.many_misses (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hn : y �
   rw [Family.misses,←sdiff_eq_inter_compl]
   omega
 theorem Family.large_set (f : Family) (z : K) (c : Finset I) (hc : c ⊆ f.hits z)
-    (hs : (f.hits z).card < c.card+155610) : 106503 ≤ (c ∪ f.misses z).card := by
+    (hs : (f.hits z).card < c.card+155610) : 106532 ≤ (c ∪ f.misses z).card := by
   have hd : Disjoint c (f.hits z)ᶜ := Finset.disjoint_left.mpr fun _ hi hi' =>
     mem_compl.mp hi' (hc hi)
   rw [Family.misses,card_union_of_disjoint hd,card_compl,IRSProfile.card_index]

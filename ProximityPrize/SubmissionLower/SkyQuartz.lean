@@ -33,8 +33,8 @@ theorem seed_injective : Function.Injective seed := by
 variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
 structure Input (r : I → K) (g : Decoders) (t : Finset K) (B V : Polynomial K)
     (F : Decoders) (a : ℕ) (w : K) : Prop extends Chord r g t B V F a w where
-  hits : ∀ z ∈ t, 178460 ≤ (marks r (g z)).card
-  lower : a + 891 ≤ B.natDegree
+  hits : ∀ z ∈ t, 178450 ≤ (marks r (g z)).card
+  lower : a + 880 ≤ B.natDegree
   upper : B.natDegree ≤ a + 5310
 theorem Input.degree71 (h : Input r g t B V F a w) {z : K} (hz : z ∈ t) :
     (g z).natDegree ≤ 136381 := by
@@ -99,7 +99,7 @@ def SplitAt (r : I → K) (g : Decoders) (Γ : Finset K) (e : ℕ) : Prop :=
     (Γ.filter fun z => Polynomial.eval (P1.node i) (g z) ≠ r i).card ≤ e
 theorem Input.mark_difference (h : Input r g t B V F a w)
     {z y : K} (hz : z ∈ t) (hy : y ∈ t) (hne : z ≠ y) :
-    42079 ≤ (marks r (g z) \ marks r (g y)).card := by
+    42069 ≤ (marks r (g z) \ marks r (g y)).card := by
   have hp : (marks r (g z) ∩ marks r (g y)).card ≤ (g z - g y).natDegree := by
     apply Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero
       (sub_ne_zero.mpr (fun he => hne (h.inj hz hy he))) P1.node.injective.injOn
@@ -136,12 +136,12 @@ theorem disagreement_sum (r : I → K) (g : Decoders) (Γ : Finset K) :
   rw [sum_ite,sum_const_zero,add_zero,sum_const,smul_eq_mul]
 theorem Input.dichotomy_compare (h : Input r g t B V F a w) (hΓ : Γ ⊆ t) {e : ℕ}
     (he : 2 * e ≤ Γ.card) (hd : SplitAt r g Γ e) :
-    42079 * (Γ.card * (Γ.card - 1)) ≤ 262144 * (e * (Γ.card - e)) := by
-  have hlo : 42079 * (Γ.card * (Γ.card - 1)) ≤
+    42069 * (Γ.card * (Γ.card - 1)) ≤ 262144 * (e * (Γ.card - e)) := by
+  have hlo : 42069 * (Γ.card * (Γ.card - 1)) ≤
       ∑ z ∈ Γ, ∑ y ∈ Γ, (marks r (g z) \ marks r (g y)).card := by
     calc
-      _ = ∑ z ∈ Γ, ∑ _y ∈ Γ.erase z, 42079 := by
-        have h1 : ∀ z ∈ Γ, ∑ _y ∈ Γ.erase z, 42079 = (Γ.card - 1) * 42079 := by
+      _ = ∑ z ∈ Γ, ∑ _y ∈ Γ.erase z, 42069 := by
+        have h1 : ∀ z ∈ Γ, ∑ _y ∈ Γ.erase z, 42069 = (Γ.card - 1) * 42069 := by
           intro z hz
           rw [sum_const,card_erase_of_mem hz,smul_eq_mul]
         rw [sum_congr rfl h1,sum_const,smul_eq_mul]
@@ -178,7 +178,7 @@ theorem Input.lt_seven (h : Input r g t B V F a w) (hΓ : Γ ⊆ t) {e : ℕ} (h
   by_contra! hlarge
   have hcmp : 7 * e * (Γ.card - e) ≤ Γ.card * (Γ.card - 1) := Nat.mul_le_mul hlarge (by omega)
   have hpos : 0 < e * (Γ.card - e) := Nat.mul_pos he (by omega)
-  have hval := (Nat.mul_le_mul_left 42079 hcmp).trans (h.dichotomy_compare hΓ (by omega) hd)
+  have hval := (Nat.mul_le_mul_left 42069 hcmp).trans (h.dichotomy_compare hΓ (by omega) hd)
   rw [mul_assoc 7] at hval
   omega
 end Quartz71
@@ -210,7 +210,7 @@ structure Model where
 def Model.label (M : Model) (z : K) := z - M.shift
 structure Agrees where
   support : Finset I
-  agreement : 178460 ≤ support.card
+  agreement : 178450 ≤ support.card
 structure Mark (M : Model) (S : Polynomial K) where
   bad : Agrees
   scalar_degree : S = 0 ∨ (S.natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead
@@ -286,7 +286,7 @@ lemma double_count_lt_seven_mul_7014 {ι : Type*} (Γ_C : Finset ι) (s_of : ι 
     (nodeL : P1.I → L) (hnode_inj : Function.Injective nodeL)
     (wordL : P1.I → L)
     (hagree : ∀ γ ∈ Γ_C,
-      178460 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card)
+      178450 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card)
     (a : ℕ) (ha_pos : 1 ≤ a)
     (hdich : ∀ i : P1.I,
       (Γ_C.filter fun γ => (s_of γ).eval (nodeL i) = wordL i).card ≤ a ∨
@@ -298,7 +298,7 @@ lemma double_count_lt_seven_mul_7014 {ι : Type*} (Γ_C : Finset ι) (s_of : ι 
     Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i
   let S : P1.I → Finset ι := fun i =>
     Γ_C.filter fun γ => (s_of γ).eval (nodeL i) = wordL i
-  have hdiff_ge : ∀ γ₁ ∈ Γ_C, ∀ γ₂ ∈ Γ_C, γ₁ ≠ γ₂ → 42079 ≤ (A γ₁ \ A γ₂).card := by
+  have hdiff_ge : ∀ γ₁ ∈ Γ_C, ∀ γ₂ ∈ Γ_C, γ₁ ≠ γ₂ → 42069 ≤ (A γ₁ \ A γ₂).card := by
     intro γ₁ hγ₁ γ₂ hγ₂ hne
     let dPoly : L[X] := s_of γ₁ - s_of γ₂
     have hd_ne : dPoly ≠ 0 := sub_ne_zero.mpr fun h => hne (hs_inj hγ₁ hγ₂ h)
@@ -321,7 +321,7 @@ lemma double_count_lt_seven_mul_7014 {ι : Type*} (Γ_C : Finset ι) (s_of : ι 
         _ ≤ 136381 := hd_deg
     have hsplit : (A γ₁ \ A γ₂).card + (A γ₁ ∩ A γ₂).card = (A γ₁).card :=
       Finset.card_sdiff_add_card_inter (A γ₁) (A γ₂)
-    have hA1 : 178460 ≤ (A γ₁).card := hagree γ₁ hγ₁
+    have hA1 : 178450 ≤ (A γ₁).card := hagree γ₁ hγ₁
     omega
   have hdouble : ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card =
       ∑ i : P1.I, (S i).card * (Γ_C.filter fun γ => (s_of γ).eval (nodeL i) ≠ wordL i).card := by
@@ -363,11 +363,11 @@ lemma double_count_lt_seven_mul_7014 {ι : Type*} (Γ_C : Finset ι) (s_of : ι 
             · simp only [h1, false_and, ↓reduceIte, Finset.sum_const_zero]
           rw [Finset.sum_congr rfl hinner, Finset.sum_ite, Finset.sum_const_zero, add_zero,
             Finset.sum_const, smul_eq_mul]
-  have hlo : 42079 * (N * (N - 1)) ≤
+  have hlo : 42069 * (N * (N - 1)) ≤
       ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card := by
-    calc 42079 * (N * (N - 1))
-        = ∑ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 42079 := by
-          have h1 : ∀ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 42079 = (N - 1) * 42079 := fun γ₁ hγ₁ => by
+    calc 42069 * (N * (N - 1))
+        = ∑ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 42069 := by
+          have h1 : ∀ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 42069 = (N - 1) * 42069 := fun γ₁ hγ₁ => by
             rw [Finset.sum_const, Finset.card_erase_of_mem hγ₁, smul_eq_mul]
           rw [Finset.sum_congr rfl h1, Finset.sum_const, smul_eq_mul]; ring
       _ ≤ ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card :=
@@ -402,9 +402,9 @@ lemma double_count_lt_seven_mul_7014 {ι : Type*} (Γ_C : Finset ι) (s_of : ι 
   have hpos_prod : 1 ≤ a * (N - a) := by
     have : 1 ≤ N - a := by omega
     nlinarith
-  have hfinal : 42079 * (7 * a * (N - a)) ≤ 262144 * (a * (N - a)) :=
-    (Nat.mul_le_mul_left 42079 hcmp).trans (hlo.trans (hdouble.le.trans hhi))
-  have hrew : 42079 * (7 * a * (N - a)) = 294553 * (a * (N - a)) := by ring
+  have hfinal : 42069 * (7 * a * (N - a)) ≤ 262144 * (a * (N - a)) :=
+    (Nat.mul_le_mul_left 42069 hcmp).trans (hlo.trans (hdouble.le.trans hhi))
+  have hrew : 42069 * (7 * a * (N - a)) = 294483 * (a * (N - a)) := by ring
   rw [hrew] at hfinal
   nlinarith
 theorem card_le_mode1_mul_deg_poleDiv4Cap_of_G_eq_zero
@@ -412,7 +412,7 @@ theorem card_le_mode1_mul_deg_poleDiv4Cap_of_G_eq_zero
     (F : Family M Γ)
     (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5310)
     {L0 : Cap4} {C : Ideal Poly4}
-    (hC : IsolatedCurve22J_7014 178460 (131071 + M.overhead.toNat) L0 C)
+    (hC : IsolatedCurve22J_7014 178450 (131071 + M.overhead.toNat) L0 C)
     (hG0 : Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
       (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))) = 0)
     (Γ_C : Finset K) (hΓ_sub : Γ_C ⊆ Γ)
@@ -477,7 +477,7 @@ theorem card_le_mode1_mul_deg_poleDiv4Cap_of_G_eq_zero
     (algebraMap K L).injective.comp P1.node.injective
   let wordL : P1.I → L := fun i => algebraMap K L (M.word i)
   have hagree : ∀ γ ∈ Γ_C,
-      178460 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card := by
+      178450 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card := by
     intro γ hγ
     let B := (F.mark γ (hΓ_sub hγ)).bad
     have hsub : B.support ⊆

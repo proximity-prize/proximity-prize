@@ -412,8 +412,8 @@ structure Rate where
   x : ℕ
 def Rate.wt (r : Rate) (d : ℕ) := r.x*r.x + 2*r.x - d*d
 structure Rate.Valid (r : Rate) (d : ℕ) : Prop where
-  degree : d ≤ 20803
-  upper : r.x ≤ 41606
+  degree : d ≤ 20813
+  upper : r.x ≤ 41626
   charges : (r.x+d+2)*1000000 + r.wt d ≤ 65000000000
 end Dew71
 end
@@ -696,14 +696,14 @@ structure Physical (δ : Derivation ℤ F F) (v z : F) (P Q : Polynomial F) : Pr
   right : coeffDer δ Q = 0
   live : eval v Q ≠ 0
   value : eval v P = z * eval v Q
-  num : P.natDegree ≤ 242883
-  den : Q.natDegree ≤ 106502
+  num : P.natDegree ≤ 242912
+  den : Q.natDegree ≤ 106531
 namespace Reconstruction
 variable (h : Reconstruction φ b ι u M d n x)
 theorem pair_deg :
     h.A.natDegree = h.pair.A.natDegree ∧ h.B.natDegree = h.pair.B.natDegree :=
   ⟨back_degree _ _ h.normalizer _,back_degree _ _ h.normalizer _⟩
-theorem fit (hx : x ≤ 41606) : Fit (94776+2*f.gap) (178460+f.gap+41606) h.num h.den := by
+theorem fit (hx : x ≤ 41626) : Fit (94756+2*f.gap) (178450+f.gap+41626) h.num h.den := by
   let g := b.lift ((baseMap φ).comp ι)
   apply g.fitL.combine g.fitR h.A h.B
   · change b.a + h.A.natDegree ≤ _
@@ -719,7 +719,7 @@ theorem fit (hx : x ≤ 41606) : Fit (94776+2*f.gap) (178460+f.gap+41606) h.num 
     have := h.upper
     omega
 theorem physical (hc : ∀ a,d (ι a) = 0) (hu : d u = 1)
-    (hf : ∀ i, nodeAt ι u i ≠ 0) (hn : 0 < n) (hx : x ≤ 41606) :
+    (hf : ∀ i, nodeAt ι u i ≠ 0) (hn : 0 < n) (hx : x ≤ 41626) :
     Physical h.deriv (baseMap φ u) (φ (MvPolynomial.X M.value)) h.num h.den := by
   obtain ⟨ha,hb⟩ := h.constants hc hu
   have hq := h.unit hf hn
@@ -772,8 +772,8 @@ theorem rawJet_fixed (hP : coeffDer δ P = 0) (hQ : coeffDer δ Q = 0) (i : ℕ)
     rw [rawJet,map_sub,Derivation.leibniz,Derivation.leibniz,Derivation.leibniz,
       hQ,const_derivative ih,ih,const_derivative hQ,coeffDer_C]
     simp
-theorem rawJet_degree (hp : P.natDegree ≤ 242883) (hq : Q.natDegree ≤ 106502)
-    (i : ℕ) : (rawJet P Q i).natDegree ≤ 136381 + (i+1)*106502 := by
+theorem rawJet_degree (hp : P.natDegree ≤ 242912) (hq : Q.natDegree ≤ 106531)
+    (i : ℕ) : (rawJet P Q i).natDegree ≤ 136381 + (i+1)*106531 := by
   induction i with
   | zero => exact hp
   | succ i ih =>
@@ -885,7 +885,7 @@ variable {P Q : Polynomial F} {δ₀ : Derivation ℤ F F}
 variable {l t : ℕ}
 def Cleared (δ₀ : Derivation ℤ F F) (v : F) (Q : Polynomial F) (n g : ℕ)
     (x : F) (a : H) :=
-  ∃ R : Polynomial F, coeffDer δ₀ R = 0 ∧ R.natDegree ≤ g+n*106502 ∧
+  ∃ R : Polynomial F, coeffDer δ₀ R = 0 ∧ R.natDegree ≤ g+n*106531 ∧
     eval v R = x*(eval v Q)^n ∧ κ R = a*(κ Q)^n
 namespace Cleared
 theorem mono (h : Cleared δ₀ v Q n i x a) (hi : i ≤ j) :
@@ -910,7 +910,7 @@ theorem add (h : Cleared δ₀ v Q n i x a) (g : Cleared δ₀ v Q n i y b) :
   · rw [eval_add,hx,hy,add_mul]
   · rw [map_add,ha,hb,add_mul]
 theorem pad (h : Cleared δ₀ v Q n i x a) (hn : n ≤ m)
-    (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 106502) :
+    (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 106531) :
     Cleared δ₀ v Q m i x a := by
   have hu : Cleared δ₀ v Q 1 0 1 (1:H) := ⟨Q,hQ,by omega,by simp,by simp⟩
   induction hn with
@@ -966,7 +966,7 @@ theorem Physical.jet_cleared (h : Physical δ₀ v x P Q) (i : ℕ) :
   ⟨rawJet P Q i,rawJet_fixed h.left h.right _,rawJet_degree h.num h.den _,
     rawJet_value h _,(div_mul_cancel₀ _ (pow_ne_zero _ h.new_live)).symm⟩
 theorem Cleared.continue_value (h : Cleared δ₀ v Q N g x a)
-    (hv : δ₀ v = 1) (hq : Q ≠ 0) (hn : ∀ i < g+N*106502,(i+1:F) ≠ 0)
+    (hv : δ₀ v = 1) (hq : Q ≠ 0) (hn : ∀ i < g+N*106531,(i+1:F) ≠ 0)
     (hx : x = 0) : a = 0 := by
   obtain ⟨R,hR,hd,he,ha⟩ := h
   rw [hx,zero_mul] at he
@@ -997,7 +997,7 @@ theorem clear_terms [Fintype σ] {R : MvPolynomial σ (Polynomial k)}
       (φ (MvPolynomial.C (ν p))) (ψ (MvPolynomial.C (ν p))))
     (hv : ∀ j,Cleared δ₀ v Q (r j+1) 136381
       (φ (MvPolynomial.X j)) (ψ (MvPolynomial.X j)))
-    (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 106502)
+    (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 106531)
     (h : Sheet r N g R) :
     Cleared δ₀ v Q N g (φ (MvPolynomial.map ν R)) (ψ (MvPolynomial.map ν R)) := by
   rw [MvPolynomial.as_sum R,map_sum,map_sum,map_sum]
@@ -1060,7 +1060,7 @@ theorem OldPoint.specialize :
 include h hf in
 theorem OldPoint.lift (R : MvPolynomial Coord (Polynomial k))
     (hR : Sheet Fin.val N g R) (hs : φ (MvPolynomial.map ν R) = 0)
-    (hn : ∀ i < g+N*106502,(i+1:F) ≠ 0) :
+    (hn : ∀ i < g+N*106531,(i+1:F) ≠ 0) :
     newPoint E H P Q (MvPolynomial.map ν R) = 0 := by
   have hq : Q ≠ 0 := fun hh => h.old.live (by rw [hh,eval_zero])
   refine Cleared.continue_value (clear_terms (φ:=φ)
@@ -1203,7 +1203,7 @@ theorem Reconstruction.old (h : Reconstruction φ b ι (ν Polynomial.X)
     (scalarMotion d R) d n s) (he : NaturalDeriv k d)
     (hc : ∀ c : k,baseMap φ (lifted E c) = algebraMap k F c)
     (hc' : ∀ a,d (ι a) = 0) (hf : ∀ i,nodeAt ι (ν Polynomial.X) i ≠ 0)
-    (hn : 0 < n) (hs : s ≤ 41606) :
+    (hn : 0 < n) (hs : s ≤ 41626) :
     OldPoint k φ h.deriv h.num h.den := by
   refine ⟨h.physical hc' he.var hf hn hs,hc,?_,h.orbit.lower⟩
   intro c

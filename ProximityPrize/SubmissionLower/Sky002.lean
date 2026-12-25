@@ -929,14 +929,14 @@ def Table.ok (A : Table) : Bool :=
   allN A.size fun i =>
     decide (250000 ≤ A.left i ∧ A.left i ≤ A.right i ∧ A.right i ≤ 6200000 ∧
       A.left i ≤ (if i = 0 then 250000 else A.right (i-1)) ∧
-      A.G i ≤ 401*100000000 ∧ A.H i ≤ 550*100000000 ∧ A.g i ≤ 750*100000000 ∧
+      A.G i ≤ 413*100000000 ∧ A.H i ≤ 694*100000000 ∧ A.g i ≤ 831*100000000 ∧
       A.h i ≤ 1700*100000000 ∧ A.B i ≤ 1700*100000000)
 structure Table.Valid (A : Table) : Prop where
   pos : 0 < A.size
   last : 6200000 ≤ A.right (A.size-1)
   row : ∀ i < A.size, 250000 ≤ A.left i ∧ A.left i ≤ A.right i ∧ A.right i ≤ 6200000 ∧
     A.left i ≤ (if i = 0 then 250000 else A.right (i-1)) ∧
-    A.G i ≤ 401*100000000 ∧ A.H i ≤ 550*100000000 ∧ A.g i ≤ 750*100000000 ∧
+    A.G i ≤ 413*100000000 ∧ A.H i ≤ 694*100000000 ∧ A.g i ≤ 831*100000000 ∧
     A.h i ≤ 1700*100000000 ∧ A.B i ≤ 1700*100000000
 theorem Table.ok.sound {A : Table} (h : A.ok = true) : A.Valid := by
   simp only [ok,Bool.and_eq_true,allN_eq,decide_eq_true_eq] at h

@@ -1,14 +1,10 @@
--- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky083
 import ProximityPrize.SubmissionLower.Sky065
-
+import ProximityPrize.SubmissionLower.Sky083
 set_option autoImplicit false
 set_option Elab.async true
-set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
-/- QuartzRoundSet10 -/
+/- QuartzRoundSet1 -/
 section
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 16000000
 set_option maxRecDepth 10000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -28,176 +24,6 @@ variable {f : Decoders} {z : K} {s n o : ℕ}
 variable {m : Bool}
 namespace Adjust
 namespace Round
-def r36 : Round := ⟨⟨125,29,90,0,12,12,12,12,38⟩,false,122,10,60,200,16148,3345,232190,3132,210395,29118,127611,⟨903560,1163226,1724398,1726156,1767131,2754308⟩⟩
-theorem sound36 : r36.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r36.by_tests (by decide +kernel)
-def r38 : Round := ⟨⟨123,30,104,5,0,0,0,20,22⟩,true,125,11,60,1000000,7253,3379,231911,3165,210140,29915,151590,⟨1007624,1189625,1837710,1837710,1837710,2064953⟩⟩
-theorem sound38 : r38.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r38.by_tests (by decide +kernel)
-def r39 : Round := ⟨⟨118,29,95,3,0,0,0,12,14⟩,true,132,66,60,1000000,7389,3135,206570,2929,186441,30121,1336113,⟨952756,1166090,1657537,1657537,1657537,1919882⟩⟩
-theorem sound39 : r39.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r39.by_tests (by decide +kernel)
-end Round
-end Adjust
-end Deck
-end Pressure
-end Quartz71
-end
-end
-
-/- QuartzRoundMiss10 -/
-section
-set_option maxHeartbeats 2500000
-set_option maxRecDepth 10000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Quartz71
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
-open Finset MvPolynomial
-open K1_14 (L liftPoly)
-open Soft.Twist (p σ)
-open scoped Classical
-namespace Pressure
-namespace Deck
-open Module Axis Axis.Flank Alternate Pulse
-variable {P Q : Panel} {A D : I → Frame} {q : I → ℕ} {E S h u μ ν : ℕ} {d : Plan}
-open Congruence Sheet
-variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
-variable {f : Decoders} {z : K} {s n o : ℕ}
-variable {m : Bool}
-namespace Adjust
-namespace Round
-theorem miss36 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨163569,0,-259666,-213514,-271084,378972,1758,-40975,53271535033⟩ v ∨
-    Row.Holds ⟨10,0,0,12,26,-1,0,0,-327155⟩ v ∨
-    Row.Holds ⟨0,0,0,-402,0,0,-976,0,197966106⟩ v ∨
-    Row.Holds ⟨-10,0,0,-12,-26,0,0,0,63943280⟩ v := by
-  have hh := r36.omitted v hc h sound36 rfl
-  unfold Conflict at hh
-  rw [show r36.margin = ⟨163569,0,-259666,-213514,-271084,378972,1758,-40975,53271535033⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r36.floorRow = ⟨10,0,0,12,26,-1,0,0,-327155⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r36.lossRow = ⟨0,0,0,-402,0,0,-976,0,197966106⟩ by
-        decide +kernel,
-      show r36.ceilingRow = ⟨-10,0,0,-12,-26,0,0,0,63943280⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-theorem miss38 {v : Profile} (hc : v.Condition) (h : ¬Covered v true) :
-    Row.Holds ⟨177475,0,-182001,-49785,-167413,242885,0,0,34138656719⟩ v ∨
-    Row.Holds ⟨11,0,0,20,2,-6,0,0,-184633⟩ v ∨
-    Row.Holds ⟨0,0,0,-2000002,0,0,-244,0,442311442311⟩ v ∨
-    Row.Holds ⟨-11,0,0,-20,-2,5,0,0,64062900⟩ v := by
-  have hh := r38.omitted v hc h sound38 rfl
-  unfold Conflict at hh
-  rw [show r38.margin = ⟨177475,0,-182001,-49785,-167413,242885,0,0,34138656719⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r38.floorRow = ⟨11,0,0,20,2,-6,0,0,-184633⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r38.lossRow = ⟨0,0,0,-2000002,0,0,-244,0,442311442311⟩ by
-        decide +kernel,
-      show r38.ceilingRow = ⟨-11,0,0,-20,-2,5,0,0,64062900⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-theorem miss39 {v : Profile} (hc : v.Condition) (h : ¬Covered v true) :
-    Row.Holds ⟨651873,0,-213334,-129995,-202103,293336,0,0,41971873321⟩ v ∨
-    Row.Holds ⟨66,0,0,12,2,-4,0,0,-86370⟩ v ∨
-    Row.Holds ⟨0,0,0,-2000002,0,0,-244,0,450607450607⟩ v ∨
-    Row.Holds ⟨-66,0,0,-12,-2,3,0,0,64619992⟩ v := by
-  have hh := r39.omitted v hc h sound39 rfl
-  unfold Conflict at hh
-  rw [show r39.margin = ⟨651873,0,-213334,-129995,-202103,293336,0,0,41971873321⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r39.floorRow = ⟨66,0,0,12,2,-4,0,0,-86370⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r39.lossRow = ⟨0,0,0,-2000002,0,0,-244,0,450607450607⟩ by
-        decide +kernel,
-      show r39.ceilingRow = ⟨-66,0,0,-12,-2,3,0,0,64619992⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-end Round
-end Adjust
-end Deck
-end Pressure
-end Quartz71
-end
-end
-
-/- QuartzRoundCover3 -/
-section
-set_option maxHeartbeats 2500000
-set_option maxRecDepth 10000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Quartz71
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
-open Finset MvPolynomial
-open K1_14 (L liftPoly)
-open Soft.Twist (p σ)
-open scoped Classical
-namespace Pressure
-namespace Deck
-open Module Axis Axis.Flank Alternate Pulse
-variable {P Q : Panel} {A D : I → Frame} {q : I → ℕ} {E S h u μ ν : ℕ} {d : Plan}
-open Congruence Sheet
-variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
-variable {f : Decoders} {z : K} {s n o : ℕ}
-variable {m : Bool}
-namespace Adjust
-namespace Round
-def r51 : Round := ⟨⟨122,28,85,0,14,21,7,14,72⟩,false,131,75,16,41,9607,3161,213933,2954,193312,30071,1523310,⟨863749,1116729,1731677,1940177,1568328,3746584⟩⟩
-theorem sound51 : r51.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r51.by_tests (by decide +kernel)
-theorem miss51 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨732015,0,-252980,-191957,-272786,384020,-1997,-49145,51599653305⟩ v ∨
-    Row.Holds ⟨75,0,0,21,51,-1,-7,-14,-823288⟩ v ∨
-    Row.Holds ⟨0,0,0,-84,0,0,-306,0,6857970⟩ v ∨
-    Row.Holds ⟨-75,0,0,-21,-51,0,7,14,64832626⟩ v := by
-  have hh := r51.omitted v hc h sound51 rfl
-  unfold Conflict at hh
-  rw [show r51.margin = ⟨732015,0,-252980,-191957,-272786,384020,-1997,-49145,51599653305⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r51.floorRow = ⟨75,0,0,21,51,-1,-7,-14,-823288⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r51.lossRow = ⟨0,0,0,-84,0,0,-306,0,6857970⟩ by
-        decide +kernel,
-      show r51.ceilingRow = ⟨-75,0,0,-21,-51,0,7,14,64832626⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
-def r52 : Round := ⟨⟨126,29,88,0,23,36,8,23,70⟩,false,125,75,17,25,9140,3375,235970,3161,213933,29911,1496124,⟨889787,1148699,2026277,2450178,1634661,3717200⟩⟩
-theorem sound52 : r52.Sound := by
-  refine ⟨?_,?_,?_⟩
-  · simp only [Safe,gain,charge_eq]; decide +kernel
-  · unfold Match; decide +kernel
-  · exact r52.by_tests (by decide +kernel)
-theorem miss52 {v : Profile} (hc : v.Condition) (h : ¬Covered v false) :
-    Row.Holds ⟨747201,0,-258912,-224683,-250048,391964,35058,-21991,52839173195⟩ v ∨
-    Row.Holds ⟨75,0,0,36,34,-1,-13,-28,-812231⟩ v ∨
-    Row.Holds ⟨0,0,0,-52,0,0,-486,0,4276584⟩ v ∨
-    Row.Holds ⟨-75,0,0,-36,-34,0,13,28,64297285⟩ v := by
-  have hh := r52.omitted v hc h sound52 rfl
-  unfold Conflict at hh
-  rw [show r52.margin = ⟨747201,0,-258912,-224683,-250048,391964,35058,-21991,52839173195⟩ by
-        simp only [margin,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r52.floorRow = ⟨75,0,0,36,34,-1,-13,-28,-812231⟩ by
-        simp only [floorRow,yieldRow,limit,gain,charge_eq]; decide +kernel,
-      show r52.lossRow = ⟨0,0,0,-52,0,0,-486,0,4276584⟩ by
-        decide +kernel,
-      show r52.ceilingRow = ⟨-75,0,0,-36,-34,0,13,28,64297285⟩ by
-        simp only [ceilingRow,yieldRow,limit,gain,charge_eq]; decide +kernel] at hh
-  exact hh
 theorem cover_second {v : Profile} (hc : v.Condition) (hs : v.second) : Covered v false := by
   by_contra h
   have hb := base v hc
@@ -209,7 +35,11 @@ theorem cover_second {v : Profile} (hc : v.Condition) (hs : v.second) : Covered 
       · exact Row.reject hx (Row.sum (Row.sum (Row.sum (Row.mul hb.h0 294491657108490027008) (Row.mul hb.h5 24549166017700200448)) (Row.sum (Row.mul hb.h7 50569790556932939776) (Row.mul hb.h9 7443995910458475520))) (Row.sum (Row.mul ht 20807579538505850880) (Row.mul h51 499525201296166))) (by decide +kernel)
       · rcases miss52 hc h with h52 | h52 | h52 | h52
         · exact Row.reject hx (Row.sum (Row.sum (Row.sum (Row.mul hb.h0 298270943383959240704) (Row.mul hb.h5 10926211430215376896)) (Row.sum (Row.mul hb.h7 51298831318337757184) (Row.mul hb.h9 7403976256001099776))) (Row.sum (Row.mul ht 21285659845234323456) (Row.mul h52 496849230604123))) (by decide +kernel)
-        · exact Row.reject hx (Row.sum (Row.sum (Row.sum (Row.mul hb.h0 349567264706645721088) (Row.mul hb.h5 28279393397363195904)) (Row.sum (Row.mul hb.h7 64442884150391930880) (Row.mul hb.h9 4828961840920426496))) (Row.sum (Row.sum (Row.mul ht 29401729382026629120) (Row.mul h36 621935611257902)) (Row.mul h52 99842204502521408))) (by decide +kernel)
+        · rcases miss168 hc h with h168 | h168 | h168 | h168
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 3035012860520074) (Row.sum (Row.mul hb.h7 543501046864760) (Row.mul hb.h9 52867730174336))) (Row.sum (Row.sum (Row.mul ht 245391969632777) (Row.mul h36 1401826956)) (Row.sum (Row.mul h52 411417532595) (Row.mul h168 5004684697)))) (by decide +kernel)
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 3497408993775526) (Row.sum (Row.mul hb.h5 283690663846589) (Row.mul hb.h7 643853905028294))) (Row.sum (Row.sum (Row.mul hb.h9 48794674931393) (Row.mul ht 293872469809874)) (Row.sum (Row.mul h36 6222402524) (Row.mul h168 926700658656)))) (by decide +kernel)
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 2922465208747514) (Row.mul hb.h4 2922465208747515)) (Row.sum (Row.mul hb.h15 1232604373757456) (Row.mul h168 9940357852883))) (by decide +kernel)
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 137805322639445) (Row.mul hb.h4 115202333211811)) (Row.sum (Row.mul hb.h6 22602989427634) (Row.sum (Row.mul h52 67808968282902) (Row.mul h168 61246810061976)))) (by decide +kernel)
         · exact Row.reject hx (Row.sum (Row.sum (Row.sum (Row.mul hb.h0 339985914349305528320) (Row.mul hb.h5 26403546941206093824)) (Row.sum (Row.mul hb.h7 64611364356527742976) (Row.mul hb.h9 3682709738006718976))) (Row.sum (Row.sum (Row.mul ht 29172535843917152256) (Row.mul h36 604279375942964)) (Row.sum (Row.mul h51 117371393710217488) (Row.mul h52 54823601498235104)))) (by decide +kernel)
         · exact Row.reject hx (Row.sum (Row.mul h51 3122319905224135680) (Row.mul h52 3122319905224136704)) (by decide +kernel)
       · exact Row.reject hx (Row.sum (Row.sum (Row.sum (Row.mul hb.h0 306403630547834109952) (Row.mul hb.h5 25260102285030453248)) (Row.sum (Row.mul hb.h7 55762303040925073408) (Row.mul hb.h9 4298446428592112128))) (Row.sum (Row.sum (Row.mul ht 26182287499080519680) (Row.mul h37 493479584286418)) (Row.sum (Row.mul h36 90274369454259) (Row.mul h51 74070856293454736)))) (by decide +kernel)
@@ -227,10 +57,11 @@ end Pressure
 end Quartz71
 end
 end
-
-/- QuartzRoundCover4 -/
+set_option autoImplicit false
+set_option Elab.async true
+/- QuartzRoundSet1 -/
 section
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 16000000
 set_option maxRecDepth 10000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -257,7 +88,63 @@ theorem cover_thirdBound {v : Profile} (hc : v.Condition) (hs : v.thirdBound) : 
   have hx := Row.bounded hc
   rcases miss39 hc h with h39 | h39 | h39 | h39
   · rcases miss38 hc h with h38 | h38 | h38 | h38
-    · exact Row.reject hx (Row.sum (Row.sum (Row.sum (Row.mul hb.h0 11674580617453738) (Row.mul hb.h9 1203368286971151)) (Row.sum (Row.mul ht 1023817160842266) (Row.mul h39 19867829287))) (Row.mul h38 13423403445)) (by decide +kernel)
+    · rcases miss169 hc h with h169 | h169 | h169 | h169
+      · rcases miss170 hc h with h170 | h170 | h170 | h170
+        · rcases miss171 hc h with h171 | h171 | h171 | h171
+          · rcases miss172 hc h with h172 | h172 | h172 | h172
+            · rcases miss173 hc h with h173 | h173 | h173 | h173
+              · rcases miss174 hc h with h174 | h174 | h174 | h174
+                · rcases miss175 hc h with h175 | h175 | h175 | h175
+                  · rcases miss176 hc h with h176 | h176 | h176 | h176
+                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2830615930299218) (Row.sum (Row.mul hb.h5 72199703349715) (Row.mul hb.h9 293663123527837))) (Row.sum (Row.mul ht 240655471038260) (Row.sum (Row.mul h39 5119781039) (Row.mul h176 3229111470)))) (by decide +kernel)
+                    · rcases miss177 hc h with h177 | h177 | h177 | h177
+                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2867219070683059) (Row.mul hb.h9 296327444720508)) (Row.sum (Row.mul ht 248299756459499) (Row.sum (Row.mul h39 4994535039) (Row.mul h177 3377509704)))) (by decide +kernel)
+                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2517861733029801) (Row.mul hb.h9 254084699819455)) (Row.sum (Row.mul ht 242592067237082) (Row.sum (Row.mul h39 6984495210) (Row.mul h177 8434031027719)))) (by decide +kernel)
+                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h5 945624065858458) (Row.mul ht 222687480724068)) (Row.sum (Row.mul h169 5931057389) (Row.sum (Row.mul h176 36956418590306) (Row.mul h177 509127388)))) (by decide +kernel)
+                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 383352190557915) (Row.sum (Row.mul hb.h4 1655467739236888) (Row.mul hb.h5 226429159508929))) (Row.sum (Row.mul ht 880152536448558) (Row.sum (Row.mul h169 12148138822) (Row.mul h177 163589046133662)))) (by decide +kernel)
+                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3333213358767943) (Row.mul hb.h4 3333213358767941)) (Row.sum (Row.mul hb.h15 359923696176) (Row.mul h176 1666313408))) (by decide +kernel)
+                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h4 532229735884315) (Row.mul ht 509617034212713)) (Row.sum (Row.mul h169 8848003043) (Row.mul h176 40287658823983))) (by decide +kernel)
+                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2480209044957082) (Row.sum (Row.mul hb.h5 74771159152184) (Row.mul hb.h9 250285058313786))) (Row.sum (Row.mul ht 238964289223398) (Row.sum (Row.mul h39 6880047450) (Row.mul h175 8307906572465)))) (by decide +kernel)
+                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h5 381854436395142) (Row.sum (Row.mul hb.h7 413796835718461) (Row.mul hb.h8 351748060140277))) (Row.sum (Row.mul ht 534322473893326) (Row.sum (Row.mul h169 20476779967) (Row.mul h175 795485525)))) (by decide +kernel)
+                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 395319526396036) (Row.mul hb.h4 703989162051036)) (Row.sum (Row.mul ht 213562646120097) (Row.sum (Row.mul h169 2947658008) (Row.mul h175 39693698673570)))) (by decide +kernel)
+                · rcases miss177 hc h with h177 | h177 | h177 | h177
+                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2867219070682752) (Row.mul hb.h9 296327444720449)) (Row.sum (Row.mul ht 248299756459579) (Row.sum (Row.mul h39 4994535039) (Row.mul h177 3377509704)))) (by decide +kernel)
+                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2517861733029802) (Row.mul hb.h9 254084699819454)) (Row.sum (Row.mul ht 242592067237084) (Row.sum (Row.mul h39 6984495210) (Row.mul h177 8434031027719)))) (by decide +kernel)
+                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h5 381706035099548) (Row.sum (Row.mul hb.h7 413708347306985) (Row.mul hb.h8 351838838195047))) (Row.sum (Row.mul ht 534264254632376) (Row.sum (Row.mul h169 20476841211) (Row.mul h177 795661956)))) (by decide +kernel)
+                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 383352190557913) (Row.sum (Row.mul hb.h4 1655467739236885) (Row.mul hb.h5 226429159508928))) (Row.sum (Row.mul ht 880152536448558) (Row.sum (Row.mul h169 12148138822) (Row.mul h177 163589046133662)))) (by decide +kernel)
+                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3333128937398856) (Row.mul hb.h4 3333128937398858)) (Row.sum (Row.mul hb.h15 613187803428) (Row.mul h174 1666271205))) (by decide +kernel)
+                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 896452105652519) (Row.mul ht 750124439451644)) (Row.sum (Row.mul h169 19978811044) (Row.mul h174 58422324665954))) (by decide +kernel)
+              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2455726707295013) (Row.sum (Row.mul hb.h5 123388478643740) (Row.mul hb.h9 247814474907974))) (Row.sum (Row.mul ht 236605454015609) (Row.sum (Row.mul h39 6812133963) (Row.mul h173 8225898576249)))) (by decide +kernel)
+              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3333146714627674) (Row.mul hb.h4 3333146714627675)) (Row.sum (Row.mul hb.h15 559856116978) (Row.mul h173 1666238443))) (by decide +kernel)
+              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1564994818463509) (Row.mul hb.h4 2327552547214740)) (Row.sum (Row.mul ht 527599179057139) (Row.sum (Row.mul h169 7282087825) (Row.mul h173 98061918665964)))) (by decide +kernel)
+            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2285200394905337) (Row.sum (Row.mul hb.h5 215019263445319) (Row.mul hb.h9 229738346373074))) (Row.sum (Row.mul ht 223646811960372) (Row.sum (Row.mul h39 6375708865) (Row.mul h172 12648191967372)))) (by decide +kernel)
+            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1666574468078017) (Row.mul hb.h4 1666574468078016)) (Row.sum (Row.mul hb.h15 276595765952) (Row.mul h172 833119777))) (by decide +kernel)
+            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 973537434802670) (Row.mul hb.h4 62208417091564)) (Row.sum (Row.mul ht 745397821373222) (Row.sum (Row.mul h169 19300636082) (Row.mul h172 58068212975583)))) (by decide +kernel)
+          · rcases miss176 hc h with h176 | h176 | h176 | h176
+            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2830615930299429) (Row.sum (Row.mul hb.h5 72199703349744) (Row.mul hb.h9 293663123527878))) (Row.sum (Row.mul ht 240655471038203) (Row.sum (Row.mul h39 5119781039) (Row.mul h176 3229111470)))) (by decide +kernel)
+            · rcases miss177 hc h with h177 | h177 | h177 | h177
+              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2867219070682782) (Row.mul hb.h9 296327444720455)) (Row.sum (Row.mul ht 248299756459573) (Row.sum (Row.mul h39 4994535039) (Row.mul h177 3377509704)))) (by decide +kernel)
+              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2517861733029796) (Row.mul hb.h9 254084699819453)) (Row.sum (Row.mul ht 242592067237084) (Row.sum (Row.mul h39 6984495210) (Row.mul h177 8434031027719)))) (by decide +kernel)
+              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h5 945624065858459) (Row.mul ht 222687480724065)) (Row.sum (Row.mul h169 5931057389) (Row.sum (Row.mul h176 36956418590306) (Row.mul h177 509127388)))) (by decide +kernel)
+              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 383352190557915) (Row.sum (Row.mul hb.h4 1655467739236886) (Row.mul hb.h5 226429159508929))) (Row.sum (Row.mul ht 880152536448557) (Row.sum (Row.mul h169 12148138822) (Row.mul h177 163589046133662)))) (by decide +kernel)
+            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 833303339691985) (Row.mul hb.h4 833303339691985)) (Row.sum (Row.mul hb.h15 89980924044) (Row.mul h176 416578352))) (by decide +kernel)
+            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h4 532229735884315) (Row.mul ht 509617034212713)) (Row.sum (Row.mul h169 8848003043) (Row.mul h176 40287658823983))) (by decide +kernel)
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3333002321636070) (Row.mul hb.h4 3333002321636068)) (Row.sum (Row.mul hb.h15 993035091794) (Row.mul h171 1666166261))) (by decide +kernel)
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1133784733036021) (Row.mul hb.h4 77943649339471)) (Row.sum (Row.mul ht 718473468718114) (Row.sum (Row.mul h169 18443835622) (Row.mul h171 58573230546716)))) (by decide +kernel)
+        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2455726707295026) (Row.sum (Row.mul hb.h5 123388478643751) (Row.mul hb.h9 247814474907978))) (Row.sum (Row.mul ht 236605454015598) (Row.sum (Row.mul h39 6812133963) (Row.mul h170 8225898576250)))) (by decide +kernel)
+        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3333106721959842) (Row.mul hb.h4 3333106721959842)) (Row.sum (Row.mul hb.h15 679834120475) (Row.mul h170 1666260099))) (by decide +kernel)
+        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1564994818463508) (Row.mul hb.h4 2327552547214740)) (Row.sum (Row.mul ht 527599179057139) (Row.sum (Row.mul h169 7282087825) (Row.mul h170 98061918665964)))) (by decide +kernel)
+      · rcases miss176 hc h with h176 | h176 | h176 | h176
+        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2830615930299402) (Row.sum (Row.mul hb.h5 72199703349742) (Row.mul hb.h9 293663123527873))) (Row.sum (Row.mul ht 240655471038209) (Row.sum (Row.mul h39 5119781039) (Row.mul h176 3229111470)))) (by decide +kernel)
+        · rcases miss177 hc h with h177 | h177 | h177 | h177
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2867219070682745) (Row.mul hb.h9 296327444720448)) (Row.sum (Row.mul ht 248299756459581) (Row.sum (Row.mul h39 4994535039) (Row.mul h177 3377509704)))) (by decide +kernel)
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2517861733029802) (Row.mul hb.h9 254084699819455)) (Row.sum (Row.mul ht 242592067237082) (Row.sum (Row.mul h39 6984495210) (Row.mul h177 8434031027719)))) (by decide +kernel)
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h5 2008841838588810) (Row.sum (Row.mul hb.h6 216185787660412) (Row.mul ht 241722218737970))) (Row.sum (Row.mul h38 2796582813) (Row.sum (Row.mul h176 100439787218181) (Row.mul h177 960296358)))) (by decide +kernel)
+          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 143330606588259) (Row.mul hb.h4 1477372927910778)) (Row.sum (Row.mul ht 1016420785542471) (Row.sum (Row.mul h38 9424234127) (Row.mul h177 152051450149743)))) (by decide +kernel)
+        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3333213358767944) (Row.mul hb.h4 3333213358767941)) (Row.sum (Row.mul hb.h15 359923696174) (Row.mul h176 1666313408))) (by decide +kernel)
+        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 589218377847470) (Row.mul hb.h4 469158017597408)) (Row.sum (Row.mul h38 659668685) (Row.sum (Row.mul h169 122721817117327) (Row.mul h176 115221454853201)))) (by decide +kernel)
+      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3333066741578950) (Row.mul hb.h4 3333066741578950)) (Row.sum (Row.mul hb.h15 799775263151) (Row.mul h169 1666198465))) (by decide +kernel)
+      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1386566946143325) (Row.mul hb.h4 2200694385115622)) (Row.sum (Row.mul ht 620292203497378) (Row.sum (Row.mul h38 5751337474) (Row.mul h169 92792601646786)))) (by decide +kernel)
     · exact Row.reject hx (Row.sum (Row.sum (Row.sum (Row.mul hb.h0 7972827531078394) (Row.mul hb.h9 804561054076922)) (Row.sum (Row.mul ht 768169549231512) (Row.mul h39 22116454995))) (Row.mul h38 26706420727399)) (by decide +kernel)
     · exact Row.reject hx (Row.sum (Row.sum (Row.sum (Row.mul hb.h0 1201061898188060) (Row.mul hb.h5 14690710793)) (Row.sum (Row.mul hb.h7 119744014035222) (Row.mul hb.h8 97597250822742))) (Row.sum (Row.sum (Row.mul ht 128123175572972) (Row.mul h39 2716697893)) (Row.mul h38 60207831))) (by decide +kernel)
     · exact Row.reject hx (Row.sum (Row.sum (Row.sum (Row.mul hb.h0 30750000000000064) (Row.mul hb.h6 4150000000000013)) (Row.sum (Row.mul hb.h7 7850000000000023) (Row.mul hb.h8 950000000000001))) (Row.sum (Row.mul ht 750000000000003) (Row.mul h38 100000000000000))) (by decide +kernel)
@@ -271,7 +158,6 @@ end Pressure
 end Quartz71
 end
 end
-
 /- QuartzQuartic -/
 section
 set_option maxHeartbeats 1250000
@@ -388,4 +274,3 @@ theorem slender : DivisorBox.Slender := DivisorBox.slender four
 end Iris71.Geo.Quill
 end
 end
-

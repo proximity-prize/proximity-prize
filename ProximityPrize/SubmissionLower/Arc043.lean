@@ -5,7 +5,7 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 18000
 noncomputable section
 namespace Aster71.Biv
-theorem box11_4 : Contact.GridCertificate 132011 4 11 (Raw.primary.price 11) :=
+theorem box11_4 : Contact.GridCertificate 131950 4 11 (Raw.primary.price 11) :=
   grid_sound (xs:=[
     ⟨2043,709,1670,21,1351760,382801577044⟩,
     ⟨1957,722,1630,20,1684585,375720760404⟩,
@@ -16,7 +16,7 @@ theorem box11_4 : Contact.GridCertificate 132011 4 11 (Raw.primary.price 11) :=
     ⟨2043,722,1766,18,2522627,473042156484⟩,
     ⟨1737,841,1581,20,2645517,460753187098⟩,
     ⟨1999,759,1665,13,2676900,502554333817⟩]) (by decide +kernel)
-theorem box11_5 : Contact.GridCertificate 132011 5 11 (Raw.primary.price 11) :=
+theorem box11_5 : Contact.GridCertificate 131950 5 11 (Raw.primary.price 11) :=
   grid_sound (xs:=[
     ⟨2049,688,1671,20,1412172,367271217641⟩,
     ⟨1957,745,1646,21,1703995,401905972563⟩,
@@ -26,7 +26,7 @@ theorem box11_5 : Contact.GridCertificate 132011 5 11 (Raw.primary.price 11) :=
     ⟨1836,803,1630,20,2453589,456373142245⟩,
     ⟨1798,782,1609,19,2666132,428662963870⟩,
     ⟨1762,785,1587,18,2855360,427174167628⟩]) (by decide +kernel)
-theorem box11_6 : Contact.GridCertificate 132011 6 11 (Raw.primary.price 11) :=
+theorem box11_6 : Contact.GridCertificate 131950 6 11 (Raw.primary.price 11) :=
   grid_sound (xs:=[
     ⟨1876,692,1565,20,1570483,315220226705⟩,
     ⟨1919,702,1614,19,1879566,353429678007⟩,
@@ -36,7 +36,7 @@ theorem box11_6 : Contact.GridCertificate 132011 6 11 (Raw.primary.price 11) :=
     ⟨1796,753,1604,18,2792183,404529926664⟩,
     ⟨1688,782,1548,18,3025522,397921312928⟩,
     ⟨1919,729,1598,11,3033820,449151682353⟩]) (by decide +kernel)
-theorem box11_7 : Contact.GridCertificate 132011 7 11 (Raw.primary.price 11) :=
+theorem box11_7 : Contact.GridCertificate 131950 7 11 (Raw.primary.price 11) :=
   grid_sound (xs:=[
     ⟨1838,669,1537,19,1671792,287355759897⟩,
     ⟨1925,694,1628,19,1938231,353596759114⟩,

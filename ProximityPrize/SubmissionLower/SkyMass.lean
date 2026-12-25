@@ -147,8 +147,8 @@ open Koala6971.Order2 (Source2)
 open K1 (I K p)
 open K1_14 (L)
 open K1_14_1 (PoleData CRTLift)
-def horizon (h : ℕ) := 8070*178460+2*h*(11000+3608)
-def mass (h : ℕ) : ℤ := 1486532328215021681619476 * h -293792916097921642985409814
+def horizon (h : ℕ) := 8070*178450+2*h*(11000+3608)
+def mass (h : ℕ) : ℤ := 1486532328215021681619476 * h -314860308335396990619182314
 def denominator : ℕ := 1568084912615860663752
 theorem count : (triCount 11000 3608 3608 (3608/2) : ℤ) = 29964055925 := by
   rw [← table_count, counts]
@@ -172,7 +172,7 @@ theorem loss : (pluckerG 11000 3608 3608 (3608/2) (11000+3608) 0 : ℤ) ≤ 4699
   dsimp only at h
   omega
 theorem budget (h : ℕ) :
-    mass h ≤ balance h 8070 178460 (131071+h) 11000 3608 3608 (3608/2) 0 0 352000 24750 := by
+    mass h ≤ balance h 8070 178450 (131071+h) 11000 3608 3608 (3608/2) 0 0 352000 24750 := by
   have hc : Fintype.card I = 262144 := Fintype.card_fin _
   unfold balance mass
   rw [units,count,degree,income,rank,hc]
@@ -183,21 +183,21 @@ def allowed {h : ℕ} {Dpole : PoleData h} (Crt : CRTLift Dpole)
   impose Crt word 8070 11000 3608 0 0
 def layer (U : Submodule L Source2) (h i : ℕ) : Submodule L Source2 :=
   TriWeightedAmbient 11000 3608 3608 (3608/2) 352000 24750 (131071+h) (horizon h - i) ⊓ U
-theorem layer_rank {h : ℕ} (lo : 891 ≤ h) (hi : h ≤ 5310)
+theorem layer_rank {h : ℕ} (lo : 880 ≤ h) (hi : h ≤ 5310)
     {Dpole : PoleData h} (Crt : CRTLift Dpole) (word : I → L) :
     mass h ≤ (Module.finrank L (layer (allowed Crt word) h 0) : ℤ) := by
   exact (budget h).trans (physical_rank (by omega) (by change h < 2130706433;omega)
-    Dpole Crt word 8070 178460 _ 11000 3608 3608 (3608/2) 0 0 352000 24750)
+    Dpole Crt word 8070 178450 _ 11000 3608 3608 (3608/2) 0 0 352000 24750)
 theorem small_height {h : ℕ} (hi : h ≤ 5310) : horizon h < K1.p := by
   unfold horizon
   change _ < 2130706433
   omega
-theorem level880 {h N : ℕ} (lo : 891 ≤ h) (hn : mass h ≤ N) :
-    (13409300:ℕ)*denominator*(3*h*11003) ≤ 100000000*6*N := by
+theorem level880 {h N : ℕ} (lo : 880 ≤ h) (hn : mass h ≤ N) :
+    (13084000:ℕ)*denominator*(3*h*11003) ≤ 100000000*6*N := by
   unfold mass at hn
   unfold denominator
   omega
-theorem level1080 {h N : ℕ} (lo : 1155 ≤ h) (hn : mass h ≤ N) :
+theorem level1080 {h N : ℕ} (lo : 1237 ≤ h) (hn : mass h ≤ N) :
     (14281000:ℕ)*denominator*(3*h*11003) ≤ 100000000*6*N := by
   unfold mass at hn
   unfold denominator
@@ -205,4 +205,3 @@ theorem level1080 {h N : ℕ} (lo : 1155 ≤ h) (hn : mass h ≤ N) :
 end Atlas71.Physical
 end
 end
-

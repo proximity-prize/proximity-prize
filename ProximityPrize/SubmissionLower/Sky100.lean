@@ -55,10 +55,10 @@ theorem Host.dormant (q : Host c E P false z g s t Γ h I D sh cv)
     (r : Radial.ValuePrice) : Outcome c A₀ P z := by
   rcases p.branch q.parent.prime ((p.xy.trans (q.direct_width p)).trans_lt
       (by decide)) with h|⟨H,u⟩
-  · rcases le_total z.G 401 with hg|hg
+  · rcases le_total z.G 460 with hg|hg
     · exact q.drowsy_proper hd hl hv p hy ha hb hg h
     by_cases hf : Classified .full P
-    · exact q.drowsy_proper hd hl hv p hy ha hb (q.grades.full hf).1 h
+    · exact q.drowsy_proper hd hl hv p hy ha hb ((q.grades.full hf).1.trans (by norm_num)) h
     have hx : planeX F ≤ 5 := by
       by_contra! h
       exact hf (p.full (.inr (.inl ⟨hy,h⟩)))
@@ -645,17 +645,17 @@ structure AxisRate (w u : ℚ) : Prop where
   positive : 0 < 101/100*w
   ceiling : 101/100*w ≤ 3252
   seven : 7 ≤ u
-  pay : 101/100*w ≤ reciprocal (72718*(101/100*w))*u
+  pay : 101/100*w ≤ reciprocal (72738*(101/100*w))*u
 theorem axis_rate (hv : 1 ≤ v) (ha : v ≤ a) (hb : 0 < b) (hr : 7 ≤ r)
     (h₁ : 101/100*b*a ≤ 3252)
-    (h₂ : 101/100*b ≤ reciprocal (72718*(101/100*b*a))*r) :
+    (h₂ : 101/100*b ≤ reciprocal (72738*(101/100*b*a))*r) :
     AxisRate (b*v) (r*v) := by
   have h₀ : 0 < v := by linarith only [hv]
   have hr' : 0 < r := by linarith only [hr]
   have hl := mul_le_mul_of_nonneg_left ha (show (0:ℚ) ≤ 101/100*b by positivity)
   rw [mul_assoc (101/100:ℚ) b v] at hl
   refine ⟨by positivity,hl.trans h₁,hr.trans (le_mul_of_one_le_right hr'.le hv),?_⟩
-  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72718))
+  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72738))
   rw [←mul_assoc,←mul_assoc _ r]
   rw [←mul_assoc (101/100:ℚ) b v] at he
   exact mul_le_mul_of_nonneg_right (h₂.trans (mul_le_mul_of_nonneg_right he hr'.le)) h₀.le
@@ -663,21 +663,21 @@ theorem axis_rate_low (hv : 1 ≤ v) (ha : v ≤ 228) :
     AxisRate (2*v/θ) (105*v) := by
   rw [show 2*v/θ = 2/θ*v by ring]
   apply axis_rate hv ha <;> norm_num [θ,reciprocal,max_def,min_def]
-theorem axis_rate_front (hv : 1 ≤ v) (ha : v ≤ 74) :
-    AxisRate (2*v/θ) (61*v) := by
+theorem axis_rate_front (hv : 1 ≤ v) (ha : v ≤ 93) :
+    AxisRate (2*v/θ) (64*v) := by
   rw [show 2*v/θ = 2/θ*v by ring]
   apply axis_rate hv ha <;> norm_num [θ,reciprocal,max_def,min_def]
-theorem axis_rate_full (hv : 1 ≤ v) (ha : v ≤ 27) :
+theorem axis_rate_full (hv : 1 ≤ v) (ha : v ≤ 28) :
     AxisRate (v/Plane.a θ) (34*v) := by
   rw [show v/Plane.a θ = 1/Plane.a θ*v by ring]
   apply axis_rate hv ha <;> norm_num [Plane.a,θ,reciprocal,max_def,min_def]
-theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72718)
+theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72738)
     {D : Sheet} (hd : D.Span c (val 101000000*w)) :
     D.N*Census.scale ≤ u*Census.p*D.H := by
   rw [Sheet.Span,show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]] at hd
   have hw := r.positive
   have hp := r.pay
-  have hL : (c.L:ℚ) ≤ 72718 := by exact_mod_cast hc
+  have hL : (c.L:ℚ) ≤ 72738 := by exact_mod_cast hc
   have h₁ := reciprocal_anti (mul_le_mul_of_nonneg_right hL hw.le)
   have hu : 0 ≤ u := by linarith only [r.seven]
   have h₂ := hp.trans (mul_le_mul_of_nonneg_right h₁ hu)
@@ -806,7 +806,8 @@ structure AxisBounds (P : Ideal R) (F : R) : Prop where
   reverse : 0 ≤ degreeJ P
   maxI : degreeI P ≤ 1024
   maxJ : degreeJ P ≤ 14550
-  seedA : (planeA F:ℚ) ≤ 8800
+  seedA : (planeA F:ℚ) ≤ 11000
+  paired : (planeA F:ℚ)*degreeG P ≤ 11000*93
   seedB : (planeB F:ℚ) ≤ 183/100*degreeI P
 theorem height_axis {b : ℕ} {y : ℚ} (hd : 1 ≤ d)
     (h : (2*θ-θ^2)*((d:ℚ)*b) ≤ y) : (b:ℚ) ≤ 183/100*y := by
@@ -829,13 +830,23 @@ theorem Host.axis_bounds (q : Host c E P true z g s t Γ h I D sh cv)
   rw [Entry.R,Dual.A] at hj'
   have h₁ := mul_le_mul_of_nonneg_right he hi
   have h₂ := mul_le_mul_of_nonneg_right he hj
-  refine ⟨hg,?_,hi,hj,?_,?_,?_,hb⟩
+  have hA : (planeA F:ℚ) ≤ 11000 := by
+    by_cases h : 500 ≤ planeA F
+    · linarith only [q.grades.back (p.back h),q.charged.degree,ha,h₂,hj']
+    exact_mod_cast (show planeA F ≤ 11000 by omega)
+  refine ⟨hg,?_,hi,hj,?_,?_,hA,?_,hb⟩
   · linarith only [q.grades.H,q.charged.front,hg',mul_le_mul_of_nonneg_right he (degreeG_nn q.parent)]
   · linarith only [q.grades.H,q.charged.degree,h₁,hi']
   · linarith only [q.grades.J,q.charged.degree,h₂,hj']
   by_cases h : 500 ≤ planeA F
-  · linarith only [q.grades.back (p.back h),q.charged.degree,ha,h₂,hj']
-  exact_mod_cast (show planeA F ≤ 8800 by omega)
+  · have hv : degreeG P ≤ 93 := by
+      linarith only [q.grades.back (p.back h),q.charged.reverseHalf,hg',
+        mul_le_mul_of_nonneg_right he (degreeG_nn q.parent)]
+    exact mul_le_mul hA hv (degreeG_nn q.parent) (by norm_num)
+  have hs : (planeA F:ℚ) ≤ 500 := by exact_mod_cast (show planeA F ≤ 500 by omega)
+  have hv : degreeG P ≤ 228 := by
+    linarith only [q.grades.H,q.charged.front,hg',mul_le_mul_of_nonneg_right he (degreeG_nn q.parent)]
+  exact (mul_le_mul hs hv (degreeG_nn q.parent) (by norm_num)).trans (by norm_num)
 end Iris71.Geo
 end
 end
@@ -875,7 +886,7 @@ theorem AxisSums.extra (h : AxisSums L P F k) (b : AxisBounds P F)
   constructor
   · exact h.count.trans ((mul_le_mul hk' b.width (degreeG_nn hp) (by norm_num)).trans (by norm_num))
   · linarith only [h.reverse,mul_le_mul hk' b.maxJ b.reverse (by norm_num),
-      mul_le_mul b.seedA b.width (degreeG_nn hp) (by norm_num)]
+      b.paired]
   linarith only [h.jets,mul_le_mul hk' (b.jets hp)
     (show 0 ≤ thirdJet P from div_nonneg
       (mixed_nonneg ((repeat_pair jet_good jet_good).cons jet_good) hp.size.le) (by norm_num)) (by norm_num),
@@ -1034,12 +1045,12 @@ theorem axis_heavy (q : AxisRoom v i y) (hx : y ≤ x)
   norm_num [val,Certificate.rat,unit,Census.p,Census.scale] at h ⊢
   linarith only [h,hp,h₂,h₄,h₅]
 theorem AxisRoom.medium (q : AxisRoom v i y) (hb : b ≤ 183/100*i)
-    (h : n*Census.scale ≤ 61*v*Census.p*(2/θ*i+b*v)+3500000000000) (hx : y ≤ x) :
+    (h : n*Census.scale ≤ 64*v*Census.p*(2/θ*i+b*v)+3500000000000) (hx : y ≤ x) :
     n ≤ val 157*(x+38)^2*y := by
   apply axis_heavy q hx h
   have hv : 0 ≤ v := by linarith only [q.one]
   rw [θ]
-  linarith only [q.front,mul_le_mul_of_nonneg_right hb hv, mul_nonneg hv q.front]
+  linarith only [q.front,mul_le_mul_of_nonneg_right q.one q.front,mul_le_mul_of_nonneg_right hb hv, mul_nonneg hv q.front]
 theorem AxisRoom.large (q : AxisRoom v i y) (hb : b ≤ 183/100*i)
     (h : n*Census.scale ≤ 34*v*Census.p*((v+1)/θ*i+b*v)+3500000000000) (hx : y ≤ x) :
     n ≤ val 157*(x+38)^2*y := by
@@ -1107,7 +1118,7 @@ theorem Host.axis_mild (q : Host c E P true z g s t Γ h I D sh cv)
   have ht := p.front hy.ge (.inl ⟨hx',by omega⟩)
   have hl := q.charged.front
   rw [q.axisG] at hl
-  have hg : degreeG P ≤ 74 := by
+  have hg : degreeG P ≤ 93 := by
     linarith only [mul_le_mul_of_nonneg_right he (degreeG_nn q.parent), hl, q.grades.front ht]
   have h₅ := q.axis_sum p hy.ge hn b hr (axis_rate_front b.one hg) h₂ h₃ h₄
   exact q.axis_strong (.inl rfl) ht (by rcases hc with ⟨rfl,_⟩|⟨rfl,_⟩ <;> decide)
@@ -1141,7 +1152,7 @@ theorem Host.axis_proper (q : Host c E P true z g s t Γ h I D sh cv)
   · have ht := p.full (hh.imp_right (fun hx => Or.inl ⟨hy,hx⟩))
     have h₀ := (q.grades.full ht).1
     rw [q.axisG] at h₀
-    have hg : degreeG P ≤ 27 := by
+    have hg : degreeG P ≤ 28 := by
       linarith only [h₀,mul_le_mul_of_nonneg_right he (degreeG_nn q.parent)]
     have hf := p.fee_le q.parent.size
     have h₁ := (Dual.slope.le_fee (by exact_mod_cast p.xy)).trans hf

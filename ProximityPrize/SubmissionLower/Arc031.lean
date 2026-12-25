@@ -26,30 +26,30 @@ local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
 def shortValues : List (ℕ × ℕ) := [
-  (2900230629205,9758331),
-  (2714401969895,9277960),
-  (2532988088540,8799281),
-  (2357681379711,8328461),
-  (2186963340396,7858696),
-  (2022551449800,7396655),
-  (1862910965014,6935610),
-  (1709784581888,6482750),
-  (1561621185605,6031405),
-  (1420188820671,5589302),
-  (1283919868350,5149811),
-  (1154607853815,4721215),
-  (1030668522400,4296906),
-  (913921011956,3885741),
-  (802764299876,3481116),
-  (699043268700,3092480),
-  (601139995869,2713215),
-  (510925240623,2353380),
-  (426764048440,2006325),
-  (350553187271,1682737),
-  (280640538620,1375917),
-  (218949011160,1097205),
-  (163809190410,839842),
-  (117170257776,615840),
+  (2901803292500,9758331),
+  (2715867726250,9277960),
+  (2534350078000,8799281),
+  (2358943651950,8328461),
+  (2188129091700,7858696),
+  (2023624785000,7396655),
+  (1863895132550,6935610),
+  (1710683737600,6482750),
+  (1562438626000,6031405),
+  (1420928748450,5589302),
+  (1284585624000,5149811),
+  (1155203682750,4721215),
+  (1031197805000,4296906),
+  (914388032200,3885741),
+  (803172473950,3481116),
+  (699396915000,3092480),
+  (601442562300,2713215),
+  (511181075850,2353380),
+  (426976628000,2006325),
+  (350726885950,1682737),
+  (280778855500,1375917),
+  (219056343000,1097205),
+  (163889055750,839842),
+  (117227071200,615840),
   (0,0),
   (0,0),
   (0,0),
@@ -96,22 +96,22 @@ theorem table_eq (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀
   rw [show 83/3+1=28 by decide,loop_eq,loop_eq]
   exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-theorem join_short {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+28377927) :
-    a = 262144*b+28377927 := by rw [ha,hb,he]
+theorem join_short {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+15717552386) :
+    a = 262144*b+15717552386 := by rw [ha,hb,he]
 
 theorem surplus :
-    columns 194 83 23 132011 (145*178460) =
-      262144*cost 194 83 23 145 + 28377927 := by
-  have hc := table_eq (rowCols 194 132011 (145*178460)) storedCols
+    columns 194 83 23 131950 (145*178450) =
+      262144*cost 194 83 23 145 + 15717552386 := by
+  have hc := table_eq (rowCols 194 131950 (145*178450)) storedCols
     (fun i hi => (short_values i hi).1)
   have hf := table_eq (rowFee 194 83 23 145) storedFees
     (fun i hi => (short_values i hi).2)
-  have hc' := (rows_cols (show 0 < 132011 by decide) 194 83 23 (145*178460)).symm.trans hc
+  have hc' := (rows_cols (show 0 < 131950 by decide) 194 83 23 (145*178450)).symm.trans hc
   have hf' := (rows_fee 194 83 23 145).symm.trans hf
   exact join_short hc' hf' (by decide +kernel)
 
 theorem small_pick {ι : Type} [Fintype ι] (pin msg : ι → k) (hn : Fintype.card ι = 262144) :
-    ∃ F ∈ vault pin msg 145 194 83 23 132011 (145*178460),F ≠ 0 := by
+    ∃ F ∈ vault pin msg 145 194 83 23 131950 (145*178450),F ≠ 0 := by
   apply pick
   rewrite [hn,surplus]
   exact Nat.lt_add_of_pos_right (by decide)
@@ -158,8 +158,8 @@ theorem grid_inj (ρ : K →+* k) : Function.Injective (grid ρ) :=
 variable [CharP k 2130706433]
 
 theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
-    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178460)
-    (hf : altitude d F + g*j < m*178460) (ha : accepts (grid ρ) (word ρ fam) m F) :
+    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178450)
+    (hf : altitude d F + g*j < m*178450) (ha : accepts (grid ρ) (word ρ fam) m F) :
     toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine order_at (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans hp)
@@ -168,15 +168,15 @@ theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
   rw [grid,Polynomial.eval_map_apply,fam.mem_hits.mp (hs hi)]
   rfl
 
-theorem new_seed (ρ : K →+* k) (fam : Family) :
+theorem new_seed (ρ : K →+* k) (fam : Family) (hcount : 245500000000000000 = fam.labels.card) :
     ∃ F : Form k,Seed fam (fieldJet E ρ fam) F ∧ accepts (grid ρ) (word ρ fam) 145 F := by
   obtain ⟨F,hF,hn⟩ := small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
   obtain ⟨hp,ha⟩ := mem_vault.mp hF
   obtain ⟨hb,hh⟩ := (physical_iff (by decide)).mp hp
   obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 23 ≤ 83) hb)
-  refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_⟩,ha⟩
+  refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_,hcount⟩,ha⟩
   rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=46449) hz (fam.degree hz) (by decide)
+  exact sample_order (j:=0) (g:=46500) hz (fam.degree hz) (by decide)
     (by rw [mul_zero,add_zero];exact hh) ha
 
 end Aster71.Contact
@@ -414,15 +414,15 @@ local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
 open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
-def heightAt (m j : ℕ) := m*178460-46449*j
+def heightAt (m j : ℕ) := m*178450-46500*j
 
 def tier (E : Type) [Field E] [Algebra (Polynomial k) E] (ρ : K →+* k)
     (fam : Family) (m a w j : ℕ) :=
-  strata E (grid ρ) (word ρ fam) m a w 132011 (heightAt m j)
+  strata E (grid ρ) (word ρ fam) m a w 131950 (heightAt m j)
 
-theorem short_row (hf : F ∈ physical k 7619 3284 3284 132011 n)
-    (hn : n ≤ 5685*178460) : ShortEq k (toE F) := by
-  refine ⟨F,10903,5685*178460+7619,⟨?_,?_⟩,by decide,rfl⟩
+theorem short_row (hf : F ∈ physical k 7619 3284 3284 131950 n)
+    (hn : n ≤ 5685*178450) : ShortEq k (toE F) := by
+  refine ⟨F,10903,5685*178450+2*7619,⟨?_,?_⟩,by decide,rfl⟩
   · intro x hx
     obtain ⟨he,ht⟩ := phys_mem.mp hf x hx
     have hd := (entry.mp he).1
@@ -433,12 +433,12 @@ theorem short_row (hf : F ∈ physical k 7619 3284 3284 132011 n)
 
 variable [CharP k 2130706433]
 
-theorem vault_order (hf : F ∈ vault (grid ρ) (word ρ fam) m a w w 132011 (heightAt m j))
+theorem vault_order (hf : F ∈ vault (grid ρ) (word ρ fam) m a w w 131950 (heightAt m j))
     (hz : z ∈ fam.labels) : toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   by_cases hh : 0 < heightAt m j
   · obtain ⟨hp,ha⟩ := mem_vault.mp hf
     have ht := ((physical_iff hh).mp hp).2
-    exact sample_order (g:=46449) hz (fam.degree hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
+    exact sample_order (g:=46500) hz (fam.degree hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
   rw [Nat.eq_zero_of_not_pos hh,vault_zero,Submodule.mem_bot] at hf
   rw [hf,map_zero]
   exact zero_mem _
@@ -522,13 +522,13 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 variable [CharP k 2130706433]
 
 theorem tier_bill (ρ : K →+* k) (fam : Family) (m a w : ℕ) :
-    columns a w w 132011 (m*178460) ≤
-      262144*cost a w w m + 46449*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
-  have h := vault_bound (grid ρ) (word ρ fam) m a w w 132011 (m*178460)
+    columns a w w 131950 (m*178450) ≤
+      262144*cost a w w m + 46500*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
+  have h := vault_bound (grid ρ) (word ρ fam) m a w w 131950 (m*178450)
   rw [IRSProfile.card_index] at h
   refine h.trans (Nat.add_le_add_left ?_ _)
-  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 132011 n))
-    (fun j => finrank E (tier E ρ fam m a w j)) (m*178460) 46449 a
+  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 131950 n))
+    (fun j => finrank E (tier E ρ fam m a w j)) (m*178450) 46500 a
   · rw [vault_zero,finrank_bot]
   · exact fun j i hi => strata_step hi
   obtain ⟨z,hz,_⟩ := fam.pair
@@ -641,16 +641,16 @@ open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
 structure TwoSurpluses : Prop where
-  one : 262144*cost 7619 3284 3284 5685 + 20524702529752716753 ≤
-    columns 7619 3284 3284 132011 (5685*178460)
-  two : 262144*cost 15988 6891 6891 11930 + 845074763451596672466 ≤
-    columns 15988 6891 6891 132011 (11930*178460)
+  one : 262144*cost 7619 3284 3284 5685 + 20547238210370542510 ≤
+    columns 7619 3284 3284 131950 (5685*178450)
+  two : 262144*cost 15988 6891 6891 11930 + 846002637311874211925 ≤
+    columns 15988 6891 6891 131950 (11930*178450)
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46449*s=(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+46449*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46449)
-  rw [he]
-  have hx : r ≤ 46449*n := Nat.le_of_add_le_add_left (hh.trans ht)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46500*s≤(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+46500*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46500)
+  apply he.trans
+  have hx : r ≤ 46500*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]

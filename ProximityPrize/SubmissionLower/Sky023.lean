@@ -1119,7 +1119,7 @@ structure Reading (C : Ideal R) (D : ℚ) : Prop where
 theorem Reading.payment (q : Reading C D) (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥)
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72718) (hu : 101/100*D ≤ 3252) :
+    (hL : P.L ≤ 72738) (hu : 101/100*D ≤ 3252) :
     (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
   apply via_surface hp hd hi
   intro E _ _ _ _ _ f hf
@@ -1141,7 +1141,7 @@ theorem cartesian_size (hη : η ≤ E₁) (hτ : val 900000 < τ) :
 theorem Surface.cartesian (s : Surface C) (q : Reading C (cartDegree η τ))
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72718) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
+    (hL : P.L ≤ 72738) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
     (surfaceSheet C s.size.le Γ.card).Cartesian P η τ :=
   q.payment s.prime s.size s.seeds hH hn hg pk ht hΓ hL (cartesian_size hη hτ)
 end Iris71.Geo

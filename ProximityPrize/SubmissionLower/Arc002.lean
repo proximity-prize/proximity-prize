@@ -1288,7 +1288,7 @@ open scoped Classical
 
 variable {E F σ : Type} [Field E] [Field F]
   {f : Family} {b : f.Basis} {z : K} {ι : K →+* E} {u : E}
-  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132012}
+  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 131952}
   {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}
   {j : σ → E} {A B : Polynomial F} {n t y a k m : ℕ}
 
@@ -1442,7 +1442,7 @@ open scoped Classical
 
 variable {E F σ : Type} [Field E] [Field F]
   {f : Family} {b : f.Basis} {z : K} {ι : K →+* E} {u : E}
-  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132012}
+  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 131952}
   {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}
   {φ : MvPolynomial σ E →+* F} {A B : Polynomial F} {n t y x : ℕ}
 

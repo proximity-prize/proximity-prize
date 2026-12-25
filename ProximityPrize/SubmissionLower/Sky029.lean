@@ -28,18 +28,18 @@ open Module
 def limits : Fin 2 → ℕ := ![352000,24750]
 def marks5 (g : Decoders) (w : K) (t : Finset K) := point g w '' (t : Set K)
 structure Scale (h a b : ℕ) : Prop where
-  low : 891 ≤ h
+  low : 880 ≤ h
   high : h ≤ 5310
   pos : 0 < b
   heavy : b < a
-  cover : b*(47391+h) ≤ 3*h*a
-theorem scale_first (lo : 891 ≤ h) (hi : h ≤ 5310) : Scale h 1207 66 :=
+  cover : b*(47381+h) ≤ 3*h*a
+theorem scale_first (lo : 880 ≤ h) (hi : h ≤ 5310) : Scale h 1207 66 :=
   ⟨lo,hi,by decide,by decide,by omega⟩
-theorem scale_second (lo : 1155 ≤ h) (hi : h ≤ 5310) : Scale h 404 27 :=
+theorem scale_second (lo : 1237 ≤ h) (hi : h ≤ 5310) : Scale h 404 27 :=
   ⟨by omega,hi,by decide,by decide,by omega⟩
 def weights (h a b : ℕ) := loadWeights (3*h*a) (3*h*b)
 theorem Scale.dominates (s : Scale h a b) (j : Fin 5) :
-    b * loadWeights (47391+h) (3*h) j ≤ weights h a b j := by
+    b * loadWeights (47381+h) (3*h) j ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> first | exact s.cover | exact (mul_comm _ _).le
 theorem Scale.le (s : Scale h a b) (j : Fin 5) : 3*h*b ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> exact Nat.mul_le_mul_left _ s.heavy.le

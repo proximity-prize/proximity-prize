@@ -47,8 +47,8 @@ theorem value_plane (M : Model) (G : Family M t) (hlo : 0 ≤ M.overhead)
     (hhi : M.overhead ≤ 5310) (hΓ : Γ ⊆ t) (hp : P ≠ 0)
     (h₁ : P.degreeOf 1 = 0) (h₂ : P.degreeOf 2 = 0) (hd : P.degreeOf 0 ≤ d)
     (he : P.degreeOf 3 ≤ e) (hp0 : 1 ≤ l) (hl : d ≤ l + 1) (hdp : d < p7000)
-    (heps : 1000 * lamMode1 178460 (131071 + M.overhead.toNat) (l,0,0,0) < 129 * p7000)
-    (hk : Kcost1 178460 (131071 + M.overhead.toNat) (l,0,0,0) ≤ R)
+    (heps : 1000 * lamMode1 178450 (131071 + M.overhead.toNat) (l,0,0,0) < 129 * p7000)
+    (hk : Kcost1 178450 (131071 + M.overhead.toNat) (l,0,0,0) ≤ R)
     (hv : ∀ z ∈ Γ, eval (selectedJet value M G z) P = 0) :
     10000 * Γ.card ≤ 10000 * d + 10000 * e + R * l * e := by
   have hir : Irreducible (MvPolynomial.X 1 : Poly4) := prime_X.irreducible
@@ -386,8 +386,8 @@ theorem Input.scalar_cost (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hp : H ≠ 0) (h₁ : H.degreeOf 1 = 0) (h₂ : H.degreeOf 2 = 0)
     (hd : H.degreeOf 0 ≤ d) (he : H.degreeOf 3 ≤ e) (hp0 : 1 ≤ l)
     (hl : d ≤ l + 1) (hdp : d < p7000)
-    (heps : 1000 * lamMode1 178460 (131071 + (B.natDegree-a)) (l,0,0,0) < 129 * p7000)
-    (hk : Kcost1 178460 (131071 + (B.natDegree-a)) (l,0,0,0) ≤ R)
+    (heps : 1000 * lamMode1 178450 (131071 + (B.natDegree-a)) (l,0,0,0) < 129 * p7000)
+    (hk : Kcost1 178450 (131071 + (B.natDegree-a)) (l,0,0,0) ≤ R)
     (hv : ∀ z ∈ Γ, eval (scalarPoint g z) H = 0) :
     10000 * Γ.card ≤ 10000 * d + 10000 * e + R * l * e := by
   have ht : (model r (B.natDegree-a)).overhead ≤ 5310 := by
@@ -415,4 +415,3 @@ theorem Input.scalar_small (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
 end Quartz71
 end
 end
-

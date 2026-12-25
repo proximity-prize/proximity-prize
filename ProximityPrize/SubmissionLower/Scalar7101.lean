@@ -1,10 +1,7 @@
 import ProximityPrize.SubmissionLower.Reduction7101
-import ProximityPrize.SubmissionLower.Deep7101
+import ProximityPrize.SubmissionLower.Scalar033
 set_option autoImplicit false
 
-/- Adapted from the separating evaluation in Estuary001 and the scalar
-   list reduction in Estuary029. The scalar hypothesis now concerns an
-   indexed family with both interpolation witnesses. -/
 /- Transfer71 -/
 section
 set_option autoImplicit false
@@ -61,19 +58,9 @@ set_option maxHeartbeats 1500000
 noncomputable section
 namespace Koala7101.Protocol
 open Polynomial ProximityPrize.Benchmark FrobeniusLocator Koala73.Slices.Orbit
-open Koala73 Koala73.Slices Koala73.Filtration Koala73.Filtration.Third7101
 open scoped Classical
-abbrev mereScalarCap : ℕ := 88802302445381818
-def ScalarExclusion : Prop :=
-  ∀ (w : I → K) (g : Decoders) (t : Finset K) (x : K),
-    t.card = mereScalarCap+1 → Sprig7101 w g t 131071 →
-    (∀ i : I, P1.node i ≠ x) → (∀ z ∈ t, eval x (g z) = z) →
-    (∀ z ∈ t, 178460 ≤ (marks w (g z)).card) →
-    ∀ f : Forms, f ≠ 0 → cap 35 89 f → vanishes71 (strand 3 g '' (t : Set K)) f →
-    ∀ q : Forms, q ≠ 0 → cap 3300 8082 q →
-    (∀ y ∈ strand 3 g '' (t : Set K), q ∈ Geometry.thick y 166) → False
-
-theorem scalar_of_exclusion (hscalar : ScalarExclusion) : CJ0.ScalarList A mereScalarCap := by
+abbrev mereScalarCap : ℕ := 29389999999999999
+theorem scalar_list : CJ0.ScalarList A mereScalarCap := by
   intro w
   have hfin : (CJ0.close A w).Finite :=
     (ReedSolomon.closePolynomialSet_finite_and_ncard_mul_choose_le CJ0.node w
@@ -84,7 +71,7 @@ theorem scalar_of_exclusion (hscalar : ScalarExclusion) : CJ0.ScalarList A mereS
     (show mereScalarCap + 1 ≤ hfin.toFinset.card by
       rw [← Set.ncard_eq_toFinset_card _ hfin]; exact h)
   have hs' : ∀ f ∈ s, f ∈ CJ0.close A w := fun f hf => hfin.mem_toFinset.mp (ss hf)
-  obtain ⟨z, hout, hi⟩ := separating_point s (by rw [hs];decide) (fun f hf => (hs' _ hf).1)
+  obtain ⟨z, _, hi⟩ := separating_point s (by rw [hs];decide) (fun f hf => (hs' _ hf).1)
   let t := s.image (eval z)
   have ht : t.card = mereScalarCap+1 := (Finset.card_image_of_injOn hi).trans hs
   have hu : ∀ x ∈ t, ∃ f ∈ s, eval z f = x := fun _ hx => Finset.mem_image.mp hx
@@ -98,12 +85,10 @@ theorem scalar_of_exclusion (hscalar : ScalarExclusion) : CJ0.ScalarList A mereS
     · simp [hz]
     exact Nat.le_of_lt_succ ((natDegree_lt_iff_degree_lt hz).mpr (hs' _ (hg _ hx)).1 :
       (g x).natDegree < 131072)
-  have hm : ∀ x ∈ t, 178460 ≤ (marks w (g x)).card :=
+  have hm : ∀ x ∈ t, 178450 ≤ (marks w (g x)).card :=
     fun x hx => (hs' _ (hg x hx)).2
-  have hpacket : Sprig7101 w g t 131071 :=
-    ⟨hn,hd⟩
-  obtain ⟨f,hf,hc,hv⟩ := hpacket.short_jet71 (by decide) hm
-  obtain ⟨q,hq,hw,hth⟩ := hpacket.deep_jet (by decide) hm
-  exact hscalar w g t z ht hpacket hout he hm f hf hc hv q hq hw hth
+  let fam : Aster71.Family := ⟨w,g,t,by rw [ht]; decide,hm,
+    fun {x} hx => (hd x hx).trans (by decide),hn⟩
+  exact Scalar7102.scalar_false fam ht.symm (fun {x} hx => hd x hx)
 end Koala7101.Protocol
 end

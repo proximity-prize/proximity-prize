@@ -63,7 +63,7 @@ def Budget (r a b k x δ h : ℕ) : Prop :=
   d.s*(d.C*h) + r*(d.small k + d₀*d.t + d.c*(4*d₀+x+δ))
 def Valid : Prop :=
   ∀ (a b k x δ h : ℕ),
-    d.lo ≤ k → k ≤ d.hi → a ≤ sites → a+k ≤ 214755+d.μ+x →
+    d.lo ≤ k → k ≤ d.hi → a ≤ sites → a+k ≤ 214765+d.μ+x →
     b ≤ x+δ → a+k+2*b ≤ d₀+3*x+2*δ → x ≤ 131073+k →
     (δ = 0 ∨ x = 131073+k) → d.m*target+d.u*k ≤ h+d.u*d.μ →
     d₀*d.B+x ≤ h ∧ d.Budget d.s a b k x δ h ∧ d.Budget (d.s-1) a b k x δ h
@@ -155,9 +155,9 @@ theorem fee_small (hm : d.Match) {q : I → ℕ} (hq : ∀ i, q i ≤ 5) :
   simp only [small,cnt,Scheme.subFee,plan,boost]
   exact d.fee_generic (by rw [IRSProfile.card_index]) hm hq
 theorem trim {a b k H μ : ℕ} (ha : a ≤ sites) (hb : b ≤ sites)
-    (hc : a+k ≤ 214755+μ+H) (hd : a+k+b+b ≤ d₀+3*H) (hf : b ≤ H) :
+    (hc : a+k ≤ 214765+μ+H) (hd : a+k+b+b ≤ d₀+3*H) (hf : b ≤ H) :
     ∃ x δ : ℕ, x+δ ≤ H ∧ δ ≤ d₀ ∧
-      a+k ≤ 214755+μ+x ∧ b ≤ x+δ ∧ a+k+2*b ≤ d₀+3*x+2*δ ∧ x ≤ 131073+k ∧
+      a+k ≤ 214765+μ+x ∧ b ≤ x+δ ∧ a+k+2*b ≤ d₀+3*x+2*δ ∧ x ≤ 131073+k ∧
       (δ = 0 ∨ x = 131073+k) := by
   unfold sites d₀ at *
   by_cases he : H ≤ 131073+k
@@ -229,7 +229,7 @@ theorem rebate (a b : ℕ) : a ≤ a-b+b := by omega
 theorem budget {q : I → ℕ} {E e H : ℕ} (hs : d.Safe) (hm : d.Match) (hv : d.Valid)
     (hq : ∀ i, q i ≤ 5) (hl : d.lo ≤ cnt q 5) (hh : cnt q 5 ≤ d.hi)
     (hE : 2130706434 ≤ E) (he : e ≤ E) (hH : 4*d₀ ≤ H)
-    (hc : cnt q 3+cnt q 5 ≤ 214755+d.μ+(H-4*d₀))
+    (hc : cnt q 3+cnt q 5 ≤ 214765+d.μ+(H-4*d₀))
     (ha : cnt q 3+cnt q 5+cnt q 4+cnt q 4 ≤ d₀+3*(H-4*d₀))
     (hb : cnt q 4 ≤ H-4*d₀) :
     let h := d.depth (cnt q 5)
@@ -363,7 +363,7 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Axis
-def panelOne : Plate := ⟨112,31,83,38,134,8,0,1507,3120,197536,2914,177971,80799,100263,74738,2044,2014,90451⟩
+def panelOne : Plate := ⟨112,31,83,10,134,8,0,1200,3120,197536,2914,177971,80799,23200,74738,2044,2014,19156⟩
 theorem panelOne_safe : panelOne.Safe := by unfold Plate.Safe; decide +kernel
 theorem panelOne_match : panelOne.Match := by unfold Plate.Match; decide +kernel
 theorem panelOne_valid : panelOne.Valid := by
@@ -390,7 +390,7 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Axis
-def panelTwo : Plate := ⟨106,30,78,72,142,4,1507,5239,2852,171306,2655,153530,68695,187799,63272,1843,1814,171830⟩
+def panelTwo : Plate := ⟨102,29,75,100,149,4,1200,5239,2655,153530,2465,137025,61429,249666,56402,1709,1681,229013⟩
 theorem panelTwo_safe : panelTwo.Safe := by unfold Plate.Safe; decide +kernel
 theorem panelTwo_match : panelTwo.Match := by unfold Plate.Match; decide +kernel
 theorem panelTwo_valid : panelTwo.Valid := by
@@ -417,7 +417,7 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Axis
-def panelThree : Plate := ⟨100,27,72,77,158,4,5239,16841,2450,138124,2268,122787,53298,173628,48726,1539,1512,158130⟩
+def panelThree : Plate := ⟨99,25,71,86,167,4,5239,16841,2275,126100,2100,111700,48906,182169,44575,1425,1400,165750⟩
 theorem panelThree_safe : panelThree.Safe := by unfold Plate.Safe; decide +kernel
 theorem panelThree_match : panelThree.Match := by unfold Plate.Match; decide +kernel
 theorem panelThree_valid : panelThree.Valid := by
@@ -444,7 +444,7 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Axis
-def panelFour : Plate := ⟨75,18,48,84,234,4,16841,41412,1273,53181,1143,45192,16245,98610,14205,675,657,87096⟩
+def panelFour : Plate := ⟨75,18,47,95,237,4,16841,41412,1273,53181,1143,45192,15504,112081,13530,657,639,99165⟩
 theorem panelFour_safe : panelFour.Safe := by unfold Plate.Safe; decide +kernel
 theorem panelFour_match : panelFour.Match := by unfold Plate.Match; decide +kernel
 theorem panelFour_valid : panelFour.Valid := by
@@ -471,7 +471,7 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Axis
-def panelFive : Plate := ⟨60,13,36,39,139,4,41412,262144,763,25256,663,20462,6867,25102,5733,364,351,20930⟩
+def panelFive : Plate := ⟨60,15,36,39,252,4,41412,262144,856,28720,750,23485,7576,27904,6370,405,390,23440⟩
 theorem panelFive_safe : panelFive.Safe := by unfold Plate.Safe; decide +kernel
 theorem panelFive_match : panelFive.Match := by unfold Plate.Match; decide +kernel
 theorem panelFive_valid : panelFive.Valid := by
@@ -501,12 +501,12 @@ namespace Pressure
 namespace Axis
 theorem choose {k : ℕ} (hk : k ≤ sites) :
     ∃ d : Plate, d.Safe ∧ d.Match ∧ d.Valid ∧ d.lo ≤ k ∧ k ≤ d.hi := by
-  by_cases h0 : k ≤ 1507
+  by_cases h0 : k ≤ 1200
   · exact ⟨panelOne,panelOne_safe,panelOne_match,panelOne_valid,
     (show 0 ≤ k by omega),h0⟩
   by_cases h1 : k ≤ 5239
   · exact ⟨panelTwo,panelTwo_safe,panelTwo_match,panelTwo_valid,
-    (show 1507 ≤ k by omega),h1⟩
+    (show 1200 ≤ k by omega),h1⟩
   by_cases h2 : k ≤ 16841
   · exact ⟨panelThree,panelThree_safe,panelThree_match,panelThree_valid,
     (show 5239 ≤ k by omega),h2⟩

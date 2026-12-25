@@ -16,7 +16,7 @@ def OnLine (H : Law) {T : Type} [Field T] (ρ : Law →+* T) : Prop :=
     ∀ u : T, eval₂Hom (ρ.comp MvPolynomial.C) ![u, c*u+b, ρ (MvPolynomial.X 2), ρ (MvPolynomial.X 3)] H = 0
 def LineLaw : Prop :=
   ∀ {H : Law}, Irreducible H → jetDegree H = 5 → degreeOf 1 H = 3 →
-    degreeOf 2 H ≤ 8600 →
+    degreeOf 2 H ≤ 11000 →
     ∃ R : Law, ¬H ∣ R ∧ degreeOf 1 R ≤ 20 ∧ degreeOf 2 R ≤ 1000000 ∧
       ∀ {T : Type} [Field T] (ρ : Law →+* T), OnLine H ρ → ρ R = 0
 end Quartz71

@@ -105,7 +105,7 @@ theorem eliminated (hi : Irreducible H) (hv : degreeOf 1 H = y) (hy : 0 < y)
     LawRow.Syl.degree_V ..,LawRow.Syl.degree_Z ha haR,
     fun ρ => LawRow.Syl.det_zero ρ hy hv.le hvR⟩
 theorem obstruction (line : LineLaw) (hi : Irreducible H)
-    (hx : jetDegree H = 5) (hv : degreeOf 1 H = 3) (ha : degreeOf 2 H ≤ 8600)
+    (hx : jetDegree H = 5) (hv : degreeOf 1 H = 3) (ha : degreeOf 2 H ≤ 11000)
     (hh : ∀ u, seedAt u (c*u+b) H = 0) : False := by
   obtain ⟨R,hR,hvR,haR,hG⟩ := line hi hx hv ha
   obtain ⟨D,hn,hd,he,hf⟩ := eliminated hi hv (by decide) ha hR hvR haR
@@ -271,7 +271,7 @@ variable {a b l r x z h k c e n lo hi : ℕ}
 namespace Line
 variable {H G : Law} {J : Switch} {n : ℕ}
 theorem no_line (line : LineLaw) (hi : Irreducible H)
-    (hx : jetDegree H = 5) (hv : degreeOf 1 H = 3) (ha : degreeOf 2 H ≤ 8600)
+    (hx : jetDegree H = 5) (hv : degreeOf 1 H = 3) (ha : degreeOf 2 H ≤ 11000)
     {b : XField} (hb : b ≠ 0) (he : embed P = MvPolynomial.C b * pack H)
     (hj : J.Base) (hn : P ≠ 0) (hk : jdeg P + degreeOf 1 P ≤ n) :
     legal (J.map2.lift n P) := by
@@ -542,7 +542,7 @@ theorem near_count (n : ℕ) (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves
     exact scalar hg hn hf (by omega) (by omega) hz
 theorem near_pair (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
     (hv : degreeOf 1 P ≤ 2) (hu : jdeg P ≤ 3) :
-    Γ.card ≤ 13760*weight P+397000000000000 := by
+    Γ.card ≤ 13760*weight P+411250000000000 := by
   by_cases hp : degreeOf 1 P ≤ 1
   · let E := max 42614129160 (degreeOf 3 P + 3)
     have ht : 42614129160 ≤ E := le_max_left ..
@@ -575,7 +575,7 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
   {f : K → Polynomial L} {Γ : Finset K}
 variable {Δ Ω : Finset K} {n z a b h e : ℕ}
 def whole (y m : ℕ) := if y = 2 then 13760*m+1024 else
-  max (385000*m+1024) (13760*m+794000000000000)
+  max (385000*m+1024) (13760*m+822500000000000)
 theorem fifth (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
     (hv : degreeOf 1 P = 3) (hu : jdeg P ≤ 5) (hl : Line.legal P) :
     Γ.card ≤ whole 3 (weight P) := by
@@ -611,7 +611,7 @@ theorem all_count (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
   rw [whole,ite_eq_right hy]
   exact le_max_of_le_left (near_count y hg hn hf hv (by omega) (by omega) (by decide) (by omega))
 theorem final_count (hy : y ≤ 4) (hb : 1 ≤ b)
-    (he : e ≤ 2130706433*b+8610+5000000*y) (hc : n ≤ whole y e) :
+    (he : e ≤ 2130706433*b+11010+5000000*y) (hc : n ≤ whole y e) :
     n ≤ (if y = 2 then 14000 else 400000)*(2130706433*b+30100) := by
   unfold whole at hc
   split at hc
@@ -643,7 +643,7 @@ variable {r : I → K} {g F f : Decoders} {t Γ Δ : Finset K} {B V : Polynomial
 variable {E z d y n b e : ℕ}
 theorem angular (line : LineLaw) (ht : Transfer J f g t) (hΓ : Γ ⊆ t)
     (hi : Irreducible H) (hs : Small (jetDegree H) (degreeOf 1 H))
-    (ha : degreeOf 2 H ≤ 8600) (hc : Counts g Γ H) :
+    (ha : degreeOf 2 H ≤ 11000) (hc : Counts g Γ H) :
     ∃ Q : Panel, Q ≠ 0 ∧ Solves (raw f) Γ Q ∧ degreeOf 1 Q = degreeOf 1 H ∧
       jdeg Q ≤ jetDegree H ∧ degreeOf 3 Q ≤ seedDegree H+10 ∧
       (jetDegree H = 5 → degreeOf 1 H = 3 → Line.legal Q) := by
@@ -678,7 +678,7 @@ theorem field_data (ho : Output B V F g f w t)
     fun _ hz => ho.hits h hz,ht.valuePrices h⟩
 theorem direct (line : LineLaw) (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hi : Irreducible H) (hs : Small (jetDegree H) (degreeOf 1 H))
-    (ha : degreeOf 2 H ≤ 8600) (hb : 1 ≤ b) (he : degreeOf 3 H ≤ b)
+    (ha : degreeOf 2 H ≤ 11000) (hb : 1 ≤ b) (he : degreeOf 3 H ≤ b)
     (hc : Counts g Γ H) :
     Γ.card ≤ (if degreeOf 1 H = 2 then 14000 else 400000)*(2130706433*b+30100) := by
   obtain ⟨f,ho⟩ := output_exists h
@@ -1044,22 +1044,22 @@ theorem Cap.prod {ι : Type} (t : Finset ι) {f : ι → Law}
     rw [Finset.prod_insert hi,card_insert_of_notMem hi,Nat.mul_succ,Nat.mul_succ,Nat.mul_succ,
       mul_comm]
     exact ih.mul (h i)
-theorem site_cap (hh : degreeOf 2 H ≤ 8600) (a : XField) (n : ℕ) :
-    Cap (atSite H a n) 0 0 8600 :=
+theorem site_cap (hh : degreeOf 2 H ≤ 11000) (a : XField) (n : ℕ) :
+    Cap (atSite H a n) 0 0 11000 :=
   Cap.of_degrees (site_free ..).1.le (site_free ..).2.le ((site_height ..).trans hh)
-theorem stem_cap (hh : degreeOf 2 H ≤ 8600) (a : XField) (i j : Fin 3) :
-    Cap (stem H a i j) 0 0 8600 := by
+theorem stem_cap (hh : degreeOf 2 H ≤ 11000) (a : XField) (i j : Fin 3) :
+    Cap (stem H a i j) 0 0 11000 := by
   unfold stem
   split
   · rw [←zero_sub];exact (Cap.zero ..).sub (site_cap hh ..)
   split
   · exact site_cap hh ..
   exact Cap.zero ..
-theorem lead_cap (hh : degreeOf 2 H ≤ 8600) (a b : XField) :
-    Cap (lead H a b) 0 0 17200 :=
+theorem lead_cap (hh : degreeOf 2 H ≤ 11000) (a b : XField) :
+    Cap (lead H a b) 0 0 22000 :=
   (((Cap.C b).sub (Cap.C a)).mul (site_cap hh ..)).mul (site_cap hh ..)
-theorem side_cap (hh : degreeOf 2 H ≤ 8600) (a b : XField) (i j : Pair) :
-    Cap (side H a b i j) 1 0 17200 := by
+theorem side_cap (hh : degreeOf 2 H ≤ 11000) (a b : XField) (i j : Pair) :
+    Cap (side H a b i j) 1 0 22000 := by
   have hx : Cap (MvPolynomial.X 0) 1 0 0 :=
     Cap.of_degrees (degreeOf_X_self 0).le (degreeOf_X_of_ne (by decide)).le
       (degreeOf_X_of_ne (by decide)).le
@@ -1068,11 +1068,11 @@ theorem side_cap (hh : degreeOf 2 H ≤ 8600) (a b : XField) (i j : Pair) :
   · exact ((((Cap.C b).relax (by decide) le_rfl le_rfl).sub hx).mul
       (site_cap hh ..)).mul (stem_cap hh ..)
   exact Cap.zero ..
-theorem trace_cap (hh : degreeOf 2 H ≤ 8600) (a b : XField) (i j : Pair) :
-    Cap (traceAt H a b i j) 1 0 17200 :=
+theorem trace_cap (hh : degreeOf 2 H ≤ 11000) (a b : XField) (i j : Pair) :
+    Cap (traceAt H a b i j) 1 0 22000 :=
   (side_cap hh ..).sub (side_cap hh ..)
-theorem block_cap (hh : degreeOf 2 H ≤ 8600) (a b : XField) (i j : Pair) :
-    Cap (block H a b i j) 1 1 17200 := by
+theorem block_cap (hh : degreeOf 2 H ≤ 11000) (a b : XField) (i j : Pair) :
+    Cap (block H a b i j) 1 1 22000 := by
   have hy : Cap (MvPolynomial.X 1) 1 1 0 :=
     Cap.of_degrees (degreeOf_X_of_ne (by decide)).le (degreeOf_X_self 1).le
       (degreeOf_X_of_ne (by decide)).le
@@ -1100,8 +1100,8 @@ variable {x y s x' y' s' : ℕ}
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 theorem integer_cap (z : ℤ) : Cap (z:Law) 0 0 0 := by
   simpa only [map_intCast] using Cap.C (z:XField)
-theorem det_cap {M : Matrix ι ι Law} (h : ∀ i j, Cap (M i j) 1 1 17200) :
-    Cap M.det (Fintype.card ι) (Fintype.card ι) (17200*Fintype.card ι) := by
+theorem det_cap {M : Matrix ι ι Law} (h : ∀ i j, Cap (M i j) 1 1 22000) :
+    Cap M.det (Fintype.card ι) (Fintype.card ι) (22000*Fintype.card ι) := by
   rw [Matrix.det_apply']
   apply Cap.sum
   intro σ _
@@ -1153,7 +1153,7 @@ theorem diagonal_degree {M : Matrix ι ι Law}
 theorem lead_ne (ha : atSite H a 3 ≠ 0) (hb : atSite H b 3 ≠ 0) (hab : b ≠ a) :
     lead H a b ≠ 0 :=
   mul_ne_zero (mul_ne_zero (sub_ne_zero.mpr (fun h => hab (C_injective _ _ h))) ha) hb
-theorem block_degree (hh : degreeOf 2 H ≤ 8600)
+theorem block_degree (hh : degreeOf 2 H ≤ 11000)
     (ha : atSite H a 3 ≠ 0) (hb : atSite H b 3 ≠ 0) (hab : b ≠ a) :
     degreeOf 1 (block H a b).det = 9 := by
   rw [show 9 = Fintype.card Pair by simp [Pair]]

@@ -6,7 +6,7 @@ set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
 open Raw
-theorem large8_22 : Contact.GridCertificate 132011 22 8 (millionBillion 113) :=
+theorem large8_22 : Contact.GridCertificate 131950 22 8 (millionBillion 113) :=
   grid_sound (xs:=[
     ⟨10052,4772,9807,134,3125199,477017433449693⟩,
     ⟨8997,4794,8952,122,3347779,404999173488384⟩,
@@ -14,14 +14,14 @@ theorem large8_22 : Contact.GridCertificate 132011 22 8 (millionBillion 113) :=
     ⟨8254,5035,8618,108,4195135,439783269776635⟩,
     ⟨7169,5132,7863,93,4998785,398810007443774⟩,
     ⟨9726,4863,10111,98,5353800,654068086082274⟩]) (by decide +kernel)
-theorem large8_23 : Contact.GridCertificate 132011 23 8 (millionBillion 113) :=
+theorem large8_23 : Contact.GridCertificate 131950 23 8 (millionBillion 113) :=
   grid_sound (xs:=[
     ⟨9449,4624,9382,125,3393237,416270444079022⟩,
     ⟨7768,4610,7962,105,3780436,304678393460801⟩,
     ⟨7663,4815,8006,97,4362070,356730010631383⟩,
     ⟨6672,4840,7362,84,5260463,319502287428195⟩,
     ⟨9946,4575,10340,97,5532260,608105355542604⟩]) (by decide +kernel)
-theorem large7_22 : Contact.GridCertificate 132011 22 7 (millionBillion 113) :=
+theorem large7_22 : Contact.GridCertificate 131950 22 7 (millionBillion 113) :=
   grid_sound (xs:=[
     ⟨12000,5897,11908,173,3101482,983403822573795⟩,
     ⟨12000,7033,12179,174,3385128,1508334094568786⟩,

@@ -42,11 +42,11 @@ variable {δ : ℕ}
 local notation "jets" => fieldJet E ρ fam
 open Tests
 theorem tall_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178460 ≤ altitude d H)
-    (hd : d ≤ 132011) (ht : Fits fam d) :
+    (hh : (H.totalDegree+Raw.index H)*178450 ≤ altitude d H)
+    (hd : d ≤ 131950) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (194+H.totalDegree) (83+Raw.index H) := by
-  obtain ⟨P₀,hs,h₀⟩ := new_seed (E:=E) ρ fam
+  obtain ⟨P₀,hs,h₀⟩ := new_seed (E:=E) ρ fam g.seed.count
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh hs.ne
     ((altitude_mono hd P₀).trans_lt hs.height) h₀
     (full_box.mpr ⟨hs.degree,hs.order⟩)
@@ -80,8 +80,8 @@ theorem grid_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
 
 theorem grid_reject (g : Inlet ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
-    (hd : d ≤ 132011) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178460 ≤ altitude d H
+    (hd : d ≤ 131950) (hf : Fits fam d) : False := by
+  by_cases he : (H.totalDegree+Raw.index H)*178450 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)
@@ -198,17 +198,17 @@ theorem priced_prime (src : Inlet ρ fam R E)
   · intro hu
     by_contra! hsmall
     have hh := graph hu
-    rw [decide_eq_true (by omega : H.totalDegree ≤ 9)] at hh
+    rw [decide_eq_true (by omega : H.totalDegree ≤ 13)] at hh
     exact hr.reject q src.seed (graph_sound hh)
   intro hu
   by_contra hx
   exact hr.large.not_ge (hr.graph q src.seed (graph_sound (graph hu)) (fun he => (hx he).elim))
 
 
-theorem short_branch (ρ : K →+* k) (fam : Family) (ht : Fits fam 131963) :
+theorem short_branch (ρ : K →+* k) (fam : Family) (hcount : 245500000000000000 = fam.labels.card) (ht : Fits fam 131950) :
     ∃ R H, Inlet ρ fam R E ∧ First fam (fieldJet E ρ fam) R H ∧
       ShortPick fam (fieldJet E ρ fam) R H ∧ PrimeCase fam (fieldJet E ρ fam) R H := by
-  obtain ⟨R,hr,hb,hu⟩ := shoal_seed (E:=E) ρ fam ht
+  obtain ⟨R,hr,hb,hu⟩ := shoal_seed (E:=E) ρ fam hcount ht
   obtain ⟨q⟩ := realized (E:=E) Biv.sources ρ fam
   have src : Inlet ρ fam R E := ⟨hr,⟨q⟩⟩
   obtain ⟨H,h,cap,hi,pick⟩ := hr.start_max q hb hu

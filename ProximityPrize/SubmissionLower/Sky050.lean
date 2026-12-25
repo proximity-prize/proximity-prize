@@ -418,17 +418,17 @@ theorem Host.zero_charge (q : Host c E P axis z g s t Γ h I D sh cv)
   q.small_front (hu.trans (mul_nonneg (val_nn _) q.charged.height))
 theorem Host.middle_B (q : Host c E P false z g s t Γ h I D sh cv)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d) (hy : 1 ≤ planeY F) :
-    (planeB F:ℚ) ≤ 9100 := by
+    (planeB F:ℚ) ≤ 11379 := by
   by_cases hb : 14 ≤ planeB F
   · have hl := q.grades.front (p.front hy (.inl ⟨hy.trans p.xy,hb⟩))
     have hu := plane_base q.parent hv p
     rw [q.linkedI] at hu
     norm_num [Plane.a,θ,Dual.B] at hu
     linarith only [hu,hl,q.charged.degree]
-  exact_mod_cast (show planeB F ≤ 9100 by omega)
+  exact_mod_cast (show planeB F ≤ 11379 by omega)
 namespace Pin
-theorem G_cap (hp : Parent P false) (q : PlaneLaw P F d) (v : InGraph P F H)
-    (hy : planeY F = 1) (hx : planeX F ≤ 5) : degreeG P ≤ 3 := by
+theorem G_cap_tight (hp : Parent P false) (q : PlaneLaw P F d) (v : InGraph P F H)
+    (hy : planeY F = 1) (hx : planeX F ≤ 5) : degreeG P ≤ 297/100 := by
   have h₁ := q.invariant_price hp.prime hp.size hp.seeds
     ((v.lift.fits q.free).polar q.xy hy.ge) v.graph.law v.graph.live
   have hd := graph_one hp q v hy.ge
@@ -436,18 +436,21 @@ theorem G_cap (hp : Parent P false) (q : PlaneLaw P F d) (v : InGraph P F H)
   rw [q.exactG hp.size]
   norm_num [Plane.curveFee,Plane.fee,Plane.area,θ,hy,hd] at h₁ ⊢
   linarith only [h₁,hx']
+theorem G_cap (hp : Parent P false) (q : PlaneLaw P F d) (v : InGraph P F H)
+    (hy : planeY F = 1) (hx : planeX F ≤ 5) : degreeG P ≤ 3 :=
+  (G_cap_tight hp q v hy hx).trans (by norm_num)
 theorem pin_cap (hp : Parent P false) (hv : dim (planeIdeal P) = 3)
     (q : PlaneLaw P F d) (v : InGraph P F H)
-    (hy : planeY F = 1) (hx : planeX F ≤ 5) (hb : (planeB F:ℚ) ≤ 9100) :
-    pinPrice F P ≤ 3500000000000*degreeI P := by
-  have hG := G_cap hp q v hy hx
+    (hy : planeY F = 1) (hx : planeX F ≤ 5) (hb : (planeB F:ℚ) ≤ 11379) :
+    pinPrice F P ≤ 3780000000000*degreeI P := by
+  have hG := G_cap_tight hp q v hy hx
   have h₁ := plane_base hp hv q
   have h₂ := diagonal hp hv q
   have hi := (mul_nonneg (mul_nonneg (by norm_num) Dual.slope.ap.le)
     (Nat.cast_nonneg _)).trans h₁
   have hh := mul_le_mul_of_nonneg_left (pow_le_pow_left₀
     ((by norm_num : (0:ℚ) ≤ 1).trans (q.one_le hp.size hy.ge)) hG 2) hi
-  have h₃ : (2*planeX F*(planeB F:ℚ))^2 ≤ 100*(9100*planeB F) := by
+  have h₃ : (2*planeX F*(planeB F:ℚ))^2 ≤ 100*(11379*planeB F) := by
     have hu : 2*planeX F*(planeB F:ℚ) ≤ 10*planeB F := by
       apply mul_le_mul_of_nonneg_right _ (Nat.cast_nonneg _)
       exact_mod_cast (show 2*planeX F ≤ 10 by omega)
@@ -516,19 +519,19 @@ namespace Iris71.Geo.Radial
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry MvPolynomial
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 def layers (g : Decoders) (w : K) (t : Finset K) (h A B i : ℕ) : System :=
-  sections slots ![A-1,B-1] (marks5 g w t) (loadWeights (47391+h) (3*h)) (i+1)
+  sections slots ![A-1,B-1] (marks5 g w t) (loadWeights (47381+h) (3*h)) (i+1)
 def SupplyPrice : Prop :=
   ∀ {g : Decoders} {w : K} {t : Finset K} {h A B : ℕ},
-  Packet g w t h → 891 ≤ h → h ≤ 5310 → 0 < A → A < p7000 → 0 < B → B < p7000 →
+  Packet g w t h → 880 ≤ h → h ≤ 5310 → 0 < A → A < p7000 → 0 < B → B < p7000 →
   ((57931629/100000000:ℚ) - 95705696/(1000000*h) -
     (12961862/100000000)*(11000/A+11000/B)) * (h*11000) * (A*B*29964055925) ≤
    ∑ i ∈ Finset.range (horizon h), (Module.finrank Ω (layers g w t h A B i) : ℚ)
-def radius (h d m : ℕ) : ℚ := (36295+h)*d / ((129/1000)*p7000*m:ℚ)
+def radius (h d m : ℕ) : ℚ := (36315+h)*d / ((129/1000)*p7000*m:ℚ)
 def cost (x : ℚ) : ℚ := 4/(1-x)^2 + 5/(1-x)
 def ValuePrice : Prop :=
   ∀ {g : Decoders} {w : K} {t Γ : Finset K} {h d e m : ℕ}
     {f : MvPolynomial (Fin 2) Ω},
-  Packet g w t h → 891 ≤ h → h ≤ 5310 → Γ ⊆ t →
+  Packet g w t h → 880 ≤ h → h ≤ 5310 → Γ ⊆ t →
   0 < m → radius h d m < 1 → f ≠ 0 → degreeOf 0 f ≤ e → degreeOf 1 f ≤ d →
   (∀ z ∈ Γ, f ∈ thick ![point g w z 3,point g w z 0] m) →
   (Γ.card:ℚ)*m^2 ≤ cost (radius h d m)*d*e + (e+(d:ℚ))*m
@@ -609,10 +612,10 @@ theorem cost_mono (h : x ≤ y) (hy : y < 1) : cost x ≤ cost y := by
     (div_le_div_of_nonneg_left (by norm_num) (sub_pos.mpr hy) h₁)
 theorem radius_le (hh : h ≤ 5310) (hd : d ≤ n*m) (hm : 0 < m) :
     radius h d m ≤ radius 5310 n 1 := by
-  have h₁ : (36295+h:ℚ) ≤ 36295+5310 := by exact_mod_cast Nat.add_le_add_left hh 36295
+  have h₁ : (36315+h:ℚ) ≤ 36315+5310 := by exact_mod_cast Nat.add_le_add_left hh 36315
   have h₂ : (d:ℚ) ≤ n*m := by exact_mod_cast hd
   have hp : (0:ℚ) < p7000 := by norm_num [p7000]
-  have h₃ : (36295+h:ℚ) * d ≤ (36295+5310)*(n*m:ℚ) :=
+  have h₃ : (36315+h:ℚ) * d ≤ (36315+5310)*(n*m:ℚ) :=
     mul_le_mul h₁ h₂ (Nat.cast_nonneg _) (by norm_num)
   have hm' : (0:ℚ) < m := by exact_mod_cast hm
   unfold radius
@@ -629,7 +632,7 @@ theorem cost_long (hh : h ≤ 5310) (hd : d ≤ 1500*m) (hm : 0 < m) :
   have hx := radius_le hh hd hm
   have hy : radius 5310 1500 1 < 1 := by norm_num [radius,p7000]
   exact ⟨hx.trans_lt hy,(cost_mono hx hy).trans (by norm_num [cost,radius,p7000])⟩
-theorem value_one (r : ValuePrice) (p : Packet g s t h) (hl : 891 ≤ h)
+theorem value_one (r : ValuePrice) (p : Packet g s t h) (hl : 880 ≤ h)
     (hh : h ≤ 5310) (ht : Γ ⊆ t)
     (hr : radius h d 1 < 1 ∧ cost (radius h d 1) ≤ x)
     (hf : F ≠ 0) (hw : degreeOf 2 F = 0) (hy : planeY F = 0)
@@ -719,7 +722,7 @@ variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv 
 variable {axis : Bool}
 theorem Host.scalar_width (q : Host c E P axis z g s t Γ h I D sh cv)
     (p : PlaneLaw P F d) {r : ℚ} (he : r ≤ multiplier axis E) (hr : 0 ≤ r)
-    (hx : 11 ≤ planeX F) : r*(planeX F:ℚ) ≤ 1222 := by
+    (hx : 11 ≤ planeX F) : r*(planeX F:ℚ) ≤ 1259 := by
   have h₁ := (plane_caps q.parent.size p).1
   have h₂ := (q.grades.full (p.full (.inr (.inr hx)))).1
   rw [q.degree] at h₂
@@ -755,7 +758,7 @@ theorem Host.scalar_single (q : Host c E P axis z g s t Γ h I D sh cv)
     by_cases hl : 11 ≤ planeX F
     · have hu := q.scalar_width p he zero_le_one hl
       rw [one_mul] at hu
-      exact_mod_cast hu.trans (show (1222:ℚ) ≤ 1500 by norm_num)
+      exact_mod_cast hu.trans (show (1259:ℚ) ≤ 1500 by norm_num)
     omega
   have hu := Radial.value_one r q.packet q.tuning.low q.tuning.high q.sample
     (Radial.cost_long q.tuning.high (show planeX F ≤ 1500*1 by omega) zero_lt_one)
@@ -906,4 +909,3 @@ theorem lost (r : Radial.ValuePrice) (p : Packet g s t h) (hh : Tuning c h) (ht 
 end Iris71.Geo.Slope
 end
 end
-

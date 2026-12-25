@@ -26,14 +26,14 @@ structure Cue where
   step : ℕ
   num : ℕ
 def scale12 : ℕ := 1000000000000
-def capL (hi : ℕ) := (36295+hi)*1000*scale12/(129*p7000)+1
-def capE (lo : ℕ) := (47391+lo)*scale12/(3*lo)+1
+def capL (hi : ℕ) := (36315+hi)*1000*scale12/(129*p7000)+1
+def capE (lo : ℕ) := (47381+lo)*scale12/(3*lo)+1
 def Cue.tangent (u : Cue) (lo hi : ℕ) : Tangent :=
   ⟨u.μ,rat scale12 u.α,rat scale12 u.β,rat scale12 (capL hi),
     rat scale12 u.c,rat scale12 u.t,rat scale12 (capE lo)⟩
 def Cue.box (u : Cue) (r : Ticket) (a b : ℕ) : Tray := ⟨r.x,r.y,a,b,u.A,u.B⟩
 def Cue.basic (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
-  decide (891 ≤ lo ∧ hi ≤ 5310 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
+  decide (880 ≤ lo ∧ hi ≤ 5310 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
     0 < u.A ∧ 0 < u.B ∧ 0 < u.β ∧ 6*r.y*r.ah < p7000 ∧
     r.ah * (r.y*u.A+3608+(2*r.y-1)*1804) < p7000 ∧ r.bh*u.B < p7000)
 def Cue.cubic (u : Cue) (hi : ℕ) : Bool :=
@@ -54,7 +54,7 @@ def Cue.pre (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.basic r lo hi && u.cubic hi && u.fees r hi
 def Covered (r : Ticket) (a b : ℕ) : Prop := r.al ≤ a ∧ a ≤ r.ah ∧ r.bl ≤ b ∧ b ≤ r.bh
 def Coherent (u : Cue) (r : Ticket) (lo hi : ℕ) : Prop :=
-  891 ≤ lo ∧ hi ≤ 5310 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
+  880 ≤ lo ∧ hi ≤ 5310 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
   ∀ a b h, Covered r a b → lo ≤ h → h ≤ hi →
     Fits (u.tangent lo hi) (u.box r a b) h ∧ a*u.A < p7000 ∧ 6*r.y*a < p7000 ∧
     (let d : ℚ := badDegree r.x r.y
@@ -722,7 +722,7 @@ def Pitch.units (d : Pitch) (q : Tray) (p k : ℕ) :=
   d.z*d.y*d.diag q p k - d.u*d.flat q p k
 def costCheck (lo A B cap wall : ℕ) : Bool :=
   let w := 4*denRoof*11000*wall
-  decide (3*100000000*lo*A*B*cap + w*(10230842300*A*B + 12961862*11000*lo*(A+B))
+  decide (3*100000000*lo*A*B*cap + w*(10964478700*A*B + 12961862*11000*lo*(A+B))
     < w*(57931629*lo*A*B))
 def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   let q := u.box r r.al r.bl
@@ -730,7 +730,7 @@ def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.pre r lo hi && d.good q u.step u.num &&
     costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) (wall q)
 def easyCheck (r : Ticket) : Bool :=
-  decide (187*Dual.unit ≤ r.rate) ||
+  decide (246*Dual.unit ≤ r.rate) ||
   decide (r.x = 4 ∧ r.y = 1 ∧ r.bh ≤ 30 ∧
     300000*(2130706433*r.bh+30100) ≤ r.rate*10000000) ||
   decide (3 ≤ r.y ∧ 0 < tinyFee r.x r.y ∧
@@ -1132,7 +1132,7 @@ open Iris71.Certificate
 variable {r : Ticket} {u : Cue} {lo hi h i j a b : ℕ}
 variable {d : Pitch} {q : Tray} {l p k n : ℕ}
 def density (h a b : ℕ) : ℚ :=
-  57931629/100000000 - 102308423/(1000000*h) -
+  57931629/100000000 - 109644787/(1000000*h) -
     (12961862/100000000)*(11000/a+11000/b)
 theorem density_compare {A B c w : ℕ} (hl : 0 < lo) (ha : 0 < A) (hb : 0 < B)
     (hc : costCheck lo A B c w = true) :
@@ -1270,7 +1270,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   apply mem_bin.mpr
   intro e he
   have hb' := sections_le slots ![q.a*q.A-1,q.b*q.B-1] (marks5 g s t)
-    (loadWeights (47391+h) (3*h)) (n+1) hQ
+    (loadWeights (47381+h) (3*h)) (n+1) hQ
   rw [boxSpace,MvPolynomial.mem_restrictSupport_iff] at hb'
   obtain ⟨hx,hy,hs⟩ := hb' he
   have hs₀ : e 3 ≤ q.a*q.A-1 := hs 0
@@ -1279,7 +1279,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   exact ⟨hx,hy,by omega,by omega⟩
 def layerRank (g : Decoders) (s : K) (t : Finset K) (h : ℕ) (q : Tray) :=
   ∑ n ∈ range (horizon h), (finrank Ω (layers g s t h (q.a*q.A) (q.b*q.B) n):ℚ)
-theorem layer_lower (sp : SupplyPrice7101) (pk : Packet g s t h) (hl : 891 ≤ h) (hh : h ≤ 5310)
+theorem layer_lower (sp : SupplyPrice7101) (pk : Packet g s t h) (hl : 880 ≤ h) (hh : h ≤ 5310)
     (ha : 0 < q.a*q.A) (ha' : q.a*q.A < p7000)
     (hb : 0 < q.b*q.B) (hb' : q.b*q.B < p7000) :
     density h (q.a*q.A) (q.b*q.B)*h*11000*wall q*q.a*q.b ≤ 6*layerRank g s t h q := by

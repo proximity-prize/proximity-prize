@@ -517,7 +517,7 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionOne : Stage := ⟨⟨84,22,61,29,202,10,0,350,1702,80339,1551,69740,31855,41430,28622,1067,1045,36029⟩,2,26,180,2369,2112,47,8073,5566⟩
+def motionOne : Stage := ⟨⟨84,22,61,5,202,10,0,175,1702,80339,1551,69740,31855,6088,28622,1067,1045,4311⟩,2,26,120,2369,2112,47,8073,5566⟩
 theorem motionOne_safe : motionOne.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -555,7 +555,7 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionBridge : Stage := ⟨⟨76,18,55,62,241,6,350,700,1292,54625,1161,46488,21964,74575,19434,801,783,65694⟩,2,26,180,1805,1584,39,6669,4554⟩
+def motionBridge : Stage := ⟨⟨76,20,55,132,227,6,175,700,1407,60116,1270,51420,23660,179333,21020,870,850,160420⟩,2,26,120,1953,1720,43,7371,5060⟩
 theorem motionBridge_safe : motionBridge.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -674,7 +674,7 @@ variable {f : Decoders} {P Q : Panel} {q : I → ℕ} {z : K}
   {b v m u k l S h E μ ν : ℕ}
 theorem schedules (j : ℕ) (hj : j ≤ sites) :
     ∃ d : Stage, d.Safe ∧ d.Match ∧ d.Valid ∧ d.lo ≤ j ∧ j ≤ d.hi := by
-  by_cases h₁ : j ≤ 350
+  by_cases h₁ : j ≤ 175
   · exact ⟨motionOne,motionOne_safe,motionOne_match,motionOne_valid,Nat.zero_le _,h₁⟩
   by_cases h₀ : j ≤ 700
   · exact ⟨motionBridge,motionBridge_safe,motionBridge_match,motionBridge_valid,
@@ -1319,7 +1319,7 @@ theorem motionShared_match : motionShared.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionShared_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+891 ≤ b) (hb' : b ≤ a+5310)
+    (hb : a+880 ≤ b) (hb' : b ≤ a+5310)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < m+j+n+n) (hi : 2*m+n+2*j ≤ 3*d₀+2*x+3*a+b)
     (hh : motionShared.m*target+motionShared.u*j+motionShared.l*t+motionShared.k*a ≤

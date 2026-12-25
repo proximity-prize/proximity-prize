@@ -59,13 +59,9 @@ import ProximityPrize.SubmissionLower.Arc176
 import ProximityPrize.SubmissionLower.Arc184
 import ProximityPrize.SubmissionLower.Arc185
 import ProximityPrize.SubmissionLower.Arc186
-import ProximityPrize.SubmissionLower.Arc187
 import ProximityPrize.SubmissionLower.Arc188
-import ProximityPrize.SubmissionLower.Arc189
 import ProximityPrize.SubmissionLower.Arc190
-import ProximityPrize.SubmissionLower.Arc191
 import ProximityPrize.SubmissionLower.Arc192
-import ProximityPrize.SubmissionLower.Arc193
 import ProximityPrize.SubmissionLower.Arc194
 import ProximityPrize.SubmissionLower.Arc195
 set_option Elab.async true
@@ -77,104 +73,92 @@ set_option linter.unusedSectionVars false
 set_option maxHeartbeats 2000000
 namespace Aster71.Swell
 open Tests
-theorem convert_plan {b u : ℕ} (p : Plan b u) : Bank.Plan b u := by
-  obtain ⟨a,w,l,d,c,hp,h⟩ := p
-  exact ⟨a,w,l,d,c,hp,fun j L hj => h j L (hj.trans (Bank.level_le ..))⟩
-
-theorem bank_plans {b u : ℕ} (h : core b u) : Bank.Plan b u := by
+theorem common_plans {b u : ℕ} (h : core b u) : Plan b u := by
   unfold core narrow at h
   have hl : 5 ≤ u := by omega
   have hu : u ≤ 9 := by omega
   interval_cases u
-  · have hb : 10 ≤ b := by omega
+  · have hb : 14 ≤ b := by omega
     have hc : b ≤ 18 := by omega
     interval_cases b
-    · exact Bank.sailPlan5_10
-    · exact Bank.sailPlan5_11
-    · exact Bank.sailPlan5_12
-    · exact Bank.sailPlan5_13
-    · exact convert_plan sailPlan5_14
-    · exact convert_plan sailPlan5_15
-    · exact convert_plan sailPlan5_16
-    · exact convert_plan sailPlan5_17
-    · exact convert_plan sailPlan5_18
+    · exact sailPlan5_14
+    · exact sailPlan5_15
+    · exact sailPlan5_16
+    · exact sailPlan5_17
+    · exact sailPlan5_18
   · have hb : 2 ≤ b := by omega
     have hc : b ≤ 20 := by omega
     interval_cases b
-    · exact convert_plan sailPlan6_2
-    · exact convert_plan sailPlan6_3
-    · exact convert_plan sailPlan6_4
-    · exact convert_plan sailPlan6_5
-    · exact convert_plan sailPlan6_6
-    · exact Bank.sailPlan6_7
-    · exact Bank.sailPlan6_8
-    · exact Bank.sailPlan6_9
-    · exact Bank.sailPlan6_10
-    · exact Bank.sailPlan6_11
-    · exact Bank.sailPlan6_12
-    · exact Bank.sailPlan6_13
-    · exact Bank.sailPlan6_14
-    · exact convert_plan sailPlan6_15
-    · exact convert_plan sailPlan6_16
-    · exact convert_plan sailPlan6_17
-    · exact convert_plan sailPlan6_18
-    · exact convert_plan sailPlan6_19
-    · exact convert_plan sailPlan6_20
+    · exact sailPlan6_2
+    · exact sailPlan6_3
+    · exact sailPlan6_4
+    · exact sailPlan6_5
+    · exact sailPlan6_6
+    · exact sailPlan6_7
+    · exact sailPlan6_8
+    · exact sailPlan6_9
+    · exact sailPlan6_10
+    · exact sailPlan6_11
+    · exact sailPlan6_12
+    · exact sailPlan6_13
+    · exact sailPlan6_14
+    · exact sailPlan6_15
+    · exact sailPlan6_16
+    · exact sailPlan6_17
+    · exact sailPlan6_18
+    · exact sailPlan6_19
+    · exact sailPlan6_20
   · have hb : 3 ≤ b := by omega
     have hc : b ≤ 21 := by omega
     interval_cases b
-    · exact convert_plan sailPlan7_3
-    · exact convert_plan sailPlan7_4
-    · exact convert_plan sailPlan7_5
-    · exact convert_plan sailPlan7_6
-    · exact convert_plan sailPlan7_7
-    · exact convert_plan sailPlan7_8
-    · exact convert_plan sailPlan7_9
-    · exact convert_plan sailPlan7_10
-    · exact convert_plan sailPlan7_11
-    · exact convert_plan sailPlan7_12
-    · exact convert_plan sailPlan7_13
-    · exact convert_plan sailPlan7_14
-    · exact convert_plan sailPlan7_15
-    · exact convert_plan sailPlan7_16
-    · exact convert_plan sailPlan7_17
-    · exact convert_plan sailPlan7_18
-    · exact convert_plan sailPlan7_19
-    · exact convert_plan sailPlan7_20
-    · exact convert_plan sailPlan7_21
+    · exact sailPlan7_3
+    · exact sailPlan7_4
+    · exact sailPlan7_5
+    · exact sailPlan7_6
+    · exact sailPlan7_7
+    · exact sailPlan7_8
+    · exact sailPlan7_9
+    · exact sailPlan7_10
+    · exact sailPlan7_11
+    · exact sailPlan7_12
+    · exact sailPlan7_13
+    · exact sailPlan7_14
+    · exact sailPlan7_15
+    · exact sailPlan7_16
+    · exact sailPlan7_17
+    · exact sailPlan7_18
+    · exact sailPlan7_19
+    · exact sailPlan7_20
+    · exact sailPlan7_21
   · have hb : 3 ≤ b := by omega
     have hc : b ≤ 21 := by omega
     interval_cases b
-    · exact convert_plan sailPlan8_3
-    · exact convert_plan sailPlan8_4
-    · exact convert_plan sailPlan8_5
-    · exact convert_plan sailPlan8_6
-    · exact convert_plan sailPlan8_7
-    · exact convert_plan sailPlan8_8
-    · exact convert_plan sailPlan8_9
-    · exact convert_plan sailPlan8_10
-    · exact convert_plan sailPlan8_11
-    · exact convert_plan sailPlan8_12
-    · exact convert_plan sailPlan8_13
-    · exact convert_plan sailPlan8_14
-    · exact convert_plan sailPlan8_15
-    · exact convert_plan sailPlan8_16
-    · exact convert_plan sailPlan8_17
-    · exact convert_plan sailPlan8_18
-    · exact convert_plan sailPlan8_19
-    · exact convert_plan sailPlan8_20
-    · exact convert_plan sailPlan8_21
+    · exact sailPlan8_3
+    · exact sailPlan8_4
+    · exact sailPlan8_5
+    · exact sailPlan8_6
+    · exact sailPlan8_7
+    · exact sailPlan8_8
+    · exact sailPlan8_9
+    · exact sailPlan8_10
+    · exact sailPlan8_11
+    · exact sailPlan8_12
+    · exact sailPlan8_13
+    · exact sailPlan8_14
+    · exact sailPlan8_15
+    · exact sailPlan8_16
+    · exact sailPlan8_17
+    · exact sailPlan8_18
+    · exact sailPlan8_19
+    · exact sailPlan8_20
+    · exact sailPlan8_21
   · have hb : 16 ≤ b := by omega
     have hc : b ≤ 18 := by omega
     interval_cases b
-    · exact convert_plan sailPlan9_16
-    · exact convert_plan sailPlan9_17
-    · exact convert_plan sailPlan9_18
+    · exact sailPlan9_16
+    · exact sailPlan9_17
+    · exact sailPlan9_18
 
-theorem bank_min (b u : ℕ) : 570 ≤ Bank.level b u := by
-  rw [Bank.level,le_min_iff]
-  refine ⟨by decide,?_⟩
-  split_ifs <;> decide
 end Aster71.Swell
 /- AsterCoastClosure71 -/
 section
@@ -207,15 +191,15 @@ local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) 
 local notation "jets" => fieldJet E ρ fam
 
 theorem Trace.halt (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 9) (cut : D.natDegree ≤ Bank.level H.totalDegree (Raw.index H)) : False := by
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 9) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132011 := (Nat.add_le_add_left τ.short 131071)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178460 := by
+  have hd : d≤131950 := (Nat.add_le_add_left τ.short 131071)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178450 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
-  obtain ⟨a,w,l,d₀,c,p,hfund⟩ := bank_plans hh.band
+  obtain ⟨a,w,l,d₀,c,p,hfund⟩ := common_plans hh.band
   obtain ⟨m,e,δ,he,hallow,hF⟩ := hfund D.natDegree (altitude d H)
-    cut (altitude_degree d hh.prime.ne_zero) hL
+    τ.short (altitude_degree d hh.prime.ne_zero) hL
   have hq := (Banner.width_bound (toE H)).trans hh.full.index.le
   obtain ⟨r,hr,hs⟩ := p.supply _ (full_width hh hu) hq
   obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
@@ -258,7 +242,7 @@ variable {B V : Polynomial K} {F : Decoders} {w₀ : K}
 
 theorem exact_trace [IsAlgClosed k] (ρ : K →+* k)
     (h : Chord fam.r fam.g fam.labels B V F a w₀)
-    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+940) :
+    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+879) :
     ∃ D : Polynomial k,D.natDegree=B.natDegree-a ∧ Trace ρ fam D (axis ρ F V w₀) := by
   have ht : B.natDegree-a ≤ (B.map ρ).natDegree := by
     rw [Polynomial.natDegree_map]
@@ -293,4 +277,3 @@ theorem exact_trace [IsAlgClosed k] (ρ : K →+* k)
 end Aster71.Swell
 end
 end
-

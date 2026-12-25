@@ -69,9 +69,9 @@ theorem Seed.small_start (hr : Seed f y R) (g : Concrete k f y)
     exact he.le.not_gt hl
   have hlim := spread bay hr.ne g.jets.values cap
   have hx : locus y f.labels R = f.labels := filter_true_of_mem fun z hz => hr.vanishes z hz
-  rw [hx,←f.count] at hlim
+  rw [hx,←hr.count] at hlim
   have hq := hlim.trans (Nat.add_le_add hb (bay.price_mono hu))
-  exact (by decide +kernel : ¬186150464405449706 ≤ 187 + bay.price 77) hq
+  exact (by decide +kernel : ¬245500000000000000 ≤ 187 + bay.price 77) hq
 
 theorem Seed.start_max (hr : Seed f y R) (g : Concrete k f y)
     (hb : R.totalDegree ≤ 187) (hu : index R ≤ 77) :

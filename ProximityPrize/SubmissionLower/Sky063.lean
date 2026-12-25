@@ -55,7 +55,7 @@ theorem Fast.nograph (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Sched
   norm_num [p7000,Dual.B] at hh
 theorem Survey.surf_light_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hl : ∀ J ∈ I₀, Late N C J 2 middle) (hv : ∀ J ∈ I₀, TwoLight J) :
-    (∑ J ∈ I₀, area5 J 2) ≤ 22000000 :=
+    (∑ J ∈ I₀, area5 J 2) ≤ 22242000 :=
   (ss.late_flat (d:=2) (b₁:=2) (M:=id) (U₀:=I₀) sd (by decide) (by decide)
     Function.injective_id.injOn hl (fun J hJ =>
       (hl J hJ).both ss.weights (by decide) (hv J hJ))).trans (by
@@ -64,18 +64,14 @@ theorem Survey.surf_light_total (ss : Survey N G C E p tab) (sd : Schedule p c E
 theorem Late.nograph (hl : Late N C P 2 middle) (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hv : TwoLight P) (hs : Nonconstant P 3) (hm : P ≤ stamp g w₀ z₀) : pEquation ∉ P := by
   intro he
-  have hl' : area5 P 2 ≤ 22000000 := by
+  have hl' : area5 P 2 ≤ 22242000 := by
     simpa using ss.surf_light_total (I₀:={P}) sd (by simpa using hl) (by simpa using hv)
   have h := graph_minimum (d:=1) hl.prime hl.dimP hs he hm
   have hh := (mul_le_mul_of_nonneg_left h Dual.B_pos.le).trans ((edge_t hl.dimP).trans hl')
   norm_num [p7000,Dual.B] at hh
-theorem Survey.small_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
-    (hl : ∀ P ∈ I₀, Fast N C p P) : (∑ P ∈ I₀, area5 P 3) ≤ 19010000 :=
-  (ss.fast_sum (n:=0) sd (by decide) hl (fun P hP => (hl P hP).advance_raw ss.weights)).trans (by
-    norm_num [house,Dual.A,Dual.B,Dual.E₁,Dual.V,minCut,stopAt,start,Dual.val,Dual.unit,Certificate.rat])
 theorem Survey.small_light (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hl : ∀ P ∈ I₀, Fast N C p P) (hv : ∀ P ∈ I₀, OneLight P) :
-    (∑ P ∈ I₀, area5 P 3) ≤ 1040000 :=
+    (∑ P ∈ I₀, area5 P 3) ≤ 1618000 :=
   (ss.fast_sum (n:=1) sd (by decide) hl
     (fun P hP => (hl P hP).advance_one ss.weights (hv P hP))).trans (by
       norm_num [house,Dual.A,Dual.B,Dual.E₁,Dual.V,minCut,stopAt,start,Dual.val,Dual.unit,Certificate.rat])
@@ -1160,7 +1156,7 @@ theorem trace_reverse (hp : P.IsPrime) (hd : dim P = 2) (ht : dim (jetIdeal P) =
   exact ⟨by omega,hx.trans he⟩
 theorem reverse_fee (pk : Packet g w₀ Δ h) (hh : h ≤ 5310) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim P = 2) (ht : dim (jetIdeal P) = 1) (hi : dim (removeOne 3 P) ≠ 2)
-    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 30300000) :
+    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 32027000) :
     (Γ.card:ℚ) ≤ 102958000 * edgeCost T P 1 := by
   obtain ⟨hb,h₀⟩ := trace_reverse hp hd ht hi
   by_cases hΓ : 12570 < Γ.card

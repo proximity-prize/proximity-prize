@@ -14,7 +14,7 @@ def nextTry (u : ℕ) := if u=3 then afterThree else afterFour
 def lastTry (u v : ℕ) := if u+v≤7 then lastLow else lastHigh
 
 theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤22) :
-    graphI b u (due u) true ∨ Contact.GridCertificate 132011 b u (primary.price u) := by
+    graphI b u (due u) true ∨ Contact.GridCertificate 131950 b u (primary.price u) := by
   interval_cases u
   · by_cases he : b ≤ 13
     · left; interval_cases b <;> decide +kernel

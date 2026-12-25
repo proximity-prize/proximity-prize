@@ -616,7 +616,7 @@ theorem graph_mono (hg : 0 ≤ g) (hh : 0 ≤ h) (hx : g ≤ x) (hy : h ≤ y) :
   · exact mul_le_mul (mul_le_mul_of_nonneg_left hx (val_nn _)) hy hh
       (mul_nonneg (val_nn _) (hg.trans hx))
 theorem GraphBill.price (h : GraphBill z) (hc : Charged P z) (hz : 0 < z.G)
-    (hx : z.G ≤ x) (hy : z.H-z.G/2 ≤ y) : Price z (1/graphCost x y) 0 187 := by
+    (hx : z.G ≤ x) (hy : z.H-z.G/2 ≤ y) : Price z (1/graphCost x y) 0 246 := by
   have hh := sub_nonneg.mpr hc.front
   have h₀ := h.trans (graph_cost hc.degree hh)
   have h₁ := graph_mono hc.degree hh hx hy
@@ -765,7 +765,7 @@ variable {P : Phase} {z : Entry} {E : ℚ} {ι κ : Type*}
 variable {I : Finset ι} {J : Finset κ} {s : ι → Sheet} {l : κ → Curve}
 variable {top ρ : ℕ}
 theorem ProperBill.price (h : ProperBill P z) (hc : Charged P z) :
-    ∀ x ≥ z.G, Price z (P.properRate x) 0 187 := by
+    ∀ x ≥ z.G, Price z (P.properRate x) 0 246 := by
   intro x hx
   exact ⟨by linarith only [high_rate hc h hx],by simpa using hc.reverseHalf,hc.limit⟩
 theorem LowBill.price (h : LowBill P z) (hc : Charged P z)
