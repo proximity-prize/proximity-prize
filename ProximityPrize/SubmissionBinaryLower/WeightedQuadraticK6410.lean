@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
+set_option linter.all false
 set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6402ScalarEquation
@@ -80,7 +81,7 @@ set_option maxHeartbeats 500000
 set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-def A:ℕ:=1477780
+def A:ℕ:=1477620
 def mult (m d knee k:ℕ):ℕ:=
  if knee<2 then m else m-d+(knee-min k knee)*d
 theorem mult_le (m d knee k:ℕ) (hd:d≤m):

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlendLink60
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertPrice51
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 1120000

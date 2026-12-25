@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CpTree60iPart5
 import ProximityPrize.SubmissionBinaryLower.CpPrior60
+set_option linter.all false
 
 
 

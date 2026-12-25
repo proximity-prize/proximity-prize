@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlendRecover60
 import ProximityPrize.SubmissionBinaryLower.FlexSolve60
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

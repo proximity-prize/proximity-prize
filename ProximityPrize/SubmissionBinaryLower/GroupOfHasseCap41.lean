@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
 import ProximityPrize.SubmissionBinaryLower.TDich60
+set_option linter.all false
 
 set_option Elab.async false
 section

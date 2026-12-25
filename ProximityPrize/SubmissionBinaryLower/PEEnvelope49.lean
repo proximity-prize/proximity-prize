@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 inductive PERows49 (db dt back degR zDen degK degU degY nLow nOne nThree:ℚ):Prop where

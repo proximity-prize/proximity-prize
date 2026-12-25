@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.EvenCuts47
 import ProximityPrize.SubmissionBinaryLower.Extra53
+set_option linter.all false
 
 
 
@@ -499,6 +500,58 @@ theorem even_global49 (data:A.TerminalData B r) (input:NativeInputs A r)
  linarith only[qRow]
 end
 section
+private theorem nodal66 (data:A.TerminalData B r) (x:L) (m:ℤ) {kind:TerminalSiteKind}
+ (site:TerminalSiteAt D x kind) (pr:TerminalPointRows kind (data.pointNumbers x m)):
+ let n:=data.pointNumbers x m
+ 0<n.secondNumerator → n.finalSource=0 → 0<n.firstNumerator → n.initialSource=0:=by
+ intro n hg hz ha
+ have away:kind.isNode=0:=by
+  have node:=pr.originY1
+  change kind.isNode=1 → n.finalSource=(if 0<n.secondNumerator then 1 else 0) at node
+  rw[if_pos hg,hz] at node
+  have cases0:kind.isNode=0∨kind.isNode=1:=by cases kind <;> decide
+  omega
+ have loc:Ndom*A.layer.den^4=(C A.gamma)^4*A.Y+A.G^4:=A.layer.locator
+ have cp:IsCoprime A.G A.layer.den:=by
+  obtain ⟨u,v,h⟩:=A.layer.coprime
+  let iv:=C A.gamma⁻¹
+  have unit:iv*C A.gamma=1:=by rw[show iv=C A.gamma⁻¹ from rfl,←C_mul,inv_mul_cancel₀ A.gamma_ne,map_one]
+  refine ⟨u*iv,v-u*iv*A.nu,?_⟩
+  unfold NativeAlphaData.G alphaG
+  calc
+   _=u*(iv*C A.gamma)*A.layer.num+v*A.layer.den:=by ring
+   _=_:=by rw[unit,mul_one,h]
+ have mn:Ndom≠0:=by
+  intro z
+  have h:=B6407ExteriorNative.locator_degree
+  rw[z,natDegree_zero] at h
+  omega
+ have O:ord x (ext (planeMap Ndom))=0:=site.site_values.1.trans away
+ change 0<ord x (ext (planeMap A.G)) at ha
+ change ord x (ext (planeMap A.Y))=0
+ rw[extended_polynomial_order] at ha O ⊢
+ have gm:(A.G.map jK).eval x=0:=by
+  by_contra nx
+  rw[rootMultiplicity_eq_zero nx,Nat.cast_zero] at ha
+  exact lt_irrefl _ ha
+ have dm:(A.layer.den.map jK).eval x≠0:=by
+  intro en
+  obtain ⟨u,v,h⟩:=cp.map (Polynomial.mapRingHom jK)
+  have H:=congrArg (eval x) h
+  change (u*A.G.map jK+v*A.layer.den.map jK).eval x=(1:L[X]).eval x at H
+  simp only[eval_add,eval_mul,eval_one,gm,en,mul_zero,add_zero] at H
+  exact zero_ne_one H
+ have mm:(Ndom.map jK).eval x≠0:=by
+  intro z
+  have u:=(rootMultiplicity_pos ((Polynomial.map_ne_zero_iff (jK).injective).mpr mn)).mpr z
+  omega
+ have ym:(A.Y.map jK).eval x≠0:=by
+  intro z
+  have H:=congrArg (fun p:K[X]=> (p.map jK).eval x) loc
+  simp only[Polynomial.map_mul,Polynomial.map_add,Polynomial.map_pow,eval_mul,eval_pow,eval_add,
+   z,gm,mul_zero,zero_pow (by decide:(4:ℕ)≠0),add_zero] at H
+  exact mul_ne_zero mm (pow_ne_zero 4 dm) H
+ rw[rootMultiplicity_eq_zero ym,Nat.cast_zero]
 def EvenProof53 (x:ℕ→ℚ) (z db dt back δ:ℚ):Prop:=
  ∃P:ℤ,Point39.Levels53 P∧32≤P ∧
   Point39.Witness53 .even P db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (uDegree x) (yDegree x)
@@ -614,7 +667,7 @@ theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
   rw[ite_eq_left rfl] at valid
   obtain ⟨dz',_,good⟩:=valid
   have val:=(moved x m kind atSite pr).even53 pr one0 one bcz hs (Int.natCast_nonneg _) ticket
-   hh h16 hGdiv hc km dz' lev good
+   hh h16 hGdiv hc km dz' lev good (nodal66 data x m atSite pr)
   simp only[Point39.Line53.atSite,Point39.Line53.val,dz',zero_mul] at val ⊢
   exact val
  have claim:=Point39.aggregate53 (m:=.even) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))

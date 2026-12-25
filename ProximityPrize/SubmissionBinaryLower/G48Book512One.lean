@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.G48Envelope
 import ProximityPrize.SubmissionBinaryLower.G45512One
 import ProximityPrize.SubmissionBinaryLower.G48512OneK2
+set_option linter.all false
 
 
 

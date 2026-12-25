@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfReceiverPoleCount6411
+set_option linter.all false
 set_option Elab.async false
 section
 section

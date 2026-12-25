@@ -27,6 +27,7 @@ import ProximityPrize.SubmissionBinaryLower.G48Book64Big
 import ProximityPrize.SubmissionBinaryLower.G48Book128Mid
 import ProximityPrize.SubmissionBinaryLower.G48Book256Three
 import ProximityPrize.SubmissionBinaryLower.G48Book512One
+set_option linter.all false
 
 
 

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R

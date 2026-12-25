@@ -1,8 +1,10 @@
+import ProximityPrize.SubmissionBinaryLower.HeightBill65
 import ProximityPrize.SubmissionBinaryLower.SpecE53
 import ProximityPrize.SubmissionBinaryLower.PEMoveE48
 import ProximityPrize.SubmissionBinaryLower.PEMoveD48
 import ProximityPrize.SubmissionBinaryLower.SKApply60
 import ProximityPrize.SubmissionBinaryLower.GroupOfEAccount45
+set_option linter.all false
 
 
 
@@ -14,7 +16,7 @@ open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
 section
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 2200000
 set_option maxRecDepth 6000
 section GlobalBridge
 local notation "K" => BinaryIRSProfile.Field
@@ -38,7 +40,7 @@ theorem native_terminal_wall1_window_global_E45
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -60,7 +62,7 @@ theorem native_terminal_wall1_window_global_E45
   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
   let nOne:ℚ:=(D.n1:ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
-  Erows45 degR zDen degK degU degY nLow nOne nThree ∨
+  Erows45 degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
   PERows49 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) degR zDen degK degU degY nLow nOne nThree ∧
   Point39.Extra53 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)):=by
  let H:ℤ:=((2 ^ j:ℕ):ℤ)
@@ -553,6 +555,28 @@ theorem native_terminal_wall1_window_global_E45
   unfold H
   rw[add_comm]
   exact_mod_cast minY43
+ obtain ⟨mn,dz,dy,dc'⟩:=sourceParts53 A B bn width j J e gPow dPow sites
+ have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num43 sites
+ have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
+  exact_mod_cast refund49_sum D cut pole sites
+ let claim65:=fun (ks:sel≠.skip)=>Point39.aggregate53 (m:=(Point39.picked53 sel)) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
+  (δ:=(T₀.natDegree:ℤ)) (R:=spatialDegree R) (U:=U) (b:=(D.n1:ℤ)) (v:=(D.n3:ℤ))
+  (a:=(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))) (S:=H*spatialDegree W) caps (by positivity) mn hc_cap hsum_R_mul dz dy dc'
+  (dvd_mul_right _ _) hdK hlow_sum rec49 (Or.inl hlog_le0) (by
+  have cast:=Point39.picked53.fee (y:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) ks capW
+  unfold delta at cast
+  push_cast at cast ⊢
+  exact cast) (by
+   intro p' d' lev eligible
+   have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 ks p' d' lev eligible)
+   simp only[Point39.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
+    terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log,terminal_sum_degree W sites hsub_W,terminal_sum_degree dc sites hsub_dc,
+    hdC,terminal_sum_degree dp sites hsub_dp,hdP,terminal_sum_degree ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+    osum,asum] at total
+   rw[hdG,hdY,hdR,hdD] at total
+   exact total)
  have paid:=Point39.beginE53 book t mode sel H (spatialDegree R) (B.den.natDegree:ℤ)
    (spatialDegree (nativeDeterminantValue p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
    ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (rebate49 D cut pole:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul jetCap hlow_sum
@@ -609,6 +633,21 @@ theorem native_terminal_wall1_window_global_E45
     have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
      exact_mod_cast refund49_sum D cut pole sites
     exact sum43.trans (add_le_add_right (mul_le_mul_of_nonneg_left rec49 qp) _))
+   ((((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)):ℚ) (fun hh ks=>by
+    have w:=claim65 ks
+    have heq:min H 2048=16:=by omega
+    rw[heq] at w
+    constructor
+    ·intro hsel
+     rw[hsel] at w
+     have charge65:=Point39.ledgerA65_of w (by positivity) (by positivity) (by positivity)
+     push_cast at charge65 ⊢
+     exact charge65
+    ·intro hsel
+     rw[hsel] at w
+     have charge65:=Point39.ledgerP65_of w (by positivity) (by positivity) (by positivity)
+     push_cast at charge65 ⊢
+     exact charge65)
  dsimp only
  rcases paid with early|⟨old,lo,ks⟩
  ·left;unfold U at early;push_cast at early ⊢;exact early
@@ -616,28 +655,7 @@ theorem native_terminal_wall1_window_global_E45
  have levels:=(Point39.choose53 j H rfl lo).1
  right
  refine ⟨(Point39.picked53 sel),min H 2048,Point39.picked53.ne sel,levels,(fun h=>False.elim (Point39.picked53.ng sel h)),?_⟩
- obtain ⟨mn,dz,dy,dc'⟩:=sourceParts53 A B bn width j J e gPow dPow sites
- have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num43 sites
- have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
-  exact_mod_cast refund49_sum D cut pole sites
- have claim:=Point39.aggregate53 (m:=(Point39.picked53 sel)) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
-  (δ:=(T₀.natDegree:ℤ)) (R:=spatialDegree R) (U:=U) (b:=(D.n1:ℤ)) (v:=(D.n3:ℤ))
-  (a:=(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))) (S:=H*spatialDegree W) caps (by positivity) mn hc_cap hsum_R_mul dz dy dc'
-  (dvd_mul_right _ _) hdK hlow_sum rec49 (Or.inl hlog_le0) (by
-  have cast:=Point39.picked53.fee (y:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) ks capW
-  unfold delta at cast
-  push_cast at cast ⊢
-  exact cast) (by
-   intro p' d' lev eligible
-   have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 ks p' d' lev eligible)
-   simp only[Point39.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
-    terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
-    terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-    terminal_sum_degree log sites hsub_log,terminal_sum_degree W sites hsub_W,terminal_sum_degree dc sites hsub_dc,
-    hdC,terminal_sum_degree dp sites hsub_dp,hdP,terminal_sum_degree ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
-    osum,asum] at total
-   rw[hdG,hdY,hdR,hdD] at total
-   exact total)
+ have claim:=claim65 ks
  unfold U at claim
  push_cast at claim ⊢
  exact claim
@@ -668,7 +686,7 @@ theorem native_terminal_wall1_rows_global_6436
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<502501)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -686,7 +704,7 @@ theorem native_terminal_wall1_rows_global_6436
   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
   let nOne:ℚ:=(D.n1:ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
-  WallRows45 (B6407LowTangent.nativeDegreeOne D) degR zDen degK degU degY nLow nOne nThree:=by
+  WallRows45 (B6407LowTangent.nativeDegreeOne D) (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) degR zDen degK degU degY nLow nOne nThree:=by
  have all (t:Point39.Window) (range:t.bound ((2^j:ℕ):ℤ))
    (tnsp:t≠.sp)
    (hrange:t=.h512→((2^j:ℕ):ℤ)=512∨1024≤((2^j:ℕ):ℤ)):
@@ -698,7 +716,7 @@ theorem native_terminal_wall1_rows_global_6436
    let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
    let nOne:ℚ:=(D.n1:ℤ)
    let nThree:ℚ:=(D.n3:ℤ)
-   WallRows45 (B6407LowTangent.nativeDegreeOne D) degR zDen degK degU degY nLow nOne nThree:=by
+   WallRows45 (B6407LowTangent.nativeDegreeOne D) (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) degR zDen degK degU degY nLow nOne nThree:=by
   unfold WallRows45
   by_cases g45:FifthJet.Trial.Zero45 (J.map jK) (e.map jK) root
   ·by_cases s45:FifthJet.Trial.ZeroE45 (J.map jK) (e.map jK) root

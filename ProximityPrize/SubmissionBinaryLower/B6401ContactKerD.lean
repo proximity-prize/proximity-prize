@@ -2,6 +2,7 @@ import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Tactic
+set_option linter.all false
 
 
 

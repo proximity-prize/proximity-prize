@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FlexRow60
+set_option linter.all false
 
 
 set_option Elab.async false
@@ -25,16 +26,16 @@ attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion48
 section
-def A48:ℕ:=1477780
+def A48:ℕ:=1477620
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
- 9176*A48+352*(regular f).card+6224*L+2300*(three f).card+10346*(U).card-1
+ 9176*A48+356*(regular f).card+6224*L+2300*(three f).card+10346*(U).card-1
 noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
  if f.k i=0 then 0
  else if f.k i=1 then (if i∈U then 0 else 4588)
- else if f.k i=2 then (if i∈regular f then 4764 else 4588)
+ else if f.k i=2 then (if i∈regular f then 4766 else 4588)
  else 5738
 noncomputable def gate2Miss {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
- if i∈regular f then 176 else 0
+ if i∈regular f then 178 else 0
 def gate2LocalCost (q T H m k:ℕ):ℤ:=
  (rankKerD m 2200:ℤ)*(T+1)-q*localMoment m 2200 -
   ((rankKerD (m-k) 2199:ℤ)*((T:ℤ)-H+1)-q*localMoment (m-k) 2199)
@@ -42,7 +43,7 @@ def gate2GroupedCost (q T H:ℕ) (n₀ n₁ n₃ nᵣ nₑ M:ℕ):ℤ:=
  (n₀:ℤ)*gate2LocalCost q T H 0 0 +
  (n₁:ℤ)*gate2LocalCost q T H 4588 1 +
  (nₑ:ℤ)*gate2LocalCost q T H 4588 2 +
- (nᵣ:ℤ)*gate2LocalCost q T H 4764 2 +
+ (nᵣ:ℤ)*gate2LocalCost q T H 4766 2 +
  (n₃:ℤ)*gate2LocalCost q T H 5738 3 +
  (M:ℤ)*(gate2LocalCost q T H 0 1-gate2LocalCost q T H 4588 1)
 theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
@@ -61,7 +62,7 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
    (if i∈s0 then gate2LocalCost q T H 0 0 else 0) +
    (if i∈s1 then gate2LocalCost q T H 4588 1 else 0) +
    (if i∈s2e then gate2LocalCost q T H 4588 2 else 0) +
-   (if i∈s2r then gate2LocalCost q T H 4764 2 else 0) +
+   (if i∈s2r then gate2LocalCost q T H 4766 2 else 0) +
    (if i∈s3 then gate2LocalCost q T H 5738 3 else 0) +
    (if i∈U then gate2LocalCost q T H 0 1-gate2LocalCost q T H 4588 1 else 0):=by
   intro i
@@ -82,13 +83,13 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
 end
 section
 theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5585927)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5590701)
   (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   gate2Weight f U L < ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:=by
  have hsplit (i:I):
    ((if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:ℕ):ℤ) =
-    (if i∈regular f then (352:ℤ) else 0) +
+    (if i∈regular f then (356:ℤ) else 0) +
     (if i∈three f then (2300:ℤ) else 0) +
     (if i∈Az then (9176:ℤ)+(if f.k i=0 then 6224 else 0) else 0) +
     (if i∈U then (10346:ℤ) else 0):=by
@@ -108,7 +109,7 @@ theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   ·have n3:i ∉ three f:=fun h3=> hA (forced h3)
    by_cases hr:i∈regular f<;>simp[hA,hr,n3,gate2Miss,hj]
  have hsum:((∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:ℕ):ℤ) =
-   352*((regular f).card:ℤ)+2300*((three f).card:ℤ)+9176*(Az.card:ℤ) +
+   356*((regular f).card:ℤ)+2300*((three f).card:ℤ)+9176*(Az.card:ℤ) +
    6224*((Az.filter fun i=> f.k i=0).card:ℤ)+10346*((U).card:ℤ):=by
   rw[Nat.cast_sum]
   simp only[hsplit,Finset.sum_add_distrib,← Finset.sum_filter,
@@ -126,9 +127,9 @@ def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K�
   (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
   (∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-   2*(4588:ℤ)*((Az z).card-(A48:ℤ))≤196000000)
+   2*(4588:ℤ)*((Az z).card-(A48:ℤ))≤198200000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,747,10282643839,150,166,429039,7683391031,(if q=1 then 17963937718 else 32087274463),0,0⟩
+ ⟨true,754,10282643839,150,165,428880,7772293526,(if q=1 then 18052840213 else 32220628205),0,0⟩
 open B6407NativeLabelAssembly
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
@@ -136,7 +137,7 @@ theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (4282000000000000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (4281999999900000000*q):=
-  SliceTicket.lineOrder Q 4588 22337 (550092400*q) 24100000000 196000000
+  SliceTicket.lineOrder Q 4588 22337 (550092400*q) 24100000000 198200000
    (gateWitness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> by
@@ -224,7 +225,7 @@ def slot (q H n₀ M dt:ℕ):ℤ:=
  (dt:ℤ)*76761722*((T:ℤ)+2200*H+1)+
  ((dt:ℤ)*1100^2+(M:ℤ)*(10861^2-1100^2))*((T:ℤ)+24537*H+1)
 def graphBill (q o d:ℕ):ℤ:=
- (q:ℤ)*(457562618655156250*o+68232071250000000*d)
+ (q:ℤ)*(331889918602921876*o+45163132875000000*d)
 def gate2ExactMargin (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ):ℤ:=
  let T:=550000000*q
  ((W+1)*(((T:ℤ)+1)*27370369-q*199862652892) -
@@ -232,10 +233,10 @@ def gate2ExactMargin (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ
  ((W-WF+2)*(((T:ℤ)-H+1)*27348033-q*199624587578) -
   (((T:ℤ)-H+1)*209321322744003083-q*1903139685222017182928)) -
  2*(gate2GroupedCost q T H n₀ n₁ n₃ nᵣ nₑ M +
-  (nᵣ:ℤ)*(feeRows 4764 2200 176 13537:ℤ)*((T:ℤ)+2200*H+1) +
+  (nᵣ:ℤ)*(feeRows 4766 2200 178 13537:ℤ)*((T:ℤ)+2200*H+1) +
   slot q H n₀ M dt)-graphBill q o d
 def Pressure (t n₀ n₁ n₃ L M dt B o d:ℕ):Prop:=
- 31014121000000+121333500*n₃+3042058411*o+453633968*d <
+ 31133950000000+121333500*n₃+2206600000*o+300263000*d <
  100000000*t+140534000*n₀+129877100*n₁+508336240*L+217410000*M+148449000*dt+81673*B
 end
 section
@@ -254,11 +255,11 @@ theorem local_4587_2199:
 theorem local_4586_2199:
   rankKerD 4586 2199=36947814409∧localMoment 4586 2199=142412316923360:=
  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_4764_2200:
-  rankKerD 4764 2200=40192908130∧localMoment 4764 2200=159602114119910:=
+theorem local_4766_2200:
+  rankKerD 4766 2200=40230011861∧localMoment 4766 2200=159801970352560:=
  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_4762_2199:
-  rankKerD 4762 2199=40141198097∧localMoment 4762 2199=159328652111728:=
+theorem local_4764_2199:
+  rankKerD 4764 2199=40178269570∧localMoment 4764 2199=159528249864390:=
  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_5738_2200:
   rankKerD 5738 2200=60345700091∧localMoment 5738 2200=278137060854028:=
@@ -370,10 +371,10 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
  split_ifs<;>decide
 def Toll (dt B:ℕ):Prop:=
  2200*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8800*dt+B ≤
-  2200*(239040+2*count f.k 3)+196000000
+  2200*(238560+2*count f.k 3)+198200000
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
   (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
-  2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤196000000:=by
+  2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤198200000:=by
  let a i:=(Az.filter fun j=>f.k j=i).card
  have cnt (i:ℕ):a i≤ count f.k i:=Finset.card_le_card fun j hj=>
   Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hj).2⟩

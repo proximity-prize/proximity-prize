@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.G48128BigK2
 import ProximityPrize.SubmissionBinaryLower.G48128BigK4
 import ProximityPrize.SubmissionBinaryLower.G49128BigK4
 import ProximityPrize.SubmissionBinaryLower.BlockG50256FiveU0
+set_option linter.all false
 
 
 

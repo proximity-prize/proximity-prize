@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfJINative45
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 set_option maxHeartbeats 2600000

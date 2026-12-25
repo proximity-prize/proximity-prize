@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62Sixteen
+set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
 section

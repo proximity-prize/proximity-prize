@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxEven51
 import ProximityPrize.SubmissionBinaryLower.JetComplete
+set_option linter.all false
 
 set_option Elab.async false
 section

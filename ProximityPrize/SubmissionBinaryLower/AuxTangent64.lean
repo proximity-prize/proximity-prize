@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FlexLowZero60
+set_option linter.all false
 
 set_option Elab.async false
 section
@@ -129,7 +130,7 @@ theorem tangentFarPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M
    ·exact v.chargeExtra m pos (vert vh).2 rp mr (vert vh).1
    have vv:V=0:=Nat.eq_zero_of_not_pos vh
    exact v.chargeVert m pos h rp mr (by simpa [vv] using up))
- have cov:=cover54 trial v.pq pm sh (.inr (.inr rfl)) η
+ have cov:=cover54 trial v.pq pm sh (.inr (.inr (.inl rfl))) η
  norm_num only [Nat.cast_ofNat] at cov
  rw[eq] at cov ⊢
  refine tangent54 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
@@ -175,28 +176,6 @@ theorem tangentFar60 [Infinite L] (v:Inputs g B d e P Q a k M)
   (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) gd pr low top (fun i=>qu i) η z le
 end Inputs
 
-section
-variable {I:Type} [Fintype I] [Infinite L] {P Q:I→ L[X]} {a p:I→ℕ}
-/-- At a low point with a vanishing leading coefficient, combine the
-three possible residue slopes with the separate charge at infinity. -/
-theorem lowThree64 (r:Repair g B e P Q a p 2 0 0 0)
- (sh:fan54 P Q p 3) (pr:g.map (evalRingHom 0)≠0)
- (low:(g.coeff 4).eval 0=0) (top:(B.coeff e).eval 0=0)
- (qu:∀i,(Q i).eval 0≠0):
- lowScope60 g B e P Q a p 0+1≤lowBase60 e:=by
- have cap (i:I):3*a i+0+0*p i≤capW a p 0 0 i:=by unfold capW capV;omega
- have pm (i:I):2*p i≤capW a p 0 0 i:=by unfold capW capV;omega
- have v:Inputs g B 4 e P Q a a (capW a p 0 0):=by
-  have same:demand a p 0 0=a:=by funext i;simp[demand]
-  simpa only [same,pow_zero,map_one,one_mul] using r.inputs cap
- have b:=v.tangentFar60 pm sh r.trial (V:=0) (c:=0) (fun i=>by simp) (by omega)
-   r.hdeg pr low top qu (etaFlex60 e) (zFlex60 e/Fintype.card I)
-   (by unfold etaFlex60;split<;>norm_num)
- have k:3*(etaFlex60 e)^2*(3/4)+6*(etaFlex60 e)*2≤lowBase60 e:=by
-  unfold etaFlex60 lowBase60;split_ifs<;>norm_num
- norm_num[lowScope60] at b ⊢
- linarith only[b,k]
-end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end

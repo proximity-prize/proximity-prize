@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
+set_option linter.all false
 
 
 set_option Elab.async false

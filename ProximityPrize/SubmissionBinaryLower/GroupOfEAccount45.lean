@@ -13,6 +13,7 @@ import ProximityPrize.SubmissionBinaryLower.PE49Aux128MidR1
 import ProximityPrize.SubmissionBinaryLower.PE49Aux256ThreeR0
 import ProximityPrize.SubmissionBinaryLower.BlockPE50Flat512TwoR0
 import ProximityPrize.SubmissionBinaryLower.PE49Flat256OneR0
+set_option linter.all false
 
 
 

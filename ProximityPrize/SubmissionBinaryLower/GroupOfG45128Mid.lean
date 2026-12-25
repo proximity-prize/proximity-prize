@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.AlphaApply39
 import ProximityPrize.SubmissionBinaryLower.JMass48
 import ProximityPrize.SubmissionBinaryLower.GroupOfG45512Two
+set_option linter.all false
 
 
 

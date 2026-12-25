@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
 import ProximityPrize.SubmissionBinaryLower.BetaTape60
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -254,9 +255,9 @@ structure Bounds (W A R H Y₀ S U C B:ℤ):Prop where
  alt:A+4*R≤W-4∨3*A+8*R+S-8*U≤3*W-8
 def low (small:Bool):Rate:=
  ⟨6872758,3373011,3992945,872902,if small then 69876 else 139752,124143,if small then 293490 else 586980⟩
-def tall:Rate:=⟨7132034,3528588,3865898,818063,150354,72489,910372⟩
+def tall:Rate:=⟨7132035,3528589,3865897,818064,150352,72489,910372⟩
 def eight62:Rate:=⟨6907481,3392191,3594175,871237,146630,120513,734600⟩
-def cross:Rate:=⟨8629452,4314024,4291900,526312,0,0,0⟩
+def cross:Rate:=⟨9137948,4568440,4503680,432288,0,0,0⟩
 def Total (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
  ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
   ∀ (p:Mix) (r:Rate),Check p r h l→

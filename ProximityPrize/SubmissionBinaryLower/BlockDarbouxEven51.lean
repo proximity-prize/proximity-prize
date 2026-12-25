@@ -13,6 +13,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import Mathlib.Algebra.Polynomial.HasseDeriv
+set_option linter.all false
 
 
 

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62Coord
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxRecDepth 9200

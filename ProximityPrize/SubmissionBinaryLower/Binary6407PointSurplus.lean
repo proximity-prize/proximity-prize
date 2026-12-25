@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfGridRouting6407
+set_option linter.all false
 set_option Elab.async false
 section
 set_option maxHeartbeats 2400000

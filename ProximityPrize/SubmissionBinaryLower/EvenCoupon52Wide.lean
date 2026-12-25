@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.EvenPay128Lower48
 import ProximityPrize.SubmissionBinaryLower.PayD53
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 5700000

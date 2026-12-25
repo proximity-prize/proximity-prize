@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfJPNative45
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

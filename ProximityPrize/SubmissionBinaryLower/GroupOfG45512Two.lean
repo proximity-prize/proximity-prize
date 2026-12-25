@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.AlphaApply43
 import ProximityPrize.SubmissionBinaryLower.GroupOfJINative45
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
+set_option linter.all false
 
 
 set_option Elab.async false

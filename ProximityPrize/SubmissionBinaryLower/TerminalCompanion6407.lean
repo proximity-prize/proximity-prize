@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Algebra.CharP.Two
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407TerminalCompanion

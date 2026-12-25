@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.NativeEven53
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

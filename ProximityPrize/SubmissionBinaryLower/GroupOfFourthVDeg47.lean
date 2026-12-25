@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthVAB47
+set_option linter.all false
 set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -218,7 +219,8 @@ theorem costW {c:ℕ} (cc:∀ i j,(a.M i j).natDegree ≤ c)
   omega
 end
 section
-theorem sqA (sm:ht a.p≤130163) (i:Bool) :
+theorem sqA (sm:ht a.p≤134937)
+  (joint:a.e.natDegree+5*ht a.p+5237777≤3*f.H.natDegree) (i:Bool) :
   ∃n:K[X],a.g*a.χ*b.A i=n^2:=by
  apply (derivative_eq_zero_iff_sq _).mp
  have dv:f.H^2∣(a.g*a.χ*b.A i).derivative:=by
@@ -237,7 +239,7 @@ theorem sqA (sm:ht a.p≤130163) (i:Bool) :
  have:=a.dg
  have:=a.pe
  have:=at_le b.A i
- have:=b.costA a.cd
+ have:=b.costA a.cf
  have:=l.ld
  have:=f.hd
  lia
@@ -921,7 +923,7 @@ private theorem mult4 (x y z w:K[X]) :
   (x*y*z*w).natDegree≤ x.natDegree+y.natDegree+z.natDegree+w.natDegree :=
  natDegree_mul_le.trans (Nat.add_le_add_right
   (natDegree_mul_le.trans (Nat.add_le_add_right natDegree_mul_le _)) _)
-theorem low_cross (j:Bool) (fence:a.e.natDegree+ht a.p+1754099≤f.H.natDegree) :
+theorem low_cross (j:Bool) (fence:a.e.natDegree+ht a.p+1749325≤f.H.natDegree) :
   (b.T^2*det (V47.sq a.p) (col a.M j)+a.e*a.p j*b.s^2*l.L^2+
    f.H*a.g*det (V47.sq a.p) a.d*(b.n j)^2).natDegree <
    3*f.H.natDegree+ht a.p:=by
@@ -933,7 +935,7 @@ theorem low_cross (j:Bool) (fence:a.e.natDegree+ht a.p+1754099≤f.H.natDegree) 
  have ld:=l.ld
  have pj:=at_le a.p j
  apply three_lt
- ·have c:ht (col a.M j)≤4537353:=le_ht (fun i => a.cd i j)
+ ·have c:ht (col a.M j)≤4542127:=le_ht (fun i => a.cd i j)
   have u:=det_deg (V47.sq a.p) (col a.M j)
   rw[ht_sq] at u
   apply natDegree_mul_le.trans_lt
@@ -948,9 +950,10 @@ theorem low_cross (j:Bool) (fence:a.e.natDegree+ht a.p+1754099≤f.H.natDegree) 
   apply (mult4 _ _ _ _).trans_lt
   rw[natDegree_pow]
   omega
-theorem low_A (i j:Bool) (fg:a.g.natDegree+ht a.d+2097152≤354518+f.H.natDegree) (fence:a.e.natDegree+ht a.p+1754099≤f.H.natDegree) :
+theorem low_A (i j:Bool) (fg:3*(a.g.natDegree+ht a.d)+3145727≤2*f.H.natDegree) (fence:a.e.natDegree+ht a.p+1749325≤f.H.natDegree) :
   (b.A i j).natDegree<3*f.H.natDegree+3*ht a.p:=by
  have h:=f.hd
+ have hu:=f.hu
  have e:=a.pe
  have g:=a.dg
  have td:=b.td
@@ -973,11 +976,11 @@ theorem low_A (i j:Bool) (fg:a.g.natDegree+ht a.d+2097152≤354518+f.H.natDegree
   rw[natDegree_pow,natDegree_pow]
   omega
 include b in
-theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (fg:a.g.natDegree+ht a.d+2097152≤354518+f.H.natDegree):False:=by
- have fence:a.e.natDegree+ht a.p+1754099≤f.H.natDegree:=by
+theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (fg:3*(a.g.natDegree+ht a.d)+3145727≤2*f.H.natDegree):False:=by
+ have fence:a.e.natDegree+ht a.p+1749325≤f.H.natDegree:=by
   have:=a.t.card
   have ge (z:K) (hz:z∈a.t.I₀):
-    a.e.natDegree+(atx a.p (zc47 q z)).natDegree+1754099≤f.H.natDegree:=by
+    a.e.natDegree+(atx a.p (zc47 q z)).natDegree+1749325≤f.H.natDegree:=by
    obtain ⟨m,ha,_⟩:=a.factored z hz
    have an:=f.an z (a.t.sub hz)
    have d:=f.support z (a.t.sub hz)
@@ -988,7 +991,7 @@ theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (fg:a.g.natDegree+ht 
   have sl:4≤a.t.I₀.card:=by omega
   obtain ⟨z,hz⟩:=Finset.card_pos.mp (by omega:0<a.t.I₀.card)
   have:=ge z hz
-  have le:ht a.p≤f.H.natDegree-1754099-a.e.natDegree:=by
+  have le:ht a.p≤f.H.natDegree-1749325-a.e.natDegree:=by
    apply linearDeg _ hq sl
    intro y hy
    have:=ge y hy

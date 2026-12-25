@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BlockFourthTNodeReady50
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertFiber51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertPrice51
+set_option linter.all false
 
 
 

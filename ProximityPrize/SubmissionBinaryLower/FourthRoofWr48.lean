@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofLinear48
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
 open Polynomial

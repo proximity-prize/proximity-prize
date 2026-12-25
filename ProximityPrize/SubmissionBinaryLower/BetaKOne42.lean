@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PDCPole48
+set_option linter.all false
 
 set_option Elab.async false
 section
@@ -160,7 +161,9 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
     (ord x (extend jK data.rootK)) (-ord x (extend jK (planeValue S)+J liftY)) ∧
    (((data.d.map jK).rootMultiplicity x)=0 → ord x (extend jK data.R)<0 →
     BetaExteriorPoleBound (((D.gj 2).map jK).rootMultiplicity x) (((D.gj 1).map jK).rootMultiplicity x)
-     (ord x (extend jK data.R)) ((data.source.map jK).rootMultiplicity x)):=by
+     (ord x (extend jK data.R)) ((data.source.map jK).rootMultiplicity x)) ∧
+   20*(-ord x (extend jK data.R))≤7*(((D.gj 2).map jK).rootMultiplicity x:ℤ)
+     +16*((data.d.map jK).rootMultiplicity x:ℤ)+20:=by
  let A:=(D.gj 2).map jK
  let B:=(D.gj 1).map jK
  let C0:=(D.gj 0).map jK
@@ -342,8 +345,10 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
   (Int.natCast_nonneg _) ⟨Int.natCast_nonneg _,by exact_mod_cast yBound⟩
   (fun pos => by exact_mod_cast yu (by exact_mod_cast pos))
   kShape qShape qV rV cForm thirdOrd pContact rContact aReg bReg
- have poles (td:d.rootMultiplicity x=0) (pole:ord x rho<0) :
-   BetaExteriorPoleBound (A.rootMultiplicity x) (B.rootMultiplicity x) (ord x rho) (src.rootMultiplicity x):=by
+ have poles (pole:ord x rho<0) :
+   3*(-ord x rho)≤(A.rootMultiplicity x:ℤ) ∨
+   20*(-ord x rho)+3*(B.rootMultiplicity x:ℤ)-3*(src.rootMultiplicity x:ℤ)≤
+      7*(A.rootMultiplicity x:ℤ)+16*(d.rootMultiplicity x:ℤ):=by
   let lam:=J (C (jK (Ndom.coeff 1)))
   have lamNe:lam≠0:=jn _ (C_ne_zero.mpr lamN)
   have lamOrd:ord x lam=0:=by unfold lam; rw[ord_algebraMap,rootMultiplicity_C,Nat.cast_zero]
@@ -351,7 +356,7 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
    unfold M lam
    rw[rationalDerivative_algebraMap,derivative_map,locator_structure.1,Polynomial.map_C]
   have pwr:=actual.middle_wronskian_contact
-  have swr:5*(-ord x V)≤ ord x (J A)+ord x (J B)-(src.rootMultiplicity x:ℤ):=by
+  have swr:5*(-ord x V)≤ ord x (J A)+ord x (J B)-(src.rootMultiplicity x:ℤ)+8*(d.rootMultiplicity x:ℤ):=by
    rw[ord_algebraMap,ord_algebraMap]
    omega
   have parity:(ord x (J A)+ord x (J B)-(src.rootMultiplicity x:ℤ))%2=0:=by
@@ -364,10 +369,20 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
   have ordB:0≤ ord x (J B):=by rw[ord_algebraMap]; exact Int.natCast_nonneg _
   have ordh:0≤ ord x (J h):=by rw[ord_algebraMap]; exact Int.natCast_nonneg _
   have row:=beta_exterior_off_numerator_pole_strong x (J A) (J B) (J h) V (J M) (J d) (J e) rho lam
-   (src.rootMultiplicity x) (jn _ an) (jn _ bn') vn (jn _ mn) (jn _ dn) rn lamNe mord lamOrd Md ordB ordh
+   (src.rootMultiplicity x) (d.rootMultiplicity x) (jn _ an) (jn _ bn') vn (jn _ mn) (jn _ dn) rn lamNe mord lamOrd Md ordB ordh
    pole expanded swr parity ⟨Int.natCast_nonneg _,by exact_mod_cast yBound⟩
   simpa only [BetaExteriorPoleBound,ord_algebraMap] using row
- exact ⟨liftY,flat,actual,poles⟩
+ refine ⟨liftY,flat,actual,?_,?_⟩
+ · intro td h
+   have b:=poles h
+   change d.rootMultiplicity x=0 at td
+   simpa only[td,Nat.cast_zero,mul_zero,add_zero,BetaExteriorPoleBound] using b
+ change 20*(-ord x rho)≤7*(A.rootMultiplicity x:ℤ)+16*(d.rootMultiplicity x:ℤ)+20
+ by_cases h:ord x rho<0
+ · have g:=poles h
+   have y: (src.rootMultiplicity x:ℤ)≤1:=by exact_mod_cast yBound
+   clear * - g y;omega
+ clear * - h;omega
 theorem native_beta_exterior_orders_and_poles {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
   (data:NativeFlatBetaData S p q r) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -381,7 +396,7 @@ theorem native_beta_exterior_orders_and_poles {D:KerD45Data} {S:KerD45Syzygy D} 
    (((data.d.map jK).rootMultiplicity x)=0 → ord x (extend jK data.R)<0 →
     BetaExteriorPoleClass (((D.gj 2).map jK).rootMultiplicity x) (((D.gj 1).map jK).rootMultiplicity x)
      (ord x (extend jK data.R)) ((data.source.map jK).rootMultiplicity x)):=by
- obtain ⟨liftY,flat,row,poles⟩:=native_beta_exterior_orders_and_pole_bounds data bn qn p2 q2 r2 x outside
+ obtain ⟨liftY,flat,row,poles,_⟩:=native_beta_exterior_orders_and_pole_bounds data bn qn p2 q2 r2 x outside
  exact ⟨liftY,flat,row,fun t p => (poles t p).to_class row.middle_nonnegative p row.source_order⟩
 end Native
 end

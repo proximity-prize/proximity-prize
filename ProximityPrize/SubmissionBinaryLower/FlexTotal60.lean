@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FlexRebate60
 import ProximityPrize.SubmissionBinaryLower.FlexMount60
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -116,8 +117,8 @@ theorem pole64
   have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
    (Nat.cast_nonneg _) te ke fee
   have e:(if t.tier.e=13 then 1/2 else 16)*(c:ℝ)+19*tord (μ T) (some x)+
-    (if t.tier.e=13 then 507/25 else 348/25)*rootMultiplicity x G-
-    (if t.tier.e=13 then 39 else 55)*ordK(x,T)≤3*(ordK(x,T):ℝ)+unit60 t.tier.e*ordK(x,m.q):=by
+    (if t.tier.e=13 then 2376/100 else 303/25)*rootMultiplicity x G-
+    (if t.tier.e=13 then 2649/50 else 45)*ordK(x,T)≤3*(ordK(x,T):ℝ)+unit60 t.tier.e*ordK(x,m.q):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
    rw[ux,mul_zero,zero_add] at ch
    have hc:3*(c:ℝ)≤3*ordK(x,T)+ordK(x,m.q):=by exact_mod_cast ch
@@ -136,7 +137,7 @@ theorem finiteShare60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1):
   t.excess60 (some x)≤(if x∈lowSet D then lowBase60 t.tier.e else 0)+
-   ((if t.tier.e=13 then 21 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 39 else 55)*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
+   ((if t.tier.e=13 then 25 else 30)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*ordK(x,r)+unit60 t.tier.e*ordK(x,m.q)):=by
   by_cases h:(μ r).eval x=0
   ·have z:=t.rebate60 NL sd rt aux x h
    have nn:0≤(if x∈lowSet D then lowBase60 t.tier.e else 0):=by
@@ -161,7 +162,7 @@ theorem finiteJoined60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   let S:=t.W.filter (fun x=>¬token D (some x)=1)
   ∃C₁:ℕ,(∑x∈S,t.excess60 (some x))≤lowBase60 t.tier.e*D.n1+
-   (if t.tier.e=13 then 21 else 30)*U.natDegree+3*T.natDegree-(if t.tier.e=13 then 39 else 55)*r.natDegree+unit60 t.tier.e*(C₁:ℝ) ∧
+   (if t.tier.e=13 then 25 else 30)*U.natDegree+3*T.natDegree-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*r.natDegree+unit60 t.tier.e*(C₁:ℝ) ∧
    earmark D T r U+C₁+
    (∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2))
    ≤f.E.natDegree+2*f.C0.natDegree:=by
@@ -185,11 +186,11 @@ theorem finiteJoined60
   exact (Nat.add_le_add_left (m.pool S₁ no) _).trans m.deg.le
 theorem mergeJoined60 (u b t i a h j f n e c g v q l:ℕ)
   (x y:ℝ) (k:ℕ)
-  (fee:x≤lowBase60 k*n+(if k=13 then 21 else 30)*u+3*t-(if k=13 then 39 else 55)*b+unit60 k*(q:ℝ))
+  (fee:x≤lowBase60 k*n+(if k=13 then 25 else 30)*u+3*t-(if k=13 then 2649/50 else if k=14 then 1558/25 else 40)*b+unit60 k*(q:ℝ))
   (fin:12*b+3*u+18*t+5*g+5*j+q+l≤e+2*c)
-  (sky:y≤(if k=13 then 30 else 30)*(v:ℝ))
+  (sky:y≤(if k=13 then 30 else 28)*(v:ℝ))
   (upper:(e:ℤ)+2*c+18*i+2*h+3*((v-5*i:ℕ):ℤ)≤7*(a:ℤ)-2097166+8*((f:ℤ)+n)):
-  y+x+unit60 k*(l:ℝ)≤(if k=13 then 21 else 30)*(u:ℝ)+15*unit60 k*i+3*t-(if k=13 then 39 else 55)*b+
+  y+x+unit60 k*(l:ℝ)≤(if k=13 then 25 else 30)*(u:ℝ)+15*unit60 k*i+3*t-(if k=13 then 2649/50 else if k=14 then 1558/25 else 40)*b+
   unit60 k*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j)+lowBase60 k*n:=by
   have r:3*(v:ℤ)+q+l≤15*i+
     (7*(a:ℤ)-2097166+8*((f:ℤ)+n)-(12*b+3*(u:ℤ)+18*t+18*i+2*h+5*g)-5*j):=by omega
@@ -207,7 +208,7 @@ theorem unmarkedJoined60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   (∑x∈(places t.W).filter (fun x=>¬token D x=1),t.excess60 x)+
    unit60 t.tier.e*((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
-   ≤(if t.tier.e=13 then 21 else 30)*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+3*T.natDegree-(if t.tier.e=13 then 39 else 55)*r.natDegree+
+   ≤(if t.tier.e=13 then 25 else 30)*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+3*T.natDegree-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*r.natDegree+
    unit60 t.tier.e*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+lowBase60 t.tier.e*D.n1:=by
@@ -229,7 +230,7 @@ theorem pricedJoined60
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0):
   (∑x∈places t.W,t.excess60 x)
-   ≤(if t.tier.e=13 then 21 else 30)*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+3*T.natDegree-(if t.tier.e=13 then 39 else 55)*r.natDegree+
+   ≤(if t.tier.e=13 then 25 else 30)*(U.natDegree:ℝ)+15*unit60 t.tier.e*ix+3*T.natDegree-(if t.tier.e=13 then 2649/50 else if t.tier.e=14 then 1558/25 else 40)*r.natDegree+
    unit60 t.tier.e*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+

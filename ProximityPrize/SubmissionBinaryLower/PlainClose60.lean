@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PlainField60
+set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -43,12 +44,12 @@ theorem blocked60 {loss:ℕ} (sloss:loss≤gapLoss63 D) (δ:ℤ) (pos:0≤δ) (g
  (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
- (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1281))
- (strong:∀y∈U,1477780≤(fitsProjective47 D (P y) (1*1) 1 \
+ (fits:∀y∈U,1479061≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1441))
+ (strong:∀y∈U,1477620≤(fitsProjective47 D (P y) (1*1) 1 \
   (Finset.univ.filter fun i=>D.k i=0)).card+loss+Tloss47 D 1)
  (many:59000000000≤U.card)
  (input:AbInput47 s) (le:ℓ≤D.n0) (half:2*ℓ≤D.n0+2) (quarter:4*ℓ≤D.n0+300)
- (bad:4300000000000+1600000000*δ≤340784128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+ (bad:4300000000000+1600000000*δ≤342080128000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)):False:=by
  obtain ⟨ok,pr,gate⟩:=price60 ct input le half quarter sloss δ pos gl bad
  obtain ⟨t,fc,_⟩:=input
@@ -68,10 +69,10 @@ theorem priceAB60 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
  (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
  (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
  (C₀:Finset I) (low:∀i∈C₀,D.k i=0) (le:ℓ≤C₀.card) (subHalf:2*ℓ≤C₀.card) (sm:C₀.card≤D.n0) (half:2*ℓ≤D.n0+2) (quarter:4*ℓ≤D.n0+300)
- (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C₀).card+(ℓ+1281))
- (signal:∀y∈U,1477780≤(fitsProjective47 D (P y) 1 1 \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D)
+ (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C₀).card+(ℓ+1441))
+ (signal:∀y∈U,1477620≤(fitsProjective47 D (P y) 1 1 \ (Finset.univ.filter fun i=>D.k i=0)).card+gapLoss63 D)
  (many:59000000000≤U.card):
- 340784128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
+ 342080128000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
     1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)<4300000000000+1600000000*((D.n0:ℤ)-C₀.card):=by
  have n:=D.hWF_lo
  have nc:(cost D:ℤ)=(D.W_F:ℤ)-5242874:=by unfold cost;rw[show wY=1048575 from rfl] at n ⊢;omega
@@ -88,7 +89,7 @@ theorem priceAB60 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
   clear * - k subHalf sm
   omega
  have improve (y:K) (hy:y∈U):
-   1477780≤(fitsProjective47 D (P y) 1 1 \ Z₀).card+loss:=by
+   1477620≤(fitsProjective47 D (P y) 1 1 \ Z₀).card+loss:=by
   let A:=fitsProjective47 D (P y) 1 1
   have cover:A \ C₀⊆(A \ Z₀)∪(Z₀ \ C₀):=by
    intro i hi
@@ -98,9 +99,9 @@ theorem priceAB60 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
    exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨ia,iz⟩)
   have bound:=(Finset.card_le_card cover).trans (Finset.card_union_le _ _)
   rw[diff] at bound
-  have h:1479061≤(A \ C₀).card+(ℓ+1281):=fits y hy
-  have k:1477780≤(A \ Z₀).card+gapLoss63 D:=signal y hy
-  change 1477780≤(A \ Z₀).card+loss
+  have h:1479061≤(A \ C₀).card+(ℓ+1441):=fits y hy
+  have k:1477620≤(A \ Z₀).card+gapLoss63 D:=signal y hy
+  change 1477620≤(A \ Z₀).card+loss
   unfold loss
   clear * - bound h k
   omega
