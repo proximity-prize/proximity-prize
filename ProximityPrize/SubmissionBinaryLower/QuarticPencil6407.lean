@@ -3,12 +3,9 @@ import Mathlib.RingTheory.EuclideanDomain
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.Algebra.Polynomial.HasseDeriv
 import Mathlib.FieldTheory.Separable
+
 set_option linter.all false
 
-
-
-
-set_option Elab.async false
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407ShearOrdinate

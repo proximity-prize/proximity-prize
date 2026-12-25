@@ -1,6 +1,11 @@
+import ProximityPrize.SubmissionBinaryLower.PointProof68T2
+import ProximityPrize.SubmissionBinaryLower.PointProof68T3
+import ProximityPrize.SubmissionBinaryLower.PointProof68T4
+import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6410CertsT3Part0
 import ProximityPrize.SubmissionBinaryLower.Binary6410CertsT3Part3
+
 set_option linter.all false
-set_option Elab.async false
+
 namespace ProximityPrize.SubmissionBinaryLower.B6410QuadraticCase
 open B6401Params
 open B6407IntSmallCerts

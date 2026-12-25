@@ -1,11 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthProjectiveGrid47
-import ProximityPrize.SubmissionBinaryLower.DarbouxM4Lift51
-import ProximityPrize.SubmissionBinaryLower.BlockFourthTJetInput50
+import ProximityPrize.SubmissionBinaryLower.FourthNatSites48
+
 set_option linter.all false
 
-
-
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback

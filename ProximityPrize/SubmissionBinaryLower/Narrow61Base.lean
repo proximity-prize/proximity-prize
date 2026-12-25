@@ -1,13 +1,12 @@
-import ProximityPrize.SubmissionBinaryLower.JClose53
-set_option linter.all false
+import ProximityPrize.SubmissionBinaryLower.NarrowStart67
 
-set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial B6444Field B6407SeedResidue
+open Polynomial B6444Field
 open scoped BigOperators Classical
 noncomputable section
 
@@ -632,25 +631,93 @@ private theorem solve5 (η : BF64 →+* F) (x0 x1 x2 x3 x4 : F)
 private def rs5 : Fin 5 → ℕ
   | 0 => 224 | 1 => 208 | 2 => 176 | 3 => 200 | 4 => 168
 
+private theorem narrow_bins68 :
+    ∀ i : Fin 9, 2 ^ i.val = 256 ∨ 2 ^ i.val = 128 ∨ 2 ^ i.val = 64 ∨ (1 ≤ 2 ^ i.val ∧ 2 ^ i.val ≤ 32) := by decide
+
+private theorem narrow_shape68 :
+    ∀ i : Fin 9, 2 ^ i.val = 256 ∨ (1 ≤ 2 ^ i.val ∧ 2 ^ i.val ≤ 4) ∨ (8 ≤ 2 ^ i.val ∧ 2 ^ i.val ≤ 128 ∧ 8 ∣ 2 ^ i.val) := by decide
+
+private theorem narrow_windows68 :
+    ∀ r : Fin 5, 168 ≤ rs5 r ∧ rs5 r ≤ 224 ∧ (rs5 r ≤ 176 ∨ 200 ≤ rs5 r) ∧ 8 ∣ rs5 r := by decide
+
+/-- A pair can reach the enlarged range only at 192, which lies in the gap. -/
+private theorem narrow_gap68 (i j : Fin 9) (ri : Fin 5) :
+    let n := (2 ^ i.val + 2 ^ j.val) % 256
+    n + 6 < rs5 ri ∨ rs5 ri + 5 < n := by
+  have hi := narrow_bins68 i
+  have hj := narrow_bins68 j
+  obtain ⟨lo, up, cut, _⟩ := narrow_windows68 ri
+  dsimp only
+  omega
+
+/-- Every summand in a triple hitting the window is a multiple of eight. -/
+private theorem narrow_term68 (i j k : Fin 9) (ri : Fin 5)
+    (lo : rs5 ri ≤ (2 ^ i.val + 2 ^ j.val + 2 ^ k.val) % 256)
+    (up : (2 ^ i.val + 2 ^ j.val + 2 ^ k.val) % 256 ≤ rs5 ri + 5) :
+    8 ≤ 2 ^ i.val ∧ 2 ^ i.val ≤ 128 ∧ 8 ∣ 2 ^ i.val := by
+  have gap := narrow_gap68 j k ri
+  dsimp only at gap
+  have low := (narrow_windows68 ri).1
+  rcases narrow_shape68 i with e|e|e
+  · omega
+  · omega
+  · exact e
+
+private theorem narrow_powers68 (i : Fin 8) (j : Fin 9) (k : Fin 8) (ri : Fin 5) :
+    let n : ℕ := 2 ^ i.val + 2 ^ j.val + 2 ^ k.val
+    rs5 ri ≤ n % 256 → n % 256 ≤ rs5 ri + 5 → n = rs5 ri := by
+  dsimp only
+  intro lo up
+  let a : Fin 9 := ⟨i.val, by omega⟩
+  let b : Fin 9 := ⟨k.val, by omega⟩
+  have h1 := narrow_term68 a j b ri lo up
+  have h2 := narrow_term68 j a b ri (by dsimp [a,b]; omega) (by dsimp [a,b]; omega)
+  have h3 := narrow_term68 b j a ri (by dsimp [a,b]; omega) (by dsimp [a,b]; omega)
+  dsimp [a,b] at h1 h2 h3
+  have hw := narrow_windows68 ri
+  omega
+
+private theorem narrow_clean68 (ri : Fin 5) (s : Fin 6)
+    (i : Fin 8) (j : Fin 9) (k : Fin 8) (d : ℕ) (hd : d ≤ s.val)
+    (he : (2 ^ i.val + 2 ^ j.val + 2 ^ k.val + d) % 256 = rs5 ri + s.val) :
+    2 ^ i.val + 2 ^ j.val + 2 ^ k.val = rs5 ri ∧ d = s.val := by
+ have hn := narrow_powers68 i j k ri
+ dsimp only at hn
+ have h := hn (by omega) (by omega)
+ exact ⟨h, by omega⟩
+
 private theorem check_miss_one :
     ∀ ri : Fin 5, ∀ s : Fin 6, ∀ i : Fin 9, ∀ d : Fin 9,
-      (2 ^ i.val + d.val) % 256 ≠ rs5 ri + s.val := by decide
+      (2 ^ i.val + d.val) % 256 ≠ rs5 ri + s.val := by
+  intro ri s i d he
+  have hcap := narrow_bins68 i
+  have hlow := (narrow_windows68 ri).1
+  omega
 
 private theorem check_miss_two :
     ∀ ri : Fin 5, ∀ s : Fin 6, ∀ i : Fin 9, ∀ j : Fin 9, ∀ d : Fin 7,
-      (2 ^ i.val + 2 ^ j.val + d.val) % 256 ≠ rs5 ri + s.val := by decide
+      (2 ^ i.val + 2 ^ j.val + d.val) % 256 ≠ rs5 ri + s.val := by
+  intro ri s i j d he
+  have h := narrow_gap68 i j ri
+  have hlow := (narrow_windows68 ri).1
+  dsimp only at h
+  omega
 
 private theorem check_clean_three_even :
     ∀ ri : Fin 5, ∀ s : Fin 6, ∀ i : Fin 8, ∀ j : Fin 9, ∀ k : Fin 8, ∀ d : Fin 5,
       d.val ≤ 2 * (s.val / 2) →
       (2 ^ i.val + 2 ^ j.val + 2 ^ k.val + d.val) % 256 = rs5 ri + s.val →
-      2 ^ i.val + 2 ^ j.val + 2 ^ k.val = rs5 ri ∧ d.val = s.val := by decide
+      2 ^ i.val + 2 ^ j.val + 2 ^ k.val = rs5 ri ∧ d.val = s.val := by
+  intro ri s i j k d hd he
+  exact narrow_clean68 ri s i j k d.val (by omega) he
 
 private theorem check_clean_three_h3 :
     ∀ ri : Fin 5, ∀ s : Fin 6, ∀ i : Fin 8, ∀ j : Fin 6, ∀ k : Fin 7, ∀ d : Fin 6,
       d.val ≤ s.val →
       (2 ^ i.val + 2 ^ j.val + 2 ^ k.val + d.val) % 256 = rs5 ri + s.val →
-      2 ^ i.val + 2 ^ j.val + 2 ^ k.val = rs5 ri ∧ d.val = s.val := by decide
+      2 ^ i.val + 2 ^ j.val + 2 ^ k.val = rs5 ri ∧ d.val = s.val := by
+  intro ri s i j k d hd he
+  exact narrow_clean68 ri s i ⟨j.val, by omega⟩ ⟨k.val, by omega⟩ d.val hd he
 
 -- A2 = A1 = 0 subcase certificates: [h4, y2, y, l, h2, h] at [128, 64, 32, 16, 8]
 private def row6 (k : ℕ) : List BF64 :=
@@ -775,7 +842,12 @@ private theorem check_clean_one6 :
     ∀ ri : Fin 5, ∀ d : Fin 3, ∀ i : Fin 9, ∀ j : Fin 5,
       j.val ≤ 2 * d.val →
       (2 ^ i.val + j.val) % 256 = rs6 ri + 2 * d.val →
-      2 ^ i.val = rs6 ri ∧ j.val = 2 * d.val := by decide
+      2 ^ i.val = rs6 ri ∧ j.val = 2 * d.val := by
+  have dense : ∀ r : Fin 5, 8 ≤ rs6 r ∧ 8 ∣ rs6 r := by decide
+  intro ri d i j hj he
+  obtain ⟨low, div⟩ := dense ri
+  have hi := narrow_shape68 i
+  omega
 
 -- Main algebraic obstruction 1: a2 ≠ 0 ∨ a1 ≠ 0
 theorem general_obstruction (η : BF64 →+* F)
@@ -1423,40 +1495,6 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
   · exact c0_1
   · exact c0_2
   · exact coeff_eq_zero_of_natDegree_lt (by omega)
-
-theorem ly_coeff192_ne_zero (η : BF64 →+* F) :
-    (linear η low6 * linear η base61).coeff 192 ≠ 0 := by
-  have sl : LinSup 0 7 (linear η low6) := linSup_linear η low6 7 (by decide)
-  have sy : LinSup 0 7 (linear η base61) := linSup_linear η base61 7 (by decide)
-  rw [coeff_mul]
-  have hsum : (∑ x ∈ Finset.antidiagonal 192, (linear η low6).coeff x.1 * (linear η base61).coeff x.2) =
-      (linear η low6).coeff 128 * (linear η base61).coeff 64 +
-      (linear η low6).coeff 64 * (linear η base61).coeff 128 := by
-    have hmem : ∀ x ∈ Finset.antidiagonal 192,
-        x ≠ (128, 64) → x ≠ (64, 128) → (linear η low6).coeff x.1 * (linear η base61).coeff x.2 = 0 := by
-      rintro ⟨a, b⟩ hab h1 h2
-      have hsum' : a + b = 192 := Finset.mem_antidiagonal.mp hab
-      by_contra hnz
-      obtain ⟨k1, _, hk1, rfl⟩ := sl a (left_ne_zero_of_mul hnz)
-      obtain ⟨k2, _, hk2, rfl⟩ := sy b (right_ne_zero_of_mul hnz)
-      have h1' : ¬ (2 ^ k1 = 128 ∧ 2 ^ k2 = 64) := fun h => h1 (Prod.ext h.1 h.2)
-      have h2' : ¬ (2 ^ k1 = 64 ∧ 2 ^ k2 = 128) := fun h => h2 (Prod.ext h.1 h.2)
-      interval_cases k1 <;> interval_cases k2 <;> omega
-    rw [← Finset.sum_subset (s₁ := {(128, 64), (64, 128)}) (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> simp)]
-    · rw [Finset.sum_pair (by decide)]
-    · intro x hx hnot
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hnot
-      exact hmem x hx hnot.1 hnot.2
-  rw [hsum]
-  have hl7 : (linear η low6).coeff 128 = η (cAt low6 0 7) := by simpa using linPow_coeff η low6 0 7
-  have hl6 : (linear η low6).coeff 64 = η (cAt low6 0 6) := by simpa using linPow_coeff η low6 0 6
-  have hy7 : (linear η base61).coeff 128 = η (cAt base61 0 7) := by simpa using linPow_coeff η base61 0 7
-  have hy6 : (linear η base61).coeff 64 = η (cAt base61 0 6) := by simpa using linPow_coeff η base61 0 6
-  rw [hl7, hl6, hy7, hy6, ← map_mul, ← map_mul, ← map_add]
-  have hcomm : cAt low6 0 7 * cAt base61 0 6 + cAt low6 0 6 * cAt base61 0 7 =
-      cAt base61 0 7 * cAt low6 0 6 + cAt base61 0 6 * cAt low6 0 7 := by ring
-  rw [hcomm]
-  exact (map_ne_zero η).mpr cert_det2_nz
 
 end BitHelpers
 end Narrow61

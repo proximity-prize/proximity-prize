@@ -1,6 +1,7 @@
 import Mathlib.Tactic
+
 set_option linter.all false
-set_option Elab.async false
+
 set_option maxRecDepth 6500
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option maxHeartbeats 8000000 in

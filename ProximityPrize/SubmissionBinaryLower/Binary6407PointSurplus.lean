@@ -1,6 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfGridRouting6407
+import ProximityPrize.SubmissionBinaryLower.QuotRows67
+
 set_option linter.all false
-set_option Elab.async false
+
 section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536

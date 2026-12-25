@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
+
 set_option linter.all false
-set_option Elab.async false
+
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
@@ -91,7 +92,7 @@ theorem shifted_mixture_three41 {D:KerD45Data} (S:KerD45Syzygy D)
   let P:=ext (planeMap (p+q*C (D.y i)))
   let Q:=ext (planeMap q)
   let R:=ext (planeMap (r+q*(C (D.y i))^2))
-  (R=0∨2≤ ord x R) ∧
+  (R=0∨4≤ ord x R) ∧
   (V≠0 → ord x V≤0 → (P=0∨7≤2*ord x P+ord x V) ∧
    (5≤2*ord x Q+ord x V)∧(R=0∨9≤2*ord x R+ord x V)):=by
  let x₀:=BinaryIRSProfile.domain i
@@ -102,12 +103,12 @@ theorem shifted_mixture_three41 {D:KerD45Data} (S:KerD45Syzygy D)
  let R:=planeMap (r+q*y^2)
  have localOrd (u:E) (un:u≠0):ord x (ext u)=ord x₀ u:=by
   rw[ix,ord_extend jK x₀ u un]
- have regular:ext R=0∨2≤ ord x (ext R):=by
+ have regular:ext R=0∨4≤ ord x (ext R):=by
   rw[ix]
-  apply extended_order_at_least x₀ R 2
-  have gr:=native_high_shifted_r_order_two i hi bn p q r p2 q2 r2
+  apply extended_order_at_least x₀ R 4
+  have gr:=native_high_shifted_r_order_four_three i cap bn p q r p2 q2 r2
   exact gr.imp (by intro z; change planeMap (r+q*y^2)=0; rw[z,map_zero])
-   (by intro h; change (2:ℤ)≤ ord x₀ (planeMap (r+q*y^2)); rw[ord_algebraMap]; exact_mod_cast h)
+   (by intro h; change (4:ℤ)≤ ord x₀ (planeMap (r+q*y^2)); rw[ord_algebraMap]; exact_mod_cast h)
  refine ⟨regular,?_⟩
  intro vn _
  change ext V≠0 at vn
@@ -157,7 +158,7 @@ theorem native_general_differentiated_place_three41 {D:KerD45Data} (S:KerD45Syzy
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (Ds:nativeDifferentiatedProduct D q≠0) (i:I) (hk3:D.k i=3) (x:L) (ix:x=jK (BinaryIRSProfile.domain i)) :
-  2≤ ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)):=by
+  4≤ ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let v:=ext (planeValue S)
@@ -256,8 +257,14 @@ theorem native_general_differentiated_place_three41 {D:KerD45Data} (S:KerD45Syzy
   rw[fd,ord_pow x On] at hd
   change 2≤2*ord x O at hd
   omega
- have q1:1≤ ord x Q:=by
-  have fa:2≤ ord x (lam*f):=by rw[ord_mul x ln fn,l0]; omega
+ have a1:1≤ ord x a:=by
+  dsimp only[a]
+  rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+  have h:=(le_rootMultiplicity_iff D.g2_ne_zero).mpr (D.pow_dvd_g2_of_k i)
+  omega
+ have q1:2≤ ord x Q:=by
+  have f3:3≤ord x f:=by rw[fDegreeOrder,mo]; omega
+  have fa:3≤ ord x (lam*f):=by rw[ord_mul x ln fn,l0]; omega
   have fb:3≤ ord x (M*O^2):=by
    rw[ord_mul x Mn' (pow_ne_zero _ On),ord_pow x On,mo]
    omega
@@ -297,7 +304,7 @@ theorem native_general_differentiated_place_three41 {D:KerD45Data} (S:KerD45Syzy
   exact usq
  obtain ⟨rg,three⟩:=shifted_mixture_three41 S p q r qn bn p2 q2 r2 i hi hk3 x ix
  exact general_pole_high_three x an bn' qn' Mn' gn ln kn Un g0 l0 ds lp kp kd up
-  fEq qr mo a0 b1 q1 o1 rg three
+  fEq qr mo a1 b1 q1 o1 rg three
 theorem native_general_differentiated_place {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)

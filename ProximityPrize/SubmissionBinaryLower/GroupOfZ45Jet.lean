@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetRank9144
+import ProximityPrize.SubmissionBinaryLower.NarrowStart67
 import ProximityPrize.SubmissionBinaryLower.Z43Native
+
 set_option linter.all false
 
-set_option Elab.async false
 section
 section
 set_option maxHeartbeats 1500000
@@ -13,7 +13,9 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 section
 def low5:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369]
+theorem degreeCheck67low5 : low5.length ≤ 6+1 ∧ atIndex low5 6 ≠ 0 := by decide +kernel
 def high5:List BF64:=[elt 14420655465752952238,elt 4710471732561905925,elt 10831700162888645672,elt 12520946048692256141,elt 6499741950313146293,elt 3163616784797158899,elt 8108592117424070881,elt 16764069514853605424,elt 15602645750351760181,elt 10193398186043413672,elt 11578650651619446560,elt 11082109901165224450,elt 644677884509234062,elt 4824954489184847634,1]
+theorem degreeCheck67high5 : high5.length ≤ 14+1 ∧ atIndex high5 14 ≠ 0 := by decide +kernel
 private theorem row_eq5:row21=plus low5 (shift 7 high5):=by decide +kernel
 theorem split5:Ndom=linear emb low5+(linear emb high5)^(2^7):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
@@ -21,8 +23,6 @@ theorem split5:Ndom=linear emb low5+(linear emb high5)^(2^7):=by
  simpa only [linear,eval₂_C_X] using t.symm
 end
 section
-def low6:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987]
-def high6:List BF64:=[elt 90132330843689587,elt 10350846048616532803,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,1]
 private theorem row_eq6:row21=plus low6 (shift 8 high6):=by decide +kernel
 theorem split6:Ndom=linear emb low6+(linear emb high6)^(2^8):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])

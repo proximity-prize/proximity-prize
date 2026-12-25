@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPlaneOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
+
 set_option linter.all false
 
-set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant

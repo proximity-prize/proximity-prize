@@ -1,22 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7Residual
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import ProximityPrize.SubmissionBinaryLower.GroupOfScalarSecant6407
+
 set_option linter.all false
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.P64Interp
 theorem six_mul_sum_range (a b c d:ℤ) (N:ℕ):
   6 * ∑ j∈Finset.range N,(a-b*j)*(c-d*j) =

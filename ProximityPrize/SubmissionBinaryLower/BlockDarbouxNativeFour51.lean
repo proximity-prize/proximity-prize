@@ -1,11 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthAbFibre47
 import Mathlib.Algebra.Squarefree.Basic
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxSceneLoad51
+
 set_option linter.all false
 
-
-
-set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data

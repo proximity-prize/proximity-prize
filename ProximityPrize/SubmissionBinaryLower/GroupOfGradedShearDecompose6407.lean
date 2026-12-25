@@ -1,13 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaSecondInfinity6407
-import ProximityPrize.SubmissionBinaryLower.FourthResidual64
-import ProximityPrize.SubmissionBinaryLower.GroupOfGridRouting6407
+import ProximityPrize.SubmissionBinaryLower.QuotRows67
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOriginalResultantSum6407
+
 set_option linter.all false
 
-
-
-set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 open Polynomial B6401ContactKerD B6401QuotInterp B6407HomogeneousShear B6402MixedDegree
@@ -286,17 +282,17 @@ structure Geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  determinant:DeterminantGate f
  fourth:∀ {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az),
   (∀ i,d.D.k i≤3) → B6407NativePlace.ShortCross64 d.D → B6407NativePlace.FourthForm47 d.D
- plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<508141
- plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<508141
- middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤324977000+1053*count f.k 3
- short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤312578000+1197*count f.k 3
- short41b:1000*(f.WF-5242874)+1289*(2*count f.k 0+count f.k 1)≤311701000+1210*count f.k 3
- short63:1000*(f.WF-5242874)+1276*(2*count f.k 0+count f.k 1)≤312004000+1186*count f.k 3
- tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤315000000+1145*count f.k 3
+ plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<510261
+ plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<510261
+ middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤325960000+1053*count f.k 3
+ short39:1000*(f.WF-5242874)+1308*(2*count f.k 0+count f.k 1)≤313142000+1197*count f.k 3
+ short41b:1000*(f.WF-5242874)+1286*(2*count f.k 0+count f.k 1)≤312258000+1210*count f.k 3
+ short63:1000*(f.WF-5242874)+1274*(2*count f.k 0+count f.k 1)≤312583000+1186*count f.k 3
+ tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤315700000+1145*count f.k 3
  height:(f.WF-5242874)+(count f.k 0+count f.k 1)<524288
  ramification:5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
 def DerivativeGate {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop :=
- 3000*(f.WF-5242874)+4059*(count f.k 0+count f.k 1)<1017480000+2473*count f.k 3
+ 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<325960001+1053*count f.k 3
 end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
 namespace ProximityPrize.SubmissionBinaryLower.B6407LowTangent
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -1373,7 +1369,7 @@ theorem native_representative_beta_gates {u₀ u₁:I→ K} {q:ℕ} {f:Model u�
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:GeometricRepresentative native) (geometry:B6407SmallGateOrdinary.Geometry f) :
   (B6407NativePlace.ShortCross64 native.D → FourthForm47 native.D) ∧
-   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<508141:=by
+   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<510261:=by
  have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
  have hs:=B6407GateOrdinary.same_counts native cap
  constructor
@@ -1426,7 +1422,7 @@ theorem low_representative_pure_square_rows {u₀ u₁:I→ K} {seedPower:ℕ} {
 theorem native_pure_square_derivative_gate {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:GeometricRepresentative native) (gate:B6407SmallGateOrdinary.DerivativeGate f) :
-  3000*(native.D.W_F-5242874)+4059*(native.D.n0+native.D.n1)<1017480000+2473*native.D.n3:=by
+  1000*(native.D.W_F-5242874)+1360*(native.D.n0+native.D.n1)<325960001+1053*native.D.n3:=by
  obtain ⟨e0,e1,_,e3⟩:=B6407GateOrdinary.same_counts native (native.orders ▸ low.orderCap)
  rw[native.weight,e0,e1,e3]
  exact gate
@@ -1448,12 +1444,12 @@ private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  rw[z,natDegree_zero] at h
  omega)
 private theorem differentiated_degree_contradiction (t l a φ d k ε r b v:ℤ)
-  (strict:3000*t+4059*l<1017480000+2473*v) (finite:1048576+2*v+φ≤ b+d+4*l)
+  (strict:1000*t+1360*l<325960001+1053*v) (finite:1048576+4*v+φ≤ b+d+4*l)
   (acap:a≤ t) (φcap:φ≤ t) (dcap:d≤ t+φ) (kcap:k+ε+5≤2*t) (ε0:0≤ε)
   (degree:b≤φ+t-4∨b≤2*φ+2*ε-2)
   (polar:b≤k∨b≤2*a+4*r) (rd:2*r+d≤k-1)
-  (growth:524288+4*v≤r+k+3*l) (l0:0≤l)
-  (plane:t+2*l≤508140):False:=by
+  (growth:524288+4*v≤r+k+3*l) (l0:0≤l) (v0:0≤v)
+  (plane:t+2*l≤510260):False:=by
  rcases polar with p|p <;> rcases degree with e|e <;> linarith
 theorem native_shifted_degree_max {D:KerD45Data} (S:KerD45Syzygy D)
   (q r:K[X]) (qn:q≠0) (un:nativeShiftedQuotient S q r≠0)
@@ -1516,8 +1512,8 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
-  (gate:3000*((D.W_F:ℤ)-5242874)+4059*((D.n0+D.n1:ℕ):ℤ)<1017480000+2473*(D.n3:ℤ))
+  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<325960001+1053*(D.n3:ℤ))
   (Tn:T≠0) (ds:nativeDifferentiatedProduct D q≠0):False:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)
@@ -1534,7 +1530,7 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
  have kN:k≠0:=native_determinant_nonzero S p q r p2 q2 r2
  have uN:U≠0:=native_shifted_quotient_nonzero S p0 q r q2 r2
  have EN:E₀≠0:=mul_ne_zero (nz _ qn) uN
- have Efinite:1048576+2*(D.n3:ℤ)+φ≤ spatialDegree E₀+d+4*l :=
+ have Efinite:1048576+4*(D.n3:ℤ)+φ≤ spatialDegree E₀+d+4*l :=
   native_differentiated_pole_degree S p0 bn p q r qn p2 q2 r2 R T norm ds cap width
  have dcap:d≤ t+φ:=native_differentiated_degree_upper bn q q2 ds
  have A:=D.natDegree_gj_le 2
@@ -1582,7 +1578,7 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   exact le_max_iff.mp b
  exact differentiated_degree_contradiction t l a φ d (spatialDegree k) ε (spatialDegree R)
   (spatialDegree E₀) (D.n3:ℤ) gate Efinite acap phicap dcap kcap (le_max_left _ _) Emax polar rd growth
-  (by unfold l;positivity) (by unfold t l;clear * - width;unfold wY at width;omega)
+  (by unfold l;positivity) (by positivity) (by unfold t l;clear * - width;unfold wY at width;omega)
 end
 section
 open Polynomial

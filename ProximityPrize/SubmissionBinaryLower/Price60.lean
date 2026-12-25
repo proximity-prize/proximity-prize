@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.G48Move
 import ProximityPrize.SubmissionBinaryLower.Strong53
+
 set_option linter.all false
 
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 section
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
@@ -27,15 +27,15 @@ structure Base53 (x:ℕ→ℚ) (z ee db dt du ix sl back:ℚ):Prop where
  p17:x 8+(x 15-2*x 19)+4*(x 10+x 14-(524288+(x 18-x 19)/2))+2097176≤9*x 1
  odd:2*x 18+1≤x 15
  s:4*x 6-2*x 5-3*x 4≤x 10+x 14-(524288+(x 18-x 19)/2)
- short39:1000*x 1+1310*(2*x 4+x 5)≤312578000+1197*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤315000000+1145*x 6
+ short39:1000*x 1+1308*(2*x 4+x 5)≤313142000+1197*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤315700000+1145*x 6
  cor:524288+(x 18-x 19)/2+2*(x 15-2*x 19)≤x 10/2+(x 17+x 15-x 19)+x 14+2*x 6+2*(x 4+x 5)
- op3:(1000000*x 1+2436490*x 4+1218181*x 5-1087331*x 6-67688*z)/1000000<292375
- op2:(1000000*x 1+2490636*x 4+1245221*x 5-1108016*x 6-63613*z)/1000000<294594
- op1:(1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000<287448
+ op3:(1000000*x 1+2436490*x 4+1218181*x 5-1087331*x 6-67688*z)/1000000<292863
+ op2:(1000000*x 1+2490636*x 4+1245221*x 5-1108016*x 6-63613*z)/1000000<295072
+ op1:(1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000<287844
  bn:0≤back
  en:0≤ee
- tail:1000000*x 1+2416768*x 4+1208279*x 5-1107703*x 6-74453*z+33295*ee<289252000000
+ tail:1000000*x 1+2416768*x 4+1208279*x 5-1107703*x 6-74453*z+33295*ee<289811000000
  dn:0≤db
  tn:0≤dt
  un:0≤du
@@ -117,9 +117,80 @@ section
 structure Price60 (t n m v db dt du ix back:ℚ):Prop where
  span:15*(db+dt+ix)+10*(n+dt)+ix≤160000
  few:n≤15000
- unit:db=0→dt=0→du=0→ix=0→338428128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v≤0
+ unit:db=0→dt=0→du=0→ix=0→339076128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v≤0
  work:∀j l g:ℚ,0≤ j → j≤dt → j≤m → 0≤ l → l≤n → 0≤ g → g≤db→
-   -337628128000+1100000*t+20000*back+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1371651970649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0 ∧
-   -1730908029350144+3601720800*t-80038240*back+8753350682*n+34526071400*m+12915231162*v-7225152160*db-6883288640*dt-3521682560*du+8003824000*ix-10525441118*j≤0 ∧
-   -449717600000+900000*t-20000*back+1100000*n+3550250*m+8200000*v-2000000*db-1720000*dt-880000*du+2000000*ix-2580250*j≤0
+   -338276128000+1100000*t+20000*back+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   (1374243970649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0 ∨
+    1275180797476992-4080424400*t-87101680*back-2577184851*n-2789394400*m+4978354149*v-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0 ∨
+    1374243970649856-4398279200*t-80038240*back-5478925358*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0) ∧
+   -1726396029350144+3601720800*t-80038240*back+8753350682*n+34526071400*m+12915231162*v-7225152160*db-6883288640*dt-3521682560*du+8003824000*ix-10525441118*j≤0
+
+
+/-- All three estimates have their maximum at the same feasible pair.
+The slope along the sloping edge is positive for both loss coefficients. -/
+private theorem choose68 {n db c A B C : ℚ}
+ (pay : ∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+  c-8100000*l+12000000*g ≤ 0 →
+  A-12200000000*l+20840000000*g < 0 ∨
+  B-12200000000*l+20840000000*g < 0 ∨
+  C-7600000000*l+20840000000*g < 0) :
+ (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+  c-8100000*l+12000000*g ≤ 0 → A-12200000000*l+20840000000*g < 0) ∨
+ (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+  c-8100000*l+12000000*g ≤ 0 → B-12200000000*l+20840000000*g < 0) ∨
+ (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+  c-8100000*l+12000000*g ≤ 0 → C-7600000000*l+20840000000*g < 0) := by
+ by_cases h : 0 ≤ n ∧ 0 ≤ db ∧ c ≤ 8100000*n
+ ·obtain ⟨hn,hd,hc⟩ := h
+  let G := min db ((8100000*n-c)/12000000)
+  let L := max 0 ((c+12000000*G)/8100000)
+  have gd : G ≤ db := min_le_left _ _
+  have gc : G ≤ (8100000*n-c)/12000000 := min_le_right _ _
+  have gl : 0 ≤ G := le_min hd (by linarith only[hc])
+  have ln : 0 ≤ L := le_max_left _ _
+  have ll : (c+12000000*G)/8100000 ≤ L := le_max_right _ _
+  have lm : L ≤ n := max_le hn (by linarith only[gc])
+  have best (l g : ℚ) (hl : 0 ≤ l) (hm : l ≤ n) (hg : g ≤ db)
+    (f : c-8100000*l+12000000*g ≤ 0) :
+    g ≤ G ∧ 8100000*L+12000000*g ≤ 8100000*l+12000000*G := by
+   have gg : g ≤ G := le_min hg (by linarith only[f,hm])
+   refine ⟨gg,?_⟩
+   rcases le_total 0 ((c+12000000*G)/8100000) with h|h
+   ·rw [show L = _ from max_eq_right h]
+    linarith only[f]
+   rw [show L = _ from max_eq_left h]
+   linarith only[gg,hl]
+  rcases pay L G ln lm gl gd (by linarith only[ll]) with e|e|e
+  ·left
+   intro l g hl hm _ hg f
+   obtain ⟨a,b⟩ := best l g hl hm hg f
+   linarith only[e,a,b]
+  ·right;left
+   intro l g hl hm _ hg f
+   obtain ⟨a,b⟩ := best l g hl hm hg f
+   linarith only[e,a,b]
+  right;right
+  intro l g hl hm _ hg f
+  obtain ⟨a,b⟩ := best l g hl hm hg f
+  linarith only[e,a,b]
+ left
+ intro l g hl hm h0 hg f
+ exact False.elim (h ⟨hl.trans hm,h0.trans hg,by linarith only[f,hm,h0]⟩)
+
+theorem Price60.fixed68 {t n m v db dt du ix back : ℚ}
+ (p : Price60 t n m v db dt du ix back) (j : ℚ)
+ (jn : 0 ≤ j) (jt : j ≤ dt) (jo : j ≤ m) :
+ (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+   -338276128000+1100000*t+20000*back+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1374243970649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0) ∨
+ (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+   -338276128000+1100000*t+20000*back+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1275180797476992-4080424400*t-87101680*back-2577184851*n-2789394400*m+4978354149*v-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0) ∨
+ (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+   -338276128000+1100000*t+20000*back+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1374243970649856-4398279200*t-80038240*back-5478925358*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0) := by
+ apply choose68
+ intro l g ln lm gn gm f
+ exact (p.work j l g jn jt jo ln lm gn gm f).1
+end
+end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

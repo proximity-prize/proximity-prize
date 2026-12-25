@@ -2,11 +2,9 @@ import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 import ProximityPrize.SubmissionBinaryLower.ExteriorLocator6407
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxReflectBox51
 import Mathlib.Algebra.BigOperators.Option
+
 set_option linter.all false
 
-
-
-set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6402HardAuxiliary
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
