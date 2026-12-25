@@ -1,8 +1,50 @@
-import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
-import ProximityPrize.SubmissionBinaryLower.JClose53
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
+import ProximityPrize.SubmissionBinaryLower.WallMass12868
+import ProximityPrize.SubmissionBinaryLower.FarkasCheck
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fz0:FQC.R:=.lt (.sub (.mul 2 (.v 3)) (.sub (.v 4) (.v 5))) (.add (.sub (.mul 4 (.v 0)) (.mul 3 (.v 1))) (.v 2))
+private noncomputable def fz1:FQC.R:=.le (.add (.sub (.mul 4 (.v 0)) (.mul 3 (.v 1))) (.v 2)) (.v 6)
+private noncomputable def fz2:FQC.R:=.eq (.v 7) (.mul 2 (.v 3))
+private noncomputable def fz3:FQC.R:=.eq (.v 6) (.sub (.add (.v 7) (.v 5)) (.v 4))
+private noncomputable def fz4:FQC.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.v 0) (.v 1)) (.v 2)) (.v 3)) (.v 4)) (.v 5)) (.v 6)) (.v 17)) (.v 7)) (.v 8)) (.v 9)) (.v 10)) (.v 11)) (.v 12)) (.v 13)) (.v 14)) (.v 15)) (.k 0)
+private noncomputable def fz5:FQC.R:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.v 0) (.v 1)) (.v 2)) (.v 3)) (.v 4)) (.v 5)) (.v 6)) (.v 16)) (.v 7)) (.v 8)) (.v 9)) (.v 10)) (.v 11)) (.v 12)) (.v 13)) (.v 14)) (.v 15))
+private noncomputable def fz6:FQC.R:=.le (.v 16) (.v 17)
+private noncomputable def fz7:FQC.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.v 0) (.v 1)) (.v 2)) (.v 3)) (.v 4)) (.v 5)) (.v 6)) (.v 17)) (.v 7)) (.v 8)) (.v 9)) (.v 10)) (.v 11)) (.v 12)) (.v 13)) (.v 14)) (.v 15)) (.v 18)) (.k 0)
+private noncomputable def fz8:FQC.R:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.v 0) (.v 1)) (.v 2)) (.v 3)) (.v 4)) (.v 5)) (.v 6)) (.v 16)) (.v 7)) (.v 8)) (.v 9)) (.v 10)) (.v 11)) (.v 12)) (.v 13)) (.v 14)) (.v 15)) (.v 18))
+private noncomputable def fz9:FQC.R:=.lt (.mul 4 (.add (.sub (.add (.v 4) (.sub (.sub (.v 0) (.mul 2 (.v 5))) (.v 6))) (.add (.sub (.sub (.sub (.add (.mul 2 (.v 7)) (.v 8)) (.v 5)) (.v 6)) (.v 9)) (.v 10))) (.add (.sub (.add (.sub (.v 1) (.v 2)) (.v 5)) (.v 9)) (.v 10)))) (.v 3)
+private noncomputable def fz10:FQC.R:=.eq (.v 3) (.mul 4 (.add (.sub (.add (.v 4) (.v 0)) (.add (.mul 2 (.v 7)) (.v 8))) (.sub (.v 1) (.v 2))))
+private noncomputable def fz11:FQC.R:=.lt (.v 3) (.mul 4 (.add (.sub (.add (.v 4) (.sub (.sub (.v 0) (.mul 2 (.v 5))) (.v 6))) (.add (.sub (.sub (.sub (.add (.mul 2 (.v 7)) (.v 8)) (.v 5)) (.v 6)) (.v 9)) (.v 10))) (.add (.sub (.add (.sub (.v 1) (.v 2)) (.v 5)) (.v 9)) (.v 10))))
+private noncomputable def fz12:FQC.R:=.lt (.mul 4 (.add (.v 4) (.add (.sub (.v 0) (.v 1)) (.v 2)))) (.v 3)
+private noncomputable def fz13:FQC.R:=.eq (.v 3) (.mul 4 (.add (.sub (.add (.v 4) (.v 0)) (.v 1)) (.v 2)))
+private noncomputable def fz14:FQC.R:=.lt (.v 3) (.mul 4 (.add (.v 4) (.add (.sub (.v 0) (.v 1)) (.v 2))))
+private noncomputable def fz15:FQC.R:=.lt (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 2))) (.v 3)
+private noncomputable def fz16:FQC.R:=.eq (.v 4) (.k 0)
+private noncomputable def fz17:FQC.R:=.lt (.v 3) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def fz18:FQC.R:=.lt (.sub (.v 1) (.v 2)) (.v 0)
+private noncomputable def fz19:FQC.R:=.eq (.k 0) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def fz20:FQC.R:=.lt (.v 0) (.sub (.v 1) (.v 2))
+private noncomputable def fz21:FQC.R:=.lt (.v 3) (.sub (.mul 4 (.v 1)) (.mul 2 (.add (.v 0) (.v 2))))
+private noncomputable def fz22:FQC.R:=.le (.mul 2 (.v 4)) (.add (.v 0) (.v 2))
+private noncomputable def fz23:FQC.R:=.le (.k 0) (.v 5)
+private noncomputable def fz24:FQC.R:=.le (.mul 4 (.sub (.add (.v 1) (.v 5)) (.v 4))) (.v 3)
+@[reducible] private noncomputable def fzc0:List FQC.C:=[⟨[fz0,fz1,fz2,fz3],[1,1,1,1]⟩]
+private theorem fzk0:FQC.allOk 8 fzc0=true:=by decide +kernel
+@[reducible] private noncomputable def fzc1:List FQC.C:=[⟨[fz4,fz5,fz6],[1,1,1]⟩]
+private theorem fzk1:FQC.allOk 18 fzc1=true:=by decide +kernel
+@[reducible] private noncomputable def fzc2:List FQC.C:=[⟨[fz7,fz8,fz6],[1,1,1]⟩]
+private theorem fzk2:FQC.allOk 19 fzc2=true:=by decide +kernel
+@[reducible] private noncomputable def fzc3:List FQC.C:=[⟨[fz9,fz10],[1,1]⟩,⟨[fz11,fz10],[1,(-1)]⟩,⟨[fz9,fz10],[1,1]⟩,⟨[fz11,fz10],[1,(-1)]⟩]
+private theorem fzk3:FQC.allOk 11 fzc3=true:=by decide +kernel
+@[reducible] private noncomputable def fzc4:List FQC.C:=[⟨[fz12,fz13],[1,1]⟩,⟨[fz14,fz13],[1,(-1)]⟩,⟨[fz12,fz13],[1,1]⟩,⟨[fz14,fz13],[1,(-1)]⟩,⟨[fz15,fz13,fz16],[1,1,4]⟩,⟨[fz17,fz13,fz16],[1,(-1),(-4)]⟩,⟨[fz12,fz13],[1,1]⟩,⟨[fz14,fz13],[1,(-1)]⟩,⟨[fz15,fz13,fz16],[1,1,4]⟩,⟨[fz17,fz13,fz16],[1,(-1),(-4)]⟩]
+private theorem fzk4:FQC.allOk 5 fzc4=true:=by decide +kernel
+@[reducible] private noncomputable def fzc5:List FQC.C:=[⟨[fz18,fz19],[4,(-1)]⟩,⟨[fz20,fz19],[4,1]⟩,⟨[fz18,fz19],[4,(-1)]⟩,⟨[fz20,fz19],[4,1]⟩]
+private theorem fzk5:FQC.allOk 3 fzc5=true:=by decide +kernel
+@[reducible] private noncomputable def fzc6:List FQC.C:=[⟨[fz21,fz22,fz23,fz24],[1,2,4,1]⟩,⟨[fz21,fz22,fz23,fz24],[1,2,4,1]⟩]
+private theorem fzk6:FQC.allOk 6 fzc6=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
+
 set_option linter.all false
 
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 4600
@@ -102,7 +144,7 @@ private theorem free53 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b p:ℤ
   ·have :=(hv1 v).1;omega
   omega
  ·exact fun h=>⟨(hv1 h).2.1,(hv1 h).2.2.1,(hv1 h).2.2.2.1⟩
- ·linarith only[so,pr.det_eq,pr.S_eq]
+ ·exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f8 ProximityPrize.SubmissionBinaryLower.fzk0 0 ⟨ζ,so,pr.det_eq,pr.S_eq,trivial⟩
  ·intro eq v
   exact ⟨by simpa [eq] using oo v,(wall1_caseA_bounds pr eq).2.2.2.2.2 v⟩
  ·intro gp v
@@ -282,7 +324,7 @@ theorem Point39.Line53.lift {n:TerminalPointNumbers} {d:Line53}
   linarith only[pr,mul_le_mul_of_nonpos_left lo an.le]
  ·rename_i an
   rw[zero_mul,sub_zero]
-  linarith only[pr,mul_le_mul_of_nonneg_left le (le_of_not_gt an)]
+  exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f18 ProximityPrize.SubmissionBinaryLower.fzk1 0 ⟨ζ,pr,(mul_le_mul_of_nonneg_left le (le_of_not_gt an)),trivial⟩
 namespace Point39
 def TSpec62 : FifthJet.Trial → Spec
  | .psi => psiSpec
@@ -338,7 +380,7 @@ theorem Point39.Line53.liftMix62 {n:TerminalPointNumbers} {d:Line53}
   linarith only[pr,mul_le_mul_of_nonpos_left lo an.le]
  ·rename_i an
   rw[zero_mul,sub_zero]
-  linarith only[pr,mul_le_mul_of_nonneg_left le (le_of_not_gt an)]
+  exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f19 ProximityPrize.SubmissionBinaryLower.fzk2 0 ⟨ζ,pr,(mul_le_mul_of_nonneg_left le (le_of_not_gt an)),trivial⟩
 theorem TMove51.localMix62 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (mv:TMove51 db dt δ kind n) (pr:TerminalPointRows kind n)
   (bc0:0≤bc) (bci:bc≤kind.lowAllowance) (bcz:kind=.zero → bc=0)
@@ -379,7 +421,7 @@ theorem TMove51.localMix62 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Ter
   ring
  have bet:H*b=4*(n.secondDenominator+k-r+w):=by
   unfold k r w
-  linarith only[hb]
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f11 ProximityPrize.SubmissionBinaryLower.fzk3 0 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f11 ProximityPrize.SubmissionBinaryLower.fzk3 1 ⟨ζ,hb,trivial⟩)
  have hd:=fourD53 hzdiv bet
  have zn:=pr.second_denominator_nonneg
  obtain ⟨cn,hcases,_⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
@@ -394,15 +436,15 @@ theorem TMove51.localMix62 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Ter
   change Info _ (G/H) _ _ _ _ at aux
   rw[gz] at fr book aux ⊢
   rw[ite_eq_right (lt_irrefl _)]
-  exact valid.zero fr lev hd st (book.zero hH zn hzdiv (by linarith only[bet])
-   hL0 (hh0 gz) (fun _=>pole gz)) (zeroCost _ hH zn hzdiv (by linarith only[bet]) hL0 (hh0 gz) (pole gz) aux)
+  exact valid.zero fr lev hd st (book.zero hH zn hzdiv (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 0 ⟨ζ,bet,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 1 ⟨ζ,bet,trivial⟩))
+   hL0 (hh0 gz) (fun _=>pole gz)) (zeroCost _ hH zn hzdiv (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 2 ⟨ζ,bet,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 3 ⟨ζ,bet,trivial⟩)) hL0 (hh0 gz) (pole gz) aux)
  have hg:H≤G:=by clear * - ge hH;omega
  have gp:0<G:=by omega
  have gz:n.secondDenominator=0:=by
   rcases pr.coprime_second with t|t
   ·exact (gp.ne' t).elim
   exact t
- have ht:H*b=4*(k-r+w):=by linarith only[bet,gz]
+ have ht:H*b=4*(k-r+w):=by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 4 ⟨ζ,bet,gz,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 5 ⟨ζ,bet,gz,trivial⟩)
  have mg:1≤G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr (by rw[one_mul];exact hg)
  have ie: i+v≤e:=(pl.pos gp).1
  have cp:2*n.crossPolynomial≤r+i:=(pl.pos gp).2
@@ -421,7 +463,7 @@ theorem TMove51.localMix62 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Ter
   change n.leading+2*G-(G-n.firstDirection)-(2*n.terminalDenominator+n.finalSource)=a+2*G-w-r at eq1
   change 0<n.leading+2*G-(G-n.firstDirection)-(2*n.terminalDenominator+n.finalSource) → _ at nq
   obtain ⟨zero,ν,np,nm,ll,xx,xx4,extra,aux1⟩:=nq (eq1.symm ▸ near) ps
-  have kw:k=r-w:=by rw[zero,mul_zero] at ht;linarith only[ht]
+  have kw:k=r-w:=by rw[zero,mul_zero] at ht;exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f3 ProximityPrize.SubmissionBinaryLower.fzk5 0 ⟨ζ,ht,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f3 ProximityPrize.SubmissionBinaryLower.fzk5 1 ⟨ζ,ht,trivial⟩)
   obtain ⟨w3,v3⟩:=pl.near gp (lt_of_not_ge gc) kw
   have mx:4*(a+2*G-w-r)≤H*ν∨4*G-2*(r+i)≤H*ν:=by
    change 4*min (n.leading+2*G-(G-n.firstDirection)-(2*n.terminalDenominator+n.finalSource))
@@ -432,7 +474,7 @@ theorem TMove51.localMix62 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Ter
     exact .inl nm
    rw[hq.1] at nm
    right
-   linarith only[cp,pr.first_denominator_nonneg,nm]
+   exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f6 ProximityPrize.SubmissionBinaryLower.fzk6 0 ⟨ζ,cp,pr.first_denominator_nonneg,nm,trivial⟩
   have xl: -H≤H*h:=by nlinarith only[hH,hh4 (by rw[zero];exact dvd_zero 4)]
   obtain ⟨_,info⟩:=extra.info mg zero.ge np.le
   have hs:G=H∨2*H≤G:=by
@@ -497,7 +539,7 @@ theorem TMove51.local53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termin
   ring
  have bet:H*b=4*(n.secondDenominator+k-r+w):=by
   unfold k r w
-  linarith only[hb]
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f11 ProximityPrize.SubmissionBinaryLower.fzk3 2 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f11 ProximityPrize.SubmissionBinaryLower.fzk3 3 ⟨ζ,hb,trivial⟩)
  have hd:=fourD53 hzdiv bet
  have zn:=pr.second_denominator_nonneg
  obtain ⟨cn,hcases,_⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
@@ -511,7 +553,7 @@ theorem TMove51.local53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termin
   change m.book H G _ _ _ _ at book
   rw[gz] at fr book ⊢
   rw[ite_eq_right (lt_irrefl _)]
-  exact valid.zero fr lev hd st (book.zero hH zn hzdiv (by linarith only[bet])
+  exact valid.zero fr lev hd st (book.zero hH zn hzdiv (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 6 ⟨ζ,bet,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 7 ⟨ζ,bet,trivial⟩))
    hL0 (hh0 gz) (fun pm=>pole pm gz))
  have hg:H≤G:=by clear * - ge hH;omega
  have gp:0<G:=by omega
@@ -519,7 +561,7 @@ theorem TMove51.local53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termin
   rcases pr.coprime_second with t|t
   ·exact (gp.ne' t).elim
   exact t
- have ht:H*b=4*(k-r+w):=by linarith only[bet,gz]
+ have ht:H*b=4*(k-r+w):=by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 8 ⟨ζ,bet,gz,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f5 ProximityPrize.SubmissionBinaryLower.fzk4 9 ⟨ζ,bet,gz,trivial⟩)
  have mg:1≤G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr (by rw[one_mul];exact hg)
  have ie: i+v≤e:=(pl.pos gp).1
  have cp:2*n.crossPolynomial≤r+i:=(pl.pos gp).2
@@ -548,7 +590,7 @@ theorem TMove51.local53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termin
   change n.leading+2*G-(G-n.firstDirection)-(2*n.terminalDenominator+n.finalSource)=a+2*G-w-r at eq1
   change 0<n.leading+2*G-(G-n.firstDirection)-(2*n.terminalDenominator+n.finalSource) → _ at nq
   obtain ⟨zero,ν,np,nm,ll,xx,xx4,extra⟩:=nq (eq1.symm ▸ near) ps
-  have kw:k=r-w:=by rw[zero,mul_zero] at ht;linarith only[ht]
+  have kw:k=r-w:=by rw[zero,mul_zero] at ht;exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f3 ProximityPrize.SubmissionBinaryLower.fzk5 2 ⟨ζ,ht,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f3 ProximityPrize.SubmissionBinaryLower.fzk5 3 ⟨ζ,ht,trivial⟩)
   obtain ⟨w3,v3⟩:=pl.near gp (lt_of_not_ge gc) kw
   have mx:4*(a+2*G-w-r)≤H*ν∨4*G-2*(r+i)≤H*ν:=by
    change 4*min (n.leading+2*G-(G-n.firstDirection)-(2*n.terminalDenominator+n.finalSource))
@@ -559,7 +601,7 @@ theorem TMove51.local53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termin
     exact .inl nm
    rw[hq.1] at nm
    right
-   linarith only[cp,pr.first_denominator_nonneg,nm]
+   exact Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f6 ProximityPrize.SubmissionBinaryLower.fzk6 1 ⟨ζ,cp,pr.first_denominator_nonneg,nm,trivial⟩
   have xl: -H≤H*h:=by nlinarith only[hH,hh4 (by rw[zero];exact dvd_zero 4)]
   obtain ⟨_,info⟩:=extra.info mg zero.ge np.le
   have hs:G=H∨2*H≤G:=by
@@ -732,8 +774,8 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
   (y=2048∧j≤1∧z=0∧c≤0∧x≤0) ∨
   (4096≤y)
  layer16:P=16→y≤18560 ∨ 31000≤y ∨ 4*j≤3*y
- joint16:P=16→31000≤y ∨ 320*j≤2097152+133*y
- cubic67:P=32→y≤3200 ∨ 7040<y ∨ 896*j≤2097152+391*y
+ joint16:P=16→31000≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
+ medium68:P=32→y≤2432 ∨ 7040<y ∨ (2496≤y ∧ y≤7040 ∧ 4*j≤3*y)
 def Levels53 (P:ℤ):Prop:=P=32∨P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048
 
 theorem Band53.over256 {P:ℤ} {z y j c x:ℚ}
@@ -923,7 +965,7 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
  ·intro hp
   exact_mod_cast caps.joint16 (by omega)
  ·intro hp
-  exact_mod_cast caps.cubic67 (by omega)
+  exact_mod_cast caps.medium68 (by omega)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -935,7 +977,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree

@@ -1,10 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.BlockInfClear51
 import ProximityPrize.SubmissionBinaryLower.FourthRoofLift49
-import ProximityPrize.SubmissionBinaryLower.FourthMotionToll48
+
 set_option linter.all false
 
-
-set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Infinity51
@@ -508,7 +506,7 @@ def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):�
  gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*taper51 q H M dt β-tester51 q H e β
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31188426638301+120384272*n₃+3212444070*o+456493694*d <
+ 31248133288497+120384272*n₃+3212444070*o+456493694*d <
  100000000*t+138335700*n₀+129265986*n₁+511439926*L+218885834*M+148448064*dt+81673*B+
   (if β=0 then 176831448*e+12127459*dt+32366712*M else 159130331*e)
 theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.SquarePlaces6430
+
 set_option linter.all false
-set_option Elab.async false
+
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
 open B6407TerminalResultant B6407ExteriorNative B6402HardFactor

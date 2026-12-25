@@ -1,6 +1,23 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
+import ProximityPrize.SubmissionBinaryLower.FarkasCheck
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fz0:FQC.R:=.lt (.sub (.add (.v 0) (.v 1)) (.k 1)) (.k 0)
+private noncomputable def fz1:FQC.R:=.le (.k 0) (.v 0)
+private noncomputable def fz2:FQC.R:=.le (.k 1) (.v 1)
+private noncomputable def fz3:FQC.R:=.lt (.v 0) (.k 0)
+private noncomputable def fz4:FQC.R:=.le (.k 0) (.mul 2 (.v 0))
+private noncomputable def fz5:FQC.R:=.lt (.sub (.add (.v 0) (.v 1)) (.v 2)) (.neg (.v 2))
+private noncomputable def fz6:FQC.R:=.le (.k 0) (.v 1)
+@[reducible] private noncomputable def fzc0:List FQC.C:=[⟨[fz0,fz1,fz2],[1,1,1]⟩,⟨[fz0,fz1,fz2],[1,1,1]⟩]
+private theorem fzk0:FQC.allOk 2 fzc0=true:=by decide +kernel
+@[reducible] private noncomputable def fzc1:List FQC.C:=[⟨[fz3,fz4],[2,1]⟩,⟨[fz3,fz4],[2,1]⟩]
+private theorem fzk1:FQC.allOk 1 fzc1=true:=by decide +kernel
+@[reducible] private noncomputable def fzc2:List FQC.C:=[⟨[fz5,fz1,fz6],[1,1,1]⟩]
+private theorem fzk2:FQC.allOk 3 fzc2=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
+
 set_option linter.all false
-set_option Elab.async false
+
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
@@ -91,7 +108,7 @@ theorem shifted_mixture_three41 {D:KerD45Data} (S:KerD45Syzygy D)
   let P:=ext (planeMap (p+q*C (D.y i)))
   let Q:=ext (planeMap q)
   let R:=ext (planeMap (r+q*(C (D.y i))^2))
-  (R=0∨2≤ ord x R) ∧
+  (R=0∨4≤ ord x R) ∧
   (V≠0 → ord x V≤0 → (P=0∨7≤2*ord x P+ord x V) ∧
    (5≤2*ord x Q+ord x V)∧(R=0∨9≤2*ord x R+ord x V)):=by
  let x₀:=BinaryIRSProfile.domain i
@@ -102,12 +119,12 @@ theorem shifted_mixture_three41 {D:KerD45Data} (S:KerD45Syzygy D)
  let R:=planeMap (r+q*y^2)
  have localOrd (u:E) (un:u≠0):ord x (ext u)=ord x₀ u:=by
   rw[ix,ord_extend jK x₀ u un]
- have regular:ext R=0∨2≤ ord x (ext R):=by
+ have regular:ext R=0∨4≤ ord x (ext R):=by
   rw[ix]
-  apply extended_order_at_least x₀ R 2
-  have gr:=native_high_shifted_r_order_two i hi bn p q r p2 q2 r2
+  apply extended_order_at_least x₀ R 4
+  have gr:=native_high_shifted_r_order_four_three i cap bn p q r p2 q2 r2
   exact gr.imp (by intro z; change planeMap (r+q*y^2)=0; rw[z,map_zero])
-   (by intro h; change (2:ℤ)≤ ord x₀ (planeMap (r+q*y^2)); rw[ord_algebraMap]; exact_mod_cast h)
+   (by intro h; change (4:ℤ)≤ ord x₀ (planeMap (r+q*y^2)); rw[ord_algebraMap]; exact_mod_cast h)
  refine ⟨regular,?_⟩
  intro vn _
  change ext V≠0 at vn
@@ -157,7 +174,7 @@ theorem native_general_differentiated_place_three41 {D:KerD45Data} (S:KerD45Syzy
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (Ds:nativeDifferentiatedProduct D q≠0) (i:I) (hk3:D.k i=3) (x:L) (ix:x=jK (BinaryIRSProfile.domain i)) :
-  2≤ ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)):=by
+  4≤ ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let v:=ext (planeValue S)
@@ -256,8 +273,14 @@ theorem native_general_differentiated_place_three41 {D:KerD45Data} (S:KerD45Syzy
   rw[fd,ord_pow x On] at hd
   change 2≤2*ord x O at hd
   omega
- have q1:1≤ ord x Q:=by
-  have fa:2≤ ord x (lam*f):=by rw[ord_mul x ln fn,l0]; omega
+ have a1:1≤ ord x a:=by
+  dsimp only[a]
+  rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+  have h:=(le_rootMultiplicity_iff D.g2_ne_zero).mpr (D.pow_dvd_g2_of_k i)
+  omega
+ have q1:2≤ ord x Q:=by
+  have f3:3≤ord x f:=by rw[fDegreeOrder,mo]; omega
+  have fa:3≤ ord x (lam*f):=by rw[ord_mul x ln fn,l0]; omega
   have fb:3≤ ord x (M*O^2):=by
    rw[ord_mul x Mn' (pow_ne_zero _ On),ord_pow x On,mo]
    omega
@@ -274,11 +297,11 @@ theorem native_general_differentiated_place_three41 {D:KerD45Data} (S:KerD45Syzy
   have e:=(rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i hi)
   omega
  have O0:0≤ ord x O:=by
-  have raw:0≤ ord x f:=by rw[fDegreeOrder,mo]; linarith only[a0,b1]
+  have raw:0≤ ord x f:=by rw[fDegreeOrder,mo]; exact Int.not_lt.mp fun ζ=>FQC.f2 fzk0 0 ⟨ζ,a0,b1,trivial⟩
   have hd:=rational_derivative_lower_of_bound x fn fdn 0 raw
   rw[fd,ord_pow x On] at hd
   change 0≤2*ord x O at hd
-  linarith only[hd]
+  exact Int.not_lt.mp fun ζ=>FQC.f1 fzk1 0 ⟨ζ,hd,trivial⟩
  have Vdef:V=v+ext (planeMap yy):=by
   simp only[V,v,map_add]
  have Pdef:P₀=P+Q*ext (planeMap yy):=by
@@ -297,7 +320,7 @@ theorem native_general_differentiated_place_three41 {D:KerD45Data} (S:KerD45Syzy
   exact usq
  obtain ⟨rg,three⟩:=shifted_mixture_three41 S p q r qn bn p2 q2 r2 i hi hk3 x ix
  exact general_pole_high_three x an bn' qn' Mn' gn ln kn Un g0 l0 ds lp kp kd up
-  fEq qr mo a0 b1 q1 o1 rg three
+  fEq qr mo a1 b1 q1 o1 rg three
 theorem native_general_differentiated_place {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -402,7 +425,7 @@ theorem native_general_differentiated_place {D:KerD45Data} (S:KerD45Syzygy D)
   rw[allow]
   have lower : -e≤ ord x f:=by
    rw[fDegreeOrder,mo]
-   linarith only[a0,b0]
+   exact Int.not_lt.mp fun ζ=>FQC.f3 fzk2 0 ⟨ζ,a0,b0,trivial⟩
   exact general_pole_off_high (a:=a) (b:=b) (p:=P) (q:=Q) (r:=B) (v:=v) (M:=M)
    (f:=f) (O:=O) (g:=g) (R:=R₀) (k:=k) (U:=U)
    x an bn' qn' Mn' gn kn Un g0 ds lin ksq kd usq fEq fd e mo e01 a0 b0 p0' q0 bW
@@ -432,11 +455,11 @@ theorem native_general_differentiated_place {D:KerD45Data} (S:KerD45Syzygy D)
     have e:=(rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i hi)
     omega
    have O0:0≤ ord x O:=by
-    have raw:0≤ ord x f:=by rw[fDegreeOrder,mo]; linarith only[a0,b1]
+    have raw:0≤ ord x f:=by rw[fDegreeOrder,mo]; exact Int.not_lt.mp fun ζ=>FQC.f2 fzk0 1 ⟨ζ,a0,b1,trivial⟩
     have hd:=rational_derivative_lower_of_bound x fn fdn 0 raw
     rw[fd,ord_pow x On] at hd
     change 0≤2*ord x O at hd
-    linarith only[hd]
+    exact Int.not_lt.mp fun ζ=>FQC.f1 fzk1 1 ⟨ζ,hd,trivial⟩
    have Vdef:V=v+ext (planeMap yy):=by
     simp only[V,v,map_add]
    have Pdef:P₀=P+Q*ext (planeMap yy):=by

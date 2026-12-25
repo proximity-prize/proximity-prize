@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanion6407
+
 set_option linter.all false
 
-set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
@@ -493,12 +493,12 @@ theorem general_pole_high_three (x:F) {a b p q r V M f O g R k U lam:E}
   (line:q*V+p=M*a*(g*R)^2) (det:M^2*k=p^2+q*r)
   (der:rationalDerivative k=rationalDerivative (q*O)*R^2)
   (quot:M^2*U=r+q*V^2) (frep:f=a*b/M) (qf:q^2=lam*f+M*O^2)
-  (mO:ord x M=1) (a0:0≤ ord x a) (b1:1≤ ord x b)
-  (q0:1≤ ord x q) (O0:1≤ ord x O) (r2:r=0∨2≤ ord x r)
+  (mO:ord x M=1) (a0:1≤ ord x a) (b1:1≤ ord x b)
+  (q0:2≤ ord x q) (O0:1≤ ord x O) (r2:r=0∨4≤ ord x r)
   (pqr:V≠0 → ord x V≤0 →
    (p=0∨7≤2*ord x p+ord x V)∧(5≤2*ord x q+ord x V) ∧
    (r=0∨9≤2*ord x r+ord x V)) :
-  2≤ ord x (rationalDerivative (q*O)*U):=by
+  4≤ ord x (rationalDerivative (q*O)*U):=by
  let θ:=ord x q
  let d:=ord x (rationalDerivative (q*O))
  let h:=ord x U
@@ -508,19 +508,19 @@ theorem general_pole_high_three (x:F) {a b p q r V M f O g R k U lam:E}
  rw[ord_mul x qn On] at ordO
  change θ+ord x O-(θ+ord x O)%2≤ d at ordO
  rw[ord_mul x ds Un]
- change 2≤ d+h
+ change 4≤ d+h
  have n:r+q*V^2≠0:=quot ▸ mul_ne_zero (pow_ne_zero _ Mn) Un
- have close:(V=0∨1≤ ord x V) → 2≤ d+h:=by
+ have close:(V=0∨1≤ ord x V) → 4≤ d+h:=by
   intro e
-  have qV:q*V^2=0∨2≤ ord x (q*V^2):=by
+  have qV:q*V^2=0∨4≤ ord x (q*V^2):=by
    by_cases z:V=0
    ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
    rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z]
    exact Or.inr (by have h:=e.resolve_left z; omega)
   have o:=general_ord_add_lower x n r2 qV
   rw[min_self,←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at o
-  have qz:1≤θ:=q0
-  change 2≤2+h at o
+  have qz:2≤θ:=q0
+  change 4≤2+h at o
   omega
  by_cases z:V=0
  ·exact close (Or.inl z)
@@ -537,9 +537,9 @@ theorem general_pole_high_three (x:F) {a b p q r V M f O g R k U lam:E}
   exact Or.inr (by unfold θ; omega)
  have h0:=general_ord_add_lower x n r2 qv
  rw[←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at h0
- have hb:min 0 (θ-2*m-2)≤ h:=by
-  change min 2 (θ-2*m)≤2+h at h0
-  rcases le_total (2:ℤ) (θ-2*m) with p|p
+ have hb:min 2 (θ-2*m-2)≤ h:=by
+  change min 4 (θ-2*m)≤2+h at h0
+  rcases le_total (4:ℤ) (θ-2*m) with p|p
   ·rw[min_eq_left p] at h0
    rw[min_eq_left (by omega)]
    omega
@@ -570,7 +570,7 @@ theorem general_pole_high_three (x:F) {a b p q r V M f O g R k U lam:E}
   rw[der,ord_mul x ds (pow_ne_zero _ Rn),ord_pow x Rn] at u
   change (m+5)-(m+5)%2≤ d+2*ord x R at u
   omega
- by_cases small:θ≤ m+1
+ by_cases small:θ≤ m+2
  ·have dominates:p=0∨ord x q+ord x V< ord x p:=by
    rw[vo]
    change p=0∨θ+ -m< ord x p
@@ -579,6 +579,7 @@ theorem general_pole_high_three (x:F) {a b p q r V M f O g R k U lam:E}
   rw[vo,mO] at eq
   change θ + -m=1+ord x a+2*ord x R at eq
   have k1:=kd Rn
+  rw[min_eq_right (by omega)] at hb
   omega
  ·omega
 end

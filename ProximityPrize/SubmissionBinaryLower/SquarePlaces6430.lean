@@ -1,6 +1,37 @@
 import ProximityPrize.SubmissionBinaryLower.FlatLeading6430
+import ProximityPrize.SubmissionBinaryLower.FarkasCheck
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fz0:FQC.R:=.lt (.add (.add (.add (.mul 2 (.v 3)) (.mul 2 (.v 4))) (.mul 8 (.v 5))) (.v 6)) (.add (.add (.add (.k 2097152) (.mul 2 (.v 0))) (.mul 8 (.v 1))) (.v 2))
+private noncomputable def fz1:FQC.R:=.le (.add (.mul 8 (.v 1)) (.v 2)) (.add (.add (.add (.mul 2 (.v 4)) (.mul 2 (.v 7))) (.mul 8 (.v 8))) (.v 6))
+private noncomputable def fz2:FQC.R:=.le (.v 8) (.v 5)
+private noncomputable def fz3:FQC.R:=.eq (.sub (.add (.k 1048576) (.v 0)) (.v 3)) (.neg (.v 7))
+private noncomputable def fz4:FQC.R:=.lt (.add (.add (.add (.mul 2 (.v 2)) (.mul 2 (.v 3))) (.mul 8 (.v 4))) (.v 5)) (.add (.add (.add (.k 2097152) (.mul 2 (.v 0))) (.mul 8 (.v 1))) (.v 8))
+private noncomputable def fz5:FQC.R:=.le (.add (.mul 8 (.v 1)) (.v 8)) (.add (.add (.add (.mul 2 (.v 3)) (.mul 2 (.v 6))) (.mul 8 (.v 7))) (.v 5))
+private noncomputable def fz6:FQC.R:=.le (.v 7) (.v 4)
+private noncomputable def fz7:FQC.R:=.eq (.sub (.add (.k 1048576) (.v 0)) (.v 2)) (.neg (.v 6))
+private noncomputable def fz8:FQC.R:=.lt (.sub (.mul 2 (.v 0)) (.v 3)) (.add (.v 1) (.v 2))
+private noncomputable def fz9:FQC.R:=.eq (.v 4) (.k 0)
+private noncomputable def fz10:FQC.R:=.eq (.v 5) (.mul 2 (.v 6))
+private noncomputable def fz11:FQC.R:=.eq (.v 2) (.sub (.sub (.v 0) (.v 4)) (.v 5))
+private noncomputable def fz12:FQC.R:=.eq (.add (.v 3) (.v 1)) (.add (.v 7) (.mul 2 (.v 6)))
+private noncomputable def fz13:FQC.R:=.eq (.v 7) (.v 0)
+private noncomputable def fz14:FQC.R:=.lt (.add (.v 1) (.v 2)) (.sub (.mul 2 (.v 0)) (.v 3))
+private noncomputable def fz15:FQC.R:=.lt (.sub (.v 1) (.v 0)) (.neg (.v 0))
+private noncomputable def fz16:FQC.R:=.le (.k 0) (.v 1)
+private noncomputable def fz17:FQC.R:=.lt (.sub (.v 0) (.k 1)) (.neg (.k 0))
+private noncomputable def fz18:FQC.R:=.le (.k 1) (.v 0)
+@[reducible] private noncomputable def fzc0:List FQC.C:=[⟨[fz0,fz1,fz2,fz3],[1,1,8,2]⟩,⟨[fz4,fz5,fz6,fz7],[1,1,8,2]⟩]
+private theorem fzk0:FQC.allOk 9 fzc0=true:=by decide +kernel
+@[reducible] private noncomputable def fzc1:List FQC.C:=[⟨[fz8,fz9,fz10,fz11,fz12,fz13],[1,(-1),(-1),1,1,1]⟩,⟨[fz14,fz9,fz10,fz11,fz12,fz13],[1,1,1,(-1),(-1),(-1)]⟩]
+private theorem fzk1:FQC.allOk 8 fzc1=true:=by decide +kernel
+@[reducible] private noncomputable def fzc2:List FQC.C:=[⟨[fz15,fz16],[1,1]⟩]
+private theorem fzk2:FQC.allOk 2 fzc2=true:=by decide +kernel
+@[reducible] private noncomputable def fzc3:List FQC.C:=[⟨[fz17,fz18],[1,1]⟩]
+private theorem fzk3:FQC.allOk 1 fzc3=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
+
 set_option linter.all false
-set_option Elab.async false
+
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open B6407ExteriorNative
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
@@ -145,9 +176,8 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  294594*1000000≤1000000*t+2490636*n0+1245221*n1-1108016*v-63613*z ∨
-  291217*1000000≤1000000*t+2476003*n0+1237926*n1-1146104*v-72630*z ∨
-  287448*1000000≤1000000*t+2387812*n0+1193814*n1-1107063*v-79247*z:=by
+  282147*1000000≤1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z ∨
+  290157*1000000≤1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z:=by
  by_contra! hbad
  rcases le_max_iff.mp pole with h|h<;>rcases cmp with h'|h'<;>linarith
 theorem flat_objective6430 {D:KerD45Data}
@@ -159,8 +189,8 @@ theorem flat_objective6430 {D:KerD45Data}
   (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
-  (gateI:3000*((D.W_F:ℤ)-5242874)+4059*((D.n0+D.n1:ℕ):ℤ)<1017480000+2473*(D.n3:ℤ))
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<325960001+1053*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -317,24 +347,24 @@ theorem flat_objective6430 {D:KerD45Data}
  have combo:2097152+2*φ+8*(D.n3:ℤ)+z≤2*e+2*k+8*l+a:=by
   change (∑ x∈set,squarePolarAllowance D x)≤l at slots
   change (1048576+φ)-e= -spatialDegree u at loss
-  linarith only[summed,slots,loss]
+  exact Int.not_lt.mp fun ζ=>FQC.f9 fzk0 0 ⟨ζ,summed,slots,loss,trivial⟩
  have combo1:2097152+2*φ+8*(D.n3:ℤ)+D.n1≤2*e+2*k+8*l+a:=by
   change (∑ x∈set,squarePolarAllowance D x)≤l at slots
   change (1048576+φ)-e= -spatialDegree u at loss
-  linarith only[sum1,slots,loss]
+  exact Int.not_lt.mp fun ζ=>FQC.f9 fzk0 1 ⟨ζ,sum1,slots,loss,trivial⟩
  have pr:=flat_project t a k e φ ε z D.n3 l D.n0 D.n1 ρ (by simp[l])
   (by positivity) (by positivity) (by positivity) (by unfold z;positivity)
   aCap (le_max_left _ _) kcap phiCap Rlo' polar cmp combo combo1
  unfold CrossObjective6430
- rcases pr with p|p|p
- ·right;left;exact p
- ·iterate 7 right
+ rcases pr with p|p
+ ·iterate 6 right
   left
-  have ex:0≤(B6407H16Total.nativeExceptional D:ℤ):=by positivity
-  dsimp only[t,z] at p
-  linarith only[p,ex]
- iterate 10 right
- exact Or.inl p
+  exact le_trans p (le_add_of_nonneg_right (by positivity))
+ iterate 9 right
+ left
+ iterate 7 right
+ left
+ exact le_trans p (le_add_of_nonneg_right (by positivity))
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
@@ -539,7 +569,7 @@ private theorem square_local {a b Q M k u V:G} (x:L) (e m i c:ℤ)
   obtain ⟨vn,vo⟩:=deep mp
   have bv:ord x (b*V)=2*e-ord x a:=by
    rw[ord_mul x bn vn]
-   linarith only[ii,mm,vo,ab,me]
+   exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f8 fzk1 0 ⟨ζ,ii,mm,vo,ab,me,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f8 fzk1 1 ⟨ζ,ii,mm,vo,ab,me,trivial⟩)
   obtain ⟨nd,od⟩:=rational_derivative_odd_order x (mul_ne_zero bn vn)
    (by clear * - ao bv; omega)
   have cb:=bd.resolve_left nd
@@ -621,7 +651,7 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   have bd:=coefficient_derivative_regular s 1 x
   rw[credit,low]
   exact square_local (a:=a) (Q:=Q₀) (k:=k) (u:=u) (V:=v) x e m e 0
-   bN me site (Or.inl rfl) a0 (by linarith only[b0]) abOrd m0
+   bN me site (Or.inl rfl) a0 (by exact Int.not_lt.mp fun ζ=>FQC.f2 fzk2 0 ⟨ζ,b0,trivial⟩) abOrd m0
    (by simpa using mC) (by simpa using kC) uC
    (by simpa only [sub_self,zero_sub] using deep) (Or.inr (by rw[sub_self,mul_zero]; exact bd))
  by_cases loc:∃ j:I,x=jK (BinaryIRSProfile.domain j)
@@ -672,7 +702,7 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
     have d:(2:ℤ)≤↑(2*D.k j-2:ℕ):=by omega
     exact extended_order_at_least _ _ 2 (bd.imp_right (d.trans ·))
    exact square_local (a:=a) (Q:=Q₀) (k:=k) (u:=u) (V:=shiftedV y) x 1 m i₀ c₀
-    bN me (Or.inl low) cs a0 (by rw[low]; linarith only[b1]) abOrd m0 mC
+    bN me (Or.inl low) cs a0 (by rw[low]; exact Int.not_lt.mp fun ζ=>FQC.f1 fzk3 0 ⟨ζ,b1,trivial⟩) abOrd m0 mC
     (by simpa only [low,mul_zero,sub_zero] using kC)
     (by simpa only [low,mul_zero,add_zero] using uC)
     (by simpa only [low,sub_zero] using deep) bd'

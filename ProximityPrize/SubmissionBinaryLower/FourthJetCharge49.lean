@@ -1,8 +1,38 @@
-import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
+import ProximityPrize.SubmissionBinaryLower.WallPrice64
+import ProximityPrize.SubmissionBinaryLower.FarkasCheck
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fz0:FQC.R:=.lt (.sub (.mul 2 (.v 3)) (.sub (.v 4) (.v 5))) (.add (.sub (.mul 4 (.v 0)) (.mul 3 (.v 1))) (.v 2))
+private noncomputable def fz1:FQC.R:=.le (.add (.sub (.mul 4 (.v 0)) (.mul 3 (.v 1))) (.v 2)) (.v 6)
+private noncomputable def fz2:FQC.R:=.eq (.v 6) (.sub (.add (.v 7) (.v 5)) (.v 4))
+private noncomputable def fz3:FQC.R:=.eq (.v 7) (.mul 2 (.v 3))
+private noncomputable def fz4:FQC.R:=.lt (.mul 4 (.add (.sub (.v 1) (.v 2)) (.v 3))) (.v 4)
+private noncomputable def fz5:FQC.R:=.eq (.v 4) (.mul 4 (.add (.sub (.add (.v 0) (.v 1)) (.v 2)) (.v 3)))
+private noncomputable def fz6:FQC.R:=.eq (.v 0) (.k 0)
+private noncomputable def fz7:FQC.R:=.lt (.v 4) (.mul 4 (.add (.sub (.v 1) (.v 2)) (.v 3)))
+private noncomputable def fz8:FQC.R:=.lt (.sub (.v 1) (.v 2)) (.v 0)
+private noncomputable def fz9:FQC.R:=.eq (.mulr (.v 3) 0) (.mul 4 (.add (.sub (.add (.k 0) (.v 0)) (.v 1)) (.v 2)))
+private noncomputable def fz10:FQC.R:=.lt (.v 0) (.sub (.v 1) (.v 2))
+private noncomputable def fz11:FQC.R:=.lt (.mul 4 (.add (.v 0) (.add (.sub (.k 0) (.k 0)) (.k 0)))) (.v 4)
+private noncomputable def fz12:FQC.R:=.eq (.sub (.v 1) (.mul 2 (.v 5))) (.v 6)
+private noncomputable def fz13:FQC.R:=.eq (.sub (.v 2) (.v 5)) (.v 6)
+private noncomputable def fz14:FQC.R:=.eq (.add (.v 3) (.v 5)) (.k 0)
+private noncomputable def fz15:FQC.R:=.lt (.v 4) (.mul 4 (.add (.v 0) (.add (.sub (.k 0) (.k 0)) (.k 0))))
+private noncomputable def fz16:FQC.R:=.lt (.add (.add (.add (.sub (.add (.sub (.add (.add (.add (.add (.v 0) (.v 1)) (.v 2)) (.k 0)) (.v 3)) (.k 0)) (.k 0)) (.k 0)) (.k 0)) (.v 4)) (.v 5)) (.k 0)
+private noncomputable def fz17:FQC.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.add (.add (.add (.v 0) (.v 1)) (.v 2)) (.v 4)) (.v 3)) (.k 0)) (.k 0)) (.k 0)) (.k 0)) (.v 5))
+@[reducible] private noncomputable def fzc0:List FQC.C:=[⟨[fz0,fz1,fz2,fz3],[1,1,1,1]⟩]
+private theorem fzk0:FQC.allOk 8 fzc0=true:=by decide +kernel
+@[reducible] private noncomputable def fzc1:List FQC.C:=[⟨[fz4,fz5,fz6],[1,1,4]⟩,⟨[fz7,fz5,fz6],[1,(-1),(-4)]⟩,⟨[fz4,fz6,fz5],[1,4,1]⟩,⟨[fz7,fz6,fz5],[1,(-4),(-1)]⟩]
+private theorem fzk1:FQC.allOk 5 fzc1=true:=by decide +kernel
+@[reducible] private noncomputable def fzc2:List FQC.C:=[⟨[fz8,fz9],[4,(-1)]⟩,⟨[fz10,fz9],[4,1]⟩]
+private theorem fzk2:FQC.allOk 4 fzc2=true:=by decide +kernel
+@[reducible] private noncomputable def fzc3:List FQC.C:=[⟨[fz11,fz5,fz12,fz13,fz14],[1,1,4,(-4),4]⟩,⟨[fz15,fz5,fz12,fz13,fz14],[1,(-1),(-4),4,(-4)]⟩]
+private theorem fzk3:FQC.allOk 7 fzc3=true:=by decide +kernel
+@[reducible] private noncomputable def fzc4:List FQC.C:=[⟨[fz16,fz17],[1,1]⟩]
+private theorem fzk4:FQC.allOk 6 fzc4=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
+
 set_option linter.all false
 
-
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
@@ -121,7 +151,7 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    by unfold r e;clear * - hj;omega⟩
  have so':4*v-3*δ+bc≤2*K-w:=by
   unfold v δ K w
-  linarith only[so,pr.S_eq,pr.det_eq]
+  exact Int.not_lt.mp fun ζ=>FQC.f8 fzk0 0 ⟨ζ,so,pr.S_eq,pr.det_eq,trivial⟩
  rcases hGcase with h0|hg
  ·obtain ⟨_,_,src0,hw,hn,hv3⟩:=wall1_caseA_bounds pr h0
   rw[h0] at q fresh ⊢
@@ -154,14 +184,14 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   intro hw ca
   have py:=far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only[hb,zz]) hL0
   exact val.far q range bc0 bci so' he' ve44 hz h16 hgh (by clear * - hH hm;omega) hw ca py
-   (far45 hH (by linarith only[hb,zz]) mg fresh)
+   (far45 hH (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f5 fzk1 0 ⟨ζ,hb,zz,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f5 fzk1 1 ⟨ζ,hb,zz,trivial⟩)) mg fresh)
  by_cases hcG:n.secondNumerator≤n.crossPolynomial
  ·obtain ⟨_,h2g,hw⟩:=wall1_caseB_ge pr gp hcG
   exact add_nonneg (far hw (Or.inl h2g)) (mul_nonneg qp n0)
  obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (lt_of_not_ge hcG)
  by_cases hLf:0<n.leading+2*G-w-r
  ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,two⟩:=hnear gp hLf hLs
-  have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
+  have hkw:K=r-w:=by rw[hb0,zz] at hb;exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f4 fzk2 0 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f4 fzk2 1 ⟨ζ,hb,trivial⟩)
   have h3w:3*w≤2*r+3*δ-4*v:=by
    rcases hv with h|h
    ·by_cases hgt:2*w>r+2*δ
@@ -198,7 +228,7 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  ·exact add_nonneg (far hw (Or.inr (by clear * - hLf;omega))) (mul_nonneg qp n0)
  obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by clear * - hH hgh;omega) (lt_of_not_ge hw)
  rcases hcase with ⟨hwr,_,h2r,_,h5,_⟩|bad
- ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
+ ·have ht:H*b=4*(K-r+w):=by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f5 fzk1 2 ⟨ζ,zz,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f5 fzk1 3 ⟨ζ,zz,hb,trivial⟩)
   have hw':r<w:=lt_of_not_ge hw
   have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
   have tm:=costMainMult37 hH ht hL0 hh4
@@ -318,12 +348,12 @@ theorem Point39.move_full49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   ⟨hH,c0.ge,hL,hX,by decide,by decide,by decide,by decide,by decide,by decide,by decide,
    by decide,by decide,by decide⟩
  have zz:=zero45 (0-0+0) hH hzd hzdiv
-  (by linarith only[hb,dK,dr,dw]) hL0 h0 fresh
+  (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f7 fzk3 0 ⟨ζ,hb,dK,dr,dw,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f7 fzk3 1 ⟨ζ,hb,dK,dr,dw,trivial⟩)) hL0 h0 fresh
  have v:=val.zero (b:=0) q range (by decide) (by decide) (by decide)
   (by decide) hzd hsp (Int.emod_eq_zero_of_dvd h16) (by decide) (by decide)
   (by decide) (by decide) zz ρ n0 (by omega)
  simp only[Weight.score,Weight.localPrice,pzero,ite_self,mul_zero,zero_mul,zero_add,sub_self] at v ⊢
- linarith only[v]
+ exact Int.not_lt.mp fun ζ=>FQC.f6 fzk4 0 ⟨ζ,v,trivial⟩
 theorem MoveRaw47.charge49 {db:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (raw:MoveRaw47 db kind n) (pr:TerminalPointRows kind n):MoveCharge49 db n.leading kind n:=by
  intro j hj b Λ h c t bc V S P pzero Q qp val plus range bc0 bci bcz so hsp

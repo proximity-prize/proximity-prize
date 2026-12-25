@@ -1,6 +1,31 @@
-import ProximityPrize.SubmissionBinaryLower.JetInterface
+import Mathlib.Tactic
+
 set_option linter.all false
-set_option Elab.async false
+
+section UnitJetInterface
+namespace ProximityPrize.SubmissionBinaryLower.FifthJet
+inductive Branch where
+ | e
+ | d
+ | z
+def Local (k:Branch) (m b ν L V:ℤ):Prop:=
+ match k with
+ | .e=> -4≤V∧(2≤m → -2≤V)∧(m=0→b=0→0≤V) ∧
+   (m=0→1≤b→b≤2 → -2≤V) ∧
+   (m=1→(b%4=1→0≤V)∧(b%4=2 → -2≤V) ∧
+    (b%4=3 → -2≤V)∧(b=0→2≤ν → -2≤V)∧(b=0→4≤ν→4≤V))
+ | .d=> -2≤V∧(m=0→b=0→0≤V) ∧
+   (m=1→(b%4=0→2≤V)∧(b%4=1→0≤V)∧(b%4=3→4≤V))
+ | .z=> V=0∧(m=1→(0≤L→2≤L)∧(4≤L→6≤L))
+def Price (k:Branch) (Z Y:ℤ):ℤ:=
+ match k with
+ | .e=> 16*Z+2*Y
+ | .d=> 8*Z+Y
+ | .z=> 0
+end ProximityPrize.SubmissionBinaryLower.FifthJet
+end UnitJetInterface
+
+section UnitJetComplete
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option maxHeartbeats 1500000
 variable {F:Type*} [Field F] [CharP F 2]
@@ -1383,3 +1408,9 @@ namespace Native
 variable {d:Hasse (FractionRing F[X])}
 variable (N:Native (F:=F) d)
 include N
+end Native
+end
+end
+end
+end ProximityPrize.SubmissionBinaryLower.FifthJet
+end UnitJetComplete

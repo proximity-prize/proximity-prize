@@ -1,10 +1,9 @@
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic
+
 set_option linter.all false
 
-
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6402QuotientDimension
 open scoped BigOperators
 theorem exists_outside_multiples {K U E Z C:Type*} [Field K]

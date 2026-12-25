@@ -1,8 +1,22 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalResultantOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSourceOrders6407
+import ProximityPrize.SubmissionBinaryLower.FarkasCheck
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fz0:FQC.R:=.lt (.add (.v 1) (.sub (.v 2) (.v 3))) (.v 0)
+private noncomputable def fz1:FQC.R:=.eq (.v 0) (.sub (.add (.v 1) (.v 2)) (.v 3))
+private noncomputable def fz2:FQC.R:=.lt (.v 0) (.add (.v 1) (.sub (.v 2) (.v 3)))
+private noncomputable def fz3:FQC.R:=.lt (.add (.v 3) (.mul 4 (.sub (.v 0) (.v 1)))) (.v 2)
+private noncomputable def fz4:FQC.R:=.eq (.v 4) (.add (.add (.add (.v 5) (.mul 3 (.v 6))) (.v 3)) (.mul 4 (.sub (.v 0) (.v 1))))
+private noncomputable def fz5:FQC.R:=.eq (.v 4) (.add (.add (.v 5) (.mul 3 (.v 6))) (.v 2))
+private noncomputable def fz6:FQC.R:=.lt (.v 2) (.add (.v 3) (.mul 4 (.sub (.v 0) (.v 1))))
+@[reducible] private noncomputable def fzc0:List FQC.C:=[⟨[fz0,fz1],[1,1]⟩,⟨[fz2,fz1],[1,(-1)]⟩]
+private theorem fzk0:FQC.allOk 4 fzc0=true:=by decide +kernel
+@[reducible] private noncomputable def fzc1:List FQC.C:=[⟨[fz3,fz4,fz5],[1,1,(-1)]⟩,⟨[fz6,fz4,fz5],[1,(-1),1]⟩]
+private theorem fzk1:FQC.allOk 7 fzc1=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
+
 set_option linter.all false
 
-set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -249,7 +263,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
@@ -300,7 +314,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
  have sourceU:=(data.source_orders x)
  have phiC:n.firstCompanion=n.crossPolynomial+(n.firstDirection-n.secondNumerator):=by
   change n.firstCompanion=n.crossPolynomial+n.firstDirection-n.secondNumerator at fwEq'
-  linarith only[fwEq']
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f4 ProximityPrize.SubmissionBinaryLower.fzk0 0 ⟨ζ,fwEq',trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f4 ProximityPrize.SubmissionBinaryLower.fzk0 1 ⟨ζ,fwEq',trivial⟩)
  have rBound:=data.resultant_order p2 q2 r2 x
  have ordRes:ord x (ext (planeMap D.ResY))=11*kind.isNode+n.leading+n.finalSource+
    4*n.resultantDirection:=by
@@ -324,7 +338,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   rw[ord_mul x (mul_ne_zero an (pow_ne_zero 3 mn)) Wn,ord_mul x an (pow_ne_zero 3 mn),
    ord_pow x mn,me'] at wh
   change ord x H=n.leading+3*kind.isNode+ord x W at wh
-  linarith only[hSlope',wh]
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f7 ProximityPrize.SubmissionBinaryLower.fzk1 0 ⟨ζ,hSlope',wh,trivial⟩) (Int.not_lt.mp fun ζ=>ProximityPrize.SubmissionBinaryLower.FQC.f7 ProximityPrize.SubmissionBinaryLower.fzk1 1 ⟨ζ,hSlope',wh,trivial⟩)
  let piLimit:=max (n.leading+3*kind.lowAllowance)
   (max (4*n.effectivePole+4*kind.lowAllowance-kind.isNode)
    (2*n.effectivePole+n.leading+2*kind.lowAllowance-n.middle))

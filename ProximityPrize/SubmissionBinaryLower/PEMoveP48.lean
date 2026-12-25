@@ -1,8 +1,44 @@
-import ProximityPrize.SubmissionBinaryLower.PayD53
+import ProximityPrize.SubmissionBinaryLower.WallPrice64
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
+import ProximityPrize.SubmissionBinaryLower.FarkasCheck
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fz0:FQC.R:=.lt (.add (.add (.mul 2 (.v 1)) (.v 2)) (.v 3)) (.mul 2 (.v 0))
+private noncomputable def fz1:FQC.R:=.eq (.v 1) (.add (.v 4) (.v 0))
+private noncomputable def fz2:FQC.R:=.le (.neg (.v 3)) (.v 5)
+private noncomputable def fz3:FQC.R:=.eq (.v 5) (.add (.mul 2 (.v 4)) (.v 2))
+private noncomputable def fz4:FQC.R:=.lt (.add (.mul 2 (.v 4)) (.mul 2 (.v 5))) (.sub (.add (.mul 2 (.v 1)) (.v 2)) (.v 3))
+private noncomputable def fz5:FQC.R:=.le (.mul 2 (.v 0)) (.add (.v 2) (.v 3))
+private noncomputable def fz6:FQC.R:=.le (.sub (.add (.v 1) (.v 6)) (.v 0)) (.add (.sub (.v 4) (.v 2)) (.v 5))
+private noncomputable def fz7:FQC.R:=.le (.k 0) (.v 6)
+private noncomputable def fz8:FQC.R:=.lt (.mul 4 (.add (.v 4) (.add (.sub (.k 0) (.k 0)) (.k 0)))) (.v 3)
+private noncomputable def fz9:FQC.R:=.eq (.v 3) (.mul 4 (.add (.sub (.add (.v 4) (.v 1)) (.v 0)) (.v 2)))
+private noncomputable def fz10:FQC.R:=.eq (.sub (.v 1) (.mul 2 (.v 5))) (.v 6)
+private noncomputable def fz11:FQC.R:=.eq (.sub (.v 0) (.v 5)) (.v 6)
+private noncomputable def fz12:FQC.R:=.eq (.add (.v 2) (.v 5)) (.k 0)
+private noncomputable def fz13:FQC.R:=.lt (.v 3) (.mul 4 (.add (.v 4) (.add (.sub (.k 0) (.k 0)) (.k 0))))
+private noncomputable def fz14:FQC.R:=.lt (.mul 4 (.add (.sub (.add (.v 4) (.sub (.v 1) (.mul 2 (.v 5)))) (.add (.sub (.v 0) (.mul 3 (.v 5))) (.v 6))) (.add (.sub (.v 2) (.v 5)) (.v 6)))) (.v 3)
+private noncomputable def fz15:FQC.R:=.lt (.v 3) (.mul 4 (.add (.sub (.add (.v 4) (.sub (.v 1) (.mul 2 (.v 5)))) (.add (.sub (.v 0) (.mul 3 (.v 5))) (.v 6))) (.add (.sub (.v 2) (.v 5)) (.v 6))))
+private noncomputable def fz16:FQC.R:=.lt (.add (.sub (.v 1) (.mul 2 (.v 4))) (.mul 2 (.add (.sub (.v 2) (.v 4)) (.v 5)))) (.add (.add (.sub (.v 3) (.mul 4 (.v 4))) (.mul 2 (.v 5))) (.mul 2 (.v 0)))
+private noncomputable def fz17:FQC.R:=.le (.add (.v 3) (.mul 2 (.v 0))) (.add (.v 1) (.mul 2 (.v 2)))
+private noncomputable def fz18:FQC.R:=.lt (.mul 4 (.add (.sub (.v 2) (.v 3)) (.v 4))) (.v 0)
+private noncomputable def fz19:FQC.R:=.eq (.v 0) (.mul 4 (.add (.sub (.add (.v 1) (.v 2)) (.v 3)) (.v 4)))
+private noncomputable def fz20:FQC.R:=.eq (.v 1) (.k 0)
+private noncomputable def fz21:FQC.R:=.lt (.v 0) (.mul 4 (.add (.sub (.v 2) (.v 3)) (.v 4)))
+private noncomputable def fz22:FQC.R:=.lt (.sub (.v 1) (.v 2)) (.v 0)
+private noncomputable def fz23:FQC.R:=.eq (.mulr (.v 3) 0) (.mul 4 (.add (.sub (.add (.k 0) (.v 0)) (.v 1)) (.v 2)))
+private noncomputable def fz24:FQC.R:=.lt (.v 0) (.sub (.v 1) (.v 2))
+@[reducible] private noncomputable def fzc0:List FQC.C:=[⟨[fz0,fz1,fz2,fz3],[1,(-2),1,1]⟩,⟨[fz16,fz17],[1,1]⟩]
+private theorem fzk0:FQC.allOk 6 fzc0=true:=by decide +kernel
+@[reducible] private noncomputable def fzc1:List FQC.C:=[⟨[fz4,fz5,fz6,fz7],[1,1,2,2]⟩,⟨[fz8,fz9,fz10,fz11,fz12],[1,1,4,(-4),4]⟩,⟨[fz13,fz9,fz10,fz11,fz12],[1,(-1),(-4),4,(-4)]⟩,⟨[fz14,fz9],[1,1]⟩,⟨[fz15,fz9],[1,(-1)]⟩]
+private theorem fzk1:FQC.allOk 7 fzc1=true:=by decide +kernel
+@[reducible] private noncomputable def fzc2:List FQC.C:=[⟨[fz18,fz19,fz20],[1,1,4]⟩,⟨[fz21,fz19,fz20],[1,(-1),(-4)]⟩,⟨[fz18,fz20,fz19],[1,4,1]⟩,⟨[fz21,fz20,fz19],[1,(-4),(-1)]⟩]
+private theorem fzk2:FQC.allOk 5 fzc2=true:=by decide +kernel
+@[reducible] private noncomputable def fzc3:List FQC.C:=[⟨[fz22,fz23],[4,(-1)]⟩,⟨[fz24,fz23],[4,1]⟩]
+private theorem fzk3:FQC.allOk 4 fzc3=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
+
 set_option linter.all false
 
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 section
 open B6407NativePlace
@@ -89,8 +125,8 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
    right
    have low:2*n.crossPolynomial≤r₀+δ:=by
     unfold r₀ δ
-    linarith only[pr.D_eq,pr.source_lower,pr.second_factor]
-   linarith only[low,h,pr.first_denominator_nonneg]
+    exact Int.not_lt.mp fun ζ=>FQC.f6 fzk0 0 ⟨ζ,pr.D_eq,pr.source_lower,pr.second_factor,trivial⟩
+   exact Int.not_lt.mp fun ζ=>FQC.f7 fzk1 0 ⟨ζ,low,h,pr.first_denominator_nonneg,trivial⟩
   exact Point39.applyP45 pr j hj b Λ h c t bc V S P pzero Q qp val range bc0 bci so hsp neg hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear ρ qn ⟨qh,fun _ rise => by
    unfold boost51 at bo
    rw[if_pos (by omega)] at bo
@@ -117,7 +153,7 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
    ⟨hH,c0.ge,hL,hX,by decide,by decide,by decide,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide⟩
   have zz:=zeroP45 (0-0+0) hH hzd hzdiv
-   (by linarith only[hb,dK,dr,dw]) hL0 h0 fresh
+   (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f7 fzk1 1 ⟨ζ,hb,dK,dr,dw,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f7 fzk1 2 ⟨ζ,hb,dK,dr,dw,trivial⟩)) hL0 h0 fresh
   have v:=val.zero (b:=0) q range (by decide) (by decide) (by decide)
    (by decide) hzd hsp (Int.emod_eq_zero_of_dvd h16) (by decide) (by decide)
    (by decide) (by decide) zz 0 (by decide) (by norm_num)
@@ -133,7 +169,7 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
  have v0:v=0:=raw.three
  have hb:H*b=4*(n.secondDenominator+K-r+w):=by
   unfold K r w
-  linarith only[hb]
+  exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f7 fzk1 3 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f7 fzk1 4 ⟨ζ,hb,trivial⟩)
  obtain ⟨τρ,qn',qh',le⟩:=shiftPoint52 K r₀ w₀ δ d Q P.B P.C ρ
   (by have:=raw.pos;omega) plus.2.2 qn qh bo
  suffices hh:0≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
@@ -187,11 +223,11 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
    intro neg
    have eq:K-r+w=K₀-r₀+w₀:=by unfold K r w;ring
    rcases hfar gp (eq ▸ neg) with h|h
-   ·left;unfold a K w;linarith only[h]
+   ·left;unfold a K w;exact Int.not_lt.mp fun ζ=>FQC.f6 fzk0 1 ⟨ζ,h,trivial⟩
    right
    linarith only[h,eq,sh.pay,sh.first,pr.first_denominator_nonneg]
   exact val.far q range bc0 bci so' he' ve44 hz h16 hgh hw ca py neg
-   (farP45 hH (by linarith only[hb,zz]) mg fresh)
+   (farP45 hH (by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f5 fzk2 0 ⟨ζ,hb,zz,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f5 fzk2 1 ⟨ζ,hb,zz,trivial⟩)) mg fresh)
  by_cases hcG:n.secondNumerator≤n.crossPolynomial
  ·obtain ⟨h2g,hw⟩:=sh.atFar gp hcG
   exact add_nonneg (far hw (Or.inl h2g)) (mul_nonneg qp qn')
@@ -200,7 +236,7 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
  ·have eq:n.leading+2*G-w₀-r₀=a+2*G-w-r:=by unfold a w r;ring
   rw[eq] at hnear
   obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,two⟩:=hnear gp hLf hLs
-  have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
+  have hkw:K=r-w:=by rw[hb0,zz] at hb;exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f4 fzk3 0 ⟨ζ,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f4 fzk3 1 ⟨ζ,hb,trivial⟩)
   have h3w:3*w≤2*r+3*δ-4*v:=by
    rw[v0,mul_zero,sub_zero]
    exact sh.atNear gp (lt_of_not_ge hcG) hkw
@@ -227,7 +263,7 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
  ·exact add_nonneg (far hw (Or.inr (by clear * - hLf;omega))) (mul_nonneg qp qn')
  obtain ⟨hwr,h2r₀,h5⟩:=sh.atMain (hH.trans hgh) (lt_of_not_ge hcG) (le_of_not_gt hLf) (lt_of_not_ge hw)
  have h2r:w≤2*r+δ-4*v:=by rw[v0,mul_zero,sub_zero];exact h2r₀
- ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
+ ·have ht:H*b=4*(K-r+w):=by exact Int.le_antisymm (Int.not_lt.mp fun ζ=>FQC.f5 fzk2 2 ⟨ζ,zz,hb,trivial⟩) (Int.not_lt.mp fun ζ=>FQC.f5 fzk2 3 ⟨ζ,zz,hb,trivial⟩)
   have hw':r<w:=lt_of_not_ge hw
   have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
   have tm:=costMainMult37 hH ht hL0 hh4
