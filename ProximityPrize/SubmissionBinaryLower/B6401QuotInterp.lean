@@ -3,12 +3,9 @@ import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+
 set_option linter.all false
 
-
-
-
-set_option Elab.async false
 set_option maxHeartbeats 800000
 /-!
 # Full `ker(D)` basis `K_W(s)`, local `(t, w, R)` basis `B(m, s)`, global & quotient 4-var interpolation

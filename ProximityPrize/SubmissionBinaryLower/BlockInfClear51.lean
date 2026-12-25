@@ -1,6 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.FlexRow60
+import ProximityPrize.SubmissionBinaryLower.FourthNatSites48
+
 set_option linter.all false
-set_option Elab.async false
+
 section
 namespace ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd

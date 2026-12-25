@@ -1,14 +1,14 @@
-import ProximityPrize.SubmissionBinaryLower.BetaPolar63
-import ProximityPrize.SubmissionBinaryLower.BetaDeep64
+import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
+
 set_option linter.all false
-set_option Elab.async false
+
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
 set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 theorem chigh32L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)+7132035+150352*i+910372*m:=by
+ (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
+ 820235*(a%2)≤500879*(8*a+20*ρ-8*τ)+156574*H-163606*a-38704*τ+56000*max 0 (τ-32)+7150963+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -28,6 +28,8 @@ theorem chigh32L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have big:32≤τ:=by clear * - dv ht zero;omega
  rw[max_eq_right (by omega:0≤τ-32)]
  rw[ite_eq_left (by omega:0<τ)] at hy
+ have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
+ have cc68:=clip68 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole
  rcases pol with ⟨z,_⟩|⟨_,pol⟩
  · omega
  by_cases de:8*a+20*ρ-8*τ= -12
@@ -52,7 +54,7 @@ theorem chigh32L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have pattern64:(τ-a-4)%10=0:=by clear * - az hy de dv;omega
    clear * - ha hn mn tt mh de dv big hy pol hru stopB compact64 pattern64
    by_contra! no
-   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no;omega
+   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol dv pattern64 no compact64 pattern64;omega
    have branches:τ=32∨τ=64:=by clear * - big dv top;omega
    rcases branches with rfl|rfl
    · have pick64:a=8:=by clear * - ha compact64 pattern64;omega
@@ -61,11 +63,11 @@ theorem chigh32L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      rcases pick64 with rfl|rfl <;> omega
 
  have ge8:-8≤8*a+20*ρ-8*τ:=by clear * - de d;omega
- clear * - ha hn mn mh ge8 big hy pol
+ clear * - ha hn mn mh ge8 big hy pol cc68
  omega
 theorem chigh32L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)+3528589+150352*i+910372*m:=by
+ (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
+ 820235*(a%2)≤500879*(8*a+20*ρ-8*τ)+156574*H-163606*a-38704*τ+56000*max 0 (τ-32)+3537954+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -83,10 +85,18 @@ theorem chigh32L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have ex:8*a+20*ρ-8*0≠ -8:=by intro hh;have:=(pos hh).1;omega
    have first0:8*a+20*ρ-8*0= -4→a=7→5≤H:=fun eq=> (first eq).1 rfl
    clear * - ha tt hn mn mh d pol hrz az sz hru ex first0
-   omega
+   by_cases neg:8*a+20*ρ= -4
+   ·have aa:a=7:=by clear * - ha neg az pol;omega
+    subst a
+    omega
+   ·have ge0:0≤8*a+20*ρ:=by clear * - d ex neg;omega
+    clear * - ha hn mn mh ge0 pol
+    omega
  have big:32≤τ:=by clear * - dv ht zero;omega
  rw[max_eq_right (by omega:0≤τ-32)]
  rw[ite_eq_left (by omega:0<τ)] at hy
+ have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
+ have cc68:=clip68 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole
  rcases pol with ⟨z,_⟩|⟨_,pol⟩
  · omega
  by_cases de:8*a+20*ρ-8*τ= -8
@@ -132,7 +142,7 @@ theorem chigh32L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have pattern64:(τ-a-1)%10=0:=by clear * - az hy de dv;omega
    clear * - ha hn mn tt mh de dv big hy hH hru stopB tip more pay compact64 pattern64
    by_contra! no
-   have top:τ≤191:=by clear * - ha hn mn mh de big hy hH no;omega
+   have top:τ≤191:=by clear * - ha hn mn mh de big hy hH no compact64 pattern64;omega
    have branches:τ=32∨τ=64∨τ=96∨τ=128∨τ=160:=by clear * - big dv top;omega
    rcases branches with rfl|rfl|rfl|rfl|rfl
    · have pick64:a=1:=by clear * - ha compact64 pattern64;omega
@@ -149,17 +159,19 @@ theorem chigh32L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have ge12:-4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
  by_cases de:8*a+20*ρ-8*τ= -4
  · have bad:=s.fresh1 rfl
-   clear * - ha hn mn tt mh de hrz az sz dv big hy pol hru bad
+   clear * - ha hn mn tt mh de hrz az sz dv big hy pol hru bad cc68
    by_contra! no
-   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no;omega
+   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no cc68;rcases cc68 with c|c|c|c|c <;>omega
    have branches:τ=32∨τ=64:=by clear * - big dv top;omega
-   rcases branches with rfl|rfl <;> omega
+   have even68:a%2=0:=by clear * - az de hy;omega
+   clear * - branches even68 hn mn mh de hy pol tt no cc68 ha
+   rcases cc68 with c|c|c|c|c <;> omega
  have ge16:0≤8*a+20*ρ-8*τ:=by clear * - de ge12;omega
- clear * - ha hn mn mh ge16 big hy pol
+ clear * - ha hn mn mh ge16 big hy pol cc68
  omega
 theorem chigh32L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818064*(a%2)+(if 1≤a then 72489 else 0)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)+150352*i+910372*m:=by
+ (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
+ 820235*(a%2)+(if 1≤a then 72680 else 0)≤500879*(8*a+20*ρ-8*τ)+156574*H-163606*a-38704*τ+56000*max 0 (τ-32)+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -180,6 +192,8 @@ theorem chigh32L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have big:32≤τ:=by clear * - dv ht zero;omega
  rw[max_eq_right (by omega:0≤τ-32)]
  rw[ite_eq_left (by omega:0<τ)] at hy
+ have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
+ have cc68:=clip68 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole
  rcases pol with ⟨z,_⟩|⟨_,pol⟩
  · omega
  by_cases de:8*a+20*ρ-8*τ= 0
@@ -202,7 +216,7 @@ theorem chigh32L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have pattern64:(τ-a-5)%10=0:=by clear * - az hy de dv;omega
    clear * - ha hn mn tt mh de dv big hy hH hru more higher pay invalid compact64 pattern64
    by_contra! no
-   have top:τ≤159:=by clear * - ha hn mn mh de big hy hH no;omega
+   have top:τ≤159:=by clear * - ha hn mn mh de big hy hH no compact64 pattern64 pay;omega
    have branches:τ=32∨τ=64∨τ=96∨τ=128:=by clear * - big dv top;omega
    rcases branches with rfl|rfl|rfl|rfl
    · have pick64:a=7:=by clear * - ha compact64 pattern64;omega
@@ -220,17 +234,19 @@ theorem chigh32L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 
  have ge20:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
  by_cases de:8*a+20*ρ-8*τ= 4
- · clear * - ha hn mn tt mh de hrz az sz dv big hy pol hru
+ · clear * - ha hn mn tt mh de hrz az sz dv big hy pol hru cc68
    by_contra! no
-   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no;omega
+   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no cc68;rcases cc68 with c|c|c|c|c <;>omega
    have branches:τ=32∨τ=64:=by clear * - big dv top;omega
-   rcases branches with rfl|rfl <;> omega
+   have even68:a%2=0:=by clear * - az de hy;omega
+   clear * - branches even68 hn mn mh de hy pol tt no cc68 ha
+   rcases cc68 with c|c|c|c|c <;> omega
  have ge24:8≤8*a+20*ρ-8*τ:=by clear * - de ge20;omega
- clear * - ha hn mn mh ge24 big hy pol
+ clear * - ha hn mn mh ge24 big hy pol cc68
  omega
 theorem chigh32L4_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32)-3865897:=by
+ (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
+ 820235*(a%2)≤500879*(8*a+20*ρ-8*τ)+156574*H-163606*a-38704*τ+56000*max 0 (τ-32)-3881740:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -245,8 +261,8 @@ theorem chigh32L4_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha ht tt mh d sim hy
  omega
 theorem chigh32L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4):
- 818064*(a%2)≤500000*(8*a+20*ρ-8*τ)+145152*H-145152*a-35423*τ+51479*max 0 (τ-32):=by
+ (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
+ 820235*(a%2)≤500879*(8*a+20*ρ-8*τ)+156574*H-163606*a-38704*τ+56000*max 0 (τ-32):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -261,11 +277,14 @@ theorem chigh32L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases zero:τ=0
  · subst τ
    have z0:8*a+20*ρ-8*0=0→a=0:=fun e=>ext0 e rfl
-   clear * - ha tt mh yl yh d pol z0 do0 az sz hrz
+   unfold Pole65 at pole
+   clear * - pole ha tt mh yl yh d pol z0 do0 az sz hrz
    omega
  have big:32≤τ:=by clear * - dv ht zero;omega
  rw[max_eq_right (by omega:0≤τ-32)]
  have hy:=yu (by omega)
+ have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
+ have cc68:=clip68 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole
  by_cases de:8*a+20*ρ-8*τ= 0
  · obtain ⟨hH,ho⟩:=pos (by omega) de
    have ex:3≤a→a≠H:=fun aa eq=>ext1 de eq (by omega) (by omega) (by omega) aa
@@ -291,7 +310,7 @@ theorem chigh32L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have pattern64:(τ-a-0)%10=0:=by clear * - az hy de dv;omega
    clear * - ha hn mn tt mh de dv big hy hH hru stopB ex ex2 compact64 pattern64
    by_contra! no
-   have top:τ≤159:=by clear * - ha hn mn mh de big hy hH no;omega
+   have top:τ≤159:=by clear * - ha hn mn mh de big hy hH dv pattern64 no compact64 pattern64;omega
    have branches:τ=32∨τ=64∨τ=96∨τ=128:=by clear * - big dv top;omega
    rcases branches with rfl|rfl|rfl|rfl
    · have pick64:a=2:=by clear * - ha compact64 pattern64;omega
@@ -326,7 +345,7 @@ theorem chigh32L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have pattern64:(τ-a-7)%10=0:=by clear * - az hy de dv;omega
    clear * - ha hn mn tt mh de dv big hy pol hru stopB compact64 pattern64
    by_contra! no
-   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no;omega
+   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no compact64 pattern64;omega
    have branches:τ=32∨τ=64:=by clear * - big dv top;omega
    rcases branches with rfl|rfl
    · have pick64:a=5:=by clear * - ha compact64 pattern64;omega
@@ -335,25 +354,26 @@ theorem chigh32L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      rcases pick64 with rfl|rfl <;> omega
 
  have ge24:8≤8*a+20*ρ-8*τ:=by clear * - de ge20;omega
- clear * - ha hn mn mh ge24 big hy pol
+ clear * - ha hn mn mh ge24 big hy pol cc68
  omega
 theorem certhigh32L4 {h:ℤ} {l:ℕ} (level:h=32) (jl:l=4):
- Check ⟨500000,145152,-145152,0,-35423,51479,0⟩ tall h l:=by
- intro k a H ρ τ y t φ i m row dv
+ CheckCut65 ⟨500879,156574,-163606,0,-38704,56000,0⟩ tall h l:=by
+ intro k a H ρ τ y t φ i m row dv pole
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  subst h;have dw:=dv
+ have bonus68:max 0 (τ-32)≤excess65 32 τ:=by unfold excess65;split_ifs <;>omega
  interval_cases k
- ·have c:=chigh32L4_0 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=chigh32L4_1 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=chigh32L4_2 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=chigh32L4_3 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=chigh32L4_4 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=chigh32L4_0 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=chigh32L4_1 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=chigh32L4_2 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=chigh32L4_3 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=chigh32L4_4 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
 theorem payhigh32L4 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
+ (invoice:∀ (p:Mix) (r:Rate),CheckCut65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=32) (jl:l=4):
- Rate.paid tall 4033966 W n0 n1 v den E i m:=by
+ Rate.paid tall 4045636 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certhigh32L4 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

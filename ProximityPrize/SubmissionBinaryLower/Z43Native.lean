@@ -1,9 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalTransportBonuses6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGateMiddle41
+import ProximityPrize.SubmissionBinaryLower.TDich60
+import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridProfile6407
+
 set_option linter.all false
 
-
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary

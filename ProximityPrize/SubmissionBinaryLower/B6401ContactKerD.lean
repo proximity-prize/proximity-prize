@@ -2,11 +2,9 @@ import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Tactic
+
 set_option linter.all false
 
-
-
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401ContactKerD
 open Polynomial

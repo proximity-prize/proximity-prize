@@ -1,15 +1,1252 @@
-import ProximityPrize.SubmissionBinaryLower.HeightBill65
-import ProximityPrize.SubmissionBinaryLower.SpecE53
-import ProximityPrize.SubmissionBinaryLower.PEMoveE48
 import ProximityPrize.SubmissionBinaryLower.PEMoveD48
-import ProximityPrize.SubmissionBinaryLower.SKApply60
-import ProximityPrize.SubmissionBinaryLower.GroupOfEAccount45
+import ProximityPrize.SubmissionBinaryLower.PackOfJEApply45
+import ProximityPrize.SubmissionBinaryLower.Strong53
+
+section Batch68SKApply60
 set_option linter.all false
 
+namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
+open Polynomial B6407NativePlace B6430Wall1Hasse2
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 4500
+noncomputable section
+variable {F:Type*} [Field F] [CharP F 2]
+private theorem transfer60 (d:Hasse F) (s:Coeff F) (J e P Q u z:F)
+  (he:e*u=J) (hp:P*z=Q) (hg:g s u=u*z) :
+  let A:=e*d.d1 J+J*d.d1 e
+  let B:=e*d.d2 J+J*d.d2 e
+  let W:=P*d.d1 Q+Q*d.d1 P
+  let T:=P*d.d2 Q+Q*d.d2 P
+  A^3*g2 s u*P^3 =
+   e^3*(A*(T*J*P+W*(d.d1 J*P+J*d.d1 P))+B*W*J*P):=by
+ intro A B W T
+ have c:=(first_chain s u d J e he).2.1
+ rw[hg,d.m1,d.m2] at c
+ have d2u:e^3*d.d2 u=e*B+d.d1 e*A:=(ratio_chain d J e u he).2.1
+ have d1u:e^2*d.d1 u=A:=(ratio_chain d J e u he).1
+ have k:A^3*g2 s u=e^3*(J*A*d.d2 z+(A*d.d1 J+J*B)*d.d1 z):=by
+  change A^3*g2 s u=A*e^4*_+e^3*(e*B+d.d1 e*A)*_ at c
+  rw[c,← he]
+  have a:A=e*d.d1 (e*u)+e*u*d.d1 e:=by unfold A; rw[←he]
+  linear_combination e*A*z*d2u+(e*(e*B+d.d1 e*A)*z+e^2*A*d.d1 z)*d1u +
+   e^2*A*d.d1 z*a+CharTwo.two_eq_zero (R:=F)*(e*A*(e*B+d.d1 e*A)*z+e^3*A*u*d.d1 e*d.d1 z)
+ have d1z:P^2*d.d1 z=W:=(ratio_chain d Q P z hp).1
+ have d2z:P^3*d.d2 z=P*T+d.d1 P*W:=(ratio_chain d Q P z hp).2.1
+ rw[k]
+ linear_combination e^3*J*A*d2z+e^3*(A*d.d1 J+J*B)*P*d1z
+omit [CharP F 2] in
+private theorem power60 {p:Place F} {u v w:F} {m:ℤ} (hu:u≠0) (us:p.ord u=1)
+  (h:p.lb (v^8+u^4*w^8) m) (lo : -4 < m):p.lb (v^8+u^4*w^8) 0:=by
+ obtain ⟨v0,w0⟩:=(p.cross_split u hu (Or.inl us) v w m).2 h
+ have hv:=improve p (b:=0) v0 (by omega)
+ have hw:=improve p (b:=0) w0 (by omega)
+ exact hv.add (((p.power_lb hu 4).mul hw).weaken (by omega))
+private theorem five60 (p:Place F) (s:Coeff F) (u:F) {f:F} (hu:u≠0)
+  (us:p.ord u=1) (fn:f≠0) (fp:f+1≠0) (hf:g s u=u/f) (b:p.ord f=5)
+  (alt0:alt s u=0) (raw0:raw s u=0) (gn:g2 s u≠0):0≤p.ord (g2 s u):=by
+ have hg:g s u≠0:=hf.symm ▸ div_ne_zero hu fn
+ have go:p.ord (g s u) = -4:=by rw[hf,p.div hu fn,us,b]; norm_num
+ have z1:p.lb u 1:=Or.inr us.ge
+ have tw:t2 s u 1≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 3 one_ne_zero) gn) hg
+ have h:=((simple_two41 p s u hu us hg one_ne_zero (one_zero p) fn fp hf alt0 tw).2.2 rfl).2.1 b
+ rw[t2,one_pow,one_mul,p.div gn hg,go] at h
+ have lo:p.lb (g2 s u) (-3):=Or.inr (by omega)
+ obtain ⟨a₀,b₀,c₀,d₀,_⟩:=p.weight_lower s u hu (Or.inl us) (-4) (Or.inr go.ge)
+ have l:p.lb (lowPart s u+u) 0:=by
+  have av:=improve p (b:=0) a₀ (by omega)
+  have bv:=improve p (b:=0) b₀ (by omega)
+  have cv:=improve p (b:=0) c₀ (by omega)
+  have dv:=improve p (b:=0) d₀ (by omega)
+  exact (((av.add ((z1.mul bv).weaken (by omega))).add
+   (((p.power_lb hu 2).mul cv).weaken (by omega))).add
+    (((p.power_lb hu 3).mul dv).weaken (by omega))).add (z1.weaken (by omega))
+ have ld:p.lb (c3 s u) (-3):=by
+  by_cases n:c3 s u=0
+  ·exact Or.inl n
+  have ll:=lo.mul l
+  have eq:g2 s u*(lowPart s u+u)=u^4*(c3 s u)^2:=by
+   unfold raw at raw0
+   exact (eq_neg_of_add_eq_zero_right raw0).trans (CharTwo.neg_eq _)
+  rw[eq] at ll
+  have v:=ll.resolve_left (mul_ne_zero (pow_ne_zero 4 hu) (pow_ne_zero 2 n))
+  rw[p.mul (pow_ne_zero 4 hu) (pow_ne_zero 2 n),p.pow hu,p.pow n,us] at v
+  right; omega
+ have ud:=z1.mul (power60 (v:=s.d) (w:=s.j) hu us ld (by omega))
+ have lc:=lo.add (ud.weaken (by omega))
+ have eq:g2 s u+u*c3 s u=c2 s u:=by
+  unfold g2
+  linear_combination CharTwo.two_eq_zero (R:=F)*(u*c3 s u)
+ change p.lb (g2 s u+u*c3 s u) (-3) at lc
+ rw[eq] at lc
+ exact ((power60 (v:=s.c) (w:=s.i) hu us lc (by omega)).add
+  (ud.weaken (by omega))).resolve_left gn
+local notation "E" => FractionRing F[X]
+local notation "φ" => algebraMap F[X] E
+def Flat60 (J e:F[X]) (f:E):Prop :=
+ ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f ∧
+  raw s (φ J/φ e)=0∧alt s (φ J/φ e)=0
+theorem earn60 [PerfectRing F 2] {J e:F[X]} (jn:J≠0) (en:e≠0)
+  {f:E} (fn:f≠0) (fp:f+1≠0) (hf:Flat60 J e f)
+  (nr:hasseR J e (ratModel f).num (ratModel f).denom≠0)
+  (x:F) (jx:(J.rootMultiplicity x:ℤ)=1) (ex:(e.rootMultiplicity x:ℤ)=0)
+  (b:ord x f=5):4≤ord x (hasseR J e (ratModel f).num (ratModel f).denom)-|ord x f|:=by
+ obtain ⟨d,N⟩:=native_exists F
+ obtain ⟨s,hg,raw0,alt0⟩:=hf
+ let P:=(ratModel f).num
+ let Q:=(ratModel f).denom
+ let u:=φ J/φ e
+ let p:=finite x
+ have eq:f=φ P/φ Q:=by
+  apply ratModel.injective
+  rw[map_div₀,AlgEquiv.commutes,AlgEquiv.commutes]
+  exact (ratModel f).num_div_denom.symm
+ obtain ⟨np,nq,_,ho,_⟩:=ratModel_root_relations f fn
+ have nz (w:F[X]) (n:w≠0):φ w≠0 :=
+  (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr n
+ have ne:=nz _ en
+ have nj:=nz _ jn
+ have pn:=nz P np
+ have un:=div_ne_zero nj ne
+ have ht:=transfer60 d s (φ J) (φ e) (φ P) (φ Q) u (φ Q/φ P) (mul_div_cancel₀ _ ne)
+   (mul_div_cancel₀ _ pn) (by rw[hg,eq,div_eq_mul_inv _ (_/_),inv_div])
+ dsimp only at ht
+ let A:=(J*e).derivative
+ have iden:(φ A)^3*g2 s u*(φ P)^3=(φ e)^3*φ (hasseRNum J e P Q):=by
+  rw[N.Wronskian J e,N.Wronskian Q P] at ht
+  simp only[N.map1,N.map2,hasseDeriv_one] at ht
+  unfold A hasseRNum hasseD hasseW hasseT
+  rw[mul_comm P Q]
+  simp only[hasseDeriv_one,derivative_mul,map_add,map_mul] at ht ⊢
+  convert ht using 1<;>ring
+ have nn:=nz _ ((hasseR_ne_zero_iff J e P Q jn np).mp nr)
+ have nzprod:=mul_ne_zero (pow_ne_zero 3 ne) nn
+ rw[← iden] at nzprod
+ have w:=(mul_ne_zero_iff.mp (mul_ne_zero_iff.mp nzprod).1)
+ have us:p.ord u=1:=by rw[show u=φ J/φ e from rfl,p.div nj ne]; change ord x (φ J) -ord x (φ e)=1;rw[ord_algebraMap,ord_algebraMap,jx,ex,sub_zero]
+ have gain:=five60 p s u un us fn fp hg b alt0 raw0 w.2
+ have step:=congrArg p.ord iden
+ have an:φ A≠0:=fun h => w.1 (by rw[h,zero_pow (by decide:3≠0)])
+ rw[p.mul (mul_ne_zero w.1 w.2) (pow_ne_zero 3 pn),p.mul w.1 w.2,p.pow an,p.pow pn,
+  p.mul (pow_ne_zero 3 ne) nn,p.pow ne] at step
+ have ep (z:F[X]):p.ord (φ z)=(z.rootMultiplicity x:ℤ):=ord_algebraMap x z
+ rw[ep,ep,ep,ex] at step
+ rw[b,abs_of_pos (by decide:(0:ℤ)<5)]
+ change 4≤p.ord (φ (hasseRNum J e P Q)/(φ J*φ P))-5
+ rw[p.div nn (mul_ne_zero nj pn),p.mul nj pn,ep J,ep P,jx]
+ have hx:=ho x
+ rw[b] at hx
+ change 5=(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ) at hx
+ omega
+end
+end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+section
+set_option maxHeartbeats 4300000
+set_option maxRecDepth 5300
+variable {K r w e v i a H G c L U V:ℤ}
+def pay60 (K r w G e c L U v i:ℤ) :=
+ 236*K+304*r-152*e-152*w-176*G+35*L+640*i-640*v+60*c+12*U
+def part60 (G H c:ℤ):=G=H∨(2*H≤G∧2*G≤3*c∧2*H≤c∧G≤c+H)
+theorem Point6435.zt60 (q:Point6435 K r w e v i a H 0 c L U)
+  (so:4*v-3*i≤2*K-w) (hw:w≤r+i) (hn:w<0→ -w≤K)
+  (hh:v=1→2≤r∧w≤0∧(w<0→1-w≤K))
+  (gz:4*(K-r+w) ≤ -H∨H≤4*(K-r+w)∨0≤L∧0≤U) :
+  0≤pay60 K r w 0 e c L U v i:=by
+ unfold pay60
+ obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩:=q
+ omega
+theorem Point6435.ft60 (q:Point6435 K r w e v i a H G c L U) (d:16∣H)
+  (so:4*v-3*i≤2*K-w) (cc:part60 G H c) (hw:w≤r) (g:2*G-i≤r∨2*G+a≤w+r) :
+  0≤pay60 K r w G e c L U v i:=by
+ have hh:=q.hH
+ have ge:H≤G:=by unfold part60 at cc;omega
+ have gr:G≤r:=by have:=q.hv;have:=q.ha;omega
+ unfold pay60
+ linarith only[so,hw,hh,ge,gr,q.hL,q.hX,q.he.2,q.hi,q.hv.2,q.hc]
+theorem Point6435.nt60 (q:Point6435 K r w e v i a H G c L U) (d:16∣H)
+  (so:4*v-3*i≤2*K-w) (cc:part60 G H c) (kw:K=r-w)
+  (win:4*(a+2*G-w-r)≤V∨4*G-2*(r+i)≤V) (vn:V-H≤L) (vt:V-2*H≤U)
+  (case1:V=H∨V=3*H∨5*H≤V∨V≤L) (case2:V≤3*H∨(4*H≤V∧3*H≤U)) :
+  0≤pay60 K r w G e c L U v i:=by
+ have hh:=q.hH
+ have hi:=q.hi
+ have he:=q.he.2
+ have hv:=q.hv
+ have hr:=q.hr
+ have ha:=q.ha
+ have hc:=q.hc
+ have upper:3*w≤2*r+3*i-4*v:=by linarith only[kw,so]
+ have ge:H≤G:=by unfold part60 at cc;omega
+ unfold pay60
+ rcases win with first|second
+ ·linarith only[first,vn,vt,q.hL,q.hX,kw,upper,ge,hi,hh,he,hv,hr,ha,hc]
+ rcases cc with eq|big
+ ·by_cases zz:V≤3*H
+  ·linarith only[second,vn,vt,kw,upper,eq,hi,hh,he,hv,hr,hc,zz]
+  obtain ⟨xl1,xl⟩:=case2.resolve_left zz
+  have ll:4*H≤L:=by omega
+  have re:e≤r:=by have:=q.hp;have:=q.he;omega
+  have rv:v≤r:=by have:=q.hv1;omega
+  linarith only[ll,xl,kw,upper,eq,hi,hr,hc,re,rv]
+ ·linarith only[big.1,big.2.1,second,vn,vt,kw,upper,hi,hh,he,hv,hr]
+theorem Point6435.mt60 (q:Point6435 K r w e v i a H G c L U) (d:16∣H)
+  (so:4*v-3*i≤2*K-w) (cc:part60 G H c) (hw:w=2*G+a-r) (w2:w≤2*r+i-4*v)
+  (w5:5*w≤4*G+4*r-2*e+5*i+2)
+  (q1:G=H → 4*(K-r+w)≤3*H∨(4*(K-r+w)=4*H∧0≤L ∧ -H≤U) ∨
+   (4*(K-r+w)=5*H∧4*H≤U)∨7*H≤4*(K-r+w)) :
+  0≤pay60 K r w G e c L U v i:=by
+ let D:=2*K-w+3*i-4*v
+ have ds:0≤D:=by unfold D;linarith only[so]
+ have pp:(D-e+a-i)%2=0:=by have:=q.hp;unfold D;clear * - this hw;omega
+ have hh:=q.hH
+ have hi:=q.hi
+ have he:=q.he
+ have hv:=q.hv
+ have hr:=q.hr
+ have ha:=q.ha
+ have hc:=q.hc
+ have hv1:=q.hv1
+ have hl:=q.hL
+ have hu:=q.hX
+ have va:v≤a:=by omega
+ have hd:D=2*K-w+3*i-4*v:=rfl
+ unfold pay60
+ rcases cc with eq|⟨gg,g2,cc,_⟩
+ ·rcases q1 eq with sm|⟨four,ll,uu⟩|⟨five,xx⟩|big
+  ·let W:=10*r-9*H-6*a+6*i-8*v
+   have ws:2*D≤W:=by unfold W;linarith only[sm,hw,hd,eq]
+   have cut:760*e≤6*H+844*a+416*i+512*v+169*W+590*D:=by
+    have hW:W=10*r-9*H-6*a+6*i-8*v:=rfl
+    clear * - ds pp hh hi he hv ha va ws hW d
+    clear_value D W
+    by_cases az:a=0
+    ·by_cases ix:i=1
+     ·by_cases wz:W=0
+      ·have h64:64≤H:=by omega
+       omega
+      omega
+     omega
+    omega
+   unfold W at cut
+   linarith only[eq,hw,hd,hl,hu,hc,cut]
+  ·linarith only[eq,hw,four,ll,uu,hh,ha,he.2,hi,hv.1,hc,so]
+  ·have cut:760*e≤28*H+844*a+416*i+512*v+928*D:=by
+    clear * - ds pp hh hi he hv ha
+    clear_value D
+    by_cases az:a=0<;>omega
+   linarith only[eq,hw,hd,five,xx,hl,hc,cut]
+  ·by_cases vv:v=0
+   ·linarith only[eq,hw,w5,big,hh,hc,hi,ha,he.1,vv,hl,hu]
+   have v1:v=1:=by omega
+   linarith only[eq,hw,w2,big,hh,hc,hi,he.2,v1,(hv1 v1).1,hl,hu]
+ ·have paid:456*e≤338*(3*r-2*G)-102*a+858*i-504*v+15*H:=by
+   have yy:a-i+4*v≤3*r-2*G:=by linarith only[hw,w2]
+   have py:(3*r-2*G-e)%2=0:=by have:=q.hp;omega
+   generalize 3*r-2*G=y at py yy ⊢
+   clear * - hh hi he hv ha yy py
+   by_cases az:a=0<;>by_cases ix:i=0<;>omega
+  linarith only[paid,hw,so,cc,g2,hl,hu]
+end
+section
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 5000
+open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+open B6430Wall1Hasse2
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+  (pr:TerminalPointRows kind n) (j:ℕ) (hj:4≤j)
+  (b Λ h c bc:ℤ) (bc0:0≤bc)
+  (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection):
+  let H:ℤ:=((2^j:ℕ):ℤ)
+  let r:=2*n.terminalDenominator+n.finalSource
+  let w:=n.secondNumerator-n.firstDirection
+  let δ:=kind.lowAllowance
+  let v:=kind.threeCredit
+  let G:=n.secondNumerator
+  let K:=n.determinantRoot
+  let e:=n.finalSource
+  H∣G→H∣n.secondDenominator →
+  c=G-H*((G/H) % 2) →
+  H*b=4*(n.secondDenominator+K-r+w) →
+  -H≤Λ→(b % 2=0→0≤Λ) →
+  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
+  (G/H=1→b≠6) → (G=H→b=5→4≤h) →
+  (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
+   b=0∧∃ ν:ℤ,0<ν ∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
+    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h)) →
+  0≤pay60 K r w G e c Λ (H*h) v δ:=by
+ intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 no five hnear
+ obtain ⟨hH,h16,_,_⟩:=H_properties j hj
+ obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
+ obtain ⟨hr,_,hK,hs,hshift,he1,hi,hv,hv1,src⟩:=wall1_basic pr
+ have he:e=0∨e=1:=pr.second_source_simple
+ have hi':0≤δ:=by clear * - hi;omega
+ have hz:0≤n.secondDenominator:=pr.second_denominator_nonneg
+ have hX: -2*H≤H*h:=by nlinarith only[hH,hh]
+ have hr0:0≤r:=by
+  by_cases h:n.secondNumerator=0
+  ·exact (wall1_caseA_bounds pr h).2.1
+  have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg;clear * - this h;omega
+  by_cases hd:n.secondNumerator≤n.crossPolynomial
+  ·have:=(wall1_caseB_ge pr hgp hd).2.1
+   clear * - this hgp hi;omega
+  exact (wall1_caseB_lt pr hgp (lt_of_not_ge hd)).2.2.1
+ have hv':v+δ≤1:=by
+  by_cases h:v=1
+  ·have:=(hv1 h).1;clear * - this h;omega
+  clear * - h hv hi;omega
+ have q:Point6435 K r w e v δ n.leading H G c Λ (H*h):=
+  ⟨hH,hc0,hL,hX,by clear * - he;omega,hi',by clear * - hv hv';omega,hr0,pr.leading_nonneg,hK,hs,
+   fun h=> ⟨(hv1 h).2.1,(hv1 h).2.2.1,(hv1 h).2.2.2.1⟩,
+   fun h=> by
+    rcases he with h'|h'
+    ·rw[h'];exact hr0
+    rw[h'];exact he1 h h',
+   by unfold r e;clear * - hj;omega⟩
+ have so':4*v-3*δ≤2*K-w:=by
+  unfold v δ K w
+  linarith only[so,pr.S_eq,pr.det_eq,bc0]
+ rcases hGcase with h0|hg
+ ·obtain ⟨_,_,_,hw,hn,hv3⟩:=wall1_caseA_bounds pr h0
+  rw[h0] at q ⊢
+  refine q.zt60 so' hw hn hv3 ?_
+  obtain ⟨z,hz'⟩:=hzdiv
+  have ht:H*(b-4*z)=4*(K-r+w):=by linarith only[hb,hz']
+  rcases lt_trichotomy (b-4*z) 0 with lo|eq|hi
+  ·left; nlinarith only[hH,lo,ht]
+  ·right;right
+   have hd:4∣b:=⟨z,by omega⟩
+   exact ⟨hL0 (by omega),mul_nonneg (by omega) (hh0 h0 hd)⟩
+  ·right;left;nlinarith only[hH,hi,ht]
+ have gp:0<G:=by clear * - hH hg;omega
+ have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
+ have hgh:H≤G:=by clear * - hH hg;omega
+ have hm:=charge37 hH hGdiv hc hgh
+ have cc:part60 G H c:=by
+  have ch:G-H≤c:=by
+   have m0:(G/H)%2≤1:=by omega
+   nlinarith only[hc,hH,m0]
+  unfold part60
+  clear * - hm ch hH
+  rcases hm with h|h|h|h<;>omega
+ have far:w≤r→(2*G-δ≤r∨2*G+n.leading≤w+r)→0≤pay60 K r w G e c Λ (H*h) v δ:=
+  fun hw ca => q.ft60 h16 so' cc hw ca
+ by_cases hcG:n.secondNumerator≤n.crossPolynomial
+ ·obtain ⟨_,h2g,hw⟩:=wall1_caseB_ge pr gp hcG
+  exact far hw (Or.inl h2g)
+ obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (lt_of_not_ge hcG)
+ by_cases hLf:0<n.leading+2*G-w-r
+ ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4⟩:=hnear gp hLf hLs
+  have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
+  have hwit:4*(n.leading+2*G-w-r)≤H*ν∨4*G-2*(r+δ)≤H*ν:=by
+   have:=pr.first_denominator_nonneg
+   have:=pr.source_lower
+   rcases min_cases (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial) with h|h
+   ·rw[h.1] at hMin
+    exact Or.inl hMin
+   rw[h.1] at hMin
+   right
+   linarith only[pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
+  apply q.nt60 h16 so' cc hkw hwit
+  ·have r2:ν%2≤1:=by omega
+   nlinarith only[hH,hΛ,r2]
+  ·nlinarith only[hH,hx]
+  ·by_cases heven:ν%2=0
+   ·right;right;right;rw[heven,sub_zero] at hΛ;exact hΛ
+   have hc:ν=1∨ν=3∨5≤ν:=by omega
+   rcases hc with he|he|he
+   ·left; rw[he,mul_one]
+   ·right;left;rw[he,mul_comm]
+   ·right;right;left;nlinarith only[hH,he]
+  ·rcases lt_or_ge ν 4 with h|h
+   ·left;nlinarith only[hH,h]
+   right;constructor<;>nlinarith only[hH,h,hx4 h]
+ by_cases hw:w≤r
+ ·exact far hw (Or.inr (by clear * - hLf;omega))
+ obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by clear * - hH hgh;omega) (lt_of_not_ge hw)
+ rcases hcase with ⟨hwr,_,h2r,_,h5,_⟩|bad
+ ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
+  refine q.mt60 h16 so' cc hwr h2r h5 ?_
+  intro eq
+  have m:G/H=1:=by rw[eq];exact Int.ediv_self (by omega)
+  have parts:b≤3∨b=4∨b=5∨7≤b:=by have:=no m;omega
+  rcases parts with lt|eq4|eq5|ge
+  ·left;nlinarith only[ht,lt,hH]
+  ·have hb4:=hh4 (by rw[eq4])
+   exact .inr (.inl ⟨by linarith only[ht,congrArg (H*·) eq4],hL0 (by rw[eq4];decide),by nlinarith only[hH,hb4]⟩)
+  ·exact .inr (.inr (.inl ⟨by linarith only[ht,congrArg (H*·) eq5],by nlinarith only[hH,five eq eq5]⟩))
+  ·right;right;right;nlinarith only[ht,hH,ge]
+ exact False.elim (hLf bad.2.2.2.2.2.1)
+end
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+end Batch68SKApply60
 
+section Batch68AlphaWallHeight6436
+set_option linter.all false
 
+section UnitSpecE53
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+section
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 5000
+open Point39
+theorem Point39.validPE49Flat16BigR0:ValidED47 16 0 (dSpec47 0) ⟨10883,13850,4992,9705,7258,635,1572,0,0,0,29516,64746,32357,0,41⟩:=by
+ constructor
+ ·intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  norm_num[ZeroED47,oneED47] at cost
+  clear hsp
+  have zlo:16≤H:=by clear * - range;omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
+  have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
+  have vw:v-i≤K+w:=by
+   clear * - hi hK hn hv hv3 vk
+   by_cases vv:v=1
+   ·have:=hv3 vv
+    by_cases neg:w<0
+    ·have:=(hv3 vv).2.2.2 neg
+     omega
+    omega
+   omega
+  have vi0:i+v+e≤1:=by
+   clear * - hi hv hv3 src he
+   by_cases vv:v=1
+   ·have:=hv3 vv;omega
+   by_cases ii:i=1
+   ·have:=src ii;omega
+   omega
+  have pos:10883*(K-r+w)≤10883*K+13850*r-4992*w-7258*e-29516*v+64746*i-32357*b:=by
+   linarith
+  have neg: -13850*(K-r+w)-7258≤10883*K+13850*r-4992*w-7258*e-29516*v+64746*i-32357*b:=by
+   linarith
+  have negE:(K-r+w)%2=0 → -13850*(K-r+w)≤10883*K+13850*r-4992*w-7258*e-29516*v+64746*i-32357*b:=by
+   intro tm
+   have hk:e+2*v-i≤K:=by
+    clear * - vk tm hi hv hp he so b0 hn hv3 src
+    by_cases h:v=1
+    ·have:=hv3 h;omega
+    by_cases h:i=1
+    ·have:=src h;omega
+    omega
+   have hu:e+2*v≤K+w:=by
+    clear * - tm hp he vw vi0 hi hv
+    omega
+   linarith
+  rcases cost with h|h|h|h|h|h
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·linarith
+  ·linarith
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·by_cases eq:4*(K-r+w)= -2*H
+   ·have bg:=negE (by clear * - eq mod16;omega)
+    linarith
+   have more:4*(K-r+w)≤ -2*H-4:=by clear * - h eq mod16;omega
+   linarith
+ ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz evenH hG hw hcase parity hfar hY
+  have qn50:=q
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  norm_num[FarED47] at hY
+  obtain ⟨va,residual,rG,re⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
+  clear qn50
+  have lo:16≤H:=by clear * - range;omega
+  have hiH:H≤16:=by clear * - range;omega
+  rcases hY with hY|hY
+  ·have hq:=hfar (by clear * - hH hY;omega)
+   rcases hq with xf|xf<;>rcases hcase with h|h <;>
+    linarith
+  rcases hcase with h|h
+  ·linarith
+  ·rcases parity with pa|pa|pa<;>linarith
+ ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
+  have qn50:=q
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Near,dSpec47] at hN
+  obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
+  obtain ⟨hre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
+  clear qn50
+  have lo:16≤H:=by clear * - range;omega
+  have hiH:H≤16:=by clear * - range;omega
+  have hf:0≤10883*K+13850*r-4992*w-7258*e-29516*v+64746*i-32357*b:=by
+   clear * - hkw he hi hv hr hs3 b0 bi hp hre hrv hw1 src hv3
+   by_cases sm:r≤1
+   ·by_cases rr:r=1
+    ·have:=hw1 rr
+     omega
+    omega
+   by_cases odd:e=1
+   ·have ge:3≤ r:=by omega
+    linarith
+   have even:e=0:=by omega
+   linarith
+  rcases hG with h|h|h
+  ·have hd:=hY1 h
+   clear hY0 hY1 hhi
+   rcases hd with u|u|u|u
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
+    have ve:i+v≤ e:=by
+     have vp:=hv3.2
+     clear * - hi hv he vp src
+     by_cases h:v=1
+     ·have:=vp h;omega
+     by_cases h:i=1
+     ·have:=src h;omega
+     omega
+    have rh:H≤2*(r+i):=by
+     rcases hM with hm|hm
+     ·linarith
+     ·linarith
+    have ev:H+2*e≤2*r+4*i:=by
+     obtain ⟨l,hl⟩:=hv3.1
+     clear * - hl hp rh he hi
+     omega
+    linarith
+   ·linarith
+  ·have hY:=hY0 (by clear * - h hH;omega)
+   clear hY0 hY1
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+  ·have hY:=hY0 (by clear * - h hH;omega)
+   clear hY0 hY1
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+ ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz hmc hw hwr h2r h5 hmt hmt2 hmt3 ht h7
+  have qn50:=q
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Main,dSpec47] at hmt ht
+  have rlo:16≤ H:=by clear * - range;omega
+  have rhi:H≤16:=by clear * - range;omega
+  let s:=2*K-w+3*i-4*v-b
+  let y:=3*r-2*G
+  obtain ⟨hs0,hy,hy',py,hy3,ext,va,sy,yi,ie⟩:=numMain50 qn50 b0 bi so src sv hwr h2r h5 s y rfl rfl
+  clear qn50
+  have cutU:0≤487296*s+509388*a+16383*H-435480*e+178224*v+2422872*i-1454124*b:=by
+   clear * - he hi hv b0 bi ie ha va hs0 sy rlo rhi
+   clear_value s
+   by_cases vv:v=1
+   ·have:=va vv
+    omega
+   by_cases ii:i=1
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
+  unfold s at cutU
+  have cutW:0≤-571500*a+487296*y+59535*H-261288*e-1062576*v+2330856*i-1164852*b:=by
+   clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
+   clear_value y
+   by_cases vv:v=1
+   ·have:=va vv
+    omega
+   by_cases ii:i=1
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
+  unfold y at cutW
+  have cutY:0≤2697*a+26801*y+1984*H-43548*e-46500*v+290529*i-161493*b:=by
+   clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
+   clear_value y
+   by_cases vv:v=1
+   ·have:=va vv
+    omega
+   by_cases ii:i=1
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
+  unfold y at cutY
+  rcases hmc with h|h|h|h
+  ·obtain u|u|u|u|u|u|u|u:=ht h
+   ·linarith
+   ·linarith
+   ·linarith
+   ·have modL:(s+3*a-3*i+4*v+b+2-5*e)%10=0:=by
+     unfold s
+     clear * - hp hwr h range u
+     omega
+    have cutUM3:0≤487296*s+509388*a-2373*H-435480*e+178224*v+2422872*i-1454124*b:=by
+     clear * - he hi hv b0 bi ie ha va hs0 modL rlo rhi
+     clear_value s
+     by_cases vv:v=1
+     ·have:=va vv
+      omega
+     by_cases ii:i=1
+     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
+    unfold s at cutUM3
+    linarith
+   ·linarith
+   ·have modL:(s+3*a-3*i+4*v+b+6-5*e)%10=0:=by
+     unfold s
+     clear * - hp hwr h range u
+     omega
+    have cutUM5:0≤487296*s+509388*a-59859*H-435480*e+178224*v+2422872*i-1454124*b:=by
+     clear * - he hi hv b0 bi ie ha va hs0 modL rlo rhi
+     clear_value s
+     rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+     ·omega
+     all_goals
+      rcases numA4 ha with av|av|av|av|av<;>omega
+    unfold s at cutUM5
+    linarith
+   ·linarith
+   ·rcases h7 h u.1 with h7|h7
+    ·have modH:(y+32)%3=0:=by clear * - yi h range;omega
+     have cutWM1:0≤-571500*a+487296*y-12735*H-261288*e-1062576*v+2330856*i-1164852*b:=by
+      clear * - he hi hv b0 bi ie ha va hy hy3 hy' py modH rlo rhi
+      clear_value y
+      by_cases vv:v=1
+      ·have:=va vv
+       omega
+      by_cases ii:i=1
+      ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+      rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
+     unfold y at cutWM1
+     linarith
+    ·linarith
+  ·have vm:=hmt (by linarith)
+   rcases hmt2 h.1 with u|u|u
+   ·linarith
+   ·linarith
+   ·have modH:(y+64)%3=0:=by clear * - yi h range;omega
+    have cutWM2:0≤-571500*a+487296*y-10359*H-261288*e-1062576*v+2330856*i-1164852*b:=by
+     clear * - he hi hv b0 bi ie ha va hy hy3 hy' py modH rlo rhi
+     clear_value y
+     by_cases vv:v=1
+     ·have:=va vv
+      omega
+     by_cases ii:i=1
+     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
+    unfold y at cutWM2
+    linarith
+  ·have vm:=hmt (by linarith)
+   rcases hmt3 h.1 with u|u|u
+   ·linarith
+   ·linarith
+   ·linarith
+  ·have vm:=hmt (by linarith)
+   by_cases lg:G≤5*H
+   all_goals linarith
+end
+section
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 5000
+open Point39
+theorem Point39.validPE49Aux16BigR0:Valid43 16 auxSpecE45 ⟨12380,12380,2893,11800,8852,6489,1012,0,0,3120,29516,64774,32357,0,520⟩:=by
+ constructor
+ ·intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Point39.Zero,auxSpecE45,zero_mul] at cost
+  clear hsp
+  have zlo:16≤H:=by clear * - range;omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
+  have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
+  have vw:v-i≤K+w:=by
+   clear * - hi hK hn hv hv3 vk
+   by_cases vv:v=1
+   ·have:=hv3 vv
+    by_cases neg:w<0
+    ·have:=(hv3 vv).2.2.2 neg
+     omega
+    omega
+   omega
+  have vi0:i+v+e≤1:=by
+   clear * - hi hv hv3 src he
+   by_cases vv:v=1
+   ·have:=hv3 vv;omega
+   by_cases ii:i=1
+   ·have:=src ii;omega
+   omega
+  have pos:12380*(K-r+w)≤12380*K+12380*r-2893*w-8852*e-29516*v+64774*i-32357*b:=by
+   linarith
+  have neg: -12380*(K-r+w)-8852≤12380*K+12380*r-2893*w-8852*e-29516*v+64774*i-32357*b:=by
+   linarith
+  have negE:(K-r+w)%2=0 → -12380*(K-r+w)≤12380*K+12380*r-2893*w-8852*e-29516*v+64774*i-32357*b:=by
+   intro tm
+   have hk:e+2*v-i≤K:=by
+    clear * - vk tm hi hv hp he so b0 hn hv3 src
+    by_cases h:v=1
+    ·have:=hv3 h;omega
+    by_cases h:i=1
+    ·have:=src h;omega
+    omega
+   have hu:e+2*v≤K+w:=by
+    clear * - tm hp he vw vi0 hi hv
+    omega
+   linarith
+  rcases cost with h|h|h|h|h|h|h|h
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·linarith
+  ·linarith
+  ·linarith
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·have bg:=negE (by clear * - h mod16;omega)
+   linarith
+  ·by_cases eq:4*(K-r+w)= -2*H
+   ·have bg:=negE (by clear * - eq mod16;omega)
+    linarith
+   have more:4*(K-r+w)≤ -2*H-4:=by clear * - h eq mod16;omega
+   linarith
+ ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz evenH hG hw hcase parity hY
+  have qn50:=q
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[auxSpecE45,zero_mul,add_zero] at hY
+  obtain ⟨va,residual,rG,re⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
+  clear qn50
+  have lo:16≤H:=by clear * - range;omega
+  have hiH:H≤16:=by clear * - range;omega
+  rcases hcase with h|h
+  ·linarith
+  ·rcases parity with pa|pa|pa<;>linarith
+ ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
+  have qn50:=q
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Near,auxSpecE45] at hN
+  obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
+  obtain ⟨hre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
+  clear qn50
+  have lo:16≤H:=by clear * - range;omega
+  have hiH:H≤16:=by clear * - range;omega
+  have hf:0≤12380*K+12380*r-2893*w-8852*e-29516*v+64774*i-32357*b:=by
+   clear * - hkw he hi hv hr hs3 b0 bi hp hre hrv hw1 src hv3
+   by_cases sm:r≤1
+   ·by_cases rr:r=1
+    ·have:=hw1 rr
+     omega
+    omega
+   by_cases odd:e=1
+   ·have ge:3≤ r:=by omega
+    linarith
+   have even:e=0:=by omega
+   linarith
+  rcases hG with h|h|h
+  ·have hd:=hY1 h
+   clear hY0 hY1 hhi
+   rcases hd with u|u|u|u
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
+    have ve:i+v≤ e:=by
+     have vp:=hv3.2
+     clear * - hi hv he vp src
+     by_cases h:v=1
+     ·have:=vp h;omega
+     by_cases h:i=1
+     ·have:=src h;omega
+     omega
+    have rh:H≤2*(r+i):=by
+     rcases hM with hm|hm
+     ·linarith
+     ·linarith
+    have ev:H+2*e≤2*r+4*i:=by
+     obtain ⟨l,hl⟩:=hv3.1
+     clear * - hl hp rh he hi
+     omega
+    linarith
+   ·linarith
+  ·have hY:=hY0 (by clear * - h hH;omega)
+   clear hY0 hY1
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+  ·have hY:=hY0 (by clear * - h hH;omega)
+   clear hY0 hY1
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+   ·have hh:=hhi big
+    linarith
+   ·linarith
+ ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz hmc hw hwr h2r h5 hmt hmt2 hmt3 ht
+  have qn50:=q
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Main,auxSpecE45] at hmt ht
+  have rlo:16≤ H:=by clear * - range;omega
+  have rhi:H≤16:=by clear * - range;omega
+  let s:=2*K-w+3*i-4*v-b
+  let y:=3*r-2*G
+  obtain ⟨hs0,hy,hy',py,hy3,ext,va,sy,yi,ie⟩:=numMain50 qn50 b0 bi so src sv hwr h2r h5 s y rfl rfl
+  clear qn50
+  have cutU:0≤480396*s+524808*a+39198*H-531120*e+150624*v+2445252*i-1461024*b:=by
+   clear * - he hi hv b0 bi ie ha va hs0 sy rlo rhi
+   clear_value s
+   by_cases vv:v=1
+   ·have:=va vv
+    omega
+   by_cases ii:i=1
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
+  unfold s at cutU
+  have cutW:0≤-549828*a+480396*y+67524*H-318672*e-1062576*v+2331864*i-1164852*b:=by
+   clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
+   clear_value y
+   by_cases vv:v=1
+   ·have:=va vv
+    omega
+   by_cases ii:i=1
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
+  unfold y at cutW
+  have cutY:0≤19782*a+18166*y+157568*H-53112*e-28536*v+277224*i-157002*b:=by
+   clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
+   clear_value y
+   by_cases vv:v=1
+   ·have:=va vv
+    omega
+   by_cases ii:i=1
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
+  unfold y at cutY
+  rcases hmc with h|h|h|h
+  ·obtain u|u|u|u|u|u|u|u:=ht h
+   ·linarith
+   ·linarith
+   ·linarith
+   ·linarith
+   ·linarith
+   ·have modL:(s+3*a-3*i+4*v+b+6-5*e)%10=0:=by
+     unfold s
+     clear * - hp hwr h range u
+     omega
+    have cutUM5:0≤480396*s+524808*a-53994*H-531120*e+150624*v+2445252*i-1461024*b:=by
+     clear * - he hi hv b0 bi ie ha va hs0 modL rlo rhi
+     clear_value s
+     rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+     ·omega
+     all_goals
+      rcases numA4 ha with av|av|av|av|av<;>omega
+    unfold s at cutUM5
+    linarith
+   ·have modH:(y+32)%3=0:=by clear * - yi h range;omega
+    have cutWM1:0≤-549828*a+480396*y-7464*H-318672*e-1062576*v+2331864*i-1164852*b:=by
+     clear * - he hi hv b0 bi ie ha va hy hy3 hy' py modH rlo rhi
+     clear_value y
+     by_cases vv:v=1
+     ·have:=va vv
+      omega
+     by_cases ii:i=1
+     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
+    unfold y at cutWM1
+    linarith
+   ·linarith
+  ·have vm:=hmt (by linarith)
+   rcases hmt2 h.1 with u|u|u
+   ·linarith
+   ·linarith
+   ·linarith
+  ·have vm:=hmt (by linarith)
+   rcases hmt3 h.1 with u|u|u
+   ·linarith
+   ·linarith
+   ·linarith
+  ·have vm:=hmt (by linarith)
+   by_cases lg:G≤5*H
+   all_goals linarith
+end
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+end
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 5400
+theorem beginE53 (t:Window) (k:FifthJet.Trial)
+  (H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S:ℤ)
+  (db dt back:ℤ) (dbn:0≤ db) (dtn:0≤ dt)
+  (hk:2*K=degK)
+  (hc:4*c≤4*zDen+degY)
+  (hl:Λ ≤ -H)
+  (hx:4*xT≤8*zDen+degY)
+  (hi:low≤nLow)
+  (hs41:2*S≤k.price42 zDen (degY-4*zDen) (8*zDen+2*degK-4*degU-4*degR))
+  (skip41:k=.skip→171966464+244*zDen+134*degY+640*nThree≤118*degK+304*degU+152*degR+640*nLow)
+  (range:t.bound H)
+  (minY:4*zDen+2*H≤ degY)
+  (caps:B6444Jet.Caps47 H zDen degY joint)
+  (a0 S2:ℤ)
+  (pair:a0=0∨(a0=(if H=64 then 2 else 3)∧S2≤ S-H))
+  (allD:k=.psi → ∀ (a t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→a=a0 →
+   Range43 t' H→(t'= -512→zDen=0)→P.V=0 →
+   ValidD50 t' a (dSpec47 a) P Q→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db)
+    (524288+zDen) degY c Λ xT V zDen nThree low nOne joint ((14-a)*S+a*S2)+Q*back)
+  (all: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0 →
+   ValidE50 t' (specE45 k) P Q→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back) (a65:ℚ)
+  (credits65:H=16→k≠.skip→ (k=.aux→ledgerA65 degR zDen degK degU degY nLow nOne nThree) ∧ (k=.psi→ledgerP65 degR zDen degK degU degY nLow nOne nThree a65)):
+  (DirectCaps67 degR zDen degK degU degY nLow nOne nThree a65 ∨ H=16 ∧ k=.psi) ∨ (32≤H∧k≠.skip):=by
+ have hH:16≤ H:=by
+  clear * - range
+  cases t<;>simp only[Window.bound] at range<;>omega
+ have hzeta:4*zDen+32≤degY:=by linarith only[hH,minY]
+ by_cases ks:k=.skip
+ ·exact .inl (.inl (.skip (by exact_mod_cast hzeta) (by exact_mod_cast skip41 ks)))
+ by_cases hh:H=16
+ ·cases k
+  ·rcases pair with hα | ⟨hα,hs2⟩
+   ·have paid:=allD rfl 0 16 ⟨10883,13850,4992,9705,7258,635,1572,0,0,0,29516,64746,32357,0,41⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49Flat16BigR0.fee50 (by decide)
+    simp only[Weight.score] at paid
+    simp only[FifthJet.Trial.price42] at hs41
+    rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
+    ·rw[max_eq_left cut] at hs41
+     have am:30821943552+47064*zDen+22657*degY+118064*nThree+129428*nOne≤21766*degK+55400*degU+19968*degR+258984*nLow:=by linarith only[hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+     exact .inl (.inr ⟨hh,rfl⟩)
+    ·rw[max_eq_right cut] at hs41
+     have am:30821943552+28696*zDen+22657*degY+118064*nThree+129428*nOne≤26358*degK+46216*degU+10784*degR+258984*nLow:=by linarith only[hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+     exact .inl (.inr ⟨hh,rfl⟩)
+   ·rcases caps.level16_64 hh with further | further
+    ·have paid:=allD rfl 3 16 ⟨35617,43779,23175,21120,79396,1570,2109,0,0,0,95461,100000,0,0,151⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl validUpper16_64.fee50 (by decide)
+     simp only[Weight.score] at paid
+     simp only[FifthJet.Trial.price42] at hs41
+     rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
+     ·rw[max_eq_left cut] at hs41
+      have am:46446755904+68538*zDen+147437*degY+190922*nThree≤35617*degK+87558*degU+46350*degR+200000*nLow:=by linarith only[further,hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+      exact .inl (.inr ⟨hh,rfl⟩)
+     ·rw[max_eq_right cut] at hs41
+      have am:46446755904+34714*zDen+147437*degY+190922*nThree≤44073*degK+70646*degU+29438*degR+200000*nLow:=by linarith only[further,hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+      exact .inl (.inr ⟨hh,rfl⟩)
+    ·have paid:=allD rfl 3 16 ⟨15272,17768,10804,8839,10427,2768,803,0,0,0,39720,40000,0,3463,67⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl validLower16_64.fee50 (by decide)
+     simp only[Weight.score] at paid
+     simp only[FifthJet.Trial.price42] at hs41
+     rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
+     ·rw[max_eq_left cut] at hs41
+      have am:1970069770240+2519616*zDen+1186859*degY+7626240*nThree≤1466112*degK+3411456*degU+2074368*degR+7680000*nLow:=by linarith only[further,hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+      exact .inl (.inr ⟨hh,rfl⟩)
+     ·rw[max_eq_right cut] at hs41
+      have am:1970069770240+1078848*zDen+1186859*degY+7626240*nThree≤1826304*degK+2691072*degU+1353984*degR+7680000*nLow:=by linarith only[further,hs2,hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+      exact .inl (.inr ⟨hh,rfl⟩)
+  ·have paid:=all 16 ⟨12380,12380,2893,11800,8852,6489,1012,0,0,3120,29516,64774,32357,0,520⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49Aux16BigR0.fee50 (by decide)
+   simp only[Weight.score] at paid
+   simp only[FifthJet.Trial.price42] at hs41
+   have am:30813519104+3696*zDen+23719*degY+118064*nThree+129428*nOne≤24760*degK+49520*degU+11572*degR+259096*nLow:=by linarith only[hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+   exact .inl (.inl (.aux16m0 (by exact_mod_cast hzeta) (by exact_mod_cast am) ((credits65 hh ks).1 rfl)))
+  ·exact (ks rfl).elim
+ have h32:32≤ H:=by
+  clear * - range hh
+  cases t<;>simp only[Window.bound] at range<;>omega
+ exact .inr ⟨h32,ks⟩
+def picked53:FifthJet.Trial → Mode53
+ | .psi => .p
+ | .aux => .a
+ | .skip => .a
+theorem picked53.ne (k:FifthJet.Trial):picked53 k≠.even:=by cases k<;>decide
+theorem picked53.ng (k:FifthJet.Trial):picked53 k≠.g:=by cases k<;>decide
+theorem picked53.nf (k:FifthJet.Trial):picked53 k≠.f:=by cases k<;>decide
+theorem picked53.bare (k:FifthJet.Trial) (b:ℤ):(picked53 k).bare b=0:=by cases k<;>rfl
+variable {m b ν y z:ℤ}
+private theorem psiInfo53 (h:FifthJet.Trial.HigherE45 .psi m b ν y)
+  (pole:m=0→0< z→min 0 b≤ y):Info psiSpecE45 m b ν y z:=by
+ have x:=psiInfo h.1 pole
+ exact ⟨x.floor,x.mult,x.plain,x.pole,x.left,x.right,x.n1,
+  fun a b=> (h.2.2.1 rfl a b).1,x.n4,x.m0,x.m1,x.m2,fun a=> (h.2.1 rfl a).2,x.m4,x.m5,
+  fun a b=> ⟨(h.2.1 rfl a).1 b,rfl⟩,x.m7,x.pos,x.mn,fun a b=> (h.2.2.1 rfl a b).2⟩
+private theorem auxInfo53 (h:FifthJet.Trial.HigherE45 .aux m b ν y):
+  Info auxSpecE45 m b ν y z:=by
+ have x:=auxInfo (z:=z) h.1
+ exact ⟨x.floor,x.mult,x.plain,x.pole,x.left,x.right,x.n1,x.n2,x.n4,
+  x.m0,x.m1,x.m2,x.m3,x.m4,x.m5,x.m6,x.m7,x.pos,x.mn,h.2.2.2 rfl⟩
+theorem picked53.read {k:FifthJet.Trial} {H G:ℤ} (ks:k≠.skip)
+  (w:FifthJet.Trial.HigherE45 k (G/H) b ν y)
+  (pole:k=.psi→G/H=0→0<z→min 0 b≤ y) :
+  (picked53 k).book H G z b ν y:=by
+ cases k with
+ | psi=>exact psiInfo53 w (pole rfl)
+ | aux=>exact auxInfo53 w
+ | skip=>exact (ks rfl).elim
+theorem picked53.fee {k:FifthJet.Trial} {S z y Δ:ℤ} (ks:k≠.skip)
+  (h:2*S≤k.price42 z (y-4*z) Δ):
+  Fee53 (picked53 k) z y Δ S:=by
+ cases k with
+ | psi=>simp only[Fee53,picked53,FifthJet.Trial.price42] at h ⊢;exact_mod_cast h
+ | aux=>simp only[Fee53,picked53,FifthJet.Trial.price42] at h ⊢;exact_mod_cast h
+ | skip=>exact (ks rfl).elim
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end UnitSpecE53
 
-set_option Elab.async false
+section UnitPEMoveE48
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 5000
+open Point39
+open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+open B6430Wall1Hasse2
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
+  (hc:c=G-H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
+ obtain ⟨m,rfl⟩:=hd
+ rw[Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
+ have hp:4≤m:=by by_contra! h;nlinarith only[h,hg,hH]
+ have mm:4≤m-m%2:=by omega
+ nlinarith only[mm,hH,hc]
+private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
+  (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
+ by_cases hb:b≤14
+ ·left;nlinarith only[hb,hH,ht]
+ right
+ nlinarith only[le,ht,hH,hb]
+namespace Point39
+variable {m b ν y z:ℤ}
+private theorem psiInfoE45 (h:FifthJet.Trial.HigherE45 .psi m b ν y)
+  (pole:m=0→0< z→min 0 b≤ y):Info psiSpecE45 m b ν y z:=by
+ have x:=psiInfo h.1 pole
+ exact ⟨x.floor,x.mult,x.plain,x.pole,x.left,x.right,x.n1,
+  fun a b=> (h.2.2.1 rfl a b).1,x.n4,x.m0,x.m1,x.m2,fun a=> (h.2.1 rfl a).2,x.m4,x.m5,
+  fun a b=> ⟨(h.2.1 rfl a).1 b,rfl⟩,x.m7,x.pos,x.mn,fun a b=> (h.2.2.1 rfl a b).2⟩
+private theorem auxInfoE45 (h:FifthJet.Trial.HigherE45 .aux m b ν y):
+  Info auxSpecE45 m b ν y z:=by
+ have x:=auxInfo (z:=z) h.1
+ exact ⟨x.floor,x.mult,x.plain,x.pole,x.left,x.right,x.n1,x.n2,x.n4,
+  x.m0,x.m1,x.m2,x.m3,x.m4,x.m5,x.m6,x.m7,x.pos,x.mn,h.2.2.2 rfl⟩
+end Point39
+theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+  (a48:MoveAt48 db dt kind n) (pr:TerminalPointRows kind n)
+  (j:ℕ) (hj:4≤j)
+  (b Λ h c:ℤ) (t:ℤ) (bc:ℤ) (branch:FifthJet.Branch) (V:ℤ)
+  (k:FifthJet.Trial) (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:ValidE50 t (specE45 k) P Q)
+  (plus:0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B) (bcz:kind=.zero→bc=0)
+  (range:Range43 t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance)
+  (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection)
+  (hsp:t= -512→n.secondDenominator=0):
+  let H:ℤ:=((2^j:ℕ):ℤ)
+  let r:=2*n.terminalDenominator+n.finalSource
+  let w:=n.secondNumerator-n.firstDirection
+  let δ:=kind.lowAllowance
+  let v:=kind.threeCredit
+  let G:=n.secondNumerator
+  let K:=n.determinantRoot
+  let e:=n.finalSource
+  H∣G→H∣n.secondDenominator →
+  c=G-H*((G/H) % 2) →
+  H*b=4*(n.secondDenominator+K-r+w) →
+  -H≤Λ→(b % 2=0→0≤Λ) →
+  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
+  (G=H→0<b→b % 4=1→0≤h) →
+  (G=0→b = -1 → -1≤h) →
+  FifthJet.Local branch (G/H) b 0 (Λ/H) V →
+  (0<n.secondDenominator→0≤V) →
+  FifthJet.Trial.HigherE45 k (G/H) b 0 S →
+  (k=.psi→G/H=0→0< n.secondDenominator→min 0 b≤ S) →
+  (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
+   b=0∧∃ ν:ℤ,0<ν ∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
+    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
+    FifthJet.Local branch (G/H) b ν (Λ/H) V∧FifthJet.Trial.HigherE45 k (G/H) b ν S) →
+  ∀ρ:ℤ,0≤ρ→8*(K-2*db-dt)-4*(w+db)-34-31*δ≤ρ →
+  5*(8*(K-2*db-dt)-4*(w+db)-34-31*δ)-40*(r-db-dt)+
+  boost51 (8*(K-2*db-dt)-4*(w+db)-34-31*δ) dt≤3*ρ →
+  0≤P.score (K-2*db-dt) (r-db-dt) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
+ intro H r₀ w₀ δ v G K₀ e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear ρ qn qh bo
+ rcases a48 with ⟨rfl,rfl⟩|⟨rfl,raw⟩|⟨rfl,d,B,m,htd,raw⟩
+ ·simp only[mul_zero,sub_zero,add_zero] at qh bo ⊢
+  exact Point39.applyE45 pr j hj b Λ h c t bc branch V k S P pzero Q qp val range bc0 bci so hsp hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear ρ qn ⟨qh,fun _ rise => by
+   unfold boost51 at bo
+   rw[if_pos (by omega)] at bo
+   exact bo⟩
+ ·let spec:=specE45 k
+  let τ:=S
+  have step (ν:ℤ) (_:FifthJet.Local branch (G/H) b ν (Λ/H) V)
+    (w0:FifthJet.Trial.HigherE45 k (G/H) b ν S):Info spec (G/H) b ν τ n.secondDenominator:=by
+   unfold spec τ
+   cases k with
+   | psi=> exact psiInfoE45 w0 (strong rfl)
+   | aux=> exact auxInfoE45 w0
+   | skip=> exact skipInfo w0.1
+  have lp:=step 0 old fresh
+  obtain ⟨dK,dr,dw,de⟩:=raw.paid pr
+  change K₀-2*db=_ at dK
+  change r₀-db=_ at dr
+  change w₀+db=_ at dw
+  change e=0 at de
+  have d0:δ=0:=raw.low
+  have v0:v=0:=raw.three
+  have g0:G=0:=raw.noG
+  have i0:bc=0:=by change bc≤δ at bci;omega
+  have h0:=hh0 g0
+  rw[g0] at lp hc
+  rw[dK,dr,dw,g0,de,d0,v0,i0]
+  have hzd:=pr.second_denominator_nonneg
+  obtain ⟨hH,h16,_,_⟩:=H_properties j hj
+  change 16≤ H at hH
+  change 16∣H at h16
+  have c0:c=0:=by simpa using hc
+  have hX: -2*H≤ H*h:=by nlinarith only[hH,hh]
+  have q:Point6435 0 0 0 0 0 0 0 H 0 c Λ (H*h):=
+   ⟨hH,c0.ge,hL,hX,by decide,by decide,by decide,by decide,by decide,by decide,by decide,
+    by decide,by decide,by decide⟩
+  have zz:=zeroCost (0-0+0) hH hzd hzdiv
+   (by linarith only[hb,dK,dr,dw]) hL0 h0 (hp g0) lp
+  have v:=val.zero (b:=0) q range (by decide) (by decide) (by decide)
+   (by decide) hzd hsp (Int.emod_eq_zero_of_dvd h16) (by decide) (by decide)
+   (by decide) (by decide) zz 0 (by decide) (by norm_num)
+  simp only[Weight.score,Weight.localPrice,pzero,ite_self,mul_zero,zero_mul,zero_add,sub_self] at v ⊢
+  linarith only[v,mul_nonneg qp qn]
+ subst dt
+ simp only[mul_zero,sub_zero,add_zero] at qh bo ⊢
+ let r:=r₀-3*d+d%2
+ let w:=w₀-d+d%2
+ let K:=K₀-2*d
+ let a:=n.leading-4*d+2*(d%2)
+ have sh:=raw.normalize pr
+ have v0:v=0:=raw.three
+ have hb:H*b=4*(n.secondDenominator+K-r+w):=by
+  unfold K r w
+  linarith only[hb]
+ obtain ⟨τρ,qn',qh',le⟩:=shiftPoint52 K r₀ w₀ δ d Q P.B P.C ρ
+  (by have:=raw.pos;omega) plus.2.2 qn qh bo
+ suffices hh:0≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
+   (if 0< G then e else 0) (H*S)+Q*τρ by
+  unfold Weight.score K r w at hh
+  unfold Weight.score
+  linarith only[le,hh]
+ let spec:=specE45 k
+ let τ:=S
+ have eq:P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
+   (if 0< G then e else 0) (H*S)=P.localPrice K r w G e c Λ (H*h) (H*τ)
+   n.secondDenominator v δ bc (if 0< G then e else 0):=by
+  unfold Weight.score Weight.localPrice τ
+  rw[pzero]
+  ring
+ rw[eq]
+ have step (ν:ℤ) (_:FifthJet.Local branch (G/H) b ν (Λ/H) V)
+   (w0:FifthJet.Trial.HigherE45 k (G/H) b ν S):Info spec (G/H) b ν τ n.secondDenominator:=by
+  unfold spec τ
+  cases k with
+  | psi=> exact psiInfoE45 w0 (strong rfl)
+  | aux=> exact auxInfoE45 w0
+  | skip=> exact skipInfo w0.1
+ have lp:=step 0 old fresh
+ obtain ⟨hH,h16,_,_⟩:=H_properties j hj
+ obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
+ have ⟨hr0,hK,hs⟩:=sh.basic pr.second_numerator_nonneg
+ have he:e=0∨e=1:=pr.second_source_simple
+ have hi:δ=0∨δ=1:=sh.low
+ have hi':0≤δ:=by omega
+ have hz:0≤n.secondDenominator:=pr.second_denominator_nonneg
+ have hX: -2*H≤H*h:=by nlinarith only[hH,hh]
+ have v1:v=1→False:=by omega
+ have q:Point6435 K r w e v δ a H G c Λ (H*h):=
+  ⟨hH,hc0,hL,hX,by clear * - he;omega,hi',by clear * - v0 hi;omega,hr0,sh.lead,hK,hs,
+   fun h=> (v1 h).elim,fun _=> by have par:=sh.parity;clear * - par he hr0;omega,sh.parity⟩
+ have so':4*v-3*δ+bc≤2*K-w:=raw.so pr bc bci bcz
+ rcases hGcase with h0|hg
+ ·obtain ⟨hw,gap,hn⟩:=sh.atZero h0
+  rw[h0] at q lp ⊢
+  rw[ite_eq_right (lt_irrefl (0:ℤ))]
+  have zz:=zeroCost (K-r+w) hH hz hzdiv
+   (by linarith only[hb]) hL0 (hh0 h0) (hp h0) lp
+  have mod16:H%16=0:=Int.emod_eq_zero_of_dvd h16
+  exact val.zero q range bc0 bci so' (sh.zero h0) hz hsp mod16 hw gap hn (fun h=> (v1 h).elim) zz τρ qn' qh'
+ have gp:0<G:=by clear * - hH hg;omega
+ have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
+ have hgh:H≤G:=by clear * - hH hg;omega
+ have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw[one_mul];exact hgh)
+ have hm:=charge37 hH hGdiv hc hgh
+ rw[ite_eq_left gp]
+ have he':=sh.pos gp
+ have ve44:v=1→e=1:=fun h=> (v1 h).elim
+ have far:w≤ r→(2*G-δ≤ r∨2*G+a≤ w+r) →
+   0≤P.localPrice K r w G e c Λ (H*h) (H*τ) n.secondDenominator v δ bc e:=by
+  intro hw ca
+  have py:=far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only[hb,zz]) hL0
+  exact val.far q range bc0 bci so' he' ve44 hz h16 hgh hw ca py
+   (farCost hH (by linarith only[hb,zz]) lp)
+ by_cases hcG:n.secondNumerator≤n.crossPolynomial
+ ·obtain ⟨h2g,hw⟩:=sh.atFar gp hcG
+  exact add_nonneg (far hw (Or.inl h2g)) (mul_nonneg qp qn')
+ have hLs:=(wall1_caseB_lt pr gp (lt_of_not_ge hcG)).2.2.2.1
+ by_cases hLf:0<a+2*G-w-r
+ ·have eq:n.leading+2*G-w₀-r₀=a+2*G-w-r:=by unfold a w r;ring
+  rw[eq] at hnear
+  obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,one,two⟩:=hnear gp hLf hLs
+  have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
+  have h3w:3*w≤2*r+3*δ-4*v:=by
+   rw[v0,mul_zero,sub_zero]
+   exact sh.atNear gp (lt_of_not_ge hcG) hkw
+  have hwit:4*(a+2*G-w-r)≤H*ν∨4*G-2*(r+δ)≤H*ν:=by
+   have:=pr.first_denominator_nonneg
+   have:=sh.first
+   rcases min_cases (a+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial) with h|h
+   ·rw[h.1] at hMin
+    exact Or.inl hMin
+   rw[h.1] at hMin
+   right
+   linarith only[sh.first,pr.first_denominator_nonneg,sh.pay,hMin]
+  have hhL:0≤Λ:=hL0 (by rw[hb0];decide)
+  have hhX: -H≤H*h:=by nlinarith only[hH,hh4 (by rw[hb0];exact dvd_zero 4)]
+  have haG:G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c):=by
+   rcases hm with hs'|hs'|hs'|hs'
+   ·exact .inl hs'
+   ·exact .inr (.inl hs')
+   ·exact .inr (.inr ⟨le_of_eq hs'.1.symm,hs'.2⟩)
+   ·exact .inr (.inr ⟨by clear * - hs' hH;omega,by clear * - hs' hH;omega⟩)
+  have nw:=nearCost hH hGdiv hg (step ν one two) hb0 hν hwit hΛ hx hx4
+  exact add_nonneg (val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h=> (v1 h).elim⟩ hhL hhX nw) (mul_nonneg qp qn')
+ by_cases hw:w≤r
+ ·exact add_nonneg (far hw (Or.inr (by clear * - hLf;omega))) (mul_nonneg qp qn')
+ obtain ⟨hwr,h2r₀,h5⟩:=sh.atMain (hH.trans hgh) (lt_of_not_ge hcG) (le_of_not_gt hLf) (lt_of_not_ge hw)
+ have h2r:w≤2*r+δ-4*v:=by rw[v0,mul_zero,sub_zero];exact h2r₀
+ ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
+  have hw':r<w:=lt_of_not_ge hw
+  have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
+  have tm:=costMainMult37 hH ht hL0 hh4
+  have m2:2*H≤ G→spec.rest*H≤H*τ:=by
+   intro mg
+   have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by clear * - hH;omega:0< H)).mpr mg
+   have bt:0≤b:=by by_contra! h';nlinarith only[ht,ht0,h',hH]
+   nlinarith only[lp.mult mt bt,hH]
+  have ch:G-H≤c:=by
+   have m0:(G/H)%2≤1:=by clear * - hH;omega
+   nlinarith only[hc,hH,m0]
+  have hm':G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*H≤ c∧G-H≤ c):=by
+   rcases hm with hs'|hs'|hs'|hs'
+   ·exact .inl hs'
+   ·exact .inr (.inl hs')
+   ·exact .inr (.inr (.inl hs'))
+   ·exact .inr (.inr (.inr ⟨hs'.1,charge4 hH hGdiv hc hs'.1,ch⟩))
+  exact val.main q range bc0 bci so' he' ve44 hz hm' hw' hwr h2r h5 m2 (fun _=> tm.1)
+   (fun _=> tm.2.imp (fun le=> ⟨le,bucket15 hH ht le⟩) id)
+   (fun hq=> mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) τρ qn' qh'.1
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+end UnitPEMoveE48
+
+section UnitAlphaWallHeight6436
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
@@ -35,12 +1272,12 @@ variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 attribute [local irreducible] refund49 rebate49 Ndom
 theorem native_terminal_wall1_window_global_E45
-  (book:Point39.PriceBookE45) (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:TSupport51 data cut pole T₀) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
+  (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:TSupport51 data cut pole T₀) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -62,8 +1299,8 @@ theorem native_terminal_wall1_window_global_E45
   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
   let nOne:ℚ:=(D.n1:ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
-  Erows45 degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
-  PERows49 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) degR zDen degK degU degY nLow nOne nThree ∧
+  (DirectCaps67 degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
+   Point39.Witness53 .p 16 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))) ∨
   Point39.Extra53 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)):=by
  let H:ℤ:=((2 ^ j:ℕ):ℤ)
  let JL:=J.map jK
@@ -234,10 +1471,6 @@ theorem native_terminal_wall1_window_global_E45
      (orderOneCredit D x) (alphaThreeCredit D x) (squarePolarAllowance D x) (refund49 D cut pole x:ℤ)
      (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x W)
      (if 0<ord x gV then ord x yV else 0)) ∧
-   (Point39.Retained43 t mode sel → 0≤(Point39.table t mode (Point39.selected43 t)).score (ord x kV) (2*ord x dV+ord x yV) (ord x gV-ord x rV)
-    (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H*ord x log)
-    (H*(ord x Rexpr - |ord x root|)) (H*ord x jet) (ord x zV) (alphaThreeCredit D x)
-    (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x W)) ∧
    (∀ (t':ℤ) (P':Point39.Weight) (Q':ℤ),0≤ Q' → Point39.Range43 t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
     P'.V=0 → Point39.ValidE50 t' (Point39.specE45 sel) P' Q' → 0≤ P'.A∧0≤ P'.B∧P'.C+4*Q'≤ P'.B →
    0≤P'.score (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp) (ord x gV-ord x rV+ord x dc)
@@ -418,16 +1651,6 @@ theorem native_terminal_wall1_window_global_E45
    unfold Point39.Line53.atSite at value
    exact value
   constructor
-  ·intro retained
-   refine Point39.apply39 pr j level (ord x root) (H*ord x log)
-    (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) t (orderOneCredit D x) mode (ord x jet)
-    (Point39.selected43 t) sel (ord x W) (Point39.ready43 t mode sel retained)
-    range one0 one hs zd hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1 hh_pole
-    jloc.forget poleJ wloc.forget.1 strongPole ?_
-   intro a b c
-   obtain ⟨w,z,wt,jt,yt,xt,uv,ww,jj⟩:=hnear a b c
-   exact ⟨w,z,wt,jt,yt,xt,uv,ww,jj.1⟩
-  constructor
   ·intro t' P' Q' qp rg sp vz val plus
    have zv:t'= -512 → (data.pointNumbers x m).secondDenominator=0:=by
     intro h
@@ -577,20 +1800,11 @@ theorem native_terminal_wall1_window_global_E45
     osum,asum] at total
    rw[hdG,hdY,hdR,hdD] at total
    exact total)
- have paid:=Point39.beginE53 book t mode sel H (spatialDegree R) (B.den.natDegree:ℤ)
+ have paid:=Point39.beginE53 t sel H (spatialDegree R) (B.den.natDegree:ℤ)
    (spatialDegree (nativeDeterminantValue p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-   ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (rebate49 D cut pole:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul jetCap hlow_sum
-   (by positivity) capW (fun ret => by
-    have hsum:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.1 ret)
-    simp only[Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
-     Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
-     terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree W sites hsub_W,
-     hone_sum,hth_sum,hdZ] at hsum
-    rw[hdG,hdY,hdR,hdD] at hsum
-    exact hsum) (fun ks => by
-    have bill:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.2.2 ks)
+   ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (rebate49 D cut pole:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul hlow_sum
+   capW (fun ks => by
+    have bill:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.2 ks)
     simp only[pay60,Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
      terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,terminal_sum_degree kV sites hsub_k,
      terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,terminal_sum_degree log sites hsub_log,
@@ -598,16 +1812,10 @@ theorem native_terminal_wall1_window_global_E45
     rw[hdG,hdY,hdR,hdD] at bill
     unfold U
     linarith only[bill,hdK,hc_cap,hlow_sum,hlog_le0,hsum_R_mul,hHpos])
-   range hrange min43 caps44 a0 (H*spatialDegree Wd) pair hcDiv (fun hh yy zz => by
-    have hYe:YE=Y41-512:=by
-     unfold YE Y41
-     rw[hh,yy,zz]
-     norm_num
-    rw[hYe] at capW0
-    exact capW0)
+   range min43 caps44 a0 (H*spatialDegree Wd) pair
    (fun psi a t' P' Q' qp ha rg sp vz val plus => by
     subst a
-    have sum43:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.2.1 psi t' P' Q' qp rg sp vz val plus)
+    have sum43:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.1 psi t' P' Q' qp rg sp vz val plus)
     simp only[Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
      Finset.sum_add_distrib,← Finset.mul_sum,
      terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
@@ -622,7 +1830,7 @@ theorem native_terminal_wall1_window_global_E45
      exact_mod_cast refund49_sum D cut pole sites
     exact sum43.trans (add_le_add_right (mul_le_mul_of_nonneg_left rec49 qp) _))
    (fun t' P' Q' qp rg sp vz val plus => by
-    have sum43:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.1 t' P' Q' qp rg sp vz val plus)
+    have sum43:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.1 t' P' Q' qp rg sp vz val plus)
     simp only[Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
      Finset.sum_add_distrib,← Finset.mul_sum,
      terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
@@ -649,9 +1857,19 @@ theorem native_terminal_wall1_window_global_E45
      push_cast at charge65 ⊢
      exact charge65)
  dsimp only
- rcases paid with early|⟨old,lo,ks⟩
- ·left;unfold U at early;push_cast at early ⊢;exact early
- refine Or.inr ⟨by unfold U at old;push_cast at old ⊢;exact old,?_⟩
+ rcases paid with src|⟨lo,ks⟩
+ ·left
+  rcases src with easy|⟨hh,psi⟩
+  ·left;unfold U at easy;push_cast at easy ⊢;exact easy
+  right
+  have w:=claim65 (by rw[psi];intro h;cases h)
+  rw[psi] at w
+  have heq:min H 2048=16:=by omega
+  rw[heq] at w
+  unfold U at w
+  push_cast at w ⊢
+  exact w
+ right
  have levels:=(Point39.choose53 j H rfl lo).1
  right
  refine ⟨(Point39.picked53 sel),min H 2048,Point39.picked53.ne sel,levels,(fun h=>False.elim (Point39.picked53.ng sel h)),?_⟩
@@ -661,101 +1879,6 @@ theorem native_terminal_wall1_window_global_E45
  exact claim
 end GlobalBridge
 end
-section
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 4000
-section GlobalBridge
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "I" => BinaryIRSProfile.Index
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "jK" => (algebraMap K L)
-local notation "ext" => extend jK
-attribute [local irreducible] Ndom
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
-variable {A:NativeAlphaData s p q R T}
-variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-theorem freeSupport53 (data:A.TerminalData B r):TSupport51 data 1 1 1:=by
- intro x m kind _ _
- left
- simp[planeMap]
-theorem native_terminal_wall1_rows_global_6436
-  (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
-  (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
-  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
-  (C₄ root:EL) (cPow:C₄^4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
-  (ratioPow:wall1NormalizedV A B j e C₄=root^(2^(j-4)))
-  (hdr:rationalDerivative root≠0)
-  (hRn:hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom≠0):
-  let degR:ℚ:=spatialDegree R
-  let zDen:ℚ:=(B.den.natDegree:ℤ)
-  let degK:ℚ:=spatialDegree (nativeDeterminantValue p q r)
-  let degY:ℚ:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-  let degU:ℚ:=(spatialDegree A.P:ℚ)+(spatialDegree B.next:ℚ)+degY
-  let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
-  let nOne:ℚ:=(D.n1:ℤ)
-  let nThree:ℚ:=(D.n3:ℤ)
-  WallRows45 (B6407LowTangent.nativeDegreeOne D) (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) degR zDen degK degU degY nLow nOne nThree:=by
- have all (t:Point39.Window) (range:t.bound ((2^j:ℕ):ℤ))
-   (tnsp:t≠.sp)
-   (hrange:t=.h512→((2^j:ℕ):ℤ)=512∨1024≤((2^j:ℕ):ℤ)):
-   let degR:ℚ:=spatialDegree R
-   let zDen:ℚ:=(B.den.natDegree:ℤ)
-   let degK:ℚ:=spatialDegree (nativeDeterminantValue p q r)
-   let degY:ℚ:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-   let degU:ℚ:=(spatialDegree A.P:ℚ)+(spatialDegree B.next:ℚ)+degY
-   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
-   let nOne:ℚ:=(D.n1:ℤ)
-   let nThree:ℚ:=(D.n3:ℤ)
-   WallRows45 (B6407LowTangent.nativeDegreeOne D) (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) degR zDen degK degU degY nLow nOne nThree:=by
-  unfold WallRows45
-  by_cases g45:FifthJet.Trial.Zero45 (J.map jK) (e.map jK) root
-  ·by_cases s45:FifthJet.Trial.ZeroE45 (J.map jK) (e.map jK) root
-   ·rcases native_terminal_wall1_window_global_E45 Point39.checkedBookE45
-     data 1 1 1 one_ne_zero one_ne_zero one_ne_zero (freeSupport53 data) p0 bn qn p2 q2 r2 Tn norm width cap primitive j level J e Jn en df gPow dPow
-     C₄ root cPow ratioPow hdr hRn t range tnsp hrange s45 with hp48|hg48
-    ·exact Or.inr (Or.inr hp48)
-    ·left;simpa only [Polynomial.natDegree_one,Nat.cast_zero] using (GrowsMove48.pe hg48.1)
-   rcases native_terminal_wall1_window_global_P45 data 1 1 1 one_ne_zero one_ne_zero one_ne_zero (freeSupport53 data) p0 bn qn p2 q2 r2 Tn norm
-    width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn
-    t range tnsp hrange g45 s45 with hp48|hg48
-   ·exact Or.inr (Or.inl hp48)
-   ·left;simpa only [Polynomial.natDegree_one,Nat.cast_zero] using (GrowsMove48.pe hg48.1)
-  exact Or.inl (native_terminal_wall1_window_global_G45 data p0 bn qn p2 q2 r2 Tn norm
-   width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn
-   t range tnsp hrange g45)
- by_cases hj4:j=4
- ·subst j
-  exact all .h16 (by simp[Point39.Window.bound]) (fun h=> by cases h) (fun h=> by cases h)
- by_cases hj5:j=5
- ·subst j
-  exact all .h32 (by simp[Point39.Window.bound]) (fun h=> by cases h) (fun h=> by cases h)
- by_cases hj6:j=6
- ·subst j
-  exact all .h64 (by simp[Point39.Window.bound]) (fun h=> by cases h) (fun h=> by cases h)
- by_cases mid:j≤8
- ·have range:Point39.Window.h128.bound ((2^j:ℕ):ℤ):=by
-   have h:j=7∨j=8:=by omega
-   rcases h with rfl|rfl<;>simp[Point39.Window.bound]
-  exact all _ range (fun h=> by cases h) (fun h=> by cases h)
- have h9:9≤j:=by omega
- have h512:(512:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<2) h9
- have range:Point39.Window.h512.bound ((2^j:ℕ):ℤ):=by
-  unfold Point39.Window.bound
-  exact_mod_cast h512
- refine all _ range (fun h=> by cases h) ?_
- intro _
- by_cases hj9:j=9
- ·left;subst j;norm_num
- right
- have h1024:(1024:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<2) (by omega:10≤ j)
- exact_mod_cast h1024
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+end UnitAlphaWallHeight6436
+end Batch68AlphaWallHeight6436

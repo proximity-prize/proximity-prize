@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.AbRank60
+
 set_option linter.all false
 
-set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -281,7 +281,7 @@ theorem close (a:Rows65) {t h₀ h₁ B₀ B₁ E G J:K[X]}
  (bounds:∀i j,(a i j).natDegree≤cap m u j)
  (test:∀z∈S,∃L M:K[X],L≠0∧M≠0∧L.natDegree≤u∧M.natDegree≤m∧
    rowrel t h₀ h₁ E G J (row M (C (z^q)) L (C (z^q)^4)))
- (mb:m≤400000) (ub:u≤40000)
+ (mb:m≤400000) (ub:u≤42320)
  (gap:m+3*u+max m u+2*w+1000<t.natDegree):
  cof a 1*B₀+cof a 0*B₁=0:=by
  by_contra nz

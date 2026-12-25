@@ -1,7 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.GradedShearResultant6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
+
+section Batch68GroupOfExactP0Weight6407
 set_option linter.all false
 
-set_option Elab.async false
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
@@ -948,18 +951,18 @@ local notation (priority := high) "X" => Polynomial.X
 structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  lower:5242874≤ f.WF
  upper:f.WF<5872020
- weightCap:f.WF≤5646950
+ weightCap:f.WF≤5651500
  seed:wYZ q f.F≤1902
  height:mixed q f.F≤42*q
- charge:B6407LabelAlphabet.charge f<248400
+ charge:B6407LabelAlphabet.charge f<255600
 theorem gap_native (D:KerD45Data):
   G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
  unfold G_val
  simp only[KerD45Data.a0,KerD45Data.a1,KerD45Data.a2,KerD45Data.a3]
  rfl
 private theorem weight_from_shell (D:KerD45Data) (few:D.Az.card≤1483004)
-  (gap:G_val D.W_F D.k D.Az<73501):
-  D.W_F≤5571086+2*D.n3:=by
+  (gap:G_val D.W_F D.k D.Az<75501):
+  D.W_F≤5573086+2*D.n3:=by
  have a:=D.a_sum_eq_card
  have b:=D.a_le_n.2.2.2
  rw[gap_native] at gap
@@ -979,19 +982,19 @@ structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  shell:d.D.Az.card≤1483004
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- gapHi:G_val d.D.W_F d.D.k d.D.Az≤73500
+ gapHi:G_val d.D.W_F d.D.k d.D.Az≤75500
  density:2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az
  orderCap: ∀ i,d.D.k i≤3
- weightHi:d.D.W_F≤5571086+2*d.D.n3
- n3Cap:d.D.n3≤82800
- degreeHi:d.D.W_F≤5646950
+ weightHi:d.D.W_F≤5573086+2*d.D.n3
+ n3Cap:d.D.n3≤85200
+ degreeHi:d.D.W_F≤5651500
 theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
-  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<73501)
+  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<75501)
   (dense:2*(f.WF:ℤ)-6*wY+2< B6407Density.density f.k Az):
   LowRepresentative d:=by
  have low':d.D.Az.card≤1483004:=by rw[d.fitSet];omega
- have gp:G_val d.D.W_F d.D.k d.D.Az<73501:=by rw[d.weight,d.orders,d.fitSet];exact gap
+ have gp:G_val d.D.W_F d.D.k d.D.Az<75501:=by rw[d.weight,d.orders,d.fitSet];exact gap
  have dense':2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az:=by
   rw[d.weight,d.orders,d.fitSet]
   exact dense
@@ -1005,12 +1008,12 @@ theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   simp only[Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
   have cap:=kcap i
   omega
- have n3cap:d.D.n3≤82800:=by
+ have n3cap:d.D.n3≤85200:=by
   have a:=window.charge
   unfold B6407LabelAlphabet.charge at a
   omega
  have hi:=weight_from_shell d.D low' gp
- have degHi:d.D.W_F≤5646950:=d.weight.symm ▸ window.weightCap
+ have degHi:d.D.W_F≤5651500:=d.weight.symm ▸ window.weightCap
  exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,hi,n3cap,degHi⟩
 theorem native_plane_or_escape (D:KerD45Data)
   (detLoad:3*D.W_F-8*wY+1<2*(∑ i:I,detOrd (D.k i)))
@@ -1054,9 +1057,101 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- degreeHi:d.D.W_F≤5646950
+ degreeHi:d.D.W_F≤5651500
  orderCap: ∀ i,d.D.k i≤3
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExactP0Weight
 open Polynomial B6401Params B6407Table4Common
 set_option maxHeartbeats 600000
+end ProximityPrize.SubmissionBinaryLower.B6407ExactP0Weight
+end
+end Batch68GroupOfExactP0Weight6407
+
+section Batch68GroupOfNativePlaceOriginalResultantSum6407
+set_option linter.all false
+
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+section
+open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
+open B6407Table4NonK B6407ExteriorNative B6407TerminalResultant
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 7400
+local notation "K" => BinaryIRSProfile.Field
+local notation "L" => AlgebraicClosure K
+local notation "E" => FractionRing K[X]
+local notation "I" => BinaryIRSProfile.Index
+local notation "jK" => (algebraMap K L)
+local notation "ext" => (extend jK)
+local notation (priority := high) "X" => Polynomial.X
+private noncomputable def polarSupport41 (u:FractionRing L[X]):Finset L:=
+ (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
+private theorem polarSupport41_sum (u:FractionRing L[X]) (A:Finset L) (h:polarSupport41 u⊆A):
+  (∑ x∈A,ord x u)=spatialDegree u:=
+ sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)
+private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
+ fun e=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using e))
+theorem native_differentiated_pole_degree {D:KerD45Data} (S:KerD45Syzygy D)
+  (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
+  (p2:p^2=(D.gj 2*D.gj 0).derivative)
+  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
+  (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
+   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+  (Ds:nativeDifferentiatedProduct D q≠0) (cap: ∀ i,D.k i≤3)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261):
+  1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (nativeBetaCoefficient D))≤
+   spatialDegree (planeMap q*nativeShiftedQuotient S q r)+
+    spatialDegree (nativeDifferentiatedProduct D q)+4*((D.n0+D.n1:ℕ):ℤ):=by
+ let f:=nativeDifferentiatedProduct D q
+ let u:=nativeShiftedQuotient S q r
+ let w:=f*u
+ let g:=ext w
+ have un:u≠0:=native_shifted_quotient_nonzero S p0 q r q2 r2
+ have wn:w≠0:=mul_ne_zero Ds un
+ have On:rationalOdd (nativeBetaCoefficient D)≠0:=
+  fun z=> Ds (by unfold nativeDifferentiatedProduct;rw[z,mul_zero,general_derivative_zero])
+ let A:=polarSupport41 g ∪ threePolarNodes D
+ have row (x:L) (_:x∈A):
+   4*threeSiteIndicator D x≤ord x g+4*squarePolarAllowance D x:=by
+  have nn:0≤ squarePolarAllowance D x:=by
+   unfold squarePolarAllowance
+   split<;>omega
+  unfold threeSiteIndicator
+  by_cases hx:x∈threePolarNodes D
+  ·rw[if_pos hx]
+   obtain ⟨i,hi,ix'⟩:=Finset.mem_map.mp hx
+   have hk:D.k i=3:=(Finset.mem_filter.mp hi).2
+   have ix:x=jK (BinaryIRSProfile.domain i):=ix'.symm
+   have h:=native_general_differentiated_place_three41 S p0 bn p q r qn p2 q2 r2 R T norm Ds i hk x ix
+   change 4≤ ord x g at h
+   omega
+  ·rw[if_neg hx]
+   have h:=native_general_differentiated_place S p0 bn p q r qn p2 q2 r2 R T norm Ds cap x
+   change -4*squarePolarAllowance D x≤ ord x g at h
+   omega
+ have res:=Finset.sum_le_sum row
+ rw[← Finset.mul_sum,sum_threeSiteIndicator_eq D cap A Finset.subset_union_right,
+  Finset.sum_add_distrib,←Finset.mul_sum,polarSupport41_sum g A Finset.subset_union_left] at res
+ have lo:=sum_allowance_le D A
+ rw[spatialDegree_extend jK _ wn] at res
+ have deg:4*(D.n3:ℤ)≤ spatialDegree w+4*((D.n0+D.n1:ℕ):ℤ):=by omega
+ have qDegree:=native_nonsquare_q_degree bn q qn q2 width On
+ rw[show spatialDegree w=spatialDegree f+spatialDegree u from spatialDegree_mul Ds un] at deg
+ change 1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (nativeBetaCoefficient D))≤
+  spatialDegree (planeMap q*u)+spatialDegree f+4*((D.n0+D.n1:ℕ):ℤ)
+ rw[spatialDegree_mul (nz _ qn) un,spatialDegree_algebraMap]
+ omega
+end
+section
+open B6407Table4Common B6407Table4Common.KerD45Syzygy B6407Table4Common.KerD45Data B6407P0Profile
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped BigOperators
+set_option maxRecDepth 3400
+set_option maxHeartbeats 1000000
+local notation "I" => BinaryIRSProfile.Index
+end
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end
+end Batch68GroupOfNativePlaceOriginalResultantSum6407

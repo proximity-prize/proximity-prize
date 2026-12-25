@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalData6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaSecondInfinity6407
+
 set_option linter.all false
 
-set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -20,7 +20,7 @@ theorem TerminalData.det_ne (d:TerminalData A B r) :
  d.det.symm ▸ pow_ne_zero _ d.root_ne
 theorem TerminalData.S_ne (d:TerminalData A B r):d.S≠0:=mul_ne_zero d.det_ne d.direction_ne
 theorem TerminalData.direction_degrees (d:TerminalData A B r) (bn:D.gj 1≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021) :
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261) :
   let k:=spatialDegree (nativeDeterminantValue p q r)
   let fo:=spatialDegree (rationalOdd A.layer.next)
   let d₂:=spatialDegree B.next
@@ -44,7 +44,7 @@ theorem TerminalData.direction_degrees (d:TerminalData A B r) (bn:D.gj 1≠0)
   2*spatialDegree k+2*spatialDegree R-1048576-spatialDegree (rationalOdd A.layer.next)+spatialDegree B.next
  linarith only[rDegree,foEq]
 theorem TerminalData.signed_degree_rows (d:TerminalData A B r) (bn:D.gj 1≠0) (qn:q≠0)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021) :
+  (q2:q^2=(D.gj 2*D.gj 1).derivative) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261) :
   let k:=spatialDegree (nativeDeterminantValue p q r)
   let e:=spatialDegree (planeMap q*nativeShiftedQuotient s q r)
   let φ:=spatialDegree (rationalOdd (nativeBetaCoefficient D))

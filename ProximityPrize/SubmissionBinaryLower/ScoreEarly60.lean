@@ -2,18 +2,12 @@ import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_big_01
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_high_01
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_joint_01
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_range_01
-import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_big_01
-import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_high_01
-import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_joint_01
-import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_range_01
-import ProximityPrize.SubmissionBinaryLower.StableGuard63
-import ProximityPrize.SubmissionBinaryLower.EarlyPsi64
+import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_5_01
 import ProximityPrize.SubmissionBinaryLower.EarlyAux64
-import ProximityPrize.SubmissionBinaryLower.EarlySkip64
 import ProximityPrize.SubmissionBinaryLower.Strong53
+
 set_option linter.all false
 
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 22000000
@@ -41,41 +35,69 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
   simp only[MixFee62] at mfee
   rcases split with ⟨cut,h⟩|⟨cut,h⟩
   ·rw[max_eq_left cut] at fee mfee
-   rcases band.layer16 rfl with small|big|boundJ
+   rcases band.joint16 rfl with big|⟨slab,small|boundJ⟩
+   ·exfalso
+    linarith only[b.hz,b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross13,fee,band.cap,band.cc,band.xx,mfee,s4_big_01,s4_range_01,big]
    ·constructor
-    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_range_01,small]
-    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,small]
-    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,mfee,h,s4_range_01,small]
-    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_range_01,small]
-    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,h,s4_high_01,s4_range_01,small]
-    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,mfee,h,s4_range_01,small]
-    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,mfee,h,s4_range_01,small]
-    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_range_01,small]
-    ·linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,h,s4_high_01,s4_range_01,small]
-    ·linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r2,b.r3,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_range_01,small]
-    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,small]
-   ·exfalso
-    linarith only[b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.short63,gate.cross15,fee,band.cap,band.cc,band.xx,mfee,s4_big_01,s4_high_01,big]
-   ·exfalso
-    linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_range_01,slab]
+    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,slab]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,mfee,h,s4_range_01,slab]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_range_01,slab]
+    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,h,s4_high_01,s4_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,mfee,h,s4_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,mfee,h,s4_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_range_01,slab]
+    ·linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross15,fee,mn,band.cc,band.xx,mfee,h,s4_high_01,s4_joint_01,s4_range_01,slab]
+    ·linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r2,b.r3,gate.short41b,gate.cross15,fee,mn,band.cc,mfee,s4_range_01,slab,small]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,mfee,s4_high_01,slab,small]
+    ·left
+     linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross15,fee,mn,band.cc,band.xx,mfee,h,s4_high_01,s4_joint_01,s4_range_01,slab]
+   ·constructor
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,mfee,s4_high_01,s4_joint_01,boundJ]
+    ·left
+     linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_joint_01,s4_range_01,boundJ]
   ·rw[max_eq_right cut] at fee mfee
-   rcases band.layer16 rfl with small|big|boundJ
+   rcases band.joint16 rfl with big|⟨slab,small|boundJ⟩
+   ·exfalso
+    linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross13,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_big_01,s4_range_01,big]
    ·constructor
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_range_01,small]
-    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,small]
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,h,s4_range_01,small]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_range_01,small]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,h,s4_high_01,s4_range_01,small]
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,h,s4_range_01,small]
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,h,s4_range_01,small]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_range_01,small]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,h,s4_high_01,s4_range_01,small]
-    ·linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r1,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_range_01,small]
-    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,small]
-   ·exfalso
-    linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.short63,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_big_01,s4_high_01,big]
-   ·exfalso
-    linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_range_01,slab]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,slab]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,h,s4_range_01,slab]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_range_01,slab]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,h,s4_high_01,s4_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,h,s4_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,h,s4_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_range_01,slab]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cc,band.xx,mfee,h,s4_high_01,s4_joint_01,s4_range_01,slab]
+    ·linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r1,gate.short41b,gate.cross15,fee,cut,mn,band.cc,mfee,s4_range_01,slab,small]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,mfee,s4_high_01,slab,small]
+    ·left
+     linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cc,band.xx,mfee,h,s4_high_01,s4_joint_01,s4_range_01,slab]
+   ·constructor
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,mfee,s4_joint_01,s4_range_01,boundJ]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,mfee,s4_high_01,s4_joint_01,boundJ]
+    ·left
+     linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_joint_01,s4_range_01,boundJ]
  | aux =>
   have row:=duo ⟨25004,25004,-23544,10341,9099,-5566,-3222,0,2978,0,0,22378,-8385,1582,781,247,64⟩ 263 ⟨by decide,by decide,by decide,earlyaux64⟩
   norm_num[Line53.total,Line53.offset] at row
@@ -83,10 +105,10 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
   rcases split with ⟨cut,h⟩|⟨cut,h⟩
   ·rw[max_eq_left cut] at fee
    exfalso
-   linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.cor,b.r0,gate.short41b,fee,mn,band.cc,band.xx,mfee,row]
+   linarith only[b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.cor,b.r0,gate.short41b,gate.cross13,fee,mn,band.cc,band.xx,mfee,row]
   ·rw[max_eq_right cut] at fee
    exfalso
-   linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.cor,gate.short41b,fee,cut,mn,band.cc,band.xx,mfee,row]
+   linarith only[b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.cor,gate.short41b,gate.cross13,fee,cut,mn,band.cc,band.xx,mfee,row]
  | skip =>
   have s6_big_01:=duo ⟨100004,100004,-93739,31592,45761,-77343,-25809,1357,3219,4,0,87316,-17404,4,1335,1795,743⟩ 0 ⟨by decide,by decide,by decide,charge65_s6_big_01⟩
   norm_num[Line53.total,Line53.offset] at s6_big_01
@@ -99,38 +121,66 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
   simp only[MixFee62] at mfee
   rcases split with ⟨cut,h⟩|⟨cut,h⟩
   ·rw[max_eq_left cut] at fee
-   rcases band.layer16 rfl with small|big|boundJ
+   rcases band.joint16 rfl with big|⟨slab,small|boundJ⟩
+   ·exfalso
+    linarith only[b.hz,b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross13,fee,mn,band.cap,band.cc,band.xx,s6_big_01,s6_range_01,big]
    ·constructor
-    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_range_01,small]
-    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_high_01,small]
-    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,h,s6_range_01,small]
-    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_high_01,s6_range_01,small]
-    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,h,s6_high_01,s6_range_01,small]
-    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,h,s6_range_01,small]
-    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,h,s6_range_01,small]
-    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_high_01,s6_range_01,small]
-    ·linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross15,fee,mn,band.cap,band.cc,band.xx,h,s6_high_01,s6_range_01,small]
-    ·linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r2,b.r3,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_range_01,small]
-    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_high_01,small]
-   ·exfalso
-    linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.r0,gate.short41b,gate.cross13,fee,mn,band.cap,band.cc,band.xx,s6_big_01,s6_range_01,big]
-   ·exfalso
-    linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,slab,small]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
+    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,slab,small]
+    ·linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r2,b.r3,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,slab,small]
+    ·left
+     linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,slab,small]
+   ·constructor
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,boundJ]
+    ·left
+     linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
   ·rw[max_eq_right cut] at fee
-   rcases band.layer16 rfl with small|big|boundJ
+   rcases band.joint16 rfl with big|⟨slab,small|boundJ⟩
+   ·exfalso
+    linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross13,fee,cut,mn,band.cap,band.cc,band.xx,s6_big_01,s6_range_01,big]
    ·constructor
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_range_01,small]
-    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_high_01,small]
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,h,s6_range_01,small]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_high_01,s6_range_01,small]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,h,s6_high_01,s6_range_01,small]
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,h,s6_range_01,small]
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,h,s6_range_01,small]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_high_01,s6_range_01,small]
-    ·linarith only[b.n0,b.p8,b.p9,b.p11,b.p17,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,h,s6_high_01,s6_range_01,small]
-    ·linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r1,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_range_01,small]
-    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_high_01,small]
-   ·exfalso
-    linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,gate.short41b,gate.cross13,fee,cut,mn,band.cap,band.cc,band.xx,s6_big_01,s6_range_01,big]
-   ·exfalso
-    linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,slab,small]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.p8,b.p9,b.p11,b.p17,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,slab,small]
+    ·linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r1,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_range_01,slab,small]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,slab,small]
+    ·left
+     linarith only[b.n0,b.p8,b.p9,b.p11,b.p17,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,slab,small]
+   ·constructor
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
+    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,boundJ]
+    ·left
+     linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]

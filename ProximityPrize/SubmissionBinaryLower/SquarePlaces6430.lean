@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FlatLeading6430
+
 set_option linter.all false
-set_option Elab.async false
+
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open B6407ExteriorNative
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
@@ -145,8 +146,8 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  293800*1000000≤1000000*t+2490636*n0+1245221*n1-1108016*v-63613*z ∨
-  286766*1000000≤1000000*t+2387812*n0+1193814*n1-1107063*v-79247*z:=by
+  282147*1000000≤1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z ∨
+  290157*1000000≤1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z:=by
  by_contra! hbad
  rcases le_max_iff.mp pole with h|h<;>rcases cmp with h'|h'<;>linarith
 theorem flat_objective6430 {D:KerD45Data}
@@ -158,8 +159,8 @@ theorem flat_objective6430 {D:KerD45Data}
   (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
-  (gateI:300*((D.W_F:ℤ)-5242874)+403*((D.n0+D.n1:ℕ):ℤ)<103400000+220*(D.n3:ℤ))
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<325960001+1053*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -326,9 +327,14 @@ theorem flat_objective6430 {D:KerD45Data}
   aCap (le_max_left _ _) kcap phiCap Rlo' polar cmp combo combo1
  unfold CrossObjective6430
  rcases pr with p|p
- ·right;left;exact p
- iterate 10 right
- exact Or.inl p
+ ·iterate 6 right
+  left
+  exact le_trans p (le_add_of_nonneg_right (by positivity))
+ iterate 9 right
+ left
+ iterate 7 right
+ left
+ exact le_trans p (le_add_of_nonneg_right (by positivity))
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly

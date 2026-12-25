@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407T4Rows
+
 set_option linter.all false
-set_option Elab.async false
+
 section
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024

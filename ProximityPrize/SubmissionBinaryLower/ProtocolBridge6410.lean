@@ -3,14 +3,9 @@ import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Ordinary.Equation
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.PowerToLine
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.LineToAffine
+
 set_option linter.all false
 
-
-
-
-
-
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401ListAndMCA
 open Polynomial MvPolynomial PolynomialDifferential ReedSolomon
@@ -184,20 +179,44 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped NNReal
 set_option maxRecDepth 65536
 set_option exponentiation.threshold 14000
-abbrev numerator:ℕ:=79300112
+abbrev numerator:ℕ:=79320595
 abbrev denominator:ℕ:=268435456
-abbrev agreement:ℕ:=1477620
+abbrev agreement:ℕ:=1477460
 noncomputable abbrev radius:=claimedRadius numerator denominator
 theorem admissible:radius∈Set.Ioo (0:ℝ≥0) BinaryIRSProfile.minRelativeDistance:=by
  norm_num[radius,claimedRadius,BinaryIRSProfile.minRelativeDistance]
 theorem agreement_ge {n:ℕ} (h:(Fintype.card BinaryIRSProfile.Index:ℝ)*(1-(radius:ℝ))≤n):
   agreement≤n:=by
  rw[BinaryIRSProfile.card_index] at h
- have h':(1477619:ℝ)<(2097152:ℝ)*(1-(radius:ℝ)):=by
+ have h':(1477459:ℝ)<(2097152:ℝ)*(1-(radius:ℝ)):=by
   norm_num[radius,claimedRadius]
  exact_mod_cast h'.trans_le h
+/-- Eliminate a common positive denominator before taking the last power. -/
+private theorem raise_score_ratio (x y a b t n : ℕ) (hb : 0 < b)
+    (h : x * b ≤ y * a) (k : a ^ n * t ≤ b ^ n) :
+    x ^ n * t ≤ y ^ n := by
+  have h₁ := Nat.pow_le_pow_left h n
+  rw [Nat.mul_pow, Nat.mul_pow] at h₁
+  apply Nat.le_of_mul_le_mul_right (c := b ^ n) _ (Nat.pow_pos hb)
+  calc
+    x ^ n * t * b ^ n = x ^ n * b ^ n * t := Nat.mul_right_comm _ _ _
+    _ ≤ y ^ n * a ^ n * t := Nat.mul_le_mul_right _ h₁
+    _ = y ^ n * (a ^ n * t) := Nat.mul_assoc _ _ _
+    _ ≤ y ^ n * b ^ n := Nat.mul_le_mul_left _ k
+
+private theorem score_blocks (p q a b : ℕ) (hb : 0 < b)
+    (h : p ^ 50 * 2 ^ 25 * b ≤ q ^ 50 * a) (k : a ^ 64 * 2 ^ 17 ≤ b ^ 64) :
+    p ^ 12800 * 2 ^ 6468 ≤ q ^ 12800 := by
+  have h₁ := raise_score_ratio (p ^ 50 * 2 ^ 25) (q ^ 50) a b (2 ^ 17) 64 hb h k
+  rw [Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_assoc, ← Nat.pow_add, ← Nat.pow_mul] at h₁
+  have h₂ := Nat.pow_le_pow_left h₁ 4
+  rw [Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul, ← Nat.pow_mul] at h₂
+  exact h₂
+
 private theorem integer_score:
-  (189135344:ℕ)^12800*2^6466≤(268435456:ℕ)^12800:=by decide
+  (189114861:ℕ)^12800*2^6468≤(268435456:ℕ)^12800:=
+  score_blocks 189114861 268435456 13955929 16777216 (by decide) (by decide) (by decide)
+
 private theorem score_from_nat {p q k:ℕ} (hq:0<q)
   (hbound:p^12800*2^k≤q^12800):
   ((p:ℝ≥0)/q)^128≤(2:ℝ≥0)^(-((k:ℝ)/100)):=by
@@ -208,17 +227,17 @@ private theorem score_from_nat {p q k:ℕ} (hq:0<q)
    NNReal.rpow_neg (2:ℝ≥0) (k:ℝ),NNReal.rpow_natCast,inv_eq_one_div,div_pow,
    div_le_div_iff₀ (pow_pos hv _) (pow_pos (by norm_num) _),one_mul]
  exact_mod_cast hbound
-theorem score:(1-radius)^BinaryIRSProfile.repetitions≤claimedError 6466:=by
+theorem score:(1-radius)^BinaryIRSProfile.repetitions≤claimedError 6468:=by
  have hsmall:radius≤1:=by
-  change (79300112:ℝ≥0)/268435456≤1
+  change (79320595:ℝ≥0)/268435456≤1
   rw[div_le_iff₀ (by positivity)]
   norm_num
- have hr:1-radius=(189135344:ℝ≥0)/268435456:=by
+ have hr:1-radius=(189114861:ℝ≥0)/268435456:=by
   apply NNReal.eq
   rw[NNReal.coe_sub hsmall]
   norm_num[radius,claimedRadius]
  rw[hr]
- exact score_from_nat (p:=189135344) (q:=268435456) (k:=6466) (by decide) integer_score
+ exact score_from_nat (p:=189114861) (q:=268435456) (k:=6468) (by decide) integer_score
 end ProximityPrize.SubmissionBinaryLower.B6410Radius
 /-! The final protocol bridge at the 64.66-bit radius `79,300,112 / 2^28`,
 following PR 694's scalar projection argument. The two hypotheses are the
@@ -407,10 +426,10 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
      rw[div_le_iff₀ (by norm_num)] at hdist
      rw[show ((2097152:ℕ):ℝ)=(N:ℝ) by norm_num[N],mul_comm] at hdist
      exact hdist
-    have hd_nat:hammingDist received c≤619532:=by
-     have:(N:ℝ)*((radNum:ℝ)/(radDen:ℝ))<619533:=by
+    have hd_nat:hammingDist received c≤619692:=by
+     have:(N:ℝ)*((radNum:ℝ)/(radDen:ℝ))<619693:=by
       norm_num[N,radNum,radDen]
-     have:hammingDist received c<619533:=by exact_mod_cast (lt_of_le_of_lt hd_le this)
+     have:hammingDist received c<619693:=by exact_mod_cast (lt_of_le_of_lt hd_le this)
      omega
     have hcard_ag:(Finset.univ.filter fun i:Idx=> c i=received i).card =
       2097152-hammingDist received c:=by
@@ -437,7 +456,7 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
   (hbudget:mcaCap+listCap≤2^64)
   (hLine:LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A (mcaCap:ℝ))
   (hList:ScalarListBound listCap):
-  ProtocolClaim 6466 radNum radDen where
+  ProtocolClaim 6468 radNum radDen where
  admissible:=B6410Radius.admissible
  reduction:=by
   have hLsmall:(listCap+1)*listCap<Fintype.card Fld:=by

@@ -1,10 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.B6401Params
-import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
+import ProximityPrize.SubmissionBinaryLower.WeightedDegree67
 import Mathlib.FieldTheory.SplittingField.Construction
+
 set_option linter.all false
 
-
-set_option Elab.async false
 set_option maxHeartbeats 4000000
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401KerD2
@@ -1744,25 +1742,6 @@ theorem kerD2_local_ords {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
 end KerDLocalDecomp
 section GlobalBounds
 variable {F:Type*} [Field F]
-noncomputable def wdegBi (wY:ℕ) (f:BiPoly F):ℕ :=
- f.support.sup fun j => (f.coeff j).natDegree+j*wY
-lemma wdegBi_le_iff (wY W:ℕ) (f:BiPoly F) :
-  wdegBi wY f≤W↔∀ j i,((f.coeff j).coeff i≠0) → i+j*wY≤W:=by
- unfold wdegBi; rw[Finset.sup_le_iff]
- constructor
- ·intro h j i hnz
-  have hj:j∈f.support:=Polynomial.mem_support_iff.mpr (fun h0 => hnz (by simp[h0]))
-  have hi:i≤(f.coeff j).natDegree:=Polynomial.le_natDegree_of_ne_zero hnz
-  have:=h j hj; omega
- ·intro h j hj
-  have hne:f.coeff j≠0:=Polynomial.mem_support_iff.mp hj
-  have hnz:(f.coeff j).coeff (f.coeff j).natDegree≠0:=Polynomial.leadingCoeff_ne_zero.mpr hne
-  exact h j _ hnz
-lemma wdegBi_coeff_le {wY W:ℕ} {Fpoly:ContactPoly F} (hW:wdeg wY Fpoly≤W) (k:ℕ) :
-  wdegBi wY (Fpoly.coeff k)≤W-k*(wY-1):=by
- rw[wdegBi_le_iff]; intro j i hnz
- have hle:=(wdeg_le_iff wY W Fpoly).mp hW k j i hnz
- omega
 theorem pow_dvd_leadingCoeff_of_biMultGE (x0 y0:F) (f:BiPoly F) (df m:ℕ)
   (hd:f.natDegree=df) (hm:biMultGE x0 y0 f m) :
   (X-C x0) ^ (m-df)∣f.leadingCoeff:=by

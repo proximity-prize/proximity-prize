@@ -1,10 +1,8 @@
+import ProximityPrize.SubmissionBinaryLower.WallMass12868
 import ProximityPrize.SubmissionBinaryLower.WallPrice64
-import ProximityPrize.SubmissionBinaryLower.JClose53
+
 set_option linter.all false
 
-
-
-set_option Elab.async false
 section
 set_option maxHeartbeats 3500000
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -341,8 +339,51 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   logarithmic order. It can be added to that order at coefficient 33. -/
   have shift: -4*(K-r+w)≤3*(Λ+extra)∨4*(K-r+w)≤Λ+extra∨ -c≤Λ+extra:=by
    rcases cost with h|h|h<;>omega
+  have pdiv (d:ℤ) (dvd:4*d∣H) : d∣K-r+w:=by
+   obtain ⟨u,hu⟩:=dvd
+   obtain ⟨v,hv⟩:=hz
+   have h4:H*b=4*(H*v+K-r+w):=by rw[←hv];exact hb
+   rw[hu] at h4
+   refine ⟨u*(b-4*v),?_⟩
+   linarith only[h4]
+  have p8:32≤H → 8∣K-r+w:=by
+   intro high
+   have up:5≤j:=by
+    by_contra! k
+    have pp:(2:ℕ)^j≤2^4:=Nat.pow_le_pow_right (by decide) (by omega)
+    unfold H at high;omega
+   apply pdiv
+   have dd:(2:ℤ)^5∣(2:ℤ)^j:=pow_dvd_pow _ up
+   unfold H;push_cast;exact dd
+  have p16:64≤H → 16∣K-r+w:=by
+   intro high
+   have up:6≤j:=by
+    by_contra! k
+    have pp:(2:ℕ)^j≤2^5:=Nat.pow_le_pow_right (by decide) (by omega)
+    unfold H at high;omega
+   apply pdiv
+   have dd:(2:ℤ)^6∣(2:ℤ)^j:=pow_dvd_pow _ up
+   unfold H;push_cast;exact dd
+  have p32:128≤H → 32∣K-r+w:=by
+   intro high
+   have up:7≤j:=by
+    by_contra! k
+    have pp:(2:ℕ)^j≤2^6:=Nat.pow_le_pow_right (by decide) (by omega)
+    unfold H at high;omega
+   apply pdiv
+   have dd:(2:ℤ)^7∣(2:ℤ)^j:=pow_dvd_pow _ up
+   unfold H;push_cast;exact dd
+  have p64:256≤H → 64∣K-r+w:=by
+   intro high
+   have up:8≤j:=by
+    by_contra! k
+    have pp:(2:ℕ)^j≤2^7:=Nat.pow_le_pow_right (by decide) (by omega)
+    unfold H at high;omega
+   apply pdiv
+   have dd:(2:ℤ)^8∣(2:ℤ)^j:=pow_dvd_pow _ up
+   unfold H;push_cast;exact dd
   exact ⟨q.zero wi ei neg vh shift hc0, q.zero61 wi ei neg vh shift hc0,
-    q.zero65 wi ei neg vh shift hc0⟩
+    q.zero65 p8 p16 p32 p64 wi ei neg vh shift hc0⟩
  suffices good:wallPrice53 H K r w G e c Λ δ v ∧ wallPrice61 H K r w G e c Λ δ v ∧ wallPrice65 H K r w G e c Λ δ v by
   unfold wallPrice53 wallPrice61 at good ⊢
   exact ⟨by linarith only[good.1,extra0], by linarith only[good.2.1,extra0],good.2.2.increase extra0⟩
@@ -446,10 +487,18 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    ·exact Or.inr (Or.inr (Or.inl (by rw[hb5] at hb;linarith only[hb,gh])))
    have hb8:8≤b:=by omega
    exact Or.inr (Or.inr (Or.inr (by nlinarith only[hb,hb8,hH,gh])))
+  have hd256:1024≤H → 256∣H:=by
+   intro large
+   have up:8≤j:=by
+    by_contra! k
+    have b:(2:ℕ)^j≤2^7:=Nat.pow_le_pow_right (by decide) (by omega)
+    unfold H at large;omega
+   have d:(2:ℤ)^8∣(2:ℤ)^j:=pow_dvd_pow _ up
+   unfold H;push_cast;exact d
   have hei:δ=1→e=1:=(wall1_basic pr).2.2.2.2.2.2.2.2.2 hp
   exact ⟨q.main so hsize hd hc0 h2 hpos (by omega) we w1 w2 w5 hei hlo hg1,
     q.main61 so hsize hd hc0 h2 hpos (by omega) we w1 w2 w5 hei hlo hg1,
-    q.main65 so hsplit sz65 hd hc0 h2 hpos (by omega) we w1 w2 w5 hei hlo hg1⟩
+    q.main65 so hsplit sz65 hd hd256 hc0 h2 hpos (by omega) we w1 w2 w5 hei hlo hg1⟩
  ·exact close lf ls (by intro hv';omega)
 end
 section
@@ -461,12 +510,21 @@ def Wall1RowI6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
  Wall1PoleRow6435 degR zDen degK degU degY nLow nThree ∧
  524288+zDen+2*degY≤degK/2+degU+degR+2*nThree+2*nLow
 def Wall1RowII6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
- 10464*524288+1504*zDen≤1164*degK+15304*degU-7652*degY+16248*nLow-21328*nThree ∨
- (degY≤2560 ∧ 1*(48*524288+4*zDen)≤1*(8*degK+64*degU+17*degY+16*nLow-96*nThree)+24*(0+1*degY)) ∨
- (2560≤degY ∧ degY≤32768 ∧ 20*(432*524288+60*zDen)≤20*(48*degK+632*degU-557*degY+96*nLow-888*nThree)+416*(0+11*degY)) ∨
- (32768≤degY ∧ 96*524288+8*zDen≤12*degK+144*degU-142*degY+24*nLow-336*nThree) ∨
- (256≤degY ∧ degY≤6144 ∧ 2*(816*524288+36*zDen)≤2*(96*degK+1176*degU-1087*degY+1512*nLow-1648*nThree)+1464*(300+1*degY)) ∨
- (6400≤degY ∧ 240*524288+4*zDen≤32*degK+344*degU-351*degY+408*nLow-504*nThree)
+ 48*524288+4*zDen+128≤8*degK+64*degU-39*degY+96*nLow-96*nThree ∨
+ (degY≤15744 ∧ 3*(96*524288+8*zDen+512)≤3*(12*degK+136*degU-86*degY+24*nLow-200*nThree)+56*(17408+1*degY)) ∨
+ (15808≤degY ∧ 336*524288+36*zDen+1792≤40*degK+496*degU-483*degY+80*nLow-1152*nThree) ∨
+ (degY≤2560 ∧ 96*524288+8*zDen+1024≤12*degK+136*degU+58*degY+24*nLow-320*nThree) ∨
+ (2560≤degY ∧ degY≤9344 ∧ 20*(96*524288+8*zDen+1024)≤20*(12*degK+136*degU-142*degY+24*nLow-192*nThree)+200*(0+11*degY)) ∨
+ (9344≤degY ∧ degY≤32768 ∧ 25*(2016*524288+296*zDen+21504)≤25*(236*degK+2912*degU-3038*degY+472*nLow-4096*nThree)+3048*(0+13*degY)) ∨
+ (32768≤degY ∧ 96*524288+-8*zDen+1024≤12*degK+144*degU-146*degY+24*nLow-208*nThree) ∨
+ (256≤degY ∧ degY≤5632 ∧ 2*(2016*524288+288*zDen+43008)≤2*(228*degK+2920*degU-3028*degY+3112*nLow-4088*nThree)+4048*(120+1*degY)) ∨
+ (5888≤degY ∧ degY≤6912 ∧ 20*(528*524288+76*zDen+11264)≤20*(60*degK+768*degU-789*degY+808*nLow-1080*nThree)+728*(0+9*degY)) ∨
+ (7168≤degY ∧ 4464*524288+644*zDen+95232≤504*degK+6568*degU-6799*degY+6984*nLow-9168*nThree) ∨
+ (512≤degY ∧ degY≤2560 ∧ 2*(720*524288+100*zDen+30720)≤2*(80*degK+1048*degU-923*degY+1128*nLow-1440*nThree)+808*(0+1*degY)) ∨
+ (3072≤degY ∧ 1248*524288+168*zDen+53248≤140*degK+1824*degU-1774*degY+1752*nLow-2552*nThree) ∨
+ (1024≤degY ∧ degY≤2048 ∧ 8*(576*524288+80*zDen+49152)≤8*(64*degK+840*degU-740*degY+128*nLow-1216*nThree)+720*(0+1*degY)) ∨
+ (3072≤degY ∧ 816*524288+116*zDen+69632≤92*degK+1192*degU-1235*degY+184*nLow-1664*nThree) ∨
+ (2048≤degY ∧ 1776*524288+236*zDen+303104≤200*degK+2592*degU-2681*degY+400*nLow-3624*nThree)
 private theorem simple54 {F:Type*} [Field F] (x:F) {J E P Q:F[X]}
   (Jn:J≠0) (Pn:P≠0) (Qn:Q≠0) (cop:IsCoprime P Q) (Rz:hasseR J E P Q=0)
   (hJ:J.rootMultiplicity x=0)
@@ -573,7 +631,7 @@ theorem native_terminal_wall1_mass_global_6435
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -659,7 +717,7 @@ theorem native_terminal_wall1_I_global_6434
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -682,13 +740,15 @@ theorem native_terminal_wall1_I_global_6434
   width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn, ?_⟩
  exact native_terminal_wall1_mass_global_6435 data p0 bn qn p2 q2 r2 Tn norm
   width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow
+set_option maxHeartbeats 4500000
+set_option maxRecDepth 8000
 theorem native_terminal_wall1_II_global_6434
   (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<506021)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -907,130 +967,346 @@ theorem native_terminal_wall1_II_global_6434
   rw[gPow,natDegree_pow] at d
   exact d
  have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num sites
- by_cases eq64:H=64
- ·have row:(ySrc.natDegree:ℤ)≤2560∨32768≤(ySrc.natDegree:ℤ)∨20*B6444Jet.Mass (A.secondG B) ySrc sites≤11*(ySrc.natDegree:ℤ):=
-   Or.imp_right (Or.imp_right And.left) (caps.layer64 eq64)
-  by_cases lo:(ySrc.natDegree:ℤ)≤2560
-  ·right
-   left
-   refine ⟨by exact_mod_cast (show ySrc.natDegree≤2560 by omega),?_⟩
-   have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => ((hpoint x hx).2.2.2.1 eq64).1)
-   simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
-     terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree log sites hsub_log] at pay
-   rw[hth_sum,hdG,hdY] at pay
-   have hfee:(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
-    have a:(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤∑ x∈sites,ord x yV:=by
-     apply Finset.sum_le_sum
-     intro x _
-     have yp:0≤ord x yV:=by
-      unfold yV NativeAlphaData.terminalY
-      rw[extended_polynomial_order]
-      omega
-     unfold fee65
-     split <;> omega
-    rwa[terminal_sum_degree yV sites hsub_y,hdY] at a
-   have concl:1*(48*524288+4*(B.den.natDegree:ℤ))≤1*(8*spatialDegree (nativeDeterminantValue p q r)+64*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))+17*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+16*((D.n0+D.n1:ℕ):ℤ)-96*(D.n3:ℤ))+24*(0+1*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
-    linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD,hfee]
-   have out:=Int.cast_le (R:=ℚ).mpr concl
-   push_cast at out
-   linarith only[out]
-  by_cases hi:32768≤(ySrc.natDegree:ℤ)
-  ·right
-   right
-   right
-   left
-   refine ⟨by exact_mod_cast (show 32768≤ySrc.natDegree by omega),?_⟩
-   have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => ((hpoint x hx).2.2.2.1 eq64).2.2)
-   simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
-     terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree log sites hsub_log] at pay
-   rw[hth_sum,hdG,hdY] at pay
-   have concl:96*524288+8*(B.den.natDegree:ℤ)≤12*spatialDegree (nativeDeterminantValue p q r)+144*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-142*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+24*((D.n0+D.n1:ℕ):ℤ)-336*(D.n3:ℤ):=by
-    linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
-   have out:=Int.cast_le (R:=ℚ).mpr concl
-   push_cast at out
-   linarith only[out]
-  have hh:=(row.resolve_left lo).resolve_left hi
-  ·right
-   right
-   left
-   refine ⟨by exact_mod_cast (show 2560≤ySrc.natDegree by omega),?_⟩
-   refine ⟨by exact_mod_cast (show ySrc.natDegree≤32768 by omega),?_⟩
-   have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => ((hpoint x hx).2.2.2.1 eq64).2.1)
-   simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
-     terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree log sites hsub_log] at pay
-   rw[hth_sum,hdG,hdY] at pay
-   have hfee:20*(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤11*(ySrc.natDegree:ℤ):=by
-    change 20*B6444Jet.Mass (A.secondG B) ySrc sites≤11*(ySrc.natDegree:ℤ)
-    exact hh
-   unfold ySrc at hfee
-   have concl:20*(432*524288+60*(B.den.natDegree:ℤ))≤20*(48*spatialDegree (nativeDeterminantValue p q r)+632*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-557*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+96*((D.n0+D.n1:ℕ):ℤ)-888*(D.n3:ℤ))+416*(0+11*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
-    linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD,hfee]
-   have out:=Int.cast_le (R:=ℚ).mpr concl
-   push_cast at out
-   linarith only[out]
- by_cases eq128:H=128
- ·have rows:=caps.p128 eq128
-  change (256≤(ySrc.natDegree:ℤ)∧(ySrc.natDegree:ℤ)≤768∧B6444Jet.Mass (A.secondG B) ySrc sites≤278)∨
-   (1024≤(ySrc.natDegree:ℤ)∧(ySrc.natDegree:ℤ)≤3840∧2*B6444Jet.Mass (A.secondG B) ySrc sites+160≤(ySrc.natDegree:ℤ))∨
-   (4096≤(ySrc.natDegree:ℤ)∧(ySrc.natDegree:ℤ)≤6144∧2*B6444Jet.Mass (A.secondG B) ySrc sites+(B.den.natDegree:ℤ)≤(ySrc.natDegree:ℤ)+120)∨
-   6400≤(ySrc.natDegree:ℤ) at rows
-  by_cases hi:6400≤(ySrc.natDegree:ℤ)
-  ·right
-   right
-   right
-   right
-   right
-   refine ⟨by exact_mod_cast (show 6400≤ySrc.natDegree by omega),?_⟩
-   have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => ((hpoint x hx).2.2.2.2 eq128).2)
-   simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
-     terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree log sites hsub_log] at pay
-   rw[hth_sum,hdG,hdY] at pay
-   have concl:240*524288+4*(B.den.natDegree:ℤ)≤32*spatialDegree (nativeDeterminantValue p q r)+344*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-351*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+408*((D.n0+D.n1:ℕ):ℤ)-504*(D.n3:ℤ):=by
-    linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
-   have out:=Int.cast_le (R:=ℚ).mpr concl
-   push_cast at out
-   linarith only[out]
-  have mass:2*B6444Jet.Mass (A.secondG B) ySrc sites≤300+(ySrc.natDegree:ℤ):=by clear * - rows hi;omega
-  ·right
-   right
-   right
-   right
-   left
-   refine ⟨by exact_mod_cast (show 256≤ySrc.natDegree by omega),?_⟩
-   refine ⟨by exact_mod_cast (show ySrc.natDegree≤6144 by omega),?_⟩
-   have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => ((hpoint x hx).2.2.2.2 eq128).1)
-   simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
-     terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
-     terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-     terminal_sum_degree log sites hsub_log] at pay
-   rw[hth_sum,hdG,hdY] at pay
-   have hfee:2*(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤300+(ySrc.natDegree:ℤ):=by
-    change 2*B6444Jet.Mass (A.secondG B) ySrc sites≤300+(ySrc.natDegree:ℤ)
-    exact mass
-   unfold ySrc at hfee
-   have concl:2*(816*524288+36*(B.den.natDegree:ℤ))≤2*(96*spatialDegree (nativeDeterminantValue p q r)+1176*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-1087*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+1512*((D.n0+D.n1:ℕ):ℤ)-1648*(D.n3:ℤ))+1464*(300+1*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
-    linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD,hfee]
-   have out:=Int.cast_le (R:=ℚ).mpr concl
-   push_cast at out
-   linarith only[out]
- have other:=And.intro eq64 eq128
- left
- have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.1 other.1 other.2)
- simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
-   terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
-   terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
-   terminal_sum_degree log sites hsub_log] at pay
- rw[hth_sum,hdG,hdY] at pay
- have concl:10464*524288+1504*(B.den.natDegree:ℤ)≤1164*spatialDegree (nativeDeterminantValue p q r)+15304*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-7652*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+16248*((D.n0+D.n1:ℕ):ℤ)-21328*(D.n3:ℤ):=by
-  linarith only[pay,hlow_sum,hc_cap,hbonus,hlog_le0,hdK,hdD]
- have out:=Int.cast_le (R:=ℚ).mpr concl
- push_cast at out
- linarith only[out]
+ have inputs:AlphaTerminalLog6430.NativeInputs A r:=
+   ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩
+ have levels:H=16 ∨ H=32 ∨ H=64 ∨ H=128 ∨ H=256 ∨ H=512 ∨ 1024≤H:=by
+  by_cases up:10≤j
+  ·have b:(2:ℕ)^10≤2^j:=Nat.pow_le_pow_right (by decide) up
+   unfold H;omega
+  unfold H
+  clear * - level up
+  interval_cases j <;> norm_num
+ let y:ℤ:=ySrc.natDegree
+ let m:=B6444Jet.Mass (A.secondG B) ySrc sites
+ have rows:(H=16) ∨
+   (H=32 ∧ y≤15744 ∧ 3*m≤17408+1*y) ∨
+   (H=32 ∧ 15808≤y) ∨
+   (H=64 ∧ y≤2560) ∨
+   (H=64 ∧ 2560≤y ∧ y≤9344 ∧ 20*m≤0+11*y) ∨
+   (H=64 ∧ 9344≤y ∧ y≤32768 ∧ 25*m≤0+13*y) ∨
+   (H=64 ∧ 32768≤y) ∨
+   (H=128 ∧ 256≤y ∧ y≤5632 ∧ 2*m≤120+1*y) ∨
+   (H=128 ∧ 5888≤y ∧ y≤6912 ∧ 20*m≤0+9*y) ∨
+   (H=128 ∧ 7168≤y) ∨
+   (H=256 ∧ 512≤y ∧ y≤2560 ∧ 2*m≤0+1*y) ∨
+   (H=256 ∧ 3072≤y) ∨
+   (H=512 ∧ 1024≤y ∧ y≤2048 ∧ 8*m≤0+1*y) ∨
+   (H=512 ∧ 3072≤y) ∨
+   (1024≤H ∧ 2048≤y):=by
+  rcases levels with h|h|h|h|h|h|h
+  ·exact Or.inl h
+  ·have b:= (B6444Jet.caps46 A B j J e Jn en gPow dPow num sites).level32_50 h
+   rw[h]
+   clear * - b y m
+   unfold y m ySrc at *
+   norm_num <;> omega
+  ·have b:=caps.layer64 h
+   rw[h]
+   clear * - b y m
+   unfold y m ySrc at *
+   norm_num <;> omega
+  ·have b:=B6444Jet.mass128_68 A B j J e Jn en gPow dPow num sites h
+   rw[h]
+   clear * - b y m
+   unfold y m ySrc at *
+   norm_num <;> omega
+  ·have b:=caps.p256 h
+   rw[h]
+   clear * - b y m
+   unfold y m ySrc at *
+   norm_num <;> omega
+  ·have b:=caps.p512 h
+   rw[h]
+   clear * - b y m
+   unfold y m ySrc at *
+   norm_num <;> omega
+  have jl:10≤j:=by
+   by_contra! k
+   have b:(2:ℕ)^j≤2^9:=Nat.pow_le_pow_right (by decide) (by omega)
+   unfold H at h;omega
+  have lower:=T60.source_lower10_67 (B:=B) inputs j jl J e Jn en gPow dPow
+  rw[←AlphaTerminalLog6430.source_coordinate (A:=A) (B:=B) (r:=r)] at lower
+  have yl:2048≤y:=by
+   unfold y ySrc
+   exact_mod_cast lower
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (⟨h,yl⟩))))))))))))))
+ rcases rows with hh | ⟨hh,yh,bound68⟩ | ⟨hh,yl⟩ | ⟨hh,yh⟩ | ⟨hh,yl,yh,bound68⟩ | ⟨hh,yl,yh,bound68⟩ | ⟨hh,yl⟩ | ⟨hh,yl,yh,bound68⟩ | ⟨hh,yl,yh,bound68⟩ | ⟨hh,yl⟩ | ⟨hh,yl,yh,bound68⟩ | ⟨hh,yl⟩ | ⟨hh,yl,yh,bound68⟩ | ⟨hh,yl⟩ | ⟨hh,yl⟩
+ ·left
+  have hs:H*spatialDegree log ≤ -16:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:48*524288+4*(B.den.natDegree:ℤ)+128≤8*spatialDegree (nativeDeterminantValue p q r)+64*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-39*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+96*((D.n0+D.n1:ℕ):ℤ)-96*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yh;exact_mod_cast yh
+  have hs:H*spatialDegree log ≤ -32:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have hfee:3*(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤17408+1*(ySrc.natDegree:ℤ):=bound68
+  unfold ySrc at hfee
+  have concl:3*(96*524288+8*(B.den.natDegree:ℤ)+512)≤3*(12*spatialDegree (nativeDeterminantValue p q r)+136*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-86*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+24*((D.n0+D.n1:ℕ):ℤ)-200*(D.n3:ℤ))+56*(17408+1*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD,hfee]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  have hs:H*spatialDegree log ≤ -32:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:336*524288+36*(B.den.natDegree:ℤ)+1792≤40*spatialDegree (nativeDeterminantValue p q r)+496*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-483*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+80*((D.n0+D.n1:ℕ):ℤ)-1152*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yh;exact_mod_cast yh
+  have hs:H*spatialDegree log ≤ -64:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:96*524288+8*(B.den.natDegree:ℤ)+1024≤12*spatialDegree (nativeDeterminantValue p q r)+136*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))+58*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+24*((D.n0+D.n1:ℕ):ℤ)-320*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yh;exact_mod_cast yh
+  have hs:H*spatialDegree log ≤ -64:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have hfee:20*(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤0+11*(ySrc.natDegree:ℤ):=bound68
+  unfold ySrc at hfee
+  have concl:20*(96*524288+8*(B.den.natDegree:ℤ)+1024)≤20*(12*spatialDegree (nativeDeterminantValue p q r)+136*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-142*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+24*((D.n0+D.n1:ℕ):ℤ)-192*(D.n3:ℤ))+200*(0+11*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD,hfee]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yh;exact_mod_cast yh
+  have hs:H*spatialDegree log ≤ -64:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have hfee:25*(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤0+13*(ySrc.natDegree:ℤ):=bound68
+  unfold ySrc at hfee
+  have concl:25*(2016*524288+296*(B.den.natDegree:ℤ)+21504)≤25*(236*spatialDegree (nativeDeterminantValue p q r)+2912*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-3038*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+472*((D.n0+D.n1:ℕ):ℤ)-4096*(D.n3:ℤ))+3048*(0+13*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD,hfee]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  have hs:H*spatialDegree log ≤ -64:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:96*524288+-8*(B.den.natDegree:ℤ)+1024≤12*spatialDegree (nativeDeterminantValue p q r)+144*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-146*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+24*((D.n0+D.n1:ℕ):ℤ)-208*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yh;exact_mod_cast yh
+  have hs:H*spatialDegree log ≤ -128:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have hfee:2*(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤120+1*(ySrc.natDegree:ℤ):=bound68
+  unfold ySrc at hfee
+  have concl:2*(2016*524288+288*(B.den.natDegree:ℤ)+43008)≤2*(228*spatialDegree (nativeDeterminantValue p q r)+2920*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-3028*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+3112*((D.n0+D.n1:ℕ):ℤ)-4088*(D.n3:ℤ))+4048*(120+1*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD,hfee]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yh;exact_mod_cast yh
+  have hs:H*spatialDegree log ≤ -128:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have hfee:20*(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤0+9*(ySrc.natDegree:ℤ):=bound68
+  unfold ySrc at hfee
+  have concl:20*(528*524288+76*(B.den.natDegree:ℤ)+11264)≤20*(60*spatialDegree (nativeDeterminantValue p q r)+768*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-789*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+808*((D.n0+D.n1:ℕ):ℤ)-1080*(D.n3:ℤ))+728*(0+9*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD,hfee]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  have hs:H*spatialDegree log ≤ -128:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:4464*524288+644*(B.den.natDegree:ℤ)+95232≤504*spatialDegree (nativeDeterminantValue p q r)+6568*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-6799*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+6984*((D.n0+D.n1:ℕ):ℤ)-9168*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; right; right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yh;exact_mod_cast yh
+  have hs:H*spatialDegree log ≤ -256:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have hfee:2*(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤0+1*(ySrc.natDegree:ℤ):=bound68
+  unfold ySrc at hfee
+  have concl:2*(720*524288+100*(B.den.natDegree:ℤ)+30720)≤2*(80*spatialDegree (nativeDeterminantValue p q r)+1048*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-923*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+1128*((D.n0+D.n1:ℕ):ℤ)-1440*(D.n3:ℤ))+808*(0+1*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD,hfee]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; right; right; right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  have hs:H*spatialDegree log ≤ -256:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:1248*524288+168*(B.den.natDegree:ℤ)+53248≤140*spatialDegree (nativeDeterminantValue p q r)+1824*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-1774*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+1752*((D.n0+D.n1:ℕ):ℤ)-2552*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; right; right; right; right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yh;exact_mod_cast yh
+  have hs:H*spatialDegree log ≤ -512:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have hfee:8*(∑ x∈sites,fee65 (ord x gV) (ord x yV))≤0+1*(ySrc.natDegree:ℤ):=bound68
+  unfold ySrc at hfee
+  have concl:8*(576*524288+80*(B.den.natDegree:ℤ)+49152)≤8*(64*spatialDegree (nativeDeterminantValue p q r)+840*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-740*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+128*((D.n0+D.n1:ℕ):ℤ)-1216*(D.n3:ℤ))+720*(0+1*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD,hfee]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; right; right; right; right; right; right; right; right; left
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  have hs:H*spatialDegree log ≤ -512:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:816*524288+116*(B.den.natDegree:ℤ)+69632≤92*spatialDegree (nativeDeterminantValue p q r)+1192*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-1235*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+184*((D.n0+D.n1:ℕ):ℤ)-1664*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
+ ·right; right; right; right; right; right; right; right; right; right; right; right; right; right
+  refine ⟨?_,?_⟩
+  ·unfold y ySrc at yl;exact_mod_cast yl
+  have hs:H*spatialDegree log ≤ -1024:=by
+   have bound:=mul_le_mul_of_nonneg_left hlog_deg hHpos.le
+   rw[mul_neg_one] at bound;omega
+  have pay:=Finset.sum_le_sum (s:=sites) (fun x hx => (hpoint x hx).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hh)
+  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree gV sites hsub_g,terminal_sum_degree kV sites hsub_k,
+    terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log] at pay
+  rw[hth_sum,hdG,hdY] at pay
+  have concl:1776*524288+236*(B.den.natDegree:ℤ)+303104≤200*spatialDegree (nativeDeterminantValue p q r)+2592*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))-2681*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+400*((D.n0+D.n1:ℕ):ℤ)-3624*(D.n3:ℤ):=by
+   linarith only[pay,hlow_sum,hc_cap,hbonus,hs,hdK,hdD]
+  have out:=Int.cast_le (R:=ℚ).mpr concl
+  push_cast at out
+  linarith only[out]
