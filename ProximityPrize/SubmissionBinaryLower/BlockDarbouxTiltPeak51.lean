@@ -1639,6 +1639,21 @@ theorem oneRankWitness (r:Finset E) (q:∀y:E,y∈r→ Packet K M k)
  have low:R.ker≠⊥:=LinearMap.ker_ne_bot_of_finrank_lt (f.trans_lt room)
  obtain ⟨u,hu,un⟩:=Submodule.exists_mem_ne_zero_of_ne_bot low
  exact ⟨u,un,fun y hy=>(q y hy).zero (congrFun (LinearMap.mem_ker.mp hu) (⟨y,hy⟩:r))⟩
+theorem twoRankWitness (t r:Finset E) (p:∀y:E,y∈t→ Packet K M k)
+  (q:∀y:E,y∈r→ Packet K M j)
+  (room:t.card*k+r.card*j< finrank K M) :
+  ∃u:M,u≠0∧(∀y:E,∀hy:y∈t,(p y hy).pull u=0) ∧
+   (∀y:E,∀hy:y∈r,(q y hy).pull u=0):=by
+ let L : M→ₗ[K] ((y:t)→ Fin k→ K) := LinearMap.pi (fun y:t=>(p y.val y.prop).obs)
+ let R : M→ₗ[K] ((y:r)→ Fin j→ K) := LinearMap.pi (fun y:r=>(q y.val y.prop).obs)
+ have f:finrank K (((y:t)→ Fin k→ K) × ((y:r)→ Fin j→ K))=t.card*k+r.card*j:=by
+  simp[Module.finrank_prod,Module.finrank_pi_fintype]
+ have low:(L.prod R).ker≠⊥:=LinearMap.ker_ne_bot_of_finrank_lt (f.trans_lt room)
+ obtain ⟨u,hu,un⟩:=Submodule.exists_mem_ne_zero_of_ne_bot low
+ have a:L u=0:=congrArg Prod.fst (LinearMap.mem_ker.mp hu)
+ have b:R u=0:=congrArg Prod.snd (LinearMap.mem_ker.mp hu)
+ exact ⟨u,un,fun y hy=>(p y hy).zero (congrFun a (⟨y,hy⟩:t)),
+  fun y hy=>(q y hy).zero (congrFun b (⟨y,hy⟩:r))⟩
 end
 section
 def R51 (h f:BiPoly K):=C X*(f+X*dXBi h)+X*h
@@ -2446,9 +2461,9 @@ def price (D ws R W n M j k L:ℕ) (A:BiPoly K):Prop:=
 include u in
 theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   {t:K[X]} (tb:t∣b)
-  (pd:∀l≤n,t^(2*(30-(n-l)))∣A.coeff (2*l))
+  (pd:∀l≤n,t^(2*(50-(n-l)))∣A.coeff (2*l))
   (pay:price D ws R W n M j k L A):
-  ∃ G:K[X],t^(2*30)∣G ∧
+  ∃ G:K[X],t^(2*50)∣G ∧
    φ G*(φ r)^(2*(M-6*i))=(φ b)^(2*(M-8*i))*V(y) (turn r μ n (M-6*j-2*k) A) *
     V(y) (R51 h f)^k*(value51 h f d y)^(j-i):=by
  let T:=fun l:ℕ=> A.coeff (2*l)*u.a^(2*l)*b^(2*(M-l-3*k-8*j))*u.e^k*u.g^(j-i)
@@ -2457,7 +2472,7 @@ theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   intro l hl
   have le:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
   have m:=pay.1
-  have o:2*30≤2*(30-(n-l))+2*(M-l-3*k-8*j):=by omega
+  have o:2*50≤2*(50-(n-l))+2*(M-l-3*k-8*j):=by omega
   apply (pow_dvd_pow t o).trans
   rw[pow_add]
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (mul_dvd_mul
@@ -2904,9 +2919,9 @@ local notation "V("y")" => eval₂RingHom φ y
 namespace Layout
 def Padded (q:Layout) (t:K[X]) (a:q.space K):Prop:=
  ∀(j:Fin 3) (k:Fin 2) (l:ℕ),l≤q.n j k→
-  t^(2*(30-(q.n j k-l)))∣(q.base j k a).coeff (2*l)
+  t^(2*(50-(q.n j k-l)))∣(q.base j k a).coeff (2*l)
 def Bounded (q:Layout) (r b t:K[X]) (i:ℕ) (v:E):Prop:=
- ∃G:K[X],t^(2*30)∣G ∧
+ ∃G:K[X],t^(2*50)∣G ∧
   φ G*φ r^(2*(q.M-24*i))=φ b^(2*(q.M-32*i))*v
 variable {q:Layout} {r b t:K[X]} {i:ℕ}
 omit [CharP K 2] in

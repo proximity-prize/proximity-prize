@@ -1,617 +1,372 @@
-import ProximityPrize.SubmissionBinaryLower.LocalF128At1024x65
-import ProximityPrize.SubmissionBinaryLower.Price60
-import ProximityPrize.SubmissionBinaryLower.PointF3263
-import ProximityPrize.SubmissionBinaryLower.PriceSiteExtra61
-import ProximityPrize.SubmissionBinaryLower.PointA6463
-import ProximityPrize.SubmissionBinaryLower.BranchE32Cert2x66
-import ProximityPrize.SubmissionBinaryLower.LocalP64At512x65
-import ProximityPrize.SubmissionBinaryLower.PriceSiteE32y60
-import ProximityPrize.SubmissionBinaryLower.AffineLocal6x68
-import ProximityPrize.SubmissionBinaryLower.LocalP64At128x65
-import ProximityPrize.SubmissionBinaryLower.LocalP64At64x65
-import ProximityPrize.SubmissionBinaryLower.PriceSiteP64y60
-import ProximityPrize.SubmissionBinaryLower.PointA3263
+import ProximityPrize.SubmissionBinaryLower.BranchA32Cert0x66
+import ProximityPrize.SubmissionBinaryLower.BranchE128Cert0x66
 import ProximityPrize.SubmissionBinaryLower.BranchE128spread67
 import ProximityPrize.SubmissionBinaryLower.BranchE256Cert0x66
-import ProximityPrize.SubmissionBinaryLower.BranchE64Cert0x66
+import ProximityPrize.SubmissionBinaryLower.PriceNativeE1024x69
+import ProximityPrize.SubmissionBinaryLower.PriceNativeE128x69
+import ProximityPrize.SubmissionBinaryLower.PriceNativeE2048x69
+import ProximityPrize.SubmissionBinaryLower.PriceNativeE256x69
+import ProximityPrize.SubmissionBinaryLower.PriceNativeE512x69
+import ProximityPrize.SubmissionBinaryLower.PriceNativeE64x69
+import ProximityPrize.SubmissionBinaryLower.PriceUnitE512x69
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE64x60
 import ProximityPrize.SubmissionBinaryLower.AffineLocal4x68
 import ProximityPrize.SubmissionBinaryLower.AffineLocal7x68
+import ProximityPrize.SubmissionBinaryLower.LocalF128At1024x65
+import ProximityPrize.SubmissionBinaryLower.PriceSiteE32y60
 import ProximityPrize.SubmissionBinaryLower.FreshE12864
 import ProximityPrize.SubmissionBinaryLower.LocalE64At64x65
 import ProximityPrize.SubmissionBinaryLower.PointE6463
+import ProximityPrize.SubmissionBinaryLower.PriceSiteExtra61
+import ProximityPrize.SubmissionBinaryLower.PointA6463
+import ProximityPrize.SubmissionBinaryLower.Price60
+import ProximityPrize.SubmissionBinaryLower.FarkasCheckQ
+namespace ProximityPrize.SubmissionBinaryLower
+private noncomputable def fy0:FQQ.RQ:=.lt (.sub (.v 2) (.mul 2 (.v 1))) (.add (.mul 4 (.dv (.sub (.v 0) (.v 1)) 2)) (.mul 2 (.k 64)))
+private noncomputable def fy1:FQQ.RQ:=.le (.k 64) (.v 3)
+private noncomputable def fy2:FQQ.RQ:=.le (.add (.mul 4 (.dv (.sub (.v 0) (.v 1)) 2)) (.mul 2 (.v 3))) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy3:FQQ.RQ:=.lt (.k 160000) (.add (.add (.mul 15 (.add (.add (.v 3) (.v 4)) (.v 5))) (.mul 10 (.add (.v 6) (.v 4)))) (.v 5))
+private noncomputable def fy4:FQQ.RQ:=.le (.k 0) (.v 6)
+private noncomputable def fy5:FQQ.RQ:=.le (.k 0) (.v 7)
+private noncomputable def fy6:FQQ.RQ:=.le (.k 0) (.v 8)
+private noncomputable def fy7:FQQ.RQ:=.eq (.v 9) (.add (.v 2) (.mul 2 (.v 10)))
+private noncomputable def fy8:FQQ.RQ:=.eq (.v 11) (.add (.sub (.add (.add (.mul 2 (.v 2)) (.mul 2 (.v 10))) (.v 12)) (.v 0)) (.mul 2 (.v 13)))
+private noncomputable def fy9:FQQ.RQ:=.le (.add (.add (.add (.v 14) (.sub (.v 2) (.mul 2 (.v 1)))) (.mul 4 (.sub (.add (.v 15) (.v 13)) (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))) (.k 2097176)) (.mul 9 (.v 16))
+private noncomputable def fy10:FQQ.RQ:=.le (.k 0) (.v 3)
+private noncomputable def fy11:FQQ.RQ:=.le (.k 0) (.v 17)
+private noncomputable def fy12:FQQ.RQ:=.le (.k 0) (.v 18)
+private noncomputable def fy13:FQQ.RQ:=.le (.add (.v 19) (.mul 4 (.v 4))) (.v 14)
+private noncomputable def fy14:FQQ.RQ:=.le (.add (.add (.v 14) (.mul 4 (.v 5))) (.v 18)) (.v 16)
+private noncomputable def fy15:FQQ.RQ:=.le (.add (.add (.add (.v 15) (.v 20)) (.mul 3 (.v 5))) (.k 5)) (.mul 2 (.v 16))
+private noncomputable def fy16:FQQ.RQ:=.le (.add (.add (.add (.k 52) (.mul 8 (.v 11))) (.mul 16 (.v 12))) (.mul 28 (.v 5))) (.add (.add (.add (.mul 17 (.v 16)) (.mul 7 (.v 14))) (.mul 4 (.v 20))) (.mul 16 (.v 10)))
+private noncomputable def fy17:FQQ.RQ:=.le (.add (.add (.add (.add (.k 70) (.mul 16 (.v 11))) (.mul 9 (.v 12))) (.mul 3 (.v 0))) (.mul 25 (.v 5))) (.add (.add (.add (.add (.mul 22 (.v 16)) (.mul 3 (.v 14))) (.mul 15 (.v 20))) (.mul 13 (.v 9))) (.mul 6 (.v 10)))
+private noncomputable def fy18:FQQ.RQ:=.le (.add (.add (.add (.mul 2 (.v 13)) (.mul 3 (.sub (.v 2) (.mul 2 (.v 1))))) (.mul 2 (.v 6))) (.mul 2 (.v 7))) (.k 128700)
+private noncomputable def fy19:FQQ.RQ:=.le (.add (.add (.add (.k 9) (.mul 2 (.v 11))) (.v 12)) (.v 0)) (.add (.add (.mul 3 (.v 16)) (.v 20)) (.mul 2 (.v 9)))
+private noncomputable def fy20:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 16)) (.mul 2294668 (.v 6))) (.mul 1147192 (.v 7))) (.mul 1103801 (.v 8))) (.mul 96674 (.v 19))) (.k 282750000000)
+private noncomputable def fy21:FQQ.RQ:=.le (.v 21) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy22:FQQ.RQ:=.le (.mul 4 (.v 22)) (.add (.mul 4 (.dv (.sub (.v 0) (.v 1)) 2)) (.sub (.v 2) (.mul 2 (.v 1))))
+private noncomputable def fy23:FQQ.RQ:=.le (.add (.mul 4 (.dv (.sub (.v 0) (.v 1)) 2)) (.mul 2 (.k 64))) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy24:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 163218460 (.v 6)) (.mul 121595179 (.v 7))) (.neg (.mul 191304931 (.v 8)))) (.mul 54511082 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 41244251 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 14156382 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 55211897 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 4626426 (.sub (.v 14) (.v 19)))) (.mul 14678461 (.v 22))) (.mul 2000 (.v 21))) (.mul 6000 (.mul 2 (.v 4)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy25:FQQ.RQ:=.lt (.k 160000) (.add (.add (.mul 15 (.add (.add (.v 4) (.v 5)) (.v 6))) (.mul 10 (.add (.v 7) (.v 5)))) (.v 6))
+private noncomputable def fy26:FQQ.RQ:=.eq (.v 10) (.add (.v 2) (.mul 2 (.v 11)))
+private noncomputable def fy27:FQQ.RQ:=.le (.v 1) (.v 0)
+private noncomputable def fy28:FQQ.RQ:=.eq (.v 12) (.add (.sub (.add (.add (.mul 2 (.v 2)) (.mul 2 (.v 11))) (.v 13)) (.v 0)) (.mul 2 (.v 14)))
+private noncomputable def fy29:FQQ.RQ:=.le (.add (.add (.add (.v 15) (.sub (.v 2) (.mul 2 (.v 1)))) (.mul 4 (.sub (.add (.v 16) (.v 14)) (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))) (.k 2097176)) (.mul 9 (.v 17))
+private noncomputable def fy30:FQQ.RQ:=.le (.k 0) (.v 4)
+private noncomputable def fy31:FQQ.RQ:=.le (.k 0) (.v 19)
+private noncomputable def fy32:FQQ.RQ:=.le (.add (.v 20) (.mul 4 (.v 5))) (.v 15)
+private noncomputable def fy33:FQQ.RQ:=.le (.add (.add (.v 15) (.mul 4 (.v 6))) (.v 19)) (.v 17)
+private noncomputable def fy34:FQQ.RQ:=.le (.add (.add (.add (.v 16) (.v 21)) (.mul 3 (.v 6))) (.k 5)) (.mul 2 (.v 17))
+private noncomputable def fy35:FQQ.RQ:=.le (.add (.add (.add (.k 52) (.mul 8 (.v 12))) (.mul 16 (.v 13))) (.mul 28 (.v 6))) (.add (.add (.add (.mul 17 (.v 17)) (.mul 7 (.v 15))) (.mul 4 (.v 21))) (.mul 16 (.v 11)))
+private noncomputable def fy36:FQQ.RQ:=.le (.add (.add (.add (.add (.k 70) (.mul 16 (.v 12))) (.mul 9 (.v 13))) (.mul 3 (.v 0))) (.mul 25 (.v 6))) (.add (.add (.add (.add (.mul 22 (.v 17)) (.mul 3 (.v 15))) (.mul 15 (.v 21))) (.mul 13 (.v 10))) (.mul 6 (.v 11)))
+private noncomputable def fy37:FQQ.RQ:=.le (.add (.add (.add (.k 9) (.mul 2 (.v 12))) (.v 13)) (.v 0)) (.add (.add (.mul 3 (.v 17)) (.v 21)) (.mul 2 (.v 10)))
+private noncomputable def fy38:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 17)) (.mul 2350477 (.v 7))) (.mul 1175133 (.v 8))) (.mul 1103560 (.v 9))) (.mul 85519 (.v 20))) (.k 286167000000)
+private noncomputable def fy39:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 17)) (.mul 2294668 (.v 7))) (.mul 1147192 (.v 8))) (.mul 1103801 (.v 9))) (.mul 96674 (.v 20))) (.k 282750000000)
+private noncomputable def fy40:FQQ.RQ:=.le (.v 22) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy41:FQQ.RQ:=.le (.mul 4 (.v 23)) (.add (.mul 4 (.dv (.sub (.v 0) (.v 1)) 2)) (.sub (.v 2) (.mul 2 (.v 1))))
+private noncomputable def fy42:FQQ.RQ:=.eq (.v 3) (.k 128)
+private noncomputable def fy43:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 14254922 (.v 7)) (.mul 11127084 (.v 8))) (.neg (.mul 10703293 (.v 9)))) (.mul 5034487 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 3735666 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 1243889 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 5002021 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 1243889 (.v 23))) (.mul 2000 (.v 22))) (.mul 6000 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy44:FQQ.RQ:=.eq (.v 3) (.k 256)
+private noncomputable def fy45:FQQ.RQ:=.eq (.v 3) (.k 512)
+private noncomputable def fy46:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 14225258 (.v 7)) (.mul 11112254 (.v 8))) (.neg (.mul 10689023 (.v 9)))) (.mul 5003962 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 3754514 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 3606159 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 4992514 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 1236553 (.v 23))) (.mul 2000 (.v 22))) (.mul 6000 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy47:FQQ.RQ:=.eq (.v 3) (.k 1024)
+private noncomputable def fy48:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 14215442 (.v 7)) (.mul 11107347 (.v 8))) (.neg (.mul 10684302 (.v 9)))) (.mul 5000429 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 3754182 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 6279375 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 4982801 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 1225929 (.v 23))) (.mul 2000 (.v 22))) (.mul 6000 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy49:FQQ.RQ:=.eq (.v 3) (.k 2048)
+private noncomputable def fy50:FQQ.RQ:=.lt (.k 15000) (.v 4)
+private noncomputable def fy51:FQQ.RQ:=.le (.v 12) (.v 14)
+private noncomputable def fy52:FQQ.RQ:=.le (.add (.add (.v 13) (.v 15)) (.k 5)) (.mul 2 (.v 14))
+private noncomputable def fy53:FQQ.RQ:=.eq (.v 7) (.add (.v 2) (.mul 2 (.v 8)))
+private noncomputable def fy54:FQQ.RQ:=.eq (.v 9) (.add (.sub (.add (.add (.mul 2 (.v 2)) (.mul 2 (.v 8))) (.v 10)) (.v 0)) (.mul 2 (.v 11)))
+private noncomputable def fy55:FQQ.RQ:=.le (.add (.add (.add (.v 12) (.sub (.v 2) (.mul 2 (.v 1)))) (.mul 4 (.sub (.add (.v 13) (.v 11)) (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))) (.k 2097176)) (.mul 9 (.v 14))
+private noncomputable def fy56:FQQ.RQ:=.le (.add (.mul 1000 (.v 14)) (.mul 1306 (.add (.mul 2 (.v 4)) (.v 5)))) (.add (.k 313650000) (.mul 1197 (.v 6)))
+private noncomputable def fy57:FQQ.RQ:=.le (.add (.add (.add (.k 52) (.mul 8 (.v 9))) (.mul 16 (.v 10))) (.mul 28 (.v 3))) (.add (.add (.add (.mul 17 (.v 14)) (.mul 7 (.v 12))) (.mul 4 (.v 15))) (.mul 16 (.v 8)))
+private noncomputable def fy58:FQQ.RQ:=.le (.add (.add (.add (.add (.k 70) (.mul 16 (.v 9))) (.mul 9 (.v 10))) (.mul 3 (.v 0))) (.mul 25 (.v 3))) (.add (.add (.add (.add (.mul 22 (.v 14)) (.mul 3 (.v 12))) (.mul 15 (.v 15))) (.mul 13 (.v 7))) (.mul 6 (.v 8)))
+private noncomputable def fy59:FQQ.RQ:=.le (.add (.v 4) (.v 5)) (.k 19000)
+private noncomputable def fy60:FQQ.RQ:=.le (.add (.add (.sub (.add (.sub (.sub (.add (.sub (.mul 80 (.k 524288)) (.mul 80 (.v 11))) (.mul 60 (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.k 524288)))) (.mul 40 (.v 13))) (.mul 60 (.sub (.add (.v 10) (.v 2)) (.v 1)))) (.mul 15 (.sub (.v 2) (.mul 2 (.v 1))))) (.mul 200 (.add (.v 4) (.v 5)))) (.mul 176 (.v 6))) (.mul 16 (.v 5))) (.k 0)
+private noncomputable def fy61:FQQ.RQ:=.lt (.k 0) (.add (.sub (.sub (.sub (.sub (.k 339724128000) (.mul 1100000 (.v 17))) (.mul 20000 (.v 23))) (.mul 1433000 (.v 7))) (.mul 1403000 (.v 8))) (.mul 1346750 (.v 9)))
+private noncomputable def fy62:FQQ.RQ:=.le (.k 0) (.v 9)
+private noncomputable def fy63:FQQ.RQ:=.le (.k 0) (.v 20)
+private noncomputable def fy64:FQQ.RQ:=.le (.v 15) (.v 17)
+private noncomputable def fy65:FQQ.RQ:=.le (.add (.add (.v 16) (.v 20)) (.k 5)) (.mul 2 (.v 17))
+private noncomputable def fy66:FQQ.RQ:=.lt (.dv (.sub (.sub (.add (.add (.mul 1000000 (.v 17)) (.mul 2387812 (.v 7))) (.mul 1193814 (.v 8))) (.mul 1107063 (.v 9))) (.mul 79247 (.v 19))) 1000000) (.k 288403)
+private noncomputable def fy67:FQQ.RQ:=.le (.k 0) (.v 5)
+private noncomputable def fy68:FQQ.RQ:=.le (.add (.add (.add (.k 52) (.mul 8 (.v 12))) (.mul 16 (.v 13))) (.mul 28 (.v 6))) (.add (.add (.add (.mul 17 (.v 17)) (.mul 7 (.v 15))) (.mul 4 (.v 20))) (.mul 16 (.v 11)))
+private noncomputable def fy69:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 17)) (.mul 2244772 (.v 7))) (.mul 1122289 (.v 8))) (.mul 1101832 (.v 9))) (.mul 109671 (.v 19))) (.k 279683000000)
+private noncomputable def fy70:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 13178993633 (.v 7)) (.mul 9279409746 (.v 8))) (.neg (.mul 23098862985 (.v 9)))) (.mul 6264242074 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 5285194778 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 1845690659 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 6709631641 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 193488184 (.sub (.v 15) (.v 19)))) (.mul 1701811832 (.v 22))) (.mul 38243561 (.v 23))) (.mul 960 (.mul 2 (.v 5)))) (.mul 118381417 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy71:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 32504625 (.v 7)) (.mul 30918210 (.v 8))) (.neg (.mul 29340872 (.v 9)))) (.mul 11730924 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 12382566 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 24112891 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 14303552 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 960668 (.sub (.v 15) (.v 19)))) (.mul 4494213 (.v 22))) (.mul 30049828 (.v 21))) (.mul 283687 (.v 23))) (.mul 100 (.mul 2 (.v 5)))) (.mul 50 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy72:FQQ.RQ:=.le (.add (.sub (.add (.sub (.sub (.v 12) (.v 10)) (.v 17)) (.dv (.k 7) 2)) (.dv (.v 20) 2)) (.v 6)) (.k 0)
+private noncomputable def fy73:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 1947423700 (.v 7)) (.mul 1649501500 (.v 8))) (.neg (.mul 1548511500 (.v 9)))) (.mul 554389700 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 725473000 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.mul 1669505200 (.sub (.v 2) (.mul 2 (.v 1))))) (.neg (.mul 770690900 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 261579000 (.v 22))) (.mul 5000 (.v 21))) (.mul 23285600 (.v 23))) (.mul 172056500 (.mul 2 (.v 5)))) (.mul 5000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy74:FQQ.RQ:=.le (.sub (.v 2) (.mul 2 (.v 1))) (.k 2304)
+private noncomputable def fy75:FQQ.RQ:=.le (.v 19) (.v 15)
+private noncomputable def fy76:FQQ.RQ:=.lt (.add (.add (.sub (.add (.add (.mul 2 (.v 16)) (.mul 4 (.sub (.add (.v 13) (.v 2)) (.v 1)))) (.v 14)) (.mul 5 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)))) (.mul 4 (.dv (.sub (.v 0) (.v 1)) 2))) (.mul 10 (.add (.v 7) (.v 8)))) (.mul 4 (.v 9))
+private noncomputable def fy77:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 48819126 (.v 7)) (.mul 46734500 (.v 8))) (.neg (.mul 44578460 (.v 9)))) (.mul 18874260 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 18147647 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 36484871 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 21415515 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 1500000 (.sub (.v 15) (.v 19)))) (.mul 5669098 (.v 22))) (.mul 50 (.v 21))) (.mul 334244 (.v 23))) (.mul 100 (.mul 2 (.v 5)))) (.mul 93800 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy78:FQQ.RQ:=.le (.k 32768) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy79:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 3187124529 (.v 7)) (.mul 2864833791 (.v 8))) (.neg (.mul 3672172515 (.v 9)))) (.mul 1070463536 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 1149485084 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 440409474 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 1300853990 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 52693436 (.sub (.v 15) (.v 19)))) (.mul 381760859 (.v 22))) (.mul 29245924 (.v 23))) (.mul 66593449 (.mul 2 (.v 5))))
+private noncomputable def fy80:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 56186 (.v 7)) (.mul 56186 (.v 8))) (.neg (.mul 61019 (.v 9)))) (.mul 24901 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 25701 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 9890 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 29787 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 8972 (.v 22))) (.mul 1000 (.v 23))) (.mul 3708 (.mul 2 (.v 5))))
+private noncomputable def fy81:FQQ.RQ:=.le (.mul 20 (.v 21)) (.mul 11 (.sub (.v 2) (.mul 2 (.v 1))))
+private noncomputable def fy82:FQQ.RQ:=.le (.add (.add (.mul 2 (.v 10)) (.v 20)) (.k 3)) (.mul 2 (.v 17))
+private noncomputable def fy83:FQQ.RQ:=.le (.v 12) (.sub (.add (.mul 2 (.v 10)) (.mul 2 (.v 20))) (.k 2))
+private noncomputable def fy84:FQQ.RQ:=.le (.v 12) (.add (.mul 2 (.v 15)) (.mul 4 (.v 14)))
+private noncomputable def fy85:FQQ.RQ:=.le (.add (.add (.add (.add (.sub (.mul 4 (.sub (.add (.v 13) (.v 14)) (.v 11))) (.mul 4 (.v 17))) (.mul 2 (.v 10))) (.v 20)) (.k 11)) (.mul 7 (.v 6))) (.k 0)
+private noncomputable def fy86:FQQ.RQ:=.lt (.k 0) (.add (.sub (.sub (.sub (.sub (.k 339724128000) (.mul 1100000 (.v 17))) (.mul 20000 (.v 24))) (.mul 1433000 (.v 7))) (.mul 1403000 (.v 8))) (.mul 1346750 (.v 9)))
+private noncomputable def fy87:FQQ.RQ:=.le (.add (.add (.v 16) (.v 21)) (.k 5)) (.mul 2 (.v 17))
+private noncomputable def fy88:FQQ.RQ:=.le (.add (.add (.add (.v 16) (.mul 4 (.v 6))) (.v 19)) (.k 5)) (.mul 2 (.v 17))
+private noncomputable def fy89:FQQ.RQ:=.eq (.v 5) (.k 0)
+private noncomputable def fy90:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 6292 (.v 7)) (.mul 5756 (.v 8))) (.neg (.mul 5553 (.v 9)))) (.mul 1926 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 2648 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 1078 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 2722 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 69 (.sub (.v 15) (.v 20)))) (.mul 880 (.v 23))) (.mul 100 (.v 24))) (.mul 434 (.mul 2 (.v 5))))
+private noncomputable def fy91:FQQ.RQ:=.le (.add (.sub (.add (.sub (.sub (.v 12) (.v 10)) (.v 17)) (.dv (.k 7) 2)) (.dv (.v 21) 2)) (.v 6)) (.k 0)
+private noncomputable def fy92:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 420393783 (.v 7)) (.mul 429013406 (.v 8))) (.neg (.mul 499999900 (.v 9)))) (.mul 210455547 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 159160025 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 291614635 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 209937986 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 5889071 (.sub (.v 15) (.v 20)))) (.mul 49984950 (.v 23))) (.mul 50 (.v 22))) (.mul 5000000000 (.mul 2 (.v 5)))) (.mul 184083 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy93:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 83707998 (.v 7)) (.mul 72780253 (.v 8))) (.neg (.mul 135474716 (.v 9)))) (.mul 39326998 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 28410960 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 9290281 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 38604974 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.neg (.mul 2887888 (.sub (.sub (.v 15) (.v 20)) (.add (.mul 2 (.v 5)) (.v 18)))))) (.mul 9472589 (.v 23))) (.mul 50 (.v 22))) (.mul 5000000000 (.mul 2 (.v 5)))) (.mul 50 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy94:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 430872275 (.v 7)) (.mul 443132935 (.v 8))) (.neg (.mul 499999900 (.v 9)))) (.mul 215316931 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 160710009 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 277103578 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 215555093 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 2692026 (.sub (.v 15) (.v 20)))) (.mul 55083846 (.v 23))) (.mul 340104832 (.v 22))) (.mul 5000000000 (.mul 2 (.v 5)))) (.mul 50 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy95:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 17)) (.mul 2294668 (.v 7))) (.mul 1147192 (.v 8))) (.mul 1103801 (.v 9))) (.mul 96674 (.v 19))) (.k 282750000000)
+private noncomputable def fy96:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 6292 (.v 7)) (.mul 5756 (.v 8))) (.neg (.mul 5553 (.v 9)))) (.mul 1926 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 2648 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 1078 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 2722 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 69 (.sub (.v 15) (.v 19)))) (.mul 880 (.v 22))) (.mul 100 (.v 23))) (.mul 434 (.mul 2 (.v 5))))
+private noncomputable def fy97:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 420393783 (.v 7)) (.mul 429013406 (.v 8))) (.neg (.mul 499999900 (.v 9)))) (.mul 210455547 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 159160025 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 291614635 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 209937986 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 5889071 (.sub (.v 15) (.v 19)))) (.mul 49984950 (.v 22))) (.mul 50 (.v 21))) (.mul 5000000000 (.mul 2 (.v 5)))) (.mul 184083 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy98:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 83707998 (.v 7)) (.mul 72780253 (.v 8))) (.neg (.mul 135474716 (.v 9)))) (.mul 39326998 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 28410960 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 9290281 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 38604974 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.neg (.mul 2887888 (.sub (.sub (.v 15) (.v 19)) (.add (.mul 2 (.v 5)) (.v 18)))))) (.mul 9472589 (.v 22))) (.mul 50 (.v 21))) (.mul 5000000000 (.mul 2 (.v 5)))) (.mul 50 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy99:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 430872275 (.v 7)) (.mul 443132935 (.v 8))) (.neg (.mul 499999900 (.v 9)))) (.mul 215316931 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 160710009 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 277103578 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 215555093 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 2692026 (.sub (.v 15) (.v 19)))) (.mul 55083846 (.v 22))) (.mul 340104832 (.v 21))) (.mul 5000000000 (.mul 2 (.v 5)))) (.mul 50 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy100:FQQ.RQ:=.le (.add (.v 25) (.k 2)) (.v 17)
+private noncomputable def fy101:FQQ.RQ:=.le (.add (.add (.mul 2 (.v 13)) (.v 2)) (.k 1)) (.add (.v 15) (.v 25))
+private noncomputable def fy102:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 13178993633 (.v 7)) (.mul 9279409746 (.v 8))) (.neg (.mul 23098862985 (.v 9)))) (.mul 6264242074 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 5285194778 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 1845690659 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 6709631641 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 193488184 (.sub (.v 15) (.v 20)))) (.mul 1701811832 (.v 23))) (.mul 38243561 (.v 24))) (.mul 960 (.mul 2 (.v 5)))) (.mul 118381417 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy103:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 1600002000 (.v 7)) (.mul 2000 (.v 8))) (.neg (.mul 1599999000 (.v 9)))) (.mul 491971068 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 800220847 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.mul 1600000000 (.sub (.v 2) (.mul 2 (.v 1))))) (.neg (.mul 779460432 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 17373419 (.sub (.v 15) (.v 20)))) (.mul 266738949 (.v 23))) (.mul 1600002000 (.v 22))) (.mul 29564160 (.v 24))) (.mul 7651637 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy104:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 500000450 (.v 7)) (.mul 405834477 (.v 8))) (.neg (.mul 499999900 (.v 9)))) (.mul 209798571 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 158458578 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 293101492 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 209813294 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 6888769 (.sub (.v 15) (.v 20)))) (.mul 51471560 (.v 23))) (.mul 50 (.v 22))) (.mul 5000000000 (.mul 2 (.v 5)))) (.mul 107687 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy105:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 23297190208 (.v 7)) (.mul 18028088836 (.v 8))) (.neg (.mul 19363625779 (.v 9)))) (.mul 9355582271 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 6766611652 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 2330668691 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 9193523801 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.neg (.mul 712727192 (.sub (.sub (.v 15) (.v 20)) (.add (.mul 2 (.v 5)) (.v 18)))))) (.mul 2248605700 (.v 23))) (.mul 118732911 (.v 22))) (.mul 50000000000 (.mul 2 (.v 5)))) (.mul 10832220 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy106:FQQ.RQ:=.le (.add (.add (.add (.k 9) (.mul 2 (.v 12))) (.v 13)) (.v 0)) (.add (.add (.mul 3 (.v 17)) (.v 20)) (.mul 2 (.v 10)))
+private noncomputable def fy107:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 1600002000 (.v 7)) (.mul 2000 (.v 8))) (.neg (.mul 1599999000 (.v 9)))) (.mul 491971068 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 800220847 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.mul 1600000000 (.sub (.v 2) (.mul 2 (.v 1))))) (.neg (.mul 779460432 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 17373419 (.sub (.v 15) (.v 19)))) (.mul 266738949 (.v 22))) (.mul 1600002000 (.v 21))) (.mul 29564160 (.v 23))) (.mul 7651637 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy108:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 500000450 (.v 7)) (.mul 405834477 (.v 8))) (.neg (.mul 499999900 (.v 9)))) (.mul 209798571 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 158458578 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 293101492 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 209813294 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 6888769 (.sub (.v 15) (.v 19)))) (.mul 51471560 (.v 22))) (.mul 50 (.v 21))) (.mul 5000000000 (.mul 2 (.v 5)))) (.mul 107687 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy109:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 23297190208 (.v 7)) (.mul 18028088836 (.v 8))) (.neg (.mul 19363625779 (.v 9)))) (.mul 9355582271 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 6766611652 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 2330668691 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 9193523801 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.neg (.mul 712727192 (.sub (.sub (.v 15) (.v 19)) (.add (.mul 2 (.v 5)) (.v 18)))))) (.mul 2248605700 (.v 22))) (.mul 118732911 (.v 21))) (.mul 50000000000 (.mul 2 (.v 5)))) (.mul 10832220 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy110:FQQ.RQ:=.le (.k 208000) (.v 20)
+private noncomputable def fy111:FQQ.RQ:=.le (.add (.add (.sub (.add (.sub (.sub (.add (.sub (.mul 80 (.k 524288)) (.mul 80 (.v 14))) (.mul 60 (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.k 524288)))) (.mul 40 (.v 16))) (.mul 60 (.sub (.add (.v 13) (.v 2)) (.v 1)))) (.mul 15 (.sub (.v 2) (.mul 2 (.v 1))))) (.mul 200 (.add (.v 7) (.v 8)))) (.mul 176 (.v 9))) (.mul 16 (.v 8))) (.k 0)
+private noncomputable def fy112:FQQ.RQ:=.le (.mul 256 (.v 22)) (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))
+private noncomputable def fy113:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 230511792 (.v 7)) (.mul 188706389 (.v 8))) (.neg (.mul 177941918 (.v 9)))) (.mul 64166961 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 82564929 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 144308410 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 87126521 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 1675251 (.sub (.v 15) (.v 20)))) (.mul 27521773 (.v 23))) (.mul 220435434 (.v 22))) (.mul 2422166 (.v 24))) (.mul 13274445 (.mul 2 (.v 5)))) (.mul 36 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy114:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 200002000 (.v 7)) (.mul 195814980 (.v 8))) (.neg (.mul 260045952 (.v 9)))) (.mul 68935919 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 84598156 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 33654444 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 90825871 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 28127667 (.v 23))) (.mul 2000 (.v 22))) (.mul 2791547 (.v 24))) (.mul 2854896 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy115:FQQ.RQ:=.le (.k 208000) (.v 19)
+private noncomputable def fy116:FQQ.RQ:=.le (.mul 256 (.v 21)) (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))
+private noncomputable def fy117:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 230511792 (.v 7)) (.mul 188706389 (.v 8))) (.neg (.mul 177941918 (.v 9)))) (.mul 64166961 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 82564929 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 144308410 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 87126521 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 1675251 (.sub (.v 15) (.v 19)))) (.mul 27521773 (.v 22))) (.mul 220435434 (.v 21))) (.mul 2422166 (.v 23))) (.mul 13274445 (.mul 2 (.v 5)))) (.mul 36 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy118:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 200002000 (.v 7)) (.mul 195814980 (.v 8))) (.neg (.mul 260045952 (.v 9)))) (.mul 68935919 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 84598156 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 33654444 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 90825871 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 28127667 (.v 22))) (.mul 2000 (.v 21))) (.mul 2791547 (.v 23))) (.mul 2854896 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy119:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 139334795 (.v 7)) (.mul 64661070 (.v 8))) (.neg (.mul 100789928 (.v 9)))) (.mul 33977441 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 25252598 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 22847613 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 33781746 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.neg (.mul 2704093 (.sub (.sub (.v 15) (.v 19)) (.add (.mul 2 (.v 5)) (.v 18)))))) (.mul 8341254 (.v 22))) (.mul 50 (.v 21))) (.mul 5000000000 (.mul 2 (.v 5)))) (.mul 50 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy120:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 1714412510 (.v 7)) (.mul 1583548609 (.v 8))) (.neg (.mul 3339644586 (.v 9)))) (.mul 720463233 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 949376561 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 1669823793 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 993948078 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 33550609 (.sub (.v 15) (.v 19)))) (.mul 318072363 (.v 22))) (.mul 2531130729 (.v 21))) (.mul 27592211 (.v 23))) (.mul 6000 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy121:FQQ.RQ:=.le (.add (.add (.add (.add (.k 70) (.mul 16 (.v 12))) (.mul 9 (.v 13))) (.mul 3 (.v 0))) (.mul 25 (.v 6))) (.add (.add (.add (.add (.mul 22 (.v 17)) (.mul 3 (.v 15))) (.mul 15 (.v 20))) (.mul 13 (.v 10))) (.mul 6 (.v 11)))
+private noncomputable def fy122:FQQ.RQ:=.le (.add (.add (.add (.mul 2 (.v 14)) (.mul 3 (.sub (.v 2) (.mul 2 (.v 1))))) (.mul 2 (.v 7))) (.mul 2 (.v 8))) (.k 128700)
+private noncomputable def fy123:FQQ.RQ:=.le (.mul 2048 (.v 21)) (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))
+private noncomputable def fy124:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1277404797476992) (.mul 4080424400 (.v 17))) (.mul 87101680 (.v 24))) (.mul 2577184851 (.v 7))) (.mul 2789394400 (.v 8))) (.mul 4978354149 (.v 9))) (.mul 7862777960 (.v 4))) (.mul 2103794880 (.v 5))) (.mul 4167526080 (.v 18))) (.mul 6968134400 (.v 6))) (.mul 19906763251 (.v 26))) (.mul 12200000000 (.v 27))) (.mul 20840000000 (.v 28)))
+private noncomputable def fy125:FQQ.RQ:=.le (.add (.add (.add (.v 25) (.mul 2 (.v 6))) (.v 19)) (.k 2)) (.v 17)
+private noncomputable def fy126:FQQ.RQ:=.le (.k 0) (.v 26)
+private noncomputable def fy127:FQQ.RQ:=.le (.k 0) (.v 27)
+private noncomputable def fy128:FQQ.RQ:=.le (.v 28) (.v 4)
+private noncomputable def fy129:FQQ.RQ:=.le (.add (.sub (.sub (.sub (.sub (.sub (.sub (.sub (.add (.add (.add (.add (.neg (.k 338924128000)) (.mul 1100000 (.v 17))) (.mul 20000 (.v 24))) (.mul 3863250 (.v 7))) (.mul 1413000 (.v 8))) (.mul 1336750 (.v 9))) (.mul 8000000 (.v 4))) (.mul 9680000 (.v 5))) (.mul 1120000 (.v 18))) (.mul 8400000 (.v 6))) (.mul 5519750 (.v 26))) (.mul 8100000 (.v 27))) (.mul 12000000 (.v 28))) (.k 0)
+private noncomputable def fy130:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 1947423700 (.v 7)) (.mul 1649501500 (.v 8))) (.neg (.mul 1548511500 (.v 9)))) (.mul 554389700 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 725473000 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.mul 1669505200 (.sub (.v 2) (.mul 2 (.v 1))))) (.neg (.mul 770690900 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 261579000 (.v 23))) (.mul 5000 (.v 22))) (.mul 23285600 (.v 24))) (.mul 172056500 (.mul 2 (.v 5)))) (.mul 5000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy131:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 852798490 (.v 7)) (.mul 20939660 (.v 8))) (.neg (.mul 907043819 (.v 9)))) (.mul 192647041 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 260892369 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 437385501 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 273752075 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 2399376 (.sub (.v 15) (.v 20)))) (.mul 93980740 (.v 23))) (.mul 923095711 (.v 22))) (.mul 10209092 (.v 24))) (.mul 10122906 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy132:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 466400316 (.v 7)) (.mul 20939660 (.v 8))) (.neg (.mul 568547085 (.v 9)))) (.mul 192647041 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 260892369 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 437385501 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 273752075 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 2399376 (.sub (.v 15) (.v 20)))) (.mul 93980740 (.v 23))) (.mul 923095711 (.v 22))) (.mul 10209092 (.v 24))) (.mul 10122906 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy133:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1277404797476992) (.mul 4080424400 (.v 17))) (.mul 87101680 (.v 23))) (.mul 2577184851 (.v 7))) (.mul 2789394400 (.v 8))) (.mul 4978354149 (.v 9))) (.mul 7862777960 (.v 4))) (.mul 2103794880 (.v 5))) (.mul 4167526080 (.v 18))) (.mul 6968134400 (.v 6))) (.mul 19906763251 (.v 24))) (.mul 12200000000 (.v 25))) (.mul 20840000000 (.v 26)))
+private noncomputable def fy134:FQQ.RQ:=.le (.add (.add (.add (.v 16) (.v 20)) (.mul 3 (.v 6))) (.k 5)) (.mul 2 (.v 17))
+private noncomputable def fy135:FQQ.RQ:=.le (.k 0) (.v 24)
+private noncomputable def fy136:FQQ.RQ:=.le (.k 0) (.v 25)
+private noncomputable def fy137:FQQ.RQ:=.le (.v 26) (.v 4)
+private noncomputable def fy138:FQQ.RQ:=.le (.add (.sub (.sub (.sub (.sub (.sub (.sub (.sub (.add (.add (.add (.add (.neg (.k 338924128000)) (.mul 1100000 (.v 17))) (.mul 20000 (.v 23))) (.mul 3863250 (.v 7))) (.mul 1413000 (.v 8))) (.mul 1336750 (.v 9))) (.mul 8000000 (.v 4))) (.mul 9680000 (.v 5))) (.mul 1120000 (.v 18))) (.mul 8400000 (.v 6))) (.mul 5519750 (.v 24))) (.mul 8100000 (.v 25))) (.mul 12000000 (.v 26))) (.k 0)
+private noncomputable def fy139:FQQ.RQ:=.le (.add (.add (.add (.add (.add (.add (.k 108) (.mul 2 (.v 15))) (.mul 8 (.v 16))) (.mul 14 (.v 12))) (.mul 4 (.v 14))) (.mul 7 (.v 13))) (.mul 7 (.v 0))) (.add (.mul 39 (.v 17)) (.mul 14 (.v 10)))
+private noncomputable def fy140:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 852798490 (.v 7)) (.mul 20939660 (.v 8))) (.neg (.mul 907043819 (.v 9)))) (.mul 192647041 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 260892369 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 437385501 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 273752075 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 2399376 (.sub (.v 15) (.v 19)))) (.mul 93980740 (.v 22))) (.mul 923095711 (.v 21))) (.mul 10209092 (.v 23))) (.mul 10122906 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy141:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 466400316 (.v 7)) (.mul 20939660 (.v 8))) (.neg (.mul 568547085 (.v 9)))) (.mul 192647041 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 260892369 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 437385501 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 273752075 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 2399376 (.sub (.v 15) (.v 19)))) (.mul 93980740 (.v 22))) (.mul 923095711 (.v 21))) (.mul 10209092 (.v 23))) (.mul 10122906 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy142:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 16))) (.mul 80038240 (.v 23))) (.mul 3046649318 (.v 6))) (.mul 5673928600 (.v 7))) (.mul 5315231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 1284435840 (.v 4))) (.mul 4478317440 (.v 17))) (.mul 6403059200 (.v 5))) (.mul 17925441118 (.v 24))) (.mul 12200000000 (.v 25))) (.mul 20840000000 (.v 26)))
+private noncomputable def fy143:FQQ.RQ:=.le (.v 14) (.v 16)
+private noncomputable def fy144:FQQ.RQ:=.lt (.dv (.sub (.sub (.add (.add (.mul 1000000 (.v 16)) (.mul 2387812 (.v 6))) (.mul 1193814 (.v 7))) (.mul 1107063 (.v 8))) (.mul 79247 (.v 19))) 1000000) (.k 288403)
+private noncomputable def fy145:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 13178993633 (.v 6)) (.mul 9279409746 (.v 7))) (.neg (.mul 23098862985 (.v 8)))) (.mul 6264242074 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 5285194778 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 1845690659 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 6709631641 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 193488184 (.sub (.v 14) (.v 19)))) (.mul 1701811832 (.v 22))) (.mul 38243561 (.v 23))) (.mul 960 (.mul 2 (.v 4)))) (.mul 118381417 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy146:FQQ.RQ:=.le (.v 24) (.v 4)
+private noncomputable def fy147:FQQ.RQ:=.le (.v 24) (.v 7)
+private noncomputable def fy148:FQQ.RQ:=.le (.v 25) (.v 6)
+private noncomputable def fy149:FQQ.RQ:=.le (.v 26) (.v 3)
+private noncomputable def fy150:FQQ.RQ:=.le (.add (.sub (.sub (.sub (.sub (.sub (.sub (.sub (.add (.add (.add (.add (.neg (.k 338924128000)) (.mul 1100000 (.v 16))) (.mul 20000 (.v 23))) (.mul 3863250 (.v 6))) (.mul 1413000 (.v 7))) (.mul 1336750 (.v 8))) (.mul 8000000 (.v 3))) (.mul 9680000 (.v 4))) (.mul 1120000 (.v 17))) (.mul 8400000 (.v 5))) (.mul 5519750 (.v 24))) (.mul 8100000 (.v 25))) (.mul 12000000 (.v 26))) (.k 0)
+private noncomputable def fy151:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 48819126 (.v 6)) (.mul 46734500 (.v 7))) (.neg (.mul 44578460 (.v 8)))) (.mul 18874260 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 18147647 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 36484871 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 21415515 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 1500000 (.sub (.v 14) (.v 19)))) (.mul 5669098 (.v 22))) (.mul 50 (.v 21))) (.mul 334244 (.v 23))) (.mul 100 (.mul 2 (.v 4)))) (.mul 93800 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy152:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1277404797476992) (.mul 4080424400 (.v 16))) (.mul 87101680 (.v 23))) (.mul 2577184851 (.v 6))) (.mul 2789394400 (.v 7))) (.mul 4978354149 (.v 8))) (.mul 7862777960 (.v 3))) (.mul 2103794880 (.v 4))) (.mul 4167526080 (.v 17))) (.mul 6968134400 (.v 5))) (.mul 19906763251 (.v 25))) (.mul 12200000000 (.v 26))) (.mul 20840000000 (.v 27)))
+private noncomputable def fy153:FQQ.RQ:=.le (.add (.add (.mul 2 (.v 12)) (.v 2)) (.k 1)) (.add (.v 14) (.v 24))
+private noncomputable def fy154:FQQ.RQ:=.le (.add (.add (.add (.v 24) (.mul 2 (.v 5))) (.v 18)) (.k 2)) (.v 16)
+private noncomputable def fy155:FQQ.RQ:=.le (.add (.add (.add (.v 15) (.mul 4 (.v 5))) (.v 18)) (.k 5)) (.mul 2 (.v 16))
+private noncomputable def fy156:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 16)) (.mul 2350477 (.v 6))) (.mul 1175133 (.v 7))) (.mul 1103560 (.v 8))) (.mul 85519 (.v 19))) (.k 286167000000)
+private noncomputable def fy157:FQQ.RQ:=.le (.v 26) (.v 6)
+private noncomputable def fy158:FQQ.RQ:=.le (.v 27) (.v 3)
+private noncomputable def fy159:FQQ.RQ:=.le (.add (.sub (.sub (.sub (.sub (.sub (.sub (.sub (.add (.add (.add (.add (.neg (.k 338924128000)) (.mul 1100000 (.v 16))) (.mul 20000 (.v 23))) (.mul 3863250 (.v 6))) (.mul 1413000 (.v 7))) (.mul 1336750 (.v 8))) (.mul 8000000 (.v 3))) (.mul 9680000 (.v 4))) (.mul 1120000 (.v 17))) (.mul 8400000 (.v 5))) (.mul 5519750 (.v 25))) (.mul 8100000 (.v 26))) (.mul 12000000 (.v 27))) (.k 0)
+private noncomputable def fy160:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 32504625 (.v 6)) (.mul 30918210 (.v 7))) (.neg (.mul 29340872 (.v 8)))) (.mul 11730924 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 12382566 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 24112891 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 14303552 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 960668 (.sub (.v 14) (.v 19)))) (.mul 4494213 (.v 22))) (.mul 30049828 (.v 21))) (.mul 283687 (.v 23))) (.mul 100 (.mul 2 (.v 4)))) (.mul 50 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy161:FQQ.RQ:=.le (.add (.sub (.add (.sub (.sub (.v 11) (.v 9)) (.v 16)) (.dv (.k 7) 2)) (.dv (.v 20) 2)) (.v 5)) (.k 0)
+private noncomputable def fy162:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 852798490 (.v 6)) (.mul 20939660 (.v 7))) (.neg (.mul 907043819 (.v 8)))) (.mul 192647041 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 260892369 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 437385501 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 273752075 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 2399376 (.sub (.v 14) (.v 19)))) (.mul 93980740 (.v 22))) (.mul 923095711 (.v 21))) (.mul 10209092 (.v 23))) (.mul 10122906 (.mul 2 (.v 4)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy163:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1277404797476992) (.mul 4080424400 (.v 16))) (.mul 87101680 (.v 22))) (.mul 2577184851 (.v 6))) (.mul 2789394400 (.v 7))) (.mul 4978354149 (.v 8))) (.mul 7862777960 (.v 3))) (.mul 2103794880 (.v 4))) (.mul 4167526080 (.v 17))) (.mul 6968134400 (.v 5))) (.mul 19906763251 (.v 23))) (.mul 12200000000 (.v 24))) (.mul 20840000000 (.v 25)))
+private noncomputable def fy164:FQQ.RQ:=.le (.add (.add (.mul 2 (.v 9)) (.v 19)) (.k 3)) (.mul 2 (.v 16))
+private noncomputable def fy165:FQQ.RQ:=.le (.add (.add (.add (.v 15) (.v 19)) (.mul 3 (.v 5))) (.k 5)) (.mul 2 (.v 16))
+private noncomputable def fy166:FQQ.RQ:=.le (.add (.add (.add (.mul 2 (.v 9)) (.v 19)) (.mul 5 (.v 5))) (.k 3)) (.mul 2 (.v 16))
+private noncomputable def fy167:FQQ.RQ:=.le (.add (.add (.add (.k 52) (.mul 8 (.v 11))) (.mul 16 (.v 12))) (.mul 28 (.v 5))) (.add (.add (.add (.mul 17 (.v 16)) (.mul 7 (.v 14))) (.mul 4 (.v 19))) (.mul 16 (.v 10)))
+private noncomputable def fy168:FQQ.RQ:=.le (.add (.add (.add (.add (.add (.add (.k 108) (.mul 2 (.v 14))) (.mul 8 (.v 15))) (.mul 14 (.v 11))) (.mul 4 (.v 13))) (.mul 7 (.v 12))) (.mul 7 (.v 0))) (.add (.mul 39 (.v 16)) (.mul 14 (.v 9)))
+private noncomputable def fy169:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 16)) (.mul 2350477 (.v 6))) (.mul 1175133 (.v 7))) (.mul 1103560 (.v 8))) (.mul 85519 (.v 18))) (.k 286167000000)
+private noncomputable def fy170:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 16)) (.mul 2294668 (.v 6))) (.mul 1147192 (.v 7))) (.mul 1103801 (.v 8))) (.mul 96674 (.v 18))) (.k 282750000000)
+private noncomputable def fy171:FQQ.RQ:=.le (.mul 4 (.v 21)) (.add (.mul 4 (.dv (.sub (.v 0) (.v 1)) 2)) (.sub (.v 2) (.mul 2 (.v 1))))
+private noncomputable def fy172:FQQ.RQ:=.le (.k 0) (.v 23)
+private noncomputable def fy173:FQQ.RQ:=.le (.v 24) (.v 6)
+private noncomputable def fy174:FQQ.RQ:=.le (.v 25) (.v 3)
+private noncomputable def fy175:FQQ.RQ:=.le (.add (.sub (.sub (.sub (.sub (.sub (.sub (.sub (.add (.add (.add (.add (.neg (.k 338924128000)) (.mul 1100000 (.v 16))) (.mul 20000 (.v 22))) (.mul 3863250 (.v 6))) (.mul 1413000 (.v 7))) (.mul 1336750 (.v 8))) (.mul 8000000 (.v 3))) (.mul 9680000 (.v 4))) (.mul 1120000 (.v 17))) (.mul 8400000 (.v 5))) (.mul 5519750 (.v 23))) (.mul 8100000 (.v 24))) (.mul 12000000 (.v 25))) (.k 0)
+private noncomputable def fy176:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 48819126 (.v 6)) (.mul 46734500 (.v 7))) (.neg (.mul 44578460 (.v 8)))) (.mul 18874260 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 18147647 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 36484871 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 21415515 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 1500000 (.sub (.v 14) (.v 18)))) (.mul 5669098 (.v 21))) (.mul 50 (.v 20))) (.mul 334244 (.v 22))) (.mul 100 (.mul 2 (.v 4)))) (.mul 93800 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy177:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 32504625 (.v 6)) (.mul 30918210 (.v 7))) (.neg (.mul 29340872 (.v 8)))) (.mul 11730924 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 12382566 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 24112891 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 14303552 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 960668 (.sub (.v 14) (.v 18)))) (.mul 4494213 (.v 21))) (.mul 30049828 (.v 20))) (.mul 283687 (.v 22))) (.mul 100 (.mul 2 (.v 4)))) (.mul 50 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy178:FQQ.RQ:=.le (.mul 20 (.v 20)) (.mul 11 (.sub (.v 2) (.mul 2 (.v 1))))
+private noncomputable def fy179:FQQ.RQ:=.le (.v 11) (.sub (.add (.mul 2 (.v 9)) (.mul 2 (.v 19))) (.k 2))
+private noncomputable def fy180:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 852798490 (.v 6)) (.mul 20939660 (.v 7))) (.neg (.mul 907043819 (.v 8)))) (.mul 192647041 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 260892369 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 437385501 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 273752075 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 2399376 (.sub (.v 14) (.v 18)))) (.mul 93980740 (.v 21))) (.mul 923095711 (.v 20))) (.mul 10209092 (.v 22))) (.mul 10122906 (.mul 2 (.v 4)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy181:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 16))) (.mul 80038240 (.v 23))) (.mul 3046649318 (.v 6))) (.mul 5673928600 (.v 7))) (.mul 5315231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 1284435840 (.v 4))) (.mul 4478317440 (.v 17))) (.mul 6403059200 (.v 5))) (.mul 17925441118 (.v 25))) (.mul 12200000000 (.v 26))) (.mul 20840000000 (.v 27)))
+private noncomputable def fy182:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 16)) (.mul 2244772 (.v 6))) (.mul 1122289 (.v 7))) (.mul 1101832 (.v 8))) (.mul 109671 (.v 19))) (.k 279683000000)
+private noncomputable def fy183:FQQ.RQ:=.eq (.sub (.v 2) (.mul 2 (.v 1))) (.k 256)
+private noncomputable def fy184:FQQ.RQ:=.le (.v 21) (.k 1)
+private noncomputable def fy185:FQQ.RQ:=.eq (.dv (.sub (.v 0) (.v 1)) 2) (.k 0)
+private noncomputable def fy186:FQQ.RQ:=.le (.v 22) (.k 0)
+private noncomputable def fy187:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 2145700782 (.v 6)) (.mul 1851418987 (.v 7))) (.neg (.mul 1743609316 (.v 8)))) (.mul 649794923 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 788927103 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 1345825938 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 857452777 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 11046815 (.sub (.v 14) (.v 19)))) (.mul 276199528 (.v 22))) (.mul 2101297888 (.v 21))) (.mul 24544047 (.v 23))) (.mul 12968664 (.mul 2 (.v 4)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy188:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 16))) (.mul 80038240 (.v 22))) (.mul 3046649318 (.v 6))) (.mul 5673928600 (.v 7))) (.mul 5315231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 1284435840 (.v 4))) (.mul 4478317440 (.v 17))) (.mul 6403059200 (.v 5))) (.mul 17925441118 (.v 23))) (.mul 12200000000 (.v 24))) (.mul 20840000000 (.v 25)))
+private noncomputable def fy189:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 16)) (.mul 2244772 (.v 6))) (.mul 1122289 (.v 7))) (.mul 1101832 (.v 8))) (.mul 109671 (.v 18))) (.k 279683000000)
+private noncomputable def fy190:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 13178993633 (.v 6)) (.mul 9279409746 (.v 7))) (.neg (.mul 23098862985 (.v 8)))) (.mul 6264242074 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 5285194778 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 1845690659 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 6709631641 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 193488184 (.sub (.v 14) (.v 18)))) (.mul 1701811832 (.v 21))) (.mul 38243561 (.v 22))) (.mul 960 (.mul 2 (.v 4)))) (.mul 118381417 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy191:FQQ.RQ:=.le (.v 20) (.k 1)
+private noncomputable def fy192:FQQ.RQ:=.le (.v 21) (.k 0)
+private noncomputable def fy193:FQQ.RQ:=.le (.add (.add (.k 52) (.mul 8 (.v 11))) (.mul 16 (.v 12))) (.add (.add (.add (.mul 17 (.v 16)) (.mul 7 (.v 14))) (.mul 4 (.v 19))) (.mul 16 (.v 10)))
+private noncomputable def fy194:FQQ.RQ:=.le (.add (.add (.add (.k 9) (.mul 2 (.v 11))) (.v 12)) (.v 0)) (.add (.add (.mul 3 (.v 16)) (.v 19)) (.mul 2 (.v 9)))
+private noncomputable def fy195:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 2145700782 (.v 6)) (.mul 1851418987 (.v 7))) (.neg (.mul 1743609316 (.v 8)))) (.mul 649794923 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 788927103 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 1345825938 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 857452777 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 11046815 (.sub (.v 14) (.v 18)))) (.mul 276199528 (.v 21))) (.mul 2101297888 (.v 20))) (.mul 24544047 (.v 22))) (.mul 12968664 (.mul 2 (.v 4)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy196:FQQ.RQ:=.eq (.sub (.v 2) (.mul 2 (.v 1))) (.k 512)
+private noncomputable def fy197:FQQ.RQ:=.le (.v 21) (.k 278)
+private noncomputable def fy198:FQQ.RQ:=.le (.v 20) (.k 278)
+private noncomputable def fy199:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 17))) (.mul 80038240 (.v 23))) (.mul 3046649318 (.v 7))) (.mul 5673928600 (.v 8))) (.mul 5315231162 (.v 9))) (.mul 7225152160 (.v 4))) (.mul 1284435840 (.v 5))) (.mul 4478317440 (.v 18))) (.mul 6403059200 (.v 6))) (.mul 17925441118 (.v 25))) (.mul 12200000000 (.v 26))) (.mul 20840000000 (.v 27)))
+private noncomputable def fy200:FQQ.RQ:=.le (.add (.v 24) (.k 2)) (.v 17)
+private noncomputable def fy201:FQQ.RQ:=.le (.add (.add (.mul 2 (.v 13)) (.v 2)) (.k 1)) (.add (.v 15) (.v 24))
+private noncomputable def fy202:FQQ.RQ:=.le (.add (.add (.v 16) (.mul 5 (.v 6))) (.k 5)) (.mul 2 (.v 17))
+private noncomputable def fy203:FQQ.RQ:=.le (.v 27) (.v 4)
+private noncomputable def fy204:FQQ.RQ:=.le (.add (.sub (.sub (.sub (.sub (.sub (.sub (.sub (.add (.add (.add (.add (.neg (.k 338924128000)) (.mul 1100000 (.v 17))) (.mul 20000 (.v 23))) (.mul 3863250 (.v 7))) (.mul 1413000 (.v 8))) (.mul 1336750 (.v 9))) (.mul 8000000 (.v 4))) (.mul 9680000 (.v 5))) (.mul 1120000 (.v 18))) (.mul 8400000 (.v 6))) (.mul 5519750 (.v 25))) (.mul 8100000 (.v 26))) (.mul 12000000 (.v 27))) (.k 0)
+private noncomputable def fy205:FQQ.RQ:=.eq (.sub (.v 2) (.mul 2 (.v 1))) (.k 768)
+private noncomputable def fy206:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 2145700782 (.v 7)) (.mul 1851418987 (.v 8))) (.neg (.mul 1743609316 (.v 9)))) (.mul 649794923 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 788927103 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 1345825938 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 857452777 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 11046815 (.sub (.v 15) (.v 19)))) (.mul 276199528 (.v 22))) (.mul 2101297888 (.v 21))) (.mul 24544047 (.v 23))) (.mul 12968664 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy207:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 17))) (.mul 80038240 (.v 24))) (.mul 3046649318 (.v 7))) (.mul 5673928600 (.v 8))) (.mul 5315231162 (.v 9))) (.mul 7225152160 (.v 4))) (.mul 1284435840 (.v 5))) (.mul 4478317440 (.v 18))) (.mul 6403059200 (.v 6))) (.mul 17925441118 (.v 25))) (.mul 12200000000 (.v 26))) (.mul 20840000000 (.v 27)))
+private noncomputable def fy208:FQQ.RQ:=.le (.add (.add (.add (.mul 2 (.v 10)) (.v 21)) (.mul 5 (.v 6))) (.k 3)) (.mul 2 (.v 17))
+private noncomputable def fy209:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 17)) (.mul 2244772 (.v 7))) (.mul 1122289 (.v 8))) (.mul 1101832 (.v 9))) (.mul 109671 (.v 20))) (.k 279683000000)
+private noncomputable def fy210:FQQ.RQ:=.le (.v 18) (.v 4)
+private noncomputable def fy211:FQQ.RQ:=.le (.add (.sub (.sub (.sub (.sub (.sub (.sub (.sub (.add (.add (.add (.add (.neg (.k 338924128000)) (.mul 1100000 (.v 17))) (.mul 20000 (.v 24))) (.mul 3863250 (.v 7))) (.mul 1413000 (.v 8))) (.mul 1336750 (.v 9))) (.mul 8000000 (.v 4))) (.mul 9680000 (.v 5))) (.mul 1120000 (.v 18))) (.mul 8400000 (.v 6))) (.mul 5519750 (.v 25))) (.mul 8100000 (.v 26))) (.mul 12000000 (.v 27))) (.k 0)
+private noncomputable def fy212:FQQ.RQ:=.le (.v 22) (.k 278)
+private noncomputable def fy213:FQQ.RQ:=.le (.v 12) (.sub (.add (.mul 2 (.v 10)) (.mul 2 (.v 21))) (.k 2))
+private noncomputable def fy214:FQQ.RQ:=.le (.add (.add (.k 52) (.mul 8 (.v 12))) (.mul 16 (.v 13))) (.add (.add (.add (.mul 17 (.v 17)) (.mul 7 (.v 15))) (.mul 4 (.v 21))) (.mul 16 (.v 11)))
+private noncomputable def fy215:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 2145700782 (.v 7)) (.mul 1851418987 (.v 8))) (.neg (.mul 1743609316 (.v 9)))) (.mul 649794923 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 788927103 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 1345825938 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 857452777 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 11046815 (.sub (.v 15) (.v 20)))) (.mul 276199528 (.v 23))) (.mul 2101297888 (.v 22))) (.mul 24544047 (.v 24))) (.mul 12968664 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy216:FQQ.RQ:=.le (.sub (.v 2) (.mul 2 (.v 1))) (.k 3840)
+private noncomputable def fy217:FQQ.RQ:=.le (.add (.mul 2 (.v 21)) (.k 160)) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy218:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 17))) (.mul 80038240 (.v 23))) (.mul 3046649318 (.v 7))) (.mul 5673928600 (.v 8))) (.mul 5315231162 (.v 9))) (.mul 7225152160 (.v 4))) (.mul 1284435840 (.v 5))) (.mul 4478317440 (.v 18))) (.mul 6403059200 (.v 6))) (.mul 17925441118 (.v 24))) (.mul 12200000000 (.v 25))) (.mul 20840000000 (.v 26)))
+private noncomputable def fy219:FQQ.RQ:=.le (.add (.add (.add (.mul 2 (.v 10)) (.v 20)) (.mul 5 (.v 6))) (.k 3)) (.mul 2 (.v 17))
+private noncomputable def fy220:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 16))) (.mul 80038240 (.v 22))) (.mul 3046649318 (.v 6))) (.mul 5673928600 (.v 7))) (.mul 5315231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 1284435840 (.v 4))) (.mul 4478317440 (.v 17))) (.mul 6403059200 (.v 5))) (.mul 17925441118 (.v 24))) (.mul 12200000000 (.v 25))) (.mul 20840000000 (.v 26)))
+private noncomputable def fy221:FQQ.RQ:=.le (.add (.v 23) (.k 2)) (.v 16)
+private noncomputable def fy222:FQQ.RQ:=.le (.add (.add (.v 15) (.v 19)) (.k 5)) (.mul 2 (.v 16))
+private noncomputable def fy223:FQQ.RQ:=.le (.add (.add (.mul 2 (.v 12)) (.v 2)) (.k 1)) (.add (.v 14) (.v 23))
+private noncomputable def fy224:FQQ.RQ:=.le (.add (.add (.v 15) (.mul 5 (.v 5))) (.k 5)) (.mul 2 (.v 16))
+private noncomputable def fy225:FQQ.RQ:=.le (.add (.sub (.sub (.sub (.sub (.sub (.sub (.sub (.add (.add (.add (.add (.neg (.k 338924128000)) (.mul 1100000 (.v 16))) (.mul 20000 (.v 22))) (.mul 3863250 (.v 6))) (.mul 1413000 (.v 7))) (.mul 1336750 (.v 8))) (.mul 8000000 (.v 3))) (.mul 9680000 (.v 4))) (.mul 1120000 (.v 17))) (.mul 8400000 (.v 5))) (.mul 5519750 (.v 24))) (.mul 8100000 (.v 25))) (.mul 12000000 (.v 26))) (.k 0)
+private noncomputable def fy226:FQQ.RQ:=.le (.k 4096) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy227:FQQ.RQ:=.le (.add (.mul 2 (.v 20)) (.dv (.sub (.v 0) (.v 1)) 2)) (.add (.sub (.v 2) (.mul 2 (.v 1))) (.k 120))
+private noncomputable def fy228:FQQ.RQ:=.le (.add (.sub (.add (.sub (.sub (.v 11) (.v 9)) (.v 16)) (.dv (.k 7) 2)) (.dv (.v 19) 2)) (.v 5)) (.k 0)
+private noncomputable def fy229:FQQ.RQ:=.le (.sub (.v 2) (.mul 2 (.v 1))) (.k 6144)
+private noncomputable def fy230:FQQ.RQ:=.le (.v 11) (.add (.mul 2 (.v 14)) (.mul 4 (.v 13)))
+private noncomputable def fy231:FQQ.RQ:=.le (.add (.add (.add (.add (.sub (.mul 4 (.sub (.add (.v 12) (.v 13)) (.v 10))) (.mul 4 (.v 16))) (.mul 2 (.v 9))) (.v 19)) (.k 11)) (.mul 7 (.v 5))) (.k 0)
+private noncomputable def fy232:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 17))) (.mul 80038240 (.v 24))) (.mul 3046649318 (.v 7))) (.mul 5673928600 (.v 8))) (.mul 5315231162 (.v 9))) (.mul 7225152160 (.v 4))) (.mul 1284435840 (.v 5))) (.mul 4478317440 (.v 18))) (.mul 6403059200 (.v 6))) (.mul 17925441118 (.v 26))) (.mul 12200000000 (.v 27))) (.mul 20840000000 (.v 28)))
+private noncomputable def fy233:FQQ.RQ:=.le (.k 0) (.v 21)
+private noncomputable def fy234:FQQ.RQ:=.le (.add (.v 7) (.v 8)) (.k 19000)
+private noncomputable def fy235:FQQ.RQ:=.le (.k 0) (.v 28)
+private noncomputable def fy236:FQQ.RQ:=.le (.mul 128 (.v 22)) (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))
+private noncomputable def fy237:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 241557883 (.v 7)) (.mul 205289274 (.v 8))) (.neg (.mul 194064375 (.v 9)))) (.mul 71949313 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 87872400 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 159235043 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 93891594 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 2863254 (.sub (.v 15) (.v 20)))) (.mul 27916957 (.v 23))) (.mul 50 (.v 22))) (.mul 2484809 (.v 24))) (.mul 10475733 (.mul 2 (.v 5)))) (.mul 215970 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy238:FQQ.RQ:=.le (.k 6400) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy239:FQQ.RQ:=.le (.mul 128 (.v 21)) (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))
+private noncomputable def fy240:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 241557883 (.v 7)) (.mul 205289274 (.v 8))) (.neg (.mul 194064375 (.v 9)))) (.mul 71949313 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 87872400 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 159235043 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 93891594 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 2863254 (.sub (.v 15) (.v 19)))) (.mul 27916957 (.v 22))) (.mul 50 (.v 21))) (.mul 2484809 (.v 23))) (.mul 10475733 (.mul 2 (.v 5)))) (.mul 215970 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy241:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 16))) (.mul 80038240 (.v 22))) (.mul 5478925358 (.v 6))) (.mul 5673928600 (.v 7))) (.mul 5315231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 1284435840 (.v 4))) (.mul 4478317440 (.v 17))) (.mul 6403059200 (.v 5))) (.mul 17925546518 (.v 24))) (.mul 7600000000 (.v 25))) (.mul 20840000000 (.v 26)))
+private noncomputable def fy242:FQQ.RQ:=.le (.add (.add (.add (.v 23) (.mul 2 (.v 5))) (.v 18)) (.k 2)) (.v 16)
+private noncomputable def fy243:FQQ.RQ:=.le (.v 17) (.v 3)
+private noncomputable def fy244:FQQ.RQ:=.le (.add (.add (.sub (.add (.sub (.sub (.add (.sub (.mul 80 (.k 524288)) (.mul 80 (.v 13))) (.mul 60 (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.k 524288)))) (.mul 40 (.v 15))) (.mul 60 (.sub (.add (.v 12) (.v 2)) (.v 1)))) (.mul 15 (.sub (.v 2) (.mul 2 (.v 1))))) (.mul 200 (.add (.v 6) (.v 7)))) (.mul 176 (.v 8))) (.mul 16 (.v 7))) (.k 0)
+private noncomputable def fy245:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 577657605 (.v 6)) (.mul 514299389 (.v 7))) (.neg (.mul 505709319 (.v 8)))) (.mul 171931306 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 245595724 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 409319541 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 249690469 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 81863908 (.v 21))) (.mul 1600002000 (.v 20))) (.mul 7719686 (.v 22))) (.mul 11858999 (.mul 2 (.v 4)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy246:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 16))) (.mul 80038240 (.v 21))) (.mul 5478925358 (.v 6))) (.mul 5673928600 (.v 7))) (.mul 5315231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 1284435840 (.v 4))) (.mul 4478317440 (.v 17))) (.mul 6403059200 (.v 5))) (.mul 17925546518 (.v 22))) (.mul 7600000000 (.v 23))) (.mul 20840000000 (.v 24)))
+private noncomputable def fy247:FQQ.RQ:=.le (.add (.add (.mul 2 (.v 9)) (.v 18)) (.k 3)) (.mul 2 (.v 16))
+private noncomputable def fy248:FQQ.RQ:=.le (.add (.add (.add (.v 15) (.v 18)) (.mul 3 (.v 5))) (.k 5)) (.mul 2 (.v 16))
+private noncomputable def fy249:FQQ.RQ:=.le (.add (.add (.add (.k 52) (.mul 8 (.v 11))) (.mul 16 (.v 12))) (.mul 28 (.v 5))) (.add (.add (.add (.mul 17 (.v 16)) (.mul 7 (.v 14))) (.mul 4 (.v 18))) (.mul 16 (.v 10)))
+private noncomputable def fy250:FQQ.RQ:=.le (.add (.add (.add (.k 9) (.mul 2 (.v 11))) (.v 12)) (.v 0)) (.add (.add (.mul 3 (.v 16)) (.v 18)) (.mul 2 (.v 9)))
+private noncomputable def fy251:FQQ.RQ:=.le (.k 0) (.v 22)
+private noncomputable def fy252:FQQ.RQ:=.le (.v 23) (.v 6)
+private noncomputable def fy253:FQQ.RQ:=.le (.v 24) (.v 3)
+private noncomputable def fy254:FQQ.RQ:=.le (.add (.sub (.sub (.sub (.sub (.sub (.sub (.sub (.add (.add (.add (.add (.neg (.k 338924128000)) (.mul 1100000 (.v 16))) (.mul 20000 (.v 21))) (.mul 3863250 (.v 6))) (.mul 1413000 (.v 7))) (.mul 1336750 (.v 8))) (.mul 8000000 (.v 3))) (.mul 9680000 (.v 4))) (.mul 1120000 (.v 17))) (.mul 8400000 (.v 5))) (.mul 5519750 (.v 22))) (.mul 8100000 (.v 23))) (.mul 12000000 (.v 24))) (.k 0)
+private noncomputable def fy255:FQQ.RQ:=.le (.v 19) (.k 1)
+private noncomputable def fy256:FQQ.RQ:=.le (.v 20) (.k 0)
+private noncomputable def fy257:FQQ.RQ:=.le (.v 11) (.sub (.add (.mul 2 (.v 9)) (.mul 2 (.v 18))) (.k 2))
+private noncomputable def fy258:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 577657605 (.v 6)) (.mul 514299389 (.v 7))) (.neg (.mul 505709319 (.v 8)))) (.mul 171931306 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 245595724 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 409319541 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 249690469 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 81863908 (.v 20))) (.mul 1600002000 (.v 19))) (.mul 7719686 (.v 21))) (.mul 11858999 (.mul 2 (.v 4)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy259:FQQ.RQ:=.le (.add (.add (.v 15) (.v 20)) (.k 5)) (.mul 2 (.v 16))
+private noncomputable def fy260:FQQ.RQ:=.lt (.add (.mul 2 (.v 16)) (.mul 4 (.add (.v 6) (.v 7)))) (.mul 3 (.v 19))
+private noncomputable def fy261:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 230511792 (.v 6)) (.mul 188706389 (.v 7))) (.neg (.mul 177941918 (.v 8)))) (.mul 64166961 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 82564929 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 144308410 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 87126521 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 1675251 (.sub (.v 14) (.v 19)))) (.mul 27521773 (.v 22))) (.mul 220435434 (.v 21))) (.mul 2422166 (.v 23))) (.mul 13274445 (.mul 2 (.v 4)))) (.mul 36 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy262:FQQ.RQ:=.eq (.sub (.v 2) (.mul 2 (.v 1))) (.k 1024)
+private noncomputable def fy263:FQQ.RQ:=.le (.v 21) (.k 64)
+private noncomputable def fy264:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 16))) (.mul 80038240 (.v 23))) (.mul 5478925358 (.v 6))) (.mul 5673928600 (.v 7))) (.mul 5315231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 1284435840 (.v 4))) (.mul 4478317440 (.v 17))) (.mul 6403059200 (.v 5))) (.mul 17925546518 (.v 25))) (.mul 7600000000 (.v 26))) (.mul 20840000000 (.v 27)))
+private noncomputable def fy265:FQQ.RQ:=.le (.add (.add (.mul 2 (.v 9)) (.v 20)) (.k 3)) (.mul 2 (.v 16))
+private noncomputable def fy266:FQQ.RQ:=.le (.add (.add (.k 52) (.mul 8 (.v 11))) (.mul 16 (.v 12))) (.add (.add (.add (.mul 17 (.v 16)) (.mul 7 (.v 14))) (.mul 4 (.v 20))) (.mul 16 (.v 10)))
+private noncomputable def fy267:FQQ.RQ:=.le (.v 11) (.sub (.add (.mul 2 (.v 9)) (.mul 2 (.v 20))) (.k 2))
+private noncomputable def fy268:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 16))) (.mul 80038240 (.v 23))) (.mul 5478925358 (.v 6))) (.mul 5673928600 (.v 7))) (.mul 5315231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 1284435840 (.v 4))) (.mul 4478317440 (.v 17))) (.mul 6403059200 (.v 5))) (.mul 17925546518 (.v 24))) (.mul 7600000000 (.v 25))) (.mul 20840000000 (.v 26)))
+private noncomputable def fy269:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 17))) (.mul 80038240 (.v 23))) (.mul 5478925358 (.v 7))) (.mul 5673928600 (.v 8))) (.mul 5315231162 (.v 9))) (.mul 7225152160 (.v 4))) (.mul 1284435840 (.v 5))) (.mul 4478317440 (.v 18))) (.mul 6403059200 (.v 6))) (.mul 17925546518 (.v 24))) (.mul 7600000000 (.v 25))) (.mul 20840000000 (.v 26)))
+private noncomputable def fy270:FQQ.RQ:=.le (.add (.add (.k 52) (.mul 8 (.v 12))) (.mul 16 (.v 13))) (.add (.add (.add (.mul 17 (.v 17)) (.mul 7 (.v 15))) (.mul 4 (.v 20))) (.mul 16 (.v 11)))
+private noncomputable def fy271:FQQ.RQ:=.le (.v 25) (.v 7)
+private noncomputable def fy272:FQQ.RQ:=.eq (.sub (.v 2) (.mul 2 (.v 1))) (.k 1536)
+private noncomputable def fy273:FQQ.RQ:=.le (.v 21) (.k 172)
+private noncomputable def fy274:FQQ.RQ:=.lt (.sub (.sub (.add (.add (.mul 1000000 (.v 17)) (.mul 2350477 (.v 7))) (.mul 1175133 (.v 8))) (.mul 1103560 (.v 9))) (.mul 85519 (.v 19))) (.k 286167000000)
+private noncomputable def fy275:FQQ.RQ:=.le (.k 2048) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy276:FQQ.RQ:=.le (.v 21) (.k 266)
+private noncomputable def fy277:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 17))) (.mul 80038240 (.v 23))) (.mul 5478925358 (.v 7))) (.mul 5673928600 (.v 8))) (.mul 5315231162 (.v 9))) (.mul 7225152160 (.v 4))) (.mul 1284435840 (.v 5))) (.mul 4478317440 (.v 18))) (.mul 6403059200 (.v 6))) (.mul 17925546518 (.v 25))) (.mul 7600000000 (.v 26))) (.mul 20840000000 (.v 27)))
+private noncomputable def fy278:FQQ.RQ:=.le (.v 26) (.v 7)
+private noncomputable def fy279:FQQ.RQ:=.le (.k 3072) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy280:FQQ.RQ:=.le (.v 21) (.k 834)
+private noncomputable def fy281:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 17))) (.mul 80038240 (.v 24))) (.mul 5478925358 (.v 7))) (.mul 5673928600 (.v 8))) (.mul 5315231162 (.v 9))) (.mul 7225152160 (.v 4))) (.mul 1284435840 (.v 5))) (.mul 4478317440 (.v 18))) (.mul 6403059200 (.v 6))) (.mul 17925546518 (.v 25))) (.mul 7600000000 (.v 26))) (.mul 20840000000 (.v 27)))
+private noncomputable def fy282:FQQ.RQ:=.le (.v 22) (.k 834)
+private noncomputable def fy283:FQQ.RQ:=.le (.v 21) (.k 1240)
+private noncomputable def fy284:FQQ.RQ:=.lt (.add (.mul 2 (.v 17)) (.mul 4 (.add (.v 7) (.v 8)))) (.mul 3 (.v 19))
+private noncomputable def fy285:FQQ.RQ:=.le (.k 5120) (.sub (.v 2) (.mul 2 (.v 1)))
+private noncomputable def fy286:FQQ.RQ:=.le (.k 0) (.add (.sub (.sub (.sub (.add (.sub (.sub (.add (.sub (.sub (.sub (.sub (.k 1376835970649856) (.mul 4398279200 (.v 16))) (.mul 80038240 (.v 22))) (.mul 5478925358 (.v 6))) (.mul 5673928600 (.v 7))) (.mul 5315231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 1284435840 (.v 4))) (.mul 4478317440 (.v 17))) (.mul 6403059200 (.v 5))) (.mul 17925546518 (.v 23))) (.mul 7600000000 (.v 24))) (.mul 20840000000 (.v 25)))
+private noncomputable def fy287:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 230511792 (.v 6)) (.mul 188706389 (.v 7))) (.neg (.mul 177941918 (.v 8)))) (.mul 64166961 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 82564929 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 144308410 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 87126521 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 1675251 (.sub (.v 14) (.v 18)))) (.mul 27521773 (.v 21))) (.mul 220435434 (.v 20))) (.mul 2422166 (.v 22))) (.mul 13274445 (.mul 2 (.v 4)))) (.mul 36 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy288:FQQ.RQ:=.lt (.dv (.sub (.sub (.add (.add (.mul 1000000 (.v 16)) (.mul 2387812 (.v 6))) (.mul 1193814 (.v 7))) (.mul 1107063 (.v 8))) (.mul 79247 (.v 18))) 1000000) (.k 288403)
+private noncomputable def fy289:FQQ.RQ:=.eq (.sub (.v 2) (.mul 2 (.v 1))) (.k 2048)
+private noncomputable def fy290:FQQ.RQ:=.le (.v 20) (.k 128)
+private noncomputable def fy291:FQQ.RQ:=.le (.v 21) (.k 128)
+private noncomputable def fy292:FQQ.RQ:=.le (.add (.add (.add (.add (.sub (.mul 4 (.sub (.add (.v 12) (.v 13)) (.v 10))) (.mul 4 (.v 16))) (.mul 2 (.v 9))) (.v 20)) (.k 11)) (.mul 7 (.v 5))) (.k 0)
+private noncomputable def fy293:FQQ.RQ:=.lt (.dv (.sub (.sub (.add (.add (.mul 1000000 (.v 17)) (.mul 2387812 (.v 7))) (.mul 1193814 (.v 8))) (.mul 1107063 (.v 9))) (.mul 79247 (.v 20))) 1000000) (.k 288403)
+private noncomputable def fy294:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 37235456310 (.v 7)) (.mul 29995201001 (.v 8))) (.neg (.mul 27622395265 (.v 9)))) (.mul 13415769279 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 9582693234 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 3194230371 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 13096344322 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 1001 (.sub (.v 15) (.v 20)))) (.mul 3194230372 (.v 23))) (.mul 960 (.mul 2 (.v 5)))) (.mul 2120 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy295:FQQ.RQ:=.eq (.sub (.v 2) (.mul 2 (.v 1))) (.k 3072)
+private noncomputable def fy296:FQQ.RQ:=.le (.v 22) (.k 205)
+private noncomputable def fy297:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 37235456310 (.v 7)) (.mul 29995201001 (.v 8))) (.neg (.mul 27622395265 (.v 9)))) (.mul 13415769279 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 9582693234 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 3194230371 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 13096344322 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 1001 (.sub (.v 15) (.v 19)))) (.mul 3194230372 (.v 22))) (.mul 960 (.mul 2 (.v 5)))) (.mul 2120 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy298:FQQ.RQ:=.le (.v 21) (.k 205)
+private noncomputable def fy299:FQQ.RQ:=.eq (.sub (.v 2) (.mul 2 (.v 1))) (.k 4096)
+private noncomputable def fy300:FQQ.RQ:=.le (.add (.mul 2 (.v 21)) (.dv (.sub (.v 0) (.v 1)) 2)) (.k 2048)
+private noncomputable def fy301:FQQ.RQ:=.le (.add (.mul 2 (.v 20)) (.dv (.sub (.v 0) (.v 1)) 2)) (.k 2048)
+private noncomputable def fy302:FQQ.RQ:=.le (.add (.v 17) (.mul 3 (.add (.v 7) (.v 8)))) (.k 342400)
+private noncomputable def fy303:FQQ.RQ:=.le (.v 27) (.v 7)
+private noncomputable def fy304:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 1714412510 (.v 7)) (.mul 1583548609 (.v 8))) (.neg (.mul 3339644586 (.v 9)))) (.mul 720463233 (.sub (.sub (.dv (.v 16) 2) (.mul 2 (.v 4))) (.add (.mul 2 (.v 5)) (.v 18))))) (.mul 949376561 (.sub (.sub (.sub (.sub (.add (.v 13) (.v 2)) (.v 1)) (.v 4)) (.add (.mul 2 (.v 5)) (.v 18))) (.v 5)))) (.neg (.mul 1669823793 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 993948078 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 14)) (.v 4)) (.v 5))))) (.mul 33550609 (.sub (.v 15) (.v 20)))) (.mul 318072363 (.v 23))) (.mul 2531130729 (.v 22))) (.mul 27592211 (.v 24))) (.mul 6000 (.mul 2 (.v 5)))) (.mul 6000 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+private noncomputable def fy305:FQQ.RQ:=.lt (.k 0) (.sub (.add (.sub (.sub (.sub (.add (.add (.add (.sub (.add (.neg (.k 1721884029350144)) (.mul 3601720800 (.v 16))) (.mul 80038240 (.v 22))) (.mul 8753350682 (.v 6))) (.mul 34526071400 (.v 7))) (.mul 12915231162 (.v 8))) (.mul 7225152160 (.v 3))) (.mul 6883288640 (.v 4))) (.mul 3521682560 (.v 17))) (.mul 8003824000 (.v 5))) (.mul 10525441118 (.v 23)))
+private noncomputable def fy306:FQQ.RQ:=.le (.add (.v 6) (.v 7)) (.k 19000)
+private noncomputable def fy307:FQQ.RQ:=.le (.add (.v 16) (.mul 3 (.add (.v 6) (.v 7)))) (.k 342400)
+private noncomputable def fy308:FQQ.RQ:=.le (.k 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 13178993633 (.v 6)) (.mul 9279409746 (.v 7))) (.neg (.mul 23098862985 (.v 8)))) (.mul 6264242074 (.sub (.sub (.dv (.v 15) 2) (.mul 2 (.v 3))) (.add (.mul 2 (.v 4)) (.v 17))))) (.mul 5285194778 (.sub (.sub (.sub (.sub (.add (.v 12) (.v 2)) (.v 1)) (.v 3)) (.add (.mul 2 (.v 4)) (.v 17))) (.v 4)))) (.neg (.mul 1845690659 (.sub (.v 2) (.mul 2 (.v 1)))))) (.neg (.mul 6709631641 (.sub (.add (.sub (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2)) (.v 13)) (.v 3)) (.v 4))))) (.mul 193488184 (.sub (.v 14) (.v 19)))) (.mul 1701811832 (.v 21))) (.mul 38243561 (.v 22))) (.mul 960 (.mul 2 (.v 4)))) (.mul 118381417 (.add (.k 524288) (.dv (.sub (.v 0) (.v 1)) 2))))
+@[reducible] private noncomputable def fyc0:List FQQ.CQ:=[⟨[fy0,fy1,fy2],[1,4,1]⟩]
+private theorem fyk0:FQQ.allOkQ 4 18446744073709551616 fyc0=true:=by decide +kernel
+@[reducible] private noncomputable def fyc1:List FQQ.CQ:=[⟨[fy3,fy4,fy5,fy6,fy7,fy8,fy9,fy10,fy11,fy12,fy13,fy14,fy15,fy16,fy17,fy18,fy19,fy20,fy21,fy22,fy23,fy24],[481331271850488576,1236706785230040,864291800442600,4469917992932881800,758495771315045376,(-1234765384506513584),106484978828524579,5141916773179090560,5760785577041362800,829417984455961412,338186819293095600,829417984455961412,787854715407578968,50401271837094838,24353146164903168,110291091140700,220952435585652096,6377305177800,120323023200000,110384800215205950,36899380056030375,7520188950]⟩]
+private theorem fyk1:FQQ.allOkQ 23 340282366920938463463374607431768211456 fyc1=true:=by decide +kernel
+@[reducible] private noncomputable def fyc2:List FQQ.CQ:=[⟨[fy25,fy5,fy6,fy26,fy27,fy28,fy29,fy30,fy12,fy31,fy32,fy33,fy34,fy35,fy36,fy37,fy38,fy39,fy40,fy41,fy2,fy42,fy43],[60600239763211135656,4695998319249425640,1807581236019820200,97426203737417188356,169449162696422100,(-149020895247383491504),10180878171583720199,517803190910443373760,665366054430048967800,96974331247279152097,70314742222751032200,96974331247279152097,109528933157892586508,4573346142270742853,5002640790600120108,16195936729807813476,72296110521000,663384686131800,151734195385200000,11796281035218815175,4094578873760327250,(-16378315495041309000),9483387211575]⟩,⟨[fy25,fy5,fy6,fy26,fy27,fy28,fy29,fy30,fy12,fy31,fy32,fy33,fy34,fy35,fy36,fy37,fy38,fy39,fy40,fy41,fy2,fy44,fy43],[60600239763211135656,4695998319249425640,1807581236019820200,97426203737417188356,169449162696422100,(-149020895247383491504),10180878171583720199,517803190910443373760,665366054430048967800,96974331247279152097,70314742222751032200,96974331247279152097,109528933157892586508,4573346142270742853,5002640790600120108,16195936729807813476,72296110521000,663384686131800,151734195385200000,11796281035218815175,4094578873760327250,(-16378315495041309000),9483387211575]⟩,⟨[fy25,fy5,fy6,fy26,fy27,fy28,fy29,fy30,fy12,fy31,fy32,fy33,fy34,fy35,fy36,fy37,fy38,fy39,fy40,fy41,fy2,fy45,fy46],[666602533116748619712,51660860891724730080,19885178194982805600,1055128112016083797512,3931098276795512248800,(-1634113220184738311008),112277072587116067298,5652683534893032011520,7309281697633217253600,1074443378223456619294,772418131481382746400,1074443378223456619294,1189781825775390908216,52405716252348506006,53246459383288821816,181462070016664556952,795348973414800,7286350855699800,1669076149237200000,128993819972981710725,1027093930686190967325,(-4108375722744763869300),104317259327325]⟩,⟨[fy25,fy5,fy6,fy26,fy27,fy28,fy29,fy30,fy12,fy31,fy32,fy33,fy34,fy35,fy36,fy37,fy38,fy39,fy40,fy41,fy2,fy47,fy48],[666602624348220574296,51655338157027197240,19882541435916470400,1042514714383599761796,8397989609140919234700,(-1627054849213840054864),113028431789994323609,5638402385426153828160,7306056207974816364600,1077245499557646194977,772074246087783635400,1077245499557646194977,1182296740643551100828,53312017780389086273,52681330862375867628,178828706586356741316,795243158069400,7282887295993200,1669076149237200000,127885553409888209925,2143790684457710882550,(-8575162737830843530200),104317259327325]⟩,⟨[fy25,fy5,fy6,fy26,fy27,fy28,fy29,fy30,fy12,fy31,fy32,fy33,fy34,fy35,fy36,fy37,fy38,fy39,fy40,fy41,fy2,fy49,fy48],[666602624348220574296,51655338157027197240,19882541435916470400,1042514714383599761796,8397989609140919234700,(-1627054849213840054864),113028431789994323609,5638402385426153828160,7306056207974816364600,1077245499557646194977,772074246087783635400,1077245499557646194977,1182296740643551100828,53312017780389086273,52681330862375867628,178828706586356741316,795243158069400,7282887295993200,1669076149237200000,127885553409888209925,2143790684457710882550,(-8575162737830843530200),104317259327325]⟩,⟨[fy61,fy75,fy5,fy6,fy63,fy64,fy65,fy26,fy28,fy66,fy30,fy67,fy12,fy4,fy68,fy21,fy22,fy76,fy2,fy1,fy72,fy77,fy78],[6916834640192,25941017570592000,9443698674149848000,354378583917720000,1646327103210063000,1955726843888537125,3855951826512072000,2923287405097795000,(-4419249446604018000),8161319136000,31997709466683520000,29292620458002560000,15322603175139520000,8159154550369575500,186995255188277875,20693968000000,293290331502160000,6235187265591000,298143066998160000,1192572267992640000,730821851274448750,51734920000,12421485526687697000]⟩,⟨[fy61,fy75,fy5,fy6,fy64,fy65,fy82,fy26,fy28,fy66,fy30,fy67,fy12,fy4,fy21,fy22,fy76,fy2,fy1,fy83,fy84,fy85,fy77,fy78],[5187625980144,19455763177944000,7082774005612386000,265783937938290000,1287801498835678250,2891963869884054000,936612739175706625,1234745327407547250,(-2675956934009147500),6120989352000,23998282100012640000,21969465343501920000,11491952381354640000,5044240623105600875,15520476000000,219967748626620000,4676390449193250,63987262512653500,255949050050614000,2274591206180280375,401365727828867125,720605803300800125,38801190000,9316114145015772750]⟩,⟨[fy61,fy5,fy6,fy62,fy64,fy65,fy82,fy26,fy28,fy30,fy67,fy12,fy4,fy68,fy115,fy22,fy111,fy45,fy116,fy117,fy83,fy85,fy2,fy118],[3326664234130189869,233218565589389397000,256244546175822111000,1717688537220591705188250,310868842251830212634375,821509082254561339770000,251854384621940601312500,280323390847218964125000,(-858986004418022512790000),7467063251525479265580000,7034101263224790303780000,3659316761217261860100000,2025319147497812420327500,44409654396767663770625,1261474456566240000,83799082818202180432500,45124469608677000,(-111883772235285898520000),417296153669430000,94125780000,503708769243881202625000,111692689198331119250000,27970943058821474630000,2979148334977500]⟩]
+private theorem fyk2:FQQ.allOkQ 24 340282366920938463463374607431768211456 fyc2=true:=by decide +kernel
+@[reducible] private noncomputable def fyc3:List FQQ.CQ:=[⟨[fy50,fy4,fy51,fy52,fy53,fy54,fy55,fy56,fy10,fy57,fy58,fy59,fy60,fy23],[225234,11367,8750,46000,39000,(-50000),1000,189,82000,250,3000,1566,675,1125]⟩]
+private theorem fyk3:FQQ.allOkQ 16 18446744073709551616 fyc3=true:=by decide +kernel
+@[reducible] private noncomputable def fyc4:List FQQ.CQ:=[⟨[fy61,fy62,fy63,fy64,fy65,fy26,fy28,fy66,fy30,fy67,fy12,fy4,fy68,fy21,fy22,fy2,fy69,fy1,fy70,fy71,fy72,fy73,fy74],[2289598363812183932571733162188912,16447938439822279946858024816970800000,219155462881396276480807960440292981000,349202935142502833232027423523268507375,650094697331132793989120672257784144000,503970399686473130614282380109663145000,(-861878468899473035016625423634982326000),240798765814672560152297018152000,5901830334448950089811045046986721916000,5088741352765067742959352747790917588000,2877884001987738431799552855201188976000,1756648641931972796022483032448280278500,44738508651624988050292880440664897625,1094745031557645140406013718256180128000,71105397781817170938181264362431304500,71185767305545272239133648766322308000,154560410560791462698326619080000,284743069222181088956534595065289232000,668987060677316292552260500,4553842462901895213078407884500,125992599921618282653570595027415786250,189239081462104744441467790730,3376392074434958266594730028115590830000]⟩,⟨[fy61,fy5,fy63,fy64,fy65,fy26,fy27,fy28,fy66,fy30,fy67,fy12,fy4,fy68,fy22,fy2,fy69,fy1,fy79,fy71,fy80,fy72,fy81],[294270019813730230905515603472,179009280067471764839291006695882000,45867227538633969845249576764515000,63794738446591432148519298249721125,117308874110540217075591563567504000,90596694617211984672944235980651000,100871271288602109411076345998505600,(-142883293143812494460683973605978000),42871504239603646734493570000,1002458572926799371259897650338604000,921553549219812856985284269125368000,482074238418093948187346575991640000,273599789460313768930033317669295500,6535824815825063723467467203165875,11183754511662680115558704099882250,36401688097765369662736118617058650,133549677119203033541032870000,145606752391061478650944474468234600,1187286555463139786051500,2315279043243888166560351000,122997674819896578929327000000,22649173654302996168236058995162750,27829494808593360582549559667851200]⟩,⟨[fy61,fy62,fy64,fy65,fy82,fy26,fy28,fy66,fy30,fy67,fy12,fy4,fy21,fy22,fy2,fy69,fy1,fy70,fy71,fy83,fy84,fy85,fy73,fy74],[3434397545718275898857599743283368,24671907659733419920287037225456200000,448504697288653304856743246111215025500,975142045996699190983681008386676216000,306774065563585634427343180164904817750,328733194322094414721211940660439471500,(-1008002766544132698391463715783103325000),361198148722008840228445527228000,8852745501673425134716567570480082874000,7633112029147601614439029121686376382000,4316826002981607647699329282801783464000,2377443502777133992845881212929323487250,1642117547336467710609020577384270192000,106658096672725756407271896543646956750,35574916757048694825331868232140921000,231840615841187194047489928620000,142299667028194779301327472928563684000,1003480591015974438828390750,6830763694352842819617611826750,810775448835651983623075038056456480250,197227317708480714768388677726646844750,339634786111019141835125887561331926750,283858622193157116662201686095,5064588111652437399892095042173386245000]⟩,⟨[fy61,fy5,fy64,fy65,fy82,fy26,fy27,fy28,fy66,fy30,fy67,fy12,fy4,fy22,fy2,fy69,fy1,fy79,fy71,fy80,fy83,fy84,fy85,fy81],[441405029720595346358273405208,268513920101207647258936510043823000,83131111354335736394132818571262500,175963311165810325613387345351256000,56765154193264484797784512181454250,68800841307950954767874365146772500,151306906932903164116614518997758400,(-169595472637140726863331301192831000),64307256359405470101740355000,1503687859390199056889846475507906000,1382330323829719285477926403688052000,723111357627140922281019863987460000,352781209652164202334099276161204750,16775631767494020173338056149823375,43420165377003550787180513121553975,200324515678804550311549305000,173680661508014203148722052486215900,1780929833194709679077250,3472918564865832249840526500,184496512229844868393990500000,141562890511834848229450162777869750,28032582125305878633881138414961250,50397315664594886047728468023029250,41744242212890040873824339501776800]⟩,⟨[fy61,fy6,fy62,fy64,fy65,fy26,fy28,fy29,fy30,fy12,fy4,fy95,fy21,fy22,fy89,fy42,fy96,fy83,fy84,fy85,fy2,fy97,fy98,fy99],[12117279093048126801025245996264,732094811288322659478931065052973400,1976541835988933493004305133338177000,1382383169999942644830448752184551300,569195935447697345344604236235346400,(-830711769660975308816541282908514000),(-1969103640556369999505749755379206800),320101604850071596057539130692206350,28249213217219404456474896081159729600,13714300796907659398013086233989151600,9799353935760708579128018634007022800,553227746278377200072173057800,23660527344328897015478910945030000,314546117614430749078439777797902825,373173851409606907863954059527131571200,(-427481949234147541337148881551112100),605863954652406340051262299813200,984551820278184999752874877689603400,984551820278184999752874877689603400,1399907705108672654161145519143860400,106870487308536885334287220387778025,11212213895697073022715150,4953932275937529682032343425,8695312099584108424537500]⟩,⟨[fy61,fy6,fy62,fy64,fy65,fy26,fy28,fy29,fy30,fy12,fy4,fy68,fy69,fy21,fy22,fy89,fy47,fy116,fy96,fy72,fy2,fy119,fy120],[1847269988546849547528079386,326507968894146627922585952316000,734231224916498076054006883828500,258152130370150344527654868785625,268207291728351484758027445755000,200129380315538496779941787979000,(-536414583456702969516054891510000),27280184991368717371437190629000,4445850723220592487909988289772000,2168092947787550585162614887348000,1377127591309614151356337650337500,42035650392645559092014137941375,168348493260468725792874000,670507643666559342429792957076000,50339398849393507511167226755500,46950256513657971240549760919568000,(-202352450280000096526156865764000),993329885779365105355656592000,60229873448267454005245347000,50032345078884624194985446994750,50588112570000024131539216441000,637440413018513845710750,58229523504069723465000]⟩,⟨[fy61,fy6,fy62,fy64,fy65,fy26,fy28,fy29,fy30,fy12,fy4,fy68,fy106,fy69,fy21,fy22,fy89,fy47,fy116,fy96,fy2,fy119,fy120],[923634994273424773764039693,163253984447073313961292976158000,367115612458249038027003441914250,99890530555725808150085923645875,134103645864175742379013722877500,133419586877025664519961191986000,(-268207291728351484758027445755000),13640092495684358685718595314500,2222925361610296243954994144886000,1084046473893775292581307443674000,471756966979640370833231888191500,16848463106415727529758281721125,66709793438512832259980595993000,84174246630234362896437000,335253821833279671214896478538000,25169699424696753755583613377750,23475128256828985620274880459784000,(-34466431701487216003097836889000),496664942889682552677828296000,30114936724133727002622673500,8616607925371804000774459222250,318720206509256922855375,29114761752034861732500]⟩,⟨[fy61,fy75,fy6,fy64,fy65,fy26,fy27,fy28,fy66,fy30,fy67,fy12,fy4,fy68,fy121,fy122,fy111,fy22,fy2,fy70,fy49,fy123,fy117],[1689714384498562379698554368,8883262584668265735751537280000,67746225970855122490946682880000,274718515300255626770918654528000,501427960843516487182770552192000,355174671488877567759796560768000,3341829159858721360347504857272375,(-620360121622087901393452500480000),409300329572996711381632000,4179350773593011016248030210560000,3679197187051261506817279775744000,2057127653927250969648488065536000,1324305439819214993296030414464000,22902758050625977249597476288000,27321128576067505212292043136000,41279291868128828446230047360000,637223840630332460766762672000,48168334358472317042897501344000,856204508715629682216327021552000,134177246962660416000,(-3424818034862518728865308086208000),749951150509983108143778503625,1741893225120564561184000]⟩]
+private theorem fyk4:FQQ.allOkQ 24 6277101735386680763835789423207666416102355444464034512896 fyc4=true:=by decide +kernel
+@[reducible] private noncomputable def fyc5:List FQQ.CQ:=[⟨[fy86,fy6,fy62,fy64,fy87,fy26,fy28,fy30,fy12,fy31,fy88,fy4,fy35,fy39,fy40,fy41,fy89,fy42,fy90,fy91,fy2,fy92,fy93,fy94],[2692728687344028178005610221392,162687735841849479884206903345105200,439231519108651887334290029630706000,351046003415464664780855917046150425,453357981068625743616938617895171800,519103447540203829056334539023887800,(-906715962137251487233877235790343600),6277602937159867656994421351368828800,3047622399312813199558463607553144800,242199524319878726117487444721049800,242199524319878726117487444721049800,2844545345909385537147683756590682300,48451564324630957272192837095806975,122939499172972711127149568400,5257894965406421558995313543340000,69899137247651277572986617288422850,82927522535468201747545346561584793600,(-279598604198916188923042258768805800),134636434367201408900280511069600,129775861885050957264083634755971950,69899651049729047230760564692201450,2491603087932682893936700,1100873839097228818229409650,1932291577685357427675000]⟩]
+private theorem fyk5:FQQ.allOkQ 25 6277101735386680763835789423207666416102355444464034512896 fyc5=true:=by decide +kernel
+@[reducible] private noncomputable def fyc6:List FQQ.CQ:=[⟨[fy86,fy6,fy64,fy100,fy87,fy26,fy101,fy28,fy30,fy12,fy31,fy88,fy4,fy39,fy40,fy41,fy102,fy89,fy44,fy90,fy91,fy2,fy103,fy104,fy105],[4573214972889993531752330045458738023557357938,388367107509038353136630096751283410296918862802000,708974007097133431057613906502734955329488625354500,672339143592358689720226132270836758844656456809500,792080896783085712981123459431404390235777920400000,1584161793566171425962246918862808780471555840800000,672339143592358689720226132270836758844656456809500,(-1584161793566171425962246918862808780471555840800000),10985191916675806326365897077763829552791551053691000,5338722304492281576061815738076306776680081088247000,429926165415057954278552554727028033186114734018000,429926165415057954278552554727028033186114734018000,3303866455226403243076457137770920913216014776872000,378952598472957996331875935948633515576392500,127494807769309828580374141294833889376699535364000,121502589510621876197560377298106191452253431378125,23796405407133807937348349765806620000,6528968587858818106704305581215149191257065077065000,(-486342622816276680423356092665031408088253682268500),223015721909579416404285514178373973661869716500,396040448391542856490561729715702195117888960200000,121585655704069170105839023166257852022063420567125,9516295320558560011430567921957816985625,142531736058854057306468743773481634647000,5986143968899983378955231731400036215500]⟩]
+private theorem fyk6:FQQ.allOkQ 26 115792089237316195423570985008687907853269984665640564039457584007913129639936 fyc6=true:=by decide +kernel
+@[reducible] private noncomputable def fyc7:List FQQ.CQ:=[⟨[fy61,fy6,fy64,fy65,fy82,fy26,fy28,fy30,fy12,fy4,fy68,fy106,fy95,fy21,fy22,fy70,fy89,fy44,fy96,fy83,fy2,fy107,fy108,fy109],[13719644918669980595256990136376214070672073814,1165101322527115059409890290253850230890756588406000,1453135418455355350309722217024815091536033136034000,3666021186594431001779028042475297270265677963254000,644889248122586931417828832090542049779172101027000,3217364434480192990689530591640860053321482801944000,(-4752485380698514277886740756588426341414667522400000),32955575750027418979097691233291488658374653161073000,16016166913476844728185447214228920330040243264741000,5372923311764124505190235577316482008326146521596000,191890118277290160899651270618445786011648090057000,963792969117509563926936463729887976881569299945000,1136857795418873988995627807845900546729177500,382484423307929485741122423884501668130098606092000,364507768531865628592681131894318574356760294134375,71389216221401423812045049297419860000,19586905763576454320112916743645447573771195231195000,(-495234899331320477343131814265206247383191746860500),669047165728738249212856542535121920985609149500,1289778496245173862835657664181084099558344202054000,123808724832830119335782953566301561845797936715125,28548885961675680034291703765873450956875,427595208176562171919406231320444903941000,17958431906699950136865695194200108646500]⟩]
+private theorem fyk7:FQQ.allOkQ 24 115792089237316195423570985008687907853269984665640564039457584007913129639936 fyc7=true:=by decide +kernel
+@[reducible] private noncomputable def fyc8:List FQQ.CQ:=[⟨[fy86,fy5,fy6,fy62,fy64,fy100,fy87,fy26,fy101,fy28,fy30,fy67,fy12,fy31,fy88,fy4,fy110,fy41,fy111,fy45,fy112,fy113,fy91,fy2,fy114],[1108888078043396623,77739521863129799000,85414848725274037000,572562845740197235062750,155657061948976331885000,155656641457490809805000,180395230469114125215000,360790460938228250430000,155656641457490809805000,(-360790460938228250430000),2489021083841826421860000,2344700421074930101260000,1219772253739087286700000,93441130282406321375000,93441130282406321375000,734554982067853535930000,420491485522080000,27933027606067393477500,15041489869559000,(-111756383543982712340000),139098717889810000,31375260000,90197615234557062607500,27939095885995678085000,993049444992500]⟩,⟨[fy286,fy5,fy6,fy143,fy222,fy7,fy8,fy9,fy30,fy11,fy224,fy193,fy189,fy170,fy172,fy173,fy136,fy174,fy175,fy287,fy262,fy191,fy185,fy192,fy228],[103749273547017976125,92547290438605148031676620,117972434290923581001705090,82213495530060252009927125000,94855488254576560209427000000,103214530616253232396215000000,(-189710976509153120418854000000),415096925995747620595000000,154873583380483628446044000000,49117197521704380519654000000,42764964370436079834807000000,10812055736612486002829875000,67002721360036058156220,114237245669266785870,1214903117861002190343081915000,157809324955826250606996900000,363991456450897398360144180000,1124194755817918140572556180000,116827630112736156686049,549119148844288500000,(-548273838121272495348831000000),968362543145610671349672000000,79073157433577544000000,120901860515565763548084000000,25803632654063308099053750000]⟩]
+private theorem fyk8:FQQ.allOkQ 26 340282366920938463463374607431768211456 fyc8=true:=by decide +kernel
+@[reducible] private noncomputable def fyc9:List FQQ.CQ:=[⟨[fy124,fy6,fy62,fy64,fy26,fy101,fy28,fy30,fy12,fy31,fy125,fy88,fy4,fy34,fy40,fy41,fy2,fy1,fy126,fy127,fy128,fy129,fy130,fy74,fy91,fy39,fy131,fy132],[2301598108575527607504731920250,1342316679128826930486123640392797037000,1045396829613897657139226541990373994000,1758787914706675384180817944082474375000,3871911648616593260326025679208092750000,1728795263186586419312856074338610375000,(-3871911648616593260326025679208092750000),7783665095228448235307260056292613690000,22056352197589177300548674545266000000,2551351404047702215159023396798849250000,1728795263186586419312856074338610375000,822556140861115795846167322460238875000,8221692091970546945577050219673518125000,1935955824308296630163012839604046375000,11538898136709803055717715302787466500000,330207049827970190733408801783280000000,330219929836334195705934646599698750000,1320879719345336782823738586398795000000,29886484965917966533517909702246767615000,4701597959704532848136335356525063100000,13331380190244507987181733113528612000000,2886160366039123946101406675373449,700973445456324586742555558750,18483376786526398065208548977338976875000,967977912154148315081506419802023187500,310245272980211482590581436000000,337308331964682968816412599125,1225215190822541963205593838375]⟩,⟨[fy232,fy5,fy62,fy233,fy64,fy26,fy101,fy28,fy12,fy31,fy125,fy4,fy34,fy234,fy41,fy2,fy102,fy209,fy126,fy127,fy235,fy128,fy129,fy42,fy236,fy237,fy238,fy91],[392952304662995455191477000,255393439211349566672883436496780000,12136736247939325916719662108000,216068900745340916012921776172000000,403153897194576484447838516568000000,811366864752974340064645360464000000,353668122516559460561921165352000000,(-811366864752974340064645360464000000),358789445419708508491548645816000000,353668122516559460561921165352000000,353668122516559460561921165352000000,1072658192063510554525960854060000000,621752333121828086045244456404000000,2887007789577894941428658512000,60311273099358634509750949661000000,60777858769112680367782650581640625,69066295735482000000,451220237601708964866896000000,3871696440793335690773658630506860000,139026429789083886534364440554400000,2577221662378045310036322995356320000,3870063710666780719483511142844320000,574690331740674156395266044376,(-243111435076450721471130602326562500),3375589272314815656626562500,2160377134281482020241000000,2156216600534861544142729778170718750,202841716188243585016161340116000000]⟩,⟨[fy232,fy6,fy62,fy233,fy64,fy26,fy101,fy28,fy293,fy12,fy31,fy125,fy4,fy34,fy41,fy2,fy294,fy102,fy126,fy127,fy235,fy128,fy129,fy45,fy113,fy295,fy296,fy91],[70098128202567078069819412210943086375,2498262038242344454367274862825595263379576000,3263389870759124475683512917978467694405700000,34927064802445888913694140678594235592587740000,67369011831898618662561402039344010965738980000,141296100735156736615983073488340139330443880000,62107332828220070634709244547514140520581380000,(-141296100735156736615983073488340139330443880000),66395939324877257534697307050486080800000,53574355018422467700873026698610110956757280000,62107332828220070634709244547514140520581380000,62107332828220070634709244547514140520581380000,212341289049564296367638429231496275760775280000,105575115170024257221685677422764305257809680000,11061519708031783600144836427742187789338810000,11064456920307645605462265330167927306459190000,91676415609142652827771496959790000,24691264273906620806292776404740000,718536876373347196394652804308524223638005704000,65700493941212547346718933490184713867833300000,405902978024925793754354223490419021060558940000,697123273277378063536682780657849326438274940000,97468724707420469766058999442385301223107,(-44257827681230582421849061320671709225836760000),389751933177001063174615625240990250000,(-346303832299674381269538468843462984552688620000),687321092337689825434862505065432322788148000000,35324025183789184153995768372085034832610970000]⟩]
+private theorem fyk9:FQQ.allOkQ 29 6277101735386680763835789423207666416102355444464034512896 fyc9=true:=by decide +kernel
+@[reducible] private noncomputable def fyc10:List FQQ.CQ:=[⟨[fy133,fy6,fy62,fy64,fy28,fy29,fy12,fy4,fy134,fy68,fy21,fy22,fy2,fy1,fy135,fy136,fy126,fy137,fy138,fy73,fy74,fy85,fy95,fy139,fy140,fy141],[476430808475134214753479507491750,277859552579667174610627593561308986659000,216397143730076815027819894192007416758000,225910348205710505108743196132836798062500,(-487247806650329386195331878170357222500000),46866030283672969589030804578607650187500,4565664904900959701213575630870062000000,404836112906851936554156964393624520500000,132696842781377845303637747362802157250000,47040093263317817300162960805997596062500,2388551914298929232533567067677005565500000,68352859314389829481815621969138960000000,22796197038494437452866893103018740500000,91184788153977749811467572412074962000000,6186502387945019072438207308365080896305000,973230777658838299564221418800688061700000,1611218674712288784708602831652571033830000,4370814374092901938055221586152993717830000,597435195770098656842991181802303943,145101503209459189455709000661250,3826058994810964399498169638309168213125000,55463530271893423897014095861188227000000,64220771506903776896250357252000000,7923361467413346271002013694455461000000,69822824716689374544997408018875,253619544500266186383557924543625]⟩,⟨[fy142,fy4,fy143,fy7,fy8,fy144,fy11,fy12,fy13,fy14,fy15,fy16,fy17,fy18,fy23,fy21,fy22,fy145,fy146,fy147,fy148,fy126,fy149,fy150,fy151,fy78],[249480222705202748837645874250,222731079206910008639544157267537010000,408608717448946944280540377007799916250,850056120083983974562035785145902985000,(-1169110167391708237131944766603326550000),2241136849652556452384331169315000,2026708735666632241897021640992130915000,72687795487535156685674413898283325000,12316270172082897368690718231594125000,72687795487535156685674413898283325000,1042277609894922412560914729149457190000,15360906295658302785795282726046128750,65388932314152613427848906549684845000,13252960589076454905324809947783597500,27190585015141966727245483146508310625,5501529859766271766887695843250000,78236968587112100232702576047684801250,155827318727309729918377500,25540257310301564225548802821782690000,154678408180208969045338859252556709000,3783338852153645454438612259272443800000,8511943307545345524115465003136145150000,3597040675896409342843276244546969150000,842839206068780122254060731496598,13753824649415679417219239608125,3330430445719825763681330106690378813750]⟩,⟨[fy218,fy5,fy6,fy64,fy28,fy29,fy12,fy134,fy219,fy22,fy2,fy69,fy70,fy135,fy136,fy126,fy137,fy138,fy42,fy216,fy217,fy83,fy84,fy85,fy95,fy106,fy206],[43396241252670258380776345822125,8541826935330945903356085502675378500,5960862660786928202313551525365263000,27708820468642050570487177278802005550000,(-48418047770104803743581152200931947164000),5312770395909495459182100070158333061000,12439109652790095092445456637775697600000,19534903912598233874898410354214117412000,711201020257891219563387287237169338000,6592259175281612032841845187354117400000,2197817878436040109104349552870675550000,19223086307486063455660823454657000,57048415539640131298350000,443102517239823778790108003387580656122500,38137721229538530118891466156982693300000,214294374962081021195871077943281780340000,390825491478042358256316861360896696340000,60653879265807237299577771959622507,(-8791271513744160436417398211482702200000),4396302223553102551141037978533824450000,200609992009219774267948175337632956800000,19534903912598233874898410354214117412000,18112501872082451435771635779739778736000,24209023885052401871790576100465973582000,11817219395437781226883035184500,5385320992712059216455553033489025508000,23867390858151827908269921525000]⟩,⟨[fy220,fy4,fy5,fy143,fy221,fy222,fy7,fy27,fy223,fy8,fy11,fy165,fy224,fy171,fy189,fy190,fy135,fy136,fy126,fy149,fy225,fy226,fy227,fy228,fy170,fy195],[43396241252670258380776345822125,8541826935330945903356085502675378500,5960862660786928202313551525365263000,36498002977968030614733894116272713150000,34388645461671891997425788256633598950000,26187150454973338972243284791771298500000,81862173379682686452347433123017669100000,73935359472213766609063255782392361000000,34388645461671891997425788256633598950000,(-81862173379682686452347433123017669100000),12439109652790095092445456637775697600000,14743936234868004253930431769737536050000,21105980390032854322181494353971947350000,6592259175281612032841845187354117400000,19223086307486063455660823454657000,57048415539640131298350000,443102517239823778790108003387580656122500,38137721229538530118891466156982693300000,214294374962081021195871077943281780340000,390825491478042358256316861360896696340000,60653879265807237299577771959622507,8788516042644957711314377964678234250000,100304996004609887133974087668816478400000,20465543344920671613086858280754417275000,11817219395437781226883035184500,23867390858151827908269921525000]⟩,⟨[fy218,fy5,fy62,fy64,fy65,fy26,fy28,fy29,fy12,fy219,fy234,fy22,fy2,fy70,fy69,fy135,fy136,fy126,fy137,fy138,fy42,fy239,fy240,fy238,fy83,fy84,fy85],[1178856913988986365574431000,766180317634048700018650309490340000,36410208743817977750158986324000,967831850092655489853713130764000000,1411277055941625256870107869696000000,307721744668128497089546203879000000,(-1723850939564845592581518493754000000),56747492927982375158203187439500000,1076368336259125525474645937448000000,395490713825138212034575520879500000,8661023368733684824285975536000,180933819298075903529252848983000000,61518655561801059358446742274921875,207198887206446000000,1353660712805126894600688000000,11615089322380007072320975891520580000,417079289367251659603093321663200000,7731664987134135930108968986068960000,11610191132000342158450533428532960000,1724070995222022469185798133128,(-246074622247204237433786969099687500),10126767816944446969879687500,6481131402844446060723000000,6468649801604584632428189334512156250,1257416183607561008325334767756500000,466434755957284584256183725997500000,708064597448358547745986144937500000]⟩,⟨[fy6,fy259,fy265,fy7,fy27,fy8,fy11,fy12,fy14,fy15,fy260,fy266,fy168,fy182,fy20,fy135,fy148,fy126,fy149,fy150,fy261,fy262,fy263,fy186,fy267,fy268,fy142],[120470500381611281265438412399038000,1874013354637263138105311422629484750000,1301737601660368911487901562815142750000,6209835336912572455880977510474573500000,2318369822649413586600579491345172000000,(-10494077402247361103624935840280907000000),2824778233336896993983711405710770000000,3656885570434187318952732619057199812500,3656885570434187318952732619057199812500,4173320483011237920230372430719110250000,12752109973720924718060440692000000,535530258166848580967994791225791687500,257597152399416759493226741774592000000,3858131651109321275275811678208000,2116964502857384698004014968000,60983131588345646222324222399188475520000,3794045023003145906276732711423790900000,27534158396343203760315978165011314980000,55937605158253769750067070125298846980000,7611772920518232997060747531404789,31589898175339155980448792750000,(-30382081689830052518047905423147742500000),55708263314373559565951401156978428000000,6955280053398387591244032897516366000000,2603475203320737822975803125630285500000,2660600311518442519565441082450,3085307644725768706657210661175]⟩,⟨[fy218,fy6,fy62,fy64,fy26,fy28,fy29,fy12,fy134,fy270,fy274,fy95,fy22,fy70,fy135,fy136,fy126,fy137,fy138,fy44,fy117,fy275,fy276,fy83,fy84,fy85,fy2],[279315194595135102560469752982375,38701423787497904469107129263443197694000,62484728048512072613642228053302041379000,204193862153948258162700363376939266500000,(-116854934781805434807866214710174784000000),(-271981863088527713825771642462123054000000),42144669752938821932261670788904487750000,197238267958216682456297777843380878000000,77563464153361139508952713875974135000000,5343408977354227153628200898366746000000,200820862905286817408856154285422000,48314419325311790316861761514543000,43688331859284553682981482430306960250000,792931201895349581801604000000,2882746119215236684381595924313226369590000,290615466114307835249676291107477498100000,1559809856103579666719087065163597025180000,2762916425619764958171047539127406837180000,384818507153869187159019098182407099,(-58274087458935708259562800542434757000000),1538378801319851992780234793250000,1366654870257440592392084633950505986500000,2712905589802730774754207386175712164000000,114617295634846948298373017637594543000000,114617295634846948298373017637594543000000,173044763025749665702306124992681935000000,14568521864733927064890700135608689250000]⟩,⟨[fy218,fy6,fy62,fy64,fy26,fy28,fy29,fy66,fy12,fy4,fy134,fy22,fy2,fy70,fy69,fy135,fy136,fy126,fy137,fy138,fy44,fy117,fy226,fy283,fy83,fy84,fy85],[13529768190473959408895167017750,1895336982448067514431567102132249133375,2954433216269601361338347442132363820875,10145340186360594580031747223680475000000,(-5657121563518027722206697072285792000000),(-13167560335086474300368589545458052000000),2039689493946984940347674260448534500000,8582339805392690132411465481394875,9507572259040020236059316452418364000000,7302258727708394251230032518600744000000,3755219385784223289080946236586130000000,2115116919367320074824131672014239500000,705313316460128408600804987019691500000,37793984289978968634702000000,3437865585342849481041431135992125,139700893560488479483800458522220489420000,14170111047449265041676934053383977800000,75384101797527426349589340571143546840000,133799195514659496361565949275622402840000,18628772947695437005783222662119262,(-2821253265840513634403219948078766000000),74515499772642254805692893500000,66197590988160748647589579576548987000000,131406852256874374118651989195106232000000,6583780167543237150184294772729026000000,6583780167543237150184294772729026000000,9412340949302251011287643308871922000000]⟩,⟨[fy62,fy63,fy64,fy26,fy28,fy12,fy4,fy134,fy284,fy270,fy69,fy95,fy22,fy135,fy271,fy126,fy137,fy138,fy44,fy116,fy117,fy285,fy72,fy2,fy269,fy218],[11898321025344324075598855545584000,257133353414393859059338580309164000000,467710977393258765365987121011190500000,600596223280282871716974236008620000000,(-1087335477239130333097421167785688000000),278990442798705875949008533897360000000,321764563009768537528573800872804000000,800801092033959025608049164202008000000,1259467651725523428944241056000000,60842406744855932672555866472133500000,381050039615735434595141894144000,209082913862457747951013824000,85867654980227007299309048117486000000,6023025342058829256525849125845775360000,374720496099076138891529156683831200000,2719423051490686791142318831112228640000,5524701744025063679018969888918404640000,751780041532664987364024447546152,(-354217261968436237332121132224104937500),10746192768976381089110995593552937500,3119989943243373430167782000000,2766343108500012107304943635048867531250,150149055820070717929243559002155000000,88554315492109059333030283056026234375,262775339409228890821278131600,304721742688964810534045497400]⟩,⟨[fy62,fy64,fy26,fy28,fy29,fy12,fy134,fy284,fy270,fy69,fy95,fy22,fy135,fy271,fy126,fy137,fy138,fy44,fy116,fy117,fy285,fy83,fy84,fy85,fy2,fy269,fy218],[749594224596692416762727899371792000,25077794835749120701242682223054548000000,(-14425440534367338531620697539377152000000),(-33660133332048438018610817298551536000000),5104140299912358608726504683142414000000,17576397896318470184787537635533680000000,9617346398840549743495059879587192000000,79346462058707976023487186528000000,1008348097768436009375177218706288000000,24006152495791332379493939331072000,13172223573334838120913870912000,5409662263754301459856470031401618000000,379450596549706243161128494928283847680000,23607391254241796750166336871081365600000,171323652243913267841966086360070404320000,348056209873579011778195103001859492320000,47362142616557894203933540195407576,(-7890246969644144420302933790741459062500),677010144445512008613992722393835062500,196559366424332526100570266000000,174279615835500762760211449008078654468750,12796674274950474971804699774450616000000,12796674274950474971804699774450616000000,20009394542134144237615048544139192000000,1972561742411036105075733447685364765625,16554846382781420121740522290800,19197469789404783063644866336200]⟩,⟨[fy6,fy259,fy265,fy7,fy27,fy8,fy11,fy12,fy14,fy15,fy260,fy266,fy168,fy182,fy20,fy135,fy148,fy126,fy149,fy150,fy261,fy262,fy184,fy186,fy267,fy268,fy142],[120470500381611281265438412399038000,1874013354637263138105311422629484750000,1301737601660368911487901562815142750000,6209835336912572455880977510474573500000,2318369822649413586600579491345172000000,(-10494077402247361103624935840280907000000),2824778233336896993983711405710770000000,3656885570434187318952732619057199812500,3656885570434187318952732619057199812500,4173320483011237920230372430719110250000,12752109973720924718060440692000000,535530258166848580967994791225791687500,257597152399416759493226741774592000000,3858131651109321275275811678208000,2116964502857384698004014968000,60983131588345646222324222399188475520000,3794045023003145906276732711423790900000,27534158396343203760315978165011314980000,55937605158253769750067070125298846980000,7611772920518232997060747531404789,31589898175339155980448792750000,(-30382081689830052518047905423147742500000),55708263314373559565951401156978428000000,6955280053398387591244032897516366000000,2603475203320737822975803125630285500000,2660600311518442519565441082450,3085307644725768706657210661175]⟩,⟨[fy142,fy5,fy6,fy259,fy7,fy27,fy8,fy9,fy144,fy11,fy12,fy14,fy67,fy16,fy145,fy182,fy135,fy136,fy126,fy149,fy150,fy261,fy289,fy291,fy186,fy292],[13529768190473959408895167017750,1895336982448067514431567102132249133375,2954433216269601361338347442132363820875,3755219385784223289080946236586130000000,(-5657121563518027722206697072285792000000),5639214411628766664893306739978192000000,(-13167560335086474300368589545458052000000),2039689493946984940347674260448534500000,8582339805392690132411465481394875,9507572259040020236059316452418364000000,8499395144474785292485673530498218500000,8499395144474785292485673530498218500000,30034181148254865553929887930835228000000,1645945041885809287546073693182256500000,37793984289978968634702000000,3437865585342849481041431135992125,139700893560488479483800458522220489420000,14170111047449265041676934053383977800000,75384101797527426349589340571143546840000,133799195514659496361565949275622402840000,18628772947695437005783222662119262,74515499772642254805692893500000,(-71838451459815645614439452894616849000000),131406852256874374118651989195106232000000,16920935354938560598593053376113916000000,2828560781759013861103348536142896000000]⟩,⟨[fy218,fy6,fy62,fy64,fy26,fy28,fy29,fy66,fy12,fy4,fy134,fy68,fy22,fy2,fy297,fy70,fy135,fy136,fy126,fy137,fy138,fy45,fy117,fy295,fy298,fy85],[630883153823103702628374709898487777375,22484358344181100089305473765430357370416184000,29370508836832120281151616261806209249651300000,396100311329011796087077811729753533009111430000,(-265570218626944662405478129573390579303648560000),(-619485486756827525385885934701178208245720880000),96652300308159610438120899280123116606156370000,597563453923895317812275763454374727200000,482169195165802209307857240287490998610815520000,299514465369078773095004442071186656377557920000,176957634064941431490203902563893814471036160000,77435685844603440673235741837647276030715110000,99553677372286052401303527849679690104049290000,33187557626032644847790855578163700932220570000,825087740482283875449943472638110000,222221378465159587256634987642660000,6466831887360124767551875238776718012742051336000,591304445470912926120470401411662424810499700000,3653126802224332143789188011413771189545030460000,6274109459496402571830145025920643937944474460000,877218522366784227894530994981467711007963,(-132750230504130579391163422312654803728882280000),3507767398593009568571540627168912250000,(-3116734490697069431425846219591166860974197580000),6185889831039208428913762545588890905093332000000,132785109313472331202739064786695289651824280000]⟩,⟨[fy142,fy5,fy6,fy63,fy7,fy27,fy8,fy144,fy11,fy12,fy14,fy67,fy15,fy16,fy22,fy145,fy182,fy135,fy136,fy126,fy149,fy150,fy261,fy299,fy300,fy161],[4509922730157986469631722339250,631778994149355838143855700710749711125,984811072089867120446115814044121273625,2193671800054627306626449496801805000000,5022232581813641167729798032944701000000,8124446078286684057684360092804000000000,(-8994479958130813927988661219845994000000),2860779935130896710803821827131625,3169190753013340078686438817472788000000,3828102734000222885346007354911795375000,3828102734000222885346007354911795375000,31026982647364729283540085809167114000000,6690911779120034270620780106724802000000,496530922039646595032357898362661625000,705038973122440024941377224004746500000,12597994763326322878234000000,1145955195114283160347143711997375,46566964520162826494600152840740163140000,4723370349149755013892311351127992600000,25128033932509142116529780190381182280000,44599731838219832120521983091874134280000,6209590982565145668594407554039754,24838499924214084935230964500000,(-23478926134280006441964846028910422000000),10950571021406197843220999099592186000000,1255558145453410291932449508236175250000]⟩,⟨[fy62,fy63,fy64,fy26,fy28,fy12,fy4,fy134,fy284,fy270,fy69,fy95,fy22,fy135,fy271,fy126,fy137,fy138,fy45,fy116,fy117,fy285,fy72,fy2,fy269,fy218],[11898321025344324075598855545584000,257133353414393859059338580309164000000,467710977393258765365987121011190500000,600596223280282871716974236008620000000,(-1087335477239130333097421167785688000000),278990442798705875949008533897360000000,321764563009768537528573800872804000000,800801092033959025608049164202008000000,1259467651725523428944241056000000,60842406744855932672555866472133500000,381050039615735434595141894144000,209082913862457747951013824000,85867654980227007299309048117486000000,6023025342058829256525849125845775360000,374720496099076138891529156683831200000,2719423051490686791142318831112228640000,5524701744025063679018969888918404640000,751780041532664987364024447546152,(-354217261968436237332121132224104937500),10746192768976381089110995593552937500,3119989943243373430167782000000,2766343108500012107304943635048867531250,150149055820070717929243559002155000000,88554315492109059333030283056026234375,262775339409228890821278131600,304721742688964810534045497400]⟩,⟨[fy62,fy64,fy26,fy28,fy29,fy12,fy134,fy284,fy270,fy69,fy95,fy22,fy135,fy271,fy126,fy137,fy138,fy45,fy116,fy117,fy285,fy83,fy84,fy85,fy2,fy269,fy218],[749594224596692416762727899371792000,25077794835749120701242682223054548000000,(-14425440534367338531620697539377152000000),(-33660133332048438018610817298551536000000),5104140299912358608726504683142414000000,17576397896318470184787537635533680000000,9617346398840549743495059879587192000000,79346462058707976023487186528000000,1008348097768436009375177218706288000000,24006152495791332379493939331072000,13172223573334838120913870912000,5409662263754301459856470031401618000000,379450596549706243161128494928283847680000,23607391254241796750166336871081365600000,171323652243913267841966086360070404320000,348056209873579011778195103001859492320000,47362142616557894203933540195407576,(-7890246969644144420302933790741459062500),677010144445512008613992722393835062500,196559366424332526100570266000000,174279615835500762760211449008078654468750,12796674274950474971804699774450616000000,12796674274950474971804699774450616000000,20009394542134144237615048544139192000000,1972561742411036105075733447685364765625,16554846382781420121740522290800,19197469789404783063644866336200]⟩,⟨[fy142,fy5,fy6,fy259,fy7,fy27,fy8,fy9,fy144,fy11,fy12,fy14,fy67,fy16,fy145,fy182,fy135,fy136,fy126,fy149,fy150,fy261,fy289,fy184,fy186,fy292],[13529768190473959408895167017750,1895336982448067514431567102132249133375,2954433216269601361338347442132363820875,3755219385784223289080946236586130000000,(-5657121563518027722206697072285792000000),5639214411628766664893306739978192000000,(-13167560335086474300368589545458052000000),2039689493946984940347674260448534500000,8582339805392690132411465481394875,9507572259040020236059316452418364000000,8499395144474785292485673530498218500000,8499395144474785292485673530498218500000,30034181148254865553929887930835228000000,1645945041885809287546073693182256500000,37793984289978968634702000000,3437865585342849481041431135992125,139700893560488479483800458522220489420000,14170111047449265041676934053383977800000,75384101797527426349589340571143546840000,133799195514659496361565949275622402840000,18628772947695437005783222662119262,74515499772642254805692893500000,(-71838451459815645614439452894616849000000),131406852256874374118651989195106232000000,16920935354938560598593053376113916000000,2828560781759013861103348536142896000000]⟩,⟨[fy218,fy6,fy62,fy64,fy26,fy27,fy28,fy29,fy12,fy134,fy68,fy106,fy139,fy274,fy95,fy22,fy70,fy135,fy136,fy126,fy137,fy138,fy49,fy123,fy117,fy2],[10853390418553821128063967544458000,1503826752885632859371019879950935681824000,2427978004170754821558669432928307893584000,6969180240597990911724128877785203284000000,8425643740653392384949491898108952064000000,106182870790460692095826145612119575110015625,(-17808359241828637669489454570551023392000000),880846637527263788707415150626775780000000,7664115554947848232587570796199942688000000,7756785036732216374536532906382407184000000,1172839437646905660567495334055258916000000,3065427286144593732266551570161371520000000,163913512026014637172599196984729216000000,7803324958605430619315553423662112000,1877360293783543852312342733136528000,1697603752246485514538709031577641884000000,30811040987933583750005184000000,112015277775220625450256298773313938932640000,11292486683298818741130278740176268497600000,60609754408596238478227383103499770121280000,107359038252653724088932132948950665673280000,14952947706550345558179027815087818704,(-108472971601268313558270731802373930080000000),25736269546119655787288797748318697984375,59777004851285677433746266252000000,27118242900317078389567682950593482520000000]⟩]
+private theorem fyk10:FQQ.allOkQ 27 6277101735386680763835789423207666416102355444464034512896 fyc10=true:=by decide +kernel
+@[reducible] private noncomputable def fyc11:List FQQ.CQ:=[⟨[fy152,fy6,fy7,fy153,fy8,fy30,fy11,fy12,fy14,fy154,fy155,fy67,fy15,fy156,fy20,fy22,fy23,fy136,fy157,fy127,fy158,fy159,fy151,fy160,fy81,fy161,fy162],[1222653400010937939537070098891069066250,1884527574148434402404234525852351656609746825500,3267758918876994665993689131454557952964914940000,1259389378813847043076264653465582003981137910000,(-3267758918876994665993689131454557952964914940000),12699893448985582840684327424557736397242960000,3143058148541074801233681293592992613027388960000,3831969551826744458289788724563322385530029970000,1612213879722504727951116213627876039362718710000,1259389378813847043076264653465582003981137910000,960366293290392687262407857469864342186173350000,8974126697201413621127932446725481335690580610000,1633879459438497332996844565727278976482457470000,13976174462211001884351445831022468519000,3637268267008956515761256479159555049923500,262036275050340778886878436706040147929622240000,262043725900744453929747710257210413155541240000,10852493601798619060567487956882388554519265988000,4874612383088536181849171347894567425435195700000,16605719239825421820669521578551773569254611770000,12765840002391177304027356432974082489630247770000,2443331341138515931382892167205630868356197,12792803859519671808774136532028500000,44206818413891098267023068634175334180000,780016868193495461094624893329543342854220550000,816939729719248666498422282863639488241228735000,673424080159590456709897288642030985000]⟩,⟨[fy181,fy4,fy5,fy63,fy7,fy153,fy8,fy11,fy12,fy14,fy154,fy67,fy15,fy182,fy145,fy136,fy126,fy127,fy158,fy159,fy183,fy184,fy185,fy186,fy161,fy20,fy187],[14465413750890086126925448607375,2847275645110315301118695167558459500,1986954220262309400771183841788421000,7035326796677618107393831451323982450000,27287391126560895484115811041005889700000,11462881820557297332475262752211199650000,(-27287391126560895484115811041005889700000),4146369884263365030815152212591899200000,23628882813213307537386560790968770700000,12166000992656010204911298038757571050000,11462881820557297332475262752211199650000,83706264473356738242051339548576017100000,20679022359958065849451736971826927300000,6407695435828687818553607818219000,19016138513213377099450000,147700839079941259596702667795860218707500,12712573743179510039630488718994231100000,71431458320693673731957025981093926780000,130275163826014119418772287120298898780000,20217959755269079099859257319874169,(-74194342134142652014982081225673141950000),133739994672813182845298783558421971200000,199943756557464514483712335882600000,17579357800750965420911587166277646400000,6821847781640223871028952760251472425000,3939073131812593742294345061500,7955796952717275969423307175000]⟩,⟨[fy181,fy4,fy5,fy63,fy7,fy153,fy8,fy11,fy12,fy14,fy154,fy67,fy15,fy182,fy145,fy136,fy126,fy127,fy158,fy159,fy196,fy197,fy185,fy186,fy161,fy20,fy187],[14465413750890086126925448607375,2847275645110315301118695167558459500,1986954220262309400771183841788421000,7035326796677618107393831451323982450000,27287391126560895484115811041005889700000,11462881820557297332475262752211199650000,(-27287391126560895484115811041005889700000),4146369884263365030815152212591899200000,23628882813213307537386560790968770700000,12166000992656010204911298038757571050000,11462881820557297332475262752211199650000,83706264473356738242051339548576017100000,20679022359958065849451736971826927300000,6407695435828687818553607818219000,19016138513213377099450000,147700839079941259596702667795860218707500,12712573743179510039630488718994231100000,71431458320693673731957025981093926780000,130275163826014119418772287120298898780000,20217959755269079099859257319874169,(-74194342134142652014982081225673141950000),133739994672813182845298783558421971200000,199943756557464514483712335882600000,17579357800750965420911587166277646400000,6821847781640223871028952760251472425000,3939073131812593742294345061500,7955796952717275969423307175000]⟩,⟨[fy199,fy5,fy6,fy64,fy200,fy26,fy201,fy28,fy12,fy4,fy134,fy202,fy22,fy2,fy69,fy70,fy136,fy126,fy127,fy203,fy204,fy42,fy205,fy197,fy72,fy95,fy206],[14465413750890086126925448607375,2847275645110315301118695167558459500,1986954220262309400771183841788421000,12166000992656010204911298038757571050000,11462881820557297332475262752211199650000,27287391126560895484115811041005889700000,11462881820557297332475262752211199650000,(-27287391126560895484115811041005889700000),4146369884263365030815152212591899200000,26187150454973338972243284791771298500000,13643695563280447742057905520502944850000,7035326796677618107393831451323982450000,2197419725093870677613948395784705800000,2197469711033010043742569323868676450000,6407695435828687818553607818219000,19016138513213377099450000,147700839079941259596702667795860218707500,12712573743179510039630488718994231100000,71431458320693673731957025981093926780000,130275163826014119418772287120298898780000,20217959755269079099859257319874169,(-8789878844132040174970277295474705800000),(-65404563261888890572269045786366377450000),133739994672813182845298783558421971200000,6821847781640223871028952760251472425000,3939073131812593742294345061500,7955796952717275969423307175000]⟩,⟨[fy207,fy5,fy6,fy87,fy26,fy28,fy12,fy31,fy33,fy34,fy208,fy41,fy2,fy209,fy210,fy102,fy136,fy126,fy203,fy211,fy42,fy205,fy212,fy213,fy39,fy214,fy37,fy215],[130188723758010775142329037466375,25625480805992837710068256508026135500,17882587982360784606940654576095789000,105287818578649003930832341834908776600000,168788131282010323497505085111564333250000,(-245586520139048059357042299369053007300000),680200453844613348864949603743172433820000,73526662798796434729019380054219932393750,73526662798796434729019380054219932393750,80823382660973588714233290911533569100000,31658970585049281483272241530957921025000,19776777525844836098525535562062352200000,6593453635308120327313048658612026650000,57669258922458190366982470363971000,642883124886243063587613233829845341020000,171145246618920393895050000,1329307551719471336370324010162741968367500,114413163688615590356674398470948079900000,529593349547884011181337350252844748000000,181961637797421711898733315878867521,(-26373814541232481309252194634448106600000),(-588641069357000015150421412077297397050000),1203659952055318645607689052025797740800000,63317941170098562966544483061915842050000,35451658186313343680649105553500,9599798607129716982442151782186084256250,52735095055955880265480301024824245600000,71602172574455483724809764575000]⟩,⟨[fy199,fy5,fy6,fy64,fy200,fy65,fy26,fy201,fy28,fy12,fy134,fy202,fy22,fy2,fy69,fy70,fy136,fy126,fy127,fy203,fy204,fy42,fy216,fy217,fy72,fy95,fy206],[43396241252670258380776345822125,8541826935330945903356085502675378500,5960862660786928202313551525365263000,36498002977968030614733894116272713150000,34388645461671891997425788256633598950000,26187150454973338972243284791771298500000,81862173379682686452347433123017669100000,34388645461671891997425788256633598950000,(-81862173379682686452347433123017669100000),12439109652790095092445456637775697600000,14743936234868004253930431769737536050000,21105980390032854322181494353971947350000,6592259175281612032841845187354117400000,6592409133099030131227707971606029350000,19223086307486063455660823454657000,57048415539640131298350000,443102517239823778790108003387580656122500,38137721229538530118891466156982693300000,214294374962081021195871077943281780340000,390825491478042358256316861360896696340000,60653879265807237299577771959622507,(-26369636532396120524910831886424117400000),4396302223553102551141037978533824450000,200609992009219774267948175337632956800000,20465543344920671613086858280754417275000,11817219395437781226883035184500,23867390858151827908269921525000]⟩,⟨[fy6,fy63,fy259,fy7,fy153,fy8,fy11,fy12,fy14,fy154,fy67,fy260,fy182,fy20,fy136,fy157,fy127,fy158,fy159,fy261,fy262,fy263,fy185,fy186,fy161,fy264,fy181],[1487290128168040509449856943198000,32141669176799232382417322538645500000,100100136504244878201006145525251000000,135916934654891291637177645973211000000,60842406744855932672555866472133500000,(-135916934654891291637177645973211000000),34873805349838234493626066737170000000,126911579762120269927373739907549000000,66069173017264337254817873435415500000,60842406744855932672555866472133500000,186724073167111579624992381691410000000,157433456465690428618030132000000,47631254951966929324392736768000,26135364232807218493876728000,752878167757353657065731140730721920000,46840062012384517361441144585478900000,339927881436335848892789853889028580000,690587718003132959877371236114800580000,93972505191583123420503055943269,389998742905421678770972750000,(-389398381180585530071202787174486500000),687756337214488389703103717987388000000,56159818978380721743020076000000,85867654980227007299309048117486000000,33979233663722822909294411493302750000,32846917426153611352659766450,38090217836120601316755687175]⟩,⟨[fy199,fy6,fy62,fy64,fy200,fy26,fy201,fy28,fy29,fy30,fy12,fy134,fy202,fy274,fy95,fy22,fy70,fy136,fy126,fy203,fy204,fy44,fy117,fy275,fy276,fy72,fy2],[13300723552149290598117607284875,1842924942261804974719387107783009414000,2975463240405336791125820383490573399000,12760225643914533462869603410971114500000,13219048087416864865942517974160437250000,23545497102746937463021981042475255500000,13219048087416864865942517974160437250000,(-23545497102746937463021981042475255500000),749524258623842257609796886142088375000,74276659814456174605670812626837953580000,9392298474200794402680846563970518000000,11772748551373468731510990521237627750000,1979667959486827253660447731873762250000,9562898233585086543278864489782000,2300686634538656681755321976883000,2080396755204026365856261068109855250000,37758628661683313419124000000,137273624724535080208647424967296493790000,13838831719728944535698871005117976100000,57290789024580251973902879712562372000000,18324690816850913674239004675352719,(-8339477249559102050829953107267121000000),73256133396183428227630228250000,65078803345592409161527839711928856500000,129185980466796703559724161246462484000000,5886374275686734365755495260618813875000,2084869312389775512707488276816780250000]⟩,⟨[fy199,fy6,fy62,fy63,fy64,fy200,fy26,fy201,fy28,fy66,fy12,fy4,fy134,fy22,fy2,fy70,fy69,fy136,fy126,fy127,fy203,fy204,fy44,fy117,fy226,fy283,fy72],[4509922730157986469631722339250,631778994149355838143855700710749711125,984811072089867120446115814044121273625,2193671800054627306626449496801805000000,4324633656039869480378365253274457000000,3972247376317172760258863186901293000000,8994479958130813927988661219845994000000,3972247376317172760258863186901293000000,(-8994479958130813927988661219845994000000),2860779935130896710803821827131625,3169190753013340078686438817472788000000,5783953270570905841508898422266700000000,6690911779120034270620780106724802000000,705038973122440024941377224004746500000,706531235779878446384159751697046500000,12597994763326322878234000000,1145955195114283160347143711997375,46566964520162826494600152840740163140000,4723370349149755013892311351127992600000,25128033932509142116529780190381182280000,44599731838219832120521983091874134280000,6209590982565145668594407554039754,(-2826124943119513785536639006788186000000),24838499924214084935230964500000,22065863662720249549196526525516329000000,43802284085624791372883996398368744000000,2248619989532703481997165304961498500000]⟩]
+private theorem fyk11:FQQ.allOkQ 28 6277101735386680763835789423207666416102355444464034512896 fyc11=true:=by decide +kernel
+@[reducible] private noncomputable def fyc12:List FQQ.CQ:=[⟨[fy163,fy6,fy143,fy164,fy7,fy8,fy30,fy11,fy165,fy166,fy167,fy168,fy169,fy170,fy171,fy23,fy172,fy173,fy136,fy174,fy175,fy176,fy177,fy178,fy179,fy180],[33011641800295324367500892670058864788750,50882244502007728864914332198013494728463164288500,30502308407289071298186980365658754092427133903750,241744612267012392643333297877617171390483480000,55273980828477740754425477526221462229359583490000,(-84037477822587836239209540067196618302862288660000),342897123122610736698476840463058882725559920000,84862570010609019633309394927010800551739501920000,53276583375315951576519549498017083895291373260000,12723200347153288885399172777965551448122856745000,3595437124263761935598007817621894509187838146250,2096006493545509871310033241038223213595207360000,377356710479697050877489037437606650013000,98206243209241825925553924937307986347934500,7074979426359201029945717791063083994099800480000,2359165988842703045655613384608678924610396920000,293017327248562714635322174835824490972020181676000,131614534343390476909927626393153320486750283900000,448354419475286389158077082620897886369874517790000,344677680064561787208738623690300227220016689790000,65969946210739930147338088514552033445617319,345405704207031138836901686364769500000,1193584097175059653209622853122734022860000,21060455441224377449554872119897670257063954850000,25929889918840602556085012151686337239026680450000,18182450164308942331167226793334836595000]⟩,⟨[fy188,fy4,fy5,fy143,fy7,fy27,fy8,fy9,fy11,fy165,fy166,fy189,fy190,fy172,fy135,fy136,fy174,fy175,fy183,fy191,fy192,fy179,fy170,fy193,fy194,fy195],[564151136284713358950092495687625,111043750159302296743629111534779920500,77491214590230066630076169829748419000,318011183113096737356961216199179523700000,716910699194870553238242365291547710600000,228510947435969740034349772993138976200000,(-1054538563028869913713219072693520098200000),2417422726751252541824389476427400025000,161708425486271236201790936291084068800000,787142490224354547794022626089830964500000,129936604354959795468706544871535457700000,249900121997318824923590704910541000,741629402015321706878550000,5760332724117709124271404044038548529592500,495790375984000891545589060040775012900000,2785826874507053275546324013262663144420000,5080731389214550657332119197691657052420000,788500430455494084894511035475092591,(-2779319970610325688009093848914133337250000),5215859792239714130966652558778456876800000,685594954229287651415551899484828209600000,259873208709919590937413089743070915400000,153623852140691155949479457398500,42203482979249920059372088425246548450000,228518745242475481150414637774238397600000,310276081155973762807508979825000]⟩,⟨[fy188,fy4,fy5,fy143,fy7,fy27,fy8,fy9,fy11,fy165,fy166,fy189,fy190,fy172,fy135,fy136,fy174,fy175,fy196,fy198,fy192,fy179,fy170,fy193,fy194,fy195],[564151136284713358950092495687625,111043750159302296743629111534779920500,77491214590230066630076169829748419000,318011183113096737356961216199179523700000,716910699194870553238242365291547710600000,228510947435969740034349772993138976200000,(-1054538563028869913713219072693520098200000),2417422726751252541824389476427400025000,161708425486271236201790936291084068800000,787142490224354547794022626089830964500000,129936604354959795468706544871535457700000,249900121997318824923590704910541000,741629402015321706878550000,5760332724117709124271404044038548529592500,495790375984000891545589060040775012900000,2785826874507053275546324013262663144420000,5080731389214550657332119197691657052420000,788500430455494084894511035475092591,(-2779319970610325688009093848914133337250000),5215859792239714130966652558778456876800000,685594954229287651415551899484828209600000,259873208709919590937413089743070915400000,153623852140691155949479457398500,42203482979249920059372088425246548450000,228518745242475481150414637774238397600000,310276081155973762807508979825000]⟩,⟨[fy188,fy4,fy5,fy143,fy27,fy8,fy9,fy11,fy165,fy166,fy171,fy189,fy190,fy172,fy135,fy136,fy174,fy175,fy229,fy227,fy179,fy230,fy231,fy170,fy194,fy195],[43396241252670258380776345822125,8541826935330945903356085502675378500,5960862660786928202313551525365263000,27708820468642050570487177278802005550000,91513724490865726697556689457333776200000,(-48418047770104803743581152200931947164000),5312770395909495459182100070158333061000,12439109652790095092445456637775697600000,19534903912598233874898410354214117412000,711201020257891219563387287237169338000,6592259175281612032841845187354117400000,19223086307486063455660823454657000,57048415539640131298350000,443102517239823778790108003387580656122500,38137721229538530118891466156982693300000,214294374962081021195871077943281780340000,390825491478042358256316861360896696340000,60653879265807237299577771959622507,666466681022332932338872792473350000,100304996004609887133974087668816478400000,19534903912598233874898410354214117412000,18112501872082451435771635779739778736000,24209023885052401871790576100465973582000,11817219395437781226883035184500,5385320992712059216455553033489025508000,23867390858151827908269921525000]⟩,⟨[fy188,fy5,fy6,fy143,fy7,fy8,fy288,fy11,fy67,fy165,fy224,fy167,fy190,fy189,fy172,fy135,fy136,fy174,fy175,fy287,fy289,fy290,fy185,fy192,fy228],[4509922730157986469631722339250,631778994149355838143855700710749711125,984811072089867120446115814044121273625,3828102734000222885346007354911795375000,5022232581813641167729798032944701000000,(-8994479958130813927988661219845994000000),2860779935130896710803821827131625,3169190753013340078686438817472788000000,20101915311473092355408955383123542500000,4497239979065406963994330609922997000000,2193671800054627306626449496801805000000,496530922039646595032357898362661625000,12597994763326322878234000000,1145955195114283160347143711997375,46566964520162826494600152840740163140000,4723370349149755013892311351127992600000,25128033932509142116529780190381182280000,44599731838219832120521983091874134280000,6209590982565145668594407554039754,24838499924214084935230964500000,(-24889004080524886491847600476919915000000),43802284085624791372883996398368744000000,5969050629753685771130110769200000000,5640311784979520199531017792037972000000,1255558145453410291932449508236175250000]⟩,⟨[fy188,fy5,fy6,fy143,fy7,fy27,fy8,fy9,fy288,fy11,fy67,fy165,fy167,fy171,fy190,fy189,fy172,fy135,fy136,fy174,fy175,fy287,fy299,fy301,fy231],[13529768190473959408895167017750,1895336982448067514431567102132249133375,2954433216269601361338347442132363820875,8499395144474785292485673530498218500000,(-5657121563518027722206697072285792000000),30030459798378079895259777350697792000000,(-13167560335086474300368589545458052000000),2039689493946984940347674260448534500000,8582339805392690132411465481394875,9507572259040020236059316452418364000000,7302258727708394251230032518600744000000,3755219385784223289080946236586130000000,1645945041885809287546073693182256500000,2115116919367320074824131672014239500000,37793984289978968634702000000,3437865585342849481041431135992125,139700893560488479483800458522220489420000,14170111047449265041676934053383977800000,75384101797527426349589340571143546840000,133799195514659496361565949275622402840000,18628772947695437005783222662119262,74515499772642254805692893500000,(-67608217621081005464791189550588370000000),32851713064218593529662997298776558000000,2828560781759013861103348536142896000000]⟩,⟨[fy188,fy5,fy6,fy143,fy7,fy8,fy288,fy11,fy67,fy165,fy224,fy167,fy190,fy189,fy172,fy135,fy136,fy174,fy175,fy287,fy289,fy191,fy185,fy192,fy228],[4509922730157986469631722339250,631778994149355838143855700710749711125,984811072089867120446115814044121273625,3828102734000222885346007354911795375000,5022232581813641167729798032944701000000,(-8994479958130813927988661219845994000000),2860779935130896710803821827131625,3169190753013340078686438817472788000000,20101915311473092355408955383123542500000,4497239979065406963994330609922997000000,2193671800054627306626449496801805000000,496530922039646595032357898362661625000,12597994763326322878234000000,1145955195114283160347143711997375,46566964520162826494600152840740163140000,4723370349149755013892311351127992600000,25128033932509142116529780190381182280000,44599731838219832120521983091874134280000,6209590982565145668594407554039754,24838499924214084935230964500000,(-24889004080524886491847600476919915000000),43802284085624791372883996398368744000000,5969050629753685771130110769200000000,5640311784979520199531017792037972000000,1255558145453410291932449508236175250000]⟩,⟨[fy305,fy7,fy8,fy144,fy251,fy10,fy30,fy11,fy12,fy14,fy15,fy224,fy16,fy17,fy306,fy307,fy18,fy23,fy171,fy308,fy172,fy135,fy173,fy136,fy175],[268244915006098818123875,481476857553008201903399180800000,(-597955128502852320923831718400000),435182612168415133081600000,17209927723226313846111632320000,5286481637799377625284849805420000,4472252800499727513211120717320000,2860054653826614948194776668880000,150294159053960773249101771200000,150294159053960773249101771200000,558234333703045961486823110400000,28162398622506223284563200000,671028362393739822648321600000,37036681350231400146415321600000,2765083341347449206980934330184000,2483385335650312541548438637200000,5347135275171696384000000,12775902356197960572408211200000,37915908660799036407511731200000,22279730313215401600000,2117826662162774413070375614804000,6015768209256730325238066443544000,7051161498280390779905955680244000,1533915983738756229137613684000000,127826331978229685761467807]⟩]
+private theorem fyk12:FQQ.allOkQ 26 6277101735386680763835789423207666416102355444464034512896 fyc12=true:=by decide +kernel
+@[reducible] private noncomputable def fyc13:List FQQ.CQ:=[⟨[fy241,fy5,fy6,fy31,fy7,fy223,fy8,fy30,fy12,fy14,fy242,fy67,fy165,fy243,fy244,fy135,fy148,fy126,fy149,fy225,fy196,fy191,fy185,fy192,fy228,fy245],[77806965580875,24831578996270425492000,840314339200351505000,25769969897141228530000,133294532726374083980000,63986073905098951090000,(-133294532726374083980000),34474461414242992120000,127972147810197902180000,63986073905098951090000,63986073905098951090000,499366277440020511280000,92417236260328270520000,15237042684774518240000,25431081868116150000,873445210218491887858000,173633968216964349900000,185460437322895404900000,673673293907420256900000,94440358843409179,(-367128101575584457850000),1682213480108221680000000,511775783694843000000,86070248394651562720000,33323633181593520995000,131422763855000]⟩,⟨[fy269,fy6,fy62,fy64,fy26,fy28,fy67,fy12,fy4,fy134,fy202,fy270,fy69,fy95,fy22,fy135,fy271,fy126,fy137,fy138,fy44,fy117,fy272,fy273,fy72,fy2],[11527697060779775125,10283032270956127559075180,13108048254547064555745010,9146363306839909879452875000,11745012463580857568865000000,(-21263484912570678989026000000),17208175931164847605116000000,5457466391300486724406000000,33555615072839008965919000000,10631742456285339494513000000,5028393991823396173153000000,1189809056123727677520125000,7444746817781784239580,12693027296585198430,1679192507160635604834500000,134989235317889132260342435000,17534369439536250067444100000,40443495161210822040016020000,124910528424213126730284020000,12980847790304017409561,(-6716778814548923927954000000),61013238760476500000,(-54202540925212321865113000000),107595838127290074594408000000,2936253115895214392216250000,1679194703637230981988500000]⟩,⟨[fy269,fy6,fy62,fy64,fy26,fy28,fy29,fy67,fy12,fy134,fy219,fy270,fy106,fy69,fy95,fy22,fy135,fy271,fy126,fy137,fy138,fy44,fy117,fy272,fy273,fy83,fy2],[449580185370411229875,401038258567288974803932020,511213881927335517674055390,274225433949222899551530500000,399422728581481346428208000000,(-731976713169577082637492000000),24324799605169849483630500000,671118861315429056599524000000,212841189260718982251834000000,416146924634881895169930000000,25079284025046676925592000000,41569248073511967026160500000,174632080265693996288512000000,290345125893489585343620,495028064566822738770,65488507779264788588545500000,5264580177397676158153354965000,683840408141913752630319900000,1577296311287222059560624780000,4871510608544311942481076780000,506253063821856678972879,(-87322293501714036901694000000),2379516311658583500000,(-2113899096083280552739407000000),4196237686964312909181912000000,50158568050093353851184000000,21830573375428509225423500000]⟩,⟨[fy133,fy5,fy62,fy64,fy82,fy26,fy28,fy12,fy134,fy219,fy234,fy302,fy270,fy95,fy22,fy135,fy271,fy126,fy137,fy138,fy47,fy116,fy226,fy83,fy85,fy120,fy2],[2917486185119166000,10136638236115933271191680000,16739543795286571259368008000,2375983358852988848920000000,784498074820246513987200000,1434428075941434063072000000,(-5018562010898977060960000000),3672329224674909488016000000,4624172966048349987504000000,613179847807897911500800000,1805281769078082216072000,2247867053029464336000000,277900770705336026248000000,4454951320061616000000,510373588429778155236000000,30458519783994298801427760000,4936658963034900496533600000,25596445367196956130285360000,26352427211023004168013360000,5003702521171447616856,(-744064625511594943474187500),63459531109150582434187500,16458056988844205373470906250,2795355845256288850976000000,680463884657427393952000000,1604583257772000000,186016156377898735868546875]⟩]
+private theorem fyk13:FQQ.allOkQ 27 340282366920938463463374607431768211456 fyc13=true:=by decide +kernel
+@[reducible] private noncomputable def fyc14:List FQQ.CQ:=[⟨[fy246,fy5,fy6,fy143,fy247,fy7,fy27,fy8,fy10,fy30,fy67,fy248,fy249,fy250,fy243,fy244,fy251,fy252,fy253,fy254,fy196,fy255,fy256,fy257,fy258],[77806965580875,24831578996270425492000,840314339200351505000,43289088730755860098750,12884984948570614265000,83821288462653101010000,28513883499061093240000,(-133294532726374083980000),185460437322895404900000,34474461414242992120000,155311656206076161155000,92417236260328270520000,6184155532965122871250,29025659282755936240000,15237042684774518240000,25431081868116150000,873445210218491887858000,173633968216964349900000,488212856584524852000000,94440358843409179,(-352615271934206489730000),1682213480108221680000000,86070248394651562720000,25769969897141228530000,131422763855000]⟩]
+private theorem fyk14:FQQ.allOkQ 25 340282366920938463463374607431768211456 fyc14=true:=by decide +kernel
+@[reducible] private noncomputable def fyc15:List FQQ.CQ:=[⟨[fy277,fy6,fy62,fy64,fy200,fy26,fy201,fy28,fy29,fy67,fy12,fy4,fy134,fy69,fy95,fy22,fy136,fy278,fy127,fy203,fy204,fy44,fy117,fy279,fy280,fy72,fy2],[34583091182339325375,30849096812868382677225540,39324144763641193667235030,31008517088890912670919000000,33583811338792860433636000000,53733666754065244620772000000,33583811338792860433636000000,(-53733666754065244620772000000),2514196995911698086576500000,51624527793494542815348000000,16372399173901460173218000000,28654382729018567695180000000,26866833377032622310386000000,22334240453345352718740,38079081889755595290,5037577521481906814503500000,404967705953667396781027305000,52603108318608750202332300000,121330485483632466120048060000,374731585272639380190852060000,38942543370912052228683,(-20150336443646771783862000000),183039716281429500000,162607622775636965595339000000,322787514381870223783224000000,13433416688516311155193000000,5037584110911692945965500000]⟩,⟨[fy281,fy6,fy62,fy26,fy28,fy29,fy67,fy12,fy31,fy33,fy4,fy34,fy214,fy139,fy209,fy39,fy41,fy136,fy278,fy127,fy203,fy211,fy44,fy113,fy279,fy282,fy2],[311247820641053928375,277641871315815444095029860,353917302872770743005115270,188065317209208919079936000000,(-456736526899557356004100000000),22627772963205282779188500000,464620750141450885338132000000,147351592565113141558962000000,185043186342907506861342500000,185043186342907506861342500000,192061502501851788120866000000,134335604845174218462082000000,33583901211293554615520500000,13433236943514922791424000000,201008164080108174468660,342711737007800357610,45338197693337161330531500000,3644709353583006571029245745000,473427974867478751820990700000,1091974369352692195080432540000,3372584267453754421717668540000,350482890338208470058147,(-60453895501186640931942000000),1647357446532865500000,1463468604980732690358051000000,2905087629436832014049016000000,15113473875296660232985500000]⟩]
+private theorem fyk15:FQQ.allOkQ 28 340282366920938463463374607431768211456 fyc15=true:=by decide +kernel
+@[reducible] private noncomputable def fyc16:List FQQ.CQ:=[⟨[fy124,fy5,fy62,fy26,fy101,fy28,fy29,fy12,fy31,fy33,fy125,fy4,fy34,fy234,fy302,fy39,fy41,fy126,fy303,fy235,fy128,fy129,fy47,fy112,fy226,fy91,fy304,fy2],[972495395039722000,3378879412038644423730560000,5579847931762190419789336000,1807734798750958602272000000,1127270914093531208320000000,(-1807734798750958602272000000),79690448663413003504000000,1224109741558303162672000000,2238720252165448631360000000,1111449338071917423040000000,1127270914093531208320000000,3985787734089951521920000000,903867399375479301136000000,601760589692694072024000,749289017676488112000000,1484983773353872000000,170124529476592718412000000,10152839927998099600475920000,1645552987678300165511200000,8532148455732318710095120000,8784142403674334722671120000,1667900840390482538952,(-701664131608816577126062500),21153177036383527478062500,5486018996281401791156968750,451933699687739650568000000,534861085924000000,175416032902204144281515625]⟩]
+private theorem fyk16:FQQ.allOkQ 29 340282366920938463463374607431768211456 fyc16=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
 
-section Batch68H16PassP367
-set_option linter.all false
-
-section EarlierProof
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 24000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem payP367:Rules53 .p 16 ⟨278412983,275743634,-282665429,100000200,118268338,-57475176,-71822490,5514864,17966444,50,0,17707885,-57733685,15812170,5450237,3166738,4405429⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Mode53.zero,Zero,Mode53.spec] at cost
-  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1,z0x2,z0x3,z0x4⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,h.cz,ut,ur,yn,erz,z0x0,z0x1,z0x2,z0x3]
-  ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,ut,ur,yn,erz,z0x0,z0x1,z0x2,z0x3,z0x4]
-  ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hr,h.bi,h.cz,ut,ur,yn,erz,hz.hw,z0x0,z0x1]
-  ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hr,h.bi,ut,ur,yn,erz,hz.hw,z0x0,z0x1,z0x2]
-  ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hr,h.bi,h.cz,ut,ur,yn,erz,hz.hw,z0x0,z0x1]
-  ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,ut,uk,yn,ez,kwz,z0x0,z0x1,z0x2]
-  ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.so,ut,uk,yn,ez,kwz,z0x0,z0x1,z0x2]
-  ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,ut,uk,yn,ez,kwz,z0x0,z0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[Mode53.far,Mode53.spec] at cost
-  rcases costs53 cost hp with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.hK,h.b0,h.so,h.cz,ut,uk,yn,cm,ie,gr,her,z0x1]
-  ·linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,ut,av,yn,ay,cm,ie,gr,her,z0x1,z0x2]
-  ·linarith only[h.q.hX,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,ut,av,yn,ay,cm,ie,gr,her,z0x0,z0x1,z0x2]
-  ·linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,ut,av,yn,ay,cm,ie,gr,her,hw,z0x0,z0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with g0x0|g0x0
-  ·specialize eqn g0x0
-   simp only[Mode53.spec,gSpec45,pSpec45] at eqn
-   rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
-   ·rcases nu with d0x0|d0x0
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,ut,av,yn,hg,hs,hL,hX,wax0,wax1,d0x0]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,ut,av,yn,ay,hg,ie,hs,hL,hX,wax0,wax1,d0x0]
-   ·rcases nu with d0x0|d0x0
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,ut,av,yn,hg,hs,wax0,wax1,wax2,wax3,d0x0]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,ut,av,yn,ay,hg,ie,hs,wax0,wax1,wax2,wax3,d0x0]
-   ·rcases nu with d0x0|d0x0
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,ut,av,yn,hg,hs,wax0,wax1,wax2,wax3,d0x0]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,ut,av,yn,ay,hg,ie,hs,wax0,wax1,wax2,wax3,d0x0]
-   ·linarith only[h.q.hc,h.q.hi,h.q.hr,h.b0,h.so,h.cz,re,ut,ur,yn,hs,rv,g0x0,wax0,wax1,wax2]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   rcases nu with d0x0|d0x0
-   ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,ut,av,yn,cm,hs,hX,lmu,xmu,g0x0,y,d0x0]
-   ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.cz,re,ut,ue,yn,cm,hs,rv,lmu,xmu,g0x0,y,d0x0]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·specialize one g0x0
-   simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,ut,av,yn,hg,la,high.eq,wax0,wax1,wax2]
-   ·rcases splitGap53 h.q.hp (by decide) (6) with d0x0|d0x0
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,wax0,d0x0]
-    ·rcases step53 k (8) with d1x0|d1x0
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.b0,h.so,h.cz,ut,av,ay,ie,high.eq,g0x0,wax0,wax1,d0x0,d1x0]
-     ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.so,h.cz,ut,av,yn,high.eq,g0x0,wax0,wax1,d0x0,d1x0,d2x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,h.pay.pole.1,yn,hg,high.eq,wax0,wax1,d2x0,d2x1,d2x5]
-   ·rcases splitGap53 h.q.hp (by decide) (5) with d0x0|d0x0
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,wax0,d0x0]
-    ·rcases step53 r (12) with d1x0|d1x0
-     ·linarith only[h.q.hv.1,h.q.ha,h.b0,h.so,hg,ie,high.eq,wax0,d0x0,d1x0]
-     ·rcases h.uCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩
-      ·rcases step53 w (19) with d3x0|d3x0
-       ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
-        ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pole.1,yn,g0x0,wax0,wax1,wax2,wax3,d1x0,d2x0,d3x0,d4x0]
-        ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,h.pay.pole.1,yn,hg,high.eq,wax0,wax1,wax2,wax3,d2x0,d4x0,d4x1]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pole.1,yn,g0x0,wax0,wax1,wax2,wax3,d1x0,d2x0,d3x0]
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,um,ay,hg,high.eq,wax0,wax1,wax2,wax3,d2x1,d2x2]
-   ·rcases step53 r (10) with d0x0|d0x0
-    ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,wax0,d0x0]
-    ·rcases h.uCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩
-     ·rcases step53 w (21) with d2x0|d2x0
-      ·rcases splitGap53 h.q.hp (by decide) (5) with d3x0|d3x0
-       ·rcases step53 i (0) with d4x0|d4x0
-        ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.b0,hg,la,high.eq,wax0,d3x0,d4x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.cz,h.pay.pole.1,yn,g0x0,wax0,wax1,wax2,d0x0,d1x0,d2x0,d4x0]
-       ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pole.1,yn,g0x0,wax0,wax1,wax2,d1x0,d2x0,d3x0,d4x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.pay.pole.1,yn,ie,high.eq,g0x0,wax0,wax1,wax2,d1x0,d3x0,d4x0,d4x1]
-      ·rcases step53 k (9) with d3x0|d3x0
-       ·linarith only[h.q.hv.1,h.q.hv.2,h.b0,h.so,d2x0,d3x0]
-       ·rcases splitGap53 h.q.hp (by decide) (5) with d4x0|d4x0
-        ·linarith only[h.q.he.2,wax0,d2x0,d3x0,d4x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pole.1,ay,high.eq,g0x0,wax0,wax1,wax2,d1x0,d2x0,d4x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,um,ay,hg,high.eq,wax0,wax1,wax2,d1x1,d1x2]
-   ·rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
-    ·linarith only[h.q.hc,h.q.hX,h.q.hi,h.q.ha,h.bi,h.cz,ut,av,yn,lm,high.eq,high.w2,g0x0,wax0,wax1,wax2,d0x0]
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pole.1,yn,high.eq,high.w2,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x5]
-   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
-    ·simp only at y7
-     rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
-     ·rcases h.mains60 high with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩
-      ·rcases splitGap53 h.modT (by decide) (0) with d2x0|d2x0
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,av,ay,lm,high.eq,g0x0,wax0,wax1,d0x0,d1x0,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.ha,h.bi,h.cz,av,yn,lm,high.eq,high.w2,g0x0,wax0,wax1,d0x0,d2x0]
-      ·rcases splitGap53 h.q.hp (by decide) (5) with d2x0|d2x0
-       ·rcases step53 k (17) with d3x0|d3x0
-        ·rcases step53 r (10) with d4x0|d4x0
-         ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,hg,lm,high.eq,d1x1,d4x0]
-         ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.bi,h.cz,ut,yn,high.eq,g0x0,wax0,wax1,d0x0,d1x0,d1x2,d2x0,d3x0,d4x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.ha,h.bi,h.cz,ut,yn,high.eq,g0x0,wax1,eq7,d0x0,d1x0,d3x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,ut,ay,high.eq,g0x0,wax0,wax1,d0x0,d1x0,d1x1,d2x0]
-      ·rcases step53 k (17) with d2x0|d2x0
-       ·linarith only[h.q.he.2,lm,high.eq,g0x0,wax0,d0x0,d1x1,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.ha,h.bi,h.cz,ut,yn,high.eq,g0x0,wax1,eq7,d0x0,d1x0,d2x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
-       ·linarith only[h.q.hv.1,ay,ie,lm,high.eq,d1x1,d2x0]
-       ·rcases step53 p (231) with d3x0|d3x0
-        ·rcases step53 w (22) with d4x0|d4x0
-         ·linarith only[h.q.he.1,h.q.hv.1,ya,hg,ie,high.eq,wax0,d1x3,d2x0,d3x0,d4x0]
-         ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,ut,ay,lm,high.eq,g0x0,wax0,wax1,d0x0,d1x0,d4x0]
-        ·rcases step53 r (11) with d4x0|d4x0
-         ·linarith only[h.q.hv.1,h.q.hv.2,ya,hg,ie,lm,d2x0,d4x0]
-         ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,ut,lm,high.eq,g0x0,wax0,wax1,d0x0,d1x0,d1x1,d2x0,d4x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
-       ·linarith only[h.q.hv.1,ay,ie,lm,high.eq,d1x1,d2x0]
-       ·rcases step53 p (231) with d3x0|d3x0
-        ·rcases step53 w (22) with d4x0|d4x0
-         ·linarith only[h.q.he.1,h.q.hv.1,ya,hg,ie,high.eq,wax0,d1x3,d2x0,d3x0,d4x0]
-         ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,ut,ay,lm,high.eq,g0x0,wax0,wax1,d0x0,d1x0,d4x0]
-        ·rcases step53 r (11) with d4x0|d4x0
-         ·linarith only[h.q.hv.1,h.q.hv.2,ya,hg,ie,lm,d2x0,d4x0]
-         ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,ut,lm,high.eq,g0x0,wax0,wax1,d0x0,d1x0,d1x1,d2x0,d4x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pole.1,yn,high.eq,high.w2,g0x0,wax0,wax1,d0x0,d0x1,d0x5]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,ut,uv,ay,lm,high.eq,high.w2,high.w5,g0x0,wax1,ge8]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
-   ·rcases hb2 g0x0 with d1x0|⟨d1x0,d1x1⟩|d1x0
-    ·linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,ut,av,yn,la,high.eq,g0x0,g0x1,y,d1x0]
-    ·linarith only[h.q.hX,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,ut,av,yn,la,high.eq,g0x0,g0x1,y,d1x0,d1x1]
-    ·linarith only[h.q.hL,h.q.hX,h.q.hi,h.q.ha,h.bi,h.cz,ut,av,yn,lm,high.eq,high.w2,g0x0,g0x1,y,d0x0,d1x0]
-   ·linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,h.pay.pole.1,yn,high.eq,high.w2,g0x0,g0x1,y,d0x0,d0x1,d0x5]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
-   ·rcases hb3 g0x0 with d1x0|⟨d1x0,d1x1,d1x2⟩|d1x0
-    ·linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,ut,av,yn,la,high.eq,g0x0,g0x1,y,d1x0]
-    ·linarith only[h.q.hi,h.b0,h.so,h.cz,ut,av,yn,lm,la,high.w2,g0x0,g0x1,y,d0x0,d1x0,d1x1,d1x2]
-    ·linarith only[h.q.hL,h.q.hX,h.q.hi,h.q.ha,h.bi,h.cz,ut,av,yn,lm,high.eq,high.w2,g0x0,g0x1,y,d0x0,d1x0]
-   ·rcases hb3 g0x0 with d1x0|⟨d1x0,d1x1,d1x2⟩|d1x0
-    ·linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,h.pay.pole.1,yn,high.eq,g0x0,g0x1,y,d0x0,d0x1,d0x5,d1x0]
-    ·linarith only[h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pole.1,yn,high.eq,high.w2,g0x0,g0x1,y,d0x0,d0x1,d0x5,d1x0,d1x1,d1x2]
-    ·linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pole.1,yn,high.eq,high.w2,g0x0,g0x1,y,d0x0,d0x1,d0x5,d1x0]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.so,h.cz,ut,av,yn,cm,lm,la,high.eq,high.w2,g0x1,y]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end EarlierProof
-
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
-set_option maxHeartbeats 4400000
-set_option maxRecDepth 7000
-set_option linter.unusedVariables false
-
-theorem passP367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
- (gate:StableGuard63 x z) (fit:Fits60 x z) (b:Base53 x z ee db dt du ix sl back) (bound:du≤db) (ri:wall1RowI x) (le:lossE x)
- (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
- (fee:Fee53 .p ((x 18-x 19)/2) (x 15-2*x 19) (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) sr)
- (prices:∀ d:Line53,Eligible53 .p 16 d → 0≤d.total 16 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr)
-  (cap:joint≤x 15-2*x 19):Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
- unfold wall1RowI qDegree uDegree yDegree at ri
- unfold lossE at le
- have mn:=band.mn
- norm_num at mn
- simp only[Fee53] at fee
- have row:=prices ⟨278412983,275743634,-282665429,100000200,118268338,-57475176,-71822490,5514864,17966444,50,0,17707885,-57733685,15812170,5450237,3166738,4405429⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact payP367⟩
- norm_num[Line53.total,Line53.offset] at row
- rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with sig|sig
- ·rw[max_eq_left sig] at fee
-  constructor
-  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.p10,b.dn,b.un,b.ht,b.r0,b.r4,b.r6,gate.cross15,mn,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n1,b.n3,b.p10,b.cor,b.dn,b.tn,b.un,b.ixn,b.r6,gate.short41b,gate.cross13,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro h0 h1 h2 h3
-   linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p10,b.bn,b.dn,b.tn,b.un,b.ixn,b.r6,gate.cross3,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro j l g h0 h1 h2 h3 h4 h5 h6 h7
-   refine ⟨?_,?_⟩
-   ·have aff68_0:=prices ⟨20000009500,20000003000,-6727095494,4423509955,9241774152,-5279556026,-3138024102,1319889007,977784751,5000,401241595,6000,-5258374730,2362799398,595444844,0,479433559⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact cashP16x68pd6d64bc8dd⟩
-    norm_num[Line53.total,Line53.offset] at aff68_0
-    exfalso
-    linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p14,b.p15,b.p16,b.dn,b.un,b.ht,b.r0,b.r3,b.r6,gate.cross15,band.cap,band.cc,band.xx,fit.volume,fee,row,h1,h2,h4,h5,h7,aff68_0]
-   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.p8,b.p10,b.bn,b.dn,b.tn,b.un,b.r0,b.r6,gate.cross3,fit.low,fit.range,fit.volume,h0,fee,row,band.cc,band.xx,cap]
- ·rw[max_eq_right sig] at fee
-  constructor
-  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.dn,b.un,b.ht,b.r0,b.r3,b.r4,b.r6,gate.cross15,mn,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n1,b.n3,b.p8,b.p10,b.dn,b.tn,b.un,gate.short41b,gate.cross13,mn,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro h0 h1 h2 h3
-   linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.p10,b.bn,b.dn,b.tn,b.un,gate.cross3,mn,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro j l g h0 h1 h2 h3 h4 h5 h6 h7
-   refine ⟨?_,?_⟩
-   ·have aff68_0:=prices ⟨20000009500,20000003000,-6727095494,4423509955,9241774152,-5279556026,-3138024102,1319889007,977784751,5000,401241595,6000,-5258374730,2362799398,595444844,0,479433559⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact cashP16x68pd6d64bc8dd⟩
-    norm_num[Line53.total,Line53.offset] at aff68_0
-    exfalso
-    linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.dn,b.un,b.ht,b.r0,b.r3,b.r6,gate.cross15,band.cap,band.cc,band.xx,fit.volume,fee,mn,row,h1,h2,h4,h5,h7,aff68_0]
-   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.p8,b.p10,b.bn,b.dn,b.tn,b.un,b.r0,b.r6,gate.cross3,mn,fit.low,fit.range,fit.volume,h0,fee,row,band.cc,band.xx,cap]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end Batch68H16PassP367
-
-section Batch68PriceProofF3263
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
-set_option maxHeartbeats 12000000
-set_option maxRecDepth 7200
-theorem activeF32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (fit65:Fits60 x z) (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<279222000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
- (w:Witness53 .f 32 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
-  have b:=mv.base53
-  unfold wall1RowI qDegree uDegree yDegree at ri
-  unfold lossE at le
-  obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
-  have mn:=band.mn
-  norm_num at mn
-  simp only[Fee53] at fee
-  have p2:=prices ⟨12044541781,7950727979,-23277198969,5035204393,6675265067,-7004502759,-2195712229,0,1790188599,3171521661,0,746595080,-4438470620,2120,363706269,0,99454923⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rF32y60p2⟩
-  norm_num[Line53.total,Line53.offset] at p2
-  have new0:=prices ⟨18540540,17517523,-16452444,4584629,9010005,-13594034,-1700649,0,2473057,50,247329,2894909,-6022633,0,384569,94624,140018⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pointF32_0_63⟩
-  norm_num[Line53.total,Line53.offset] at new0
-  have new1:=prices ⟨17662273,17810434,-16729549,4841073,8981588,-13822061,-1702505,0,2884682,21100895,251475,2104480,-6676885,0,467304,0,160257⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pointF32_1_63⟩
-  norm_num[Line53.total,Line53.offset] at new1
-  constructor
-  ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    linarith only[b.n0,b.n1,b.n3,b.p14,b.p15,b.p17,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.ixn,b.r4,fit65.volume,band.cap,band.cc,p2,fee]
-   ·rw[max_eq_right cut] at fee
-    linarith only[b.n0,b.n1,b.n3,b.p8,b.p11,b.p14,b.p15,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.r4,mn,band.cap,band.cc,p2,fee,cut]
-  ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.cor,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,p2,fee]
-   ·rw[max_eq_right cut] at fee
-    linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.op1,b.dn,b.tn,b.un,mn,band.cap,band.cc,p2,fee,cut]
-  ·intro db0 dt0 du0 ix0
-   rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    rcases band.layer32 rfl with layer|layer|layer
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.bn,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.range,mn,band.cap,band.cc,p2,new1,fee,layer]
-    ·linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,band.xx,p2,new0,fee,layer]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.bn,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.range,mn,band.cc,band.xx,p2,new0,new1,fee,layer]
-   ·rw[max_eq_right cut] at fee
-    rcases band.layer32 rfl with layer|layer|layer
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.bn,b.dn,b.tn,b.un,fit65.range,mn,band.cap,band.cc,p2,new1,fee,cut,layer]
-    ·linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,b.dn,b.tn,b.un,mn,band.cap,band.cc,band.xx,p2,new0,fee,cut,layer]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.bn,b.dn,b.tn,b.un,fit65.range,mn,band.cc,band.xx,p2,new0,new1,fee,cut,layer]
-  intro j l g jn jt jo ln lm gn gm failure
-  refine ⟨?_,?_⟩
-  ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    rcases band.layer32 rfl with layer|layer|layer
-    ·left;linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p15,b.p17,b.op1,b.sn,b.ht,b.ha,b.hb,u0,mn,band.cap,band.cc,p2,new1,jn,lm,gn,gm,failure,fee,layer]
-    ·left;linarith only[b.n0,b.n1,b.p15,b.p17,b.sn,b.ha,b.hb,b.ixn,b.r4,u0,fit65.variation,mn,band.cap,band.cc,band.xx,p2,new0,jn,ln,gn,gm,failure,fee,layer]
-    ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.p16,b.p17,b.op1,b.sn,b.ht,b.hb,b.r0,b.r4,b.r6,u0,mn,band.cc,band.xx,p2,new0,new1,jn,ln,gn,gm,failure,fee,layer]
-   ·rw[max_eq_right cut] at fee
-    rcases band.layer32 rfl with layer|layer|layer
-    ·left;linarith only[b.n0,b.n1,b.p8,b.p10,b.p11,b.p15,b.op1,b.sn,b.ht,b.ha,b.r4,u0,mn,band.cap,band.cc,p2,new1,jn,lm,gn,gm,failure,fee,cut,layer]
-    ·left;linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p15,b.sn,b.hb,b.r4,u0,fit65.variation,mn,band.cap,band.cc,band.xx,p2,new0,jn,ln,gn,gm,failure,fee,cut,layer]
-    ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.op1,b.sn,b.ht,b.hb,b.ixn,b.r4,u0,mn,band.cc,band.xx,p2,new0,new1,jn,ln,gn,gm,failure,fee,cut,layer]
-  ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    linarith only[b.p14,b.p15,b.p16,b.bn,b.dn,b.tn,b.un,b.sn,b.ha,b.hb,b.r0,b.r4,b.r6,fit65.low,fit65.range,band.cap,band.cc,band.xx,p2,new0,jn,ln,lm,gn,failure,fee]
-   ·rw[max_eq_right cut] at fee
-    linarith only[b.n3,b.p15,b.bn,b.dn,b.un,b.sn,b.ha,b.hb,b.r4,fit65.low,fit65.range,mn,band.cap,band.cc,p2,new1,jt,ln,lm,gn,failure,fee,cut]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end Batch68PriceProofF3263
-
-section Batch68PriceProofE3263
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
-set_option maxHeartbeats 12000000
-set_option maxRecDepth 7200
-theorem activeE32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<279222000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowIII x) (le:lossEven72 x)
- (w:Witness53 .even 32 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
-  have b:=mv.base53
-  simp only[wall1RowIII,lossEven72,qDegree,uDegree,yDegree] at ri le
-  obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
-  have coin185:=prices ⟨500000450,391308685,-499999900,193693297,154320520,-348013218,-195069341,20374585,36911204,50,0,5000000000,3476224,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,planE32spread2x66⟩⟩
-  have coin237:=prices ⟨2369294217,1913947999,-1795588002,760041308,723810389,-1200958026,-865252984,3623412,223239870,0,26172840,79303899,25022079,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE32y60p1⟩⟩
-  have coin240:=prices ⟨56024,38811,-55071,21518,24385,-31137,-27847,185,9791,64197,1000,6226,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE32y62⟩⟩
-  norm_num[Line53.total,Line53.offset] at coin185 coin237 coin240
-  have mn:=band.mn
-  norm_num at mn
-  simp only[Fee53] at fee
-  have p1:=prices ⟨2369294217,1913947999,-1795588002,760041308,723810389,-1200958026,-865252984,3623412,223239870,0,26172840,79303899,25022079,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE32y60p1⟩⟩
-  norm_num[Line53.total,Line53.offset] at p1
-  have p2:=prices ⟨28788011155,18930558093,-31951037070,10621744958,8308796775,-7895739655,-10827504612,1268911596,2724471732,3897898953,0,960,2120,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE32y60p2⟩⟩
-  norm_num[Line53.total,Line53.offset] at p2
-  have p3:=prices ⟨13440243269,9279136093,-23096053620,6222109502,5325922668,-2766965455,-6699838619,485304092,1851649309,5992779035,36803891,960,2120,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE32y60p3⟩⟩
-  norm_num[Line53.total,Line53.offset] at p3
-  have p4:=prices ⟨56024,38811,-55071,21518,24385,-31137,-27847,185,9791,64197,1000,6226,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE32y62⟩⟩
-  norm_num[Line53.total,Line53.offset] at p4
-
-
-  constructor
-  ·linarith only[b.n0,b.n1,b.n3,b.p11,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,band.cap,band.cc,mn,p2,gate.crossFour68]
-  ·linarith only[b.hz,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,b.r7,ri,mn,band.cap,band.cc,p2]
-  ·intro db0 dt0 du0 ix0
-   have locpi1:=prices ⟨1832886221,1700111931,-1597977550,650039748,669843171,-1088393516,-794344290,4380964,268812681,1788309899,23367056,152677581,8000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,cLocalE32At32x65_1⟩⟩
-   norm_num[Line53.total,Line53.offset] at locpi1
-   rcases band.layer32 rfl with layer|layer|layer
-   ·linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,mn,p3,p4,locpi1,layer,mv.core.plain53.r3]
-   ·linarith only[b.hz,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,b.r7,fit65.volume,mn,band.cap,band.cc,p1,p2,layer]
-   ·linarith only[b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,band.cc,gate.short41b,gate.cross15,mv.core.plain53.r2,mn,dt0,layer,locpi1,coin237,coin240,coin185]
-  intro j l g jn jt jo ln lm gn gm failure
-  refine ⟨?_,?_⟩
-  ·have locpi1:=prices ⟨1832886221,1700111931,-1597977550,650039748,669843171,-1088393516,-794344290,4380964,268812681,1788309899,23367056,152677581,8000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,cLocalE32At32x65_1⟩⟩
-   norm_num[Line53.total,Line53.offset] at locpi1
-   rcases band.layer32 rfl with layer|layer|layer
-   ·rcases band.band66 rfl with small|high|⟨mid,mix32⟩
-    ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·right;left;linarith only[b.n0,b.n3,b.p8,b.p9,b.p13,b.p15,b.p16,b.sn,b.hb,b.ixn,b.r0,band.cap,band.cc,fit65.den,u0,mn,p3,p4,jn,ln,gn,gm,failure,small,roof,gate.crossFour68]
-     ·unfold terminalSmall.Predicate33 at a0
-      unfold terminalSmall.Predicate35 at a1
-      right;left;linarith only[b.n3,b.p9,b.p13,b.p16,b.p17,b.dn,b.r0,b.r1,band.cap,band.cc,fit65.den,u0,mn,p3,p4,jn,ln,lm,gm,failure,small,a0,a2,gate.crossFour68,mv.core.plain53.r0]
-    ·left;linarith only[layer,high]
-    ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·right;right;linarith only[b.n0,b.p9,b.p10,b.p13,b.p15,b.p16,b.p17,b.un,b.ixn,b.r0,band.cc,crs3,mn,p3,p4,jn,lm,gn,gm,failure,locpi1,mid,mix32,roof,gate.crossFour68]
-     ·unfold terminalSmall.Predicate33 at a0
-      unfold terminalSmall.Predicate35 at a1
-      right;right;linarith only[b.n0,b.p9,b.p16,b.p17,b.un,b.r0,b.r1,band.cc,crs3,mn,p3,p4,jn,lm,gn,gm,failure,locpi1,mid,mix32,a0,a2,gate.crossFour68,mv.core.plain53.r0,mv.core.plain53.r2]
-   ·left;linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.r6,b.r7,fit65.volume,mn,band.cap,band.cc,p1,p2,jn,ln,gm,failure,layer]
-   ·left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.un,b.ht,b.r0,b.r6,band.cc,gate.cross15,mv.core.plain53.r2,mv.core.plain53.r3,mn,jn,ln,gn,gm,failure,layer,locpi1,coin237,p2]
-  ·linarith only[b.p13,b.p16,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r6,b.r7,fit65.low,fit65.gap,fit65.range,fit65.spread,mn,band.cap,band.cc,p1,p3,p4,jn,ln,lm,gn,failure]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end Batch68PriceProofE3263
-
-section Batch68PriceProofP6463
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
-set_option maxHeartbeats 12000000
-set_option maxRecDepth 7200
-theorem activeP64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<279222000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
- (w:Witness53 .p P db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
-  have b:=mv.base53
-  unfold wall1RowI qDegree uDegree yDegree at ri
-  unfold lossE at le
-  obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
-  have coin261:=prices ⟨53356821,53356821,-47759234,11789958,27552381,-39342337,-11103921,0,2537098,0,1000000,6421537,-11769639,0,325166,809914,1402059⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rP64a62p2 (by omega)⟩
-  have coin262:=prices ⟨10895346435,9051134202,-9721303252,3979864386,4114112771,-4730348332,-2603886901,0,383192151,2694401046,0,2960,-1994534161,500994875,82253805,159902462,197635614⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rP64y60p1 (by omega)⟩
-  norm_num[Line53.total,Line53.offset] at coin261 coin262
-  have pp:64≤(P:ℚ):=by exact_mod_cast hp
-  have mn:4*((x 18-x 19)/2)+2*64≤x 15-2*x 19:=by linarith only[pp,band.mn]
-  simp only[Fee53] at fee
-  have p1:=prices ⟨10895346435,9051134202,-9721303252,3979864386,4114112771,-4730348332,-2603886901,0,383192151,2694401046,0,2960,-1994534161,500994875,82253805,159902462,197635614⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rP64y60p1 hp⟩
-  norm_num[Line53.total,Line53.offset] at p1
-  have p2:=prices ⟨12859256939,9245665531,-23103251726,5220367568,6331263655,-5125566770,-3579860993,809851801,479509526,1880347632,40492591,960,-2962475517,128888015,110939794,194790788,322391017⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rP64y60p2 hp⟩
-  norm_num[Line53.total,Line53.offset] at p2
-  have q2:=prices ⟨53356821,53356821,-47759234,11789958,27552381,-39342337,-11103921,0,2537098,0,1000000,6421537,-11769639,0,325166,809914,1402059⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rP64a62p2 hp⟩
-  norm_num[Line53.total,Line53.offset] at q2
-  have new0:=prices ⟨1821348635,1762610333,-1655559226,438615244,929273566,-520108643,-388549361,0,96334953,50,24886608,165561189,-416849892,75574461,12359761,24562174,48954062⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pointP64_0_63 hp⟩
-  norm_num[Line53.total,Line53.offset] at new0
-
-
-  constructor
-  ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    linarith only[b.n0,b.n1,b.p11,b.p15,b.p16,b.p17,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.r0,b.r6,fit65.high,fit65.variation,pp,mn,band.cap,band.cc,band.xx,p1,fee]
-   ·rw[max_eq_right cut] at fee
-    linarith only[b.n0,b.n1,b.p15,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.ixn,b.r4,fit65.high,fit65.variation,pp,mn,band.cap,band.cc,band.xx,p1,fee,cut]
-  ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    linarith only[b.hz,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.area,fit65.volume,pp,mn,band.cap,band.cc,band.xx,p1,fee]
-   ·rw[max_eq_right cut] at fee
-    linarith only[b.hz,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,b.dn,b.tn,b.un,fit65.area,fit65.volume,pp,mn,band.cap,band.cc,band.xx,p1,fee,cut]
-  ·intro db0 dt0 du0 ix0
-   rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    linarith only[b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.low,pp,band.cap,band.cc,band.xx,p1,p2,q2,new0,fee]
-   ·rw[max_eq_right cut] at fee
-    linarith only[b.n3,b.p9,b.p10,b.p14,b.p15,b.dn,b.tn,b.un,b.sn,b.hm,b.ixn,band.cap,band.cc,band.xx,fit65.low,gate.cross13,gate.cross15,band.mn,fee,pp,cut,new0,p2]
-  intro j l g jn jt jo ln lm gn gm failure
-  refine ⟨?_,?_⟩
-  ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
-    rcases levels with heq|heq|heq|heq|heq|heq
-    ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
-     have locpi0:=prices ⟨18197858,17631811,-16560565,4208066,9475540,5264852,-4210387,0,1308050,50,248947,1570304,-3971663,212862,73859,279253,473086⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At64x65_0⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     have locpi1:=prices ⟨17575578,17575478,-27278303,4233488,9406263,-13639151,-4438593,0,1366065,18606572,248150,1570668,-3687090,0,25803,187104,503770⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At64x65_1⟩
-     norm_num[Line53.total,Line53.offset] at locpi1
-
-
-     rcases band.layer64 heq with layer|layer|layer
-     ·left;linarith only[b.n0,b.n1,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.dn,b.sn,b.ht,b.ha,b.ixn,b.r6,u0,pp,mn,band.cap,band.cc,band.xx,jn,ln,gm,failure,fee,locpi0,locpi1,layer]
-     ·left;linarith only[b.n0,b.n3,b.p9,b.p14,b.p15,b.p16,b.dn,b.sn,b.hb,b.hm,b.ixn,b.r0,b.r6,band.cap,band.cc,band.xx,fit65.low,u0,fee,jn,ln,gm,failure,layer,coin262,coin261,hpp]
-     ·have aff68_0:=prices ⟨1046053521,344636632,-428701581,204871876,499203123,-704058999,-184621741,0,46488901,531315192,15729169,28317604,-232726524,54667214,9874632,8961198,27725067⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cashP64x68paa323b16d4⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      right;left;linarith only[b.n0,b.n3,b.p9,b.p11,b.p15,b.p16,b.p17,b.sn,b.ha,b.hb,b.r6,band.cc,band.xx,band.mn,u0,fee,pp,p1,jn,lm,gn,gm,failure,locpi0,locpi1,layer,aff68_0]
-    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have locpi0:=prices ⟨18672444,17473531,-16410827,4325788,9234599,-13559788,-3637656,0,814894,50,246707,2155140,-4324166,1057194,161487,243097,491496⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At128x65_0⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     have locpi1:=prices ⟨18574273,17506272,-16441801,4249050,9336826,-13585276,-3914811,0,1093076,16760541,247170,1981016,-4156834,610238,119114,291223,467793⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At128x65_1⟩
-     norm_num[Line53.total,Line53.offset] at locpi1
-     rcases band.p128 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2,i3⟩|i0
-     ·left;linarith only[b.n0,b.n1,b.p10,b.p14,b.p15,b.p16,b.op1,b.dn,b.sn,b.ht,b.ha,b.ixn,b.r0,b.r4,b.r6,u0,p2,jn,ln,gm,failure,fee,hpp,locpi1,i0,i1,i3,i4]
-     ·left;linarith only[b.n0,b.n1,b.p10,b.p14,b.p15,b.p16,b.op1,b.dn,b.sn,b.ht,b.ha,b.ixn,b.r0,b.r4,b.r6,u0,band.xx,p2,jn,ln,gm,failure,fee,hpp,locpi1,i0,i1,i3]
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p15,b.p16,b.p17,b.op1,b.ht,b.r0,b.r4,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,ln,gn,gm,failure,fee,hpp,locpi1,i0,i1]
-     ·left;linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.ht,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,ln,gn,gm,failure,fee,hpp,locpi1,i1,i2]
-     ·left;linarith only[b.n0,b.n1,b.p8,b.p9,b.p14,b.p15,b.p16,b.op1,b.sn,b.ht,b.hb,b.ixn,b.r0,b.r6,u0,band.cc,band.xx,p2,jn,ln,gn,gm,failure,fee,hpp,locpi0,locpi1,i2]
-     ·left;linarith only[b.n0,b.n1,b.p8,b.p9,b.p15,b.p16,b.op1,b.sn,b.ht,b.hb,b.ixn,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,ln,gn,gm,failure,fee,hpp,fine,locpi0,i0]
-    ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have fine256:=band.fine256 (by omega)
-     have locpi0:=prices ⟨18324967,17589418,-16520460,4260859,9389746,-13650004,-3550398,0,862866,50,248347,1969607,-4526584,1175326,198474,290045,477100⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At256x65_0⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     have locpi1:=prices ⟨1804296850,1768336785,-1660918710,422333818,949996320,-1372323118,-378379284,0,15000000020,1975028977,24967287,165928115,-436857381,15000010000,14414262,33294267,46554255⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At256x65_1⟩
-     norm_num[Line53.total,Line53.offset] at locpi1
-     rcases band.p256 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2⟩|i0
-     ·left;linarith only[b.n0,b.p9,b.p15,b.p16,b.p17,b.un,b.sn,b.hb,b.r0,b.r4,b.r6,u0,fit65.gap,fit65.range,p2,crs3,jn,ln,gm,failure,fee,hpp,locpi1,i0,i1,i2,i3,i4]
-     ·left;linarith only[b.n0,b.p8,b.p10,b.p11,b.p15,b.p16,b.un,b.sn,b.ha,b.ixn,b.r6,u0,fit65.gap,fit65.range,band.xx,p2,crs3,jn,ln,gm,failure,fee,hpp,locpi1,i0,i1,i2,i3]
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.p16,b.op1,b.dn,b.sn,b.ht,b.hb,b.hm,b.ixn,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,ln,gm,failure,fee,hpp,locpi0,i0,i1]
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.p16,b.op1,b.dn,b.sn,b.ht,b.hb,b.hm,b.ixn,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,ln,gm,failure,fee,hpp,locpi0,i0,i2]
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.p16,b.op1,b.dn,b.sn,b.ht,b.hb,b.hm,b.ixn,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,ln,gm,failure,fee,hpp,locpi0,i0,i2]
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.p16,b.op1,b.dn,b.sn,b.ht,b.hb,b.hm,b.ixn,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,ln,gm,failure,fee,hpp,locpi0,i0,i2]
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.p16,b.op1,b.dn,b.sn,b.ht,b.hb,b.hm,b.ixn,b.r0,b.r6,u0,band.cc,band.xx,band.mn,p2,jn,ln,gm,failure,fee,hpp,fine256,locpi0,i0]
-    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have fine256:=band.fine256 (by omega)
-
-
-     have aff68_0:=prices ⟨1731242079,1176648334,-1644847786,389837557,960025521,-1349847078,-337864643,0,88595797,5000,27477753,41094374,-465315356,3345678127,19233006,36643033,46410039⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cashP512x68p46387853e5⟩
-     norm_num[Line53.total,Line53.offset] at aff68_0
-     left;linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p15,b.p16,b.sn,b.hb,b.ixn,b.r0,b.r6,band.cap,band.cc,band.xx,band.mn,u0,fee,jn,lm,gn,gm,failure,hpp,fine256,p1,aff68_0]
-    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have fine256:=band.fine256 (by omega)
-     have locpi0:=prices ⟨17952226,17713731,-16638065,4236130,9511250,-13746780,-3593074,0,912448,50,250106,1679983,-4554459,1075819,176268,368158,457494⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At1024x65_0⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     left;linarith only[b.n0,b.n1,b.p9,b.p11,b.p14,b.p15,b.p16,b.p17,b.op1,b.sn,b.ht,b.ha,b.hb,b.r6,u0,band.cap,band.cc,band.xx,band.mn,p2,jn,ln,gn,gm,failure,fee,hpp,locpi0]
-    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have fine256:=band.fine256 (by omega)
-     have fine2048:=band.fine2048 (by omega)
-     have locpi0:=prices ⟨1793853387,1771819788,-1759797004,422834632,952206974,-1375034586,-356308689,0,90682351,10,25016586,168849749,-459144313,3480327786,18571672,37128190,45580176⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact cLocalP64At2048x65_0 (by omega)⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     left;linarith only[b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.dn,b.sn,b.ha,b.r0,b.r6,u0,fit65.range,band.cc,band.xx,band.mn,p1,q2,jn,ln,lm,gm,failure,fee,hpp,fine2048,locpi0]
-   ·rw[max_eq_right cut] at fee
-    have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
-    rcases levels with heq|heq|heq|heq|heq|heq
-    ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
-     have locpi0:=prices ⟨18197858,17631811,-16560565,4208066,9475540,5264852,-4210387,0,1308050,50,248947,1570304,-3971663,212862,73859,279253,473086⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At64x65_0⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     have locpi1:=prices ⟨17575578,17575478,-27278303,4233488,9406263,-13639151,-4438593,0,1366065,18606572,248150,1570668,-3687090,0,25803,187104,503770⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At64x65_1⟩
-     norm_num[Line53.total,Line53.offset] at locpi1
-
-
-     rcases band.layer64 heq with layer|layer|layer
-     ·left;linarith only[b.n0,b.n1,b.p8,b.p10,b.p11,b.p15,b.op1,b.sn,b.ht,b.ha,b.r4,u0,pp,mn,band.cap,band.cc,band.xx,jn,ln,gn,gm,failure,fee,cut,locpi0,locpi1,layer]
-     ·left;linarith only[b.n3,b.p8,b.p9,b.p15,b.dn,b.sn,b.hb,b.ixn,b.r0,band.cap,band.cc,band.xx,fit65.volume,band.mn,u0,fee,pp,jn,ln,lm,gm,failure,cut,layer,coin262,coin261,hpp]
-     ·have aff68_0:=prices ⟨1046053521,344636632,-428701581,204871876,499203123,-704058999,-184621741,0,46488901,531315192,15729169,28317604,-232726524,54667214,9874632,8961198,27725067⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cashP64x68paa323b16d4⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      right;left;linarith only[b.n0,b.n3,b.p9,b.p15,b.sn,b.hb,b.ixn,b.r4,band.cc,band.xx,band.mn,u0,fee,pp,p1,jn,lm,gn,gm,failure,cut,locpi0,locpi1,layer,aff68_0]
-    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have locpi0:=prices ⟨18672444,17473531,-16410827,4325788,9234599,-13559788,-3637656,0,814894,50,246707,2155140,-4324166,1057194,161487,243097,491496⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At128x65_0⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     have locpi1:=prices ⟨18574273,17506272,-16441801,4249050,9336826,-13585276,-3914811,0,1093076,16760541,247170,1981016,-4156834,610238,119114,291223,467793⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At128x65_1⟩
-     norm_num[Line53.total,Line53.offset] at locpi1
-     rcases band.p128 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2,i3⟩|i0
-     ·left;linarith only[b.n0,b.n1,b.p8,b.p10,b.p11,b.p15,b.op1,b.sn,b.ht,b.ha,b.r0,u0,p2,jn,ln,gn,gm,failure,fee,cut,hpp,locpi1,i0,i1,i2,i3,i4]
-     ·left;linarith only[b.n0,b.n1,b.p8,b.p10,b.p11,b.p15,b.op1,b.sn,b.ht,b.ha,b.r0,u0,band.xx,p2,jn,ln,gn,gm,failure,fee,cut,hpp,locpi1,i0,i1,i2,i3]
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p15,b.op1,b.sn,b.ht,b.hm,b.ixn,u0,band.cc,band.xx,band.mn,p2,jn,ln,gn,gm,failure,fee,cut,hpp,locpi1,i0,i1]
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.op1,b.sn,b.ht,b.hb,b.hm,b.ixn,u0,band.cc,band.xx,band.mn,p2,jn,ln,gn,gm,failure,fee,cut,hpp,locpi1,i1,i2]
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p14,b.p15,b.op1,b.sn,b.ht,b.hb,b.hm,b.ixn,u0,band.cc,band.xx,p2,jn,ln,gn,gm,failure,fee,cut,hpp,locpi1,i0,i2]
-     ·left;linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p15,b.op1,b.sn,b.ht,b.ha,b.r0,u0,band.cc,band.xx,band.mn,p2,jn,ln,gn,gm,failure,fee,cut,hpp,fine,locpi0,i0]
-    ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have fine256:=band.fine256 (by omega)
-     have locpi0:=prices ⟨18324967,17589418,-16520460,4260859,9389746,-13650004,-3550398,0,862866,50,248347,1969607,-4526584,1175326,198474,290045,477100⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At256x65_0⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     have aff68_0:=prices ⟨1734708982,1175492085,-1643753933,390097254,958865701,-514571812,-343501516,0,92622134,5000,27461387,40756444,-460282642,100,18872519,34686396,46789896⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cashP256x68p6ef663506e⟩
-     norm_num[Line53.total,Line53.offset] at aff68_0
-     right;left;linarith only[b.n0,b.n1,b.p8,b.p10,b.p15,b.sn,b.ha,b.ixn,b.r0,band.cc,band.xx,fit65.size,band.mn,crs3,u0,fee,p2,jn,lm,gn,gm,failure,cut,hpp,fine256,locpi0,aff68_0]
-    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have fine256:=band.fine256 (by omega)
-
-
-     have aff68_0:=prices ⟨1731242079,1176648334,-1644847786,389837557,960025521,-1349847078,-337864643,0,88595797,5000,27477753,41094374,-465315356,3345678127,19233006,36643033,46410039⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cashP512x68p46387853e5⟩
-     norm_num[Line53.total,Line53.offset] at aff68_0
-     left;linarith only[b.n0,b.n1,b.n3,b.p15,b.sn,b.ha,b.hb,b.ixn,b.r4,band.cap,band.cc,band.xx,band.mn,u0,fee,jn,lm,gn,gm,failure,cut,hpp,fine256,p1,aff68_0]
-    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have fine256:=band.fine256 (by omega)
-     have locpi0:=prices ⟨17952226,17713731,-16638065,4236130,9511250,-13746780,-3593074,0,912448,50,250106,1679983,-4554459,1075819,176268,368158,457494⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact cLocalP64At1024x65_0⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p14,b.p15,b.op1,b.sn,b.ht,b.hm,b.ixn,u0,band.cc,band.xx,band.mn,p2,jn,ln,gn,gm,failure,fee,cut,hpp,fine256,locpi0]
-    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
-     have fine:=band.fine (by omega)
-     have fine256:=band.fine256 (by omega)
-     have fine2048:=band.fine2048 (by omega)
-     have locpi0:=prices ⟨1793853387,1771819788,-1759797004,422834632,952206974,-1375034586,-356308689,0,90682351,10,25016586,168849749,-459144313,3480327786,18571672,37128190,45580176⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact cLocalP64At2048x65_0 (by omega)⟩
-     norm_num[Line53.total,Line53.offset] at locpi0
-     left;linarith only[b.n0,b.n3,b.p8,b.p9,b.p15,b.sn,b.hb,b.ixn,b.r0,u0,fit65.range,band.cc,band.xx,band.mn,p1,q2,jn,ln,gn,gm,failure,fee,cut,hpp,fine2048,locpi0]
-  ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
-   ·rw[max_eq_left cut] at fee
-    linarith only[b.p14,b.p15,b.p16,b.dn,b.tn,b.un,b.sn,b.ha,b.hb,b.r0,b.r4,b.r6,fit65.low,fit65.gap,fit65.range,pp,band.cap,band.cc,band.xx,p2,q2,new0,jt,ln,lm,gn,failure,fee]
-   ·rw[max_eq_right cut] at fee
-    linarith only[b.p15,b.dn,b.tn,b.un,b.sn,b.ha,b.hb,b.r4,band.cap,band.cc,band.xx,fit65.low,fit65.area,fit65.width,fit65.range,band.mn,fee,pp,jn,ln,lm,gn,failure,cut,new0,p2]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end Batch68PriceProofP6463
-
-section Batch68PriceProofA3263
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
-set_option maxHeartbeats 12000000
-set_option maxRecDepth 7200
-theorem activeA32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (fit65:Fits60 x z) (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<279222000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
- (w:Witness53 .a 32 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
-  have b:=mv.base53
-  unfold wall1RowI qDegree uDegree yDegree at ri
-  unfold lossE at le
-  obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
-  have mn:=band.mn
-  norm_num at mn
-  simp only[Fee53] at fee
-  have p2:=prices ⟨11333980897,7062372641,-23117747681,5498093153,6060786048,-4496522920,-1303742090,122730103,3166587237,0,0,588293430,-5244761934,1519963994,361214843,0,253326979⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rA32y60p2⟩
-  norm_num[Line53.total,Line53.offset] at p2
-  have p3:=prices ⟨1991208300,1352062800,-1824021700,587310200,919761900,-1106455900,-51866600,0,517420400,2613526000,29600000,157659500,-878363050,248362800,64365900,0,41393300⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact rA32y61⟩
-  norm_num[Line53.total,Line53.offset] at p3
-  have new0:=prices ⟨18063129,17676744,-16603074,5470941,8247645,-13717986,-417908,0,5252646,16248754,249583,2733663,-7827037,2521266,380993,0,420208⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pointA32_0_63⟩
-  norm_num[Line53.total,Line53.offset] at new0
-  have new1:=prices ⟨17773454,17773354,-16694470,6571981,7221814,-13793195,-1339487,0,2406226,50,250950,1504247,-6471978,1283510,414185,535521,213915⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pointA32_1_63⟩
-  norm_num[Line53.total,Line53.offset] at new1
-  constructor
-  ·linarith only[b.n0,b.n1,b.n3,b.p8,b.p10,b.p15,b.p16,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.ixn,b.r0,b.r6,fit65.volume,mn,band.cc,p2,fee]
-  ·linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.volume,mn,band.cc,p2,fee]
-  ·intro db0 dt0 du0 ix0
-   rcases band.layer32 rfl with layer|layer|layer
-   ·linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.den,mn,band.cap,band.cc,p2,p3,fee,layer]
-   ·linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.range,mn,band.cap,band.cc,band.xx,p2,new1,fee,layer]
-   ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,b.op1,b.bn,b.dn,b.tn,b.un,mn,band.cc,band.xx,p2,p3,new0,new1,fee,layer]
-  intro j l g jn jt jo ln lm gn gm failure
-  refine ⟨?_,?_⟩
-  ·rcases band.layer32 rfl with layer|layer|layer
-   ·left;linarith only[b.n0,b.n1,b.n3,b.p9,b.p15,b.p16,b.sn,b.hb,b.ixn,b.r0,b.r4,b.r6,u0,fit65.den,mn,band.cap,band.cc,p2,p3,jn,lm,gn,gm,failure,fee,layer]
-   ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.p16,b.op1,b.sn,b.hb,b.ixn,b.r0,b.r4,b.r6,u0,fit65.variation,mn,band.cap,band.cc,band.xx,p2,new1,jn,lm,gn,gm,failure,fee,layer]
-   ·left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p15,b.p17,b.op1,b.un,b.sn,b.hb,b.r4,u0,fit65.variation,mn,band.cc,band.xx,p2,new0,new1,jn,ln,gm,failure,fee,layer]
-  ·linarith only[b.n3,b.p9,b.p15,b.p16,b.op1,b.bn,b.un,b.sn,b.ha,b.hb,b.r0,b.r4,b.r6,u0,fit65.range,mn,band.cap,band.cc,band.xx,p2,new1,jt,ln,lm,gn,failure,fee]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end Batch68PriceProofA3263
-
-section Batch68PriceProofE6463
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -619,35 +374,57 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 7200
 theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤18600) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<279222000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowIII x) (le:lossEven72 x)
+ (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<279683000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowIII x) (le:lossEven72 x)
  (w:Witness53 .even P db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
   simp only[wall1RowIII,lossEven72,qDegree,uDegree,yDegree] at ri le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
   have pp:64≤(P:ℚ):=by exact_mod_cast hp
-  have mn:4*((x 18-x 19)/2)+2*64≤x 15-2*x 19:=by linarith only[pp,band.mn]
+  have mn:4*((x 18-x 19)/2)+2*64≤x 15-2*x 19:=by exact _root_.not_lt.mp fun ζ=>FQQ.f4 fyk0 0 ⟨ζ,pp,band.mn,trivial⟩
   simp only[Fee53] at fee
   have p1:=prices ⟨37235456310,29995201001,-27622395265,13415769279,9582693234,-3194230371,-13096344322,1001,3194230372,0,0,960,2120,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE64y60p1 hp⟩⟩
   norm_num[Line53.total,Line53.offset] at p1
   have p2:=prices ⟨13178993633,9279409746,-23098862985,6264242074,5285194778,-1845690659,-6709631641,193488184,1701811832,0,38243561,960,118381417,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE64y60p2 hp⟩⟩
   norm_num[Line53.total,Line53.offset] at p2
-
-
+  have p3:=prices ⟨3187124529,2864833791,-3672172515,1070463536,1149485084,-440409474,-1300853990,52693436,381760859,0,29245924,66593449,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE64y61 hp⟩⟩
+  norm_num[Line53.total,Line53.offset] at p3
   constructor
-  ·linarith only[b.n0,b.p9,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,band.cc,fit65.range,band.mn,pp,p1,gate.cross15,gate.crossFour68]
-  ·linarith only[b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.short39,b.ixn,b.r6,b.r7,fit65.low,ri,mn]
+  ·have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
+   rcases levels with heq|heq|heq|heq|heq|heq
+   ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
+    have co_SpanE64new69:=prices ⟨163218460,121595179,-191304931,54511082,41244251,-14156382,-55211897,4626426,14678461,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE64new69⟩⟩
+    norm_num[Line53.total,Line53.offset] at co_SpanE64new69
+    exact _root_.not_lt.mp fun ζ=>FQQ.f23 fyk1 0 ⟨ζ,b.n0,b.n1,b.n3,b.p13,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,fit65.volume,mv.core.plain53.r2,gate.crossFour68,band.cap,band.cc,mn,co_SpanE64new69,trivial⟩
+   ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
+    have co_SpanE128new69:=prices ⟨14254922,11127084,-10703293,5034487,3735666,-1243889,-5002021,0,1243889,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE128new69⟩⟩
+    norm_num[Line53.total,Line53.offset] at co_SpanE128new69
+    exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk2 0 ⟨ζ,b.n0,b.n1,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mv.core.plain53.r2,gate.cross15,gate.crossFour68,band.cap,band.cc,band.mn,hpp,co_SpanE128new69,trivial⟩
+   ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
+    have co_SpanE256new69:=prices ⟨14254922,11127084,-10703293,5034487,3735666,-1243889,-5002021,0,1243889,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE256new69⟩⟩
+    norm_num[Line53.total,Line53.offset] at co_SpanE256new69
+    exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk2 1 ⟨ζ,b.n0,b.n1,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mv.core.plain53.r2,gate.cross15,gate.crossFour68,band.cap,band.cc,band.mn,hpp,co_SpanE256new69,trivial⟩
+   ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
+    have co_SpanE512new69:=prices ⟨14225258,11112254,-10689023,5003962,3754514,-3606159,-4992514,0,1236553,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE512new69⟩⟩
+    norm_num[Line53.total,Line53.offset] at co_SpanE512new69
+    exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk2 2 ⟨ζ,b.n0,b.n1,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mv.core.plain53.r2,gate.cross15,gate.crossFour68,band.cap,band.cc,band.mn,hpp,co_SpanE512new69,trivial⟩
+   ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
+    have co_SpanE1024new69:=prices ⟨14215442,11107347,-10684302,5000429,3754182,-6279375,-4982801,0,1225929,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE1024new69⟩⟩
+    norm_num[Line53.total,Line53.offset] at co_SpanE1024new69
+    exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk2 3 ⟨ζ,b.n0,b.n1,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mv.core.plain53.r2,gate.cross15,gate.crossFour68,band.cap,band.cc,band.mn,hpp,co_SpanE1024new69,trivial⟩
+   ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
+    have co_SpanE2048new69:=prices ⟨14215442,11107347,-10684302,5000429,3754182,-6279375,-4982801,0,1225929,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE2048new69 le_rfl⟩⟩
+    norm_num[Line53.total,Line53.offset] at co_SpanE2048new69
+    exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk2 4 ⟨ζ,b.n0,b.n1,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mv.core.plain53.r2,gate.cross15,gate.crossFour68,band.cap,band.cc,band.mn,hpp,co_SpanE2048new69,trivial⟩
+  ·exact _root_.not_lt.mp fun ζ=>FQQ.f16 fyk3 0 ⟨ζ,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.short39,b.ixn,b.r6,b.r7,fit65.low,ri,mn,trivial⟩
   ·intro db0 dt0 du0 ix0
    have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
    rcases levels with heq|heq|heq|heq|heq|heq
    ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
-    have coin92:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
-    have coin177:=prices ⟨162612507,76298920,-84725426,39501868,28960655,-9697482,-39264488,-1566833,10067052,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,peakE64gapx66⟩⟩
-    norm_num[Line53.total,Line53.offset] at coin92 coin177
     have fixed1:=prices ⟨32504625,30918210,-29340872,11730924,12382566,-24112891,-14303552,960668,4494213,30049828,283687,100,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_1_63⟩⟩
     norm_num[Line53.total,Line53.offset] at fixed1
-
-
+    have p4:=prices ⟨56186,56186,-61019,24901,25701,-9890,-29787,0,8972,0,1000,3708,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,rE64y62⟩⟩
+    norm_num[Line53.total,Line53.offset] at p4
 
     have fixed0:=prices ⟨48819126,46734500,-44578460,18874260,18147647,-36484871,-21415515,1500000,5669098,50,334244,100,93800,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_0_63⟩⟩
     norm_num[Line53.total,Line53.offset] at fixed0
@@ -655,19 +432,16 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     norm_num[Line53.total,Line53.offset] at locpi0
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
     ·rcases band.layer64 heq with cut68|cut68|cut68
-     ·linarith only[b.n3,b.p8,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,band.mn,crs3,pp,p2,fixed1,roof,locpi0,cut68]
-     ·linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,fit65.variation,band.mn,pp,roof,fixed0,cut68]
-     ·linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.dn,b.un,b.sn,b.hm,b.ixn,band.cc,gate.cross3,band.mn,pp,dt0,roof,cut68,fixed1,coin92,coin177,hpp]
+     ·exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk4 0 ⟨ζ,b.n3,b.p8,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,band.mn,crs3,pp,p2,fixed1,roof,locpi0,cut68,trivial⟩
+     ·exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk2 5 ⟨ζ,b.hz,b.n0,b.n1,b.p8,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,fit65.variation,band.mn,pp,roof,fixed0,cut68,trivial⟩
+     ·exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk4 1 ⟨ζ,b.n0,b.p8,b.p9,b.p11,b.p13,b.p14,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cc,band.mn,crs3,pp,p3,fixed1,p4,roof,cut68,trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
      rcases band.layer64 heq with cut68|cut68|cut68
-     ·linarith only[b.n3,b.p9,b.p11,b.p12,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,band.mn,crs3,pp,p2,fixed1,a0,a1,a2,locpi0,cut68]
-     ·linarith only[b.hz,b.n0,b.n1,b.p9,b.p11,b.p12,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,fit65.variation,band.mn,pp,a0,a1,a2,fixed0,cut68]
-     ·linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,band.cc,gate.cross3,mv.core.plain53.r3,band.mn,pp,dt0,a2,cut68,fixed1,coin92,coin177,hpp]
+     ·exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk4 2 ⟨ζ,b.n3,b.p9,b.p11,b.p12,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,band.mn,crs3,pp,p2,fixed1,a0,a1,a2,locpi0,cut68,trivial⟩
+     ·exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk2 6 ⟨ζ,b.hz,b.n0,b.n1,b.p9,b.p11,b.p12,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,fit65.variation,band.mn,pp,a0,a1,a2,fixed0,cut68,trivial⟩
+     ·exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk4 3 ⟨ζ,b.n0,b.p9,b.p11,b.p12,b.p13,b.p14,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cc,band.mn,crs3,pp,p3,fixed1,p4,a0,a1,a2,cut68,trivial⟩
    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
-    have coin219:=prices ⟨83707998,72780253,-135474716,39326998,28410960,-9290281,-38604974,-2887888,9472589,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128denx67⟩⟩
-    have coin220:=prices ⟨430872275,443132935,-499999900,215316931,160710009,-277103578,-215555093,2692026,55083846,340104832,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128spreadx67⟩⟩
-    norm_num[Line53.total,Line53.offset] at coin219 coin220
     have fine:=band.fine (by omega)
     have hp2:128≤P:=by omega
     have fresh0:=prices ⟨241557883,205289274,-194064375,71949313,87872400,-159235043,-93891594,2863254,27916957,50,2484809,10475733,215970,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
@@ -675,14 +449,23 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     have p4:=prices ⟨6292,5756,-5553,1926,2648,-1078,-2722,69,880,0,100,434,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
     norm_num[Line53.total,Line53.offset] at p4
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-    ·linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.dn,b.un,b.sn,b.hm,b.ixn,b.r6,band.cap,band.cc,gate.crossFour68,band.mn,dt0,hpp,roof,p4,coin220,coin219,fresh0]
+    ·have co_planE128spread1x66:=prices ⟨420393783,429013406,-499999900,210455547,159160025,-291614635,-209937986,5889071,49984950,50,0,5000000000,184083,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128spread1x66⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_planE128spread1x66
+     have co_priceE128denx67:=prices ⟨83707998,72780253,-135474716,39326998,28410960,-9290281,-38604974,-2887888,9472589,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128denx67⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_priceE128denx67
+     have co_priceE128spreadx67:=prices ⟨430872275,443132935,-499999900,215316931,160710009,-277103578,-215555093,2692026,55083846,340104832,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128spreadx67⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_priceE128spreadx67
+     exact _root_.not_lt.mp fun ζ=>FQQ.f25 fyk5 0 ⟨ζ,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.dn,b.un,b.sn,b.hm,b.ixn,b.r6,gate.crossFour68,band.cap,band.cc,dt0,hpp,p4,roof,band.mn,co_planE128spread1x66,co_priceE128denx67,co_priceE128spreadx67,trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
-     linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,band.cap,band.cc,gate.crossFour68,mv.core.plain53.r3,band.mn,dt0,hpp,p4,coin220,coin219,fresh0]
+     have co_planE128spread1x66:=prices ⟨420393783,429013406,-499999900,210455547,159160025,-291614635,-209937986,5889071,49984950,50,0,5000000000,184083,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128spread1x66⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_planE128spread1x66
+     have co_priceE128denx67:=prices ⟨83707998,72780253,-135474716,39326998,28410960,-9290281,-38604974,-2887888,9472589,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128denx67⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_priceE128denx67
+     have co_priceE128spreadx67:=prices ⟨430872275,443132935,-499999900,215316931,160710009,-277103578,-215555093,2692026,55083846,340104832,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128spreadx67⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_priceE128spreadx67
+     exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk4 4 ⟨ζ,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,gate.crossFour68,band.cap,band.cc,dt0,hpp,p4,a0,a1,a2,band.mn,co_planE128spread1x66,co_priceE128denx67,co_priceE128spreadx67,trivial⟩
    ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
-    have coin183:=prices ⟨500000450,405834477,-499999900,209798571,158458578,-293101492,-209813294,6888769,51471560,50,0,5000000000,107687,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,planE256spread1x66 (by omega)⟩⟩
-    have coin273:=prices ⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
-    norm_num[Line53.total,Line53.offset] at coin183 coin273
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have hp2:128≤P:=by omega
@@ -691,14 +474,23 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     have p4:=prices ⟨6292,5756,-5553,1926,2648,-1078,-2722,69,880,0,100,434,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
     norm_num[Line53.total,Line53.offset] at p4
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-    ·linarith only[b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,gate.crossFour68,band.mn,ri,hpp,roof,p4,coin273,coin183,p2]
+    ·have co_fixed69x2500:=prices ⟨1600002000,2000,-1599999000,491971068,800220847,1600000000,-779460432,17373419,266738949,1600002000,29564160,7651637,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2500⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_fixed69x2500
+     have co_planE256spread1x66:=prices ⟨500000450,405834477,-499999900,209798571,158458578,-293101492,-209813294,6888769,51471560,50,0,5000000000,107687,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,planE256spread1x66 (by omega)⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_planE256spread1x66
+     have co_siteE128x1x60:=prices ⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_siteE128x1x60
+     exact _root_.not_lt.mp fun ζ=>FQQ.f26 fyk6 0 ⟨ζ,b.n1,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.dn,b.un,b.sn,b.hm,b.ixn,gate.crossFour68,band.cap,band.cc,p2,dt0,hpp,p4,roof,band.mn,co_fixed69x2500,co_planE256spread1x66,co_siteE128x1x60,trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
-     linarith only[b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,gate.crossFour68,mv.core.plain53.r2,band.mn,ri,hpp,p4,coin273,coin183,p2]
+     have co_fixed69x2500:=prices ⟨1600002000,2000,-1599999000,491971068,800220847,1600000000,-779460432,17373419,266738949,1600002000,29564160,7651637,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2500⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_fixed69x2500
+     have co_planE256spread1x66:=prices ⟨500000450,405834477,-499999900,209798571,158458578,-293101492,-209813294,6888769,51471560,50,0,5000000000,107687,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,planE256spread1x66 (by omega)⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_planE256spread1x66
+     have co_siteE128x1x60:=prices ⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_siteE128x1x60
+     exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk7 0 ⟨ζ,b.n1,b.p9,b.p11,b.p12,b.p13,b.p16,b.dn,b.un,b.ixn,b.r6,mv.core.plain53.r2,gate.crossFour68,band.cap,band.cc,p2,dt0,hpp,p4,a0,band.mn,co_fixed69x2500,co_planE256spread1x66,co_siteE128x1x60,trivial⟩
    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
-    have coin183:=prices ⟨500000450,405834477,-499999900,209798571,158458578,-293101492,-209813294,6888769,51471560,50,0,5000000000,107687,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,planE256spread1x66 (by omega)⟩⟩
-    have coin273:=prices ⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
-    norm_num[Line53.total,Line53.offset] at coin183 coin273
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have hp2:128≤P:=by omega
@@ -707,14 +499,15 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     have p4:=prices ⟨6292,5756,-5553,1926,2648,-1078,-2722,69,880,0,100,434,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
     norm_num[Line53.total,Line53.offset] at p4
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-    ·linarith only[b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,gate.crossFour68,band.mn,ri,hpp,roof,p4,coin273,coin183,p2]
+    ·have co_UnitE512new69:=prices ⟨200002000,195814980,-260045952,68935919,84598156,-33654444,-90825871,0,28127667,2000,2791547,2854896,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,UnitE512new69⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_UnitE512new69
+     exact _root_.not_lt.mp fun ζ=>FQQ.f26 fyk8 0 ⟨ζ,b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.dn,b.tn,b.un,b.sn,b.hm,b.ixn,fit65.den,band.cc,ri,hpp,fine256,fresh1,roof,band.mn,co_UnitE512new69,trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
-     linarith only[b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,gate.crossFour68,mv.core.plain53.r2,band.mn,ri,hpp,p4,coin273,coin183,p2]
+     have co_UnitE512new69:=prices ⟨200002000,195814980,-260045952,68935919,84598156,-33654444,-90825871,0,28127667,2000,2791547,2854896,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,UnitE512new69⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_UnitE512new69
+     exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk2 7 ⟨ζ,b.n0,b.n1,b.n3,b.p9,b.p11,b.p12,b.p13,b.p16,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.den,band.cc,ri,hpp,fine256,fresh1,a0,a2,band.mn,co_UnitE512new69,trivial⟩
    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
-    have coin90:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
-    have coin221:=prices ⟨139334795,64661070,-100789928,33977441,25252598,-22847613,-33781746,-2704093,8341254,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,priceE256gapx67 (by omega)⟩⟩
-    norm_num[Line53.total,Line53.offset] at coin90 coin221
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have hp2:128≤P:=by omega
@@ -723,10 +516,18 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     have p4:=prices ⟨6292,5756,-5553,1926,2648,-1078,-2722,69,880,0,100,434,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
     norm_num[Line53.total,Line53.offset] at p4
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-    ·linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,band.cap,band.cc,gate.cross3,band.mn,dt0,hpp,fine256,roof,coin221,p4,coin90]
+    ·have co_priceE256gapx67:=prices ⟨139334795,64661070,-100789928,33977441,25252598,-22847613,-33781746,-2704093,8341254,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,priceE256gapx67 (by omega)⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_priceE256gapx67
+     have co_cashE1024x68p5721477724:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_cashE1024x68p5721477724
+     exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk4 5 ⟨ζ,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,gate.cross3,band.cap,band.cc,dt0,hpp,fine256,p4,roof,band.mn,co_priceE256gapx67,co_cashE1024x68p5721477724,trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
-     linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,band.cap,band.cc,gate.cross3,mv.core.plain53.r2,band.mn,dt0,hpp,fine256,coin221,p4,coin90]
+     have co_priceE256gapx67:=prices ⟨139334795,64661070,-100789928,33977441,25252598,-22847613,-33781746,-2704093,8341254,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,priceE256gapx67 (by omega)⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_priceE256gapx67
+     have co_cashE1024x68p5721477724:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
+     norm_num[Line53.total,Line53.offset] at co_cashE1024x68p5721477724
+     exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk4 6 ⟨ζ,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,mv.core.plain53.r2,gate.cross3,band.cap,band.cc,dt0,hpp,fine256,p4,band.mn,co_priceE256gapx67,co_cashE1024x68p5721477724,trivial⟩
    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -734,46 +535,48 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     have hp2:128≤P:=by omega
     have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
     norm_num[Line53.total,Line53.offset] at fresh1
-    linarith only[b.hz,b.n1,b.p9,b.p11,b.p13,b.p14,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,b.r7,fit65.volume,ri,band.cc,band.mn,p2,hpp,fine2048,fresh1]
+    exact _root_.not_lt.mp fun ζ=>FQQ.f24 fyk4 7 ⟨ζ,b.hz,b.n1,b.p9,b.p11,b.p13,b.p14,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,b.r7,fit65.volume,ri,band.cc,band.mn,p2,hpp,fine2048,fresh1,trivial⟩
   intro j l g jn jt jo ln lm gn gm failure
   refine ⟨?_,?_⟩
   ·have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
    rcases levels with heq|heq|heq|heq|heq|heq
    ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
-    have coin198:=prices ⟨32504625,30918210,-29340872,11730924,12382566,-24112891,-14303552,960668,4494213,30049828,283687,100,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_1_63⟩⟩
-    norm_num[Line53.total,Line53.offset] at coin198
     have fixed0:=prices ⟨48819126,46734500,-44578460,18874260,18147647,-36484871,-21415515,1500000,5669098,50,334244,100,93800,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_0_63⟩⟩
     norm_num[Line53.total,Line53.offset] at fixed0
     have fixed1:=prices ⟨32504625,30918210,-29340872,11730924,12382566,-24112891,-14303552,960668,4494213,30049828,283687,100,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_1_63⟩⟩
     norm_num[Line53.total,Line53.offset] at fixed1
-
-
+    have p4:=prices ⟨56186,56186,-61019,24901,25701,-9890,-29787,0,8972,0,1000,3708,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,rE64y62⟩⟩
+    norm_num[Line53.total,Line53.offset] at p4
     have locpi0:=prices ⟨1947423700,1649501500,-1548511500,554389700,725473000,1669505200,-770690900,0,261579000,5000,23285600,172056500,5000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cLocalE64At64x65_0⟩⟩
     norm_num[Line53.total,Line53.offset] at locpi0
     rcases band.layer64 heq with layer|layer|layer
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-
-
-      right;left;linarith only[b.n3,b.p9,b.p13,b.p15,b.p16,b.un,b.sn,b.hb,b.hm,b.ixn,b.r0,band.cap,band.cc,gate.cross15,gate.crossFour68,band.mn,pp,jn,ln,gn,gm,failure,layer,roof,coin198,aff68_0,locpi0,hpp]
+      have aff68_1:=prices ⟨466400316,20939660,-568547085,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
+      norm_num[Line53.total,Line53.offset] at aff68_1
+      right;left;exact _root_.not_le.mp fun ζ=>FQQ.f29 fyk9 0 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p15,b.p16,b.dn,b.un,b.sn,b.hb,b.hm,b.ixn,b.r0,band.cap,band.cc,band.mn,pp,jn,ln,gm,failure,locpi0,layer,roof,gate.crossFour68,aff68_0,aff68_1,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-
-
-      right;left;linarith only[b.n3,b.p16,b.p17,b.un,b.sn,b.ha,b.ixn,b.r0,b.r6,band.cap,band.cc,gate.cross15,gate.crossFour68,mv.core.plain53.r2,band.mn,u0,pp,jn,ln,gm,failure,layer,a2,coin198,aff68_0,locpi0,hpp]
-    ·left;linarith only[b.n0,b.p9,b.p13,b.p16,b.op1,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,fit65.volume,mn,band.cap,band.cc,p2,jt,jo,lm,gn,gm,failure,fixed0,layer]
+      have aff68_1:=prices ⟨466400316,20939660,-568547085,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
+      norm_num[Line53.total,Line53.offset] at aff68_1
+      right;left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 0 ⟨ζ,b.n1,b.n3,b.p9,b.p16,b.p17,b.un,b.ixn,b.r0,b.r6,band.cap,band.cc,band.mn,pp,jn,ln,gn,gm,failure,locpi0,layer,a2,gate.crossFour68,mv.core.plain53.r3,aff68_0,aff68_1,trivial⟩
+    ·left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 1 ⟨ζ,b.n0,b.p9,b.p13,b.p16,b.op1,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,fit65.volume,mn,band.cap,band.cc,p2,jt,jo,lm,gn,gm,failure,fixed0,layer,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.n3,b.p8,b.p13,b.p15,b.p16,b.dn,b.un,b.sn,b.ha,b.hb,b.ixn,b.r0,band.cc,fit65.gap,band.mn,crs3,pp,jn,lm,gn,failure,fixed1,layer,roof,aff68_0]
+      right
+      left
+      exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk11 0 ⟨ζ,b.n3,b.p13,b.p15,b.p16,b.tn,b.un,b.sn,b.ha,b.hb,b.hm,b.ixn,b.r0,gate.cross15,gate.crossFour68,band.cc,mn,jn,lm,gn,gm,failure,fixed0,fixed1,layer,roof,aff68_0,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r1,band.cc,fit65.gap,band.mn,crs3,pp,jn,lm,gn,failure,fixed1,layer,a0,a1,a2,aff68_0]
+      right
+      left
+      exact _root_.not_le.mp fun ζ=>FQQ.f26 fyk12 0 ⟨ζ,b.n3,b.p9,b.p12,b.p13,b.p16,b.tn,b.un,b.r0,b.r1,b.r6,mv.core.plain53.r3,gate.cross15,gate.crossFour68,band.cc,mn,jn,lm,gn,gm,failure,fixed0,fixed1,layer,a0,aff68_0,trivial⟩
    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have hp2:128≤P:=by omega
@@ -785,53 +588,53 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p8,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hb,b.ixn,b.r0,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i2,i3,roof,gate.crossFour68,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk11 1 ⟨ζ,b.n0,b.n1,b.p8,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hb,b.ixn,b.r0,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i2,i3,roof,gate.crossFour68,aff68_0,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p13,b.p14,b.p16,b.p17,b.un,b.r0,b.r1,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i3,a0,gate.crossFour68,mv.core.plain53.r0,mv.core.plain53.r2,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f26 fyk12 1 ⟨ζ,b.n0,b.n1,b.p9,b.p13,b.p14,b.p16,b.p17,b.un,b.r0,b.r1,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i3,a0,gate.crossFour68,mv.core.plain53.r0,mv.core.plain53.r2,aff68_0,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p8,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hb,b.ixn,b.r0,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i2,i3,roof,gate.crossFour68,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk11 2 ⟨ζ,b.n0,b.n1,b.p8,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hb,b.ixn,b.r0,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i2,i3,roof,gate.crossFour68,aff68_0,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p13,b.p14,b.p16,b.p17,b.un,b.r0,b.r1,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i3,a0,gate.crossFour68,mv.core.plain53.r0,mv.core.plain53.r2,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f26 fyk12 2 ⟨ζ,b.n0,b.n1,b.p9,b.p13,b.p14,b.p16,b.p17,b.un,b.r0,b.r1,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i3,a0,gate.crossFour68,mv.core.plain53.r0,mv.core.plain53.r2,aff68_0,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p13,b.p15,b.p16,b.un,b.ixn,b.r0,b.r4,band.cc,band.mn,crs3,p2,jn,ln,gn,gm,failure,hpp,i0,i1,roof,gate.crossFour68,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk11 3 ⟨ζ,b.n0,b.n1,b.p9,b.p10,b.p13,b.p15,b.p16,b.un,b.ixn,b.r0,b.r4,band.cc,band.mn,crs3,p2,jn,ln,gn,gm,failure,hpp,i0,i1,roof,gate.crossFour68,aff68_0,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p11,b.p13,b.p16,b.un,b.sn,b.ha,b.r0,b.r1,band.cc,band.mn,crs3,u0,p2,jn,ln,gm,failure,hpp,i0,i1,a0,gate.crossFour68,mv.core.plain53.r0,mv.core.plain53.r2,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk11 4 ⟨ζ,b.n0,b.n1,b.p11,b.p13,b.p16,b.un,b.sn,b.ha,b.r0,b.r1,band.cc,band.mn,crs3,u0,p2,jn,ln,gm,failure,hpp,i0,i1,a0,gate.crossFour68,mv.core.plain53.r0,mv.core.plain53.r2,aff68_0,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.un,b.r0,b.r4,band.cc,band.mn,crs3,p2,jn,ln,gn,gm,failure,hpp,i1,i2,roof,gate.crossFour68,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk11 5 ⟨ζ,b.n0,b.n1,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.un,b.r0,b.r4,band.cc,band.mn,crs3,p2,jn,ln,gn,gm,failure,hpp,i1,i2,roof,gate.crossFour68,aff68_0,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p16,b.p17,b.un,b.r0,b.r1,band.cc,band.mn,crs3,p2,jn,ln,gn,gm,failure,hpp,i1,i2,a0,a1,a2,gate.crossFour68,mv.core.plain53.r2,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 2 ⟨ζ,b.n0,b.n1,b.p9,b.p16,b.p17,b.un,b.r0,b.r1,band.cc,band.mn,crs3,p2,jn,ln,gn,gm,failure,hpp,i1,i2,a0,a1,a2,gate.crossFour68,mv.core.plain53.r2,aff68_0,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p13,b.p14,b.p15,b.p16,b.un,b.r0,b.r4,band.cc,crs3,p2,jn,ln,gn,gm,failure,i0,i2,roof,gate.crossFour68,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 3 ⟨ζ,b.n0,b.n1,b.p9,b.p10,b.p11,b.p13,b.p14,b.p15,b.p16,b.un,b.r0,b.r4,band.cc,crs3,p2,jn,ln,gn,gm,failure,i0,i2,roof,gate.crossFour68,aff68_0,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p14,b.p16,b.p17,b.un,b.r0,b.r1,band.cc,crs3,p2,jn,ln,gn,gm,failure,i1,i2,a0,a1,a2,gate.crossFour68,mv.core.plain53.r2,aff68_0]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f26 fyk12 3 ⟨ζ,b.n0,b.n1,b.p9,b.p14,b.p16,b.p17,b.un,b.r0,b.r1,band.cc,crs3,p2,jn,ln,gn,gm,failure,i1,i2,a0,a1,a2,gate.crossFour68,mv.core.plain53.r2,aff68_0,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n0,b.n3,b.p8,b.p9,b.p13,b.p15,b.p16,b.un,b.sn,b.hb,b.ixn,b.r0,fit65.low,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fine,fresh0,i0,roof]
+     ·left;exact _root_.not_le.mp fun ζ=>FQQ.f29 fyk9 1 ⟨ζ,b.n0,b.n3,b.p8,b.p9,b.p13,b.p15,b.p16,b.un,b.sn,b.hb,b.ixn,b.r0,fit65.low,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fine,fresh0,i0,roof,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.r1,fit65.low,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fine,fresh0,i0,a0,a1,a2]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 4 ⟨ζ,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.r1,fit65.low,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fine,fresh0,i0,a0,a1,a2,trivial⟩
    ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -842,40 +645,66 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     norm_num[Line53.total,Line53.offset] at fresh1
     rcases band.p256 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2⟩|i0
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·right;right;linarith only[b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.tn,b.un,b.r4,crs3,jn,lm,gn,gm,failure,fresh1,i0,i1,i2,i3,roof,gate.crossFour68]
+     ·right
+      right
+      have co_fixed69x2531:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2531⟩⟩
+      norm_num[Line53.total,Line53.offset] at co_fixed69x2531
+      exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk13 0 ⟨ζ,b.n1,b.n3,b.p8,b.p13,b.p15,b.p16,b.tn,b.sn,b.ha,b.hb,b.ixn,b.r0,u0,ri,jn,lm,gn,gm,failure,i0,i1,i2,i3,roof,co_fixed69x2531,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      right;right;linarith only[b.n1,b.n3,b.p9,b.p11,b.p12,b.p13,b.p14,b.p16,b.tn,b.un,b.r0,b.r6,crs3,jn,lm,gn,gm,failure,fresh1,i0,i1,i3,a0,gate.crossFour68,mv.core.plain53.r3]
+      right
+      right
+      have co_fixed69x2531:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2531⟩⟩
+      norm_num[Line53.total,Line53.offset] at co_fixed69x2531
+      exact _root_.not_le.mp fun ζ=>FQQ.f25 fyk14 0 ⟨ζ,b.n1,b.n3,b.p9,b.p12,b.p13,b.p14,b.p16,b.dn,b.tn,b.ixn,b.r0,b.r6,mv.core.plain53.r2,u0,ri,jn,lm,gm,failure,i0,i1,i3,a0,co_fixed69x2531,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p13,b.p16,b.op1,b.un,b.sn,b.ha,b.ixn,b.r0,b.r4,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i2,i3,roof]
+     ·by_contra! contra69
+      obtain ⟨no0,no1,no2⟩:=contra69
+      exact FQQ.f28 fyk11 6 ⟨b.n3,b.p8,b.p11,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hb,b.ixn,fit65.width,gate.cross3,gate.crossFour68,jn,lm,gn,gm,failure,fresh1,i0,i1,i2,i3,roof,no2,no0,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p11,b.p13,b.p14,b.p16,b.p17,b.op1,b.un,b.sn,b.ha,b.ixn,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i3,a2]
+      by_contra! contra69
+      obtain ⟨no0,no1,no2⟩:=contra69
+      exact FQQ.f27 fyk10 5 ⟨b.n3,b.p11,b.p12,b.p13,b.p14,b.p16,b.un,b.sn,b.ha,b.r0,fit65.width,mv.core.plain53.r0,mv.core.plain53.r3,gate.cross3,gate.crossFour68,jn,lm,gn,gm,failure,fresh1,i0,i1,i3,a0,no2,no0,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p8,b.p9,b.p10,b.p13,b.p15,b.p16,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i1,roof]
+     ·right
+      right
+      exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk13 1 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p16,b.tn,b.un,b.ixn,b.r0,b.r4,mv.core.plain53.r0,gate.cross3,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fresh1,i0,i1,roof,band.mn,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p13,b.p16,b.p17,b.op1,b.un,b.sn,b.ha,b.ixn,b.r0,b.r6,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i1,a2]
+      right
+      right
+      exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk13 2 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.tn,b.un,b.r0,b.r1,mv.core.plain53.r0,mv.core.plain53.r2,gate.cross3,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fresh1,i0,i1,a0,band.mn,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p8,b.p9,b.p10,b.p13,b.p15,b.p16,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i2,roof]
+     ·left
+      exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk11 7 ⟨ζ,b.n1,b.n3,b.p9,b.p10,b.p13,b.p15,b.p16,b.p17,b.dn,b.un,b.r0,b.r4,gate.cross15,gate.crossFour68,band.cc,p2,jn,ln,gm,failure,hpp,fresh1,i0,i2,roof,band.mn,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i2,a0,a1,a2]
+      left
+      exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 6 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.un,b.r0,mv.core.plain53.r0,gate.cross15,gate.crossFour68,band.cc,p2,jn,ln,gn,gm,failure,hpp,fresh1,i0,i2,a0,a1,a2,band.mn,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p8,b.p9,b.p10,b.p13,b.p15,b.p16,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i2,roof]
+     ·right
+      right
+      exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk15 0 ⟨ζ,b.n1,b.n3,b.p9,b.p10,b.p13,b.p15,b.p16,b.p17,b.tn,b.un,b.ixn,b.r0,gate.cross3,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fresh1,i0,i2,roof,band.mn,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i2,a0,a1,a2]
+      right
+      right
+      exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk15 1 ⟨ζ,b.n1,b.n3,b.p13,b.p16,b.p17,b.tn,b.un,b.sn,b.ha,b.ixn,b.r0,mv.core.plain53.r0,mv.core.plain53.r3,gate.cross3,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fresh1,i0,i2,band.mn,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p8,b.p9,b.p10,b.p13,b.p15,b.p16,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i2,roof]
+     ·left;exact _root_.not_le.mp fun ζ=>FQQ.f28 fyk11 8 ⟨ζ,b.n1,b.n3,b.p8,b.p9,b.p10,b.p13,b.p15,b.p16,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i2,roof,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i2,a0,a1,a2]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 7 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fresh1,i0,i2,a0,a1,a2,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n3,b.p8,b.p10,b.p13,b.p15,b.p16,b.op1,b.un,b.sn,b.ha,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fine256,fresh0,fresh1,i0,roof]
+     ·by_contra! contra69
+      obtain ⟨no0,no1,no2⟩:=contra69
+      exact FQQ.f27 fyk10 8 ⟨b.n3,b.p8,b.p9,b.p13,b.p16,b.un,b.ixn,b.r0,fit65.width,mv.core.plain53.r0,gate.cross3,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fine256,fresh1,i0,roof,band.mn,no2,no0,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n3,b.p9,b.p13,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fine256,fresh0,fresh1,i0,a0,a1,a2]
+      by_contra! contra69
+      obtain ⟨no0,no1,no2⟩:=contra69
+      exact FQQ.f27 fyk10 9 ⟨b.n3,b.p9,b.p13,b.p16,b.p17,b.un,b.r0,fit65.width,mv.core.plain53.r0,gate.cross3,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fine256,fresh1,i0,a0,a1,a2,band.mn,no2,no0,trivial⟩
    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -886,30 +715,38 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     norm_num[Line53.total,Line53.offset] at fresh1
     rcases band.p512 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|i0
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p13,b.p16,b.op1,b.un,b.sn,b.ha,b.ixn,b.r0,b.r4,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i2,i3,roof]
+     ·right
+      right
+      exact _root_.not_le.mp fun ζ=>FQQ.f26 fyk8 1 ⟨ζ,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.un,b.r4,mv.core.plain53.r0,gate.cross3,gate.crossFour68,jn,lm,gn,gm,failure,fresh1,i0,i1,i2,i3,roof,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p11,b.p13,b.p14,b.p16,b.p17,b.op1,b.un,b.sn,b.ha,b.ixn,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i3,a2]
+      by_contra! contra69
+      obtain ⟨no0,no1,no2⟩:=contra69
+      exact FQQ.f27 fyk10 10 ⟨b.n3,b.p11,b.p12,b.p13,b.p14,b.p16,b.un,b.sn,b.ha,b.r0,fit65.width,mv.core.plain53.r0,mv.core.plain53.r3,gate.cross3,gate.crossFour68,jn,lm,gn,gm,failure,fresh1,i0,i1,i3,a0,no2,no0,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p16,b.op1,b.un,b.ixn,b.r0,b.r4,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i2,i3,roof]
+     ·left;exact _root_.not_le.mp fun ζ=>FQQ.f26 fyk12 4 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p16,b.op1,b.un,b.ixn,b.r0,b.r4,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i2,i3,roof,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p11,b.p13,b.p14,b.p16,b.p17,b.op1,b.un,b.sn,b.ha,b.ixn,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i3,a2]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 11 ⟨ζ,b.n1,b.n3,b.p11,b.p13,b.p14,b.p16,b.p17,b.op1,b.un,b.sn,b.ha,b.ixn,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i3,a2,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p8,b.p9,b.p13,b.p15,b.p16,b.op1,b.un,b.sn,b.hb,b.ixn,b.r0,band.cc,band.mn,p1,p2,jn,ln,gn,gm,failure,hpp,fresh1,i0,i1,roof]
+     ·left;exact _root_.not_le.mp fun ζ=>FQQ.f29 fyk9 2 ⟨ζ,b.n1,b.n3,b.p8,b.p9,b.p13,b.p15,b.p16,b.op1,b.un,b.sn,b.hb,b.ixn,b.r0,band.cc,band.mn,p1,p2,jn,ln,gn,gm,failure,hpp,fresh1,i0,i1,roof,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,b.r6,band.cc,band.mn,p1,p2,jn,ln,gn,gm,failure,hpp,fresh1,i0,i1,a2]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 12 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,b.r6,band.cc,band.mn,p1,p2,jn,ln,gn,gm,failure,hpp,fresh1,i0,i1,a2,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p8,b.p13,b.p14,b.p16,b.op1,b.un,b.sn,b.ha,b.ixn,b.r0,b.r6,band.cc,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,roof]
+     ·left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 13 ⟨ζ,b.n1,b.n3,b.p8,b.p13,b.p14,b.p16,b.op1,b.un,b.sn,b.ha,b.ixn,b.r0,b.r6,band.cc,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,roof,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,b.r6,band.cc,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,a2]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f26 fyk12 5 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,b.r6,band.cc,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,a2,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n3,b.p8,b.p10,b.p13,b.p15,b.p16,b.op1,b.un,b.sn,b.ha,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fine256,fresh0,fresh1,i0,roof]
+     ·by_contra! contra69
+      obtain ⟨no0,no1,no2⟩:=contra69
+      exact FQQ.f27 fyk10 14 ⟨b.n3,b.p8,b.p9,b.p13,b.p16,b.un,b.ixn,b.r0,fit65.width,mv.core.plain53.r0,gate.cross3,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fine256,fresh1,i0,roof,band.mn,no2,no0,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n3,b.p9,b.p13,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,band.cc,band.mn,p2,crs3,jn,ln,gn,gm,failure,hpp,fine256,fresh0,fresh1,i0,a0,a1,a2]
+      by_contra! contra69
+      obtain ⟨no0,no1,no2⟩:=contra69
+      exact FQQ.f27 fyk10 15 ⟨b.n3,b.p9,b.p13,b.p16,b.p17,b.un,b.r0,fit65.width,mv.core.plain53.r0,gate.cross3,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fine256,fresh1,i0,a0,a1,a2,band.mn,no2,no0,trivial⟩
    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -920,19 +757,23 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     norm_num[Line53.total,Line53.offset] at fresh1
     rcases band.p1024 heq with ⟨i0,i1,i2,i3,i4⟩|i0
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p16,b.op1,b.un,b.ixn,b.r0,b.r4,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i2,i3,roof]
+     ·left;exact _root_.not_le.mp fun ζ=>FQQ.f26 fyk12 6 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p16,b.op1,b.un,b.ixn,b.r0,b.r4,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i2,i3,roof,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p11,b.p13,b.p14,b.p16,b.p17,b.op1,b.un,b.sn,b.ha,b.ixn,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i3,a2]
+      left;exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 16 ⟨ζ,b.n1,b.n3,b.p11,b.p13,b.p14,b.p16,b.p17,b.op1,b.un,b.sn,b.ha,b.ixn,b.r6,p2,crs3,jn,ln,gn,gm,failure,fresh1,i0,i1,i3,a2,trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.n3,b.p10,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hm,b.ixn,b.r0,band.cc,fit65.gap,band.mn,crs3,jn,ln,gn,gm,failure,hpp,fine256,i0,roof,aff68_0]
+      right
+      left
+      exact _root_.not_le.mp fun ζ=>FQQ.f29 fyk16 0 ⟨ζ,b.n0,b.n3,b.p13,b.p15,b.p16,b.p17,b.un,b.sn,b.ha,b.hb,b.ixn,b.r0,fit65.low,fit65.range,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fine256,i0,roof,aff68_0,band.mn,trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.un,b.r0,b.r1,band.cc,fit65.gap,band.mn,crs3,jn,ln,gn,gm,failure,hpp,fine256,i0,a0,a1,a2,aff68_0]
+      right
+      left
+      exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk13 3 ⟨ζ,b.n0,b.n3,b.p9,b.p12,b.p13,b.p16,b.un,b.r0,b.r1,fit65.low,fit65.range,mv.core.plain53.r0,gate.crossFour68,band.cc,jn,lm,gn,gm,failure,hpp,fine256,i0,a0,a2,aff68_0,band.mn,trivial⟩
    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -940,7 +781,6 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     have hp2:128≤P:=by omega
     have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
     norm_num[Line53.total,Line53.offset] at fresh1
-    left;linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.op1,b.un,b.r0,b.r6,b.r7,fit65.volume,band.cc,band.mn,p1,crs3,jn,ln,gn,gm,failure,hpp,fine2048,fresh1]
-  ·linarith only[b.p13,b.p16,b.op1,b.bn,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,b.r6,b.r7,fit65.low,fit65.range,fit65.volume,mn,band.cc,p2,jn,ln,lm,gn,failure]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end Batch68PriceProofE6463
+    left
+    exact _root_.not_le.mp fun ζ=>FQQ.f27 fyk10 17 ⟨ζ,b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.un,b.r0,b.r6,mv.core.plain53.r2,mv.core.plain53.r3,gate.cross15,gate.crossFour68,band.cc,p2,jn,ln,gn,gm,failure,hpp,fine2048,fresh1,band.mn,trivial⟩
+  ·exact _root_.not_lt.mp fun ζ=>FQQ.f26 fyk12 7 ⟨ζ,b.p13,b.p16,b.op1,b.bn,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,b.r6,b.r7,fit65.low,fit65.range,fit65.volume,mn,band.cc,p2,jn,ln,lm,gn,failure,trivial⟩

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Derivations68
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
 
@@ -83,7 +84,7 @@ set_option maxHeartbeats 500000
 set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-def A:ℕ:=1477460
+def A:ℕ:=1477380
 def mult (m d knee k:ℕ):ℕ:=
  if knee<2 then m else m-d+(knee-min k knee)*d
 theorem mult_le (m d knee k:ℕ) (hd:d≤m):

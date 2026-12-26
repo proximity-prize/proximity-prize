@@ -1,17 +1,30 @@
--- This proof combines RKursatV’s promoted 64.66 arithmetic checks with the earlier binary 64.64 argument.
--- Based on the 64.62 proof by patternrecognition9-del and the 64.61 proof by jonashertner.
--- Extends eylonyogev’s 64.54 proof, RKursatV’s 64.52 tree, gunjoh001’s 64.46 proof
--- and the import ordering of patternrecognition9-del. See the submission note
--- and paired source citations for the rest of the proof history.
+import ProximityPrize.SubmissionBinaryLower.RatioPrice69
+import ProximityPrize.SubmissionBinaryLower.RatioFit69
+import ProximityPrize.SubmissionBinaryLower.LLPrice69
+import ProximityPrize.SubmissionBinaryLower.LLFit69
+-- This certificate uses the promoted 64.67 proof by patternrecognition9-del
+-- and the earlier binary lower certificates credited in the submission note.
+import ProximityPrize.SubmissionBinaryLower.FirstCharge69
 import ProximityPrize.Benchmark.BinaryTargetLower
 import ProximityPrize.SubmissionBinaryLower.GroupOfProtocolComplete6410
-import ProximityPrize.SubmissionBinaryLower.GroupOfScalarListDeg23_6410
+import ProximityPrize.SubmissionBinaryLower.ScalarTickets65
 
 set_option Elab.async false
 namespace ProximityPrize.Benchmark.Binary
-/-- The binary 64.68-bit certificate at radius 79,320,595 / 2^28. -/
-theorem candidate : ProtocolClaim 6468 79320595 268435456 :=
- ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete.protocol_with_closure47
-  ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.close_main47
+/-- The binary 64.69-bit certificate at radius 79,330,836 / 2^28. -/
+theorem candidate : ProtocolClaim 6469 79330836 268435456 := by
+ letI : ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69 := ⟨@ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.expense_cut⟩
+ letI : ProximityPrize.SubmissionBinaryLower.T60.MoveProof69 := by
+  constructor
+  ·intro x z base gate pay
+   rcases pay with h|h
+   ·exact ProximityPrize.SubmissionBinaryLower.T60.LLFit69 base gate h
+   exact ProximityPrize.SubmissionBinaryLower.T60.RatioFit69 base gate h
+  ·intro x z ee db dt du ix sl back gate fit mv bound pay
+   rcases pay with h|h
+   ·exact ProximityPrize.SubmissionBinaryLower.T60.LLPrice69 gate fit mv bound h
+   exact ProximityPrize.SubmissionBinaryLower.T60.RatioPrice69 gate fit mv bound h
+ exact ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete.protocol_with_closure47
+   ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.close_main47
 end ProximityPrize.Benchmark.Binary
 #print axioms ProximityPrize.Benchmark.Binary.candidate

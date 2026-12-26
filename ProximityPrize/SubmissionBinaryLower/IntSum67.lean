@@ -213,41 +213,46 @@ theorem excess {c : Context} {x : Code} (p : Can c x) (b : over x) : False := by
  simp only [inputs,mul_one,sub_eq_zero] at eq
  exact b.1.not_ge (eq ▸ u)
 
-/-- Each digit records a row, a projection, and a natural coefficient. -/
-def payment (g : Store) (base : Nat) : Nat → Nat → Code
- | 0, _ => atom 0
- | n+1, k =>
-   inc (mul (Int.ofNat (k / 1024 % base))
-     (row (project (Nat.beq (k % 2) 1) (g (k / 2 % 512)))))
-    (payment g base n (k / (1024*base)))
+/-- The low eleven bits in a slot select a hypothesis and projection.
+The remaining bits give the multiplier. The soundness proof works for
+every packet and does not assume any property of the encoding. -/
+def packetTerm68 (g : Store) (bits packet i : Nat) : Code :=
+ let z := packet >>> (i * bits)
+ let a := (z % (1 <<< bits)) / 2048
+ mul (Int.ofNat a) (row (project (Nat.beq (z % 2) 1) (g (z / 2 % 1024))))
+
+noncomputable def payment (g : Store) (bits n packet : Nat) : Code :=
+ Nat.rec (motive := fun _ => Code) (atom 0)
+  (fun i acc => inc (packetTerm68 g bits packet i) acc) n
 
 theorem nonpos {c : Context} {g : Store} (h : known c g) (b n k : Nat) :
  Can c (payment g b n k) := by
- induction n generalizing k with
+ induction n with
  | zero => exact zero_ok _
  | succ n ih =>
-   rw [payment]
-   exact combine _ (extract (h _) _) (ih _)
+   change Can c (inc (packetTerm68 g b k n) (payment g b n k))
+   unfold packetTerm68
+   exact combine _ (extract (h _) _) ih
 inductive Proof where
  | step (i : Nat) (l r : Proof)
- | sum (b n k : Nat)
-/-- A proof can also cite an original assumption directly. The first 160
-positions of the initial context have a second address, starting at 352.
+ | sum (bits n k : Nat)
+/-- A proof can also cite an original assumption directly. The first 512
+positions of the initial context have a second address, starting at 512.
 Both contexts contain true formulas, so soundness is independent of the
 choice of address. -/
 def direct68 (initial g : Store) : Store :=
- fun i => bif Nat.ble 352 i then initial (i-352) else g i
+ fun i => bif Nat.ble 512 i then initial (i-512) else g i
 
 theorem direct68_known {c : Context} {initial g : Store}
  (h₀ : known c initial) (h : known c g) :
  known c (direct68 initial g) := by
  intro i
  unfold direct68
- cases Nat.ble 352 i
+ cases Nat.ble 512 i
  ·exact h i
- ·exact h₀ (i-352)
+ ·exact h₀ (i-512)
 
-def valid (initial g : Store) : Proof → Bool
+noncomputable def valid (initial g : Store) : Proof → Bool
  | .sum b n k => over (payment (direct68 initial g) b n k)
  | .step i p q => valid initial (follow g i false) p && valid initial (follow g i true) q
 

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.FourthPrRate48
+import ProximityPrize.SubmissionBinaryLower.Line60
 
 set_option linter.all false
 
@@ -23,7 +23,7 @@ structure RangeE68 (F n j r k reg n3 n1:ℕ):Prop where
  many:reg+n3≤2097152
  joint1:j≤n1
  manyE:2000000≤reg+n3
- defic:levelE68 F n j r reg n3+4100*n+10050*(n1-j)≤14100*1477460+300600000
+ defic:levelE68 F n j r reg n3+4100*n+10050*(n1-j)≤14100*1477380+300616000
 theorem ceilingE68 {F n j r k reg n3 n1:ℕ} (h:RangeE68 F n j r k reg n3 n1):levelE68 F n j r reg n3≤21500000000:=by
  have:=h.defic
  omega
@@ -100,7 +100,7 @@ theorem directBoundE68 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n ≤
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+40500*1477460+9500*v ≤
+ (earned:10000*(w-1048574+4*(a+dt+ix))+40500*1477380+9500*v ≤
     E+10000*(4*db+du+4*dt+q+h)+40500*(l+j)) (degree:db≤g+a):
  RangeE68 F n j db (db+dt+ix) reg v m ∧
  5*levelE68 F n j db reg v<E+5*(10000*l+20000*j+2790*g):=by
@@ -123,10 +123,10 @@ theorem directBoundE68 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  ·have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)≤q:=by positivity
   have hh0:(0:ℤ)≤h:=by positivity
-  have:(levelE68 F n j db reg v:ℤ)+4100*n+10050*((m-j:ℕ):ℤ)≤14100*1477460+300600000:=by
+  have:(levelE68 F n j db reg v:ℤ)+4100*n+10050*((m-j:ℕ):ℤ)≤14100*1477380+300616000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0]
   exact_mod_cast this
- ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+40500*1477460+9500*v ≤
+ ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+40500*1477380+9500*v ≤
      E+10000*(4*db+du+4*dt+q+h)+40500*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -431,8 +431,8 @@ include w in
 theorem rebateE68 (a:Graph47 D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountE68 D r t u ix) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l≤D.n0) (kg:k≤r.natDegree) (deg:r.natDegree≤k+(S i).natDegree)
- (ok:1477460≤good D P S t i Z₀+l+Tloss47 D t)
- (no:¬shade49 D r t u ix (1601+l+Tloss47 D t) k 510):
+ (ok:1477380≤good D P S t i Z₀+l+Tloss47 D t)
+ (no:¬shade49 D r t u ix (1681+l+Tloss47 D t) k 510):
  b.RoomE68 M∧5*(b.boxE68 M).W<b.reward M i+5*(10000*l+20000*Tloss47 D t+2790*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -459,12 +459,12 @@ open B6407IntFarkas (CapWitness)
 open B6407NativeLabelAssembly P64LineOrder P64Caps.Weighted BCHKSSubstitutionVanish
 open B6407HybridP64 (linePow)
 def capE68 (q:ℕ):CapWitness:=
- if q=1 then ⟨true,1140,9173334317,150,115,428770,11781050419,20952287584,0,0⟩ else ⟨true,1140,9173334317,150,115,428770,11781050419,36015139542,0,0⟩
+ if q=1 then ⟨true,1140,9173334317,150,115,428690,11783871578,20955108743,0,0⟩ else ⟨true,1140,9173334317,150,115,428690,11783871578,36019371281,0,0⟩
 theorem deficitE68 {W:ℕ} {T z0 z1:Finset I} (v:I→ℕ)
  (disj:Disjoint z0 z1)
- (h:W+4100*z0.card+10050*z1.card≤14100*1477460+300600000)
+ (h:W+4100*z0.card+10050*z1.card≤14100*1477380+300616000)
  (k0:∀i∈z0,10000≤v i) (k1:∀i∈z1,4050≤v i) (k2:∀i:I,i∉z0→i∉z1→14100≤v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(7050:ℤ)*((T.card:ℤ)-1477460)≤300600000:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(7050:ℤ)*((T.card:ℤ)-1477380)≤300616000:=by
  have lb (i:I):14100≤v i+(if i∈z0 then 4100 else 0)+(if i∈z1 then 10050 else 0):=by
   by_cases h0:i∈z0
   ·have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -496,13 +496,13 @@ theorem payE68 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  have sz:weightedSupportDegree Q wY≤21500000000:=wt.trans (ceilingE68 ok)
  have debt:=ok.defic
  have h1c:=oneLive_card60 D t
- have hd:weightedSupportDegree Q wY+4100*z0.card+10050*(oneLive60 D t).card≤14100*1477460+300600000:=by
+ have hd:weightedSupportDegree Q wY+4100*z0.card+10050*(oneLive60 D t).card≤14100*1477380+300616000:=by
   rw[z0c]
   change weightedSupportDegree Q wY≤levelE68 _ _ _ _ _ _ at wt
   clear * - wt debt h1c
   omega
  have ticket:SliceTicket u₀ u₁ q E P Az (4281999999900000000*q):=
-  SliceTicket.lineOrder Q 7050 20000 (q*363100000) 21500000000 300600000
+  SliceTicket.lineOrder Q 7050 20000 (q*363100000) 21500000000 300616000
    (capE68 q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht sz van
    (fun z _=>deficitE68 (fun i=>lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
     disj hd k0 k1 k2)

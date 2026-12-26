@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowStart67
 
 set_option linter.all false
+
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1800000

@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Root67
-import ProximityPrize.SubmissionBinaryLower.WallPrice64
+import ProximityPrize.SubmissionBinaryLower.PayD53
 
 set_option linter.all false
 
@@ -57,9 +57,25 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
  V*x 6-A0*(x 4+x 5)+A1*x 5≤D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
   F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost
 abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
- (yDegree x ≤ 31000 ∧ EvenRow47 10140 (-1116) 10916 4635 4046 2965 5224 747 1768 x z
-    (3281*((2097152+133*yDegree x)/320))) ∨
- (31000 ≤ yDegree x ∧ EvenRow47 10012 (-2040) 11065 4823 4468 7857 5177 359 1075 x z 0)
+ (yDegree x ≤ 31000 ∧ EvenRow47 11472 0 11038 4829 4204 3354 5454 967 1875 x z
+    (4038*((2097152+133*yDegree x)/320))) ∨
+ (31000 ≤ yDegree x ∧ EvenRow47 11775 0 10939 4766 4413 7766 5119 354 1059 x z 0)
+theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
+  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)):
+  let x:=terminalCoordinates A B r
+  2*((2^j:ℕ):ℚ)+4*(qDegree x-524288)≤ yDegree x:=by
+ have hj:=A.locator_height_le_6422 B input.bn input.width j J e gPow dPow
+ obtain ⟨low,high,ld,_,split⟩:=native_locator_exact_split j hj
+ have deg:=A.locator_degree_exact_6422 B j J e gPow dPow low high ld split
+ have he:2*2^j+4*B.den.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree:=by
+  rw[deg]
+  exact le_max_left _ _
+ have row:=Nat.cast_le (α:=ℚ) |>.mpr he
+ rw[Nat.cast_add,Nat.cast_mul,Nat.cast_mul,denominator_coordinate (A:=A) (B:=B) (r:=r),
+  source_coordinate (A:=A) (B:=B) (r:=r)] at row
+ dsimp only[qDegree]
+ norm_num only [Nat.cast_ofNat] at row
+ linarith only[row]
 def EvenPowers47 (data:A.TerminalData B r) (j:ℕ):Prop:=
  ∀ (x:L) (m:ℤ) {kind:TerminalSiteKind},TerminalPointRows kind (data.pointNumbers x m) →
   let n:=data.pointNumbers x m
@@ -186,10 +202,13 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1308*(2*x 4+x 5)≤313142000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤315700000+1145*x 6)
+  (short39:1000*x 1+1306*(2*x 4+x 5)≤313650000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤316350000+1145*x 6)
+  (cf:StableGuard63 x z) (e8:eighthGuard64 x z) (nx:0≤x 20)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
+ have c4:=cf.crossFour68
+ unfold eighthGuard64 at e8
  have disj:=cut_disjunction row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
  unfold terminalSmall.Predicate0 at n0
@@ -219,11 +238,11 @@ theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   rcases disj with cc | ⟨c,p,bb⟩
   ·unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
    rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩
-   ·linarith only[n0,n3,p8,p9,p10,p11,p13,p14,p15,p16,odd,le,objL,objE,cc,hrow]
-   ·linarith only[short39,n0,n1,p8,p9,p10,p11,p13,p15,p16,odd,objD,objE,cc,hy,hrow]
+   ·linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p14,p15,p16,odd,riii,le,mass,cc,hy,hrow,c4]
+   ·linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,odd,hzt,le,cc,hy,hrow,e8,nx]
   ·unfold terminalSmall.Predicate33 at c
    unfold terminalSmall.Predicate35 at p
    unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
    rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩
-   ·linarith only[n0,n3,p9,p11,p13,p14,p16,p17,odd,le,objL,objE,c,p,bb,hrow]
-   ·linarith only[short39,n0,n1,p9,p11,p12,p16,p17,odd,objD,objE,c,p,bb,hy,hrow]
+   ·linarith only[n0,n1,n3,p9,p11,p13,p14,p16,p17,odd,riii,le,mass,c,p,bb,hy,hrow,c4]
+   ·linarith only[n0,n1,n3,p8,p9,p11,p12,p16,p17,hzt,le,c,p,bb,hy,hrow,e8,nx]

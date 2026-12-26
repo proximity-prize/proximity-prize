@@ -660,6 +660,33 @@ def Lower37 (d:FifthJet.Branch) (H V:ℤ):Prop :=
  | .e => -4*H≤V
  | .d => -2*H≤V
  | .z => V=0
+theorem lower37 {d:FifthJet.Branch} {H m b ν L V:ℤ}
+  (hH:16≤H) (p:FifthJet.Local d m b ν L V):Lower37 d H (H*V):=by
+ cases d<;>simp only[FifthJet.Local,Lower37] at p ⊢
+ ·nlinarith only[p.1,hH]
+ ·nlinarith only[p.1,hH]
+ ·rw[p.1,mul_zero]
+theorem multiLower37 {d:FifthJet.Branch} {H G b ν L V:ℤ}
+  (hH:16≤H) (p:FifthJet.Local d (G/H) b ν L V)
+  (hg:2*H≤G) : -2*H≤H*V:=by
+ have hq:2≤G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr hg
+ have hv : -2≤V:=by
+  cases d<;>simp only[FifthJet.Local] at p
+  ·exact p.2.1 hq
+  ·exact p.1
+  ·omega
+ nlinarith only[hv,hH]
+theorem zlog37 {H G b ν L V:ℤ} (hH:16≤H)
+  (p:FifthJet.Local .z (G/H) b ν (L/H) V) (hg:G=H) :
+  (0≤ L → 2*H≤L)∧(4*H≤L → 6*H≤L):=by
+ have hpos:0<H:=by omega
+ have ho:G/H=1:=by rw[hg,Int.ediv_self (by omega:H≠0)]
+ have h:=p.2 ho
+ constructor
+ ·intro l
+  exact (Int.le_ediv_iff_mul_le hpos).mp (h.1 ((Int.le_ediv_iff_mul_le hpos).mpr (by omega)))
+ ·intro l
+  exact (Int.le_ediv_iff_mul_le hpos).mp (h.2 ((Int.le_ediv_iff_mul_le hpos).mpr l))
 theorem charge37 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
   (hc:c=G-H*((G/H)%2)) (hg:H≤G) :
   G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*G≤5*c):=by
@@ -675,6 +702,61 @@ theorem charge37 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
  have rem:m%2≤1:=by omega
  right; right; right
  constructor<;>nlinarith only[hH,hm,rem,hc]
+theorem costZero37 (H b L h z t V:ℤ) (d:FifthJet.Branch)
+  (hH:16≤H) (hz:0≤z) (hd:H∣z) (hb:H*b=4*(z+t))
+  (hL0:b%2=0 → 0≤L)
+  (hh4:4∣b → 0≤h) (hp:b = -1 → -1≤h)
+  (p:FifthJet.Local d (0/H) b 0 (L/H) V) :
+  (t=0∧0≤ L∧0≤ H*h∧0≤ H*V)∨(t=0∧0≤ L∧0≤ H*h∧H≤ z) ∨
+  (4*t=H ∧ -2*H≤ H*V)∨(4*t=H∧H≤ z)∨2*H≤4*t ∨
+  (4*t= -H ∧ -H≤ H*h)∨(4*t= -H∧H≤ z)∨4*t≤ -2*H:=by
+ rw[Int.zero_ediv] at p
+ obtain ⟨s,hs⟩:=hd
+ let u:=b-4*s
+ have hu:4*t=H*u:=by unfold u; linarith only[hs,hb]
+ have hz':z=0∨H≤ z:=by
+  by_cases h:z=0
+  ·exact .inl h
+  ·exact .inr (Int.le_of_dvd (by omega) ⟨s,hs⟩)
+ have hz0:z=0 → s=0:=by
+  intro h
+  exact (mul_eq_zero.mp (by omega:H*s=0)).resolve_left (by omega)
+ have types:u≤ -2∨u= -1∨u=0∨u=1∨2≤ u:=by omega
+ rcases types with h'|h'|h'|h'|h'
+ ·have:4*t≤ -2*H:=by nlinarith only[hu,h',hH]
+  omega
+ ·rw[h',mul_neg_one] at hu
+  rcases hz' with h0|h1
+  ·have hb':b= -1:=by have:=hz0 h0; unfold u at h'; omega
+   have : -H≤ H*h:=by nlinarith only[hp hb',hH]
+   omega
+  omega
+ ·rw[h',mul_zero] at hu
+  have d4:4∣b:=⟨s,by unfold u at h'; omega⟩
+  have hl:=hL0 (by omega)
+  have hx:0≤ H*h:=mul_nonneg (by omega) (hh4 d4)
+  rcases hz' with h0|h1
+  ·have hb':b=0:=by have:=hz0 h0; unfold u at h'; omega
+   have hv:0≤ V:=by
+    cases d<;>simp only[FifthJet.Local] at p
+    ·exact p.2.2.1 True.intro hb'
+    ·exact p.2.1 True.intro hb'
+    ·omega
+   exact .inl ⟨by omega,hl,hx,mul_nonneg (by omega) hv⟩
+  omega
+ ·rw[h',mul_one] at hu
+  rcases hz' with h0|h1
+  ·have hb':b=1:=by have:=hz0 h0; unfold u at h'; omega
+   have hv : -2≤ V:=by
+    cases d<;>simp only[FifthJet.Local] at p
+    ·exact p.2.2.2.1 True.intro (by omega) (by omega)
+    ·exact p.1
+    ·omega
+   have : -2*H≤ H*V:=by nlinarith only[hH,hv]
+   omega
+  omega
+ ·have:2*H≤4*t:=by nlinarith only[hu,h',hH]
+  omega
 end
 section
 set_option maxHeartbeats 1500000
@@ -697,6 +779,32 @@ theorem costMainMult37 {H b L h t:ℤ} (hH:16≤H)
   ·exact .inr (.inl ⟨by linarith only[hb],hL0 (by decide),
     by nlinarith only[hH,hh4 (by decide)]⟩)
   ·right; right; nlinarith only[hb,high,hH]
+theorem costMain37_z {H G b L V h t:ℤ} (hH:16≤H)
+  (hb:H*b=4*t) (ht:0≤ t)
+  (hL0:b%2=0 → 0≤L)
+  (hh4:4∣b → -1≤h)
+  (hh1:0<b → b%4=1 → 0≤h)
+  (p:FifthJet.Local .z (G/H) b 0 (L/H) V) (hg:G=H) :
+  (4*t=0*H∧2*H≤ L ∧ -H≤ H*h∧0≤ H*V) ∨
+    (4*t=1*H∧0≤ H*h∧0≤ H*V) ∨
+    (4*t=2*H∧2*H≤ L∧0≤ H*V) ∨
+    (4*t=3*H∧0≤ H*V) ∨
+    (4*t=4*H∧2*H≤ L ∧ -H≤ H*h∧0≤ H*V) ∨
+    (4*t=5*H∧0≤ H*h∧0≤ H*V) ∨
+    (4*t=6*H∧2*H≤ L∧0≤ H*V)∨7*H≤4*t:=by
+ have hp:G/H=1:=by rw[hg,Int.ediv_self (by omega:H≠0)]
+ have first:0≤ b:=by by_contra! h'; nlinarith only[hH,h',hb,ht]
+ have types:b=0∨b=1∨b=2∨b=3∨b=4∨b=5∨b=6∨7≤ b:=by omega
+ have hl:=(zlog37 hH p hg).1
+ rcases types with rfl|rfl|rfl|rfl|rfl|rfl|rfl|hi
+ ·exact .inl ⟨by linarith only[hb],hl (hL0 (by decide)),by nlinarith only[hH,hh4 (by decide)],by rw[p.1,mul_zero]⟩
+ ·exact .inr (.inl ⟨by linarith only[hb],mul_nonneg (by omega) (hh1 (by decide) (by decide)),by rw[p.1,mul_zero]⟩)
+ ·exact .inr (.inr (.inl ⟨by linarith only[hb],hl (hL0 (by decide)),by rw[p.1,mul_zero]⟩))
+ ·exact .inr (.inr (.inr (.inl ⟨by linarith only[hb],by rw[p.1,mul_zero]⟩)))
+ ·exact .inr (.inr (.inr (.inr (.inl ⟨by linarith only[hb],hl (hL0 (by decide)),by nlinarith only[hH,hh4 (by decide)],by rw[p.1,mul_zero]⟩))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only[hb],mul_nonneg (by omega) (hh1 (by decide) (by decide)),by rw[p.1,mul_zero]⟩)))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only[hb],hl (hL0 (by decide)),by rw[p.1,mul_zero]⟩))))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (by nlinarith only[hH,hi,hb])))))))
 end
 section
 set_option maxHeartbeats 850000
@@ -706,6 +814,70 @@ def last37 (d:FifthJet.Branch) (H:ℤ):ℤ :=
  | .e => 4*H
  | .d => 2*H
  | .z => 0
+theorem detNear37 {H G b L V ν:ℤ} (hH:16≤H)
+  (p:FifthJet.Local .d (G/H) b ν (L/H) V)
+  (hb:b=0) (hg:G=H):2*H≤H*V:=by
+ have hh:G/H=1:=by rw[hg,Int.ediv_self (by omega:H≠0)]
+ have hv:=(p.2.2 hh).1 (by omega)
+ nlinarith only[hv,hH]
+theorem costNear37 {H G b L V h ν a w r i:ℤ} {d:FifthJet.Branch}
+  (hH:16≤H) (hdiv:H∣G) (hg:G=H∨2*H≤ G)
+  (p:FifthJet.Local d (G/H) b ν (L/H) V) (hb:b=0)
+  (hν:0<ν)
+  (hM:4*(a+2*G-w-r)≤H*ν∨4*G-2*(r+i)≤H*ν)
+  (hL:H*(ν-ν%2)≤L) (hx:ν-2≤h) (hx4:4≤ν → 3≤ h) :
+  ∃ M:ℤ,(4*(a+2*G-w-r)≤M∨4*G-2*(r+i)≤M) ∧
+   M-H≤L∧M-2*H≤H*h∧(4*G-H<M → 4*G≤L)∧(G≠H → -2*H≤H*V) ∧
+   (G=H → ((M≤H ∧ -4*H≤H*V) ∨
+     (M≤2*H∧2*H≤L∧0≤H*h ∧ -2*H≤H*V) ∨
+     (M≤3*H∧2*H≤L∧H≤H*h ∧ -2*H≤H*V) ∨
+     (4*H≤L∧3*H≤H*h∧last37 d H≤H*V))):=by
+ have hpos:0<H:=by omega
+ refine ⟨H*ν,hM,?_,?_,?_,?_,?_⟩
+ ·have hm:ν%2≤1:=by omega
+  nlinarith only[hL,hm,hH]
+ ·nlinarith only[hx,hH]
+ ·intro hm
+  obtain ⟨m,hm'⟩:=hdiv
+  have a1:4*m-1<ν:=by
+   by_contra! h'
+   nlinarith only[h',hH,hm',hm]
+  have a2:4*m≤ν-ν%2:=by omega
+  nlinarith only[a2,hH,hm',hL]
+ ·exact fun h0 => multiLower37 hH p (by omega)
+ intro hg'
+ have one:G/H=1:=by rw[hg',Int.ediv_self (by omega:H≠0)]
+ have lv : -4≤V:=by
+  cases d<;>simp only[FifthJet.Local] at p<;>omega
+ have mv:2≤ν → -2≤ V:=by
+  intro ht
+  cases d<;>simp only[FifthJet.Local] at p
+  ·exact (p.2.2.2.2 one).2.2.2.1 hb ht
+  ·exact p.1
+  ·omega
+ have hv:4≤ν → last37 d H≤H*V:=by
+  intro ht
+  cases d
+  ·have h4:=(p.2.2.2.2 one).2.2.2.2 hb ht
+   change 4*H≤H*V
+   nlinarith only[h4,hH]
+  ·exact detNear37 hH p hb hg'
+  ·change 0≤H*V
+   rw[p.1,mul_zero]
+ have types:ν=1∨ν=2∨ν=3∨4≤ν:=by omega
+ rcases types with h1|h2|h3|h4
+ ·exact .inl ⟨by rw[h1,mul_one],by nlinarith only[lv,hH]⟩
+ ·have hp:2≤ν-ν%2:=by omega
+  have hv2:=mv (by omega)
+  exact .inr (.inl ⟨by rw[h2,mul_comm],by nlinarith only[hL,hp,hH],
+   by nlinarith only[hH,hx,h2],by nlinarith only[hH,hv2]⟩)
+ ·have hp:2≤ν-ν%2:=by omega
+  have hv2:=mv (by omega)
+  exact .inr (.inr (.inl ⟨by rw[h3,mul_comm],by nlinarith only[hL,hp,hH],
+   by nlinarith only[hH,hx,h3],by nlinarith only[hH,hv2]⟩))
+ ·have hp:4≤ν-ν%2:=by omega
+  exact .inr (.inr (.inr ⟨by nlinarith only[hL,hp,hH],
+   by nlinarith only[hH,hx4 h4],hv h4⟩))
 end
 section
 theorem far_parity6438 {H b K r w L:ℤ} (pos:16≤H)
@@ -776,6 +948,31 @@ structure Info (d:Spec) (m b ν y z:ℤ):Prop where
  mn:2≤ m → b=0 → 0<ν → d.rest+d.multi*ν≤ y
  n3:m=1 → b=0 → 3≤ν → d.near3≤ y
 variable {m b ν y z l:ℤ}
+theorem eInfo (h:FifthJet.Local .e m b ν l y) (p:0< z → 0≤ y):Info eSpec m b ν y z:=by
+ refine ⟨?_,fun a _ => h.2.1 a,h.2.2.1,?_,fun _ _ => h.1,?_,fun _ _ _ => h.1,
+  fun a => (h.2.2.2.2 a).2.2.2.1,fun a => (h.2.2.2.2 a).2.2.2.2,fun _ _ => h.1,
+  ?_,?_,?_,fun _ _ => h.1,?_,?_,fun _ _ => h.1,Or.inl rfl,fun a _ _ => by simpa [eSpec] using h.2.1 a,
+  fun a x n => (h.2.2.2.2 a).2.2.2.1 x (by omega)⟩
+ ·simpa [eSpec] using h.1
+ ·intro _ q; simpa [eSpec] using p q
+ ·intro a h1; exact h.2.2.2.1 a h1.ge (by omega)
+ ·intro a h1; exact (h.2.2.2.2 a).1 (by omega)
+ ·intro a h1; exact (h.2.2.2.2 a).2.1 (by omega)
+ ·intro a h1; exact (h.2.2.2.2 a).2.2.1 (by omega)
+ ·intro a h1; exact (h.2.2.2.2 a).1 (by omega)
+ ·intro a h1; exact ⟨(h.2.2.2.2 a).2.1 (by omega),rfl⟩
+theorem dInfo (h:FifthJet.Local .d m b ν l y) (p:0< z → 0≤ y):Info dSpec m b ν y z:=by
+ have b0 (a:m=1) (c:b=0):=(h.2.2 a).1 (by omega)
+ refine ⟨?_,fun _ _ => h.1,h.2.1,?_,fun _ _ => h.1,fun _ _ => h.1,
+  fun a x _ => b0 a x,fun a x _ => b0 a x,fun a x _ => b0 a x,b0,
+  ?_,fun _ _ => h.1,?_,?_,?_,fun _ _ => ⟨h.1,rfl⟩,fun _ _ => h.1,Or.inl rfl,fun _ _ _ => by simpa [dSpec] using h.1,
+  fun a x _ => b0 a x⟩
+ ·simpa [dSpec] using h.1
+ ·intro _ q; simpa [dSpec] using p q
+ ·intro a h1; exact (h.2.2 a).2.1 (by omega)
+ ·intro a h1; exact (h.2.2 a).2.2 (by omega)
+ ·intro a h1; exact (h.2.2 a).1 (by omega)
+ ·intro a h1; exact (h.2.2 a).2.1 (by omega)
 theorem psiInfo (h42:FifthJet.Trial.Higher42 .psi m b ν y) (pole:m=0 → 0< z → min 0 b≤ y):Info psiSpec m b ν y z:=by
  have h:=h42.1
  have lo (x:0≤ b) : -6≤ y:=by have v:=h.1; omega

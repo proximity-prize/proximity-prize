@@ -152,19 +152,21 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
   (boost:b=1→a=0→m+1≤ k+2*i)
   (tiny:i=0→m=0→a=3→h=1→Z=1→2≤ k):
   3*l+18*Z+max (4*b) (b+3*(a%2))≤18*k+4*a+6*d+60*i:=by
- have si:=p.site
+ have si:0≤i∧i≤e∧e≤1:=by have H:=p.site;clear * - H;omega
  have hm:=p.plane
  have hu:=p.plane_upper
  have kd:=p.determinant
  have ha:=p.leading
  have hh:=p.middle
- have hy:=p.source
+ have hy:0≤y∧y≤1:=by have H:=p.source;clear * - H;omega
  have ht:=p.factor
  have ho:=p.second_factor
  have hθ:=p.wronskian
+ have baseZero:=p.zero_cross gg yy at_node
  by_cases no:b=0∧a%2=0
- ·have old:=p.zero_cross gg yy at_node
-  omega
+ ·have old:=baseZero
+  clear * - baseZero no;omega
+ clear baseZero
  let w:=Z-i
  let u:=k+2*i
  let D:=18*u+4*a+12*d+3*y-24*w
@@ -178,22 +180,26 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
  suffices good:s≤D by
   dsimp[D,u,w,s] at good
   omega
- have lo: -1≤d:=by omega
+ have lo: -1≤d:=by clear * - fac hy ha hh si;omega
+ have ot:o=2*d+y:=by clear * - ho yy;omega
+ have hθ2:θ=2*d+y+2*g:=by clear * - hθ ot;omega
+ have oddcase:b=0→a%2=1:=by clear * - no;omega
+ have zeroH:0≤u:=hm.trans kb
+ clear rel boost ht ho hθ ot no kd
  by_cases z:0<Z
- ·have split:=split6430 p z
-  by_cases neg:d=-1
+ ·by_cases neg:d=-1
   ·have si1:i=1∧a=0∧h = -1∧y=1:=by omega
    have k1:=plus si1.2.1
    have pl:=p.polar_lower
    dsimp[D,w,u] at *
-   rcases split with ac|⟨wm,hr|hg⟩|ac<;>omega
+   rcases split6430 p z with ac|⟨wm,hr|hg⟩|ac<;>omega
   have dp:0≤d:=by omega
   by_cases wp:1≤w
   ·have first (aa:4*w≤a-i+1-y):s≤D:=by
-    have d0:18*u+a+3*h+6*i-6≤D:=by dsimp[D];omega
+    have d0:18*u+a+3*h+6*i-6≤D:=by clear * - fac hy aa;dsimp[D];omega
     by_cases up:1≤u
     ·omega
-    have eq:u=0∧m=0:=by omega
+    have eq:u=0∧m=0:=by clear * - kb hm up;omega
     by_cases ii:i=1
     ·by_cases hh0:h = -1
      ·by_cases al:a≤6
@@ -203,15 +209,15 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
     have i0:i=0:=by omega
     have b0:b=0:=by omega
     have save:=sb b0
-    have odd:a%2=1:=by omega
+    have odd:a%2=1:=oddcase b0
     by_cases small:a+3*h<9
-    ·have opt:(a=7∧h=0∧y=1∧w=1)∨(a=3∧h=1∧y=0∧w=1):=by omega
+    ·have opt:(a=7∧h=0∧y=1∧w=1)∨(a=3∧h=1∧y=0∧w=1):=by rcases p.source with y0|y0 <;> omega
      rcases opt with opt|opt
      ·dsimp[D];omega
      ·have bound:=tiny i0 eq.2 opt.1 opt.2.1 (by dsimp[w] at opt;omega)
       dsimp[u] at eq;omega
     ·omega
-   rcases split with ac|⟨wm,br⟩|ac
+   rcases split6430 p z with ac|⟨wm,br⟩|ac
    ·apply first;dsimp[w];omega
    ·have wm':w≤ m:=wm
     have mp:0< m:=by omega
@@ -244,7 +250,7 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
       ·have:=plus a0;omega
       by_cases ii:i=1
       ·omega
-      ·have save:=sb (by omega);omega
+      ·have save:=sb (by omega);rcases p.source with y0|y0 <;> omega
      ·have g6:m+(m+1)/2+i-2*d-1≤6*g:=by omega
       have d0:18*(u-m)+4*a+4*d+3*y+4*i-4≤D:=by dsimp[D];omega
       by_cases a0:a=0

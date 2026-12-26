@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.EDApplyFast47
-import ProximityPrize.SubmissionBinaryLower.AffineZero68
+import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 import ProximityPrize.SubmissionBinaryLower.PEMoveP48
 
 set_option linter.all false

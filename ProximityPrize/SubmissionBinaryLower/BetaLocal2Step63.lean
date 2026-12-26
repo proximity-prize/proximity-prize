@@ -793,7 +793,7 @@ private theorem frk14001:FQ.allOk 14 frc14001=true:=by decide +kernel
 @[reducible] private noncomputable def frc15000:List FQ.C:=[⟨[fr39,fr206,fr271,fr48,fr49,fr272,fr273,fr26,fr10,fr274,fr275,fr267,fr276,fr16,fr21,fr46],[6002982,18860888,17765380,9771344,4441345,8882690,4040565,11977070,14428494,4040565,5,9430444,4782160,23280,60185,19542688]⟩,⟨[fr120,fr271,fr186,fr446,fr77,fr478,fr497,fr122,fr26,fr10,fr479,fr13,fr525,fr45,fr16,fr480],[2708663,12568792,3016856,5165795,2582860,1011761,3142198,382966,2282789,1410548,2,452312,6284396,9312,24074,10331590]⟩]
 private theorem frk15000:FQ.allOk 15 frc15000=true:=by decide +kernel
 end ProximityPrize.SubmissionBinaryLower
-set_option linter.all false
+
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
@@ -856,6 +856,7 @@ private theorem rowOne68_0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
    ·rcases lt_or_ge (ρ/2) (0) with hh4|hh4
     ·exact FQ.f11 (x10:=0) frk11000 7 f22 f12.2 f21 f4.2 bad f19.1 f19.2 f9 f10 f15 hh4
     ·exact FQ.f11 (x10:=0) frk11000 8 hh4 f22 f14 f16 f13 bad f5 f12.1 f19.2 f9 f10
+
 private theorem rowOne68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(1:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:True) :
@@ -1001,6 +1002,7 @@ private theorem rowOne68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
       ·exact FQ.f11 (x10:=0) frk11002 3 hh4 f16 f13 f3.2 f4.2 bad f22 f18.1 f9 f10 f15
       ·exact FQ.f11 (x10:=0) frk11002 4 hh4 f22 f16 f13 f3.2 bad f18.1 f4.1 f9 f10 f15
  ·exact FQ.f11 (x9:=0) (x10:=0) frk11002 5 f14 f16 bad f25.1 f5 f7 f18.1 f9 f10 f15
+
 private theorem rowOne68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(1:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:True) :
@@ -1059,6 +1061,7 @@ private theorem rowOne68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
       ·exact FQ.f11 (x10:=0) frk11002 13 f20 f4.2 f26 bad f5 f19.1 f19.2 f13 f9 f10 f15
       ·exact FQ.f11 frk11002 14 hh4 f20 f6.2 f26 bad f5 f19.1 f19.2 f13 f9 f10 f15
   ·exact FQ.f11 (x10:=0) frk11002 15 f23 f16 f25.2.2 bad f25.1 f5 f13 f18.1 f9 f10 f15
+
 private theorem rowOne68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(1:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:True) :
@@ -1094,6 +1097,7 @@ private theorem rowOne68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
     ·exact FQ.f3 frk3000 9 f21.2 f14 f17 hh3
     ·exact FQ.f11 (x9:=0) (x10:=0) frk11003 0 hh3 f16 f4.2 bad f14 f5 f19.2 f9 f10 f13
    ·exact FQ.f11 (x9:=0) (x10:=0) frk11003 1 hh1 f4.2 bad f14 f5 f17 f19.2 f9 f10 f13
+
 private theorem rowOne68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(1:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:True) :
@@ -1207,6 +1211,7 @@ private theorem rowOne68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
      ·rcases lt_or_ge t (1) with hh6|hh6
       ·exact FQ.f11 (x10:=0) frk11004 7 hh3 bad f20 f6.1 f5 f18.1 f13 f9 f10 f15 hh6
       ·exact FQ.f11 frk11004 8 hh3 hh6 hh2 f21 f6.2 f19 f4.2 bad f12.1 f15 f9 f10
+
 theorem certOne68 {j:ℕ} (lev:True) :
  CheckTape68 ⟨337903,1359866,-63090,27237,-1422752,1954011,0⟩ corrected65 1 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
@@ -1362,6 +1367,7 @@ private theorem rowFirst68_0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
      ·exact FQ.f1 frk1000 0 f23 f20.1
     ·exact FQ.f11 frk11005 3 hh1 f16 f28 f13 f27 f4.2 bad f23 f5 f9 f10 f15
     ·exact FQ.f11 frk11005 4 hh1 f23 f14 f28 f27 f19.2 f4.2 bad f5 f9 f10 f15
+
 private theorem rowFirst68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=0) :
@@ -1632,6 +1638,7 @@ private theorem rowFirst68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
      ·rcases lt_or_ge (a+y+ρ-2*τ) (-2) with hh5|hh5
       ·exact FQ.f11 frk11006 12 f14 f16 f45 bad f6.1 f26.1 f5 f20.2 f7 f9 f10 hh5
       ·exact FQ.f11 frk11006 13 hh5 f14 f45 f19.2 bad f6.1 f26.1 f5 f7 f9 f10 f15
+
 private theorem rowFirst68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=0) :
@@ -1807,6 +1814,7 @@ private theorem rowFirst68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
         ·exact FQ.f12 frk12001 14 hh7 f21 f22 f16 f38 f3.2 f27 bad f20.2 f4.1 f9 f10 f15
         ·exact FQ.f12 frk12001 15 hh7 f21 f38 f3.2 f27 f4.2 bad f20.1 f20.2 f13 f9 f10 f15
         ·exact FQ.f13 frk13001 6 hh7 hh5 f21 f38 f3.2 f6.2 f27 bad f20.1 f20.2 f15 f13 f9 f10
+
 private theorem rowFirst68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=0) :
@@ -1887,6 +1895,7 @@ private theorem rowFirst68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
      ·rcases lt_or_ge ρ (2) with hh5|hh5
       ·exact FQ.f11 frk11007 8 hh3 f6.2 f22.2 f38 f19.2 f4.2 bad f14 f9 f10 f15 hh5
       ·exact FQ.f11 frk11007 9 hh5 f16 f38 f4.2 bad f14 f6.1 f5 f20.2 f13 f9 f10
+
 private theorem rowFirst68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=0) :
@@ -2038,6 +2047,7 @@ private theorem rowFirst68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
      ·rcases f20 with f20|f20
       ·exact FQ.f13 frk13001 8 hh4 hh5 hh0 hh3 f6.2 f20 f14 f35 bad f5 f12.1 f15 f9 f10
       ·exact FQ.f12 frk12002 16 hh4 hh0 hh3 f22 f20 f35 bad f33.1 f5 f12.1 f9 f10 f15
+
 theorem certFirst68 {j:ℕ} (lev:j=0) :
  CheckTape68 ⟨388976,888269,-77,269393,-956372,956432,808113⟩ corrected65 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
@@ -2150,6 +2160,7 @@ private theorem rowSecond68_0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
       ·exact FQ.f12 frk12003 2 hh3 f23 f13 f39 f19.2 f4.2 bad f5 f11.1 f15 f9 f10
       ·exact FQ.f12 frk12003 3 hh3 f23 f14 f13 f39 f19.2 bad f5 f11.1 f15 f9 f10
       ·exact FQ.f11 frk11008 1 hh3 f23 f39 f13 f19.2 f4.2 bad f5 f11.1 f9 f10 f15
+
 private theorem rowSecond68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
@@ -2360,6 +2371,7 @@ private theorem rowSecond68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
       ·exact FQ.f12 frk12004 7 hh4 f14 f45 f19.2 f4.2 bad f26.1 f5 f11.1 f15 f9 f10
       ·exact FQ.f12 frk12004 8 hh4 f14 f45 f19.2 bad f26.1 f5 f11.1 f7 f15 f9 f10
       ·exact FQ.f11 frk11009 8 hh4 f14 f45 f19.2 f4.2 bad f26.1 f5 f11.1 f9 f10 f15
+
 private theorem rowSecond68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
@@ -2638,6 +2650,7 @@ private theorem rowSecond68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
           ·exact FQ.f11 frk11009 13 hh8 f21 f38 f49 f19.2 f4.2 f27 bad f5 f13 f9 f10
       ·exact FQ.f12 frk12005 11 hh4 f21 f38 f27 f4.2 bad f5 f11.1 f20.2 f13 f9 f10 f15
       ·exact FQ.f14 frk14001 5 hh0 hh4 f21 f38 f6.2 f37 f27 bad f5 f11.1 f20.2 f15 f13 f9 f10
+
 private theorem rowSecond68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
@@ -2702,6 +2715,7 @@ private theorem rowSecond68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
       ·exact FQ.f11 frk11010 3 hh3 hh4 f6.2 f38 f19.2 f4.2 bad f5 f13 f9 f10 f15
       ·exact FQ.f11 frk11010 4 hh3 hh4 f16 f6.2 f38 f19.2 bad f14 f5 f13 f9 f10
       ·exact FQ.f11 (x10:=0) frk11010 5 hh4 f16 f38 f19.2 bad f14 f22.1 f5 f13 f9 f10
+
 private theorem rowSecond68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
@@ -2901,6 +2915,7 @@ private theorem rowSecond68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
        ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh7|hh7
         ·exact FQ.f11 frk11011 4 f22 f16 f47 f33.2 f14 bad f5 f19.1 f13 f9 f10 hh7
         ·exact FQ.f12 frk12007 2 hh7 hh5 f22 f47 f20 f4.2 bad f33.1 f11.1 f13 f9 f10 f15
+
 theorem certSecond68 {j:ℕ} (lev:j=1) :
  CheckTape68 ⟨338581,1291430,-78,149998,-1508368,1508428,1011761⟩ corrected65 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
@@ -2923,7 +2938,7 @@ theorem certSecond68 {j:ℕ} (lev:j=1) :
 private theorem rowLater68_0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+6588854:=by
+ 0  ≤  299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+6588854:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -2974,98 +2989,99 @@ private theorem rowLater68_0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold EarlyReady68 levelBudget64 at eq
   omega
  by_contra! bad64
- have bad : 0 ≤ -1-(299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+6588854) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+6588854) := by clear * - bad64;omega
  rcases f22 with f22|f22
  ·rcases f20 with f20|f20
-  ·exact FQ.f1 frk1000 0 f20.1 f22
+  ·linarith only[f20,f22]
   ·rcases lt_or_ge (τ/2) (1) with hh2|hh2
-   ·exact FQ.f2 frk2000 1 f11.2 f22 hh2
+   ·linarith only[f11,f22,hh2]
    ·rcases lt_or_ge (ρ/2) (0) with hh3|hh3
     ·rcases f21 with f21|f21|f21|f21
-     ·exact FQ.f1 frk1000 0 f21 f22
-     ·exact FQ.f11 (x10:=0) frk11011 5 hh2 f14 f21 f12.2 f4.2 bad f11.1 f9 f10 f15 hh3
-     ·exact FQ.f11 (x9:=0) (x10:=0) frk11011 6 hh2 f21 f13 f4.2 bad f5 f11.1 f9 f10 f15
-     ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 7 f21 f13 f4.2 bad f5 f22 f9 f10 f15
+     ·linarith only[f21,f22]
+     ·linarith only[bad,f0,f10,f11,f12,f14,f15,f21,f4,f9,hh2,hh3]
+     ·linarith only[bad,f10,f11,f13,f15,f21,f4,f5,f9,hh2]
+     ·linarith only[bad,f10,f13,f15,f21,f22,f4,f5,f9]
     ·rcases f23 with f23|f23|f23
-     ·exact FQ.f2 frk2000 2 hh2 f23 f11.1
-     ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 8 f16 f13 f4.2 bad f23 f5 f9 f10 f15
+     ·linarith only[f11,f23,hh2]
+     ·linarith only[bad,f10,f13,f15,f16,f23,f4,f5,f9]
      ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh5|hh5
       ·rcases f37 with f37|f37|f37|f37|f37|f37|f37|f37
-       ·exact FQ.f2 frk2000 2 hh2 f37 f11.1
-       ·exact FQ.f4 frk4000 6 f13 f37 f6.1 f20.2 f7
-       ·exact FQ.f3 frk3000 12 f14 f37 f22 f7
-       ·exact FQ.f4 frk4000 7 f14 f37 f20.1 f20.2 f7
-       ·exact FQ.f6 frk6000 3 hh2 f13 f19.2 f37 f6.1 f11.1 f7
-       ·exact FQ.f6 frk6000 4 f14 f13 f37 f6.1 f20.1 f20.2 f7
-       ·exact FQ.f2 frk2000 9 f29.2 f37 hh5
+       ·linarith only[f11,f37,hh2]
+       ·linarith only[f13,f20,f37,f6,f7]
+       ·linarith only[f0,f14,f22,f37,f7]
+       ·linarith only[f0,f11,f14,f20,f32,f37,f7,hh2]
+       ·linarith only[f11,f13,f19,f33,f37,f6,f7,hh2]
+       ·linarith only[f0,f1,f11,f13,f14,f20,f34,f37,f6,f7,hh2]
+       ·linarith only[f29,f37,hh5]
        ·rcases f36 with f36|f36|f36|f36|f36|f36|f36|f36
-        ·exact FQ.f2 frk2000 2 hh2 f36 f11.1
-        ·exact FQ.f4 frk4000 6 f13 f36 f6.1 f20.2 f7
-        ·exact FQ.f3 frk3000 12 f14 f36 f22 f7
-        ·exact FQ.f4 frk4000 7 f14 f36 f20.1 f20.2 f7
-        ·exact FQ.f6 frk6000 3 hh2 f13 f19.2 f36 f6.1 f11.1 f7
-        ·exact FQ.f6 frk6000 4 f14 f13 f36 f6.1 f20.1 f20.2 f7
-        ·exact FQ.f7 frk7001 0 f36 f27.2 f37 hh5
+        ·linarith only[f11,f36,hh2]
+        ·linarith only[f13,f20,f36,f6,f7]
+        ·linarith only[f0,f14,f22,f36,f7]
+        ·linarith only[f0,f11,f14,f20,f32,f36,f7,hh2]
+        ·linarith only[f11,f13,f19,f33,f36,f6,f7,hh2]
+        ·linarith only[f0,f1,f11,f13,f14,f20,f34,f36,f6,f7,hh2]
+        ·linarith only[f27,f28,f36,f37,hh5]
         ·rcases lt_or_ge ρ (1) with hh8|hh8
-         ·exact FQ.f8 frk8000 5 f23 f14 f37 f36 f6.1 f20.2 hh8 hh5
+         ·linarith only[f0,f1,f14,f20,f23,f28,f36,f37,f6,hh5,hh8]
          ·rcases f17 with f17|f17|f17
-          ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 9 hh8 f16 f13 f17 bad f5 f7 f9 f10
+          ·linarith only[bad,f0,f10,f13,f16,f17,f5,f7,f9,hh8]
           ·rcases lt_or_ge (τ/2) (3) with hh10|hh10
-           ·exact FQ.f2 frk2000 10 f11.2 f17 hh10
+           ·linarith only[f11,f17,hh10]
            ·rcases lt_or_ge ρ (2) with hh11|hh11
-            ·exact FQ.f11 (x9:=0) (x10:=0) frk11011 10 hh10 f23 f14 f16 f4.2 bad f11.1 f9 f10 hh11
+            ·linarith only[bad,f0,f10,f11,f14,f16,f23,f4,f9,hh10,hh11]
             ·rcases lt_or_ge τ (7) with hh12|hh12
-             ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 11 hh11 f16 f13 bad f5 f7 f9 f10 hh12
-             ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 12 hh12 f23 f14 f16 f13 bad f5 f9 f10
-          ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 13 hh8 f23 f14 f13 bad f5 f17 f9 f10
-      ·exact FQ.f13 frk13003 16 hh5 hh3 f16 f13 f6.2 f27.1 f19.2 f4.2 bad f12.1 f29.1 f15 f9 f10
+             ·linarith only[bad,f0,f10,f13,f16,f5,f7,f9,hh11,hh12]
+             ·linarith only[bad,f10,f13,f14,f16,f23,f5,f9,hh12]
+          ·linarith only[bad,f0,f10,f13,f14,f17,f23,f5,f9,hh8]
+      ·linarith only[bad,f0,f1,f10,f12,f13,f15,f16,f19,f27,f28,f29,f4,f6,f9,hh3,hh5]
  ·rcases f20 with f20|f20
-  ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 14 f22 f13 f20.1 f4.2 bad f5 f9 f10 f15
+  ·linarith only[bad,f10,f13,f15,f20,f22,f4,f5,f9]
   ·rcases lt_or_ge (τ/2) (1) with hh2|hh2
-   ·exact FQ.f2 frk2000 1 f11.2 f20.1 hh2
+   ·linarith only[f11,f20,hh2]
    ·rcases f23 with f23|f23|f23
-    ·exact FQ.f2 frk2000 2 hh2 f23 f11.1
-    ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 8 f16 f13 f4.2 bad f23 f5 f9 f10 f15
+    ·linarith only[f11,f23,hh2]
+    ·linarith only[bad,f10,f13,f15,f16,f23,f4,f5,f9]
     ·rcases lt_or_ge (t+4*τ-y+(a+y+ρ-2*τ)) (5) with hh4|hh4
-     ·exact FQ.f7 frk7001 1 hh2 f14 f13 f6.1 f11.1 f20.2 f7 hh4
+     ·linarith only[f0,f1,f11,f13,f14,f20,f34,f6,f7,hh2,hh4]
      ·rcases lt_or_ge (ρ/2) (0) with hh5|hh5
-      ·exact FQ.f11 (x10:=0) frk11011 15 hh2 f23 f12.2 f22 f4.2 bad f11.1 f9 f10 f15 hh5
+      ·linarith only[bad,f0,f10,f11,f12,f15,f22,f23,f4,f9,hh2,hh5]
       ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh6|hh6
        ·rcases f37 with f37|f37|f37|f37|f37|f37|f37|f37
-        ·exact FQ.f2 frk2000 2 hh2 f37 f11.1
-        ·exact FQ.f4 frk4000 6 f13 f37 f6.1 f20.2 f7
-        ·exact FQ.f11 (x10:=0) frk11011 16 hh4 f22 f6.2 f19.2 f4.2 bad f37 f20.1 f9 f10 f15
-        ·exact FQ.f4 frk4000 7 f14 f37 f20.1 f20.2 f7
-        ·exact FQ.f11 (x10:=0) frk11011 17 hh4 f13 f19.2 f4.2 bad f37 f6.1 f20.1 f9 f10 f15
-        ·exact FQ.f5 frk5002 11 hh4 f37
-        ·exact FQ.f2 frk2000 9 f29.2 f37 hh6
+        ·linarith only[f11,f37,hh2]
+        ·linarith only[f13,f20,f37,f6,f7]
+        ·linarith only[bad,f0,f1,f10,f15,f19,f20,f22,f34,f37,f4,f6,f9,hh4]
+        ·linarith only[bad,f0,f1,f10,f14,f15,f20,f32,f34,f37,f5,f6,f7,f9,hh4]
+        ·linarith only[bad,f0,f1,f10,f13,f15,f19,f20,f33,f34,f37,f4,f6,f9,hh4]
+        ·linarith only[f37,hh4]
+        ·linarith only[f29,f37,hh6]
         ·rcases f36 with f36|f36|f36|f36|f36|f36|f36|f36
-         ·exact FQ.f1 frk1000 0 f36 f20.1
-         ·exact FQ.f4 frk4000 6 f13 f36 f6.1 f20.2 f7
-         ·exact FQ.f12 frk12007 3 hh4 f27.2 f22 f6.2 f4.2 f37 bad f36 f20.2 f9 f10 f15 hh6
-         ·exact FQ.f4 frk4000 7 f14 f36 f20.1 f20.2 f7
-         ·clear * - f36 hh2 f19 tt0 mh ha;omega
-         ·exact FQ.f5 frk5002 11 hh4 f36
-         ·exact FQ.f7 frk7001 0 f36 f27.2 f37 hh6
+         ·linarith only[f20,f27,f28,f34,f36,f37,hh4,hh6]
+         ·linarith only[f13,f20,f36,f6,f7]
+         ·linarith only[bad,f0,f1,f10,f15,f20,f22,f27,f28,f34,f36,f37,f4,f6,f9,hh4,hh6]
+         ·linarith only[bad,f0,f1,f10,f14,f15,f20,f32,f34,f36,f5,f6,f7,f9,hh4]
+         ·clear * - f0 f1 f10 f13 f15 f19 f27 f28 f33 f34 f36 f37 f4 f6 f9 hh4 hh6 tt0 ha mh f20;omega
+         ·linarith only[f36,hh4]
+         ·linarith only[f27,f28,f36,f37,hh6]
          ·rcases lt_or_ge τ (3) with hh9|hh9
-          ·exact FQ.f7 frk7001 2 hh4 f37 f36 f20.2 hh9 hh6
+          ·linarith only[f20,f28,f34,f36,f37,hh4,hh6,hh9]
           ·rcases lt_or_ge (τ/2) (2) with hh10|hh10
-           ·exact FQ.f2 frk2000 11 hh9 f11.2 hh10
+           ·linarith only[f11,hh10,hh9]
            ·rcases f17 with f17|f17|f17
-            ·exact FQ.f2 frk2000 3 hh10 f17 f11.1
+            ·linarith only[f11,f17,hh10]
             ·rcases lt_or_ge (τ/2) (3) with hh12|hh12
-             ·exact FQ.f2 frk2000 10 f11.2 f17 hh12
+             ·linarith only[f11,f17,hh12]
              ·rcases lt_or_ge ρ (2) with hh13|hh13
-              ·exact FQ.f11 (x9:=0) (x10:=0) frk11012 0 hh12 f23 f22 f16 f4.2 bad f11.1 f9 f10 hh13
+              ·linarith only[bad,f0,f10,f11,f16,f22,f23,f4,f9,hh12,hh13]
               ·rcases lt_or_ge τ (7) with hh14|hh14
-               ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 11 hh13 f16 f13 bad f5 f7 f9 f10 hh14
-               ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11011 12 hh14 f23 f14 f16 f13 bad f5 f9 f10
-            ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11012 1 hh9 f23 f14 f13 bad f5 f17 f9 f10
-       ·exact FQ.f13 frk13003 16 hh6 hh5 f16 f13 f6.2 f27.1 f19.2 f4.2 bad f12.1 f29.1 f15 f9 f10
+               ·linarith only[bad,f0,f10,f13,f16,f5,f7,f9,hh13,hh14]
+               ·linarith only[bad,f10,f13,f14,f16,f23,f5,f9,hh14]
+            ·linarith only[bad,f10,f13,f14,f17,f23,f5,f9,hh9]
+       ·linarith only[bad,f0,f1,f10,f12,f13,f15,f16,f19,f27,f28,f29,f4,f6,f9,hh5,hh6]
+
 private theorem rowLater68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+3197426:=by
+ 0  ≤  299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+3197426:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -3126,122 +3142,123 @@ private theorem rowLater68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold EarlyReady68 levelBudget64 at eq
   omega
  by_contra! bad64
- have bad : 0 ≤ -1-(299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+3197426) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+3197426) := by clear * - bad64;omega
  rcases f20 with f20|f20
  ·rcases f26 with f26|f26
   ·rcases lt_or_ge t (0) with hh3|hh3
-   ·exact FQ.f4 frk4000 8 f13 f6.1 f7 f19.1 hh3
+   ·linarith only[f13,f19,f6,f7,hh3]
    ·rcases lt_or_ge (2*a+5*ρ-2*τ) (-1) with hh4|hh4
-    ·exact FQ.f3 frk3000 0 f26 hh4
+    ·linarith only[f2,f26,hh4]
     ·rcases lt_or_ge ρ (0) with hh5|hh5
      ·rcases lt_or_ge (a/2) (1) with hh6|hh6
-      ·exact FQ.f5 frk5000 9 hh4 f3.1 f4.2 f8 hh5 hh6
+      ·linarith only[f0,f2,f3,f4,f8,hh4,hh5,hh6]
       ·rcases lt_or_ge (t/2) (1) with hh7|hh7
-       ·exact FQ.f7 frk7001 3 hh6 f13 f3.2 f32.2 f6.1 f19.1 f4.1 hh7
+       ·linarith only[f13,f19,f3,f32,f4,f6,hh6,hh7]
        ·rcases lt_or_ge (a+y+ρ-2*τ) (3) with hh8|hh8
-        ·exact FQ.f11 frk11012 2 hh4 hh7 f6.2 f20.1 f4.2 bad f32.1 f19.1 f9 f10 f15 hh8
+        ·linarith only[bad,f0,f1,f10,f15,f19,f2,f20,f32,f4,f6,f9,hh4,hh7,hh8]
         ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (2) with hh9|hh9
-         ·exact FQ.f5 frk5002 12 hh8 f31.2 hh9
+         ·linarith only[f31,hh8,hh9]
          ·rcases lt_or_ge (t/2) (2) with hh10|hh10
-          ·exact FQ.f12 frk12007 4 hh9 f13 f32.2 f20.2 f4.2 bad f31.1 f6.1 f8 f9 f10 f15 hh10
+          ·linarith only[bad,f0,f1,f10,f13,f15,f20,f31,f32,f4,f6,f8,f9,hh10,hh9]
           ·rcases f22 with f22|f22
-           ·exact FQ.f1 frk1000 0 f20.1 f22
+           ·linarith only[f20,f22]
            ·rcases lt_or_ge (2*a+5*ρ-2*τ) (0) with hh12|hh12
-            ·exact FQ.f11 frk11012 3 hh10 f22 f6.2 f20.1 f20.2 f4.2 bad f32.1 f9 f10 f15 hh12
+            ·linarith only[bad,f10,f15,f2,f20,f22,f32,f4,f6,f9,hh10,hh12]
             ·rcases lt_or_ge ρ (-3) with hh13|hh13
              ·rcases lt_or_ge (a/2) (5) with hh14|hh14
-              ·exact FQ.f5 frk5002 13 hh12 f3.1 f4.2 f8 hh13 hh14
+              ·linarith only[f0,f2,f3,f4,f8,hh12,hh13,hh14]
               ·rcases lt_or_ge t (5) with hh15|hh15
-               ·exact FQ.f6 frk6002 1 hh14 f13 f3.2 f6.1 f19.1 f4.1 hh15
+               ·linarith only[f13,f19,f3,f4,f6,hh14,hh15]
                ·rcases lt_or_ge (t/2) (3) with hh16|hh16
-                ·exact FQ.f2 frk2000 12 hh15 f32.2 hh16
+                ·linarith only[f32,hh15,hh16]
                 ·rcases lt_or_ge (a%2) (1) with hh17|hh17
-                 ·exact FQ.f11 frk11012 4 hh16 f22 f13 f6.2 f20.1 f20.2 bad f32.1 f9 f10 f15 hh17
+                 ·linarith only[bad,f10,f13,f15,f20,f22,f32,f6,f9,hh16,hh17]
                  ·rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh18|hh18
-                  ·exact FQ.f11 frk11012 5 hh16 f22 f6.2 f20.1 f20.2 f4.2 bad f32.1 f9 f10 f15 hh18
+                  ·linarith only[bad,f10,f15,f2,f20,f22,f32,f4,f6,f9,hh16,hh18]
                   ·rcases lt_or_ge a (14) with hh19|hh19
-                   ·exact FQ.f11 (x8:=0) (x9:=0) (x10:=0) frk11012 6 hh18 f13 f20.1 f4.2 bad f9 f10 f15 hh19
+                   ·linarith only[bad,f10,f13,f15,f2,f20,f4,f9,hh18,hh19]
                    ·rcases lt_or_ge (a/2) (7) with hh20|hh20
-                    ·exact FQ.f3 frk3002 6 hh19 f3.1 f4.2 hh20
+                    ·linarith only[f3,f4,hh19,hh20]
                     ·rcases lt_or_ge (t/2) (4) with hh21|hh21
-                     ·exact FQ.f7 frk7001 4 hh17 hh20 f13 f3.2 f32.2 f6.1 f19.1 hh21
-                     ·exact FQ.f11 frk11012 7 hh21 f22 f13 f6.2 f20.1 f20.2 f4.2 bad f32.1 f9 f10 f15
-             ·exact FQ.f11 frk11012 8 hh12 hh13 hh10 f6.2 f20.1 f20.2 f4.2 bad f32.1 f9 f10 f15
-     ·exact FQ.f11 (x10:=0) frk11012 9 hh5 hh3 f13 f6.2 f20.1 f20.2 bad f5 f9 f10 f15
-  ·exact FQ.f1 frk1000 0 f20.1 f26.2
+                     ·linarith only[f13,f19,f3,f32,f6,hh17,hh20,hh21]
+                     ·linarith only[bad,f10,f13,f15,f20,f22,f32,f4,f6,f9,hh21]
+             ·linarith only[bad,f0,f10,f15,f2,f20,f32,f4,f6,f9,hh10,hh12,hh13]
+     ·linarith only[bad,f0,f10,f13,f15,f20,f5,f6,f9,hh3,hh5]
+  ·linarith only[f20,f26]
  ·rcases lt_or_ge (τ/2) (1) with hh2|hh2
-  ·exact FQ.f2 frk2000 1 f11.2 f20.1 hh2
+  ·linarith only[f11,f20,hh2]
   ·rcases lt_or_ge (4*a+3*y+4*ρ+1) (6) with hh3|hh3
-   ·exact FQ.f5 frk5002 14 hh2 f14 f11.1 f20.2 f7 hh3
+   ·linarith only[f0,f11,f14,f20,f38,f7,hh2,hh3]
    ·rcases f21 with f21|f21|f21|f21
-    ·exact FQ.f1 frk1000 0 f21 f20.1
+    ·linarith only[f20,f21]
     ·rcases lt_or_ge (t+4*τ-y+(a+y+ρ-2*τ)) (5) with hh5|hh5
-     ·exact FQ.f7 frk7001 5 hh3 hh2 f13 f19.2 f6.1 f11.1 f7 hh5
+     ·linarith only[f1,f11,f13,f19,f38,f40,f6,f7,hh2,hh3,hh5]
      ·rcases lt_or_ge (ρ/2) (0) with hh6|hh6
-      ·exact FQ.f11 (x10:=0) frk11012 10 hh2 f14 f21 f12.2 f4.2 bad f11.1 f9 f10 f15 hh6
+      ·linarith only[bad,f0,f10,f11,f12,f14,f15,f21,f4,f9,hh2,hh6]
       ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh7|hh7
        ·rcases f43 with f43|f43|f43|f43|f43|f43|f43|f43
-        ·exact FQ.f2 frk2000 2 hh2 f43 f11.1
-        ·exact FQ.f4 frk4000 6 f13 f43 f6.1 f20.2 f7
-        ·exact FQ.f11 (x10:=0) frk11012 11 hh5 f14 f6.2 f19.2 bad f43 f5 f20.1 f9 f10 f15
-        ·exact FQ.f3 frk3002 7 hh3 f43
-        ·exact FQ.f11 (x10:=0) frk11012 12 hh5 f13 f19.2 f4.2 bad f43 f6.1 f20.1 f9 f10 f15
-        ·exact FQ.f5 frk5002 11 hh5 f43
-        ·exact FQ.f2 frk2000 9 f35.2 f43 hh7
+        ·linarith only[f11,f43,hh2]
+        ·linarith only[f13,f20,f43,f6,f7]
+        ·linarith only[bad,f0,f1,f10,f14,f15,f19,f20,f40,f43,f5,f6,f9,hh5]
+        ·linarith only[f43,hh3]
+        ·linarith only[bad,f0,f1,f10,f13,f15,f19,f20,f39,f4,f40,f43,f6,f9,hh5]
+        ·linarith only[f43,hh5]
+        ·linarith only[f35,f43,hh7]
         ·rcases f42 with f42|f42|f42|f42|f42|f42|f42|f42
-         ·exact FQ.f1 frk1000 0 f42 f20.1
-         ·exact FQ.f4 frk4000 6 f13 f42 f6.1 f20.2 f7
-         ·exact FQ.f12 frk12007 5 hh5 f14 f33.2 f6.2 f43 bad f42 f5 f20.2 f9 f10 f15 hh7
-         ·exact FQ.f3 frk3002 7 hh3 f42
-         ·clear * - f42 hh2 f19 tt0 mh ha;omega
-         ·exact FQ.f5 frk5002 11 hh5 f42
-         ·exact FQ.f7 frk7001 0 f42 f33.2 f43 hh7
+         ·linarith only[f20,f33,f34,f40,f42,f43,hh5,hh7]
+         ·linarith only[f13,f20,f42,f6,f7]
+         ·linarith only[bad,f0,f1,f10,f14,f15,f20,f33,f34,f40,f42,f43,f5,f6,f9,hh5,hh7]
+         ·linarith only[f42,hh3]
+         ·clear * - f0 f1 f10 f13 f15 f19 f33 f34 f39 f4 f40 f42 f43 f6 f9 hh5 hh7 tt0 ha mh f20;omega
+         ·linarith only[f42,hh5]
+         ·linarith only[f33,f34,f42,f43,hh7]
          ·rcases lt_or_ge (τ/2) (2) with hh10|hh10
-          ·exact FQ.f8 frk8000 6 hh5 f11.2 f43 f42 f20.2 hh10 hh7
+          ·linarith only[f11,f20,f34,f40,f42,f43,hh10,hh5,hh7]
           ·rcases f26 with f26|f26
            ·rcases f17 with f17|f17|f17
-            ·exact FQ.f2 frk2000 3 hh10 f17 f11.1
+            ·linarith only[f11,f17,hh10]
             ·rcases lt_or_ge (τ/2) (3) with hh13|hh13
-             ·exact FQ.f2 frk2000 10 f11.2 f17 hh13
+             ·linarith only[f11,f17,hh13]
              ·rcases lt_or_ge (2*a+5*ρ-2*τ) (-1) with hh14|hh14
-              ·exact FQ.f3 frk3000 0 f26 hh14
+              ·linarith only[f2,f26,hh14]
               ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-4) with hh15|hh15
                ·rcases lt_or_ge τ (7) with hh16|hh16
-                ·exact FQ.f5 frk5002 15 hh14 f31.2 f20.2 f7 hh16 hh15
+                ·linarith only[f0,f1,f2,f20,f31,f7,hh14,hh15,hh16]
                 ·rcases lt_or_ge (τ/2) (4) with hh17|hh17
-                 ·exact FQ.f2 frk2000 13 hh16 f11.2 hh17
+                 ·linarith only[f11,hh16,hh17]
                  ·rcases f18 with f18|f18|f18
-                  ·exact FQ.f2 frk2000 14 hh17 f18 f11.1
+                  ·linarith only[f11,f18,hh17]
                   ·rcases lt_or_ge (τ/2) (5) with hh19|hh19
-                   ·exact FQ.f2 frk2000 15 f11.2 f18 hh19
+                   ·linarith only[f11,f18,hh19]
                    ·rcases lt_or_ge ρ (4) with hh20|hh20
-                    ·exact FQ.f11 (x9:=0) (x10:=0) frk11012 13 hh14 hh19 f21 f16 f4.2 bad f11.1 f9 f10 hh20
+                    ·linarith only[bad,f0,f10,f11,f16,f2,f21,f4,f9,hh14,hh19,hh20]
                     ·rcases lt_or_ge (τ/2) (6) with hh21|hh21
-                     ·exact FQ.f11 (x9:=0) (x10:=0) frk11012 14 hh20 f16 f13 f11.2 bad f5 f7 f9 f10 hh21
-                     ·exact FQ.f11 (x9:=0) (x10:=0) frk11012 15 hh14 hh21 f21 f16 f13 bad f5 f11.1 f9 f10
-                  ·exact FQ.f11 (x9:=0) (x10:=0) frk11012 16 hh14 hh17 f21 f13 bad f5 f11.1 f18 f9 f10
+                     ·linarith only[bad,f0,f10,f11,f13,f16,f5,f7,f9,hh20,hh21]
+                     ·linarith only[bad,f10,f11,f13,f16,f2,f21,f5,f9,hh14,hh21]
+                  ·linarith only[bad,f10,f11,f13,f18,f2,f21,f5,f9,hh14,hh17]
                ·rcases lt_or_ge (t/2) (1) with hh16|hh16
-                ·exact FQ.f13 frk13003 17 hh15 hh13 f16 f13 f32.2 f19.2 bad f31.1 f6.1 f5 f11.1 f9 f10 hh16
-                ·exact FQ.f12 frk12007 6 hh14 hh16 hh13 f21 f16 f6.2 f19.2 f4.2 bad f11.1 f32.1 f9 f10
-            ·exact FQ.f11 (x9:=0) (x10:=0) frk11012 17 hh10 f26 f21 f13 bad f5 f11.1 f17 f9 f10
-           ·exact FQ.f11 (x9:=0) (x10:=0) frk11013 0 hh10 f14 f16 bad f26.1 f5 f11.1 f7 f9 f10
+                ·linarith only[bad,f0,f1,f10,f11,f13,f16,f19,f31,f32,f5,f6,f9,hh13,hh15,hh16]
+                ·linarith only[bad,f10,f11,f16,f19,f2,f21,f32,f4,f6,f9,hh13,hh14,hh16]
+            ·linarith only[bad,f10,f11,f13,f17,f21,f26,f5,f9,hh10]
+           ·linarith only[bad,f10,f11,f14,f16,f26,f5,f7,f9,hh10]
        ·rcases lt_or_ge (excess65 2 τ) (2) with hh8|hh8
         ·rcases lt_or_ge (t/2) (1) with hh9|hh9
-         ·exact FQ.f14 frk14001 7 hh7 hh2 f13 f32.2 f33.1 f19.2 bad f6.1 f5 f35.1 f11.1 f15 f9 f10 hh9
+         ·linarith only[bad,f0,f1,f10,f11,f13,f15,f19,f32,f33,f34,f35,f5,f6,f9,hh2,hh7,hh9]
          ·rcases f26 with f26|f26
           ·rcases lt_or_ge (2*a+5*ρ-2*τ) (-1) with hh11|hh11
-           ·exact FQ.f3 frk3000 0 f26 hh11
+           ·linarith only[f2,f26,hh11]
            ·rcases lt_or_ge (τ/2) (2) with hh12|hh12
-            ·exact FQ.f13 frk13004 0 hh11 hh6 hh9 f16 f6.2 f11.2 f19.2 f4.2 bad f12.1 f32.1 f9 f10 hh12
-            ·exact FQ.f3 frk3002 8 hh12 f16 f11.1 hh8
-          ·exact FQ.f11 frk11013 1 hh9 f14 f16 f6.2 f19.2 bad f26.1 f5 f32.1 f9 f10 f15
-        ·exact FQ.f12 frk12007 7 hh7 hh8 f21 f16 f13 f6.2 f33.1 f19.2 f4.2 bad f35.1 f9 f10
-    ·exact FQ.f11 (x9:=0) (x10:=0) frk11013 2 hh2 f21 f13 f4.2 bad f5 f11.1 f9 f10 f15
-    ·exact FQ.f11 (x9:=0) (x10:=0) frk11013 3 hh2 f21 f13 f4.2 bad f5 f11.1 f9 f10 f15
+            ·linarith only[bad,f0,f10,f11,f12,f16,f19,f2,f32,f4,f6,f9,hh11,hh12,hh6,hh9]
+            ·linarith only[f11,f16,hh12,hh8]
+          ·linarith only[bad,f10,f14,f15,f16,f19,f26,f32,f5,f6,f9,hh9]
+        ·linarith only[bad,f0,f1,f10,f13,f16,f19,f21,f33,f34,f35,f4,f6,f9,hh7,hh8]
+    ·linarith only[bad,f10,f11,f13,f15,f21,f4,f5,f9,hh2]
+    ·linarith only[bad,f10,f11,f13,f15,f21,f4,f5,f9,hh2]
+
 private theorem rowLater68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))-191483*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+ 0  ≤  299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))-191483*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -3276,47 +3293,48 @@ private theorem rowLater68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f42 : 0 ≤ (4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1) ∧ 0 ≤ -((4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1)) := by omega
  have f44 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by omega
  by_contra! bad64
- have bad : 0 ≤ -1-(299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))-191483*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))-191483*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
  rcases f26 with f26|f26
  ·rcases f20 with f20|f20
-  ·exact FQ.f11 (x9:=0) (x10:=0) frk11013 4 f26.1 f20.1 f26.2 f14 bad f5 f13 f9 f10 f15
+  ·linarith only[bad,f10,f13,f14,f15,f20,f26,f5,f9]
   ·rcases lt_or_ge (t/2) (1) with hh4|hh4
-   ·exact FQ.f5 frk5002 16 f36.2 f6.1 f20.2 f7 f13 hh4
-   ·exact FQ.f12 frk12007 8 hh4 f16 f6.2 f26.1 f26.2 f14 f19.2 bad f5 f36.1 f9 f10 f15
+   ·linarith only[f13,f20,f36,f6,f7,hh4]
+   ·linarith only[bad,f10,f14,f15,f16,f19,f26,f36,f5,f6,f9,hh4]
  ·rcases lt_or_ge t (1) with hh1|hh1
-  ·exact FQ.f4 frk4000 16 f6.1 f26.1 f19.1 f13 hh1
+  ·linarith only[f13,f19,f26,f6,hh1]
   ·rcases lt_or_ge (t/2) (1) with hh2|hh2
-   ·exact FQ.f2 frk2000 7 hh1 f36.2 hh2
+   ·linarith only[f36,hh1,hh2]
    ·rcases f20 with f20|f20
     ·rcases f22 with f22|f22
-     ·exact FQ.f1 frk1000 0 f20.1 f22
+     ·linarith only[f20,f22]
      ·rcases lt_or_ge (a/2) (2) with hh5|hh5
-      ·exact FQ.f13 frk13004 1 hh2 f22 f3.1 f6.2 f20.1 f20.2 f27 f4.2 bad f36.1 f15 f9 f10 hh5
+      ·linarith only[bad,f10,f15,f20,f22,f27,f3,f36,f4,f6,f9,hh2,hh5]
       ·rcases lt_or_ge (2*a+5*ρ-2*τ) (2) with hh6|hh6
-       ·exact FQ.f11 (x10:=0) frk11013 5 hh5 f22 f3.2 f20.1 f27 bad f13 f9 f10 f15 hh6
-       ·exact FQ.f11 (x9:=0) (x10:=0) frk11013 6 hh6 f22 f20.1 f4.2 f27 bad f13 f9 f10 f15
+       ·linarith only[bad,f10,f13,f15,f2,f20,f22,f27,f3,f9,hh5,hh6]
+       ·linarith only[bad,f10,f13,f15,f2,f20,f22,f27,f4,f9,hh6]
     ·rcases f21 with f21|f21|f21|f21
-     ·exact FQ.f1 frk1000 0 f21 f20.1
+     ·linarith only[f20,f21]
      ·rcases lt_or_ge (4*a+3*y+4*ρ+1) (9) with hh7|hh7
-      ·exact FQ.f11 (x10:=0) frk11013 7 f21 f14 f26.2.2 bad f26.1 f5 f20.2 f9 f10 f15 hh7
+      ·linarith only[bad,f0,f10,f14,f15,f20,f21,f26,f27,f42,f5,f9,hh7]
       ·rcases lt_or_ge τ (2) with hh8|hh8
-       ·exact FQ.f12 frk12007 9 hh7 hh2 f21 f6.2 f27 f19.2 f4.2 bad f36.1 f9 f10 f15 hh8
+       ·linarith only[bad,f0,f10,f15,f19,f21,f27,f36,f4,f42,f6,f9,hh2,hh7,hh8]
        ·rcases lt_or_ge (4*a+3*y+4*ρ+1) (10) with hh9|hh9
-        ·exact FQ.f4 frk4002 0 hh8 f14 f26.1 f20.2 hh9
+        ·linarith only[f0,f14,f20,f26,f42,hh8,hh9]
         ·rcases lt_or_ge (t+4*τ-y+(a+y+ρ-2*τ)) (8) with hh11|hh11
-         ·exact FQ.f6 frk6002 2 hh9 hh8 hh2 f19.2 f36.1 hh11
+         ·linarith only[f1,f19,f36,f42,f44,hh11,hh2,hh8,hh9]
          ·rcases lt_or_ge ρ (1) with hh12|hh12
-          ·exact FQ.f11 (x9:=0) (x10:=0) frk11013 8 hh8 f21 f14 f4.2 f27 bad f9 f10 f15 hh12
+          ·linarith only[bad,f0,f10,f14,f15,f21,f27,f4,f9,hh12,hh8]
           ·rcases f17 with f17|f17|f17
-           ·exact FQ.f12 frk12007 10 hh12 hh2 f16 f6.2 f27 f19.2 f4.2 f17 bad f5 f36.1 f9 f10
-           ·exact FQ.f12 frk12007 11 hh2 f21 f16 f6.2 f27 f19.2 f4.2 bad f5 f17 f36.1 f9 f10
-           ·exact FQ.f11 frk11013 9 hh11 f21 f6.2 f27 f19.2 f4.2 bad f5 f17 f13 f9 f10
-     ·exact FQ.f12 frk12007 12 hh2 f21 f6.2 f27 f19.2 f4.2 bad f20.1 f36.1 f13 f9 f10 f15
-     ·exact FQ.f11 (x9:=0) (x10:=0) frk11013 10 f21 f4.2 f27 bad f5 f20.1 f13 f9 f10 f15
+           ·linarith only[bad,f0,f10,f16,f17,f19,f27,f36,f4,f5,f6,f9,hh12,hh2]
+           ·linarith only[bad,f10,f16,f17,f19,f21,f27,f36,f4,f5,f6,f9,hh2]
+           ·linarith only[bad,f0,f1,f10,f13,f17,f19,f21,f27,f4,f44,f5,f6,f9,hh11]
+     ·linarith only[bad,f10,f13,f15,f19,f20,f21,f27,f36,f4,f6,f9,hh2]
+     ·linarith only[bad,f10,f13,f15,f20,f21,f27,f4,f5,f9]
+
 private theorem rowLater68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))-4158918:=by
+ 0  ≤  299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))-4158918:=by
  have mn:=s.mn
  have hn:=s.nn
  have tt0:=s.intt
@@ -3343,22 +3361,23 @@ private theorem rowLater68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f24 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
  have f25 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))-4158918) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))-4158918) := by clear * - bad64;omega
  rcases lt_or_ge t (1) with hh0|hh0
- ·exact FQ.f4 frk4000 16 f6.1 f22.1 f19.1 f13 hh0
+ ·linarith only[f13,f19,f22,f6,hh0]
  ·rcases f20 with f20|f20
-  ·exact FQ.f11 (x10:=0) frk11013 11 hh0 f6.2 f22.2 f20.1 f20.2 f4.2 bad f14 f9 f10 f15
+  ·linarith only[bad,f10,f14,f15,f20,f22,f4,f6,f9,hh0]
   ·rcases lt_or_ge (τ/2) (1) with hh2|hh2
-   ·exact FQ.f2 frk2000 1 f11.2 f20.1 hh2
+   ·linarith only[f11,f20,hh2]
    ·rcases lt_or_ge (t/2) (1) with hh3|hh3
-    ·exact FQ.f2 frk2000 7 hh0 f25.2 hh3
+    ·linarith only[f25,hh0,hh3]
     ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (0) with hh4|hh4
-     ·exact FQ.f12 frk12007 13 hh3 f16 f24.2 f6.2 f22.2 f19.2 f4.2 bad f14 f25.1 f9 f10 hh4
-     ·exact FQ.f13 frk13004 2 hh4 hh3 hh2 f6.2 f22.2 f19.2 f4.2 bad f24.1 f11.1 f25.1 f15 f9 f10
+     ·linarith only[bad,f0,f1,f10,f14,f16,f19,f22,f24,f25,f4,f6,f9,hh3,hh4]
+     ·linarith only[bad,f0,f1,f10,f11,f15,f19,f22,f24,f25,f4,f6,f9,hh2,hh3,hh4]
+
 private theorem rowLater68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+0:=by
+ 0  ≤  299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+0:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -3392,7 +3411,7 @@ private theorem rowLater68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - yl yh;omega
  have f20 : 0 ≤ -τ ∨ 0 ≤ -y := by clear * - yu;omega
  have f24 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ -(a%2) ∨ 0 ≤ -ρ-2 ∧ 0 ≤ 3*a-8*τ := by clear * - pos d;omega
- have f30 : 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ τ-1 ∨ 0 ≤ -a := by have hτ:=s.ht;clear * - d e0 hτ;omega
+ have f30 : 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ τ-1 ∨ 0 ≤ -a := by clear * - d e0 ht;omega
  have f31 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y ∨ 0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H ∨ 0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by clear * - ext0;omega
  have f33 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
  have f34 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
@@ -3417,125 +3436,126 @@ private theorem rowLater68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold EarlyReady68 levelBudget64 at eq
   omega
  by_contra! bad64
- have bad : 0 ≤ -1-(299862*((8*a+20*ρ-8*τ))+1733907*(H)-132803*(a)-1598482*(τ)+1998660*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(299952*((8*a+20*ρ-8*τ))+1733541*(H)-133157*(a)-1599516*(τ)+1999534*((excess65 2 τ))+4656*(i)+12037*(m)-931430*((a%2))+0) := by clear * - bad64;omega
  rcases lt_or_ge (4*a+3*y+4*ρ+1) (2) with hh0|hh0
- ·exact FQ.f11 (x9:=0) (x10:=0) frk11013 12 f14 bad f5 f7 f19.1 f13 f9 f10 f15 hh0
+ ·linarith only[bad,f0,f10,f13,f14,f15,f19,f40,f5,f7,f9,hh0]
  ·rcases lt_or_ge (t+4*τ-y) (0) with hh1|hh1
-  ·exact FQ.f5 frk5001 9 f19.2 f6.1 f7 f8 f13 hh1
+  ·linarith only[f13,f19,f41,f6,f7,f8,hh1]
   ·rcases lt_or_ge (t+4*τ-y+(a+y+ρ-2*τ)) (1) with hh2|hh2
-   ·exact FQ.f6 frk6002 3 hh0 hh1 f6.1 f7 f13 hh2
+   ·linarith only[f1,f13,f40,f41,f42,f6,f7,hh0,hh1,hh2]
    ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (1) with hh3|hh3
     ·rcases f31 with f31|f31|f31
      ·rcases f20 with f20|f20
-      ·exact FQ.f11 frk11013 13 hh2 f33.2 f6.2 f20 bad f31 f5 f19.1 f9 f10 f15 hh3
+      ·linarith only[bad,f0,f1,f10,f15,f19,f20,f31,f33,f42,f5,f6,f9,hh2,hh3]
       ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (0) with hh6|hh6
        ·rcases lt_or_ge (τ/2) (1) with hh7|hh7
-        ·exact FQ.f6 frk6002 4 hh0 f33.2 f11.2 f19.1 hh7 hh6
+        ·linarith only[f1,f11,f19,f33,f40,hh0,hh6,hh7]
         ·rcases lt_or_ge (4*a+3*y+4*ρ+1) (5) with hh8|hh8
-         ·exact FQ.f5 frk5002 17 hh7 f14 f11.1 f7 f19.1 hh8
+         ·linarith only[f0,f11,f14,f19,f40,f7,hh7,hh8]
          ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh9|hh9
           ·rcases lt_or_ge τ (3) with hh10|hh10
-           ·exact FQ.f5 frk5003 0 hh8 f33.2 f19.1 hh10 hh9
+           ·linarith only[f1,f19,f33,f40,hh10,hh8,hh9]
            ·rcases lt_or_ge (τ/2) (2) with hh11|hh11
-            ·exact FQ.f2 frk2000 11 hh10 f11.2 hh11
+            ·linarith only[f11,hh10,hh11]
             ·rcases f17 with f17|f17|f17
-             ·exact FQ.f2 frk2000 3 hh11 f17 f11.1
+             ·linarith only[f11,f17,hh11]
              ·rcases lt_or_ge (τ/2) (3) with hh13|hh13
-              ·exact FQ.f2 frk2000 10 f11.2 f17 hh13
+              ·linarith only[f11,f17,hh13]
               ·rcases lt_or_ge (4*a+3*y+4*ρ+1) (11) with hh14|hh14
-               ·exact FQ.f5 frk5003 1 hh13 f14 f11.1 f7 f19.1 hh14
+               ·linarith only[f0,f11,f14,f19,f40,f7,hh13,hh14]
                ·rcases lt_or_ge (t+4*τ-y+(a+y+ρ-2*τ)) (15) with hh15|hh15
-                ·exact FQ.f7 frk7001 6 hh14 hh13 f20 f6.1 f11.1 f7 f13 hh15
+                ·linarith only[f1,f11,f13,f20,f40,f42,f6,f7,hh13,hh14,hh15]
                 ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/2) (-4) with hh16|hh16
                  ·rcases f44 with f44|f44|f44|f44|f44|f44|f44|f44
-                  ·exact FQ.f1 frk1000 7 f44 f17
-                  ·exact FQ.f4 frk4001 3 f44 f6.1 f7 f19.1 f13
-                  ·exact FQ.f6 frk6002 5 hh14 hh15 f35.2 f44 f17 hh16
-                  ·exact FQ.f3 frk3002 9 hh14 f44
-                  ·clear * - f44 hh13 yl yh tt0 mh ha;omega
-                  ·exact FQ.f5 frk5003 2 hh15 f44
-                  ·exact FQ.f6 frk6002 6 f44 f35.2 hh16
+                  ·linarith only[f17,f44]
+                  ·linarith only[f13,f19,f44,f6,f7]
+                  ·linarith only[f17,f35,f40,f42,f44,hh14,hh15,hh16]
+                  ·linarith only[f44,hh14]
+                  ·clear * - f0 f1 f10 f13 f15 f35 f4 f41 f42 f44 f5 f6 f9 hh15 hh16 tt0 ha mh f17 yl yh;omega
+                  ·linarith only[f44,hh15]
+                  ·linarith only[f35,f44,hh16]
                   ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-2) with hh18|hh18
                    ·rcases f45 with f45|f45|f45|f45|f45|f45|f45|f45
-                    ·exact FQ.f1 frk1000 7 f45 f17
-                    ·exact FQ.f4 frk4001 3 f45 f6.1 f7 f19.1 f13
-                    ·exact FQ.f6 frk6002 7 hh14 hh15 f44 f45 f17 hh16
-                    ·exact FQ.f3 frk3002 9 hh14 f45
-                    ·clear * - f45 hh13 yl yh tt0 mh ha;omega
-                    ·exact FQ.f5 frk5003 2 hh15 f45
-                    ·exact FQ.f1 frk1000 8 f45 hh16
+                    ·linarith only[f17,f45]
+                    ·linarith only[f13,f19,f45,f6,f7]
+                    ·linarith only[f17,f40,f42,f44,f45,hh14,hh15,hh16]
+                    ·linarith only[f45,hh14]
+                    ·clear * - f0 f1 f10 f13 f15 f4 f41 f42 f44 f45 f5 f6 f9 hh15 hh16 tt0 ha mh f17 yl yh;omega
+                    ·linarith only[f45,hh15]
+                    ·linarith only[f36,f45,hh16]
                     ·rcases f18 with f18|f18|f18
-                     ·exact FQ.f8 frk8000 7 f14 f18 f45 f44 f6.1 f7 f19.1 f13 hh18
+                     ·linarith only[f0,f1,f13,f14,f18,f19,f36,f44,f45,f6,f7,hh18]
                      ·rcases lt_or_ge (τ/2) (5) with hh21|hh21
-                      ·exact FQ.f2 frk2000 15 f11.2 f18 hh21
-                      ·exact FQ.f11 (x10:=0) frk11013 14 hh21 f16 f14 bad f31 f5 f11.1 f19.1 f13 f9 f10
-                     ·exact FQ.f11 frk11013 15 hh14 hh15 bad f31 f44 f5 f18 f19.1 f13 f9 f10 hh16
-                   ·exact FQ.f2 frk2000 16 hh18 f37.1 hh16
+                      ·linarith only[f11,f18,hh21]
+                      ·linarith only[bad,f10,f11,f13,f14,f16,f19,f31,f5,f9,hh21]
+                     ·linarith only[bad,f0,f10,f13,f18,f19,f31,f40,f42,f44,f5,f9,hh14,hh15,hh16]
+                   ·linarith only[f36,f37,hh16,hh18]
                  ·rcases lt_or_ge (a/2) (1) with hh17|hh17
                   ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-4) with hh18|hh18
-                   ·exact FQ.f13 frk13004 3 hh16 f16 f3.1 f33.2 f6.2 f20 f14 f35.1 f4.2 bad f9 f10 hh18 hh17
-                   ·exact FQ.f12 frk12007 14 hh18 hh13 f16 f3.1 f20 f4.2 bad f33.1 f11.1 f13 f9 f10 hh17
-                  ·exact FQ.f11 frk11013 16 hh17 hh13 f16 f3.2 bad f31 f11.1 f19.1 f4.1 f13 f9 f10
-             ·exact FQ.f11 (x10:=0) frk11013 17 hh11 f14 bad f31 f5 f11.1 f17 f19.1 f13 f9 f10
+                   ·linarith only[bad,f0,f1,f10,f14,f16,f20,f3,f33,f35,f4,f6,f9,hh16,hh17,hh18]
+                   ·linarith only[bad,f0,f1,f10,f11,f13,f16,f20,f3,f33,f4,f9,hh13,hh17,hh18]
+                  ·linarith only[bad,f10,f11,f13,f16,f19,f3,f31,f4,f9,hh13,hh17]
+             ·linarith only[bad,f10,f11,f13,f14,f17,f19,f31,f5,f9,hh11]
           ·rcases lt_or_ge (t/2) (1) with hh10|hh10
-           ·exact FQ.f13 frk13004 4 hh9 hh7 f34.2 f20 bad f33.1 f6.1 f5 f11.1 f15 f13 f9 f10 hh10
+           ·linarith only[bad,f0,f1,f10,f11,f13,f15,f20,f33,f34,f5,f6,f9,hh10,hh7,hh9]
            ·rcases f24 with f24|f24|f24|f24
-            ·exact FQ.f2 frk2000 2 hh7 f24 f11.1
+            ·linarith only[f11,f24,hh7]
             ·rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh12|hh12
-             ·exact FQ.f3 frk3000 11 f24 hh12
+             ·linarith only[f2,f24,hh12]
              ·rcases lt_or_ge H (2) with hh13|hh13
               ·rcases lt_or_ge (τ/2) (2) with hh14|hh14
-               ·exact FQ.f9 frk9000 3 hh10 f33.2 f6.2 f11.2 f31 f34.1 f19.1 hh13 hh14 hh6
-               ·exact FQ.f11 frk11014 0 hh9 hh14 f16 f20 f4.2 bad f33.1 f31 f11.1 f13 f9 f10
-              ·exact FQ.f11 (x10:=0) frk11014 1 hh12 hh13 f16 f33.2 f4.2 bad f19.1 f9 f10 f15 hh6
-            ·exact FQ.f11 frk11014 2 hh10 f16 f6.2 f24 f14 bad f31 f34.1 f19.1 f9 f10 f15
-            ·exact FQ.f11 (x10:=0) frk11014 3 f33.2 f14 f4.2 bad f24.1 f31 f19.1 f9 f10 f15 hh6
+               ·linarith only[f0,f1,f11,f19,f31,f33,f34,f6,hh10,hh13,hh14,hh6]
+               ·linarith only[bad,f0,f1,f10,f11,f13,f16,f20,f31,f33,f4,f9,hh14,hh9]
+              ·linarith only[bad,f0,f1,f10,f15,f16,f19,f2,f33,f4,f9,hh12,hh13,hh6]
+            ·linarith only[bad,f10,f14,f15,f16,f19,f24,f31,f34,f6,f9,hh10]
+            ·linarith only[bad,f0,f1,f10,f14,f15,f19,f24,f31,f33,f4,f9,hh6]
        ·rcases lt_or_ge a (1) with hh8|hh8
-        ·exact FQ.f11 frk11014 4 hh2 hh6 f6.2 f20 bad f33.1 f5 f13 f9 f10 f15 hh8
+        ·linarith only[bad,f0,f1,f10,f13,f15,f20,f33,f42,f5,f6,f9,hh2,hh6,hh8]
         ·rcases lt_or_ge t (1) with hh9|hh9
-         ·exact FQ.f4 frk4000 3 hh8 f6.1 f19.1 f13 hh9
+         ·linarith only[f13,f19,f6,hh8,hh9]
          ·rcases lt_or_ge (t/2) (1) with hh10|hh10
-          ·exact FQ.f2 frk2000 7 hh9 f34.2 hh10
-          ·exact FQ.f12 frk12007 15 hh6 hh10 f6.2 f20 f4.2 bad f33.1 f31 f34.1 f13 f9 f10 f15
-     ·exact FQ.f11 frk11014 5 hh2 f33.2 f6.2 bad f31 f5 f19.1 f13 f9 f10 f15 hh3
-     ·exact FQ.f11 frk11014 6 hh2 f33.2 f6.2 bad f31 f5 f19.1 f13 f9 f10 f15 hh3
+          ·linarith only[f34,hh10,hh9]
+          ·linarith only[bad,f0,f1,f10,f13,f15,f20,f31,f33,f34,f4,f6,f9,hh10,hh6]
+     ·linarith only[bad,f0,f1,f10,f13,f15,f19,f31,f33,f42,f5,f6,f9,hh2,hh3]
+     ·linarith only[bad,f0,f1,f10,f13,f15,f19,f31,f33,f42,f5,f6,f9,hh2,hh3]
     ·rcases lt_or_ge ρ (0) with hh4|hh4
      ·rcases lt_or_ge a (3) with hh5|hh5
-      ·exact FQ.f3 frk3002 10 f14 f8 hh5 hh4
+      ·linarith only[f0,f14,f8,hh4,hh5]
       ·rcases f30 with f30|f30|f30
        ·rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh7|hh7
-        ·exact FQ.f3 frk3000 11 f30 hh7
+        ·linarith only[f2,f30,hh7]
         ·rcases lt_or_ge t (2) with hh8|hh8
-         ·exact FQ.f4 frk4002 1 hh5 f6.1 f19.1 f13 hh8
+         ·linarith only[f13,f19,f6,hh5,hh8]
          ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (2) with hh9|hh9
           ·rcases f31 with f31|f31|f31
-           ·exact FQ.f11 (x10:=0) frk11014 7 hh5 hh3 f4.2 bad f33.1 f31 f19.1 f9 f10 f15 hh4
-           ·exact FQ.f11 frk11014 8 hh8 f33.2 f6.2 f4.2 bad f31 f13 f9 f10 f15 hh4 hh9
-           ·exact FQ.f11 frk11014 9 hh7 hh5 hh8 f33.2 f6.2 f4.2 bad f31 f9 f10 f15 hh9
+           ·linarith only[bad,f0,f1,f10,f15,f19,f31,f33,f4,f9,hh3,hh4,hh5]
+           ·linarith only[bad,f0,f1,f10,f13,f15,f31,f33,f4,f6,f9,hh4,hh8,hh9]
+           ·linarith only[bad,f0,f1,f10,f15,f2,f31,f33,f4,f6,f9,hh5,hh7,hh8,hh9]
           ·rcases lt_or_ge ρ (-1) with hh10|hh10
            ·rcases lt_or_ge a (6) with hh11|hh11
-            ·exact FQ.f3 frk3002 11 hh7 f8 hh11 hh10
+            ·linarith only[f0,f2,f8,hh10,hh11,hh7]
             ·rcases lt_or_ge (a/2) (3) with hh12|hh12
-             ·exact FQ.f3 frk3002 12 hh11 f3.1 f4.2 hh12
+             ·linarith only[f3,f4,hh11,hh12]
              ·rcases f31 with f31|f31|f31
-              ·exact FQ.f11 frk11014 10 hh9 hh12 f3.2 f4.2 bad f33.1 f31 f19.1 f9 f10 f15 hh10
+              ·linarith only[bad,f0,f1,f10,f15,f19,f3,f31,f33,f4,f9,hh10,hh12,hh9]
               ·rcases lt_or_ge (a%2) (1) with hh14|hh14
-               ·exact FQ.f11 (x9:=0) (x10:=0) frk11014 11 hh7 f19.2 bad f31 f8 f13 f9 f10 f15 hh14
+               ·linarith only[bad,f10,f13,f15,f19,f2,f31,f8,f9,hh14,hh7]
                ·rcases lt_or_ge (2*a+5*ρ-2*τ) (2) with hh15|hh15
                 ·rcases lt_or_ge (a+y+ρ-2*τ) (6) with hh16|hh16
-                 ·exact FQ.f7 frk7001 7 hh14 hh12 f3.2 f31 f8 f13 hh16 hh15
-                 ·exact FQ.f5 frk5003 3 hh16 f19.2 f31 f8 f13 hh15
-                ·exact FQ.f11 (x9:=0) (x10:=0) frk11014 12 hh15 f19.2 f4.2 bad f31 f8 f13 f9 f10 f15
-              ·exact FQ.f11 (x10:=0) frk11014 13 hh12 f3.2 f19.2 f4.2 bad f31 f8 f13 f9 f10 f15
-           ·exact FQ.f11 (x10:=0) frk11014 14 hh10 hh9 f19.2 f4.2 bad f33.1 f8 f13 f9 f10 f15
+                 ·linarith only[f0,f1,f13,f2,f3,f31,f8,hh12,hh14,hh15,hh16]
+                 ·linarith only[f0,f1,f13,f19,f2,f31,f8,hh15,hh16]
+                ·linarith only[bad,f10,f13,f15,f19,f2,f31,f4,f8,f9,hh15]
+              ·linarith only[bad,f10,f13,f15,f19,f3,f31,f4,f8,f9,hh12]
+           ·linarith only[bad,f0,f1,f10,f13,f15,f19,f33,f4,f8,f9,hh10,hh9]
        ·rcases f31 with f31|f31|f31
-        ·exact FQ.f11 (x10:=0) frk11014 15 hh3 f4.2 bad f33.1 f31 f30 f19.1 f9 f10 f15 hh4
-        ·exact FQ.f11 (x9:=0) (x10:=0) frk11014 16 f19.2 f4.2 bad f31 f30 f13 f9 f10 f15 hh4
-        ·exact FQ.f11 (x9:=0) (x10:=0) frk11014 17 f19.2 f4.2 bad f31 f30 f13 f9 f10 f15 hh4
-       ·exact FQ.f1 frk1000 9 hh5 f30
-     ·exact FQ.f11 (x10:=0) frk11015 0 hh4 hh3 f19.2 f4.2 bad f33.1 f5 f13 f9 f10 f15
+        ·linarith only[bad,f0,f1,f10,f15,f19,f30,f31,f33,f4,f9,hh3,hh4]
+        ·linarith only[bad,f0,f10,f13,f15,f19,f30,f31,f4,f9,hh4]
+        ·linarith only[bad,f0,f10,f13,f15,f19,f30,f31,f4,f9,hh4]
+       ·linarith only[f30,hh5]
+     ·linarith only[bad,f0,f1,f10,f13,f15,f19,f33,f4,f5,f9,hh3,hh4]
+
 theorem certLater68 {j:ℕ} (lev:2≤j) :
- CheckTape68 ⟨299862,1733907,-132803,0,-1598482,1998660,0⟩ corrected65 2 5 j:=by
+ CheckTape68 ⟨299952,1733541,-133157,0,-1599516,1999534,0⟩ corrected65 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
  have cap:=s.kind
  interval_cases k
@@ -3558,7 +3578,7 @@ theorem payEarly68 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l j:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),CheckTape68 p r h l j→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=1∨h=2) (jl:l=5):
- Rate.paid corrected65 3993345 W n0 n1 v den E i m:=by
+ Rate.paid corrected65 3998124 W n0 n1 v den E i m:=by
  subst l
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid

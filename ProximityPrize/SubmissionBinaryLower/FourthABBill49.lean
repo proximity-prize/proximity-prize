@@ -11,35 +11,35 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 theorem quarticCash60 (t n m v b u z i a J τ tags ℓ hG limit l o:ℤ)
-  (mu:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<285700000000)
+  (mu:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<286167000000)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jt:J≤ z) (ln:0≤ l) (lm:l≤ n) (gn:0≤ limit) (hp:0≤ hG)
   (ql:ℓ≤l+9) (qn:ℓ≤ n)
   (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J+5*hG≤7*t-2097166+8*(n+m))
   (wide:12*b+3*u+18*z+18*i+2*a+10*v+o+5*J+5*hG≤7*t-2097166+8*(n+m))
-  (on0:0≤o) (hz0:hG≤z) (rl:limit≤b) (ml:0≤ℓ) (tn:0≤tags) (jm:J≤m) (sh:1000*t+1308*(2*n+m)≤313142000+1197*v)
-  (sh41:1000*t+1286*(2*n+m)≤312258000+1210*v)
+  (on0:0≤o) (hz0:hG≤z) (rl:limit≤b) (ml:0≤ℓ) (tn:0≤tags) (jm:J≤m) (sh:1000*t+1306*(2*n+m)≤313650000+1197*v)
+  (sh41:1000*t+1284*(2*n+m)≤312811000+1210*v)
   (du:u≤ b) (jG:J≤ hG)
-  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<289811000000)
+  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<290395000000)
   (dτ:τ+4*z+4*i+a≤ t)
   (bad:820250000*n+1400000000*(z-hG)+5100000000000+12000000000*limit+2580250000*J≤
     330408028000000-1100000000*t-3050000000*n-1420000000*m+1329750000*v+
     7000000*(n+m+v)+8000000000*b+9500000000*z+8400000000*i+1100000000*u+
-    8100000000*(1601+l+J))
-  (gate:(100000000*t+138335700*n+129265986*m+251252546*J+160575523*z+176831448*i+81673*(6262*l)≤
-   31248133288497+120384272*v∧b≤36) ∨
-   (100000000*t+138335700*n+129265986*m+218885834*J+148448064*z+159130331*i+81673*(6262*l)≤
-   31248133288497+120384272*v∧limit=b) ∨
-   (236000≤t∧36≤ b∧100000000*t+138335700*n+129265986*m+251252546*J+160575523*z+176831448*i+
-   81673*(6262*l+7540*b-6032*limit)≤ 31248133288497+120384272*v+3212444070+456493694*b) ∨
-   (t≤236000∧36≤ b∧100000000*t+138335700*n+129265986*m+251252546*J+160575523*z+176831448*i+
-   81673*(6262*l+7540*b-6032*limit)≤ 31248133288497+120384272*v+3212444070+456493694*b)):
-  214000≤t∧t≤348500∧b≤7400∧z≤3600∧i≤3520∧b+z≤7400∧4*b+17*z+13*i+203500≤t∧
-  4408294345+38900*v+4850*o+419875*i+285442*b+54248*u+
-    430975*z+63848*hG+212100*ℓ+216596*J<19027*t+17054*m+401784*limit+15758*n∧
+    8100000000*(1681+l+J))
+  (gate:(100000000*t+138298658*n+129266102*m+251046638*J+160568235*z+176824320*i+81673*(6262*l)≤
+   31308188364397+120384304*v∧b≤36) ∨
+   (100000000*t+138298658*n+129266102*m+218679125*J+148440476*z+159122765*i+81673*(6262*l)≤
+   31308188364397+120384304*v∧limit=b) ∨
+   (236000≤t∧36≤ b∧100000000*t+138298658*n+129266102*m+251046638*J+160568235*z+176824320*i+
+   81673*(6262*l+7540*b-6032*limit)≤ 31308188364397+120384304*v+6000000000+456507517*b) ∨
+   (t≤236000∧36≤ b∧100000000*t+138298658*n+129266102*m+251046638*J+160568235*z+176824320*i+
+   81673*(6262*l+7540*b-6032*limit)≤ 31308188364397+120384304*v+6000000000+456507517*b)) (cold:t≤295000):
+  209500≤t∧t≤353200∧b≤7720∧z≤3650∧i≤3560∧b+z≤7720∧4*b+17*z+13*i+204500≤t∧
+  4425204345+38900*v+4850*o+419875*i+285442*b+54248*u+
+    379975*z+63848*hG+212100*ℓ+216596*J<19027*t+17054*m+401784*limit+15758*n∧
   21*(ℓ+J)+8*(u+z)+2*z+4≤98500∧
-  21*(ℓ+J)+8*(u+z)+2*z+4+t+4*n+2*m+2*J+4*b+u+z≤434000∧
-  7203900+4*n+2*m+2*J+4*b+u+z≤7149220+t:=by
+  21*(ℓ+J)+8*(u+z)+2*z+4+t+4*n+2*m+2*J+4*b+u+z≤435000∧
+  7197500+4*n+2*m+2*J+4*b+u+z≤7149060+t:=by
   rcases gate with ⟨g,h⟩|⟨g,h⟩|⟨ht,h,g⟩|⟨ht,h,g⟩
   all_goals refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩<;>linarith
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -163,20 +163,20 @@ variable (u:v.Equiv w)
 variable {B:K→ K[X]} {U V:K[X]} {W:Finset K}
 theorem selectInitial51 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (pa:Span47.Param47 S 84 f.a)
-  (gap65:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<75501)
+  (gap65:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<76501)
   (lmass:∀y∈W,Motion48.mass g Az y≤ℓ)
   (all:∀y∈W,u.Admit B g y) (many:90000010000<(W.image u.tag47).card)
-  (wh:g.WF≤5595422) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
+  (wh:g.WF≤5597763) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
   let D:=(x.d u.z u.hz.mem).D
   ∃A:Finset K,A⊆u.V∧A⊆W∧60000000000≤ A.card∧Set.InjOn u.tag47 A ∧
    (∀n:Projective47.Normal D v.t,Power52 D v.t n.G) ∧
-   Projective47 D A u.numer p.r (p.r u.z) v.t U (excess v u.z) (1601+D.n0+Tloss47 D v.t) ∧
-   Projective47 D A u.numer p.r (p.r u.z) v.t U (excess v u.z) (1601+ℓ+Tloss47 D v.t) ∧
+   Projective47 D A u.numer p.r (p.r u.z) v.t U (excess v u.z) (1681+D.n0+Tloss47 D v.t) ∧
+   Projective47 D A u.numer p.r (p.r u.z) v.t U (excess v u.z) (1681+ℓ+Tloss47 D v.t) ∧
    (∀i∈A,∀l∈A,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i)) ∧
    (∀y∈A,IsCoprime (p.r y) D.ResY) ∧
-   (∀y∈A,4*1477460+cost D≤(∑i∈fitsProjective47 D (u.numer y) (p.r y*v.t) v.t,Crop51.unitFee60 D i)+
-      4*(ℓ+Tloss47 D v.t)+(313581+2*D.n3)) ∧
-   ∀y∈A,1477460≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+   (∀y∈A,4*1477380+cost D≤(∑i∈fitsProjective47 D (u.numer y) (p.r y*v.t) v.t,Crop51.unitFee60 D i)+
+      4*(ℓ+Tloss47 D v.t)+(314341+2*D.n3)) ∧
+   ∀y∈A,1477380≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
      (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t:=by
  let d:=x.d u.z u.hz.mem
  obtain ⟨L,sl,inj,eq,_⟩:=Layer47.select u.tag47 W 0 (fun _=>0)
@@ -198,9 +198,9 @@ theorem selectInitial51 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u
   have cp:=x.kcap u.z u.hz.mem
   have cap:∀i,g.k i≤3:=fun i=>by rw[←d.orders];exact cp i
   exact (Motion48.mass_low (g:=g) (y:=y) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge
- have data:=u.pr_data x hq ch ok six inj' hu ur hc (loss:=1601+d.D.n0+Tloss47 d.D v.t)
+ have data:=u.pr_data x hq ch ok six inj' hu ur hc (loss:=1681+d.D.n0+Tloss47 d.D v.t)
   (fun y hy=>by have:=ls y hy;have:=lm y;lia)
- have tight:=u.pr_data x hq ch ok six inj' hu ur hc (loss:=1601+ℓ+Tloss47 d.D v.t)
+ have tight:=u.pr_data x hq ch ok six inj' hu ur hc (loss:=1681+ℓ+Tloss47 d.D v.t)
   (fun y hy=>by have:=ls y hy;have:=lmass y (sl (sa hy));lia)
  have pair:∀i∈A,∀l∈A,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i):=
   fun _ _ _ _ ne=>u.pr_cop hq ch ne
@@ -258,7 +258,7 @@ set_option maxHeartbeats 2000000
 def research44 {D:KerD45Data} (s:KerD45Syzygy D) (t r U:K[X]) (i limit ℓ:ℕ):Prop:=
   ∀f:Twin s,f.C0.derivative=0→
     Ready44 s r t U i limit ℓ →
-    Criteria60 (cost D) (313581+2*D.n3) (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree t.natDegree i (Tloss47 D t) ℓ
+    Criteria60 (cost D) (314341+2*D.n3) (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree t.natDegree i (Tloss47 D t) ℓ
       (EuclideanDomain.gcd t (D.gj 0)).natDegree limit →
     limit≤r.natDegree →
     Gate60 (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree t.natDegree i (Tloss47 D t)
@@ -268,14 +268,14 @@ theorem activate44 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (lmass:∀y∈W,Motion48.mass g Az y≤ℓ)
   (all:∀y∈W,u.Admit B g y) (many:90000010000<(W.image u.tag47).card)
   (ltop:ℓ≤(x.d u.z u.hz.mem).D.n0) (limit:ℕ) (cut:∀y∈W,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
-  (wh:g.WF≤5595422) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
+  (wh:g.WF≤5597763) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
   (pa:Span47.Param47 S 84 f.a)
   (s:KerD45Syzygy (x.d u.z u.hz.mem).D)
   (tp:TInput47 (x.d u.z u.hz.mem).D v.t)
   (un:U≠0) (du:U.natDegree≤(p.r u.z).natDegree)
   (cp:IsCoprime (p.r u.z) (loc (nativeHighSites (x.d u.z u.hz.mem).D)))
   (dsp:∀t:Twin s,p.r u.z^12*U^3∣t.E*t.C0^2)
-  (gap65:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<75501):
+  (gap65:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<76501):
   research44 s v.t (p.r u.z) U (excess v u.z) limit ℓ:=by
   intro t fc ok price db gate
   have fund:=ok.funds
@@ -349,7 +349,7 @@ theorem offerAll60 (hc:cost D≤295000) (unpaid:AbInput47 s) (tp:TInput47 D t) (
   (win:((¬Pulse51 D t (6262*l) 0 0 i 0)∧r.natDegree≤36 ∨
    (¬Pulse51 D t (6262*l) 0 0 i 1)∧c=r.natDegree ∨
    (36≤r.natDegree∧¬Pulse51 D t (6262*l+(5*Pole48.Count.factor53 false*r.natDegree-4*Pole48.Count.factor53 false*c)) 1 (Pole48.Count.charged53 false r.natDegree) i 0)))
-  (bad:¬Graph47.Ledger.shade49 D r t U i (1601+l+Tloss47 D t) c 510):
+  (bad:¬Graph47.Ledger.shade49 D r t U i (1681+l+Tloss47 D t) c 510):
   False:=by
  have mu63:=unpaid.mu63
  obtain ⟨f,fc,_,high,short,_,sh41,tail⟩:=unpaid
@@ -362,18 +362,18 @@ theorem offerAll60 (hc:cost D≤295000) (unpaid:AbInput47 s) (tp:TInput47 D t) (
  obtain ⟨_,_,a0,_,e0,_⟩:=tp.charges
  have ht:=Family47.LinearJet.Pencil.move_core47 (D:=D) (T₀:=t) ⟨a0,e0⟩
  have rt:=H.1
- have g:(100000000*((D.W_F:ℤ)-5242874)+138335700*D.n0+129265986*D.n1+
-   251252546*Tloss47 D t+160575523*t.natDegree+176831448*i+81673*(6262*l)≤
-   31248133288497+120384272*(D.n3:ℤ)∧r.natDegree≤36) ∨
-   (100000000*((D.W_F:ℤ)-5242874)+138335700*D.n0+129265986*D.n1+
-   218885834*Tloss47 D t+148448064*t.natDegree+159130331*i+81673*(6262*l)≤
-   31248133288497+120384272*(D.n3:ℤ)∧c=r.natDegree) ∨
-   (236000≤((D.W_F:ℤ)-5242874)∧36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+138335700*D.n0+129265986*D.n1+
-   251252546*Tloss47 D t+160575523*t.natDegree+176831448*i+81673*(6262*l+7540*r.natDegree-6032*c)≤
-   31248133288497+120384272*(D.n3:ℤ)+3212444070+456493694*r.natDegree) ∨
-   (((D.W_F:ℤ)-5242874)≤236000∧36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+138335700*D.n0+129265986*D.n1+
-   251252546*Tloss47 D t+160575523*t.natDegree+176831448*i+81673*(6262*l+7540*r.natDegree-6032*c)≤
-   31248133288497+120384272*(D.n3:ℤ)+3212444070+456493694*r.natDegree):=by
+ have g:(100000000*((D.W_F:ℤ)-5242874)+138298658*D.n0+129266102*D.n1+
+   251046638*Tloss47 D t+160568235*t.natDegree+176824320*i+81673*(6262*l)≤
+   31308188364397+120384304*(D.n3:ℤ)∧r.natDegree≤36) ∨
+   (100000000*((D.W_F:ℤ)-5242874)+138298658*D.n0+129266102*D.n1+
+   218679125*Tloss47 D t+148440476*t.natDegree+159122765*i+81673*(6262*l)≤
+   31308188364397+120384304*(D.n3:ℤ)∧c=r.natDegree) ∨
+   (236000≤((D.W_F:ℤ)-5242874)∧36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+138298658*D.n0+129266102*D.n1+
+   251046638*Tloss47 D t+160568235*t.natDegree+176824320*i+81673*(6262*l+7540*r.natDegree-6032*c)≤
+   31308188364397+120384304*(D.n3:ℤ)+6000000000+456507517*r.natDegree) ∨
+   (((D.W_F:ℤ)-5242874)≤236000∧36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+138298658*D.n0+129266102*D.n1+
+   251046638*Tloss47 D t+160568235*t.natDegree+176824320*i+81673*(6262*l+7540*r.natDegree-6032*c)≤
+   31308188364397+120384304*(D.n3:ℤ)+6000000000+456507517*r.natDegree):=by
   unfold Pulse51 B6430StrongFourthGates.Motion48.Pressure51 at win
   clear * - win lo
   simp only[Pole48.Count.factor53,Pole48.Count.charged53,Bool.false_eq_true,if_false] at win
@@ -405,7 +405,7 @@ theorem offerAll60 (hc:cost D≤295000) (unpaid:AbInput47 s) (tp:TInput47 D t) (
    (by rw[nc];exact tail)
    (by rw[nc];clear * - ht rt;unfold HeightSlack47;lia)
    (by rw[nc];unfold Graph47.Ledger.shade49 Graph47.Ledger.tCut50 at bad;clear * - bad gT;lia)
-   (by rw[nc];clear * - g;lia)
+   (by rw[nc];clear * - g;lia) (by exact_mod_cast hc)
  have cuts:=blendCuts60 (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree t.natDegree i (HeightSlack47 D i)
    (Tloss47 D t) (denominator (D.gj 2)).natDegree (tags47 D).card ℓ (EuclideanDomain.gcd t (D.gj 0)).natDegree c l (off s).card
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
@@ -424,7 +424,7 @@ theorem offerAll60 (hc:cost D≤295000) (unpaid:AbInput47 s) (tp:TInput47 D t) (
   ⟨by exact_mod_cast tlo,by exact_mod_cast thi,by exact_mod_cast blo,
    by exact_mod_cast zlo,by exact_mod_cast ilo,by exact_mod_cast mix,by exact_mod_cast room65⟩
  refine extra f fc ⟨elm,du,fund,by exact_mod_cast reserve,by exact_mod_cast bound,by exact_mod_cast time⟩ ?_ lim due
- obtain ⟨j,price⟩:=rates60 (cost D) (313581+2*(D.n3:ℤ)) (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree t.natDegree i (Tloss47 D t) ℓ
+ obtain ⟨j,price⟩:=rates60 (cost D) (314341+2*(D.n3:ℤ)) (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree t.natDegree i (Tloss47 D t) ℓ
    (EuclideanDomain.gcd t (D.gj 0)).natDegree c cuts
  refine ⟨by exact_mod_cast j,?_⟩
  push_cast at price ⊢
@@ -443,10 +443,10 @@ theorem offerHot68 (hc:295000≤cost D) (unpaid:AbInput47 s) (tp:TInput47 D t) (
   (extra:research44 s t r U i c ℓ)
   (cap:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
     5*(Tloss47 D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1))
-  (win:((¬Pulse68 D t (7400*l) 0 0 i 0)∧r.natDegree≤36 ∨
-   (¬Pulse68 D t (7400*l) 0 0 i 1)∧c=r.natDegree ∨
-   (36≤r.natDegree∧¬Pulse68 D t (7400*l+(5*Pole48.Count68.factor53 false*r.natDegree-4*Pole48.Count68.factor53 false*c)) 1 (Pole48.Count68.charged53 false r.natDegree) i 0)))
-  (bad:¬Graph47.Ledger.shade49 D r t U i (1601+l+Tloss47 D t) c 510):
+  (win:((¬Pulse68 D t (8200*l) 0 0 i 0)∧r.natDegree≤36 ∨
+   (¬Pulse68 D t (8200*l) 0 0 i 1)∧c=r.natDegree ∨
+   (36≤r.natDegree∧¬Pulse68 D t (8200*l+(5*Pole48.Count68.factor53 false*r.natDegree-4*Pole48.Count68.factor53 false*c)) 1 (Pole48.Count68.charged53 false r.natDegree) i 0)))
+  (bad:¬Graph47.Ledger.shade49 D r t U i (1681+l+Tloss47 D t) c 510):
   False:=by
  have mu63:=unpaid.mu63
  obtain ⟨f,fc,_,high,short,_,sh41,tail⟩:=unpaid
@@ -459,18 +459,18 @@ theorem offerHot68 (hc:295000≤cost D) (unpaid:AbInput47 s) (tp:TInput47 D t) (
  obtain ⟨_,_,a0,_,e0,_⟩:=tp.charges
  have ht:=Family47.LinearJet.Pencil.move_core47 (D:=D) (T₀:=t) ⟨a0,e0⟩
  have rt:=H.1
- have g:(100000000*((D.W_F:ℤ)-5242874)+86273670*D.n0+127277740*D.n1+
-   266492771*Tloss47 D t+184192001*t.natDegree+202837733*i+86998*(7400*l)≤
-   31233074572440+121297702*(D.n3:ℤ)∧r.natDegree≤36) ∨
-   (100000000*((D.W_F:ℤ)-5242874)+86273670*D.n0+127277740*D.n1+
-   229366545*Tloss47 D t+170281203*t.natDegree+182533673*i+86998*(7400*l)≤
-   31233074572440+121297702*(D.n3:ℤ)∧c=r.natDegree) ∨
-   (236000≤((D.W_F:ℤ)-5242874)∧36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+86273670*D.n0+127277740*D.n1+
-   266492771*Tloss47 D t+184192001*t.natDegree+202837733*i+86998*(7400*l+7450*r.natDegree-5960*c)≤
-   31233074572440+121297702*(D.n3:ℤ)+4000000000+466426030*r.natDegree) ∨
-   (((D.W_F:ℤ)-5242874)≤236000∧36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+86273670*D.n0+127277740*D.n1+
-   266492771*Tloss47 D t+184192001*t.natDegree+202837733*i+86998*(7400*l+7450*r.natDegree-5960*c)≤
-   31233074572440+121297702*(D.n3:ℤ)+4000000000+466426030*r.natDegree):=by
+ have g:(100000000*((D.W_F:ℤ)-5242874)+43179212*D.n0+125922957*D.n1+
+   272443669*Tloss47 D t+206131760*t.natDegree+226998501*i+91946*(8200*l)≤
+   31328011644436+122886105*(D.n3:ℤ)∧r.natDegree≤36) ∨
+   (100000000*((D.W_F:ℤ)-5242874)+43179212*D.n0+125922957*D.n1+
+   230893104*Tloss47 D t+190563209*t.natDegree+204274803*i+91946*(8200*l)≤
+   31328011644436+122886105*(D.n3:ℤ)∧c=r.natDegree) ∨
+   (236000≤((D.W_F:ℤ)-5242874)∧36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+43179212*D.n0+125922957*D.n1+
+   272443669*Tloss47 D t+206131760*t.natDegree+226998501*i+91946*(8200*l+8000*r.natDegree-6400*c)≤
+   31328011644436+122886105*(D.n3:ℤ)+6000000000+525468318*r.natDegree) ∨
+   (((D.W_F:ℤ)-5242874)≤236000∧36≤ r.natDegree∧100000000*((D.W_F:ℤ)-5242874)+43179212*D.n0+125922957*D.n1+
+   272443669*Tloss47 D t+206131760*t.natDegree+226998501*i+91946*(8200*l+8000*r.natDegree-6400*c)≤
+   31328011644436+122886105*(D.n3:ℤ)+6000000000+525468318*r.natDegree):=by
   unfold Pulse68 B6430StrongFourthGates.Motion68.Pressure51 at win
   clear * - win lo
   simp only[Pole48.Count68.factor53,Pole48.Count68.charged53,Bool.false_eq_true,if_false] at win
@@ -521,7 +521,7 @@ theorem offerHot68 (hc:295000≤cost D) (unpaid:AbInput47 s) (tp:TInput47 D t) (
   ⟨by exact_mod_cast tlo,by exact_mod_cast thi,by exact_mod_cast blo,
    by exact_mod_cast zlo,by exact_mod_cast ilo,by exact_mod_cast mix,by exact_mod_cast room65⟩
  refine extra f fc ⟨elm,du,fund,by exact_mod_cast reserve,by exact_mod_cast bound,by exact_mod_cast time⟩ ?_ lim due
- obtain ⟨j,price⟩:=rates60 (cost D) (313581+2*(D.n3:ℤ)) (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree t.natDegree i (Tloss47 D t) ℓ
+ obtain ⟨j,price⟩:=rates60 (cost D) (314341+2*(D.n3:ℤ)) (cost D) D.n0 D.n1 D.n3 r.natDegree U.natDegree t.natDegree i (Tloss47 D t) ℓ
    (EuclideanDomain.gcd t (D.gj 0)).natDegree c cuts
  refine ⟨by exact_mod_cast j,?_⟩
  push_cast at price ⊢
@@ -537,7 +537,7 @@ theorem aledger49 (unpaid:AbInput47 s) (tp:TInput47 D t)
    5*(Tloss47 D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1))
   (cap:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1)):
-  D.n0+D.n1+D.n3≤78697∧JoinedLedger68 D t r.natDegree U.natDegree i r U (fun l c=>c≤r.natDegree∧qual l c) false:=by
+  D.n0+D.n1+D.n3≤81715∧JoinedLedger68 D t r.natDegree U.natDegree i r U (fun l c=>c≤r.natDegree∧qual l c) false:=by
  rcases le_total (cost D) 295000 with hc|hc
  ·obtain ⟨ct,rm,sm,few,active⟩:=active60 hc unpaid tp r U i jG H cap
   refine ⟨ct,rm,sm,few,.inl ⟨rm,sm,few,active,?_⟩⟩

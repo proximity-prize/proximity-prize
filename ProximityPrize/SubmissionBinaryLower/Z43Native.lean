@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.TDich60
-import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridProfile6407
+import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleProfile
 
 set_option linter.all false
 

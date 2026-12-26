@@ -17,7 +17,7 @@ structure Caps (t l v D u T e:ℤ):Prop where
  u0:0≤u
  T0:0≤T
  high:3*v≤e
- short:1000*t+1286*l≤312258000+1210*v
+ short:1000*t+1284*l≤312811000+1210*v
  syz:D+2*(l+u)+T≤2*t+4*l-4*v-5
  raw:e≤3*t-2097156+2*(D+2*(l+u)+T)
 structure Site (d h e n l u a r A B y s:ℤ):Prop where
@@ -76,19 +76,19 @@ namespace Caps
 variable {t l v D u T e:ℤ}
 private theorem unpack (b:Caps t l v D u T e) :
   0≤ t∧0≤ l∧0≤ v∧0≤ D∧0≤ u∧0≤ T∧3*v≤ e ∧
-  1000*t+1286*l≤312258000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
+  1000*t+1284*l≤312811000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
   e≤3*t-2097156+2*(D+2*(l+u)+T) :=
  ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 theorem smallWr (b:Caps t l v D u T e)
-  (sh63:1000*t+1274*l≤312583000+1186*v)
+  (sh63:1000*t+1272*l≤313157000+1186*v)
   (_top:2*T≤ t+l) {g j p:ℤ}
   (dg:g≤ t+l-2*T) (dj:j≤ D+2*(l+u)+2*t-1048576)
   (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):3*p+3*e<3*D+6*u+12*v:=by
  have:=unpack b
  omega
 theorem zeroG_large (b:Caps t l v D u T e)
-  (sh63:1000*t+1274*l≤312583000+1186*v) {a h:ℤ}
-  (cross:1000*t+1200*l≤292863000+1090*v+68*e)
+  (sh63:1000*t+1272*l≤313157000+1186*v) {a h:ℤ}
+  (cross:1000*t+1200*l≤293481000+1090*v+68*e)
   (ad:a≤ t) (ee:e≤2*a+t-2097156+2*(D+2*(l+u)+T))
   (hd:D+2*u+2*v≤ h) (hh:2*h≤ a+e) :
   0< T∧t< a+2*T∧3*2097152+2*t-5-T<2*a+4*1048575+4*T:=by
@@ -594,7 +594,7 @@ local notation "K" => BinaryIRSProfile.Field
 private theorem caps66 {t l v D u T e A s:ℤ}
  (b:Caps t l v D u T e)
  (da:4*A+3*T≤2*D+4*(l+u)+4*t)
- (mark:952*t+1268*l+86*s≤306399000+1095*v):
+ (mark:952*t+1268*l+86*s≤307200000+1095*v):
  4*A+4*e+2*s<5*(D+2*u)+10*v:=by
  obtain ⟨t0,l0,v0,D0,u0,T0,h,sh,y,r⟩:=b
  linarith only[l0,h,sh,y,r,da,mark]
@@ -624,7 +624,7 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (top:2*T≤t+(L.natDegree:ℤ))
   (ad:(a.natDegree:ℤ)≤t)
   (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
-  (mark:952*t+1268*(L.natDegree:ℤ)+86*(marked.card:ℤ)≤306399000+1095*v)
+  (mark:952*t+1268*(L.natDegree:ℤ)+86*(marked.card:ℤ)≤307200000+1095*v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
    3+mult x O≤mult x E∧mult x (Ndom.map i)=1∧1≤mult x a)

@@ -1,6 +1,41 @@
-import ProximityPrize.SubmissionBinaryLower.TLocalE8lo63
-import ProximityPrize.SubmissionBinaryLower.JQuart65
+import ProximityPrize.SubmissionBinaryLower.RatioPoint69
+import ProximityPrize.SubmissionBinaryLower.Bypass69
+import ProximityPrize.SubmissionBinaryLower.TMoveAt69
+import ProximityPrize.SubmissionBinaryLower.OrderBills69
+import ProximityPrize.SubmissionBinaryLower.TLongCaps68
+import ProximityPrize.SubmissionBinaryLower.TSharp68
+import ProximityPrize.SubmissionBinaryLower.TLongCaps69
+import ProximityPrize.SubmissionBinaryLower.TLongShort69
+import ProximityPrize.SubmissionBinaryLower.TLongArc69
+import ProximityPrize.SubmissionBinaryLower.TLongLow69
+import ProximityPrize.SubmissionBinaryLower.TLongDeep69
+import ProximityPrize.SubmissionBinaryLower.TLongWide69
+import ProximityPrize.SubmissionBinaryLower.TLongBroad69
+import ProximityPrize.SubmissionBinaryLower.TLongNarrow68
+import ProximityPrize.SubmissionBinaryLower.TZHFirstNew66
+import ProximityPrize.SubmissionBinaryLower.TZHLastNew66
+import ProximityPrize.SubmissionBinaryLower.TZ5Locator67
+import ProximityPrize.SubmissionBinaryLower.TZ5Plain67
+import ProximityPrize.SubmissionBinaryLower.TZ5Ratio67
+import ProximityPrize.SubmissionBinaryLower.TZ5Log67
+import ProximityPrize.SubmissionBinaryLower.TZH6New66
 import ProximityPrize.SubmissionBinaryLower.TZThree66
+import ProximityPrize.SubmissionBinaryLower.TLocalLong64
+import ProximityPrize.SubmissionBinaryLower.TLocalF3std64
+import ProximityPrize.SubmissionBinaryLower.JointPair69
+import ProximityPrize.SubmissionBinaryLower.TLocalF2Lower69
+import ProximityPrize.SubmissionBinaryLower.TLocalF2Upper69
+import ProximityPrize.SubmissionBinaryLower.TLocalF2Width69
+import ProximityPrize.SubmissionBinaryLower.TLocalF2Lowrow69
+import ProximityPrize.SubmissionBinaryLower.TLocalF2Tight69
+import ProximityPrize.SubmissionBinaryLower.TLocalF2Highrow69
+import ProximityPrize.SubmissionBinaryLower.TLocalUhstd63
+import ProximityPrize.SubmissionBinaryLower.TLocalU3hi63
+import ProximityPrize.SubmissionBinaryLower.ThinSite69
+import ProximityPrize.SubmissionBinaryLower.TLocalThin069
+import ProximityPrize.SubmissionBinaryLower.TLocalThin169
+import ProximityPrize.SubmissionBinaryLower.TLocalThin269
+import ProximityPrize.SubmissionBinaryLower.TLocalThin369
 import ProximityPrize.SubmissionBinaryLower.TLocalU3lo63
 import ProximityPrize.SubmissionBinaryLower.EvenCuts47
 
@@ -35,6 +70,86 @@ lemma pd81 (st:Site i b v k r e w) (an:0≤a) (g8:8≤g) (dv8:g%8=0) (cd8:c=g-g%
  by_cases bc4:r≤8<;>omega
 end
 section
+lemma pe80 (st:Site i b v k r e w) (an:0≤a) (te8:(k-r+w)%4=0)
+  (de8 : -4≤d∧(d<0 → (k-r+w)%8=4)) (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k) (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) :
+  0≤75*k+42*r-11*e-53*w-16*g+16*d+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
+ rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
+ subst g
+ have lb:=de8.1
+ by_contra! bad
+ have lim:k-r+w=0∨k-r+w=4∨k-r+w= -4:=by
+  clear * - bad az lb eu rn so bi iv bn vn ii wi zero te8;omega
+ clear te8
+ rcases lim with h|h|h<;>first | omega | (by_cases hp:v=1<;>omega)
+lemma pe81 (st:Site i b v k r e w) (an:0≤a) (g8:8≤g) (dv8:g%8=0) (te8:(k-r+w)%4=0)
+  (de8 : -4≤d∧(d<0 → (k-r+w)%8=4)) (ve:v=1 → e=1) (gr:g≤r) (wf:w≤r+i∨w=2*g+a-r)
+  (wc:w≤2*r+i) :
+  0≤75*k+42*r-11*e-53*w-16*g+16*d+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
+ rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
+ have cg:g%16≤8:=by omega
+ have lb:=de8.1
+ by_contra! bad
+ have gz:g=8:=by
+  clear * - bad g8 cg dv8 az lb an eu en ii iv bi bn vn so rn gr wf wc;omega
+ subst g
+ have rhi:r≤9:=by
+  clear * - bad az lb an eu en ii iv bi bn vn so rn gr wf wc;omega
+ have qr:k-r+w=0∨k-r+w=4∨k-r+w=8∨k-r+w=12∨k-r+w=16∨k-r+w=20∨k-r+w=24:=by omega
+ rcases qr with h|h|h|h|h|h|h<;>first | omega | (interval_cases r<;>omega)
+lemma pe82 (st:Site i b v k r e w) (an:0≤a) (g8:8≤g) (dv8:g%8=0) (kn:k=r-w)
+  (ne8:a+2*g-w-r≤4*n∨2*g-r-i≤8*n) (ld8:4*(n-n%2)≤d) (dn:0≤d) :
+  0≤75*k+42*r-11*e-53*w-16*g+16*d+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
+ rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
+ have cg:g%16≤8:=by omega
+ by_contra! bad
+ have lim:g=8∧r≤3:=by omega
+ obtain ⟨rfl,rhi⟩:=lim
+ have nn:2≤n:=by omega
+ have dl:8≤d:=by omega
+ interval_cases r<;>first | omega | (by_cases hv:v=1<;>omega)
+lemma pe83 (st:Site i b v k r e w) (an:0≤a) (g8:8≤g) (dv8:g%8=0) (te8:(k-r+w)%4=0)
+  (de8 : -4≤d∧(d<0 → (k-r+w)%8=4)) (ve:v=1 → e=1) (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v)
+  (wp:5*w≤4*g+4*r-2*e+5*i+2) (va:v=1 → a=1) :
+  0≤75*k+42*r-11*e-53*w-16*g+16*d+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
+ rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have re:e≤r:=by omega
+ have ia:i≤1:=by omega
+ have az:0≤a-a%2:=by omega
+ have cg:g%16≤8:=by omega
+ have lb:=de8.1
+ by_contra! bad
+ have ms:g=8∨g=16∨g=24∨g=32∨g=40:=by
+  clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp g8 dv8 cg;omega
+ rcases ms with rfl|rfl|rfl|rfl|rfl
+ ·have rr:5≤r∧r≤8∧a≤6:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:10≤r∧r≤13∧a≤5:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:15≤r∧r≤17∧a≤3:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:21≤r∧r≤22∧a≤2:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
+ ·have rr:26≤r∧r≤26∧a≤1:=by
+   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp;omega
+  obtain ⟨rlo,rhi,ahi⟩:=rr
+  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
 end
 section
 lemma psm0 (st:Site i b v k r e w) (an:0≤a) (gn:0≤g)
@@ -401,13 +516,74 @@ theorem sum_f2 (data:A.TerminalData B r) (input:NativeInputs A r)
  have fn:f≠0:=by intro z;exact rho_ne data (by rw[hf,z,zero_pow (by positivity)])
  have dn:=log_sum f fn df S Finset.subset_union_right
  have hp:=at_frame data input 2 0 (by decide) (.inr (by decide)) J e Jn en gPow dPow f df hf
- have pt (x:L):=frf2std64 (hp x)
  have eq (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 2 J x=g-g%8:=charge_at 2 (by decide) J Jn gPow x
- apply ac.f2 dn
- have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
- simp only[←eq] at pay
- simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
- exact pay
+ have num:2^2*J.natDegree=524288+B.den.natDegree:=by
+  have d:=(A.second_G_degree B input.bn input.width).2
+  rw[gPow,natDegree_pow] at d
+  exact d
+ have cuts:=B6444Jet.joint4Pair69 A B J e Jn en gPow dPow num S
+ simp only[B6444Jet.CutPair69] at cuts
+ rcases cuts with e0|e0|e0|⟨e0,e1,e2⟩|⟨e0,e1,e2⟩|⟨e0,e1,e2⟩
+ ·have pt (x:L):=frf2lower69 (hp x)
+  have qe0:=Int.cast_le (R:=ℚ).mpr e0
+  push_cast at qe0
+  simp only[source_coordinate (A:=A) (B:=B) (r:=r),denominator_coordinate (A:=A) (B:=B) (r:=r)] at qe0
+  apply ac.f2lower69 dn qe0
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=frf2upper69 (hp x)
+  have qe0:=Int.cast_le (R:=ℚ).mpr e0
+  push_cast at qe0
+  simp only[source_coordinate (A:=A) (B:=B) (r:=r),denominator_coordinate (A:=A) (B:=B) (r:=r)] at qe0
+  apply ac.f2upper69 dn qe0
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=frf2width69 (hp x)
+  have qe0:=Int.cast_le (R:=ℚ).mpr e0
+  push_cast at qe0
+  simp only[source_coordinate (A:=A) (B:=B) (r:=r),denominator_coordinate (A:=A) (B:=B) (r:=r)] at qe0
+  apply ac.f2width69 dn qe0
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=frf2lowrow69 (hp x)
+  have qe0:=Int.cast_le (R:=ℚ).mpr e0
+  have qe1:=Int.cast_le (R:=ℚ).mpr e1
+  have qe2:=Int.cast_le (R:=ℚ).mpr e2
+  push_cast at qe0 qe1 qe2
+  simp only[source_coordinate (A:=A) (B:=B) (r:=r),denominator_coordinate (A:=A) (B:=B) (r:=r)] at qe0 qe1 qe2
+  apply ac.f2lowrow69 dn qe0 qe1 qe2
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=frf2tight69 (hp x)
+  have qe0:=Int.cast_le (R:=ℚ).mpr e0
+  have qe1:=Int.cast_le (R:=ℚ).mpr e1
+  have qe2:=Int.cast_le (R:=ℚ).mpr e2
+  push_cast at qe0 qe1 qe2
+  simp only[source_coordinate (A:=A) (B:=B) (r:=r),denominator_coordinate (A:=A) (B:=B) (r:=r)] at qe0 qe1 qe2
+  apply ac.f2tight69 dn qe0 qe1 qe2
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=frf2highrow69 (hp x)
+  have qe0:=Int.cast_le (R:=ℚ).mpr e0
+  have qe1:=Int.cast_le (R:=ℚ).mpr e1
+  have qe2:=Int.cast_le (R:=ℚ).mpr e2
+  push_cast at qe0 qe1 qe2
+  simp only[source_coordinate (A:=A) (B:=B) (r:=r),denominator_coordinate (A:=A) (B:=B) (r:=r)] at qe0 qe1 qe2
+  apply ac.f2highrow69 dn qe0 qe1 qe2
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
 theorem sum_f3 (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3))
@@ -425,18 +601,67 @@ theorem sum_f3 (data:A.TerminalData B r) (input:NativeInputs A r)
  simp only[←eq] at pay
  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
  exact pay
+private theorem moved_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d jm:ℤ}
+  {db dp dt:ℕ} (ac:Account x z i b v k t y w g a z0 c)
+  (dn:64*d≤ -64) (high:yDegree x=1024) (fee:(jm:ℚ)≤1)
+  (pay:169*(db:ℤ)+106*dp≤53*k+53*(2*t+y)-106*y-10*(g-w)-53*g+63*i-212*v+53*(64*d)+142*jm):
+  LLBill69 x z db dp dt:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ refine ⟨high,?_⟩
+ have h:=Int.cast_le (R:=ℚ).mpr pay
+ have dn:=Int.cast_le (R:=ℚ).mpr dn
+ push_cast at h dn
+ linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+
+private theorem moving_degree69 {v:K[X]} (vn:v≠0) (S:Finset L)
+  (hv:terminalSupport (ext (planeMap v))⊆S) :
+   (∑ x∈S,ord x (ext (planeMap v)))=(v.natDegree:ℤ):=by
+ have nz:planeMap v≠0:=fun he =>
+  vn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using he))
+ rw[terminal_sum_degree _ S hv,spatialDegree_extend _ _ nz,spatialDegree_algebraMap]
+
+theorem moving_ll69 (data:A.TerminalData B r) (input:NativeInputs A r)
+  (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+  (df₂:(J*e).derivative≠0) (hj:9≤j)
+  (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^6))
+  (gap:yDegree (terminalCoordinates A B r)=1024) : Bypass69 A B r:=by
+ intro cut pole T₀ tn cn pn moved
+ left
+ let S:=((basicSites A B ∪ terminalSupport (ext (planeMap cut))) ∪
+          terminalSupport (ext (planeMap pole))) ∪ terminalSupport (rationalDerivative f/f)
+ have ac:=account data input j J e Jn en gPow dPow df₂ S (by
+  exact Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_left))
+ have mass:((B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S:ℤ):ℚ)≤1:=by
+  rcases cut9_69 (B:=B) input j hj J e Jn en gPow dPow S with ⟨_,hm⟩|⟨low,_⟩|up
+  ·exact hm
+  ·linarith only[gap,low]
+  ·linarith only[gap,up]
+ have fn:f≠0:=by intro z;exact rho_ne data (by rw[hf,z,zero_pow (by decide)])
+ have dn:(∑ x∈S,ord x (rationalDerivative f/f))≤ -1:=by
+  rw[terminal_sum_degree _ S Finset.subset_union_right]
+  exact terminal_log_degree fn df
+ have bound:64*(∑ x∈S,ord x (rationalDerivative f/f))≤ -64:=by clear * - dn;omega
+ have cs:=moving_degree69 cn S (Finset.subset_union_right.trans
+   (Finset.subset_union_left.trans Finset.subset_union_left))
+ have ps:=moving_degree69 pn S (Finset.subset_union_right.trans Finset.subset_union_left)
+ have pay:=Finset.sum_le_sum (s:=S)
+   (fun x _ => moving_at69 data input cut pole T₀ (moved data) j hj J e Jn en gPow dPow f df hf x)
+ simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at pay
+ exact moved_account69 ac bound gap mass pay
+
 theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (df₂:(J*e).derivative≠0) (l:ℕ) (hl:1≤l) (lj:l+3≤j)
-  (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^l)):Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
+  (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^l)):Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ Bypass69 A B r:=by
  let S:=basicSites A B ∪ terminalSupport (rationalDerivative f/f)
  have ac:=account data input j J e Jn en gPow dPow df₂ S Finset.subset_union_left
  have fn:f≠0:=by intro z;exact rho_ne data (by rw[hf,z,zero_pow (by positivity)])
  have dn:=log_sum f fn df S Finset.subset_union_right
  have hp:=at_frame data input j l (by omega) (.inl lj) J e Jn en gPow dPow f df hf
  by_cases h:l=1
- ·apply ac.llone65 (mul_nonpos_of_nonneg_of_nonpos (show 0≤(2:ℤ)^l by positivity) dn)
+ ·left;apply ac.llone65 (mul_nonpos_of_nonneg_of_nonpos (show 0≤(2:ℤ)^l by positivity) dn)
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllone65 (hp x) (by omega) hl lj (by omega))
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
@@ -449,41 +674,57 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
   rw[mul_neg_one] at u
   exact u.trans (neg_le_neg hw)
  have h2:(2:ℤ)^2≤2^l:=pow_le_pow_right₀ (by decide) (by omega)
- by_cases hs:l≤4
- ·apply ac.llshort68 (bound 4 h2)
-  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllshort68 (source_at_zero67 data input x) (hp x) (by omega) hl lj (by omega) hs)
+ have h2:(2:ℤ)^2≤2^l:=pow_le_pow_right₀ (by decide) (by omega)
+ by_cases hs:l≤3
+ ·left;apply ac.llshort69 (bound 4 h2)
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllshort69 (source_at_zero67 data input x) (hp x) (by omega) hl lj (by omega) hs)
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
+ have late:4≤l:=by omega
+ have h4:(2:ℤ)^4≤2^l:=pow_le_pow_right₀ (by decide) late
+ have wide (h:4096≤yDegree (terminalCoordinates A B r)) : Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ Bypass69 A B r:=by
+  left;apply ac.llbroad69 (bound 16 h4) h
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllbroad69 (source_at_zero67 data input x) (sharp_at68 data input x) (hp x) (by omega) hl lj (by omega) late)
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ by_cases at4:l=4
+ ·rcases cut7_69 (B:=B) input j (by omega) J e Jn en gPow dPow S with ⟨lo,hi,mass⟩|up
+  ·left;apply ac.llarc69 (bound 16 h4) lo hi mass
+   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllarc69 (source_at_zero67 data input x) (sharp_at68 data input x) (hp x) (by omega) hl lj (by omega) at4)
+   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+   exact pay
+  exact wide up
  have h5:(2:ℤ)^5≤2^l:=pow_le_pow_right₀ (by decide) (by omega)
- by_cases hl5:l=5
- ·rcases cut8_68 (B:=B) input j (by omega) J e Jn en gPow dPow S with ⟨lower,cap,mass⟩|upper
-  ·apply ac.lllow68 (bound 32 h5) ⟨lower,cap⟩ mass
-   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frlllow68 (source_at_zero67 data input x) (sharp_at68 data input x) (hp x) (by omega) hl lj (by omega) hl5)
+ by_cases at5:l=5
+ ·rcases cut8_69 (B:=B) input j (by omega) J e Jn en gPow dPow S with ⟨lo,hi,mass⟩|up
+  ·left;apply ac.lllow69 (bound 32 h5) lo hi mass
+   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frlllow69 (source_at_zero67 data input x) (sharp_at68 data input x) (hp x) (by omega) hl lj (by omega) at5)
    simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
    exact pay
-  ·apply ac.llhigh68 (bound 32 h5) upper
-   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllhigh68 (source_at_zero67 data input x) (sharp_at68 data input x) (hp x) (by omega) hl lj (by omega) hl5)
+  exact wide up
+ have h6:(2:ℤ)^6≤2^l:=pow_le_pow_right₀ (by decide) (by omega)
+ by_cases at6:l=6
+ ·rcases cut9_69 (B:=B) input j (by omega) J e Jn en gPow dPow S with ⟨gap,hm⟩|⟨lo,hi,mass⟩|up
+  ·right
+   subst l
+   exact moving_ll69 data input j J e Jn en gPow dPow df₂ lj f df hf gap
+  ·left;apply ac.lldeep69 (bound 64 h6) lo hi mass
+   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frlldeep69 (source_at_zero67 data input x) (sharp_at68 data input x) (hp x) (by omega) hl lj (by omega) at6)
    simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
    exact pay
- have bl:6≤l:=by omega
- have h6:(2:ℤ)^6≤2^l:=pow_le_pow_right₀ (by decide) bl
- have row:(l=6 ∧ 1024≤yDegree (terminalCoordinates A B r) ∧
-    (B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S:ℚ)≤1) ∨
-     2048≤yDegree (terminalCoordinates A B r):=by
-  by_cases lo:l=6
-  ·rcases cut9_68 (B:=B) input j (by omega) J e Jn en gPow dPow S with ⟨hy,mass⟩|hy
-   ·exact .inl ⟨lo,hy,mass⟩
-   ·exact .inr hy
-  exact .inr (source_lower10_67 (B:=B) input j (by omega) J e Jn en gPow dPow)
- rcases row with ⟨at6,lower,mass⟩|upper
- ·apply ac.llnarrow68 (bound 64 h6) lower mass
-  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllnarrow68 (source_at_zero67 data input x) (sharp_at68 data input x) (hp x) (by omega) hl lj (by omega) at6)
+  exact wide up
+ have h7:(2:ℤ)^7≤2^l:=pow_le_pow_right₀ (by decide) (by omega)
+ rcases cut10_69 (B:=B) input j (by omega) J e Jn en gPow dPow S with ⟨lo,mass⟩|up
+ ·have at7:l=7:=by
+   have le:=long_height69 (B:=B) input j J e gPow dPow (r:=r)
+   by_contra h
+   have pw:(2:ℚ)^11≤2^j:=pow_le_pow_right₀ (by decide) (by omega)
+   linarith only[le,pw,lo]
+  left;apply ac.llwide69 (bound 128 h7) lo.ge mass
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllwide69 (source_at_zero67 data input x) (sharp_at68 data input x) (hp x) (by omega) hl lj (by omega) at7)
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
- ·apply ac.llbroad68 (bound 64 h6) upper
-  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => frllbroad68 (source_at_zero67 data input x) (sharp_at68 data input x) (hp x) (by omega) hl lj (by omega) bl)
-  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
-  exact pay
+ exact wide up
 
 end
 end
@@ -494,6 +735,22 @@ open AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 section
 open AstraLog6430
+theorem fre8 {i b v k r e w g a z u n D:ℤ} (ft:EFrame false 3 2 i b v k r e w g a z u n D) :
+  0≤75*k+42*r-11*e-53*w-16*g+16*(4*D)+130*i+21*b-141*v+10*(a-a%2)+13*(g-g%16):=by
+ obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
+ have dv8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
+ have zd:z%8=0:=Int.dvd_iff_emod_eq_zero.mp zd
+ norm_num only [show (2:ℤ)^2=4 by decide,show (2:ℤ)^3=8 by decide,cond_false] at cs ord
+ have te:(k-r+w)%4=0:=by omega
+ have de : -4≤4*D∧(4*D<0 → (k-r+w)%8=4):=by omega
+ rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
+ ·exact pe80 st an te de g0 wi zero z3
+ have g8:8≤g:=by omega
+ rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
+ ·exact pe81 st an g8 dv8 te de ve gr wf wc
+ ·have nv:a+2*g-w-r≤4*n∨2*g-r-i≤8*n:=by omega
+  exact pe82 st an g8 dv8 kn nv (by omega) (by omega)
+ exact pe83 st an g8 dv8 te de ve wm wv wp va
 section
 open B6430Wall1R B6430Wall1Hasse2 BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -632,12 +889,28 @@ theorem sum_e8 (data:A.TerminalData B r) (input:NativeInputs A r)
  have hp:=flex_frame false data input 3 2 (by decide) (by decide) (by simp) J e Jn en gPow dPow f df hf
  have eq (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 3 J x=g-g%16:=charge_at 3 (by decide) J Jn gPow x
  have nn (x:L):0≤e8Credit64 D x:=by unfold e8Credit64;split <;> decide
- have pt (x:L):=fre8lo63 (threeLeading68 data input x) (hp x) (nn x) (sourceCredit64 data input x)
+ have tag (x:L):=thin_at69 data input x (hp x)
  apply ac.e8lo63 dn (creditSum64 (A:=A) (B:=B) (r:=r) S)
- have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
- simp only[←eq] at pay
- simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
- exact pay
+ ·have pt (x:L):=frthin069 (threeLeading68 data input x) (tag x).node (tag x).width (hp x) (nn x) (sourceCredit64 data input x)
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=frthin169 (threeLeading68 data input x) (tag x).node (tag x).width (hp x) (nn x) (sourceCredit64 data input x)
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=frthin269 (threeLeading68 data input x) (tag x).node (tag x).width (hp x) (nn x) (sourceCredit64 data input x)
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
+ ·have pt (x:L):=frthin369 (threeLeading68 data input x) (tag x).node (tag x).width (hp x) (nn x) (sourceCredit64 data input x)
+  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+  simp only[←eq] at pay
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
+  exact pay
 theorem sum_d8 (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3))
@@ -709,6 +982,15 @@ variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 local notation "jK" => algebraMap K L
 section
+private theorem source_zero68 {j l:ℕ} {i b v k r e w g a z u n d:ℤ}
+    (ft:Frame j l i b v k r e w g a z u n d)
+    (src:g=0 → (i=1 ∨ v=1) → e=0) :
+    g=0 → e=1 → i+v=0:=by
+ obtain ⟨ii,_,_,vn,iv,_⟩:=ft.st
+ intro g0 he
+ have o:=src g0
+ clear * - o ii vn iv he
+ omega
 set_option maxHeartbeats 2800000 in
 theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
@@ -773,7 +1055,7 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
    rw[mo] at lo ⊢
    have step:=Int.le_of_dvd (show 0<ord x (rationalDerivative M)-(ord x G+d) by omega) (dvd_sub dv gt)
    omega
-  have pt (x:L):=frzhfirstnew66 (hp x) j7 (tw x) hb (charges x).2.2.1 (charges x).2.2.2
+  have pt (x:L):=frzhfirstnew66 (middle_at69 data input x (hp x)) (polar_at67 data input x) (source_zero68 (hp x) (source_at_zero67 data input x)) (hp x) j7 (tw x) hb (charges x).2.2.1 (charges x).2.2.2
     hh (charges x).1 (charges x).2.1 (yr x) (rise x)
   apply ac.zhfirstnew66 dn yn₁
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
@@ -822,20 +1104,46 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
     rw[mul_comm,←pow_succ];exact pow_dvd_pow _ (by omega)
    have t:=Deep66.small_zero x mn dz dr l form _ (dvd_trans dv (hp x).zd)
    dsimp only[tax];rw[←mo];exact t
-  have pt (x:L):=frzhlastnew66 (hp x) j7 (tw x) hb (charges x).2.2.1 (charges x).2.2.2
+  have pt (x:L):=frzhlastnew66 (middle_at69 data input x (hp x)) (polar_at67 data input x) (source_zero68 (hp x) (source_at_zero67 data input x)) (hp x) j7 (tw x) hb (charges x).2.2.1 (charges x).2.2.2
    hh (yl x) (ny x) (zy x)
   unfold tax at pt
   apply ac.zhlastnew66 dn yn₁
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
-set_option maxHeartbeats 2700000 in
+private theorem ratio_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t e w g a z0 c d y:ℤ}
+  {db dp dt:ℕ} (ac:Account x z i b v k t e w g a z0 c)
+  (dn:d≤0) (dy:y≤0)
+  (pa:721*(db:ℤ)+373*dp ≤ 443*k+294*(2*t+e)-115*e-128*(g-w)-311*g+900*i-328*b-891*v+179*d+132*y)
+  (pb:0 ≤ 1729*k+1271*(2*t+e)-1226*e-813*(g-w)-887*g+6000*i-2073*b-6000*v+45*d+842*y)
+  (pc:0 ≤ 1828*k+1172*(2*t+e)-455*e-514*(g-w)-1272*g+6000*i-2179*b-6000*v+717*d+555*y):
+  RatioBill69 x z db dp dt:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ have dn:=Int.cast_le (R:=ℚ).mpr dn
+ have dy:=Int.cast_le (R:=ℚ).mpr dy
+ have pa:=Int.cast_le (R:=ℚ).mpr pa
+ have pb:=Int.cast_le (R:=ℚ).mpr pb
+ have pc:=Int.cast_le (R:=ℚ).mpr pc
+ push_cast at dn dy pa pb pc
+ refine ⟨?_,?_,?_⟩
+ ·linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pa,dn,dy]
+ ·linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pb,dn,dy]
+ ·linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pc,dn,dy]
+
+private theorem ratio_degree69 {v:K[X]} (vn:v≠0) (S:Finset L)
+  (hv:terminalSupport (ext (planeMap v))⊆S) :
+  (∑ x∈S,ord x (ext (planeMap v)))=(v.natDegree:ℤ):=by
+ have nz:planeMap v≠0:=fun he =>
+  vn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using he))
+ rw[terminal_sum_degree _ S hv,spatialDegree_extend _ _ nz,spatialDegree_algebraMap]
+
+set_option maxHeartbeats 5600000 in
 theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^5)) (dPow:B.den=e^(2^5))
   (df₂:(J*e).derivative≠0)
   (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^0))
   (tw:∀x:L,(ord x (ext (A.terminalY B))+ord x f)%4≤1) :
-  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
+  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ Bypass69 A B r:=by
  let y₀:=ext (A.terminalY B)
  let S:=basicSites A B ∪ terminalSupport (rationalDerivative f/f)
  have hp:=at_frame data input 5 0 (by decide) (.inr (by decide)) J e Jn en gPow dPow f df hf
@@ -860,7 +1168,7 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
    have t:=plain x
    rw[mo] at t
    exact t)
-  apply ac.zh5plain67 dn
+  left;apply ac.zh5plain67 dn
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
  let S' := S ∪ terminalSupport T₀
@@ -881,17 +1189,68 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
   ·exact False.elim ((ne_of_gt hg) l.1)
   rw[r.2.1,mul_zero]
  rcases alt with ⟨yl,ny⟩|⟨yl,ny⟩
- ·have pt (x:L):=z5_ratio67 (hp x) (tw x) (y:=ord x T₀)
-    (by have t:=yl x;rw[mo] at t;exact t)
-    (fun hu hn hg=>⟨Z5.near_D df x hu,
-      ny x (near x hu hn hg) _ (by simpa using (hp x).gd)⟩)
-  apply ac.zh5ratio67 dn dy
-  have pay:=Finset.sum_le_sum (s:=S') (fun x _ => pt x)
-  simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
+ ·right
+  intro cut pole root tn cn pn moved
+  right
+  let S₂:=(S' ∪ terminalSupport (ext (planeMap cut))) ∪ terminalSupport (ext (planeMap pole))
+  have le:S'⊆S₂:=Finset.subset_union_left.trans Finset.subset_union_left
+  have ac₂:=account data input 5 J e Jn en gPow dPow df₂ S₂
+    (Finset.subset_union_left.trans (Finset.subset_union_left.trans le))
+  have dn₂:=log_sum f fn df S₂ (Finset.subset_union_right.trans (Finset.subset_union_left.trans le))
+  have dy₂:(∑ x∈S₂,ord x T₀)≤0:=by
+   rw[terminal_sum_degree _ S₂ (Finset.subset_union_right.trans le)]
+   exact deg
+  have cs:=ratio_degree69 cn S₂ (Finset.subset_union_right.trans Finset.subset_union_left)
+  have ps:=ratio_degree69 pn S₂ Finset.subset_union_right
+  have hw:=flex_frame false data input 5 0 (by decide) (by decide) (by simp) J e Jn en gPow dPow f df hf
+  have pt (x:L) :
+    let k:=ord x (ext A.terminalK)
+    let e:=ord x (ext (A.terminalY B))
+    let r:=2*ord x (ext (A.terminalD B))+e
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let w:=g-ord x (ext R)
+    let i:=squarePolarAllowance D x
+    let b:=orderOneCredit D x
+    let v:=alphaThreeCredit D x
+    let d:=ord x (rationalDerivative f/f)
+    let y:=ord x T₀
+    721*ord x (ext (planeMap cut))+373*ord x (ext (planeMap pole)) ≤
+      443*k+294*r-115*e-128*w-311*g+900*i-328*b-891*v+179*d+132*y ∧
+    0 ≤ 1729*k+1271*r-1226*e-813*w-887*g+6000*i-2073*b-6000*v+45*d+842*y ∧
+    0 ≤ 1828*k+1172*r-455*e-514*w-1272*g+6000*i-2179*b-6000*v+717*d+555*y:=by
+   obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+   obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+     input.Tn input.norm input.width input.cap input.primitive x site
+   obtain ⟨_,ai,av⟩:=site.site_values
+   have ft:=hp x
+   have node:=(thin_at69 data input x (hw x)).node
+   rw[ai,av] at ft
+   rw[ai] at node
+   dsimp only
+   rw[ai,av]
+   have bz:kind=.zero → orderOneCredit D x=0:=by
+    intro eq
+    have st:TerminalSiteAt D x .zero:=eq ▸ site
+    exact zero_site47 st
+   have nn:0≤ord x (ext (planeMap cut)):=by
+    rw[extended_polynomial_order];exact Int.natCast_nonneg _
+   have low:=yl x
+   rw[mo] at low
+   have hm:=moved data x m kind site pr
+   have pt0:=ratio_point69 pr hm ft bz nn (tw x) low
+   have pt1:=pt0 (fun hu hn hg=>⟨Z5.near_D df x hu,
+      ny x (near x hu hn hg) _ (hp x).gd⟩) node
+   exact pt1
+  have pa:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).1)
+  have pb:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.1)
+  have pc:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.2)
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at pa pb pc
+  exact ratio_account69 ac₂ dn₂ dy₂ pa pb pc
  ·have pt (x:L):=z5_log67 (hp x) (tw x) (y:=ord x T₀)
     (by have t:=yl x;rw[mo] at t;exact t)
+    (Z5.near_odd69 df x)
     (fun hu hn hg=>ny x (near x hu hn hg))
-  apply ac.zh5log67 dn dy
+  left;apply ac.zh5log67 dn dy
   have pay:=Finset.sum_le_sum (s:=S') (fun x _ => pt x)
   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
 theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
@@ -899,7 +1258,7 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (df₂:(J*e).derivative≠0)
   (j4:4≤j) (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^0)) :
-  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
+  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ Bypass69 A B r:=by
  let y:=(alphaY (C A.eta) B.num B.den).map jK
  let a:=(jK A.eta)^2
  let P:=mpol y f
@@ -934,7 +1293,7 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
     norm_num at ce g0 ⊢
     omega
    have pt (x:L):=frzh4new66 (hp x) (tw x) (ce x)
-   apply ac.zh4new66 dn
+   left;apply ac.zh4new66 dn
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
   ·subst j
@@ -950,30 +1309,21 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
     dsimp only
     norm_num at ce g0 ⊢
     omega
-   have pt (x:L):=frzh6new66 (hp x) (tw x) (ce x)
-   apply ac.zh6new66 dn
+   have pt (x:L):=frzh6new66 (middle_at69 data input x (hp x)) (polar_at67 data input x) (source_zero68 (hp x) (source_at_zero67 data input x)) (hp x) (tw x) (ce x)
+   left;apply ac.zh6new66 dn
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
-  exact zero_high66 data input j J e Jn en gPow dPow df₂ jh f df hf tw
- ·have pt (x:L):=fruhstd63 (polar_at67 data input x) (hp x) j4 ((tw_local yn fn x a).2 zero).1
+  left;exact zero_high66 data input j J e Jn en gPow dPow df₂ jh f df hf tw
+ ·have pt (x:L):=fruhstd63 (middle_at69 data input x (hp x)) (hp x) j4 ((tw_local yn fn x a).2 zero).1
     (by rw[ey];exact ((tw_local yn fn x a).2 zero).2)
     (by rw[ey];intro hu;exact tw_near yn fn (add_one df) x a hu ty zero)
   have yn':(∑x∈S,twcost a P x)≤0:=tw_sum a P S Finset.subset_union_right
-  apply ac.uhstd63 dn yn'
+  left;apply ac.uhstd63 dn yn'
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
 end
 section
-private theorem source_zero68 {j l:ℕ} {i b v k r e w g a z u n d:ℤ}
-    (ft:Frame j l i b v k r e w g a z u n d)
-    (src:g=0 → (i=1 ∨ v=1) → e=0) :
-    g=0 → e=1 → i+v=0:=by
- obtain ⟨ii,_,_,vn,iv,_⟩:=ft.st
- intro g0 he
- have o:=src g0
- clear * - o ii vn iv he
- omega
 theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3))
@@ -999,13 +1349,13 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
  by_cases mz:m=0
  ·rcases eight_cases63 input J e Jn en gPow dPow S with high|fee
   ·have nn (x:L):0≤e8Credit64 D x:=by unfold e8Credit64;split <;> decide
-   have pt (x:L):=frz3high67 (polar_at67 data input x) (source_zero68 (hp x) (source_at_zero67 data input x)) (hp x) ((aux x).2 mz) (nn x) (sourceCredit64 data input x)
+   have pt (x:L):=frz3high67 (polar_at67 data input x) (source_zero68 (hp x) (source_at_zero67 data input x)) (middle_at69 data input x (hp x)) (hp x) ((aux x).2 mz) (nn x) (sourceCredit64 data input x)
    apply ac.z3high67 dn high (creditSum64 (A:=A) (B:=B) (r:=r) S)
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simp only[←eq] at pay
    simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
    exact pay
-  ·have pt (x:L):=frz3low67 (hp x) ((aux x).2 mz)
+  ·have pt (x:L):=frz3low67 (middle_at69 data input x (hp x)) (polar_at67 data input x) (source_zero68 (hp x) (source_at_zero67 data input x)) (hp x) ((aux x).2 mz)
    apply ac.z3low67 dn fee
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simp only[←eq] at pay
@@ -1023,15 +1373,13 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
   unfold m
   linarith only[h]
  rcases eight_cases63 input J e Jn en gPow dPow S with high|fee
- ·have pt (x:L):=fru3hi63 (polar_at67 data input x)
-    (source_zero68 (hp x) (source_at_zero67 data input x)) (sharp_at68 data input x) (hp x) ((aux x).1 mz)
+ ·have pt (x:L):=fru3hi63 (middle_at69 data input x (hp x)) (hp x) ((aux x).1 mz)
   apply ac.u3hi63 dn ym high
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simp only[←eq] at pay
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
- ·have pt (x:L):=fru3lo63 (source_zero68 (hp x) (source_at_zero67 data input x))
-    (sharp_at68 data input x) (hp x) ((aux x).1 mz)
+ ·have pt (x:L):=fru3lo63 (middle_at69 data input x (hp x)) (hp x) ((aux x).1 mz)
   apply ac.u3lo63 dn ym fee
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simp only[←eq] at pay
@@ -1041,13 +1389,13 @@ theorem alternatives (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (df₂:(J*e).derivative≠0) :
-  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨
+  (Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ Bypass69 A B r) ∨
     (4≤j∧∃ f:EL,rho data=f^(2^(j-2))):=by
  by_cases low:j≤1
- ·exact .inl (small_all data input j J e Jn en gPow dPow df₂ (.inl low))
+ ·left;exact .inl (small_all data input j J e Jn en gPow dPow df₂ (.inl low))
  by_cases mid:j=2
  ·subst j
-  left
+  left;left
   by_cases z:rationalDerivative (rho data)=0
   ·exact small_all data input 2 J e Jn en gPow dPow df₂
     (.inr ⟨rfl,(rational_derivative_eq_zero_iff_square _).mp z⟩)
@@ -1055,7 +1403,7 @@ theorem alternatives (data:A.TerminalData B r) (input:NativeInputs A r)
  have j3:3≤j:=by omega
  rcases rho_power_split data j j3 with h|h|⟨l,hl,f,fd,hf⟩
  ·obtain ⟨rfl,f,hf⟩:=h
-  left
+  left;left
   by_cases der:rationalDerivative f=0
   ·obtain ⟨g,hg⟩:=(rational_derivative_eq_zero_iff_square _).mp der
    exact sum_d8 data input J e Jn en gPow dPow df₂ g (by rw[hf,hg,←pow_mul])
@@ -1065,8 +1413,8 @@ theorem alternatives (data:A.TerminalData B r) (input:NativeInputs A r)
  by_cases l0:l=0
  ·subst l
   by_cases h:j=3
-  ·subst j;exact sum_f3 data input J e Jn en gPow dPow df₂ f fd hf
+  ·subst j;left;exact sum_f3 data input J e Jn en gPow dPow df₂ f fd hf
   exact high_all data input j J e Jn en gPow dPow df₂ (by omega) f fd hf
  rcases hl with ok|⟨rfl,rfl⟩
  ·exact sum_ll data input j J e Jn en gPow dPow df₂ l (by omega) ok f fd hf
- exact third_all data input J e Jn en gPow dPow df₂ f fd hf
+ left;exact third_all data input J e Jn en gPow dPow df₂ f fd hf
