@@ -54,7 +54,7 @@ private theorem reduced69 (x:L) (p q:K[X]) (pn:p≠0) (qn:q≠0)
 theorem secondWitness69 {D:KerD45Data} {s:KerD45Syzygy D}
  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
- (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541):
+ (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681):
  ∃ (flat:Bool) (cost:G),cost≠0 ∧
    deg cost≤(max B.num.natDegree B.den.natDegree:ℤ)+B.den.natDegree ∧
    ∀ x:L,let g:=ord x (ext (planeMap (A.secondG B)))

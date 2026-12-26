@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.CompanionCharge67
 import ProximityPrize.SubmissionBinaryLower.CompanionRoot67
 import ProximityPrize.SubmissionBinaryLower.CompanionHaX69
 import ProximityPrize.SubmissionBinaryLower.CompanionEa69
-import ProximityPrize.SubmissionBinaryLower.CompanionEb69
 import ProximityPrize.SubmissionBinaryLower.CompanionPaFlat69
 import ProximityPrize.SubmissionBinaryLower.CompanionPaMix69
 import ProximityPrize.SubmissionBinaryLower.CompanionPb69

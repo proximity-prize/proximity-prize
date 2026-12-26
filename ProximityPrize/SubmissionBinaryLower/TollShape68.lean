@@ -175,7 +175,7 @@ private theorem padAffine60 (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   omega
 theorem forcePad60 (a:ℕ) (al:a≤1612) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤8050) (nz:A≠0) (ad:A.natDegree≤357229)
+  (lo:36≤ d) (hi:d≤8360) (nz:A≠0) (ad:A.natDegree≤359581)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
@@ -189,6 +189,53 @@ theorem forcePad60 (a:ℕ) (al:a≤1612) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
  subst j w h
  refine g.travel 470114800 2200 a 19589 1048575 W top 12990 B A (height (d+1)) x y U yd
   ?_ nz ?_ ?_ (by omega) ?_ F P t fd df (by decide) (by omega) pa
+ ·omega
+ ·intro k hk
+  have hc:=Nat.mul_le_mul (show 12990-k≤13028 by omega) hiU
+  unfold height
+  split_ifs<;>omega
+ ·have:=Nat.mul_le_mul_right d sz
+  omega
+ intro k hk
+ have n:=Nat.mul_le_mul_left (13028-k) low
+ -- The charged rows keep their original envelope. The new local order
+ -- loses at most 38 per point, covered by the extra interpolation layer.
+ have loss : (13028-k)*U.card ≤ (12990-k)*U.card+79691776 := by
+  have t := Nat.mul_le_mul_right U.card (show 13028-k≤12990-k+38 by omega)
+  rw [Nat.add_mul] at t
+  omega
+ unfold height
+ split
+ ·have e:=padAffine60 (13028-k) 4000 13028 U.card 2065700 W (21631740000+385000000)
+   (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
+  rw[mul_comm _ 2065700] at e
+  omega
+ -- Above this first piece, the remaining interpolation depth is at most 10628.
+ split
+ ·have e:=padAffine60 (13028-k) 4000 10628 U.card 2065700 W (21631740000+385000000)
+   (by omega) (by omega) (by linarith only[hm]) (by linarith only[hm,hd])
+  rw[mul_comm _ 2065700] at e
+  omega
+ ·have e:=padAffine60 (13028-k) 0 4000 U.card 2094152 W (21730000000+380000000)
+   (by omega) (by omega) (by simp only[zero_mul,zero_add,add_zero];clear * - wc;omega) (by linarith only[hm])
+  rw[mul_comm _ 2094152] at e
+  omega
+theorem forcePad71 (a:ℕ) (al:a≤1612) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
+  (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
+  (lo:36≤ d) (hi:d≤8360) (nz:A≠0) (ad:A.natDegree≤359581)
+  (sz:7000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
+  (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
+  (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
+  (low:1940000≤ U.card) (hiU:U.card≤2097152) (wc:W≤21730000000+75000000)
+  (hw:w=1048575) (jh:j=19589) (hh:h=12990)
+  (F:ContactPoly (Polynomial K)) (P:K→ K[X]) (t:K[X])
+  (fd:F.natDegree≤1) (df:contactDeriv F=0)
+  (pa:g.Passage71 A F x P t a B)
+  (top:ℕ) (tt:top≤470092400*q):
+  Travel (rows 2200 a 19589 q (height (d+1)) ⊕ Graph.Tail71 q d) F x y U g.S P t 2200 j w W top h B:=by
+ subst j w h
+ refine g.travel71 470114800 2200 a 19589 1048575 W top 12990 B A (height (d+1)) x y U yd
+  ?_ nz ?_ ?_ (by omega) ?_ F P t fd df (by decide) (by omega) pa rfl rfl (by omega) (by decide) lo sz
  ·omega
  ·intro k hk
   have hc:=Nat.mul_le_mul (show 12990-k≤13028 by omega) hiU
@@ -354,7 +401,7 @@ attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion68
 section
-def A48:ℕ:=1477300
+def A48:ℕ:=1477220
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
  7200*A48+382*(regular f).card+8200*L+1400*(three f).card+12322*(U).card-1
 noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
@@ -411,7 +458,7 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
 end
 section
 theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5600103)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5602455)
   (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   gate2Weight f U L < ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:=by
@@ -457,7 +504,7 @@ def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K�
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(3600:ℤ)*((Az z).card-(A48:ℤ))≤231900000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,886,10282643839,150,143,428582,9096899556,(if q=1 then 19377446243 else 34207537250),0,0⟩
+ ⟨true,886,10282643839,150,143,428502,9098594378,(if q=1 then 19379141065 else 34210079484),0,0⟩
 open B6407NativeLabelAssembly
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
@@ -696,7 +743,7 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
  split_ifs<;>decide
 def Toll (dt B:ℕ):Prop:=
  2200*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8800*dt+B ≤
-  2200*(237600+2*count f.k 3)+231900000
+  2200*(237360+2*count f.k 3)+231900000
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
   (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
   2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤231900000:=by

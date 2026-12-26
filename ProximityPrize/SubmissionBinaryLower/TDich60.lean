@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalNormalized6407
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -1995,7 +1996,7 @@ lemma wall1_fourth_error_near
 lemma wall1_global_degrees (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681):
   spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ) ∧
   2*spatialDegree (ext A.terminalK)=spatialDegree (nativeDeterminantValue p q r) ∧
   spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧

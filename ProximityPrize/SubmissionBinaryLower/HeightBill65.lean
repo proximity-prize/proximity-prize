@@ -1,5 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.PointF1665
-import ProximityPrize.SubmissionBinaryLower.PointP1665
+import ProximityPrize.SubmissionBinaryLower.PointA6463
 import ProximityPrize.SubmissionBinaryLower.Extra53
 
 set_option linter.all false

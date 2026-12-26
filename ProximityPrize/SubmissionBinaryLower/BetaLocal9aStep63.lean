@@ -68,7 +68,7 @@ def Check65 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
 
-def corrected65:Rate:=⟨6556096,3174935,4143345,942679,4601,203719,12036⟩
+def corrected65:Rate:=⟨6494277,3136755,4145881,953121,9229,218210,24774⟩
 
 def Total65 (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
  ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧

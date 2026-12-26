@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted71Part2
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted71Part1
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted71Part0
 import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part0
 import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part1
 import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part2
@@ -31,7 +34,7 @@ def Recovery {E:Type*} [Fintype E] (WF:ℕ) (k:E→ℕ) (fits:Finset E):Prop:=
  (∃ (d2 dg d1 ds mode:ℕ) (l u:ℚ),Covers d2 dg d1 ds mode l u ∧
   ∃ r:E→ℕ,∃ g:ℚ,l≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤u ∧
   (dg:ℚ)≤g∧g≤top d2 dg d1 ((WF:ℚ)/wY)∧Profile d2 dg d1 ds mode k r fits ((WF:ℚ)/wY) g) ∨
- ((1142:ℚ)/500≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤29/10∧T2Profile k fits ((WF:ℚ)/wY))
+ ((1141:ℚ)/500≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤29/10∧T2Profile k fits ((WF:ℚ)/wY))
 theorem t2_recovery_of_row {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
   (k:E→ℕ) (Az:Finset E)
   (recover:t2RecoveryRow c=true)
@@ -45,7 +48,7 @@ theorem t2_recovery_of_row {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
   Recovery W_F k Az:=by
  simp only[t2RecoveryRow,Bool.and_eq_true,beq_iff_eq] at recover
  have e1:c.d1=1:=by clear * - recover;tauto
- have loN:c.cLoNum=1142:=by clear * - recover;tauto
+ have loN:c.cLoNum=1141:=by clear * - recover;tauto
  have loD:c.cLoDen=500:=by clear * - recover;tauto
  have hiN:c.cHiNum=29:=by clear * - recover;tauto
  have hiD:c.cHiDen=10:=by clear * - recover;tauto
@@ -79,7 +82,7 @@ theorem recovery_of_row {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
     ((c.dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-(dStarEff:ℚ))+(dStarEff:ℚ)*cgVal)*(wY:ℚ)):
   Recovery W_F k Az:=by
  simp only[recoveryRow,Bool.or_eq_true_iff] at recover
- rcases recover with tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag
+ rcases recover with tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag
  ·simp only[recovery0,Bool.and_eq_true,beq_iff_eq] at tag
   have e2:c.d2=6:=by clear * - tag;tauto
   have eg:c.dg=6:=by clear * - tag;tauto
@@ -908,6 +911,190 @@ theorem recovery_of_row {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
    ·have b:=hrf0 hasStar
     rw[eg,star,mode] at b
     simpa only [Bool.false_eq_true,show (1==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery36,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=6:=by clear * - tag;tauto
+  have eg:c.dg=2:=by clear * - tag;tauto
+  have e1:c.d1=6:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=8:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=403:=by clear * - tag;tauto
+  have loD:c.cLoDen=50:=by clear * - tag;tauto
+  have hiN:c.cHiNum=81:=by clear * - tag;tauto
+  have hiD:c.cHiDen=10:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX36_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery37,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=6:=by clear * - tag;tauto
+  have eg:c.dg=2:=by clear * - tag;tauto
+  have e1:c.d1=7:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=8:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=81:=by clear * - tag;tauto
+  have loD:c.cLoDen=10:=by clear * - tag;tauto
+  have hiN:c.cHiNum=1979:=by clear * - tag;tauto
+  have hiD:c.cHiDen=100:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX37_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery38,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=8:=by clear * - tag;tauto
+  have eg:c.dg=4:=by clear * - tag;tauto
+  have e1:c.d1=7:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=10:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=10485748:=by clear * - tag;tauto
+  have loD:c.cLoDen=1048575:=by clear * - tag;tauto
+  have hiN:c.cHiNum=1979:=by clear * - tag;tauto
+  have hiD:c.cHiDen=100:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX38_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery39,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=8:=by clear * - tag;tauto
+  have eg:c.dg=6:=by clear * - tag;tauto
+  have e1:c.d1=9:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=10:=by clear * - tag;tauto
+  have mode:c.mode=1:=by clear * - tag;tauto
+  have loN:c.cLoNum=527:=by clear * - tag;tauto
+  have loD:c.cLoDen=50:=by clear * - tag;tauto
+  have hiN:c.cHiNum=74448821:=by clear * - tag;tauto
+  have hiD:c.cHiDen=4194300:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX39_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (1==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery40,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=10:=by clear * - tag;tauto
+  have eg:c.dg=6:=by clear * - tag;tauto
+  have e1:c.d1=12:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=13:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=13631473:=by clear * - tag;tauto
+  have loD:c.cLoDen=1048575:=by clear * - tag;tauto
+  have hiN:c.cHiNum=80740271:=by clear * - tag;tauto
+  have hiD:c.cHiDen=4194300:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX40_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery41,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=10:=by clear * - tag;tauto
+  have eg:c.dg=8:=by clear * - tag;tauto
+  have e1:c.d1=12:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=13:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=661:=by clear * - tag;tauto
+  have loD:c.cLoDen=50:=by clear * - tag;tauto
+  have hiN:c.cHiNum=45088721:=by clear * - tag;tauto
+  have hiD:c.cHiDen=2796200:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX41_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery42,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=12:=by clear * - tag;tauto
+  have eg:c.dg=12:=by clear * - tag;tauto
+  have e1:c.d1=13:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=14:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=701:=by clear * - tag;tauto
+  have loD:c.cLoDen=50:=by clear * - tag;tauto
+  have hiN:c.cHiNum=141:=by clear * - tag;tauto
+  have hiD:c.cHiDen=10:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX42_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery43,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=12:=by clear * - tag;tauto
+  have eg:c.dg=12:=by clear * - tag;tauto
+  have e1:c.d1=13:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=14:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=141:=by clear * - tag;tauto
+  have loD:c.cLoDen=10:=by clear * - tag;tauto
+  have hiN:c.cHiNum=47185871:=by clear * - tag;tauto
+  have hiD:c.cHiDen=2796200:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX43_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
 namespace T2Intervals
 /- The six intervals use the same rank inequality.  Only the endpoints, the
    height allowance and the two weight bounds depend on the interval. -/
@@ -1159,22 +1346,22 @@ theorem labels_of_t2_recovery (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:
  exact B6410ArkLib.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R _ _ ne rb cap S P Az deg
   (fun z hz=> zero z _ _ (deg z hz) (many z hz) (matchP z hz) (onF z hz) (nonzero z hz))
   many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad
-def interval0 : Window := ⟨1142/500,239/100,124152536,1021810599,2506095,401782280735/33750551225696256⟩
+def interval0 : Window := ⟨1141/500,239/100,124145576,1021619929,2506095,401767908335/33744253368139776⟩
 private theorem ok0 : Checks interval0 := by
   constructor <;> decide +kernel
-def interval1 : Window := ⟨239/100,5/2,123806507,1017544163,2621438,2807474115065/235267411611746304⟩
+def interval1 : Window := ⟨239/100,5/2,123799547,1017354290,2621438,561474701653/47044702176804864⟩
 private theorem ok1 : Checks interval1 := by
   constructor <;> decide +kernel
-def interval2 : Window := ⟨5/2,13/5,123491936,1017544163,2726295,5591295867833/470534823223492608⟩
+def interval2 : Window := ⟨5/2,13/5,123484976,1017354290,2726295,5591098191653/470447021768048640⟩
 private theorem ok2 : Checks interval2 := by
   constructor <;> decide +kernel
-def interval3 : Window := ⟨13/5,27/10,123177362,1017544163,2831153,11164722831457/941069646446985216⟩
+def interval3 : Window := ⟨13/5,27/10,123170402,1017354290,2831153,11164327479097/940894043536097280⟩
 private theorem ok3 : Checks interval3 := by
   constructor <;> decide +kernel
-def interval4 : Window := ⟨27/10,14/5,122862791,1017544163,2936010,11146854094207/941069646446985216⟩
+def interval4 : Window := ⟨27/10,14/5,122855831,1017354290,2936010,11146458741847/940894043536097280⟩
 private theorem ok4 : Checks interval4 := by
   constructor <;> decide +kernel
-def interval5 : Window := ⟨14/5,29/10,122548217,1017544163,3040868,154170311193/13070411756208128⟩
+def interval5 : Window := ⟨14/5,29/10,122541257,1017354290,3040868,154164911973/13067972826890240⟩
 private theorem ok5 : Checks interval5 := by
   constructor <;> decide +kernel
 end T2Intervals
@@ -1186,7 +1373,7 @@ theorem t2Priced:
   t2Degree≤99950∧t2Height<2^192 :=
  ⟨T2Intervals.ok0.price,T2Intervals.ok0.degree,T2Intervals.ok0.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(1142:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤239/100)
+  (S:Finset I) (lo:(1141:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤239/100)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
@@ -1287,7 +1474,7 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
  exact T2Intervals.from_t2_recovery _ T2Intervals.ok5 f seed S lo hi geom
 end Sector5
 theorem labels_of_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (fits:Finset I) (lo:(1142:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
+  (fits:Finset I) (lo:(1141:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
   (geom:T2Profile f.k fits ((f.WF:ℚ)/wY))
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤wY) (many: ∀ z∈S,A≤(Az z).card)

@@ -9,7 +9,7 @@ set_option maxHeartbeats 8500000
 set_option maxRecDepth 6800
 variable {i b v k r e w g a z u n D y:ℤ} {j:ℕ}
 theorem frf3std64 (ft:Frame 3 0 i b v k r e w g a z u n D) :
-  0 ≤ 3*k+7*r-3*e-3*w-3*g+13*i-12*v+3*D+1*(g-g%16):=by
+  0 ≤ 3*k+7*r-3*e-3*w-3*g+13*i-13*v+3*D+1*(g-g%16):=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
  norm_num at ord cs gd zd
@@ -29,7 +29,7 @@ theorem frf3std64 (ft:Frame 3 0 i b v k r e w g a z u n D) :
   have h22 : 0 ≤ -v ∨ 0 ≤ r-2 ∧ 0 ≤ -w := by omega
   have h24 : 0 ≤ 1*D+k-r+w ∨ 0 ≤ 1*D-k+r-w := by omega
   by_contra! bad64
-  have bad : 0 ≤ -1-((3)*k+(7)*r+(-3)*e+(-3)*w+(-3)*g+(13)*i+(-12)*v+(3)*(1*D)+(1)*(16*(g/16))) := by clear * - bad64;omega
+  have bad : 0 ≤ -1-((3)*k+(7)*r+(-3)*e+(-3)*w+(-3)*g+(13)*i+(-13)*v+(3)*(1*D)+(1)*(16*(g/16))) := by clear * - bad64;omega
   rcases lt_or_ge (g/16) (0) with hh1|hh1
   ·linarith only[h13,h19,hh1]
   ·rcases lt_or_ge ((r-e)/2) (0) with hh2|hh2
@@ -56,7 +56,7 @@ theorem frf3std64 (ft:Frame 3 0 i b v k r e w g a z u n D) :
   have h24 : 0 ≤ r-g := by omega
   have h28 : 0 ≤ 2*r+i-w := by omega
   by_contra! bad64
-  have bad : 0 ≤ -1-((3)*k+(7)*r+(-3)*e+(-3)*w+(-3)*g+(13)*i+(-12)*v+(3)*(1*D)+(1)*(16*(g/16))) := by clear * - bad64;omega
+  have bad : 0 ≤ -1-((3)*k+(7)*r+(-3)*e+(-3)*w+(-3)*g+(13)*i+(-13)*v+(3)*(1*D)+(1)*(16*(g/16))) := by clear * - bad64;omega
   rcases lt_or_ge (g/16) (0) with hh1|hh1
   ·linarith only[h14,h21,hh1]
   ·rcases lt_or_ge ((r-e)/2) (4) with hh2|hh2
@@ -64,7 +64,7 @@ theorem frf3std64 (ft:Frame 3 0 i b v k r e w g a z u n D) :
    ·rcases h23 with h23|h23
     ·linarith only[bad,h0,h12,h2,h20,h23,h24,h28,h6,h9,hh1,hh2]
     ·rcases lt_or_ge (g/8) (2) with hh4|hh4
-     ·linarith only[bad,h0,h12,h13,h2,h20,h23,h28,h4,h9,hh1,hh2,hh4]
+     ·by_cases vr:v=1 <;>by_cases hr:r=9 <;>by_cases wr:w=18 <;>by_cases kt:k=11 <;> omega
      ·linarith only[bad,h0,h13,h14,h2,h20,h24,h28,h4,h6,h9,hh4]
  ·have h0 : 0 ≤ i := by clear * - ii;omega
   have h2 : 0 ≤ b := by clear * - bn;omega
@@ -79,7 +79,7 @@ theorem frf3std64 (ft:Frame 3 0 i b v k r e w g a z u n D) :
   have h27 : 0 ≤ -v ∨ 0 ≤ r-2 := by omega
   have h29 : 0 ≤ r+i-g+1*D := by omega
   by_contra! bad64
-  have bad : 0 ≤ -1-((3)*k+(7)*r+(-3)*e+(-3)*w+(-3)*g+(13)*i+(-12)*v+(3)*(1*D)+(1)*(16*(g/16))) := by clear * - bad64;omega
+  have bad : 0 ≤ -1-((3)*k+(7)*r+(-3)*e+(-3)*w+(-3)*g+(13)*i+(-13)*v+(3)*(1*D)+(1)*(16*(g/16))) := by clear * - bad64;omega
   rcases lt_or_ge (g/16) (0) with hh1|hh1
   ·linarith only[h14,h21,hh1]
   ·rcases lt_or_ge ((r-e)/2) (0) with hh2|hh2
@@ -113,7 +113,7 @@ theorem frf3std64 (ft:Frame 3 0 i b v k r e w g a z u n D) :
   have h26 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
   have h27 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
   by_contra! bad64
-  have bad : 0 ≤ -1-((3)*k+(7)*r+(-3)*e+(-3)*w+(-3)*g+(13)*i+(-12)*v+(3)*(1*D)+(1)*(16*(g/16))) := by clear * - bad64;omega
+  have bad : 0 ≤ -1-((3)*k+(7)*r+(-3)*e+(-3)*w+(-3)*g+(13)*i+(-13)*v+(3)*(1*D)+(1)*(16*(g/16))) := by clear * - bad64;omega
   rcases lt_or_ge (g/16) (0) with hh0|hh0
   ·linarith only[h14,h21,hh0]
   ·rcases lt_or_ge (u/2) (6) with hh1|hh1
@@ -133,9 +133,9 @@ theorem frf3std64 (ft:Frame 3 0 i b v k r e w g a z u n D) :
         ·rcases h27 with h27|h27
          ·linarith only[bad,h0,h11,h12,h13,h17,h19,h2,h20,h23,h27,h9,hh0,hh1,hh4,hh5]
          ·rcases lt_or_ge (u/2) (5) with hh8|hh8
-          ·linarith only[bad,h0,h11,h12,h17,h19,h2,h20,h21,h24,h27,h6,h9,hh0,hh5,hh8]
+          ·omega
           ·linarith only[bad,h0,h12,h13,h17,h18,h22,h23,h24,h25,h27,hh0,hh4,hh5,hh8]
-      ·linarith only[bad,h0,h10,h11,h13,h14,h17,h19,h2,h20,h24,h3,h6,h9,hh1,hh4]
+      ·omega
    ·rcases lt_or_ge ((r-e)/2) (3) with hh2|hh2
     ·linarith only[bad,h10,h12,h17,h18,h21,h22,h24,h25,h3,h6,hh0,hh1,hh2]
     ·rcases lt_or_ge g (9) with hh3|hh3

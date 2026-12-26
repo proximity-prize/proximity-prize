@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.RoundToll71
+import ProximityPrize.SubmissionBinaryLower.RatioSlack71
+import ProximityPrize.SubmissionBinaryLower.MarkAt71
 import ProximityPrize.SubmissionBinaryLower.TAsymJet70
 import ProximityPrize.SubmissionBinaryLower.TZ3high70
 import ProximityPrize.SubmissionBinaryLower.TModThree70
@@ -11,11 +14,6 @@ import ProximityPrize.SubmissionBinaryLower.TSharp68
 import ProximityPrize.SubmissionBinaryLower.TLongCaps69
 import ProximityPrize.SubmissionBinaryLower.TLongShort69
 import ProximityPrize.SubmissionBinaryLower.TLongArc69
-import ProximityPrize.SubmissionBinaryLower.TLongLow69
-import ProximityPrize.SubmissionBinaryLower.TLongDeep69
-import ProximityPrize.SubmissionBinaryLower.TLongWide69
-import ProximityPrize.SubmissionBinaryLower.TLongBroad69
-import ProximityPrize.SubmissionBinaryLower.TLongNarrow68
 import ProximityPrize.SubmissionBinaryLower.TZHFirst70
 import ProximityPrize.SubmissionBinaryLower.TZHLast70
 import ProximityPrize.SubmissionBinaryLower.TZ5Locator67
@@ -27,16 +25,11 @@ import ProximityPrize.SubmissionBinaryLower.TZThree66
 import ProximityPrize.SubmissionBinaryLower.TLocalLong64
 import ProximityPrize.SubmissionBinaryLower.TLocalF3std64
 import ProximityPrize.SubmissionBinaryLower.JointPair69
-import ProximityPrize.SubmissionBinaryLower.TLocalF2Wide70
 import ProximityPrize.SubmissionBinaryLower.TLocalF2Short70
-import ProximityPrize.SubmissionBinaryLower.TLocalF2Guard70
-import ProximityPrize.SubmissionBinaryLower.TLocalF2Final70
+import ProximityPrize.SubmissionBinaryLower.RatioLocal069
 import ProximityPrize.SubmissionBinaryLower.TUhstd70
 import ProximityPrize.SubmissionBinaryLower.TU3hi70
 import ProximityPrize.SubmissionBinaryLower.ThinSite69
-import ProximityPrize.SubmissionBinaryLower.TLocalThin069
-import ProximityPrize.SubmissionBinaryLower.TLocalThin169
-import ProximityPrize.SubmissionBinaryLower.TLocalThin269
 import ProximityPrize.SubmissionBinaryLower.TLocalThin369
 import ProximityPrize.SubmissionBinaryLower.TU3lo70
 import ProximityPrize.SubmissionBinaryLower.EvenCuts47
@@ -589,15 +582,20 @@ theorem sum_f3 (data:A.TerminalData B r) (input:NativeInputs A r)
 private theorem moved_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d jm:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t y w g a z0 c)
   (dn:64*d≤ -64) (high:yDegree x=1024) (fee:(jm:ℚ)≤1)
-  (pay:169*(db:ℤ)+106*dp≤53*k+53*(2*t+y)-106*y-10*(g-w)-53*g+63*i-212*v+53*(64*d)+142*jm):
-  LLBill69 x z db dp dt:=by
+  (pay:169*(db:ℤ)+106*dp≤53*k+53*(2*t+y)-106*y-10*(g-w)-53*g+63*i-212*v+53*(64*d)+142*jm)
+  {cash:ℕ} {spent:ℤ} (le:spent≤(cash:ℤ))
+  (better:83*(db:ℤ)+52*dp≤26*k+26*(2*t+y)-52*y-5*(g-w)-26*g+31*i-104*v+26*(64*d)+160*jm+spent):
+  LLBill69 x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  left
- refine ⟨high,?_⟩
- have h:=Int.cast_le (R:=ℚ).mpr pay
- have dn:=Int.cast_le (R:=ℚ).mpr dn
- push_cast at h dn
- linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ refine ⟨high,?_,?_⟩ <;> (have dnQ:=Int.cast_le (R:=ℚ).mpr dn;push_cast at dnQ)
+ ·have h:=Int.cast_le (R:=ℚ).mpr pay
+  push_cast at h
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dnQ,fee]
+ ·have h:=Int.cast_le (R:=ℚ).mpr better
+  have l:=Int.cast_le (R:=ℚ).mpr le
+  push_cast at h l
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dnQ,fee,l]
 
 private theorem moving_degree69 {v:K[X]} (vn:v≠0) (S:Finset L)
   (hv:terminalSupport (ext (planeMap v))⊆S) :
@@ -634,7 +632,12 @@ theorem moving_ll69 (data:A.TerminalData B r) (input:NativeInputs A r)
  have pay:=Finset.sum_le_sum (s:=S)
    (fun x _ => moving_at69 data input cut pole T₀ (moved data) j hj J e Jn en gPow dPow f df hf x)
  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at pay
- exact moved_account69 ac bound gap mass pay
+ have better:=Finset.sum_le_sum (s:=S)
+   (fun x _ => moving_at71 data input cut pole T₀ (moved data) j hj J e Jn en gPow dPow f df hf x)
+ simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at better
+ have le:(∑x∈S,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
+  exact_mod_cast refund49_sum D cut pole S
+ exact moved_account69 ac bound gap mass pay le better
 
 private def longShort70 : LongRate70 :=⟨24,23,-12,-5,-23,50,-64,23,0⟩
 private theorem longShort70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l≤3) :
@@ -645,17 +648,30 @@ private theorem longShort70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l≤3) :
  simp only[LongRate70.value,longShort70,zero_mul,add_zero]
  have le:(if 0<g then e else 0)≤e:=by split <;> first | exact le_rfl | exact ft.st.en
  linarith only[p,le]
-private theorem longShort70_account {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ}
+private def longShort71 : LongRate70 :=⟨31,31,-14,-6,-31,63,-75,31,0⟩
+private theorem longShort71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l≤3) :
+    longShort71.Good j l:=by
+ refine ⟨by decide,by decide,?_⟩
+ intro i b v k r e w g a z u n D ft node sharp
+ have p:=frllshort71 node ft (by omega) (by omega) lj h mid
+ simp only[LongRate70.value,longShort71,zero_mul,add_zero]
+ linarith only[p]
+private theorem longShort70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t y w g a z0 c)
   (dn:d≤ -4) (lo:64≤yDegree x)
-  (pay:76*(db:ℤ)+47*dp≤(24)*k+(23)*(2*t+y)+(-12)*y+(-5)*(g-w)+(-23)*g+(50)*i+(-64)*v+(23)*d):
-  LLBill69 x z db dp dt:=by
+  (pay:76*(db:ℤ)+47*dp≤(24)*k+(23)*(2*t+y)+(-12)*y+(-5)*(g-w)+(-23)*g+(50)*i+(-64)*v+(23)*d)
+  (extra:99*(db:ℤ)+62*dp≤31*k+31*(2*t+y)+(-14)*y+(-6)*(g-w)+(-31)*g+63*i+(-75)*v+31*d):
+  LLBill69 x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- right;left;refine ⟨lo,?_⟩
- have h:=Int.cast_le (R:=ℚ).mpr pay
- have dn:=Int.cast_le (R:=ℚ).mpr dn
- push_cast at h dn
- linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
+ right;left;refine ⟨lo,?_,?_⟩
+ ·have h:=Int.cast_le (R:=ℚ).mpr pay
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
+ ·have h:=Int.cast_le (R:=ℚ).mpr extra
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
 
 private def longArc70 : LongRate70 :=⟨26,26,-52,-5,-26,47,-79,26,57⟩
 private theorem longArc70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=4) :
@@ -665,17 +681,30 @@ private theorem longArc70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=4) :
  have p:=frllarc69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longArc70,zero_mul,add_zero]
  linarith only[p]
-private theorem longArc70_account {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ} {jm:ℤ}
+private def longArc71 : LongRate70 :=⟨57,57,-114,-11,-57,129,-138,57,99⟩
+private theorem longArc71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=4) :
+    longArc71.Good j l:=by
+ refine ⟨by decide,by decide,?_⟩
+ intro i b v k r e w g a z u n D ft node sharp
+ have p:=frllarc71 node sharp ft (by omega) (by omega) lj h mid
+ simp only[LongRate70.value,longArc71,zero_mul,add_zero]
+ linarith only[p]
+private theorem longArc70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ} {jm:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t y w g a z0 c)
   (dn:d≤ -16) (lo:256≤yDegree x) (fee:2*(jm:ℚ)≤yDegree x+44)
-  (pay:83*(db:ℤ)+52*dp≤(26)*k+(26)*(2*t+y)+(-52)*y+(-5)*(g-w)+(-26)*g+(47)*i+(-79)*v+(26)*d+(57)*jm):
-  LLBill69 x z db dp dt:=by
+  (pay:83*(db:ℤ)+52*dp≤(26)*k+(26)*(2*t+y)+(-52)*y+(-5)*(g-w)+(-26)*g+(47)*i+(-79)*v+(26)*d+(57)*jm)
+  (extra:182*(db:ℤ)+114*dp≤57*k+57*(2*t+y)+(-114)*y+(-11)*(g-w)+(-57)*g+129*i+(-138)*v+57*d+99*jm):
+  LLBill69 x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- right;right;left;refine ⟨lo,?_⟩
- have h:=Int.cast_le (R:=ℚ).mpr pay
- have dn:=Int.cast_le (R:=ℚ).mpr dn
- push_cast at h dn
- linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ right;right;left;refine ⟨lo,?_,?_⟩
+ ·have h:=Int.cast_le (R:=ℚ).mpr pay
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ ·have h:=Int.cast_le (R:=ℚ).mpr extra
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
 
 private def longLow70 : LongRate70 :=⟨21,21,-42,-4,-21,28,-58,21,48⟩
 private theorem longLow70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=5) :
@@ -685,17 +714,30 @@ private theorem longLow70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=5) :
  have p:=frlllow69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longLow70,zero_mul,add_zero]
  linarith only[p]
-private theorem longLow70_account {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ} {jm:ℤ}
+private def longLow71 : LongRate70 :=⟨83,83,-166,-16,-83,99,-202,83,233⟩
+private theorem longLow71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=5) :
+    longLow71.Good j l:=by
+ refine ⟨by decide,by decide,?_⟩
+ intro i b v k r e w g a z u n D ft node sharp
+ have p:=frlllow71 node sharp ft (by omega) (by omega) lj h mid
+ simp only[LongRate70.value,longLow71,zero_mul,add_zero]
+ linarith only[p]
+private theorem longLow70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ} {jm:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t y w g a z0 c)
   (dn:d≤ -32) (lo:512≤yDegree x) (fee:3*(jm:ℚ)≤yDegree x)
-  (pay:67*(db:ℤ)+42*dp≤(21)*k+(21)*(2*t+y)+(-42)*y+(-4)*(g-w)+(-21)*g+(28)*i+(-58)*v+(21)*d+(48)*jm):
-  LLBill69 x z db dp dt:=by
+  (pay:67*(db:ℤ)+42*dp≤(21)*k+(21)*(2*t+y)+(-42)*y+(-4)*(g-w)+(-21)*g+(28)*i+(-58)*v+(21)*d+(48)*jm)
+  (extra:265*(db:ℤ)+166*dp≤83*k+83*(2*t+y)+(-166)*y+(-16)*(g-w)+(-83)*g+99*i+(-202)*v+83*d+233*jm):
+  LLBill69 x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- right;right;right;left;refine ⟨lo,?_⟩
- have h:=Int.cast_le (R:=ℚ).mpr pay
- have dn:=Int.cast_le (R:=ℚ).mpr dn
- push_cast at h dn
- linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ right;right;right;left;refine ⟨lo,?_,?_⟩
+ ·have h:=Int.cast_le (R:=ℚ).mpr pay
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ ·have h:=Int.cast_le (R:=ℚ).mpr extra
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
 
 private def longDeep70 : LongRate70 :=⟨16,16,-32,-3,-16,32,-45,16,38⟩
 private theorem longDeep70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=6) :
@@ -705,17 +747,30 @@ private theorem longDeep70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=6) :
  have p:=frlldeep69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longDeep70,zero_mul,add_zero]
  linarith only[p]
-private theorem longDeep70_account {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ} {jm:ℤ}
+private def longDeep71 : LongRate70 :=⟨461,461,-922,-87,-461,1185,-1207,461,659⟩
+private theorem longDeep71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=6) :
+    longDeep71.Good j l:=by
+ refine ⟨by decide,by decide,?_⟩
+ intro i b v k r e w g a z u n D ft node sharp
+ have p:=frlldeep71 node sharp ft (by omega) (by omega) lj h mid
+ simp only[LongRate70.value,longDeep71,zero_mul,add_zero]
+ linarith only[p]
+private theorem longDeep70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ} {jm:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t y w g a z0 c)
   (dn:d≤ -64) (lo:2048≤yDegree x) (fee:4*(jm:ℚ)≤yDegree x)
-  (pay:51*(db:ℤ)+32*dp≤(16)*k+(16)*(2*t+y)+(-32)*y+(-3)*(g-w)+(-16)*g+(32)*i+(-45)*v+(16)*d+(38)*jm):
-  LLBill69 x z db dp dt:=by
+  (pay:51*(db:ℤ)+32*dp≤(16)*k+(16)*(2*t+y)+(-32)*y+(-3)*(g-w)+(-16)*g+(32)*i+(-45)*v+(16)*d+(38)*jm)
+  (extra:1470*(db:ℤ)+922*dp≤461*k+461*(2*t+y)+(-922)*y+(-87)*(g-w)+(-461)*g+1185*i+(-1207)*v+461*d+659*jm):
+  LLBill69 x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- right;right;right;right;left;refine ⟨lo,?_⟩
- have h:=Int.cast_le (R:=ℚ).mpr pay
- have dn:=Int.cast_le (R:=ℚ).mpr dn
- push_cast at h dn
- linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ right;right;right;right;left;refine ⟨lo,?_,?_⟩
+ ·have h:=Int.cast_le (R:=ℚ).mpr pay
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ ·have h:=Int.cast_le (R:=ℚ).mpr extra
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
 
 private def longWide70 : LongRate70 :=⟨16,16,-32,-3,-16,40,-64,16,15⟩
 private theorem longWide70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=7) :
@@ -725,17 +780,30 @@ private theorem longWide70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=7) :
  have p:=frllwide69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longWide70,zero_mul,add_zero]
  linarith only[p]
-private theorem longWide70_account {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ} {jm:ℤ}
+private def longWide71 : LongRate70 :=⟨13,13,-26,-2,-13,15,-31,13,37⟩
+private theorem longWide71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=7) :
+    longWide71.Good j l:=by
+ refine ⟨by decide,by decide,?_⟩
+ intro i b v k r e w g a z u n D ft node sharp
+ have p:=frllwide71 node sharp ft (by omega) (by omega) lj h mid
+ simp only[LongRate70.value,longWide71,zero_mul,add_zero]
+ linarith only[p]
+private theorem longWide70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ} {jm:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t y w g a z0 c)
   (dn:d≤ -128) (lo:2048≤yDegree x) (fee:(jm:ℚ)≤1)
-  (pay:51*(db:ℤ)+32*dp≤(16)*k+(16)*(2*t+y)+(-32)*y+(-3)*(g-w)+(-16)*g+(40)*i+(-64)*v+(16)*d+(15)*jm):
-  LLBill69 x z db dp dt:=by
+  (pay:51*(db:ℤ)+32*dp≤(16)*k+(16)*(2*t+y)+(-32)*y+(-3)*(g-w)+(-16)*g+(40)*i+(-64)*v+(16)*d+(15)*jm)
+  (extra:41*(db:ℤ)+26*dp≤13*k+13*(2*t+y)+(-26)*y+(-2)*(g-w)+(-13)*g+15*i+(-31)*v+13*d+37*jm):
+  LLBill69 x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- right;right;right;right;right;left;refine ⟨lo,?_⟩
- have h:=Int.cast_le (R:=ℚ).mpr pay
- have dn:=Int.cast_le (R:=ℚ).mpr dn
- push_cast at h dn
- linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ right;right;right;right;right;left;refine ⟨lo,?_,?_⟩
+ ·have h:=Int.cast_le (R:=ℚ).mpr pay
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ ·have h:=Int.cast_le (R:=ℚ).mpr extra
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
 
 private def longBroad70 : LongRate70 :=⟨11,11,-19,-2,-11,25,-30,11,0⟩
 private theorem longBroad70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:4≤l) :
@@ -745,17 +813,30 @@ private theorem longBroad70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:4≤l) :
  have p:=frllbroad69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longBroad70,zero_mul,add_zero]
  linarith only[p]
-private theorem longBroad70_account {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ}
+private def longBroad71 : LongRate70 :=⟨11,11,-22,-2,-11,23,-28,11,0⟩
+private theorem longBroad71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:4≤l) :
+    longBroad71.Good j l:=by
+ refine ⟨by decide,by decide,?_⟩
+ intro i b v k r e w g a z u n D ft node sharp
+ have p:=frllbroad71 node sharp ft (by omega) (by omega) lj h mid
+ simp only[LongRate70.value,longBroad71,zero_mul,add_zero]
+ linarith only[p]
+private theorem longBroad70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t y w g a z0 c)
   (dn:d≤ -16) (lo:4096≤yDegree x)
-  (pay:35*(db:ℤ)+22*dp≤(11)*k+(11)*(2*t+y)+(-19)*y+(-2)*(g-w)+(-11)*g+(25)*i+(-30)*v+(11)*d):
-  LLBill69 x z db dp dt:=by
+  (pay:35*(db:ℤ)+22*dp≤(11)*k+(11)*(2*t+y)+(-19)*y+(-2)*(g-w)+(-11)*g+(25)*i+(-30)*v+(11)*d)
+  (extra:35*(db:ℤ)+22*dp≤11*k+11*(2*t+y)+(-22)*y+(-2)*(g-w)+(-11)*g+23*i+(-28)*v+11*d):
+  LLBill69 x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- right;right;right;right;right;right;refine ⟨lo,?_⟩
- have h:=Int.cast_le (R:=ℚ).mpr pay
- have dn:=Int.cast_le (R:=ℚ).mpr dn
- push_cast at h dn
- linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
+ right;right;right;right;right;right;refine ⟨lo,?_,?_⟩
+ ·have h:=Int.cast_le (R:=ℚ).mpr pay
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
+ ·have h:=Int.cast_le (R:=ℚ).mpr extra
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
 
 theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
@@ -805,18 +886,28 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
     shifted_at70 data input cut pole T₀ (moved data) j l longShort70 gd hl lj J e Jn en gPow dPow f df hf x)
   simp only[LongRate70.due,LongRate70.value,longShort70,zero_mul,add_zero,
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at paid
-  exact longShort70_account ac (bound 4 h2) small paid
+  have gd71:=longShort71_ok lj two hs
+  have extra71:=Finset.sum_le_sum (s:=S) (fun x _ =>
+    shifted_at70 data input cut pole T₀ (moved data) j l longShort71 gd71 hl lj J e Jn en gPow dPow f df hf x)
+  simp only[LongRate70.due,LongRate70.value,longShort71,zero_mul,add_zero,
+    Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at extra71
+  exact longShort70_account ac (bound 4 h2) small paid extra71
  have late:4≤l:=by omega
  have h4:(2:ℤ)^4≤2^l:=pow_le_pow_right₀ (by decide) late
  have wide (h:4096≤yDegree (terminalCoordinates A B r)) : LLBill69 (terminalCoordinates A B r)
     ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)
-    cut.natDegree pole.natDegree T₀.natDegree:=by
+    cut.natDegree pole.natDegree T₀.natDegree (rebate49 D cut pole):=by
   have gd:=longBroad70_ok lj two late
   have paid:=Finset.sum_le_sum (s:=S) (fun x _ =>
     shifted_at70 data input cut pole T₀ (moved data) j l longBroad70 gd hl lj J e Jn en gPow dPow f df hf x)
   simp only[LongRate70.due,LongRate70.value,longBroad70,zero_mul,add_zero,
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at paid
-  exact longBroad70_account ac (bound 16 h4) h paid
+  have gd71:=longBroad71_ok lj two late
+  have extra71:=Finset.sum_le_sum (s:=S) (fun x _ =>
+    shifted_at70 data input cut pole T₀ (moved data) j l longBroad71 gd71 hl lj J e Jn en gPow dPow f df hf x)
+  simp only[LongRate70.due,LongRate70.value,longBroad71,zero_mul,add_zero,
+    Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at extra71
+  exact longBroad70_account ac (bound 16 h4) h paid extra71
  by_cases at4:l=4
  ·rcases cut7_69 (B:=B) input j (by omega) J e Jn en gPow dPow S with ⟨lo,hi,mass⟩|up
   ·have gd:=longArc70_ok lj two at4
@@ -824,7 +915,12 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
      shifted_at70 data input cut pole T₀ (moved data) j l longArc70 gd hl lj J e Jn en gPow dPow f df hf x)
    simp only[LongRate70.due,LongRate70.value,longArc70,zero_mul,add_zero,
      Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at paid
-   exact longArc70_account ac (bound 16 h4) lo mass paid
+   have gd71:=longArc71_ok lj two at4
+   have extra71:=Finset.sum_le_sum (s:=S) (fun x _ =>
+     shifted_at70 data input cut pole T₀ (moved data) j l longArc71 gd71 hl lj J e Jn en gPow dPow f df hf x)
+   simp only[LongRate70.due,LongRate70.value,longArc71,zero_mul,add_zero,
+     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at extra71
+   exact longArc70_account ac (bound 16 h4) lo mass paid extra71
   exact wide up
  have h5:(2:ℤ)^5≤2^l:=pow_le_pow_right₀ (by decide) (by omega)
  by_cases at5:l=5
@@ -834,7 +930,12 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
      shifted_at70 data input cut pole T₀ (moved data) j l longLow70 gd hl lj J e Jn en gPow dPow f df hf x)
    simp only[LongRate70.due,LongRate70.value,longLow70,zero_mul,add_zero,
      Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at paid
-   exact longLow70_account ac (bound 32 h5) lo mass paid
+   have gd71:=longLow71_ok lj two at5
+   have extra71:=Finset.sum_le_sum (s:=S) (fun x _ =>
+     shifted_at70 data input cut pole T₀ (moved data) j l longLow71 gd71 hl lj J e Jn en gPow dPow f df hf x)
+   simp only[LongRate70.due,LongRate70.value,longLow71,zero_mul,add_zero,
+     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at extra71
+   exact longLow70_account ac (bound 32 h5) lo mass paid extra71
   exact wide up
  have h6:(2:ℤ)^6≤2^l:=pow_le_pow_right₀ (by decide) (by omega)
  by_cases at6:l=6
@@ -845,7 +946,12 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
      shifted_at70 data input cut pole T₀ (moved data) j l longDeep70 gd hl lj J e Jn en gPow dPow f df hf x)
    simp only[LongRate70.due,LongRate70.value,longDeep70,zero_mul,add_zero,
      Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at paid
-   exact longDeep70_account ac (bound 64 h6) lo mass paid
+   have gd71:=longDeep71_ok lj two at6
+   have extra71:=Finset.sum_le_sum (s:=S) (fun x _ =>
+     shifted_at70 data input cut pole T₀ (moved data) j l longDeep71 gd71 hl lj J e Jn en gPow dPow f df hf x)
+   simp only[LongRate70.due,LongRate70.value,longDeep71,zero_mul,add_zero,
+     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at extra71
+   exact longDeep70_account ac (bound 64 h6) lo mass paid extra71
   exact wide up
  have h7:(2:ℤ)^7≤2^l:=pow_le_pow_right₀ (by decide) (by omega)
  rcases cut10_69 (B:=B) input j (by omega) J e Jn en gPow dPow S with ⟨lo,mass⟩|up
@@ -859,7 +965,12 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
     shifted_at70 data input cut pole T₀ (moved data) j l longWide70 gd hl lj J e Jn en gPow dPow f df hf x)
   simp only[LongRate70.due,LongRate70.value,longWide70,zero_mul,add_zero,
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at paid
-  exact longWide70_account ac (bound 128 h7) lo.ge mass paid
+  have gd71:=longWide71_ok lj two at7
+  have extra71:=Finset.sum_le_sum (s:=S) (fun x _ =>
+    shifted_at70 data input cut pole T₀ (moved data) j l longWide71 gd71 hl lj J e Jn en gPow dPow f df hf x)
+  simp only[LongRate70.due,LongRate70.value,longWide71,zero_mul,add_zero,
+    Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at extra71
+  exact longWide70_account ac (bound 128 h7) lo.ge mass paid extra71
  exact wide up
 
 end
@@ -1044,7 +1155,8 @@ theorem sum_e8 (data:A.TerminalData B r) (input:NativeInputs A r)
  have eq (x:L):let g:=ord x (ext (planeMap (A.secondG B)));terminalDerivativeCharge 3 J x=g-g%16:=charge_at 3 (by decide) J Jn gPow x
  have nn (x:L):0≤e8Credit64 D x:=by unfold e8Credit64;split <;> decide
  have tag (x:L):=thin_at69 data input x (hp x)
- apply ac.e8lo63 dn (creditSum64 (A:=A) (B:=B) (r:=r) S)
+ have mn (x:L):0≤mark71 D x:=by unfold mark71;split <;> decide
+ apply ac.e8lo63 dn (creditSum64 (A:=A) (B:=B) (r:=r) S) (markSum71 (A:=A) (B:=B) (r:=r) S)
  ·have pt (x:L):=frthin069 (threeLeading68 data input x) (tag x).node (tag x).width (hp x) (nn x) (sourceCredit64 data input x)
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simp only[←eq] at pay
@@ -1060,7 +1172,7 @@ theorem sum_e8 (data:A.TerminalData B r) (input:NativeInputs A r)
   simp only[←eq] at pay
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
   exact pay
- ·have pt (x:L):=frthin369 (threeLeading68 data input x) (tag x).node (tag x).width (hp x) (nn x) (sourceCredit64 data input x)
+ ·have pt (x:L):=frthin369 (threeLeading68 data input x) (tag x).node (tag x).width (hp x) (nn x) (sourceCredit64 data input x) (mn x) ⟨mark_at71 data input x⟩
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simp only[←eq] at pay
   simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at pay
@@ -1208,7 +1320,7 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
  ·let S:=base
   have ac:=account data input j J e Jn en gPow dPow df₂ S Finset.subset_union_left
   have dn:=log_sum f fn df S Finset.subset_union_right
-  have pt (x:L):=frzhnilnew66 (hp x) j7 (by
+  have pt (x:L):=frzhnilnew66 (hp x) (by omega) (by
    have ht:=tw x
    have ev:ord x M%2≠1:=fun ho=>(rational_derivative_odd_order x mn ho).1 dz
    rw[mo] at ev
@@ -1218,7 +1330,17 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
   apply ac.zhnilnew66 dn
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
- rcases terminal_power_or_derivative (rationalDerivative M) (j-2) with ⟨R₁,form⟩|⟨l,lj,R₁,dr,form⟩
+ have aux (x:L) :
+   (ord x G≤2*h ∨ 3*h≤ord x G) ∧ (ord x G≤3*h ∨ 4*h≤ord x G) ∧
+   (ord x G≤h ∨ 3*h≤ord x G ∨ ord x G≤terminalDerivativeCharge j J x) := by
+  have t:=terminal_power_order j J Jn x
+  dsimp only at t
+  rw[←gPow,Nat.cast_pow,Nat.cast_ofNat] at t
+  exact charge_round70 (by positivity) t.2.1 t.2.2.1 (charges x).2.2.2
+ let cut:ℕ:=if 7≤j then j-1 else j-2
+ have lowcut:j-2≤cut:=by unfold cut;split <;>omega
+ have highcut:cut≤j-1:=by unfold cut;split <;>omega
+ rcases terminal_power_or_derivative (rationalDerivative M) cut with ⟨R₁,form⟩|⟨l,lj,R₁,dr,form⟩
  ·let S:=base ∪ (terminalSupport (rationalDerivative M) ∪ terminalSupport M)
   have ac:=account data input j J e Jn en gPow dPow df₂ S
     (Finset.subset_union_left.trans Finset.subset_union_left)
@@ -1236,19 +1358,13 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
   have rise (x:L) (g0:ord x G=h) (hi:ord x G+d+2≤ord x y₀+ord x f) :
       ord x G+2*d≤ord x (rationalDerivative M)-ord x M+ord x y₀+ord x f:=by
    have dv:d∣ord x (rationalDerivative M):=by
-    rw[form,ord_pow x rn,Nat.cast_pow,Nat.cast_ofNat];exact dvd_mul_right _ _
+    rw[form,ord_pow x rn,Nat.cast_pow,Nat.cast_ofNat]
+    exact dvd_trans (show d∣(2:ℤ)^cut from pow_dvd_pow _ lowcut) (dvd_mul_right _ _)
    have gt:d∣ord x G+d:=by rw[g0,←hh];exact dvd_add (dvd_mul_left _ _) (dvd_refl _)
    have lo:=rational_derivative_lower_order x mn dz
    rw[mo] at lo ⊢
    have step:=Int.le_of_dvd (show 0<ord x (rationalDerivative M)-(ord x G+d) by omega) (dvd_sub dv gt)
    omega
-  have aux (x:L) :
-    (ord x G≤2*h ∨ 3*h≤ord x G) ∧ (ord x G≤3*h ∨ 4*h≤ord x G) ∧
-    (ord x G≤h ∨ 3*h≤ord x G ∨ ord x G≤terminalDerivativeCharge j J x) := by
-   have t:=terminal_power_order j J Jn x
-   dsimp only at t
-   rw[←gPow,Nat.cast_pow,Nat.cast_ofNat] at t
-   exact charge_round70 (by positivity) t.2.1 t.2.2.1 (charges x).2.2.2
   have rises (x:L) (eq:ord x G=h) (large:5*h+8≤4*(ord x y₀+ord x f)) :
     6*h≤4*(ord x (rationalDerivative M)-ord x M+ord x y₀+ord x f) := by
    have t:=rise x eq (by clear * - eq large hh;omega)
@@ -1257,10 +1373,22 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
   by_cases j8:7≤j
   ·have hh₀:128≤h:=show (2:ℤ)^7≤2^j from pow_le_pow_right₀ (by decide) j8
    have hdv:128∣h:=show (2:ℤ)^7∣2^j from pow_dvd_pow _ j8
-   have pt (x:L):=frzhfirst70 (middle_at69 data input x (hp x)) (hp x) j8 (tw x) hh₀
-     (charges x).2.2.1 (charges x).2.2.2 hdv (aux x).1 (aux x).2.1 (aux x).2.2
-     (charges x).1 (charges x).2.1 (yr x) (rises x)
-   apply ac.zhfirstnew66 dn yn₁
+   have hd:2*(2:ℤ)^cut=h:=by
+    rw[show cut=j-1 from if_pos j8,mul_comm,←pow_succ,show j-1+1=j by omega]
+   have rising (x:L) (_:ord x G=h) (large:h+2≤ord x y₀+ord x f) :
+     3*h≤2*(ord x (rationalDerivative M)-ord x M+ord x y₀+ord x f):=by
+    have dv:(2:ℤ)^cut∣ord x (rationalDerivative M):=by
+     rw[form,ord_pow x rn,Nat.cast_pow,Nat.cast_ofNat]
+     exact dvd_mul_right _ _
+    have gt:(2:ℤ)^cut∣h:=by rw[←hd];exact dvd_mul_left _ _
+    have lo:=rational_derivative_lower_order x mn dz
+    rw[mo] at lo ⊢
+    have step:=Int.le_of_dvd (show 0<ord x (rationalDerivative M)-h by omega) (dvd_sub dv gt)
+    omega
+   have pt (x:L):=frzhfirst71 (middle_at69 data input x (hp x)) (hp x) j8 (tw x) hh₀
+     (charges x).2.2.1 (charges x).2.2.2 hdv (aux x).1 (aux x).2.2
+     (charges x).1 (charges x).2.1 (yr x) (rising x)
+   apply ac.zh5plain67 dn yn₁
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
   have hh₀:64=h:=by unfold h;rw[show j=6 by omega];decide
@@ -1312,15 +1440,6 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
    have t:=Deep66.small_zero x mn dz dr l form _ (dvd_trans dv (hp x).zd)
    dsimp only[tax];rw[←mo];exact t
   have ep:1≤d:=show 0<(2:ℤ)^l by positivity
-  have es:8*d=h ∨ 16*d≤h := by
-   by_cases hj:l+3=j
-   ·left
-    change (2:ℤ)^3*2^l=2^j
-    rw[←pow_add,show 3+l=j by omega]
-   right
-   change (2:ℤ)^4*2^l≤2^j
-   rw[←pow_add]
-   exact pow_le_pow_right₀ (by decide) (by omega)
   have rnd (x:L):let p:=ord x y₀+ord x f+tax x;
                  (p≤ord x G ∨ ord x G+2*d≤p) ∧ (p≤ord x G+2*d ∨ ord x G+4*d≤p) := by
    have dv:2*d∣(2:ℤ)^j:=by
@@ -1337,20 +1456,50 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
    dsimp only
    clear * - rr
    omega
+  by_cases edge:l+2=j
+  ·have j8:7≤j:=by
+    by_contra hj
+    have cap:cut=j-2:=if_neg hj
+    omega
+   have hh₀:128≤h:=show (2:ℤ)^7≤2^j from pow_le_pow_right₀ (by decide) j8
+   have hdv:128∣h:=show (2:ℤ)^7∣2^j from pow_dvd_pow _ j8
+   have hh:4*d=h:=by
+    change (2:ℤ)^2*2^l=2^j
+    rw[←pow_add,show 2+l=j by omega]
+   have pt (x:L):=frzhmiddle71 (middle_at69 data input x (hp x)) (hp x) j8 (tw x) hh₀
+     (charges x).2.2.1 (charges x).2.2.2 hdv (aux x).1 (aux x).2.2
+     (charges x).1 (charges x).2.1 hh (yl x) (ny x) (zy x) (rnd x).1 (rnd x).2
+   unfold tax at pt
+   apply ac.zhfirstnew66 dn yn₁
+   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
+  have es:8*d=h ∨ 16*d≤h := by
+   by_cases hj:l+3=j
+   ·left
+    change (2:ℤ)^3*2^l=2^j
+    rw[←pow_add,show 3+l=j by omega]
+   right
+   change (2:ℤ)^4*2^l≤2^j
+   rw[←pow_add]
+   exact pow_le_pow_right₀ (by decide) (by omega)
   have pt (x:L):=frzhlast70 (middle_at69 data input x (hp x)) (hp x) j7 (tw x) hb
     (charges x).2.2.1 (charges x).2.2.2 ep es (yl x) (ny x) (zy x) (rnd x).1 (rnd x).2
   unfold tax at pt
   apply ac.zhlastnew66 dn yn₁
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
-private theorem ratio_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t e w g a z0 c d y:ℤ}
+private theorem ratio_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t e w g a z0 c d y sp zh:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t e w g a z0 c)
   (dn:d≤0) (dy:y≤0)
   (pa:721*(db:ℤ)+373*dp ≤ 443*k+294*(2*t+e)-115*e-128*(g-w)-311*g+900*i-328*b-891*v+179*d+132*y)
   (pb:0 ≤ 1729*k+1271*(2*t+e)-1226*e-813*(g-w)-887*g+6000*i-2073*b-6000*v+45*d+842*y)
   (pc:0 ≤ 1828*k+1172*(2*t+e)-455*e-514*(g-w)-1272*g+6000*i-2179*b-6000*v+717*d+555*y)
   (pd:8700*(db:ℤ)+4850*dp ≤ 3002*k+1925*(2*t+e)-751*e-847*(g-w)-2088*g+6000*i-956*b-5999*v+1174*d+914*y)
-  (pe:0 ≤ 2125*k+2119*(2*t+e)-2114*e-1311*(g-w)-1064*g+3474*i-25*b-1509*v+5*d+1060*y):
+  (pe:0 ≤ 2125*k+2119*(2*t+e)-2114*e-1311*(g-w)-1064*g+3474*i-25*b-1509*v+5*d+1060*y)
+  (pf:0 ≤ 4*k+(2*t+e)-e-(g-w)-2*g+12*i-4*v+2*y+2*sp)
+  (hsp:(sp:ℚ)=x 23) (dz:zh≤0)
+  (pg:106*(db:ℤ)+62*dp-49*dt ≤ 38*k+24*(2*t+e)-10*e-6*(g-w)-32*g+75*i-75*v+13*d+5*y+15*zh ∨
+    908*(db:ℤ)+481*dp+41*dt ≤ 359*k+122*(2*t+e)-43*e-68*(g-w)-219*g+662*i-160*b-578*v+79*d+140*y):
   RatioBill69 x z db dp dt:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  have dn:=Int.cast_le (R:=ℚ).mpr dn
@@ -1360,13 +1509,26 @@ private theorem ratio_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t e w g a z0 c d 
  have pc:=Int.cast_le (R:=ℚ).mpr pc
  have pd:=Int.cast_le (R:=ℚ).mpr pd
  have pe:=Int.cast_le (R:=ℚ).mpr pe
- push_cast at dn dy pa pb pc pd pe
- refine ⟨?_,?_,?_,?_,?_⟩
+ have pf:=Int.cast_le (R:=ℚ).mpr pf
+ push_cast at dn dy pa pb pc pd pe pf
+ refine ⟨?_,?_,?_,?_,?_,?_,?_⟩
  ·linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pa,dn,dy]
  ·linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pb,dn,dy]
  ·linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pc,dn,dy]
  ·linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pd,dn,dy]
  ·linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pe,dn,dy]
+ ·linarith only[ii,iv,ik,ir,ie,iw,ig,pf,dy,hsp]
+ ·have dz:=Int.cast_le (R:=ℚ).mpr dz
+  push_cast at dz
+  rcases pg with pg|pg
+  ·left
+   have pg:=Int.cast_le (R:=ℚ).mpr pg
+   push_cast at pg
+   linarith only[ii,iv,ik,ir,ie,iw,ig,pg,dn,dy,dz]
+  ·right
+   have pg:=Int.cast_le (R:=ℚ).mpr pg
+   push_cast at pg
+   linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pg,dn,dy]
 
 private theorem ratio_degree69 {v:K[X]} (vn:v≠0) (S:Finset L)
   (hv:terminalSupport (ext (planeMap v))⊆S) :
@@ -1400,15 +1562,50 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
   dsimp only
   norm_num at ce g0 ⊢
   omega
- rcases Z5.three sp df tw' with plain|⟨T₀,deg,alt⟩
- ·have ac:=account data input 5 J e Jn en gPow dPow df₂ S Finset.subset_union_left
-  have dn:=log_sum f fn df S Finset.subset_union_right
-  have pt (x:L):=z5_plain67 (hp x) (tw x) (ce x) (fun _=>by
-   have t:=plain x
-   rw[mo] at t
-   exact t)
-  left;apply ac.zh5plain67 dn
-  have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+ rcases Z5.three71 sp df tw' with ⟨R₀,form⟩|⟨T₀,deg,alt⟩
+ ·let M:=y₀*f
+  have mn:M≠0:=mul_ne_zero sp.nz fn
+  by_cases dz:rationalDerivative M=0
+  ·have ac:=account data input 5 J e Jn en gPow dPow df₂ S Finset.subset_union_left
+   have dn:=log_sum f fn df S Finset.subset_union_right
+   have pt (x:L):=frzhnilnew66 (hp x) (by decide) (by
+    have ht:=tw x
+    have ev:ord x (y₀*f)%2≠1:=fun ho=>(rational_derivative_odd_order x mn ho).1 dz
+    rw[mo] at ev
+    change (ord x y₀+ord x f)%4≤1 at ht
+    change (ord x y₀+ord x f)%4=0
+    omega)
+   left;apply ac.zhnilnew66 dn
+   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
+   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
+  let S₅:=S ∪ (terminalSupport (rationalDerivative M) ∪ terminalSupport M)
+  have ac:=account data input 5 J e Jn en gPow dPow df₂ S₅
+    (Finset.subset_union_left.trans Finset.subset_union_left)
+  have dn:=log_sum f fn df S₅ (Finset.subset_union_right.trans Finset.subset_union_left)
+  have dy:=Deep66.sum_first mn dz S₅
+   (Finset.subset_union_left.trans Finset.subset_union_right)
+   (Finset.subset_union_right.trans Finset.subset_union_right)
+  have rn:R₀≠0:=by intro z;apply dz;rw[show M=y₀*f from rfl,form,z,zero_pow (by positivity)]
+  have pt (x:L):=z5_plain67 (hp x) (tw x) (ce x) (y:=ord x (rationalDerivative M)-ord x M)
+   (by
+    change -((ord x y₀+ord x f)%2)≤_
+    rw[←mo];have lo:=rational_derivative_lower_order x mn dz
+    change ord x M-ord x M%2 ≤ ord x (rationalDerivative M) at lo
+    change -((ord x M)%2)≤_
+    omega)
+   (by
+    intro _ hi
+    have dv:(16:ℤ)∣ord x (rationalDerivative M):=by
+     rw[show M=y₀*f from rfl,form,ord_pow x rn,Nat.cast_pow,Nat.cast_ofNat]
+     exact dvd_mul_right _ _
+    have lo:=rational_derivative_lower_order x mn dz
+    change 34≤ord x y₀+ord x f at hi
+    change 48≤ord x (rationalDerivative M)-ord x M+ord x y₀+ord x f
+    have mm:ord x M=ord x y₀+ord x f:=mo x
+    clear * - dv lo hi mm
+    omega)
+  left;apply ac.zh5plain67 dn dy
+  have pay:=Finset.sum_le_sum (s:=S₅) (fun x _ => pt x)
   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
  let S' := S ∪ terminalSupport T₀
  have ac:=account data input 5 J e Jn en gPow dPow df₂ S'
@@ -1427,18 +1624,22 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
   rcases t.cases with l|r
   ·exact False.elim ((ne_of_gt hg) l.1)
   rw[r.2.1,mul_zero]
- rcases alt with ⟨yl,ny⟩|⟨yl,ny⟩
+ rcases alt with ⟨⟨yl,ny⟩,big,aux,auxdeg,round,roundN⟩|⟨yl,ny⟩
  ·right
   intro cut pole root tn cn pn moved
   right;left
-  let S₂:=(S' ∪ terminalSupport (ext (planeMap cut))) ∪ terminalSupport (ext (planeMap pole))
-  have le:S'⊆S₂:=Finset.subset_union_left.trans Finset.subset_union_left
+  let S₂:=((S' ∪ terminalSupport aux) ∪ terminalSupport (ext (planeMap root)) ∪ terminalSupport (ext (planeMap cut))) ∪ terminalSupport (ext (planeMap pole))
+  have le:S'⊆S₂:=Finset.subset_union_left.trans (Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_left))
   have ac₂:=account data input 5 J e Jn en gPow dPow df₂ S₂
     (Finset.subset_union_left.trans (Finset.subset_union_left.trans le))
   have dn₂:=log_sum f fn df S₂ (Finset.subset_union_right.trans (Finset.subset_union_left.trans le))
   have dy₂:(∑ x∈S₂,ord x T₀)≤0:=by
    rw[terminal_sum_degree _ S₂ (Finset.subset_union_right.trans le)]
    exact deg
+  have dz₂:(∑ x∈S₂,ord x aux)≤0:=by
+   rw[terminal_sum_degree _ S₂ (Finset.subset_union_right.trans (Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_left)))]
+   exact auxdeg
+  have ts:=ratio_degree69 tn S₂ (Finset.subset_union_right.trans (Finset.subset_union_left.trans Finset.subset_union_left))
   have cs:=ratio_degree69 cn S₂ (Finset.subset_union_right.trans Finset.subset_union_left)
   have ps:=ratio_degree69 pn S₂ Finset.subset_union_right
   have hw:=flex_frame false data input 5 0 (by decide) (by decide) (by simp) J e Jn en gPow dPow f df hf
@@ -1453,13 +1654,17 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
     let v:=alphaThreeCredit D x
     let d:=ord x (rationalDerivative f/f)
     let y:=ord x T₀
+    let zh:=ord x aux
     721*ord x (ext (planeMap cut))+373*ord x (ext (planeMap pole)) ≤
       443*k+294*r-115*e-128*w-311*g+900*i-328*b-891*v+179*d+132*y ∧
     0 ≤ 1729*k+1271*r-1226*e-813*w-887*g+6000*i-2073*b-6000*v+45*d+842*y ∧
     0 ≤ 1828*k+1172*r-455*e-514*w-1272*g+6000*i-2179*b-6000*v+717*d+555*y ∧
     8700*ord x (ext (planeMap cut))+4850*ord x (ext (planeMap pole)) ≤
       3002*k+1925*r-751*e-847*w-2088*g+6000*i-956*b-5999*v+1174*d+914*y ∧
-    0 ≤ 2125*k+2119*r-2114*e-1311*w-1064*g+3474*i-25*b-1509*v+5*d+1060*y:=by
+    0 ≤ 2125*k+2119*r-2114*e-1311*w-1064*g+3474*i-25*b-1509*v+5*d+1060*y ∧
+    0 ≤ 4*k+r-e-w-2*g+12*i-4*v+2*y+2*credit71 A B x ∧
+    (big=false → 106*ord x (ext (planeMap cut))+62*ord x (ext (planeMap pole))-49*ord x (ext (planeMap root)) ≤ 38*k+24*r-10*e-6*w-32*g+75*i-75*v+13*d+5*y+15*zh) ∧
+    (big=true → 908*ord x (ext (planeMap cut))+481*ord x (ext (planeMap pole))+41*ord x (ext (planeMap root)) ≤ 359*k+122*r-43*e-68*w-219*g+662*i-160*b-578*v+79*d+140*y):=by
    obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
    obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
      input.Tn input.norm input.width input.cap input.primitive x site
@@ -1486,14 +1691,37 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
       ny x (near x hu hn hg) _ (hp x).gd⟩) node
    have pt2:=ratio_toll70 pr hm ft bz nn (tw x) low (fun hu hn hg=>⟨Z5.near_D df x hu,
       ny x (near x hu hn hg) _ (hp x).gd⟩) node mid (ratio_near70 data x df hf pr)
-   exact ⟨pt1.1,pt1.2.1,pt1.2.2,pt2⟩
+   have zr:=round x
+   rw[mo] at zr
+   have pt3:=ratio_toll71 pr hm ft bz nn (tw x) low (fun hu hn hg=>⟨Z5.near_D df x hu,
+      ny x (near x hu hn hg) _ (hp x).gd⟩) node mid (ratio_near70 data x df hf pr)
+      (big:=big) (zh:=ord x aux) zr (fun hu hn hg=>roundN x (near x hu hn hg))
+   refine ⟨pt1.1,pt1.2.1,pt1.2.2,pt2.1,pt2.2,?_,pt3⟩
+   unfold credit71
+   rw[ai,av]
+   exact ratio_spare71 ft (tw x) low (fun hu hn hg=>⟨Z5.near_D df x hu,
+     ny x (near x hu hn hg) _ (hp x).gd⟩) node
   have pa:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).1)
   have pb:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.1)
   have pc:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.2.1)
   have pd:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.2.2.1)
-  have pe:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.2.2.2)
-  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at pa pb pc pd pe
-  exact ratio_account69 ac₂ dn₂ dy₂ pa pb pc pd pe
+  have pe:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.2.2.2.1)
+  have pf:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.2.2.2.2.1)
+  have sg:terminalSupport (ext (planeMap (A.secondG B)))⊆S₂:=by
+   intro x hx
+   apply le
+   simp only [S',S,basicSites,Finset.mem_union,hx,true_or]
+  have paid:=sum_credit71 A B S₂ sg
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at pa pb pc pd pe pf
+  rw[paid] at pf
+  refine ratio_account69 ac₂ dn₂ dy₂ pa pb pc pd pe pf rfl dz₂ ?_
+  cases hb:big
+  ·left
+   have pg:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.2.2.2.2.2.1 hb)
+   simpa only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps,ts] using pg
+  ·right
+   have pg:=Finset.sum_le_sum (s:=S₂) (fun x _ => (pt x).2.2.2.2.2.2.2 hb)
+   simpa only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps,ts] using pg
  ·have pt (x:L):=z5_log67 (middle_at69 data input x (hp x)) (hp x) (tw x) (y:=ord x T₀)
     (by have t:=yl x;rw[mo] at t;exact t)
     (Z5.near_odd69 df x) (Z5.near_D df x)
@@ -1582,7 +1810,19 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
  by_cases mz:m=0
  ·rcases asym_cases70 input J e Jn en gPow dPow S with high|fee
   ·have nn (x:L):0≤e8Credit64 D x:=by unfold e8Credit64;split <;> decide
-   have pt (x:L):=frz3high70 (polar_at67 data input x) (source_zero68 (hp x) (source_at_zero67 data input x)) (middle_at69 data input x (hp x)) (hp x) ((aux x).2 mz) (nn x) (sourceCredit64 data input x)
+   have rise (x:L) (gh:ord x (ext (planeMap (A.secondG B)))=8) (eh:ord x (ext (planeMap B.den))=0)
+       (div:ord x f%4=0):2≤ord x (rationalDerivative f/f):=by
+    obtain ⟨pn,qn,cop,ofr,lr,_⟩:=ratModel_root_relations f fn
+    obtain ⟨wn,wo⟩:=lr df
+    have gj:(J.map jK).rootMultiplicity x=1:=by have :=gm x;clear * - this gh;omega
+    have ge:(e.map jK).rootMultiplicity x=0:=by have :=em x;clear * - this eh;omega
+    rw[wo,ofr]
+    rw[ofr] at div
+    exact B6430Wall1Hasse2.flat_four71 x
+     ((Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr Jn)
+     ((Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr en)
+     pn qn cop wn mz gj ge (Int.dvd_iff_emod_eq_zero.mpr div)
+   have pt (x:L):=frz3high70 (polar_at67 data input x) (source_zero68 (hp x) (source_at_zero67 data input x)) (middle_at69 data input x (hp x)) (hp x) ((aux x).2 mz) (rise x) (nn x) (sourceCredit64 data input x)
    apply ac.z3high67 dn high (creditSum64 (A:=A) (B:=B) (r:=r) S)
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simp only[←eq] at pay

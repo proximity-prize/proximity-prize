@@ -688,6 +688,7 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  band66:P=32→y≤5504 ∨ 7424<y ∨ (5568≤y∧640*j≤2097152+261*y)
  price32:P=32→y≤7040 ∨ 32768≤y ∨ (20*j≤11*y ∧ (y≤15744 ∨ 128*j≤23082+66*y))
  sharp64:P=64→y≤9344 ∨ 32768≤y ∨ 25*j≤13*y
+ low6471:P=64→2304<y ∨ 2*j≤y+8 ∨ (768≤y ∧ 256*j≤8768+129*y)
  price64:P=64→y≤2304 ∨ 32768≤y ∨ (20*j≤11*y ∧ (y≤9344 ∨ 25*j≤13*y) ∧ 2432≤y ∧ 256*j≤9258+132*y)
  rev32:P=32→18624≤y→19200≤y ∨ 3*j≤16834+y
  mn:4*z+2*P≤y
@@ -732,11 +733,13 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  p1024:P=1024→
   (y=2048∧j≤1∧z=0∧c≤0∧x≤0) ∨
   (4096≤y)
- layer16:P=16→y≤18560 ∨ 31000≤y ∨ 4*j≤3*y
+ pair1671:P=16→(31600≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)) ∧ (13520≤y ∨ 448*j≤2097152+199*y)
  joint16:P=16→31000≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
+ extra32x71:P=32→y=2048→z=0→j≤1800∨c≤0
+ joint32x71:P=32→y≤1408 ∨ 7104≤y ∨ (y=2048 ∧ z=0) ∨ 128*j≤17408+68*y
  medium68:P=32→y≤2432 ∨ 7040<y ∨ (2496≤y ∧ y≤7040 ∧ 4*j≤3*y)
  mass2048x69:P=2048→c≤0 ∨ 10240≤y
- envelope64:P=64→y≤3072 ∨ (y≤9344 ∧ 256*j≤9258+132*y) ∨ (9472≤y ∧ 255*j≤10997+129*y) ∨ 14336≤y
+ envelope64:P=64→y≤3072 ∨ (y≤9344 ∧ 256*j≤9258+132*y) ∨ (9472≤y ∧ 255*j≤12867+128*y) ∨ 14336≤y
  price128:P=128→y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤256) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550∧4*j+z≤2200) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y
  middle128:P=128→y≤6144 ∨ 8192≤y ∨ (6400≤y ∧ 2*j+2000≤y)
  envelope128:P=128→(y=512→j≤128) ∧ (y≤768 ∨ 4096≤y ∨ 512*j≤28735+148*y ∨ (z=0 ∧ ((y=1536∧j≤532) ∨ (y=2048∧j≤834) ∨ (y=2560∧j≤560) ∨ (y=3072∧j≤1048) ∨ (y=3584∧j≤596)))) ∧ (y≤3840 ∨ 5*j≤2*y+400 ∨ 8448≤y)
@@ -855,14 +858,14 @@ theorem choose53 (j:ℕ) (H:ℤ) (eq:H=((2^j:ℕ):ℤ)) (lo:32≤H):
   interval_cases j<;>norm_num at eq<;>omega
  ·unfold Level53
   split<;>omega
-theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
+theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j) (extra:H=32→y=2048→z=0→j≤1800∨c≤0)
   (zn:0≤z) (mn:4*z+2*H≤y) (cc:4*c≤4*z+y) (xx:4*x≤8*z+y)
   (dz:H∣z) (dy:2*H∣y) (dc:2*H∣c) (dx:H∣x) :
   Band53 (min H 2048) z y j c x:=by
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
- refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
-  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+ refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
+  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro hp
   exact_mod_cast caps.fine2048 (by omega)
  ·intro hp
@@ -878,6 +881,8 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
  ·intro hp
   have v:=caps.layer64 (by omega)
   exact_mod_cast (show y≤9344 ∨ 32768≤y ∨ 25*j≤13*y from by omega)
+ ·intro hp
+  exact_mod_cast caps.low6471 (by omega)
  ·intro hp
   exact_mod_cast caps.layer64 (by omega)
  ·intro hp lo
@@ -964,9 +969,14 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
    rcases h with h|h<;>omega
   exact_mod_cast local53
  ·intro hp
-  exact_mod_cast caps.layer16 (by omega)
+  exact_mod_cast caps.pair1671 (by omega)
  ·intro hp
   exact_mod_cast caps.joint16 (by omega)
+ ·intro hp
+  have e:H=32:=by omega
+  exact_mod_cast extra e
+ ·intro hp
+  exact_mod_cast caps.joint32x71 (by omega)
  ·intro hp
   exact_mod_cast caps.medium68 (by omega)
  ·intro hp
@@ -997,7 +1007,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree
@@ -1108,7 +1118,7 @@ theorem lineSumMix62 {sel:FifthJet.Trial} {C W:ℤ} {P H db dt back δ R z K U y
  rw[← hk,Int.cast_mul,Int.cast_ofNat,mul_div_cancel_left₀ _ (by norm_num:(2:ℚ)≠0)]
  exact rat
 theorem aggregateMix62 {sel:FifthJet.Trial} {W:ℤ} {H db dt back δ R z K U y low b v a j c x S k i p L:ℤ}
-  (caps:B6444Jet.Joint53 H z y j) (zn:0≤z) (mn:4*z+2*H≤y)
+  (caps:B6444Jet.Joint53 H z y j) (extra:H=32→y=2048→z=0→j≤1800∨c≤0) (zn:0≤z) (mn:4*z+2*H≤y)
   (cc:4*c≤4*z+y) (xx:4*x≤8*z+y) (dz:H∣z) (dy:2*H∣y) (dc:2*H∣c) (dx:H∣x)
   (hk:2*k=K) (hi:i≤low) (hp:p≤back) (hl:L≤ -H)
   (fee:Fee53 .g z y (8*(z:ℚ)+2*K-4*U-4*R) S)
@@ -1122,11 +1132,11 @@ theorem aggregateMix62 {sel:FifthJet.Trial} {W:ℤ} {H db dt back δ R z K U y l
   MixWitness62 (min H 2048) db dt back δ R z K U y low b v a:=by
  have lev:Level53 (min H 2048) H:=by unfold Level53;split<;>omega
  have hh:=le_trans hl (neg_le_neg (min_le_left H 2048))
- exact ⟨sel,j,c,x,S,W,band53 caps zn mn cc xx dz dy dc dx,fee,
+ exact ⟨sel,j,c,x,S,W,band53 caps extra zn mn cc xx dz dy dc dx,fee,
   fun d ok=>lineSum53 hk hi hp (.inl hh) lev d ok (sum _ d lev ok),fee2,
   fun d C ok=>lineSumMix62 hk hi hp hh lev d ok (sum2 _ d C lev ok)⟩
 theorem aggregate53 {m:Mode53} {H db dt back δ R z K U y low b v a j c x S k i p L:ℤ}
-  (caps:B6444Jet.Joint53 H z y j) (zn:0≤z) (mn:4*z+2*H≤y)
+  (caps:B6444Jet.Joint53 H z y j) (extra:H=32→y=2048→z=0→j≤1800∨c≤0) (zn:0≤z) (mn:4*z+2*H≤y)
   (cc:4*c≤4*z+y) (xx:4*x≤8*z+y) (dz:H∣z) (dy:2*H∣y) (dc:2*H∣c) (dx:H∣x)
   (hk:2*k=K) (hi:i≤low) (hp:p≤back) (hl:L≤ -H∨m=.even)
   (fee:Fee53 m z y (8*(z:ℚ)+2*K-4*U-4*R) S)
@@ -1134,7 +1144,7 @@ theorem aggregate53 {m:Mode53} {H db dt back δ R z K U y low b v a j c x S k i 
    0≤d.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-d.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j):
   Witness53 m (min H 2048) db dt back δ R z K U y low b v a:=by
- refine ⟨j,c,x,S,band53 caps zn mn cc xx dz dy dc dx,fee,?_⟩
+ refine ⟨j,c,x,S,band53 caps extra zn mn cc xx dz dy dc dx,fee,?_⟩
  have lev:Level53 (min H 2048) H:=by unfold Level53;split<;>omega
  intro d eligible
  refine lineSum53 hk hi hp ?_ lev d eligible (sum _ d lev eligible)

@@ -16,12 +16,12 @@ set_option maxRecDepth 7500
 theorem LLPrice69Narrow {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- (pay:LLNarrow70 x z db (2*dt+du) dt) :
+ {cash:ℚ} (pay:LLNarrow70 x z db (2*dt+du) dt cash) (paid:cash≤back) :
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  have base:=mv.core
- obtain ⟨ye,ll⟩:=pay
+ obtain ⟨ye,ll,res⟩:=pay
  unfold yDegree at ye
- unfold qDegree uDegree yDegree at ll
+ unfold qDegree uDegree yDegree at ll res
  have div:=cut_disjunction base.row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
@@ -37,23 +37,24 @@ theorem LLPrice69Narrow {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   ·intro j l g jn hn jn1 ln l1 gn gd hbad
    -- LL at cost 70 may satisfy the premise. Pay the first alternative and the common bound directly.
    refine ⟨Or.inl ?_,?_⟩
-   ·linarith only[n0,n1,n3,p9,p10,p14,p15,p17,gate.cross15,ye,ll,mv.un,mv.sn,mv.ht,mv.ha,mv.hm,mv.bn,jn1,l1,gn,hbad]
-   ·linarith only[n3,p8,p11,p14,p15,p17,gate.cross15,ye,ll,mv.un,mv.sn,mv.ht,mv.ha,mv.hb,mv.bn,mv.roof.low,bound,hn,ln,l1,gn,hbad]
+   ·linarith only[ye,ll,n0,n1,n3,p9,p10,p13,p14,p15,p16,cc,jn,ln,gn,gd,hbad,mv.sn,mv.ha,mv.hb,mv.roof.low,mv.roof.ldet,mv.roof.lk,bound,res,paid]
+   ·linarith only[n3,p8,p11,p14,p15,p17,gate.cross15,ye,ll,mv.un,mv.sn,mv.ht,mv.ha,mv.hb,mv.bn,mv.roof.low,bound,hn,ln,l1,gn,hbad,cc,n0,n1,p9,p10,p13,p16,mv.roof.ldet,mv.roof.lk,res,paid]
  ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
   refine ⟨?_,?_,?_,?_⟩
   ·linarith only[c,p,bb,n0,n1,n3,p9,p11,p13,p14,p15,p16,gate.short41b,ye,ll,mv.dn,mv.un,mv.sn,mv.ha,mv.hb]
   ·linarith only[c,p,bb,n1,n3,p9,p10,p11,p13,p14,p15,p16,gate.short41b,ye,ll,mv.dn,mv.tn,mv.un]
   ·intro eqdb eqdt eqdu eqix;linarith only[c,p,bb,n0,n1,n3,p9,p10,p11,p13,p14,p15,p16,ye,ll,mv.dn,mv.tn,mv.un,mv.bn]
   ·intro j l g jn hn jn1 ln l1 gn gd hbad
-   exfalso
-   linarith only[n0,n3,p9,p11,p13,p14,p15,p16,c,p,bb,gate.cross15,ye,ll,mv.dn,mv.un,mv.sn,mv.ht,mv.ha,mv.hb,mv.bn,hn,jn1,l1,gn,hbad]
+   refine ⟨Or.inl ?_,?_⟩
+   ·linarith only[ye,ll,n0,n1,n3,p9,p10,p13,p14,p15,p16,c,p,bb,jn,ln,gn,gd,hbad,mv.sn,mv.ha,mv.hb,mv.roof.low,mv.roof.ldet,mv.roof.lk,bound,res,paid]
+   ·linarith only[n3,p8,p11,p14,p15,p17,gate.cross15,ye,ll,mv.un,mv.sn,mv.ht,mv.ha,mv.hb,mv.bn,mv.roof.low,bound,hn,ln,l1,gn,hbad,c,p,bb,n0,n1,p9,p10,p13,p16,mv.roof.ldet,mv.roof.lk,res,paid]
 theorem LLPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- (pay:LLBill69 x z db (2*dt+du) dt) :
+ {cash:ℚ} (pay:LLBill69 x z db (2*dt+du) dt cash) (paid:cash≤back) :
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  rcases pay with pay|pay|pay|pay|pay|pay|pay
- ·exact LLPrice69Narrow gate fit mv bound pay
+ ·exact LLPrice69Narrow gate fit mv bound pay paid
  ·exact LLPrice69Short gate fit mv bound pay
  ·exact LLPrice69Arc gate fit mv bound pay
  ·exact LLPrice69Low gate fit mv bound pay
