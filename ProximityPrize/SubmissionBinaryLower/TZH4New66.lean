@@ -257,7 +257,7 @@ private theorem rho_near (data:A.TerminalData B r) (x:L) {f:EL}
  rw[eq,ord_one] at hunit
  exact ⟨hunit.2,h1,hm⟩
 theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A r)
-  (j l:ℕ) (j1:l+1≤j) (jj:2≤j) (val:strong=true → l+2≤j∧(l+3≤j∨l≤1))
+  (j l:ℕ) (j1:l+1≤j) (jj:2≤j) (val:strong=true → l+2≤j)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^l)) (x:L) :
@@ -324,7 +324,7 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
  have hG4 (st:strong=true):4*h≤n.secondNumerator:=by
   have h4:4*h∣H:=by
    rw[he,hH,show (4:ℤ)=2^2 by decide,←pow_add,add_comm]
-   exact pow_dvd_pow _ (val st).1
+   exact pow_dvd_pow _ (val st)
   exact Int.le_of_dvd gpos (h4.trans gdiv)
  have G8:4≤n.secondNumerator:=by
   have:=Int.le_of_dvd gpos ((pow_dvd_pow (2:ℤ) jj).trans gdivInt)
@@ -371,7 +371,7 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
   exact far ⟨by omega,Or.inl h⟩
  have near (hC:n.crossPolynomial<n.secondNumerator)
    (hF:0<n.leading+2*n.secondNumerator-w-rX)
-   (wBound:strong=true → Kx=rX-w → w-n.secondNumerator+h≤kind.lowAllowance) :
+   (wBound:strong=true → Kx=rX-w → rX+kind.lowAllowance<n.secondNumerator → w-n.secondNumerator+h≤kind.lowAllowance) :
    Kx=rX-w∧cond strong (n.secondNumerator-h*d≤rX+kind.lowAllowance) (ord x (f+1)-ord x (f+1)%2≤d) ∧
     (kind.threeCredit=1 → 2≤rX)∧ord x f=0∧0<ord x (f+1) ∧
     (n.leading+2*n.secondNumerator-w-rX≤h*ord x (f+1) ∨
@@ -388,8 +388,12 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
   refine ⟨hK,?_,hthree,unit,?_,?_⟩
   ·cases st:strong
    ·exact hlog
+   by_cases easy:n.secondNumerator≤rX+kind.lowAllowance
+   ·have nonneg:0≤d:=by rw[unit] at lo;omega
+    have :=mul_nonneg hh.le nonneg
+    exact (sub_le_self _ this).trans easy
    exact AstraLog6430.near_log_bound hh (h2.trans gdiv) hc pr.cross_polynomial_nonneg
-     pr.first_denominator_nonneg pr.leading_nonneg (wBound st hK) hlog' hn
+     pr.first_denominator_nonneg pr.leading_nonneg (wBound st hK (lt_of_not_ge easy)) hlog' hn
   ·by_contra! hp
    exact (not_le_of_gt (lt_min hF hLS)) (hn.trans (mul_nonpos_of_nonneg_of_nonpos hh.le hp))
   rcases min_le_iff.mp hn with ha|hb
@@ -406,25 +410,14 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
   left
   apply near hC
   ·linarith only[pr.leading_nonneg,far1 hwr]
-  ·intro st hK
-   have hl:=(val st).2
-   have hG4:=hG4 st
-   have h5:5*h≤n.secondNumerator+2:=by
-    rcases hl with low|one
-    ·have hd:8*h∣n.secondNumerator:=by
-      rw[he,show (8:ℤ)*2^l=2^(l+3) by rw[pow_add]; ring]
-      exact dvd_trans (pow_dvd_pow _ low) gdivInt
-     have h8:8*h≤n.secondNumerator:=Int.le_of_dvd gpos hd
-     omega
-    ·have hle:h≤2:=by rw[he];exact pow_le_pow_right₀ (by decide:(1:ℤ)≤2) one
-     omega
-   linarith only[hS,hK,sI.vn,sI.bn,sI.ii,h5,far1 hwr]
+  ·intro st hK small
+   linarith only[hS,hK,sI.vn,sI.bn,sI.ii,hG4 st,small,hh]
  ·obtain ⟨hC,_,_,_,main | corner⟩:=wall1_caseC_dichotomy4 pr G8 (lt_of_not_ge hwr)
   ·obtain ⟨we,_,wu,_,pay,_⟩:=main
    exact Or.inr ⟨we,wu,pay,fun v => ((wall1_basic pr).2.2.2.2.2.2.2.2.1 v).2.1⟩
   ·obtain ⟨i1,_,ww,_,rr,hF,_⟩:=corner
    left
-   exact near hC hF (by intro st _; linarith only[ww,rr,hG4 st,G8,i1])
+   exact near hC hF (by intro st _ _; linarith only[ww,rr,hG4 st,G8,i1])
 theorem at_frame (data:A.TerminalData B r) (input:NativeInputs A r)
   (j l:ℕ) (j2:l+2≤j) (hl:l+3≤j∨l≤1)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
@@ -435,7 +428,7 @@ theorem at_frame (data:A.TerminalData B r) (input:NativeInputs A r)
    (ord x (ext (A.terminalY B))) (ord x (ext (planeMap (A.secondG B)))-ord x (ext R))
    (ord x (ext (planeMap (A.secondG B)))) (ord x (ext (planeMap (D.gj 2))))
    (ord x (ext (planeMap B.den))) (ord x f) (ord x (f+1)) (ord x (rationalDerivative f/f)):=by
- exact flex_frame true data input j l (by omega) (by omega) (fun _ => ⟨j2,hl⟩)
+ exact flex_frame true data input j l (by omega) (by omega) (fun _ => j2)
   J e Jn en gPow dPow f df hf x
 end
 end ProximityPrize.SubmissionBinaryLower.T60
@@ -1167,7 +1160,7 @@ set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
 variable {i b v k r e w g a z u n D c y h d:ℤ} {j:ℕ}
 theorem frzhnilnew66 (ft:Frame j 0 i b v k r e w g a z u n D)
-  (hj:7 ≤ j) (tw:(e+u)%4=0) :
+  (hj:6 ≤ j) (tw:(e+u)%4=0) :
   0 ≤ 1*k+4*r-2*e-1*w-2*g+6*i-6*v+2*D:=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st

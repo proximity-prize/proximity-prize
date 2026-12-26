@@ -25,7 +25,7 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6600
 theorem spend60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<279683000000) (mv:Move48 x z ee db dt du ix sl back) (bound:du≤db)
+ (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<280144000000) (mv:Move48 x z ee db dt du ix sl back) (bound:du≤db)
   (pr:Strong53 x z db (2*dt+du) back dt):
    Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  rcases or_comm.mp pr with ⟨ri,le,w|w⟩|pr
@@ -40,13 +40,13 @@ theorem spend60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
    have split:P=32∨P=64∨P=128∨256≤P:=by unfold Levels53 at lev;omega
    rcases split with rfl|rfl|rfl|hp
    ·exact activeG32y60 gate fit65 low crs3 mv bound ri le ((gg rfl).2)
-   ·exact activeG64y60 fit65 low crs3 mv bound ri le ((gg rfl).2)
+   ·exact activeG64y60 gate fit65 low crs3 mv bound ri le ((gg rfl).2)
    ·exact activeG128y60 fit65 low crs3 mv bound ri le ((gg rfl).2)
    exact activeG256y60 hp lev fit65 low crs3 mv bound ri le ((gg rfl).2)
   | f =>
    have split:P=32∨P=64∨128≤P:=by unfold Levels53 at lev;omega
    rcases split with rfl|rfl|hp
-   ·exact activeF32y60 fit65 low crs3 mv bound ri le w
+   ·exact activeF32y60 gate fit65 low crs3 mv bound ri le w
    ·exact activeF64y60 gate fit65 low crs3 mv bound ri le w
    exact activeF128y60 hp lev gate.short63 gate fit65 low crs3 mv bound ri le w
   | p =>
@@ -57,7 +57,7 @@ theorem spend60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   | a =>
    have split:P=32∨64≤P:=by unfold Levels53 at lev;omega
    rcases split with rfl|hp
-   ·exact activeA32y60 fit65 low crs3 mv bound ri le w
+   ·exact activeA32y60 gate fit65 low crs3 mv bound ri le w
    exact activeA64y60 hp lev gate fit65 low crs3 mv bound ri le w
   | even => exact (ne rfl).elim
  have split:P=32∨64≤P:=by unfold Levels53 at lev;omega
@@ -121,12 +121,12 @@ def LayerPrice48:Prop:=
   ∀(U:Finset K) (P:K→ K[X]),Set.InjOn P U→(∀y∈U,(P y).natDegree≤1048575) →
   (∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0) →
   ∀(l:ℕ) (C:Finset I),(∀i∈C,D.k i=0)→
-   (∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1681)) →
+   (∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1761)) →
    (∀y∈U,FullSignal67 D (fitsProjective47 D (P y) 1 1)) →
    C.card≤D.n0→∀B:ℕ,Coupon54 l C.card B→U.card≤B
 theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   (ch:Chosen u g B) (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card)
-  (gap63:∀y∈U,B6401FactorBound.G_val g.WF g.k (Az y)<76501)
+  (gap63:∀y∈U,B6401FactorBound.G_val g.WF g.k (Az y)<77501)
   (td:v.t.natDegree=0) (cap:v.V.natDegree≤1048575+(p.r u.z).natDegree)
   (m:ℕ) (lo:2≤m) (B₀:ℕ) (pay:∀l:ℕ,m*l≤(u.drop50 g).card→Coupon54 l (u.drop50 g).card B₀):
   (hits u.tag47 U m).card≤B₀:=by
@@ -150,7 +150,7 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
  have graph: ∀y∈W,d.f0.eval (Q y)=d.f1.eval (Q y)*(Q y).derivative∧d.f1.eval (Q y)≠0:=
   fun y h=>u.shift_graph47 x ha (sv h) (move y h)
  let loss:=(u.bad47 x a).card
- have fits:∀y∈W,1477380≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
+ have fits:∀y∈W,1477300≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
   intro y hy
   refine le_trans ?_ ((u.shifted_fits47 x ha (sv hy) (all y (sub hy)).sn td (move y hy)).trans
    (Nat.add_le_add_left (mx y hy) _))
@@ -175,7 +175,7 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   rw[←eval_mul,←move y hy,shift47,eval_add,eval_mul,u.msg_receiver47 x (sv hy) i hi]
   exact (eq_neg_of_add_eq_zero_left eq).trans (CharTwo.neg_eq _)
  exact price (x.chart a hm) (x.kcap a hm) (x.route a hm) W Q eqQ deg graph loss (u.drop50 g) c0
-  (fun y hy=>by rw[←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 1681) sig63 smC B₀ (pay loss cm)
+  (fun y hy=>by rw[←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 1761) sig63 smC B₀ (pay loss cm)
 end
 section
 open B6407HybridP64 (BadOn6407)
@@ -234,12 +234,12 @@ theorem widthBad51 (x:Pin f w g P Az) (hq:q=1∨q=2)
 theorem pool60 (x:Pin f w g P Az) (hq:q=1∨q=2)
   (bad:∀z∈S,BadOn6407 u₀ u₁ (Az z)) (ch:Chosen u g B)
   (all:∀y∈U,u.Admit B g y) {N:ℕ} (pool:(U.image u.tag47).card≤N):
-  U.card≤N*81715+5:=by
+  U.card≤N*85234+5:=by
  by_cases sz:6≤U.card
  case neg=>omega
  have bound (j:RatK) (_:j∈U.image u.tag47):
-    (U.filter fun y=>u.tag47 y=j).card≤81715:=by
-  change (group u.tag47 U j).card≤81715
+    (U.filter fun y=>u.tag47 y=j).card≤85234:=by
+  change (group u.tag47 U j).card≤85234
   by_cases hit:2≤(group u.tag47 U j).card
   case neg=>omega
   obtain ⟨y,hy,mn⟩:=Finset.exists_min_image (group u.tag47 U j)
@@ -256,7 +256,7 @@ theorem pool60 (x:Pin f w g P Az) (hq:q=1∨q=2)
  have c:=Finset.sum_le_sum bound
  rw[←Finset.card_eq_sum_card_fiberwise (s:=U) (t:=U.image u.tag47) (f:=u.tag47)
     (fun {_} h=>Finset.mem_image_of_mem _ h),Finset.sum_const,smul_eq_mul] at c
- exact c.trans ((Nat.mul_le_mul_right 81715 pool).trans (Nat.le_add_right _ _))
+ exact c.trans ((Nat.mul_le_mul_right 85234 pool).trans (Nat.le_add_right _ _))
 end
 end Equiv
 end LinearJet.Pencil.Reduced
@@ -329,7 +329,7 @@ private theorem counts54 (N:ℕ→ℕ) (c size:ℕ) (small:c≤850)
 theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   (u:v.Equiv w) (ch:Chosen u g B) (U:Finset K) (all:∀y∈U,u.Admit B g y)
   (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z))
-  (gap63:∀y∈U,B6401FactorBound.G_val g.WF g.k (Az y)<76501)
+  (gap63:∀y∈U,B6401FactorBound.G_val g.WF g.k (Az y)<77501)
   (first:∀W⊆U,Set.InjOn u.tag47 W→W.card≤170200000000000000):
   ∃D⊆U,U.card≤D.card+1330000000000000000∧(D.image u.tag47).card≤90000010000:=by
  by_cases coll:Set.InjOn u.tag47 U

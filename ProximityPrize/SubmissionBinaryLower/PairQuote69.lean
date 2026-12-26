@@ -87,14 +87,15 @@ private theorem weightedFee69 (r:I→I→Prop) [DecidableRel r] (u:I→ℝ)
  linarith only[aux,sq_nonneg (a (l i)+row r u i)]
 /-- The two slopes have different capacities. The distinguished slope
 splits into at most two classes modulo the cube of X. -/
-def Fan69 (P Q:I→ L[X]) (p:I→ℕ) : Prop :=
- ∃ s z:I→Bool,
+def Fan69 (b:Bool) (P Q:I→ L[X]) (p:I→ℕ) : Prop :=
+ ∃ s z:I→Bool, (b=false → ∀i,z i=false) ∧
   (∀ i j,p i=1→p j=1→(s i=s j ↔ X^2∣P i*Q j-Q i*P j)) ∧
   (∀ i j,p i=1→p j=1→s i=true→s j=true→(z i=z j ↔ X^3∣P i*Q j-Q i*P j))
+variable {wide:Bool}
 theorem cover69 {g:L[X][X]} {d w:ℕ} (t:Trial g d P Q p w)
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
-  (pm:∀i,3*p i≤ M i) (sh:Fan69 P Q p) (η:ℝ) (u:I→ℝ):
-  0≤η^2*(5/8)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,kernel P Q M i j*u j):=by
+  (pm:∀i,3*p i≤ M i) (sh:Fan69 wide P Q p) (η:ℝ) (u:I→ℝ):
+  0≤η^2*(if wide then 5/8 else 3/5)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,kernel P Q M i j*u j):=by
  have eq:∃x:L,∀i,p i=1→(P i).eval 0=x*(Q i).eval 0:=by
   rcases t with h|⟨T,_,_,e⟩
   ·exact ⟨0,fun i hi=>by simp[h] at hi⟩
@@ -116,7 +117,7 @@ theorem cover69 {g:L[X][X]} {d w:ℕ} (t:Trial g d P Q p w)
   rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_mul,hi,
     sub_eq_zero,mul_comm _ ((Q i).eval 0),mul_assoc] at b
   rw[e,if_pos (mul_left_cancel₀ nz b).symm]
- obtain ⟨s,z,same,split3⟩:=sh
+ obtain ⟨s,z,fixed,same,split3⟩:=sh
  have step (i j:I) (ip:p i=1) (r:tie P Q M 1 i j):s i=s j:=
     (same i j ip (cp 1 i j ip r)).mpr r.2.2
  let p' (i:I):ℕ:=if s i then p i else 0
@@ -127,9 +128,9 @@ theorem cover69 {g:L[X][X]} {d w:ℕ} (t:Trial g d P Q p w)
  have cp' (i j:I)(ip:p' i=1)(r:tie P Q M 2 i j):p' j=1:=by
   obtain ⟨si,pi⟩:=(hpp i).mp ip
   exact (hpp j).mpr ⟨(step i j pi (low i j r)).symm.trans si,cp 2 i j pi r⟩
- let w0 (_:Bool):ℝ:=5*η/8
- let w1 (d:Bool):ℝ:=if d then 2*η/8 else 3*η/8
- let w2 (_:Bool):ℝ:=η/8
+ let w0 (_:Bool):ℝ:=if wide then 5*η/8 else 3*η/5
+ let w1 (d:Bool):ℝ:=if wide then (if d then 2*η/8 else 3*η/8) else if d then η/5 else 2*η/5
+ let w2 (_:Bool):ℝ:=if wide then η/8 else η/5
  have c0:=weightedFee69 (tie P Q M 0) u (swap P Q M 0) (merge P Q M 0 pq) p pp (cp 0)
    (fun _=>false) (by intros;rfl) (by
     intro i j ip jp _
@@ -157,33 +158,62 @@ theorem cover69 {g:L[X][X]} {d w:ℕ} (t:Trial g d P Q p w)
     have a:=pm i
     have b:=pm j
     exact ⟨by omega,by omega,(split3 i j pi pj si sj).mp eq⟩)
-   w2 Finset.univ (fun _ _ _ _=>Finset.mem_univ _) {false,true} (fun i _ _=>by cases z i<;>simp)
+   w2 Finset.univ (fun _ _ _ _=>Finset.mem_univ _) (if wide then {false,true} else {false}) (by
+    intro i _ _
+    cases h:wide
+    ·simp[fixed h i]
+    cases z i<;>simp)
  have join:(∑i,w0 false*u i*p i)+(∑i,w1 (s i)*u i*p i)+(∑i,w2 (z i)*u i*p' i)=η*(∑i,u i*p i):=by
   rw[←Finset.sum_add_distrib,←Finset.sum_add_distrib,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   unfold w0 w1 w2 p'
-  cases s i<;>simp<;>ring
- simp only[Finset.sum_insert,Finset.mem_singleton,Bool.false_eq_true,not_false_eq_true,Finset.sum_singleton] at c0 c1 c2
+  cases wide <;> cases s i<;>simp<;>ring
  have v:=initial69 P Q M pq u
  dsimp only [w0,w1,w2] at c0 c1 c2 join
- norm_num at c0 c1 c2 join
- linarith only [v,c0,c1,c2,join]
-theorem Fan69.restrict (sh:Fan69 P Q p) (r:I→Prop):
- Fan69 (fun i:Subtype r=>P i) (fun i=>Q i) (fun i=>p i):=by
- obtain ⟨s,z,ls,lz⟩:=sh
- exact ⟨fun i=>s i,fun i=>z i,fun i j=>ls i j,fun i j=>lz i j⟩
+ cases wide <;>norm_num at c0 c1 c2 join ⊢ <;>linarith only[v,c0,c1,c2,join]
+theorem Fan69.restrict (sh:Fan69 wide P Q p) (r:I→Prop):
+ Fan69 wide (fun i:Subtype r=>P i) (fun i=>Q i) (fun i=>p i):=by
+ obtain ⟨s,z,fixed,ls,lz⟩:=sh
+ exact ⟨fun i=>s i,fun i=>z i,(fun h i=>fixed h i),fun i j=>ls i j,fun i j=>lz i j⟩
 end
 local notation "ι" => emb L
+variable {wide:Bool}
+theorem fanMass70 {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {A:ℝ}
+ (dn:∀i j,0≤D i j) (pp:∀i,p i=0∨p i=1) (rn:∀i,0≤r i)
+ (hb:∀i,p i=1→potential D r i≤A) (ap:0<A)
+ (cov:∀η:ℝ,∀u:I→ℝ,0≤η^2*(5/8)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,D i j*u j)):
+ ∑i,r i*p i≤5/8*A:=by
+ let w:=fun i=>r i*p i
+ have nn (i:I):0≤w i:=mul_nonneg (rn _) (by positivity)
+ have sm (i:I):w i≤r i:=by
+  rcases pp i with h|h<;>simp[w,h,rn]
+ have est:(∑i,w i*(∑j,D i j*w j))≤(∑i,w i)*A:=by
+  rw[Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i _
+  rcases pp i with h|h
+  ·simp[w,h]
+  exact mul_le_mul_of_nonneg_left ((Finset.sum_le_sum
+    (fun j _=>mul_le_mul_of_nonneg_left (sm j) (dn i j))).trans (hb i h)) (nn i)
+ have id:(∑i,w i*p i)=∑i,w i:=by
+  apply Finset.sum_congr rfl
+  intro i _
+  rcases pp i with h|h<;>simp[w,h]
+ have b:=cov (-A) w
+ rw[id] at b
+ change ∑i,w i≤_
+ apply le_of_mul_le_mul_left _ ap
+ linarith only[b,est]
 namespace Inputs
 variable {I:Type} [Fintype I] {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w V c:ℕ}
 theorem tangentPos69 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
-  (pm:∀i,3*p i≤ M i) (sh:Fan69 P Q p) (trial:Trial g d P Q p w)
+  (pm:∀i,3*p i≤ M i) (sh:Fan69 wide P Q p) (bd:wide=true → ∀i,p i=1→a i≤3) (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
   (η z:ℝ) (le:(c:ℝ)≤6*η):
-  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(5/8)+((c:ℝ)-6*η)*((w:ℝ)+V/3)
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(if wide then 5/8 else 3/5)+((c:ℝ)-6*η)*(if wide then 5/8*(3+(V:ℝ)/3) else (w:ℝ)+V/3)
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  obtain ⟨m,_⟩:=measure_zero_exists L
@@ -213,11 +243,24 @@ theorem tangentPos69 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
    ·exact v.chargeExtra m pos (vert vh).2 rp mr (vert vh).1
    have vv:V=0:=Nat.eq_zero_of_not_pos vh
    exact v.chargeVert m pos h rp mr (by simpa [vv] using up))
- have cov:=cover69 trial v.pq pm sh η
+ have cov0:=cover69 trial v.pq pm sh
+ have cov:=cov0 η
+ have pp (i:I):p i=0∨p i=1:=by
+  rcases trial with z|⟨_,_,_,z⟩
+  ·exact .inl (z _)
+  rw[z];split <;>simp
+ have db:∑i,l i*(p i:ℝ)≤(if wide then 5/8*(3+(V:ℝ)/3) else (w:ℝ)+V/3):=by
+  cases wide
+  ·exact trial.upper v m pos h rp vn ln lu
+  rw[eq] at cov0
+  apply fanMass70 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+    (fun _ _=>(Point.paths m).nn _ _) pp ln _ (by positivity) cov0
+  intro i hp
+  exact (lv i).le.trans (add_le_add_left (by exact_mod_cast bd rfl i hp) _)
  rw[eq] at cov ⊢
  refine tangent54 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
   (a:=fun i=>(a i:ℝ)+V/3) (p:=fun i=>(p i:ℝ)) l
-  (fun _ _=>Point.sym _ _) lv _ _ _ _ _ _ (trial.upper v m pos h rp vn ln lu) ?_ le cov
+  (fun _ _=>Point.sym _ _) lv _ _ _ _ _ _ db ?_ le cov
  apply le_trans _ (lc.trans _)
  ·apply Finset.sum_le_sum
   intro i _
@@ -228,11 +271,11 @@ theorem tangentPos69 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   rw[Fintype.card_fin] at eq ⊢
   linarith only[eq]
 theorem tangent69 [Infinite L] (v:Inputs g B d e P Q a k M)
-  (pm:∀i,3*p i≤ M i) (sh:Fan69 P Q p) (trial:Trial g d P Q p w)
+  (pm:∀i,3*p i≤ M i) (sh:Fan69 wide P Q p) (bd:wide=true → ∀i,p i=1→a i≤3) (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
   (η z:ℝ) (le:(c:ℝ)≤6*η):
-  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(5/8)+((c:ℝ)-6*η)*((w:ℝ)+V/3)
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(if wide then 5/8 else 3/5)+((c:ℝ)-6*η)*(if wide then 5/8*(3+(V:ℝ)/3) else (w:ℝ)+V/3)
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  let r:=fun i=>0< M i
@@ -251,16 +294,16 @@ theorem tangent69 [Infinite L] (v:Inputs g B d e P Q a k M)
   trim r _ (fun j hj=>by simp[kernel,zero j hj])
  rw[trim r _ sm,trim r _ sp,trim r _ sn]
  simp only[se]
- exact (v.restrict r).tangentPos69 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (trial.restrict r)
+ exact (v.restrict r).tangentPos69 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (fun h i=>bd h i) (trial.restrict r)
   (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) η z le
 theorem tangentFarPos69 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
-  (pm:∀i,3*p i≤ M i) (sh:Fan69 P Q p) (trial:Trial g d P Q p w)
+  (pm:∀i,3*p i≤ M i) (sh:Fan69 wide P Q p) (bd:wide=true → ∀i,p i=1→a i≤3) (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
   (gd:g.natDegree=d) (pr:g.map (evalRingHom 0)≠0) (low:(g.coeff d).eval 0=0)
   (top:(B.coeff e).eval 0=0) (qu:∀i,(Q i).eval 0≠0)
   (η z:ℝ) (le:(c:ℝ)≤6*η):
-  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(5/8)+((c:ℝ)-6*η)*((w:ℝ)+V/3)
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(if wide then 5/8 else 3/5)+((c:ℝ)-6*η)*(if wide then 5/8*(3+(V:ℝ)/3) else (w:ℝ)+V/3)
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)-1+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  obtain ⟨m,_⟩:=measure_zero_exists L
@@ -290,11 +333,24 @@ theorem tangentFarPos69 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M
    ·exact v.chargeExtra m pos (vert vh).2 rp mr (vert vh).1
    have vv:V=0:=Nat.eq_zero_of_not_pos vh
    exact v.chargeVert m pos h rp mr (by simpa [vv] using up))
- have cov:=cover69 trial v.pq pm sh η
+ have cov0:=cover69 trial v.pq pm sh
+ have cov:=cov0 η
+ have pp (i:I):p i=0∨p i=1:=by
+  rcases trial with z|⟨_,_,_,z⟩
+  ·exact .inl (z _)
+  rw[z];split <;>simp
+ have db:∑i,l i*(p i:ℝ)≤(if wide then 5/8*(3+(V:ℝ)/3) else (w:ℝ)+V/3):=by
+  cases wide
+  ·exact trial.upper v m pos h rp vn ln lu
+  rw[eq] at cov0
+  apply fanMass70 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+    (fun _ _=>(Point.paths m).nn _ _) pp ln _ (by positivity) cov0
+  intro i hp
+  exact (lv i).le.trans (add_le_add_left (by exact_mod_cast bd rfl i hp) _)
  rw[eq] at cov ⊢
  refine tangent54 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
   (a:=fun i=>(a i:ℝ)+V/3) (p:=fun i=>(p i:ℝ)) l
-  (fun _ _=>Point.sym _ _) lv _ _ _ _ _ _ (trial.upper v m pos h rp vn ln lu) ?_ le cov
+  (fun _ _=>Point.sym _ _) lv _ _ _ _ _ _ db ?_ le cov
  apply le_trans _ (lc.trans _)
  ·apply Finset.sum_le_sum
   intro i _
@@ -306,13 +362,13 @@ theorem tangentFarPos69 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M
   rw[Finset.sum_sub_distrib]
   linarith only[eq,topSum60 h gd pr low]
 theorem tangentFar69 [Infinite L] (v:Inputs g B d e P Q a k M)
-  (pm:∀i,3*p i≤ M i) (sh:Fan69 P Q p) (trial:Trial g d P Q p w)
+  (pm:∀i,3*p i≤ M i) (sh:Fan69 wide P Q p) (bd:wide=true → ∀i,p i=1→a i≤3) (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
   (gd:g.natDegree=d) (pr:g.map (evalRingHom 0)≠0) (low:(g.coeff d).eval 0=0)
   (top:(B.coeff e).eval 0=0) (qu:∀i,(Q i).eval 0≠0)
   (η z:ℝ) (le:(c:ℝ)≤6*η):
-  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(5/8)+((c:ℝ)-6*η)*((w:ℝ)+V/3)
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(if wide then 5/8 else 3/5)+((c:ℝ)-6*η)*(if wide then 5/8*(3+(V:ℝ)/3) else (w:ℝ)+V/3)
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)-1+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  let r:=fun i=>0< M i
@@ -331,7 +387,7 @@ theorem tangentFar69 [Infinite L] (v:Inputs g B d e P Q a k M)
   trim r _ (fun j hj=>by simp[kernel,zero j hj])
  rw[trim r _ sm,trim r _ sp,trim r _ sn]
  simp only[se]
- exact (v.restrict r).tangentFarPos69 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (trial.restrict r)
+ exact (v.restrict r).tangentFarPos69 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (fun h i=>bd h i) (trial.restrict r)
   (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) gd pr low top (fun i=>qu i) η z le
 end Inputs
 section
@@ -339,12 +395,12 @@ variable {I:Type} [Fintype I] [Infinite L] {h B:L[X][X]} {P Q:I→ L[X]} {a p:I�
 /-- The outside-root credit and the unmarked case share the same
 three-level energy bound. -/
 theorem lowPair69 (r:Repair h B 13 P Q a p 2 0 0 0)
- (sh:Fan69 P Q p) (marked:∀i,p i=1→0<a i) (z:ℝ)
+ (sh:Fan69 wide P Q p) (bd:wide=true → ∀i,p i=1→a i≤3) (marked:∀i,p i=1→0<a i) (z:ℝ)
  (reward:ℝ) (paid:reward=0∨reward=1∧h.map (evalRingHom 0)≠0∧(h.coeff 4).eval 0=0∧
    (B.coeff 13).eval 0=0∧∀i,(Q i).eval 0≠0):
- 6*z*∑i,(a i:ℝ)+6*z*(551/250)*∑i,(p i:ℝ)-
+ 6*z*∑i,(a i:ℝ)+6*z*(2147/1000)*∑i,(p i:ℝ)-
  ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
- 3*z^2*∑i,∑j,kernel P Q (capW a p 0 0) i j+reward≤889/25:=by
+ 3*z^2*∑i,∑j,kernel P Q (capW a p 0 0) i j+reward≤4258/125:=by
  let M:=capW a p 0 0
  have cap (i:I):3*a i+0+0*p i≤M i:=by unfold M capW capV;omega
  have pp (i:I):p i=0∨p i=1:=by
@@ -361,14 +417,12 @@ theorem lowPair69 (r:Repair h B 13 P Q a p 2 0 0 0)
   have same:demand a p 0 0=a:=by funext i;simp[demand]
   simpa only [same,pow_zero,map_one,one_mul] using r.inputs cap
  rcases paid with r0|⟨r0,pr,low,top,qu⟩
- ·have v:=data.tangent69 pm sh r.trial (c:=0) (V:=0) (fun i=>by simp)
-    (by omega) (551/250) z (by norm_num)
-  norm_num[M,r0] at v ⊢
-  linarith only [v]
- ·have v:=data.tangentFar69 pm sh r.trial (c:=0) (V:=0) (fun i=>by simp)
-    (by omega) r.hdeg pr low top qu (551/250) z (by norm_num)
-  norm_num[M,r0] at v ⊢
-  linarith only [v]
+ ·have v:=data.tangent69 pm sh bd r.trial (c:=0) (V:=0) (fun i=>by simp)
+    (by omega) (2147/1000) z (by norm_num)
+  cases wide <;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
+ ·have v:=data.tangentFar69 pm sh bd r.trial (c:=0) (V:=0) (fun i=>by simp)
+    (by omega) r.hdeg pr low top qu (2147/1000) z (by norm_num)
+  cases wide <;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -740,18 +794,115 @@ private theorem fieldEq69 {R S Q W:L[X]} (q:Q.eval 0≠0) (w:W.eval 0≠0):
  R.eval 0/Q.eval 0=S.eval 0/W.eval 0 ↔ X^1∣R*W-Q*S:=by
  rw[div_eq_div_iff q w,pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,
     eval_sub,eval_mul,eval_mul,sub_eq_zero,mul_comm (Q.eval 0)]
+private theorem unique70 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
+  (deg:p.natDegree≤2) (v:L) (hv:v∈p.roots.toFinset) (dz:p.derivative.eval v=0):
+  p.roots.toFinset.card≤1:=by
+ have vr:IsRoot p v:=(mem_roots nz).mp (Multiset.mem_toFinset.mp hv)
+ obtain ⟨q,hq⟩:=dvd_iff_isRoot.mpr vr
+ have qn:q≠0:=by intro e;apply nz;rw[hq,e,mul_zero]
+ have qv:q.eval v=0:=by
+  rw[hq,derivative_mul,derivative_sub,derivative_X,derivative_C] at dz
+  simpa using dz
+ have sub:p.roots.toFinset⊆q.roots.toFinset:=by
+  intro z zh
+  have ze:=((mem_roots nz).mp (Multiset.mem_toFinset.mp zh))
+  change p.eval z=0 at ze
+  rw[hq,eval_mul,eval_sub,eval_X,eval_C,mul_eq_zero,sub_eq_zero] at ze
+  exact Multiset.mem_toFinset.mpr ((mem_roots qn).mpr (ze.elim (fun t=>t.symm ▸ qv) id))
+ have qd:q.natDegree≤1:=by
+  rw[hq,natDegree_mul (X_sub_C_ne_zero _) qn,natDegree_X_sub_C] at deg
+  omega
+ exact (Finset.card_le_card sub).trans ((Multiset.toFinset_card_le _).trans ((card_roots' _).trans qd))
+
+private theorem vanishing70 {β:L}
+ (src:h=C a*X^4+C b*X^2+C c)
+  (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
+  (fe3:(f.comp (C (C x)+X)).coeff 3=((h.comp (C (C x)+X)).coeff 2).derivative)
+ (fd:f.natDegree≤5) (hh4:X^4∣h.eval (C x+X*C β)):
+ X^5∣(secondary69 ((f.comp (C (C x)+X)).comp (C X*X)+X*(h.comp (C (C x)+X)).comp (C X*X)) β (h.eval (C x+X*C β))).coeff 1:=by
+ let R:=C (C x)+(X:BiPoly L)
+ let F:=f.comp R
+ let H:=h.comp R
+ have hh:H=C a*X^4+C b*X^2+C (h.eval (C x)):=by
+  unfold H R
+  rw[src,add_comp,add_comp,mul_comp,mul_comp,pow_comp,pow_comp,X_comp,C_comp,C_comp,C_comp,
+   show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,add_pow_char _ _ 2]
+  simp only[eval_add,eval_C,eval_mul,eval_pow,eval_X,map_add,map_mul,map_pow]
+  ring
+
+ have fdeg:F.natDegree≤5:=by
+  unfold F
+  rw[natDegree_comp]
+  have small:R.natDegree≤1:=(natDegree_add_le _ _).trans (by simp)
+  exact (Nat.mul_le_mul fd small).trans le_rfl
+ have hc:H.coeff 0=h.eval (C x):=by rw[hh];simp[coeff_C_mul,coeff_X_pow,coeff_C]
+ have hb:H.coeff 2=b:=by rw[hh];simp[coeff_C_mul,coeff_X_pow,coeff_C]
+ have f1:F.coeff 1=(H.coeff 0).derivative:=fe
+ have f3:F.coeff 3=(H.coeff 2).derivative:=fe3
+ rw[hc] at f1
+ rw[hb] at f3
+ have two:(2:L[X])=0:=by rw[←one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
+ have three:(3:L[X])=1:=by rw[show (3:L[X])=2+1 by norm_num,two,zero_add]
+ have four:(4:L[X])=0:=by rw[show (4:L[X])=2+2 by norm_num,two,add_zero]
+ have five:(5:L[X])=1:=by rw[show (5:L[X])=4+1 by norm_num,four,zero_add]
+ have df:F.derivative=C (F.coeff 5)*X^4+C b.derivative*X^2+C (h.eval (C x)).derivative:=by
+  apply Polynomial.ext;intro i
+  rw[coeff_derivative]
+  by_cases e:i≤4
+  ·interval_cases i <;>norm_num [coeff_C_mul,coeff_X_pow,coeff_C,f1,f3] <;>simp [two,three,four,five]
+  rw[coeff_eq_zero_of_natDegree_lt (by omega)]
+  simp[coeff_C_mul,coeff_X_pow,coeff_C,show i≠4 by omega,show i≠2 by omega,show i≠0 by omega,
+   show 4≠i by omega,show 2≠i by omega,show 0≠i by omega]
+ have dy {A:Type} [CommRing A] [CharP A 2] (p:A[X]):derivative (p^2)=0:=by
+  rw[pow_two,derivative_mul,mul_comm p,CharTwo.add_self_eq_zero]
+ have dh:H.derivative=0:=by
+  rw[hh,derivative_add,derivative_add,derivative_mul,derivative_mul,derivative_C,derivative_C,
+    derivative_C,show (4:ℕ)=2*2 from rfl,pow_mul]
+  simp only[dy,mul_zero,zero_mul,add_zero]
+ have he:H.eval (X*C β)=h.eval (C x+X*C β):=by rw[show H=h.comp (C (C x)+X) from rfl,eval_comp,eval_add,eval_C,eval_X]
+ have dvd:X^3∣derivative (H.eval (X*C β)):=by
+  rw[he]
+  obtain ⟨W,e⟩:=hh4
+  rw[e,derivative_mul,show (4:ℕ)=2*2 from rfl,pow_mul,dy,zero_mul,zero_add,←pow_mul]
+  exact dvd_mul_of_dvd_left (pow_dvd_pow _ (by decide)) _
+ have dvd':X^3∣F.derivative.eval (X*C β):=by
+  rw[hh] at dvd
+  simp only[eval_add,eval_mul,eval_pow,eval_X,eval_C,derivative_add,derivative_mul,
+    show (4:ℕ)=2*2 from rfl,pow_mul,dy,mul_zero,add_zero] at dvd
+  rw[df]
+  simp only[eval_add,eval_mul,eval_pow,eval_X,eval_C,show (4:ℕ)=2*2 from rfl,pow_mul]
+  rw[add_assoc] at dvd ⊢
+  have hi (v:L[X]):X^3∣v*((X*C β)^2)^2:=by
+   rw[←pow_mul,mul_pow]
+   exact dvd_mul_of_dvd_right (dvd_mul_of_dvd_left (pow_dvd_pow _ (by decide)) _) _
+  exact dvd_add (hi _) ((dvd_add_right (hi _)).mp dvd)
+ let G:=F.comp (C X*X)+X*H.comp (C X*X)
+ change X^5∣(secondary69 G β (h.eval (C x+X*C β))).coeff 1
+ have dl:(G.comp (C (C β)+X)).coeff 1=G.derivative.eval (C β):=by
+  have e:=coeff_derivative (G.comp (C (C β)+X)) 0
+  rw[coeff_zero_eq_eval_zero,derivative_comp,derivative_add,derivative_C,derivative_X,zero_add,one_mul,
+   eval_comp,eval_add,eval_C,eval_X,add_zero] at e
+  simpa using e.symm
+ rw[secondary69,coeff_add,blow_coeff,coeff_C_mul,coeff_X,if_pos rfl,mul_one,pow_one,dl]
+ have dg:G.derivative.eval (C β)=X*F.derivative.eval (X*C β)+h.eval (C x+X*C β):=by
+  simp only[G,derivative_add,derivative_mul,derivative_comp,derivative_C,derivative_X,dh,
+    zero_mul,one_mul,zero_add,add_zero,mul_zero,zero_comp,eval_add,eval_mul,eval_comp,eval_C,eval_X,eval_one,mul_one,he]
+ rw[dg,mul_add,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ obtain ⟨W,e⟩:=dvd'
+ exact ⟨W,by rw[e];ring⟩
 include N in
-theorem slopePair69 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
+theorem slopePair69 {wide:Bool} {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (small:¬(X∣b∧X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
+  (fe3:(f.comp (C (C x)+X)).coeff 3=((h.comp (C (C x)+X)).coeff 2).derivative)
   (fd:f.natDegree≤5) (hd:h.natDegree≤4)
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
   (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
-  (tall:∃i,p i=1∧high 3 (V(y i) h)):
-  Fan69 P Q p:=by
+  (tall:∃i,p i=1∧high (if wide then 3 else 4) (V(y i) h)):
+  Fan69 wide P Q p:=by
  obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=fanTermLow66 src cc small fe fd hd
  have gn:G≠0:=fun z=>gg (by rw[z,coeff_zero];exact dvd_zero _)
  obtain ⟨j,T,fac,tn⟩:=primitiveFactor gn
@@ -796,7 +947,8 @@ theorem slopePair69 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   apply fanRootLow66 tn td fac jl qn ve
   rw[ge.2.2 v _ yv]
   exact fanHighLow66 N src cc yv hv (slo i)
- obtain ⟨i,ip,he⟩:=tall
+ obtain ⟨i,ip,he0⟩:=tall
+ have he:high 3 (V(y i) h):=he0.down (by split<;>decide)
  have der:(derivative (T.map (evalRingHom 0))).eval ((R i).eval 0/(Q i).eval 0)=0:=by
   rw[derivative_map]
   by_cases nz:T.derivative.map (evalRingHom 0)=0
@@ -827,7 +979,7 @@ theorem slopePair69 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   rw [shiftDvd69 x x ke le 1]
   exact fieldEq69 kn ln
  by_cases first:∀k,p k=1→slope k=β
- ·refine ⟨fun _=>false,fun _=>false,?_,?_⟩
+ ·refine ⟨fun _=>false,fun _=>false,fun _ _=>rfl,?_,?_⟩
   ·intro k l kp lp
    rw[←eqs k l kp lp,first k kp,first l lp]
    simp
@@ -876,9 +1028,35 @@ theorem slopePair69 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
  have claim(k:I)(kp:p k=1)(kk:sh k=true):v₂ k∈Zs:=by
   obtain ⟨ve,hw,yv⟩:=vw k kp kk
   exact fanRootAtFive69 un ud uf ul (de k kp).1 ve (secondHit69 N src ge.2.2 hh yv hw (slo k))
- refine ⟨sh,fun k=>decide (v₂ k=v₂ i),two,?_⟩
+ have smallz (w0:wide=false):Zs.card≤1:=by
+  have hh4:X^4∣h.eval (C x+X*C β):=by
+   have h4:high 4 (V(y i) h):=by simpa [w0] using he0
+   have q:=high.sub h4 (slopeDifference69 src yv hw)
+   apply unpoly
+   rwa [sub_sub_cancel] at q
+  have dvd:X^5∣(secondary69 G β (h.eval (C x+X*C β))).coeff 1:=by
+   rw[ge.2.1];exact vanishing70 src fe fe3 fd hh4
+  have co:(U.map (evalRingHom 0)).coeff 1=0:=by
+   rw[coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero,←X_dvd_iff]
+   apply (mul_dvd_mul_iff_left (pow_ne_zero u (X_ne_zero (R:=L)))).mp
+   rw[←coeff_C_mul,←uf,←pow_succ]
+   exact (pow_dvd_pow X ul).trans dvd
+  apply unique70 un du (v₂ i) (claim i ip hitβ)
+  have e:(U.map (evalRingHom 0)).derivative=0:=by
+   ext k
+   rw[coeff_zero,coeff_derivative]
+   by_cases q:k≤1
+   ·interval_cases k<;>norm_num[co]
+    right;rw[←one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
+   rw[coeff_eq_zero_of_natDegree_lt (by omega),zero_mul]
+  rw[e,eval_zero]
+ refine ⟨sh,fun k=>if wide then decide (v₂ k=v₂ i) else false,fun h _=>by simp[h],two,?_⟩
  intro k l kp lp ks ls
  rw[shiftDvd69 x x (de k kp).2 (de l lp).2 2,shiftDvd69 β β (se k kp ks) (se l lp ls) 1]
+ cases w0:wide
+ ·simp only [Bool.false_eq_true, if_false, true_iff]
+  exact (fieldEq69 (de k kp).1 (de l lp).1).mp (Finset.card_le_one_iff.mp (smallz w0) (claim k kp ks) (claim l lp ls))
+ simp only[if_true]
  exact (palette69 _ count (claim i ip hitβ) _ (claim k kp ks) _ (claim l lp ls)).trans
    (fieldEq69 (de k kp).1 (de l lp).1)
 include N in
@@ -887,18 +1065,20 @@ theorem pairQuote69 {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (small:¬(X∣b∧X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
+  (fe3:(f.comp (C (C x)+X)).coeff 3=((h.comp (C (C x)+X)).coeff 2).derivative)
   (fd:f.natDegree≤5) (hd:h.natDegree≤4)
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
   (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
   (tall:∃i,p i=1∧high 3 (V(y i) h))
+ (taller:∀i,p i=1→4≤m i→high 4 (V(y i) h))
  (z:ℝ)
  (reward:ℝ) (paid:reward=0∨reward=1∧h.map (evalRingHom 0)≠0∧(h.coeff 4).eval 0=0∧
    (B.coeff 13).eval 0=0∧∀i,(Q i).eval 0≠0):
- 6*z*∑i,(m i:ℝ)+6*z*(551/250)*∑i,(p i:ℝ)-
+ 6*z*∑i,(m i:ℝ)+6*z*(2147/1000)*∑i,(p i:ℝ)-
  ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
- 3*z^2*∑i,∑j,kernel P Q (capW m p 0 0) i j+reward≤889/25:=by
+ 3*z^2*∑i,∑j,kernel P Q (capW m p 0 0) i j+reward≤4258/125:=by
  have marked (i:I) (ip:p i=1):0<m i:=by
   have hit':(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[hit,ne] at ip
   have qn:(Q i).eval 0≠0:=by
@@ -914,6 +1094,10 @@ theorem pairQuote69 {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]
     hit',mul_div_cancel_right₀ _ qn]
   have eq:(h.map (evalRingHom 0)).eval x=0:=by simpa [src] using v
   rw[eq,mul_zero]
- exact lowPair69 r (slopePair69 N src cc small fe fd hd pq ye slo hit tall) marked z reward paid
+ by_cases bd:∀i,p i=1→m i≤3
+ ·exact lowPair69 r (slopePair69 (wide:=true) N src cc small fe fe3 fd hd pq ye slo hit tall) (fun _=>bd) marked z reward paid
+ push Not at bd
+ obtain ⟨i,ip,lb⟩:=bd
+ exact lowPair69 r (slopePair69 (wide:=false) N src cc small fe fe3 fd hd pq ye slo hit ⟨i,ip,taller i ip lb⟩) (by simp) marked z reward paid
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

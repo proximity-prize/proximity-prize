@@ -1,15 +1,22 @@
+import ProximityPrize.SubmissionBinaryLower.LongDueShort70
+import ProximityPrize.SubmissionBinaryLower.LongDueArc70
+import ProximityPrize.SubmissionBinaryLower.LongDueLow70
+import ProximityPrize.SubmissionBinaryLower.LongDueDeep70
+import ProximityPrize.SubmissionBinaryLower.LongDueWide70
+import ProximityPrize.SubmissionBinaryLower.LongDueBroad70
 import ProximityPrize.SubmissionBinaryLower.LLBill69
 import ProximityPrize.SubmissionBinaryLower.Bare69
 import ProximityPrize.SubmissionBinaryLower.Price60
 set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
-theorem LLPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+theorem LLPrice69Narrow {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- (pay:LLBill69 x z db (2*dt+du) dt) :
+ (pay:LLNarrow70 x z db (2*dt+du) dt) :
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  have base:=mv.core
  obtain ⟨ye,ll⟩:=pay
@@ -28,8 +35,10 @@ theorem LLPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   ·linarith only[n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,ye,ll,mv.dn,mv.tn,mv.un]
   ·intro eqdb eqdt eqdu eqix;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,ye,ll,mv.dn,mv.tn,mv.un,mv.bn]
   ·intro j l g jn hn jn1 ln l1 gn gd hbad
-   exfalso
-   linarith only[cc,n0,n3,p9,p11,p13,p14,p15,p16,gate.short41b,ye,ll,mv.dn,mv.un,mv.bn,mv.sn,mv.ha,mv.hb,mv.hm,hn,jn1,l1,gn,hbad]
+   -- LL at cost 70 may satisfy the premise. Pay the first alternative and the common bound directly.
+   refine ⟨Or.inl ?_,?_⟩
+   ·linarith only[n0,n1,n3,p9,p10,p14,p15,p17,gate.cross15,ye,ll,mv.un,mv.sn,mv.ht,mv.ha,mv.hm,mv.bn,jn1,l1,gn,hbad]
+   ·linarith only[n3,p8,p11,p14,p15,p17,gate.cross15,ye,ll,mv.un,mv.sn,mv.ht,mv.ha,mv.hb,mv.bn,mv.roof.low,bound,hn,ln,l1,gn,hbad]
  ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
   refine ⟨?_,?_,?_,?_⟩
   ·linarith only[c,p,bb,n0,n1,n3,p9,p11,p13,p14,p15,p16,gate.short41b,ye,ll,mv.dn,mv.un,mv.sn,mv.ha,mv.hb]
@@ -37,5 +46,18 @@ theorem LLPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   ·intro eqdb eqdt eqdu eqix;linarith only[c,p,bb,n0,n1,n3,p9,p10,p11,p13,p14,p15,p16,ye,ll,mv.dn,mv.tn,mv.un,mv.bn]
   ·intro j l g jn hn jn1 ln l1 gn gd hbad
    exfalso
-   linarith only[c,p,bb,n0,n3,p11,p13,p14,p15,p16,gate.short41b,ye,ll,mv.dn,mv.un,mv.roof.low,mv.bn,mv.sn,mv.ha,mv.hb,hn,jn1,l1,gn,hbad]
+   linarith only[n0,n3,p9,p11,p13,p14,p15,p16,c,p,bb,gate.cross15,ye,ll,mv.dn,mv.un,mv.sn,mv.ht,mv.ha,mv.hb,mv.bn,hn,jn1,l1,gn,hbad]
+theorem LLPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ (gate:StableGuard63 x z) (fit:FitsBare69 x z)
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
+ (pay:LLBill69 x z db (2*dt+du) dt) :
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ rcases pay with pay|pay|pay|pay|pay|pay|pay
+ ·exact LLPrice69Narrow gate fit mv bound pay
+ ·exact LLPrice69Short gate fit mv bound pay
+ ·exact LLPrice69Arc gate fit mv bound pay
+ ·exact LLPrice69Low gate fit mv bound pay
+ ·exact LLPrice69Deep gate fit mv bound pay
+ ·exact LLPrice69Wide gate fit mv bound pay
+ ·exact LLPrice69Broad gate fit mv bound pay
 end ProximityPrize.SubmissionBinaryLower.T60

@@ -31,16 +31,16 @@ theorem clip65 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
  clear * - pole c de tt y0 y1 big hu
  omega
 
-def steep69:Rate:=⟨7322251,3628185,3995701,820236,136942,63489,912788⟩
+def steep69:Rate:=⟨7322287,3640205,3965149,771437,155528,39380,942184⟩
 theorem ample65 {a H τ y D:ℤ}
  (big:64≤τ) (y1:y≤1) (lo:4≤D) (pol:a≤D∨4*a≤D+4*H+16) (mh:-1≤H)
  (cc:a≤D ∨ 4*a≤D+12*y ∨ 4*a≤2*H+D+14*y+4 ∨
    (14*a≤10*H+3*D+40*y+20-16*τ ∧ a≤D+24*τ+20) ∨ (1004≤D∧2*a≤5*D+100)):
- 883725≤509100*D+156700*H-229500*a+1700*τ:=by
+ 810817≤509400*D+161800*H-237000*a+1300*τ:=by
  omega
 theorem uniform65_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 820236*(a%2)≤509100*(8*a+20*ρ-8*τ)+156700*H-229500*a+1700*τ+7322251+136942*i+912788*m:=by
+ 771437*(a%2)≤509400*(8*a+20*ρ-8*τ)+161800*H-237000*a+1300*τ+7322287+155528*i+942184*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)

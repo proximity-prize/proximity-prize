@@ -213,8 +213,8 @@ theorem passP367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
    refine ⟨?_,?_⟩
    ·have aff68_0:=prices ⟨20000009500,20000003000,-6727095494,4423509955,9241774152,-5279556026,-3138024102,1319889007,977784751,5000,401241595,6000,-5258374730,2362799398,595444844,0,479433559⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact cashP16x68pd6d64bc8dd⟩
     norm_num[Line53.total,Line53.offset] at aff68_0
-    exfalso
-    linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p14,b.p15,b.p16,b.dn,b.un,b.ht,b.r0,b.r3,b.r6,gate.cross15,band.cap,band.cc,band.xx,fit.volume,fee,row,h1,h2,h4,h5,h7,aff68_0]
+    left
+    linarith only[b.n1,b.p8,b.p10,b.p15,b.p16,b.bn,b.dn,b.un,b.sn,b.ht,b.ha,b.ixn,b.r0,b.r6,fit.variation,gate.cross15,band.cap,band.cc,band.xx,fee,mn,row,h0,h4,h5,h7,aff68_0]
    ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.p8,b.p10,b.bn,b.dn,b.tn,b.un,b.r0,b.r6,gate.cross3,fit.low,fit.range,fit.volume,h0,fee,row,band.cc,band.xx,cap]
  ·rw[max_eq_right sig] at fee
   constructor
@@ -226,7 +226,7 @@ theorem passP367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
    refine ⟨?_,?_⟩
    ·have aff68_0:=prices ⟨20000009500,20000003000,-6727095494,4423509955,9241774152,-5279556026,-3138024102,1319889007,977784751,5000,401241595,6000,-5258374730,2362799398,595444844,0,479433559⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact cashP16x68pd6d64bc8dd⟩
     norm_num[Line53.total,Line53.offset] at aff68_0
-    exfalso
-    linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.dn,b.un,b.ht,b.r0,b.r3,b.r6,gate.cross15,band.cap,band.cc,band.xx,fit.volume,fee,mn,row,h1,h2,h4,h5,h7,aff68_0]
+    left
+    linarith only[b.n1,b.p8,b.p15,b.bn,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.ixn,b.r0,fit.variation,gate.cross15,band.cap,band.cc,band.xx,fee,mn,row,sig,h0,h4,h5,h7,aff68_0]
    ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.p8,b.p10,b.bn,b.dn,b.tn,b.un,b.r0,b.r6,gate.cross3,mn,fit.low,fit.range,fit.volume,h0,fee,row,band.cc,band.xx,cap]
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

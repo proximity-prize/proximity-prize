@@ -249,7 +249,7 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 7200
 theorem activeA32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<279683000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
+ (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<280144000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
  (w:Witness53 .a 32 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
@@ -270,7 +270,7 @@ theorem activeA32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   have new1:=prices ⟨17773454,17773354,-16694470,6571981,7221814,-13793195,-1339487,0,2406226,50,250950,1504247,-6471978,1283510,414185,535521,213915⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pointA32_1_63⟩
   norm_num[Line53.total,Line53.offset] at new1
   constructor
-  ·linarith only[b.n0,b.n1,b.n3,b.p8,b.p10,b.p15,b.p16,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.ixn,b.r0,b.r6,fit65.volume,mn,band.cc,p2,fee]
+  ·linarith only[b.n0,b.n1,b.n3,b.p8,b.p10,b.p15,b.p16,b.un,b.sn,b.ht,b.ha,b.ixn,b.r0,b.r6,band.cc,fee,mn,p2,gate.crossFour68,gate.cross15,b.p9,b.p11,b.r4,band.xx,b.hz,b.p12,b.p13,b.p14,b.p17,b.odd,b.s,b.short39,b.tight42,b.cor,b.op3,b.op2,b.op1,b.bn,b.en,b.tail,b.dn,b.tn,b.si,b.hb,b.hm,b.r1,b.r2,b.r3,b.r5,b.r7,band.cap,p3,new0,new1,gate.short41b]
   ·linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,fit65.volume,mn,band.cc,p2,fee]
   ·intro db0 dt0 du0 ix0
    rcases band.layer32 rfl with layer|layer|layer
@@ -280,7 +280,10 @@ theorem activeA32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   intro j l g jn jt jo ln lm gn gm failure
   refine ⟨?_,?_⟩
   ·rcases band.layer32 rfl with layer|layer|layer
-   ·left;linarith only[b.n0,b.n1,b.n3,b.p9,b.p15,b.p16,b.sn,b.hb,b.ixn,b.r0,b.r4,b.r6,u0,fit65.den,mn,band.cap,band.cc,p2,p3,jn,lm,gn,gm,failure,fee,layer]
+   ·right;left;linarith only[b.p8,b.p9,b.p10,b.p15,b.p17,b.tn,b.un,b.sn,b.ha,b.r0,fit65.range,band.cap,band.cc,fee,mn,p2,p3,jn,lm,gn,gm,failure,layer,gate.cross15,gate.short41b,b.n0,b.n1,b.n3,b.p11,b.p16,b.r4,b.r6,band.xx,jo,ln,jt]
    ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.p16,b.op1,b.sn,b.hb,b.ixn,b.r0,b.r4,b.r6,u0,fit65.variation,mn,band.cap,band.cc,band.xx,p2,new1,jn,lm,gn,gm,failure,fee,layer]
-   ·left;linarith only[band.cc,band.xx,b.n0,b.n1,b.p9,b.p15,b.p16,b.p17,b.op1,b.sn,b.hb,b.hm,b.r0,b.r6,fit65.variation,u0,fee,mn,p2,new1,jn,lm,gn,gm,failure,layer,add69]
+   ·rcases band.earlyLine32 rfl with mass70|mass70|mass70
+    ·left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p15,b.p17,b.sn,b.ha,b.r4,band.cc,u0,fee,mn,p2,p3,new0,jn,ln,gn,gm,failure,layer,gate.crossFour68,mass70,b.n3,b.p8,b.p11,b.p16,b.r0,b.r6,band.xx,jo,lm,jt]
+    ·right;right;left;linarith only[b.n1,b.n3,b.p9,b.p10,b.p15,b.p17,b.tn,b.sn,b.ha,b.r4,band.cc,band.xx,u0,fee,mn,new1,jn,lm,gn,gm,failure,layer,gate.short41b,mass70,b.n0,b.p8,b.p11,b.p16,b.r0,b.r6,jo,ln,jt]
+    ·left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p15,b.p17,b.sn,b.ha,b.r4,fit65.variation,band.cc,band.xx,u0,fee,mn,add69,p2,new0,jn,lm,gn,gm,failure,gate.cross15,mass70,b.n3,b.p8,b.p11,b.p16,b.r0,b.r6,jo,ln,jt]
   ·linarith only[b.n3,b.p9,b.p15,b.p16,b.op1,b.bn,b.un,b.sn,b.ha,b.hb,b.r0,b.r4,b.r6,u0,fit65.range,mn,band.cap,band.cc,band.xx,p2,new1,jt,ln,lm,gn,failure,fee]

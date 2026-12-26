@@ -12,8 +12,8 @@ theorem RatioPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (pay:RatioBill69 x z db (2*dt+du) dt) :
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  have base:=mv.core
- obtain ⟨ba,bbt,bc⟩:=pay
- unfold qDegree uDegree yDegree at ba bbt bc
+ obtain ⟨ba,bbt,bc,bd,be⟩:=pay
+ unfold qDegree uDegree yDegree at ba bbt bc bd be
  have div:=cut_disjunction base.row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
@@ -29,6 +29,7 @@ theorem RatioPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[n1,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,ba,bbt,bc]
  ·intro eqdb eqdt eqdu eqix;linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,ba,bbt,bc]
  ·intro j l g jn hn jn1 ln l1 gn gd hbad
-  exfalso
-  linarith only[n0,n3,p9,p14,p15,p17,gate.cross15,mv.dn,mv.un,mv.bn,mv.ht,mv.ha,mv.hb,mv.hm,hn,jn1,l1,gn,ba,mv.sn,hbad]
+  refine ⟨.inr (.inl ?_),?_⟩
+  ·linarith only[n1,n3,p9,p14,p15,p17,odd,gate.cross15,mv.un,mv.bn,mv.ht,mv.ha,mv.hb,mv.hm,jn,ln,l1,gn,gd,bd,mv.sn,hbad]
+  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,mv.bn,mv.ht,mv.ha,mv.hb,mv.hm,jn,ba,bbt,bc,bd,be,mv.sn,hbad]
 end ProximityPrize.SubmissionBinaryLower.T60

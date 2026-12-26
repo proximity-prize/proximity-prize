@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.CapsBilling65
+import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 set_option linter.all false
 
 section UnitCapsBilling65
@@ -9,17 +9,17 @@ set_option maxRecDepth 8000
 section
 theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1306*(2*x 4+x 5)≤313650000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤316350000+1145*x 6)
+  (short39:1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6)
   (extra65:StableGuard63 x z)
   (ri:wall1RowI x) (cor:wall1Correction x) (le:lossE x)
-  (ar:DirectCaps67 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
+  (ar:DirectCaps70 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
    (x 4+x 5) (x 5) (x 6) (x 8-z)):terminalPrices x z:=by
  by_contra paid
  unfold terminalPrices directObjective leadingObjective evenObjective47 at paid
  push Not at paid
  obtain ⟨di,le2,op⟩:=paid
- obtain ⟨guardA,guardB,c3,c13,c15,c18⟩:=extra65
+ obtain ⟨guardA,guardB,c3,c13,c15,c18,cu,four,extra⟩:=extra65
  have disj:=cut_disjunction row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
  unfold terminalSmall.Predicate0 at n0
@@ -45,18 +45,16 @@ theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
  ·cases ar <;>
    first
    | (rename_i b0 h credit
-      unfold ledgerA65 at credit
-      rcases credit with ⟨lim,paid⟩|⟨lim,paid⟩|⟨lim,upper,paid⟩ <;>
-       linarith only[lim,paid,b0,op,guardA,guardB,hz,hzt,n0,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,cc])
+      unfold ledgerAux70 at credit
+      linarith only[credit,guardA,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17])
    | linarith
  ·unfold terminalSmall.Predicate33 at c
   unfold terminalSmall.Predicate35 at p
   cases ar <;>
    first
    | (rename_i b0 h credit
-      unfold ledgerA65 at credit
-      rcases credit with ⟨lim,paid⟩|⟨lim,paid⟩|⟨lim,upper,paid⟩ <;>
-       linarith only[lim,paid,b0,op,guardA,guardB,hz,hzt,n0,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,c,p,bb])
+      unfold ledgerAux70 at credit
+      linarith only[credit,guardA,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17])
    | linarith
 end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

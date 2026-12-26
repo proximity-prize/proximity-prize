@@ -203,8 +203,8 @@ theorem collectPole69 {n j u v r K K' R t:ℝ} (np:0<n) (jj:0≤j) (vv:0≤v)
  (lead:r≤t) (pr:v≤j ∨ r=0)
  (vol:13*j+3*u+2*v≤14*(1/n)^2*K'+r)
  (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v+14/3*j-R-3*((14/3)/n)^2*K'≤2/3*r):
-  6*((359/40)/n)*(n*(4*j+u))+347083/20000*v-R-3*((359/40)/n)^2*K≤
-   557/20*u-350009/4800*j+t/(2/9):=by
+  6*((429/50)/n)*(n*(4*j+u))+1642277/100000*v-R-3*((429/50)/n)^2*K≤
+   687/25*u-6269/100*j+t/(50000/210569):=by
  have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
  have cp:11*((1/n)^2*K')+j≤12*((1/n)^2*K):=by field_simp;linarith only[comp]
  have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
@@ -227,10 +227,10 @@ theorem chargePole69 (pos:0<Fintype.card I)
   (ke:∀i l,(j:ℝ)≤kernel P Q (fun _=>3*(4*j+u)+2*v) i l)
   (jp:0<j):
   let n:ℝ:=Fintype.card I
-  6*((359/40)/n)*(n*(4*j+u))+347083/20000*v-
-   rootMultiplicity 0 (resultant (C (X^c)*h) B 4 14)-3*((359/40)/n)^2*
+  6*((429/50)/n)*(n*(4*j+u))+1642277/100000*v-
+   rootMultiplicity 0 (resultant (C (X^c)*h) B 4 14)-3*((429/50)/n)^2*
      (∑i,∑l,kernel P Q (fun _=>3*(4*j+u)+2*v) i l)
-    ≤557/20*u-350009/4800*j+((B.coeff 14).rootMultiplicity 0:ℝ)/(2/9):=by
+    ≤687/25*u-6269/100*j+((B.coeff 14).rootMultiplicity 0:ℝ)/(50000/210569):=by
   intro n
   let a:I→ℕ:=fun _=>4*j+u
   let M:I→ℕ:=fun _=>3*(4*j+u)+2*v
@@ -342,7 +342,7 @@ theorem pole69 (a:Frame w G H J e g h B P Q)
  let n:ℝ:=Fintype.card I
  6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q (some x) i:ℝ))+recovery60 e*varG w G g (some x)-
   varRes w H J e h B (some x)-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p (some x) i l)
-  ≤557/20*u-350009/4800*j+leadCost68 e (chart w J B (some x)):=by
+  ≤687/25*u-6269/100*j+leadCost68 e (chart w J B (some x)):=by
  subst e
  intro n
  letI:Nonempty I:=Fintype.card_pos_iff.mp pos

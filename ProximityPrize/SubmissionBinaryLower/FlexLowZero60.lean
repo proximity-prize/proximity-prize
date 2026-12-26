@@ -18,7 +18,7 @@ def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*zFlex60 e-(e:ℝ)-(if e=13 then (13/2:ℝ) else if e=14 then 15 else 123/10)≤(if e=13 then (123/5:ℝ) else if e=14 then 51/2 else 27):=by
+ 6*zFlex60 e-(e:ℝ)-(if e=13 then (13/2:ℝ) else if e=14 then 15 else 123/10)≤(if e=13 then (24:ℝ) else if e=14 then 45/2 else 27):=by
  interval_cases e<;>norm_num[zFlex60]
 private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (rn:0≤R)
  (nn:0≤F) (ar:A≤R) (aw:A≤w) (ut:U≤T) (uo:U≤ρ)
@@ -56,9 +56,11 @@ private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:
   interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vp aw ⊢<;>
     linarith only[r,ar,marked,bx,vp,nn,eq,gd,floor]
  have go:(1:ℝ)≤g:=by exact_mod_cast (by omega:1≤g)
+ rw[if_neg zero] at vol
+ have bx:=mul_le_mul_of_nonneg_left vol vn
  have r:=bd (3/4*(2*(g:ℝ)+3*d))
  have floor:=mul_le_mul_of_nonneg_right (show 5≤2*(g:ℝ)+3*d by linarith only[go,gd]) rn
- interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vp aw ⊢<;>
+ interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r bx vp aw ⊢<;>
    linarith only[r,ar,aw,bx,vp,nn,go,gd,gh,floor]
 theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (he:e≤15) (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
@@ -66,12 +68,12 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   {ρ F:ℝ} (nn:0≤F)
   (kind:(w=1∧ρ=1)∨(w=2∧ρ=5/6∧d=0∧fan54 P Q p 5) ∨
    (w=3∧ρ=1/2∧d=0∧shared53 P Q p) ∨
-   (w=4∧ρ=1/2∧(41/5≤F∨0<d)∧shared53 P Q p))
+   (w=4∧ρ=1/2∧(15/2≤F∨0<d)∧shared53 P Q p))
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i))
   (via:0<d→w=4→Trial f 5 P Q p 2):
-  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (123/5:ℝ) else if e=14 then 51/2 else 27)*d:=by
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -109,7 +111,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
  have transfer (r:S+(if e=13 then (13/2:ℝ) else if e=14 then 15 else 123/10)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
-    lowCorePrice62 e+F+(if e=13 then (123/5:ℝ) else if e=14 then 51/2 else 27)*d:=by
+    lowCorePrice62 e+F+(if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -288,7 +290,7 @@ theorem liftFee60 {w n:ℕ}
  rw[show Q i*(R*Q j-P j)=(R-T)*(Q i*Q j)+(T*Q i-P i)*Q j+(P i*Q j-Q i*P j) by ring]
  exact dvd_add (dvd_add (dvd_mul_of_dvd_left rt _) (dvd_mul_of_dvd_left t _)) (sh i j hi hj)
 def lowMarker60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):ℝ:=
- if d=0∧X^2∣A₂∧X^4∣h.eval (C x) then (if X^3∣A₂ then 23 else 41/5) else 0
+ if d=0∧X^2∣A₂∧X^4∣h.eval (C x) then (if X^3∣A₂ then 23 else 15/2) else 0
 theorem lowMarkerNN60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):
  0≤lowMarker60 d A₂ h x:=by unfold lowMarker60;split_ifs<;>norm_num
 theorem lowOne60 (r:Repair h B e P Q a p 1 0 0 0):

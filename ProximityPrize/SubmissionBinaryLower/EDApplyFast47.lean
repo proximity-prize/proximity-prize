@@ -156,6 +156,11 @@ theorem Trial.native_certificateED47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
     (d=.psi → (J.rootMultiplicity x:ℤ)=0 → 0<(e.rootMultiplicity x:ℤ) → min 0 (ord x f)≤ord x w)) ∧
   (d=.psi → ∀ x:F,(J.rootMultiplicity x:ℤ)=1 → ord x f=7 →
    rationalDerivative w≠0 → 0≤ord x (rationalDerivative w)) ∧
+  ∃ (v:E), (d=.aux →
+   2*H*spatialDegree v≤3*(8*Zarg+Yarg) ∧
+   ∀x:F,Trial.Local .aux (J.rootMultiplicity x:ℤ) (ord x f) (ord x (f+1)) (ord x v) ∧
+    ((2:ℤ)≤J.rootMultiplicity x → 0<ord x (f+1) → 2*ord x (f+1)-2≤ord x v) ∧
+    ((J.rootMultiplicity x:ℤ)=1 → ord x f=0 → 3≤ord x (f+1) → 4≤ord x v)) ∧
   ∃ (r:E),r≠0∧4*H*spatialDegree r≤3*(8*Zarg+Yarg) ∧
    (d=.skip → ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f ∧
     raw s (φ J/φ e)=0∧alt s (φ J/φ e)=0):=by
@@ -226,7 +231,7 @@ theorem Trial.native_certificateED47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
     exact ⟨⟨⟨one_zero (finite x),(localcap x).2.2 az⟩,
      (fun h => by cases h),(fun h => by cases h),fun h => by cases h⟩,fun h => by cases h⟩
    exact ⟨mode,jet,jetNZ,jetCap,jetLocal,.skip,1,one_ne_zero,skipInfo,skipLocal,(fun h => by cases h),
-    1,one_ne_zero,trivialCap,fun _=>⟨s,gs,z,az⟩⟩
+    1,(fun h => by cases h),1,one_ne_zero,trivialCap,fun _=>⟨s,gs,z,az⟩⟩
   ·have wn:auxV s u A≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 6 hn) az)
     (mul_ne_zero (pow_ne_zero 2 un) (pow_ne_zero 2 hg))
    have nn:g2 s u≠0:=by
@@ -240,7 +245,7 @@ theorem Trial.native_certificateED47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
     ring
    have tw:t2 s u A≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 3 hn) nn) hg
    refine ⟨mode,jet,jetNZ,jetCap,jetLocal,.aux,auxV s u A*t2 s u A,mul_ne_zero wn tw,
-    ?_,?_,(fun h => by cases h),1,one_ne_zero,trivialCap,fun h => by cases h⟩
+    ?_,?_,(fun h => by cases h),auxV s u A,?_,1,one_ne_zero,trivialCap,fun h => by cases h⟩
    ·have high : -6*P ≤ -spatialDegree (auxV s u A):=q2.resolve_left wn
     have hi : -3*P ≤ -spatialDegree (t2 s u A) :=
      (N.global_jet41 (infinity F) rational_square_parity ip s J e
@@ -265,10 +270,21 @@ theorem Trial.native_certificateED47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
      change 7≤(finite x).ord (auxV s u A*t2 s u A)
      rw[(finite x).mul wn tw]
      exact add_le_add stronger gain
+   ·intro _
+    have high : -6*P ≤ -spatialDegree (auxV s u A):=q2.resolve_left wn
+    refine ⟨by linarith only[mul_le_mul_of_nonneg_left high hh.le,cost],?_⟩
+    intro x
+    rw[← ep x J]
+    refine ⟨(localcap x).2.1 z wn,?_,?_⟩
+    ·intro hm _
+     exact ((multi42 x hm).2.resolve_left wn)
+    intro hm hb hv
+    obtain ⟨ao,us,_⟩:=good x hm
+    exact (improved_simple45 (finite x) s u un us hg hn ao fn f1 hs.symm hb).2 wn hv
  ·have wn:psiV s u A≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 10 hn) z)
    (mul_ne_zero (pow_ne_zero 4 un) (pow_ne_zero 2 hg))
   have den:=pow_ne_zero 6 (hx e he)
-  refine ⟨mode,jet,jetNZ,jetCap,jetLocal,.psi,psiV s u A/(φ e)^6,div_ne_zero wn den,?_,?_,?_,1,one_ne_zero,trivialCap,fun h => by cases h⟩
+  refine ⟨mode,jet,jetNZ,jetCap,jetLocal,.psi,psiV s u A/(φ e)^6,div_ne_zero wn den,?_,?_,?_,1,(fun h => by cases h),1,one_ne_zero,trivialCap,fun h => by cases h⟩
   ·have high : -10*P+min 0 ((infinity F).ord (u/g s u)-4*(infinity F).ord u)
      ≤ -spatialDegree (psiV s u A):=q1.resolve_left wn
    have uf:u/g s u=f:=by rw[←hs]; exact div_div_cancel₀ un

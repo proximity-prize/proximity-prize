@@ -10,7 +10,7 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 7200
 theorem activeF32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<279683000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
+ (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<280144000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
  (w:Witness53 .f 32 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
@@ -29,9 +29,9 @@ theorem activeF32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   constructor
   ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
    ·rw[max_eq_left cut] at fee
-    linarith only[b.n0,b.n1,b.n3,b.p14,b.p15,b.p17,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.ixn,b.r4,fit65.volume,band.cap,band.cc,p2,fee]
+    linarith only[band.cap,band.cc,band.zn,fee,p2,b.n0,b.n1,b.n3,b.p9,b.p15,b.p16,b.cor,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.r0,b.r4,b.r6,gate.crossFour68]
    ·rw[max_eq_right cut] at fee
-    linarith only[b.n0,b.n1,b.n3,b.p8,b.p11,b.p14,b.p15,b.op1,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.r4,mn,band.cap,band.cc,p2,fee,cut]
+    linarith only[band.cap,band.cc,band.zn,fee,mn,p2,cut,b.n0,b.n1,b.n3,b.p9,b.p15,b.dn,b.un,b.sn,b.ht,b.ha,b.hb,b.hm,gate.crossFour68]
   ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
    ·rw[max_eq_left cut] at fee
     linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.cor,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,p2,fee]
@@ -53,23 +53,27 @@ theorem activeF32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   refine ⟨?_,?_⟩
   ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
    ·rw[max_eq_left cut] at fee
-    rcases band.layer32 rfl with layer|layer|layer
+    rcases band.price32 rfl with layer|layer|⟨layer,extra⟩
     ·left
      rcases band.band66 rfl with edge69|edge69|⟨_,edge69⟩
      ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p15,b.p17,b.op1,b.sn,b.ht,b.ha,b.hb,u0,mn,band.cap,band.cc,p2,new1,jn,lm,gn,gm,failure,fee,layer,b.p10,b.p16,b.dn,b.hm,b.ixn,b.r0,edge69]
      ·linarith only[layer,edge69]
      ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p15,b.p17,b.op1,b.sn,b.ht,b.ha,b.hb,u0,mn,band.cap,band.cc,p2,new1,jn,lm,gn,gm,failure,fee,layer,b.p10,b.p16,b.dn,b.hm,b.ixn,b.r0,edge69]
     ·left;linarith only[b.n0,b.n1,b.p15,b.p17,b.sn,b.ha,b.hb,b.ixn,b.r4,u0,fit65.variation,mn,band.cap,band.cc,band.xx,p2,new0,jn,ln,gn,gm,failure,fee,layer]
-    ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.p16,b.p17,b.op1,b.sn,b.ht,b.hb,b.r0,b.r4,b.r6,u0,mn,band.cc,band.xx,p2,new0,new1,jn,ln,gn,gm,failure,fee,layer]
+    ·rcases extra with c0|c0
+     ·left;linarith only[b.n0,b.n1,b.p10,b.p15,b.p17,b.sn,b.ha,b.hm,b.ixn,fit65.variation,band.cc,u0,fee,mn,p2,new1,jn,lm,gn,gm,failure,layer,c0,cut,b.n3,band.xx,band.cap]
+     ·left;linarith only[b.n0,b.n1,b.p10,b.p15,b.p17,b.sn,b.ha,b.hm,b.ixn,fit65.variation,band.cc,band.xx,u0,fee,mn,p2,new0,new1,jn,ln,gn,gm,failure,c0,layer,cut,lm,b.n3,band.cap]
    ·rw[max_eq_right cut] at fee
-    rcases band.layer32 rfl with layer|layer|layer
+    rcases band.price32 rfl with layer|layer|⟨layer,extra⟩
     ·left
      rcases band.band66 rfl with edge69|edge69|⟨_,edge69⟩
      ·linarith only[b.n0,b.n1,b.p8,b.p10,b.p11,b.p15,b.op1,b.sn,b.ht,b.ha,b.r4,u0,mn,band.cap,band.cc,p2,new1,jn,lm,gn,gm,failure,fee,cut,layer,b.p9,b.p16,b.p17,b.dn,b.hm,b.hb,b.ixn,b.r0,edge69]
      ·linarith only[layer,edge69]
      ·linarith only[b.n0,b.n1,b.p8,b.p10,b.p11,b.p15,b.op1,b.sn,b.ht,b.ha,b.r4,u0,mn,band.cap,band.cc,p2,new1,jn,lm,gn,gm,failure,fee,cut,layer,b.p9,b.p16,b.p17,b.dn,b.hm,b.hb,b.ixn,b.r0,edge69]
     ·left;linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p15,b.sn,b.hb,b.r4,u0,fit65.variation,mn,band.cap,band.cc,band.xx,p2,new0,jn,ln,gn,gm,failure,fee,cut,layer]
-    ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.op1,b.sn,b.ht,b.hb,b.ixn,b.r4,u0,mn,band.cc,band.xx,p2,new0,new1,jn,ln,gn,gm,failure,fee,cut,layer]
+    ·rcases extra with c0|c0
+     ·left;linarith only[b.n0,b.n1,b.p8,b.p11,b.p15,b.sn,b.ha,b.hb,b.ixn,fit65.variation,band.cc,u0,fee,mn,p2,new1,jn,lm,gn,gm,failure,cut,layer,c0,b.n3,band.xx,band.cap]
+     ·left;linarith only[b.n0,b.n1,b.p8,b.p11,b.p15,b.sn,b.ha,b.hb,b.ixn,fit65.variation,band.cc,band.xx,u0,fee,mn,p2,new0,new1,jn,ln,gn,gm,failure,cut,c0,layer,lm,b.n3,band.cap]
   ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
    ·rw[max_eq_left cut] at fee
     linarith only[b.p14,b.p15,b.p16,b.bn,b.dn,b.tn,b.un,b.sn,b.ha,b.hb,b.r0,b.r4,b.r6,fit65.low,fit65.range,band.cap,band.cc,band.xx,p2,new0,jn,ln,lm,gn,failure,fee]

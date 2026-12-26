@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.FlatLeading6430
+import ProximityPrize.SubmissionBinaryLower.FlatNative70
 
 set_option linter.all false
 
@@ -29,115 +29,6 @@ private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  have h:=locator_degree
  rw[z,natDegree_zero] at h
  omega)
-private theorem flat_one60 {D:KerD45Data} (S:KerD45Syzygy D)
-  (p0:S.P0≠0) (p q r:K[X]) (qn:q≠0)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (x:L)
-  (low1:squarePolarAllowance D x=1)
-  (one:orderOneCredit D x=1)
-  (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀i,D.k i≤3)
-  (al:2*max 0 (-ord x (ext (nativePolarQuotient S p q)))≤ord x (ext (planeMap (D.gj 2)))+2) :
-  1≤2*ord x (ext (nativeDeterminantValue p q r))+2*ord x (ext (nativeShiftedQuotient S q r))+
-   8+ord x (ext (planeMap (D.gj 2))):=by
- let v:=ext (planeValue S)
- let P:=ext (planeMap p)
- let Q:=ext (planeMap q)
- let B:=ext (planeMap r)
- let M:=ext (planeMap Ndom)
- let k:=ext (nativeDeterminantValue p q r)
- let J:=ext (nativePolarQuotient S p q)
- let U:=ext (nativeShiftedQuotient S q r)
- have qN:Q≠0:=(_root_.map_ne_zero ext).mpr (nz _ qn)
- have mN:M≠0:=(_root_.map_ne_zero ext).mpr Mn
- have kN:k≠0:=(_root_.map_ne_zero ext).mpr (native_determinant_nonzero S p q r p2 q2 r2)
- have uN:U≠0:=(_root_.map_ne_zero ext).mpr (native_shifted_quotient_nonzero S p0 q r q2 r2)
- have hxLow:x∈squarePolarLowNodes D:=by
-  by_contra h
-  unfold squarePolarAllowance at low1
-  rw[if_neg h] at low1
-  omega
- obtain ⟨i,_,ix'⟩:=Finset.mem_map.mp hxLow
- have me:ord x M=1:=square_polar_order_locator x ⟨i,ix'.symm⟩
- have line:M*J=Q*v+P:=by
-  have h:planeMap Ndom*nativePolarQuotient S p q=planeMap q*planeValue S+planeMap p:=by
-   unfold nativePolarQuotient
-   rw[mul_comm (planeMap Ndom),div_mul_cancel₀ _ Mn]
-  simpa only [M,J,Q,P,v,map_mul,map_add] using congrArg ext h
- have det:M^2*k=P^2+Q*B:=by
-  have h:(planeMap Ndom)^2*nativeDeterminantValue p q r=(planeMap p)^2+planeMap q*planeMap r:=by
-   unfold nativeDeterminantValue
-   rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
-  simpa only [M,k,P,Q,B,map_mul,map_pow,map_add] using congrArg ext h
- have quot:M^2*U=B+Q*v^2:=by
-  have h:(planeMap Ndom)^2*nativeShiftedQuotient S q r=planeMap r+planeMap q*(planeValue S)^2:=by
-   unfold nativeShiftedQuotient
-   rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
-  simpa only [M,U,B,Q,v,map_mul,map_pow,map_add] using congrArg ext h
- have P0:0≤ ord x P:=by dsimp only[P]; rw[extended_polynomial_order]; positivity
- have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[extended_polynomial_order]; positivity
- have B0:0≤ ord x B:=by dsimp only[B]; rw[extended_polynomial_order]; positivity
- have Pv:0≤ ord x (P^2*v):=polynomial_product_regular S 2 0 p p2 x
- have Qv:0≤ ord x (Q^2*v):=polynomial_product_regular S 2 1 q q2 x
- have Bv:0≤ ord x (B^2*v):=polynomial_product_regular S 1 0 r r2 x
- have kBound:max 0 (-ord x v)-2≤ ord x k:=by
-  have h:=general_determinant_order_off_high (p:=P) (q:=Q) (r:=B) (M:=M) (v:=v) (k:=k)
-   x qN mN kN det P0 Q0 B0 Pv Qv Bv
-  rw[me] at h
-  omega
- let m:=max 0 (-ord x v)
- let a:=ord x (ext (planeMap (D.gj 2)))
- have an:0≤a:=by unfold a;rw[extended_polynomial_order];positivity
- change 2*max 0 (-ord x J)≤a+2 at al
- change 1≤2*ord x k+2*ord x U+8+a
- have ma:0≤m:=le_max_left _ _
- have mq:m≤2*ord x Q:=by
-  by_cases z:v=0
-  ·unfold m
-   rw[z,general_ord_zero]
-   omega
-  rw[ord_mul x (pow_ne_zero _ qN) z,ord_pow x qN] at Qv
-  unfold m
-  omega
- have uq:Q*v^2=0∨max (-2*m) (min 0 (1+ord x J)-m)≤ord x (Q*v^2):=by
-  by_cases z:v=0
-  ·left;rw[z,zero_pow (by decide:2≠0),mul_zero]
-  have t:Q*v=M*J+P:=by rw[line,add_assoc,CharTwo.add_self_eq_zero,add_zero]
-  have qv:=mul_ne_zero qN z
-  have lj:M*J=0∨1+ord x J≤ord x (M*J):=by
-   by_cases b:J=0
-   ·left;rw[b,mul_zero]
-   right;rw[ord_mul x mN b,me]
-  have b:=general_ord_add_lower x (show M*J+P≠0 by rw[←t];exact qv) lj (.inr P0)
-  rw[←t,ord_mul x qN z] at b
-  right
-  rw[ord_mul x qN (pow_ne_zero _ z),ord_pow x z]
-  clear * - b Q0
-  unfold m
-  omega
- have u:=general_ord_add_lower x (show B+Q*v^2≠0 by rw[←quot];exact mul_ne_zero (pow_ne_zero _ mN) uN)
-  (.inr B0) uq
- rw[←quot,ord_mul x (pow_ne_zero _ mN) uN,ord_pow x mN,me] at u
- change m-2≤ ord x k at kBound
- by_cases c:a=0∨0<m
- ·have pos:0<m→ext (planeValue S+planeMap (C 0))≠0 ∧
-    ord x (ext (planeValue S+planeMap (C 0)))=1-squarePolarAllowance D x-m:=by
-   intro hm
-   rw[map_zero,map_zero,add_zero,low1]
-   change v≠0∧ord x v=_
-   unfold m at hm ⊢
-   constructor
-   ·intro z;rw[z,general_ord_zero] at hm;omega
-   omega
-  have d:=one_determinant48 S p q r qn p2 q2 r2 R T norm x 0 1 m me ma mq pos one c
-  have vn:0≤alphaThreeCredit D x:=by unfold alphaThreeCredit;split<;>omega
-  change m+1≤ord x k-4*alphaThreeCredit D x+2*squarePolarAllowance D x at d
-  clear * - al an ma low1 u d vn
-  omega
- clear * - ma c u an kBound
- omega
 private theorem flat_degree69 {F:Type*} [Field F] [CharP F 2] (p:F[X]) (pn:p≠0):
   ((B6407ScaledShearPullback.denominator p).natDegree:ℤ)≤(p.natDegree:ℤ):=by
  have dv:B6407ScaledShearPullback.denominator p ∣ p:=by
@@ -148,8 +39,9 @@ private theorem flat_degree69 {F:Type*} [Field F] [CharP F 2] (p:F[X]) (pn:p≠0
  exact Int.ofNat_le.mpr (Polynomial.natDegree_le_of_dvd dv pn)
 private theorem flat_finish69 (D:KerD45Data)
   (aCap:((D.gj 2).natDegree:ℤ)≤(D.W_F:ℤ)-5242874)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<326920001+1053*(D.n3:ℤ))
-  (pr:289254*1000000≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<327890001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1304*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314182000+1197*(D.n3:ℤ))
+  (pr:289815*1000000≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
     -1153087*(D.n3:ℤ)-81240*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)):
   CrossObjective6430 D:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
@@ -160,14 +52,19 @@ private theorem flat_finish69 (D:KerD45Data)
  unfold CrossObjective6430
  iterate 16 right
  refine ⟨?_,pr⟩
- change 1000*t+1360*l<326920001+1053*(D.n3:ℤ) at gateI
+ change 1000*t+1360*l<327890001+1053*(D.n3:ℤ) at gateI
  have lval:l=(D.n0:ℤ)+D.n1:=by simp[l]
  have n0:0≤(D.n0:ℤ):=by positivity
  have n1:0≤(D.n1:ℤ):=by positivity
  have n3:0≤(D.n3:ℤ):=by positivity
- change 0≤1077265394-t-3288*z-2770*(D.n0:ℤ)-2770*(D.n1:ℤ)+8244*(D.n3:ℤ)
- linarith only[gateI,za,aCap,lval,n0,n1,n3]
-private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
+ change 0≤1067504434-t-3288*z-2770*(D.n0:ℤ)-2770*(D.n1:ℤ)+8244*(D.n3:ℤ)
+ linarith only[short39,za,aCap,n0,n1,n3]
+open Flat70 in
+private theorem flat_project (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
+  (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
+  (bc:b≤2*t-2) (ep:0≤ex)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<283132*1000000)
+  (bd:Bound a φ k u ρ T l n1 b)
   (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
   (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
   (phiCap:2*φ+ε+3≤2*t) (Rlo:524288+4*v≤ρ+k+3*l)
@@ -175,8 +72,26 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  289254*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z:=by
- rcases le_max_iff.mp pole with h|h<;>rcases cmp with h'|h'<;>linarith
+  289815*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z:=by
+ rcases le_max_iff.mp pole with h|h
+ ·rcases cmp with h1|h1<;>linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more]
+ rcases cmp with h1|h1
+ ·linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more]
+ unfold Bound at bd
+ dsimp only at bd
+ rcases bd with w|w|⟨eq,w|w⟩
+ ·linarith only[p,n0p,n1p,zp,aCap,kcap,phiCap,Rlo,h,h1,comb,w,same,loss]
+ ·rcases max_choice (2*φ+4*(k+u)) (2*a+6*(k+T)) with f|f
+  ·rw[f] at w
+   linarith only[p,n0p,n1p,vp,aCap,kcap,phiCap,Rlo,h,h1,comb,w,loss]
+  rw[f] at w
+  linarith only[p,n0p,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss]
+ ·linarith only[p,n0p,vp,aCap,kcap,phiCap,Rlo,h,h1,comb,eq,w,same,loss]
+ ·rcases le_max_iff.mp w with b1|b1
+  ·rcases le_max_iff.mp b1 with b2|b2
+   ·linarith only[p,n0p,vp,aCap,kcap,phiCap,Rlo,h,h1,comb,eq,b2,bc,same,loss]
+   linarith only[p,n0p,vp,za,kcap,phiCap,Rlo,h,h1,comb,eq,b2,same,loss]
+  linarith only[p,n0p,vp,za,kcap,phiCap,Rlo,h,h1,comb,eq,b1,same,loss]
 theorem flat_objective6430 {D:KerD45Data}
   (s:KerD45Syzygy D) (p0:s.P0≠0)
   (p q r:K[X]) (qn:q≠0)
@@ -186,8 +101,9 @@ theorem flat_objective6430 {D:KerD45Data}
   (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<326920001+1053*(D.n3:ℤ))
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<327890001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1304*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314182000+1197*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -228,7 +144,7 @@ theorem flat_objective6430 {D:KerD45Data}
   change (D.gj 2).natDegree≤ D.W_F+1-5242875 at e
   unfold a t
   omega
- have ⟨Rn,Rlo⟩:=native_R_degree_lower_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm cap gateI
+ have ⟨Rn,same,Rlo⟩:=Flat70.flat_infinity70 s p0 bn p q r qn p2 q2 r2 R T Tn norm cap gateI
  have Rlo':524288+4*(D.n3:ℤ)≤ρ+k+3*l:=Rlo
  have loss:(1048576+φ)-e= -spatialDegree (nativeShiftedQuotient s q r):=by
   unfold e E₀
@@ -332,7 +248,7 @@ theorem flat_objective6430 {D:KerD45Data}
     omega
    rfl
   have al:=flat_leading6430 s bn p q r qn p2 q2 r2 On qd prod R T norm cap x
-  have v:=flat_one60 s p0 p q r qn p2 q2 r2 x i is1 R T norm cap (by clear * - al i;dsimp only at al;omega)
+  have v:=(Flat70.flat_one70 s p0 p q r qn p2 q2 r2 x i is1 R T norm cap (by clear * - al i;dsimp only at al;omega)).1
   rw[zero,is1,i]
   exact (by simpa only [mul_zero,zero_add,mul_one,Kd,u,a₀] using v)
  have sum1:=Finset.sum_le_sum row1
@@ -349,10 +265,21 @@ theorem flat_objective6430 {D:KerD45Data}
   change (∑ x∈set,squarePolarAllowance D x)≤l at slots
   change (1048576+φ)-e= -spatialDegree u at loss
   linarith only[sum1,slots,loss]
- have pr:=flat_project t a k e φ ε z D.n3 l D.n0 D.n1 ρ (by simp[l])
+ by_contra no
+ have y:1000000*t+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-1124016*(D.n3:ℤ)-98910*z+
+    129*(B6407H16Total.nativeExceptional D:ℤ)<283132*1000000:=by
+  apply lt_of_not_ge;intro bad;apply no
+  unfold CrossObjective6430
+  iterate 6 right
+  exact .inl bad
+ have bound:=Flat70.native_bound70 s p0 p q r qn p2 q2 r2 On qd prod R T Tn norm cap Rn
+ have lval:l=(D.n0:ℤ)+D.n1:=by simp[l]
+ rw[←lval] at bound
+ have pr:=flat_project t a k e φ ε z D.n3 l D.n0 D.n1 ρ _ _ _ _ same loss
+  (native_beta_coefficient_degree bn) (by exact Int.ofNat_nonneg _) y bound lval
   (by positivity) (by positivity) (by positivity) (by unfold z;positivity)
   (flat_degree69 _ D.g2_ne_zero) aCap (le_max_left _ _) kcap phiCap Rlo' polar cmp combo combo1
- exact flat_finish69 D aCap gateI pr
+ exact no (flat_finish69 D aCap gateI short39 pr)
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly

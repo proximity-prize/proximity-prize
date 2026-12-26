@@ -99,52 +99,53 @@ private theorem polar6430 (p:Rows) (low:θ-m<(m+1)/2):
  exact ⟨hr,by linarith only[hr,p.wronskian,p.second_factor,p.second_wronskian,p.leading_odd]⟩
 theorem nonzero_cross_add6430 (p:Rows) (par:l%2=j):
   l+2*Z+j≤3*k+10*i+a-a%2:=by
- have si:=p.site
+ have si:0≤i:=by have x:=p.site;clear * - x;omega
  have hm:=p.plane
  have hu:=p.plane_upper
- have kd:=p.determinant
- have hl:=p.companion
  have ha:=p.leading
  have hh:=p.middle
- have hj:=p.second_source
- have ho:=p.second_factor
- have hθ:=p.wronskian
+ have hj:0≤j∧j≤1:=by have x:=p.second_source;clear * - x;omega
+ have th:θ=2*(d+g)+j:=by linarith only[p.wronskian,p.second_factor]
  let r:=(m+1)/2
- have cap:l-2*i+j≤max 0 (2*m-θ+j):=by omega
- have c4:l-2*i+j≤4*r:=by dsimp[r];omega
+ have kr:2*r≤k+2*i:=sub_le_iff_le_add.mp p.determinant
+ have δ:0≤2*r-m∧2*r-m≤1:=by dsimp[r];omega
+ have cap:l-2*i+j≤max 0 (2*m-θ+j):=by
+  have hl:=p.companion
+  clear * - hj hl par;omega
+ have c4:l-2*i+j≤4*r:=by clear * - cap hj hm hu δ par;omega
+ have last (h:4*(Z-i)≤2*m+a+1):l+2*Z+j≤3*k+10*i+a-a%2:=by
+  have strict:2*(Z-i)≤2*r+a-a%2:=by
+   clear * - h δ ha;omega
+  clear * - kr c4 strict;omega
  by_cases z:0<Z
  ·rcases split6430 p z with hA | ⟨wm,br⟩ | hC
-  ·have strict:2*(Z-i)≤2*r+a-a%2:=by
-    dsimp[r];by_cases tiny:a≤1<;>omega
-   dsimp[r] at c4 strict;omega
+  ·apply last;clear * - hA si hj hm;omega
   ·by_cases hi:m+j≤θ
    ·omega
    have ml:0 < m:=by omega
    have pos:1≤θ:=by omega
    obtain ⟨eq,g4⟩:=polar6430 p (by omega)
    rcases br with hR|hG
-   ·omega
+   ·clear * - cap kr ha wm δ hj eq hR pos si th hi;omega
    ·let pa:=(max 0 (θ-r-a)+1)/2
     have g4':j+m+i-a-2*pa≤4*G:=g4
-    have δ:0≤2*r-m∧2*r-m≤1:=by dsimp[r];omega
-    have rx:r≤θ:=by omega
+    have rx:r≤θ:=by clear * - hu δ;omega
     have aux:j+2*(a%2)+2*pa≤2*(θ-r)+a+i+7*(2*r-m) ∨
       (θ=r∧i=0∧2*r=m∧a=1∧j=1∧pa=0):=by
+     clear * - hj si ha δ rx th eq
      dsimp[pa]
      by_cases hx:θ-r>a
      ·have hp:2*((max 0 (θ-r-a)+1)/2)≤θ-r-a+1:=by omega
       omega
      ·have hp:(max 0 (θ-r-a)+1)/2=0:=by omega
       by_cases tiny:a≤1<;>omega
-    have kr:2*r≤k+2*i:=sub_le_iff_le_add.mp kd
+    clear * - aux r kr δ wm hG g4' hj cap ha ml pos th
     rcases aux with aux | ⟨x0,i0,m0,a1,j1,p0⟩
     ·omega
     ·have gr:r+1≤2*G:=by omega
      omega
-  ·have strict:2*(Z-i)≤2*r+a-a%2:=by
-    dsimp[r];by_cases tiny:a≤1<;>omega
-   dsimp[r] at c4 strict;omega
- ·omega
+  ·apply last;clear * - hC si hj hh;omega
+ ·apply last;clear * - z si hm ha;omega
 theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
   (g0:0≤ g) (gg:g=G) (yy:y=j)
   (at_node:e=1→y=(if 0< g then 1 else 0)∧j=(if 0< G then 1 else 0))
@@ -179,7 +180,11 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
  have fac:a+h=4*d+3*y:=by omega
  suffices good:s≤D by
   dsimp[D,u,w,s] at good
+  clear * - good rel ho yy
   omega
+ generalize se:s=S at su sb ⊢
+ clear se s
+ rename' S => s
  have lo: -1≤d:=by clear * - fac hy ha hh si;omega
  have ot:o=2*d+y:=by clear * - ho yy;omega
  have hθ2:θ=2*d+y+2*g:=by clear * - hθ ot;omega
@@ -188,11 +193,17 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
  clear rel boost ht ho hθ ot no kd
  by_cases z:0<Z
  ·by_cases neg:d=-1
-  ·have si1:i=1∧a=0∧h = -1∧y=1:=by omega
+  ·have si1:i=1∧a=0∧h = -1∧y=1:=by clear * - neg fac hy ha hh si;omega
    have k1:=plus si1.2.1
    have pl:=p.polar_lower
-   dsimp[D,w,u] at *
-   rcases split6430 p z with ac|⟨wm,hr|hg⟩|ac<;>omega
+   have few:4*w≤3*m:=by
+    have cut:=split6430 p z
+    clear * - si1 hu hm pl neg hθ2 cut yy gg
+    dsimp[w]
+    rcases cut with ac|⟨_,hr|hg⟩|ac<;>omega
+   clear * - k1 si1 su neg few
+   dsimp[D]
+   omega
   have dp:0≤d:=by omega
   by_cases wp:1≤w
   ·have first (aa:4*w≤a-i+1-y):s≤D:=by
@@ -211,7 +222,10 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
     have save:=sb b0
     have odd:a%2=1:=oddcase b0
     by_cases small:a+3*h<9
-    ·have opt:(a=7∧h=0∧y=1∧w=1)∨(a=3∧h=1∧y=0∧w=1):=by rcases p.source with y0|y0 <;> omega
+    ·have opt:(a=7∧h=0∧y=1∧w=1)∨(a=3∧h=1∧y=0∧w=1):=by
+      have yy0:=p.source
+      clear * - small fac yy0 odd i0 aa hh wp
+      rcases yy0 with y0|y0 <;> omega
      rcases opt with opt|opt
      ·dsimp[D];omega
      ·have bound:=tiny i0 eq.2 opt.1 opt.2.1 (by dsimp[w] at opt;omega)
@@ -234,7 +248,7 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
       by_cases ii:i=1
       ·omega
       ·have save:=sb (by omega);omega
-    ·have wg:w≤m-g:=by dsimp[w];omega
+    ·have wg:w≤m-g:=by clear * - hg gg;dsimp[w];omega
      by_cases large:3*m≤2*θ
      ·have d0:18*(u-m)+4*a+4*d-y+8*g≤D:=by dsimp[D];omega
       by_cases a0:a=0
@@ -244,8 +258,10 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
        by_cases gp:0< g<;>omega
       ·have save:=sb (by omega);omega
      obtain ⟨eq,g4⟩:=polar6430 p (by omega)
+     clear eq
      by_cases pa:θ-(m+1)/2≤a
      ·have d0:18*(u-m)+a+3*h+6*i≤D:=by dsimp[D];omega
+      clear g4
       by_cases a0:a=0
       ·have:=plus a0;omega
       by_cases ii:i=1
@@ -253,6 +269,7 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
       ·have save:=sb (by omega);rcases p.source with y0|y0 <;> omega
      ·have g6:m+(m+1)/2+i-2*d-1≤6*g:=by omega
       have d0:18*(u-m)+4*a+4*d+3*y+4*i-4≤D:=by dsimp[D];omega
+      clear g4
       by_cases a0:a=0
       ·have:=plus a0;omega
       by_cases ii:i=1

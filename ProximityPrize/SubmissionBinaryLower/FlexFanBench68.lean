@@ -48,7 +48,7 @@ theorem thinOne67 [Infinite L] [Fintype I] [Nonempty I]
 
 theorem thin60 [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (2*g) 0 0)
  (lo:13≤e) (he:e≤15) (le:g≤1) (fan:fan54 P Q p 5):
- scope60 h B e P Q a p g≤(if e=13 then 82/5 else if e=14 then 17 else 18):=by
+ scope60 h B e P Q a p g≤(if e=13 then 16 else if e=14 then 17 else 18):=by
  by_cases critical:e=14∧g=1
  ·obtain ⟨rfl,rfl⟩:=critical
   exact thinOne67 r rfl fan
@@ -92,7 +92,7 @@ theorem four60 [Infinite L] [Fintype I] [Nonempty I]
    (by linarith only[hi]) (.inr (.inr hi))
  have z0:d=0:=by omega
  subst d
- rw[show debt60 e 0 peak deep=(if e=13 then 82/5 else if e=14 then 17 else 18) by simp[debt60]]
+ rw[show debt60 e 0 peak deep=(if e=13 then 16 else if e=14 then 17 else 18) by simp[debt60]]
  exact thin60 (v.repair pr tr (fun _=>rfl) (by omega)) v.room he (by omega) (fan rfl)
 theorem settle60 [Infinite L] [Fintype I] [Nonempty I]
   (he:e≤15)
@@ -101,7 +101,7 @@ theorem settle60 [Infinite L] [Fintype I] [Nonempty I]
   (paint:0< d→ Nonempty (Paint P Q p H x d))
   {f:L[X][X]} (fd:f.natDegree≤5) (fp:0<d→f.map (evalRingHom 0)≠0)
   (fpay:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i))
-  (peak:Prop) (test:d=1→¬peak→Trial f 5 P Q p 4∨Trial H 4 P Q p 3)
+  (peak:Prop) (test:d=1→¬peak→Trial f 5 P Q p 4∨Trial H 4 P Q p 3) (third:d=3→Trial f 5 P Q p 4)
   (alt:0< d→ g=0→ quotaV h B e P Q a)
   (top:1< g∨0< d→ PatchFee h B e P Q a x (2*g) 1 0)
   {A₄ A₂ A₀:L[X]} (src:h=C A₄*X^4+C A₂*X^2+C A₀)
@@ -122,7 +122,7 @@ theorem settle60 [Infinite L] [Fintype I] [Nonempty I]
    have app:=paintFour60 (f:=f) (w:=4) (p:=p) (z:=zFlex60 e) (x:=x) v.toWall fac pr (alt lo rfl) (fun i=>((paint lo).some.pt i).2.1) lo v.room he deep
    have hs:=split51 src fac
    by_cases dd:deep
-   ·exact app (makeTrial red.hd v.hit (slope4 hs pr x)) (.inl rfl) (fun _ _=>dd) (paint lo).some rfl fd (fp lo) (fpay lo) peak test
+   ·exact app (makeTrial red.hd v.hit (slope4 hs pr x)) (.inl rfl) (fun _ _=>dd) (paint lo).some rfl fd (fp lo) (fpay lo) peak test third
    have no:X^1∣H.coeff 2→¬X^3∣H.eval (C x):=by
     intro y z
     apply dd
@@ -135,7 +135,7 @@ theorem settle60 [Infinite L] [Fintype I] [Nonempty I]
     rw[pow_add,fac,eval_mul,eval_C]
     exact mul_dvd_mul dvd_rfl z
    exact paintFour60 v.toWall fac pr (alt lo rfl) (fun i=>((paint lo).some.pt i).2.1) lo v.room he deep
-    (makeTrial red.hd v.hit (slopeTwo63 hs no)) (.inr rfl) (by omega) (paint lo).some rfl fd (fp lo) (fpay lo) peak test
+    (makeTrial red.hd v.hit (slopeTwo63 hs no)) (.inr rfl) (by omega) (paint lo).some rfl fd (fp lo) (fpay lo) peak test third
   rw[add_zero]
   obtain ⟨T,eq,no⟩:=slope3 (x:=x) src (fun l h=>m ⟨l,h⟩)
   rw[fac,eval_mul,eval_C] at no
@@ -185,6 +185,7 @@ theorem Bench.quote60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
   (y:I→ FractionRing L[X]) (ye:∀i,φ (Q i)*y i=φ (P i))
   (peak:Prop) (test:¬peak→¬B6407Prefix.OrdinaryOrder (f.comp (C (C x)+X)) 5 ∨
     ¬B6407Prefix.OrdinaryOrder (h.comp (C (C x)+X)) 5)
+  (third:d₀=3→¬B6407Prefix.OrdinaryOrder (f.comp (C (C x)+X)) 5)
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
   scope60 h B e P Q a p g≤
@@ -200,7 +201,16 @@ theorem Bench.quote60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
   obtain ⟨red,_,_⟩:=v.toWall.reduce fac
   apply exactTrial64 fd red.hd v.hit _ (test np)
   rwa [←d1]
- refine v.settle60 he fac pr paint fd fp ?_ peak sharp ?_ ?_ src ?_ ?_
+ have deg3:d₀=3→Trial f 5 P Q p 4:=by
+  intro td
+  obtain ⟨T,te,no⟩:=slopeExact64 (third td)
+  have nn:f.eval T≠0:=by intro z;exact no (z ▸ dvd_zero _)
+  have sm:(f.eval T).rootMultiplicity 0≤4:=by
+   by_contra! high
+   apply no
+   simpa using (le_rootMultiplicity_iff (a:=(0:L)) nn).mp (show 5≤(f.eval T).rootMultiplicity 0 by omega)
+  exact .inr ⟨T,by rwa [form_one _ _ _ fd],by rwa [form_one _ _ _ fd],fun i=>by rw[te,v.hit]⟩
+ refine v.settle60 he fac pr paint fd fp ?_ peak sharp deg3 ?_ ?_ src ?_ ?_
  ·intro hd i
   have qe:=((paint hd).some.pt i).2.1
   have yf:high 0 (y i):=divreg qe (by rw[ye i];exact high.basic _)

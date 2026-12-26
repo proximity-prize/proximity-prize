@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.CompanionCharge70
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge69
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge67
 import ProximityPrize.SubmissionBinaryLower.CompanionFourM68
@@ -527,7 +528,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -576,6 +577,10 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
      (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
      (cap63 c flag (NativeAlphaData.bound4 D s) (distance A)) ((NativeAlphaData.bound4 D s-2097152-4*spatialDegree T)/4) ∧
     0≤grade69 c flag flat pure fine even k l pole a d o z i b y (spatialDegree A.P) (spatialDegree R) D.n3 (spatialDegree T)
+     (spatialDegree v)
+     (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
+     (cap63 c flag (NativeAlphaData.bound4 D s) (distance A)) ((NativeAlphaData.bound4 D s-2097152-4*spatialDegree T)/4) (B6407H16Total.nativeExceptional D:ℤ) (2*(max B.num.natDegree B.den.natDegree:ℤ)) ∧
+    0≤grade70 c flag flat pure fine even k l pole a d o z i b y (spatialDegree A.P) (spatialDegree R) D.n3 (spatialDegree T)
      (spatialDegree v)
      (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
      (cap63 c flag (NativeAlphaData.bound4 D s) (distance A)) ((NativeAlphaData.bound4 D s-2097152-4*spatialDegree T)/4) (B6407H16Total.nativeExceptional D:ℤ) (2*(max B.num.natDegree B.den.natDegree:ℤ)):=by
@@ -823,27 +828,49 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
         (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge)
      rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de,dc67] at cost
      exact grade68_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega)
-    ·have row (x:L) (_:x∈set):
-       0≤grade69 c flag flat pure fine even (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
-        (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
-        (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge) (fee64 D x) (ord x cost2):=by
-      obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
-      rw[pn]
-      refine charge69 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_ (at2 x)
-      ·dsimp only[val]
-       rw[sub_add_cancel]
-       exact info x
-      ·intro no
-       have pn67:A.P≠0:=fun eq=>Bool.false_ne_true (no.symm.trans (j.same.mpr eq))
-       exact commonOrder67 A B x pn67
-      ·intro he hi hv ha
-       exact exceptional64 cap (me.trans he) hi hv ha
-     have cost:=Finset.sum_nonneg row; have form:=grade69_total c flag flat pure fine even set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
-        (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
-        (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
-        (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge) (fee64 D) (fun x=>ord x cost2)
-     rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de,dc67,dc2] at cost
-     exact grade69_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega) (feeSum64 D set) (by clear * - lim2;omega)
+    ·constructor
+     ·have row (x:L) (_:x∈set):
+        0≤grade69 c flag flat pure fine even (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+         (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
+         (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge) (fee64 D x) (ord x cost2):=by
+       obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+       rw[pn]
+       refine charge69 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_ (at2 x)
+       ·dsimp only[val]
+        rw[sub_add_cancel]
+        exact info x
+       ·intro no
+        have pn67:A.P≠0:=fun eq=>Bool.false_ne_true (no.symm.trans (j.same.mpr eq))
+        exact commonOrder67 A B x pn67
+       ·intro he hi hv ha
+        exact exceptional64 cap (me.trans he) hi hv ha
+      have cost:=Finset.sum_nonneg row; have form:=grade69_total c flag flat pure fine even set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
+         (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
+         (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
+         (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge) (fee64 D) (fun x=>ord x cost2)
+      rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de,dc67,dc2] at cost
+      exact grade69_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega) (feeSum64 D set) (by clear * - lim2;omega)
+     ·have row (x:L) (_:x∈set):
+        0≤grade70 c flag flat pure fine even (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+         (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
+         (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge) (fee64 D x) (ord x cost2):=by
+       obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+       rw[pn]
+       refine charge70 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_ (at2 x)
+       ·dsimp only[val]
+        rw[sub_add_cancel]
+        exact info x
+       ·intro no
+        have pn67:A.P≠0:=fun eq=>Bool.false_ne_true (no.symm.trans (j.same.mpr eq))
+        exact commonOrder67 A B x pn67
+       ·intro he hi hv ha
+        exact exceptional64 cap (me.trans he) hi hv ha
+      have cost:=Finset.sum_nonneg row; have form:=grade70_total c flag flat pure fine even set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
+         (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
+         (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
+         (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge) (fee64 D) (fun x=>ord x cost2)
+      rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de,dc67,dc2] at cost
+      exact grade70_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega) (feeSum64 D set) (by clear * - lim2;omega)
 
 
 end

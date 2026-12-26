@@ -682,12 +682,13 @@ set_option maxRecDepth 6000
 structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  zn:0≤z
  fine2048:2048≤P→2048*j≤524288+z
+ fine512:512≤P→512*j≤524288+z
  fine256:256≤P→256*j≤524288+z
  fine:128≤P→128*j≤524288+z
  band66:P=32→y≤5504 ∨ 7424<y ∨ (5568≤y∧640*j≤2097152+261*y)
- layer32:P=32→y≤7040 ∨ 32768≤y ∨ 20*j≤11*y
+ price32:P=32→y≤7040 ∨ 32768≤y ∨ (20*j≤11*y ∧ (y≤15744 ∨ 128*j≤23082+66*y))
  sharp64:P=64→y≤9344 ∨ 32768≤y ∨ 25*j≤13*y
- layer64:P=64→y≤2304 ∨ 32768≤y ∨ 20*j≤11*y
+ price64:P=64→y≤2304 ∨ 32768≤y ∨ (20*j≤11*y ∧ (y≤9344 ∨ 25*j≤13*y) ∧ 2432≤y ∧ 256*j≤9258+132*y)
  rev32:P=32→18624≤y→19200≤y ∨ 3*j≤16834+y
  mn:4*z+2*P≤y
  cap:j≤y
@@ -736,7 +737,47 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  medium68:P=32→y≤2432 ∨ 7040<y ∨ (2496≤y ∧ y≤7040 ∧ 4*j≤3*y)
  mass2048x69:P=2048→c≤0 ∨ 10240≤y
  envelope64:P=64→y≤3072 ∨ (y≤9344 ∧ 256*j≤9258+132*y) ∨ (9472≤y ∧ 255*j≤10997+129*y) ∨ 14336≤y
+ price128:P=128→y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤256) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550∧4*j+z≤2200) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y
+ middle128:P=128→y≤6144 ∨ 8192≤y ∨ (6400≤y ∧ 2*j+2000≤y)
  envelope128:P=128→(y=512→j≤128) ∧ (y≤768 ∨ 4096≤y ∨ 512*j≤28735+148*y ∨ (z=0 ∧ ((y=1536∧j≤532) ∨ (y=2048∧j≤834) ∨ (y=2560∧j≤560) ∨ (y=3072∧j≤1048) ∨ (y=3584∧j≤596)))) ∧ (y≤3840 ∨ 5*j≤2*y+400 ∨ 8448≤y)
+theorem Band53.strong128 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
+ (h:P=128):y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤256) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y:=by
+ rcases band.price128 h with a|a|a|a|a|a|⟨r,t,w,_⟩|a|a
+ ·exact .inl a
+ ·exact .inr (.inl a)
+ ·exact .inr (.inr (.inl a))
+ ·exact .inr (.inr (.inr (.inl a)))
+ ·exact .inr (.inr (.inr (.inr (.inl a))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inl a)))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨r,t,w⟩))))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl a)))))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr a)))))))
+theorem Band53.layer32 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
+ (hh:P=32):y≤7040 ∨ 32768≤y ∨ 20*j≤11*y:=by
+ rcases band.price32 hh with a|a|a
+ ·exact .inl a
+ ·exact .inr (.inl a)
+ ·exact .inr (.inr a.1)
+theorem Band53.layer64 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
+ (hh:P=64):y≤2304 ∨ 32768≤y ∨ 20*j≤11*y:=by
+ rcases band.price64 hh with a|a|a
+ ·exact .inl a
+ ·exact .inr (.inl a)
+ ·exact .inr (.inr a.1)
+theorem Band53.highLine32 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
+ (hh:P=32):y≤18624 ∨ 32768≤y ∨ 128*j≤23082+66*y:=by
+ rcases band.price32 hh with a|a|⟨_,a|a⟩
+ ·exact .inl (by linarith only[a])
+ ·exact .inr (.inl a)
+ ·exact .inl (by linarith only[a])
+ ·exact .inr (.inr a)
+theorem Band53.earlyLine32 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
+ (hh:P=32):y≤15744 ∨ 32768≤y ∨ 128*j≤23082+66*y:=by
+ rcases band.price32 hh with a|a|⟨_,a|a⟩
+ ·exact .inl (by linarith only[a])
+ ·exact .inr (.inl a)
+ ·exact .inl (by linarith only[a])
+ ·exact .inr (.inr a)
 def Levels53 (P:ℤ):Prop:=P=32∨P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048
 
 theorem Band53.over256 {P:ℤ} {z y j c x:ℚ}
@@ -820,10 +861,12 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
   Band53 (min H 2048) z y j c x:=by
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
- refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
-  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+ refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
+  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro hp
   exact_mod_cast caps.fine2048 (by omega)
+ ·intro hp
+  exact_mod_cast caps.fine512 (by omega)
  ·intro hp
   exact_mod_cast caps.fine256 (by omega)
  ·intro hp
@@ -836,8 +879,7 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
   have v:=caps.layer64 (by omega)
   exact_mod_cast (show y≤9344 ∨ 32768≤y ∨ 25*j≤13*y from by omega)
  ·intro hp
-  have v:=caps.layer64 (by omega)
-  exact_mod_cast (show y≤2304 ∨ 32768≤y ∨ 20*j≤11*y from by omega)
+  exact_mod_cast caps.layer64 (by omega)
  ·intro hp lo
   have eq:H=32:=by omega
   exact_mod_cast caps.rev32 eq (by exact_mod_cast lo)
@@ -939,6 +981,10 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
  ·intro hp
   exact_mod_cast caps.envelope64 (by omega)
  ·intro hp
+  exact_mod_cast caps.strong128 (by omega)
+ ·intro hp
+  exact_mod_cast caps.middle128 (by omega)
+ ·intro hp
   exact_mod_cast caps.envelope128 (by omega)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -951,7 +997,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree
