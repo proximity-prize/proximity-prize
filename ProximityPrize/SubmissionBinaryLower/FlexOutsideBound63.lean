@@ -1,9 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.FlexOutsideBound63Part12
-
+import ProximityPrize.SubmissionBinaryLower.AuxTangent64
 set_option linter.all false
 set_option Elab.async false
-
-section UnitFlexOutsideBound63
 section
 section
 set_option maxHeartbeats 2200000
@@ -22,15 +19,15 @@ section
 /-- The net order after removing both vertical factors is V-k.
 The opposite shifts in the resultant account for the factor on the right. -/
 theorem fee68 {n z bound credit:ℝ} (pos:0<n) (r:ℕ) (nc:0≤credit)
-  (ze:(z=zFlex60 e ∧ bound=(if e=13 then 267/10 else 28)) ∨
-      (z=zFlex60 e ∧ bound=(if e=13 then 267/10 else 27) ∧ (e=14 → (r:ℝ)≤10*credit)) ∨
+  (ze:(z=zFlex60 e ∧ bound=(if e=13 then 123/5 else 28)) ∨
+      (z=zFlex60 e ∧ bound=(if e=13 then 123/5 else if e=14 then 51/2 else 27) ∧ (e=14 → (r:ℝ)≤(2/9)*credit)) ∨
       (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2)))
   (lo:13≤e) (hi:e≤15) {a b K R S:ℝ} (V k:ℕ)
   (te:a=b+n*c) (sp:v=0∨r=0)
   (net:V+2*t+r=3*c+2*v+k)
   (rt:S+(c:ℝ)*e+4*r=R+4*k)
   (p:6*(z/n)*(b+n*((V:ℝ)/3))≤ S+(V:ℝ)/3*e+3*(z/n)^2*K):
-  6*(z/n)*a+recovery60 e*v-R-3*(z/n)^2*K≤bound*c+19*t+credit:=by
+  6*(z/n)*a+recovery60 e*v-R-3*(z/n)^2*K≤bound*c+(if e=13 then 17 else 19)*t+credit:=by
  have h:6*(z/n)*(b+n*((V:ℝ)/3))=6*(z/n)*a-6*z*c+2*z*V:=by
   rw[te];field_simp;ring
  rw[h] at p
@@ -43,11 +40,11 @@ theorem fee68 {n z bound credit:ℝ} (pos:0<n) (r:ℕ) (nc:0≤credit)
  rcases ze with ⟨rfl,rfl⟩|⟨rfl,rfl,lead⟩|⟨rfl,rfl⟩
  all_goals
   first
-  | have ok14:(if e=14 then (r:ℝ) else 0)≤10*credit:=by
+  | have ok14:(if e=14 then (r:ℝ) else 0)≤(2/9)*credit:=by
      split
      ·rename_i eq; exact lead eq
      linarith only[nc]
-  | have ok14:0≤10*credit:=by linarith only[nc]
+  | have ok14:0≤(2/9)*credit:=by linarith only[nc]
  all_goals
   rcases sp with sp|sp
   ·have h0:(v:ℝ)=0:=by exact_mod_cast sp
@@ -58,8 +55,8 @@ theorem fee68 {n z bound credit:ℝ} (pos:0<n) (r:ℕ) (nc:0≤credit)
     linarith only[p,rt,sum,h0,cp,vp',tp,kp,nc,ok14,vp]
 
 theorem billed68 [Fintype I] [Infinite L] {z bound rate credit:ℝ} (pos:0< Fintype.card I) (nc:0≤credit)
-  (ze:(((z=zFlex60 e ∧ bound=(if e=13 then 267/10 else 28)) ∨
-      (z=zFlex60 e ∧ bound=(if e=13 then 267/10 else 27) ∧ (e=14 → ∀r:ℕ, C (X^r)∣B → (r:ℝ)≤10*credit)) ∨
+  (ze:(((z=zFlex60 e ∧ bound=(if e=13 then 123/5 else 28)) ∨
+      (z=zFlex60 e ∧ bound=(if e=13 then 123/5 else if e=14 then 51/2 else 27) ∧ (e=14 → ∀r:ℕ, C (X^r)∣B → (r:ℝ)≤(2/9)*credit)) ∨
       (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2))) ∧ rate=recovery60 e) ∨ (e=14 ∧ z=14/3 ∧ bound=2 ∧ rate=28/3)) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
@@ -72,7 +69,7 @@ theorem billed68 [Fintype I] [Infinite L] {z bound rate credit:ℝ} (pos:0< Fint
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+rate*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤bound*c+19*t+credit:=by
+    ≤bound*c+(if e=13 then 17 else 19)*t+credit:=by
   intro n a M
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
   have eq (i:I):a i=b i+c:=(charge h _ _ _ _ (fn i)).2
@@ -140,6 +137,7 @@ theorem billed68 [Fintype I] [Infinite L] {z bound rate credit:ℝ} (pos:0< Fint
    ·exact .inr (.inl ⟨z0,bd0,fun eq=>pay eq r ⟨G,fac⟩⟩)
    exact .inr (.inr z0)
   apply le_trans _ (le_add_of_nonneg_right nc)
+  rw[if_neg (by decide:¬(14:ℕ)=13)]
   have sum:(V:ℝ)+2*t+r=3*c+2*v+k:=by exact_mod_cast net
   have h:6*((14/3)/n)*((∑i,(b i:ℝ))+n*((V:ℝ)/3))=
     6*((14/3)/n)*(∑i,(a i:ℝ))-28*c+28/3*V:=by rw[te];field_simp;ring
@@ -151,9 +149,9 @@ theorem billed68 [Fintype I] [Infinite L] {z bound rate credit:ℝ} (pos:0< Fint
    linarith only[q,cost,sum,Nat.cast_nonneg (α:=ℝ) t,Nat.cast_nonneg (α:=ℝ) V]
   subst r
   norm_num at cost sum
-  linarith only[q,cost,sum,Nat.cast_nonneg (α:=ℝ) t,Nat.cast_nonneg (α:=ℝ) c,Nat.cast_nonneg (α:=ℝ) k]
+  linarith only[Nat.cast_nonneg (α:=ℝ) t,q,cost,sum,Nat.cast_nonneg (α:=ℝ) t,Nat.cast_nonneg (α:=ℝ) c,Nat.cast_nonneg (α:=ℝ) k]
 theorem billed65 [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.card I)
-  (ze:(((z=zFlex60 e ∧ bound=(if e=13 then 267/10 else 28)) ∨
+  (ze:(((z=zFlex60 e ∧ bound=(if e=13 then 123/5 else 28)) ∨
       (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2))) ∧ rate=recovery60 e) ∨ (e=14 ∧ z=14/3 ∧ bound=2 ∧ rate=28/3)) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
@@ -166,12 +164,12 @@ theorem billed65 [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.car
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+rate*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤bound*c+19*t:=by
+    ≤bound*c+(if e=13 then 17 else 19)*t:=by
   apply le_trans _ (le_of_eq (add_zero _))
   apply billed68 pos (le_refl (0:ℝ)) _ lo hi hd bd rn hn vp qn pq fn raw
   exact ze.imp_left (fun h=>⟨h.1.imp_right Or.inr,h.2⟩)
 theorem billed63 [Fintype I] [Infinite L] {z bound:ℝ} (pos:0< Fintype.card I)
-  (ze:(z=zFlex60 e ∧ bound=(if e=13 then 267/10 else 28)) ∨
+  (ze:(z=zFlex60 e ∧ bound=(if e=13 then 123/5 else 28)) ∨
       (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2))) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
@@ -184,7 +182,7 @@ theorem billed63 [Fintype I] [Infinite L] {z bound:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤bound*c+19*t:=by
+    ≤bound*c+(if e=13 then 17 else 19)*t:=by
   exact billed65 pos (.inl ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
 end
 end Outside
@@ -192,4 +190,3 @@ end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
 end
-end UnitFlexOutsideBound63

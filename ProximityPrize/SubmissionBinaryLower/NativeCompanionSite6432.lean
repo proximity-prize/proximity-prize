@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaCompanionFinite6407
-import ProximityPrize.SubmissionBinaryLower.Local47T
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNonzeroScalar6432
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalPowerOrders6407
+import ProximityPrize.SubmissionBinaryLower.NativeRatio53
 import ProximityPrize.SubmissionBinaryLower.Frame53Part0
 import ProximityPrize.SubmissionBinaryLower.Frame53Part1
 import ProximityPrize.SubmissionBinaryLower.Frame53Part2
@@ -10,8 +11,14 @@ import ProximityPrize.SubmissionBinaryLower.Frame53Part16
 import ProximityPrize.SubmissionBinaryLower.Frame53Part6
 import ProximityPrize.SubmissionBinaryLower.Frame52Root
 import ProximityPrize.SubmissionBinaryLower.Local50F
+import ProximityPrize.SubmissionBinaryLower.BlockLocal50P
+import ProximityPrize.SubmissionBinaryLower.Local49R
+import ProximityPrize.SubmissionBinaryLower.Local49Q
+import ProximityPrize.SubmissionBinaryLower.Local48R
 import ProximityPrize.SubmissionBinaryLower.Local47R
+import ProximityPrize.SubmissionBinaryLower.Local47T
 import ProximityPrize.SubmissionBinaryLower.Local47P
+import ProximityPrize.SubmissionBinaryLower.GroupOfCrossZero41
 
 set_option linter.all false
 
@@ -1992,7 +1999,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) :

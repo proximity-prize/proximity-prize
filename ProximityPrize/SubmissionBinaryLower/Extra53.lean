@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.AffineZero68
+import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 import ProximityPrize.SubmissionBinaryLower.WallMass12868
 
 set_option linter.all false
@@ -687,7 +687,7 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  band66:P=32→y≤5504 ∨ 7424<y ∨ (5568≤y∧640*j≤2097152+261*y)
  layer32:P=32→y≤7040 ∨ 32768≤y ∨ 20*j≤11*y
  sharp64:P=64→y≤9344 ∨ 32768≤y ∨ 25*j≤13*y
- layer64:P=64→y≤2560 ∨ 32768≤y ∨ 20*j≤11*y
+ layer64:P=64→y≤2304 ∨ 32768≤y ∨ 20*j≤11*y
  rev32:P=32→18624≤y→19200≤y ∨ 3*j≤16834+y
  mn:4*z+2*P≤y
  cap:j≤y
@@ -734,6 +734,9 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  layer16:P=16→y≤18560 ∨ 31000≤y ∨ 4*j≤3*y
  joint16:P=16→31000≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
  medium68:P=32→y≤2432 ∨ 7040<y ∨ (2496≤y ∧ y≤7040 ∧ 4*j≤3*y)
+ mass2048x69:P=2048→c≤0 ∨ 10240≤y
+ envelope64:P=64→y≤3072 ∨ (y≤9344 ∧ 256*j≤9258+132*y) ∨ (9472≤y ∧ 255*j≤10997+129*y) ∨ 14336≤y
+ envelope128:P=128→(y=512→j≤128) ∧ (y≤768 ∨ 4096≤y ∨ 512*j≤28735+148*y ∨ (z=0 ∧ ((y=1536∧j≤532) ∨ (y=2048∧j≤834) ∨ (y=2560∧j≤560) ∨ (y=3072∧j≤1048) ∨ (y=3584∧j≤596)))) ∧ (y≤3840 ∨ 5*j≤2*y+400 ∨ 8448≤y)
 def Levels53 (P:ℤ):Prop:=P=32∨P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048
 
 theorem Band53.over256 {P:ℤ} {z y j c x:ℚ}
@@ -818,7 +821,7 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
  refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
-  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro hp
   exact_mod_cast caps.fine2048 (by omega)
  ·intro hp
@@ -834,7 +837,7 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
   exact_mod_cast (show y≤9344 ∨ 32768≤y ∨ 25*j≤13*y from by omega)
  ·intro hp
   have v:=caps.layer64 (by omega)
-  exact_mod_cast (show y≤2560 ∨ 32768≤y ∨ 20*j≤11*y from by omega)
+  exact_mod_cast (show y≤2304 ∨ 32768≤y ∨ 20*j≤11*y from by omega)
  ·intro hp lo
   have eq:H=32:=by omega
   exact_mod_cast caps.rev32 eq (by exact_mod_cast lo)
@@ -924,6 +927,19 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
   exact_mod_cast caps.joint16 (by omega)
  ·intro hp
   exact_mod_cast caps.medium68 (by omega)
+ ·intro hp
+  have h:2048≤H:=by omega
+  have local69:c≤0 ∨ 10240≤y:=by
+   rcases le_or_gt c 0 with le|pos
+   ·exact .inl le
+   have c0:=Int.le_of_dvd pos dc
+   right
+   omega
+  exact_mod_cast local69
+ ·intro hp
+  exact_mod_cast caps.envelope64 (by omega)
+ ·intro hp
+  exact_mod_cast caps.envelope128 (by omega)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -935,7 +951,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree

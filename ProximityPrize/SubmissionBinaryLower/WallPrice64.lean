@@ -1,1519 +1,592 @@
-import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+import ProximityPrize.SubmissionBinaryLower.WallZero67
+import ProximityPrize.SubmissionBinaryLower.WallNear67
 
-section Batch68WallZero67
+set_option Elab.async false
+
 set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower
+set_option maxRecDepth 8000
 
-section
-set_option maxHeartbeats 18000000
-set_option maxRecDepth 7800
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-variable {K r w e v i a H G L c:ℤ}
-theorem WallPoint6434.zero65 (q:WallPoint6434 K r w e v i a H 0)
-  (div8:32≤H → 8∣K-r+w) (div16:64≤H → 16∣K-r+w) (div32:128≤H → 32∣K-r+w) (div64:256≤H → 64∣K-r+w)
-  (wi:w ≤ r+i) (ei:i=1 → e=0)
-  (neg:w<0 → -w≤K)
-  (vh:v=1 → 2 ≤ r∧w≤0∧(w<0 → 1-w≤K))
-  (cost : -4*(K-r+w)≤3*L∨4*(K-r+w)≤L ∨ -c≤L) :
-  0 ≤ c → wallPrice65 H K r w 0 e c L i v:=by
- intro hc
- let G:ℤ:=0
- have g0:G=0:=rfl
- change wallPrice65 H K r w G e c L i v
- rcases q with ⟨hH,ha,hi,hv,he,hr0,hp,hK,hshift,hv1,hm,_⟩
- refine ⟨fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_⟩
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u6 : 0≤r := by clear * - hr0;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-4*((K-r+w)/4) ∧ 0≤-(K-r+w-4*((K-r+w)/4)) := by clear * - hm;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((2)*K+(8)*r+(-6)*e+(-6)*G+(12)*i+(-12)*v+(4)*c+(1)*L) := by clear * - bad65;omega
-  rcases u23 with u23|u23|u23
-  ·rcases u21 with u21|u21
-   ·linarith only[bad,u0,u10,u11,u12,u17,u18,u21,u23,u6]
-   ·linarith only[bad,u0,u11,u17,u21,u23,u3,u5,u7]
-  ·rcases u20 with u20|u20
-   ·rcases lt_or_ge ((r-e)/2) (2) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/4) (0) with hh3|hh3
-     ·linarith only[hh2,hh3,u14,u15,u19,u20,u7]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh3,u0,u11,u12,u15,u17,u20,u21,u23,u7]
-      ·linarith only[bad,hh3,u0,u11,u15,u17,u21,u23,u3,u5]
-    ·linarith only[bad,hh2,u0,u11,u14,u17,u20,u23,u3,u5,u7]
-   ·rcases lt_or_ge K (1) with hh2|hh2
-    ·rcases u13 with u13|u13
-     ·rcases lt_or_ge ((K-r+w)/4) (0) with hh4|hh4
-      ·linarith only[bad,hh4,u0,u11,u13,u15,u17,u20,u23,u5,u7]
-      ·linarith only[bad,hh4,u0,u11,u12,u13,u15,u17,u20,u23,u7]
-     ·linarith only[hh2,u13,u20]
-    ·rcases u13 with u13|u13
-     ·linarith only[bad,hh2,u0,u11,u12,u13,u17,u20,u23,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,u0,u11,u12,u13,u17,u20,u21,u23,u5]
-      ·rcases lt_or_ge ((K-r+w)/4) (0) with hh5|hh5
-       ·linarith only[bad,hh5,u0,u11,u13,u15,u17,u20,u23,u3,u5]
-       ·linarith only[bad,hh5,u0,u11,u13,u15,u17,u21,u23,u3,u5]
-  ·rcases u13 with u13|u13
-   ·linarith only[bad,u0,u11,u12,u13,u17,u23,u6,u7]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u0,u11,u12,u13,u17,u21,u23,u7]
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,u0,u11,u13,u17,u20,u21,u23,u3,u5]
-     ·linarith only[bad,u0,u11,u13,u17,u20,u21,u23,u3,u5]
- ·unfold fee65
-  rw[if_neg (by omega : ¬0<G)]
-  have qdiv:=div8 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u6 : 0≤r := by clear * - hr0;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u15 : 0≤K-r+w-8*((K-r+w)/8) ∧ 0≤-(K-r+w-8*((K-r+w)/8)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(-13)*e+(-12)*G+(3)*i+(-25)*v+(8)*c+(2)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,hh0,u11,u12,u17,u18,u21,u23,u6]
-    ·linarith only[bad,hh0,u0,u11,u17,u21,u23,u3,u5]
-   ·rcases lt_or_ge ((K-r+w)/8) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,hh0,u12,u17,u21,u23,u6,u7]
-    ·linarith only[bad,hh0,u0,u17,u21,u23,u3,u5,u7]
-  ·rcases u13 with u13|u13
-   ·linarith only[bad,hh0,u11,u12,u13,u17,u6,u7]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,hh0,u11,u12,u13,u17,u21,u7]
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh0,u0,u11,u13,u17,u20,u21,u3,u5]
-     ·linarith only[bad,hh0,u0,u11,u13,u17,u20,u21,u3,u5]
- ·have qdiv:=div8 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-8*((K-r+w)/8) ∧ 0≤-(K-r+w-8*((K-r+w)/8)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((10)*K+(62)*r+(-68)*e+(-42)*G+(10)*i+(-144)*v+(27)*c+(7)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/8) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh2,u11,u12,u15,u17,u18,u21,u23,u5]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[hh5,u14,u21,u5]
-      ·linarith only[bad,hh2,hh5,u0,u11,u14,u15,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/8) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u12,u17,u21,u23,u5,u7]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh4|hh4
-      ·linarith only[hh4,u14,u21,u5]
-      ·rcases u20 with u20|u20
-       ·linarith only[bad,hh0,hh4,u0,u13,u14,u17,u20,u23,u3,u5]
-       ·linarith only[bad,hh0,hh4,u0,u13,u14,u17,u20,u23,u3,u5]
-  ·rcases lt_or_ge w (1) with hh1|hh1
-   ·rcases lt_or_ge ((K-r+w)/8) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh0,hh2,u0,u11,u15,u17,u20,u3,u5,u7]
-     ·linarith only[bad,hh0,hh2,u0,u11,u15,u17,u20,u3,u5,u7]
-    ·rcases u13 with u13|u13
-     ·linarith only[bad,hh0,hh1,hh2,u0,u11,u12,u13,u15,u17,u7]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,u0,u11,u12,u13,u15,u17,u21,u5]
-      ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-       ·linarith only[hh5,u14,u21,u5]
-       ·linarith only[bad,hh0,hh1,hh2,hh5,u0,u11,u13,u14,u15,u17,u3]
-   ·rcases u21 with u21|u21
-    ·rcases lt_or_ge ((K-r+w)/8) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh3,u10,u11,u12,u15,u17,u19,u21]
-     ·linarith only[bad,hh0,hh3,u11,u12,u15,u17,u18,u21,u5]
-    ·linarith only[hh1,u21]
- ·have qdiv:=div16 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u4 : 0≤e := by clear * - he;omega
-  have u6 : 0≤r := by clear * - hr0;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u15 : 0≤K-r+w-16*((K-r+w)/16) ∧ 0≤-(K-r+w-16*((K-r+w)/16)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(5)*e+(-12)*G+(3)*i+(-40)*v+(8)*c+(2)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,hh0,u11,u17,u18,u21,u23,u4,u6]
-    ·linarith only[bad,hh0,u0,u11,u17,u21,u23,u3,u4]
-   ·rcases lt_or_ge ((K-r+w)/16) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u4,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u4,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,hh0,u17,u21,u23,u4,u6,u7]
-    ·linarith only[bad,hh0,u0,u17,u21,u23,u3,u4,u7]
-  ·rcases u13 with u13|u13
-   ·linarith only[bad,hh0,u11,u13,u17,u4,u6,u7]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,hh0,u11,u13,u17,u21,u4,u7]
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh0,u0,u11,u13,u17,u20,u21,u3,u4]
-     ·rcases lt_or_ge K (2) with hh4|hh4
-      ·linarith only[hh4,u13,u20]
-      ·linarith only[bad,hh0,hh4,u0,u11,u17,u21,u3,u4]
- ·unfold fee65
-  rw[if_neg (by omega : ¬0<G)]
-  have qdiv:=div16 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-16*((K-r+w)/16) ∧ 0≤-(K-r+w-16*((K-r+w)/16)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(-20)*e+(-12)*G+(3)*i+(-24)*v+(8)*c+(2)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/16) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh2,u11,u12,u15,u17,u18,u21,u23,u5]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u21,u23,u3,u5]
-   ·rcases lt_or_ge ((K-r+w)/16) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u12,u17,u21,u23,u5,u7]
-     ·rcases u20 with u20|u20
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (1) with hh1|hh1
-   ·rcases lt_or_ge w (1) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/16) (0) with hh3|hh3
-     ·rcases u20 with u20|u20
-      ·linarith only[hh1,hh3,u14,u15,u19,u20,u7]
-      ·linarith only[hh1,hh3,u14,u15,u20,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,hh3,u0,u11,u12,u15,u17,u21]
-      ·linarith only[hh1,u14,u21,u5]
-    ·rcases lt_or_ge ((K-r+w)/16) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh2,hh3,u10,u11,u14,u15,u17,u19,u3]
-     ·linarith only[bad,hh0,hh3,u0,u11,u12,u15,u17,u18,u3,u5]
-   ·linarith only[bad,hh0,hh1,u0,u11,u14,u17,u3,u5,u7]
- ·unfold fee65
-  rw[if_neg (by omega : ¬0<G)]
-  have qdiv:=div16 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-16*((K-r+w)/16) ∧ 0≤-(K-r+w-16*((K-r+w)/16)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u22 : 0≤-v ∨ 0≤w ∨ 0≤K+w-1 := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((59)*K+(364)*r+(-423)*e+(-252)*G+(59)*i+(-512)*v+(152)*c+(42)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/16) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases u21 with u21|u21
-     ·rcases lt_or_ge L (-21) with hh6|hh6
-      ·rcases lt_or_ge ((K-r+w)/16) (2) with hh7|hh7
-       ·linarith only[hh6,hh7,u15,u23]
-       ·linarith only[bad,hh7,u11,u12,u15,u17,u18,u21,u23,u5]
-      ·linarith only[bad,hh2,hh6,u11,u12,u15,u17,u18,u21,u5]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh6|hh6
-      ·linarith only[hh6,u14,u21,u5]
-      ·linarith only[bad,hh2,hh6,u0,u11,u14,u15,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/16) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u12,u17,u21,u23,u5,u7]
-     ·rcases u22 with u22|u22|u22
-      ·linarith only[bad,hh0,u17,u21,u22,u23,u5,u7]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (1) with hh1|hh1
-   ·rcases lt_or_ge w (1) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/16) (0) with hh3|hh3
-     ·rcases u20 with u20|u20
-      ·linarith only[hh1,hh3,u14,u15,u19,u20,u7]
-      ·linarith only[hh1,hh3,u14,u15,u20,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,hh3,u0,u11,u12,u15,u17,u21]
-      ·linarith only[hh1,u14,u21,u5]
-    ·rcases lt_or_ge ((K-r+w)/16) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh2,hh3,u10,u11,u14,u15,u17,u19,u3]
-     ·linarith only[bad,hh0,hh3,u0,u11,u12,u15,u17,u18,u3,u5]
-   ·linarith only[bad,hh0,hh1,u0,u11,u14,u17,u3,u5,u7]
- ·have qdiv:=div16 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-16*((K-r+w)/16) ∧ 0≤-(K-r+w-16*((K-r+w)/16)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((3)*K+(18)*r+(-21)*e+(-12)*G+(3)*i+(-26)*v+(10)*c+(2)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/16) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh2,u11,u12,u15,u17,u18,u21,u23,u5]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u21,u23,u3,u5]
-   ·rcases lt_or_ge ((K-r+w)/16) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u12,u17,u21,u23,u5,u7]
-     ·rcases u20 with u20|u20
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (1) with hh1|hh1
-   ·rcases lt_or_ge w (1) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/16) (0) with hh3|hh3
-     ·rcases u20 with u20|u20
-      ·linarith only[hh1,hh3,u14,u15,u19,u20,u7]
-      ·linarith only[hh1,hh3,u14,u15,u20,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,hh3,u0,u11,u12,u15,u17,u21]
-      ·linarith only[hh1,u14,u21,u5]
-    ·rcases lt_or_ge ((K-r+w)/16) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh2,hh3,u10,u11,u14,u15,u17,u19,u3]
-     ·linarith only[bad,hh0,hh3,u0,u11,u12,u15,u17,u18,u3,u5]
-   ·linarith only[bad,hh0,hh1,u0,u11,u14,u17,u3,u5,u7]
- ·unfold fee65
-  rw[if_neg (by omega : ¬0<G)]
-  have qdiv:=div32 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-32*((K-r+w)/32) ∧ 0≤-(K-r+w-32*((K-r+w)/32)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u22 : 0≤-v ∨ 0≤w ∨ 0≤K+w-1 := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((57)*K+(365)*r+(-422)*e+(-252)*G+(389)*i+(-511)*v+(153)*c+(42)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/32) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases u21 with u21|u21
-     ·rcases lt_or_ge L (-42) with hh7|hh7
-      ·rcases lt_or_ge ((K-r+w)/32) (2) with hh8|hh8
-       ·linarith only[hh7,hh8,u15,u23]
-       ·linarith only[bad,hh8,u0,u11,u12,u15,u17,u18,u21,u23,u5]
-      ·linarith only[bad,hh2,hh7,u0,u11,u12,u15,u17,u18,u21,u5]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh6|hh6
-      ·linarith only[hh6,u14,u21,u5]
-      ·linarith only[bad,hh2,hh6,u0,u11,u14,u15,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/32) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u0,u12,u17,u21,u23,u5,u7]
-     ·rcases u22 with u22|u22|u22
-      ·linarith only[bad,hh0,u0,u17,u21,u22,u23,u5,u7]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (1) with hh1|hh1
-   ·rcases lt_or_ge w (1) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/32) (0) with hh3|hh3
-     ·rcases u20 with u20|u20
-      ·linarith only[hh1,hh3,u14,u15,u19,u20,u7]
-      ·linarith only[hh1,hh3,u14,u15,u20,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,hh3,u0,u11,u12,u15,u17,u21]
-      ·linarith only[hh1,u14,u21,u5]
-    ·rcases lt_or_ge ((K-r+w)/32) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh2,hh3,u10,u11,u14,u15,u17,u19,u3]
-     ·linarith only[bad,hh0,hh3,u0,u11,u12,u15,u17,u18,u3,u5]
-   ·linarith only[bad,hh0,hh1,u0,u11,u14,u17,u3,u5,u7]
- ·unfold fee65
-  rw[if_neg (by omega : ¬0<G)]
-  have qdiv:=div32 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-32*((K-r+w)/32) ∧ 0≤-(K-r+w-32*((K-r+w)/32)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u22 : 0≤-v ∨ 0≤w ∨ 0≤K+w-1 := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((15)*K+(96)*r+(-110)*e+(-66)*G+(101)*i+(-135)*v+(40)*c+(11)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/32) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases u21 with u21|u21
-     ·rcases lt_or_ge L (-42) with hh6|hh6
-      ·rcases lt_or_ge ((K-r+w)/32) (2) with hh7|hh7
-       ·linarith only[hh6,hh7,u15,u23]
-       ·linarith only[bad,hh7,u0,u11,u12,u15,u17,u18,u21,u23,u5]
-      ·linarith only[bad,hh2,hh6,u0,u11,u12,u15,u17,u18,u21,u5]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh6|hh6
-      ·linarith only[hh6,u14,u21,u5]
-      ·linarith only[bad,hh2,hh6,u0,u11,u14,u15,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/32) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u0,u12,u17,u21,u23,u5,u7]
-     ·rcases u22 with u22|u22|u22
-      ·linarith only[bad,hh0,u0,u17,u21,u22,u23,u5,u7]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (1) with hh1|hh1
-   ·rcases lt_or_ge w (1) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/32) (0) with hh3|hh3
-     ·rcases u20 with u20|u20
-      ·linarith only[hh1,hh3,u14,u15,u19,u20,u7]
-      ·linarith only[hh1,hh3,u14,u15,u20,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,hh3,u0,u11,u12,u15,u17,u21,u7]
-      ·linarith only[hh1,u14,u21,u5]
-    ·rcases lt_or_ge ((K-r+w)/32) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh2,hh3,u10,u11,u14,u15,u17,u19,u3]
-     ·linarith only[bad,hh0,hh3,u0,u11,u12,u15,u17,u18,u3,u5]
-   ·linarith only[bad,hh0,hh1,u0,u11,u14,u17,u3,u5,u7]
- ·have qdiv:=div32 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-32*((K-r+w)/32) ∧ 0≤-(K-r+w-32*((K-r+w)/32)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u22 : 0≤-v ∨ 0≤w ∨ 0≤K+w-1 := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((126)*K+(821)*r+(-946)*e+(-558)*G+(873)*i+(-1146)*v+(338)*c+(93)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/32) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases u21 with u21|u21
-     ·rcases lt_or_ge L (-42) with hh7|hh7
-      ·rcases lt_or_ge ((K-r+w)/32) (2) with hh8|hh8
-       ·linarith only[hh7,hh8,u15,u23]
-       ·linarith only[bad,hh8,u0,u11,u12,u15,u17,u18,u21,u23,u5]
-      ·linarith only[bad,hh2,hh7,u0,u11,u12,u15,u17,u18,u21,u5]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh6|hh6
-      ·linarith only[hh6,u14,u21,u5]
-      ·linarith only[bad,hh2,hh6,u0,u11,u14,u15,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/32) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u0,u12,u17,u21,u23,u5,u7]
-     ·rcases u22 with u22|u22|u22
-      ·linarith only[bad,hh0,u0,u17,u21,u22,u23,u5,u7]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (1) with hh1|hh1
-   ·rcases lt_or_ge w (1) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/32) (0) with hh3|hh3
-     ·rcases u20 with u20|u20
-      ·linarith only[hh1,hh3,u14,u15,u19,u20,u7]
-      ·linarith only[hh1,hh3,u14,u15,u20,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,hh3,u0,u11,u12,u15,u17,u21,u7]
-      ·linarith only[hh1,u14,u21,u5]
-    ·rcases lt_or_ge ((K-r+w)/32) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh2,hh3,u10,u11,u14,u15,u17,u19,u3]
-     ·linarith only[bad,hh0,hh3,u0,u11,u12,u15,u17,u18,u3,u5]
-   ·linarith only[bad,hh0,hh1,u0,u11,u14,u17,u3,u5,u7]
- ·unfold fee65
-  rw[if_neg (by omega : ¬0<G)]
-  have qdiv:=div64 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-64*((K-r+w)/64) ∧ 0≤-(K-r+w-64*((K-r+w)/64)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((20)*K+(131)*r+(-131)*e+(-90)*G+(141)*i+(-180)*v+(55)*c+(15)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u0,u11,u12,u17,u18,u21,u23]
-    ·rcases lt_or_ge ((r-e)/2) (1) with hh4|hh4
-     ·linarith only[hh4,u14,u21,u5]
-     ·linarith only[bad,hh4,u0,u11,u14,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/64) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u0,u12,u13,u17,u23,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u0,u12,u17,u21,u23,u7]
-     ·rcases u20 with u20|u20
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-  ·rcases u21 with u21|u21
-   ·linarith only[bad,hh0,u0,u11,u12,u17,u21,u7]
-   ·rcases lt_or_ge ((r-e)/2) (1) with hh3|hh3
-    ·linarith only[hh3,u14,u21,u5]
-    ·linarith only[bad,hh0,hh3,u0,u11,u14,u17,u3,u7]
- ·have qdiv:=div64 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-64*((K-r+w)/64) ∧ 0≤-(K-r+w-64*((K-r+w)/64)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((35)*K+(228)*r+(-249)*e+(-156)*G+(219)*i+(-319)*v+(96)*c+(26)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/64) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh2,u0,u11,u12,u15,u17,u18,u21,u23,u5]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[hh5,u14,u21,u5]
-      ·linarith only[bad,hh2,hh5,u0,u11,u14,u15,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/64) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u0,u12,u17,u21,u23,u5,u7]
-     ·rcases u20 with u20|u20
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (1) with hh1|hh1
-   ·rcases lt_or_ge w (1) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/64) (0) with hh3|hh3
-     ·rcases u20 with u20|u20
-      ·linarith only[hh1,hh3,u14,u15,u19,u20,u7]
-      ·linarith only[hh1,hh3,u14,u15,u20,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,hh3,u0,u11,u12,u15,u17,u21,u7]
-      ·linarith only[hh1,u14,u21,u5]
-    ·rcases lt_or_ge ((K-r+w)/64) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh2,hh3,u10,u11,u14,u15,u17,u19,u3]
-     ·linarith only[bad,hh0,hh3,u0,u11,u12,u15,u17,u18,u3,u5]
-   ·linarith only[bad,hh0,hh1,u0,u11,u14,u17,u3,u5,u7]
- ·unfold fee65
-  rw[if_neg (by omega : ¬0<G)]
-  have qdiv:=div64 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-64*((K-r+w)/64) ∧ 0≤-(K-r+w-64*((K-r+w)/64)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((16)*K+(105)*r+(-105)*e+(-72)*G+(16)*i+(-152)*v+(44)*c+(12)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u11,u12,u17,u18,u21,u23]
-    ·rcases lt_or_ge ((r-e)/2) (1) with hh4|hh4
-     ·linarith only[hh4,u14,u21,u5]
-     ·linarith only[bad,hh4,u0,u11,u14,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/64) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u12,u13,u17,u23,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u12,u17,u21,u23,u7]
-     ·rcases u20 with u20|u20
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u20,u21,u23,u3,u5]
-  ·rcases u21 with u21|u21
-   ·linarith only[bad,hh0,u11,u12,u17,u21,u7]
-   ·rcases lt_or_ge ((r-e)/2) (1) with hh3|hh3
-    ·linarith only[hh3,u14,u21,u5]
-    ·linarith only[bad,hh0,hh3,u0,u11,u14,u17,u3,u7]
- ·have qdiv:=div64 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-64*((K-r+w)/64) ∧ 0≤-(K-r+w-64*((K-r+w)/64)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u22 : 0≤-v ∨ 0≤w ∨ 0≤K+w-1 := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((23)*K+(149)*r+(-172)*e+(-102)*G+(23)*i+(-208)*v+(62)*c+(17)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/64) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases u21 with u21|u21
-     ·rcases lt_or_ge L (-85) with hh6|hh6
-      ·rcases lt_or_ge ((K-r+w)/64) (2) with hh7|hh7
-       ·linarith only[hh6,hh7,u15,u23]
-       ·linarith only[bad,hh7,u11,u12,u15,u17,u18,u21,u23,u5]
-      ·linarith only[bad,hh2,hh6,u11,u12,u15,u17,u18,u21,u5]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh6|hh6
-      ·linarith only[hh6,u14,u21,u5]
-      ·linarith only[bad,hh2,hh6,u0,u11,u14,u15,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/64) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u12,u17,u21,u23,u5,u7]
-     ·rcases u22 with u22|u22|u22
-      ·linarith only[bad,hh0,u17,u21,u22,u23,u5,u7]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (1) with hh1|hh1
-   ·rcases lt_or_ge w (1) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/64) (0) with hh3|hh3
-     ·rcases u20 with u20|u20
-      ·linarith only[hh1,hh3,u14,u15,u19,u20,u7]
-      ·linarith only[hh1,hh3,u14,u15,u20,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,hh3,u0,u11,u12,u15,u17,u21]
-      ·linarith only[hh1,u14,u21,u5]
-    ·rcases lt_or_ge ((K-r+w)/64) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh2,hh3,u10,u11,u14,u15,u17,u19,u3]
-     ·linarith only[bad,hh0,hh3,u0,u11,u12,u15,u17,u18,u3,u5]
-   ·linarith only[bad,hh0,hh1,u0,u11,u14,u17,u3,u5,u7]
- ·have qdiv:=div64 (by omega)
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u15 : 0≤K-r+w-64*((K-r+w)/64) ∧ 0≤-(K-r+w-64*((K-r+w)/64)) := by clear * - qdiv;omega
-  have u17 : 0≤G ∧ 0≤-(G) := by clear * - g0;omega
-  have u18 : 0≤r+i-w := by clear * - wi;omega
-  have u19 : 0≤1-i-e := by clear * - hi he ei;omega
-  have u20 : 0≤w ∨ 0≤K+w := by clear * - neg;omega
-  have u21 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by clear * - hi hv vh;omega
-  have u22 : 0≤-v ∨ 0≤w ∨ 0≤K+w-1 := by clear * - hi hv vh;omega
-  have u23 : 0≤4*(K-r+w)+3*L ∨ 0≤-4*(K-r+w)+L ∨ 0≤c+L := by clear * - cost;omega
-  by_contra! bad65
-  have bad : 0≤-1-((50)*K+(324)*r+(-374)*e+(-222)*G+(50)*i+(-453)*v+(137)*c+(37)*L) := by clear * - bad65;omega
-  rcases lt_or_ge L (0) with hh0|hh0
-  ·rcases u23 with u23|u23|u23
-   ·rcases lt_or_ge ((K-r+w)/64) (1) with hh2|hh2
-    ·linarith only[hh0,hh2,u15,u23]
-    ·rcases lt_or_ge L (-85) with hh3|hh3
-     ·rcases lt_or_ge ((K-r+w)/64) (2) with hh4|hh4
-      ·linarith only[hh3,hh4,u15,u23]
-      ·rcases u21 with u21|u21
-       ·linarith only[bad,hh4,u11,u12,u15,u17,u18,u21,u23,u5]
-       ·linarith only[bad,hh4,u0,u11,u15,u17,u21,u23,u3,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh2,hh3,u11,u12,u15,u17,u18,u21,u5]
-      ·rcases lt_or_ge ((r-e)/2) (1) with hh6|hh6
-       ·linarith only[hh6,u14,u21,u5]
-       ·linarith only[bad,hh2,hh6,u0,u11,u14,u15,u17,u21,u23,u3]
-   ·rcases lt_or_ge ((K-r+w)/64) (0) with hh2|hh2
-    ·rcases u20 with u20|u20
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-     ·linarith only[bad,hh2,u0,u11,u15,u17,u20,u23,u3,u5,u7]
-    ·linarith only[hh0,hh2,u15,u23]
-   ·rcases u13 with u13|u13
-    ·linarith only[bad,hh0,u12,u13,u17,u23,u5,u7]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh0,u12,u17,u21,u23,u5,u7]
-     ·rcases u22 with u22|u22|u22
-      ·linarith only[bad,hh0,u17,u21,u22,u23,u5,u7]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-      ·linarith only[bad,hh0,u0,u13,u17,u21,u22,u23,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (1) with hh1|hh1
-   ·rcases lt_or_ge w (1) with hh2|hh2
-    ·rcases lt_or_ge ((K-r+w)/64) (0) with hh3|hh3
-     ·rcases u20 with u20|u20
-      ·linarith only[hh1,hh3,u14,u15,u19,u20,u7]
-      ·linarith only[hh1,hh3,u14,u15,u20,u5]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh0,hh2,hh3,u0,u11,u12,u15,u17,u21]
-      ·linarith only[hh1,u14,u21,u5]
-    ·rcases lt_or_ge ((K-r+w)/64) (1) with hh3|hh3
-     ·linarith only[bad,hh0,hh1,hh2,hh3,u10,u11,u14,u15,u17,u19,u3]
-     ·linarith only[bad,hh0,hh3,u0,u11,u12,u15,u17,u18,u3,u5]
-   ·linarith only[bad,hh0,hh1,u0,u11,u14,u17,u3,u5,u7]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end
-end Batch68WallZero67
 
-section Batch68WallNear67
-set_option linter.all false
 
-section
-set_option maxHeartbeats 18000000
-set_option maxRecDepth 7800
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-variable {K r w e v i a H G L c:ℤ}
-theorem WallPoint6434.near65 (q:WallPoint6434 K r w e v i a H G)
-  (sz:sizes65 H) (hd:16∣H) (so:4*v-3*i≤2*K-w) (sv:v=1 → e=1)
-  (pos:H≤G)
-  (hc:0 ≤ c) (hc2:2*H≤G → 2*G≤3*c∧15*G+12*H≤30*c)
-  (casesG:G=H∨2*H≤G)
-  (kr:K=r-w) (hvr:v=1 → 2 ≤ r)
-  (l0:0≤L) (l1:G=H → 2*H≤L)
-  (l2:4*(2*G-w-r)≤L+H∨4*G-2*(r+i)≤L+H)
-  (l3:G=H → 4*(2*G-w-r)≤3*H∨4*G-2*(r+i)≤3*H∨6*H≤L)
-  (hb:32<H → 64∣H) (ei:i=1→e=1) :
-  wallPrice65 H K r w G e c L i v:=by
- rcases q with ⟨hH,ha,hi,hv,he,hr0,hp,hK,hshift,hv1,hm,_⟩
- refine ⟨fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_⟩
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u9 : 0≤H-16 := by clear * - hH;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u16 : 0≤H-16 ∧ 0≤-(H-16) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u27 : 0≤G-H-1 ∨ 0≤L-2*H := by clear * - pos l1;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((2)*K+(8)*r+(-6)*e+(-6)*G+(12)*i+(-12)*v+(4)*c+(1)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u0,u11,u17,u18,u23,u25,u28,u5,u9]
-  ·rcases lt_or_ge ((r-e)/2) (4) with hh1|hh1
-   ·rcases u29 with u29|u29|u29|u29
-    ·rcases u21 with u21|u21
-     ·linarith only[u21,u29]
-     ·linarith only[bad,u0,u12,u18,u21,u23,u25,u28,u5,u9]
-    ·linarith only[bad,hh1,u0,u11,u14,u17,u18,u23,u28,u29,u5,u9]
-    ·linarith only[bad,hh1,u11,u14,u17,u18,u23,u28,u29,u3,u5,u9]
-    ·rcases u13 with u13|u13
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,u0,u11,u12,u13,u18,u21,u23,u25,u29]
-      ·linarith only[bad,u0,u12,u13,u18,u21,u23,u25,u28,u9]
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,u0,u11,u12,u13,u21,u23,u25,u29,u5]
-      ·linarith only[bad,u0,u12,u13,u21,u23,u25,u28,u5,u9]
-   ·rcases u13 with u13|u13
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh1,u0,u11,u13,u14,u16,u18,u21,u23,u24,u28]
-     ·linarith only[bad,hh1,u0,u13,u14,u18,u21,u23,u24,u28,u9]
-    ·rcases u27 with u27|u27
-     ·rcases u21 with u21|u21
-      ·linarith only[u21,u27]
-      ·linarith only[bad,hh1,u0,u14,u18,u21,u23,u24,u28,u3,u9]
-     ·rcases lt_or_ge w (5) with hh4|hh4
-      ·rcases u21 with u21|u21
-       ·linarith only[bad,hh1,hh4,u0,u11,u14,u16,u21,u23,u24,u27,u3]
-       ·linarith only[bad,hh1,u0,u14,u18,u21,u23,u24,u28,u5,u9]
-      ·rcases u21 with u21|u21
-       ·linarith only[bad,hh4,u0,u11,u13,u16,u18,u21,u23,u27,u5]
-       ·linarith only[bad,hh1,hh4,u0,u14,u18,u21,u23,u28,u5,u9]
- ·unfold fee65
-  rw[if_pos (by omega : 0<G)]
-  have u1 : 0≤1-i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u16 : 0≤H-32 ∧ 0≤-(H-32) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(-6)*e+(-12)*G+(3)*i+(-25)*v+(8)*c+(2)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u11,u12,u16,u17,u18,u23,u25,u28,u3,u5]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u12,u16,u18,u21,u23,u25,u28,u3,u5]
-   ·linarith only[bad,u1,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u11,u16,u17,u18,u23,u24,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u10,u11,u12,u18,u21,u23,u25,u29]
-    ·linarith only[bad,u12,u16,u18,u21,u23,u25,u28,u3,u5]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u1 : 0≤1-i := by clear * - hi;omega
-  have u2 : 0≤v := by clear * - hv;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u16 : 0≤H-32 ∧ 0≤-(H-32) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u22 : 0≤e-i := by clear * - hi he ei;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((10)*K+(62)*r+(-68)*e+(-42)*G+(10)*i+(-144)*v+(27)*c+(7)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u11,u16,u17,u18,u23,u24,u25,u28,u3,u5]
-  ·rcases lt_or_ge L (63) with hh1|hh1
-   ·linarith only[bad,hh1,u11,u16,u17,u18,u23,u24,u28,u3,u5]
-   ·rcases u13 with u13|u13
-    ·rcases u29 with u29|u29|u29|u29
-     ·rcases u21 with u21|u21
-      ·linarith only[u21,u29]
-      ·linarith only[bad,u12,u13,u16,u18,u21,u23,u28,u3,u5]
-     ·linarith only[bad,hh1,u11,u13,u16,u17,u18,u23,u29,u3,u5]
-     ·linarith only[bad,u11,u13,u16,u17,u18,u23,u28,u29,u3,u5]
-     ·rcases u21 with u21|u21
-      ·rcases lt_or_ge e (1) with hh5|hh5
-       ·linarith only[bad,hh5,u11,u18,u21,u23,u25,u29]
-       ·rcases lt_or_ge K (1) with hh6|hh6
-        ·rcases lt_or_ge i (1) with hh7|hh7
-         ·linarith only[hh5,hh6,hh7,u12,u18,u2,u23]
-         ·rcases lt_or_ge K (0) with hh8|hh8
-          ·linarith only[hh8,u1,u12,u18,u2,u22,u23]
-          ·linarith only[bad,hh7,hh8,u11,u12,u13,u21,u29,u5]
-        ·linarith only[bad,hh6,u0,u11,u12,u13,u21,u29,u5]
-      ·linarith only[bad,u12,u13,u16,u18,u21,u23,u28,u3,u5]
-    ·rcases lt_or_ge L (92) with hh4|hh4
-     ·rcases u29 with u29|u29|u29|u29
-      ·rcases u21 with u21|u21
-       ·linarith only[u21,u29]
-       ·linarith only[bad,hh4,u16,u18,u21,u23,u24,u28,u3,u5]
-      ·linarith only[bad,hh1,u11,u16,u17,u18,u23,u24,u29,u3,u5]
-      ·rcases lt_or_ge K (12) with hh7|hh7
-       ·rcases lt_or_ge i (1) with hh8|hh8
-        ·rcases lt_or_ge ((r-e)/2) (8) with hh9|hh9
-         ·linarith only[hh8,hh9,u14,u16,u17,u29,u5]
-         ·rcases u21 with u21|u21
-          ·linarith only[bad,hh1,hh9,u11,u14,u16,u18,u21,u23,u24,u5]
-          ·linarith only[bad,hh1,hh7,u16,u18,u21,u23,u29,u3,u5]
-        ·linarith only[bad,hh8,u11,u13,u16,u17,u23,u28,u29,u3,u5]
-       ·linarith only[bad,hh7,u0,u11,u16,u17,u28,u29,u3,u5]
-      ·linarith only[hh4,u16,u29]
-     ·rcases u29 with u29|u29|u29|u29
-      ·rcases u21 with u21|u21
-       ·linarith only[u21,u29]
-       ·rcases lt_or_ge ((r-e)/2) (1) with hh7|hh7
-        ·linarith only[bad,hh7,u13,u14,u16,u21,u23,u25,u28,u3,u5]
-        ·linarith only[bad,hh7,u14,u16,u18,u21,u23,u24,u28,u3,u5]
-      ·linarith only[bad,hh4,u11,u16,u17,u18,u23,u24,u29,u3,u5]
-      ·linarith only[bad,hh4,u11,u16,u17,u18,u23,u24,u29,u3,u5]
-      ·rcases u21 with u21|u21
-       ·rcases lt_or_ge K (2) with hh7|hh7
-        ·linarith only[hh7,u13,u23]
-        ·rcases lt_or_ge v (1) with hh8|hh8
-         ·linarith only[bad,hh7,hh8,u0,u11,u12,u21,u29,u5]
-         ·rcases lt_or_ge ((r-e)/2) (1) with hh9|hh9
-          ·linarith only[hh8,hh9,u14,u25,u5]
-          ·rcases lt_or_ge K (3) with hh10|hh10
-           ·linarith only[hh10,hh8,hh9,u13,u14,u23,u24]
-           ·linarith only[bad,hh10,hh9,u0,u11,u14,u21,u24,u29,u5]
-       ·rcases lt_or_ge ((r-e)/2) (1) with hh7|hh7
-        ·linarith only[bad,hh7,u13,u14,u16,u21,u23,u25,u28,u3,u5]
-        ·linarith only[bad,hh7,u14,u16,u18,u21,u23,u24,u28,u3,u5]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u16 : 0≤H-64 ∧ 0≤-(H-64) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u22 : 0≤e-i := by clear * - hi he ei;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(5)*e+(-12)*G+(3)*i+(-40)*v+(8)*c+(2)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u11,u16,u17,u18,u23,u24,u25,u28,u3,u5]
-  ·rcases u13 with u13|u13
-   ·rcases u29 with u29|u29|u29|u29
-    ·rcases u21 with u21|u21
-     ·linarith only[u21,u29]
-     ·linarith only[bad,u16,u18,u21,u22,u23,u24,u25,u28,u3]
-    ·linarith only[bad,u11,u13,u16,u17,u18,u23,u24,u28,u29,u3]
-    ·linarith only[bad,u11,u13,u16,u17,u18,u22,u23,u28,u29,u3]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,u10,u11,u21,u23,u24,u25,u29]
-     ·linarith only[bad,u16,u18,u21,u22,u23,u24,u25,u28,u3]
-   ·rcases u29 with u29|u29|u29|u29
-    ·rcases u21 with u21|u21
-     ·linarith only[u21,u29]
-     ·linarith only[bad,u13,u16,u18,u21,u23,u24,u25,u28,u3]
-    ·linarith only[bad,u11,u16,u17,u18,u23,u24,u28,u29,u3,u5]
-    ·linarith only[bad,u11,u16,u17,u18,u23,u24,u28,u29,u3,u5]
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,u0,u11,u13,u21,u23,u24,u25,u29]
-     ·linarith only[bad,u13,u16,u18,u21,u23,u24,u25,u28,u3]
- ·unfold fee65
-  rw[if_pos (by omega : 0<G)]
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u4 : 0≤e := by clear * - he;omega
-  have u6 : 0≤r := by clear * - hr0;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u16 : 0≤H-64 ∧ 0≤-(H-64) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u22 : 0≤e-i := by clear * - hi he ei;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(5)*e+(-12)*G+(3)*i+(-24)*v+(8)*c+(2)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u10,u11,u16,u17,u18,u22,u23,u25,u28,u3]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u10,u16,u21,u22,u23,u24,u25,u28,u6]
-   ·linarith only[bad,u11,u16,u17,u18,u22,u23,u24,u28,u29,u3]
-   ·linarith only[bad,u11,u16,u17,u18,u22,u23,u24,u28,u29,u3]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u10,u11,u21,u23,u25,u29,u4,u6]
-    ·linarith only[bad,u10,u16,u21,u22,u23,u24,u25,u28,u6]
- ·unfold fee65
-  rw[if_pos (by omega : 0<G)]
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u1 : 0≤1-i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u6 : 0≤r := by clear * - hr0;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u16 : 0≤H-64 ∧ 0≤-(H-64) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u22 : 0≤e-i := by clear * - hi he ei;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((59)*K+(364)*r+(-42)*e+(-252)*G+(59)*i+(-512)*v+(152)*c+(42)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u10,u11,u12,u16,u17,u18,u23,u25,u28,u3]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·rcases u13 with u13|u13
-     ·rcases lt_or_ge G (151) with hh4|hh4
-      ·linarith only[bad,hh4,u12,u13,u16,u18,u21,u22,u23,u25,u28]
-      ·rcases lt_or_ge c (102) with hh5|hh5
-       ·linarith only[hh4,hh5,u16,u21]
-       ·rcases lt_or_ge G (153) with hh6|hh6
-        ·linarith only[bad,hh5,hh6,u12,u13,u16,u18,u22,u23,u25,u28]
-        ·rcases lt_or_ge c (103) with hh7|hh7
-         ·linarith only[hh6,hh7,u16,u21]
-         ·rcases lt_or_ge L (554) with hh8|hh8
-          ·linarith only[bad,hh7,hh8,u12,u13,u16,u18,u22,u23,u25,u28]
-          ·rcases lt_or_ge G (155) with hh9|hh9
-           ·linarith only[bad,hh7,hh8,hh9,u10,u12,u23,u25,u6]
-           ·rcases lt_or_ge c (104) with hh10|hh10
-            ·linarith only[hh10,hh9,u21]
-            ·linarith only[bad,hh10,u12,u13,u16,u18,u21,u22,u23,u25,u28]
-     ·linarith only[bad,u12,u13,u16,u21,u23,u25,u28,u3]
-   ·linarith only[bad,u1,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u10,u11,u12,u21,u23,u25,u29,u6]
-    ·rcases u13 with u13|u13
-     ·rcases lt_or_ge G (151) with hh4|hh4
-      ·linarith only[bad,hh4,u12,u13,u16,u18,u21,u22,u23,u25,u28]
-      ·rcases lt_or_ge c (102) with hh5|hh5
-       ·linarith only[hh4,hh5,u16,u21]
-       ·rcases lt_or_ge G (153) with hh6|hh6
-        ·linarith only[bad,hh5,hh6,u12,u13,u16,u18,u22,u23,u25,u28]
-        ·rcases lt_or_ge c (103) with hh7|hh7
-         ·linarith only[hh6,hh7,u16,u21]
-         ·rcases lt_or_ge L (554) with hh8|hh8
-          ·linarith only[bad,hh7,hh8,u12,u13,u16,u18,u22,u23,u25,u28]
-          ·rcases lt_or_ge G (155) with hh9|hh9
-           ·linarith only[bad,hh7,hh8,hh9,u10,u12,u23,u25,u6]
-           ·rcases lt_or_ge c (104) with hh10|hh10
-            ·linarith only[hh10,hh9,u21]
-            ·linarith only[bad,hh10,u12,u13,u16,u18,u21,u22,u23,u25,u28]
-     ·linarith only[bad,u12,u13,u16,u21,u23,u25,u28,u3]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u1 : 0≤1-i := by clear * - hi;omega
-  have u2 : 0≤v := by clear * - hv;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u16 : 0≤H-64 ∧ 0≤-(H-64) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u22 : 0≤e-i := by clear * - hi he ei;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((3)*K+(18)*r+(-21)*e+(-12)*G+(3)*i+(-26)*v+(10)*c+(2)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u11,u12,u16,u17,u18,u23,u25,u28,u3,u5]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u12,u16,u18,u21,u23,u25,u28,u3,u5]
-   ·linarith only[bad,u1,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u11,u16,u17,u18,u23,u24,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·rcases lt_or_ge e (1) with hh3|hh3
-     ·linarith only[bad,hh3,u11,u12,u18,u21,u23,u25,u29]
-     ·rcases lt_or_ge K (1) with hh4|hh4
-      ·rcases lt_or_ge i (1) with hh5|hh5
-       ·linarith only[hh3,hh4,hh5,u12,u18,u2,u23]
-       ·rcases lt_or_ge K (0) with hh6|hh6
-        ·linarith only[hh6,u1,u12,u18,u2,u22,u23]
-        ·linarith only[bad,hh5,hh6,u11,u12,u21,u29,u3,u5]
-      ·rcases u13 with u13|u13
-       ·linarith only[bad,hh4,u0,u11,u12,u13,u21,u29,u5]
-       ·rcases lt_or_ge K (2) with hh6|hh6
-        ·linarith only[hh6,u13,u23]
-        ·rcases lt_or_ge v (1) with hh7|hh7
-         ·linarith only[bad,hh6,hh7,u0,u11,u12,u21,u29,u5]
-         ·rcases lt_or_ge ((r-e)/2) (1) with hh8|hh8
-          ·linarith only[hh7,hh8,u14,u25,u5]
-          ·linarith only[bad,hh8,u11,u14,u18,u21,u23,u24,u29,u5]
-    ·linarith only[bad,u12,u16,u18,u21,u23,u25,u28,u3,u5]
- ·unfold fee65
-  rw[if_pos (by omega : 0<G)]
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u4 : 0≤e := by clear * - he;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u6 : 0≤r := by clear * - hr0;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u16 : 0≤H-128 ∧ 0≤-(H-128) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((57)*K+(365)*r+(84)*e+(-252)*G+(389)*i+(-511)*v+(153)*c+(42)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u0,u10,u11,u16,u17,u18,u23,u24,u25,u28]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u0,u10,u16,u21,u23,u24,u25,u28,u6]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u23,u24,u28,u29,u3]
-   ·linarith only[bad,u11,u16,u17,u18,u23,u24,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u0,u10,u11,u21,u23,u25,u29,u4,u6]
-    ·linarith only[bad,u0,u10,u16,u21,u23,u24,u25,u28,u6]
- ·unfold fee65
-  rw[if_pos (by omega : 0<G)]
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u6 : 0≤r := by clear * - hr0;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u16 : 0≤H-128 ∧ 0≤-(H-128) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((15)*K+(96)*r+(-19)*e+(-66)*G+(101)*i+(-135)*v+(40)*c+(11)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u0,u11,u16,u17,u18,u23,u24,u25,u28,u5]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u0,u10,u12,u16,u18,u21,u23,u25,u28]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u11,u16,u17,u18,u23,u24,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u0,u10,u11,u12,u21,u23,u25,u29,u6]
-    ·linarith only[bad,u0,u10,u12,u16,u18,u21,u23,u25,u28]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u2 : 0≤v := by clear * - hv;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u16 : 0≤H-128 ∧ 0≤-(H-128) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((126)*K+(821)*r+(-946)*e+(-558)*G+(873)*i+(-1146)*v+(338)*c+(93)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u0,u11,u12,u16,u17,u18,u23,u25,u28,u5]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·rcases lt_or_ge K (1) with hh17|hh17
-     ·linarith only[bad,hh17,u12,u16,u18,u21,u23,u28,u3,u5]
-     ·rcases u13 with u13|u13
-      ·rcases lt_or_ge c (205) with hh19|hh19
-       ·linarith only[bad,hh17,hh19,u0,u12,u13,u16,u21,u28,u5]
-       ·linarith only[bad,hh17,hh19,u0,u12,u13,u16,u21,u28,u5]
-      ·rcases lt_or_ge K (2) with hh19|hh19
-       ·linarith only[hh19,u13,u23]
-       ·rcases lt_or_ge v (1) with hh20|hh20
-        ·linarith only[bad,hh19,hh20,u0,u12,u16,u21,u28,u5]
-        ·rcases lt_or_ge ((r-e)/2) (1) with hh21|hh21
-         ·linarith only[hh20,hh21,u14,u25,u5]
-         ·linarith only[bad,hh21,u0,u14,u16,u18,u21,u23,u28,u3,u5]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u11,u16,u17,u18,u23,u24,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·rcases lt_or_ge e (1) with hh3|hh3
-     ·linarith only[bad,hh3,u0,u11,u12,u18,u21,u23,u25,u29]
-     ·rcases lt_or_ge K (1) with hh4|hh4
-      ·linarith only[bad,hh3,hh4,u11,u12,u18,u2,u21,u23,u29]
-      ·rcases u13 with u13|u13
-       ·linarith only[bad,hh4,u0,u11,u12,u13,u21,u29,u5]
-       ·rcases lt_or_ge K (2) with hh6|hh6
-        ·linarith only[hh6,u13,u23]
-        ·rcases lt_or_ge v (1) with hh7|hh7
-         ·linarith only[bad,hh6,hh7,u0,u11,u12,u21,u29,u5]
-         ·rcases lt_or_ge ((r-e)/2) (1) with hh8|hh8
-          ·linarith only[hh7,hh8,u14,u25,u5]
-          ·linarith only[bad,hh8,u0,u11,u14,u18,u21,u23,u24,u29,u5]
-    ·rcases lt_or_ge K (1) with hh17|hh17
-     ·linarith only[bad,hh17,u12,u16,u18,u21,u23,u28,u3,u5]
-     ·rcases u13 with u13|u13
-      ·rcases lt_or_ge c (205) with hh19|hh19
-       ·linarith only[bad,hh17,hh19,u0,u12,u13,u16,u21,u28,u5]
-       ·linarith only[bad,hh17,hh19,u0,u12,u13,u16,u21,u28,u5]
-      ·rcases lt_or_ge K (2) with hh19|hh19
-       ·linarith only[hh19,u13,u23]
-       ·rcases lt_or_ge v (1) with hh20|hh20
-        ·linarith only[bad,hh19,hh20,u0,u12,u16,u21,u28,u5]
-        ·rcases lt_or_ge ((r-e)/2) (1) with hh21|hh21
-         ·linarith only[hh20,hh21,u14,u25,u5]
-         ·linarith only[bad,hh21,u0,u14,u16,u18,u21,u23,u28,u3,u5]
- ·unfold fee65
-  rw[if_pos (by omega : 0<G)]
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u6 : 0≤r := by clear * - hr0;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u16 : 0≤H-256 ∧ 0≤-(H-256) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((20)*K+(131)*r+(-30)*e+(-90)*G+(141)*i+(-180)*v+(55)*c+(15)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u0,u11,u12,u16,u17,u18,u23,u25,u28,u5]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u0,u10,u12,u16,u18,u21,u23,u25,u28]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u0,u10,u11,u12,u21,u23,u25,u29,u6]
-    ·linarith only[bad,u0,u10,u12,u16,u18,u21,u23,u25,u28]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u16 : 0≤H-256 ∧ 0≤-(H-256) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((35)*K+(228)*r+(-249)*e+(-156)*G+(219)*i+(-319)*v+(96)*c+(26)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u0,u11,u16,u17,u18,u23,u24,u25,u28,u5]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u0,u12,u16,u18,u21,u23,u25,u28,u5]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·rcases lt_or_ge e (1) with hh3|hh3
-     ·linarith only[bad,hh3,u0,u11,u12,u18,u21,u23,u25,u29]
-     ·rcases lt_or_ge K (1) with hh4|hh4
-      ·linarith only[bad,hh3,hh4,u11,u12,u18,u21,u23,u29,u3]
-      ·rcases u13 with u13|u13
-       ·linarith only[bad,hh4,u0,u11,u12,u13,u21,u29,u5]
-       ·rcases lt_or_ge K (2) with hh6|hh6
-        ·linarith only[hh6,u13,u23]
-        ·rcases lt_or_ge v (1) with hh7|hh7
-         ·linarith only[bad,hh6,hh7,u0,u11,u12,u21,u29,u5]
-         ·rcases lt_or_ge ((r-e)/2) (1) with hh8|hh8
-          ·linarith only[hh7,hh8,u14,u25,u5]
-          ·linarith only[bad,hh8,u0,u11,u14,u18,u21,u23,u24,u29,u5]
-    ·linarith only[bad,u0,u12,u16,u18,u21,u23,u25,u28,u5]
- ·unfold fee65
-  rw[if_pos (by omega : 0<G)]
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u1 : 0≤1-i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u6 : 0≤r := by clear * - hr0;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u16 : 0≤H-512 ∧ 0≤-(H-512) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u22 : 0≤e-i := by clear * - hi he ei;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((16)*K+(105)*r+(-15)*e+(-72)*G+(16)*i+(-152)*v+(44)*c+(12)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u10,u11,u12,u16,u17,u18,u23,u25,u28,u3]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u10,u12,u16,u21,u22,u23,u25,u28,u3]
-   ·linarith only[bad,u1,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·linarith only[bad,u10,u11,u12,u21,u23,u25,u29,u6]
-    ·linarith only[bad,u10,u12,u16,u21,u22,u23,u25,u28,u3]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u1 : 0≤1-i := by clear * - hi;omega
-  have u2 : 0≤v := by clear * - hv;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u16 : 0≤H-512 ∧ 0≤-(H-512) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u22 : 0≤e-i := by clear * - hi he ei;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((23)*K+(149)*r+(-172)*e+(-102)*G+(23)*i+(-208)*v+(62)*c+(17)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u11,u12,u16,u17,u18,u23,u25,u28,u3,u5]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u12,u16,u18,u21,u23,u25,u28,u3,u5]
-   ·linarith only[bad,u1,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u11,u16,u17,u18,u23,u24,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·rcases lt_or_ge e (1) with hh3|hh3
-     ·linarith only[bad,hh3,u11,u12,u18,u21,u23,u25,u29]
-     ·rcases lt_or_ge K (1) with hh4|hh4
-      ·rcases lt_or_ge i (1) with hh5|hh5
-       ·linarith only[hh3,hh4,hh5,u12,u18,u2,u23]
-       ·rcases lt_or_ge K (0) with hh6|hh6
-        ·linarith only[hh6,u1,u12,u18,u2,u22,u23]
-        ·linarith only[bad,hh5,hh6,u11,u12,u21,u29,u3,u5]
-      ·rcases u13 with u13|u13
-       ·linarith only[bad,hh4,u0,u11,u12,u13,u21,u29,u5]
-       ·rcases lt_or_ge K (2) with hh6|hh6
-        ·linarith only[hh6,u13,u23]
-        ·rcases lt_or_ge v (1) with hh7|hh7
-         ·linarith only[bad,hh6,hh7,u0,u11,u12,u21,u29,u5]
-         ·rcases lt_or_ge ((r-e)/2) (1) with hh8|hh8
-          ·linarith only[hh7,hh8,u14,u25,u5]
-          ·linarith only[bad,hh8,u11,u14,u18,u21,u23,u24,u29,u5]
-    ·linarith only[bad,u12,u16,u18,u21,u23,u25,u28,u3,u5]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u1 : 0≤1-i := by clear * - hi;omega
-  have u2 : 0≤v := by clear * - hv;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u12 : 0≤r-e := by clear * - he hr0 hp;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u16 : 0≤H-1024 := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - pos;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u22 : 0≤e-i := by clear * - hi he ei;omega
-  have u23 : 0≤K-r+w ∧ 0≤-(K-r+w) := by clear * - kr;omega
-  have u24 : 0≤e-v := by clear * - hi hv he sv;omega
-  have u25 : 0≤r-2*v := by clear * - hi hv hvr hr0;omega
-  have u28 : 0≤L+H-4*(2*G-w-r) ∨ 0≤L+H-4*G+2*(r+i) := by clear * - l2;omega
-  have u29 : 0≤G-H-1 ∨ 0≤3*H-4*(2*G-w-r) ∨ 0≤3*H-4*G+2*(r+i) ∨ 0≤L-6*H := by clear * - pos l3;omega
-  by_contra! bad65
-  have bad : 0≤-1-((50)*K+(324)*r+(-374)*e+(-222)*G+(50)*i+(-453)*v+(137)*c+(37)*L) := by clear * - bad65;omega
-  rcases u28 with u28|u28
-  ·linarith only[bad,u11,u12,u16,u17,u18,u23,u25,u28,u3,u5]
-  ·rcases u29 with u29|u29|u29|u29
-   ·rcases u21 with u21|u21
-    ·linarith only[u21,u29]
-    ·linarith only[bad,u12,u16,u18,u21,u23,u25,u28,u3,u5]
-   ·linarith only[bad,u1,u11,u16,u17,u18,u23,u28,u29,u3,u5]
-   ·linarith only[bad,u11,u16,u17,u18,u23,u24,u28,u29,u3,u5]
-   ·rcases u21 with u21|u21
-    ·rcases lt_or_ge e (1) with hh3|hh3
-     ·linarith only[bad,hh3,u11,u12,u18,u21,u23,u25,u29]
-     ·rcases lt_or_ge K (1) with hh4|hh4
-      ·rcases lt_or_ge i (1) with hh5|hh5
-       ·linarith only[hh3,hh4,hh5,u12,u18,u2,u23]
-       ·rcases lt_or_ge K (0) with hh6|hh6
-        ·linarith only[hh6,u1,u12,u18,u2,u22,u23]
-        ·linarith only[bad,hh5,hh6,u11,u12,u21,u29,u3,u5]
-      ·rcases u13 with u13|u13
-       ·linarith only[bad,hh4,u0,u11,u12,u13,u21,u29,u5]
-       ·rcases lt_or_ge K (2) with hh6|hh6
-        ·linarith only[hh6,u13,u23]
-        ·rcases lt_or_ge v (1) with hh7|hh7
-         ·linarith only[bad,hh6,hh7,u0,u11,u12,u21,u29,u5]
-         ·rcases lt_or_ge ((r-e)/2) (1) with hh8|hh8
-          ·linarith only[hh7,hh8,u14,u25,u5]
-          ·linarith only[bad,hh8,u11,u14,u18,u21,u23,u24,u29,u5]
-    ·linarith only[bad,u12,u16,u18,u21,u23,u25,u28,u3,u5]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end
-end Batch68WallNear67
 
-section Batch68WallPrice64
-set_option linter.all false
+private noncomputable def fr4:FQ.R:=.le (.k 0) (.v 4)
+
+
+
+
+private noncomputable def fr9:FQ.R:=.lt (.v 0) (.k 1)
+
+
+private noncomputable def fr12:FQ.R:=.le (.k 0) (.neg (.v 5))
+
+
+
+private noncomputable def fr16:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def fr17:FQ.R:=.le (.k 0) (.v 6)
+
+
+private noncomputable def fr20:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 2))
+private noncomputable def fr21:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 5)) (.v 4))
+
+
+private noncomputable def fr24:FQ.R:=.le (.k 0) (.add (.v 0) (.v 4))
+
+private noncomputable def fr26:FQ.R:=.le (.k 0) (.v 8)
+
+
+
+
+
+
+
+
+
+
+
+
+private noncomputable def fr39:FQ.R:=.lt (.v 4) (.k 1)
+
+
+private noncomputable def fr42:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 10 (.v 0)) (.mul 62 (.v 1))) (.mul (-68) (.v 2))) (.mul (-42) (.v 3))) (.mul 10 (.v 4))) (.mul (-144) (.v 5))) (.mul 27 (.v 6))) (.mul 7 (.v 7))))
+private noncomputable def fr43:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 0) (.v 1)) (.mul 2 (.v 2))))
+private noncomputable def fr44:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 1))
+
+
+
+
+private noncomputable def fr49:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 9)))
+
+
+
+
+
+
+
+private noncomputable def fr57:FQ.R:=.ge (.v 0) (.k 1)
+
+private noncomputable def fr59:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 3 (.v 0)) (.mul 17 (.v 1))) (.mul 5 (.v 2))) (.mul (-12) (.v 3))) (.mul 3 (.v 4))) (.mul (-40) (.v 5))) (.mul 8 (.v 6))) (.mul 2 (.v 7))))
+private noncomputable def fr60:FQ.R:=.le (.k 0) (.v 2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+private noncomputable def fr77:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 9))))
+
+private noncomputable def fr79:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 8)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+private noncomputable def fr100:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 126 (.v 0)) (.mul 821 (.v 1))) (.mul (-946) (.v 2))) (.mul (-558) (.v 3))) (.mul 873 (.v 4))) (.mul (-1146) (.v 5))) (.mul 338 (.v 6))) (.mul 93 (.v 7))))
+
+
+
+
+
+private noncomputable def fr106:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 35 (.v 0)) (.mul 228 (.v 1))) (.mul (-249) (.v 2))) (.mul (-156) (.v 3))) (.mul 219 (.v 4))) (.mul (-319) (.v 5))) (.mul 96 (.v 6))) (.mul 26 (.v 7))))
+
+
+
+
+
+
+private noncomputable def fr113:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 23 (.v 0)) (.mul 149 (.v 1))) (.mul (-172) (.v 2))) (.mul (-102) (.v 3))) (.mul 23 (.v 4))) (.mul (-208) (.v 5))) (.mul 62 (.v 6))) (.mul 17 (.v 7))))
+
+private noncomputable def fr115:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 50 (.v 0)) (.mul 324 (.v 1))) (.mul (-374) (.v 2))) (.mul (-222) (.v 3))) (.mul 50 (.v 4))) (.mul (-453) (.v 5))) (.mul 137 (.v 6))) (.mul 37 (.v 7))))
+private noncomputable def fr116:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 0)) (.k 1))
+private noncomputable def fr117:FQ.R:=.le (.k 0) (.sub (.v 0) (.v 1))
+
+
+
+
+
+
+private noncomputable def fr124:FQ.R:=.le (.k 0) (.sub (.v 3) (.k 16))
+private noncomputable def fr125:FQ.R:=.le (.k 0) (.sub (.v 9) (.v 3))
+
+private noncomputable def fr127:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 0)) (.v 8)) (.mul 4 (.v 5))) (.mul 3 (.v 4)))
+
+
+private noncomputable def fr130:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 3 (.v 0)) (.mul 17 (.v 1))) (.mul (-6) (.v 2))) (.mul (-12) (.v 3))) (.mul 3 (.v 4))) (.mul (-25) (.v 5))) (.mul 8 (.v 6))) (.mul 2 (.v 7))))
+
+private noncomputable def fr132:FQ.R:=.le (.k 0) (.sub (.v 3) (.v 9))
+private noncomputable def fr133:FQ.R:=.le (.k 0) (.sub (.v 9) (.k 32))
+private noncomputable def fr134:FQ.R:=.le (.k 0) (.sub (.sub (.v 0) (.v 1)) (.k 1))
+private noncomputable def fr135:FQ.R:=.le (.k 0) (.sub (.v 1) (.v 0))
+
+
+private noncomputable def fr138:FQ.R:=.le (.k 0) (.sub (.mul 3 (.v 6)) (.mul 2 (.v 3)))
+private noncomputable def fr139:FQ.R:=.le (.k 0) (.sub (.v 3) (.mul 2 (.v 9)))
+private noncomputable def fr140:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 4))
+
+
+private noncomputable def fr143:FQ.R:=.le (.k 0) (.sub (.v 2) (.v 5))
+
+
+
+
+private noncomputable def fr148:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 0)) (.v 5)) (.mul 4 (.v 4))) (.mul 3 (.v 3)))
+
+private noncomputable def fr150:FQ.R:=.lt (.v 3) (.k 1)
+private noncomputable def fr151:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 3))
+
+
+
+private noncomputable def fr155:FQ.R:=.ge (.v 4) (.k 1)
+
+private noncomputable def fr157:FQ.R:=.le (.k 0) (.sub (.v 8) (.v 3))
+
+
+
+private noncomputable def fr161:FQ.R:=.le (.k 0) (.sub (.v 5) (.k 32))
+
+
+private noncomputable def fr164:FQ.R:=.le (.k 0) (.neg (.sub (.v 10) (.k 32)))
+private noncomputable def fr165:FQ.R:=.le (.k 0) (.sub (.v 10) (.v 3))
+
+
+
+
+
+private noncomputable def fr171:FQ.R:=.le (.k 0) (.sub (.sub (.mul 30 (.v 6)) (.mul 15 (.v 3))) (.mul 12 (.v 10)))
+private noncomputable def fr172:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 32))
+
+private noncomputable def fr174:FQ.R:=.le (.k 0) (.neg (.sub (.v 9) (.k 32)))
+
+
+
+
+
+
+
+private noncomputable def fr182:FQ.R:=.le (.k 0) (.sub (.sub (.mul 2 (.v 0)) (.v 4)) (.k 4))
+
+
+
+private noncomputable def fr186:FQ.R:=.le (.k 0) (.sub (.v 2) (.v 4))
+private noncomputable def fr187:FQ.R:=.le (.k 0) (.sub (.sub (.mul 30 (.v 6)) (.mul 15 (.v 3))) (.mul 12 (.v 9)))
+private noncomputable def fr188:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 3 (.v 0)) (.mul 17 (.v 1))) (.mul 5 (.v 2))) (.mul (-12) (.v 3))) (.mul 3 (.v 4))) (.mul (-24) (.v 5))) (.mul 8 (.v 6))) (.mul 2 (.v 7))))
+private noncomputable def fr189:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 59 (.v 0)) (.mul 364 (.v 1))) (.mul (-42) (.v 2))) (.mul (-252) (.v 3))) (.mul 59 (.v 4))) (.mul (-512) (.v 5))) (.mul 152 (.v 6))) (.mul 42 (.v 7))))
+
+
+
+
+
+
+private noncomputable def fr196:FQ.R:=.le (.k 0) (.neg (.sub (.v 9) (.k 64)))
+
+
+
+
+
+
+
+
+
+
+
+
+private noncomputable def fr209:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 57 (.v 0)) (.mul 365 (.v 1))) (.mul 84 (.v 2))) (.mul (-252) (.v 3))) (.mul 389 (.v 4))) (.mul (-511) (.v 5))) (.mul 153 (.v 6))) (.mul 42 (.v 7))))
+private noncomputable def fr210:FQ.R:=.le (.k 0) (.sub (.v 9) (.k 128))
+private noncomputable def fr211:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 15 (.v 0)) (.mul 96 (.v 1))) (.mul (-19) (.v 2))) (.mul (-66) (.v 3))) (.mul 101 (.v 4))) (.mul (-135) (.v 5))) (.mul 40 (.v 6))) (.mul 11 (.v 7))))
+private noncomputable def fr212:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def fr213:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 20 (.v 0)) (.mul 131 (.v 1))) (.mul (-30) (.v 2))) (.mul (-90) (.v 3))) (.mul 141 (.v 4))) (.mul (-180) (.v 5))) (.mul 55 (.v 6))) (.mul 15 (.v 7))))
+private noncomputable def fr214:FQ.R:=.le (.k 0) (.sub (.v 9) (.k 256))
+private noncomputable def fr215:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 16 (.v 0)) (.mul 105 (.v 1))) (.mul (-15) (.v 2))) (.mul (-72) (.v 3))) (.mul 16 (.v 4))) (.mul (-152) (.v 5))) (.mul 44 (.v 6))) (.mul 12 (.v 7))))
+private noncomputable def fr216:FQ.R:=.le (.k 0) (.sub (.v 9) (.k 512))
+
+private noncomputable def fr218:FQ.R:=.le (.k 0) (.add (.v 7) (.v 8))
+private noncomputable def fr219:FQ.R:=.le (.k 0) (.sub (.v 1) (.v 3))
+private noncomputable def fr220:FQ.R:=.le (.k 0) (.sub (.v 3) (.v 8))
+private noncomputable def fr221:FQ.R:=.le (.k 0) (.sub (.v 8) (.k 32))
+private noncomputable def fr222:FQ.R:=.le (.k 0) (.sub (.v 8) (.k 64))
+private noncomputable def fr223:FQ.R:=.le (.k 0) (.sub (.v 8) (.k 128))
+private noncomputable def fr224:FQ.R:=.le (.k 0) (.sub (.v 8) (.k 256))
+private noncomputable def fr225:FQ.R:=.le (.k 0) (.sub (.v 8) (.k 512))
+private noncomputable def fr226:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 6) (.mul 2 (.v 5))) (.v 2)) (.v 4))
+private noncomputable def fr227:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 0))
+private noncomputable def fr228:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 4)) (.v 0)) (.mul 4 (.v 1))) (.v 6))
+private noncomputable def fr229:FQ.R:=.le (.k 0) (.sub (.v 5) (.v 3))
+private noncomputable def fr230:FQ.R:=.lt (.v 4) (.k 11)
+private noncomputable def fr231:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 8)) (.v 9)) (.mul 4 (.v 1))) (.mul 3 (.v 0)))
+private noncomputable def fr232:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 9) (.mul 2 (.v 7))) (.v 3)) (.v 6))
+private noncomputable def fr233:FQ.R:=.le (.k 0) (.add (.v 10) (.v 4))
+private noncomputable def fr234:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 2 (.v 8)) (.mul 8 (.v 6))) (.mul (-6) (.v 2))) (.mul (-6) (.v 7))) (.mul 12 (.v 0))) (.mul (-12) (.v 1))) (.mul 4 (.v 5))) (.mul 1 (.v 10))))
+private noncomputable def fr235:FQ.R:=.le (.k 0) (.sub (.sub (.v 9) (.v 6)) (.k 1))
+private noncomputable def fr236:FQ.R:=.le (.k 0) (.sub (.v 4) (.k 16))
+private noncomputable def fr237:FQ.R:=.le (.k 0) (.sub (.v 7) (.mul 4 (.add (.sub (.v 8) (.v 6)) (.v 9))))
+private noncomputable def fr238:FQ.R:=.le (.k 0) (.sub (.v 7) (.v 4))
+private noncomputable def fr239:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def fr240:FQ.R:=.ge (.v 8) (.k 21)
+private noncomputable def fr241:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 7)) (.v 8)) (.mul 4 (.v 1))) (.mul 3 (.v 0)))
+private noncomputable def fr242:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 4) (.v 2)) (.mul 2 (.v 5))))
+private noncomputable def fr243:FQ.R:=.le (.k 0) (.neg (.sub (.v 3) (.k 16)))
+private noncomputable def fr244:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 6)) (.mul 4 (.add (.sub (.v 7) (.v 4)) (.v 8))))
+private noncomputable def fr245:FQ.R:=.le (.k 0) (.sub (.v 3) (.v 6))
+private noncomputable def fr246:FQ.R:=.lt (.v 5) (.k 6)
+private noncomputable def fr247:FQ.R:=.ge (.v 5) (.k 11)
+private noncomputable def fr248:FQ.R:=.le (.k 0) (.add (.v 9) (.v 3))
+private noncomputable def fr249:FQ.R:=.le (.k 0) (.sub (.mul 4 (.add (.sub (.v 7) (.v 5)) (.v 8))) (.mul 5 (.v 6)))
+private noncomputable def fr250:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.mul 2 (.v 7)) (.mul 8 (.v 5))) (.mul (-6) (.v 2))) (.mul (-6) (.v 6))) (.mul 12 (.v 0))) (.mul (-12) (.v 1))) (.mul 4 (.v 4))) (.mul 1 (.v 9))))
+private noncomputable def fr251:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 1)) (.v 0))
+private noncomputable def fr252:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 0)) (.v 9)) (.mul 4 (.v 5))) (.mul 3 (.v 4)))
+private noncomputable def fr253:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 9) (.mul 2 (.v 3))) (.v 8)) (.v 1))
+private noncomputable def fr254:FQ.R:=.le (.k 0) (.add (.v 7) (.v 10))
+private noncomputable def fr255:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.mul 4 (.v 3)) (.mul 4 (.v 1))) (.mul 2 (.v 2))) (.mul 5 (.v 4))) (.k 2)) (.mul 5 (.v 9)))
+private noncomputable def fr256:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 1)) (.v 4)) (.mul 4 (.v 5))) (.v 9))
+private noncomputable def fr257:FQ.R:=.le (.k 0) (.sub (.v 3) (.mul 2 (.v 10)))
+private noncomputable def fr258:FQ.R:=.le (.k 0) (.sub (.v 3) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 9))))
+private noncomputable def fr259:FQ.R:=.le (.k 0) (.sub (.v 3) (.v 10))
+private noncomputable def fr260:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 3) (.v 0)) (.v 1)) (.v 9))
+private noncomputable def fr261:FQ.R:=.le (.k 0) (.sub (.v 8) (.v 5))
+private noncomputable def fr262:FQ.R:=.le (.k 0) (.v 7)
+private noncomputable def fr263:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 0)) (.v 7)) (.mul 4 (.v 5))) (.mul 3 (.v 4)))
+private noncomputable def fr264:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 7) (.mul 2 (.v 3))) (.v 6)) (.v 1))
+private noncomputable def fr265:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 8))))
+private noncomputable def fr266:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 3)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 7))))
+private noncomputable def fr267:FQ.R:=.lt (.v 8) (.k 11)
+private noncomputable def fr268:FQ.R:=.ge (.v 8) (.k 11)
+private noncomputable def fr269:FQ.R:=.lt (.v 1) (.k 23)
+private noncomputable def fr270:FQ.R:=.ge (.v 1) (.k 23)
+private noncomputable def fr271:FQ.R:=.le (.k 0) (.add (.v 7) (.v 9))
+private noncomputable def fr272:FQ.R:=.le (.k 0) (.sub (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 8))) (.mul 5 (.v 3)))
+private noncomputable def fr273:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 5) (.mul 2 (.v 3))) (.v 4)) (.v 1))
+private noncomputable def fr274:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 6))))
+private noncomputable def fr275:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 3)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 5))))
+private noncomputable def fr276:FQ.R:=.le (.k 0) (.sub (.sub (.mul 2 (.v 0)) (.v 5)) (.k 4))
+private noncomputable def fr277:FQ.R:=.le (.k 0) (.sub (.v 3) (.v 7))
+private noncomputable def fr278:FQ.R:=.le (.k 0) (.sub (.v 4) (.k 1))
+private noncomputable def fr279:FQ.R:=.le (.k 0) (.sub (.v 7) (.k 32))
+private noncomputable def fr280:FQ.R:=.lt (.v 6) (.k 12)
+private noncomputable def fr281:FQ.R:=.ge (.v 10) (.k 12)
+private noncomputable def fr282:FQ.R:=.le (.k 0) (.add (.v 7) (.v 11))
+private noncomputable def fr283:FQ.R:=.le (.k 0) (.neg (.sub (.v 11) (.k 32)))
+private noncomputable def fr284:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 3)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 9))))
+private noncomputable def fr285:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 10)))
+private noncomputable def fr286:FQ.R:=.le (.k 0) (.sub (.v 11) (.v 3))
+private noncomputable def fr287:FQ.R:=.le (.k 0) (.sub (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 9))) (.mul 5 (.v 3)))
+private noncomputable def fr288:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.v 1)) (.v 9)) (.mul 2 (.v 3)))
+private noncomputable def fr289:FQ.R:=.ge (.v 9) (.k 11)
+private noncomputable def fr290:FQ.R:=.lt (.v 0) (.k 21)
+private noncomputable def fr291:FQ.R:=.ge (.v 0) (.k 21)
+private noncomputable def fr292:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 4) (.mul 2 (.v 2))) (.v 3)) (.v 1))
+private noncomputable def fr293:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 2)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 4))))
+private noncomputable def fr294:FQ.R:=.le (.k 0) (.sub (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 4))) (.mul 5 (.v 2)))
+private noncomputable def fr295:FQ.R:=.le (.k 0) (.sub (.v 3) (.k 1))
+private noncomputable def fr296:FQ.R:=.lt (.v 0) (.k 23)
+private noncomputable def fr297:FQ.R:=.ge (.v 0) (.k 23)
+private noncomputable def fr298:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 64))
+private noncomputable def fr299:FQ.R:=.le (.k 0) (.sub (.sub (.v 9) (.v 1)) (.k 1))
+private noncomputable def fr300:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 0)) (.v 6)) (.mul 4 (.v 4))) (.mul 3 (.v 3)))
+private noncomputable def fr301:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 6) (.mul 2 (.v 2))) (.v 5)) (.v 1))
+private noncomputable def fr302:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 2)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 6))))
+private noncomputable def fr303:FQ.R:=.le (.k 0) (.sub (.v 2) (.v 7))
+private noncomputable def fr304:FQ.R:=.le (.k 0) (.sub (.v 7) (.k 64))
+private noncomputable def fr305:FQ.R:=.lt (.v 1) (.k 45)
+private noncomputable def fr306:FQ.R:=.ge (.v 1) (.k 45)
+private noncomputable def fr307:FQ.R:=.lt (.v 0) (.k 42)
+private noncomputable def fr308:FQ.R:=.lt (.v 9) (.k 23)
+private noncomputable def fr309:FQ.R:=.lt (.v 8) (.k 85)
+private noncomputable def fr310:FQ.R:=.ge (.v 8) (.k 85)
+private noncomputable def fr311:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 3)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 8))))
+private noncomputable def fr312:FQ.R:=.ge (.v 9) (.k 23)
+private noncomputable def fr313:FQ.R:=.le (.k 0) (.neg (.sub (.v 10) (.k 64)))
+private noncomputable def fr314:FQ.R:=.le (.k 0) (.sub (.v 5) (.k 64))
+private noncomputable def fr315:FQ.R:=.lt (.v 0) (.k 44)
+private noncomputable def fr316:FQ.R:=.ge (.v 0) (.k 44)
+private noncomputable def fr317:FQ.R:=.lt (.v 1) (.k 47)
+private noncomputable def fr318:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 5) (.mul 2 (.v 1))) (.v 4)) (.v 0))
+private noncomputable def fr319:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 0)) (.v 2)) (.mul 4 (.v 3))) (.v 5))
+private noncomputable def fr320:FQ.R:=.le (.k 0) (.sub (.v 1) (.v 6))
+private noncomputable def fr321:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 64))
+private noncomputable def fr322:FQ.R:=.lt (.v 0) (.k 43)
+private noncomputable def fr323:FQ.R:=.le (.k 0) (.add (.add (.sub (.mul 4 (.v 0)) (.mul 2 (.v 9))) (.v 1)) (.mul 6 (.v 4)))
+private noncomputable def fr324:FQ.R:=.ge (.v 1) (.k 43)
+private noncomputable def fr325:FQ.R:=.le (.k 0) (.sub (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 5))) (.mul 5 (.v 2)))
+private noncomputable def fr326:FQ.R:=.le (.k 0) (.sub (.v 2) (.v 6))
+private noncomputable def fr327:FQ.R:=.ge (.v 0) (.k 42)
+private noncomputable def fr328:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 10))))
+private noncomputable def fr329:FQ.R:=.le (.k 0) (.sub (.v 11) (.k 64))
+private noncomputable def fr330:FQ.R:=.le (.k 0) (.sub (.v 3) (.v 11))
+private noncomputable def fr331:FQ.R:=.lt (.v 10) (.k 23)
+private noncomputable def fr332:FQ.R:=.lt (.v 9) (.k 83)
+private noncomputable def fr333:FQ.R:=.ge (.v 0) (.k 43)
+private noncomputable def fr334:FQ.R:=.ge (.v 8) (.k 23)
+private noncomputable def fr335:FQ.R:=.ge (.v 4) (.k 83)
+private noncomputable def fr336:FQ.R:=.le (.k 0) (.neg (.add (.sub (.sub (.v 4) (.mul 2 (.v 2))) (.v 3)) (.v 1)))
+private noncomputable def fr337:FQ.R:=.le (.k 0) (.neg (.sub (.v 5) (.k 64)))
+private noncomputable def fr338:FQ.R:=.le (.k 0) (.sub (.v 5) (.v 2))
+private noncomputable def fr339:FQ.R:=.le (.k 0) (.sub (.sub (.mul 2 (.v 0)) (.v 9)) (.k 4))
+private noncomputable def fr340:FQ.R:=.le (.k 0) (.sub (.v 8) (.k 1))
+private noncomputable def fr341:FQ.R:=.lt (.v 0) (.k 41)
+private noncomputable def fr342:FQ.R:=.ge (.v 0) (.k 41)
+private noncomputable def fr343:FQ.R:=.le (.k 0) (.neg (.sub (.v 8) (.k 64)))
+private noncomputable def fr344:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 0)) (.v 10)) (.mul 4 (.v 5))) (.mul 3 (.v 4)))
+private noncomputable def fr345:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 10) (.mul 2 (.v 3))) (.v 8)) (.v 1))
+private noncomputable def fr346:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.mul 4 (.v 3)) (.mul 4 (.v 1))) (.mul 2 (.v 2))) (.mul 5 (.v 4))) (.k 2)) (.mul 5 (.v 10)))
+private noncomputable def fr347:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 1)) (.v 4)) (.mul 4 (.v 5))) (.v 10))
+private noncomputable def fr348:FQ.R:=.le (.k 0) (.sub (.sub (.v 10) (.v 1)) (.k 1))
+private noncomputable def fr349:FQ.R:=.le (.k 0) (.sub (.v 3) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 10))))
+private noncomputable def fr350:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 3) (.v 0)) (.v 1)) (.v 10))
+private noncomputable def fr351:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 3)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 10))))
+private noncomputable def fr352:FQ.R:=.lt (.v 1) (.k 90)
+private noncomputable def fr353:FQ.R:=.ge (.v 1) (.k 90)
+private noncomputable def fr354:FQ.R:=.le (.k 0) (.neg (.sub (.v 9) (.k 128)))
+private noncomputable def fr355:FQ.R:=.le (.k 0) (.sub (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 10))) (.mul 5 (.v 3)))
+private noncomputable def fr356:FQ.R:=.lt (.v 0) (.k 84)
+private noncomputable def fr357:FQ.R:=.ge (.v 0) (.k 84)
+private noncomputable def fr358:FQ.R:=.lt (.v 1) (.k 91)
+private noncomputable def fr359:FQ.R:=.ge (.v 1) (.k 91)
+private noncomputable def fr360:FQ.R:=.lt (.v 0) (.k 85)
+private noncomputable def fr361:FQ.R:=.ge (.v 0) (.k 85)
+private noncomputable def fr362:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 0)) (.v 11)) (.mul 4 (.v 5))) (.mul 3 (.v 4)))
+private noncomputable def fr363:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 11) (.mul 2 (.v 3))) (.v 8)) (.v 1))
+private noncomputable def fr364:FQ.R:=.le (.k 0) (.neg (.sub (.v 10) (.k 128)))
+private noncomputable def fr365:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 3)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 11))))
+private noncomputable def fr366:FQ.R:=.lt (.v 9) (.k 46)
+private noncomputable def fr367:FQ.R:=.ge (.v 8) (.k 46)
+private noncomputable def fr368:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.v 1)) (.v 10)) (.mul 2 (.v 3)))
+private noncomputable def fr369:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 128))
+private noncomputable def fr370:FQ.R:=.lt (.v 0) (.k 83)
+private noncomputable def fr371:FQ.R:=.ge (.v 0) (.k 83)
+private noncomputable def fr372:FQ.R:=.le (.k 0) (.sub (.v 5) (.k 128))
+private noncomputable def fr373:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 256))
+private noncomputable def fr374:FQ.R:=.lt (.v 0) (.k 171)
+private noncomputable def fr375:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 256))
+private noncomputable def fr376:FQ.R:=.lt (.v 9) (.k 333)
+private noncomputable def fr377:FQ.R:=.le (.k 0) (.sub (.v 7) (.k 256))
+private noncomputable def fr378:FQ.R:=.lt (.v 1) (.k 179)
+private noncomputable def fr379:FQ.R:=.ge (.v 3) (.k 333)
+private noncomputable def fr380:FQ.R:=.le (.k 0) (.add (.sub (.sub (.mul 2 (.v 0)) (.v 3)) (.mul 4 (.v 2))) (.mul 3 (.v 1)))
+private noncomputable def fr381:FQ.R:=.lt (.v 0) (.k 167)
+private noncomputable def fr382:FQ.R:=.lt (.v 1) (.k 1)
+private noncomputable def fr383:FQ.R:=.ge (.v 1) (.k 179)
+private noncomputable def fr384:FQ.R:=.lt (.v 0) (.k 166)
+private noncomputable def fr385:FQ.R:=.ge (.v 0) (.k 166)
+private noncomputable def fr386:FQ.R:=.le (.k 0) (.neg (.sub (.v 10) (.k 256)))
+private noncomputable def fr387:FQ.R:=.ge (.v 0) (.k 167)
+private noncomputable def fr388:FQ.R:=.ge (.v 8) (.k 333)
+private noncomputable def fr389:FQ.R:=.le (.k 0) (.neg (.sub (.v 9) (.k 256)))
+private noncomputable def fr390:FQ.R:=.ge (.v 4) (.k 333)
+private noncomputable def fr391:FQ.R:=.le (.k 0) (.neg (.sub (.v 5) (.k 256)))
+private noncomputable def fr392:FQ.R:=.ge (.v 1) (.k 171)
+private noncomputable def fr393:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 6) (.mul 2 (.v 1))) (.v 4)) (.v 0))
+private noncomputable def fr394:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 0)) (.v 2)) (.mul 4 (.v 3))) (.v 6))
+private noncomputable def fr395:FQ.R:=.le (.k 0) (.sub (.v 1) (.v 5))
+private noncomputable def fr396:FQ.R:=.le (.k 0) (.sub (.v 5) (.k 256))
+private noncomputable def fr397:FQ.R:=.le (.k 0) (.neg (.sub (.v 7) (.k 256)))
+private noncomputable def fr398:FQ.R:=.le (.k 0) (.sub (.v 7) (.v 3))
+private noncomputable def fr399:FQ.R:=.lt (.v 6) (.k 90)
+private noncomputable def fr400:FQ.R:=.ge (.v 10) (.k 333)
+private noncomputable def fr401:FQ.R:=.ge (.v 8) (.k 90)
+private noncomputable def fr402:FQ.R:=.lt (.v 10) (.k 334)
+private noncomputable def fr403:FQ.R:=.ge (.v 9) (.k 334)
+private noncomputable def fr404:FQ.R:=.le (.k 0) (.neg (.sub (.v 8) (.k 256)))
+private noncomputable def fr405:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 512))
+private noncomputable def fr406:FQ.R:=.lt (.v 8) (.k 179)
+private noncomputable def fr407:FQ.R:=.ge (.v 8) (.k 179)
+private noncomputable def fr408:FQ.R:=.lt (.v 1) (.k 359)
+private noncomputable def fr409:FQ.R:=.ge (.v 1) (.k 359)
+private noncomputable def fr410:FQ.R:=.le (.k 0) (.neg (.sub (.v 9) (.k 512)))
+private noncomputable def fr411:FQ.R:=.le (.k 0) (.sub (.v 5) (.k 512))
+private noncomputable def fr412:FQ.R:=.lt (.v 0) (.k 335)
+private noncomputable def fr413:FQ.R:=.ge (.v 0) (.k 335)
+private noncomputable def fr414:FQ.R:=.le (.k 0) (.sub (.v 7) (.k 512))
+private noncomputable def fr415:FQ.R:=.lt (.v 6) (.k 180)
+private noncomputable def fr416:FQ.R:=.ge (.v 10) (.k 180)
+private noncomputable def fr417:FQ.R:=.le (.k 0) (.neg (.sub (.v 11) (.k 512)))
+private noncomputable def fr418:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 8))
+private noncomputable def fr419:FQ.R:=.le (.k 0) (.sub (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 6))) (.mul 5 (.v 2)))
+private noncomputable def fr420:FQ.R:=.lt (.v 0) (.k 332)
+private noncomputable def fr421:FQ.R:=.ge (.v 0) (.k 332)
+private noncomputable def fr422:FQ.R:=.lt (.v 6) (.k 179)
+private noncomputable def fr423:FQ.R:=.ge (.v 9) (.k 179)
+private noncomputable def fr424:FQ.R:=.le (.k 0) (.neg (.sub (.v 10) (.k 512)))
+private noncomputable def fr425:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 1024))
+private noncomputable def fr426:FQ.R:=.lt (.v 0) (.k 683)
+private noncomputable def fr427:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 1024))
+private noncomputable def fr428:FQ.R:=.ge (.v 1) (.k 683)
+private noncomputable def fr429:FQ.R:=.le (.k 0) (.sub (.v 7) (.k 1024))
+private noncomputable def fr430:FQ.R:=.lt (.v 1) (.k 717)
+private noncomputable def fr431:FQ.R:=.ge (.v 1) (.k 717)
+private noncomputable def fr432:FQ.R:=.lt (.v 0) (.k 665)
+private noncomputable def fr433:FQ.R:=.ge (.v 6) (.k 1332)
+private noncomputable def fr434:FQ.R:=.lt (.v 1) (.k 718)
+private noncomputable def fr435:FQ.R:=.ge (.v 0) (.k 718)
+private noncomputable def fr436:FQ.R:=.lt (.v 2) (.k 359)
+private noncomputable def fr437:FQ.R:=.ge (.v 9) (.k 359)
+private noncomputable def fr438:FQ.R:=.lt (.v 3) (.k 1027)
+private noncomputable def fr439:FQ.R:=.ge (.v 0) (.k 1027)
+private noncomputable def fr440:FQ.R:=.le (.k 0) (.neg (.sub (.v 1) (.mul 256 (.v 2))))
+private noncomputable def fr441:FQ.R:=.lt (.v 2) (.k 5)
+private noncomputable def fr442:FQ.R:=.ge (.v 11) (.k 5)
+private noncomputable def fr443:FQ.R:=.le (.k 0) (.sub (.v 10) (.mul 256 (.v 11)))
+private noncomputable def fr444:FQ.R:=.ge (.v 9) (.k 1332)
+private noncomputable def fr445:FQ.R:=.ge (.v 0) (.k 665)
+private noncomputable def fr446:FQ.R:=.lt (.v 3) (.k 1025)
+private noncomputable def fr447:FQ.R:=.ge (.v 2) (.k 1025)
+private noncomputable def fr448:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.v 0) (.v 1)) (.v 3)) (.mul 4 (.v 4))))
+private noncomputable def fr449:FQ.R:=.le (.k 0) (.sub (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 3))) (.mul 5 (.v 2)))
+private noncomputable def fr450:FQ.R:=.lt (.v 4) (.k 321)
+private noncomputable def fr451:FQ.R:=.ge (.v 4) (.k 321)
+private noncomputable def fr452:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.v 1)) (.v 3)) (.mul 4 (.v 4)))
+private noncomputable def fr453:FQ.R:=.le (.k 0) (.sub (.mul 5 (.v 2)) (.mul 4 (.add (.sub (.v 0) (.v 1)) (.v 3))))
+private noncomputable def fr454:FQ.R:=.lt (.v 2) (.k 1028)
+private noncomputable def fr455:FQ.R:=.ge (.v 2) (.k 1028)
+private noncomputable def fr456:FQ.R:=.lt (.v 4) (.k 322)
+private noncomputable def fr457:FQ.R:=.ge (.v 4) (.k 322)
+private noncomputable def fr458:FQ.R:=.lt (.v 2) (.k 1031)
+private noncomputable def fr459:FQ.R:=.ge (.v 2) (.k 1031)
+private noncomputable def fr460:FQ.R:=.lt (.v 4) (.k 323)
+private noncomputable def fr461:FQ.R:=.ge (.v 4) (.k 323)
+private noncomputable def fr462:FQ.R:=.lt (.v 2) (.k 1034)
+private noncomputable def fr463:FQ.R:=.ge (.v 2) (.k 1034)
+private noncomputable def fr464:FQ.R:=.lt (.v 4) (.k 324)
+private noncomputable def fr465:FQ.R:=.ge (.v 4) (.k 324)
+private noncomputable def fr466:FQ.R:=.lt (.v 2) (.k 1037)
+private noncomputable def fr467:FQ.R:=.ge (.v 2) (.k 1037)
+private noncomputable def fr468:FQ.R:=.lt (.v 4) (.k 325)
+private noncomputable def fr469:FQ.R:=.ge (.v 4) (.k 325)
+private noncomputable def fr470:FQ.R:=.le (.k 0) (.neg (.sub (.v 5) (.mul 256 (.v 6))))
+private noncomputable def fr471:FQ.R:=.lt (.v 6) (.k 5)
+private noncomputable def fr472:FQ.R:=.ge (.v 8) (.k 5)
+private noncomputable def fr473:FQ.R:=.le (.k 0) (.sub (.v 7) (.mul 256 (.v 8)))
+private noncomputable def fr474:FQ.R:=.lt (.v 1) (.k 896)
+private noncomputable def fr475:FQ.R:=.ge (.v 0) (.k 896)
+private noncomputable def fr476:FQ.R:=.lt (.v 2) (.k 448)
+private noncomputable def fr477:FQ.R:=.ge (.v 9) (.k 448)
+private noncomputable def fr478:FQ.R:=.lt (.v 3) (.k 1282)
+private noncomputable def fr479:FQ.R:=.ge (.v 2) (.k 1282)
+private noncomputable def fr480:FQ.R:=.lt (.v 4) (.k 401)
+private noncomputable def fr481:FQ.R:=.ge (.v 4) (.k 401)
+private noncomputable def fr482:FQ.R:=.lt (.v 2) (.k 1284)
+private noncomputable def fr483:FQ.R:=.ge (.v 2) (.k 1284)
+private noncomputable def fr484:FQ.R:=.lt (.v 4) (.k 402)
+private noncomputable def fr485:FQ.R:=.ge (.v 4) (.k 402)
+private noncomputable def fr486:FQ.R:=.lt (.v 2) (.k 1287)
+private noncomputable def fr487:FQ.R:=.ge (.v 2) (.k 1287)
+private noncomputable def fr488:FQ.R:=.lt (.v 4) (.k 403)
+private noncomputable def fr489:FQ.R:=.ge (.v 4) (.k 403)
+private noncomputable def fr490:FQ.R:=.lt (.v 2) (.k 1290)
+private noncomputable def fr491:FQ.R:=.ge (.v 2) (.k 1290)
+private noncomputable def fr492:FQ.R:=.lt (.v 4) (.k 404)
+private noncomputable def fr493:FQ.R:=.ge (.v 4) (.k 404)
+private noncomputable def fr494:FQ.R:=.lt (.v 2) (.k 1293)
+private noncomputable def fr495:FQ.R:=.ge (.v 2) (.k 1293)
+private noncomputable def fr496:FQ.R:=.lt (.v 4) (.k 405)
+private noncomputable def fr497:FQ.R:=.ge (.v 4) (.k 405)
+private noncomputable def fr498:FQ.R:=.lt (.v 6) (.k 6)
+private noncomputable def fr499:FQ.R:=.ge (.v 8) (.k 6)
+private noncomputable def fr500:FQ.R:=.lt (.v 1) (.k 1075)
+private noncomputable def fr501:FQ.R:=.ge (.v 1) (.k 1075)
+private noncomputable def fr502:FQ.R:=.lt (.v 0) (.k 998)
+private noncomputable def fr503:FQ.R:=.ge (.v 0) (.k 998)
+private noncomputable def fr504:FQ.R:=.lt (.v 3) (.k 1537)
+private noncomputable def fr505:FQ.R:=.ge (.v 2) (.k 1537)
+private noncomputable def fr506:FQ.R:=.lt (.v 4) (.k 481)
+private noncomputable def fr507:FQ.R:=.ge (.v 4) (.k 481)
+private noncomputable def fr508:FQ.R:=.lt (.v 2) (.k 1540)
+private noncomputable def fr509:FQ.R:=.ge (.v 2) (.k 1540)
+private noncomputable def fr510:FQ.R:=.lt (.v 4) (.k 482)
+private noncomputable def fr511:FQ.R:=.ge (.v 4) (.k 482)
+private noncomputable def fr512:FQ.R:=.lt (.v 2) (.k 1543)
+private noncomputable def fr513:FQ.R:=.ge (.v 2) (.k 1543)
+private noncomputable def fr514:FQ.R:=.lt (.v 4) (.k 483)
+private noncomputable def fr515:FQ.R:=.ge (.v 4) (.k 483)
+private noncomputable def fr516:FQ.R:=.lt (.v 2) (.k 1546)
+private noncomputable def fr517:FQ.R:=.ge (.v 2) (.k 1546)
+private noncomputable def fr518:FQ.R:=.lt (.v 4) (.k 484)
+private noncomputable def fr519:FQ.R:=.ge (.v 4) (.k 484)
+private noncomputable def fr520:FQ.R:=.lt (.v 2) (.k 1549)
+private noncomputable def fr521:FQ.R:=.ge (.v 2) (.k 1549)
+private noncomputable def fr522:FQ.R:=.lt (.v 4) (.k 485)
+private noncomputable def fr523:FQ.R:=.ge (.v 4) (.k 485)
+private noncomputable def fr524:FQ.R:=.lt (.v 6) (.k 7)
+private noncomputable def fr525:FQ.R:=.ge (.v 8) (.k 7)
+private noncomputable def fr526:FQ.R:=.lt (.v 0) (.k 1164)
+private noncomputable def fr527:FQ.R:=.ge (.v 0) (.k 1164)
+private noncomputable def fr528:FQ.R:=.lt (.v 9) (.k 2331)
+private noncomputable def fr529:FQ.R:=.ge (.v 4) (.k 2331)
+private noncomputable def fr530:FQ.R:=.lt (.v 1) (.k 1255)
+private noncomputable def fr531:FQ.R:=.ge (.v 1) (.k 1255)
+private noncomputable def fr532:FQ.R:=.lt (.v 3) (.k 1794)
+private noncomputable def fr533:FQ.R:=.ge (.v 0) (.k 1794)
+private noncomputable def fr534:FQ.R:=.lt (.v 2) (.k 8)
+private noncomputable def fr535:FQ.R:=.ge (.v 11) (.k 8)
+@[reducible] private noncomputable def frc2000:List FQ.C:=[⟨[fr116,fr117],[1,1]⟩,⟨[fr134,fr135],[1,1]⟩]
+private theorem frk2000:FQ.allOk 2 frc2000=true:=by decide +kernel
+@[reducible] private noncomputable def frc3000:List FQ.C:=[⟨[fr435,fr43,fr44,fr436],[1,1,1,2]⟩,⟨[fr439,fr440,fr135,fr441],[1,1,1,256]⟩,⟨[fr475,fr43,fr44,fr476],[1,1,1,2]⟩,⟨[fr533,fr440,fr135,fr534],[1,1,1,256]⟩]
+private theorem frk3000:FQ.allOk 3 frc3000=true:=by decide +kernel
+@[reducible] private noncomputable def frc4000:List FQ.C:=[⟨[fr379,fr380,fr60,fr381,fr382],[1,1,4,2,3]⟩]
+private theorem frk4000:FQ.allOk 4 frc4000=true:=by decide +kernel
+@[reducible] private noncomputable def frc5000:List FQ.C:=[⟨[fr447,fr448,fr449,fr450],[5,4,1,16]⟩,⟨[fr451,fr452,fr453,fr454],[16,4,1,5]⟩,⟨[fr455,fr448,fr449,fr456],[5,4,1,16]⟩,⟨[fr457,fr452,fr453,fr458],[16,4,1,5]⟩,⟨[fr459,fr448,fr449,fr460],[5,4,1,16]⟩,⟨[fr461,fr452,fr453,fr462],[16,4,1,5]⟩,⟨[fr463,fr448,fr449,fr464],[5,4,1,16]⟩]
+private theorem frk5000:FQ.allOk 5 frc5000=true:=by decide +kernel
+@[reducible] private noncomputable def frc5001:List FQ.C:=[⟨[fr465,fr452,fr453,fr466],[16,4,1,5]⟩,⟨[fr467,fr448,fr449,fr468],[5,4,1,16]⟩,⟨[fr479,fr448,fr449,fr480],[5,4,1,16]⟩,⟨[fr481,fr452,fr453,fr482],[16,4,1,5]⟩,⟨[fr483,fr448,fr449,fr484],[5,4,1,16]⟩,⟨[fr485,fr452,fr453,fr486],[16,4,1,5]⟩,⟨[fr487,fr448,fr449,fr488],[5,4,1,16]⟩,⟨[fr489,fr452,fr453,fr490],[16,4,1,5]⟩,⟨[fr491,fr448,fr449,fr492],[5,4,1,16]⟩,⟨[fr493,fr452,fr453,fr494],[16,4,1,5]⟩,⟨[fr495,fr448,fr449,fr496],[5,4,1,16]⟩,⟨[fr505,fr448,fr449,fr506],[5,4,1,16]⟩,⟨[fr507,fr452,fr453,fr508],[16,4,1,5]⟩,⟨[fr509,fr448,fr449,fr510],[5,4,1,16]⟩,⟨[fr511,fr452,fr453,fr512],[16,4,1,5]⟩,⟨[fr513,fr448,fr449,fr514],[5,4,1,16]⟩,⟨[fr515,fr452,fr453,fr516],[16,4,1,5]⟩,⟨[fr517,fr448,fr449,fr518],[5,4,1,16]⟩]
+private theorem frk5001:FQ.allOk 5 frc5001=true:=by decide +kernel
+@[reducible] private noncomputable def frc5002:List FQ.C:=[⟨[fr519,fr452,fr453,fr520],[16,4,1,5]⟩,⟨[fr521,fr448,fr449,fr522],[5,4,1,16]⟩,⟨[fr527,fr529,fr292,fr293,fr239,fr530],[8,3,5,2,5,13]⟩]
+private theorem frk5002:FQ.allOk 5 frc5002=true:=by decide +kernel
+@[reducible] private noncomputable def frc6000:List FQ.C:=[⟨[fr291,fr292,fr293,fr143,fr161,fr239,fr269],[4,4,1,3,3,4,8]⟩,⟨[fr292,fr294,fr182,fr143,fr295,fr161,fr296],[4,1,8,13,4,13,20]⟩,⟨[fr292,fr294,fr182,fr143,fr295,fr314,fr315],[4,1,8,13,4,13,20]⟩,⟨[fr316,fr292,fr293,fr143,fr295,fr314,fr317],[4,4,1,3,4,3,8]⟩,⟨[fr335,fr336,fr337,fr151,fr293,fr182,fr338],[10,4,13,4,1,2,13]⟩,⟨[fr371,fr292,fr293,fr143,fr372,fr239,fr352],[4,4,1,3,3,4,8]⟩,⟨[fr390,fr336,fr391,fr151,fr293,fr182,fr338],[10,4,13,4,1,2,13]⟩,⟨[fr292,fr294,fr182,fr143,fr295,fr411,fr412],[4,1,8,13,4,13,20]⟩]
+private theorem frk6000:FQ.allOk 6 frc6000=true:=by decide +kernel
+@[reducible] private noncomputable def frc7000:List FQ.C:=[⟨[fr226,fr227,fr228,fr124,fr229,fr16,fr60,fr230],[1,1,1,2,2,4,1,3]⟩,⟨[fr318,fr20,fr319,fr320,fr321,fr239,fr4,fr322],[1,1,1,2,2,4,1,3]⟩,⟨[fr306,fr148,fr325,fr326,fr321,fr4,fr307,fr150],[4,4,1,5,5,16,12,12]⟩,⟨[fr318,fr20,fr319,fr320,fr373,fr239,fr4,fr374],[1,1,1,2,2,4,1,3]⟩,⟨[fr393,fr20,fr394,fr395,fr396,fr239,fr4,fr374],[1,1,1,2,2,4,1,3]⟩,⟨[fr318,fr20,fr319,fr320,fr425,fr239,fr4,fr426],[1,1,1,2,2,4,1,3]⟩,⟨[fr431,fr148,fr151,fr325,fr326,fr425,fr4,fr432],[4,4,12,1,5,5,16,12]⟩,⟨[fr433,fr300,fr301,fr302,fr4,fr212,fr434,fr150],[7,4,5,2,16,5,13,12]⟩,⟨[fr469,fr470,fr452,fr453,fr338,fr471],[16,5,4,1,5,1280]⟩,⟨[fr497,fr470,fr452,fr453,fr338,fr498],[16,5,4,1,5,1280]⟩,⟨[fr523,fr470,fr452,fr453,fr338,fr524],[16,5,4,1,5,1280]⟩]
+private theorem frk7000:FQ.allOk 7 frc7000=true:=by decide +kernel
+@[reducible] private noncomputable def frc8001:List FQ.C:=[⟨[fr273,fr274,fr20,fr275,fr276,fr277,fr278,fr279,fr280],[6,10,10,1,2,7,6,7,20]⟩,⟨[fr297,fr273,fr274,fr20,fr275,fr277,fr278,fr279,fr280],[4,4,8,8,1,3,4,3,16]⟩,⟨[fr300,fr301,fr151,fr302,fr303,fr304,fr4,fr212,fr305],[2,6,6,1,7,7,8,6,10]⟩,⟨[fr300,fr301,fr151,fr302,fr303,fr377,fr4,fr212,fr378],[2,6,6,1,7,7,8,6,10]⟩,⟨[fr413,fr273,fr274,fr20,fr275,fr277,fr278,fr414,fr415],[4,4,8,8,1,3,4,3,16]⟩,⟨[fr300,fr301,fr151,fr419,fr303,fr414,fr4,fr212,fr420],[8,4,24,1,13,13,32,4,20]⟩,⟨[fr421,fr273,fr274,fr20,fr275,fr277,fr414,fr4,fr422],[4,4,8,8,1,3,3,4,16]⟩]
+private theorem frk8001:FQ.allOk 8 frc8001=true:=by decide +kernel
+@[reducible] private noncomputable def frc8002:List FQ.C:=[⟨[fr300,fr301,fr151,fr302,fr303,fr429,fr4,fr212,fr430],[2,6,6,1,7,7,8,6,10]⟩]
+private theorem frk8002:FQ.allOk 8 frc8002=true:=by decide +kernel
+@[reducible] private noncomputable def frc9002:List FQ.C:=[⟨[fr24,fr218,fr20,fr130,fr21,fr219,fr220,fr221,fr4,fr17],[3,2,6,1,25,17,5,3,25,8]⟩,⟨[fr24,fr218,fr188,fr21,fr219,fr220,fr222,fr60,fr4,fr17],[3,2,1,24,17,5,3,5,24,8]⟩,⟨[fr24,fr218,fr20,fr189,fr21,fr219,fr220,fr222,fr4,fr17],[59,42,42,1,512,364,112,70,512,152]⟩,⟨[fr24,fr218,fr209,fr21,fr219,fr220,fr223,fr60,fr4,fr17],[57,42,1,511,365,113,71,84,843,153]⟩,⟨[fr24,fr218,fr20,fr211,fr21,fr219,fr220,fr223,fr4,fr17],[15,11,19,1,135,96,30,19,221,40]⟩,⟨[fr24,fr218,fr20,fr213,fr21,fr219,fr220,fr224,fr4,fr17],[20,15,30,1,180,131,41,26,301,55]⟩,⟨[fr24,fr218,fr20,fr215,fr21,fr219,fr220,fr225,fr4,fr17],[16,12,15,1,152,105,33,21,152,44]⟩]
+private theorem frk9002:FQ.allOk 9 frc9002=true:=by decide +kernel
+@[reducible] private noncomputable def frc9003:List FQ.C:=[⟨[fr240,fr241,fr242,fr243,fr20,fr244,fr245,fr16,fr9,fr246],[6,2,4,5,4,1,5,8,6,8]⟩,⟨[fr342,fr306,fr155,fr218,fr343,fr12,fr20,fr189,fr157,fr17],[59,364,59,42,294,512,42,1,252,152]⟩,⟨[fr388,fr127,fr274,fr397,fr20,fr311,fr398,fr212,fr39,fr399],[6,2,4,5,4,1,5,8,6,8]⟩,⟨[fr472,fr300,fr301,fr151,fr302,fr303,fr473,fr4,fr212,fr474],[1792,2,6,6,1,7,7,8,6,10]⟩,⟨[fr499,fr300,fr301,fr151,fr302,fr303,fr473,fr4,fr212,fr500],[1792,2,6,6,1,7,7,8,6,10]⟩,⟨[fr525,fr300,fr301,fr151,fr419,fr303,fr473,fr4,fr212,fr526],[3328,8,4,24,1,13,13,32,4,20]⟩]
+private theorem frk9003:FQ.allOk 9 frc9003=true:=by decide +kernel
+@[reducible] private noncomputable def frc10008:List FQ.C:=[⟨[fr57,fr247,fr241,fr248,fr243,fr20,fr249,fr250,fr251,fr245,fr4],[116,52,4,6,37,36,1,6,56,31,24]⟩,⟨[fr263,fr264,fr265,fr20,fr140,fr266,fr132,fr133,fr212,fr17,fr267],[2,6,10,10,6,1,7,7,8,6,20]⟩,⟨[fr268,fr263,fr264,fr266,fr79,fr186,fr132,fr133,fr212,fr17,fr269],[12,2,6,1,6,6,7,7,8,6,16]⟩,⟨[fr270,fr127,fr271,fr174,fr12,fr20,fr272,fr130,fr125,fr17],[72,4,8,51,84,24,1,4,43,32]⟩,⟨[fr270,fr127,fr271,fr174,fr12,fr20,fr272,fr42,fr125,fr17],[392,20,42,269,784,408,5,6,227,162]⟩,⟨[fr306,fr155,fr271,fr196,fr272,fr59,fr21,fr186,fr125,fr17,fr309],[80,192,8,41,3,4,160,20,33,32,12]⟩,⟨[fr310,fr127,fr271,fr196,fr140,fr311,fr59,fr186,fr125,fr17],[108,40,8,141,88,17,4,20,133,32]⟩,⟨[fr324,fr252,fr253,fr260,fr140,fr188,fr21,fr186,fr261,fr17,fr262],[17,15,33,18,10,4,3,20,33,32,8]⟩,⟨[fr306,fr155,fr271,fr196,fr272,fr188,fr21,fr186,fr125,fr17,fr309],[80,128,8,41,3,4,96,20,33,32,12]⟩,⟨[fr310,fr127,fr271,fr196,fr140,fr311,fr188,fr186,fr125,fr212,fr17],[108,40,8,141,88,17,4,20,133,64,32]⟩]
+private theorem frk10008:FQ.allOk 10 frc10008=true:=by decide +kernel
+@[reducible] private noncomputable def frc10009:List FQ.C:=[⟨[fr333,fr334,fr271,fr196,fr12,fr188,fr79,fr125,fr60,fr4,fr17],[3,34,2,14,24,1,17,12,22,3,8]⟩,⟨[fr324,fr252,fr253,fr260,fr20,fr140,fr189,fr21,fr261,fr17,fr262],[373,311,697,386,168,590,4,107,697,608,168]⟩,⟨[fr306,fr127,fr271,fr20,fr140,fr272,fr189,fr132,fr212,fr17,fr341],[2996,1176,210,210,3233,294,5,210,2144,760,3233]⟩,⟨[fr306,fr127,fr271,fr20,fr272,fr189,fr132,fr212,fr17,fr307,fr39],[2996,1176,210,210,294,5,210,2144,760,3233,3233]⟩,⟨[fr353,fr127,fr271,fr354,fr12,fr20,fr272,fr211,fr125,fr4,fr17],[404,20,44,283,460,76,5,4,239,344,160]⟩,⟨[fr383,fr127,fr271,fr20,fr140,fr272,fr213,fr132,fr212,fr17,fr384],[215,84,15,30,111,21,1,15,156,55,232]⟩,⟨[fr403,fr252,fr218,fr404,fr20,fr140,fr284,fr106,fr157,fr212,fr17],[719,263,52,934,498,351,114,2,882,414,192]⟩,⟨[fr263,fr264,fr265,fr20,fr140,fr266,fr132,fr216,fr212,fr17,fr406],[2,6,10,10,6,1,7,7,8,6,20]⟩,⟨[fr407,fr263,fr264,fr266,fr79,fr186,fr132,fr216,fr212,fr17,fr408],[12,2,6,1,6,6,7,7,8,6,16]⟩,⟨[fr409,fr127,fr271,fr410,fr12,fr20,fr272,fr215,fr125,fr17],[331,16,36,232,392,45,4,3,196,132]⟩,⟨[fr428,fr252,fr253,fr260,fr20,fr140,fr115,fr21,fr261,fr17,fr262],[84,68,154,86,374,127,1,27,154,137,37]⟩]
+private theorem frk10009:FQ.allOk 10 frc10009=true:=by decide +kernel
+@[reducible] private noncomputable def frc11001:List FQ.C:=[⟨[fr231,fr232,fr233,fr20,fr234,fr235,fr236,fr237,fr238,fr16,fr239,fr212],[8,12,2,12,2,8,7,3,9,8,12,8]⟩,⟨[fr252,fr253,fr254,fr255,fr20,fr140,fr138,fr130,fr256,fr172,fr257,fr26],[54,250,72,5,206,250,96,36,171,408,240,250]⟩,⟨[fr252,fr253,fr254,fr20,fr140,fr130,fr21,fr172,fr258,fr259,fr17,fr26],[92,216,40,120,84,20,132,121,31,161,160,216]⟩,⟨[fr252,fr253,fr260,fr20,fr140,fr130,fr172,fr259,fr261,fr17,fr262,fr26],[23,54,31,30,54,5,17,17,33,40,10,21]⟩,⟨[fr253,fr254,fr255,fr20,fr140,fr138,fr287,fr130,fr256,fr172,fr257,fr26],[202,72,17,182,202,96,27,36,225,390,231,202]⟩,⟨[fr253,fr254,fr255,fr288,fr20,fr140,fr130,fr256,fr172,fr259,fr17,fr26],[202,72,17,108,182,202,36,225,48,120,288,202]⟩,⟨[fr252,fr253,fr254,fr20,fr138,fr42,fr256,fr21,fr172,fr257,fr261],[5,24,7,68,9,1,19,24,41,24,24]⟩,⟨[fr252,fr253,fr254,fr20,fr42,fr21,fr172,fr258,fr259,fr261,fr17],[164,392,70,680,10,392,237,57,307,392,270]⟩,⟨[fr252,fr253,fr260,fr20,fr42,fr21,fr172,fr259,fr261,fr17,fr262],[82,196,114,340,5,196,68,68,196,135,35]⟩,⟨[fr289,fr127,fr254,fr164,fr140,fr272,fr42,fr21,fr49,fr186,fr17,fr290],[956,168,35,35,268,42,5,48,478,138,135,454]⟩]
+private theorem frk11001:FQ.allOk 11 frc11001=true:=by decide +kernel
+@[reducible] private noncomputable def frc11002:List FQ.C:=[⟨[fr253,fr254,fr20,fr138,fr287,fr42,fr256,fr21,fr172,fr257,fr261],[104,42,408,54,15,6,164,104,236,139,104]⟩,⟨[fr253,fr254,fr288,fr20,fr42,fr256,fr21,fr172,fr259,fr261,fr17],[52,21,30,204,3,82,52,17,38,52,81]⟩,⟨[fr252,fr253,fr254,fr138,fr59,fr256,fr21,fr298,fr257,fr261,fr60],[9,40,12,16,6,31,40,68,40,40,30]⟩,⟨[fr252,fr253,fr254,fr59,fr21,fr299,fr298,fr186,fr258,fr259,fr261,fr17],[316,668,120,60,468,100,383,300,113,503,668,480]⟩,⟨[fr252,fr253,fr260,fr59,fr21,fr298,fr259,fr261,fr60,fr17,fr262],[23,54,31,5,54,17,17,54,25,40,10]⟩,⟨[fr306,fr127,fr254,fr77,fr272,fr59,fr259,fr212,fr17,fr307,fr39,fr308],[166,56,10,25,14,5,10,24,40,153,153,50]⟩,⟨[fr253,fr254,fr138,fr287,fr59,fr256,fr21,fr298,fr186,fr257,fr261,fr307],[74,36,48,21,18,158,14,230,90,133,74,30]⟩,⟨[fr312,fr127,fr254,fr313,fr12,fr272,fr59,fr49,fr165,fr60,fr17],[144,4,8,51,144,1,4,72,43,92,32]⟩,⟨[fr253,fr254,fr12,fr138,fr287,fr59,fr256,fr298,fr186,fr257,fr261,fr60],[56,24,56,32,9,12,92,130,56,77,56,4]⟩,⟨[fr253,fr254,fr138,fr287,fr59,fr256,fr21,fr298,fr257,fr261,fr60],[56,24,32,9,12,92,56,130,77,56,60]⟩,⟨[fr253,fr254,fr288,fr59,fr256,fr21,fr298,fr259,fr261,fr60,fr17],[14,6,9,3,23,14,4,10,14,15,24]⟩,⟨[fr323,fr252,fr253,fr254,fr140,fr138,fr188,fr256,fr298,fr186,fr257,fr26],[12,39,276,84,66,112,42,213,460,210,272,276]⟩,⟨[fr252,fr253,fr254,fr140,fr188,fr298,fr186,fr258,fr259,fr261,fr17,fr26],[92,216,40,116,20,121,100,31,161,112,160,104]⟩,⟨[fr306,fr323,fr253,fr254,fr138,fr287,fr188,fr256,fr298,fr186,fr257,fr26],[16,4,60,24,32,5,12,72,106,60,65,60]⟩,⟨[fr253,fr254,fr287,fr188,fr21,fr298,fr259,fr261,fr60,fr4,fr17,fr332],[80,8,3,4,16,119,127,80,20,28,32,92]⟩,⟨[fr312,fr127,fr254,fr313,fr272,fr188,fr49,fr186,fr60,fr212,fr17,fr322],[266,48,10,10,12,5,133,129,29,72,40,129]⟩,⟨[fr253,fr254,fr287,fr188,fr256,fr339,fr171,fr298,fr186,fr257,fr340,fr60],[360,120,15,60,360,60,16,702,180,315,360,120]⟩,⟨[fr324,fr253,fr254,fr313,fr288,fr188,fr256,fr186,fr60,fr17,fr26],[5,3,2,2,3,1,6,3,2,8,3]⟩]
+private theorem frk11002:FQ.allOk 11 frc11002=true:=by decide +kernel
+@[reducible] private noncomputable def frc11003:List FQ.C:=[⟨[fr323,fr252,fr253,fr254,fr20,fr140,fr138,fr189,fr256,fr298,fr257,fr26],[234,771,5844,1764,1764,5844,2128,42,4605,8956,5360,5844]⟩,⟨[fr252,fr253,fr254,fr20,fr140,fr189,fr298,fr258,fr259,fr261,fr17,fr26],[1928,4604,840,840,4604,20,2659,669,3499,2528,3040,2076]⟩,⟨[fr327,fr253,fr254,fr313,fr12,fr20,fr284,fr189,fr165,fr261,fr4,fr17],[482,364,84,315,660,84,91,2,231,364,118,304]⟩,⟨[fr253,fr254,fr255,fr20,fr138,fr287,fr189,fr256,fr298,fr257,fr26,fr39],[4444,1512,392,728,1824,531,36,4608,7590,4551,4444,4444]⟩,⟨[fr253,fr254,fr255,fr20,fr140,fr138,fr287,fr189,fr256,fr298,fr257,fr26],[4444,1512,392,728,4444,1824,531,36,4608,7590,4551,4444]⟩,⟨[fr252,fr253,fr254,fr313,fr20,fr284,fr189,fr21,fr339,fr259,fr261,fr17],[6816,32228,5880,119,5880,4683,140,12188,6680,5761,32228,21280]⟩,⟨[fr324,fr253,fr254,fr313,fr288,fr20,fr140,fr189,fr256,fr261,fr17,fr26],[104,67,42,42,59,42,67,1,126,8,152,59]⟩,⟨[fr344,fr345,fr271,fr346,fr138,fr209,fr347,fr139,fr210,fr60,fr4,fr26],[1026,5374,1512,155,1836,36,3573,4728,7944,3334,6578,5374]⟩,⟨[fr344,fr345,fr271,fr209,fr348,fr349,fr132,fr210,fr60,fr4,fr17,fr26],[1022,1971,336,8,639,397,1529,1193,672,46,1224,1971]⟩,⟨[fr344,fr345,fr350,fr209,fr132,fr261,fr210,fr60,fr4,fr17,fr262,fr26],[479,1152,673,5,371,639,371,420,508,765,210,513]⟩,⟨[fr344,fr345,fr271,fr351,fr209,fr186,fr132,fr210,fr212,fr17,fr26,fr352],[1892,4992,504,775,12,1008,3085,2581,1436,1836,4992,3712]⟩,⟨[fr353,fr344,fr345,fr271,fr354,fr355,fr209,fr186,fr212,fr17,fr26,fr356],[3386,1419,659,378,378,190,9,756,1077,1377,659,3085]⟩,⟨[fr357,fr345,fr271,fr351,fr209,fr132,fr261,fr210,fr60,fr4,fr17,fr358],[2272,2044,168,511,4,525,2044,357,336,1556,612,2628]⟩,⟨[fr359,fr344,fr345,fr271,fr354,fr355,fr209,fr186,fr212,fr17,fr26,fr360],[3386,1419,659,378,378,190,9,756,1077,1377,659,3085]⟩,⟨[fr367,fr344,fr271,fr354,fr355,fr209,fr21,fr79,fr125,fr60,fr4,fr17],[3072,76,168,1081,19,4,1740,1536,913,1872,3068,612]⟩,⟨[fr344,fr345,fr271,fr351,fr209,fr347,fr187,fr139,fr210,fr60,fr4,fr26],[3830,13320,3360,775,80,6390,408,8725,18986,6720,13240,13320]⟩,⟨[fr345,fr271,fr346,fr368,fr209,fr347,fr132,fr210,fr60,fr4,fr17,fr26],[4462,1512,383,2052,36,4599,2424,912,3790,7490,5508,4462]⟩,⟨[fr252,fr253,fr254,fr255,fr20,fr138,fr211,fr256,fr369,fr257,fr261,fr4],[45,282,66,30,54,80,6,87,350,208,282,234]⟩]
+private theorem frk11003:FQ.allOk 11 frc11003=true:=by decide +kernel
+@[reducible] private noncomputable def frc11004:List FQ.C:=[⟨[fr252,fr253,fr254,fr20,fr211,fr299,fr369,fr258,fr259,fr261,fr17,fr26],[404,778,132,228,12,254,475,157,607,4,480,774]⟩,⟨[fr252,fr253,fr260,fr20,fr211,fr369,fr259,fr261,fr4,fr17,fr262,fr26],[126,303,177,95,5,99,99,171,127,200,55,132]⟩,⟨[fr252,fr253,fr254,fr20,fr284,fr211,fr369,fr259,fr261,fr17,fr26,fr352],[404,1032,132,228,157,12,355,487,4,480,1028,508]⟩,⟨[fr252,fr253,fr254,fr364,fr20,fr284,fr211,fr259,fr340,fr261,fr4,fr17],[504,1212,220,1,380,177,20,219,528,684,508,800]⟩,⟨[fr253,fr254,fr255,fr288,fr20,fr211,fr256,fr369,fr259,fr261,fr4,fr17],[39,11,6,15,7,1,24,7,18,39,47,40]⟩,⟨[fr252,fr253,fr254,fr20,fr284,fr100,fr369,fr259,fr212,fr17,fr26,fr370],[1164,2224,372,3784,265,4,519,891,72,1352,2224,764]⟩,⟨[fr252,fr253,fr254,fr255,fr20,fr138,fr213,fr256,fr375,fr257,fr261,fr4],[60,388,90,43,94,110,6,113,478,284,388,338]⟩,⟨[fr252,fr253,fr254,fr20,fr213,fr299,fr375,fr258,fr259,fr4,fr17,fr26],[90,176,30,60,2,54,107,35,137,12,110,176]⟩,⟨[fr252,fr253,fr260,fr20,fr213,fr375,fr259,fr261,fr4,fr17,fr262,fr26],[171,413,242,150,5,134,134,216,192,275,75,197]⟩,⟨[fr253,fr254,fr20,fr287,fr213,fr21,fr375,fr259,fr261,fr4,fr17,fr376],[151,15,30,5,1,29,222,237,151,170,55,171]⟩,⟨[fr385,fr155,fr253,fr254,fr386,fr20,fr284,fr213,fr21,fr165,fr261,fr17],[684,2044,524,120,447,240,131,8,916,327,524,440]⟩,⟨[fr387,fr388,fr271,fr389,fr12,fr20,fr311,fr213,fr125,fr4,fr17],[604,524,60,1075,720,120,131,4,1015,564,220]⟩,⟨[fr392,fr253,fr254,fr255,fr288,fr20,fr213,fr256,fr259,fr261,fr4,fr17],[54,180,60,25,80,70,4,135,60,180,304,220]⟩,⟨[fr344,fr345,fr271,fr20,fr106,fr348,fr349,fr132,fr261,fr214,fr17,fr26],[292,602,104,996,4,134,111,469,108,365,384,494]⟩,⟨[fr400,fr401,fr344,fr271,fr389,fr20,fr351,fr106,fr79,fr125,fr17,fr39],[1634,1656,638,208,2701,1164,249,8,828,2493,768,162]⟩,⟨[fr155,fr345,fr271,fr20,fr355,fr106,fr21,fr132,fr261,fr214,fr17,fr402],[1100,1052,104,996,35,4,224,1655,1052,1551,384,1192]⟩,⟨[fr323,fr252,fr253,fr254,fr20,fr140,fr138,fr215,fr256,fr405,fr257,fr26],[3,18,120,36,45,120,44,3,96,188,112,120]⟩,⟨[fr252,fr253,fr254,fr20,fr140,fr215,fr21,fr405,fr258,fr259,fr17,fr26],[274,662,120,150,238,10,424,387,97,507,440,662]⟩]
+private theorem frk11004:FQ.allOk 11 frc11004=true:=by decide +kernel
+@[reducible] private noncomputable def frc11005:List FQ.C:=[⟨[fr252,fr253,fr260,fr20,fr140,fr215,fr405,fr259,fr261,fr17,fr262,fr26],[137,331,194,75,331,5,108,108,212,220,60,119]⟩,⟨[fr253,fr254,fr255,fr20,fr140,fr138,fr287,fr215,fr256,fr405,fr257,fr26],[313,108,23,89,313,132,36,9,342,552,330,313]⟩,⟨[fr253,fr254,fr20,fr215,fr256,fr21,fr339,fr171,fr405,fr257,fr340,fr261],[605,180,225,15,485,245,120,22,1004,460,510,95]⟩,⟨[fr253,fr254,fr255,fr288,fr20,fr140,fr215,fr256,fr405,fr259,fr17,fr26],[313,108,23,144,89,313,9,342,66,174,396,313]⟩,⟨[fr252,fr253,fr254,fr255,fr20,fr140,fr138,fr113,fr256,fr405,fr257,fr26],[207,1096,306,32,3032,1096,372,18,729,1638,972,1096]⟩,⟨[fr252,fr253,fr254,fr20,fr140,fr113,fr21,fr405,fr258,fr259,fr17,fr26],[156,376,68,688,168,4,208,221,55,289,248,376]⟩,⟨[fr252,fr253,fr260,fr20,fr140,fr113,fr405,fr259,fr261,fr17,fr262,fr26],[39,94,55,172,94,1,31,31,52,62,17,42]⟩,⟨[fr423,fr127,fr254,fr424,fr12,fr20,fr272,fr113,fr49,fr165,fr17],[3760,92,204,1313,2128,184,23,12,1880,1109,744]⟩,⟨[fr253,fr254,fr255,fr20,fr140,fr138,fr287,fr113,fr256,fr405,fr257,fr26],[608,204,52,1960,608,248,69,12,624,1046,625,608]⟩,⟨[fr253,fr254,fr255,fr288,fr20,fr140,fr113,fr256,fr405,fr259,fr17,fr26],[152,51,13,69,490,152,3,156,33,84,186,152]⟩,⟨[fr252,fr253,fr254,fr255,fr20,fr140,fr138,fr115,fr256,fr427,fr257,fr26],[900,4762,1332,137,13190,4762,1644,36,3177,7212,4272,4762]⟩,⟨[fr252,fr253,fr254,fr20,fr140,fr115,fr427,fr258,fr259,fr261,fr17,fr26],[848,2044,370,3740,2044,10,1199,299,1569,1138,1370,906]⟩,⟨[fr252,fr253,fr254,fr20,fr284,fr115,fr21,fr339,fr427,fr259,fr261,fr17],[2986,14308,2590,26180,2093,70,5458,2950,21,2611,14308,9590]⟩,⟨[fr437,fr127,fr254,fr12,fr20,fr272,fr115,fr49,fr259,fr17,fr438],[4088,100,222,2318,200,25,6,2044,222,822,1429]⟩,⟨[fr253,fr254,fr255,fr20,fr138,fr287,fr115,fr256,fr427,fr257,fr26,fr39],[3962,1332,337,12790,1644,450,36,4077,6912,4122,3962,3962]⟩,⟨[fr444,fr252,fr253,fr254,fr20,fr284,fr115,fr21,fr339,fr259,fr261,fr17],[21,3883,18592,3367,34034,2723,91,7099,3838,3367,18592,12467]⟩,⟨[fr445,fr431,fr155,fr218,fr20,fr115,fr21,fr220,fr17,fr446],[50,324,503,37,374,1,453,37,137,259]⟩,⟨[fr155,fr477,fr127,fr254,fr20,fr272,fr115,fr21,fr49,fr259,fr17,fr478],[2318,4088,100,222,200,25,6,2318,2044,222,822,1429]⟩]
+private theorem frk11005:FQ.allOk 11 frc11005=true:=by decide +kernel
+@[reducible] private noncomputable def frc11006:List FQ.C:=[⟨[fr501,fr127,fr271,fr20,fr140,fr272,fr115,fr132,fr212,fr17,fr502],[2656,1036,185,1870,2858,259,5,185,1879,685,2858]⟩,⟨[fr503,fr155,fr253,fr254,fr20,fr284,fr115,fr21,fr259,fr261,fr17,fr504],[424,682,324,74,748,81,2,582,74,324,274,275]⟩,⟨[fr527,fr155,fr253,fr254,fr20,fr284,fr115,fr21,fr259,fr261,fr17,fr528],[2206,3883,2656,481,4862,389,13,3233,481,2656,1781,1100]⟩,⟨[fr531,fr155,fr127,fr271,fr20,fr272,fr115,fr21,fr132,fr17,fr532],[2044,2318,100,222,2244,25,6,2318,222,822,1429]⟩,⟨[fr253,fr254,fr255,fr20,fr140,fr138,fr287,fr115,fr256,fr427,fr257,fr26],[3962,1332,337,12790,3962,1644,450,36,4077,6912,4122,3962]⟩,⟨[fr428,fr253,fr254,fr255,fr288,fr20,fr140,fr115,fr256,fr259,fr17,fr26],[426,1084,444,65,600,4358,1084,12,1359,444,1644,1084]⟩]
+private theorem frk11006:FQ.allOk 11 frc11006=true:=by decide +kernel
+@[reducible] private noncomputable def frc12000:List FQ.C:=[⟨[fr281,fr252,fr253,fr282,fr283,fr284,fr130,fr21,fr285,fr286,fr261,fr60,fr17],[150,31,63,20,54,8,10,63,75,34,63,15,80]⟩,⟨[fr327,fr253,fr282,fr328,fr20,fr284,fr188,fr329,fr330,fr261,fr4,fr17,fr331],[27,24,2,31,26,6,1,4,6,24,3,8,62]⟩,⟨[fr361,fr359,fr362,fr363,fr254,fr77,fr364,fr365,fr209,fr261,fr4,fr17,fr366],[43,102,75,211,42,84,42,34,1,211,164,153,168]⟩,⟨[fr413,fr416,fr253,fr282,fr417,fr418,fr284,fr215,fr285,fr286,fr261,fr4,fr17],[244,120,180,48,201,428,45,4,60,153,608,64,176]⟩,⟨[fr442,fr252,fr253,fr254,fr20,fr284,fr115,fr443,fr259,fr261,fr17,fr26,fr39],[768,848,2044,370,3740,299,10,3,373,1138,1370,906,2044]⟩,⟨[fr535,fr252,fr253,fr254,fr20,fr140,fr284,fr115,fr21,fr443,fr259,fr17,fr26],[768,848,2044,370,3740,906,299,10,1138,3,373,1370,2044]⟩]
+private theorem frk12000:FQ.allOk 12 frc12000=true:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower
+
 
 section UnitWallFar67
 section
@@ -1526,7 +599,7 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   (hl : -H≤L) (hh:2*G≤w+r∨2*G-i≤r) :
   wallPrice65 H K r w G e c L i v:=by
  rcases q with ⟨hH,ha,hi,hv,he,hr0,hp,hK,hshift,hv1,hm,_⟩
- refine ⟨fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_⟩
+ refine ⟨fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_⟩
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
   have u5 : 0≤1-e := by clear * - he;omega
@@ -1555,7 +628,7 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(-6)*e+(-12)*G+(3)*i+(-25)*v+(8)*c+(2)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((11)*K+(68)*r+(-3)*e+(-48)*G+(11)*i+(-93)*v+(32)*c+(8)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
@@ -1567,7 +640,7 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((10)*K+(62)*r+(-68)*e+(-42)*G+(10)*i+(-144)*v+(27)*c+(7)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((5)*K+(26)*r+(-31)*e+(-18)*G+(5)*i+(-62)*v+(13)*c+(3)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
@@ -1579,7 +652,7 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(5)*e+(-12)*G+(3)*i+(-40)*v+(8)*c+(2)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((7)*K+(41)*r+(37)*e+(-29)*G+(7)*i+(-80)*v+(17)*c+(5)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u4,u7]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
@@ -1593,7 +666,21 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(5)*e+(-12)*G+(3)*i+(-24)*v+(8)*c+(2)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((11)*K+(68)*r+(70)*e+(-48)*G+(11)*i+(-96)*v+(36)*c+(8)*L) := by clear * - bad65;omega
+  linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u4,u7]
+ ·unfold fee65
+  rw[if_pos (by omega : 0<G)]
+  have u0 : 0≤ i := by clear * - hi;omega
+  have u3 : 0≤1-v-i := by clear * - hv;omega
+  have u4 : 0≤e := by clear * - he;omega
+  have u7 : 0≤K+i := by clear * - hK;omega
+  have u11 : 0≤c := by clear * - hc;omega
+  have u16 : 0≤H-64 ∧ 0≤-(H-64) := by clear * - ht;omega
+  have u17 : 0≤G-H := by clear * - hg;omega
+  have u19 : 0≤L+H := by clear * - hl;omega
+  have u20 : 0≤r-G := by clear * - hr;omega
+  by_contra! bad65
+  have bad : 0≤-1-((11)*K+(68)*r+(62)*e+(-48)*G+(11)*i+(-96)*v+(29)*c+(8)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u4,u7]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
@@ -1607,7 +694,7 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((59)*K+(364)*r+(-42)*e+(-252)*G+(59)*i+(-512)*v+(152)*c+(42)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((24)*K+(157)*r+(-9)*e+(-108)*G+(24)*i+(-219)*v+(54)*c+(18)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
@@ -1619,7 +706,7 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((3)*K+(18)*r+(-21)*e+(-12)*G+(3)*i+(-26)*v+(10)*c+(2)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((20)*K+(134)*r+(-150)*e+(-90)*G+(20)*i+(-188)*v+(45)*c+(15)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
@@ -1633,22 +720,8 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((57)*K+(365)*r+(84)*e+(-252)*G+(389)*i+(-511)*v+(153)*c+(42)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((26)*K+(165)*r+(33)*e+(-114)*G+(174)*i+(-232)*v+(69)*c+(19)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u4,u7]
- ·unfold fee65
-  rw[if_pos (by omega : 0<G)]
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u16 : 0≤H-128 ∧ 0≤-(H-128) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - hg;omega
-  have u19 : 0≤L+H := by clear * - hl;omega
-  have u20 : 0≤r-G := by clear * - hr;omega
-  by_contra! bad65
-  have bad : 0≤-1-((15)*K+(96)*r+(-19)*e+(-66)*G+(101)*i+(-135)*v+(40)*c+(11)*L) := by clear * - bad65;omega
-  linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
   have u5 : 0≤1-e := by clear * - he;omega
@@ -1659,11 +732,23 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((126)*K+(821)*r+(-946)*e+(-558)*G+(873)*i+(-1146)*v+(338)*c+(93)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((52)*K+(335)*r+(-387)*e+(-228)*G+(356)*i+(-468)*v+(139)*c+(38)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
   have u0 : 0≤ i := by clear * - hi;omega
+  have u3 : 0≤1-v-i := by clear * - hv;omega
+  have u4 : 0≤e := by clear * - he;omega
+  have u7 : 0≤K+i := by clear * - hK;omega
+  have u11 : 0≤c := by clear * - hc;omega
+  have u16 : 0≤H-256 ∧ 0≤-(H-256) := by clear * - ht;omega
+  have u17 : 0≤G-H := by clear * - hg;omega
+  have u19 : 0≤L+H := by clear * - hl;omega
+  have u20 : 0≤r-G := by clear * - hr;omega
+  by_contra! bad65
+  have bad : 0≤-1-((23)*K+(148)*r+(16)*e+(-102)*G+(138)*i+(-207)*v+(62)*c+(17)*L) := by clear * - bad65;omega
+  linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u4,u7]
+ ·have u0 : 0≤ i := by clear * - hi;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
   have u5 : 0≤1-e := by clear * - he;omega
   have u7 : 0≤K+i := by clear * - hK;omega
@@ -1673,25 +758,13 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((20)*K+(131)*r+(-30)*e+(-90)*G+(141)*i+(-180)*v+(55)*c+(15)*L) := by clear * - bad65;omega
-  linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u7 : 0≤K+i := by clear * - hK;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u16 : 0≤H-256 ∧ 0≤-(H-256) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - hg;omega
-  have u19 : 0≤L+H := by clear * - hl;omega
-  have u20 : 0≤r-G := by clear * - hr;omega
-  by_contra! bad65
-  have bad : 0≤-1-((35)*K+(228)*r+(-249)*e+(-156)*G+(219)*i+(-319)*v+(96)*c+(26)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((23)*K+(149)*r+(-171)*e+(-102)*G+(146)*i+(-209)*v+(62)*c+(17)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
   have u0 : 0≤ i := by clear * - hi;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
+  have u4 : 0≤e := by clear * - he;omega
   have u7 : 0≤K+i := by clear * - hK;omega
   have u11 : 0≤c := by clear * - hc;omega
   have u16 : 0≤H-512 ∧ 0≤-(H-512) := by clear * - ht;omega
@@ -1699,8 +772,8 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((16)*K+(105)*r+(-15)*e+(-72)*G+(16)*i+(-152)*v+(44)*c+(12)*L) := by clear * - bad65;omega
-  linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
+  have bad : 0≤-1-((22)*K+(139)*r+(117)*e+(-96)*G+(22)*i+(-300)*v+(58)*c+(16)*L) := by clear * - bad65;omega
+  linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u4,u7]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
   have u5 : 0≤1-e := by clear * - he;omega
@@ -1711,8 +784,22 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((23)*K+(149)*r+(-172)*e+(-102)*G+(23)*i+(-208)*v+(62)*c+(17)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((25)*K+(157)*r+(-176)*e+(-108)*G+(25)*i+(-224)*v+(66)*c+(18)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
+ ·unfold fee65
+  rw[if_pos (by omega : 0<G)]
+  have u0 : 0≤ i := by clear * - hi;omega
+  have u3 : 0≤1-v-i := by clear * - hv;omega
+  have u4 : 0≤e := by clear * - he;omega
+  have u7 : 0≤K+i := by clear * - hK;omega
+  have u11 : 0≤c := by clear * - hc;omega
+  have u16 : 0≤H-1024 ∧ 0≤-(H-1024) := by clear * - ht;omega
+  have u17 : 0≤G-H := by clear * - hg;omega
+  have u19 : 0≤L+H := by clear * - hl;omega
+  have u20 : 0≤r-G := by clear * - hr;omega
+  by_contra! bad65
+  have bad : 0≤-1-((15)*K+(96)*r+(73)*e+(-66)*G+(15)*i+(-135)*v+(33)*c+(11)*L) := by clear * - bad65;omega
+  linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u4,u7]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
   have u5 : 0≤1-e := by clear * - he;omega
@@ -1723,7 +810,7 @@ theorem WallPoint6434.far65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - hl;omega
   have u20 : 0≤r-G := by clear * - hr;omega
   by_contra! bad65
-  have bad : 0≤-1-((50)*K+(324)*r+(-374)*e+(-222)*G+(50)*i+(-453)*v+(137)*c+(37)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((12)*K+(79)*r+(-86)*e+(-54)*G+(12)*i+(-113)*v+(32)*c+(9)*L) := by clear * - bad65;omega
   linarith only[bad,u0,u11,u16,u17,u19,u20,u3,u5,u7]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
@@ -1743,12 +830,12 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   (hwr:r<w) (we:w=2*G+a-r)
   (w1:w≤2*r+i-4*v) (w2:w-3*i≤2*K)
   (w5:5*w≤4*G+4*r-2*e+5*i+2) (ei:i=1 → e=1)
-  (l0 : -H≤L)
+  (extraMain:v=1 → e=1) (l0 : -H≤L)
   (g1:G=H → 4*(K-r+w)≤G∨(K-r+w=G∧0≤L) ∨
    4*(K-r+w)=5*G∨2*G≤K-r+w) :
   wallPrice65 H K r w G e c L i v:=by
  rcases q with ⟨hH,ha,hi,hv,he,hr0,hp,hK,hshift,hv1,hm,_⟩
- refine ⟨fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_⟩
+ refine ⟨fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_,fun ht=>?_⟩
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u1 : 0≤1-i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
@@ -1791,12 +878,13 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
    ·linarith only[bad,hh0,u0,u11,u16,u19,u24,u25,u26,u27,u28,u5]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
+  have u0 : 0≤ i := by clear * - hi;omega
   have u1 : 0≤1-i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u4 : 0≤e := by clear * - he;omega
   have u5 : 0≤1-e := by clear * - he;omega
   have u8 : 0≤a := by clear * - ha;omega
+  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
   have u11 : 0≤c := by clear * - hc;omega
   have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
   have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
@@ -1811,26 +899,31 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u26 : 0≤4*G+4*r-2*e+5*i+2-5*w := by clear * - w5;omega
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
   by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(-6)*e+(-12)*G+(3)*i+(-25)*v+(8)*c+(2)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((11)*K+(68)*r+(-3)*e+(-48)*G+(11)*i+(-93)*v+(32)*c+(8)*L) := by clear * - bad65;omega
   rcases u27 with u27|u27|u27|u27|u27
   ·rcases u21 with u21|u21
    ·linarith only[u21,u27]
-   ·linarith only[bad,u1,u16,u18,u19,u21,u24,u25,u26,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u18,u19,u24,u27,u3,u5,u8]
+   ·linarith only[bad,u1,u10,u16,u18,u19,u21,u24,u25,u5,u8]
+  ·linarith only[bad,u1,u11,u16,u17,u18,u19,u24,u27,u28,u5,u8]
   ·linarith only[bad,u1,u11,u16,u17,u18,u24,u27,u28,u5,u8]
   ·rcases lt_or_ge r (23) with hh1|hh1
    ·rcases lt_or_ge ((r-e)/2) (11) with hh2|hh2
     ·linarith only[hh2,u1,u14,u16,u17,u18,u2,u24,u27,u5,u8]
     ·linarith only[hh1,hh2,u14,u16,u17,u18,u2,u22,u24,u27,u8]
-   ·rcases u21 with u21|u21
-    ·rcases u13 with u13|u13
+   ·rcases u13 with u13|u13
+    ·rcases u21 with u21|u21
      ·linarith only[bad,hh1,u11,u13,u16,u18,u19,u21,u27,u5]
+     ·linarith only[bad,hh1,u16,u19,u21,u24,u25,u27,u28,u3,u5,u8]
+    ·rcases lt_or_ge K (23) with hh3|hh3
+     ·linarith only[hh3,u13,u16,u17,u24,u27]
      ·rcases lt_or_ge ((r-e)/2) (12) with hh4|hh4
-      ·linarith only[hh4,u13,u14,u16,u17,u24,u27,u5]
-      ·linarith only[bad,hh4,u11,u14,u16,u18,u19,u21,u24,u27,u28,u3,u4]
-    ·linarith only[bad,u1,u16,u19,u21,u24,u25,u26,u27,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u19,u24,u25,u26,u27,u5,u8]
+      ·linarith only[hh3,hh4,u13,u14,u16,u17,u24,u27,u5]
+      ·rcases u21 with u21|u21
+       ·linarith only[bad,hh4,u0,u11,u13,u14,u16,u19,u21,u24,u27,u29,u3]
+       ·linarith only[bad,hh1,u13,u16,u19,u21,u24,u25,u3,u5]
+  ·linarith only[bad,u1,u11,u16,u17,u19,u22,u24,u25,u26,u27,u8]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u1 : 0≤1-i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
@@ -1850,36 +943,42 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
   by_contra! bad65
-  have bad : 0≤-1-((10)*K+(62)*r+(-68)*e+(-42)*G+(10)*i+(-144)*v+(27)*c+(7)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((5)*K+(26)*r+(-31)*e+(-18)*G+(5)*i+(-62)*v+(13)*c+(3)*L) := by clear * - bad65;omega
   rcases u27 with u27|u27|u27|u27|u27
   ·rcases u21 with u21|u21
    ·linarith only[u21,u27]
    ·linarith only[bad,u16,u18,u19,u21,u24,u25,u28,u3,u5]
   ·linarith only[bad,u11,u16,u17,u18,u19,u24,u27,u28,u3,u5]
   ·linarith only[bad,u11,u16,u17,u18,u24,u27,u28,u3,u5]
-  ·rcases lt_or_ge ((r-e)/2) (11) with hh1|hh1
-   ·linarith only[hh1,u1,u14,u16,u17,u18,u2,u24,u27,u5,u8]
-   ·rcases lt_or_ge K (21) with hh2|hh2
-    ·linarith only[bad,hh1,hh2,u1,u11,u14,u16,u18,u19,u22,u27,u3]
-    ·rcases lt_or_ge r (23) with hh3|hh3
-     ·linarith only[hh2,hh3,u16,u17,u24,u27,u8]
-     ·rcases u13 with u13|u13
-      ·rcases u21 with u21|u21
-       ·linarith only[bad,hh3,u11,u13,u16,u18,u19,u21,u27,u5]
-       ·linarith only[bad,u16,u19,u21,u24,u25,u27,u28,u3,u5]
-      ·rcases lt_or_ge K (23) with hh5|hh5
-       ·linarith only[hh5,u13,u16,u17,u24,u27]
-       ·rcases lt_or_ge ((r-e)/2) (12) with hh6|hh6
-        ·linarith only[hh5,hh6,u13,u14,u16,u17,u24,u27,u5]
-        ·rcases u21 with u21|u21
-         ·linarith only[bad,hh5,hh6,u0,u11,u13,u14,u16,u19,u21,u24,u27,u28]
-         ·linarith only[bad,u16,u19,u21,u24,u25,u27,u28,u3,u5]
+  ·rcases lt_or_ge w (41) with hh1|hh1
+   ·linarith only[bad,hh1,u0,u11,u16,u17,u19,u24,u27,u28,u3,u5]
+   ·rcases lt_or_ge K (20) with hh2|hh2
+    ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
+    ·rcases lt_or_ge ((r-e)/2) (11) with hh3|hh3
+     ·linarith only[hh2,hh3,u14,u16,u17,u24,u27,u5,u8]
+     ·rcases lt_or_ge K (21) with hh4|hh4
+      ·linarith only[bad,hh3,hh4,u1,u11,u14,u16,u18,u19,u22,u27,u3]
+      ·rcases lt_or_ge r (23) with hh5|hh5
+       ·linarith only[hh4,hh5,u16,u17,u24,u27,u8]
+       ·rcases lt_or_ge e (1) with hh6|hh6
+        ·linarith only[bad,hh5,hh6,u11,u16,u18,u19,u22,u24,u27,u28,u29]
+        ·rcases u13 with u13|u13
+         ·rcases u21 with u21|u21
+          ·linarith only[bad,hh5,u11,u13,u16,u18,u19,u21,u27,u5]
+          ·linarith only[bad,u16,u19,u21,u24,u25,u27,u28,u3,u5]
+         ·rcases lt_or_ge K (23) with hh8|hh8
+          ·linarith only[hh1,hh8,u13]
+          ·rcases lt_or_ge ((r-e)/2) (12) with hh9|hh9
+           ·linarith only[hh1,hh8,hh9,u13,u14,u24,u27,u5]
+           ·rcases u21 with u21|u21
+            ·linarith only[hh1,hh6,hh9,u13,u14,u16,u21,u24]
+            ·linarith only[bad,u16,u19,u21,u24,u25,u27,u28,u3,u5]
   ·linarith only[bad,u11,u16,u17,u19,u24,u25,u27,u28,u3,u5]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u1 : 0≤1-i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
   have u4 : 0≤e := by clear * - he;omega
   have u5 : 0≤1-e := by clear * - he;omega
   have u8 : 0≤a := by clear * - ha;omega
@@ -1897,48 +996,39 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
   by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(5)*e+(-12)*G+(3)*i+(-40)*v+(8)*c+(2)*L) := by clear * - bad65;omega
-  rcases u27 with u27|u27|u27|u27|u27
-  ·rcases u21 with u21|u21
-   ·linarith only[u21,u27]
-   ·linarith only[bad,u16,u18,u19,u21,u24,u25,u28,u3,u4]
-  ·linarith only[bad,u11,u16,u17,u18,u19,u22,u23,u24,u27,u28,u3]
-  ·linarith only[bad,u11,u16,u17,u18,u24,u27,u28,u3,u4]
-  ·rcases lt_or_ge r (45) with hh2|hh2
-   ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
-   ·rcases lt_or_ge ((r-e)/2) (23) with hh3|hh3
-    ·rcases lt_or_ge K (42) with hh4|hh4
-     ·rcases lt_or_ge i (1) with hh5|hh5
-      ·linarith only[bad,hh2,hh3,hh4,hh5,u11,u14,u17,u18,u19,u2,u27]
+  have bad : 0≤-1-((7)*K+(41)*r+(37)*e+(-29)*G+(7)*i+(-80)*v+(17)*c+(5)*L) := by clear * - bad65;omega
+  rcases lt_or_ge r (43) with hh0|hh0
+  ·linarith only[hh0,u1,u16,u17,u2,u24,u25,u8]
+  ·rcases u27 with u27|u27|u27|u27|u27
+   ·rcases u21 with u21|u21
+    ·linarith only[u21,u27]
+    ·linarith only[bad,u16,u18,u19,u21,u22,u24,u25,u28,u4]
+   ·linarith only[bad,u11,u16,u17,u18,u19,u22,u23,u24,u27,u28,u8]
+   ·linarith only[bad,u11,u16,u17,u18,u22,u24,u27,u28,u29,u4]
+   ·rcases lt_or_ge K (41) with hh2|hh2
+    ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
+    ·rcases lt_or_ge r (45) with hh3|hh3
+     ·linarith only[hh2,hh3,u16,u17,u24,u27,u8]
+     ·rcases lt_or_ge ((r-e)/2) (23) with hh4|hh4
+      ·rcases u13 with u13|u13
+       ·rcases u21 with u21|u21
+        ·rcases lt_or_ge i (1) with hh7|hh7
+         ·rcases lt_or_ge K (42) with hh8|hh8
+          ·linarith only[hh3,hh7,hh8,u16,u17,u18,u2,u27]
+          ·linarith only[bad,hh3,hh4,hh8,u0,u11,u13,u14,u16,u19,u24,u27,u28]
+         ·linarith only[bad,hh2,hh3,hh7,u11,u13,u16,u19,u21,u22]
+        ·linarith only[bad,u16,u19,u21,u22,u24,u25,u27,u29,u4,u8]
+       ·linarith only[hh4,u13,u14,u16,u17,u24,u27,u5]
       ·rcases u21 with u21|u21
-       ·rcases lt_or_ge w (85) with hh7|hh7
-        ·linarith only[bad,hh2,hh5,hh7,u11,u16,u19,u21,u22,u27,u3]
-        ·linarith only[bad,hh7,u1,u11,u16,u18,u19,u21,u22,u27]
-       ·linarith only[bad,hh4,u16,u19,u21,u22,u24,u25,u27,u28,u3]
-     ·linarith only[bad,hh3,hh4,u0,u11,u14,u16,u17,u19,u24,u27,u28,u5]
-    ·rcases u13 with u13|u13
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh3,u11,u13,u14,u16,u18,u19,u21,u27,u4]
-      ·linarith only[bad,u13,u16,u19,u21,u22,u24,u25,u27,u28,u4]
-     ·rcases lt_or_ge K (44) with hh6|hh6
-      ·linarith only[hh6,u13,u16,u17,u24,u27]
-      ·rcases lt_or_ge r (47) with hh7|hh7
-       ·linarith only[hh6,hh7,u13,u16,u17,u24,u27]
-       ·rcases lt_or_ge ((r-e)/2) (24) with hh9|hh9
-        ·rcases u21 with u21|u21
-         ·linarith only[bad,hh7,hh9,u0,u11,u13,u14,u16,u19,u21,u24,u27,u28]
-         ·linarith only[bad,u16,u19,u21,u24,u25,u27,u28,u3,u4]
-        ·rcases u21 with u21|u21
-         ·linarith only[bad,hh9,u0,u11,u13,u14,u16,u19,u21,u24,u27,u28,u4]
-         ·linarith only[bad,u16,u19,u21,u24,u25,u27,u28,u3,u4]
-  ·linarith only[bad,u11,u16,u17,u19,u24,u25,u27,u28,u3,u4]
+       ·linarith only[bad,hh4,u11,u14,u16,u18,u19,u21,u27,u29,u4]
+       ·linarith only[bad,u16,u19,u21,u22,u24,u25,u27,u28,u4,u8]
+   ·linarith only[bad,hh0,u11,u16,u19,u22,u24,u25,u27,u29,u4,u8]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
-  have u0 : 0≤ i := by clear * - hi;omega
   have u1 : 0≤1-i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
   have u4 : 0≤e := by clear * - he;omega
   have u5 : 0≤1-e := by clear * - he;omega
   have u8 : 0≤a := by clear * - ha;omega
@@ -1952,43 +1042,84 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - l0;omega
   have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
   have u22 : 0≤e-i := by clear * - hi he ei;omega
+  have u23 : 0≤w-r-1 := by clear * - hwr;omega
   have u24 : 0≤w-2*G-a+r ∧ 0≤-(w-2*G-a+r) := by clear * - we;omega
   have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
   by_contra! bad65
-  have bad : 0≤-1-((3)*K+(17)*r+(5)*e+(-12)*G+(3)*i+(-24)*v+(8)*c+(2)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((11)*K+(68)*r+(70)*e+(-48)*G+(11)*i+(-96)*v+(36)*c+(8)*L) := by clear * - bad65;omega
   rcases lt_or_ge r (43) with hh0|hh0
   ·linarith only[hh0,u1,u16,u17,u2,u24,u25,u8]
   ·rcases u27 with u27|u27|u27|u27|u27
    ·rcases u21 with u21|u21
     ·linarith only[u21,u27]
-    ·linarith only[bad,u1,u10,u16,u18,u19,u21,u22,u24,u25,u8]
-   ·linarith only[bad,u1,u11,u16,u17,u18,u19,u22,u24,u27,u28,u8]
-   ·linarith only[bad,hh0,u1,u11,u18,u22,u24,u27,u28,u3]
+    ·linarith only[bad,u10,u16,u18,u19,u21,u22,u24,u25,u4,u8]
+   ·linarith only[bad,u11,u16,u17,u18,u19,u22,u23,u24,u27,u4,u8]
+   ·linarith only[bad,u11,u16,u17,u18,u22,u24,u27,u28,u4,u8]
    ·rcases lt_or_ge r (45) with hh2|hh2
     ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
     ·rcases lt_or_ge ((r-e)/2) (23) with hh3|hh3
-     ·rcases lt_or_ge K (42) with hh4|hh4
-      ·rcases lt_or_ge i (1) with hh5|hh5
-       ·linarith only[hh2,hh4,hh5,u16,u17,u18,u2,u27]
-       ·rcases u21 with u21|u21
-        ·rcases lt_or_ge w (85) with hh7|hh7
-         ·linarith only[bad,hh2,hh5,hh7,u11,u16,u19,u21,u22,u27,u3]
-         ·linarith only[bad,hh7,u1,u11,u16,u18,u19,u2,u21,u22,u27]
-        ·linarith only[bad,hh2,u10,u16,u19,u21,u22,u24,u25,u27,u8]
-      ·linarith only[bad,hh3,hh4,u0,u11,u14,u16,u17,u19,u24,u27,u28,u5]
-     ·rcases lt_or_ge w (83) with hh4|hh4
-      ·linarith only[bad,hh4,u0,u11,u16,u17,u19,u24,u27,u28,u3,u4]
-      ·rcases lt_or_ge K (43) with hh5|hh5
-       ·linarith only[bad,hh3,hh5,u11,u14,u16,u18,u19,u2,u22,u27,u4]
-       ·rcases u13 with u13|u13
-        ·rcases u21 with u21|u21
-         ·linarith only[bad,hh3,hh5,u0,u11,u13,u14,u16,u19,u21,u4]
-         ·linarith only[bad,hh2,u10,u16,u19,u21,u22,u24,u25,u27,u8]
-        ·rcases u21 with u21|u21
-         ·linarith only[hh4,u13,u16,u21,u24,u27]
-         ·linarith only[bad,u13,u16,u19,u21,u22,u24,u25,u27,u4]
+     ·rcases u13 with u13|u13
+      ·rcases u21 with u21|u21
+       ·linarith only[bad,hh2,hh3,u11,u13,u14,u16,u18,u19,u21,u27]
+       ·linarith only[bad,u10,u16,u18,u19,u21,u22,u24,u25,u4,u8]
+      ·linarith only[hh3,u13,u14,u16,u17,u24,u27,u5]
+     ·rcases u21 with u21|u21
+      ·linarith only[bad,hh3,u11,u14,u16,u18,u19,u21,u27,u29,u4]
+      ·linarith only[bad,u10,u16,u18,u19,u21,u22,u24,u25,u4,u8]
+   ·linarith only[bad,hh0,u11,u16,u19,u22,u24,u25,u27,u4,u8]
+ ·unfold fee65
+  rw[if_pos (by omega : 0<G)]
+  have u0 : 0≤ i := by clear * - hi;omega
+  have u1 : 0≤1-i := by clear * - hi;omega
+  have u2 : 0≤v := by clear * - hv;omega
+  have u4 : 0≤e := by clear * - he;omega
+  have u8 : 0≤a := by clear * - ha;omega
+  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
+  have u11 : 0≤c := by clear * - hc;omega
+  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
+  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
+  have u16 : 0≤H-64 ∧ 0≤-(H-64) := by clear * - ht;omega
+  have u17 : 0≤G-H := by clear * - casesG hH;omega
+  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
+  have u19 : 0≤L+H := by clear * - l0;omega
+  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
+  have u22 : 0≤e-i := by clear * - hi he ei;omega
+  have u23 : 0≤w-r-1 := by clear * - hwr;omega
+  have u24 : 0≤w-2*G-a+r ∧ 0≤-(w-2*G-a+r) := by clear * - we;omega
+  have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
+  have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
+  have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
+  by_contra! bad65
+  have bad : 0≤-1-((11)*K+(68)*r+(62)*e+(-48)*G+(11)*i+(-96)*v+(29)*c+(8)*L) := by clear * - bad65;omega
+  rcases lt_or_ge r (43) with hh0|hh0
+  ·linarith only[hh0,u1,u16,u17,u2,u24,u25,u8]
+  ·rcases u27 with u27|u27|u27|u27|u27
+   ·rcases u21 with u21|u21
+    ·linarith only[u21,u27]
+    ·linarith only[bad,u10,u16,u18,u19,u21,u22,u24,u25,u4,u8]
+   ·linarith only[bad,u11,u16,u17,u18,u19,u22,u23,u24,u27,u4,u8]
+   ·linarith only[bad,u11,u16,u17,u18,u22,u24,u27,u28,u4,u8]
+   ·rcases lt_or_ge r (45) with hh2|hh2
+    ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
+    ·rcases u13 with u13|u13
+     ·rcases lt_or_ge ((r-e)/2) (23) with hh4|hh4
+      ·rcases u21 with u21|u21
+       ·rcases lt_or_ge K (42) with hh6|hh6
+        ·rcases lt_or_ge i (1) with hh7|hh7
+         ·linarith only[hh2,hh6,hh7,u16,u17,u18,u2,u27]
+         ·rcases lt_or_ge K (41) with hh8|hh8
+          ·linarith only[bad,hh2,hh8,u1,u11,u17,u18,u19,u2,u22,u27]
+          ·linarith only[bad,hh2,hh7,hh8,u11,u13,u16,u19,u21,u22]
+        ·linarith only[bad,hh2,hh4,hh6,u0,u11,u13,u14,u16,u19,u24,u27,u28]
+       ·linarith only[bad,u10,u16,u18,u19,u21,u22,u24,u25,u4,u8]
+      ·rcases u21 with u21|u21
+       ·linarith only[bad,hh4,u11,u14,u16,u18,u19,u21,u27,u29,u4]
+       ·linarith only[bad,u10,u16,u18,u19,u21,u22,u24,u25,u4,u8]
+     ·linarith only[bad,u11,u13,u16,u17,u18,u19,u24,u27,u28,u29]
    ·linarith only[bad,hh0,u11,u16,u19,u22,u24,u25,u27,u4,u8]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
@@ -1998,7 +1129,6 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u3 : 0≤1-v-i := by clear * - hv;omega
   have u5 : 0≤1-e := by clear * - he;omega
   have u8 : 0≤a := by clear * - ha;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
   have u11 : 0≤c := by clear * - hc;omega
   have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
   have u16 : 0≤H-64 ∧ 0≤-(H-64) := by clear * - ht;omega
@@ -2012,36 +1142,37 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
   by_contra! bad65
-  have bad : 0≤-1-((59)*K+(364)*r+(-42)*e+(-252)*G+(59)*i+(-512)*v+(152)*c+(42)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((24)*K+(157)*r+(-9)*e+(-108)*G+(24)*i+(-219)*v+(54)*c+(18)*L) := by clear * - bad65;omega
   rcases lt_or_ge r (43) with hh0|hh0
   ·linarith only[hh0,u1,u16,u17,u2,u24,u25,u8]
   ·rcases u27 with u27|u27|u27|u27|u27
    ·rcases u21 with u21|u21
     ·linarith only[u21,u27]
-    ·linarith only[bad,u1,u10,u16,u18,u19,u21,u24,u25,u5,u8]
+    ·linarith only[bad,u1,u16,u18,u19,u21,u24,u25,u26,u5,u8]
    ·linarith only[bad,u1,u11,u16,u17,u18,u19,u24,u27,u28,u5,u8]
    ·linarith only[bad,hh0,u1,u11,u18,u24,u27,u28,u3,u5]
-   ·rcases lt_or_ge r (45) with hh2|hh2
+   ·rcases lt_or_ge K (41) with hh2|hh2
     ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
-    ·rcases u13 with u13|u13
-     ·rcases lt_or_ge K (41) with hh4|hh4
-      ·linarith only[bad,hh2,hh4,u1,u11,u17,u18,u19,u2,u27,u5]
+    ·rcases lt_or_ge r (45) with hh3|hh3
+     ·linarith only[hh2,hh3,u16,u17,u24,u27,u8]
+     ·rcases u21 with u21|u21
       ·rcases lt_or_ge i (1) with hh5|hh5
-       ·rcases u21 with u21|u21
+       ·rcases u13 with u13|u13
         ·rcases lt_or_ge K (42) with hh7|hh7
-         ·linarith only[bad,hh2,hh5,hh7,u11,u17,u18,u19,u2,u27,u5]
+         ·linarith only[bad,hh3,hh5,hh7,u11,u17,u18,u19,u2,u27,u5]
          ·linarith only[bad,hh7,u0,u11,u13,u16,u19,u21,u24,u27,u28,u5]
-        ·linarith only[bad,hh5,u16,u19,u21,u24,u25,u26,u27,u5,u8]
-       ·rcases u21 with u21|u21
-        ·linarith only[bad,hh2,hh4,hh5,u11,u13,u16,u19,u21,u5]
-        ·linarith only[bad,u1,u16,u19,u21,u24,u25,u26,u27,u5,u8]
-     ·linarith only[bad,u11,u13,u16,u17,u18,u19,u24,u27,u28,u3,u5]
-   ·linarith only[bad,hh0,u1,u11,u16,u19,u24,u25,u27,u28,u5,u8]
- ·have u1 : 0≤1-i := by clear * - hi;omega
+        ·linarith only[bad,u11,u13,u16,u17,u18,u19,u24,u27,u28,u3,u5]
+       ·linarith only[bad,hh2,hh3,hh5,u11,u16,u19,u21,u3,u5]
+      ·linarith only[bad,hh2,u1,u16,u19,u21,u24,u25,u26,u27,u8]
+   ·linarith only[bad,hh0,u1,u11,u16,u19,u24,u25,u27,u3,u5,u8]
+ ·have u0 : 0≤ i := by clear * - hi;omega
+  have u1 : 0≤1-i := by clear * - hi;omega
+  have u2 : 0≤v := by clear * - hv;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
   have u5 : 0≤1-e := by clear * - he;omega
   have u8 : 0≤a := by clear * - ha;omega
   have u11 : 0≤c := by clear * - hc;omega
+  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
   have u16 : 0≤H-64 ∧ 0≤-(H-64) := by clear * - ht;omega
   have u17 : 0≤G-H := by clear * - casesG hH;omega
   have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
@@ -2053,24 +1184,36 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
   by_contra! bad65
-  have bad : 0≤-1-((3)*K+(18)*r+(-21)*e+(-12)*G+(3)*i+(-26)*v+(10)*c+(2)*L) := by clear * - bad65;omega
-  rcases u27 with u27|u27|u27|u27|u27
-  ·rcases u21 with u21|u21
-   ·linarith only[u21,u27]
-   ·linarith only[bad,u1,u16,u18,u19,u21,u24,u25,u26,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u18,u19,u24,u27,u3,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u18,u24,u27,u28,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u18,u19,u24,u27,u28,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u19,u24,u25,u26,u27,u5,u8]
+  have bad : 0≤-1-((20)*K+(134)*r+(-150)*e+(-90)*G+(20)*i+(-188)*v+(45)*c+(15)*L) := by clear * - bad65;omega
+  rcases lt_or_ge r (43) with hh0|hh0
+  ·linarith only[hh0,u1,u16,u17,u2,u24,u25,u8]
+  ·rcases u27 with u27|u27|u27|u27|u27
+   ·rcases u21 with u21|u21
+    ·linarith only[u21,u27]
+    ·linarith only[bad,u1,u16,u18,u19,u21,u24,u25,u26,u5,u8]
+   ·linarith only[bad,u1,u11,u16,u17,u18,u19,u24,u27,u28,u5,u8]
+   ·linarith only[bad,hh0,u1,u11,u18,u24,u27,u28,u3,u5]
+   ·rcases lt_or_ge r (45) with hh2|hh2
+    ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
+    ·rcases u13 with u13|u13
+     ·rcases u21 with u21|u21
+      ·rcases lt_or_ge K (42) with hh6|hh6
+       ·rcases lt_or_ge i (1) with hh7|hh7
+        ·linarith only[hh2,hh6,hh7,u16,u17,u18,u2,u27]
+        ·rcases lt_or_ge K (41) with hh8|hh8
+         ·linarith only[hh2,hh8,u1,u16,u17,u18,u2,u27]
+         ·linarith only[bad,hh2,hh7,hh8,u11,u13,u16,u19,u21,u5]
+       ·linarith only[bad,hh6,u0,u11,u13,u16,u19,u21,u24,u27,u28,u5]
+      ·linarith only[bad,u1,u16,u19,u21,u24,u25,u26,u27,u5,u8]
+     ·linarith only[bad,u11,u13,u16,u17,u18,u19,u24,u27,u28,u3,u5]
+   ·linarith only[bad,hh0,u1,u11,u16,u19,u24,u25,u27,u3,u5,u8]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
   have u0 : 0≤ i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
   have u4 : 0≤e := by clear * - he;omega
   have u8 : 0≤a := by clear * - ha;omega
   have u11 : 0≤c := by clear * - hc;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
   have u16 : 0≤H-128 ∧ 0≤-(H-128) := by clear * - ht;omega
   have u17 : 0≤G-H := by clear * - casesG hH;omega
   have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
@@ -2083,62 +1226,23 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u26 : 0≤4*G+4*r-2*e+5*i+2-5*w := by clear * - w5;omega
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
   by_contra! bad65
-  have bad : 0≤-1-((57)*K+(365)*r+(84)*e+(-252)*G+(389)*i+(-511)*v+(153)*c+(42)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((26)*K+(165)*r+(33)*e+(-114)*G+(174)*i+(-232)*v+(69)*c+(19)*L) := by clear * - bad65;omega
   rcases u27 with u27|u27|u27|u27|u27
   ·rcases u21 with u21|u21
    ·linarith only[u21,u27]
    ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u26,u4,u8]
-  ·linarith only[bad,u0,u11,u16,u17,u18,u19,u23,u24,u27,u4,u8]
+  ·linarith only[bad,u11,u16,u17,u18,u19,u23,u24,u27,u4,u8]
   ·linarith only[bad,u0,u11,u16,u17,u18,u24,u27,u28,u4,u8]
   ·rcases lt_or_ge r (90) with hh1|hh1
    ·linarith only[bad,hh1,u11,u16,u17,u18,u19,u2,u22,u24,u27,u8]
-   ·rcases lt_or_ge K (84) with hh2|hh2
-    ·linarith only[bad,hh1,hh2,u11,u16,u18,u19,u2,u22,u24,u27,u8]
-    ·rcases lt_or_ge r (91) with hh3|hh3
-     ·linarith only[bad,hh2,hh3,u0,u11,u16,u17,u19,u24,u27,u28,u4]
-     ·rcases lt_or_ge K (85) with hh5|hh5
-      ·linarith only[bad,hh3,hh5,u11,u16,u18,u19,u2,u22,u24,u27,u8]
-      ·rcases lt_or_ge ((r-e)/2) (46) with hh6|hh6
-       ·linarith only[bad,hh3,hh5,hh6,u0,u11,u14,u16,u18,u19,u24,u27,u28]
-       ·rcases u21 with u21|u21
-        ·linarith only[bad,hh6,u0,u11,u14,u16,u18,u19,u21,u27,u3,u4]
-        ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u27,u4,u8]
+   ·rcases lt_or_ge a (1) with hh2|hh2
+    ·rcases u21 with u21|u21
+     ·linarith only[bad,hh1,hh2,u0,u11,u16,u19,u21,u24,u27,u28,u29]
+     ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u27,u4,u8]
+    ·linarith only[bad,hh2,u0,u11,u16,u17,u18,u19,u24,u27,u28,u29]
   ·linarith only[bad,u0,u11,u16,u17,u19,u24,u25,u26,u27,u4,u8]
- ·unfold fee65
-  rw[if_pos (by omega : 0<G)]
-  have u0 : 0≤ i := by clear * - hi;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u8 : 0≤a := by clear * - ha;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u16 : 0≤H-128 ∧ 0≤-(H-128) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - casesG hH;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u19 : 0≤L+H := by clear * - l0;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u23 : 0≤w-r-1 := by clear * - hwr;omega
-  have u24 : 0≤w-2*G-a+r ∧ 0≤-(w-2*G-a+r) := by clear * - we;omega
-  have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
-  have u26 : 0≤4*G+4*r-2*e+5*i+2-5*w := by clear * - w5;omega
-  have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
-  have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
-  by_contra! bad65
-  have bad : 0≤-1-((15)*K+(96)*r+(-19)*e+(-66)*G+(101)*i+(-135)*v+(40)*c+(11)*L) := by clear * - bad65;omega
-  rcases u27 with u27|u27|u27|u27|u27
-  ·rcases u21 with u21|u21
-   ·linarith only[u21,u27]
-   ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u26,u28,u5]
-  ·linarith only[bad,u11,u16,u17,u18,u19,u23,u24,u27,u28,u5,u8]
-  ·linarith only[bad,u0,u11,u16,u17,u18,u24,u27,u28,u5,u8]
-  ·rcases lt_or_ge r (90) with hh1|hh1
-   ·linarith only[bad,hh1,u11,u16,u17,u18,u19,u24,u27,u28,u5,u8]
-   ·rcases u21 with u21|u21
-    ·rcases u13 with u13|u13
-     ·linarith only[bad,hh1,u0,u11,u13,u16,u18,u19,u21,u27,u5]
-     ·linarith only[bad,u0,u11,u13,u16,u17,u18,u19,u24,u27,u28,u5]
-    ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u26,u28,u5]
-  ·linarith only[bad,u0,u11,u16,u17,u19,u24,u25,u26,u27,u28,u5]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
   have u5 : 0≤1-e := by clear * - he;omega
@@ -2157,22 +1261,20 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
   by_contra! bad65
-  have bad : 0≤-1-((126)*K+(821)*r+(-946)*e+(-558)*G+(873)*i+(-1146)*v+(338)*c+(93)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((52)*K+(335)*r+(-387)*e+(-228)*G+(356)*i+(-468)*v+(139)*c+(38)*L) := by clear * - bad65;omega
   rcases u27 with u27|u27|u27|u27|u27
   ·rcases u21 with u21|u21
    ·linarith only[u21,u27]
    ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u26,u28,u5]
   ·linarith only[bad,u0,u11,u16,u17,u18,u19,u23,u24,u27,u5,u8]
   ·linarith only[bad,u0,u11,u16,u17,u18,u24,u27,u28,u5,u8]
-  ·rcases lt_or_ge K (83) with hh1|hh1
+  ·rcases lt_or_ge r (90) with hh1|hh1
    ·linarith only[bad,hh1,u11,u16,u17,u18,u19,u2,u24,u27,u5,u8]
-   ·rcases lt_or_ge r (90) with hh2|hh2
-    ·linarith only[hh1,hh2,u16,u17,u24,u27,u8]
-    ·rcases u13 with u13|u13
-     ·rcases u21 with u21|u21
-      ·linarith only[bad,hh2,u0,u11,u13,u16,u18,u19,u21,u27,u5]
-      ·linarith only[bad,u0,u16,u18,u19,u21,u24,u26,u27,u28,u5]
-     ·linarith only[bad,u0,u11,u13,u16,u17,u18,u19,u24,u27,u28,u5]
+   ·rcases u13 with u13|u13
+    ·rcases u21 with u21|u21
+     ·linarith only[bad,hh1,u0,u11,u13,u16,u18,u19,u21,u27,u5]
+     ·linarith only[bad,u0,u16,u18,u19,u21,u24,u26,u27,u28,u5]
+    ·linarith only[bad,u0,u11,u13,u16,u17,u18,u19,u24,u27,u28,u5]
   ·linarith only[bad,u0,u11,u16,u17,u19,u24,u25,u26,u27,u28,u5]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
@@ -2180,47 +1282,46 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u1 : 0≤1-i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
+  have u4 : 0≤e := by clear * - he;omega
   have u5 : 0≤1-e := by clear * - he;omega
   have u8 : 0≤a := by clear * - ha;omega
   have u11 : 0≤c := by clear * - hc;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
+  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
   have u16 : 0≤H-256 ∧ 0≤-(H-256) := by clear * - ht;omega
   have u17 : 0≤G-H := by clear * - casesG hH;omega
   have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
   have u19 : 0≤L+H := by clear * - l0;omega
   have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
+  have u22 : 0≤e-i := by clear * - hi he ei;omega
   have u23 : 0≤w-r-1 := by clear * - hwr;omega
   have u24 : 0≤w-2*G-a+r ∧ 0≤-(w-2*G-a+r) := by clear * - we;omega
   have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
   have u26 : 0≤4*G+4*r-2*e+5*i+2-5*w := by clear * - w5;omega
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
   by_contra! bad65
-  have bad : 0≤-1-((20)*K+(131)*r+(-30)*e+(-90)*G+(141)*i+(-180)*v+(55)*c+(15)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((23)*K+(148)*r+(16)*e+(-102)*G+(138)*i+(-207)*v+(62)*c+(17)*L) := by clear * - bad65;omega
   rcases lt_or_ge r (171) with hh0|hh0
   ·linarith only[hh0,u1,u16,u17,u2,u24,u25,u8]
   ·rcases u27 with u27|u27|u27|u27|u27
    ·rcases u21 with u21|u21
     ·linarith only[u21,u27]
-    ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u26,u28,u5]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u19,u23,u24,u27,u5,u8]
-   ·linarith only[bad,u0,u11,u16,u17,u18,u24,u27,u28,u5,u8]
+    ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u26,u4,u8]
+   ·linarith only[bad,u11,u16,u17,u18,u19,u23,u24,u27,u28,u29,u8]
+   ·linarith only[bad,u0,u11,u16,u17,u18,u24,u27,u28,u4,u8]
    ·rcases lt_or_ge w (333) with hh2|hh2
-    ·linarith only[bad,hh2,u0,u11,u16,u17,u19,u24,u27,u28,u3,u5]
+    ·linarith only[bad,hh2,u0,u11,u16,u17,u19,u24,u27,u28,u29,u3]
     ·rcases u21 with u21|u21
-     ·rcases lt_or_ge K (167) with hh4|hh4
-      ·rcases lt_or_ge r (179) with hh5|hh5
-       ·linarith only[hh5,u1,u16,u17,u18,u2,u24,u27,u8]
-       ·rcases lt_or_ge i (1) with hh6|hh6
-        ·linarith only[hh2,hh4,hh6,u18,u2]
-        ·rcases lt_or_ge K (166) with hh7|hh7
-         ·linarith only[bad,hh5,hh7,u1,u11,u17,u18,u19,u2,u27,u5]
-         ·linarith only[bad,hh6,hh7,u11,u16,u19,u21,u24,u27,u28,u3,u5]
-      ·rcases u13 with u13|u13
-       ·linarith only[bad,hh2,hh4,u0,u11,u13,u16,u19,u21,u27,u5]
-       ·linarith only[hh2,u13,u16,u21,u24,u27]
-     ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u26,u28,u5]
-   ·linarith only[bad,hh0,u0,u11,u17,u19,u24,u25,u26,u27,u28,u5]
+     ·rcases lt_or_ge ((r-e)/2) (90) with hh4|hh4
+      ·rcases lt_or_ge i (1) with hh5|hh5
+       ·linarith only[hh2,hh4,hh5,u14,u16,u18,u2,u21,u27,u5]
+       ·rcases lt_or_ge w (334) with hh6|hh6
+        ·linarith only[bad,hh5,hh6,u11,u16,u17,u19,u22,u24,u27,u28,u3]
+        ·linarith only[bad,hh6,u1,u11,u16,u18,u19,u2,u21,u22,u27]
+      ·linarith only[bad,hh2,hh4,u0,u11,u14,u16,u18,u19,u21,u27,u29]
+     ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u27,u4,u8]
+   ·linarith only[bad,hh0,u0,u11,u17,u19,u24,u25,u26,u27,u4,u8]
  ·have u0 : 0≤ i := by clear * - hi;omega
   have u1 : 0≤1-i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
@@ -2241,7 +1342,7 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
   by_contra! bad65
-  have bad : 0≤-1-((35)*K+(228)*r+(-249)*e+(-156)*G+(219)*i+(-319)*v+(96)*c+(26)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((23)*K+(149)*r+(-171)*e+(-102)*G+(146)*i+(-209)*v+(62)*c+(17)*L) := by clear * - bad65;omega
   rcases lt_or_ge r (171) with hh0|hh0
   ·linarith only[hh0,u1,u16,u17,u2,u24,u25,u8]
   ·rcases u27 with u27|u27|u27|u27|u27
@@ -2260,7 +1361,7 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
       ·rcases lt_or_ge w (334) with hh6|hh6
        ·linarith only[bad,hh5,hh6,u11,u16,u17,u19,u24,u27,u28,u3,u5]
        ·linarith only[bad,hh6,u1,u11,u16,u18,u19,u2,u21,u27,u5]
-     ·linarith only[bad,u0,u16,u18,u19,u21,u24,u25,u26,u28,u5]
+     ·linarith only[bad,u0,u16,u18,u19,u21,u24,u26,u27,u28,u5]
    ·linarith only[bad,hh0,u0,u11,u17,u19,u24,u25,u26,u27,u28,u5]
  ·unfold fee65
   rw[if_pos (by omega : 0<G)]
@@ -2268,13 +1369,98 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u1 : 0≤1-i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
+  have u4 : 0≤e := by clear * - he;omega
   have u5 : 0≤1-e := by clear * - he;omega
   have u8 : 0≤a := by clear * - ha;omega
-  have u10 : 0≤4*K-2*w+r+6*i := by clear * - hshift;omega
   have u11 : 0≤c := by clear * - hc;omega
   have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
   have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
   have u16 : 0≤H-512 ∧ 0≤-(H-512) := by clear * - ht;omega
+  have u17 : 0≤G-H := by clear * - casesG hH;omega
+  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
+  have u19 : 0≤L+H := by clear * - l0;omega
+  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
+  have u22 : 0≤e-i := by clear * - hi he ei;omega
+  have u23 : 0≤w-r-1 := by clear * - hwr;omega
+  have u24 : 0≤w-2*G-a+r ∧ 0≤-(w-2*G-a+r) := by clear * - we;omega
+  have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
+  have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
+  have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
+  by_contra! bad65
+  have bad : 0≤-1-((22)*K+(139)*r+(117)*e+(-96)*G+(22)*i+(-300)*v+(58)*c+(16)*L) := by clear * - bad65;omega
+  rcases u27 with u27|u27|u27|u27|u27
+  ·rcases u21 with u21|u21
+   ·linarith only[u21,u27]
+   ·linarith only[bad,u16,u18,u19,u21,u22,u24,u25,u28,u29,u4]
+  ·linarith only[bad,u11,u16,u17,u18,u19,u22,u23,u24,u27,u28,u3]
+  ·linarith only[bad,u11,u16,u17,u18,u22,u24,u27,u28,u29,u3]
+  ·rcases lt_or_ge w (665) with hh1|hh1
+   ·linarith only[bad,hh1,u0,u11,u16,u17,u19,u24,u27,u28,u29,u5]
+   ·rcases lt_or_ge K (332) with hh2|hh2
+    ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
+    ·rcases lt_or_ge ((r-e)/2) (179) with hh3|hh3
+     ·linarith only[hh2,hh3,u14,u16,u17,u24,u27,u5,u8]
+     ·rcases lt_or_ge r (359) with hh4|hh4
+      ·linarith only[hh3,hh4,u14,u16,u17,u18,u2,u22,u24,u27,u8]
+      ·rcases lt_or_ge ((r-e)/2) (180) with hh5|hh5
+       ·rcases u13 with u13|u13
+        ·rcases u21 with u21|u21
+         ·linarith only[bad,hh4,hh5,u11,u13,u14,u16,u18,u19,u21,u27]
+         ·linarith only[bad,u16,u19,u21,u22,u24,u25,u27,u28,u29,u4]
+        ·linarith only[hh1,hh5,u13,u14,u24,u27,u5]
+       ·rcases u21 with u21|u21
+        ·linarith only[bad,hh5,u0,u11,u14,u16,u18,u19,u21,u27,u29,u3]
+        ·linarith only[bad,u16,u19,u21,u22,u24,u25,u27,u29,u4,u8]
+  ·linarith only[bad,u11,u16,u17,u19,u22,u24,u25,u27,u28,u29,u4]
+ ·have u0 : 0≤ i := by clear * - hi;omega
+  have u1 : 0≤1-i := by clear * - hi;omega
+  have u2 : 0≤v := by clear * - hv;omega
+  have u5 : 0≤1-e := by clear * - he;omega
+  have u8 : 0≤a := by clear * - ha;omega
+  have u11 : 0≤c := by clear * - hc;omega
+  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
+  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
+  have u16 : 0≤H-512 ∧ 0≤-(H-512) := by clear * - ht;omega
+  have u17 : 0≤G-H := by clear * - casesG hH;omega
+  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
+  have u19 : 0≤L+H := by clear * - l0;omega
+  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
+  have u24 : 0≤w-2*G-a+r ∧ 0≤-(w-2*G-a+r) := by clear * - we;omega
+  have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
+  have u26 : 0≤4*G+4*r-2*e+5*i+2-5*w := by clear * - w5;omega
+  have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
+  have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
+  by_contra! bad65
+  have bad : 0≤-1-((25)*K+(157)*r+(-176)*e+(-108)*G+(25)*i+(-224)*v+(66)*c+(18)*L) := by clear * - bad65;omega
+  rcases u27 with u27|u27|u27|u27|u27
+  ·rcases u21 with u21|u21
+   ·linarith only[u21,u27]
+   ·linarith only[bad,u1,u16,u18,u19,u21,u24,u25,u26,u5,u8]
+  ·linarith only[bad,u1,u11,u16,u17,u18,u19,u24,u27,u28,u5,u8]
+  ·linarith only[bad,u1,u11,u16,u17,u18,u24,u27,u28,u5,u8]
+  ·rcases lt_or_ge ((r-e)/2) (179) with hh1|hh1
+   ·linarith only[hh1,u1,u14,u16,u17,u18,u2,u24,u27,u5,u8]
+   ·rcases u21 with u21|u21
+    ·rcases u13 with u13|u13
+     ·linarith only[bad,hh1,u11,u13,u14,u16,u18,u19,u21,u27,u5]
+     ·rcases lt_or_ge ((r-e)/2) (180) with hh4|hh4
+      ·linarith only[hh4,u13,u14,u16,u17,u24,u27,u5]
+      ·linarith only[bad,hh4,u0,u11,u13,u14,u16,u19,u21,u24,u27,u28,u29]
+    ·linarith only[bad,u1,u16,u19,u21,u24,u25,u26,u27,u5,u8]
+  ·linarith only[bad,u1,u11,u16,u17,u19,u24,u25,u26,u27,u5,u8]
+ ·unfold fee65
+  rw[if_pos (by omega : 0<G)]
+  have u1 : 0≤1-i := by clear * - hi;omega
+  have u2 : 0≤v := by clear * - hv;omega
+  have u3 : 0≤1-v-i := by clear * - hv;omega
+  have u4 : 0≤e := by clear * - he;omega
+  have u8 : 0≤a := by clear * - ha;omega
+  have u11 : 0≤c := by clear * - hc;omega
+  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
+  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
+  have u16 : 0≤H-1024 ∧ 0≤-(H-1024) := by clear * - ht;omega
   have u17 : 0≤G-H := by clear * - casesG hH;omega
   have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
   have u19 : 0≤L+H := by clear * - l0;omega
@@ -2285,77 +1471,35 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u26 : 0≤4*G+4*r-2*e+5*i+2-5*w := by clear * - w5;omega
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
+  have u29 : 0≤e-v := by clear * - hi hv he extraMain;omega
   by_contra! bad65
-  have bad : 0≤-1-((16)*K+(105)*r+(-15)*e+(-72)*G+(16)*i+(-152)*v+(44)*c+(12)*L) := by clear * - bad65;omega
-  rcases u27 with u27|u27|u27|u27|u27
-  ·rcases u21 with u21|u21
-   ·linarith only[u21,u27]
-   ·linarith only[bad,u1,u10,u16,u18,u19,u21,u24,u25,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u18,u19,u24,u27,u3,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u18,u24,u27,u28,u5,u8]
-  ·rcases lt_or_ge r (359) with hh1|hh1
-   ·rcases lt_or_ge ((r-e)/2) (179) with hh2|hh2
-    ·linarith only[hh2,u1,u14,u16,u17,u18,u2,u24,u27,u5,u8]
-    ·linarith only[hh1,hh2,u14,u16,u17,u18,u2,u22,u24,u27,u8]
-   ·rcases u13 with u13|u13
-    ·rcases u21 with u21|u21
-     ·linarith only[bad,hh1,u11,u13,u16,u18,u19,u21,u27,u5]
-     ·linarith only[bad,u1,u16,u19,u21,u24,u25,u26,u27,u5,u8]
-    ·rcases lt_or_ge K (335) with hh3|hh3
-     ·linarith only[hh3,u13,u16,u17,u24,u27]
-     ·rcases u21 with u21|u21
-      ·rcases lt_or_ge ((r-e)/2) (180) with hh5|hh5
-       ·linarith only[hh3,hh5,u13,u14,u16,u17,u24,u27,u5]
-       ·linarith only[bad,hh3,hh5,u0,u11,u13,u14,u16,u19,u21,u24,u27,u28]
-      ·linarith only[bad,u13,u16,u19,u21,u24,u25,u28,u3,u5]
-  ·linarith only[bad,u1,u11,u16,u17,u19,u24,u25,u26,u27,u5,u8]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u1 : 0≤1-i := by clear * - hi;omega
-  have u2 : 0≤v := by clear * - hv;omega
-  have u3 : 0≤1-v-i := by clear * - hv;omega
-  have u5 : 0≤1-e := by clear * - he;omega
-  have u8 : 0≤a := by clear * - ha;omega
-  have u11 : 0≤c := by clear * - hc;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
-  have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
-  have u16 : 0≤H-512 ∧ 0≤-(H-512) := by clear * - ht;omega
-  have u17 : 0≤G-H := by clear * - casesG hH;omega
-  have u18 : 0≤2*K-w-4*v+3*i := by clear * - so;omega
-  have u19 : 0≤L+H := by clear * - l0;omega
-  have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
-  have u24 : 0≤w-2*G-a+r ∧ 0≤-(w-2*G-a+r) := by clear * - we;omega
-  have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
-  have u26 : 0≤4*G+4*r-2*e+5*i+2-5*w := by clear * - w5;omega
-  have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
-  have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
-  by_contra! bad65
-  have bad : 0≤-1-((23)*K+(149)*r+(-172)*e+(-102)*G+(23)*i+(-208)*v+(62)*c+(17)*L) := by clear * - bad65;omega
-  rcases u27 with u27|u27|u27|u27|u27
-  ·rcases u21 with u21|u21
-   ·linarith only[u21,u27]
-   ·linarith only[bad,u1,u16,u18,u19,u21,u24,u25,u26,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u18,u19,u24,u27,u3,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u18,u24,u27,u28,u5,u8]
-  ·rcases lt_or_ge K (332) with hh1|hh1
-   ·linarith only[hh1,u1,u16,u17,u18,u2,u24,u27,u8]
-   ·rcases lt_or_ge ((r-e)/2) (179) with hh2|hh2
-    ·linarith only[hh1,hh2,u14,u16,u17,u24,u27,u5,u8]
-    ·rcases u21 with u21|u21
+  have bad : 0≤-1-((15)*K+(96)*r+(73)*e+(-66)*G+(15)*i+(-135)*v+(33)*c+(11)*L) := by clear * - bad65;omega
+  rcases lt_or_ge r (683) with hh0|hh0
+  ·linarith only[hh0,u1,u16,u17,u2,u24,u25,u8]
+  ·rcases u27 with u27|u27|u27|u27|u27
+   ·rcases u21 with u21|u21
+    ·linarith only[u21,u27]
+    ·linarith only[bad,u16,u18,u19,u21,u22,u24,u25,u26,u4,u8]
+   ·linarith only[bad,u11,u16,u17,u18,u19,u22,u24,u27,u28,u29,u8]
+   ·linarith only[bad,hh0,u11,u18,u22,u24,u27,u28,u29,u4]
+   ·rcases lt_or_ge r (717) with hh2|hh2
+    ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
+    ·rcases lt_or_ge ((r-e)/2) (359) with hh3|hh3
      ·rcases u13 with u13|u13
-      ·linarith only[bad,hh2,u11,u13,u14,u16,u18,u19,u21,u27,u5]
-      ·rcases lt_or_ge K (335) with hh5|hh5
-       ·linarith only[hh5,u13,u16,u17,u24,u27]
-       ·linarith only[bad,hh5,u0,u11,u13,u16,u19,u21,u24,u27,u28,u5]
-     ·linarith only[bad,u1,u16,u19,u21,u24,u25,u26,u27,u5,u8]
-  ·linarith only[bad,u1,u11,u16,u17,u19,u24,u25,u26,u27,u5,u8]
- ·have u0 : 0≤ i := by clear * - hi;omega
-  have u1 : 0≤1-i := by clear * - hi;omega
+      ·rcases u21 with u21|u21
+       ·linarith only[bad,hh2,hh3,u11,u13,u14,u16,u18,u19,u21,u27]
+       ·linarith only[bad,u16,u18,u19,u21,u22,u24,u25,u26,u4,u8]
+      ·linarith only[bad,hh3,u11,u13,u14,u16,u17,u18,u19,u24,u27,u28,u3]
+     ·rcases u21 with u21|u21
+      ·linarith only[bad,hh3,u11,u14,u16,u18,u19,u21,u27,u29,u4]
+      ·linarith only[bad,u16,u18,u19,u21,u22,u24,u25,u26,u4,u8]
+   ·linarith only[bad,hh0,u11,u16,u19,u22,u24,u25,u27,u29,u4,u8]
+ ·have u1 : 0≤1-i := by clear * - hi;omega
   have u2 : 0≤v := by clear * - hv;omega
   have u3 : 0≤1-v-i := by clear * - hv;omega
   have u5 : 0≤1-e := by clear * - he;omega
   have u8 : 0≤a := by clear * - ha;omega
   have u11 : 0≤c := by clear * - hc;omega
-  have u13 : 0≤-v ∨ 0≤2*K-w-4 ∧ 0≤a-1 ∧ 0≤1-a ∧ 0≤r-1 := by clear * - hi hv hv1;omega
   have u14 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - hp;omega
   have u15 : 0≤K-r+w-4*((K-r+w)/4) ∧ 0≤-(K-r+w-4*((K-r+w)/4)) := by clear * - hm;omega
   have u16 : 0≤H-1024 := by clear * - ht;omega
@@ -2364,13 +1508,14 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
   have u19 : 0≤L+H := by clear * - l0;omega
   have u20 : 0≤H-256*(H/256) ∧ 0≤-(H-256*(H/256)) := by clear * - div256 ht;omega
   have u21 : 0≤G-H ∧ 0≤H-G ∨ 0≤G-2*H ∧ 0≤3*c-2*G ∧ 0≤30*c-15*G-12*H := by clear * - hc2 casesG;omega
+  have u22 : 0≤e-i := by clear * - hi he ei;omega
   have u24 : 0≤w-2*G-a+r ∧ 0≤-(w-2*G-a+r) := by clear * - we;omega
   have u25 : 0≤2*r+i-4*v-w := by clear * - w1;omega
   have u26 : 0≤4*G+4*r-2*e+5*i+2-5*w := by clear * - w5;omega
   have u27 : 0≤G-H-1 ∨ 0≤G-4*(K-r+w) ∨ 0≤K-r+w-G ∧ 0≤G-K+r-w ∧ 0≤L ∨ 0≤4*(K-r+w)-5*G ∧ 0≤5*G-4*(K-r+w) ∨ 0≤K-r+w-2*G := by clear * - g1 casesG hH;omega
   have u28 : 0≤a-v := by clear * - hi hv hv1 ha;omega
   by_contra! bad65
-  have bad : 0≤-1-((50)*K+(324)*r+(-374)*e+(-222)*G+(50)*i+(-453)*v+(137)*c+(37)*L) := by clear * - bad65;omega
+  have bad : 0≤-1-((12)*K+(79)*r+(-86)*e+(-54)*G+(12)*i+(-113)*v+(32)*c+(9)*L) := by clear * - bad65;omega
   rcases lt_or_ge r (683) with hh0|hh0
   ·linarith only[hh0,u1,u16,u17,u2,u24,u25,u8]
   ·rcases u27 with u27|u27|u27|u27|u27
@@ -2381,1099 +1526,56 @@ theorem WallPoint6434.main65 (q:WallPoint6434 K r w e v i a H G)
    ·linarith only[bad,hh0,u1,u11,u18,u24,u27,u28,u3,u5]
    ·rcases lt_or_ge r (717) with hh2|hh2
     ·linarith only[hh2,u1,u16,u17,u18,u2,u24,u27,u8]
-    ·rcases lt_or_ge w (1332) with hh3|hh3
-     ·rcases u13 with u13|u13
-      ·linarith only[bad,hh2,hh3,u0,u11,u13,u17,u19,u24,u27,u28,u5]
-      ·linarith only[bad,u11,u13,u16,u17,u18,u19,u24,u27,u28,u3,u5]
-     ·rcases lt_or_ge K (665) with hh4|hh4
-      ·linarith only[hh2,hh4,u1,u16,u17,u18,u2,u27]
-      ·rcases lt_or_ge i (1) with hh5|hh5
-       ·rcases lt_or_ge r (718) with hh6|hh6
-        ·linarith only[hh3,hh5,hh6,u18,u2,u24,u27,u8]
-        ·rcases u13 with u13|u13
+    ·rcases lt_or_ge a (1) with hh3|hh3
+     ·rcases lt_or_ge K (666) with hh4|hh4
+      ·linarith only[hh2,hh3,hh4,u1,u18,u2,u24,u27]
+      ·rcases lt_or_ge r (718) with hh5|hh5
+       ·linarith only[bad,hh3,hh4,hh5,u11,u17,u18,u19,u24,u27,u28,u5]
+       ·rcases lt_or_ge ((r-e)/2) (359) with hh6|hh6
+        ·linarith only[hh5,hh6,u14,u5]
+        ·rcases lt_or_ge G (1028) with hh7|hh7
+         ·linarith only[bad,hh3,hh6,hh7,u11,u14,u17,u18,u19,u27,u28,u5]
          ·rcases u21 with u21|u21
-          ·rcases lt_or_ge ((r-e)/2) (359) with hh9|hh9
-           ·linarith only[hh6,hh9,u14,u5]
-           ·rcases lt_or_ge G (1027) with hh10|hh10
-            ·linarith only[bad,hh10,hh9,u11,u13,u14,u17,u18,u19,u27,u5]
-            ·rcases lt_or_ge (H/256) (5) with hh11|hh11
-             ·linarith only[hh10,hh11,u20,u21]
-             ·linarith only[bad,hh11,hh5,u11,u17,u18,u19,u20,u24,u27,u28,u5,u8]
-          ·linarith only[bad,hh5,u16,u19,u21,u24,u25,u26,u27,u5,u8]
-         ·linarith only[bad,hh3,u11,u13,u17,u18,u19,u24,u27,u28,u3,u5]
-       ·rcases u21 with u21|u21
-        ·rcases lt_or_ge G (1025) with hh7|hh7
-         ·linarith only[bad,hh2,hh4,hh5,hh7,u11,u17,u19,u3,u5]
-         ·rcases lt_or_ge ((K-r+w)/4) (321) with hh8|hh8
-          ·linarith only[hh7,hh8,u15,u27]
-          ·rcases lt_or_ge G (1028) with hh9|hh9
-           ·linarith only[hh8,hh9,u15,u27]
-           ·rcases lt_or_ge ((K-r+w)/4) (322) with hh10|hh10
+          ·rcases lt_or_ge ((K-r+w)/4) (322) with hh9|hh9
+           ·linarith only[hh7,hh9,u15,u27]
+           ·rcases lt_or_ge G (1031) with hh10|hh10
             ·linarith only[hh10,hh9,u15,u27]
-            ·rcases lt_or_ge G (1031) with hh11|hh11
+            ·rcases lt_or_ge ((K-r+w)/4) (323) with hh11|hh11
              ·linarith only[hh10,hh11,u15,u27]
-             ·rcases lt_or_ge ((K-r+w)/4) (323) with hh12|hh12
+             ·rcases lt_or_ge G (1034) with hh12|hh12
               ·linarith only[hh11,hh12,u15,u27]
-              ·rcases lt_or_ge G (1034) with hh13|hh13
-               ·linarith only[hh12,hh13,u15,u27]
-               ·rcases lt_or_ge ((K-r+w)/4) (324) with hh14|hh14
-                ·linarith only[hh13,hh14,u15,u27]
-                ·rcases lt_or_ge G (1037) with hh15|hh15
-                 ·linarith only[hh14,hh15,u15,u27]
-                 ·rcases lt_or_ge ((K-r+w)/4) (325) with hh16|hh16
-                  ·linarith only[hh15,hh16,u15,u27]
-                  ·rcases lt_or_ge (H/256) (5) with hh17|hh17
-                   ·linarith only[hh16,hh17,u15,u20,u21,u27]
-                   ·rcases lt_or_ge r (896) with hh18|hh18
-                    ·linarith only[hh17,hh18,u1,u17,u18,u2,u20,u24,u27,u8]
-                    ·rcases lt_or_ge ((r-e)/2) (448) with hh19|hh19
-                     ·linarith only[hh18,hh19,u14,u5]
-                     ·rcases lt_or_ge G (1282) with hh20|hh20
-                      ·linarith only[bad,hh19,hh20,hh5,u11,u14,u17,u18,u19,u27,u3,u5]
-                      ·rcases lt_or_ge ((K-r+w)/4) (401) with hh21|hh21
-                       ·linarith only[hh20,hh21,u15,u27]
-                       ·rcases lt_or_ge G (1284) with hh22|hh22
-                        ·linarith only[hh21,hh22,u15,u27]
-                        ·rcases lt_or_ge ((K-r+w)/4) (402) with hh23|hh23
-                         ·linarith only[hh22,hh23,u15,u27]
-                         ·rcases lt_or_ge G (1287) with hh24|hh24
-                          ·linarith only[hh23,hh24,u15,u27]
-                          ·rcases lt_or_ge ((K-r+w)/4) (403) with hh25|hh25
-                           ·linarith only[hh24,hh25,u15,u27]
-                           ·rcases lt_or_ge G (1290) with hh26|hh26
-                            ·linarith only[hh25,hh26,u15,u27]
-                            ·rcases lt_or_ge ((K-r+w)/4) (404) with hh27|hh27
-                             ·linarith only[hh26,hh27,u15,u27]
-                             ·rcases lt_or_ge G (1293) with hh28|hh28
-                              ·linarith only[hh27,hh28,u15,u27]
-                              ·rcases lt_or_ge ((K-r+w)/4) (405) with hh29|hh29
-                               ·linarith only[hh28,hh29,u15,u27]
-                               ·rcases lt_or_ge (H/256) (6) with hh30|hh30
-                                ·linarith only[hh29,hh30,u15,u20,u21,u27]
-                                ·rcases lt_or_ge r (1075) with hh31|hh31
-                                 ·linarith only[hh30,hh31,u1,u17,u18,u2,u20,u24,u27,u8]
-                                 ·rcases lt_or_ge K (998) with hh32|hh32
-                                  ·linarith only[bad,hh31,hh32,u1,u11,u17,u18,u19,u2,u27,u5]
-                                  ·rcases lt_or_ge G (1537) with hh33|hh33
-                                   ·linarith only[bad,hh32,hh33,hh5,u11,u17,u19,u24,u27,u28,u3,u5]
-                                   ·rcases lt_or_ge ((K-r+w)/4) (481) with hh34|hh34
-                                    ·linarith only[hh33,hh34,u15,u27]
-                                    ·rcases lt_or_ge G (1540) with hh35|hh35
-                                     ·linarith only[hh34,hh35,u15,u27]
-                                     ·rcases lt_or_ge ((K-r+w)/4) (482) with hh36|hh36
-                                      ·linarith only[hh35,hh36,u15,u27]
-                                      ·rcases lt_or_ge G (1543) with hh37|hh37
-                                       ·linarith only[hh36,hh37,u15,u27]
-                                       ·rcases lt_or_ge ((K-r+w)/4) (483) with hh38|hh38
-                                        ·linarith only[hh37,hh38,u15,u27]
-                                        ·rcases lt_or_ge G (1546) with hh39|hh39
-                                         ·linarith only[hh38,hh39,u15,u27]
-                                         ·rcases lt_or_ge ((K-r+w)/4) (484) with hh40|hh40
-                                          ·linarith only[hh39,hh40,u15,u27]
-                                          ·rcases lt_or_ge G (1549) with hh41|hh41
-                                           ·linarith only[hh40,hh41,u15,u27]
-                                           ·rcases lt_or_ge ((K-r+w)/4) (485) with hh42|hh42
-                                            ·linarith only[hh41,hh42,u15,u27]
-                                            ·rcases lt_or_ge (H/256) (7) with hh43|hh43
-                                             ·linarith only[hh42,hh43,u15,u20,u21,u27]
-                                             ·rcases lt_or_ge K (1164) with hh44|hh44
-                                              ·linarith only[hh43,hh44,u1,u17,u18,u2,u20,u24,u27,u8]
-                                              ·rcases lt_or_ge w (2331) with hh45|hh45
-                                               ·linarith only[bad,hh44,hh45,hh5,u11,u17,u19,u24,u27,u28,u3,u5]
-                                               ·rcases lt_or_ge r (1255) with hh46|hh46
-                                                ·linarith only[hh44,hh45,hh46,u24,u27,u8]
-                                                ·rcases lt_or_ge G (1794) with hh47|hh47
-                                                 ·linarith only[bad,hh46,hh47,hh5,u11,u17,u18,u19,u27,u3,u5]
-                                                 ·rcases lt_or_ge (H/256) (8) with hh48|hh48
-                                                  ·linarith only[hh47,hh48,u20,u21]
-                                                  ·linarith only[bad,hh48,u1,u11,u17,u18,u19,u20,u24,u27,u3,u5,u8]
-        ·linarith only[bad,u1,u16,u19,u21,u24,u25,u26,u27,u5,u8]
+              ·rcases lt_or_ge r (724) with hh13|hh13
+               ·linarith only[hh12,hh13,u1,u18,u2,u24,u27,u8]
+               ·rcases lt_or_ge ((r-e)/2) (362) with hh14|hh14
+                ·linarith only[hh13,hh14,u14,u5]
+                ·rcases lt_or_ge e (1) with hh15|hh15
+                 ·linarith only[bad,hh13,hh15,u11,u17,u18,u19,u22,u24,u27,u28,u8]
+                 ·rcases lt_or_ge K (673) with hh16|hh16
+                  ·linarith only[hh14,hh15,hh16,hh3,u14,u18,u2,u22,u24,u27]
+                  ·rcases lt_or_ge w (1348) with hh17|hh17
+                   ·linarith only[bad,hh16,hh17,hh3,u11,u17,u18,u19,u24,u27,u28,u5]
+                   ·rcases lt_or_ge G (1037) with hh18|hh18
+                    ·linarith only[hh16,hh17,hh18,hh3,u24,u27]
+                    ·rcases lt_or_ge ((K-r+w)/4) (325) with hh19|hh19
+                     ·linarith only[hh18,hh19,u15,u27]
+                     ·rcases lt_or_ge (H/256) (5) with hh20|hh20
+                      ·linarith only[hh19,hh20,u15,u20,u21,u27]
+                      ·rcases lt_or_ge r (896) with hh21|hh21
+                       ·linarith only[hh20,hh21,u1,u17,u18,u2,u20,u24,u27,u8]
+                       ·rcases lt_or_ge ((r-e)/2) (448) with hh22|hh22
+                        ·linarith only[hh21,hh22,u14,u5]
+                        ·rcases lt_or_ge K (833) with hh23|hh23
+                         ·linarith only[hh15,hh22,hh23,hh3,u14,u18,u2,u22,u24,u27]
+                         ·rcases lt_or_ge w (1669) with hh24|hh24
+                          ·linarith only[bad,hh23,hh24,hh3,u11,u17,u18,u19,u24,u27,u28,u5]
+                          ·rcases lt_or_ge G (1284) with hh25|hh25
+                           ·linarith only[hh23,hh24,hh25,hh3,u24,u27]
+                           ·rcases lt_or_ge (H/256) (6) with hh26|hh26
+                            ·linarith only[hh25,hh26,u20,u21]
+                            ·linarith only[bad,hh26,u1,u11,u17,u18,u19,u20,u24,u27,u28,u5,u8]
+          ·linarith only[bad,u1,u16,u19,u21,u24,u25,u26,u27,u5,u8]
+     ·linarith only[bad,hh2,hh3,u1,u11,u17,u18,u19,u24,u27,u3,u5]
    ·linarith only[bad,hh0,u1,u11,u17,u19,u24,u25,u26,u27,u5,u8]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 end UnitWallPrice64
-end Batch68WallPrice64
-
-section Batch68PayD53
-set_option linter.all false
-
-section UnitFourthJetChargeValue49
-set_option maxHeartbeats 900000
-set_option maxRecDepth 3600
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "jK" => (algebraMap K L)
-noncomputable section
-section
-open B6407Prefix.Jet49
-def poleCash53 (R c p i:ℕ):ℕ :=
- if p=0 then 0 else 5*R-(100*c+44*p+min (14*p) 28+7*i)
-def refund49 (D:KerD45Data) (r pole:K[X]) (v:L):=
- max (guarded51 v ((D.gj 2).map jK) ((D.gj 1).map jK) (rootMultiplicity v (D.ResY.map jK))
-  (34+11*rootMultiplicity v (Ndom.map jK)+31*(squarePolarAllowance D v).toNat+
-   20*rootMultiplicity v (r.map jK)+8*rootMultiplicity v (pole.map jK))
-  (9*rootMultiplicity v (pole.map jK)))
-  (max (if rootMultiplicity v (r.map jK)=0∧rootMultiplicity v (pole.map jK)=0 ∧
-     rootMultiplicity v (Ndom.map jK)=0 then
-   creditD53 v (rootMultiplicity v (D.ResY.map jK)) ((D.gj 2).map jK)
-    ((D.gj 1).map jK) ((D.f0.coeff 2).map jK)
-  else poleCash53 (rootMultiplicity v (D.ResY.map jK)) (rootMultiplicity v (r.map jK))
-   (rootMultiplicity v (pole.map jK)) (squarePolarAllowance D v).toNat)
-   (if rootMultiplicity v (r.map jK)=0∧rootMultiplicity v (pole.map jK)=0 then
-    Light54.cash D v (rootMultiplicity v (D.ResY.map jK))
-     (25+20*rootMultiplicity v (Ndom.map jK)+21*(squarePolarAllowance D v).toNat)
-    else 0))
-theorem minRefund51 {d u lead src mode det dir r0 r1 ds:ℤ} {p h a o:ℕ}
-  (dm:det=2*d) (dr:dir=det+u-r0) (ln:0≤lead) (sn:0≤src) (b0:0≤mode)
-  (ro:(p:ℤ)=11*(h:ℤ)+lead+src+4*dir)
-  (rr:r1=0∨r1=lead) (sel:ds=r0-u) :
-  8*(d-2*(a:ℤ)-(o:ℤ))-4*(ds+(a:ℤ))+r1-34-31*mode ≤
-  ((p-(34+11*h+31*mode.toNat+20*a+8*o):ℕ):ℤ) :=by
- omega
-def rebate49 (D:KerD45Data) (r pole:K[X]):=
- ∑v∈(D.ResY.map jK).roots.toFinset,refund49 D r pole v
-theorem refund49_sum (D:KerD45Data) (r pole:K[X]) (S:Finset L):
-  (∑v∈S,refund49 D r pole v)≤ rebate49 D r pole:=by
- let V:=(D.ResY.map jK).roots.toFinset
- have eq:(∑v∈V∪S,refund49 D r pole v)=rebate49 D r pole:=by
-  symm
-  apply Finset.sum_subset (show V⊆V∪S from Finset.subset_union_left)
-  intro z _ h
-  have e:rootMultiplicity z (D.ResY.map jK)=0:=by
-   rw[←count_roots]
-   exact Multiset.count_eq_zero.mpr fun m=>h (Multiset.mem_toFinset.mpr m)
-  unfold refund49
-  rw[e]
-  have zz (u v w:ℕ):poleCash53 0 u v w=0:=by unfold poleCash53;split<;>omega
-  have zc (a b f:L[X]):creditD53 z 0 a b f=0:=by simp[creditD53]
-  have cl (u i:ℕ):Light54.cash D z 0 (25+20*u+21*i)=0:=by
-   have h:=Light54.cash_le D z (R:=0) (due:=25+20*u+21*i) (by omega)
-   omega
-  rw[zz,zc,ite_self,cl,ite_self,max_self,max_eq_left (Nat.zero_le _)]
-  rw[guarded51,(cash_cap51).2 (by omega)]
-  omega
- exact (Finset.sum_le_sum_of_subset Finset.subset_union_right).trans_eq eq
-def back49 (D:KerD45Data) (r t u:K[X]):=
- rebate49 D r (t^2*u)-(u.natDegree+9*t.natDegree)
-end
-section
-open B6407ExteriorNative
-local notation "E" => FractionRing K[X]
-local notation "ext" => (extend jK)
-section
-theorem NativeAlphaData.TerminalData.paypoint50 {D:KerD45Data} {s:KerD45Syzygy D}
-  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:A.TerminalData B r)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cut pole:K[X]) (x:L) {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
-  {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)):
-  let n:=data.pointNumbers x m
-  8*(n.determinantRoot-2*ord x (ext (planeMap cut))-ord x (ext (planeMap pole)))-
-   4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))+n.leading-34-31*kind.lowAllowance≤
-   (refund49 D cut pole x:ℤ):=by
- let n:=data.pointNumbers x m
- have det:n.determinant=2*n.determinantRoot:=pr.det_eq
- have sr:n.resultantDirection=n.determinant+n.firstDirection-n.secondNumerator:=pr.S_eq
- have ln:0≤ n.leading:=pr.leading_nonneg
- have sn:0≤ n.finalSource:=by
-  rcases pr.second_source_simple with h|h<;>change n.finalSource=_ at h<;>omega
- have (k:TerminalSiteKind):0≤ k.lowAllowance:=by cases k<;> decide
- have b0:=this kind
- obtain ⟨node,low,_⟩:=atSite.site_values
- have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
-   4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
- rw[extended_polynomial_order,extended_polynomial_order] at ro
- unfold refund49
- apply le_trans _ (Int.ofNat_le.mpr (le_max_left _ _))
- apply le_trans _ (Int.ofNat_le.mpr B6407Prefix.Jet49.guard_base51)
- rw[extended_polynomial_order,extended_polynomial_order,low]
- exact minRefund51 det sr ln sn b0 ro (Or.inr rfl) rfl
-end
-section
-theorem NativeAlphaData.TerminalData.paypoint49 {D:KerD45Data} {s:KerD45Syzygy D}
-  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:A.TerminalData B r)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cut pole:K[X]) (x:L) {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
-  {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)):
-  let n:=data.pointNumbers x m
-  8*(n.determinantRoot-2*ord x (ext (planeMap cut))-ord x (ext (planeMap pole)))-
-   4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))-34-31*kind.lowAllowance≤
-   (refund49 D cut pole x:ℤ):=by
- let n:=data.pointNumbers x m
- have det:n.determinant=2*n.determinantRoot:=pr.det_eq
- have sr:n.resultantDirection=n.determinant+n.firstDirection-n.secondNumerator:=pr.S_eq
- have ln:0≤ n.leading:=pr.leading_nonneg
- have sn:0≤ n.finalSource:=by
-  rcases pr.second_source_simple with h|h<;>change n.finalSource=_ at h<;>omega
- have (k:TerminalSiteKind):0≤ k.lowAllowance:=by cases k<;> decide
- have b0:=this kind
- obtain ⟨node,low,_⟩:=atSite.site_values
- have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
-   4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
- rw[extended_polynomial_order,extended_polynomial_order] at ro
- unfold refund49
- apply le_trans _ (Int.ofNat_le.mpr (le_max_left _ _))
- apply le_trans _ (Int.ofNat_le.mpr B6407Prefix.Jet49.guard_base51)
- rw[extended_polynomial_order,extended_polynomial_order,low]
- simpa only [add_zero] using minRefund51 (a:=rootMultiplicity x (cut.map jK)) (o:=rootMultiplicity x (pole.map jK)) det sr ln sn b0 ro (Or.inl rfl) rfl
-end
-end
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitFourthJetChargeValue49
-
-section UnitPayD53
-section
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 3600
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "jK" => (algebraMap K L)
-noncomputable section
-open B6407ExteriorNative
-local notation "E" => FractionRing K[X]
-local notation "ext" => (extend jK)
-open B6430Wall1R B6407Prefix.Jet49
-def boost51 (s p:ℤ):ℤ:=if 0<s+2*p then 66 else 0
-private theorem guarded_mul51 {a b R c pole node:ℕ} {n r s:ℤ}
-  (hc:c=0) (hn:0≤ n)
-  (hp:2*(pole:ℤ)≤a) (hr:(pole:ℤ)≤4*r)
-  (hb:(a:ℤ)+b≤2*r+2*pole+node+1)
-  (hh:s+34+31*n+11*node+a+8*pole≤(R:ℤ)) :
-  5*s-40*r+boost51 s pole≤3*((min ((R-(34+11*node+31*n.toNat+20*c+8*pole))+
-   (if 34+11*node+31*n.toNat+20*c+8*pole≤R then extra51 R a b else 0))
-   ((R-(34+11*node+31*n.toNat+20*c+8*pole))+4*(R-(34+11*node+31*n.toNat+20*c+8*pole)+34-9*pole)):ℕ):ℤ):=by
- unfold extra51 boost51
- split_ifs<;>omega
-private theorem point_floor51 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
-  (pr:TerminalPointRows kind n):
-  0≤2*n.terminalDenominator+n.finalSource∧n.firstCoefficient≤2*n.terminalDenominator+n.finalSource:=by
- have h:=pr.second_factor
- have u:=pr.D_eq
- have k:=pr.cross_polynomial_nonneg
- have w:=pr.cross_formula
- have z:=pr.cross_nonneg
- have s:=pr.second_source_simple
- have l:=pr.source_lower
- have a:kind.lowAllowance≤1:=by cases kind<;>decide
- omega
-private theorem point_guard51 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
-  {x:L} {A0 B0:Polynomial L} {R c pole node:ℕ}
-  (bn:B0≠0)
-  (pr:TerminalPointRows kind n)
-  (mov:MoveAt48 (c:ℤ) (pole:ℤ) kind n)
-  (aa:(A0.rootMultiplicity x:ℤ)=n.leading)
-  (bb:(B0.rootMultiplicity x:ℤ)=n.middle+node)
-  (ro:(R:ℤ)=11*(node:ℤ)+n.leading+n.finalSource+4*n.resultantDirection) :
-  5*(8*(n.determinantRoot-2*(c:ℤ)-(pole:ℤ))-
-   4*(n.secondNumerator-n.firstDirection+(c:ℤ))-34-31*kind.lowAllowance)-
-  40*(2*n.terminalDenominator+n.finalSource-c-pole)+
-  boost51 (8*(n.determinantRoot-2*(c:ℤ)-(pole:ℤ))-
-   4*(n.secondNumerator-n.firstDirection+(c:ℤ))-34-31*kind.lowAllowance) pole ≤
-   3*(guarded51 x A0 B0 R (34+11*node+31*kind.lowAllowance.toNat+20*c+8*pole) (9*pole):ℤ):=by
- have lm:0≤kind.lowAllowance∧kind.lowAllowance≤1:=by cases kind <;>decide
- have det:=pr.det_eq
- have sr:=pr.S_eq
- have sn:=pr.second_source_simple
- have fst:=pr.first_factor
- have src:=pr.first_source_simple
- obtain ⟨r0,r1⟩:=point_floor51 pr
- rcases mov with ⟨cc,pp⟩|⟨pp,raw⟩|⟨cc,d,B,m,pp,raw⟩
- ·simp only[guarded51,cash51,profit51,ite_eq_right bn]
-  apply guarded_mul51 (by omega) lm.1<;>omega
- ·obtain ⟨u,v,w,z⟩:=raw.paid pr
-  unfold boost51;split_ifs<;>omega
- ·have l:=raw.a
-  have u:=raw.b
-  have k:=raw.pos
-  simp only[guarded51,cash51,profit51,ite_eq_right bn]
-  apply guarded_mul51 (by omega) lm.1<;>omega
-theorem NativeAlphaData.TerminalData.paypointBoost51 {D:KerD45Data} {s:KerD45Syzygy D}
-  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:A.TerminalData B r)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cut pole:K[X]) (x:L) {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
-  {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
-  (bn:D.gj 1≠0)
-  (mov:MoveAt48 (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) kind (data.pointNumbers x m))
-  : let n:=data.pointNumbers x m
-  5*(8*(n.determinantRoot-2*ord x (ext (planeMap cut))-ord x (ext (planeMap pole)))-
-   4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))-34-31*kind.lowAllowance)-
-  40*(2*n.terminalDenominator+n.finalSource-ord x (ext (planeMap cut))-ord x (ext (planeMap pole)))+
-  boost51 (8*(n.determinantRoot-2*ord x (ext (planeMap cut))-ord x (ext (planeMap pole)))-
-   4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))-34-31*kind.lowAllowance) (ord x (ext (planeMap pole)))≤
-   3*(refund49 D cut pole x:ℤ):=by
- let n:=data.pointNumbers x m
- have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
-   4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
- have aa:ord x (ext (planeMap (D.gj 2)))=n.leading:=rfl
- have bb:ord x (ext (planeMap (D.gj 1)))=n.middle+ord x (ext (planeMap Ndom)):=by
-  change _=_-_+_
-  exact (sub_add_cancel _ _).symm
- obtain ⟨_,low,_⟩:=atSite.site_values
- rw[extended_polynomial_order] at aa
- rw[extended_polynomial_order,extended_polynomial_order] at bb ro mov
- unfold refund49
- rw[extended_polynomial_order,extended_polynomial_order,low]
- have nb:(D.gj 1).map jK≠0:=fun h=>bn ((Polynomial.map_injective jK (jK).injective) (by simpa using h))
- exact (point_guard51 nb pr mov aa bb ro).trans (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr (le_max_left _ _)) (by decide))
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 3600
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "jK" => (algebraMap K L)
-noncomputable section
-open B6407ExteriorNative
-local notation "E" => FractionRing K[X]
-local notation "ext" => (extend jK)
-open B6430Wall1R B6407Prefix.Jet49
-section
-theorem plainShape52 {kind:TerminalSiteKind} {n:TerminalPointNumbers} (pr:TerminalPointRows kind n) :
-  TShape47 kind.lowAllowance n.leading n.middle n.firstCoefficient n.initialSource
-  n.firstNumerator n.secondNumerator n.finalSource n.crossPolynomial n.effectivePole
-  n.determinantRoot (n.secondNumerator-n.firstDirection) (2*n.terminalDenominator+n.finalSource):=by
- obtain ⟨_,_,_,_,_,_,hi,_,_,src⟩:=wall1_basic pr
- have pe:=pr.second_factor
- have ow:=pr.wronskian
- have de:=pr.D_eq
- have node:kind.lowAllowance=1 → kind.isNode=1:=by
-  cases kind<;>decide
- refine ⟨hi,pr.leading_nonneg,pr.middle_lower,pr.source_lower,pr.first_source_simple,
-  pr.second_source_simple,pr.first_numerator_nonneg,pr.cross_polynomial_nonneg,pr.effective_pole_nonneg,
-  pr.first_factor,by omega,by omega,?_,?_,?_,?_,fun i=>pr.originY (node i),?_,src,?_,?_,?_,?_⟩
- ·rw[←ow]; exact pr.effective_pole_cap
- ·have ht:=pr.determinant_lower
-  unfold TerminalPointNumbers.halfPole at ht
-  have du:=pr.det_eq
-  omega
- ·have x:=pr.shift_cap
-  have y:=pr.loss
-  have z:=pr.phi_eq
-  omega
- ·have x:=pr.middle_plane
-  have y:=pr.cross_formula
-  unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at x
-  clear * - x y ow pe
-  omega
- ·intro z i
-  have o:=pr.originY1 (node i)
-  simp[z] at o
-  exact o
- ·intro pos
-  exact ⟨fun h=>(wall1_caseB_lt pr pos h).1,fun h=>(wall1_caseB_ge pr pos h).1⟩
- all_goals
-  have x:=pr.w_eq
-  have y:=pr.phi_eq
-  have z:=pr.polar_eq
-  first
-  | have t:=pr.polar_triangle; clear * - x y z t; omega
-  | have t:=pr.root_triangle; clear * - x y z t; omega
-  | have t:=pr.shift_triangle; clear * - x y z t; omega
-theorem middleHigh52 {i a h u y g G e p m k w r:ℤ} (s:TShape47 i a h u y g G e p m k w r)
-  (pos:0<G) (up:r+i<w) (bill:r-e<2*(w-G-i)):2*h+w≤2*r∧w≤2*r+i:=by
- have i0:=s.low
- have rn:=(s.basic pos.le).1
- have pg:p<G:=by
-  by_contra! ge
-  have lo:=(s.atFar pos ge).2
-  omega
- have gg:=(s.cross pos).1 pg
- have ur:=s.pay
- have sh:=s.shift
- have mp:=s.midpay
- have mw:w-i ≤ m:=by omega
- have mm:=s.wr
- clear * - mp mw gg ur bill i0 mm
- omega
-def MidBill52 (i k r w a e G σ:ℤ):Prop :=
- 8*k-4*w-34-31*i+a+e≤σ ∧
- (0<G → r+i<w → r-e<2*(w-G-i) → 0≤8*k-4*w-34-31*i+a+e →
-  5*(8*k-4*w-34-31*i)-20*r+10*w-5*a+66≤3*σ)
-private theorem cashMid52 {A B R node pole:ℕ} {i a h M e d r w G:ℤ}
-  (ia:0 ≤ i) (iu:i≤1) (aa:0≤a) (ee:0≤e)
-  (eqA:(A:ℤ)=a+4*d-2*(d%2)) (eqB:(B:ℤ)=h+2*d+node)
-  (eqR:(R:ℤ)=11*node+A+e+M+34+31*i+12*d+4*(d%2))
-  (dp:(pole:ℤ)=2*d)
-  (md:0<G → r+i<w → r-e<2*(w-G-i) → 2*h+w≤2*r∧w≤2*r+i) :
-  let due:=34+11*node+31*i.toNat+8*pole
-  let σ:ℤ:=((min ((R-due)+(if due≤R then extra51 R A B else 0))
-  ((R-due)+4*(R-due+34-9*pole)):ℕ):ℤ)+8*pole
-  M+a+e≤σ∧(0<G → r+i<w → r-e<2*(w-G-i) → 0≤M+a+e →
-  5*M-20*r+10*w-5*a+66≤3*σ):=by
- intro due σ
- have hd:(due:ℤ)=34+11*node+31*i+8*pole:=by unfold due; omega
- have v:M+a+e≤((R-due:ℕ):ℤ):=by omega
- constructor
- ·unfold σ
-  omega
- intro gp up bill nonneg
- have mh:=md gp up bill
- have rr:due≤R:=by omega
- unfold σ extra51
- rw[if_pos rr]
- omega
-def MidTicket52 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (db dt σ:ℤ):Prop :=
- ∀ d m:ℤ,db=0 → dt=2*d →
-  TShape47 kind.lowAllowance (n.leading-4*d+2*(d%2)) (n.middle-2*d)
-   (n.firstCoefficient-3*d+d%2) n.initialSource n.firstNumerator n.secondNumerator n.finalSource
-   n.crossPolynomial m (n.determinantRoot-2*d)
-   (n.secondNumerator-n.firstDirection-d+d%2) (2*n.terminalDenominator+n.finalSource-3*d+d%2) →
-  MidBill52 kind.lowAllowance (n.determinantRoot-2*d) (2*n.terminalDenominator+n.finalSource-3*d+d%2)
-   (n.secondNumerator-n.firstDirection-d+d%2) (n.leading-4*d+2*(d%2)) n.finalSource n.secondNumerator σ
-private theorem midTicketCore52 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
-  {x:L} {A B:Polynomial L} {R c p node:ℕ} (bn:B≠0)
-  (pr:TerminalPointRows kind n)
-  (aa:(A.rootMultiplicity x:ℤ)=n.leading) (bb:(B.rootMultiplicity x:ℤ)=n.middle+node)
-  (ro:(R:ℤ)=11*(node:ℤ)+n.leading+n.finalSource+4*n.resultantDirection) :
-  MidTicket52 kind n c p
-   ((guarded51 x A B R (34+11*node+31*kind.lowAllowance.toNat+20*c+8*p) (9*p):ℤ)+8*p):=by
- intro d m hc hp sh
- have c0:c=0:=by omega
- have ia:=sh.low
- have ee:=pr.second_source_simple
- have de:=pr.det_eq
- have dr:=pr.S_eq
- simp only[guarded51,cash51,profit51,ite_eq_right bn,c0,mul_zero,add_zero]
- apply cashMid52 (h:=n.middle-2*d) (d:=d) (by omega) (by omega) sh.lead (by omega)
-  (by omega) (by omega) (by omega) hp (middleHigh52 sh)
-theorem NativeAlphaData.TerminalData.midTicket52 {D:KerD45Data} {s:KerD45Syzygy D}
-  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:A.TerminalData B r)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cut pole:K[X]) (x:L) {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
-  {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
-  (bn:D.gj 1≠0)
-  : MidTicket52 kind (data.pointNumbers x m) (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole)))
-   ((refund49 D cut pole x:ℤ)+8*ord x (ext (planeMap pole))):=by
- let n:=data.pointNumbers x m
- have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
-   4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
- have aa:ord x (ext (planeMap (D.gj 2)))=n.leading:=rfl
- have bb:ord x (ext (planeMap (D.gj 1)))=n.middle+ord x (ext (planeMap Ndom)):=by
-  change _=_-_+_
-  exact (sub_add_cancel _ _).symm
- obtain ⟨_,low,_⟩:=atSite.site_values
- rw[extended_polynomial_order] at aa
- rw[extended_polynomial_order,extended_polynomial_order] at bb ro
- unfold refund49
- rw[extended_polynomial_order,extended_polynomial_order,low]
- have nb:(D.gj 1).map jK≠0:=fun h=>bn ((Polynomial.map_injective jK (jK).injective) (by simpa using h))
- intro d m hc hp sh
- have mid:=midTicketCore52 nb pr aa bb ro d m hc hp sh
- unfold MidBill52 at mid ⊢
- exact ⟨mid.1.trans (add_le_add_left (Int.ofNat_le.mpr (le_max_left _ _)) _),
-  fun g w h a=>(mid.2 g w h a).trans (mul_le_mul_of_nonneg_left
-   (add_le_add_left (Int.ofNat_le.mpr (le_max_left _ _)) _) (by decide))⟩
-end
-section
-local notation (priority := high) "X" => Polynomial.X
-set_option maxHeartbeats 1100000
-private theorem cancel53 {x:L} {a b v u:L[X]} {o:ℤ}
-  (nz:a*v+b*u≠0) (le:((a*v+b*u).rootMultiplicity x:ℤ)≤o)
-  (high:o+2≤b.rootMultiplicity x):v≠0∧(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o:= by
- let n:ℕ:=(o+1).toNat
- have small:¬ (X-C x)^n∣a*v+b*u:=by
-  intro h
-  have h':= (le_rootMultiplicity_iff nz).mpr h
-  unfold n at h'
-  omega
- have h:¬ (X-C x)^n∣a*v:=fun d=>small (dvd_add d (dvd_mul_of_dvd_left
-  ((pow_dvd_pow _ (show n≤b.rootMultiplicity x by unfold n; omega)).trans (pow_rootMultiplicity_dvd b x)) _))
- have av:a*v≠0:=fun z=>h (by rw[z];exact dvd_zero _)
- have hv:v≠0:=right_ne_zero_of_mul av
- have bound:=mt (le_rootMultiplicity_iff av).mp h
- rw[rootMultiplicity_mul av] at bound
- unfold n at bound
- exact ⟨hv,by omega⟩
-private theorem shift53 {s:FractionRing L[X]} {x:L} {c:K} {w:ℤ}
-  (pos:0<w) (nz:s+ext (planeMap (C c))≠0)
-  (le:ord x (s+ext (planeMap (C c)))≤ -w): s≠0∧ord x s≤ -w:=by
- by_cases h:ext (planeMap (C c))=0
- ·rw[h,add_zero] at nz le
-  exact ⟨nz,le⟩
- have t:=ord_add_of_lt x nz (neg_ne_zero.mpr h)
-  (by rw[ord_neg x h,extended_constant_order];omega)
- rw[add_neg_cancel_right] at t
- exact ⟨t.1,t.2.le.trans le⟩
-private theorem wronsk53 {D:KerD45Data} {s:KerD45Syzygy D} {q:K[X]}
-  (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  {x:L} {w r:ℤ} (qnOrd:ord x (ext (planeMap q))=r)
-  (low:ext (planeValue s)≠0∧ord x (ext (planeValue s))≤ -w)
-  (high:2*r-w+2≤(((D.gj 1).map jK).rootMultiplicity x:ℤ)) :
-  (D.f0.coeff 2).map jK≠0∧(((D.gj 2).map jK).rootMultiplicity x:ℤ)+
-  ((D.f0.coeff 2).map jK).rootMultiplicity x≤2*r-w:= by
- have qq:ext (planeMap q)≠0:=(_root_.map_ne_zero ext).mpr
-  ((_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr qn)
- have hh:=native_plane_wronskian_product s 2 1
- have eq1:D.f0.coeff 2=(D.Pj 1).comp (X^2):=D.f0_coeff_even 1
- have eq2:D.f0.coeff 4=(D.Pj 2).comp (X^2):=D.f0_coeff_even 2
- rw[←q2,←eq1,←eq2] at hh
- let U:=D.gj 2*D.f0.coeff 2+D.gj 1*D.f0.coeff 4
- have eq:ext (planeMap U)=(ext (planeMap q))^2*ext (planeValue s):= by
-  unfold U
-  rw[←hh,map_mul,map_pow,map_pow]
- have rn:U≠0:=by
-  intro z
-  have zz:=mul_ne_zero (pow_ne_zero 2 qq) low.1
-  rw[←eq,z,map_zero,map_zero] at zz
-  exact zz rfl
- have nz:U.map jK≠0:=fun z=>rn ((Polynomial.map_injective jK (jK).injective) (by simpa using z))
- have le:((U.map jK).rootMultiplicity x:ℤ)≤2*r-w:=by
-  rw[← extended_polynomial_order,eq,ord_mul x (pow_ne_zero 2 qq) low.1,ord_pow x qq,qnOrd]
-  have vl:=low.2
-  omega
- unfold U at nz le
- rw[Polynomial.map_add,Polynomial.map_mul,Polynomial.map_mul] at nz le
- exact cancel53 nz le high
-private theorem order53 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n) (gp:0<n.secondNumerator)
-  (up:2*n.terminalDenominator+n.finalSource+kind.lowAllowance<n.secondNumerator-n.firstDirection)
-  (fe:n.finalSource=0) {m:ℤ}
-  (uC:n.shiftedLoss≤max 0 (2*m-n.wronskianOrder)+2*kind.lowAllowance) :
-  kind.isNode=0∧kind.lowAllowance=0∧n.wronskianOrder=2*n.terminalDenominator+n.finalSource ∧
-  0<n.secondNumerator-n.firstDirection∧n.secondNumerator-n.firstDirection≤m:=by
- have shape:=plainShape52 pr
- have nn:kind.isNode=0∧kind.lowAllowance=0:= by
-  have o:=pr.originY1
-  rw[ite_eq_left gp] at o
-  cases kind<;>simp[TerminalSiteKind.isNode,TerminalSiteKind.lowAllowance,fe] at o ⊢
- have pg:n.crossPolynomial<n.secondNumerator:=by
-  by_contra! ge
-  have lo:=(shape.atFar gp ge).2
-  omega
- have gg:=(shape.cross gp).1 pg
- have r0:=(shape.basic gp.le).1
- have ur:=shape.pay
- have eq:=pr.wronskian
- have loss:=pr.loss
- have phi:=pr.phi_eq
- clear * - nn gg r0 ur eq loss phi uC up
- omega
-private theorem directCost53 {x:L} {R:ℕ} {a b v:L[X]} {o:ℤ}
-  (bn:b≠0) (big:34≤R)
-  (pay:o+2≤(b.rootMultiplicity x:ℤ)→v≠0∧(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o):
-  5*(R:ℤ)-104-20*o-10*a.rootMultiplicity x≤
-   3*(max (guarded51 x a b R 34 0) (creditD53 x R a b v):ℕ):= by
- by_cases hi:o+2≤(b.rootMultiplicity x:ℤ)
- ·obtain ⟨vn,lo⟩:=pay hi
-  have ok:25≤R∧v≠0∧v.rootMultiplicity x+2≤b.rootMultiplicity x:=⟨by omega,vn,by omega⟩
-  rw[creditD53,ite_eq_left ok]
-  omega
- simp only[guarded51,cash51,profit51,ite_eq_left big,ite_eq_right bn,extra51]
- omega
-def Direct53 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (c p ρ:ℤ):Prop :=
-  c=0 → p=0 → 0<n.secondNumerator →
-  2*n.terminalDenominator+n.finalSource+kind.lowAllowance<n.secondNumerator-n.firstDirection →
-  n.finalSource=0 →
-  let xR:=8*n.determinantRoot-4*(n.secondNumerator-n.firstDirection)+n.leading+n.finalSource
-  34≤xR → 5*xR-104-20*(2*(2*n.terminalDenominator+n.finalSource)-
-   (n.secondNumerator-n.firstDirection))-10*n.leading≤3*ρ
-theorem NativeAlphaData.TerminalData.direct53 {D:KerD45Data} {s:KerD45Syzygy D}
-  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
-  (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
-  {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
-  (cut pole:K[X]) {m0':ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m0')) :
-  Direct53 kind (data.pointNumbers x m0') (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole)))
-   (refund49 D cut pole x) :=by
- obtain ⟨y,e,m,site,me,aReg,bh,ol,factor,qOrd,m0,mθ,kC,uC,vO,pos,cO,zB,yB,oB,
-  polar,polarLower,payer,wL,tL,nodes⟩:=
-  native_alpha_terminal_plane_orders_credit A B p0 bn qn r p2 q2 r2 data.R_ne Tn data norm width cap primitive x
- let n:=data.pointNumbers x m0'
- obtain ⟨me',allow,three⟩:=atSite.site_values
- intro hc hp gp up fe xR big
- rw[allow] at uC
- obtain ⟨nn,ii,wr,w0,wle⟩:=order53 pr gp up fe uC
- have en:e=0:=me.symm.trans (me'.trans nn)
- obtain ⟨vn,vl⟩:=pos (by clear * - w0 wle;omega)
- rw[map_add] at vn vl
- rw[en,allow,ii] at vl
- have low:=shift53 w0 vn (vl.le.trans (by clear * - wle;omega))
- have pay:=wronsk53 qn q2 (s:=s) (x:=x) wr low
- have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
-   4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
- have aa:ord x (ext (planeMap (D.gj 2)))=n.leading:=rfl
- rw[nn,extended_polynomial_order] at me'
- rw[extended_polynomial_order,extended_polynomial_order] at ro
- rw[extended_polynomial_order] at aa hc hp
- have rn:((D.ResY.map jK).rootMultiplicity x:ℤ)=xR:=by
-  have det:=pr.det_eq
-  have ss:=pr.S_eq
-  clear * - det ss ro me'
-  change _=8*n.determinantRoot-4*(n.secondNumerator-n.firstDirection)+n.leading+n.finalSource
-  change _=11*_+n.leading+n.finalSource+4*n.resultantDirection at ro
-  change n.determinant=2*n.determinantRoot at det
-  change n.resultantDirection=n.determinant+n.firstDirection-n.secondNumerator at ss
-  omega
- have nb:(D.gj 1).map jK≠0:=fun h=>bn ((Polynomial.map_injective jK (jK).injective) (by simpa using h))
- have rs:=directCost53 (R:=(D.ResY.map jK).rootMultiplicity x) nb
-  (by clear * - rn big;omega) pay
- rw[aa,rn] at rs
- have mn0:=Int.ofNat_eq_zero.mp me'
- have cn0:=Int.ofNat_eq_zero.mp hc
- have pn0:=Int.ofNat_eq_zero.mp hp
- simp only[refund49,allow,ii,mn0,cn0,pn0,Int.toNat_zero,mul_zero,add_zero,and_self,ite_true]
- exact rs.trans (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr
-   (max_le_max le_rfl (le_max_left _ _))) (by decide))
-end
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitPayD53
-end Batch68PayD53
-
-section Batch68Net4964BigK0
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-set_option maxHeartbeats 3200000
-set_option maxRecDepth 6300
-open Point39
-open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-namespace Point39
-section
-structure Valid49 (t:ℤ) (d:Spec) (P:Weight) (Q:ℤ):Prop where
- zero:∀ {K r w e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H 0 c L xT →
-  Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
-  H%16=0 → w≤ r+i → (e=1 → w< r) → (w<0 → -w≤ K) → (v=1 → e=0∧2≤ r∧w≤0∧(w<0 → 1-w≤ K)) →
-  Zero45 H (K-r+w) L xT yT → ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0+Q*ρ
- far:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
-  Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → (G=H∨2*H≤ G) → w≤ r →
-  (2*G-i≤ r∨2*G+a≤ w+r) →
-  (4*(K-r+w)≤ H∨(4*(K-r+w)=2*H∧0≤ L)∨3*H≤4*(K-r+w)) →
-  Far45 H (K-r+w) yT →
-  0≤ P.localPrice K r w G e c L xT yT z v i b e
- near:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
-  Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
-  (G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c)) →
-  K=r-w → 3*w≤2*r+3*i-4*v → (16∣H∧(v=1 → 2≤ r∧e=1)) → 0≤ L → -H≤ xT →
-  Near d G H a r w i L xT yT → 0≤ P.localPrice K r w G e c L xT yT z v i b e
- main:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
-  Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z →
-  (G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*H≤ c∧G-H≤ c)) →
-  r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
-  (2*H≤ G → d.rest*H≤ yT) →
-  (G=2*H → 4*(K-r+w)≤9*H∨(4*(K-r+w)=10*H∧0≤ L)∨11*H≤4*(K-r+w)) →
-  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L ∧ -H≤ xT)∨17*H≤4*(K-r+w)) →
-  (G=H → Main d H (K-r+w) L xT yT) →
-  (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -8*H≤ yT)∨8*H≤4*(K-r+w)) →
-  ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
-theorem Valid45.fee49 {t:ℤ} {d:Spec} {P:Weight} (v:Valid45 t d P):Valid49 t d P 0:=by
- refine ⟨?_,v.far,v.near,?_⟩
- ·intro K r w e v0 i a H c L xT yT b z q rg b0 bi so src hz hsp mo hw gap hn h3 cost ρ _ _
-  simpa using v.zero q rg b0 bi so src hz hsp mo hw gap hn h3 cost
- ·intro K r w G e v0 i a H c L xT yT b z q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 y6 ρ _ _
-  simpa using v.main q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 y6
-end
-section
-structure Reserve51 (K r w a v i u ρ:ℤ):Prop where
- pos:0≤ρ
- floor:8*K-4*w-34-31*i≤ρ
- bill:5*(8*K-4*w-34-31*i)-40*r≤3*ρ
- large:0<8*K-4*w-34-31*i → 5*(8*K-4*w-34-31*i)-40*r+66≤3*ρ
- pole:u=0∨(u=1∧v=0∧3≤a∧1≤K+i∧2≤r+i)
-structure Valid51 (t:ℤ) (d:Spec) (P:Weight) (Q:ℤ):Prop where
- zero:∀ {K r w e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H 0 c L xT →
-  Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
-  H%16=0 → w≤ r+i → (e=1 → w< r) → (w<0 → -w≤ K) → (v=1 → e=0∧2≤ r∧w≤0∧(w<0 → 1-w≤ K)) →
-  Zero45 H (K-r+w) L xT yT →
-  ∀u ρ:ℤ,Reserve51 K r w a v i u ρ → (P.B-P.C-4*Q)*u≤P.localPrice K r w 0 e c L xT yT z v i b 0+Q*ρ
- far:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
-  Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → (G=H∨2*H≤ G) → w≤ r →
-  (2*G-i≤ r∨2*G+a≤ w+r) →
-  (4*(K-r+w)≤ H∨(4*(K-r+w)=2*H∧0≤ L)∨3*H≤4*(K-r+w)) →
-  Far45 H (K-r+w) yT →
-  ∀u ρ:ℤ,Reserve51 K r w a v i u ρ → (P.B-P.C-4*Q)*u≤P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
- near:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
-  Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
-  (G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c)) →
-  K=r-w → 3*w≤2*r+3*i-4*v → (16∣H∧(v=1 → 2≤ r∧e=1)) → 0≤ L → -H≤ xT →
-  Near d G H a r w i L xT yT → ∀u ρ:ℤ,Reserve51 K r w a v i u ρ → (P.B-P.C-4*Q)*u≤P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
- main:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
-  Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z →
-  (G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*H≤ c∧G-H≤ c)) →
-  r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
-  (2*H≤ G → d.rest*H≤ yT) →
-  (G=2*H → 4*(K-r+w)≤9*H∨(4*(K-r+w)=10*H∧0≤ L)∨11*H≤4*(K-r+w)) →
-  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L ∧ -H≤ xT)∨17*H≤4*(K-r+w)) →
-  (G=H → Main d H (K-r+w) L xT yT) →
-  (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -8*H≤ yT)∨8*H≤4*(K-r+w)) →
-  ∀u ρ:ℤ,Reserve51 K r w a v i u ρ → (P.B-P.C-4*Q)*u≤P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
-end
-end Point39
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-set_option maxHeartbeats 3200000
-set_option maxRecDepth 6300
-open Point39
-open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-section
-private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n) (hx:kind.threeCredit=1):
-  n.finalSource=(if 0< n.secondNumerator then 1 else 0):=by
- apply pr.originY1
- cases kind<;>simp[TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
-  (hc:c=G-H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
- obtain ⟨m,rfl⟩:=hd
- rw[Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
- have hp:4≤m:=by by_contra! h;nlinarith only[h,hg,hH]
- have mm:4≤m-m%2:=by omega
- nlinarith only[mm,hH,hc]
-private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
-  (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
- by_cases hb:b≤14
- ·left;nlinarith only[hb,hH,ht]
- right
- nlinarith only[le,ht,hH,hb]
-private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n) (hg:n.secondNumerator=0) (he:n.finalSource=1):
-  n.secondNumerator-n.firstDirection<2*n.terminalDenominator+n.finalSource:=by
- obtain ⟨wf,hr,src,hw,_,_⟩:=wall1_caseA_bounds pr hg
- have ha:=pr.first_numerator_nonneg
- have hc:=pr.cross_polynomial_nonneg
- have hv:=pr.wronskian
- have hD:=pr.D_eq
- have hF:=pr.second_factor
- have hE:=pr.cross_formula
- have hi:kind.lowAllowance=0:=by
-  have hh:kind.lowAllowance=0∨kind.lowAllowance=1:=by cases kind<;>decide
-  rcases hh with h|h
-  ·exact h
-  exact (by have:=src h;omega)
- have hc1:=pr.phi_eq
- have hl:=pr.loss
- have shift:=pr.shift_cap
- have hm:=pr.middle_plane
- have low:=pr.middle_lower
- have en:=pr.effective_pole_nonneg
- unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at hm
- omega
-theorem Point39.apply51 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n)
-  (j:ℕ) (hj:4≤j)
-  (b Λ h c:ℤ) (t:ℤ) (bc:ℤ) (V:ℤ)
-  (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid51 t gSpec45 P Q)
-  (range:Range43 t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance)
-  (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection)
-  (hsp:t= -512→n.secondDenominator=0):
-  let H:ℤ:=((2^j:ℕ):ℤ)
-  let r:=2*n.terminalDenominator+n.finalSource
-  let w:=n.secondNumerator-n.firstDirection
-  let δ:=kind.lowAllowance
-  let v:=kind.threeCredit
-  let G:=n.secondNumerator
-  let K:=n.determinantRoot
-  let e:=n.finalSource
-  H∣G→H∣n.secondDenominator →
-  c=G-H*((G/H) % 2) →
-  H*b=4*(n.secondDenominator+K-r+w) →
-  -H≤Λ→(b % 2=0→0≤Λ) →
-  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
-  (G=H→0<b→b % 4=1→0≤h) →
-  FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
-  (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
-    FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
-  ∀ρ:ℤ,Reserve51 K r w n.leading v δ 0 ρ →
-  (P.B-P.C-4*Q)*0≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
- intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear ρ paid
- let spec:=gSpec45
- let τ:=S
- have eq:P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
-   (if 0< G then e else 0) (H*S)=P.localPrice K r w G e c Λ (H*h) (H*τ)
-   n.secondDenominator v δ bc (if 0< G then e else 0):=by
-  unfold Weight.score Weight.localPrice τ
-  rw[pzero]
-  ring
- rw[eq]
- obtain ⟨hH,h16,_,_⟩:=H_properties j hj
- obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
- obtain ⟨hr,_,hK,hs,hshift,he1,hi,hv,hv1,src⟩:=wall1_basic pr
- have he:e=0∨e=1:=pr.second_source_simple
- have hi':0≤δ:=by clear * - hi;omega
- have hz:0≤n.secondDenominator:=pr.second_denominator_nonneg
- have hX: -2*H≤H*h:=by nlinarith only[hH,hh]
- have hr0:0≤r:=by
-  by_cases h:n.secondNumerator=0
-  ·exact (wall1_caseA_bounds pr h).2.1
-  have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg;clear * - this h;omega
-  by_cases hd:n.secondNumerator≤n.crossPolynomial
-  ·have:=(wall1_caseB_ge pr hgp hd).2.1
-   clear * - this hgp hi;omega
-  exact (wall1_caseB_lt pr hgp (lt_of_not_ge hd)).2.2.1
- have hv':v+δ≤1:=by
-  by_cases h:v=1
-  ·have:=(hv1 h).1;clear * - this h;omega
-  clear * - h hv hi;omega
- have q:Point6435 K r w e v δ n.leading H G c Λ (H*h):=
-  ⟨hH,hc0,hL,hX,by clear * - he;omega,hi',by clear * - hv hv';omega,hr0,pr.leading_nonneg,hK,hs,
-   fun h=> ⟨(hv1 h).2.1,(hv1 h).2.2.1,(hv1 h).2.2.2.1⟩,
-   fun h=> by
-    rcases he with h'|h'
-    ·rw[h'];exact hr0
-    rw[h'];exact he1 h h',
-   by unfold r e;clear * - hj;omega⟩
- have so':4*v-3*δ+bc≤2*K-w:=by
-  unfold v δ K w
-  linarith only[so,pr.S_eq,pr.det_eq]
- rcases hGcase with h0|hg
- ·obtain ⟨_,_,src0,hw,hn,hv3⟩:=wall1_caseA_bounds pr h0
-  rw[h0] at q fresh ⊢
-  rw[ite_eq_right (lt_irrefl (0:ℤ))]
-  have zz:=zero45 (K-r+w) hH hz hzdiv
-   (by linarith only[hb]) hL0 (hh0 h0) fresh
-  have mod16:H%16=0:=Int.emod_eq_zero_of_dvd h16
-  have src3:v=1→e=0:=by
-   intro hx
-   have hY:=threeSource pr hx
-   change n.secondNumerator=0 at h0
-   rw[h0] at hY
-   simpa [e] using hY
-  exact val.zero q range bc0 bci so' src0 hz hsp mod16 hw (zero_gap43 pr h0) hn (fun h=> ⟨src3 h,hv3 h⟩) zz 0 ρ paid
- have gp:0<G:=by clear * - hH hg;omega
- have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
- have hgh:H≤G:=by clear * - hH hg;omega
- have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw[one_mul];exact hgh)
- have hm:=charge37 hH hGdiv hc hgh
- rw[ite_eq_left gp]
- have he':=src gp
- have ve44:v=1→e=1:=by
-  intro hx
-  have hY:=threeSource pr hx
-  change 0< n.secondNumerator at gp
-  rw[ite_eq_left gp] at hY
-  exact hY
- have far:w≤ r→(2*G-δ≤ r∨2*G+n.leading≤ w+r) →
-   (P.B-P.C-4*Q)*0≤P.localPrice K r w G e c Λ (H*h) (H*τ) n.secondDenominator v δ bc e+Q*ρ:=by
-  intro hw ca
-  have py:=far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only[hb,zz]) hL0
-  exact val.far q range bc0 bci so' he' ve44 hz h16 hgh (by clear * - hH hm;omega) hw ca py
-   (far45 hH (by linarith only[hb,zz]) mg fresh) 0 ρ paid
- by_cases hcG:n.secondNumerator≤n.crossPolynomial
- ·obtain ⟨_,h2g,hw⟩:=wall1_caseB_ge pr gp hcG
-  exact far hw (Or.inl h2g)
- obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (lt_of_not_ge hcG)
- by_cases hLf:0<n.leading+2*G-w-r
- ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,two⟩:=hnear gp hLf hLs
-  have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
-  have h3w:3*w≤2*r+3*δ-4*v:=by
-   rcases hv with h|h
-   ·by_cases hgt:2*w>r+2*δ
-    ·linarith only[hshift hgt,hθ,hkw,h]
-    linarith only[hgt,hkw,hK,hi',h]
-   have:=(hv1 h).2.2.1
-   linarith only[this,h,hkw,hi']
-  have hwit:4*(n.leading+2*G-w-r)≤H*ν∨4*G-2*(r+δ)≤H*ν:=by
-   have:=pr.first_denominator_nonneg
-   have:=pr.source_lower
-   rcases min_cases (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial) with h|h
-   ·rw[h.1] at hMin
-    exact Or.inl hMin
-   rw[h.1] at hMin
-   right
-   linarith only[pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
-  have hhL:0≤Λ:=hL0 (by rw[hb0];decide)
-  have hhX: -H≤H*h:=by nlinarith only[hH,hh4 (by rw[hb0];exact dvd_zero 4)]
-  have haG:G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c):=by
-   rcases hm with hs'|hs'|hs'|hs'
-   ·exact .inl hs'
-   ·exact .inr (.inl hs')
-   ·exact .inr (.inr ⟨le_of_eq hs'.1.symm,hs'.2⟩)
-   ·exact .inr (.inr ⟨by clear * - hs' hH;omega,by clear * - hs' hH;omega⟩)
-  have nw:=nearCost hH hGdiv hg (gInfo45 mg (by omega) hν.le two) hb0 hν hwit hΛ hx hx4
-  have src3:v=1→e=1:=by
-   intro hx
-   have hY:=threeSource pr hx
-   change 0< n.secondNumerator at gp
-   rw[ite_eq_left gp] at hY
-   exact hY
-  exact val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h=> ⟨hv3 h,src3 h⟩⟩ hhL hhX nw 0 ρ paid
- by_cases hw:w≤r
- ·exact far hw (Or.inr (by clear * - hLf;omega))
- obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by clear * - hH hgh;omega) (lt_of_not_ge hw)
- rcases hcase with ⟨hwr,_,h2r,_,h5,_⟩|bad
- ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
-  have hw':r<w:=lt_of_not_ge hw
-  have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
-  have tm:=costMainMult37 hH ht hL0 hh4
-  have bt:0≤b:=by by_contra! h';nlinarith only[ht,ht0,h',hH]
-  have lp:=gInfo45 mg bt (by omega) fresh
-  rw[min_eq_left bt] at lp
-  have m2:2*H≤ G→spec.rest*H≤H*τ:=by
-   intro mg
-   have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by clear * - hH;omega:0< H)).mpr mg
-   nlinarith only[lp.mult mt bt,hH]
-  have ch:G-H≤c:=by
-   have m0:(G/H)%2≤1:=by clear * - hH;omega
-   nlinarith only[hc,hH,m0]
-  have hm':G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*H≤ c∧G-H≤ c):=by
-   rcases hm with hs'|hs'|hs'|hs'
-   ·exact .inl hs'
-   ·exact .inr (.inl hs')
-   ·exact .inr (.inr (.inl hs'))
-   ·exact .inr (.inr (.inr ⟨hs'.1,charge4 hH hGdiv hc hs'.1,ch⟩))
-  refine val.main q range bc0 bci so' he' ve44 hz hm' hw' hwr h2r h5 m2 (fun _=> tm.1)
-   (fun _=> tm.2.imp (fun le=> ⟨le,bucket15 hH ht le⟩) id)
-   (fun hq=> mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ?_ 0 ρ paid
-  intro hq seven
-  have bg:7≤ b:=by by_contra! h';nlinarith only[ht,h',hH,seven]
-  rcases eq_or_lt_of_le bg with b7|b8
-  ·have hp:G/H=1:=by rw[hq,Int.ediv_self (by omega:H≠0)]
-   have py:=(fresh.2.2.1 hp).2.2.2.2.2.2.1 b7.symm
-   exact .inl ⟨by rw[←b7] at ht;omega,by nlinarith only[hH,py]⟩
-  exact .inr (by nlinarith only[ht,hH,show 8≤ b by omega])
- exact False.elim (hLf bad.2.2.2.2.2.1)
-end
-section
-def MoveCharge51 (db dt d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:= ∀
-  (j:ℕ) (hj:4≤j)
-  (b Λ h c:ℤ) (t:ℤ) (bc:ℤ) (V:ℤ)
-  (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid51 t gSpec45 P Q) (plus:0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B)
-  (range:Range43 t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance) (bcz:kind=.zero→bc=0)
-  (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection)
-  (hsp:t= -512→n.secondDenominator=0),
-  let H:ℤ:=((2^j:ℕ):ℤ)
-  let r:=2*n.terminalDenominator+n.finalSource
-  let w:=n.secondNumerator-n.firstDirection
-  let δ:=kind.lowAllowance
-  let v:=kind.threeCredit
-  let G:=n.secondNumerator
-  let K:=n.determinantRoot
-  let e:=n.finalSource
-  H∣G→H∣n.secondDenominator →
-  c=G-H*((G/H) % 2) →
-  H*b=4*(n.secondDenominator+K-r+w) →
-  -H≤Λ→(b % 2=0→0≤Λ) →
-  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
-  (G=H→0<b→b % 4=1→0≤h) →
-  FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
-  (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
-    FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
-  ∀ρ:ℤ,0≤ρ→8*(K-2*db-dt)-4*(w+db)-34-31*δ≤ρ →
-  5*(8*(K-2*db-dt)-4*(w+db)-34-31*δ)-40*(r-db-dt)+boost51 (8*(K-2*db-dt)-4*(w+db)-34-31*δ) dt ≤3*ρ →
-  0≤P.score (K-2*db-dt) (r-db-dt-d) (w+db-d) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*(ρ+4*d+8*dt)
-theorem MoveCharge51.free {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n):MoveCharge51 0 0 0 kind n:=by
- intro j hj b Λ h c t bc V S P pzero Q qp val plus range bc0 bci bcz so hsp
- intro H r w δ v G K e g0 z0 ch bh hl hl0 hh h0 h4 h1 fr nr ρ pos floor more
- simp only[mul_zero,sub_zero,add_zero] at floor more ⊢
- have aux:Reserve51 K r w n.leading v δ 0 ρ:=by
-  refine ⟨pos,floor,?_,?_,Or.inl rfl⟩
-  ·unfold boost51 at more;split_ifs at more<;>omega
-  intro h
-  unfold boost51 at more;split_ifs at more<;>omega
- have z:=Point39.apply51 pr j hj b Λ h c t bc V S P pzero Q qp val range bc0 bci so hsp
-  g0 z0 ch bh hl hl0 hh h0 h4 h1 fr nr ρ aux
- simpa only [mul_zero] using z
-theorem Point39.move_full51 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n) (db:ℤ) (raw:MoveRaw47 db kind n)
-  (j:ℕ) (hj:4≤j)
-  (b Λ h c:ℤ) (t:ℤ) (bc:ℤ) (V:ℤ)
-  (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid51 t gSpec45 P Q) (plus:0≤ P.A∧0≤ P.B)
-  (range:Range43 t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance)
-  (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection)
-  (hsp:t= -512→n.secondDenominator=0):
-  let H:ℤ:=((2^j:ℕ):ℤ)
-  let r:=2*n.terminalDenominator+n.finalSource
-  let w:=n.secondNumerator-n.firstDirection
-  let δ:=kind.lowAllowance
-  let v:=kind.threeCredit
-  let G:=n.secondNumerator
-  let K:=n.determinantRoot
-  let e:=n.finalSource
-  H∣G→H∣n.secondDenominator →
-  c=G-H*((G/H) % 2) →
-  H*b=4*(n.secondDenominator+K-r+w) →
-  -H≤Λ→(b % 2=0→0≤Λ) →
-  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
-  (G=H→0<b→b % 4=1→0≤h) →
-  FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
-  (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
-    FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
-  ∀ρ:ℤ,0≤ρ→8*(K-2*db-n.leading)-4*(w+db)-34-31*δ≤ρ →
-  0≤P.score (K-2*db-n.leading) (r-db-n.leading) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
- intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear ρ n0 n1
- obtain ⟨dK,dr,dw,de⟩:=raw.paid pr
- change K-2*db=_ at dK
- change r-db=_ at dr
- change w+db=_ at dw
- change e=0 at de
- have d0:δ=0:=raw.low
- have v0:v=0:=raw.three
- have g0:G=0:=raw.noG
- have i0:bc=0:=by change bc≤δ at bci;omega
- have h0:=hh0 g0
- rw[g0] at fresh hc
- rw[dK,dr,dw,g0,de,d0,v0,i0]
- have hzd:=pr.second_denominator_nonneg
- obtain ⟨hH,h16,_,_⟩:=H_properties j hj
- change 16≤ H at hH
- change 16∣H at h16
- have c0:c=0:=by simpa using hc
- have hX: -2*H≤ H*h:=by nlinarith only[hH,hh]
- have q:Point6435 0 0 0 0 0 0 0 H 0 c Λ (H*h):=
-  ⟨hH,c0.ge,hL,hX,by decide,by decide,by decide,by decide,by decide,by decide,by decide,
-   by decide,by decide,by decide⟩
- have zz:=zero45 (0-0+0) hH hzd hzdiv
-  (by linarith only[hb,dK,dr,dw]) hL0 h0 fresh
- have v:=val.zero (b:=0) q range (by decide) (by decide) (by decide)
-  (by decide) hzd hsp (Int.emod_eq_zero_of_dvd h16) (by decide) (by decide)
-  (by decide) (by decide) zz 0 ρ ⟨n0,by omega,by omega,by omega,Or.inl rfl⟩
- simp only[Weight.score,Weight.localPrice,pzero,ite_self,mul_zero,zero_mul,zero_add,sub_self] at v ⊢
- linarith only[v]
-theorem MoveRaw47.charge51 {db:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (raw:MoveRaw47 db kind n) (pr:TerminalPointRows kind n):MoveCharge51 db n.leading 0 kind n:=by
- intro j hj b Λ h c t bc V S P pzero Q qp val plus range bc0 bci bcz so hsp
- intro H r w δ v G K e g0 z0 ch bh hl hl0 hh h0 h4 h1 fr nr ρ pos floor _
- have z:=Point39.move_full51 pr db raw j hj b Λ h c t bc V S P pzero Q qp val
-  ⟨plus.1,plus.2.1⟩ range bc0 bci so hsp g0 z0 ch bh hl hl0 hh h0 h4 h1 fr nr ρ pos floor
- simp only[sub_zero,mul_zero,add_zero]
- exact z.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
-  (le_add_of_nonneg_right (mul_nonneg (by decide) pr.leading_nonneg)) qp))
-end
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end Batch68Net4964BigK0

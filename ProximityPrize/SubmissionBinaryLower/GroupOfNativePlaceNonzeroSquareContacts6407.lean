@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.Binary6407Table4KPart5
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Int.Basic
-import ProximityPrize.SubmissionBinaryLower.FourthResidual64
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaPoleForms6407
 
 set_option linter.all false

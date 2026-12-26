@@ -499,16 +499,16 @@ namespace Motion48
 open Pole48.Infinity51
 section
 def tester51 (q H e β:ℕ):ℤ:=
- (197321300+4840000*(β:ℤ))*e*(532000000*q+2200*H+1)
+ (197321300+4840000*(β:ℤ))*e*(470000000*q+2200*H+1)
 def taper51 (q H M dt β:ℕ):ℤ:=
- (1-(β:ℤ))*(1658000*dt+4425000*M)*(532000000*q+2200*H+1)
+ (1-(β:ℤ))*(1658000*dt+4425000*M)*(470000000*q+2200*H+1)
 def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
  gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*taper51 q H M dt β-tester51 q H e β
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31248133288497+120384272*n₃+3212444070*o+456493694*d <
- 100000000*t+138335700*n₀+129265986*n₁+511439926*L+218885834*M+148448064*dt+81673*B+
-  (if β=0 then 176831448*e+12127459*dt+32366712*M else 159130331*e)
+ 31308188364397+120384304*n₃+6000000000*o+456507517*d <
+ 100000000*t+138298658*n₀+129266102*n₁+511436326*L+218679125*M+148440476*dt+81673*B+
+  (if β=0 then 176824320*e+12127759*dt+32367513*M else 159122765*e)
 theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
   (hp:0<q) (hl:5*q≤ H) (hi:H≤42*q)
   (p0:0 < margin51 q W WF (5*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β)
@@ -607,7 +607,7 @@ end
 section
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 def Allowance (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t) (β:ℕ):Prop:=
-  (Fintype.card (p.Charge 2200 13537 (532000000*q+2200*mixed q f.F) 7700 9761):ℤ)
+  (Fintype.card (p.Charge 2200 13537 (470000000*q+2200*mixed q f.F) 7700 9761):ℤ)
    + taper51 q (mixed q f.F) U.card t.natDegree β ≤
    slot q (mixed q f.F) (count f.k 0) U.card t.natDegree
 theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o d e β:ℕ) (bl:β≤1)

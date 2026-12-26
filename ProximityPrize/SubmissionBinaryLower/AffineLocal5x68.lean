@@ -1,8 +1,16 @@
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.CompatibleRows67
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
 
+set_option Elab.async false
+
 set_option linter.all false
+
+section
+set_option linter.all false
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower
 private noncomputable def fr0:FQ.R:=.eq (.add (.sub (.v 3) (.v 4)) (.v 7)) (.k 0)
 private noncomputable def fr1:FQ.R:=.le (.add (.add (.v 6) (.mul 2 (.v 2))) (.mul 2 (.v 5))) (.v 4)
@@ -1094,8 +1102,9 @@ private theorem frk18000:FQ.allOk 18 frc18000=true:=by decide +kernel
 @[reducible] private noncomputable def frc19000:List FQ.C:=[⟨[fr141,fr142,fr143,fr95,fr88,fr5,fr97,fr6,fr8,fr9,fr100,fr23,fr35,fr13,fr106,fr123,fr144,fr93,fr138,fr94],[8660341764,543006020,347437300,8704017292,4469509380,10561016564,8704017292,675018000,2000,425735441,6586763336,4830323408,1918930840,517853080,12644458052,1721756279,1042311900,1162683160,635744239,20]⟩,⟨[fr141,fr142,fr143,fr95,fr88,fr5,fr97,fr6,fr8,fr100,fr35,fr13,fr106,fr73,fr123,fr145,fr93,fr138,fr81,fr94],[4589188369,352953913,225834245,5094546224,2017730945,5824626989,5094546224,438761700,1300,3565747527,1247305046,336604502,7722711087,1288127101,1395869618,677502735,755744054,689961792,86096254,13]⟩,⟨[fr141,fr146,fr147,fr95,fr88,fr5,fr97,fr6,fr8,fr100,fr35,fr13,fr106,fr136,fr73,fr123,fr145,fr93,fr138,fr94],[4139762500,325803612,208462380,4694189096,1816432422,5320149519,4694189096,405010800,1200,3232667370,1151358504,310711848,7023776052,39982139,1297909809,1262274948,651607224,697609896,636887808,12]⟩]
 private theorem frk19000:FQ.allOk 19 frc19000=true:=by decide +kernel
 end ProximityPrize.SubmissionBinaryLower
+end
 set_option linter.all false
-
+set_option Elab.async true
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000

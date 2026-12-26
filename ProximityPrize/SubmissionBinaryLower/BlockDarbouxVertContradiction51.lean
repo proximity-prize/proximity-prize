@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertEarth51
 
+set_option Elab.async false
+
 set_option linter.all false
 
 section

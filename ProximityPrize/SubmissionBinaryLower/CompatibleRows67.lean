@@ -6,6 +6,34 @@ namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 
+theorem compatibleMain67x0 {t H:ℤ} {R0 R1 R2 R3 R4 R5 R6 R7:Prop}
+ (allRows:(4*t=0*H∧R0) ∨ (4*t=1*H∧R1) ∨ (4*t=2*H∧R2) ∨ (4*t=3*H∧R3) ∨ (4*t=4*H∧R4) ∨ (4*t=5*H∧R5) ∨ (4*t=6*H∧R6) ∨ (7*H≤4*t∧R7))
+ (tag:4*t=0*H) (pos:0<H) :
+  (4*t=0*H∧R0):=by
+ rcases allRows with h|h|h|h|h|h|h|h
+ ·exact h
+ ·have := h.1; omega
+ ·have := h.1; omega
+ ·have := h.1; omega
+ ·have := h.1; omega
+ ·have := h.1; omega
+ ·have := h.1; omega
+ ·have := h.1; omega
+
+theorem compatibleMain67x1 {t H:ℤ} {R0 R1 R2 R3 R4 R5 R6 R7:Prop}
+ (allRows:(4*t=0*H∧R0) ∨ (4*t=1*H∧R1) ∨ (4*t=2*H∧R2) ∨ (4*t=3*H∧R3) ∨ (4*t=4*H∧R4) ∨ (4*t=5*H∧R5) ∨ (4*t=6*H∧R6) ∨ (7*H≤4*t∧R7))
+ (tag:4*t=1*H) (pos:0<H) :
+  (4*t=1*H∧R1):=by
+ rcases allRows with h|h|h|h|h|h|h|h
+ ·have := h.1; omega
+ ·exact h
+ ·have := h.1; omega
+ ·have := h.1; omega
+ ·have := h.1; omega
+ ·have := h.1; omega
+ ·have := h.1; omega
+ ·have := h.1; omega
+
 theorem compatibleMain67x2 {t H:ℤ} {R0 R1 R2 R3 R4 R5 R6 R7:Prop}
  (allRows:(4*t=0*H∧R0) ∨ (4*t=1*H∧R1) ∨ (4*t=2*H∧R2) ∨ (4*t=3*H∧R3) ∨ (4*t=4*H∧R4) ∨ (4*t=5*H∧R5) ∨ (4*t=6*H∧R6) ∨ (7*H≤4*t∧R7))
  (tag:4*t=2*H) (pos:0<H) :
