@@ -2,6 +2,7 @@
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 import ProximityPrize.SubmissionLower.Scalar024
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -178,14 +179,14 @@ structure Pair (W V : Trial) (b u n e v : ℕ) : Prop where
   order : V.t ≤ u+v
   first : Offset b u (primary.price u) V.z
   second : Offset e v (W.price v) V.z
-  fee : ∃ m : ℕ,n+m+90+V.price (37-u-v) < target ∧
+  fee : ∃ m : ℕ,n+m+91+V.price (37-u-v) < target ∧
     (GraphStop e v m true ∨ u ≤ 4 ∧ 5 ≤ v ∧ primary.price v ≤ m)
 
 structure Cascade (W V : Trial) (b u n : ℕ) : Prop where
   degree : W.r ≤ b
   order : W.t ≤ u
   initial : Offset b u (primary.price u) W.z
-  need : n+90+W.price (37-u) < target
+  need : n+91+W.price (37-u) < target
   candidates : ∀ e v,possible W e v → GraphStop e v (W.price v) true ∨ Pair W V b u n e v
   last : ∀ e v,possible V e v → GraphStop e v (V.price v) true
 
@@ -197,7 +198,7 @@ theorem second_fee (g : Concrete k f y)
     (hg : Rich f y R G (W.price (index G)))
     (hp : Pair W V H.totalDegree (index H) n G.totalDegree (index G)) :
     ∃ m : ℕ,(hits f y G).card ≤ m ∧
-      n+m+90+V.price (37-index H-index G) < target := by
+      n+m+91+V.price (37-index H-index G) < target := by
   obtain ⟨m,hm,hg'⟩ := hp.fee
   refine ⟨m,?_,hm⟩
   rcases hg' with he|⟨hu,hv,he⟩
@@ -209,7 +210,7 @@ theorem accumulate (g : Concrete k f y) (hw : W.Checked) (hv : V.Checked)
   refine ⟨h.toAtom,h.full,lt_of_not_ge fun hn => ?_⟩
   have hd := h.toRich.reserve g.toSetup hc.degree hc.order hc.initial
   obtain ⟨G,hG⟩ := hr.retry g.toSetup h.divides
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 90) _) hc.need)
+    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 91) _) hc.need)
   obtain ⟨hg,hg'⟩ := hG.focus g hr hw hd
   rcases hc.candidates _ _ (hg.possible hr hg') with he|hp
   · exact hg.reject g hr he
@@ -415,7 +416,7 @@ theorem projection_sound (h : checkProjection W = true)
   exact ⟨(of_decide_eq_true hh).1,projected_sound (of_decide_eq_true hh).2⟩
 
 def pairI (W V : Trial) (b u n a v : ℕ) :=
-  let burden := n+90+V.price (37-u-v)
+  let burden := n+91+V.price (37-u-v)
   let m := target-burden-1
   V.r ≤ b+a ∧ V.t ≤ u+v ∧ Ahead b u (primary.price u) V.z ∧
     Ahead a v (W.price v) V.z ∧ burden < target ∧
@@ -428,7 +429,7 @@ instance : Decidable (pairI W V b u n a v) := by
 
 theorem pair_sound (h : pairI W V b u n a v) : Pair W V b u n a v := by
   obtain ⟨hb,ht,h₁,h₂,h₃,h₄⟩ := h
-  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+90+V.price (37-u-v))-1,by omega,?_⟩
+  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+91+V.price (37-u-v))-1,by omega,?_⟩
   exact h₄.imp_left graph_sound
 
 end Scalar7109.Tests
@@ -445,13 +446,13 @@ open Scalar7109.Layers Scalar7109.Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
 def backup : Trial := ⟨1300,2,3,34,[]⟩
-def corner : Trial := ⟨766,9,4,27,[]⟩
+def corner : Trial := ⟨778,9,4,27,[]⟩
 def trials := [primary,backup,corner]
 def Complete := ∀ W ∈ trials,W.Checked
 
 def cascadeI (W V : Trial) (b u n : ℕ) :=
   W ∈ trials ∧ V ∈ trials ∧ W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u (primary.price u) W.z ∧
-    n+90+W.price (37-u) < target ∧
+    n+91+W.price (37-u) < target ∧
     limits W (fun e v => decide (graphI e v (W.price v) true ∨ pairI W V b u n e v)) = true ∧
     limits V (fun e v => decide (graphI e v (V.price v) true)) = true
 
@@ -510,27 +511,27 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
 
 open Tests
 theorem scalar_exclusion (hr : Seed f y R) (g : Concrete k f y) (hc : Complete)
-    (grid10 : ∀ H, Rich f y R H 14000000000000000 → H.totalDegree=10 → index H=4 → False)
-    (grid : ∀ H, Rich f y R H 6000000000000000 → H.totalDegree=11 → index H=4 → False)
-    (grid5 : ∀ H, Rich f y R H 6000000000000000 → H.totalDegree=5 → index H=5 → False) :
+    (grid10 : ∀ H, Rich f y R H 19900000000000000 → H.totalDegree=10 → index H=4 → False)
+    (grid : ∀ H, Rich f y R H 19900000000000000 → H.totalDegree=11 → index H=4 → False)
+    (grid5 : ∀ H, Rich f y R H 19900000000000000 → H.totalDegree=5 → index H=5 → False) :
     False := by
   obtain ⟨H,h⟩ := hr.select g (hc primary (by decide))
   rcases allocation_done h.cap with ⟨hb,hu⟩ | ⟨hb,hu⟩ | ⟨hb,hu⟩ | h₀ | ⟨h₁,h₂⟩
-  · have test : cascadeI backup backup 10 4 14000000000000000 := by decide +kernel
+  · have test : cascadeI backup backup 10 4 19900000000000000 := by decide +kernel
     obtain ⟨hw,hv,hh⟩ := cascade_sound test hc
-    have plan : Cascade backup backup H.totalDegree (index H) 14000000000000000 := by
+    have plan : Cascade backup backup H.totalDegree (index H) 19900000000000000 := by
       rw [hb,hu]
       exact hh
     exact grid10 H (h.accumulate hr g hw hv plan) hb hu
-  · have test : cascadeI backup backup 11 4 6000000000000000 := by decide +kernel
+  · have test : cascadeI backup backup 11 4 19900000000000000 := by decide +kernel
     obtain ⟨hw,hv,hh⟩ := cascade_sound test hc
-    have plan : Cascade backup backup H.totalDegree (index H) 6000000000000000 := by
+    have plan : Cascade backup backup H.totalDegree (index H) 19900000000000000 := by
       rw [hb,hu]
       exact hh
     exact grid H (h.accumulate hr g hw hv plan) hb hu
-  · have test : cascadeI backup backup 5 5 6000000000000000 := by decide +kernel
+  · have test : cascadeI backup backup 5 5 19900000000000000 := by decide +kernel
     obtain ⟨hw,hv,hh⟩ := cascade_sound test hc
-    have plan : Cascade backup backup H.totalDegree (index H) 6000000000000000 := by
+    have plan : Cascade backup backup H.totalDegree (index H) 19900000000000000 := by
       rw [hb,hu]
       exact hh
     exact grid5 H (h.accumulate hr g hw hv plan) hb hu

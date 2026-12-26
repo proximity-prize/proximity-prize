@@ -1,6 +1,7 @@
 -- SpotMeter
 import ProximityPrize.SubmissionLower.Slateord7_11
 import ProximityPrize.SubmissionLower.BevelCouple
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2100000

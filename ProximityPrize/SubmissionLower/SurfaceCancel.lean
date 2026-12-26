@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.SurfaceTrace
+set_option linter.all false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

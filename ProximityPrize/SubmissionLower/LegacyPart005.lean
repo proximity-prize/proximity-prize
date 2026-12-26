@@ -32,6 +32,7 @@ import ArkLib.Data.MvPolynomial.WeightedDegree.Products
 import ArkLib.Data.Polynomial.Differential.OrderZeroPresentation
 import ArkLib.Data.Polynomial.ResultantDegree
 import Mathlib.Data.Int.Star
+set_option linter.all false
 
 set_option Elab.async true
 

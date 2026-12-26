@@ -1,6 +1,7 @@
 -- TiltRates
 import ProximityPrize.SubmissionLower.Slateord7_9
 import ProximityPrize.SubmissionLower.BevelCouple
+set_option linter.all false
 
 set_option autoImplicit false
 
@@ -39,51 +40,51 @@ variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
 variable {M B C J V Z₁ h₀ χ ξ : ℕ}
 
 def refundTest (χ b x y L₁ M B V C J Z₁ : ℕ) :=
-  decide (262144*C ≤ B*(M*178382-J) ∨
+  decide (262144*C ≤ B*(M*178373-J) ∨
     (7≤M ∧ M≤8 ∧ b≤M+2 ∧ ((if M=7 then 3 else 9)*B≤262144*Z₁ ∧
-    262144*C ≤ B*((if M=7 then 1285123+3*972 else 1441783+9*972)-J))) ∨
+    262144*C ≤ B*((if M=7 then 1285060+3*971 else 1441711+9*971)-J))) ∨
     (M=9 ∧ b=12 ∧ 16≤L₁ ∧ x<y ∧ 262144*C ≤ B*(262144+11*131071-J)) ∨
-    (M=9 ∧ b=12 ∧ 15≤L₁ ∧ x<y ∧ 9*B≤262144*Z₁ ∧ 262144*C ≤ B*(1620163+9*972-J)) ∨
+    (M=9 ∧ b=12 ∧ 15≤L₁ ∧ x<y ∧ 9*B≤262144*Z₁ ∧ 262144*C ≤ B*(1620154+9*971-J)) ∨
     (M=9 ∧ b=11 ∧ χ=1 ∧
-      262144*C ≤ B*(9*178382-J)+V*(1572854-J) ∧ 262144*C ≤ B*(1678340-J)))
+      262144*C ≤ B*(9*178373-J)+V*(1572854-J) ∧ 262144*C ≤ B*(1678295-J)))
 
 theorem refund_sound {x y : ℕ} (ht : refundTest χ b x y L₁ M B V C J Z₁=true)
-    (hl : L ≤ J) : Pays χ b u L h₀ L₁ x y M B V (C-(972-h₀)*Z₁) := by
+    (hl : L ≤ J) : Pays χ b u L h₀ L₁ x y M B V (C-(971-h₀)*Z₁) := by
   intro ι _ μ bal
   rw [Nat.mul_sub]
   have rise {A m e : ℕ} (hm : A+e*h₀ ≤ (∑ i,(m-μ i)) + L)
-      (hv : e*B≤262144*Z₁) (ha : 262144*C ≤ B*(A+e*972-J)) :
-      262144*C-262144*((972-h₀)*Z₁) ≤ B*(∑ i,(m-μ i)) + V*(∑ i,(8-μ i)) := by
-    have hp : A+e*972-J ≤ (∑ i,(m-μ i))+e*(972-h₀) := by
-      have h := Nat.mul_le_mul_left e (show 972≤h₀+(972-h₀) by omega)
+      (hv : e*B≤262144*Z₁) (ha : 262144*C ≤ B*(A+e*971-J)) :
+      262144*C-262144*((971-h₀)*Z₁) ≤ B*(∑ i,(m-μ i)) + V*(∑ i,(8-μ i)) := by
+    have hp : A+e*971-J ≤ (∑ i,(m-μ i))+e*(971-h₀) := by
+      have h := Nat.mul_le_mul_left e (show 971≤h₀+(971-h₀) by omega)
       rw [mul_add] at h
       omega
     have he := ha.trans (Nat.mul_le_mul_left B hp)
-    rw [mul_add,show B*(e*(972-h₀))=e*B*(972-h₀) by ring] at he
-    have hh := Nat.mul_le_mul_right (972-h₀) hv
-    rw [show 262144*Z₁*(972-h₀)=262144*((972-h₀)*Z₁) by ring] at hh
+    rw [mul_add,show B*(e*(971-h₀))=e*B*(971-h₀) by ring] at he
+    have hh := Nat.mul_le_mul_right (971-h₀) hv
+    rw [show 262144*Z₁*(971-h₀)=262144*((971-h₀)*Z₁) by ring] at hh
     omega
   have base {A m : ℕ} (hm : A ≤ (∑ i,(m-μ i)) + L)
       (ha : 262144*C ≤ B*(A-J)) :
       262144*C ≤ B*(∑ i,(m-μ i)) + V*(∑ i,(8-μ i)) :=
     ha.trans ((Nat.mul_le_mul_left B (by omega : A-J ≤ ∑ i,(m-μ i))).trans (Nat.le_add_right ..))
   rw [refundTest,decide_eq_true_eq] at ht
-  apply le_trans (b:=262144*C-262144*((972-h₀)*Z₁)) (le_refl _)
+  apply le_trans (b:=262144*C-262144*((971-h₀)*Z₁)) (le_refl _)
   rcases ht with ha | ⟨hm,hn,hb,hz,ha⟩ | ⟨rfl,hb,hs,hxy,ha⟩ | ⟨rfl,hb,hs,hxy,hz,ha⟩ | ⟨rfl,hb,hχ,ha,he⟩
   · exact (Nat.sub_le ..).trans (base (bal.base M) ha)
   · have hh := bal.floor M hm hn hb
     by_cases hM : M=7
     · simp only [hM,ite_true] at hh hz ha ⊢
-      exact rise (A:=1285123) (e:=3) hh hz ha
+      exact rise (A:=1285060) (e:=3) hh hz ha
     simp only [hM,ite_false] at hh hz ha
-    exact rise (A:=1441783) (e:=9) hh hz ha
+    exact rise (A:=1441711) (e:=9) hh hz ha
   · exact (Nat.sub_le ..).trans (base (bal.high hb hs hxy) ha)
-  · exact rise (A:=1620163) (e:=9) (bal.pivot hb hs hxy) hz ha
+  · exact rise (A:=1620154) (e:=9) (bal.pivot hb hs hxy) hz ha
   apply le_trans (Nat.sub_le ..)
   rcases bal.flat hb hχ with h₁|h₂
   · have hx := bal.base 9
     exact ha.trans (Nat.add_le_add
-      (Nat.mul_le_mul_left B (by omega : 9*178382-J ≤ ∑ i,(9-μ i)))
+      (Nat.mul_le_mul_left B (by omega : 9*178373-J ≤ ∑ i,(9-μ i)))
       (Nat.mul_le_mul_left V (by omega : 1572854-J ≤ ∑ i,(8-μ i))))
   exact base h₂ he
 
@@ -142,11 +143,11 @@ def slideTest (b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁ : ℕ
        rebateTest b u a w z p t₀ r₀ y v (payAt m e ξ j) j (δ+C-(B*(M-j)+V*(8-j)))) (b+u+1))
 
 theorem slide_sound {L : ℕ} (h : slideTest b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁=true)
-    (hl : L ≤ J) : Sliding χ ξ b u a w z p L₀ t₀ r₀ L₁ m e (δ+(972-h₀)*Z₁) L h₀ := by
+    (hl : L ≤ J) : Sliding χ ξ b u a w z p L₀ t₀ r₀ L₁ m e (δ+(971-h₀)*Z₁) L h₀ := by
   unfold slideTest at h
   rw [Bool.and_eq_true,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨he,hξ,ha,hw,hz,hp,hL⟩,ht⟩,h⟩ := h
-  refine ⟨hξ,ha,hw,hz,hp,hL,hotTest_sound ht,M,B,V,C-(972-h₀)*Z₁,refund_sound he hl,fun j hj => ?_⟩
+  refine ⟨hξ,ha,hw,hz,hp,hL,hotTest_sound ht,M,B,V,C-(971-h₀)*Z₁,refund_sound he hl,fun j hj => ?_⟩
   split at h
   next h₀ =>
     rw [Bool.and_eq_true,decide_eq_true_eq] at h

@@ -1,5 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky070
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -112,7 +113,7 @@ theorem price_or_frequent (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irredu
     hm hl hb ha (D := Γ.card-Δ.card) (by omega)
   omega
 theorem flow_limit {a b k x : ℕ} (hk : k ≤ b) (hb : b ≤ x)
-    (ht : 205545*1476+2052*min x 271550 < a*1476+b*1452+k*1428)
+    (ht : 205461*1476+2052*min x 270875 < a*1476+b*1452+k*1428)
     (hf : 3*a+b+4*k ≤ 4*d₀+5*x) :
     32000 < x := by
   unfold d₀ at *
@@ -1088,7 +1089,7 @@ theorem active (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 205545*1476+2052*min (Pressure.ht P-4*d₀) 271550 <
+    (hc : 205461*1476+2052*min (Pressure.ht P-4*d₀) 270875 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hx : cnt q 4 ≤ Pressure.ht P-4*d₀) (hm : Frequent A f Γ q E) :
     ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)),
@@ -1122,7 +1123,7 @@ theorem pressure (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (hq : ∀ i, q i ≤ 5)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 205545*1476+2052*min (Pressure.ht P-4*d₀) 271550 <
+    (hc : 205461*1476+2052*min (Pressure.ht P-4*d₀) 270875 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hl : 5902 ≤ cnt q 4) (hx : cnt q 4 ≤ Pressure.ht P-4*d₀)
     (hz : ∃ (z : L) (W : Root P z), W.I₀ ≠ 0) :

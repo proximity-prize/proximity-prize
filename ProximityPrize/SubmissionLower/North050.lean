@@ -1,5 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.North046
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -100,7 +101,7 @@ theorem pack_scalar (hv : degreeOf 1 H = 0) (g : Decoders) (z : K) :
   rfl
 theorem Input.value_small (h : Input r g t B V F a w) (hΓ : Γ ⊆ t) (hn : H ≠ 0)
     {D E : ℕ} (hd : degreeOf 0 H ≤ D) (hv : degreeOf 1 H = 0)
-    (hm : degreeOf 2 H < p) (he : seedDegree H ≤ E) (hlo : 2 ≤ D) (hhi : D ≤ 449)
+    (hm : degreeOf 2 H < p) (he : seedDegree H ≤ E) (hlo : 2 ≤ D) (hhi : D ≤ 448)
     (hh : Counts g Γ H) :
     10000 * Γ.card ≤ 10000 * D + 10000 * E + 89000 * (D-1) * E := by
   refine h.scalar_small hΓ (pack_ne hm hn)

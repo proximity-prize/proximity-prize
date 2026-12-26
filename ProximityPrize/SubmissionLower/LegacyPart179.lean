@@ -7,6 +7,7 @@ import Mathlib.Algebra.MvPolynomial.Degrees
 import Mathlib.Algebra.MvPolynomial.Polynomial
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.Data.Nat.Choose.Sum
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

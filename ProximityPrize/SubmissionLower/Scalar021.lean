@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionLower.Slateord7_22
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
 import ProximityPrize.SubmissionLower.Scalar020
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true

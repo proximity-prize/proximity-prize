@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.Slateord6_19
 import ProximityPrize.SubmissionLower.BevelShadow
 import ProximityPrize.SubmissionLower.Arc024
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2100000
@@ -29,11 +30,11 @@ variable {ι : Type} {pin msg : ι → k}
 variable {μ : ι → ℕ}
 
 def Balance [Fintype ι] (L : ℕ) (μ : ι → ℕ) :=
-  ∀ M, M*178382 ≤ (∑ i, (M-μ i)) + L
+  ∀ M, M*178373 ≤ (∑ i, (M-μ i)) + L
 
 theorem unmarked [CharP k 2130706433] [Fintype ι] (hi : Function.Injective pin)
     {P : Polynomial k} (hp : P.natDegree ≤ d) {J : Finset ι}
-    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178382)
+    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178373)
     (hμ : ∀ i, Precision (pin i) (msg i) H (μ i))
     (hn : eval (state P) H ≠ 0) : Balance (altitude d H) μ := by
   have hr := (roots_bound (J:=J) (μ:=μ) hi hn
@@ -55,11 +56,11 @@ theorem payAt_le (ht : 5*ξ≤e) (m j : ℕ) : payAt m e ξ j ≤ m := by
 structure Savings [Fintype ι] (χ b u L h L₁ x y : ℕ) (μ : ι → ℕ) : Prop where
   base : Balance L μ
   floor : ∀ M,7≤M → M≤8 → b≤M+2 →
-    (if M=7 then 1285123+3*h else 1441783+9*h) ≤ (∑ i,(M-μ i)) + L
+    (if M=7 then 1285060+3*h else 1441711+9*h) ≤ (∑ i,(M-μ i)) + L
   high : b=12 → 16≤L₁ → x<y → 262144+11*131071 ≤ (∑ i,(9-μ i)) + L
-  pivot : b=12 → 15≤L₁ → x<y → 1620163+9*h ≤ (∑ i,(9-μ i)) + L
+  pivot : b=12 → 15≤L₁ → x<y → 1620154+9*h ≤ (∑ i,(9-μ i)) + L
   flat : b=11 → χ=1 → 1572854 ≤ (∑ i,(8-μ i)) + L ∨
-    1678340 ≤ (∑ i,(9-μ i)) + L
+    1678295 ≤ (∑ i,(9-μ i)) + L
 
 def Pays (χ b u L h L₁ x y M v V r : ℕ) :=
   ∀ {ι : Type} [Fintype ι] {μ : ι → ℕ}, Savings χ b u L h L₁ x y μ →

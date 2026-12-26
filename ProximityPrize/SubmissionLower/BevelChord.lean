@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.Arc119
+set_option linter.all false
 
 section BevelChordProof
 /-! Pass a chord to a split divisor of degree exactly equal to the gap. -/
@@ -26,7 +27,7 @@ variable {B V : Polynomial K} {F : Decoders} {w₀ : K}
 
 theorem exact_trace [IsAlgClosed k] (ρ : K →+* k)
     (h : Chord fam.r fam.g fam.labels B V F a w₀)
-    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+983) :
+    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+963) :
     ∃ D : Polynomial k,D.natDegree=B.natDegree-a ∧ Trace ρ fam D (axis ρ F V w₀) := by
   have ht : B.natDegree-a ≤ (B.map ρ).natDegree := by
     rw [Polynomial.natDegree_map]

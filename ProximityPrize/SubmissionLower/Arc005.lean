@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.Arc004
 import Mathlib.RingTheory.UniqueFactorizationDomain.Ideal
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+set_option linter.all false
 
 set_option Elab.async true
 section

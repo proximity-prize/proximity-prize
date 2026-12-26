@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionLower.LegacyPart154
 import ProximityPrize.SubmissionLower.LegacyPart156
 import ProximityPrize.SubmissionLower.LegacyPart157
 import ProximityPrize.SubmissionLower.LegacyPart158
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

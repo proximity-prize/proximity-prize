@@ -1,6 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky020
 import ProximityPrize.SubmissionLower.Sky022
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -1120,7 +1121,7 @@ structure Reading (C : Ideal R) (D : ℚ) : Prop where
 theorem Reading.payment_at (q : Reading C D) {δ : ℚ} (hδ : δ = 101/100 ∨ (δ = 1 ∧ D ≤ 600)) (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥)
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72904) (hu : δ*D ≤ 3252) :
+    (hL : P.L ≤ 72936) (hu : δ*D ≤ 3252) :
     (surfaceSheet C hd.le Γ.card).Span P (δ*D) := by
   apply via_surface hp hd hi
   intro E _ _ _ _ _ f hf
@@ -1132,7 +1133,7 @@ theorem Reading.payment_at (q : Reading C D) {δ : ℚ} (hδ : δ = 101/100 ∨ 
 theorem Reading.payment (q : Reading C D) (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥)
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72904) (hu : 101/100*D ≤ 3252) :
+    (hL : P.L ≤ 72936) (hu : 101/100*D ≤ 3252) :
     (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
   rw [show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]]
   exact q.payment_at (Or.inl rfl) hp hd hi hH hn hg pk ht hΓ hL hu
@@ -1149,7 +1150,7 @@ theorem cartesian_size (hη : η ≤ E₁) (hτ : val 900000 < τ) :
 theorem Surface.cartesian (s : Surface C) (q : Reading C (cartDegree η τ))
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72904) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
+    (hL : P.L ≤ 72936) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
     (surfaceSheet C s.size.le Γ.card).Cartesian P η τ :=
   by
     refine ⟨q.payment s.prime s.size s.seeds hH hn hg pk ht hΓ hL (cartesian_size hη hτ),?_⟩

@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart060
 import ProximityPrize.SubmissionLower.LegacyPart061
 import Mathlib.RingTheory.Polynomial.Basic
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

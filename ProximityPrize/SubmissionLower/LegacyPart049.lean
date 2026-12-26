@@ -98,6 +98,7 @@ import Mathlib.Algebra.Module.Submodule.Range
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.Noetherian.Defs
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

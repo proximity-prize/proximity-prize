@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.DoubleShadow
 import ProximityPrize.SubmissionLower.CroppedPole
+set_option linter.all false
 
 set_option autoImplicit false
 

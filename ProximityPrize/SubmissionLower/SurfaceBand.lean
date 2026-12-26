@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.SurfacePrices
 import ProximityPrize.SubmissionLower.SurfaceGuard
 import ProximityPrize.SubmissionLower.SurfaceCap
+set_option linter.all false
 
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000

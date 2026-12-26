@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.Sky009
 import ProximityPrize.SubmissionLower.LegacyPart156
 import ProximityPrize.SubmissionLower.LegacyPart170
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true

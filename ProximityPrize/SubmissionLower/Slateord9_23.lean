@@ -1,5 +1,6 @@
 -- TriplePeak
 import ProximityPrize.SubmissionLower.Slateord9_24
+set_option linter.all false
 
 set_option autoImplicit false
 

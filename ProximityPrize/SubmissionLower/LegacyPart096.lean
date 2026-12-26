@@ -17,6 +17,7 @@ import Mathlib.RingTheory.Spectrum.Maximal.Localization
 import Mathlib.RingTheory.LocalRing.ResidueField.Instances
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.Algebra.Polynomial.Roots
+set_option linter.all false
 
 set_option Elab.async true
 

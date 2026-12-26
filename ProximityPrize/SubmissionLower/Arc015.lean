@@ -6,6 +6,7 @@ import Mathlib.RingTheory.Ideal.Colon
 import Mathlib.RingTheory.Filtration
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+set_option linter.all false
 
 set_option Elab.async true
 section

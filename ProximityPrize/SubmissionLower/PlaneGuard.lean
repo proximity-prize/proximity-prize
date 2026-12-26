@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Arc014
 import ProximityPrize.SubmissionLower.PlaneRank
+set_option linter.all false
 
 set_option linter.unusedSectionVars false
 

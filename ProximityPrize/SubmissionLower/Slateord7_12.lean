@@ -8,6 +8,7 @@ import ProximityPrize.SubmissionLower.Bentdouble6_11_2
 import ProximityPrize.SubmissionLower.Bentdouble6_11_3
 import ProximityPrize.SubmissionLower.Bentdouble6_12_2
 import ProximityPrize.SubmissionLower.Bentdouble6_12_3
+set_option linter.all false
 set_option autoImplicit false
 section
 set_option linter.unusedSectionVars false
@@ -57,8 +58,8 @@ theorem paired_spot (hl : 6≤b) (hr : b≤14) :
   · exact ⟨Bevel.Spot.plan_double6_14_2,fun _ => Bevel.Spot.plan_double6_14_3⟩
 
 theorem Trace.spot (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hsz : D.natDegree≤975)
-    (hhi : 245690000000000000 < (hits fam jets H).card) : False := by
+    (hh : PrimeCase fam jets R H) (hsz : D.natDegree≤971)
+    (hhi : 250490000000000000 < (hits fam jets H).card) : False := by
   obtain ⟨hi,hl,hr,htop,h6⟩ := τ.only_six g hh
   have hu := (bounds hh.band).2.2.2.1
   obtain ⟨h₂,h₃⟩ := paired_spot hl hr

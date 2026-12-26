@@ -15,6 +15,7 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.Valuation.AlgebraInstances
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 1600000

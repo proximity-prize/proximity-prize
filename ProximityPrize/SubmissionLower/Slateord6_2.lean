@@ -1,5 +1,6 @@
 -- SlopeEuler
 import ProximityPrize.SubmissionLower.Slateord9_16
+set_option linter.all false
 
 set_option autoImplicit false
 

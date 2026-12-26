@@ -1,6 +1,7 @@
 -- CrestScale
 import ProximityPrize.SubmissionLower.BevelSieve
 import ProximityPrize.SubmissionLower.Slateord8_17
+set_option linter.all false
 
 set_option autoImplicit false
 

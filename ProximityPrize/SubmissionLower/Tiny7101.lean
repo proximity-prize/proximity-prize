@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.RingTheory.EuclideanDomain
 import Mathlib.Tactic.Linarith
+set_option linter.all false
 
 /- The order-three pivot is shared by both interpolation problems. -/
 set_option linter.unusedSectionVars false

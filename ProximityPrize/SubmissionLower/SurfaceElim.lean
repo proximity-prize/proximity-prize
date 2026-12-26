@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.SurfaceTrace
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
+set_option linter.all false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 -- Last-coordinate chart and elimination identity adapted from Atlas71.Last.

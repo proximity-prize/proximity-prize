@@ -1,5 +1,6 @@
 -- SkyFourArms
 import ProximityPrize.SubmissionLower.Slateord6_18
+set_option linter.all false
 
 set_option autoImplicit false
 set_option maxHeartbeats 2300000
@@ -54,7 +55,7 @@ def QuadArm (r : Ticket) (z : Quartet) (A B lo hi h : ℕ) (F : R) (Γ : Finset 
     tray F A B = u.box r (planeA F) (planeB F) ∧ u.B = B ∧
     linked (u.beam r lo hi) B z.front a
 
-theorem exclude_four (tp : TrimPrice) (pk : Packet g s t h) (hl : 972 ≤ h) (hh : h ≤ 5391)
+theorem exclude_four (tp : TrimPrice) (pk : Packet g s t h) (hl : 964 ≤ h) (hh : h ≤ 5411)
     (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
     (p : Law F (jetH H) (topH H) (botH H) G)
     (hs : ∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z))

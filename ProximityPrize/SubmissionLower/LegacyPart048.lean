@@ -23,6 +23,7 @@ import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.RingTheory.KrullDimension.Polynomial
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.Ideal.GoingUp
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

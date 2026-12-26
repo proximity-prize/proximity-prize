@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.JointToll
-import ProximityPrize.SubmissionLower.Facet
+import ProximityPrize.SubmissionLower.DiscreteLoss
 import ProximityPrize.SubmissionLower.JointDeck
+set_option linter.all false
 
 set_option autoImplicit false
 
@@ -28,6 +29,28 @@ variable {φ : MvPolynomial Coord E →ₐ[E] Φ} {u : Coord → E}
   {P Q H : MvPolynomial Coord E}
   {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
 
+def shiftWidth (μ τ k : ℚ) :=
+  if μ ≤ 1/48 then discreteWidth τ k else 2*k
+
+theorem shiftWidth_pos (μ : ℚ) (ht : 0 < τ) (ha : 0 < α) :
+    0 < shiftWidth μ τ α := by
+  unfold shiftWidth discreteWidth
+  split <;> positivity
+
+theorem shiftWidth_mono (μ τ : ℚ) (ha : α ≤ β) :
+    shiftWidth μ τ α ≤ shiftWidth μ τ β := by
+  unfold shiftWidth discreteWidth
+  split <;> linarith only [ha]
+
+theorem shiftedRetained (ht : free v μ z h a) (hz : Holds v z 0) (hμ : 0<μ)
+    (hh : h≠0) (hl : h.natDegree≤l) (hu : 0≤score v 0 h)
+    (ha : (a:ℚ)≤τ) (hl' : τ≤l) (hs : μ*τ≤score v μ (taylor z h)) :
+    Holds v (collision h l) (μ*shiftWidth μ τ a*(τ-a)) := by
+  unfold shiftWidth
+  split
+  next hc => exact discreteRetained ht hz hμ hc hh hl hu ha hl' hs
+  exact strongRetained ht hz hμ hh hl hu ha hl' hs
+
 theorem Local.facet (hv : Local v φ.toRingHom u) (hd : Steady v δ) (hc : δ z=0)
     (hz : Holds v z 0) (hz' : IsAlgebraic E z) (hμ : 0<μ) (hh : h≠0)
     (hu : 0≤score v 0 h) (hl : h.natDegree≤l) (he : h.eval z≠0)
@@ -35,14 +58,14 @@ theorem Local.facet (hv : Local v φ.toRingHom u) (hd : Steady v δ) (hc : δ z=
     ∀ (x y : ℚ), 0 ≤ x → 0 ≤ y →
       v.val (collision h l) ≤ x → v.val (moving δ h l (a+1)) ≤ y →
       collision h l ≠ 0 → moving δ h l (a+1) ≠ 0 →
-      0<a → (a:ℚ) < τ → 1 ≤ x/(μ*(2*a)*(τ-a)) + y/((a+1:ℚ)*τ) := by
+      0<a → (a:ℚ) < τ → 1 ≤ x/(μ*shiftWidth μ τ a*(τ-a)) + y/((a+1:ℚ)*τ) := by
   intro x y hx hy hxy hyx hn₁ hn₂ ha₀ hlt
   have ht := lt_of_le_of_lt (Nat.cast_nonneg _) hlt
-  have h₁ := mul_pos (mul_pos hμ (show (0:ℚ)<2*a by positivity)) (sub_pos.mpr hlt)
+  have h₁ := mul_pos (mul_pos hμ (shiftWidth_pos μ ht (by exact_mod_cast ha₀ : (0:ℚ)<a))) (sub_pos.mpr hlt)
   have h₂ : 0 < (a+1:ℚ)*τ := by positivity
   have h₃ := hv.sloped hz hh hu hs
   by_cases ht' : free v μ z h a
-  · have hr := (strongRetained ht' hz hμ hh hl hu ha hl' h₃ hn₁).trans hxy
+  · have hr := (shiftedRetained ht' hz hμ hh hl hu ha hl' h₃ hn₁).trans hxy
     exact le_add_of_le_of_nonneg ((one_le_div h₁).mpr hr) (div_nonneg hy h₂.le)
   let F := (parts h).filter (fun f => 0 < lift v μ z f)
   have ha' : ∃ f ∈ F, a < copies h f := by
@@ -71,17 +94,19 @@ theorem Local.facet (hv : Local v φ.toRingHom u) (hd : Steady v δ) (hc : δ z=
     field_simp
     linarith only [hm']
   by_cases ht'' : (copies h f:ℚ)≤τ
-  · have hc' := (retained hfree hz hμ hh hl hu ht'' hl' h₃ hn₁).trans hxy
-    have hz₂ : (τ-copies h f)/τ ≤ x/(μ*(2*a)*(τ-a)) := by
+  · have hc' := (shiftedRetained hfree hz hμ hh hl hu ht'' hl' h₃ hn₁).trans hxy
+    have hz₂ : (τ-copies h f)/τ ≤ x/(μ*shiftWidth μ τ a*(τ-a)) := by
       rw [le_div_iff₀ h₁]
-      have hq : (2:ℚ)*a*(τ-a)≤τ*τ := by
-        nlinarith only [sq_nonneg (τ-a),sq_nonneg (a:ℚ)]
+      have hq : shiftWidth μ τ a*(τ-a) ≤ shiftWidth μ τ (copies h f)*τ :=
+        mul_le_mul (shiftWidth_mono _ _ (by exact_mod_cast hb'.le : (a:ℚ) ≤ copies h f))
+          (by linarith only [Nat.cast_nonneg (α:=ℚ) a]) (sub_nonneg.mpr ha)
+          ((shiftWidth_pos μ ht (by exact_mod_cast (lt_trans ha₀ hb') : (0:ℚ)<copies h f)).le)
       calc
-        _ = μ*(τ-copies h f)*(2*a*(τ-a))/τ := by field_simp
-        _ ≤ μ*(τ-copies h f)*(τ*τ)/τ :=
+        _ = μ*(τ-copies h f)*(shiftWidth μ τ a*(τ-a))/τ := by field_simp
+        _ ≤ μ*(τ-copies h f)*(shiftWidth μ τ (copies h f)*τ)/τ :=
           div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hq
             (mul_nonneg hμ.le (sub_nonneg.mpr ht''))) ht.le
-        _ = μ*τ*(τ-copies h f) := by field_simp
+        _ = μ*shiftWidth μ τ (copies h f)*(τ-copies h f) := by field_simp
         _ ≤ x := hc'
     refine le_trans ?_ (add_le_add hz₂ hz₁)
     rw [← add_div,sub_add_cancel,div_self ht.ne']
@@ -125,7 +150,7 @@ variable {J : Type} {I₀ I₁ I₂ I₃ : Finset J}
 open Layers
 
 def sharpened (l k : ℕ) (μ τ M N : ℚ) :=
-  (l:ℚ)+2*l*M/(μ*(2*k)*(τ-k))+(2*l*M+(k+1:ℚ)*l*N)/((k+1:ℚ)*τ)
+  (l:ℚ)+2*l*M/(μ*shiftWidth μ τ k*(τ-k))+(2*l*M+(k+1:ℚ)*l*N)/((k+1:ℚ)*τ)
 
 variable {d₀ : Derivation ℤ E E}
 
@@ -171,7 +196,7 @@ theorem Setting.facet [CharP Φ 2130706433]
       (k+1:ℚ)*l*ticket B₀ l₀ b₀ u₀ A₀ s t := by
     unfold ticket y R
     linarith only [hy]
-  have h₃ : ∀ z ∈ I, 1 ≤ x z/(μ*(2*k)*(τ-k)) + y z/((k+1:ℚ)*τ) := by
+  have h₃ : ∀ z ∈ I, 1 ≤ x z/(μ*shiftWidth μ τ k*(τ-k)) + y z/((k+1:ℚ)*τ) := by
     intro z hI
     obtain ⟨hZ,hne⟩ := mem_filter.mp hI
     have hv := hb.points z hZ
@@ -184,6 +209,7 @@ theorem Setting.facet [CharP Φ 2130706433]
   have h₄ := sum_le_sum h₃
   rw [sum_const,nsmul_eq_mul,mul_one,sum_add_distrib,←sum_div,←sum_div] at h₄
   have hpτ := lt_of_le_of_lt (Nat.cast_nonneg _) hk
+  have hW := shiftWidth_pos μ hpτ (by exact_mod_cast hk₀ : (0:ℚ)<k)
   rw [←hsplit,Nat.cast_add,sharpened,add_assoc]
   refine add_le_add (Nat.cast_le.mpr ht₀) (h₄.trans (add_le_add ?_ ?_))
   · exact div_le_div_of_nonneg_right h₁ (mul_nonneg (by positivity) (sub_nonneg.mpr hk.le))

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.BendGuard
 import ProximityPrize.SubmissionLower.CroppedPages
+set_option linter.all false
 
 set_option autoImplicit false
 

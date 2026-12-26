@@ -1,5 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky059
+import ProximityPrize.SubmissionLower.Sky058
+import ProximityPrize.SubmissionLower.JointSources
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -15,11 +17,11 @@ def a1080c : ℕ → ℕ := entry 3 0x112491249249240000000000000000000000000000
 def a1080G : ℕ → ℕ := entry 34 0xb104ceaf2c4133abcb104ceaf2c4133abcb104ceaf2c4133abcce4bda723392f69c8ce4bda723392f69c8ce4bda723392f69c8ce4bda723392f69c8ce4bda723392f69c8ce4bda728b6819e46171e04718570df1461468f430851a3d0c1f87c708e7e1f1c239f721e86e7dc87a1b9f721e86e7d1b360b1f46cd82c76cd59331db3564cc7676b72add880548a75c9731a9bdee59096f7b96425bc93d0e86ece52321b9dec0a767d3314999df23d0560816e58d80ab3143602acc50d7f50a9225fd42a4897f50a922592fab6856364258058d9096016364258058826757d62099d5f58826757d461d19be5187466f944c2919d5130a467544c2919d4a35837ed28d60dfb4a35837ed277b85da49dee1769277b85da49dee1769277b85da49dee17692620fdba49883f6e90b8f023842e3c08e10b8f023842e3c08e10b8f023842e3c08e10a347a18428d1e8610a347a18428d1e8610a347a18428d1e8610a347a18428d1e8610a347a18428d1e86108d9f1f742367c7dd08d9f1f742367c7dd08d9f1f73b3b5b954eced6e553b3b5b954eced6e553b3b5b954eced6e553b3b5b954eced6e553b3b5b954eced6e553b3b5b954eced6e553b3b5b954eced6e553b3b5b954eced6e553b3b5b954eced6e553b3b5b954eced6e553b3b5b954eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e6353ae4b98d4eb92e635
 def a1080H : ℕ → ℕ := entry 34 0x5c6687aaafd3969ed1b10b78646c42de18aa390e231bf6ca526cdf1e05c9f0ece6423630f3bd7dfbbba3dc1752a0764b0e98956bda62e852354fff929b43d68439dd6c906b0a0d8c46ad1506d0f73228b4e64d0829503ebfeb521d9fd1559a1400b537d37c4d68847d46563cfefed4d479b0258d17534d15734e5a52bf6e8a933a4f8395a5c5e2c568c434a0523d7b7e54beab59449405c9616e42946e613b849398c090ee4648d2cb05b0a8714866ba7bb45c50a0e50310e6e3d0cb54b58931dc254d8c38c74e45e3471d49dd4fcbac2e5e94d98b97a536682d502df92d88d90b2e3343d5614b68b9e567c1f056b77695252a8a625d0aa298974a19ecc1add76181da4eef1d3a123b66ee748ed9bb9ca34e443826e180e4c9b86039326e180e4cae4d612125bd27cbe9ec0edc68b7a5118ddc329d9761a5f59e11d886dbb226ae85be9a2f89638578cf98a15e33e626273acaed66c98fd14544ba415019e476735b438f60d6d0e3d82b00e01223072dc958c1cb72559c9610496725841253386a78ca2e300e0a073fb88174317cfe5a21470165609827c139050759477209454f2fac1863cbeb0618e36a403a320b577d8c82d5df62f203f3f89d5ffa672757fe99c9597b9c1246ce65b889eb58c91f8fbdf407a5ad77d1e96b5df6dc95663da2b7afdc60692747074062bfa1a1672c065e9f7a3255778c5e04e15f0d251d1ae105417087c50f24d7d7538af3f0a8d32c7adf31e006798a47af6fc272cad95c98ce9604224f852e08559f465205d7504c7d91b3c01e6b64db479ad936d
 def a1080J : ℕ → ℕ := entry 33 0x1636b1ca0b1b58e507478b8632c6d63941636b1ca0b1b58e50677e4d0a418e1f2299df9342906387c8a677e4d0a418e1f2299df9342906387c8a677e4d0a418e1f2299df9342a2e5127330be76209936c079a42a3367a64c559648fc9698188c1a44a9befa5501e05a1a0ad178745428b165e913ea3b2f9de9b51d0b0991037176a2e713420d9ed460f126e80faed7d907d76bec837a892115c9b90106dd47c02467ff6131b3d45f94d82b67904c0adf8726056fc3936e7a9675800168c4db9ea59d595bdb50ac829ca4571e3ddbeb20a729158ae97402c574ba0162ba5d00a366ecaf51b37657a8ae6a27d534249dca2b9a89f4a61b3672530d9b392986cd9cafb413f94a0b115f250588af95f6827f29afd9f0c4a0b115f24da37ab526d1bd5a861fe0ed430ff076a187f83b50c3fc1da861fe0ed430ff076a316864ad42211c2e85729cdc462d0c95a15ca737118b4325685729cdc462d0c95a15ca73710ae539b8a0634a074262ac662818d281d098ab19884c558cc4936841b1f6da4d28ed9e2df6926d08363edb49a51db3c5bed24da106c7db6934a3b678b7da49b420d8fb6d269476cf16fb4936841b1f6da4d28ed9e2df6926d08363b678b7d9f6da4d28ed9e2df6926d08363b678b7d9d8874bacec43a5d691bfc4263b10e975a46ff1098ec43a5d691bfc4263b10e975a46ff1098ec43a5d691bfc4263b10e975a46ff1098ec43a5d67621d2eb48dfe2131d8874bacec43a5d691bfc4263b10e975a46ff1099237f884c7621d2eb
-def a1080g : ℕ → ℕ := entry 30 0x30ded02c02d22e207f7670020043fac824e7f130ded6f80d267e11cc5d8c48094845239c69449f05b092bcf3cd8c19fd3f349343bce59f9933c3919d8fcfa9f708e2f04c221c6e61ccebf0c6646d231a1c9a78202891e17570bd820127ae18441c306058ede159e70007bee53f198ef8286c0a4d7078d2d5455ed233191dbb245ca270c1ba9ce4c1c56efb071036301c2ac1d069e4a881a6313309dd5d4818854d91ef9285c7df14d2208a4ae880803d00a91c6cc16a78801f8ce5cc822464e05a45c405d79bc92089097c14c9c26103d632c14b3ab7205a5740821e36907aaf1182bcc13210f8ed6850f5d5814424dd87d2ee8f2083b79c820ede82085c5d48199b942099f61c1cc1be1091adee02e369070e4f19c04c3e0032084bab83e784ee13b388dc4fc31231bde3ef47b3832029e7bb9cb21446f349b829cd3b3cc23ab8d5745560ab91598532c78922341e8af28ca4882b3102baf885345b6117004794688b12a209a852c900df9325edddb8af344a32d6c4ca0bddb9c83433fff4d20934c35c29604e4c1b0939363974fe441fa3fc19d6d0484926414009610d649c1458229a40f0443b1d2d26348b8840d2706a2b8b2353e43128424cd6330083a605e10f39362543893df121819e04cf463ed38b925e4fa9f18d4a0438651bc866d6a2f7355cad91bd79cdae35f4b1ed98d7cb85636c7d619aa5569
-def a1080h : ℕ → ℕ := entry 29 0x6609a57c59aa1decbd25506664bd69f537564f70ba0c2dc3f1bb17982ad83948e2b7e9fb15a762f7ab1051ed56031329e6ed254b5e00e9de966620d0b670240ac04114db6b21d90699025f5b480dfc7a16083d31ee6a5a85becbf08518b863fd24871eb241f912d80848e6a58645f1a880b852581066d6f88c4a7e044f3357245a69985d639703195aea193ecae0cd1be486e51b4c5401a2e1ce10601f9992910b3a11487722c6418e0e6165411e879b479483ba83043ebbf810ae06793e7409487dcd1821f532b22744320b1544a8879d1fa442d520216634811633ddc906c9a84fed67e2800453914be13088e8ab24474559223c54b9333526885db228481773e25f8a08948ff998a71c5ca515d32e2176dcfa7154db93c1886a9ff77ce5273efa2984b4c15cede1eac55c8054e76732ab56b612f8e212b4aaa175b64d732ef4d6e17ca3078bf0adb258f02542d9ff1b968f6d7ab879d9c5eb7729af9472896e004b4b3adfe05d2aa9aad8f0e1d60d8af2b174f78558b88d25fca4d93003fb8a08a40f4e6a5ea25e9b50916257fa8b1eed747caa378bacb52284e4e87332783699c4761cef092fe77d70d5384ea0b9acce6bc9b284b25857c8529c69469422fc8c615436a1bb8250e66bd896cbcfdababbd0edaff1df2d5dd05d68bcd0eb4f7fab19ad5466d41b16d
-def a1080j : ℕ → ℕ := entry 29 0x621f37c40b53fcc53dd9362024376905a1354c43e8ac0698e132492a2b902055c4b50f0664fc6f7b37af8c61848b7050b4f9ca73322a94c8c7bf9fba6bc423970581113d951fd36cd8ccd18c8736b0441019eb119ed6790403b7e463dc81235873f31808ee60f834330695a65c3c609e4078ffe68c0315a47063b6634203ce1f21eff038c46801d2d7340e1b03106a11b9834dcaec27878640c4848f1f0763a920a26448265302499fd7d0a9703602d659888359a4e41328f205a72d50bb50ce482651e80a6a83510463068297ddf887306c4413283b07af81e857cc4e8440c22230243fd144e6c20faf394c9aac67c44384ce20993a0903cf35082b63580e6a5ea0920e2a05caa2f4396236426382ed209a360083beaa05f5c52627fc03c1d62d060f71403cb0c0154594541c37790549a880b78eb7f4a633b3e4c15a6bc81240f4647a7d520527afc013fcd120b0bc8505c45c10409c1d122994a4120f2e08bb872145cf68662d8e2f59d55802cdd9744a6952f2642731b29e582cece5839e49d243b93ff12d6228ebb8505c2da8a67d81a45b604201e1f100750c28e56540dd2723ea91b9071ccc53490884865043a8c2aaa5acca3d0eefa78b31df4f4d2e20eb05ecd553f96dbaa57dea06523edead67e63973cc6b2e9bf0c75f929e43d7b2c59ec1b438cdecb87
-def a1080Z : ℕ → ℕ := entry 28 0xa45419d025f16f1ac99201aea0d51b6294129150c202c37f6182ffcb1b05b141def929216b7ee24d3eb528b11c42c325393041e2832a026e352a6dd0000000072b324183777f157e8c315f34f706c2256139ed4f06bd80f14661db143f8cb122c70e1a0b906157c3f716b4a210659189120ee3d151d0e41377cbd174136605f4b0205f00bb05eb674059047b058ba34084ae8c05273ad1a0986a1a77ca41b5abbe1b016e408e291e04c2d261a85b8a1b59baf04be2df13a50ae1b59adb045e6a00da6d830459c591b326c91b586e606721e0093450a0e447f41103b6e1107c9a1a4eefe1b5534e1b5534e1b56ef31b3c9661b67e7d060b22607a769309b64bc0c075471005e0b1b560eb0d20ec3108fc5510c33ed176d4ba19e5498233a1b1256cc5f2c394202c7db7f315d1fa11f15e912274d61956c9919ace122293eb80d97f6c11801a41355e4915f87e21b686021e463a21fe273924d2196262f27427e678d2be23e52c241112d314f130133fb3018205356fad2359884936c006436d9feb389d8353a6e6480327e7d1886d3b1d52ec120ce79e2573b382952c422d040d93112c17333086d38c5f053cd79f340b0d5841b8b4e42f7dbe455b18244b5e264c1dccb4de88a24f66100501b63453890f853943fc564d014
-def a1080R : ℕ → ℕ := entry 36 0xd09586ded1a9e1d90b57c4eeb7557f89f43f58b74e0e76bfbae36d1cb761d275383d8adf5824819c05ca37c20761b866a98666ccac036b7c8157b6fdbe1a2074b2c82cf776b7e8a07a4380ad30000000002e016303253906c2144ed887f294fa84a1c92caffd1e34b69ad9052ca0d6c3d4cdbe56fe4c94d5e8a48a48dc895693f129c4ed46a72e50fb58aac2b53e4674486ab99bd4e2947f8c4b20436e051ee30eac29fc34eae29ec0a28329dbd8e882898b40d62887f5f45316d980012716b9b955690a558d57423759158aaf27e6581dbefef3322da7652596ccca657588acbe58a95d98c2584aa31f4b7554b4558a948b73240653ed73f261889023f3604c0586b5487a58a7517ad2ba7d3d2434084e82840878a5b34656dcb0a465f18bce57009af5858a23c46058a23c46058a4f583b587b6367758bfb15972a4a05c892f83c3a52356cd9c0c3b58bf6ad444d8728258a393a263df34954c456ac24b145d3fd9ae5239b84c85655f2d63643ec8382673999d706fe4571037037bcad975fa843a14830c33b1489a8300c556d7a87f55fa3eb656358a7fbc3f044f6d547508a51f4ae041a434fb17532b58c06ebef5d2548a425f8475d2e666a57b85683b8c4016a789e02f6f79f32a16fca7883871113cf5a747c6ed1074821f4727a8fe8f347abce05c37c0017d4b7c1c526197e02a753c7feedee3b1eab131cb541554c9d5bb6d9dfe60d8cb8da6742d79fa6c49e5e6970da99d1575a4da264780ecd0067e2dcb213826fbbe1b8652ad6d08757a51828890512828ade62d878a4001bc5912b36a7892c965046941de27dc94be799ab97bcf010797c6986d29a1a9d74e
+def a1080g : ℕ → ℕ := entry 30 0x2597b3d3022b85f0620c56218a0ce84643c61b2597b90c0a1d9c01622093462e865c1b649fbc7a5325521b31b1c94f1192287147c8b0a22712e534ef4c29966f06d5f3e81a3d4131628e1b84eaca1a141600a818bcbef11f4307c18abc0f12aa8bd44a1d05c10a142745f54de113a90da8531b9e005cf0f2c4218dff1351f2684741e0915478afc15ccb86056eee9815aabc705174d04144c3620796968412dcb1d17d35a1c60e10041907ead862d8cc708215dd8116d2d81844ff88641bfed04570be047e77d51906f3980ffda930c7dfd840fecab418e3080864173da05e5f48821b0ac40d0e40743e46f300f9576f4604b7811902dc00640b701190470c863b15361913f864161ee0f0700fa34238c6f10b01c5083aa5d8c1903a350300dc680f27a4583d5afa4156fe1a85ec8c40203c1a2888fbe7c28779f88a2d91322d2bb7e041acd2b109c8ebc5cbf2ec177e93307e902130c705fa0400e3d411b17220506afaa191466706ecfabf1d2d20b486c5c2e22f0d878920b64b2827fff4a190ed8295a9ac8aff77422c025394c396dd4310b16a0c865fa732314248cf39b323577d1400b8d20616717fd86b551e21e051ab4891543925d032fca4c4c542ce7aad0bb5dae133f36ab8deb27983b322578f08e6be3d47a61cfddbdc93edfc9dd169aa77474a7019229e373494d7a3131c26664c7ad6993be1a50
+def a1080h : ℕ → ℕ := entry 29 0x4e7d92fc44f90349cc92db4ec3a561818d074be08f1c233443c8884daac3dd4bc217518610a824be839666641ac749a03b7b56fee5d947978762193e162c1bb98020d4f78d1a096788c6bf81463224ac10f2a5317c51cf046b61cc6661c8e3117e8f179cd048d36b1a06d8ce1835cd95408dc9300c9de0706bea8843509da51bf6c76047d674026245ee136b60f09dc6af854dc638409ecc01636f0e184ebf80cd8f20c683070e326d462112cfa105d9e848655464c343f30d0cd4a280f4f6cc0688279c1a1f1341a80d128886839468517ac3471a1819b114b0d6008306f1876c3d7b8af1ec52188d4e0fac695083a34a841d1a55cb00ec5045066f755837748081d3567c8fd13624808bf863e9675e19bde509e106328f3268ee7b0d24f3f6cdfb1fefed810c683788490c13414f8a720da5298e98105c8af9687464d91d241eccad24cc2d292f4a884469f542318928d15aa2fa8de793c48dbe1fa499932d198a1288a3712247aaa9e230b94b10f6b9a688815be41cdcbb1d387ecce9dbadc7b7e0a93c51d2a1d29edb4d5f575c6b0419137396a088fb0179f0128b4ec45c7876485ad3cb90e99e607e2cf03c7b97713c52b8b0b4d5cdcd5eee50ee8471f3872b5e8f8c59f2b302b13f44253a511e2d2e03294c43e6aa482a2050913e3a8bec0d53c0684ea32887b
+def a1080j : ℕ → ℕ := entry 29 0x4b7a79a808b6c2640830ee18b965b0c940edc96f508405132361c220700c67a46c8b46a263d5df992ad5ce712ae16a0cd9fb38589cbe43ae237f986804201b607a60d22f5e187b40089d8d7fc58c87960c62b4d13f1b2203168d744cd100c292cf58127d0620beed138510a75a2e71b4c05d139d893d731856741622818cc517f2b8902baac601671bb00ad9b39051977b028a9c181e683fe0972ae417de4ca8de06c34644dd6438a25730825650822ebb046509e143226e44045936889016c60644dc8a080329e0c84c2c01feaabc67fddd03226db705e97798438977434581a425083110f9ec950c10a23876fac5e347a13c191367b0c7da778648c2920b16bef07059aa04747d582c2429a1d664b6191429886557964495ab581ec1db8169ac7a8be0f65487f637a44ab6da2aabdca9468a65cb526d6c27c574e10a7a4b0e0a94985e390403f724bb0f60035087f37a046fa94631b32a01a9d4cc8de44ac890408fa47828ec230ae95169089f8aa745c25104ba7331d77597578504b08ca1078e0cb5312facc1a952dc8c95acf68011c62359fb460172b9605a095a842680aa1e1ba0b953408c497b247c65f12a02d095be1cfb11b8d06994889c84643b5e8f725353b78f5d68187f4d2a24dccde622ed76011dffb4cb3ce099498479baf4b0e697a8b2029e6752c
+def a1080Z : ℕ → ℕ := entry 27 0x1f9a04f40e97ef949b0dd29681465443028fcd04a82203a925362245325350b8387219b526838a87da7d34a590ffa9fa51efd04de2b1ea3963e00000000583b082541a4c4222ea487145f0532e1a1e2f6ee14bd3dc7d88190f935881bf599e502394c8437ad917741909c425c379046c81ede18ef9b0723c6c9c1253590248a20848db1e088f33211101d833080e03f6cac280ea7a5170958a855bf14c60600dab5680ea6388a336e61509f24074bf7e3c71fa0a84f40835c5181500af00d62fd4a75daf9508f2709eaa441c5233057cce78d168ca1a335d850f2e20a833bb95067772a0f97453ce1d4a8a6cd84a61a70bc67a61de22404a05b88c534a62a0e3de28654cc65eae58ce4f53240a9ba4fadce4d8c8091cc9d35440951c88e54992fc6ea0dcd5c61bedb204df75889e007d1a992b414e9ca635d8ee476fce110e68862a2a6c85d26da0c436781c52d873abeb287ac524d0e0dce21f45be4586efc93ec75127f6ee291ad3f52747d2a8763a9518c46ab8cdb259e4e9609b5dcc96eeef168e8e33278bb8733c9e4fe4c1922a0a7f4b7f50e9d819ed5d5f9f2ecd3f6638634cca3853d9c1cabb559c3c69b55c4ea344e5df6fa0bd136ec7b3dd3d01082fa025539c2629e8
+def a1080R : ℕ → ℕ := entry 36 0xb88844a43175e4169c4d3cfd9894d6aa3d484e130c2b65f1aff2131936711b3497b59e2d4d91659ca518a18ffb5607b79ee5a307d5555eaa7cf7e6288f01cb66d198bc3693a86dec6bbf54fe6000000000286b3aec24986740c4455c4f9c34613a8a0127424b4c94254dbc3d2734f63a2439b7e021435ccb50e3fe353ca64c2fa7d924558adf26473ee7646260ff9db33fb05272944c1a998c4214177354815412f924e1924b524d358d4224c519ac323a8cd0be239a125b42b6e8042d2255422ec4c2cbeaa14cc98d6fb4e08221ab4d8b6d28c2cef78fa721038fa8f4cdd44c8a4e06bc88220f39c4cb425f23a0a4e06aa1931fa359c3c378475db41f92af1124dcff26404e04eda342659d595f2db98223f38bbfaa8d3ddb423fa3de28540c4c8f9cc3e4e00706844e00706844e02d81e04dde210964e1a74b99252609b2a29bf4efa62ef37a2f2342ac088c3c0f8f5494e019f93f367612c3e3d0b0f4b53d67da33c4857ecb7c4bf8e9ab658431cd8f5ae5998d662906c7d762da3b23967f3c86333f7d330513fda784a64b2ba49eb4ba7efef25777ab2943766af3ea3eb77248841dba027b461bbff344e1b1c07451fcc730b54154cf6c5a2e52efc5bc9b7a325dc4969306232454156279879da639abb64666a17a30566a683b656c03044766c2ad9b796d49316676d6233eae6f111e3af70c55320f1aedac6bd49fbca75750b909e27554214b625aedc59e95f6032146636a5f99f67a7edeec69cb27a786f375884f72fd60e37766f8bc527756fc583786c4f2e77a77c161b79eb3f465800f10a14817ec51b982ad187cf833bb305585e46f19b85ed034bc87fe81b0b
 def catalog1080 : Catalog :=
   ⟨135,fun i =>
     let f := match a1080c i with
@@ -39,25 +41,25 @@ set_option maxHeartbeats 16000000
 set_option maxRecDepth 24000
 namespace Iris71.Dual.Data.Plan1080_0
 open Certificate Certificate.Data
-def atRow : ℕ → ℕ := entry 3 0x49246db6db6db6db6da492492492492249249249249240000000000000000
-def wo : ℕ → ℕ := entry 6 0x2ba21380
-def wm : ℕ → ℕ := entry 5 0x119e6e
-def wl : ℕ → ℕ := entry 23 0x58ba16866654c04244ddde783d090
-def wt : ℕ → ℕ := entry 23 0x5e9ac0b1742f0cccad808491bbbd0
-def wG : ℕ → ℕ := entry 34 0x304e1ca95a0d8e21c98490ca6c49c7f2954e559cc7c
-def wH : ℕ → ℕ := entry 34 0x2b13067048900a9a5534f8079836c4b7e54aa3fdbc8
-def wg : ℕ → ℕ := entry 34 0x38b65f1e5b46145d55a039dc3449c7f2954e559cc7c
-def wh : ℕ → ℕ := entry 34 0x2f35e0d0392c1585393c2205083809d0a5caa3fdbc8
-def wC : ℕ → ℕ := entry 36 0x9127a064270cdfa04f3a0701dc22668f19b81a9e082f3
-def ag : ℕ → ℕ := entry 37 0x9127a06423866fd02785f693d1b217e17654c3a0701dc20d2db7073454c835d6e201159ba20da4aea1785a05832f0168faee7c4cd1e3370197fb80a988b46c08242547e0580120fd340508c88fe4304474daf8c215938b561038c6b0807dd429f803ca06f9a41ce3d12b20d7aca1360601956b6025807211809cf0d65a023b1d0410069f45b9800f74daac6a7820bcc0f21de1400720ceb0a83621eccec19b64e1220c2578ad705a7fe275028c986d6810ddb89a4051c1e06f016f21e11805a8a8ad4012c6adca00330f1bc
-def av : ℕ → ℕ := entry 32 0xb6246428a097a4434a093e24348d196f73414d624dcd41d945d19e5f3ccbe96d3820ed003309184c246070835dd598184c883bdf3f53aebd2e8336092dcc0c042d2d0f592c99acac2c08a6322b717d1d2aca5a862a054909290ae28127ad68132581de312140d49218668be21108ffc50b6715d207f17d7d4e2ebd9b29fccdd428c781d127c1157426c51b4125b5edfb246d358b22a267bf1f98249118e060ec130d1bcb0e0956700a1fe6a807a297fb
-def ay : ℕ → ℕ := entry 52 0x858c2b06371900eda89387a46b00fc2399e7c97007232b9e870c00000000002fb000000000025d00312f0f5ada5002f21331d7ae002f6a70f5a2000347e99b76c800181c951bbbc00000000002850000000000233002c4c454291c0011a8191f5e5001181d86e13600115ec14452700113c93c0fa00011195382b240010f2cbbf6b10010c5f88b1df00108df855fba0010419e77ea5000fcca90353a000ef790cbd05000c2ffa7459f0005043c6af1c00019a5d90e4c00005e47ed95300000eef17d8800448c4997218000a71f75c21f000a47a13cca6000a1fc943fd70009f5cd5ddce0009c42c0273700098141cb12c00091631a579600081f0269b6d000438de31fb60001e1344b9120000abdfa4f5200002e8d2585e00000945d3901
+def atRow : ℕ → ℕ := entry 2 0xfffffeaaaaaaa555555555550000000000000000
+def wl : ℕ → ℕ := entry 23 0x925bf4e687790db4f83d090
+def wt : ℕ → ℕ := entry 23 0xaa0b4124b7e9cd0ef21b69f
+def wG : ℕ → ℕ := entry 34 0x9305fc4edbc7c883d53dd6ec44f77dd501
+def wH : ℕ → ℕ := entry 33 0xf8fe97f6598a1781209042586b61300ac
+def wg : ℕ → ℕ := entry 34 0xa470b9639dc4a1e315723f39a8f77dd501
+def wh : ℕ → ℕ := entry 34 0x8746f728978cac5a2430c4cca0b85390e1
+def wC : ℕ → ℕ := entry 35 0xd4fb286d920892022d83961fee1e3cc0e87
+def wo : ℕ → ℕ := entry 5 0xde1e0
+def wm : ℕ → ℕ := entry 4 0x139f
+def ag : ℕ → ℕ := entry 36 0xd4fb286d890449011629f91e191166961d5660e587fb8150e4081d14ef7c4a014c1d01d2147c1df6f140d20676134feb7b311e583c800e7e1df513c7981d0e0f7bea5850f2aecbf30ed9c1db20e83382470e20b89350da8018780d06254420c115eae80a54fd8f70616511730356a1b13019aaca0c00a4ba22d0035aa1de
+def av : ℕ → ℕ := entry 32 0x9c0a207c80782c6e4579f0c032ee3b0669575077316338b8313f9d4f310a91e430b9308730367bec2f546b382d973222291bd96c534cf75c2a76866a2a091c00299a53b42922ee6228995d6727ee3ed42704335f259774e322db42191b06ab5014694c7a0ec975960a707ec507b5f9b0
+def ay : ℕ → ℕ := entry 49 0xdfc1164488e283ec6ded77f240f2f7bad5d7e04b718b7642509facce923a60064130acf6380322ddeb0f7a019325c0252700caeae797f38066938dec0d40345036843dc01b49aa6f1f000f71ab555d20182b7271ec2c016eb246a5ba00b74c1330b7005b9f1215ad002dcb91cec78016e35f0836600b700e1a389005b6cb923da802da46a035c8016893e5ca32005b6aa701eb0013cb54febd0003688e64de800070756120c0000a8249ee1
 def plan : Plan :=
-  ⟨⟨5, fun i => ⟨wl i,wt i,wG i,wH i,wg i,wh i,wC i⟩⟩, atRow,
+  ⟨⟨4, fun i => ⟨wl i,wt i,wG i,wH i,wg i,wh i,wC i⟩⟩, atRow,
     fun i => ⟨wm i, fun j =>
       let k := wo i + j
       ⟨ag k,av k,ay k⟩⟩,
-    ⟨474712913,⟨0,5605848⟩,⟨2604331095,719372104⟩,⟨398571424,42203743⟩,⟨104434680,5219432⟩⟩⟩
+    ⟨435593850, ⟨0,0⟩, ⟨608085222,2289460537⟩, ⟨761439868,0⟩, ⟨129693505,0⟩⟩⟩
 theorem checked : plan.check (bin1080 2).upper second params1080 catalog1080 = true := by decide +kernel
 theorem bound0 : Bound second params1080 catalog1080 (bin1080 0) 21000000000 :=
   Plan.sound catalog1080_valid checked (by decide +kernel) (by decide)
@@ -66,103 +68,6 @@ theorem bound1 : Bound second params1080 catalog1080 (bin1080 1) 21000000000 :=
 theorem bound2 : Bound second params1080 catalog1080 (bin1080 2) 21000000000 :=
   Plan.sound catalog1080_valid checked (by decide +kernel) (by decide)
 end Iris71.Dual.Data.Plan1080_0
-end
-
-/- IrisDual -/
-section
-namespace Iris71.Dual
-open Certificate Certificate.Data Data Finset
-universe u v
-variable {κ : Type v} {ι : Type u} {I : Finset ι} {r : ι → Entry} {Q : ℚ}
-theorem bound880 {i : ℕ} (hi : i < 23) :
-    Bound first (paramsFor880 i) catalog880 (bin880 i) 24168000000 := by
-  interval_cases i
-  · exact Plan880_0.bound0
-  · exact Plan880_1.bound1
-  · exact Plan880_2.bound2
-  · exact Plan880_3.bound3
-  · exact Plan880_4.bound4
-  · exact Plan880_5.bound5
-  · exact Plan880_6.bound6
-  · exact Plan880_7.bound7
-  · exact Plan880_8.bound8
-  · exact Plan880_9.bound9
-  · exact Plan880_10.bound10
-  · exact Plan880_11.bound11
-  · exact Plan880_12.bound12
-  · exact Plan880_13.bound13
-  · exact Plan880_14.bound14
-  · exact Plan880_15.bound15
-  · exact Plan880_16.bound16
-  · exact Plan880_17.bound17
-  · exact Plan880_18.bound18
-  · exact Plan880_19.bound19
-  · exact Plan880_20.bound20
-  · exact Plan880_21.bound21
-  · exact Plan880_22.bound22
-theorem boundBase {i : ℕ} (hi : i < 8) :
-    Bound first (paramsForBase i) catalog880 (binBase i) 24168000000 := by
-  interval_cases i
-  · exact PlanBase_0.bound0
-  · exact PlanBase_1.bound1
-  · exact PlanBase_2.bound2
-  · exact PlanBase_3.bound3
-  · exact PlanBase_4.bound4
-  · exact PlanBase_5.bound5
-  · exact PlanBase_6.bound6
-  · exact PlanBase_7.bound7
-theorem boundMid {i : ℕ} (hi : i < 12) :
-    Bound first (paramsForMid i) catalog880 (binMid i) 24168000000 := by
-  interval_cases i
-  · exact PlanMid_0.bound0
-  · exact PlanMid_1.bound1
-  · exact PlanMid_2.bound2
-  · exact PlanMid_3.bound3
-  · exact PlanMid_4.bound4
-  · exact PlanMid_5.bound5
-  · exact PlanMid_6.bound6
-  · exact PlanMid_7.bound7
-  · exact PlanMid_8.bound8
-  · exact PlanMid_9.bound9
-  · exact PlanMid_10.bound10
-  · exact PlanMid_11.bound11
-theorem bound1080 {i : ℕ} (hi : i < 3) :
-    Bound second params1080 catalog1080 (bin1080 i) 21000000000 := by
-  interval_cases i
-  · exact Plan1080_0.bound0
-  · exact Plan1080_0.bound1
-  · exact Plan1080_0.bound2
-theorem Sources.bound880 {L : Layers (val params880.mass)}
-    (h : Sources κ params880 first catalog880 I r L Q) :
-    (∑ i ∈ I, (r i).N) ≤ 241680/1000 := by
-  obtain ⟨i,hi,hs,hv⟩ := select880.{u,v,u,v,u,v,u,v,u} h.pressure
-  have hh : Sources κ (paramsFor880 i) first catalog880 I r L Q :=
-    ⟨h.basic,h.localBound,h.total,h.pressure,h.sG,h.sH,h.sJ,h.g,h.h,h.H,h.J⟩
-  apply (hh.sum_bound hs hv (Dual.bound880 hi)).trans
-  norm_num [val,rat,unit]
-theorem Sources.boundBase {L : Layers (val paramsBase.mass)}
-    (h : Sources κ paramsBase first catalog880 I r L Q) (hq : Q ≤ rat 200 5638) :
-    (∑ i ∈ I, (r i).N) ≤ 241680/1000 := by
-  obtain ⟨i,hi,hs,hv⟩ := selectBase.{u,v,u,v,u,v,u,v,u} h.pressure hq
-  have hh : Sources κ (paramsForBase i) first catalog880 I r L Q :=
-    ⟨h.basic,h.localBound,h.total,h.pressure,h.sG,h.sH,h.sJ,h.g,h.h,h.H,h.J⟩
-  apply (hh.sum_bound hs hv (Dual.boundBase hi)).trans
-  norm_num [val,rat,unit]
-theorem Sources.boundMid {L : Layers (val paramsMid.mass)}
-    (h : Sources κ paramsMid first catalog880 I r L Q) (hq : Q ≤ rat 200 6342) :
-    (∑ i ∈ I, (r i).N) ≤ 241680/1000 := by
-  obtain ⟨i,hi,hs,hv⟩ := selectMid.{u,v,u,v,u,v,u,v,u} h.pressure hq
-  have hh : Sources κ (paramsForMid i) first catalog880 I r L Q :=
-    ⟨h.basic,h.localBound,h.total,h.pressure,h.sG,h.sH,h.sJ,h.g,h.h,h.H,h.J⟩
-  apply (hh.sum_bound hs hv (Dual.boundMid hi)).trans
-  norm_num [val,rat,unit]
-theorem Sources.bound1080 {L : Layers (val params1080.mass)}
-    (h : Sources κ params1080 second catalog1080 I r L Q) :
-    (∑ i ∈ I, (r i).N) ≤ 210000/1000 := by
-  obtain ⟨i,hi,hs,hv⟩ := select1080.{u,v,u,v,u,v,u,v,u} h.pressure
-  apply (h.sum_bound hs hv (Dual.bound1080 hi)).trans
-  norm_num [val,rat,unit]
-end Iris71.Dual
 end
 
 /- AtlasTotal71 -/
@@ -201,63 +106,18 @@ def Accounted (N : Net Ω (Fin 5)) (C : ℕ) (E : ℚ) (p : Parameters) (tab : L
     Board N C E (val p.gap) U M ax u ∧
     Lens.Invoices p.G U M (fun i => (u i).N) ∧
     (∀ i ∈ U, Dual.Local c D₁ (u i)) ∧ (∑ i ∈ U, (u i).Q) ≤ x ∧
-    Pressure tab (val 250000) (val p.gap) (val 205000) x ∧
+    firstPane.FixedPressure N C tab (val 250000) (val p.gap) (val 205000) x ∧
     (Γ.card:ℚ) ≤ (∑ i ∈ U, (u i).N)*Census.scale + loss
-theorem accounted_first {tab : Layers (val params880.mass)} (ss : Survey N G C Dual.E₁ params880 tab)
-    (hh : Accounted N C Dual.E₁ params880 tab Dual.first catalog880 Γ (878/100*Census.scale))
-    (hc : 250500000000000000 = Γ.card) : False := by
-  obtain ⟨κ,U,M,ax,u,x,h,hi,hl,ht,hp,ha⟩ := hh
-  have hu := (h.sources ss hi hl ht hp).bound880
-  rw [←hc] at ha
-  norm_num [Census.scale] at ha
-  linarith only [hu,ha]
-theorem accounted_base {tab : Layers (val paramsBase.mass)} (ss : Survey N G C Dual.E₁ paramsBase tab)
-    (hh : Accounted N C Dual.E₁ paramsBase tab Dual.first catalog880 Γ (878/100*Census.scale))
-    (hc : 250500000000000000 = Γ.card) : Certificate.PayTable tab 1024 100000000 XBase_8 := by
-  obtain ⟨κ,U,M,ax,u,x,h,hi,hl,ht,hp,ha⟩ := hh
-  rcases le_total (Certificate.rat 200 5638) x with hx|hx
-  · exact XBase_8pay hp hx
-  have hu := (h.sources ss hi hl ht hp).boundBase hx
-  rw [←hc] at ha
-  norm_num [Census.scale] at ha
-  linarith only [hu,ha]
-theorem accounted_mid {tab : Layers (val paramsMid.mass)} (ss : Survey N G C Dual.E₁ paramsMid tab)
-    (hh : Accounted N C Dual.E₁ paramsMid tab Dual.first catalog880 Γ (878/100*Census.scale))
-    (hc : 250500000000000000 = Γ.card) : Certificate.PayTable tab 1024 100000000 XMid_12 := by
-  obtain ⟨κ,U,M,ax,u,x,h,hi,hl,ht,hp,ha⟩ := hh
-  rcases le_total (Certificate.rat 200 6342) x with hx|hx
-  · exact XMid_12pay hp hx
-  have hu := (h.sources ss hi hl ht hp).boundMid hx
-  rw [←hc] at ha
-  norm_num [Census.scale] at ha
-  linarith only [hu,ha]
-theorem accounted_second {tab : Layers (val params1080.mass)} (ss : Survey N G C Dual.E₂ params1080 tab)
-    (hh : Accounted N C Dual.E₂ params1080 tab Dual.second catalog1080 Γ (3500/100*Census.scale))
-    (hc : 250500000000000000 = Γ.card) : False := by
-  obtain ⟨κ,U,M,ax,u,x,h,hi,hl,ht,hp,ha⟩ := hh
-  have hu := (h.sources ss hi hl ht hp).bound1080
-  rw [←hc] at ha
-  norm_num [Census.scale] at ha
-  linarith only [hu,ha]
 def FirstRange : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 972 ≤ h) (hi : h ≤ 5391), h ≤ 1485 →
+    (lo : 964 ≤ h) (hi : h ≤ 5411), h ≤ 1467 →
     Accounted ((scale_first lo hi).net g w Γ) (3*h*1000) Dual.E₁ params880 d.first
-      Dual.first catalog880 Γ (878/100*Census.scale)
+      Dual.first catalog880 Γ (890826954/100000000*Census.scale)
 def SecondRange : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 1486 ≤ h) (hi : h ≤ 5391),
+    (lo : 1468 ≤ h) (hi : h ≤ 5411),
     Accounted ((scale_second lo hi).net g w Γ) (3*h*27) Dual.E₂ params1080 (d.second lo)
       Dual.second catalog1080 Γ (3500/100*Census.scale)
-theorem high_ranges (h₁ : FirstRange) (h₂ : SecondRange) : GoalPacket7101.ExcludeAt 250500000000000000 972 5391 := by
-  intro r g Γ B V F a w H hc hv lo hi
-  obtain ⟨U,d⟩ := obtain_supply H hv lo hi
-  have hl : 972 ≤ B.natDegree-a := by omega
-  have hu : B.natDegree-a ≤ 5391 := by omega
-  have hp : Packet g w Γ (B.natDegree-a) := ⟨r,B,V,F,a,H,hv,by omega,hc⟩
-  rcases lt_or_ge (B.natDegree-a) 1486 with h|h
-  · exact accounted_first (first_survey d hl hu) (h₁ hp d hl hu (by omega)) hc
-  exact accounted_second (second_survey d h hu) (h₂ hp d h hu) hc
 end Iris71.Geo
 end
 end
@@ -402,7 +262,7 @@ theorem Survey.common (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hd : ∀ i ∈ U, dim i ≤ 1)
     (hl : ∀ i ∈ U, Late N C i (dim i) (ω i))
     (hp : ∀ i ∈ U, TwoLight i) :
-    (∑ i ∈ U, jointShare E i (dim i) (ω i)) ≤ 2245/1000 := by
+    (∑ i ∈ U, jointShare E i (dim i) (ω i)) ≤ 2254/1000 := by
   have hh (i) (hi : i ∈ U) := joint_nonneg (E:=E) (P:=i) (d:=dim i)
     ss.scale.large (hl i hi).lower
   have hk := ss.five.sharedFifth (L:=id) (U:=U) (b₀:=minCut) (z:=fun i => markAt (dim i))
@@ -426,7 +286,7 @@ theorem Survey.common (ss : Survey N G C E p tab) (sd : Schedule p c E)
     rw [h] at hu <;> norm_num [minCut,start,Dual.val,Dual.unit,Certificate.rat] at hu <;>
     linarith only [hu]
 
-def jointPrice : ℚ := (495/100*Census.scale)/(2245/1000)
+def jointPrice : ℚ := 207266191/100000000*Census.scale
 theorem joint_point (ss : Survey N G C E p tab) (sd : Schedule p c E) (hP : P.IsPrime) :
     1 ≤ jointPrice * jointShare E P 0 middle := by
   have hh : 1 ≤ area5 P 0 := by simpa [area5] using wide_ge hP

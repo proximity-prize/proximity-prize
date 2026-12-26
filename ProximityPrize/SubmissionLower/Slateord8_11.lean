@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.Arc177
 import ProximityPrize.SubmissionLower.OrdinaryBank
 import ProximityPrize.SubmissionLower.Slateord8_17
 import ProximityPrize.SubmissionLower.Slateord9_13
+set_option linter.all false
 
 set_option autoImplicit false
 
@@ -42,7 +43,7 @@ variable {ξ : ℕ}
 theorem paid_points (hs : (∑ i∈J,μ i)+δ = n+γ)
     (hr : ξ≠0 → 36449 ≤ (∑ i∈J,(μ i-9))+δ)
     (hb : b+e*(n+γ)=m*J.card+h*a)
-    (hc : J.card=178382) (hξe : 5*ξ≤e) :
+    (hc : J.card=178373) (hξe : 5*ξ≤e) :
     b+(e-5*ξ)*δ ≤ h*a+∑ i∈J, payAt m e ξ (μ i) := by
   have hh : 5*ξ*36449 ≤ 5*ξ*((∑ i∈J,(μ i-9))+δ) := by
     by_cases he : ξ=0

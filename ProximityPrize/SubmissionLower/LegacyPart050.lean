@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.LegacyPart048
 import ProximityPrize.SubmissionLower.LegacyPart049
 import Mathlib.FieldTheory.IntermediateField.Basic
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

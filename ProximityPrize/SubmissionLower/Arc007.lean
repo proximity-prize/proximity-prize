@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.Arc006
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Data.Nat.Choose.Sum
+set_option linter.all false
 
 set_option Elab.async true
 section

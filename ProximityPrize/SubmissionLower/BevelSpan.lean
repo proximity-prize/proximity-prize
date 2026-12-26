@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.BevelLine
 import ProximityPrize.SubmissionLower.BevelPower
+set_option linter.all false
 
 
 set_option linter.unusedSectionVars false

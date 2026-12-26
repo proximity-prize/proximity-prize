@@ -15,6 +15,7 @@ import ArkLib.ToMathlib.RingTheory.Nullstellensatz.FiniteZeroLocus
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertAlgHom
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.Ring.Equiv
+set_option linter.all false
 
 set_option Elab.async true
 

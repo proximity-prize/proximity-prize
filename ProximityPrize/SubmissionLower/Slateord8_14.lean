@@ -1,5 +1,6 @@
 -- TiltMoving
 import ProximityPrize.SubmissionLower.Slateord7_13
+set_option linter.all false
 
 
 set_option linter.unusedSectionVars false
@@ -26,18 +27,18 @@ variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
 
 open Banner
 variable {k i' h' k' : ℕ}
-theorem tilt_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤972) :
+theorem tilt_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤971) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178382-(131071+h)≤j+178382-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178373-(131071+h)≤j+178373-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
-theorem tilt_line (hh : h≤972) (hline : OnLine p q 0 h 972) (hi : i=131071*b ∨ 132043*b≤ i) :
-    OnLine p q i (max i ((131071+h)*b)) (max i (132043*b)) := by
+theorem tilt_line (hh : h≤971) (hline : OnLine p q 0 h 971) (hi : i=131071*b ∨ 132042*b≤ i) :
+    OnLine p q i (max i ((131071+h)*b)) (max i (132042*b)) := by
   rcases hi with hi|hi
   · rw [hi,max_eq_right (Nat.mul_le_mul_right b (Nat.le_add_right ..)),
-      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132043))]
+      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132042))]
     exact ((OnLine.fixed p q 131071).add hline).right b
-  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132043 by omega)).trans hi
+  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132042 by omega)).trans hi
     rw [max_eq_left hx,max_eq_left hi]
     exact OnLine.fixed ..
 
@@ -61,14 +62,14 @@ theorem moving (hp : 0<p+q)
   exact hr.below.strict hs hp h₀ h₁
 
 theorem changing (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132043*b≤ i) (hj : max i (132043*b)≤j)
-    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+972*R) c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132043*b)) 972)
-    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+972*R) c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 972)
-    (hh : h≤972) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
-    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+(972-h)*R) c L h := by
+    (hi : i=131071*b ∨ 132042*b≤ i) (hj : max i (132042*b)≤j)
+    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+971*R) c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132042*b)) 971)
+    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+971*R) c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 971)
+    (hh : h≤971) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+(971-h)*R) c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
-  have hx₀ : OnLine p q (δ+972*R) (δ+(972-h)*R) δ := by
-    have hw := ((OnLine.fixed p q 972).sub hq (by decide) hh le_rfl).right R
+  have hx₀ : OnLine p q (δ+971*R) (δ+(971-h)*R) δ := by
+    have hw := ((OnLine.fixed p q 971).sub hq (by decide) hh le_rfl).right R
     simpa only [Nat.sub_zero,Nat.sub_self,zero_mul,add_zero] using (OnLine.fixed p q δ).add hw
   have hh₀ := (max_le hl hd)
   have hx := tilt_down hs (hh₀.trans hr) hh

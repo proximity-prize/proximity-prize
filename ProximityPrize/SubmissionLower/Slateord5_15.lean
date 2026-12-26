@@ -1,6 +1,7 @@
 -- SixLinearCost
 import ProximityPrize.SubmissionLower.Slateord5_17
 import ProximityPrize.SubmissionLower.FacetToll
+set_option linter.all false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -51,7 +52,7 @@ local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k�
 def linearSize (b : ℕ) := max 5 (b-1)
 
 def linearGross (b u a w : ℕ) : ℕ :=
-  117200^2*4*((6*u*a+6*w*b)*4+12*u*w*linearSize b-11*u*w*4)
+  88500^2*4*((6*u*a+6*w*b)*4+12*u*w*linearSize b-11*u*w*4)
 
 def LinearPermit (b u a w z : ℕ) :=
   u=6 ∧ linearGross b u a w ≤ gross b u z 0 ∧
@@ -61,12 +62,12 @@ instance {z : ℕ} : Decidable (LinearPermit b u₁ a w z) := by unfold LinearPe
 
 theorem linearPrice {s t : ℕ} (hp : core b u₁) (hx : Tile B₁ (linearSize b) 4)
     (hg : linearGross b u₁ a w ≤ gross b u₁ s t) :
-    ticket B₁ 6 b u₁ ((117200:ℚ)^2) a w ≤ price b u₁ s t := by
+    ticket B₁ 6 b u₁ ((88500:ℚ)^2) a w ≤ price b u₁ s t := by
   have h : 11*u₁*w*4 ≤ (6*u₁*a+6*w*b)*4+12*u₁*w*linearSize b := by
     have hv : 4≤linearSize b := by unfold linearSize;omega
     refine (Nat.mul_le_mul_left _ hv).trans (le_add_left ?_)
     exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide)))
-  have hx' : (linearGross b u₁ a w:ℚ) = 36*ticket B₁ 6 b u₁ ((117200:ℚ)^2) a w := by
+  have hx' : (linearGross b u₁ a w:ℚ) = 36*ticket B₁ 6 b u₁ ((88500:ℚ)^2) a w := by
     unfold linearGross
     rw [Nat.cast_mul,Nat.cast_sub h]
     unfold ticket Aster71.Layers.charge
@@ -80,18 +81,26 @@ theorem linearPrice {s t : ℕ} (hp : core b u₁) (hx : Tile B₁ (linearSize b
 
 theorem linearRegular (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (hn : income b u₁<I₀.card) (hx : floorCash u₁≤cash b u₁)
+    (hp : core b u₁) (hr : ShortEq k₀ H)
     (hu : u₁=6) (htop : Clipped.endWeight H ≤ 1)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
     ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ (linearSize b) 4 ∧
-      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((117200:ℚ)^2) (117200/6) := by
+      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((88500:ℚ)^2) (117200/6) := by
   subst u₁
   have hs : clearSet H J I₀⊆I₀ := filter_subset _ _
   have ht := (clear_price h g hn hx).2
   have hh := h.restrict hs (card_pos.mp (by have := ht.1;omega))
   have he : ∀ z∈clearSet H J I₀,eval (J z) (pderiv 3 H)≠0 := fun z hz => (mem_filter.mp hz).2
   obtain ⟨B,hB⟩ := tile (by decide : 0 < 4) (show 4 < linearSize b by unfold linearSize;omega)
-  have hT := linearSixScene hh g htop hB (le_max_right ..) he
-  obtain ⟨v,hv⟩ := has_setting (A₀:=((117200:ℚ)^2)) (l₀:=6) hφ hf
+  have hd := g.rates.bounds.2.2.2.1
+  have ht' := g.rates.bounds.2.2.2.2.2.2.2.2.2.1
+  have hb := (bounds hp).2.1
+  have hc := Coast.linearSixCurve (g.jets.sub hh.inside (le_refl 3)) (hh.model hB.toRoom).law
+    htop hB.speed (le_max_right ..) hh.vanishes he g.rates (by omega) (by omega)
+  have hT := simple_scene_fresh hh g hB ht.1 hr he (split_linear htop).1 hb
+    (le_max_right ..) (by decide) (by decide) (by decide) (by unfold linearSize;omega)
+    (by unfold linearSize;omega) (by simpa only [Nat.cast_ofNat] using hc)
+  obtain ⟨v,hv⟩ := has_setting (A₀:=((88500:ℚ)^2)) (l₀:=6) hφ hf
     (h.model hB.toRoom) (by decide) (by simpa only [Nat.cast_ofNat] using hT) he
   exact ⟨B,v,hB,hv⟩
 

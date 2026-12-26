@@ -1,6 +1,7 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart236
 import ProximityPrize.SubmissionLower.LegacyPart237
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

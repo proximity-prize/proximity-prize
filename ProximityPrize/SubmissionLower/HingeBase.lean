@@ -1,5 +1,6 @@
 -- PairPrefix
 import ProximityPrize.SubmissionLower.HingeFast
+set_option linter.all false
 
 set_option autoImplicit false
 
@@ -274,18 +275,18 @@ def plainDrift (b u l : ℕ) := l*plainBillRate b u
 
 structure plainOffer (b u a w l e p : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 983*k<y
-  cap : y≤983*l
+  above : 971*k<y
+  cap : y≤971*l
   gain : Cut p (plainBoth b u a w l) (plainDrift b u l)
-    (983*plainBoth b u a w l*47311) (k+1) (y-983*k) y (y/983)
+    (971*plainBoth b u a w l*47311) (k+1) (y-971*k) y (y/971)
   bend : Cut p (plainBoth b u a w l) (plainDrift b u l)
-    (983*plainBoth b u a w l*hazard u) (k+1) (y-983*k) e (y/983)
+    (971*plainBoth b u a w l*hazard u) (k+1) (y-971*k) e (y/971)
 def plainNodeTest (b u a w l e p k y : ℕ) :=
   let m := plainBoth b u a w l
   let n := plainDrift b u l
-  decide (983*k<y ∧ y≤983*l) &&
-    cutTest p m n (983*m*47311) (k+1) (y-983*k) y y &&
-    cutTest p m n (983*m*hazard u) (k+1) (y-983*k) e y
+  decide (971*k<y ∧ y≤971*l) &&
+    cutTest p m n (971*m*47311) (k+1) (y-971*k) y y &&
+    cutTest p m n (971*m*hazard u) (k+1) (y-971*k) e y
 
 theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
     plainOffer b u a w l e p k j := by
@@ -298,7 +299,7 @@ theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
   exact ⟨Nat.cast_nonneg _,by exact_mod_cast ha,by exact_mod_cast hb,hx,hy⟩
 
 theorem plainOffer.slope {y : ℚ} (he : 0<e) (h : plainOffer b u a w l e p k y) :
-    ∃ κ μ τ : ℚ,47311≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 983=κ*μ ∧
+    ∃ κ μ τ : ℚ,47311≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 971=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ := by
   have h₀ := h.above
@@ -307,7 +308,7 @@ theorem plainOffer.slope {y : ℚ} (he : 0<e) (h : plainOffer b u a w l e p k y)
   let κ : ℚ := max 47311 ((hazard u:ℚ)*y/e)
   have hk : 47311≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,983/κ,y/983,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,971/κ,y/971,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
   · field_simp
   · field_simp

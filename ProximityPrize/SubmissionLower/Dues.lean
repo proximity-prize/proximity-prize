@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.Arc037
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async true
 set_option maxHeartbeats 6000000

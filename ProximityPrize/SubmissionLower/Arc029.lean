@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.Arc028
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+set_option linter.all false
 
 set_option Elab.async true
 section

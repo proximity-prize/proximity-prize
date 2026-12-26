@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.BevelDelta
+set_option linter.all false
 
 set_option autoImplicit false
 

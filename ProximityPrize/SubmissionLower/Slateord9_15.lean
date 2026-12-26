@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.Slateord9_18
 import ProximityPrize.SubmissionLower.Slateord9_20
 import ProximityPrize.SubmissionLower.Slateord9_19
 import ProximityPrize.SubmissionLower.Arc182
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 420000
@@ -103,7 +104,7 @@ theorem Trace.floor_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (ht : Clipped.endWeight H=2)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
     (M : ℕ) (hm : 7≤M) (hu' : M≤8) (hb : H.totalDegree ≤ M+2) :
-    (if M=7 then 1285123+3*D.natDegree else 1441783+9*D.natDegree) ≤
+    (if M=7 then 1285060+3*D.natDegree else 1441711+9*D.natDegree) ≤
       (∑ i,(M-μ i)) + altitude (131071+D.natDegree) H := by
   have short := τ.short
   by_cases hz : crest H = 0
@@ -160,9 +161,9 @@ theorem Trace.floor_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [hG,map_mul,map_pow,lineX,eval_C]
     exact dvd_mul_right _ _
   have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
-  have hsum : 2*262144+(M-4)*178382 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
+  have hsum : 2*262144+(M-4)*178373 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
     have hu' : (∑ _ : I,(2:ℕ)) = 2*262144 := by simp [IRSProfile.card_index]
-    have hj : (∑ i : I, if i∈J then M-4 else (0:ℕ)) = (M-4)*178382 := by
+    have hj : (∑ i : I, if i∈J then M-4 else (0:ℕ)) = (M-4)*178373 := by
       rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc,smul_eq_mul,mul_comm]
     rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;split <;> omega)

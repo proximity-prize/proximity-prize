@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.Slateord6_3
 import ProximityPrize.SubmissionLower.Slateord6_20
 import ProximityPrize.SubmissionLower.Slateord6_2
 import ProximityPrize.SubmissionLower.Slateord9_22
+set_option linter.all false
 
 set_option autoImplicit false
 
@@ -117,7 +118,7 @@ theorem Trace.linear_eleven (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
       ∀ j≤1,lineX α ∣ tube α β (iter 0 j F))
     (h8 : ∀ {α β : k} {m : ℕ},lineX α^m ∣ tube α β H → 8≤m →
       lineX α^2 ∣ tube α β F) :
-    1489092 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
+    1489083 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
   obtain ⟨hw,hb⟩ := linear_shape hl
   have hd : ¬ H ∣ F := by
     intro h
@@ -150,9 +151,9 @@ theorem Trace.linear_eleven (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [pow_zero]
     exact one_dvd _
   have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
-  have hsum : 262144+178382 ≤ (∑ i,(8-μ i)) + ∑ i,v i := by
+  have hsum : 262144+178373 ≤ (∑ i,(8-μ i)) + ∑ i,v i := by
     have hu' : (∑ _ : I,(1:ℕ)) = 262144 := by simp [IRSProfile.card_index]
-    have hj : (∑ i : I, if i∈J then 1 else (0:ℕ)) = 178382 := by
+    have hj : (∑ i : I, if i∈J then 1 else (0:ℕ)) = 178373 := by
       rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc];decide
     rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;by_cases hi : i∈J <;> simp only [hi,true_and,false_and,if_true,if_false] <;> split_ifs <;> omega)
@@ -163,7 +164,7 @@ theorem Trace.residual_eleven (τ : Trace ρ fam D S)
     (hs : topSlope H=14)
     (ht : ∀ x∈H.support,Finsupp.weight Bevel.slope x=14 → x.degree=11)
     (hx : x∈H.support) (hw : Finsupp.weight Bevel.slope x=14) :
-    1489092 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
+    1489083 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
   have hdeg := ht x hx hw
   have h₀ : x 0=8 := by rw [slope_eq,deg_eq] at hw;rw [deg_eq] at hdeg;omega
   obtain ⟨x,rfl⟩ := lower_term (by omega : 0<x 0)
@@ -202,13 +203,13 @@ theorem Trace.residual_eleven (τ : Trace ρ fam D S)
     · rw [pow_one]
       exact Eleven.residual_root hs ht hy hs' (hJ i hi) ‹_› (hp i).divides
     rw [pow_zero];exact one_dvd _)
-  have hsum : 178382 ≤ (∑ i∈J,(8-μ i)) + ∑ i∈J,v i := by
-    have hv : 178382 = ∑ _i∈J,(1:ℕ) := by simp [hc]
+  have hsum : 178373 ≤ (∑ i∈J,(8-μ i)) + ∑ i∈J,v i := by
+    have hv : 178373 = ∑ _i∈J,(1:ℕ) := by simp [hc]
     rw [hv,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;split <;> omega)
   have hfull := sum_le_univ_sum_of_nonneg (s:=J) (f:=fun i => 8-μ i) (fun _ => Nat.zero_le _)
   have hd : 131071≤d := by unfold d;omega
-  change 1489092 ≤ _ + altitude d H
+  change 1489083 ≤ _ + altitude d H
   omega
 
 end Aster71.Swell

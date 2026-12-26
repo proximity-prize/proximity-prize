@@ -1,5 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky071
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -323,7 +324,7 @@ theorem transform_cap (hu : jdeg P ≤ k) :
       (Nat.add_le_add_left (degree_X P) _),?_⟩
   simpa only [mul_one] using transform_lift (Or.inr rfl)
     (show degreeOf 3 J.B ≤ 1 by rw [h.bZ]; decide) h.bU h.gZ hh
-theorem report_upper (hu : u ≤ S) (hu' : u ≤ 449) :
+theorem report_upper (hu : u ≤ S) (hu' : u ≤ 448) :
     finrank L (report J.F u w S 100000000) ≤ w*S*(a*tri u) + w*u*(u*100000000) :=
   report_rank h.fn h.fU (Switch.base_slope h.f) h.degree h.fZ hu
     ((Nat.mul_le_mul h.bound hu').trans (by decide))
@@ -351,7 +352,7 @@ open Module
 namespace Congruence
 variable {P Q F G B R : Panel} {d : Exp} {i : Fin 4} {k n a u w b S l : ℕ} {f : ℕ → ℕ}
 variable {J : Switch} {h : ℕ} {M : Panel}
-theorem Layout.cut_box (hJ : Layout J a) (hb : b ≤ 449) (hh : h ≤ 80000000)
+theorem Layout.cut_box (hJ : Layout J a) (hb : b ≤ 448) (hh : h ≤ 80000000)
     (hq : Q ∈ box b w S h) (u : ℕ) :
     cut J.F u (transform J.B J.G b Q) ∈ report J.F u (w+1) (S+b) 100000000 := by
   by_cases hn : Q = 0
@@ -360,7 +361,7 @@ theorem Layout.cut_box (hJ : Layout J a) (hb : b ≤ 449) (hh : h ≤ 80000000)
   obtain ⟨h₀,h₁,h₃,h₂⟩ := box_caps hq hn
   obtain ⟨hv,hx,hz⟩ := hJ.transform_cap h₀
   exact cut_mem (by omega) (by omega) (by omega) _ _
-theorem Layout.cut_cone (hJ : Layout J a) (hb : 4 ≤ b) (hu : u ≤ 449)
+theorem Layout.cut_cone (hJ : Layout J a) (hb : 4 ≤ b) (hu : u ≤ 448)
     (hj : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (hx : ht P ≤ 900000)
     (hm : M ∈ cone (u-4) w (S-degreeOf 3 P) a) :
     cut J.F u (transform J.B J.G 4 P*M) ∈ report J.F u (w+1) (S+b) 100000000 := by
@@ -369,14 +370,14 @@ theorem Layout.cut_cone (hJ : Layout J a) (hb : 4 ≤ b) (hu : u ≤ 449)
     exact Submodule.zero_mem _
   obtain ⟨_,h₁,h₂,h₃⟩ := cone_caps hm hn
   obtain ⟨hv',hx',hz⟩ := hJ.transform_cap hj
-  have ha := Nat.mul_le_mul hJ.bound (show u-4 ≤ 449 by omega)
+  have ha := Nat.mul_le_mul hJ.bound (show u-4 ≤ 448 by omega)
   apply cut_mem <;> exact (degreeOf_mul_le ..).trans_lt (by omega)
 def adjust (J : Switch) (P : Panel) (a b w u S h : ℕ) :
     box b w S h × cone (u-4) w (S-degreeOf 3 P) a →ₗ[L] Panel :=
   (transform J.B J.G b).comp ((box b w S h).subtype.comp (LinearMap.fst L _ _)) -
   (LinearMap.mulLeft L (transform J.B J.G 4 P)).comp
     ((cone (u-4) w (S-degreeOf 3 P) a).subtype.comp (LinearMap.snd L _ _))
-def gate (hJ : Layout J a) (hb : 4 ≤ b) (hb' : b ≤ 449) (hu : u ≤ 449)
+def gate (hJ : Layout J a) (hb : 4 ≤ b) (hb' : b ≤ 448) (hu : u ≤ 448)
     (hj : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (hx : ht P ≤ 900000)
     (hh : h ≤ 80000000) (w S : ℕ) :
     box b w S h × cone (u-4) w (S-degreeOf 3 P) a →ₗ[L]
@@ -386,7 +387,7 @@ def gate (hJ : Layout J a) (hb : 4 ≤ b) (hb' : b ≤ 449) (hu : u ≤ 449)
     rw [map_sub]
     exact Submodule.sub_mem _ (hJ.cut_box hb' hh y.1.property u)
       (hJ.cut_cone hb hu hj hv hx y.2.property)
-variable {hJ : Layout J a} {hb : 4 ≤ b} {hb' : b ≤ 449} {hu : u ≤ 449}
+variable {hJ : Layout J a} {hb : 4 ≤ b} {hb' : b ≤ 448} {hu : u ≤ 448}
     {hj : jdeg P ≤ 4} {hv : degreeOf 1 P ≤ 1} {hx : ht P ≤ 900000}
     {hh : h ≤ 80000000}
 theorem gate_zero {Q : box b w S h} {M : cone (u-4) w (S-degreeOf 3 P) a}
@@ -462,7 +463,7 @@ def fits (P : Panel) (p : Scheme) (q : I → ℕ) (S h a u extra : ℕ) : Prop :
   S*layers p.B p.w h + (S-degreeOf 3 P-p.B)*p.subFee q +
     rebate u p.w (S-degreeOf 3 P) a
 theorem rank_fit (hJ : Layout J a) (hj : jdeg P = 4) (hv : degreeOf 1 P = 1)
-    (hu : u ≤ 449) (hs : u ≤ S+p.B) {extra : ℕ} (hc : fits P p q S h a u extra) :
+    (hu : u ≤ 448) (hs : u ≤ S+p.B) {extra : ℕ} (hc : fits P p q S h a u extra) :
     (S-degreeOf 3 P)*layers (p.B-jdeg P) (p.w-degreeOf 1 P) (h-ht P) +
       finrank L (p.Report S) + finrank L (report J.F u (p.w+1) (S+p.B) 100000000) + extra <
       S*layers p.B p.w h + finrank L (p.Extra P q S) +
@@ -498,9 +499,9 @@ def residue (J : Switch) (P Q : Panel) (b u : ℕ) : Prop :=
   ∃ M : Panel, J.F^u ∣ inflate J.F (transform J.B J.G b Q - transform J.B J.G 4 P*M)
 structure Bounds (p : Scheme) (P : Panel) (u S h : ℕ) : Prop where
   regular : p.regular
-  size : p.B+3*p.w ≤ 449
+  size : p.B+3*p.w ≤ 448
   min : 4 ≤ u
-  max : u ≤ 449
+  max : u ≤ 448
   room : u ≤ S+p.B
   top : ht P ≤ 900000
   height : h ≤ 80000000
@@ -513,7 +514,7 @@ theorem joint (hJ : Layout J a) (hi : Irreducible P) (hj : jdeg P = 4)
       Scheme.gridMap hb.regular hj.le hv.le A q S h (Q,f) = 0 ∧
       gate hJ hb.regular.1 ((Nat.le_add_right ..).trans hb.size) hb.max hj.le hv.le
         hb.top hb.height p.w S (Q,g) = 0 ∧ chk Q = 0 ∧ ¬P ∣ Q.val := by
-  have hb' : p.B ≤ 449 := (Nat.le_add_right ..).trans hb.size
+  have hb' : p.B ≤ 448 := (Nat.le_add_right ..).trans hb.size
   exact triple_fit
     (M := p.Extra P q S) (M' := cone (u-4) p.w (S-degreeOf 3 P) a)
     (N := p.Report S) (N' := report J.F u (p.w+1) (S+p.B) 100000000)

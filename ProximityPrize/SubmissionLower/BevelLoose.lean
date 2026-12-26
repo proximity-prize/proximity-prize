@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.BevelRank
 import ProximityPrize.SubmissionLower.HingeFaces
 import ProximityPrize.SubmissionLower.CroppedRank
+set_option linter.all false
 
 
 set_option linter.unusedSectionVars false

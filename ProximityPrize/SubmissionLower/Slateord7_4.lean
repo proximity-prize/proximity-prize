@@ -1,5 +1,6 @@
 -- SweepScalar
 import ProximityPrize.SubmissionLower.Arc010
+set_option linter.all false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
@@ -19,7 +20,7 @@ variable {B : Box Coord} {s v l r : ℕ} {c : ℚ} {J : Type}
   {T : Finset J} {u : J → Coord → E}
 theorem Heavy.wide_scalar_tangent [CharP E p] [Infinite E]
     (h : Heavy B P T u s v l c r) (hs : Speeds B l s v) (hc : Controlled B D T u s v)
-    (hp : 17000 < p) (hr : 49000 ≤ r)
+    (hp : 17000 < p) (hr : 47500 ≤ r)
     (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 220)
     (hD : D H ∈ Ideal.span {H})
     (haux : ∀ Q ∈ P, Prime Q → Q ∣ H → pderiv 3 Q ∉ P →
@@ -66,7 +67,7 @@ variable {M : Motion E Coord} {R : MvPolynomial Coord E} {c : ℚ} {m : ℕ}
 
 theorem Heavy.wide_implies_tangent [CharP E p] [Infinite E]
     (h : Heavy B P T j s v l c m) (hs : Speeds B l s v) (hp : 17000 < p)
-    (hr : 49000 ≤ m)
+    (hr : 47500 ≤ m)
     (hQ : Law Q 3 b w) (hb : 2*(b-1) ≤ s) (hw : 2*(w-3)+1 ≤ v)
     (hx : ∀ z ∈ T, Aligned d (j z) 3)
     (ha : ∀ z ∈ T, eval (j z) (pderiv 3 Q) ≠ 0)
