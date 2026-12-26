@@ -569,7 +569,7 @@ theorem Survey.late_sum (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hd : d ≤ 2) (hb : d+b₁ ≤ 5) (hn : Set.InjOn M U₀)
     (hl : ∀ i ∈ U₀, Late N C (M i) d (t i))
     (hp : ∀ i ∈ U₀, Nonempty (Probe N whole (M i) 5 (normal5 b₁ G C d))) :
-    (∑ i ∈ U₀, area5 (M i) d*width5 d (t i)) ≤ 2257/1000 * (house*E^(5-d-b₁)) := by
+    (∑ i ∈ U₀, area5 (M i) d*width5 d (t i)) ≤ 2266/1000 * (house*E^(5-d-b₁)) := by
   have hh (i) (hi : i ∈ U₀) := mul_nonneg (fiveCost_nn (b₁:=b₁) (d:=d) (P:=M i) ss.scale.large)
     (width5_pos (hl i hi).lower d).le
   have hk := ss.five.fifth (L:=M) (U:=U₀) (b₀:=minCut) (x₀:=markAt d)
@@ -587,10 +587,10 @@ theorem Survey.late_sum (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (fun _ ha i hi => (stair_eq hd (hl i hi).upper ha _).le)
   have hu := (mul_le_mul_of_nonneg_right (sub_le_sub sd.minimum (le_refl minCut))
     (sum_nonneg hh)).trans hk
-  have hu' : (∑ i ∈ U₀, fiveCost b₁ E (M i) d * width5 d (t i)) ≤ 2257/1000 := by
-    have he : val 12556800 - minCut = 64302/1000000 := by
+  have hu' : (∑ i ∈ U₀, fiveCost b₁ E (M i) d * width5 d (t i)) ≤ 2266/1000 := by
+    have he : val 12378560 - minCut = 6430100/100000000 := by
       norm_num [minCut,start,Dual.val,Dual.unit,Certificate.rat]
-    have hx : 58766/1000000 ≤ minCut-markAt d := by
+    have hx : 5698460/100000000 ≤ minCut-markAt d := by
       interval_cases d <;> norm_num [markAt,minCut,start,lastAt,Dual.val,Dual.unit,Certificate.rat]
     rw [he] at hu
     rcases max_choice (0:ℚ) (1-(minCut-markAt d)*∑ i ∈ U₀, fiveCost b₁ E (M i) d * width5 d (t i)) with h|h <;>
@@ -601,7 +601,7 @@ theorem Survey.late_flat (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hd : d ≤ 2) (hb : d+b₁ ≤ 5) (hn : Set.InjOn M U₀)
     (hl : ∀ i ∈ U₀, Late N C (M i) d middle)
     (hp : ∀ i ∈ U₀, Nonempty (Probe N whole (M i) 5 (normal5 b₁ G C d))) :
-    (∑ i ∈ U₀, area5 (M i) d) ≤ 2257/1000 * (house*Dual.E₁^(5-d-b₁)) / width5 d middle := by
+    (∑ i ∈ U₀, area5 (M i) d) ≤ 2266/1000 * (house*Dual.E₁^(5-d-b₁)) / width5 d middle := by
   have h := ss.late_sum (t:=fun _ => middle) sd hd hb hn hl hp
   rw [←sum_mul] at h
   apply (le_div_iff₀ (width5_pos le_rfl d)).mpr
@@ -683,7 +683,7 @@ theorem wide_ge (hp : P.IsPrime) : 1 ≤ deg P wideBox := by
   exact_mod_cast (show (1:ℤ) ≤ symbol P (List.replicate (dim P) wideBox) by omega)
 theorem Survey.points (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hl : ∀ v ∈ Γ, Late N C (stamp g w₀ v) 0 middle) :
-    (Γ.card:ℚ) ≤ 4976/1000*Census.scale := by
+    (Γ.card:ℚ) ≤ 4697/1000*Census.scale := by
   have hh := ss.late_flat (M:=stamp g w₀) (d:=0) (b₁:=2) sd (by decide) (by decide)
     (stamp_inj g w₀).injOn hl (fun v hv => (hl v hv).both ss.weights (by decide) (stamp_light ..))
   calc
@@ -773,7 +773,7 @@ theorem Survey.line_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hn : Set.InjOn M U₀)
     (hl : ∀ i ∈ U₀, Late N C (M i) 1 (t i))
     (hp : ∀ i ∈ U₀, TwoLight (M i)) :
-    (∑ i ∈ U₀, curveLoss (M i) (t i)) ≤ 185/100*Census.scale := by
+    (∑ i ∈ U₀, curveLoss (M i) (t i)) ≤ 1790/1000*Census.scale := by
   have h := ss.late_sum (d:=1) (b₁:=2) sd (by decide) (by decide) hn hl
     (fun i hi => (hl i hi).both ss.weights (by decide) (hp i hi))
   have hh := h.trans (mul_le_mul_of_nonneg_left
@@ -856,14 +856,14 @@ theorem Survey.surface_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
   exact (mul_le_mul_of_nonneg_left (sd.cap h) (by norm_num)).trans (by norm_num [Census.scale])
 theorem Survey.late_lines (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hn : Set.InjOn M U₀) (hl : ∀ i ∈ U₀, Late N C (M i) 1 middle) :
-    (∑ i ∈ U₀, area5 (M i) 1) ≤ 3388000000000 :=
+    (∑ i ∈ U₀, area5 (M i) 1) ≤ 2733766066266 :=
   (ss.late_flat (d:=1) (b₁:=1) sd (by decide) (by decide) hn hl
     (fun i hi => (hl i hi).threeJets ss.weights)).trans (by
       norm_num [width5,lastAt,start,middle,minCut,Dual.val,Dual.unit,Certificate.rat,house,
         Dual.A,Dual.B,Dual.V,Dual.E₁])
 theorem Survey.late_surfaces (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hn : Set.InjOn M U₀) (hl : ∀ i ∈ U₀, Late N C (M i) 2 middle) :
-    (∑ i ∈ U₀, area5 (M i) 2) ≤ 9440000000 :=
+    (∑ i ∈ U₀, area5 (M i) 2) ≤ 7636899728 :=
   (ss.late_flat (d:=2) (b₁:=0) sd (by decide) (by decide) hn hl
     (fun i hi => (hl i hi).raw ss.weights (by decide))).trans (by
       norm_num [width5,lastAt,start,middle,minCut,Dual.val,Dual.unit,Certificate.rat,house,
@@ -968,7 +968,7 @@ theorem Terminals.loss_nn (q : Terminals N C p g w₀ Γ I₀ f t₀) (h : J ∈
   next he => exact curveLoss_nn (q.bottom (h:=mem_filter.mpr ⟨h,he⟩)).1.size (q.low J h).le
 theorem Terminals.loss (q : Terminals N C p g w₀ Γ I₀ f t₀)
     (ss : Survey N G C E p tab) (sd : Schedule p c E) :
-    (∑ i ∈ I₀, kidLoss (t₀ i) i) ≤ 1852/1000*Census.scale := by
+    (∑ i ∈ I₀, kidLoss (t₀ i) i) ≤ 1792/1000*Census.scale := by
   have hl := ss.line_total (U₀:=curvePart I₀) (M:=id) (t:=t₀) sd Function.injective_id.injOn
     (fun i hi => Late.of_child (k:=0) (.inl ⟨rfl,(q.bottom hi).1⟩) (q.bottom hi).2 sd
       (q.low i (mem_filter.mp hi).1).le (q.high i (mem_filter.mp hi).1))

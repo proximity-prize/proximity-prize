@@ -73,7 +73,7 @@ theorem paired_tilt (hl : 6≤b) (hr : b≤14) :
   · exact ⟨Bevel.Tilt.plan_double6_14_2,fun _ => Bevel.Tilt.plan_double6_14_3⟩
 
 theorem Trace.tilt (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hsz : D.natDegree≤972)
+    (hh : PrimeCase fam jets R H) (hsz : D.natDegree≤971)
     (hm : ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0) : False := by
   obtain ⟨hi,hl,hr,htop,h6⟩ := τ.only_six g hh
   have hu := (bounds hh.band).2.2.2.1

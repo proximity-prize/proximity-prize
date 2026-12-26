@@ -23,6 +23,19 @@ end Aster71.Swell
 end
 
 noncomputable section
+namespace Aster71.Biv
+open Contact
+
+def nearTwinData : List TwinStep := [
+  ⟨2165136,5123,2139,3938,12,149,1,414393,54118328085374⟩,
+  ⟨3210876,4299,2139,3365,11,152,1,320690,42685303045015⟩]
+
+theorem nearTwin : TwinPlan 12 6 13440000000000000 186 79 :=
+  twinTest.sound (xs:=nearTwinData) (by decide +kernel)
+end Aster71.Biv
+end
+
+noncomputable section
 namespace Aster71.Tests
 open Layers Raw Census Finset
 theorem bill_step11 : Bill 11 6 169800000000000000 161000000000000000 := by
@@ -30,9 +43,12 @@ theorem bill_step11 : Bill 11 6 169800000000000000 161000000000000000 := by
     via [1259298329245188620288, 300239975157760, 0],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_11⟩,Passclimb11.valid,via_ok _,?_⟩
   decide +kernel
 
-theorem bill_step12 : Bill 12 6 171800000000000000 164000000000000000 := by
-  refine ⟨climb12,186,80,[⟨6,5,4585000000000000,Or.inl Swell.pair_first6x12_5_6_climb⟩,⟨7,5,4585000000000000,Or.inl Swell.pair_first6x12_5_7_climb⟩],
-    via [78706163170010333184, 18764998447104, 0],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_12⟩,Passclimb12.valid,via_ok _,?_⟩
+theorem bill_step12 : Bill 12 6 172800000000000000 164000000000000000 := by
+  refine ⟨climb12,186,79,[⟨6,5,4585000000000000,Or.inl Swell.pair_first6x12_5_6_climb⟩,⟨7,5,4585000000000000,Or.inl Swell.pair_first6x12_5_7_climb⟩],
+    via [78706164269521960960, 18764998447104, 65536],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.nearTwin⟩,
+    ⟨Passclimb12.valid.globalCheck,fun b u hu hb ha hv hl =>
+      Passclimb12.valid.charge b u hu hb ha (hv.trans (show 79 ≤ 80 by decide)) hl⟩,
+    via_ok _,?_⟩
   decide +kernel
 
 end Aster71.Tests

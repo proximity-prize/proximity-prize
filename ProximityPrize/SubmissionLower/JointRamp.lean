@@ -312,7 +312,7 @@ theorem fee_rows (m : ℕ) : rows 95 26 (clipped (rowBill m)) = bill m := by
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
   if d ≤ 26 then
     loop (fun c => loop (fun b => g b c d) (95-3*d-2*c+1)) ((95-3*d)/2+1) else 0
-def capacity := clipped (rowArea 132054 (163*178382))
+def capacity := clipped (rowArea 132038 (163*178373))
 def demand := clipped (rowBill 163)
 
 end Aster71.Contact.JointSeed

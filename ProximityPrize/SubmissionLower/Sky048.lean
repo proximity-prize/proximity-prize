@@ -86,10 +86,10 @@ variable {H : Raw} {d w n h : ℕ} {a : Fin 2 → ℕ} {M : Motor}
 variable {P : Ideal R} {g : Decoders} {s : K} {t Γ : Finset K}
 theorem Speed.price (q : Speed M d w a) (hp : P.IsPrime) (hn : dim P = n)
     (ha : ∀ i, 0 < a i ∨ ∃ c : Ω, v (seedSlot slots i) - C c ∈ P)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t) (hon : On g s P Γ)
-    (hc : Reads (point g s) g Γ (includeRaw M.B) (fun i => includeRaw (M.num i)) 136462)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t) (hon : On g s P Γ)
+    (hc : Reads (point g s) g Γ (includeRaw M.B) (fun i => includeRaw (M.num i)) 136482)
     (hb : ∀ z ∈ Γ, eval (point g s z) (includeRaw M.B) ≠ 0) :
-    (Γ.card:ℚ) ≤ 65500^n * mixed P (List.replicate n (tile slots d w a 2)) :=
+    (Γ.card:ℚ) ≤ 65554^n * mixed P (List.replicate n (tile slots d w a 2)) :=
   (Coverage.of_coordinates q.positive (q.positive.trans q.range) ha).price q.range
     q.tile_B (fun i _ => q.tile_G i) hg hh hs hc hb (point_injective g s).injOn
     hp le_rfl hn hon
@@ -101,10 +101,10 @@ theorem implicit_sep (z : K) :
 theorem implicit_price (hw : 1 ≤ w) (hd : w ≤ d)
     (hF : includeRaw H ∈ boxSpace slots Ω d w a) (hp : P.IsPrime) (hn : dim P = n)
     (ha : ∀ i, 0 < a i ∨ ∃ c : Ω, v (seedSlot slots i) - C c ∈ P)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t) (hon : On g s P Γ)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t) (hon : On g s P Γ)
     (hz : ∀ z ∈ Γ, aeval (point g s z) (includeRaw H) = 0)
     (hb : ∀ z ∈ Γ, aeval (point g s z) (pderiv 2 (includeRaw H)) ≠ 0) :
-    (Γ.card:ℚ) ≤ 65500^n *
+    (Γ.card:ℚ) ≤ 65554^n *
       mixed P (List.replicate n (tile slots (2*d) (2*w) (fun i => 2*a i) 2)) := by
   have ha' : ∀ i, 0 < 2*a i ∨ ∃ c : Ω, v (seedSlot slots i) - C c ∈ P := by
     intro i
@@ -150,11 +150,11 @@ theorem pull_jet (hf : F ∈ tile slots d w ![0,0] n) :
   obtain ⟨f,hm,he⟩ := hf
   exact ⟨f,by simp only [tile,mul_zero];exact hm,he⟩
 theorem Speed.jet_price (q : Speed M d w ![0,0]) (hp : J.IsPrime) (hn : dim J = n)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t)
     (hon : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
-    (hc : Reads (point g s) g Γ (includeRaw M.B) (fun i => includeRaw (M.num i)) 136462)
+    (hc : Reads (point g s) g Γ (includeRaw M.B) (fun i => includeRaw (M.num i)) 136482)
     (hb : ∀ z ∈ Γ, eval (point g s z) (includeRaw M.B) ≠ 0) :
-    (Γ.card:ℚ) ≤ 65500^n * mixed J (List.replicate n (tile threeSlots d w (fun _ => 0) 2)) := by
+    (Γ.card:ℚ) ≤ 65554^n * mixed J (List.replicate n (tile threeSlots d w (fun _ => 0) 2)) := by
   obtain ⟨A,hA,ha⟩ := pull_jet q.tile_B
   choose G hG hg' using fun i => pull_jet (q.tile_G i)
   have he : Coverage J threeSlots d w (fun _ => 0) :=
@@ -167,11 +167,11 @@ theorem Speed.jet_price (q : Speed M d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 
   rw [jets_eval,ha];exact hb z hz
 theorem static_price (hw : 1 ≤ w) (hd : w ≤ d)
     (hF : includeRaw H ∈ boxSpace slots Ω d w ![0,0]) (hp : J.IsPrime) (hn : dim J = n)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t)
     (hon : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
     (hz : ∀ z ∈ Γ, aeval (point g s z) (includeRaw H) = 0)
     (hb : ∀ z ∈ Γ, aeval (point g s z) (pderiv 2 (includeRaw H)) ≠ 0) :
-    (Γ.card:ℚ) ≤ 65500^n *
+    (Γ.card:ℚ) ≤ 65554^n *
       mixed J (List.replicate n (tile threeSlots (2*d) (2*w) (fun _ => 0) 2)) := by
   have he : ∀ z ∈ Γ, eval (point g s z) (includeRaw (implicitMotor H).B) ≠ 0 :=
     fun z hz => (implicit_sep _).mpr (hb z hz)
@@ -443,23 +443,23 @@ theorem Shifted.live (q : Shifted f P x g s Γ) (r : BaseReading f P d w) (z : K
   exact (implicit_sep _).mpr (q.sep z hz)
 theorem Shifted.reads (q : Shifted f P x g s Γ) (r : BaseReading f P d w) :
     Reads x g Γ (includeRaw (implicitMotor f).B)
-      (fun i => includeRaw ((implicitMotor f).num i)) 136462 := by
+      (fun i => includeRaw ((implicitMotor f).num i)) 136482 := by
   have he := implicit_reads q.static (fun z hz => (implicit_sep _).mpr (q.sep z hz))
   intro z hz i hi
   rw [q.agrees.static (r.speed.tile_G i) z hz,q.agrees.static r.speed.tile_B z hz]
   exact he z hz i hi
 theorem Shifted.active (q : Shifted f P x g s Γ) (r : BaseReading f P d w) (p : Graph P H) :
     Reads x g Γ (includeRaw (activeMotor H).B)
-      (fun i => includeRaw ((activeMotor H).num i)) 136462 :=
+      (fun i => includeRaw ((activeMotor H).num i)) 136482 :=
   fun z hz i hi => p.recover r.main r.live (q.on z hz) (q.live r z hz) i _
     (q.reads r z hz i hi)
 theorem Speed.mass (q : Speed M d w a)
     (ha : ∀ i, 0 < a i ∨ ∃ c : Ω, v (seedSlot slots i) - C c ∈ J)
     (hp : J.IsPrime) (hn : dim J = n)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t) (hi : Set.InjOn x ↑Γ)
-    (hc : Reads x g Γ (includeRaw M.B) (fun i => includeRaw (M.num i)) 136462)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t) (hi : Set.InjOn x ↑Γ)
+    (hc : Reads x g Γ (includeRaw M.B) (fun i => includeRaw (M.num i)) 136482)
     (hb : ∀ z ∈ Γ, eval (x z) (includeRaw M.B) ≠ 0) :
-    mass x Γ n J ≤ 65500^n * mixed J (List.replicate n (tile slots d w a 2)) :=
+    mass x Γ n J ≤ 65554^n * mixed J (List.replicate n (tile slots d w a 2)) :=
   ((Coverage.of_coordinates q.positive (q.positive.trans q.range) ha).ladder q.range
     q.tile_B (fun i _ => q.tile_G i)).mass_bound hg hh hs hc hb hi hp le_rfl hn
 end Iris71.Geo.Ruling
@@ -564,8 +564,8 @@ theorem slice_thick (hs : ∀ z ∈ u, x z 3 = c) (z : K) (hz : z ∈ u) :
   rw [thick_one,map_sub,aeval_X,aeval_C,hs z hz];exact sub_self _
 theorem slice_main (hp : Parent P false) (hD : Good D) (hs : ∀ z ∈ u, x z 3 = c)
     (hz : ∀ z ∈ u, x z ∈ zeroLocus Ω P)
-    (h : ∀ J : Ideal R, J.IsPrime → dim J = 2 → mass x u 2 J ≤ 65500^2 * mixed J [D,D]) :
-    (u.card:ℚ) ≤ 65500^2 * mixed P [S,D,D] := by
+    (h : ∀ J : Ideal R, J.IsPrime → dim J = 2 → mass x u 2 J ≤ 65554^2 * mixed J [D,D]) :
+    (u.card:ℚ) ≤ 65554^2 * mixed P [S,D,D] := by
   obtain ⟨L,H⟩ := proper_cut (n:=2) hp.prime (seed_first hp.seeds c) hp.size
   have hl : ProperList [D,D] := by simpa [ProperList] using hD
   have hh := mass_cut H hl rfl S_good (slicing_mem c)
@@ -576,10 +576,10 @@ theorem slice_error (hp : Parent P false) (hD : Good D) (hE : Good E)
     (hs : ∀ z ∈ u, x z 3 = c) (hz : ∀ z ∈ u, x z ∈ zeroLocus Ω P)
     (H : Divisor P (g^2) 2 L) (hq : g^2 ∈ D) (hg : ∀ z ∈ u, eval (x z) g = 0)
     (he : ∀ J ∈ L, J.IsPrime → v 3-C c ∉ J)
-    (h : ∀ J : Ideal R, J.IsPrime → dim J = 1 → mass x u 1 J ≤ 65500 * mixed J [E]) :
-    2*(u.card:ℚ) ≤ 65500 * mixed P [D,S,E] := by
+    (h : ∀ J : Ideal R, J.IsPrime → dim J = 1 → mass x u 1 J ≤ 65554 * mixed J [E]) :
+    2*(u.card:ℚ) ≤ 65554 * mixed P [D,S,E] := by
   have hl : ProperList [E] := by simpa [ProperList] using hE
-  have hh : ∀ J ∈ L, mass x u 2 J ≤ 65500 * mixed J [S,E] := by
+  have hh : ∀ J ∈ L, mass x u 2 J ≤ 65554 * mixed J [S,E] := by
     intro J hj
     obtain ⟨hj',_,_,hd⟩ := H.has J hj
     obtain ⟨L',H'⟩ := proper_cut (n:=1) hj' (he J hj hj') hd
@@ -620,19 +620,19 @@ theorem Speed.square (q : Speed M d w e) : includeRaw M.B^2 ∈ tile slots d w e
 theorem Shifted.main (q : Shifted f P x g s Γ) (hp : Parent P false)
     (r : BaseReading f P d w) (p : Graph P H)
     (b₀ : Speed (activeMotor H) k l e) (ha : ∀ i, 0 < e i)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t) (hx : ∀ z ∈ Γ, x z 3 = c)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t) (hx : ∀ z ∈ Γ, x z 3 = c)
     (hn : ∀ z ∈ Γ, eval (x z) (includeRaw (Flow.slope H)) ≠ 0) :
-    (Γ.card:ℚ) ≤ 65500^2 * mixed P [S,tile slots k l e 2,tile slots k l e 2] := by
+    (Γ.card:ℚ) ≤ 65554^2 * mixed P [S,tile slots k l e 2,tile slots k l e 2] := by
   apply slice_main hp (box_good ..) hx q.on
   intro J hj hd
   exact b₀.mass (fun i => .inl (ha i)) hj hd hg hh hs (q.agrees.inj hg hs) (q.active r p) hn
 theorem Shifted.error (q : Shifted f P x g s Γ) (hp : Parent P false)
     (r : BaseReading f P d w) (b₀ : Speed (activeMotor H) k l e)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t) (hx : ∀ z ∈ Γ, x z 3 = c)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t) (hx : ∀ z ∈ Γ, x z 3 = c)
     (hL : Divisor P (includeRaw (Flow.slope H)^2) 2 L)
     (he : ∀ J ∈ L, J.IsPrime → v 3-C c ∉ J)
     (hn : ∀ z ∈ Γ, eval (x z) (includeRaw (Flow.slope H)) = 0) :
-    2*(Γ.card:ℚ) ≤ 65500 * mixed P [tile slots k l e 2,S,tile slots d w ![1,1] 2] := by
+    2*(Γ.card:ℚ) ≤ 65554 * mixed P [tile slots k l e 2,S,tile slots d w ![1,1] 2] := by
   apply slice_error hp (box_good ..) (box_good ..) hx q.on hL b₀.square hn he
   intro J hj hd
   have ha : ∀ i, 0 < (![1,1]: Fin 2 → ℕ) i := by intro i;fin_cases i <;> decide
@@ -640,12 +640,12 @@ theorem Shifted.error (q : Shifted f P x g s Γ) (hp : Parent P false)
     (q.reads r) (q.live r)
   rw [pow_one] at hc;exact hc
 def Core (P : Ideal R) (d w k l : ℕ) (e : Fin 2 → ℕ) :=
-  65500^2 * mixed P [S,tile slots k l e 2,tile slots k l e 2] +
-    65500/2 * mixed P [tile slots k l e 2,S,tile slots d w ![1,1] 2]
+  65554^2 * mixed P [S,tile slots k l e 2,tile slots k l e 2] +
+    65554/2 * mixed P [tile slots k l e 2,S,tile slots d w ![1,1] 2]
 theorem Shifted.core (q : Shifted f P x g s Γ) (hp : Parent P false)
     (r : BaseReading f P d w) (p : Graph P H)
     (b₀ : Speed (activeMotor H) k l e) (ha : ∀ i, 0 < e i)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t) (hx : ∀ z ∈ Γ, x z 3 = c)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t) (hx : ∀ z ∈ Γ, x z 3 = c)
     (hL : Divisor P (includeRaw (Flow.slope H)^2) 2 L)
     (he : ∀ J ∈ L, J.IsPrime → v 3-C c ∉ J) :
     (Γ.card:ℚ) ≤ Core P d w k l e := by
@@ -1063,7 +1063,7 @@ theorem fixed_lift (hp : Parent P false) (_hd : dim (planeIdeal P) = 3)
   refine ⟨a,ha,∅,empty_subset _,?_,fun z hz => (notMem_empty z hz).elim⟩
   have hl : p7000 ≤ planeX F := le_of_not_gt hd
   have hh := card_le_card hs
-  obtain ⟨_,_,_,_,_,_,_,_,hΓ⟩ := pk
+  obtain ⟨_,_,_,_,_,_,_,_,hΓ,_⟩ := pk
   rw [←hΓ] at hh
   rw [card_empty,zero_add]
   exact hh.trans (le_trans (by decide : 250500000000000000 ≤ 546000*p7000^2)
@@ -1165,10 +1165,10 @@ theorem partials_eval (g : Decoders) (s z : K) (f : JetRing) :
     aeval (point g s z) (fromJet f) = aeval (jets g s z) f := by
   rw [aeval_eq_eval,aeval_eq_eval,jets_eval]
 theorem jet_mass (hw : 1 ≤ w) (hd : w ≤ d) (hF : Bound H d w ![0,0])
-    (hp : J.IsPrime) (hn : dim J = 1) (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
+    (hp : J.IsPrime) (hn : dim J = 1) (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, aeval (point g s z) (includeRaw H) = 0)
     (hb : ∀ z ∈ Γ, aeval (point g s z) (pderiv 2 (includeRaw H)) ≠ 0) :
-    mass (jets g s) Γ 1 J ≤ 65500 * mixed J [stage d w] := by
+    mass (jets g s) Γ 1 J ≤ 65554 * mixed J [stage d w] := by
   have he : ∀ z ∈ Γ, eval (point g s z) (includeRaw (implicitMotor H).B) ≠ 0 :=
     fun z hz => (implicit_sep _).mpr (hb z hz)
   have hc := implicit_reads hz he
@@ -1181,7 +1181,7 @@ theorem jet_mass (hw : 1 ≤ w) (hd : w ≤ d) (hF : Bound H d w ![0,0])
   have hh' : Coverage J threeSlots (2*d) (2*w) (fun _ => 0) :=
     Coverage.of_coordinates hq.positive (hq.positive.trans hq.range) (fun i => Fin.elim0 i)
   have hu := hh'.ladder hq.range hA (fun i _ => hG i)
-  rw [←pow_one (65500:ℚ)]
+  rw [←pow_one (65554:ℚ)]
   refine hu.mass_bound hg hh hs ?_ ?_ (jets_inj hg hs) hp le_rfl hn
   · intro z hz i hi
     rw [jets_eval,jets_eval,hg',ha];exact hc z hz i hi

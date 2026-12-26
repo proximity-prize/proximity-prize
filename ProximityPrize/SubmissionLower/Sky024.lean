@@ -144,7 +144,7 @@ end Curve
 theorem Reading.flat (q : Reading (projected k C) D) (hp : C.IsPrime) (hd : dim C = 2)
     (hi : seedIdeal C = ⊥) (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72904) (hu : 101/100*D ≤ 3252) :
+    (hL : P.L ≤ 72936) (hu : 101/100*D ≤ 3252) :
     (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
   have hp' : (projected k C).IsPrime := hp.comap _
   have hd' := projected_dimension hp hd hi k
@@ -386,7 +386,7 @@ structure Panel (C : Ideal R) (P : Phase) (G : Decoders) (b : K) (Γ : Finset K)
   small : surfaceN C < p7000
   samples : On G b C Γ
   packet : ∃ t h, Packet G b t h ∧ Tuning P h ∧ Γ ⊆ t
-  weight : P.L ≤ 72904
+  weight : P.L ≤ 72936
   baseline : (surfaceSheet C size.le Γ.card).Span P 3252
 theorem Panel.flat (a : Panel C P G b Γ) {k : Bool} (qr : Reading (projected k C) D) :
     (surfaceSheet C a.size.le Γ.card).Span P (val 101000000*D) := by
@@ -415,7 +415,7 @@ def lowDegreeN (g : ℕ) := max (10*unit) (timesUp 610000000 g)
 def jetDegreeN (g : ℕ) := timesUp 364500000 g
 def areaCostN (g : ℕ) := max (timesUp 3720000000 g) (timesUp 1330000000 (timesUp g g)+2*unit)
 def graphCostN (g h : ℕ) :=
-  timesUp 215177 (timesUp g g)+timesUp 4368 (timesUp h h)+timesUp 358 (timesUp g h)
+  timesUp 215494 (timesUp g g)+timesUp 4368 (timesUp h h)+timesUp 358 (timesUp g h)
 def invDegreeN (g r v : ℕ) :=
   max (jetDegreeN g) (max (overUp (2*unit) r) (timesUp 182300000 g+overUp (unit+v) (2*r)))
 def Phase.lowRateN (P : Phase) (g : ℕ) :=
@@ -484,7 +484,7 @@ theorem graphRateN_bound {g : ℕ} (h : ℕ) (hg : 0 < val g) :
     val («over» unit (graphCostN g h)) ≤ 1/graphCost (val g) (val h) := by
   have hh : 0 < graphCost (val g) (val h) := by
     unfold graphCost
-    have h₀ := val_pos (show 0 < 215177 by decide)
+    have h₀ := val_pos (show 0 < 215494 by decide)
     have h₁ := val_nn 4368
     have h₂ := val_nn 358
     have h₃ := val_nn h

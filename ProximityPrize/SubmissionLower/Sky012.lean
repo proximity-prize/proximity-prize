@@ -508,7 +508,7 @@ theorem Window.weight_pos (hC : Witness C D) :
 theorem still
     (M : Model) {Γ : Finset K}
     (F : Family M Γ)
-    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5391)
+    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5411)
     (hC : Witness C D)
     (hG0 : Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
       (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))) = 0)
@@ -561,7 +561,7 @@ theorem still
   have hs_inj : Set.InjOn s_of Γ_C := fun γ₁ hγ₁ γ₂ hγ₂ h =>
     F.distinct (hΓ_sub hγ₁) (hΓ_sub hγ₂)
       (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective h)
-  have hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 136462 := fun γ hγ => by
+  have hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 136482 := fun γ hγ => by
     dsimp only [s_of, liftPoly]
     rw [Polynomial.natDegree_map_eq_of_injective (algebraMap K L).injective]
     rcases (F.mark γ (hΓ_sub hγ)).scalar_degree with h0 | hle
@@ -573,7 +573,7 @@ theorem still
     (algebraMap K L).injective.comp P1.node.injective
   let wordL : P1.I → L := fun i => algebraMap K L (M.word i)
   have hagree : ∀ γ ∈ Γ_C,
-      178382 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card := by
+      178373 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card := by
     intro γ hγ
     let B := (F.mark γ (hΓ_sub hγ)).bad
     have hsub : B.support ⊆
@@ -810,11 +810,11 @@ variable (W : Window) {C : Ideal Poly4} {D : ℕ}
 lemma mobile_price (M : Model) (jet : K → Fin 4 → BaseField)
     (h₃ : ∀ γ, jet γ 3 = algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
     (L0 : Cap4) (hC : Witness C D) (hs : Spans C W.front)
-    (heps : 1000*lamMode1 178382 (131071 + M.overhead.toNat) L0 < 129*p7000)
+    (heps : 1000*lamMode1 178373 (131071 + M.overhead.toNat) L0 < 129*p7000)
     (hG_pos : 0 < Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
       (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))))
     (Γ_C : Finset K)
-    (hprep : Prepared W jet Γ_C (lamMode1 178382 (131071 + M.overhead.toNat) L0))
+    (hprep : Prepared W jet Γ_C (lamMode1 178373 (131071 + M.overhead.toNat) L0))
     (hΓ_vanish : ∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (jet γ) f = 0)
     (v_of : K → IsDedekindDomain.HeightOneSpectrum (O_fin (RatFunc L) (FiberX L (CurveK4 C hC))))
     (hv_under : ∀ γ ∈ Γ_C, (v_of γ).asIdeal.under (RatFunc L)[X] =
@@ -825,12 +825,12 @@ lemma mobile_price (M : Model) (jet : K → Fin 4 → BaseField)
       (evalFX hC p - algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
         (baseFieldEquivRatFunc (MvPolynomial.aeval (jet γ) p))) < 1) :
     let k_deg : ℕ := 131071 + M.overhead.toNat
-    let ε : ℚ := 1 - (1000 * (lamMode1 178382 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
+    let ε : ℚ := 1 - (1000 * (lamMode1 178373 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
     (Γ_C.card : ℚ) ≤ max (89 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC) : ℚ) := by
   dsimp only
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode1 178382 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode1 178373 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
   have ha_pos_z : 1 ≤ Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC) :=
     W.weight_pos hC
   let a : ℕ := (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC)).toNat
@@ -928,7 +928,7 @@ lemma mobile_price (M : Model) (jet : K → Fin 4 → BaseField)
   have hpoly_lift : ∀ γ ∈ Γ_rat, ∃ g : L[X],
       (∃ m₀ ∈ S_fin, ∃ hm₀ : m₀ ∈ (C_i γ).1, IsLocalRing.residue (C_i γ).1 ⟨m₀, hm₀⟩ ≠ 0) ∧
       (∀ m ∈ S_fin, ∃ (q : L[X]) (hmC : m ∈ (C_i γ).1) (hXC : Xk L (CurveK4 C hC) ∈ (C_i γ).1),
-        q.natDegree ≤ lamMode1 178382 k_deg L0 ∧
+        q.natDegree ≤ lamMode1 178373 k_deg L0 ∧
         IsLocalRing.residue (C_i γ).1 ⟨m, hmC⟩ =
           Polynomial.aeval (IsLocalRing.residue (C_i γ).1 ⟨Xk L (CurveK4 C hC), hXC⟩)
             (g * q)) := by
@@ -983,10 +983,10 @@ lemma mobile_price (M : Model) (jet : K → Fin 4 → BaseField)
         residue_eq_aeval_of_place_val_lt S hnoX (C_pair γ) _ (g * q) hx_le hx_lt
       exact ⟨q, hmC, hXC, hq_deg, hres⟩
   have hp_pos : 0 < ringChar L := by rw [ringChar_L]; decide
-  have heps_char : 1000 * lamMode1 178382 k_deg L0 < 129 * ringChar L := by
+  have heps_char : 1000 * lamMode1 178373 k_deg L0 < 129 * ringChar L := by
     rw [ringChar_L]; exact heps
   have hcore := core_mode1_surface_bound hnoX hnoZ (CurveK4.tame_K0 C hC) hnef hAA hBB hAB_pos
-    hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178382 k_deg L0)
+    hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178373 k_deg L0)
     heps_char Γ_rat z_of C_i hz_inj hG_lift hpoly_lift Γ_miss.card hmiss_S
   rw [hcard_split, ringChar_L] at hcore
   rw [← ha_cast]

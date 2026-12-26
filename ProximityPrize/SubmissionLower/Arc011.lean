@@ -194,6 +194,9 @@ theorem pair_deg :
 
 theorem fit (hx : x ≤ 37236) : Fit 132056 234388 h.num h.den := by
   let g := b.lift ((baseMap φ).comp ι)
+  suffices h0 : Fit 132038 234370 h.num h.den by
+    refine ⟨h0.num.trans (by decide), h0.den.imp_right (fun hx => ?_)⟩
+    omega
   apply g.fitL.combine g.fitR h.A h.B
   · change b.a + h.A.natDegree ≤ _
     rw [h.pair_deg.1]
