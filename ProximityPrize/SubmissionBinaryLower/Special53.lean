@@ -1,4 +1,57 @@
 import ProximityPrize.SubmissionBinaryLower.Extra53
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+section _FQCerts
+set_option linter.all false
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+open ProximityPrize.SubmissionBinaryLower
+namespace _FC775
+abbrev a:=FQ.E.add
+abbrev s:=FQ.E.sub
+abbrev m:=FQ.E.mul
+abbrev u:=FQ.E.mulr
+abbrev n:=FQ.E.neg
+abbrev v:=FQ.E.v
+abbrev k:=FQ.E.k
+abbrev L:=FQ.R.le
+abbrev T:=FQ.R.lt
+abbrev G:=FQ.R.ge
+abbrev H:=FQ.R.gt
+abbrev E:=FQ.R.eq
+abbrev p:=FQ.C.mk
+abbrev v0:=FQ.E.v 0
+abbrev v1:=FQ.E.v 1
+abbrev v2:=FQ.E.v 2
+abbrev v3:=FQ.E.v 3
+abbrev v4:=FQ.E.v 4
+abbrev v5:=FQ.E.v 5
+abbrev v6:=FQ.E.v 6
+abbrev v7:=FQ.E.v 7
+abbrev v8:=FQ.E.v 8
+abbrev z0:=FQ.E.k 0
+abbrev z1:=FQ.E.k 1
+def r0:=E (m 4 (a (s v0 v1) v2)) (m 0 v3)
+def r1:=E v4 v3
+def r2:=L (k 16) v3
+def r3:=L z0 v5
+def r4:=L (a (s (m 4 v6) (m 3 v7)) v8) (s (m 2 v0) v2)
+def r5:=E v2 (s (a (m 2 v4) v5) v1)
+def r6:=T v1 v2
+def r7:=L z0 v6
+def r8:=L (a v7 v6) z1
+def r9:=L z0 v8
+def r10:=E (m 4 (a (s v0 v1) v2)) (m 1 v3)
+def r11:=T v0 (a (m 4 v1) (k 32))
+def r12:=L (a (m 4 v1) (m 2 v2)) v0
+def r13:=L (k 16) v2
+@[reducible] def c0:List FQ.C:=[p [r11,r12,r13] [1,1,2]]
+@[reducible] def c1:List FQ.C:=[p [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9] [1,(-2),2,1,2,(-1),5,14,6,2],p [r10,r1,r2,r3,r4,r5,r6,r7,r8,r9] [1,(-2),1,1,2,(-1),5,14,6,2]]
+end _FC775
+private theorem _k0:FQ.allOk 3 _FC775.c0=true:=by decide +kernel
+private theorem _k1:FQ.allOk 9 _FC775.c1=true:=by decide +kernel
+private theorem _P{a b:Int}(h:b<a→False):a≤b:=Int.not_lt.mp h
+end _FQCerts
+
 
 set_option linter.all false
 
@@ -393,8 +446,8 @@ theorem Point39.validSphere51row2:Valid51 32 gSpec45 ⟨342977477,488534454,2022
   have va:v≤a:=by clear * - va0 uu;omega
   rcases hmc with hg|⟨hg,cg⟩|⟨hg,cg⟩|⟨hg,cg,cg2⟩
   ·rcases ht hg with ⟨tq,tl,tx,ty⟩|⟨tq,tx,ty⟩|⟨tq,tl,ty⟩|⟨tq,ty⟩|⟨tq,tl,tx,ty⟩|⟨tq,tx,ty⟩|⟨tq,tl,ty,_⟩|⟨tq0,ty0⟩
-   ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
-   ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
+   ·exact False.elim (FQ.f9 _k1 0 tq hg hH ha so hwr hw hv0 hv1a b0)
+   ·exact False.elim (FQ.f9 _k1 1 tq hg hH ha so hwr hw hv0 hv1a b0)
    ·linarith only[hh,hc,hX,he1a,hv0,ha,b0,so,rp,hwr,ext,hg,tq,ty,tl,va0]
    ·have aux0:0≤K-3*v+i-u-18:=by clear * - ua hp hwr src hv1a hv0 hv1 so uv iv hg b0 tq um hh he1a hi;first | omega | lia
     linarith only[hh,hc,hL,hX,he1a,hi,hv0,ha,bi,rp,uu,hwr,hg,tq,ty,aux0]
@@ -526,8 +579,8 @@ theorem Point39.validSphere51row4:Valid51 64 gSpec45 ⟨282280080,404855930,1698
   have va:v≤a:=by clear * - va0 uu;omega
   rcases hmc with hg|⟨hg,cg⟩|⟨hg,cg⟩|⟨hg,cg,cg2⟩
   ·rcases ht hg with ⟨tq,tl,tx,ty⟩|⟨tq,tx,ty⟩|⟨tq,tl,ty⟩|⟨tq,ty⟩|⟨tq,tl,tx,ty⟩|⟨tq,tx,ty⟩|⟨tq,tl,ty,_⟩|⟨tq0,ty0⟩
-   ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
-   ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
+   ·exact False.elim (FQ.f9 _k1 0 tq hg hH ha so hwr hw hv0 hv1a b0)
+   ·exact False.elim (FQ.f9 _k1 1 tq hg hH ha so hwr hw hv0 hv1a b0)
    ·linarith only[hh,hc,hX,he1a,hv0,b0,so,rp,hw,hwr,ext,hg,tq,ty,tl,va0]
    ·have aux0:0≤K+r-2*e-v+4*i-3*u-93:=by clear * - hi ua hv0 b0 hwr ext va ha hp tq he1a um so hh hg uu;first | omega | lia
     linarith only[hh,hc,hL,hX,he1a,hv0,hv1a,so,rp,uu,hwr,ext,hg,tq,ty,aux0]
@@ -658,8 +711,8 @@ theorem Point39.validSphere51row6:Valid51 128 gSpec45 ⟨284149130,403619219,167
   have va:v≤a:=by clear * - va0 uu;omega
   rcases hmc with hg|⟨hg,cg⟩|⟨hg,cg⟩|⟨hg,cg,cg2⟩
   ·rcases ht hg with ⟨tq,tl,tx,ty⟩|⟨tq,tx,ty⟩|⟨tq,tl,ty⟩|⟨tq,ty⟩|⟨tq,tl,tx,ty⟩|⟨tq,tx,ty⟩|⟨tq,tl,ty,_⟩|⟨tq0,ty0⟩
-   ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
-   ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
+   ·exact False.elim (FQ.f9 _k1 0 tq hg hH ha so hwr hw hv0 hv1a b0)
+   ·exact False.elim (FQ.f9 _k1 1 tq hg hH ha so hwr hw hv0 hv1a b0)
    ·linarith only[hh,hc,hX,he1a,hv0,b0,so,rp,hw,hwr,ext,hg,tq,ty,tl,va0]
    ·have aux0:0≤K-2*v+i-71:=by clear * - tq he1a hh iv hwr so ext b0 hg;first | omega | lia
     have aux1:0≤r-e+2*i-116:=by clear * - hwr ha hp tq hv0 hi b0 uu he1a ext ua hg hh so;first | omega | lia
@@ -986,7 +1039,7 @@ theorem beginG53 (t:Window)
   have paid0:=all 16 ⟨1043499360,1483606285,727803222,764886300,859292725,135533047,101667410,0,0,0,3080560000,6448000000,3194642842,0,39801855⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG4816Score62.fee49
   simp only[Weight.score] at paid0
   have level:16≤ H:=by clear * - hh;omega
-  have b0:4*zDen+32≤ degY:=by linarith only[minY,level]
+  have b0:4*zDen+32≤ degY:=by exact _P fun z=>FQ.f3 _k0 0 z minY level
   rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
   ·rw[max_eq_left cut] at hs41
    have q0:3130403323155584+2085270080*zDen+2465798898*degY+12322240000*nThree+12778571368*nOne≤2086998720*(degK-4*db-2*dt)+5934425140*(degU-db-dt)+2911212888*(degR-db)+25792000000*nLow:=by

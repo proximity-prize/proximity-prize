@@ -11,7 +11,7 @@ variable {i b v k r e w g a z u n D d:ℤ} {j l:ℕ}
 private theorem claimone0 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:2∣d) (dp:-2≤d∧(d<0 → (k-r+w)%4=2))
   (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k) (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zl : -(k-r+w)≤d∨k-r+w≤d) :
-  0≤5*k+5*r-3*e-1*w-5*g+13*i-12*v+5*d:=by
+  0≤5*k+5*r-3*e-1*w-5*g+13*i-13*v+5*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have h0 : 0 ≤ i := by clear * - ii;omega
  have h2 : 0 ≤ b := by clear * - bn;omega
@@ -30,7 +30,7 @@ private theorem claimone0 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h28 : 0 ≤ r-2*v := by omega
  have h31 : 0 ≤ k+w+i-v := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((5)*k+(5)*r+(-3)*e+(-1)*w+(-5)*g+(13)*i+(-12)*v+(5)*d) := by clear * - bad65;omega
+ have bad : 0 ≤ -1-((5)*k+(5)*r+(-3)*e+(-1)*w+(-5)*g+(13)*i+(-13)*v+(5)*d) := by clear * - bad65;omega
  rcases h24 with h24|h24
  ·rcases h22 with h22|h22
   ·linarith only[bad,h0,h19,h20,h22,h24,h27,h28]
@@ -39,11 +39,11 @@ private theorem claimone0 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   ·linarith only[bad,h19,h22,h24,h25,h31,h8]
   ·rcases lt_or_ge ((r-e)/2) (1) with hh3|hh3
    ·linarith only[h11,h22,h6,hh3]
-   ·linarith only[bad,h0,h11,h17,h19,h2,h24,h26,h6,h9,hh3]
+   ·omega
 private theorem claimone1 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:2∣d) (dp:-2≤d∧(d<0 → (k-r+w)%4=2))
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) :
-  0≤5*k+5*r-3*e-1*w-5*g+13*i-12*v+5*d:=by
+  0≤5*k+5*r-3*e-1*w-5*g+13*i-13*v+5*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have h0 : 0 ≤ i := by clear * - ii;omega
  have h2 : 0 ≤ b := by clear * - bn;omega
@@ -56,14 +56,14 @@ private theorem claimone1 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h21 : 0 ≤ r-g := by omega
  have h22 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((5)*k+(5)*r+(-3)*e+(-1)*w+(-5)*g+(13)*i+(-12)*v+(5)*d) := by clear * - bad65;omega
+ have bad : 0 ≤ -1-((5)*k+(5)*r+(-3)*e+(-1)*w+(-5)*g+(13)*i+(-13)*v+(5)*d) := by clear * - bad65;omega
  rcases h22 with h22|h22
  ·linarith only[bad,h0,h17,h19,h2,h21,h22,h4,h6,h9]
  ·linarith only[bad,h0,h17,h19,h2,h22,h4,h6,h8,h9]
 private theorem claimone2 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:2∣d) (dp:-2≤d∧(d<0 → (k-r+w)%4=2))
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) :
-  0≤5*k+5*r-3*e-1*w-5*g+13*i-12*v+5*d:=by
+  0≤5*k+5*r-3*e-1*w-5*g+13*i-13*v+5*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have h2 : 0 ≤ b := by clear * - bn;omega
  have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
@@ -76,14 +76,14 @@ private theorem claimone2 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h24 : 0 ≤ d+r+2*i-g-e := by omega
  have h26 : 0 ≤ k+i-3*v := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((5)*k+(5)*r+(-3)*e+(-1)*w+(-5)*g+(13)*i+(-12)*v+(5)*d) := by clear * - bad65;omega
+ have bad : 0 ≤ -1-((5)*k+(5)*r+(-3)*e+(-1)*w+(-5)*g+(13)*i+(-13)*v+(5)*d) := by clear * - bad65;omega
  rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
  ·linarith only[h11,h6,h7,hh0]
  ·linarith only[bad,h11,h2,h21,h23,h24,h26,h4,h9,hh0]
 private theorem claimone3 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:2∣d) (dp:-2≤d∧(d<0 → (k-r+w)%4=2))
   (ge:4≤g) (ve:v=1→e=1) (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v) (va:v=1→a=1) (wp:5*w≤4*g+4*r-2*e+5*i+2) :
-  0≤5*k+5*r-3*e-1*w-5*g+13*i-12*v+5*d:=by
+  0≤5*k+5*r-3*e-1*w-5*g+13*i-13*v+5*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have h0 : 0 ≤ i := by clear * - ii;omega
  have h2 : 0 ≤ b := by clear * - bn;omega
@@ -115,7 +115,7 @@ private theorem claimone3 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   clear * - ze wm ie
   omega
  by_contra! bad65
- have bad : 0 ≤ -1-((5)*k+(5)*r+(-3)*e+(-1)*w+(-5)*g+(13)*i+(-12)*v+(5)*d) := by clear * - bad65;omega
+ have bad : 0 ≤ -1-((5)*k+(5)*r+(-3)*e+(-1)*w+(-5)*g+(13)*i+(-13)*v+(5)*d) := by clear * - bad65;omega
  rcases h18 with h18|h18
  ·linarith only[bad,h0,h10,h18,h19,h2,h21,h22,h23,h6,h9]
  ·rcases lt_or_ge r (11) with hh1|hh1
@@ -135,7 +135,7 @@ private theorem claimone3 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
       ·rcases lt_or_ge ((k-r+w)/4) (5) with hh6|hh6
        ·linarith only[bad,h0,h10,h17,h18,h2,h21,h24,h6,h9,hh3,hh6]
        ·linarith only[h14,h18,hh4,hh6]
-      ·linarith only[bad,h0,h11,h14,h17,h2,h21,h24,h4,h6,h9,hh2,hh4]
+      ·omega
      ·rcases lt_or_ge (g/16) (2) with hh5|hh5
       ·linarith only[bad,h0,h11,h13,h14,h17,h2,h22,h5,h9,hh2,hh4,hh5]
       ·rcases lt_or_ge r (22) with hh6|hh6
@@ -146,7 +146,7 @@ private theorem claimone3 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
          ·linarith only[bad,h0,h10,h11,h17,h2,h21,h25,h3,h6,h9,hh7]
          ·linarith only[bad,h0,h10,h17,h2,h21,h22,h25,h3,h9,hh6]
 theorem frllone65 (ft:Frame j l i b v k r e w g a z u n D) (hj:4≤j) (hl:1≤l) (lj:l+3≤j) (h:l=1) :
-  0≤5*k+5*r-3*e-1*w-5*g+13*i-12*v+5*((2:ℤ)^l*D):=by
+  0≤5*k+5*r-3*e-1*w-5*g+13*i-13*v+5*((2:ℤ)^l*D):=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  have dv16:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ hj) gd
  have dv8:g%8=0:=by omega

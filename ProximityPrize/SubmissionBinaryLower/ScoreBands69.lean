@@ -1,6 +1,250 @@
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
+section _FQCerts
+set_option linter.all false
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+open ProximityPrize.SubmissionBinaryLower
+namespace _FC752
+abbrev a:=FQ.E.add
+abbrev s:=FQ.E.sub
+abbrev m:=FQ.E.mul
+abbrev u:=FQ.E.mulr
+abbrev n:=FQ.E.neg
+abbrev v:=FQ.E.v
+abbrev k:=FQ.E.k
+abbrev L:=FQ.R.le
+abbrev T:=FQ.R.lt
+abbrev G:=FQ.R.ge
+abbrev H:=FQ.R.gt
+abbrev E:=FQ.R.eq
+abbrev p:=FQ.C.mk
+abbrev v0:=FQ.E.v 0
+abbrev v1:=FQ.E.v 1
+abbrev v2:=FQ.E.v 2
+abbrev v3:=FQ.E.v 3
+abbrev v4:=FQ.E.v 4
+abbrev v5:=FQ.E.v 5
+abbrev v6:=FQ.E.v 6
+abbrev v7:=FQ.E.v 7
+abbrev v8:=FQ.E.v 8
+abbrev z0:=FQ.E.k 0
+abbrev z1:=FQ.E.k 1
+def r0:=L (m 2 (k 64)) (m 4 (a (s v0 v1) v2))
+def r1:=L (m 4 (a (s v0 v1) v2)) (k 64)
+def r2:=L z0 v0
+def r3:=L z0 v1
+def r4:=L z0 v2
+def r5:=L (a (s (m 4 v0) (m 3 v3)) v2) (s (m 2 v4) v5)
+def r6:=L (k 64) v6
+def r7:=L (a v3 v0) v7
+def r8:=E v5 (s (a (m 2 v6) v1) v8)
+def r9:=E (m 4 (a (s v4 v8) v5)) (m 5 (k 64))
+def r10:=L (m 2 (a (k 21) z1)) (s v8 v7)
+def r11:=L v8 (k 44)
+def r12:=L v0 z1
+def r13:=G (m 2 (s (m 3 v1) (m 2 v2))) (a (m 3 (s v3 v4)) v0)
+def r14:=E v5 (s (a (m 2 v2) v3) v1)
+def r15:=E v2 (k 64)
+def r16:=E (m 4 (a (s v6 v1) v5)) (m 6 (k 64))
+def r17:=L v7 z0
+def r18:=L (k 2) (s (a (m 3 v0) v7) (m 2 v4))
+def r19:=L v6 (k 53)
+def r20:=L (a v1 v0) v2
+def r21:=G (m 2 (s (m 3 v3) (m 2 v4))) (a (m 3 (s v5 v1)) v2)
+def r22:=E v6 (s (a (m 2 v4) v5) v3)
+def r23:=E v4 (k 64)
+def r24:=E (m 4 (a (s v7 v3) v6)) (m 6 (k 64))
+def r25:=L v7 (k 53)
+def r26:=L v2 z0
+def r27:=L v0 (k 44)
+def r28:=L (a z0 z1) v1
+def r29:=L (m 2 (a (k 21) z1)) (s v0 v1)
+def r30:=L v0 z0
+def r31:=L (k 2) v0
+def r32:=L (m 7 (k 64)) (m 4 (a (s v6 v1) v5))
+def r33:=L v6 (k 69)
+def r34:=L (m 7 (k 64)) (m 4 (a (s v7 v3) v6))
+def r35:=L v7 (k 69)
+def r36:=L v1 v2
+def r37:=L v3 z0
+def r38:=L (k 2) (s (a (m 3 v0) v3) (m 2 v2))
+def r39:=L (a v1 v0) z1
+def r40:=L v7 (k 52)
+def r41:=L (k 128) v0
+def r42:=L v2 (k 129)
+def r43:=E v1 (m 2 v0)
+def r44:=E v1 (m 3 v0)
+def r45:=L (m 4 v0) v1
+def r46:=L v0 v1
+def r47:=E (m 4 (a (s v2 v3) v4)) (m 2 v0)
+def r48:=L (a (m 2 v1) v5) (a v4 v3)
+def r49:=L v3 (k 129)
+def r50:=E v5 z1
+def r51:=L (k 4) (s (m 2 v2) v4)
+def r52:=L (m 16 (a (k 8) z1)) v2
+def r53:=L v1 (k 145)
+def r54:=E v0 (m 2 v2)
+def r55:=E v0 (m 3 v2)
+def r56:=L (m 4 v2) v0
+def r57:=L (m 16 (a (k 8) z1)) v0
+def r58:=L v3 (k 145)
+def r59:=L (m 16 (a (k 9) z1)) v2
+def r60:=L v1 (k 161)
+def r61:=L (m 16 (a (k 9) z1)) v0
+def r62:=L v3 (k 161)
+def r63:=L (m 16 (a (k 10) z1)) v0
+def r64:=L v3 (k 177)
+def r65:=E (m 4 (a (s v1 v2) v3)) (m 2 v4)
+def r66:=L (m 16 (a (k 10) z1)) v4
+def r67:=L (a (k 177) z1) v2
+def r68:=L (s (a v1 v3) v0) (m 2 (k 132))
+def r69:=L (m 16 (a (k 11) z1)) v0
+def r70:=L v3 (k 193)
+def r71:=L (m 16 (a (k 11) z1)) v4
+def r72:=L (a (k 193) z1) v2
+def r73:=L (s (a v1 v3) v0) (m 2 (k 144))
+def r74:=L (m 16 (a (k 12) z1)) v0
+def r75:=L v3 (k 209)
+def r76:=L (m 16 (a (k 12) z1)) v4
+def r77:=L (a (k 209) z1) v2
+def r78:=L (s (a v1 v3) v0) (m 2 (k 156))
+def r79:=L (m 16 (a (k 13) z1)) v0
+def r80:=L v3 (k 225)
+def r81:=L (m 16 (a (k 13) z1)) v4
+def r82:=L (a (k 225) z1) v2
+def r83:=L (s (a v1 v3) v0) (m 2 (k 168))
+def r84:=L (m 16 (a (k 14) z1)) v0
+def r85:=L v3 (k 241)
+def r86:=L (m 16 (a (k 14) z1)) v4
+def r87:=L (a (k 241) z1) v2
+def r88:=L (s (a v1 v3) v0) (m 2 (k 180))
+def r89:=L (m 16 (a (k 15) z1)) v0
+def r90:=L v3 (k 257)
+def r91:=L (m 16 (a (k 15) z1)) v4
+def r92:=L (a (k 257) z1) v2
+def r93:=L (s (a v1 v3) v0) (m 2 (k 192))
+def r94:=L (m 16 (a (k 16) z1)) v0
+def r95:=L v3 (k 273)
+def r96:=L (m 16 (a (k 16) z1)) v4
+def r97:=L (a (k 273) z1) v2
+def r98:=L (s (a v1 v3) v0) (m 2 (k 204))
+def r99:=L (m 16 (a (k 17) z1)) v0
+def r100:=L v3 (k 289)
+def r101:=L (m 16 (a (k 17) z1)) v4
+def r102:=L (a (k 289) z1) v2
+def r103:=L (s (a v1 v3) v0) (m 2 (k 216))
+def r104:=L (m 16 (a (k 18) z1)) v0
+def r105:=L v3 (k 305)
+def r106:=L (m 16 (a (k 18) z1)) v4
+def r107:=L (a (k 305) z1) v2
+def r108:=L (s (a v1 v3) v0) (m 2 (k 228))
+def r109:=L (m 16 (a (k 19) z1)) v0
+def r110:=L v3 (k 321)
+def r111:=L (m 16 (a (k 20) z1)) v0
+def r112:=L v3 (k 337)
+def r113:=L (m 16 (a (k 21) z1)) v0
+def r114:=L v3 (k 353)
+def r115:=L (m 16 (a (k 22) z1)) v0
+def r116:=L v3 (k 369)
+def r117:=L (k 2) v1
+def r118:=L (s v1 v0) (m 2 z0)
+def r119:=L v1 z0
+def r120:=L (k 2) (s (a (m 3 v2) v1) (m 2 v0))
+def r121:=L v0 (a z1 (s v0 v1))
+def r122:=L (s v0 v1) (m 2 z0)
+def r123:=L (a v2 v1) z1
+def r124:=L z0 v3
+def r125:=G (m 2 (s (m 3 v4) (m 2 v5))) (a (m 3 (s v3 v2)) v0)
+def r126:=E v6 (s (a (m 2 v5) v3) v4)
+def r127:=E v5 (m 3 v7)
+def r128:=L (m 4 (a (k 88) z1)) (a (s (s v6 v4) v3) (m 2 v0))
+def r129:=L v7 (m 16 (k 11))
+def r130:=L (m 4 (a (k 96) z1)) (a (s (s v6 v4) v3) (m 2 v0))
+def r131:=L v7 (m 16 (k 12))
+def r132:=L (m 4 (a (k 104) z1)) (a (s (s v6 v4) v3) (m 2 v0))
+def r133:=L v7 (m 16 (k 13))
+def r134:=L (m 4 (a (k 112) z1)) (a (s (s v6 v4) v3) (m 2 v0))
+def r135:=L v7 (m 16 (k 14))
+def r136:=L (m 4 (a (k 120) z1)) (a (s (s v6 v4) v3) (m 2 v0))
+def r137:=L v7 (m 16 (k 15))
+def r138:=L (m 4 (a (k 128) z1)) (a (s (s v6 v4) v3) (m 2 v0))
+def r139:=L v7 (m 16 (k 16))
+def r140:=L (m 4 (a (k 144) z1)) (a (s (s v6 v4) v3) (m 2 v0))
+def r141:=L v7 (m 16 (k 18))
+def r142:=L (m 4 (a (k 152) z1)) (a (s (s v6 v4) v3) (m 2 v0))
+def r143:=L v7 (m 16 (k 19))
+def r144:=L (a v1 v2) z1
+def r145:=E v3 (s (a (m 2 v4) v5) v6)
+def r146:=L v3 (s (a (m 2 v6) v1) (m 4 v2))
+def r147:=E v4 (m 3 v7)
+def r148:=E v2 z1
+def r149:=L (m 4 (a (k 87) z1)) (a (s (s v3 v6) v5) (m 2 v0))
+def r150:=L (m 4 (a (k 95) z1)) (a (s (s v3 v6) v5) (m 2 v0))
+def r151:=L (m 4 (a (k 103) z1)) (a (s (s v3 v6) v5) (m 2 v0))
+def r152:=L (m 4 (a (k 111) z1)) (a (s (s v3 v6) v5) (m 2 v0))
+def r153:=L (m 4 (a (k 119) z1)) (a (s (s v3 v6) v5) (m 2 v0))
+def r154:=L (m 4 (a (k 127) z1)) (a (s (s v3 v6) v5) (m 2 v0))
+def r155:=L (s (s v6 v4) v0) (m 2 (n (k 168)))
+def r156:=L v7 (m 16 (k 21))
+def r157:=L (s (s v6 v4) v0) (m 2 (n (k 176)))
+def r158:=L v7 (m 16 (k 22))
+def r159:=L (s (s v6 v4) v0) (m 2 (n (k 184)))
+def r160:=L v7 (m 16 (k 23))
+def r161:=L (s (s v6 v4) v0) (m 2 (n (k 192)))
+def r162:=L v7 (m 16 (k 24))
+def r163:=L (m 2 v0) v1
+def r164:=E v1 v0
+def r165:=E v1 (s (a (m 2 v2) v3) v4)
+def r166:=E v2 (m 3 v5)
+def r167:=L (m 4 (a (k 128) z1)) (a (a v6 v3) (m 2 v0))
+def r168:=L (s (s (m 3 v4) (m 2 v2)) v0) (m 2 (n z1))
+def r169:=L (m 2 (a (s v6 v4) v1)) (u v5 8)
+def r170:=L v5 (m 16 (k 16))
+def r171:=E v1 (m 3 v2)
+def r172:=L (m 2 (a (n z1) z1)) (s (s (m 3 v3) (m 2 v1)) v0)
+def r173:=L (s (s v3 v1) v0) (m 2 (n (k 137)))
+def r174:=L v2 (m 16 (k 17))
+def r175:=L (s (s v3 v1) v0) (m 2 (n (k 145)))
+def r176:=L v2 (m 16 (k 18))
+def r177:=L (s (s v3 v1) v0) (m 2 (n (k 153)))
+def r178:=L v2 (m 16 (k 19))
+def r179:=L (s (s v3 v1) v0) (m 2 (n (k 161)))
+def r180:=L v2 (m 16 (k 20))
+def r181:=L (s (s v3 v1) v0) (m 2 (n (k 169)))
+def r182:=L v2 (m 16 (k 21))
+def r183:=L (s (s v3 v1) v0) (m 2 (n (k 177)))
+def r184:=L v2 (m 16 (k 22))
+def r185:=L (s (s v3 v1) v0) (m 2 (n (k 185)))
+def r186:=L v2 (m 16 (k 23))
+def r187:=L (s (s v3 v1) v0) (m 2 (n (k 193)))
+def r188:=L v2 (m 16 (k 24))
+def r189:=L (s (s v3 v1) v0) (m 2 (n (k 201)))
+def r190:=L v2 (m 16 (k 25))
+def r191:=L (s (s v3 v1) v0) (m 2 (n (k 209)))
+def r192:=L v2 (m 16 (k 26))
+@[reducible] def c0:List FQ.C:=[p [r30,r31] [1,1]]
+@[reducible] def c1:List FQ.C:=[p [r27,r28,r29] [1,1,1],p [r12,r117,r118] [1,1,1],p [r121,r31,r122] [1,1,1],p [r41,r163,r164] [1,1,1]]
+@[reducible] def c2:List FQ.C:=[p [r0,r1] [1,1],p [r41,r36,r42,r43] [2,1,1,(-1)],p [r41,r36,r42,r44] [3,1,1,(-1)],p [r41,r36,r42,r45] [4,1,1,1],p [r46,r52,r53,r54] [1,2,1,(-1)],p [r46,r52,r53,r55] [1,3,1,(-1)],p [r46,r52,r53,r56] [1,4,1,1],p [r46,r59,r60,r54] [1,2,1,(-1)],p [r46,r59,r60,r55] [1,3,1,(-1)],p [r46,r59,r60,r56] [1,4,1,1],p [r2,r119,r120,r26] [2,1,1,3]]
+@[reducible] def c3:List FQ.C:=[p [r12,r36,r37,r38,r28] [3,2,1,1,2],p [r12,r171,r172,r173,r174] [2,1,1,3,3],p [r12,r171,r172,r175,r176] [2,1,1,3,3],p [r12,r171,r172,r177,r178] [2,1,1,3,3],p [r12,r171,r172,r179,r180] [2,1,1,3,3],p [r12,r171,r172,r181,r182] [2,1,1,3,3],p [r12,r171,r172,r183,r184] [2,1,1,3,3],p [r12,r171,r172,r185,r186] [2,1,1,3,3],p [r12,r171,r172,r187,r188] [2,1,1,3,3],p [r12,r171,r172,r189,r190] [2,1,1,3,3],p [r12,r171,r172,r191,r192] [2,1,1,3,3]]
+@[reducible] def c4:List FQ.C:=[p [r12,r65,r66,r67,r68] [4,(-1),2,4,4],p [r12,r65,r71,r72,r73] [4,(-1),2,4,4],p [r12,r65,r76,r77,r78] [4,(-1),2,4,4],p [r12,r65,r81,r82,r83] [4,(-1),2,4,4],p [r12,r65,r86,r87,r88] [4,(-1),2,4,4],p [r12,r65,r91,r92,r93] [4,(-1),2,4,4],p [r12,r65,r96,r97,r98] [4,(-1),2,4,4],p [r12,r65,r101,r102,r103] [4,(-1),2,4,4],p [r12,r65,r106,r107,r108] [4,(-1),2,4,4]]
+@[reducible] def c5:List FQ.C:=[p [r41,r46,r47,r48,r49,r50,r51] [10,12,1,6,10,(-6),2],p [r46,r47,r48,r57,r58,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r61,r62,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r63,r64,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r69,r70,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r74,r75,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r79,r80,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r84,r85,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r89,r90,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r94,r95,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r99,r100,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r104,r105,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r109,r110,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r111,r112,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r113,r114,r50,r51] [12,1,6,10,10,(-6),2],p [r46,r47,r48,r115,r116,r50,r51] [12,1,6,10,10,(-6),2]]
+@[reducible] def c6:List FQ.C:=[p [r12,r165,r166,r167,r168,r169,r170] [16,(-6),(-4),6,4,3,12]]
+@[reducible] def c7:List FQ.C:=[p [r12,r13,r14,r15,r16,r17,r18,r19] [14,4,12,8,(-3),6,6,12],p [r2,r20,r21,r22,r23,r24,r25,r26] [12,12,4,12,8,(-3),12,8],p [r12,r13,r14,r15,r32,r18,r17,r33] [14,4,12,8,3,6,6,12],p [r2,r20,r21,r22,r23,r34,r35,r26] [12,12,4,12,8,3,12,8],p [r2,r39,r20,r21,r22,r23,r24,r40] [12,8,4,4,12,8,(-3),12],p [r12,r3,r123,r124,r125,r126,r127,r128,r129] [5,3,3,3,1,3,2,3,6],p [r12,r3,r123,r124,r125,r126,r127,r130,r131] [5,3,3,3,1,3,2,3,6],p [r12,r3,r123,r124,r125,r126,r127,r132,r133] [5,3,3,3,1,3,2,3,6],p [r12,r3,r123,r124,r125,r126,r127,r134,r135] [5,3,3,3,1,3,2,3,6],p [r12,r3,r123,r124,r125,r126,r127,r136,r137] [5,3,3,3,1,3,2,3,6],p [r12,r3,r123,r124,r125,r126,r127,r138,r139] [5,3,3,3,1,3,2,3,6],p [r12,r3,r123,r124,r125,r126,r127,r140,r141] [5,3,3,3,1,3,2,3,6],p [r12,r3,r123,r124,r125,r126,r127,r142,r143] [5,3,3,3,1,3,2,3,6],p [r12,r144,r145,r146,r147,r148,r50,r149,r129] [6,2,1,2,2,(-10),(-2),3,6],p [r12,r144,r145,r146,r147,r148,r50,r150,r131] [6,2,1,2,2,(-10),(-2),3,6],p [r12,r144,r145,r146,r147,r148,r50,r151,r133] [6,2,1,2,2,(-10),(-2),3,6],p [r12,r144,r145,r146,r147,r148,r50,r152,r135] [6,2,1,2,2,(-10),(-2),3,6],p [r12,r144,r145,r146,r147,r148,r50,r153,r137] [6,2,1,2,2,(-10),(-2),3,6],p [r12,r144,r145,r146,r147,r148,r50,r154,r139] [6,2,1,2,2,(-10),(-2),3,6],p [r12,r144,r145,r146,r147,r148,r50,r155,r156] [3,1,(-1),1,1,(-5),(-1),3,3],p [r12,r144,r145,r146,r147,r148,r50,r157,r158] [3,1,(-1),1,1,(-5),(-1),3,3],p [r12,r144,r145,r146,r147,r148,r50,r159,r160] [3,1,(-1),1,1,(-5),(-1),3,3],p [r12,r144,r145,r146,r147,r148,r50,r161,r162] [3,1,(-1),1,1,(-5),(-1),3,3]]
+@[reducible] def c8:List FQ.C:=[p [r2,r3,r4,r5,r6,r7,r8,r9,r10,r11] [14,6,2,2,12,6,(-6),1,6,16]]
+end _FC752
+private theorem _k0:FQ.allOk 1 _FC752.c0=true:=by decide +kernel
+private theorem _k1:FQ.allOk 2 _FC752.c1=true:=by decide +kernel
+private theorem _k2:FQ.allOk 3 _FC752.c2=true:=by decide +kernel
+private theorem _k3:FQ.allOk 4 _FC752.c3=true:=by decide +kernel
+private theorem _k4:FQ.allOk 5 _FC752.c4=true:=by decide +kernel
+private theorem _k5:FQ.allOk 6 _FC752.c5=true:=by decide +kernel
+private theorem _k6:FQ.allOk 7 _FC752.c6=true:=by decide +kernel
+private theorem _k7:FQ.allOk 8 _FC752.c7=true:=by decide +kernel
+private theorem _k8:FQ.allOk 9 _FC752.c8=true:=by decide +kernel
+end _FQCerts
+
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -743,7 +987,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
     ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 1 z0x0 d1x0 h.so h.q.hv.2 ie av h.q.hL h.b0 h.cz h.q.ha un hg z0x1 ut cm ζ
    ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 2 z0x0 h.so ie uv h.q.hL h.q.hi h.b0 h.cz un z0x1 d0x0 ut cm gr ζ
   ·rcases hp with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[z0x0,d0x0]
+   ·exact False.elim (FQ.f3 _k2 0 z0x0 d0x0)
    ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 3 her h.so ie uv h.q.hi h.b0 h.cz d0x1 un z0x0 ut z0x2 cm gr ζ
    ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 4 her ie uv h.q.hL h.q.hi h.b0 h.cz un ut d0x0 z0x2 cm gr hw ζ
   ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 5 her ie uv h.q.hL h.q.hi h.b0 h.cz un z0x2 ut z0x0 cm gr hw ζ
@@ -797,7 +1041,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
     ·exact False.elim (FQ.f9 bc69k9z0 0 wax0 high.eq h.so h.q.hv.2 h.b0 h.q.hv.1 h.q.ha hg d0x0 h.q.he.2)
     ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
      ·rcases step53 r (44) with d2x0|d2x0
-      ·linarith only[h.q.hv.1,h.q.ha,h.b0,h.so,hg,ie,high.eq,wax0,d0x0,d2x0]
+      ·exact False.elim (FQ.f9 _k8 0 h.q.hv.1 h.q.ha h.b0 h.so hg ie high.eq wax0 d0x0 d2x0)
       ·rcases splitGap53 h.q.hp (by decide) (22) with d3x0|d3x0
        ·rcases step53 w (83) with d4x0|d4x0
         ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 8 wax0 g0x0 d2x0 h.q.hL h.q.hi h.b0 h.cz un h.q.hc wax2 ut d3x0 d1x0 d4x0 ζ
@@ -821,7 +1065,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
        ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 13 wax0 g0x0 high.eq d3x0 h.b0 h.cz wax1 h.q.ha h.q.hc h.pay.pole.1 wax2 ut d1x2 d2x0 d0x0 ζ
       ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 14 wax0 g0x0 high.eq d1x1 h.q.hi h.b0 h.cz wax1 h.q.he.1 h.q.hc h.pay.pole.1 wax2 d2x0 ut d0x0 ζ
      ·rcases step53 k (53) with d2x0|d2x0
-      ·linarith only[h.q.he.2,lm,high.eq,g0x0,wax0,d0x0,d1x1,d2x0]
+      ·exact False.elim (FQ.f8 _k7 0 h.q.he.2 lm high.eq g0x0 wax0 d0x0 d1x1 d2x0)
       ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 15 wax0 high.eq d2x0 h.q.hi h.b0 h.cz wax1 h.q.ha h.q.hc h.pay.pole.1 hg wax2 ut d1x2 d0x0 ζ
      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
       ·exact False.elim (FQ.f8 bc69k8z0 2 high.eq lm ie h.q.hv.1 d1x1 d2x0 ay)
@@ -830,7 +1074,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
         ·exact False.elim (FQ.f7 bc69k7z0 2 lm h.q.hv.2 ie h.q.hv.1 hg d2x0 ya d4x0)
         ·rcases step53 k (53) with d5x0|d5x0
          ·rcases step53 e (0) with d6x0|d6x0
-          ·linarith only[h.q.hv.1,ie,lm,high.eq,g0x0,wax0,d5x0,d6x0]
+          ·exact False.elim (FQ.f8 _k7 1 h.q.hv.1 ie lm high.eq g0x0 wax0 d5x0 d6x0)
           ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 16 wax0 g0x0 high.eq lm d6x0 d4x0 h.b0 h.cz wax1 h.q.hc h.pay.pole.1 wax2 ut d1x2 d0x0 ζ
          ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z0 4 wax0 g0x0 high.eq d5x0 h.q.hi h.b0 h.cz wax1 h.q.he.1 h.q.hc h.pay.pole.1 wax2 ut d1x3 d3x0 d0x0 ζ
        ·rcases step53 w (86) with d4x0|d4x0
@@ -840,7 +1084,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
           ·exact False.elim (FQ.f7 bc69k7z0 3 high.eq g0x0 lm d4x0 ie h.q.hv.1 d5x0 d6x0)
           ·rcases splitGap53 h.q.hp (by decide) (21) with d7x0|d7x0
            ·exact False.elim (FQ.f8 bc69k8z0 3 high.eq lm d4x0 h.q.hv.2 h.q.hv.1 d2x0 d7x0 ya h.q.he.2)
-           ·linarith only[d5x0,d6x0,d7x0]
+           ·exact False.elim (FQ.f2 _k1 0 d5x0 d6x0 d7x0)
          ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 10 wax0 g0x0 d5x0 h.q.hi h.b0 h.cz wax1 h.q.he.1 h.q.hc h.pay.pole.1 wax2 ut high.w5 d0x0 ζ
      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
       ·exact False.elim (FQ.f8 bc69k8z0 2 high.eq lm ie h.q.hv.1 d1x1 d2x0 ay)
@@ -849,7 +1093,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
         ·exact False.elim (FQ.f7 bc69k7z0 2 lm h.q.hv.2 ie h.q.hv.1 hg d2x0 ya d4x0)
         ·rcases step53 k (53) with d5x0|d5x0
          ·rcases step53 e (0) with d6x0|d6x0
-          ·linarith only[h.q.hv.1,ie,lm,high.eq,g0x0,wax0,d5x0,d6x0]
+          ·exact False.elim (FQ.f8 _k7 1 h.q.hv.1 ie lm high.eq g0x0 wax0 d5x0 d6x0)
           ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 16 wax0 g0x0 high.eq lm d6x0 d4x0 h.b0 h.cz wax1 h.q.hc h.pay.pole.1 wax2 ut d1x2 d0x0 ζ
          ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z0 4 wax0 g0x0 high.eq d5x0 h.q.hi h.b0 h.cz wax1 h.q.he.1 h.q.hc h.pay.pole.1 wax2 ut d1x3 d3x0 d0x0 ζ
        ·rcases step53 w (86) with d4x0|d4x0
@@ -859,10 +1103,10 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
           ·exact False.elim (FQ.f7 bc69k7z0 3 high.eq g0x0 lm d4x0 ie h.q.hv.1 d5x0 d6x0)
           ·rcases splitGap53 h.q.hp (by decide) (21) with d7x0|d7x0
            ·exact False.elim (FQ.f8 bc69k8z0 3 high.eq lm d4x0 h.q.hv.2 h.q.hv.1 d2x0 d7x0 ya h.q.he.2)
-           ·linarith only[d5x0,d6x0,d7x0]
+           ·exact False.elim (FQ.f2 _k1 0 d5x0 d6x0 d7x0)
          ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 10 wax0 g0x0 d5x0 h.q.hi h.b0 h.cz wax1 h.q.he.1 h.q.hc h.pay.pole.1 wax2 ut high.w5 d0x0 ζ
     ·rcases h.mains60 high with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩
-     ·linarith only[d0x4,d1x0]
+     ·exact False.elim (FQ.f1 _k0 0 d0x4 d1x0)
      ·rcases splitGap53 h.q.hp (by decide) (21) with d2x0|d2x0
       ·exact False.elim (FQ.f7 bc69k7z0 4 d0x0 high.eq d0x1 h.q.hv.2 hg d2x0 h.q.he.2 high.w2)
       ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 17 wax0 g0x0 d0x1 d0x0 high.eq ie h.q.hi h.b0 h.cz wax1 h.q.hc h.pay.pole.1 wax2 d2x0 d0x5 ζ
@@ -884,7 +1128,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
        ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 21 g0x0 d1x1 d1x0 high.eq ie h.q.hL h.q.hi h.b0 h.cz h.q.hc h.pay.pole.1 y7 d2x0 wax0 d1x5 ζ
      ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
       ·rcases step53 k (69) with d2x0|d2x0
-       ·linarith only[h.q.he.2,lm,high.eq,g0x0,wax0,d0x1,d1x0,d2x0]
+       ·exact False.elim (FQ.f8 _k7 2 h.q.he.2 lm high.eq g0x0 wax0 d0x1 d1x0 d2x0)
        ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 22 eq7 high.eq d2x0 h.q.hL h.q.hi h.b0 h.cz h.q.ha h.q.hc h.pay.pole.1 hg y7 ut d0x2 d1x0 ζ
       ·exact False.elim (FQ.f6 bc69k6z0 2 d1x0 d1x1 h.q.hi d0x2 h.q.he.2 high.w2)
      ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
@@ -895,7 +1139,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
          ·exact False.elim (FQ.f7 bc69k7z0 2 lm h.q.hv.2 ie h.q.hv.1 hg d2x0 ya d4x0)
          ·rcases step53 k (69) with d5x0|d5x0
           ·rcases step53 e (0) with d6x0|d6x0
-           ·linarith only[h.q.hv.1,ie,lm,high.eq,g0x0,wax0,d5x0,d6x0]
+           ·exact False.elim (FQ.f8 _k7 3 h.q.hv.1 ie lm high.eq g0x0 wax0 d5x0 d6x0)
            ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 23 g0x0 high.eq lm d6x0 d4x0 h.q.hL h.b0 h.cz h.q.hc h.pay.pole.1 y7 ut wax0 d0x2 d1x0 ζ
           ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z0 5 eq7 g0x0 high.eq d5x0 h.q.hL h.q.hi h.b0 h.cz h.q.he.1 h.q.hc h.pay.pole.1 y7 ut d0x3 d3x0 d1x0 ζ
         ·rcases step53 w (86) with d4x0|d4x0
@@ -905,7 +1149,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
            ·exact False.elim (FQ.f7 bc69k7z0 3 high.eq g0x0 lm d4x0 ie h.q.hv.1 d5x0 d6x0)
            ·rcases splitGap53 h.q.hp (by decide) (21) with d7x0|d7x0
             ·exact False.elim (FQ.f8 bc69k8z0 3 high.eq lm d4x0 h.q.hv.2 h.q.hv.1 d2x0 d7x0 ya h.q.he.2)
-            ·linarith only[d5x0,d6x0,d7x0]
+            ·exact False.elim (FQ.f2 _k1 0 d5x0 d6x0 d7x0)
           ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 11 g0x0 d5x0 h.q.hL h.q.hi h.b0 h.cz h.q.he.1 h.q.hc h.pay.pole.1 y7 ut high.w5 wax0 d1x0 ζ
       ·exact False.elim (FQ.f6 bc69k6z0 3 d1x0 d1x1 ie d0x1 high.w2)
      ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
@@ -916,7 +1160,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
          ·exact False.elim (FQ.f7 bc69k7z0 2 lm h.q.hv.2 ie h.q.hv.1 hg d2x0 ya d4x0)
          ·rcases step53 k (69) with d5x0|d5x0
           ·rcases step53 e (0) with d6x0|d6x0
-           ·linarith only[h.q.hv.1,ie,lm,high.eq,g0x0,wax0,d5x0,d6x0]
+           ·exact False.elim (FQ.f8 _k7 3 h.q.hv.1 ie lm high.eq g0x0 wax0 d5x0 d6x0)
            ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z0 23 g0x0 high.eq lm d6x0 d4x0 h.q.hL h.b0 h.cz h.q.hc h.pay.pole.1 y7 ut wax0 d0x2 d1x0 ζ
           ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z0 5 eq7 g0x0 high.eq d5x0 h.q.hL h.q.hi h.b0 h.cz h.q.he.1 h.q.hc h.pay.pole.1 y7 ut d0x3 d3x0 d1x0 ζ
         ·rcases step53 w (86) with d4x0|d4x0
@@ -926,7 +1170,7 @@ theorem certG64new8732:Rules53 .g 64 ⟨8757433,15626886,-24569925,5229199,70563
            ·exact False.elim (FQ.f7 bc69k7z0 3 high.eq g0x0 lm d4x0 ie h.q.hv.1 d5x0 d6x0)
            ·rcases splitGap53 h.q.hp (by decide) (21) with d7x0|d7x0
             ·exact False.elim (FQ.f8 bc69k8z0 3 high.eq lm d4x0 h.q.hv.2 h.q.hv.1 d2x0 d7x0 ya h.q.he.2)
-            ·linarith only[d5x0,d6x0,d7x0]
+            ·exact False.elim (FQ.f2 _k1 0 d5x0 d6x0 d7x0)
           ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 11 g0x0 d5x0 h.q.hL h.q.hi h.b0 h.cz h.q.he.1 h.q.hc h.pay.pole.1 y7 ut high.w5 wax0 d1x0 ζ
       ·exact False.elim (FQ.f6 bc69k6z0 3 d1x0 d1x1 ie d0x1 high.w2)
     ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 12 g0x0 ie uv h.q.hL h.q.hi h.b0 h.cz un h.q.hc wax1 ut high.w5 ge8 high.w2 ζ
@@ -1000,7 +1244,7 @@ theorem certG64new8792:Rules53 .g 64 ⟨11400971,2506679,-30632811,6922424,83945
       ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z1 8 z0x0 d3x1 d3x0 d1x0 h.so h.q.hv.2 ie h.q.hL h.cz h.pay.pole.1 hg z0x1 cm h.bi d3x5 ζ
    ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 19 z0x0 h.so h.q.hv.2 ie uv h.q.hL h.cz un z0x1 d0x0 ut cm h.bi gr ζ
   ·rcases hp with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[z0x0,d0x0]
+   ·exact False.elim (FQ.f3 _k2 0 z0x0 d0x0)
    ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 20 her h.so ie uv h.q.hi h.cz d0x1 un z0x0 ut z0x2 cm h.bi gr ζ
    ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 21 her ie uv h.q.hL h.q.hi h.cz un ut d0x0 z0x2 cm h.bi gr hw ζ
   ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z0 22 her ie uv h.q.hL h.q.hi h.cz un z0x2 ut z0x0 cm h.bi gr hw ζ
@@ -1054,7 +1298,7 @@ theorem certG64new8792:Rules53 .g 64 ⟨11400971,2506679,-30632811,6922424,83945
     ·exact False.elim (FQ.f9 bc69k9z0 0 wax0 high.eq h.so h.q.hv.2 h.b0 h.q.hv.1 h.q.ha hg d0x0 h.q.he.2)
     ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
      ·rcases step53 r (44) with d2x0|d2x0
-      ·linarith only[h.q.hv.1,h.q.ha,h.b0,h.so,hg,ie,high.eq,wax0,d0x0,d2x0]
+      ·exact False.elim (FQ.f9 _k8 0 h.q.hv.1 h.q.ha h.b0 h.so hg ie high.eq wax0 d0x0 d2x0)
       ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z1 1 wax0 g0x0 d2x0 h.so h.q.hv.2 ie h.q.hL h.cz un h.q.hc wax2 ut h.bi d1x0 ζ
      ·rcases splitGap53 h.q.hp (by decide) (22) with d2x0|d2x0
       ·exact False.elim (FQ.f6 bc69k6z0 0 wax0 high.eq d1x1 d1x3 hg d2x0 h.q.he.2)
@@ -1071,18 +1315,18 @@ theorem certG64new8792:Rules53 .g 64 ⟨11400971,2506679,-30632811,6922424,83945
         ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z1 19 wax0 g0x0 high.eq d4x0 d3x0 d1x1 h.cz wax1 h.q.hc h.pay.pole.1 wax2 ut d1x2 h.bi d0x0 ζ
      ·rcases step53 b (0) with d2x0|d2x0
       ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z1 20 wax0 g0x0 high.eq lm h.q.hi h.cz wax1 h.q.ha h.q.hc h.pay.pole.1 d1x1 wax2 ut d2x0 d0x0 ζ
-      ·linarith only[h.q.he.2,h.bi,d0x0,d1x1,d2x0]
+      ·exact False.elim (FQ.f4 _k3 0 h.q.he.2 h.bi d0x0 d1x1 d2x0)
      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
       ·exact False.elim (FQ.f8 bc69k8z0 2 high.eq lm ie h.q.hv.1 d1x1 d2x0 ay)
       ·rcases step53 k (52) with d3x0|d3x0
-       ·linarith only[h.q.hv.1,h.q.hv.2,ie,lm,high.eq,g0x0,wax0,d3x0]
+       ·exact False.elim (FQ.f8 _k7 4 h.q.hv.1 h.q.hv.2 ie lm high.eq g0x0 wax0 d3x0)
        ·rcases splitGap53 h.q.hp (by decide) (21) with d4x0|d4x0
         ·exact False.elim (FQ.f6 bc69k6z0 5 wax0 high.eq d3x0 hg d1x1 d4x0)
         ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z1 21 wax0 g0x0 high.eq lm ie h.cz wax1 h.q.he.1 h.q.hc h.pay.pole.1 wax2 d4x0 ut h.bi d0x0 ζ
      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
       ·exact False.elim (FQ.f8 bc69k8z0 2 high.eq lm ie h.q.hv.1 d1x1 d2x0 ay)
       ·rcases step53 k (52) with d3x0|d3x0
-       ·linarith only[h.q.hv.1,h.q.hv.2,ie,lm,high.eq,g0x0,wax0,d3x0]
+       ·exact False.elim (FQ.f8 _k7 4 h.q.hv.1 h.q.hv.2 ie lm high.eq g0x0 wax0 d3x0)
        ·rcases splitGap53 h.q.hp (by decide) (21) with d4x0|d4x0
         ·exact False.elim (FQ.f6 bc69k6z0 5 wax0 high.eq d3x0 hg d1x1 d4x0)
         ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z1 21 wax0 g0x0 high.eq lm ie h.cz wax1 h.q.he.1 h.q.hc h.pay.pole.1 wax2 d4x0 ut h.bi d0x0 ζ
@@ -1170,10 +1414,10 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
     ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
      ·rcases h.bucket hg with d3x0|⟨d3x0,d3x1⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1⟩
       ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z0 14 z0x0 d3x0 her h.q.hi h.cz z0x1 un h.q.hc hmin h.q.hX z0x2 ut h.bi d2x0 h.q.he.2 ef ζ
-      ·linarith only[hmin,gr,d1x0,d3x0]
-      ·linarith only[hmin,gr,d1x0,d3x0]
-      ·linarith only[hmin,gr,d1x0,d3x0]
-     ·linarith only[hmin,hg,z0x0,d0x0,d1x0,d2x1,d2x3]
+      ·exact False.elim (FQ.f3 _k2 1 hmin gr d1x0 d3x0)
+      ·exact False.elim (FQ.f3 _k2 2 hmin gr d1x0 d3x0)
+      ·exact False.elim (FQ.f3 _k2 3 hmin gr d1x0 d3x0)
+     ·exact False.elim (FQ.f6 _k5 0 hmin hg z0x0 d0x0 d1x0 d2x1 d2x3)
     ·rcases splitMultiple53 h.hd (by decide) (8) with d2x0|d2x0
      ·rcases h.bucket hg with d3x0|⟨d3x0,d3x1⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1⟩
       ·rcases splitMultiple53 hwke (by decide) (96) with d4x0|d4x0
@@ -1188,10 +1432,10 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
       ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
        ·rcases h.bucket hg with d5x0|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩
         ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z0 17 z0x0 d5x0 her h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d2x0 ut h.bi d4x0 h.q.he.2 ef ζ
-        ·linarith only[gr,d2x0,d3x0,d5x0]
-        ·linarith only[gr,d2x0,d3x0,d5x0]
-        ·linarith only[gr,d2x0,d3x0,d5x0]
-       ·linarith only[hg,z0x0,d0x0,d2x0,d3x0,d4x1,d4x3]
+        ·exact False.elim (FQ.f3 _k2 4 gr d2x0 d3x0 d5x0)
+        ·exact False.elim (FQ.f3 _k2 5 gr d2x0 d3x0 d5x0)
+        ·exact False.elim (FQ.f3 _k2 6 gr d2x0 d3x0 d5x0)
+       ·exact False.elim (FQ.f6 _k5 1 hg z0x0 d0x0 d2x0 d3x0 d4x1 d4x3)
       ·rcases splitMultiple53 h.hd (by decide) (9) with d4x0|d4x0
        ·rcases h.bucket hg with d5x0|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩
         ·rcases splitMultiple53 hwke (by decide) (108) with d6x0|d6x0
@@ -1206,10 +1450,10 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
         ·rcases h.vCases with d6x0|⟨d6x0,d6x1,d6x2,d6x3,d6x4,d6x5⟩
          ·rcases h.bucket hg with d7x0|⟨d7x0,d7x1⟩|⟨d7x0,d7x1⟩|⟨d7x0,d7x1⟩
           ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z0 20 z0x0 d7x0 her h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d4x0 ut h.bi d6x0 h.q.he.2 ef ζ
-          ·linarith only[gr,d4x0,d5x0,d7x0]
-          ·linarith only[gr,d4x0,d5x0,d7x0]
-          ·linarith only[gr,d4x0,d5x0,d7x0]
-         ·linarith only[hg,z0x0,d0x0,d4x0,d5x0,d6x1,d6x3]
+          ·exact False.elim (FQ.f3 _k2 7 gr d4x0 d5x0 d7x0)
+          ·exact False.elim (FQ.f3 _k2 8 gr d4x0 d5x0 d7x0)
+          ·exact False.elim (FQ.f3 _k2 9 gr d4x0 d5x0 d7x0)
+         ·exact False.elim (FQ.f6 _k5 2 hg z0x0 d0x0 d4x0 d5x0 d6x1 d6x3)
         ·rcases splitMultiple53 h.hd (by decide) (10) with d6x0|d6x0
          ·rcases h.bucket hg with d7x0|⟨d7x0,d7x1⟩|⟨d7x0,d7x1⟩|⟨d7x0,d7x1⟩
           ·rcases splitMultiple53 hwke (by decide) (120) with d8x0|d8x0
@@ -1223,11 +1467,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
          ·rcases step53 r (177) with d7x0|d7x0
           ·rcases h.vCases with d8x0|⟨d8x0,d8x1,d8x2,d8x3,d8x4,d8x5⟩
            ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 11 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d6x0 ut cm h.bi d8x0 h.q.he.2 ef ζ
-           ·linarith only[hg,z0x0,d0x0,d6x0,d7x0,d8x1,d8x3]
+           ·exact False.elim (FQ.f6 _k5 3 hg z0x0 d0x0 d6x0 d7x0 d8x1 d8x3)
           ·rcases splitMultiple53 h.hd (by decide) (11) with d8x0|d8x0
            ·rcases h.bucket hg with d9x0|⟨d9x0,d9x1⟩|⟨d9x0,d9x1⟩|⟨d9x0,d9x1⟩
             ·rcases splitMultiple53 hwke (by decide) (132) with d10x0|d10x0
-             ·linarith only[h.q.he.2,z0x0,d6x0,d7x0,d10x0]
+             ·exact False.elim (FQ.f5 _k4 0 h.q.he.2 z0x0 d6x0 d7x0 d10x0)
              ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z0 23 z0x0 d9x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d10x0 ut h.bi d8x0 h.q.he.2 ζ
             ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 12 z0x0 d9x0 d9x1 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d6x0 ut h.bi h.q.he.2 ζ
             ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 13 z0x0 d9x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d6x0 d9x1 ut h.bi h.q.he.2 ζ
@@ -1235,11 +1479,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
            ·rcases step53 r (193) with d9x0|d9x0
             ·rcases h.vCases with d10x0|⟨d10x0,d10x1,d10x2,d10x3,d10x4,d10x5⟩
              ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 15 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d8x0 ut cm h.bi d10x0 h.q.he.2 ef ζ
-             ·linarith only[hg,z0x0,d0x0,d8x0,d9x0,d10x1,d10x3]
+             ·exact False.elim (FQ.f6 _k5 4 hg z0x0 d0x0 d8x0 d9x0 d10x1 d10x3)
             ·rcases splitMultiple53 h.hd (by decide) (12) with d10x0|d10x0
              ·rcases h.bucket hg with d11x0|⟨d11x0,d11x1⟩|⟨d11x0,d11x1⟩|⟨d11x0,d11x1⟩
               ·rcases splitMultiple53 hwke (by decide) (144) with d12x0|d12x0
-               ·linarith only[h.q.he.2,z0x0,d8x0,d9x0,d12x0]
+               ·exact False.elim (FQ.f5 _k4 1 h.q.he.2 z0x0 d8x0 d9x0 d12x0)
                ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 0 z0x0 d11x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d12x0 ut h.bi d10x0 h.q.he.2 ζ
               ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 16 z0x0 d11x0 d11x1 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d8x0 ut h.bi h.q.he.2 ζ
               ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 17 z0x0 d11x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d8x0 d11x1 ut h.bi h.q.he.2 ζ
@@ -1247,11 +1491,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
              ·rcases step53 r (209) with d11x0|d11x0
               ·rcases h.vCases with d12x0|⟨d12x0,d12x1,d12x2,d12x3,d12x4,d12x5⟩
                ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 19 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d10x0 ut cm h.bi d12x0 h.q.he.2 ef ζ
-               ·linarith only[hg,z0x0,d0x0,d10x0,d11x0,d12x1,d12x3]
+               ·exact False.elim (FQ.f6 _k5 5 hg z0x0 d0x0 d10x0 d11x0 d12x1 d12x3)
               ·rcases splitMultiple53 h.hd (by decide) (13) with d12x0|d12x0
                ·rcases h.bucket hg with d13x0|⟨d13x0,d13x1⟩|⟨d13x0,d13x1⟩|⟨d13x0,d13x1⟩
                 ·rcases splitMultiple53 hwke (by decide) (156) with d14x0|d14x0
-                 ·linarith only[h.q.he.2,z0x0,d10x0,d11x0,d14x0]
+                 ·exact False.elim (FQ.f5 _k4 2 h.q.he.2 z0x0 d10x0 d11x0 d14x0)
                  ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 1 z0x0 d13x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d14x0 ut h.bi d12x0 h.q.he.2 ζ
                 ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 20 z0x0 d13x0 d13x1 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d10x0 ut h.bi h.q.he.2 ζ
                 ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 21 z0x0 d13x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d10x0 d13x1 ut h.bi h.q.he.2 ζ
@@ -1259,11 +1503,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                ·rcases step53 r (225) with d13x0|d13x0
                 ·rcases h.vCases with d14x0|⟨d14x0,d14x1,d14x2,d14x3,d14x4,d14x5⟩
                  ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z0 23 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d12x0 ut cm h.bi d14x0 h.q.he.2 ef ζ
-                 ·linarith only[hg,z0x0,d0x0,d12x0,d13x0,d14x1,d14x3]
+                 ·exact False.elim (FQ.f6 _k5 6 hg z0x0 d0x0 d12x0 d13x0 d14x1 d14x3)
                 ·rcases splitMultiple53 h.hd (by decide) (14) with d14x0|d14x0
                  ·rcases h.bucket hg with d15x0|⟨d15x0,d15x1⟩|⟨d15x0,d15x1⟩|⟨d15x0,d15x1⟩
                   ·rcases splitMultiple53 hwke (by decide) (168) with d16x0|d16x0
-                   ·linarith only[h.q.he.2,z0x0,d12x0,d13x0,d16x0]
+                   ·exact False.elim (FQ.f5 _k4 3 h.q.he.2 z0x0 d12x0 d13x0 d16x0)
                    ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 2 z0x0 d15x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d16x0 ut h.bi d14x0 h.q.he.2 ζ
                   ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 0 z0x0 d15x0 d15x1 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d12x0 ut h.bi h.q.he.2 ζ
                   ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 1 z0x0 d15x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d12x0 d15x1 ut h.bi h.q.he.2 ζ
@@ -1271,11 +1515,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                  ·rcases step53 r (241) with d15x0|d15x0
                   ·rcases h.vCases with d16x0|⟨d16x0,d16x1,d16x2,d16x3,d16x4,d16x5⟩
                    ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 3 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d14x0 ut cm h.bi d16x0 h.q.he.2 ef ζ
-                   ·linarith only[hg,z0x0,d0x0,d14x0,d15x0,d16x1,d16x3]
+                   ·exact False.elim (FQ.f6 _k5 7 hg z0x0 d0x0 d14x0 d15x0 d16x1 d16x3)
                   ·rcases splitMultiple53 h.hd (by decide) (15) with d16x0|d16x0
                    ·rcases h.bucket hg with d17x0|⟨d17x0,d17x1⟩|⟨d17x0,d17x1⟩|⟨d17x0,d17x1⟩
                     ·rcases splitMultiple53 hwke (by decide) (180) with d18x0|d18x0
-                     ·linarith only[h.q.he.2,z0x0,d14x0,d15x0,d18x0]
+                     ·exact False.elim (FQ.f5 _k4 4 h.q.he.2 z0x0 d14x0 d15x0 d18x0)
                      ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 3 z0x0 d17x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d18x0 ut h.bi d16x0 h.q.he.2 ζ
                     ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 4 z0x0 d17x0 d17x1 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d14x0 ut h.bi h.q.he.2 ζ
                     ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 5 z0x0 d17x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d14x0 d17x1 ut h.bi h.q.he.2 ζ
@@ -1283,11 +1527,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                    ·rcases step53 r (257) with d17x0|d17x0
                     ·rcases h.vCases with d18x0|⟨d18x0,d18x1,d18x2,d18x3,d18x4,d18x5⟩
                      ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 7 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d16x0 ut cm h.bi d18x0 h.q.he.2 ef ζ
-                     ·linarith only[hg,z0x0,d0x0,d16x0,d17x0,d18x1,d18x3]
+                     ·exact False.elim (FQ.f6 _k5 8 hg z0x0 d0x0 d16x0 d17x0 d18x1 d18x3)
                     ·rcases splitMultiple53 h.hd (by decide) (16) with d18x0|d18x0
                      ·rcases h.bucket hg with d19x0|⟨d19x0,d19x1⟩|⟨d19x0,d19x1⟩|⟨d19x0,d19x1⟩
                       ·rcases splitMultiple53 hwke (by decide) (192) with d20x0|d20x0
-                       ·linarith only[h.q.he.2,z0x0,d16x0,d17x0,d20x0]
+                       ·exact False.elim (FQ.f5 _k4 5 h.q.he.2 z0x0 d16x0 d17x0 d20x0)
                        ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 4 z0x0 d19x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d20x0 ut h.bi d18x0 h.q.he.2 ζ
                       ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 8 z0x0 d19x0 d19x1 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d16x0 ut h.bi h.q.he.2 ζ
                       ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 9 z0x0 d19x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d16x0 d19x1 ut h.bi h.q.he.2 ζ
@@ -1295,11 +1539,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                      ·rcases step53 r (273) with d19x0|d19x0
                       ·rcases h.vCases with d20x0|⟨d20x0,d20x1,d20x2,d20x3,d20x4,d20x5⟩
                        ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 11 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d18x0 ut cm h.bi d20x0 h.q.he.2 ef ζ
-                       ·linarith only[hg,z0x0,d0x0,d18x0,d19x0,d20x1,d20x3]
+                       ·exact False.elim (FQ.f6 _k5 9 hg z0x0 d0x0 d18x0 d19x0 d20x1 d20x3)
                       ·rcases splitMultiple53 h.hd (by decide) (17) with d20x0|d20x0
                        ·rcases h.bucket hg with d21x0|⟨d21x0,d21x1⟩|⟨d21x0,d21x1⟩|⟨d21x0,d21x1⟩
                         ·rcases splitMultiple53 hwke (by decide) (204) with d22x0|d22x0
-                         ·linarith only[h.q.he.2,z0x0,d18x0,d19x0,d22x0]
+                         ·exact False.elim (FQ.f5 _k4 6 h.q.he.2 z0x0 d18x0 d19x0 d22x0)
                          ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 5 z0x0 d21x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d22x0 ut h.bi d20x0 h.q.he.2 ζ
                         ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 12 z0x0 d21x0 d21x1 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d18x0 ut h.bi h.q.he.2 ζ
                         ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 13 z0x0 d21x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d18x0 d21x1 ut h.bi h.q.he.2 ζ
@@ -1307,11 +1551,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                        ·rcases step53 r (289) with d21x0|d21x0
                         ·rcases h.vCases with d22x0|⟨d22x0,d22x1,d22x2,d22x3,d22x4,d22x5⟩
                          ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 15 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d20x0 ut cm h.bi d22x0 h.q.he.2 ef ζ
-                         ·linarith only[hg,z0x0,d0x0,d20x0,d21x0,d22x1,d22x3]
+                         ·exact False.elim (FQ.f6 _k5 10 hg z0x0 d0x0 d20x0 d21x0 d22x1 d22x3)
                         ·rcases splitMultiple53 h.hd (by decide) (18) with d22x0|d22x0
                          ·rcases h.bucket hg with d23x0|⟨d23x0,d23x1⟩|⟨d23x0,d23x1⟩|⟨d23x0,d23x1⟩
                           ·rcases splitMultiple53 hwke (by decide) (216) with d24x0|d24x0
-                           ·linarith only[h.q.he.2,z0x0,d20x0,d21x0,d24x0]
+                           ·exact False.elim (FQ.f5 _k4 7 h.q.he.2 z0x0 d20x0 d21x0 d24x0)
                            ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 6 z0x0 d23x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d24x0 ut h.bi d22x0 h.q.he.2 ζ
                           ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 16 z0x0 d23x0 d23x1 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d20x0 ut h.bi h.q.he.2 ζ
                           ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 17 z0x0 d23x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d20x0 d23x1 ut h.bi h.q.he.2 ζ
@@ -1319,11 +1563,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                          ·rcases step53 r (305) with d23x0|d23x0
                           ·rcases h.vCases with d24x0|⟨d24x0,d24x1,d24x2,d24x3,d24x4,d24x5⟩
                            ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 19 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d22x0 ut cm h.bi d24x0 h.q.he.2 ef ζ
-                           ·linarith only[hg,z0x0,d0x0,d22x0,d23x0,d24x1,d24x3]
+                           ·exact False.elim (FQ.f6 _k5 11 hg z0x0 d0x0 d22x0 d23x0 d24x1 d24x3)
                           ·rcases splitMultiple53 h.hd (by decide) (19) with d24x0|d24x0
                            ·rcases h.bucket hg with d25x0|⟨d25x0,d25x1⟩|⟨d25x0,d25x1⟩|⟨d25x0,d25x1⟩
                             ·rcases splitMultiple53 hwke (by decide) (228) with d26x0|d26x0
-                             ·linarith only[h.q.he.2,z0x0,d22x0,d23x0,d26x0]
+                             ·exact False.elim (FQ.f5 _k4 8 h.q.he.2 z0x0 d22x0 d23x0 d26x0)
                              ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 7 z0x0 d25x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 d26x0 ut h.bi d24x0 h.q.he.2 ζ
                             ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 20 z0x0 d25x0 d25x1 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d22x0 ut h.bi h.q.he.2 ζ
                             ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 21 z0x0 d25x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 d22x0 d25x1 ut h.bi h.q.he.2 ζ
@@ -1331,7 +1575,7 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                            ·rcases step53 r (321) with d25x0|d25x0
                             ·rcases h.vCases with d26x0|⟨d26x0,d26x1,d26x2,d26x3,d26x4,d26x5⟩
                              ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z1 23 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d24x0 ut cm h.bi d26x0 h.q.he.2 ef ζ
-                             ·linarith only[hg,z0x0,d0x0,d24x0,d25x0,d26x1,d26x3]
+                             ·exact False.elim (FQ.f6 _k5 12 hg z0x0 d0x0 d24x0 d25x0 d26x1 d26x3)
                             ·rcases splitMultiple53 h.hd (by decide) (20) with d26x0|d26x0
                              ·rcases h.bucket hg with d27x0|⟨d27x0,d27x1⟩|⟨d27x0,d27x1⟩|⟨d27x0,d27x1⟩
                               ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 8 z0x0 d27x0 d25x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 ut h.bi d26x0 h.q.he.2 ζ
@@ -1341,7 +1585,7 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                              ·rcases step53 r (337) with d27x0|d27x0
                               ·rcases h.vCases with d28x0|⟨d28x0,d28x1,d28x2,d28x3,d28x4,d28x5⟩
                                ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z2 3 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d26x0 ut cm h.bi d28x0 h.q.he.2 ef ζ
-                               ·linarith only[hg,z0x0,d0x0,d26x0,d27x0,d28x1,d28x3]
+                               ·exact False.elim (FQ.f6 _k5 13 hg z0x0 d0x0 d26x0 d27x0 d28x1 d28x3)
                               ·rcases splitMultiple53 h.hd (by decide) (21) with d28x0|d28x0
                                ·rcases h.bucket hg with d29x0|⟨d29x0,d29x1⟩|⟨d29x0,d29x1⟩|⟨d29x0,d29x1⟩
                                 ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 9 z0x0 d29x0 d27x0 h.so uv h.q.hi h.cz z0x1 un h.q.hc h.q.hX z0x2 ut h.bi d28x0 h.q.he.2 ζ
@@ -1351,13 +1595,13 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                                ·rcases step53 r (353) with d29x0|d29x0
                                 ·rcases h.vCases with d30x0|⟨d30x0,d30x1,d30x2,d30x3,d30x4,d30x5⟩
                                  ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z2 7 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d28x0 ut cm h.bi d30x0 h.q.he.2 ef ζ
-                                 ·linarith only[hg,z0x0,d0x0,d28x0,d29x0,d30x1,d30x3]
+                                 ·exact False.elim (FQ.f6 _k5 14 hg z0x0 d0x0 d28x0 d29x0 d30x1 d30x3)
                                 ·rcases splitMultiple53 h.hd (by decide) (22) with d30x0|d30x0
                                  ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z2 8 z0x0 d29x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 ut cm h.bi d30x0 h.q.he.2 ζ
                                  ·rcases step53 r (369) with d31x0|d31x0
                                   ·rcases h.vCases with d32x0|⟨d32x0,d32x1,d32x2,d32x3,d32x4,d32x5⟩
                                    ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z2 9 z0x0 d0x0 her h.q.hi h.cz z0x1 h.q.ha un h.q.hX z0x2 d30x0 ut cm h.bi d32x0 h.q.he.2 ef ζ
-                                   ·linarith only[hg,z0x0,d0x0,d30x0,d31x0,d32x1,d32x3]
+                                   ·exact False.elim (FQ.f6 _k5 15 hg z0x0 d0x0 d30x0 d31x0 d32x1 d32x3)
                                   ·rcases splitMultiple53 h.hd (by decide) (23) with d32x0|d32x0
                                    ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z2 10 z0x0 d31x0 d0x0 h.so av uv h.q.hi h.cz z0x1 un h.q.hX z0x2 ut cm h.bi d32x0 h.q.he.2 ζ
                                    ·rcases step53 r (385) with d33x0|d33x0
@@ -1397,7 +1641,7 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
       ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 14 g0x0 hk d2x0 d1x0 h.q.hi h.cz un h.q.hc hmin ut wax1 wax0 wax2 h.bi d0x0 h.q.he.2 ζ
     ·have vr:=hv d0x0
      rcases splitGap53 h.q.hp (by decide) (0) with d1x0|d1x0
-     ·linarith only[h.q.he.2,vr,d1x0]
+     ·exact False.elim (FQ.f2 _k1 1 h.q.he.2 vr d1x0)
      ·rcases step53 k (2) with d2x0|d2x0
       ·exact False.elim (FQ.f6 bc69k6z0 7 d0x0 hk ie h.q.hi d0x3 d1x0 d2x0)
       ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 15 g0x0 d0x0 hk d2x0 h.q.hi h.cz h.q.hc h.pay.pole.1 hmin d1x0 wax1 wax0 wax2 h.bi d0x5 h.q.he.2 ζ
@@ -1491,13 +1735,13 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
        ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z3 15 d0x0 g0x0 lm h.so d2x0 av h.q.hi h.cz d0x1 hmin d4x0 y d0x2 cm h.bi d3x0 d1x0 ζ
        ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z3 16 d0x0 g0x0 lm h.so d2x0 h.q.hi h.cz d0x1 h.pay.pole.1 hmin y ut d0x2 d4x2 cm h.bi d1x0 ζ
        ·rcases step53 e (0) with d5x0|d5x0
-        ·linarith only[h.q.hi,d1x0,d4x1,d5x0]
+        ·exact False.elim (FQ.f3 _k2 10 h.q.hi d1x0 d4x1 d5x0)
         ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z3 17 d0x0 g0x0 high.eq d5x0 d2x0 h.q.hi h.cz d0x1 h.pay.pole.1 hmin y ut d0x2 cm h.bi d3x0 d1x0 ζ
        ·exact False.elim (FQ.f7 bc69k7z0 6 high.eq lm ie h.q.hv.1 d4x1 d3x0)
        ·exact False.elim (FQ.f7 bc69k7z0 6 high.eq lm ie h.q.hv.1 d4x1 d3x0)
       ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z3 18 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 hmin d3x1 y ut d0x2 d3x2 cm h.bi d1x0 ζ
       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d4x0|d4x0
-       ·linarith only[ay,d3x1,d4x0]
+       ·exact False.elim (FQ.f2 _k1 2 ay d3x1 d4x0)
        ·rcases splitMultiple53 htri (by decide) (1) with d5x0|d5x0
         ·exact Int.not_lt.mp fun ζ=>FQ.f18 bc69k18z0 4 d0x0 g0x0 high.eq h.so h.cz d0x1 h.q.hv.1 h.pay.pole.1 hmin y d4x0 ut d0x2 d5x0 cm ya h.bi h.q.he.2 ζ
         ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 21 d0x0 g0x0 h.so h.q.hi h.cz d0x1 h.pay.pole.1 hmin y d5x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
@@ -1514,7 +1758,7 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
          ·exact False.elim (FQ.f7 bc69k7z0 6 high.eq lm ie h.q.hv.1 d6x1 d5x0)
         ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z3 23 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d5x1 y d3x0 ut d0x2 d5x2 cm h.bi d1x0 ζ
         ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d6x0|d6x0
-         ·linarith only[ay,d5x1,d6x0]
+         ·exact False.elim (FQ.f2 _k1 2 ay d5x1 d6x0)
          ·rcases splitMultiple53 htri (by decide) (1) with d7x0|d7x0
           ·exact Int.not_lt.mp fun ζ=>FQ.f18 bc69k18z0 5 d0x0 g0x0 high.eq h.so h.cz d0x1 h.q.hv.1 h.pay.pole.1 y d3x0 d6x0 ut d0x2 d7x0 cm ya h.bi h.q.he.2 ζ
           ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 22 d0x0 g0x0 h.so h.q.hi h.cz d0x1 h.pay.pole.1 y d3x0 d7x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
@@ -1531,7 +1775,7 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
            ·exact False.elim (FQ.f7 bc69k7z0 6 high.eq lm ie h.q.hv.1 d8x1 d7x0)
           ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 4 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d7x1 y d5x0 ut d0x2 d7x2 cm h.bi d1x0 ζ
           ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d8x0|d8x0
-           ·linarith only[ay,d7x1,d8x0]
+           ·exact False.elim (FQ.f2 _k1 2 ay d7x1 d8x0)
            ·rcases splitMultiple53 htri (by decide) (1) with d9x0|d9x0
             ·exact Int.not_lt.mp fun ζ=>FQ.f18 bc69k18z0 6 d0x0 g0x0 high.eq h.so h.cz d0x1 h.q.hv.1 h.pay.pole.1 y d5x0 d8x0 ut d0x2 d9x0 cm ya h.bi h.q.he.2 ζ
             ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z1 23 d0x0 g0x0 h.so h.q.hi h.cz d0x1 h.pay.pole.1 y d5x0 d9x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
@@ -1543,36 +1787,36 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
             ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 6 d0x0 g0x0 lm h.so d8x0 h.q.hi h.cz d0x1 un y d7x0 ut d0x2 cm h.bi d9x0 d1x0 ζ
             ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 7 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d9x1 y d7x0 ut d0x2 d9x2 cm h.bi d1x0 ζ
             ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d10x0|d10x0
-             ·linarith only[ay,d9x1,d10x0]
+             ·exact False.elim (FQ.f2 _k1 2 ay d9x1 d10x0)
              ·rcases splitMultiple53 htri (by decide) (1) with d11x0|d11x0
               ·exact Int.not_lt.mp fun ζ=>FQ.f18 bc69k18z0 7 d0x0 g0x0 high.eq h.so h.cz d0x1 h.q.hv.1 h.pay.pole.1 y d7x0 d10x0 ut d0x2 d11x0 cm ya h.bi h.q.he.2 ζ
               ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z2 0 d0x0 g0x0 h.so h.q.hi h.cz d0x1 h.pay.pole.1 y d7x0 d11x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
            ·rcases splitMultiple53 h.hd (by decide) (11) with d9x0|d9x0
-            ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,high.eq,g0x0,d8x0,d9x0]
+            ·exact False.elim (FQ.f8 _k7 5 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm high.eq g0x0 d8x0 d9x0)
             ·rcases splitMultiple53 hgap (by decide) (96) with d10x0|d10x0
              ·rcases h.highCash64 high with ⟨d11x0,d11x1⟩|d11x0|⟨d11x0,d11x1,d11x2,d11x3⟩|⟨d11x0,d11x1,d11x2,d11x3⟩
               ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 8 d0x0 g0x0 lm h.so d10x0 av h.q.hi h.cz d0x1 d11x0 y d9x0 d0x2 cm h.bi d1x0 h.q.he.2 ζ
               ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 9 d0x0 g0x0 lm h.so d10x0 h.q.hi h.cz d0x1 un y d9x0 ut d0x2 cm h.bi d11x0 d1x0 ζ
               ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 10 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d11x1 y d9x0 ut d0x2 d11x2 cm h.bi d1x0 ζ
               ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d12x0|d12x0
-               ·linarith only[ay,d11x1,d12x0]
+               ·exact False.elim (FQ.f2 _k1 2 ay d11x1 d12x0)
                ·rcases splitMultiple53 htri (by decide) (1) with d13x0|d13x0
                 ·exact Int.not_lt.mp fun ζ=>FQ.f18 bc69k18z0 8 d0x0 g0x0 high.eq h.so h.cz d0x1 h.q.hv.1 h.pay.pole.1 y d9x0 d12x0 ut d0x2 d13x0 cm ya h.bi h.q.he.2 ζ
                 ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z2 1 d0x0 g0x0 h.so h.q.hi h.cz d0x1 h.pay.pole.1 y d9x0 d13x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
              ·rcases splitMultiple53 h.hd (by decide) (12) with d11x0|d11x0
-              ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,high.eq,g0x0,d10x0,d11x0]
+              ·exact False.elim (FQ.f8 _k7 6 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm high.eq g0x0 d10x0 d11x0)
               ·rcases splitMultiple53 hgap (by decide) (104) with d12x0|d12x0
                ·rcases h.highCash64 high with ⟨d13x0,d13x1⟩|d13x0|⟨d13x0,d13x1,d13x2,d13x3⟩|⟨d13x0,d13x1,d13x2,d13x3⟩
                 ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 11 d0x0 g0x0 lm h.so d12x0 av h.q.hi h.cz d0x1 d13x0 y d11x0 d0x2 cm h.bi d1x0 h.q.he.2 ζ
                 ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 12 d0x0 g0x0 lm h.so d12x0 h.q.hi h.cz d0x1 un y d11x0 ut d0x2 cm h.bi d13x0 d1x0 ζ
                 ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 13 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d13x1 y d11x0 ut d0x2 d13x2 cm h.bi d1x0 ζ
                 ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d14x0|d14x0
-                 ·linarith only[ay,d13x1,d14x0]
+                 ·exact False.elim (FQ.f2 _k1 2 ay d13x1 d14x0)
                  ·rcases splitMultiple53 htri (by decide) (1) with d15x0|d15x0
                   ·exact Int.not_lt.mp fun ζ=>FQ.f18 bc69k18z0 9 d0x0 g0x0 high.eq h.so h.cz d0x1 h.q.hv.1 h.pay.pole.1 y d11x0 d14x0 ut d0x2 d15x0 cm ya h.bi h.q.he.2 ζ
                   ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z2 2 d0x0 g0x0 h.so h.q.hi h.cz d0x1 h.pay.pole.1 y d11x0 d15x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
                ·rcases splitMultiple53 h.hd (by decide) (13) with d13x0|d13x0
-                ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,high.eq,g0x0,d12x0,d13x0]
+                ·exact False.elim (FQ.f8 _k7 7 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm high.eq g0x0 d12x0 d13x0)
                 ·rcases splitMultiple53 hgap (by decide) (112) with d14x0|d14x0
                  ·rcases h.highCash64 high with ⟨d15x0,d15x1⟩|d15x0|⟨d15x0,d15x1,d15x2,d15x3⟩|⟨d15x0,d15x1,d15x2,d15x3⟩
                   ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 14 d0x0 g0x0 lm h.so d14x0 av h.q.hi h.cz d0x1 d15x0 y d13x0 d0x2 cm h.bi d1x0 h.q.he.2 ζ
@@ -1580,7 +1824,7 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                   ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 16 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d15x1 y d13x0 ut d0x2 d15x2 cm h.bi d1x0 ζ
                   ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 17 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d15x1 y d13x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
                  ·rcases splitMultiple53 h.hd (by decide) (14) with d15x0|d15x0
-                  ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,high.eq,g0x0,d14x0,d15x0]
+                  ·exact False.elim (FQ.f8 _k7 8 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm high.eq g0x0 d14x0 d15x0)
                   ·rcases splitMultiple53 hgap (by decide) (120) with d16x0|d16x0
                    ·rcases h.highCash64 high with ⟨d17x0,d17x1⟩|d17x0|⟨d17x0,d17x1,d17x2,d17x3⟩|⟨d17x0,d17x1,d17x2,d17x3⟩
                     ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 18 d0x0 g0x0 lm h.so d16x0 av h.q.hi h.cz d0x1 d17x0 y d15x0 d0x2 cm h.bi d1x0 h.q.he.2 ζ
@@ -1588,7 +1832,7 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                     ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 20 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d17x1 y d15x0 ut d0x2 d17x2 cm h.bi d1x0 ζ
                     ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 21 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d17x1 y d15x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
                    ·rcases splitMultiple53 h.hd (by decide) (15) with d17x0|d17x0
-                    ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,high.eq,g0x0,d16x0,d17x0]
+                    ·exact False.elim (FQ.f8 _k7 9 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm high.eq g0x0 d16x0 d17x0)
                     ·rcases splitMultiple53 hgap (by decide) (128) with d18x0|d18x0
                      ·rcases h.highCash64 high with ⟨d19x0,d19x1⟩|d19x0|⟨d19x0,d19x1,d19x2,d19x3⟩|⟨d19x0,d19x1,d19x2,d19x3⟩
                       ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z4 22 d0x0 g0x0 lm h.so d18x0 av h.q.hi h.cz d0x1 d19x0 y d17x0 d0x2 cm h.bi d1x0 h.q.he.2 ζ
@@ -1596,7 +1840,7 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                       ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 0 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d19x1 y d17x0 ut d0x2 d19x2 cm h.bi d1x0 ζ
                       ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 1 d0x0 g0x0 high.eq h.so h.q.hi h.cz d0x1 h.pay.pole.1 d19x1 y d17x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
                      ·rcases splitMultiple53 h.hd (by decide) (16) with d19x0|d19x0
-                      ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,high.eq,g0x0,d18x0,d19x0]
+                      ·exact False.elim (FQ.f8 _k7 10 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm high.eq g0x0 d18x0 d19x0)
                       ·rcases splitMultiple53 hkpe (by decide) (136) with d20x0|d20x0
                        ·exact Int.not_lt.mp fun ζ=>FQ.f18 bc69k18z0 10 d0x0 g0x0 lm d20x0 la yn h.q.hi h.cz d0x1 un y d19x0 ut d0x2 cm ya h.bi d1x0 ζ
                        ·rcases splitMultiple53 h.hd (by decide) (17) with d21x0|d21x0
@@ -1604,11 +1848,11 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                         ·rcases splitMultiple53 hgap (by decide) (144) with d22x0|d22x0
                          ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 3 d0x0 g0x0 lm h.so d22x0 h.q.hi h.cz d0x1 un y d21x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
                          ·rcases splitMultiple53 h.hd (by decide) (18) with d23x0|d23x0
-                          ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,high.eq,g0x0,d22x0,d23x0]
+                          ·exact False.elim (FQ.f8 _k7 11 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm high.eq g0x0 d22x0 d23x0)
                           ·rcases splitMultiple53 hgap (by decide) (152) with d24x0|d24x0
                            ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 4 d0x0 g0x0 lm h.so d24x0 h.q.hi h.cz d0x1 un y d23x0 ut d0x2 cm h.bi d1x0 h.q.he.2 ζ
                            ·rcases splitMultiple53 h.hd (by decide) (19) with d25x0|d25x0
-                            ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,high.eq,g0x0,d24x0,d25x0]
+                            ·exact False.elim (FQ.f8 _k7 12 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm high.eq g0x0 d24x0 d25x0)
                             ·rcases splitMultiple53 hkpe (by decide) (160) with d26x0|d26x0
                              ·exact Int.not_lt.mp fun ζ=>FQ.f18 bc69k18z0 11 d0x0 g0x0 lm d26x0 la yn h.q.hi h.cz d0x1 un y d25x0 ut d0x2 cm ya h.bi d1x0 ζ
                              ·rcases splitMultiple53 h.hd (by decide) (20) with d27x0|d27x0
@@ -1629,27 +1873,27 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
           ·rcases splitMultiple53 hgap (by decide) (87) with d8x0|d8x0
            ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 10 d0x0 g0x0 d1x1 d1x0 high.eq d8x0 ie h.q.hi h.cz d0x1 h.pay.pole.1 y d7x0 d0x2 cm h.bi d1x5 ζ
            ·rcases splitMultiple53 h.hd (by decide) (11) with d9x0|d9x0
-            ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d8x0,d9x0]
+            ·exact False.elim (FQ.f8 _k7 13 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d8x0 d9x0)
             ·rcases splitMultiple53 hgap (by decide) (95) with d10x0|d10x0
              ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 11 d0x0 g0x0 d1x1 d1x0 high.eq d10x0 ie h.q.hi h.cz d0x1 h.pay.pole.1 y d9x0 d0x2 cm h.bi d1x5 ζ
              ·rcases splitMultiple53 h.hd (by decide) (12) with d11x0|d11x0
-              ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d10x0,d11x0]
+              ·exact False.elim (FQ.f8 _k7 14 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d10x0 d11x0)
               ·rcases splitMultiple53 hgap (by decide) (103) with d12x0|d12x0
                ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 12 d0x0 g0x0 d1x1 d1x0 high.eq d12x0 ie h.q.hi h.cz d0x1 h.pay.pole.1 y d11x0 d0x2 cm h.bi d1x5 ζ
                ·rcases splitMultiple53 h.hd (by decide) (13) with d13x0|d13x0
-                ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d12x0,d13x0]
+                ·exact False.elim (FQ.f8 _k7 15 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d12x0 d13x0)
                 ·rcases splitMultiple53 hgap (by decide) (111) with d14x0|d14x0
                  ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 13 d0x0 g0x0 d1x1 d1x0 high.eq d14x0 ie h.q.hi h.cz d0x1 h.pay.pole.1 y d13x0 d0x2 cm h.bi d1x5 ζ
                  ·rcases splitMultiple53 h.hd (by decide) (14) with d15x0|d15x0
-                  ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d14x0,d15x0]
+                  ·exact False.elim (FQ.f8 _k7 16 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d14x0 d15x0)
                   ·rcases splitMultiple53 hgap (by decide) (119) with d16x0|d16x0
                    ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 14 d0x0 g0x0 d1x1 d1x0 high.eq d16x0 ie h.q.hi h.cz d0x1 h.pay.pole.1 y d15x0 d0x2 cm h.bi d1x5 ζ
                    ·rcases splitMultiple53 h.hd (by decide) (15) with d17x0|d17x0
-                    ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d16x0,d17x0]
+                    ·exact False.elim (FQ.f8 _k7 17 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d16x0 d17x0)
                     ·rcases splitMultiple53 hgap (by decide) (127) with d18x0|d18x0
                      ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 15 d0x0 g0x0 d1x1 d1x0 high.eq d18x0 ie h.q.hi h.cz d0x1 h.pay.pole.1 y d17x0 d0x2 cm h.bi d1x5 ζ
                      ·rcases splitMultiple53 h.hd (by decide) (16) with d19x0|d19x0
-                      ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d18x0,d19x0]
+                      ·exact False.elim (FQ.f8 _k7 18 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d18x0 d19x0)
                       ·rcases splitMultiple53 hrp (by decide) (-136) with d20x0|d20x0
                        ·rcases splitMultiple53 h.hd (by decide) (17) with d21x0|d21x0
                         ·exact False.elim (FQ.f8 bc69k8z0 10 d1x0 high.eq g0x0 d1x1 h.q.hv.2 d20x0 h.q.he.2 high.w2 d21x0)
@@ -1664,16 +1908,16 @@ theorem certP128tall84 {P:ℤ} (hp0:128≤P):Rules53 .p P ⟨150000450,87518778,
                               ·exact False.elim (FQ.f8 bc69k8z0 13 d1x0 high.eq g0x0 d1x1 h.q.hv.2 d26x0 h.q.he.2 high.w2 d27x0)
                               ·rcases splitMultiple53 hrp (by decide) (-168) with d28x0|d28x0
                                ·rcases splitMultiple53 h.hd (by decide) (21) with d29x0|d29x0
-                                ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d28x0,d29x0]
+                                ·exact False.elim (FQ.f8 _k7 19 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d28x0 d29x0)
                                 ·rcases splitMultiple53 hrp (by decide) (-176) with d30x0|d30x0
                                  ·rcases splitMultiple53 h.hd (by decide) (22) with d31x0|d31x0
-                                  ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d30x0,d31x0]
+                                  ·exact False.elim (FQ.f8 _k7 20 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d30x0 d31x0)
                                   ·rcases splitMultiple53 hrp (by decide) (-184) with d32x0|d32x0
                                    ·rcases splitMultiple53 h.hd (by decide) (23) with d33x0|d33x0
-                                    ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d32x0,d33x0]
+                                    ·exact False.elim (FQ.f8 _k7 21 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d32x0 d33x0)
                                     ·rcases splitMultiple53 hrp (by decide) (-192) with d34x0|d34x0
                                      ·rcases splitMultiple53 h.hd (by decide) (24) with d35x0|d35x0
-                                      ·linarith only[h.q.he.2,h.q.hv.2,high.eq,high.w2,g0x0,d1x0,d1x1,d34x0,d35x0]
+                                      ·exact False.elim (FQ.f8 _k7 22 h.q.he.2 h.q.hv.2 high.eq high.w2 g0x0 d1x0 d1x1 d34x0 d35x0)
                                       ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 16 d0x0 g0x0 d1x1 d1x0 high.eq h.q.hi h.cz d0x1 h.pay.pole.1 y d35x0 d0x2 cm h.bi d1x5 h.q.he.2 high.w2 ζ
                                      ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 17 d0x0 g0x0 d1x1 d1x0 high.eq ie h.q.hi h.cz d0x1 h.pay.pole.1 y d33x0 d34x0 d0x2 cm h.bi d1x5 ζ
                                    ·exact Int.not_lt.mp fun ζ=>FQ.f17 bc69k17z5 18 d0x0 g0x0 d1x1 d1x0 high.eq ie h.q.hi h.cz d0x1 h.pay.pole.1 y d31x0 d32x0 d0x2 cm h.bi d1x5 ζ
@@ -1761,7 +2005,7 @@ theorem certF128fresh428 {P:ℤ} (hp0:128≤P):Rules53 .f P ⟨31253521,15626886
       ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z3 5 g0x0 hk d2x0 d1x0 h.q.hi h.cz un h.q.hc hmin ut wax2 wax0 h.bi d0x0 h.q.he.2 ζ
     ·have vr:=hv d0x0
      rcases splitGap53 h.q.hp (by decide) (0) with d1x0|d1x0
-     ·linarith only[h.q.he.2,vr,d1x0]
+     ·exact False.elim (FQ.f2 _k1 1 h.q.he.2 vr d1x0)
      ·rcases step53 k (2) with d2x0|d2x0
       ·exact False.elim (FQ.f6 bc69k6z0 7 d0x0 hk ie h.q.hi d0x3 d1x0 d2x0)
       ·exact Int.not_lt.mp fun ζ=>FQ.f15 bc69k15z3 6 g0x0 d0x0 hk d2x0 h.q.hi h.cz h.q.hc h.pay.pole.1 hmin d1x0 wax2 wax0 h.bi d0x5 h.q.he.2 ζ
@@ -1772,7 +2016,7 @@ theorem certF128fresh428 {P:ℤ} (hp0:128≤P):Rules53 .f P ⟨31253521,15626886
    ·rcases nearDiv53 nuq with d1x0|⟨d1x0,d1x1⟩
     ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z2 12 hk y h.so uv h.q.hi h.cz un hmin g0x0 ut d0x0 cm lmu h.bi d1x0 h.q.he.2 ζ
     ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-     ·linarith only[hmin,g0x0,d2x0]
+     ·exact False.elim (FQ.f2 _k1 3 hmin g0x0 d2x0)
      ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z2 13 hk d2x1 y h.so ue h.q.hi h.cz un hmin g0x0 rv ut d1x0 d1x1 h.bi h.q.he.2 ζ
      ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
       ·rcases step53 w (0) with d4x0|d4x0
@@ -1782,7 +2026,7 @@ theorem certF128fresh428 {P:ℤ} (hp0:128≤P):Rules53 .f P ⟨31253521,15626886
         ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z2 16 d2x0 hk d5x0 d4x0 y h.q.hi h.cz un hmin ut d1x0 d1x1 cm h.bi d3x0 h.q.he.2 ζ
       ·have vr:=hv d3x0
        rcases splitGap53 h.q.hp (by decide) (0) with d4x0|d4x0
-       ·linarith only[h.q.he.2,vr,d4x0]
+       ·exact False.elim (FQ.f2 _k1 1 h.q.he.2 vr d4x0)
        ·rcases step53 k (2) with d5x0|d5x0
         ·exact False.elim (FQ.f6 bc69k6z0 7 d3x0 hk ie h.q.hi d3x3 d4x0 d5x0)
         ·exact Int.not_lt.mp fun ζ=>FQ.f16 bc69k16z2 17 d2x0 d3x0 hk d5x0 y h.q.hi h.cz h.pay.pole.1 hmin d4x0 d1x0 d1x1 cm h.bi d3x5 h.q.he.2 ζ
@@ -1945,7 +2189,7 @@ theorem certE256fresh644 {P:ℤ} (hp0:256≤P):EvenRules53 P ⟨11101732,549685,
        ·rcases splitMultiple53 htri (by decide) (-1) with d6x0|d6x0
         ·rcases splitMultiple53 hb0 (by omega) (8) with d7x0|d7x0
          ·rcases splitMultiple53 h.hd (by decide) (16) with d8x0|d8x0
-          ·linarith only[h.q.he.2,high.eq,d3x0,d5x0,d6x0,d7x0,d8x0]
+          ·exact False.elim (FQ.f7 _k6 0 h.q.he.2 high.eq d3x0 d5x0 d6x0 d7x0 d8x0)
           ·rcases step53 b (0) with d9x0|d9x0
            ·linarith only[h.q.hv.1,h.q.ha,h.pay.pole.1,ut,yn,cm,high.eq,high.w2,d1x2,d3x0,d4x0,d6x0,d8x0,d9x0]
            ·exact False.elim (FQ.f10 bc69k10z0 0 high.eq d3x0 d9x0 h.q.hv.2 la h.q.hv.1 h.q.ha d7x0 d6x0 h.q.he.2)
@@ -1954,34 +2198,34 @@ theorem certE256fresh644 {P:ℤ} (hp0:256≤P):EvenRules53 P ⟨11101732,549685,
          ·linarith only[h.q.he.2,h.bi,h.pay.pole.1,ut,ay,high.eq,d0x0,d1x1,d1x2,d3x0,d3x1,d4x0,d5x0,d7x0]
          ·rcases splitMultiple53 hrp (by decide) (-137) with d8x0|d8x0
           ·rcases splitMultiple53 h.hd (by decide) (17) with d9x0|d9x0
-           ·linarith only[h.q.he.2,d3x0,d6x0,d8x0,d9x0]
+           ·exact False.elim (FQ.f4 _k3 1 h.q.he.2 d3x0 d6x0 d8x0 d9x0)
            ·rcases splitMultiple53 hrp (by decide) (-145) with d10x0|d10x0
             ·rcases splitMultiple53 h.hd (by decide) (18) with d11x0|d11x0
-             ·linarith only[h.q.he.2,d3x0,d6x0,d10x0,d11x0]
+             ·exact False.elim (FQ.f4 _k3 2 h.q.he.2 d3x0 d6x0 d10x0 d11x0)
              ·rcases splitMultiple53 hrp (by decide) (-153) with d12x0|d12x0
               ·rcases splitMultiple53 h.hd (by decide) (19) with d13x0|d13x0
-               ·linarith only[h.q.he.2,d3x0,d6x0,d12x0,d13x0]
+               ·exact False.elim (FQ.f4 _k3 3 h.q.he.2 d3x0 d6x0 d12x0 d13x0)
                ·rcases splitMultiple53 hrp (by decide) (-161) with d14x0|d14x0
                 ·rcases splitMultiple53 h.hd (by decide) (20) with d15x0|d15x0
-                 ·linarith only[h.q.he.2,d3x0,d6x0,d14x0,d15x0]
+                 ·exact False.elim (FQ.f4 _k3 4 h.q.he.2 d3x0 d6x0 d14x0 d15x0)
                  ·rcases splitMultiple53 hrp (by decide) (-169) with d16x0|d16x0
                   ·rcases splitMultiple53 h.hd (by decide) (21) with d17x0|d17x0
-                   ·linarith only[h.q.he.2,d3x0,d6x0,d16x0,d17x0]
+                   ·exact False.elim (FQ.f4 _k3 5 h.q.he.2 d3x0 d6x0 d16x0 d17x0)
                    ·rcases splitMultiple53 hrp (by decide) (-177) with d18x0|d18x0
                     ·rcases splitMultiple53 h.hd (by decide) (22) with d19x0|d19x0
-                     ·linarith only[h.q.he.2,d3x0,d6x0,d18x0,d19x0]
+                     ·exact False.elim (FQ.f4 _k3 6 h.q.he.2 d3x0 d6x0 d18x0 d19x0)
                      ·rcases splitMultiple53 hrp (by decide) (-185) with d20x0|d20x0
                       ·rcases splitMultiple53 h.hd (by decide) (23) with d21x0|d21x0
-                       ·linarith only[h.q.he.2,d3x0,d6x0,d20x0,d21x0]
+                       ·exact False.elim (FQ.f4 _k3 7 h.q.he.2 d3x0 d6x0 d20x0 d21x0)
                        ·rcases splitMultiple53 hrp (by decide) (-193) with d22x0|d22x0
                         ·rcases splitMultiple53 h.hd (by decide) (24) with d23x0|d23x0
-                         ·linarith only[h.q.he.2,d3x0,d6x0,d22x0,d23x0]
+                         ·exact False.elim (FQ.f4 _k3 8 h.q.he.2 d3x0 d6x0 d22x0 d23x0)
                          ·rcases splitMultiple53 hrp (by decide) (-201) with d24x0|d24x0
                           ·rcases splitMultiple53 h.hd (by decide) (25) with d25x0|d25x0
-                           ·linarith only[h.q.he.2,d3x0,d6x0,d24x0,d25x0]
+                           ·exact False.elim (FQ.f4 _k3 9 h.q.he.2 d3x0 d6x0 d24x0 d25x0)
                            ·rcases splitMultiple53 hrp (by decide) (-209) with d26x0|d26x0
                             ·rcases splitMultiple53 h.hd (by decide) (26) with d27x0|d27x0
-                             ·linarith only[h.q.he.2,d3x0,d6x0,d26x0,d27x0]
+                             ·exact False.elim (FQ.f4 _k3 10 h.q.he.2 d3x0 d6x0 d26x0 d27x0)
                              ·linarith only[h.q.hv.2,h.bi,h.pay.pole.1,ut,yn,cm,high.eq,d0x0,d1x1,d1x2,d3x0,d4x0,d6x0,d27x0]
                             ·linarith only[h.bi,h.so,h.pay.pole.1,ut,ay,cm,high.eq,d0x0,d1x1,d1x2,d3x0,d4x0,d25x0,d26x0]
                           ·linarith only[h.bi,h.so,h.pay.pole.1,ut,ay,cm,high.eq,d0x0,d1x1,d1x2,d3x0,d4x0,d23x0,d24x0]
@@ -2003,7 +2247,7 @@ theorem certE256fresh644 {P:ℤ} (hp0:256≤P):EvenRules53 P ⟨11101732,549685,
       ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z2 4 d3x0 high.eq h.so h.q.hi h.pay.pole.1 h.q.hv.1 hmin d4x0 ut d1x2 cm h.bi h.q.he.2 ay ζ
       ·rcases step53 b (0) with d5x0|d5x0
        ·linarith only[h.q.hi,h.pay.pole.1,ut,yn,ay,cm,hmin,lm,high.eq,d0x0,d1x1,d3x0,d4x0,d5x0]
-       ·linarith only[h.q.he.2,h.bi,d0x0,d1x1,d5x0]
+       ·exact False.elim (FQ.f4 _k3 0 h.q.he.2 h.bi d0x0 d1x1 d5x0)
      ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z2 5 high.eq lm h.so la yn h.pay.pole.1 d1x1 hmin ut d3x1 cm h.bi d0x0 h.q.he.2 ζ
    ·rcases splitMultiple53 hb0 (by omega) (2) with d2x0|d2x0
     ·exact Int.not_lt.mp fun ζ=>FQ.f14 bc69k14z2 6 high.eq h.so h.q.hv.2 ie hw h.pay.pole.1 h.q.hc h.q.hv.1 hmin d2x0 ut d1x1 hg ay ζ

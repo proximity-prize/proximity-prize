@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFan60
 set_option linter.all false
-set_option Elab.async false
 section
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 5400
@@ -15,7 +14,7 @@ local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f:BiPoly L} {x:L} {a b c:L[X]}
-private theorem fanTermLow66
+theorem fanTermLow66
   (src:h=C a*X^4+C b*X^2+C c)
   (cc:X^2∣h.eval (C x)) (small:¬(X∣b∧X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
@@ -73,7 +72,7 @@ private theorem fanTermLow66
  change eval₂ φ v (F.comp (C X*X)+X*H.comp (C X*X))=_
  unfold F H R
  simp only[eval₂_comp,eval₂_mul,eval₂_add,eval₂_C,eval₂_X,←e,coe_eval₂RingHom]
-private theorem fanRootLow66 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
+theorem fanRootLow66 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
   (pr:T.map (evalRingHom 0)≠0) (td:T.natDegree≤5)
   (je:G=C (X^j)*T) (jl:j<3) (qn:Q.eval 0≠0)
   (ve:φ Q*v=φ R) (hv:high 3 (V(v) G)):
@@ -94,7 +93,7 @@ private theorem fanRootLow66 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
     form_eval _ _ _ _ qn (natDegree_map_le.trans td)] at zm
  exact Multiset.mem_toFinset.mpr ((mem_roots pr).mpr ((mul_eq_zero.mp zm).resolve_left (pow_ne_zero _ qn)))
 include N in
-private theorem fanHighLow66 {v y:E}
+theorem fanHighLow66 {v y:E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (yv:y=φ (C x)+φ X*v) (hv:high 0 v) (slo:V(y) f=V(y) h*d.d1 y):
   high 3 (V(y) f+v*V(y) h):=by
@@ -125,7 +124,7 @@ private theorem fanHighLow66 {v y:E}
  have ra:=high.mul he (high.mul hX der)
  norm_num only [Nat.add_zero,show (2:ℕ)+1=3 from rfl] at ra
  exact ra
-private theorem degreeDrop66 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
+theorem degreeDrop66 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
   (deg:p.natDegree≤3) (v:L) (hv:v∈p.roots.toFinset) (dz:p.derivative.eval v=0):
   p.roots.toFinset.card≤2:=by
  have vr:IsRoot p v:=(mem_roots nz).mp (Multiset.mem_toFinset.mp hv)
@@ -145,7 +144,7 @@ private theorem degreeDrop66 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
   omega
  exact (Finset.card_le_card sub).trans ((Multiset.toFinset_card_le _).trans ((card_roots' _).trans qd))
 
-private theorem derivativeHigh66 {v y:E}
+theorem derivativeHigh66 {v y:E}
  (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
  (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
  (yv:y=φ (C x)+φ X*v) (hv:high 0 v)
@@ -354,14 +353,14 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "ι" => emb L
 variable {I:Type} [Fintype I]
 section
-def lowBase60 (e:ℕ):ℝ:=if e=13 then 4258/125 else if e=14 then 125/2 else 70
-def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 4133/125 else if e=14 then 123/2 else 69
+def lowBase60 (e:ℕ):ℝ:=if e=13 then 3367/100 else if e=14 then 125/2 else 70
+def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 3267/100 else if e=14 then 123/2 else 69
 theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13≤e) (hi:e≤15) (rn:0≤R) (hn:0≤H) (hr:H≤R) (tn:0≤T)
  (ut:U≤T) (dn:0≤D) (vol:3*R+2*(g:ℝ)*T≤e)
  {W ρ F:ℝ} (hw:H≤W) (hu:U≤ρ) (fn:0≤F)
  (kind:(W=1∧ρ=1)∨(W=2∧ρ=5/6)∨(W=3∧ρ=1/2) ∨
-  (W=4∧ρ=1/2∧15/2≤F)∨(W=4∧ρ=1/2∧3≤D))
+  (W=4∧ρ=1/2∧8≤F)∨(W=4∧ρ=1/2∧3≤D))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*H+recovery60 e*g-
      (2*(g:ℝ)+D)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
  S≤lowCorePrice62 e+F:=by

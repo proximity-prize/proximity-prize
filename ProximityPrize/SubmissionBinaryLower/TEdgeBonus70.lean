@@ -8,6 +8,7 @@ import ProximityPrize.SubmissionBinaryLower.WallMass12868
 
 
 import ProximityPrize.SubmissionBinaryLower.TEdgePoint70
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace

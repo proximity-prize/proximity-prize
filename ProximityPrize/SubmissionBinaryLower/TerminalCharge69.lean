@@ -9,8 +9,8 @@ set_option maxRecDepth 8000
 section
 theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6)
+  (short39:1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6)
   (extra65:StableGuard63 x z)
   (ri:wall1RowI x) (cor:wall1Correction x) (le:lossE x)
   (ar:DirectCaps70 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
@@ -46,7 +46,7 @@ theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
    first
    | (rename_i b0 h credit
       unfold ledgerAux70 at credit
-      linarith only[credit,guardA,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17])
+      linarith only[credit,hz,guardA,c13,n0,n3,p8,p9,p10,p11,p14,p15,p17])
    | linarith
  ·unfold terminalSmall.Predicate33 at c
   unfold terminalSmall.Predicate35 at p
@@ -54,7 +54,7 @@ theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
    first
    | (rename_i b0 h credit
       unfold ledgerAux70 at credit
-      linarith only[credit,guardA,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17])
+      linarith only[credit,hz,guardA,c13,n0,n3,p8,p9,p10,p11,p14,p15,p17])
    | linarith
 end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

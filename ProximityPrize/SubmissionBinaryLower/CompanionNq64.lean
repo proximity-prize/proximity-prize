@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
 import ProximityPrize.SubmissionBinaryLower.CompanionOddNq64
+set_option Elab.async false
 
 set_option linter.all false
 

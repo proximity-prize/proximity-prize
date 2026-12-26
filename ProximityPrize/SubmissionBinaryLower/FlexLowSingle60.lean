@@ -24,7 +24,7 @@ variable {D:KerD45Data}
 open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
 open Darboux51.Push
 namespace Twin
-noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 24 else if e=14 then 45/2 else 27)/3
+noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 45/2 else if e=14 then 21 else 27)/3
 noncomputable def extra60 (D:KerD45Data) (i:I) (q e:ℕ):ℝ:=
  if markFour51 D i∧q≤2 then 22-unit60 e else 0
 variable {s:KerD45Syzygy D} (f:Twin s)
@@ -816,7 +816,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
   (reward:ℝ) (paid:reward=0∨reward=1∧A₄.eval 0=0∧(B.coeff e).eval 0=0∧∀i,(Q i).eval 0≠0):
   lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-   (if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d₀:=by
+   (if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=forced53 N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -831,9 +831,9 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   exact pp
  have nn:=lowMarkerNN60 d₀ A₂ h x
  have lift (fee:lowScope60 h B e P Q a p g≤lowCorePrice62 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d₀):
+      (if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d₀):
     lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d₀:=by
+      (if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d₀:=by
    have r1:reward≤1:=by rcases paid with u|⟨u,_⟩<;>rw[u]<;>norm_num
    unfold lowBase60 lowCorePrice62 at *
    split_ifs at * <;>linarith only[fee,r1]
@@ -863,7 +863,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*(0:ℕ):=by
+ have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -887,7 +887,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
    ·apply lift
     refine le_trans ?_ base
     obtain ⟨S,c,k⟩:=fan
-    exact lowSimple66 rr ⟨S,by omega,k⟩ lb
+    exact lowSimple66 rr ⟨S,c,k⟩ lb
    push Not at lb
    obtain ⟨i,ip,hi⟩:=lb
    have qn:(Q i).eval 0≠0:=by
@@ -900,7 +900,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
    have light:lowScope60 h B e P Q a p 0+reward≤lowBase60 e:=by
     by_cases small:e=13
     ·subst e
-     have taller (k:I) (kp:p k=1) (lb:4≤a k):high 4 (V(y k) h):=by
+     have taller (k:I) (kp:p k=1) (n:ℕ) (lb:n≤a k):high n (V(y k) h):=by
       have q:(Q k).eval 0≠0:=by
        have hit:(P k).eval 0=x*(Q k).eval 0:=by by_contra ne;simp[v.hit,ne] at kp
        rcases v.pq k with t|t
@@ -983,11 +983,11 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   have tr:=makeTrial (w:=3) v.hd v.hit (slope3 (x:=x) src (fun a b=>m ⟨a,b⟩))
   refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa (by intro;omega)) (by linarith only[lift'])
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
- have extra:15/2≤lowMarker60 0 A₂ h x:=by
+ have extra:8≤lowMarker60 0 A₂ h x+1:=by
   simp[lowMarker60,m]
   split<;>norm_num
- refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2)
-   (.inr (.inr (.inr ⟨rfl,rfl,.inl extra,sh⟩))) fd fp fa (by intro;omega)) (by linarith only[lift'])
+ refine le_trans (v.lowCore60 he fac pr tr (.inr gg) (show 0≤lowMarker60 0 A₂ h x+1 by linarith only[nn]) (ρ:=1/2)
+   (.inr (.inr (.inr ⟨rfl,rfl,.inl extra,sh⟩))) fd fp fa (by intro;omega)) (by unfold lowCorePrice62 lowBase60;split_ifs<;>linarith)
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -1040,8 +1040,8 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
   (reward:ℝ) (paid:reward=0∨reward=1∧(μ (D.gj 2)).eval (point j)=0∧t.tier.e=13∧μ (D.gj 2)∣A.coeff 13):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.excess60 (some (point j))+reward≤lowBase60 t.tier.e+
-    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 15/2) else 0)+
-    (if t.tier.e=13 then (24:ℝ) else if t.tier.e=14 then 45/2 else 27)*d:=by
+    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 7) else 0)+
+    (if t.tier.e=13 then (45/2:ℝ) else if t.tier.e=14 then 21 else 27)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)

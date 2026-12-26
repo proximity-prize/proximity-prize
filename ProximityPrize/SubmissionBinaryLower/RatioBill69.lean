@@ -10,5 +10,9 @@ def RatioBill69 (x:ℕ→ℚ) (z db dp dt:ℚ) : Prop :=
   0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+
     6000*(x 4+x 5)-2179*x 5-6000*x 6 ∧
   8700*db+4850*dp ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6 ∧
-  0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6
+  0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6 ∧
+  0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+
+    12*(x 4+x 5)-4*x 6+2*x 23 ∧
+  (106*db+62*dp-49*dt ≤ 38*(x 10/2)+24*uDegree x-10*yDegree x-6*(qDegree x-x 14)-32*qDegree x+75*(x 4+x 5)-75*x 6 ∨
+   908*db+481*dp+41*dt ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6)
 end ProximityPrize.SubmissionBinaryLower.T60

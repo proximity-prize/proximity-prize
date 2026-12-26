@@ -20,11 +20,17 @@ local notation "ext" => (extend jK)
 theorem odd_regular70 {D:KerD45Data} (bn:D.gj 1≠0)
    (On:rationalOdd (nativeBetaCoefficient D)≠0)
    (od:rationalDerivative (rationalOdd (nativeBetaCoefficient D))=0)
-   (x:L):0≤ord x (ext (rationalOdd (nativeBetaCoefficient D))):=by
+   (x:L):0≤ord x (ext (rationalOdd (nativeBetaCoefficient D))) ∧
+    ord x (ext (planeMap (D.gj 2)))≤2*ord x (ext (rationalOdd (nativeBetaCoefficient D)))+2:=by
  have cn:=nz _ (mul_ne_zero D.g2_ne_zero bn)
  have bn':nativeBetaCoefficient D≠0:=div_ne_zero cn Mn
- have low: -1≤ord x (ext (nativeBetaCoefficient D)):=by
-  rw[nativeBetaCoefficient,map_div₀,ord_div x (en70 cn) (en70 Mn),extended_polynomial_order]
+ -- The locator has only simple zeros. Differentiation can remove
+ -- one further copy of a zero of the leading coefficient.
+ have ha:=extended_polynomial_order x (D.gj 2)
+ have low:ord x (ext (planeMap (D.gj 2)))-1≤ord x (ext (nativeBetaCoefficient D)):=by
+  rw[nativeBetaCoefficient,map_div₀,ord_div x (en70 cn) (en70 Mn),
+   map_mul,map_mul,ord_mul x (en70 (nz _ D.g2_ne_zero)) (en70 (nz _ bn)),
+   extended_polynomial_order,extended_polynomial_order]
   by_cases loc:∃ i,x=jK (BinaryIRSProfile.domain i)
   ·rw[square_polar_order_locator x loc];omega
   rw[square_polar_order_locator_exterior x loc];omega
@@ -46,7 +52,7 @@ theorem native_bound70 {D:KerD45Data}
   (cap:∀i,D.k i≤3) (Rn:R≠0) :
   Bound ((D.gj 2).natDegree) (spatialDegree (rationalOdd (nativeBetaCoefficient D)))
     (spatialDegree (nativeDeterminantValue p q r)) (spatialDegree (nativeShiftedQuotient s q r))
-    (spatialDegree R) (spatialDegree T) (D.n0+D.n1) D.n1 (spatialDegree (nativeBetaCoefficient D)):=by
+    (spatialDegree R) (spatialDegree T) (D.n0+D.n1) D.n1 (spatialDegree (nativeBetaCoefficient D)) (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:=by
  have bn:D.gj 1≠0:=fun z=> p0 (native_P0_zero_of_middle_zero s z)
  have bN:nativeBetaCoefficient D≠0:=div_ne_zero (nz _ (mul_ne_zero D.g2_ne_zero bn)) Mn
  let k:=nativeDeterminantValue p q r
@@ -119,7 +125,7 @@ theorem native_bound70 {D:KerD45Data}
   have one (h:i=1):1≤2*Zk+2*U+8+A ∧ (A=1→ Zk+U= -4→ Zk= -2):=by
    have l1:l=1:=by clear * - il h lo;omega
    exact flat_one70 s p0 p q r qn p2 q2 r2 x l1 h R T norm cap (by change 2*max 0 (-J)≤A+2;clear * - fj l1;omega)
-  refine ⟨lo,io,il,ha,hq,odd_regular70 bn On od x,ek,even70 x d.vn vd,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨lo,io,il,ha,hq,(odd_regular70 bn On od x).1,(odd_regular70 bn On od x).2,ek,even70 x d.vn vd,?_,?_,?_,?_,?_,?_⟩
   ·change -2*l≤Zk;clear * - lo ek t0 th;omega
   ·rw[d.atP];change -3*l≤Zk+ord x (ext T);clear * - t0 th;omega
   ·rw[d.atV];change i≤2*(Zk+U)+8*l+A
@@ -136,8 +142,8 @@ theorem native_bound70 {D:KerD45Data}
   ·rw[d.atV];change -4*l≤Zk+U+max 0 (-(A+2*B));clear * - ja v0;omega
   ·rw[d.atV];intro i1 a1 v4
    exact regular70 (s:=s) γ gn lin qn r p2 q2 r2 Rn x i1 a1 ((one i1).2 a1 v4)
- have ht:=d.global_bound D sites (native_general_q_squared q q2) bN gl
- change Bound (spatialDegree (planeMap (D.gj 2))) _ _ _ _ _ _ _ _ at ht
+ have ht:=d.global_bound D rfl sites (native_general_q_squared q q2) bN gl
+ change Bound (spatialDegree (planeMap (D.gj 2))) _ _ _ _ _ _ _ _ _ at ht
  rw[spatialDegree_algebraMap] at ht
  exact ht
 

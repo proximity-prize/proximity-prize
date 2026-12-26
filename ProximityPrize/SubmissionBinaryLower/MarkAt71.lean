@@ -1,0 +1,132 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.T60
+open AlphaTerminalLog6430
+open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+noncomputable section
+open B6430Wall1R B6430Wall1Hasse2 BetaKernel.Table
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+attribute [local irreducible] Ndom
+set_option maxHeartbeats 1600000
+local notation "K" => BinaryIRSProfile.Field
+local notation "L" => AlgebraicClosure K
+local notation "E" => FractionRing K[X]
+local notation "EL" => FractionRing L[X]
+local notation "ext" => extend (algebraMap K L)
+variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {A:NativeAlphaData s p q R T}
+variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+open B6401KerDOrders in
+private theorem odd71 (D:KerD45Data) (x:K):
+  (D.f0.map (evalRingHom x)).coeff 3=(D.gj 1).derivative.eval x ∧
+  (D.f0.map (evalRingHom x)).coeff 5=(D.gj 2).derivative.eval x:=by
+ have a3:D.f0.coeff 3=(D.gj 1).derivative:=(D.f0_coeff_odd 1).trans (B6407ExteriorNative.gj_derivative D 1).symm
+ have a5:D.f0.coeff 5=(D.gj 2).derivative:=(D.f0_coeff_odd 2).trans (B6407ExteriorNative.gj_derivative D 2).symm
+ rw[coeff_map,coeff_map,a3,a5]
+ exact ⟨rfl,rfl⟩
+private theorem double71 (v:K[X]) (x:K) (n:v≠0) (h:2≤ v.rootMultiplicity x):
+  v.eval x=0∧v.derivative.eval x=0:=by
+ refine ⟨(rootMultiplicity_pos n).mp (by omega),?_⟩
+ by_cases z:v.derivative=0
+ ·rw[z,eval_zero]
+ have r:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero v x z
+ exact (rootMultiplicity_pos z).mp (by omega)
+noncomputable def markedGrid71 (D:KerD45Data):Finset L:=
+ (narrowOne71 D).map
+  ⟨fun i => (algebraMap K L) (BinaryIRSProfile.domain i),fun _ _ h =>
+   BinaryIRSProfile.domain.injective ((algebraMap K L).injective h)⟩
+noncomputable def mark71 (D:KerD45Data) (x:L):ℤ:=
+ if x∈markedGrid71 D then 1 else 0
+theorem markSum71 (S:Finset L):
+  ((∑ x∈S,mark71 D x:ℤ):ℚ)≤terminalCoordinates A B r 22:=by
+ unfold mark71
+ rw[← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
+ have sub:S.filter (·∈markedGrid71 D)⊆markedGrid71 D:=
+  fun _ h => (Finset.mem_filter.mp h).2
+ have le:=Finset.card_le_card sub
+ have eq:(markedGrid71 D).card=(narrowOne71 D).card:=by
+  rw[markedGrid71,Finset.card_map]
+ rw[eq] at le
+ change _ ≤ ((narrowOne71 D).card:ℚ)
+ exact_mod_cast le
+
+private theorem mid71 {n:TerminalPointNumbers} (p:TerminalPointRows .one n)
+ (hk:n.determinantRoot=6)
+ (hr:2*n.terminalDenominator+n.finalSource=7)
+ (hw:n.secondNumerator-n.firstDirection=13)
+ (hg:n.secondNumerator=8) (ha:n.leading=4):n.middle<0:=by
+ have sr:n.firstCoefficient+2*n.crossPolynomial=7:=by
+  have h:=p.second_factor
+  have z:=p.D_eq
+  omega
+ have shift:=p.shift_cap
+ have loss:=p.loss
+ have phi:=p.phi_eq
+ have low:=p.determinant_lower
+ have det:=p.det_eq
+ have pol:=p.polar_exact
+ have fee:=p.middle_plane
+ rw[p.cross_formula] at fee
+ unfold TerminalPointNumbers.middlePayment at fee
+ unfold TerminalPointNumbers.halfPole at low pol fee
+ simp only [TerminalSiteKind.lowAllowance] at shift low pol fee
+ have j:n.wronskianOrder=7 ∧ n.effectivePole=12 ∨
+      7≤n.wronskianOrder ∧ 12≤n.effectivePole ∧ n.effectivePole=n.wronskianOrder+5:=by
+  have:=p.effective_pole_nonneg
+  omega
+ by_contra! mid
+ have f:=p.first_factor
+ have fo:=p.first_source_simple
+ have w:=p.wronskian
+ have cr:=p.cross_low
+ have d1:=p.first_denominator_nonneg
+ have d2:=p.second_denominator_nonneg
+ have b:=p.second_factor
+ have e:=p.second_source_simple
+ omega
+theorem mark_at71 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
+  (hb:orderOneCredit D x=1) (hk:ord x (ext A.terminalK)=6)
+  (hr:2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B))=7)
+  (hw:ord x (ext (planeMap (A.secondG B)))-ord x (ext R)=13)
+  (hg:ord x (ext (planeMap (A.secondG B)))=8)
+  (ha:ord x (ext (planeMap (D.gj 2)))=4):1≤mark71 D x:=by
+ have z:x∈orderOneSites D:=by by_contra hn; simp [orderOneCredit,hn] at hb
+ obtain ⟨i,hi,ix⟩:=Finset.mem_map.mp z
+ have one:= (Finset.mem_filter.mp hi).2
+ have atNode:x=(algebraMap K L) (BinaryIRSProfile.domain i):=ix.symm
+ have site:TerminalSiteAt D x .one:=.one i atNode one
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ have small:=mid71 pr hk hr hw hg ha
+ have me:=site.site_values.1
+ change ord x (ext (planeMap Ndom))=1 at me
+ change ord x (ext (planeMap (D.gj 1)))-ord x (ext (planeMap Ndom))<0 at small
+ rw[me,atNode,extended_polynomial_order,←eq_rootMultiplicity_map (algebraMap K L).injective] at small
+ have nr:(D.gj 1).eval (BinaryIRSProfile.domain i)≠0:=by
+  intro h
+  have:0<(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i):=(rootMultiplicity_pos input.bn).mpr h
+  omega
+ rw[atNode,extended_polynomial_order,←eq_rootMultiplicity_map (algebraMap K L).injective] at ha
+ have lead:2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i):=by omega
+ have zd:=double71 _ _ D.g2_ne_zero lead
+ have h4:(D.f1.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 4=0:=by
+  rw [coeff_map,show D.f1.coeff 4=D.gj 2 from D.f1_coeff_even 2]
+  exact zd.1
+ have hn:D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0:=by
+  intro h
+  have h2:=congrArg (fun a:K[X] => a.coeff 2) h
+  rw [coeff_map,show D.f1.coeff 2=D.gj 1 from D.f1_coeff_even 1,coeff_zero] at h2
+  exact nr h2
+ have hd:(D.f1.map (evalRingHom (BinaryIRSProfile.domain i))).natDegree<4:=by
+  have hu:=(natDegree_map_le (f:=evalRingHom (BinaryIRSProfile.domain i)) (p:=D.f1)).trans D.f1_natDegree_eq.le
+  apply lt_of_le_of_ne hu
+  intro eq
+  exact leadingCoeff_ne_zero.mpr hn (by rw [leadingCoeff,eq];exact h4)
+ have cond:i∈narrowOne71 D:=Finset.mem_filter.mpr
+  ⟨Finset.mem_univ _,one,hn,hd,(odd71 D _).2.trans zd.2⟩
+ have mem:x∈markedGrid71 D:=Finset.mem_map.mpr ⟨i,cond,atNode.symm⟩
+ simp only[mark71,if_pos mem,le_refl]
+end
+end ProximityPrize.SubmissionBinaryLower.T60

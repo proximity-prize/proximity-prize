@@ -1,3 +1,7 @@
+import ProximityPrize.SubmissionBinaryLower.Charge32Extra71
+import ProximityPrize.SubmissionBinaryLower.FlatJoint71
+import ProximityPrize.SubmissionBinaryLower.CubeLayer71
+import ProximityPrize.SubmissionBinaryLower.HighLayer71
 import ProximityPrize.SubmissionBinaryLower.EvenCuts47
 import ProximityPrize.SubmissionBinaryLower.Extra53
 
@@ -261,6 +265,9 @@ theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
  obtain ⟨hg,hk,hy,hr,hd⟩:=wall1_global_degrees data input.bn input.qn input.q2 input.width
  obtain ⟨mn,dz,dy,dc⟩:=sourceParts53 A B input.bn input.width j J e gPow dPow sites
  have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num43 sites
+ have extraFlat71:=B6444Jet.charge32x71
+   (fun f h y=>B6444Jet.Flat71.flatJoint71 (algebraMap BF64 _) f h y)
+   A B j J e Jn en df gPow dPow num43 sites
  have levels:=(Point39.choose53 j H rfl large).1
  let U:=spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
  have later (P:ℤ) (d':Point39.Line53) (lev:Point39.Level53 P H)
@@ -319,7 +326,7 @@ theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
  have claim:=Point39.aggregate53 (m:=.even) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
   (δ:=(T₀.natDegree:ℤ)) (R:=spatialDegree R) (U:=U) (b:=(D.n1:ℤ)) (v:=(D.n3:ℤ))
   (a:=((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))
-  (S:=0) (x:=0) («L»:=0) caps (by positivity) mn charge (by simp;positivity) dz dy dc
+  (S:=0) (x:=0) («L»:=0) caps extraFlat71 (by positivity) mn charge (by simp;positivity) dz dy dc
   (dvd_zero _) hk low bd (Or.inr rfl) (by simp[Point39.Fee53]) (by
    intro P d' lev eligible
    have valid:=eligible.2.2.2
@@ -375,24 +382,37 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
  by_cases sm:j=4
  ·subst j
   left
-  by_cases large:31000 ≤ yDegree (terminalCoordinates A B r)
-  ·right
+  by_cases large:31600 ≤ yDegree (terminalCoordinates A B r)
+  ·right;right
    refine ⟨large,?_⟩
    exact row 365 (-70) 410 176 163 287 189 13 39 (by decide) (by decide)
      0 0 (fun _=>by simp)
      (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using AstraLog6430.evenHigh16_70 (P:=16) rfl st)
-  left
-  refine ⟨le_of_not_ge large,?_⟩
   have num:2^4*J.natDegree=524288+B.den.natDegree:=by
    have d:=(A.second_G_degree B input.bn input.width).2
    rw[gPow,natDegree_pow] at d
    exact d
+  by_cases mid:13520 ≤ yDegree (terminalCoordinates A B r)
+  ·right
+   left
+   refine ⟨mid,?_⟩
+   refine row 11472 0 11038 4829 4204 6533 5454 967 1875 (by decide) (by decide)
+     7217 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using AstraLog6430.evenMid16_71 st)
+   intro sites
+   rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at large ⊢
+   rcases B6444Jet.joint16Pair71 A B J e Jn en gPow dPow num sites with high|low
+   ·exact False.elim (large (by exact_mod_cast high))
+   have qlow:=Int.cast_le (R:=ℚ).mpr low.1
+   push_cast at qlow ⊢
+   linarith only[qlow]
+  left
+  refine ⟨le_of_not_ge mid,?_⟩
   refine row 11472 0 11038 4829 4204 3354 5454 967 1875 (by decide) (by decide)
     4038 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using AstraLog6430.evenLow16_70 (P:=16) rfl st)
   intro sites
-  rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at large ⊢
-  rcases B6444Jet.joint16_67 A B J e Jn en gPow dPow num sites with high|low
-  ·exact False.elim (large (by exact_mod_cast high))
+  rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at mid ⊢
+  rcases B6444Jet.joint16Low71 A B J e Jn en gPow dPow num sites with high|low
+  ·exact False.elim (mid (by exact_mod_cast high))
   have qlow:=Int.cast_le (R:=ℚ).mpr low
   push_cast at qlow ⊢
   linarith only[qlow]

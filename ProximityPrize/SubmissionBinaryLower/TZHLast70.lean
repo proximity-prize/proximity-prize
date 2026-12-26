@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.TMiddle69
-set_option Elab.async false
 set_option autoImplicit false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60

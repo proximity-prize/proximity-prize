@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.TDich60
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -163,5 +162,74 @@ theorem hasse_h_mod_three70 (x:F) {J E P Q:F[X]}
    ring
   have hh:=(le_rootMultiplicity_iff hnum_ne).mpr b
   omega
+/-- A simple zero of J forces two extra orders in the logarithmic
+derivative when the signed order is divisible by four. Strip fourth powers
+from P and Q before evaluating the numerator of the Hasse relation. -/
+theorem flat_four71 (x:F) {J E P Q:F[X]}
+  (Jn:J≠0) (En:E≠0) (Pn:P≠0) (Qn:Q≠0) (cop:IsCoprime P Q)
+  (Wn:hasseW P Q≠0) (Rz:hasseR J E P Q=0)
+  (hJ1:J.rootMultiplicity x=1) (hE0:E.rootMultiplicity x=0)
+  (h4:4∣((P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ))) :
+  2≤((hasseW P Q).rootMultiplicity x:ℤ) - |(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)|:=by
+ have habs:=abs_b_eq_add x Pn Qn cop
+ let μ:=J.rootMultiplicity x
+ let p:=P.rootMultiplicity x
+ let q:=Q.rootMultiplicity x
+ have h4p:4∣p∧4∣q:=by
+  rcases abs_sub_of_coprime x Pn Qn cop with hp0 | hq0
+  ·refine ⟨by dsimp only[p]; rw[hp0]; exact dvd_zero 4, ?_⟩
+   dsimp only[p,q] at hp0 ⊢
+   omega
+  ·refine ⟨?_,by dsimp only[q]; rw[hq0]; exact dvd_zero 4⟩
+   dsimp only[p,q] at hq0 ⊢
+   omega
+ obtain ⟨kp,hkp⟩:=h4p.1
+ obtain ⟨kq,hkq⟩:=h4p.2
+ have nz:hasseRNum J E P Q=0:=by
+  by_contra ne
+  exact (hasseR_ne_zero_iff J E P Q Jn Pn).mpr ne Rz
+ obtain ⟨U,pu,nu⟩:=exists_eq_pow_rootMultiplicity_mul_and_not_dvd P Pn x
+ obtain ⟨V,qv,_⟩:=exists_eq_pow_rootMultiplicity_mul_and_not_dvd Q Qn x
+ change P=(X-C x)^p*U at pu
+ change Q=(X-C x)^q*V at qv
+ rw[hkp] at pu
+ rw[hkq] at qv
+ let t:=X-C x
+ have w:hasseW P Q=t^(p+q)*hasseW U V:=by
+  rw[hasseW,derivative_mul,pu,qv,derivative_X_sub_C_pow_four_mul,derivative_X_sub_C_pow_four_mul,
+    hkp,hkq,pow_add,hasseW,derivative_mul];unfold t;ring
+ have ht:hasseT P Q=t^(p+q)*hasseT U V:=by
+  rw[hasseT,pu,qv,hasseDeriv_two_X_sub_C_pow_four_mul,hasseDeriv_two_X_sub_C_pow_four_mul,
+    hkp,hkq,pow_add,hasseT];unfold t;ring
+ have fac:hasseRNum J E P Q=t^(p+q)*t^p*hasseRNum J E U V:=by
+  rw[hasseRNum,ht,w,pu,derivative_X_sub_C_pow_four_mul,hkp,hasseRNum];unfold t;ring
+ rw[fac] at nz
+ have small:hasseRNum J E U V=0:=(mul_eq_zero.mp nz).resolve_left
+  (mul_ne_zero (pow_ne_zero _ (X_sub_C_ne_zero x)) (pow_ne_zero _ (X_sub_C_ne_zero x)))
+ obtain ⟨J₀,je,jn⟩:=exists_eq_pow_rootMultiplicity_mul_and_not_dvd J Jn x
+ rw[hJ1,pow_one] at je
+ have jz:J.eval x=0:=by rw[je];simp
+ have j0:J₀.eval x≠0:=fun he=>jn (dvd_iff_isRoot.mpr he)
+ have u0:U.eval x≠0:=fun he=>nu (dvd_iff_isRoot.mpr he)
+ have e0:E.eval x≠0:=by
+  intro h
+  have a:1≤E.rootMultiplicity x:=(le_rootMultiplicity_iff En).mpr (by rw[pow_one];exact dvd_iff_isRoot.mpr h)
+  omega
+ have j1:J.derivative.eval x≠0:=by
+  rw[je,derivative_mul,derivative_X_sub_C]
+  simpa using j0
+ have a:=congrArg (Polynomial.eval x) small
+ simp only[hasseRNum,hasseD,hasseDeriv_one,eval_add,eval_mul,jz,zero_mul,mul_zero,add_zero,zero_add,eval_zero] at a
+ have ev:(hasseW U V).eval x=0:=by
+  by_contra h
+  exact (mul_ne_zero (mul_ne_zero e0 j1) (mul_ne_zero h (mul_ne_zero j1 u0))) a
+ have dv:t^(p+q+1)∣hasseW P Q:=by
+  rw[w,pow_succ]
+  exact mul_dvd_mul_left _ (dvd_iff_isRoot.mpr ev)
+ have lb:=(le_rootMultiplicity_iff Wn).mpr dv
+ have even:=hasseW_even_mult x P Q Wn
+ rw[habs]
+ change 2≤_ - ((p:ℤ)+(q:ℤ))
+ omega
 end CharTwoHasse
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.TailCapture49
 import ProximityPrize.SubmissionBinaryLower.BandContact70
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -79,7 +78,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -99,10 +97,11 @@ open B6402MixedDegree B6402ExceptionalInterpolation
 def pad (J:ℕ):ℕ:=2*J+1
 abbrev Pick (m M s r J q T:ℕ) :=
   {a:Seeds m s q T // chosen M r J a.1.1}
+def length71 (J s r:ℕ):ℕ:=if r<s then J else J+s
 abbrev RV (K:Type*) {I:Type*} (M r:I→ℕ) (J s q T:ℕ) :=
-  (i:I) → Pick (pad J) (M i) s (r i) J q T → K
+  (i:I) → Pick (pad J) (M i) s (r i) (length71 J s (r i)) q T → K
 abbrev AV (K:Type*) {I:Type*} (M k r:I→ℕ) (J s q T H:ℕ) :=
-  (i:I) → Pick (pad J-k i) (M i-k i) (s-1) (r i) (J-5) q (T-H) → K
+  (i:I) → Pick (pad J-k i) (M i-k i) (s-1) (r i) (length71 J s (r i)-5) q (T-H) → K
 
 def includeV {m M s r J q T:ℕ} :
     (Pick m M s r J q T → K) →ₗ[K] (Seeds m s q T → K) :=
@@ -165,10 +164,11 @@ theorem residual_contact (hw:0<w) (hs:1≤s) (hJ:5≤J) (ht:H≤T)
     (bg:∀e,decode (width q T) u.1 e≠0 → B6402SeedCoordinates.grade e.1≤J)
     (hu:system M k r x y fc u=0) (i:I) :
     twOrdGE (residual M k r x y fc i u) (M i) ∧
-    ∀a,a≤J → Bounds ((residual M k r x y fc i u).coeff a) (r i+2*a) J T := by
-  have step:=band_contact (k:=k i) (r:=r i) hw hs hJ ht (hM i) (x i) (y i) (hy i) fc
+    ∀ _ : r i<s, ∀a,a≤length71 J s (r i) → Bounds ((residual M k r x y fc i u).coeff a) (r i+2*a) (length71 J s (r i)) T := by
+  have hj:J≤length71 J s (r i):=by unfold length71; split <;>omega
+  have step:=band_contact (k:=k i) (r:=r i) hw hs (hJ.trans hj) ht (hM i) (x i) (y i) (hy i) fc
      (decode (width q T) u.1) (decode (localWidth q (T-H)) (includeV (u.2 i)))
-     bf bg (fun j h => (include_chosen _ _ h).2) hf
+     bf (fun e he => (bg e he).trans hj) (fun j h => (include_chosen _ _ h).2) hf
      (decode_with_grade (fun e:KerDIdx w W s => q*B6402SeedCoordinates.grade e.1) T u.1)
      (decode_with_grade (fun e:LocalBasisIdx (pad J-k i) (s-1) => q*localWeight e.1)
       (T-H) (includeV (u.2 i)))
@@ -176,6 +176,6 @@ theorem residual_contact (hw:0<w) (hs:1≤s) (hJ:5≤J) (ht:H≤T)
     intro j hj n hn
     have hl:n<localWidth q T j:=by unfold localWidth;omega
     exact congrFun (congrFun hu i) ⟨⟨j,n,hl⟩,hj⟩))
-  exact ⟨checked.1,fun a ha => checked.2 a (by unfold pad;omega)⟩
+  exact ⟨checked.1,fun h a ha => checked.2 a (by unfold pad; rw[length71,if_pos h] at ha ⊢;omega)⟩
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
