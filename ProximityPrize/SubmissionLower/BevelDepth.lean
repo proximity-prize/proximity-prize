@@ -17,31 +17,31 @@ variable {k : Type} [Field k] {a b c d e f h i j l m n p q r t u v w : ℕ}
 local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
-/-- Retain the exponents with n + b + c + d ≤ 273. Decreasing the first
+/-- Clip the last three exponents by a decreasing staircase. Decreasing the first
 exponent preserves this inequality, as required by translation. -/
-def topCap (n : ℕ) := 273-n
+def topCap (n : ℕ) := 276-2*((n+1)/2)
 
 theorem top_anti : Antitone topCap := by
   intro i j hij
   unfold topCap
   omega
 
-def offset (n : ℕ) := if n ≤ 180 then 0 else n-topCap n
+def offset (n : ℕ) := if n ≤ 182 then 0 else n-topCap n
 
-def headroom (n g : ℕ) : Prop := n ≤ 180 ∨ g ≤ topCap n
+def headroom (n g : ℕ) : Prop := n ≤ 182 ∨ g ≤ topCap n
 instance : Decidable (headroom n m) := by unfold headroom; infer_instance
 
-def tiles := (entries 217 93 26).filter
-  (fun x => x 2 + x 3 ≤ 41 ∧ headroom x.degree (x 1+x 2+x 3))
+def tiles := (entries 220 93 25).filter
+  (fun x => x 2 + x 3 ≤ 40 ∧ headroom x.degree (x 1+x 2+x 3))
 
-theorem tile : x ∈ tiles ↔ x.degree ≤ 217 ∧ ord x ≤ 93 ∧
-    x 3 ≤ 26 ∧ x 2 + x 3 ≤ 41 ∧ headroom x.degree (x 1+x 2+x 3) := by
+theorem tile : x ∈ tiles ↔ x.degree ≤ 220 ∧ ord x ≤ 93 ∧
+    x 3 ≤ 25 ∧ x 2 + x 3 ≤ 40 ∧ headroom x.degree (x 1+x 2+x 3) := by
   rw [tiles,mem_filter,entry]
   tauto
 
 def charge (m : ℕ) (x : Shape) :=
   let i := offset x.degree
-  Tickets.Joint.fee 93 26 41 (m-i) (x 0-i) (x 1) (x 2) (x 3)
+  Tickets.Joint.fee 93 25 40 (m-i) (x 0-i) (x 1) (x 2) (x 3)
 
 def bill (m : ℕ) := ∑ x ∈ tiles,charge m x
 def keys (m : ℕ) := tiles.sigma (fun x => range (charge m x))
@@ -66,8 +66,8 @@ theorem key_mem (hx : x ∈ tiles) (hi : i < charge m x) (α : k) :
   Submodule.subset_span (Set.mem_range.mpr
     ⟨⟨⟨x,i⟩,mem_sigma.mpr ⟨hx,mem_range.mpr hi⟩⟩,rfl⟩)
 
-theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d ≤ 93)
-    (hd : d ≤ 26) (hc : c+d ≤ 41) (htop : headroom (a+b+c+d) (b+c+d)) : project α m ((unitJet α).raw h a b c d) ∈ targets α m := by
+theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 220) (hw : b+2*c+3*d ≤ 93)
+    (hd : d ≤ 25) (hc : c+d ≤ 40) (htop : headroom (a+b+c+d) (b+c+d)) : project α m ((unitJet α).raw h a b c d) ∈ targets α m := by
 
   let q := a+b+c+d
   let i := offset q
@@ -100,8 +100,8 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d ≤
       exact dvd_zero _
     rw [hh]
     exact Submodule.zero_mem _
-  have hs : ∀ h a b c d,b+2*c+3*d ≤ 93 → d ≤ 26 → c+d ≤ 41 →
-      h < Tickets.Joint.fee 93 26 41 (m-i) a b c d →
+  have hs : ∀ h a b c d,b+2*c+3*d ≤ 93 → d ≤ 25 → c+d ≤ 40 →
+      h < Tickets.Joint.fee 93 25 40 (m-i) a b c d →
       J.raw h a b c d ∈ coveredSubspace := by
     intro h a b c d hw hd hc hh
     change project α m (homogeneousComponent q (J.u^i * J.raw h a b c d)) ∈ targets α m
@@ -111,15 +111,15 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d ≤
       have heq : i+a+b+c+d = q := by omega
       refine key_mem (x:=vec (i+a) b c d) (tile.mpr ?_) ?_ α
       · have he' : headroom (i+a+b+c+d) (b+c+d) := by
-          have : q ≤ 180 ∨ i = q-topCap q := by unfold i offset;split <;> omega
+          have : q ≤ 182 ∨ i = q-topCap q := by unfold i offset;split <;> omega
           unfold headroom
           rw [heq]
           omega
-        have hq : q ≤ 217 := ha
+        have hq : q ≤ 220 := ha
         rw [deg_eq,ord_eq]
-        exact ⟨show i+a+b+c+d ≤ 217 by omega,hw,hd,hc,he'⟩
+        exact ⟨show i+a+b+c+d ≤ 220 by omega,hw,hd,hc,he'⟩
       rw [charge,deg_eq]
-      change h < Tickets.Joint.fee 93 26 41 (m-offset (i+a+b+c+d)) (i+a-offset (i+a+b+c+d)) b c d
+      change h < Tickets.Joint.fee 93 25 40 (m-offset (i+a+b+c+d)) (i+a-offset (i+a+b+c+d)) b c d
       rw [heq,show offset q = i by rfl,Nat.add_sub_cancel_left]
       exact hh
     rw [map_zero]
@@ -129,8 +129,8 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d ≤
   rw [raw,Nat.add_sub_of_le hi] at hh
   rwa [homogeneousComponent_eq_self (raw_hom ..)] at hh
 
-theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d ≤ 93)
-    (hd : d ≤ 26) (hc : c+d ≤ 41) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
+theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 220) (hw : b+2*c+3*d ≤ 93)
+    (hd : d ≤ 25) (hc : c+d ≤ 40) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(unitJet α).raw h a b c d) ∈ targets α m := by
   induction P using Polynomial.induction_on generalizing h with
   | C x =>
@@ -148,14 +148,14 @@ theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d �
     rw [he,map_add,map_smul]
     exact Submodule.add_mem _ (ih _) (Submodule.smul_mem _ _ (ih _))
 
-theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d ≤ 93)
-    (hd : d ≤ 26) (hc : c+d ≤ 41) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
+theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 220) (hw : b+2*c+3*d ≤ 93)
+    (hd : d ≤ 25) (hc : c+d ≤ 40) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(cc (Polynomial.C β)+lead α)^a*(xx 0)^b*(-xx 1)^c*(xx 2)^d) ∈
       targets α m := by
   rw [add_comm _ (lead α),add_pow,mul_sum,sum_mul,sum_mul,sum_mul,map_sum]
   refine Submodule.sum_mem _ fun i hi => ?_
   have hi' : i ≤ a := Nat.le_of_lt_succ (mem_range.mp hi)
-  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 217) hw hd hc
+  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 220) hw hd hc
     (by
       rcases htop with hl|hg
       · exact Or.inl (by omega)
@@ -184,45 +184,8 @@ theorem mono_tile (α β : k) (m : ℕ) (hx : x ∈ tiles) (P : Polynomial k) :
   ring
 
 variable {ι : Type} {pin msg : ι → k}
-def collect (k : Type) [Field k] (d n : ℕ) :=
-  seriesSpace k tiles (fun x => n-d*x.degree)
 
-def heightSum (d n : ℕ) := ∑ x ∈ tiles,(n-d*x.degree)
-instance collect_finite : Module.Finite k (collect k d n) := space_finite
-
-theorem collect_physical : collect k d n ≤ physical k 217 93 26 d n := by
-  intro F hF
-  apply series_mem.mpr
-  intro x hx
-  obtain ⟨ha,hb⟩ := series_mem.mp hF x hx
-  exact ⟨(mem_filter.mp ha).1,hb⟩
-
-theorem collected (α β : k) (m d n : ℕ) :
-    (collect k d n).map (channel α β m) ≤ targets α m := by
-  rintro _ ⟨F,hF,rfl⟩
-  rw [F.as_sum,map_sum]
-  exact Submodule.sum_mem _ fun x hx => mono_tile α β m (series_mem.mp hF x hx).1 _
-
-theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
-    heightSum d n ≤ Fintype.card ι * bill m + finrank k (vault pin msg m 217 93 26 d n) := by
-  rw [show heightSum d n = finrank k (collect k d n) from (series_dim ..).symm]
-  refine (simultaneous (P:=fun i => Image (pin i) m) (V:=collect k d n)
-    (W:=vault pin msg m 217 93 26 d n) (fun i => channel (pin i) (msg i) m)
-    (fun G hG he => mem_vault.mpr
-      ⟨collect_physical hG,fun i => channel_ker.mp (LinearMap.mem_ker.mpr (he i))⟩)).trans ?_
-  apply Nat.add_le_add_right
-  rw [←card_univ,←smul_eq_mul,←sum_const]
-  exact sum_le_sum fun i _ =>
-    (Submodule.finrank_mono (collected ..)).trans (targets_bound ..)
-
-theorem pick_tile [Fintype ι] (pin msg : ι → k) (hh : Fintype.card ι * bill m < heightSum d n) :
-    ∃ F ∈ vault pin msg m 217 93 26 d n,F ≠ 0 := by
-  by_contra! he
-  have hz : vault pin msg m 217 93 26 d n = ⊥ :=
-    eq_bot_iff.mpr fun F hF => (Submodule.mem_bot _).mpr (he F hF)
-  have ht := estimate pin msg m d n
-  rw [hz,finrank_bot,Nat.add_zero] at ht
-  exact hh.not_ge ht
+def heightSum (d n : ℕ) := ∑ x ∈ tiles,(n + 2*ord x - d*x.degree)
 
 end Aster71.Contact.JointSeed.Entry
 end

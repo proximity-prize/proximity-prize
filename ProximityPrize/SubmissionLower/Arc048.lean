@@ -29,7 +29,7 @@ def garden (b u : ℕ) :=
 
 theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     garden b u ∨ graphI b u (primary.price u) true ∨
-      Contact.GridCertificate 132054 b u (primary.price u) := by
+      Contact.GridCertificate 132038 b u (primary.price u) := by
   obtain ⟨hl,hu,hb,hx⟩ := p
   interval_cases u
   · have hx' : broad.limit 3 = 45 := by decide +kernel

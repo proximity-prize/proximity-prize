@@ -64,7 +64,7 @@ theorem selectM (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
     partial_out hh.derivative (Ideal.mem_span_singleton.mpr ((hφ _).mp he))
   obtain ⟨δ,hd⟩ := has_shift hφ hf g.d
-  obtain ⟨B,v,hB,hSet⟩ := linearRegular hh g hn hx permit.1 htop hφ hf
+  obtain ⟨B,v,hB,hSet⟩ := linearRegular hh g hn hx hp hr permit.1 htop hφ hf
   have hv : Plane.Multiplicity φ δ 2 := Plane.linear_multiplicity hφ hf hsep hd htop hm
   have hb : H.totalDegree<2130706433 := hh.degree.le.trans_lt (hh.small.trans_lt (by decide))
   rw [←hh.degree] at hsmall
@@ -102,7 +102,7 @@ theorem selectMF (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
     partial_out hh.derivative (Ideal.mem_span_singleton.mpr ((hφ _).mp he))
   obtain ⟨δ,hd⟩ := has_shift hφ hf g.d
-  obtain ⟨B,v,hB,hSet⟩ := linearRegular hh g hn hx permit.1 htop hφ hf
+  obtain ⟨B,v,hB,hSet⟩ := linearRegular hh g hn hx hp hr permit.1 htop hφ hf
   have hv : Plane.Multiplicity φ δ 2 := Plane.linear_multiplicity hφ hf hsep hd htop hm
   have hb : H.totalDegree<2130706433 := hh.degree.le.trans_lt (hh.small.trans_lt (by decide))
   rw [←hh.degree] at hsmall
@@ -119,6 +119,7 @@ theorem selectMF (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   refine lt_of_lt_of_le (clear_price hh g hn hx).1 (hsum.trans ?_)
   have hτ₀ := lt_of_le_of_lt (Nat.cast_nonneg k) hk
   have hτ₁ := sub_pos.mpr hk
+  have hW := shiftWidth_pos μ hτ₀ (by exact_mod_cast hk₀ : (0:ℚ)<k)
   unfold sharpened
   gcongr
 
@@ -131,7 +132,7 @@ theorem rejectM (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roofLin φ l a w (n+1))
     (page : Basics b u₁ a w l e)
     (hs : MixedLin b u₁ z₀ 0 l e n r)
-    (hd : d≤983) (he : e≤m)
+    (hd : d≤971) (he : e≤m)
     (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47311*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by

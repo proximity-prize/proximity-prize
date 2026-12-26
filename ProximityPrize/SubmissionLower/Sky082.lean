@@ -8,395 +8,198 @@ set_option maxRecDepth 10000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Quartz71.Pressure.Deck.Adjust.Round
-theorem QuartzCase0 {v : Profile} (hc : v.Condition) (hs : v.ordinary) (h : ¬Covered v false)
-    (h5 : Row.Holds ⟨416745,0,-216720,-173006,-240084,320565,16858,-65964,44014954474⟩ v)
+theorem QuartzPart1 {v : Profile} (hc : v.Condition) (hs : v.ordinary) (h : ¬Covered v false)
+    (h11 : Row.Holds ⟨362466,0,-60204,66066,3379,71400,-19669,-8181,7242330129⟩ v)
+    (h7 : Row.Holds ⟨129,0,0,19,-13,-2,7,-9,-729081⟩ v)
+    (h13 : Row.Holds ⟨406608,0,-76348,73949,-5672,92324,-15318,-13736,9881091636⟩ v)
+    (h1004 : Row.Holds ⟨100,0,0,18,7,-1,9,-2,-998574⟩ v)
+    (h56 : Row.Holds ⟨784458,0,-265930,-202048,-296154,401646,7576,-57779,54036434324⟩ v)
     : False := by
   have b := base v hc
   have t := ordinary_row v hs
-  rcases miss10 hc h with h10 | h10 | h10 | h10
-  · rcases miss2 hc h with h2 | h2 | h2 | h2
-    · exact step4 hc b.h7 1650909 t 7507879 h10 56 h2 145
-    · rcases miss12 hc h with h12 | h12 | h12 | h12
-      · rcases miss7 hc h with h7 | h7 | h7 | h7
-        · rcases miss4 hc h with h4 | h4 | h4 | h4
-          · rcases miss15 hc h with h15 | h15 | h15 | h15
-            · exact step4 hc t 8333333 h2 88672 h4 51 h15 128
-            · exact step4 hc t 83333334 h7 1777 h4 384 h15 879878
-            · exact step3 hc h2 628461 h7 3 h15 19226
-            · exact step1 hc h15 1
-          · exact step4 hc t 8333333 h10 32 h7 168 h4 190072
-          · exact step2 hc h2 67 h4 1
-          · exact step3 hc t 2 h2 1 h4 1
-        · rcases miss32 hc h with h32 | h32 | h32 | h32
-          · rcases miss56 hc h with h56 | h56 | h56 | h56
-            · rcases miss13 hc h with h13 | h13 | h13 | h13
-              · rcases miss14 hc h with h14 | h14 | h14 | h14
-                · exact step4 hc t 833333333 h7 17098467 h13 7183 h14 11439
-                · exact step4 hc t 333333333 h56 3491 h13 2950 h14 7846012
-                · exact step3 hc h5 1 h7 116524 h14 2940
-                · exact step2 hc h2 1 h14 1
-              · exact step4 hc t 83333333 h10 192 h56 1096 h13 4266859
-              · exact step2 hc h2 61 h13 1
-              · exact step2 hc t 1 h13 1
-            · exact step4 hc t 8333333 h10 35 h32 108 h56 462069
-            · exact step2 hc h2 63 h56 1
-            · exact step2 hc t 1 h56 1
-          · rcases miss31 hc h with h31 | h31 | h31 | h31
-            · rcases miss68 hc h with h68 | h68 | h68 | h68
-              · exact step4 hc t 33333333 h10 316 h32 939975 h68 319
-              · exact step4 hc t 3333333 h10 30 h31 41 h68 79292
-              · exact step4 hc t 3333333 h32 622081 h31 49 h68 15912
-              · exact step3 hc t 1 h2 1 h68 1
-            · rcases miss68 hc h with h68 | h68 | h68 | h68
-              · exact step4 hc t 8333333 h10 62 h31 371170 h68 83
-              · rcases miss51 hc h with h51 | h51 | h51 | h51
-                · exact step5 hc t 8333333 h10 35 h12 9 h68 563623 h51 100
-                · exact step4 hc t 33333333 h12 585 h68 1914629 h51 1958737
-                · exact step1 hc h51 1
-                · exact step2 hc h32 1 h51 1
-              · exact step4 hc t 8333333 h12 147 h31 1141686 h68 14388
-              · exact step3 hc t 1 h2 1 h68 1
-            · exact step2 hc h32 101 h31 5
-            · exact step1 hc h31 1
-          · exact step4 hc h5 1 h2 400 h7 137931 h32 9208
-          · exact step2 hc h2 1 h32 1
-        · exact step2 hc h2 35 h7 1
-        · exact step2 hc h2 1 h7 1
-      · rcases miss54 hc h with h54 | h54 | h54 | h54
-        · rcases miss51 hc h with h51 | h51 | h51 | h51
-          · exact step3 hc t 8333333 h12 1469278 h51 117
-          · exact step4 hc t 33333333 h12 3498526 h54 387 h51 1959563
-          · exact step1 hc h51 1
-          · exact step2 hc h2 1 h51 1
-        · exact step4 hc b.h12 52 t 83333 h5 1 h54 12431
-        · exact step3 hc b.h6 1 h2 45 h54 1
-        · exact step1 hc h54 1
-      · exact step2 hc h2 32 h12 1
-      · exact step2 hc h2 1 h12 1
-    · exact step3 hc b.h7 28332 h10 1 h2 25
-    · exact step2 hc t 1 h2 1
-  · rcases miss54 hc h with h54 | h54 | h54 | h54
-    · rcases miss56 hc h with h56 | h56 | h56 | h56
-      · rcases miss11 hc h with h11 | h11 | h11 | h11
-        · exact step4 hc t 166666667 h10 8799242 h56 2209 h11 356
-        · rcases miss69 hc h with h69 | h69 | h69 | h69
-          · exact step4 hc t 3333333333 h56 5413 h11 67650242 h69 64164
-          · exact step3 hc t 16666667 h56 223 h69 1534065
-          · exact step4 hc t 83333333 h56 1159 h11 5432458 h69 130558
-          · exact step1 hc h69 1
-        · exact step3 hc h5 1 h10 23442 h11 177
-        · exact step2 hc h10 1 h11 1
-      · rcases miss12 hc h with h12 | h12 | h12 | h12
-        · rcases miss31 hc h with h31 | h31 | h31 | h31
-          · rcases miss32 hc h with h32 | h32 | h32 | h32
-            · rcases miss120 hc h with h120 | h120 | h120 | h120
-              · exact step3 hc t 333333333 h56 28508462 h120 4423
-              · rcases miss69 hc h with h69 | h69 | h69 | h69
-                · exact step4 hc t 166666667 h32 163 h120 4238524 h69 3306
-                · exact step3 hc t 8333333 h32 123 h69 780357
-                · exact step4 hc t 333333333 h32 4647 h120 29522281 h69 545863
-                · exact step3 hc b.h11 1 h10 1 h69 1
-              · exact step4 hc t 83333333 h56 7429895 h32 1162 h120 172702
-              · exact step3 hc b.h6 1 h56 1 h120 1
-            · rcases miss68 hc h with h68 | h68 | h68 | h68
-              · rcases miss120 hc h with h120 | h120 | h120 | h120
-                · exact step3 hc t 333333333 h56 28508462 h120 4423
-                · rcases miss69 hc h with h69 | h69 | h69 | h69
-                  · exact step4 hc t 333333333 h68 279 h120 8600682 h69 6586
-                  · exact step3 hc t 83333 h68 1 h69 7973
-                  · exact step4 hc t 833333334 h68 9444 h120 75251531 h69 1293621
-                  · exact step1 hc h69 1
-                · exact step4 hc t 83333333 h32 15112492 h68 961 h120 1620984
-                · exact step3 hc b.h6 1 h56 1 h120 1
-              · exact step3 hc t 16666667 h31 241 h68 1728669
-              · exact step4 hc t 3333333 h31 49 h32 622081 h68 15912
-              · exact step3 hc b.h6 1 h32 1 h68 1
-            · exact step4 hc t 833333 h56 76975 h31 12 h32 715
-            · exact step2 hc b.h6 1 h32 1
-          · rcases miss68 hc h with h68 | h68 | h68 | h68
-            · exact step3 hc t 1666667 h31 206201 h68 19
-            · rcases miss51 hc h with h51 | h51 | h51 | h51
-              · exact step3 hc t 33333333 h68 3496005 h51 461
-              · exact step4 hc t 33333333 h12 585 h68 1914629 h51 1958737
-              · exact step3 hc b.h6 50 h10 17 h51 1
-              · exact step3 hc b.h6 5 h10 2 h51 1
-            · exact step4 hc t 8333333 h12 147 h31 1141686 h68 14388
-            · exact step2 hc b.h6 1 h68 1
-          · exact step3 hc h5 1 h56 291930 h31 13626
-          · exact step3 hc b.h6 1 h56 1 h31 1
-        · rcases miss51 hc h with h51 | h51 | h51 | h51
-          · exact step3 hc t 8333333 h12 1469278 h51 117
-          · exact step4 hc t 33333333 h54 387 h12 3498526 h51 1959563
-          · exact step3 hc b.h6 50 h10 17 h51 1
-          · exact step3 hc b.h6 5 h10 2 h51 1
-        · exact step3 hc h5 1 h10 24313 h12 459
-        · exact step2 hc h56 1 h12 1
-      · exact step3 hc h5 1 h10 24203 h56 282
-      · exact step3 hc b.h11 2 h10 1 h56 1
-    · exact step4 hc b.h12 52 t 83333 h5 1 h54 12431
-    · exact step3 hc h5 1 h10 32750 h54 561
-    · exact step1 hc h54 1
-  · exact step3 hc b.h6 2222 b.h7 6667 h10 1
-  · exact step3 hc b.h7 2 b.h8 1 h10 1
+  rcases miss1006 hc h with h1006 | h1006 | h1006 | h1006
+  · exact combine7 hc b.h0 1000000000000 b.h3 73576871962 b.h5 125980471144 t 166666666667 h1004 3836495448 h56 1802496 h1006 1050136
+  · exact combine7 hc b.h0 1000000000000 b.h3 103717107247 b.h5 166295870979 t 166666666667 h13 542710 h56 2114400 h1006 7334662494
+  · exact combine7 hc b.h0 1000000000000 b.h3 61206172039 b.h5 150497097345 t 166666666667 h1004 14281505815 h56 2110353 h1006 204708162
+  · exact combine8 hc b.h0 598666957126 b.h3 757548174993 b.h4 1000000000000 b.h16 159929023989 t 99777826188 h11 944815 h7 30946448867 h1006 61665278034
+
+theorem QuartzPart2 {v : Profile} (hc : v.Condition) (hs : v.ordinary) (h : ¬Covered v false)
+    (h11 : Row.Holds ⟨36,0,0,30,-2,-9,0,-5,-800682⟩ v)
+    (h31 : Row.Holds ⟨696225,0,-237600,-186574,-259520,352800,11663,-44885,48486654900⟩ v)
+    (h68 : Row.Holds ⟨0,0,0,-58,0,0,-512,0,7567376⟩ v)
+    : False := by
+  have b := base v hc
+  have t := ordinary_row v hs
+  rcases miss1010 hc h with h1010 | h1010 | h1010 | h1010
+  · exact combine7 hc b.h0 1000000000000 b.h3 119108338803 b.h5 184116095432 t 166666666667 h11 11076565861 h68 78530433 h1010 2132511
+  · exact combine7 hc b.h0 1000000000000 b.h3 74233072415 b.h5 282320298773 t 166666666667 h31 2416806 h68 431843624 h1010 19315774192
+  · rcases miss32 hc h with h32 | h32 | h32 | h32
+    · exact combine7 hc b.h0 1000000000000 b.h3 127066637931 b.h5 167747448860 t 166666666667 h11 11120719025 h1010 57458875 h32 2557034
+    · exact combine7 hc b.h0 1000000000000 b.h3 81831455555 b.h5 538288847471 t 166666666667 h31 2448786 h1010 635210107 h32 30598221884
+    · exact combine7 hc b.h0 1000000000000 b.h3 131051826688 b.h5 176813633298 t 166666666667 h11 11520335043 h31 2655942 h32 126923514
+    · exact combine8 hc b.h0 1000000000000 b.h3 195335620035 b.h5 147420609835 b.h6 303252699420 t 166666666667 h11 73178721726 h31 1650181 h32 63777746665
+  · exact combine8 hc b.h0 1000000000000 b.h3 322809859161 b.h5 356527836711 b.h6 156114090824 t 166666666667 h11 69439015623 h31 2805959 h1010 55646766360
+
+theorem QuartzPart3 {v : Profile} (hc : v.Condition) (hs : v.ordinary) (h : ¬Covered v false)
+    (h11 : Row.Holds ⟨36,0,0,30,-2,-9,0,-5,-800682⟩ v)
+    (h12 : Row.Holds ⟨525120,0,-197650,-156342,-218863,291450,7758,-36949,40288534155⟩ v)
+    (h31 : Row.Holds ⟨75,0,0,22,0,-1,-3,-11,-541969⟩ v)
+    : False := by
+  have b := base v hc
+  have t := ordinary_row v hs
+  rcases miss68 hc h with h68 | h68 | h68 | h68
+  · exact combine7 hc b.h0 1000000000000 b.h3 70614031123 b.h5 343840943242 b.h16 129372646855 t 166666666667 h31 20620078761 h68 1901096
+  · rcases miss51 hc h with h51 | h51 | h51 | h51
+    · exact combine7 hc b.h0 1000000000000 b.h3 76617585001 b.h5 18574249268 b.h16 87554401180 t 166666666667 h68 17480026354 h51 2304166
+    · exact combine7 hc b.h0 1000000000000 b.h3 78267925253 b.h5 547053750025 t 166666666667 h12 2925717 h68 9573144219 h51 9793683413
+    · exact combine4 hc b.h3 1000000000000 b.h4 1000000000000 b.h15 276119402985 h51 1865671642
+    · exact combine7 hc b.h3 390881522535 b.h4 349925058385 b.h6 40956464150 b.h16 1000000000000 h11 12199797832 h68 13071211963 h51 18927114922
+  · exact combine7 hc b.h0 1000000000000 b.h3 80619037273 b.h5 359712768464 t 166666666667 h12 2937612 h31 22833721629 h68 287763539
+  · exact combine7 hc b.h3 285925381988 b.h5 1000000000000 b.h6 204408555122 h11 73306769445 h12 412430 h31 73667518959 h68 111742439504
+
+theorem QuartzPart4 {v : Profile} (hc : v.Condition) (hs : v.ordinary) (h : ¬Covered v false)
+    (h11 : Row.Holds ⟨36,0,0,30,-2,-9,0,-5,-800682⟩ v)
+    (h12 : Row.Holds ⟨76,0,0,18,-3,-1,0,-10,-349687⟩ v)
+    : False := by
+  have b := base v hc
+  have t := ordinary_row v hs
+  rcases miss54 hc h with h54 | h54 | h54 | h54
+  · rcases miss51 hc h with h51 | h51 | h51 | h51
+    · exact combine7 hc b.h0 1000000000000 b.h3 84686267660 b.h5 170892799545 b.h16 119098001153 t 166666666667 h12 29385565102 h51 2336409
+    · exact combine7 hc b.h0 1000000000000 b.h3 89686660918 b.h5 630877805943 t 166666666667 h12 17492627659 h54 1935099 h51 9797814402
+    · exact combine4 hc b.h3 1000000000000 b.h4 1000000000000 b.h15 276119402985 h51 1865671642
+    · exact combine7 hc b.h3 251069900143 b.h4 144079885877 b.h5 178316690442 b.h6 106990014265 b.h16 1000000000000 h11 35663338088 h51 17118402282
+  · rcases miss5 hc h with h5 | h5 | h5 | h5
+    · exact combine7 hc b.h0 1000000000000 b.h3 89404090490 b.h5 132742508029 b.h12 103853715 t 166666666667 h54 24862750483 h5 2012348
+    · exact combine7 hc b.h0 1000000000000 b.h3 93357271095 b.h5 21643726312 b.h9 108767205266 b.h12 328313053 t 21643726312 h5 21643726312
+    · exact combine5 hc b.h3 153676470588 b.h5 1000000000000 b.h6 153676470588 h11 51225490196 h5 588235294
+    · exact combine9 hc b.h0 547947715612 b.h3 1000000000000 b.h5 767499389201 b.h6 178078426582 b.h11 273973857806 b.h16 767499389201 h11 210023210359 h54 13895675544 h5 282616662595
+  · exact combine5 hc b.h3 176485655738 b.h5 1000000000000 b.h6 176485655738 h11 58828551913 h54 1024590164
+  · exact combine7 hc b.h3 1000000000000 b.h4 975165562914 b.h5 816225165563 b.h6 24834437086 b.h16 816225165563 h11 8278145695 h54 29801324503
+
 theorem cover_ordinary {v : Profile} (hc : v.Condition) (hs : v.ordinary) : Covered v false := by
   by_contra h
   have b := base v hc
   have t := ordinary_row v hs
-  rcases miss5 hc h with h5 | h5 | h5 | h5
-  · exact QuartzCase0 hc hs h h5
-  · exact edge3 hc b.h12 33 t 2164 h5 2164
-  · exact step4 hc b.h6 582 b.h7 1509 b.h8 79 h5 1
-  · exact step4 hc b.h7 1 b.h8 1 b.h11 1 h5 1
+  rcases miss11 hc h with h11 | h11 | h11 | h11
+  · rcases miss12 hc h with h12 | h12 | h12 | h12
+    · rcases miss7 hc h with h7 | h7 | h7 | h7
+      · rcases miss4 hc h with h4 | h4 | h4 | h4
+        · rcases miss17 hc h with h17 | h17 | h17 | h17
+          · exact combine7 hc b.h0 1000000000000 b.h3 44122473205 b.h5 104645666333 b.h9 23794971261 t 134940038318 h4 1149104 h17 2315135
+          · rcases miss1000 hc h with h1000 | h1000 | h1000 | h1000
+            · exact combine7 hc b.h0 1000000000000 b.h3 63989156072 b.h5 119367606581 t 166666666667 h7 3458282 h17 1367911930 h1000 728987
+            · exact combine7 hc b.h0 1000000000000 b.h3 79696301608 b.h5 92516387294 t 166666666667 h7 3624686 h4 518577 h1000 3143837556
+            · exact combine7 hc b.h0 1000000000000 b.h3 63959035096 b.h5 340993315690 t 166666666667 h7 3479102 h17 20702830365 h1000 328888135
+            · exact combine7 hc b.h4 213398225436 b.h5 1000000000000 b.h14 560173430219 b.h15 775371946703 h4 14076400 h17 30331920699 h1000 141017416920
+          · exact combine5 hc b.h3 132185021213 b.h5 1000000000000 h7 1556759 h4 7926385 h17 1337439329
+          · exact combine6 hc b.h3 1000000000000 b.h14 795627218589 b.h15 987969941467 h12 7073425 h4 26257413 h17 173573233990
+        · exact combine7 hc b.h0 1000000000000 b.h3 87879585374 b.h5 136066132850 t 166666666667 h11 610710 h7 3399851 h4 4077555167
+        · exact combine5 hc b.h3 478963086187 b.h5 1000000000000 b.h7 568034754398 h11 7955669 h4 407104223
+        · exact combine8 hc b.h0 1000000000000 b.h3 389593013214 b.h4 321894214837 b.h7 311459616119 b.h15 93162468183 t 10936858607 h11 1669480 h4 24694303682
+      · rcases miss32 hc h with h32 | h32 | h32 | h32
+        · rcases miss13 hc h with h13 | h13 | h13 | h13
+          · rcases miss1004 hc h with h1004 | h1004 | h1004 | h1004
+            · exact combine7 hc b.h0 1000000000000 b.h3 70408195205 b.h5 149940882484 t 166666666667 h7 2865193037 h13 1472029 h1004 1588919
+            · rcases miss56 hc h with h56 | h56 | h56 | h56
+              · exact QuartzPart1 hc hs h h11 h7 h13 h1004 h56
+              · exact combine7 hc b.h0 1000000000000 b.h3 75466208845 b.h5 147620921147 t 166666666667 h32 2137157 h13 672801 h56 8930009537
+              · exact combine5 hc b.h3 42537714873 b.h5 1000000000000 h32 173459 h1004 63319499239 h56 829249884
+              · exact combine8 hc b.h0 466592556757 b.h3 1000000000000 b.h4 833076555620 b.h16 91852323301 t 77765426126 h11 6647726 h7 42910268690 h56 112154560407
+            · exact combine8 hc b.h0 1000000000000 b.h3 101797890823 b.h5 382552505967 t 166666666667 h7 30546931315 h32 2433863 h13 64661 h1004 596323293
+            · exact combine9 hc b.h0 1000000000000 b.h3 303360630312 b.h4 81703492209 b.h5 159225250841 b.h15 678792103505 t 166666666667 h7 19666135884 h13 9452207 h1004 73802747156
+          · rcases miss56 hc h with h56 | h56 | h56 | h56
+            · rcases miss1008 hc h with h1008 | h1008 | h1008 | h1008
+              · exact combine7 hc b.h0 1000000000000 b.h3 101701716006 b.h5 135723499913 t 166666666667 h11 518941 h13 7903323714 h1008 1966905
+              · exact combine7 hc b.h0 1000000000000 b.h3 70270329524 b.h5 123959736895 t 166666666667 h11 1142737 h56 1885733 h1008 5655233642
+              · exact combine7 hc b.h0 1000000000000 b.h3 116265614805 b.h5 144723625854 t 166666666667 h13 10826694490 h56 2317398 h1008 30292902
+              · exact combine8 hc b.h0 504788964417 b.h3 516615603658 b.h5 1000000000000 t 84131494069 h11 12773405 h7 35752945655 h13 46650863187 h1008 112022305030
+            · rcases miss1010 hc h with h1010 | h1010 | h1010 | h1010
+              · exact combine7 hc b.h0 1000000000000 b.h3 68288103179 b.h5 161429817354 t 166666666667 h11 715342 h56 9273302445 h1010 1809119
+              · exact combine7 hc b.h0 1000000000000 b.h3 80390621242 b.h5 146042842831 t 166666666667 h11 1400395 h32 2022906 h1010 5096403528
+              · exact combine7 hc b.h0 1000000000000 b.h3 69821393097 b.h5 176276601415 t 166666666667 h32 2323601 h56 14874083873 h1010 65908373
+              · exact combine7 hc b.h3 398250545292 b.h5 1000000000000 h11 267971 h32 1558188 h13 29610802647 h56 321436940041 h1010 268837759700
+            · exact combine5 hc b.h3 306395803232 b.h5 1000000000000 h32 1249412 h13 50676150662 h56 589932345
+            · exact combine8 hc b.h0 264731772640 b.h3 1000000000000 b.h16 347338232987 t 44121962107 h11 18808815 h7 78101997089 h13 107348396903 h56 280293167354
+          · exact combine5 hc b.h3 80005956591 b.h5 1000000000000 h7 59546418074 h32 326246 h13 1032925573
+          · exact combine9 hc b.h0 285024154589 b.h3 857487922705 b.h4 1000000000000 b.h5 53140096618 b.h14 126409017713 b.h15 12077294686 t 47504025765 h7 11272141707 h13 48309178744
+        · rcases miss31 hc h with h31 | h31 | h31 | h31
+          · rcases miss1010 hc h with h1010 | h1010 | h1010 | h1010
+            · exact combine7 hc b.h0 1000000000000 b.h3 76752098425 b.h5 180588007732 t 166666666667 h11 1605081 h32 4830280322 h1010 1653766
+            · rcases miss68 hc h with h68 | h68 | h68 | h68
+              · exact combine7 hc b.h0 1000000000000 b.h3 77982370558 b.h5 160791996038 t 166666666667 h11 1406566 h1010 5346651670 h68 1643517
+              · exact combine7 hc b.h0 1000000000000 b.h3 82542642567 b.h5 140973434919 t 166666666667 h11 1510836 h31 2068957 h68 4468516774
+              · exact combine7 hc b.h0 1000000000000 b.h3 74233072415 b.h5 282320298773 t 166666666667 h31 2416806 h1010 19315774192 h68 431843624
+              · exact combine7 hc b.h3 894984298243 b.h4 760955008778 b.h5 1000000000000 b.h15 231783490737 h11 2226252 h32 158954409471 h68 169713619365
+            · exact combine7 hc b.h0 1000000000000 b.h3 81831455555 b.h5 538288847471 t 166666666667 h32 30598221884 h31 2448786 h1010 635210107
+            · exact combine9 hc b.h0 445973797196 b.h3 1000000000000 b.h4 593917682639 b.h5 950042688249 t 74328966199 h11 10448960 h7 82568604010 h32 209273738331 h1010 312043336674
+          · rcases miss68 hc h with h68 | h68 | h68 | h68
+            · exact combine7 hc b.h0 1000000000000 b.h3 77674214803 b.h5 202934680660 t 166666666667 h11 1232223 h31 8145411235 h68 1677459
+            · rcases miss51 hc h with h51 | h51 | h51 | h51
+              · exact combine7 hc b.h0 1000000000000 b.h3 78937855934 b.h16 34543616156 t 166666666667 h11 383377 h68 14220436980 h51 2221207
+              · exact combine7 hc b.h0 1000000000000 b.h3 78267925253 b.h5 547053750025 t 166666666667 h12 2925717 h68 9573144219 h51 9793683413
+              · exact combine4 hc b.h3 1000000000000 b.h4 1000000000000 b.h15 276119402985 h51 1865671642
+              · exact combine7 hc b.h3 546884270548 b.h4 530695469278 b.h16 1000000000000 h11 268899 h32 16150931314 h68 3048464253 h51 20498952637
+            · exact combine7 hc b.h0 1000000000000 b.h3 80619037273 b.h5 359712768464 t 166666666667 h12 2937612 h31 22833721629 h68 287763539
+            · exact combine7 hc b.h3 894984298243 b.h4 760955008778 b.h5 1000000000000 b.h15 231783490737 h11 2226252 h32 158954409471 h68 169713619365
+          · exact combine5 hc b.h3 34296700248 b.h5 1000000000000 h12 173522 h32 50573100366 h31 2721049420
+          · exact combine8 hc b.h0 1000000000000 b.h3 747866141998 b.h4 306248364548 b.h16 642651402531 t 166666666667 h11 15640452 h32 283394945684 h31 372316707099
+        · exact combine6 hc b.h3 93759494873 b.h5 1000000000000 h11 13571 h12 470238 h7 69009863758 h32 4587809337
+        · exact combine8 hc b.h0 425006207100 b.h3 1000000000000 b.h4 863544933917 b.h16 24043437893 t 70834367850 h11 5796262 h7 29840641000 h32 85005291621
+      · exact combine5 hc b.h3 493066512554 b.h5 1000000000000 b.h7 584760962666 h11 8189929 h7 873866956
+      · exact combine7 hc b.h0 1000000000000 b.h3 113431971395 b.h9 125000000000 b.h15 341677896383 h11 7152041 h12 292692 h7 29039301232
+    · rcases miss54 hc h with h54 | h54 | h54 | h54
+      · rcases miss51 hc h with h51 | h51 | h51 | h51
+        · exact combine7 hc b.h0 1000000000000 b.h3 84686267660 b.h5 170892799545 b.h16 119098001153 t 166666666667 h12 29385565102 h51 2336409
+        · exact combine7 hc b.h0 1000000000000 b.h3 89686660918 b.h5 630877805943 t 166666666667 h12 17492627659 h54 1935099 h51 9797814402
+        · exact combine4 hc b.h3 1000000000000 b.h4 1000000000000 b.h15 276119402985 h51 1865671642
+        · exact combine8 hc b.h0 65384490532 b.h3 688521026918 b.h4 662085900708 b.h16 1000000000000 t 10897415089 h11 982117 h12 15636077892 h51 21462805713
+      · rcases miss5 hc h with h5 | h5 | h5 | h5
+        · exact combine7 hc b.h0 1000000000000 b.h3 89404090490 b.h5 132742508029 b.h12 103853715 t 166666666667 h54 24862750483 h5 2012348
+        · exact combine7 hc b.h0 1000000000000 b.h3 93357271095 b.h5 21643726312 b.h9 108767205266 b.h12 328313053 t 21643726312 h5 21643726312
+        · exact combine5 hc b.h3 36159169550 b.h5 1000000000000 b.h6 36159169550 h54 108477508651 h5 588235294
+        · exact combine8 hc b.h0 329166985357 b.h3 1000000000000 b.h4 916680719468 b.h5 135852454610 t 54861164226 h11 4117713 h12 19698863064 h5 94823183332
+      · exact combine5 hc b.h3 27151639344 b.h5 1000000000000 b.h6 27151639344 h12 81454918033 h54 1024590164
+      · exact combine7 hc b.h3 1000000000000 b.h4 985992366308 b.h5 711443713982 b.h16 684056870154 t 11519754039 h11 806705 h54 29240330304
+    · exact combine5 hc b.h3 464716176517 b.h5 1000000000000 b.h7 551138379565 h11 7719025 h12 727422383
+    · exact combine7 hc b.h0 1000000000000 b.h3 278720103873 b.h7 323366405653 b.h15 100927337567 t 4983463840 h11 4877923 h12 36422123067
+  · rcases miss12 hc h with h12 | h12 | h12 | h12
+    · rcases miss31 hc h with h31 | h31 | h31 | h31
+      · rcases miss68 hc h with h68 | h68 | h68 | h68
+        · rcases miss1014 hc h with h1014 | h1014 | h1014 | h1014
+          · exact combine7 hc b.h0 1000000000000 b.h3 111316712528 b.h5 158489058310 t 166666666667 h11 7383461138 h68 1880844 h1014 515816
+          · rcases miss1015 hc h with h1015 | h1015 | h1015 | h1015
+            · exact combine7 hc b.h0 1000000000000 b.h3 104235967023 b.h5 147144341230 t 166666666667 h68 1723871 h1014 5116978718 h1015 892656
+            · exact combine7 hc b.h0 1000000000000 b.h3 125062233770 b.h5 146237105066 t 166666666667 h68 2082500 h1014 1676492527 h1015 9668466397
+            · exact combine7 hc b.h0 1000000000000 b.h3 134269097836 b.h5 194453840013 t 166666666667 h68 2113174 h1014 12875908733 h1015 227893943
+            · exact combine9 hc b.h0 1000000000000 b.h3 271383173538 b.h5 771716389584 b.h16 768431735660 t 166666666667 h11 109641582795 h31 3246562 h1014 41839119353 h1015 131409064525
+          · rcases miss1010 hc h with h1010 | h1010 | h1010 | h1010
+            · exact combine7 hc b.h0 1000000000000 b.h3 118645418472 b.h5 183632260805 t 166666666667 h11 10999050250 h1014 66734000 h1010 2130916
+            · exact combine7 hc b.h0 1000000000000 b.h3 69241453421 b.h5 283832099228 t 166666666667 h68 1896523 h1014 345300845 h1010 18565945235
+            · exact combine7 hc b.h0 1000000000000 b.h3 125118255625 b.h5 184969037030 t 166666666667 h11 11354274435 h68 2082686 h1010 53498150
+            · exact combine8 hc b.h0 1000000000000 b.h3 322809859161 b.h5 356527836711 b.h6 156114090824 t 166666666667 h11 69439015623 h31 2805959 h1010 55646766360
+          · exact combine9 hc b.h0 803137589314 b.h3 930442434327 b.h5 309479614446 b.h9 69737689033 b.h11 122618038526 b.h14 1000000000000 h11 148523999255 h31 3248322 h1014 115788265931
+        · exact combine7 hc b.h0 1000000000000 b.h3 72866544001 b.h5 246513672631 b.h16 228973940175 t 166666666667 h31 2411054 h68 17286686548
+        · exact QuartzPart2 hc hs h h11 h31 h68
+        · exact combine8 hc b.h0 1000000000000 b.h3 237258617877 b.h5 663150055285 b.h6 410615069558 t 166666666667 h11 98169783683 h31 1374762 h68 73216748942
+      · exact QuartzPart3 hc hs h h11 h12 h31
+      · exact combine5 hc b.h3 275768993332 b.h5 1000000000000 h11 45182490433 h12 1395239 h31 2746805066
+      · exact combine8 hc b.h0 1000000000000 b.h3 56313721108 b.h5 17551087403 b.h6 306864735925 t 166666666667 h11 50565825429 h12 1262074 h31 46441468951
+    · exact QuartzPart4 hc hs h h11 h12
+    · exact combine5 hc b.h3 134005145798 b.h5 1000000000000 b.h6 134005145798 h11 44668381933 h12 857632933
+    · exact combine7 hc b.h0 1000000000000 b.h3 84040910845 b.h6 68538530812 b.h8 134954329088 b.h11 95137012736 h11 30715296539 h12 35218062524
+  · exact combine6 hc b.h3 345230226922 b.h4 11896893589 b.h5 333333333333 b.h6 333333333333 b.h7 1000000000000 h11 110156422
+  · exact combine7 hc b.h0 1000000000000 b.h3 685897435897 b.h4 639957264957 b.h7 320512820513 b.h8 1068376068 b.h11 16025641026 h11 30448717949
+
 theorem cover_balanced {v : Profile} (hc : v.Condition) (hs : v.balanced) : Covered v false := by
   by_contra h
   have b := base v hc
   have t := balanced_row v hs
-  rcases miss12 hc h with h12 | h12 | h12 | h12
-  · exact step2 hc t 2000000 h12 21
-  · exact step3 hc b.h12 147 t 100000 h12 1684
-  · exact step4 hc b.h6 3557 b.h7 10000 t 224 h12 3
-  · exact step4 hc b.h8 1 b.h11 1 t 2 h12 1
-theorem QuartzCase2 {v : Profile} (hc : v.Condition) (hs : v.cubic) (h : ¬Covered v false)
-    (h17 : Row.Holds ⟨661116,0,-232275,-171456,-262982,366750,16393,-51539,46513424819⟩ v)
-    (h46 : Row.Holds ⟨792000,0,-100608,100540,-42464,125860,-19771,-11960,12994000552⟩ v)
-    (h42 : Row.Holds ⟨75,0,0,25,-1,-1,-2,-13,-1197936⟩ v)
-    : False := by
-  have b := base v hc
-  have t := cubic_row v hs
-  rcases miss34 hc h with h34 | h34 | h34 | h34
-  · rcases miss47 hc h with h47 | h47 | h47 | h47
-    · rcases miss143 hc h with h143 | h143 | h143 | h143
-      · rcases miss86 hc h with h86 | h86 | h86 | h86
-        · rcases miss136 hc h with h136 | h136 | h136 | h136
-          · exact edge3 hc t 17031769561 h86 186028 h136 250603
-          · exact edge4 hc t 151631132 h47 1555 h86 206 h136 3860186
-          · rcases miss114 hc h with h114 | h114 | h114 | h114
-            · exact edge4 hc t 42790157 h86 463 h136 3756 h114 634
-            · rcases miss139 hc h with h139 | h139 | h139 | h139
-              · exact edge5 hc t 3035565135 h86 3969 h136 1191645 h114 82785062 h139 30957
-              · exact edge5 hc t 303277326 h47 3111 h86 411 h136 1501 h139 7721335
-              · exact edge5 hc t 75967623 h47 779 h86 100 h114 2075597 h139 29603
-              · exact step1 hc h139 1
-            · rcases miss138 hc h with h138 | h138 | h138 | h138
-              · exact edge4 hc t 827877716 h86 7821 h114 136358 h138 14533
-              · exact edge5 hc t 158458029 h47 1603 h86 109 h114 15595 h138 4507013
-              · exact edge4 hc t 827794854 h143 14527 h86 7839 h138 175125
-              · exact step2 hc h42 1 h138 1
-            · exact step1 hc h114 1
-          · exact step1 hc h136 1
-        · rcases miss131 hc h with h131 | h131 | h131 | h131
-          · exact edge3 hc t 6826130511 h86 231630370 h131 84169
-          · exact edge4 hc t 163110259 h47 1651 h86 1006728 h131 3878653
-          · rcases miss136 hc h with h136 | h136 | h136 | h136
-            · rcases miss132 hc h with h132 | h132 | h132 | h132
-              · exact edge4 hc t 851681626 h131 35738 h136 12523 h132 9252
-              · exact edge4 hc t 68359976 h131 11217 h136 842 h132 2326153
-              · exact edge4 hc t 682912463 h86 23192923 h136 8418 h132 26475
-              · exact step2 hc h86 1 h132 1
-            · exact edge5 hc t 163120491 h47 1651 h86 1006976 h131 1845 h136 3879130
-            · rcases miss114 hc h with h114 | h114 | h114 | h114
-              · exact edge4 hc t 1367479 h86 46021 h136 114 h114 17
-              · rcases miss139 hc h with h139 | h139 | h139 | h139
-                · exact edge5 hc t 325729544 h86 1943239 h136 120736 h114 8317556 h139 3279
-                · exact edge5 hc t 163127693 h47 1651 h86 1007151 h136 1257 h139 3879466
-                · exact edge5 hc t 163078675 h47 1651 h86 976590 h114 4170904 h139 59974
-                · exact step1 hc h139 1
-              · rcases miss138 hc h with h138 | h138 | h138 | h138
-                · exact edge4 hc t 61550239781 h86 1847288241 h114 9150806 h138 925627
-                · exact edge5 hc t 82275399 h47 827 h86 266250 h114 7931 h138 2259332
-                · exact edge4 hc t 1232137697 h143 18517 h86 37059794 h138 235233
-                · exact step2 hc h42 1 h138 1
-              · exact step1 hc h114 1
-            · exact step1 hc h136 1
-          · exact step1 hc h131 1
-        · exact edge4 hc t 731180741 h42 21316264 h143 8986 h86 209107
-        · exact step2 hc h42 1 h86 1
-      · exact edge4 hc t 3164070809 h46 2156 h47 32057 h143 89799195
-      · exact edge5 hc t 773969805 h17 3864 h42 23155644 h34 5454 h143 232021
-      · exact step2 hc h42 1 h143 1
-    · rcases miss162 hc h with h162 | h162 | h162 | h162
-      · exact edge4 hc t 31094036 h46 35 h47 811639 h162 315
-      · exact edge4 hc t 15451146 h17 73 h34 113 h162 429674
-      · exact edge5 hc t 78621515 h17 299 h34 629 h47 2109140 h162 8013
-      · exact step1 hc h162 1
-    · exact edge5 hc t 154476540 h17 783 h42 4605375 h34 1081 h47 40221
-    · exact step1 hc h47 1
-  · rcases miss147 hc h with h147 | h147 | h147 | h147
-    · exact edge4 hc t 812962466 h46 353 h34 23648074 h147 8023
-    · rcases miss167 hc h with h167 | h167 | h167 | h167
-      · exact edge4 hc t 759399950 h17 3152 h147 21656755 h167 5946
-      · exact edge4 hc t 160347140 h17 1877 h46 191 h167 3607673
-      · exact edge5 hc t 150077115 h17 1848 h46 207 h147 3739835 h167 57339
-      · exact step1 hc h167 1
-    · rcases miss162 hc h with h162 | h162 | h162 | h162
-      · exact edge5 hc t 813402199 h46 354 h34 23694154 h147 160294 h162 8129
-      · exact edge5 hc t 749626908 h17 9241 h46 1027 h147 242555 h162 18647232
-      · exact edge5 hc t 157911866 h17 1896 h46 135 h34 4184401 h162 32176
-      · exact step1 hc h162 1
-    · exact step1 hc h147 1
-  · exact edge5 hc t 74736356 h17 926 h46 97 h42 1988120 h34 8821
-  · exact step2 hc h42 1 h34 1
-theorem QuartzCase3 {v : Profile} (hc : v.Condition) (hs : v.cubic) (h : ¬Covered v false)
-    (h17 : Row.Holds ⟨87,0,0,21,-6,-1,5,-11,-1100505⟩ v)
-    (h29 : Row.Holds ⟨175233,0,-248534,-186548,-277191,388206,17345,-53327,50092315346⟩ v)
-    (h45 : Row.Holds ⟨792000,0,-100608,100540,-42464,125860,-19064,-11960,12993697270⟩ v)
-    (h42 : Row.Holds ⟨75,0,0,25,-1,-1,-2,-13,-1197936⟩ v)
-    (h36 : Row.Holds ⟨244626,0,-261366,-195142,-293104,409542,14119,-55078,52639687032⟩ v)
-    : False := by
-  have b := base v hc
-  have t := cubic_row v hs
-  rcases miss34 hc h with h34 | h34 | h34 | h34
-  · rcases miss47 hc h with h47 | h47 | h47 | h47
-    · rcases miss143 hc h with h143 | h143 | h143 | h143
-      · rcases miss86 hc h with h86 | h86 | h86 | h86
-        · rcases miss136 hc h with h136 | h136 | h136 | h136
-          · exact edge3 hc t 17031769561 h86 186028 h136 250603
-          · exact edge4 hc t 151631132 h47 1555 h86 206 h136 3860186
-          · rcases miss114 hc h with h114 | h114 | h114 | h114
-            · exact edge4 hc t 42790157 h86 463 h136 3756 h114 634
-            · rcases miss139 hc h with h139 | h139 | h139 | h139
-              · exact edge5 hc t 3035565135 h86 3969 h136 1191645 h114 82785062 h139 30957
-              · exact edge5 hc t 303277326 h47 3111 h86 411 h136 1501 h139 7721335
-              · exact edge5 hc t 75967623 h47 779 h86 100 h114 2075597 h139 29603
-              · exact step2 hc h114 1 h139 1
-            · rcases miss138 hc h with h138 | h138 | h138 | h138
-              · exact edge4 hc t 827877716 h86 7821 h114 136358 h138 14533
-              · exact edge5 hc t 158458029 h47 1603 h86 109 h114 15595 h138 4507013
-              · exact edge4 hc t 827794854 h143 14527 h86 7839 h138 175125
-              · exact step2 hc h42 1 h138 1
-            · exact step2 hc h42 1 h114 1
-          · exact step2 hc h42 1 h136 1
-        · rcases miss131 hc h with h131 | h131 | h131 | h131
-          · exact edge3 hc t 6826130511 h86 231630370 h131 84169
-          · exact edge4 hc t 163110259 h47 1651 h86 1006728 h131 3878653
-          · rcases miss136 hc h with h136 | h136 | h136 | h136
-            · rcases miss132 hc h with h132 | h132 | h132 | h132
-              · exact edge4 hc t 851681626 h131 35738 h136 12523 h132 9252
-              · exact edge4 hc t 68359976 h131 11217 h136 842 h132 2326153
-              · exact edge4 hc t 682912463 h86 23192923 h136 8418 h132 26475
-              · exact step2 hc h86 1 h132 1
-            · exact edge5 hc t 163120491 h47 1651 h86 1006976 h131 1845 h136 3879130
-            · rcases miss114 hc h with h114 | h114 | h114 | h114
-              · exact edge4 hc t 1367479 h86 46021 h136 114 h114 17
-              · rcases miss139 hc h with h139 | h139 | h139 | h139
-                · exact edge5 hc t 325729544 h86 1943239 h136 120736 h114 8317556 h139 3279
-                · exact edge5 hc t 163127693 h47 1651 h86 1007151 h136 1257 h139 3879466
-                · exact edge5 hc t 163078675 h47 1651 h86 976590 h114 4170904 h139 59974
-                · exact step2 hc h114 1 h139 1
-              · rcases miss138 hc h with h138 | h138 | h138 | h138
-                · exact edge4 hc t 61550239781 h86 1847288241 h114 9150806 h138 925627
-                · exact edge5 hc t 82275399 h47 827 h86 266250 h114 7931 h138 2259332
-                · exact edge4 hc t 1232137697 h143 18517 h86 37059794 h138 235233
-                · exact step2 hc h42 1 h138 1
-              · exact step2 hc h42 1 h114 1
-            · exact step2 hc h42 1 h136 1
-          · exact step2 hc h42 1 h131 1
-        · exact edge4 hc t 731180741 h42 21316264 h143 8986 h86 209107
-        · exact step2 hc h42 1 h86 1
-      · exact edge4 hc t 3164070809 h45 2156 h47 32057 h143 89799195
-      · exact edge4 hc t 732906090 h42 21445291 h34 9046 h143 220152
-      · exact step2 hc h42 1 h143 1
-    · rcases miss162 hc h with h162 | h162 | h162 | h162
-      · exact edge4 hc t 31094036 h45 35 h47 811639 h162 315
-      · exact edge4 hc t 316392199 h36 1995 h34 1546 h162 9207300
-      · exact edge4 hc t 753144787 h34 9068 h47 19861604 h162 79156
-      · exact step2 hc h42 1 h162 1
-    · exact edge4 hc t 146179621 h42 4260447 h34 1809 h47 38139
-    · exact step2 hc h42 1 h47 1
-  · rcases miss162 hc h with h162 | h162 | h162 | h162
-    · rcases miss131 hc h with h131 | h131 | h131 | h131
-      · exact edge4 hc t 39560620 h45 27 h34 1122837 h131 398
-      · exact edge4 hc t 31094036 h45 35 h162 315 h131 811639
-      · exact edge5 hc t 81494057 h45 36 h34 2379723 h162 813 h131 22825
-      · exact step2 hc h42 1 h131 1
-    · exact edge4 hc t 792877362 h45 472 h36 8509 h162 22755153
-    · rcases miss43 hc h with h43 | h43 | h43 | h43
-      · exact edge5 hc t 814931034 h45 362 h34 23788234 h162 153489 h43 8076
-      · exact edge5 hc t 79506891 h45 49 h36 851 h162 17838 h43 2290499
-      · exact edge5 hc t 84314680 h45 2 h36 878 h34 2566980 h43 3489
-      · exact step2 hc h42 1 h43 1
-    · exact step2 hc h42 1 h162 1
-  · rcases miss19 hc h with h19 | h19 | h19 | h19
-    · exact edge5 hc t 15064948 h45 21 h42 387690 h34 1767 h19 185
-    · exact edge5 hc t 316213567 h45 72 h36 3447 h34 104514 h19 12551025
-    · exact edge5 hc b.h7 90283 t 3605265 h17 148275 h29 37 h19 6588
-    · exact step2 hc h17 1 h19 1
-  · exact step2 hc h42 1 h34 1
-theorem QuartzCase4 {v : Profile} (hc : v.Condition) (hs : v.cubic) (h : ¬Covered v false)
-    (h45 : Row.Holds ⟨102,0,0,34,-21,-10,-5,-8,-1100491⟩ v)
-    (h36 : Row.Holds ⟨244626,0,-261366,-195142,-293104,409542,14119,-55078,52639687032⟩ v)
-    (h34 : Row.Holds ⟨765396,0,-250176,-167068,-269681,388338,15255,-50201,49571325446⟩ v)
-    : False := by
-  have b := base v hc
-  have t := cubic_row v hs
-  rcases miss47 hc h with h47 | h47 | h47 | h47
-  · rcases miss143 hc h with h143 | h143 | h143 | h143
-    · rcases miss77 hc h with h77 | h77 | h77 | h77
-      · exact edge3 hc t 8515673060 h47 126091 h77 92446
-      · rcases miss131 hc h with h131 | h131 | h131 | h131
-        · exact edge3 hc t 682613051 h77 23163037 h131 8417
-        · exact edge4 hc t 163110259 h47 1651 h77 1006728 h131 3878653
-        · rcases miss136 hc h with h136 | h136 | h136 | h136
-          · exact edge4 hc t 6829776988 h77 231994345 h131 414550 h136 84181
-          · exact edge5 hc t 163130611 h47 1651 h77 1007221 h131 1834 h136 3879602
-          · rcases miss114 hc h with h114 | h114 | h114 | h114
-            · exact edge4 hc t 1367479 h77 46021 h136 114 h114 17
-            · rcases miss139 hc h with h139 | h139 | h139 | h139
-              · exact edge5 hc t 325729544 h77 1943239 h136 120736 h114 8317556 h139 3279
-              · exact edge5 hc t 163127693 h47 1651 h77 1007151 h136 1257 h139 3879466
-              · exact edge5 hc t 163078675 h47 1651 h77 976590 h114 4170904 h139 59974
-              · exact step2 hc h114 1 h139 1
-            · rcases miss138 hc h with h138 | h138 | h138 | h138
-              · exact edge4 hc t 2462009591 h77 73891530 h114 366032 h138 37025
-              · exact edge5 hc t 82275399 h47 827 h77 266250 h114 7931 h138 2259332
-              · exact edge4 hc t 1232137697 h143 18517 h77 37059794 h138 235233
-              · exact step1 hc h138 1
-            · exact step1 hc h114 1
-          · exact step1 hc h136 1
-        · exact step1 hc h131 1
-      · rcases miss140 hc h with h140 | h140 | h140 | h140
-        · rcases miss96 hc h with h96 | h96 | h96 | h96
-          · exact edge4 hc t 604443627 h45 18372284 h77 80666 h96 9176
-          · rcases miss136 hc h with h136 | h136 | h136 | h136
-            · rcases miss132 hc h with h132 | h132 | h132 | h132
-              · exact edge4 hc t 425841702 h77 11740 h136 6262 h132 4625
-              · exact edge4 hc t 341492704 h77 37040 h136 4209 h132 11600102
-              · exact edge5 hc t 346917048 h45 1779247 h96 8040995 h136 3317 h132 51054
-              · exact step2 hc h45 1 h132 1
-            · exact edge5 hc t 163119223 h45 1006945 h47 1651 h77 1212 h136 3879071
-            · rcases miss139 hc h with h139 | h139 | h139 | h139
-              · exact edge5 hc t 346817570 h45 1777227 h96 8036714 h136 54849 h139 3317
-              · exact edge5 hc t 163127693 h45 1007151 h47 1651 h136 1257 h139 3879466
-              · exact edge4 hc t 799468868 h140 9121 h96 19917098 h139 213671
-              · exact step2 hc h96 1 h139 1
-            · exact step2 hc h96 1 h136 1
-          · rcases miss114 hc h with h114 | h114 | h114 | h114
-            · exact edge4 hc t 136796299 h45 4606896 h96 13809 h114 1701
-            · exact edge4 hc t 752981873 h96 464723 h140 9014 h114 21250832
-            · rcases miss110 hc h with h110 | h110 | h110 | h110
-              · exact edge4 hc t 68373842 h45 2301747 h114 5415 h110 856
-              · exact edge5 hc t 7853866646 h47 28774 h114 2816348 h143 58465 h110 229371474
-              · rcases miss107 hc h with h107 | h107 | h107 | h107
-                · exact edge4 hc t 1350149 h45 46218 h110 116 h107 17
-                · exact edge4 hc t 769444364 h110 297861 h143 9034 h107 20863993
-                · exact edge4 hc t 615412248 h45 18463809 h140 9256 h107 81113
-                · exact step1 hc h107 1
-              · exact step1 hc h110 1
-            · exact step1 hc h114 1
-          · exact step1 hc h96 1
-        · exact edge5 hc t 821792661 h45 2644991 h47 8266 h77 89837 h140 22541952
-        · exact edge4 hc t 1232561372 h45 37102437 h143 18519 h140 234798
-        · exact step1 hc h140 1
-      · exact step2 hc h45 1 h77 1
-    · exact edge4 hc t 3284477298 h45 10530897 h47 33059 h143 90023875
-    · exact edge4 hc t 3083043767 h45 92965662 h34 46599 h143 569537
-    · exact step1 hc h143 1
-  · rcases miss162 hc h with h162 | h162 | h162 | h162
-    · exact edge4 hc t 82647182 h45 422120 h47 2041941 h162 828
-    · exact edge4 hc t 316392199 h36 1995 h34 1546 h162 9207300
-    · exact edge4 hc t 753144787 h34 9068 h47 19861604 h162 79156
-    · exact step1 hc h162 1
-  · exact edge4 hc t 246387659 h45 7411501 h34 3727 h47 39594
-  · exact step1 hc h47 1
+  rcases miss4 hc h with h4 | h4 | h4 | h4
+  · exact combine6 hc b.h0 1000000000000 b.h3 87498654392 b.h5 2919531386 b.h12 741287483 t 500000000000 h4 438105
+  · exact combine8 hc b.h0 1000000000000 b.h3 54526748971 b.h5 15432098765 b.h6 42181069959 b.h12 685871056 b.h16 21604938272 t 500000000000 h4 3086419753
+  · exact combine6 hc b.h3 300028960324 b.h5 300028960324 b.h6 366637706342 b.h7 1000000000000 t 33304373009 h4 144801622
+  · exact combine8 hc b.h0 1000000000000 b.h3 492537313433 b.h4 656716417910 b.h10 104477611940 b.h11 104477611940 b.h15 59701492537 t 343283582090 h4 29850746269
+
 end Quartz71.Pressure.Deck.Adjust.Round
 end
