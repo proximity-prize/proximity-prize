@@ -1,10 +1,328 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky013
+import ProximityPrize.SubmissionLower.Sky009
+import ProximityPrize.SubmissionLower.LegacyPart156
+import ProximityPrize.SubmissionLower.LegacyPart170
 
 set_option autoImplicit false
 set_option Elab.async true
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
+/- IrisDegreeZero -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Height
+open Module Atlas71.Multi Koala73.Geometry MvPolynomial
+variable {k σ τ ι : Type} [Field k] [Finite σ] [Finite τ] [Fintype ι]
+variable {I : Ideal (MvPolynomial σ k)}
+theorem zero_maximal (hp : I.IsPrime) (hd : dim I = 0) : I.IsMaximal := by
+  let S := MvPolynomial σ k ⧸ I
+  let : Module.Finite k S := moduleFinite_of_natDegree_affineHilbertPolynomial_eq_zero hd
+  let := Algebra.IsIntegral.of_finite k S
+  have hs := (Algebra.IsIntegral.isField_iff_isField (R:=k) (S:=S)
+    (algebraMap k S).injective).mp (Field.toIsField k)
+  exact (Ideal.Quotient.maximal_ideal_iff_isField_quotient I).mpr hs
+variable [Infinite k]
+theorem zero_rank (hd : dim I = 0) : mixed I [] = finrank k (MvPolynomial σ k ⧸ I) := by
+  let := moduleFinite_of_natDegree_affineHilbertPolynomial_eq_zero hd
+  have h := ordinary_deg I
+  rw [affineDegree_eq_finrank,deg,hd] at h
+  exact h
+theorem zero_positive (hp : I.IsPrime) (hd : dim I = 0) : 1 ≤ mixed I [] := by
+  let := moduleFinite_of_natDegree_affineHilbertPolynomial_eq_zero hd
+  rw [zero_rank hd]
+  exact_mod_cast (finrank_pos (R:=k) (M:=MvPolynomial σ k ⧸ I))
+variable (e : (τ ⊕ ι) ≃ σ)
+theorem generic_zero (hp : I.IsPrime) (hi : independent e I) (hd : dim I = Fintype.card ι) :
+    dim (I.map (generic e k)) = 0 := by
+  have := generic_dimension e hp hi
+  omega
+theorem generic_rank (hp : I.IsPrime) (hi : independent e I) (hd : dim I = Fintype.card ι) :
+    mixed I (directions k (seedPoly e k)) =
+      finrank (Param k ι) (MvPolynomial τ (Param k ι) ⧸ I.map (generic e k)) := by
+  let : Infinite (Param k ι) := Infinite.of_injective _ (algebraMap k (Param k ι)).injective
+  have h := generic_mixed e (l:=[]) hp hi (by simp [ProperList]) (by simp [hd])
+  rw [List.append_nil,List.map_nil,zero_rank (generic_zero e hp hi hd)] at h
+  exact h
+theorem via_fibre {Q : Prop} (hp : I.IsPrime) (hi : independent e I) (hd : dim I = Fintype.card ι)
+    (h : ∀ (E : Type) [Field E] [Algebra k E] [Algebra (Param k ι) E]
+      [IsScalarTower k (Param k ι) E] [Module.Finite (Param k ι) E]
+      (f : MvPolynomial σ k →ₐ[k] E) (g : MvPolynomial τ (Param k ι) →ₐ[Param k ι] E),
+        (∀ x, x ∈ I ↔ f x = 0) → (∀ x, g (generic e k x) = f x) →
+        Function.Surjective g →
+        mixed I (directions k (seedPoly e k)) = finrank (Param k ι) E → Q) : Q := by
+  let D := Param k ι
+  let J := I.map (generic e k)
+  let E := MvPolynomial τ D ⧸ J
+  obtain ⟨hj,hc⟩ := generic_prime e hp hi
+  have h₀ := generic_zero e hp hi hd
+  let : J.IsMaximal := zero_maximal hj h₀
+  let : Field E := Ideal.Quotient.field J
+  let : Module.Finite D E := moduleFinite_of_natDegree_affineHilbertPolynomial_eq_zero h₀
+  let g : MvPolynomial τ D →ₐ[D] E := Ideal.Quotient.mkₐ D J
+  let f := (g.restrictScalars k).comp (generic e k)
+  apply h E f g _ (fun _ => rfl) (Ideal.Quotient.mk_surjective)
+    (generic_rank e hp hi hd)
+  intro x
+  have hmem : x ∈ I ↔ generic e k x ∈ J := by
+    exact Iff.of_eq (congrArg (fun P : Ideal _ => x ∈ P) hc.symm)
+  exact hmem.trans Ideal.Quotient.eq_zero_iff_mem.symm
+variable {E : Type} [Field E] [Algebra k E] [Algebra (Param k ι) E]
+variable {f : MvPolynomial σ k →ₐ[k] E} {g : MvPolynomial τ (Param k ι) →ₐ[Param k ι] E}
+omit [Infinite k] [Finite σ] [Finite τ] [Fintype ι] in
+theorem generic_kernel (hf : ∀ x, x ∈ I ↔ f x = 0) (hc : ∀ x, g (generic e k x) = f x) :
+    I.map (generic e k) = RingHom.ker g := by
+  apply le_antisymm
+  · apply Ideal.map_le_iff_le_comap.mpr
+    intro x hx
+    exact (hc x).trans ((hf x).mp hx)
+  · intro x hx
+    obtain ⟨a,b,ha,hb⟩ := generic_cover e x
+    have hh : a ∈ I := by
+      rw [hf,← hc,ha,map_mul,show g x = 0 from hx,zero_mul]
+    apply (Ideal.unit_mul_mem_iff_mem _ hb).mp
+    rw [mul_comm,← ha]
+    exact Ideal.mem_map_of_mem _ hh
+theorem generic_range (hp : I.IsPrime) (hi : independent e I) (hd : dim I ≤ Fintype.card ι)
+    (hf : ∀ x, x ∈ I ↔ f x = 0) (hc : ∀ x, g (generic e k x) = f x) :
+    mixed I (directions k (seedPoly e k)) = finrank (Param k ι) g.range := by
+  have h := generic_dimension e hp hi
+  rw [generic_rank e hp hi (by omega),generic_kernel e hf hc,
+    (Ideal.quotientKerEquivRange g).toLinearEquiv.finrank_eq]
+end Iris71.Height
+end
+end
+
+/- IrisGeoFibre -/
+section
+set_option maxHeartbeats 1400000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Module Atlas71.Multi Koala73.Geometry Iris71.Height
+open MvPolynomial (aeval)
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E]
+variable {f : R →ₐ[Ω] E}
+theorem coordinate_trans (hf : ∀ x, x ∈ J ↔ f x = 0) {i : Fin 5} (h : Nonconstant J i) :
+    Transcendental Ω (f (MvPolynomial.X i)) := by
+  intro ha
+  obtain ⟨c,hc⟩ := closed_const ha
+  apply h c
+  rw [hf,map_sub,sub_eq_zero]
+  exact hc.trans (f.commutes _).symm
+variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E]
+structure Fibre (J : Ideal R) (f : R →ₐ[Ω] E) : Prop where
+  vanish : ∀ x, x ∈ J ↔ f x = 0
+  seed : f (MvPolynomial.X 3) =
+    algebraMap (Generic 1) E (coeffMap Ω (Fin 1) (MvPolynomial.X 0))
+  full : Function.Surjective (aeval (R:=Generic 1)
+    ![f (MvPolynomial.X 0),f (MvPolynomial.X 1),f (MvPolynomial.X 2),f (MvPolynomial.X 4)])
+  degree : lineN J = finrank (Generic 1) E
+theorem via_line {Q : Prop} (hp : J.IsPrime) (hd : dim J = 1) (hs : Nonconstant J 3)
+    (h : ∀ (E : Type) [Field E] [Algebra Ω E] [Algebra (Generic 1) E]
+      [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
+      (f : R →ₐ[Ω] E), Fibre J f → Q) : Q := by
+  apply via_fibre slotsS hp (independent_slotsS hp hs) (by simpa using hd)
+  intro E _ _ _ _ _ f g hf hc hg hn
+  apply h E f
+  rw [directions_slotsS] at hn
+  refine ⟨hf,?_,?_,hn⟩
+  · have ht := hc (seedPoly slotsS Ω 0)
+    rw [generic_right,g.commutes] at ht
+    exact ht.symm
+  · have hv (i : Fin 4) := hc (MvPolynomial.X (slotsS (.inl i)))
+    have hh : aeval (R:=Generic 1) ![f (MvPolynomial.X 0),f (MvPolynomial.X 1),
+        f (MvPolynomial.X 2),f (MvPolynomial.X 4)] = g := by
+      ext i
+      rw [MvPolynomial.aeval_X]
+      have he := hv i
+      rw [generic_left] at he
+      rw [he]
+      fin_cases i <;> rfl
+    rw [hh]
+    exact hg
+section Surface
+variable [Algebra (Generic 2) E] [IsScalarTower Ω (Generic 2) E]
+structure Fibre2 (J : Ideal R) (f : R →ₐ[Ω] E) : Prop where
+  vanish : ∀ x, x ∈ J ↔ f x = 0
+  seed : ∀ i, f (seedPoly slots Ω i) =
+    algebraMap (Generic 2) E (coeffMap Ω (Fin 2) (MvPolynomial.X i))
+  full : Function.Surjective (aeval (R:=Generic 2)
+    ![f (MvPolynomial.X 0),f (MvPolynomial.X 1),f (MvPolynomial.X 2)])
+  degree : surfaceN J = finrank (Generic 2) E
+theorem via_surface {Q : Prop} (hp : J.IsPrime) (hd : dim J = 2) (hs : seedIdeal J = ⊥)
+    (h : ∀ (E : Type) [Field E] [Algebra Ω E] [Algebra (Generic 2) E]
+      [IsScalarTower Ω (Generic 2) E] [Module.Finite (Generic 2) E]
+      (f : R →ₐ[Ω] E), Fibre2 J f → Q) : Q := by
+  apply via_fibre slots hp (independent_slots hs) (by simpa using hd)
+  intro E _ _ _ _ _ f g hf hc hg hn
+  apply h E f
+  have hl : ProperList [S,T] := by
+    intro A h
+    simp at h
+    rcases h with rfl|rfl <;> exact box_good ..
+  rw [← mixed_perm hl (I:=J) (by simp [hd]) directions_slots_perm.symm] at hn
+  refine ⟨hf,?_,?_,hn⟩
+  · intro i
+    have ht := hc (seedPoly slots Ω i)
+    rw [generic_right,g.commutes] at ht
+    exact ht.symm
+  · have hv (i : Fin 3) := hc (MvPolynomial.X (slots (.inl i)))
+    have hh : aeval (R:=Generic 2) ![f (MvPolynomial.X 0),f (MvPolynomial.X 1),
+        f (MvPolynomial.X 2)] = g := by
+      ext i
+      rw [MvPolynomial.aeval_X]
+      have he := hv i
+      rw [generic_left] at he
+      rw [he]
+      fin_cases i <;> rfl
+    rw [hh]
+    exact hg
+end Surface
+end Iris71.Geo
+end
+end
+
+/- IrisDescentTensor -/
+section
+set_option maxHeartbeats 1250000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Descent
+open Module Submodule TensorProduct
+open scoped TensorProduct
+variable {k Ω L F ι : Type*} [Field k] [Field Ω] [Field L] [Field F]
+variable [Algebra k Ω] [Algebra k L] [Algebra Ω L] [IsScalarTower k Ω L]
+variable [Algebra k F] [Fintype ι]
+theorem agree [Normal k Ω] (j : L →ₐ[k] F) (i : Ω →ₐ[k] F) (x : Ω) :
+    ∃ y : Ω, j (algebraMap Ω L y) = i x := by
+  let a := j.comp (IsScalarTower.toAlgHom k Ω L)
+  letI : Algebra Ω F := a.toAlgebra
+  letI : IsScalarTower k Ω F := IsScalarTower.of_algebraMap_eq fun x => (a.commutes x).symm
+  exact ⟨i.restrictNormal Ω x,i.restrictNormal_commutes Ω x⟩
+theorem independent [Normal k Ω] (j : L →ₐ[k] F) (i : Ω →ₐ[k] F)
+    {b : ι → L} (hb : LinearIndependent Ω b) (c : ι → Ω)
+    (h : ∑ t, i (c t)*j (b t) = 0) : ∀ t, c t = 0 := by
+  choose d hd using fun t => agree j i (c t)
+  have dz : ∑ t, d t • b t = 0 := by
+    apply j.injective
+    change j (∑ t, d t • b t) = j 0
+    simp only [map_sum,Algebra.smul_def,map_mul,hd,map_zero,h]
+  have de := Fintype.linearIndependent_iff.mp hb d dz
+  intro t
+  apply i.injective
+  change i (c t) = i 0
+  rw [← hd,de,map_zero,map_zero,map_zero]
+def descend (k Ω L : Type*) [Field k] [Field Ω] [Field L] [Algebra k Ω]
+    [Algebra k L] [Algebra Ω L] [IsScalarTower k Ω L] :
+    (Ω ⊗[k] L) →ₐ[Ω] L :=
+  Algebra.TensorProduct.lift (Algebra.ofId Ω L) (AlgHom.id k L) (fun _ _ => Commute.all _ _)
+@[simp] theorem descend_tmul (c : Ω) (x : L) :
+    descend k Ω L (c ⊗ₜ[k] x) = c • x := (Algebra.smul_def _ _).symm
+theorem unit_sum [Normal k Ω] {b : ι → L} (hb : LinearIndependent Ω b)
+    {c : ι → Ω} (hc : ¬∀ t, c t = 0) :
+    IsUnit (∑ t, c t ⊗ₜ[k] b t : Ω ⊗[k] L) := by
+  by_contra hn
+  obtain ⟨M,hM,hx⟩ := exists_max_ideal_of_mem_nonunits hn
+  letI := Ideal.Quotient.field M
+  let q := Ideal.Quotient.mkₐ k M
+  let i := q.comp (Algebra.TensorProduct.includeLeft : Ω →ₐ[k] Ω ⊗[k] L)
+  let j := q.comp (Algebra.TensorProduct.includeRight : L →ₐ[k] Ω ⊗[k] L)
+  apply hc
+  apply independent j i hb
+  have h₀ : q (∑ t, c t ⊗ₜ[k] b t) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr hx
+  rw [map_sum] at h₀
+  simp only [i,j,AlgHom.comp_apply,← map_mul,Algebra.TensorProduct.includeLeft_apply,
+    Algebra.TensorProduct.includeRight_apply,Algebra.TensorProduct.tmul_mul_tmul,mul_one,one_mul]
+  exact h₀
+end Iris71.Descent
+end
+end
+
+/- IrisDescentRank -/
+section
+set_option maxHeartbeats 1250000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Descent
+open Module Submodule TensorProduct
+open scoped TensorProduct
+variable {k Ω L ι : Type*} [Field k] [Field Ω] [Field L]
+variable [Algebra k Ω] [Algebra k L] [Algebra Ω L] [IsScalarTower k Ω L]
+variable [Fintype ι]
+theorem finrank_extension (Ω : Type*) [Field Ω] [Algebra k Ω]
+    {U : Submodule k L} (hf : U.FG) :
+    finrank Ω (U.baseChange Ω) ≤ finrank k U := by
+  letI : Module.Finite k U := Module.Finite.iff_fg.mpr hf
+  have h := LinearMap.finrank_le_finrank_of_surjective (U.toBaseChange_surjective Ω)
+  rwa [Module.finrank_baseChange] at h
+theorem product_tmul {U V : Submodule k L} {g : Ω ⊗[k] L}
+    (hg : g ∈ U.baseChange Ω) (c : Ω) {b : L} (hb : b ∈ V) :
+    g * (c ⊗ₜ[k] b) ∈ (U*V).baseChange Ω := by
+  let f := LinearMap.mulRight Ω (c ⊗ₜ[k] b)
+  have h : U.baseChange Ω ≤ ((U*V).baseChange Ω).comap f := by
+    rw [baseChange_le_iff_le_comap]
+    intro x hx
+    change (1 ⊗ₜ[k] x) * (c ⊗ₜ[k] b) ∈ (U*V).baseChange Ω
+    rw [Algebra.TensorProduct.tmul_mul_tmul]
+    exact tmul_mem_baseChange_of_mem _ (mul_mem_mul hx hb)
+  exact h hg
+def paired (g : Ω ⊗[k] L) (b : ι → L) :
+    ((ι → Ω) × (ι → Ω)) →ₗ[Ω] (Ω ⊗[k] L) where
+  toFun w := (∑ i, w.1 i ⊗ₜ[k] b i) + g * (∑ i, w.2 i ⊗ₜ[k] b i)
+  map_add' x y := by
+    simp only [Prod.fst_add,Prod.snd_add,Pi.add_apply,add_tmul,Finset.sum_add_distrib,mul_add]
+    exact add_add_add_comm _ _ _ _
+  map_smul' c x := by
+    simp only [Prod.smul_fst,Prod.smul_snd,Pi.smul_apply,← smul_tmul',← Finset.smul_sum,
+      mul_smul_comm,RingHom.id_apply,smul_add]
+theorem paired_injective [Normal k Ω] {b : ι → L} (hb : LinearIndependent Ω b)
+    {g : Ω ⊗[k] L} (hg : g ≠ 0) (h0 : descend k Ω L g = 0) :
+    Function.Injective (paired g b) := by
+  refine (injective_iff_map_eq_zero _).mpr ?_
+  rintro ⟨a,c⟩ (h : (∑ i, a i ⊗ₜ[k] b i) + g * (∑ i, c i ⊗ₜ[k] b i) = 0)
+  have h' := congrArg (descend k Ω L) h
+  simp only [map_add,map_sum,map_mul,h0,zero_mul,add_zero,map_zero,descend_tmul] at h'
+  have ha : a = 0 := funext <| Fintype.linearIndependent_iff.mp hb a h'
+  subst a
+  simp only [Pi.zero_apply,zero_tmul,Finset.sum_const_zero,zero_add] at h
+  have hc : ∀ i, c i = 0 := by
+    by_contra hn
+    obtain ⟨v,hv⟩ := unit_sum (k:=k) hb hn
+    apply hg
+    rw [← hv] at h
+    have := congrArg (fun x => x * (↑v⁻¹ : Ω ⊗[k] L)) h
+    simpa [mul_assoc] using this
+  exact Prod.ext rfl (funext hc)
+theorem doubled [Normal k Ω] {U V : Submodule k L} (h1 : 1 ∈ U) (hf : U.FG) (ht : V.FG)
+    {g : Ω ⊗[k] L} (hg : g ≠ 0) (hu : g ∈ U.baseChange Ω) (h0 : descend k Ω L g = 0)
+    {b : ι → L} (hb : LinearIndependent Ω b) (hv : ∀ i, b i ∈ V) :
+    2 * Fintype.card ι ≤ finrank k (U*V : Submodule k L) := by
+  letI : Module.Finite k (U*V : Submodule k L) := Module.Finite.iff_fg.mpr (hf.mul ht)
+  letI : Module.Finite Ω ((U*V).baseChange Ω) :=
+    Module.Finite.of_surjective _ ((U*V).toBaseChange_surjective Ω)
+  have hmem : ∀ w, paired g b w ∈ (U*V).baseChange Ω := by
+    rintro ⟨a,c⟩
+    apply add_mem
+    · apply sum_mem
+      intro i _
+      exact tmul_mem_baseChange_of_mem _ (by simpa using mul_mem_mul h1 (hv i))
+    · rw [Finset.mul_sum]
+      exact sum_mem fun i _ => product_tmul hu _ (hv i)
+  let f := (paired g b).codRestrict ((U*V).baseChange Ω) hmem
+  have hin : Function.Injective f := fun _ _ h =>
+    paired_injective hb hg h0 (congrArg Subtype.val h)
+  have h := LinearMap.finrank_le_finrank_of_injective hin
+  rw [Module.finrank_prod,Module.finrank_pi,← two_mul] at h
+  exact h.trans (finrank_extension Ω (hf.mul ht))
+end Iris71.Descent
+end
+end
+
 /- IrisDescentSegments -/
 section
 set_option maxHeartbeats 1250000
@@ -436,107 +754,6 @@ end Iris71.Descent
 end
 end
 
-/- IrisPhysical -/
-section
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 10000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Physical
-open Module Submodule Koala7000.IsolatedJet22J
-open Bezoutian3Cap7000 (isLocalization_poly3Z poly4SubmonoidZ toPoly3Z_C toPoly3Z_X_lt)
-open Quartz71.Census
-open MvPolynomial (aeval aeval_X aeval_C monomial)
-open Iris71.Descent
-variable {E : Type*} [Field E] [Algebra RatZ E]
-variable (y : Fin 3 → E)
-def seed (E : Type*) [Field E] [Algebra RatZ E] : E :=
-  algebraMap RatZ E (algebraMap (Polynomial BaseField) RatZ Polynomial.X)
-def coords : Fin 4 → E := ![y 0,y 1,y 2,seed E]
-def curve : Ideal Poly4 := (RingHom.ker (aeval (R:=RatZ) y)).comap toPoly3Z
-theorem generic :
-    (curve y).map toPoly3Z = RingHom.ker (aeval (R:=RatZ) y) := by
-  letI : Algebra Poly4 Poly3Z := toPoly3Z.toAlgebra
-  letI : IsLocalization poly4SubmonoidZ Poly3Z := isLocalization_poly3Z
-  exact IsLocalization.map_under poly4SubmonoidZ Poly3Z _
-abbrev Payload := Poly3Z ⧸ (curve y).map toPoly3Z
-def inclusion : Payload y →ₐ[RatZ] E :=
-  Ideal.Quotient.liftₐ _ (aeval y) fun p hp => RingHom.mem_ker.mp (by rwa [← generic y])
-@[simp] theorem inclusion_apply (p : Poly3Z) :
-    inclusion y (Ideal.Quotient.mk ((curve y).map toPoly3Z) p) = aeval y p := rfl
-theorem inclusion_injective : Function.Injective (inclusion y) := by
-  apply (injective_iff_map_eq_zero _).mpr
-  intro x
-  obtain ⟨p,rfl⟩ := Ideal.Quotient.mk_surjective x
-  rw [inclusion_apply,Ideal.Quotient.eq_zero_iff_mem,generic,RingHom.mem_ker]
-  exact id
-def image (S : Set (Fin 3 →₀ ℕ)) : Submodule RatZ E :=
-  span RatZ ((fun m => aeval y (monomial m (1:RatZ))) '' S)
-theorem spans {S : Set (Fin 3 →₀ ℕ)} (hs : ∀ p : Poly3Z, aeval y p ∈ image y S) :
-    Spans (curve y) S := by
-  apply Submodule.map_injective_of_injective (f:=(inclusion y).toLinearMap) (inclusion_injective y)
-  rw [Submodule.map_top,Submodule.map_span,Set.image_image]
-  change image y S = LinearMap.range (inclusion y).toLinearMap
-  apply le_antisymm
-  · apply span_le.mpr
-    rintro _ ⟨m,_,rfl⟩
-    exact ⟨Ideal.Quotient.mk _ (monomial m (1:RatZ)),rfl⟩
-  · rintro _ ⟨x,rfl⟩
-    obtain ⟨p,rfl⟩ := Ideal.Quotient.mk_surjective x
-    exact hs p
-variable [Algebra BaseField E] [IsScalarTower BaseField RatZ E]
-theorem eval (p : Poly4) : aeval y (toPoly3Z p) = aeval (coords y) p := by
-  induction p using MvPolynomial.induction_on with
-  | C r =>
-    rw [toPoly3Z_C,aeval_C,aeval_C,← IsScalarTower.algebraMap_apply]
-  | add p q h h' => rw [map_add,map_add,map_add,h,h']
-  | mul_X p i h =>
-    rw [map_mul,map_mul,map_mul,h,aeval_X]
-    congr 1
-    fin_cases i
-    · exact (congrArg (aeval y) (toPoly3Z_X_lt 0)).trans (aeval_X y 0)
-    · exact (congrArg (aeval y) (toPoly3Z_X_lt 1)).trans (aeval_X y 1)
-    · exact (congrArg (aeval y) (toPoly3Z_X_lt 2)).trans (aeval_X y 2)
-    · unfold toPoly3Z
-      rw [MvPolynomial.eval₂Hom_X']
-      change aeval y (MvPolynomial.C (algebraMap (Polynomial BaseField) RatZ Polynomial.X)) = seed E
-      rw [aeval_C]; rfl
-theorem curve_iff {p : Poly4} : p ∈ curve y ↔ aeval (coords y) p = 0 := by
-  rw [curve,Ideal.mem_comap,RingHom.mem_ker,eval]
-theorem dom {i : Fin 4} (hi : Transcendental BaseField (coords y i))
-    (p : Polynomial BaseField) (hp : p ≠ 0) :
-    Polynomial.aeval (MvPolynomial.X i) p ∉ curve y := by
-  rw [curve_iff,← Polynomial.aeval_algHom_apply,aeval_X]
-  exact fun h => hp ((transcendental_iff.mp hi) _ h)
-theorem seed_transcendental : Transcendental BaseField (seed E) := by
-  rw [transcendental_iff]
-  intro p hp
-  rw [seed,parameter_eval] at hp
-  exact (map_eq_zero_iff _ (IsFractionRing.injective (Polynomial BaseField) RatZ)).mp
-    ((map_eq_zero_iff _ (algebraMap RatZ E).injective).mp hp)
-theorem core {W : Submodule RatZ E} (h0 : Transcendental BaseField (y 0))
-    (hf : W.FG) (hn : finrank RatZ W < p7000) (hy : ∀ p : Poly3Z, aeval y p ∈ W) :
-    Core (curve y) := by
-  have hmem : ∀ z, inclusion y z ∈ W := by
-    intro z
-    obtain ⟨p,rfl⟩ := Ideal.Quotient.mk_surjective z
-    exact hy p
-  let h := (inclusion y).toLinearMap.codRestrict W hmem
-  have hin : Function.Injective h := fun _ _ he => inclusion_injective y (congrArg Subtype.val he)
-  letI := Module.Finite.iff_fg.mpr hf
-  have hf' := Module.Finite.of_injective h hin
-  have hn' := (LinearMap.finrank_le_finrank_of_injective hin).trans_lt hn
-  letI : Nontrivial (Payload y) := ⟨0,1,fun e => by
-    have he := congrArg (inclusion y) e
-    rw [map_zero,map_one] at he
-    exact zero_ne_one he⟩
-  refine ⟨?_,dom y seed_transcendental,dom y h0,hf',Module.finrank_pos,hn'⟩
-  letI := RingHom.ker_isPrime (aeval (R:=RatZ) y)
-  exact Ideal.comap_isPrime _ _
-end Iris71.Physical
-end
-end
-
 /- IrisDescentTight -/
 section
 set_option maxHeartbeats 1300000
@@ -601,75 +818,6 @@ end Iris71.Descent
 end
 end
 
-/- IrisPhysicalReady -/
-section
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Physical
-open Module Submodule Koala7000.IsolatedJet22J Quartz71.Census
-open MvPolynomial (aeval aeval_X aeval_C)
-open Iris71.Descent
-variable {E Ω : Type*} [Field E] [Field Ω]
-variable [Algebra BaseField Ω] [Algebra BaseField E] [Algebra Ω E] [IsScalarTower BaseField Ω E]
-variable [Algebra RatZ E] [IsScalarTower BaseField RatZ E]
-variable {y : Fin 3 → E} {S : Set (Fin 3 →₀ ℕ)} {n : ℕ}
-structure Ready (Ω : Type*) [Field Ω] [Algebra BaseField Ω] [Algebra Ω E]
-    [IsScalarTower BaseField Ω E] (y : Fin 3 → E) (S : Set (Fin 3 →₀ ℕ)) : Prop where
-  core : Core (curve y)
-  spans : Spans (curve y) S
-  direct : ∀ V : Submodule BaseField Poly4, V.FG →
-    Direct Ω (V.map (aeval (coords y)).toLinearMap)
-theorem aeval_mem {F σ : Type*} [Field F] [Algebra F E] (A : Subalgebra F E)
-    (y : σ → E) (hy : ∀ i, y i ∈ A) (p : MvPolynomial σ F) : aeval y p ∈ A := by
-  induction p using MvPolynomial.induction_on with
-  | C c => rw [aeval_C];exact A.algebraMap_mem c
-  | add _ _ h h' => rw [map_add]; exact A.add_mem h h'
-  | mul_X _ i h => rw [map_mul,aeval_X];exact A.mul_mem h (hy i)
-theorem ready [Normal BaseField Ω] {B : Submodule BaseField E} {b : Fin n → E} {m : ℕ}
-    (h0 : Transcendental BaseField (y 0)) (hn : n < p7000)
-    (h1 : (1:E) ∈ B) (hf : B.FG) (hy : ∀ i, y i ∈ B) (hi : ∀ x ∈ B, x ∈ image y S)
-    (hb : LinearIndependent RatZ b) (hm : ∀ i, b i ∈ B)
-    (hs : Free Ω (seed E) B n) (hu : Tight Ω (seed E) (B^2) n)
-    (hp : 0 < m) (hr : finrank BaseField ↥(B^3 * seg BaseField (seed E) m) < 2 * (m*n)) :
-    Ready Ω y S := by
-  have ht : ∀ t, 0 < t → Direct Ω (B^2 * seg BaseField (seed E) t) :=
-    fun _ h _ hmem hzero => small hs h1 hf hp hr h hmem hzero
-  have hc := forced ht hu (parameter_transcendental (k:=BaseField) (D:=RatZ)) rfl hb hm h1
-  let A := algebra h1 hm hc
-  have hYA : ∀ i, y i ∈ A := fun i => hc _ (single_square h1 (hy i))
-  have hspan : span RatZ (Set.range b) ≤ image y S :=
-    span_le.mpr fun _ ⟨i,hi'⟩ => hi' ▸ hi _ (hm i)
-  have hrank : finrank RatZ (span RatZ (Set.range b)) < p7000 := by
-    rw [finrank_span_eq_card hb,Fintype.card_fin]
-    exact hn
-  refine ⟨core y h0 (fg_span (Set.finite_range b)) hrank (aeval_mem A y hYA),
-    spans y (fun p => hspan (aeval_mem A y hYA p)),?_⟩
-  intro V hv
-  apply algebra_direct (parameter_fractions (k:=BaseField) (D:=RatZ)) ht h1 hm hc (hv.map _)
-  rintro _ ⟨p,_,rfl⟩
-  apply aeval_mem (A.restrictScalars BaseField) (coords y) _ p
-  intro i
-  fin_cases i
-  · exact hYA 0
-  · exact hYA 1
-  · exact hYA 2
-  · exact A.algebraMap_mem (algebraMap (Polynomial BaseField) RatZ Polynomial.X)
-theorem segment_choice (H : ℕ) (hn : 0 < n) :
-    let m := 3*H/n + 1
-    3*H+(m-1)*n ≤ 6*H ∧ 3*H+(m-1)*n+1 < 2*(m*n) := by
-  dsimp
-  have hl := Nat.div_mul_le_self (3*H) n
-  have hh := Nat.mod_lt (3*H) hn
-  have he := Nat.mod_add_div (3*H) n
-  rw [Nat.mul_comm n] at he
-  rw [Nat.succ_mul (3*H/n) n]
-  omega
-end Iris71.Physical
-end
-end
-
 /- IrisDescentSamples -/
 section
 set_option maxHeartbeats 1250000
@@ -718,67 +866,6 @@ theorem rank_window (φ : R →ₐ[k] E) (g : ι → R →ₐ[k] k) (hv : V.FG) 
   exact (finrank_mono (mul_le.mpr fun _ ha _ hb =>
     mul_mem_mul ha (all_powers h1' h2' _ hb))).trans hh
 end Iris71.Descent
-end
-end
-
-/- IrisPhysicalSamples -/
-section
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Physical
-open Module Submodule Koala7000.IsolatedJet22J Quartz71.Census
-open MvPolynomial (aeval)
-open Iris71.Descent
-variable {E Ω D ι : Type*} [Field E] [Field Ω] [Field D]
-variable [Algebra BaseField Ω] [Algebra BaseField E] [Algebra Ω E] [IsScalarTower BaseField Ω E]
-variable [Algebra RatZ E] [IsScalarTower BaseField RatZ E]
-variable {y : Fin 3 → E} {S : Set (Fin 3 →₀ ℕ)} {n H : ℕ}
-variable {V A : Submodule BaseField Poly4} {t : Finset ι}
-def Recorded (y : Fin 3 → E) (V : Submodule BaseField Poly4) :=
-  V.map (aeval (coords y)).toLinearMap
-def Census (y : Fin 3 → E) (V A : Submodule BaseField Poly4)
-    (H n : ℕ) (t : Finset ι) (g : ι → Poly4 →ₐ[BaseField] BaseField) : Prop :=
-  ∀ d, ∀ u ⊆ t, 3*H+d*n+1 ≤ u.card → ∀ f ∈ V^3 * A^d,
-    (∀ i ∈ u, g i f = 0) → aeval (coords y) f = 0
-theorem from_census [Normal BaseField Ω] {b : Fin n → E} (h0 : Transcendental BaseField (y 0))
-    (hn : 0 < n) (hn' : n < p7000) (hV : V.FG) (h1 : (1:Poly4) ∈ V)
-    (hA : A.FG) (ha : (1:Poly4) ∈ A) (hx : MvPolynomial.X 3 ∈ A)
-    (hy : ∀ i, y i ∈ Recorded y V) (hi : ∀ x ∈ Recorded y V, x ∈ image y S)
-    (hb : LinearIndependent RatZ b) (hm : ∀ i, b i ∈ Recorded y V)
-    (hs : Free Ω (seed E) (Recorded y V) n) (hu : Tight Ω (seed E) ((Recorded y V)^2) n)
-    {g : ι → Poly4 →ₐ[BaseField] BaseField} (hc : Census y V A H n t g) :
-    t.card ≤ 6*H ∨ Ready Ω y S := by
-  by_cases hl : t.card ≤ 6*H
-  · exact .inl hl
-  right
-  let m := 3*H/n+1
-  obtain ⟨hle,hlt⟩ := segment_choice H hn
-  have ht : 3*H+(m-1)*n+1 ≤ t.card := Nat.succ_le_of_lt (hle.trans_lt (lt_of_not_ge hl))
-  have hg := rank_window (aeval (coords y)) g hV hA ha hx ht (hc (m-1))
-  rw [MvPolynomial.aeval_X] at hg
-  have h1' : (1:E) ∈ Recorded y V := ⟨1,h1,map_one (aeval (coords y))⟩
-  exact ready h0 hn' h1' (hV.map _) hy hi hb hm hs hu (Nat.succ_pos _)
-    (lt_of_le_of_lt hg hlt)
-variable [Algebra Ω D] [Algebra D E] [IsScalarTower Ω D E]
-variable [Algebra RatZ D] [IsScalarTower RatZ D E]
-theorem from_basis [Normal BaseField Ω] {b : Fin n → E} (h0 : Transcendental BaseField (y 0))
-    (hn : 0 < n) (hn' : n < p7000) (hV : V.FG) (h1 : (1:Poly4) ∈ V)
-    (hA : A.FG) (ha : (1:Poly4) ∈ A) (hx : MvPolynomial.X 3 ∈ A)
-    (hy : ∀ i, y i ∈ Recorded y V) (hi : ∀ x ∈ Recorded y V, x ∈ image y S)
-    (hb : LinearIndependent D b) (hm : ∀ i, b i ∈ Recorded y V)
-    (hgen : ∀ x ∈ (Recorded y V)^2, x ∈ span D (Set.range b))
-    {d : D} (hs : algebraMap D E d = seed E) (hd : Transcendental Ω d)
-    (hfrac : Fractions Ω D (seed E))
-    {g : ι → Poly4 →ₐ[BaseField] BaseField} (hc : Census y V A H n t g) :
-    t.card ≤ 6*H ∨ Ready Ω y S := by
-  have hfree := free_basis hd hb hm
-  rw [hs] at hfree
-  have hf : (Recorded y V).FG := hV.map _
-  exact from_census h0 hn hn' hV h1 hA ha hx hy hi (hb.restrict_scalars' RatZ) hm hfree
-    (tight (hf.pow 2) hfrac hgen) hc
-end Iris71.Physical
 end
 end
 
@@ -850,42 +937,6 @@ theorem fractions (w : Ω) : Fractions Ω (FieldOf Ω) (src E w) := by
   rw [map_div₀,mul_div_cancel₀ _ hq0]
   exact seg_monotone (Nat.le_add_right m n) hp
 end Iris71.Parameter
-end
-end
-
-/- IrisPhysicalSeed -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Physical
-open Koala7000.IsolatedJet22J Iris71.Parameter
-variable {Ω D : Type} [Field Ω] [Field D] [Algebra BaseField Ω] [Algebra Ω D]
-theorem with_seed (E : Type) [Field E] [Algebra Ω E] [Algebra D E]
-    [IsScalarTower Ω D E] {d : D} (ht : Transcendental Ω d) {P : Prop}
-    (h : ∀ [Algebra BaseField E] [IsScalarTower BaseField Ω E]
-      [Algebra RatZ D] [Algebra RatZ E] [IsScalarTower BaseField RatZ E]
-      [IsScalarTower RatZ D E], seed E = algebraMap D E d → P) : P := by
-  let : Algebra BaseField D := ((algebraMap Ω D).comp (algebraMap BaseField Ω)).toAlgebra
-  let : IsScalarTower BaseField Ω D := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let : Algebra BaseField E := ((algebraMap D E).comp (algebraMap BaseField D)).toAlgebra
-  let : IsScalarTower BaseField Ω E := IsScalarTower.of_algebraMap_eq fun x =>
-    (IsScalarTower.algebraMap_apply Ω D E (algebraMap BaseField Ω x)).symm
-  have hd : Transcendental BaseField d :=
-    Transcendental.restrictScalars (algebraMap BaseField Ω).injective ht
-  let θ : RatZ →ₐ[BaseField] D := IsFractionRing.liftAlgHom (transcendental_iff_injective.mp hd)
-  let : Algebra RatZ D := θ.toAlgebra
-  let : Algebra RatZ E := ((algebraMap D E).comp θ.toRingHom).toAlgebra
-  let : IsScalarTower RatZ D E := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let : IsScalarTower BaseField RatZ E := IsScalarTower.of_algebraMap_eq fun x =>
-    congrArg (algebraMap D E) (θ.commutes x).symm
-  apply h
-  change algebraMap D E (θ (algebraMap (Polynomial BaseField) RatZ Polynomial.X)) = _
-  unfold θ
-  rw [IsFractionRing.liftAlgHom_apply,IsFractionRing.lift_algebraMap]
-  exact congrArg (algebraMap D E) (Polynomial.aeval_X d)
-end Iris71.Physical
 end
 end
 
@@ -1218,6 +1269,86 @@ theorem flat_single : flat (1,0,0,0) = {0,Finsupp.single 0 1} := by
     · rw [Set.mem_singleton_iff] at h
       rw [h]
       simp [flat,Support4Cap]
+end Iris71.Height
+end
+end
+
+/- IrisCurveGrowth -/
+section
+noncomputable section
+open Submodule Module
+namespace Iris71.Height
+variable {k L : Type*} [Field k] [Field L] [Algebra k L]
+variable {A U V : Submodule k L} {d : ℕ}
+structure Growth (A : Submodule k L) (d : ℕ) : Prop where
+  finite : A.FG
+  unit : (1 : L) ∈ A
+  bound : ∀ U : Submodule k L, U.FG →
+    ∃ b : ℕ, ∀ m : ℕ, finrank k ↥(A^m * U) ≤ m*d+b
+def Cost (A : Submodule k L) (d : ℕ) : Prop :=
+  ∀ U : Submodule k L, U.FG → ∃ V : Submodule k L, U ≤ V ∧ V.FG ∧
+    finrank k ↥(A * V) ≤ finrank k V+d
+def Charge (A : Submodule k L) (d : ℕ) : Prop :=
+  ∃ U : Submodule k L, U.FG ∧ ∀ V : Submodule k L, U ≤ V → V.FG →
+    finrank k V+d ≤ finrank k ↥(A * V)
+theorem le_inc (h : (1 : L) ∈ A) (U : Submodule k L) : U ≤ A*U := by
+  intro x hx
+  simpa using mul_mem_mul h hx
+theorem dim_inc (hf : A.FG) (h : (1 : L) ∈ A) (hu : U.FG) :
+    finrank k U ≤ finrank k ↥(A*U) := by
+  have := Module.Finite.iff_fg.mpr (hf.mul hu)
+  exact finrank_mono (le_inc h U)
+theorem Growth.step (h : Growth A d) (hu : U.FG) :
+    ∃ m : ℕ, finrank k ↥(A * (A^m * U)) ≤ finrank k ↥(A^m * U)+d := by
+  by_contra! hn
+  obtain ⟨b,hb⟩ := h.bound U hu
+  have h₁ (m : ℕ) : m*d+m ≤ finrank k ↥(A^m * U) := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Nat.succ_mul,pow_succ',mul_assoc]
+      have := hn m
+      omega
+  have := h₁ (b+1)
+  have := hb (b+1)
+  omega
+theorem Growth.cost (h : Growth A d) : Cost A d := by
+  intro U hu
+  obtain ⟨m,hm⟩ := h.step hu
+  refine ⟨A^m * U,?_,(h.finite.pow m).mul hu,hm⟩
+  clear hm
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [pow_succ',mul_assoc]
+    exact ih.trans (le_inc h.unit _)
+theorem Cost.exact (h : Cost A d) (hf : A.FG) (ha : (1 : L) ∈ A) :
+    ∃ m ≤ d, Cost A m ∧ Charge A m := by
+  classical
+  have h₀ : Charge A 0 :=
+    ⟨⊥,fg_bot,fun _ _ hv => by simpa using dim_inc hf ha hv⟩
+  let m := Nat.findGreatest (Charge A) d
+  have hm : m ≤ d := Nat.findGreatest_le _
+  refine ⟨m,hm,?_,Nat.findGreatest_spec (Nat.zero_le d) h₀⟩
+  rcases hm.eq_or_lt with he|hl
+  · rwa [he]
+  by_contra hn
+  apply Nat.findGreatest_is_greatest (P := Charge A) (show m < m+1 by omega) hl
+  unfold Cost at hn
+  push Not at hn
+  obtain ⟨U,hU,hu⟩ := hn
+  exact ⟨U,hU,fun V hV hv => by have := hu V hV hv; omega⟩
+theorem submodular (hf : A.FG) (hu : U.FG) (hv : V.FG) :
+    finrank k ↥(A*(U ⊔ V)) + finrank k ↥(A*(U ⊓ V)) ≤
+      finrank k ↥(A*U) + finrank k ↥(A*V) := by
+  have h₁ := Module.Finite.iff_fg.mpr (hf.mul hu)
+  have h₂ := Module.Finite.iff_fg.mpr (hf.mul hv)
+  have hs : A*(U ⊓ V) ≤ A*U ⊓ A*V := by
+    apply le_inf <;> apply mul_le.mpr
+    · exact fun _ ha _ h => mul_mem_mul ha h.1
+    · exact fun _ ha _ h => mul_mem_mul ha h.2
+  rw [Submodule.mul_sup,← finrank_sup_add_finrank_inf_eq (A*U) (A*V)]
+  exact Nat.add_le_add_left (finrank_mono hs) _
 end Iris71.Height
 end
 end

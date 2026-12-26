@@ -1,5 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky015
+import ProximityPrize.SubmissionLower.Sky014
 
 set_option autoImplicit false
 set_option Elab.async true

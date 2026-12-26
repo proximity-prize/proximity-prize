@@ -214,6 +214,10 @@ def roomAt (a w b u r t z j : ℕ) := debit a w ((j-z)*r+j*b) ((j-z)*t+j*u)
 def partAt (H D : MvPolynomial Coord E) (V : Submodule E (MvPolynomial Coord E))
     (j z i : ℕ) := Box.imageDim (Ideal.span {H}) (residual D H V j z i)
 
+/-- The smallest degree in a window controls the number of factors
+    that can be removed, including the prior powers already extracted. -/
+def depthBound (a r z L : ℕ) := (a + z*r)/(L+r) + 1
+
 namespace Stage
 variable (h : Stage T y a w j V) (hp : Prior D T y a w r t z)
   (hH : TypeCap H b u)
@@ -237,6 +241,29 @@ theorem rank :
     (fun F hF => hp.divides (h.cap hF) (h.contact F hF)) j
   rw [←he,add_comm]
   exact Nat.add_le_add_right (envelope h.cap hp hH j j).rank _
+
+theorem rank_trim {L : ℕ} (hl : 0 < L) (hb : L ≤ b) :
+    finrank E V ≤ roomAt a w b u r t z j +
+      ∑ i ∈ range (min j (depthBound a r z L)),partAt H D V j z i := by
+  let R := depthBound a r z L
+  by_cases hj : j ≤ R
+  · rw [min_eq_left hj]
+    exact h.rank hp hH
+  have hs : a+z*r < R*(L+r) := by
+    rw [show R = (a+z*r)/(L+r)+1 from rfl]
+    exact (Nat.div_lt_iff_lt_mul (show 0 < L+r by omega)).mp (by omega)
+  have hj' : R ≤ j := by omega
+  have h₁ := Nat.mul_le_mul_right r (show R ≤ j-z+z by omega)
+  rw [Nat.add_mul] at h₁
+  rw [Nat.mul_add] at hs
+  have h₂ := Nat.mul_le_mul_left R hb
+  have hbad : ¬ ((j-z)*r+R*b ≤ a ∧ (j-z)*t+R*u ≤ w) := by omega
+  have hzero := (envelope h.cap hp hH j R).rank
+  rw [debit, if_neg hbad] at hzero
+  have he := extract_sum h.cap hH.prime.ne_zero (pow_ne_zero (j-z) hp.ne)
+    (fun F hF => hp.divides (h.cap hF) (h.contact F hF)) R
+  rw [min_eq_right hj',←he,add_comm]
+  exact Nat.add_le_add_right (hzero.trans (Nat.zero_le _)) _
 
 theorem forced (hc : IsRelPrime D H) (hf : ∀ p ∈ V,H^j ∣ p) :
     finrank E V ≤ roomAt a w b u r t z j := by
@@ -379,7 +406,7 @@ structure Gauge (B : Box Coord) (b u l : ℕ) (s : ℚ) : Prop extends Room B wh
   hor : (B.a:ℚ)*20 = l*s
   vert : B.b = l*vRate u
   low : 3 ≤ u
-  high : b ≤ 209
+  high : b ≤ 220
 
 namespace Gauge
 variable (h : Gauge B b u l s)
@@ -408,9 +435,9 @@ theorem mixed_eq (a w : ℕ) : charge B l b u a w = costM b u s a w := by
 
 end Gauge
 
-theorem gauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 209)
+theorem gauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 220)
     (hv : 33*(vRate u:ℚ) ≤ s) (hs : 40*((b-1:ℕ):ℚ) ≤ s)
-    (hl : 1 ≤ l) (hl' : l ≤ 209) (he : l*s = j) :
+    (hl : 1 ≤ l) (hl' : l ≤ 220) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, Gauge B b u l s := by
   have h₁ : 33*(l*vRate u) ≤ j := by
     have hh := mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg l)
@@ -491,13 +518,13 @@ theorem cube_bound (hl : 0 < l) (hf : 0 < f)
 
 theorem cube_error (hl : 0 < l) (hf : 0 < f)
     (hτ : 0 ≤ τ) (hy : 0 ≤ Y₀)
-    (hs : S₀ ≤ X₀ + (f/720)*κ/2)
-    (hε : 117120*Y₀*τ*((720/f)*X₀+κ/2) ≤ ε^2*f) :
-    2*(117120/l*(τ/l))*(Y₀*l^2/(2*720))*S₀ ≤ ((f/720)*ε)^2 := by
+    (hs : S₀ ≤ (f/720)*M)
+    (hε : 117200*Y₀*τ*M ≤ ε^2*f) :
+    2*(117200/l*(τ/l))*(Y₀*l^2/(2*720))*S₀ ≤ ((f/720)*ε)^2 := by
   calc
-    _ ≤ 2*(117120/l*(τ/l))*(Y₀*l^2/(2*720))*(X₀ + (f/720)*κ/2) :=
+    _ ≤ 2*(117200/l*(τ/l))*(Y₀*l^2/(2*720))*((f/720)*M) :=
       mul_le_mul_of_nonneg_left hs (by positivity)
-    _ = f/720^2 * (117120*Y₀*τ*((720/f)*X₀+κ/2)) := by field_simp <;> ring
+    _ = f/720^2 * (117200*Y₀*τ*M) := by field_simp <;> ring
     _ ≤ f/720^2 * (ε^2*f) := mul_le_mul_of_nonneg_left hε (by positivity)
     _ = _ := by ring
 
@@ -541,7 +568,7 @@ structure Tested (B : Box Coord) (H : MvPolynomial Coord E) (b u l : ℕ)
   sep : pderiv 3 H ≠ 0
   scale : 0 < l
   price : 0 < f
-  scene : B.Scene H T y e (f/(l:ℚ)^2) (117120/(l:ℚ))
+  scene : B.Scene H T y e (f/(l:ℚ)^2) (117200/(l:ℚ))
   orders : ∀ x ∈ T,Exact (y x) H (e x)
   positive : ∀ x ∈ T,0 < e x
   top : charge B l b u b u ≤ κ
@@ -549,7 +576,7 @@ structure Tested (B : Box Coord) (H : MvPolynomial Coord E) (b u l : ℕ)
 structure Margin (B : Box Coord) (b u l a w : ℕ) (N : ℕ) (f κ ε : ℚ) : Prop where
   pos : 0 < ε
   window : ∃ τ : ℚ,0 ≤ τ ∧ ((a+3:ℕ):ℚ) ≤ (τ/l)*B.a ∧ ((w+3:ℕ):ℚ) ≤ (τ/l)*B.b ∧
-    117120*charge B l b u (a+3) (w+3)*τ*((720/f)*N+κ/2) ≤ ε^2*f
+    117200*charge B l b u (a+3) (w+3)*τ*min ((720/f)*N+κ/2) (2*((720/f)*N)+κ/6) ≤ ε^2*f
 
 namespace Tested
 variable (h : Tested B H b u l T y e f κ)
@@ -567,14 +594,35 @@ theorem singular : ((∑ x ∈ T,(e x-1)*e x:ℕ):ℚ) ≤ (f/720)*κ := by
 theorem total : ((∑ x ∈ T,e x:ℕ):ℚ) ≤ T.card+(f/720)*κ/2 := by
   linarith only [Box.sum_extra e T,h.singular]
 
+theorem total_min : ((∑ x ∈ T,e x:ℕ):ℚ) ≤ (f/720) *
+    min ((720/f)*T.card+κ/2) (2*((720/f)*T.card)+κ/6) := by
+  have hf := h.price
+  have one : f/720*(720/f) = 1 := by field_simp
+  have hi (n : ℕ) : 6*n ≤ (n-1)*n + 12 := by
+    by_cases he : n ≤ 3
+    · interval_cases n <;> decide
+    have hn : (n-1)*n+n = n*n := by
+      rw [← Nat.succ_mul,show Nat.succ (n-1) = n by omega]
+    nlinarith
+  have hn := Finset.sum_le_sum (s:=T) (fun x _ => hi (e x))
+  rw [←Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul] at hn
+  have hr : 6*((∑ x ∈ T,e x:ℕ):ℚ) ≤
+      ((∑ x ∈ T,(e x-1)*e x:ℕ):ℚ)+T.card*12 := by exact_mod_cast hn
+  rw [mul_min_of_nonneg _ _ (show 0 ≤ f/720 by positivity)]
+  refine le_min ?_ ?_
+  · rw [mul_add,←mul_assoc,one,one_mul]
+    linarith only [h.total]
+  rw [mul_add,mul_left_comm (f/720) 2,←mul_assoc (f/720) (720/f),one,one_mul]
+  linarith only [hr,h.singular]
+
 theorem error (hm : Margin B b u l a w T.card f κ ε) :
     ∃ L : ℚ, 0 ≤ L ∧ ((a+3:ℕ):ℚ) ≤ L*B.a ∧ ((w+3:ℕ):ℚ) ≤ L*B.b ∧
-      2*(117120/l*L)*(charge B l b u (a+3) (w+3)*(l:ℚ)^2/(2*720))*((∑ x ∈ T,e x:ℕ):ℚ) ≤
+      2*(117200/l*L)*(charge B l b u (a+3) (w+3)*(l:ℚ)^2/(2*720))*((∑ x ∈ T,e x:ℕ):ℚ) ≤
       ((f/720)*ε)^2 := by
   obtain ⟨τ,hτ,h₁,h₂,hε⟩ := hm.window
   exact ⟨τ/l,div_nonneg hτ (Nat.cast_nonneg _),h₁,h₂,
     cube_error (Nat.cast_pos.mpr h.scale) h.price hτ
-      (charge_nonneg h.model.room _ _ _ _ _) h.total hε⟩
+      (charge_nonneg h.model.room _ _ _ _ _) h.total_min hε⟩
 
 end Tested
 end Aster71.Layers
@@ -862,27 +910,39 @@ theorem triangle (F : ℕ → ℕ → ℚ) (hF : ∀ i j,0 ≤ F i j) (N : ℕ) 
   exact sum_le_sum_of_subset_of_nonneg (range_mono (Nat.sub_le _ _))
     (fun x _ _ => hF _ _)
 
+theorem triangle_trim (F : ℕ → ℕ → ℚ) (hF : ∀ i j,0 ≤ F i j)
+    (N R : ℕ) (hn : N ≤ 144500) :
+    (∑ j ∈ range N, ∑ i ∈ range (min (j+1) R), F i (j+1)) ≤
+      ∑ i ∈ range R, ∑ x ∈ range 144500, F i (i+x+1) := by
+  have hh (j) (_ : j ∈ range N) :
+      (∑ i ∈ range (min (j+1) R),F i (j+1)) =
+      ∑ i ∈ range R, if i < j+1 then F i (j+1) else 0 := by
+    rw [←sum_filter]
+    have he : (range R).filter (fun i => i < j+1) = range (min (j+1) R) := by
+      ext i
+      rw [mem_filter,mem_range,mem_range]
+      omega
+    rw [he]
+  rw [sum_congr rfl hh,sum_comm]
+  refine sum_le_sum fun i _ => ?_
+  by_cases hi : i ≤ N
+  · rw [reindex_row _ hi]
+    exact sum_le_sum_of_subset_of_nonneg (range_mono (by omega))
+      (fun x _ _ => hF _ _)
+  rw [sum_eq_zero]
+  · exact sum_nonneg fun _ _ => hF _ _
+  intro j hj
+  rw [mem_range] at hj
+  exact if_neg (by omega)
+
 def row (h k c Z₀ d : ℚ) (N e i : ℕ) :=
   ∑ x ∈ range N,cell h k c Z₀ d e i (i+x+1)
 
 def bill (h k c Z₀ d : ℚ) (N e : ℕ) :=
-  ∑ i ∈ range N,row h k c Z₀ d N e i
-
-def sheets (B : Box Coord) (l b u a w r t z : ℕ) (ε f : ℚ) (X₀ N e : ℕ) :=
-  bill (strength B l b u) (charge B l b u b u) (charge B l b u r t)
-    (center B l b u a w r t z ε) (density f X₀) N e
+  ∑ i ∈ range N,row h k c Z₀ d 144500 e i
 
 def occupancy (a w b u r t z N : ℕ) :=
   ∑ j ∈ range N,roomAt a w b u r t z (j+1)
-
-theorem triangle_bound (h k c Z₀ d : ℚ) (N : ℕ) (S : Finset J) (e : J → ℕ) :
-    (∑ j ∈ range N, ∑ i ∈ range (j+1), ∑ x ∈ S,cell h k c Z₀ d (e x) i (j+1)) ≤
-      ∑ x ∈ S,bill h k c Z₀ d N (e x) := by
-  refine (triangle (fun i j => ∑ x ∈ S,cell h k c Z₀ d (e x) i j)
-    (fun i j => sum_nonneg fun _ _ => cell_pos ..) N).trans_eq ?_
-  unfold bill row
-  conv_rhs => rw [sum_comm]
-  exact sum_congr rfl (fun i _ => sum_comm)
 
 end Aster71.Layers
 end
@@ -1163,7 +1223,7 @@ theorem bill_centered (he : 1 ≤ e) (hc : 0 ≤ c) (hd : 0 < d)
     bill h k c z d N e ≤
       ((e:ℚ)-1)*premium h z (k+c) N + basic h z (k+c) (c+d) N * (c+d)/(c+e*d) := by
   have hq : 0 < c+e*d := by positivity
-  refine (sum_le_sum (s:=range N) (fun i _ => row_centered he hc hd h k z N i)).trans_eq ?_
+  refine (sum_le_sum (s:=range N) (fun i _ => row_centered he hc hd h k z 144500 i)).trans_eq ?_
   simp only [sum_add_distrib,←sum_div,mul_assoc ((e:ℚ)-1),←mul_sum]
   rw [moment hk]
   unfold basic gross premium
@@ -1179,7 +1239,7 @@ theorem bill_split (he : 1 ≤ e) (hc : 0 < c) (hd : 0 < d)
     bill h k c z d N e ≤
       gross h z (k+c) N / c - e*d*gross h z (k+e*c) N/(c*(c+e*d)) := by
   have hq : 0 < c+e*d := by positivity
-  refine (sum_le_sum (s:=range N) (fun i _ => row_split he hc hd hh k z N i)).trans_eq ?_
+  refine (sum_le_sum (s:=range N) (fun i _ => row_split he hc hd hh k z 144500 i)).trans_eq ?_
   rw [sum_sub_distrib,←sum_div,←sum_div,←mul_sum]
   unfold gross
   rw [show (∑ i ∈ range N,fourth (z-i*(k+c)))=powers z (k+c) N 4 from rfl,
@@ -1388,11 +1448,39 @@ variable {i j x n m N e : ℕ} {h k c d p q y r s z a b t : ℚ}
 
 variable {A κ σ : ℚ}
 
+
+def meanDebt {J : Type} (S : Finset J) (w : J → ℕ) (i j : ℕ) :=
+  (∑ x ∈ S, debt j i (w x))/(S.card:ℚ)
+
+def meanCell {J : Type} (h k c z d : ℚ) (S : Finset J) (w : J → ℕ) (i j : ℕ) :=
+  scaled h (z-i*k-j*c-d*meanDebt S w i j)
+
+def meanBill {J : Type} (h k c z d : ℚ) (N : ℕ) (S : Finset J) (w : J → ℕ) :=
+  ∑ i ∈ range N,∑ j ∈ range 144500,meanCell h k c z d S w i (i+j+1)
+
+theorem mean_bill_le {J : Type} (S : Finset J) (w : J → ℕ) (hS : S.Nonempty)
+    (h k c z d : ℚ) (N : ℕ) :
+    (S.card:ℚ)*meanBill h k c z d N S w ≤ ∑ x ∈ S,bill h k c z d N (w x) := by
+  have hs : (0:ℚ) < S.card := Nat.cast_pos.mpr (card_pos.mpr hS)
+  unfold bill row meanBill
+  rw [mul_sum,sum_comm (s:=S)]
+  refine sum_le_sum fun i _ => ?_
+  rw [mul_sum,sum_comm (s:=S)]
+  refine sum_le_sum fun j _ => ?_
+  generalize i+j+1 = l
+  have he : ∑ x ∈ S,(z-i*k-l*c-d*debt l i (w x)) =
+      (S.card:ℚ)*(z-i*k-l*c-d*meanDebt S w i l) := by
+    rw [sum_sub_distrib,sum_const,nsmul_eq_mul,←mul_sum,meanDebt]
+    field_simp
+  unfold meanCell cell scaled
+  rw [←sum_div,←mul_div_assoc]
+  exact div_le_div_of_nonneg_right (jensen _ _ _ he) (by positivity)
+
 def Valid (h k c z d : ℚ) (N m : ℕ) (A κ σ : ℚ) : Prop :=
   ∀ {J : Type} (S : Finset J) (w : J → ℕ), S.Nonempty →
     (∀ x ∈ S,1 ≤ w x ∧ w x ≤ m) →
     d*(∑ x ∈ S,((w x:ℚ)-1)*w x) ≤ S.card*κ →
-    (S.card:ℚ)*A + (∑ x ∈ S,bill h k c z d N (w x)) < (S.card:ℚ)*σ
+    A + meanBill h k c z d N S w < σ
 
 theorem Bound.valid (hb : Bound h k c z d N m a t)
     (hd : 0 < d) (ht : A+a+κ*t/d < σ) :
@@ -1405,7 +1493,8 @@ theorem Bound.valid (hb : Bound h k c z d N m a t)
   have h₁ : (∑ x ∈ S,((w x:ℚ)-1)*w x)*t ≤ S.card*(κ*t/d) := by
     rw [←mul_div_assoc,le_div_iff₀ hd]
     linarith only [hu]
-  linarith only [hl,h₁,mul_lt_mul_of_pos_left ht h₀]
+  apply lt_of_mul_lt_mul_left _ h₀.le
+  linarith only [hl,h₁,mul_lt_mul_of_pos_left ht h₀,mean_bill_le S w hS h k c z d N]
 
 theorem strict_blend (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : p+q = 1)
     (hr : r < z) (ht : t < z) : p*r+q*t < z := by
@@ -1418,20 +1507,6 @@ theorem strict_blend (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : p+q = 1)
 
 variable {h₁ k₁ c₁ z₁ A₁ h₂ k₂ c₂ z₂ A₂ : ℚ}
 
-theorem bill_blend (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : p+q = 1)
-    (hh : 0 < h) (ha : 0 < h₁) (hb : 0 < h₂)
-    (eh : h = p*h₁+q*h₂) (ek : k = p*k₁+q*k₂)
-    (ec : c = p*c₁+q*c₂) (ez : z = p*z₁+q*z₂)
-    (d : ℚ) (N e : ℕ) :
-    bill h k c z d N e ≤ p*bill h₁ k₁ c₁ z₁ d N e + q*bill h₂ k₂ c₂ z₂ d N e := by
-  unfold bill row cell
-  rw [mul_sum,mul_sum,←sum_add_distrib]
-  refine sum_le_sum fun i _ => ?_
-  rw [mul_sum,mul_sum,←sum_add_distrib]
-  refine sum_le_sum fun j _ => scaled_chord hp hq hh ha hb eh ?_
-  rw [ez,ek,ec]
-  linarith only [congrArg (fun y => y*d*debt (i+j+1) i e) hs]
-
 theorem Valid.blend (h₀ : Valid h₁ k₁ c₁ z₁ d N m A₁ κ σ)
     (h₃ : Valid h₂ k₂ c₂ z₂ d N m A₂ κ σ)
     (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : p+q = 1)
@@ -1441,10 +1516,17 @@ theorem Valid.blend (h₀ : Valid h₁ k₁ c₁ z₁ d N m A₁ κ σ)
     (eA : A ≤ p*A₁+q*A₂) :
     Valid h k c z d N m A κ σ := by
   intro J S w hS hw hbudget
-  have h₄ := sum_le_sum (s:=S) (fun x _ => bill_blend hp hq hs hh ha hb eh ek ec ez d N (w x))
-  rw [sum_add_distrib,←mul_sum,←mul_sum] at h₄
+  have h₄ : meanBill h k c z d N S w ≤
+      p*meanBill h₁ k₁ c₁ z₁ d N S w + q*meanBill h₂ k₂ c₂ z₂ d N S w := by
+    unfold meanBill meanCell
+    rw [mul_sum,mul_sum,←sum_add_distrib]
+    refine sum_le_sum fun i _ => ?_
+    rw [mul_sum,mul_sum,←sum_add_distrib]
+    refine sum_le_sum fun j _ => scaled_chord hp hq hh ha hb eh ?_
+    rw [ez,ek,ec]
+    linarith only [congrArg (fun y => y*d*meanDebt S w i (i+j+1)) hs]
   have h₅ := strict_blend hp hq hs (h₀ S w hS hw hbudget) (h₃ S w hS hw hbudget)
-  linarith only [h₄,h₅,mul_le_mul_of_nonneg_left eA (Nat.cast_nonneg S.card)]
+  linarith only [h₄,h₅,eA]
 
 end Aster71.Layers
 end
@@ -1497,40 +1579,52 @@ theorem extra (hp : Prior D T y a w r t z)
   refine h.lower.trans (Nat.cast_le.mpr (sum_le_sum fun j hj => ?_))
   exact (h.proper j (mem_range.mp hj)).forced hp hH hc (hh _ (mem_range.mp hj))
 
-theorem layer [Infinite E]
+theorem layer [Infinite E] {L : ℕ} (hl : 0 < L) (hb : L ≤ b)
     (hd : Tested B H b u l S y e f κ)
     (hp : Prior D T y a w r t z) (hS : S ⊆ T) (hD : ∀ x ∈ S,eval (y x) D ≠ 0)
     (hm : Margin B b u l a w S.card f κ ε)
-    (hh : 0 < strength B l b u) (hj : j < N) :
-    (S.card:ℚ)*finrank E (h.spaces j) ≤
-      (S.card:ℚ)*roomAt a w b u r t z (j+1) +
-      ∑ i ∈ range (j+1), ∑ x ∈ S,
-        cell (strength B l b u) (charge B l b u b u) (charge B l b u r t)
-          (center B l b u a w r t z ε) (density f S.card) (e x) i (j+1) := by
+    (hS₀ : S.Nonempty) (hh : 0 < strength B l b u) (hj : j < N) :
+    finrank E (h.spaces j) ≤
+      roomAt a w b u r t z (j+1) +
+      ∑ i ∈ range (min (j+1) (depthBound a r z L)),
+        meanCell (strength B l b u) (charge B l b u b u) (charge B l b u r t)
+          (center B l b u a w r t z ε) (density f S.card) S e i (j+1) := by
   have hH : TypeCap H b u := by
     have h₁ := hd.model.degree
     have h₂ := hd.model.index
     rw [hd.model.room.first,one_weight] at h₁
     rw [hd.model.room.second] at h₂
     exact ⟨hd.model.prime,h₁,h₂⟩
-  refine (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ((h.proper j hj).rank hp hH))
-    (Nat.cast_nonneg S.card : (0:ℚ) ≤ _)).trans ?_
-  rw [Nat.cast_add,Nat.cast_sum,mul_add,mul_sum]
-  exact add_le_add le_rfl (sum_le_sum fun i _ =>
-    hd.average_bound hm hp (h.proper j hj) hS hD hh i)
+  refine (Nat.cast_le.mpr ((h.proper j hj).rank_trim hp hH hl hb)).trans ?_
+  rw [Nat.cast_add,Nat.cast_sum]
+  refine add_le_add le_rfl (sum_le_sum fun i _ => ?_)
+  have hs : (0:ℚ) < S.card := Nat.cast_pos.mpr (card_pos.mpr hS₀)
+  have hdens : density f S.card * meanDebt S e i (j+1) =
+      (720/f)*((∑ x ∈ S,((j+1)-i*e x)*e x:ℕ):ℚ) := by
+    unfold density meanDebt debt
+    rw [←Nat.cast_sum]
+    field_simp
+  unfold meanCell scaled center
+  rw [hdens,le_div_iff₀ (by positivity),mul_comm]
+  exact hd.residual_bound hm hp (h.proper j hj) hS hD i
 
-theorem account [Infinite E]
+theorem account [Infinite E] {L : ℕ} (hl : 0 < L) (hb : L ≤ b) (hn : N ≤ 144500)
     (hd : Tested B H b u l S y e f κ)
     (hp : Prior D T y a w r t z) (hS : S ⊆ T) (hD : ∀ x ∈ S,eval (y x) D ≠ 0)
     (hm : Margin B b u l a w S.card f κ ε)
-    (hh : 0 < strength B l b u) :
-    (S.card:ℚ)*σ ≤ (S.card:ℚ)*occupancy a w b u r t z N +
-      ∑ x ∈ S,sheets B l b u a w r t z ε f S.card N (e x) := by
+    (hS₀ : S.Nonempty) (hh : 0 < strength B l b u) :
+    σ ≤ occupancy a w b u r t z N +
+      meanBill (strength B l b u) (charge B l b u b u) (charge B l b u r t)
+        (center B l b u a w r t z ε) (density f S.card) (depthBound a r z L) S e := by
   have h₀ := sum_le_sum (s:=range N) fun j hj =>
-    h.layer hd hp hS hD hm hh (mem_range.mp hj)
-  rw [sum_add_distrib,←mul_sum,←mul_sum,←Nat.cast_sum,←Nat.cast_sum] at h₀
-  exact (mul_le_mul_of_nonneg_left h.lower (Nat.cast_nonneg _)).trans
-    (h₀.trans (add_le_add le_rfl (triangle_bound ..)))
+    h.layer hl hb hd hp hS hD hm hS₀ hh (mem_range.mp hj)
+  rw [sum_add_distrib,←Nat.cast_sum,←Nat.cast_sum] at h₀
+  have h₁ := triangle_trim
+    (meanCell (strength B l b u) (charge B l b u b u) (charge B l b u r t)
+      (center B l b u a w r t z ε) (density f S.card) S e)
+    (fun i j => scaled_pos ..) N (depthBound a r z L) hn
+  unfold meanBill occupancy
+  exact h.lower.trans (h₀.trans (add_le_add le_rfl h₁))
 
 end Supply
 end Aster71.Layers

@@ -1,24 +1,87 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord8_10 : List Node := [⟨91,481520⟩,⟨131,496659⟩,⟨179,519687⟩,⟨241,553455⟩,⟨312,595763⟩,⟨343,597867⟩,⟨384,607604⟩,⟨427,623942⟩,⟨473,646454⟩,⟨521,674027⟩,⟨581,712795⟩,⟨645,757998⟩,⟨724,817727⟩,⟨807,883837⟩,⟨895,956625⟩,⟨1001,1046958⟩,⟨1127,1157026⟩,⟨1261,1276353⟩,⟨1418,1418254⟩,⟨1833,1813746⟩,⟨2666,2608472⟩]
-theorem card_ord8_10 : Card 10 8 5404 2000 16000 60 14220307251631278 := by
-  have hp : pageMix 10 8 5404 2000 16000 60 64 476310 ns_ord8_10=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- TiltClose
+import ProximityPrize.SubmissionLower.BevelComplete
+import ProximityPrize.SubmissionLower.Slateord8_13
+import ProximityPrize.SubmissionLower.Slateord8_20
+import ProximityPrize.SubmissionLower.Slateord8_21
+import ProximityPrize.SubmissionLower.Slateord8_22
+import ProximityPrize.SubmissionLower.Slateord8_23
+import ProximityPrize.SubmissionLower.Slateord8_18
+import ProximityPrize.SubmissionLower.Slateord8_19
+import ProximityPrize.SubmissionLower.Slateord9_11
+import ProximityPrize.SubmissionLower.Slateord9_12
+import ProximityPrize.SubmissionLower.Slateord8_24
+import ProximityPrize.SubmissionLower.Slateord8_3
+import ProximityPrize.SubmissionLower.Slateord8_6
+import ProximityPrize.SubmissionLower.Slateord8_7
+import ProximityPrize.SubmissionLower.Slateord8_8
+import ProximityPrize.SubmissionLower.Slateord8_9
+import ProximityPrize.SubmissionLower.Slateord9_10
+import ProximityPrize.SubmissionLower.Slateord8_4
+import ProximityPrize.SubmissionLower.Slateord8_5
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 22000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell
 
-private theorem pass_ord8_10_0 : Coverage 10 8 5404 2000 2000 2000 8 8 16000 60 14220307251631278 1310710 3117237 0 8 :=
-  agree (xs:=[⟨4706,74,1720186,18115624292237,0⟩,⟨4727,71,1845864,18577212649641,0⟩,⟨4758,70,1950418,18975072132522,0⟩,⟨4779,69,2032474,19288936495630,0⟩,⟨4796,68,2106568,19570967075171,0⟩,⟨4810,67,2174971,19830908171284,0⟩,⟨4835,67,2240556,20082407360752,0⟩,⟨4857,67,2298271,20305856483129,0⟩,⟨4864,66,2351918,20510289553544,0⟩,⟨4882,66,2399844,20695106529624,0⟩,⟨4886,65,2447734,20876669054613,0⟩,⟨4888,64,2491608,21043218167513,0⟩,⟨4904,64,2535520,21210927762841,0⟩,⟨4920,64,2579432,21379712665295,0⟩,⟨4935,64,2620600,21538510596880,0⟩,⟨4933,63,2656711,21676573043172,0⟩,⟨4946,63,2692947,21815039654157,0⟩,⟨4959,63,2729183,21953908334098,0⟩,⟨4972,63,2765419,22093176940995,0⟩,⟨4984,63,2798867,22222085650968,0⟩,⟨4979,62,2829887,22340554989186,0⟩,⟨4990,62,2861034,22460050290620,0⟩,⟨5000,62,2889351,22568930294546,0⟩,⟨5010,62,2917667,22678045329360,0⟩,⟨5003,61,2945348,22783067421951,0⟩,⟨5012,61,2971244,22882320049853,0⟩,⟨5021,61,2997139,22981764197605,0⟩,⟨5030,61,3023035,23081399084793,0⟩,⟨5021,60,3047049,23172563960821,0⟩,⟨5029,60,3070444,23262043705845,0⟩,⟨5037,60,3093840,23351675368053,0⟩,⟨5045,60,3117236,23441458390389,0⟩]) (by decide +kernel)
+open Finset
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
 
-private theorem pass_ord8_10_1 : Coverage 10 8 5404 2000 2000 2000 8 8 16000 60 14220307251631278 3117237 3211057 0 8 :=
-  agree (xs:=[⟨5053,60,3140631,23531392207605,0⟩,⟨5060,60,3161103,23610207545995,0⟩,⟨5067,60,3181574,23689137508493,0⟩,⟨5074,60,3202045,23768181700991,0⟩,⟨5080,60,3211056,23836024481495,0⟩]) (by decide +kernel)
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
 
-theorem plan_ord8_10 : PlanB 10 8 :=
-  ⟨5404,2000,16000,60,14220307251631278,card_ord8_10,(Coverage.join pass_ord8_10_0 pass_ord8_10_1)⟩
-end Aster71.Bevel
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
+
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+
+
+open Clipped Bevel
+
+
+theorem paired_tilt (hl : 6≤b) (hr : b≤14) :
+    Bevel.Tilt.PlanD b 6 2 ∧ (b≠6 → Bevel.Tilt.PlanD b 6 3) := by
+  interval_cases b
+  · exact ⟨Bevel.Tilt.plan_double6_6_2,fun h => (h rfl).elim⟩
+  · exact ⟨Bevel.Tilt.plan_double6_7_2,fun _ => Bevel.Tilt.plan_double6_7_3⟩
+  · exact ⟨Bevel.Tilt.plan_double6_8_2,fun _ => Bevel.Tilt.plan_double6_8_3⟩
+  · exact ⟨Bevel.Tilt.plan_double6_9_2,fun _ => Bevel.Tilt.plan_double6_9_3⟩
+  · exact ⟨Bevel.Tilt.plan_double6_10_2,fun _ => Bevel.Tilt.plan_double6_10_3⟩
+  · exact ⟨Bevel.Tilt.plan_double6_11_2,fun _ => Bevel.Tilt.plan_double6_11_3⟩
+  · exact ⟨Bevel.Tilt.plan_double6_12_2,fun _ => Bevel.Tilt.plan_double6_12_3⟩
+  · exact ⟨Bevel.Tilt.plan_double6_13_2,fun _ => Bevel.Tilt.plan_double6_13_3⟩
+  · exact ⟨Bevel.Tilt.plan_double6_14_2,fun _ => Bevel.Tilt.plan_double6_14_3⟩
+
+theorem Trace.tilt (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hsz : D.natDegree≤972)
+    (hm : ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0) : False := by
+  obtain ⟨hi,hl,hr,htop,h6⟩ := τ.only_six g hh
+  have hu := (bounds hh.band).2.2.2.1
+  obtain ⟨h₂,h₃⟩ := paired_tilt hl hr
+  rcases topPair_cases hi htop with hv|hv
+  · exact τ.tiltD g hh hu hi htop hv hsz hm (by rw [hi];exact h₂)
+  exact τ.tiltD g hh hu hi htop hv hsz hm (by rw [hi];exact h₃ (fun h => by have := h6 h;omega))
+
+end Aster71.Swell
+end
+end

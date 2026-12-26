@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionLower.BevelActual
+import ProximityPrize.SubmissionLower.BevelLedger
 import ProximityPrize.SubmissionLower.BevelInterpolation
 import ProximityPrize.SubmissionLower.CroppedPages
-import ProximityPrize.SubmissionLower.HingeBalance
-import ProximityPrize.SubmissionLower.HingePay
+import ProximityPrize.SubmissionLower.HingeCrest
+import ProximityPrize.SubmissionLower.HingeStack
 
 
 set_option linter.unusedSectionVars false

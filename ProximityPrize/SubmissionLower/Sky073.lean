@@ -168,6 +168,7 @@ structure Stage extends Plate where
   miss : ℕ
   upper : ℕ
   lower : ℕ
+  saved : ℕ
 namespace Stage
 variable (d : Stage)
 def scheme (q : I → ℕ) := Miss.plan q d.B d.w d.m d.u d.l
@@ -195,10 +196,11 @@ structure Match : Prop where
   rank : area d.B d.w d.l = d.miss
   upper : (d.w+1)*tri d.k = d.upper
   lower : d.w*tri (d.k-4) = d.lower
+  saved : Fibre.saving d.B d.w d.l = d.saved
 def Budget (r a m b j n x h : ℕ) : Prop :=
   d.s*(d.allFees j n + d₀*d.H + a*d.upper) + (d.s+d.B)*(n*d.miss) +
     r*(d.c*h + d.w*((d₀*d.B+x-h)+(d₀*d.B+x-h-d₀)) + m*d.v + b*d.y) + 1000000 ≤
-  d.s*(d.C*h) + r*(d.subFees j n + d₀*d.t + d.c*(4*d₀+x) + a*d.lower)
+  d.s*(d.C*h) + r*(d.subFees j n + d₀*d.t + d.c*(4*d₀+x) + a*d.lower) + n*d.saved
 def Accounts (a m b j n x h : ℕ) : Prop :=
   d₀*d.B+x ≤ h+d₀+d₀ ∧ d.Budget d.s a m b j n x h ∧ d.Budget (d.s-1) a m b j n x h
 theorem full_at (hm : d.Match) (i : ℕ) :
@@ -289,7 +291,7 @@ theorem interior (hs : d.Safe) (hm : d.Match)
     (hb : d.Budget r a (cnt q 3) (cnt q 4) (cnt q 5) (quartic q) x h) :
     d.s*((d.scheme q).fullFee + a*d.upper) + (d.s+d.B)*(quartic q*d.miss) +
       r*layers (d.B-4) (d.w-1) (h-H) + 1000000 ≤
-    d.s*layers d.B d.w h + r*((d.scheme q).subFee q + a*d.lower) := by
+    d.s*layers d.B d.w h + r*((d.scheme q).subFee q + a*d.lower) + quartic q*d.saved := by
   have hc := layers_cut hs.base.1 hs.base.2.2.1 hd hh
   rw [hm.base.2.2.1,hm.base.2.2.2.1] at hc
   have hl := layer_floor d.B d.w h
@@ -340,11 +342,12 @@ theorem error_bound {q : I → ℕ} (hs : d.Safe) (hm : d.Match)
   have hy := Nat.mul_le_mul (Nat.mul_le_mul (Nat.add_le_add_right hs.width 1) hs.high)
     (Nat.mul_le_mul_right 100000000 hs.high)
   exact (Nat.add_le_add hx hy).trans_lt (by omega)
-theorem combine {s E e L M F G b α β c τ : ℕ} (hs : 1 ≤ s)
+theorem combine {s E e L M F G b α β c τ γ : ℕ} (hs : 1 ≤ s)
     (he : e ≤ E) (ht : b*(F+G+α+c)+τ < 1000000*E)
-    (h₀ : s*(F+α) + (s+b)*c + s*M + 1000000 ≤ s*L + s*(G+β))
-    (h₁ : s*(F+α) + (s+b)*c + (s-1)*M + 1000000 ≤ s*L + (s-1)*(G+β)) :
-    (s*E-e)*M + (s*E+b)*F + ((s*E+b)*α+τ) + (s*E+b+b*E)*c <
+    (hc : γ ≤ b*c)
+    (h₀ : s*(F+α) + (s+b)*c + s*M + 1000000 ≤ s*L + s*(G+β) + γ)
+    (h₁ : s*(F+α) + (s+b)*c + (s-1)*M + 1000000 ≤ s*L + (s-1)*(G+β) + γ) :
+    (s*E-e)*M + (s*E+b)*F + ((s*E+b)*α+τ) + ((s*E+b+b*E)*c - E*γ) <
        s*E*L + (s*E-e-b)*G + (s*E-e)*β := by
   have h₂ : e ≤ s*E := he.trans (Nat.le_mul_of_pos_left E hs)
   have h₃ : (s*E-e)*G ≤ (s*E-e-b)*G + b*G := by
@@ -352,7 +355,11 @@ theorem combine {s E e L M F G b α β c τ : ℕ} (hs : 1 ≤ s)
     omega
   have h₅ := Nat.mul_le_mul_left (E-e) h₀
   have h₆ := Nat.mul_le_mul_left e h₁
-  zify [hs,h₂,he] at h₅ h₆ h₃ ht ⊢
+  have hγ : E*γ ≤ (s*E+b+b*E)*c := by
+    refine (Nat.mul_le_mul_left E hc).trans ?_
+    rw [← mul_assoc,mul_comm E b]
+    exact Nat.mul_le_mul_right c (Nat.le_add_left ..)
+  zify [hs,h₂,he,hγ] at h₅ h₆ h₃ ht ⊢
   linarith only [h₃,ht,h₅,h₆]
 theorem fee_eq (hm : d.Match) (S a : ℕ) :
     Congruence.fee d.k d.w S a = S*(a*d.upper)+(d.w+1)*d.k*(d.k*100000000) := by
@@ -374,8 +381,13 @@ theorem budget (hs : d.Safe) (hm : d.Match) {q : I → ℕ}
     Miss.fee q d.B d.w (d.s*E) d.l E <
     d.s*E*layers d.B d.w h + (d.s*E-degreeOf 3 P-d.B)*(d.scheme q).subFee q +
     Congruence.rebate d.k d.w (d.s*E-degreeOf 3 P) a
-  rw [d.fee_eq hm,d.rebate_eq hm,Miss.fee,hm.rank]
-  exact combine hs.base.2.2.2.1 he (d.error_bound hs hm hq ha hE)
+  rw [d.fee_eq hm,d.rebate_eq hm,Miss.fee,Fibre.charge,hm.rank,hm.saved]
+  have hg := Fibre.card d.B d.w 0 1 d.l
+  rw [hm.rank,hm.saved,one_mul,zero_add,mul_one] at hg
+  have hcost : quartic q*d.saved ≤ d.B*(quartic q*d.miss) := by
+    rw [mul_left_comm d.B]
+    exact Nat.mul_le_mul_left _ (by omega)
+  exact combine hs.base.2.2.2.1 he (d.error_bound hs hm hq ha hE) hcost
     (d.interior hs hm hq hc.1 hh hc.2.1) (d.interior hs hm hq hc.1 hh hc.2.2)
 end Stage
 end Miss
@@ -496,8 +508,8 @@ open Axis
 namespace Stage
 variable (d : Stage)
 def Motion (a m n j x : ℕ) : Prop :=
-  m ≤ sites ∧ n ≤ x ∧ x ≤ 131073+j ∧ x ≤ n+5369+2*a ∧
-    m+j+n ≤ d₀+5369+2*a+2*x
+  m ≤ sites ∧ n ≤ x ∧ x ≤ 131073+j ∧ x ≤ n+5391+2*a ∧
+    m+j+n ≤ d₀+5391+2*a+2*x
 def Valid : Prop :=
   ∀ (a m n j t x h : ℕ),
     d.lo ≤ j → j ≤ d.hi → a ≤ 21100 → Motion a m n j x → t+j = n →
@@ -509,7 +521,7 @@ theorem lower_bound (q : I → ℕ) (a : ℕ) :
   omega
 theorem motion {a m n j x b : ℕ} (hm : m ≤ sites) (hn : n ≤ x)
     (ho : d₀+3*x < m+j+n+n)
-    (hb : b ≤ a+5369) (hr : m+j+n ≤ d₀+b+a+2*x) :
+    (hb : b ≤ a+5391) (hr : m+j+n ≤ d₀+b+a+2*x) :
     Motion a m n j x := by
   unfold Motion
   unfold sites d₀ at *
@@ -544,25 +556,25 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionOne : Stage := ⟨⟨84,22,61,164,232,0,0,95,1702,80339,1551,69740,31855,270756,28622,1067,1045,244970⟩,2,26,47,2369,2112,47,8073,5566⟩
+def motionOne : Stage := ⟨⟨84,22,61,164,232,0,0,95,1702,80339,1551,69740,31855,270756,28622,1067,1045,244970⟩,2,26,47,2369,2112,47,8073,5566,529⟩
 theorem motionOne_safe : motionOne.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
 theorem motionOne_match : motionOne.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
-    by decide +kernel,by decide +kernel,by decide +kernel⟩
+    by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionOne_valid : motionOne.Valid := by
   simp only [Valid,Motion,Accounts,Budget,allFees,subFees,Plate.total,Plate.small,sites,
     d₀,target,motionOne]
   intro a m n j t x h hlo hhi ha hv ht hh
   omega
-def motionThreshold : Stage := ⟨⟨80,22,58,154,238,0,95,175,1610,72749,1463,62832,28474,240097,25487,1001,979,216502⟩,2,26,65,2230,1980,47,8073,5566⟩
+def motionThreshold : Stage := ⟨⟨80,22,58,154,238,0,95,175,1610,72749,1463,62832,28474,240097,25487,1001,979,216502⟩,2,26,65,2230,1980,47,8073,5566,529⟩
 theorem motionThreshold_safe : motionThreshold.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
 theorem motionThreshold_match : motionThreshold.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
-    by decide +kernel,by decide +kernel,by decide +kernel⟩
+    by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionThreshold_valid : motionThreshold.Valid := by
   simp only [Valid,Motion,Accounts,Budget,allFees,subFees,Plate.total,Plate.small,sites,
     d₀,target,motionThreshold]
@@ -594,13 +606,13 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionBridge : Stage := ⟨⟨72,20,52,212,268,0,175,700,1323,53858,1190,45780,20888,274526,18470,810,790,245560⟩,2,26,81,1826,1600,43,7371,5060⟩
+def motionBridge : Stage := ⟨⟨72,20,52,212,268,0,175,700,1323,53858,1190,45780,20888,274526,18470,810,790,245560⟩,2,26,81,1826,1600,43,7371,5060,441⟩
 theorem motionBridge_safe : motionBridge.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
 theorem motionBridge_match : motionBridge.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
-    by decide +kernel,by decide +kernel,by decide +kernel⟩
+    by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionBridge_valid : motionBridge.Valid := by
   simp only [Valid,Motion,Accounts,Budget,allFees,subFees,Plate.total,Plate.small,sites,
     d₀,target,motionBridge]
@@ -632,13 +644,13 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionTwo : Stage := ⟨⟨74,19,53,180,269,0,700,5000,1310,54360,1178,46246,21020,229850,18582,798,779,205333⟩,2,26,178,1800,1577,41,7020,4807⟩
+def motionTwo : Stage := ⟨⟨74,19,53,180,269,0,700,5000,1310,54360,1178,46246,21020,229850,18582,798,779,205333⟩,2,26,178,1800,1577,41,7020,4807,400⟩
 theorem motionTwo_safe : motionTwo.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
 theorem motionTwo_match : motionTwo.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
-    by decide +kernel,by decide +kernel,by decide +kernel⟩
+    by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionTwo_valid : motionTwo.Valid := by
   simp only [Valid,Motion,Accounts,Budget,allFees,subFees,Plate.total,Plate.small,sites,
     d₀,target,motionTwo]
@@ -670,13 +682,13 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionThree : Stage := ⟨⟨57,17,35,239,292,80,5000,262144,891,28938,782,23647,7770,207426,6545,425,408,180999⟩,2,26,180,1008,833,37,6318,4301⟩
+def motionThree : Stage := ⟨⟨57,17,35,239,292,80,5000,262144,891,28938,782,23647,7770,207426,6545,425,408,180999⟩,2,26,180,1008,833,37,6318,4301,324⟩
 theorem motionThree_safe : motionThree.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
 theorem motionThree_match : motionThree.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
-    by decide +kernel,by decide +kernel,by decide +kernel⟩
+    by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionThree_valid : motionThree.Valid := by
   simp only [Valid,Motion,Accounts,Budget,allFees,subFees,Plate.total,Plate.small,sites,
     d₀,target,motionThree]
@@ -1355,15 +1367,15 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionShared : Stage := ⟨⟨100,24,73,86,196,80,0,262144,2225,123950,2052,109720,50525,179300,46072,1428,1404,163048⟩,2,30,175,3125,2832,51,11625,8424⟩
+def motionShared : Stage := ⟨⟨100,24,73,86,196,80,0,262144,2225,123950,2052,109720,50525,179300,46072,1428,1404,163048⟩,2,30,175,3125,2832,51,11625,8424,625⟩
 theorem motionShared_safe : motionShared.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
 theorem motionShared_match : motionShared.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
-    by decide +kernel,by decide +kernel,by decide +kernel⟩
+    by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionShared_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+956 ≤ b) (hb' : b ≤ a+5369)
+    (hb : a+953 ≤ b) (hb' : b ≤ a+5391)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < m+j+n+n) (hi : 2*m+n+2*j ≤ 3*d₀+2*x+3*a+b)
     (hh : motionShared.m*target+motionShared.u*j+motionShared.l*t+motionShared.k*a ≤
@@ -1418,7 +1430,7 @@ theorem price (h : Input r g t B V F a w) (ho : Output B V F g f w t)
   have hm := Miss.Stage.cap (cnt_le q 3) (cnt_le q 4) (cnt_le q 5) ht
   have hj : cnt q 5 ≤ cnt q 4 := by have := Miss.count_four q; omega
   exact motionShared.price motionShared_safe motionShared_match h ho hΓ hg hi hu hv hh hp he hE
-    hq (cnt_le q 5) hm (cnt_le q 4) (motionShared_valid ha h.lower h.upper (cnt_le q 3) (cnt_le q 4) hj
+    hq (cnt_le q 5) hm (cnt_le q 4) (motionShared_valid ha (show a+953 ≤ B.natDegree by have := h.lower; omega) h.upper (cnt_le q 3) (cnt_le q 4) hj
       (Miss.count_four q) hn ht hr (motionShared.lower_bound q a))
 theorem compatible (h : Input r g t B V F a w)
     (hh : Exact (frame r B V F w) P q) (hg : GridData (frame r B V F w) (raw f) Γ)

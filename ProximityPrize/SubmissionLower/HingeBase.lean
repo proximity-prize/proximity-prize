@@ -1,100 +1,351 @@
-import ProximityPrize.SubmissionLower.HingePulse
+-- PairPrefix
+import ProximityPrize.SubmissionLower.HingeFast
+
 set_option autoImplicit false
-set_option maxHeartbeats 800000
-namespace Aster71.Hinge
-open Finset
-variable {a m C R E d f B J i j t b n v P : ℕ}
 
-theorem sum_triangle (m n : ℕ) :
-    (∑ i ∈ range n, (m-i)) + triangle (m-n) = triangle m := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [sum_range_succ,Nat.add_assoc,←Nat.sub_sub]
-    have h (x : ℕ) : x + triangle (x-1) = triangle x := by
-      cases x with
-      | zero => simp
-      | succ x =>
-        unfold triangle
-        rw [Nat.succ_sub_one,sum_range_succ' (n:=x)]
-        simp [Nat.add_comm]
-    rw [h,ih]
+section PairPrefix
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
+open Finset Banner Biv Contact Census Koala73.Geometry Koala73.Loom
+open scoped Classical
+variable {a b p q c d e i j k l m n r s t u v w x y : ℕ}
 
-theorem fixed_row (hm : 2*t≤m) (ht : t≤n) :
-    (∑ i ∈ range (n+1),(m-i-min i t)) + triangle (m-t-(n+1)) =
-      triangle (m-t) + triangle t := by
-  have h : (∑ i ∈ range (n+1),(m-i-min i t)) =
-      ∑ i ∈ range (n+1),(m-t-i+(t-i)) := by
-    exact sum_congr rfl fun i _ => by omega
-  have hx := sum_triangle t (n+1)
-  rw [show t-(n+1)=0 by omega,show triangle 0=0 by simp [triangle],Nat.add_zero] at hx
-  rw [h,sum_add_distrib,hx,add_right_comm,sum_triangle]
+theorem volume_twice (ha : w≤a) (t : ℕ) :
+    2 * vol a w t = (w+1-t)*(num t)*(2*a+1+t%2+num t-w) := by
+  rw [←volume ha,tail_sum,mul_sum,sum_congr rfl (fun i hi => cross ha (mem_range.mp hi)),
+    ←mul_sum,ascending,mul_assoc,show 2*a+1+t%2-w+num t=2*a+1+t%2+num t-w by omega]
 
-theorem origin_active (hb : b ≤ R) :
-    active C R E 0 0 b i = min i (R-b) := by
-  simp only [active,Nat.mul_zero,Nat.add_zero,Nat.zero_div,Nat.min_zero,
-    Nat.sub_zero]
+theorem row_balance (ha : w≤a) (hj : j+1≤w) (ht : t≤j+1) :
+    2*vol a w t+(w-(j+1))*(vol (a-1) j t + vol (a-(w-(j+1))) j t) =
+    2*vol (a-(w-(j+1))) (j+1) t+
+      (w-(j+1))*(vol a (j+1) t+vol (a-(w-(j+1))+1) (j+1) t) := by
+  let d := w-(j+1)
+  let x := a-d
+  let y := x-j
+  let z := j+1-t
+  have hx : j+1≤x := by unfold x d;omega
+  have hw : w=j+1+d := by unfold d;omega
+  have ha' : a=x+d := by unfold x d;omega
+  change 2*vol a w t+d*(vol (a-1) j t+vol x j t) =
+    2*vol x (j+1) t+d*(vol a (j+1) t+vol (x+1) (j+1) t)
+  apply Nat.eq_of_mul_eq_mul_left (by decide : 0<2)
+  rw [mul_add,←mul_assoc, mul_comm 2 2, mul_assoc,volume_twice ha,
+    mul_left_comm 2 d,mul_add 2 (vol _ _ _),volume_twice (by omega),volume_twice (by omega),
+    mul_add 2,volume_twice (by omega),mul_left_comm 2 d,
+    mul_add 2 (vol _ _ _),volume_twice (by omega),volume_twice (by omega)]
+  rw [show w+1-t=z+d+1 by unfold z;omega,
+    show j+1+1-t=z+1 by unfold z;omega,
+    show j+1-t=z by rfl,
+    show 2*a+1+t%2+num t-w = x+y+d+t%2+num t by unfold y;omega,
+    show 2*(a-1)+1+t%2+num t-j=x+y+2*d-1+t%2+num t by unfold y;omega,
+    show 2*x+1+t%2+num t-j=x+y+1+t%2+num t by unfold y;omega,
+    show 2*x+1+t%2+num t-(j+1)=x+y+t%2+num t by unfold y;omega,
+    show 2*a+1+t%2+num t-(j+1)=x+y+2*d+t%2+num t by unfold y;omega,
+    show 2*(x+1)+1+t%2+num t-(j+1)=x+y+2+t%2+num t by unfold y;omega,
+    show x+y+2*d-1=x+(y-1)+2*d by unfold y;omega]
+  generalize hy : y-1=i
+  have he : y=i+1 := by unfold y at *;omega
+  rw [he]
+  ring
+
+theorem volume_prefix (ha : w≤a) (j : ℕ) :
+    (strip a w j).card = ∑ t ∈ range j,vol a w t := by
+  induction j with
+  | zero => simp [strip]
+  | succ j ih =>
+    have h := row_split a w 0 j
+    rw [slices,ite_eq_left (Nat.zero_le j),Nat.sub_zero,volume ha] at h
+    rw [sum_range_succ,←ih]
+    exact h
+
+theorem strip_all (ha : w≤a) : (strip a w (w+1)).card=massFast a w := by
+  rw [←mass_fast ha,sizeBox]
+  refine congrArg Finset.card (filter_true_of_mem ?_)
+  intro x hx
+  rw [tail_eq]
+  rw [entry,ord_eq] at hx
   omega
 
-def head (a m P R t : ℕ) :=
-  ∑ i ∈ range (a-(R-t)-P+1),(m-i-min i t)
+theorem strip_more (ha : w≤a) (hj : w≤j) :
+    (∑ t ∈ range (j+1),vol a w t) = massFast a w := by
+  rw [←volume_prefix ha,←strip_all ha]
+  congr 1
+  ext x
+  rw [strip_mem,strip_mem,tail_eq,ord_eq]
+  omega
 
-theorem origin_total (a m C R E d : ℕ) :
-    slice a m C R E d 0 0 = ∑ t ∈ range (R+1),head a m (C+d) R t := by
-  simp only [slice,Nat.mul_zero,Nat.add_zero,Nat.sub_zero]
-  refine sum_nbij' (fun b => R-b) (fun t => R-t) ?_ ?_ ?_ ?_ ?_
-  · intro b _
-    rw [mem_range];omega
-  · intro t _
-    rw [mem_range];omega
-  · intro b hb
-    rw [mem_range] at hb;omega
-  · intro t ht
-    rw [mem_range] at ht;omega
-  · intro b hb
-    rw [mem_range] at hb
-    unfold head
-    rw [show R-(R-b)=b by omega,←Nat.sub_sub]
-    refine sum_congr rfl fun i _ => ?_
-    rw [origin_active (by omega : b ≤ R)]
+def prefixMass (a w j : ℕ) :=
+  let d := w-j
+  (2*massFast (a-d) j + d*(massFast a j + massFast (a-d+1) j)
+    -d*(massFast (a-1) (j-1) + massFast (a-d) (j-1)))/2
 
-theorem first_row (ht : t≤R) (ha : R+P≤a) (hm : 2*R≤m) :
-    head a m P R t + triangle (m+P+R-(a+2*t)-1) = triangle (m-t)+triangle t := by
-  have h : m+P+R-(a+2*t)-1=m-t-(a-(R-t)-P+1) := by omega
-  rw [h,head]
-  exact fixed_row (by omega) (by omega)
+theorem prefix_eq (ha : w≤a) (hj : j≤w) (hp : 0<j) :
+    (strip a w (j+1)).card=prefixMass a w j := by
+  cases j with
+  | zero => omega
+  | succ j =>
+    have h := sum_congr (s₁:=range (j+1+1)) rfl
+      (fun t ht => row_balance ha hj (Nat.le_of_lt_succ (mem_range.mp ht)))
+    simp only [sum_add_distrib,←mul_sum] at h
+    rw [strip_more (by omega : j≤a-1) (by omega),
+        strip_more (by omega : j≤a-(w-(j+1))) (by omega),
+        strip_more (by omega : j+1≤a-(w-(j+1))) le_rfl,
+        strip_more (by omega : j+1≤a) le_rfl,
+        strip_more (by omega : j+1≤a-(w-(j+1))+1) le_rfl] at h
+    rw [volume_prefix ha,prefixMass, Nat.succ_sub_one, ←h, Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (by decide)]
+end Aster71.Swell
+end
+end PairPrefix
 
-def countAt (a m C R d : ℕ) :=
-  ∑ t ∈ range (R+1), ∑ i ∈ range (C+R-t), payout a m (C+d) R (i+1) t
+section PairTiers
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
+open Finset Banner Biv Contact Census Koala73.Geometry Koala73.Loom
+open scoped Classical
+variable {a b p q c d e i j k l m n r s t u v w x y : ℕ}
 
-def unsigned (m C R : ℕ) :=
-  ∑ t ∈ range (R+1), ∑ i ∈ range (C+R-t), gross m R t (i+1)
 
-def whole (m R : ℕ) := ∑ t ∈ range (R+1), (triangle (m-t)+triangle t)
+variable {z : ℕ}
 
-def tailLoss (a m P R : ℕ) := ∑ t ∈ range (R+1), loss (R-t) (m+P+R-(a+2*t))
+theorem row_sum (a w q j : ℕ) :
+    (∑ t ∈ range j,(Banner.row a w q t).card) = (strip a w (j-q)).card := by
+  induction j with
+  | zero => simp [strip]
+  | succ j ih => rw [sum_range_succ,ih,row_split]
 
-theorem low_change (hC : 2 ≤ C) (hr : R≤E) (he : E≤C)
-    (ha : 2*(2*C+R+3*d) ≤ a) (hm : 3*(2*C+R+3*d) ≤ 2*m)
-    (h₀ : m+d≤a+C) :
-    total a m C R E d + unsigned m C R + tailLoss a m (C+d) R =
-      total a m (C-1) (R+2) E d + whole m R := by
-  have h := total_step hC hr he ha hm
-  rw [before_formula hr he,origin_total] at h
-  let O := fun t => triangle (m+(C+d)+R-(a+2*t)-1)
-  have h₁ : countAt a m C R d + (∑ t ∈ range (R+1),O t) =
-      unsigned m C R + tailLoss a m (C+d) R := by
-    unfold countAt unsigned tailLoss O
-    rw [←sum_add_distrib,←sum_add_distrib]
-    refine sum_congr rfl fun t ht => ?_
-    rw [mem_range] at ht
-    exact row_adjust (by omega) (by omega) (by omega)
-  have h₂ : (∑ t ∈ range (R+1),head a m (C+d) R t) + (∑ t ∈ range (R+1),O t) =
-      whole m R := by
-    rw [←sum_add_distrib,whole]
-    refine sum_congr rfl fun t ht => ?_
-    rw [mem_range] at ht
-    exact first_row (by omega) (by omega) (by omega)
-  unfold countAt at h₁
-  rw [Nat.add_assoc,←h₁,←Nat.add_assoc,h,Nat.add_assoc,h₂]
-end Aster71.Hinge
+theorem inc_sum (hf : ∀ t,(Banner.row (a-b) (w-u) q t).card ≤ (Banner.row a w 0 t).card) (j : ℕ) :
+    (∑ t ∈ range j,increment a w b u q t) =
+      (strip a w j).card - (strip (a-b) (w-u) (j-q)).card := by
+  have he := sum_congr (s₁:=range j) rfl (fun t _ =>
+    show increment a w b u q t+(Banner.row (a-b) (w-u) q t).card=(Banner.row a w 0 t).card from
+      Nat.sub_add_cancel (hf t))
+  rw [sum_add_distrib,row_sum,row_sum,Nat.sub_zero] at he
+  omega
+
+theorem strip_mono (a w : ℕ) (h : i≤ j) :
+    (strip a w i).card ≤ (strip a w j).card :=
+  card_le_card (fun _ hx => mem_filter.mpr ⟨(mem_filter.mp hx).1,lt_of_lt_of_le
+    (mem_filter.mp hx).2 h⟩)
+
+theorem inc_full (hf : ∀ t,(Banner.row (a-b) (w-u) q t).card ≤ (Banner.row a w 0 t).card)
+    (ha : w≤a) (hr : w-u≤a-b) (hq : q≤u) (hu : u≤w) :
+    (∑ t ∈ range (w+1),increment a w b u q t) ≤ massFast a w-massFast (a-b) (w-u) := by
+  rw [inc_sum hf,strip_all ha,←strip_all hr]
+  exact Nat.sub_le_sub_left (strip_mono _ _ (by omega)) _
+
+def partialMass (a w b u j : ℕ) :=
+  prefixMass a w j - prefixMass (a-b) (w-u) (j-3)
+
+theorem inc_part (hf : ∀ t,(Banner.row (a-b) (w-u) q t).card ≤ (Banner.row a w 0 t).card)
+    (ha : w≤a) (hr : w-u≤a-b) (ht : 4≤ j) (hj : j+u≤w) (hq : 3≤q) :
+    partialMass a w b u j ≤ (∑ t ∈ range (j+1),increment a w b u q t) := by
+  rw [inc_sum hf,partialMass,←prefix_eq ha (by omega) (by omega),←prefix_eq hr (by omega) (by omega)]
+  exact Nat.sub_le_sub_left (strip_mono _ _ (by omega)) _
+
+structure Tiers where
+  x : ℕ
+  y : ℕ
+  z : ℕ
+
+def Tiers.cost (h : Tiers) (a w b u i j : ℕ) :=
+  (massFast a w - massFast (a-b) (w-u))*h.z -
+    (partialMass a w b u i*(h.y-h.x) + partialMass a w b u j*(h.z-h.y))
+
+def Tiers.rowFee (h : Tiers) (i j t : ℕ) :=
+  if t≤ i then h.x else if t≤ j then h.y else h.z
+
+theorem piece_sum (f : ℕ → ℕ) (hi : i≤w) (c : ℕ) :
+    (∑ t ∈ range (w+1),f t*(if t≤ i then c else 0)) =
+      (∑ t ∈ range (i+1),f t)*c := by
+  have he : (range (w+1)).filter (fun t => t≤ i)=range (i+1) := by
+    ext t; simp only [mem_filter,mem_range];omega
+  simp_rw [mul_ite,mul_zero]
+  rw [←sum_filter,he,sum_mul]
+
+theorem Tiers.price {h : Tiers}
+    (hf : ∀ t,(Banner.row (a-b) (w-u) q t).card ≤ (Banner.row a w 0 t).card)
+    (ha : w≤a) (hr : w-u≤a-b) (hi : 4≤ i) (hj : i≤ j) (hw : j+u≤w)
+    (hq : 3≤q) (hu : q≤u) (hx : h.x≤h.y) (hy : h.y≤h.z) :
+    (∑ t ∈ range (w+1),increment a w b u q t*h.rowFee i j t) ≤ h.cost a w b u i j := by
+  let f := increment a w b u q
+  have he (t : ℕ) : h.rowFee i j t + ((if t≤ i then h.y-h.x else 0)+
+      (if t≤ j then h.z-h.y else 0)) = h.z := by
+    unfold rowFee
+    split_ifs <;> omega
+  have ht := sum_congr (s₁:=range (w+1)) rfl (fun t _ => congrArg (f t * ·) (he t))
+  simp only [mul_add,sum_add_distrib] at ht
+  rw [piece_sum f (by omega : i≤w),piece_sum f (by omega : j≤w),←sum_mul] at ht
+  have h₁ := Nat.mul_le_mul_right h.z (inc_full hf ha hr hu (by omega))
+  have h₂ := Nat.mul_le_mul_right (h.y-h.x) (inc_part hf ha hr hi (by omega) hq)
+  have h₃ := Nat.mul_le_mul_right (h.z-h.y) (inc_part hf ha hr (hi.trans hj) hw hq)
+  unfold cost
+  unfold f at ht
+  omega
+end Aster71.Swell
+end
+end PairTiers
+
+section PairBill
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
+open Deck
+open Gauge
+open Pool
+open Finset Module
+open scoped Classical Pointwise
+
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  {S T U V W A B : Submodule E Φ} {f g h : Polynomial Φ}
+  {a b c d e i j k l m n p q r s t : ℕ}
+  {x y z : Φ}
+
+variable {v : Scale Φ} {q₀ q₁ μ η α β γ ω τ κ r₀ : ℚ} {δ : Derivation ℤ Φ Φ}
+
+open MvPolynomial Koala73.Geometry
+local notation "Coord" => Fin 4
+variable {φ : MvPolynomial Coord E →ₐ[E] Φ} {u : Coord → E}
+  {P Q H : MvPolynomial Coord E}
+  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
+
+variable {w₁ w₂ : Coord → ℕ} {w w' : ℕ} {B₀ : Box Coord}
+
+open Koala73.Protocol
+open Layers Census
+
+variable {ι : Coord} {ν : Coord →₀ ℕ}
+
+variable {d₀ : Derivation ℤ E E} {D₀ δ₀ η₀ : Derivation ℤ Φ Φ}
+
+variable {family : Family} {J : K → Coord → E} {I₀ : Finset K} {ξ : K →+* E}
+    {B₁ : Box Coord} {u₀ : E} {b₀ u₁ : ℕ} {r₁ : Rate} {basis : family.Basis}
+
+open Tests
+
+def plainGross (b u a w : ℕ) : ℕ :=
+  let s := horizontal b u
+  let t := vertical u
+  117200 ^ 2 * t * ((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
+
+def plainBill (b u a w : ℕ) : ℕ := (plainGross b u a w + 35999999)/36000000
+
+def plainBillRate (b u : ℕ) := plainBill b u (b-1) (u-2)
+
+theorem plainGross_identity (ht : vertical u₁≤horizontal b u₁) (a w : ℕ) :
+    (plainGross b u₁ a w:ℚ) = 36 * plainPrice b u₁ a w := by
+  have he : 11*u₁*w*vertical u₁ ≤
+      (6*u₁*a+6*w*b)*vertical u₁+12*u₁*w*horizontal b u₁ := by
+    refine (Nat.mul_le_mul_left _ ht).trans (le_add_left ?_)
+    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide)))
+  unfold plainGross plainPrice
+  rw [Nat.cast_mul,Nat.cast_sub he]
+  unfold Census.mixed
+  push_cast
+  ring
+
+theorem plainPrice_le (hp : admitted b u₁) (a w : ℕ) :
+    plainPrice b u₁ a w ≤ 1000000*(plainBill b u₁ a w:ℚ) := by
+  have he := plainGross_identity hp.bounds.2.2.1.le a w
+  have hh : (plainGross b u₁ a w:ℚ) ≤ 36000000*(plainBill b u₁ a w:ℚ) := by
+    exact_mod_cast (show plainGross b u₁ a w ≤ 36000000*plainBill b u₁ a w by unfold plainBill;omega)
+  linarith only [he,hh]
+
+
+variable {u : ℕ}
+def plainBoth (b u a w l : ℕ) := 2*l*plainBill b u a w
+def plainDrift (b u l : ℕ) := l*plainBillRate b u
+
+structure plainOffer (b u a w l e p : ℕ) (k y : ℚ) : Prop where
+  step : 0≤k
+  above : 983*k<y
+  cap : y≤983*l
+  gain : Cut p (plainBoth b u a w l) (plainDrift b u l)
+    (983*plainBoth b u a w l*47311) (k+1) (y-983*k) y (y/983)
+  bend : Cut p (plainBoth b u a w l) (plainDrift b u l)
+    (983*plainBoth b u a w l*hazard u) (k+1) (y-983*k) e (y/983)
+def plainNodeTest (b u a w l e p k y : ℕ) :=
+  let m := plainBoth b u a w l
+  let n := plainDrift b u l
+  decide (983*k<y ∧ y≤983*l) &&
+    cutTest p m n (983*m*47311) (k+1) (y-983*k) y y &&
+    cutTest p m n (983*m*hazard u) (k+1) (y-983*k) e y
+
+theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
+    plainOffer b u a w l e p k j := by
+  simp only [plainNodeTest,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨ha,hb⟩,h₀⟩,h₁⟩ := h
+  have hp := Nat.sub_pos_of_lt ha
+  have hx := cut_sound (Nat.succ_pos k) hp ((Nat.zero_le _).trans_lt ha) ((Nat.zero_le _).trans_lt ha) h₀
+  have hy := cut_sound (Nat.succ_pos k) hp he ((Nat.zero_le _).trans_lt ha) h₁
+  rw [Nat.cast_succ,Nat.cast_sub ha.le,Nat.cast_mul,Nat.cast_ofNat] at hx hy
+  exact ⟨Nat.cast_nonneg _,by exact_mod_cast ha,by exact_mod_cast hb,hx,hy⟩
+
+theorem plainOffer.slope {y : ℚ} (he : 0<e) (h : plainOffer b u a w l e p k y) :
+    ∃ κ μ τ : ℚ,47311≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 983=κ*μ ∧
+      κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
+      Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ := by
+  have h₀ := h.above
+  have h₁ := h.cap
+  have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
+  let κ : ℚ := max 47311 ((hazard u:ℚ)*y/e)
+  have hk : 47311≤κ := le_max_left ..
+  have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
+  refine ⟨κ,983/κ,y/983,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+    ?_,?_,?_,slash hy he h.gain h.bend⟩
+  · field_simp
+  · field_simp
+  · have he' : (0:ℚ)<e := by exact_mod_cast he
+    have hz : (hazard u:ℚ)*y≤κ*e := (div_le_iff₀ he').mp (le_max_right ..)
+    field_simp
+    linarith only [hz]
+theorem Slash.plainToll (hp : admitted b u) (hl : l<4000000) (hμ : 0<μ) (hk : k<τ)
+    (hh : Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ) :
+    Deck.shared l k μ τ (plainPrice b u a w) (plainPrice b u (b-1) (u-2)) ≤
+      1000000*((p:ℚ)+4) := by
+  let x := (k:ℚ)+1
+  let D := μ*τ*(τ-k)
+  have hx : 0<x := by unfold x;positivity
+  have hτ := (Nat.cast_nonneg _).trans_lt hk
+  have hD : 0<D := mul_pos (mul_pos hμ ((Nat.cast_nonneg _).trans_lt hk)) (sub_pos.mpr hk)
+  have h₀ : 2*(l:ℚ)*plainPrice b u a w ≤ 1000000*(plainBoth b u a w l:ℚ) := by
+    unfold plainBoth
+    push_cast
+    linarith only [mul_le_mul_of_nonneg_left (plainPrice_le hp a w)
+      (show (0:ℚ)≤2*l by positivity)]
+  have h₁ : x*l*plainPrice b u (b-1) (u-2) ≤ 1000000*x*(plainDrift b u l:ℚ) := by
+    unfold plainDrift plainBillRate
+    push_cast
+    linarith only [mul_le_mul_of_nonneg_left (plainPrice_le hp (b-1) (u-2))
+      (show (0:ℚ)≤x*l by positivity)]
+  have h₂ : (l:ℚ)≤4000000 := by exact_mod_cast hl.le
+  have h₃ := add_le_add (add_le_add h₂ (div_le_div_of_nonneg_right h₀ hD.le))
+    (div_le_div_of_nonneg_right (add_le_add h₀ h₁) (mul_nonneg hx.le hτ.le))
+  refine h₃.trans ?_
+  have he : (1000000*(plainBoth b u a w l:ℚ)+1000000*x*(plainDrift b u l:ℚ))/(x*τ) =
+      1000000*((plainBoth b u a w l:ℚ)/(x*τ)+(plainDrift b u l:ℚ)/τ) := by
+    field_simp
+  rw [he,mul_div_assoc]
+  change (plainBoth b u a w l:ℚ)/(x*τ)+(plainDrift b u l:ℚ)/τ+(plainBoth b u a w l:ℚ)/D<_ at hh
+  linarith only [hh]
+
+
+end Aster71.Swell
+end
+end PairBill

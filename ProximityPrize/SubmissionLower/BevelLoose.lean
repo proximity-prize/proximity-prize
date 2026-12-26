@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.BevelFree
+import ProximityPrize.SubmissionLower.BevelRank
 import ProximityPrize.SubmissionLower.HingeFaces
 import ProximityPrize.SubmissionLower.CroppedRank
 

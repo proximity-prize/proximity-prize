@@ -533,19 +533,19 @@ namespace Iris71.Geo.Radial
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry MvPolynomial
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 def layers (g : Decoders) (w : K) (t : Finset K) (h A B i : ℕ) : System :=
-  sections slots ![A-1,B-1] (marks5 g w t) (loadWeights (47323+h) (3*h)) (i+1)
+  sections slots ![A-1,B-1] (marks5 g w t) (loadWeights (47313+h) (3*h)) (i+1)
 def SupplyPrice : Prop :=
   ∀ {g : Decoders} {w : K} {t : Finset K} {h A B : ℕ},
-  Packet g w t h → 956 ≤ h → h ≤ 5369 → 0 < A → A < p7000 → 0 < B → B < p7000 →
+  Packet g w t h → 972 ≤ h → h ≤ 5391 → 0 < A → A < p7000 → 0 < B → B < p7000 →
   ((57937429/100000000:ℚ) - 95705696/(1000000*h) -
     (12956932/100000000)*(88021/A+88021/B)) * (h*88021) * (A*B*15356474362984) ≤
    ∑ i ∈ Finset.range (horizon h), (Module.finrank Ω (layers g w t h A B i) : ℚ)
-def radius (h d m : ℕ) : ℚ := (36431+h)*d / ((129/1000)*p7000*m:ℚ)
+def radius (h d m : ℕ) : ℚ := (36451+h)*d / ((129/1000)*p7000*m:ℚ)
 def cost (x : ℚ) : ℚ := max (89/10) (4/(1-x)^2+(4001/1000)/(1-x))
 def ValuePrice : Prop :=
   ∀ {g : Decoders} {w : K} {t Γ : Finset K} {h d e m : ℕ}
     {f : MvPolynomial (Fin 2) Ω},
-  Packet g w t h → 956 ≤ h → h ≤ 5369 → Γ ⊆ t →
+  Packet g w t h → 972 ≤ h → h ≤ 5391 → Γ ⊆ t →
   0 < m → radius h d m < 1 → f ≠ 0 → degreeOf 0 f ≤ e → degreeOf 1 f ≤ d →
   (∀ z ∈ Γ, f ∈ thick ![point g w z 3,point g w z 0] m) →
   (Γ.card:ℚ)*m^2 ≤ cost (radius h d m)*d*e + (e+(d:ℚ))*m
@@ -625,30 +625,30 @@ theorem cost_mono (h : x ≤ y) (hy : y < 1) : cost x ≤ cost y := by
   exact add_le_add (div_le_div_of_nonneg_left (by norm_num)
     (pow_pos (sub_pos.mpr hy) _) (pow_le_pow_left₀ (sub_nonneg.mpr hy.le) h₁ 2))
     (div_le_div_of_nonneg_left (by norm_num) (sub_pos.mpr hy) h₁)
-theorem radius_le (hh : h ≤ 5369) (hd : d ≤ n*m) (hm : 0 < m) :
-    radius h d m ≤ radius 5369 n 1 := by
-  have h₁ : (36431+h:ℚ) ≤ 36431+5369 := by exact_mod_cast Nat.add_le_add_left hh 36431
+theorem radius_le (hh : h ≤ 5391) (hd : d ≤ n*m) (hm : 0 < m) :
+    radius h d m ≤ radius 5391 n 1 := by
+  have h₁ : (36451+h:ℚ) ≤ 36451+5391 := by exact_mod_cast Nat.add_le_add_left hh 36451
   have h₂ : (d:ℚ) ≤ n*m := by exact_mod_cast hd
   have hp : (0:ℚ) < p7000 := by norm_num [p7000]
-  have h₃ : (36431+h:ℚ) * d ≤ (36431+5369)*(n*m:ℚ) :=
+  have h₃ : (36451+h:ℚ) * d ≤ (36451+5391)*(n*m:ℚ) :=
     mul_le_mul h₁ h₂ (Nat.cast_nonneg _) (by norm_num)
   have hm' : (0:ℚ) < m := by exact_mod_cast hm
   unfold radius
   norm_num [p7000]
   field_simp
   linarith only [h₃]
-theorem cost_short (hh : h ≤ 5369) (hd : d ≤ 451*m) (hm : 0 < m) :
+theorem cost_short (hh : h ≤ 5391) (hd : d ≤ 451*m) (hm : 0 < m) :
     radius h d m < 1 ∧ cost (radius h d m) ≤ 10 := by
   have hx := radius_le hh hd hm
-  have hy : radius 5369 451 1 < 1 := by norm_num [radius,p7000]
+  have hy : radius 5391 451 1 < 1 := by norm_num [radius,p7000]
   exact ⟨hx.trans_lt hy,(cost_mono hx hy).trans (by norm_num [cost,radius,p7000])⟩
-theorem cost_long (hh : h ≤ 5369) (hd : d ≤ 1500*m) (hm : 0 < m) :
+theorem cost_long (hh : h ≤ 5391) (hd : d ≤ 1500*m) (hm : 0 < m) :
     radius h d m < 1 ∧ cost (radius h d m) ≤ 14 := by
   have hx := radius_le hh hd hm
-  have hy : radius 5369 1500 1 < 1 := by norm_num [radius,p7000]
+  have hy : radius 5391 1500 1 < 1 := by norm_num [radius,p7000]
   exact ⟨hx.trans_lt hy,(cost_mono hx hy).trans (by norm_num [cost,radius,p7000])⟩
-theorem value_one (r : ValuePrice) (p : Packet g s t h) (hl : 956 ≤ h)
-    (hh : h ≤ 5369) (ht : Γ ⊆ t)
+theorem value_one (r : ValuePrice) (p : Packet g s t h) (hl : 972 ≤ h)
+    (hh : h ≤ 5391) (ht : Γ ⊆ t)
     (hr : radius h d 1 < 1 ∧ cost (radius h d 1) ≤ x)
     (hf : F ≠ 0) (hw : degreeOf 2 F = 0) (hy : planeY F = 0)
     (ha : planeA F < p7000) (hd : planeX F ≤ d)

@@ -1,119 +1,385 @@
-import ProximityPrize.SubmissionLower.HingeFrame
+-- PairReject
+import ProximityPrize.SubmissionLower.HingeBase
 
 set_option autoImplicit false
-set_option maxHeartbeats 1000000
-set_option maxRecDepth 12000
-namespace Aster71.Hinge
+
+section PairReject
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
+open Deck
+open Gauge
+open Pool
+open Finset Module
+open scoped Classical Pointwise
+
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  {S T U V W A B : Submodule E Φ} {f g h : Polynomial Φ}
+  {a b c d e i j k l m n p q r s t : ℕ}
+  {x y z : Φ}
+
+variable {v : Scale Φ} {q₀ q₁ μ η α β γ ω τ κ r₀ : ℚ} {δ : Derivation ℤ Φ Φ}
+
+open MvPolynomial Koala73.Geometry
+local notation "Coord" => Fin 4
+variable {φ : MvPolynomial Coord E →ₐ[E] Φ} {u : Coord → E}
+  {P Q H : MvPolynomial Coord E}
+  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
+
+variable {w₁ w₂ : Coord → ℕ} {w w' : ℕ} {B₀ : Box Coord}
+
+open Koala73.Protocol
+open Layers Census
+
+variable {ι : Coord} {ν : Coord →₀ ℕ}
+
+variable {d₀ : Derivation ℤ E E} {D₀ δ₀ η₀ : Derivation ℤ Φ Φ}
+
+variable {family : Family} {J : K → Coord → E} {I₀ : Finset K} {ξ : K →+* E}
+    {B₁ : Box Coord} {u₀ : E} {b₀ u₁ : ℕ} {r₁ : Rate} {basis : family.Basis}
+
+open Tests
+variable {k₀ : Type} [Field k₀] [Algebra (Polynomial k₀) E]
+  [IsFractionRing (Polynomial k₀) E] [Infinite E] [CharP E 2130706433]
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k₀) E)
+
+variable {u : ℕ}
+
+def Tiers.test (h : Tiers) (b u a w l e p i j : ℕ) :=
+  decide (admitted b u ∧ 0<e ∧ 4≤ i ∧ i≤ j ∧ j+u≤w ∧ w≤a ∧ w-u≤a-b ∧
+    b*a<2130706433 ∧ l<4000000 ∧ h.x≤h.y ∧ h.y≤h.z) &&
+  plainNodeTest b u a w l e p (u*i/6) h.x &&
+  plainNodeTest b u a w l e p (u*j/6) h.y &&
+  plainNodeTest b u a w l e p (u*w/6) h.z
+
+theorem Tiers.node {o : Tiers} (hp : o.test b u a w l e p i j=true)
+    (hq : q≤u) (hn : n≤w) :
+    ∃ k : ℕ, q*n<6*1*(k+1) ∧ plainOffer b u a w l e p k (o.rowFee i j n) := by
+  simp only [test,Bool.and_eq_true,decide_eq_true_eq] at hp
+  obtain ⟨⟨⟨⟨_,he,_,_,_,_,_,_,_,_,_⟩,hx⟩,hy⟩,hz⟩ := hp
+  have step (t : ℕ) (h : n≤t) : q*n<6*1*(u*t/6+1) := by
+    have := Nat.mul_le_mul hq h
+    omega
+  unfold rowFee
+  split
+  · rename_i h; exact ⟨_,step _ h,plainNode_sound he hx⟩
+  split
+  · rename_i h; exact ⟨_,step _ h,plainNode_sound he hy⟩
+  exact ⟨_,step _ hn,plainNode_sound he hz⟩
+
+theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k₀ family J)
+    (hp : o.test b u a w l e p i j=true)
+    (hn : 1000000*((p:ℚ)+4)<I₀.card)
+    (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0)
+    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
+    (ρ : K→+*k₀) (hroof : h∈Banner.roof φ l a w (n+1)) (hn' : n≤w)
+    (hd : d≤983) (hm : e≤m)
+    (ht : ∀z∈I₀,∀ i' j' : ℕ,47311*j'+d*i'≤o.rowFee i j n → hazard u*j'≤m →
+      h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i' (j'+1)) :
+    h=0 := by
+  by_contra h₀
+  obtain ⟨k,hu,ho⟩ := node hp ((Banner.width_bound H).trans hh.index.le) hn'
+  simp only [test,Bool.and_eq_true,decide_eq_true_eq] at hp
+  obtain ⟨⟨⟨⟨had,hpos,_,_,_,_,_,hsmall,hbound,_,_⟩,_⟩,_⟩,_⟩ := hp
+  obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope hpos
+  refine (hcost.plainToll had hbound hμ hk).not_gt
+    (plain_select hh g hn had he hφ hf ρ h₀ hroof hsmall hbound hμ hk hτ hu ?_)
+  intro z hz i' j' hij
+  have h₁ : 0<κ := lt_of_lt_of_le (by norm_num) hκ
+  have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
+  have h₃ : κ*(μ*τ)<o.rowFee i j n+1 := hb.trans_lt (by linarith)
+  have h₄ : hazard u*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr hm)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47311:ℕ)≤κ)
+    h₂ hμ.le h₃ h₄ hij
+  exact ht z hz i' j' h₅ h₆
+
+end Aster71.Swell
+end
+end PairReject
+
+section PairBound
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
 open Finset
-variable {a m C R E d f B J i j t b : ℕ}
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
 
-def slice (a m C R E d f J : ℕ) :=
-  ∑ b ∈ range (R+2*f+1), ∑ i ∈ range (a-b-(C-f)-d+1), (m-i-active C R E f J b i)
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
 
-abbrev Point := Σ (_ : ℕ), Σ (_ : ℕ), ℕ
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
 
-def stepsAt (a m C R E d f J : ℕ) : Finset Point :=
-  (range (R+2*f+1)).sigma fun b => (range (a-b-(C-f)-d+1)).sigma fun i =>
-    Ioc (active C R E f (J-1) b i) (min (active C R E f J b i) (m-i))
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
 
-theorem in_steps :
-    (⟨b,i,j⟩ : Point) ∈ stepsAt a m C R E d f J ↔
-    b ≤ R+2*f ∧ i ≤ a-b-(C-f)-d ∧
-      (Seat C R E f J i b j ∧ ¬ Seat C R E f (J-1) i b j) ∧ j ≤ m-i := by
-  simp only [stepsAt,mem_sigma,mem_range,Nat.lt_succ_iff,mem_Ioc,Nat.le_min,seats,
-    show active C R E f (J-1) b i < j ↔ ¬ Seat C R E f (J-1) i b j from
-      lt_iff_not_ge.trans (not_congr seats)]
-  tauto
+variable {G : Form k} {η : I → ℕ} {V : Submodule k (Labels k)}
 
-theorem slice_step (a m C R E d f J : ℕ) :
-    slice a m C R E d f (J-1) =
-      slice a m C R E d f J + (stepsAt a m C R E d f J).card := by
-  simp only [slice,stepsAt,card_sigma,Nat.card_Ioc,←sum_add_distrib]
-  apply sum_congr rfl
-  intro b _
-  apply sum_congr rfl
-  intro i _
-  have ht : active C R E f (J-1) b i ≤ active C R E f J b i :=
-    seats.mpr (Seat.raise (seats.mp le_rfl))
-  omega
+variable {o : Tiers}
 
-def rowTop (a m C R d f J t : ℕ) :=
-  min (m-(f+J+t)) (a-brim R f J t-(C-f)-d)
+theorem Trace.step [Module.Finite k V] (τ : Trace ρ fam D S)
+    (h : Rich fam jets R H n) (g : Concrete k fam jets)
+    (hn : ¬ toE H ∣ toE G)
+    (hm : H.totalDegree≤a) (hw : Raw.index H≤w)
+    (hc : Allows H.totalDegree (Raw.index H) G.totalDegree (Raw.index G) n p)
+    (ht : o.test H.totalDegree (Raw.index H) a w l e p i j=true)
+    (hμ : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
+    (hη : ∀ i,Precision (grid ρ i) (word ρ fam i) G (η i))
+    (ha : Biv.allowed (131071+D.natDegree)
+      (altitude (131071+D.natDegree) H+altitude (131071+D.natDegree) G) m e)
+    (hb : b=limitAt (131071+D.natDegree)
+      (altitude (131071+D.natDegree) H+altitude (131071+D.natDegree) G) m e+D.natDegree*a)
+    (hV : V ≤ archive (grid ρ) (word ρ fam) (fun i=>m-e*(μ i+η i)) H D
+      (S.swap l) l a w (131071+D.natDegree) b) :
+    ∃ U : Submodule k (Labels k), U≤V ∧ (finrank k V ≤
+      (l+1)*o.cost a w H.totalDegree (Raw.index H) i j+finrank k U ∧
+      ∀ P ∈ U,Polynomial.C H ∣ P) := by
+  have ht' := ht
+  simp only [Tiers.test,Bool.and_eq_true,decide_eq_true_eq] at ht'
+  obtain ⟨⟨⟨⟨had,he,hi,hj,hu,hA,hR,_,_,hx,hy⟩,_⟩,_⟩,_⟩ := ht'
+  have h8 : Raw.index H≤8 := by unfold admitted at had;omega
+  have hf : toE G ∈ flat.frame E G.totalDegree (Raw.index G) := by
+    rw [flat_mem,base_degree,base_index]
+    exact ⟨le_rfl,le_rfl⟩
+  have hv := visible_price h.full g.toSetup hf hn hc h.large
+  let I₀ := visible (toE H) (toE G) jets (hits fam jets H)
+  have hh : I₀.Nonempty := by
+    apply card_pos.mp
+    exact_mod_cast (show (0:ℚ)<I₀.card from lt_trans (by positivity) hv)
+  have hs : I₀⊆hits fam jets H := (filter_subset _ _).trans (filter_subset _ _)
+  have hh' := h.full.restrict hs hh
+  have hr : ∀z ∈ I₀,eval (jets z) (pderiv 3 (toE H)) ≠0 :=
+    fun z hz => (mem_filter.mp (mem_filter.mp hz).1).2
+  obtain ⟨L,hL,hEL,ψ,hψ,hf⟩ := field h.full.prime
+  have h₁ : (toE H).totalDegree ≤ a := (base_degree _).le.trans hm
+  have h₂ : idx (toE H) ≤ w := (base_index _).le.trans hw
+  have h₃ (t : ℕ) := roof_increment hψ h.full.prime.ne_zero h₁ h₂ l t
+  have h₄ (t : ℕ) := (view_increment hψ h.full.prime.ne_zero h₁ h₂ t).2
+  simp_rw [base_degree,base_index] at h₃ h₄
+  have h₅ := Tiers.price h₄ hA hR hi hj hu (Plane.partial_width h.full.derivative)
+    ((width_bound _).trans h.full.index.le) hx hy
+  have h₆ := hV.trans archive_le
+  refine ⟨_,inf_le_left, Banner.stair (project_faithful hψ h.toAtom) h₆
+    (roof_start ψ l a w) (roof_mono ψ l a w) (fun _ => roof_finite) (fun t _ => h₃ t)
+    (fun P hP => project_cap ψ (physically_le (h₆ hP))) h₅ ?_⟩
+  intro t ht' y hy hy'
+  refine Tiers.reject hh' g ht hv hr hψ hf ρ hy' ht' τ.short le_rfl ?_
+  exact fun z hz i' j' h1 h2 => τ.stair h8 hμ hη hψ ha hb hV hy hz h1 h2
+end Aster71.Swell
+end
+end PairBound
 
-def stair (B s n : ℕ) : Finset (Σ _ : ℕ, ℕ) :=
-  (range (B+1)).sigma fun b => Icc s (if b=B then n else s)
+section PairJoint
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
+open Finset
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
 
-theorem stair_card (B s n : ℕ) : (stair B s n).card = B+(n+1-s) := by
-  rw [stair,card_sigma,sum_range_succ]
-  simp only [Nat.card_Icc,ite_true]
-  have h : (∑ b ∈ range B, ((if b=B then n else s)+1-s)) = B := by
-    rw [sum_congr rfl (g:=fun _ => 1) (by
-      intro b hb
-      rw [if_neg (mem_range.mp hb).ne];omega)]
-    simp
-  rw [h]
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
 
-def wedge (a m C R d f J : ℕ) : Finset Point :=
-  ((range (R+1)).filter (fun t => J+t≤C+R)).sigma fun t =>
-    stair (brim R f J t) (f+t) (rowTop a m C R d f J t)
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
 
-theorem in_wedge (h : Phase C R E f J) (hC : 2≤C)
-    (ha : 2*(2*C+R+3*d) ≤ a) (hm : 3*(2*C+R+3*d) ≤ 2*m) :
-    (⟨t,b,i⟩ : Point) ∈ wedge a m C R d f J ↔
-      t≤R ∧ J+t≤C+R ∧ b ≤ brim R f J t ∧ f+t ≤ i ∧
-      (b = brim R f J t ∨ i=f+t) ∧ i ≤ a-b-(C-f)-d ∧ i+(f+J+t)≤m := by
-  simp only [wedge,stair,mem_sigma,mem_filter,mem_range,Nat.lt_succ_iff,mem_Icc,rowTop]
-  by_cases ht : t≤R
-  · by_cases hz : J+t≤C+R
-    · have hx := h.count hC ht hz
-      generalize brim R f J t = B at *
-      split <;> omega
-    · simp [hz]
-  · simp [ht]
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
 
-def toPoint (f J : ℕ) : Point → Point
-  | ⟨t,b,i⟩ => ⟨b,i,f+J+t⟩
+variable {G : Form k} {η : I → ℕ} {V : Submodule k (Labels k)}
 
-def fromPoint (f J : ℕ) : Point → Point
-  | ⟨b,i,j⟩ => ⟨j-(f+J),b,i⟩
+variable {o o' : Tiers}
 
-theorem steps_wedge (h : Phase C R E f J) (hC : 2≤C)
-    (ha : 2*(2*C+R+3*d) ≤ a) (hm : 3*(2*C+R+3*d) ≤ 2*m) :
-    (stepsAt a m C R E d f J).card = (wedge a m C R d f J).card := by
-  symm
-  refine card_nbij' (toPoint f J) (fromPoint f J) ?_ ?_ ?_ ?_
-  · rintro ⟨t,b,i⟩ hx
-    obtain ⟨ht,hz,hb,hi,he,h₁,h₂⟩ := (in_wedge h hC ha hm).mp hx
-    have hb' := hb.trans (h.width ht).1
-    exact in_steps.mpr ⟨hb',h₁,(edge h hb').mpr ⟨t,rfl,ht,hz,hi,hb,he⟩,by omega⟩
-  · rintro ⟨b,i,j⟩ hx
-    obtain ⟨hb,hi,hx,hj⟩ := in_steps.mp hx
-    obtain ⟨t,rfl,ht,hz,hr,hu,he⟩ := (edge h hb).mp hx
-    simp only [fromPoint,Nat.add_sub_cancel_left]
-    have hpos := h.pos
-    exact (in_wedge h hC ha hm).mpr ⟨ht,hz,hu,hr,he,hi,by omega⟩
-  · rintro ⟨t,b,i⟩ _
-    simp only [fromPoint,toPoint,Nat.add_sub_cancel_left]
-  · rintro ⟨b,i,j⟩ hx
-    obtain ⟨hb,_,hx,_⟩ := in_steps.mp hx
-    obtain ⟨t,rfl,_⟩ := (edge h hb).mp hx
-    simp only [fromPoint,toPoint,Nat.add_sub_cancel_left]
+structure Twins (b u n c v p L h : ℕ) : Prop where
+  exists_data : ∃ (a w l m e δ i j x y : ℕ) (o o' : Tiers),
+    Allows b u c v n x ∧ Allows c v b u p y ∧
+    o.test b u a w l e x i j=true ∧ o'.test c v a w l e y i j=true ∧
+    Biv.allowed (131071+h) L m e ∧ Funding (b+c) (u+v) L h l a w m e δ
+      (o.cost a w b u i j+o'.cost a w c v i j)
 
-def payout (a m P R J t : ℕ) :=
-  min (a+1-P-t) (min (m+1+R-(3*(J+2*t)+1)/2) (m+1+2*R-2*(J+2*t)))
+theorem Trace.joint (τ : Trace ρ fam D S)
+    (h : Rich fam jets R H n) (g : Rich fam jets R G p) (hc : IsRelPrime (toE H) (toE G))
+    (q : Concrete k fam jets)
+    (hs : Twins H.totalDegree (Raw.index H) n G.totalDegree (Raw.index G) p
+      (altitude (131071+D.natDegree) H+altitude (131071+D.natDegree) G) D.natDegree) :
+    False := by
+  obtain ⟨a,w,l,m,e,δ,i,j,x,y,o,o',hx,hy,ht,hu,ha,hM⟩ := hs.exists_data
+  have h0 := h.prime.ne_zero
+  have g0 := g.prime.ne_zero
+  have hdg := totalDegree_mul_of_isDomain h0 g0
+  have hix := index_mul h0 g0
+  let d := 131071+D.natDegree
+  have he := altitude_mul h0 g0 d
+  let L := altitude d H+altitude d G
+  let b := limitAt d L m e+D.natDegree*a
+  have hb := hM.meter.size
+  have hw := hM.meter.width
+  have hc' : IsRelPrime H G :=
+    h.prime.irreducible.isRelPrime_iff_not_dvd.mpr (fun h' =>
+      (h.full.prime.irreducible.isRelPrime_iff_not_dvd.mp hc) (map_dvd _ h'))
+  choose μ hμ using fun i => precision_exists h.toAtom (grid ρ i) (word ρ fam i)
+  choose η hη using fun i => precision_exists g.toAtom (grid ρ i) (word ρ fam i)
+  let V := archive (grid ρ) (word ρ fam) (fun i => m-e*(μ i+η i)) (H*G) D (S.swap l) l a w d b
+  have hV : V ≤ physically k l a w d b := archive_le
+  have hH : V ≤ archive (grid ρ) (word ρ fam) (fun i=>m-e*(μ i+η i)) H D
+      (S.swap l) l a w d b := fun _ hP => archive_factor h0 g0 hb hw hP
+  have hG : V ≤ archive (grid ρ) (word ρ fam) (fun i=>m-e*(η i+μ i)) G D
+      (S.swap l) l a w d b := by
+    simp_rw [add_comm (η _) (μ _)]
+    exact fun _ hP => archive_factor g0 h0 (by omega) (by omega) (by rw [mul_comm G];exact hP)
+  obtain ⟨U,hU,hx'⟩ := τ.step h q (h.full.prime.irreducible.isRelPrime_iff_not_dvd.mp hc)
+    (by omega : H.totalDegree ≤ a) (by omega : Raw.index H ≤ w) hx ht hμ hη ha rfl hH
+  let _ : Module.Finite k U := Submodule.finiteDimensional_of_le (K:=k) (V:=Labels k) hU
+  obtain ⟨W,hW,hy'⟩ := τ.step g q (g.full.prime.irreducible.isRelPrime_iff_not_dvd.mp hc.symm)
+    (by omega : G.totalDegree ≤ a) (by omega : Raw.index G ≤ w) hy hu hη hμ
+    (by rw [add_comm (altitude _ G)];exact ha)
+    (by rw [add_comm (altitude _ G)]) (hU.trans hG)
+  have hz := product_stop hV hU hW hc' hx' hy'
+  have hh (i : I) : μ i+η i ≤ (H*G).totalDegree+Raw.index (H*G) := by
+    have := contact_bound h.toAtom (hμ i).divides
+    have := contact_bound g.toAtom (hη i).divides
+    omega
+  change Funding _ _ L _ _ _ _ _ _ _ _ at hM
+  unfold L at hM
+  rw [←hdg,←hix,←he] at hM
+  unfold V b L at hz
+  rw [←he] at hz
+  exact hz.not_gt (pair_surplus hh (cancel_pair_pole h.toAtom g.toAtom τ.nonzero)
+    τ.positive hM.large hM.small hM.labels S.stable (fun i => (hμ i).times (hη i))
+    IRSProfile.card_index hM.meter hM.whole hM.extra)
 
-def saving (a m P C R J : ℕ) :=
-  ∑ t ∈ (range (R+1)).filter (fun t => J+t≤C+R), payout a m P R J t
+end Aster71.Swell
+end
+end PairJoint
 
-theorem slice_fee (h : Phase C R E f J) (hC : 2≤C)
-    (ha : 2*(2*C+R+3*d) ≤ a) (hm : 3*(2*C+R+3*d) ≤ 2*m) :
-    slice a m C R E d f (J-1) =
-      slice a m C R E d f J + saving a m (C+d) C R J := by
-  rw [slice_step,steps_wedge h hC ha hm,wedge,card_sigma,saving]
-  congr 1
-  refine sum_congr rfl fun t ht => ?_
-  obtain ⟨hr,hz⟩ := mem_filter.mp ht
-  rw [stair_card]
-  exact cap_tally h (Nat.le_of_lt_succ (mem_range.mp hr)) hz ha hm hC
+section PairPlan
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
+open Finset Banner Biv Contact Census Koala73.Geometry Koala73.Loom
+open scoped Classical
+variable {a b p q c d e i j k l m n r s t u v w x y : ℕ}
 
-end Aster71.Hinge
+
+open Tests
+variable {h L δ : ℕ}
+
+theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
+    (hh : h≤983) (hl : i≤L) (hr : L≤z.top)
+    (hd : (131071+h)*b≤L) :
+    allowed (131071+h) L z.depth z.scale ∧
+    Funding b u L h l a w z.depth z.scale z.charge c := by
+  rcases z with ⟨m,e,j,δ⟩
+  simp only [Block.passes,Bool.and_eq_true,decide_eq_true_eq] at hx
+  obtain ⟨⟨⟨⟨⟨⟨_,hi,hj,hk⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
+  change L≤j at hr
+  have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
+  have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
+    have hv := Nat.mul_le_mul_left e (show L+178382-(131071+h)≤j+178382-131071 by omega)
+    unfold limitAt
+    omega
+  have hV := hm
+  simp only [meterTest,Bool.and_eq_true,decide_eq_true_eq] at hV
+  obtain ⟨⟨⟨_,_,hA,hR⟩,_⟩,_⟩ := hV
+  exact ⟨allowed_down ha hr hh,meter_sound hm,hA,hR,ht,hw,
+    Good.trapezoid ha hi hj (corner_sound hA hR h₀) (corner_sound hA hR h₁)
+      (corner_sound hA hR h₂) (corner_sound hA hR h₃) hh hl hr hd⟩
+
+theorem cheaper (hf : Funding b u L h l a w m e δ p) (hx : n≤p) :
+    Funding b u L h l a w m e δ n := by
+  refine { hf with extra := lt_of_le_of_lt ?_ hf.extra }
+  unfold debit
+  exact Nat.add_le_add_right (Nat.mul_le_mul_left _ (Nat.add_le_add_left hx _)) _
+
+structure Coupon where
+  a : ℕ
+  w : ℕ
+  l : ℕ
+  c : ℕ
+  block : Block
+  fst : Tiers
+  snd : Tiers
+
+def ready (b u : ℕ) : ℕ → List Coupon → Bool
+  | i,[] => decide ((b+u)*178382 ≤ i)
+  | i,z::zs => decide (z.a≤z.l) && z.block.passes b u z.a z.w z.l 0 z.c i &&
+      ready b u z.block.top zs
+
+def fitsOne (b u c v x y : ℕ) (z : Coupon) :=
+  let i := z.w/3
+  let j := 2*z.w/3
+  z.fst.test b u z.a z.w z.l z.block.scale x i j &&
+    z.snd.test c v z.a z.w z.l z.block.scale y i j &&
+    decide (z.fst.cost z.a z.w b u i j + z.snd.cost z.a z.w c v i j ≤ z.c)
+
+theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
+    (hf : zs.all (fitsOne b u c v x y)=true) (hx : Allows b u c v n x) (hy : Allows c v b u p y)
+    (hh : h≤983) (hl : i≤L) (ht : L<(b+c+(u+v))*178382) (hd : (131071+h)*(b+c)≤L) :
+    Twins b u n c v p L h := by
+  induction zs generalizing i with
+  | nil => rw [ready,decide_eq_true_eq] at hr;omega
+  | cons z zs ih =>
+    simp only [ready,Bool.and_eq_true,decide_eq_true_eq] at hr
+    rw [List.all_cons,Bool.and_eq_true] at hf
+    by_cases he : L≤z.block.top
+    · have ⟨ha,hb⟩ := coupon hr.1.1 hr.1.2 hh hl he hd
+      obtain ⟨hz,_⟩ := hf
+      simp only [fitsOne,Bool.and_eq_true,decide_eq_true_eq] at hz
+      exact ⟨_,_,_,_,_,_,_,_,_,_,_,_,hx,hy,hz.1.1,hz.1.2,ha,cheaper hb hz.2⟩
+    exact ih hr.2 hf.2 (by omega)
+
+def JointPlan (b u n c v p : ℕ) :=
+  Below b u (220+b) (95+u) n ∧ Below c v (220+c) (95+v) p ∧
+    ∀ L h : ℕ,h≤983 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178382 →
+      Twins b u n c v p L h
+
+theorem planned {zs : List Coupon} (hr : ready (b+c) (u+v) (131071*(b+c)) zs=true)
+    (hf : zs.all (fitsOne b u c v x y)=true)
+    (hc : Allows b u c v n x ∧ Allows c v b u p y ∧
+      Below b u (220+b) (95+u) n ∧ Below c v (220+c) (95+v) p) :
+    JointPlan b u n c v p := by
+  refine ⟨hc.2.2.1,hc.2.2.2,fun L h hh hd ht => available hr hf hc.1 hc.2.1 hh ?_ ht hd⟩
+  exact (Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hd
+
+end Aster71.Swell
+end
+end PairPlan

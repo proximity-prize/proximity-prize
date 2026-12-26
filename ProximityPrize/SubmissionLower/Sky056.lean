@@ -126,7 +126,7 @@ theorem short_eval (g : Decoders) (s z : K) (H : Raw) :
   down_eval (physicalPoint g s z) H
 theorem senses (hz : ∀ z ∈ Γ, eval (pair g s z) (down (includeRaw H)) = 0)
     (hb : ∀ z ∈ Γ, eval (pair g s z) (down (includeRaw (den H))) ≠ 0) :
-    Reads (pair g s) g Γ (down (includeRaw (den H))) (fun i => down (includeRaw (num H i))) 136440 := by
+    Reads (pair g s) g Γ (down (includeRaw (den H))) (fun i => down (includeRaw (num H i))) 136462 := by
   intro z hm i hi
   have he := hz z hm
   have hn := hb z hm
@@ -174,7 +174,7 @@ theorem exact_eval (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N
   simp only [turn,den,force,map_sub,map_mul,map_pow]
   linear_combination -eval x M*eval x (pderiv 0 F)*hz
 theorem correct (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N + eval x M * dX (x 0) = 0)
-    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136440) :
+    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136462) :
     eval x (num M N i) = eval x (den M) ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x (loss M N) = dX (eval x (den M)) := by
     apply mul_left_cancel₀ hb
@@ -284,7 +284,7 @@ theorem ladder (h : Bound M d 0 ![a,0]) (k : Bound N d 0 ![a,0]) (hd : 1 ≤ d) 
   exact descend_fit (fits_box (Nat.zero_le _) hU (den_tile h) (fun i _ => num_tile h k hd i))
 theorem senses (hz : ∀ z ∈ Γ, eval (short g s z) N + eval (short g s z) M * dX (short g s z 0) = 0)
     (hb : ∀ z ∈ Γ, eval (Still.pair g s z) (down (includeRaw (den M))) ≠ 0) :
-    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136440 := by
+    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136462 := by
   intro z hm i hi
   have he := hz z hm
   have hn := hb z hm
@@ -325,7 +325,7 @@ theorem panel_cost :
   refine (mixed_mono (hl.cons hc) hh hp hc (panel_le 4 300)).trans ?_
   rw [Radial.mixed_cube]
   norm_num
-theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5369) (hs : Δ ⊆ Γ)
+theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5391) (hs : Δ ⊆ Γ)
     (hm : Bound M 4 0 ![300,0]) (hn : Bound N 4 0 ![300,0])
     (hz : ∀ z ∈ Δ, eval (short g 0 z) N + eval (short g 0 z) M * dX (short g 0 z 0) = 0)
     (hb : ∀ z ∈ Δ, eval (short g 0 z) M ≠ 0) :
@@ -522,7 +522,7 @@ theorem scalar (q : Input r g Γ B₁ V₁ J a s) (hs : Δ ⊆ Γ) (hn : G ≠ 0
     omega
   have ht := q.value_small hs hn hu hv (ha.trans_lt (by decide)) he (by decide) (by decide) hc
   omega
-theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5369)
+theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5391)
     (hs : Δ ⊆ Γ) (hu : degreeOf 0 G ≤ 4) (hv : degreeOf 1 G = 1)
     (ha : degreeOf 2 G ≤ 300) (hb : degreeOf 3 G = 0) (hc : Counts g Δ G) :
     Δ.card ≤ 166000000000000 := by
@@ -650,10 +650,10 @@ def Heavy (H : R) (u v α β : ℕ) : Prop :=
   u ≤ wt (jetF slots) H ∧ v ≤ wt (idxF slots) H ∧
   α ≤ wt (seedF slots 0) H ∧ β ≤ wt (seedF slots 1) H
 def fits (u v α β n : ℕ) :=
-  n*u ≤ 88021 ∧ n*v ≤ 28892 ∧ n*α ≤ 3071999 ∧ n*β ≤ 264799
+  n*u ≤ 88021 ∧ n*v ≤ 28892 ∧ n*α ≤ 3119999 ∧ n*β ≤ 276799
 instance (u v α β n : ℕ) : Decidable (fits u v α β n) := by unfold fits;infer_instance
 def room (u v α β n : ℕ) : ℕ :=
-  jetSlots (88021-n*u) (28892-n*v) * ((3071999-n*α+1)*(264799-n*β+1))
+  jetSlots (88021-n*u) (28892-n*v) * ((3119999-n*α+1)*(276799-n*β+1))
 theorem Heavy.lower (hh : Heavy H u v α β) (hn : H ≠ 0) (n : ℕ) :
     n*u ≤ wt (jetF slots) (H^n) ∧ n*v ≤ wt (idxF slots) (H^n) ∧
     ∀ i, n*(![α,β] i) ≤ wt (seedF slots i) (H^n) := by
@@ -713,9 +713,14 @@ variable {F H : R} {i₀ : Fin 5}
 namespace DivisorBox
 variable {u v α β m : ℕ}
 open Iris71.Certificate (sumN)
+def clipRoom (a x : ℕ) := min (a*denominator) (6144*x)
+def ticket (a b w v : ℕ) : Prop :=
+  100000000*w*v < 1024*b*3*88024*denominator
+instance (a b w v : ℕ) : Decidable (ticket a b w v) := by unfold ticket; infer_instance
+def Tariff (a b : ℕ) := (a = 1024 ∧ b = 6430000) ∨ (a = 776 ∧ b = 6171249) ∨ (a = 638 ∧ b = 5782479)
 def Cheap (w u v α β : ℕ) : Prop :=
-  ∃ m : ℕ, ¬ fits u v α β (m+1) ∧
-    10000*6*w*sumN m (fun i => room u v α β (i+1)) < 639*3*88024*denominator
+  ∃ m : ℕ, ¬ fits u v α β (m+1) ∧ ∀ a b : ℕ, Tariff a b →
+    ticket a b w (sumN m (fun i => clipRoom a (room u v α β (i+1))))
 set_option maxRecDepth 90000
 set_option maxHeartbeats 32000000
 /-- A rectangular bound for all the jet dimensions with first argument
@@ -753,7 +758,7 @@ theorem jetSlots_bound {d₀ d₁ v₀ v₁ D V : ℕ}
 
 def roomCeiling (u v α β l r : ℕ) :=
   jetCeiling (88021-r*u) (88021-l*u) (28892-r*v) (28892-l*v) *
-    ((3071999-l*α+1)*(264799-l*β+1))
+    ((3119999-l*α+1)*(276799-l*β+1))
 
 theorem room_bound {l r n : ℕ} (hl : l ≤ n) (hr : n ≤ r) :
     room u v α β n ≤ roomCeiling u v α β l r := by
@@ -767,64 +772,72 @@ theorem room_bound {l r n : ℕ} (hl : l ≤ n) (hr : n ≤ r) :
     (Nat.succ_le_succ (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ hl) _))
     (Nat.succ_le_succ (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ hl) _))
 
-theorem batch_bound (n k : ℕ) :
-    sumN (n*k) (fun i => room u v α β (i+1)) ≤
-    sumN n (fun i => k*roomCeiling u v α β (i*k+1) (i*k+k)) := by
+theorem batch_bound (a n k : ℕ) :
+    sumN (n*k) (fun i => clipRoom a (room u v α β (i+1))) ≤
+    sumN n (fun i => k*clipRoom a (roomCeiling u v α β (i*k+1) (i*k+k))) := by
   rw [Iris71.Certificate.sumN_eq,Iris71.Certificate.sumN_eq]
   induction n with
   | zero => simp
   | succ n ih =>
     rw [Nat.succ_mul,sum_range_add,sum_range_succ]
     apply Nat.add_le_add ih
-    exact (sum_le_sum (g:=fun _ => roomCeiling u v α β (n*k+1) (n*k+k))
-      (s:=range k) fun i hi => room_bound (by omega)
-        (by have := mem_range.mp hi; omega)).trans (by simp)
+    exact (sum_le_sum (g:=fun _ => clipRoom a (roomCeiling u v α β (n*k+1) (n*k+k)))
+      (s:=range k) fun i hi => min_le_min le_rfl (Nat.mul_le_mul_left _ (room_bound (by omega)
+        (by have := mem_range.mp hi; omega)))).trans (by simp)
 
+def batchRoom (a u v α β n k : ℕ) :=
+  sumN n (fun i => k*clipRoom a (roomCeiling u v α β (i*k+1) (i*k+k)))
 theorem Cheap.batch {w : ℕ} (n k : ℕ) (he : ¬ fits u v α β (n*k+1))
-    (hs : 10000*6*w*sumN n (fun i => k*roomCeiling u v α β (i*k+1) (i*k+k)) <
-        639*3*88024*denominator) : Cheap w u v α β :=
-  ⟨n*k,he,lt_of_le_of_lt (Nat.mul_le_mul_left _ (batch_bound n k)) hs⟩
-
+    (hs : ticket 1024 6430000 w (batchRoom 1024 u v α β n k) ∧
+          ticket 776 6171249 w (batchRoom 776 u v α β n k) ∧
+          ticket 638 5782479 w (batchRoom 638 u v α β n k)) : Cheap w u v α β := by
+  refine ⟨n*k,he,fun a b hab => ?_⟩
+  have h : ticket a b w (batchRoom a u v α β n k) := by
+    rcases hab with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+    · exact hs.1
+    · exact hs.2.1
+    exact hs.2.2
+  exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (batch_bound a n k)) h
 theorem price52_0 : Cheap 52 120 0 0 0 := by
-  exact Cheap.batch 92 8 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 62 12 (by decide +kernel) (by decide +kernel)
 theorem price52_1 : Cheap 52 99 12 0 0 := by
   exact Cheap.batch 112 8 (by decide +kernel) (by decide +kernel)
 theorem price52_2 : Cheap 52 88 17 0 0 := by
-  exact Cheap.batch 91 11 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 84 12 (by decide +kernel) (by decide +kernel)
 theorem price52_3 : Cheap 52 82 19 0 0 := by
-  exact Cheap.batch 108 10 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 90 12 (by decide +kernel) (by decide +kernel)
 theorem price52_4 : Cheap 52 79 20 0 0 := by
-  exact Cheap.batch 112 10 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 93 12 (by decide +kernel) (by decide +kernel)
 theorem price52_5 : Cheap 52 76 21 0 0 := by
-  exact Cheap.batch 97 12 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 73 16 (by decide +kernel) (by decide +kernel)
 theorem price52_6 : Cheap 52 72 22 0 0 := by
   exact Cheap.batch 102 12 (by decide +kernel) (by decide +kernel)
 theorem price52_7 : Cheap 52 67 23 0 0 := by
-  exact Cheap.batch 126 10 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 105 12 (by decide +kernel) (by decide +kernel)
 theorem price52_8 : Cheap 52 62 24 0 0 := by
-  exact Cheap.batch 110 11 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 101 12 (by decide +kernel) (by decide +kernel)
 theorem price52_9 : Cheap 52 56 25 0 0 := by
-  exact Cheap.batch 116 10 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 97 12 (by decide +kernel) (by decide +kernel)
 theorem price52_10 : Cheap 52 49 26 0 0 := by
-  exact Cheap.batch 124 9 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 93 12 (by decide +kernel) (by decide +kernel)
 theorem price52_11 : Cheap 52 34 28 0 0 := by
-  exact Cheap.batch 104 10 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 86 12 (by decide +kernel) (by decide +kernel)
 theorem price52_12 : Cheap 52 6 31 0 0 := by
-  exact Cheap.batch 104 9 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 78 12 (by decide +kernel) (by decide +kernel)
 theorem price52_13 : Cheap 52 0 32 0 0 := by
   exact Cheap.batch 57 16 (by decide +kernel) (by decide +kernel)
 theorem price3_0 : Cheap 3 5 1 0 0 := by
-  exact Cheap.batch 138 128 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 111 160 (by decide +kernel) (by decide +kernel)
 theorem price3_1 : Cheap 3 4 1 0 6 := by
-  exact Cheap.batch 3144 7 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 1834 12 (by decide +kernel) (by decide +kernel)
 theorem price3_2 : Cheap 3 0 2 0 0 := by
-  exact Cheap.batch 19 768 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 15 1024 (by decide +kernel) (by decide +kernel)
 theorem price3_3 : Cheap 3 7 0 0 0 := by
-  exact Cheap.batch 79 160 (by decide +kernel) (by decide +kernel)
-theorem price3_4 : Cheap 3 0 0 0 25 := by
-  exact Cheap.batch 21 512 (by decide +kernel) (by decide +kernel)
-theorem price3_5 : Cheap 3 0 0 282 0 := by
-  exact Cheap.batch 37 300 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 53 240 (by decide +kernel) (by decide +kernel)
+theorem price3_4 : Cheap 3 0 0 0 31 := by
+  exact Cheap.batch 9 1024 (by decide +kernel) (by decide +kernel)
+theorem price3_5 : Cheap 3 0 0 301 0 := by
+  exact Cheap.batch 14 750 (by decide +kernel) (by decide +kernel)
 end DivisorBox
 end Iris71.Geo
 end
@@ -853,14 +866,14 @@ namespace DivisorBox
 variable {u v α β m : ℕ}
 variable {w h : ℕ}
 open Iris71.Certificate (sumN sumN_eq)
-theorem icount (rows : Layers μ) (m L₀ W : ℕ) (cap : ℕ → ℚ)
+theorem icount (rows : Layers μ) (a : ℕ) (m L₀ W : ℕ) (cap : ℕ → ℚ)
     (hc : ∀ i, 0 ≤ cap i)
     (ha : ∀ i < rows.n, L₀+m*W ≤ i → rows.R i ≤ 0)
-    (hb : ∀ j < m, ∀ i < rows.n, L₀+j*W ≤ i → rows.R i ≤ cap j) :
-    μ * rows.scale ≤ L₀ + (W:ℚ)*∑ j ∈ range m, cap j := by
-  let f := fun i => if i < rows.n then rows.R i else 0
-  have first : ∑ i ∈ range rows.n, rows.R i ≤ ∑ i ∈ range (L₀+m*W), f i := by
-    rw [show (∑ i ∈ range rows.n, rows.R i) = ∑ i ∈ range rows.n, f i from
+    (hb : ∀ j < m, ∀ i < rows.n, L₀+j*W ≤ i → min (a:ℚ) (1024*rows.R i) ≤ cap j) :
+    (∑ i ∈ range rows.n, min (a:ℚ) (1024*rows.R i)) ≤ a*(L₀:ℚ) + (W:ℚ)*∑ j ∈ range m, cap j := by
+  let f := fun i => if i < rows.n then min (a:ℚ) (1024*rows.R i) else 0
+  have first : ∑ i ∈ range rows.n, min (a:ℚ) (1024*rows.R i) ≤ ∑ i ∈ range (L₀+m*W), f i := by
+    rw [show (∑ i ∈ range rows.n, min (a:ℚ) (1024*rows.R i)) = ∑ i ∈ range rows.n, f i from
       sum_congr rfl (fun i hi => (if_pos (mem_range.mp hi)).symm)]
     rcases le_total rows.n (L₀+m*W) with h|h
     · apply sum_le_sum_of_subset_of_nonneg (range_mono h)
@@ -868,23 +881,23 @@ theorem icount (rows : Layers μ) (m L₀ W : ℕ) (cap : ℕ → ℚ)
       simp [f,mt mem_range.mpr hi]
     have hs := sum_le_sum_of_subset_of_nonneg (f:=fun i => -f i) (range_mono h) (by
       intro i hi hi'
-      rw [neg_nonneg,show f i = rows.R i from if_pos (mem_range.mp hi)]
-      exact ha _ (mem_range.mp hi) (le_of_not_gt (mt mem_range.mpr hi')))
+      rw [neg_nonneg,show f i = min (a:ℚ) (1024*rows.R i) from if_pos (mem_range.mp hi)]
+      exact (min_le_right _ _).trans (mul_nonpos_of_nonneg_of_nonpos (by norm_num) (ha _ (mem_range.mp hi) (le_of_not_gt (mt mem_range.mpr hi')))))
     simpa only [sum_neg_distrib,neg_le_neg_iff] using hs
   have aux (k : ℕ) (hk : k ≤ m) :
-      ∑ i ∈ range (L₀+k*W), f i ≤ L₀+(W:ℚ)*∑ j ∈ range k, cap j := by
+      ∑ i ∈ range (L₀+k*W), f i ≤ a*(L₀:ℚ)+(W:ℚ)*∑ j ∈ range k, cap j := by
     induction k with
     | zero =>
       simp only [zero_mul,add_zero,sum_range_zero,mul_zero]
       calc
-        _ ≤ ∑ _ ∈ range L₀, (1:ℚ) := by
+        _ ≤ ∑ _ ∈ range L₀, (a:ℚ) := by
           apply sum_le_sum
           intro i _
           unfold f
           split
-          · exact rows.upper _ ‹_›
-          norm_num
-        _ = _ := by simp
+          · exact min_le_left _ _
+          exact Nat.cast_nonneg _
+        _ = _ := by simp [mul_comm]
     | succ k ih =>
       rw [Nat.succ_mul,← Nat.add_assoc,sum_range_add,sum_range_succ,mul_add,← add_assoc]
       refine add_le_add (ih (by omega)) ?_
@@ -897,10 +910,21 @@ theorem icount (rows : Layers μ) (m L₀ W : ℕ) (cap : ℕ → ℚ)
           · exact hb k hk _ ‹_› (Nat.le_add_right _ _)
           exact hc _
         _ = _ := by simp
-  exact rows.total.trans (first.trans (aux m le_rfl))
+  exact first.trans (aux m le_rfl)
 def RankPay (x : ℕ) : ℚ := 6*(x:ℚ)/denominator
+def Reserve (rows : Layers μ) (z : ℚ) : Prop :=
+  z < μ ∧ ∃ a b, Tariff a b ∧
+    ((a:ℚ)*z+1024*((b:ℚ)/100000000))*rows.scale ≤
+    ∑ i ∈ range rows.n, min (a:ℚ) (1024*rows.R i)
+theorem reserve_full (rows : Layers μ) (hm : z+643/10000 ≤ μ) : Reserve rows z := by
+  refine ⟨by linarith only [hm],1024,6430000,Or.inl ⟨rfl,rfl⟩,?_⟩
+  have he (i : ℕ) (hi : i ∈ range rows.n) : min ((1024:ℕ):ℚ) (1024*rows.R i) = 1024*rows.R i :=
+    min_eq_right (by push_cast; linarith only [rows.upper i (mem_range.mp hi)])
+  rw [sum_congr rfl he,← mul_sum]
+  push_cast
+  linarith only [rows.total,mul_le_mul_of_nonneg_right hm rows.pos.le]
 theorem Cheap.contra (ht : Cheap w u v α β) (hh : 0 < h)
-    (hs : rows.scale = (3*h*88024:ℕ)) (hz : 0 ≤ z) (hm : z+639/10000 ≤ μ)
+    (hs : rows.scale = (3*h*88024:ℕ)) (hz : 0 ≤ z) (hm : Reserve rows z)
     (hb : ∀ i < rows.n, 0 < rows.R i → ∀ j : ℕ,
       z*rows.scale+(j:ℚ)*(w*h:ℕ) < (i:ℚ)+1 →
       fits u v α β (j+1) ∧ rows.R i ≤ RankPay (room u v α β (j+1))) : False := by
@@ -913,25 +937,35 @@ theorem Cheap.contra (ht : Cheap w u v α β) (hh : 0 < h)
       have hy : (L₀:ℚ)+j*(w*h:ℕ) ≤ i := by exact_mod_cast hx
       linarith only [hy,hu])
   have hd : 0 < (denominator:ℚ) := by exact_mod_cast (show 0 < denominator by decide)
-  have nn (j : ℕ) : 0 ≤ RankPay (room u v α β (j+1)) := by unfold RankPay; positivity
-  have bound := icount rows m L₀ (w*h) _ nn (by
+  obtain ⟨_,a,b,hab,ht⟩ := hm
+  let cost := fun j => clipRoom a (room u v α β (j+1))
+  have nn (j : ℕ) : 0 ≤ (cost j:ℚ)/denominator := by positivity
+  have bound := icount rows a m L₀ (w*h) _ nn (by
     intro i hi hx
     exact le_of_not_gt fun hr => hf (step m i hi hr hx).1) (by
     intro j _ i hi hx
     rcases le_or_gt (rows.R i) 0 with hr|hr
-    · exact hr.trans (nn j)
-    exact (step j i hi hr hx).2)
-  have he := (mul_le_mul_of_nonneg_right hm rows.pos.le).trans bound
-  rw [add_mul] at he
-  have hh₁ := le_of_add_le_add_left (he.trans (add_le_add_left hl _))
-  simp only [RankPay,← Finset.sum_div,← mul_sum,hs] at hh₁
-  let S := sumN m (fun j => room u v α β (j+1))
-  have hS : ∑ j ∈ range m, (room u v α β (j+1):ℚ) = (S:ℚ) := by
-    unfold S;rw [sumN_eq,Nat.cast_sum]
-  rw [hS,← mul_div_assoc,le_div_iff₀ hd] at hh₁
-  have hh₂ : 10000*6*(w:ℚ)*S < 639*3*88024*(denominator:ℚ) := by exact_mod_cast hc
+    · exact (min_le_right _ _).trans ((mul_nonpos_of_nonneg_of_nonpos (by norm_num) hr).trans (nn j))
+    have h := (step j i hi hr hx).2
+    unfold RankPay at h
+    apply (le_div_iff₀ hd).mpr
+    unfold cost clipRoom
+    rw [Nat.cast_min,Nat.cast_mul,Nat.cast_mul,min_mul_of_nonneg _ _ hd.le]
+    apply min_le_min le_rfl
+    push_cast
+    linarith only [(le_div_iff₀ hd).mp h])
+  have he := ht.trans bound
+  rw [add_mul,mul_assoc] at he
+  have hh₁ := le_of_add_le_add_left (he.trans
+    (add_le_add_left (mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg a)) _))
+  rw [← sum_div,hs] at hh₁
+  let S := sumN m cost
+  have hS : ∑ j ∈ range m, (cost j:ℚ) = (S:ℚ) := by unfold S;rw [sumN_eq,Nat.cast_sum]
+  rw [hS,← mul_div_assoc _ (S:ℚ),le_div_iff₀ hd] at hh₁
+  have good : 100000000*(w:ℚ)*S < 1024*(b:ℚ)*3*88024*denominator := by
+    exact_mod_cast (show 100000000*w*S < 1024*b*3*88024*denominator from hc a b hab)
   push_cast at hh₁
-  linarith only [hh₁,mul_lt_mul_of_pos_right hh₂ (show 0 < (h:ℚ) by positivity)]
+  linarith only [hh₁,mul_lt_mul_of_pos_right good (show 0 < (h:ℚ) by positivity)]
 end DivisorBox
 end Iris71.Geo
 end
@@ -968,7 +1002,7 @@ variable {D : ℕ} {t : ℚ}
 theorem Force.heavy (hf : Force N t D H) (hd : D ≤ b₀*(w*h))
     (s₀ : Supply g w₀ Γ h U₁) (sc : Scale h a₀ b₀) (sa : Pattern U₁ h rows)
     (sn : N = sc.net g w₀ Γ)
-    (hz : 0 ≤ z) (hm : z+639/10000 ≤ μ) (hx : t ≤ z*unitC (3*h*b₀))
+    (hz : 0 ≤ z) (hm : Reserve rows z) (hx : t ≤ z*unitC (3*h*b₀))
     (ht : Cheap w u v α β) : ¬Heavy H u v α β := by
   intro hh
   subst N
@@ -1124,7 +1158,7 @@ structure Tight (N : Net Ω (Fin 5)) (t : ℚ) (G C : ℕ) : Prop where
   forbid : ∀ {H u v α β}, Force N t C H → Cheap 3 u v α β → ¬ Heavy H u v α β
   reserve : ∀ {H u v α β}, Force N t G H → Cheap 52 u v α β → ¬ Heavy H u v α β
 theorem tight (s₀ : Supply g w₀ Γ h U₁) (sc : Scale h a₀ b₀) (sa : Pattern U₁ h rows)
-    (hz : 0 ≤ z) (hm : z+639/10000 ≤ μ) (hw : 3*a₀ ≤ b₀*52) :
+    (hz : 0 ≤ z) (hm : Reserve rows z) (hw : 3*a₀ ≤ b₀*52) :
     Tight (sc.net g w₀ Γ) (z*unitC (3*h*b₀)) (3*h*a₀) (3*h*b₀) := by
   let L := sc.net g w₀ Γ
   have hh : 0 < h := by have := sc.low;omega
@@ -1151,7 +1185,7 @@ theorem tight (s₀ : Supply g w₀ Γ h U₁) (sc : Scale h a₀ b₀) (sa : Pa
         (fun i hi => by have : i=0 := by omega
                         subst i;exact hl)
     obtain ⟨f,hf,hn⟩ := L.attain (show (⊥ : Ideal R) ≠ ⊤ from bot_ne_top)
-    exact ⟨L.top ⊥,L.top_le _,(lt_div_iff₀ sc.factor_pos).mp (by linarith only [bound,hm]),
+    exact ⟨L.top ⊥,L.top_le _,(lt_div_iff₀ sc.factor_pos).mp (by linarith only [bound,hm.1]),
       f,hf,by simpa using hn,sc.box _ _ _ _ hf⟩
   · intro H u v α β hf hc
     exact hf.heavy (by rw [mul_comm (3*h)]) s₀ sc sa rfl hz hm le_rfl hc
@@ -1331,11 +1365,11 @@ open Koala6971.Order2 (Source2)
 variable {g : Decoders} {w₀ : K} {Γ : Finset K} {h : ℕ} {U₁ : Submodule K1_14.L Source2}
 variable {J₁ : Ideal R} {Γ' : Finset K} {τ : ℚ}
 open Iris71.Dual (Charged Active Frame Allocation Sheet Curve θ)
-def allowance (x y : ℚ) := 562000000000*x+41000000000*y
+def allowance (x y : ℚ) := 587000000000*x+42000000000*y
 theorem allowance_nn {y : ℚ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     0 ≤ allowance x y := by unfold allowance;positivity
 theorem allowance_sum (ha : (∑ i ∈ U₀, w i) ≤ 1496) (hb : (∑ i ∈ U₀, t i) ≤ 1496) :
-    (∑ i ∈ U₀, allowance (w i) (t i)) ≤ 905/1000*Census.scale := by
+    (∑ i ∈ U₀, allowance (w i) (t i)) ≤ 942/1000*Census.scale := by
   simp only [allowance,sum_add_distrib,← mul_sum,Census.scale]
   linarith only [ha,hb]
 theorem direct_limit (q : Charged c ρ) (hh : ρ.H ≤ 1500) (hj : ρ.J ≤ 1500) :

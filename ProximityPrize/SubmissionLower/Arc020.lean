@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionLower.PlaneCap
+import ProximityPrize.SubmissionLower.Slateord7_3
+import ProximityPrize.SubmissionLower.PlaneCurve
 import ProximityPrize.SubmissionLower.SurfaceReduced
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc019
@@ -198,25 +199,28 @@ variable {E J : Type} [Field E]
 
 variable {p₀ q₀ s s₁ s₂ κ ε τ f σ : ℚ} {l v : ℕ}
 
-structure Gate (a w b u r t z n m : ℕ) (s f κ ε τ σ : ℚ) : Prop where
+variable {L₀ : ℕ}
+
+structure Gate (a w b u r t z n m L₀ : ℕ) (s f κ ε τ σ : ℚ) : Prop where
   first : 33*(vRate u:ℚ) ≤ s
   second : 40*(b:ℚ) ≤ s+40
   pos : 0 < costH b u s
   cap : costM b u s b u ≤ κ
   horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
   vertical : ((w+3:ℕ):ℚ) ≤ τ*vRate u
-  margin : 117120*costM b u s (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f
+  margin : 117200*costM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
   valid : Valid (costH b u s) (costM b u s b u) (costM b u s r t)
     (costM b u s (a+3) (w+3) + ε + z*costM b u s r t) (density f n)
-    a m (occupancy a w b u r t z a) κ σ
+    (depthBound a r z L₀) m (occupancy a w b u r t z a) κ σ
+  size : a ≤ 144500
 
 namespace Gate
 
-theorem blend (h₁ : Gate a w l u r t z n m s₁ f κ ε τ σ)
-    (h₂ : Gate a w v u r t z n m s₂ f κ ε τ σ)
+theorem blend (h₁ : Gate a w l u r t z n m L₀ s₁ f κ ε τ σ)
+    (h₂ : Gate a w v u r t z n m L₀ s₂ f κ ε τ σ)
     (hp : 0 ≤ p₀) (hq : 0 ≤ q₀) (hs : p₀+q₀ = 1)
     (hb : (b:ℚ) = p₀*l+q₀*v) (he : s = p₀*s₁+q₀*s₂) :
-    Gate a w b u r t z n m s f κ ε τ σ := by
+    Gate a w b u r t z n m L₀ s f κ ε τ σ := by
   have hh := costH_blend hs hb he u
   have hk := self_blend hs hb he u
   have hm := costM_blend hs hb he u (a+3) (w+3)
@@ -227,17 +231,17 @@ theorem blend (h₁ : Gate a w l u r t z n m s₁ f κ ε τ σ)
     blend_le h₁.horizontal h₂.horizontal hp hq (blend_const hs _) ?_,h₁.vertical,
     blend_le h₁.margin h₂.margin hp hq ?_ (blend_const hs _),
     Valid.blend h₁.valid h₂.valid hp hq hs h₀ h₁.pos h₂.pos hh hk
-      (costM_blend hs hb he ..) (center_blend hs hb he ..) (occupancy_blend hp hq hs hb ..)⟩
+      (costM_blend hs hb he ..) (center_blend hs hb he ..) (occupancy_blend hp hq hs hb ..),h₁.size⟩
   · rw [hb];ring
   · rw [he];linarith only [hs]
   · rw [he];ring
   rw [hm];ring
 
-variable (h : Gate a w b u r t z n m s f κ ε τ σ)
+variable (h : Gate a w b u r t z n m L₀ s f κ ε τ σ)
 include h
 
-theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 209)
-    (hl : 1 ≤ l) (hl' : l ≤ 209) (he : l*s = j) :
+theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 220)
+    (hl : 1 ≤ l) (hl' : l ≤ 220) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, Gauge B b u l s := by
   apply gauge hu hb h.first _ hl hl' he
   rcases b with _|b
@@ -289,12 +293,12 @@ variable {E J : Type} [Field E]
 variable {s κ ε τ f σ : ℚ} {l v : ℕ}
 
 def Licensed (a w b u r t z n : ℕ) (f σ : ℚ) : Prop :=
-  ∃ (B : Box Coord) (l m : ℕ) (s κ ε τ : ℚ),
-    b ≤ m ∧ 0 < ε ∧ 0 ≤ τ ∧ Gauge B b u l s ∧ Gate a w b u r t z n m s f κ ε τ σ
+  ∃ (B : Box Coord) (l m L₀ : ℕ) (s κ ε τ : ℚ),
+    b ≤ m ∧ 0 < L₀ ∧ L₀ ≤ b ∧ 0 < ε ∧ 0 ≤ τ ∧ Gauge B b u l s ∧ Gate a w b u r t z n m L₀ s f κ ε τ σ
 
-theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 209) :
+theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 220) :
     ∃ (p q : ℚ) (i j : ℕ),0 ≤ p ∧ 0 ≤ q ∧ p+q=1 ∧ (b:ℚ)=p*l+q*v ∧
-      1 ≤ i ∧ i ≤ 209 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
+      1 ≤ i ∧ i ≤ 220 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
   rcases lt_or_eq_of_le (hl.trans hv) with ht|ht
   · have h₀ : (0:ℚ) < (v:ℚ)-l := sub_pos.mpr (by exact_mod_cast ht)
     have h₁ : (l:ℚ) ≤ b := by exact_mod_cast hl
@@ -313,18 +317,18 @@ theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 209)
   exact ⟨1,0,1,s₁,by decide,by decide,by norm_num,by simp [he],
     by decide,by decide,by simp⟩
 
-theorem Licensed.between {s₁ s₂ : ℕ}
-    (h₁ : Gate a w l u r t z n v (s₁:ℚ) f κ ε τ σ)
-    (h₂ : Gate a w v u r t z n v (s₂:ℚ) f κ ε τ σ)
+theorem Licensed.between {s₁ s₂ : ℕ} (hl₀ : 0 < l)
+    (h₁ : Gate a w l u r t z n v l (s₁:ℚ) f κ ε τ σ)
+    (h₂ : Gate a w v u r t z n v l (s₂:ℚ) f κ ε τ σ)
     (hε : 0 < ε) (hτ : 0 ≤ τ)
-    (hu : 3 ≤ u) (hc : v ≤ 209) (hl : l ≤ b) (hv : b ≤ v) :
+    (hu : 3 ≤ u) (hc : v ≤ 220) (hl : l ≤ b) (hv : b ≤ v) :
     Licensed a w b u r t z n f σ := by
   obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
   have hh := Gate.blend h₁ h₂ hp hq hs hb rfl
   obtain ⟨B,l,hg⟩ := hh.gauge_for hu (hv.trans hc) hi hi' he
-  exact ⟨B,l,_,_,_,_,_,hv,hε,hτ,hg,hh⟩
+  exact ⟨B,l,_,_,_,_,_,_,hv,hl₀,hl,hε,hτ,hg,hh⟩
 
-theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 209) :
+theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 220) :
     ∃ B : Box Coord,∃ l,Gauge B b u l (originRate b u) := by
   have h₁ : 33*vRate u ≤ originRate b u := le_max_left ..
   have h₂ : 40*(b-1) ≤ originRate b u := le_max_right ..
@@ -357,22 +361,22 @@ variable {E J : Type} [Field E]
 variable {s κ ε τ f σ : ℚ} {l : ℕ} {P : ℕ → MvPolynomial Coord E → Prop}
   [Infinite E]
 
-theorem Gate.deny (h : Gate a w b u r t z n m s f κ ε τ σ)
+theorem Gate.deny {L₀ : ℕ} (h : Gate a w b u r t z n m L₀ s f κ ε τ σ)
     (hh : Supply T y a w a P σ) (hp : Prior D T y a w r t z)
-    (he : 0 < ε) (hτ : 0 ≤ τ) (hm : b ≤ m)
+    (he : 0 < ε) (hτ : 0 ≤ τ) (hm : b ≤ m) (hl₀ : 0 < L₀) (hb₀ : L₀ ≤ b)
     (hg : Gauge B b u l s)
     (ht : Tested B H b u l S y e f κ)
     (hS : S ⊆ T) (hn : S.card = n) (hS' : S.Nonempty)
     (hD : ∀ x ∈ S,eval (y x) D ≠ 0) : False := by
   subst n
   have h₀ : 0 < strength B l b u := hg.volume_eq.symm ▸ h.pos
-  have h₁ := hh.account ht hp hS hD (h.fit hg hτ he) h₀
+  have h₁ := hh.account hl₀ hb₀ h.size ht hp hS hD (h.fit hg hτ he) hS' h₀
   have h₂ := h.valid S e hS' (fun x hx =>
     ⟨ht.positive x hx,(ht.orders x hx).upper.trans (le_trans (by
       have hd := ht.model.degree
       rw [hg.first,one_weight] at hd
       exact hd.le) hm)⟩) ht.budget
-  simp only [sheets,center,hg.volume_eq,hg.mixed_eq] at h₁
+  simp only [center,hg.volume_eq,hg.mixed_eq] at h₁
   exact h₂.not_ge h₁
 
 theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
@@ -384,8 +388,8 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ}, Band B H b u (sRate b u) (vRate u) l →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117120/(l:ℚ))) : False := by
-  obtain ⟨B,l,m,s,κ,ε,τ,hm,hε,hτ,hg,ha'⟩ := h
+        B.Scene H S y e (f/(l:ℚ)^2) (117200/(l:ℚ))) : False := by
+  obtain ⟨B,l,m,L₀,s,κ,ε,τ,hm,hl₀,hb₀,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
   have hsum : 0 < ∑ x ∈ S,e x := sum_pos hv hS'
@@ -393,7 +397,7 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
     ⟨hH.model hg.toRoom,ha,hd,hg.speed.pos,hf,
       hc (hg.band hH hi) e (fun x _ => (he x).contact) hsum,fun x _ => he x,hv,
       (hg.mixed_eq _ _).le.trans ha'.cap⟩
-  exact ha'.deny hh hp hε hτ hm hg ht hS hn hS' hD
+  exact ha'.deny hh hp hε hτ hm hl₀ hb₀ hg ht hS hn hS' hD
 
 end Aster71.Layers
 end
@@ -593,7 +597,7 @@ theorem TypeCap.lower_count
     (hr : r.Valid b.d) (hd : PhysicalBase k d ι n) (h₀ : ShortEq k R)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hu : 0 < u₀) (h3 : 3 ∉ R.vars)
-    (hb : b₀ ≤ y) (hdeg : y ≤ 209) (hs : 2*(y-1) ≤ s)
+    (hb : b₀ ≤ y) (hdeg : y ≤ 220) (hs : 2*(y-1) ≤ s)
     (hv : 2*u₀-1 ≤ v₀) (hw : v₀ < s) :
     (T.card:ℚ) ≤ projectedCost y u₀ s v₀ := by
   obtain ⟨i,hi,ha⟩ := hc.active_last
@@ -638,8 +642,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 48460447576262556881664116/46363
-def shortSum : ℚ := 17698882640597262103/46363
+def longSum : ℚ := 45897032227959520331052916/46328
+def shortSum : ℚ := 17347478859657902084/46328
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -667,7 +671,7 @@ structure Full (f : Family) (y : K → Coord → E)
     (H : MvPolynomial Coord E) (b u : ℕ) (S : Finset K) : Prop
     extends Incidence f y H b u S where
   active : 3 ∈ H.vars
-  small : b ≤ 209
+  small : b ≤ 220
 
 theorem Incidence.restrict (h : Incidence f y H b u T) (hS : S ⊆ T) (hne : S.Nonempty) :
     Incidence f y H b u S :=
@@ -680,7 +684,7 @@ theorem Concrete.jets_at (g : Concrete k f y) (hS : S ⊆ f.labels) :
 
 theorem Incidence.projected (h : Incidence f y H b u T) (g : Concrete k f y)
     (hpoly : PolyBox k q H) (hq : q ≤ 1100000000)
-    (hu : 0 < u) (h₀ : 3 ∉ H.vars) (hb : b ≤ m) (hm : m ≤ 209)
+    (hu : 0 < u) (h₀ : 3 ∉ H.vars) (hb : b ≤ m) (hm : m ≤ 220)
     (hw : 2*u-1 < 2*(m-1)) :
     (T.card:ℚ) ≤ projectedCost m u (↑(2*(m-1):ℕ)) (↑(2*u-1:ℕ)) :=
   h.toTypeCap.lower_count (g.jets_at h.inside) g.rates g.properties
@@ -697,10 +701,10 @@ theorem restrict (hS : S ⊆ T) (hne : S.Nonempty) : Full f y H b u S :=
 theorem low : 3 ≤ u := h.mem_index h.active
 
 theorem derivative : pderiv 3 H ≠ 0 :=
-  active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 209 < 2130706433))) h.active
+  active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 220 < 2130706433))) h.active
 
 theorem unit (g : Setup f y) (hg : Gauge B b u l s) :
-    B.Scene H T y (fun _ => 1) (117120^2/(l:ℚ)^2) (117120/(l:ℚ)) :=
+    B.Scene H T y (fun _ => 1) (117200^2/(l:ℚ)^2) (117200/(l:ℚ)) :=
   (hg.band h.toTypeCap h.active).unit g.rates (by decide)
     (g.jets.sub h.inside le_rfl) h.vanishes h.nonempty
 
@@ -731,16 +735,16 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def slice (b u a w : ℕ) : ℚ :=
-  (117120^2/720)*costM b u (originRate b u) a w
+  (117200^2/720)*costM b u (originRate b u) a w
 
 def discard (b u : ℕ) : ℚ := slice b u b u
 
 theorem Gauge.convert (h : Gauge B b u l (originRate b u)) (a w : ℕ) :
-    (117120^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
+    (117200^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
   rw [slice,←h.mixed_eq,←renormalize h.speed.pos]
   ring
 
-theorem slice_pos (hu : 3 ≤ u) (hb : b ≤ 209) (a w : ℕ) : 0 ≤ slice b u a w := by
+theorem slice_pos (hu : 3 ≤ u) (hb : b ≤ 220) (a w : ℕ) : 0 ≤ slice b u a w := by
   obtain ⟨B,l,hg⟩ := origin_gauge hu hb
   rw [slice,←hg.mixed_eq]
   exact mul_nonneg (by positivity) (charge_nonneg hg.toRoom ..)
@@ -811,14 +815,17 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def Plain (b u r t z n : ℕ) :=
-  Licensed 144500 63000 b u r t z n (117120^2) longSum
+  Licensed 144500 63000 b u r t z n (117200^2) longSum
 
 def tierFee (u : ℕ) : ℕ :=
-  if 51 ≤ u ∧ u ≤ 90 then 6035000000 else 7630000000
+  if 15 ≤ u ∧ u ≤ 95 then max (Trace.price (vRate u)) 6102549800 else 7650000000
 
 theorem tier_pos (u : ℕ) : 0 < (tierFee u:ℚ) := by
   unfold tierFee
-  split <;> norm_num
+  split
+  · unfold Trace.price Trace.buffer
+    positivity
+  norm_num
 
 def Afford (b u r t z n : ℕ) :=
   Plain b u r t z n ∨
@@ -876,12 +883,13 @@ theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 r t z)
     have hn' := g.properties.length
     have hx' := g.rates.bounds.2.2.1
     have hs' := hb.small
-    exact hj.reduced hb.speed hι g.properties.deriv g.properties.char g.rates
+    refine (hj.wide_reduced (cut:=false) hb.speed hι g.properties.deriv g.properties.char g.rates
       (by omega) g.properties.upper g.rates.ceiling hb.scale hb.multiple
       (hb.speed.vertical.trans hb.room.flat.le)
       (by unfold sRate vRate;omega) (by unfold vRate;omega) (by unfold sRate vRate;omega)
       hb.law hb.deg hb.indexSpeed (by unfold sRate vRate;omega) hb.active hb.small hu.2 hb.prime hR hm
-      ⟨F,hF,hdeg.trans (by decide),hfw,hsf,hv⟩
+      ⟨F,hF,hdeg.trans (by decide),hfw,(by simp),hsf,hv⟩).mono ?_
+    exact div_le_div_of_nonneg_right (Nat.cast_le.mpr ((Trace.fresh_le _ _).trans (le_max_left _ _))) (by positivity)
   exact hb.solid g.rates g.properties hj hR hm ⟨F,hF,hdeg.trans (by decide),hsf,hv⟩
 
 end Full
@@ -1300,19 +1308,19 @@ variable {W : Trial}
 
 def price (W : Trial) (u : ℕ) := W.c*u*1000000000000
 def limit (W : Trial) (u : ℕ) := W.limits[u-3]?.getD 0
-def width (W : Trial) := 209-W.r
+def width (W : Trial) := 220-W.r
 
 def Conditions (W : Trial) (b u : ℕ) :=
-  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 209 ∧ u+W.t ≤ 90
+  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 220 ∧ u+W.t ≤ 95
 
 structure Checked (W : Trial) : Prop where
   rate : 0 < W.c
-  project : ∀ u : ℕ,0 < u → u+W.t ≤ 90 →
+  project : ∀ u : ℕ,0 < u → u+W.t ≤ 95 →
     2*u-1 < 2*(W.width-1) ∧
     projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u
   localPrice : ∀ b u, W.Conditions b u → W.limit u < b →
     Afford b u W.r W.t W.z (W.price u)
-  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 209 → 2*u+W.t ≤ 90 →
+  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 220 → 2*u+W.t ≤ 95 →
     discard b u < W.price (2*u) ∨ Plain b u W.r W.t W.z (W.price (2*u))
 
 theorem price_mono (W : Trial) (hu : u ≤ v) : W.price u ≤ W.price v :=
@@ -1330,7 +1338,7 @@ theorem Checked.positive (h : Checked W) (hu : 0 < u) : 0 < W.price u := by
 theorem Checked.full (h : Checked W) (g : Concrete k f y)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hh : Incidence f y H b u T) (hu : 0 < u)
-    (hb : b+W.r ≤ 209) (hw : u+W.t ≤ 90) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 220) (hw : u+W.t ≤ 95) (hx : W.price u ≤ T.card) :
     Full f y H b u T := by
   refine ⟨hh,?_,by omega⟩
   by_contra hn
@@ -1375,7 +1383,7 @@ local notation "ρ" => MvPolynomial.map (σ:=Coord) (algebraMap E L)
 theorem descent (h : W.Checked) (g : Setup f y) (hh : Full f y H b u T)
     (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hb : b+W.r ≤ 209) (hw : u+W.t ≤ 90) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 220) (hw : u+W.t ≤ 95) (hx : W.price u ≤ T.card) :
     Prime (ρ H) := by
   by_contra hn
   obtain ⟨P,hP,hp'⟩ := first_factor (L:=L) hh.toTypeCap
@@ -1395,7 +1403,7 @@ theorem descent (h : W.Checked) (g : Setup f y) (hh : Full f y H b u T)
 theorem focus (h : W.Checked) (g : Concrete k f y) (hh : Incidence f y H b u T)
     (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hu : 0 < u) (hb : b+W.r ≤ 209) (hw : u+W.t ≤ 90)
+    (hu : 0 < u) (hb : b+W.r ≤ 220) (hw : u+W.t ≤ 95)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hx : W.price u ≤ T.card) :
     Full f y H b u T ∧ Accessible (Ideal.span {H}) ∧ b ≤ W.limit u := by

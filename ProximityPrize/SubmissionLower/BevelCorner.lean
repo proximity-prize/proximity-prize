@@ -1,88 +1,216 @@
-import ProximityPrize.SubmissionLower.BevelMeter
+-- ElevenShape
+import ProximityPrize.SubmissionLower.Slateord6_3
+import ProximityPrize.SubmissionLower.Slateord6_20
+import ProximityPrize.SubmissionLower.Slateord6_2
+import ProximityPrize.SubmissionLower.Slateord9_22
 
+set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 16000
+section ElevenShape
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.Bevel
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Layers Raw Census
 open scoped Classical Pointwise
 local notation "Coord" => Fin 4
 
-variable {K₀ : Type} [Field K₀] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
-  {F G H Q R : Form K₀} {x y : Shape} {α β : K₀}
-local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial K₀)
-local notation "xx" => MvPolynomial.X (R:=Polynomial K₀) (σ:=Coord)
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
+namespace Triple.Eleven
+local notation "pd" => MvPolynomial.pderiv
 
-open Swell Biv
-variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
+variable [CharP k 2130706433]
+open Aster71.Bevel
 
-open Banner
-variable {k i' h' k' : ℕ}
-def GoodB (b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h : ℕ) :=
-  let n := limitAt (131071+h) L m e
-  debitC l a w z q₀ L₀ t₀ r₀ L₁ b u n h δ c < creditC l a w z q₀ L₀ t₀ r₀ L₁ b u n L h
+theorem six_left (hx : x∈H.support) (h₀ : x 0=2) (h₁ : x 1=6) (h₂ : x 2=0) (h₃ : x 3=0) :
+    iter 0 2 (iter 1 6 H) ≠ 0 := by
+  have he : x = (0:Shape) + Finsupp.single 0 2 + Finsupp.single 1 6 := by
+    ext i;fin_cases i <;> simp [h₀,h₁,h₂,h₃]
+  have hn := mem_support_iff.mp hx
+  rw [he] at hn
+  have hh := nonzero_after 0 (by simp) (nonzero_after 1 (by simp) hn)
+  intro hz
+  exact hh (by simp [hz])
 
-theorem GoodB.linear (hp : 0<p+q)
-    (hj : OnLine p q i j k) (hh : OnLine p q i' h' k')
-    (hi : allowed (131071+i') i m e) (hd : allowed (131071+h') j m e)
-    (hk : allowed (131071+k') k m e)
-    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i i') (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c k k') :
-    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j h' := by
-  have ht := hj.limits ((OnLine.fixed p q 131071).add hh) hi hd hk
-  have hr := ((((((ht.right (Bevel.count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))).add
-    (OnLine.fixed p q (131071*Bevel.degree a w z q₀ L₀))).add (hh.right (Bevel.depth a w z q₀ L₀))).add
-    (OnLine.fixed p q (262144*δ))).add (OnLine.fixed p q c)).scale (l+1)).add
-    (hh.right (Bevel.poles a w z q₀ L₀))
-  have hs := (((((ht.right (Bevel.count a w z q₀ L₀)).add (hj.right (Bevel.count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).add
-    (OnLine.fixed p q (131071*Bevel.degree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).add
-    (hh.right (Bevel.depth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).scale (l+1)).add (hh.right (Bevel.poles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))
-  exact hr.below.strict hs hp h₀ h₁
+theorem five_left (hx : x∈H.support) (h₀ : x 0=4) (h₁ : x 1=5) (h₂ : x 2=0) (h₃ : x 3=0) :
+    iter 0 3 (iter 1 5 H) ≠ 0 := by
+  have he : x = Finsupp.single 0 1 + Finsupp.single 0 3 + Finsupp.single 1 5 := by
+    ext i;fin_cases i <;> simp [h₀,h₁,h₂,h₃]
+  have hn := mem_support_iff.mp hx
+  rw [he] at hn
+  have hh := nonzero_after 0 (by simp) (nonzero_after 1 (by simp) hn)
+  intro hz
+  exact hh (by simp [hz])
 
-theorem GoodB.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132026*b≤ i) (hj : max i (132026*b)≤j)
-    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132026*b)) 955)
-    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 955)
-    (hh : h≤955) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
-    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h := by
-  obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
-  have hh₀ := (max_le hl hd)
-  have hx := allowed_down hs (hh₀.trans hr) hh
-  have hy := allowed_down hs le_rfl hh
-  have hA := GoodB.linear hp (lower_line hh hq hi) hq
-    (allowed_down hs (hl.trans hr) (by decide)) hx
-    (allowed_down hs hj le_rfl) h₀ h₁
-  have hB := GoodB.linear hp (OnLine.fixed p q j) hq
-    (allowed_down hs le_rfl (by decide)) hy
-    (allowed_down hs le_rfl le_rfl) h₂ h₃
-  obtain ⟨r,s,hp,hr'⟩ := weights hh₀ hr
-  exact GoodB.linear hp hr' (OnLine.fixed r s h) hx (allowed_down hs hr hh) hy hA hB
+theorem mixed_left (hx : x∈H.support) (h₀ : x 0=4) (h₁ : x 1=4) (h₂ : x 2=1) (h₃ : x 3=0) :
+    iter 0 3 (iter 1 4 (pd 2 H)) ≠ 0 := by
+  have he : x = Finsupp.single 0 1 + Finsupp.single 0 3 +
+      Finsupp.single 1 4 + Finsupp.single 2 1 := by
+    ext i;fin_cases i <;> simp [h₀,h₁,h₂,h₃]
+  have hn := mem_support_iff.mp hx
+  rw [he] at hn
+  have hh := nonzero_after 0 (by simp) (nonzero_after 1 (by simp) (nonzero_after 2 (by simp) hn))
+  rw [iter_one] at hh
+  intro hz
+  exact hh (by simp [hz])
 
-def cornerB (b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h : ℕ) :=
-  let n := limitAt (131071+h) L m e
-  decide ((l+1)*(n*valueCount (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+131071*valueDegree a w z q₀ L₀+h*valueDepth a w z q₀ L₀+262144*δ+c)
-    +h*valuePoles a w z q₀ L₀ <
-    (l+1)*(n*valueCount a w z q₀ L₀+L*valueCount (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+131071*valueDegree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+
-      h*valueDepth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))+h*valuePoles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
-
-
-theorem corner_soundB (ha : Model a w z q₀) (ht : Model (a-b) (w-u) (z-t₀) (q₀-r₀))
-    (h₁ : Fit a w z q₀ (a+w-L₀))
-    (h₂ : Fit (a-b) (w-u) (z-t₀) (q₀-r₀) (a-b+(w-u)-(L₀-L₁)))
-    (hc : cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h=true) :
-    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h := by
-  unfold GoodB
-  dsimp only [debitC,creditC]
-  rw [←valueCount_eq h₁ ha,←valueCount_eq h₂ ht,←valueDegree_eq h₁ ha,
-    ←valueDegree_eq h₂ ht,←valueDepth_eq h₁ ha,←valueDepth_eq h₂ ht,
-    ←valuePoles_eq h₁ ha,←valuePoles_eq h₂ ht]
-  exact of_decide_eq_true hc
-
-end Aster71.Bevel
+end Triple.Eleven
+end Aster71.Contact
 end
+end ElevenShape
+
+section ElevenPay
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
+
+open Finset
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
+
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
+
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
+
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+
+open Aster71.Contact.Triple
+
+
+local notation "pd" => MvPolynomial.pderiv
+
+open Bevel
+variable {x : Shape} {F : Form k}
+
+theorem Trace.linear_eleven (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H=6)
+    (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
+    (hn : F≠0) (hl : topSlope F ≤ 1)
+    (hcost : altitude (131071+D.natDegree) F+8*(131071+D.natDegree) ≤ altitude (131071+D.natDegree) H)
+    (h7 : ∀ {α β : k} {m : ℕ},lineX α^m ∣ tube α β H → 7≤m →
+      ∀ j≤1,lineX α ∣ tube α β (iter 0 j F))
+    (h8 : ∀ {α β : k} {m : ℕ},lineX α^m ∣ tube α β H → 8≤m →
+      lineX α^2 ∣ tube α β F) :
+    1489092 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
+  obtain ⟨hw,hb⟩ := linear_shape hl
+  have hd : ¬ H ∣ F := by
+    intro h
+    have := Raw.index_factor hn h
+    omega
+  obtain ⟨table⟩ := g.table
+  have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) F ≠ 0 := by
+    by_contra! he
+    exact hh.high.not_ge (regular_section hh.toRich table.toSetup
+      (full_box.mpr ⟨hb.trans (by decide : 1≤220),hw.trans (by decide : 0≤95)⟩)
+      hd (fun z hz _ _ => he z hz)).le
+  obtain ⟨z,hz,hne⟩ := hex
+  obtain ⟨J,hc,hs⟩ := chosen ρ fam hz
+  have hdeg := read_degree (P:=(fam.g z).map ρ) ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz)) F
+  let v := fun i => if i∈J ∧ 8≤μ i then 2 else if 7≤μ i then 1 else (0:ℕ)
+  have hroot (i : I) : localX (grid ρ i)^v i ∣ eval (state ((fam.g z).map ρ)) F := by
+    unfold v
+    split
+    next hi => exact read_order (hs i hi.1) (h8 (hp i).divides hi.2)
+    split
+    next hi =>
+      have hdiv : lineX (grid ρ i)^1 ∣ F := by
+        apply lift_dvd (β:=word ρ fam i) hw hb (by decide)
+        intro j hj
+        rw [pow_one]
+        exact h7 (hp i).divides hi j hj
+      obtain ⟨G,hG⟩ := hdiv
+      rw [hG,map_mul,map_pow,lineX,eval_C]
+      exact dvd_mul_right _ _
+    rw [pow_zero]
+    exact one_dvd _
+  have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
+  have hsum : 262144+178382 ≤ (∑ i,(8-μ i)) + ∑ i,v i := by
+    have hu' : (∑ _ : I,(1:ℕ)) = 262144 := by simp [IRSProfile.card_index]
+    have hj : (∑ i : I, if i∈J then 1 else (0:ℕ)) = 178382 := by
+      rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc];decide
+    rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
+    exact sum_le_sum (fun i _ => by unfold v;by_cases hi : i∈J <;> simp only [hi,true_and,false_and,if_true,if_false] <;> split_ifs <;> omega)
+  omega
+
+theorem Trace.residual_eleven (τ : Trace ρ fam D S)
+    (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
+    (hs : topSlope H=14)
+    (ht : ∀ x∈H.support,Finsupp.weight Bevel.slope x=14 → x.degree=11)
+    (hx : x∈H.support) (hw : Finsupp.weight Bevel.slope x=14) :
+    1489092 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
+  have hdeg := ht x hx hw
+  have h₀ : x 0=8 := by rw [slope_eq,deg_eq] at hw;rw [deg_eq] at hdeg;omega
+  obtain ⟨x,rfl⟩ := lower_term (by omega : 0<x 0)
+  have hy : x.degree=10 := by rw [map_add Finsupp.degree,Finsupp.degree_single] at hdeg;omega
+  have hs' : Finsupp.weight Bevel.slope x=13 := by
+    rw [map_add (Finsupp.weight Bevel.slope),Finsupp.weight_single,show Bevel.slope 0=1 by decide] at hw
+    simp at hw;omega
+  simp only [Finsupp.add_apply,Finsupp.single_eq_same] at h₀
+  have hn := nonzero_after 0 (by omega) (mem_support_iff.mp hx)
+  rw [iter_one] at hn
+  have he : ∃ z∈fam.labels,H.coeff x+((fam.g z).map ρ)*(pd 0 H).coeff x ≠ 0 := by
+    obtain ⟨z,hz,z',hz',hne⟩ := Finset.one_lt_card.mp fam.many
+    by_contra! hh
+    exact fam.distinct hz hz' hne (Polynomial.map_injective _ ρ.injective
+      (mul_right_cancel₀ hn (add_left_cancel ((hh z hz).trans (hh z' hz').symm))))
+  obtain ⟨z,hz,hne⟩ := he
+  obtain ⟨J,hc,hJ⟩ := chosen ρ fam hz
+  let d := 131071+D.natDegree
+  have hL := Raw.ceiling d H _ hx
+  rw [hdeg] at hL
+  have h₁ : (H.coeff x).natDegree + d*10 ≤ altitude d H := by
+    by_cases h : x∈H.support
+    · simpa only [hy] using Raw.ceiling d H x h
+    rw [MvPolynomial.notMem_support_iff.mp h,Polynomial.natDegree_zero]
+    omega
+  have h₂ := Raw.ceiling d (pd 0 H) x (mem_support_iff.mpr hn)
+  rw [hy] at h₂
+  have h₃ := partial_height (F:=H) 0 (by intro h;exact hn (by simp [h])) d
+  have h₄ : ((fam.g z).map ρ).natDegree ≤ d := (Polynomial.natDegree_map_le ..).trans (τ.fits z hz)
+  have h₅ := Polynomial.natDegree_mul_le (p:=((fam.g z).map ρ)) (q:=(pd 0 H).coeff x)
+  have h₆ := Polynomial.natDegree_add_le (H.coeff x) (((fam.g z).map ρ)*(pd 0 H).coeff x)
+  let v := fun i => if 8≤μ i then 1 else (0:ℕ)
+  have hr := roots_bound (J:=J) (μ:=v) (grid_inj ρ) hne (fun i hi => by
+    unfold v
+    split
+    · rw [pow_one]
+      exact Eleven.residual_root hs ht hy hs' (hJ i hi) ‹_› (hp i).divides
+    rw [pow_zero];exact one_dvd _)
+  have hsum : 178382 ≤ (∑ i∈J,(8-μ i)) + ∑ i∈J,v i := by
+    have hv : 178382 = ∑ _i∈J,(1:ℕ) := by simp [hc]
+    rw [hv,←sum_add_distrib]
+    exact sum_le_sum (fun i _ => by unfold v;split <;> omega)
+  have hfull := sum_le_univ_sum_of_nonneg (s:=J) (f:=fun i => 8-μ i) (fun _ => Nat.zero_le _)
+  have hd : 131071≤d := by unfold d;omega
+  change 1489092 ≤ _ + altitude d H
+  omega
+
+end Aster71.Swell
 end
+end ElevenPay

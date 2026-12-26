@@ -147,7 +147,7 @@ theorem Host.active_affine (q : Host c E P false z g s t Γ h I D sh cv)
   have hc {f : Family} {n k : ℕ} (h₀ : Classified f P) (hk : LowCase f n k) :
       z.N ≤ val n → val k*Dual.A*z.I ≤ Dual.B*z.R → Outcome c A₀ P z :=
     q.direct_low hd hv p hb (hx.trans (by decide)) hy hn h₀ hk
-  have hl : z.N ≤ val (246*unit) := by rw [val_whole];exact q.charged.limit
+  have hl : z.N ≤ val (251*unit) := by rw [val_whole];exact q.charged.limit
   have hr : val 0*Dual.A*z.I ≤ Dual.B*z.R := by
     rw [val_zero,zero_mul,zero_mul]
     exact mul_nonneg Dual.B_pos.le q.charged.R_nn
@@ -214,7 +214,7 @@ theorem exact_eval (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x H
   simp only [turn,den,force,map_sub,map_mul,map_pow]
   linear_combination eval x (pderiv 0 H)*eval x (pderiv 0 F)*he
 theorem correct (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x H = 0)
-    (hy : x 0 = ι y) (hb : eval x (den H) ≠ 0) (hi : i ≤ 136440) :
+    (hy : x 0 = ι y) (hb : eval x (den H) ≠ 0) (hi : i ≤ 136462) :
     eval x (num H i) = eval x (den H) ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x (loss H) = dX (eval x (den H)) := by
     apply mul_left_cancel₀ hb

@@ -28,7 +28,7 @@ theorem first_partial (hf : f ∈ J) {y : Fin 3 → Ω} (hy : y ∈ zeroLocus Ω
   exact hi (hy _ (he i))
 theorem visible_curve (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet f)
     (hq : Bound H d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 1) (hm : f ∈ J)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5369) (hs : Γ ⊆ t)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
     (hv : ∀ z ∈ Γ, visible f (jets g s z)) :
     mass (jets g s) Γ 1 J ≤ 65501 * mixed J [stage d w] := by
   let U := Γ.filter fun z => jets g s z ∈ zeroLocus Ω J
@@ -61,7 +61,7 @@ theorem visible_curve (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet
   linarith only [h₂,h₃]
 theorem visible_singular (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet f)
     (hq : Bound H d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 2) (hm : f ∈ J)
-    (hu : pderiv 2 f ∉ J) (hg : Geo.Packet g s t h) (hh : h ≤ 5369) (hs : Γ ⊆ t)
+    (hu : pderiv 2 f ∉ J) (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
     (hv : ∀ z ∈ Γ, visible f (jets g s z))
     (he : ∀ z ∈ Γ, aeval (jets g s z) (pderiv 2 f) = 0) :
@@ -250,7 +250,7 @@ variable {J : Ideal JetRing} {d w h : ℕ}
 theorem singular_price (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet f)
     (hq : Bound H d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 2)
     (he : J = Ideal.span {f}) (hu : pderiv 2 f ∉ J) (hc : f.totalDegree < p7000)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5369) (hs : Γ ⊆ t)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
     (h₀ : ∀ z ∈ Γ, aeval (point g s z) (pderiv 2 (includeRaw H)) = 0) :
     (Γ.card:ℚ) ≤ 65501 / 4 * mixed J [stage d w,stage d w] + (f.totalDegree:ℚ)^2 := by
@@ -1153,7 +1153,7 @@ local notation "j" => algebraMap BaseField Ω
 theorem turn_C (M : Motor) (u : BaseField) : M.turn (C u) = M.B * C (dX u) := by
   simp only [Motor.turn,move,drift,Flow.slope,pderivX_C,pderiv_C,mul_zero,add_zero,sub_zero]
 theorem sample (hx : x 0 = j (ι y)) (hr : M.Regular)
-    (hs : ∀ f, read x f = 0 → read x (M.turn f) = 0) (hi : i ≤ 136440) :
+    (hs : ∀ f, read x f = 0 → read x (M.turn f) = 0) (hi : i ≤ 136462) :
     read x (M.num i) = read x M.B ^ i * j (ι (Polynomial.hasseDeriv i y)) := by
   induction i with
   | zero => rw [Motor.num,read_X,hx,pow_zero,one_mul,Polynomial.hasseDeriv_zero];rfl
@@ -1207,7 +1207,7 @@ theorem lift_input {u : BaseField} (hu : dX u = 0) (g : Decoders) (s z : K) (b :
 theorem lift_sample {u : BaseField} {b : Ω} {P : Ideal R}
     (p : Graph P H) (hu : dX u = 0)
     (hz : lifted g s z u b ∈ zeroLocus Ω P)
-    (ht : read (lifted g s z u b) (pderiv 4 H) ≠ 0) (hi : i ≤ 136440) :
+    (ht : read (lifted g s z u b) (pderiv 4 H) ≠ 0) (hi : i ≤ 136462) :
     eval (lifted g s z u b) (includeRaw ((activeMotor H).num i)) =
       eval (lifted g s z u b) (includeRaw (activeMotor H).B) ^ i *
       embed (Polynomial.hasseDeriv i (g z)) := by

@@ -414,7 +414,7 @@ theorem pressure (q : Weigh N G C) (hs : ScaleEq G C E) (hs' : 0 < s) (hb : 0 �
     (hn : ∀ i ∈ U₀, ∀ j ∈ U₀, M i ≤ M j → i = j)
     (hp : ∀ i ∈ U₀, Child (M i) (d₀ i))
     (ht : ∀ i ∈ U₀, Later N C (M i) (d₀ i) z s b (t i))
-    (hl : ∀ i ∈ U₀, 0 ≤ t i) (hr : ∀ i ∈ U₀, t i ≤ s) :
+    (hl : ∀ i ∈ U₀, 0 ≤ t i) (hr : ∀ i ∈ U₀, t i ≤ childCap s) :
     Pressure rows z s b (∑ i ∈ U₀, p.payment E b (t i) (M i) (d₀ i)) :=
   hF.pressure (L:=fun i => p.image (M i)) (q:=fun i => p.cost E (M i) (d₀ i)) (k:=d₀)
     hs' hb (p.child_compare hn hp) (fun i hi => p.site_child q hs (hp i hi) (ht i hi))
@@ -439,8 +439,8 @@ def Phase.argument (P : Phase) (g h : ℕ) :=
 def Step.root (a : Step) (P : Phase) (h : ℕ) : Bool :=
   decide (P.recN a.g = 0 ∨ (P.argument a.g h)^3 * unit ≤ a.y^4)
 def Step.top (a : Step) (P : Phase) (h : ℕ) : ℕ :=
-  if P.recN a.g = 0 then 246*unit else
-    min (246*unit) (timesUp 552028 (timesUp a.g h)+timesUp 147937 a.y)
+  if P.recN a.g = 0 then 251*unit else
+    min (251*unit) (timesUp 560653 (timesUp a.g h)+timesUp 149667 a.y)
 variable {a : Step} {P : Phase} {z : Entry} {h t y : ℕ}
 theorem Step.large_bound (hv : a.large = true) :
     1+val 119700000 * val a.g ≤ (val a.v)^2 := by
@@ -474,7 +474,7 @@ theorem Phase.argument_bound (P : Phase) (g h : ℕ) (hu : 0 < P.recN g) :
 theorem Step.top_bound (hz : Charged P z) (hb : P.Sleeping z)
     (hg : z.G ≤ val a.g) (hh : z.J - z.G/2 ≤ val h)
     (hu : a.root P h = true) : z.N ≤ val (a.top P h) := by
-  have hn : z.N ≤ val (246*unit) := by rw [val_whole]; norm_num; exact hz.limit
+  have hn : z.N ≤ val (251*unit) := by rw [val_whole]; norm_num; exact hz.limit
   unfold top
   split
   · exact hn
@@ -552,8 +552,8 @@ def Score.low (s : Score) (P : Phase) (W : Window) (l g : ℕ) : Bool :=
   let u := P.lowRateN g
   let q := P.projectN W (lowDegreeN g) W.C
   s.direct P .base l u W.C 362221118 0 q &&
-    (if l ≤ W.g then s.direct P .weak l u (min W.C W.h) (246*unit) 0 q else true) &&
-    (if l ≤ 2*W.H then s.direct P .front l u W.H (246*unit) 0 q else true)
+    (if l ≤ W.g then s.direct P .weak l u (min W.C W.h) (251*unit) 0 q else true) &&
+    (if l ≤ 2*W.H then s.direct P .front l u W.H (251*unit) 0 q else true)
 variable {P : Phase} {W : Window} {z : Entry} {p : Parameters} {w : Weights}
 variable {l g n ρ : ℕ}
 theorem Score.low_sound (hp : 0 < P.C) (hi : W.Inside z) (hz : Charged P z)
@@ -594,18 +594,18 @@ def Score.high (s : Score) (P : Phase) (W : Window) (l : ℕ) (a : Step) : Bool 
     let h := W.H-l/2
     let q := P.projectN W (invDegreeN a.g W.r a.v) W.H
     a.large && a.root P h &&
-      s.direct P .full l (P.properRateN a.g) W.H (246*unit) 0
+      s.direct P .full l (P.properRateN a.g) W.H (251*unit) 0
         (P.projectN W (jetDegreeN a.g) W.H) &&
-      s.direct P .full l («over» unit (graphCostN a.g h)) W.H (246*unit) 0 q &&
+      s.direct P .full l («over» unit (graphCostN a.g h)) W.H (251*unit) 0 q &&
       s.direct P .full l 0 W.H (a.top P h) 0 q
   else true
 def Step.check (a : Step) (s : Score) (P : Phase) (W : Window) (l : ℕ) :=
   s.low P W l a.g && s.high P W l a
 variable {P : Phase} {W : Window} {z : Entry} {p : Parameters} {w : Weights}
 variable {a : Step} {l : ℕ}
-theorem Price.round_zero {x : ℚ} {u : ℕ} (h : Price z x 0 246)
-    (hn : 0 ≤ z.N) (hu : val u ≤ x) : Price z (val u) (val 0) (val (246*unit)) := by
-  have hr : Price z x 0 (val (246*unit)) := by rw [val_whole]; norm_num; exact h
+theorem Price.round_zero {x : ℚ} {u : ℕ} (h : Price z x 0 251)
+    (hn : 0 ≤ z.N) (hu : val u ≤ x) : Price z (val u) (val 0) (val (251*unit)) := by
+  have hr : Price z x 0 (val (251*unit)) := by rw [val_whole]; norm_num; exact h
   exact hr.round hn hu val_zero.le
 theorem Step.sound (hp : 0 < P.C) (hi : W.Inside z) (hz : Charged P z)
     (hc : 0 < W.C) (hd : 0 < W.H) (hl : val l ≤ z.G)
@@ -753,7 +753,7 @@ universe u v
 variable {κ : Type v} {ι : Type u} {p : Parameters} {P : Phase} {D : Catalog} {I : Finset ι}
 variable {r : ι → Entry} {L : Layers (val p.mass)} {Q : ℚ} {b : Bin} {n : ℕ}
 theorem Sources.mass (h : Sources κ p P D I r L Q) {f : ι → ℚ} (hf : ∀ i ∈ I, 0 ≤ f i) :
-    Mass I f (fun i => (r i).t) (val 250000) (val 5703000) :=
+    Mass I f (fun i => (r i).t) (val 250000) (val 5572000) :=
   ⟨hf,fun i hi => (h.basic i hi).time,fun i hi => (h.basic i hi).endTime⟩
 theorem Sources.sum_bound (h : Sources κ p P D I r L Q)
     (hs : b.Selected L Q) (hv : Bin.Valid.{u,v,u,v,u,v,u,v,u} b p) (hd : Bound.{u} P p D b n) :
@@ -776,59 +776,59 @@ set_option maxHeartbeats 16000000
 set_option maxRecDepth 24000
 namespace Iris71.Certificate.Data
 def cfg880G : Motion :=
-  ⟨3, (16834 / 1000), (92151602049024 / 682029720077824), (88024 / 21672), (378730485569646 / 166511162128375), 11,
-    (1260976655756 / 1000000000000000), (300 / 10000), Or.inl rfl,
+  ⟨3, (16559 / 1000), (92151602049024 / 682029720077824), (88024 / 21672), (372543549396921 / 166511162128375), 11,
+    (1262306710558 / 1000000000000000), (300 / 10000), Or.inl rfl,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
-def rates880G : Rates := ⟨1000000000000000000000, 4061646363971945367294, 2274505088599744497916, 2418151993273215793730, 2228967857251052743192, 1063155235569028672477, 206773189872704045266, 494591365522441856094⟩
+def rates880G : Rates := ⟨1000000000000000000000, 4061646363971945367294, 2237348803737862013840, 2381146528767610841775, 2228967857251052743192, 1064271482743106883476, 203395345794351092168, 471242796462338446623⟩
 theorem valid880G : rates880G.Valid cfg880G := by
   constructor <;> norm_num [rates880G, cfg880G, rat]
 def cfg880H : Motion :=
-  ⟨4, (16834 / 1000), (92151602049024 / 682029720077824), (88024 / 28896), (504973980759528 / 166511162128375), 11,
-    (1260976655756 / 1000000000000000), (303 / 10000), Or.inr rfl,
+  ⟨4, (16559 / 1000), (92151602049024 / 682029720077824), (88024 / 28896), (496724732529228 / 166511162128375), 11,
+    (1262306710558 / 1000000000000000), (303 / 10000), Or.inr rfl,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
-def rates880H : Rates := ⟨1000000000000000000000, 3046234772978959025470, 2274505088599744497916, 2418151993273215793730, 1253794419703717168046, 1063155235569028672477, 275697586496938727021, 1160757146807344290063⟩
+def rates880H : Rates := ⟨1000000000000000000000, 3046234772978959025470, 2237348803737862013840, 2381146528767610841775, 1253794419703717168046, 1064271482743106883476, 271193794392468122890, 1105960358400794300837⟩
 theorem valid880H : rates880H.Valid cfg880H := by
   constructor <;> norm_num [rates880H, cfg880H, rat]
 def cfg880g : Motion :=
-  ⟨3, (16834 / 1000), (92151602049024 / 682029720077824), (95307986 / 24914673), (378730485569646 / 166511162128375), 11,
-    (1260976655756 / 1000000000000000), (300 / 10000), Or.inl rfl,
+  ⟨3, (16559 / 1000), (92151602049024 / 682029720077824), (95307986 / 24914673), (372543549396921 / 166511162128375), 11,
+    (1262306710558 / 1000000000000000), (300 / 10000), Or.inl rfl,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
-def rates880g : Rates := ⟨1000000000000000000000, 3825375753476676173915, 2274505088599744497916, 2418151993273215793730, 1977187206247680438441, 1063155235569028672477, 206773189872704045266, 494591365522441856094⟩
+def rates880g : Rates := ⟨1000000000000000000000, 3825375753476676173915, 2237348803737862013840, 2381146528767610841775, 1977187206247680438441, 1064271482743106883476, 203395345794351092168, 471242796462338446623⟩
 theorem valid880g : rates880g.Valid cfg880g := by
   constructor <;> norm_num [rates880g, cfg880g, rat]
 def cfg880h : Motion :=
-  ⟨4, (16834 / 1000), (92151602049024 / 682029720077824), (3246073052273 / 1099567568400), (504973980759528 / 166511162128375), 11,
-    (1260976655756 / 1000000000000000), (303 / 10000), Or.inr rfl,
+  ⟨4, (16559 / 1000), (92151602049024 / 682029720077824), (3389035031273 / 1149396914400), (496724732529228 / 166511162128375), 11,
+    (1262306710558 / 1000000000000000), (303 / 10000), Or.inr rfl,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
-def rates880h : Rates := ⟨1000000000000000000000, 2952136044714757885723, 2274505088599744497916, 2418151993273215793730, 1177530933490315437325, 1063155235569028672477, 275697586496938727021, 1160757146807344290063⟩
+def rates880h : Rates := ⟨1000000000000000000000, 2948533260194212332748, 2237348803737862013840, 2381146528767610841775, 1174658571613646730735, 1064271482743106883476, 271193794392468122890, 1105960358400794300837⟩
 theorem valid880h : rates880h.Valid cfg880h := by
   constructor <;> norm_num [rates880h, cfg880h, rat]
 def cfg1080G : Motion :=
   ⟨3, (404 / 27), (92151602049024 / 682029720077824), (88024 / 21672), (2693087907104 / 1332089297027), 11,
-    (1532353378931 / 1000000000000000), (209932412913547 / 15205031372810000), Or.inl rfl,
+    (1535433173117 / 1000000000000000), (210354344717029 / 15205031372810000), Or.inl rfl,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
-def rates1080G : Rates := ⟨1000000000000000000000, 4061646363971945367294, 2021702233562360076296, 2166492579202104697145, 2228967857251052743192, 1071618037135278514589, 183791112142032734209, 921941624820301018891⟩
+def rates1080G : Rates := ⟨1000000000000000000000, 4061646363971945367294, 2021702233562360076296, 2166492579202104697145, 2228967857251052743192, 1071618037135278514589, 183791112142032734209, 917103447691084438199⟩
 theorem valid1080G : rates1080G.Valid cfg1080G := by
   constructor <;> norm_num [rates1080G, cfg1080G, rat]
 def cfg1080H : Motion :=
   ⟨4, (404 / 27), (92151602049024 / 682029720077824), (88024 / 28896), (10772351628416 / 3996267891081), 11,
-    (1532353378931 / 1000000000000000), (93473556114791 / 3801257843202500), Or.inr rfl,
+    (1535433173117 / 1000000000000000), (93661423560137 / 3801257843202500), Or.inr rfl,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
-def rates1080H : Rates := ⟨1000000000000000000000, 3046234772978959025470, 2021702233562360076296, 2166492579202104697145, 1253794419703717168046, 1071618037135278514589, 245054816189376978945, 1229255499760401358521⟩
+def rates1080H : Rates := ⟨1000000000000000000000, 3046234772978959025470, 2021702233562360076296, 2166492579202104697145, 1253794419703717168046, 1071618037135278514589, 245054816189376978945, 1220577266143811225582⟩
 theorem valid1080H : rates1080H.Valid cfg1080H := by
   constructor <;> norm_num [rates1080H, cfg1080H, rat]
 def cfg1080g : Motion :=
   ⟨3, (404 / 27), (92151602049024 / 682029720077824), (95307986 / 24914673), (2693087907104 / 1332089297027), 11,
-    (1532353378931 / 1000000000000000), (209932412913547 / 15205031372810000), Or.inl rfl,
+    (1535433173117 / 1000000000000000), (210354344717029 / 15205031372810000), Or.inl rfl,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
-def rates1080g : Rates := ⟨1000000000000000000000, 3825375753476676173915, 2021702233562360076296, 2166492579202104697145, 1977187206247680438441, 1071618037135278514589, 183791112142032734209, 921941624820301018891⟩
+def rates1080g : Rates := ⟨1000000000000000000000, 3825375753476676173915, 2021702233562360076296, 2166492579202104697145, 1977187206247680438441, 1071618037135278514589, 183791112142032734209, 917103447691084438199⟩
 theorem valid1080g : rates1080g.Valid cfg1080g := by
   constructor <;> norm_num [rates1080g, cfg1080g, rat]
 def cfg1080h : Motion :=
-  ⟨4, (404 / 27), (92151602049024 / 682029720077824), (3246073052273 / 1099567568400), (10772351628416 / 3996267891081), 11,
-    (1532353378931 / 1000000000000000), (93473556114791 / 3801257843202500), Or.inr rfl,
+  ⟨4, (404 / 27), (92151602049024 / 682029720077824), (3389035031273 / 1149396914400), (10772351628416 / 3996267891081), 11,
+    (1535433173117 / 1000000000000000), (93661423560137 / 3801257843202500), Or.inr rfl,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
-def rates1080h : Rates := ⟨1000000000000000000000,2952136044714757885723,2021702233562360076296,2166492579202104697145,1177530933490315437325,1071618037135278514589,245054816189376978945,1229255499760401358521⟩
+def rates1080h : Rates := ⟨1000000000000000000000, 2948533260194212332748, 2021702233562360076296, 2166492579202104697145, 1174658571613646730735, 1071618037135278514589, 245054816189376978945, 1220577266143811225582⟩
 theorem valid1080h : rates1080h.Valid cfg1080h := by
   constructor <;> norm_num [rates1080h, cfg1080h, rat]
 end Iris71.Certificate.Data

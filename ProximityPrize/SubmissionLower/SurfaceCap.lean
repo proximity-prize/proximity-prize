@@ -47,7 +47,7 @@ theorem Trace.cap [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74786) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 74879) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 420)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1610000)
     (ht : Tangent ((scalarMotion d R).differential d) G)
@@ -61,14 +61,14 @@ theorem Trace.cap [CharP E 2130706433]
     (haux : ∃ S ∈ G, active S 2 ∧ ∀ x, eval x L ≠ 0 → eval x (pderiv 2 S) ≠ 0)
     (hsep : Shadow.Isolated d G R U V L)
     (hcheck : (scalarMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G) :
-    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (78750/(l:ℚ)) := by
+    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (79000/(l:ℚ)) := by
   intro D hle hprime hdim
   let U₁ := incident D T j₀
   have hY : U₁ ⊆ T := incident_sub
   have hj := hjet.sub hY (le_refl 3)
   rw [←load_incident]
   by_contra hex
-  have h : Trace B₀ D U₁ j₀ l s v₀ 78750 :=
+  have h : Trace B₀ D U₁ j₀ l s v₀ 79000 :=
     ⟨hprime,hdim,he,hj.inj,fun z hz => (mem_incident.mp hz).2,by simpa using hex⟩
   have hy : U₁.Nonempty := by
     by_contra! hh
@@ -82,7 +82,7 @@ theorem Trace.cap [CharP E 2130706433]
     exact hu rfl
   have hld : L ∉ D := fun h' => hL _ (hY hy) (by rw [←aeval_eq_eval];exact hz _ h')
   have hreg' := fun z hz => hreg z (hY hz)
-  obtain ⟨hc,hc'⟩ := h.long hj rfl hreg' h₁ h₂ hr (by omega) hmax hs hv hs' hl hp hd hgd hle
+  obtain ⟨hc,hc'⟩ := h.long hj rfl hreg' h₁ h₂ hr (by omega) hmax hs hv (by omega) hl hp hd hgd hle
     ht hU hU' hU'' hdeg hR hR' hcheck
   obtain ⟨Z₀,hZ,hZ',hZ''⟩ := haux
   refine h.closed hj (hle hR) hrd hreg' h₂ hc' hc

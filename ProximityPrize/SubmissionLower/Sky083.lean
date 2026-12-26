@@ -1,522 +1,380 @@
 import ProximityPrize.SubmissionLower.Sky082
 set_option autoImplicit false
 set_option Elab.async true
-/- QuartzRoundSet1 -/
-section
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 10000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Quartz71
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices
-open Finset MvPolynomial
-open K1_14 (L liftPoly)
-open Soft.Twist (p σ)
-open scoped Classical
-namespace Pressure
-namespace Deck
-open Module Axis Axis.Flank Alternate Pulse
-variable {P Q : Panel} {A D : I → Frame} {q : I → ℕ} {E S h u μ ν : ℕ} {d : Plan}
-open Congruence Sheet
-variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
-variable {f : Decoders} {z : K} {s n o : ℕ}
-variable {m : Bool}
-namespace Adjust
-namespace Round
-theorem cover_cubic {v : Profile} (hc : v.Condition) (hs : v.cubic) : Covered v false := by
-  by_contra h
-  have hb := base v hc
-  have ht := cubic_row v hs
-  have hx := Row.bounded hc
-  rcases miss5 hc h with h5 | h5 | h5 | h5
-  · rcases miss11 hc h with h11 | h11 | h11 | h11
-    · rcases miss23 hc h with h23 | h23 | h23 | h23
-      · rcases miss4 hc h with h4 | h4 | h4 | h4
-        · rcases miss6 hc h with h6 | h6 | h6 | h6
-          · rcases miss17 hc h with h17 | h17 | h17 | h17
-            · rcases miss10 hc h with h10 | h10 | h10 | h10
-              · rcases miss13 hc h with h13 | h13 | h13 | h13
-                · rcases miss3 hc h with h3 | h3 | h3 | h3
-                  · rcases miss44 hc h with h44 | h44 | h44 | h44
-                    · rcases miss16 hc h with h16 | h16 | h16 | h16
-                      · rcases miss49 hc h with h49 | h49 | h49 | h49
-                        · rcases miss45 hc h with h45 | h45 | h45 | h45
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h3 24164464) (Row.mul hb.h9 82411209))) (Row.sum (Row.mul ht 85177581) (Row.sum (Row.mul h16 1509) (Row.mul h45 907)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h3 2447076) (Row.mul hb.h9 5758821))) (Row.sum (Row.mul ht 13482358) (Row.sum (Row.mul h16 201) (Row.mul h45 447712)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 3347116) (Row.mul hb.h9 15628912))) (Row.sum (Row.sum (Row.mul ht 18742177) (Row.mul h3 173)) (Row.sum (Row.mul h16 390) (Row.mul h45 8637)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.mul h45 1) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 2706826) (Row.mul ht 7086349))) (Row.sum (Row.mul h44 5) (Row.sum (Row.mul h16 94) (Row.mul h49 240666)))) (by decide +kernel)
-                        · rcases miss45 hc h with h45 | h45 | h45 | h45
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h3 12121855) (Row.mul hb.h9 41210406))) (Row.sum (Row.sum (Row.mul ht 42579189) (Row.mul h16 754)) (Row.sum (Row.mul h49 11009) (Row.mul h45 455)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h3 24584265) (Row.mul hb.h9 57461812))) (Row.sum (Row.sum (Row.mul ht 135076375) (Row.mul h16 2011)) (Row.sum (Row.mul h49 31057) (Row.mul h45 4502358)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 3347116) (Row.mul hb.h9 15628912))) (Row.sum (Row.sum (Row.mul ht 18742177) (Row.mul h3 173)) (Row.sum (Row.mul h16 390) (Row.mul h45 8637)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.mul h45 1) (by decide +kernel)
-                        · exact Row.reject hx (Row.mul h49 1) (by decide +kernel)
-                      · rcases miss19 hc h with h19 | h19 | h19 | h19
-                        · rcases miss45 hc h with h45 | h45 | h45 | h45
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h3 22864384) (Row.mul hb.h9 79432680))) (Row.sum (Row.mul ht 91134640) (Row.sum (Row.mul h19 1521) (Row.mul h45 897)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h3 11370485) (Row.mul hb.h9 26998495))) (Row.sum (Row.mul ht 71003011) (Row.sum (Row.mul h19 1009) (Row.mul h45 2205953)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h9 4800743) (Row.mul ht 15398514))) (Row.sum (Row.sum (Row.mul h3 34) (Row.mul h16 362321)) (Row.sum (Row.mul h19 197) (Row.mul h45 5224)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.mul h16 1) (Row.mul h45 5)) (by decide +kernel)
-                        · rcases miss46 hc h with h46 | h46 | h46 | h46
-                          · rcases miss42 hc h with h42 | h42 | h42 | h42
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h3 126251292) (Row.mul hb.h9 406776236))) (Row.sum (Row.mul ht 436447527) (Row.sum (Row.mul h46 4604) (Row.mul h42 6398)))) (by decide +kernel)
-                            · rcases miss34 hc h with h34 | h34 | h34 | h34
-                              · rcases miss47 hc h with h47 | h47 | h47 | h47
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 496666909) (Row.mul hb.h9 1648540202))) (Row.sum (Row.mul ht 1702919596) (Row.sum (Row.mul h46 18595) (Row.mul h47 25231)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 23248953) (Row.mul ht 78502094))) (Row.sum (Row.mul h17 303) (Row.sum (Row.mul h34 625) (Row.mul h47 2100678)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h9 47761730) (Row.mul ht 154476540))) (Row.sum (Row.sum (Row.mul h17 783) (Row.mul h42 4605375)) (Row.sum (Row.mul h34 1081) (Row.mul h47 40221)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.mul hb.h3 2) (Row.mul h47 1)) (by decide +kernel)
-                              · rcases miss47 hc h with h47 | h47 | h47 | h47
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h9 45898230) (Row.mul ht 158203540))) (Row.sum (Row.mul h46 108) (Row.sum (Row.mul h34 4489960) (Row.mul h47 1603)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000000) (Row.sum (Row.mul hb.h9 493076384) (Row.mul ht 1513847232))) (Row.sum (Row.mul h17 18439) (Row.sum (Row.mul h46 2227) (Row.mul h47 35793024)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 22948170) (Row.mul ht 79103660))) (Row.sum (Row.sum (Row.mul h17 948) (Row.mul h46 68)) (Row.sum (Row.mul h34 2102097) (Row.mul h47 15776)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.mul hb.h3 2) (Row.mul h47 1)) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h9 5030924) (Row.mul ht 14938152))) (Row.sum (Row.sum (Row.mul h17 187) (Row.mul h19 512412)) (Row.sum (Row.mul h46 16) (Row.mul h34 5043)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.mul hb.h3 9) (Row.sum (Row.mul h42 6) (Row.mul h34 10))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 382388) (Row.mul hb.h9 2160577))) (Row.sum (Row.sum (Row.mul ht 7892056) (Row.mul h17 96)) (Row.sum (Row.mul h19 295154) (Row.mul h42 2351)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.mul hb.h3 2) (Row.mul h42 1)) (by decide +kernel)
-                          · rcases miss47 hc h with h47 | h47 | h47 | h47
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 507593737) (Row.mul hb.h9 1135245514))) (Row.sum (Row.mul ht 2729508972) (Row.sum (Row.mul h46 92598255) (Row.mul h47 33891)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h9 215339630) (Row.mul ht 819320741))) (Row.sum (Row.mul h17 9836) (Row.sum (Row.mul h46 5479502) (Row.mul h47 17903090)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h3 11826100) (Row.mul hb.h9 27511424))) (Row.sum (Row.sum (Row.mul ht 69977152) (Row.mul h17 1009)) (Row.sum (Row.mul h46 2248197) (Row.mul h47 15088)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.mul hb.h3 2) (Row.mul h47 1)) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 392549) (Row.mul hb.h9 2133303))) (Row.sum (Row.sum (Row.mul ht 7938983) (Row.mul h17 96)) (Row.sum (Row.mul h19 299579) (Row.mul h46 3114)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.mul h19 1) (Row.mul h46 5)) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 801728) (Row.mul hb.h9 1337073))) (Row.sum (Row.sum (Row.mul ht 9224558) (Row.mul h17 97)) (Row.sum (Row.mul h16 302920) (Row.mul h19 13318)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 9) (Row.mul hb.h5 10)) (Row.sum (Row.mul hb.h15 3) (Row.sum (Row.mul h16 6) (Row.mul h19 8)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 258453) (Row.mul hb.h5 2000000)) (Row.sum (Row.mul h17 3) (Row.sum (Row.mul h3 19) (Row.mul h16 6157)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.mul hb.h3 9) (Row.sum (Row.mul hb.h5 10) (Row.mul h16 4))) (by decide +kernel)
-                    · rcases miss47 hc h with h47 | h47 | h47 | h47
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 507593737) (Row.mul hb.h9 1135245514))) (Row.sum (Row.mul ht 2729508972) (Row.sum (Row.mul h44 92598255) (Row.mul h47 33891)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h9 215339630) (Row.mul ht 819320741))) (Row.sum (Row.mul h17 9836) (Row.sum (Row.mul h44 5479502) (Row.mul h47 17903090)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h3 23573064) (Row.mul hb.h9 55112222))) (Row.sum (Row.sum (Row.mul ht 139775557) (Row.mul h17 2017)) (Row.sum (Row.mul h44 4478724) (Row.mul h47 21337)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.mul hb.h3 5) (Row.mul h47 2)) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h3 314950) (Row.mul hb.h9 1515347))) (Row.sum (Row.sum (Row.mul ht 1969307) (Row.mul h17 39)) (Row.sum (Row.mul h3 17) (Row.mul h44 840)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.mul h44 1) (by decide +kernel)
-                  · rcases miss2 hc h with h2 | h2 | h2 | h2
-                    · rcases miss19 hc h with h19 | h19 | h19 | h19
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h3 3271637) (Row.mul hb.h9 6711584))) (Row.sum (Row.sum (Row.mul ht 11576831) (Row.mul h3 486064)) (Row.sum (Row.mul h2 12) (Row.mul h19 193)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 6678722) (Row.mul hb.h9 13561748))) (Row.sum (Row.sum (Row.mul ht 22876505) (Row.mul h17 401)) (Row.sum (Row.mul h3 959912) (Row.mul h19 29516)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 4006187) (Row.mul ht 4487626))) (Row.sum (Row.sum (Row.mul h4 42) (Row.mul h3 15081)) (Row.sum (Row.mul h2 149) (Row.mul h19 12522)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 4) (Row.mul hb.h5 10)) (Row.sum (Row.mul hb.h15 1) (Row.mul h19 2))) (by decide +kernel)
-                    · rcases miss18 hc h with h18 | h18 | h18 | h18
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 6890118) (Row.mul hb.h9 13666136))) (Row.sum (Row.mul ht 22667728) (Row.sum (Row.mul h3 987445) (Row.mul h18 385)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 6672709) (Row.mul hb.h9 13547515))) (Row.sum (Row.sum (Row.mul ht 22904971) (Row.mul h17 401)) (Row.sum (Row.mul h3 959820) (Row.mul h18 29271)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 109340) (Row.mul hb.h5 2000000)) (Row.sum (Row.mul h6 1) (Row.sum (Row.mul h2 165577) (Row.mul h18 4629)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.mul hb.h3 5) (Row.sum (Row.mul h2 4) (Row.mul h18 4))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 12074) (Row.mul hb.h5 100000)) (Row.sum (Row.mul h4 1) (Row.mul h2 57))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 2) (Row.mul hb.h5 2)) (Row.sum (Row.mul hb.h15 10) (Row.mul h2 1))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 284942) (Row.mul hb.h5 2000000)) (Row.sum (Row.mul h4 21) (Row.sum (Row.mul h17 3) (Row.mul h3 4609)))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.mul hb.h4 5) (Row.mul h3 3)) (by decide +kernel)
-                · rcases miss46 hc h with h46 | h46 | h46 | h46
-                  · rcases miss47 hc h with h47 | h47 | h47 | h47
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 496666909) (Row.mul hb.h9 1648540202))) (Row.sum (Row.mul ht 1702919596) (Row.sum (Row.mul h46 18595) (Row.mul h47 25231)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000000) (Row.sum (Row.mul hb.h9 493076384) (Row.mul ht 1513847232))) (Row.sum (Row.mul h17 18439) (Row.sum (Row.mul h46 2227) (Row.mul h47 35793024)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 1907512) (Row.mul hb.h9 3486786))) (Row.sum (Row.sum (Row.mul ht 5526428) (Row.mul h17 101)) (Row.sum (Row.mul h13 329653) (Row.mul h47 4624)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.mul hb.h3 2) (Row.mul h47 1)) (by decide +kernel)
-                  · rcases miss47 hc h with h47 | h47 | h47 | h47
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 507593737) (Row.mul hb.h9 1135245514))) (Row.sum (Row.mul ht 2729508972) (Row.sum (Row.mul h46 92598255) (Row.mul h47 33891)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h9 215339630) (Row.mul ht 819320741))) (Row.sum (Row.mul h17 9836) (Row.sum (Row.mul h46 5479502) (Row.mul h47 17903090)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 1907512) (Row.mul hb.h9 3486786))) (Row.sum (Row.sum (Row.mul ht 5526428) (Row.mul h17 101)) (Row.sum (Row.mul h13 329653) (Row.mul h47 4624)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.mul h47 3)) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 1892963) (Row.mul hb.h9 3490159))) (Row.sum (Row.sum (Row.mul ht 5519681) (Row.mul h17 101)) (Row.sum (Row.mul h13 326884) (Row.mul h46 2338)))) (by decide +kernel)
-                  · exact Row.reject hx (Row.mul h46 1) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 101579) (Row.mul hb.h5 1000000)) (Row.sum (Row.mul h4 7) (Row.sum (Row.mul h17 1) (Row.mul h13 705)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 6) (Row.mul hb.h4 10)) (Row.sum (Row.mul hb.h15 3) (Row.sum (Row.mul ht 1) (Row.mul h13 1)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h3 3378147) (Row.mul hb.h9 6725564))) (Row.sum (Row.mul ht 11548872) (Row.sum (Row.mul h17 201) (Row.mul h10 598615)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 54570) (Row.mul hb.h5 500000)) (Row.sum (Row.mul h4 4) (Row.sum (Row.mul h6 1) (Row.mul h10 228)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 6) (Row.mul hb.h4 10)) (Row.sum (Row.mul hb.h15 2) (Row.sum (Row.mul ht 1) (Row.mul h10 1)))) (by decide +kernel)
-            · rcases miss39 hc h with h39 | h39 | h39 | h39
-              · rcases miss44 hc h with h44 | h44 | h44 | h44
-                · rcases miss19 hc h with h19 | h19 | h19 | h19
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000000) (Row.sum (Row.mul hb.h3 226961953) (Row.mul hb.h9 794603496))) (Row.sum (Row.mul ht 910793008) (Row.sum (Row.mul h44 9339) (Row.mul h19 15259)))) (by decide +kernel)
-                  · rcases miss29 hc h with h29 | h29 | h29 | h29
-                    · rcases miss40 hc h with h40 | h40 | h40 | h40
-                      · rcases miss45 hc h with h45 | h45 | h45 | h45
-                        · rcases miss26 hc h with h26 | h26 | h26 | h26
-                          · rcases miss47 hc h with h47 | h47 | h47 | h47
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 496666909) (Row.mul hb.h9 1648540202))) (Row.sum (Row.mul ht 1702919596) (Row.sum (Row.mul h45 18595) (Row.mul h47 25231)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 25493298) (Row.mul ht 74013405))) (Row.sum (Row.mul h45 108) (Row.sum (Row.mul h26 889) (Row.mul h47 1894643)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 4922290) (Row.mul hb.h9 16682687))) (Row.sum (Row.sum (Row.mul ht 16634626) (Row.mul h45 187)) (Row.sum (Row.mul h26 289) (Row.mul h47 3382)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.mul hb.h3 2) (Row.sum (Row.mul hb.h4 1) (Row.mul h47 1))) (by decide +kernel)
-                          · rcases miss42 hc h with h42 | h42 | h42 | h42
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h3 126251292) (Row.mul hb.h9 406776236))) (Row.sum (Row.mul ht 436447527) (Row.sum (Row.mul h45 4604) (Row.mul h42 6398)))) (by decide +kernel)
-                            · rcases miss36 hc h with h36 | h36 | h36 | h36
-                              · rcases miss34 hc h with h34 | h34 | h34 | h34
-                                · rcases miss47 hc h with h47 | h47 | h47 | h47
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 496666909) (Row.mul hb.h9 1648540202))) (Row.sum (Row.mul ht 1702919596) (Row.sum (Row.mul h45 18595) (Row.mul h47 25231)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 89839702) (Row.mul ht 320320595))) (Row.sum (Row.mul h36 1630) (Row.sum (Row.mul h34 1935) (Row.mul h47 8893107)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h3 4379889) (Row.mul hb.h9 51910190))) (Row.sum (Row.sum (Row.mul ht 146179621) (Row.mul h42 4260447)) (Row.sum (Row.mul h34 1809) (Row.mul h47 38139)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h42 1) (Row.mul h47 1))) (by decide +kernel)
-                                · rcases miss47 hc h with h47 | h47 | h47 | h47
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h9 45898230) (Row.mul ht 158203540))) (Row.sum (Row.mul h45 108) (Row.sum (Row.mul h34 4489960) (Row.mul h47 1603)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 22307035) (Row.mul ht 80385929))) (Row.sum (Row.sum (Row.mul h45 58) (Row.mul h36 849)) (Row.sum (Row.mul h34 54476) (Row.mul h47 2144922)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20287256) (Row.mul ht 84425487))) (Row.sum (Row.sum (Row.mul h45 3) (Row.mul h36 878)) (Row.sum (Row.mul h34 2574405) (Row.mul h47 9245)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h42 1) (Row.mul h47 1))) (by decide +kernel)
-                                · rcases miss25 hc h with h25 | h25 | h25 | h25
-                                  · rcases miss24 hc h with h24 | h24 | h24 | h24
-                                    · rcases miss27 hc h with h27 | h27 | h27 | h27
-                                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 10534682) (Row.mul ht 28930635))) (Row.sum (Row.sum (Row.mul h19 1148664) (Row.mul h45 26)) (Row.sum (Row.mul h34 11545) (Row.mul h24 359)))) (by decide +kernel)
-                                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h7 975927) (Row.mul hb.h9 4306517))) (Row.sum (Row.sum (Row.mul ht 15655022) (Row.mul h34 1580)) (Row.sum (Row.mul h24 183) (Row.mul h27 462107)))) (by decide +kernel)
-                                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 10534682) (Row.mul ht 28930635))) (Row.sum (Row.sum (Row.mul h19 1148664) (Row.mul h45 26)) (Row.sum (Row.mul h34 11545) (Row.mul h24 359)))) (by decide +kernel)
-                                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3) (Row.mul hb.h6 3)) (Row.sum (Row.mul h26 10) (Row.mul h27 9))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 10448416) (Row.mul ht 29103167))) (Row.sum (Row.sum (Row.mul h19 1129828) (Row.mul h45 28)) (Row.sum (Row.mul h34 11408) (Row.mul h25 359)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 10348944) (Row.mul ht 29302111))) (Row.sum (Row.sum (Row.mul h19 1148693) (Row.mul h45 29)) (Row.sum (Row.mul h25 359) (Row.mul h24 34524)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3) (Row.mul hb.h6 3)) (Row.sum (Row.mul h26 10) (Row.mul h24 9))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h9 42978442) (Row.mul ht 164043117))) (Row.sum (Row.sum (Row.mul h45 150) (Row.mul h36 1691)) (Row.sum (Row.mul h34 3537) (Row.mul h25 4320230)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h7 324183) (Row.mul hb.h9 8911196))) (Row.sum (Row.sum (Row.mul ht 31934472) (Row.mul h19 1284168)) (Row.sum (Row.mul h36 347) (Row.mul h25 12932)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 4) (Row.mul hb.h4 1)) (Row.sum (Row.mul hb.h6 3) (Row.sum (Row.mul h26 10) (Row.mul h25 9)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.mul h26 1) (Row.sum (Row.mul h42 10) (Row.mul h34 10))) (by decide +kernel)
-                              · rcases miss43 hc h with h43 | h43 | h43 | h43
-                                · rcases miss47 hc h with h47 | h47 | h47 | h47
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 24364853) (Row.mul ht 76270294))) (Row.sum (Row.mul h45 102) (Row.sum (Row.mul h36 2096284) (Row.mul h47 779)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 94492928) (Row.mul ht 311014144))) (Row.sum (Row.mul h45 349) (Row.sum (Row.mul h43 3130) (Row.mul h47 8118014)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 23192014) (Row.mul ht 78615971))) (Row.sum (Row.sum (Row.mul h45 89) (Row.mul h36 2230484)) (Row.sum (Row.mul h43 783) (Row.mul h47 17566)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h42 1) (Row.mul h47 1))) (by decide +kernel)
-                                · rcases miss37 hc h with h37 | h37 | h37 | h37
-                                  · rcases miss27 hc h with h27 | h27 | h27 | h27
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 99427711) (Row.mul ht 301144577))) (Row.sum (Row.mul h45 380) (Row.sum (Row.mul h43 8137150) (Row.mul h27 3057)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 2148236) (Row.mul ht 8203528))) (Row.sum (Row.mul h45 8) (Row.sum (Row.mul h37 79) (Row.mul h27 197294)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 21497877) (Row.mul ht 82004246))) (Row.sum (Row.sum (Row.mul h45 77) (Row.mul h43 2108171)) (Row.sum (Row.mul h37 791) (Row.mul h27 20620)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h43 1) (Row.mul h27 1))) (by decide +kernel)
-                                  · rcases miss27 hc h with h27 | h27 | h27 | h27
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 26408444) (Row.mul ht 72183112))) (Row.sum (Row.mul h45 53) (Row.sum (Row.mul h37 2530962) (Row.mul h27 774)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h9 4529105) (Row.mul ht 15941791))) (Row.sum (Row.mul h40 166) (Row.sum (Row.mul h45 23) (Row.mul h27 352815)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 24069142) (Row.mul ht 76861716))) (Row.sum (Row.sum (Row.mul h40 842) (Row.mul h45 70)) (Row.sum (Row.mul h37 2343086) (Row.mul h27 19187)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h43 1) (Row.mul h27 1))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 9077742) (Row.mul ht 31844516))) (Row.sum (Row.sum (Row.mul h40 333) (Row.mul h45 43)) (Row.sum (Row.mul h43 752029) (Row.mul h37 3068)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10) (Row.mul hb.h3 9)) (Row.sum (Row.mul hb.h11 5) (Row.sum (Row.mul h43 7) (Row.mul h37 10)))) (by decide +kernel)
-                                · rcases miss28 hc h with h28 | h28 | h28 | h28
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20902051) (Row.mul ht 83195898))) (Row.sum (Row.sum (Row.mul h45 38) (Row.mul h36 2549730)) (Row.sum (Row.mul h43 7408) (Row.mul h28 873)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20116255) (Row.mul ht 84767490))) (Row.sum (Row.sum (Row.mul h29 906) (Row.mul h45 46)) (Row.sum (Row.mul h43 13202) (Row.mul h28 2760186)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h7 5543) (Row.mul hb.h9 856927))) (Row.sum (Row.sum (Row.mul ht 3281989) (Row.mul h19 132198)) (Row.sum (Row.mul h29 37) (Row.mul h28 763)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h5 10)) (Row.sum (Row.mul hb.h6 1) (Row.sum (Row.mul h36 3) (Row.mul h28 3)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 9) (Row.mul h19 2)) (Row.sum (Row.mul h26 2) (Row.sum (Row.mul h42 6) (Row.mul h43 10)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 8608504) (Row.mul ht 32782991))) (Row.sum (Row.sum (Row.mul h19 1318635) (Row.mul h29 367)) (Row.sum (Row.mul h45 1) (Row.mul h36 17157)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h4 9)) (Row.sum (Row.mul hb.h6 1) (Row.sum (Row.mul h26 4) (Row.mul h36 4)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 18299) (Row.mul hb.h9 2130152))) (Row.sum (Row.sum (Row.mul ht 8225972) (Row.mul h19 332476)) (Row.sum (Row.mul h29 92) (Row.mul h42 2513)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul h19 4)) (Row.sum (Row.mul h26 3) (Row.mul h42 8))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 15353) (Row.mul hb.h9 2138220))) (Row.sum (Row.sum (Row.mul ht 8212045) (Row.mul h19 331162)) (Row.sum (Row.mul h29 92) (Row.mul h26 4032)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 9) (Row.mul h26 1))) (by decide +kernel)
-                        · rcases miss42 hc h with h42 | h42 | h42 | h42
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h3 25930758) (Row.mul hb.h9 55660521))) (Row.sum (Row.mul ht 138678959) (Row.sum (Row.mul h45 4569818) (Row.mul h42 1713)))) (by decide +kernel)
-                          · rcases miss36 hc h with h36 | h36 | h36 | h36
-                            · rcases miss34 hc h with h34 | h34 | h34 | h34
-                              · rcases miss47 hc h with h47 | h47 | h47 | h47
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 507593737) (Row.mul hb.h9 1135245514))) (Row.sum (Row.mul ht 2729508972) (Row.sum (Row.mul h45 92598255) (Row.mul h47 33891)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 89839702) (Row.mul ht 320320595))) (Row.sum (Row.mul h36 1630) (Row.sum (Row.mul h34 1935) (Row.mul h47 8893107)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h3 4379889) (Row.mul hb.h9 51910190))) (Row.sum (Row.sum (Row.mul ht 146179621) (Row.mul h42 4260447)) (Row.sum (Row.mul h34 1809) (Row.mul h47 38139)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 2) (Row.mul hb.h4 1)) (Row.sum (Row.mul h42 1) (Row.mul h47 1))) (by decide +kernel)
-                              · rcases miss47 hc h with h47 | h47 | h47 | h47
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h9 42888068) (Row.mul ht 164223865))) (Row.sum (Row.mul h45 526545) (Row.sum (Row.mul h34 4501194) (Row.mul h47 1653)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 8267221) (Row.mul ht 33465558))) (Row.sum (Row.sum (Row.mul h45 111292) (Row.mul h36 351)) (Row.sum (Row.mul h34 9482) (Row.mul h47 874100)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20213483) (Row.mul ht 84573034))) (Row.sum (Row.sum (Row.mul h45 12240) (Row.mul h36 879)) (Row.sum (Row.mul h34 2575136) (Row.mul h47 9253)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h4 7)) (Row.sum (Row.mul h42 4) (Row.mul h47 4))) (by decide +kernel)
-                              · rcases miss24 hc h with h24 | h24 | h24 | h24
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 9842491) (Row.mul ht 30315017))) (Row.sum (Row.sum (Row.mul h19 1153677) (Row.mul h45 124556)) (Row.sum (Row.mul h34 11685) (Row.mul h24 373)))) (by decide +kernel)
-                                · rcases miss25 hc h with h25 | h25 | h25 | h25
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 24235352) (Row.mul ht 76529296))) (Row.sum (Row.sum (Row.mul h19 2836246) (Row.mul h45 337740)) (Row.sum (Row.mul h34 28888) (Row.mul h25 934)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 7733838) (Row.mul ht 34532323))) (Row.sum (Row.sum (Row.mul h45 143717) (Row.mul h36 353)) (Row.sum (Row.mul h34 742) (Row.mul h25 871201)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h7 324183) (Row.mul hb.h9 8911196))) (Row.sum (Row.sum (Row.mul ht 31934472) (Row.mul h19 1284168)) (Row.sum (Row.mul h36 347) (Row.mul h25 12932)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h4 8)) (Row.sum (Row.mul h24 3) (Row.mul h25 3))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 8864285) (Row.mul ht 32271431))) (Row.sum (Row.sum (Row.mul h19 1275249) (Row.mul h45 39224)) (Row.sum (Row.mul h36 349) (Row.mul h24 31724)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 10) (Row.mul h24 1))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h4 1)) (Row.sum (Row.mul h42 1) (Row.mul h34 1))) (by decide +kernel)
-                            · rcases miss47 hc h with h47 | h47 | h47 | h47
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 86094407) (Row.mul ht 327811186))) (Row.sum (Row.mul h45 1992684) (Row.sum (Row.mul h36 8424833) (Row.mul h47 3305)))) (by decide +kernel)
-                              · rcases miss37 hc h with h37 | h37 | h37 | h37
-                                · rcases miss43 hc h with h43 | h43 | h43 | h43
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h9 211622451) (Row.mul ht 826755097))) (Row.sum (Row.mul h45 4228879) (Row.sum (Row.mul h47 20423916) (Row.mul h43 8228)))) (by decide +kernel)
-                                  · rcases miss27 hc h with h27 | h27 | h27 | h27
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h9 49766602) (Row.mul ht 150466795))) (Row.sum (Row.mul h44 199) (Row.sum (Row.mul h43 4063048) (Row.mul h27 1529)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h9 4300826) (Row.mul ht 16398349))) (Row.sum (Row.mul h44 17) (Row.sum (Row.mul h37 158) (Row.mul h27 394146)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 76899292) (Row.mul ht 346201417))) (Row.sum (Row.sum (Row.mul h45 1485436) (Row.mul h37 3307)) (Row.sum (Row.mul h43 8478321) (Row.mul h27 84190)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h43 1) (Row.mul h27 1))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 1828578) (Row.mul ht 8842844))) (Row.sum (Row.sum (Row.mul h45 41526) (Row.mul h36 221298)) (Row.sum (Row.mul h37 83) (Row.mul h43 582)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h42 1) (Row.mul h43 1))) (by decide +kernel)
-                                · rcases miss27 hc h with h27 | h27 | h27 | h27
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 24940498) (Row.mul ht 75119004))) (Row.sum (Row.mul h45 257426) (Row.sum (Row.mul h37 2538268) (Row.mul h27 798)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 22676193) (Row.mul ht 79647614))) (Row.sum (Row.mul h44 118) (Row.sum (Row.mul h40 831) (Row.mul h27 1760922)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 24088061) (Row.mul ht 76823878))) (Row.sum (Row.sum (Row.mul h44 73) (Row.mul h40 842)) (Row.sum (Row.mul h37 2340207) (Row.mul h27 18875)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h47 1) (Row.mul h27 1))) (by decide +kernel)
-                                · rcases miss43 hc h with h43 | h43 | h43 | h43
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20841905) (Row.mul ht 83316189))) (Row.sum (Row.sum (Row.mul h45 422567) (Row.mul h36 2229358)) (Row.sum (Row.mul h37 7867) (Row.mul h43 824)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 19500816) (Row.mul ht 85998368))) (Row.sum (Row.sum (Row.mul h40 886) (Row.mul h45 534252)) (Row.sum (Row.mul h37 7864) (Row.mul h43 1881820)))) (by decide +kernel)
-                                  · rcases miss28 hc h with h28 | h28 | h28 | h28
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 7918135) (Row.mul ht 34163729))) (Row.sum (Row.sum (Row.mul h45 72320) (Row.mul h36 1025288)) (Row.sum (Row.mul h43 3007) (Row.mul h28 357)))) (by decide +kernel)
-                                    · rcases miss38 hc h with h38 | h38 | h38 | h38
-                                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20037113) (Row.mul ht 84925773))) (Row.sum (Row.sum (Row.mul h45 273476) (Row.mul h43 10088)) (Row.sum (Row.mul h28 2637900) (Row.mul h38 911)))) (by decide +kernel)
-                                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 1910749) (Row.mul ht 8678502))) (Row.sum (Row.sum (Row.mul h29 93) (Row.mul h45 22247)) (Row.sum (Row.mul h43 1125) (Row.mul h38 253311)))) (by decide +kernel)
-                                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 15945) (Row.mul hb.h9 2136598))) (Row.sum (Row.sum (Row.mul ht 8214846) (Row.mul h19 331426)) (Row.sum (Row.mul h29 92) (Row.mul h38 4004)))) (by decide +kernel)
-                                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 9) (Row.mul hb.h4 1)) (Row.sum (Row.mul h36 4) (Row.sum (Row.mul h28 7) (Row.mul h38 10)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h7 5543) (Row.mul hb.h9 856927))) (Row.sum (Row.sum (Row.mul ht 3281989) (Row.mul h19 132198)) (Row.sum (Row.mul h29 37) (Row.mul h28 763)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h5 10)) (Row.sum (Row.mul hb.h6 1) (Row.sum (Row.mul h36 3) (Row.mul h28 3)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 9) (Row.mul h19 2)) (Row.sum (Row.mul h42 7) (Row.sum (Row.mul h36 2) (Row.mul h43 10)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul h19 1)) (Row.sum (Row.mul h42 6) (Row.sum (Row.mul h36 1) (Row.mul h37 10)))) (by decide +kernel)
-                              · rcases miss43 hc h with h43 | h43 | h43 | h43
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h9 827225) (Row.mul ht 3345550))) (Row.sum (Row.sum (Row.mul h45 17208) (Row.mul h36 89824)) (Row.sum (Row.mul h47 726) (Row.mul h43 33)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h9 803711) (Row.mul ht 3392577))) (Row.sum (Row.sum (Row.mul h29 37) (Row.mul h45 7083)) (Row.sum (Row.mul h47 1018) (Row.mul h43 97336)))) (by decide +kernel)
-                                · rcases miss28 hc h with h28 | h28 | h28 | h28
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 7918135) (Row.mul ht 34163729))) (Row.sum (Row.sum (Row.mul h45 72320) (Row.mul h36 1025288)) (Row.sum (Row.mul h43 3007) (Row.mul h28 357)))) (by decide +kernel)
-                                  · rcases miss38 hc h with h38 | h38 | h38 | h38
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20037113) (Row.mul ht 84925773))) (Row.sum (Row.sum (Row.mul h45 273476) (Row.mul h43 10088)) (Row.sum (Row.mul h28 2637900) (Row.mul h38 911)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 1910749) (Row.mul ht 8678502))) (Row.sum (Row.sum (Row.mul h29 93) (Row.mul h45 22247)) (Row.sum (Row.mul h43 1125) (Row.mul h38 253311)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 15945) (Row.mul hb.h9 2136598))) (Row.sum (Row.sum (Row.mul ht 8214846) (Row.mul h19 331426)) (Row.sum (Row.mul h29 92) (Row.mul h38 4004)))) (by decide +kernel)
-                                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 9) (Row.mul hb.h4 1)) (Row.sum (Row.mul h36 4) (Row.sum (Row.mul h28 7) (Row.mul h38 10)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h7 5543) (Row.mul hb.h9 856927))) (Row.sum (Row.sum (Row.mul ht 3281989) (Row.mul h19 132198)) (Row.sum (Row.mul h29 37) (Row.mul h28 763)))) (by decide +kernel)
-                                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h5 10)) (Row.sum (Row.mul hb.h6 1) (Row.sum (Row.mul h36 3) (Row.mul h28 3)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 9) (Row.mul h19 2)) (Row.sum (Row.mul h42 7) (Row.sum (Row.mul h36 2) (Row.mul h43 10)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 7) (Row.mul h42 10)) (Row.sum (Row.mul h36 1) (Row.mul h47 10))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 2142451) (Row.mul ht 8215097))) (Row.sum (Row.sum (Row.mul h19 329803) (Row.mul h29 92)) (Row.sum (Row.mul h45 1576) (Row.mul h36 4292)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 10) (Row.mul h36 1))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 18299) (Row.mul hb.h9 2130152))) (Row.sum (Row.sum (Row.mul ht 8225972) (Row.mul h19 332476)) (Row.sum (Row.mul h29 92) (Row.mul h42 2513)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.mul hb.h3 5) (Row.mul h42 2)) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 31077) (Row.mul hb.h9 2095154))) (Row.sum (Row.sum (Row.mul ht 8286384) (Row.mul h19 338178)) (Row.sum (Row.mul h29 92) (Row.mul h45 3434)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.mul h19 1) (Row.mul h45 5)) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h3 7548231) (Row.mul hb.h9 249197737))) (Row.sum (Row.mul ht 751604526) (Row.sum (Row.mul h29 9087) (Row.mul h40 26703881)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h7 16342) (Row.mul hb.h9 827350))) (Row.sum (Row.sum (Row.mul ht 3333043) (Row.mul h19 137016)) (Row.sum (Row.mul h29 37) (Row.mul h40 2679)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 3) (Row.mul h40 2))) (by decide +kernel)
-                    · rcases miss30 hc h with h30 | h30 | h30 | h30
-                      · rcases miss41 hc h with h41 | h41 | h41 | h41
-                        · rcases miss27 hc h with h27 | h27 | h27 | h27
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 24838347) (Row.mul ht 75323306))) (Row.sum (Row.mul h44 90) (Row.sum (Row.mul h29 2369326) (Row.mul h27 768)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 22186567) (Row.mul ht 80626867))) (Row.sum (Row.mul h44 129) (Row.sum (Row.mul h41 823) (Row.mul h27 1686034)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 8850106) (Row.mul ht 32299788))) (Row.sum (Row.sum (Row.mul h44 47) (Row.mul h29 841371)) (Row.sum (Row.mul h41 331) (Row.mul h27 8720)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.mul hb.h3 2) (Row.mul h27 1)) (by decide +kernel)
-                        · rcases miss27 hc h with h27 | h27 | h27 | h27
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 11122413) (Row.mul ht 27755174))) (Row.sum (Row.mul h44 12) (Row.sum (Row.mul h41 1004022) (Row.mul h27 311)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 8994513) (Row.mul ht 32010974))) (Row.sum (Row.mul h44 23) (Row.sum (Row.mul h30 373) (Row.mul h27 879093)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 32191954) (Row.mul hb.h9 1073156948))) (Row.sum (Row.sum (Row.mul ht 2853686104) (Row.mul h30 37621)) (Row.sum (Row.mul h41 108978458) (Row.mul h27 167202)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.mul h27 1)) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000) (Row.sum (Row.mul hb.h7 37951) (Row.mul hb.h9 411427))) (Row.sum (Row.sum (Row.mul ht 1648682) (Row.mul h29 58445)) (Row.sum (Row.mul h30 19) (Row.mul h41 479)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.mul hb.h3 5) (Row.mul h41 2)) (by decide +kernel)
-                      · rcases miss49 hc h with h49 | h49 | h49 | h49
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 18940102) (Row.mul ht 87119796))) (Row.sum (Row.mul h44 51) (Row.sum (Row.mul h30 2466539) (Row.mul h49 798)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h3 6775630) (Row.mul hb.h9 101503084))) (Row.sum (Row.mul ht 296993833) (Row.sum (Row.mul h39 3457) (Row.mul h49 12044028)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000000) (Row.sum (Row.mul hb.h9 406849702) (Row.mul ht 1686300597))) (Row.sum (Row.sum (Row.mul h39 17453) (Row.mul h44 239)) (Row.sum (Row.mul h30 56591445) (Row.mul h49 131721)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.mul h49 1)) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h3 11436) (Row.mul hb.h9 846787))) (Row.sum (Row.sum (Row.mul ht 3306426) (Row.mul h39 35)) (Row.sum (Row.mul h29 126588) (Row.mul h30 2605)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul h29 1) (Row.mul h30 4))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h3 38501) (Row.mul hb.h9 892815))) (Row.sum (Row.sum (Row.mul ht 3214370) (Row.mul h39 35)) (Row.sum (Row.mul h19 143070) (Row.mul h29 2365)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 10) (Row.mul h29 1))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h7 83761) (Row.mul hb.h9 3636985))) (Row.sum (Row.sum (Row.mul ht 17663210) (Row.mul h17 785966)) (Row.sum (Row.mul h39 177) (Row.mul h19 32233)))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 8) (Row.mul hb.h15 6)) (Row.sum (Row.mul h17 9) (Row.mul h19 10))) (by decide +kernel)
-                · rcases miss19 hc h with h19 | h19 | h19 | h19
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h3 11370485) (Row.mul hb.h9 26998495))) (Row.sum (Row.mul ht 71003011) (Row.sum (Row.mul h44 2205953) (Row.mul h19 1009)))) (by decide +kernel)
-                  · rcases miss38 hc h with h38 | h38 | h38 | h38
-                    · rcases miss42 hc h with h42 | h42 | h42 | h42
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h3 25930758) (Row.mul hb.h9 55660521))) (Row.sum (Row.mul ht 138678959) (Row.sum (Row.mul h44 4569818) (Row.mul h42 1713)))) (by decide +kernel)
-                      · rcases miss36 hc h with h36 | h36 | h36 | h36
-                        · rcases miss24 hc h with h24 | h24 | h24 | h24
-                          · rcases miss47 hc h with h47 | h47 | h47 | h47
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 507593737) (Row.mul hb.h9 1135245514))) (Row.sum (Row.mul ht 2729508972) (Row.sum (Row.mul h44 92598255) (Row.mul h47 33891)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h9 41379584) (Row.mul ht 167240833))) (Row.sum (Row.sum (Row.mul h44 564812) (Row.mul h36 1741)) (Row.sum (Row.mul h24 15) (Row.mul h47 4408339)))) (by decide +kernel)
-                            · rcases miss34 hc h with h34 | h34 | h34 | h34
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 1000000000) (Row.sum (Row.mul hb.h3 4379889) (Row.mul hb.h9 51910190))) (Row.sum (Row.sum (Row.mul ht 146179621) (Row.mul h42 4260447)) (Row.sum (Row.mul h47 38139) (Row.mul h34 1809)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 22471780) (Row.mul ht 80056440))) (Row.sum (Row.sum (Row.mul h44 249829) (Row.mul h24 941)) (Row.sum (Row.mul h47 19414) (Row.mul h34 2370166)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 9842491) (Row.mul ht 30315017))) (Row.sum (Row.sum (Row.mul h44 124556) (Row.mul h19 1153677)) (Row.sum (Row.mul h24 373) (Row.mul h34 11685)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h4 1)) (Row.sum (Row.mul h42 1) (Row.mul h34 1))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h4 7)) (Row.sum (Row.mul h42 4) (Row.mul h47 4))) (by decide +kernel)
-                          · rcases miss25 hc h with h25 | h25 | h25 | h25
-                            · rcases miss34 hc h with h34 | h34 | h34 | h34
-                              · rcases miss47 hc h with h47 | h47 | h47 | h47
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 19340581) (Row.mul ht 86318838))) (Row.sum (Row.mul h44 656538) (Row.sum (Row.mul h24 1784600) (Row.mul h47 834)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 89839702) (Row.mul ht 320320595))) (Row.sum (Row.mul h36 1630) (Row.sum (Row.mul h34 1935) (Row.mul h47 8893107)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h3 509440) (Row.mul hb.h9 21454538))) (Row.sum (Row.sum (Row.mul ht 82090923) (Row.mul h24 2007119)) (Row.sum (Row.mul h34 916) (Row.mul h47 11877)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h42 1) (Row.mul h47 1))) (by decide +kernel)
-                              · rcases miss47 hc h with h47 | h47 | h47 | h47
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 19340581) (Row.mul ht 86318838))) (Row.sum (Row.mul h44 656538) (Row.sum (Row.mul h24 1784600) (Row.mul h47 834)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 8267221) (Row.mul ht 33465558))) (Row.sum (Row.sum (Row.mul h44 111292) (Row.mul h36 351)) (Row.sum (Row.mul h34 9482) (Row.mul h47 874100)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20213483) (Row.mul ht 84573034))) (Row.sum (Row.sum (Row.mul h44 12240) (Row.mul h36 879)) (Row.sum (Row.mul h34 2575136) (Row.mul h47 9253)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h42 1) (Row.mul h47 1))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 24235352) (Row.mul ht 76529296))) (Row.sum (Row.sum (Row.mul h44 337740) (Row.mul h19 2836246)) (Row.sum (Row.mul h25 934) (Row.mul h34 28888)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.mul h42 10) (Row.sum (Row.mul h24 1) (Row.mul h34 10))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 7744746) (Row.mul ht 34510509))) (Row.sum (Row.mul h44 143195) (Row.sum (Row.mul h36 353) (Row.mul h25 870242)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h7 324183) (Row.mul hb.h9 8911196))) (Row.sum (Row.sum (Row.mul ht 31934472) (Row.mul h19 1284168)) (Row.sum (Row.mul h36 347) (Row.mul h25 12932)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h4 8)) (Row.sum (Row.mul h24 3) (Row.mul h25 3))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 8864285) (Row.mul ht 32271431))) (Row.sum (Row.sum (Row.mul h44 39224) (Row.mul h19 1275249)) (Row.sum (Row.mul h36 349) (Row.mul h24 31724)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 10) (Row.mul h24 1))) (by decide +kernel)
-                        · rcases miss47 hc h with h47 | h47 | h47 | h47
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 86094407) (Row.mul ht 327811186))) (Row.sum (Row.mul h44 1992684) (Row.sum (Row.mul h36 8424833) (Row.mul h47 3305)))) (by decide +kernel)
-                          · rcases miss43 hc h with h43 | h43 | h43 | h43
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h9 211622451) (Row.mul ht 826755097))) (Row.sum (Row.mul h44 4228879) (Row.sum (Row.mul h47 20423916) (Row.mul h43 8228)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 86308679) (Row.mul ht 327382641))) (Row.sum (Row.mul h44 886938) (Row.sum (Row.mul h38 3619) (Row.mul h43 9128845)))) (by decide +kernel)
-                            · rcases miss28 hc h with h28 | h28 | h28 | h28
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 7918135) (Row.mul ht 34163729))) (Row.sum (Row.sum (Row.mul h44 72320) (Row.mul h36 1025288)) (Row.sum (Row.mul h43 3007) (Row.mul h28 357)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20037113) (Row.mul ht 84925773))) (Row.sum (Row.sum (Row.mul h44 273476) (Row.mul h38 911)) (Row.sum (Row.mul h43 10088) (Row.mul h28 2637900)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000) (Row.sum (Row.mul hb.h7 7986) (Row.mul hb.h9 223064))) (Row.sum (Row.sum (Row.mul ht 797882) (Row.mul h19 32073)) (Row.sum (Row.mul h38 9) (Row.mul h28 165)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h5 10)) (Row.sum (Row.mul hb.h6 1) (Row.sum (Row.mul h36 3) (Row.mul h28 3)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 9) (Row.mul h19 2)) (Row.sum (Row.mul h42 7) (Row.sum (Row.mul h36 2) (Row.mul h43 10)))) (by decide +kernel)
-                          · rcases miss43 hc h with h43 | h43 | h43 | h43
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h9 827225) (Row.mul ht 3345550))) (Row.sum (Row.sum (Row.mul h44 17208) (Row.mul h36 89824)) (Row.sum (Row.mul h47 726) (Row.mul h43 33)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 21329570) (Row.mul ht 82340860))) (Row.sum (Row.sum (Row.mul h44 233266) (Row.mul h38 906)) (Row.sum (Row.mul h47 17290) (Row.mul h43 2307268)))) (by decide +kernel)
-                            · rcases miss28 hc h with h28 | h28 | h28 | h28
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 7918135) (Row.mul ht 34163729))) (Row.sum (Row.sum (Row.mul h44 72320) (Row.mul h36 1025288)) (Row.sum (Row.mul h43 3007) (Row.mul h28 357)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 20037113) (Row.mul ht 84925773))) (Row.sum (Row.sum (Row.mul h44 273476) (Row.mul h38 911)) (Row.sum (Row.mul h43 10088) (Row.mul h28 2637900)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000) (Row.sum (Row.mul hb.h7 7986) (Row.mul hb.h9 223064))) (Row.sum (Row.sum (Row.mul ht 797882) (Row.mul h19 32073)) (Row.sum (Row.mul h38 9) (Row.mul h28 165)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h5 10)) (Row.sum (Row.mul hb.h6 1) (Row.sum (Row.mul h36 3) (Row.mul h28 3)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 9) (Row.mul h19 2)) (Row.sum (Row.mul h42 7) (Row.sum (Row.mul h36 2) (Row.mul h43 10)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 7) (Row.mul h42 10)) (Row.sum (Row.mul h36 1) (Row.mul h47 10))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 22533576) (Row.mul ht 79932849))) (Row.sum (Row.sum (Row.mul h44 82173) (Row.mul h19 3135612)) (Row.sum (Row.mul h38 901) (Row.mul h36 36236)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 10) (Row.mul h36 1))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h7 334842) (Row.mul hb.h9 8880622))) (Row.sum (Row.sum (Row.mul ht 31987625) (Row.mul h19 1289772)) (Row.sum (Row.mul h38 359) (Row.mul h42 8681)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.mul hb.h3 5) (Row.mul h42 2)) (by decide +kernel)
-                    · rcases miss30 hc h with h30 | h30 | h30 | h30
-                      · rcases miss41 hc h with h41 | h41 | h41 | h41
-                        · rcases miss47 hc h with h47 | h47 | h47 | h47
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h9 86094407) (Row.mul ht 327811186))) (Row.sum (Row.mul h44 1992684) (Row.sum (Row.mul h38 8424833) (Row.mul h47 3305)))) (by decide +kernel)
-                          · rcases miss43 hc h with h43 | h43 | h43 | h43
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h9 211622451) (Row.mul ht 826755097))) (Row.sum (Row.mul h44 4228879) (Row.sum (Row.mul h47 20423916) (Row.mul h43 8228)))) (by decide +kernel)
-                            · rcases miss35 hc h with h35 | h35 | h35 | h35
-                              · rcases miss27 hc h with h27 | h27 | h27 | h27
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 8877665) (Row.mul ht 32244670))) (Row.sum (Row.mul h44 186214) (Row.sum (Row.mul h43 817963) (Row.mul h27 323)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h9 942565) (Row.mul ht 3114869))) (Row.sum (Row.mul h41 9) (Row.sum (Row.mul h35 26) (Row.mul h27 82323)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h3 6279968) (Row.mul hb.h9 104616916))) (Row.sum (Row.sum (Row.mul ht 290766169) (Row.mul h43 8342151)) (Row.sum (Row.mul h35 3499) (Row.mul h27 102499)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h43 1) (Row.mul h27 1))) (by decide +kernel)
-                              · rcases miss27 hc h with h27 | h27 | h27 | h27
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 7783192) (Row.mul ht 34433616))) (Row.sum (Row.mul h44 172219) (Row.sum (Row.mul h35 795325) (Row.mul h27 327)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 18445549) (Row.mul ht 88108902))) (Row.sum (Row.mul h44 614413) (Row.sum (Row.mul h41 884) (Row.mul h27 1685555)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h9 161809838) (Row.mul ht 926380325))) (Row.sum (Row.sum (Row.mul h44 5640632) (Row.mul h41 8929)) (Row.sum (Row.mul h35 17440528) (Row.mul h27 122403)))) (by decide +kernel)
-                                · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.sum (Row.mul h43 1) (Row.mul h27 1))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 18608123) (Row.mul ht 87783754))) (Row.sum (Row.sum (Row.mul h44 593908) (Row.mul h41 884)) (Row.sum (Row.mul h43 1797348) (Row.mul h35 8323)))) (by decide +kernel)
-                              · exact Row.reject hx (Row.sum (Row.sum (Row.mul h38 1) (Row.mul h47 5)) (Row.sum (Row.mul h43 5) (Row.mul h35 10))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 7084102) (Row.mul ht 35831796))) (Row.sum (Row.sum (Row.mul h44 254653) (Row.mul h38 754065)) (Row.sum (Row.mul h41 355) (Row.mul h43 3216)))) (by decide +kernel)
-                            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul h19 2)) (Row.sum (Row.mul h38 2) (Row.sum (Row.mul h47 3) (Row.mul h43 9)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 7018309) (Row.mul ht 35963382))) (Row.sum (Row.sum (Row.mul h44 257783) (Row.mul h38 760499)) (Row.sum (Row.mul h41 355) (Row.mul h47 8558)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.mul hb.h3 5) (Row.mul h47 2)) (by decide +kernel)
-                        · rcases miss27 hc h with h27 | h27 | h27 | h27
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 2699881) (Row.mul ht 7100237))) (Row.sum (Row.mul h44 14075) (Row.sum (Row.mul h41 251505) (Row.mul h27 79)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000000) (Row.sum (Row.mul hb.h9 247423029) (Row.mul ht 755153943))) (Row.sum (Row.mul h30 9459) (Row.sum (Row.mul h41 18774992) (Row.mul h27 7685292)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000000) (Row.sum (Row.mul hb.h3 32191954) (Row.mul hb.h9 1073156948))) (Row.sum (Row.sum (Row.mul ht 2853686104) (Row.mul h30 37621)) (Row.sum (Row.mul h41 108978458) (Row.mul h27 167202)))) (by decide +kernel)
-                          · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.mul h27 1)) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h7 189612) (Row.mul hb.h9 4330250))) (Row.sum (Row.sum (Row.mul ht 16197292) (Row.mul h19 670952)) (Row.sum (Row.mul h30 191) (Row.mul h41 10943)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.mul hb.h3 5) (Row.mul h41 2)) (by decide +kernel)
-                      · rcases miss49 hc h with h49 | h49 | h49 | h49
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 1745768) (Row.mul ht 9008465))) (Row.sum (Row.mul h44 23080) (Row.sum (Row.mul h30 248302) (Row.mul h49 82)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2000000000) (Row.sum (Row.mul hb.h3 6775630) (Row.mul hb.h9 101503084))) (Row.sum (Row.mul ht 296993833) (Row.sum (Row.mul h39 3457) (Row.mul h49 12044028)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000000) (Row.sum (Row.mul hb.h9 2001041408) (Row.mul ht 8497917183))) (Row.sum (Row.sum (Row.mul h39 87826) (Row.mul h44 5305439)) (Row.sum (Row.mul h30 283573659) (Row.mul h49 670214)))) (by decide +kernel)
-                        · exact Row.reject hx (Row.sum (Row.mul hb.h3 1) (Row.mul h49 1)) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h3 34390) (Row.mul hb.h9 875641))) (Row.sum (Row.sum (Row.mul ht 3248717) (Row.mul h39 35)) (Row.sum (Row.mul h19 146250) (Row.mul h30 5989)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul h38 1) (Row.mul h30 5))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 437429) (Row.mul hb.h9 9147123))) (Row.sum (Row.sum (Row.mul ht 31705754) (Row.mul h39 349)) (Row.sum (Row.mul h19 1390158) (Row.mul h38 15463)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 10) (Row.mul h38 1))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h7 83761) (Row.mul hb.h9 3636985))) (Row.sum (Row.sum (Row.mul ht 17663210) (Row.mul h17 785966)) (Row.sum (Row.mul h39 177) (Row.mul h19 32233)))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 8) (Row.mul hb.h15 6)) (Row.sum (Row.mul h17 9) (Row.mul h19 10))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h3 15227) (Row.mul hb.h9 832746))) (Row.sum (Row.sum (Row.mul ht 3334508) (Row.mul h17 140333)) (Row.sum (Row.mul h39 35) (Row.mul h44 1322)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10) (Row.mul hb.h10 10)) (Row.sum (Row.mul h17 3) (Row.mul h44 8))) (by decide +kernel)
-              · rcases miss15 hc h with h15 | h15 | h15 | h15
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h7 3982246) (Row.mul hb.h9 17282360))) (Row.sum (Row.mul ht 87448596) (Row.sum (Row.mul h39 2425973) (Row.mul h15 1029)))) (by decide +kernel)
-                · rcases miss57 hc h with h57 | h57 | h57 | h57
-                  · rcases miss55 hc h with h55 | h55 | h55 | h55
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h7 30023) (Row.mul hb.h9 6566473))) (Row.sum (Row.mul ht 36844537) (Row.sum (Row.mul h39 1053828) (Row.mul h55 309)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000) (Row.sum (Row.mul hb.h3 42795) (Row.mul hb.h9 382749))) (Row.sum (Row.sum (Row.mul ht 1734503) (Row.mul h15 6913)) (Row.sum (Row.mul h57 19) (Row.mul h55 47681)))) (by decide +kernel)
-                    · rcases miss9 hc h with h9 | h9 | h9 | h9
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 1636228) (Row.mul ht 9227544))) (Row.sum (Row.sum (Row.mul h15 301960) (Row.mul h57 61)) (Row.sum (Row.mul h55 675) (Row.mul h9 40)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000) (Row.sum (Row.mul hb.h3 51228) (Row.mul hb.h9 394507))) (Row.sum (Row.sum (Row.mul ht 1710986) (Row.mul h57 19)) (Row.sum (Row.mul h55 3) (Row.mul h9 61234)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 147215) (Row.mul hb.h5 5000000)) (Row.sum (Row.mul h23 1) (Row.sum (Row.mul h15 227743) (Row.mul h9 3311)))) (by decide +kernel)
-                      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 9) (Row.mul h39 2)) (Row.sum (Row.mul h15 6) (Row.mul h9 10))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul h39 5)) (Row.sum (Row.mul h15 1) (Row.mul h55 8))) (by decide +kernel)
-                  · rcases miss22 hc h with h22 | h22 | h22 | h22
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h7 5054) (Row.mul hb.h9 1654621))) (Row.sum (Row.sum (Row.mul ht 9186966) (Row.mul h15 25284)) (Row.sum (Row.mul h57 239427) (Row.mul h22 108)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 33815) (Row.mul hb.h9 1740751))) (Row.sum (Row.sum (Row.mul ht 9018498) (Row.mul h23 116)) (Row.sum (Row.mul h57 244866) (Row.mul h22 30454)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 159773) (Row.mul hb.h5 5000000)) (Row.sum (Row.mul h6 1) (Row.sum (Row.mul h15 241950) (Row.mul h22 7896)))) (by decide +kernel)
-                    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h5 10)) (Row.sum (Row.mul hb.h6 3) (Row.sum (Row.mul h15 2) (Row.mul h22 3)))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20000000) (Row.sum (Row.mul hb.h9 624266) (Row.mul ht 3751469))) (Row.sum (Row.sum (Row.mul h23 46) (Row.mul h6 1)) (Row.sum (Row.mul h15 122549) (Row.mul h57 2323)))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10) (Row.mul hb.h3 9)) (Row.sum (Row.mul hb.h11 5) (Row.sum (Row.mul h17 6) (Row.mul h57 6)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000) (Row.sum (Row.mul hb.h3 562348) (Row.mul hb.h5 3850944))) (Row.sum (Row.sum (Row.mul hb.h9 1250000) (Row.mul h6 27)) (Row.sum (Row.mul h17 280437) (Row.mul h15 7206)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h4 10)) (Row.sum (Row.mul hb.h15 2) (Row.mul h15 1))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 189557) (Row.mul hb.h5 5000000)) (Row.sum (Row.mul h6 1) (Row.sum (Row.mul h17 287057) (Row.mul h39 9191)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 3) (Row.mul h39 2))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 130196) (Row.mul hb.h5 1000000)) (Row.sum (Row.mul h4 9) (Row.sum (Row.mul h6 2) (Row.mul h17 1280)))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.mul hb.h3 4) (Row.sum (Row.mul hb.h5 10) (Row.mul h17 1))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 1013342) (Row.mul hb.h9 6483606))) (Row.sum (Row.mul ht 37032788) (Row.sum (Row.mul h23 471) (Row.mul h6 1360958)))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 79239) (Row.mul hb.h5 500000)) (Row.sum (Row.mul h23 1) (Row.sum (Row.mul h4 5) (Row.mul h6 1605)))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10) (Row.mul hb.h3 6)) (Row.sum (Row.mul hb.h5 7) (Row.sum (Row.mul hb.h11 5) (Row.mul h6 2)))) (by decide +kernel)
-        · rcases miss39 hc h with h39 | h39 | h39 | h39
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h3 22467529) (Row.mul hb.h9 31807377))) (Row.sum (Row.mul ht 61385245) (Row.sum (Row.mul h4 2889952) (Row.mul h39 919)))) (by decide +kernel)
-          · rcases miss15 hc h with h15 | h15 | h15 | h15
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h9 18911932) (Row.mul ht 87176137))) (Row.sum (Row.mul h4 329152) (Row.sum (Row.mul h39 2261066) (Row.mul h15 1049)))) (by decide +kernel)
-            · rcases miss55 hc h with h55 | h55 | h55 | h55
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h9 6578409) (Row.mul ht 36843182))) (Row.sum (Row.mul h4 2436) (Row.sum (Row.mul h39 1052638) (Row.mul h55 309)))) (by decide +kernel)
-              · rcases miss57 hc h with h57 | h57 | h57 | h57
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000) (Row.sum (Row.mul hb.h3 42795) (Row.mul hb.h9 382749))) (Row.sum (Row.sum (Row.mul ht 1734503) (Row.mul h15 6913)) (Row.sum (Row.mul h55 47681) (Row.mul h57 19)))) (by decide +kernel)
-                · rcases miss22 hc h with h22 | h22 | h22 | h22
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 1656661) (Row.mul ht 9186677))) (Row.sum (Row.sum (Row.mul h4 412) (Row.mul h15 24955)) (Row.sum (Row.mul h57 239514) (Row.mul h22 108)))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 33815) (Row.mul hb.h9 1740751))) (Row.sum (Row.sum (Row.mul ht 9018498) (Row.mul h23 116)) (Row.sum (Row.mul h57 244866) (Row.mul h22 30454)))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 156714) (Row.mul hb.h5 5000000)) (Row.sum (Row.mul h23 1) (Row.sum (Row.mul h15 242438) (Row.mul h22 7885)))) (by decide +kernel)
-                  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3) (Row.mul hb.h4 2)) (Row.sum (Row.mul hb.h5 10) (Row.sum (Row.mul h15 1) (Row.mul h22 1)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h9 1554390) (Row.mul ht 9391220))) (Row.sum (Row.sum (Row.mul h23 117) (Row.mul h4 1749)) (Row.sum (Row.mul h15 305708) (Row.mul h57 5749)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul h4 1)) (Row.sum (Row.mul h55 2) (Row.mul h57 2))) (by decide +kernel)
-              · rcases miss21 hc h with h21 | h21 | h21 | h21
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 194153) (Row.mul hb.h9 6143395))) (Row.sum (Row.sum (Row.mul ht 37713209) (Row.mul h15 1204733)) (Row.sum (Row.mul h55 3039) (Row.mul h21 449)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h3 320531) (Row.mul hb.h9 3933152))) (Row.sum (Row.sum (Row.mul ht 17133697) (Row.mul h23 231)) (Row.sum (Row.mul h55 1723) (Row.mul h21 694824)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 82) (Row.mul hb.h5 2500)) (Row.sum (Row.mul h15 127) (Row.mul h21 6))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 3) (Row.mul hb.h4 2)) (Row.sum (Row.mul hb.h5 10) (Row.sum (Row.mul h15 1) (Row.mul h21 1)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul h4 1)) (Row.sum (Row.mul h39 1) (Row.mul h55 2))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 598123) (Row.mul hb.h5 2000000)) (Row.sum (Row.mul h23 3) (Row.sum (Row.mul h4 84118) (Row.mul h15 2805)))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h4 9)) (Row.sum (Row.mul hb.h15 1) (Row.mul h15 1))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1604534) (Row.mul hb.h5 5000000)) (Row.sum (Row.mul h23 8) (Row.sum (Row.mul h4 225657) (Row.mul h39 7874)))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h4 1)) (Row.sum (Row.mul h4 1) (Row.mul h39 2))) (by decide +kernel)
-        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 45303) (Row.mul hb.h5 100000)) (Row.sum (Row.mul hb.h7 53208) (Row.sum (Row.mul h11 1) (Row.mul h4 37)))) (by decide +kernel)
-        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 6) (Row.mul hb.h4 10)) (Row.sum (Row.mul hb.h15 6) (Row.sum (Row.mul ht 6) (Row.mul h4 1)))) (by decide +kernel)
-      · rcases miss12 hc h with h12 | h12 | h12 | h12
-        · rcases miss14 hc h with h14 | h14 | h14 | h14
-          · rcases miss58 hc h with h58 | h58 | h58 | h58
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 863423) (Row.mul hb.h9 7433914))) (Row.sum (Row.mul ht 35132172) (Row.sum (Row.mul h23 1222591) (Row.mul h58 409)))) (by decide +kernel)
-            · rcases miss59 hc h with h59 | h59 | h59 | h59
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h3 8716437) (Row.mul hb.h9 18550185))) (Row.sum (Row.mul ht 87899630) (Row.sum (Row.mul h58 2971404) (Row.mul h59 783)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10000000) (Row.sum (Row.mul hb.h3 192554) (Row.mul hb.h9 497615))) (Row.sum (Row.mul ht 1504770) (Row.sum (Row.mul h14 23) (Row.mul h59 79811)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h3 1529816) (Row.mul hb.h9 4174709))) (Row.sum (Row.sum (Row.mul ht 16650581) (Row.mul h14 231)) (Row.sum (Row.mul h58 608684) (Row.mul h59 2817)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h5 10)) (Row.sum (Row.mul h23 1) (Row.sum (Row.mul h58 1) (Row.mul h59 2)))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 32) (Row.mul hb.h5 1000)) (Row.sum (Row.mul h23 47) (Row.mul h58 1))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10) (Row.sum (Row.mul hb.h3 2) (Row.mul hb.h5 2))) (Row.sum (Row.mul ht 3) (Row.sum (Row.mul h23 1) (Row.mul h58 1)))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 4375458) (Row.mul hb.h9 5018857))) (Row.sum (Row.mul ht 39962287) (Row.sum (Row.mul h12 503) (Row.mul h14 1527743)))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 155630) (Row.mul hb.h5 5000000)) (Row.sum (Row.mul h5 1) (Row.sum (Row.mul h23 230203) (Row.mul h14 5688)))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h5 1)) (Row.sum (Row.mul h23 2) (Row.mul h14 2))) (by decide +kernel)
-        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 694853) (Row.mul hb.h9 126144))) (Row.sum (Row.mul ht 12247712) (Row.sum (Row.mul h5 118) (Row.mul h12 446525)))) (by decide +kernel)
-        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 16) (Row.mul hb.h5 1000)) (Row.sum (Row.mul hb.h6 16) (Row.sum (Row.mul h23 48) (Row.mul h12 1)))) (by decide +kernel)
-        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h5 3)) (Row.sum (Row.mul h23 1) (Row.mul h12 1))) (by decide +kernel)
-      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 46234) (Row.mul hb.h5 100000)) (Row.sum (Row.mul hb.h7 54302) (Row.sum (Row.mul h11 1) (Row.mul h23 110)))) (by decide +kernel)
-      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.mul hb.h4 9)) (Row.sum (Row.mul hb.h15 3) (Row.sum (Row.mul ht 1) (Row.mul h23 1)))) (by decide +kernel)
-    · rcases miss12 hc h with h12 | h12 | h12 | h12
-      · rcases miss31 hc h with h31 | h31 | h31 | h31
-        · rcases miss23 hc h with h23 | h23 | h23 | h23
-          · rcases miss57 hc h with h57 | h57 | h57 | h57
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 2184805) (Row.mul hb.h9 3157421))) (Row.sum (Row.mul ht 6185159) (Row.sum (Row.mul h11 292860) (Row.mul h57 98)))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 1496295) (Row.mul hb.h9 7803110))) (Row.sum (Row.sum (Row.mul ht 34393779) (Row.mul h11 206703)) (Row.sum (Row.mul h23 467) (Row.mul h57 886943)))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5000000) (Row.sum (Row.mul hb.h3 205479) (Row.mul hb.h9 304780))) (Row.sum (Row.sum (Row.mul ht 640440) (Row.mul h11 29854)) (Row.sum (Row.mul h23 12) (Row.mul h57 379)))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 10) (Row.sum (Row.mul hb.h3 5) (Row.mul hb.h5 4))) (Row.sum (Row.mul ht 3) (Row.sum (Row.mul h11 1) (Row.mul h57 1)))) (by decide +kernel)
-          · rcases miss58 hc h with h58 | h58 | h58 | h58
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 200000000) (Row.sum (Row.mul hb.h3 863423) (Row.mul hb.h9 7433914))) (Row.sum (Row.mul ht 35132172) (Row.sum (Row.mul h23 1222591) (Row.mul h58 409)))) (by decide +kernel)
-            · rcases miss59 hc h with h59 | h59 | h59 | h59
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 500000000) (Row.sum (Row.mul hb.h3 8716437) (Row.mul hb.h9 18550185))) (Row.sum (Row.mul ht 87899630) (Row.sum (Row.mul h58 2971404) (Row.mul h59 783)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 1296385) (Row.mul hb.h9 2339234))) (Row.sum (Row.mul ht 7821533) (Row.sum (Row.mul h31 101) (Row.mul h59 411974)))) (by decide +kernel)
-              · rcases miss14 hc h with h14 | h14 | h14 | h14
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000000) (Row.sum (Row.mul hb.h3 1529816) (Row.mul hb.h9 4174709))) (Row.sum (Row.sum (Row.mul ht 16650581) (Row.mul h58 608684)) (Row.sum (Row.mul h59 2817) (Row.mul h14 231)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 934460) (Row.mul hb.h9 1310421))) (Row.sum (Row.sum (Row.mul ht 9879158) (Row.mul h31 104)) (Row.sum (Row.mul h59 1218) (Row.mul h14 373388)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 155630) (Row.mul hb.h5 5000000)) (Row.sum (Row.mul h5 1) (Row.sum (Row.mul h23 230203) (Row.mul h14 5688)))) (by decide +kernel)
-                · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 5) (Row.mul hb.h11 2)) (Row.sum (Row.mul h23 5) (Row.sum (Row.mul h58 4) (Row.mul h14 10)))) (by decide +kernel)
-              · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1) (Row.mul hb.h5 10)) (Row.sum (Row.mul h23 1) (Row.sum (Row.mul h58 1) (Row.mul h59 2)))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 32) (Row.mul hb.h5 1000)) (Row.sum (Row.mul h23 47) (Row.mul h58 1))) (by decide +kernel)
-            · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20) (Row.sum (Row.mul hb.h3 5) (Row.mul ht 5))) (Row.sum (Row.mul h11 1) (Row.sum (Row.mul h23 1) (Row.mul h58 1)))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 138338) (Row.mul hb.h5 500000)) (Row.sum (Row.mul h5 1) (Row.sum (Row.mul h11 22736) (Row.mul h23 733)))) (by decide +kernel)
-          · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 10) (Row.sum (Row.mul hb.h4 8) (Row.mul hb.h5 5))) (Row.sum (Row.mul hb.h6 2) (Row.sum (Row.mul h11 1) (Row.mul h23 1)))) (by decide +kernel)
-        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 1304624) (Row.mul hb.h5 261768))) (Row.sum (Row.sum (Row.mul hb.h9 1856489) (Row.mul ht 8787023)) (Row.sum (Row.mul h12 124) (Row.mul h31 407129)))) (by decide +kernel)
-        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 1377916) (Row.mul hb.h5 5000000)) (Row.sum (Row.mul h5 6) (Row.sum (Row.mul h11 226463) (Row.mul h31 13878)))) (by decide +kernel)
-        · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 2) (Row.mul hb.h3 7)) (Row.sum (Row.mul hb.h5 10) (Row.sum (Row.mul h11 1) (Row.mul h31 1)))) (by decide +kernel)
-      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000000) (Row.sum (Row.mul hb.h3 694853) (Row.mul hb.h9 126144))) (Row.sum (Row.mul ht 12247712) (Row.sum (Row.mul h5 118) (Row.mul h12 446525)))) (by decide +kernel)
-      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h3 129840) (Row.mul hb.h5 500000)) (Row.sum (Row.mul h5 1) (Row.sum (Row.mul h11 21340) (Row.mul h12 437)))) (by decide +kernel)
-      · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 5) (Row.sum (Row.mul hb.h3 7) (Row.mul hb.h5 10))) (Row.sum (Row.mul hb.h11 2) (Row.sum (Row.mul h11 1) (Row.mul h12 1)))) (by decide +kernel)
-    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000) (Row.sum (Row.mul hb.h3 5754) (Row.mul hb.h4 198))) (Row.sum (Row.sum (Row.mul hb.h5 5556) (Row.mul hb.h6 5556)) (Row.sum (Row.mul hb.h7 16667) (Row.mul h11 2)))) (by decide +kernel)
-    · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20) (Row.sum (Row.mul hb.h3 15) (Row.mul hb.h4 13))) (Row.sum (Row.mul hb.h7 6) (Row.sum (Row.mul hb.h10 1) (Row.mul h11 1)))) (by decide +kernel)
-  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 100000) (Row.sum (Row.mul hb.h3 8646) (Row.mul hb.h9 11473))) (Row.sum (Row.mul hb.h12 32) (Row.sum (Row.mul ht 2055) (Row.mul h5 2055)))) (by decide +kernel)
-  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 50000) (Row.sum (Row.mul hb.h3 4238) (Row.mul hb.h5 3447))) (Row.sum (Row.sum (Row.mul hb.h6 5819) (Row.mul hb.h7 15085)) (Row.sum (Row.mul hb.h8 791) (Row.mul h5 2)))) (by decide +kernel)
-  · exact Row.reject hx (Row.sum (Row.sum (Row.mul hb.h0 20) (Row.sum (Row.mul hb.h3 20) (Row.mul hb.h4 16))) (Row.sum (Row.sum (Row.mul hb.h7 2) (Row.mul hb.h10 5)) (Row.sum (Row.mul ht 2) (Row.mul h5 1)))) (by decide +kernel)
-end Round
-end Adjust
-end Deck
-end Pressure
-end Quartz71
-end
+namespace Quartz71.Pressure.Deck.Adjust.Round
+theorem QuartzCase5 {v : Profile} (hc : v.Condition) (hs : v.cubic) (h : ¬Covered v false)
+    (h17 : Row.Holds ⟨87,0,0,21,-6,-1,5,-11,-1100505⟩ v)
+    (h44 : Row.Holds ⟨762621,0,-95085,97530,-39881,118755,-20359,-11127,12137210317⟩ v)
+    (h29 : Row.Holds ⟨175233,0,-248534,-186548,-277191,388206,17345,-53327,50092315346⟩ v)
+    (h40 : Row.Holds ⟨742317,0,-260064,-194196,-293120,409248,15438,-62482,52270282915⟩ v)
+    : False := by
+  have b := base v hc
+  have t := cubic_row v hs
+  rcases miss45 hc h with h45 | h45 | h45 | h45
+  · rcases miss42 hc h with h42 | h42 | h42 | h42
+    · rcases miss77 hc h with h77 | h77 | h77 | h77
+      · exact edge3 hc t 87299115 h42 1279 h77 916
+      · rcases miss131 hc h with h131 | h131 | h131 | h131
+        · exact edge3 hc t 682613051 h77 23163037 h131 8417
+        · exact edge4 hc t 82909487 h42 834 h77 435805 h131 1980328
+        · exact edge4 hc t 2776708761 h42 34273 h77 91706988 h131 354240
+        · exact step1 hc h131 1
+      · rcases miss193 hc h with h193 | h193 | h193 | h193
+        · exact edge4 hc t 174571434 h42 2559 h77 12921 h193 1843
+        · exact edge4 hc t 277569215 h42 3427 h77 41854 h193 9160608
+        · rcases miss86 hc h with h86 | h86 | h86 | h86
+          · exact edge4 hc t 872835911 h42 12793 h193 80685 h86 9217
+          · exact edge4 hc t 6937786815 h42 85669 h193 608334 h86 228871931
+          · rcases miss133 hc h with h133 | h133 | h133 | h133
+            · exact edge4 hc t 436360269 h42 6393 h86 41048 h133 4619
+            · exact edge4 hc t 69452878 h42 857 h86 6197 h133 2296164
+            · exact edge4 hc t 872638603 h45 9251 h42 12783 h133 81362
+            · exact step3 hc t 3 h17 1 h133 1
+          · exact step3 hc t 3 h17 1 h86 1
+        · exact step3 hc t 3 h17 1 h193 1
+      · exact step1 hc h77 1
+    · rcases miss36 hc h with h36 | h36 | h36 | h36
+      · exact QuartzCase3 hc hs h h17 h29 h45 h42 h36
+      · rcases miss43 hc h with h43 | h43 | h43 | h43
+        · rcases miss47 hc h with h47 | h47 | h47 | h47
+          · rcases miss131 hc h with h131 | h131 | h131 | h131
+            · exact edge4 hc t 305153463 h45 408 h36 8387654 h131 3095
+            · exact edge4 hc t 303262263 h45 411 h47 3111 h131 7720373
+            · exact edge5 hc t 305740049 h45 412 h36 8430167 h47 3115 h131 69306
+            · exact step2 hc h42 1 h131 1
+          · rcases miss162 hc h with h162 | h162 | h162 | h162
+            · exact edge4 hc t 31094036 h45 35 h47 811639 h162 315
+            · exact edge4 hc t 7680656298 h45 7643 h43 78459 h162 210677730
+            · exact edge5 hc t 1556649649 h45 1755 h43 15647 h47 40690957 h162 124433
+            · exact step2 hc h42 1 h162 1
+          · exact edge5 hc t 78615971 h45 89 h36 2230484 h43 784 h47 17566
+          · exact step2 hc h42 1 h47 1
+        · rcases miss37 hc h with h37 | h37 | h37 | h37
+          · rcases miss27 hc h with h27 | h27 | h27 | h27
+            · rcases miss167 hc h with h167 | h167 | h167 | h167
+              · exact edge3 hc t 721983294 h43 20530283 h167 8796
+              · exact edge4 hc t 81130524 h45 88 h27 777 h167 1978759
+              · exact edge5 hc t 754627430 h45 962 h43 20463568 h27 7641 h167 272221
+              · exact step2 hc h43 1 h167 1
+            · exact edge4 hc t 82035283 h45 81 h37 790 h27 1972941
+            · rcases miss90 hc h with h90 | h90 | h90 | h90
+              · exact edge5 hc t 755205102 h45 966 h43 20513183 h27 217044 h90 7691
+              · exact edge5 hc t 32853514 h45 33 h37 316 h27 3362 h90 791705
+              · exact edge5 hc t 163917612 h45 153 h43 4210103 h37 1582 h90 35383
+              · exact step2 hc h42 1 h90 1
+            · exact step2 hc h43 1 h27 1
+          · rcases miss90 hc h with h90 | h90 | h90 | h90
+            · exact edge4 hc t 1443284757 h45 1050 h37 50611924 h90 15579
+            · exact edge4 hc t 15941791 h40 166 h45 23 h90 352815
+            · exact edge5 hc t 307294807 h40 3367 h45 278 h37 9357871 h90 65843
+            · exact step2 hc h42 1 h90 1
+          · exact edge5 hc t 159222581 h40 1665 h45 217 h43 3760144 h37 15339
+          · exact step3 hc b.h11 1 h43 1 h37 1
+        · exact edge5 hc t 161739781 h40 1663 h45 234 h36 3933098 h43 10011
+        · exact step2 hc h42 1 h43 1
+      · exact edge5 hc t 83410142 h17 3130844 h29 913 h45 22 h36 41226
+      · exact step1 hc h36 1
+    · exact edge5 hc b.h7 107361 t 8477692 h17 324634 h29 92 h42 2484
+    · exact step2 hc t 1 h42 1
+  · rcases miss36 hc h with h36 | h36 | h36 | h36
+    · rcases miss34 hc h with h34 | h34 | h34 | h34
+      · exact QuartzCase4 hc hs h h45 h36 h34
+      · rcases miss47 hc h with h47 | h47 | h47 | h47
+        · exact edge4 hc t 3284477298 h45 10530897 h34 90023875 h47 33059
+        · rcases miss162 hc h with h162 | h162 | h162 | h162
+          · exact edge4 hc t 82647182 h45 422120 h47 2041941 h162 828
+          · exact edge4 hc t 819675380 h45 2246865 h36 8742 h162 22872401
+          · rcases miss43 hc h with h43 | h43 | h43 | h43
+            · exact edge5 hc t 1670829527 h45 3498276 h34 47705100 h162 311665 h43 16487
+            · exact edge5 hc t 3290970 h45 9273 h36 35 h162 721 h43 92110
+            · exact edge5 hc t 84432349 h45 9767 h36 879 h34 2567558 h43 3492
+            · exact step1 hc h43 1
+          · exact step1 hc h162 1
+        · exact edge5 hc t 338292134 h45 48960 h36 3517 h34 10300543 h47 37012
+        · exact step1 hc h47 1
+      · rcases miss19 hc h with h19 | h19 | h19 | h19
+        · exact edge5 hc t 16415079 h17 474493 h45 98777 h34 4848 h19 197
+        · exact edge5 hc t 160139347 h45 170442 h36 1741 h34 52393 h19 6287838
+        · exact edge5 hc b.h7 90283 t 3605265 h17 148275 h29 37 h19 6588
+        · exact step2 hc h17 1 h19 1
+      · exact step1 hc h34 1
+    · rcases miss47 hc h with h47 | h47 | h47 | h47
+      · rcases miss131 hc h with h131 | h131 | h131 | h131
+        · exact edge4 hc t 327920942 h45 1995583 h36 8427564 h131 3283
+        · exact edge4 hc t 163110259 h45 1006728 h47 1651 h131 3878653
+        · exact edge5 hc t 821850984 h45 5037197 h36 21178701 h47 8266 h131 177779
+        · exact step2 hc h17 1 h131 1
+      · rcases miss37 hc h with h37 | h37 | h37 | h37
+        · rcases miss43 hc h with h43 | h43 | h43 | h43
+          · rcases miss162 hc h with h162 | h162 | h162 | h162
+            · exact edge4 hc t 82647182 h45 422120 h47 2041941 h162 828
+            · exact edge4 hc t 8111311328 h45 37046433 h43 81998 h162 211849771
+            · exact edge5 hc t 82794053 h45 425733 h47 2047937 h43 823 h162 6732
+            · exact step2 hc t 1 h162 1
+          · rcases miss27 hc h with h27 | h27 | h27 | h27
+            · rcases miss167 hc h with h167 | h167 | h167 | h167
+              · exact edge3 hc t 721983294 h43 20530283 h167 8796
+              · exact edge4 hc t 344336161 h45 1722192 h27 3269 h167 7953250
+              · exact edge5 hc t 1617230166 h45 9430031 h43 41149038 h27 16159 h167 559772
+              · exact step2 hc h43 1 h167 1
+            · exact edge4 hc t 16398349 h44 17 h37 158 h27 394146
+            · rcases miss90 hc h with h90 | h90 | h90 | h90
+              · exact edge5 hc t 161881131 h45 946548 h43 4125163 h27 44623 h90 1627
+              · exact edge5 hc t 34796594 h45 158700 h37 331 h27 3516 h90 796283
+              · exact edge5 hc t 864853873 h45 3698406 h37 8266 h43 21163495 h90 180564
+              · exact step2 hc h43 1 h90 1
+            · exact step2 hc h43 1 h27 1
+          · exact edge5 hc t 8842844 h45 41526 h36 221298 h37 83 h43 582
+          · exact step2 hc t 1 h43 1
+        · rcases miss90 hc h with h90 | h90 | h90 | h90
+          · exact edge4 hc t 75090657 h45 256646 h37 2537869 h90 803
+          · exact edge4 hc t 79647614 h44 118 h40 831 h90 1760922
+          · exact edge5 hc t 809188467 h40 8766 h45 3426526 h37 23408951 h90 167161
+          · exact step2 hc t 1 h90 1
+        · rcases miss43 hc h with h43 | h43 | h43 | h43
+          · exact edge5 hc t 83316189 h45 422567 h36 2229358 h37 7867 h43 824
+          · exact edge5 hc t 171996736 h40 1773 h45 1068504 h37 15728 h43 3763641
+          · exact edge5 hc t 351036706 h40 3559 h45 2304318 h36 7874329 h43 20743
+          · exact step2 hc t 1 h43 1
+        · exact step1 hc h37 1
+      · rcases miss43 hc h with h43 | h43 | h43 | h43
+        · exact edge5 hc t 3345550 h45 17208 h36 89824 h47 726 h43 33
+        · exact edge5 hc t 3392577 h29 37 h45 7083 h47 1018 h43 97336
+        · exact edge5 hc t 351036706 h40 3559 h45 2304318 h36 7874329 h43 20743
+        · exact step2 hc t 1 h43 1
+      · exact step2 hc h17 1 h47 1
+    · exact edge5 hc t 3386862 h17 125590 h29 37 h45 4097 h36 1657
+    · exact step1 hc h36 1
+  · exact edge5 hc b.h7 60750 t 4270832 h17 165068 h29 46 h45 1697
+  · exact step3 hc t 3 h17 1 h45 1
+theorem QuartzCase6 {v : Profile} (hc : v.Condition) (hs : v.cubic) (h : ¬Covered v false)
+    (h44 : Row.Holds ⟨102,0,0,34,-21,-10,-5,-8,-1100520⟩ v)
+    (h42 : Row.Holds ⟨75,0,0,25,-1,-1,-2,-13,-1197936⟩ v)
+    (h36 : Row.Holds ⟨244626,0,-261366,-195142,-293104,409542,14119,-55078,52639687032⟩ v)
+    (h43 : Row.Holds ⟨783747,0,-278124,-208216,-307930,437668,19061,-59136,55928934152⟩ v)
+    : False := by
+  have b := base v hc
+  have t := cubic_row v hs
+  rcases miss47 hc h with h47 | h47 | h47 | h47
+  · rcases miss143 hc h with h143 | h143 | h143 | h143
+    · rcases miss77 hc h with h77 | h77 | h77 | h77
+      · exact edge3 hc t 8515673060 h47 126091 h77 92446
+      · rcases miss131 hc h with h131 | h131 | h131 | h131
+        · exact edge3 hc t 682613051 h77 23163037 h131 8417
+        · exact edge4 hc t 163110259 h47 1651 h77 1006728 h131 3878653
+        · rcases miss136 hc h with h136 | h136 | h136 | h136
+          · exact edge4 hc t 6829776988 h77 231994345 h131 414550 h136 84181
+          · exact edge5 hc t 163130611 h47 1651 h77 1007221 h131 1834 h136 3879602
+          · rcases miss114 hc h with h114 | h114 | h114 | h114
+            · exact edge4 hc t 1367479 h77 46021 h136 114 h114 17
+            · rcases miss139 hc h with h139 | h139 | h139 | h139
+              · exact edge5 hc t 325729544 h77 1943239 h136 120736 h114 8317556 h139 3279
+              · exact edge5 hc t 163127693 h47 1651 h77 1007151 h136 1257 h139 3879466
+              · exact edge5 hc t 163078675 h47 1651 h77 976590 h114 4170904 h139 59974
+              · exact step2 hc h114 1 h139 1
+            · rcases miss138 hc h with h138 | h138 | h138 | h138
+              · exact edge4 hc t 2462009591 h77 73891530 h114 366032 h138 37025
+              · exact edge5 hc t 82275399 h47 827 h77 266250 h114 7931 h138 2259332
+              · exact edge4 hc t 1232137697 h143 18517 h77 37059794 h138 235233
+              · exact step2 hc h42 1 h138 1
+            · exact step2 hc h42 1 h114 1
+          · exact step2 hc h42 1 h136 1
+        · exact step2 hc h42 1 h131 1
+      · rcases miss96 hc h with h96 | h96 | h96 | h96
+        · exact edge4 hc t 604443627 h44 18372284 h77 80666 h96 9176
+        · rcases miss136 hc h with h136 | h136 | h136 | h136
+          · rcases miss132 hc h with h132 | h132 | h132 | h132
+            · exact edge4 hc t 425841702 h77 11740 h136 6262 h132 4625
+            · exact edge4 hc t 341492704 h77 37040 h136 4209 h132 11600102
+            · exact edge5 hc t 346917048 h44 1779247 h96 8040995 h136 3317 h132 51054
+            · exact step2 hc h44 1 h132 1
+          · exact edge5 hc t 163119223 h44 1006945 h47 1651 h77 1212 h136 3879071
+          · rcases miss139 hc h with h139 | h139 | h139 | h139
+            · exact edge5 hc t 346817570 h44 1777227 h96 8036714 h136 54849 h139 3317
+            · exact edge5 hc t 15710895 h47 53 h143 122 h136 1150 h139 429249
+            · exact edge5 hc t 846166644 h47 3474 h143 5312 h96 21994371 h139 191553
+            · exact step2 hc h42 1 h139 1
+          · exact step2 hc h42 1 h136 1
+        · rcases miss140 hc h with h140 | h140 | h140 | h140
+          · rcases miss114 hc h with h114 | h114 | h114 | h114
+            · exact edge4 hc t 136796299 h44 4606896 h96 13809 h114 1701
+            · exact edge4 hc t 752981873 h96 464723 h140 9014 h114 21250832
+            · rcases miss110 hc h with h110 | h110 | h110 | h110
+              · exact edge4 hc t 68373842 h44 2301747 h114 5415 h110 856
+              · exact edge5 hc t 7853866646 h47 28774 h114 2816348 h143 58465 h110 229371474
+              · rcases miss107 hc h with h107 | h107 | h107 | h107
+                · exact edge4 hc t 1350149 h44 46218 h110 116 h107 17
+                · exact edge4 hc t 769444364 h110 297861 h143 9034 h107 20863993
+                · exact edge4 hc t 615412248 h44 18463809 h140 9256 h107 81113
+                · exact step2 hc h42 1 h107 1
+              · exact step2 hc h42 1 h110 1
+            · exact step2 hc h42 1 h114 1
+          · exact edge5 hc t 323352763 h47 2179 h143 1228 h96 59850 h140 9532654
+          · exact edge4 hc t 1232561372 h44 37102437 h143 18519 h140 234798
+          · exact step2 hc h42 1 h140 1
+        · exact step2 hc h42 1 h96 1
+      · exact step2 hc h44 1 h77 1
+    · exact edge4 hc t 3284477298 h44 10530897 h47 33059 h143 90023875
+    · exact edge5 hc t 798446836 h44 4314197 h42 21643441 h47 8224 h143 138477
+    · exact step2 hc h42 1 h143 1
+  · rcases miss162 hc h with h162 | h162 | h162 | h162
+    · exact edge4 hc t 82647182 h44 422120 h47 2041941 h162 828
+    · exact edge4 hc t 819675380 h44 2246865 h36 8742 h162 22872401
+    · exact edge5 hc t 82794053 h44 425733 h43 823 h47 2047937 h162 6732
+    · exact step2 hc h42 1 h162 1
+  · exact edge5 hc t 809199796 h44 3486116 h42 22816299 h43 8196 h47 186335
+  · exact step2 hc h42 1 h47 1
+theorem QuartzCase7 {v : Profile} (hc : v.Condition) (hs : v.cubic) (h : ¬Covered v false)
+    (h17 : Row.Holds ⟨87,0,0,21,-6,-1,5,-11,-1100505⟩ v)
+    (h39 : Row.Holds ⟨733410,0,-261870,-198890,-291198,408030,16079,-51072,52831120714⟩ v)
+    (h44 : Row.Holds ⟨102,0,0,34,-21,-10,-5,-8,-1100520⟩ v)
+    : False := by
+  have b := base v hc
+  have t := cubic_row v hs
+  rcases miss38 hc h with h38 | h38 | h38 | h38
+  · rcases miss42 hc h with h42 | h42 | h42 | h42
+    · rcases miss193 hc h with h193 | h193 | h193 | h193
+      · exact edge3 hc t 174579011 h42 2559 h193 1842
+      · rcases miss131 hc h with h131 | h131 | h131 | h131
+        · exact edge3 hc t 682613051 h193 23163037 h131 8417
+        · exact edge4 hc t 82909487 h42 834 h193 435805 h131 1980328
+        · exact edge4 hc t 694794726 h42 8571 h193 22988041 h131 158460
+        · exact step1 hc h131 1
+      · rcases miss132 hc h with h132 | h132 | h132 | h132
+        · exact edge4 hc t 436468875 h42 6394 h193 36492 h132 4582
+        · exact edge4 hc t 277632298 h42 3427 h193 43480 h132 9166870
+        · exact edge4 hc t 173509300 h44 5728213 h42 2142 h132 14139
+        · exact step2 hc h44 1 h132 1
+      · exact step2 hc h44 1 h193 1
+    · rcases miss36 hc h with h36 | h36 | h36 | h36
+      · rcases miss24 hc h with h24 | h24 | h24 | h24
+        · rcases miss43 hc h with h43 | h43 | h43 | h43
+          · exact QuartzCase6 hc hs h h44 h42 h36 h43
+          · exact edge4 hc t 8196753797 h44 22468651 h36 87419 h43 228724011
+          · exact edge5 hc t 153969424 h44 821076 h42 4481207 h24 1869 h43 17108
+          · exact step2 hc h42 1 h43 1
+        · rcases miss47 hc h with h47 | h47 | h47 | h47
+          · exact edge4 hc t 863188381 h44 6565376 h24 17846004 h47 8341
+          · rcases miss194 hc h with h194 | h194 | h194 | h194
+            · exact edge4 hc t 82589411 h44 420555 h47 2041023 h194 839
+            · exact edge4 hc t 819675380 h44 2246865 h36 8742 h194 22872401
+            · rcases miss34 hc h with h34 | h34 | h34 | h34
+              · exact edge4 hc t 41110308 h24 1006905 h194 7284 h34 458
+              · exact edge5 hc t 169294070 h44 27081 h36 1759 h194 22710 h34 5158243
+              · exact edge5 hc t 3566861422 h44 18164535 h36 35519 h24 81401978 h34 80779
+              · exact step2 hc h42 1 h34 1
+            · exact step2 hc h42 1 h194 1
+          · rcases miss34 hc h with h34 | h34 | h34 | h34
+            · exact edge4 hc t 82090923 h24 2007119 h47 11877 h34 916
+            · exact edge5 hc t 338292134 h44 48960 h36 3517 h47 37012 h34 10300543
+            · exact edge5 hc t 3566861422 h44 18164535 h36 35519 h24 81401978 h34 80779
+            · exact step2 hc h42 1 h34 1
+          · exact step2 hc h42 1 h47 1
+        · exact edge5 hc t 83076553 h17 3032572 h44 181590 h36 876 h24 76079
+        · exact step1 hc h24 1
+      · rcases miss47 hc h with h47 | h47 | h47 | h47
+        · rcases miss131 hc h with h131 | h131 | h131 | h131
+          · exact edge4 hc t 327920942 h44 1995583 h36 8427564 h131 3283
+          · exact edge4 hc t 163110259 h44 1006728 h47 1651 h131 3878653
+          · exact edge5 hc t 821850984 h44 5037197 h36 21178701 h47 8266 h131 177779
+          · exact step2 hc h42 1 h131 1
+        · rcases miss43 hc h with h43 | h43 | h43 | h43
+          · rcases miss162 hc h with h162 | h162 | h162 | h162
+            · exact edge4 hc t 82647182 h44 422120 h47 2041941 h162 828
+            · exact edge4 hc t 8111311328 h44 37046433 h43 81998 h162 211849771
+            · exact edge5 hc t 82794053 h44 425733 h47 2047937 h43 823 h162 6732
+            · exact step2 hc h42 1 h162 1
+          · rcases miss162 hc h with h162 | h162 | h162 | h162
+            · exact edge4 hc t 162170450 h44 739422 h43 4236064 h162 1651
+            · rcases miss167 hc h with h167 | h167 | h167 | h167
+              · exact edge3 hc t 721983294 h162 20530283 h167 8796
+              · exact edge4 hc t 87978165 h44 179361 h38 917 h167 2222147
+              · exact edge5 hc t 3281759927 h44 9054129 h38 36205 h162 91689873 h167 886382
+              · exact step2 hc h162 1 h167 1
+            · exact edge5 hc t 164289621 h44 457402 h38 1811 h43 4594696 h162 35182
+            · exact step2 hc h43 1 h162 1
+          · exact edge5 hc t 168324052 h44 551350 h38 1819 h36 4798830 h43 8980
+          · exact step2 hc h42 1 h43 1
+        · exact edge5 hc t 337370146 h44 1119514 h38 3639 h36 9634194 h47 47640
+        · exact step2 hc h42 1 h47 1
+      · exact edge5 hc t 82317034 h17 2984315 h44 164886 h38 906 h36 34768
+      · exact step1 hc h36 1
+    · exact edge5 hc t 82424266 h17 2991337 h44 167223 h38 906 h42 20248
+    · exact step1 hc h42 1
+  · rcases miss30 hc h with h30 | h30 | h30 | h30
+    · rcases miss41 hc h with h41 | h41 | h41 | h41
+      · rcases miss47 hc h with h47 | h47 | h47 | h47
+        · rcases miss131 hc h with h131 | h131 | h131 | h131
+          · exact edge4 hc t 327920942 h44 1995583 h38 8427564 h131 3283
+          · exact edge4 hc t 163110259 h44 1006728 h47 1651 h131 3878653
+          · exact edge5 hc t 82354772 h44 507773 h38 2126388 h47 827 h131 30763
+          · exact step2 hc h17 1 h131 1
+        · rcases miss43 hc h with h43 | h43 | h43 | h43
+          · rcases miss162 hc h with h162 | h162 | h162 | h162
+            · exact edge4 hc t 82647182 h44 422120 h47 2041941 h162 828
+            · exact edge4 hc t 8111311328 h44 37046433 h43 81998 h162 211849771
+            · exact edge5 hc t 167169391 h44 857835 h38 4485738 h43 1649 h162 55050
+            · exact step2 hc t 1 h162 1
+          · rcases miss35 hc h with h35 | h35 | h35 | h35
+            · rcases miss27 hc h with h27 | h27 | h27 | h27
+              · rcases miss167 hc h with h167 | h167 | h167 | h167
+                · exact edge3 hc t 721983294 h43 20530283 h167 8796
+                · exact edge4 hc t 344336161 h44 1722192 h27 3269 h167 7953250
+                · exact edge5 hc t 1617230166 h44 9430031 h43 41149038 h27 16159 h167 559772
+                · exact step2 hc h47 1 h167 1
+              · exact edge4 hc t 3114869 h41 9 h35 26 h27 82323
+              · rcases miss90 hc h with h90 | h90 | h90 | h90
+                · exact edge5 hc t 305561685 h43 8985924 h35 2356 h27 102840 h90 1055
+                · exact edge5 hc t 15599051 h41 43 h35 132 h27 2496 h90 414099
+                · exact edge4 hc t 145205935 h43 4159310 h35 1749 h90 43941
+                · exact step2 hc h43 1 h90 1
+              · exact step2 hc h43 1 h27 1
+            · rcases miss90 hc h with h90 | h90 | h90 | h90
+              · exact edge4 hc t 34421294 h44 171889 h35 795197 h90 329
+              · exact edge4 hc t 352435607 h44 2457652 h41 3537 h90 6742219
+              · rcases miss40 hc h with h40 | h40 | h40 | h40
+                · exact edge5 hc t 91024346 h44 501538 h35 1825260 h90 10315 h40 896
+                · exact edge5 hc t 81107339 h44 371112 h41 871 h90 5924 h40 2110369
+                · exact edge5 hc b.h7 569088 t 8886406 h17 295096 h41 86 h40 5721
+                · exact step1 hc h40 1
+              · exact step2 hc h43 1 h90 1
+            · exact edge5 hc t 877837542 h44 5939077 h41 8836 h43 17973482 h35 83233
+            · exact step3 hc h47 1 h43 1 h35 1
+          · exact edge5 hc t 35831796 h44 254653 h38 754065 h41 355 h43 3216
+          · exact step2 hc t 1 h43 1
+        · exact edge5 hc t 35963382 h44 257783 h38 760499 h41 355 h47 8558
+        · exact step1 hc h47 1
+      · rcases miss191 hc h with h191 | h191 | h191 | h191
+        · exact edge3 hc t 152581613 h41 5374234 h191 1631
+        · exact edge3 hc t 30453478 h30 379 h191 1158760
+        · rcases miss29 hc h with h29 | h29 | h29 | h29
+          · exact edge4 hc t 72814913 h41 2723571 h191 11333 h29 906
+          · exact edge5 hc t 82796160 h44 192516 h30 961 h191 28826 h29 2783754
+          · exact edge5 hc b.h7 193761 t 8393012 h17 331057 h30 96 h29 5495
+          · exact step2 hc h38 1 h29 1
+        · exact step2 hc t 1 h191 1
+      · exact edge5 hc b.h7 1229802 t 34153139 h38 1085273 h30 381 h41 9589
+      · exact step1 hc h41 1
+    · rcases miss182 hc h with h182 | h182 | h182 | h182
+      · exact edge4 hc t 89961446 h44 227559 h30 2481094 h182 842
+      · rcases miss188 hc h with h188 | h188 | h188 | h188
+        · exact edge3 hc t 148540495 h182 6025069 h188 1717
+        · exact edge4 hc b.h7 1940473 t 88176759 h39 876 h188 2555075
+        · exact edge4 hc t 148902553 h39 1729 h182 6059569 h188 61686
+        · exact step2 hc h30 1 h188 1
+      · rcases miss191 hc h with h191 | h191 | h191 | h191
+        · exact edge5 hc t 90030854 h44 229256 h30 2483489 h182 2859 h191 836
+        · exact edge4 hc t 148918599 h39 1729 h182 25650 h191 6061054
+        · exact edge5 hc t 1701571004 h39 17569 h44 1106327 h30 56817006 h191 116922
+        · exact step2 hc t 1 h191 1
+      · exact step2 hc t 1 h182 1
+    · exact edge5 hc t 8521396 h17 256953 h39 88 h38 86227 h30 12489
+    · exact step1 hc h30 1
+  · exact edge4 hc t 3299561 h17 137389 h39 35 h38 1539
+  · exact step1 hc h38 1
+end Quartz71.Pressure.Deck.Adjust.Round
 end

@@ -107,28 +107,28 @@ theorem pre₂ {z ρ : ℚ} (hρ : 0 ≤ ρ) (hR : ρ < R) (hz : z ^ 3 ≤ ρ) :
     _ ≤ P.r₁ ^ 2 * R := by
       exact mul_le_mul (pow_le_pow_of_le_one h₁.le P.bound (by decide : 2 ≤ (3 : ℕ))) hR.le hρ (sq_nonneg _)
     _ ≤ P.r₂ ^ 3 := P.rank₂ hR'
-def post (a y : ℚ) : ℚ :=
-  (1 - P.r₁) + a * (P.r₁ - P.r₂) + a ^ 2 * (P.r₂ - P.r₃) +
-    a ^ 2 * y * (P.r₃ - P.r₄)
+def post (a d y : ℚ) : ℚ :=
+  (1 - P.r₁) + a * (P.r₁ - P.r₂) + a * d * (P.r₂ - P.r₃) +
+    a * d * y * (P.r₃ - P.r₄)
 def pre (y : ℚ) : ℚ :=
   (P.r₁ - P.r₂) + (P.r₂ - P.r₃) + y * (P.r₃ - P.r₄)
-def postUpper (a y w : ℚ) : ℚ :=
-  (1 - w) * (1 + a * w + (a * w) ^ 2 * (1 + y * w))
+def postUpper (a d y w : ℚ) : ℚ :=
+  (1 - w) * (1 + a * w + (a * w) * (d * w) * (1 + y * w))
 def preUpper (y z ρ : ℚ) : ℚ :=
   1 - z + y * (z - ρ)
-theorem post_le {a y w : ℚ} (hR : 0 < R) (hw : 0 ≤ w) (hwR : w ^ 4 ≤ R)
-    (ha : 0 ≤ a) (ha' : a ≤ 1) (hy : 0 ≤ y) (hy' : y ≤ 1) :
-    P.post a y ≤ postUpper a y w := by
+theorem post_le {a d y w : ℚ} (hR : 0 < R) (hw : 0 ≤ w) (hwR : w ^ 4 ≤ R)
+    (ha : 0 ≤ a) (ha' : a ≤ 1) (hd : 0 ≤ d) (hd' : d ≤ 1) (hy : 0 ≤ y) (hy' : y ≤ 1) :
+    P.post a d y ≤ postUpper a d y w := by
   obtain ⟨h₁,h₂,h₃,h₄⟩ := P.root_bounds hR hw hwR
   have hA := sub_nonneg.mpr ha'
   have hY := sub_nonneg.mpr hy'
   have h := add_nonneg
     (add_nonneg
       (mul_nonneg hA (sub_nonneg.mpr h₁))
-      (mul_nonneg (mul_nonneg ha hA) (sub_nonneg.mpr h₂)))
+      (mul_nonneg (mul_nonneg ha (sub_nonneg.mpr hd')) (sub_nonneg.mpr h₂)))
     (add_nonneg
-      (mul_nonneg (mul_nonneg (sq_nonneg a) hY) (sub_nonneg.mpr h₃))
-      (mul_nonneg (mul_nonneg (sq_nonneg a) hy) (sub_nonneg.mpr h₄)))
+      (mul_nonneg (mul_nonneg (mul_nonneg ha hd) hY) (sub_nonneg.mpr h₃))
+      (mul_nonneg (mul_nonneg (mul_nonneg ha hd) hy) (sub_nonneg.mpr h₄)))
   unfold post postUpper
   linarith only [h]
 theorem pre_le {y z ρ : ℚ} (hρ : 0 ≤ ρ) (hR : ρ < R) (hz : z ^ 3 ≤ ρ ^ 2)
@@ -301,10 +301,16 @@ end
 section
 open Finset
 namespace Iris71
+/-- The short clock stops at 0.0564 and starts at 0.0025.
+    Only the second threshold in the child flag needs this smaller bound. -/
+def childCap (s : ℚ) : ℚ := min s (5322/100000)
+theorem childCap_pos {s : ℚ} (hs : 0 < s) : 0 < childCap s :=
+  lt_min hs (by norm_num)
+theorem childCap_le (s : ℚ) : childCap s ≤ s := min_le_left _ _
 def PressureAt (R u s b Q : ℚ) : Prop :=
   ∃ P : Residual4 R,
-    Q * u * (min u s) ^ 2 / s ≤
-      if u ≤ s then P.pre (b / (u+b)) else P.post ((s+b)/(u+b)) (b/(u+b))
+    Q * u * min u s * min u (childCap s) / childCap s ≤
+      if u ≤ s then P.pre (b / (u+b)) else P.post ((s+b)/(u+b)) ((childCap s+b)/(u+b)) (b/(u+b))
 variable {m : ℚ} {L : Layers m}
 def Pressure (L : Layers m) (T₀ s b Q : ℚ) : Prop :=
   ∀ i < L.n, 0 < L.R i → T₀ < L.level i →
@@ -313,10 +319,12 @@ open Residual4
 theorem preUpper_mono {z ρ y y' : ℚ} (hz : ρ ≤ z) (hyy : y ≤ y') :
     preUpper y z ρ ≤ preUpper y' z ρ :=
   add_le_add_right (mul_le_mul_of_nonneg_right hyy (sub_nonneg.mpr hz)) _
-theorem postUpper_mono {a a' y y' w : ℚ} (hw : 0 ≤ w) (hw' : w ≤ 1)
-    (ha : 0 ≤ a) (hy : 0 ≤ y) (haa : a ≤ a') (hyy : y ≤ y') :
-    postUpper a y w ≤ postUpper a' y' w := by
+theorem postUpper_mono {a a' d d' y y' w : ℚ} (hw : 0 ≤ w) (hw' : w ≤ 1)
+    (ha : 0 ≤ a) (hd : 0 ≤ d) (hdd : d ≤ d') (hy : 0 ≤ y) (haa : a ≤ a') (hyy : y ≤ y') :
+    postUpper a d y w ≤ postUpper a' d' y' w := by
   have h := sub_nonneg.mpr hw'
+  have ha2 := ha.trans haa
+  have hd2 := hd.trans hdd
   unfold postUpper
   gcongr
 structure PressureCheck (q s b ρ x w z : ℚ) : Prop where
@@ -327,8 +335,8 @@ structure PressureCheck (q s b ρ x w z : ℚ) : Prop where
   hi₄ : w ≤ 1
   lo₃ : ρ ≤ z
   hi₃ : z ≤ 1
-  pre : x < s → preUpper (b / (x + b)) z ρ ≤ q * x ^ 3 / s
-  post : postUpper ((s + b) / (max x s + b)) (b / (max x s + b)) w ≤
+  pre : x < s → preUpper (b / (x + b)) z ρ ≤ q * x ^ 2 * min x (childCap s) / childCap s
+  post : postUpper ((s + b) / (max x s + b)) ((childCap s + b) / (max x s + b)) (b / (max x s + b)) w ≤
     q * max x s * s
 variable {R u s b Q q x T₀ w z ρ : ℚ}
 theorem PressureAt.le (h : PressureAt R u s b Q) (hu : 0 < u) (hs : 0 < s)
@@ -340,6 +348,8 @@ theorem PressureAt.le (h : PressureAt R u s b Q) (hu : 0 < u) (hs : 0 < s)
   have hub : 0 < u + b := by positivity
   have hy : 0 ≤ b / (u+b) := by positivity
   have hy' : b / (u+b) ≤ 1 := (div_le_one hub).mpr (by linarith)
+  have hc := childCap_pos hs
+  have hcs := childCap_le s
   by_cases h : u ≤ s
   · rw [min_eq_left h, ite_eq_left h] at hP
     have hxb := add_pos_of_nonneg_of_pos hcheck.pos hb
@@ -347,29 +357,34 @@ theorem PressureAt.le (h : PressureAt R u s b Q) (hu : 0 < u) (hs : 0 < s)
     have hP' := (hP.trans (P.pre_le hρ hR hcheck.root₃ hcheck.hi₃ hy hy')).trans
       ((preUpper_mono hcheck.lo₃ hyy).trans (hcheck.pre (hxu.trans_le h)))
     apply hP'.not_gt
-    apply (div_lt_div_iff_of_pos_right hs).mpr
+    apply (div_lt_div_iff_of_pos_right hc).mpr
+    have hx := hcheck.pos
+    have hx' := le_min hx hc.le
+    have hu' := lt_min hu hc
     calc
-      q * x ^ 3 < q * u ^ 3 := by
-        have hx := hcheck.pos
-        gcongr
-      _ ≤ Q * u ^ 3 := by gcongr
-      _ = Q * u * u ^ 2 := by ring
+      _ ≤ q * x ^ 2 * min u (childCap s) := by gcongr
+      _ < q * u ^ 2 * min u (childCap s) := by gcongr
+      _ ≤ Q * u ^ 2 * min u (childCap s) := by gcongr
+      _ = _ := by ring
   · have hsu := lt_of_not_ge h
-    rw [min_eq_right hsu.le, ite_eq_right h] at hP
+    rw [min_eq_right hsu.le, min_eq_right (hcs.trans hsu.le), ite_eq_right h] at hP
     have ha : 0 ≤ (s+b)/(u+b) := by positivity
     have ha' : (s+b)/(u+b) ≤ 1 := (div_le_one hub).mpr (by gcongr)
     have hxs := max_lt hxu hsu
     have hx := hs.trans_le (le_max_right x s)
+    have hd : 0 ≤ (childCap s+b)/(u+b) := by positivity
+    have hd' : (childCap s+b)/(u+b) ≤ 1 := (div_le_one hub).mpr (by linarith)
+    have hdd : (childCap s+b)/(u+b) ≤ (childCap s+b)/(max x s+b) := by gcongr
     have haa : (s+b)/(u+b) ≤ (s+b)/(max x s+b) := by gcongr
     have hyy : b/(u+b) ≤ b/(max x s+b) := by gcongr
     have hP' := (hP.trans
-      (P.post_le hR' hcheck.lo₄ (hcheck.root₄.trans hR.le) ha ha' hy hy')).trans
-      ((postUpper_mono hcheck.lo₄ hcheck.hi₄ ha hy haa hyy).trans hcheck.post)
+      (P.post_le hR' hcheck.lo₄ (hcheck.root₄.trans hR.le) ha ha' hd hd' hy hy')).trans
+      ((postUpper_mono hcheck.lo₄ hcheck.hi₄ ha hd hdd hy haa hyy).trans hcheck.post)
     apply hP'.not_gt
     calc
       q * max x s * s < q * u * s := by gcongr
       _ ≤ Q * u * s := by gcongr
-      _ = Q * u * s ^ 2 / s := by field_simp
+      _ = Q * u * s * childCap s / childCap s := by field_simp
 theorem Pressure.width (h : Pressure L T₀ s b Q) (hT₀ : 0 ≤ T₀)
     (hs : 0 < s) (hb : 0 < b) (hq : 0 < q) (hQ : q ≤ Q) (hρ : 0 ≤ ρ)
     (hcheck : PressureCheck q s b ρ x w z) : L.Width ρ (T₀ + x) := by
@@ -401,42 +416,43 @@ lemma threshold_min (hu : 0 ≤ u) (_hs : 0 < s) (hr : 0 ≤ r) (hrs : r ≤ s) 
     simpa [mul_comm] using mul_le_mul_of_nonneg_left hrs hu
   · rw [min_eq_right hru]
     exact mul_le_mul_of_nonneg_right (min_le_right u s) hr
-lemma charge_surface (hu : 0 ≤ u) (hs : 0 < s) (hr : 0 ≤ r) (hrs : r ≤ s)
+lemma charge_surface (hu : 0 ≤ u) (hs : 0 < s) (hr : 0 ≤ r) (hrs : r ≤ childCap s)
     (hq : 0 ≤ q) :
-    (r*q) * u * (min u s)^2 / s ≤ q*u*min u s*min u r := by
-  apply (div_le_iff₀ hs).mpr
+    (r*q) * u * min u s * min u (childCap s) / childCap s ≤ q*u*min u s*min u r := by
+  apply (div_le_iff₀ (childCap_pos hs)).mpr
   have hd := le_min hu hs.le
-  have h := mul_le_mul_of_nonneg_left (threshold_min hu hs hr hrs)
+  have h := mul_le_mul_of_nonneg_left (threshold_min hu (childCap_pos hs) hr hrs)
     (show 0 ≤ q*u*min u s by positivity)
   linarith only [h]
 lemma shift_charge (hu : 0 ≤ u) (hs : 0 < s) (hb : 0 ≤ b) :
-    u * (min u s)^2 / s ≤ (u+b) * (min (u+b) (s+b))^2 / (s+b) := by
-  let d := min u s
-  have hd : 0 ≤ d := le_min hu hs.le
-  have hds : d ≤ s := min_le_right _ _
-  have hd' : min (u+b) (s+b) = d+b := by simp [d, min_add_add_right]
-  rw [hd']
-  apply (div_le_div_iff₀ hs (by positivity : 0 < s+b)).mpr
-  have hm : d*(s+b) ≤ (d+b)*s := by
+    u * min u s * min u (childCap s) / childCap s ≤
+      (u+b) * min (u+b) (s+b) * min (u+b) (childCap s+b) / (childCap s+b) := by
+  have hc := childCap_pos hs
+  have hd := le_min hu hs.le
+  have hds := min_le_right u (childCap s)
+  have hm : min u (childCap s)*(childCap s+b) ≤ (min u (childCap s)+b)*childCap s := by
     linarith only [mul_le_mul_of_nonneg_right hds hb]
-  change u * d^2 * (s+b) ≤ _
-  calc
-    _ = u*d*(d*(s+b)) := by ring
-    _ ≤ (u+b)*(d+b)*((d+b)*s) := by gcongr <;> linarith
-    _ = _ := by ring
-lemma charge_curve (hu : 0 ≤ u) (hs : 0 < s) (hr : 0 ≤ r) (hrs : r ≤ s)
+  apply (div_le_div_iff₀ hc (by positivity : 0 < childCap s+b)).mpr
+  rw [min_add_add_right,min_add_add_right]
+  have he := le_min hu hc.le
+  rw [mul_assoc, mul_assoc (a:=(u+b)*(min u s+b))]
+  gcongr <;> linarith
+lemma charge_curve (hu : 0 ≤ u) (hs : 0 < s) (hr : 0 ≤ r) (hrs : r ≤ childCap s)
     (hb : 0 ≤ b) (hq : 0 ≤ q) :
-    ((r+b)*b*q) * u * (min u s)^2 / s ≤
+    ((r+b)*b*q) * u * min u s * min u (childCap s) / childCap s ≤
       q*(u+b)*min (u+b) (s+b)*b*min (u+b) (r+b) := by
-  calc
-    _ = (r+b)*(b*q) * (u*(min u s)^2/s) := by ring
-    _ ≤ (r+b)*(b*q) * ((u+b)*(min (u+b) (s+b))^2/(s+b)) :=
-      mul_le_mul_of_nonneg_left (shift_charge hu hs hb) (by positivity)
-    _ = (r+b)*(b*q)*(u+b)*(min (u+b) (s+b))^2/(s+b) := by ring
-    _ ≤ _ := by
-      apply le_trans (charge_surface (add_nonneg hu hb) (add_pos_of_pos_of_nonneg hs hb)
-        (add_nonneg hr hb) (add_le_add_left hrs b) (mul_nonneg hb hq))
-      exact le_of_eq (by ring)
+  have hc := childCap_pos hs
+  have h := mul_le_mul_of_nonneg_left (shift_charge hu hs hb)
+    (show 0 ≤ (r+b)*b*q by positivity)
+  have hh := mul_le_mul_of_nonneg_left
+    (threshold_min (add_nonneg hu hb) (add_pos_of_pos_of_nonneg hc hb)
+      (add_nonneg hr hb) (add_le_add_left hrs b))
+    (show 0 ≤ q*(u+b)*min (u+b) (s+b)*b by positivity)
+  rw [← mul_div_assoc, ← mul_div_assoc] at h
+  apply le_trans (le_of_eq (by ring : _ = (r+b)*b*q * (u * min u s * min u (childCap s)) / childCap s))
+  apply h.trans
+  apply (div_le_iff₀ (by positivity : 0 < childCap s+b)).mpr
+  linarith only [hh]
 variable {ι κ : Type*}
 def charge (C : Finset ι) (L : Finset κ) (rC qC : ι → ℚ) (rL qL : κ → ℚ) (b : ℚ) : ℚ :=
   (∑ i ∈ C, rC i * qC i) + ∑ i ∈ L, (rL i + b) * b * qL i
@@ -446,11 +462,11 @@ def debit (C : Finset ι) (L : Finset κ) (rC qC : ι → ℚ) (rL qL : κ → �
     ∑ i ∈ L, qL i * (u+b) * min (u+b) (s+b) * b * min (u+b) (rL i+b)
 theorem charge_le_debit {C : Finset ι} {L : Finset κ} {rC qC : ι → ℚ} {rL qL : κ → ℚ}
     (hu : 0 ≤ u) (hs : 0 < s) (hb : 0 ≤ b)
-    (hC : ∀ i ∈ C, 0 ≤ rC i ∧ rC i ≤ s ∧ 0 ≤ qC i)
-    (hL : ∀ i ∈ L, 0 ≤ rL i ∧ rL i ≤ s ∧ 0 ≤ qL i) :
-    charge C L rC qC rL qL b * u * (min u s)^2 / s ≤ debit C L rC qC rL qL u s b := by
+    (hC : ∀ i ∈ C, 0 ≤ rC i ∧ rC i ≤ childCap s ∧ 0 ≤ qC i)
+    (hL : ∀ i ∈ L, 0 ≤ rL i ∧ rL i ≤ childCap s ∧ 0 ≤ qL i) :
+    charge C L rC qC rL qL b * u * min u s * min u (childCap s) / childCap s ≤ debit C L rC qC rL qL u s b := by
   unfold charge debit
-  rw [div_eq_mul_inv, add_mul, add_mul, add_mul, sum_mul, sum_mul, sum_mul, sum_mul, sum_mul, sum_mul]
+  rw [div_eq_mul_inv, add_mul, add_mul, add_mul, add_mul, sum_mul, sum_mul, sum_mul, sum_mul, sum_mul, sum_mul, sum_mul, sum_mul]
   apply add_le_add
   · refine sum_le_sum fun i hi => ?_
     rw [← div_eq_mul_inv]
@@ -463,12 +479,12 @@ theorem charge_le_debit {C : Finset ι} {L : Finset κ} {rC qC : ι → ℚ} {rL
 theorem pressure_of_debit {C : Finset ι} {L : Finset κ} {rC qC : ι → ℚ} {rL qL : κ → ℚ}
     {m T₀ : ℚ} {A : Layers m}
     (hs : 0 < s) (hb : 0 ≤ b)
-    (hC : ∀ i ∈ C, 0 ≤ rC i ∧ rC i ≤ s ∧ 0 ≤ qC i)
-    (hL : ∀ i ∈ L, 0 ≤ rL i ∧ rL i ≤ s ∧ 0 ≤ qL i)
+    (hC : ∀ i ∈ C, 0 ≤ rC i ∧ rC i ≤ childCap s ∧ 0 ≤ qC i)
+    (hL : ∀ i ∈ L, 0 ≤ rL i ∧ rL i ≤ childCap s ∧ 0 ≤ qL i)
     (H : ∀ i < A.n, 0 < A.R i → T₀ < A.level i →
       ∃ P : Residual4 (A.R i), let u := A.level i - T₀
         debit C L rC qC rL qL u s b ≤
-          if u ≤ s then P.pre (b/(u+b)) else P.post ((s+b)/(u+b)) (b/(u+b))) :
+          if u ≤ s then P.pre (b/(u+b)) else P.post ((s+b)/(u+b)) ((childCap s+b)/(u+b)) (b/(u+b))) :
     Pressure A T₀ s b (charge C L rC qC rL qL b) := by
   intro i hi hr ht
   obtain ⟨P,hP⟩ := H i hi hr ht

@@ -1,51 +1,314 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord7_13 : List Node := [⟨89,534111⟩,⟨113,541098⟩,⟨146,554198⟩,⟨189,574516⟩,⟨238,600329⟩,⟨293,631608⟩,⟨348,664830⟩,⟨381,666995⟩,⟨410,672827⟩,⟨450,685539⟩,⟨491,702923⟩,⟨535,725337⟩,⟨580,751377⟩,⟨628,781864⟩,⟨689,823737⟩,⟨754,871312⟩,⟨821,922786⟩,⟨892,979410⟩,⟨965,1039366⟩,⟨1057,1116867⟩,⟨1153,1199520⟩,⟨1253,1287101⟩,⟨1375,1395523⟩,⟨1503,1510699⟩,⟨1656,1649814⟩,⟨1837,1815902⟩,⟨2027,1996914⟩,⟨2934,2862431⟩]
-theorem card_ord7_13 : Card 13 7 6462 2515 25200 77 28719817935753040 := by
-  have hp : pageMix 13 7 6462 2515 25200 77 68 531538 ns_ord7_13=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- SpotCoverage
+import ProximityPrize.SubmissionLower.Slateord7_14
+import ProximityPrize.SubmissionLower.Slateord5_16
 
-private theorem pass_ord7_13_0 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1703923 1737242 0 7 :=
-  agree (xs:=[⟨5743,98,1737241,37976781305230,0⟩]) (by decide +kernel)
 
-private theorem pass_ord7_13_1 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1737242 1749554 0 0 :=
-  agree (xs:=[⟨5791,97,1749553,38905049995073,604⟩]) (by decide +kernel)
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel.Spot
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
 
-private theorem pass_ord7_13_2 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1737242 1749554 1 1 :=
-  agree (xs:=[⟨5789,97,1749553,38874748732760,604⟩]) (by decide +kernel)
+variable {K₀ : Type} [Field K₀] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form K₀} {x y : Shape} {α β : K₀}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial K₀)
+local notation "xx" => MvPolynomial.X (R:=Polynomial K₀) (σ:=Coord)
 
-private theorem pass_ord7_13_3 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1737242 1749554 2 2 :=
-  agree (xs:=[⟨5786,97,1749553,38828023607615,604⟩]) (by decide +kernel)
 
-private theorem pass_ord7_13_4 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1737242 1749554 3 3 :=
-  agree (xs:=[⟨5784,97,1749553,38797733424179,604⟩]) (by decide +kernel)
+open Swell Biv
+variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
 
-private theorem pass_ord7_13_5 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1737242 1749554 4 4 :=
-  agree (xs:=[⟨5781,97,1749553,38751027345021,604⟩]) (by decide +kernel)
+open Banner
+variable {k i' h' k' : ℕ}
+theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤975) :
+    allowed (131071+h) L m e := by
+  have hx := Nat.mul_le_mul_left e (show L+178382-(131071+h)≤j+178382-131071 by omega)
+  exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
-private theorem pass_ord7_13_6 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1737242 1749554 5 5 :=
-  agree (xs:=[⟨5778,97,1749553,38704340518633,604⟩]) (by decide +kernel)
+theorem lower_line (hh : h≤975) (hline : OnLine p q 0 h 975) (hi : i=131071*b ∨ 132046*b≤ i) :
+    OnLine p q i (max i ((131071+h)*b)) (max i (132046*b)) := by
+  rcases hi with hi|hi
+  · rw [hi,max_eq_right (Nat.mul_le_mul_right b (Nat.le_add_right ..)),
+      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132046))]
+    exact ((OnLine.fixed p q 131071).add hline).right b
+  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132046 by omega)).trans hi
+    rw [max_eq_left hx,max_eq_left hi]
+    exact OnLine.fixed ..
 
-private theorem pass_ord7_13_7 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1737242 1749554 6 6 :=
-  agree (xs:=[⟨5775,97,1749553,38657663475533,604⟩]) (by decide +kernel)
+def GoodB (b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h : ℕ) :=
+  let n := limitAt (131071+h) L m e
+  debitC l a w z q₀ L₀ t₀ r₀ L₁ b u n h δ c < creditC l a w z q₀ L₀ t₀ r₀ L₁ b u n L h
 
-private theorem pass_ord7_13_8 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1737242 1749554 7 7 :=
-  agree (xs:=[⟨5760,96,1749553,38578206946291,604⟩]) (by decide +kernel)
+theorem GoodB.linear (hp : 0<p+q)
+    (hj : OnLine p q i j k) (hh : OnLine p q i' h' k')
+    (hi : allowed (131071+i') i m e) (hd : allowed (131071+h') j m e)
+    (hk : allowed (131071+k') k m e)
+    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i i') (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c k k') :
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j h' := by
+  have ht := hj.limits ((OnLine.fixed p q 131071).add hh) hi hd hk
+  have hr := ((((((ht.right (Bevel.count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))).add
+    (OnLine.fixed p q (131071*Bevel.degree a w z q₀ L₀))).add (hh.right (Bevel.depth a w z q₀ L₀))).add
+    (OnLine.fixed p q (262144*δ))).add (OnLine.fixed p q c)).scale (l+1)).add
+    (hh.right (Bevel.poles a w z q₀ L₀))
+  have hs := (((((ht.right (Bevel.count a w z q₀ L₀)).add (hj.right (Bevel.count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).add
+    (OnLine.fixed p q (131071*Bevel.degree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).add
+    (hh.right (Bevel.depth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).scale (l+1)).add (hh.right (Bevel.poles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))
+  exact hr.below.strict hs hp h₀ h₁
 
-private theorem pass_ord7_13_9 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 1749554 3226069 0 7 :=
-  agree (xs:=[⟨5754,96,1821112,38482705701156,0⟩,⟨5793,96,1892836,39127268359481,0⟩,⟨5820,96,1942492,39576840476060,0⟩,⟨5823,94,1990016,39995373718420,0⟩,⟨5850,94,2040717,40449823815834,0⟩,⟨5875,94,2087662,40872855902258,0⟩,⟨5885,93,2129353,41245879794721,0⟩,⟨5884,91,2174733,41643914563037,0⟩,⟨5908,91,2221270,42061064869158,0⟩,⟨5931,91,2265868,42462685357492,0⟩,⟨5939,90,2306970,42830957651003,0⟩,⟨5949,89,2352950,43236020834087,0⟩,⟨5973,89,2400521,43662526366095,0⟩,⟨5996,89,2446110,44074191434020,0⟩,⟨6017,89,2487735,44451615835681,0⟩,⟨6011,87,2533187,44848597726459,0⟩,⟨6034,87,2579812,45265348754208,0⟩,⟨6056,87,2624410,45668627602643,0⟩,⟨6046,85,2665800,46036693691963,0⟩,⟨6067,85,2709361,46424587537373,0⟩,⟨6089,85,2754996,46832508281102,0⟩,⟨6110,85,2798557,47225897420522,0⟩,⟨6130,85,2840044,47602479420082,0⟩,⟨6118,83,2883306,47980368777542,0⟩,⟨6139,83,2927904,48378925947213,0⟩,⟨6160,83,2972502,48781881915227,0⟩,⟨6145,81,3013523,49147696484278,0⟩,⟨6165,81,3057034,49534023647148,0⟩,⟨6185,81,3100544,49924661665264,0⟩,⟨6205,81,3144054,50316933405659,0⟩,⟨6224,81,3185389,50690782217332,0⟩,⟨6206,79,3226068,51049636071205,0⟩]) (by decide +kernel)
+theorem GoodB.trapezoid (hs : allowed 131071 j m e)
+    (hi : i=131071*b ∨ 132046*b≤ i) (hj : max i (132046*b)≤j)
+    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132046*b)) 975)
+    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 975)
+    (hh : h≤975) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h := by
+  obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
+  have hh₀ := (max_le hl hd)
+  have hx := allowed_down hs (hh₀.trans hr) hh
+  have hy := allowed_down hs le_rfl hh
+  have hA := GoodB.linear hp (lower_line hh hq hi) hq
+    (allowed_down hs (hl.trans hr) (by decide)) hx
+    (allowed_down hs hj le_rfl) h₀ h₁
+  have hB := GoodB.linear hp (OnLine.fixed p q j) hq
+    (allowed_down hs le_rfl (by decide)) hy
+    (allowed_down hs le_rfl le_rfl) h₂ h₃
+  obtain ⟨r,s,hp,hr'⟩ := weights hh₀ hr
+  exact GoodB.linear hp hr' (OnLine.fixed r s h) hx (allowed_down hs hr hh) hy hA hB
 
-private theorem pass_ord7_13_10 : Coverage 13 7 6462 2515 2515 2515 7 7 25200 77 28719817935753040 3226069 3567841 0 7 :=
-  agree (xs:=[⟨6225,79,3268437,51429098312830,0⟩,⟨6244,79,3310805,51809717031162,0⟩,⟨6243,78,3351054,52171362056564,0⟩,⟨6261,78,3391701,52534029600930,0⟩,⟨6280,78,3434605,52917946064837,0⟩,⟨6299,78,3477510,53302983821439,0⟩,⟨6318,78,3520414,53689133318828,0⟩,⟨6336,78,3561060,54058592185730,0⟩,⟨6333,77,3567840,54409164595458,0⟩]) (by decide +kernel)
+def cornerB (b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h : ℕ) :=
+  let n := limitAt (131071+h) L m e
+  decide ((l+1)*(n*valueCount (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+131071*valueDegree a w z q₀ L₀+h*valueDepth a w z q₀ L₀+262144*δ+c)
+    +h*valuePoles a w z q₀ L₀ <
+    (l+1)*(n*valueCount a w z q₀ L₀+L*valueCount (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+131071*valueDegree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+
+      h*valueDepth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))+h*valuePoles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
 
-theorem plan_ord7_13 : PlanB 13 7 :=
-  ⟨6462,2515,25200,77,28719817935753040,card_ord7_13,(Coverage.join pass_ord7_13_0 (Coverage.join (Coverage.stack (Coverage.stack (Coverage.stack pass_ord7_13_1 pass_ord7_13_2) (Coverage.stack pass_ord7_13_3 pass_ord7_13_4)) (Coverage.stack (Coverage.stack pass_ord7_13_5 pass_ord7_13_6) (Coverage.stack pass_ord7_13_7 pass_ord7_13_8))) (Coverage.join pass_ord7_13_9 pass_ord7_13_10)))⟩
-end Aster71.Bevel
+
+theorem corner_soundB (ha : Model a w z q₀) (ht : Model (a-b) (w-u) (z-t₀) (q₀-r₀))
+    (h₁ : Fit a w z q₀ (a+w-L₀))
+    (h₂ : Fit (a-b) (w-u) (z-t₀) (q₀-r₀) (a-b+(w-u)-(L₀-L₁)))
+    (hc : cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h=true) :
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h := by
+  unfold GoodB
+  dsimp only [debitC,creditC]
+  rw [←valueCount_eq h₁ ha,←valueCount_eq h₂ ht,←valueDegree_eq h₁ ha,
+    ←valueDegree_eq h₂ ht,←valueDepth_eq h₁ ha,←valueDepth_eq h₂ ht,
+    ←valuePoles_eq h₁ ha,←valuePoles_eq h₂ ht]
+  exact of_decide_eq_true hc
+
+end Aster71.Bevel.Spot
+end
+end
+
+
+
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel.Spot
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+open Swell Biv
+variable {L₀ L₁ t₀ δ Y₀₀ Y₀₁ X₀ : ℕ}
+
+open Banner
+variable {g g₀ g₁ : ℕ}
+
+def ready (a w z p L : ℕ) :=
+  modelTest a w z p && checksFit a w z p (a+w-L) 0
+
+theorem ready_sound (hh : ready a w z p L=true) :
+    Model a w z p ∧ Fit a w z p (a+w-L) := by
+  rw [ready,Bool.and_eq_true] at hh
+  exact ⟨modelTest_sound hh.1,(fit_sound hh.2).toFit⟩
+
+end Aster71.Bevel.Spot
+end
+end
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+
+
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel.Spot
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+open Swell Biv
+variable {L₀ L₁ t₀ δ Y₀₀ Y₀₁ X₀ : ℕ}
+
+open Banner
+variable {g g₀ g₁ : ℕ}
+
+structure Ticket where
+  depth : ℕ
+  scale : ℕ
+  top : ℕ
+  charge : ℕ
+  trim : ℕ
+  slope : ℕ
+  weight : ℕ
+  refund : ℕ
+
+def Ticket.check (b u a w z q₀ t₀ r₀ l d c g₀ g₁ i : ℕ) (x : Ticket) :=
+  let L₀ := a+w-x.trim
+  let L₁ := b+g₁
+  let m := x.depth
+  let e := x.scale
+  let j := x.top
+  let δ := x.charge
+  decide (a≤l ∧ a≤L₀ ∧ a-b≤L₀-L₁ ∧ (g₀=g₁ ∨ a-b+(w-u)≤L₀-L₁)) &&
+  ready a w z q₀ L₀ && ready (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) &&
+  decide (d≤e ∧ (i=131071*b ∨ 132046*b≤ i) ∧ max i (132046*b)≤j ∧
+    e*(j+178382-131071)+j+131071*(a-b)≤m*178382) &&
+    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132046*b)) 975 &&
+    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 975 &&
+    slideTest b u a w z q₀ L₀ t₀ r₀ L₁ m e δ x.slope x.weight x.refund j
+
+
+def FundsB (b u a w z q₀ t₀ r₀ l d c g L h : ℕ) :=
+  ∃ L₀ L₁ m e δ,b+g≤L₁ ∧ (b+g=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d≤e ∧
+    allowed (131071+h) L m e ∧ Flexible b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c
+
+theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
+    (hx : x.check b u a w z q₀ t₀ r₀ l d c g₀ g₁ i=true)
+    (hh : h≤975) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
+    FundsB b u a w z q₀ t₀ r₀ l d c g L h := by
+  rcases x with ⟨m,e,j,δ,Y₀,M,V,C⟩
+  simp only [check,Bool.and_eq_true,decide_eq_true_eq] at hx
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨ht,hA⟩,hB⟩,he,hi,hj,hk⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
+  obtain ⟨hM,hF⟩ := ready_sound hA
+  obtain ⟨hN,hG⟩ := ready_sound hB
+  obtain ⟨hL,hL₀,hL₁,hg₁⟩ := ht
+  change L≤j at hr
+  have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
+  have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
+    have hv := Nat.mul_le_mul_left e (show L+178382-(131071+h)≤j+178382-131071 by omega)
+    unfold limitAt
+    omega
+  exact ⟨a+w-Y₀,b+g₁,m,e,δ,Nat.add_le_add_left hg' _,hg₁.imp_left
+    (fun h => congrArg (b+·) (by omega : g=g₁)),he,Spot.allowed_down ha hr hh,
+    slide_sound hm hr,hL,hL₀,hL₁,hw,
+    Spot.GoodB.trapezoid ha hi hj (Spot.corner_soundB hM hN hF hG h₀)
+      (Spot.corner_soundB hM hN hF hG h₁) (Spot.corner_soundB hM hN hF hG h₂)
+      (Spot.corner_soundB hM hN hF hG h₃) hh hl hr hd⟩
+
+end Aster71.Bevel.Spot
+end
+end
+
+
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel.Spot
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+open Swell Biv
+variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
+
+variable {g₀ g₁ g₂ i' : ℕ}
+
+def Coverage (b u a w z q₀ t₀ r₀ l d c i j g₀ g₁ : ℕ) :=
+  ∀ h L g,h≤975 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
+    FundsB b u a w z q₀ t₀ r₀ l d c g L h
+
+def pack (b u a w z q₀ t₀ r₀ l d c g₀ g₁ j : ℕ) : ℕ → List Ticket → Bool
+  | i,[] => decide (j≤ i)
+  | i,x::xs => x.check b u a w z q₀ t₀ r₀ l d c g₀ g₁ i &&
+      pack b u a w z q₀ t₀ r₀ l d c g₀ g₁ j (x.top+1) xs
+
+theorem agree {xs : List Ticket}
+    (hx : pack b u a w z q₀ t₀ r₀ l d c g₀ g₁ j i xs=true) :
+    Coverage b u a w z q₀ t₀ r₀ l d c i j g₀ g₁ := by
+  induction xs generalizing i with
+  | nil =>
+    rw [pack,decide_eq_true_eq] at hx
+    intro h L g hh hd hl hr hg hk
+    omega
+  | cons x xs ih =>
+    rw [pack,Bool.and_eq_true] at hx
+    intro h L g hh hd hl hr hg hk
+    by_cases he : L≤x.top
+    · exact x.sound hg hk hx.1 hh hl he hd
+    exact ih hx.2 h L g hh hd (by omega) hr hg hk
+
+theorem Coverage.join (h₀ : Coverage b u a w z q₀ t₀ r₀ l d c i j g₀ g₁)
+    (h₁ : Coverage b u a w z q₀ t₀ r₀ l d c j i' g₀ g₁) :
+    Coverage b u a w z q₀ t₀ r₀ l d c i i' g₀ g₁ := by
+  intro h L g hh hd hl hr hg hk
+  rcases lt_or_ge L j with he|he
+  · exact h₀ h L g hh hd hl he hg hk
+  exact h₁ h L g hh hd he hr hg hk
+
+theorem Coverage.stack (h₀ : Coverage b u a w z q₀ t₀ r₀ l d c i j g₀ g₁)
+    (h₁ : Coverage b u a w z q₀ t₀ r₀ l d c i j (g₁+1) g₂) :
+    Coverage b u a w z q₀ t₀ r₀ l d c i j g₀ g₂ := by
+  intro h L g hh hd hl hr hg hk
+  rcases le_or_gt g g₁ with he|he
+  · exact h₀ h L g hh hd hl hr hg he
+  exact h₁ h L g hh hd hl hr he hk
+
+def MapReady (b u a w z q₀ t₀ r₀ l d c : ℕ) :=
+  Coverage b u a w z q₀ t₀ r₀ l d c (131071*b) ((b+u)*178382+1) 0 u
+
+theorem choose_funds (hm : MapReady b u a w z q₀ t₀ r₀ l d c)
+    (hh : h≤975) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178382) (H : Form k)
+    (hb : H.totalDegree=b) (hu : Raw.index H=u) :
+    ∃ L₀ L₁ m e δ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d≤e ∧
+      allowed (131071+h) L m e ∧ Flexible b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c := by
+  have ⟨hs,ht⟩ := slope_range H
+  rw [hb] at hs
+  rw [hb,hu] at ht
+  have hx := hm h L (topSlope H-b) hh hd ((Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd)
+    (Nat.lt_succ_of_le hr) (Nat.zero_le _) (by omega)
+  rwa [FundsB,Nat.add_sub_of_le hs] at hx
+
+end Aster71.Bevel.Spot
+end
+end

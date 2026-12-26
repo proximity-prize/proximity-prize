@@ -20,8 +20,8 @@ variable {F : Type} [Field F] {φ : MvPolynomial Coord E →+* F} {c : ℚ} {m :
 structure Stable (P : Ideal (MvPolynomial Coord E)) (S : Finset K)
     (basis : f.Basis) (ι : K →+* E) (u : E) (d : Derivation ℤ E E)
     (j : K → Coord → E) (n : ℕ) (r : Rate) (B : Box Coord) (l s v : ℕ)
-    (Q : MvPolynomial Coord E) : Prop where
-  heavy : Heavy B P S j s v l ((r.c+1:ℚ)/l) 50000
+    (Q : MvPolynomial Coord E) (limit : ℕ := 50000) : Prop where
+  heavy : Heavy B P S j s v l ((r.c+1:ℚ)/l) limit
   jets : JetData f ι u d j S 3 n
   law : Q ∈ P
   sep : pderiv 3 Q ∉ P
@@ -31,8 +31,8 @@ structure Stable (P : Ideal (MvPolynomial Coord E)) (S : Finset K)
   tangent : Tangent ((scalarMotion d Q).differential d) P
   singular : (scalarMotion d Q).check d basis ι u n r.x ∈ P
 
-theorem Stable.reconstruct (h : Stable P T basis ι u d j n r B l s v Q)
-    (hr : r.Valid basis.d) (hn : 2*r.x ≤ n) (hl : l ≤ r.c) (ht : l ≤ 50000) :
+theorem Stable.reconstruct {limit : ℕ} (h : Stable P T basis ι u d j n r B l s v Q limit)
+    (hr : r.Valid basis.d) (hn : 2*r.x ≤ n) (hl : l ≤ r.c) (ht : l ≤ 49584) (hn₀ : 49000 ≤ limit) :
     ∃ (F : Type) (_ : Field F) (φ : MvPolynomial Coord E →+* F), P = RingHom.ker φ ∧
       Nonempty (Reconstruction φ basis ι u (scalarMotion d Q) d n r.x) := by
   obtain ⟨F,inst,φ,rfl,hh⟩ := fraction_point P h.heavy.prime
@@ -41,11 +41,12 @@ theorem Stable.reconstruct (h : Stable P T basis ι u d j n r B l s v Q)
     simpa only [scalarMotion,Implicit.motion,map_mul,mul_ne_zero_iff,and_self] using h₀
   obtain ⟨δ,hδ⟩ := Orbit.exists_orbit hh h.tangent hD (by rw [scalar_rate,map_mul])
   have hl' := h.heavy.scale
-  have h₁ : 1 ≤ (r.c+1:ℚ)/l := by
-    rw [le_div_iff₀ (by positivity),one_mul]
-    exact_mod_cast (show l ≤ r.c+1 by omega)
-  have h₂ : 1 ≤ (50000:ℚ)/l := by rw [le_div_iff₀ (by positivity),one_mul];exact_mod_cast ht
-  have hm := h.heavy.moving (one_le_mul_of_one_le_of_one_le h₁ h₂) h.jets.values
+  have h₀ : 1 ≤ ((r.c+1:ℚ)/l)*((limit:ℚ)/l) := by
+    rw [div_mul_div_comm,le_div_iff₀ (by positivity),one_mul]
+    have hc := hr.bounds.2.2.2.1
+    exact_mod_cast (Nat.mul_le_mul ht ht).trans ((by decide : 49584*49584 ≤ 95000*49000).trans
+      (Nat.mul_le_mul (by omega) hn₀))
+  have hm := h.heavy.moving h₀ h.jets.values
   obtain ⟨hd,hx,_⟩ := hr.bounds
   obtain ⟨y,hy,hy',q,hq,hq'⟩ := hδ.pair (b:=basis) h.jets.constant h.jets.unit
     h.jets.char h.jets.fresh hm (by omega : basis.d < r.x) hn (RingHom.mem_ker.mp h.singular)
@@ -89,7 +90,30 @@ variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
 variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : ℕ}
   [Infinite E]
 
-theorem Stable.closed (h : Stable D T b ι (ν Polynomial.X) d j₀ n r B₀ l s v₀ R)
+theorem scale_short (c r l q v : ℕ) (L C₀ : ℚ)
+    (hc : 95000 ≤ c) (hr : 49000 ≤ r) (hl : 0 < l)
+    (hs : l = 3*q) (hv : 0 < v) (hp : 0 < L) (he : L*((q*v:ℕ):ℚ)^2 ≤ C₀) :
+    30000000*v*L ≤ ((c+1:ℚ)/l)*(r/l)*C₀ := by
+  apply le_trans _ (mul_le_mul_of_nonneg_left he (by positivity :
+      0 ≤ ((c+1:ℚ)/l)*(r/l)))
+  rw [div_mul_div_comm,div_mul_eq_mul_div,le_div_iff₀ (by positivity)]
+  rw [hs]
+  push_cast
+  have hc' : (95000:ℚ) ≤ c := by exact_mod_cast hc
+  have hr' : (49000:ℚ) ≤ r := by exact_mod_cast hr
+  have hv' : (1:ℚ) ≤ v := by exact_mod_cast (show 1 ≤ v from hv)
+  have hh : (270000000 : ℚ) ≤ (c+1:ℚ)*r*v :=
+    calc
+      _ ≤ (95000:ℚ)*49000*1 := by norm_num
+      _ ≤ _ := mul_le_mul (mul_le_mul (by linarith only [hc']) hr'
+          (by norm_num) (by positivity)) hv' (by norm_num) (by positivity)
+  calc
+    _ = 270000000*(L*q^2*v) := by ring
+    _ ≤ ((c+1:ℚ)*r*v)*(L*q^2*v) := mul_le_mul_of_nonneg_right hh (by positivity)
+    _ = _ := by ring
+
+theorem Stable.closed {limit : ℕ} (h : Stable D T b ι (ν Polynomial.X) d j₀ n r B₀ l s v₀ R limit)
+    (ht : 49000 ≤ limit)
     (hι : ι = (lifted E).comp κ₀) (hd : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
@@ -99,8 +123,7 @@ theorem Stable.closed (h : Stable D T b ι (ν Polynomial.X) d j₀ n r B₀ l s
     (hcut : ChartBound k D ((scalarMotion d R).check d b ι (ν Polynomial.X) n r.x) 1) :
     False := by
   have hc := hr.bounds.2.2.2.1
-  have ht : 49584 ≤ 50000 := by decide
-  obtain ⟨F,inst,φ,rfl,⟨g⟩⟩ := h.reconstruct hr (by omega) (by omega) (by omega)
+  obtain ⟨F,inst,φ,rfl,⟨g⟩⟩ := h.reconstruct hr (by omega) (by omega) hl ht
   letI := ((baseMap φ).comp (lifted E : k →+* E)).toAlgebra
   have hbase : ∀ c : k,baseMap φ (lifted E c) = algebraMap k F c := fun _ => rfl
   have hs : ∀ z ∈ T,Sees φ (scalarMotion d R) g.deriv (j₀ z) := by
@@ -132,7 +155,7 @@ theorem Stable.closed (h : Stable D T b ι (ν Polynomial.X) d j₀ n r B₀ l s
   have hl' := h.heavy.scale
   obtain ⟨q,hq⟩ := h3
   have hq' : 0 < q := by omega
-  apply scale_price _ _ _ q _ _ _ hc ht hl' hq hv hp
+  apply scale_short _ _ _ q _ _ _ hc ht hl' hq hv hp
   apply Box.grow_coeff (by positivity) _ _ h.heavy.dim_eq
   · exact fun i => (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega : q ≤ l))).trans (ha i)
   · intro i

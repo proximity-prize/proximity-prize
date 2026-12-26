@@ -1,140 +1,157 @@
-import ProximityPrize.SubmissionLower.BevelShadow
-import ProximityPrize.SubmissionLower.CroppedPole
-
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
+-- MidSum
+import ProximityPrize.SubmissionLower.Arc021
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 1700000
 set_option maxRecDepth 16000
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Aster71.Bevel
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open Layers Raw Census
-open scoped Classical Pointwise
-local notation "Coord" => Fin 4
+namespace Aster71.Contact.MidCut
+open Finset
+open scoped Classical
+variable {i j m n r s t y : ℕ}
 
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
-  {F G H Q R : Form k} {x y : Shape} {α β : k}
-local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
-local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+/-- The integral and its upper endpoint differ by at most one initial height. -/
+theorem wedge_sum (h : r ≤ 4*n) :
+    (r:ℤ)^2 ≤ 8 * ∑ s ∈ range n, ((r-4*s:ℕ):ℤ) ∧
+    8 * ∑ s ∈ range n, ((r-4*s:ℕ):ℤ) ≤ (r:ℤ)^2+8*r := by
+  induction n generalizing r with
+  | zero =>
+    have : r=0 := by omega
+    simp [this]
+  | succ n ih =>
+    rw [sum_range_succ']
+    have hp (s : ℕ) : r-4*(s+1)=r-4-4*s := by omega
+    simp only [hp,mul_zero,tsub_zero]
+    obtain ⟨h₁,h₂⟩ := ih (r:=r-4) (by omega)
+    by_cases hr : 4 ≤ r
+    · rw [Nat.cast_sub hr] at h₁ h₂
+      push_cast at h₁ h₂
+      constructor <;> linarith
+    have hz : r-4=0 := by omega
+    simp only [hz,zero_tsub,Nat.cast_zero,sum_const_zero,zero_add]
+    interval_cases r <;> norm_num
 
+def release (r j s : ℕ) := r-j-4*s
+def reserve (y r j s : ℕ) := if y ≤ s+j then r-y-4*(s+j-y) else 0
 
+theorem reserve_sum (hy : y ≤ 23600) (hj : j < y) :
+    (∑ s ∈ range (30000-j), (reserve y r j s:ℤ)) =
+      ∑ s ∈ range ((30000-j)-(y-j)), ((r-y-4*s:ℕ):ℤ) := by
+  conv_lhs => rw [show (30000-j)=y-j+((30000-j)-(y-j)) by omega,sum_range_add]
+  rw [sum_eq_zero (f:=fun s => (reserve y r j s:ℤ)) (s:=range (y-j)) ?_,zero_add]
+  · refine sum_congr rfl fun s hs => ?_
+    rw [reserve,ite_eq_left (by omega),show y-j+s+j-y=s by omega]
+  intro s hs
+  rw [mem_range] at hs
+  rw [reserve,ite_eq_right (by omega),Nat.cast_zero]
 
-variable {L₀ L₁ t₀ : ℕ}
-def volume (a w z q₀ L₀ d n : ℕ) :=
-  ∑ x ∈ tiles a w z q₀ L₀, (n-d*x.degree)
+/-- A lower bound for one row, with parity rounded in opposite directions. -/
+def income (y r j : ℤ) := j*(r-j)^2-(j+2)*((r-y)^2+8*(r-y))
+theorem row_lower (hy : y ≤ 23600) (hr : 26030 ≤ r) (hr' : r ≤ 44000) (hj : j < y) :
+    income y r j ≤ 16 * ∑ _d ∈ range (j/2+1), ∑ s ∈ range (30000-j),
+      ((release r j s:ℤ)-(reserve y r j s:ℤ)) := by
+  rw [sum_const,card_range,nsmul_eq_mul,sum_sub_distrib,reserve_sum hy hj]
+  obtain ⟨h₁,_⟩ := wedge_sum (r:=r-j) (n:=(30000-j)) (by omega)
+  obtain ⟨_,h₂⟩ := wedge_sum (r:=r-y) (n:=(30000-j)-(y-j)) (by omega)
+  unfold income release
+  have hh : (j:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) := by omega
+  have hv : 2*((j/2+1:ℕ):ℤ) ≤ (j:ℤ)+2 := by omega
+  have h₃ := mul_le_mul_of_nonneg_left h₁ (show (0:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) by omega)
+  have h₄ := mul_le_mul_of_nonneg_left h₂ (show (0:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) by omega)
+  have h₅ := mul_le_mul_of_nonneg_right hh (sq_nonneg ((r:ℤ)-j))
+  have h₆ := mul_le_mul_of_nonneg_right hv
+    (show 0 ≤ ((r:ℤ)-y)^2+8*((r:ℤ)-y) by
+      have : (0:ℤ) ≤ (r:ℤ)-y := by omega
+      positivity)
+  rw [Nat.cast_sub (show j ≤ r by omega)] at h₃
+  rw [Nat.cast_sub (show y ≤ r by omega)] at h₄
+  linarith only [h₃,h₄,h₅,h₆]
 
-def stock (k : Type) [Field k] (a w l q₀ L₀ d n : ℕ) :=
-  seriesSpace k (tiles a w l q₀ L₀) (fun x => n-d*x.degree)
+/-- Summing the cubic in the pair weight and then the quadratic in height. -/
+def prefixIncome (y r l : ℤ) :=
+  6*l*(l-1)*r^2-4*r*l*(l-1)*(2*l-1)+3*l^2*(l-1)^2-
+    (6*l*(l-1)+24*l)*((r-y)^2+8*(r-y))
 
-instance stock_finite : Module.Finite k (stock k a w l q₀ L₀ d n) := space_finite
-
-theorem stock_dim (k : Type) [Field k] (a w l q₀ L₀ d n : ℕ) :
-    finrank k (stock k a w l q₀ L₀ d n) = volume a w l q₀ L₀ d n := series_dim ..
-
-theorem stock_mem : F ∈ stock k a w l q₀ L₀ d n ↔
-    ∀ x ∈ F.support,x ∈ tiles a w l q₀ L₀ ∧ (F.coeff x).natDegree + d*x.degree < n := by
-  rw [stock,series_mem]
-  exact forall_congr' fun x => forall_congr' fun _ => and_congr_right' (by omega)
-
-theorem stock_le : stock k a w l q₀ L₀ d n ≤ frame k a w l q₀ L₀ :=
-  fun _ hF => member.mpr fun x hx => (stock_mem.mp hF x hx).1
-
-theorem stock_iff (hn : 0<n) :
-    F ∈ stock k a w z q₀ L₀ d n ↔ F ∈ frame k a w z q₀ L₀ ∧ altitude d F < n := by
-  constructor
-  · intro h
-    refine ⟨stock_le h,?_⟩
-    have he : altitude d F ≤ n-1 := by
-      refine altitude_iff.mpr fun x hx => ?_
-      have := (stock_mem.mp h x hx).2
-      omega
-    omega
-  rintro ⟨h₁,h₂⟩
-  exact stock_mem.mpr fun x hx => ⟨member.mp h₁ x hx,(ceiling d F x hx).trans_lt h₂⟩
-
-variable {ι : Type} {pin msg : ι → k}
-
-variable {μ : ι → ℕ}
-structure MeterC (b u a w z q₀ L₀ t₀ r₀ L₁ m e δ : ℕ) : Prop where
-  size : b ≤ a
-  width : u ≤ w
-  cap : t₀ ≤ z
-  joint : r₀≤q₀
-  sloped : L₁≤L₀
-  high : ∃ n,m ≤ n ∧ DoubleCut.BalancedC (a-b) (w-u) (z-t₀) (q₀-r₀) n
-  localFee : ∀ j ≤ b+u,
-    bill a w z q₀ L₀ (m-e*j) ≤ δ + bill (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) (m-(e+1)*j)
-
-variable {δ : ℕ}
-
-theorem MeterC.fee [CharP k 2130706433] (h : MeterC H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ)
-    (hh : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁) (hH : Atom R H) (hp : Precision α β H j) (d n : ℕ) :
-    finrank k ((stock k a w z q₀ L₀ d n).map
-      (modTestC H α β (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (m-e*j))) ≤ δ := by
-  obtain ⟨t,ht,hb⟩ := h.high
-  have hh := modTest_boundC (H:=H) hh
-    h.size h.width h.cap h.joint h.sloped hp hb (show m-e*j-j ≤ t by omega)
-    (stock k a w z q₀ L₀ d n) stock_le
-  have hl := h.localFee j (contact_bound hH hp.divides)
-  rw [Nat.succ_mul,←Nat.sub_sub] at hl
-  exact Nat.le_of_add_le_add_right (hh.trans hl)
-
-
-section
-def reserveC (pin msg : ι → k) (μ : ι → ℕ) (H : Form k) (a w z q₀ L₀ d n : ℕ) : Submodule k (Form k) where
-  carrier := {F | F ∈ stock k a w z q₀ L₀ d n ∧ congruent pin msg μ H F}
-  zero_mem' := ⟨zero_mem _,fun _ => ⟨0,by rw [mul_zero,sub_zero,map_zero];exact dvd_zero _⟩⟩
-  add_mem' := by
-    rintro F G ⟨hF,h₁⟩ ⟨hG,h₂⟩
-    refine ⟨Submodule.add_mem _ hF hG,fun i => ?_⟩
-    obtain ⟨F',hf⟩ := h₁ i
-    obtain ⟨G',hg⟩ := h₂ i
-    use F'+G'
-    rw [mul_add,add_sub_add_comm,map_add]
-    exact dvd_add hf hg
-  smul_mem' := by
-    rintro c F ⟨hF,hh⟩
-    refine ⟨Submodule.smul_mem _ _ hF,fun i => ?_⟩
-    obtain ⟨G,hg⟩ := hh i
-    use c • G
-    rw [mul_smul_comm,←smul_sub,AlgHom.map_smul_of_tower,Algebra.smul_def]
-    exact dvd_mul_of_dvd_right hg _
-
-theorem in_reserveC : F ∈ reserveC pin msg μ H a w z q₀ L₀ d n ↔
-    F ∈ stock k a w z q₀ L₀ d n ∧ congruent pin msg μ H F := Iff.rfl
-
-theorem reserve_leC : reserveC pin msg μ H a w z q₀ L₀ d n ≤ stock k a w z q₀ L₀ d n :=
-  fun _ hf => hf.1
-
-instance finite_reserveC : Module.Finite k (reserveC pin msg μ H a w z q₀ L₀ d n) :=
-  Submodule.finiteDimensional_of_le reserve_leC
-
-variable [Fintype ι]
-
-theorem reserve_boundC [CharP k 2130706433] (h : MeterC H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ)
-    (hh : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁) (hH : Raw.Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
-    (hc : Fintype.card ι=262144) (d n : ℕ) :
-    volume a w z q₀ L₀ d n ≤ 262144*δ+finrank k (reserveC pin msg (fun i => m-e*μ i) H a w z q₀ L₀ d n) := by
-  let f (i : ι) := modTestC H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (m-e*μ i)
-  let T (i : ι) := Image (pin i) (m-e*μ i) ⧸ shadowC H (pin i) (msg i)
-    (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (m-e*μ i)
-  let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
-  let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
-  have ht := simultaneous (V:=stock k a w z q₀ L₀ d n)
-    (W:=reserveC pin msg (fun i => m-e*μ i) H a w z q₀ L₀ d n) (P:=T) f (by
-      intro F hF hh
-      refine in_reserveC.mpr ⟨hF,fun i => ?_⟩
-      obtain ⟨G,_,hg⟩ := modTest_zeroC.mp (hh i)
-      exact ⟨G,hg⟩)
-  rw [stock_dim] at ht
-  refine ht.trans (Nat.add_le_add_right ?_ _)
-  rw [←hc,←card_univ,←smul_eq_mul,←sum_const]
-  exact sum_le_sum fun i _ => h.fee hh hH (hp i) d n
-
-end
+theorem row_sum (y r : ℤ) (l : ℕ) :
+    12*(∑ j ∈ range l, income y r j) = prefixIncome y r l := by
+  induction l with
+  | zero => simp [prefixIncome]
+  | succ l ih =>
+    rw [sum_range_succ,mul_add,ih,Nat.cast_succ]
+    unfold prefixIncome income
+    ring
 
 
-end Aster71.Bevel
-end
+def allIncome (y r n : ℤ) : ℤ :=
+  let f := fun i => prefixIncome y (r+i) y
+  6*n*f 0 + 3*n*(n-1)*(f 1-f 0) + n*(n-1)*(n-2)*(f 2-2*f 1+f 0)
+
+theorem total_sum (r y n : ℕ) :
+    72*(∑ i ∈ range n, ∑ j ∈ range y, income y ((r+i:ℕ):ℤ) j) = allIncome y r n := by
+  induction n with
+  | zero => simp [allIncome]
+  | succ i ih =>
+    rw [sum_range_succ,mul_add,ih,show (72:ℤ)=6*12 by norm_num,mul_assoc,row_sum]
+    unfold allIncome prefixIncome
+    push_cast
+    ring
+
+def notch (i : ℕ) :=
+  if i < 1902 then 23528 else
+  if i < 3920 then 21537 else
+  if i < 6082 then 19413 else
+  if i < 8433 then 17119 else
+  if i < 11047 then 14593 else
+  if i < 14065 then 11721 else 8226
+
+theorem notch_hi (i : ℕ) : notch i ≤ 23600 := by
+  unfold notch
+  split_ifs <;> decide
+
+theorem notch_mono : Antitone notch := by
+  intro i j hij
+  unfold notch
+  split_ifs <;> omega
+
+def gainRow (i : ℕ) := ∑ j ∈ range (notch i), income (notch i) ((26030+i:ℕ):ℤ) j
+
+theorem add_band (a n y : ℕ) (ok : ∀ i < n, notch (a+i) = y) :
+    72*(∑ i ∈ range (a+n), gainRow i) =
+      72*(∑ i ∈ range a, gainRow i) + allIncome y (26030+a:ℕ) n := by
+  rw [sum_range_add, mul_add, ← total_sum]
+  refine congrArg (_ + ·) (congrArg (72 * ·) (sum_congr rfl fun i hi => ?_))
+  rw [gainRow,ok i (mem_range.mp hi), ← Nat.add_assoc]
+
+theorem credit : 16*29405339901726933349 ≤ ∑ i ∈ range 17857,gainRow i := by
+  have step0 := add_band 0 1902 23528 (by intro i h; unfold notch; split_ifs <;> omega)
+  have step1 := add_band 1902 2018 21537 (by intro i h; unfold notch; split_ifs <;> omega)
+  have step2 := add_band 3920 2162 19413 (by intro i h; unfold notch; split_ifs <;> omega)
+  have step3 := add_band 6082 2351 17119 (by intro i h; unfold notch; split_ifs <;> omega)
+  have step4 := add_band 8433 2614 14593 (by intro i h; unfold notch; split_ifs <;> omega)
+  have step5 := add_band 11047 3018 11721 (by intro i h; unfold notch; split_ifs <;> omega)
+  have step6 := add_band 14065 3792 8226 (by intro i h; unfold notch; split_ifs <;> omega)
+  refine le_of_mul_le_mul_left ?_ (by decide : (0:ℤ)<72)
+  rw [show 17857 = 14065+3792 by decide, step6,
+      show 14065 = 11047+3018 by decide, step5,
+      show 11047 = 8433+2614 by decide, step4,
+      show 8433 = 6082+2351 by decide, step3,
+      show 6082 = 3920+2162 by decide, step2,
+      show 3920 = 1902+2018 by decide, step1,
+      show 1902 = 0+1902 by decide, step0]
+  rw [sum_range_zero]
+  decide +kernel
+
+theorem total_bound :
+    (29405339901726933349:ℤ) ≤
+      ∑ i ∈ range 17857, ∑ j ∈ range (notch i), ∑ _d ∈ range (j/2+1), ∑ s ∈ range (30000-j),
+        ((release (26030+i) j s:ℤ)-(reserve (notch i) (26030+i) j s:ℤ)) := by
+  have hh := credit
+  unfold gainRow at hh
+  have h := sum_le_sum (s:=range 17857) (fun i hi =>
+    sum_le_sum (s:=range (notch i)) (fun j hj => row_lower (r:=26030+i) (notch_hi i)
+      (by omega) (by rw [mem_range] at hi;omega) (mem_range.mp hj)))
+  simp only [←Finset.mul_sum] at h
+  exact le_of_mul_le_mul_left (hh.trans h) (by decide : (0:ℤ)<16)
+
+end Aster71.Contact.MidCut
 end

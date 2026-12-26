@@ -1,81 +1,115 @@
-import ProximityPrize.SubmissionLower.HingeBase
+-- PairWalk
+import ProximityPrize.SubmissionLower.BevelTangent
+
 set_option autoImplicit false
-set_option maxHeartbeats 1000000
-namespace Aster71.Hinge
-open Finset
-variable {C R m n k t d P : ℕ}
 
-theorem front_pairs (h : 3*(2*C+R)≤2*m) (hc : R≤C) (hk : k+t≤R) :
-    (∑ i ∈ range (2*k), (gross m R t (i+1):ℤ)) =
-      k*(2*(m:ℤ)+2*R-6*t-3*k) := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    have h₁ : (gross m R t (2*k+1):ℤ) = (m:ℤ)+1+R-(3*(k:ℤ)+2+3*t) := by
-      unfold gross;omega
-    have h₂ : (gross m R t (2*k+1+1):ℤ) = (m:ℤ)+1+R-(3*(k:ℤ)+3+3*t) := by
-      unfold gross;omega
-    rw [show 2*(k+1)=2*k+1+1 by omega,sum_range_succ,sum_range_succ,h₁,h₂,ih (by omega)]
-    push_cast
-    ring
+section PairWalk
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Biv
+open Tests Contact
+variable {a b c d e h i j k l m n p q r s t u v w L : ℕ}
 
-theorem back_pairs (h : 3*(2*C+R)≤2*m) (hc : R≤C) (ht : t≤R) (hk : k+R≤C+t) :
-    (∑ i ∈ range k, (gross m R t (2*(R-t)+i+1):ℤ)) =
-      k*((m:ℤ)-2*R-k) := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    have h₁ : (gross m R t (2*(R-t)+k+1):ℤ) = (m:ℤ)+1-2*R-2*(k+1:ℤ) := by
-      unfold gross;omega
-    rw [sum_range_succ,h₁,ih (by omega)]
-    push_cast
-    ring
+def feasible (d b u i : ℕ) (x : Step) :=
+  let a := x.total
+  let w := x.width
+  let m := x.depth
+  let e := x.step
+  let j := x.high
+  let δ := x.toll
+  decide (d≤178382 ∧ e*(j+178382-d)+j ≤ m*178382) &&
+    endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
-def quad (m C R t : ℤ) : ℤ :=
-  (R-t)*(2*m-R-3*t) + (C-R+t)*(m-C-R-t)
+def pairFits (b u n c v p : ℕ) (x : Step) :=
+  decide (Below b u (x.total+c+b) (x.width+v+u) n ∧ Below c v (x.total+b+c) (x.width+u+v) p)
 
-theorem gross_sum (hm : 3*(2*C+R)≤2*m) (hc : R≤C) (ht : t≤R) :
-    (∑ i ∈ range (C+R-t), (gross m R t (i+1):ℤ)) = quad m C R t := by
-  rw [show C+R-t=2*(R-t)+(C+t-R) by omega,sum_range_add,
-    front_pairs hm hc (by omega),back_pairs hm hc ht (by omega)]
-  rw [Nat.cast_sub ht,Nat.cast_sub (show R≤C+t by omega),Nat.cast_add,quad]
-  ring
+def walk (d b u : ℕ) : ℕ → List Step → Bool
+  | i,[] => decide ((b+u)*178382 ≤ i)
+  | i,x::xs => feasible d b u i x && walk d b u x.high xs
 
-def sumPoly (m C R n : ℤ) : ℤ :=
-  n*(3*(m^2 + m - 2*(R+C)*m + 2*C^2)
-    + 6*(C+R)*(n-1) - (n-1)*(2*n-1))
+theorem traverse {xs : List Step} (h : walk d (b+c) (u+v) i xs=true)
+    (hf : xs.all (pairFits b u n c v p)=true)
+    (hi : i≤L) (hl : L≤(b+c+(u+v))*178382) (hj : i<L) :
+    ∃ a w m e δ,Meter (b+c) (u+v) a w m e δ ∧ Gain d L (b+c) (u+v) a w m e δ ∧
+      Below b u (a+c+b) (w+v+u) n ∧ Below c v (a+b+c) (w+u+v) p := by
+  induction xs generalizing i with
+  | nil =>
+    rw [walk,decide_eq_true_eq] at h
+    omega
+  | cons x xs ih =>
+    rw [walk,Bool.and_eq_true] at h
+    rw [List.all_cons,Bool.and_eq_true,pairFits,decide_eq_true_eq] at hf
+    by_cases hx : L≤x.high
+    · have he := h.1
+      simp only [feasible,Bool.and_eq_true,decide_eq_true_eq] at he
+      obtain ⟨⟨⟨⟨hd,he⟩,h₁⟩,h₂⟩,hm⟩ := he
+      exact ⟨_,_,_,_,_,meter_sound hm,
+        interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hx,hf.1⟩
+    exact ih h.2 hf.2 (by omega) (by omega)
 
-theorem signed_sum (m C R n : ℕ) :
-    6*(∑ i ∈ range n, (((m:ℤ)-i)*((m:ℤ)-i+1)+(i:ℤ)*(i+1)-2*quad m C R i)) =
-      2*sumPoly m C R n := by
-  induction n with
-  | zero => simp [sumPoly]
-  | succ n ih =>
-    rw [sum_range_succ,mul_add,ih]
-    push_cast
-    unfold sumPoly quad
-    ring
+theorem walked {x : Step} {xs : List Step}
+    (h : walk d (b+c) (u+v) (d*(b+c)) (x::xs)=true)
+    (hf : (x::xs).all (pairFits b u n c v p)=true)
+    (hc : Below b u (220+b) (95+u) n ∧ Below c v (220+c) (95+v) p) :
+    JointCertificate d b u n c v p := by
+  refine ⟨hc.1,hc.2,fun L hi hl => ?_⟩
+  rw [walk,Bool.and_eq_true] at h
+  rw [List.all_cons,Bool.and_eq_true,pairFits,decide_eq_true_eq] at hf
+  by_cases hx : L≤x.high
+  · have he := h.1
+    simp only [feasible,Bool.and_eq_true,decide_eq_true_eq] at he
+    obtain ⟨⟨⟨⟨hd,he⟩,h₁⟩,h₂⟩,hm⟩ := he
+    exact ⟨_,_,_,_,_,meter_sound hm,
+      interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hx,hf.1⟩
+  exact traverse h.2 hf.2 (by omega) hl (by omega)
+end Aster71.Biv
+end
+end PairWalk
 
-theorem signed_layer (hm : 3*(2*C+R)≤2*m) (hc : R≤C) :
-    6*((whole m R:ℤ)-unsigned m C R) = sumPoly m C R (R+1) := by
-  have he := signed_sum m C R (R+1)
-  have ht : 2*((whole m R:ℤ)-unsigned m C R) =
-      ∑ i ∈ range (R+1), (((m:ℤ)-i)*((m:ℤ)-i+1)+(i:ℤ)*(i+1)-2*quad m C R i) := by
-    unfold whole unsigned
-    simp only [Nat.cast_sum,←sum_sub_distrib,mul_sum]
-    refine sum_congr rfl fun i hi => ?_
-    rw [mem_range] at hi
-    have hl : i≤m := by omega
-    have hall (v : ℕ) : 2*(triangle v:ℤ)=(v:ℤ)*(v+1) := by
-      exact_mod_cast triangle_twice v
-    rw [gross_sum hm hc (by omega),Nat.cast_add,mul_sub,mul_add,hall,hall,Nat.cast_sub hl]
-  rw [←ht,Nat.cast_add,Nat.cast_one] at he
-  omega
-
-def stepPoly (m P R : ℤ) : ℤ :=
-  (R+1)*(R+2)*(2*R^2-2*R*m+2*R+3*m^2-6*m*P+3*m+6*P^2)
-
-def partialPoly (m P R n : ℤ) : ℤ :=
-  stepPoly m P R - stepPoly m (P-n) (R-n)
-
-end Aster71.Hinge
+section Walk30
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 24000000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Biv
+def road8_30 : List Step := [
+    ⟨13242,8005,13990,165,4524999,3068706889144039⟩,
+    ⟨12062,8005,13056,141,5268660,2869767929137611⟩,
+    ⟨11130,8005,12486,123,6250292,2817857904610502⟩,
+    ⟨10705,8005,11864,105,6778516,2790863814775318⟩]
+theorem road8_30_paid : walk 132054 30 8 3961620 road8_30=true := by decide +kernel
+theorem pair_first5x2_3_28 : Contact.JointCertificate 132054 2 5 11200000000000000 28 3 6522000000000000 :=
+  walked (x:=⟨13242,8005,13990,165,4524999,3068706889144039⟩) (xs:=road8_30.tail) road8_30_paid (by decide +kernel) (by decide +kernel)
+def road8_31 : List Step := [
+    ⟨12607,7715,13328,153,4666319,2641853608865976⟩,
+    ⟨11475,7715,12534,134,5422210,2478134067764763⟩,
+    ⟨10635,7715,11948,115,6419986,2444723740904490⟩,
+    ⟨10356,7715,11516,100,6956898,2477142281982141⟩]
+theorem road8_31_paid : walk 132054 31 8 4093674 road8_31=true := by decide +kernel
+theorem pair_first5x2_3_29 : Contact.JointCertificate 132054 2 5 11200000000000000 29 3 6522000000000000 :=
+  walked (x:=⟨12607,7715,13328,153,4666319,2641853608865976⟩) (xs:=road8_31.tail) road8_31_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first5x3_3_28 : Contact.JointCertificate 132054 3 5 11200000000000000 28 3 6522000000000000 :=
+  walked (x:=⟨12607,7715,13328,153,4666319,2641853608865976⟩) (xs:=road8_31.tail) road8_31_paid (by decide +kernel) (by decide +kernel)
+def road8_32 : List Step := [
+    ⟨12006,7421,12702,142,4807638,2266323107591939⟩,
+    ⟨10971,7421,11993,125,5575760,2142153426949299⟩,
+    ⟨10124,7421,11383,107,6589681,2096462012997228⟩,
+    ⟨9918,7421,11052,94,7135280,2148429010331679⟩]
+theorem road8_32_paid : walk 132054 32 8 4225728 road8_32=true := by decide +kernel
+theorem pair_first5x2_3_30 : Contact.JointCertificate 132054 2 5 11200000000000000 30 3 6522000000000000 :=
+  walked (x:=⟨12006,7421,12702,142,4807638,2266323107591939⟩) (xs:=road8_32.tail) road8_32_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first5x3_3_29 : Contact.JointCertificate 132054 3 5 11200000000000000 29 3 6522000000000000 :=
+  walked (x:=⟨12006,7421,12702,142,4807638,2266323107591939⟩) (xs:=road8_32.tail) road8_32_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first5x4_3_28 : Contact.JointCertificate 132054 4 5 11200000000000000 28 3 6522000000000000 :=
+  walked (x:=⟨12006,7421,12702,142,4807638,2266323107591939⟩) (xs:=road8_32.tail) road8_32_paid (by decide +kernel) (by decide +kernel)
+end Aster71.Biv
+end
+end Walk30

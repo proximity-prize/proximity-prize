@@ -1,4 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.Sky030
 import ProximityPrize.SubmissionLower.Sky031
 
 set_option autoImplicit false
@@ -592,9 +593,9 @@ theorem small_var (h : SmallFactor F) (i : Fin 5) : degreeOf i F < p7000 := by
   have h₁ := hs 0
   have h₂ := hs 1
   rw [seed_wt] at h₁ h₂
-  change degreeOf 3 F ≤ 3071999 at h₁
-  change degreeOf 4 F ≤ 264799 at h₂
-  apply Nat.lt_of_le_of_lt _ (show 3071999 < p7000 by decide)
+  change degreeOf 3 F ≤ 3119999 at h₁
+  change degreeOf 4 F ≤ 276799 at h₂
+  apply Nat.lt_of_le_of_lt _ (show 3119999 < p7000 by decide)
   apply MvPolynomial.degreeOf_le_iff.mpr
   intro d hd
   have he := (Finset.le_sup (f:=jetF slots) hd).trans hx

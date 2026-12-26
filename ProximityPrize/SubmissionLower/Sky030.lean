@@ -1,4 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.Sky027
 import ProximityPrize.SubmissionLower.Sky029
 
 set_option autoImplicit false
@@ -107,8 +108,8 @@ def share (B₀ : ℚ) (k : ℕ) (r q : ℚ) := if k = 0 then (r+B₀)*B₀*q el
 theorem share_nn (hb : 0 ≤ B₀) (hl : 0 ≤ u) (hq : 0 ≤ x) (n : ℕ) :
     0 ≤ share B₀ n u x := by unfold share;split <;> positivity
 theorem share_cost (k : ℕ) (hk : k ≤ 1) («Z» : ℚ) (hu : 0 < u) (hs : 0 < s) (hb : 0 ≤ B₀)
-    (hl : 0 ≤ x) (hr : x ≤ s) (hq : 0 ≤ a) :
-    share B₀ k x a * u * (min u s)^2 / s ≤
+    (hl : 0 ≤ x) (hr : x ≤ Iris71.childCap s) (hq : 0 ≤ a) :
+    share B₀ k x a * u * min u s * min u (Iris71.childCap s) / Iris71.childCap s ≤
       rise («Z»+u) (baseTime «Z» B₀ k) (childFloor («Z»+u) «Z» s x) a k 4 := by
   interval_cases k
   · simp only [share,baseTime,ite_true]
@@ -122,8 +123,8 @@ theorem Clocked.child_bound (H : Clocked N π D Λ) (ht : t ≤ N.T)
     (hn : ∀ i ∈ U, ∀ k ∈ U, L i ≤ L k → i = k)
     (hh : ∀ i ∈ U, Site N π D Λ (d 0) 4 (L i) (baseTime «Z» B₀ (k i)) (q i) (k i)
       (childFloor («Z»+u) «Z» s (ℓ i)))
-    (hk : ∀ i ∈ U, k i ≤ 1) (hl : ∀ i ∈ U, 0 ≤ ℓ i) (hr : ∀ i ∈ U, ℓ i ≤ s) :
-    (∑ i ∈ U, share B₀ (k i) (ℓ i) (q i)) * u * (min u s)^2 / s ≤ stream (endFee u s B₀) 4 (ratio d) := by
+    (hk : ∀ i ∈ U, k i ≤ 1) (hl : ∀ i ∈ U, 0 ≤ ℓ i) (hr : ∀ i ∈ U, ℓ i ≤ Iris71.childCap s) :
+    (∑ i ∈ U, share B₀ (k i) (ℓ i) (q i)) * u * min u s * min u (Iris71.childCap s) / Iris71.childCap s ≤ stream (endFee u s B₀) 4 (ratio d) := by
   have hz (i : ι) : «Z»-B₀ ≤ baseTime «Z» B₀ (k i) ∧ baseTime «Z» B₀ (k i) ≤ «Z» := by
     unfold baseTime;split <;> constructor <;> linarith
   have hh' := H.sum ht p he hn hh
@@ -135,7 +136,7 @@ theorem Clocked.child_bound (H : Clocked N π D Λ) (ht : t ≤ N.T)
     (by intro i _;exact le_rfl) (end_factors hu hs hb)
     (fun i hi => child_shift hu hs (hz i).1 (hz i).2 (hk i hi) (hr i hi))
   apply le_trans _ hh'
-  rw [div_eq_mul_inv,sum_mul,sum_mul,sum_mul]
+  rw [div_eq_mul_inv,sum_mul,sum_mul,sum_mul,sum_mul]
   exact sum_le_sum fun i hi => by
     rw [← div_eq_mul_inv]
     exact share_cost _ (hk _ hi) «Z» hu hs hb (hl i hi) (hr i hi) (hh i hi).nonneg
@@ -145,7 +146,7 @@ theorem Clocked.child_layer (H : Clocked N π (paddedBox e F lim) Λ) (ht : t �
     (hn : ∀ i ∈ U, ∀ k ∈ U, L i ≤ L k → i = k)
     (hh : ∀ i ∈ U, Site N π (paddedBox e F lim) Λ (d 0) 4 (L i) (baseTime «Z» B₀ (k i))
       (q i) (k i) (childFloor a «Z» s (ℓ i)))
-    (hk : ∀ i ∈ U, k i ≤ 1) (hl : ∀ i ∈ U, 0 ≤ ℓ i) (hr : ∀ i ∈ U, ℓ i ≤ s) :
+    (hk : ∀ i ∈ U, k i ≤ 1) (hl : ∀ i ∈ U, 0 ≤ ℓ i) (hr : ∀ i ∈ U, ℓ i ≤ Iris71.childCap s) :
     Iris71.PressureAt R (a-«Z») s B₀ (∑ i ∈ U, share B₀ (k i) (ℓ i) (q i)) := by
   have ha : (t:ℚ)/Λ = «Z»+(a-«Z») := by rw [he];ring
   have hh' := H.child_bound (ℓ:=ℓ) (k:=k) (q:=q) ht p.stage ha (sub_pos.mpr hu) hs hb hn
@@ -459,7 +460,7 @@ theorem Focus.pressure (p : Focus N π e lim Λ 4 rows) (hs : 0 < s) (hb : 0 ≤
     (hn : ∀ i ∈ U, ∀ k ∈ U, L i ≤ L k → i = k)
     (hh : ∀ i ∈ U, ∀ a, Site N π (paddedBox e F lim) Λ (spaceMass 4 lim) 4 (L i)
       (baseTime «Z» B₀ (k i)) (q i) (k i) (childFloor a «Z» s (ℓ i)))
-    (hk : ∀ i ∈ U, k i ≤ 1) (hl : ∀ i ∈ U, 0 ≤ ℓ i) (hr : ∀ i ∈ U, ℓ i ≤ s) :
+    (hk : ∀ i ∈ U, k i ≤ 1) (hl : ∀ i ∈ U, 0 ≤ ℓ i) (hr : ∀ i ∈ U, ℓ i ≤ Iris71.childCap s) :
     Iris71.Pressure rows «Z» s B₀ (∑ i ∈ U, share B₀ (k i) (ℓ i) (q i)) := by
   intro i hi hr' hv
   obtain ⟨t,d,ht,he,hd⟩ := p.layer i hi hr'
@@ -646,19 +647,19 @@ theorem seedBox (a b : ℕ) :
     ring
   · change b = 0+a*0+b*1
     ring
-theorem full_face : wideBox = «Y» * S^3072000 * T^264800 := by
+theorem full_face : wideBox = «Y» * S^3120000 * T^276800 := by
   rw [← seedBox]
   change boxSpace slots Ω 88024 28896 _ = _
   congr 1
   funext i; fin_cases i <;> rfl
-theorem left_face : leftBox = liftSystem (Generic 1) (generic slotsS Ω) («Y» * T^264800) := by
-  have he : «Y» * T^264800 = boxSpace slots Ω 88024 28896 ![0,264800] := by
+theorem left_face : leftBox = liftSystem (Generic 1) (generic slotsS Ω) («Y» * T^276800) := by
+  have he : «Y» * T^276800 = boxSpace slots Ω 88024 28896 ![0,276800] := by
     rw [seedBox,pow_zero,mul_one]
   rw [he,alignS.box_eq]
   change boxSpace fourSlots (Generic 1) 88024 28896 _ = _
   congr 1;funext i;fin_cases i;rfl
-theorem right_face : rightBox = liftSystem (Generic 1) (generic slotsT Ω) («Y» * S^3072000) := by
-  have he : «Y» * S^3072000 = boxSpace slots Ω 88024 28896 ![3072000,0] := by
+theorem right_face : rightBox = liftSystem (Generic 1) (generic slotsT Ω) («Y» * S^3120000) := by
+  have he : «Y» * S^3120000 = boxSpace slots Ω 88024 28896 ![3120000,0] := by
     rw [seedBox,pow_zero,mul_one]
   rw [he,alignT.box_eq]
   change boxSpace fourSlots (Generic 1) 88024 28896 _ = _
@@ -790,7 +791,7 @@ def firstPane : Pane where
   h := alignS
   u := S
   v := T
-  m := 264800
+  m := 276800
   pos := by decide
   lim := rfl
   gu := S_good
@@ -808,7 +809,7 @@ def secondPane : Pane where
   h := alignT
   u := T
   v := S
-  m := 3072000
+  m := 3120000
   pos := by decide
   lim := rfl
   gu := T_good

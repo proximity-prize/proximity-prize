@@ -1,21 +1,87 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord8_14 : List Node := [⟨109,557072⟩,⟨154,574521⟩,⟨213,603134⟩,⟨282,640960⟩,⟨360,687486⟩,⟨396,689969⟩,⟨441,700502⟩,⟨488,717947⟩,⟨538,741824⟩,⟨591,771598⟩,⟨657,813436⟩,⟨726,861352⟩,⟨812,925409⟩,⟨902,996185⟩,⟨998,1074734⟩,⟨1112,1170991⟩,⟨1249,1289747⟩,⟨1393,1417156⟩,⟨1835,1837580⟩,⟨2808,2765211⟩]
-theorem card_ord8_14 : Card 14 8 5404 2106 16000 60 18516057904210687 := by
-  have hp : pageMix 14 8 5404 2106 16000 60 75 549950 ns_ord8_14=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- TiltMoving
+import ProximityPrize.SubmissionLower.Slateord7_13
 
-private theorem pass_ord8_14_0 : Coverage 14 8 5404 2106 2106 2106 8 8 16000 60 18516057904210687 1834994 3924625 0 8 :=
-  agree (xs:=[⟨4861,72,2154571,21861597425048,0⟩,⟨4889,70,2286948,22433259469045,0⟩,⟨4905,68,2395974,22904652952079,0⟩,⟨4944,68,2496804,23352375455853,0⟩,⟨4964,67,2586686,23746809445262,0⟩,⟨4981,66,2671263,24117010191151,0⟩,⟨4997,65,2755701,24484640858545,0⟩,⟨5026,65,2834085,24832708967217,0⟩,⟨5037,64,2908604,25158784689129,0⟩,⟨5064,64,2982705,25486783230538,0⟩,⟨5072,63,3052348,25791819375758,0⟩,⟨5079,62,3121371,26093507397659,0⟩,⟨5103,62,3189329,26393863399175,0⟩,⟨5108,61,3255920,26683608557076,0⟩,⟨5131,61,3322098,26976371321106,0⟩,⟨5134,60,3386107,27257687533111,0⟩,⟨5156,60,3450445,27540245547879,0⟩,⟨5178,60,3514784,27824635169397,0⟩,⟨5199,60,3576197,28098737966436,0⟩,⟨5218,60,3631762,28347697546337,0⟩,⟨5235,60,3681478,28571218187646,0⟩,⟨5250,60,3725345,28769038946913,0⟩,⟨5264,60,3766287,28954172304317,0⟩,⟨5276,60,3801381,29113239960131,0⟩,⟨5286,60,3830625,29246063871402,0⟩,⟨5294,60,3854021,29352497131618,0⟩,⟨5301,60,3874492,29445752602235,0⟩,⟨5307,60,3892039,29525779356270,0⟩,⟨5312,60,3906661,29592534011441,0⟩,⟨5316,60,3918359,29645980607841,0⟩,⟨5319,60,3924624,29686090504316,0⟩]) (by decide +kernel)
 
-theorem plan_ord8_14 : PlanB 14 8 :=
-  ⟨5404,2106,16000,60,18516057904210687,card_ord8_14,pass_ord8_14_0⟩
-end Aster71.Bevel
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel.Tilt
+open Aster71.Bevel.Spot
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {K₀ : Type} [Field K₀] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form K₀} {x y : Shape} {α β : K₀}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial K₀)
+local notation "xx" => MvPolynomial.X (R:=Polynomial K₀) (σ:=Coord)
+
+
+open Swell Biv
+variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
+
+open Banner
+variable {k i' h' k' : ℕ}
+theorem tilt_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤972) :
+    allowed (131071+h) L m e := by
+  have hx := Nat.mul_le_mul_left e (show L+178382-(131071+h)≤j+178382-131071 by omega)
+  exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
+
+theorem tilt_line (hh : h≤972) (hline : OnLine p q 0 h 972) (hi : i=131071*b ∨ 132043*b≤ i) :
+    OnLine p q i (max i ((131071+h)*b)) (max i (132043*b)) := by
+  rcases hi with hi|hi
+  · rw [hi,max_eq_right (Nat.mul_le_mul_right b (Nat.le_add_right ..)),
+      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132043))]
+    exact ((OnLine.fixed p q 131071).add hline).right b
+  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132043 by omega)).trans hi
+    rw [max_eq_left hx,max_eq_left hi]
+    exact OnLine.fixed ..
+
+variable {R δ₀ δ₁ : ℕ}
+
+theorem moving (hp : 0<p+q)
+    (hj : OnLine p q i j k) (hh : OnLine p q i' h' k')
+    (hm : OnLine p q δ₀ δ δ₁)
+    (hi : allowed (131071+i') i m e) (hd : allowed (131071+h') j m e)
+    (hk : allowed (131071+k') k m e)
+    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ₀ c i i') (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ₁ c k k') :
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j h' := by
+  have ht := hj.limits ((OnLine.fixed p q 131071).add hh) hi hd hk
+  have hr := ((((((ht.right (Bevel.count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))).add
+    (OnLine.fixed p q (131071*Bevel.degree a w z q₀ L₀))).add (hh.right (Bevel.depth a w z q₀ L₀))).add
+    (hm.scale 262144)).add (OnLine.fixed p q c)).scale (l+1)).add
+    (hh.right (Bevel.poles a w z q₀ L₀))
+  have hs := (((((ht.right (Bevel.count a w z q₀ L₀)).add (hj.right (Bevel.count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).add
+    (OnLine.fixed p q (131071*Bevel.degree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).add
+    (hh.right (Bevel.depth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).scale (l+1)).add (hh.right (Bevel.poles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))
+  exact hr.below.strict hs hp h₀ h₁
+
+theorem changing (hs : allowed 131071 j m e)
+    (hi : i=131071*b ∨ 132043*b≤ i) (hj : max i (132043*b)≤j)
+    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+972*R) c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132043*b)) 972)
+    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+972*R) c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 972)
+    (hh : h≤972) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+(972-h)*R) c L h := by
+  obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
+  have hx₀ : OnLine p q (δ+972*R) (δ+(972-h)*R) δ := by
+    have hw := ((OnLine.fixed p q 972).sub hq (by decide) hh le_rfl).right R
+    simpa only [Nat.sub_zero,Nat.sub_self,zero_mul,add_zero] using (OnLine.fixed p q δ).add hw
+  have hh₀ := (max_le hl hd)
+  have hx := tilt_down hs (hh₀.trans hr) hh
+  have hy := tilt_down hs le_rfl hh
+  have hA := moving hp (tilt_line hh hq hi) hq hx₀
+    (tilt_down hs (hl.trans hr) (by decide)) hx
+    (tilt_down hs hj le_rfl) h₀ h₁
+  have hB := moving hp (OnLine.fixed p q j) hq hx₀
+    (tilt_down hs le_rfl (by decide)) hy
+    (tilt_down hs le_rfl le_rfl) h₂ h₃
+  obtain ⟨r,s,hp,hr'⟩ := weights hh₀ hr
+  exact moving hp hr' (OnLine.fixed r s h) (OnLine.fixed ..) hx (tilt_down hs hr hh) hy hA hB
+
+end Aster71.Bevel.Tilt
+end
+end

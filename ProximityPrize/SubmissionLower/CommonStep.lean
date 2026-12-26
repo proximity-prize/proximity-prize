@@ -1,67 +1,30 @@
-import ProximityPrize.SubmissionLower.Arc029
-set_option Elab.async true
+-- PairList10_21
+import ProximityPrize.SubmissionLower.HingeEdges
 set_option autoImplicit false
-section
-set_option maxHeartbeats 900000
-set_option maxRecDepth 14000
+set_option Elab.async true
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.Raw
-open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
-open scoped Classical
-
-local notation "Coord" => Fin 4
-variable {k E : Type} [Field k] [Field E] [Algebra (Polynomial k) E]
-  [IsFractionRing (Polynomial k) E] {b u a w m n i j d : ℕ}
-  {R S H F G Q : MvPolynomial Coord (Polynomial k)}
-  {x : Coord → E}
-local notation "ν" => algebraMap (Polynomial k) E
-local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
-
-open Layers Koala73.Protocol
-variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
-  {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
-  [CharP E 2130706433] [Infinite E]
-
-def ordinaryPrice (u : ℕ) := 2720*u*1000000000000
-
-def paid (b u n : ℕ) : Prop :=
-  n ≤ ordinaryPrice u ∨
-  (u = 3 ∧ 173 ≤ b ∧ n ≤ 3000*u*1000000000000) ∨
-  (u = 3 ∧ 181 ≤ b ∧ n ≤ 4200*u*1000000000000) ∨
-  (u ≤ 15 ∧ 200 ≤ b ∧ n ≤ 3000*u*1000000000000)
-
-theorem step958 (hr : R ≠ 0) (hj : Set.InjOn (fun z => y z 0) (T : Set K))
-    (hb : R.totalDegree ≤ 209) (hu : index R ≤ 90)
-    (h : ∀ H, Atom R H → paid H.totalDegree (index H) (locus y T H).card) :
-    (locus y T R).card < 245700000000000000 := by
-  let W : Trial := ⟨2720,0,0,0,[]⟩
-  by_cases ha : ∀ H, Atom R H → (locus y T H).card ≤ W.price (index H)
-  · have hh := spread W hr hj ha
-    change _ ≤ R.totalDegree+2720*index R*1000000000000 at hh
-    omega
-  push Not at ha
-  obtain ⟨H,hH,hx⟩ := ha
-  have hp := h H hH
-  unfold paid ordinaryPrice at hp
-  change 2720*index H*1000000000000 < _ at hx
-  have hl : 173 ≤ H.totalDegree := by omega
-  obtain ⟨F,rfl⟩ := hH.divides
-  have hn := right_ne_zero_of_mul hr
-  rw [totalDegree_mul_of_isDomain hH.prime.ne_zero hn] at hb
-  rw [index_mul hH.prime.ne_zero hn] at hu
-  have hc : (locus y T F).card ≤ F.totalDegree+2720*index F*1000000000000 := by
-    apply spread W hn hj
-    intro G hG
-    have hg := h G ⟨hG.prime,hG.divides.trans (dvd_mul_left ..),hG.positive⟩
-    have he := degree_factor hn hG.divides
-    unfold paid ordinaryPrice at hg
-    change _ ≤ 2720*index G*1000000000000
-    omega
-  have hdeg := index_le_degree F
-  rw [locus_mul]
-  exact lt_of_le_of_lt (card_union_le ..) (by omega)
-
-end Aster71.Raw
-end
+namespace Aster71.Swell
+def route10_21 : List Coupon := [
+    ⟨57113,24000,129915,538436492807620247130,⟨53345,622,3214207,430740289732345135⟩,⟨12551372,17376503,22886264⟩,⟨12551372,17376503,22886264⟩⟩,
+    ⟨54928,24000,132987,522135889121869786218,⟨51641,584,3397275,409862097240976855⟩,⟨12617155,17431591,22931556⟩,⟨12617155,17431591,22931556⟩⟩,
+    ⟨52825,24000,121131,494712772446050512578,⟨50516,566,3638924,394335391324774145⟩,⟨12208968,17090955,22652387⟩,⟨12208968,17090955,22652387⟩⟩,
+    ⟨48068,24000,98876,438100666075320973612,⟨47010,534,3855828,340052034044057841⟩,⟨11397911,16427076,22116615⟩,⟨11397911,16427076,22116615⟩⟩,
+    ⟨47707,24000,82702,422482541295994740234,⟨47345,523,4142142,350103721692562024⟩,⟨10808974,15957689,21745139⟩,⟨10808974,15957689,21745139⟩⟩,
+    ⟨40425,24000,84093,367100453966637459962,⟨41492,460,4520076,270399005647561566⟩,⟨10779321,15934234,21726688⟩,⟨10779321,15934234,21726688⟩⟩,
+    ⟨37704,24000,145919,385225565823569828302,⟨39846,427,5018949,254798703487275656⟩,⟨12749058,17541893,23490926⟩,⟨12749058,17541893,23490926⟩⟩,
+    ⟨34895,24000,129869,354371514027986382004,⟨37599,382,5529842,235695250633025256⟩,⟨12228775,17106845,23427657⟩,⟨12228775,17106845,23427657⟩⟩]
+theorem route10_21_paid : ready 21 10 2752491 route10_21=true := by decide +kernel
+theorem pair_first5x11more_5_10 : JointPlan 11 5 80000000000000000 10 5 7180000000000000 :=
+  planned (x:=4901494767) (y:=4901494767) route10_21_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first5x12more_5_9 : JointPlan 12 5 80000000000000000 9 5 6425000000000000 :=
+  planned (x:=4901494767) (y:=4901494767) route10_21_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first5x13more_5_8 : JointPlan 13 5 80000000000000000 8 5 5675000000000000 :=
+  planned (x:=4901494767) (y:=4901494767) route10_21_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first5x14more_5_7 : JointPlan 14 5 108800000000000000 7 5 4920000000000000 :=
+  planned (x:=4901494767) (y:=4901494767) route10_21_paid (by decide +kernel) (by decide +kernel)
+end Aster71.Swell
 end

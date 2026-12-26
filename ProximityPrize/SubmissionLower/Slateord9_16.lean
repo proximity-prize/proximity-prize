@@ -1,24 +1,232 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord9_16 : List Node := [⟨137,770384⟩,⟨187,787329⟩,⟨245,812931⟩,⟨320,850987⟩,⟨415,934689⟩,⟨558,1065707⟩,⟨605,1070862⟩,⟨654,1086827⟩,⟨719,1118571⟩,⟨788,1160747⟩,⟨873,1220299⟩,⟨963,1289239⟩,⟨1074,1379601⟩,⟨1208,1493701⟩,⟨1369,1635336⟩,⟨1558,1805526⟩,⟨1781,2009694⟩,⟨2041,2250569⟩,⟨2367,2555221⟩,⟨2822,2983307⟩,⟨3549,3671042⟩]
-theorem card_ord9_16 : Card 16 9 6238 2366 17905 36 42550221932743042 := by
-  have hp : pageMix 16 9 6238 2366 17905 36 100 764633 ns_ord9_16=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- TripleCap
+import ProximityPrize.SubmissionLower.Slateord9_25
+import ProximityPrize.SubmissionLower.BevelBill
 
-private theorem pass_ord9_16_0 : Coverage 16 9 6238 2366 2366 2366 9 9 17905 36 42550221932743042 2097136 4427055 0 9 :=
-  agree (xs:=[⟨5606,72,2481296,41742713945249,0⟩,⟨5635,70,2625389,42769140885671,0⟩,⟨5650,68,2741640,43597475770887,0⟩,⟨5691,68,2847641,44372011712387,0⟩,⟨5710,67,2940059,45040357339908,0⟩,⟨5724,66,3021923,45632331848826,0⟩,⟨5753,66,3099137,46196006157780,0⟩,⟨5762,65,3171137,46714125430885,0⟩,⟨5788,65,3241413,47227628131536,0⟩,⟨5794,64,3308476,47708739345792,0⟩,⟨5818,64,3374343,48189950936286,0⟩,⟨5822,63,3438956,48653165302337,0⟩,⟨5844,63,3500279,49100668342882,0⟩,⟨5865,63,3558813,49529602306575,0⟩,⟨5865,62,3616054,49939653617230,0⟩,⟨5886,62,3675518,50372142234896,0⟩,⟨5905,62,3729318,50766953040886,0⟩,⟨5902,61,3781600,51142227360379,0⟩,⟨5921,61,3836269,51539653888988,0⟩,⟨5939,61,3888060,51917899520108,0⟩,⟨5934,60,3937952,52277991314865,0⟩,⟨5951,60,3987668,52639148060227,0⟩,⟨5968,60,4037384,53001362884042,0⟩,⟨5984,60,4084175,53343958877933,0⟩,⟨5976,59,4129248,53667379481222,0⟩,⟨5991,59,4173846,53991620052498,0⟩,⟨6006,59,4218444,54316675532637,0⟩,⟨5996,58,4260509,54621516944621,0⟩,⟨6010,58,4302839,54928354123088,0⟩,⟨6024,58,4345169,55235899303204,0⟩,⟨6038,58,4387500,55544148126297,0⟩,⟨6026,57,4427054,55831985964217,0⟩]) (by decide +kernel)
+set_option autoImplicit false
 
-private theorem pass_ord9_16_1 : Coverage 16 9 6238 2366 2366 2366 9 9 17905 36 42550221932743042 4427055 4459801 0 9 :=
-  agree (xs:=[⟨5520,36,4459800,56255164628821,0⟩]) (by decide +kernel)
+section TripleCap
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
 
-theorem plan_ord9_16 : PlanB 16 9 :=
-  ⟨6238,2366,17905,36,42550221932743042,card_ord9_16,(Coverage.join pass_ord9_16_0 pass_ord9_16_1)⟩
-end Aster71.Bevel
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+namespace Triple
+local notation "pd" => MvPolynomial.pderiv
+
+
+variable [CharP k 2130706433]
+open Aster71.Bevel
+
+theorem two_rows (ho : Raw.index H ≤ 6) (h : lineX α^m ∣ tube α β H)
+    (hj : j≤5) (hm : j+5 ≤ m) :
+    lineX α^2 ∣ tube α β (iter 0 j (iter 1 6 H)) := by
+  obtain ⟨B,hB⟩ := rowbase (n:=j+6) ho h (by omega)
+  obtain ⟨G,hG⟩ := row3 (n:=j+5) ho h (by omega)
+  interval_cases j
+  · simp only [pair,term,Nat.reduceAdd,Nat.reduceSub,iter_pd 1 0,←iter_next 0,iter_zero,
+      show Nat.choose 6 6=1 by decide,show Nat.choose 6 5=6 by decide,
+      show Nat.choose 5 6=0 by decide,show Nat.choose 5 5=1 by decide,
+      Nat.cast_zero,Nat.cast_ofNat,Nat.cast_one,zero_mul,one_mul] at hB hG ⊢
+    apply strip_unit (small_unit (n:=1) (by decide) (by decide))
+    refine ⟨1*B - 6*G,?_⟩
+    linear_combination 1 * hB - 6 * hG
+  · simp only [pair,term,Nat.reduceAdd,Nat.reduceSub,iter_pd 1 0,←iter_next 0,iter_zero,
+      show Nat.choose 7 6=7 by decide,show Nat.choose 7 5=21 by decide,
+      show Nat.choose 6 6=1 by decide,show Nat.choose 6 5=6 by decide,
+      Nat.cast_zero,Nat.cast_ofNat,Nat.cast_one,zero_mul,one_mul] at hB hG
+    apply strip_unit (small_unit (n:=7) (by decide) (by decide))
+    refine ⟨2*B - 7*G,?_⟩
+    linear_combination 2 * hB - 7 * hG
+  · simp only [pair,term,Nat.reduceAdd,Nat.reduceSub,iter_pd 1 0,←iter_next 0,iter_zero,
+      show Nat.choose 8 6=28 by decide,show Nat.choose 8 5=56 by decide,
+      show Nat.choose 7 6=7 by decide,show Nat.choose 7 5=21 by decide,
+      Nat.cast_zero,Nat.cast_ofNat,Nat.cast_one,zero_mul,one_mul] at hB hG
+    apply strip_unit (small_unit (n:=28) (by decide) (by decide))
+    refine ⟨3*B - 8*G,?_⟩
+    linear_combination 3 * hB - 8 * hG
+  · simp only [pair,term,Nat.reduceAdd,Nat.reduceSub,iter_pd 1 0,←iter_next 0,iter_zero,
+      show Nat.choose 9 6=84 by decide,show Nat.choose 9 5=126 by decide,
+      show Nat.choose 8 6=28 by decide,show Nat.choose 8 5=56 by decide,
+      Nat.cast_zero,Nat.cast_ofNat,Nat.cast_one,zero_mul,one_mul] at hB hG
+    apply strip_unit (small_unit (n:=84) (by decide) (by decide))
+    refine ⟨4*B - 9*G,?_⟩
+    linear_combination 4 * hB - 9 * hG
+  · simp only [pair,term,Nat.reduceAdd,Nat.reduceSub,iter_pd 1 0,←iter_next 0,iter_zero,
+      show Nat.choose 10 6=210 by decide,show Nat.choose 10 5=252 by decide,
+      show Nat.choose 9 6=84 by decide,show Nat.choose 9 5=126 by decide,
+      Nat.cast_zero,Nat.cast_ofNat,Nat.cast_one,zero_mul,one_mul] at hB hG
+    apply strip_unit (small_unit (n:=42) (by decide) (by decide))
+    refine ⟨1*B - 2*G,?_⟩
+    linear_combination 1 * hB - 2 * hG
+  · simp only [pair,term,Nat.reduceAdd,Nat.reduceSub,iter_pd 1 0,←iter_next 0,iter_zero,
+      show Nat.choose 11 6=462 by decide,show Nat.choose 11 5=462 by decide,
+      show Nat.choose 10 6=210 by decide,show Nat.choose 10 5=252 by decide,
+      Nat.cast_zero,Nat.cast_ofNat,Nat.cast_one,zero_mul,one_mul] at hB hG
+    apply strip_unit (small_unit (n:=462) (by decide) (by decide))
+    refine ⟨6*B - 11*G,?_⟩
+    linear_combination 6 * hB - 11 * hG
+
+theorem six_shape (ho : Raw.index H ≤ 6) (hs : topSlope H ≤ n+12) :
+    Raw.index (iter 1 6 H) ≤ 0 ∧ (iter 1 6 H).totalDegree ≤ n := by
+  have hw (j : ℕ) :
+      Raw.index (iter 1 j H) ≤ 6-j ∧ topSlope (iter 1 j H) ≤ n+12-2*j := by
+    induction j with
+    | zero => simpa only [iter_zero,mul_zero,Nat.sub_zero] using And.intro ho hs
+    | succ j ih =>
+      rw [iter_more]
+      have he := (weightedTotalDegree_pderiv_le_sub slope 1 (iter 1 j H)).trans
+        (Nat.sub_le_sub_right ih.2 _)
+      rw [show slope 1=2 by decide] at he
+      constructor
+      · exact (index_lo 1 ih.1).trans (by simp; omega)
+      · exact he.trans (by omega)
+  exact ⟨(hw 6).1,(slope_range _).1.trans ((hw 6).2.trans (by omega))⟩
+
+theorem six_coord (ho : Raw.index H ≤ 6) (hs : topSlope H ≤ n+12) (hn : n≤5)
+    (h : lineX α^m ∣ tube α β H) (hm : n+5≤m) : lineX α^2 ∣ iter 1 6 H := by
+  obtain ⟨hi,hd⟩ := six_shape ho hs
+  exact lift_dvd (β:=β) hi hd (by omega)
+    (fun j hj => two_rows ho h (by omega) (by omega))
+
+end Triple
+end Aster71.Contact
+end
+end TripleCap
+
+section TripleGran
+set_option autoImplicit false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+namespace Triple
+local notation "pd" => MvPolynomial.pderiv
+
+
+variable [CharP k 2130706433]
+open Aster71.Bevel
+
+theorem iter_coeff_div (i : Coord) (hh : y i + n < 2130706433)
+    (h : localX α^m ∣ (iter i n H).coeff y) :
+    localX α^m ∣ H.coeff (y + Finsupp.single i n) := by
+  induction n generalizing H with
+  | zero => simpa only [iter_zero,Finsupp.single_zero,add_zero] using h
+  | succ n ih =>
+    rw [iter_next] at h
+    have he := ih (by omega) h
+    rw [coeff_pderiv,Finsupp.add_apply,Finsupp.single_eq_same,add_assoc,
+      ←Finsupp.single_add] at he
+    have hu : IsUnit (((y i + n:ℕ):Polynomial k)+1) := by
+      have hv : ((y i+n+1:ℕ):k)≠0 := (CharP.cast_eq_zero_iff k 2130706433 _).not.mpr
+        (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
+      simpa only [map_natCast,Nat.cast_add_one,map_add,map_one] using
+        (isUnit_iff_ne_zero.mpr hv).map Polynomial.C
+    obtain ⟨a,ha⟩ := hu.exists_right_inv
+    have ht := dvd_mul_of_dvd_left he a
+    rwa [mul_assoc,ha,mul_one] at ht
+
+theorem six_coeff (ho : Raw.index H ≤ 6) (hs : topSlope H ≤ n+12) (hn : n≤5)
+    (h : lineX α^m ∣ tube α β H) (hm : n+5≤m) (hx : x 1 = 6) :
+    localX α^2 ∣ H.coeff x := by
+  have he := six_coord ho hs hn h hm
+  have hx' : Finsupp.single (1:Coord) 6 ≤ x := Finsupp.single_le_iff.mpr hx.ge
+  let y := x - Finsupp.single 1 6
+  have hy : y + Finsupp.single 1 6 = x := tsub_add_cancel_of_le hx'
+  have h₆ : y 1 + 6 < 2130706433 := by
+    have hv := congrArg (fun z : Shape => z 1) hy
+    simp only [Finsupp.add_apply,Finsupp.single_eq_same] at hv
+    omega
+  exact hy ▸ iter_coeff_div 1 h₆ (line_coeff.mp he y)
+
+end Triple
+end Aster71.Contact
+end
+end TripleGran
+
+section TripleFour
+set_option autoImplicit false
+set_option maxHeartbeats 600000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+namespace Triple
+local notation "pd" => MvPolynomial.pderiv
+
+
+variable {ι : Type} {pin msg : ι → k} {μ : ι → ℕ}
+variable [Fintype ι] [CharP k 2130706433]
+open Aster71.Bevel
+
+theorem slope_four (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
+    (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hb : H.totalDegree=b) (hu : Raw.index H=6) (hs : b+4 ≤ topSlope H)
+    (hl : 8≤b) (hr : b≤13) (hm : b≤m+3) (d : ℕ) (hd : d≤262144) :
+    262144 + d*(b-1) ≤ (∑ i,(m-μ i)) + altitude d H := by
+  have hn : H ≠ 0 := by intro h;rw [h,totalDegree_zero] at hb;omega
+  obtain ⟨x,hx,he⟩ := H.support.exists_mem_eq_sup (support_nonempty.mpr hn)
+    (fun y => Finsupp.weight slope y)
+  have ht : Finsupp.weight slope x = topSlope H := he.symm
+  have ha : x.degree ≤ b := (le_totalDegree hx).trans hb.le
+  have hw : ord x ≤ Raw.index H := Finset.le_sup (f:=fun x : Shape => ord x) hx
+  have hz := ht
+  rw [slope_eq,deg_eq] at hz
+  have he' := deg_eq x
+  rw [ord_eq] at hw
+  by_cases hdeg : b-1 ≤ x.degree
+  · exact (Nat.add_le_add_left (Nat.mul_le_mul_left d hdeg) _).trans
+      (crest_bound hi hc hp hx ht (by omega : x 0 < m) _)
+  have hx₁ : x 1 = 6 := by omega
+  have ht' : topSlope H ≤ (b-8)+12 := by omega
+  let v := fun i => if m ≤ μ i then 2 else if m-1 ≤ μ i then 1 else (0:ℕ)
+  have hv : 2*262144 ≤ (∑ i,(m-μ i)) + ∑ i,v i := by
+    have he : 2*262144 = ∑ _i : ι,(2:ℕ) := by simp [hc]
+    rw [←sum_add_distrib,he]
+    exact sum_le_sum (fun i _ => by unfold v;split_ifs <;> omega)
+  have hh := roots_bound (J:=univ) (μ:=v) hi (mem_support_iff.mp hx) (fun i _ => by
+    unfold v
+    split
+    · exact six_coeff hu.le ht' (by omega) (hp i).divides (by omega) hx₁
+    split
+    · rw [pow_one];exact peak_zero (hp i).divides hx ht (by omega)
+    rw [pow_zero];exact one_dvd _)
+  have hh' := Raw.ceiling d H x hx
+  rw [show b-1=x.degree+1 by omega,mul_add,mul_one]
+  omega
+
+end Triple
+end Aster71.Contact
+end
+end TripleFour

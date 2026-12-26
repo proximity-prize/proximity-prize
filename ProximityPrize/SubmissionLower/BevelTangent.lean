@@ -1,161 +1,137 @@
-import ProximityPrize.SubmissionLower.BevelPile
-
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 16000
+-- PairContact
+import ProximityPrize.SubmissionLower.Arc037
+set_option autoImplicit false
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.Bevel
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Layers Raw Census
 open scoped Classical Pointwise
 local notation "Coord" => Fin 4
 
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
   {F G H Q R : Form k} {x y : Shape} {α β : k}
 local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
 
+open ProximityPrize.Benchmark Koala73.Protocol
+variable {fam : Family} {ρ : K →+* k} {z : K}
 
-variable {L₀ L₁ t₀ : ℕ}
+variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {δ : ℕ}
 
-open Banner
-variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
-  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
-  {π : Labels k →ₗ[k] Labels k}
-local notation "LC" => Polynomial.C (R:=Form k)
-local notation "LV" => (Polynomial.X : Labels k)
-theorem first_var : xx 0 ∈ frame k 1 0 0 0 1 := by
-  refine member.mpr fun x hx => ?_
-  rw [MvPolynomial.support_X,mem_singleton] at hx
-  subst x
-  rw [tile,ord_eq,deg_eq]
-  simp [Finsupp.single_apply]
+local notation "jets" => fieldJet E ρ fam
 
-theorem raise_cell (hh : 0<h) (hF : F ∈ stock k a w z q₀ L₀ 0 h) :
-    xx 0 * F ∈ stock k (a+1) w z q₀ (L₀+1) 0 h := by
-  obtain ⟨hb,hf⟩ := (thin hh).mp hF
-  refine (thin hh).mpr ⟨?_,?_⟩
-  · simpa only [zero_add,add_comm 1] using product first_var hb
-  rw [mul_comm]
-  exact Light.mul_var hh hf _
+open Tests
+variable {p q : ℕ}
 
+theorem Precision.times (h : Precision α β H i) (g : Precision α β G j) :
+    Precision α β (H*G) (i+j) := by
+  constructor
+  · rw [map_mul,pow_add]
+    exact mul_dvd_mul h.divides g.divides
+  · rw [h.cancel,show i+j+1-i=j+1 by omega]
+    exact g.next
 
-theorem drop_cell (hh : 0<h) (hF : xx 0 * F ∈ stock k a w z q₀ L₀ 0 h) :
-    F ∈ stock k (a-1) w z q₀ (L₀-1) 0 h ∧ (a=0 → F=0) := by
-  have ht := Banner.drop_column hh (stock_full hF)
-  refine ⟨stock_mem.mpr fun x hx => ?_,ht.2⟩
-  have hz : Finsupp.single (0:Coord) 1 + x ∈ (xx 0 * F).support := by
-    rw [MvPolynomial.mem_support_iff,MvPolynomial.coeff_X_mul]
-    exact MvPolynomial.mem_support_iff.mp hx
-  have he := (stock_mem.mp hF _ hz).1
-  rw [tile,deg_eq] at he
-  have hx' := (phys_mem.mp ht.1 x hx)
-  have hy := entry.mp hx'.1
-  simp only [Finsupp.add_apply,Finsupp.single_apply] at he
-  norm_num at he
-  exact ⟨tile.mpr ⟨hy.1,hy.2.1,by omega,by omega,by rw [deg_eq];omega⟩,hx'.2⟩
+theorem Meter.pick_exact {μ : I → ℕ} {δ : ℕ}
+    (hm : Meter H.totalDegree (Raw.index H) a w m e δ)
+    (hμ : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
+    (hu : ∀ i, μ i ≤ H.totalDegree+Raw.index H)
+    (hg : Gain d (altitude d H) H.totalDegree (Raw.index H) a w m e δ) :
+    ∃ F ∈ physical k a w w d (limitAt d (altitude d H) m e),
+      ¬H ∣ F ∧ congruent (grid ρ) (word ρ fam) (fun i => m-e*μ i) H F := by
+  apply quotient_pick (δ:=δ) (r₀:=fun i => m-e*μ i)
+  · intro i
+    obtain ⟨t,ht,hb⟩ := hm.high
+    have hh := modTest_bound (H:=H) (full_box.mpr ⟨le_rfl,le_rfl⟩)
+      hm.size hm.width (hμ i) hb (show m-e*μ i-μ i ≤ t by omega)
+      (physical k a w w d (limitAt d (altitude d H) m e)) phys_le
+    have hl := hm.localFee (μ i) (hu i)
+    rw [Nat.succ_mul,←Nat.sub_sub] at hl
+    exact Nat.le_of_add_le_add_right (hh.trans hl)
+  · rw [IRSProfile.card_index]
+    exact hg
 
-theorem stock_mono (ha : a≤b) (hs : L₀≤L₁) : stock k a w z q₀ L₀ 0 h ≤ stock k b w z q₀ L₁ 0 h := by
-  intro F hF
-  refine stock_mem.mpr fun x hx => ⟨?_,(stock_mem.mp hF x hx).2⟩
-  exact member.mp (cell_mono ha hs (stock_le hF)) x hx
+theorem component_forced (h : Rich fam jets R H n) (g : Setup fam jets)
+    (hc : IsRelPrime H G) (hb : F ∈ box k a w w)
+    (hs : Below H.totalDegree (Raw.index H)
+      (a+G.totalDegree+H.totalDegree) (w+Raw.index G+Raw.index H) n)
+    (hz : ∀ z ∈ fam.labels,eval (state ((fam.g z).map ρ)) (H*G) = 0 →
+      eval (state ((fam.g z).map ρ)) (pderiv 3 (H*G)) ≠ 0 →
+      eval (state ((fam.g z).map ρ)) F = 0) : H ∣ F := by
+  by_contra hn
+  have hg : G ∈ box k G.totalDegree (Raw.index G) (Raw.index G) :=
+    full_box.mpr ⟨le_rfl,le_rfl⟩
+  have hn' : ¬ H ∣ F*G := fun hd => hn (hc.dvd_of_dvd_mul_right hd)
+  refine hs.sound.not_ge (regular_section h g (mul_box hb hg) hn' ?_).le
+  intro z h1 h2 h3
+  rw [map_mul,mul_eq_zero]
+  by_cases h4 : eval (state ((fam.g z).map ρ)) G = 0
+  · exact Or.inr h4
+  left
+  apply hz _ h1
+  · rw [map_mul,h2,zero_mul]
+  · rw [pderiv_mul,map_add,map_mul,map_mul,h2,zero_mul]
+    simpa using mul_ne_zero h3 h4
 
-theorem raise_one (hh : 0<h) (hP : P ∈ stack k l a w z q₀ L₀ h) :
-    tangent k*P ∈ stack k (l+1) (a+1) w z q₀ (L₀+1) h := by
-  obtain ⟨hd,hc⟩ := in_stack.mp hP
-  refine in_stack.mpr ⟨Polynomial.natDegree_mul_le.trans ?_,fun i => ?_⟩
-  · rw [tangent_degree]
+structure JointCertificate (d b u n c v p : ℕ) : Prop where
+  left : Below b u (220+b) (95+u) n
+  right : Below c v (220+c) (95+v) p
+  supply : ∀ L : ℕ,d*(b+c) ≤ L → L ≤ (b+c+(u+v))*178382 →
+    ∃ a w m e δ,Meter (b+c) (u+v) a w m e δ ∧ Gain d L (b+c) (u+v) a w m e δ ∧
+      Below b u (a+c+b) (w+v+u) n ∧ Below c v (a+b+c) (w+u+v) p
+
+theorem joint_reject (src : Source ρ fam R E) (h : Rich fam jets R H n)
+    (g : Rich fam jets R G p) (hc : IsRelPrime (toE H) (toE G))
+    (hs : JointCertificate d H.totalDegree (Raw.index H) n G.totalDegree (Raw.index G) p)
+    (hd : d ≤ 132054) (hf : Fits fam d) : False := by
+  by_cases ht : (H.totalDegree+Raw.index H)*178382 ≤ altitude d H
+  · exact hs.left.sound.not_ge (tall_cost h src ht hd hf).le
+  by_cases hv : (G.totalDegree+Raw.index G)*178382 ≤ altitude d G
+  · exact hs.right.sound.not_ge (tall_cost g src hv hd hf).le
+  have h0 := h.prime.ne_zero
+  have g0 := g.prime.ne_zero
+  have hdg := totalDegree_mul_of_isDomain h0 g0
+  have hix := index_mul h0 g0
+  have he := altitude_mul h0 g0 d
+  have hge := altitude_degree d (mul_ne_zero h0 g0)
+  rw [hdg] at hge
+  obtain ⟨a,w,m,e,δ,hm,hg,hs₁,hs₂⟩ := hs.supply _ hge (by omega)
+  rw [←hdg,←hix] at hm hg
+  choose μ hμ using fun i => precision_exists h.toAtom (grid ρ i) (word ρ fam i)
+  choose ν₀ hν using fun i => precision_exists g.toAtom (grid ρ i) (word ρ fam i)
+  have hu (i : I) : μ i+ν₀ i ≤ (H*G).totalDegree+Raw.index (H*G) := by
+    have := contact_bound h.toAtom (hμ i).divides
+    have := contact_bound g.toAtom (hν i).divides
     omega
-  rw [tangent_coeff]
-  refine Submodule.sub_mem _ ?_ (raise_cell hh (hc i))
-  cases i with
-  | zero => rw [Polynomial.coeff_X_mul_zero];exact Submodule.zero_mem _
-  | succ i => rw [Polynomial.coeff_X_mul];exact stock_mono (Nat.le_succ _) (Nat.le_succ _) (hc i)
-
-theorem drop_coeff (hh : 0<h) (hP : tangent k*P ∈ stack k l a w z q₀ L₀ h) (i : ℕ) :
-    P.coeff i ∈ stock k (a-1) w z q₀ (L₀-1) 0 h ∧ (a=0 → P.coeff i=0) := by
-  induction i with
-  | zero =>
-    apply drop_cell hh
-    have he := (in_stack.mp hP).2 0
-    rw [tangent_coeff,Polynomial.coeff_X_mul_zero,zero_sub] at he
-    exact (Submodule.neg_mem_iff _).mp he
-  | succ i ih =>
-    apply drop_cell hh
-    have he := (in_stack.mp hP).2 (i+1)
-    rw [tangent_coeff,Polynomial.coeff_X_mul] at he
-    exact (Submodule.sub_mem_iff_right _ (stock_mono (Nat.sub_le _ _) (Nat.sub_le _ _) ih.1)).mp he
-
-theorem drop_one (hh : 0<h) (hP : tangent k*P ∈ stack k l a w z q₀ L₀ h) :
-    P ∈ stack k (l-1) (a-1) w z q₀ (L₀-1) h ∧ (a=0 → P=0) := by
-  refine ⟨in_stack.mpr ⟨?_,fun i => (drop_coeff hh hP i).1⟩,fun ha => ?_⟩
-  · by_cases he : P=0
-    · rw [he,Polynomial.natDegree_zero];omega
-    have hd := (in_stack.mp hP).1
-    rw [Polynomial.natDegree_mul (tangent_ne _) he,tangent_degree] at hd
-    omega
-  apply Polynomial.ext
-  intro i
-  rw [Polynomial.coeff_zero]
-  exact (drop_coeff hh hP i).2 ha
-
-theorem raise_many (hh : 0<h) (hP : P ∈ stack k l a w z q₀ L₀ h) (b : ℕ) :
-    tangent k ^ b * P ∈ stack k (l+b) (a+b) w z q₀ (L₀+b) h := by
-  induction b with
-  | zero => simpa only [pow_zero,one_mul,add_zero] using hP
-  | succ b ih =>
-    rw [pow_succ',mul_assoc]
-    exact raise_one hh ih
-
-theorem drop_many (hh : 0<h) (hP : tangent k ^ b * P ∈ stack k l a w z q₀ L₀ h) :
-    P ∈ stack k (l-b) (a-b) w z q₀ (L₀-b) h ∧ (a < b → P=0) := by
-  induction b generalizing l a L₀ with
-  | zero =>
-    rw [pow_zero,one_mul] at hP
-    exact ⟨hP,by omega⟩
-  | succ b ih =>
-    rw [pow_succ',mul_assoc] at hP
-    obtain ⟨hq,he⟩ := drop_one hh hP
-    obtain ⟨hs,hz⟩ := ih hq
-    simp only [Nat.sub_sub,add_comm 1] at hs
-    refine ⟨hs,fun ha => ?_⟩
-    by_cases h₀ : a=0
-    · exact (mul_eq_zero.mp (he h₀)).resolve_left (pow_ne_zero _ (tangent_ne k))
-    exact hz (by omega)
-
-def remainderCell (k : Type) [Field k] (l a w z q₀ L₀ h b : ℕ) :=
-  if b≤a then stack k (l-b) (a-b) w z q₀ (L₀-b) h else ⊥
-
-theorem remainder_eq (hD : 0<D.natDegree) (hl : b≤l) (hs : a≤L₀) (w z q₀ : ℕ) :
-    stack k l a w z q₀ L₀ D.natDegree ⊓ atPole D b =
-      (remainderCell k l a w z q₀ L₀ D.natDegree b).map (LinearMap.mulLeft k (tangent k ^ b)) := by
-  apply le_antisymm
-  · intro P hP
-    obtain ⟨hp,he⟩ := Submodule.mem_inf.mp hP
-    obtain ⟨Q,rfl⟩ := (residue_pole hD (stack_full hp)).mp he
-    refine ⟨Q,?_,rfl⟩
-    obtain ⟨hq,hz⟩ := drop_many hD hp
-    rw [remainderCell]
-    split
-    · exact hq
-    change Q=0
-    exact hz (by omega)
-  rintro _ ⟨P,hP,rfl⟩
-  change tangent k ^ b * P ∈ _
-  refine Submodule.mem_inf.mpr ⟨?_,tangent_mem D b P⟩
-  rw [remainderCell] at hP
-  split at hP
-  · rename_i ha
-    have hh := raise_many hD hP b
-    rwa [Nat.sub_add_cancel hl,Nat.sub_add_cancel ha,Nat.sub_add_cancel (ha.trans hs)] at hh
-  change P=0 at hP
-  rw [hP,mul_zero]
-  exact Submodule.zero_mem _
-
-
-end Aster71.Bevel
-end
+  obtain ⟨F,hF,hn,hr⟩ := hm.pick_exact (μ:=fun i => μ i+ν₀ i)
+    (fun i => (hμ i).times (hν i)) hu hg
+  have h0' : F ≠ 0 := fun he => hn (he ▸ dvd_zero (H*G))
+  obtain ⟨x,hx⟩ := support_nonempty.mpr h0'
+  have hp := (Nat.zero_le _).trans_lt (phys_mem.mp hF _ hx).2
+  obtain ⟨hb,hh⟩ := (physical_iff hp).mp hF
+  have hz : ∀ z ∈ fam.labels,eval (state ((fam.g z).map ρ)) (H*G) = 0 →
+      eval (state ((fam.g z).map ρ)) (pderiv 3 (H*G)) ≠ 0 →
+      eval (state ((fam.g z).map ρ)) F = 0 := by
+    intro z hz h₁ h₂
+    obtain ⟨s,hs,ht⟩ := chosen ρ fam hz
+    exact regular_vanish (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans (hf z hz))
+      ht hs (fun i => (hμ i).times (hν i)) hr h₁ h₂ hh
+  have hc' : IsRelPrime H G := by
+    apply h.prime.irreducible.isRelPrime_iff_not_dvd.mpr
+    exact fun he => (h.full.prime.irreducible.isRelPrime_iff_not_dvd.mp hc) (map_dvd _ he)
+  obtain ⟨q⟩ := src.table
+  have ha := component_forced h q.toSetup hc' hb hs₁ hz
+  have ht := component_forced g q.toSetup hc'.symm hb hs₂ (by rw [mul_comm G];exact hz)
+  exact hn (hc'.mul_dvd ha ht)
+end Aster71.Contact
 end

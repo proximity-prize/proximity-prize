@@ -1,21 +1,60 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord7_6 : List Node := [⟨106,555298⟩,⟨151,572434⟩,⟨211,601431⟩,⟨282,640406⟩,⟨360,687044⟩,⟨391,688662⟩,⟨432,697327⟩,⟨475,712128⟩,⟨519,731831⟩,⟨578,763651⟩,⟨639,801374⟩,⟨704,845540⟩,⟨772,895014⟩,⟨858,961139⟩,⟨948,1033487⟩,⟨1042,1111585⟩,⟨1158,1210600⟩,⟨1280,1317058⟩,⟨1428,1448526⟩,⟨1603,1606346⟩,⟨1725,1718091⟩,⟨2380,2342705⟩,⟨3605,3511798⟩]
-theorem card_ord7_6 : Card 6 7 8065 3090 34324 72 53741252528344882 := by
-  have hp : pageMix 6 7 8065 3090 34324 72 73 548948 ns_ord7_6=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- SweepShort
+import ProximityPrize.SubmissionLower.Arc014
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71
+open MvPolynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical Pointwise
 
-private theorem pass_ord7_6_0 : Coverage 6 7 8065 3090 3090 3090 7 7 34324 72 53741252528344882 786426 2319097 0 7 :=
-  agree (xs:=[⟨6812,138,1096221,75696167284434,0⟩,⟨6856,133,1197467,77733749478845,0⟩,⟨6902,132,1268526,79228581254437,0⟩,⟨6931,129,1338687,80660140991169,0⟩,⟨6977,129,1401810,81987382628208,0⟩,⟨6994,126,1459921,83179354381074,0⟩,⟨7035,126,1517512,84379724962033,0⟩,⟨7074,126,1572294,85529262279824,0⟩,⟨7072,122,1622064,86546306213327,0⟩,⟨7107,122,1672825,87602958340096,0⟩,⟨7141,122,1722137,88635286941034,0⟩,⟨7172,122,1767098,89581523805727,0⟩,⟨7173,119,1813945,90532485644796,0⟩,⟨7204,119,1860029,91494191810806,0⟩,⟨7234,119,1904627,92429971720711,0⟩,⟨7251,118,1946515,93307343442140,0⟩,⟨7257,116,1989746,94188522779325,0⟩,⟨7286,116,2033963,95110324310394,0⟩,⟨7314,116,2076655,96005853413625,0⟩,⟨7328,115,2116495,96840818998343,0⟩,⟨7330,113,2157586,97679784785299,0⟩,⟨7356,113,2198272,98527878070159,0⟩,⟨7382,113,2238958,99379248744895,0⟩,⟨7407,113,2278079,100200938762374,0⟩,⟨6903,72,2319096,101157828335919,0⟩]) (by decide +kernel)
+variable {E F : Type} [Field E] [Field F]
+   {n m i j : ℕ}
 
-theorem plan_ord7_6 : PlanB 6 7 :=
-  ⟨8065,3090,34324,72,53741252528344882,card_ord7_6,pass_ord7_6_0⟩
-end Aster71.Bevel
+variable {k H : Type} [Field k] [Field H] [Algebra (Polynomial k) E]
+  [IsFractionRing (Polynomial k) E] [Algebra (Polynomial F) H]
+  [IsFractionRing (Polynomial F) H] {d : Derivation ℤ E E} {δ : Derivation ℤ H H} {v : F}
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "κ" => algebraMap (Polynomial F) H
+
+variable {P Q : Polynomial F} {δ₀ : Derivation ℤ F F}
+
+local notation "Coord" => Fin 4
+variable {N g : ℕ} {φ : MvPolynomial Coord E →+* F} {ψ : MvPolynomial Coord E →+* H}
+  {M : Motion E Coord} {f : Family} {b : f.Basis} {ι : K →+* E} {u : E} {s y t : ℕ}
+
+variable {A B : Polynomial H} {χ : K →+* H} {z w : H}
+
+variable {r : Rate} {W : Coord → ℕ} {l : ℕ}
+
+variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
+  {κ₀ : K →+* k} {a e : ℚ}
+
+variable {Z₀ : MvPolynomial Coord (Polynomial k)} {w₀ h₀ : ℕ}
+
+theorem PolyBox.wide_short (h : PolyBox k w₀ R)
+    (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 220) : ShortEq k R := by
+  obtain ⟨F,rfl,hF⟩ := h.descent
+  have hf : F.support = (MvPolynomial.map ν F).support :=
+    (support_map_of_injective _ (IsFractionRing.injective ..)).symm
+  have hm (i) (hi : i ∈ F.support) : Finsupp.degree i ≤ 220 :=
+    (le_totalDegree (hf ▸ hi)).trans ht
+  refine ⟨F,932,1131000000,⟨?_,?_⟩,by decide,rfl⟩
+  · intro i hi
+    have he := hm i hi
+    have hw' := hF i
+    omega
+  · intro i hi
+    have ht' : WeightCap Fin.val (220*3) (MvPolynomial.map ν F) :=
+      (weight_ordinary (k:=3) (fun j : Coord => by omega) _).mono
+        (Nat.mul_le_mul_right _ ht)
+    have hx := ht' i (hf ▸ hi)
+    have hdeg := hm i hi
+    omega
+
+theorem Derived.wide_short (h : Derived d R S) (hd : NaturalDeriv k d)
+    (hR : PolyBox k w₀ R) (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 220) :
+    ShortEq k S := (h.polyBox hd hR).wide_short hw (h.total ht)
+
+end Aster71
+end

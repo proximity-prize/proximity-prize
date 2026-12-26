@@ -246,9 +246,9 @@ theorem volume [CharP E 2130706433] :
   have h' : b.d ≤ r.x := hd.trans (le_trans (by decide) hx)
   have hfee : Tariff B₀ s v₀ ((G.motion d).check d b ι (ν Polynomial.X) n r.x) (r.wt b.d) :=
     ⟨h.first.check _ _ _ _ h' h.length,h.second.check _ _ _ _ h' h.length⟩
-  have hw : 18695 < r.x := by omega
+  have hw : 18718 < r.x := by omega
   have hc := h.rate.charges.2.1
-  generalize hδ : (18695:ℕ) = δ₁ at hw hc
+  generalize hδ : (18718:ℕ) = δ₁ at hw hc
   have hcheck := h.jet.check h.regular rfl b hδ hw.le h.length
   have hs : price r 1 * ((r.wt b.d:ℚ)/2) ≤ ↑(r.x-δ₁:ℕ)*price r 2 := by
     have h₀ : price r 2 = price r 1 * ((r.graph:ℚ)/2) := by unfold price;ring

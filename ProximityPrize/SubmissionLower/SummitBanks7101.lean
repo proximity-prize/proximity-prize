@@ -1,10 +1,250 @@
+import ProximityPrize.SubmissionLower.LegacyPart217
 import ProximityPrize.SubmissionLower.LegacyPart219
 import ProximityPrize.SubmissionLower.LegacyPart242
 import ProximityPrize.SubmissionLower.LegacyPart243
 
-/- Adapted from eylonyogev’s 71.00 proof for the 178392 agreement threshold. -/
+set_option Elab.async false
+section
+set_option autoImplicit false
+namespace Research6969.SummitRows
+open Finset K1_14
+open Research6966.HelperWindowPrefix (volume volume_eq_shapeSum)
+open Research6966.FarSourceArithmetic (fastLayer)
+set_option maxHeartbeats 1000000
+
+/-- A full row contains one point for each second coordinate up to the smaller cap. -/
+private theorem size (B J : ℕ) (fit : J ≤ B) :
+    2 * (∑ q ∈ range (B+1), (min q J + 1)) =
+      (J+1) * (2*(B+1)-J) := by
+  induction B, fit using Nat.le_induction with
+  | base =>
+    rw [show 2*(J+1)-J = J+2 by omega]
+    have h : (∑ q ∈ range (J+1), (min q J+1)) = ∑ q ∈ range (J+1), (q+1) := by
+      apply sum_congr rfl
+      intro q hq
+      rw [min_eq_left (Nat.le_of_lt_succ (mem_range.mp hq))]
+    rw [h]
+    clear h
+    induction J with
+    | zero => decide
+    | succ n ih =>
+      rw [sum_range_succ, Nat.mul_add, ih]
+      ring
+  | succ b hb ih =>
+    rw [sum_range_succ, min_eq_right (by omega : J ≤ b+1), Nat.mul_add, ih,
+      show 2*(b+1+1)-J = (2*(b+1)-J)+2 by omega]
+    ring
+
+theorem shift (B J w t h : ℕ) (fit : J ≤ B) (narrow : J < w) (full : w*B ≤ t) :
+    volume (t+2*h) B J w = volume t B J w + h * ((J+1) * (2*(B+1)-J)) := by
+  let s : Shape := ⟨0,B,J,0⟩
+  rw [volume_eq_shapeSum s (t+2*h) w narrow, volume_eq_shapeSum s t w narrow, ← size B J fit]
+  unfold shapeSum
+  dsimp only [s]
+  rw [← mul_assoc, mul_sum, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro q hq
+  have paid := (Nat.mul_le_mul_left w (Nat.le_of_lt_succ (mem_range.mp hq))).trans full
+  rw [show h*2*(min q J+1) = ∑ _j ∈ range (min q J+1), (2*h) by
+    simp only [sum_const, card_range, smul_eq_mul]; ring, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro j _
+  omega
+
+private theorem slots_twice (U x : ℕ) (hx : x ≤ U) :
+    2*slots U x = (U-x+1)*(U-x+2) := by
+  unfold slots triangle
+  rw [ite_eq_left hx]
+  apply Nat.mul_div_cancel'
+  rcases Nat.even_or_odd (U-x+1) with he|ho
+  · exact dvd_mul_of_dvd_left (even_iff_two_dvd.mp he) _
+  · exact dvd_mul_of_dvd_right (even_iff_two_dvd.mp (by
+      rw [Nat.even_iff, show U-x+2 = U-x+1+1 by omega]
+      have := Nat.odd_iff.mp ho
+      omega)) _
+
+/-- Every row from 1 through K fits, and the volume is full throughout that prefix. -/
+def Ready (s : Shape) (A h r c v K : ℕ) : Prop :=
+  let w := 131071-h
+  K ≤ s.J ∧ K*v ≤ s.U ∧ s.J+K*c ≤ s.B ∧ s.J < w ∧
+    w*s.B + 2*h*r ≤ s.m*A ∧ (2*h ≤ w*c ∨ w*s.B + 2*h*(r+K) ≤ s.m*A)
+
+instance (s : Shape) (A h r c v K : ℕ) : Decidable (Ready s A h r c v K) := by
+  unfold Ready
+  dsimp only
+  infer_instance
+
+private theorem paid (s : Shape) (A h r c v K j : ℕ)
+    (ok : Ready s A h r c v K) (hj : j ≤ K) :
+    let w := 131071-h
+    w*(s.B-j*c-j)+(w-1)*j+2*h*(r+j) ≤ s.m*A := by
+  let w := 131071-h
+  obtain ⟨k,_,b,narrow,base,upper⟩ := ok
+  change w*s.B + 2*h*r ≤ s.m*A at base
+  have room := (Nat.mul_le_mul_right c hj)
+  have fit : s.B-j*c-j+j+j*c = s.B := by omega
+  have eq : w*(s.B-j*c-j)+w*j+w*c*j = w*s.B := by
+    conv => rhs; rw [← fit]
+    ring
+  have dec := Nat.mul_le_mul_right j (Nat.sub_le w 1)
+  have pay : 2*h*(r+j) ≤ 2*h*r + w*c*j ∨ w*s.B+2*h*(r+j) ≤ s.m*A := by
+    rcases upper with small|endpt
+    · left
+      rw [Nat.mul_add]
+      exact Nat.add_le_add_left (Nat.mul_le_mul_right j small) _
+    · right
+      exact (Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.add_le_add_left hj r)) _).trans endpt
+  dsimp only
+  change w*(s.B-j*c-j)+(w-1)*j+2*h*(r+j) ≤ _
+  omega
+
+theorem pair (s : Shape) (A h r c v K i : ℕ) (ok : Ready s A h r c v K) (hi : i < K) :
+    let j := i+1
+    let b := s.B-j*c-j
+    let t := s.J-j
+    2*fastLayer s A h r 1 c v 1 i = 2*fastLayer s A h r 1 c v 0 j +
+      h*((s.U-j*v+1)*(s.U-j*v+2)*(t+1)*(2*(b+1)-t)) := by
+  let w := 131071-h
+  let j := i+1
+  have enough : w*(s.B-j*c-j)+(w-1)*j+2*h*(r+j) ≤ s.m*A :=
+    paid s A h r c v K j ok hi
+  obtain ⟨k,u,b,narrow,_,_⟩ := ok
+  have hv : j*v ≤ s.U := (Nat.mul_le_mul_right v hi).trans u
+  have hc : j*c ≤ K*c := Nat.mul_le_mul_right c hi
+  have hj : j ≤ s.J := Nat.le_trans hi k
+  have arm : j ≤ s.J ∧ j*c+j ≤ s.B := ⟨hj,by omega⟩
+  let stop := s.m*A-2*h*(r+j)-(w-1)*j
+  have live : w*(s.B-j*c-j) ≤ stop := by unfold stop; omega
+  have inc : s.m*A-2*h*(r+i)-(w-1)*j = stop+2*h := by
+    have e : 2*h*(r+j) = 2*h*(r+i)+2*h := by unfold j; ring
+    unfold stop
+    omega
+  have jump := shift (s.B-j*c-j) (s.J-j) w stop h (by omega) (by unfold w; omega) live
+  simp only [fastLayer, Nat.mul_one, Nat.add_zero]
+  rw [ite_eq_left arm, ite_eq_left arm, inc, jump]
+  rw [Nat.mul_add (slots _ _) _ _, Nat.mul_add 2 _ _, ← Nat.mul_assoc 2 (slots _ _) (h*_),
+    slots_twice _ _ hv]
+  ring
+end Research6969.SummitRows
+end
+
+section
+set_option autoImplicit false
+namespace Research6969.SummitRows
+open Finset
+set_option maxHeartbeats 1200000
+
+/- The factor 60 clears all the denominators in the four power sums. -/
+private def plusPart (n a b c d e : ℕ) :=
+    60*a*n + 30*b*n^2 + c*(20*n^3+10*n) + d*(15*n^4+15*n^2) + e*(12*n^5+20*n^3)
+private def minusPart (n b c d e : ℕ) :=
+    30*b*n + 30*c*n^2 + 30*d*n^3 + e*(30*n^4+2*n)
+
+private theorem powers (n a b c d e : ℕ) :
+    60*(∑ i ∈ range n, (a+b*i+c*i^2+d*i^3+e*i^4)) + minusPart n b c d e =
+      plusPart n a b c d e := by
+  induction n with
+  | zero => simp [plusPart, minusPart]
+  | succ n ih =>
+    have step : plusPart (n+1) a b c d e + minusPart n b c d e =
+        plusPart n a b c d e + 60*(a+b*n+c*n^2+d*n^3+e*n^4) + minusPart (n+1) b c d e := by
+      unfold plusPart minusPart
+      ring
+    rw [sum_range_succ, Nat.mul_add]
+    omega
+
+/-- Sum of a product of four affine factors on the initial segment of length n. -/
+def quartic (n x v y z w : ℕ) :=
+  let a := x*(x+1)
+  let b := x*v+(x+1)*v
+  let c := v*v
+  let d := y*z
+  let e := z+y*w
+  let A := a*d
+  let B := a*e+b*d
+  let C := a*w+b*e+c*d
+  let D := b*w+c*e
+  let E := c*w
+  (plusPart n A B C D E - minusPart n B C D E)/60
+
+theorem quartic_eq (n x v y z w : ℕ) :
+    quartic n x v y z w =
+      ∑ i ∈ range n, (x+v*i)*(x+1+v*i)*(y+i)*(z+w*i) := by
+  unfold quartic
+  dsimp only
+  rw [← powers, Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (by decide : 0 < 60)]
+  apply sum_congr rfl
+  intro i _
+  ring
+end Research6969.SummitRows
+end
+
+section
+set_option autoImplicit false
+namespace Research6969.SummitRows
+open Finset K1_14
+open Research6966.HelperWindowGrouping (sumCount sumCount_eq)
+open Research6966.FarSourceArithmetic (fastPhase fastLayer)
+set_option maxHeartbeats 1200000
+
+def premium (s : Shape) (K c v : ℕ) : ℕ :=
+  quartic K (s.U-K*v+1) v (s.J-K+1) (2*(s.B-K*c-K+1)-(s.J-K)) (2*c+1)
+
+private theorem prefix_eq (s : Shape) (A h r c v K : ℕ) (ok : Ready s A h r c v K) :
+    2*(∑ i ∈ range K, fastLayer s A h r 1 c v 1 i) =
+      2*(∑ i ∈ range K, fastLayer s A h r 1 c v 0 (i+1)) + h*premium s K c v := by
+  rw [premium, quartic_eq, ← sum_range_reflect (fun i =>
+    (s.U-K*v+1+v*i)*(s.U-K*v+1+1+v*i)*(s.J-K+1+i)*
+      (2*(s.B-K*c-K+1)-(s.J-K)+(2*c+1)*i)) K,
+      mul_sum, mul_sum, mul_sum, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro i hi
+  have hi' := mem_range.mp hi
+  rw [pair _ _ _ _ _ _ _ _ ok hi']
+  let k := K-1-i
+  have hki : i+1+k=K := by unfold k; omega
+  have hv : (i+1)*v + v*k = K*v := by rw [Nat.mul_comm v k, ← Nat.add_mul, hki]
+  have hc : (i+1)*c + c*k = K*c := by rw [Nat.mul_comm c k, ← Nat.add_mul, hki]
+  obtain ⟨le,room,b,_,_,_⟩ := ok
+  have hu : s.U-(i+1)*v = s.U-K*v+v*k := by omega
+  have hj : s.J-(i+1) = s.J-K+k := by omega
+  have hb : 2*(s.B-(i+1)*c-(i+1)+1)-(s.J-(i+1)) =
+      2*(s.B-K*c-K+1)-(s.J-K)+(2*c+1)*k := by
+    rw [Nat.add_mul (2*c) 1 k, Nat.one_mul, Nat.mul_assoc 2 c k]
+    omega
+  rw [hb, hu, hj]
+  unfold k
+  ring
+
+/-- The suffix can still contain incomplete rows. Evaluate just that part directly. -/
+def difference (s : Shape) (A h r c v K : ℕ) : ℕ :=
+  let left := fastLayer s A h r 1 c v 0 0 +
+      sumCount (fun i => fastLayer s A h r 1 c v 0 (K+i+1)) (s.J-K)
+  let right := sumCount (fun i => fastLayer s A h r 1 c v 1 (K+i)) (s.J-K)
+  (2*left - (2*right + h*premium s K c v))/2
+
+private theorem split (K J : ℕ) (le : K ≤ J) (f : ℕ → ℕ) :
+    ∑ i ∈ range J, f i = (∑ i ∈ range K, f i) + ∑ i ∈ range (J-K), f (K+i) := by
+  rw [← sum_range_add, Nat.add_sub_of_le le]
+
+theorem difference_eq (s : Shape) (A h r c v K : ℕ) (ok : Ready s A h r c v K) :
+    fastPhase s A h r 1 c v 0 - fastPhase s A h r 1 c v 1 =
+      difference s A h r c v K := by
+  have last : fastLayer s A h r 1 c v 1 s.J = 0 := by simp [fastLayer]
+  have pre := prefix_eq s A h r c v K ok
+  have le : K ≤ s.J := ok.1
+  simp only [fastPhase, Nat.div_one, difference, sumCount_eq]
+  rw [sum_range_succ', sum_range_succ (fastLayer s A h r 1 c v 1), last,
+      split K s.J le (fun i => fastLayer s A h r 1 c v 0 (i+1)),
+      split K s.J le (fastLayer s A h r 1 c v 1)]
+  omega
+end Research6969.SummitRows
+end
+
+section
+/- Adapted from eylonyogev’s 71.00 proof for the 178382 agreement threshold. -/
 set_option linter.unusedSectionVars false
-set_option Elab.async true
+set_option Elab.async false
 /- RangeBanks71 -/
 section
 /- Adapted from the earlier KoalaBear short-range proof. Use all of E for both pole blocks. -/
@@ -13,10 +253,10 @@ open KShort
 open Lower6960
 def widths (rect : Fin 4) (i : Fin 17) : ℕ :=
   (([
-    [18162, 21972, 22143, 22117, 26529, 38355, 45499, 87490, 83120, 138912, 184171, 392886, 490551, 123165, 155843, 189825, 70871],
-    [14957, 18086, 18208, 18168, 21757, 31357, 37290, 71644, 68572, 113667, 150817, 322172, 403820, 101342, 128235, 156303, 58376],
-    [10089, 12035, 12299, 12645, 14129, 18164, 22259, 30604, 32455, 44860, 45939, 62862, 104433, 64624, 81975, 167481, 49815],
-    [9762, 11448, 11591, 10825, 12737, 15688, 19641, 26048, 24269, 30130, 37645, 55523, 63714, 61824, 76232, 89255, 45811]] : List (List ℕ)).getD rect.val []).getD i.val 0
+    [18082, 21878, 22052, 22005, 26405, 38140, 45297, 86823, 82331, 137347, 182157, 386966, 482066, 122914, 155525, 189411, 70794],
+    [14891, 18009, 18133, 18075, 21656, 31182, 37125, 71099, 67921, 112387, 149169, 317321, 396838, 101137, 127974, 155963, 58313],
+    [10046, 11984, 12251, 12599, 14072, 18091, 22170, 30485, 32169, 44348, 45665, 62613, 103131, 64417, 81671, 164895, 49756],
+    [9739, 11422, 11566, 10799, 12709, 15652, 19603, 25989, 24202, 30057, 37560, 55404, 63569, 61762, 76156, 89164, 45779]] : List (List ℕ)).getD rect.val []).getD i.val 0
 /- Each list has 17 entries, one for every permissible stage. The default
 entry is itself a certified row, so the rank lemma is total even without
 a proof about the length of either list. -/
@@ -335,14 +575,14 @@ theorem rank (rect : Fin 4) (i : Fin 17) : P3_7_1.BankOK (bank rect i) := by
   | r32 => exact Row32.rank (widths rect i)
   | r33 => exact Row33.rank (widths rect i)
 end KSummit
-section Merged_Z7000FarBanksPack
+end
 section Z7000FarBanks0
 set_option autoImplicit true
 namespace Research6969.FarSummitProfileArithmetic
 open Research6966.FarSourceArithmetic (Request fastPhase fastPhase_eq)
 open Lower6960.HelperSource (WidthGuard gain surplus gain_eq_compressed)
-abbrev agreement : ℕ := 178392
-abbrev firstHeight : ℕ := 5370
+abbrev agreement : ℕ := 178382
+abbrev firstHeight : ℕ := 5392
 abbrev heightCap : ℕ := 11304
 def value (q:Request) (h:ℕ) : ℤ :=
   (fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 0-
@@ -377,6 +617,45 @@ theorem Checked.gain {q:Request} (cert:Checked q) {h:ℕ} (lo:firstHeight≤h) (
   (cert.gain_all lo hi).2
 end Research6969.FarSummitProfileArithmetic
 end Z7000FarBanks0
+end
+
+section
+set_option autoImplicit false
+namespace Research6969.FarSummitProfileArithmetic
+open Research6966.FarSourceArithmetic (Request)
+open Lower6960.HelperSource (WidthGuard)
+open Research6969.SummitRows (Ready difference difference_eq)
+
+def reduced (q : Request) (h K : ℕ) : ℤ :=
+  (difference q.bank.shape agreement h q.reserve q.excess q.seed K : ℤ) -
+    (P1_7.debit h q.bank : ℤ)
+
+private theorem reduced_eq (q : Request) (h K : ℕ) (slope : q.slope = 1)
+    (fit : Ready q.bank.shape agreement h q.reserve q.excess q.seed K) :
+    value q h = reduced q h K := by
+  unfold reduced value
+  rw [slope, difference_eq _ _ _ _ _ _ K fit]
+
+/-- Both evaluations use the same full prefix. The exact first value certifies
+    positivity and gives the comparison point for the second evaluation. -/
+theorem Checked.of_rows {q : Request} (K : ℕ) (s : ℤ)
+    (rank : P3_7_1.BankOK q.bank)
+    (width : WidthGuard q.bank agreement firstHeight q.reserve)
+    (fit : 2*q.reserve ≤ q.bank.shape.B) (slope : q.slope = 1)
+    (lo : Ready q.bank.shape agreement firstHeight q.reserve q.excess q.seed K)
+    (hi : Ready q.bank.shape agreement (firstHeight+1) q.reserve q.excess q.seed K)
+    (pos : 0 < s) (start : reduced q firstHeight K = s)
+    (step : s ≤ reduced q (firstHeight+1) K) : Checked q := by
+  have e := (reduced_eq q _ K slope lo).trans start
+  exact ⟨rank, width, fit, slope.symm ▸ Nat.one_pos, hi.2.2.2.1, pos.trans_eq e.symm,
+    e.trans_le (step.trans_eq (reduced_eq q _ K slope hi).symm)⟩
+end Research6969.FarSummitProfileArithmetic
+end
+
+section
+/- Adapted from eylonyogev’s 71.00 proof for the 178382 agreement threshold. -/
+set_option linter.unusedSectionVars false
+set_option Elab.async false
 section Z7000FarBanks1
 set_option autoImplicit true
 set_option maxRecDepth 20000
@@ -492,346 +771,468 @@ theorem helper_jetBoundary : Checked (helper .jetBoundary) := by
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · decide +kernel
   · decide +kernel
+end Research6969.FarSummitSources
+end Z7000FarBanks1
+end
+
+section
+/- Adapted from eylonyogev’s 71.00 proof for the 178382 agreement threshold. -/
+set_option linter.unusedSectionVars false
+set_option Elab.async false
+section Z7000FarBanks1
+set_option autoImplicit true
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
+namespace Research6969.FarSummitSources
+open FarSummitProfileArithmetic (value Checked)
+open Research6966.FarSourceData (helper)
+open KSummit (free)
+open KSummit (rescue)
+open Lower6960
 theorem rescue0_0 : Checked (rescue 0 0) := by
-  refine ⟨KSummit.rank 0 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 0) 132 25308924045722 (KSummit.rank 0 0)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_1 : Checked (rescue 0 1) := by
-  refine ⟨KSummit.rank 0 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 1) 150 50882235631064 (KSummit.rank 0 1)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_2 : Checked (rescue 0 2) := by
-  refine ⟨KSummit.rank 0 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 2) 154 23347017540705 (KSummit.rank 0 2)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_3 : Checked (rescue 0 3) := by
-  refine ⟨KSummit.rank 0 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 3) 135 34851878350764 (KSummit.rank 0 3)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_4 : Checked (rescue 0 4) := by
-  refine ⟨KSummit.rank 0 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 4) 158 25129207136268 (KSummit.rank 0 4)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_5 : Checked (rescue 0 5) := by
-  refine ⟨KSummit.rank 0 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 5) 175 67218816747248 (KSummit.rank 0 5)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_6 : Checked (rescue 0 6) := by
-  refine ⟨KSummit.rank 0 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 6) 224 68332150551271 (KSummit.rank 0 6)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_7 : Checked (rescue 0 7) := by
-  refine ⟨KSummit.rank 0 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 7) 241 7102505271484 (KSummit.rank 0 7)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_8 : Checked (rescue 0 8) := by
-  refine ⟨KSummit.rank 0 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 8) 210 155334919557154 (KSummit.rank 0 8)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_9 : Checked (rescue 0 9) := by
-  refine ⟨KSummit.rank 0 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 9) 251 436325680323868 (KSummit.rank 0 9)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_10 : Checked (rescue 0 10) := by
-  refine ⟨KSummit.rank 0 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 10) 307 466890371688726 (KSummit.rank 0 10)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_11 : Checked (rescue 0 11) := by
-  refine ⟨KSummit.rank 0 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 11) 415 28393999295808 (KSummit.rank 0 11)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_12 : Checked (rescue 0 12) := by
-  refine ⟨KSummit.rank 0 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 12) 456 1613037495541076 (KSummit.rank 0 12)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_13 : Checked (rescue 0 13) := by
-  refine ⟨KSummit.rank 0 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 13) 785 409943885331876 (KSummit.rank 0 13)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_14 : Checked (rescue 0 14) := by
-  refine ⟨KSummit.rank 0 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 14) 943 30446024576468424 (KSummit.rank 0 14)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_15 : Checked (rescue 0 15) := by
-  refine ⟨KSummit.rank 0 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 15) 1058 116292789426524274 (KSummit.rank 0 15)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue0_16 : Checked (rescue 0 16) := by
-  refine ⟨KSummit.rank 0 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 0 16) 821 13314455282051712 (KSummit.rank 0 16)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_0 : Checked (rescue 1 0) := by
-  refine ⟨KSummit.rank 1 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 0) 132 17826495891186 (KSummit.rank 1 0)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_1 : Checked (rescue 1 1) := by
-  refine ⟨KSummit.rank 1 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 1) 150 25876147927650 (KSummit.rank 1 1)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_2 : Checked (rescue 1 2) := by
-  refine ⟨KSummit.rank 1 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 2) 154 26430341174851 (KSummit.rank 1 2)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_3 : Checked (rescue 1 3) := by
-  refine ⟨KSummit.rank 1 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 3) 135 5693241204648 (KSummit.rank 1 3)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_4 : Checked (rescue 1 4) := by
-  refine ⟨KSummit.rank 1 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 4) 158 21441450406476 (KSummit.rank 1 4)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_5 : Checked (rescue 1 5) := by
-  refine ⟨KSummit.rank 1 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 5) 175 75248078937344 (KSummit.rank 1 5)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_6 : Checked (rescue 1 6) := by
-  refine ⟨KSummit.rank 1 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 6) 224 179034869904457 (KSummit.rank 1 6)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_7 : Checked (rescue 1 7) := by
-  refine ⟨KSummit.rank 1 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 7) 241 223383885349410 (KSummit.rank 1 7)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_8 : Checked (rescue 1 8) := by
-  refine ⟨KSummit.rank 1 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 8) 210 138890670325073 (KSummit.rank 1 8)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_9 : Checked (rescue 1 9) := by
-  refine ⟨KSummit.rank 1 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 9) 251 141657058007644 (KSummit.rank 1 9)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_10 : Checked (rescue 1 10) := by
-  refine ⟨KSummit.rank 1 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 10) 307 809022857192130 (KSummit.rank 1 10)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_11 : Checked (rescue 1 11) := by
-  refine ⟨KSummit.rank 1 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 11) 415 2487144895368464 (KSummit.rank 1 11)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_12 : Checked (rescue 1 12) := by
-  refine ⟨KSummit.rank 1 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 12) 456 1725479645097896 (KSummit.rank 1 12)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_13 : Checked (rescue 1 13) := by
-  refine ⟨KSummit.rank 1 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 13) 785 35134406431671378 (KSummit.rank 1 13)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_14 : Checked (rescue 1 14) := by
-  refine ⟨KSummit.rank 1 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 14) 943 46568127233860000 (KSummit.rank 1 14)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_15 : Checked (rescue 1 15) := by
-  refine ⟨KSummit.rank 1 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 15) 1058 97885000770474734 (KSummit.rank 1 15)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue1_16 : Checked (rescue 1 16) := by
-  refine ⟨KSummit.rank 1 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_0 : Checked (rescue 2 0) := by
-  refine ⟨KSummit.rank 2 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_1 : Checked (rescue 2 1) := by
-  refine ⟨KSummit.rank 2 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_2 : Checked (rescue 2 2) := by
-  refine ⟨KSummit.rank 2 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_3 : Checked (rescue 2 3) := by
-  refine ⟨KSummit.rank 2 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_4 : Checked (rescue 2 4) := by
-  refine ⟨KSummit.rank 2 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_5 : Checked (rescue 2 5) := by
-  refine ⟨KSummit.rank 2 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_6 : Checked (rescue 2 6) := by
-  refine ⟨KSummit.rank 2 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_7 : Checked (rescue 2 7) := by
-  refine ⟨KSummit.rank 2 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_8 : Checked (rescue 2 8) := by
-  refine ⟨KSummit.rank 2 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_9 : Checked (rescue 2 9) := by
-  refine ⟨KSummit.rank 2 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_10 : Checked (rescue 2 10) := by
-  refine ⟨KSummit.rank 2 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_11 : Checked (rescue 2 11) := by
-  refine ⟨KSummit.rank 2 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_12 : Checked (rescue 2 12) := by
-  refine ⟨KSummit.rank 2 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_13 : Checked (rescue 2 13) := by
-  refine ⟨KSummit.rank 2 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_14 : Checked (rescue 2 14) := by
-  refine ⟨KSummit.rank 2 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_15 : Checked (rescue 2 15) := by
-  refine ⟨KSummit.rank 2 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_16 : Checked (rescue 2 16) := by
-  refine ⟨KSummit.rank 2 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 1 16) 821 4707130787923872 (KSummit.rank 1 16)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_0 : Checked (rescue 3 0) := by
-  refine ⟨KSummit.rank 3 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 0) 132 32952629448770 (KSummit.rank 3 0)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_1 : Checked (rescue 3 1) := by
-  refine ⟨KSummit.rank 3 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 1) 150 1013382149056 (KSummit.rank 3 1)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_2 : Checked (rescue 3 2) := by
-  refine ⟨KSummit.rank 3 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 2) 154 58035304389368 (KSummit.rank 3 2)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_3 : Checked (rescue 3 3) := by
-  refine ⟨KSummit.rank 3 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 3) 135 44787694989600 (KSummit.rank 3 3)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_4 : Checked (rescue 3 4) := by
-  refine ⟨KSummit.rank 3 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 4) 158 82344479291660 (KSummit.rank 3 4)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_5 : Checked (rescue 3 5) := by
-  refine ⟨KSummit.rank 3 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 5) 175 45558819315504 (KSummit.rank 3 5)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_6 : Checked (rescue 3 6) := by
-  refine ⟨KSummit.rank 3 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 6) 224 43894767581978 (KSummit.rank 3 6)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_7 : Checked (rescue 3 7) := by
-  refine ⟨KSummit.rank 3 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 7) 241 65567848210855 (KSummit.rank 3 7)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_8 : Checked (rescue 3 8) := by
-  refine ⟨KSummit.rank 3 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 8) 210 219743316671302 (KSummit.rank 3 8)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_9 : Checked (rescue 3 9) := by
-  refine ⟨KSummit.rank 3 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 9) 251 496886491377290 (KSummit.rank 3 9)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_10 : Checked (rescue 3 10) := by
-  refine ⟨KSummit.rank 3 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 10) 307 10408335933438 (KSummit.rank 3 10)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_11 : Checked (rescue 3 11) := by
-  refine ⟨KSummit.rank 3 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 11) 415 348053740531280 (KSummit.rank 3 11)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_12 : Checked (rescue 3 12) := by
-  refine ⟨KSummit.rank 3 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 12) 456 161637321909570 (KSummit.rank 3 12)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_13 : Checked (rescue 3 13) := by
-  refine ⟨KSummit.rank 3 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 13) 785 48091856707236388 (KSummit.rank 3 13)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_14 : Checked (rescue 3 14) := by
-  refine ⟨KSummit.rank 3 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 14) 943 26422058835117752 (KSummit.rank 3 14)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_15 : Checked (rescue 3 15) := by
-  refine ⟨KSummit.rank 3 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 15) 1058 171763075471374815 (KSummit.rank 3 15)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
 theorem rescue3_16 : Checked (rescue 3 16) := by
-  refine ⟨KSummit.rank 3 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
+  refine Checked.of_rows (q := rescue 3 16) 821 8429344701538720 (KSummit.rank 3 16)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
   · decide +kernel
   · decide +kernel
+end Research6969.FarSummitSources
+end Z7000FarBanks1
+end
+
+section
+/- Adapted from eylonyogev’s 71.00 proof for the 178382 agreement threshold. -/
+set_option linter.unusedSectionVars false
+set_option Elab.async false
+section Z7000FarBanks1
+set_option autoImplicit true
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
+namespace Research6969.FarSummitSources
+open FarSummitProfileArithmetic (value Checked)
+open Research6966.FarSourceData (helper)
+open KSummit (free)
+open KSummit (rescue)
+open Lower6960
+theorem rescue2_0 : Checked (rescue 2 0) := by
+  refine Checked.of_rows (q := rescue 2 0) 194 65728479426978 (KSummit.rank 2 0)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_1 : Checked (rescue 2 1) := by
+  refine Checked.of_rows (q := rescue 2 1) 223 92623286488810 (KSummit.rank 2 1)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_2 : Checked (rescue 2 2) := by
+  refine Checked.of_rows (q := rescue 2 2) 236 155943569272758 (KSummit.rank 2 2)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_3 : Checked (rescue 2 3) := by
+  refine Checked.of_rows (q := rescue 2 3) 251 108027074655840 (KSummit.rank 2 3)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_4 : Checked (rescue 2 4) := by
+  refine Checked.of_rows (q := rescue 2 4) 258 188789917599572 (KSummit.rank 2 4)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_5 : Checked (rescue 2 5) := by
+  refine Checked.of_rows (q := rescue 2 5) 319 610916450525946 (KSummit.rank 2 5)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_6 : Checked (rescue 2 6) := by
+  refine Checked.of_rows (q := rescue 2 6) 370 980020290206350 (KSummit.rank 2 6)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_7 : Checked (rescue 2 7) := by
+  refine Checked.of_rows (q := rescue 2 7) 486 2433832563084391 (KSummit.rank 2 7)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_8 : Checked (rescue 2 8) := by
+  refine Checked.of_rows (q := rescue 2 8) 334 544805169137890 (KSummit.rank 2 8)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_9 : Checked (rescue 2 9) := by
+  refine Checked.of_rows (q := rescue 2 9) 376 7792784969580 (KSummit.rank 2 9)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_10 : Checked (rescue 2 10) := by
+  refine Checked.of_rows (q := rescue 2 10) 544 981464388979944 (KSummit.rank 2 10)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_11 : Checked (rescue 2 11) := by
+  refine Checked.of_rows (q := rescue 2 11) 906 25185690863983763 (KSummit.rank 2 11)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_12 : Checked (rescue 2 12) := by
+  refine Checked.of_rows (q := rescue 2 12) 736 4448837298195470 (KSummit.rank 2 12)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_13 : Checked (rescue 2 13) := by
+  refine Checked.of_rows (q := rescue 2 13) 1039 38147904750883449 (KSummit.rank 2 13)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_14 : Checked (rescue 2 14) := by
+  refine Checked.of_rows (q := rescue 2 14) 1199 98909280920042796 (KSummit.rank 2 14)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_15 : Checked (rescue 2 15) := by
+  refine Checked.of_rows (q := rescue 2 15) 969 30328190924070202 (KSummit.rank 2 15)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+theorem rescue2_16 : Checked (rescue 2 16) := by
+  refine Checked.of_rows (q := rescue 2 16) 1440 92957219282792944 (KSummit.rank 2 16)
+    (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) rfl (by decide +kernel) (by decide +kernel) (by decide) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+end Research6969.FarSummitSources
+end Z7000FarBanks1
+end
+
+section
+/- Adapted from eylonyogev’s 71.00 proof for the 178382 agreement threshold. -/
+set_option linter.unusedSectionVars false
+set_option Elab.async false
+section Z7000FarBanks1
+set_option autoImplicit true
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
+namespace Research6969.FarSummitSources
+open FarSummitProfileArithmetic (value Checked)
+open Research6966.FarSourceData (helper)
+open KSummit (free)
+open KSummit (rescue)
+open Lower6960
 theorem free_checked (i : Fin 17) : Checked (free i) := by
   fin_cases i
   · exact free0
@@ -946,11 +1347,11 @@ theorem shape_guards (i : Fin 17) :
     0<(bank i).shape.J ∧ (bank i).shape.J≤(bank i).shape.B ∧
       (bank i).shape.B<K1.p ∧ (bank i).shape.U<K1.p ∧ (bank i).shape.m*agreement<K1.p := by
   fin_cases i <;> decide +kernel
-theorem cutoff_fit {h : ℕ} (lo : 5370≤h) (hi : h≤11304) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 5392≤h) (hi : h≤11304) (i : Fin 17) :
     cutoff h i+2*h*(reserve i)<(bank i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((free_checked i).window lo hi)
 theorem free_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5370≤h) (hi : h≤11304) (i : Fin 17) :
+    (lo : 5392≤h) (hi : h≤11304) (i : Fin 17) :
     ∃ P ∈ evaluated Crt word (bank i).shape (cutoff h i), P≠0 := by
   have cert := free_checked i
   have positive := cert.gain lo hi
@@ -973,10 +1374,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 abbrev helperBank := HelperSource.helperBank
 def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape agreement h 10-1
-theorem helper_width {h : ℕ} (lo : 5370≤h) (hi : h≤11304) : WidthGuard helperBank agreement h 10 :=
+theorem helper_width {h : ℕ} (lo : 5392≤h) (hi : h≤11304) : WidthGuard helperBank agreement h 10 :=
   (helper_checked .twoSlopes).window lo hi
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5370≤h) (hi : h≤11304) (test : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 5392≤h) (hi : h≤11304) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
     (excess : G.natDegree+test.excess≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), ¬G∣Q := by
@@ -985,7 +1386,7 @@ theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I 
     (by omega) (by omega) cert.positive_slope cert.rank.nodes cert.rank.moment.1 cert.rank.moment.2
     (by decide) (cert.window lo hi) (cert.gain lo hi) irr seeded slope seed excess
 theorem helper_nonzero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5370≤h) (hi : h≤11304) :
+    (lo : 5392≤h) (hi : h≤11304) :
     ∃ P ∈ evaluated Crt word helperBank.shape (helperCutoff h), P≠0 := by
   have cert := helper_checked .twoSlopes
   have sup := HelperSource.crt_supply Crt word helperBank agreement 10 2 0 1 (by omega) (by omega)
@@ -998,7 +1399,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G≠0) : G.natDegree≤jetDegr
   have cap := (jetDegree_le G _).1 le_rfl _ _ coeff
   omega
 theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5370≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G)
+    (lo : 5392≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0<G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q) :
     G.natDegree=1 ∧ 1≤jetDegree G ∧ jetDegree G≤7 ∧
@@ -1027,7 +1428,7 @@ theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     exact not_test .mixedBoundary (by change 1≤G.natDegree; omega) (by change 79≤seedDegree G; omega)
       (by change G.natDegree+1≤jetDegree G; omega)
 theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5370≤h) (hi : h≤11304) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 5392≤h) (hi : h≤11304) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0<G.natDegree) (hs : 0<H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q)
@@ -1067,11 +1468,11 @@ theorem shape_guards (rect : Fin 4) (i : Fin 17) :
     0<(bank rect i).shape.J ∧ (bank rect i).shape.J≤(bank rect i).shape.B ∧
       (bank rect i).shape.B<K1.p ∧ (bank rect i).shape.U<K1.p ∧ (bank rect i).shape.m*agreement<K1.p := by
   fin_cases rect <;> fin_cases i <;> decide +kernel
-theorem cutoff_fit {h : ℕ} (lo : 5370≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 5392≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) :
     cutoff h rect i+2*h*(reserve i)<(bank rect i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((rescue_checked rect i).window lo hi)
 theorem rescue_row {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5370≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) {G : Jet}
+    (lo : 5392≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) {G : Jet}
     (irr : Irreducible G) (seeded : UsesSeed G) (slope : 1≤G.natDegree)
     (hs : seed rect≤seedDegree G) (hj : G.natDegree+excess rect≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word (bank rect i).shape (cutoff h rect i), ¬G∣Q := by
@@ -1099,7 +1500,7 @@ private theorem fits_rectangle {j u : ℕ} (loJ : 1≤j) (hiJ : j≤7)
     change 1≤j ∧ j≤1 ∧ 20≤u ∧ u≤85
     omega
 theorem exceptional_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5370≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
+    (lo : 5392≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
     (slope : 0<G.natDegree)
     (common : ∀ P ∈ evaluated Crt word FarSummitHelperSource.helperBank.shape (FarSummitHelperSource.helperCutoff h), G∣P)
     (notSmall : ¬ (K1_14_2_2_2_1.jetDegree G ≤ 1 ∧ K1_14_2_2_2_1.seedDegree G ≤ 19)) :
@@ -1111,6 +1512,12 @@ theorem exceptional_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1
   exact rescue_row Crt word lo hi rect i irr seeded (by omega) lowU (by rw [linear]; exact lowJ)
 end Lower6960.FarSummitRescueSource
 end Z6969Source0577
+end
+
+section
+/- Adapted from eylonyogev’s 71.00 proof for the 178382 agreement threshold. -/
+set_option linter.unusedSectionVars false
+set_option Elab.async false
 section Z6969Source0578
 set_option autoImplicit true
 section Merged_R6960RescueGeometry
@@ -1135,7 +1542,7 @@ open K1_14_2_2_3 (shiftedWord)
 open P0_10R_1 (seed_projection section_bound component_height)
 open P1_7_4_1 (irreducible_cut)
 abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 11304 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178392 M Γ
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178382 M Γ
 def word {u deleted} (M : Model u deleted) : I→L := fun i => algebraMap K L (M.word i)
 def OnMark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (A : Ideal Ambient) (γ : K) : Prop := OnJet A (M.label γ) (F.scalar γ)
@@ -1156,7 +1563,7 @@ theorem contact_at_mark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {s : Shape} {W r : ℕ} {P : Jet} (inside : P∈evaluated Crt (word M) s W)
-    (width : W+2*M.E.natDegree*r<s.m*178392)
+    (width : W+2*M.E.natDegree*r<s.m*178382)
     (γ : K) (hγ : γ∈Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P := by
   let B := F.mark γ hγ
@@ -1407,7 +1814,7 @@ structure Run {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
       ∀ γ∈Γ,jetAt C (M.label γ) (F.scalar γ)=0
 theorem prepare {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5370≤M.E.natDegree) (hi : M.E.natDegree≤11304)
+    (lo : 5392≤M.E.natDegree) (hi : M.E.natDegree≤11304)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common
@@ -1437,6 +1844,15 @@ theorem Run.parent_geom {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
 end Lower6960.FarSummitRescueGeometry
 end
 end Merged_R6960RescueGeometryHistory
+end Z6969Source0578
+end
+
+section
+/- Adapted from eylonyogev’s 71.00 proof for the 178382 agreement threshold. -/
+set_option linter.unusedSectionVars false
+set_option Elab.async false
+section Z6969Source0578
+set_option autoImplicit true
 section Merged_R6960RescueGeometryCuts
 noncomputable section
 set_option maxHeartbeats 1800000
@@ -1458,14 +1874,14 @@ open scoped Classical
 open HighCore82258_3 (envelope_caps)
 open K1_14_2_2_7 (seed_value_eq)
 def terminalShape : Shape := ⟨2407,3400,663,420000⟩
-def terminalCutoff : ℕ := terminalShape.m*178392-1
+def terminalCutoff : ℕ := terminalShape.m*178382-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178392-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178382-1),toJet P∈J
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178392-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178382-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1544,7 +1960,7 @@ theorem Run.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     intro γ hγ
     apply zero_of_contact (r:=0)
     exact contact_at_mark F Crt noPole residues inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178392)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178382)) (by decide : 0<1)) γ hγ
 private theorem mark_on_cut {J : Ideal Ambient} {P : Jet} {z : K} {S : (Polynomial K)}
     (on : OnJet J z S) (zero : jetAt P z S=0) :
     ∃ Q∈cutComponents J P,OnJet Q z S := by
@@ -1635,7 +2051,7 @@ def OnSurface {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (q : Surface) (γ : K) : Prop :=
   ∀ P∈q.asIdeal,jetAt P (M.label γ) (F.scalar γ)=0
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178392-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178382-1),P∈q.asIdeal
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
     ∀ P∈evaluated Crt w terminalShape terminalCutoff,P∈q.asIdeal :=
@@ -1671,6 +2087,15 @@ theorem Run.terminal_surfaces {u deleted} {M : Model u deleted} {Γ} {F : Family
 end Lower6960.FarSummitRescueGeometry
 end
 end Merged_R6960RescueGeometryCuts
+end Z6969Source0578
+end
+
+section
+/- Adapted from eylonyogev’s 71.00 proof for the 178382 agreement threshold. -/
+set_option linter.unusedSectionVars false
+set_option Elab.async false
+section Z6969Source0578
+set_option autoImplicit true
 section Merged_R6960RescueGeometryBills
 noncomputable section
 set_option maxHeartbeats 1800000
@@ -1849,7 +2274,7 @@ theorem Run.joint_bill {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     (R.joint_bill_with_final rank cut)
 theorem inventory {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5370≤M.E.natDegree) (hi : M.E.natDegree≤11304)
+    (lo : 5392≤M.E.natDegree) (hi : M.E.natDegree≤11304)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common
@@ -1879,5 +2304,4 @@ end Lower6960.FarSummitRescueGeometry
 end
 end Merged_R6960RescueGeometryBills
 end Z6969Source0578
-end Merged_Z7000FarBanksPack
 end

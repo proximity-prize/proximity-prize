@@ -1,5 +1,4 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky027
 import ProximityPrize.SubmissionLower.LegacyPart178
 import ProximityPrize.SubmissionLower.SummitChart7101
 
@@ -492,13 +491,13 @@ private theorem sumSpread1 : tally (spread 88021 28892) 28893 = 3699793758060355
   push_cast [Nat.cast_sub ht, Nat.cast_sub hw]
   ring
 
-private theorem sumNodes0 : tally (columnRank 64557 88021 28892) 1809 = 71979536709918540 := by
-  refine extendCols (columnRank 64557 88021 28892) 0 1809
-    (fun i => let x := (i:ℤ); 240*x^4 - 54277320*x^3 + 1416343452600*x^2 + 1416397730160*x)
-    0 71979536709918540 (by rfl) ?_ (by decide)
+private theorem sumNodes0 : tally (columnRank 64555 88021 28892) 1809 = 71976125554596540 := by
+  refine extendCols (columnRank 64555 88021 28892) 0 1809
+    (fun i => let x := (i:ℤ); 240*x^4 - 54276840*x^3 + 1416280076760*x^2 + 1416334353840*x)
+    0 71976125554596540 (by rfl) ?_ (by decide)
   intro k hk
   have hc0 : min (radius 28892 (0+k)+1)
-      (((((64557:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2) = (0+k)+1 := by
+      (((((64555:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2) = (0+k)+1 := by
     unfold radius
     omega
   have hr0 : radius 28892 (0+k) = (0+k) := by unfold radius; omega
@@ -508,51 +507,51 @@ private theorem sumNodes0 : tally (columnRank 64557 88021 28892) 1809 = 71979536
   push_cast
   ring
 
-private theorem sumNodes1 : tally (columnRank 64557 88021 28892) 5427 = 555404806818254268 := by
-  refine extendPairs (columnRank 64557 88021 28892) 1809 1809
-    (fun i => let x := (i:ℤ); 10320*x^4 - 420329760*x^3 + 4505971238040*x^2 + 9197131270696440*x)
-    71979536709918540 555404806818254268 sumNodes0 ?_ (by decide)
+private theorem sumNodes1 : tally (columnRank 64555 88021 28892) 5425 = 555015590953494300 := by
+  refine extendPairs (columnRank 64555 88021 28892) 1809 1808
+    (fun i => let x := (i:ℤ); 10320*x^4 - 420317280*x^3 + 4505728154520*x^2 + 9196681981110120*x)
+    71976125554596540 555015590953494300 sumNodes0 ?_ (by decide)
   intro k hk
   have hc0 : min (radius 28892 (1809+2*k)+1)
-      (((((64557:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1809+2*k):ℕ)+radius 28892 (1809+2*k)-1)+1).toNat/2) = 1809-k := by
+      (((((64555:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1809+2*k):ℕ)+radius 28892 (1809+2*k)-1)+1).toNat/2) = 1808-k := by
     unfold radius
     omega
   have hr0 : radius 28892 (1809+2*k) = (1809+2*k) := by unfold radius; omega
   have hc1 : min (radius 28892 (1809+2*k+1)+1)
-      (((((64557:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1809+2*k+1):ℕ)+radius 28892 (1809+2*k+1)-1)+1).toNat/2) = 1809-k := by
+      (((((64555:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1809+2*k+1):ℕ)+radius 28892 (1809+2*k+1)-1)+1).toNat/2) = 1808-k := by
     unfold radius
     omega
   have hr1 : radius 28892 (1809+2*k+1) = (1809+2*k+1) := by unfold radius; omega
   simp only [columnRank]
   rw [hc0, hc1, hr0, hr1]
   simp only [quadratic]
-  have hp : k ≤ 1809 := by omega
+  have hp : k ≤ 1808 := by omega
   push_cast [Nat.cast_sub hp]
   ring
 
-private theorem sumNodes2 : tally (columnRank 64557 88021 28892) 14447 = 2544277755826339848 := by
-  refine extendCols (columnRank 64557 88021 28892) 5427 9020
-    (fun i => let x := (i:ℤ); 630*x^4 - 43206660*x^3 + 606868413210*x^2 + 10808772985143540*x)
-    555404806818254268 2544277755826339848 sumNodes1 ?_ (by decide)
+private theorem sumNodes2 : tally (columnRank 64555 88021 28892) 14447 = 2544116270382881460 := by
+  refine extendCols (columnRank 64555 88021 28892) 5425 9022
+    (fun i => let x := (i:ℤ); 630*x^4 - 43210260*x^3 + 607083821370*x^2 + 10805742046324260*x)
+    555015590953494300 2544116270382881460 sumNodes1 ?_ (by decide)
   intro k hk
-  have hc0 : min (radius 28892 (5427+k)+1)
-      (((((64557:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5427+k):ℕ)+radius 28892 (5427+k)-1)+1).toNat/2) = 0 := by
+  have hc0 : min (radius 28892 (5425+k)+1)
+      (((((64555:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5425+k):ℕ)+radius 28892 (5425+k)-1)+1).toNat/2) = 0 := by
     unfold radius
     omega
-  have hr0 : radius 28892 (5427+k) = (5427+k) := by unfold radius; omega
+  have hr0 : radius 28892 (5425+k) = (5425+k) := by unfold radius; omega
   simp only [columnRank]
   rw [hc0, hr0]
   simp only [quadratic]
   push_cast
   ring
 
-private theorem sumNodes3 : tally (columnRank 64557 88021 28892) 28893 = 3405944683629476280 := by
-  refine extendCols (columnRank 64557 88021 28892) 14447 14446
-    (fun i => let x := (i:ℤ); -810*x^4 + 51681420*x^3 - 1233809421750*x^2 + 13059121054733460*x)
-    2544277755826339848 3405944683629476280 sumNodes2 ?_ (by decide)
+private theorem sumNodes3 : tally (columnRank 64555 88021 28892) 28893 = 3405693884438149992 := by
+  refine extendCols (columnRank 64555 88021 28892) 14447 14446
+    (fun i => let x := (i:ℤ); -810*x^4 + 51679980*x^3 - 1233742138830*x^2 + 13058078639211180*x)
+    2544116270382881460 3405693884438149992 sumNodes2 ?_ (by decide)
   intro k hk
   have hc0 : min (radius 28892 (14447+k)+1)
-      (((((64557:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2) = 0 := by
+      (((((64555:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2) = 0 := by
     unfold radius
     omega
   have hr0 : radius 28892 (14447+k) = (28892-(14447+k)) := by unfold radius; omega
@@ -566,7 +565,7 @@ private theorem sumNodes3 : tally (columnRank 64557 88021 28892) 28893 = 3405944
 theorem counts : table 88021 28892 =
     ⟨15356474362984,1566271477098913416,577046461684038576,369979375806035561475168⟩ :=
   tableParts sumAtoms1 sumDegree1 sumIncome1 sumSpread1
-theorem grid : nodeFee 88021 28892 64557 = 3405944683629476280 :=
+theorem grid : nodeFee 88021 28892 64555 = 3405693884438149992 :=
   sumNodes3
 end Atlas71.Physical
 end
@@ -584,9 +583,9 @@ open Koala6971.Order2 (Source2)
 open K1 (I K p)
 open K1_14 (L)
 open K1_14_1 (PoleData CRTLift)
-def horizon (h : ℕ) := 64557*178392+2*h*(88021+28892)
-def mass (h : ℕ) : ℤ := 586180587508721190203050594400 * h -161056117935177577867748966400000
-def denominator : ℕ := 74962158251770537574400000
+def horizon (h : ℕ) := 64555*178382+2*h*(88021+28892)
+def mass (h : ℕ) : ℤ := 624540388285055325763591774400 * h -179546754586002215935471104000000
+def denominator : ℕ := 79583597955169910784000000
 theorem count : (triCount 88021 28892 28892 (28892/2) : ℤ) = 15356474362984 := by
   rw [← table_count, counts]
 theorem degree : (triDegreeSum 88021 28892 28892 (28892/2) : ℤ) = 783135738549456708 := by
@@ -599,8 +598,8 @@ theorem income : (triIndexSum 88021 28892 28892 (28892/2) : ℤ) = 2885232308420
   rw [counts] at h
   dsimp only at h
   omega
-theorem rank : (triRank 64557 88021 28892 28892 (28892/2) : ℤ) = 283828723635789690 := by
-  have h := table_rank (D:=88021) (w:=28892) (S:=64557) (by decide) (by decide)
+theorem rank : (triRank 64555 88021 28892 28892 (28892/2) : ℤ) = 283807823703179166 := by
+  have h := table_rank (D:=88021) (w:=28892) (S:=64555) (by decide) (by decide)
   rw [grid] at h
   omega
 theorem loss : (pluckerG 88021 28892 28892 (28892/2) (88021+28892) 0 : ℤ) ≤ 15246162770275635472367 := by
@@ -609,7 +608,7 @@ theorem loss : (pluckerG 88021 28892 28892 (28892/2) (88021+28892) 0 : ℤ) ≤ 
   dsimp only at h
   omega
 theorem budget (h : ℕ) :
-    mass h ≤ balance h 64557 178392 (131071+h) 88021 28892 28892 (28892/2) 0 0 3071999 264799 := by
+    mass h ≤ balance h 64555 178382 (131071+h) 88021 28892 28892 (28892/2) 0 0 3119999 276799 := by
   have hc : Fintype.card I = 262144 := Fintype.card_fin _
   unfold balance mass
   rw [units,count,degree,income,rank,hc]
@@ -617,20 +616,20 @@ theorem budget (h : ℕ) :
   linarith only [mul_le_mul_of_nonneg_left loss (Int.natCast_nonneg h)]
 def allowed {h : ℕ} {Dpole : PoleData h} (Crt : CRTLift Dpole)
     (word : I → L) : Submodule L Source2 :=
-  impose Crt word 64557 88021 28892 0 0
+  impose Crt word 64555 88021 28892 0 0
 def layer (U : Submodule L Source2) (h i : ℕ) : Submodule L Source2 :=
-  TriWeightedAmbient 88021 28892 28892 (28892/2) 3071999 264799 (131071+h) (horizon h - i) ⊓ U
-theorem layer_rank {h : ℕ} (lo : 956 ≤ h) (hi : h ≤ 5369)
+  TriWeightedAmbient 88021 28892 28892 (28892/2) 3119999 276799 (131071+h) (horizon h - i) ⊓ U
+theorem layer_rank {h : ℕ} (lo : 972 ≤ h) (hi : h ≤ 5391)
     {Dpole : PoleData h} (Crt : CRTLift Dpole) (word : I → L) :
     mass h ≤ (Module.finrank L (layer (allowed Crt word) h 0) : ℤ) := by
   exact (budget h).trans (physical_rank (by omega) (by change h < 2130706433;omega)
-    Dpole Crt word 64557 178392 _ 88021 28892 28892 (28892/2) 0 0 3071999 264799)
-theorem small_height {h : ℕ} (hi : h ≤ 5369) : horizon h < 6*K1.p := by
+    Dpole Crt word 64555 178382 _ 88021 28892 28892 (28892/2) 0 0 3119999 276799)
+theorem small_height {h : ℕ} (hi : h ≤ 5391) : horizon h < 6*K1.p := by
   unfold horizon
   change _ < 6*2130706433
   omega
-theorem level880 {h N : ℕ} (lo : 956 ≤ h) (hn : mass h ≤ N) :
-    (12660800:ℕ)*denominator*(3*h*88024) ≤ 100000000*6*N := by
+theorem level880 {h N : ℕ} (lo : 972 ≤ h) (hn : mass h ≤ N) :
+    (12556800:ℕ)*denominator*(3*h*88024) ≤ 100000000*6*N := by
   unfold mass at hn
   unfold denominator
   omega

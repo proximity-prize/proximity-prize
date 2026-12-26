@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.BevelDrop
+import ProximityPrize.SubmissionLower.BevelCount
 
 set_option linter.unusedSectionVars false
 section

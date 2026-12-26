@@ -1,10 +1,205 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.Sky015
 import ProximityPrize.SubmissionLower.Sky016
 
 set_option autoImplicit false
 set_option Elab.async true
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
+/- IrisPhysicalSeed -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Physical
+open Koala7000.IsolatedJet22J Iris71.Parameter
+variable {Ω D : Type} [Field Ω] [Field D] [Algebra BaseField Ω] [Algebra Ω D]
+theorem with_seed (E : Type) [Field E] [Algebra Ω E] [Algebra D E]
+    [IsScalarTower Ω D E] {d : D} (ht : Transcendental Ω d) {P : Prop}
+    (h : ∀ [Algebra BaseField E] [IsScalarTower BaseField Ω E]
+      [Algebra RatZ D] [Algebra RatZ E] [IsScalarTower BaseField RatZ E]
+      [IsScalarTower RatZ D E], seed E = algebraMap D E d → P) : P := by
+  let : Algebra BaseField D := ((algebraMap Ω D).comp (algebraMap BaseField Ω)).toAlgebra
+  let : IsScalarTower BaseField Ω D := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : Algebra BaseField E := ((algebraMap D E).comp (algebraMap BaseField D)).toAlgebra
+  let : IsScalarTower BaseField Ω E := IsScalarTower.of_algebraMap_eq fun x =>
+    (IsScalarTower.algebraMap_apply Ω D E (algebraMap BaseField Ω x)).symm
+  have hd : Transcendental BaseField d :=
+    Transcendental.restrictScalars (algebraMap BaseField Ω).injective ht
+  let θ : RatZ →ₐ[BaseField] D := IsFractionRing.liftAlgHom (transcendental_iff_injective.mp hd)
+  let : Algebra RatZ D := θ.toAlgebra
+  let : Algebra RatZ E := ((algebraMap D E).comp θ.toRingHom).toAlgebra
+  let : IsScalarTower RatZ D E := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : IsScalarTower BaseField RatZ E := IsScalarTower.of_algebraMap_eq fun x =>
+    congrArg (algebraMap D E) (θ.commutes x).symm
+  apply h
+  change algebraMap D E (θ (algebraMap (Polynomial BaseField) RatZ Polynomial.X)) = _
+  unfold θ
+  rw [IsFractionRing.liftAlgHom_apply,IsFractionRing.lift_algebraMap]
+  exact congrArg (algebraMap D E) (Polynomial.aeval_X d)
+end Iris71.Physical
+end
+end
+
+/- IrisGeoPrice -/
+section
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Module Atlas71.Multi Koala73.Geometry Iris71.Physical Iris71.Parameter
+open MvPolynomial (aeval)
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Quartz71.Curve (Keep Admissible point4)
+open Quartz71.Census (Rectangle rectPoint)
+open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap3)
+open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
+open Soft.Twist (σ)
+variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E]
+variable {f : R →ₐ[Ω] E} {w : K} {G : Decoders} {Γ t : Finset K} {h : ℕ}
+def U : System := varied Ω (MvPolynomial.X 0 : R)
+def pick (s : Cap4) : Keep := ⟨decide (1 ≤ s.2.1),decide (1 ≤ s.2.2.1)⟩
+theorem pick_ok (s : Cap4) : Admissible (pick s) s := by simp [Admissible,pick]; omega
+theorem pick_coords (f : R →ₐ[Ω] E) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1) :
+    ∀ i, jet f (pick s) i = 0 ∨ Finsupp.single i 1 ∈ Quartz71.Census.Slice s := by
+  intro i
+  unfold Chamber4 at hch
+  fin_cases i
+  · exact .inr (by simp [Quartz71.Census.Slice,Support4Cap3,hp])
+  · by_cases hh : 1 ≤ s.2.1
+    · exact .inr (by simp [Quartz71.Census.Slice,Support4Cap3];omega)
+    · exact .inl (by simp [jet,pick,hh])
+  · by_cases hh : 1 ≤ s.2.2.1
+    · exact .inr (by simp [Quartz71.Census.Slice,Support4Cap3];omega)
+    · exact .inl (by simp [jet,pick,hh])
+theorem value_mem (f : R →ₐ[Ω] E) : f (MvPolynomial.X 0) ∈ U.map f.toLinearMap :=
+  ⟨_,Submodule.subset_span (by simp),rfl⟩
+theorem conjugate_mem (f : R →ₐ[Ω] E) (w : K) : conjugate f w ∈ T.map f.toLinearMap := by
+  rw [T_varied]
+  refine ⟨MvPolynomial.X 4 + MvPolynomial.C (label (σ w)),?_,?_⟩
+  · apply Submodule.add_mem
+    · exact Submodule.subset_span (by simp)
+    · change algebraMap Ω R _ ∈ _
+      rw [Algebra.algebraMap_eq_smul_one]
+      exact Submodule.smul_mem _ _ (varied_good _).1
+  · rw [AlgHom.toLinearMap_apply,map_add,conjugate]
+    exact congrArg (_ + ·) (f.commutes _)
+variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
+theorem Fibre.jet_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
+    (hz : On G w J Γ) (p : Packet G w t h) (hl : 972 ≤ h) (hh : h ≤ 5391) (hΓ : Γ ⊆ t)
+    (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
+    (heps : 1000 * lamMode1 178382 (131071 + h) s < 129*p7000)
+    {W : System} (hW : Good W)
+    (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
+    (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick s)) q ∈
+      space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178382 (131071 + h) s : ℚ)*mixed J [W] := by
+  obtain ⟨r,B,V,F,a,hI,he⟩ := p.input hl hh
+  rw [← he] at heps ⊢
+  rw [hf.degree] at hn
+  apply with_seed E (trans (label w))
+  intro _ _ _ _ _ _ hs
+  have h0 : Transcendental BaseField (f (MvPolynomial.X 0)) :=
+    Transcendental.restrictScalars (algebraMap BaseField Ω).injective (coordinate_trans hf.vanish hu)
+  exact (hf.jet_data hd hz hs (pick s)).jet hI hΓ hs (by exact_mod_cast hn) h0
+    (pick_ok s) hch hp heps (pick_coords f hch hp) hW hw hspan
+theorem Fibre.rectangle_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
+    (ht : Nonconstant J 4) (hz : On G w J Γ) (p : Packet G w t h)
+    (hl : 972 ≤ h) (hh : h ≤ 5391) (hΓ : Γ ⊆ t)
+    (hn : lineN J < p7000) {b : ℕ} (hb : 1 ≤ b)
+    (hspan : ∀ q, aeval (R:=Generic 1) (pair f w) q ∈
+      space (Generic 1) (pair f w) (Rectangle 1000 b)) :
+    (10000 : ℚ)*Γ.card ≤ 102838 * (1000*mixed J [U] + b*lineR J) := by
+  obtain ⟨r,B,V,F,a,hI,_⟩ := p.input hl hh
+  rw [hf.degree] at hn
+  apply with_seed E (trans (label w))
+  intro _ _ _ _ _ _ hs
+  have h0 : Transcendental BaseField (f (MvPolynomial.X 0)) :=
+    Transcendental.restrictScalars (algebraMap BaseField Ω).injective (coordinate_trans hf.vanish hu)
+  have h1 : Transcendental BaseField (conjugate f w) :=
+    Transcendental.restrictScalars (algebraMap BaseField Ω).injective (conjugate_trans hf.vanish ht w)
+  exact (hf.rect_data hd hz hs).rectangle hI hΓ hs (by exact_mod_cast hn) hb h0 h1 rfl
+    (varied_good _) (value_mem f) (box_good ..) (conjugate_mem f w) hspan
+end Iris71.Geo
+end
+end
+
+/- IrisPriceDual -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Dual
+open Koala7014.Bezout4Cap (Cap4)
+open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
+open Iris71.Geo (p7000)
+variable {N D n h : ℕ} {x : ℚ}
+theorem reciprocal_active (hx : 0 < reciprocal x) : x < 274860000 := by
+  by_contra! hh
+  have he : max 0 (1-x/274860000) = 0 := max_eq_left (by linarith)
+  norm_num [reciprocal,he] at hx
+theorem active_lam (hn : (n:ℚ) ≤ x) (hx : 0 < reciprocal x) :
+    1000*n < 129*p7000 := by
+  have hn' := hn.trans_lt (reciprocal_active hx)
+  have hi : n < 274860000 := by exact_mod_cast hn'
+  unfold p7000
+  omega
+theorem exact_ceiling (hn : N ≤ D) :
+    ((40000*D*(D+N)+N*N-1)/(N*N))*(N*N) ≤ 40010*D*(D+N) := by
+  have h₁ := Nat.div_mul_le_self (40000*D*(D+N)+N*N-1) (N*N)
+  have h₂ := Nat.sub_le (40000*D*(D+N)+N*N) 1
+  have h₃ := Nat.mul_le_mul hn (Nat.le_add_left N D)
+  nlinarith only [h₁,h₂,h₃]
+theorem reciprocal_scaled (hn : 0 < N) (hd : N ≤ D)
+    (hx : (274860000:ℚ)*(1-(N:ℚ)/D) ≤ x) :
+    reciprocal x * ((40000*D*(D+N)+N*N-1)/(N*N) : ℕ) ≤ 10000 := by
+  let e := (N:ℚ)/D
+  let m := (40000*D*(D+N)+N*N-1)/(N*N)
+  have hd₀ : 0 < D := hn.trans_le hd
+  have he : 0 < e := by unfold e;positivity
+  have h₁ : reciprocal x ≤ e^2/(4001/1000*(1+e)) := by
+    apply (reciprocal_anti hx).trans
+    unfold reciprocal
+    dsimp only
+    apply (min_le_right _ _).trans
+    rw [show 1-274860000*(1-(N:ℚ)/D)/274860000 = e from by unfold e;ring,max_eq_right he.le]
+  apply (mul_le_mul_of_nonneg_right h₁ (Nat.cast_nonneg m)).trans
+  rw [div_mul_eq_mul_div,div_le_iff₀ (by positivity)]
+  have ha : (m:ℚ)*(N*N:ℚ) ≤ 40010*D*((D:ℚ)+N) := by exact_mod_cast exact_ceiling hd
+  unfold e
+  field_simp
+  linarith only [ha]
+theorem reciprocal_cost {T k : ℕ} {s : Cap4}
+    (hn : (lamMode1 T k s:ℚ) ≤ x) (hx : 0 < reciprocal x) :
+    reciprocal x * Kcost1 T k s ≤ 10000 := by
+  let l := lamMode1 T k s
+  let D := 129*p7000
+  let N := D-1000*l
+  have hm : 1000*l < D := active_lam hn hx
+  have hd : N ≤ D := Nat.sub_le _ _
+  have hN : 0 < N := Nat.sub_pos_of_lt hm
+  have hq : (274860000:ℚ)*(1-(N:ℚ)/D) ≤ x := by
+    apply le_trans _ hn
+    change _ ≤ (l:ℚ)
+    unfold N
+    rw [Nat.cast_sub hm.le]
+    norm_num [D,p7000]
+    linarith only [Nat.cast_nonneg (α:=ℚ) l]
+  unfold Kcost1
+  dsimp only
+  rw [Nat.cast_max,mul_max_of_nonneg _ _ hx.le]
+  apply max_le
+  · norm_num
+    have hh : reciprocal x ≤ 10/89 := min_le_left _ _
+    linarith only [hh]
+  exact reciprocal_scaled hN hd hq
+end Iris71.Dual
+end
+end
+
 /- IrisSpecialLifts -/
 section
 set_option maxHeartbeats 1250000
@@ -808,13 +1003,13 @@ theorem value_le (hd : dim J ≤ 1) : mixed J [U] ≤ lineH J := by
   exact hh.trans (by simpa using frame_degree (d:=1) (w:=0) (q:=1) hd (by decide) (by decide))
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Fibre.direct (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet G w t h) (hl : 956 ≤ h) (hh : h ≤ 5369) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet G w t h) (hl : 972 ≤ h) (hh : h ≤ 5391) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178392 (131071 + h) s < 129*p7000) {q : ℕ}
+    (heps : 1000 * lamMode1 178382 (131071 + h) s < 129*p7000) {q : ℕ}
     (hD : s.1 ≤ q) (hW : 88024*s.2.2.2 ≤ 28896*q)
     (hspan : ∀ p, aeval (R:=Generic 1) (jet f (pick s)) p ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178392 (131071 + h) s : ℚ)*(q*lineH J) :=
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178382 (131071 + h) s : ℚ)*(q*lineH J) :=
   (hf.jet_price hd hu hz p hl hh hΓ hn hch hp heps (frame_good ..) (frame_value f s) hspan).trans
     (mul_le_mul_of_nonneg_left (frame_degree hd hD hW) (Nat.cast_nonneg _))
 end Iris71.Geo
@@ -970,39 +1165,39 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open Koala7014.Bezout4Cap (Cap4 Chamber4)
 open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
 structure Tuning (P : Phase) (h : ℕ) : Prop where
-  low : 956 ≤ h
-  high : h ≤ 5369
-  value : 36431+h ≤ P.L₀
-  jet : 88024*(36431+h)+94640*28896 ≤ 88024*P.L
+  low : 972 ≤ h
+  high : h ≤ 5391
+  value : 36451+h ≤ P.L₀
+  jet : 88024*(36451+h)+94620*28896 ≤ 88024*P.L
   doubled : 2*(131071+h) ≤ P.L₂
 variable {P : Phase} {h : ℕ} {d w : ℕ} {D x : ℚ}
-theorem tuning_first (hl : 956 ≤ h) (hh : h ≤ 1485) : Tuning Dual.first h := by
+theorem tuning_first (hl : 972 ≤ h) (hh : h ≤ 1485) : Tuning Dual.first h := by
   constructor <;> (try simp only [Dual.first]) <;> omega
-theorem tuning_second (hl : 1486 ≤ h) (hh : h ≤ 5369) : Tuning Dual.second h := by
+theorem tuning_second (hl : 1486 ≤ h) (hh : h ≤ 5391) : Tuning Dual.second h := by
   constructor <;> (try simp only [Dual.second]) <;> omega
 theorem lam_formula {s : Cap4} (hs : s.2.1 ≤ s.1) (h : ℕ) :
-    lamMode1 178392 (131071+h) s = (36431+h)*s.1+94640*s.2.1 := by
-  change (262144+(131071+h)-2*178392)*(s.1-s.2.1)+(131071+h)*s.2.1 = _
-  rw [show 262144+(131071+h)-2*178392 = 36431+h by omega,
-    show 131071+h = (36431+h)+94640 by omega,Nat.mul_sub,Nat.add_mul (36431+h) 94640]
-  have h₁ := Nat.mul_le_mul_left (36431+h) hs
+    lamMode1 178382 (131071+h) s = (36451+h)*s.1+94620*s.2.1 := by
+  change (262144+(131071+h)-2*178382)*(s.1-s.2.1)+(131071+h)*s.2.1 = _
+  rw [show 262144+(131071+h)-2*178382 = 36451+h by omega,
+    show 131071+h = (36451+h)+94620 by omega,Nat.mul_sub,Nat.add_mul (36451+h) 94620]
+  have h₁ := Nat.mul_le_mul_left (36451+h) hs
   omega
 theorem Tuning.jet_lam (ht : Tuning P h) {s : Cap4} (hs : s.2.1 ≤ s.1)
     (hd : (s.1:ℚ) ≤ D) (hw : 88024*(s.2.1:ℚ) ≤ 28896*D) :
-    (lamMode1 178392 (131071+h) s : ℚ) ≤ P.L*D := by
+    (lamMode1 178382 (131071+h) s : ℚ) ≤ P.L*D := by
   rw [lam_formula hs]
   push_cast
   have hn := (Nat.cast_nonneg _).trans hd
-  have hk : 88024*(36431+(h:ℚ))+94640*28896 ≤ 88024*P.L := by exact_mod_cast ht.jet
+  have hk : 88024*(36451+(h:ℚ))+94620*28896 ≤ 88024*P.L := by exact_mod_cast ht.jet
   linarith only [mul_le_mul_of_nonneg_right hk hn,
-    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ 36431+h by positivity),hw]
+    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ 36451+h by positivity),hw]
 variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E] [Algebra (Generic 1) E]
 variable [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 variable {f : R →ₐ[Ω] E} {b : K} {G : Decoders} {Γ t : Finset K}
 theorem Fibre.weighted (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G b J Γ) (p : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (hx : (lamMode1 178392 (131071+h) s:ℚ) ≤ x) {W : System} (hW : Good W)
+    (hx : (lamMode1 178382 (131071+h) s:ℚ) ≤ x) {W : System} (hW : Good W)
     (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
     (hspan : ∀ q, MvPolynomial.aeval (R:=Generic 1) (jet f (pick s)) q ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :

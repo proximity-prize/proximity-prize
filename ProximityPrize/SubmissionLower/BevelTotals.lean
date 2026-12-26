@@ -1,185 +1,103 @@
-import ProximityPrize.SubmissionLower.BevelMoment
-
-
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 16000
+-- PairLayer
+import ProximityPrize.SubmissionLower.BevelRows
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.Bevel
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+namespace Aster71.Sprig
+open Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Layers Raw Census
 open scoped Classical Pointwise
 local notation "Coord" => Fin 4
 
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
   {F G H Q R : Form k} {x y : Shape} {α β : k}
 local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
-local notation "xx" => MvPolynomial.x₀ (R:=Polynomial k) (σ:=Coord)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
+variable {g : ℕ} {A B P D W : Polynomial k} {L M : ℤ}
+variable {δ ε γ : ℕ}
 
-variable {Y₀ : ℕ}
+variable {ι : Type} {pin msg : ι → k}
+variable {J : Finset ι} {μ : ι → ℕ} {Z₀ : Polynomial k}
+open Banner
+variable {v₀ : Coord → Form k} {T : Labels k} {S : Axis k} {z : k}
 
-def edgeMoment (a w Y₀ c d h e r : ℕ) :=
-  let M : ℤ := (Y₀:ℤ)-r
-  let G : ℤ := (w:ℤ)-r
-  let x₀ : ℤ := (a:ℤ)-G
-  quinticSum r M (budgetPoly a c d h e G x₀ M)
-    (stepPoly d h e x₀ M) (28*e) (↑((Y₀+1-r)/2))
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
 
-def edgeItem (a w Y₀ c d h e j : ℕ) :=
-  weightRow j * ∑ i ∈ range (Y₀-j), item c d h e (a-i) (w-j)
+variable {Φ : Type} [Field Φ] [Algebra E Φ] {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {U V : Polynomial Φ} {y₀ : Coord → E} {ζ : Φ}
 
-theorem moment_sum (ha : 2*w ≤ a) (hw : 2*Y₀ ≤ w) (hr : r ≤ 1) (c d h e : ℕ) :
-    360*((∑ k ∈ range ((Y₀+1-r)/2), edgeItem a w Y₀ c d h e (2*k+r):ℕ):ℤ) =
-      edgeMoment a w Y₀ c d h e r := by
-  unfold edgeMoment
-  dsimp only
-  rw [←quintic_sum,Nat.cast_sum,show (360:ℤ)=60*6 by rfl,mul_assoc,Finset.mul_sum]
-  congr 1
-  refine sum_congr rfl fun j hj => ?_
-  rw [mem_range] at hj
-  have he : 2*j+r<Y₀ := by omega
-  have hn : w-(2*j+r)+(Y₀-(2*j+r)) ≤ a := by omega
-  rw [edgeItem,Nat.cast_mul,mul_left_comm,item_row hn,weightRow,
-    show (2*j+r)/2=j by omega,show (2*j+r+1)/2=j+r by omega,
-    Nat.cast_sub (le_of_lt he),Nat.cast_sub (by omega : 2*j+r ≤ w)]
-  push_cast
-  rw [show (Y₀:ℤ)-(2*j+r)=(Y₀:ℤ)-r-2*j by ring,
-      show (w:ℤ)-(2*j+r)=(w:ℤ)-r-2*j by ring,
-      show (a:ℤ)-(w-r-2*(j:ℤ))=(a:ℤ)-(w-r)+2*j by ring,
-      shift_poly]
-  ring
+variable {η : ι → ℕ} {t : ℕ}
+namespace Hit
+variable [CharP k 2130706433] (ctx : Hit pin msg J μ H P Z₀ d γ δ g)
+include ctx
 
-def sumByParity (a w Y₀ c d h e : ℕ) :=
-  (edgeMoment a w Y₀ c d h e 0 + edgeMoment a w Y₀ c d h e 1).toNat / 360
+theorem stair_cancel (hl : Lift P Z₀ (locator pin J) H γ g (ε*δ) n A Q)
+    (hd : D≠0) (hz : D∣Z₀) (hs : ∀ i∈J,IsCoprime D (localX (pin i)))
+    (hc : IsCoprime D S.determinant) (hr : S.residue D z P)
+    (hp : T ∈ archive pin msg (fun i=>m-e*(μ i+η i)) H D (S.swap l) l a w d b) (hhp : T ∈ retain H l a w d b r)
+    (hm : (∑ i ∈ J,η i)≤t)
+    (hb : b+e*(altitude d H+t+γ)=m*J.card+D.natDegree*a)
+    (hx : x.degree≤n) (h₁ : g*x.degree+D.natDegree*i≤r) (h₂ : ε*x.degree≤e) :
+    (aeval (corrected P Z₀ A (locator pin J) Q) (atLabel z i T)).coeff x=0 := by
+  by_contra he
+  have ht := trial_height hl.depth hx
+    (hl.height_all ctx.degree ctx.reach (by rw [locator_degree,ctx.count])) hhp z i he
+  have hg := label_grid hp z i
+  have hv := pole_dvd hl.depth hx hc hr (corrected_pole hz _ _ _ _) hp i
+  have hu (j) (hj:j∈J) : localX (pin j)^(m-e*(μ j+η j)) ∣
+      (aeval (corrected P Z₀ A (locator pin J) Q) (atLabel z i T)).coeff x := by
+    obtain ⟨G,hG⟩ := hg j
+    exact trial_grid hl.depth hx
+      (corrected_moves (ctx.hits j hj) (ctx.zero j hj) (local_factor hj) A Q) hG
+  let ϑ := δ+(t-∑ i ∈ J,η i)
+  have hx₀ : (∑ i ∈ J,(μ i+η i))+ϑ=altitude d H+t+γ := by
+    have hh := ctx.mass
+    rw [sum_add_distrib]
+    unfold ϑ
+    omega
+  have hh := Nat.mul_le_mul_left ε (show δ≤ϑ by unfold ϑ;omega)
+  have hv' := Nat.mul_le_mul_right x.degree (Nat.add_le_add_left hh g)
+  exact root_credit _ _ _ _ _ _ _ _ _ _ hx₀ hb
+    (sum_shortfall J (fun i => μ i+η i) e m)
+    (trial_roots hd ctx.inj hs he hu hv) (ht.trans_le (Nat.add_le_add_left hv' _)) h₁ h₂
 
-theorem sumByParity_eq (ha : 2*w ≤ a) (hw : 2*Y₀ ≤ w) (c d h e : ℕ) :
-    sumByParity a w Y₀ c d h e = sumRows a w Y₀ (item c d h e) := by
-  rw [sumByParity,←moment_sum ha hw (by decide : 0≤1),←moment_sum ha hw (by decide : 1≤1),
-    Nat.sub_zero,Nat.add_sub_cancel]
-  change _ = ∑ j ∈ range Y₀,edgeItem a w Y₀ c d h e j
-  rw [twos (edgeItem a w Y₀ c d h e) Y₀]
-  simp only [add_zero]
-  omega
+theorem stair_here (hz : Z₀ ≠ 0) (hφ : φ (toE H)=0)
+    (hh : Raw.index H≤8) (he : ε=1 ∧ Raw.index H≤5 ∨ ε=2)
+    (hd : D≠0) (hz' : D∣Z₀) (hs : ∀ i∈J,IsCoprime D (localX (pin i)))
+    (hc : IsCoprime D S.determinant) (hr : S.residue D z P)
+    (hp : T ∈ archive pin msg (fun i=>m-e*(μ i+η i)) H D (S.swap l) l a w d b) (hhp : T ∈ retain H l a w d b r)
+    (hm : (∑ i ∈ J,η i)≤t)
+    (hb : b+e*(altitude d H+t+γ)=m*J.card+D.natDegree*a)
+    (h₁ : g*j+D.natDegree*i≤r) (h₂ : ε*j≤e) :
+    Near φ.toRingHom (point E P) (j+1) (toE (atLabel z i T)) := by
+  obtain ⟨A,Q,hl⟩ := ctx.lift hh he j
+  refine hl.local_order hz ctx.regular (φ:=φ.toRingHom) hφ (deep_iff.mpr fun x hx => ?_)
+  have hu := Nat.le_of_lt_succ hx
+  exact ctx.stair_cancel hl hd hz' hs hc hr hp hhp hm hb hu
+    ((Nat.add_le_add_right (Nat.mul_le_mul_left g hu) _).trans h₁)
+    ((Nat.mul_le_mul_left ε hu).trans h₂)
+theorem stair_triangle (hz : Z₀ ≠ 0) (hφ : φ (toE H)=0)
+    (hh : Raw.index H≤8) (he : ε=1 ∧ Raw.index H≤5 ∨ ε=2)
+    (hd : D≠0) (hz' : D∣Z₀) (hs : ∀ i∈J,IsCoprime D (localX (pin i)))
+    (hc : IsCoprime D S.determinant) (hr : S.residue D z P)
+    (hp : T ∈ archive pin msg (fun i=>m-e*(μ i+η i)) H D (S.swap l) l a w d b) (hhp : T ∈ retain H l a w d b r)
+    (hm : (∑ i ∈ J,η i)≤t)
+    (hb : b+e*(altitude d H+t+γ)=m*J.card+D.natDegree*a)
+    (h₁ : g*j+D.natDegree*i≤r) (h₂ : ε*j≤e) :
+    project k φ T ∈ touch φ (point E P) (algebraMap E Φ (ν (Polynomial.C z))) i (j+1) := by
+  rw [touch_iff,label_coeff,germ_iff]
+  exact ctx.stair_here hz hφ hh he hd hz' hs hc hr hp hhp hm hb h₁ h₂
 
-/-- The weight of a row contributes only its first three binomial moments. -/
-def μOne (r M n : ℤ) := quinticSum r M 3 0 0 n
-def μTwo (r M n : ℤ) := quinticSum r M (3*(M-1)) (-6) 0 n
-def μThree (r M n : ℤ) := quinticSum r M ((M-1)*(M-2)) (6-4*M) 4 n
-
-theorem splitTier (r M n A B C : ℤ) :
-    quinticSum r M (3*A+3*(M-1)*B+(M-1)*(M-2)*C) (-6*B+(6-4*M)*C) (4*C) n =
-    A*μOne r M n + B*μTwo r M n + C*μThree r M n := by
-  unfold μOne μTwo μThree quinticSum quadraticSum
-  ring
-
-def leadTier (a w Y₀ c d h e : ℤ) :=
-  2*(c+d*a+h*(w+1-Y₀)) + e*(a+Y₀-w)*(a+Y₀-w-1)
-def midTier (a w Y₀ d h e : ℤ) := 2*h+4*e-d-3*e*(a+Y₀-w)
-
-theorem tier_formula (r Y₀ n a w c d h e : ℤ) :
-    quinticSum r (Y₀-r) (budgetPoly a c d h e (w-r) (a-(w-r)) (Y₀-r))
-      (stepPoly d h e (a-(w-r)) (Y₀-r)) (28*e) n =
-      leadTier a w Y₀ c d h e * μOne r (Y₀-r) n +
-      midTier a w Y₀ d h e * μTwo r (Y₀-r) n + (7*e)*μThree r (Y₀-r) n := by
-  rw [←splitTier]
-  unfold budgetPoly stepPoly leadTier midTier
-  congr 1 <;> ring
-
-theorem evenTiers (n : ℤ) :
-    μOne 0 (2*n) n + μOne 1 (2*n-1) n = 60*n*(n+1)^2*(n+2) ∧
-    μTwo 0 (2*n) n + μTwo 1 (2*n-1) n = 12*n*(n+1)*(n+2)*(4*n^2+3*n-2) ∧
-    μThree 0 (2*n) n + μThree 1 (2*n-1) n = 2*n*(n-1)*(n+1)*(n+2)*(8*n^2+8*n-3) := by
-  unfold μOne μTwo μThree quinticSum quadraticSum
-  refine ⟨?_,?_,?_⟩ <;> ring
-
-theorem oddTiers (n : ℤ) :
-    μOne 0 (2*n+1) (n+1) + μOne 1 (2*n) n = 30*(n+1)*(n+2)*(2*n^2+6*n+3) ∧
-    μTwo 0 (2*n+1) (n+1) + μTwo 1 (2*n) n = 12*n*(n+1)*(n+2)*(4*n^2+13*n+8) ∧
-    μThree 0 (2*n+1) (n+1) + μThree 1 (2*n) n = 2*n*(n+1)^2*(n+2)*(8*n^2+16*n-9) := by
-  unfold μOne μTwo μThree quinticSum quadraticSum
-  refine ⟨?_,?_,?_⟩ <;> ring
-
-def binomialTotals (y : ℕ) : ℕ × ℕ × ℕ :=
-  let n := y/2
-  if y%2=0 then
-    (60*n*(n+1)^2*(n+2),12*n*(n+1)*(n+2)*(4*n^2+3*n-2),
-     2*n*(n-1)*(n+1)*(n+2)*(8*n^2+8*n-3))
-  else
-    (30*(n+1)*(n+2)*(2*n^2+6*n+3),12*n*(n+1)*(n+2)*(4*n^2+13*n+8),
-     2*n*(n+1)^2*(n+2)*(8*n^2+16*n-9))
-
-theorem binomialTotals_eq (y : ℕ) :
-    μOne 0 y ((↑((y+1)/2:ℕ))) + μOne 1 ((y:ℤ)-1) (↑(y/2)) = ↑(binomialTotals y).1 ∧
-    μTwo 0 y ((↑((y+1)/2:ℕ))) + μTwo 1 ((y:ℤ)-1) (↑(y/2)) = ↑(binomialTotals y).2.1 ∧
-    μThree 0 y ((↑((y+1)/2:ℕ))) + μThree 1 ((y:ℤ)-1) (↑(y/2)) = ↑(binomialTotals y).2.2 := by
-  unfold binomialTotals
-  generalize hn : y/2=n
-  by_cases he : y%2=0
-  · rw [if_pos he,show (y+1)/2=n by omega,show (y:ℤ)=2*(n:ℤ) by omega]
-    obtain ⟨h₁,h₂,h₃⟩ := evenTiers n
-    rw [h₁,h₂,h₃]
-    cases n with
-    | zero => norm_num
-    | succ n =>
-      simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_pow,
-        Nat.cast_sub (show 1≤n+1 by omega),
-        Nat.cast_sub (show 2≤4*(n+1)^2+3*(n+1) by omega),
-        Nat.cast_sub (show 3≤8*(n+1)^2+8*(n+1) by omega)]
-      push_cast
-      simp
-  · rw [if_neg he,show (y+1)/2=n+1 by omega,show (y:ℤ)=2*(n:ℤ)+1 by omega,
-      Int.add_sub_cancel,Nat.cast_add,Nat.cast_one]
-    obtain ⟨h₁,h₂,h₃⟩ := oddTiers n
-    rw [h₁,h₂,h₃]
-    cases n with
-    | zero => norm_num
-    | succ n =>
-      simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_pow,
-        Nat.cast_sub (show 9≤8*(n+1)^2+16*(n+1) by omega)]
-      push_cast
-      simp
-
-def fastRows (a w y c d h e : ℕ) :=
-  if y=0 then 0 else
-  let x := a+y-w
-  let (u,v,t) := binomialTotals y
-  ((2*(c+d*a+h*(w+1))+e*x*x)*u + (2*h+4*e)*v + 7*e*t -
-    ((2*h*y+e*x)*u + (d+3*e*x)*v))/360
-
-theorem tier_sum (a w y c d h e : ℕ) :
-    edgeMoment a w y c d h e 0 + edgeMoment a w y c d h e 1 =
-    leadTier a w y c d h e * ↑(binomialTotals y).1 +
-    midTier a w y d h e * ↑(binomialTotals y).2.1 + (7*(e:ℤ))*↑(binomialTotals y).2.2 := by
-  obtain ⟨h₁,h₂,h₃⟩ := binomialTotals_eq y
-  unfold edgeMoment
-  dsimp only
-  rw [tier_formula,tier_formula,←h₁,←h₂,←h₃]
-  rw [Nat.sub_zero,Nat.add_sub_cancel,Nat.cast_zero,Nat.cast_one,sub_zero]
-  ring
-
-theorem packed_eq {a w : ℕ} (ha : w≤a) (y c d h e : ℕ) :
-    fastRows a w y c d h e = sumByParity a w y c d h e := by
-  unfold fastRows sumByParity
-  rw [tier_sum]
-  split
-  · subst y
-    norm_num [binomialTotals]
-  · dsimp only
-    have sub (x y : ℕ) : x-y=((x:ℤ)-y).toNat := by omega
-    rw [sub]
-    congr 2
-    unfold leadTier midTier
-    simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub (show w≤a+y by omega)]
-    push_cast
-    ring
-
-theorem fastRows_eq (ha : 2*w ≤ a) (hw : 2*Y₀ ≤ w) (c d h e : ℕ) :
-    fastRows a w Y₀ c d h e = sumRows a w Y₀ (item c d h e) := by
-  rw [packed_eq (by omega : w≤a),sumByParity_eq ha hw]
-
-end Aster71.Bevel
-end
+end Hit
+end Aster71.Sprig
 end

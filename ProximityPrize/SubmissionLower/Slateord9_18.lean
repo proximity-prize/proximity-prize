@@ -1,24 +1,164 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord9_18 : List Node := [⟨122,622425⟩,⟨169,641590⟩,⟨237,696292⟩,⟨333,780675⟩,⟨479,914667⟩,⟨513,917720⟩,⟨553,929614⟩,⟨606,954181⟩,⟨673,994342⟩,⟨743,1043082⟩,⟨829,1108869⟩,⟨933,1193865⟩,⟨1057,1299996⟩,⟨1205,1430825⟩,⟨1378,1587240⟩,⟨1581,1773692⟩,⟨1854,2027395⟩,⟨2210,2361166⟩,⟨2779,2898269⟩]
-theorem card_ord9_18 : Card 18 9 4822 1853 13258 27 16792795136373309 := by
-  have hp : pageMix 18 9 4822 1853 13258 27 82 614363 ns_ord9_18=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- TripleCost
+import ProximityPrize.SubmissionLower.Slateord9_17
+import ProximityPrize.SubmissionLower.Slateord9_24
+import ProximityPrize.SubmissionLower.Arc182
 
-private theorem pass_ord9_18_0 : Coverage 18 9 4822 1853 1853 1853 9 9 13258 27 16792795136373309 2359278 4609084 0 9 :=
-  agree (xs:=[⟨4379,55,2659121,15752294631818,0⟩,⟨4391,53,2799003,16116658188942,0⟩,⟨4424,53,2908020,16413339788447,0⟩,⟨4437,52,3007538,16677174398304,0⟩,⟨4445,51,3093730,16906654066076,0⟩,⟨4470,51,3179495,17138354588729,0⟩,⟨4474,50,3256758,17344050856339,0⟩,⟨4496,50,3333711,17551408558356,0⟩,⟨4516,50,3403669,17741725422570,0⟩,⟨4516,49,3472689,17923734804722,0⟩,⟨4535,49,3540478,18107545363798,0⟩,⟨4532,48,3602776,18273336308348,0⟩,⟨4549,48,3664667,18440196126304,0⟩,⟨4565,48,3722918,18597855742340,0⟩,⟨4559,47,3779165,18748387883820,0⟩,⟨4574,47,3834913,18898191518360,0⟩,⟨4589,47,3890660,19048515065092,0⟩,⟨4603,47,3942691,19189283337687,0⟩,⟨4617,47,3994722,19330499136727,0⟩,⟨4608,46,4046563,19467721490754,0⟩,⟨4621,46,4095906,19600496101872,0⟩,⟨4634,46,4145248,19733653972426,0⟩,⟨4647,46,4194590,19867192809022,0⟩,⟨4635,45,4240269,19988800026554,0⟩,⟨4647,45,4286806,20113537003211,0⟩,⟨4660,45,4337221,20249033019421,0⟩,⟨4673,45,4387636,20384905489478,0⟩,⟨4685,45,4434173,20511475982056,0⟩,⟨4671,44,4478262,20629007976208,0⟩,⟨4682,44,4521869,20746417556103,0⟩,⟨4693,44,4565476,20864097572063,0⟩,⟨4704,44,4609083,20982046414814,0⟩]) (by decide +kernel)
+set_option autoImplicit false
 
-private theorem pass_ord9_18_1 : Coverage 18 9 4822 1853 1853 1853 9 9 13258 27 16792795136373309 4609084 4816585 0 9 :=
-  agree (xs:=[⟨4714,44,4648726,21089504535091,0⟩,⟨4724,44,4688368,21197182216049,0⟩,⟨4734,44,4728011,21305078181626,0⟩,⟨4717,43,4767617,21408839330206,0⟩,⟨4294,27,4816584,21507002831336,0⟩]) (by decide +kernel)
+section TripleCost
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 420000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
 
-theorem plan_ord9_18 : PlanB 18 9 :=
-  ⟨4822,1853,13258,27,16792795136373309,card_ord9_18,(Coverage.join pass_ord9_18_0 pass_ord9_18_1)⟩
-end Aster71.Bevel
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+namespace Triple
+local notation "pd" => MvPolynomial.pderiv
+
+theorem flat_crest (hu : Raw.index H ≤ 6) (hd : H.totalDegree ≤ 220) :
+    (crest H).totalDegree ≤ 220 ∧ Raw.index (crest H) ≤ 0 := by
+  have drop (i : Coord) (F : Form k) : (pd i F).totalDegree ≤ F.totalDegree := by
+    apply Finset.sup_le
+    intro x hx
+    have he := mem_support_iff.mp hx
+    rw [coeff_pderiv] at he
+    have hl : (x+Finsupp.single i 1).degree ≤ F.totalDegree :=
+      le_totalDegree (mem_support_iff.mpr (left_ne_zero_of_mul he))
+    rw [map_add Finsupp.degree] at hl
+    exact (Nat.le_add_right _ _).trans hl
+  have hd' (i j q : Coord) : (pd i (pd j (pd q H))).totalDegree ≤ 220 :=
+    (drop i _).trans ((drop j _).trans ((drop q H).trans hd))
+  have hb (i j q : Coord) (hv : i.val+j.val+q.val=6) :
+      pd i (pd j (pd q H)) ∈ box k 220 0 0 := by
+    have ht := index_lo i (index_lo j (index_lo q hu))
+    exact full_box.mpr ⟨hd' _ _ _,by omega⟩
+  apply full_box.mp
+  unfold crest
+  have step (i j q : Coord) (hv : i.val+j.val+q.val=6) (t : ℕ) :
+      (t:Form k)* pd i (pd j (pd q H)) ∈ box k 220 0 0 := by
+    induction t with
+    | zero => rw [Nat.cast_zero,zero_mul];exact Submodule.zero_mem _
+    | succ t ih => rw [Nat.cast_succ,add_mul,one_mul];exact Submodule.add_mem _ ih (hb i j q hv)
+  exact Submodule.neg_mem _ (Submodule.add_mem _ (Submodule.add_mem _
+    (by simpa only [Nat.cast_ofNat] using step 2 2 2 (by decide) 8)
+    (by simpa only [Nat.cast_ofNat] using step 1 2 3 (by decide) 72))
+    (by simpa only [Nat.cast_ofNat] using step 0 3 3 (by decide) 108))
+
+theorem crest_height {P : Polynomial k} (hp : P.natDegree≤d)
+    (hn : eval (state P) (crest H) ≠ 0) :
+    (eval (state P) (crest H)).natDegree+3*d ≤ altitude d H := by
+  have term (i j q : Coord) (n : ℕ) :
+      (eval (state P) ((n:Form k)*pd i (pd j (pd q H)))).natDegree ≤ altitude d H-3*d := by
+    by_cases he : pd i (pd j (pd q H))=0
+    · simp [he]
+    have he' : pd j (pd q H)≠0 := fun h => he (by rw [h,map_zero])
+    have he'' : pd q H≠0 := fun h => he' (by rw [h,map_zero])
+    have h₀ := partial_height i he d
+    have h₁ := partial_height j he' d
+    have h₂ := partial_height q he'' d
+    have h₃ := read_degree hp (pd i (pd j (pd q H)))
+    rw [map_mul,map_natCast]
+    refine Polynomial.natDegree_mul_le.trans ?_
+    rw [←map_natCast (Polynomial.C (R:=k)),Polynomial.natDegree_C]
+    omega
+  have hm : 3*d ≤ altitude d H := by
+    by_contra! he
+    have hz (i j q : Coord) : pd i (pd j (pd q H))=0 := by
+      by_contra hv
+      have h₁ : pd j (pd q H)≠0 := fun h => hv (by rw [h,map_zero])
+      have h₂ : pd q H≠0 := fun h => h₁ (by rw [h,map_zero])
+      have := partial_height i hv d
+      have ha := partial_height j h₁ d
+      have hb := partial_height q h₂ d
+      omega
+    exact hn (by simp only [crest,hz,mul_zero,add_zero,neg_zero,map_zero])
+  apply (Nat.le_sub_iff_add_le hm).mp
+  rw [crest,map_neg,Polynomial.natDegree_neg,map_add,map_add]
+  exact (Polynomial.natDegree_add_le ..).trans (max_le
+    ((Polynomial.natDegree_add_le ..).trans (max_le
+      (by simpa only [Nat.cast_ofNat] using term 2 2 2 8)
+      (by simpa only [Nat.cast_ofNat] using term 1 2 3 72)))
+    (by simpa only [Nat.cast_ofNat] using term 0 3 3 108))
+
+end Triple
+end Aster71.Contact
+end
+end TripleCost
+
+section TripleReserve
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
+
+open Finset
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
+
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
+
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
+
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+
+open Aster71.Contact.Triple
+
+theorem Trace.crest_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H=6) (hn : crest H≠0)
+    (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) (M : ℕ) (hM : M≤8) :
+    (M-2)*178382+3*(131071+D.natDegree) ≤
+      (∑ i,(M-μ i)) + altitude (131071+D.natDegree) H := by
+  obtain ⟨hb,hw⟩ := flat_crest hu.le (hh.toAtom.degree g.seed)
+  have hd : ¬ H ∣ crest H := by
+    intro h
+    have := Raw.index_factor hn h
+    omega
+  obtain ⟨table⟩ := g.table
+  have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) (crest H) ≠ 0 := by
+    by_contra! he
+    exact hh.high.not_ge (regular_section hh.toRich table.toSetup
+      (full_box.mpr ⟨hb,hw.trans (by decide : 0≤95)⟩) hd (fun z hz _ _ => he z hz)).le
+  obtain ⟨z,hz,hne⟩ := hex
+  obtain ⟨J,hc,hs⟩ := chosen ρ fam hz
+  have hdeg := crest_height ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz)) hne
+  have hr := roots_bound (J:=J) (μ:=fun i => min (μ i) 8-2) (grid_inj ρ) hne
+    (fun i hi => read_order (hs i hi) (crest_drop hu.le (hp i).divides))
+  have hsum : (M-2)*178382 ≤ (∑ i∈J,(M-μ i)) + ∑ i∈J,(min (μ i) 8-2) := by
+    rw [←hc,mul_comm (M-2),←smul_eq_mul,←sum_const,←sum_add_distrib]
+    exact sum_le_sum (fun i _ => by omega)
+  have hfull := sum_le_univ_sum_of_nonneg (s:=J) (f:=fun i => M-μ i) (fun _ => Nat.zero_le _)
+  refine (Nat.add_le_add_right hsum _).trans ?_
+  rw [Nat.add_assoc]
+  exact Nat.add_le_add hfull ((Nat.add_le_add_right hr _).trans hdeg)
+
+end Aster71.Swell
+end
+end TripleReserve

@@ -1,75 +1,315 @@
-import ProximityPrize.SubmissionLower.BevelPoint
-import ProximityPrize.SubmissionLower.BevelCount
+-- EntryRamp
+import ProximityPrize.SubmissionLower.BevelDepth
+import ProximityPrize.SubmissionLower.Arc030
 
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
+set_option autoImplicit false
+
+section EntryRamp
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 16000
+noncomputable section
+namespace Aster71.Contact.JointSeed.Entry
+open Finset Koala73.Geometry.Halyard71 Koala73.Geometry Koala73.Pivot7101
+open scoped Classical
+
+/-- The cap on c+d adds the segment of slope two to the original row. -/
+def clippedRamp (m n r f u : ℕ) :=
+  let l := min n (min r (u/3)+1)
+  let h := min n (max l (min f ((u-r)/2)+1))
+  let j := min n (max h (u-(f+r)+1))
+  ramp m 4 l + ramp (m-r-3*l) 3 (h-l) +
+    ramp (m-(f+r)-2*h) 2 (j-h) + ramp (m-u-j) 1 (n-j)
+
+theorem by_ranges (m n r f u : ℕ) (hr : r ≤ f) (l h j : ℕ)
+    (hl : l ≤ h) (hh : h ≤ j) (hj : j ≤ n)
+    (el : ∀ a, a < n → (a < l ↔ a ≤ r ∧ 3*a ≤ u))
+    (eh : ∀ a, a < n → l ≤ a → (a < h ↔ a ≤ f ∧ 2*a ≤ u-r))
+    (ej : ∀ a, a < n → h ≤ a → (a < j ↔ a ≤ u-(f+r))) :
+    ramp m 4 l + ramp (m-r-3*l) 3 (h-l) +
+      ramp (m-(f+r)-2*h) 2 (j-h) + ramp (m-u-j) 1 (n-j) =
+      ∑ i ∈ range n,(m-(i+min (min (3*i) (2*i+r)) (min (i+f+r) u))) := by
+  rw [ramp_eq (by decide),ramp_eq (by decide),ramp_eq (by decide),ramp_eq (by decide)]
+  conv_rhs => rw [← Nat.add_sub_of_le hj, sum_range_add,cut_range _ hl hh]
+  refine congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add ?_ ?_) ?_) ?_
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    obtain ⟨h1,h2⟩ := (el i (hi.trans_le (hl.trans (hh.trans hj)))).mp hi
+    rw [min_eq_left (show 3*i ≤ 2*i+r by omega),
+      min_eq_left (le_min (show 3*i ≤ i+f+r by omega) h2)]
+    omega
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    have hn : l+i < n := by omega
+    have h1 := mt (el (l+i) hn).mpr (by omega)
+    obtain ⟨h2,h3⟩ := (eh (l+i) hn (by omega)).mp (by omega)
+    rw [min_eq_right (show 2*(l+i)+r ≤ 3*(l+i) by omega),
+      min_eq_left (le_min (show 2*(l+i)+r ≤ l+i+f+r by omega) (show 2*(l+i)+r ≤ u by omega))]
+    omega
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    have hn : h+i < n := by omega
+    have h1 := mt (el (h+i) hn).mpr (by omega)
+    have h2 := mt (eh (h+i) hn (by omega)).mpr (by omega)
+    have h3 := (ej (h+i) hn (by omega)).mp (by omega)
+    rw [min_eq_left (show h+i+f+r ≤ u by omega),
+        min_eq_right (le_min (show h+i+f+r ≤ 3*(h+i) by omega) (show h+i+f+r ≤ 2*(h+i)+r by omega))]
+    omega
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi
+  have hn : j+i < n := by omega
+  have h1 := mt (el (j+i) hn).mpr (by omega)
+  have h2 := mt (eh (j+i) hn (by omega)).mpr (by omega)
+  have h3 := mt (ej (j+i) hn (by omega)).mpr (by omega)
+  rw [min_eq_right (show u ≤ j+i+f+r by omega),
+      min_eq_right (le_min (show u ≤ 3*(j+i) by omega) (show u ≤ 2*(j+i)+r by omega))]
+  omega
+
+theorem clipped_eq (m n r f u : ℕ) (hr : r ≤ f) :
+    clippedRamp m n r f u =
+      ∑ i ∈ range n,(m-(i+min (min (3*i) (2*i+r)) (min (i+f+r) u))) := by
+  let l := min n (min r (u/3)+1)
+  let h := min n (max l (min f ((u-r)/2)+1))
+  let j := min n (max h (u-(f+r)+1))
+  have hl : l ≤ h := le_min (min_le_left ..) (le_max_left ..)
+  have hh : h ≤ j := le_min (min_le_left ..) (le_max_left ..)
+  have hj : j ≤ n := min_le_left ..
+  have el (a : ℕ) (ha : a < n) : a < l ↔ a ≤ r ∧ 3*a ≤ u := by
+    unfold l
+    rw [lt_min_iff, and_iff_right ha,Nat.lt_succ_iff,le_min_iff,
+      Nat.le_div_iff_mul_le (by decide),mul_comm]
+  have eh (a : ℕ) (ha : a < n) (hb : l ≤ a) : a < h ↔ a ≤ f ∧ 2*a ≤ u-r := by
+    unfold h
+    rw [lt_min_iff,and_iff_right ha,lt_max_iff,
+      or_iff_right (not_lt.mpr hb),Nat.lt_succ_iff,le_min_iff,
+      Nat.le_div_iff_mul_le (by decide),mul_comm]
+  have ej (a : ℕ) (ha : a < n) (hb : h ≤ a) : a < j ↔ a ≤ u-(f+r) := by
+    unfold j
+    rw [lt_min_iff,and_iff_right ha,lt_max_iff,
+      or_iff_right (not_lt.mpr hb),Nat.lt_succ_iff]
+  exact by_ranges m n r f u hr l h j hl hh hj el eh ej
+
+/-- On the inclined boundary the available room for tickets runs backwards.
+The first two pieces decrease, the third is constant, and the last increases. -/
+def reverseRamp (m z n r f u : ℕ) :=
+  let l := min n (min r (u/3)+1)
+  let h := min n (max l (min f ((u-r)/2)+1))
+  let j := min n (max h (u-(f+r)+1))
+  ramp (m-z) 2 l + ramp (m-z-r-l) 1 (h-l) +
+    (j-h)*(m-z-(f+r)) + ramp (m+n-1-z-u) 1 (n-j)
+
+theorem reverse_ranges (m z n r f u : ℕ) (hr : r ≤ f) (l h j : ℕ)
+    (hl : l ≤ h) (hh : h ≤ j) (hj : j ≤ n)
+    (el : ∀ a, a < n → (a < l ↔ a ≤ r ∧ 3*a ≤ u))
+    (eh : ∀ a, a < n → l ≤ a → (a < h ↔ a ≤ f ∧ 2*a ≤ u-r))
+    (ej : ∀ a, a < n → h ≤ a → (a < j ↔ a ≤ u-(f+r))) :
+    ramp (m-z) 2 l + ramp (m-z-r-l) 1 (h-l) +
+      (j-h)*(m-z-(f+r)) + ramp (m+n-1-z-u) 1 (n-j) =
+      ∑ i ∈ range n,(m+i-(z+min (min (3*i) (2*i+r)) (min (i+f+r) u))) := by
+  rw [ramp_eq (by decide),ramp_eq (by decide),ramp_eq (by decide)]
+  conv_rhs => rw [← Nat.add_sub_of_le hj, sum_range_add,cut_range _ hl hh]
+  refine congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add ?_ ?_) ?_) ?_
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    obtain ⟨h1,h2⟩ := (el i (hi.trans_le (hl.trans (hh.trans hj)))).mp hi
+    rw [min_eq_left (show 3*i ≤ 2*i+r by omega),
+      min_eq_left (le_min (show 3*i ≤ i+f+r by omega) h2)]
+    omega
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    have hn : l+i < n := by omega
+    have h1 := mt (el (l+i) hn).mpr (by omega)
+    obtain ⟨h2,h3⟩ := (eh (l+i) hn (by omega)).mp (by omega)
+    rw [min_eq_right (show 2*(l+i)+r ≤ 3*(l+i) by omega),
+      min_eq_left (le_min (show 2*(l+i)+r ≤ l+i+f+r by omega) (show 2*(l+i)+r ≤ u by omega))]
+    omega
+  · have st (x y : ℕ) : x*y = ∑ _i ∈ range x, y := by simp
+    rw [st]
+    refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    have hn : h+i < n := by omega
+    have h1 := mt (el (h+i) hn).mpr (by omega)
+    have h2 := mt (eh (h+i) hn (by omega)).mpr (by omega)
+    have h3 := (ej (h+i) hn (by omega)).mp (by omega)
+    rw [min_eq_left (show h+i+f+r ≤ u by omega),
+        min_eq_right (le_min (show h+i+f+r ≤ 3*(h+i) by omega) (show h+i+f+r ≤ 2*(h+i)+r by omega))]
+    omega
+  conv_lhs => rw [← sum_range_reflect]
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi
+  have hn : j+i < n := by omega
+  have h1 := mt (el (j+i) hn).mpr (by omega)
+  have h2 := mt (eh (j+i) hn (by omega)).mpr (by omega)
+  have h3 := mt (ej (j+i) hn (by omega)).mpr (by omega)
+  rw [min_eq_right (show u ≤ j+i+f+r by omega),
+      min_eq_right (le_min (show u ≤ 3*(j+i) by omega) (show u ≤ 2*(j+i)+r by omega))]
+  omega
+
+theorem reverse_eq (m z n r f u : ℕ) (hr : r ≤ f) :
+    reverseRamp m z n r f u =
+      ∑ i ∈ range n,(m+i-(z+min (min (3*i) (2*i+r)) (min (i+f+r) u))) := by
+  let l := min n (min r (u/3)+1)
+  let h := min n (max l (min f ((u-r)/2)+1))
+  let j := min n (max h (u-(f+r)+1))
+  have hl : l ≤ h := le_min (min_le_left ..) (le_max_left ..)
+  have hh : h ≤ j := le_min (min_le_left ..) (le_max_left ..)
+  have hj : j ≤ n := min_le_left ..
+  have el (a : ℕ) (ha : a < n) : a < l ↔ a ≤ r ∧ 3*a ≤ u := by
+    unfold l
+    rw [lt_min_iff, and_iff_right ha,Nat.lt_succ_iff,le_min_iff,
+      Nat.le_div_iff_mul_le (by decide),mul_comm]
+  have eh (a : ℕ) (ha : a < n) (hb : l ≤ a) : a < h ↔ a ≤ f ∧ 2*a ≤ u-r := by
+    unfold h
+    rw [lt_min_iff,and_iff_right ha,lt_max_iff,
+      or_iff_right (not_lt.mpr hb),Nat.lt_succ_iff,le_min_iff,
+      Nat.le_div_iff_mul_le (by decide),mul_comm]
+  have ej (a : ℕ) (ha : a < n) (hb : h ≤ a) : a < j ↔ a ≤ u-(f+r) := by
+    unfold j
+    rw [lt_min_iff,and_iff_right ha,lt_max_iff,
+      or_iff_right (not_lt.mpr hb),Nat.lt_succ_iff]
+  exact reverse_ranges m z n r f u hr l h j hl hh hj el eh ej
+
+def baseFee (m b c d : ℕ) :=
+  let s := 93-(b+2*c+3*d)
+  let f := 41-(c+d)
+  let r := min (26-d) f
+  let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
+  clippedRamp m (181-(b+c+d)) r f u
+
+theorem base_eq (m b c d : ℕ) :
+    baseFee m b c d = ∑ i ∈ range (181-(b+c+d)),Tickets.Joint.fee 93 26 41 m i b c d := by
+  dsimp only [baseFee]
+  rw [clipped_eq _ _ _ _ _ (min_le_right ..)]
+  refine sum_congr rfl fun i _ => ?_
+  dsimp only [Tickets.Joint.fee,Tickets.Joint.saved,Tickets.pairedGain,Tickets.gain]
+  simp only [min_assoc,min_comm,min_left_comm]
+
+end Aster71.Contact.JointSeed.Entry
+end
+end EntryRamp
+
+section EntryRows
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Aster71.Bevel
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open Layers Raw Census
-open scoped Classical Pointwise
-local notation "Coord" => Fin 4
+namespace Aster71.Contact.JointSeed.Entry
+open Finset Koala73.Geometry.Halyard71 Koala73.Geometry Koala73.Pivot7101
+open scoped Classical
 
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
-  {F G H Q R : Form k} {x y : Shape} {α β : k}
-local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
-local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+/-- Above degree 180 the edge n + b + c + d = 273 cuts each row once. -/
+def tailLen (g : ℕ) := min (217-180) (93-g)
+def clipped (row : ℕ → ℕ → ℕ → ℕ) (b c d : ℕ) :=
+  if c+d ≤ 41 then row b c d else 0
 
+theorem count_rows (F : Shape → ℕ) (row : ℕ → ℕ → ℕ → ℕ)
+    (hs : ∀ b c d, b+2*c+3*d ≤ 93 →
+      row b c d = ∑ i ∈ range (181-(b+c+d)+tailLen (b+c+d)), F (vec i b c d)) :
+    rows 93 26 (clipped row) = ∑ x ∈ tiles,F x := by
+  rw [tiles,sum_filter]
+  refine rows_eq fun b c d hw _ => ?_
+  have h0 : ∀ a, (vec a b c d).degree = a+b+c+d := by intro a;rw [deg_eq];rfl
+  have h1 : ∀ a, (vec a b c d) 1+(vec a b c d) 2+(vec a b c d) 3 = b+c+d := fun _ => rfl
+  have h2 : ∀ a, (vec a b c d) 2+(vec a b c d) 3 = c+d := fun _ => rfl
+  simp only [h0,h1,h2,clipped]
+  by_cases hc : c+d ≤ 41
+  · simp only [hc,true_and,ite_true,hs b c d hw]
+    let t := 181-(b+c+d)+tailLen (b+c+d)
+    have ht : t ≤ 217+1-(b+c+d) := by unfold t tailLen; omega
+    have eq (i : ℕ) (hi : i < 217+1-(b+c+d)) :
+        headroom (i+b+c+d) (b+c+d) ↔ i < t := by
+      unfold t tailLen headroom topCap
+      omega
+    refine Eq.trans ?_ (sum_subset (range_mono ht) ?_)
+    · refine sum_congr rfl fun i hi => ?_
+      rw [ite_eq_left ((eq i ((mem_range.mp hi).trans_le ht)).mpr (mem_range.mp hi))]
+    intro i hi hn
+    rw [ite_eq_right (mt (eq i (mem_range.mp hi)).mp (mt mem_range.mpr hn))]
+  simp only [hc,false_and,ite_false,sum_const_zero]
 
+def rowArea (p q b c d : ℕ) :=
+  ramp (q-(b+c+d)*p) p (181-(b+c+d)+tailLen (b+c+d))
 
+theorem col_rows {p : ℕ} (hp : 0 < p) (q : ℕ) :
+    rows 93 26 (clipped (rowArea p q)) = heightSum p q := by
+  refine count_rows _ _ ?_
+  intro b c d hw
+  rw [rowArea,ramp_eq hp]
+  refine sum_congr rfl fun i _ => ?_
+  rw [deg_eq,←Nat.sub_add_eq]
+  change q-((b+c+d)*p+i*p)=q-p*(i+b+c+d)
+  rw [show (b+c+d)*p+i*p=p*(i+b+c+d) by ring]
 
-
-variable {Y₀ : ℕ}
-
-def savings (a w z Y₀ m : ℕ) :=
-  ∑ i ∈ range Y₀, ∑ j ∈ range (Y₀-i), ∑ d ∈ range (j/2+1),
-    rowGain (z-d) (height a w i j m) (Y₀-i-j)
-
-theorem point_sum (h : Fits a w z p Y₀ m) (hi : i < Y₀) (hj : j < Y₀-i)
-    (hd : d < j/2+1) :
-    (∑ s ∈ range (w+d-2*j+1), Hinge.charge w z p m (point a w i j d s)) =
-      (∑ s ∈ range (w+d-2*j+1), paid a w z p Y₀ m (point a w i j d s)) +
-        rowGain (z-d) (height a w i j m) (Y₀-i-j) := by
-  have hh := h.first
-  have hw := h.narrow
-  have he := row_split (n:=w+d-2*j+1) (h:=height a w i j m) (q:=Y₀-i-j)
-    (by unfold height;omega) (by omega) (z-d)
-  refine (sum_congr rfl fun s hs => release_eq h hi hj hd (mem_range.mp hs)).trans
-    (he.trans (congrArg (fun n => n+rowGain (z-d) (height a w i j m) (Y₀-i-j)) ?_))
-  exact sum_congr rfl fun s hs => (take_eq h hi hj hd (mem_range.mp hs)).symm
-
-theorem displayed (h : Fits a w z p Y₀ m) :
-    (∑ x ∈ (board w Y₀).image (display a w), Hinge.charge w z p m x) =
-      (∑ x ∈ (board w Y₀).image (display a w), paid a w z p Y₀ m x) +
-      savings a w z Y₀ m := by
-  rw [sum_image (display_inj h.toFit),sum_image (display_inj h.toFit)]
-  unfold board savings
-  simp only [sum_sigma,display]
-  rw [←sum_add_distrib]
+/-- Sum a final interval by subtracting its complementary prefix. -/
+theorem endSum (F : ℕ → ℕ) {t n : ℕ} (h : t ≤ n) :
+    (∑ i ∈ range n,F i) - (∑ i ∈ range (n-t),F i) =
+    ∑ i ∈ range t,F (n-1-i) := by
+  conv_lhs => lhs; rw [show n=n-t+t by omega, sum_range_add]
+  rw [Nat.add_sub_cancel_left]
+  conv_lhs => rw [← sum_range_reflect]
   refine sum_congr rfl fun i hi => ?_
-  rw [←sum_add_distrib]
+  rw [mem_range] at hi
+  rw [show n-t+(t-1-i) = n-1-i by omega]
+
+def edgeFee (m b c d : ℕ) :=
+  let g := b+c+d
+  let s := 93-(b+2*c+3*d)
+  let f := 41-(c+d)
+  let r := min (26-d) f
+  let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
+  reverseRamp (m+2*g) 273 (93-g) r f u -
+    reverseRamp (m+2*g) 273 (93-g-tailLen g) r f u
+
+theorem edge_eq (m b c d : ℕ) (hw : b+2*c+3*d ≤ 93) :
+    edgeFee m b c d =
+      ∑ j ∈ range (tailLen (b+c+d)), charge m (vec (181-(b+c+d)+j) b c d) := by
+  let g := b+c+d
+  let s := 93-(b+2*c+3*d)
+  let f := 41-(c+d)
+  let r := min (26-d) f
+  let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
+  change reverseRamp (m+2*g) 273 (93-g) r f u - reverseRamp (m+2*g) 273 (93-g-tailLen g) r f u = _
+  have hr : r ≤ f := min_le_right ..
+  have hlen : tailLen g ≤ 93-g := min_le_right ..
+  rw [reverse_eq _ _ _ _ _ _ hr, reverse_eq _ _ _ _ _ _ hr, endSum _ hlen]
   refine sum_congr rfl fun j hj => ?_
-  rw [←sum_add_distrib]
-  exact sum_congr rfl fun d hd => point_sum h (mem_range.mp hi) (mem_range.mp hj) (mem_range.mp hd)
+  have hj' : j < tailLen g := mem_range.mp hj
+  have hg : g ≤ 93 := by unfold g;omega
+  let i := 93-g-1-j
+  let a := 181-g+j
+  have he : a+b+c+d=181+j := by unfold a g; omega
+  have ho : offset (a+b+c+d) = 2*(181+j)-273 := by
+    rw [offset,he,ite_eq_right (by omega),topCap]
+    omega
+  have hi : a - (2*(181+j)-273) = i := by unfold a i; omega
+  have hg' : Tickets.pairedGain i b c s (26-d) f =
+      min (min (3*i) (2*i+r)) (min (i+f+r) u) := by
+    dsimp only [Tickets.pairedGain,Tickets.gain,r,u]
+    simp only [min_assoc,min_comm,min_left_comm]
+  rw [charge,deg_eq]
+  change m+2*g+i-(273+min (min (3*i) (2*i+r)) (min (i+f+r) u)) =
+    Tickets.Joint.fee 93 26 41 (m-offset (a+b+c+d)) (a-offset (a+b+c+d)) b c d
+  rw [ho,hi,Tickets.Joint.fee,Tickets.Joint.saved,← hg']
+  have hrel : 2*g+i+(2*(181+j)-273)+i=273 := by unfold i; omega
+  generalize Tickets.pairedGain i b c s (26-d) f = v
+  omega
 
-/-- Identity for the full top-degree correction. The two sides use the same
-basis outside the listed rows. -/
-theorem charge_sum (h : Fits a w z p Y₀ m) :
-    (∑ x ∈ Hinge.pool a w z p,Hinge.charge w z p m x) =
-      bill a w z p (a+w-Y₀) m + savings a w z Y₀ m := by
-  have hs : tiles a w z p (a+w-Y₀) ⊆ Hinge.pool a w z p := by
-    rw [tiles];exact filter_subset _ _
-  have hp : ∑ x ∈ Hinge.pool a w z p,paid a w z p Y₀ m x = bill a w z p (a+w-Y₀) m := by
-    rw [←sum_subset hs (f:=paid a w z p Y₀ m) (fun x _ hx => by rw [paid,if_neg hx])]
-    exact sum_congr rfl fun x hx => by rw [paid,if_pos hx]
-  have hv := board_inside h.toFit
-  rw [←hp,←sum_sdiff hv,←sum_sdiff hv (f:=paid a w z p Y₀ m),displayed h,add_assoc]
-  exact congrArg (fun n => n+_) (sum_congr rfl fun x hx => off_board h.toFit
-    (mem_sdiff.mp hx).1 (mem_sdiff.mp hx).2)
+def rowBill (m b c d : ℕ) := baseFee m b c d + edgeFee m b c d
 
-end Aster71.Bevel
+theorem fee_rows (m : ℕ) : rows 93 26 (clipped (rowBill m)) = bill m := by
+  refine count_rows _ _ ?_
+  intro b c d hw
+  rw [rowBill,base_eq,edge_eq m b c d hw,sum_range_add]
+  refine congrArg₂ Nat.add ?_ rfl
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi
+  rw [charge,deg_eq]
+  change _ = Tickets.Joint.fee 93 26 41 (m-offset (i+b+c+d)) (i-offset (i+b+c+d)) b c d
+  rw [offset,ite_eq_left (by omega),Nat.sub_zero,Nat.sub_zero]
+
+end Aster71.Contact.JointSeed.Entry
 end
-end
+end EntryRows

@@ -5,47 +5,75 @@ set_option autoImplicit false
 set_option Elab.async true
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
-/- AtlasPlaneAPI71 -/
+/- AtlasSupport71 -/
 section
 set_option maxHeartbeats 1250000
 set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Iris71.Geo
-open Module Atlas71 Atlas71.Multi Koala73.Geometry MvPolynomial
+namespace Atlas71.Multi
+open Finset MvPolynomial Koala73.Geometry Module
 open scoped Classical
-variable {P : Ideal R} {F : R} {d : ℕ}
-def planeVar : Fin 4 → Fin 5 := Fin.succAbove 2
-def planeIdeal (P : Ideal R) : Ideal (MvPolynomial (Fin 4) Ω) :=
-  P.comap (rename planeVar : MvPolynomial (Fin 4) Ω →ₐ[Ω] R)
-def planeX (F : R) := wt (jetF slots) F
-def planeY (F : R) := degreeOf 1 F
-def planeA (F : R) := degreeOf 3 F
-def planeB (F : R) := degreeOf 4 F
-structure PlaneLaw (P : Ideal R) (F : R) (d : ℕ) : Prop where
-  irreducible : Irreducible F
-  free : degreeOf 2 F = 0
-  test : ∀ Q : R, degreeOf 2 Q = 0 → (Q ∈ P ↔ F ∣ Q)
-  pos : 0 < d
-  value : mixed P [varied Ω (MvPolynomial.X 0 : R), S,T] = (d:ℚ) * planeY F
-  total : mixed P [frame 1 1,S,T] = (d:ℚ) * planeX F
-  first : mixed P [frame 1 1,frame 1 1,S] = (d:ℚ) * planeB F
-  second : mixed P [frame 1 1,frame 1 1,T] = (d:ℚ) * planeA F
-theorem PlaneLaw.mem (q : PlaneLaw P F d) : F ∈ P := (q.test F q.free).mpr dvd_rfl
-theorem PlaneLaw.prime (q : PlaneLaw P F d) : Prime F := q.irreducible.prime
-theorem PlaneLaw.index (q : PlaneLaw P F d) : wt (idxF slots) F = planeY F := by
-  have h₂ : degreeOf 2 F ≤ 0 := q.free.le
-  apply le_antisymm
-  · apply Finset.sup_le
-    intro m hm
-    change m 1 + 2*m 2 ≤ degreeOf 1 F
-    rw [Nat.eq_zero_of_le_zero (degreeOf_le_iff.mp h₂ m hm)]
-    exact degreeOf_le_iff.mp le_rfl m hm
-  · apply degreeOf_le_iff.mpr
-    intro m hm
-    have ht := Finset.le_sup (f:=idxF slots) hm
-    exact le_trans (Nat.le_add_right (m 1) (2*m 2)) ht
-end Iris71.Geo
+variable {σ τ ι K : Type} [Field K] [Fintype τ] [Fintype ι]
+variable (e : (τ ⊕ ι) ≃ σ)
+variable {A : ι → ℕ} {F : Set (σ →₀ ℕ)} {H : Set (τ →₀ ℕ)}
+variable {V : Submodule K (MvPolynomial σ K)} {f : MvPolynomial σ K}
+theorem exp_pair {a b : σ →₀ ℕ} (h : keep e a = keep e b) (g : omitExp e a = omitExp e b) :
+    a = b := by
+  ext j
+  obtain ⟨i,rfl⟩ := e.surjective j
+  cases i with
+  | inl i => exact DFunLike.congr_fun h i
+  | inr i => exact DFunLike.congr_fun g i
+theorem generic_coeff (f : MvPolynomial σ K) (a : τ →₀ ℕ) :
+    (generic e K f).coeff a = coeffMap K ι
+      (∑ d ∈ f.support, if keep e d = a then monomial (omitExp e d) (f.coeff d) else 0) := by
+  rw [map_sum]
+  conv => lhs; rw [as_sum f,map_sum,coeff_sum]
+  apply sum_congr rfl
+  intro d hd
+  rw [generic_monomial,coeff_monomial]
+  by_cases he : keep e d = a
+  · simp [he]
+  · simp [he,Ne.symm he]
+theorem keep_support (f : MvPolynomial σ K) :
+    (generic e K f).support = f.support.image (keep e) := by
+  ext a
+  rw [MvPolynomial.mem_support_iff,generic_coeff,map_ne_zero_iff _ (show Function.Injective (coeffMap K ι)
+    from IsFractionRing.injective _ _),Finset.mem_image]
+  constructor
+  · intro h
+    by_contra! he
+    apply h
+    exact sum_eq_zero fun d hd => if_neg (he _ hd)
+  rintro ⟨d,hd,rfl⟩ h
+  have hz := congrArg (fun g : MvPolynomial ι K => g.coeff (omitExp e d)) h
+  rw [coeff_sum,AddMonoidAlgebra.coeff_zero,Finsupp.zero_apply,sum_eq_single_of_mem d hd,if_pos rfl,coeff_monomial,if_pos rfl] at hz
+  · exact mem_support_iff.mp hd hz
+  intro a ha hne
+  split
+  next he => rw [coeff_monomial];split
+             · next h' => exact (hne (exp_pair e he (by first | exact h' | exact h'.symm))).elim
+             · rfl
+  next => rw [AddMonoidAlgebra.coeff_zero,Finsupp.zero_apply]
+theorem wt_generic (w : (τ →₀ ℕ) → ℕ) (f : MvPolynomial σ K) :
+    wt w (generic e K f) = wt (fun d => w (keep e d)) f := by
+  rw [wt,keep_support,Finset.sup_image]
+  rfl
+theorem generic_weight_partial (w : (τ →₀ ℕ) → ℕ)
+    (h : ∀ x y, w (x+y) = w x + w y) (i : σ) :
+    wt w (generic e K (pderiv i f)) ≤ wt w (generic e K f) := by
+  rw [wt_generic,wt_generic]
+  refine Finset.sup_le fun d hd => ?_
+  have hh := Finset.le_sup (f:=fun a => w (keep e a)) (support_partial hd)
+  have he : ∀ x y, keep e (x+y) = keep e x + keep e y := by
+    intros;ext;simp
+  rw [he,h] at hh
+  exact le_trans (Nat.le_add_right _ _) hh
+theorem generic_deriv {κ : Type} (E : (Fin 3 ⊕ κ) ≃ τ) (i : σ) (f : MvPolynomial σ K) :
+    generic e K (pderiv i f) ∈ envelope E (generic e K f) :=
+  (box_mem E).mpr ⟨generic_weight_partial _ _ (jetF_add E) i,
+    generic_weight_partial _ _ (idxF_add E) i,fun j => generic_weight_partial _ _ (seedF_add E j) i⟩
+end Atlas71.Multi
 end
 end
 

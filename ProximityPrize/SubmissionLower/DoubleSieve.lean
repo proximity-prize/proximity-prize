@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.DoubleCash
+import ProximityPrize.SubmissionLower.DoubleStore
 import ProximityPrize.SubmissionLower.Arc025
 
 set_option linter.unusedSectionVars false

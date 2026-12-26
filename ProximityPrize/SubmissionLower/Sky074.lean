@@ -78,7 +78,7 @@ theorem chosen (D : Standard P) (hg : GridData A f Γ) (hh : Exact A P q) (hi : 
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 205630*1476+2052*min (Pressure.ht P-4*d₀) 272300 <
+    (hc : 205545*1476+2052*min (Pressure.ht P-4*d₀) 271550 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hx : cnt q 4 ≤ Pressure.ht P-4*d₀) (hm : Frequent A f Γ q E) :
     ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)),
@@ -845,7 +845,7 @@ theorem extra_interior (hs : d.Safe) (hm : d.Match) (he : d.Extra)
     (hb : d.Budget r a (offset q) (cnt q 4) (cnt q 5) (quartic q) x h) :
     d.s*((d.scheme q).fullFee + a*d.upper) + (d.s+d.B)*(quartic q*d.miss) +
       r*layers (d.B-4) (d.w-1) (h-H) + 1000000 ≤
-    d.s*layers d.B d.w h + r*((d.scheme q).subFee q + a*d.lower) := by
+    d.s*layers d.B d.w h + r*((d.scheme q).subFee q + a*d.lower) + quartic q*d.saved := by
   have hc := layers_cut hs.base.1 hs.base.2.2.1 hd hh
   rw [hm.base.2.2.1,hm.base.2.2.2.1] at hc
   have hl := layer_floor d.B d.w h
@@ -893,8 +893,13 @@ theorem extra_budget (hs : d.Safe) (hm : d.Match) (hex : d.Extra) {q : I → ℕ
     Miss.fee q d.B d.w (d.s*E) d.l E <
     d.s*E*layers d.B d.w h + (d.s*E-degreeOf 3 P-d.B)*(d.scheme q).subFee q +
     Congruence.rebate d.k d.w (d.s*E-degreeOf 3 P) a
-  rw [d.fee_eq hm,d.rebate_eq hm,Miss.fee,hm.rank]
-  exact combine hs.base.2.2.2.1 he (d.error_bound hs hm hq ha hE)
+  rw [d.fee_eq hm,d.rebate_eq hm,Miss.fee,Fibre.charge,hm.rank,hm.saved]
+  have hg := Fibre.card d.B d.w 0 1 d.l
+  rw [hm.rank,hm.saved,one_mul,zero_add,mul_one] at hg
+  have hcost : quartic q*d.saved ≤ d.B*(quartic q*d.miss) := by
+    rw [mul_left_comm d.B]
+    exact Nat.mul_le_mul_left _ (by omega)
+  exact combine hs.base.2.2.2.1 he (d.error_bound hs hm hq ha hE) hcost
     (d.extra_interior hs hm hex hq hc.1 hh hc.2.1) (d.extra_interior hs hm hex hq hc.1 hh hc.2.2)
 variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
 variable {f : Decoders} {P Q : Panel} {q : I → ℕ} {z : K}
@@ -942,22 +947,22 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionJoint : Stage := ⟨⟨85,23,62,76,193,25,0,262144,1788,85696,1633,74612,34084,126964,30705,1127,1104,114103⟩,2,50,150,2495,2231,49,30600,24863⟩
+def motionJoint : Stage := ⟨⟨85,23,62,76,193,25,0,262144,1788,85696,1633,74612,34084,126964,30705,1127,1104,114103⟩,2,50,150,2495,2231,49,30600,24863,576⟩
 theorem motionJoint_safe : motionJoint.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
 theorem motionJoint_match : motionJoint.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
-    by decide +kernel,by decide +kernel,by decide +kernel⟩
+    by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionJoint_extra : motionJoint.Extra := by unfold Extra; decide +kernel
-theorem joint_count {x m v n j a b : ℕ} (hb : a+956 ≤ b)
+theorem joint_count {x m v n j a b : ℕ} (hb : a+953 ≤ b)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (hx : n+b ≤ x)
     (hi : 2*v+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b) :
     2*sites+3*(m-(sites-v))+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b := by
   unfold sites d₀ at *
   omega
 theorem motionJoint_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+956 ≤ b) (hb' : b ≤ a+5369)
+    (hb : a+953 ≤ b) (hb' : b ≤ a+5391)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < sites+j+n+n)
     (hi : 2*sites+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b)
@@ -1013,12 +1018,12 @@ theorem joint_price (h : Input r g t B V F a w) (ho : Output B V F g f w t)
   have ha : a ≤ 21100 := by have := h.lower; have := h.cap; omega
   have hm := Miss.Stage.cap (cnt_le q 3) (cnt_le q 4) (cnt_le q 5) ht
   have hj : cnt q 5 ≤ cnt q 4 := by have := Miss.count_four q; omega
-  have hs := joint_count h.lower (cnt_le q 3) (cnt_le q 4) hj hn hr
+  have hs := joint_count (show a+953 ≤ B.natDegree by have := h.lower; omega) (cnt_le q 3) (cnt_le q 4) hj hn hr
   have hm' : offset q ≤ sites := (Nat.sub_le ..).trans (cnt_le q 3)
   have ht' := lt_of_lt_of_le ht (Nat.add_le_add_right (Nat.add_le_add_right
     (Nat.add_le_add_right (cnt_le q 3) (cnt q 5)) (cnt q 4)) (cnt q 4))
   exact motionJoint.extra_price motionJoint_safe motionJoint_match motionJoint_extra h ho hΓ hg hi hu hv hh hp he hE
-    hq (cnt_le q 5) hm (cnt_le q 4) (motionJoint_valid ha h.lower h.upper hm' (cnt_le q 4) hj
+    hq (cnt_le q 5) hm (cnt_le q 4) (motionJoint_valid ha (show a+953 ≤ B.natDegree by have := h.lower; omega) h.upper hm' (cnt_le q 4) hj
       (Miss.count_four q) hn ht' hs (motionJoint.lower_bound q a))
 theorem tangent_zero (h : Input r g t B V F a w)
     (hh : Exact (frame r B V F w) P q) (hg : GridData (frame r B V F w) (raw f) Γ)

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.DoubleInterpolation
+import ProximityPrize.SubmissionLower.DoubleStrip
 import ProximityPrize.SubmissionLower.CroppedInterpolation
 import ProximityPrize.SubmissionLower.BevelSieve
 

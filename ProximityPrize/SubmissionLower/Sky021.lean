@@ -1,10 +1,172 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky020
+import ProximityPrize.SubmissionLower.Sky009
 
 set_option autoImplicit false
 set_option Elab.async true
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
+/- AtlasRestrict71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open Finset MvPolynomial Koala73.Geometry Module
+open scoped Classical
+variable {σ τ ι K : Type} [Field K] [Fintype τ] [Fintype ι]
+variable (e : (τ ⊕ ι) ≃ σ)
+variable {A : ι → ℕ} {F : Set (σ →₀ ℕ)} {H : Set (τ →₀ ℕ)}
+variable {V : Submodule K (MvPolynomial σ K)} {f : MvPolynomial σ K}
+def keep (d : σ →₀ ℕ) : τ →₀ ℕ :=
+  Finsupp.equivFunOnFinite.symm fun j => d (e (.inl j))
+def omitExp (d : σ →₀ ℕ) : ι →₀ ℕ :=
+  Finsupp.equivFunOnFinite.symm fun j => d (e (.inr j))
+@[simp] theorem keep_at (d : σ →₀ ℕ) (j : τ) : keep e d j = d (e (.inl j)) := rfl
+@[simp] theorem omit_at (d : σ →₀ ℕ) (j : ι) : omitExp e d j = d (e (.inr j)) := rfl
+theorem generic_monomial (d : σ →₀ ℕ) (c : K) :
+    generic e K (monomial d c) =
+    monomial (keep e d) (coeffMap K ι (monomial (omitExp e d) c)) := by
+  induction d using Finsupp.induction with
+  | zero =>
+    rw [show keep e 0 = 0 by ext; simp,show omitExp e 0 = 0 by ext; simp]
+    simp only [monomial_zero',← algebraMap_eq,AlgHom.commutes]
+    rfl
+  | single_add i n d _ _ ih =>
+    obtain ⟨j,rfl⟩ := e.surjective i
+    rw [add_comm,monomial_add_single,map_mul,map_pow,ih]
+    cases j with
+    | inl j =>
+      rw [generic_left,← monomial_add_single]
+      have h₁ : keep e (d + Finsupp.single (e (.inl j)) n) =
+          keep e d + Finsupp.single j n := by ext i;simp [Finsupp.single_apply]
+      have he : omitExp e (d + Finsupp.single (e (.inl j)) n) = omitExp e d := by
+        ext i;simp
+      rw [he,h₁]
+    | inr j =>
+      have he : keep e (d + Finsupp.single (e (.inr j)) n) = keep e d := by
+        ext i;simp
+      have ht : omitExp e (d + Finsupp.single (e (.inr j)) n) =
+          omitExp e d + Finsupp.single j n := by
+        ext i;simp [Finsupp.single_apply]
+      rw [he,ht,monomial_add_single,map_mul,map_pow]
+      rw [show MvPolynomial.X (e (.inr j)) = seedPoly e K j from rfl,generic_right,algebraMap_eq,
+        ←map_pow,mul_comm,C_mul_monomial,mul_comm]
+theorem generic_left_le (h : ∀ d ∈ F, keep e d ∈ H) (hv : V ≤ restrictSupport K F) :
+    liftSystem (Param K ι) (generic e K) V ≤ restrictSupport (Param K ι) H := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨f,hf,rfl⟩
+  simp only [AlgHom.toLinearMap_apply]
+  rw [as_sum f,map_sum]
+  apply Submodule.sum_mem
+  intro d hd
+  rw [generic_monomial]
+  apply (mem_restrictSupport_iff _).mpr
+  intro a ha
+  have he := mem_support_iff.mp ha
+  rw [coeff_monomial] at he
+  split at he
+  · subst a
+    exact h d ((mem_restrictSupport_iff _).mp (hv hf) hd)
+  · contradiction
+theorem generic_right_mem (h : ∀ d ∈ F, omitExp e d ∈ cubeSet A)
+    (hf : f ∈ restrictSupport K F) (a : τ →₀ ℕ) :
+    (generic e K f).coeff a ∈ (cube K A).map (coeffMap K ι).toLinearMap := by
+  rw [as_sum f,map_sum,coeff_sum]
+  apply Submodule.sum_mem
+  intro d hd
+  rw [generic_monomial,coeff_monomial]
+  split
+  · refine Submodule.mem_map_of_mem ?_
+    apply (mem_restrictSupport_iff _).mpr
+    intro b hb
+    change b ∈ (monomial (omitExp e d) (f.coeff d)).support at hb
+    have he := mem_support_iff.mp hb
+    rw [coeff_monomial] at he
+    split at he
+    · subst b
+      exact h d ((mem_restrictSupport_iff _).mp hf hd)
+    · contradiction
+  · exact Submodule.zero_mem _
+theorem generic_lift_le (h : ∀ a ∈ H, ∃ d ∈ F, keep e d = a ∧ omitExp e d = 0) :
+    restrictSupport (Param K ι) H ≤ liftSystem (Param K ι) (generic e K) (restrictSupport K F) := by
+  intro f hf
+  rw [as_sum f]
+  apply Submodule.sum_mem
+  intro a ha
+  obtain ⟨d,hd,rfl,h₀⟩ := h _ ((mem_restrictSupport_iff _).mp hf ha)
+  have hx : monomial d 1 ∈ restrictSupport K F := by
+    rw [mem_restrictSupport_iff]
+    simpa [support_monomial] using hd
+  have hu := change_mem (Param K ι) (generic e K) hx
+  rw [generic_monomial,h₀,monomial_zero',map_one,map_one] at hu
+  simpa only [smul_monomial,smul_eq_mul,mul_one] using
+    Submodule.smul_mem _ (f.coeff (keep e d)) hu
+end Atlas71.Multi
+end
+end
+
+/- AtlasWOrd71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open Finset MvPolynomial Koala73.Geometry
+open scoped Classical
+variable {σ K L : Type} [Field K] [Field L] [Algebra K L]
+variable {x : σ → K} {w : σ → ℕ} {d : σ →₀ ℕ} {f g : MvPolynomial σ K} {s t : ℕ}
+def WOrd (w : σ → ℕ) (x : σ → K) (f : MvPolynomial σ K) (t : ℕ) :=
+  ∀ d ∈ (around x f).support, t ≤ Finsupp.weight w d
+theorem around_eval (x : σ → K) (f : MvPolynomial σ K) :
+    (around x f).coeff 0 = aeval x f := by
+  change (constantCoeff.comp (around x).toRingHom) f = (aeval x).toRingHom f
+  congr 1
+  ext <;> simp [around]
+theorem around_partial (x : σ → K) (i : σ) (f : MvPolynomial σ K) :
+    around x (pderiv i f) = pderiv i (around x f) := by
+  induction f using MvPolynomial.induction_on with
+  | C c => simp [around]
+  | add p q hp hq => rw [map_add,map_add,hp,hq,map_add,map_add]
+  | mul_X p j hp =>
+    rw [pderiv_mul,map_add,map_mul,map_mul,hp,map_mul,pderiv_mul]
+    by_cases h : j = i
+    · subst j; simp [around]
+    · simp [around,pderiv_X_of_ne h]
+theorem support_partial {i : σ} (h : d ∈ (pderiv i f).support) :
+    d + Finsupp.single i 1 ∈ f.support := by
+  rw [mem_support_iff,coeff_pderiv] at h
+  exact mem_support_iff.mpr (left_ne_zero_of_mul h)
+theorem support_remove {i : σ} (h : d ∈ f.support) (hp : 0 < d i)
+    (hc : (d i : K) ≠ 0) : d - Finsupp.single i 1 ∈ (pderiv i f).support := by
+  have hi : Finsupp.single i 1 ≤ d := Finsupp.single_le_iff.mpr hp
+  rw [mem_support_iff,coeff_pderiv,tsub_add_cancel_of_le hi,← Nat.cast_add_one]
+  rw [Finsupp.tsub_apply,Finsupp.single_eq_same,Nat.sub_add_cancel hp]
+  exact mul_ne_zero (mem_support_iff.mp h) hc
+theorem WOrd.lower (h : WOrd w x f t) (hs : s ≤ t) : WOrd w x f s :=
+  fun d hd => hs.trans (h d hd)
+theorem WOrd.partial (h : WOrd w x f t) (i : σ) :
+    WOrd w x (pderiv i f) (t - w i) := by
+  intro d hd
+  rw [around_partial] at hd
+  have hh := h _ (support_partial hd)
+  rw [map_add,Finsupp.weight_single,one_smul] at hh
+  omega
+theorem WOrd.mul (h : WOrd w x f t) (h' : WOrd w x g s) :
+    WOrd w x (f*g) (t+s) := by
+  intro d hd
+  rw [map_mul] at hd
+  obtain ⟨a,ha,b,hb,rfl⟩ := Finset.mem_add.mp (support_mul _ _ hd)
+  rw [map_add]
+  exact Nat.add_le_add (h a ha) (h' b hb)
+theorem WOrd.vanish (h : WOrd w x f t) (ht : 0 < t) : aeval x f = 0 := by
+  by_contra hn
+  rw [← around_eval] at hn
+  have hu := h _ (mem_support_iff.mpr hn)
+  rw [map_zero] at hu;omega
+end Atlas71.Multi
+end
+end
+
 /- AtlasExtended71 -/
 section
 set_option maxHeartbeats 1250000
@@ -1176,78 +1338,6 @@ theorem next_coord (p : ℕ) [Fact p.Prime] [CharP K p]
   refine ⟨rename v f,hf,v j,j.property,?_,fun i h => outside_var (i:=i) v (fun k he => h (he ▸ (show v k ∈ s from k.property))) f⟩
   rw [pderiv_rename (show Function.Injective v from Subtype.val_injective)]
   exact hj
-end Atlas71.Multi
-end
-end
-
-/- AtlasSupport71 -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-noncomputable section
-namespace Atlas71.Multi
-open Finset MvPolynomial Koala73.Geometry Module
-open scoped Classical
-variable {σ τ ι K : Type} [Field K] [Fintype τ] [Fintype ι]
-variable (e : (τ ⊕ ι) ≃ σ)
-variable {A : ι → ℕ} {F : Set (σ →₀ ℕ)} {H : Set (τ →₀ ℕ)}
-variable {V : Submodule K (MvPolynomial σ K)} {f : MvPolynomial σ K}
-theorem exp_pair {a b : σ →₀ ℕ} (h : keep e a = keep e b) (g : omitExp e a = omitExp e b) :
-    a = b := by
-  ext j
-  obtain ⟨i,rfl⟩ := e.surjective j
-  cases i with
-  | inl i => exact DFunLike.congr_fun h i
-  | inr i => exact DFunLike.congr_fun g i
-theorem generic_coeff (f : MvPolynomial σ K) (a : τ →₀ ℕ) :
-    (generic e K f).coeff a = coeffMap K ι
-      (∑ d ∈ f.support, if keep e d = a then monomial (omitExp e d) (f.coeff d) else 0) := by
-  rw [map_sum]
-  conv => lhs; rw [as_sum f,map_sum,coeff_sum]
-  apply sum_congr rfl
-  intro d hd
-  rw [generic_monomial,coeff_monomial]
-  by_cases he : keep e d = a
-  · simp [he]
-  · simp [he,Ne.symm he]
-theorem keep_support (f : MvPolynomial σ K) :
-    (generic e K f).support = f.support.image (keep e) := by
-  ext a
-  rw [MvPolynomial.mem_support_iff,generic_coeff,map_ne_zero_iff _ (show Function.Injective (coeffMap K ι)
-    from IsFractionRing.injective _ _),Finset.mem_image]
-  constructor
-  · intro h
-    by_contra! he
-    apply h
-    exact sum_eq_zero fun d hd => if_neg (he _ hd)
-  rintro ⟨d,hd,rfl⟩ h
-  have hz := congrArg (fun g : MvPolynomial ι K => g.coeff (omitExp e d)) h
-  rw [coeff_sum,AddMonoidAlgebra.coeff_zero,Finsupp.zero_apply,sum_eq_single_of_mem d hd,if_pos rfl,coeff_monomial,if_pos rfl] at hz
-  · exact mem_support_iff.mp hd hz
-  intro a ha hne
-  split
-  next he => rw [coeff_monomial];split
-             · next h' => exact (hne (exp_pair e he (by first | exact h' | exact h'.symm))).elim
-             · rfl
-  next => rw [AddMonoidAlgebra.coeff_zero,Finsupp.zero_apply]
-theorem wt_generic (w : (τ →₀ ℕ) → ℕ) (f : MvPolynomial σ K) :
-    wt w (generic e K f) = wt (fun d => w (keep e d)) f := by
-  rw [wt,keep_support,Finset.sup_image]
-  rfl
-theorem generic_weight_partial (w : (τ →₀ ℕ) → ℕ)
-    (h : ∀ x y, w (x+y) = w x + w y) (i : σ) :
-    wt w (generic e K (pderiv i f)) ≤ wt w (generic e K f) := by
-  rw [wt_generic,wt_generic]
-  refine Finset.sup_le fun d hd => ?_
-  have hh := Finset.le_sup (f:=fun a => w (keep e a)) (support_partial hd)
-  have he : ∀ x y, keep e (x+y) = keep e x + keep e y := by
-    intros;ext;simp
-  rw [he,h] at hh
-  exact le_trans (Nat.le_add_right _ _) hh
-theorem generic_deriv {κ : Type} (E : (Fin 3 ⊕ κ) ≃ τ) (i : σ) (f : MvPolynomial σ K) :
-    generic e K (pderiv i f) ∈ envelope E (generic e K f) :=
-  (box_mem E).mpr ⟨generic_weight_partial _ _ (jetF_add E) i,
-    generic_weight_partial _ _ (idxF_add E) i,fun j => generic_weight_partial _ _ (seedF_add E j) i⟩
 end Atlas71.Multi
 end
 end

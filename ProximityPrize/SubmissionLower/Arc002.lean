@@ -1288,7 +1288,7 @@ open scoped Classical
 
 variable {E F σ : Type} [Field E] [Field F]
   {f : Family} {b : f.Basis} {z : K} {ι : K →+* E} {u : E}
-  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132030}
+  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132056}
   {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}
   {j : σ → E} {A B : Polynomial F} {n t y a k m : ℕ}
 
@@ -1315,7 +1315,7 @@ theorem Sample.present (h : b.Sample ι u D V W n z j) (l : b.Locator z) :
   exact h
 
 theorem Locator.short (l : b.Locator z) (ι : K →+* E) (u : E) (hy : b.d ≤ y) :
-    Short (translate ι u l.M) (translate ι u (-l.L)) (y+b.d) (y-b.d) (y+18695) := by
+    Short (translate ι u l.M) (translate ι u (-l.L)) (y+b.d) (y-b.d) (y+18718) := by
   constructor
   · rw [translate_degree]
     have := l.heightM
@@ -1325,7 +1325,7 @@ theorem Locator.short (l : b.Locator z) (ι : K →+* E) (u : E) (hy : b.d ≤ y
   omega
 
 theorem Sample.square (h : b.Sample ι u D V W n z j) (hz : z ∈ f.labels)
-    {δ : ℕ} (hδ : 18695=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
+    {δ : ℕ} (hδ : 18718=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
     (Aster71.square V W (y+b.d) (y-b.d)).det ∈ thick j (y-δ) := by
   let l : b.Locator z := Classical.choice (b.exists_locator hz)
   have hb : b.d ≤ δ := b.range.trans_eq hδ
@@ -1442,7 +1442,7 @@ open scoped Classical
 
 variable {E F σ : Type} [Field E] [Field F]
   {f : Family} {b : f.Basis} {z : K} {ι : K →+* E} {u : E}
-  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132030}
+  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s 132056}
   {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}
   {φ : MvPolynomial σ E →+* F} {A B : Polynomial F} {n t y x : ℕ}
 
@@ -1461,26 +1461,26 @@ namespace Family.Basis
 /-- Extra hits lower the degree of the two locator coefficients. We only
 need a bounded fraction of the improvement in the rectangular minor. -/
 def saving (b : f.Basis) (z : K) : ℕ :=
-  min (18695-b.d) (min 5000 ((f.hits z).card-178392))
+  min (18718-b.d) (min 5000 ((f.hits z).card-178382))
 
-def heightDiscount (b : f.Basis) (z : K) := 18695-b.saving z
+def heightDiscount (b : f.Basis) (z : K) := 18718-b.saving z
 
 theorem smallLocator (b : f.Basis) (hz : z ∈ f.labels) (ι : K →+* E) (u : E)
     (hy : b.d ≤ y) :
     ∃ l : b.Locator z, Short (translate ι u l.M) (translate ι u (-l.L))
       (y+b.d) (y-b.d) (y+b.heightDiscount z) := by
-  have hmass : 178392 ≤ (f.hits z).card := f.mass z hz
+  have hmass : 178382 ≤ (f.hits z).card := f.mass z hz
   have hmiss : (f.missLoc z).natDegree + (f.hits z).card = 262144 := by
     rw [Family.missLoc, locator_degree, Family.misses, card_compl, IRSProfile.card_index]
     have h : (f.hits z).card ≤ 262144 := by rw [← IRSProfile.card_index]; exact card_le_univ _
     omega
-  have hfit : Fit 132030 (215782-b.saving z) (f.g z*f.missLoc z) (f.missLoc z) := by
+  have hfit : Fit 132056 (215818-b.saving z) (f.g z*f.missLoc z) (f.missLoc z) := by
     have hd := f.degree hz
     unfold saving
     exact ⟨natDegree_mul_le.trans (by omega),.inr (by omega)⟩
   obtain ⟨L,M,hL,hM,hp,hq⟩ := b.solve P1.node.injective (f.fits_matches z) hfit
-  have hL' : Small b.a 215782 L := hL.imp_right (fun h => h.trans (Nat.sub_le ..))
-  have hM' : Small b.b 215782 M := hM.imp_right (fun h => h.trans (Nat.sub_le ..))
+  have hL' : Small b.a 215818 L := hL.imp_right (fun h => h.trans (Nat.sub_le ..))
+  have hM' : Small b.b 215818 M := hM.imp_right (fun h => h.trans (Nat.sub_le ..))
   let l : b.Locator z := ⟨L,M,hL',hM',hp,hq⟩
   refine ⟨l,?_,?_⟩
   · rw [translate_degree]
@@ -1488,7 +1488,7 @@ theorem smallLocator (b : f.Basis) (hz : z ∈ f.labels) (ι : K →+* E) (u : E
     have := b.rightSize
     have hr := b.range
     unfold Small at hM
-    have hs : b.saving z ≤ 18695-b.d := min_le_left ..
+    have hs : b.saving z ≤ 18718-b.d := min_le_left ..
     generalize b.saving z = k at hs hM ⊢
     rcases hM with e|e
     · rw [e,natDegree_zero];omega
@@ -1497,7 +1497,7 @@ theorem smallLocator (b : f.Basis) (hz : z ∈ f.labels) (ι : K →+* E) (u : E
     dsimp only [l,heightDiscount]
     have := b.leftSize
     unfold Small at hL
-    have hs : b.saving z ≤ 18695-b.d := min_le_left ..
+    have hs : b.saving z ≤ 18718-b.d := min_le_left ..
     generalize b.saving z = k at hs hL ⊢
     rcases hL with e|e
     · rw [e,natDegree_zero];omega
@@ -1506,7 +1506,7 @@ theorem smallLocator (b : f.Basis) (hz : z ∈ f.labels) (ι : K →+* E) (u : E
 theorem rectangular_witness
     (r : (b.shift ι u).Residual (g.shift ι u) ρ A B t)
     (hnz : ∀ i, nodeAt ι u i ≠ 0)
-    (hx : b.d ≤ x) (hxy : x < y) (hy : 18695 ≤ y) (hn : 2*y ≤ n)
+    (hx : b.d ≤ x) (hxy : x < y) (hy : 18718 ≤ y) (hn : 2*y ≤ n)
     (e : (Fin (x+y) ⊕ Fin (y-x)) ≃ Col (y+b.d) (y-b.d))
     (h : Common φ ρ e D V W A B) {i : I} (hi : i ∈ s) :
     ∃ P, φ P ≠ 0 ∧ Cost D V W n (x*x-b.d*b.d+2*x+(y-x)*(t+1)) P ∧

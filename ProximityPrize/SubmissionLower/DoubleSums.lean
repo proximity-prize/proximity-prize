@@ -1,81 +1,55 @@
-import ProximityPrize.SubmissionLower.DoubleBand
-
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 16000
+-- PairList11_17
+import ProximityPrize.SubmissionLower.HingeEdges
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.DoubleCut
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open Layers Raw Census
-open scoped Classical Pointwise
-local notation "Coord" => Fin 4
-
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ : ℕ}
-  {F G H Q R : Form k} {x y : Shape} {α β : k}
-local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
-local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
-
-
-
-open Hinge (pool inside charge space)
-
-open Banner
-variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
-  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
-  {π : Labels k →ₗ[k] Labels k}
-local notation "LC" => Polynomial.C (R:=Form k)
-local notation "LV" => (Polynomial.X : Labels k)
-theorem sum_first (n : ℕ) :
-    2*((∑ i ∈ range (n+1),i : ℕ):ℤ)=(n:ℤ)*(n+1) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [sum_range_succ,Nat.cast_add,mul_add,ih]
-    push_cast;ring
-
-theorem sum_second (n : ℕ) :
-    6*((∑ i ∈ range (n+1),(i+1).choose 2 : ℕ):ℤ)=(n:ℤ)*(n+1)*(n+2) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [sum_range_succ,Nat.cast_add,mul_add,ih,←sum_choose2 (n+1),show (6:ℤ)=3*2 by rfl,
-      mul_assoc (3:ℤ) 2,sum_first]
-    push_cast;ring
-
-def faceCount (_x : Shape) : ℕ := 1
-def faceDegree (x : Shape) := x.degree
-def faceDepth (x : Shape) := x 1+x 2+x 3
-def facePoles (x : Shape) := (x 0+1).choose 2
-
-theorem innerCount (b d p n : ℕ) (hd : d≤p) :
-    ((∑ i ∈ range (n+1),faceCount (vec i b (p-d) d) : ℕ):ℤ) = (n:ℤ)+1 := by
-  simp [faceCount]
-
-theorem innerDegree (b d p n : ℕ) (hd : d≤p) :
-    2*((∑ i ∈ range (n+1),faceDegree (vec i b (p-d) d) : ℕ):ℤ) =
-      ((n:ℤ)+1)*(n+2*(b+p)) := by
-  have he (i : ℕ) : faceDegree (vec i b (p-d) d)=i+(b+p) := by
-    rw [faceDegree,deg_eq]
-    change i+b+(p-d)+d=i+(b+p)
-    omega
-  simp only [he,sum_add_distrib,sum_const,card_range,smul_eq_mul]
-  rw [Nat.cast_add,mul_add,sum_first]
-  push_cast;ring
-
-theorem innerDepth (b d p n : ℕ) (hd : d≤p) :
-    ((∑ i ∈ range (n+1),faceDepth (vec i b (p-d) d) : ℕ):ℤ) = ((n:ℤ)+1)*(b+p) := by
-  have he (i : ℕ) : faceDepth (vec i b (p-d) d) = b+p := by
-    change b+(p-d)+d=b+p
-    omega
-  simp only [he,sum_const,card_range,smul_eq_mul]
-  push_cast;rfl
-
-theorem innerPoles (b d p n : ℕ) (hd : d≤p) :
-    6*((∑ i ∈ range (n+1),facePoles (vec i b (p-d) d) : ℕ):ℤ) = (n:ℤ)*(n+1)*(n+2) :=
-  sum_second n
-
-end Aster71.DoubleCut
-end
+namespace Aster71.Swell
+def route11_17 : List Coupon := [
+    ⟨62703,24000,103861,699200919296781421340,⟨55603,622,2684882,504345676172799423⟩,⟨14675669,22413813,30245160⟩,⟨12139201,17033310,22605503⟩⟩,
+    ⟨60991,24000,91714,663990030605117775995,⟨54362,596,2809055,485096346685161071⟩,⟨14069107,21828732,29665548⟩,⟨11652674,16633772,22282270⟩⟩,
+    ⟨59814,24000,96491,659706413333288251941,⟨53820,593,2920513,474184560418667440⟩,⟨14377267,22143324,29977965⟩,⟨11824693,16774250,22395431⟩⟩,
+    ⟨59273,24000,92830,649369491441242601034,⟨53738,583,3067637,475799619247156808⟩,⟨14215041,21986013,29822224⟩,⟨11676642,16653261,22297922⟩⟩,
+    ⟨58243,24000,98720,650378469591781167866,⟨53178,570,3199696,468288172081978776⟩,⟨14739999,22502184,30335345⟩,⟨11891157,16828723,22439436⟩⟩,
+    ⟨56589,24000,97041,632032438203702853491,⟨52061,555,3318232,449843357629043416⟩,⟨14742730,22507278,30341107⟩,⟨11807546,16760133,22383999⟩⟩,
+    ⟨55430,24000,87627,604157676254882481511,⟨51500,553,3424630,438549253111146761⟩,⟨14051189,21829642,29668106⟩,⟨11428379,16451753,22136360⟩⟩,
+    ⟨52607,24000,95461,589179261453514153991,⟨49476,534,3565075,403713612788167689⟩,⟨14746938,22514591,30349258⟩,⟨11700111,16672247,22313125⟩⟩,
+    ⟨50398,24000,83949,550636464830093574323,⟨47833,515,3691138,378019508553030537⟩,⟨14053510,21837149,29677048⟩,⟨11226200,16289017,22006688⟩⟩,
+    ⟨51595,24000,76880,552785500815557901345,⟨49128,512,3857542,405411447377980089⟩,⟨13595043,21387599,29230452⟩,⟨10951595,16070289,21833668⟩⟩,
+    ⟨48968,24000,74767,524008676085823764953,⟨47332,499,4006906,374265019300704422⟩,⟨13499441,21295203,29139011⟩,⟨10836625,15979426,21762184⟩⟩,
+    ⟨45755,24000,68164,483750350516981948848,⟨45072,480,4204066,337721457590597902⟩,⟨13104722,20909372,28755956⟩,⟨10525348,15735925,21571898⟩⟩,
+    ⟨41584,24000,63511,440040872982162746766,⟨41772,443,4464318,291411069885351503⟩,⟨13026166,20836194,28684327⟩,⟨10284035,15549723,21467181⟩⟩,
+    ⟨38547,24000,63321,413015281056227343911,⟨39688,417,4807851,264338916495566716⟩,⟨13235810,21045641,28893568⟩,⟨10247207,15521481,21554215⟩⟩,
+    ⟨36299,24000,47704,374148508368161173429,⟨37570,385,4994696,241412223122042801⟩,⟨12176317,20004165,27857759⟩,⟨9516386,14974457,21191993⟩⟩]
+theorem route11_17_paid : ready 17 11 2228207 route11_17=true := by decide +kernel
+theorem pair_first6x2_5_15 : JointPlan 2 6 13440000000000000 15 5 10205000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x3_5_14 : JointPlan 3 6 13440000000000000 14 5 9530000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x4_5_13 : JointPlan 4 6 13440000000000000 13 5 7980000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x5_5_12 : JointPlan 5 6 13440000000000000 12 5 7565000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x6_5_11 : JointPlan 6 6 13440000000000000 11 5 7115000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x7_5_10 : JointPlan 7 6 13440000000000000 10 5 6330000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x8_5_9 : JointPlan 8 6 13440000000000000 9 5 5880000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x9_5_8 : JointPlan 9 6 13440000000000000 8 5 5320000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x10_5_7 : JointPlan 10 6 13440000000000000 7 5 5150000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x11_5_6 : JointPlan 11 6 13440000000000000 6 5 4755000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x8more_5_9 : JointPlan 8 6 141000000000000000 9 5 5150000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x9more_5_8 : JointPlan 9 6 151000000000000000 8 5 4960000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x10more_5_7 : JointPlan 10 6 154000000000000000 7 5 4765000000000000 :=
+  planned (x:=13386251654) (y:=4739537637) route11_17_paid (by decide +kernel) (by decide +kernel)
+end Aster71.Swell
 end

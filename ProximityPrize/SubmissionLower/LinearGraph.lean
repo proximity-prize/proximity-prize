@@ -198,7 +198,7 @@ end Aster71.Layers
 namespace Aster71.Tests
 open Layers Raw Census
 
-theorem sixth_cost {b : ℕ} (hl : 4≤b) (hu : b≤15) :
+theorem sixth_cost {b : ℕ} (hl : 2≤b) (hu : b≤15) :
     564400000000000*firstCost (↑(max 4 (b-1):ℕ)) 4 + discard b 6 ≤ income b 6 := by
   have h : 564400000000000*180*(6*(max 4 (b-1))*4^2)+fee b 6 b 6 ≤
       720*income b 6+564400000000000*180*(3*4^3) := by

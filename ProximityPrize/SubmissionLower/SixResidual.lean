@@ -1,111 +1,139 @@
-import ProximityPrize.SubmissionLower.SixSlit
-import ProximityPrize.SubmissionLower.PayBlock08
-import ProximityPrize.SubmissionLower.Arc037
+import ProximityPrize.SubmissionLower.Arc033
 set_option autoImplicit false
-set_option Elab.async true
-set_option linter.unusedSectionVars false
-section
-/-! Keep the index of the quotient. A large ordinary degree in one factor
-leaves at most three units of index for each residual unit of degree. -/
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 20000
+set_option Elab.async false
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.Raw
-open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
-open scoped Classical
-
-local notation "Coord" => Fin 4
-variable {k E : Type} [Field k] [Field E] [Algebra (Polynomial k) E]
-  [IsFractionRing (Polynomial k) E] {b u a w m n i j d : ℕ}
-  {R S H F G Q : MvPolynomial Coord (Polynomial k)}
-  {x : Coord → E}
-local notation "ν" => algebraMap (Polynomial k) E
-local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
-
-open Layers Koala73.Protocol
-variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
-  {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
-  [CharP E 2130706433] [Infinite E]
-
-
-open Tests
-theorem Seed.residual (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : 209 + W.price (index R-index D) < (rest f y D).card) :
-    ∃ H, Excess f y R D H W := by
-  obtain ⟨F,rfl⟩ := hd
-  have hn := h.ne
-  have ht := right_ne_zero_of_mul hn
-  have hx : locus y (rest f y D) F = rest f y D := by
-    refine filter_true_of_mem fun z hz => ?_
-    obtain ⟨hz,hd⟩ := mem_filter.mp hz
-    have he := h.vanishes z hz
-    rw [map_mul,map_mul] at he
-    exact (mul_eq_zero.mp he).resolve_left hd
-  have hb := (degree_factor hn (dvd_mul_left F D)).trans h.degree
-  rw [index_mul (left_ne_zero_of_mul hn) ht] at hl
-  have hu := W.price_mono (show index F ≤ index D + index F-index D by omega)
-  by_contra! hh
-  have ht' : ∀ H,Atom F H → (locus y (rest f y D) H).card ≤ W.price (index H) := by
-    intro H hH
-    apply le_of_not_gt
-    intro he
-    exact hh H ⟨⟨hH.prime,hH.divides.trans (dvd_mul_left ..),hH.positive⟩,
-      mul_dvd_mul_left _ hH.divides,he⟩
-  have hm := spread (T:=rest f y D) W ht (g.jets.values.mono (filter_subset _ _)) ht'
-  rw [hx] at hm
-  exact hl.not_ge (hm.trans (Nat.add_le_add hb hu))
-
-
-theorem Seed.again (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : (hits f y D).card + 209 + W.price (index R-index D) < target) :
-    ∃ H, Excess f y R D H W := by
-  apply h.residual g hd
-  have he := sum_rest f y D
-  rw [← h.count] at he
-  unfold target at hl
-  omega
-
-theorem Seed.residual_bound (hr : Seed f y R) (joint : D*H ∣ R) :
-    index R + 3*(D.totalDegree+H.totalDegree) ≤ 3*209 + index D + index H := by
-  obtain ⟨F,rfl⟩ := joint
-  have h₁ := left_ne_zero_of_mul hr.ne
-  have h₂ := right_ne_zero_of_mul hr.ne
-  have h₃ := left_ne_zero_of_mul h₁
-  have h₄ := right_ne_zero_of_mul h₁
-  have hb := hr.degree
-  rw [totalDegree_mul_of_isDomain h₁ h₂,totalDegree_mul_of_isDomain h₃ h₄] at hb
-  rw [index_mul h₁ h₂,index_mul h₃ h₄]
-  have := index_le_degree F
-  omega
-
-theorem Excess.trim (h : Excess f y R D H leanSix)
-    (g : Concrete k f y) (hr : Seed f y R) (hd : Reserve f y R D leanSix)
-    (hb : D.totalDegree = 16) (hi : index D = 6)
-    (ht : 84 ≤ index R) : H.totalDegree ≤ pay23.limit (index H) := by
-  have hw := PassleanSix.valid
-  have hu := h.toAtom.bound hr
-  by_cases hh : 12 ≤ index H ∧ index H ≤ 34
-  · have he := hr.residual_bound h.joint
-    have hl : H.totalDegree ≤ 180 := by omega
-    have h₁ := (degree_factor hr.ne h.joint).trans hr.degree
-    have h₂ := (index_factor hr.ne h.joint).trans hr.order
-    have hn := ne_zero_of_dvd_ne_zero hr.ne hd.divides
-    rw [totalDegree_mul_of_isDomain hn h.prime.ne_zero] at h₁
-    rw [index_mul hn h.prime.ne_zero] at h₂
-    have h₃ : H.totalDegree+leanSix.r ≤ 209 := by change H.totalDegree+16 ≤ 209; omega
-    have h₄ : index H+leanSix.t ≤ 90 := by change index H+6 ≤ 90; omega
-    obtain ⟨hf,ha,_⟩ := hw.focus g h.incidence hd.prior
-      (fun _ hx => (site_mem.mp hx).1.2) h.positive h₃ h₄
-      (h.toAtom.box hr) (by decide) h.large.le
-    exact False.elim (h.large.le.not_gt (hf.afford g hd.prior
-      (fun _ hx => (site_mem.mp hx).1.2) ha (h.toAtom.box hr) (by decide)
-      (hw.positive h.positive) (LeanSix.slit hh.1 hh.2 h.incidence.index_le hl)))
-  have hlim : check (fun i => decide ((12 ≤ i ∧ i ≤ 34) ∨ leanSix.limit i ≤ pay23.limit i)) 91 = true :=
-    by decide +kernel
-  exact (h.focus g hr hw hd).2.trans
-    ((of_decide_eq_true (checked hlim (show index H < 91 by omega))).resolve_left hh)
-
-end Aster71.Raw
-end
+namespace Aster71.Tests
+open Layers Raw Census Finset
+def climb12 : Trial := ⟨983,12,6,2,[17, 12, 7]⟩
+namespace Passclimb12
+def home : List (List Window) := [
+  [⟨18,63,680,2480,713001660,4,1⟩,⟨64,186,2520,7400,2210009757,1,1⟩],
+  [⟨13,30,480,1160,685352113,4,1⟩,⟨31,186,1200,7400,3096861517,1,1⟩],
+  [⟨8,58,280,2280,1234534142,4,1⟩,⟨59,186,2320,7400,3993558765,1,1⟩],
+  [⟨2,46,231,1800,1586128176,4,1⟩,⟨47,186,1840,7400,4906771134,1,1⟩],
+  [⟨3,163,297,6480,6428644477,4,1⟩,⟨164,186,6520,7400,5841760598,1,1⟩],
+  [⟨3,186,363,7400,8020965723,4,4⟩],
+  [⟨3,186,429,7400,9190582749,4,4⟩],
+  [⟨4,186,495,7400,10400898182,4,4⟩],
+  [⟨4,186,561,7400,11656123458,4,4⟩],
+  [⟨4,186,627,7400,12960119356,4,4⟩],
+  [⟨5,186,693,7400,14316409091,4,4⟩],
+  [⟨5,186,759,7400,15728191877,4,5⟩],
+  [⟨5,186,825,7400,18885496550,4,4⟩],
+  [⟨6,186,891,7400,20537684687,4,4⟩],
+  [⟨6,186,957,7400,22254639508,4,4⟩],
+  [⟨6,186,1023,7400,24038608659,4,5⟩],
+  [⟨7,186,1089,7400,25891603545,4,5⟩],
+  [⟨7,186,1155,7400,27815417116,4,5⟩],
+  [⟨7,186,1221,7400,29811641430,4,5⟩],
+  [⟨8,186,1287,7400,31881684709,4,5⟩],
+  [⟨8,186,1353,7400,34026787646,4,5⟩],
+  [⟨8,186,1419,7400,36248038794,4,5⟩],
+  [⟨9,186,1485,7400,38546388955,4,5⟩],
+  [⟨9,186,1551,7400,40922664503,4,5⟩],
+  [⟨9,186,1617,7400,43377579640,4,6⟩],
+  [⟨10,186,1683,7400,45911747588,4,6⟩],
+  [⟨10,186,1749,7400,48525690775,5,6⟩],
+  [⟨10,186,1815,7400,54482565586,5,1⟩],
+  [⟨11,186,1881,7400,57393528565,5,1⟩],
+  [⟨11,186,1947,7400,60388129501,5,1⟩],
+  [⟨11,186,2013,7400,63466671476,5,1⟩],
+  [⟨12,186,2079,7400,66629399219,5,1⟩],
+  [⟨12,182,2145,7240,68636586454,5,1⟩,⟨183,186,7280,7400,59267325359,1,1⟩],
+  [⟨12,176,2211,7000,69928405806,5,1⟩,⟨177,186,7040,7400,62093120284,1,1⟩],
+  [⟨13,176,2277,7000,73160732255,5,1⟩,⟨177,186,7040,7400,64990690781,1,1⟩],
+  [⟨13,171,2343,6800,74644157887,5,1⟩,⟨172,186,6840,7400,67960089958,1,1⟩],
+  [⟨13,166,2409,6600,76011103086,5,1⟩,⟨167,186,6640,7400,71001341074,1,1⟩],
+  [⟨14,167,2475,6640,79686408415,5,1⟩,⟨168,186,6680,7400,74114440331,1,1⟩],
+  [⟨14,163,2541,6480,81346682321,5,1⟩,⟨164,186,6520,7400,77299359385,1,1⟩],
+  [⟨14,160,2607,6360,83359145535,5,1⟩,⟨161,186,6400,7400,80556047585,1,1⟩],
+  [⟨15,161,2673,6400,87189024727,5,1⟩,⟨162,186,6440,7400,83884433988,1,1⟩],
+  [⟨15,159,2739,6320,89660323613,5,1⟩,⟨160,186,6360,7400,87284429153,1,1⟩],
+  [⟨15,156,2805,6200,91597351235,5,1⟩,⟨157,186,6240,7400,90755926756,1,1⟩],
+  [⟨16,159,2871,6320,96686549299,6,1⟩,⟨160,186,6360,7400,94298805036,1,1⟩],
+  [⟨16,158,2937,6280,99742585440,6,1⟩,⟨159,186,6320,7400,97912928086,1,1⟩],
+  [⟨16,156,3003,6200,102233542115,6,1⟩,⟨157,186,6240,7400,101598147018,1,1⟩],
+  [⟨17,161,3069,6400,108964215498,6,1⟩,⟨162,186,6440,7400,105354301006,1,1⟩],
+  [⟨17,161,3135,6400,112838353244,6,1⟩,⟨162,186,6440,7400,109181218216,1,1⟩],
+  [⟨17,164,3201,6520,121410113197,6,1⟩,⟨165,186,6560,7400,115541058681,1,1⟩],
+  [⟨18,172,3267,6840,131181986132,8,1⟩,⟨173,186,6880,7400,119581517118,1,1⟩],
+  [⟨18,174,3333,6920,137098994816,8,1⟩,⟨175,186,6960,7400,123693329948,1,1⟩],
+  [⟨18,178,3399,7080,144717226244,8,1⟩,⟨179,186,7120,7400,127876289669,1,1⟩],
+  [⟨19,186,3465,7400,155782214809,8,1⟩],
+  [⟨19,183,3531,7280,158438074061,8,1⟩,⟨184,186,7320,7400,136454780388,1,1⟩],
+  [⟨19,179,3597,7120,160153501542,8,1⟩,⟨180,186,7160,7400,140849858513,1,1⟩],
+  [⟨20,183,3663,7280,168703514831,8,1⟩,⟨184,186,7320,7400,145315178691,1,8⟩],
+  [⟨20,180,3729,7160,171240722886,8,1⟩,⟨181,186,7200,7400,149850498272,1,8⟩],
+  [⟨20,178,3795,7080,174606252792,8,1⟩,⟨179,186,7120,7400,154455568794,1,8⟩],
+  [⟨21,184,3861,7320,185676608717,12,8⟩,⟨185,186,7360,7400,159130136294,8,8⟩],
+  [⟨21,181,3927,7200,188198024312,12,8⟩,⟨182,186,7240,7400,163873941599,8,8⟩],
+  [⟨21,175,3993,6960,187494063281,12,1⟩,⟨176,186,7000,7400,168686720589,1,12⟩],
+  [⟨22,175,4059,6960,192877215802,12,1⟩,⟨176,186,7000,7400,173568204428,1,12⟩],
+  [⟨22,168,4125,6680,190609781685,12,1⟩,⟨169,186,6720,7400,178518119780,1,12⟩],
+  [⟨22,162,4191,6440,189065126959,12,1⟩,⟨163,186,6480,7400,183536189005,1,12⟩],
+  [⟨23,162,4257,6440,194208446062,12,1⟩,⟨163,186,6480,7400,188622130333,1,12⟩],
+  [⟨23,153,4323,6080,188524416076,12,1⟩,⟨154,186,6120,7400,193775658024,1,12⟩],
+  [⟨23,143,4389,5680,180996084184,12,1⟩,⟨144,186,5720,7400,205516180816,1,12⟩],
+  [⟨24,138,4455,5480,179202928273,12,1⟩,⟨139,186,5520,7400,216374049625,1,12⟩],
+  [⟨24,126,4521,5000,167820344686,12,1⟩,⟨127,186,5040,7400,234093626167,1,12⟩],
+  [⟨24,114,4587,4587,156887984116,12,1⟩,⟨115,186,4587,7400,253556679084,8,20⟩],
+  [⟨25,95,4653,4653,150819570422,20,1⟩,⟨96,186,4653,7400,260025934241,12,20⟩],
+  [⟨25,62,4719,4719,135546850645,20,1⟩,⟨63,186,4719,7400,266572763025,12,20⟩],
+  [⟨25,26,4785,4785,116811459847,20,20⟩,⟨27,48,4785,4785,130968081830,20,8⟩,⟨49,186,4785,7400,273196799783,20,20⟩],
+  [⟨26,90,9163,9163,218873326500,32,53⟩,⟨91,186,4851,7400,279897675179,12,20⟩],
+  [⟨26,185,7830,7830,250931682819,20,53⟩,⟨186,186,7400,7400,243149847218,20,20⟩],
+  [⟨26,172,7935,7935,251690736039,20,53⟩,⟨173,186,6880,7400,249805169039,20,32⟩],
+  [⟨27,157,8041,8041,251057924379,20,53⟩,⟨158,186,6280,7400,269405239230,12,32⟩],
+  [⟨27,140,8146,8146,248875643802,32,53⟩,⟨141,186,5600,7400,293846367533,12,53⟩]]
+def far : List (List Window) := [
+  [⟨1,104,0,0,0,0,0⟩],
+  [⟨2,104,0,0,0,0,0⟩],
+  [⟨2,104,0,0,0,0,0⟩],
+  [⟨2,104,0,0,0,0,0⟩],
+  [⟨3,104,0,0,0,0,0⟩],
+  [⟨3,104,0,0,0,0,0⟩],
+  [⟨3,104,0,0,0,0,0⟩],
+  [⟨4,104,0,0,0,0,0⟩],
+  [⟨4,104,0,0,0,0,0⟩],
+  [⟨4,104,0,0,0,0,0⟩],
+  [⟨5,104,0,0,0,0,0⟩],
+  [⟨5,104,0,0,0,0,0⟩],
+  [⟨5,104,0,0,0,0,0⟩],
+  [⟨6,104,0,0,0,0,0⟩],
+  [⟨6,104,0,0,0,0,0⟩],
+  [⟨6,104,0,0,0,0,0⟩],
+  [⟨7,104,0,0,0,0,0⟩],
+  [⟨7,104,0,0,0,0,0⟩],
+  [⟨7,104,0,0,0,0,0⟩],
+  [⟨8,104,0,0,0,0,0⟩],
+  [⟨8,104,0,0,0,0,0⟩],
+  [⟨8,104,0,0,0,0,0⟩],
+  [⟨9,104,0,0,0,0,0⟩],
+  [⟨9,104,0,0,0,0,0⟩],
+  [⟨9,104,1617,4120,20176846496,4,1⟩],
+  [⟨10,104,1683,4120,21227478510,4,1⟩],
+  [⟨10,104,1749,4120,22304572561,4,1⟩],
+  [⟨10,104,1815,4120,23408321885,4,1⟩],
+  [⟨11,104,1881,4120,24538885950,4,1⟩],
+  [⟨11,104,1947,4120,25696392754,4,1⟩],
+  [⟨11,104,2013,4120,26880940977,4,1⟩],
+  [⟨12,104,2079,4120,28092602003,4,1⟩],
+  [⟨12,104,2145,4120,29331421795,4,1⟩],
+  [⟨12,104,2211,4120,30597422649,4,1⟩],
+  [⟨13,104,2277,4120,31890604809,4,1⟩],
+  [⟨13,104,2343,4120,33210947973,4,1⟩],
+  [⟨13,104,2409,4120,34558412674,4,1⟩],
+  [⟨14,104,2475,4120,35932941559,4,1⟩],
+  [⟨14,104,2541,4120,37334460565,4,1⟩],
+  [⟨14,104,2607,4120,38762879999,5,1⟩],
+  [⟨15,104,2673,4120,40218095527,5,1⟩],
+  [⟨15,104,2739,4120,41699989090,5,1⟩]]
+theorem valid : Trimmed climb12 186 80 :=
+  trimTest.sound (M:=home) (N:=far) (by decide +kernel)
+end Passclimb12
+end Aster71.Tests
 end

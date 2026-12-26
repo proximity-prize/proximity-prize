@@ -1,80 +1,30 @@
-import ProximityPrize.SubmissionLower.DoubleStore
-
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 16000
+-- PairList10_22
+import ProximityPrize.SubmissionLower.HingeEdges
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.DoubleCut
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open Layers Raw Census
-open scoped Classical Pointwise
-local notation "Coord" => Fin 4
-
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ : ℕ}
-  {F G H Q R : Form k} {x y : Shape} {α β : k}
-local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
-local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
-
-
-
-open Hinge (pool inside charge space)
-
-open Banner
-variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
-  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
-  {π : Labels k →ₗ[k] Labels k}
-local notation "LC" => Polynomial.C (R:=Form k)
-local notation "LV" => (Polynomial.X : Labels k)
-def creditC (l a w z q₀ r₀ b u n L h : ℕ) :=
-  (l+1)*(n*count a w z q₀+L*count (a-b) (w-u) (z-2) (q₀-r₀)+131071*degree (a-b) (w-u) (z-2) (q₀-r₀)+
-    h*depth (a-b) (w-u) (z-2) (q₀-r₀))+h*poles (a-b) (w-u) (z-2) (q₀-r₀)
-
-def debitC (l a w z q₀ r₀ b u n h δ c : ℕ) :=
-  (l+1)*(n*count (a-b) (w-u) (z-2) (q₀-r₀)+131071*degree a w z q₀+h*depth a w z q₀+262144*δ+c)+h*poles a w z q₀
-
-
-theorem residual_columnsC {L : ℕ} (hn : L+131071*(a-b)≤n) (w z q₀ h : ℕ) :
-    (n+h*a)*count (a-b) w z q₀ =
-      Hinge.space (a-b) w z q₀ (131071+h) (n+h*a-L)+(131071+h)*degree (a-b) w z q₀+L*count (a-b) w z q₀ := by
-  have he : (131071+h)*(a-b) ≤ n+h*a-L := by
-    rw [add_mul]
-    have := Nat.mul_le_mul_left h (Nat.sub_le a b)
-    omega
-  rw [←linear_exactC he,←add_mul,Nat.sub_add_cancel (by omega)]
-
-variable [Fintype ι] [CharP k 2130706433]
-
-theorem archive_surplusC (hh : Raw.Atom R H) (hD : 0<D.natDegree)
-    (hl : a≤l)
-    (ht : H ∈ cell k H.totalDegree (Raw.index H) 2 r₀)
-    (hp : ∀ P ∈ shelf k l a w z q₀,π P ∈ shelf k l a w z q₀)
-    (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
-    (hM : MeterC H.totalDegree (Raw.index H) a w z q₀ r₀ m e δ)
-    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
-    (hg : debitC l a w z q₀ r₀ H.totalDegree (Raw.index H) n D.natDegree δ c <
-      creditC l a w z q₀ r₀ H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
-    (l+1)*c+(l+1)*Hinge.space (a-H.totalDegree) (w-Raw.index H) (z-2) (q₀-r₀)
-      (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
-      finrank k (store pin msg (fun i => m-e*μ i) H D π l a w z q₀ r₀ (131071+D.natDegree)
-        (n+D.natDegree*a)) := by
-  let h := D.natDegree
-  let L := altitude (131071+h) H
-  let b := H.totalDegree
-  let u := Raw.index H
-  have h₁ := linear_lowerC a w z q₀ (131071+h) (n+h*a)
-  have h₂ := residual_columnsC hn (w-u) (z-2) (q₀-r₀) h
-  have h₃ := exact_rank hD (show a≤a from le_rfl) hl w z q₀
-  have h₄ := exact_rank hD (show a-b≤a from Nat.sub_le _ _) hl (w-u) (z-2) (q₀-r₀)
-  have h₅ := reserve_boundC hM ht hh hf hc (131071+h) (n+h*a)
-  have h₆ := store_rank hh hD hM.size hM.width hM.cap hM.joint ht hp pin msg (fun i => m-e*μ i)
-    (131071+h) (n+h*a)
-  exact paid (l+1) a n L h δ c _ _ _ _ _ _ (count a w z q₀) (count (a-b) (w-u) (z-2) (q₀-r₀))
-    (degree a w z q₀) (degree (a-b) (w-u) (z-2) (q₀-r₀)) (depth a w z q₀) (depth (a-b) (w-u) (z-2) (q₀-r₀))
-    (poles a w z q₀) (poles (a-b) (w-u) (z-2) (q₀-r₀)) h₁ h₂ h₃ h₄ h₅ h₆ hg
-
-
-end Aster71.DoubleCut
-end
+namespace Aster71.Swell
+def route10_22 : List Coupon := [
+    ⟨57179,24000,147400,553527833626006160320,⟨53725,614,3353674,441033390143286482⟩,⟨13097106,17836954,23267212⟩,⟨13097106,17836954,23267212⟩⟩,
+    ⟨53700,24000,135057,513239743225984678554,⟨51184,569,3627415,406362074226023025⟩,⟨12666692,17473151,22965778⟩,⟨12666692,17473151,22965778⟩⟩,
+    ⟨50191,24000,113001,466386867808875535158,⟨48848,544,3873125,370555863317197259⟩,⟨11908662,16842987,22450922⟩,⟨11908662,16842987,22450922⟩⟩,
+    ⟨49187,24000,111238,456741328478763466202,⟨48127,516,4093675,368028911809672420⟩,⟨11836644,16783871,22403117⟩,⟨11836644,16783871,22403117⟩⟩,
+    ⟨44629,24000,131550,432999234373309308744,⟨44804,483,4384800,319593054865695860⟩,⟨12425460,17270836,22799323⟩,⟨12425460,17270836,22799323⟩⟩,
+    ⟨39504,24000,91533,366022023982872089294,⟨40649,430,4769086,268192380988019342⟩,⟨11038475,16139037,22056800⟩,⟨11038475,16139037,22056800⟩⟩,
+    ⟨36272,24000,69561,327304727078834924078,⟨38514,397,5276343,245222162492825786⟩,⟨10187863,15476163,21606673⟩,⟨10187863,15476163,21606673⟩⟩,
+    ⟨34538,24000,61315,309784480456538386782,⟨37106,363,5708224,236530064344689745⟩,⟨9842565,15215523,21523456⟩,⟨9842565,15215523,21523456⟩⟩]
+theorem route10_22_paid : ready 22 10 2883562 route10_22=true := by decide +kernel
+theorem pair_first5x11more_5_11 : JointPlan 11 5 80000000000000000 11 5 7180000000000000 :=
+  planned (x:=4898346970) (y:=4898346970) route10_22_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first5x12more_5_10 : JointPlan 12 5 80000000000000000 10 5 6425000000000000 :=
+  planned (x:=4898346970) (y:=4898346970) route10_22_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first5x13more_5_9 : JointPlan 13 5 80000000000000000 9 5 5675000000000000 :=
+  planned (x:=4898346970) (y:=4898346970) route10_22_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first5x14more_5_8 : JointPlan 14 5 108800000000000000 8 5 4920000000000000 :=
+  planned (x:=4898346970) (y:=4898346970) route10_22_paid (by decide +kernel) (by decide +kernel)
+end Aster71.Swell
 end

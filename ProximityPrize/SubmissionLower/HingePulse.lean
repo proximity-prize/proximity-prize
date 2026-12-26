@@ -1,107 +1,204 @@
-import ProximityPrize.SubmissionLower.HingeLayer
+-- PrimeFactor
+import ProximityPrize.SubmissionLower.BevelGrid
+import ProximityPrize.SubmissionLower.HingeShift
+import ProximityPrize.SubmissionLower.BevelExact
 set_option autoImplicit false
-set_option maxHeartbeats 1000000
-namespace Aster71.Hinge
-open Finset
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Layers
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census Koala73.Protocol
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
 
-variable {a m P C R d t v w s i j k n : ℕ}
+variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
+  {k : Type} [Field k] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  {H F G D : MvPolynomial Coord E} {x : Coord → E}
+  {B : Box Coord} {b u i j m n a w q r t z l v : ℕ}
+  {f : Family} {T S : Finset K} {y : K → Coord → E} {e : K → ℕ}
+  {A C₀ σ s : ℚ}
 
-def drop (s i : ℕ) := max ((3*i+1)/2) (2*i-s)
-def pulse (s v i : ℕ) : ℕ := (v-i)-(v-drop s i)
-def loss (s v : ℕ) : ℕ := ∑ i ∈ range v,pulse s v (i+1)
+local notation "ν" => algebraMap (Polynomial k) E
 
-theorem pulse_add (s v i : ℕ) : pulse s v i + (v-drop s i) = v-i := by
-  unfold pulse drop
+
+open Tests Contact
+namespace Full
+variable (h : Full f y H b u T)
+include h
+
+theorem price_plain (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (g : Setup f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
+    (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
+    (ha : Accessible (Ideal.span {H})) (h₀ : 0 < n)
+    (he : Licensed 144500 63000 b u 0 0 0 n (117200^2) freshSum) : T.card < n := by
+  by_contra! hn
+  obtain ⟨S,hS,hs⟩ := exists_subset_card_eq hn
+  refine Licensed.deny he new hp h.toTypeCap h.active h.derivative ha
+    (by positivity) (hS.trans h.inside) hs (card_pos.mp (hs.symm ▸ h₀))
+    (fun x hx => hd x (hS hx)) (fun x hx => h.vanishes x (hS hx)) ?_
+  intro B l hb e ho hw
+  have hj := g.jets.sub (hS.trans h.inside) (le_refl (3 : Coord))
+  exact hb.scene g.rates (by decide) hj ho hw (by positivity)
+    (hb.ordinary g.rates (by decide) hj)
+
+theorem price_start (klein : Supply f.labels y 253 110 253 (compactRow k f.labels y 253) compactSum) (mini : Supply f.labels y 7619 3284 7619 (brief k f.labels y 7619) tinySum) (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (ext : Supply f.labels y 1440000 630000 1440000 (fun _ _ => True) wide_freshSum) (extprior : Prior D f.labels y 1440000 630000 0 0 0) (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
+    (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
+    (ha : Accessible (Ideal.span {H})) (hR : PolyBox k m H)
+    (hm : m ≤ 1100000000) (h₀ : 0 < n) (he : firstFee b u n) :
+    T.card < n := by
+  rcases he with he|⟨hs₀,hsmall,he⟩
+  · exact h.price_plain new g.toSetup hp hd ha h₀ he
+  have hx := mini.auxiliary (hp.narrow (by decide) (by decide) le_rfl le_rfl le_rfl)
+    h.toTypeCap h.derivative (h.coprime hd) (by decide) hs₀
+  by_contra! hn
+  obtain ⟨S,hS,hs⟩ := exists_subset_card_eq hn
+  refine openingDeny he new hp ext extprior h.toTypeCap h.active h.derivative ha
+    (peak_pos b u) (hS.trans h.inside) hs (card_pos.mp (hs.symm ▸ h₀))
+    (fun x hx => hd x (hS hx)) (fun x hx => h.vanishes x (hS hx)) ?_
+  intro B l hb e ho hw
+  have hj := g.jets_at (hS.trans h.inside)
+  have modes : ∃ F, F ∉ Ideal.span {H} ∧ F.totalDegree ≤ 7652 ∧ WeightCap Fin.val 3284 F ∧
+      (decide (90 ≤ u ∧ 201 ≤ b) = true → 175 ≤ vRate u ∧ 400 ≤ sRate b u ∧
+        F.totalDegree ≤ 253 ∧ WeightCap Fin.val 110 F) ∧
+      ShortEq k F ∧ ∀ x ∈ S,eval (y x) F = 0 := by
+    by_cases hot : 90 ≤ u ∧ 201 ≤ b
+    · obtain ⟨G,hG,hdeg,hfw,hsf,hv⟩ := klein.compactAux
+        (hp.narrow (by decide) (by decide) le_rfl le_rfl le_rfl)
+        h.toTypeCap h.derivative (h.coprime hd) (by decide) (hsmall hot)
+      exact ⟨G,hG,hdeg.trans (by decide),hfw.mono (by decide),
+        fun _ => ⟨by unfold vRate;omega,by unfold sRate;omega,hdeg,hfw⟩,
+        hsf,fun x hm => hv _ (h.inside (hS hm))⟩
+    obtain ⟨G,hG,hdeg,hfw,hsf,hv⟩ := hx.subset (hS.trans h.inside)
+    exact ⟨G,hG,hdeg.trans (by decide),hfw,by simp [hot],hsf,hv⟩
+  obtain ⟨F,hF,hdeg,hfw,hcut,hsf,hv⟩ := modes
+  refine hb.scene g.rates (by decide) hj ho hw (peak_pos b u).le ?_
+  unfold peakFee
+  split
+  · rename_i hu
+    obtain ⟨κ₀,hι⟩ := g.properties.inclusion
+    have hn' := g.properties.length
+    have hx' := g.rates.bounds.2.2.1
+    have hs' := hb.small
+    exact hj.wide_reduced hb.speed hι g.properties.deriv g.properties.char g.rates
+      (by omega) g.properties.upper g.rates.ceiling hb.scale hb.multiple
+      (hb.speed.vertical.trans hb.room.flat.le)
+      (by unfold sRate vRate;omega) (by unfold vRate;omega) (by unfold sRate vRate;omega)
+      hb.law hb.deg hb.indexSpeed (by unfold sRate vRate;omega) hb.active hb.small hu.2 hb.prime hR hm
+      ⟨F,hF,hdeg,hfw,hcut,hsf,hv⟩
+  exact hb.solid g.rates g.properties hj hR hm ⟨F,hF,hdeg.trans (by decide),hsf,hv⟩
+
+end Full
+end Aster71.Layers
+end
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
+
+open ProximityPrize.Benchmark Koala73.Protocol
+variable {fam : Family} {ρ : K →+* k} {z : K}
+
+variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {δ : ℕ}
+
+local notation "jets" => fieldJet E ρ fam
+
+open Tests
+variable {p q : ℕ}
+
+
+structure Launch (ρ : K →+* k) (fam : Family) (F : Form k) (E : Type) [Field E]
+    [Algebra (Polynomial k) E] : Prop where
+  ne : F ≠ 0
+  low : F.totalDegree ≤ 217
+  thin : Raw.index F ≤ 93
+  head : altitude 132042 F < 161*178382
+  vanishes : ∀ z ∈ fam.labels,eval (fieldJet E ρ fam z) (MvPolynomial.map (algebraMap (Polynomial k) E) F) = 0
+
+theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132042) :
+    ∃ F : Form k,Launch ρ fam F E := by
+  obtain ⟨F,hF,hn⟩ := JointSeed.Entry.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
+  obtain ⟨hp,ha⟩ := mem_vault.mp hF
+  obtain ⟨hb,hh⟩ := (physical_iff (by decide)).mp hp
+  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 26 ≤ 93) hb)
+  refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_⟩⟩
+  rw [←aeval_eq_eval,←thick_one]
+  exact sample_order (j:=0) (g:=46340) hz (fit z hz) (by decide)
+    (by rw [mul_zero,add_zero];exact hh) ha
+
+theorem Launch.higher (h : Launch ρ fam F E) : altitude 132054 F < 163*178382 := by
+  suffices altitude 132054 F ≤ 163*178382-1 by omega
+  apply altitude_iff.mpr
+  intro i hi
+  have he := ceiling 132042 F i hi
+  have hh := h.head
   omega
 
-theorem pulse_mono (s i : ℕ) (h : w≤v) : pulse s w i ≤ pulse s v i := by
-  unfold pulse drop
+theorem Launch.first (h : Launch ρ fam F E) (hc : fam.labels.card = 250700000000000000)
+    (fit : Fits fam 132042) (g : Concrete k fam jets) :
+    ∃ H, Atom F H ∧ (Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) ∧
+      primary.price (Raw.index H) < (hits fam jets H).card := by
+  by_contra! no
+  let W : Trial := ⟨2695,0,0,0,[]⟩
+  have cap (H) (hH : Atom F H) : (locus jets fam.labels H).card ≤ W.price (Raw.index H) := by
+    by_contra! hn
+    have hl : primary.price (Raw.index H) < (hits fam jets H).card := by
+      have hle : primary.price (Raw.index H) ≤ W.price (Raw.index H) :=
+        Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide))
+      exact hle.trans_lt hn
+    have hg : Excess fam jets F 1 H focusOnly := by
+      refine ⟨hH,by simpa using hH.divides,?_⟩
+      rw [sites_one]
+      exact hl
+    have hd := Reserve.one (W:=focusOnly) fam jets F rfl rfl
+    have hq := fun x hx => (site_mem.mp (show x ∈ sites fam jets 1 H from hx)).1.2
+    have hx := (degree_factor h.ne hH.divides).trans h.low
+    have hi := (index_factor h.ne hH.divides).trans h.thin
+    have hu : PolyBox k (161*178382) (toE H) :=
+      polyBox_map (altitude_iff.mp ((altitude_factors _ h.ne hH.divides).trans h.head.le))
+    obtain ⟨hf,ha,_⟩ := PassfocusOnly.valid.focus g hg.incidence hd.prior hq hg.positive
+      (by change H.totalDegree+0≤220;omega) (by change Raw.index H+0≤95;omega)
+      hu (by decide) hg.large.le
+    have low := hf.low
+    have he : broad.limit (Raw.index H) < H.totalDegree := by
+      by_contra! hh
+      have small : Raw.index H ≤ 12 := by
+        by_contra! hbig
+        have hu : broad.limit (Raw.index H) = 0 := by
+          unfold broad Trial.limit
+          rw [List.getElem?_eq_none (by simp;omega)]
+          rfl
+        exact hH.degree_pos.not_ge (hh.trans hu.le)
+      exact (no H hH ⟨small,hh⟩).not_gt hl
+    have Hstart := initialScan.sound launched low low hi (index_le_degree H) he hx
+    have hp : 0<firstRate (Raw.index H) := by unfold firstRate;positivity
+    have hh := hf.price_start (compact_supply ρ fam (fun {_} hz => fit _ hz)) (tiny_supply ρ fam (fun {_} hz => fit _ hz)) (early_supply Biv.launch_surplus ρ fam (fun {_} hz => fit _ hz))
+      (wide_early_supply Biv.wide_launch_surplus ρ fam (fun {_} hz => fit _ hz))
+      (by rw [map_one];exact Prior.none ..) g hd.prior hq ha hu (by decide) hp Hstart
+    rw [sites_one] at hh
+    exact hn.not_ge hh.le
+  have ht := spread W h.ne g.jets.values cap
+  have he : locus jets fam.labels F = fam.labels := filter_true_of_mem h.vanishes
+  rw [he,hc] at ht
+  change 250700000000000000 ≤ F.totalDegree+2695*Raw.index F*1000000000000 at ht
+  have := h.low
+  have := h.thin
   omega
 
-theorem extend (s v n : ℕ) (h : v≤n) :
-    (∑ i ∈ range n,pulse s v (i+1)) = loss s v := by
-  unfold loss
-  symm
-  refine sum_subset (range_mono h) ?_
-  intro i _ hi
-  simp only [mem_range] at hi
-  unfold pulse
-  omega
-
-theorem loss_mono (s : ℕ) (h : w≤v) : loss s w ≤ loss s v := by
-  rw [←extend s w v h,loss]
-  exact sum_le_sum fun i _ => pulse_mono _ _ h
-
-theorem loss_lip (s v w : ℕ) : loss s v ≤ loss s w + v*(v-w) := by
-  by_cases hv : v≤w
-  · exact (loss_mono s hv).trans (Nat.le_add_right _ _)
-  rw [←extend s w v (by omega),loss]
-  have h : v*(v-w) = ∑ _i ∈ range v,(v-w) := by simp
-  rw [h,←sum_add_distrib]
-  refine sum_le_sum fun i _ => ?_
-  unfold pulse drop
-  omega
-
-def triangle (v : ℕ) := ∑ i ∈ range v, (v-i)
-
-theorem triangle_twice (v : ℕ) : 2 * triangle v = v*(v+1) := by
-  induction v with
-  | zero => simp [triangle]
-  | succ v ih =>
-    have h : triangle (v+1) = triangle v + (v+1) := by
-      unfold triangle
-      rw [sum_range_succ',Nat.add_comm _ (v+1-0),Nat.sub_zero,Nat.add_comm (v+1)]
-      simp
-    rw [h,Nat.mul_add,ih]
-    ring
-
-theorem budget_loss (s v : ℕ) : loss s v ≤ triangle (v-1) := by
-  have h : (∑ i ∈ range v,(v-(i+1))) = triangle (v-1) := by
-    cases v with
-    | zero => simp [triangle]
-    | succ v => rw [sum_range_succ];simp [triangle]
-  rw [←h,loss]
-  refine sum_le_sum fun i _ => ?_
-  exact Nat.sub_le _ _
-
-theorem loss_split (s v n : ℕ) (hn : v+s≤2*(n+1)) :
-    loss s v + ∑ i ∈ range n,(v-drop s (i+1)) = triangle (v-1) := by
-  have hh : (∑ i ∈ range n,(v-drop s (i+1))) =
-      ∑ i ∈ range v,(v-drop s (i+1)) := by
-    by_cases h : n ≤ v
-    · refine sum_subset (range_mono h) ?_
-      intro i _ hi
-      simp only [mem_range] at hi
-      unfold drop
-      omega
-    symm
-    refine sum_subset (range_mono (show v≤n by omega)) ?_
-    intro i _ hi
-    simp only [mem_range] at hi
-    unfold drop
-    omega
-  rw [hh,loss,←sum_add_distrib]
-  simp only [pulse_add]
-  cases v with
-  | zero => simp [triangle]
-  | succ v => rw [sum_range_succ];simp [triangle]
-
-def gross (m R t x : ℕ) :=
-  min (m+1+R-(3*(x+2*t)+1)/2) (m+1+2*R-2*(x+2*t))
-
-theorem edge_adjust (ht : t≤R) (ha : P+t ≤ a) (x : ℕ) :
-    payout a m P R x t + (m+P+R-(a+2*t)-drop (R-t) x) =
-      gross m R t x := by
-  unfold payout drop gross
-  omega
-
-theorem row_adjust (ht : t≤R) (ha : P+t ≤ a)
-    (hn : m+P+R-(a+2*t)+(R-t)≤2*(C+R-t+1)) :
-    (∑ i ∈ range (C+R-t),payout a m P R (i+1) t)
-        + triangle (m+P+R-(a+2*t)-1) =
-      (∑ i ∈ range (C+R-t),gross m R t (i+1)) + loss (R-t) (m+P+R-(a+2*t)) := by
-  rw [←loss_split (R-t) (m+P+R-(a+2*t)) _ hn, Nat.add_comm (loss _ _),
-    ←Nat.add_assoc,←sum_add_distrib]
-  simp only [edge_adjust ht ha]
-
-end Aster71.Hinge
+end Aster71.Contact
+end

@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.SixBoost
 import ProximityPrize.SubmissionLower.LinearGraph
 set_option autoImplicit false
 set_option Elab.async true
@@ -12,9 +11,9 @@ noncomputable section
 namespace Aster71.Tests
 open Layers Raw Census
 theorem priceSixteen :
-    564400000000000*firstCost 15 4 + discard 16 6 ≤ (sixBudget : ℚ) := by
+    564400000000000*firstCost 15 4 + discard 16 6 ≤ (income 16 6 : ℚ) := by
   have h : 564400000000000*180*(6*15*4^2)+fee 16 6 16 6 ≤
-      720*sixBudget+564400000000000*180*(3*4^3) := by decide +kernel
+      720*income 16 6+564400000000000*180*(3*4^3) := by decide +kernel
   have hh := graph_cleared h
   push_cast at hh
   unfold firstCost
@@ -34,7 +33,7 @@ local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) 
 
 theorem PrimeCase.close_sixteen (hh : PrimeCase fam y R H)
     (table : Concrete k fam y) (seed : Seed fam y R)
-    (hi : Raw.index H = 6) (hl : 4 ≤ H.totalDegree) (hr : H.totalDegree ≤ 16)
+    (hi : Raw.index H = 6) (hl : 2 ≤ H.totalDegree) (hr : H.totalDegree ≤ 16)
     (ht : Clipped.endWeight (toE H) ≤ 1)
     (hd : pderiv 2 (pderiv 3 (toE H)) = 0) : False := by
   let m := max 4 (H.totalDegree-1)
@@ -50,7 +49,8 @@ theorem PrimeCase.close_sixteen (hh : PrimeCase fam y R H)
   have hb : H.totalDegree = 16 := by omega
   have hm : m = 15 := by unfold m;omega
   rw [hi,hb,hm] at hf
-  apply (hh.toRich.boost_six table seed hb hi).not_ge
+  apply hh.large.not_ge
+  rw [hb,hi]
   exact (Nat.cast_le (α:=ℚ)).mp (hf.trans (by simpa only [Nat.cast_ofNat] using priceSixteen))
 
 end Aster71.Contact

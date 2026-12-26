@@ -33,7 +33,7 @@ variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
 variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : ℕ}
   [Infinite E]
 
-theorem Trace.closed (h : Trace B₀ D T j₀ l s v₀ 78750)
+theorem Trace.closed (h : Trace B₀ D T j₀ l s v₀ 79000)
     (hjet : JetData f ι (ν Polynomial.X) d j₀ T 3 n)
     (hlaw : R ∈ D) (hsep : pderiv 3 R ∉ D)
     (hreg : ∀ z ∈ T, (scalarMotion d R).Regular d (j₀ z))
@@ -67,7 +67,7 @@ theorem Trace.closed (h : Trace B₀ D T j₀ l s v₀ 78750)
       ((he z hz).trans (he y hy).symm)
     refine h.excess (load_unit h.dim_eq ?_)
     rw [le_div_iff₀ (by positivity)]
-    exact_mod_cast (show T.card*l ≤ 78750 from
+    exact_mod_cast (show T.card*l ≤ 79000 from
       (Nat.mul_le_mul_right l ht).trans (by omega))
   obtain ⟨hd',hx,_⟩ := hr.bounds
   obtain ⟨y,hy,hy',q,hq,hq'⟩ := hδ.pair (b:=b) hjet.constant hjet.unit

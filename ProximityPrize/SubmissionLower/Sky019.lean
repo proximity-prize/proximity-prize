@@ -5,480 +5,6 @@ set_option autoImplicit false
 set_option Elab.async true
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
-/- IrisPlane -/
-section
-set_option maxHeartbeats 1250000
-noncomputable section
-open Polynomial Finset Module
-open scoped Polynomial.Bivariate
-namespace Iris71.Plane
-variable {k E : Type*} [Field k] [Field E] [Algebra k E]
-variable {α β : E} {F : k[X][Y]} {d w : ℕ}
-theorem total_Y : total (Polynomial.X : k[X][Y]) = 1 := by
-  have hx : (C (Polynomial.X : k[X])) ≠ 0 := by simp
-  change (eval₂ (mapRingHom C) (C (Polynomial.X : k[X]) * Polynomial.X) (Polynomial.X : k[X][Y])).natDegree = 1
-  rw [eval₂_X,natDegree_mul hx X_ne_zero,natDegree_C,natDegree_X]
-theorem total_one : total (1 : k[X][Y]) = 0 := by simp [total]
-theorem scalar_data (hp : Prime F) (hc : F.coeff 0 = 0)
-    (hF : aevalAeval α β F = 0) :
-    F.natDegree = 1 ∧ total F = 1 ∧ β = 0 := by
-  obtain ⟨G,hg⟩ := Polynomial.X_dvd_iff.mpr hc
-  have hu := (hp.irreducible.isUnit_or_isUnit hg).resolve_left
-    (fun h => by simpa using natDegree_eq_zero_of_isUnit h)
-  have hu' := hu.map (aevalAeval (R := k) α β)
-  rw [hg,map_mul,aevalAeval_Y] at hF
-  rw [hg, natDegree_mul X_ne_zero hu.ne_zero,natDegree_X,natDegree_eq_zero_of_isUnit hu,
-    total_mul X_ne_zero hu.ne_zero,total_Y]
-  have ht : total G = 0 := natDegree_eq_zero_of_isUnit (hu.map stretch)
-  exact ⟨rfl,by rw [ht], (mul_eq_zero.mp hF).resolve_right hu'.ne_zero⟩
-variable [FiniteDimensional k E]
-theorem scalar_span (hgen : Algebra.adjoin k ({α} : Set E) = ⊤)
-    (hn : finrank k E ≤ d+1) (β : E) (w : ℕ) :
-    support k α β d w = ⊤ := by
-  let F₁ : k[X][Y] := Polynomial.X-1
-  have hp : Prime F₁ := by simpa [F₁] using prime_X_sub_C (1 : k[X])
-  have hy : F₁.natDegree = 1 := by simpa [F₁] using natDegree_X_sub_C (1 : k[X])
-  have ht : total F₁ = 1 :=
-    le_antisymm ((total_sub_le _ _).trans (by rw [total_Y,total_one]; decide))
-      (hy.symm.le.trans (vertical_le_total F₁))
-  have hgen₁ : Algebra.adjoin k ({α,1} : Set E) = ⊤ := by
-    apply top_unique
-    rw [← hgen]
-    exact Algebra.adjoin_mono (by simp)
-  have htop : support k α (1 : E) d 0 = ⊤ := by
-    apply span_of_constant_ne (F := F₁) hp
-    · simp [F₁]
-    · simp [F₁]
-    · omega
-    · omega
-    · omega
-    · exact hgen₁
-    · rw [ht,hy]
-      omega
-  apply top_unique
-  rw [← htop]
-  apply Submodule.span_le.mpr
-  rintro v ⟨i,j,hij,hj,rfl⟩
-  have hv : α^i*(1 : E)^j = α^i*β^0 := by simp
-  exact Submodule.subset_span ⟨i,0,by omega,Nat.zero_le _,hv⟩
-theorem interpolation (hp : Prime F) (hF : aevalAeval α β F = 0)
-    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
-    (hd : total F+w ≤ d+F.natDegree+1)
-    (hgen : Algebra.adjoin k ({α,β} : Set E) = ⊤)
-    (hn : finrank k E + 2*total F*F.natDegree <
-      d*F.natDegree + w*(total F-F.natDegree) + F.natDegree^2 + 2*total F + F.natDegree) :
-    support k α β d w = ⊤ := by
-  by_cases hc : F.coeff 0 = 0
-  · obtain ⟨h₁,h₂,rfl⟩ := scalar_data hp hc hF
-    rw [h₁,h₂] at hn
-    apply scalar_span _ (by omega)
-    apply top_unique
-    rw [← hgen]
-    apply Algebra.adjoin_le
-    intro x hx
-    rcases hx with rfl|hx
-    · exact Algebra.subset_adjoin (Set.mem_singleton _)
-    · rw [Set.mem_singleton_iff] at hx
-      rw [hx]
-      exact zero_mem _
-  · exact span_of_constant_ne hp hc hF hy hw hd hgen hn
-end Iris71.Plane
-end
-end
-
-/- IrisRectDegree -/
-section
-noncomputable section
-open Polynomial Finset Module
-open scoped Polynomial.Bivariate
-namespace Iris71.Rect
-open Plane
-variable {k : Type*} [Field k] {F G : k[X][Y]} {d w x y : ℕ}
-def horizontal (F : k[X][Y]) := (Bivariate.swap F).natDegree
-theorem swap_coeff (F : k[X][Y]) (i j : ℕ) :
-    ((Bivariate.swap F).coeff i).coeff j = (F.coeff j).coeff i := by
-  induction F using Polynomial.induction_on' with
-  | add p q hp hq => simp only [map_add,coeff_add,hp,hq]
-  | monomial n p =>
-    rw [Bivariate.swap_monomial,coeff_mul_C,coeff_map,coeff_C_mul,coeff_X_pow]
-    by_cases h : j = n
-    · rw [h,ite_eq_left rfl,mul_one,coeff_monomial_same]
-    · rw [ite_eq_right h,mul_zero,coeff_monomial_of_ne _ h,coeff_zero]
-theorem horizontal_iff : horizontal F ≤ x ↔ ∀ i j, x < i → (F.coeff j).coeff i = 0 := by
-  constructor
-  · intro h i j hi
-    rw [← swap_coeff,coeff_eq_zero_of_natDegree_lt (h.trans_lt hi),coeff_zero]
-  · intro h
-    apply natDegree_le_iff_coeff_eq_zero.mpr
-    intro i hi
-    ext j
-    rw [swap_coeff,coeff_zero]
-    exact h _ _ hi
-theorem horizontal_coeff (F : k[X][Y]) (j : ℕ) :
-    (F.coeff j).natDegree ≤ horizontal F :=
-  natDegree_le_iff_coeff_eq_zero.mpr fun i hi => horizontal_iff.mp le_rfl i j hi
-theorem horizontal_mul (hF : F ≠ 0) (hG : G ≠ 0) :
-    horizontal (F*G) = horizontal F + horizontal G := by
-  unfold horizontal
-  rw [map_mul,natDegree_mul (by simpa using hF) (by simpa using hG)]
-theorem horizontal_mul_le (F G : k[X][Y]) :
-    horizontal (F*G) ≤ horizontal F + horizontal G := by
-  unfold horizontal
-  rw [map_mul]
-  exact natDegree_mul_le
-theorem horizontal_sub_le (F G : k[X][Y]) :
-    horizontal (F-G) ≤ max (horizontal F) (horizontal G) := by
-  unfold horizontal
-  rw [map_sub]
-  exact natDegree_sub_le _ _
-theorem horizontal_low (w : ℕ) (F : k[X][Y]) : horizontal (low w F) ≤ horizontal F := by
-  apply horizontal_iff.mpr
-  intro i j hi
-  rw [low_coeff]
-  split
-  · exact horizontal_iff.mp le_rfl i j hi
-  · exact coeff_zero _
-theorem horizontal_comm (w : ℕ) (S F G : k[X][Y]) :
-    horizontal (comm w S F G) ≤ horizontal G + horizontal F + horizontal S := by
-  rw [comm_apply]
-  apply (horizontal_sub_le _ _).trans
-  apply max_le
-  · exact (horizontal_mul_le _ _).trans ((Nat.add_le_add_left
-      ((horizontal_low w (F*S)).trans (horizontal_mul_le F S)) _).trans (by omega))
-  · exact (horizontal_mul_le _ _).trans ((Nat.add_le_add_left
-      ((horizontal_low w (G*S)).trans (horizontal_mul_le G S)) _).trans (by omega))
-def Grid (F : k[X][Y]) (d w : ℕ) : Prop := horizontal F ≤ d ∧ F.natDegree ≤ w
-theorem Grid.of_coeff (h : ∀ i j, d < i ∨ w < j → (F.coeff j).coeff i = 0) :
-    Grid F d w := by
-  refine ⟨horizontal_iff.mpr (fun i j hij => h i j (.inl hij)),?_⟩
-  apply natDegree_le_iff_coeff_eq_zero.mpr
-  intro j hj
-  ext i
-  exact (h i j (.inr hj)).trans (Polynomial.coeff_zero _).symm
-end Iris71.Rect
-end
-end
-
-/- IrisRectBasis -/
-section
-noncomputable section
-open Polynomial Finset
-open scoped Polynomial.Bivariate
-namespace Iris71.Rect
-open Plane
-def shape (d w : ℕ) : Finset (Σ _ : ℕ, ℕ) :=
-  (range (w+1)).sigma fun _ => range (d+1)
-variable {k : Type*} [Field k] {d w i j : ℕ}
-theorem mem_shape : (⟨j,i⟩ : Σ _ : ℕ, ℕ) ∈ shape d w ↔ i ≤ d ∧ j ≤ w := by
-  simp only [shape,mem_sigma,mem_range]
-  omega
-theorem shape_card : (shape d w).card = (w+1)*(d+1) := by
-  simp [shape,card_sigma]
-def build (d w : ℕ) : (↥(shape d w) → k) →ₗ[k] k[X][Y] where
-  toFun c := ∑ p : ↥(shape d w), monomial p.val.1 (monomial p.val.2 (c p))
-  map_add' c e := by simp [sum_add_distrib]
-  map_smul' a c := by
-    simp only [Pi.smul_apply,RingHom.id_apply,Finset.smul_sum]
-    refine sum_congr rfl fun p _ => ?_
-    ext i j
-    simp only [AddMonoidAlgebra.coeff_smul_apply,coeff_monomial,Finsupp.single_apply]
-    split_ifs <;> simp [Finsupp.single_apply, mul_ite]
-theorem build_coeff (c : ↥(shape d w) → k) (h : (⟨j,i⟩ : Σ _ : ℕ, ℕ) ∈ shape d w) :
-    ((build d w c).coeff j).coeff i = c ⟨⟨j,i⟩,h⟩ := by
-  change ((∑ p : ↥(shape d w), monomial p.val.1 (monomial p.val.2 (c p)) :
-    k[X][Y]).coeff j).coeff i = _
-  simp only [finsetSum_coeff]
-  rw [sum_eq_single_of_mem (⟨⟨j,i⟩,h⟩ : ↥(shape d w)) (mem_univ _)]
-  · rw [coeff_monomial_same,coeff_monomial_same]
-  · rintro ⟨⟨l,u⟩,hp⟩ _ hn
-    by_cases hl : j = l
-    · subst l
-      have hi : i ≠ u := by
-        rintro rfl
-        exact hn rfl
-      rw [coeff_monomial_same,coeff_monomial_of_ne _ hi]
-    · rw [coeff_monomial_of_ne _ hl, coeff_zero]
-theorem build_grid (c : ↥(shape d w) → k) : Grid (build d w c) d w := by
-  apply Grid.of_coeff
-  intro i j hij
-  change ((∑ p : ↥(shape d w), monomial p.val.1 (monomial p.val.2 (c p)) :
-    k[X][Y]).coeff j).coeff i = 0
-  simp only [finsetSum_coeff]
-  apply sum_eq_zero
-  rintro ⟨⟨l,u⟩,hp⟩ _
-  have := mem_shape.mp hp
-  by_cases hl : j = l
-  · subst l
-    rw [coeff_monomial_same,coeff_monomial_of_ne _ (show i ≠ u by omega)]
-  · rw [coeff_monomial_of_ne _ hl, coeff_zero]
-theorem build_zero {c : ↥(shape d w) → k} (h : build d w c = 0) : c = 0 := by
-  funext p
-  rcases p with ⟨⟨j,i⟩,hp⟩
-  rw [← build_coeff c hp,h]
-  simp
-def sample (d w u v : ℕ) : k[X][Y] →ₗ[k] (↥(shape d w) → k) where
-  toFun P p := (P.coeff (v+p.val.1)).coeff (u+p.val.2)
-  map_add' P Q := by funext p; simp
-  map_smul' a P := by funext p; simp
-theorem sample_zero {u v : ℕ} {F : k[X][Y]} (hz : sample d w u v F = 0)
-    (hd : i ≤ d) (hw : j ≤ w) : (F.coeff (v+j)).coeff (u+i) = 0 :=
-  congrFun hz ⟨⟨j,i⟩,mem_shape.mpr ⟨hd,hw⟩⟩
-end Iris71.Rect
-end
-end
-
-/- IrisRectShift -/
-section
-noncomputable section
-open Polynomial Finset Module
-open scoped Polynomial.Bivariate
-namespace Iris71.Rect
-open Plane
-variable {k E : Type*} [Field k] [Field E] [Algebra k E]
-variable {α β : E} {f : E →ₗ[k] k} {d w j : ℕ} {G F : k[X][Y]}
-def Vanish (α β : E) (f : E →ₗ[k] k) (d w : ℕ) : Prop :=
-  ∀ i j : ℕ, i ≤ d → j ≤ w → f (α^i*β^j) = 0
-theorem seq_bound (h : Vanish α β f d w) (hs : seq α β f w ≠ 0) :
-    horizontal (seq α β f w) + d + 2 ≤ (minpoly k α).natDegree := by
-  have vanish : ∀ i j, (minpoly k α).natDegree < i+d+2 →
-      ((seq α β f w).coeff j).coeff i = 0 := by
-    intro i j hij
-    rw [seq_coeff]
-    split
-    · rename_i hj
-      rw [phi_apply]
-      apply sum_eq_zero
-      intro l hl
-      rcases lt_or_ge (minpoly k α).natDegree (i+l+1) with hlt|hle
-      · rw [coeff_eq_zero_of_natDegree_lt hlt,zero_mul]
-      · rw [h l (w-j) (by omega) (by omega),mul_zero]
-    · exact coeff_zero _
-  have hsize : d+2 ≤ (minpoly k α).natDegree := by
-    by_contra! hbad
-    apply hs
-    ext i j
-    rw [vanish _ _ (by omega)]
-    simp
-  have htotal : horizontal (seq α β f w) ≤ (minpoly k α).natDegree-(d+2) :=
-    horizontal_iff.mpr fun i j hij => vanish _ _ (by omega)
-  omega
-theorem low_seq_short (hf : Vanish α β f d w) (hF : aevalAeval α β F = 0)
-    (hy : F.natDegree ≤ j) (hj : j ≤ w) (hd : horizontal F ≤ d+1) :
-    (low w (F * seq α β f w)).coeff j = 0 := by
-  rw [low_seq_coeff _ hj]
-  have h : ∀ i ∈ range (j+1), F.coeff i * phi α f (β^(w-j+i)) =
-      phi α f (aeval α (F.coeff i) * β^i * β^(w-j)) := by
-    intro i hi
-    have := mem_range.mp hi
-    rw [mul_assoc,← pow_add,add_comm i]
-    apply phi_shift_poly
-    intro m hm
-    have ht := horizontal_coeff F i
-    exact hf m _ (by omega) (by omega)
-  simp_rw [sum_congr rfl h]
-  rw [← map_sum,← sum_mul,← Plane.eval_sum (Nat.lt_succ_of_le hy),hF,zero_mul,map_zero]
-theorem low_seq_degree (hf : Vanish α β f d w) (hF : aevalAeval α β F = 0)
-    (hy : 0 < F.natDegree) (hd : horizontal F ≤ d+1) :
-    (low w (F * seq α β f w)).natDegree < F.natDegree := by
-  suffices (low w (F * seq α β f w)).natDegree ≤ F.natDegree-1 by omega
-  apply natDegree_le_iff_coeff_eq_zero.mpr
-  intro j hj
-  rcases le_or_gt j w with hjw|hjw
-  · exact low_seq_short hf hF (by omega) hjw hd
-  · rw [low_coeff,ite_eq_right hjw.not_ge]
-end Iris71.Rect
-end
-end
-
-/- IrisRectRead -/
-section
-noncomputable section
-open Polynomial Finset
-open scoped Polynomial.Bivariate
-namespace Iris71.Rect
-open Plane
-variable {k : Type*} [Field k] {F G Q : k[X][Y]} {A : k[X]} {w d x y : ℕ}
-theorem sample_divisible (hlow : ∀ j ≤ w, Q.coeff j = 0)
-    (hhigh : Q.natDegree ≤ w+y) (hdiv : ∀ j, A ∣ Q.coeff j)
-    (ht : horizontal Q ≤ d+A.natDegree)
-    (hz : sample d (y-1) A.natDegree (w+1) Q = 0) : Q = 0 := by
-  apply AddMonoidAlgebra.ext
-  apply Finsupp.ext
-  intro j
-  rw [coeff_zero]
-  by_contra hn
-  have hj : w < j := lt_of_not_ge fun h => hn (hlow j h)
-  have hj' : j ≤ Q.natDegree :=
-    le_of_not_gt fun h => hn (coeff_eq_zero_of_natDegree_lt h)
-  have hi := natDegree_le_of_dvd (hdiv j) hn
-  have hsum := (horizontal_coeff Q j).trans ht
-  have hzero := sample_zero (i := (Q.coeff j).natDegree-A.natDegree)
-    (j := j-(w+1)) hz (by omega) (by omega)
-  rw [Nat.add_sub_of_le (show w+1 ≤ j by omega),Nat.add_sub_of_le hi,coeff_natDegree] at hzero
-  exact leadingCoeff_ne_zero.mpr hn hzero
-theorem sample_multiple (hF : F ≠ 0) (hdiv : F ∣ G)
-    (hB : Grid G d w)
-    (hz : sample (d-horizontal F) (w-F.natDegree) F.leadingCoeff.natDegree F.natDegree G = 0) :
-    G = 0 := by
-  obtain ⟨H,rfl⟩ := hdiv
-  by_cases hH : H = 0
-  · simp [hH]
-  obtain ⟨hd,hw⟩ := hB
-  rw [horizontal_mul hF hH] at hd
-  rw [natDegree_mul hF hH] at hw
-  have ht := horizontal_coeff H H.natDegree
-  rw [coeff_natDegree] at ht
-  have hzero := sample_zero (i := H.leadingCoeff.natDegree) (j := H.natDegree)
-    hz (by omega) (by omega)
-  rw [coeff_mul_degree_add_degree,coeff_mul_degree_add_degree] at hzero
-  exact False.elim (mul_ne_zero
-    (leadingCoeff_ne_zero.mpr (leadingCoeff_ne_zero.mpr hF))
-    (leadingCoeff_ne_zero.mpr (leadingCoeff_ne_zero.mpr hH)) hzero)
-theorem shape_difference {n : ℕ} (hy : 0 < y) (hw : y ≤ w+1)
-    (h : (shape (d+x+2) (w+1)).card ≤ n +
-      ((shape (d+2) (w+1-y)).card + (shape (2*x) (y-1)).card)) :
-    (d+2)*y + (w+2)*x ≤ n + 2*x*y := by
-  simp only [shape_card] at h
-  have h₁ := congrArg (· * (d+2+1)) (Nat.sub_add_cancel hw)
-  rw [Nat.sub_add_cancel (show 1 ≤ y by omega)] at h
-  linarith only [h,h₁]
-end Iris71.Rect
-end
-end
-
-/- IrisRectRank -/
-section
-noncomputable section
-open Polynomial Finset Module
-open scoped Polynomial.Bivariate
-namespace Iris71.Rect
-open Plane
-variable {k E : Type*} [Field k] [Field E] [Algebra k E]
-variable {α β : E} {f : E →ₗ[k] k} {F : k[X][Y]} {d w : ℕ}
-def reading (α β : E) (f : E →ₗ[k] k) (F : k[X][Y]) (d w : ℕ) :=
-  let x := horizontal F
-  let y := F.natDegree
-  let U := sample (d+2) (w+1-y) F.leadingCoeff.natDegree y (k := k)
-  let V := sample (2*x) (y-1) (minpoly k α).natDegree (w+1) (k := k)
-  ((aevalAeval α β).toLinearMap.prod (U.prod (V.comp (comm w (seq α β f w) F)))).comp
-    (build (d+x+2) (w+1))
-theorem reading_injective (hp : Prime F) (h₀ : F.coeff 0 ≠ 0)
-    (hF : aevalAeval α β F = 0)
-    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
-    (hd : horizontal F ≤ d+1)
-    (hf : Vanish α β f d w) (hs : seq α β f w ≠ 0) :
-    Function.Injective (reading α β f F d w) := by
-  apply LinearMap.ker_eq_bot.mp
-  apply LinearMap.ker_eq_bot'.mpr
-  intro c hc
-  let x := horizontal F
-  let y := F.natDegree
-  let m := d+x+2
-  let G := build m (w+1) c
-  let Q := comm w (seq α β f w) F G
-  have hval : aevalAeval α β G = 0 := congrArg Prod.fst hc
-  have hlead : sample (d+2) (w+1-y) F.leadingCoeff.natDegree y G = 0 :=
-    congrArg (fun v => v.2.1) hc
-  have hslice : sample (2*x) (y-1) (minpoly k α).natDegree (w+1) Q = 0 :=
-    congrArg (fun v => v.2.2) hc
-  have hb : Grid G m (w+1) := build_grid c
-  have hl := low_seq_degree hf hF hy hd
-  have hv : Q.natDegree ≤ w+y := comm_vertical rfl hb.2 hl
-  have hq : horizontal Q ≤ 2*x + (minpoly k α).natDegree := by
-    have hq₀ : horizontal Q ≤ horizontal G + x + horizontal (seq α β f w) := horizontal_comm _ _ _ _
-    have h₁ := seq_bound hf hs
-    have h₂ : horizontal G ≤ d+x+2 := hb.1
-    omega
-  have hz : Q = 0 := sample_divisible (fun _ hj => comm_low hj _ _ _) hv
-    (fun j => comm_dvd hF hw hval hb.2 j f) hq hslice
-  have hne := low_mul_ne h₀ hs (seq_degree α β f w)
-  have hg := comm_kernel hp hne hl hz
-  have he : m - horizontal F = d+2 := by unfold m x; omega
-  rw [← he] at hlead
-  exact build_zero (sample_multiple hp.ne_zero hg hb hlead)
-theorem functional_bound [FiniteDimensional k E] (hp : Prime F) (h₀ : F.coeff 0 ≠ 0)
-    (hF : aevalAeval α β F = 0)
-    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
-    (hd : horizontal F ≤ d+1)
-    (hf : Vanish α β f d w) {i j : ℕ} (hj : j ≤ w) (hne : f (α^i*β^j) ≠ 0) :
-    (d+2)*F.natDegree + (w+2)*horizontal F
-      ≤ finrank k E + 2*horizontal F*F.natDegree := by
-  have hα := Algebra.IsIntegral.isIntegral (R := k) α
-  have hs := seq_nonzero hα hj hne
-  have hi := reading_injective hp h₀ hF hy hw hd hf hs
-  have h := LinearMap.finrank_le_finrank_of_injective hi
-  simp only [finrank_fintype_fun_eq_card,finrank_prod,Fintype.card_coe] at h
-  exact shape_difference hy hw h
-end Iris71.Rect
-end
-end
-
-/- IrisRectSpan -/
-section
-noncomputable section
-open Polynomial Finset Module
-open scoped Polynomial.Bivariate
-namespace Iris71.Rect
-open Plane
-variable {k E : Type*} [Field k] [Field E] [Algebra k E] [FiniteDimensional k E]
-variable {α β : E} {f : E →ₗ[k] k} {F : k[X][Y]} {d w : ℕ}
-def support (k : Type*) [Field k] [Algebra k E] (α β : E) (d w : ℕ) : Submodule k E :=
-  Submodule.span k {v | ∃ i j : ℕ, i ≤ d ∧ j ≤ w ∧ v = α^i*β^j}
-theorem span_of_constant_ne (hp : Prime F) (h₀ : F.coeff 0 ≠ 0)
-    (hF : aevalAeval α β F = 0)
-    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
-    (hd : horizontal F ≤ d+1)
-    (hgen : Algebra.adjoin k ({α,β} : Set E) = ⊤)
-    (hn : finrank k E + 2*horizontal F*F.natDegree <
-      (d+2)*F.natDegree + (w+2)*horizontal F) :
-    support k α β d w = ⊤ := by
-  apply Submodule.dualAnnihilator_eq_bot_iff.mp
-  apply (Submodule.eq_bot_iff _).mpr
-  intro f hf
-  have hv : Vanish α β f d w := fun i j hi hj =>
-    (Submodule.mem_dualAnnihilator f).mp hf _
-      (Submodule.subset_span ⟨i,j,hi,hj,rfl⟩)
-  apply zero_functional hp hF hy hw hgen
-  intro i j hj
-  by_contra h
-  exact hn.not_ge (functional_bound hp h₀ hF hy hw hd hv hj h)
-theorem interpolation (hp : Prime F) (hF : aevalAeval α β F = 0)
-    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
-    (hd : horizontal F ≤ d+1)
-    (hgen : Algebra.adjoin k ({α,β} : Set E) = ⊤)
-    (hn : finrank k E + 2*horizontal F*F.natDegree <
-      (d+2)*F.natDegree + (w+2)*horizontal F) :
-    support k α β d w = ⊤ := by
-  by_cases hc : F.coeff 0 = 0
-  · obtain ⟨h₁,h₂,rfl⟩ := scalar_data hp hc hF
-    have h₃ : horizontal F = 0 := by
-      obtain ⟨G,hg⟩ := Polynomial.X_dvd_iff.mpr hc
-      have hu := (hp.irreducible.isUnit_or_isUnit hg).resolve_left
-        (fun h => by simpa using natDegree_eq_zero_of_isUnit h)
-      rw [hg,horizontal_mul X_ne_zero hu.ne_zero]
-      unfold horizontal
-      rw [Bivariate.swap_Y,natDegree_C,natDegree_eq_zero_of_isUnit (hu.map Bivariate.swap)]
-    rw [h₁,h₃] at hn
-    have hgen₀ : Algebra.adjoin k ({α} : Set E) = ⊤ := by
-      apply top_unique
-      rw [← hgen]
-      apply Algebra.adjoin_le
-      intro x hx
-      rcases hx with rfl|hx
-      · exact Algebra.subset_adjoin (Set.mem_singleton _)
-      · rw [Set.mem_singleton_iff] at hx
-        rw [hx]
-        exact zero_mem _
-    apply top_unique
-    rw [← Plane.scalar_span hgen₀ (show finrank k E ≤ d+1 by omega) (0 : E) w]
-    apply Submodule.span_le.mpr
-    rintro v ⟨i,j,hij,hj,rfl⟩
-    exact Submodule.subset_span ⟨i,j,by omega,hj,rfl⟩
-  · exact span_of_constant_ne hp hc hF hy hw hd hgen hn
-end Iris71.Rect
-end
-end
-
 /- IrisRectSection -/
 section
 noncomputable section
@@ -865,9 +391,9 @@ structure Caps (u n n' H : ℚ) : Prop where
   height : 0 ≤ H
   cap : u*n' ≤ 49/1000*p
 inductive Price (n n' H N : ℚ) : Prop where
-  | value (bound : N ≤ 10281*H)
+  | value (bound : N ≤ 10284*H)
   | seed (bound : N ≤ p*3*n/1000+n')
-  | rectangle (bound : N ≤ 10281/1000*(9*n*n'/1000+1000*H))
+  | rectangle (bound : N ≤ 10284/1000*(9*n*n'/1000+1000*H))
   | relation {a j δ : ℚ}
       (ha : 1 ≤ a) (hj : 1 ≤ j) (hn : Rect.Narrow 9 v 1000 n a j)
       (hd : δ*n ≤ (a*j+a+j)*(a*n'+j*H))
@@ -881,15 +407,15 @@ theorem Caps.small (h : Caps u n n' H) : n' ≤ 980/171*p := by
 theorem Caps.loss (h : Caps u n n' H) : 10516*H ≤ 600000000*(41/20000)*u*H :=
   mul_le_mul_of_nonneg_right (by linarith only [h.time]) h.height
 theorem Caps.rectangle (h : Caps u n n' H) :
-    10281/1000*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
-  have h₀ : 10281/1000*9*n'/1000 ≤ μ u * p := by
+    10284/1000*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
+  have h₀ : 10284/1000*9*n'/1000 ≤ μ u * p := by
     apply le_trans _ (mul_le_mul_of_nonneg_right (le_max_left _ _) p_pos.le)
     rw [div_mul_eq_mul_div _ u p]
     apply (le_div_iff₀ h.pos).mpr
     linarith only [h.cap,p_pos]
   unfold bill error
   linarith only [mul_le_mul_of_nonneg_right h₀ h.degree.le,h.loss,h.reverse,h.height,h.degree]
-theorem Caps.value (h : Caps u n n' H) : 10281*H ≤ bill u n n' H := by
+theorem Caps.value (h : Caps u n n' H) : 10284*H ≤ bill u n n' H := by
   apply le_trans _ h.rectangle
   linarith only [mul_nonneg h.degree.le h.reverse]
 theorem Caps.seed (h : Caps u n n' H) : p*3*n/1000+n' ≤ bill u n n' H := by
@@ -945,10 +471,10 @@ section
 namespace Iris71.Dual
 open Census
 def θ : ℚ := 28896/88024
-def A : ℚ := 3072000/88024
-def B : ℚ := 264800/88024
+def A : ℚ := 3120000/88024
+def B : ℚ := 276800/88024
 def V : ℚ := 92151602049024/682029720077824
-def E₁ : ℚ := 16834/1000
+def E₁ : ℚ := 16559/1000
 def E₂ : ℚ := 404/27
 def gap : ℚ := 41/20000
 def norm (E : ℚ) := 4*B*V*E
@@ -970,10 +496,10 @@ structure Frame (P : Phase) (E : ℚ) : Prop where
   early : 3*P.early*(23/5000:ℚ)*(171/20000-gap) ≤ P.late*(171/20000:ℚ)^2
   late : 3*P.late*(23/5000:ℚ)*(261/20000-gap) ≤ P.late*(261/20000:ℚ)^2
   eta : P.late*p*norm E*E ≤ 3*gap*scale
-  cap : (7854/200)*reverseNorm E*E ≤ 49/1000*p*gap
-  forward : (7854/200)*norm E*E ≤ 17/2000*p*gap
-  line : P.L₀+94640*θ ≤ P.L
-  high : 2*max (94640+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
+  cap : (7995/200)*reverseNorm E*E ≤ 49/1000*p*gap
+  forward : (7995/200)*norm E*E ≤ 17/2000*p*gap
+  line : P.L₀+94620*θ ≤ P.L
+  high : 2*max (94620+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
 theorem frame_first : Frame first E₁ := by
   constructor <;> norm_num [first,E₁,A,B,V,θ,norm,reverseNorm,gap,p,scale,val,unit,
     Certificate.rat,max_def]
@@ -1053,14 +579,14 @@ theorem Frame.eta_bill (h : Frame P E) (ha : Active z r) {n : ℚ} (hn : 0 ≤ n
   linarith only [h₁,h₂]
 theorem Frame.census_caps (h : Frame P E) (ha : val 900000 < z.t)
     {n n' H : ℚ} (hn : 0 < n) (hn' : 0 ≤ n') (hh : 0 ≤ H)
-    (hcap : (z.t-9/20000)*gap*n' ≤ (7854/200)*reverseNorm E*E) :
+    (hcap : (z.t-9/20000)*gap*n' ≤ (7995/200)*reverseNorm E*E) :
     Caps (z.t-9/20000) n n' H := by
   norm_num [val,unit,Certificate.rat] at ha
   refine ⟨by linarith only [ha],hn,hn',hh,?_⟩
   apply le_of_mul_le_mul_right _ gap_pos
   linarith only [hcap,h.cap]
 theorem Frame.census_forward (h : Frame P E) (ha : val 900000 < z.t)
-    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ (7854/200)*norm E*E) : n < p := by
+    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ (7995/200)*norm E*E) : n < p := by
   norm_num [val,unit,Certificate.rat] at ha
   have hh := hcap.trans h.forward
   unfold gap at hh
@@ -1076,7 +602,7 @@ structure Charged (P : Phase) (z : Entry) : Prop extends z.Basic where
   inside : val P.s * z.Q ≤ z.H
   front : z.G/2 ≤ z.H
   reverseHalf : z.G/2 ≤ z.J
-  limit : z.N ≤ 246
+  limit : z.N ≤ 251
 structure Price (z : Entry) (u ρ top : ℚ) : Prop where
   cost : z.G/2+u*z.N ≤ z.H
   side : z.G/2+ρ*u*z.N ≤ z.J
@@ -1218,16 +744,16 @@ theorem Score.small_sound (hp : 0 < P.C) (hw : W.Inside z)
     · exact Score.sound hw.right hb.samples ⟨hf,hg,hu,hj,hq'⟩ h₃
     · exact Score.sound hw.right hb.samples ⟨hf,hg,hu,hj,hq'⟩ h₃
 def Weights.free (w : Weights) (P : Phase) :=
-  decide (unit*unit ≤ w.X * P.payoutN 5453000 0)
+  decide (unit*unit ≤ w.X * P.payoutN 5322000 0)
 theorem Weights.free_sound (hp : 0 < P.C)
-    (h : w.free P = true) (ht : z.t = val 5703000)
+    (h : w.free P = true) (ht : z.t = val 5572000)
     (hb : z.Basic) (hf : z.family = .base)
     (hq : P.Plain z) : z.N ≤ w.charge p z := by
-  have ha : Active z (val 5453000) := by
+  have ha : Active z (val 5322000) := by
     unfold Active
     rw [ht]
     norm_num [val,unit,rat]
-  have hh : val (P.payoutN 5453000 0)*z.N ≤ z.Q := by
+  have hh : val (P.payoutN 5322000 0)*z.N ≤ z.Q := by
     apply le_trans _ (hq _ ha)
     apply mul_le_mul_of_nonneg_right _ hb.samples
     unfold Phase.payoutN Phase.payout
@@ -1254,17 +780,19 @@ structure Axis where
   j : ℕ
   z : ℕ
   root : ℕ
+  wide : Bool
+def Axis.tick (a : Axis) : ℕ := if a.wide then 28 else 23
 def Axis.check (a : Axis) : Bool :=
-  decide ((a.root+23*a.z)^2 ≤ 4*52152*a.z*unit ∧ (a.z = 0 → a.root = 0))
+  decide ((a.root+a.tick*a.z)^2 ≤ 4*52152*a.z*unit ∧ (a.z = 0 → a.root = 0))
 /-- Near the right end of a window we can use a second supporting
 line for the reciprocal, because the admissible degree times the
 elapsed time is bounded by the phase constant. -/
 def Phase.allowance (P : Phase) (r : ℚ) : ℚ :=
-  if P.L ≤ 68984 ∧ P.C ≤ 1960000000 then
+  if P.L ≤ 68998 ∧ P.C ≤ 1960000000 then
     min (val P.loss) (max 0 (209/10-280*r))
   else val P.loss
 def Phase.allowanceN (P : Phase) (n : ℕ) : ℕ :=
-  if P.L ≤ 68984 ∧ P.C ≤ 1960000000 then
+  if P.L ≤ 68998 ∧ P.C ≤ 1960000000 then
     min P.loss (2090000000-280*n)
   else P.loss
 theorem Phase.allowance_val (P : Phase) (n : ℕ) :
@@ -1274,10 +802,10 @@ theorem Phase.allowance_val (P : Phase) (n : ℕ) :
   · rw [val_min,val_ramp,val_scale]
     norm_num [val,unit,Certificate.rat]
   rfl
-def Phase.AxisPaid (P : Phase) (z : Entry) (x : ℚ) : Prop :=
+def Phase.AxisPaid (P : Phase) (z : Entry) (tick : ℕ) (x : ℚ) : Prop :=
   ∀ r, Active z r → ∀ u,
     (∀ d : ℚ, 0 < d → d*r ≤ val P.C →
-      u ≤ 52152*r/d + x*r*max 0 (d-23)) →
+      u ≤ 52152*r/d + x*r*max 0 (d-tick)) →
     P.payout r (val P.axis * max 0 (u-P.allowance r*r))*z.N ≤ z.Q
 structure Axis.Matches (a : Axis) (P : Phase) (z : Entry) : Prop where
   family : z.family = a.family
@@ -1287,18 +815,18 @@ structure Axis.Matches (a : Axis) (P : Phase) (z : Entry) : Prop where
   g : val a.g*z.N ≤ z.G
   h : val a.h*z.N ≤ z.H
   j : val a.j*z.N ≤ z.J
-  price : if a.z = 0 then P.Plain z else P.AxisPaid z (val a.z)
+  price : if a.z = 0 then P.Plain z else P.AxisPaid z a.tick (val a.z)
 def Axis.income (a : Axis) (P : Phase) (r : ℕ) : ℕ :=
   let tangent := times a.root r
-  if a.z*P.C^2 ≤ 52152*r^2*unit ∧ 23*r ≤ P.C then
-    max tangent («over» (times (52152*r) r) P.C + times a.z (P.C-23*r))
+  if a.z*P.C^2 ≤ 52152*r^2*unit ∧ a.tick*r ≤ P.C then
+    max tangent («over» (times (52152*r) r) P.C + times a.z (P.C-a.tick*r))
   else tangent
 def Axis.rate (a : Axis) (P : Phase) (r : ℕ) : ℕ :=
   if a.z = 0 then 0 else
   times P.axis (a.income P r - timesUp (P.allowanceN r) r)
 variable {a : Axis} {P : Phase} {z : Entry} {W : Window} {r d : ℚ}
 theorem Axis.root_bound (hc : a.check = true) :
-    (val a.root+23*val a.z)^2 ≤ 4*52152*val a.z := by
+    (val a.root+a.tick*val a.z)^2 ≤ 4*52152*val a.z := by
   obtain ⟨hs,_⟩ := of_decide_eq_true hc
   have hh := Nat.cast_le (α := ℚ) |>.mpr hs
   push_cast at hh
@@ -1307,15 +835,15 @@ theorem Axis.root_bound (hc : a.check = true) :
   field_simp
   linarith only [hh]
 theorem Axis.tangent (hc : a.check = true) (hr : 0 < r) (hd : 0 < d) :
-    val a.root*r ≤ 52152*r/d+val a.z*r*max 0 (d-23) := by
+    val a.root*r ≤ 52152*r/d+val a.z*r*max 0 (d-a.tick) := by
   have hx := root_bound hc
-  have hu : (val a.root+23*val a.z)*d ≤ 52152+val a.z*d^2 := by
+  have hu : (val a.root+a.tick*val a.z)*d ≤ 52152+val a.z*d^2 := by
     by_contra! hlt
     have hp := mul_pos (by norm_num : (0:ℚ)<4*52152) (sub_pos.mpr hlt)
     linarith only [hp,mul_le_mul_of_nonneg_right hx (sq_nonneg d),
-      sq_nonneg ((val a.root+23*val a.z)*d-2*52152)]
-  have hz : val a.root ≤ 52152/d+val a.z*max 0 (d-23) := by
-    have h₁ := mul_le_mul_of_nonneg_left (le_max_right (0:ℚ) (d-23)) (val_nn a.z)
+      sq_nonneg ((val a.root+a.tick*val a.z)*d-2*52152)]
+  have hz : val a.root ≤ 52152/d+val a.z*max 0 (d-a.tick) := by
+    have h₁ := mul_le_mul_of_nonneg_left (le_max_right (0:ℚ) (d-a.tick)) (val_nn a.z)
     apply le_trans _ (add_le_add_right h₁ _)
     field_simp
     linarith only [hu]
@@ -1323,19 +851,19 @@ theorem Axis.tangent (hc : a.check = true) (hr : 0 < r) (hd : 0 < d) :
   linarith only [mul_le_mul_of_nonneg_right hz hr.le]
 theorem Axis.endpoint (hP : 0 < P.C) (hr : 0 < r) (hd : 0 < d)
     (hc : d*r ≤ val P.C) (hz : val a.z*(val P.C)^2 ≤ 52152*r^2) :
-    52152*r*r/val P.C+val a.z*(val P.C-23*r) ≤
-      52152*r/d+val a.z*r*max 0 (d-23) := by
+    52152*r*r/val P.C+val a.z*(val P.C-a.tick*r) ≤
+      52152*r/d+val a.z*r*max 0 (d-a.tick) := by
   have hv := val_pos hP
   have h₁ : val a.z*d*val P.C ≤ 52152*r := by
     apply le_of_mul_le_mul_right _ hr
     linarith only [hz,mul_le_mul_of_nonneg_left hc (mul_nonneg (val_nn a.z) hv.le)]
   apply le_trans _ (add_le_add_right
-    (mul_le_mul_of_nonneg_left (le_max_right (0 : ℚ) (d-23)) (mul_nonneg (val_nn a.z) hr.le)) _)
+    (mul_le_mul_of_nonneg_left (le_max_right (0 : ℚ) (d-a.tick)) (mul_nonneg (val_nn a.z) hr.le)) _)
   field_simp
   linarith only [mul_nonneg (sub_nonneg.mpr hc) (sub_nonneg.mpr h₁)]
 theorem Axis.income_le {n : ℕ} (hc : a.check = true) (hP : 0 < P.C) (hn : 0 < val n)
     (hd : 0 < d) (he : d*val n ≤ val P.C) :
-    val (a.income P n) ≤ 52152*val n/d + val a.z*val n*max 0 (d-23) := by
+    val (a.income P n) ≤ 52152*val n/d + val a.z*val n*max 0 (d-a.tick) := by
   have h₀ := (times_le _ _).trans (tangent hc hn hd)
   unfold income
   dsimp only
@@ -1358,7 +886,7 @@ theorem Axis.income_le {n : ℕ} (hc : a.check = true) (hP : 0 < P.C) (hn : 0 < 
       rw [val_scale] at hh
       norm_num at hh
       exact hh
-    · have hh := times_le a.z (P.C-23*n)
+    · have hh := times_le a.z (P.C-a.tick*n)
       rw [val_sub h.2,val_scale] at hh
       norm_num at hh
       exact hh
@@ -1383,5 +911,357 @@ theorem Axis.Matches.charge (hm : a.Matches P z) (hw : W.Inside z)
         (val_nn _)
     · intro hr
       exact h _ hr _ fun d hd hD => Axis.income_le hc hp hr.2.1 hd hD
+end Iris71.Dual
+end
+
+/- IrisDualCatalog -/
+section
+namespace Iris71.Dual
+open Certificate
+def Axis.allowed (a : Axis) (W : Window) : Bool :=
+  match a.family with
+  | .full => decide (a.G ≤ W.G ∧ a.H ≤ W.H ∧ a.J ≤ W.H)
+  | .weak => decide (a.G ≤ W.g ∧ a.H ≤ W.h ∧ a.J ≤ W.C)
+  | .front => decide (a.H ≤ W.H ∧ a.J ≤ W.C)
+  | .back => decide (a.H ≤ W.C ∧ a.J ≤ W.H)
+  | .base => decide (a.H ≤ W.C ∧ a.J ≤ W.C)
+/-- A single entry can consume at most the entire pressure of its bin. -/
+def individual (k q g m : ℕ) : ℕ :=
+  max g («over» (times m q) (k*500000))
+theorem individual_bound {k q g m : ℕ} {x n : ℚ}
+    (hn : 0 ≤ n) (hq : val q*n ≤ rat 200 k) (hg : val g*n ≤ x) (hm : val m ≤ x) :
+    val (individual k q g m)*n ≤ x := by
+  rw [individual,val_max,max_mul_of_nonneg _ _ hn]
+  refine max_le hg ?_
+  rcases Nat.eq_zero_or_pos k with h|h
+  · subst k
+    simp only [Nat.zero_mul,«over»,Nat.div_zero,val_zero,zero_mul]
+    exact (val_nn _).trans hm
+  have hp : 0 < val (k*500000) := val_pos (by omega)
+  have he : rat 200 k = val (k*500000) := by
+    norm_num [val,rat,unit]
+    ring
+  rw [he] at hq
+  have hh := (over_le (times m q) (k*500000)).trans (times_le m q)
+  apply le_of_mul_le_mul_right _ hp
+  calc
+    _ = (val («over» (times m q) (k*500000))*val (k*500000))*n := by ring
+    _ ≤ val m*val q*n := mul_le_mul_of_nonneg_right hh hn
+    _ = val m*(val q*n) := by ring
+    _ ≤ val m*val (k*500000) := mul_le_mul_of_nonneg_left hq (val_nn _)
+    _ ≤ _ := mul_le_mul_of_nonneg_right hm hp.le
+def Axis.passes (a : Axis) (k : ℕ) (s : Score) (P : Phase) (W : Window) : Bool :=
+  !a.allowed W ||
+    let q := P.payoutN W.r (a.rate P W.r)
+    s.pass a.family (individual k q a.g a.G)
+      (max (individual k q a.h a.H) (times P.s q)) (individual k q a.j a.J) q
+structure Catalog where
+  size : ℕ
+  item : ℕ → Axis
+def Catalog.valid (D : Catalog) : Bool :=
+  allN D.size fun i => (D.item i).check
+def Catalog.axes (D : Catalog) (k : ℕ) (s : Score) (P : Phase) (W : Window) : Bool :=
+  allN D.size fun i => (D.item i).passes k s P W
+def Catalog.Contains (D : Catalog) (P : Phase) (z : Entry) : Prop :=
+  ∃ i < D.size, (D.item i).Matches P z
+variable {a : Axis} {P : Phase} {z : Entry} {W : Window}
+variable {p : Parameters} {w : Weights} {D : Catalog}
+theorem Axis.Matches.allowed (hm : a.Matches P z) (hw : W.Inside z) :
+    a.allowed W = true := by
+  have hf := hm.family
+  have h₁ := hw.G
+  have h₂ := hw.H
+  have h₃ := hw.J
+  have h₄ := hw.g
+  have h₅ := hw.h
+  have hh := val_le.mp (hm.H.trans hw.front)
+  have hj := val_le.mp (hm.J.trans hw.back)
+  unfold Entry.sG at h₁
+  unfold Entry.sH at h₂
+  unfold Entry.sJ at h₃
+  unfold Entry.g at h₄
+  unfold Entry.h at h₅
+  rw [hf] at h₁ h₂ h₃ h₄ h₅
+  unfold Axis.allowed
+  cases he : a.family <;> rw [he] at h₁ h₂ h₃ h₄ h₅ <;> apply decide_eq_true
+  · exact ⟨val_le.mp (hm.G.trans h₁),val_le.mp (hm.H.trans h₂),val_le.mp (hm.J.trans h₃)⟩
+  · exact ⟨val_le.mp (hm.G.trans h₄),val_le.mp (hm.H.trans h₅),hj⟩
+  · exact ⟨val_le.mp (hm.H.trans h₂),hj⟩
+  · exact ⟨hh,val_le.mp (hm.J.trans h₃)⟩
+  · exact ⟨hh,hj⟩
+theorem Catalog.sound {k : ℕ} (hp : 0 < P.C) (hd : D.valid = true)
+    (hi : W.Inside z) (hc : Charged P z) (hm : D.Contains P z)
+    (hk : z.Q ≤ rat 200 k) (hs : D.axes k (w.atTime p W.t) P W = true) :
+    z.N ≤ w.charge p z := by
+  obtain ⟨i,hj,h⟩ := hm
+  have ha := allN_eq.mp hs i hj
+  change (D.item i).passes k _ _ _ = true at ha
+  rw [Axis.passes,h.allowed hi,Bool.not_true,Bool.false_or] at ha
+  have hq := h.charge hi hp hc.toBasic (allN_eq.mp hd i hj)
+  have hl := hq.trans hk
+  refine Score.sound hi.right hc.samples ⟨h.family,individual_bound hc.samples hl h.g h.G,?_,
+    individual_bound hc.samples hl h.j h.J,hq⟩ ha
+  rw [val_max,max_mul_of_nonneg _ _ hc.samples]
+  exact max_le (individual_bound hc.samples hl h.h h.H) (hc.height_paid hq)
+theorem Axis.Matches.of_bounds {g h j b N : ℚ}
+    (hf : z.family = a.family) (hg : val a.G ≤ g) (hh : val a.H ≤ h) (hj : val a.J ≤ j)
+    (hg' : g ≤ z.G) (hh' : h ≤ z.H) (hj' : j ≤ z.J) (hn : z.N ≤ N)
+    (hc : val a.g*N ≤ g) (hd : val a.h*N ≤ h) (he : val a.j*N ≤ j)
+    (hz : val a.z*N ≤ b)
+    (hq : a.z = 0 → P.Plain z)
+    (ha : a.z ≠ 0 → ∀ x ≥ 0, x*z.N ≤ b → P.AxisPaid z a.tick x) :
+    a.Matches P z := by
+  refine ⟨hf,hg.trans hg',hh.trans hh',hj.trans hj',?_,?_,?_,?_⟩
+  · exact (mul_le_mul_of_nonneg_left hn (val_nn _)).trans (hc.trans hg')
+  · exact (mul_le_mul_of_nonneg_left hn (val_nn _)).trans (hd.trans hh')
+  · exact (mul_le_mul_of_nonneg_left hn (val_nn _)).trans (he.trans hj')
+  · split
+    · exact hq ‹_›
+    · exact ha ‹_› _ (val_nn _) ((mul_le_mul_of_nonneg_left hn (val_nn _)).trans hz)
+end Iris71.Dual
+end
+
+/- IrisDualLinks -/
+section
+namespace Iris71.Dual
+def lowDegree (x : ℚ) := max 10 (val 610000000*x)
+def jetDegree (x : ℚ) := val 364500000*x
+def Phase.lowRate (P : Phase) (x : ℚ) :=
+  6823*reciprocal (P.L₀*lowDegree x) / lowDegree x
+def areaCost (x : ℚ) := max (val 3720000000*x) (val 1330000000*x^2+2)
+def Phase.properRate (P : Phase) (x : ℚ) :=
+  37301*reciprocal (P.L₂*x) / areaCost x
+def graphCost (x h : ℚ) := val 215177*x^2+val 4368*h^2+val 358*x*h
+def invDegree (x r v : ℚ) :=
+  max (jetDegree x) (max (2/r) (val 182300000*x+(1+v)/(2*r)))
+def Phase.Projected (P : Phase) (z : Entry) (D : ℚ → ℚ) : Prop :=
+  ∀ cap ≥ z.H, P.Paid z (fun r => P.direct r (val 101000000*D r) cap)
+def Phase.LargePaid (P : Phase) (z : Entry) : Prop :=
+  ∀ x ≥ z.G, ∀ v ≥ 0, 1+val 119700000*x ≤ v^2 →
+    P.Projected z (fun r => invDegree x r v)
+def Phase.Sleeping (P : Phase) (z : Entry) : Prop :=
+  ∀ x ≥ z.G, ∀ h ≥ z.J-z.G/2, 0 < reciprocal (P.L₂*x) →
+    ∀ y ≥ 0, (x^2*h/reciprocal (P.L₂*x))^3 ≤ y^4 →
+      z.N ≤ val 560653*x*h + val 149667*y
+inductive LowCase : Family → ℕ → ℕ → Prop where
+  | medium : LowCase .weak (251*unit) 0
+  | front : LowCase .front (251*unit) 0
+  | cheap : LowCase .base 362221118 0
+inductive Linked (P : Phase) (z : Entry) : Prop where
+  | proper (hf : z.family = .full)
+      (hb : ∀ x ≥ z.G, Price z (P.properRate x) 0 251)
+      (hq : ∀ x ≥ z.G, P.Projected z (fun _ => jetDegree x))
+  | graph (hf : z.family = .full)
+      (hb : ∀ x ≥ z.G, ∀ h ≥ z.H-z.G/2, Price z (1/graphCost x h) 0 251)
+      (hq : P.LargePaid z)
+  | dormant (hf : z.family = .full) (hb : P.Sleeping z) (hq : P.LargePaid z)
+  | low {top ρ : ℕ} (hf : LowCase z.family top ρ)
+      (hb : ∀ x ≥ z.G, Price z (P.lowRate x) (val ρ) (val top))
+      (hq : ∀ x ≥ z.G, P.Projected z (fun _ => lowDegree x))
+inductive Local (P : Phase) (D : Catalog) (z : Entry) : Prop where
+  | free (ht : z.t = val 5572000) (hf : z.family = .base) (hq : P.Plain z)
+  | small (hc : Small P z) (hq : P.Plain z)
+  | axis (hc : Charged P z) (ha : D.Contains P z)
+  | linked (hc : Charged P z) (hg : val 15000000 ≤ z.G) (hl : Linked P z)
+end Iris71.Dual
+end
+
+/- IrisSheet -/
+section
+namespace Iris71.Dual
+open Census
+structure Sheet where
+  N : ℚ
+  n : ℚ
+  H : ℚ
+  samples : 0 ≤ N
+  degree : 0 ≤ n
+  height : 0 ≤ H
+def Sheet.mass (C : Sheet) := C.H+B*C.n
+def Sheet.q (C : Sheet) (E t : ℚ) := (t-val 250000)*C.mass/norm E
+def Sheet.Span (C : Sheet) (P : Phase) (d : ℚ) :=
+  reciprocal (P.L*d)*C.N*scale ≤ d*p*C.H
+def Sheet.Cartesian (C : Sheet) (P : Phase) (E t : ℚ) :=
+  C.Span P (val 101000000*((E+2)/(t-val 250000))) ∧
+  ((E+2)/(t-val 250000) ≤ 600 → C.Span P ((E+2)/(t-val 250000)))
+def Sheet.PlaneCharge (C : Sheet) (P : Phase) (d cap : ℚ) :=
+  ∀ x ≥ 0, x*d ≤ reciprocal (P.L*d) → x*(8*cap) ≤ 1 → x*C.N*scale ≤ p*C.mass
+variable {P : Phase} {C : Sheet} {E r d d' cap : ℚ} {z : Entry}
+theorem Active.available (ha : Active z r) : 0 < z.t-val 250000 := ha.2.1.trans_le ha.2.2
+theorem Sheet.height_mass (C : Sheet) : C.H ≤ C.mass :=
+  le_add_of_nonneg_right (mul_nonneg B_pos.le C.degree)
+theorem Sheet.mass_nn (C : Sheet) : 0 ≤ C.mass := C.height.trans C.height_mass
+theorem Sheet.Span.mono (h : C.Span P d) (hle : d ≤ d') : C.Span P d' := by
+  have hh := reciprocal_anti (mul_le_mul_of_nonneg_left hle (Nat.cast_nonneg P.L))
+  apply le_trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hh C.samples)
+    scale_pos.le)
+  exact h.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hle p_pos.le) C.height)
+theorem Sheet.Span.charge (h : C.Span P d) (hd : 0 < d) : C.PlaneCharge P d cap := by
+  intro x _ hx _
+  unfold Span at h
+  apply le_of_mul_le_mul_right _ hd
+  linarith only [h,mul_le_mul_of_nonneg_right hx (mul_nonneg C.samples scale_pos.le),
+    mul_le_mul_of_nonneg_left C.height_mass (mul_nonneg hd.le p_pos.le)]
+theorem Sheet.cut_charge (h : C.N*scale ≤ 8*cap*p*C.mass) :
+    C.PlaneCharge P d cap := by
+  intro x hx _ hk
+  linarith only [mul_le_mul_of_nonneg_left h hx,
+    mul_le_mul_of_nonneg_right hk (mul_nonneg p_pos.le C.mass_nn)]
+theorem Sheet.rate {y : ℚ} (hf : Frame P E) (ha : Active z r)
+    (hy : y*C.N*scale ≤ P.base*r*p*C.mass) : y*C.N ≤ C.q E z.t := by
+  apply (le_div_iff₀ (norm_pos hf.positive)).mpr
+  apply le_of_mul_le_mul_right _ scale_pos
+  have ht := mul_le_mul_of_nonneg_right ha.2.2 (mul_nonneg C.mass_nn scale_pos.le)
+  have hb := mul_le_mul_of_nonneg_right hf.base (mul_nonneg ha.2.1.le C.mass_nn)
+  linarith only [mul_le_mul_of_nonneg_right hy (norm_pos hf.positive).le,ht,hb]
+theorem Sheet.line_charge (hf : Frame P E) (ha : Active z r)
+    (hd : 0 < d) (h : C.Span P d) : P.line r d*C.N ≤ C.q E z.t := by
+  apply rate hf ha
+  unfold Phase.line
+  rw [div_mul_eq_mul_div,div_mul_eq_mul_div]
+  apply (div_le_iff₀ hd).mpr
+  have hr := mul_nonneg (Nat.cast_nonneg P.base) ha.2.1.le
+  linarith only [mul_le_mul_of_nonneg_left h hr,mul_le_mul_of_nonneg_left C.height_mass
+    (mul_nonneg hr (mul_nonneg hd.le p_pos.le))]
+theorem Frame.cart_pos (hf : Frame P E) : 0 < val P.C := by
+  apply lt_of_lt_of_le _ hf.cart
+  exact mul_pos (val_pos (by decide)) (by linarith only [hf.positive])
+theorem Sheet.Cartesian.bound (h : C.Cartesian P E z.t) (hf : Frame P E)
+    (ha : Active z r) : P.cart r*C.N ≤ C.q E z.t := by
+  unfold Phase.cart Phase.cartSize
+  split
+  · rename_i ht
+    have h₀ := hf.cart
+    rw [show val 101000000 = 101/100 by norm_num [val,unit,Certificate.rat]] at h₀
+    have h₁ : 100*P.C ≤ 101*P.narrow := by unfold Phase.narrow;omega
+    have h₂ := val_le.mpr h₁
+    rw [val_scale,val_scale] at h₂
+    norm_num at h₂
+    have hv : E+2 ≤ val P.narrow := by linarith only [h₀,h₂]
+    have hpos : 0 < val P.narrow := by linarith only [hv,hf.positive]
+    have hc : (E+2)/(z.t-val 250000) ≤ 600 := by
+      apply (div_le_iff₀ ha.available).mpr
+      have hu := val_le.mpr ht.2
+      have hl := ht.1.trans ha.2.2
+      rw [show val 2000000000 = 20 by norm_num [val,unit,Certificate.rat]] at hu
+      rw [show val 4000000 = 4/100 by norm_num [val,unit,Certificate.rat]] at hl
+      linarith only [h₀,hu,hl]
+    apply line_charge hf ha (div_pos hpos ha.2.1)
+    exact Span.mono (h.2 hc) (div_le_div₀ hpos.le hv ha.2.1 ha.2.2)
+  · apply line_charge hf ha (div_pos hf.cart_pos ha.2.1)
+    apply Span.mono h.1
+    rw [← mul_div_assoc]
+    exact div_le_div₀ hf.cart_pos.le hf.cart ha.2.1 ha.2.2
+theorem Phase.line_nn (P : Phase) (hr : 0 ≤ r) (hd : 0 ≤ d) :
+    0 ≤ P.line r d :=
+  div_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hr) (reciprocal_nn _)) hd
+theorem Phase.direct_nn (P : Phase) (hr : 0 ≤ r) (hd : 0 ≤ d) (hc : 0 ≤ cap) :
+    0 ≤ P.direct r d cap :=
+  le_min (P.line_nn hr hd) (div_nonneg (mul_nonneg (Nat.cast_nonneg _) hr) (by positivity))
+theorem Sheet.PlaneCharge.bound (h : C.PlaneCharge P d cap) (hf : Frame P E)
+    (ha : Active z r) (hd : 0 < d) (hc : 0 < cap) :
+    P.direct r d cap*C.N ≤ C.q E z.t := by
+  have hr := ha.2.1
+  have ht := P.direct_nn hr.le hd.le hc.le
+  have h₀ := (min_le_left (P.line r d) (P.base*r/(8*cap)))
+  have h₁ := (min_le_right (P.line r d) (P.base*r/(8*cap)))
+  change P.direct r d cap ≤ _ at h₀ h₁
+  apply rate hf ha
+  rcases Nat.eq_zero_or_pos P.base with hz|hp
+  · have hy : P.direct r d cap ≤ 0 := by simpa [hz] using h₁
+    rw [le_antisymm hy ht,hz]
+    simp
+  have he := mul_pos (Nat.cast_pos (α := ℚ) |>.mpr hp) hr
+  have hb := h (P.direct r d cap/(P.base*r)) (div_nonneg ht he.le)
+    (by
+      rw [div_mul_eq_mul_div]
+      apply (div_le_iff₀ he).mpr
+      linarith only [(le_div_iff₀ hd).mp h₀])
+    (by
+      rw [div_mul_eq_mul_div]
+      apply (div_le_iff₀ he).mpr
+      linarith only [(le_div_iff₀ (by positivity : (0:ℚ)<8*cap)).mp h₁])
+  rw [div_mul_eq_mul_div,div_mul_eq_mul_div] at hb
+  linarith only [(div_le_iff₀ he).mp hb]
+end Iris71.Dual
+end
+
+/- IrisAssign -/
+section
+namespace Iris71.Dual
+open Census Finset
+structure Curve where
+  N : ℚ
+  n : ℚ
+  samples : 0 ≤ N
+  degree : 0 ≤ n
+def Curve.q (L : Curve) (E t : ℚ) := (t-9/20000)*gap*L.n/(norm E*E)
+def Curve.Main (L : Curve) (t : ℚ) := L.N ≤ μ (t-9/20000)*p*L.n/scale
+def main (u n n' H N : ℚ) := max 0 ((N-error u n n' H)/scale)
+theorem Curve.after_loss {u n n' H N : ℚ} (h : Caps u n n' H)
+    (hp : Census.Price n n' H N) :
+    main u n n' H N ≤ μ u*p*n/scale := by
+  apply max_le
+  · exact div_nonneg (mul_nonneg (mul_nonneg (μ_pos _).le p_pos.le) h.degree.le) scale_pos.le
+  · apply div_le_div_of_nonneg_right _ scale_pos.le
+    exact sub_le_iff_le_add.mpr (hp.bound h)
+variable {E r : ℚ} {P : Phase} {z : Entry} {C : Sheet} {L : Curve}
+theorem Phase.eta_nn (P : Phase) (hr : 0 ≤ r) : 0 ≤ P.eta r := by
+  unfold eta
+  split
+  · exact mul_nonneg (Nat.cast_nonneg _) hr
+  split
+  · exact mul_nonneg (Nat.cast_nonneg _) (add_nonneg hr (val_nn _))
+  exact mul_nonneg (Nat.cast_nonneg _) hr
+theorem Phase.cart_nn (P : Phase) (hr : 0 ≤ r) : 0 ≤ P.cart r :=
+  P.line_nn hr (div_nonneg (val_nn _) hr)
+theorem Curve.Main.bound (hm : L.Main z.t) (hf : Frame P E)
+    (ha : Active z r) : P.eta r * L.N ≤ L.q E z.t :=
+  (mul_le_mul_of_nonneg_left hm (P.eta_nn ha.2.1.le)).trans (hf.eta_bill ha L.degree)
+structure Allocation {ι κ : Type*} (P : Phase) (E : ℚ) (z : Entry)
+    (I : Finset ι) (J : Finset κ) (s : ι → Sheet) (l : κ → Curve) : Prop where
+  cart : ∀ i ∈ I, val 900000 < z.t → (s i).Cartesian P E z.t
+  curve : ∀ j ∈ J, val 900000 < z.t → (l j).Main z.t
+  samples : val 900000 < z.t → z.N ≤ (∑ i ∈ I, (s i).N) + ∑ j ∈ J, (l j).N
+  charge : val 900000 < z.t →
+    (∑ i ∈ I, (s i).q E z.t) + (∑ j ∈ J, (l j).q E z.t) ≤ z.Q
+variable {ι κ : Type*} {I : Finset ι} {J : Finset κ} {s : ι → Sheet} {l : κ → Curve}
+theorem Allocation.paid_at (h : Allocation P E z I J s l) (hf : Frame P E)
+    (ha : Active z r) {x : ℚ} (hx : ∀ i ∈ I, x*(s i).N ≤ (s i).q E z.t) :
+    P.payout r x*z.N ≤ z.Q := by
+  have hp : 0 ≤ P.payout r x :=
+    le_min (P.eta_nn ha.2.1.le) (le_max_of_le_left (P.cart_nn ha.2.1.le))
+  apply (mul_le_mul_of_nonneg_left (h.samples ha.1) hp).trans
+  apply le_trans _ (h.charge ha.1)
+  rw [mul_add,mul_sum,mul_sum]
+  apply add_le_add <;> apply sum_le_sum
+  · intro i hi
+    apply (mul_le_mul_of_nonneg_right (min_le_right _ _) (s i).samples).trans
+    rw [max_mul_of_nonneg _ _ (s i).samples]
+    exact max_le ((h.cart i hi ha.1).bound hf ha) (hx i hi)
+  · intro i hi
+    apply (mul_le_mul_of_nonneg_right (min_le_left _ _) (l i).samples).trans
+    exact (h.curve i hi ha.1).bound hf ha
+theorem Allocation.paid (h : Allocation P E z I J s l) (hf : Frame P E)
+    {f : ℚ → ℚ} (hx : ∀ i ∈ I, ∀ r, Active z r → f r*(s i).N ≤ (s i).q E z.t) :
+    P.Paid z f := fun r ha => h.paid_at hf ha (fun i hi => hx i hi r ha)
+theorem Allocation.plain (h : Allocation P E z I J s l) (hf : Frame P E) :
+    P.Plain z := by
+  apply h.paid hf
+  intro i hi r ha
+  apply le_trans _ ((h.cart i hi ha.1).bound hf ha)
+  exact mul_le_mul_of_nonneg_right (P.cart_nn ha.2.1.le) (s i).samples
+theorem Allocation.projected (h : Allocation P E z I J s l) (hf : Frame P E)
+    (hh : 0 < z.H) {D : ℚ → ℚ} (hd : ∀ r, Active z r → 0 < D r)
+    (hc : ∀ i ∈ I, ∀ r, Active z r → (s i).PlaneCharge P (val 101000000 * D r) z.H) :
+    P.Projected z D := by
+  intro cap hcap
+  apply h.paid hf
+  intro i hi r ha
+  have hm : (s i).PlaneCharge P (val 101000000 * D r) cap := by
+    intro x hx h₁ h₂
+    apply hc i hi r ha x hx h₁
+    exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hcap (by norm_num : (0:ℚ) ≤ 8)) hx).trans h₂
+  exact hm.bound hf ha (mul_pos (val_pos (by decide)) (hd _ ha)) (hh.trans_le hcap)
 end Iris71.Dual
 end

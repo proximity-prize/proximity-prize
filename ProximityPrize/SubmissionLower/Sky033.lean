@@ -24,10 +24,10 @@ open K1_13_6 (GeoField)
 open scoped Polynomial BigOperators TensorProduct Pointwise
 noncomputable section
 open Koala7000.StaticDiff
-abbrev T7000 : ℕ := 178392
+abbrev T7000 : ℕ := 178382
 def Cstat (k : ℕ) : ℕ :=
   max (4 * k) (2 + (2 * k * (n7000 - T7000) + (T7000 - k) - 1) / (T7000 - k))
-theorem Cstat_upper {k : ℕ} (hk : k ≤ 136440) : Cstat k ≤ 546000 := by
+theorem Cstat_upper {k : ℕ} (hk : k ≤ 136462) : Cstat k ≤ 546000 := by
   unfold Cstat
   apply max_le
   · omega
@@ -122,7 +122,7 @@ theorem static_curve_count_constY (M : Data71) {Γ : Finset K}
   exact F.distinct (hsub ha) (hsub hb)
     (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL)
 theorem static_curve_count_gen (M : Data71) {Γ : Finset K}
-    (F : Decode M Γ) (hlo : 956 ≤ M.overhead) (hhi : M.overhead ≤ 5369)
+    (F : Decode M Γ) (hlo : 972 ≤ M.overhead) (hhi : M.overhead ≤ 5391)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
     (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2.1))
@@ -340,7 +340,7 @@ theorem static_curve_count_gen (M : Data71) {Γ : Finset K}
           ring
       _ ≤ (Cstat k : ℚ) * curveDeg4 C (P, 0) := mul_le_mul_of_nonneg_right hCstat_ge hnn
 theorem static_curve_count (M : Data71) {Γ : Finset K}
-    (F : Decode M Γ) (hlo : 956 ≤ M.overhead) (hhi : M.overhead ≤ 5369)
+    (F : Decode M Γ) (hlo : 972 ≤ M.overhead) (hhi : M.overhead ≤ 5391)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
     (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2.1))
@@ -390,7 +390,7 @@ open scoped Polynomial BigOperators TensorProduct Pointwise
 noncomputable section
 open Koala7000.StaticDiff
 theorem static_lower_irred_count (M : Data71) {Γ : Finset K}
-    (F : Decode M Γ) (hlo : 956 ≤ M.overhead) (hhi : M.overhead ≤ 5369)
+    (F : Decode M Γ) (hlo : 972 ≤ M.overhead) (hhi : M.overhead ≤ 5391)
     {d : ℕ} (hd1 : 1 ≤ d) (hdp : d < p7000)
     {R : Poly4} (hirr : Irreducible R)
     (hRcap : HasCap4 R ((d, d, 0, d), 0))
@@ -738,7 +738,7 @@ theorem static_lower_irred_count (M : Data71) {Γ : Finset K}
           hdeg1 hsub honC
         exact hcnt.trans (mul_le_mul_of_nonneg_left hdegC_le (Nat.cast_nonneg _))
 theorem static_lower_count (M : Data71) {Γ : Finset K}
-    (F : Decode M Γ) (hlo : 956 ≤ M.overhead) (hhi : M.overhead ≤ 5369)
+    (F : Decode M Γ) (hlo : 972 ≤ M.overhead) (hhi : M.overhead ≤ 5391)
     {d0 : ℕ} (hdp : d0 < p7000)
     {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R ((d0, d0, 0, d0), 0))
     {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)

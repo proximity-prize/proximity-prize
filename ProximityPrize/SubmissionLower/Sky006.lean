@@ -1193,8 +1193,8 @@ def On (g : Decoders) (w : K) (P : Ideal R) (U : Finset K) : Prop :=
   ∀ z ∈ U, ∀ f ∈ P, aeval (point g w z) f = 0
 def Packet (g : Decoders) (w : K) (U : Finset K) (h : ℕ) : Prop :=
   ∃ (r : I → K) (B V : Polynomial K) (F : Decoders) (a : ℕ),
-    Chord r g U B V F a w ∧ (∀ z ∈ U, 178392 ≤ (marks r (g z)).card) ∧
-    a+h = B.natDegree ∧ 245700000000000000 = U.card
+    Chord r g U B V F a w ∧ (∀ z ∈ U, 178382 ≤ (marks r (g z)).card) ∧
+    a+h = B.natDegree ∧ 250500000000000000 = U.card
 def slots : (Fin 3 ⊕ Fin 2) ≃ Fin 5 := finSumFinEquiv
 abbrev Generic (d : ℕ) := FractionRing (MvPolynomial (Fin d) Ω)
 def slotsT : (Fin 4 ⊕ Fin 1) ≃ Fin 5 := finSumFinEquiv

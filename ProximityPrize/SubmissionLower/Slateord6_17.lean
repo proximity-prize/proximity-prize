@@ -1,21 +1,55 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord6_17 : List Node := [⟨110,633169⟩,⟨145,644433⟩,⟨185,661304⟩,⟨230,683100⟩,⟨288,713967⟩,⟨344,745902⟩,⟨412,786898⟩,⟨447,788915⟩,⟨481,795297⟩,⟨516,805493⟩,⟨552,819088⟩,⟨589,835740⟩,⟨628,855706⟩,⟨668,878307⟩,⟨722,911599⟩,⟨780,950214⟩,⟨839,991908⟩,⟨900,1037061⟩,⟨964,1086242⟩,⟨1030,1138532⟩,⟨1115,1207772⟩,⟨1204,1282095⟩,⟨1296,1360481⟩,⟨1392,1443623⟩,⟨1491,1530525⟩,⟨1614,1639810⟩,⟨1742,1754774⟩,⟨1875,1875287⟩,⟨2036,2022315⟩,⟨2204,2176789⟩,⟨2379,2338600⟩,⟨2587,2531863⟩,⟨2803,2733407⟩,⟨2887,2812379⟩,⟨3918,3796654⟩]
-theorem card_ord6_17 : Card 17 6 8376 3918 31000 118 121424958218308294 := by
-  have hp : pageMix 17 6 8376 3918 31000 118 84 629112 ns_ord6_17=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- SkyFourTable
+import ProximityPrize.SubmissionLower.Slateord5_19
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
 
-private theorem pass_ord6_17_0 : Coverage 17 6 8376 3918 3918 3918 6 6 31000 118 121424958218308294 2228207 4103017 0 6 :=
-  agree (xs:=[⟨8169,147,2396659,168453255678929,0⟩,⟨8262,143,2579759,175940263291969,0⟩,⟨8338,138,2771796,183731432405607,0⟩,⟨8442,135,2970400,191894522464075,0⟩,⟨8453,127,3174338,199985469045802,0⟩,⟨8548,124,3387236,208704439165675,0⟩,⟨8641,121,3607679,217735897941545,0⟩,⟨8731,118,3834741,227042101276319,0⟩,⟨8873,118,4047612,236108523806189,0⟩,⟨9000,118,4103016,244308579759278,0⟩]) (by decide +kernel)
+namespace Iris71.Geo.Radial
+open Iris71.Certificate
 
-theorem plan_ord6_17 : PlanB 17 6 :=
-  ⟨8376,3918,31000,118,121424958218308294,card_ord6_17,pass_ord6_17_0⟩
-end Aster71.Bevel
+structure FourCues where
+  a : Cue
+  b : Cue
+  c : Cue
+  d : Cue
+  k : ℕ
+  l : ℕ
+  m : ℕ
+
+def tableFirst (four : ℕ → Option FourCues) (v : Book) (w : ℕ → Cue)
+    (pick : ℕ → Bool) (other : ℕ → ℕ × Cue) (lo hi i : ℕ) :=
+  match four i with
+  | some x => Mosaic.testFour x.a x.b x.c x.d (v.row i) lo hi x.k x.l x.m
+  | none => tiltRow v w pick other lo hi i
+
+theorem tableFirst_valid {four : ℕ → Option FourCues} {v : Book} {w : ℕ → Cue}
+    {pick : ℕ → Bool} {other : ℕ → ℕ × Cue} {lo hi i : ℕ}
+    (op : OrderPrice) (tp : TrimPrice) (bp : BadPrice) (sp : SupplyPrice7101)
+    (he : tableFirst four v w pick other lo hi i = true) : (v.row i).Valid lo hi := by
+  unfold tableFirst at he
+  split at he
+  · unfold Mosaic.testFour at he
+    exact Mosaic.valid_four tp bp sp he
+  exact tilt_single op tp bp sp he
+
+def fourTable (four : ℕ → Option FourCues) (v : Book) (w z : ℕ → Cue)
+    (pick second : ℕ → Bool) (u₁ u₂ : ℕ → ℕ × Cue) (l m h cut i : ℕ) :=
+  if i < cut then
+    tableFirst four v w pick u₁ l m i && tiltRow v z second u₂ (m+1) h i
+  else tiltRow v w pick u₁ l h i
+
+theorem fourTable_valid {four : ℕ → Option FourCues} {v : Book} {w z : ℕ → Cue}
+    {pick second : ℕ → Bool} {u₁ u₂ : ℕ → ℕ × Cue} {lo hi cut m : ℕ}
+    (op : OrderPrice) (tp : TrimPrice) (bp : BadPrice) (sp : SupplyPrice7101)
+    (ok : allN v.size (fourTable four v w z pick second u₁ u₂ lo m hi cut) = true) : v.Valid lo hi := by
+  intro i hi'
+  have ht := allN_eq.mp ok i hi'
+  unfold fourTable at ht
+  split at ht
+  · have h₀ : (v.row i).Valid lo m := tableFirst_valid op tp bp sp (Bool.and_eq_true_iff.mp ht).1
+    have h₁ : (v.row i).Valid (m+1) hi := tilt_single op tp bp sp (Bool.and_eq_true_iff.mp ht).2
+    intro P F H g s t Γ h N pk hl hu
+    by_cases hm : h ≤ m
+    · exact h₀ pk hl hm
+    exact h₁ pk (by omega) hu
+  exact @tilt_single lo hi v w pick u₁ i op tp bp sp ht
+end Iris71.Geo.Radial
