@@ -592,7 +592,7 @@ theorem gateI.sound (hg : gateI b u r t z n m L₀ s f κ ε p q j) :
     Gate 144500 63000 b u r t z n m L₀ s f κ ε ((p:ℚ)/q) longSum := by
   obtain ⟨hb,hu,ha,hw,hs,hb',hk,hq,hh,ht,he,hg'⟩ := hg
   refine ⟨by exact_mod_cast hs,by exact_mod_cast hb',?_,?_,
-    horizontalI hq hh,verticalI hq ht,?_,?_,le_rfl⟩
+    horizontalI hq hh,verticalI hq ht,?_,?_,by decide⟩
   · rw [←hv_eq hs]
     exact_mod_cast hg'.1
   · rw [←mv_eq hs]

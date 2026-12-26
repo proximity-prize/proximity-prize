@@ -119,13 +119,13 @@ def Good (r : Rate) : Prop :=
     31008 ≤ r.x ∧ r.x ≤ 37236 ∧
     95000 ≤ r.c ∧ r.c+2 ≤ 117200 ∧
     49584 ≤ r.surface ∧ 64000 ≤ r.graph ∧ r.c ≤ r.cross ∧
-    18718 < r.alpha ∧ r.alpha < r.beta ∧ 2*r.beta < 262144 ∧ r.alpha+10 < 65044 ∧
+    18718 < r.alpha ∧ r.alpha < r.beta ∧ 2*r.beta < 262144 ∧ r.alpha+10 < 65053 ∧
     r.alpha + r.beta + 2 = r.c ∧
     r.alpha*r.alpha+2*r.alpha+10 ≤ r.c*(r.alpha-18718)+r.lo*r.lo ∧
     r.beta*r.beta+2*r.beta+10 ≤ r.c*(r.beta-18718)+r.lo*r.lo ∧
-    65042+r.hi ≤ r.cross ∧ r.cross ≤ 262144 ∧
-    (r.cross=262144 ∨ (r.hi ≤ 13500 ∧ r.cross=178382+(65042+r.hi))) ∧
-    (r.alpha+r.hi+2)*r.cross ≤ r.c*(65042+r.hi) ∧
+    65051+r.hi ≤ r.cross ∧ r.cross ≤ 262144 ∧
+    (r.cross=262144 ∨ (r.hi ≤ 13500 ∧ r.cross=178373+(65051+r.hi))) ∧
+    (r.alpha+r.hi+2)*r.cross ≤ r.c*(65051+r.hi) ∧
     r.wt r.lo < r.surface*(r.x-18718) ∧
     r.wt r.lo + 1600010 ≤ r.graph*(r.x-18718) ∧
     (r.c+1)*r.surface+117200 < 7650000000 ∧
@@ -244,7 +244,7 @@ include h in
 theorem bounds :
     d ≤ 18718 ∧ 31008 ≤ r.x ∧ r.x ≤ 37236 ∧
     95000 ≤ r.c ∧ r.c+1 ≤ 117200 ∧ 49584 ≤ r.surface ∧ 64000 ≤ r.graph ∧
-    18718 < r.alpha ∧ r.alpha < r.beta ∧ 2*r.beta < 262144 ∧ r.alpha+10 < 65044 ∧
+    18718 < r.alpha ∧ r.alpha < r.beta ∧ 2*r.beta < 262144 ∧ r.alpha+10 < 65053 ∧
     r.alpha + r.beta + 2 = r.c := by
   obtain ⟨_,hd,hx,hx',hc,hc',hs,hg,_,ha,hb,hb',ha',he,_⟩ := h.good
   exact ⟨h.right.trans hd,hx,hx',hc,by omega,hs,hg,ha,hb,hb',ha',he⟩
@@ -342,18 +342,18 @@ include h in
 /-- An additional match improves the minor order and can be charged as
 a fractional miss. On the lower rows this gives a direct crossing bound. -/
 theorem adjusted_cross {n μ u δ : ℝ}
-    (hu : u ≤ 65044+d) (hn : n ≤ 262144) (hμ : 0 ≤ μ) (hle : μ ≤ 1)
+    (hu : u ≤ 65053+d) (hn : n ≤ 262144) (hμ : 0 ≤ μ) (hle : μ ≤ 1)
     (hδ : 0 ≤ δ) (hfloor : u-2 ≤ n*μ)
-    (hbulk : d ≤ 13500 → μ ≤ 1/3 → n*(1-μ) ≤ 178382+4*δ) :
+    (hbulk : d ≤ 13500 → μ ≤ 1/3 → n*(1-μ) ≤ 178373+4*δ) :
     u-2 ≤ (r.cross:ℝ)*(μ+δ/120000) := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hcr,_⟩ := h.good
   rcases hcr with hfull | ⟨hsmall,hcross⟩
   · rw [hfull,Nat.cast_ofNat]
     linarith only [hfloor,mul_le_mul_of_nonneg_right hn hμ,hδ]
-  have hc : (r.cross:ℝ) = 178382+(65042+r.hi:ℝ) := by exact_mod_cast hcross
+  have hc : (r.cross:ℝ) = 178373+(65051+r.hi:ℝ) := by exact_mod_cast hcross
   have hl : (243424:ℝ) ≤ r.cross := by
     linarith only [hc,Nat.cast_nonneg (α:=ℝ) r.hi]
-  have ha : u-2 ≤ 65042+(r.hi:ℝ) := by
+  have ha : u-2 ≤ 65051+(r.hi:ℝ) := by
     have hd : (d:ℝ) ≤ r.hi := by exact_mod_cast h.right
     linarith only [hu,hd]
   have hx := mul_le_mul_of_nonneg_right hl hδ
@@ -370,25 +370,25 @@ theorem adjusted_cross {n μ u δ : ℝ}
 
 include h in
 theorem miss {μ h' : ℝ}
-    (hmax : h' ≤ 65044 + d) (hbound : h'-2 ≤ r.cross*μ) :
-    (r.alpha : ℝ) + h' - 65042 ≤ r.c*μ := by
+    (hmax : h' ≤ 65053 + d) (hbound : h'-2 ≤ r.cross*μ) :
+    (r.alpha : ℝ) + h' - 65051 ≤ r.c*μ := by
   obtain ⟨_,_,_,_,_,_,_,_,hcm,_,_,_,_,_,_,_,hh,_,hcr,hp,_⟩ := h.good
   have hm : (0 : ℝ) < r.cross := by exact_mod_cast (show 0 < r.cross by omega)
-  have hm' : (65042 : ℝ)+r.hi ≤ r.cross := by exact_mod_cast hh
-  have hh' : h'-2 ≤ (65042 : ℝ)+r.hi := by
+  have hm' : (65051 : ℝ)+r.hi ≤ r.cross := by exact_mod_cast hh
+  have hh' : h'-2 ≤ (65051 : ℝ)+r.hi := by
     have h' : (d : ℝ) ≤ r.hi := by exact_mod_cast h.right
     linarith only [h',hmax]
-  have hp' : ((r.alpha : ℝ)+r.hi+2)*r.cross ≤ (r.c : ℝ)*(65042+r.hi) := by
+  have hp' : ((r.alpha : ℝ)+r.hi+2)*r.cross ≤ (r.c : ℝ)*(65051+r.hi) := by
     exact_mod_cast hp
-  have hfinal := interpolate_price (u := (r.alpha : ℝ)) (t := 65040) (c := (r.c : ℝ))
+  have hfinal := interpolate_price (u := (r.alpha : ℝ)) (t := 65049) (c := (r.c : ℝ))
     hm (by positivity) (by exact_mod_cast hcm) hh' hbound (by linarith only [hp'])
   linarith only [hfinal]
 
 include h in
 theorem impossible {μ u s : ℝ}
-    (hs : s ≤ r.alpha) (hu : u ≤ 65044+d) (hcross : u-2 ≤ (r.cross:ℝ)*μ)
+    (hs : s ≤ r.alpha) (hu : u ≤ 65053+d) (hcross : u-2 ≤ (r.cross:ℝ)*μ)
     (hminor : (r.c : ℝ)*(s-18718+(r.beta-s)*μ) ≤
-      s*s - (d:ℝ)*d + 2*s + (r.beta-s)*(s+u-65043)) : False := by
+      s*s - (d:ℝ)*d + 2*s + (r.beta-s)*(s+u-65052)) : False := by
   obtain ⟨_,_,_,_,_,_,_,ha,hb,_,_,he⟩ := h.bounds
   have hA : (r.alpha:ℝ) ≤ r.beta := by exact_mod_cast hb.le
   have he' : (r.alpha:ℝ)+r.beta+2 = r.c := by exact_mod_cast he
@@ -483,10 +483,10 @@ the contribution of each individual label, even after truncating the saving. -/
 theorem hit_cap (b : f.Basis) (hd : b.d ≤ 13500) {i : I}
     (hmin : ∀ j ∈ s, p.hit i ≤ p.hit j) (hi : 1-p.hit i ≤ 1/3)
     (z : K) (hz : z ∈ p.support) :
-    (s ∩ f.hits z).card ≤ 178382 + 4*b.saving z := by
-  have hs : ∑ j ∈ s ∩ f.hits z, p.hit j ≤ 132061 := by
+    (s ∩ f.hits z).card ≤ 178373 + 4*b.saving z := by
+  have hs : ∑ j ∈ s ∩ f.hits z, p.hit j ≤ 132043 := by
     rw [p.sum_hit]
-    have hh := p.except (fun y => ((s ∩ f.hits z) ∩ f.hits y).card) 132056 z
+    have hh := p.except (fun y => ((s ∩ f.hits z) ∩ f.hits y).card) 132038 z
       (by rw [← IRSProfile.card_index]; exact card_le_univ _) (by
         intro y hy hne
         have hd := f.pair_hits (p.inside hz) (p.inside hy) hne.symm
@@ -508,24 +508,24 @@ def credit (b : f.Basis) := ∑ z ∈ p.support, p.weight z * (b.saving z:ℝ)
 
 theorem bulk (b : f.Basis) (hd : b.d ≤ 13500) {i : I}
     (hmin : ∀ j ∈ s, p.hit i ≤ p.hit j) (hi : 1-p.hit i ≤ 1/3) :
-    (s.card:ℝ)*(1-(1-p.hit i)) ≤ 178382+4*p.credit b := by
+    (s.card:ℝ)*(1-(1-p.hit i)) ≤ 178373+4*p.credit b := by
   rw [sub_sub_cancel]
   have h := sum_le_sum hmin
   rw [sum_const,nsmul_eq_mul,p.sum_hit] at h
   refine h.trans ?_
   calc
-    _ ≤ ∑ z ∈ p.support, (p.weight z * 178382 + 4*(p.weight z * (b.saving z:ℝ))) := by
+    _ ≤ ∑ z ∈ p.support, (p.weight z * 178373 + 4*(p.weight z * (b.saving z:ℝ))) := by
       apply sum_le_sum
       intro z hz
-      have hc : ((s ∩ f.hits z).card:ℝ) ≤ 178382 + 4*(b.saving z:ℝ) := by
+      have hc : ((s ∩ f.hits z).card:ℝ) ≤ 178373 + 4*(b.saving z:ℝ) := by
         exact_mod_cast p.hit_cap b hd hmin hi z hz
       exact (mul_le_mul_of_nonneg_left hc (p.pos z hz)).trans_eq (by ring)
     _ = _ := by rw [sum_add_distrib, ← sum_mul, ← mul_sum, p.total, one_mul]; rfl
 
 /-- For the selected set of sites only the excess over the degree bound
-can contribute a diagonal error. At most 83762 extra sites remain. -/
+can contribute a diagonal error. At most 83771 extra sites remain. -/
 theorem except_restricted (v : K → ℕ) (a : ℕ) (z : K)
-    (hd : v z ≤ a + 83762)
+    (hd : v z ≤ a + 83771)
     (hs : ∀ y ∈ p.support, y ≠ z → v y ≤ a) :
     ∑ y ∈ p.support, p.weight y * (v y : ℝ) ≤ a + 2 := by
   calc
@@ -535,7 +535,7 @@ theorem except_restricted (v : K → ℕ) (a : ℕ) (z : K)
       by_cases he : y = z
       · subst y
         rw [ite_eq_left rfl]
-        have hd' : (v z : ℝ) ≤ (a:ℝ) + 83762 := by exact_mod_cast hd
+        have hd' : (v z : ℝ) ≤ (a:ℝ) + 83771 := by exact_mod_cast hd
         have hz := mul_le_mul_of_nonneg_left hd' (p.pos z hy)
         linarith only [p.atom z hy, hz]
       · rw [ite_eq_right he, add_zero]
@@ -544,7 +544,7 @@ theorem except_restricted (v : K → ℕ) (a : ℕ) (z : K)
       rw [sum_add_distrib, ← sum_mul, p.total, one_mul, sum_ite_eq']
       split_ifs <;> linarith
 
-theorem reduced (b : Duo P1.node f.r s 132056) (hsz : s.card ≤ b.a + 83762) :
+theorem reduced (b : Duo P1.node f.r s 132038) (hsz : s.card ≤ b.a + 83771) :
     ∑ i ∈ s, p.hit i ≤ (b.a : ℝ)+2 := by
   let v (y : K) := (s ∩ f.hits y).card
   rw [p.sum_hit]
@@ -578,8 +578,8 @@ theorem reduced (b : Duo P1.node f.r s 132056) (hsz : s.card ≤ b.a + 83762) :
   have := f.degree (p.inside hy)
   omega
 
-theorem find_site (b : Duo P1.node f.r s 132056) (hs : s.Nonempty)
-    (hsz : s.card ≤ b.a + 83762) :
+theorem find_site (b : Duo P1.node f.r s 132038) (hs : s.Nonempty)
+    (hsz : s.card ≤ b.a + 83771) :
     ∃ i ∈ s, 0 ≤ 1-p.hit i ∧
       (s.card:ℝ)-b.a-2 ≤ s.card*(1-p.hit i) ∧ (∀ j ∈ s, p.hit i ≤ p.hit j) := by
   obtain ⟨i,hi,hmin⟩ := exists_min_image s p.hit hs
@@ -606,22 +606,22 @@ theorem sum_base (i : I) (x y : ℝ) :
 misses contradicts the distribution inequality. The use of natural truncated
 subtraction at the hits includes the case x₀<Δ. -/
 theorem minor_false (b : f.Basis) {r : Rate} (hr : r.Valid b.d)
-    (g : Duo P1.node f.r s 132056) (hs : s.Nonempty) {x₀ A : ℕ}
+    (g : Duo P1.node f.r s 132038) (hs : s.Nonempty) {x₀ A : ℕ}
     (hx₁ : b.d ≤ x₀) (hx₂ : x₀ ≤ r.alpha)
-    (ha : A + g.a + 65044 ≤ x₀ + s.card)
+    (ha : A + g.a + 65053 ≤ x₀ + s.card)
     (hm : ∀ i ∈ s, (r.c : ℝ) *
         ∑ z ∈ p.support, p.weight z * (if i ∈ f.hits z then ((x₀-b.heightDiscount z:ℕ):ℝ)
           else ((r.beta-b.heightDiscount z:ℕ):ℝ)) ≤
        ((x₀*x₀ - b.d*b.d + 2*x₀ + (r.beta-x₀)*(A+1) : ℕ) : ℝ)) : False := by
   have bound := b.restrict_bound P1.node.injective g (subset_univ _)
-  have hsize : s.card ≤ 65044+b.d+g.a := by
+  have hsize : s.card ≤ 65053+b.d+g.a := by
     have := b.leftSize
     have := b.rightSize
     have := g.sum
     omega
-  have hsz : s.card ≤ g.a + 83762 := by have := b.range; omega
+  have hsz : s.card ≤ g.a + 83771 := by have := b.range; omega
   obtain ⟨i,hi,hμ,hfloor,hmin⟩ := p.find_site g hs hsz
-  have hu : (s.card : ℝ)-g.a ≤ 65044 + b.d := by
+  have hu : (s.card : ℝ)-g.a ≤ 65053 + b.d := by
     rw [sub_le_iff_le_add]
     exact_mod_cast hsize
   have hn : (s.card : ℝ) ≤ 262144 := by
@@ -634,9 +634,9 @@ theorem minor_false (b : f.Basis) {r : Rate} (hr : r.Valid b.d)
   obtain ⟨_,_,_,_,hwidth,_,_,hα,hβ,_,_,he⟩ := hr.bounds
   have hbx : x₀ ≤ r.beta := hx₂.trans hβ.le
   have hbx' : (x₀:ℝ) ≤ r.beta := by exact_mod_cast hbx
-  have hA : (A:ℝ)+g.a+65044 ≤ x₀+(s.card:ℝ) := by exact_mod_cast ha
+  have hA : (A:ℝ)+g.a+65053 ≤ x₀+(s.card:ℝ) := by exact_mod_cast ha
   have hA' := mul_le_mul_of_nonneg_left
-    (show (A:ℝ)+1 ≤ x₀+((s.card : ℝ)-g.a)-65043 by linarith only [hA])
+    (show (A:ℝ)+1 ≤ x₀+((s.card : ℝ)-g.a)-65052 by linarith only [hA])
     (sub_nonneg.mpr hbx')
   have hc := hm i hi
   have hupper : (r.beta:ℝ) ≤ 120000 := by
@@ -854,11 +854,11 @@ variable {E F σ : Type} [Field E] [Field F] {f : Family} {b : f.Basis}
   {D : MvPolynomial σ E} {P Q : Polynomial (MvPolynomial σ E)}
   {φ : MvPolynomial σ E →+* F} {V W : Polynomial F} {n t y x : ℕ}
 
-theorem size_bound {k : ℕ} (hk : k=262144) (hx : x ≤ 65044) :
-    197100+x < k+132056 := by omega
+theorem size_bound {k : ℕ} (hk : k=262144) (hx : x ≤ 65053) :
+    197091+x < k+132038 := by omega
 
-theorem price_bound {s : Finset I} {a t : ℕ} (h : t+a+sᶜ.card=197100+x) :
-    t+a+65044 ≤ x+s.card := by
+theorem price_bound {s : Finset I} {a t : ℕ} (h : t+a+sᶜ.card=197091+x) :
+    t+a+65053 ≤ x+s.card := by
   have hs := card_add_card_compl s
   rw [IRSProfile.card_index] at hs
   omega
@@ -867,24 +867,24 @@ namespace Generic
 variable (h : Generic b ι u φ ρ D P Q V W v n)
 
 include h in
-theorem residual (p : Primitive V W b.d x t) (ht : 0 < t) (hx : x ≤ 65044) :
-    ∃ (s : Finset I) (g : Duo P1.node f.r s 132056) (A : ℕ),
-      s.Nonempty ∧ A+g.a+65044 ≤ x+s.card ∧
+theorem residual (p : Primitive V W b.d x t) (ht : 0 < t) (hx : x ≤ 65053) :
+    ∃ (s : Finset I) (g : Duo P1.node f.r s 132038) (A : ℕ),
+      s.Nonempty ∧ A+g.a+65053 ≤ x+s.card ∧
       Nonempty ((b.shift ι u).Residual (g.shift ι u) ρ p.A p.B A) := by
   let d := b.shift ι u
   have hq := h.proper_mix p ht
-  have ha : d.a + p.A.natDegree ≤ 197100+x := by
+  have ha : d.a + p.A.natDegree ≤ 197091+x := by
     change b.a + p.A.natDegree ≤ _
     have := b.leftSize
     have := p.capA
     omega
-  have hb : d.b + p.B.natDegree ≤ 197100+x := by
+  have hb : d.b + p.B.natDegree ≤ 197091+x := by
     change b.b + p.B.natDegree ≤ _
     have := b.rightSize
     have := p.capB
     omega
   have hn := size_bound (k:=Fintype.card I) IRSProfile.card_index hx
-  obtain ⟨s,g,A,hs,hA,hG⟩ := d.retain (n:=197100+x) ha hb hq hn
+  obtain ⟨s,g,A,hs,hA,hG⟩ := d.retain (n:=197091+x) ha hb hq hn
   exact ⟨s,g,A,hs,price_bound hA,hG⟩
 
 end Generic

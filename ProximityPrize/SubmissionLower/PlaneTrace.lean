@@ -101,7 +101,7 @@ theorem Trace.fourth_low_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (ht : Clipped.endWeight H=2) (hz : fourth H=0)
     (hl : (pd 3 (pd 3 H)).totalDegree ≤ 7)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) :
-    2*262144+5*178382+2*(131071+D.natDegree) ≤
+    2*262144+5*178373+2*(131071+D.natDegree) ≤
       (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
   let F := pd 3 (pd 3 H)
   have hn : F ≠ 0 := twice_ne ht
@@ -139,9 +139,9 @@ theorem Trace.fourth_low_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [hG,map_mul,map_pow,lineX,eval_C]
     exact dvd_mul_right _ _
   have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
-  have hsum : 2*262144+5*178382 ≤ (∑ i,(9-μ i)) + ∑ i,v i := by
+  have hsum : 2*262144+5*178373 ≤ (∑ i,(9-μ i)) + ∑ i,v i := by
     have hu' : (∑ _ : I,(2:ℕ)) = 2*262144 := by simp [IRSProfile.card_index]
-    have hj : (∑ i : I, if i∈J then 5 else (0:ℕ)) = 5*178382 := by
+    have hj : (∑ i : I, if i∈J then 5 else (0:ℕ)) = 5*178373 := by
       rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc];decide
     rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;split <;> omega)

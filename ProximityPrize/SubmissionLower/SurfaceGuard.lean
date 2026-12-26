@@ -32,7 +32,7 @@ structure Stable (P : Ideal (MvPolynomial Coord E)) (S : Finset K)
   singular : (scalarMotion d Q).check d basis ι u n r.x ∈ P
 
 theorem Stable.reconstruct {limit : ℕ} (h : Stable P T basis ι u d j n r B l s v Q limit)
-    (hr : r.Valid basis.d) (hn : 2*r.x ≤ n) (hl : l ≤ r.c) (ht : l ≤ 49584) (hn₀ : 49000 ≤ limit) :
+    (hr : r.Valid basis.d) (hn : 2*r.x ≤ n) (hl : l ≤ r.c) (ht : l ≤ 49584) (hn₀ : 47500 ≤ limit) :
     ∃ (F : Type) (_ : Field F) (φ : MvPolynomial Coord E →+* F), P = RingHom.ker φ ∧
       Nonempty (Reconstruction φ basis ι u (scalarMotion d Q) d n r.x) := by
   obtain ⟨F,inst,φ,rfl,hh⟩ := fraction_point P h.heavy.prime
@@ -44,7 +44,7 @@ theorem Stable.reconstruct {limit : ℕ} (h : Stable P T basis ι u d j n r B l 
   have h₀ : 1 ≤ ((r.c+1:ℚ)/l)*((limit:ℚ)/l) := by
     rw [div_mul_div_comm,le_div_iff₀ (by positivity),one_mul]
     have hc := hr.bounds.2.2.2.1
-    exact_mod_cast (Nat.mul_le_mul ht ht).trans ((by decide : 49584*49584 ≤ 95000*49000).trans
+    exact_mod_cast (Nat.mul_le_mul ht ht).trans ((by decide : 49584*49584 ≤ 95000*47500).trans
       (Nat.mul_le_mul (by omega) hn₀))
   have hm := h.heavy.moving h₀ h.jets.values
   obtain ⟨hd,hx,_⟩ := hr.bounds
@@ -91,7 +91,7 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
   [Infinite E]
 
 theorem scale_short (c r l q v : ℕ) (L C₀ : ℚ)
-    (hc : 95000 ≤ c) (hr : 49000 ≤ r) (hl : 0 < l)
+    (hc : 95000 ≤ c) (hr : 47500 ≤ r) (hl : 0 < l)
     (hs : l = 3*q) (hv : 0 < v) (hp : 0 < L) (he : L*((q*v:ℕ):ℚ)^2 ≤ C₀) :
     30000000*v*L ≤ ((c+1:ℚ)/l)*(r/l)*C₀ := by
   apply le_trans _ (mul_le_mul_of_nonneg_left he (by positivity :
@@ -100,11 +100,11 @@ theorem scale_short (c r l q v : ℕ) (L C₀ : ℚ)
   rw [hs]
   push_cast
   have hc' : (95000:ℚ) ≤ c := by exact_mod_cast hc
-  have hr' : (49000:ℚ) ≤ r := by exact_mod_cast hr
+  have hr' : (47500:ℚ) ≤ r := by exact_mod_cast hr
   have hv' : (1:ℚ) ≤ v := by exact_mod_cast (show 1 ≤ v from hv)
   have hh : (270000000 : ℚ) ≤ (c+1:ℚ)*r*v :=
     calc
-      _ ≤ (95000:ℚ)*49000*1 := by norm_num
+      _ ≤ (95000:ℚ)*47500*1 := by norm_num
       _ ≤ _ := mul_le_mul (mul_le_mul (by linarith only [hc']) hr'
           (by norm_num) (by positivity)) hv' (by norm_num) (by positivity)
   calc
@@ -113,7 +113,7 @@ theorem scale_short (c r l q v : ℕ) (L C₀ : ℚ)
     _ = _ := by ring
 
 theorem Stable.closed {limit : ℕ} (h : Stable D T b ι (ν Polynomial.X) d j₀ n r B₀ l s v₀ R limit)
-    (ht : 49000 ≤ limit)
+    (ht : 47500 ≤ limit)
     (hι : ι = (lifted E).comp κ₀) (hd : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)

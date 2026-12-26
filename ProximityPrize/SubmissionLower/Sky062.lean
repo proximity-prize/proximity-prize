@@ -851,7 +851,7 @@ theorem Fast.advance_one (hf : Fast N C p P) (q : Weigh N G C) (hh : OneLight P)
 theorem Survey.fast_price (ss : Survey N G C E p tab) (sd : Schedule p c E) (b : Ideal R → ℕ) (hb : ∀ i ∈ I₀, 3+b i ≤ 5)
     (hl : ∀ P ∈ I₀, Fast N C p P)
     (hp : ∀ P ∈ I₀, Nonempty (Probe N whole P 5 (normal5 (b P) G C 3))) :
-    (∑ i ∈ I₀, fiveCost (b i) E i 3 * (minCut-stopAt)) ≤ 2570/1000 := by
+    (∑ i ∈ I₀, fiveCost (b i) E i 3 * (minCut-stopAt)) ≤ 2566/1000 := by
   have hh (i) (_hi : i ∈ I₀) := mul_nonneg (fiveCost_nn (b₁:=b i) (d:=3) (P:=i) ss.scale.large)
     (sub_nonneg.mpr stop_lt.le)
   have hk := ss.five.fifth (L:=id) (U:=I₀) (b₀:=minCut) (x₀:=stopAt)
@@ -871,10 +871,10 @@ theorem Survey.fast_price (ss : Survey N G C E p tab) (sd : Schedule p c E) (b :
       simp [fastStep,rise,min_eq_right ha.le];exact le_of_eq (by ring))
   have hu := (mul_le_mul_of_nonneg_right (sub_le_sub sd.minimum (le_refl minCut))
     (sum_nonneg hh)).trans hk
-  have hu' : (∑ i ∈ I₀, fiveCost (b i) E i 3 * (minCut-stopAt)) ≤ 2570/1000 := by
-    have he : val 12556800 - minCut = 64302/1000000 := by
+  have hu' : (∑ i ∈ I₀, fiveCost (b i) E i 3 * (minCut-stopAt)) ≤ 2566/1000 := by
+    have he : val 12378560 - minCut = 6430100/100000000 := by
       norm_num [minCut,start,Dual.val,Dual.unit,Certificate.rat]
-    have hx : 5546/1000000 ≤ minCut-stopAt := by
+    have hx : 537460/100000000 ≤ minCut-stopAt := by
       norm_num [minCut,start,stopAt,Dual.val,Dual.unit,Certificate.rat]
     rw [he] at hu
     rcases max_choice (0:ℚ) (1-(minCut-stopAt)*∑ i ∈ I₀, fiveCost (b i) E i 3 * (minCut-stopAt)) with h|h <;>
@@ -883,7 +883,7 @@ theorem Survey.fast_price (ss : Survey N G C E p tab) (sd : Schedule p c E) (b :
 theorem Survey.fast_sum (ss : Survey N G C E p tab) (sd : Schedule p c E) (hb : 3+n ≤ 5)
     (hl : ∀ P ∈ I₀, Fast N C p P)
     (hp : ∀ P ∈ I₀, Nonempty (Probe N whole P 5 (normal5 n G C 3))) :
-    (∑ P ∈ I₀, area5 P 3) ≤ 2570/1000 * (house*Dual.E₁^(5-3-n)) / (minCut-stopAt) := by
+    (∑ P ∈ I₀, area5 P 3) ≤ 2566/1000 * (house*Dual.E₁^(5-3-n)) / (minCut-stopAt) := by
   have hu' := ss.fast_price sd (fun _ => n) (fun _ _ => hb) hl hp
   simp only [fiveCost,div_mul_eq_mul_div,← sum_div,← sum_mul] at hu'
   apply (le_div_iff₀ (sub_pos.mpr stop_lt)).mpr

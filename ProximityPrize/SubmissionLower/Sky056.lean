@@ -126,7 +126,7 @@ theorem short_eval (g : Decoders) (s z : K) (H : Raw) :
   down_eval (physicalPoint g s z) H
 theorem senses (hz : ∀ z ∈ Γ, eval (pair g s z) (down (includeRaw H)) = 0)
     (hb : ∀ z ∈ Γ, eval (pair g s z) (down (includeRaw (den H))) ≠ 0) :
-    Reads (pair g s) g Γ (down (includeRaw (den H))) (fun i => down (includeRaw (num H i))) 136462 := by
+    Reads (pair g s) g Γ (down (includeRaw (den H))) (fun i => down (includeRaw (num H i))) 136482 := by
   intro z hm i hi
   have he := hz z hm
   have hn := hb z hm
@@ -174,7 +174,7 @@ theorem exact_eval (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N
   simp only [turn,den,force,map_sub,map_mul,map_pow]
   linear_combination -eval x M*eval x (pderiv 0 F)*hz
 theorem correct (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N + eval x M * dX (x 0) = 0)
-    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136462) :
+    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136482) :
     eval x (num M N i) = eval x (den M) ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x (loss M N) = dX (eval x (den M)) := by
     apply mul_left_cancel₀ hb
@@ -284,7 +284,7 @@ theorem ladder (h : Bound M d 0 ![a,0]) (k : Bound N d 0 ![a,0]) (hd : 1 ≤ d) 
   exact descend_fit (fits_box (Nat.zero_le _) hU (den_tile h) (fun i _ => num_tile h k hd i))
 theorem senses (hz : ∀ z ∈ Γ, eval (short g s z) N + eval (short g s z) M * dX (short g s z 0) = 0)
     (hb : ∀ z ∈ Γ, eval (Still.pair g s z) (down (includeRaw (den M))) ≠ 0) :
-    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136462 := by
+    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136482 := by
   intro z hm i hi
   have he := hz z hm
   have hn := hb z hm
@@ -325,11 +325,11 @@ theorem panel_cost :
   refine (mixed_mono (hl.cons hc) hh hp hc (panel_le 4 300)).trans ?_
   rw [Radial.mixed_cube]
   norm_num
-theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5391) (hs : Δ ⊆ Γ)
+theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5411) (hs : Δ ⊆ Γ)
     (hm : Bound M 4 0 ![300,0]) (hn : Bound N 4 0 ![300,0])
     (hz : ∀ z ∈ Δ, eval (short g 0 z) N + eval (short g 0 z) M * dX (short g 0 z 0) = 0)
     (hb : ∀ z ∈ Δ, eval (short g 0 z) M ≠ 0) :
-    Δ.card ≤ 165000000000000 := by
+    Δ.card ≤ 165100000000000 := by
   have hd : ∀ z ∈ Δ, eval (Still.pair g 0 z) (down (includeRaw (den M))) ≠ 0 := by
     intro z he
     rw [short_eval,map_ne_zero_iff _ (algebraMap BaseField Ω).injective,den,map_pow]
@@ -337,8 +337,8 @@ theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5391) (hs : Δ ⊆ Γ)
   have h₁ := (ladder hm hn (by decide) (by decide)).total pk hh hs (senses hz hd)
     hd (Still.pair_inj g 0).injOn (J:=⊥) (by infer_instance) le_rfl (n:=2)
     (by simp) (fun z _ => by simp)
-  change (Δ.card:ℚ) ≤ 65500^2 * mixed ⊥ [panel 4 300,panel 4 300] at h₁
-  have hu : (Δ.card:ℚ) ≤ 165000000000000 := by linarith only [h₁,panel_cost]
+  change (Δ.card:ℚ) ≤ 65554^2 * mixed ⊥ [panel 4 300,panel 4 300] at h₁
+  have hu : (Δ.card:ℚ) ≤ 165100000000000 := by linarith only [h₁,panel_cost]
   exact_mod_cast hu
 end Iris71.Geo.Quill
 end
@@ -522,7 +522,7 @@ theorem scalar (q : Input r g Γ B₁ V₁ J a s) (hs : Δ ⊆ Γ) (hn : G ≠ 0
     omega
   have ht := q.value_small hs hn hu hv (ha.trans_lt (by decide)) he (by decide) (by decide) hc
   omega
-theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5391)
+theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5411)
     (hs : Δ ⊆ Γ) (hu : degreeOf 0 G ≤ 4) (hv : degreeOf 1 G = 1)
     (ha : degreeOf 2 G ≤ 300) (hb : degreeOf 3 G = 0) (hc : Counts g Δ G) :
     Δ.card ≤ 166000000000000 := by
@@ -532,7 +532,7 @@ theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh
   have ht : A.card ≤ 296000000000 :=
     scalar q ((filter_subset ..).trans hs) (slope_ne hv) ((slope_cap 0 G).trans hu) (slope_low hv.le)
       ((slope_cap 2 G).trans ha) (hm.le.trans (by decide)) (fun _ hz => (mem_filter.mp hz).2)
-  have hU : U.card ≤ 165000000000000 := by
+  have hU : U.card ≤ 165100000000000 := by
     refine cost pk hh ((filter_subset ..).trans hs)
       (bring_bound ((slope_cap 0 G).trans hu) (slope_low hv.le) ((slope_cap 2 G).trans ha) hm)
       (bring_bound ((bias_cap (by decide) G).trans hu) (bias_low hv.le) ((bias_cap (by decide) G).trans ha)
@@ -1369,7 +1369,7 @@ def allowance (x y : ℚ) := 587000000000*x+42000000000*y
 theorem allowance_nn {y : ℚ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     0 ≤ allowance x y := by unfold allowance;positivity
 theorem allowance_sum (ha : (∑ i ∈ U₀, w i) ≤ 1496) (hb : (∑ i ∈ U₀, t i) ≤ 1496) :
-    (∑ i ∈ U₀, allowance (w i) (t i)) ≤ 942/1000*Census.scale := by
+    (∑ i ∈ U₀, allowance (w i) (t i)) ≤ 941/1000*Census.scale := by
   simp only [allowance,sum_add_distrib,← mul_sum,Census.scale]
   linarith only [ha,hb]
 theorem direct_limit (q : Charged c ρ) (hh : ρ.H ≤ 1500) (hj : ρ.J ≤ 1500) :

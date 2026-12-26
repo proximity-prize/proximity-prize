@@ -42,7 +42,7 @@ structure Fixed (h : Input r g t B V F a w) (E : ℕ) where
   ordered : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4
   high : 5902 < cnt q 4
   height_lower : cnt q 4 + B.natDegree ≤ ht P-4*d₀
-  range : 205545*1476+2052*min (ht P-4*d₀) 271550 <
+  range : 205461*1476+2052*min (ht P-4*d₀) 270875 <
     cnt q 3*1476+cnt q 4*1452+cnt q 5*1428
   moment : 2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(ht P-4*d₀)
   flow : 3*cnt q 3+cnt q 4+4*cnt q 5 ≤ 4*d₀+5*(ht P-4*d₀)
@@ -1132,7 +1132,7 @@ variable {H J : Law} {i : Fin 4} {d : Exp4} {x y u v s q D E : ℕ}
 theorem Input.pair (h : Input r g t B V F a w) (hΓ : Γ ⊆ t) (hir : Irreducible H)
     (hv : degreeOf 1 H = 1) (hw : degreeOf 1 J ≤ 1) (hnd : ¬ H ∣ J)
     (hx : jetDegree H ≤ x) (hy : jetDegree J ≤ y)
-    (hp : 1 ≤ x) (hq : 1 ≤ y) (hD : x + y - 1 ≤ D) (hlo : 2 ≤ D) (hhi : D ≤ 449)
+    (hp : 1 ≤ x) (hq : 1 ≤ y) (hD : x + y - 1 ≤ D) (hlo : 2 ≤ D) (hhi : D ≤ 448)
     (hm : degreeOf 2 H + degreeOf 2 J < p) (he : seedDegree H + seedDegree J ≤ E)
     (hH : Counts g Γ H) (hJ : Counts g Γ J) :
     10000 * Γ.card ≤ 10000 * D + 10000 * E + 89000 * (D-1) * E :=
@@ -1141,7 +1141,7 @@ theorem Input.pair (h : Input r g t B V F a w) (hΓ : Γ ⊆ t) (hir : Irreducib
     ((eliminate_height H J).trans he) hlo hhi (eliminate_counts hH hJ)
 theorem Input.critical (h : Input r g t B V F a w) (hΓ : Γ ⊆ t) (hir : Irreducible H)
     (hv : degreeOf 1 H = 1) (hp : 0 < degreeOf i H) (hq : degreeOf i H < p)
-    (hx : jetDegree H ≤ x) (hlo : 2 ≤ x) (hhi : x ≤ 225)
+    (hx : jetDegree H ≤ x) (hlo : 2 ≤ x) (hhi : x ≤ 224)
     (hm : 2 * degreeOf 2 H < p) (he : seedDegree H ≤ E)
     (hH : Counts g Γ H) (hJ : Counts g Γ (pderiv i H)) :
     10000 * Γ.card ≤ 10000 * (2*x-1) + 10000 * (2*E) + 89000 * (2*x-2) * (2*E) := by
@@ -1167,7 +1167,7 @@ theorem Input.critical_small (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   omega
 theorem Input.critical_slope (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hv : degreeOf 1 H = 1) (hx : jetDegree H ≤ x) (hlo : 2 ≤ D)
-    (hhi : D ≤ 449) (hx' : x ≤ D+1) (hm : degreeOf 2 H < p) (he : seedDegree H ≤ E)
+    (hhi : D ≤ 448) (hx' : x ≤ D+1) (hm : degreeOf 2 H < p) (he : seedDegree H ≤ E)
     (hJ : Counts g Γ (pderiv 1 H)) :
     10000 * Γ.card ≤ 10000 * D + 10000 * E + 89000 * (D-1) * E := by
   refine h.value_small hΓ (pderiv_ne (i := 1) (by omega) (by rw [hv]; decide))
@@ -1282,7 +1282,7 @@ theorem center_tall (h : Input r g t B V F a w) (hE : 2130706434 ≤ E)
   rcases index_or_price hg hi hu hv hb he hE hp hq hh ht with hcost|⟨hn,hx,_,hz⟩
   · exact hcost
   by_cases hl : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      205545*1476+2052*min (Pressure.ht P-4*d₀) 271550
+      205461*1476+2052*min (Pressure.ht P-4*d₀) 270875
   · exact (hg.wide_sharp hi hu hv hh hp hE (by omega) hq hl).trans
       (Nat.mul_le_mul_right _ (by decide))
   by_cases hbad : Γ.card ≤ 339972*E

@@ -212,7 +212,7 @@ structure Gate (a w b u r t z n m L₀ : ℕ) (s f κ ε τ σ : ℚ) : Prop whe
   valid : Valid (costH b u s) (costM b u s b u) (costM b u s r t)
     (costM b u s (a+3) (w+3) + ε + z*costM b u s r t) (density f n)
     (depthBound a r z L₀) m (occupancy a w b u r t z a) κ σ
-  size : a ≤ 144500
+  size : a ≤ 1440000
 
 namespace Gate
 

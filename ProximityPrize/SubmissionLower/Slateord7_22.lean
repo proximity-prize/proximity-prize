@@ -1,6 +1,8 @@
 -- SweepPersist
 import ProximityPrize.SubmissionLower.Slateord7_7
 import ProximityPrize.SubmissionLower.SurfaceRank
+import ProximityPrize.SubmissionLower.SlimBurst
+import ProximityPrize.SubmissionLower.DenseBurst
 
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
@@ -38,34 +40,34 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
 variable {U V : MvPolynomial Coord E}
 
 namespace Trace
-def pulse (v : ℕ) := if 181 ≤ v then 76990 else if 175 ≤ v then 77060 else if 165 ≤ v then 77360 else if 97 ≤ v then 79400 else if 55 ≤ v then 82300 else 89800
-def bound (v : ℕ) := if 181 ≤ v then 15540 else if 175 ≤ v then 15050 else if 165 ≤ v then 13230 else if 97 ≤ v then 7400 else if 55 ≤ v then 4450 else 2225
-theorem base_pulse (v : ℕ) : 76990 ≤ pulse v ∧ pulse v ≤ 89800 := by
+def pulse (v : ℕ) := if 181 ≤ v then 75054 else if 175 ≤ v then 75054 else if 165 ≤ v then 75054 else if 97 ≤ v then 79400 else if 55 ≤ v then 82300 else 81000
+def bound (v : ℕ) := if 181 ≤ v then 188000 else if 175 ≤ v then 188000 else if 165 ≤ v then 188000 else if 97 ≤ v then 7400 else if 55 ≤ v then 4450 else 5400
+theorem base_pulse (v : ℕ) : 75054 ≤ pulse v ∧ pulse v ≤ 89800 := by
   unfold pulse
   split_ifs <;> omega
 
-theorem use_pulse {v : ℕ} {a b : ℚ} (hv : 25 ≤ v) (he : b ≤ (bound v:ℚ)*a) :
+theorem use_pulse {v : ℕ} {a b : ℚ} (hv : 21 ≤ v) (he : b ≤ (bound v:ℚ)*a) (hs : 165 ≤ v → b ≤ 900*a) (hsmall : v<55 → b ≤ 640*a) :
     SpanFits v (pulse v) a b := by
   unfold bound at he
   unfold pulse
   split
   · rename_i h
     rw [ite_eq_left h] at he
-    exact Or.inl ⟨h,le_rfl,by simpa using he⟩
+    exact Or.inl ⟨h,le_rfl,hs (by omega)⟩
   rename_i ha₁
   rw [ite_eq_right ha₁] at he
   right
   split
   · rename_i h
     rw [ite_eq_left h] at he
-    exact Or.inl ⟨h,le_rfl,by simpa using he⟩
+    exact Or.inl ⟨h,le_rfl,hs (by omega)⟩
   rename_i ha₀
   rw [ite_eq_right ha₀] at he
   right
   split
   · rename_i h
     rw [ite_eq_left h] at he
-    exact Or.inl ⟨h,le_rfl,by simpa using he⟩
+    exact Or.inl ⟨h,le_rfl,hs (by omega)⟩
   rename_i h₀
   rw [ite_eq_right h₀] at he
   right
@@ -81,7 +83,7 @@ theorem use_pulse {v : ℕ} {a b : ℚ} (hv : 25 ≤ v) (he : b ≤ (bound v:ℚ
     exact Or.inr (Or.inl ⟨h',le_rfl,by simpa using he⟩)
   rename_i h'
   rw [ite_eq_right h'] at he
-  exact Or.inr (Or.inr ⟨hv,le_rfl,by simpa using he⟩)
+  exact Or.inr (Or.inr ⟨hv,le_rfl,hsmall (by omega)⟩)
 
 theorem degree_budget {v : ℕ} :
     74879*438 ≤ (pulse v-74879)*bound v := by
@@ -95,7 +97,7 @@ theorem Trace.wide_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ (
     (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
     (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 74879)
-    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 438) (hl : l ≤ 49584)
+    (hs : v₀ ≤ s) (hv : 21 ≤ v₀) (hs' : s ≤ 438) (hl : l ≤ 49584)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1800000) (hle : G ≤ D)
     (ht : Tangent (M.differential d) G)
     (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 220)
@@ -131,8 +133,18 @@ theorem Trace.wide_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ (
   by_cases hz : affineDegree D ≤ 40000
   · exact h.tangent_lower hc hz (hv.trans hs) hv (by omega) (by omega) hjet.values
   by_cases hmid : affineDegree D ≤ (bound v₀:ℚ)*affineDegree G
-  · exact h.tangent_wide hc hp hd hle ht hU hU' hU'' hdeg hR hR' hgd
-      (le_of_not_ge hz) (use_pulse hv hmid) hs
+  · by_cases hq' : 165 ≤ v₀ ∧ 900*affineDegree G ≤ affineDegree D
+    · have hlim : bound v₀ = 188000 := by unfold bound;split_ifs <;> omega
+      rw [hlim,Nat.cast_ofNat] at hmid
+      exact h.tangent_dense hc hp hd hle ht hgd (le_of_not_ge hz) hq'.2 hmid hq'.1 hq.1 hs
+    by_cases near : v₀ < 55 ∧ 640*affineDegree G ≤ affineDegree D
+    · have hlim : bound v₀ = 5400 := by unfold bound;split_ifs <;> omega
+      have hcost : 81000 ≤ pulse v₀ := by unfold pulse;split_ifs <;> omega
+      rw [hlim,Nat.cast_ofNat] at hmid
+      exact h.tangent_slim hc hp hd hle ht hgd (le_of_not_ge hz) near.2 hmid hv hcost hs
+    exact h.tangent_wide hc hp hd hle ht hU hU' hU'' hdeg hR hR' hgd
+      (le_of_not_ge hz) (use_pulse hv hmid (fun hh => le_of_not_ge fun hh' => hq' ⟨hh,hh'⟩)
+        (fun hh => le_of_not_ge fun hh' => near ⟨hh,hh'⟩)) hs
   refine trace_tangent hp hd hle h.prime h.dim_eq ht hcheck hstill hlen ?_
   have hcost : H.totalDegree ≤ (pulse v₀-74879)*t*bound v₀ := by
     have hh := hfee.first

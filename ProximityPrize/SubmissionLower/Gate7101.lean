@@ -8,7 +8,7 @@ def ExcludeAt (budget lower upper : ℕ) : Prop :=
     {F : Decoders} {a : ℕ} {w : K},
     Chord r g t B V F a w →
     budget = t.card →
-    (∀ z ∈ t, 178382 ≤ (marks r (g z)).card) →
+    (∀ z ∈ t, 178373 ≤ (marks r (g z)).card) →
     a + lower ≤ B.natDegree →
     B.natDegree ≤ a + upper → False
 
