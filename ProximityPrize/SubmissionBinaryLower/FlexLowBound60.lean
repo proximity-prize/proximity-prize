@@ -354,14 +354,14 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "ι" => emb L
 variable {I:Type} [Fintype I]
 section
-def lowBase60 (e:ℕ):ℝ:=if e=13 then 889/25 else if e=14 then 72 else 70
-def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 864/25 else if e=14 then 71 else 69
+def lowBase60 (e:ℕ):ℝ:=if e=13 then 4258/125 else if e=14 then 125/2 else 70
+def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 4133/125 else if e=14 then 123/2 else 69
 theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13≤e) (hi:e≤15) (rn:0≤R) (hn:0≤H) (hr:H≤R) (tn:0≤T)
  (ut:U≤T) (dn:0≤D) (vol:3*R+2*(g:ℝ)*T≤e)
  {W ρ F:ℝ} (hw:H≤W) (hu:U≤ρ) (fn:0≤F)
  (kind:(W=1∧ρ=1)∨(W=2∧ρ=5/6)∨(W=3∧ρ=1/2) ∨
-  (W=4∧ρ=1/2∧41/5≤F)∨(W=4∧ρ=1/2∧3≤D))
+  (W=4∧ρ=1/2∧15/2≤F)∨(W=4∧ρ=1/2∧3≤D))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*H+recovery60 e*g-
      (2*(g:ℝ)+D)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
  S≤lowCorePrice62 e+F:=by
@@ -417,9 +417,16 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
   ·have r:=bd (9/5*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
-  ·have r:=bd (97/50*g)
+  ·by_cases one:g=1
+   ·subst g
+    have r:=bd (5/2)
+    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol ⊢
+    linarith only[dr,r,hr,hn,hw,hu,vol,hf]
+   have g2:(2:ℝ)≤g:=by exact_mod_cast (by omega:2≤g)
+   have fl2:=mul_nonneg (sub_nonneg.mpr g2) hn
+   have r:=bd (181/100*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
+   linarith only[g2,gh,dr,gr,gv,r,hr,hn,hw,gu,box,fl2,fn,hf]
   ·have r:=bd (1937/1000*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
@@ -428,7 +435,7 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
   ·have r:=bd (9/5*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
-  ·have r:=bd (236/125*g)
+  ·have r:=bd (457/250*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
   ·have r:=bd (473/250*g)

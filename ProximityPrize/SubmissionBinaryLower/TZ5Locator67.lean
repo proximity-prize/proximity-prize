@@ -42,7 +42,8 @@ lemma ds_shift {A V:E} (dv:∂ V=0) : ∂ (A+V)=∂ A := by
  rw[rationalDerivative_add,dv, _root_.add_zero]
 
 lemma round16 {l:ℕ} (small:l<4) {p n a b:ℤ} (power:p=(2:ℤ)^l)
- (low:n-n%2 ≤ p*a) (hi:a-a%2 ≤ b) : n-n%16 ≤ p*b := by
+ (low:n-n%2 ≤ p*a) (hi:a-a%2 ≤ b) : max (n-n%16) (n+2-(n+2)%16-4) ≤ p*b := by
+ rw[max_le_iff]
  subst p
  interval_cases l <;> norm_num at * <;> omega
 
@@ -120,7 +121,7 @@ lemma near_order (df:∂ f≠0) (x:F) :
 
 lemma near_unit (s:Split Y₀) (df:∂ f≠0) (x:F)
  (ey:0≤ord x Y₀) (uy:ord x (∂ Y₀)=0) (fu:ord x f=0)
- (nh:15≤ord x (f+1)) :
+ (nh:12≤ord x (f+1)) :
  ord x (∂ (Y₀*f))=0 := by
  have lo:=near_order df x
  have h:=ord_add_of_lt x (mul_ne_zero s.dy (nz df)) (mul_ne_zero s.nz df) (by
@@ -213,8 +214,8 @@ lemma log_mod68 (s:Split Y₀) (df:∂ f≠0) (dm:∂ (Y₀*f)≠0)
 
 lemma shifted_log (s:Split Y₀) (df:∂ f≠0) (sm:l<4)
  (eq:∂ (Y₀*f)=U^(2^l)) (du:∂ U≠0) (x:F)
- (ey:0≤ord x Y₀) (nh:15≤ord x (f+1)) :
- ord x Y₀+ord x (f+1)-(ord x Y₀+ord x (f+1))%16 ≤ (2:ℤ)^l*ord x (∂ U) := by
+ (ey:0≤ord x Y₀) (nh:12≤ord x (f+1)) :
+ max (ord x Y₀+ord x (f+1)-(ord x Y₀+ord x (f+1))%16) (ord x Y₀+ord x (f+1)+2-(ord x Y₀+ord x (f+1)+2)%16-4) ≤ (2:ℤ)^l*ord x (∂ U) := by
  obtain ⟨V,dv,hv⟩:=s.simple l sm
  have de:∂ (Y₀*(f+1))=(U+V)^(2^l):=by
   rw[cancel_pow,←hv,←eq,mul_add,mul_one,rationalDerivative_add]
@@ -279,10 +280,11 @@ lemma log_near (s:Split Y₀) (df:∂ f≠0) (dm:∂ (Y₀*f)≠0) (sm:l<4)
  (ey:0≤ord x Y₀) (eu:ord x Y₀≤1) (uy:ord x (∂ Y₀)=0)
  (fu:ord x f=0) (nh:0<ord x (f+1))
  (lo:tariff (ord x (Y₀*f))≤ord x ((∂ U/U)^(2^l))) :
- ord x Y₀+ord x (f+1)-(ord x Y₀+ord x (f+1))%16≤ord x ((∂ U/U)^(2^l)) := by
- by_cases h:ord x Y₀+ord x (f+1)<16
+ max (ord x Y₀+ord x (f+1)-(ord x Y₀+ord x (f+1))%16) (ord x Y₀+ord x (f+1)+2-(ord x Y₀+ord x (f+1)+2)%16-4)≤ord x ((∂ U/U)^(2^l)) := by
+ by_cases h:ord x Y₀+ord x (f+1)<14
  ·rw[ord_mul x s.nz (nz df),fu,_root_.add_zero] at lo
   unfold tariff at lo
+  rw[max_le_iff]
   split_ifs at lo <;> omega
  have q:=shifted_log s df sm de du x ey (by omega)
  have z:=near_unit s df x ey uy fu (by omega)
@@ -309,7 +311,7 @@ def First (Y₀ f T:E) : Prop :=
 def Second (Y₀ f T:E) : Prop :=
   (∀x:F,tariff (ord x (Y₀*f))≤ord x T) ∧
   ∀x:F, Near Y₀ f x → (ord x (∂ f/f)+2*ord x Y₀)%16=0 ∧
-   ord x (f+1)+ord x Y₀-(ord x (f+1)+ord x Y₀)%16≤ord x T
+   max (ord x (f+1)+ord x Y₀-(ord x (f+1)+ord x Y₀)%16) (ord x (f+1)+ord x Y₀+2-(ord x (f+1)+ord x Y₀+2)%16-4)≤ord x T
 
 /-- Three alternatives for the fifth power-of-two level. Removing the
 simple locator contribution from the reciprocal logarithmic derivative

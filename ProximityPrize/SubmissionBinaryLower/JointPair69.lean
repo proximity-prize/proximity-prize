@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.ShiftLayer70
 import ProximityPrize.SubmissionBinaryLower.TwoBand69
 import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.JGrid53
@@ -25,7 +26,7 @@ end
 end
 
 section
-set_option maxHeartbeats 2100000
+set_option maxHeartbeats 5500000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
 open B6444Field Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace B6430Wall1R
@@ -38,11 +39,11 @@ local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 def CutPair69 (heightU denZ m:ℤ) : Prop :=
- let t:=heightU-4*denZ
- t≤64000 ∨ 94000≤t ∨ 100000≤heightU ∨
- (64000≤t ∧ t≤70300 ∧ 48*m≤2097152+24*denZ+17*heightU) ∨
- (70300≤t ∧ t≤94000 ∧ 16*(2*t-131072)≤20*denZ+heightU) ∨
- (70300≤t ∧ t≤94000 ∧ 96*m≤2097152+24*denZ+49*heightU)
+ 4*denZ+8≤heightU ∧
+ (101500≤heightU ∨
+  (heightU≤101500 ∧ heightU-4*denZ≤37000) ∨
+  (59*heightU≤4194400+84*denZ ∧ 48*m≤2097152+24*denZ+17*heightU) ∨
+  (heightU≤101500 ∧ 512*m≤4194304+291*heightU+20*denZ))
 
 theorem joint4Pair69 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -53,23 +54,21 @@ theorem joint4Pair69 (A:NativeAlphaData s p q R T)
   let U:=alphaY (C A.eta) B.num B.den
   CutPair69 U.natDegree B.den.natDegree (Mass (A.secondG B) U sites):=by
  intro U
- obtain ⟨S,a,f,dy,_,dz,bound⟩:=prepareFresh64 A B 2 J e jn en gd ed num sites lowPair69 highPair69 131072
+ obtain ⟨S,a,f,dy,sep,dz,bound⟩:=prepareFresh64 A B 2 J e jn en gd ed num sites lowPair69 highPair69 131072
   (by decide) (linear_degree emb lowPair69 3 (by decide) (by decide +kernel)) splitPair69
  change S.U.natDegree=U.natDegree at dy
  change B.den.natDegree=4*S.e.natDegree at dz
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have t:S.U.natDegree=max (16*S.e.natDegree+8) (16*a.natDegree):=f.top
  unfold CutPair69
- dsimp only
  let v:=S.U.natDegree-16*S.e.natDegree
- by_cases lo:v≤64000
- ·left;unfold v at lo;omega
- right
- by_cases hi:94000≤v
- ·left;unfold v at hi;omega
- right
- by_cases big:100000≤S.U.natDegree
+ constructor
+ ·omega
+ by_cases big:101500≤S.U.natDegree
  ·left;omega
+ right
+ by_cases lo:v≤37000
+ ·left;unfold v at lo;omega
  right
  let d:=S.e.natDegree
  let c:=d+S.U.natDegree/16
@@ -81,28 +80,53 @@ theorem joint4Pair69 (A:NativeAlphaData s p q R T)
  have ku:k<v:=by unfold k c;omega
  have hu:v+u<131072:=by unfold u c;omega
  have pk:d+d+u≤c+k:=by unfold u k;omega
- by_cases mid:v≤70300
- ·let M:=(d+131072+S.U.natDegree+k)/3
-  have cut:=f.twoRows69 (d:=d) rfl hv cc 1 u k 3 M (by decide) (by decide)
-    pk uu ku hu (.inl le_rfl) (by unfold M;omega) (by unfold k u;omega)
-  have pay:=bound _ (f.witness cut)
-  unfold M k c at pay
-  left
-  unfold d at hv pay
-  omega
+ let M:=(d+131072+S.U.natDegree+k)/3
+ have cut:=f.twoRows69 (d:=d) rfl hv cc 1 u k 3 M (by decide) (by decide)
+   pk uu ku hu (.inl le_rfl) (by unfold M;omega) (by unfold k u;omega)
+ let y:=S.U.natDegree/16
+ let k₁:=(4*y+12*d)/8
+ by_cases stop:S.U.natDegree≤M+k₁
+ ·have pay:=bound _ (f.witness cut)
+  unfold M k c at pay stop
+  unfold k₁ y at stop
+  unfold d at pay stop
+  left; omega
  right
- by_cases close:2*v≤131072+k
- ·left
-  unfold k c at close
-  unfold d at hv close
+ have hd:(linear emb highPair69).natDegree=131072:=
+   linear_degree emb highPair69 17 (by decide) (by decide +kernel)
+ have few:max S.e.natDegree a.natDegree≤y:=by unfold y;omega
+ let M₁:=(131072+k₁+11*S.U.natDegree)/16
+ have w₁:Witness S M₁:=by
+  apply f.layer70 hd y (y+k₁-d) k₁ 11 16 M₁
+  ·unfold d;omega
+  ·unfold y;omega
+  ·intro b db div
+   exact remainder70 f sep (f.witness cut) (by omega : M+k₁<S.U.natDegree) db div
+  ·exact few
+  ·unfold M₁ k₁ y;omega
+  ·decide
+  ·decide
+  ·unfold M₁;omega
+  ·unfold k₁;omega
+ let k₂:=(6*y+10*d)/4
+ let M₂:=(131072+k₂+9*S.U.natDegree)/16
+ have room:M₁+k₂<S.U.natDegree:=by
+  unfold M₁ k₁ k₂ y
   omega
- right
- let M:=(d+131072+3*S.U.natDegree+k)/6
- have cut:=f.twoRows69 (d:=d) rfl hv cc 3 u k 6 M (by decide) (by decide)
-    pk uu ku hu (.inr (by omega)) (by unfold M;omega) (by unfold k u;omega)
- have pay:=bound _ (f.witness cut)
- unfold M k c at pay
- unfold d at hv pay
+ have w₂:Witness S M₂:=by
+  apply f.layer70 hd y (y+k₂-d) k₂ 9 16 M₂
+  ·unfold d;omega
+  ·unfold y;omega
+  ·intro b db div
+   exact remainder70 f sep w₁ room db div
+  ·exact few
+  ·unfold M₂ k₂ y;omega
+  ·decide
+  ·decide
+  ·unfold M₂;omega
+  ·unfold k₂;omega
+ have pay:=bound _ w₂
+ unfold M₂ k₂ y d at pay
  omega
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end

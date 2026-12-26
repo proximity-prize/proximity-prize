@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.EdgeBill70
 import ProximityPrize.SubmissionBinaryLower.LLBill69
 import ProximityPrize.SubmissionBinaryLower.RatioBill69
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
@@ -12,7 +13,7 @@ open scoped Classical
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 def MoveBill69 (x:ℕ→ℚ) (z db dp dt:ℚ) : Prop :=
- LLBill69 x z db dp dt ∨ RatioBill69 x z db dp dt
+ LLBill69 x z db dp dt ∨ RatioBill69 x z db dp dt ∨ EdgeBill70 x db dp
 def Bypass69 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
     (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BetaMarkedRate70
 import ProximityPrize.SubmissionBinaryLower.Beta9bCosts69
 
 set_option linter.all false
@@ -9,8 +10,8 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 3800000
 theorem c9b2_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433*(a%2)≤437*(8*a+20*ρ-8*τ)+782*H-278*a+223*y-789*τ+969*max 0 (τ-4)+178*φ+9137:=by
- have jl:1≤l∧l≤2:=by omega
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*max 0 (τ-4)+0*φ+9137000:=by
+ have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
@@ -35,8 +36,8 @@ theorem c9b2_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl;omega
 theorem c9b2_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433*(a%2)≤437*(8*a+20*ρ-8*τ)+782*H-278*a+223*y-789*τ+969*(if τ=8 then τ else max 0 (τ-4))+178*φ+4568:=by
- have jl:1≤l∧l≤2:=by omega
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*(if τ=8 then τ else max 0 (τ-4))+0*φ+4567000+48000*i:=by
+ have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
@@ -46,44 +47,42 @@ theorem c9b2_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  · rw[de1]
    obtain ⟨hpos,hh⟩:=pos de1
    by_cases small:τ=4
-   · subst τ;obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;omega
-     subst ρ;have ea:a=4-5*z-1:=by clear * - de1;omega
-     subst a;clear * - ha tt hpos hh dv pl par hy;omega
-   have hi:8≤τ:=by clear * - ht dv hpos small;omega
+   · subst τ;obtain ⟨z,hz⟩:2∣ρ:=by clear * - hn pay de1;omega
+     subst ρ;have ea:a=4-5*z-1:=by clear * - hn pay de1;omega
+     subst a;clear * - hn pay ha tt hpos hh dv pl par hy;omega
+   have hi:8≤τ:=by clear * - hn pay ht dv hpos small;omega
    have b:=s.hard (by omega) hi (Or.inl ⟨rfl,de1⟩)
    rw[ite_eq_left hpos] at hy;subst y
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;omega
-   subst ρ;have ea:a=τ-5*z-1:=by clear * - de1;omega
+   obtain ⟨z,hz⟩:2∣ρ:=by clear * - hn pay de1;omega
+   subst ρ;have ea:a=τ-5*z-1:=by clear * - hn pay de1;omega
    subst a
-   rcases floor_cases68 j with rfl | rfl
-   · have faz:=f.az (by decide);have fs:=f.s rfl;have bpar:=b.par (by decide);have bsl:=b.slow rfl
-     clear * - ha hi tt hh dv faz fs bpar bsl;omega
-   · have faz:=f.az (by decide);have fsz:=f.sz (by decide);have fr:=f.r rfl
-     have bpar:=b.par (by decide);have b2:=b.second rfl;unfold root1 at b2
-     clear * - ha hi tt hh dv faz fsz fr bpar b2;omega
+   subst l
+   have faz:=f.az (by decide);have fsz:=f.sz (by decide);have fr:=f.r rfl
+   have bpar:=b.par (by decide);have b2:=b.second rfl;unfold root1 at b2
+   clear * - hn pay ha hi tt hh dv faz fsz fr bpar b2;omega
  by_cases de2:8*a+20*ρ-8*τ= -4
- · rw[de2];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de2;omega
+ · rw[de2];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - hn pay de2;omega
    have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-3:=by clear * - de2;omega
+   clear hz;subst ρ;have ea:a=τ-5*z-3:=by clear * - hn pay de2;omega
    subst a;have f1:=first de2
    have fresh:=s.fresh1 rfl
    have az:=f.az j.1
-   clear * - ha ht tt mh dv pl hy pol f1 de2 fresh az par
+   clear * - hn pay ha ht tt mh dv pl hy pol f1 de2 fresh az par
    by_cases small:τ=4
    · subst τ;grind -ring
    by_cases eight:τ=8
    · subst τ;grind -ring
    grind -ring
  by_cases de3:8*a+20*ρ-8*τ= 0
- · rw[de3];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-   subst ρ;have ea:a=τ-5*z:=by clear * - de3;omega
+ · rw[de3];obtain ⟨z,hz⟩:2∣ρ:=by clear * - hn pay de3;omega
+   subst ρ;have ea:a=τ-5*z:=by clear * - hn pay de3;omega
    subst a;grind -ring
- have big:4≤8*a+20*ρ-8*τ:=by clear * - d de1 de2 de3;omega
- clear * - big ha ht mh hy pol pl;omega
+ have big:4≤8*a+20*ρ-8*τ:=by clear * - hn pay d de1 de2 de3;omega
+ clear * - hn pay big ha ht mh hy pol pl;omega
 theorem c9b2_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433*(a%2)≤437*(8*a+20*ρ-8*τ)+782*H-278*a+223*y-789*τ+969*(if τ=8 then τ else max 0 (τ-4))+178*φ:=by
- have jl:1≤l∧l≤2:=by omega
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*(if τ=8 then τ else max 0 (τ-4))+0*φ+48000*i:=by
+ have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
@@ -94,35 +93,33 @@ theorem c9b2_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    by_cases hτ0:τ=0
    · subst τ;have ea:a=0:=(pos de3).2 rfl;subst a;simp at hy;subst y;omega
    by_cases hτ4:τ=4
-   · subst τ;obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-     subst ρ;have ea:a=4-5*z:=by clear * - de3;omega
+   · subst τ;obtain ⟨z,hz⟩:2∣ρ:=by clear * - hn pay de3;omega
+     subst ρ;have ea:a=4-5*z:=by clear * - hn pay de3;omega
      subst a;have :=pos de3;have :=no4 de3 rfl;grind -ring
-   have hi:8≤τ:=by clear * - ht dv hτ0 hτ4;omega
+   have hi:8≤τ:=by clear * - hn pay ht dv hτ0 hτ4;omega
    have b:=s.hard (by omega) hi (Or.inr ⟨rfl,de3⟩)
    have hgt:0<τ:=by omega
    rw[ite_eq_left hgt] at hy;subst y
    have hpos:a+1≤H:=(pos de3).1 hgt
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-   subst ρ;have ea:a=τ-5*z:=by clear * - de3;omega
+   obtain ⟨z,hz⟩:2∣ρ:=by clear * - hn pay de3;omega
+   subst ρ;have ea:a=τ-5*z:=by clear * - hn pay de3;omega
    subst a
-   rcases floor_cases68 j with rfl | rfl
-   · have faz:=f.az (by decide);have fs:=f.s rfl;have bpar:=b.par (by decide);have bsl:=b.slow rfl
-     clear * - ha hi tt hpos dv faz fs bpar bsl;omega
-   · have faz:=f.az (by decide);have fsz:=f.sz (by decide);have fr:=f.r rfl
-     have bpar:=b.par (by decide);have b2:=b.second rfl;unfold root1 at b2
-     clear * - ha hi tt hpos dv faz fsz fr bpar b2;omega
+   subst l
+   have faz:=f.az (by decide);have fsz:=f.sz (by decide);have fr:=f.r rfl
+   have bpar:=b.par (by decide);have b2:=b.second rfl;unfold root1 at b2
+   clear * - hn pay ha hi tt hpos dv faz fsz fr bpar b2;omega
  by_cases de4:8*a+20*ρ-8*τ= 4
- · rw[de4];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de4;omega
+ · rw[de4];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - hn pay de4;omega
    have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-2:=by clear * - de4;omega
+   clear hz;subst ρ;have ea:a=τ-5*z-2:=by clear * - hn pay de4;omega
    subst a
    by_cases hτ0:τ=0
    · subst τ;simp at hy;subst y;omega
    have small:=s.double63 (by omega)
-   have bound:τ-5*z-2+1≤H:=by clear * - small ha ht mh dv hτ0 tt hy;omega
+   have bound:τ-5*z-2+1≤H:=by clear * - hn pay small ha ht mh dv hτ0 tt hy;omega
    have az:=f.az j.1
    have hiFee:=shared9blong_fee68 s j (by omega) mh (by split_ifs at hy<;>omega) (by split_ifs at hy<;>omega) pl
-   clear * - bound ht ha dv hτ0 hy pl az par tt hiFee
+   clear * - hn pay bound ht ha dv hτ0 hy pl az par tt hiFee
    by_cases h4:τ=4
    · subst τ;grind -ring
    have hi:8≤τ:=by omega
@@ -131,7 +128,7 @@ theorem c9b2_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    · rw[if_pos h8];omega
    have h12:12≤τ:=by omega
    have fee:=hiFee (by omega)
-   clear * - bound h12 ha hy1 fee tt
+   clear * - hn pay bound h12 ha hy1 fee tt
    rw[ite_eq_right (by omega),max_eq_right (by omega)]
    omega
  by_cases de5:8*a+20*ρ-8*τ= 8
@@ -147,29 +144,27 @@ theorem c9b2_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    · have hH:1≤H:=by
        by_contra! he
        have a1:a=1:=by omega
-       clear * - de5 h4 a1
+       clear * - hn pay de5 h4 a1
        omega
      omega
    have hi:8≤τ:=by omega
    split_ifs <;> omega
  by_cases de6:8*a+20*ρ-8*τ= 12
- · rw[de6];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de6;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-1:=by clear * - de6;omega
-   by_cases hτ:τ=0
-   · subst τ;omega
-   have boundNode:=s.double63 (by omega)
-   have yp:y=1:=hy.trans (if_pos (by omega))
-   have lower:4≤τ:=by omega
+ · rw[de6]
+   have cases70:=doubleTwelve70 s dv de6
+   clear * - hn pay mh pl cases70
+   rcases cases70 with ⟨rfl,rfl,h⟩|⟨lo,rfl,h⟩
+   ·norm_num;omega
+   rw[max_eq_right (by omega)]
    omega
- have big:16≤8*a+20*ρ-8*τ:=by clear * - d de3 de4 de5 de6;omega
+ have big:16≤8*a+20*ρ-8*τ:=by clear * - hn pay d de3 de4 de5 de6;omega
  have sharp:=s.double63
- clear * - big ha ht mh hy pol pl tt dv sharp
+ clear * - hn pay big ha ht mh hy pol pl tt dv sharp
  by_cases hp:τ=0 <;> grind -ring
 theorem c9b2_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433*(a%2)≤437*(8*a+20*ρ-8*τ)+782*H-278*a+223*y-789*τ+969*max 0 (τ-4)+178*φ-4504:=by
- have jl:1≤l∧l≤2:=by omega
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*max 0 (τ-4)+0*φ-4504000:=by
+ have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
@@ -194,8 +189,8 @@ theorem c9b2_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rcases (show τ=12∨τ=16∨τ=20 by omega) with rfl|rfl|rfl <;> omega
 theorem c9b2_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433*(a%2)≤437*(8*a+20*ρ-8*τ)+782*H-278*a+223*y-789*τ+969*(if τ=8 then τ else max 0 (τ-4))+178*φ:=by
- have jl:1≤l∧l≤2:=by omega
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*(if τ=8 then τ else max 0 (τ-4))+0*φ:=by
+ have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -225,30 +220,22 @@ theorem c9b2_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
        clear * - ha tt hh eq mh big
        omega
      have bound:2*τ-a-ρ-t-4≤4*φ:=by
-       rcases (show l=1∨l=2 by omega) with ll|ll
-       · have fee:=law.one ll neg
-         clear * - big ah e eq ha de3 tt bp fee ht0
-         omega
-       · have fee:=law.two ll
-         unfold fee64 root1 at fee
-         clear * - big ah e eq ha de3 tt bp fee ht0
-         omega
+       have fee:=law.two lev69
+       unfold fee64 root1 at fee
+       clear * - big ah e eq ha de3 tt bp fee ht0
+       omega
      rw[even]
      rw[ite_eq_right (by omega),max_eq_right (by omega)]
-     clear * - big ah cut eq ha de3 tt bound dv law j bp neg even
+     clear * - big ah cut eq ha de3 tt bound dv law j bp neg even lev69
      by_cases zero:a=0
      ·have hi20:20≤τ:=by omega
       clear * - big ah eq ha de3 tt bound hi20 zero
       omega
      by_cases sml:a=2∧τ=12
-     ·rcases (show l=1∨l=2 by omega) with ll|ll
-      ·have fee:=law.one ll neg
-       clear * - fee bp sml de3 tt eq ah
-       omega
-      ·have fee:=law.two ll
-       unfold fee64 root1 at fee
-       clear * - fee bp sml de3 tt eq ah
-       omega
+     ·have fee:=law.two lev69
+      unfold fee64 root1 at fee
+      clear * - fee bp sml de3 tt eq ah
+      omega
      have split:20≤τ∨τ=16∨τ=12:=by omega
      rcases split with hi|rfl|rfl
      ·clear * - hi ah eq ha de3 tt bound;omega
@@ -317,7 +304,7 @@ theorem c9b2_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h8:8≤τ:=by omega
  omega
 theorem cert9b2 {h:ℤ} {l:ℕ} (level:h=4) (lev69:l=2):
- Check65 ⟨437000,782000,-278000,223000,-789000,969000,178000⟩ cross h l:=by
+ Check65 ⟨434196,820184,-293752,198071,-824248,1105642,0⟩ marked70 h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn
  have hm:=row.mn
@@ -325,17 +312,17 @@ theorem cert9b2 {h:ℤ} {l:ℕ} (level:h=4) (lev69:l=2):
  subst h;have dw:=dv
  have bonus65:max 0 (τ-4)≤excess65 4 τ:=by unfold excess65;split_ifs <;> omega
  interval_cases k
- ·have c:=c9b2_0 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[cross,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c9b2_1 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[cross,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c9b2_2 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[cross,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c9b2_3 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[cross,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c9b2_4 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[cross,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
+ ·have c:=c9b2_0 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
+ ·have c:=c9b2_1 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
+ ·have c:=c9b2_2 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
+ ·have c:=c9b2_3 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
+ ·have c:=c9b2_4 row dw lev69;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
 theorem pay9b2 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (b:Bounds W A R H Y₀ S U C B)
  (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (lev69:l=2) (infty:A+4*R≤W-4):
- Rate.paid cross 4284585 W n0 n1 v den E i m:=by
+ Rate.paid marked70 4292000 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert9b2 level lev69)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

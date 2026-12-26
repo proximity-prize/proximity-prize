@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.JoinRanges70
 import ProximityPrize.SubmissionBinaryLower.BranchP32variationi0b268
 import ProximityPrize.SubmissionBinaryLower.StableP3263
 import ProximityPrize.SubmissionBinaryLower.Strong53
@@ -812,7 +813,11 @@ theorem caseP32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
     constructor
     · linarith only[b.n3,b.p8,b.p9,b.p11,b.p14,b.p16,b.p17,b.r0,band.cap,band.cc,band.xx,fee,gate.short41b,p0,p2,c0]
     · rcases band.layer32 rfl with next69|next69|next69
-      · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,band.cap,band.cc,band.xx,fee,fresh,P32variationi0b268,next69]
+      · rcases rangeJoin32x70 band with u70a|⟨u70a,u70b,u70c⟩|u70a|⟨u70a,u70b⟩
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,band.cap,band.cc,band.xx,fee,fresh,P32variationi0b268,u70a]
+        · linarith only[b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,band.xx,fee,fresh,P32variationi0b268,u70a,u70c]
+        · linarith only[u70a,next69]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short41b,band.cc,band.xx,fee,fresh,P32variationi0b268,u70a,u70b]
       · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short41b,band.cc,band.xx,fee,p2,next69]
       · linarith only[b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,band.xx,fee,mn,fresh,P32variationi0b268,next69]
     · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,band.cap,band.cc,band.xx,fee,gate.cross3,p1,p2,c0]
@@ -824,7 +829,11 @@ theorem caseP32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
     · linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.r0,b.r3,band.cap,band.cc,band.xx,fee,gate.cross3,p1,p2,c1]
     · linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r2,b.r3,mn,band.cap,band.cc,band.xx,fee,gate.short41b,gate.cross15,p2,c0]
     · rcases band.layer32 rfl with short|tall|step
-      · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,band.cap,band.cc,band.xx,fee,gate.short63,fresh,P32variationi0b268,short]
+      · rcases rangeJoin32x70 band with u70a|⟨u70a,u70b,u70c⟩|u70a|⟨u70a,u70b⟩
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short63,band.cap,band.cc,band.xx,fee,fresh,P32variationi0b268,u70a]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,band.cc,band.xx,fee,fresh,P32variationi0b268,short,u70c]
+        · linarith only[u70a,short]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short41b,band.cc,band.xx,fee,fresh,P32variationi0b268,short,u70b]
       · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,band.cc,band.xx,fee,gate.short41b,p2,tall]
       · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short41b,band.cc,band.xx,fee,p2,fresh,P32variationi0b268,step]
     · left
@@ -834,7 +843,11 @@ theorem caseP32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
     norm_num[Line53.total,Line53.offset] at P32variationi0b268
     constructor
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.short41b,c0,P32variationi0b268]
-    · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cap,band.cc,band.xx,fee,mn,p2,c1,fresh,cut,P32variationi0b268]
+    · rcases rangeJoin32x70 band with u70a|⟨u70a,u70b,u70c⟩|u70a|⟨u70a,u70b⟩
+      · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cap,band.cc,band.xx,fee,mn,fresh,cut,P32variationi0b268,u70a]
+      · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,mn,fresh,cut,P32variationi0b268,u70a,u70c]
+      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cc,band.xx,fee,mn,p2,cut,u70a]
+      · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cc,band.xx,fee,mn,fresh,cut,P32variationi0b268,u70a,u70b]
     · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,p1,c0]
     · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.short41b,p0,p2,fresh,P32variationi0b268]
     · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,p1,c1,fresh,P32variationi0b268]
@@ -844,7 +857,11 @@ theorem caseP32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
     · linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p17,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,p1,p2,c1]
     · linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r1,mn,band.cap,band.cc,band.xx,fee,cut,gate.short41b,gate.cross15,p2,c0]
     · rcases band.layer32 rfl with short|tall|step
-      · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.short63,fresh,P32variationi0b268,short]
+      · rcases rangeJoin32x70 band with u70a|⟨u70a,u70b,u70c⟩|u70a|⟨u70a,u70b⟩
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cap,band.cc,band.xx,fee,mn,fresh,cut,P32variationi0b268,u70a]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cc,band.xx,fee,mn,fresh,cut,P32variationi0b268,short,u70c]
+        · linarith only[u70a,short]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cc,band.xx,fee,mn,fresh,cut,P32variationi0b268,u70a,u70b]
       · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cc,band.xx,fee,cut,gate.short41b,p2,tall]
       · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cc,band.xx,fee,cut,gate.short63,fresh,P32variationi0b268,step]
     · left

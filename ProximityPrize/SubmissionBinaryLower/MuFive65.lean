@@ -37,9 +37,9 @@ set_option maxHeartbeats 2500000
 /-- A pencil has at most one exceptional label on which its degree
 drops. On the others remove the common divisor against a fixed test. -/
 theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
-  (hq:q=1∨q=2) (size:25000≤S.card) (rn:R≠0) (rd:R.natDegree≤10000000)
+  (hq:q=1∨q=2) (size:23900≤S.card) (rn:R≠0) (rd:R.natDegree≤3500000)
   {u:ℕ} (div:∀z∈S,a+C (z^q)*b=0∨∃L:K[X],L≠0∧L.natDegree≤u∧a+C (z^q)*b∣R*L):
-  a.natDegree≤u+1000∧b.natDegree≤u+1000:=by
+  a.natDegree≤u+150∧b.natDegree≤u+150:=by
  let A (z:K):=a+C (z^q)*b
  let G (z:K):=EuclideanDomain.gcd (A z) R
  have ga (z:K):G z∣A z:=EuclideanDomain.gcd_dvd_left _ _
@@ -54,13 +54,13 @@ theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
  have dv:(∏z∈S,G z)∣R:=Finset.prod_dvd_of_coprime (fun z _ w _ ne=>cop z w ne) (fun z _=>gr z)
  have h:=natDegree_le_of_dvd dv rn
  rw[natDegree_prod _ _ (fun z _=>gn z)] at h
- have pick (U:Finset K) (hu:U⊆S) (sz:24999≤U.card):∃z∈U,(A z).natDegree≤u+1000:=by
-  have small:∃z∈U,(G z).natDegree≤1000:=by
+ have pick (U:Finset K) (hu:U⊆S) (sz:23899≤U.card):∃z∈U,(A z).natDegree≤u+150:=by
+  have small:∃z∈U,(G z).natDegree≤150:=by
    by_contra! bad
-   have lb:=Finset.sum_le_sum (fun z (hz:z∈U)=>show 1000≤(G z).natDegree from (bad z hz).le)
+   have lb:=Finset.sum_le_sum (fun z (hz:z∈U)=>show 150≤(G z).natDegree from (bad z hz).le)
    have hi:=Finset.sum_le_sum_of_subset (f:=fun z=>(G z).natDegree) hu
    rw[Finset.sum_const,nsmul_eq_mul] at lb
-   change U.card*1000≤∑i∈U,(G i).natDegree at lb
+   change U.card*150≤∑i∈U,(G i).natDegree at lb
    omega
   obtain ⟨z,hz,cap⟩:=small
   rcases div z (hu hz) with zero|⟨L,ln,ld,d⟩
@@ -74,7 +74,7 @@ theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
  obtain ⟨z,hz,zd⟩:=pick S Finset.Subset.rfl (by omega)
  obtain ⟨w,hw,wd⟩:=pick (S.erase z) (Finset.erase_subset ..) (by rw[Finset.card_erase_of_mem hz];omega)
  have un:=Mob47.unit_diff hq (Finset.mem_erase.mp hw).1
- have bd:b.natDegree≤u+1000:=by
+ have bd:b.natDegree≤u+150:=by
   by_cases bn:b=0
   ·simp[bn]
   have e:A w-A z=(C (w^q)-C (z^q))*b:=by unfold A;ring
@@ -89,13 +89,13 @@ theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
  omega
 
 theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
-  (hq:q=1∨q=2) (size:25000≤S.card)
-  (small:∀Q∈([A,B,C₀,D,E]:List K[X]),Q.natDegree≤1800000)
+  (hq:q=1∨q=2) (size:23900≤S.card)
+  (small:∀Q∈([A,B,C₀,D,E]:List K[X]),Q.natDegree≤700000)
   (fac:∀z:K,a+C (z^q)*b∣A+C (z^q)*B)
   (drop:∀z:K,A+C (z^q)*B=0→a+C (z^q)*b=0)
   {u:ℕ} (rel:∀z∈S,∃L M:K[X],L≠0∧M≠0∧L.natDegree≤u∧M.natDegree≤u∧
    (A+C (z^q)*B)*M=L*(C₀+C (z^q)^2*D+C (z^q)^4*E))
-  (bn:B≠0) : a.natDegree≤u+1000∧b.natDegree≤u+1000:=by
+  (bn:B≠0) : a.natDegree≤u+150∧b.natDegree≤u+150:=by
  let R:=B^4*C₀+A^2*B^2*D+A^4*E
  have da:=small A (by simp)
  have db:=small B (by simp)
@@ -123,7 +123,7 @@ theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
   rw[rn] at h
   refine ⟨L*(B^2*D+(A+C (z^q)*B)^2*E),?_⟩
   linear_combination B^4*e-L*h-(A+C (z^q)*B)^2*L*(B^2*D+(A+C (z^q)*B)^2*E)*CharTwo.two_eq_zero (R:=K[X])
- have rd:R.natDegree≤10000000:=by
+ have rd:R.natDegree≤3500000:=by
   unfold R
   apply (natDegree_add_le _ _).trans
   refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ?_
@@ -182,13 +182,13 @@ theorem expense {t h₀ h₁ B₀ B₁:K[X]} (tn:t≠0)
  (d0:t∣(h₀+B₀)^2) (d1:t∣(h₁+B₁)^2)
  {A B C₀ D E:K[X]} (rel:t∣B*h₀+A*h₁)
  (nz:B*B₀+A*B₁≠0)
- (hq:q=1∨q=2) (size:25000≤S.card)
- (small:∀Q∈([A,B,C₀,D,E]:List K[X]),Q.natDegree≤1800000)
+ (hq:q=1∨q=2) (size:23900≤S.card)
+ (small:∀Q∈([A,B,C₀,D,E]:List K[X]),Q.natDegree≤700000)
  {u m w:ℕ} (degA:A.natDegree≤m) (degB:B.natDegree≤m)
  (w0:B₀.natDegree≤w) (w1:B₁.natDegree≤w)
  (id:∀z∈S,∃L M:K[X],L≠0∧M≠0∧L.natDegree≤u∧M.natDegree≤u∧
    (A+C (z^q)*B)*M=L*(C₀+C (z^q)^2*D+C (z^q)^4*E)):
- t.natDegree≤m+u+1000+2*w:=by
+ t.natDegree≤m+u+150+2*w:=by
  have shift:t∣B*(h₀+B₀)^2:=dvd_mul_of_dvd_right d0 _
  by_cases bn:B=0
  ·rw[bn,zero_mul,zero_add] at nz rel
@@ -274,25 +274,28 @@ def rowrel (t h₀ h₁ E G J:K[X]) (r:Fin 5→K[X]):Prop:=
  t^2∣(t*h₀)*r 0+(t*h₁)*r 1+E*r 2+G*r 3+J*r 4
 theorem close (a:Rows65) {t h₀ h₁ B₀ B₁ E G J:K[X]}
  (tn:t≠0) (d0:t∣(h₀+B₀)^2) (d1:t∣(h₁+B₁)^2)
- (hq:q=1∨q=2) (size:25000≤S.card)
+ (hq:q=1∨q=2) (size:23900≤S.card)
  (rel:∀i,rowrel t h₀ h₁ E G J (a i))
  (hh:t∣cof a 1*h₀+cof a 0*h₁)
  {m u w:ℕ} (w0:B₀.natDegree≤w) (w1:B₁.natDegree≤w)
  (bounds:∀i j,(a i j).natDegree≤cap m u j)
  (test:∀z∈S,∃L M:K[X],L≠0∧M≠0∧L.natDegree≤u∧M.natDegree≤m∧
    rowrel t h₀ h₁ E G J (row M (C (z^q)) L (C (z^q)^4)))
- (mb:m≤400000) (ub:u≤43317)
- (gap:m+3*u+max m u+2*w+1000<t.natDegree):
+ (mb:m≤280000) (ub:u≤45605)
+ (gap:m+3*u+max m u+2*w+150<t.natDegree):
  cof a 1*B₀+cof a 0*B₁=0:=by
  by_contra nz
  have nb:B₀≠0∨B₁≠0:=by by_contra! h;rw[h.1,h.2,mul_zero,mul_zero,zero_add] at nz;contradiction
  have bd (j:Fin 5):(cof a j).natDegree≤∑k:Fin 4,cap m u (j.succAbove k):=cof_bound _ _ bounds _
- have sm (j:Fin 5):(cof a j).natDegree≤1800000:=by
+ have sm (j:Fin 5):(cof a j).natDegree≤700000:=by
   apply (bd j).trans
-  have cost (k:Fin 4) (_:k∈Finset.univ):cap m u (j.succAbove k)≤400000:=by
-   generalize j.succAbove k=x
-   fin_cases x<;>simp [cap]<;>omega
-  exact (Finset.sum_le_sum cost).trans (by decide)
+  rw[Fin.sum_univ_four]
+  fin_cases j
+  ·change m+u+u+u≤_;omega
+  ·change m+u+u+u≤_;omega
+  ·change m+m+u+u≤_;omega
+  ·change m+m+u+u≤_;omega
+  ·change m+m+u+u≤_;omega
  have b0:(cof a 0).natDegree≤m+3*u:=by
   apply (bd 0).trans
   rw[Fin.sum_univ_four];change m+u+u+u≤_;omega
@@ -319,7 +322,7 @@ theorem close (a:Rows65) {t h₀ h₁ B₀ B₁ E G J:K[X]}
   rw[←CharTwo.add_eq_zero]
   change M*cof a 0+(C (z^q)*M*cof a 1+(L*cof a 2+(C (z^q)^2*L*cof a 3+C (z^q)^4*L*cof a 4)))=0 at zero
   linear_combination zero
- have sm0:∀Q∈([cof a 0,cof a 1,cof a 2,cof a 3,cof a 4]:List K[X]),Q.natDegree≤1800000:=by
+ have sm0:∀Q∈([cof a 0,cof a 1,cof a 2,cof a 3,cof a 4]:List K[X]),Q.natDegree≤700000:=by
   intro Q h
   simp at h
   rcases h with rfl|rfl|rfl|rfl|rfl<;>apply sm

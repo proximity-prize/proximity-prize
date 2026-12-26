@@ -24,9 +24,9 @@ variable {D:KerD45Data}
 open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
 open Darboux51.Push
 namespace Twin
-noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 123/5 else if e=14 then 51/2 else 27)/3
+noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 24 else if e=14 then 45/2 else 27)/3
 noncomputable def extra60 (D:KerD45Data) (i:I) (q e:ℕ):ℝ:=
- if markFour51 D i∧q=1 then 22-unit60 e else 0
+ if markFour51 D i∧q≤2 then 22-unit60 e else 0
 variable {s:KerD45Syzygy D} (f:Twin s)
 include f
 theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:ℕ) (he:13≤e) (high:e≤15)
@@ -35,7 +35,7 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
    tag60 e*(if i∈tags47 D then (1:ℝ) else 0)+
    unit60 e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):ℝ)-
     11*(if 3≤ D.k i then 1 else 0))+
-    37*(if 3≤ D.k i then 1 else 0)+
+    (if e=14 then 273/8 else 37)*(if 3≤ D.k i then 1 else 0)+
    extra60 D i ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)) e:=by
   let x:=BinaryIRSProfile.domain i
   let l:=X-C x
@@ -85,10 +85,10 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
    have hq':(1:ℝ)≤ q:=by exact_mod_cast hq
    dsimp only[q,x] at hq'
    rw[hd]
-   by_cases one:q=1
+   by_cases one:q≤2
    ·dsimp only[q,x] at one
-    norm_num[debt60,extra60,unit60,m,one]<;>split_ifs<;>norm_num
-   have h2:(2:ℝ)≤q:=by exact_mod_cast (by omega:2≤q)
+    norm_num[debt60,extra60,unit60,m,one]<;>split_ifs<;>linarith only[hq']
+   have h2:(3:ℝ)≤q:=by exact_mod_cast (by omega:3≤q)
    dsimp only[q,x] at h2
    refine le_trans ?_ (le_add_of_nonneg_right exn)
    norm_num[debt60,unit60];split_ifs<;>linarith only[h2]
@@ -164,6 +164,37 @@ theorem scope_eq60 (j:I) (kj:2≤ D.k j):
    (up W₀ t.P t.Q x) (dn t.Q x) (valueG W₀ H₀ 4 h₀ t.P t.Q x)
    (wage t.P t.Q (target D) (marksLow D T) x) (varG W₀ t.tier.G a x):=by
   simp only[excess60,scope60,metricW,varRes,token,marks_eq,badge,if_pos kj,Nat.cast_one,mul_one]
+/-- When the vertical factor occurs at least three times the fifth
+coefficient of the other form vanishes on the fibre.  Primitivity then
+excludes ordinary order five at any finite point of this fibre. -/
+private theorem thirdNoFive70 {f:BiPoly L} (x:L) (fd:f.natDegree≤5)
+ (fp:f.map (evalRingHom 0)≠0) (fz:(f.coeff 5).eval 0=0):
+ ¬OrdinaryOrder (f.comp (C (C x)+X)) 5:=by
+ intro ht
+ let F:=f.map (evalRingHom 0)
+ have fl:F.natDegree<5:=by
+  have le:F.natDegree≤5:=natDegree_map_le.trans fd
+  apply lt_of_le_of_ne le
+  intro a
+  have c:=leadingCoeff_ne_zero.mpr fp
+  rw[leadingCoeff,show (f.map (evalRingHom 0)).natDegree=5 from a,coeff_map,coe_evalRingHom] at c
+  exact c fz
+ have z:F.comp (C x+X)=0:=by
+  ext j
+  rw[coeff_zero]
+  by_cases sm:j<5
+  ·have h:=ht 0 j (by omega)
+   rw[coeff_zero_eq_eval_zero,←coe_evalRingHom,←coeff_map,Polynomial.map_comp,Polynomial.map_add,
+     map_C,map_X,coe_evalRingHom,eval_C] at h
+   exact h
+  apply coeff_eq_zero_of_natDegree_lt
+  have deg:(C x+X).natDegree≤1:=(natDegree_add_le _ _).trans (by simp)
+  rw[natDegree_comp]
+  exact lt_of_le_of_lt (Nat.mul_le_mul_left _ deg) (by rw[mul_one];omega)
+ apply fp
+ have h:=congrArg (fun p:L[X]=>p.comp (X-C x)) z
+ simpa only [comp_assoc,add_comp,C_comp,X_comp,add_sub_cancel,add_sub_cancel_left,comp_X,zero_comp,
+   show C x+(X-C x)=X by ring] using h
 include NL in
 theorem single60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
   {s:KerD45Syzygy D} (f:Twin s) (j:I) (hj:2≤ D.k j):
@@ -171,7 +202,7 @@ theorem single60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    37*(if 3≤ D.k j then 1 else 0)+
+    (if t.tier.e=14 then 273/8 else 37)*(if 3≤ D.k j then 1 else 0)+
    extra60 D j ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)) t.tier.e:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
@@ -194,7 +225,19 @@ theorem single60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
    exact (t.ct.two j (by omega)).2.2.2.2
   unfold N47.sf N47.sh at exactOrd
   rw[shiftBi,shiftBi,peelShift] at exactOrd
-  have q:=b.quote60 NL t.tier.high fac pr p (tr_src51 j) b0 h0 (natDegree_map_le.trans t.ct.fc) fp rk y ye (3≤D.k j) exactOrd sl recov
+  have third:d=3→¬OrdinaryOrder (((D.f0.map μ).map (shifted (point j))).comp (C (C (ι (D.y j)))+X)) 5:=by
+   intro eq
+   refine thirdNoFive70 (f:=(D.f0.map μ).map (shifted (point j))) _ (natDegree_map_le.trans t.ct.fc) (fp (by omega)) ?_
+   have h:(X-C (BinaryIRSProfile.domain j))^2∣D.gj 2:=
+    (pow_dvd_pow _ (by omega:2≤d)).trans (tr_deg51 j fac 2)
+   have dh:(X-C (BinaryIRSProfile.domain j))^2∣(D.gj 2).derivative:=by
+    obtain ⟨A,eq⟩:=h
+    rw[eq,derivative_mul,derivative_square,zero_mul,zero_add]
+    exact dvd_mul_right _ _
+   have h5:D.f0.coeff 5=(D.gj 2).derivative:=(D.f0_coeff_odd 2).trans (gj_derivative D 2).symm
+   rw[coeff_map,coeff_map,h5,←coeff_zero_eq_eval_zero]
+   exact X_pow_dvd_iff.mp ((tr_dvd51 j 2 _).mpr dh) _ (by decide)
+  have q:=b.quote60 NL t.tier.high fac pr p (tr_src51 j) b0 h0 (natDegree_map_le.trans t.ct.fc) fp rk y ye (3≤D.k j) exactOrd third sl recov
   simp only[tr_type51] at q
   simp only[tr_eval51,tr_dvd51] at q
   rw[t.scope_eq60 j hj]
@@ -350,13 +393,13 @@ theorem tr_ne60 (j:I) {r:K[X]} (hr:r≠0):tr51 j r≠0:=by
  rw[natDegree_pow,natDegree_X_sub_C,mul_one] at le
  omega
 variable {s:KerD45Syzygy D} (f:Twin s)
-theorem noC60 (j:I) (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1):
- ¬(X-C (BinaryIRSProfile.domain j))∣f.C0:=by
+theorem noC60 (j:I) (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤2):
+ ¬(X-C (BinaryIRSProfile.domain j))^2∣f.C0:=by
  intro h
- have v:=f.paid51 j 2 (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd h 2) _)
+ have v:=f.paid51 j (2*2) (by rw[pow_mul];exact dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd h 2) _)
  omega
 theorem notOn60 (j:I) (kj:2≤D.k j) (m:markFour51 D j)
- (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1):s.U_eval j≠0:=by
+ (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤2):s.U_eval j≠0:=by
  let x:=BinaryIRSProfile.domain j
  let l:=X-C x
  intro z
@@ -402,7 +445,6 @@ theorem notOn60 (j:I) (kj:2≤D.k j) (m:markFour51 D j)
    (delta s*loc (off s)^4)*(loc (highPlaneSites s)^2*f.C0) by ring] at tf
  have df:=((cp1.mul_right cp2.pow_right).pow_left).dvd_of_dvd_mul_left tf
  apply noC60 f j one
- apply dvd_trans (dvd_pow_self l (by decide:2≠0))
  refine f.rootCancel51 (u:=2) x f.md ?_ (locator_root j)
  rw[loc_split s,mul_pow,mul_assoc];exact dvd_mul_of_dvd_right df _
 theorem formH60 (j:I) (P Q:L[X]):
@@ -421,7 +463,7 @@ theorem formF60 (j:I) (P Q:L[X]):
    tr51,RingHom.comp_apply]
  norm_num<;>ring
 theorem noFive60 (j:I) (kj:2≤D.k j) (m:markFour51 D j)
- (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1)
+ (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤2)
  (P Q:L[X]) (qe:Q.eval 0≠0) (hit:P.eval 0=ι (D.y j)*Q.eval 0)
  (H:X^5∣form (Push.chart W₀ H₀ h₀ (some (point j))) 4 P Q)
  (F:X^5∣form ((D.f0.map μ).map (shifted (point j))) 5 P Q):False:=by
@@ -472,7 +514,13 @@ theorem noFive60 (j:I) (kj:2≤D.k j) (m:markFour51 D j)
   rw[loc_split s]
   exact ⟨loc (low D)^8*loc (highPlaneSites s)^4,by unfold ξ;ring⟩
  rw[pow_one] at tail
- exact noC60 f j one ((prime_X_sub_C _).dvd_of_dvd_pow tail)
+ have oo:j∈off s:=by
+  refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,kj,?_⟩
+  intro on
+  exact notOn60 f j kj m one (Finset.mem_filter.mp on).2
+ have ee:=(loc_factor _ _ oo).trans (Twin.Cool.Link.Root.Route51.off_dvd f)
+ have v:=f.paid51 j 3 (by rw[show (3:ℕ)=1+2 from rfl,pow_add,pow_one];exact mul_dvd_mul ee (pow_dvd_pow_of_dvd ((prime_X_sub_C _).dvd_of_dvd_pow tail) 2))
+ omega
 end Survey
 end Field44
 end
@@ -594,8 +642,8 @@ theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain 
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    37*(if 3≤ D.k j then 1 else 0):=by
-  by_cases small:markFour51 D j∧(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1
+    (if t.tier.e=14 then 273/8 else 37)*(if 3≤ D.k j then 1 else 0):=by
+  by_cases small:markFour51 D j∧(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤2
   case neg =>
    have u:=t.single60 NL clear f j hj
    rw[extra60,if_neg small,add_zero] at u
@@ -622,14 +670,25 @@ theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain 
   obtain ⟨b0,h0⟩:=(tr_type51 (D:=D) (ix:=ix) j).mpr m
   have q:=b.five60 NL t.tier.high pr (noFive60 (ix:=ix) f j hj m one) (tr_src51 j)
     b0 h0 (natDegree_map_le.trans t.ct.fc) rk y ye sl recov
-  rw[t.scope_eq60 j hj,one,if_neg nonpeak]
+  have mn:1≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):=by
+   refine f.paid51 j 1 ?_
+   rw[pow_one]
+   by_cases os:j∈off s
+   ·exact dvd_mul_of_dvd_left ((loc_factor _ _ os).trans (Twin.Cool.Link.Root.Route51.off_dvd f)) _
+   have inc:j∈baseFour51 s:=Finset.mem_filter.mpr
+    ⟨Finset.mem_filter.mpr ⟨by
+    by_contra nf
+    exact os (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj,nf⟩),hj⟩,by omega,m⟩
+   exact (loc_factor _ _ inc).trans f.baseFour51_dvd
+  have mn':(1:ℝ)≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):=by exact_mod_cast mn
+  rw[t.scope_eq60 j hj,if_neg nonpeak]
   refine q.trans ?_
   have nn:=tag60nn t.tier.high
   have cn:0≤tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0):=mul_nonneg nn (by split<;>norm_num)
-  rw[Nat.cast_one,mul_zero,sub_zero,mul_one,mul_zero,add_zero]
+  rw[mul_zero,sub_zero,mul_zero,add_zero]
   apply le_trans _ (le_add_of_nonneg_left cn)
   unfold unit60
-  split_ifs<;>norm_num
+  split_ifs<;>linarith only[mn']
 end Survey
 end Field44
 end
@@ -749,6 +808,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (src:h=C A₄*X^4+C A₂*X^2+C A₀)
   (ex:¬B6407Prefix.OrdinaryOrder (f.comp (C (C x)+X)) 3∨¬B6407Prefix.OrdinaryOrder (h.comp (C (C x)+X)) 3)
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
+  (fe3:(f.comp (C (C x)+X)).coeff 3=((h.comp (C (C x)+X)).coeff 2).derivative)
   (fd:f.natDegree≤5) (fp:0<d₀→f.map (evalRingHom 0)≠0)
   (cl:0<d₀→∀i,(Q i).eval 0≠0) (rk:X^(2*g)∣r)
   (y:I→ FractionRing L[X]) (ye:∀i,φ (Q i)*y i=φ (P i))
@@ -756,7 +816,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
   (reward:ℝ) (paid:reward=0∨reward=1∧A₄.eval 0=0∧(B.coeff e).eval 0=0∧∀i,(Q i).eval 0≠0):
   lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-   (if e=13 then (123/5:ℝ) else if e=14 then 51/2 else 27)*d₀:=by
+   (if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=forced53 N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -771,9 +831,9 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   exact pp
  have nn:=lowMarkerNN60 d₀ A₂ h x
  have lift (fee:lowScope60 h B e P Q a p g≤lowCorePrice62 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (123/5:ℝ) else if e=14 then 51/2 else 27)*d₀):
+      (if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d₀):
     lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (123/5:ℝ) else if e=14 then 51/2 else 27)*d₀:=by
+      (if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d₀:=by
    have r1:reward≤1:=by rcases paid with u|⟨u,_⟩<;>rw[u]<;>norm_num
    unfold lowBase60 lowCorePrice62 at *
    split_ifs at * <;>linarith only[fee,r1]
@@ -803,7 +863,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (123/5:ℝ) else if e=14 then 51/2 else 27)*(0:ℕ):=by
+ have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -840,7 +900,14 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
    have light:lowScope60 h B e P Q a p 0+reward≤lowBase60 e:=by
     by_cases small:e=13
     ·subst e
-     have r:=pairQuote69 N rr src two thick fe fd v.hd.le v.pq ye slo v.hit ⟨i,ip,high3⟩
+     have taller (k:I) (kp:p k=1) (lb:4≤a k):high 4 (V(y k) h):=by
+      have q:(Q k).eval 0≠0:=by
+       have hit:(P k).eval 0=x*(Q k).eval 0:=by by_contra ne;simp[v.hit,ne] at kp
+       rcases v.pq k with t|t
+       ·exact right_ne_zero_of_mul (hit ▸ t)
+       exact t
+      exact (valForm (h:=h) (k:=a k) q (v.qn k) (ye k) v.hd.le (kh k)).down lb
+     have r:=pairQuote69 N rr src two thick fe fe3 fd v.hd.le v.pq ye slo v.hit ⟨i,ip,high3⟩ taller
       (zFlex60 13/Fintype.card I) reward (by
        rcases paid with eq|⟨eq,lo,hi,qu⟩
        ·exact .inl eq
@@ -916,7 +983,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   have tr:=makeTrial (w:=3) v.hd v.hit (slope3 (x:=x) src (fun a b=>m ⟨a,b⟩))
   refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa (by intro;omega)) (by linarith only[lift'])
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
- have extra:41/5≤lowMarker60 0 A₂ h x:=by
+ have extra:15/2≤lowMarker60 0 A₂ h x:=by
   simp[lowMarker60,m]
   split<;>norm_num
  refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2)
@@ -973,8 +1040,8 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
   (reward:ℝ) (paid:reward=0∨reward=1∧(μ (D.gj 2)).eval (point j)=0∧t.tier.e=13∧μ (D.gj 2)∣A.coeff 13):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.excess60 (some (point j))+reward≤lowBase60 t.tier.e+
-    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 41/5) else 0)+
-    (if t.tier.e=13 then (123/5:ℝ) else if t.tier.e=14 then 51/2 else 27)*d:=by
+    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 15/2) else 0)+
+    (if t.tier.e=13 then (24:ℝ) else if t.tier.e=14 then 45/2 else 27)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
@@ -1003,8 +1070,9 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
     exact o i k (by omega)
    exact one.imp (fun u e=>u (smaller _ e)) (fun u e=>u (smaller _ e))
   have fe:=t.ct.fe j 0
-  unfold N47.sf N47.sh at ex fe
-  rw[shiftBi,shiftBi,peelShift] at ex fe
+  have fe3:=t.ct.fe j 1
+  unfold N47.sf N47.sh at ex fe fe3
+  rw[shiftBi,shiftBi,peelShift] at ex fe fe3
   have fp:0<d→((D.f0.map μ).map (shifted (point j))).map (evalRingHom 0)≠0:=by
    intro hd
    have hp:(h₀).map (shifted (point j))=C (X^d)*u:=fac
@@ -1065,7 +1133,7 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
    have w:=eval_eq_zero_of_dvd_of_eval_eq_zero dv e
    rw[eval_mul] at w
    exact mul_ne_zero rn tx w
-  have q:=b.lowQuote60 NL t.tier.high fac pr (tr_src51 j) ex fe (natDegree_map_le.trans t.ct.fc) fp clQ rk y ye sl recov reward rebate
+  have q:=b.lowQuote60 NL t.tier.high fac pr (tr_src51 j) ex fe fe3 (natDegree_map_le.trans t.ct.fc) fp clQ rk y ye sl recov reward rebate
   dsimp only[x] at q fac
   simp only[lowMarker60,tr_type51] at q
   simp only[tr_eval51,tr_dvd51] at q
