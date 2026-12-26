@@ -203,10 +203,10 @@ theorem lost_sharp (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  rw[(x.d u.z u.hz.mem).orders,(x.d y (all y hy).good.mem).orders,(x.d y (all y hy).good.mem).fitSet]
  exact (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
 theorem many (x:Pin f w g P Az) (y:K) (hy:y∈u.V) :
-  1477380≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
+  1477300≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
    (u.lost x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1477380≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
+ have n:1477300≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
  have s:d.D.Az⊆fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t∪u.lost x y:=by
   intro i hi
   by_cases h:v.t.eval (BinaryIRSProfile.domain i)=0∨¬u.aligned g y i
@@ -821,7 +821,7 @@ structure ScaledCell47 (D:KerD45Data) (i:I) (u:K[X]) (B:ℕ) (d:Deck L) (c:ℕ):
    200000*c
  mark:i∈regular D → [y D i]∈d.keys∧d.wt [y D i]=70500
  mark3:D.k i=3 → [y D i]∈d.keys∧d.wt [y D i]=100000
- mark1:D.k i=1 → [y D i]∈d.keys∧20250≤d.wt [y D i]
+ mark1:D.k i=1 → [y D i]∈d.keys∧40500≤d.wt [y D i]
  earn:∀ P:L[X],(H47 D u).eval P≠0 → (F47 D u).eval P=(H47 D u).eval P*P.derivative → rootMultiplicity (x i) ((H47 D u).eval P)≤B →
   10000*rootMultiplicity (x i) ((H47 D u).eval P)+40500*hit D P i+9500*three D i+c ≤
    d.reward (taylor (x i) P) ∧
@@ -844,7 +844,7 @@ theorem Uniform47.cell0 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
   rw[rr] at c
   have k2:D.k i≠2:=by omega
   have k3:¬3≤ D.k i:=by omega
-  refine ⟨d,0,rfl,?_,?_,fun h3=>by omega,fun _=>⟨dkey,dwt⟩,?_⟩
+  refine ⟨d,0,rfl,?_,?_,fun h3=>by omega,fun h=>⟨dkey,dwt h⟩,?_⟩
   ·simp only[zero,one,three,flag,k3,if_false]
    split_ifs at *<;>omega
   ·exact fun b=>False.elim (k2 (Finset.mem_filter.mp b).2)

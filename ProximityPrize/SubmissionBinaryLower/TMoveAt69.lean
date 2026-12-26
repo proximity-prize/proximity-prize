@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.TEdgePoint70
+import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
 import ProximityPrize.SubmissionBinaryLower.TMovePoint69
 import ProximityPrize.SubmissionBinaryLower.TSharp68
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
@@ -80,6 +82,52 @@ private theorem rho_near_moving69 (data:A.TerminalData B r) (x:L) {f:EL}
  have hunit:=ord_add_of_lt x (one_ne_zero:(1:EL)≠0) h1 (by simpa only [ord_one] using hn)
  rw[eq,ord_one] at hunit
  exact ⟨hunit.2,h1,hm⟩
+/-- The leading and middle orders at a moving pole give a lower bound
+on the first coefficient. This sharpens the second error order. -/
+theorem ratio_near70 (data:A.TerminalData B r) (x:L)
+    {f:EL} (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^0))
+    {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)) :
+    let s:=data.pointNumbers x m
+    let i:=kind.lowAllowance
+    let r:=2*s.terminalDenominator+s.finalSource
+    let g:=s.secondNumerator
+    let w:=g-s.firstDirection
+    let n:=ord x (f+1)
+    ∀ c:ℤ, 4*c≤s.leading → 2*c≤s.middle+i →
+    0<g → r+i<2*g+3*c → w+r<s.leading+2*g →
+     ord x f=0 ∧ 0<n ∧ (s.leading+2*g-w-r≤n ∨ 2*g+3*c-r-i≤2*n):=by
+ intro s i r g w n c ca cb gp sr sf
+ have fc:3*c≤s.firstCoefficient+i:=by
+  have a:=pr.first_factor
+  have b:=pr.first_source_simple
+  change s.leading+s.middle=2*s.firstCoefficient+s.initialSource at a
+  change s.initialSource=0∨s.initialSource=1 at b
+  have ip:0 ≤ i:=by change 0 ≤ kind.lowAllowance;cases kind <;> decide
+  clear * - a b ca cb ip
+  omega
+ have er:r=s.firstCoefficient+2*s.crossPolynomial:=by
+  have a:=pr.second_factor
+  have b:=pr.D_eq
+  change s.firstCoefficient=2*s.secondCoefficient+s.finalSource at a
+  change s.terminalDenominator=s.secondCoefficient+s.crossPolynomial at b
+  unfold r
+  omega
+ have ls:2*g+3*c-r-i≤2*s.logSecond:=by
+  have fp:=pr.first_denominator_nonneg
+  change 0≤s.firstDenominator at fp
+  change 2*g+3*c-r-i≤2*(g+s.firstDenominator-s.crossPolynomial)
+  clear * - fc er fp
+  omega
+ have hz:=pr.coprime_second.resolve_left (ne_of_gt gp)
+ have lf:0<s.leading+2*g-w-r:=by omega
+ have lg:0<s.logSecond:=by omega
+ obtain ⟨un,_,pm⟩:=rho_near_moving69 data x df (l:=0) hf pr hz lf lg
+ change min (s.leading+2*g-w-r) s.logSecond ≤ ((2^0:ℕ):ℤ)*n at pm
+ norm_num at pm
+ refine ⟨un,?_⟩
+ clear * - lf lg pm ls
+ omega
+
 set_option maxHeartbeats 180000 in
 private theorem near_site69 (data:A.TerminalData B r) (x:L)
     {f:EL} (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^6))
@@ -124,6 +172,83 @@ theorem moving_at69 (data:A.TerminalData B r) (input:NativeInputs A r)
  have val:=moving_point69 (j:=j) (b:=orderOneCredit D x) (u:=ord x f)
   (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) pr (hs x m kind site pr) hj
   ft node sh (near_site69 data x df hf pr)
+ dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
+ exact val
+set_option maxHeartbeats 180000 in
+private theorem near_site70 (data:A.TerminalData B r) (x:L)
+    {l:ℕ} {f:EL} (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l))
+    {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)) :
+    let s:=data.pointNumbers x m
+    0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
+      0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+        (2*s.terminalDenominator+s.finalSource) →
+      ord x f=0 ∧ ord x (f+1)-ord x (f+1)%2≤ord x (rationalDerivative f/f) ∧
+       min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+          (2*s.terminalDenominator+s.finalSource)) s.logSecond≤(2:ℤ)^l*ord x (f+1):=by
+ intro s gp cg lf
+ have hz:=pr.coprime_second.resolve_left (ne_of_gt gp)
+ have hS:0<s.logSecond:=by
+  unfold TerminalPointNumbers.logSecond
+  exact sub_pos.mpr (lt_of_lt_of_le cg (le_add_of_nonneg_right pr.first_denominator_nonneg))
+ have fn:f≠0:=by intro hn; exact rho_ne data (by rw[hf,hn,zero_pow (by positivity)])
+ obtain ⟨un,plus,pm⟩:=rho_near_moving69 data x df (l:=l) hf pr hz lf hS
+ refine ⟨un,log_near_moving69 x fn df plus un,?_⟩
+ simpa only [Nat.cast_pow,Nat.cast_ofNat] using pm
+set_option maxHeartbeats 180000 in
+theorem shifted_at70 (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+    (j l:ℕ) (rate:LongRate70) (paid:rate.Good j l) (hl:1≤l) (hj:l+3≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+    (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+    (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) :
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let y:=ord x (ext (A.terminalY B))
+    rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
+    rate.value (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
+      (g-ord x (ext R)) g (squarePolarAllowance D x) (alphaThreeCredit D x)
+      ((2:ℤ)^l*ord x (rationalDerivative f/f)):=by
+ obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ obtain ⟨_,ai,av⟩:=site.site_values
+ have ft:=at_frame data input j l (by clear * - hj;omega) (.inl hj) J e Jn en gPow dPow f df hf x
+ have node:=source_at_zero67 data input x
+ rw[ai,av] at ft node
+ dsimp only
+ rw[ai,av]
+ have sh:=sharp_at68 data input x
+ have val:=shifted_point70 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
+  (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate paid hl pr (hs x m kind site pr) hj
+  ft node sh (near_site70 data x df hf pr)
+ dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
+ exact val
+set_option maxHeartbeats 300000 in
+theorem edge_at70 (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+    (j l:ℕ) (rate:EdgeRate70) (paid:rate.Good ((2:ℤ)^l)) (hl:2≤l) (hj:l+2=j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+    (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+    (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) {c ex:ℤ}
+    (bonus:EdgeBonus70 ((2:ℤ)^l) (ord x (ext (planeMap (A.secondG B))))
+     (ord x (ext (planeMap B.den))) (ord x f) (ord x (f+1)) (ord x (rationalDerivative f/f)) c ex) :
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let y:=ord x (ext (A.terminalY B))
+    rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
+    rate.value (squarePolarAllowance D x) (alphaThreeCredit D x)
+      (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
+      g c ex
+      ((2:ℤ)^l*ord x (rationalDerivative f/f)):=by
+ obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ obtain ⟨_,ai,av⟩:=site.site_values
+ have ft:=flex_frame true data input j l (by omega) (by omega) (fun _ => by omega) J e Jn en gPow dPow f df hf x
+ have node:=source_at_zero67 data input x
+ rw[ai,av] at ft node
+ dsimp only
+ rw[ai,av]
+ have sh:=sharp_at68 data input x
+ have val:=edge_shift70 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
+  (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate paid hl pr (hs x m kind site pr) hj
+  ft bonus node sh (near_site70 data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
 end

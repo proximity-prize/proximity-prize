@@ -364,7 +364,7 @@ theorem native_terminal_wall1_pole_global_6435
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -585,142 +585,7 @@ structure WallPoint6434 (K r w e v i a H G:ℤ):Prop where
  hv1:v=1 → w+4≤2*K∧a=1∧1 ≤ r
  hm:4∣K-r+w
  hG:0=G∨H≤G
-variable {K r w e v i a H G L c:ℤ}
-
-def wallFee63 (H G e:ℤ):ℤ:=if H=64 then (if 0<G then e else 0) else 0
-def wallPrice63 (H K r _w G e c L i v:ℤ):Prop :=
- 79*v-51*i≤8*K+53*r-36*G-42*e+22*c+6*L+9*wallFee63 H G e
-private lemma fee63nonneg (H G e:ℤ) (n:0≤e) : 0≤wallFee63 H G e:=by
- unfold wallFee63
- split_ifs <;> omega
-theorem WallPoint6434.zero63 (q:WallPoint6434 K r w e v i a H 0)
-  (wi:w ≤ r+i) (ei:i=1 → e=0)
-  (neg:w<0 → -w≤K)
-  (vh:v=1 → 2 ≤ r∧w≤0∧(w<0 → 1-w≤K))
-  (cost : -4*(K-r+w)≤3*L∨4*(K-r+w)≤L ∨ -c≤L) :
-  0 ≤ c → wallPrice63 H K r w 0 e c L i v:=by
- intro hc
- have nf:=fee63nonneg H 0 e q.he.1
- rcases q with ⟨hH,ha,hi,hv,he,hr0,hp,hK,hshift,hv1,hm,_⟩
- unfold wallPrice63
- have re:e≤r:=by omega
- by_cases vv:v=1
- ·obtain ⟨r2,wn,wk⟩:=vh vv
-  have st:=(hv1 vv).1
-  rcases cost with h|h|h <;> by_cases hw:w<0 <;> omega
- have vz:v=0:=by omega
- by_cases hw:w<0 <;> rcases cost with h|h|h <;>
-  first | omega | by_cases ix:i=1<;>by_cases ex:e=1<;>by_cases rr:r=1<;>omega
-theorem WallPoint6434.far63 (q:WallPoint6434 K r w e v i a H G)
-  (so:4*v-3*i≤2*K-w) (hg:H≤G) (hr:G ≤ r) (hc:0≤c)
-  (hl : -H≤L) (hh:2*G≤w+r∨2*G-i≤r) :
-  wallPrice63 H K r w G e c L i v:=by
- have nf:=fee63nonneg H G e q.he.1
- rcases q with ⟨hH,ha,hi,hv,he,hr0,hp,hK,hshift,hv1,hm,_⟩
- unfold wallPrice63
- linarith only[hr,hg,hH,hK,he.2,hi.1,hv.2,hl,hc,nf]
-theorem WallPoint6434.near63 (q:WallPoint6434 K r w e v i a H G)
-  (hd:16∣H) (so:4*v-3*i≤2*K-w) (sv:v=1 → e=1)
-  (pos:H≤G)
-  (hc:0 ≤ c) (hc2:2*H≤G → 2*G≤3*c∧15*G+12*H≤30*c)
-  (casesG:G=H∨2*H≤G)
-  (kr:K=r-w) (hvr:v=1 → 2 ≤ r)
-  (l0:0≤L) (l1:G=H → 2*H≤L)
-  (l2:4*(2*G-w-r)≤L+H∨4*G-2*(r+i)≤L+H)
-  (l3:G=H → 4*(2*G-w-r)≤3*H∨4*G-2*(r+i)≤3*H∨6*H≤L)
-  (hb:32<H → 64∣H) (ei:i=1→e=1) :
-  wallPrice63 H K r w G e c L i v:=by
- have nf:=fee63nonneg H G e q.he.1
- rcases q with ⟨hH,ha,hi,hv,he,hr0,hp,hK,hshift,hv1,hm,_⟩
- unfold wallPrice63
- have re:e≤r:=by omega
- have link:4*v≤2*r:=by by_cases vv:v=1<;>omega
- rcases casesG with h|h
- ·have u:=l1 h
-  rcases l3 h with a1|a1|a1 <;>
-   first | linarith only[kr,h,a1,hH,re,hi.1,hi.2,hv.1,hv.2,he.1,he.2,hc,u,link,so,nf] |
-     by_cases vv:v=1<;> by_cases ee:e=1<;> by_cases rr:r=1<;> omega
- obtain ⟨cc,cc'⟩:=hc2 h
- rcases l2 with a1|a1 <;>
-  first | linarith only[kr,h,a1,hH,re,hi.1,hi.2,hv.1,hv.2,he.1,he.2,hc,l0,cc,cc',link,so,nf] |
-    by_cases vv:v=1<;>by_cases ee:e=1<;>by_cases rr:r=1<;>omega
-theorem WallPoint6434.main63 (q:WallPoint6434 K r w e v i a H G)
-  (so:4*v-3*i≤2*K-w)
-  (size:H=16∨H=32∨H=64∨128≤H) (hd:16∣H)
-  (hc:0 ≤ c) (hc2:2*H≤G → 2*G≤3*c∧15*G+12*H≤30*c)
-  (casesG:G=H∨2*H≤G)
-  (hwr:r<w) (we:w=2*G+a-r)
-  (w1:w≤2*r+i-4*v) (w2:w-3*i≤2*K)
-  (w5:5*w≤4*G+4*r-2*e+5*i+2) (ei:i=1 → e=1)
-  (l0 : -H≤L)
-  (g1:G=H → 4*(K-r+w)≤G∨(K-r+w=G∧0≤L) ∨
-   4*(K-r+w)=5*G∨2*G≤K-r+w) :
-  wallPrice63 H K r w G e c L i v:=by
- have nf:=fee63nonneg H G e q.he.1
- rcases q with ⟨hH,ha,hi,hv,he,hr0,hp,hK,hshift,hv1,hm,_⟩
- unfold wallPrice63
- have va:v≤a:=by by_cases vv:v=1<;>omega
- have hu:v≤1:=by omega
- rcases casesG with h|h
- ·rcases g1 h with a1|a1|a1|a1
-  ·linarith only[h,a1,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,va,hu,nf]
-  ·linarith only[h,a1.1,a1.2,so,hc,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu,nf]
-  ·have pos:0<G:=by omega
-   unfold wallFee63
-   rw[if_pos pos]
-   rcases size with h16|h32|h64|hbig <;>
-    split <;> first | omega | by_cases vv:v=1<;>by_cases ee:e=1<;>by_cases ii:i=1<;> first | omega | by_cases f:r≤11<;>by_cases g:r≤23<;>by_cases k:(r-e)/2≤4<;>omega
-  ·linarith only[h,a1,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu,nf]
- obtain ⟨h2,h4⟩:=hc2 h
- linarith only[h2,h4,h,so,hc,l0,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1,w1,w5,va,hu,nf]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 end EarlierProof
-section
-set_option maxHeartbeats 18000000
-set_option maxRecDepth 7800
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-variable {K r w e v i a H G L c:ℤ}
-def fee65 (G e:ℤ):ℤ:=if 0<G then e else 0
-def sizes65 (H:ℤ):Prop:=H=16∨H=32∨H=64∨H=128∨H=256∨512≤H
-/-- Keep the degree of the source and the common zeros with the
-second numerator until the height of the power has been fixed. -/
-def wallPrice65 (H K r _w G e c L i v:ℤ):Prop :=
- (H=16 → 12*v-12*i≤2*K+8*r-6*G-6*e+4*c+1*L) ∧
- (H=32 → 93*v-11*i≤11*K+68*r-48*G-63*e+32*c+8*L+60*fee65 G e) ∧
- (H=32 → 62*v-5*i≤5*K+26*r-18*G-31*e+13*c+3*L) ∧
- (H=64 → 80*v-7*i≤7*K+41*r-29*G+37*e+17*c+5*L) ∧
- (H=64 → 96*v-11*i≤11*K+68*r-48*G-76*e+36*c+8*L+146*fee65 G e) ∧
- (H=64 → 96*v-11*i≤11*K+68*r-48*G-76*e+29*c+8*L+138*fee65 G e) ∧
- (H=64 → 219*v-24*i≤24*K+157*r-108*G-181*e+54*c+18*L+172*fee65 G e) ∧
- (H=64 → 188*v-20*i≤20*K+134*r-90*G-150*e+45*c+15*L) ∧
- (H=128 → 232*v-174*i≤26*K+165*r-114*G-191*e+69*c+19*L+224*fee65 G e) ∧
- (H=128 → 468*v-356*i≤52*K+335*r-228*G-387*e+139*c+38*L) ∧
- (H=256 → 207*v-138*i≤23*K+148*r-102*G-171*e+62*c+17*L+187*fee65 G e) ∧
- (H=256 → 209*v-146*i≤23*K+149*r-102*G-171*e+62*c+17*L) ∧
- (H=512 → 300*v-22*i≤22*K+139*r-96*G-157*e+58*c+16*L+274*fee65 G e) ∧
- (H=512 → 224*v-25*i≤25*K+157*r-108*G-176*e+66*c+18*L) ∧
- (H=1024 → 135*v-15*i≤15*K+96*r-66*G-111*e+33*c+11*L+184*fee65 G e) ∧
- (1024≤H → 113*v-12*i≤12*K+79*r-54*G-86*e+32*c+9*L)
-theorem wallPrice65.increase {u:ℤ} (q:wallPrice65 H K r w G e c L i v) (hu:0≤u) :
-  wallPrice65 H K r w G e c (L+u) i v:=by
- refine ⟨fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_,fun h=>?_⟩
- ·linarith only[q.1 h,hu]
- ·linarith only[q.2.1 h,hu]
- ·linarith only[q.2.2.1 h,hu]
- ·linarith only[q.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.2.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.2.2.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 h,hu]
- ·linarith only[q.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 h,hu]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end
 end UnitWallLaw67

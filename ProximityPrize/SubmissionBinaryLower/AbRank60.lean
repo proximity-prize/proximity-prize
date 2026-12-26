@@ -80,29 +80,29 @@ theorem replace2 (R:Six) {j k:Fin 6} (ne:j≠k) (v w:Col) (zero:w j=0)
  have d:=col (R.updateCol j (R *ᵥ v)) k w
  rw[e,eq,col,←mul_assoc,←pow_two] at d
  exact d
-theorem two (idx:Fin 6) (x:F) (R:Six) (rn:R.det≠0)
+theorem two70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
   (v w:Col) {j k:Fin 6} (ne:j≠k) (jn:v j≠0) (zero:w j=0) (eq:w k=v j)
-  {u h y δ:ℤ}
+  {u h y:ℤ}
   (v0:v4 i x (v j)=u)
-  (good:∀a,At4 i x (R a ⬝ᵥ v) (h+u-(if a=idx then δ else 0)) ∧
-   At4 i x (R a ⬝ᵥ w) (h+u-(if a=idx then δ else 0)))
-  (entry:∀a b,At4 i x (R a b) (y-(if a=idx then δ else 0))):
-  2*h+4*y≤v4 i x R.det+δ:=by
+  (good:∀a,At4 i x (R a ⬝ᵥ v) (h+u-δ a) ∧
+   At4 i x (R a ⬝ᵥ w) (h+u-δ a))
+  (entry:∀a b,At4 i x (R a b) (y-δ a)):
+  2*h+4*y≤v4 i x R.det+∑a,δ a:=by
  let T:=(R.updateCol j (R *ᵥ v)).updateCol k (R *ᵥ w)
- let a:Fin 6→ℤ:=fun l=> -(if l=idx then δ else 0)
+ let a:Fin 6→ℤ:=fun l=> -δ l
  let c:Fin 6→ℤ:=fun l=> if l=j∨l=k then h+u else y
  have d:At4 i x T.det ((∑l,a l)+(∑l,c l)):=by
   apply detA
   intro l m
   by_cases e:m=k
-  ·subst m;rw[show a l+c k=h+u-(if l=idx then δ else 0) by simp[a,c];ring]
+  ·subst m;rw[show a l+c k=h+u-δ l by simp[a,c];ring]
    simpa only [T,Matrix.updateCol_self,Matrix.mulVec] using (good l).2
   by_cases e':m=j
-  ·subst m;rw[show a l+c j=h+u-(if l=idx then δ else 0) by simp[a,c];ring]
+  ·subst m;rw[show a l+c j=h+u-δ l by simp[a,c];ring]
    simpa only [T,Matrix.updateCol_ne ne,Matrix.updateCol_self,Matrix.mulVec] using (good l).1
-  rw[show a l+c m=y-(if l=idx then δ else 0) by simp[a,c,e,e'];ring]
+  rw[show a l+c m=y-δ l by simp[a,c,e,e'];ring]
   simpa only [T,Matrix.updateCol_ne e,Matrix.updateCol_ne e'] using entry l m
- have qa:(∑l,a l)= -δ:=by simp[a]
+ have qa:(∑l,a l)= -(∑l,δ l):=by simp[a]
  have qc:(∑l,c l)=2*(h+u)+4*y:=by
   have eq:c=fun l=>y+(if l=j then h+u-y else 0)+(if l=k then h+u-y else 0):=by
    ext l
@@ -125,6 +125,19 @@ section
 def left6 (w:Fin 4→K[X]):Col:=![w 0,w 1,0,w 2,w 3,0]
 def right6 (w:Fin 4→K[X]):Col:=![0,w 0,w 1,0,w 2,w 3]
 def pt (A b zz:K[X]):Col:= ![A,zz*A,zz^2*A,b,zz*b,zz^2*b]
+theorem pivot70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
+  (c:Fin 4→K[X]) (j:Fin 4) (jn:c j≠0)
+  {m h y:ℤ} (v0:v4 i x (c j)=m)
+  (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-δ a) ∧
+   At4 i x (R a ⬝ᵥ right6 c) (h+m-δ a))
+  (entry:∀a b,At4 i x (R a b) (y-δ a)):
+  2*h+4*y≤v4 i x R.det+∑a,δ a:=by
+ have sw:=fun a=>(ok a).symm
+ fin_cases j
+ ·exact two70 (h:=h) (u:=m) (y:=y) (i:=i) δ x R rn (left6 c) (right6 c) (by decide:(0:Fin 6)≠1) jn rfl rfl v0 ok entry
+ ·exact two70 (h:=h) (u:=m) (y:=y) (i:=i) δ x R rn (right6 c) (left6 c) (by decide:(2:Fin 6)≠1) jn rfl rfl v0 sw entry
+ ·exact two70 (h:=h) (u:=m) (y:=y) (i:=i) δ x R rn (left6 c) (right6 c) (by decide:(3:Fin 6)≠4) jn rfl rfl v0 ok entry
+ ·exact two70 (h:=h) (u:=m) (y:=y) (i:=i) δ x R rn (right6 c) (left6 c) (by decide:(5:Fin 6)≠4) jn rfl rfl v0 sw entry
 theorem pivot (idx:Fin 6) (x:F) (R:Six) (rn:R.det≠0)
   (c:Fin 4→K[X]) (j:Fin 4) (jn:c j≠0)
   {m h y δ:ℤ} (v0:v4 i x (c j)=m)
@@ -132,12 +145,8 @@ theorem pivot (idx:Fin 6) (x:F) (R:Six) (rn:R.det≠0)
    At4 i x (R a ⬝ᵥ right6 c) (h+m-(if a=idx then δ else 0)))
   (entry:∀a b,At4 i x (R a b) (y-(if a=idx then δ else 0))):
   2*h+4*y≤v4 i x R.det+δ:=by
- have sw:=fun a=>(ok a).symm
- fin_cases j
- ·exact two (h:=h) (u:=m) (y:=y) (δ:=δ) (i:=i) idx x R rn (left6 c) (right6 c) (by decide:(0:Fin 6)≠1) jn rfl rfl v0 ok entry
- ·exact two (h:=h) (u:=m) (y:=y) (δ:=δ) (i:=i) idx x R rn (right6 c) (left6 c) (by decide:(2:Fin 6)≠1) jn rfl rfl v0 sw entry
- ·exact two (h:=h) (u:=m) (y:=y) (δ:=δ) (i:=i) idx x R rn (left6 c) (right6 c) (by decide:(3:Fin 6)≠4) jn rfl rfl v0 ok entry
- ·exact two (h:=h) (u:=m) (y:=y) (δ:=δ) (i:=i) idx x R rn (right6 c) (left6 c) (by decide:(5:Fin 6)≠4) jn rfl rfl v0 sw entry
+ have hv:=pivot70 (i:=i) (m:=m) (h:=h) (y:=y) (fun a=>if a=idx then δ else 0) x R rn c j jn v0 ok entry
+ simpa only [Finset.sum_ite_eq',Finset.mem_univ,if_true] using hv
 theorem atLR (x:F) (c:Fin 4→K[X]) {m:ℤ} (lo:∀j,At4 i x (c j) m) (v:Col):
  At4 i x (v ⬝ᵥ left6 c) m∧At4 i x (v ⬝ᵥ right6 c) m:=by
  constructor<;>apply Batch.sumA<;>intro j _ <;>

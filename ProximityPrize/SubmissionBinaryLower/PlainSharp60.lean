@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.FourthRoofWr48
 import ProximityPrize.SubmissionBinaryLower.FourthNatSites48
 import ProximityPrize.SubmissionBinaryLower.BlockFourthTNodeCore50
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxMirrorGauge51
@@ -424,14 +425,14 @@ end
 section
 theorem batch (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g)
   {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t)
-  (td:v.t.natDegree≤4600) (large:100001000000≤ V.card):
-  ∃U⊆V,V.card≤ U.card+386400 ∧
+  (td:v.t.natDegree≤4730) (large:100001000000≤ V.card):
+  ∃U⊆V,V.card≤ U.card+397320 ∧
    ∀W⊆U,6≤ W.card → ∃z:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t),
    z.E.natDegree=(sites g (normalize v.t)).card∧z.D.natDegree+z.E.natDegree≤(normalize v.t).natDegree ∧
     (p.r₀.derivative=0→p.r₁.derivative=0→z.tight=true):=by
  let t:=normalize v.t
  have tm:t.Monic:=monic_normalize v.tn
- have tn:t.natDegree≤4600:=by rwa [show t=normalize v.t from rfl,natDegree_normalize]
+ have tn:t.natDegree≤4730:=by rwa [show t=normalize v.t from rfl,natDegree_normalize]
  have subS:V⊆S:=fun z h=>(u.good z (sub h)).mem
  obtain ⟨U,us,b,A,am,gc⟩:=cohort x hq win subS t tm.ne_zero (by omega)
  refine ⟨U,us,by omega,?_⟩
@@ -1327,6 +1328,88 @@ theorem mirror44 (D:KerD45Data) (ct:ChartNative47 D) (ix:ℕ):
     ⟨by omega,Nat.even_iff.mpr k.1,k.caps.1,k.caps.2,mirror_h ct _ _,mirror_f ct k,pl,plane44 ct k⟩⟩
   unfold R N47.H at *
   omega
+theorem upper70 (ct:ChartNative47 D) (ix:ℕ)
+  (roof:ix=0 ∨ LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix):
+  ∃T:ℕ,At D (1048575+ix) T∧T≤ H D+2:=by
+ rcases roof with rfl|roof
+ ·simpa using upper ct 0
+ let T:=H D+1+(H D+1+(1048575+ix))%2
+ have q:H D+1≤ T∧T≤ H D+2:=by unfold T;omega
+ have wt:5242875≤ D.W_F+1:=D.hWF_lo
+ refine ⟨T,⟨by unfold T;omega,?_,?_⟩,q.2⟩
+ ·intro j n
+  have d:=le_natDegree_of_ne_zero n
+  have:=ct.hc
+  let i:Fin 3:=⟨j,by omega⟩
+  have s:=(roofheight48 roof i).1
+  have hz:D.f1.coeff (2*j)=D.gj i:=D.f1_coeff_even i
+  rw[h,coeff_map,hz,coe_mapRingHom,natDegree_map]
+  rw[Nat.mul_add]
+  change (D.gj i).natDegree+(2*j*wY+wY)+2*j*ix≤D.W_F+1 at s
+  clear * - q s wt; unfold N47.H at q; unfold wY at s
+  omega
+ intro j n
+ have d:=le_natDegree_of_ne_zero n
+ have:=ct.fc
+ let i:Fin 3:=⟨j,by omega⟩
+ have s:=(roofheight48 roof i).2
+ have hz:D.f0.coeff (2*j)=Mi D i:=D.f0_coeff_even i
+ rw[f,coeff_map,hz,coe_mapRingHom,natDegree_map]
+ rw[Nat.mul_add]
+ change (Mi D i).natDegree+2*j*wY+2*j*ix≤D.W_F+ix at s
+ rw [←Nat.add_assoc (Mi D i).natDegree]
+ refine le_trans (Nat.add_le_add_right s 2) ?_
+ clear * - q wt
+ unfold N47.H at q
+ omega
+theorem least70 (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0 ∨ LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix):
+  let W:=1048575+ix
+  ∃T:ℕ,At D W T∧T≤ H D+2∧(curve D W T).Prim:=by
+  intro W
+  obtain ⟨m,e,k⟩:=upper70 ct ix roof
+  have ex:∃T,At D W T:=⟨m,e⟩
+  have u:=Nat.find_spec ex
+  refine ⟨_,u,(Nat.find_min' ex e).trans k,?_⟩
+  by_contra x
+  have q:=Nat.find_min' ex (decrease ct u (by unfold W;omega) x)
+  have b:=u.large ct
+  unfold W at b
+  omega
+theorem mirror70 (D:KerD45Data) (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0 ∨ LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix):
+  let W:=1048575+ix
+  ∃ (δ:ℕ) (v:Curve L),δ≤2∧v.a≠0∧v.Prim ∧
+   resultant v.f v.h 5 4≠0 ∧
+   rootMultiplicity 0 (resultant v.f v.h 5 4)+D.ResY.natDegree+16*ix+4≤(20*1048575+9*cost D-4)+9*δ ∧
+   View W (4*1048575+cost D+δ) (N47.h D) (N47.f D) v.h v.f:=by
+  intro W
+  have wt:5242875≤ D.W_F+1:=D.hWF_lo
+  have hh:H D=4*1048575+cost D:=by unfold N47.H cost;rw[show wY=1048575 from rfl];omega
+  have rr:R D=20*1048575+9*cost D-4:=by
+   clear * - wt
+   unfold R N47.H cost
+   rw[show wY=1048575 from rfl]
+   generalize D.W_F=z at wt ⊢
+   norm_num
+   omega
+  have deg:(resultant47 D).natDegree=D.ResY.natDegree:=by
+   unfold resultant47 h f
+   rw[resultant_map_map,coe_mapRingHom,natDegree_map]
+   rfl
+  rw[←rr,←hh,←deg]
+  obtain ⟨T,k,m,q⟩:=least70 ct ix roof
+  obtain ⟨n,d⟩:=mirror_res ct k (by omega)
+  obtain ⟨δ,e⟩:=Nat.exists_eq_add_of_le (k.floor ct (by omega))
+  subst T
+  have pl:Plane51 (N47.h D) (N47.f D):=by
+   have native:=nativePlane51 D
+   constructor
+   ·rw[h,derivative_map,native.hy,Polynomial.map_zero]
+   ·rw[f,←mapDx,native.fx,Polynomial.map_zero]
+   ·rw[f,h,derivative_map,native.fy,mapDx]
+  refine ⟨δ,_,by omega,mirror_a ct _ _,q,n,?_,
+    ⟨by omega,Nat.even_iff.mpr k.1,k.caps.1,k.caps.2,mirror_h ct _ _,mirror_f ct k,pl,plane44 ct k⟩⟩
+  unfold R N47.H at *
+  omega
 end Mirror51
 namespace Crop51
 local notation "EL" => FractionRing L[X]
@@ -1347,16 +1430,16 @@ def Top44 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (t:K[X]) (ix δ:ℕ) (h' f
    ∀plan:Bool,paidUp (F plan) h' f' dL (revTag (1048575+ix) (σ (y j)))
       ((if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 include a N NL in
-theorem sky44 (ct:ChartNative47 D) (ne:U.Nonempty) (y:K→ EK)
+theorem sky44 (roof:ix=0 ∨ LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix) (ct:ChartNative47 D) (ne:U.Nonempty) (y:K→ EK)
   (eq:∀j∈U,φ (P j)=φ (S j*t)*y j)
   (dy:∀j∈U,E(y j) D.f0=E(y j) D.f1*d.d1 (y j)):
   ∃ (δ:ℕ) (h' f':BiPoly L) (F:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (T:K→ℕ),
-   δ≤4*ix+2 ∧
+   δ≤2 ∧
    13*(F false).cost+12*(F true).cost+25*64*(D.ResY.natDegree+16*ix+4) ≤
     25*64*((20*1048575+9*cost D-4)+9*δ) ∧
    View (1048575+ix) (4*1048575+cost D+δ) (N47.h D) (N47.f D) h' f' ∧
    Top44 D U P S t ix δ h' f' F dL y T:=by
-  obtain ⟨δ,v,de,an,prim,rn,res,b⟩:=Mirror51.mirror44 D ct ix
+  obtain ⟨δ,v,de,an,prim,rn,res,b⟩:=Mirror51.mirror70 D ct ix roof
   let zeta:=fun j=>revTag (1048575+ix) (σ (y j))
   let Q:=fun j=>S j*t
   let A:=fun j=>liftH D (P j) (Q j)
@@ -1949,9 +2032,10 @@ theorem tagPlans44 {cut:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   (bw:(p.r u.z).natDegree≤1048575+Roof47.excess v u.z)
   (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
   (funds:Funds44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z))
-  (e:E₀+3*1477380=4*1048575+cost (x.d u.z u.hz.mem).D+28340)
-  (s:64778000+8*E₀≤ S₀+Debt) (sd:Debt≤101000)
-  (tr:7330220+2*E₀+Debt≤ T+197700) (tmax:T≤12000000)
+  (e:E₀+3*1477300=4*1048575+cost (x.d u.z u.hz.mem).D+33100)
+  (s:64736400+8*E₀≤ S₀+Debt) (sd:Debt≤104000)
+  (tr:7320300+2*E₀+Debt≤ T+204700) (tmax:T≤12000000)
+  (tight:13631475+4*(p.r u.z).natDegree+17*v.t.natDegree+Roof47.excess v u.z+3*cost (x.d u.z u.hz.mem).D+3*δ≤2*T)
   (tax:Funds44.scheme52 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree
    (Roof47.excess v u.z) δ S₀ T E₀ cut (P₀.cost+R₀.cost) (P₁.cost+R₁.cost))
   (pay₀:let D:=(x.d u.z u.hz.mem).D
@@ -1959,11 +2043,11 @@ theorem tagPlans44 {cut:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
        (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree S₀ T)
   (pay₁:let D:=(x.d u.z u.hz.mem).D
      ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
-       (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7330220+2*E₀)) T):
+       (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7320300+2*E₀)) T):
   let D:=(x.d u.z u.hz.mem).D
   ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤V.card ∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
-  rcases funds.offers de e s sd tr tax with a|b
+  rcases funds.offers de e s sd tr tight tax with a|b
   ·exact u.tagOffer44 N N' x ch U sub many A E' divs red δ h' f' view bw P₀ R₀ _ _ (by omega) a pay₀
   ·exact u.tagOffer44 N N' x ch U sub many A E' divs red δ h' f' view bw P₁ R₁ _ _ (by omega) b pay₁
 end

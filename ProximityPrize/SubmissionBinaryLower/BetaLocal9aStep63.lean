@@ -68,7 +68,7 @@ def Check65 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
 
-def corrected65:Rate:=⟨6588854,3197426,4158918,931430,4656,191483,12037⟩
+def corrected65:Rate:=⟨6556096,3174935,4143345,942679,4601,203719,12036⟩
 
 def Total65 (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
  ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
@@ -190,5 +190,23 @@ theorem clip68 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
  clear * - pole c de tt y0 y1 big hu
  omega
 
+theorem doubleTwelve70 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ)
+ (eq:8*a+20*ρ-8*τ=12) :
+ (τ=0 ∧ y=0 ∧ a≤12) ∨ (4≤τ ∧ y=1 ∧ a≤H+2):=by
+ have hy:=s.node (by decide)
+ have ht:=s.ht
+ by_cases hz:τ=0
+ ·left
+  have h:=(s.d rfl).2.1
+  exact ⟨hz,hy.trans (if_neg (by omega)),by clear * - eq h hz;omega⟩
+ right
+ have lo:4≤τ:=by clear * - ht dv hz;omega
+ have h:=s.double63 (by omega)
+ have ha:=s.ha
+ have mh:=s.mid (by decide)
+ refine ⟨lo,hy.trans (if_pos (by omega)),?_⟩
+ clear * - ha mh h lo eq
+ omega
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaHigh65

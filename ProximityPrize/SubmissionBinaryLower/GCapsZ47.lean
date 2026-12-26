@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.TEdgeEnd70
 import ProximityPrize.SubmissionBinaryLower.Bare69
 import ProximityPrize.SubmissionBinaryLower.Bypass69
 import ProximityPrize.SubmissionBinaryLower.ExpenseGoal69
@@ -185,7 +186,7 @@ theorem native_terminal_wall1_lossEven72_global_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -286,7 +287,7 @@ theorem native_terminal_wall1_complete_global_6436
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -302,7 +303,8 @@ theorem native_terminal_wall1_complete_global_6436
   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
   Wall1RowI6434 degR zDen degK degU degY nLow nThree ∨
-  Wall1RowII6434 degR zDen degK degU degY nLow nThree ∨
+  (rationalDerivative root≠0 ∧ hasseR (J.map jK) (e.map jK)
+   (ratModel root).num (ratModel root).denom=0) ∨
   (Wall1RowIII6438 degR zDen degK degU degY nLow nThree ((D.n1:ℤ):ℚ) ∧
    Wall1RowLossEven72_6430 degR zDen degK degU degY nLow nThree ∧
    Wall1RowMass6435 degR zDen degK degU degY nLow nThree∧rationalDerivative root=0):=by
@@ -315,8 +317,7 @@ theorem native_terminal_wall1_complete_global_6436
    native_terminal_wall1_mass_global_6435 data p0 bn qn p2 q2 r2 Tn norm
     width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow,hdr⟩)
  ·by_cases hR:hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom=0
-  ·exact Or.inr (Or.inl (native_terminal_wall1_II_global_6434 data p0 bn qn p2 q2 r2 Tn norm
-    width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hR))
+  ·exact Or.inr (Or.inl ⟨hdr,hR⟩)
   ·exact Or.inl (native_terminal_wall1_I_global_6434 data p0 bn qn p2 q2 r2 Tn norm
     width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hR)
 end GlobalBridgeCuts
@@ -324,8 +325,6 @@ def Wall1RowI_x34 (x:ℕ→ℚ):Prop:=
  Wall1RowI6434 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 6)
 def Wall1RowMass_x35 (x:ℕ→ℚ):Prop:=
  Wall1RowMass6435 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 6)
-def Wall1RowII_x34 (x:ℕ→ℚ):Prop:=
- Wall1RowII6434 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 6)
 def Wall1RowIII_x38 (x:ℕ→ℚ):Prop:=
  Wall1RowIII6438 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 6) (x 5)
 def Wall1RowLossEven72_x (x:ℕ→ℚ):Prop:=
@@ -403,7 +402,7 @@ private theorem native_terminal_loss_E_place_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -466,7 +465,7 @@ theorem native_terminal_lossE_global_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -559,12 +558,14 @@ variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 section
+open B6430Wall1Hasse2
 private theorem wall1_complement (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (j4:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (f:EL) (hf:rho data=f^(2^(j-2))) :
   let x:=terminalCoordinates A B r
-  wall1Correction x ∨ wall1RowII48 x:=by
+  wall1Correction x ∨ T60.Bypass69 A B r:=by
+ have native:=input
  obtain ⟨C₄,cp,rp⟩:=rho_power_normalized data j j4 e dPow f hf
  obtain ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩:=input
  have hw:=native_terminal_wall1_complete_global_6436 data p0 bn qn p2 q2 r2 Tn norm width
@@ -575,9 +576,9 @@ private theorem wall1_complement (data:A.TerminalData B r) (input:NativeInputs A
  rw[denominator_coordinate (A:=A) (B:=B) (r:=r),
   source_coordinate (A:=A) (B:=B) (r:=r),
   u_coordinate (A:=A) (B:=B) (r:=r)] at hw
- change Wall1RowI_x34 x∨Wall1RowII_x34 x∨(Wall1RowIII_x38 x∧Wall1RowLossEven72_x x∧Wall1RowMass_x35 x∧rationalDerivative f=0) at hw
+ change Wall1RowI_x34 x∨(rationalDerivative f≠0 ∧ hasseR (J.map (algebraMap K L)) (e.map (algebraMap K L)) (ratModel f).num (ratModel f).denom=0)∨(Wall1RowIII_x38 x∧Wall1RowLossEven72_x x∧Wall1RowMass_x35 x∧rationalDerivative f=0) at hw
  have qeq:qDegree x-524288=(x 18-x 19)/2:=by unfold qDegree; ring
- change wall1Correction x∨wall1RowII48 x
+ change wall1Correction x∨T60.Bypass69 A B r
  rcases hw with hI | hII | ⟨_,_,mass,_⟩
  ·left
   unfold Wall1RowI_x34 Wall1RowI6434 at hI
@@ -585,16 +586,13 @@ private theorem wall1_complement (data:A.TerminalData B r) (input:NativeInputs A
   unfold wall1Correction qDegree uDegree yDegree
   linarith only[cor]
  ·right
-  unfold Wall1RowII_x34 Wall1RowII6434 at hII
-  unfold wall1RowII48 uDegree yDegree
-  rw[qeq]
-  exact hII
+  exact T60.edge_bypass70 data native j j4 J e Jn en df gPow dPow f hf hII.1 hII.2
  ·left
   exact mass
 /-  The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_leading_reduction47 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69] (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.Bypass69 A B r)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1306*(2*(D.n0:ℤ)+(D.n1:ℤ))≤313650000+1197*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤316350000+1145*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1304*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314182000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317032000+1145*(D.n3:ℤ))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (e8gate:eighthGuard64 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) :
   terminalPrices (terminalCoordinates A B r)
@@ -605,13 +603,13 @@ theorem terminal_leading_reduction47 [ProximityPrize.SubmissionBinaryLower.Alpha
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1306*(2*x 4+x 5)≤313650000+1197*x 6:=by
+        1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤316350000+1145*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
@@ -619,16 +617,16 @@ theorem terminal_leading_reduction47 [ProximityPrize.SubmissionBinaryLower.Alpha
  have finish:=ExpenseProof69.settle rows hz hshort htight extra65 e8gate
  obtain ⟨j,J,e,_,Jn,en,_,gPow,dPow,df⟩:=A.second_exact_level B input.bn input.width
  rcases T60.alternatives data input j J e Jn en gPow dPow df with bill | ⟨j4,f,hf⟩
- ·exact Or.inl (finish (Or.inl (bill.resolve_right nb)))
+ ·exact Or.inl (finish (bill.resolve_right nb))
  ·rcases wall1_complement data input j j4 J e Jn en df gPow dPow f hf with cor | h
   ·exact Or.inr cor
-  ·exact Or.inl (finish (Or.inr h))
+  ·exact (nb h).elim
 end
 section
 set_option maxHeartbeats 2000000
 theorem bare_leading69 (input:NativeInputs A r) (zero:A.secondPhi B=0)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1306*(2*(D.n0:ℤ)+(D.n1:ℤ))≤313650000+1197*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤316350000+1145*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1304*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314182000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317032000+1145*(D.n3:ℤ))
   (no:¬terminalPrices (terminalCoordinates A B r)
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) :
   BareCore69 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
@@ -637,13 +635,13 @@ theorem bare_leading69 (input:NativeInputs A r) (zero:A.secondPhi B=0)
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1306*(2*x 4+x 5)≤313650000+1197*x 6:=by
+        1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤316350000+1145*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
@@ -653,8 +651,8 @@ theorem bare_leading69 (input:NativeInputs A r) (zero:A.secondPhi B=0)
   lt_of_not_ge (fun h=>no (Or.inl h))⟩
 
 theorem core_leading48 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69] (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.Bypass69 A B r)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1306*(2*(D.n0:ℤ)+(D.n1:ℤ))≤313650000+1197*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤316350000+1145*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1304*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314182000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317032000+1145*(D.n3:ℤ))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (e8gate:eighthGuard64 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (no:¬terminalPrices (terminalCoordinates A B r)
@@ -666,13 +664,13 @@ theorem core_leading48 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog643
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1306*(2*x 4+x 5)≤313650000+1197*x 6:=by
+        1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤316350000+1145*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢

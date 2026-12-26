@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.GridPlusG69
 import ProximityPrize.SubmissionBinaryLower.MassSeedG69
 set_option Elab.async false
 section
@@ -176,26 +177,36 @@ private theorem smallCut (pk:Packed S 0 0 c p) (pos:c<p.natDegree)
    ext<;>dsimp only<;>omega
  ·omega
  ·omega
-private theorem grid1700 (u:Axis S 0 0 16 0 4096) {n:ℕ} (v:Axis S 0 0 32 0 n)
- (len:S.ℓ=512) (lo:2048<n) (hi:n<4096) (dv:512∣n)
- :Cut S 1700:=by
- have which:n=2560∨n=3072∨n=3584:=by omega
- rcases which with rfl|rfl|rfl
- ·apply grid u v (flat S) 4 3 0 511 15 _ (by decide) (by rw[len];decide)
+private theorem grid1084 (u:Axis S 0 512 0 (512*0) 4096) {n:ℕ} (v:Axis S 0 0 16 0 n)
+ (len:S.ℓ=512) (lo:1024<n) (hi:n<4096) (dv:512∣n) (ne:n≠2048)
+ :Cut S 1084:=by
+ have which:n=1536∨n=2560∨n=3072∨n=3584:=by omega
+ rcases which with rfl|rfl|rfl|rfl
+ ·apply grid u v (flat S) 74 7 0 510 492 _ (by decide) (by rw[len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
+   have eq1:8*i.val+3*j.val=8*i'.val+3*j'.val:=by omega
    ext <;> dsimp only <;> omega
   ·decide
   ·decide
- ·apply grid u v (flat S) 3 3 0 1023 14 _ (by decide) (by rw[len];decide)
+ ·apply grid u v (flat S) 76 7 0 509 505 _ (by decide) (by rw[len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
+   have eq1:8*i.val+5*j.val=8*i'.val+5*j'.val:=by omega
    ext <;> dsimp only <;> omega
   ·decide
   ·decide
- ·apply grid u v (flat S) 5 4 0 511 21 _ (by decide) (by rw[len];decide)
+ ·apply grid u v (flat S) 127 3 0 1020 489 _ (by decide) (by rw[len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
+   have eq1:8*i.val+6*j.val=8*i'.val+6*j'.val:=by omega
+   ext <;> dsimp only <;> omega
+  ·decide
+  ·decide
+ ·apply grid u v (flat S) 76 7 0 509 505 _ (by decide) (by rw[len];decide)
+  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+   dsimp only at eq
+   have eq1:8*i.val+7*j.val=8*i'.val+7*j'.val:=by omega
    ext <;> dsimp only <;> omega
   ·decide
   ·decide
@@ -272,9 +283,9 @@ private theorem trim_bound {n:ℕ} (u:p.natDegree≤n) (v:q.natDegree≤n) (pos:
 
 private theorem cutSecond (f:Frame S 512 4096 Hi Lo p)
  (e:S.e.natDegree=0) (d:p.natDegree≤8)
- (ax:Axis S 0 0 16 0 4096) (jpk:Packed S 0 0 8 S.J)
+ (ax:Axis S 0 512 0 (512*0) 4096) (jpk:Packed S 0 0 8 S.J)
  (z:F) (pk:Packed S 0 0 8 (S.J+C z*S.U))
- (deg:(S.J+C z*S.U).natDegree=2048):Cut S 1700:=by
+ (deg:(S.J+C z*S.U).natDegree=2048):Cut S 1084:=by
  let W:=S.J+C z*S.U
  have dw:W.natDegree=2048:=deg
  have dj:S.J.natDegree=4096:=by rw[f.jd,e]
@@ -302,20 +313,20 @@ private theorem cutSecond (f:Frame S 512 4096 Hi Lo p)
  obtain ⟨j,uy⟩:=lattices η f e (by omega)
  have wm:Lattice W:=j.mix uy z
  have vm:Upper V:=(wm.sq.mix j a).mix wm b
- by_cases low:V.natDegree≤1536
+ by_cases low:V.natDegree≤1024
  ·exact smallCut vp (by omega) _ (by omega) f.len
  have dv:=vm.top (by omega)
  have ne:V.natDegree≠2048:=fun eq=>topHit eq (by decide) hb
- exact grid1700 ax (axis (vp.raise (show 16≤32 by decide)) rfl (by omega)) f.len
-   (by omega) vh dv
+ exact grid1084 ax (axis vp rfl (by omega)) f.len
+   (by omega) vh dv ne
 
 theorem cut4096 (f:Frame S 512 4096 Hi Lo p)
- (e:S.e.natDegree=0) (dy:S.U.natDegree=4096):Cut S 1700:=by
+ (e:S.e.natDegree=0) (dy:S.U.natDegree=4096):Cut S 1084:=by
  have dj:S.J.natDegree=4096:=by rw[f.jd,e]
  have d:p.natDegree≤8:=by have t:=f.top;omega
  obtain ⟨pack,_,pu,_⟩:=f.pack (c:=8) (by omega)
  have jpk:=plain pack e f.en
- have ax:=axis (jpk.raise (show 8≤16 by decide)) dj (by decide)
+ have ax:=(f.axes e (T:=4096) (c:=8) (by omega) (by omega)).2
  obtain ⟨z,hz⟩:=trim (topHit dy (by decide)) S.J
  let W:=S.J+C z*S.U
  have pk:Packed S 0 0 8 W:=jpk.add (((plain pu e f.en).scale z).raise (by decide))
@@ -328,15 +339,15 @@ theorem cut4096 (f:Frame S 512 4096 Hi Lo p)
   exact sq
  have wl:32≤(W^2).natDegree:=read_pos η nu
  rw[natDegree_pow] at wl
- by_cases low:W.natDegree≤1536
+ by_cases low:W.natDegree≤1024
  ·exact smallCut pk (by omega) _ (by omega) f.len
  obtain ⟨j,uy⟩:=lattices η f e (by omega)
  have wm:Lattice W:=j.mix uy z
  have dv:512∣W.natDegree:=wm _ (by omega) (topHit rfl (by omega))
  by_cases eq:W.natDegree=2048
  ·exact cutSecond η f e d ax jpk z pk eq
- exact grid1700 ax (axis (pk.raise (show 8≤32 by decide)) rfl (by omega)) f.len
-   (by omega) wh dv
+ exact grid1084 ax (axis (pk.raise (show 8≤16 by decide)) rfl (by omega)) f.len
+   (by omega) wh dv eq
 
 theorem cut8192 (f:Frame S 512 4096 Hi Lo p)
  (e:S.e.natDegree=0) (dy:S.U.natDegree=8192):Cut S 3276:=by
@@ -468,6 +479,52 @@ theorem across (f:Frame S 512 4096 Hi Lo p)
    ext<;>dsimp only<;>omega
   ·omega
   ·decide
+ omega
+
+theorem pole70 (f:Frame S 512 4096 Hi Lo p) (ep:0<S.e.natDegree)
+  (M c n r:ℕ) (cc:max S.e.natDegree p.natDegree≤c) (rp:0<r) (rl:r≤512)
+  (high:28735+n*S.U.natDegree<(M+1)*r) (size:(7*c+64)*r<(n+1)*512):Cut S M:=by
+ have hd:(linear η high7).natDegree=4096:=linear_degree η high7 12 (by decide) (by decide +kernel)
+ exact Frame.poleCut53 η cert73_69 f hd ep 7 63 c n r M
+   (by decide) (by decide) cc rp rl high (by omega)
+theorem span70 (f:Frame S 512 4096 Hi Lo p)
+  (lo:2304≤S.U.natDegree) (hi:S.U.natDegree≤7680):
+  Cut S ((S.U.natDegree-(if S.U.natDegree≤3840 then 1370 else 1460))/2):=by
+ have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
+ have tip:(if S.U.natDegree≤3840 then 1370 else 1460 : ℕ)≤1460 ∧ (3840<S.U.natDegree ∨ (if S.U.natDegree≤3840 then 1370 else 1460 : ℕ)=1370):=by split <;> omega
+ by_cases ep:0<S.e.natDegree
+ ·by_cases c4:S.U.natDegree≤2304
+  ·exact pole70 η f ep _ 4 90 506 (by omega) (by decide) (by decide) (by omega) (by decide)
+  by_cases c5:S.U.natDegree≤2816
+  ·exact pole70 η f ep _ 5 99 512 (by omega) (by decide) (by decide) (by omega) (by decide)
+  by_cases c6:S.U.natDegree≤3840
+  ·exact pole70 η f ep _ 7 113 512 (by omega) (by decide) (by decide) (by omega) (by decide)
+  by_cases c11:S.U.natDegree≤5888
+  ·exact pole70 η f ep _ 11 141 512 (by omega) (by decide) (by decide) (by omega) (by decide)
+  exact pole70 η f ep _ 15 169 512 (by omega) (by decide) (by decide) (by omega) (by decide)
+ have e:S.e.natDegree=0:=by omega
+ by_cases d5:p.natDegree=5
+ ·exact Uniform53.relax (f.grid69p5 e (by omega)) (by omega)
+ by_cases d6:p.natDegree=6
+ ·exact Uniform53.relax (Mixed53.cut76_70 η f e (by omega)) (by omega)
+ by_cases d7:p.natDegree=7
+ ·exact Uniform53.relax (f.grid69p7 e (by omega)) (by omega)
+ by_cases d8:p.natDegree=8
+ ·exact Uniform53.relax (cut4096 η f e (by omega)) (by omega)
+ by_cases d9:p.natDegree=9
+ ·exact Uniform53.relax (f.grid69p9 e (by omega)) (by omega)
+ by_cases d10:p.natDegree=10
+ ·exact Uniform53.relax (f.grid69p10 e (by omega)) (by omega)
+ by_cases d11:p.natDegree=11
+ ·exact Uniform53.relax (f.grid69p11 e (by omega)) (by omega)
+ by_cases d12:p.natDegree=12
+ ·exact Uniform53.relax (f.grid69p12 e (by omega)) (by omega)
+ by_cases d13:p.natDegree=13
+ ·exact Uniform53.relax (f.grid69p13 e (by omega)) (by omega)
+ by_cases d14:p.natDegree=14
+ ·exact Uniform53.relax (f.grid69p14 e (by omega)) (by omega)
+ by_cases d15:p.natDegree=15
+ ·exact Uniform53.relax (f.grid69p15 e (by omega)) (by omega)
  omega
 end Cancel69
 end

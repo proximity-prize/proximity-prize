@@ -2742,7 +2742,7 @@ theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (
   ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) (bon) ∧
    (3≤ n→ n≤4→ [0]∈d.keys∧d.wt [0]=70500) ∧
    (n=5→ [0]∈d.keys∧d.wt [0]=100000) ∧
-   (1≤ n→ n≤2→ [0]∈d.keys∧20250≤d.wt [0]) ∧
+   (1≤ n→ n≤2→ [0]∈d.keys∧40500≤d.wt [0]) ∧
    ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then (if n=5 then 50000 else 40500) else 0) ∧
     d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r+(if n≤2 then 4 else 0):=by
  obtain ⟨m,mz⟩:=measure_zero_exists L

@@ -16,7 +16,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 theorem Frame.slab64x69 {S:Source BinaryIRSProfile.Field} {h l p:Polynomial BinaryIRSProfile.Field}
  (f:Frame S 256 8192 h l p) (hd:h.natDegree=8192) (sep:S.U.Separable)
  (lo:2304<S.U.natDegree) (hi:S.U.natDegree≤2560):
- ∃ B:ℕ,Witness S B∧20*B≤11*S.U.natDegree:=by
+ ∃ B:ℕ,Witness S B∧256*B≤8832+129*S.U.natDegree:=by
  have t:S.U.natDegree=max (256*S.e.natDegree+128) (256*p.natDegree):=f.top
  have slab:S.U.natDegree=2432∨S.U.natDegree=2560:=by omega
  have cc:max S.e.natDegree p.natDegree≤10:=by omega
@@ -27,7 +27,11 @@ theorem Frame.slab64x69 {S:Source BinaryIRSProfile.Field} {h l p:Polynomial Bina
  have u1:=f.layer64 sep hd u0 10 190 134 256 B cc
     (by unfold M;omega) (by unfold B;omega) (by decide) (by decide)
     (by unfold B;omega) (by decide)
- exact ⟨B,u1,by unfold B;omega⟩
+ let T:=(8832+129*S.U.natDegree)/256
+ have u2:=f.layer64 sep hd u1 10 640 129 256 T cc
+    (by unfold B;omega) (by unfold T;omega) (by decide) (by decide)
+    (by unfold T;omega) (by decide)
+ exact ⟨T,u2,by unfold T;omega⟩
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
@@ -1798,11 +1802,12 @@ private theorem grid4608 (u:Axis S 0 0 4 0 2048) (v:Axis S 0 0 8 0 3072)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-private theorem grid5632 (u:Axis S 0 0 4 0 2048) (v:Axis S 0 0 8 0 3072)
-  (w:Axis S 0 0 16 0 5632) (lim:27≤S.ℓ):Cut S 834:=by
- apply grid u v w 2 4 1 511 27 _ (by decide) lim
+private theorem grid5632 (u:Axis S 0 512 0 (512*0) 2048) (v:Axis S 0 0 8 0 3072)
+  (w:Axis S 0 0 16 0 5632) (lim:489≤S.ℓ):Cut S 550:=by
+ apply grid u v w 127 1 1 510 489 _ (by decide) lim
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
+  have eq1:4*i.val+6*j.val+11*k.val=4*i'.val+6*j'.val+11*k'.val:=by omega
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
@@ -1884,9 +1889,286 @@ theorem cut84 (η:BF64 →+* F)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
+private theorem prod70 {x y:F[X]} {m n i g k:ℕ}
+ (dx:x.natDegree=m) (dy:y.natDegree=n)
+ (sx:∀ j,g<j→x.coeff j≠0→j=m) (sy:∀ j,k<j→y.coeff j≠0→j=n)
+ (gn:g+n < i) (km:k+m < i) (nz:(x*y).coeff i≠0):i=m+n:=by
+ by_contra no
+ apply nz
+ rw[coeff_mul]
+ apply Finset.sum_eq_zero
+ rintro ⟨a,b⟩ mem
+ have eq:a+b=i:=Finset.mem_antidiagonal.mp mem
+ change x.coeff a*y.coeff b=0
+ by_contra h
+ have xa:=left_ne_zero_of_mul h
+ have yb:=right_ne_zero_of_mul h
+ have da:=le_natDegree_of_ne_zero xa
+ have db:=le_natDegree_of_ne_zero yb
+ have a0:=sx a (by omega) xa
+ have b0:=sy b (by omega) yb
+ omega
+
+private theorem peel70 {x y:F[X]} {D:ℕ} {B:ℕ→Prop}
+ (px:Packed S 0 0 24 x) (py:Packed S 0 0 24 y)
+ (dy:y.natDegree=D) (hi:8448<D)
+ (tx:∀ j,8448<j→x.coeff j≠0→j=D∨B j)
+ (ty:∀ j,8448≤j→y.coeff j≠0→j=D) (hit:x.coeff 8448≠0):
+ ∃ v:F[X],Packed S 0 0 24 v ∧ v.coeff 8448≠0 ∧ ∀ j,8448<j→v.coeff j≠0→B j:=by
+ obtain ⟨z,cancel⟩:=trim (topHit dy (by omega)) x
+ refine ⟨x+C z*y,px.add (py.scale z),?_,?_⟩
+ ·have z0:y.coeff 8448=0:=by by_contra n;have:=ty 8448 (by decide) n;omega
+  rwa[coeff_add,coeff_C_mul,z0,mul_zero,add_zero]
+ intro j ho nz
+ have nd:j≠D:=by intro h;subst j;exact nz cancel
+ have z0:y.coeff j=0:=by by_contra n;exact nd (ty j (by omega) n)
+ rw[coeff_add,coeff_C_mul,z0,mul_zero,add_zero] at nz
+ exact (tx j ho nz).resolve_left nd
+
+private theorem cube70 (x:F[X]) (dx:x.natDegree=4096)
+ (sx:∀ j,2048<j→x.coeff j≠0→j=4096) (i:ℕ) (hi:8448 ≤ i):
+ (x^3).coeff i=(x^2).coeff 8192*x.coeff (i-8192):=by
+ rw[pow_succ,coeff_mul,Finset.sum_eq_single (8192,i-8192)]
+ ·rintro ⟨j,k⟩ mem ne
+  have eq:j+k=i:=Finset.mem_antidiagonal.mp mem
+  change (x^2).coeff j*x.coeff k=0
+  by_contra hn
+  have xk:k≤x.natDegree:=le_natDegree_of_ne_zero (right_ne_zero_of_mul hn)
+  obtain ⟨u,hu,nu⟩:=support_pow x 1 j (left_ne_zero_of_mul hn)
+  have top:=sx u (by omega) nu
+  exact ne (Prod.ext (by dsimp;omega) (by dsimp;omega))
+ exact fun h=>False.elim (h (Finset.mem_antidiagonal.mpr (by dsimp;omega)))
+
+private theorem grid8448 (u:Axis S 0 512 0 (512*0) 1536) (v:Axis S 0 0 3 0 4096)
+  (w:Axis S 0 0 24 0 8448) (lim:504≤S.ℓ):Cut S 316:=by
+ apply grid u v w 93 2 1 255 504 _ (by decide) lim
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  have heads:6*i.val+16*j.val+33*k.val=6*i'.val+16*j'.val+33*k'.val:=by omega
+  have kk:k.val=k'.val:=by omega
+  ext<;>dsimp only<;>omega
+ ·decide
+ ·decide
+
+theorem cut73_70 (η:BF64 →+* F)
+ (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
+ (e:S.e.natDegree=0) (dp:p.natDegree=3):Cut S 316:=by
+ have dx:S.U.natDegree=1536:=by have t:=f.top;omega
+ have dy:S.J.natDegree=4096:=by rw[f.jd,e,zero_add]
+ obtain ⟨pack,_,pu,_⟩:=f.pack (c:=3) (by omega)
+ have px:Packed S 0 0 3 S.U:=(plain pu e f.en).raise (by decide)
+ have py:=plain pack e f.en
+ have lo:(linear η low7).natDegree≤256:=linear_degree_le η _ 8 (by decide)
+ have sx:∀ j,1024<j→S.U.coeff j≠0→j=1536:=by
+  intro j hj ne
+  have b:=le_natDegree_of_ne_zero ne
+  have :=ubit f e (i:=9) (by decide) (by omega) ne
+  omega
+ have sy:∀ j,2048<j→S.J.coeff j≠0→j=4096:=by
+  intro j hj ne
+  have b:=le_natDegree_of_ne_zero ne
+  have h:=jbit f e (sparse_linear η high7) (by omega) ne
+  have :=powerWindow j (by omega) (by omega) h
+  omega
+ have hy:S.J.coeff 256≠0:=by
+  apply jhit f e (by omega)
+  rw[show (256:ℕ)=2^8 by decide,coeff_linear]
+  exact (map_ne_zero η).mpr (by decide +kernel)
+ have hit:(S.J^3).coeff 8448≠0:=by
+  rw[cube70 S.J dy sy _ (by decide)]
+  exact mul_ne_zero (powHit S.J 4096 1 (topHit dy (by decide))) hy
+ have shape:∀ j,8448<j→(S.J^3).coeff j≠0→j=12288∨j=10240∨j=9216∨j=8704∨False:=by
+  intro j hj ne
+  rw[cube70 S.J dy sy j (by omega)] at ne
+  have hh:=right_ne_zero_of_mul ne
+  have b:=le_natDegree_of_ne_zero hh
+  have h:=jbit f e (sparse_linear η high7) (by omega) hh
+  by_cases h2:512<j-8192
+  ·have:=powerWindow _ (by omega) h2 h
+   omega
+  by_cases h3:j-8192=512
+  ·omega
+  exact False.elim (power_gap 8 _ (by omega) (by omega) h)
+ have d2:(S.U^2).natDegree=3072:=by rw[natDegree_pow,dx]
+ have d4:(S.U^4).natDegree=6144:=by rw[natDegree_pow,dx]
+ have d3:(S.U^3).natDegree=4608:=by rw[natDegree_pow,dx]
+ have s2:∀ j,2048<j→(S.U^2).coeff j≠0→j=3072:=by
+  intro j hj ne
+  obtain ⟨k,hk,nk⟩:=support_pow S.U 1 j ne
+  have:=sx k (by omega) nk
+  omega
+ have s4:∀ j,4096<j→(S.U^4).coeff j≠0→j=6144:=by
+  intro j hj ne
+  obtain ⟨k,hk,nk⟩:=support_pow S.U 2 j ne
+  have:=sx k (by omega) nk
+  omega
+ have s3:∀ j,4096<j→(S.U^3).coeff j≠0→j=4608:=by
+  intro j hj ne
+  rw[pow_succ] at ne
+  exact prod70 d2 dx s2 sx (by omega) (by omega) ne
+ obtain ⟨v1,p1,h1,t1⟩:=peel70 ((py.pow 3).raise (by decide)) (px.pow 8)
+    (by rw[natDegree_pow,dx]) (by decide) shape (by
+     intro j hj ne
+     obtain ⟨k,hk,nk⟩:=support_pow S.U 3 j ne
+     have:=sx k (by omega) nk
+     omega) hit
+ obtain ⟨v2,p2,h2,t2⟩:=peel70 p1 ((py.mul (px.pow 4)).raise (by decide))
+    (by rw[natDegree_mul (by intro h;rw[h,natDegree_zero] at dy;omega)
+      (by intro h;rw[h,natDegree_zero] at d4;omega),dy,d4]) (by decide) t1
+    (by intro j hj ne;exact prod70 dy d4 sy s4 (by omega) (by omega) ne) h1
+ obtain ⟨v3,p3,h3,t3⟩:=peel70 p2 (((px.pow 4).mul (px.pow 2)).raise (by decide))
+    (by rw[natDegree_mul (by intro h;rw[h,natDegree_zero] at d4;omega)
+      (by intro h;rw[h,natDegree_zero] at d2;omega),d4,d2]) (by decide) t2
+    (by intro j hj ne;exact prod70 d4 d2 s4 s2 (by omega) (by omega) ne) h2
+ obtain ⟨v4,p4,h4,t4⟩:=peel70 p3 ((py.mul (px.pow 3)).raise (by decide))
+    (by rw[natDegree_mul (by intro h;rw[h,natDegree_zero] at dy;omega)
+      (by intro h;rw[h,natDegree_zero] at d3;omega),dy,d3]) (by decide) t3
+    (by intro j hj ne;exact prod70 dy d3 sy s3 (by omega) (by omega) ne) h3
+ have dv:v4.natDegree=8448:=by
+  refine le_antisymm (natDegree_le_iff_coeff_eq_zero.mpr ?_) (le_natDegree_of_ne_zero h4)
+  intro j hj
+  by_contra nz
+  exact t4 j hj nz
+ obtain ⟨_,u70⟩:=f.axes e (T:=1536) (c:=3) (by omega) (by omega)
+ exact grid8448 u70 (axis py dy (by decide)) (axis p4 dv (by decide)) (by rw[f.len];decide)
+
+private theorem peel76 {x y:F[X]} {D:ℕ} {B:ℕ→Prop}
+ (px:Packed S 0 0 18 x) (py:Packed S 0 0 18 y)
+ (dy:y.natDegree=D) (hi:8448<D)
+ (tx:∀ j,8448<j→x.coeff j≠0→j=D∨B j)
+ (ty:∀ j,8448≤j→y.coeff j≠0→j=D∨(8448<j∧B j)) (hit:x.coeff 8448≠0):
+ ∃ v:F[X],Packed S 0 0 18 v ∧ v.coeff 8448≠0 ∧ ∀ j,8448<j→v.coeff j≠0→B j:=by
+ obtain ⟨z,cancel⟩:=trim (topHit dy (by omega)) x
+ refine ⟨x+C z*y,px.add (py.scale z),?_,?_⟩
+ ·have z0:y.coeff 8448=0:=by by_contra n;have:=ty 8448 (by decide) n;omega
+  rwa[coeff_add,coeff_C_mul,z0,mul_zero,add_zero]
+ intro j ho nz
+ have nd:j≠D:=by intro h;subst j;exact nz cancel
+ by_cases z0:y.coeff j=0
+ ·rw[coeff_add,coeff_C_mul,z0,mul_zero,add_zero] at nz
+  exact (tx j ho nz).resolve_left nd
+ exact ((ty j ho.le z0).resolve_left nd).2
+
+theorem cut76_70 (η:BF64 →+* F)
+ (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
+ (e:S.e.natDegree=0) (dp:p.natDegree=6):Cut S 570:=by
+ have dx:S.U.natDegree=3072:=by have t:=f.top;omega
+ have dy:S.J.natDegree=4096:=by rw[f.jd,e,zero_add]
+ obtain ⟨pack,_,pu,_⟩:=f.pack (c:=6) (by omega)
+ have px:Packed S 0 0 6 S.U:=(plain pu e f.en).raise (by decide)
+ have py:=plain pack e f.en
+ have lo:(linear η low7).natDegree≤256:=linear_degree_le η _ 8 (by decide)
+ have sx:∀ j,2560<j→S.U.coeff j≠0→j=3072:=by
+  intro j hj ne
+  have b:=le_natDegree_of_ne_zero ne
+  have :=ubit f e (i:=9) (by decide) (by omega) ne
+  omega
+ have sy:∀ j,2048<j→S.J.coeff j≠0→j=4096:=by
+  intro j hj ne
+  have b:=le_natDegree_of_ne_zero ne
+  have h:=jbit f e (sparse_linear η high7) (by omega) ne
+  have :=powerWindow j (by omega) (by omega) h
+  omega
+ have hy:S.J.coeff 256≠0:=by
+  apply jhit f e (by omega)
+  rw[show (256:ℕ)=2^8 by decide,coeff_linear]
+  exact (map_ne_zero η).mpr (by decide +kernel)
+ have hit:(S.J^3).coeff 8448≠0:=by
+  rw[cube70 S.J dy sy _ (by decide)]
+  exact mul_ne_zero (powHit S.J 4096 1 (topHit dy (by decide))) hy
+ have shape:∀ j,8448<j→(S.J^3).coeff j≠0→j=12288∨j=10240∨j=9216∨j=8704∨False:=by
+  intro j hj ne
+  rw[cube70 S.J dy sy j (by omega)] at ne
+  have hh:=right_ne_zero_of_mul ne
+  have b:=le_natDegree_of_ne_zero hh
+  have h:=jbit f e (sparse_linear η high7) (by omega) hh
+  by_cases h2:512<j-8192
+  ·have:=powerWindow _ (by omega) h2 h
+   omega
+  by_cases h3:j-8192=512
+  ·omega
+  exact False.elim (power_gap 8 _ (by omega) (by omega) h)
+ have d2:(S.U^2).natDegree=6144:=by rw[natDegree_pow,dx]
+ have d3:(S.U^3).natDegree=9216:=by rw[natDegree_pow,dx]
+ have up:∀ j,256<j→S.U.coeff j≠0→512∣j:=by
+  intro j hj ne
+  exact ubit f e (i:=9) (by decide) (by omega) ne
+ have up2:∀ j,512<j→(S.U^2).coeff j≠0→1024∣j:=by
+  intro j hj ne
+  obtain ⟨k,hk,nk⟩:=support_pow S.U 1 j ne
+  have:=up k (by omega) nk
+  omega
+ obtain ⟨v1,p1,h1,t1⟩:=peel76 (py.pow 3) (((plain pu e f.en).pow 4).raise (by decide))
+    (by rw[natDegree_pow,dx]) (by decide) shape (by
+     intro j hj ne
+     obtain ⟨k,hk,nk⟩:=support_pow S.U 2 j ne
+     have:=up k (by omega) nk
+     have:=le_natDegree_of_ne_zero nk
+     omega) hit
+ obtain ⟨v2,p2,h2,t2⟩:=peel76 p1 (py.mul (px.pow 2))
+    (by rw[natDegree_mul (by intro h;rw[h,natDegree_zero] at dy;omega)
+      (by intro h;rw[h,natDegree_zero] at d2;omega),dy,d2]) (by decide) t1
+    (by
+     intro j hj ne
+     by_contra bad
+     apply ne
+     rw[coeff_mul]
+     apply Finset.sum_eq_zero
+     rintro ⟨k,l⟩ mem
+     have eq:k+l=j:=Finset.mem_antidiagonal.mp mem
+     change S.J.coeff k*(S.U^2).coeff l=0
+     by_contra hn
+     have a:=left_ne_zero_of_mul hn
+     have b:=right_ne_zero_of_mul hn
+     have d1:=le_natDegree_of_ne_zero a
+     have dd:=le_natDegree_of_ne_zero b
+     have hu:=up2 l (by omega) b
+     have ht:=sy k (by omega) a
+     omega) h1
+ obtain ⟨v3,p3,h3,t3⟩:=peel76 p2 (px.pow 3) d3 (by decide) t2 (by
+    intro j hj ne
+    by_contra bad
+    apply ne
+    rw[pow_succ,coeff_mul]
+    apply Finset.sum_eq_zero
+    rintro ⟨k,l⟩ mem
+    have eq:k+l=j:=Finset.mem_antidiagonal.mp mem
+    change (S.U^2).coeff k*S.U.coeff l=0
+    by_contra hn
+    have a:=left_ne_zero_of_mul hn
+    have b:=right_ne_zero_of_mul hn
+    have d1:=le_natDegree_of_ne_zero a
+    have dd:=le_natDegree_of_ne_zero b
+    have hu:=up l (by omega) b
+    have ht:=up2 k (by omega) a
+    omega) h2
+ have dv:v3.natDegree=8448∨v3.natDegree=8704:=by
+  have le:=le_natDegree_of_ne_zero h3
+  by_cases lt:8448<v3.natDegree
+  ·exact Or.inr ((t3 _ lt (topHit rfl (by omega))).resolve_right id)
+  left;omega
+ obtain ⟨_,u70⟩:=f.axes e (T:=3072) (c:=6) (by omega) (by omega)
+ rcases dv with dv|dv
+ ·apply grid u70 (axis py dy (by decide)) (axis p3 dv (by decide)) 51 2 3 255 496 _ (by decide) (by rw[f.len];decide)
+  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+   dsimp only at eq
+   have heads:12*i.val+16*j.val+33*k.val=12*i'.val+16*j'.val+33*k'.val:=by omega
+   have kk:k.val=k'.val:=by omega
+   ext<;>dsimp only<;>omega
+  ·decide
+  ·decide
+ ·apply grid u70 (axis py dy (by decide)) (axis p3 dv (by decide)) 88 2 1 504 504 _ (by decide) (by rw[f.len];decide)
+  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+   dsimp only at eq
+   have heads:6*i.val+8*j.val+17*k.val=6*i'.val+8*j'.val+17*k'.val:=by omega
+   have kk:k.val=k'.val:=by omega
+   ext<;>dsimp only<;>omega
+  ·decide
+  ·decide
+
 theorem cut74 (η:BF64 →+* F)
   (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
-  (e:S.e.natDegree=0) (dp:p.natDegree=4) (nz:p.coeff 3≠0):Cut S 834:=by
+  (e:S.e.natDegree=0) (dp:p.natDegree=4) (nz:p.coeff 3≠0):Cut S 550:=by
  have dx:S.U.natDegree=2048:=by have t:=f.top;omega
  have dy:S.J.natDegree=4096:=by rw[f.jd,e,zero_add]
  have sq:(S.U^2).natDegree=4096:=by norm_num[natDegree_pow,dx]
@@ -1914,7 +2196,8 @@ theorem cut74 (η:BF64 →+* F)
   omega
  have hit2:(S.U^2).coeff 3072≠0:=powHit S.U 1536 1 hit
  obtain ⟨v,dv,pv,sv⟩:=make3072 dy sq (x.pow 2) y sxx sy hit2
- exact grid5632 (axis x dx (by decide)) (axis pv dv (by decide))
+ obtain ⟨_,u70⟩:=f.axes e (T:=2048) (c:=4) (by omega) (by omega)
+ exact grid5632 u70 (axis pv dv (by decide))
   (firstMix dx dv x pv sx hit sv) (by rw[f.len];decide)
 end Mixed53
 end
