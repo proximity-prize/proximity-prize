@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.PriceJointAt16x70
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_3_01
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_5_01
 import ProximityPrize.SubmissionBinaryLower.ScoreEarly60
@@ -46,7 +47,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
     linarith only[dn,tn,un,fee,mfee,s4_3_01,s4_big_01,s4_high_01,s4_joint_01,s4_range_01,h,base.p9,base.p10,base.p11,base.p14,base.p15,base.p16,base.p17,base.ixn,base.r6,gate.cross15,band.cap,band.cc,band.xx]
    ·intro j l g jn jt jo ln0 ln gn gd failure
     refine ⟨?_,?_⟩
-    ·left;linarith only[un,mn,fee,mfee,s4_3_01,s4_big_01,s4_joint_01,s4_range_01,h,jn,gn,gd,failure,base.n3,base.p8,base.p9,base.p10,base.p15,base.p16,base.p17,base.ht,base.r0,base.r6,gate.cross15,band.cap,band.cc,band.xx]
+    ·right;right;left;linarith only[base.n1,base.p10,base.p11,base.p14,base.p15,base.p16,base.p17,base.tn,base.sn,base.ha,base.ixn,base.r6,gate.crossFour68,band.cap,band.cc,band.xx,bound,fee,mfee,s4_3_01,s4_big_01,s4_high_01,h,jn,ln,gn,gd,failure]
     ·linarith only[dn,un,mn,fee,mfee,s4_3_01,s4_big_01,s4_range_01,h,jt,ln,gn,failure,base.n3,base.p10,base.p15,base.p16,base.sn,base.ha,base.ixn,base.r0,base.r4,base.r6,gate.cross15,band.cap,band.cc,band.xx,fit65.range]
   ·rw[max_eq_right cut] at fee mfee
    constructor
@@ -56,18 +57,28 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
     linarith only[dn,tn,un,mn,fee,mfee,s4_3_01,s4_big_01,s4_high_01,s4_joint_01,s4_range_01,cut,h,base.p9,base.p10,base.p15,base.sn,base.hm,base.ixn,gate.cross15,band.cap,band.cc,band.xx]
    ·intro j l g jn jt jo ln0 ln gn gd failure
     refine ⟨?_,?_⟩
-    ·left;linarith only[un,mn,fee,mfee,s4_3_01,s4_big_01,s4_joint_01,s4_range_01,cut,h,jn,gn,gd,failure,base.n3,base.p10,base.p15,base.sn,base.ht,base.ha,base.ixn,base.r4,gate.cross15,band.cap,band.cc,band.xx]
+    ·right;right;left;linarith only[base.n1,base.p9,base.p15,base.tn,base.sn,base.hb,base.hm,base.ixn,gate.crossFour68,band.cap,band.cc,band.xx,bound,mn,fee,mfee,s4_3_01,s4_big_01,s4_high_01,cut,h,jn,ln,gn,gd,failure]
     ·linarith only[dn,un,mn,fee,mfee,s4_3_01,s4_big_01,s4_range_01,cut,h,jt,ln,gn,failure,base.n3,base.p10,base.p15,base.sn,base.ha,base.ixn,base.r4,gate.cross15,band.cap,band.cc,band.xx,fit65.range]
  | aux =>
+  have hearlyPrice70at111b0:=duo ⟨50000003000,50000003000,-47214168786,20573774918,18453357118,-39027116036,-5818416474,0,4707940323,5000,0,50000006000,-16147732412,2652531269,1562500000,541274433,182509688⟩ 442088528 ⟨by decide,by decide,by decide,earlyPrice70at111b0⟩
+  norm_num[Line53.total,Line53.offset] at hearlyPrice70at111b0
+  have hearlyPrice70at111b2:=duo ⟨50000003000,44618834747,-42135219031,17691346996,17138305903,-14208025933,-4784609235,0,7321016567,4418836085,0,50000006000,-16104647292,3713182846,1394338492,0,138260273⟩ 618863791 ⟨by decide,by decide,by decide,earlyPrice70at111b2⟩
+  norm_num[Line53.total,Line53.offset] at hearlyPrice70at111b2
+  have hNew70:=duo ⟨40000003000,40000003000,-15311858380,11796949376,11414621424,-16788445200,-3020390824,4197111300,3828589635,5000,0,6000,-10798634612,1975361188,1250000000,0,95581988⟩ 329226848 ⟨by decide,by decide,by decide,cost70U16x68⟩
+  norm_num[Line53.total,Line53.offset] at hNew70
   have row:=duo ⟨25004,25004,-23544,10341,9099,-5566,-3222,0,2978,0,0,22378,-8385,1582,781,247,64⟩ 263 ⟨by decide,by decide,by decide,earlyaux64⟩
   norm_num[Line53.total,Line53.offset] at row
   simp only[MixFee62] at mfee
   exfalso
   rcases split with ⟨cut,h⟩|⟨cut,h⟩
   ·rw[max_eq_left cut] at fee
-   linarith only[gate.short41b,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,band.xx,dn,tn,un,mn,fee,mfee,row,fit65.range,fit65.volume]
+   rcases band.joint16 rfl with ej|⟨ej,_⟩
+   ·linarith only[base.n0,base.p8,base.p9,base.p10,base.p11,base.p14,base.p15,base.p16,base.dn,base.un,base.ht,base.ixn,base.r6,fit65.variation,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,fee,mfee,hNew70,hearlyPrice70at111b0,ej]
+   ·linarith only[hNew70,base.n0,base.n1,base.p8,base.p9,base.p10,base.p11,base.p15,base.p16,base.dn,base.un,base.ht,base.ixn,base.r6,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,row,hearlyPrice70at111b2,ej]
   ·rw[max_eq_right cut] at fee
-   linarith only[gate.short41b,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,band.xx,dn,tn,un,mn,fee,mfee,row,fit65.range,fit65.volume]
+   rcases band.joint16 rfl with ej|⟨ej,_⟩
+   ·linarith only[base.n0,base.p8,base.p9,base.p10,base.p11,base.p15,base.dn,base.un,base.ht,fit65.variation,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,cut,hNew70,hearlyPrice70at111b0,ej]
+   ·linarith only[hNew70,base.n0,base.n1,base.p8,base.p9,base.p10,base.p11,base.p15,base.dn,base.un,base.ht,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,row,cut,hearlyPrice70at111b2,ej]
  | skip =>
   have s6_3_01:=duo ⟨100004,100004,-93671,25299,52280,-77568,-25783,0,8360,55147,1811,20544,-21221,4,1532,3,1676⟩ 0 ⟨by decide,by decide,by decide,charge65_s6_3_01⟩
   norm_num[Line53.total,Line53.offset] at s6_3_01
@@ -91,7 +102,9 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
     linarith only[dn,tn,un,mn,fee,s6_3_01,s6_5_01,s6_big_01,h,base.n0,base.p9,base.p10,base.p11,base.p15,base.p16,base.p17,base.ixn,base.r6,gate.cross15,band.cap,band.cc,band.xx,fit65.range]
    ·intro j l g jn jt jo ln0 ln gn gd failure
     refine ⟨?_,?_⟩
-    ·left;linarith only[un,mn,fee,s6_3_01,s6_5_01,s6_big_01,h,jn,ln0,gn,gd,failure,base.n3,base.p15,base.p16,base.p17,base.sn,base.ht,base.ha,base.hb,base.ixn,base.r0,base.r6,gate.cross15,band.cap,band.cc,band.xx]
+    ·rcases band.joint16 rfl with ej|⟨ej,_⟩
+     ·exfalso;linarith only[base.n3,base.p8,base.p9,base.p11,base.p15,base.p16,base.bn,base.dn,base.un,base.sn,base.ht,base.hb,base.ixn,base.r6,fit65.range,gate.cross15,band.cap,band.cc,band.xx,mn,fee,s6_big_01,jt,ln0,ln,gn,failure,ej]
+     ·left;linarith only[base.n1,base.n3,base.p9,base.p10,base.p11,base.p15,base.p16,base.p17,base.r4,base.r6,gate.crossFour68,band.cap,band.cc,band.xx,bound,mn,fee,s6_3_01,s6_5_01,s6_joint_01,h,jn,ln0,gd,failure,ej]
     ·linarith only[dn,un,mn,fee,s6_3_01,s6_big_01,s6_range_01,h,jt,ln,gn,failure,base.n3,base.p15,base.p16,base.p17,base.sn,base.ha,base.hb,base.r0,base.r4,base.r6,gate.cross15,band.cap,band.cc,band.xx,fit65.range]
   ·rw[max_eq_right cut] at fee
    constructor
@@ -101,5 +114,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
     linarith only[dn,tn,un,mn,fee,s6_3_01,s6_5_01,s6_big_01,cut,h,base.n0,base.p8,base.p9,base.p10,base.p11,base.p15,gate.cross15,band.cap,band.cc,band.xx,fit65.range]
    ·intro j l g jn jt jo ln0 ln gn gd failure
     refine ⟨?_,?_⟩
-    ·left;linarith only[un,mn,fee,s6_3_01,s6_5_01,s6_big_01,cut,h,jn,ln0,gn,gd,failure,base.n3,base.p10,base.p15,base.sn,base.ht,base.ha,base.ixn,base.r4,gate.cross15,band.cap,band.cc,band.xx]
+    ·rcases band.joint16 rfl with ej|⟨ej,_⟩
+     ·exfalso;linarith only[base.n3,base.p8,base.p9,base.p10,base.p15,base.bn,base.dn,base.un,base.ht,base.ixn,base.r0,fit65.range,gate.cross15,band.cap,band.cc,band.xx,mn,fee,s6_big_01,cut,jt,ln0,ln,gn,failure,ej]
+     ·left;linarith only[base.n1,base.n3,base.p9,base.p10,base.p15,base.ixn,base.r4,gate.crossFour68,band.cap,band.cc,band.xx,bound,mn,fee,s6_3_01,s6_5_01,s6_joint_01,cut,h,jn,ln0,gd,failure,ej]
     ·linarith only[dn,un,mn,fee,s6_3_01,s6_big_01,s6_range_01,cut,h,jt,ln,gn,failure,base.n3,base.p15,base.sn,base.ha,base.hb,base.ixn,base.r4,gate.cross15,band.cap,band.cc,band.xx,fit65.range]

@@ -7,6 +7,8 @@ import ProximityPrize.SubmissionBinaryLower.CompanionEight67
 import ProximityPrize.SubmissionBinaryLower.CompanionEbFlat67
 import ProximityPrize.SubmissionBinaryLower.CompanionQaFlat67
 
+set_option Elab.async false
+
 set_option linter.all false
 
 section UnitCompanionNs65

@@ -59,13 +59,13 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<258720)
+  (charge:B6407LabelAlphabet.charge f<261840)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (hl:5242874≤ f.WF) (hu:BLarge0X42.shortBand f.WF f.k)
-  (gap: ∀ P∈S,76501≤ G_val f.WF f.k (fits u P)):
+  (gap: ∀ P∈S,77501≤ G_val f.WF f.k (fits u P)):
   S.card≤16900:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
@@ -153,8 +153,8 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5242874≤ f.WF) (hu:f.WF<5564774)
-  (gap: ∀ P∈S,84501≤ G_val f.WF f.k (fits u P)):
+  (hl:5242874≤ f.WF) (hu:f.WF<5565374)
+  (gap: ∀ P∈S,85501≤ G_val f.WF f.k (fits u P)):
   S.card≤15983:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
@@ -241,8 +241,8 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5564774≤ f.WF) (hu:f.WF<5872020)
-  (gap: ∀ P∈S,84501≤ G_val f.WF f.k (fits u P)):
+  (hl:5565374≤ f.WF) (hu:f.WF<5872020)
+  (gap: ∀ P∈S,85501≤ G_val f.WF f.k (fits u P)):
   S.card≤13125:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
@@ -285,15 +285,15 @@ local notation (priority := high) "X" => Polynomial.X
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<258720)
+  (charge:B6407LabelAlphabet.charge f<261840)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 76501 else 84501)≤ G_val f.WF f.k (fits u P)):
+  (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 77501 else 85501)≤ G_val f.WF f.k (fits u P)):
   S.card≤16900:=by
  by_cases h0:BLarge0X42.shortBand f.WF f.k
  ·exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi charge S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)
- by_cases h1:f.WF<5564774
+ by_cases h1:f.WF<5565374
  ·exact (BLarge1X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
  exact (BLarge2X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)

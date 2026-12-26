@@ -378,7 +378,7 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
   by_cases large:31000 ≤ yDegree (terminalCoordinates A B r)
   ·right
    refine ⟨large,?_⟩
-   exact row 11775 0 10939 4766 4413 7766 5119 354 1059 (by decide) (by decide)
+   exact row 365 (-70) 410 176 163 287 189 13 39 (by decide) (by decide)
      0 0 (fun _=>by simp)
      (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using AstraLog6430.evenHigh16_70 (P:=16) rfl st)
   left

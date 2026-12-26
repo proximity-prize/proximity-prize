@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.CpTree60iPart4
 
+set_option Elab.async false
+
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60

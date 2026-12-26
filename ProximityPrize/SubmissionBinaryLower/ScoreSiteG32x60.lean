@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 
+set_option Elab.async false
+
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower

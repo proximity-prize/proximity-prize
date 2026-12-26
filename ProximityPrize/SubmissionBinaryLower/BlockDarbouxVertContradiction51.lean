@@ -141,7 +141,7 @@ open AbForce48
 variable {s:KerD45Syzygy D} {r U:K[X]}
 section
 def earmark (D:KerD45Data) (T r U:K[X]) :=
-  12*r.natDegree+3*U.natDegree+18*T.natDegree+5*(EuclideanDomain.gcd T (D.gj 0)).natDegree+5*Tloss47 D T
+  12*r.natDegree+7*U.natDegree+18*T.natDegree+5*(EuclideanDomain.gcd T (D.gj 0)).natDegree+5*Tloss47 D T
 structure Clip (f:Twin s) (T r U:K[X]) where
   p:K[X]
   q:K[X]
@@ -153,15 +153,15 @@ theorem clip_of (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D T) (jet:Jet50 D
   (ct:ChartNative47 D)
   (nodes:∀i:I,D.k i=1→ T.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D T (X-C (BinaryIRSProfile.domain i))))
   (rn:r≠0) (un:U≠0) (ur:U∣r^98000)
-  (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D))) (d:r^12*U^3∣f.E*f.C0^2):
+  (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D))) (d:r^12*U^7∣f.E*f.C0^2):
   Nonempty (Clip f T r U):=by
   obtain ⟨A,at',ae,vd⟩:=nodeSummed f fc tp jet ct nodes
   let h:=EuclideanDomain.gcd T (D.gj 0)
   have ht:h∣T:=EuclideanDomain.gcd_dvd_left _ _
   have nn:h≠0:=ne_zero_of_dvd_ne_zero tp.tn ht
-  have r1:IsCoprime (r^12*U^3) T:=rt.pow_left.mul_left
+  have r1:IsCoprime (r^12*U^7) T:=rt.pow_left.mul_left
    (rt.pow_left.of_isCoprime_of_dvd_left ur).pow_left
-  have r2:IsCoprime (r^12*U^3) (T^18*h^5*(loc A)^5):=
+  have r2:IsCoprime (r^12*U^7) (T^18*h^5*(loc A)^5):=
    (r1.pow_right.mul_right (r1.of_isCoprime_of_dvd_right ht).pow_right).mul_right
     (r1.of_isCoprime_of_dvd_right at').pow_right
   obtain ⟨q,eq⟩:=r2.mul_dvd d vd
@@ -180,7 +180,7 @@ theorem clip_of (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D T) (jet:Jet50 D
    simp only[map_mul,map_pow]
    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ xr) (pow_ne_zero _ nu))
     (mul_ne_zero (mul_ne_zero (pow_ne_zero _ xt) (pow_ne_zero _ (nz ht))) (pow_ne_zero _ (nz at')))
-  ·have a:=mul_ne_zero (pow_ne_zero 12 rn) (pow_ne_zero 3 un)
+  ·have a:=mul_ne_zero (pow_ne_zero 12 rn) (pow_ne_zero 7 un)
    have b:=mul_ne_zero (pow_ne_zero 18 tp.tn) (pow_ne_zero 5 nn)
    have c:=mul_ne_zero b (pow_ne_zero 5 (loc_nonzero A))
    have qn:q≠0:=by

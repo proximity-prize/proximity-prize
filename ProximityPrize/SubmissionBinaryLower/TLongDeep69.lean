@@ -1,5 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.TZH4New66
+
+set_option linter.all false
 set_option Elab.async false
+
 set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430
@@ -9,7 +12,7 @@ variable {i b v k r e w g a z u n D d:ℤ} {j l:ℕ}
 private theorem long69deep0 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k) (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zl : -(k-r+w)≤d∨k-r+w≤d) (node:(i=1 ∨ v=1) → e=0) (sharp:r=1 → w=1 → k≤1) (db:-64≤d) (gp:512∣g) (pd:64∣d) (pt:64∣k-r+w) :
-  0≤53*k+53*r-106*e-10*w-53*g+120*i+16*b-129*v+53*d:=by
+  0≤16*k+16*r-32*e-3*w-16*g+32*i-45*v+16*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have low: i=0 → r=1 → w≤0:=by
   intro i0 r0
@@ -35,12 +38,12 @@ private theorem long69deep0 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
 private theorem long69deep1 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) (db:-64≤d) (gp:512∣g) (pd:64∣d) (pt:64∣k-r+w) :
-  0≤53*k+53*r-21*e-10*w-53*g+120*i+16*b-129*v+53*d:=by
+  0≤16*k+16*r+6*e-3*w-16*g+32*i-45*v+16*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have h0 : 0 ≤ i := by clear * - ii;omega
  have h2 : 0 ≤ b := by clear * - bn;omega
  have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
- have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
  have h8 : 0 ≤ k+i := by clear * - k0;omega
  have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
  have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
@@ -48,52 +51,49 @@ private theorem long69deep1 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((53)*k+(53)*r+(-21)*e+(-10)*w+(-53)*g+(120)*i+(16)*b+(-129)*v+(53)*d) := by clear * - bad65;omega
+ have bad : 0 ≤ -1-((16)*k+(16)*r+(6)*e+(-3)*w+(-16)*g+(32)*i+(-45)*v+(16)*d) := by clear * - bad65;omega
  rcases h21 with h21|h21
- ·linarith only[bad,h0,h16,h18,h2,h20,h21,h4,h6,h9]
- ·linarith only[bad,h0,h16,h18,h2,h21,h4,h6,h8,h9]
+ ·linarith only[bad,h0,h16,h18,h2,h20,h21,h4,h5,h9]
+ ·linarith only[bad,h0,h16,h18,h2,h21,h4,h5,h8,h9]
 private theorem long69deep2 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) (db:-64≤d) (gp:512∣g) (pd:64∣d) (pt:64∣k-r+w) :
-  0≤53*k+53*r-21*e-10*w-53*g+120*i+16*b-129*v+53*d:=by
+  0≤16*k+16*r+6*e-3*w-16*g+32*i-45*v+16*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
+ have h0 : 0 ≤ i := by clear * - ii;omega
  have h2 : 0 ≤ b := by clear * - bn;omega
  have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
- have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
  have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
  have h22 : 0 ≤ r+i-g+d := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
- have h23 : 0 ≤ d+r+2*i-g-e := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h24 : 0 ≤ r-3*v := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
  have h25 : 0 ≤ k+i-3*v := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
- have h33 : 0 ≤ d-g+r ∨ 0 ≤ -i ∨ 0 ≤ r-3 := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h34 : 0 ≤ d-g ∨ 0 ≤ r-15 := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
  have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((53)*k+(53)*r+(-21)*e+(-10)*w+(-53)*g+(120)*i+(16)*b+(-129)*v+(53)*d) := by clear * - bad65;omega
- rcases h33 with h33|h33|h33
- ·linarith only[bad,h2,h22,h23,h25,h33,h8,h9]
- ·linarith only[bad,h2,h22,h23,h25,h33,h8,h9]
- ·linarith only[bad,h2,h22,h23,h25,h33,h36,h4,h9]
+ have bad : 0 ≤ -1-((16)*k+(16)*r+(6)*e+(-3)*w+(-16)*g+(32)*i+(-45)*v+(16)*d) := by clear * - bad65;omega
+ rcases h34 with h34|h34
+ ·linarith only[bad,h2,h22,h24,h25,h34,h36,h5,h9]
+ ·linarith only[bad,h0,h2,h22,h34,h36,h4,h5,h9]
 private theorem long69deep3 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1→e=1) (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v) (va:v=1→a=1) (wp:5*w≤4*g+4*r-2*e+5*i+2)
   (bl:24*d < -g → (8*d = -g∧g%3≠0∧(8*(k-r+w)≤9*g∨11*g≤8*(k-r+w))) ∨
    (16*d = -g∧g%3≠0∧(16*(k-r+w)≤21*g∨23*g≤16*(k-r+w))) ∨
    (d = -2∧g≤40∧(k-r+w)%4=2)) (db:-64≤d) (gp:512∣g) (pd:64∣d) (pt:64∣k-r+w) :
-  0≤53*k+53*r-21*e-10*w-53*g+120*i+16*b-129*v+53*d:=by
+  0≤16*k+16*r+6*e-3*w-16*g+32*i-45*v+16*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have h0 : 0 ≤ i := by clear * - ii;omega
  have h2 : 0 ≤ b := by clear * - bn;omega
- have h3 : 0 ≤ v := by clear * - vn;omega
- have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
  have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
  have h10 : 0 ≤ a := by clear * - an;omega
- have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
  have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
- have h17 : 0 ≤ d+64 := by clear * - db;omega
  have h18 : 0 ≤ g-512 := by clear * - gp ge;omega
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
- have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
  have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;omega
  have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by clear * - bl pd;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
@@ -108,28 +108,20 @@ private theorem long69deep3 (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   clear * - ze wm ie
   omega
  by_contra! bad65
- have bad : 0 ≤ -1-((53)*k+(53)*r+(-21)*e+(-10)*w+(-53)*g+(120)*i+(16)*b+(-129)*v+(53)*d) := by clear * - bad65;omega
+ have bad : 0 ≤ -1-((16)*k+(16)*r+(6)*e+(-3)*w+(-16)*g+(32)*i+(-45)*v+(16)*d) := by clear * - bad65;omega
  rcases h25 with h25|h25|h25
- ·linarith only[bad,h0,h10,h18,h2,h20,h21,h22,h25,h6,h9]
+ ·linarith only[bad,h0,h10,h18,h2,h20,h21,h22,h25,h5,h9]
  ·rcases h31 with h31|h31
   ·rcases h26 with h26|h26|h26|h26|h26
    ·linarith only[h18,h25,h26]
    ·linarith only[h25,h26]
    ·linarith only[h16,h26]
-   ·linarith only[bad,h0,h10,h16,h18,h2,h20,h26,h3,h6,h9]
-   ·rcases lt_or_ge k (364) with hh3|hh3
-    ·rcases lt_or_ge ((r-e)/2) (171) with hh5|hh5
-     ·linarith only[bad,h11,h16,h18,h2,h20,h21,h26,h3,h31,h6,hh5]
-     ·rcases h23 with h23|h23
-      ·rcases lt_or_ge k (363) with hh7|hh7
-       ·linarith only[bad,h11,h16,h18,h2,h20,h22,h23,h26,h31,hh5,hh7]
-       ·linarith only[bad,h0,h11,h17,h2,h20,h23,h25,h26,h31,hh5,hh7]
-      ·linarith only[bad,h11,h16,h17,h2,h20,h23,h26,h3,h31,hh3,hh5]
-    ·linarith only[bad,h0,h17,h2,h20,h25,h26,h31,h6,hh3]
+   ·linarith only[bad,h0,h10,h16,h18,h2,h20,h26,h4,h5,h9]
+   ·linarith only[bad,h0,h16,h20,h21,h22,h26,h31,h5]
   ·linarith only[h25,h31]
- ·linarith only[bad,h0,h10,h18,h2,h20,h21,h22,h25,h6,h9]
+ ·linarith only[bad,h0,h10,h18,h2,h20,h21,h22,h25,h5,h9]
 theorem frlldeep69 (node:g=0 → (i=1 ∨ v=1) → e=0) (sharp:g=0 → r=1 → w=1 → k≤1) (ft:Frame j l i b v k r e w g a z u n D) (hj:4≤j) (hl:1≤l) (lj:l+3≤j) (h:2≤l) (mid:l=6) :
-  0≤53*k+53*r-106*e-10*w-53*g+120*i+16*b-129*v+53*((2:ℤ)^l*D)+85*(if 0<g then e else 0):=by
+  0≤16*k+16*r-32*e-3*w-16*g+32*i-45*v+16*((2:ℤ)^l*D)+38*(if 0<g then e else 0):=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  have dv16:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ hj) gd
  have dv8:g%8=0:=by omega

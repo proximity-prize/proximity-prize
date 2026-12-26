@@ -15,6 +15,8 @@ import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import Mathlib.Algebra.Polynomial.HasseDeriv
 import ProximityPrize.SubmissionBinaryLower.JetComplete
 
+set_option Elab.async false
+
 set_option linter.all false
 
 section UnitBlockDarbouxEven51

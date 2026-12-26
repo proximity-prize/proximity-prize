@@ -2,6 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.BlockFourthTJetInput50
 import ProximityPrize.SubmissionBinaryLower.FourthPoleTaper48
 import ProximityPrize.SubmissionBinaryLower.DarbouxM4Lift51
 
+set_option Elab.async false
+
 set_option linter.all false
 
 section UnitBlockFourthPoleDuoCount50
@@ -2170,9 +2172,9 @@ private theorem padAffine60 (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   omega
 theorem forcePad60 (a:ℕ) (al:a≤1508) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤7800) (nz:A≠0) (ad:A.natDegree≤354889)
+  (lo:36≤ d) (hi:d≤8050) (nz:A≠0) (ad:A.natDegree≤357229)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
-  (hd:W+15776*2097152≤24602000000+463000000+15776*13000+15776*U.card)
+  (hd:W+15776*2097152≤24602000000+477000000+15776*13000+15776*U.card)
   (hm:W+5000*2097152≤24200000000+380000000+5000*13000+5000*U.card)
   (low:1940000≤ U.card) (hiU:U.card≤2097152) (wc:W≤24330000000+75000000)
   (hw:w=1048575) (jh:j=22337) (hh:h=15738)
@@ -2201,7 +2203,7 @@ theorem forcePad60 (a:ℕ) (al:a≤1508) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   omega
  unfold height
  split
- ·have e:=padAffine60 (15776-k) 5000 15776 U.card 2065700 W (24311740000+463000000)
+ ·have e:=padAffine60 (15776-k) 5000 15776 U.card 2065700 W (24311740000+477000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
   rw[mul_comm _ 2065700] at e
   omega
@@ -2246,7 +2248,7 @@ attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion48
 section
-def A48:ℕ:=1477380
+def A48:ℕ:=1477300
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
  9138*A48+392*(regular f).card+6262*L+2200*(three f).card+10384*(U).card-1
 noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
@@ -2303,7 +2305,7 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
 end
 section
 theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5597763)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5600103)
   (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   gate2Weight f U L < ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:=by
@@ -2349,7 +2351,7 @@ def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K�
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(4569:ℤ)*((Az z).card-(A48:ℤ))≤231900000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,886,10282643839,150,143,428662,9095205366,(if q=1 then 19375752053 else 34204995966),0,0⟩
+ ⟨true,886,10282643839,150,143,428582,9096899556,(if q=1 then 19377446243 else 34207537250),0,0⟩
 open B6407NativeLabelAssembly
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
@@ -2456,7 +2458,7 @@ def gate2ExactMargin (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ
   (nᵣ:ℤ)*(feeRows 4765 2200 196 13537:ℤ)*((T:ℤ)+2200*H+1) +
   slot q H n₀ M dt)-graphBill q o d
 def Pressure (t n₀ n₁ n₃ L M dt B o d:ℕ):Prop:=
- 31308188364397+120384304*n₃+6000000000*o+456507517*d <
+ 31368243440297+120384304*n₃+6000000000*o+456507517*d <
  100000000*t+138298658*n₀+129266102*n₁+511436326*L+218679125*M+148440476*dt+81673*B
 end
 section
@@ -2591,7 +2593,7 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
  split_ifs<;>decide
 def Toll (dt B:ℕ):Prop:=
  2200*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8800*dt+B ≤
-  2200*(237840+2*count f.k 3)+231900000
+  2200*(237600+2*count f.k 3)+231900000
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
   (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
   2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤231900000:=by

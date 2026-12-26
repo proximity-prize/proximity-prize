@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.CpTree60iPart2
 
+set_option Elab.async false
+
 set_option linter.all false
 
 section UnitCpTree60iPart3

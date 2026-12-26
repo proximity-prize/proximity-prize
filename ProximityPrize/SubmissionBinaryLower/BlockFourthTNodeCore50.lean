@@ -51,7 +51,7 @@ theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
   (d:Twin σ₀) (h:f.H=loc (nativeHighSites D₀))
   (cop:IsCoprime (p.r u.z) (delta σ*p.r y*v.t))
   (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000):
-  p.r u.z^12*U^3∣d.E*d.C0^2:=by
+  p.r u.z^12*U^7∣d.E*d.C0^2:=by
  let κ:=d.κ
  have mh:=d.mh
  have e:=congrArg (fun Q:K[X]=>op (D₀.gj 2) κ (Ndom*Q)) (u.op_reverse48 a hy b)
@@ -70,11 +70,12 @@ theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
   refine ⟨v.t^4*op (V*j.A) κ J,?_⟩
   apply mul_left_cancel₀ (pow_ne_zero 2 (delta_nonzero σ₀))
   linear_combination e
- have rd:p.r u.z^8∣(delta σ₀*loc (highPlaneSites σ₀)^2*loc (off σ₀)^4*d.C0)^2:=by
+ have rd:p.r u.z^8*U^4∣(delta σ₀*loc (highPlaneSites σ₀)^2*loc (off σ₀)^4*d.C0)^2:=by
   rw[←d.ck,add_pow_char _ _ 2,mul_pow,d.p2,d.q2,d.r2,←a.a,←a.b,←a.c]
   refine dvd_trans ?_ (p.deal_z u.z u.hz.mem)
-  rw[mul_pow,←pow_mul]
-  exact dvd_mul_left _ _
+  rw[mul_pow,←pow_mul,hu,mul_pow]
+  refine ⟨V^4,?_⟩
+  ring
  have cg:=u.hz.cop
  rw[h] at cg
  have g:IsCoprime (p.r u.z) (loc (highPlaneSites σ₀)):=
@@ -88,7 +89,7 @@ theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
  have cu:IsCoprime U (loc (highPlaneSites σ₀)^8*loc (off σ₀)^8):=
   co.pow_left.of_isCoprime_of_dvd_left ur
  apply (co.pow_left.mul_left cu.pow_left).dvd_of_dvd_mul_left
- apply (show IsCoprime (p.r u.z^12*U^3) ((delta σ*p.r y*v.t)^4)
+ apply (show IsCoprime (p.r u.z^12*U^7) ((delta σ*p.r y*v.t)^4)
   from cop.pow.mul_left c.pow).dvd_of_dvd_mul_right
  apply (mul_dvd_mul_iff_left (pow_ne_zero 2 (delta_nonzero σ₀))).mp
  have dm:=mul_dvd_mul div rd

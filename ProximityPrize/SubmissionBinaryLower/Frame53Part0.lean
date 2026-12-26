@@ -1,6 +1,8 @@
 import Mathlib.Tactic
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 
+set_option Elab.async false
+
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower

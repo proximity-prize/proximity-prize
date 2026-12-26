@@ -53,11 +53,12 @@ private theorem fine64 (J U:K[X]) (j:ℕ) (jn:J≠0) (ys:U.Separable)
 structure Joint53 (H z y m:ℤ):Prop where
  direct:m≤y
  fine2048:2048≤H→2048*m≤524288+z
+ fine512:512≤H→512*m≤524288+z
  fine256:256≤H→256*m≤524288+z
  fine:128≤H→128*m≤524288+z
  band66:H=32→y≤5504 ∨ 7424<y ∨ (5568≤y∧640*m≤2097152+261*y)
- layer32:H=32→y≤7040 ∨ 32768≤y ∨ 20*m≤11*y
- layer64:H=64→y≤2304 ∨ 32768≤y ∨ (20*m≤11*y ∧ (y≤9344 ∨ 25*m≤13*y))
+ layer32:H=32→y≤7040 ∨ 32768≤y ∨ (20*m≤11*y ∧ (y≤15744 ∨ 128*m≤23082+66*y))
+ layer64:H=64→y≤2304 ∨ 32768≤y ∨ (20*m≤11*y ∧ (y≤9344 ∨ 25*m≤13*y) ∧ 2432≤y ∧ 256*m≤9258+132*y)
  rev32:H=32→18624≤y→19200≤y ∨ 3*m≤16834+y
  p32:H=32→(64≤y∧y≤12736∧1152*m≤8388608+164*y)∨(12800≤y∧y≤14016∧896*m≤6291456+149*y)∨
   (14080≤y∧y≤15104∧640*m≤4194304+138*y)∨(15168≤y∧y≤15744∧384*m≤2097152+131*y)∨
@@ -76,6 +77,8 @@ structure Joint53 (H z y m:ℤ):Prop where
  joint16:H=16→31000≤y ∨ 320*m≤2097152+133*y ∧ (y≤17248 ∨ 576*m≤2097152+265*y)
  medium68:H=32→y≤2432 ∨ 7040<y ∨ (2496≤y ∧ y≤7040 ∧ 4*m≤3*y)
  envelope64:H=64→y≤3072 ∨ (y≤9344 ∧ 256*m≤9258+132*y) ∨ (9472≤y ∧ 255*m≤10997+129*y) ∨ 14336≤y
+ strong128:H=128→y≤512 ∨ (y=768∧z=128∧m≤161) ∨ (y=1024∧z≤128∧m≤256) ∨ (y=1280∧z=256∧m≤249) ∨ (y=1536∧z≤256∧m≤316) ∨ (y=1792∧z=384∧m≤350) ∨ (y=2048∧z≤384∧m≤550∧4*m+z≤2200) ∨ (2304≤y∧2*m+1370≤y∧(y≤3840∨2*m+1460≤y)) ∨ 7936≤y
+ middle128:H=128→y≤6144 ∨ 8192≤y ∨ (6400≤y ∧ 2*m+2000≤y)
  envelope128:H=128→(y=512→m≤128) ∧ (y≤768 ∨ 4096≤y ∨ 512*m≤28735+148*y ∨ (z=0 ∧ ((y=1536∧m≤532) ∨ (y=2048∧m≤834) ∨ (y=2560∧m≤560) ∨ (y=3072∧m≤1048) ∨ (y=3584∧m≤596)))) ∧ (y≤3840 ∨ 5*m≤2*y+400 ∨ 8448≤y)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_joint53 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
@@ -92,13 +95,22 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  have cap:=caps A B j J e jn en gd ed num sites
- refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_,?_,?_⟩
+ refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro large
   rw[gd]
   have ys:U.Separable:=alphaY_separable (c:=C A.eta) B.coprime
   have b:=fine64 J U j jn ys sites
   have hi:2048≤(2^j:ℕ):=by exact_mod_cast large
   have c:2048*J.natDegree≤524288+B.den.natDegree:=by
+   rw[←num]
+   exact Nat.mul_le_mul_right _ hi
+  omega
+ ·intro large
+  rw[gd]
+  have ys:U.Separable:=alphaY_separable (c:=C A.eta) B.coprime
+  have b:=fine64 J U j jn ys sites
+  have hi:512≤(2^j:ℕ):=by exact_mod_cast large
+  have c:512*J.natDegree≤524288+B.den.natDegree:=by
    rw[←num]
    exact Nat.mul_le_mul_right _ hi
   omega
@@ -575,6 +587,96 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    (by unfold B0;omega) (by decide)
   have v:=bound _ u1
   unfold B0 at v
+  omega
+ ·intro hh
+  have hp:j=7:=pow_joint53 _ 7 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
+   (by decide) (linear_degree emb low7 8 degreeCheck67low7.1 degreeCheck67low7.2) split7
+  change S.U.natDegree=U.natDegree at dy
+  change B.den.natDegree=128*S.e.natDegree at dz
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*a.natDegree):=f.top
+  by_cases small:S.U.natDegree≤512
+  ·left;omega
+  right
+  by_cases y768:S.U.natDegree=768
+  ·left
+   have val:=bound _ (f.witness (Cancel69.pole70 emb f (by omega) 161 1 70 510 (by omega) (by decide) (by decide) (by omega) (by decide)))
+   omega
+  right
+  by_cases y1024:S.U.natDegree=1024
+  ·left
+   by_cases ep:0<S.e.natDegree
+   ·have val:=bound _ (f.witness (Cancel69.pole70 emb f ep 256 2 77 510 (by omega) (by decide) (by decide) (by omega) (by decide)))
+    omega
+   have val:=bound _ (f.witness (Affine53.rank72 emb f (by omega) (by omega)))
+   omega
+  right
+  by_cases y1280:S.U.natDegree=1280
+  ·left
+   have val:=bound _ (f.witness (Cancel69.pole70 emb f (by omega) 249 2 76 505 (by omega) (by decide) (by decide) (by omega) (by decide)))
+   omega
+  right
+  by_cases y1536:S.U.natDegree=1536
+  ·left
+   by_cases ep:0<S.e.natDegree
+   ·have val:=bound _ (f.witness (Cancel69.pole70 emb f ep 316 3 84 511 (by omega) (by decide) (by decide) (by omega) (by decide)))
+    omega
+   have val:=bound _ (f.witness (Mixed53.cut73_70 emb f (by omega) (by omega)))
+   omega
+  right
+  by_cases y1792:S.U.natDegree=1792
+  ·left
+   have val:=bound _ (f.witness (Cancel69.pole70 emb f (by omega) 350 3 84 511 (by omega) (by decide) (by decide) (by omega) (by decide)))
+   omega
+  right
+  by_cases y2048:S.U.natDegree=2048
+  ·left
+   by_cases ep:0<S.e.natDegree
+   ·have val:=bound _ (f.witness (Cancel69.pole70 emb f ep 422 4 91 511 (by omega) (by decide) (by decide) (by omega) (by decide)))
+    omega
+   by_cases miss:a.coeff 3=0
+   ·have val:=bound _ (f.witness (Affine53.rank74 emb f (by omega) (by omega) miss))
+    omega
+   have val:=bound _ (f.witness (Mixed53.cut74 emb f (by omega) (by omega) miss))
+   omega
+  right
+  by_cases big:7936≤S.U.natDegree
+  ·right;omega
+  left
+  have val:=bound _ (f.witness (Cancel69.span70 emb f (by omega) (by omega)))
+  split at val <;> omega
+ ·intro hh
+  have hp:j=7:=pow_joint53 _ 7 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
+   (by decide) (linear_degree emb low7 8 degreeCheck67low7.1 degreeCheck67low7.2) split7
+  change S.U.natDegree=U.natDegree at dy
+  change B.den.natDegree=128*S.e.natDegree at dz
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*a.natDegree):=f.top
+  by_cases low:S.U.natDegree≤6144
+  ·left;omega
+  right
+  by_cases high:8192≤S.U.natDegree
+  ·left;omega
+  right
+  have lower:6400≤S.U.natDegree:=by omega
+  have upper:S.U.natDegree≤7936:=by omega
+  refine ⟨by omega,?_⟩
+  by_cases ep:0<S.e.natDegree
+  ·have val:=bound _ (f.witness (Cancel69.pole70 emb f ep ((S.U.natDegree-2000)/2) 15 169 512
+     (by omega) (by decide) (by decide) (by omega) (by decide)))
+   omega
+  have ge:S.e.natDegree=0:=by omega
+  by_cases h:S.U.natDegree=6656
+  ·have val:=bound _ (f.witness (f.grid69p13 ge h))
+   omega
+  by_cases h:S.U.natDegree=7168
+  ·have val:=bound _ (f.witness (f.grid69p14 ge h))
+   omega
+  have val:=bound _ (f.witness (f.grid69p15 ge (by omega)))
   omega
  ·intro hh
   have hp:j=7:=pow_joint53 _ 7 hh

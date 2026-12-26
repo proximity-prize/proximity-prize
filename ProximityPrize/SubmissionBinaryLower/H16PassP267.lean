@@ -190,7 +190,7 @@ theorem passP267 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
  rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with sig|sig
  ·rw[max_eq_left sig] at fee
   exfalso
-  linarith only[gate.short41b,gate.cross13,gate.cross15,b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.cor,b.r0,band.cap,band.cc,band.xx,fee,hy,row]
+  linarith only[b.hz,b.n0,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross13,band.cap,band.cc,band.xx,fee,hy,row]
  ·rw[max_eq_right sig] at fee
   exfalso
   linarith only[gate.short41b,gate.cross13,b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cap,band.cc,band.xx,fee,hy,row,sig]

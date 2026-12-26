@@ -524,6 +524,29 @@ private theorem two (P:L[X]) (y z:L):keyMatches [y,z] P↔P.eval 0=y∧P.coeff 1
  simp[eq_comm]
 private theorem one (P:L[X]) (y:L):keyMatches [y] P↔P.eval 0=y:=by
  simp[keyMatches,coeff_zero_eq_eval_zero]
+
+/-- A key of weight at most one unit can take the entire bonus at the
+first coefficient. The extra cross term fits exactly at one unit. -/
+private noncomputable def single70 (y:L):Deck L where
+ keys:={[y]}
+ wt:=fun _=>40500
+ pos:=by intro k hk;simp at hk;subst k;simp
+ unit:=by intro k _;exact ⟨by decide,by decide⟩
+theorem bonus70 (d:Deck L) (y:L) (sm:weight d [y]≤10000):
+ ∃e:Deck L,e.cost≤d.cost+2450250000∧[y]∈e.keys∧40500≤e.wt [y]∧∀P:L[X],
+  d.reward P+(if P.eval 0=y then 40500 else 0)≤e.reward P∧e.count P≤d.count P+2:=by
+ refine ⟨d.overlay (single70 y),?_,Finset.mem_union.mpr (Or.inr (by simp[single70])),?_,?_⟩
+ ·rw[take]
+  simp only[Deck.cost,single70,Finset.sum_singleton]
+  omega
+ ·simp[Deck.overlay,single70]
+ intro P
+ constructor
+ ·rw[Deck.overlay_reward]
+  simp only[Deck.reward,single70,Finset.sum_singleton,one,le_refl]
+ refine (Deck.overlay_count _ _ _).trans (Nat.add_le_add_left ?_ _)
+ simp only[Deck.count,single70,Finset.sum_singleton]
+ split <;> decide
 private noncomputable def twin (y w:L) (c:List L) (len:2≤c.length):Deck L where
  keys:={[y],c,[y,w]}
  wt:=fun k=>if k=[y] then 27000 else 13500
@@ -548,10 +571,14 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   (raw:∀P,F P→ d.reward (taylor x P)=10000*rootMultiplicity x (h.eval P))
   (full:∀z∈V,∃P,F P∧(taylor x P).eval 0=y∧(taylor x P).coeff 1=z)
   (hit:∀P,F P→(taylor x P).eval 0=y→(taylor x P).coeff 1∈V):
-  ∃e:Deck L,e.cost≤d.cost+2450250000∧[y]∈e.keys∧20250≤e.wt [y]∧∀P,F P→
+  ∃e:Deck L,e.cost≤d.cost+2450250000∧[y]∈e.keys∧40500≤e.wt [y]∧∀P,F P→
    d.reward (taylor x P)+(if (taylor x P).eval 0=y then 40500 else 0)≤e.reward (taylor x P) ∧
    e.count (taylor x P)≤d.count (taylor x P)+2:=by
+ by_cases sm:weight d [y]≤10000
+ ·obtain ⟨e,c,k,w,pay⟩:=bonus70 d y sm
+  exact ⟨e,c,k,w,fun P _=>pay (taylor x P)⟩
  have lo:=weight_eq [y] rfl
+ have main70:weight d [y]=20000:=by omega
  have v (P:L[X]) (hp:F P) (py:(taylor x P).eval 0=y) {z:L} (pz:(taylor x P).coeff 1=z)
    (i:ℕ) (budget:10000*i<weight d [y]+weight d [y,z]):(taylor x (h.eval P)).coeff i=0:=by
   have a:=base_reward d py pz
@@ -610,6 +637,7 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   simp[twin,a,Ne.symm a,neq]
   omega
  ·simp only[Deck.overlay,twin,Finset.mem_insert,Finset.mem_singleton,true_or,↓reduceIte]
+  unfold weight at main70
   omega
  intro P hp
  have choose:(taylor x P).eval 0=y→(taylor x P).coeff 1=z∨(taylor x P).coeff 1=w:=by

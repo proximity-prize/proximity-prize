@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFlat68Part2
 
+set_option Elab.async false
+
 set_option linter.all false
 
 open ProximityPrize.SubmissionBinaryLower.IntSum67

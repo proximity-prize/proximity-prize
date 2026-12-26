@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.FourthJetRule49
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 
+set_option Elab.async false
+
 set_option linter.all false
 
 section UnitFourthJetCell49
@@ -291,7 +293,7 @@ theorem projective_cell49 {D:KerD45Data} (ct:ChartNative47 D) (i:I) (cap:D.k i�
    10000^2*rootMultiplicity (x i) (resultant47 D)+3870250000+3229750000*three D i+200000*c ∧
   (i∈regular D → [y D i]∈d.keys∧d.wt [y D i]=70500) ∧
   (D.k i=3 → [y D i]∈d.keys∧d.wt [y D i]=100000) ∧
-  (D.k i=1 → [y D i]∈d.keys∧20250≤d.wt [y D i]) ∧
+  (D.k i=1 → [y D i]∈d.keys∧40500≤d.wt [y D i]) ∧
   ∀j∈V,z j*(Q j).map ι=u*(P j).map ι ∧
    (let m:=rootMultiplicity (x i) ((liftH D (P j) (Q j)).map ι)
     10000*m+40500*hit D (z j) i+9500*three D i+c≤d.reward (taylor (x i) (z j)) ∧
@@ -997,7 +999,7 @@ theorem at_grid (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (ht:t.eval (BinaryIRS
   (i∈regular D → [y D i]∈d.d.keys∧d.d.wt [y D i]=70500∧∀j∈U,
    (70500:ℤ)^2≤d.value j [y D i]*d.value j [y D i]+4100000000*(getFit D P S t j i:ℤ)) ∧
   ((D.k i=3 → [y D i]∈d.d.keys∧d.d.wt [y D i]=100000∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t) ∧
-   (D.k i=1 → [y D i]∈d.d.keys∧20250≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
+   (D.k i=1 → [y D i]∈d.d.keys∧40500≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
   (∀j∈U,10000*ord (x i) (hval D P S t j)+40500*getFit D P S t j i+9500*three D i+c≤d.credit j ∧
     d.cnt j j+2*getFit D P S t j i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
   (∀j∈U,∀k∈U,j≠k→ d.cnt j k≤ ord (x i) (dif P S j k)):=by
@@ -1438,7 +1440,7 @@ theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
    (70500:ℤ)^2≤d.value j [y D i]*d.value j [y D i]+4100000000*(getFit D P S t j i:ℤ)) ∧
   (t.eval (BinaryIRSProfile.domain i)≠0 →
    (D.k i=3 → [y D i]∈d.d.keys∧d.d.wt [y D i]=100000∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t) ∧
-   (D.k i=1 → [y D i]∈d.d.keys∧20250≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
+   (D.k i=1 → [y D i]∈d.d.keys∧40500≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
   (∀j∈U,10000*ord (x i) (hval D P S t j)+40500*getFit D P S t j i+9500*three D i+c ≤
     d.credit j+10000*take r t u g (x i) ∧
     d.cnt j j+2*getFit D P S t j i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
@@ -1509,7 +1511,7 @@ theorem grid50 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (C:Finset I) (lo:∀j�
    (70500:ℤ)^2≤d.value j [y D i]*d.value j [y D i]+4100000000*(kept50 D P S t j C i:ℤ)) ∧
   (t.eval (BinaryIRSProfile.domain i)≠0 →
    (D.k i=3 → [y D i]∈d.d.keys∧d.d.wt [y D i]=100000∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t) ∧
-   (D.k i=1 → [y D i]∈d.d.keys∧20250≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
+   (D.k i=1 → [y D i]∈d.d.keys∧40500≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
   (∀j∈U,10000*ord (x i) (hval D P S t j)+40500*kept50 D P S t j C i+9500*three D i+c ≤
     d.credit j+10000*take r t u g (x i) ∧
     d.cnt j j+2*kept50 D P S t j C i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
@@ -2013,7 +2015,7 @@ structure Ledger (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) (ix:
  mark13:∀i,t.eval (BinaryIRSProfile.domain i)≠0 →
    (D.k i=3 → [y D i]∈(d (some (x i))).d.keys∧(d (some (x i))).d.wt [y D i]=100000∧
      ∀j∈U,(d (some (x i))).scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t) ∧
-   (D.k i=1 → [y D i]∈(d (some (x i))).d.keys∧20250≤(d (some (x i))).d.wt [y D i]∧
+   (D.k i=1 → [y D i]∈(d (some (x i))).d.keys∧40500≤(d (some (x i))).d.wt [y D i]∧
      ∀j∈U,(d (some (x i))).scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)
  earn:∀i,∀j∈U,10000*ord (x i) (hval D P S t j)+40500*kept50 D P S t j C i+9500*three D i+c i ≤
     (d (some (x i))).credit j+10000*take r t u g (x i) ∧
@@ -2132,7 +2134,7 @@ section
 def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
 def bad (D:KerD45Data):=D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D):bad D≤81715:=by
+theorem bad_cap (ar:Area D):bad D≤85234:=by
  obtain ⟨l,h,e,_⟩:=ar
  rw[bad]
  omega
@@ -2490,9 +2492,9 @@ noncomputable def drop50 (g:Model u₀ u₁ q):=Finset.univ.filter fun i=>u.devi
 theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
   (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
   {A:K[X]} (move:u.shift47 a y=u.denom y*A):
-  1477380≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
+  1477300≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1477380≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+ have n:1477300≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
  have sub:Az y ⊆ fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1 \u.drop50 g ∪u.bad47 x y:=by
   intro i hi
   by_cases t:u.deviation47 g i=0

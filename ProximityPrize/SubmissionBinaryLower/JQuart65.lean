@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.JPaint65
 
+set_option Elab.async false
+
 set_option linter.all false
 
 section UnitJRank65

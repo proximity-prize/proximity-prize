@@ -1,3 +1,14 @@
+import ProximityPrize.SubmissionBinaryLower.StationaryG64Bound64
+import ProximityPrize.SubmissionBinaryLower.ScoreGRange70
+import ProximityPrize.SubmissionBinaryLower.ScoreGUpper70
+import ProximityPrize.SubmissionBinaryLower.Join70P64
+import ProximityPrize.SubmissionBinaryLower.Join70P128
+import ProximityPrize.SubmissionBinaryLower.Join70F64
+import ProximityPrize.SubmissionBinaryLower.Join70E64
+import ProximityPrize.SubmissionBinaryLower.Join70E32
+import ProximityPrize.SubmissionBinaryLower.Join70A64
+import ProximityPrize.SubmissionBinaryLower.Join70A32
+import ProximityPrize.SubmissionBinaryLower.JoinRanges70
 import ProximityPrize.SubmissionBinaryLower.ScoreBands69
 import ProximityPrize.SubmissionBinaryLower.BranchE128spread67
 import ProximityPrize.SubmissionBinaryLower.BranchA32Cert0x66
@@ -38,6 +49,8 @@ import ProximityPrize.SubmissionBinaryLower.ScoreCaseF32x60
 import ProximityPrize.SubmissionBinaryLower.ScoreCaseF128x60
 import ProximityPrize.SubmissionBinaryLower.ScoreCaseP32x60
 
+set_option Elab.async false
+
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -51,6 +64,14 @@ theorem caseP128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
   unfold wall1RowI qDegree uDegree yDegree at ri
   unfold lossE at le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have Join70P128u76big:=prices ⟨31204381,15602316,-24569925,6043689,6241874,-12284962,-3962981,0,594662,15672942,0,5000000000,-3021694,681746,123867,247734,297179⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70P128u76big hp⟩
+  norm_num[Line53.total,Line53.offset] at Join70P128u76big
+  have Join70P128u76short:=prices ⟨31204381,15602316,-24569925,6043698,6241864,-12284962,-3963022,0,594707,18403019,0,5000000000,-3021671,742901,123862,247752,297170⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70P128u76short hp⟩
+  norm_num[Line53.total,Line53.offset] at Join70P128u76short
+  have Join70P128u89big:=prices ⟨150000450,87223937,-134840195,33166563,34254135,-67420097,-21748435,0,3262315,85906367,0,5000000000,-16583131,3742280,679639,1359277,1631133⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70P128u89big hp⟩
+  norm_num[Line53.total,Line53.offset] at Join70P128u89big
+  have Join70P128u89tiny:=prices ⟨150000450,87223937,-134840195,33166565,34254132,-67420097,-21748423,0,150000050,85907344,0,5000000000,-16583148,387933,679645,1359275,1631132⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70P128u89tiny hp⟩
+  norm_num[Line53.total,Line53.offset] at Join70P128u89tiny
   have fine64:=band.fine hp
   have prP128tall84:=prices ⟨150000450,87518778,-134840195,33166443,34254254,-67420097,-21485530,0,2522329,50,0,5000000000,-16368365,4438472,564222,1343151,1680345⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certP128tall84 hp⟩
   norm_num[Line53.total,Line53.offset] at prP128tall84
@@ -72,7 +93,14 @@ theorem caseP128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
     constructor
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,band.xx,fee,gate.short41b,fine64,mark1,p0]
     · rcases band.over128 level hp with small|tall
-      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,pp,band.cap,band.cc,band.xx,fee,gate.short63,p0,P128high0Price,small]
+      · rcases rangeJoin70 band level hp with ⟨u70a,u70b,u70c,u70d,u70e⟩|⟨u70a,u70b,u70c,u70d⟩|⟨u70a,u70b⟩|⟨u70a,u70b⟩|u70a|⟨u70a,u70b,u70c⟩|⟨u70a,u70b,u70c⟩
+        · linarith only[b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short63,fee,pp,Join70P128u76short,Join70P128u89tiny,u70a,u70b,u70d,u70e]
+        · linarith only[b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short63,band.xx,fee,pp,Join70P128u76big,Join70P128u89tiny,u70a,u70b,u70d]
+        · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,band.xx,fee,pp,mn,Join70P128u76short,Join70P128u89big,u70b]
+        · linarith only[b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,band.xx,fee,pp,Join70P128u76big,Join70P128u89big,u70a,u70b]
+        · linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,band.xx,fee,fine64,prP128tall84,pp,mn,p0,u70a]
+        · linarith only[b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,band.xx,fee,Join70P128u76big,Join70P128u89big,u70a,u70b,u70c]
+        · linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,band.xx,fee,mn,Join70P128u76big,Join70P128u89big,u70a,u70b,u70c]
       · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short63,band.cc,band.xx,fee,fine64,pp,mn,p0,tall,prP128tall84]
     · linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.cross3,band.cc,band.xx,fee,pp,mn,p1]
     · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,band.xx,fee,gate.short63,fine64,mark0,mark1,p0]
@@ -85,15 +113,29 @@ theorem caseP128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
     · linarith only[b.n0,b.p9,b.p13,b.p16,b.p17,b.r3,pp,mn,band.cc,band.xx,fee,gate.cross3,gate.cross15,fine64,mark0,mark1,p0,p1]
     · linarith only[b.hz,b.n0,b.n1,b.n3,b.p11,b.p13,b.p16,b.p17,b.r2,b.r3,pp,mn,band.cc,band.xx,fee,gate.short41b,gate.cross15,fine64,p0]
     · rcases band.over128 level hp with more69|more69
-      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,band.cc,band.xx,fee,pp,P128high0Price,prP128tall84,more69]
-      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,fine64,pp,mn,prP128tall84,more69]
+      · rcases rangeJoin70 band level hp with ⟨u70a,u70b,u70c,u70d,u70e⟩|⟨u70a,u70b,u70c,u70d⟩|⟨u70a,u70b⟩|⟨u70a,u70b⟩|u70a|⟨u70a,u70b,u70c⟩|⟨u70a,u70b,u70c⟩
+        · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,fee,pp,Join70P128u89tiny,u70a,u70b,u70d,u70e]
+        · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,band.xx,fee,pp,Join70P128u89tiny,u70a,u70b,u70d]
+        · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,pp,Join70P128u89big,u70a,u70b]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,prP128tall84,pp,Join70P128u76big,Join70P128u89big,u70b]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,fine64,prP128tall84,pp,mn,p0,u70a]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,prP128tall84,Join70P128u76big,Join70P128u89big,u70a,u70c]
+        · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,mn,Join70P128u89big,u70a,u70b,u70c]
+      · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,fine64,prP128tall84,pp,mn,p0,more69]
     · left
       linarith only[b.n0,b.p9,b.p13,b.p16,b.p17,b.r3,pp,mn,band.cc,band.xx,fee,gate.cross3,gate.cross15,fine64,mark0,mark1,p0,p1]
   · rw[max_eq_right cut] at fee
     constructor
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,band.xx,fee,cut,gate.short41b,fine64,mark1,p0]
     · rcases band.over128 level hp with small|tall
-      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,band.xx,fee,cut,gate.short63,p0,P128high0Price,small]
+      · rcases rangeJoin70 band level hp with ⟨u70a,u70b,u70c,u70d,u70e⟩|⟨u70a,u70b,u70c,u70d⟩|⟨u70a,u70b⟩|⟨u70a,u70b⟩|u70a|⟨u70a,u70b,u70c⟩|⟨u70a,u70b,u70c⟩
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,fee,pp,cut,Join70P128u76short,Join70P128u89tiny,u70a,u70b,u70c,u70d,u70e]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.xx,fee,pp,cut,Join70P128u76big,Join70P128u89tiny,u70a,u70b,u70c,u70d]
+        · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,pp,mn,cut,Join70P128u76short,Join70P128u89big,u70b]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,pp,mn,cut,Join70P128u76big,Join70P128u89big,u70a,u70b]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,fine64,prP128tall84,pp,mn,p0,cut,u70a]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,mn,cut,Join70P128u76big,Join70P128u89big,u70a,u70b,u70c]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,mn,cut,Join70P128u76big,Join70P128u89big,u70a,u70b,u70c]
       · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,fine64,pp,mn,p0,cut,tall,prP128tall84]
     · linarith only[b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,gate.cross3,band.cc,band.xx,fee,pp,mn,p1,cut]
     · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,band.xx,fee,cut,gate.short63,fine64,mark0,mark1,p0]
@@ -106,13 +148,66 @@ theorem caseP128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
     · linarith only[b.n0,b.p8,b.p9,b.p11,b.p17,pp,mn,band.cc,band.xx,fee,cut,gate.cross3,fine64,mark0,mark1,p0,p1]
     · linarith only[b.hz,b.n0,b.n1,b.n3,b.p11,b.p13,b.p16,b.p17,b.r1,pp,mn,band.cc,band.xx,fee,cut,gate.short41b,gate.cross15,fine64,p0]
     · rcases band.over128 level hp with more69|more69
-      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,pp,mn,P128high0Price,cut,prP128tall84,more69]
-      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,fine64,pp,mn,cut,prP128tall84,more69]
+      · rcases rangeJoin70 band level hp with ⟨u70a,u70b,u70c,u70d,u70e⟩|⟨u70a,u70b,u70c,u70d⟩|⟨u70a,u70b⟩|⟨u70a,u70b⟩|u70a|⟨u70a,u70b,u70c⟩|⟨u70a,u70b,u70c⟩
+        · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,fee,pp,cut,Join70P128u89tiny,u70a,u70b,u70c,u70d,u70e]
+        · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.xx,fee,pp,cut,Join70P128u89tiny,u70a,u70b,u70c,u70d]
+        · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,pp,mn,cut,Join70P128u89big,u70a,u70b]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,prP128tall84,pp,mn,cut,Join70P128u76big,Join70P128u89big,u70b]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,fine64,prP128tall84,pp,mn,p0,cut,u70a]
+        · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,prP128tall84,mn,cut,Join70P128u76big,Join70P128u89big,u70a,u70c]
+        · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,mn,cut,Join70P128u89big,u70a,u70b,u70c]
+      · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,fine64,prP128tall84,pp,mn,p0,cut,more69]
     · left
       linarith only[b.n0,b.p8,b.p9,b.p11,b.p17,pp,mn,band.cc,band.xx,fee,cut,gate.cross3,fine64,mark0,mark1,p0,p1]
 
 end
 section
+private theorem scoreMiddle128x70 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x) (h:P=128):
+ (y≤6144 ∧ j≤550) ∨ (y≤6144 ∧ 2*j+1370≤y) ∨ (6400≤y ∧ 2*j+2000≤y) ∨ 8192≤y:=by
+ rcases band.middle128 h with low|top|mid
+ ·rcases band.price128 h with a|⟨_,_,a⟩|⟨_,_,a⟩|⟨_,_,a⟩|⟨_,_,a⟩|⟨_,_,a⟩|⟨_,_,a,_⟩|⟨_,a,_⟩|a
+  ·exact .inl ⟨low,by linarith only[a,band.cap]⟩
+  ·exact .inl ⟨low,by linarith only[a]⟩
+  ·exact .inl ⟨low,by linarith only[a]⟩
+  ·exact .inl ⟨low,by linarith only[a]⟩
+  ·exact .inl ⟨low,by linarith only[a]⟩
+  ·exact .inl ⟨low,by linarith only[a]⟩
+  ·exact .inl ⟨low,a⟩
+  ·exact .inr (.inl ⟨low,a⟩)
+  ·linarith only[low,a]
+ ·exact .inr (.inr (.inr top))
+ ·exact .inr (.inr (.inl mid))
+
+private theorem scoreMiddle256x70 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x) (h:P=256):
+ (y=512 ∧ j≤1 ∧ z=0 ∧ c≤0 ∧ x≤0) ∨ (1024≤y ∧ 2*j+510≤y) ∨ 5120≤y:=by
+ rcases band.p256 h with a|⟨u,v,_⟩|⟨u,v⟩|⟨u,_,v⟩|⟨u,_,v⟩|⟨u,_,v⟩|u
+ ·exact .inl a
+ ·exact .inr (.inl ⟨by linarith only[u],by linarith only[u,v]⟩)
+ ·exact .inr (.inl ⟨by linarith only[u],by linarith only[u,v]⟩)
+ ·exact .inr (.inl ⟨by linarith only[u],by linarith only[u,v]⟩)
+ ·exact .inr (.inl ⟨by linarith only[u],by linarith only[u,v]⟩)
+ ·exact .inr (.inl ⟨by linarith only[u],by linarith only[u,v]⟩)
+ ·exact .inr (.inr u)
+
+private theorem scoreMiddle512x70 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x) (lev:Levels53 P) (h:512≤P):
+ 2*j+1016≤y:=by
+ have ge:512≤(P:ℚ):=by exact_mod_cast h
+ have finish (lo:4096≤y):2*j+1016≤y:=by linarith only[lo,band.fine512 h,band.mn,ge]
+ have parts:P=512∨P=1024∨2048≤P:=by unfold Levels53 at lev;omega
+ rcases parts with eq|eq|high
+ ·rcases band.p512 eq with ⟨a,c,_⟩|⟨a,c,_⟩|⟨a,c⟩|⟨a,c,_⟩|a
+  ·linarith only[a,c]
+  ·linarith only[a,c]
+  ·linarith only[a,c]
+  ·linarith only[a,c,band.zn]
+  ·exact finish (by linarith only[a])
+ ·rcases band.p1024 eq with ⟨a,c,_⟩|a
+  ·linarith only[a,c]
+  ·exact finish a
+ ·have big:2048≤(P:ℚ):=by exact_mod_cast high
+  exact finish (by linarith only[big,band.zn,band.mn])
+
+set_option maxHeartbeats 7900000 in
 theorem caseG128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
   (w:MixWitness62 P 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
   unfold wall1RowI qDegree uDegree yDegree at ri
@@ -138,13 +233,39 @@ theorem caseG128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
   have G128gapPrice:=prices ⟨73296875,31644963,-40885418,9973636,23064221,-11448876,-11202962,-5930454,705127,50,0,5000000000,-7159767,20,899566,0,395728⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact planG128gapx66 hp⟩
   norm_num[Line53.total,Line53.offset] at G128gapPrice
   simp only[Fee53] at fee
+  have l_Join70G128u145:=prices ⟨10000450,350,-9438278,3510745,4290117,-2742769,-2150216,0,121076,50,0,5000000000,-2239049,20,210649,0,155691⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact Join70G128u145 hp⟩
+  norm_num[Line53.total,Line53.offset] at l_Join70G128u145
+  have l_Join70G128u147big:=prices ⟨31204381,15602316,-24569925,5404605,6880958,-12284962,-3327712,0,225234,16163223,0,5000000000,-3652927,20,350285,0,250204⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact Join70G128u147big hp⟩
+  norm_num[Line53.total,Line53.offset] at l_Join70G128u147big
+  have levels70:P=128∨P=256∨512≤P:=by unfold Levels53 at level;omega
   rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
   · rw[max_eq_left cut] at fee
     constructor
-    · linarith only[b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,band.cap,band.cc,band.xx,fee,fine64,mark0,pp,mn,p0]
-    · rcases range128next69 band level hp with small|tall
-      · linarith only[b.n1,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,fee,pp,mn,p0,G128high0Price,small]
-      · linarith only[b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,pp,mn,band.cc,fee,gate.short63,fine64,p0,G128high1Price,tall]
+    · linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,band.cc,band.xx,fee,fine64,mark0,pp,mn,p0,l_Join70G128u145]
+    · rcases levels70 with heq|heq|large
+      · have hh:(P:ℚ)=128:=by exact_mod_cast heq
+        have l_quota70g147h128small:=prices ⟨31203934204,15601968602,-24570021570,5432177391,6852850894,-4430800756,-3337834626,0,300611302,16715818041,0,100000006000,-3691263584,100,363242458,0,248699972⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g147h128small⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g147h128small
+        rcases scoreMiddle128x70 band heq with ⟨geom0,geom1⟩|⟨geom0,geom1⟩|⟨geom0,geom1⟩|geom0
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short63,band.cc,fee,pp,mn,G128high0Price,l_quota70g147h128small,geom1]
+        ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,fee,pp,mn,l_Join70G128u147big,geom0,geom1]
+        ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short63,band.cc,fee,pp,mn,p0,G128high0Price,geom0,geom1]
+        ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short63,band.cc,fee,fine64,pp,mn,p0,G128high1Price,geom0]
+      · have hh:(P:ℚ)=256:=by exact_mod_cast heq
+        have fine256:=band.fine256 (by omega)
+        have ge:256≤(P:ℚ):=by exact_mod_cast (show 256≤P by omega)
+        have l_quota70g147h256three:=prices ⟨31203934204,15601968602,-24570021570,5381490481,6903537804,-12285012285,-3338924790,0,230528927,8084015582,0,100000006000,-3639736110,16012,350090408,0,248820053⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g147h256three⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g147h256three
+        have l_quota70g147h256two:=prices ⟨31203934204,15601968602,-24570021570,5404311547,6880716738,-12285012285,-3327831874,0,100000000000,16170597853,0,100000006000,-3652934405,100000000100,350296949,0,250194735⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g147h256two⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g147h256two
+        rcases scoreMiddle256x70 band heq with ⟨geom0,geom1,geom2,geom3,geom4⟩|⟨geom0,geom1⟩|geom0
+        ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short63,fee,hh,l_quota70g147h256two,geom0,geom1,geom2,geom3]
+        ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,fee,band.mn,hh,l_quota70g147h256three,geom0,geom1]
+        ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,fee,band.mn,hh,fine256,l_Join70G128u147big,geom0]
+      · have ge:512≤(P:ℚ):=by exact_mod_cast large
+        have fine256:=band.fine256 (by omega)
+        have geom0:=scoreMiddle512x70 band level large
+        linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short63,band.cc,fee,band.mn,ge,fine256,l_Join70G128u147big,geom0]
     · linarith only[b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,pp,mn,band.cap,band.cc,band.xx,fee,gate.cross3,p0,p1,G128gapPrice]
     · linarith only[b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,pp,mn,band.cap,band.cc,band.xx,fee,gate.short63,mark0,mark1,p0,G128high1Price]
     · linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,pp,mn,band.cap,band.cc,band.xx,fee,gate.cross3,mark0,mark1,G128high1Price,G128gapPrice]
@@ -153,17 +274,59 @@ theorem caseG128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
     · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,band.xx,fee,gate.short41b,gate.short63,fine64,mark0,p0]
     · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.r0,b.r3,pp,mn,band.cap,band.cc,band.xx,fee,gate.cross3,mark0,mark1,p1,G128high1Price,G128gapPrice]
     · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,pp,mn,band.cc,band.xx,fee,gate.short41b,fine64,p0,c0]
-    · rcases band.over128 level hp with more69|more69
-      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,fee,pp,mn,G128high0Price,G128high1Price,more69]
-      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,fee,fine64,pp,mn,G128high1Price,more69]
+    · rcases levels70 with heq|heq|large
+      · have hh:(P:ℚ)=128:=by exact_mod_cast heq
+        have l_quota70g158h128mid:=prices ⟨27444720445,8722361722,-13484026484,2981182562,3760848180,-6742014742,-1831803643,0,164975483,13484034484,0,100000006000,-2025762747,100,199347461,0,136486545⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g158h128mid⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g158h128mid
+        have l_quota70g158h128strong:=prices ⟨27444720445,8722361722,-13484026484,3006147007,3735883735,-6742014742,-1820156420,0,99685925,5143361072,0,100000006000,-1993128635,100,180754846,9426358,137981797⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g158h128strong⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g158h128strong
+        have l_quota70g158h128top:=prices ⟨27444720445,8722361722,-13484026484,2997079796,3744950946,-6742014742,-1794504737,0,77465158,5000,0,100000006000,-1987180700,100,180212364,9358548,137584622⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g158h128top⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g158h128top
+        rcases scoreMiddle128x70 band heq with ⟨geom0,geom1⟩|⟨geom0,geom1⟩|⟨geom0,geom1⟩|geom0
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cap,band.cc,fee,pp,mn,G128high0Price,geom1]
+        ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short63,band.cc,fee,pp,mn,G128high0Price,l_quota70g158h128mid,geom0,geom1]
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,pp,mn,G128high1Price,l_quota70g158h128strong,geom1]
+        ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,fine64,pp,mn,G128high1Price,l_quota70g158h128top,geom0]
+      · have hh:(P:ℚ)=256:=by exact_mod_cast heq
+        have fine256:=band.fine256 (by omega)
+        have ge:256≤(P:ℚ):=by exact_mod_cast (show 256≤P by omega)
+        have l_quota70g147h256three:=prices ⟨31203934204,15601968602,-24570021570,5381490481,6903537804,-12285012285,-3338924790,0,230528927,8084015582,0,100000006000,-3639736110,16012,350090408,0,248820053⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g147h256three⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g147h256three
+        rcases scoreMiddle256x70 band heq with ⟨geom0,geom1,geom2,geom3,geom4⟩|⟨geom0,geom1⟩|geom0
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,fee,hh,l_Join70G128u147big,geom0,geom1,geom2,geom3]
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,fee,band.mn,hh,l_quota70g147h256three,geom0,geom1]
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,fee,band.mn,hh,fine256,l_quota70g147h256three,geom0]
+      · have ge:512≤(P:ℚ):=by exact_mod_cast large
+        have fine256:=band.fine256 (by omega)
+        have geom0:=scoreMiddle512x70 band level large
+        linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,fee,band.mn,ge,fine256,l_Join70G128u147big,geom0]
     · left
       linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.r0,b.r3,pp,mn,band.cap,band.cc,band.xx,fee,gate.cross3,mark0,mark1,p1,G128high1Price,G128gapPrice]
   · rw[max_eq_right cut] at fee
     constructor
-    · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cap,band.cc,band.xx,fee,fine64,mark0,pp,mn,p0,cut]
-    · rcases range128next69 band level hp with small|tall
-      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,gate.short63,band.cc,fee,pp,mn,p0,G128high0Price,cut,small]
-      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cc,fee,cut,gate.short63,fine64,p0,G128high1Price,tall]
+    · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cc,band.xx,fee,fine64,mark0,pp,mn,p0,cut,l_Join70G128u145]
+    · rcases levels70 with heq|heq|large
+      · have hh:(P:ℚ)=128:=by exact_mod_cast heq
+        have l_quota70g147h128small:=prices ⟨31203934204,15601968602,-24570021570,5432177391,6852850894,-4430800756,-3337834626,0,300611302,16715818041,0,100000006000,-3691263584,100,363242458,0,248699972⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g147h128small⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g147h128small
+        rcases scoreMiddle128x70 band heq with ⟨geom0,geom1⟩|⟨geom0,geom1⟩|⟨geom0,geom1⟩|geom0
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,pp,mn,G128high0Price,cut,l_quota70g147h128small,geom1]
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,pp,mn,cut,l_Join70G128u147big,geom0,geom1]
+        ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,pp,mn,p0,G128high0Price,cut,geom0,geom1]
+        ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,fine64,pp,mn,p0,G128high1Price,cut,geom0]
+      · have hh:(P:ℚ)=256:=by exact_mod_cast heq
+        have fine256:=band.fine256 (by omega)
+        have ge:256≤(P:ℚ):=by exact_mod_cast (show 256≤P by omega)
+        have l_quota70g147h256three:=prices ⟨31203934204,15601968602,-24570021570,5381490481,6903537804,-12285012285,-3338924790,0,230528927,8084015582,0,100000006000,-3639736110,16012,350090408,0,248820053⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g147h256three⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g147h256three
+        rcases scoreMiddle256x70 band heq with ⟨geom0,geom1,geom2,geom3,geom4⟩|⟨geom0,geom1⟩|geom0
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,fee,cut,hh,l_Join70G128u147big,geom0,geom1,geom2,geom3]
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,cut,band.mn,hh,l_quota70g147h256three,geom0,geom1]
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,cut,band.mn,hh,fine256,l_Join70G128u147big,geom0]
+      · have ge:512≤(P:ℚ):=by exact_mod_cast large
+        have fine256:=band.fine256 (by omega)
+        have geom0:=scoreMiddle512x70 band level large
+        linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,cut,band.mn,ge,fine256,l_Join70G128u147big,geom0]
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,pp,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,p0,p1,G128gapPrice]
     · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,band.xx,fee,cut,gate.short63,mark0,mark1,p0,G128high1Price]
     · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,mark0,mark1,G128high1Price,G128gapPrice]
@@ -172,9 +335,32 @@ theorem caseG128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
     · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,band.xx,fee,cut,gate.short41b,gate.short63,fine64,mark0,p0]
     · linarith only[b.n0,b.p8,b.p9,b.p11,b.p17,pp,mn,band.cc,band.xx,fee,cut,gate.cross3,fine64,p0,p1,G128high1Price,G128gapPrice]
     · linarith only[b.n0,b.n3,b.p8,b.p10,b.p11,b.p15,b.p17,pp,mn,band.cc,band.xx,fee,cut,gate.short41b,fine64,p0,c0]
-    · rcases band.over128 level hp with more69|more69
-      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,pp,mn,G128high0Price,G128high1Price,cut,more69]
-      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,fine64,pp,mn,G128high1Price,cut,more69]
+    · rcases levels70 with heq|heq|large
+      · have hh:(P:ℚ)=128:=by exact_mod_cast heq
+        have l_quota70g158h128mid:=prices ⟨27444720445,8722361722,-13484026484,2981182562,3760848180,-6742014742,-1831803643,0,164975483,13484034484,0,100000006000,-2025762747,100,199347461,0,136486545⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g158h128mid⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g158h128mid
+        have l_quota70g158h128strong:=prices ⟨27444720445,8722361722,-13484026484,3006147007,3735883735,-6742014742,-1820156420,0,99685925,5143361072,0,100000006000,-1993128635,100,180754846,9426358,137981797⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g158h128strong⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g158h128strong
+        have l_quota70g158h128top:=prices ⟨27444720445,8722361722,-13484026484,2997079796,3744950946,-6742014742,-1794504737,0,77465158,5000,0,100000006000,-1987180700,100,180212364,9358548,137584622⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g158h128top⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g158h128top
+        rcases scoreMiddle128x70 band heq with ⟨geom0,geom1⟩|⟨geom0,geom1⟩|⟨geom0,geom1⟩|geom0
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cap,band.cc,fee,pp,mn,G128high0Price,cut,geom1]
+        ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,pp,mn,G128high0Price,cut,l_quota70g158h128mid,geom0,geom1]
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,pp,mn,G128high1Price,cut,l_quota70g158h128strong,geom1]
+        ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,fine64,pp,mn,G128high1Price,cut,l_quota70g158h128top,geom0]
+      · have hh:(P:ℚ)=256:=by exact_mod_cast heq
+        have fine256:=band.fine256 (by omega)
+        have ge:256≤(P:ℚ):=by exact_mod_cast (show 256≤P by omega)
+        have l_quota70g147h256three:=prices ⟨31203934204,15601968602,-24570021570,5381490481,6903537804,-12285012285,-3338924790,0,230528927,8084015582,0,100000006000,-3639736110,16012,350090408,0,248820053⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];rw[heq];exact quota70g147h256three⟩
+        norm_num[Line53.total,Line53.offset] at l_quota70g147h256three
+        rcases scoreMiddle256x70 band heq with ⟨geom0,geom1,geom2,geom3,geom4⟩|⟨geom0,geom1⟩|geom0
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,fee,cut,hh,l_Join70G128u147big,geom0,geom1,geom2,geom3]
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,cut,band.mn,hh,l_quota70g147h256three,geom0,geom1]
+        ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,G128high0Price,cut,band.mn,hh,fine256,geom0]
+      · have ge:512≤(P:ℚ):=by exact_mod_cast large
+        have fine256:=band.fine256 (by omega)
+        have geom0:=scoreMiddle512x70 band level large
+        linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,cut,band.mn,ge,fine256,l_Join70G128u147big,geom0]
     · left
       linarith only[b.n0,b.p8,b.p9,b.p11,b.p17,pp,mn,band.cc,band.xx,fee,cut,gate.cross3,fine64,p0,p1,G128high1Price,G128gapPrice]
 
@@ -212,7 +398,11 @@ theorem caseG32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
       · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cc,band.xx,fee,gate.short41b,p2,tall]
       · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cc,band.xx,fee,gate.short41b,gate.cross15,mark1,G32rangei0b068,step]
     · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,band.xx,fee,gate.cross3,mark0,p1,p2]
-    · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,band.xx,fee,gate.short63,mark0,p0,p2]
+    · rcases rangeJoin32x70 band with u70a|⟨u70a,u70b,u70c⟩|u70a|⟨u70a,u70b⟩
+      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short41b,gate.cross15,band.cap,band.cc,fee,mn,p0,G32rangei0b068,u70a]
+      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short41b,gate.cross15,band.cc,fee,mn,p0,G32rangei0b068,u70b,u70c]
+      · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short41b,band.cc,band.xx,fee,mn,p2,u70a]
+      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short41b,gate.cross15,band.cc,band.xx,fee,mn,p0,p2,G32rangei0b068,u70b]
     · linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,mn,band.cap,band.cc,band.xx,fee,gate.cross3,mark1,p0,p1,p2]
     · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,band.xx,fee,gate.cross3,mark0,p0,p1,p2]
     · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,band.xx,fee,gate.cross3,mark0,p1,p2]
@@ -241,7 +431,11 @@ theorem caseG32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
       · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cc,band.xx,fee,cut,gate.short41b,p2,tall]
       · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cc,band.xx,fee,cut,gate.short41b,gate.cross15,mark1,G32rangei0b068,step]
     · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,mark0,p1,p2]
-    · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.short63,mark0,p0,p2]
+    · rcases rangeJoin32x70 band with u70a|⟨u70a,u70b,u70c⟩|u70a|⟨u70a,u70b⟩
+      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cap,band.cc,fee,mn,p0,cut,G32rangei0b068,u70a]
+      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cc,fee,mn,p0,cut,G32rangei0b068,u70b,u70c]
+      · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cc,band.xx,fee,mn,p2,cut,u70a]
+      · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cc,band.xx,fee,mn,p0,p2,cut,G32rangei0b068,u70b]
     · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,mark1,p0,p1,p2]
     · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,mark0,p0,p1,p2]
     · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,mark0,p1,p2]
@@ -265,6 +459,8 @@ theorem caseP64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
   unfold wall1RowI qDegree uDegree yDegree at ri
   unfold lossE at le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have Join70P64u298low:=prices ⟨34805262,2399847,-30426064,7450674,7762958,17529310,-4931132,2357837,852111,50,0,5000000000,-3821275,1085719,248994,89960,425911⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70P64u298low⟩
+  norm_num[Line53.total,Line53.offset] at Join70P64u298low
   have mn:=band.mn
   norm_num at mn
   have p0:=prices ⟨298262753,109817879,-415363707,102202596,105479308,-135875186,-68636716,0,9991474,83547741,0,5000000000,-48871723,10511091,1579502,3481622,5351479⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact siteP64x0x60⟩
@@ -294,10 +490,16 @@ theorem caseP64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
     · linarith only[b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,band.cap,band.cc,band.xx,fee,gate.cross3,p0,p1,P64high0Price,P64gapi0b068]
     · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,band.cap,band.cc,band.xx,fee,gate.cross3,p1,P64high0Price,P64gapi0b068]
     · linarith only[b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,mn,band.cap,band.cc,band.xx,fee,gate.cross3,p0,p1,P64gapi0b068]
-    · linarith only[b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,fee,p0,caprange,P64volumePrice,P64lowi0b068]
+    · rcases band.price64 rfl with u70a|u70a|⟨_,_,u70a,u70b⟩
+      · linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short63,gate.cross15,band.cap,band.cc,band.xx,fee,mn,P64high0Price,Join70P64u298low,u70a]
+      · linarith only[u70a,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,fee,capvariation,P64volumePrice]
+      · linarith only[b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,band.cc,band.xx,fee,p0,caprange,P64lowi0b068,Join70P64u298low,u70b]
     · linarith only[b.n0,b.n3,b.p9,b.p13,b.p14,b.p16,b.r3,band.cap,band.cc,band.xx,fee,gate.cross3,gate.cross15,p0,p1,capvariation,P64volumePrice]
     · linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.r2,b.r3,mn,band.cap,band.cc,band.xx,fee,gate.short41b,gate.cross15,P64volumePrice]
-    · linarith only[b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,band.cap,band.cc,band.xx,fee,gate.short41b,gate.short63,gate.cross15,p0,capvariation,P64volumePrice]
+    · rcases band.price64 rfl with u70a|u70a|⟨_,_,u70a,u70b⟩
+      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short63,band.cap,band.cc,band.xx,fee,P64high0Price,u70a]
+      · linarith only[u70a,b.n0,b.n1,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,fee,capvariation,P64volumePrice]
+      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short63,band.cc,band.xx,fee,P64high0Price,u70a,u70b]
     · left
       linarith only[b.n0,b.n3,b.p9,b.p13,b.p14,b.p16,b.r3,band.cap,band.cc,band.xx,fee,gate.cross3,gate.cross15,p0,p1,capvariation,P64volumePrice]
   rw[max_eq_right cut] at fee
@@ -313,10 +515,16 @@ theorem caseP64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
   · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,p0,P64high0Price,P64gapi0b068]
   · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,P64high0Price,P64gapi0b068]
   · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,p0,p1,P64gapi0b068]
-  · linarith only[b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,gate.short41b,band.cap,band.cc,band.xx,fee,mn,p0,caprange,cut,P64lowi0b068]
+  · rcases band.price64 rfl with u70a|u70a|⟨_,_,u70a,u70b⟩
+    · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,gate.cross15,band.cap,band.cc,band.xx,fee,mn,P64high0Price,cut,Join70P64u298low,u70a]
+    · linarith only[u70a,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,fee,mn,capvariation,P64volumePrice,cut]
+    · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cc,band.xx,fee,mn,p0,caprange,cut,P64lowi0b068,Join70P64u298low,u70b]
   · linarith only[b.n0,b.p8,b.p9,b.p11,b.p17,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,gate.cross15,p0,p1,capvariation]
   · linarith only[b.n1,b.n3,b.p8,b.p10,b.p11,b.p15,b.p17,b.op1,mn,band.cap,band.cc,band.xx,fee,cut,gate.short41b,gate.cross15,P64volumePrice]
-  · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,band.xx,fee,cut,gate.short63,p0,capvariation,P64high0Price]
+  · rcases band.price64 rfl with u70a|u70a|⟨_,_,u70a,u70b⟩
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cap,band.cc,band.xx,fee,mn,P64high0Price,cut,u70a]
+    · linarith only[u70a,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,fee,mn,capvariation,P64volumePrice,cut]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,band.xx,fee,mn,P64high0Price,cut,u70a,u70b]
   · left
     linarith only[b.n0,b.p8,b.p9,b.p11,b.p17,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,gate.cross15,p0,p1,capvariation]
 
@@ -327,6 +535,10 @@ theorem caseF64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
   unfold wall1RowI qDegree uDegree yDegree at ri
   unfold lossE at le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have Join70F64u354w0:=prices ⟨32402856,16200099,-25212982,5595685,7011406,6939190,-2429754,1178919,2153049,50,0,5000000000,-4877768,20,322372,0,119611⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70F64u354w0⟩
+  norm_num[Line53.total,Line53.offset] at Join70F64u354w0
+  have Join70F64u360:=prices ⟨34911842,2456046,-30632811,6982769,8334237,-5032273,-2950296,0,2585462,50,0,5000000000,-5653392,20,336105,0,143634⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70F64u360⟩
+  norm_num[Line53.total,Line53.offset] at Join70F64u360
   have mn:=band.mn
   norm_num at mn
   have p0:=prices ⟨380730093,109819379,-415363107,91827719,115854784,-147998317,-38161470,0,34896208,0,0,5000002400,-78643705,320,5118518,0,1947018⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact siteF64x0x60⟩
@@ -350,13 +562,16 @@ theorem caseF64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
     norm_num[Line53.total,Line53.offset] at F64areai0b068
     constructor
     · linarith only[b.hz,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,fee,gate.short41b,gate.cross13,p0,c0,F64areai0b068]
-    · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,fee,gate.short63,p0,c1,F64areai0b068]
+    · rcases band.price64 rfl with u70a|u70a|⟨_,_,u70a,u70b⟩
+      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,band.cap,band.cc,fee,mn,Join70F64u354w0,u70a]
+      · linarith only[u70a,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short41b,band.cap,band.cc,band.xx,fee,p0,c2]
+      · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.short63,gate.cross15,band.cc,fee,mn,c1,F64areai0b068,Join70F64u354w0,u70b]
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,mn,band.cap,band.cc,fee,gate.cross3,p1,c0,F64gapPrice]
     · linarith only[b.hz,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short41b,gate.cross13,band.cap,band.cc,fee,mn,p0,F64areai0b068]
     · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,mn,band.cap,band.cc,fee,gate.cross3,c1,F64gapPrice,F64areai0b068]
     · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,band.cap,band.cc,fee,gate.cross3,p0,c1,F64gapPrice]
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,mn,band.cap,band.cc,fee,gate.cross3,p1,c0,F64gapPrice]
-    · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,fee,gate.short41b,p0,c0,caprange,F64areai0b068]
+    · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,band.cap,band.cc,fee,mn,p0,caprange,F64areai0b068,Join70F64u360]
     · linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,band.xx,fee,gate.cross3,p0,c2,F64gapPrice]
     · linarith only[b.hz,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,band.xx,fee,gate.short41b,gate.cross13,p0,c2]
     · rcases band.layer64 rfl with next69|next69|next69
@@ -370,16 +585,22 @@ theorem caseF64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
     norm_num[Line53.total,Line53.offset] at F64areai0b068
     constructor
     · linarith only[b.hz,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,fee,cut,gate.short41b,gate.cross13,p0,c0,F64areai0b068]
-    · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,fee,cut,gate.short63,p0,c1,F64areai0b068]
+    · rcases band.price64 rfl with u70a|u70a|⟨_,_,u70a,u70b⟩
+      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cap,band.cc,fee,mn,cut,Join70F64u354w0,u70a]
+      · linarith only[u70a,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cap,band.cc,band.xx,fee,mn,p0,c2,cut]
+      · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.short63,gate.cross15,band.cc,fee,mn,c1,cut,F64areai0b068,Join70F64u354w0,u70b]
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cap,band.cc,fee,cut,gate.cross3,p1,c0,F64gapPrice]
     · linarith only[b.hz,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross13,band.cap,band.cc,fee,mn,p0,cut,F64areai0b068]
     · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cap,band.cc,fee,cut,gate.cross3,c1,F64gapPrice,F64areai0b068]
     · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cap,band.cc,fee,cut,gate.cross3,c1,F64gapPrice]
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,mn,band.cap,band.cc,fee,cut,gate.cross3,p1,c0,F64gapPrice]
-    · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,fee,cut,gate.short41b,p0,c0,caprange,F64areai0b068]
+    · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cap,band.cc,fee,mn,p0,caprange,cut,F64areai0b068,Join70F64u360]
     · linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p17,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,p0,c2,F64gapPrice]
     · linarith only[b.hz,b.n1,b.p8,b.p10,b.p11,b.p15,b.p17,mn,band.cap,band.cc,band.xx,fee,cut,gate.short41b,gate.cross13,p0,c2]
-    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,mn,band.cap,band.cc,fee,cut,gate.short63,p0,c1]
+    · rcases band.price64 rfl with u70a|u70a|⟨_,_,u70a,u70b⟩
+      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cap,band.cc,fee,mn,c1,cut,u70a]
+      · linarith only[u70a,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cap,band.cc,band.xx,fee,mn,p0,c2,cut]
+      · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,mn,c1,cut,u70a,u70b]
     · left
       linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p17,mn,band.cap,band.cc,band.xx,fee,cut,gate.cross3,p0,c2,F64gapPrice]
 
@@ -423,7 +644,14 @@ theorem caseA128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
   · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,pp,mn,band.cap,band.cc,fee,fine64,gate.short41b,gate.short63,mark0,p0]
   · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,pp,mn,band.cc,band.xx,fee,fine64,gate.cross3,p1,p2,A128high1Price]
   · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,pp,mn,band.cc,band.xx,fee,fine64,gate.short41b,p2,A128high1Price]
-  · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,pp,mn,band.cap,band.cc,fee,gate.short63,caphigh,A128high1Price]
+  · rcases rangeJoin70 band level hp with ⟨u70a,u70b,u70c,u70d,u70e⟩|⟨u70a,u70b,u70c,u70d⟩|⟨u70a,u70b⟩|⟨u70a,u70b⟩|u70a|⟨u70a,u70b,u70c⟩|⟨u70a,u70b,u70c⟩
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,fee,pp,A128high0Price,u70a,u70b,u70d]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,fee,pp,A128high0Price,u70a,u70b,u70d]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,fee,pp,mn,A128high0Price,u70a,u70b]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,fee,pp,mn,A128high0Price,A128high1Price,u70b]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,fee,fine64,pp,mn,A128high1Price,u70a]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cc,fee,mn,A128high0Price,A128high1Price,u70a,u70c]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short63,band.cc,fee,mn,A128high0Price,u70a,u70b,u70c]
   · left
     linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,pp,mn,band.cc,band.xx,fee,fine64,gate.cross3,p1,p2,A128high1Price]
 
@@ -434,6 +662,12 @@ theorem caseA32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
   unfold wall1RowI qDegree uDegree yDegree at ri
   unfold lossE at le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have Join70A32u457w1:=prices ⟨8002633,16322330,-25704523,6426356,6426506,-12852262,-1576027,1375455,3240322,28455583,0,5000000000,-6166884,1555351,569652,0,259222⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70A32u457w1⟩
+  norm_num[Line53.total,Line53.offset] at Join70A32u457w1
+  have Join70A32u457w2:=prices ⟨7844588,16200099,-25212982,6303470,6303620,-12606491,-1540868,1178919,3195229,27570969,0,5000000000,-6047606,1533706,553360,0,255614⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70A32u457w2⟩
+  norm_num[Line53.total,Line53.offset] at Join70A32u457w2
+  have Join70A32u467:=prices ⟨150000450,94397333,-142556882,35639446,35639596,-50427410,-8932888,14147025,17324501,150000050,0,5000000000,-34253239,8315757,3365987,0,1385956⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70A32u467⟩
+  norm_num[Line53.total,Line53.offset] at Join70A32u467
   have mn:=band.mn
   norm_num at mn
   have p0:=prices ⟨225650370,109817879,-415363707,94031393,113650510,-125853294,-28711451,0,52380759,46929066,0,5000000000,-88225250,25142785,6342090,0,4190461⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact siteA32x0x60⟩
@@ -453,7 +687,11 @@ theorem caseA32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
   norm_num[Line53.total,Line53.offset] at A32variationi0b068
   constructor
   · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,band.xx,fee,gate.short41b,p0,p2,c0]
-  · linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,mn,band.cap,band.cc,band.xx,fee,gate.short63,p0,p2,c1]
+  · rcases rangeJoin32x70 band with u70a|⟨u70a,u70b,u70c⟩|u70a|⟨u70a,u70b⟩
+    · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.crossFour68,band.cap,band.cc,fee,mn,Join70A32u457w1,Join70A32u457w2,Join70A32u467,u70a]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.cross15,band.cc,fee,mn,Join70A32u457w1,Join70A32u457w2,u70b,u70c]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short41b,band.cc,band.xx,fee,p2,u70a]
+    · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short41b,gate.cross15,band.cc,band.xx,fee,mn,p2,A32variationi0b068,Join70A32u457w1,Join70A32u457w2,u70b]
   · linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,band.xx,fee,gate.cross3,p1,p2,c0]
   · linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,band.xx,fee,gate.short63,p0,p2,c1,A32rangePrice]
   · linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,fee,gate.cross3,p1,c1,A32rangePrice,A32variationi0b068]
@@ -463,9 +701,9 @@ theorem caseA32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
   · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,band.xx,fee,gate.cross3,p1,p2,A32rangePrice,A32variationi0b068]
   · linarith only[b.hz,b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r1,b.r2,mn,band.cap,band.cc,band.xx,fee,gate.short41b,gate.cross15,p2,c0]
   · rcases band.layer32 rfl with next69|next69|next69
-    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short63,band.cap,band.cc,fee,mn,c1,next69]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.cross15,band.cap,band.cc,fee,mn,next69,Join70A32u457w2,Join70A32u467]
     · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short41b,band.cc,band.xx,fee,p2,next69]
-    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short63,band.cc,fee,mn,c1,A32variationi0b068,next69]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,band.cc,fee,mn,A32variationi0b068,next69,Join70A32u457w2]
   · left
     linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,band.xx,fee,gate.cross3,p1,p2,A32rangePrice,A32variationi0b068]
 
@@ -475,6 +713,8 @@ theorem caseE32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowIII x) (
   (w:Witness53 .even 32 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
   simp only[wall1RowIII,lossEven72,qDegree,uDegree,yDegree] at ri le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have Join70E32u553cv:=prices ⟨150000450,11728999,29228822,18326214,10995958,-17592923,-16859933,0,4398293,35185996,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,certJoin70E32u553cv⟩⟩
+  norm_num[Line53.total,Line53.offset] at Join70E32u553cv
   have mark0:=prices ⟨194682818,92332689,-100466933,50738830,30443528,-48709034,-46679539,0,12177321,37558602,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,stE32gap0x64⟩⟩
   norm_num[Line53.total,Line53.offset] at mark0
   have mn:=band.mn
@@ -519,12 +759,14 @@ theorem caseE32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowIII x) (
   · linarith only[b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.cross3,gate.cross15,p0,c0,E32spread2Price]
   · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.short63,gate.cross15,p0,c1,capspread]
   · rcases band.medium68 rfl with sm|above|⟨ml,mh,md⟩
-    · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.cross3,band.cap,band.cc,mn,E32den1Price,E32gap2Price,sm]
+    · rcases gate.crossCubic with u70a|u70a
+      · linarith only[b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.cross3,band.cap,band.cc,mn,E32den1Price,E32rangei0b068,sm,u70a]
+      · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,band.cap,band.cc,mn,E32den1Price,sm,Join70E32u553cv,u70a]
     · rcases band.layer32 rfl with short|tall|step
       · linarith only[above,short]
       · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.short41b,gate.cross15,E32spread2Price,tall]
       · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cc,gate.cross3,E32gap2Price,E32den1Price,step,above]
-    · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.cross3,band.cc,mn,E32den1Price,E32gap2Price,mh,md]
+    · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.cross3,band.cc,mn,E32den1Price,E32gap1Price,mh,md]
   · rcases band.medium68 rfl with sm|above|⟨ml,mh,md⟩
     · linarith only[b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.short41b,gate.cross15,E32den1Price,E32rangei0b068,sm]
     · rcases band.layer32 rfl with short|tall|step
@@ -538,7 +780,7 @@ theorem caseE32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowIII x) (
       · linarith only[above,short]
       · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.short41b,gate.cross15,E32spread2Price,tall]
       · linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cc,gate.cross15,E32den1Price,E32rangei0b068,step,above]
-    · linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cc,gate.cross15,E32den1Price,E32rangei0b068,mh,md]
+    · linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.crossFour68,band.cc,mn,E32den1Price,E32rangei0b068,mh,md]
   · rcases band.medium68 rfl with sm|above|⟨ml,mh,md⟩
     · rcases gate.crossCubic with cubicRoom|cubicPaid
       · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.cross3,E32den1Price,E32rangei0b068,sm,cubicRoom]
@@ -547,14 +789,18 @@ theorem caseE32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowIII x) (
       · linarith only[above,short]
       · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.short41b,gate.cross15,E32spread2Price,tall]
       · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cc,gate.cross3,E32gap2Price,step,above]
-    · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.cross3,band.cc,mn,E32gap2Price,mh,md]
+    · rcases gate.crossCubic with u70a|u70a
+      · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.cross3,band.cc,mn,E32den1Price,E32rangei0b068,mh,md,u70a]
+      · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,band.cc,mn,E32den1Price,E32gap1Price,mh,md,u70a]
   · rcases band.medium68 rfl with sm|above|⟨ml,mh,md⟩
-    · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.cross3,E32den1Price,E32rangei0b068,sm]
+    · rcases gate.crossCubic with u70a|u70a
+      · linarith only[b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross3,band.cap,band.cc,mn,E32den1Price,E32rangei0b068,sm,u70a]
+      · linarith only[b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,band.cap,band.cc,mn,E32den1Price,E32den2Price,sm,Join70E32u553cv,u70a]
     · rcases band.layer32 rfl with short|tall|step
       · linarith only[above,short]
       · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.short41b,gate.cross15,E32spread2Price,tall]
       · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cc,gate.cross3,E32den1Price,E32rangei0b068,step,above]
-    · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cc,gate.cross3,E32den1Price,E32rangei0b068,mh,md]
+    · linarith only[b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross3,band.cc,mn,E32den1Price,E32den2Price,mh,md,Join70E32u553cv]
   · rcases band.medium68 rfl with sm|above|⟨ml,mh,md⟩
     · linarith only[b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.short41b,gate.cross13,gate.cross15,band.cap,band.cc,mn,p0,E32rangei0b068,sm]
     · rcases band.layer32 rfl with short|tall|step
@@ -583,14 +829,17 @@ theorem caseE32x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowIII x) (
       · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.short41b,gate.cross15,E32spread2Price,tall]
       · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,mn,band.cc,gate.short41b,gate.cross15,capspread,E32rangei0b068,step]
     · linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,mn,band.cc,gate.short41b,gate.cross15,E32rangei0b068,mh,md]
-  · left
-    rcases band.medium68 rfl with sm|above|⟨ml,mh,md⟩
-    · linarith only[b.n0,b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.r3,band.cap,band.cc,gate.cross15,E32gap2Price,E32volume0Price,sm]
-    · rcases band.layer32 rfl with short|tall|step
+  · rcases band.medium68 rfl with sm|above|⟨ml,mh,md⟩
+
+    · right
+      linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r2,b.r3,gate.cross3,band.cap,band.cc,mn,E32gap2Price,sm]
+    · left
+      rcases band.layer32 rfl with short|tall|step
       · linarith only[above,short]
       · linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.short41b,gate.cross15,E32spread2Price,tall]
       · linarith only[b.n0,b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.r3,band.cc,gate.cross15,E32gap2Price,E32volume0Price,step,above]
-    · linarith only[b.n0,b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.r3,band.cc,gate.cross15,E32gap2Price,E32volume0Price,mh,md]
+    · right
+      linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.cross3,band.cc,mn,E32gap0Price,E32gap1Price,mh,md]
 
 end
 section
@@ -635,7 +884,9 @@ theorem caseE128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
     · rcases gate.crossCubic with cubicRoom|cubicPaid
       · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cc,gate.cross3,fine64,p0,E128rangePrice,E128den67,cubicRoom]
       · linarith only[b.n0,b.n1,b.n3,b.p11,b.p13,b.p16,b.p17,b.r0,b.r1,b.r2,band.cc,mn,p1,fine64,E128den67,cubicPaid]
-    · linarith only[b.n0,b.n3,b.p11,b.p13,b.p16,b.p17,b.r0,b.r1,b.r2,mn,band.cc,gate.cross3,fine64,p0,E128rangePrice,E128den67]
+    · rcases gate.crossCubic with cubicRoom|cubicPaid
+      · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.cross3,band.cc,mn,p0,fine64,E128rangePrice,cubicRoom]
+      · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,band.cc,mn,p0,fine64,E128rangePrice,E128den67,cubicPaid]
     · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,mn,band.cc,gate.short41b,gate.cross15,fine64,p0,c0,E128rangePrice]
     · rcases band.over128 level (by decide) with step|tall
       · linarith only[b.n0,b.p9,b.p13,b.p14,b.p16,b.p17,b.r3,gate.short41b,gate.cross15,band.cc,c1,c2,E128rangePrice,E128spread67,step]
@@ -691,7 +942,7 @@ theorem caseE128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
         · linarith only[b.hz,b.n0,b.n1,b.n3,b.p13,b.p14,b.p16,b.p17,b.r3,gate.short41b,gate.cross15,E256spread0Price,f0,f1,f3]
         · linarith only[b.hz,b.n0,b.n1,b.n3,b.p13,b.p14,b.p16,b.p17,b.r3,gate.short41b,gate.cross15,band.cc,E256spread0Price,f0,f1]
         · linarith only[b.hz,b.n0,b.n3,b.p13,b.p14,b.p16,b.p17,b.r3,gate.short41b,gate.cross15,band.cc,E256spread0Price,E256spread1Price,step,f0]
-      · linarith only[b.hz,b.n0,b.n3,b.p13,b.p14,b.p16,b.p17,b.r3,band.cc,gate.short41b,gate.cross15,fine64,mark0,E256spread1Price,tall]
+      · linarith only[b.hz,b.n0,b.n3,b.p13,b.p14,b.p16,b.p17,b.r3,gate.short41b,gate.cross15,band.cc,fine64,E256spread1Price,prE256fresh644,tall]
     · linarith only[b.n0,b.n1,b.p8,b.p9,b.p11,b.p16,b.p17,b.r0,mn,band.cc,gate.short63,gate.cross15,fine64,p0,mark1]
     · right
       linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.r0,b.r3,band.cc,gate.cross3,fine64,E256spread1Price,E256gap67]
@@ -703,6 +954,12 @@ theorem caseA64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
   unfold wall1RowI qDegree uDegree yDegree at ri
   unfold lossE at le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have Join70A64u735w1:=prices ⟨43193467,94397333,-142556882,35639446,35639596,-71278441,-7553772,14147025,20905573,127658064,0,5000000000,-33966754,10034671,2220044,0,1672442⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70A64u735w1⟩
+  norm_num[Line53.total,Line53.offset] at Join70A64u735w1
+  have Join70A64u735w2:=prices ⟨51536180,94734527,-143797368,39756202,32143083,-71898684,-11779729,0,11495864,70042072,0,5000000000,-29243568,5974807,2149175,1903317,995798⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70A64u735w2⟩
+  norm_num[Line53.total,Line53.offset] at Join70A64u735w2
+  have Join70A64u735w3:=prices ⟨51348654,94734527,-143797368,40017746,31881538,-71898684,-11330658,0,11162989,50,0,5000000000,-28872650,5846412,2038613,2034089,974399⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certJoin70A64u735w3⟩
+  norm_num[Line53.total,Line53.offset] at Join70A64u735w3
   have mn:=band.mn
   norm_num at mn
   have p0:=prices ⟨206833299,109817879,-415363707,98924652,108757251,-163301451,-23695308,0,60918365,0,0,5000000000,-93111690,29205283,5060949,0,4867544⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact siteA64x0x60⟩
@@ -731,7 +988,10 @@ theorem caseA64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le
   · linarith only[b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,mn,band.cap,band.cc,fee,gate.short41b,p0,c1,caprange]
   · linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,band.xx,fee,gate.cross3,p0,c0,A64gapi0b068]
   · linarith only[b.n3,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,b.r3,mn,band.cap,band.cc,band.xx,fee,gate.short41b,gate.cross15,p0,c0,c1]
-  · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,mn,band.cap,band.cc,fee,gate.short63,p0,c2]
+  · rcases band.price64 rfl with u70a|u70a|⟨_,_,u70a,u70b⟩
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.cross15,band.cap,band.cc,band.xx,fee,mn,Join70A64u735w1,Join70A64u735w2,u70a]
+    · linarith only[u70a,b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p17,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,fee,c0]
+    · linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,band.cc,band.xx,fee,mn,Join70A64u735w2,Join70A64u735w3,u70b]
   · left
     linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,band.xx,fee,gate.cross3,p0,c0,A64gapi0b068]
 
@@ -741,6 +1001,14 @@ theorem caseE64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowIII x) (
   (w:Witness53 .even 64 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
   simp only[wall1RowIII,lossEven72,qDegree,uDegree,yDegree] at ri le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have Join70E64u773:=prices ⟨22415780,6206914,-25238053,7206393,5413234,-12619027,-7198870,892993,1778479,10823149,0,5000000000,206,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,certJoin70E64u773⟩⟩
+  norm_num[Line53.total,Line53.offset] at Join70E64u773
+  have Join70E64u774:=prices ⟨146106668,48041644,-94501058,28304688,18946441,-21592948,-26906982,-1622633,6563435,15565055,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,certJoin70E64u774⟩⟩
+  norm_num[Line53.total,Line53.offset] at Join70E64u774
+  have Join70E64u776cv:=prices ⟨150000450,73684039,-115214938,51971588,34700569,-11021748,-49342681,-3122418,12013805,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,certJoin70E64u776cv⟩⟩
+  norm_num[Line53.total,Line53.offset] at Join70E64u776cv
+  have Join70E64u784hi:=prices ⟨150000450,150000350,-149999900,74650387,57439716,-132089502,-75349813,8955224,17770572,50,0,5000000000,559751,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,certJoin70E64u784hi⟩⟩
+  norm_num[Line53.total,Line53.offset] at Join70E64u784hi
   have mark0:=prices ⟨32402856,16200099,-25212982,7176745,5430346,-1874773,-7284340,1178919,1961709,50,0,5000000000,370,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,stE64high0x64⟩⟩
   norm_num[Line53.total,Line53.offset] at mark0
   have mn:=band.mn
@@ -769,10 +1037,10 @@ theorem caseE64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowIII x) (
   · linarith only[b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.cross3,gate.cross15,c0,capspread]
   · linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.short41b,gate.cross15,mark0,p0]
   · linarith only[b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross3,band.cap,band.cc,mn,capspread,E64denPrice,E64gapPrice]
-  · linarith only[b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.cross15,mark0,p0,capspread,E64rangePrice,E64areai0b068]
-  · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.cross3,mark0,p0,E64gapPrice,E64rangePrice]
+  · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.short41b,gate.cross15,band.cap,band.cc,mark0,mn,p0,Join70E64u773]
+  · linarith only[b.n0,b.n1,b.p11,b.p13,b.p16,b.p17,b.r0,b.r1,b.r2,gate.cross3,gate.crossFour68,band.cap,band.cc,mn,Join70E64u774,Join70E64u784hi]
   · linarith only[b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.cross3,band.cap,band.cc,mark0,mn,capspread,E64gapPrice]
-  · linarith only[b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.r0,b.r3,mn,band.cap,band.cc,gate.cross3,p1,E64denPrice,E64gapPrice,E64rangePrice]
+  · linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross3,band.cap,band.cc,mn,E64denPrice,E64gapPrice,Join70E64u776cv,Join70E64u784hi]
   · linarith only[b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.r0,b.r3,mn,band.cap,band.cc,gate.short41b,gate.cross15,p0,c0,E64rangePrice]
   · linarith only[b.n0,b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.r3,band.cap,band.cc,gate.cross15,mark0,capspread,E64gapPrice]
   · linarith only[b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.r0,b.r3,band.cap,band.cc,gate.cross3,gate.cross15,p0,c1,capspread]
@@ -780,7 +1048,7 @@ theorem caseE64x60 (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowIII x) (
   · apply or_iff_not_imp_left.mpr
     intro leftFail69
     push Not at leftFail69
-    linarith only[b.n0,b.n1,b.p9,b.p13,b.p14,b.p16,b.p17,b.r3,gate.crossFour68,band.cap,band.cc,mark0,p0,capspread,leftFail69]
+    linarith only[b.n0,b.n1,b.p9,b.p13,b.p14,b.p16,b.p17,b.r3,gate.crossFour68,band.cap,band.cc,E64gapPrice,leftFail69,Join70E64u774,Join70E64u784hi]
 
 end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

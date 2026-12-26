@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.FourthJetMint49
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxReflectClip51
 
+set_option Elab.async false
+
 set_option linter.all false
 
 section UnitBlockDarbouxBrightAll51
