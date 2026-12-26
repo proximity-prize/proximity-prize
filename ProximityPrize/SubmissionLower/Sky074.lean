@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.Sky073
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzSharedChoose -/
@@ -78,7 +78,7 @@ theorem chosen (D : Standard P) (hg : GridData A f Γ) (hh : Exact A P q) (hi : 
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 205545*1476+2052*min (Pressure.ht P-4*d₀) 271550 <
+    (hc : 205461*1476+2052*min (Pressure.ht P-4*d₀) 270875 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hx : cnt q 4 ≤ Pressure.ht P-4*d₀) (hm : Frequent A f Γ q E) :
     ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)),
@@ -962,7 +962,7 @@ theorem joint_count {x m v n j a b : ℕ} (hb : a+953 ≤ b)
   unfold sites d₀ at *
   omega
 theorem motionJoint_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+953 ≤ b) (hb' : b ≤ a+5391)
+    (hb : a+953 ≤ b) (hb' : b ≤ a+5411)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < sites+j+n+n)
     (hi : 2*sites+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b)

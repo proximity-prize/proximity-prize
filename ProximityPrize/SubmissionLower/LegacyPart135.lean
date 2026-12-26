@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionLower.LegacyPart132
 
-set_option Elab.async true
+set_option Elab.async false
 
 section GroupLegacyPart133
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -633,7 +633,7 @@ end GroupLegacyPart133
 section GroupLegacyPart134
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1239,7 +1239,7 @@ end GroupLegacyPart134
 section GroupLegacyPart135
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

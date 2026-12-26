@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 section Arc177
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 /- AsterSprigSolve12 -/
 section
@@ -289,7 +289,7 @@ end Arc177
 
 section Arc178
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 /- AsterCoastContact71 -/
 section

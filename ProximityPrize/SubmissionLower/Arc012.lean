@@ -1,10 +1,10 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc011
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterRunUpper71 -/

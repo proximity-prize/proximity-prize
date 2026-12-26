@@ -9,10 +9,10 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterLocal71 -/

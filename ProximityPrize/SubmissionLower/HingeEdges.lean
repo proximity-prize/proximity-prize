@@ -78,7 +78,7 @@ theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (hroof : h∈Banner.roof φ l a w (n+1)) (hn' : n≤w)
-    (hd : d≤983) (hm : e≤m)
+    (hd : d≤971) (hm : e≤m)
     (ht : ∀z∈I₀,∀ i' j' : ℕ,47311*j'+d*i'≤o.rowFee i j n → hazard u*j'≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i' (j'+1)) :
     h=0 := by
@@ -183,7 +183,7 @@ theorem Trace.step [Module.Finite k V] (τ : Trace ρ fam D S)
     (roof_start ψ l a w) (roof_mono ψ l a w) (fun _ => roof_finite) (fun t _ => h₃ t)
     (fun P hP => project_cap ψ (physically_le (h₆ hP))) h₅ ?_⟩
   intro t ht' y hy hy'
-  refine Tiers.reject hh' g ht hv hr hψ hf ρ hy' ht' τ.short le_rfl ?_
+  refine Tiers.reject hh' g ht hv hr hψ hf ρ hy' ht' (τ.short.trans (show 963 ≤ 971 by decide)) le_rfl ?_
   exact fun z hz i' j' h1 h2 => τ.stair h8 hμ hη hψ ha hb hV hy hz h1 h2
 end Aster71.Swell
 end
@@ -304,7 +304,7 @@ open Tests
 variable {h L δ : ℕ}
 
 theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
-    (hh : h≤983) (hl : i≤L) (hr : L≤z.top)
+    (hh : h≤971) (hl : i≤L) (hr : L≤z.top)
     (hd : (131071+h)*b≤L) :
     allowed (131071+h) L z.depth z.scale ∧
     Funding b u L h l a w z.depth z.scale z.charge c := by
@@ -314,7 +314,7 @@ theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178382-(131071+h)≤j+178382-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178373-(131071+h)≤j+178373-131071 by omega)
     unfold limitAt
     omega
   have hV := hm
@@ -340,7 +340,7 @@ structure Coupon where
   snd : Tiers
 
 def ready (b u : ℕ) : ℕ → List Coupon → Bool
-  | i,[] => decide ((b+u)*178382 ≤ i)
+  | i,[] => decide ((b+u)*178373 ≤ i)
   | i,z::zs => decide (z.a≤z.l) && z.block.passes b u z.a z.w z.l 0 z.c i &&
       ready b u z.block.top zs
 
@@ -353,7 +353,7 @@ def fitsOne (b u c v x y : ℕ) (z : Coupon) :=
 
 theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
     (hf : zs.all (fitsOne b u c v x y)=true) (hx : Allows b u c v n x) (hy : Allows c v b u p y)
-    (hh : h≤983) (hl : i≤L) (ht : L<(b+c+(u+v))*178382) (hd : (131071+h)*(b+c)≤L) :
+    (hh : h≤971) (hl : i≤L) (ht : L<(b+c+(u+v))*178373) (hd : (131071+h)*(b+c)≤L) :
     Twins b u n c v p L h := by
   induction zs generalizing i with
   | nil => rw [ready,decide_eq_true_eq] at hr;omega
@@ -369,7 +369,7 @@ theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
 
 def JointPlan (b u n c v p : ℕ) :=
   Below b u (220+b) (95+u) n ∧ Below c v (220+c) (95+v) p ∧
-    ∀ L h : ℕ,h≤983 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178382 →
+    ∀ L h : ℕ,h≤971 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178373 →
       Twins b u n c v p L h
 
 theorem planned {zs : List Coupon} (hr : ready (b+c) (u+v) (131071*(b+c)) zs=true)

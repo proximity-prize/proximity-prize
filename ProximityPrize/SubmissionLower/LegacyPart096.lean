@@ -18,12 +18,12 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Instances
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.Algebra.Polynomial.Roots
 
-set_option Elab.async true
+set_option Elab.async false
 
 section GroupLegacyPart072
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -648,7 +648,7 @@ end GroupLegacyPart072
 section GroupLegacyPart073
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -848,7 +848,7 @@ end GroupLegacyPart073
 section GroupLegacyPart074
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -919,7 +919,7 @@ end GroupLegacyPart074
 section GroupLegacyPart075
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1091,7 +1091,7 @@ end GroupLegacyPart075
 section GroupLegacyPart076
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1179,7 +1179,7 @@ end GroupLegacyPart076
 section GroupLegacyPart077
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1237,7 +1237,7 @@ end GroupLegacyPart077
 section GroupLegacyPart078
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1306,7 +1306,7 @@ end GroupLegacyPart078
 section GroupLegacyPart079
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1393,7 +1393,7 @@ end GroupLegacyPart079
 section GroupLegacyPart080
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1454,7 +1454,7 @@ end GroupLegacyPart080
 section GroupLegacyPart081
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1523,7 +1523,7 @@ end GroupLegacyPart081
 section GroupLegacyPart082
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1710,7 +1710,7 @@ end GroupLegacyPart082
 section GroupLegacyPart083
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1774,7 +1774,7 @@ end GroupLegacyPart083
 section GroupLegacyPart084
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1843,7 +1843,7 @@ end GroupLegacyPart084
 section GroupLegacyPart085
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1911,7 +1911,7 @@ end GroupLegacyPart085
 section GroupLegacyPart086
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2120,7 +2120,7 @@ end GroupLegacyPart086
 section GroupLegacyPart087
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2230,7 +2230,7 @@ end GroupLegacyPart087
 section GroupLegacyPart088
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2321,7 +2321,7 @@ end GroupLegacyPart088
 section GroupLegacyPart089
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2386,7 +2386,7 @@ end GroupLegacyPart089
 section GroupLegacyPart090
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2452,7 +2452,7 @@ end GroupLegacyPart090
 section GroupLegacyPart091
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2499,7 +2499,7 @@ end GroupLegacyPart091
 section GroupLegacyPart092
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2772,7 +2772,7 @@ end GroupLegacyPart092
 section GroupLegacyPart093
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2881,7 +2881,7 @@ end GroupLegacyPart093
 section GroupLegacyPart094
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2939,7 +2939,7 @@ end GroupLegacyPart094
 section GroupLegacyPart095
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -3056,7 +3056,7 @@ end GroupLegacyPart095
 section GroupLegacyPart096
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

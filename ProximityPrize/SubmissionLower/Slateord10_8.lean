@@ -24,14 +24,14 @@ local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 @[irreducible] def allBox := entries 7619 3284 3284
 def headroom (n g : ℕ) := n ≤ 6915 ∨ g ≤ 3284-notch (7619-n)
 @[irreducible] def kept := allBox.filter fun x => headroom x.degree (x 1+x 2+x 3)
-def old (x : Shape) := loss 3284 3284 5684 x
+def old (x : Shape) := loss 3284 3284 5660 x
 def newFee (x : Shape) :=
   if x.degree ≤ 6915 then old x else
-  max (old x) (5684-(x 0+3*(3284-notch (7619-x.degree)-(x 1+x 2+x 3))))
+  max (old x) (5660-(x 0+3*(3284-notch (7619-x.degree)-(x 1+x 2+x 3))))
 def paid (x : Shape) := if x ∈ kept then newFee x else 0
 def diff (x : Shape) : ℤ := (old x:ℤ)-(paid x:ℤ)
 
-theorem full_cost (x : Shape) : 5684-(x 0+3*(3284-ord x)) ≤ old x := by
+theorem full_cost (x : Shape) : 5660-(x 0+3*(3284-ord x)) ≤ old x := by
   rw [ord_eq,old,loss,Tickets.fee,Tickets.saved,Tickets.gain,Tickets.limit]
   exact Nat.sub_le_sub_left (Nat.add_le_add_left
     (le_trans (min_le_right _ _) (le_trans (min_le_left _ _) (le_trans (min_le_left _ _) (min_le_left _ _)))) _) _
@@ -129,7 +129,7 @@ theorem off_grid (hx : x ∈ allBox) (hz : x ∉ gridSet.image toPoint) :
 
 theorem on_grid (hi : i < 704) (hj : j < (notch i)) (hd : d < j/2+1)
     (hs : s < (1642-j)) :
-    (release (1349+i) j s:ℤ)-(reserve (notch i) (1349+i) j s:ℤ) ≤ diff (point i j d s) := by
+    (release (1325+i) j s:ℤ)-(reserve (notch i) (1325+i) j s:ℤ) ≤ diff (point i j d s) := by
   obtain ⟨ha,hw,hg⟩ := point_props hi hj hd hs
   have ho := full_cost (point i j d s)
   rw [hw] at ho
@@ -150,7 +150,7 @@ theorem on_grid (hi : i < 704) (hj : j < (notch i)) (hd : d < j/2+1)
   omega
 
 theorem cost_drop :
-    (8947782165515:ℤ) ≤ ∑ x ∈ allBox, diff x := by
+    (8895142250549:ℤ) ≤ ∑ x ∈ allBox, diff x := by
   have hh : Set.InjOn toPoint ↑gridSet := fun x hx y hy h =>
     (grid_inverse hx).symm.trans ((congrArg fromPoint h).trans (grid_inverse hy))
   refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (f:=diff)
@@ -165,13 +165,13 @@ theorem cost_drop :
   exact on_grid (mem_range.mp hi) (mem_range.mp hj) (mem_range.mp hd) (mem_range.mp hs)
 
 theorem charge_drop :
-    8947782165515 + ∑ x ∈ kept, newFee x ≤ cost 7619 3284 3284 5684 := by
+    8895142250549 + ∑ x ∈ kept, newFee x ≤ cost 7619 3284 3284 5660 := by
   have h := cost_drop
   have hp : ∑ x ∈ allBox, paid x = ∑ x ∈ kept, newFee x := by
     have hk : kept ⊆ allBox := by rw [kept];exact filter_subset _ _
     rw [←sum_subset hk (f:=paid) (fun x _ hx => by rw [paid,ite_eq_right hx])]
     exact sum_congr rfl fun x hx => by rw [paid,ite_eq_left hx]
-  rw [show cost 7619 3284 3284 5684 = ∑ x ∈ allBox, old x from by rw [allBox];rfl,←hp]
+  rw [show cost 7619 3284 3284 5660 = ∑ x ∈ allBox, old x from by rw [allBox];rfl,←hp]
   unfold diff at h
   rw [sum_sub_distrib,←Nat.cast_sum,←Nat.cast_sum] at h
   omega
@@ -386,7 +386,7 @@ theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
 
 /-- After factoring out the shared first power, only the bound on single
 slots can increase the local charge. -/
-theorem fee_lift (hx : x ∈ tiles) : charge 5684 x ≤ newFee x := by
+theorem fee_lift (hx : x ∈ tiles) : charge 5660 x ≤ newFee x := by
   have h := tile.mp hx
   unfold headroom at h
   rw [charge,newFee,old,loss]
@@ -396,7 +396,7 @@ theorem fee_lift (hx : x ∈ tiles) : charge 5684 x ≤ newFee x := by
   · simp
   omega
 
-theorem saving : bill 5684 + 8947782165515 ≤ cost 7619 3284 3284 5684 := by
+theorem entry_saving : bill 5660 + 8895142250549 ≤ cost 7619 3284 3284 5660 := by
   rw [add_comm]
   refine le_trans (Nat.add_le_add_left (sum_le_sum (s:=tiles) (fun x hx => fee_lift hx)) _) ?_
   exact charge_drop
@@ -409,7 +409,7 @@ theorem corner_bound [Fintype ι] (pin msg : ι → k) (d n : ℕ) :
       3*columns 7190 842 842 d n +
       3*columns 7062 713 713 d n +
       3*columns 6915 556 556 d n +
-      Fintype.card ι * 8947782165515 ≤
+      Fintype.card ι * 8895142250549 ≤
     3*columns 7619 1199 1199 d n +
       3*columns 7556 1128 1128 d n +
       3*columns 7483 1047 1047 d n +
@@ -417,10 +417,10 @@ theorem corner_bound [Fintype ι] (pin msg : ι → k) (d n : ℕ) :
       3*columns 7302 842 842 d n +
       3*columns 7190 713 713 d n +
       3*columns 7062 556 556 d n +
-      Fintype.card ι * cost 7619 3284 3284 5684 +
-      finrank k (vault pin msg 5684 7619 3284 3284 d n) := by
-  have he := estimate pin msg 5684 d n
-  have hs := Nat.mul_le_mul_left (Fintype.card ι) saving
+      Fintype.card ι * cost 7619 3284 3284 5660 +
+      finrank k (vault pin msg 5660 7619 3284 3284 d n) := by
+  have he := estimate pin msg 5660 d n
+  have hs := Nat.mul_le_mul_left (Fintype.card ι) entry_saving
   rw [Nat.mul_add] at hs
   have hl0 := lost_bound (by decide : 3284 ≤ 7556) (by decide : 7556 ≤ 7619)
     (by decide : 2084+1199+1=3284) d n

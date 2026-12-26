@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.ScalarJointRamp
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1050000
@@ -67,7 +67,7 @@ theorem Bounded.test_list [CharP E p] [Infinite E] (h : G.Bounded s v)
     exact (Motion.controlled h₁ h₂ hm).samples z hz _ (thick_one.mpr (hh.sites z hz _ hq'))
   have hy : basis.d ≤ r.x := by omega
   apply h.transverse hh.prime hG hu he ((h.ordinary d).check_list _ basis ι u hy hn) ht (by omega) _ hf
-  have hn' : r.x*r.x+2*r.x-basis.d*basis.d ≤ 36798*36798+2*36798 :=
+  have hn' : r.x*r.x+2*r.x-basis.d*basis.d ≤ 36796*36796+2*36796 :=
     (Nat.sub_le _ _).trans (Nat.add_le_add (Nat.mul_le_mul hx' hx') (Nat.mul_le_mul_left _ hx'))
   have hmax := Nat.mul_le_mul hn' hs
   omega
@@ -423,9 +423,9 @@ theorem volume [CharP E 2130706433] :
   have h' : b.d ≤ r.x := hd.trans (le_trans (by decide) hx)
   have hfee : Tariff B₀ s v₀ ((G.motion d).check_list d b ι (ν Polynomial.X) n r.x) (r.wt b.d) :=
     ⟨h.first.check_list _ _ _ _ h' h.length,h.second.check_list _ _ _ _ h' h.length⟩
-  have hw : 18228 < r.x := by omega
+  have hw : 18235 < r.x := by omega
   have hc := h.rate.charges.2.1
-  generalize hδ : (18228:ℕ) = δ₁ at hw hc
+  generalize hδ : (18235:ℕ) = δ₁ at hw hc
   have hcheck := h.jet.check_list h.regular rfl b hδ hw.le h.length
   have hs : singlePrice r 1 * ((r.wt b.d:ℚ)/2) ≤ ↑(r.x-δ₁:ℕ)*singlePrice r 2 := by
     have h₀ : singlePrice r 2 = singlePrice r 1 * ((r.graph:ℚ)/2) := by unfold singlePrice;ring

@@ -4,10 +4,10 @@ import ProximityPrize.SubmissionLower.SliceBridge
 import ProximityPrize.SubmissionLower.JointTable
 import ProximityPrize.SubmissionLower.BevelActual
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterSmallSource71 -/
@@ -48,8 +48,8 @@ theorem grid_inj (ρ : K →+* k) : Function.Injective (grid ρ) :=
 variable [CharP k 2130706433]
 
 theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
-    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178382)
-    (hf : altitude d F + g*j < m*178382) (ha : accepts (grid ρ) (word ρ fam) m F) :
+    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178373)
+    (hf : altitude d F + g*j < m*178373) (ha : accepts (grid ρ) (word ρ fam) m F) :
     toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine order_at (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans hp)
@@ -59,7 +59,7 @@ theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
   rfl
 
 theorem new_seed (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132054) (hcount : 250500000000000000 = fam.labels.card) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132038) (hcount : 250500000000000000 = fam.labels.card) :
     ∃ F : Form k,Seed fam (fieldJet E ρ fam) F ∧ accepts (grid ρ) (word ρ fam) 163 F := by
   obtain ⟨F,hF,hn⟩ := JointSeed.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
   obtain ⟨hp,ha⟩ := mem_vault.mp hF
@@ -67,7 +67,7 @@ theorem new_seed (ρ : K →+* k) (fam : Family)
   obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 26 ≤ 95) hb)
   refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_,hcount⟩,ha⟩
   rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=46328) hz (hdeg hz) (by decide)
+  exact sample_order (j:=0) (g:=46335) hz (hdeg hz) (by decide)
     (by rw [mul_zero,add_zero];exact hh) ha
 
 end Aster71.Contact
@@ -305,15 +305,15 @@ local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
 open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
-def heightAt (m j : ℕ) := m*178382-46328*j
+def heightAt (m j : ℕ) := m*178373-46335*j
 
 def tier (E : Type) [Field E] [Algebra (Polynomial k) E] (ρ : K →+* k)
     (fam : Family) (m a w j : ℕ) :=
-  strata E (grid ρ) (word ρ fam) m a w 132054 (heightAt m j)
+  strata E (grid ρ) (word ρ fam) m a w 132038 (heightAt m j)
 
-theorem short_row (hf : F ∈ physical k 7619 3284 3284 132054 n)
-    (hn : n ≤ 5684*178382) : ShortEq k (toE F) := by
-  refine ⟨F,10903,5684*178382+50*7619,⟨?_,?_⟩,by decide,rfl⟩
+theorem short_row (hf : F ∈ physical k 7619 3284 3284 132038 n)
+    (hn : n ≤ 5684*178373) : ShortEq k (toE F) := by
+  refine ⟨F,10903,5684*178373+50*7619,⟨?_,?_⟩,by decide,rfl⟩
   · intro x hx
     obtain ⟨he,ht⟩ := phys_mem.mp hf x hx
     have hd := (entry.mp he).1
@@ -324,19 +324,19 @@ theorem short_row (hf : F ∈ physical k 7619 3284 3284 132054 n)
 
 variable [CharP k 2130706433]
 
-theorem vault_order (hf : F ∈ vault (grid ρ) (word ρ fam) m a w w 132054 (heightAt m j))
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132054)
+theorem vault_order (hf : F ∈ vault (grid ρ) (word ρ fam) m a w w 132038 (heightAt m j))
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132038)
     (hz : z ∈ fam.labels) : toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   by_cases hh : 0 < heightAt m j
   · obtain ⟨hp,ha⟩ := mem_vault.mp hf
     have ht := ((physical_iff hh).mp hp).2
-    exact sample_order (g:=46328) hz (hdeg hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
+    exact sample_order (g:=46335) hz (hdeg hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
   rw [Nat.eq_zero_of_not_pos hh,vault_zero,Submodule.mem_bot] at hf
   rw [hf,map_zero]
   exact zero_mem _
 
 theorem tier_stage (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132054) (m a w j : ℕ) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132038) (m a w j : ℕ) :
     Stage fam.labels (fieldJet E ρ fam) a w (j+1) (tier E ρ fam m a w j) := by
   refine ⟨strata_cap,?_⟩
   intro R hR z hz
@@ -347,7 +347,7 @@ theorem tier_stage (ρ : K →+* k) (fam : Family)
   exact hs hR
 
 theorem tier_short (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132054) (j : ℕ) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132038) (j : ℕ) :
     tier E ρ fam 5684 7619 3284 j ≤
       Submodule.span E {F | brief k fam.labels (fieldJet E ρ fam) 7619 (j+1) F} := by
   apply Submodule.span_mono
@@ -417,11 +417,11 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 variable [CharP k 2130706433]
 
 theorem tier_bill (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132054) (m a w : ℕ) :
-    finrank k (vault (grid ρ) (word ρ fam) m a w w 132054 (m*178382)) ≤
-      46328*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
-  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 132054 n))
-    (fun j => finrank E (tier E ρ fam m a w j)) (m*178382) 46328 a
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132038) (m a w : ℕ) :
+    finrank k (vault (grid ρ) (word ρ fam) m a w w 132038 (m*178373)) ≤
+      46335*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
+  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 132038 n))
+    (fun j => finrank E (tier E ρ fam m a w j)) (m*178373) 46335 a
   · rw [vault_zero,finrank_bot]
   · exact fun j i hi => strata_step hi
   obtain ⟨z,hz,_⟩ := fam.pair

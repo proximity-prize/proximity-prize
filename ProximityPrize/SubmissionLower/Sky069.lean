@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.Sky068
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzBundleBudget -/
@@ -26,7 +26,7 @@ theorem slack {e b D n r : ℕ} (he : 10653532170 ≤ e) (hb : 953 ≤ b)
     (hc : 11880000000 ≤ 53790*n + 66650*r) :
     262144*(903*(330*e+1)) + n*(585*(330*e+1)+660*e) + r*(831*(330*e+1)+5620*e) +
       (Pole.size 74 (330*e) 1 b + Pole.size 74 (330*e) p b) + (330*e+1)*(D*2775) <
-      (330*e+1)*(75*(74*b+74*b+(178382*42+(10*n+14*r)))) := by
+      (330*e+1)*(75*(74*b+74*b+(178373*42+(10*n+14*r)))) := by
   rw [size74,size74]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
@@ -37,7 +37,7 @@ theorem slack {e b D n r : ℕ} (he : 10653532170 ≤ e) (hb : 953 ≤ b)
   have hm₂ := Nat.mul_le_mul_right e hb
   have hprod : b*10653532170 + 953*e ≤ b*e + 953*10653532170 := by omega
   linarith only [hd,hde,hc,hce,hprod,he,hb,Nat.zero_le n,Nat.zero_le r]
-def height (b : ℕ) (q : I → ℕ) := 74*b+74*b+(178382*42+(10*cnt q 3+14*cnt q 4))
+def height (b : ℕ) (q : I → ℕ) := 74*b+74*b+(178373*42+(10*cnt q 3+14*cnt q 4))
 theorem sum_cap (A : I → Bundle e) {q : I → ℕ} (hf : ∀ i, (A i).Fits (q i)) :
     (∑ i, (A i).cap) = 10*cnt q 3+14*cnt q 4 := by
   have hu (i : I) : (A i).cap =
@@ -83,7 +83,7 @@ theorem Input.bundle_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   let D := 131071 + B.natDegree - a
   let L₀ := Bundle.height B.natDegree q
   obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Bundle.interpolation_poles P R A hinj hp hr hpr 74 (330*e) D 42
-    178382 L₀ (by rw [hP,hR,Bundle.sum_cap A hf]; exact le_rfl)
+    178373 L₀ (by rw [hP,hR,Bundle.sum_cap A hf]; exact le_rfl)
     (by rw [hP,hR]; exact Bundle.budget A hf he hb (Nat.sub_le ..) hc)
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
@@ -119,7 +119,7 @@ theorem flex_slack {e b D n r : ℕ} (he : 2130706434 ≤ e) (hb : 953 ≤ b)
     (hc : 12000000000 ≤ 53790*n + 66650*r) :
     262144*(903*(330*e+1)) + n*(585*(330*e+1)+660*e) + r*(831*(330*e+1)+5620*e) +
       (Pole.size 74 (330*e) 1 b + Pole.size 74 (330*e) p b) + (330*e+1)*(D*2775) <
-      (330*e+1)*(75*(74*b+74*b+(178382*42+(10*n+14*r)))) := by
+      (330*e+1)*(75*(74*b+74*b+(178373*42+(10*n+14*r)))) := by
   rw [size74,size74]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
@@ -165,7 +165,7 @@ theorem Input.bundle_flex (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   let D := 131071 + B.natDegree - a
   let L₀ := Bundle.height B.natDegree q
   obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Bundle.interpolation_poles P R A hinj hp hr hpr 74 (330*e) D 42
-    178382 L₀ (by rw [hP,hR,Bundle.sum_cap A hf]; exact le_rfl)
+    178373 L₀ (by rw [hP,hR,Bundle.sum_cap A hf]; exact le_rfl)
     (by rw [hP,hR]; exact Bundle.flex_budget A hf he hb (Nat.sub_le ..) hc)
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
@@ -376,27 +376,27 @@ open scoped Classical
 namespace Pressure
 namespace Wide
 theorem comparison {E e u v : ℕ} (hE : 2130706434 ≤ E) (he : e ≤ E)
-    (hb : u ≤ 11996048912) (hs : u + 545622668 ≤ v) :
+    (hb : u ≤ 11994663812) (hs : u + 547131328 ≤ v) :
     (192*E-e)*u + (192*E+100)*14064025600 <
-    192*E*13521245800 + (192*E-e-100)*v := by
+    192*E*13519743925 + (192*E-e-100)*v := by
   have h := Nat.mul_le_mul_left (192*E-e-100) hs
   rw [Nat.mul_add,Nat.sub_mul] at h
-  have h' := Nat.mul_le_mul_right 545622668
+  have h' := Nat.mul_le_mul_right 547131328
     (show 191*E-100 ≤ 192*E-e-100 by omega)
   rw [Nat.sub_mul] at h'
   omega
 theorem bound {q : I → ℕ} {E e H : ℕ} (hE : 2130706434 ≤ E) (he : e ≤ E)
     (hq : ∀ i, q i ≤ 5) (hh : 4*d₀ ≤ H)
     (hc : (cnt q 3+cnt q 4+cnt q 5)*1476 ≤
-      205545*1476 + 2052*min (H-4*d₀) 271550) :
+      205461*1476 + 2052*min (H-4*d₀) 270875) :
     (192*E-e)*layers (plan.B-4) (plan.w-1) (depth-H) + (192*E+plan.B)*plan.fullFee <
       192*E*layers plan.B plan.w depth + (192*E-e-plan.B)*plan.subFee q := by
-  let x := min (H-4*d₀) 271550
+  let x := min (H-4*d₀) 270875
   have hd := depth_linear (x := x) (min_le_right ..)
   have ht : layers 96 23 (depth-H) ≤ layers 96 23 (depth-(4*d₀+x)) :=
     layers_mono (Nat.sub_le_sub_left (by unfold x; omega) _)
   have ht' := small_fee hq
-  change _ ≤ 205545*1476 + 2052*x at hc
+  change _ ≤ 205461*1476 + 2052*x at hc
   rw [total_fee,show plan.B = 100 by rfl,show plan.w = 24 by rfl,depth_large,
     show 100-4=96 by decide,show 24-1=23 by decide]
   exact comparison hE he (ht.trans (by omega)) (by omega)
@@ -413,7 +413,7 @@ theorem GridData.wide {A : I → Frame} {f : K → Polynomial L} {Γ : Finset K}
     (hE : 2130706434 ≤ E) (he : degreeOf 3 P ≤ E)
     (hq : ∀ i, q i ≤ 5)
     (hc : (cnt q 3+cnt q 4+cnt q 5)*1476 ≤
-      205545*1476 + 2052*min (ht P-4*d₀) 271550) :
+      205461*1476 + 2052*min (ht P-4*d₀) 270875) :
     Γ.card ≤ 328947*E := by
   have h := hg.reach hi hu hv hh hz he (p := Wide.plan) (by exact ⟨by decide,by decide⟩)
     (by decide) (fun z hz => Wide.floor (hg.hits z hz))
@@ -445,7 +445,7 @@ variable {f : Decoders} {z : K} {A : Frame}
 theorem offset {n₃ n₄ n₅ H : ℕ} (h₃ : n₃ ≤ sites) (h₄ : n₄ ≤ sites) (h₅ : n₅ = 0)
     (hh : n₃ ≤ H - 3*d₀) (ht : 4*d₀ ≤ H)
     (hc : ¬12000000000 ≤ 53790*n₃+66650*n₄) :
-    (n₃+n₄+n₅)*1476 ≤ 205545*1476 + 2052*min (H-4*d₀) 271550 := by
+    (n₃+n₄+n₅)*1476 ≤ 205461*1476 + 2052*min (H-4*d₀) 270875 := by
   unfold sites at h₃ h₄
   unfold d₀ at *
   omega

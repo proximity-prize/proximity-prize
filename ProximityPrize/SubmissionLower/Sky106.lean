@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.Sky105
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisAxisRegular -/
@@ -84,9 +84,9 @@ theorem scale_pos : 0 < (scale12:ℚ) := by norm_num [scale12]
 theorem capL_pos (hi : ℕ) : 0 < rat scale12 (capL hi) :=
   div_pos (by unfold capL; positivity) scale_pos
 theorem capL_bound (hh : h ≤ hi) :
-    (36451+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
+    (36469+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
   have hp : 0 < 129*p7000 := by decide
-  have hn : (36451+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
+  have hn : (36469+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
     (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.add_le_add_left hh _))).trans
       (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
@@ -97,9 +97,9 @@ theorem capL_bound (hh : h ≤ hi) :
   norm_num [p7000]
   linarith only [ht]
 theorem cap134_bound (hh : h ≤ hi) :
-    (36451+h:ℚ) ≤ rat scale12 (cap134 hi) * ((134/1000)*p7000) := by
+    (36469+h:ℚ) ≤ rat scale12 (cap134 hi) * ((134/1000)*p7000) := by
   have hp : 0 < 134*p7000 := by decide
-  have hn : (36451+h)*1000*scale12 ≤ (134*p7000)*cap134 hi :=
+  have hn : (36469+h)*1000*scale12 ≤ (134*p7000)*cap134 hi :=
     (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.add_le_add_left hh _))).trans
       (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
@@ -109,10 +109,10 @@ theorem cap134_bound (hh : h ≤ hi) :
   field_simp
   norm_num [p7000]
   linarith only [ht]
-theorem capE_bound (hl : 972 ≤ lo) (hm : lo ≤ h) :
-    (47313+h:ℚ) ≤ rat scale12 (capE lo) * (3*h) := by
+theorem capE_bound (hl : 964 ≤ lo) (hm : lo ≤ h) :
+    (47304+h:ℚ) ≤ rat scale12 (capE lo) * (3*h) := by
   have hp : 0 < 3*lo := by omega
-  have hn : (47313+lo)*scale12 ≤ (3*lo)*capE lo := (Nat.lt_mul_div_succ _ hp).le
+  have hn : (47304+lo)*scale12 ≤ (3*lo)*capE lo := (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
   push_cast at ht
   have hs := scale_pos
@@ -958,10 +958,10 @@ theorem LayerCaps.vpos_clip (a : LayerCaps q i j d w A B τ) (p : Fits r q h) :
   have hp : 0 < (q.b:ℚ) := by exact_mod_cast p.b
   exact nonneg_of_mul_nonneg_right (le_trans (by positivity) (a.height_clip p)) hp
 theorem LayerCaps.finish_clip (a : LayerCaps q i j d w A B τ) (p : Fits r q h)
-    (hc : n+1 ≤ 3*h*(i+j)+(47313+h)*m)
+    (hc : n+1 ≤ 3*h*(i+j)+(47304+h)*m)
     (hm : 0 < m → (m:ℚ) ≤ (r.L+r.α)*sizesAt q d w A B j τ 0 + r.β*(boundV q i j τ-q.y*((q.B:ℚ)-i-(B:ℚ)/q.b))) :
     (n+1:ℚ) ≤ (3*h:ℚ)*clipped r q i j τ B := by
-  have h₀ : (n+1:ℚ) ≤ (3*h:ℚ)*(i+j)+(47313+h:ℚ)*m := by exact_mod_cast hc
+  have h₀ : (n+1:ℚ) ≤ (3*h:ℚ)*(i+j)+(47304+h:ℚ)*m := by exact_mod_cast hc
   have hp := a.vpos_clip p
   have hs : 0 ≤ r.L+r.α := add_nonneg p.Lpos.le p.α
   have h₁ : (m:ℚ) ≤ (r.L+r.α)*boundX q i j τ+r.β*(boundV q i j τ-q.y*((q.B:ℚ)-i-(B:ℚ)/q.b)) := by
@@ -979,7 +979,7 @@ theorem LayerCaps.finish_clip (a : LayerCaps q i j d w A B τ) (p : Fits r q h)
 def TrimPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h n i A B d : ℕ}
     {P : Ideal R} {F Q : R} {G : Root F} {H : Raw} {r : Tangent},
-    Packet g s t h → 972 ≤ h → h ≤ 5391 → Γ ⊆ t →
+    Packet g s t h → 964 ≤ h → h ≤ 5411 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     Fits r (tray F A B) h →
     (∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z)) →
@@ -1043,7 +1043,7 @@ theorem trim_price (v : ValuePrice) (v₁ : NarrowValue) : TrimPrice := by
   intro hpos
   have hw : w/2 < p7000 := by have := c.index;unfold p7000;omega
   obtain ⟨f,hf,hb,hV⟩ := l.high_sweep hD' hh' heq hn hw (show (vertical F Q).rootMultiplicity G = j from rfl)
-    (show 3*h ≤ 47313+h by omega) (hstep hpos)
+    (show 3*h ≤ 47304+h by omega) (hstep hpos)
   have h₀ : ∀ k, degreeOf k f ≤ sizesAt (tray F A B) d' w big (e 4) j (vertical F Q).natDegree k := hb
   obtain ⟨hc,he,hd⟩ := collapse_bounds hf ((h₀ 1).trans_lt (c.first_bound u))
   refine u.measure v v₁ pk hl hh hs hpos hc
@@ -1162,7 +1162,7 @@ theorem Cue.short (hy : 0 < r.y) (hx : r.y ≤ r.x)
 
 theorem Cue.beam_excludes {P : Ideal R} {F : R} {G : Root F} {H : Raw}
     {g : Decoders} {s : K} {t Γ : Finset K} {d n : ℕ}
-    (tp : TrimPrice) (pk : Packet g s t h) (hl : 972 ≤ h) (hh : h ≤ 5391)
+    (tp : TrimPrice) (pk : Packet g s t h) (hl : 964 ≤ h) (hh : h ≤ 5411)
     (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
     (p : Law F (jetH H) (topH H) (botH H) G)
     (fit : Fits (u.tangent lo hi) (tray F u.A u.B) h)
@@ -1899,7 +1899,7 @@ def Arm (r : Ticket) (z : Duo) (A B lo hi h : ℕ) (F : R) (Γ : Finset K) (a : 
     tray F A B = u.box r (planeA F) (planeB F) ∧ u.B = B ∧
     linked (u.beam r lo hi) B z.front a
 
-theorem exclude_pair (tp : TrimPrice) (pk : Packet g s t h) (hl : 972 ≤ h) (hh : h ≤ 5391)
+theorem exclude_pair (tp : TrimPrice) (pk : Packet g s t h) (hl : 964 ≤ h) (hh : h ≤ 5411)
     (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
     (p : Law F (jetH H) (topH H) (botH H) G)
     (hs : ∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z))

@@ -7,7 +7,7 @@ import ProximityPrize.SubmissionLower.Scalar021
 import ProximityPrize.SubmissionLower.ScalarJointRows
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
@@ -306,8 +306,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 117008228540767603984177868/47311
-def shortSum : ℚ := 43418740785517860469/47311
+def longSum : ℚ := 116184624923251580989505210/47302
+def shortSum : ℚ := 43112136430367586529/47302
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis

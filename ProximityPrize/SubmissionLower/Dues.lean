@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Arc037
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 18000
 noncomputable section

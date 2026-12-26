@@ -6,7 +6,7 @@ import ProximityPrize.SubmissionLower.North055
 import ProximityPrize.SubmissionLower.Sky102
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisEchoOutcome -/
@@ -26,7 +26,7 @@ theorem Host.echo_graph (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : 1 ≤ planeY F)
-    (hl : c.L₂ ≤ 272924) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 272964) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (u : InGraph P F H) : Outcome c A₀ P z := by
   obtain rfl := Pin.graph_one q.parent p u hy
   have e : Echo.Data P F := ⟨q.parent,base_dim q.parent p u hb,hv,p,ha,hb,hy,
@@ -55,7 +55,7 @@ theorem Host.dormant (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : 1 ≤ planeY F)
-    (hl : c.L₂ ≤ 272924) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 272964) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (r : Radial.ValuePrice) : Outcome c A₀ P z := by
   rcases p.branch q.parent.prime ((p.xy.trans (q.direct_width p)).trans_lt
       (by decide)) with h|⟨H,u⟩
@@ -114,7 +114,7 @@ theorem Host.static_link (q : Host c E P false z g s t Γ h I D sh cv)
   linarith only [hd,hh,h₂,h₃,sq_nonneg (planeX F:ℚ)]
 theorem Host.linked (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
-    (hl : c.L₂ ≤ 272924) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 272964) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (r : Radial.ValuePrice) (v : Slope.QuarticPrice) : Outcome c A₀ P z := by
   rcases q.parent.projection with h|⟨hv,F,d,p⟩
   · exact q.hollow h
@@ -649,17 +649,17 @@ structure AxisRate (w u : ℚ) : Prop where
   positive : 0 < 101/100*w
   ceiling : 101/100*w ≤ 3252
   seven : 7 ≤ u
-  pay : 101/100*w ≤ reciprocal (72904*(101/100*w))*u
+  pay : 101/100*w ≤ reciprocal (72936*(101/100*w))*u
 theorem axis_rate (hv : 1 ≤ v) (ha : v ≤ a) (hb : 0 < b) (hr : 7 ≤ r)
     (h₁ : 101/100*b*a ≤ 3252)
-    (h₂ : 101/100*b ≤ reciprocal (72904*(101/100*b*a))*r) :
+    (h₂ : 101/100*b ≤ reciprocal (72936*(101/100*b*a))*r) :
     AxisRate (b*v) (r*v) := by
   have h₀ : 0 < v := by linarith only [hv]
   have hr' : 0 < r := by linarith only [hr]
   have hl := mul_le_mul_of_nonneg_left ha (show (0:ℚ) ≤ 101/100*b by positivity)
   rw [mul_assoc (101/100:ℚ) b v] at hl
   refine ⟨by positivity,hl.trans h₁,hr.trans (le_mul_of_one_le_right hr'.le hv),?_⟩
-  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72904))
+  have he := reciprocal_anti (mul_le_mul_of_nonneg_left hl (by norm_num : (0:ℚ) ≤ 72936))
   rw [←mul_assoc,←mul_assoc _ r]
   rw [←mul_assoc (101/100:ℚ) b v] at he
   exact mul_le_mul_of_nonneg_right (h₂.trans (mul_le_mul_of_nonneg_right he hr'.le)) h₀.le
@@ -675,13 +675,13 @@ theorem axis_rate_full (hv : 1 ≤ v) (ha : v ≤ 28) :
     AxisRate (v/Plane.a θ) (34*v) := by
   rw [show v/Plane.a θ = 1/Plane.a θ*v by ring]
   apply axis_rate hv ha <;> norm_num [Plane.a,θ,reciprocal,max_def,min_def]
-theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72904)
+theorem AxisRate.price (r : AxisRate w u) (hc : c.L ≤ 72936)
     {D : Sheet} (hd : D.Span c (val 101000000*w)) :
     D.N*Census.scale ≤ u*Census.p*D.H := by
   rw [Sheet.Span,show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]] at hd
   have hw := r.positive
   have hp := r.pay
-  have hL : (c.L:ℚ) ≤ 72904 := by exact_mod_cast hc
+  have hL : (c.L:ℚ) ≤ 72936 := by exact_mod_cast hc
   have h₁ := reciprocal_anti (mul_le_mul_of_nonneg_right hL hw.le)
   have hu : 0 ≤ u := by linarith only [r.seven]
   have h₂ := hp.trans (mul_le_mul_of_nonneg_right h₁ hu)
@@ -1274,6 +1274,82 @@ theorem Allocation.axis_parent {tick : ℕ} (a : Allocation P E z I J s l)
 end Iris71.Dual
 end
 
+/- A narrower rectangle suffices to span the sheet in an axis vote. -/
+section
+set_option maxHeartbeats 1250000
+namespace Iris71.Dual
+open Plane
+def voteWidth (j f : ℚ) := j/f+f/θ+1
+variable {P : Phase} {C : Sheet} {G x y j d t r v E f : ℚ} {z : Entry}
+theorem voteWidth_room (hxy : y ≤ x) (hy : 1 ≤ y) (hj : 0 ≤ j) (hf : f = fee θ x y) :
+    Room θ x y j (voteWidth j f) := by
+  have hy' : 0 ≤ y := by linarith only [hy]
+  have hx := hy'.trans hxy
+  have hp : 0 < f := by linarith only [hy,hf,slope.le_fee hxy]
+  have h₀ := div_nonneg hj hp.le
+  have hs : 0 < θ := slope.pos
+  have h₁ : f/θ*θ = f := div_mul_cancel₀ _ hs.ne'
+  have h₂ : x ≤ f/θ := by
+    apply (le_div_iff₀ hs).mpr
+    rw [hf]
+    unfold fee
+    linarith only [mul_nonneg (sub_nonneg.mpr slope.lt.le) hy']
+  refine ⟨?_,?_,?_,?_⟩
+  · unfold voteWidth
+    linarith only [h₀,h₂]
+  · unfold voteWidth
+    linarith only [h₁,slope.le_fee hxy,hf,mul_nonneg hs.le h₀,hs]
+  · have h₃ : area x y ≤ f/θ*f := by
+      apply le_of_mul_le_mul_right _ hs
+      have h₄ : 0 ≤ area x y := hx.trans (area_le hxy hy)
+      have h₅ : θ ≤ 2 * a θ := by norm_num [θ,a]
+      rw [hf]
+      linarith only [area_square θ x y,mul_le_mul_of_nonneg_right h₅ h₄,
+        congrArg (· * fee θ x y) (div_mul_cancel₀ (fee θ x y) hs.ne')]
+    rw [← hf]
+    unfold voteWidth
+    linarith only [h₃,hx,hy',hp,div_mul_cancel₀ j hp.ne']
+  · intro _
+    have h₃ := h₂
+    have h₄ := hf.le.trans (slope.fee_le hxy)
+    unfold voteWidth
+    linarith only [hx,div_mul_cancel₀ j hp.ne',mul_le_mul_of_nonneg_left h₄ h₀,
+      mul_le_mul_of_nonneg_right h₃ hx]
+theorem Sheet.Reads.tightAxis {tick : ℕ} (h : C.Reads P x y j) (hf : Frame P E)
+    (hc : C.Cartesian P E z.t) (ha : Active z r)
+    (hxy : y ≤ x) (hy : 1 ≤ y) (hj : 0 ≤ j) (hn : j ≤ C.n)
+    (he : f = fee θ x y) (h₆ : f/θ+1 ≤ tick) : C.Axis P tick r f := by
+  let D := (E+2)/(z.t-val 250000)
+  let d := min D (voteWidth j f)
+  have hd : 0 < D := div_pos (by linarith only [hf.positive]) ha.available
+  have hp : 0 < f := by linarith only [hy,he,slope.le_fee hxy]
+  have hw := voteWidth_room hxy hy hj he
+  have hv : 0 < voteWidth j f := by linarith only [hw.horizontal,hxy,hy]
+  have ht : d*r ≤ val P.C := by
+    have h₁ : d*r ≤ D*(z.t-val 250000) := mul_le_mul (min_le_left _ _) ha.2.2 ha.2.1.le hd.le
+    unfold D at h₁
+    rw [div_mul_cancel₀ _ ha.available.ne'] at h₁
+    have h₂ : 1 ≤ val 101000000 := by norm_num [val,unit,Certificate.rat]
+    exact h₁.trans ((le_mul_of_one_le_left (by linarith only [hf.positive]) h₂).trans hf.cart)
+  have hn' : f*max 0 (d-tick) ≤ C.n := by
+    have h₁ := h₆
+    have h₂ : d ≤ voteWidth j f := min_le_right _ _
+    unfold voteWidth at h₂
+    have h₃ : d-tick ≤ j/f := by linarith only [h₁,h₂]
+    rw [mul_max_of_nonneg _ _ hp.le,mul_zero]
+    exact max_le C.degree ((mul_le_mul_of_nonneg_left h₃ hp.le).trans
+      ((mul_div_cancel₀ j hp.ne').le.trans hn))
+  refine ⟨d,lt_min hd hv,ht,hn',?_⟩
+  rcases min_choice D (voteWidth j f) with h₁|h₁
+  · change d = D at h₁
+    rw [h₁]
+    exact hc.1
+  · change d = voteWidth j f at h₁
+    rw [h₁]
+    exact h _ hw
+end Iris71.Dual
+end
+
 /- IrisAxisPayment -/
 section
 set_option maxHeartbeats 1250000
@@ -1290,14 +1366,14 @@ variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv 
 theorem Host.axis_paid {tick : ℕ} (q : Host c E P true z g s t Γ h I D sh cv)
     (p : PlaneLaw P F d) (hy : 1 ≤ planeY F) (ht : c.Tangent)
     {x f : ℚ} (hx : 0 ≤ x) (hf : f = Plane.fee θ (planeX F) (planeY F))
-    (h₆ : f/Plane.a θ+1 ≤ tick) (hb : x*z.N ≤ B*f) : c.AxisPaid z tick x := by
+    (h₆ : f/θ+1 ≤ tick) (hb : x*z.N ≤ B*f) : c.AxisPaid z tick x := by
   apply q.alloc.axis_parent q.frame ht q.charged.samples hx hb
   intro i hi r hr
   obtain ⟨J,Γ',s',a,he,hl,_⟩ := q.panels i hi hr.1
   have hs := q.alloc.cart i hi hr.1
   rw [he] at hs ⊢
   have hje := projected_dimension a.prime a.size a.seeds true
-  exact (a.reads p.prime (hl p.mem) p.free hy).axis q.frame hs hr
+  exact (a.reads p.prime (hl p.mem) p.free hy).tightAxis q.frame hs hr
     (by exact_mod_cast p.xy) (by exact_mod_cast hy) (surfaceN_nn hje.le)
     (projected_N a.prime a.size a.seeds true) hf h₆
 end Iris71.Geo
@@ -1322,7 +1398,7 @@ def TinyLinear : Prop :=
     dim (planeIdeal P) = 3 → PlaneLaw P F 1 → InGraph P F H →
     1 ≤ planeA F → 1 ≤ planeB F → planeA F ≤ 11000 → planeB F ≤ 2000 →
     0 < tinyFee (planeX F) (planeY F) →
-    Γ.card ≤ (if planeY F = 2 then 14000 else 400000) * (2130706433*planeB F+30100)
+    Γ.card ≤ (if planeY F = 2 then 14400 else 400000) * (2130706433*planeB F+30100)
 end Iris71.Geo.Radial
 end
 end
@@ -1493,7 +1569,7 @@ theorem Host.vote_apply (q : Host c E P true z g s t Γ h I D sh cv)
 theorem Host.tiny_front (q : Host c E P true z g s t Γ h I D sh cv)
     (he : 1496/100 ≤ E) (hv : dim (planeIdeal P) = 3)
     (p : PlaneLaw P F 1) (hy : 1 ≤ planeY F)
-    (hc : Γ.card ≤ 14000*(2130706433*planeB F+30100)) : Outcome c A₀ P z := by
+    (hc : Γ.card ≤ 14400*(2130706433*planeB F+30100)) : Outcome c A₀ P z := by
   apply q.small_front
   have b := q.axis_bounds he hv p hy
   have hi := q.axisI

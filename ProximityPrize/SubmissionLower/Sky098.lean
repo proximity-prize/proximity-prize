@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.Sky097
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisHollowStatic -/
@@ -510,7 +510,7 @@ variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
 variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
 variable {family : Family} {top ρ : ℕ}
 theorem Host.drowsy_proper (q : Host c E Z₀ false z g s t Γ h I D sh cv)
-    (hd : z.N*Census.scale+debit z ≤ Γ.card) (hl : c.L₂ ≤ 272924)
+    (hd : z.N*Census.scale+debit z ≤ Γ.card) (hl : c.L₂ ≤ 272964)
     (hv : dim (planeIdeal Z₀) = 3) (p : PlaneLaw Z₀ F d)
     (hy : 1 ≤ planeY F) (ha : 1 ≤ planeA F) (hb : planeB F = 0)
     (hg : z.G ≤ 530) (hn : ParentProbe Z₀ F) : Outcome c A₀ Z₀ z := by
@@ -526,7 +526,7 @@ theorem Host.drowsy_proper (q : Host c E Z₀ false z g s t Γ h I D sh cv)
     (high_direct hi hm hh (depth_order q.parent.size) hv₀ he.le)
   have hk : (1:ℚ)/100 ≤ reciprocal (c.L₂*z.G) := by
     apply le_trans _ (reciprocal_anti
-      (mul_le_mul (show (c.L₂:ℚ) ≤ 272924 by exact_mod_cast hl) hg q.charged.degree (by norm_num)))
+      (mul_le_mul (show (c.L₂:ℚ) ≤ 272964 by exact_mod_cast hl) hg q.charged.degree (by norm_num)))
     norm_num [reciprocal,max_def,min_def]
   have hu' := (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hk q.charged.samples)
     Census.scale_pos.le).trans (hu.trans (mul_le_mul_of_nonneg_left

@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.Arc033
-set_option Elab.async true
+set_option Elab.async false
 set_option autoImplicit false
 section
 /-! Start with a factor above the uniform price. Prefer an index at least five so all higher-index exceptions cost at most the uniform price in the remaining case. -/
@@ -159,13 +159,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178382 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178382) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178373 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178373) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178382 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178373 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178382 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178382 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178373 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178373 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -230,7 +230,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178382 ∧
+    ∃ s : Finset I,s.card=178373 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -238,8 +238,8 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178382 ≤ altitude d H)
-    (hd : d ≤ 132054) (ht : Fits fam d) :
+    (hh : (H.totalDegree+Raw.index H)*178373 ≤ altitude d H)
+    (hd : d ≤ 132038) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (220+H.totalDegree) (95+Raw.index H) := by
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh g.seed.ne
@@ -313,13 +313,13 @@ open Tests
 
 structure GridCertificate (d b u n : ℕ) : Prop where
   tall : Below b u (220+b) (95+u) n
-  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178382 →
+  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178373 →
     ∃ a w m e δ,Meter b u a w m e δ ∧ Gain d L b u a w m e δ ∧ Below b u (a+b) (w+u) n
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
-    (hd : d ≤ 132054) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178382 ≤ altitude d H
+    (hd : d ≤ 132038) (hf : Fits fam d) : False := by
+  by_cases he : (H.totalDegree+Raw.index H)*178373 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)

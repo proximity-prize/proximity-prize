@@ -4,10 +4,10 @@ import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterCensusModel71 -/

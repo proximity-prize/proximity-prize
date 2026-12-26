@@ -11,7 +11,7 @@ import Mathlib.Tactic.Linarith
 
 /- The order-three pivot is shared by both interpolation problems. -/
 set_option linter.unusedSectionVars false
-set_option Elab.async true
+set_option Elab.async false
 /- PivotCount71 -/
 section
 set_option autoImplicit false

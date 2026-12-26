@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 section Facet
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 3400000
 set_option maxRecDepth 24000
 noncomputable section
@@ -113,7 +113,7 @@ end Facet
 
 section FacetPrice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 3400000
 set_option maxRecDepth 24000
 noncomputable section

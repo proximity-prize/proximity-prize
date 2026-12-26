@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Frost093
 import ProximityPrize.SubmissionLower.Sky061
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasStaticRate71 -/
@@ -23,8 +23,8 @@ variable {c : Phase} {P : Ideal R} {i j : ℕ}
 theorem large_num {b x y u v : ℚ}
     (hb : 1 ≤ b) (he : Link.c θ*b ≤ x)
     (hk : y ≤ 16*x^3/Dual.V^2)
-    (hi : u ≤ 65501/4*y+b^2) (hj : v ≤ 65500^2*y) :
-    u + v ≤ (4*131000^2+400520)/Dual.V^2*x^3 := by
+    (hi : u ≤ 65555/4*y+b^2) (hj : v ≤ 65554^2*y) :
+    u + v ≤ (4*131108^2+400520)/Dual.V^2*x^3 := by
   have hh := pow_le_pow_left₀ (mul_nonneg (Link.c_pos Dual.slope).le
     (zero_le_one.trans hb)) he 3
   have hx : b^2 ≤ b^3 := by nlinarith [mul_le_mul_of_nonneg_right hb (sq_nonneg b)]
@@ -70,7 +70,7 @@ variable {c : Phase} {P : Ideal R} {i j : ℕ}
 theorem physical_surface (he : includeRaw H = fromJet f)
     (hp : J.IsPrime) (hd : dim J = 2) (hq : J = Ideal.span {f})
     (hw : 0 < degreeOf 2 f) (hl : staticFee slots (fromJet f) ≤ 217600)
-    (pk : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
+    (pk : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, aeval (point g s z) (fromJet f) = 0) :
     (Γ.card:ℚ) ≤ staticCoefficient*staticFee slots (fromJet f)^3 := by
   let test z := aeval (point g s z) (pderiv 2 (includeRaw H)) = 0
@@ -100,7 +100,7 @@ theorem physical_surface (he : includeRaw H = fromJet f)
   exact_mod_cast (card_filter_add_card_filter_not test).symm
 theorem large_static (hp : Parent P false) (q : JetLaw P f i j) (he : includeRaw H = fromJet f)
     (hw : 0 < degreeOf 2 f) (hl : staticFee slots (fromJet f) ≤ 217600)
-    (pk : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
+    (pk : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t)
     (hz : On g s P Γ) :
     (Γ.card:ℚ) ≤ staticCoefficient*staticFee slots (fromJet f)^3 :=
   physical_surface he (hp.prime.comap fromJet) (show dim (jetIdeal P) = 2 from hp.jets)
@@ -305,11 +305,11 @@ theorem jet_sites (hz : ∀ z ∈ Γ, aeval (jets g s z) f = 0) :
 theorem visible_proper (hp : Prime f) (hw : 0 < degreeOf 2 f)
     (he : includeRaw H = fromJet e) (hc : Bound H (extent f) (depth f) ![0,0])
     (hq : ¬f ∣ Q) (hd : Q.totalDegree ≤ 500) (hm : e = f ∨ e = Q)
-    (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
+    (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ,aeval (jets g s z) f = 0)
     (ht : ∀ z ∈ Γ,aeval (jets g s z) Q = 0)
     (hv : ∀ z ∈ Γ,visible e (jets g s z)) :
-    (Γ.card:ℚ) ≤ 65501*500*(16*staticFee slots (fromJet f)^3/V^2) := by
+    (Γ.card:ℚ) ≤ 65555*500*(16*staticFee slots (fromJet f)^3/V^2) := by
   have hi := Ideal.isPrime_span_singleton_of_prime hp
   have hn := surf_dim hp
   have hu : Q ∉ Ideal.span {f} := fun he => hq (Ideal.mem_span_singleton.mp he)
@@ -319,7 +319,7 @@ theorem visible_proper (hp : Prime f) (hw : 0 < degreeOf 2 f)
   have hl : ProperList [M] := by simpa [ProperList] using hgood
   have hw' := depth_live hw
   have he' : depth f ≤ extent f := le_max_right ..
-  have hc' : ∀ I ∈ L, mass (jets g s) Γ 1 I ≤ 65501 * mixed I [M] := by
+  have hc' : ∀ I ∈ L, mass (jets g s) Γ 1 I ≤ 65555 * mixed I [M] := by
     intro I h
     obtain ⟨hi',hj,hq',hd'⟩ := hL.has I h
     apply visible_curve hw' he' he hc hi' hd' _ hg hh hs hv
@@ -363,8 +363,8 @@ theorem size_floor (hw : 0 < degreeOf 2 f) : (1:ℚ) ≤ f.totalDegree := by
   exact_mod_cast (show 1 ≤ f.totalDegree from hw.trans_le (degreeOf_le_totalDegree ..))
 theorem trim_nums {b x u v : ℚ} (ha : 75184 ≤ a) (hb : 1 ≤ b)
     (he : Link.c θ*b ≤ x)
-    (h : (u ≤ 65501/4*(16*x^3/V^2) + b^2 ∧ v ≤ a*(a+1:ℚ)*(4*x^3/V^2)) ∨
-       (u ≤ 546000*b^2 ∧ v ≤ 65501*500*(16*x^3/V^2))) :
+    (h : (u ≤ 65555/4*(16*x^3/V^2) + b^2 ∧ v ≤ a*(a+1:ℚ)*(4*x^3/V^2)) ∨
+       (u ≤ 546000*b^2 ∧ v ≤ 65555*500*(16*x^3/V^2))) :
     u + v ≤ trimRate a*x^3 := by
   have hh := pow_le_pow_left₀ (mul_nonneg (Link.c_pos Dual.slope).le
     (zero_le_one.trans hb)) he 3
@@ -376,15 +376,15 @@ theorem trim_nums {b x u v : ℚ} (ha : 75184 ≤ a) (hb : 1 ≤ b)
   norm_num [trimRate,Link.c,θ,V] at hh h ⊢
   rcases h with h | h <;> linarith only [h.1,h.2,hh,hx,sq_nonneg b,hr]
 theorem proper_num {x : ℚ} (ha : 75184 ≤ a) (hx : 0 ≤ x) :
-    65501*500*(16*x^3/V^2) ≤ a*(a+1:ℚ)*(4*x^3/V^2) := by
+    65555*500*(16*x^3/V^2) ≤ a*(a+1:ℚ)*(4*x^3/V^2) := by
   have hy : (75184:ℚ) ≤ a := by exact_mod_cast ha
-  have hz : (65501*2000:ℚ) ≤ a*(a+1:ℚ) := by nlinarith
+  have hz : (65555*2000:ℚ) ≤ a*(a+1:ℚ) := by nlinarith
   have hh := mul_le_mul_of_nonneg_right hz (show 0 ≤ 4*x^3/V^2 by positivity)
   exact le_trans (le_of_eq (by ring)) hh
 theorem regular_price (hD : D.g = g) (hs : Γ ⊆ D.labels) (hw : Dew71.Window D a)
     (hf : staticFee slots (fromJet f) < 11) (hp : Prime f) (hv : 0 < degreeOf 2 f)
     (he : includeRaw H = fromJet f)
-    (hg : Geo.Packet g s D.labels h) (hh : h ≤ 5391)
+    (hg : Geo.Packet g s D.labels h) (hh : h ≤ 5411)
     (hz : ∀ z ∈ Γ,aeval (jets g s z) f = 0) (hb : ∀ z ∈ Γ,aeval (jets g s z) (pderiv 2 f) ≠ 0) :
     (Γ.card:ℚ) ≤ a*(a+1:ℚ)*(4*staticFee slots (fromJet f)^3/V^2) := by
   rcases regular_fork hD hs hw hf hp hv he hz hb with ⟨Q,hq,hd,ht⟩ | hu
@@ -419,7 +419,7 @@ local notation "bX" => algebraMap (Polynomial L) BaseField
 local notation "x₀" => (2:BaseField)⁻¹
 theorem raw_price (hD : D.g = g) (hs : Γ ⊆ D.labels) (hw : Dew71.Window D a)
     (hf : staticFee slots (fromJet f) < 11) (hp : Prime f) (hv : 0 < degreeOf 2 f)
-    (he : includeRaw H = fromJet f) (hg : Geo.Packet g s D.labels h) (hh : h ≤ 5391)
+    (he : includeRaw H = fromJet f) (hg : Geo.Packet g s D.labels h) (hh : h ≤ 5411)
     (hz : ∀ z ∈ Γ,aeval (jets g s z) f = 0) :
     (Γ.card:ℚ) ≤ trimRate a * staticFee slots (fromJet f)^3 := by
   let test z := aeval (jets g s z) (pderiv 2 f) = 0
@@ -442,7 +442,7 @@ theorem raw_price (hD : D.g = g) (hs : Γ ⊆ D.labels) (hw : Dew71.Window D a)
   have hl₁ := regular_price hD (hW.trans hs) hw hf hp hv he hg hh
     (fun z h => hz z (hW h)) (fun z h => (mem_filter.mp h).2)
   have hm := hl₀.trans (add_le_add_left
-    (mul_le_mul_of_nonneg_left (large_stage hv) (show (0:ℚ) ≤ 65501/4 by norm_num)) _)
+    (mul_le_mul_of_nonneg_left (large_stage hv) (show (0:ℚ) ≤ 65555/4 by norm_num)) _)
   refine le_trans (le_of_eq ?_) (trim_nums hw.allow (size_floor hv) (static_width_bound f)
     (Or.inl ⟨hm,hl₁⟩))
   exact_mod_cast (card_filter_add_card_filter_not test).symm
@@ -676,26 +676,26 @@ local notation "bX" => algebraMap (Polynomial L) BaseField
 local notation "x₀" => (2:BaseField)⁻¹
 open Iris71.Certificate.Data
 theorem static_choice (p : Geo.Packet g s t h)
-    (hw : (h ≤ 1485 ∧ a = 75898) ∨ (h ≤ 5391 ∧ a = 83708)) :
+    (hw : (h ≤ 1467 ∧ a = 75898) ∨ (h ≤ 5411 ∧ a = 83784)) :
     ∃ D : Dew71.Family, D.g = g ∧ D.labels = t ∧ Dew71.Window D a := by
-  obtain ⟨r,B,U,F,b,q,hm,hd,ht⟩ := p
-  let m := if a = 75898 then 18969 else 20922
+  obtain ⟨r,B,U,F,b,q,hm,hd,ht,_⟩ := p
+  let m := if a = 75898 then 18969 else 20941
   have hl : 18969 ≤ m := by unfold m;split <;> decide
-  have hu : m ≤ 20922 := by unfold m;split <;> decide
-  have hf : ∀ {z}, z ∈ t → (g z).natDegree ≤ 94619+2*m := by
+  have hu : m ≤ 20941 := by unfold m;split <;> decide
+  have hf : ∀ {z}, z ∈ t → (g z).natDegree ≤ 94601+2*m := by
     intro z hz
     refine (q.degree z hz).trans ?_
     unfold m
     split <;> omega
-  have htight : ∀ {z}, z ∈ t → (g z).natDegree ≤ 136462 := by
+  have htight : ∀ {z}, z ∈ t → (g z).natDegree ≤ 136482 := by
     intro z hz
     exact (q.degree z hz).trans (by omega)
   refine ⟨⟨r,g,t,ht,hm,m,hl,hu,hf,q.inj,htight⟩,rfl,rfl,?_⟩
-  change (m = 18969 ∧ a = 75898) ∨ (m = 20922 ∧ a = 83708)
+  change (m = 18969 ∧ a = 75898) ∨ (m = 20941 ∧ a = 83784)
   unfold m
   split <;> omega
 theorem static_prices {Q : Iris71.Motion} (p : Geo.Packet g s t h) (hh : Tuning c h)
-    (hw : (h ≤ 1485 ∧ a = 75898) ∨ (h ≤ 5391 ∧ a = 83708))
+    (hw : (h ≤ 1467 ∧ a = 75898) ∨ (h ≤ 5411 ∧ a = 83784))
     (hl : Q.L = 11) (hq : 0 ≤ Q.A) (ha : trimRate a ≤ Q.A * Census.scale) :
     StaticPrices Q g s t := by
   obtain ⟨D,hD,rfl,hw'⟩ := static_choice p hw
@@ -709,15 +709,15 @@ theorem static_prices {Q : Iris71.Motion} (p : Geo.Packet g s t h) (hh : Tuning 
   exact hh'.trans (mul_le_mul_of_nonneg_right ha (pow_nonneg hn _))
 theorem static_first (p : Geo.Packet g s t h) (hh : Tuning Dual.first h) :
     StaticPrices cfg880G g s t := by
-  have hl : h ≤ 1485 := by
+  have hl : h ≤ 1467 := by
     have h₀ := hh.value
-    change 36451+h ≤ 37936 at h₀
+    change 36469+h ≤ 37936 at h₀
     omega
   exact static_prices (a:=75898) p hh (.inl ⟨hl,rfl⟩) rfl
     (by norm_num [cfg880G]) (by norm_num [cfg880G,trimRate,V,Census.scale])
 theorem static_second (p : Geo.Packet g s t h) (hh : Tuning Dual.second h) :
     StaticPrices cfg1080G g s t :=
-  static_prices (a:=83708) p hh (.inr ⟨hh.high,rfl⟩) rfl
+  static_prices (a:=83784) p hh (.inr ⟨hh.high,rfl⟩) rfl
     (by norm_num [cfg1080G]) (by norm_num [cfg1080G,trimRate,V,Census.scale])
 end Iris71.Geo.Ruling
 end

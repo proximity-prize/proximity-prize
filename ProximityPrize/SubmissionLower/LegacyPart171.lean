@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.LegacyPart047
 import ProximityPrize.SubmissionLower.LegacyPart068
 import ProximityPrize.SubmissionLower.LegacyPart170
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

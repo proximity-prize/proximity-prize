@@ -1,9 +1,10 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky102
+import ProximityPrize.SubmissionLower.CropPole
 import ProximityPrize.SubmissionLower.North046
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 noncomputable section
@@ -12,8 +13,8 @@ open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry MvPolynomial
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 def SupplyPrice7101 : Prop :=
   ∀ {g : Decoders} {w : K} {t : Finset K} {h A B : ℕ},
-  Packet g w t h → 972 ≤ h → h ≤ 5391 → 0 < A → A < p7000 → 0 < B → B < p7000 →
-  ((57937429/100000000:ℚ) - 153808049/(1000000*h) -
+  Packet g w t h → 964 ≤ h → h ≤ 5411 → 0 < A → A < p7000 → 0 < B → B < p7000 →
+  ((57711357/100000000:ℚ) - 155520726/(1000000*h) -
     (12814346/100000000)*(88021/A+88021/B)) * (h*88021) * (A*B*15356474362984) ≤
    ∑ i ∈ Finset.range (horizon h), (Module.finrank Ω (layers g w t h A B i) : ℚ)
 end Iris71.Geo.Radial
@@ -89,7 +90,7 @@ variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 variable {f : MvPolynomial (Fin 2) Ω} {E b : ℕ} {v : ℚ}
 theorem Fits.measure (p : Fits r q h) (v₀ : ValuePrice) (v₁ : NarrowValue)
-    (pk : Packet g s t h) (hl : 972 ≤ h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
+    (pk : Packet g s t h) (hl : 964 ≤ h) (hh : h ≤ 5411) (hs : Γ ⊆ t)
     (hp : 0 < m) (hf : f ≠ 0) (he : degreeOf 0 f ≤ E) (hd : degreeOf 1 f ≤ d)
     (hc : ∀ z ∈ Γ, f ∈ thick ![point g s z 3,point g s z 0] m)
     (hb : 0 < b) (ht : r.μ*p7000*b < (Γ.card:ℚ)) (hk : (E:ℚ) ≤ p7000*b*v) :
@@ -360,10 +361,10 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 theorem cover_steps (h n i j : ℕ) :
-    ∃ m : ℕ, n+1 ≤ 3*h*(i+j)+(47313+h)*m ∧
-      (0 < m → 3*h*(i+j)+(47313+h)*(m-1) < n+1) := by
-  have ex : ∃ m : ℕ, n+1 ≤ 3*h*(i+j)+(47313+h)*m := by
-    exact ⟨n+1,le_trans (Nat.le_mul_of_pos_left _ (show 0 < 47313+h by omega))
+    ∃ m : ℕ, n+1 ≤ 3*h*(i+j)+(47304+h)*m ∧
+      (0 < m → 3*h*(i+j)+(47304+h)*(m-1) < n+1) := by
+  have ex : ∃ m : ℕ, n+1 ≤ 3*h*(i+j)+(47304+h)*m := by
+    exact ⟨n+1,le_trans (Nat.le_mul_of_pos_left _ (show 0 < 47304+h by omega))
       (Nat.le_add_left ..)⟩
   refine ⟨Nat.find ex,Nat.find_spec ex,?_⟩
   intro h₀
@@ -373,10 +374,10 @@ theorem LayerCaps.vpos (a : LayerCaps q i j d w A B τ) (p : Fits r q h) :
   have hp : 0 < (q.b:ℚ) := by exact_mod_cast p.b
   exact nonneg_of_mul_nonneg_right (le_trans (by positivity) (a.height p)) hp
 theorem LayerCaps.finish (a : LayerCaps q i j d w A B τ) (p : Fits r q h)
-    (hc : n+1 ≤ 3*h*(i+j)+(47313+h)*m)
+    (hc : n+1 ≤ 3*h*(i+j)+(47304+h)*m)
     (hm : 0 < m → (m:ℚ) ≤ (r.L+r.α)*sizesAt q d w A B j τ 0 + r.β*boundV q i j τ) :
     (n+1:ℚ) ≤ (3*h:ℚ)*envelope r q i j τ := by
-  have h₀ : (n+1:ℚ) ≤ (3*h:ℚ)*(i+j)+(47313+h:ℚ)*m := by exact_mod_cast hc
+  have h₀ : (n+1:ℚ) ≤ (3*h:ℚ)*(i+j)+(47304+h:ℚ)*m := by exact_mod_cast hc
   have hp := a.vpos p
   have hs : 0 ≤ r.L+r.α := add_nonneg p.Lpos.le p.α
   have h₁ : (m:ℚ) ≤ (r.L+r.α)*boundX q i j τ+r.β*boundV q i j τ := by
@@ -420,7 +421,7 @@ theorem order_price (v : ValuePrice) (v₁ : NarrowValue) : OrderPrice := by
   intro hpos
   have hw : w/2 < p7000 := by have := c.index;unfold p7000;omega
   obtain ⟨f,hf,hb,hV⟩ := l.vertical_sweep hD hn hw (show (vertical F Q).rootMultiplicity G = j from rfl)
-    (show 3*h ≤ 47313+h by omega) (hstep hpos)
+    (show 3*h ≤ 47304+h by omega) (hstep hpos)
   have h₀ : ∀ k, degreeOf k f ≤ sizesAt (tray F A B) d' w A' B' j (vertical F Q).natDegree k := hb
   obtain ⟨hc,he,hd⟩ := collapse_bounds hf ((h₀ 1).trans_lt (c.first_bound u))
   refine u.measure v v₁ pk hl hh hs hpos hc
@@ -537,27 +538,46 @@ open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K}
 variable {a h : ℕ} {w : K} {U : Submodule L Source2}
 variable {A₀ B₀ : ℕ}
-def fund (A₀ B₀ h : ℕ) :=
-  balance h 64555 178382 (131071+h) 88021 28892 28892 (28892/2) 0 0 A₀ B₀
+-- Include the gain from omitting terms near the boundary of the ambient support.
+def fund (A₀ B₀ h : ℕ) : ℤ :=
+  balance h 64555 178373 (131071+h) 88021 28892 28892 (28892/2) 0 0 A₀ B₀ +
+    ((A₀:ℤ)+1)*(B₀+1)*(6607022812421792383-3055804369439330*h)
+theorem crop_value (h : ℕ) (hi : h ≤ 5411) :
+    Atlas71.Crop.rebate 64555 88021 28892 4747 (131071+h-2*h) (64555*178373) 0 =
+    36 * (6607022812421792383-3055804369439330*(h:ℤ)) + 12 := by
+  have hc : Fintype.card I = 262144 := Fintype.card_fin _
+  unfold Atlas71.Crop.rebate Atlas71.Crop.locBase Atlas71.Crop.ambBase
+  rw [hc]
+  push_cast [Nat.cast_sub (show 2*h ≤ 131071+h by omega)]
+  ring
 structure Donor (A₀ B₀ : ℕ) (g : Decoders) (w : K) (t : Finset K) (h : ℕ) (U : Submodule L Source2) : Prop where
-  lo : 972 ≤ h
-  hi : h ≤ 5391
+  lo : 964 ≤ h
+  hi : h ≤ 5411
   rank : fund A₀ B₀ h ≤ (finrank L (layer A₀ B₀ U h 0) : ℤ)
   contact : ∀ i < horizon h, ∀ P ∈ layer A₀ B₀ U h i, ∀ z ∈ t,
-    ∀ a b m : ℕ, (47313+h)*m + 3*h*(a+b) ≤ i →
+    ∀ a b m : ℕ, (47304+h)*m + 3*h*(a+b) ≤ i →
       OrderAt (specialize (mixed a b P) (z-w)) (liftPoly (g z)) (m+1)
 theorem obtain_donor (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178382 ≤ (marks r (g z)).card)
+    (agree : ∀ z ∈ t, 178373 ≤ (marks r (g z)).card)
     (ha₀ : A₀ < K1.p) (hb₀ : B₀ < K1.p)
-    (lo : a+972 ≤ B.natDegree) (hi : B.natDegree ≤ a+5391) :
+    (lo : a+964 ≤ B.natDegree) (hi : B.natDegree ≤ a+5411) :
     ∃ U, Donor A₀ B₀ g w t (B.natDegree-a) U := by
   let h := B.natDegree-a
-  have hlo : 972 ≤ h := by unfold h; omega
-  have hhi : h ≤ 5391 := by unfold h; omega
+  have hlo : 964 ≤ h := by unfold h; omega
+  have hhi : h ≤ 5411 := by unfold h; omega
   obtain ⟨Dpole,⟨Crt⟩,hnode,hres⟩ := Paired7101.charts c (c:=h) (Nat.sub_le _ _)
   let word : I → L := fun i => algebraMap K L (r i)
-  refine ⟨allowed Crt word,hlo,hhi,physical_rank (by omega)
-    (by change h < 2130706433;omega) Dpole Crt word 64555 178382 _ 88021 28892 28892 (28892/2) 0 0 A₀ B₀,?_⟩
+  refine ⟨allowed Crt word,hlo,hhi,?_,?_⟩
+  · have hbound := Atlas71.Crop.Diag.physical_rank_up (by omega : 0 < h)
+      (by change h < 2130706433; omega) Dpole Crt word 64555 178373 (131071+h)
+      88021 28892 0 0 A₀ B₀ 4747
+      (by decide) (by decide) (by decide) (by omega) (by omega)
+    have hr := crop_value h hhi
+    rw [hr] at hbound
+    change fund A₀ B₀ h ≤ (finrank L (layer A₀ B₀ (allowed Crt word) h 0) : ℤ)
+    unfold fund layer allowed horizon
+    rw [Nat.sub_zero]
+    linarith only [hbound,show 0 ≤ ((A₀:ℤ)+1)*(B₀+1) by positivity]
   intro i hi P hP z hz u v m hm
   have hdeg : (liftPoly (g z)).natDegree ≤ 131071+h := by
     rw [liftPoly,Polynomial.natDegree_map]
@@ -570,7 +590,7 @@ theorem obtain_donor (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
     dsimp only [liftPoly,nodeL,word]
     rw [Polynomial.eval_map_apply,he]
   obtain ⟨ha,⟨hp,h₀⟩,h₁⟩ := hP
-  apply two_order (τ:=47313+h) (a:=u) (b:=v) (v:=i) (r:=0) (l:=0) ha
+  apply two_order (τ:=47304+h) (a:=u) (b:=v) (v:=i) (r:=0) (l:=0) ha
     (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz) hit (hres z hz)
     hnode h₀ h₁ le_rfl le_rfl
   · omega
@@ -583,14 +603,14 @@ open scoped Classical
 variable {i m b : ℕ} {P : Source2} {z : K} {d : Fin 5 →₀ ℕ}
 theorem Donor.tag_support (s : Donor A₀ B₀ g w t h U) (hi : i < horizon h) (hp : P ∈ layer A₀ B₀ U h i)
     (hz : z ∈ t) (ht : tailSize d = m)
-    (hm : (47313+h)*headSize d + 3*h*(m+a+b) ≤ i)
+    (hm : (47304+h)*headSize d + 3*h*(m+a+b) ≤ i)
     (hd : d ∈ (around (physicalPoint g w z) (entry (mixed a b P))).support) : False := by
   have hx : i < 6*p7000 := hi.trans (small_height s.hi)
   have hh : 6 ≤ 3*h := by have := s.lo;omega
   induction m generalizing a b d with
   | zero =>
     have hm' : headSize d < p7000 := by
-      have h₀ := Nat.mul_le_mul_right (headSize d) (by omega : 6 ≤ 47313+h)
+      have h₀ := Nat.mul_le_mul_right (headSize d) (by omega : 6 ≤ 47304+h)
       omega
     exact jet_support ht rfl hm' (s.contact i hi P hp z hz a b _ (by simpa using hm)) hd
   | succ m ih =>
@@ -614,7 +634,7 @@ theorem Donor.tag_support (s : Donor A₀ B₀ g w t h U) (hi : i < horizon h) (
         rw [show m+a+(b+1)=m+1+a+b by omega];exact hm
 theorem Donor.level_order (s : Donor A₀ B₀ g w t h U) (hi : i < horizon h) (hp : P ∈ layer A₀ B₀ U h i)
     (hz : z ∈ t) :
-    WOrd (loadWeights (47313+h) (3*h)) (physicalPoint g w z) (entry P) (i+1) := by
+    WOrd (loadWeights (47304+h) (3*h)) (physicalPoint g w z) (entry P) (i+1) := by
   intro d hd
   rw [weight_formula]
   by_contra! hc
@@ -641,7 +661,7 @@ open scoped Classical
 variable {A B h i : ℕ} {U : Submodule L Source2}
 variable {g : Decoders} {w : K} {t : Finset K}
 def estimate (h A B : ℕ) : ℤ :=
-  A * (B:ℤ)*(783135738549456708*h-207901144242351017044) -
+  A * (B:ℤ)*(780079934180017378*h-210216156252451113741) -
     ((A:ℤ)+B)*h*15246162770275635472367
 theorem earned (h A B : ℕ) :
     estimate h (A+1) (B+1) ≤ fund A B h := by
@@ -652,7 +672,7 @@ theorem earned (h A B : ℕ) :
   linarith only [mul_le_mul_of_nonneg_left loss
     (show 0 ≤ ((A:ℤ)+1+(B+1))*h by positivity)]
 theorem estimate_rat (hh : 0 < h) (ha : 0 < A) (hb : 0 < B) :
-    ((57937429/100000000:ℚ) - 153808049/(1000000*h) -
+    ((57711357/100000000:ℚ) - 155520726/(1000000*h) -
       (12814346/100000000)*(88021/A+88021/B)) * (h*88021) * (A*B*15356474362984) ≤
        (estimate h A B:ℚ) := by
   unfold estimate
@@ -1086,21 +1106,21 @@ variable {g : Decoders} {w : K}
 variable {a b u v r c : ℚ}
 variable {μ : ℚ}
 open Koala7014.IsolatedJet22J (Kcost1 lamMode1 n7014)
-def weight (h : ℕ) : ℚ := (36451+h)/((129/1000)*p7000:ℚ)
+def weight (h : ℕ) : ℚ := (36469+h)/((129/1000)*p7000:ℚ)
 theorem weight_nn (h : ℕ) : 0 ≤ weight h := by unfold weight; positivity
 theorem radius_eq (h d m : ℕ) : radius h d m = weight h * d / m := by
   rw [radius,weight,div_mul_eq_mul_div,div_div_eq_mul_div]
   ring
-theorem lam_d (h d : ℕ) : lamMode1 178382 (131071+h) (d,0,0,0) = (36451+h)*d := by
-  have ht : 262144 + (131071+h) - 2*178382 = 36451+h := by omega
+theorem lam_d (h d : ℕ) : lamMode1 178373 (131071+h) (d,0,0,0) = (36469+h)*d := by
+  have ht : 262144 + (131071+h) - 2*178373 = 36469+h := by omega
   unfold lamMode1 n7014
   rw [ht,Nat.sub_zero,mul_zero,add_zero]
 theorem eps (hl : weight h*d < 1) :
-    1000 * lamMode1 178382 (131071+h) (d,0,0,0) < 129 * p7000 := by
+    1000 * lamMode1 178373 (131071+h) (d,0,0,0) < 129 * p7000 := by
   rw [weight,div_mul_eq_mul_div] at hl
   rw [lam_d]
   have hp : (0:ℚ) < p7000 := by norm_num [p7000]
-  have hr : (1000:ℚ)*((36451+h)*d) < 129*p7000 := by
+  have hr : (1000:ℚ)*((36469+h)*d) < 129*p7000 := by
     have hv := (div_lt_iff₀ (by positivity)).mp hl
     norm_num [p7000] at hv ⊢
     linarith
@@ -1126,7 +1146,7 @@ theorem ceil_price {D N : ℕ} (hn : 0 < N) (hd : N ≤ D) (hu : u < 1)
   change (A:ℚ)*_ ≤ _
   linarith only [hb,hc,hj,mul_nonneg (Nat.cast_nonneg (α:=ℚ) D) hx.le]
 theorem val_price (hl : weight h*d < 1) :
-    (Kcost1 178382 (131071+h) (d,0,0,0):ℚ) ≤ 10000*cost (weight h*d) := by
+    (Kcost1 178373 (131071+h) (d,0,0,0):ℚ) ≤ 10000*cost (weight h*d) := by
   have hx := eps hl
   unfold Kcost1
   dsimp only
@@ -1297,14 +1317,14 @@ variable {μ : ℚ}
 open Quartz71.Curve (Model Family selectedJet value)
 open Koala7014.IsolatedJet22J (Kcost1 lamMode1)
 theorem num_bound (hl : weight h*d < 1)
-    (h₀ : 10000 * Δ.card ≤ 10000*d + 10000*e + Kcost1 178382 (131071+h) (d,0,0,0)*d*e) :
+    (h₀ : 10000 * Δ.card ≤ 10000*d + 10000*e + Kcost1 178373 (131071+h) (d,0,0,0)*d*e) :
     (Δ.card:ℚ) ≤ cost (weight h*d)*(e*(d:ℚ)) + (e+(d:ℚ)) := by
   have hn : 10000 * (Δ.card:ℚ) ≤ 10000*d + 10000*e +
-      (Kcost1 178382 (131071+h) (d,0,0,0):ℚ)*d*e := by exact_mod_cast h₀
+      (Kcost1 178373 (131071+h) (d,0,0,0):ℚ)*d*e := by exact_mod_cast h₀
   have hd := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (val_price hl)
     (Nat.cast_nonneg d)) (Nat.cast_nonneg e)
   linarith only [hd,hn]
-theorem simple_bound (pk : Packet g w Γ h) (lo : 972 ≤ h) (hi : h ≤ 5391)
+theorem simple_bound (pk : Packet g w Γ h) (lo : 964 ≤ h) (hi : h ≤ 5411)
     (hs : Δ ⊆ Γ) (hf : f ≠ 0) (hl : weight h*depth f < 1)
     (hv : ∀ z ∈ Δ, aeval (pair g w z) f = 0) :
     (Δ.card:ℚ) ≤ cost (weight h*depth f)*area f + (length f+depth f) := by
@@ -1326,7 +1346,7 @@ theorem simple_bound (pk : Packet g w Γ h) (lo : 972 ≤ h) (hi : h ≤ 5391)
     funext i
     fin_cases i <;> rfl
   refine num_bound (d:=degreeOf 1 f) (e:=degreeOf 0 f) hl ?_
-  have hp : 1000 * lamMode1 178382 (131071 + M.overhead.toNat) (degreeOf 1 f,0,0,0) < 129*p7000 := by
+  have hp : 1000 * lamMode1 178373 (131071 + M.overhead.toNat) (degreeOf 1 f,0,0,0) < 129*p7000 := by
     simpa only [M,Int.toNat_natCast] using eps (d:=degreeOf 1 f) hl
   have ht := Quartz71.Curve.value_plane M G (by simp [M]) (by simp [M]; omega) hs hn h₁ h₂ hd ha
     he (Nat.le_succ _) (below_p hl) hp le_rfl (fun z hz => hf _ (by rw [hy];exact hv z hz))

@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.Frost085
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasDewOrder71 -/
@@ -161,7 +161,7 @@ open Matrix Polynomial Finset Koala73.Geometry ProximityPrize.Benchmark Koala73.
 open scoped Classical
 variable {E F σ : Type} [Field E] [Field F]
   {f : Family} {b : f.Basis} {z : K} {ι : K →+* E} {u : E}
-  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s (94620+2*f.gap)}
+  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s (94602+2*f.gap)}
   {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}
   {j : σ → E} {A B : Polynomial F} {n t y a k m : ℕ}
 theorem basic_order {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}

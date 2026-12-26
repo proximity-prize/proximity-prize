@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.BendGuard
 import ProximityPrize.SubmissionLower.CroppedPages
 
+set_option Elab.async false
 set_option autoImplicit false
 
 section
