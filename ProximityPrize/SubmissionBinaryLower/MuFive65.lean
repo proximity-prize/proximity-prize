@@ -281,7 +281,7 @@ theorem close (a:Rows65) {t h₀ h₁ B₀ B₁ E G J:K[X]}
  (bounds:∀i j,(a i j).natDegree≤cap m u j)
  (test:∀z∈S,∃L M:K[X],L≠0∧M≠0∧L.natDegree≤u∧M.natDegree≤m∧
    rowrel t h₀ h₁ E G J (row M (C (z^q)) L (C (z^q)^4)))
- (mb:m≤280000) (ub:u≤45605)
+ (mb:m≤280000) (ub:u≤47524)
  (gap:m+3*u+max m u+2*w+150<t.natDegree):
  cof a 1*B₀+cof a 0*B₁=0:=by
  by_contra nz

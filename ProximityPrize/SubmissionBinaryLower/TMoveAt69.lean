@@ -147,6 +147,36 @@ private theorem near_site69 (data:A.TerminalData B r) (x:L)
  have fn:f≠0:=by intro hn; exact rho_ne data (by rw[hf,hn,zero_pow (by decide)])
  obtain ⟨un,plus,pm⟩:=rho_near_moving69 data x df (l:=6) hf pr hz lf hS
  exact ⟨un,log_near_moving69 x fn df plus un,pm⟩
+set_option maxHeartbeats 600000 in
+theorem moving_at71 (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+    (j:ℕ) (hj:9≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+    (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+    (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^6)) (x:L) :
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let y:=ord x (ext (A.terminalY B))
+    83*ord x (ext (planeMap cut))+52*ord x (ext (planeMap pole))≤
+      26*ord x (ext A.terminalK)+26*(2*ord x (ext (A.terminalD B))+y)-52*y-
+      5*(g-ord x (ext R))-26*g+31*squarePolarAllowance D x-
+      104*alphaThreeCredit D x+26*(64*ord x (rationalDerivative f/f))+160*(if 0<g then y else 0)+(refund49 D cut pole x:ℤ):=by
+ obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ obtain ⟨_,ai,av⟩:=site.site_values
+ have ft:=at_frame data input j 6 (by clear * - hj;omega) (.inl hj) J e Jn en gPow dPow f df hf x
+ have node:=source_at_zero67 data input x
+ rw[ai,av] at ft node
+ dsimp only
+ rw[ai,av]
+ have sh:=sharp_at68 data input x
+ have direct:=data.direct53 input.p0 input.bn input.qn input.p2 input.q2 input.r2 input.Tn
+  input.norm input.width input.cap input.primitive x site cut pole pr
+ have ticket:=data.ticket53 input.p2 input.q2 input.r2 cut pole x site pr input.bn input.qn direct
+ have val:=moving_point71 (j:=j) (b:=orderOneCredit D x) (u:=ord x f)
+  (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) pr (hs x m kind site pr) (Int.natCast_nonneg _) ticket hj
+  ft node sh (near_site69 data x df hf pr)
+ dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
+ exact val
 set_option maxHeartbeats 180000 in
 theorem moving_at69 (data:A.TerminalData B r) (input:NativeInputs A r)
     (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)

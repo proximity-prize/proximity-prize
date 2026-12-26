@@ -11,7 +11,7 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option maxHeartbeats 420000
+set_option maxHeartbeats 1600000
 set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
@@ -44,23 +44,81 @@ local notation "ψ" => algebraMap L[X] Ω
 local notation "V("y")" => eval₂RingHom ψ y
 open Field44
 section
+set_option maxHeartbeats 1600000 in
+/-- After removing the fixed denominator, a fourth power pencil can
+only retain half its degree in the degree fourteen branch. -/
+theorem fourthWidth71 {F:Type} [Field F] [CharP F 2]
+  {d:Hasse (FractionRing F[X])} (na:Native (F:=F) d)
+  (A a h:F[X][X]) (P Q R T:F[X]) (y:FractionRing F[X])
+  (ad:a.natDegree=0) (bd:A.natDegree≤14) (hd:h.natDegree≤4)
+  (nz:Q≠0) (rn:R≠0) (tn:T≠0) (cop:IsCoprime P Q)
+  (ye:algebraMap F[X] _ Q*y=algebraMap F[X] _ P)
+  (ej:eval₂RingHom (algebraMap F[X] _) y A=
+    (eval₂RingHom (algebraMap F[X] _) y a)^2*(eval₂RingHom (algebraMap F[X] _) y h)^3*d.d2 y)
+  (four:∃w:F[X],R=w^4) (qt:T∣Q) (qr:Q∣R*T)
+  (cr:IsCoprime R T) (ca:IsCoprime R (A.coeff 14)):
+  2*Q.natDegree≤R.natDegree+2*T.natDegree:=by
+  let mapK:=algebraMap F[X] (FractionRing F[X])
+  obtain ⟨D,qd⟩:=qt
+  have dn:D≠0:=right_ne_zero_of_mul (qd ▸ nz:T*D≠0)
+  have rd:D∣R:=by rw[qd,mul_comm T] at qr;exact (mul_dvd_mul_iff_right tn).mp qr
+  have dt:=cr.of_isCoprime_of_dvd_left rd
+  have dp:IsCoprime D P:=cop.symm.of_isCoprime_of_dvd_left ⟨T,qd.trans (mul_comm _ _)⟩
+  have ac:=ca.of_isCoprime_of_dvd_left rd
+  have dc:IsCoprime D (Push.form A 14 P Q):=by
+    rw[Push.form,Finset.sum_range_succ,Nat.sub_self,pow_zero,mul_one]
+    have u:D∣∑ i∈Finset.range 14,A.coeff i*P^i*Q^(14-i):=by
+      apply Finset.dvd_sum
+      intro k hk
+      exact dvd_mul_of_dvd_right ((show D∣Q from ⟨T,qd.trans (mul_comm _ _)⟩).trans
+        (dvd_pow_self _ (Nat.sub_pos_of_lt (Finset.mem_range.mp hk)).ne')) _
+    obtain ⟨x,xx⟩:=u
+    rw[xx,add_comm,mul_comm D]
+    exact (ac.mul_right dp.pow_right).add_mul_right_right _
+  have dv:Q∣R*T^4:=qr.trans (mul_dvd_mul_left _ (dvd_pow_self _ (by decide)))
+  obtain ⟨U,hu⟩:=dv
+  have rd2:mapK (R*T^4)*d.d2 y=mapK (hasseDeriv 2 (U*P)):=by
+    have uu:mapK (R*T^4)*y=mapK (U*P):=by
+      rw[hu,mul_comm Q,map_mul,mul_assoc,show mapK Q*y=mapK P from ye,map_mul]
+    have e:=congrArg d.d2 uu
+    rw[d.m2,na.map2 (U*P)] at e
+    obtain ⟨w,q⟩:=four
+    rw[q,←mul_pow,map_pow] at e ⊢
+    simpa only[(d.pow4 _).1,(d.pow4 _).2.1,zero_mul,add_zero] using e
+  have hdiv:Q^2∣R*T^4*Push.form A 14 P Q:=by
+    refine ⟨Push.form a 0 P Q ^2*Push.form h 4 P Q ^3*hasseDeriv 2 (U*P),?_⟩
+    apply IsFractionRing.injective F[X] (FractionRing F[X])
+    change mapK _ = mapK _
+    simp only [map_mul,map_pow] at rd2 ⊢
+    rw[
+      frmRat _ _ bd nz ye,frmRat _ _ ad.le nz ye,frmRat _ _ hd nz ye,ej,←rd2]
+    ring
+  have hd2:D^2∣R:=by
+    apply ((dt.pow_right (n:=4)).mul_right dc).pow_left.dvd_of_dvd_mul_right
+    rw[←mul_assoc]
+    exact (pow_dvd_pow_of_dvd (show D∣Q from ⟨T,qd.trans (mul_comm _ _)⟩) _).trans hdiv
+  have u:=natDegree_le_of_dvd hd2 rn
+  rw[natDegree_pow] at u
+  rw[qd,natDegree_mul tn dn]
+  omega
+
 include N NL in
 theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
   (U:Finset K) (sub:U⊆u.V) (inj:Set.InjOn u.tag47 ↑U) (M:K[X]) (ur68:M∣p.r u.z)
   (limit:ℕ) (cut:∀y∈U,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
   (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
-     (Roof47.excess v u.z) (1761+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
+     (Roof47.excess v u.z) (1841+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
   (tp:B6430Wall1R.TInput47 (x.d u.z u.hz.mem).D v.t)
   (pair:∀i∈U,∀j∈U,i≠j→IsCoprime v.t (u.numer i*p.r j+u.numer j*p.r i))
   (tz:v.t.natDegree≤5000)
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1477300≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1477220≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:73000000≤ V.card)
   (A a:BiPoly K)
   (recov:let D:=(x.d u.z u.hz.mem).D
       Recovered d D.f1 D.f0 A a 1300 V)
-  (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000) (tu:cost (x.d u.z u.hz.mem).D≤356000)
+  (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000∧(A.coeff 14).natDegree+(a.coeff 0).natDegree+cost (x.d u.z u.hz.mem).D≤2700000) (tu:cost (x.d u.z u.hz.mem).D≤356510)
   (ct:ChartNative47 (x.d u.z u.hz.mem).D):
   let D:=(x.d u.z u.hz.mem).D
   let W:=1048575+Roof47.excess v u.z
@@ -73,7 +131,9 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
      V(y) (A.map μ)=(V(y) (a.map μ))^2*(V(y) (D.f1.map μ))^3*dL.d2 y) ∧
    (∀i,hasHits D v.t (R i) (S i) ℓ) ∧
    (∀i,SplitT (D.f1.map μ) (a.map μ) (μ v.t) (S i)) ∧
-   (∀i,Push.form (D.f1.map μ) 4 (R i) (S i)≠0)∧Joined60 D v.t (p.r u.z) M ℓ R S:=by
+   (∀i,Push.form (D.f1.map μ) 4 (R i) (S i)≠0)∧Joined60 D v.t (p.r u.z) M ℓ R S∧
+    (((∀z:K,∃w:K[X],p.r z=w^4)∨(∀j∈U,(p.r u.z).natDegree≤(EuclideanDomain.gcd (p.r j) (u.numer j)).natDegree))→c.e=14→∀i,
+      2*(S i).natDegree≤(p.r u.z).natDegree+2*v.t.natDegree):=by
   intro D W
   change Recovered d D.f1 D.f0 A a 1300 V at recov
   obtain ⟨T,ts,n,tracked⟩:=recov.clean
@@ -86,13 +146,19 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
     (fun i hi j hj=>pair i (ys₁ hi) j (ys₁ hj))
   obtain ⟨Y₃,s₃,n₃,pc⟩:=N₀.trimNum64 Y₂ u.numer p.r
     (fun i hi j hj=>pair i (ys₁ (s₂ hi)) j (ys₁ (s₂ hj)))
-  obtain ⟨Y₀,s₀,ns,clean⟩:=p.clean hq Y₃ (D.gj 2*a.coeff 0) (mul_ne_zero D.g2_ne_zero n₀)
+  let top71:=if A.coeff 14=0 then (1:K[X]) else A.coeff 14
+  have n71:top71≠0:=by dsimp only[top71];split_ifs with h;exact one_ne_zero;exact h
+  have d71:top71.natDegree≤(A.coeff 14).natDegree:=by unfold top71;split<;>simp
+  obtain ⟨Y₀,s₀,ns,clean0⟩:=p.clean hq Y₃ (D.gj 2*a.coeff 0*top71) (mul_ne_zero (mul_ne_zero D.g2_ne_zero n₀) n71)
+  have clean (i:K) (h:i∈Y₀):IsCoprime (p.r i) (D.gj 2*a.coeff 0):=(clean0 i h).of_mul_right_left
   have csub:Y₀⊆Y₁:=s₀.trans (s₃.trans s₂)
   have ys:=csub.trans ys₁
   have mys:Y₀.card≥70000000:=by
    have b:=(degABC D).1
    have t:=natDegree_mul_le (p:=D.gj 2) (q:=a.coeff 0)
-   change cost D≤356000 at tu
+   have t71:=natDegree_mul_le (p:=D.gj 2*a.coeff 0) (q:=top71)
+   have size71:(A.coeff 14).natDegree+(a.coeff 0).natDegree+cost D≤2700000:=sz.2
+   change cost D≤356510 at tu
    omega
   choose R S cop sn eq cap max hit more using fun i:↥Y₀=>u.one44 pr strong sub (ys i.property) limit (cut i (ys i.property))
   let r:=fun i:↥Y₀=>μ (R i)
@@ -153,8 +219,8 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
   have joined:Joined60 D v.t (p.r u.z) M ℓ r s:=by
    refine ⟨?_,fun i=>(rc i).map μ,?_,?_,pr.rc,
      fun i j=>dvd_sub (dvd_mul_of_dvd_right (dt₀ j) _) (dvd_mul_of_dvd_left (dt₀ i) _),
-     ur68,μ N₀.G,map_dvd μ N₀.gt,
-     map_dvd μ (EuclideanDomain.dvd_gcd N₀.gt ⟨_,N₀.c⟩),payT⟩
+     ur68,⟨μ N₀.G,map_dvd μ N₀.gt,
+     map_dvd μ (EuclideanDomain.dvd_gcd N₀.gt ⟨_,N₀.c⟩),payT⟩,dt₀⟩
    ·intro i
     have di:=pr.base i (ys i.property)
     have sig:=signalOne60 (pa i) (qb i) di.2.2.1 (strong i (ys i.property))
@@ -183,7 +249,47 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
    rw[coeff_map,coeff_map,←map_mul]
    rw[show D.f1.coeff 4=D.gj 2 from D.f1_coeff_even 2]
    exact (clean i i.property).map μ
-  refine ⟨Y₀,mys,r,s,c,?_,fun i=>(eqs i).trans_le (by have h:=max i;omega),fun i=>(up i).2.2,hit,splitT,fn,joined⟩
+  have width71 (four:(∀z:K,∃w:K[X],p.r z=w^4)∨(∀j∈U,(p.r u.z).natDegree≤(EuclideanDomain.gcd (p.r j) (u.numer j)).natDegree)) (he:c.e=14) (i:↥Y₀):
+      2*(s i).natDegree≤(p.r u.z).natDegree+2*v.t.natDegree:=by
+    have di:=pr.base i (ys i.property)
+    rcases four with four|full
+    case inr =>
+      let h:=EuclideanDomain.gcd (p.r i) (u.numer i)
+      have ha:h∣C₀ i*R i:=by rw[←pa i];exact EuclideanDomain.gcd_dvd_right _ _
+      have hb:h∣C₀ i*S i:=by rw[←qb i];exact dvd_mul_of_dvd_left (EuclideanDomain.gcd_dvd_left _ _) _
+      have hc:h∣C₀ i:=by
+        obtain ⟨a,b,eh⟩:=cop i
+        have k:=dvd_add (dvd_mul_of_dvd_right ha a) (dvd_mul_of_dvd_right hb b)
+        rwa [show a*(C₀ i*R i)+b*(C₀ i*S i)=C₀ i*(a*R i+b*S i) by ring,eh,mul_one] at k
+      have cn:C₀ i≠0:=left_ne_zero_of_mul (show C₀ i*S i≠0 from (qb i) ▸ mul_ne_zero di.1 v.tn)
+      have bnd:=(full _ (ys i.property)).trans (natDegree_le_of_dvd hc cn)
+      have len:=congrArg Polynomial.natDegree (qb i)
+      rw[natDegree_mul di.1 v.tn,natDegree_mul cn (sn i),di.2.1] at len
+      rw[eqs i]
+      omega
+    have ad' : (A.map μ).natDegree=14:=c.actual14 he
+    have an : (A.map μ).coeff 14≠0:=by
+      have bn:A.map μ≠0:=by intro z;rw[z,natDegree_zero] at ad';omega
+      simpa only [ad'] using (show (A.map μ).coeff (A.map μ).natDegree≠0 from leadingCoeff_ne_zero.mpr bn)
+    have ac:A.coeff 14≠0:=by intro h;apply an;rw[coeff_map,h,_root_.map_zero]
+    have rc:IsCoprime (p.r i) (A.coeff 14):=by
+      simpa only [top71,if_neg ac] using (clean0 i i.property).of_mul_right_right
+    have sh:(μ (p.r i)).natDegree=(p.r u.z).natDegree:=by rw[coe_mapRingHom,natDegree_map];exact di.2.1
+    have wp:∃w:L[X],μ (p.r i)=w^4:=by
+      obtain ⟨w,hw⟩:=four i
+      exact ⟨μ w,by rw[hw,map_pow]⟩
+    have div:S i∣p.r i*v.t:=⟨C₀ i,(qb i).trans (mul_comm _ _)⟩
+    have ns:s i≠0:=(_root_.map_ne_zero_iff μ mi).mpr (sn i)
+    have sy:ψ (s i)*y i=ψ (r i):=by
+      unfold y
+      exact mul_div_cancel₀ _ ((_root_.map_ne_zero_iff _ (IsFractionRing.injective L[X] Ω)).mpr ns)
+    have ww:=fourthWidth71 NL (A.map μ) (a.map μ) (D.f1.map μ) (r i) (s i) (μ (p.r i)) (μ v.t) (y i)
+      c.gd ad'.le ct.hc.le ns ((_root_.map_ne_zero_iff μ mi).mpr di.1)
+      ((_root_.map_ne_zero_iff μ mi).mpr v.tn) ((cop i).map μ) sy (up i).2.2.2 wp (dt₀ i)
+      (by rw[←map_mul];exact map_dvd μ div) (di.2.2.2.2.1.map μ) (by rw[coeff_map];exact rc.map μ)
+    rw[sh,coe_mapRingHom,natDegree_map] at ww
+    exact ww
+  refine ⟨Y₀,mys,r,s,c,?_,fun i=>(eqs i).trans_le (by have h:=max i;omega),fun i=>(up i).2.2,hit,splitT,fn,joined,width71⟩
   refine c.assemble recov.jet.gn recov.rel (fun i=>(_root_.map_ne_zero_iff μ mi).mpr (sn i))
    (fun i=>(cop i).map μ) ?_ (fun i=>(up i).2.1) ?_
   ·intro i
@@ -199,23 +305,25 @@ theorem survey60 {ℓ:ℕ} (x:Pin f w g P Az) (le:ℓ≤(x.d u.z u.hz.mem).D.n0)
   (U:Finset K) (sub:U⊆u.V) (inj:Set.InjOn u.tag47 ↑U) (M:K[X]) (ur68:M∣p.r u.z)
   (limit:ℕ) (cut:∀y∈U,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
   (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
-     (Roof47.excess v u.z) (1761+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
+     (Roof47.excess v u.z) (1841+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
   (tp:B6430Wall1R.TInput47 (x.d u.z u.hz.mem).D v.t)
   (pair:∀i∈U,∀j∈U,i≠j→IsCoprime v.t (u.numer i*p.r j+u.numer j*p.r i))
   (tz:v.t.natDegree≤5000)
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1477300≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1477220≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:73000000≤ V.card)
   (A a:BiPoly K)
   (recov:let D:=(x.d u.z u.hz.mem).D
       Recovered d D.f1 D.f0 A a 1300 V)
-  (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000) (tu:cost (x.d u.z u.hz.mem).D≤356000)
+  (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000∧(A.coeff 14).natDegree+(a.coeff 0).natDegree+cost (x.d u.z u.hz.mem).D≤2700000) (tu:cost (x.d u.z u.hz.mem).D≤356510)
   (ct:ChartNative47 (x.d u.z u.hz.mem).D) (cap:∀i,(x.d u.z u.hz.mem).D.k i≤3)
   {s:KerD45Syzygy (x.d u.z u.hz.mem).D} (t:Twin s):
   ∃t₀:Survey (x.d u.z u.hz.mem).D v.t (Roof47.excess v u.z) ((p.r u.z).natDegree-limit)
-   dL (a.map μ) (A.map μ),Joined60 (x.d u.z u.hz.mem).D v.t (p.r u.z) M ℓ t₀.P t₀.Q:=by
-  obtain ⟨Y₀,n,R,S,c,sh,qd,eq,hits,clean,fn,joined⟩:=
+   dL (a.map μ) (A.map μ),Joined60 (x.d u.z u.hz.mem).D v.t (p.r u.z) M ℓ t₀.P t₀.Q ∧
+    (((∀z:K,∃w:K[X],p.r z=w^4)∨(∀j∈U,(p.r u.z).natDegree≤(EuclideanDomain.gcd (p.r j) (u.numer j)).natDegree))→t₀.tier.e=14→∀i,
+      2*(t₀.Q i).natDegree≤(p.r u.z).natDegree+2*v.t.natDegree):=by
+  obtain ⟨Y₀,n,R,S,c,sh,qd,eq,hits,clean,fn,joined,width71⟩:=
     u.vertSheet60 N NL x U sub inj M ur68 limit cut pr tp pair tz strong V sv many A a recov hq ad bd sz tu ct
   have mi:Function.Injective μ:=Polynomial.map_injective ι (ι).injective
   have e:A.natDegree≤ c.e:=by
@@ -224,4 +332,4 @@ theorem survey60 {ℓ:ℕ} (x:Pin f w g P Az) (le:ℓ≤(x.d u.z u.hz.mem).D.n0)
   have rn:=hres44 t ct recov e
   have hc:=(capNative51 ct (Roof47.excess v u.z)).2.2.1
   exact ⟨⟨Y₀,n,R,S,c,⟨sh,ct.hc,hc,rn,fn,Nat.le_add_right _ _⟩,qd,eq,
-    fun i=>le_trans (hits i) (Nat.add_le_add_right (Nat.add_le_add_left le _) _),clean,v.tn,ct,cap⟩,joined⟩
+    fun i=>le_trans (hits i) (Nat.add_le_add_right (Nat.add_le_add_left le _) _),clean,v.tn,ct,cap⟩,joined,width71⟩

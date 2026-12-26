@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.BetaMarkedRate70
 import ProximityPrize.SubmissionBinaryLower.Beta9bCosts69
 
 set_option linter.all false
-set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
@@ -10,7 +9,7 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 3800000
 theorem c9b2_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*max 0 (τ-4)+0*φ+9137000:=by
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+197845*y-825360*τ+1107392*max 0 (τ-4)+0*φ+9137000:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -36,7 +35,7 @@ theorem c9b2_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl;omega
 theorem c9b2_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*(if τ=8 then τ else max 0 (τ-4))+0*φ+4567000+48000*i:=by
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+197845*y-825360*τ+1107392*(if τ=8 then τ else max 0 (τ-4))+0*φ+4567000+48000*i:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -81,7 +80,7 @@ theorem c9b2_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - hn pay big ha ht mh hy pol pl;omega
 theorem c9b2_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*(if τ=8 then τ else max 0 (τ-4))+0*φ+48000*i:=by
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+197845*y-825360*τ+1107392*(if τ=8 then τ else max 0 (τ-4))+0*φ+48000*i:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -163,7 +162,7 @@ theorem c9b2_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases hp:τ=0 <;> grind -ring
 theorem c9b2_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*max 0 (τ-4)+0*φ-4504000:=by
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+197845*y-825360*τ+1107392*max 0 (τ-4)+0*φ-4504000:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -189,7 +188,7 @@ theorem c9b2_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rcases (show τ=12∨τ=16∨τ=20 by omega) with rfl|rfl|rfl <;> omega
 theorem c9b2_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+198071*y-824248*τ+1105642*(if τ=8 then τ else max 0 (τ-4))+0*φ:=by
+ 433000*(a%2)≤434196*(8*a+20*ρ-8*τ)+820184*H-293752*a+197845*y-825360*τ+1107392*(if τ=8 then τ else max 0 (τ-4))+0*φ:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -304,7 +303,7 @@ theorem c9b2_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h8:8≤τ:=by omega
  omega
 theorem cert9b2 {h:ℤ} {l:ℕ} (level:h=4) (lev69:l=2):
- Check65 ⟨434196,820184,-293752,198071,-824248,1105642,0⟩ marked70 h l:=by
+ Check65 ⟨434196,820184,-293752,197845,-825360,1107392,0⟩ marked70 h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn
  have hm:=row.mn
@@ -322,7 +321,7 @@ theorem pay9b2 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (lev69:l=2) (infty:A+4*R≤W-4):
- Rate.paid marked70 4292000 W n0 n1 v den E i m:=by
+ Rate.paid marked70 4298900 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert9b2 level lev69)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

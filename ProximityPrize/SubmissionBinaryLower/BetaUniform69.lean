@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaUniformFirst69
 import ProximityPrize.SubmissionBinaryLower.BetaUniformSecond69
 set_option linter.all false
-set_option Elab.async false
 
 section UnitBetaHigh65
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
@@ -11,7 +10,7 @@ set_option maxHeartbeats 6000000
 
 theorem uniform65_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤509400*(8*a+20*ρ-8*τ)+161800*H-237000*a+1300*τ-3965149:=by
+ 771437*(a%2)≤509972*(8*a+20*ρ-8*τ)+173714*H-253490*a+663*τ-3965149:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -27,7 +26,7 @@ theorem uniform65_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem uniform65_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤509400*(8*a+20*ρ-8*τ)+161800*H-237000*a+1300*τ:=by
+ 771437*(a%2)≤509972*(8*a+20*ρ-8*τ)+173714*H-253490*a+663*τ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -75,7 +74,8 @@ theorem uniform65_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      clear * - de tt hH big large hy
      omega
    have gap69:a=2→128≤τ:=by clear * - dv de big;omega
-   clear * - gap69 de hH ho cc hy big ha tiny68
+   have edge71:a=2→H=2→256≤τ:=by clear * - dv de big tt hy hru;omega
+   clear * - edge71 gap69 de hH ho cc hy big ha tiny68
    by_cases odd:a%2=1
    ·omega
    rcases (show a=0∨a=2∨4≤a by clear * - ha odd;omega) with h|h|h <;> omega
@@ -83,7 +83,7 @@ theorem uniform65_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h:=ample65 big (by omega) good pol' (by omega) cc
  clear * - h;omega
 theorem certUniform65 {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=4):
- CheckCut65 ⟨509400,161800,-237000,0,1300,0,0⟩ steep69 h l:=by
+ CheckCut65 ⟨509972,173714,-253490,0,663,0,0⟩ steep69 h l:=by
  intro k a H ρ τ y t φ i m row dv pole
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=level.trans dv
@@ -98,7 +98,7 @@ theorem payUniform65 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),CheckCut65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:64∣h) (jl:l=4):
- Rate.paid steep69 4073855 W n0 n1 v den E i m:=by
+ Rate.paid steep69 4079110 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certUniform65 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

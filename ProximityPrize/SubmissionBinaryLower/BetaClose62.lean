@@ -102,7 +102,7 @@ theorem pay1 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (jl:3≤l∧l≤4) (infty:3*A+8*R+S-8*U≤3*W-8):
- Rate.paid corrected65 3999260 W n0 n1 v den E i m:=by
+ Rate.paid corrected65 3998649 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert0 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -485,7 +485,7 @@ theorem aggregate65 (F:NativeRootLevel data) (D₁:Lab data g)
 theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
  (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
  (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (five:F.j=5) (three:level F D₁=3):
- Rate.paid tall 4055873 (betaWeight D) D.n0 D.n1 D.n3
+ Rate.paid steep69 4079110 (betaWeight D) D.n0 D.n1 D.n3
    (denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card J.card J₄.card:=by
  obtain ⟨hsa,hsr,hsτ,hsy,hso⟩:=betaPlaceSet_sums data
  let s:=betaPlaceSet data
@@ -499,7 +499,7 @@ theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
    Int.natCast_nonneg _,feeSum F D₁ c G.qNonzero,beta_infinity48 data G⟩
  have levelEq:(F.order:ℤ)=32:=by rw[NativeRootLevel.order,five];rfl
  let b:=mix15
- let w:=tall
+ let w:=steep69
  let cost (x:L):ℤ:=b.eval (8*leadingOrder D x+20*ROrder data x-8*tauOrder data x)
    (middleOrder D x) (leadingOrder D x) (sourceOrder data x) (tauOrder data x)
    (max 0 (tauOrder data x-(F.order:ℤ))) (amount F D₁ x)
@@ -513,7 +513,7 @@ theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
  have hdisj:Disjoint nodes ext:=Finset.disjoint_sdiff
  have hnode (i:I):
    w.den*(leadingOrder D (nativeDomainEmbedding i)%2)+w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i))≤
-   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+1313000*sourceOrder data (nativeDomainEmbedding i):=
+   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+1264578*sourceOrder data (nativeDomainEmbedding i):=
   node15 (atNode F D₁ c G M i) (M.cap i) levelEq (F.order_divides _) three (by
    obtain ⟨_,_,_,_,_,_,_,h⟩:=native_beta_node_orders_k3 data i ((M.cap i).trans (by decide))
      G.middle G.qNonzero G.pSquare G.qSquare G.rSquare
@@ -529,12 +529,12 @@ theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
  have hx:=Finset.sum_le_sum (s:=ext) hext
  have hp:(∑ i:I,(w.i*mark J i+w.m*mark J₄ i))=w.i*J.card+w.m*J₄.card:=by
   rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,sum_mark,sum_mark]
- have hyMark:(∑ i:I,1313000*sourceOrder data (nativeDomainEmbedding i))=
-   1313000*∑ i:I,sourceOrder data (nativeDomainEmbedding i):=by rw[Finset.mul_sum]
+ have hyMark:(∑ i:I,1264578*sourceOrder data (nativeDomainEmbedding i))=
+   1264578*∑ i:I,sourceOrder data (nativeDomainEmbedding i):=by rw[Finset.mul_sum]
  have all:
     (∑ x∈s,w.den*(leadingOrder D x%2))+w.e*(nativeExceptionalTwoSites D).card≤
     (∑ x∈s,cost x)+(w.z*D.n0+w.o*D.n1-w.v*D.n3)+(w.i*J.card+w.m*J₄.card)+
-     1313000*(∑ i:I,sourceOrder data (nativeDomainEmbedding i)):=by
+     1264578*(∑ i:I,sourceOrder data (nativeDomainEmbedding i)):=by
   rw[←hs_union,Finset.sum_union hdisj,Finset.sum_union hdisj,Finset.sum_map,Finset.sum_map]
   rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
    Finset.sum_add_distrib,hp,hyMark,sum_pen,sum_node D M.cap] at hn
@@ -548,23 +548,23 @@ end
 section
 section
 def other (D:KerD45Data):Prop:=
- 281267*1000000≤1000000*betaWeight D+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
+ 281737*1000000≤1000000*betaWeight D+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
    1125920*(D.n3:ℤ)-108072*((denominator (D.gj 2)).natDegree:ℤ)
 private theorem tall_order64 (F:NativeRootLevel data) (h:6≤F.j):(64:ℤ)∣(F.order:ℤ):=by
  have hh:64∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 h
  exact_mod_cast hh
 theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I}
  (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (no:¬other D):
- (F.j≤2 ∧ (Rate.paid corrected65 3999260
+ (F.j≤2 ∧ (Rate.paid corrected65 3998649
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card ∨
-   Rate.paid marked70 4292000
+   Rate.paid marked70 4298900
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card)) ∨
- (¬F.j≤2 ∧ (Rate.paid tall 4055873
+ (¬F.j≤2 ∧ (Rate.paid tall 4061000
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card ∨
-   Rate.paid steep69 4073855
+   Rate.paid steep69 4079110
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card)):=by
  obtain ⟨g,c,_⟩:=data.rootK_form
@@ -621,7 +621,7 @@ theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I
   left;exact payhigh16L34 b invoice h (by omega)
  by_cases u:level F T=3
  ·by_cases five:F.j=5
-  ·left;exact payJoint15 F T c G M p0 m21 five u
+  ·right;exact payJoint15 F T c G M p0 m21 five u
   left;exact payu3x64hi b₁ (fun p r h=>strong p r (fun x dv pole _=>h x dv pole)) (tall_order64 F (by omega)) u
  have fourL:level F T=4:=by omega
  by_cases five:F.j=5
@@ -681,23 +681,23 @@ private theorem limit60 {D:KerD45Data} {p Q r:Fld[X]}
  change (D.gj 1).natDegree≤ D.W_F+1-3145725 at f1
  omega
 private def shared70:J60.Rate:=⟨9137000,4567000,4504000,433000,96000,0,154000⟩
-private def shared65:J60.Rate:=⟨6556096,3174935,4143345,942679,9202,203719,24072⟩
+private def shared65:J60.Rate:=⟨6494277,3136755,4145881,953121,18458,218210,49548⟩
 theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q)
-  (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5656500) (height:mixed q f.F≤42*q)
+  (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5659000) (height:mixed q f.F≤42*q)
   (cap: ∀ i,f.k i≤3)
-  (sh69:1000*(f.WF-5242874)+1282*(2*count f.k 0+count f.k 1)≤313368000+1210*count f.k 3)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤514540)
-  (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤317032000+1145*count f.k 3)
-  (ev38:exceptionalCount f+3*(three f).card≤261840)
-  (deriv:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<327890001+1053*count f.k 3)
-  (h01:count f.k 0+count f.k 1≤257270)
-  (hEn3:exceptionalCount f+(three f).card≤261840)
-  (hn3:(three f).card≤87280)
+  (sh69:1000*(f.WF-5242874)+1280*(2*count f.k 0+count f.k 1)≤313926000+1210*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤516680)
+  (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤317739000+1145*count f.k 3)
+  (ev38:exceptionalCount f+3*(three f).card≤265200)
+  (deriv:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<328870001+1053*count f.k 3)
+  (h01:count f.k 0+count f.k 1≤258340)
+  (hEn3:exceptionalCount f+(three f).card≤265200)
+  (hn3:(three f).card≤88400)
   (den:Fld[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (S:Finset Fld) (P:Fld→Fld[X]) (Az:Fld→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<77501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<78501)
   {z:Fld} (d:NativeAt f z (P z) (Az z))
   (s:KerD45Syzygy d.D) (p0:s.P0=0) (m21:s.M21≠0)
   {p Q r:Fld[X]} (data:NativeFlatBetaData s p Q r) (G:PlaceInputs d.D p Q r)
@@ -762,7 +762,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
  rw[hwt,hn0_eq,hn1_eq,hn3_eq,stable,exc] at raw
  rcases raw with ⟨sm,raw⟩ | ⟨sm,raw⟩
  ·rcases raw with raw|raw
-  ·have common:J60.Rate.paid shared65 3999260 ((f.WF:ℤ)-5242874)
+  ·have common:J60.Rate.paid shared65 3998649 ((f.WF:ℤ)-5242874)
      (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
      (selected46 f).card (tightMarked54 f).card:=by
     clear * - raw b1 b2 sm
@@ -775,7 +775,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
      (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega) common
    exact UnifiedPayer42.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
     (UnifiedPayer42.surplus_of_affine hq f wfLo height cap den red hpass)
-  ·have common:J60.Rate.paid shared70 4292000 ((f.WF:ℤ)-5242874)
+  ·have common:J60.Rate.paid shared70 4298900 ((f.WF:ℤ)-5242874)
     (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
     (selected46 f).card (tightMarked54 f).card:=by
     clear * - raw b1 b2 sm
@@ -790,7 +790,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
    exact MarkedPayer70.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
     (MarkedPayer70.surplus_of_affine hq f wfLo height cap den red hpass)
  ·rcases raw with raw|raw
-  ·have common:J60.Rate.paid J60.tall 4055873 ((f.WF:ℤ)-5242874)
+  ·have common:J60.Rate.paid J60.tall 4061000 ((f.WF:ℤ)-5242874)
     (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
     (selected46 f).card (tightMarked54 f).card:=by
     clear * - raw b1 b2 sm
@@ -804,7 +804,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
      (by clear * - wfLo sh69;omega) (by rw[selected46_card]; exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) common
    exact TallPayer52.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
     (TallPayer52.surplus_of_affine hq f wfLo height cap den red hpass)
-  ·have common:J60.Rate.paid J60.steep69 4073855 ((f.WF:ℤ)-5242874)
+  ·have common:J60.Rate.paid J60.steep69 4079110 ((f.WF:ℤ)-5242874)
     (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
     (selected46 f).card (tightMarked54 f).card:=by
     clear * - raw b1 b2 sm

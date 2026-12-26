@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FlexLowBound60
 set_option linter.all false
-set_option Elab.async false
 section
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5400
@@ -18,7 +17,7 @@ def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*zFlex60 e-(e:ℝ)-(if e=13 then (13/2:ℝ) else if e=14 then 15 else 123/10)≤(if e=13 then (24:ℝ) else if e=14 then 45/2 else 27):=by
+ 6*zFlex60 e-(e:ℝ)-(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)≤(if e=13 then (45/2:ℝ) else if e=14 then 21 else 27):=by
  interval_cases e<;>norm_num[zFlex60]
 private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (rn:0≤R)
  (nn:0≤F) (ar:A≤R) (aw:A≤w) (ut:U≤T) (uo:U≤ρ)
@@ -26,7 +25,7 @@ private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:
  (vol:3*R+(2*(g:ℝ)+3*d)*T≤(if g=0 then (15:ℝ) else e))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*A+recovery60 e*g-
      (2*(g:ℝ)+3*d)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
- S+(if e=13 then (13/2:ℝ) else if e=14 then 15 else 123/10)*d≤lowCorePrice62 e+F:=by
+ S+(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)*d≤lowCorePrice62 e+F:=by
  have ev:(if g=0 then (15:ℝ) else e)≤15:=by split<;>norm_cast<;>omega
  have vn:0≤2*(g:ℝ)+3*d:=by positivity
  have box:=vol.trans ev
@@ -68,12 +67,12 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   {ρ F:ℝ} (nn:0≤F)
   (kind:(w=1∧ρ=1)∨(w=2∧ρ=5/6∧d=0∧fan54 P Q p 5) ∨
    (w=3∧ρ=1/2∧d=0∧shared53 P Q p) ∨
-   (w=4∧ρ=1/2∧(15/2≤F∨0<d)∧shared53 P Q p))
+   (w=4∧ρ=1/2∧(8≤F∨0<d)∧shared53 P Q p))
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i))
   (via:0<d→w=4→Trial f 5 P Q p 2):
-  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d:=by
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -110,8 +109,8 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
- have transfer (r:S+(if e=13 then (13/2:ℝ) else if e=14 then 15 else 123/10)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
-    lowCorePrice62 e+F+(if e=13 then (24:ℝ) else if e=14 then 45/2 else 27)*d:=by
+ have transfer (r:S+(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
+    lowCorePrice62 e+F+(if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -144,7 +143,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    rw[zn] at b
    unfold S
    linarith only[b]
-  have flat:(if e=13 then (13/2:ℝ) else if e=14 then 15 else 123/10)*d=0:=by
+  have flat:(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)*d=0:=by
    rw[show d=0 by omega]
    simp
   rw[flat,add_zero]
@@ -290,7 +289,7 @@ theorem liftFee60 {w n:ℕ}
  rw[show Q i*(R*Q j-P j)=(R-T)*(Q i*Q j)+(T*Q i-P i)*Q j+(P i*Q j-Q i*P j) by ring]
  exact dvd_add (dvd_add (dvd_mul_of_dvd_left rt _) (dvd_mul_of_dvd_left t _)) (sh i j hi hj)
 def lowMarker60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):ℝ:=
- if d=0∧X^2∣A₂∧X^4∣h.eval (C x) then (if X^3∣A₂ then 23 else 15/2) else 0
+ if d=0∧X^2∣A₂∧X^4∣h.eval (C x) then (if X^3∣A₂ then 23 else 7) else 0
 theorem lowMarkerNN60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):
  0≤lowMarker60 d A₂ h x:=by unfold lowMarker60;split_ifs<;>norm_num
 theorem lowOne60 (r:Repair h B e P Q a p 1 0 0 0):
@@ -319,16 +318,16 @@ theorem lowZero60 {k:ℕ} {W F:ℝ} {u:ℕ}
  linarith only[q,fee]
 
 theorem lowSimple66 (r:Repair h B e P Q a p 2 0 0 0)
- (fan:fan54 P Q p 5) (bd:∀i,p i=1→a i≤2):
+ (fan:fan54 P Q p 3) (bd:∀i,p i=1→a i≤2):
  lowScope60 h B e P Q a p 0≤lowCorePrice62 e:=by
  have cap (i:I):3*a i+0+0*p i≤capW a p 0 0 i:=by unfold capW capV;omega
  have pm (i:I):2*p i≤capW a p 0 0 i:=by unfold capW capV;omega
  have v:Inputs h B 4 e P Q a a (capW a p 0 0):=by
   have same:demand a p 0 0=a:=by funext i;simp[demand]
   simpa only [same,pow_zero,map_one,one_mul] using r.inputs cap
- have q:=v.fanZero66 pm fan bd r.trial (c:=0) (V:=0) (fun i=>by simp) (by omega)
+ have q:=v.fanZero71 pm fan bd r.trial (c:=0) (V:=0) (fun i=>by simp) (by omega)
   (etaFlex60 e) (zFlex60 e/Fintype.card I) (by unfold etaFlex60;split_ifs<;>norm_num)
- have k:3*(etaFlex60 e)^2*(5/6)+6*etaFlex60 e*(5/6*2)≤lowCorePrice62 e:=by
+ have k:3*(etaFlex60 e)^2*(3/4)+6*etaFlex60 e*(3/4*2)≤lowCorePrice62 e:=by
   unfold etaFlex60 lowCorePrice62;split_ifs<;>norm_num
  norm_num[lowScope60] at q ⊢
  linarith only[q,k]

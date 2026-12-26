@@ -1,7 +1,6 @@
 import Mathlib.Tactic.ByContra
 import ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 set_option maxRecDepth 19000
 set_option maxHeartbeats 145000000

@@ -1,8 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.TLongNarrow68
+import ProximityPrize.SubmissionBinaryLower.TLongArc69
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 
 set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1200000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430 B6430Wall1R

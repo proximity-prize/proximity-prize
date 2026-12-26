@@ -75,9 +75,25 @@ def recovery34 (c:T3Cert):Bool:=
  c.d2 == 10 && c.dg == 8 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 0 && c.cLoNum == 1321 && c.cLoDen == 100 && c.cHiNum == 661 && c.cHiDen == 50
 def recovery35 (c:T3Cert):Bool:=
  c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 1261 && c.cLoDen == 100 && c.cHiNum == 631 && c.cHiDen == 50
+def recovery36 (c:T3Cert):Bool:=
+ c.d2 == 6 && c.dg == 2 && c.d1 == 6 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 403 && c.cLoDen == 50 && c.cHiNum == 81 && c.cHiDen == 10
+def recovery37 (c:T3Cert):Bool:=
+ c.d2 == 6 && c.dg == 2 && c.d1 == 7 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 81 && c.cLoDen == 10 && c.cHiNum == 1979 && c.cHiDen == 100
+def recovery38 (c:T3Cert):Bool:=
+ c.d2 == 8 && c.dg == 4 && c.d1 == 7 && c.hasDStar && c.dStar == 10 && c.mode == 0 && c.cLoNum == 10485748 && c.cLoDen == 1048575 && c.cHiNum == 1979 && c.cHiDen == 100
+def recovery39 (c:T3Cert):Bool:=
+ c.d2 == 8 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 10 && c.mode == 1 && c.cLoNum == 527 && c.cLoDen == 50 && c.cHiNum == 74448821 && c.cHiDen == 4194300
+def recovery40 (c:T3Cert):Bool:=
+ c.d2 == 10 && c.dg == 6 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 0 && c.cLoNum == 13631473 && c.cLoDen == 1048575 && c.cHiNum == 80740271 && c.cHiDen == 4194300
+def recovery41 (c:T3Cert):Bool:=
+ c.d2 == 10 && c.dg == 8 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 0 && c.cLoNum == 661 && c.cLoDen == 50 && c.cHiNum == 45088721 && c.cHiDen == 2796200
+def recovery42 (c:T3Cert):Bool:=
+ c.d2 == 12 && c.dg == 12 && c.d1 == 13 && c.hasDStar && c.dStar == 14 && c.mode == 0 && c.cLoNum == 701 && c.cLoDen == 50 && c.cHiNum == 141 && c.cHiDen == 10
+def recovery43 (c:T3Cert):Bool:=
+ c.d2 == 12 && c.dg == 12 && c.d1 == 13 && c.hasDStar && c.dStar == 14 && c.mode == 0 && c.cLoNum == 141 && c.cLoDen == 10 && c.cHiNum == 47185871 && c.cHiDen == 2796200
 def recoveryRow (c:T3Cert):Bool:=
- recovery0 c || (recovery1 c || (recovery2 c || (recovery3 c || (recovery4 c || (recovery5 c || (recovery6 c || (recovery7 c || (recovery8 c || (recovery9 c || (recovery10 c || (recovery11 c || (recovery12 c || (recovery13 c || (recovery14 c || (recovery15 c || (recovery16 c || (recovery17 c || (recovery18 c || (recovery19 c || (recovery20 c || (recovery21 c || (recovery22 c || (recovery23 c || (recovery24 c || (recovery25 c || (recovery26 c || (recovery27 c || (recovery28 c || (recovery29 c || (recovery30 c || (recovery31 c || (recovery32 c || (recovery33 c || (recovery34 c || (recovery35 c)))))))))))))))))))))))))))))))))))
+ recovery0 c || (recovery1 c || (recovery2 c || (recovery3 c || (recovery4 c || (recovery5 c || (recovery6 c || (recovery7 c || (recovery8 c || (recovery9 c || (recovery10 c || (recovery11 c || (recovery12 c || (recovery13 c || (recovery14 c || (recovery15 c || (recovery16 c || (recovery17 c || (recovery18 c || (recovery19 c || (recovery20 c || (recovery21 c || (recovery22 c || (recovery23 c || (recovery24 c || (recovery25 c || (recovery26 c || (recovery27 c || (recovery28 c || (recovery29 c || (recovery30 c || (recovery31 c || (recovery32 c || (recovery33 c || (recovery34 c || (recovery35 c || (recovery36 c || (recovery37 c || (recovery38 c || (recovery39 c || (recovery40 c || (recovery41 c || (recovery42 c || (recovery43 c)))))))))))))))))))))))))))))))))))))))))))
 def t2RecoveryRow (c:T2Cert):Bool:=
  c.d1 == 1 && c.d2 == 0 &&
-  c.cLoNum == 1142 && c.cLoDen == 500 && c.cHiNum == 29 && c.cHiDen == 10
+  c.cLoNum == 1141 && c.cLoDen == 500 && c.cHiNum == 29 && c.cHiDen == 10
 end ProximityPrize.SubmissionBinaryLower.B6410TiltedT3

@@ -21,7 +21,7 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
-private def pointEnabled (d m s:ℕ):=enabled d m s || decide (d=1∧m=10∧s=1) || decide (d=1∧m=10∧s=8) || decide (d=2∧m=9∧s=7) || decide (d=2∧m=50∧s=9) || decide (d=2∧m=59∧s=14) || decide (d=2∧m=80∧s=16) || decide (d=2∧m=91∧s=32) || decide (d=2∧m=100∧s=15) || decide (d=2∧m=100∧s=36) || decide (d=2∧m=310∧s=56) || decide (d=1∧m=8∧s=6) || decide (d=1∧m=21∧s=11) || decide (d=1∧m=50∧s=14) || decide (d=2∧m=8∧s=5) || decide (d=2∧m=9∧s=2) || decide (d=2∧m=9∧s=6) || decide (d=2∧m=12∧s=10) || decide (d=2∧m=13∧s=12) || decide (d=2∧m=19∧s=17) || decide (d=2∧m=28∧s=4) || decide (d=2∧m=50∧s=7) || decide (d=2∧m=91∧s=30) || decide (d=2∧m=150∧s=56) || decide (d=2∧m=330∧s=55) || decide (d=1∧m=40∧s=12) || decide (d=2∧m=14∧s=2) || decide (d=2∧m=90∧s=18) || decide (d=2∧m=100∧s=12) || decide (d=1∧m=9∧s=9) || decide (d=2∧(m=170∧s=12∨m=264∧s=56∨m=70∧s=52∨m=250∧s=42∨m=120∧s=56∨m=220∧s=110∨m=8∧s=2∨m=10∧s=2∨m=8∧s=3∨m=14∧s=5∨m=14∧s=6∨m=18∧s=16∨m=10∧s=8∨m=10∧s=6∨m=10∧s=3)) || decide (d=2∧(m=12∧s=11∨m=70∧s=51∨m=74∧s=26∨m=80∧s=14∨m=91∧s=34∨m=100∧s=16∨m=125∧s=46∨m=240∧s=95∨m=310∧s=76)) || decide (d=2∧(m=74∧s=27∨m=75∧s=36∨m=85∧s=35∨m=99∧s=17∨m=250∧s=92∨m=310∧s=77))
+private def pointEnabled (d m s:ℕ):=enabled d m s || decide (d=1∧m=10∧s=1) || decide (d=1∧m=10∧s=8) || decide (d=2∧m=9∧s=7) || decide (d=2∧m=50∧s=9) || decide (d=2∧m=59∧s=14) || decide (d=2∧m=80∧s=16) || decide (d=2∧m=91∧s=32) || decide (d=2∧m=100∧s=15) || decide (d=2∧m=100∧s=36) || decide (d=2∧m=310∧s=56) || decide (d=1∧m=8∧s=6) || decide (d=1∧m=21∧s=11) || decide (d=1∧m=50∧s=14) || decide (d=2∧m=8∧s=5) || decide (d=2∧m=9∧s=2) || decide (d=2∧m=9∧s=6) || decide (d=2∧m=12∧s=10) || decide (d=2∧m=13∧s=12) || decide (d=2∧m=19∧s=17) || decide (d=2∧m=28∧s=4) || decide (d=2∧m=50∧s=7) || decide (d=2∧m=91∧s=30) || decide (d=2∧m=150∧s=56) || decide (d=2∧m=330∧s=55) || decide (d=1∧m=40∧s=12) || decide (d=2∧m=14∧s=2) || decide (d=2∧m=90∧s=18) || decide (d=2∧m=100∧s=12) || decide (d=1∧m=9∧s=9) || decide (d=2∧(m=170∧s=12∨m=264∧s=56∨m=70∧s=52∨m=250∧s=42∨m=120∧s=56∨m=220∧s=110∨m=8∧s=2∨m=10∧s=2∨m=8∧s=3∨m=14∧s=5∨m=14∧s=6∨m=18∧s=16∨m=10∧s=8∨m=10∧s=6∨m=10∧s=3)) || decide (d=2∧(m=12∧s=11∨m=70∧s=51∨m=74∧s=26∨m=80∧s=14∨m=91∧s=34∨m=100∧s=16∨m=125∧s=46∨m=240∧s=95∨m=310∧s=76)) || decide (d=2∧(m=74∧s=27∨m=75∧s=36∨m=85∧s=35∨m=99∧s=17∨m=250∧s=92∨m=310∧s=77)) || decide (d=2∧m=100∧s=13) || decide (d=2∧m=100∧s=14) || decide (d=2∧m=250∧s=44) || decide (d=2∧m=10∧s=9) || decide (d=2∧m=12∧s=3) || decide (d=2∧m=14∧s=12) || decide (d=2∧m=59∧s=17) || decide (d=2∧m=91∧s=45) || decide (d=2∧m=117∧s=49)
 def vquotLbQ (d m s:ℕ) (c:ℚ):ℚ:=
  if pointEnabled d m s then
   let W:=2*A*m-1
@@ -204,15 +204,15 @@ def auxiliaryHeight (d m s cHiNum cHiDen δNum δDen q:ℕ):ℕ:=
 def priceLimit (d:ℕ):ℕ:=
  if d=1 then 1199999999999979000 else 8999990000000000000
 def priceNum67 (q B H : ℕ) : ℕ :=
- ((2*B-1)*H+q*1048576*B)*428725+
+ ((2*B-1)*H+q*1048576*B)*428645+
   1048577*(q*B+H*(1+2097149*(2*B-1)+2*(B-2097151)))
-theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428725) :
+theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428645) :
  B6410ArkLib.arklibBoundPowQ q B H ≤ (L : ℚ) := by
- have hh : (priceNum67 q B H:ℚ) ≤ ((L*428725 : ℕ) : ℚ) := by exact_mod_cast h
+ have hh : (priceNum67 q B H:ℚ) ≤ ((L*428645 : ℕ) : ℚ) := by exact_mod_cast h
  have hpos : 1 ≤ 2*B := by omega
  unfold priceNum67 at hh
  push_cast [Nat.cast_sub hpos] at hh
- change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428725:ℕ):ℚ)) *
+ change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428645:ℕ):ℚ)) *
      ((q:ℚ)*(B:ℚ)+(H:ℚ)*(1+(2*((1048575:ℕ):ℚ)-1)*(2*(B:ℚ)-1)+
        2*((B-2097151:ℕ):ℚ))) + (q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
  simp only [Nat.cast_ofNat]
@@ -220,7 +220,7 @@ theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ 
 def checkPrice (d m s cHiNum cHiDen δNum δDen q:ℕ):Bool:=
  let H:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*(seedBudget66 d)
  let B:=resultantDegree d m s cHiNum cHiDen
- decide (0 < B ∧ H ≤ priceLimit d ∧ priceNum67 q B H ≤ priceLimit d*428725 ∧ B≤1_500_000_000_000)
+ decide (0 < B ∧ H ≤ priceLimit d ∧ priceNum67 q B H ≤ priceLimit d*428645 ∧ B≤1_500_000_000_000)
 theorem checkPrice_sound67 {d m s cHiNum cHiDen δNum δDen q:ℕ}
  (hc : checkPrice d m s cHiNum cHiDen δNum δDen q=true) :
  let H:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*(seedBudget66 d)

@@ -5,6 +5,26 @@ import ProximityPrize.SubmissionBinaryLower.ExpenseGoal69
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallGlobal6434
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossE6410
 import ProximityPrize.SubmissionBinaryLower.TJoin60
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+section _FQCerts
+set_option linter.all false
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+open ProximityPrize.SubmissionBinaryLower
+private noncomputable def _fqr0:FQ.R:=.lt (.k 0) (.add (.sub (.v 0) (.v 1)) (.v 2))
+private noncomputable def _fqr1:FQ.R:=.le (.v 3) (.k 0)
+private noncomputable def _fqr2:FQ.R:=.eq (.v 3) (.mul 4 (.add (.sub (.add (.v 4) (.v 0)) (.v 1)) (.v 2)))
+private noncomputable def _fqr3:FQ.R:=.eq (.v 4) (.k 0)
+private noncomputable def _fqr4:FQ.R:=.lt (.mul 4 (.v 0)) (.sub (.add (.mul 6 (.v 1)) (.mul 4 (.v 2))) (.mul 4 (.v 3)))
+private noncomputable def _fqr5:FQ.R:=.le (.mul 6 (.v 1)) (.v 4)
+private noncomputable def _fqr6:FQ.R:=.eq (.v 4) (.mul 4 (.add (.sub (.add (.v 5) (.v 0)) (.v 2)) (.v 3)))
+private noncomputable def _fqr7:FQ.R:=.eq (.v 5) (.k 0)
+@[reducible] private noncomputable def _fqc0:List FQ.C:=[⟨[_fqr0,_fqr1,_fqr2,_fqr3],[4,1,(-1),(-4)]⟩]
+private theorem _fqk0:FQ.allOk 5 _fqc0=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc1:List FQ.C:=[⟨[_fqr4,_fqr5,_fqr6,_fqr7],[1,1,1,4]⟩]
+private theorem _fqk1:FQ.allOk 6 _fqc1=true:=by decide +kernel
+end _FQCerts
+
 
 set_option linter.all false
 
@@ -100,7 +120,7 @@ theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumb
      have hKrw8:8≤K-r+w:=by linarith only[hHb2,hb_eq,hz0,hH16]
      linarith only[hc0,hKrw8,hwr,hr2,hv1',hδ0,he_le1]
     ·have hHb0:H*b≤0:=by nlinarith only[hb0,hH16]
-     have hKrw0:K-r+w≤0:=by linarith only[hHb0,hb_eq,hz0]
+     have hKrw0:K-r+w≤0:=by exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f5 _fqk0 0 ζ hHb0 hb_eq hz0)
      linarith only[hc0,hKrw0,h2Kw,hr2,hv1',hδ0,he_le1]
   ·
    push Not at hwr
@@ -122,7 +142,7 @@ theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumb
        linarith only[hGH,hH16,hc0,hw_eq,h2Kw,h10r8,ha1,hv1',hδ0,he_le1]
      ·have h4K6:6*H+4*r-4*w≤4*K:=by
        have hHb6:6*H≤H*b:=by nlinarith only[hb6,hH16]
-       linarith only[hHb6,hb_eq,hz0]
+       exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f6 _fqk1 0 ζ hHb6 hb_eq hz0)
       let t:=3*r-2*H
       have ht_lo:n.leading-δ+4*v≤t:=by
        dsimp only[t];linarith only[hw_2r,hw_eq,hGH]
@@ -186,7 +206,7 @@ theorem native_terminal_wall1_lossEven72_global_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -287,7 +307,7 @@ theorem native_terminal_wall1_complete_global_6436
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -402,7 +422,7 @@ private theorem native_terminal_loss_E_place_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -465,7 +485,7 @@ theorem native_terminal_lossE_global_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -591,8 +611,8 @@ private theorem wall1_complement (data:A.TerminalData B r) (input:NativeInputs A
   exact mass
 /-  The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_leading_reduction47 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69] (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.Bypass69 A B r)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1304*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314182000+1197*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317032000+1145*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314720000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317739000+1145*(D.n3:ℤ))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (e8gate:eighthGuard64 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) :
   terminalPrices (terminalCoordinates A B r)
@@ -603,13 +623,13 @@ theorem terminal_leading_reduction47 [ProximityPrize.SubmissionBinaryLower.Alpha
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6:=by
+        1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
@@ -625,8 +645,8 @@ end
 section
 set_option maxHeartbeats 2000000
 theorem bare_leading69 (input:NativeInputs A r) (zero:A.secondPhi B=0)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1304*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314182000+1197*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317032000+1145*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314720000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317739000+1145*(D.n3:ℤ))
   (no:¬terminalPrices (terminalCoordinates A B r)
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) :
   BareCore69 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
@@ -635,13 +655,13 @@ theorem bare_leading69 (input:NativeInputs A r) (zero:A.secondPhi B=0)
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6:=by
+        1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
@@ -651,8 +671,8 @@ theorem bare_leading69 (input:NativeInputs A r) (zero:A.secondPhi B=0)
   lt_of_not_ge (fun h=>no (Or.inl h))⟩
 
 theorem core_leading48 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69] (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.Bypass69 A B r)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1304*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314182000+1197*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317032000+1145*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314720000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317739000+1145*(D.n3:ℤ))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (e8gate:eighthGuard64 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (no:¬terminalPrices (terminalCoordinates A B r)
@@ -664,13 +684,13 @@ theorem core_leading48 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog643
  have rows:=native_degree_rows data input
  have hz:=reduced_leading_coordinate (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6:=by
+        1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢

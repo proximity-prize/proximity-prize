@@ -22,7 +22,7 @@ structure RangeH70 (F n j r k reg n3 n1:ℕ):Prop where
  extra:k≤10666
  many:reg+n3≤2097152
  joint1:j≤n1
- defic:levelH70 F n j r reg n3+2950*n+10050*(n1-j)≤12100*1477300+320000000
+ defic:levelH70 F n j r reg n3+2950*n+10050*(n1-j)≤12100*1477220+320968000
 theorem ceilingH70 {F n j r k reg n3 n1:ℕ} (h:RangeH70 F n j r k reg n3 n1):levelH70 F n j r reg n3≤21500000000:=by
  have:=h.defic
  omega
@@ -101,7 +101,7 @@ theorem directBoundH70 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n ≤
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+30500*1477300+9500*v ≤
+ (earned:10000*(w-1048574+4*(a+dt+ix))+30500*1477220+9500*v ≤
     E+10000*(4*db+du+4*dt+q+h)+30500*(l+j)) (degree:db≤g+a):
  RangeH70 F n j db (db+dt+ix) reg v m ∧
  5*levelH70 F n j db reg v<E+5*(9150*l+20000*j+2790*g):=by
@@ -124,10 +124,10 @@ theorem directBoundH70 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  ·have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)≤q:=by positivity
   have hh0:(0:ℤ)≤h:=by positivity
-  have:(levelH70 F n j db reg v:ℤ)+2950*n+10050*((m-j:ℕ):ℤ)≤12100*1477300+320000000:=by
+  have:(levelH70 F n j db reg v:ℤ)+2950*n+10050*((m-j:ℕ):ℤ)≤12100*1477220+320968000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0,Int.natCast_nonneg (m-j)]
   exact_mod_cast this
- ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+30500*1477300+9500*v ≤
+ ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+30500*1477220+9500*v ≤
      E+10000*(4*db+du+4*dt+q+h)+30500*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -615,8 +615,8 @@ include w in
 theorem rebateH70 (a:Graph47 D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountH70 D r t u ix) (lowG:∀j∈Z₀,D.k j=0) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l≤D.n0) (kg:k≤r.natDegree) (deg:r.natDegree≤k+(S i).natDegree)
- (ok:1477300≤good D P S t i Z₀+l+Tloss47 D t)
- (no:¬shade49 D r t u ix (1761+l+Tloss47 D t) k 510):
+ (ok:1477220≤good D P S t i Z₀+l+Tloss47 D t)
+ (no:¬shade49 D r t u ix (1841+l+Tloss47 D t) k 510):
  b.RoomH70 M∧5*(b.boxH70 M).W<b.rewardH70 M i+5*(9150*l+20000*Tloss47 D t+2790*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -628,7 +628,7 @@ theorem rebateH70 (a:Graph47 D U P S r t u g ix loss) (ct:ChartNative47 D)
   norm_num[wY] at h
   omega
  refine directBoundH70 (a:=(S i).natDegree) ps wf (sumsR D) pay.bounds.1 pay.bounds.2
-  (Tloss47_t D a.tn) (Tloss47_n D t) b.lc (natDegree_le_of_dvd a.gt a.tn) money ?_ deg
+  (Tloss47_t D a.tn) (Tloss47_n D t) b.lc (natDegree_le_of_dvd a.gt a.tn) (by unfold earnedBack71;rw[Nat.add_sub_cancel];exact money) ?_ deg
  rw[heightH,cover] at er
  unfold N47.H at er
  have sw:=b.reward_leH70 (M:=M) a lowG hi
@@ -640,12 +640,12 @@ open B6407IntFarkas (CapWitness)
 open B6407NativeLabelAssembly P64LineOrder P64Caps.Weighted BCHKSSubstitutionVanish
 open B6407HybridP64 (linePow)
 def capH70 (q:ℕ):CapWitness:=
- if q=1 then ⟨true,1140,9173334317,150,115,428610,12544821505,21716058670,0,0⟩ else ⟨true,1140,9173334317,150,115,428610,12544821505,37160796172,0,0⟩
+ if q=1 then ⟨true,1190,11466667896,120,108,428537,12584852158,24049422902,0,0⟩ else ⟨true,1190,11466667896,120,108,428537,12584852158,41807509309,0,0⟩
 theorem deficitH70 {W:ℕ} {T z0 z1:Finset I} (v:I→ℕ)
  (disj:Disjoint z0 z1)
- (h:W+2950*z0.card+10050*z1.card≤12100*1477300+320000000)
+ (h:W+2950*z0.card+10050*z1.card≤12100*1477220+320968000)
  (k0:∀i∈z0,9150≤v i) (k1:∀i∈z1,2050≤v i) (k2:∀i:I,i∉z0→i∉z1→12100≤v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6050:ℤ)*((T.card:ℤ)-1477300)≤320000000:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6050:ℤ)*((T.card:ℤ)-1477220)≤320968000:=by
  have lb (i:I):12100≤v i+(if i∈z0 then 2950 else 0)+(if i∈z1 then 10050 else 0):=by
   by_cases h0:i∈z0
   ·have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -677,13 +677,13 @@ theorem payH70 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  have sz:weightedSupportDegree Q wY≤21500000000:=wt.trans (ceilingH70 ok)
  have debt:=ok.defic
  have h1c:=oneLive_card60 D t
- have hd:weightedSupportDegree Q wY+2950*z0.card+10050*(oneLive60 D t).card≤12100*1477300+320000000:=by
+ have hd:weightedSupportDegree Q wY+2950*z0.card+10050*(oneLive60 D t).card≤12100*1477220+320968000:=by
   rw[z0c]
   change weightedSupportDegree Q wY≤levelH70 _ _ _ _ _ _ at wt
   clear * - wt debt h1c
   omega
  have ticket:SliceTicket u₀ u₁ q E P Az (4281999999900000000*q):=
-  SliceTicket.lineOrder Q 6050 17180 (q*340000000) 21500000000 320000000
+  SliceTicket.lineOrder Q 6050 17180 (q*340000000) 21500000000 320968000
    (capH70 q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht sz van
    (fun z _=>deficitH70 (fun i=>lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
     disj hd k0 k1 k2)

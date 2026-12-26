@@ -1,6 +1,151 @@
 import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
 import ProximityPrize.SubmissionBinaryLower.Res53
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+section _FQCerts
+set_option linter.all false
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+open ProximityPrize.SubmissionBinaryLower
+private noncomputable def _fqr0:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 3043779282 (.sub (.v 0) (.v 1))) (.mul 1552694167 (.v 1))) (.mul (-4572197481) (.v 2))) (.mul 1390858616 (.v 3))) (.mul 1034454662 (.sub (.v 4) (.v 5)))) (.mul (-992803314) (.v 6))) (.mul (-1374491190) (.sub (.v 7) (.v 5)))) (.mul 170018314 (.sub (.add (.sub (.v 8) (.v 9)) (.mul 2 (.v 10))) (.mul 2 (.v 5))))) (.mul 323669303 (.v 11))) (.mul 50000000000 (.v 10))) (.k 0)
+private noncomputable def _fqr1:FQ.R:=.le (.v 1) (.v 0)
+private noncomputable def _fqr2:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def _fqr3:FQ.R:=.le (.v 6) (.v 4)
+private noncomputable def _fqr4:FQ.R:=.le (.add (.sub (.mul 4 (.v 2)) (.mul 3 (.v 0))) (.v 1)) (.sub (.mul 2 (.v 3)) (.v 7))
+private noncomputable def _fqr5:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def _fqr6:FQ.R:=.le (.k 0) (.sub (.v 8) (.v 9))
+private noncomputable def _fqr7:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def _fqr8:FQ.R:=.le (.add (.add (.v 6) (.mul 2 (.v 2))) (.mul 2 (.v 5))) (.v 4)
+private noncomputable def _fqr9:FQ.R:=.le (.add (.v 6) (.mul 2 (.v 2))) (.add (.sub (.v 4) (.v 7)) (.v 0))
+private noncomputable def _fqr10:FQ.R:=.le (.v 2) (.k 0)
+private noncomputable def _fqr11:FQ.R:=.le (.v 7) (.k 0)
+private noncomputable def _fqr12:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def _fqr13:FQ.R:=.le (.mul 2 (.v 5)) (.v 10)
+private noncomputable def _fqr14:FQ.R:=.le (.add (.add (.v 6) (.v 0)) (.v 2)) (.k 1)
+private noncomputable def _fqr15:FQ.R:=.eq (.add (.sub (.v 3) (.v 4)) (.v 7)) (.k 0)
+private noncomputable def _fqr16:FQ.R:=.le (.v 6) (.k 0)
+private noncomputable def _fqr17:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 7)
+private noncomputable def _fqr18:FQ.R:=.le (.v 8) (.add (.k 1) (.sub (.v 8) (.v 9)))
+private noncomputable def _fqr19:FQ.R:=.le (.sub (.mul 2 (.v 7)) (.mul 2 (.v 0))) (.v 8)
+private noncomputable def _fqr20:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 6)
+private noncomputable def _fqr21:FQ.R:=.le (.add (.v 0) (.v 2)) (.k 1)
+private noncomputable def _fqr22:FQ.R:=.le (.k 4) (.sub (.mul 2 (.v 3)) (.v 7))
+private noncomputable def _fqr23:FQ.R:=.le (.k 2) (.v 4)
+private noncomputable def _fqr24:FQ.R:=.eq (.v 12) (.k 32)
+private noncomputable def _fqr25:FQ.R:=.le (.v 12) (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def _fqr26:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.v 12))
+private noncomputable def _fqr27:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 3043779282 (.sub (.v 0) (.v 1))) (.mul 1552694167 (.v 1))) (.mul (-4572197481) (.v 2))) (.mul 1390858616 (.v 3))) (.mul 1034454662 (.sub (.v 4) (.v 5)))) (.mul (-992803314) (.v 6))) (.mul (-1374491190) (.sub (.v 7) (.v 5)))) (.mul 170018314 (.sub (.add (.sub (.v 8) (.v 9)) (.mul 2 (.v 10))) (.mul 2 (.v 5))))) (.mul 323669303 (.v 11))) (.mul 657364105 (.v 6))) (.mul 50000000000 (.v 10))) (.mul 100 (.v 12))) (.k 0)
+private noncomputable def _fqr28:FQ.R:=.eq (.v 13) (.k 32)
+private noncomputable def _fqr29:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def _fqr30:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def _fqr31:FQ.R:=.le (.add (.v 6) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def _fqr32:FQ.R:=.le (.v 13) (.v 12)
+private noncomputable def _fqr33:FQ.R:=.le (.sub (.v 8) (.v 9)) (.add (.mul 2 (.v 4)) (.mul 2 (.v 0)))
+private noncomputable def _fqr34:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 13) (-1))
+private noncomputable def _fqr35:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 6)
+private noncomputable def _fqr36:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 13) 0)
+private noncomputable def _fqr37:FQ.R:=.le (.v 0) (.k 0)
+private noncomputable def _fqr38:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 0)
+private noncomputable def _fqr39:FQ.R:=.le (.v 7) (.k 1)
+private noncomputable def _fqr40:FQ.R:=.le (.add (.k 1) (.k 1)) (.v 7)
+private noncomputable def _fqr41:FQ.R:=.le (.v 0) (.k 1)
+private noncomputable def _fqr42:FQ.R:=.le (.mul 2 (.add (.sub (.v 1) (.v 2)) (.v 3))) (.mulr (.v 4) 0)
+private noncomputable def _fqr43:FQ.R:=.le (.add (.neg (.k 1)) (.k 1)) (.v 3)
+private noncomputable def _fqr44:FQ.R:=.le (.k 4) (.sub (.mul 2 (.v 1)) (.v 3))
+private noncomputable def _fqr45:FQ.R:=.le (.sub (.v 2) (.v 0)) (.mul 2 (.k 0))
+private noncomputable def _fqr46:FQ.R:=.le (.add (.neg (.k 1)) (.k 1)) (.v 7)
+private noncomputable def _fqr47:FQ.R:=.le (.mul 2 (.add (.k 0) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def _fqr48:FQ.R:=.le (.v 6) (.k 1)
+private noncomputable def _fqr49:FQ.R:=.eq (.v 7) (.sub (.add (.mul 2 (.v 12)) (.v 8)) (.v 4))
+private noncomputable def _fqr50:FQ.R:=.le (.add (.v 6) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul 2 (.v 3)) (.v 7)) (.mul 3 (.v 0))) (.mul 4 (.v 2))) (.v 1)) (.v 8)) (.v 0))
+private noncomputable def _fqr51:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 13) 2)
+private noncomputable def _fqr52:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 12))
+private noncomputable def _fqr53:FQ.R:=.le (.add (.v 2) (.v 5)) (.k 1)
+private noncomputable def _fqr54:FQ.R:=.le (.mul 2 (.add (.k 12) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def _fqr55:FQ.R:=.le (.v 7) (.sub (.add (.mul 2 (.v 4)) (.v 0)) (.mul 4 (.v 2)))
+private noncomputable def _fqr56:FQ.R:=.le (.mul 5 (.v 7)) (.add (.add (.sub (.add (.mul 4 (.v 12)) (.mul 4 (.v 4))) (.mul 2 (.v 6))) (.mul 5 (.v 0))) (.k 2))
+private noncomputable def _fqr57:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 4)) (.mul 2 (.v 12)))) (.add (.mul 3 (.sub (.v 8) (.v 0))) (.v 6))
+private noncomputable def _fqr58:FQ.R:=.eq (.v 12) (.mul 3 (.v 13))
+private noncomputable def _fqr59:FQ.R:=.le (.mul 2 (.v 12)) (.mul 3 (.v 11))
+private noncomputable def _fqr60:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 31))
+private noncomputable def _fqr61:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 13) 8)
+private noncomputable def _fqr62:FQ.R:=.le (.mul 2 (.add (.k 31) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def _fqr63:FQ.R:=.le (.mul 2 (.add (.k 0) (.k 1))) (.sub (.v 8) (.v 9))
+private noncomputable def _fqr64:FQ.R:=.eq (.v 8) (.k 1)
+private noncomputable def _fqr65:FQ.R:=.le (.sub (.v 12) (.v 13)) (.v 11)
+private noncomputable def _fqr66:FQ.R:=.le (.mul 4 (.v 13)) (.v 11)
+private noncomputable def _fqr67:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.mul 49418186956 (.sub (.v 0) (.v 1))) (.mul 29640489420 (.v 1))) (.mul (-29692604089) (.v 2))) (.mul 15451326300 (.v 3))) (.mul 9270795820 (.sub (.v 4) (.v 5)))) (.mul (-4918366499) (.v 6))) (.mul (-14215220104) (.sub (.v 7) (.v 5)))) (.mul 3708318289 (.v 8))) (.mul 50000000000 (.v 9))) (.k 0)
+private noncomputable def _fqr68:FQ.R:=.le (.sub (.sub (.mul 2 (.v 7)) (.v 4)) (.mul 6 (.v 0))) (.mul 4 (.v 3))
+private noncomputable def _fqr69:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def _fqr70:FQ.R:=.le (.k 0) (.sub (.v 10) (.v 11))
+private noncomputable def _fqr71:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def _fqr72:FQ.R:=.le (.sub (.v 10) (.v 11)) (.add (.mul 2 (.v 4)) (.mul 2 (.v 0)))
+private noncomputable def _fqr73:FQ.R:=.eq (.v 10) (.k 32)
+private noncomputable def _fqr74:FQ.R:=.le (.k 0) (.sub (.v 11) (.v 12))
+private noncomputable def _fqr75:FQ.R:=.le (.v 11) (.add (.k 1) (.sub (.v 11) (.v 12)))
+private noncomputable def _fqr76:FQ.R:=.le (.sub (.mul 2 (.v 7)) (.mul 2 (.v 0))) (.v 11)
+private noncomputable def _fqr77:FQ.R:=.le (.v 10) (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def _fqr78:FQ.R:=.le (.sub (.v 11) (.v 12)) (.add (.mul 2 (.v 4)) (.mul 2 (.v 0)))
+private noncomputable def _fqr79:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.v 10))
+private noncomputable def _fqr80:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 49418186956 (.sub (.v 0) (.v 1))) (.mul 29640489420 (.v 1))) (.mul (-29692604089) (.v 2))) (.mul 15451326300 (.v 3))) (.mul 9270795820 (.sub (.v 4) (.v 5)))) (.mul (-4918366499) (.v 6))) (.mul (-14215220104) (.sub (.v 7) (.v 5)))) (.mul 3708318289 (.v 8))) (.mul 50000000000 (.v 9))) (.mul 100 (.v 10))) (.k 0)
+private noncomputable def _fqr81:FQ.R:=.eq (.v 11) (.k 32)
+private noncomputable def _fqr82:FQ.R:=.le (.v 11) (.v 10)
+private noncomputable def _fqr83:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 11) 0)
+private noncomputable def _fqr84:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def _fqr85:FQ.R:=.eq (.v 7) (.sub (.add (.mul 2 (.v 10)) (.v 12)) (.v 4))
+private noncomputable def _fqr86:FQ.R:=.le (.add (.v 6) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul 2 (.v 3)) (.v 7)) (.mul 3 (.v 0))) (.mul 4 (.v 2))) (.v 1)) (.v 12)) (.v 0))
+private noncomputable def _fqr87:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 11) 2)
+private noncomputable def _fqr88:FQ.R:=.le (.mul 5 (.v 7)) (.add (.add (.sub (.add (.mul 4 (.v 10)) (.mul 4 (.v 4))) (.mul 2 (.v 6))) (.mul 5 (.v 0))) (.k 2))
+private noncomputable def _fqr89:FQ.R:=.le (.v 12) (.k 0)
+private noncomputable def _fqr90:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 11) 1)
+private noncomputable def _fqr91:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 12)
+private noncomputable def _fqr92:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 13))
+private noncomputable def _fqr93:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def _fqr94:FQ.R:=.le (.v 12) (.k 2)
+private noncomputable def _fqr95:FQ.R:=.le (.mul 2 (.add (.k 13) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def _fqr96:FQ.R:=.le (.sub (.v 12) (.v 13)) (.v 12)
+private noncomputable def _fqr97:FQ.R:=.le (.mul 2 (.add (.k 0) (.k 1))) (.sub (.v 12) (.v 13))
+private noncomputable def _fqr98:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 4)) (.mul 2 (.v 10)))) (.add (.mul 3 (.sub (.v 11) (.v 0))) (.v 6))
+private noncomputable def _fqr99:FQ.R:=.le (.add (.v 6) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul 2 (.v 3)) (.v 7)) (.mul 3 (.v 0))) (.mul 4 (.v 2))) (.v 1)) (.v 11)) (.v 0))
+private noncomputable def _fqr100:FQ.R:=.eq (.v 8) (.v 10)
+private noncomputable def _fqr101:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 4)) (.mul 2 (.v 10)))) (.add (.mul 3 (.sub (.v 12) (.v 0))) (.v 6))
+private noncomputable def _fqr102:FQ.R:=.eq (.v 10) (.mul 3 (.v 11))
+private noncomputable def _fqr103:FQ.R:=.le (.mul 2 (.v 10)) (.mul 3 (.v 8))
+private noncomputable def _fqr104:FQ.R:=.le (.sub (.v 10) (.v 11)) (.v 8)
+private noncomputable def _fqr105:FQ.R:=.le (.mul 4 (.v 11)) (.v 8)
+private noncomputable def _fqr106:FQ.R:=.le (.add (.k 2) (.k 1)) (.v 12)
+private noncomputable def _fqr107:FQ.R:=.le (.mul 2 (.add (.k 1) (.k 1))) (.sub (.v 12) (.v 13))
+private noncomputable def _fqr108:FQ.R:=.eq (.v 10) (.v 11)
+private noncomputable def _fqr109:FQ.R:=.le (.mul 2 (.add (.k 22) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def _fqr110:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 11) 8)
+private noncomputable def _fqr111:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 3841928214 (.sub (.v 0) (.v 1))) (.mul 2115855192 (.v 1))) (.mul (-2345176817) (.v 2))) (.mul 1166506008 (.v 3))) (.mul 786092945 (.sub (.v 4) (.v 5)))) (.mul (-990726757) (.v 6))) (.mul (-1115400716) (.sub (.v 7) (.v 5)))) (.mul 246281655 (.sub (.add (.sub (.v 8) (.v 9)) (.mul 2 (.v 10))) (.mul 2 (.v 5))))) (.mul 278202680 (.v 11))) (.mul 50000000000 (.v 10))) (.k 0)
+private noncomputable def _fqr112:FQ.R:=.le (.neg (.v 0)) (.v 3)
+private noncomputable def _fqr113:FQ.R:=.le (.v 5) (.add (.v 3) (.v 0))
+private noncomputable def _fqr114:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 3841928214 (.sub (.v 0) (.v 1))) (.mul 2115855192 (.v 1))) (.mul (-2345176817) (.v 2))) (.mul 1166506008 (.v 3))) (.mul 786092945 (.sub (.v 4) (.v 5)))) (.mul (-990726757) (.v 6))) (.mul (-1115400716) (.sub (.v 7) (.v 5)))) (.mul 246281655 (.sub (.add (.sub (.v 8) (.v 9)) (.mul 2 (.v 10))) (.mul 2 (.v 5))))) (.mul 278202680 (.v 11))) (.mul 50000000000 (.v 10))) (.mul 100 (.v 12))) (.k 0)
+private noncomputable def _fqr115:FQ.R:=.le (.v 7) (.neg (.k 1))
+private noncomputable def _fqr116:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 0))
+private noncomputable def _fqr117:FQ.R:=.eq (.v 12) (.v 13)
+private noncomputable def _fqr118:FQ.R:=.le (.v 8) (.k 0)
+private noncomputable def _fqr119:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 8)
+private noncomputable def _fqr120:FQ.R:=.le (.v 8) (.k 2)
+private noncomputable def _fqr121:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 13) 1)
+private noncomputable def _fqr122:FQ.R:=.eq (.v 11) (.v 12)
+private noncomputable def _fqr123:FQ.R:=.le (.add (.k 2) (.k 1)) (.v 8)
+private noncomputable def _fqr124:FQ.R:=.le (.mul 2 (.add (.k 1) (.k 1))) (.sub (.v 8) (.v 9))
+private noncomputable def _fqr125:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mulr (.v 13) 7)
+private noncomputable def _fqr126:FQ.R:=.le (.sub (.v 8) (.v 9)) (.v 8)
+@[reducible] private noncomputable def _fqc0:List FQ.C:=[⟨[_fqr41,_fqr42,_fqr43,_fqr44,_fqr45],[2,1,3,1,2]⟩]
+private theorem _fqk0:FQ.allOk 5 _fqc0=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc1:List FQ.C:=[⟨[_fqr0,_fqr1,_fqr2,_fqr3,_fqr4,_fqr5,_fqr6,_fqr7,_fqr8,_fqr9,_fqr10,_fqr11],[1,795655807,41651348,830967713,695429308,50340036628,170018314,323669303,50,161835551,1466809047,517226331]⟩,⟨[_fqr0,_fqr1,_fqr12,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr14,_fqr15,_fqr16,_fqr17],[1,278428476,1151048186,1212656639,50340036578,50,170018314,323669303,872619111,1034454662,120184203,872620111]⟩,⟨[_fqr0,_fqr1,_fqr3,_fqr4,_fqr5,_fqr13,_fqr18,_fqr7,_fqr14,_fqr9,_fqr19,_fqr15,_fqr20],[3,2982170831,1491084814,1491084514,151020109734,150,510054942,971007909,2146882403,2802685992,510054942,(-1190406820),3462243267]⟩,⟨[_fqr0,_fqr1,_fqr21,_fqr4,_fqr5,_fqr6,_fqr7,_fqr14,_fqr8,_fqr9,_fqr22,_fqr23],[1,809800798,175194967,681284317,50340036628,170018314,323669303,313741382,50,679061882,14144991,355392730]⟩,⟨[_fqr67,_fqr29,_fqr1,_fqr68,_fqr4,_fqr69,_fqr30,_fqr70,_fqr71,_fqr9,_fqr15,_fqr72],[48,157231417706,711059028636,78850212694,238270453092,2400000000000,237332365632,39894150077,177999277872,236081591952,50278094560,39894150077]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr12,_fqr68,_fqr4,_fqr69,_fqr30,_fqr31,_fqr71,_fqr82,_fqr83],[3,(-300),14676927845,29822894314,28962980909,78174055,29510198294,150000000000,29588372349,14755099497,11124954867,300,6489556954]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr4,_fqr69,_fqr30,_fqr71,_fqr88,_fqr87,_fqr54,_fqr20,_fqr22],[12,51916454632,177530247006,148254558165,89077812267,600000000000,59333091408,44499819468,300,25958227316,59333094008,312696620,29588372849]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr12,_fqr93,_fqr4,_fqr69,_fqr30,_fqr71,_fqr88,_fqr87,_fqr95],[3,12979113658,29588375327,29666546329,29588372849,78174155,29666546279,150000000000,14833272852,11124954867,75,6489556829,14833273502]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr93,_fqr68,_fqr4,_fqr69,_fqr30,_fqr104,_fqr88,_fqr108,_fqr109],[40,207665818528,295883761530,494181860550,64214019021,6050242555,296926040890,2000000000000,197776971360,148332731560,51916455632,59333086968,157115767717]⟩,⟨[_fqr111,_fqr29,_fqr1,_fqr12,_fqr68,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr9,_fqr15],[6,373024126,8987104814,3294993454,606513308,1369333318,302465613243,489766617,1477689930,1669216080,5944360542,(-1834316180)]⟩]
+private theorem _fqk1:FQ.allOk 12 _fqc1=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc2:List FQ.C:=[⟨[_fqr0,_fqr24,_fqr1,_fqr21,_fqr2,_fqr3,_fqr4,_fqr5,_fqr13,_fqr18,_fqr7,_fqr9,_fqr19,_fqr25],[3,(-595203410),2982170831,2146882403,1315360864,175723950,1491084514,151020109734,150,510054942,971007909,2802685992,510054942,595203410]⟩,⟨[_fqr0,_fqr24,_fqr1,_fqr21,_fqr3,_fqr4,_fqr5,_fqr6,_fqr18,_fqr7,_fqr8,_fqr9,_fqr19,_fqr26],[1,(-20825674),774830133,496400657,387414866,716254982,50340036628,164420083,5598231,323669303,50,605388398,5598231,20825674]⟩,⟨[_fqr27,_fqr1,_fqr21,_fqr4,_fqr5,_fqr13,_fqr18,_fqr49,_fqr55,_fqr50,_fqr59,_fqr62,_fqr64,_fqr22],[18,10994538647,1946790110,3769194535,906120658404,900,3060329652,1942016718,10281097158,6037899444,1942015818,6318,4919586510,2710633565]⟩,⟨[_fqr67,_fqr73,_fqr1,_fqr68,_fqr4,_fqr69,_fqr30,_fqr74,_fqr75,_fqr71,_fqr9,_fqr76,_fqr77,_fqr78],[40,(-31461266502),592549190530,39503274294,198558710910,2000000000000,197776971360,20142506922,78615708853,148332731560,196734659960,78615708853,31461266502,98758215775]⟩,⟨[_fqr67,_fqr73,_fqr29,_fqr1,_fqr68,_fqr4,_fqr69,_fqr30,_fqr74,_fqr71,_fqr9,_fqr79,_fqr78],[48,(-25139047280),157231417706,711059028636,78850212694,238270453092,2400000000000,237332365632,39894150077,177999277872,236081591952,25139047280,39894150077]⟩,⟨[_fqr80,_fqr81,_fqr84,_fqr12,_fqr48,_fqr4,_fqr69,_fqr30,_fqr71,_fqr82,_fqr85,_fqr86,_fqr87,_fqr52],[3,(-26524167496),9836734900,69091654453,19673466497,9914905852,150000000000,14833272852,11124954867,59254921956,(-29627460828),29627460828,16365377230,34545827828]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr68,_fqr4,_fqr69,_fqr30,_fqr71,_fqr88,_fqr86,_fqr54,_fqr89,_fqr90],[24,51916454632,177530256918,267546136721,29588372849,149192644925,1200000000000,118666182816,88999638936,600,28962979609,89077815167,28962979609,51916454632]⟩,⟨[_fqr80,_fqr81,_fqr12,_fqr4,_fqr69,_fqr30,_fqr71,_fqr82,_fqr35,_fqr85,_fqr87,_fqr16,_fqr91,_fqr92],[1,(-35229023736),59333091707,19777697536,50000000000,4944424284,3708318289,59333092508,9914905652,(-29666546204),12052034386,59333091307,29666546204,44499819156]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr12,_fqr93,_fqr4,_fqr69,_fqr30,_fqr71,_fqr85,_fqr87,_fqr94,_fqr95],[3,12979113808,29588375552,29666546254,29588373149,78174305,29666546354,150000000000,14833272852,11124954867,150,6489556904,150,14833273802]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr68,_fqr4,_fqr69,_fqr30,_fqr71,_fqr88,_fqr86,_fqr54,_fqr94,_fqr90],[24,51916454632,177530256918,267546136721,29588372849,149192644925,1200000000000,118666182816,88999638936,600,28962979609,89077815167,28962979609,51916454632]⟩,⟨[_fqr80,_fqr29,_fqr1,_fqr68,_fqr4,_fqr69,_fqr30,_fqr74,_fqr88,_fqr98,_fqr99,_fqr78,_fqr54,_fqr100],[80,433672941534,899364090648,12100485110,504852451328,4000000000000,395553942720,34547475537,103832911264,29666543484,88999630452,34547475537,67137323456,(-296665463120)]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr68,_fqr4,_fqr69,_fqr30,_fqr88,_fqr101,_fqr86,_fqr87,_fqr102,_fqr103],[456,(-394949130048),2482843948857,4743442277685,122262199146,2494725933561,22800000000000,2254657473504,527900273382,296743644195,890230932585,106578868038,(-202702288708),563664379928]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr93,_fqr68,_fqr4,_fqr69,_fqr30,_fqr104,_fqr88,_fqr101,_fqr86,_fqr105],[240,(-472326355940),1303955266029,2493743860149,71052578692,36301455330,1310208942189,12000000000000,1186661828160,617531840300,311498733792,157115767717,471347303151,272464549060]⟩,⟨[_fqr80,_fqr81,_fqr1,_fqr12,_fqr48,_fqr4,_fqr69,_fqr30,_fqr71,_fqr82,_fqr85,_fqr87,_fqr106,_fqr92],[1,(-15399212432),4957452826,29588374751,24630921525,14820244710,50000000000,4944424284,3708318289,29588375552,(-14794187726),7094581560,14794187726,19712555026]⟩,⟨[_fqr80,_fqr81,_fqr1,_fqr12,_fqr48,_fqr4,_fqr69,_fqr30,_fqr88,_fqr101,_fqr86,_fqr102,_fqr103,_fqr60],[15,(-339601872786),65286423300,18150727665,50646963569,390854760,750000000000,74166364260,19468670862,38498030830,115494092490,(-113200624262),18541591445,169800931128]⟩,⟨[_fqr80,_fqr81,_fqr29,_fqr1,_fqr12,_fqr4,_fqr69,_fqr30,_fqr85,_fqr101,_fqr86,_fqr103,_fqr110,_fqr62],[6,43249031360,51369243751,66671555231,28884806746,51525585655,300000000000,29666545704,22718954964,7651159043,234522165,7416636578,5406128920,21624517786]⟩,⟨[_fqr111,_fqr24,_fqr1,_fqr112,_fqr48,_fqr4,_fqr5,_fqr113,_fqr6,_fqr18,_fqr7,_fqr9,_fqr19,_fqr25],[4,(-108784799),6240085960,2467020022,600965650,664206128,201970253240,653022156,658614142,326512478,1112810720,3361941378,326512478,108784799]⟩,⟨[_fqr111,_fqr24,_fqr1,_fqr112,_fqr48,_fqr4,_fqr5,_fqr31,_fqr6,_fqr18,_fqr7,_fqr9,_fqr19,_fqr26],[4,(-217726279),5587063804,2467020022,1253987806,1317228284,201970253240,653022156,658614142,326512478,1112810720,2055897066,326512478,217726279]⟩]
+private theorem _fqk2:FQ.allOk 13 _fqc2=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc3:List FQ.C:=[⟨[_fqr27,_fqr28,_fqr29,_fqr1,_fqr21,_fqr4,_fqr5,_fqr30,_fqr31,_fqr6,_fqr7,_fqr32,_fqr33,_fqr34],[6,(-1358124364),74671772,3415811078,5310386438,5530699612,302040219768,2012634654,2012635254,1759032479,1942015818,600,738922595,1358123764]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr3,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr35,_fqr36,_fqr10,_fqr11],[1,(-100),580443056,604029160,910642059,50340036578,50,170018314,323669303,100,268589951,215212751,661039294,33423629]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr3,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr35,_fqr36,_fqr10,_fqr37],[3,(-300),1707905539,1745240222,2765349806,151020109734,150,510054942,971007909,300,738922595,679061882,1916270624,133694516]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr3,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr35,_fqr10,_fqr38,_fqr39],[1,(-100),795655807,1034454662,695429308,50340036578,50,170018314,323669303,100,699015453,1091464796,860851004,679061882]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr21,_fqr3,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr35,_fqr36,_fqr40],[3,(-300),1410809521,1322078588,1151048186,3062445824,151020109734,150,510054942,971007909,300,144730559,976157900,891288054]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr21,_fqr4,_fqr5,_fqr31,_fqr6,_fqr7,_fqr32,_fqr35,_fqr36,_fqr46,_fqr47],[1,(-100),470269857,440692896,1020815258,50340036628,100,170018314,323669303,100,48243553,325385950,297095968,383682662]⟩,⟨[_fqr27,_fqr28,_fqr12,_fqr21,_fqr48,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr49,_fqr50,_fqr51,_fqr52],[4,(-466376100),1039042934,2302093174,153373566,2548529382,201360146312,200,680073256,1294677212,3415811478,(-1707905539),1707905539,1474717689,519522269]⟩,⟨[_fqr27,_fqr28,_fqr29,_fqr1,_fqr4,_fqr5,_fqr30,_fqr53,_fqr18,_fqr7,_fqr32,_fqr35,_fqr50,_fqr51,_fqr54],[3,1358123464,376360426,1197850597,2255294864,151020109884,1406215382,1406215682,510054942,971007909,300,1248977537,510054942,679061882,1745240222]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr21,_fqr48,_fqr5,_fqr13,_fqr18,_fqr55,_fqr56,_fqr57,_fqr50,_fqr58,_fqr59,_fqr60],[15,(-23519101794),1503397485,15639559875,780032271,755100548670,750,2550274710,2804410965,1476303453,2627054970,10431439620,(-7839700598),1618346515,11759545632]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr4,_fqr5,_fqr13,_fqr6,_fqr35,_fqr49,_fqr55,_fqr57,_fqr59,_fqr61,_fqr62,_fqr16],[9,1186526384,7012586465,6407179570,453060329202,450,1530164826,4506721181,2913025077,2753584467,971008359,971007909,148315798,593266351,5961399352]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr4,_fqr5,_fqr13,_fqr18,_fqr35,_fqr49,_fqr50,_fqr59,_fqr61,_fqr62,_fqr10,_fqr20],[9,13708129544,4888229603,7413223498,453060329202,450,1530164826,1970512427,971008359,559156467,971007909,1713516193,6854067931,7289745042,2423759090]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr21,_fqr4,_fqr5,_fqr13,_fqr35,_fqr56,_fqr59,_fqr61,_fqr62,_fqr10,_fqr63],[18,19648192216,11865780499,1125836549,14973751571,906120658404,900,5728213382,971008359,1942015818,2456024027,9824102426,15550498443,3060329652]⟩,⟨[_fqr27,_fqr28,_fqr1,_fqr21,_fqr4,_fqr5,_fqr13,_fqr18,_fqr65,_fqr35,_fqr55,_fqr56,_fqr57,_fqr50,_fqr66],[51,(-11004815972),28630642713,26035764362,23519091264,2567341865478,2550,8670934014,11004744368,3619647949,15414770097,3843477177,1092289810,11947803444,5502390085]⟩,⟨[_fqr80,_fqr81,_fqr1,_fqr12,_fqr4,_fqr69,_fqr30,_fqr96,_fqr71,_fqr82,_fqr85,_fqr87,_fqr16,_fqr97,_fqr92],[1,(-15399212432),4957452826,29588374751,14820244710,50000000000,4944424284,14794187726,3708318289,29588375552,(-14794187726),7094581560,24630921525,14794187726,19712555026]⟩,⟨[_fqr80,_fqr81,_fqr1,_fqr12,_fqr48,_fqr4,_fqr69,_fqr30,_fqr96,_fqr71,_fqr82,_fqr85,_fqr87,_fqr107,_fqr92],[1,(-15399212432),4957452826,29588374751,24630921525,14820244710,50000000000,4944424284,14794187726,3708318289,29588375552,(-14794187726),7094581560,14794187726,19712555026]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr48,_fqr4,_fqr5,_fqr30,_fqr31,_fqr6,_fqr7,_fqr32,_fqr36,_fqr115],[4,(-400),653024956,4559115271,842864850,2345176817,201970253240,2467020022,3120042178,985126620,1112810720,400,12164801,2092096445]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr48,_fqr68,_fqr4,_fqr5,_fqr30,_fqr31,_fqr6,_fqr7,_fqr32,_fqr34],[24,(-4257184096),1826053291,27354691626,15517671325,2092096445,14071060902,1211821519440,4341637907,8259770843,5910759720,6676864320,2400,4257181696]⟩,⟨[_fqr114,_fqr28,_fqr12,_fqr48,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr36,_fqr17,_fqr37,_fqr116],[2,(-200),9118230542,4980547696,3452146044,100821871081,163255539,492563310,556405360,200,2285640036,5792624684,2672581704,2999094182]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr48,_fqr68,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr36,_fqr47],[24,(-2400),10085824134,27354691626,15517671325,2092096445,14071060902,1209862452972,1959066468,5910759720,6676864320,2400,4257181696,8259770843]⟩,⟨[_fqr114,_fqr28,_fqr1,_fqr12,_fqr48,_fqr3,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr36,_fqr38],[6,(-600),5792624684,4184192890,3356393720,2587966822,4563813448,302465613243,489766617,1477689930,1669216080,600,1064295424,3567504256]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr48,_fqr3,_fqr4,_fqr5,_fqr31,_fqr6,_fqr7,_fqr32,_fqr36,_fqr22],[12,(-1200),9360134934,13677345813,6712787440,3216867176,7035530451,605910759720,1959066468,2955379860,3338432160,1200,2128590848,2092096445]⟩,⟨[_fqr114,_fqr28,_fqr84,_fqr12,_fqr48,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr49,_fqr50,_fqr51,_fqr52],[6,(-4111495712),447461276,10424278850,6476436700,1443770468,302465613243,489766617,1477689930,1669216080,9360129540,(-4680064470),4680064470,2624316914,5212140628]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr12,_fqr4,_fqr5,_fqr13,_fqr6,_fqr65,_fqr49,_fqr51,_fqr54,_fqr117,_fqr118],[2,1604568408,1636687248,2154634476,499692638,1297511568,100821871081,163255539,492563310,556405360,671278744,131005560,1981453514,786151928,671278744]⟩,⟨[_fqr114,_fqr28,_fqr1,_fqr12,_fqr4,_fqr5,_fqr13,_fqr6,_fqr7,_fqr32,_fqr49,_fqr51,_fqr16,_fqr119,_fqr92],[2,(-1668806088),1336290852,3773067134,2115855192,100821871081,163255539,492563310,556405360,3567504456,(-1783752128),949349184,4091718120,1783752128,2110264606]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr12,_fqr4,_fqr5,_fqr13,_fqr18,_fqr7,_fqr49,_fqr50,_fqr51,_fqr16,_fqr95],[2,709530216,1189168152,1438311718,1394730830,1028707906,100821871081,163255539,492563310,556405360,100,492563210,354765108,626234530,862655774]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr12,_fqr4,_fqr5,_fqr13,_fqr18,_fqr7,_fqr49,_fqr51,_fqr54,_fqr16,_fqr63],[2,709530216,1189168152,1930874928,1394730830,1521271116,100821871081,163255539,100,556405360,100,354765108,862655774,1118797740,492563210]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr48,_fqr68,_fqr5,_fqr13,_fqr18,_fqr7,_fqr56,_fqr50,_fqr54,_fqr120,_fqr121],[8,1419060232,3361941378,4427876908,482203041,697365315,403287484324,653022156,1970253240,2225621440,200,4690353634,2753256981,2720100394,1419060232]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr4,_fqr5,_fqr13,_fqr18,_fqr7,_fqr56,_fqr50,_fqr51,_fqr54,_fqr64,_fqr22],[4,1419060232,3773066634,2321519591,107581137,201643742162,326511078,985126620,1112810720,100,2237595680,709530116,1725311148,1252469060,697365315]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr48,_fqr5,_fqr13,_fqr18,_fqr56,_fqr57,_fqr50,_fqr51,_fqr54,_fqr120,_fqr122],[4,24329602,1260321162,2213938454,35609156,201643742162,326511078,985126620,418419289,140216509,2345176817,12164801,605065968,939400670,(-1112810720)]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr48,_fqr68,_fqr5,_fqr13,_fqr18,_fqr57,_fqr50,_fqr51,_fqr120,_fqr58,_fqr59],[144,(-128153484804),35735632275,79701784344,49978516753,12552578670,7259174717832,11754398808,35464558320,8259770843,84426365412,25543090176,24182494563,(-59746555052),13353728640]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr48,_fqr5,_fqr13,_fqr18,_fqr65,_fqr56,_fqr57,_fqr50,_fqr51,_fqr120,_fqr66],[4,(-879746238),957788178,2213938454,539830796,201643742162,326511078,985126620,709433408,418419289,241060837,2345176817,12164801,636867686,403377312]⟩,⟨[_fqr114,_fqr28,_fqr1,_fqr12,_fqr48,_fqr4,_fqr5,_fqr13,_fqr18,_fqr7,_fqr32,_fqr49,_fqr51,_fqr123,_fqr92],[2,(-1668806088),1336290852,3773067134,4091718120,2115855192,100821871081,163255539,492563310,556405360,3567504456,(-1783752128),949349184,2276315438,2110264606]⟩]
+private theorem _fqk3:FQ.allOk 14 _fqc3=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc4:List FQ.C:=[⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr12,_fqr48,_fqr4,_fqr5,_fqr13,_fqr18,_fqr7,_fqr49,_fqr50,_fqr51,_fqr95],[2,709530216,1189168152,1438311718,1394730830,626234530,1028707906,100821871081,163255539,492563310,556405360,100,492563210,354765108,862655774]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr12,_fqr48,_fqr4,_fqr5,_fqr13,_fqr18,_fqr7,_fqr49,_fqr51,_fqr54,_fqr124],[2,709530216,1189168152,1930874928,1394730830,1118797740,1521271116,100821871081,163255539,100,556405360,100,354765108,862655774,492563210]⟩,⟨[_fqr114,_fqr28,_fqr1,_fqr48,_fqr5,_fqr13,_fqr6,_fqr18,_fqr55,_fqr56,_fqr57,_fqr50,_fqr58,_fqr59,_fqr60],[60,(-57321355188),33574020840,32066495992,3024656132430,4897666170,4813807380,9963091920,182472015,6349278141,8344029440,34995180240,(-19107118396),5564053600,28660656534]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr4,_fqr5,_fqr13,_fqr6,_fqr49,_fqr57,_fqr50,_fqr59,_fqr61,_fqr62,_fqr16],[24,583910448,7147968759,24416836251,11133205527,1209862452972,1959066468,5910759720,12552578670,5163478015,2937855375,2225621440,72988806,291963648,15384145130]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr12,_fqr48,_fqr4,_fqr5,_fqr13,_fqr18,_fqr56,_fqr50,_fqr59,_fqr62,_fqr125],[18,12613104854,9311498618,14335818412,6988522070,4523300050,7867356404,907396839729,1469299851,4433069790,834608490,4433069790,1669216080,7207494806,1801872122]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr12,_fqr48,_fqr4,_fqr5,_fqr13,_fqr126,_fqr49,_fqr58,_fqr59,_fqr61,_fqr63],[30,(-21060),12661587636,26375156598,31272831738,29721802710,25407034062,1512328066215,2448833085,7763900466,(-7763900466),(-21091857532),2782026800,7909443942,15152350116]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr5,_fqr13,_fqr18,_fqr49,_fqr55,_fqr50,_fqr59,_fqr61,_fqr62,_fqr64,_fqr22],[84,81009181160,85766695447,59557278800,4234518585402,6856732638,20687659020,7789679240,6532285633,42716427524,7789675040,10126147645,40504620064,29818447744,16402972457]⟩,⟨[_fqr114,_fqr28,_fqr29,_fqr1,_fqr48,_fqr4,_fqr5,_fqr13,_fqr53,_fqr18,_fqr65,_fqr56,_fqr57,_fqr50,_fqr66],[30,(-5564088700),7110422529,21490529259,8740085008,4703518839,1512510538230,2266361070,364944030,7388449650,5564046580,3192886272,1801873877,12794071281,2782033820]⟩]
+private theorem _fqk4:FQ.allOk 14 _fqc4=true:=by decide +kernel
+end _FQCerts
+
 
 set_option linter.all false
 
@@ -559,13 +704,13 @@ theorem siteE32x0x60:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858
   ·rcases h.vCases with s0|⟨s0,s01,s02,s03,s04,s05⟩
    ·rcases step53 e 0 with s1|s1
     ·rcases step53 w (0) with s2|s2
-     ·linarith only[lev,F,h.q.hr,re,I,A,yn,B,ezr,erz,s0,s2]
-     ·linarith only[lev,F,h.q.hv.1,re,I,A,ut,yn,B,ez,t,s1,s2]
-    ·linarith only[lev,F,re,I,A,ut,yn,ay,B,ez,erz,az,t,s1]
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 0 ζ F h.q.hr re I A yn B ezr erz s0 s2)
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 1 ζ F h.q.hv.1 I A ut yn B ez t s1 s2)
+    ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 2 ζ F re I A ut ay B ez erz az t s1)
    ·obtain ⟨s06,s07,s08,_⟩:=hz.hv s0
-    linarith only[lev,F,D,I,A,yn,B,ez,ezr,erz,s02,s03,s07]
-  ·linarith only[lev,F,D,h.q.hr,re,I,A,ut,yn,ay,B,erz,az,t]
-  ·linarith only[lev,F,D,h.q.hr,re,I,A,yn,ay,B,ezr,erz,az,t]
+    exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 3 ζ F D I A yn B ez ezr erz s03 s07)
+  ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 0 ζ lev F D h.q.hr re I A ut ay B erz az t)
+  ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 1 ζ lev F D re I A yn ay B ezr erz az t)
  ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
   have A:=h.pay.pole.1
   have B:=h.q.hv.2
@@ -579,20 +724,20 @@ theorem siteE32x0x60:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858
   rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (0) with s0|s0
   ·rcases step53 w (-1) with s1|s1
    ·rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (-1) with s2|s2
-    ·linarith only[lev,J,F,B,I,A,un,ue,yn,D,hg,h.oddLimit,s0,s2]
+    ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 0 ζ lev J F B I A un ue yn D hg h.oddLimit s2)
     ·linarith only[lev,J,F,B,I,A,un,ue,yn,D,hg,ie,s1,s2]
    ·rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩
     ·rcases step53 w (0) with s3|s3
-     ·linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s3]
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 1 ζ lev F re I A ut yn D hg ie s0 s2 s3)
      ·rcases step53 i 0 with s4|s4
-      ·linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s4]
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 2 ζ lev F re I A ut yn D hg ie s0 s2 s4)
       ·rcases step53 w (1) with s5|s5
-       ·linarith only[lev,F,re,I,A,ut,yn,D,hg,ie,s0,s2,s4,s5]
-       ·linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s5]
+       ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 3 ζ lev F re I A ut yn D hg ie s2 s4 s5)
+       ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 4 ζ lev F B re I A ut yn D hg ie s0 s5)
     ·have s26:1≤e:=by have:=J;omega
      rcases splitGap53 h.q.hp (by decide) (0) with s3|s3
-     ·linarith only[lev,F,B,h.q.he.2,I,A,ut,yn,D,hg,s0,s1,s23,s3]
-     ·linarith only[lev,F,B,re,I,A,ue,yn,D,hg,ie,s0,s1,s3]
+     ·exact False.elim (ProximityPrize.SubmissionBinaryLower.FQ.f5 _fqk0 0 h.q.he.2 s0 s1 s23 s3)
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 5 ζ lev F B I A ue yn D hg ie s0 s1 s3)
   ·linarith only[lev,J,F,B,h.q.he.2,I,A,un,ue,yn,D,hg,hw,s0]
  ·intro k r e w a H G c b v i p T u h lev hb0 high
   have A:=h.pay.pole.1
@@ -610,8 +755,8 @@ theorem siteE32x0x60:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858
   have hw:r+1≤w:=high.hw
   rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (2) with s0|s0
   ·rcases splitGap53 h.q.hp (by decide) (12) with s1|s1
-   ·linarith only[lev,h.q.hv.1,B,I,F,A,ut,yn,ay,J,hg,high.eq,la,s0,s1]
-   ·linarith only[lev,h.q.hi,D,F,A,un,uv,ay,J,hg,ie,high.w2,la,s0,s1]
+   ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 6 ζ lev h.q.hv.1 B I F A ut yn J hg high.eq la s0 s1)
+   ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 7 ζ lev h.q.hi D F A un uv ay J hg ie la s0 s1)
   ·rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩
    ·rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩
     ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s3|s3
@@ -624,17 +769,17 @@ theorem siteE32x0x60:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858
    ·linarith only[lev,D,B,F,A,ut,ay,J,ie,high.w2,high.w5,lm,la,s0,s11]
    ·rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (8) with s2|s2
     ·rcases splitGap53 h.q.hp (by decide) (31) with s3|s3
-     ·linarith only[lev,D,B,I,F,A,ut,ay,high.w2,high.w5,lm,la,s1,s11,s3]
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 8 ζ lev D B I A ut ay high.w2 high.w5 lm la s1 s11 s3)
      ·rcases h.vCases with s4|⟨s4,s41,s42,s43,s44,s45⟩
       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with s5|s5
        ·rcases step53 e 0 with s6|s6
-        ·linarith only[lev,D,F,A,ut,yn,ay,ie,high.eq,high.w2,lm,s11,s2,s3,s6]
-        ·linarith only[lev,D,F,A,ut,ay,ie,high.eq,high.w2,la,s11,s2,s3,s4,s6]
-       ·linarith only[lev,D,B,F,A,ut,ie,high.w2,high.w5,s11,s2,s3,s4,s5]
+        ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 9 ζ lev D F A ut yn ie high.eq high.w2 lm s11 s2 s3 s6)
+        ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 10 ζ lev D F A ut ay ie high.eq la s11 s2 s3 s4 s6)
+       ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 11 ζ lev D B F A ut ie high.w5 s11 s2 s3 s4 s5)
       ·have s46:1≤e:=by have:=h.q.hi;omega
-       linarith only[lev,D,B,F,A,ut,ay,high.eq,high.w2,high.w5,la,s11,s3,s41,s43]
+       exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 2 ζ D B F A ut ay high.eq high.w2 la s11 s3 s41 s43)
     ·linarith only[lev,D,B,F,A,ut,ay,cm,ie,high.w2,high.w5,lm,la,s11,s2]
-   ·linarith only[lev,D,B,F,A,ut,ay,J,cm,ie,high.w2,high.w5,lm,la,s11]
+   ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 12 ζ lev D B F A ut ay cm ie high.w2 high.w5 lm la s11)
 theorem siteE32x1x60:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,15451326300,9270795820,-4918366499,-14215220104,0,3708318289,0,0,50000000000,100,0,0,0,0⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u h lev hb0 hz cost
@@ -646,15 +791,15 @@ theorem siteE32x1x60:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,1545
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H at cost
   rcases cost with t|t|t
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,h.q.hc,erz,t,B]
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,ay,h.q.hc,erz,az,t,B]
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,ay,h.q.hc,erz,az,t,B]
+  ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 4 ζ h.q.hi h.bi h.q.hs h.so A un yn h.q.hc erz t B)
+  ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 3 ζ lev h.bi h.q.hs h.so A un yn ay h.q.hc erz az t B)
+  ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 4 ζ lev h.q.hi h.bi h.q.hs h.so A un yn h.q.hc erz t B)
  ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   norm_num[Level53] at lev
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (0) with s0|s0
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hv.1,h.q.he.2,h.q.hs,h.so,h.pay.pole.1,un,ue,h.q.hc,hg,s0]
+  ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 5 ζ lev h.q.hi h.bi h.q.hv.1 h.q.hs h.so h.pay.pole.1 un ue h.q.hc hg s0)
   ·linarith only[lev,h.q.hi,h.bi,h.q.he.2,h.q.hs,h.so,h.pay.pole.1,un,ue,h.q.hc,hg,hw,s0]
  ·intro k r e w a H G c b v i p T u h lev hb0 high
   have A:=h.pay.pole.1
@@ -677,7 +822,7 @@ theorem siteE32x1x60:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,1545
   have hw:r+1≤w:=high.hw
   rcases splitMultiple53 hb0 (by have:=R;omega) (2) with s0|s0
   ·rcases splitGap53 M (by decide) (12) with s1|s1
-   ·linarith only[lev,B,h.b0,I,Q,J,A,un,K,hg,high.eq,la,s0,s1]
+   ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 5 ζ lev h.b0 I Q J A un K hg high.eq la s0 s1)
    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s2|s2
     ·rcases step53 a (2) with s3|s3
      ·rcases h.bucket hg with s4|⟨s4,s41⟩|⟨s4,s41⟩|⟨s4,s41⟩
@@ -685,29 +830,29 @@ theorem siteE32x1x60:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,1545
        ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with s6|s6
         ·rcases step53 a (0) with s7|s7
          ·rcases splitMultiple53 hb0 (by have:=R;omega) (1) with s8|s8
-          ·linarith only[lev,B,D,N,J,A,un,K,high.w5,lm,la,s1,s7,s8]
+          ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 6 ζ lev B D N J A un K high.w5 la s1 s7 s8)
           ·linarith only[lev,B,D,F,J,A,un,cm,ie,high.eq,s1,s4,s7,s8]
          ·rcases splitGap53 M (by decide) (13) with s8|s8
-          ·linarith only[lev,D,I,J,A,un,K,hg,ie,high.eq,s0,s5,s7,s8]
-          ·linarith only[lev,B,D,I,F,N,J,A,un,K,high.eq,s0,s3,s8]
+          ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 7 ζ lev I J A un K hg ie high.eq s0 s5 s7 s8)
+          ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 8 ζ lev B D I F J A un K high.eq s0 s3 s8)
         ·rcases splitGap53 M (by decide) (13) with s7|s7
-         ·linarith only[lev,B,D,I,J,A,un,ya,K,hg,high.eq,s0,s5,s6,s7]
-         ·linarith only[lev,B,D,I,F,N,J,A,un,K,high.eq,s0,s3,s7]
+         ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 13 ζ lev D I J A un ya K hg high.eq s0 s5 s6 s7)
+         ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 8 ζ lev B D I F J A un K high.eq s0 s3 s7)
        ·rcases splitMultiple53 hb0 (by have:=R;omega) (1) with s6|s6
-        ·linarith only[lev,B,D,N,J,A,un,K,high.w5,lm,la,s1,s3,s6]
+        ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 9 ζ lev B D N J A un K high.w5 la s1 s3 s6)
         ·rcases h.vCases with s7|⟨s7,s71,s72,s73,s74,s75⟩
          ·linarith only[lev,B,D,J,A,un,cm,high.eq,s1,s3,s4,s5,s6,s7]
          ·have s76:1≤e:=by have:=B;omega
-          linarith only[lev,B,D,J,A,un,K,high.w5,lm,la,s0,s1,s5,s73]
-      ·linarith only[lev,B,D,N,J,A,un,yn,high.w5,lm,la,h.limit,h.oddLimit,s1,s41]
-      ·linarith only[lev,B,D,F,N,J,A,un,high.w5,lm,la,s0,s4,s41]
-      ·linarith only[lev,B,D,F,N,J,A,un,K,cm,high.w5,lm,la,s41]
+          exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 6 ζ lev B D J A un K high.w5 s0 s1 s5 s73)
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 10 ζ B D N J A un yn high.w5 lm la h.oddLimit s1 s41)
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 11 ζ lev B D N J A un high.w5 lm la s0 s4 s41)
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 12 ζ lev B D F N J A un cm high.w5 lm la s41)
      ·rcases splitGap53 M (by decide) (13) with s4|s4
-      ·linarith only[lev,B,D,I,Q,J,A,un,K,hg,high.eq,s0,s3,s4]
-      ·linarith only[lev,B,D,I,F,N,J,A,un,K,high.w5,s0,s4]
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 13 ζ lev D I Q J A un K hg high.eq s0 s3 s4)
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 7 ζ lev B D I F J A un K high.w5 s0 s4)
     ·rcases splitGap53 M (by decide) (13) with s3|s3
-     ·linarith only[lev,B,D,I,Q,J,A,un,ya,K,hg,high.eq,s0,s2,s3]
-     ·linarith only[lev,B,D,I,F,N,J,A,un,K,high.w5,s0,s3]
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 14 ζ lev D I Q J A un ya K hg high.eq s0 s2 s3)
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 7 ζ lev B D I F J A un K high.w5 s0 s3)
   ·rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩
    ·rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩
     ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s3|s3
@@ -741,17 +886,17 @@ theorem siteE32x1x60:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,1545
             ·linarith only[lev,D,J,A,un,ya,cm,ie,high.eq,high.w5,s0,s1,s2,s9,s10]
             ·linarith only[lev,B,D,J,A,un,cm,ie,high.w5,s0,s1,s2,s10]
          ·linarith only[lev,B,D,N,J,A,un,ya,K,cm,high.w5,lm,s0,s4,s7]
-        ·linarith only[lev,B,D,F,N,J,A,un,cm,high.w5,lm,la,s1,s6]
+        ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 8 ζ lev B D F N J A un cm high.w5 s1 s6)
       ·linarith only[lev,D,A,un,ya,cm,ie,high.w2,high.w5,lm,s0,s1,s2,s3,s4]
     ·have s26:1≤e:=by have:=B;omega
      linarith only[lev,B,D,A,un,cm,high.eq,high.w2,high.w5,s0,s1,s2,s21,s26]
    ·linarith only[lev,B,D,N,J,A,un,yn,high.w5,lm,la,h.limit,h.oddLimit,s0,s11]
    ·rcases splitMultiple53 hb0 (by have:=R;omega) (8) with s2|s2
     ·rcases splitGap53 M (by decide) (31) with s3|s3
-     ·linarith only[lev,B,D,I,Q,J,A,un,high.w5,lm,la,s1,s11,s3]
-     ·linarith only[lev,B,D,I,J,A,un,high.eq,high.w5,lm,la,s11,s2,s3]
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 14 ζ lev D I Q J A un high.w5 lm la s1 s11 s3)
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 15 ζ lev B D I J A un high.eq lm la s11 s2 s3)
     ·linarith only[lev,B,D,I,F,J,A,un,cm,high.w5,lm,la,s11,s2]
-   ·linarith only[lev,B,D,F,N,J,A,un,K,cm,high.w5,lm,la,s0,s11]
+   ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 12 ζ lev B D F N J A un cm high.w5 lm la s11)
 theorem siteE32x2x60:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506008,786092945,-990726757,-1115400716,246281655,278202680,0,0,50000000000,100,0,0,0,0⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u h lev hb0 hz cost
@@ -762,9 +907,9 @@ theorem siteE32x2x60:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H at cost
   rcases cost with t|t|t
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hv.1,h.q.hs,h.so,A,ut,yn,h.q.hc,erz,t]
-  ·linarith only[lev,h.bi,h.q.hK,h.q.he.2,h.so,A,uk,ue,yn,ay,h.q.hc,erz,az,t]
-  ·linarith only[lev,h.bi,h.q.hK,h.q.he.2,h.so,A,uk,ue,yn,ay,h.q.hc,erz,az,t]
+  ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk1 9 ζ h.q.hi h.bi h.q.hv.1 h.q.hs h.so A ut yn h.q.hc erz t)
+  ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 16 ζ lev h.bi h.q.hK h.q.he.2 h.so A uk yn ay h.q.hc erz az t)
+  ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk2 17 ζ lev h.bi h.q.hK h.q.he.2 h.so A ue yn ay h.q.hc erz az t)
  ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
   have A:=h.pay.pole.1
   have B:=h.q.he.2
@@ -777,19 +922,19 @@ theorem siteE32x2x60:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (0) with s0|s0
   ·rcases step53 w (-1) with s1|s1
-   ·linarith only[lev,F,I,B,J,A,un,ue,yn,D,hg,hw,s0,s1]
+   ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 15 ζ lev F I B J A un ue yn D hg s0 s1)
    ·rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩
     ·rcases step53 w (0) with s3|s3
      ·rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (-1) with s4|s4
-      ·linarith only[lev,F,I,B,h.q.hs,J,A,un,ue,yn,D,hg,hw,s4]
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 16 ζ lev F I B h.q.hs J A un ue yn D hg s4)
       ·linarith only[lev,F,I,B,J,A,un,ue,yn,D,hg,s2,s3,s4]
      ·rcases step53 i 0 with s4|s4
       ·rcases splitGap53 h.q.hp (by decide) (0) with s5|s5
-       ·linarith only[lev,I,h.q.hv.1,B,J,A,ut,yn,D,hg,s0,s3,s4,s5]
-       ·linarith only[lev,F,I,B,h.q.hs,J,A,ut,yn,D,hg,hw,s0,s5]
-      ·linarith only[lev,I,h.q.hv.1,B,re,J,A,ut,yn,D,hg,hw,s0,s4]
+       ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 17 ζ lev h.q.hv.1 B J A ut yn D hg s0 s3 s4 s5)
+       ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 18 ζ lev F I B h.q.hs J A ut yn D hg s0 s5)
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 19 ζ lev I h.q.hv.1 B re J A ut yn D hg s0 s4)
     ·have s26:1≤e:=by have:=F;omega
-     linarith only[lev,F,I,B,re,J,A,ue,yn,D,hg,hw,s0,s23]
+     exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 20 ζ lev F I B re J A ue yn D hg s0 s23)
   ·linarith only[lev,F,I,h.q.hv.2,B,J,A,un,ue,yn,D,hg,hw,s0]
  ·intro k r e w a H G c b v i p T u h lev hb0 high
   have A:=h.pay.pole.1
@@ -811,31 +956,31 @@ theorem siteE32x2x60:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506
   have hw:r+1≤w:=high.hw
   rcases splitMultiple53 hb0 (by have:=Q;omega) (2) with s0|s0
   ·rcases splitGap53 M (by decide) (12) with s1|s1
-   ·linarith only[lev,h.b0,I,D,J,A,ut,yn,ay,K,hg,high.eq,la,s0,s1]
+   ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 21 ζ lev h.b0 I D J A ut yn K hg high.eq la s0 s1)
    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s2|s2
     ·rcases step53 a (2) with s3|s3
      ·rcases h.bucket hg with s4|⟨s4,s41⟩|⟨s4,s41⟩|⟨s4,s41⟩
       ·rcases step53 e 0 with s5|s5
        ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with s6|s6
         ·rcases step53 a (0) with s7|s7
-         ·linarith only[lev,B,F,I,J,A,ut,yn,cm,high.eq,la,s0,s1,s4,s7]
+         ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 22 ζ lev B F I J A ut yn cm high.eq s0 s1 s4 s7)
          ·rcases splitGap53 M (by decide) (13) with s8|s8
-          ·linarith only[lev,B,F,I,J,A,ut,yn,K,hg,high.eq,s0,s5,s7,s8]
-          ·linarith only[lev,B,F,I,J,A,ut,ay,K,high.eq,la,s0,s3,s5,s8]
-        ·linarith only[lev,B,F,I,J,A,ut,ay,K,high.eq,la,s0,s1,s5,s6]
+          ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 23 ζ lev F I J A ut yn K hg high.eq s0 s5 s7 s8)
+          ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 24 ζ lev B F I J A ut ay K high.eq la s0 s5 s8)
+        ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 25 ζ lev B F I J A ut ay K high.eq s0 s1 s5 s6)
        ·rcases splitMultiple53 hb0 (by have:=Q;omega) (1) with s6|s6
-        ·linarith only[lev,B,F,D,h.q.hs,A,ut,ay,K,high.w5,lm,la,s1,s3,s6]
+        ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 26 ζ lev B F D h.q.hs A ut ay K high.w5 la s1 s3 s6)
         ·rcases N with s7|⟨s7,s71,s72,s73,s74,s75⟩
          ·linarith only[lev,B,F,J,A,ut,ay,cm,high.eq,s1,s3,s4,s5,s6,s7]
          ·have s76:1≤e:=by have:=B;omega
-          linarith only[lev,B,F,J,A,ut,ay,K,high.w5,lm,la,s0,s1,s71,s73]
-      ·linarith only[lev,B,F,D,A,ut,ue,ay,high.w5,lm,la,s0,s1,s3,s41]
-      ·linarith only[lev,B,F,D,h.q.hs,A,ut,ay,high.w5,lm,la,s0,s3,s4,s41]
-      ·linarith only[lev,B,F,D,A,ut,ue,ay,cm,high.w5,lm,la,s0,s1,s3,s41]
+          exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 27 ζ lev B F J A ut ay K high.w5 la s0 s1 s71 s73)
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 28 ζ lev B F D A ut ay high.w5 lm la s0 s1 s3 s41)
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 29 ζ lev B F D h.q.hs A ut ay lm la s0 s3 s4 s41)
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 30 ζ lev B F D A ut ay cm high.w5 lm la s0 s3 s41)
      ·rcases splitGap53 M (by decide) (13) with s4|s4
-      ·linarith only[lev,B,F,I,D,J,A,ut,ay,K,hg,high.eq,s0,s3,s4]
-      ·linarith only[lev,B,F,I,D,h.q.hs,J,A,ut,ay,K,high.eq,la,s0,s4]
-    ·linarith only[lev,B,F,I,D,J,A,ut,ay,K,high.eq,la,s0,s1,s2]
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk3 31 ζ lev F I D J A ut ay K hg high.eq s0 s3 s4)
+      ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk4 0 ζ lev B F I D J A ut ay K high.eq la s0 s4)
+    ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk4 1 ζ lev B F I D J A ut ay K high.eq s0 s1 s2)
   ·rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩
    ·rcases N with s2|⟨s2,s21,s22,s23,s24,s25⟩
     ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s3|s3
@@ -848,16 +993,16 @@ theorem siteE32x2x60:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506
    ·linarith only[lev,B,F,D,J,A,ut,uv,ue,ay,high.w5,lm,la,s0,s11]
    ·rcases splitMultiple53 hb0 (by have:=Q;omega) (8) with s2|s2
     ·rcases splitGap53 M (by decide) (31) with s3|s3
-     ·linarith only[lev,B,F,D,A,ut,yn,ay,high.w2,high.w5,lm,la,s1,s11,s3]
+     ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk4 2 ζ lev F D A ut yn ay high.w2 high.w5 lm la s1 s11 s3)
      ·rcases N with s4|⟨s4,s41,s42,s43,s44,s45⟩
       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with s5|s5
        ·rcases step53 e 0 with s6|s6
-        ·linarith only[lev,B,F,J,A,ut,yn,high.eq,high.w5,lm,la,s11,s2,s3,s6]
+        ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk4 3 ζ lev B F J A ut yn high.eq lm la s11 s2 s3 s6)
         ·rcases splitMultiple53 hb0 (by have:=Q;omega) (7) with s7|s7
-         ·linarith only[lev,B,F,I,D,J,A,ut,ay,high.w5,lm,la,s11,s3,s7]
+         ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk4 4 ζ lev B F I D J A ut ay high.w5 la s11 s3 s7)
          ·linarith only[lev,B,F,J,A,ut,ay,cm,high.eq,s1,s3,s4,s5,s6,s7]
-       ·linarith only[lev,B,F,I,D,J,A,ut,ya,high.eq,lm,s1,s11,s2,s5]
+       ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk4 5 ζ lev B F I D J A ut ya high.eq s1 s11 s2 s5)
       ·have s46:1≤e:=by have:=B;omega
-       linarith only[lev,B,F,A,ut,ay,high.eq,high.w2,high.w5,la,s11,s2,s3,s41,s43]
+       exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk4 6 ζ lev B F A ut ay high.eq high.w2 la s11 s2 s3 s41 s43)
     ·linarith only[lev,B,F,D,J,A,ut,uv,ay,cm,high.w5,lm,la,s11,s2]
-   ·linarith only[lev,B,F,D,J,A,ut,uv,ue,ay,cm,high.w5,lm,la,s11]
+   ·exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk4 7 ζ lev B F D J A ut uv ay cm high.w5 lm la s11)

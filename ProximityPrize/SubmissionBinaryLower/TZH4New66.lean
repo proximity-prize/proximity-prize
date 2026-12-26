@@ -1,5 +1,247 @@
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
+section _FQCerts
+set_option linter.all false
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+open ProximityPrize.SubmissionBinaryLower
+private noncomputable def _fqr0:FQ.R:=.le (.sub (.sub (.add (.v 0) (.mul 2 (.v 1))) (.v 2)) (.v 3)) (.k 0)
+private noncomputable def _fqr1:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def _fqr2:FQ.R:=.lt (.add (.v 2) (.v 3)) (.mul 2 (.v 1))
+private noncomputable def _fqr3:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.sub (.add (.sub (.sub (.sub (.add (.mul 1 (.v 0)) (.mul 4 (.v 1))) (.mul 2 (.v 2))) (.mul 1 (.v 3))) (.mul 2 (.v 4))) (.mul 6 (.v 5))) (.mul 6 (.v 6))) (.mul 2 (.v 7))))
+private noncomputable def _fqr4:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def _fqr5:FQ.R:=.le (.k 0) (.sub (.v 1) (.v 2))
+private noncomputable def _fqr6:FQ.R:=.le (.k 0) (.neg (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 3)) (.v 2)) (.mul 4 (.v 8))))
+private noncomputable def _fqr7:FQ.R:=.le (.k 0) (.neg (.v 4))
+private noncomputable def _fqr8:FQ.R:=.le (.k 0) (.sub (.add (.v 1) (.v 5)) (.v 3))
+private noncomputable def _fqr9:FQ.R:=.le (.k 0) (.neg (.v 6))
+private noncomputable def _fqr10:FQ.R:=.le (.k 0) (.add (.v 7) (.add (.sub (.v 0) (.v 1)) (.v 3)))
+private noncomputable def _fqr11:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def _fqr12:FQ.R:=.lt (.v 8) (.k 1)
+private noncomputable def _fqr13:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def _fqr14:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def _fqr15:FQ.R:=.le (.k 0) (.sub (.v 7) (.add (.sub (.v 0) (.v 1)) (.v 3)))
+private noncomputable def _fqr16:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 3)) (.mul 4 (.v 6))) (.mul 3 (.v 5))) (.v 8))
+private noncomputable def _fqr17:FQ.R:=.le (.k 0) (.add (.v 3) (.v 0))
+private noncomputable def _fqr18:FQ.R:=.le (.k 0) (.add (.v 7) (.k 1))
+private noncomputable def _fqr19:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 3)) (.v 2)) (.mul 4 (.v 8)))
+private noncomputable def _fqr20:FQ.R:=.le (.k 1) (.v 8)
+private noncomputable def _fqr21:FQ.R:=.le (.k 0) (.sub (.v 1) (.k 2))
+private noncomputable def _fqr22:FQ.R:=.le (.k 0) (.neg (.v 3))
+private noncomputable def _fqr23:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 5)) (.v 6))
+private noncomputable def _fqr24:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 2))
+private noncomputable def _fqr25:FQ.R:=.le (.k 0) (.sub (.v 4) (.k 16))
+private noncomputable def _fqr26:FQ.R:=.le (.k 0) (.sub (.v 1) (.v 4))
+private noncomputable def _fqr27:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 1)) (.v 5)) (.v 3))
+private noncomputable def _fqr28:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def _fqr29:FQ.R:=.le (.k 0) (.add (.sub (.add (.v 1) (.v 5)) (.v 4)) (.v 7))
+private noncomputable def _fqr30:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 3)) (.mul 4 (.v 6))) (.mul 3 (.v 5))) (.v 9))
+private noncomputable def _fqr31:FQ.R:=.le (.k 0) (.neg (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 3)) (.v 2)) (.mul 4 (.v 9))))
+private noncomputable def _fqr32:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def _fqr33:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 8)) (.v 1))
+private noncomputable def _fqr34:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 3)) (.mul 4 (.v 6))) (.mul 3 (.v 5))) (.v 10))
+private noncomputable def _fqr35:FQ.R:=.lt (.sub (.mul 3 (.v 9)) (.v 4)) (.k 0)
+private noncomputable def _fqr36:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 8)))
+private noncomputable def _fqr37:FQ.R:=.le (.k 0) (.add (.sub (.k 1) (.add (.sub (.v 0) (.v 1)) (.v 3))) (.mul 2 (.v 9)))
+private noncomputable def _fqr38:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 3)) (.v 2)) (.mul 4 (.v 10)))
+private noncomputable def _fqr39:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def _fqr40:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 3)) (.mul 4 (.v 6))) (.mul 3 (.v 5))) (.v 11))
+private noncomputable def _fqr41:FQ.R:=.lt (.sub (.v 9) (.mul 2 (.v 10))) (.k 0)
+private noncomputable def _fqr42:FQ.R:=.lt (.sub (.v 10) (.v 8)) (.k 1)
+private noncomputable def _fqr43:FQ.R:=.le (.k 0) (.sub (.mul 3 (.v 10)) (.v 4))
+private noncomputable def _fqr44:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 10)) (.v 1))
+private noncomputable def _fqr45:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 1))
+private noncomputable def _fqr46:FQ.R:=.lt (.sub (.mul 3 (.v 8)) (.v 4)) (.k 1)
+private noncomputable def _fqr47:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 3)) (.v 2)) (.mul 4 (.v 9)))
+private noncomputable def _fqr48:FQ.R:=.le (.k 0) (.neg (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 10)) (.v 1)))
+private noncomputable def _fqr49:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 1)) (.v 5)) (.mul 4 (.v 6))) (.v 3))
+private noncomputable def _fqr50:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 10))
+private noncomputable def _fqr51:FQ.R:=.le (.k 1) (.sub (.mul 3 (.v 9)) (.v 4))
+private noncomputable def _fqr52:FQ.R:=.lt (.sub (.v 9) (.v 8)) (.k 1)
+private noncomputable def _fqr53:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.mul 4 (.v 4)) (.mul 4 (.v 1))) (.mul 2 (.v 2))) (.mul 5 (.v 5))) (.k 2)) (.mul 5 (.v 3)))
+private noncomputable def _fqr54:FQ.R:=.le (.k 2) (.sub (.v 0) (.v 1))
+private noncomputable def _fqr55:FQ.R:=.le (.neg (.k 1)) (.sub (.mul 3 (.v 8)) (.v 4))
+private noncomputable def _fqr56:FQ.R:=.le (.k 0) (.sub (.v 8) (.k 1))
+private noncomputable def _fqr57:FQ.R:=.le (.k 0) (.sub (.add (.v 7) (.add (.sub (.v 0) (.v 1)) (.v 3))) (.mul 2 (.v 9)))
+private noncomputable def _fqr58:FQ.R:=.le (.k 0) (.neg (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 3)) (.v 2)) (.mul 4 (.v 10))))
+private noncomputable def _fqr59:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def _fqr60:FQ.R:=.le (.k 0) (.sub (.v 9) (.mul 2 (.v 10)))
+private noncomputable def _fqr61:FQ.R:=.le (.k 0) (.sub (.add (.k 31) (.mul 32 (.v 0))) (.v 1))
+private noncomputable def _fqr62:FQ.R:=.lt (.v 0) (.k 0)
+private noncomputable def _fqr63:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.sub (.sub (.add (.sub (.sub (.sub (.add (.mul 5 (.v 0)) (.mul 10 (.v 1))) (.mul 5 (.v 2))) (.mul 4 (.v 3))) (.mul 5 (.v 4))) (.mul 19 (.v 5))) (.mul 10 (.v 6))) (.mul 20 (.v 7))) (.mul 5 (.v 8))) (.mul 4 (.v 9))))
+private noncomputable def _fqr64:FQ.R:=.le (.k 0) (.sub (.v 5) (.v 6))
+private noncomputable def _fqr65:FQ.R:=.le (.k 0) (.sub (.v 9) (.mul 32 (.v 10)))
+private noncomputable def _fqr66:FQ.R:=.le (.k 0) (.neg (.v 7))
+private noncomputable def _fqr67:FQ.R:=.le (.k 0) (.add (.v 8) (.add (.sub (.v 0) (.v 1)) (.v 3)))
+private noncomputable def _fqr68:FQ.R:=.le (.k 0) (.add (.v 8) (.k 1))
+private noncomputable def _fqr69:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.add (.sub (.v 0) (.v 1)) (.v 3))) (.v 2)) (.mul 4 (.v 10)))
+private noncomputable def _fqr70:FQ.R:=.le (.k 0) (.sub (.v 9) (.mul 32 (.v 11)))
+private noncomputable def _fqr71:FQ.R:=.le (.k 0) (.add (.v 0) (.v 5))
+private noncomputable def _fqr72:FQ.R:=.lt (.v 10) (.k 0)
+private noncomputable def _fqr73:FQ.R:=.le (.k 0) (.sub (.v 8) (.add (.sub (.v 0) (.v 1)) (.v 3)))
+private noncomputable def _fqr74:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 3)) (.mul 4 (.v 7))) (.mul 3 (.v 5))) (.v 6))
+private noncomputable def _fqr75:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 5)) (.v 7))
+private noncomputable def _fqr76:FQ.R:=.le (.k 0) (.sub (.v 1) (.k 16))
+private noncomputable def _fqr77:FQ.R:=.le (.k 0) (.add (.sub (.v 0) (.v 1)) (.v 3))
+private noncomputable def _fqr78:FQ.R:=.le (.k 0) (.add (.sub (.add (.v 1) (.v 5)) (.v 4)) (.v 8))
+private noncomputable def _fqr79:FQ.R:=.lt (.v 3) (.k 1)
+private noncomputable def _fqr80:FQ.R:=.le (.k 0) (.neg (.add (.sub (.v 0) (.v 1)) (.v 3)))
+private noncomputable def _fqr81:FQ.R:=.le (.k 1) (.v 3)
+private noncomputable def _fqr82:FQ.R:=.lt (.v 5) (.k 1)
+private noncomputable def _fqr83:FQ.R:=.le (.k 0) (.v 7)
+private noncomputable def _fqr84:FQ.R:=.le (.k 1) (.v 5)
+private noncomputable def _fqr85:FQ.R:=.le (.k 0) (.sub (.v 0) (.v 1))
+private noncomputable def _fqr86:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def _fqr87:FQ.R:=.le (.k 0) (.sub (.v 1) (.k 1))
+private noncomputable def _fqr88:FQ.R:=.le (.k 0) (.add (.sub (.v 3) (.v 0)) (.v 4))
+private noncomputable def _fqr89:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 3)) (.v 4)) (.mul 4 (.v 5))) (.mul 3 (.v 6))) (.v 2))
+private noncomputable def _fqr90:FQ.R:=.lt (.v 6) (.k 1)
+private noncomputable def _fqr91:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 6)) (.v 5))
+private noncomputable def _fqr92:FQ.R:=.lt (.v 3) (.k 0)
+private noncomputable def _fqr93:FQ.R:=.le (.k 1) (.v 0)
+private noncomputable def _fqr94:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 0) (.v 1)) (.mul 2 (.v 2))))
+private noncomputable def _fqr95:FQ.R:=.le (.k 0) (.sub (.v 0) (.k 2))
+private noncomputable def _fqr96:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 1))
+private noncomputable def _fqr97:FQ.R:=.lt (.v 2) (.k 1)
+private noncomputable def _fqr98:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 10)))
+private noncomputable def _fqr99:FQ.R:=.le (.k 0) (.sub (.v 2) (.k 1))
+private noncomputable def _fqr100:FQ.R:=.le (.k 1) (.v 10)
+private noncomputable def _fqr101:FQ.R:=.le (.k 0) (.add (.sub (.k 1) (.add (.sub (.v 0) (.v 1)) (.v 3))) (.mul 2 (.v 11)))
+private noncomputable def _fqr102:FQ.R:=.le (.k 0) (.sub (.v 9) (.mul 32 (.v 12)))
+private noncomputable def _fqr103:FQ.R:=.le (.k 0) (.v 12)
+private noncomputable def _fqr104:FQ.R:=.lt (.v 11) (.k 10)
+private noncomputable def _fqr105:FQ.R:=.lt (.v 1) (.k 12)
+private noncomputable def _fqr106:FQ.R:=.le (.k 12) (.v 0)
+private noncomputable def _fqr107:FQ.R:=.lt (.v 2) (.k 6)
+private noncomputable def _fqr108:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 11)))
+private noncomputable def _fqr109:FQ.R:=.le (.k 0) (.add (.sub (.k 1) (.add (.sub (.v 0) (.v 1)) (.v 3))) (.mul 2 (.v 12)))
+private noncomputable def _fqr110:FQ.R:=.le (.k 0) (.sub (.v 9) (.mul 32 (.v 13)))
+private noncomputable def _fqr111:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def _fqr112:FQ.R:=.lt (.v 12) (.k 10)
+private noncomputable def _fqr113:FQ.R:=.le (.k 6) (.v 11)
+private noncomputable def _fqr114:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 13)) (.v 1))
+private noncomputable def _fqr115:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 1))
+private noncomputable def _fqr116:FQ.R:=.le (.k 6) (.v 10)
+private noncomputable def _fqr117:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 2) (.mul 2 (.v 1))) (.v 0)) (.v 3))
+private noncomputable def _fqr118:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 3)) (.v 4)) (.mul 4 (.v 5))) (.v 2))
+private noncomputable def _fqr119:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 4)) (.v 5))
+private noncomputable def _fqr120:FQ.R:=.lt (.v 3) (.k 11)
+private noncomputable def _fqr121:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 1) (.v 2)) (.v 3)) (.mul 2 (.v 4)))
+private noncomputable def _fqr122:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 16))
+private noncomputable def _fqr123:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 3) (.mul 2 (.v 6))) (.v 0)) (.v 2))
+private noncomputable def _fqr124:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 1)) (.v 3)) (.mul 4 (.v 7))) (.mul 3 (.v 8))) (.v 5))
+private noncomputable def _fqr125:FQ.R:=.le (.k 10) (.v 4)
+private noncomputable def _fqr126:FQ.R:=.lt (.v 1) (.k 11)
+private noncomputable def _fqr127:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.v 1)) (.v 2)) (.mul 2 (.v 3)))
+private noncomputable def _fqr128:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def _fqr129:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 2)) (.mul 4 (.v 5))) (.mul 3 (.v 6))) (.v 4))
+private noncomputable def _fqr130:FQ.R:=.le (.k 10) (.v 3)
+private noncomputable def _fqr131:FQ.R:=.le (.k 11) (.v 1)
+private noncomputable def _fqr132:FQ.R:=.lt (.v 0) (.k 10)
+private noncomputable def _fqr133:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 11))))
+private noncomputable def _fqr134:FQ.R:=.le (.k 0) (.sub (.add (.v 8) (.add (.sub (.v 0) (.v 1)) (.v 3))) (.mul 2 (.v 12)))
+private noncomputable def _fqr135:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.add (.sub (.v 0) (.v 1)) (.v 3))) (.v 2)) (.mul 4 (.v 13)))
+private noncomputable def _fqr136:FQ.R:=.le (.k 0) (.sub (.v 9) (.mul 32 (.v 14)))
+private noncomputable def _fqr137:FQ.R:=.le (.k 0) (.v 14)
+private noncomputable def _fqr138:FQ.R:=.le (.k 10) (.v 12)
+private noncomputable def _fqr139:FQ.R:=.lt (.v 13) (.k 6)
+private noncomputable def _fqr140:FQ.R:=.le (.k 10) (.v 0)
+private noncomputable def _fqr141:FQ.R:=.lt (.v 11) (.k 6)
+private noncomputable def _fqr142:FQ.R:=.lt (.v 0) (.k 11)
+private noncomputable def _fqr143:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 2)) (.v 3)) (.mul 4 (.v 4)))
+private noncomputable def _fqr144:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 1)) (.v 6)) (.mul 4 (.v 7))) (.v 2))
+private noncomputable def _fqr145:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 6)) (.v 7))
+private noncomputable def _fqr146:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 3))
+private noncomputable def _fqr147:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 2)) (.mul 4 (.v 7))) (.mul 3 (.v 6))) (.v 5))
+private noncomputable def _fqr148:FQ.R:=.le (.k 6) (.v 4)
+private noncomputable def _fqr149:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 3))))
+private noncomputable def _fqr150:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.add (.sub (.v 4) (.v 1)) (.v 5))) (.v 2)) (.mul 4 (.v 6)))
+private noncomputable def _fqr151:FQ.R:=.le (.k 0) (.sub (.v 7) (.k 16))
+private noncomputable def _fqr152:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 5) (.mul 2 (.v 7))) (.v 0)) (.v 1))
+private noncomputable def _fqr153:FQ.R:=.le (.k 11) (.v 4)
+private noncomputable def _fqr154:FQ.R:=.lt (.v 3) (.k 6)
+private noncomputable def _fqr155:FQ.R:=.lt (.v 6) (.k 6)
+private noncomputable def _fqr156:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 3)) (.v 2)) (.mul 4 (.v 11)))
+private noncomputable def _fqr157:FQ.R:=.lt (.v 7) (.k 1)
+private noncomputable def _fqr158:FQ.R:=.lt (.v 3) (.k 22)
+private noncomputable def _fqr159:FQ.R:=.le (.k 0) (.neg (.sub (.v 3) (.mul 16 (.v 4))))
+private noncomputable def _fqr160:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.mul 4 (.v 3)) (.mul 4 (.v 0))) (.mul 2 (.v 1))) (.mul 5 (.v 5))) (.k 2)) (.mul 5 (.v 6)))
+private noncomputable def _fqr161:FQ.R:=.le (.k 22) (.v 6)
+private noncomputable def _fqr162:FQ.R:=.lt (.v 4) (.k 2)
+private noncomputable def _fqr163:FQ.R:=.le (.k 0) (.neg (.sub (.v 4) (.mul 16 (.v 10))))
+private noncomputable def _fqr164:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 11))) (.v 12))
+private noncomputable def _fqr165:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.v 0) (.v 1)) (.v 3)) (.v 2)) (.mul 4 (.v 13)))
+private noncomputable def _fqr166:FQ.R:=.le (.k 0) (.neg (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 12)) (.v 1)))
+private noncomputable def _fqr167:FQ.R:=.le (.k 6) (.v 13)
+private noncomputable def _fqr168:FQ.R:=.lt (.v 10) (.k 2)
+private noncomputable def _fqr169:FQ.R:=.lt (.v 11) (.k 1)
+private noncomputable def _fqr170:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 5) (.mul 2 (.v 4))) (.v 0)) (.v 1))
+private noncomputable def _fqr171:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 1)) (.v 6)) (.mul 4 (.v 7))) (.v 5))
+private noncomputable def _fqr172:FQ.R:=.le (.k 1) (.v 7)
+private noncomputable def _fqr173:FQ.R:=.le (.k 0) (.sub (.v 3) (.mul 2 (.v 4)))
+private noncomputable def _fqr174:FQ.R:=.le (.k 0) (.sub (.v 5) (.k 16))
+private noncomputable def _fqr175:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 6) (.mul 2 (.v 5))) (.v 3)) (.v 0))
+private noncomputable def _fqr176:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.mul 4 (.v 5)) (.mul 4 (.v 0))) (.mul 2 (.v 1))) (.mul 5 (.v 7))) (.k 2)) (.mul 5 (.v 6)))
+private noncomputable def _fqr177:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 7)) (.v 8))
+private noncomputable def _fqr178:FQ.R:=.le (.k 1) (.v 4)
+private noncomputable def _fqr179:FQ.R:=.le (.k 0) (.sub (.v 4) (.mul 16 (.v 5)))
+private noncomputable def _fqr180:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 6) (.mul 2 (.v 4))) (.v 0)) (.v 1))
+private noncomputable def _fqr181:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.mul 4 (.v 4)) (.mul 4 (.v 1))) (.mul 2 (.v 2))) (.mul 5 (.v 7))) (.k 2)) (.mul 5 (.v 6)))
+private noncomputable def _fqr182:FQ.R:=.le (.k 2) (.v 5)
+private noncomputable def _fqr183:FQ.R:=.lt (.add (.sub (.v 0) (.v 1)) (.v 3)) (.k 21)
+private noncomputable def _fqr184:FQ.R:=.le (.k 0) (.neg (.sub (.v 4) (.mul 16 (.v 11))))
+private noncomputable def _fqr185:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.add (.sub (.v 0) (.v 1)) (.v 3))) (.v 2)) (.mul 4 (.v 12)))
+private noncomputable def _fqr186:FQ.R:=.lt (.v 12) (.k 6)
+private noncomputable def _fqr187:FQ.R:=.lt (.v 11) (.k 2)
+private noncomputable def _fqr188:FQ.R:=.le (.k 0) (.add (.sub (.sub (.k 1) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.v 3)) (.mul 4 (.v 4)))
+private noncomputable def _fqr189:FQ.R:=.le (.k 0) (.sub (.v 3) (.k 1))
+private noncomputable def _fqr190:FQ.R:=.le (.k 21) (.add (.sub (.v 0) (.v 1)) (.v 2))
+private noncomputable def _fqr191:FQ.R:=.lt (.v 4) (.k 6)
+private noncomputable def _fqr192:FQ.R:=.le (.k 0) (.sub (.v 4) (.mul 16 (.v 11)))
+private noncomputable def _fqr193:FQ.R:=.le (.k 0) (.sub (.add (.k 31) (.mul 32 (.v 13))) (.v 4))
+private noncomputable def _fqr194:FQ.R:=.le (.k 2) (.v 11)
+private noncomputable def _fqr195:FQ.R:=.lt (.v 12) (.k 12)
+private noncomputable def _fqr196:FQ.R:=.le (.k 0) (.neg (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 15)) (.v 1)))
+private noncomputable def _fqr197:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 15))
+private noncomputable def _fqr198:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 1)) (.v 5)) (.mul 4 (.v 7))) (.v 3))
+private noncomputable def _fqr199:FQ.R:=.le (.k 12) (.v 12)
+private noncomputable def _fqr200:FQ.R:=.le (.k 0) (.sub (.v 0) (.mul 16 (.v 1)))
+private noncomputable def _fqr201:FQ.R:=.le (.k 0) (.sub (.add (.k 31) (.mul 32 (.v 2))) (.v 0))
+private noncomputable def _fqr202:FQ.R:=.le (.k 2) (.v 1)
+private noncomputable def _fqr203:FQ.R:=.le (.k 0) (.sub (.add (.k 31) (.mul 32 (.v 11))) (.v 4))
+private noncomputable def _fqr204:FQ.R:=.le (.k 1) (.v 11)
+@[reducible] private noncomputable def _fqc0:List FQ.C:=[⟨[_fqr61,_fqr11,_fqr62],[1,1,32]⟩,⟨[_fqr61,_fqr76,_fqr62],[1,1,32]⟩]
+private theorem _fqk0:FQ.allOk 2 _fqc0=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc1:List FQ.C:=[⟨[_fqr94,_fqr95,_fqr96,_fqr97],[1,1,1,2]⟩,⟨[_fqr94,_fqr96,_fqr106,_fqr107],[1,1,1,2]⟩,⟨[_fqr200,_fqr201,_fqr97,_fqr202],[1,1,32,16]⟩]
+private theorem _fqk1:FQ.allOk 3 _fqc1=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc2:List FQ.C:=[⟨[_fqr0,_fqr1,_fqr2],[1,1,1]⟩]
+private theorem _fqk2:FQ.allOk 4 _fqc2=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc3:List FQ.C:=[⟨[_fqr188,_fqr189,_fqr190,_fqr191],[1,1,1,4]⟩]
+private theorem _fqk3:FQ.allOk 5 _fqc3=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc4:List FQ.C:=[⟨[_fqr1,_fqr76,_fqr117,_fqr118,_fqr4,_fqr119,_fqr120],[1,2,1,1,5,1,3]⟩]
+private theorem _fqk4:FQ.allOk 6 _fqc4=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc5:List FQ.C:=[⟨[_fqr85,_fqr86,_fqr87,_fqr88,_fqr4,_fqr89,_fqr79,_fqr90],[1,1,1,1,4,1,3,3]⟩,⟨[_fqr85,_fqr86,_fqr87,_fqr88,_fqr4,_fqr91,_fqr89,_fqr92],[1,1,1,1,7,3,1,3]⟩,⟨[_fqr127,_fqr128,_fqr4,_fqr91,_fqr129,_fqr130,_fqr131,_fqr132],[1,1,7,3,1,2,1,3]⟩,⟨[_fqr94,_fqr159,_fqr160,_fqr96,_fqr161,_fqr82,_fqr107,_fqr162],[4,4,1,2,5,5,8,64]⟩]
+private theorem _fqk5:FQ.allOk 7 _fqc5=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc6:List FQ.C:=[⟨[_fqr143,_fqr4,_fqr144,_fqr83,_fqr145,_fqr146,_fqr147,_fqr142,_fqr148],[2,1,1,12,4,2,1,4,8]⟩,⟨[_fqr1,_fqr149,_fqr150,_fqr151,_fqr152,_fqr24,_fqr153,_fqr154,_fqr155],[1,2,1,2,1,1,1,4,4]⟩,⟨[_fqr1,_fqr149,_fqr25,_fqr170,_fqr171,_fqr145,_fqr24,_fqr172,_fqr154],[1,3,2,1,1,1,3,5,6]⟩]
+private theorem _fqk6:FQ.allOk 8 _fqc6=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc7:List FQ.C:=[⟨[_fqr3,_fqr4,_fqr5,_fqr6,_fqr7,_fqr8,_fqr9,_fqr10,_fqr11,_fqr12],[1,4,1,1,2,2,6,2,2,4]⟩,⟨[_fqr3,_fqr4,_fqr5,_fqr13,_fqr7,_fqr14,_fqr15,_fqr16],[2,3,4,3,4,5,4,3]⟩,⟨[_fqr3,_fqr4,_fqr5,_fqr13,_fqr7,_fqr17,_fqr9,_fqr15,_fqr16],[3,12,6,2,6,5,10,6,2]⟩,⟨[_fqr3,_fqr4,_fqr5,_fqr18,_fqr19,_fqr7,_fqr8,_fqr9,_fqr20],[1,4,3,2,1,2,2,6,4]⟩,⟨[_fqr3,_fqr4,_fqr18,_fqr13,_fqr7,_fqr21,_fqr22,_fqr23,_fqr24,_fqr16],[2,17,4,1,4,8,1,8,4,1]⟩,⟨[_fqr3,_fqr4,_fqr18,_fqr13,_fqr25,_fqr26,_fqr27,_fqr23,_fqr24,_fqr16],[2,16,4,1,2,6,1,8,4,1]⟩,⟨[_fqr3,_fqr4,_fqr18,_fqr33,_fqr49,_fqr53,_fqr56,_fqr24,_fqr54],[6,22,12,8,9,1,8,10,6]⟩,⟨[_fqr1,_fqr121,_fqr4,_fqr122,_fqr123,_fqr83,_fqr124,_fqr125,_fqr126,_fqr12],[1,1,2,2,1,8,2,2,5,6]⟩,⟨[_fqr94,_fqr173,_fqr174,_fqr175,_fqr176,_fqr13,_fqr177,_fqr96,_fqr107,_fqr178],[9,5,6,5,1,5,5,7,18,10]⟩,⟨[_fqr1,_fqr149,_fqr179,_fqr180,_fqr181,_fqr13,_fqr177,_fqr24,_fqr154,_fqr182],[5,9,6,5,1,5,5,7,18,96]⟩]
+private theorem _fqk7:FQ.allOk 9 _fqc7=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc8:List FQ.C:=[⟨[_fqr3,_fqr4,_fqr5,_fqr6,_fqr28,_fqr9,_fqr29,_fqr30,_fqr12],[3,6,5,1,2,10,6,2,4]⟩]
+private theorem _fqk8:FQ.allOk 10 _fqc8=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc9:List FQ.C:=[⟨[_fqr3,_fqr4,_fqr13,_fqr18,_fqr31,_fqr32,_fqr33,_fqr23,_fqr24,_fqr34,_fqr35],[5,11,11,10,9,7,11,2,1,7,12]⟩,⟨[_fqr3,_fqr4,_fqr18,_fqr6,_fqr28,_fqr44,_fqr45,_fqr23,_fqr24,_fqr30,_fqr46],[5,11,10,9,7,11,11,2,1,7,12]⟩,⟨[_fqr3,_fqr4,_fqr36,_fqr18,_fqr47,_fqr48,_fqr49,_fqr50,_fqr24,_fqr51,_fqr52],[2,9,5,4,2,1,3,1,1,6,10]⟩,⟨[_fqr3,_fqr4,_fqr36,_fqr37,_fqr18,_fqr38,_fqr53,_fqr9,_fqr41,_fqr54,_fqr55],[5,25,21,13,10,13,1,30,26,5,14]⟩,⟨[_fqr63,_fqr64,_fqr5,_fqr65,_fqr7,_fqr8,_fqr66,_fqr67,_fqr11,_fqr32],[1,10,5,4,5,9,20,5,1,128]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr68,_fqr65,_fqr7,_fqr21,_fqr22,_fqr75,_fqr24,_fqr74,_fqr32],[2,28,15,10,8,10,20,3,20,10,5,256]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr68,_fqr65,_fqr25,_fqr26,_fqr27,_fqr75,_fqr24,_fqr74,_fqr32],[2,25,15,10,8,4,14,3,20,10,5,256]⟩,⟨[_fqr63,_fqr64,_fqr5,_fqr65,_fqr66,_fqr77,_fqr78,_fqr11,_fqr74,_fqr32,_fqr79],[1,8,5,4,12,1,5,1,2,128,3]⟩,⟨[_fqr63,_fqr64,_fqr65,_fqr80,_fqr78,_fqr24,_fqr74,_fqr32,_fqr81,_fqr82],[1,5,4,5,5,5,5,128,6,6]⟩,⟨[_fqr63,_fqr5,_fqr65,_fqr78,_fqr83,_fqr75,_fqr74,_fqr32,_fqr81,_fqr62],[1,5,4,5,36,16,10,128,6,15]⟩,⟨[_fqr63,_fqr64,_fqr5,_fqr65,_fqr66,_fqr80,_fqr78,_fqr24,_fqr32,_fqr84,_fqr1],[1,10,1,4,20,4,5,4,128,4,9]⟩,⟨[_fqr63,_fqr64,_fqr5,_fqr65,_fqr80,_fqr78,_fqr75,_fqr24,_fqr32,_fqr84,_fqr1],[1,10,1,4,4,5,20,4,128,24,9]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr5,_fqr65,_fqr80,_fqr66,_fqr78,_fqr24,_fqr32,_fqr93],[1,4,10,1,4,4,20,5,4,128,9]⟩]
+private theorem _fqk9:FQ.allOk 11 _fqc9=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc10:List FQ.C:=[⟨[_fqr3,_fqr4,_fqr36,_fqr37,_fqr18,_fqr38,_fqr39,_fqr9,_fqr40,_fqr41,_fqr42,_fqr43],[3,12,11,6,6,5,2,10,2,12,22,6]⟩,⟨[_fqr3,_fqr4,_fqr13,_fqr57,_fqr58,_fqr39,_fqr33,_fqr49,_fqr59,_fqr40,_fqr60],[2,6,2,4,4,1,2,3,4,1,8]⟩,⟨[_fqr63,_fqr64,_fqr5,_fqr68,_fqr69,_fqr70,_fqr7,_fqr66,_fqr11,_fqr71,_fqr39,_fqr72],[1,10,1,5,4,4,5,20,5,9,128,16]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr5,_fqr38,_fqr70,_fqr7,_fqr66,_fqr73,_fqr74,_fqr39,_fqr32],[1,3,7,9,4,4,5,8,5,3,128,16]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr98,_fqr70,_fqr99,_fqr77,_fqr78,_fqr75,_fqr39,_fqr100,_fqr79],[1,24,10,10,4,5,5,5,20,128,20,9]⟩,⟨[_fqr63,_fqr64,_fqr98,_fqr70,_fqr80,_fqr78,_fqr75,_fqr24,_fqr74,_fqr39,_fqr100,_fqr81],[1,6,2,4,3,5,4,3,4,128,4,3]⟩,⟨[_fqr63,_fqr64,_fqr32,_fqr68,_fqr70,_fqr203,_fqr44,_fqr198,_fqr53,_fqr75,_fqr24,_fqr74,_fqr204],[60,450,202,300,240,20,202,137,31,52,238,150,7040]⟩]
+private theorem _fqk10:FQ.allOk 12 _fqc10=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc11:List FQ.C:=[⟨[_fqr63,_fqr32,_fqr101,_fqr68,_fqr102,_fqr25,_fqr44,_fqr83,_fqr75,_fqr24,_fqr74,_fqr103,_fqr104,_fqr105],[1,21,15,5,4,37,21,31,11,5,10,128,30,26]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr32,_fqr68,_fqr156,_fqr102,_fqr44,_fqr24,_fqr103,_fqr157,_fqr158,_fqr113,_fqr131],[2,18,20,5,10,10,8,5,20,256,40,23,40,25]⟩]
+private theorem _fqk11:FQ.allOk 13 _fqc11=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc12:List FQ.C:=[⟨[_fqr63,_fqr4,_fqr64,_fqr32,_fqr108,_fqr109,_fqr68,_fqr110,_fqr44,_fqr66,_fqr24,_fqr74,_fqr111,_fqr112,_fqr113],[6,8,37,15,29,16,30,24,15,28,1,23,768,32,58]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr98,_fqr101,_fqr68,_fqr102,_fqr114,_fqr115,_fqr75,_fqr24,_fqr74,_fqr103,_fqr104,_fqr116],[6,36,37,29,16,30,24,15,15,28,1,23,768,32,58]⟩,⟨[_fqr63,_fqr32,_fqr108,_fqr134,_fqr68,_fqr110,_fqr44,_fqr83,_fqr75,_fqr86,_fqr74,_fqr111,_fqr138,_fqr142,_fqr113],[2,5,22,7,3,8,5,62,22,12,20,256,14,37,44]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr32,_fqr108,_fqr134,_fqr110,_fqr44,_fqr75,_fqr24,_fqr74,_fqr111,_fqr138,_fqr113,_fqr183],[6,36,37,15,29,30,24,15,28,1,23,768,60,58,46]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr98,_fqr184,_fqr68,_fqr185,_fqr110,_fqr66,_fqr86,_fqr74,_fqr111,_fqr116,_fqr186,_fqr187],[1,3,7,9,5,5,1,4,8,5,3,128,18,4,80]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr32,_fqr192,_fqr68,_fqr185,_fqr110,_fqr193,_fqr44,_fqr75,_fqr24,_fqr74,_fqr186,_fqr194],[5,1,26,27,49,25,23,20,20,27,4,2,24,92,784]⟩,⟨[_fqr63,_fqr4,_fqr64,_fqr32,_fqr192,_fqr109,_fqr68,_fqr110,_fqr193,_fqr44,_fqr75,_fqr24,_fqr74,_fqr195,_fqr194],[5,1,26,27,49,23,25,20,20,27,4,25,24,46,784]⟩,⟨[_fqr63,_fqr64,_fqr98,_fqr184,_fqr134,_fqr110,_fqr198,_fqr53,_fqr24,_fqr111,_fqr116,_fqr199,_fqr187],[5,50,9,41,25,20,25,4,8,640,18,50,656]⟩]
+private theorem _fqk12:FQ.allOk 14 _fqc12=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc13:List FQ.C:=[⟨[_fqr63,_fqr64,_fqr32,_fqr133,_fqr134,_fqr135,_fqr136,_fqr44,_fqr75,_fqr137,_fqr138,_fqr131,_fqr84,_fqr139,_fqr140,_fqr141],[2,20,5,13,10,23,8,5,40,256,20,15,58,92,23,26]⟩,⟨[_fqr63,_fqr64,_fqr163,_fqr164,_fqr68,_fqr165,_fqr136,_fqr166,_fqr24,_fqr137,_fqr157,_fqr84,_fqr167,_fqr131,_fqr168,_fqr169],[1,10,23,9,5,5,4,9,10,128,20,9,20,24,368,18]⟩,⟨[_fqr63,_fqr64,_fqr98,_fqr184,_fqr109,_fqr68,_fqr165,_fqr136,_fqr53,_fqr66,_fqr137,_fqr116,_fqr167,_fqr195,_fqr187],[5,50,39,61,7,25,32,20,9,100,640,78,128,14,976]⟩]
+private theorem _fqk13:FQ.allOk 15 _fqc13=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc14:List FQ.C:=[⟨[_fqr63,_fqr4,_fqr64,_fqr98,_fqr184,_fqr109,_fqr68,_fqr165,_fqr136,_fqr196,_fqr197,_fqr75,_fqr137,_fqr116,_fqr167,_fqr195,_fqr187],[1,29,10,24,23,14,5,19,4,9,9,20,128,48,76,28,368]⟩]
+private theorem _fqk14:FQ.allOk 16 _fqc14=true:=by decide +kernel
+end _FQCerts
+
 
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
@@ -409,7 +651,7 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
    linarith only[hb,far0,sI.iv,sI.vn,G8]
   left
   apply near hC
-  ·linarith only[pr.leading_nonneg,far1 hwr]
+  ·exact Int.not_le.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f4 _fqk2 0 ζ pr.leading_nonneg (far1 hwr))
   ·intro st hK small
    linarith only[hS,hK,sI.vn,sI.bn,sI.ii,hG4 st,small,hh]
  ·obtain ⟨hC,_,_,_,main | corner⟩:=wall1_caseC_dichotomy4 pr G8 (lt_of_not_ge hwr)
@@ -1160,7 +1402,7 @@ set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
 variable {i b v k r e w g a z u n D c y h d:ℤ} {j:ℕ}
 theorem frzhnilnew66 (ft:Frame j 0 i b v k r e w g a z u n D)
-  (hj:6 ≤ j) (tw:(e+u)%4=0) :
+  (hj:5 ≤ j) (tw:(e+u)%4=0) :
   0 ≤ 1*k+4*r-2*e-1*w-2*g+6*i-6*v+2*D:=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
@@ -1189,12 +1431,12 @@ theorem frzhnilnew66 (ft:Frame j 0 i b v k r e w g a z u n D)
   rcases h23 with h23|h23
   ·rcases lt_or_ge ((k-r+w+e)/4) (1) with hh2|hh2
    ·rcases h25 with h25|h25
-    ·linarith only[bad,h0,h11,h15,h19,h20,h21,h23,h25,h7,hh2]
+    ·exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 0 bad h0 h11 h19.2 h20.2 h21 h23 h25 h7 hh2
     ·rcases h22 with h22|h22
-     ·linarith only[bad,h0,h11,h15,h2,h20,h22,h25,h9]
-     ·linarith only[bad,h0,h11,h15,h2,h20,h22,h23,h25,h9]
-   ·linarith only[bad,h0,h11,h15,h18,h19,h20,h21,h23,hh2]
-  ·linarith only[bad,h0,h18,h2,h20,h23,h4,h6,h9]
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 1 bad h0 h11 h2 h20.2 h22 h25 h9
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 2 bad h0 h11 h2 h20.2 h22 h23 h25 h9
+   ·exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 3 bad h0 h11 h18 h19.1 h20.2 h21 h23 hh2
+  ·exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 4 bad h0 h18 h2 h20.2 h23.1 h23.2 h4 h6 h9
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
  ·have h0 : 0 ≤ i := by clear * - ii;omega
   have h2 : 0 ≤ b := by clear * - bn;omega
@@ -1207,7 +1449,7 @@ theorem frzhnilnew66 (ft:Frame j 0 i b v k r e w g a z u n D)
   have h26 : 0 ≤ 2*r+i-w := by omega
   by_contra! bad64
   have bad : 0 ≤ -1-(1*k+4*r-2*e-1*w-2*g+6*i-6*v+2*D) := by clear * - bad64;omega
-  linarith only[bad,h0,h18,h2,h20,h22,h26,h4,h6,h9]
+  exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 5 bad h0 h18 h2 h20 h22 h26 h4 h6 h9
  ·have h0 : 0 ≤ i := by clear * - ii;omega
   have h2 : 0 ≤ b := by clear * - bn;omega
   have h6 : 0 ≤ 1-e := by clear * - eu;omega
@@ -1222,7 +1464,7 @@ theorem frzhnilnew66 (ft:Frame j 0 i b v k r e w g a z u n D)
   have bad : 0 ≤ -1-(1*k+4*r-2*e-1*w-2*g+6*i-6*v+2*D) := by clear * - bad64;omega
   rcases lt_or_ge ((k-r+w+e)/4) (1) with hh2|hh2
   ·rcases h21 with h21|h21
-   ·linarith only[bad,h0,h11,h15,h19,h2,h21,h26,h9,hh2]
+   ·exact ProximityPrize.SubmissionBinaryLower.FQ.f10 _fqk8 0 bad h0 h11 h19.2 h2 h21 h26 h9 hh2
    ·exact FQ.f5 frk5000 0 h22.1 h19.2 h21 hh2
   ·exact FQ.f5 frk5000 1 hh2 h22.2 h19.1 h6
  ·have h0 : 0 ≤ i := by clear * - ii;omega
@@ -1255,20 +1497,20 @@ theorem frzhnilnew66 (ft:Frame j 0 i b v k r e w g a z u n D)
     ·rcases lt_or_ge (2*((k-r+w+e)/4)-r) (1) with hh6|hh6
      ·rcases lt_or_ge (((k-r+w+e)/4)-((r-e)/2)) (1) with hh7|hh7
       ·rcases lt_or_ge (3*((k-r+w+e)/4)-g) (0) with hh9|hh9
-       ·linarith only[bad,h0,h10,h15,h18,h19,h2,h22,h4,h6,h9,hh9]
+       ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 0 bad h0 h10 h18 h19.2 h2 h22.1 h4 h6 h9 hh9
        ·rcases h25 with h25|h25
-        ·linarith only[bad,h0,h12,h15,h17,h18,h19,h2,h25,h9,hh2,hh7,hh9]
+        ·exact ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk10 0 bad h0 h12.1 h17.2 h18 h19.1 h2 h25 h9 hh2 hh7 hh9
         ·rcases lt_or_ge (3*((k-r+w+e)/4)-g) (1) with hh11|hh11
-         ·linarith only[bad,h0,h15,h18,h19,h2,h22,h25,h4,h6,h9,hh11]
-         ·linarith only[bad,h0,h12,h15,h18,h19,h22,h23,h25,h6,hh11,hh7]
+         ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 1 bad h0 h18 h19.2 h2 h22.1 h25.1 h4 h6 h9 hh11
+         ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 2 bad h0 h12.1 h18 h19.1 h22.2 h23 h25.2 h6 hh11 hh7
       ·exact FQ.f4 frk4000 0 hh7 h12.2 h6 hh6
      ·exact FQ.f9 frk9000 0 hh6 hh5 h18 h24 h19.1 h6 bad h23 hh4
    ·rcases h25 with h25|h25
     ·rcases lt_or_ge (3*((r-e)/2)-g) (-1) with hh6|hh6
      ·exact FQ.f10 frk10000 0 hh4 h22.1 h18 h12.2 h6 bad h23 h3 h10 hh6
-     ·linarith only[bad,h0,h12,h17,h18,h19,h24,h25,hh2,hh4,hh6]
-    ·linarith only[bad,h0,h18,h22,h23,h24,h25,h6,hh4]
-  ·linarith only[bad,h0,h10,h16,h19,h2,h22,h23,h3,h9,hh2]
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 3 bad h0 h12.1 h17.2 h18 h19.1 h24 h25 hh2 hh4 hh6
+    ·exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 6 bad h0 h18 h22.1 h23 h24 h25.1 h6 hh4
+  ·exact ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk10 1 bad h0 h10 h16 h19.2 h2 h22.1 h23 h3 h9 hh2
 
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTZHNilNew66
@@ -1282,150 +1524,182 @@ set_option maxRecDepth 7000
 variable {i b v k r e w g a z u n D c y h d:ℤ} {j:ℕ}
 theorem frzh4new66 (ft:Frame 4 0 i b v k r e w g a z u n D)
   (tw:(e+u)%4≤1) (hc:c=g-g%32) :
-  0≤4*k+6*r-3*e-3*w-3*g+15*i-3*b-12*v+3*D+1*(a-a%2)+1*c:=by
+  0≤ 5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c:=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
  norm_num at ord cs gd zd
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·have h0 : 0 ≤ i := by clear * - ii;omega
-  have h1 : 0 ≤ i-b := by clear * - bi;omega
-  have h4 : 0≤1-i-v := by clear * - iv;omega
-  have h6 : 0≤1-e := by clear * - eu;omega
-  have h7 : 0≤r := by clear * - rn;omega
-  have h8 : 0≤k+i := by clear * - ki;omega
-  have h9 : 0≤2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h10 : 0≤a := by clear * - an;omega
-  have h11 : 0≤r-e := by clear * - rn er en eu;omega
-  have h14 : 0≤a-2*(a/2) ∧ 0≤1+2*(a/2)-a := by omega
-  have h15 : 0≤(k-r+w)-k+r-w ∧ 0≤-((k-r+w)-k+r-w) := by omega
-  have h18 : 0≤D+1 := by clear * - lo;omega
-  have h20 : 0≤c-32*(g/32) ∧ 0≤-(c-32*(g/32)) := by omega
-  have h21 : 0≤g-32*(g/32) ∧ 0≤31+32*(g/32)-g := by omega
-  have h22 : 0≤g ∧ 0≤-(g) := by omega
-  have h26 : 0≤r+i-w := by omega
-  have h28 : 0≤-v ∨ 0≤r-2 ∧ 0≤-w := by omega
-  have h30 : 0≤D+(k-r+w) ∨ 0≤D-(k-r+w) := by clear * - zl;omega
+ ·have h0 : 0≤ i := by clear * - ii;omega
+  have h1 : 0≤ i-b := by clear * - bi;omega
+  have h4 : 0≤ 1-i-v := by clear * - iv;omega
+  have h6 : 0≤ 1-e := by clear * - eu;omega
+  have h7 : 0≤ r := by clear * - rn;omega
+  have h8 : 0≤ k+i := by clear * - ki;omega
+  have h9 : 0≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+  have h11 : 0≤ r-e := by clear * - rn er en eu;omega
+  have h15 : 0≤ (k-r+w)-k+r-w ∧ 0≤ -((k-r+w)-k+r-w) := by omega
+  have h18 : 0≤ D+1 := by clear * - lo;omega
+  have h19 : 0≤ (k-r+w)+e-4*((k-r+w+e)/4) ∧ 0≤ 1-(k-r+w)-e+4*((k-r+w+e)/4) := by clear * - tw ord zd;omega
+  have h20 : 0≤ c-32*(g/32) ∧ 0≤ -(c-32*(g/32)) := by omega
+  have h21 : 0≤ g-32*(g/32) ∧ 0≤ 31+32*(g/32)-g := by omega
+  have h22 : 0≤ g ∧ 0≤ -(g) := by omega
+  have h23 : 0≤ r+i-w := by omega
+  have h25 : 0≤ -v ∨ 0≤ r-2 ∧ 0≤ -w := by omega
+  have h27 : 0≤ D+(k-r+w) ∨ 0≤ D-(k-r+w) := by omega
   by_contra! bad64
-  have bad : 0≤-1-(4*k+6*r-3*e-3*w-3*g+15*i-3*b-12*v+3*D+1*(2*(a/2))+1*c) := by clear * - bad64;omega
-  rcases lt_or_ge (a/2) (0) with hh0|hh0
-  ·exact FQ.f2 frk2000 0 h14.2 h10 hh0
-  ·rcases lt_or_ge (g/32) (0) with hh1|hh1
-   ·exact FQ.f2 frk2000 1 h21.2 h22.1 hh1
-   ·rcases h28 with h28|h28
-    ·rcases h30 with h30|h30
-     ·linarith only[bad,h0,h1,h11,h15,h20,h22,h26,h28,h30,h7,h9,hh0,hh1]
-     ·linarith only[bad,h0,h1,h11,h15,h20,h22,h28,h30,h8,hh0,hh1]
-    ·linarith only[bad,h0,h1,h18,h20,h22,h28,h4,h6,h9,hh0,hh1]
+  have bad : 0≤ -1-(5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c) := by clear * - bad64;omega
+  rcases lt_or_ge (g/32) (0) with hh1|hh1
+  ·exact ProximityPrize.SubmissionBinaryLower.FQ.f2 _fqk0 0 h21.2 h22.1 hh1
+  ·rcases h25 with h25|h25
+   ·rcases h27 with h27|h27
+    ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 4 bad h1 h11 h20.1 h22.2 h23 h25 h27 h7 hh1
+    ·rcases lt_or_ge ((k-r+w+e)/4) (0) with hh4|hh4
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk10 2 bad h1 h11 h18 h19.2 h20.1 h22.2 h25 h7 h8 hh1 hh4
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk10 3 bad h0 h1 h11 h19.1 h20.1 h22.2 h25 h27 h9 hh1 hh4
+   ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 5 bad h0 h1 h18 h20.1 h22.2 h25.1 h25.2 h4 h6 h9 hh1
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·have h0 : 0 ≤ i := by clear * - ii;omega
-  have h1 : 0 ≤ i-b := by clear * - bi;omega
-  have h4 : 0≤1-i-v := by clear * - iv;omega
-  have h6 : 0≤1-e := by clear * - eu;omega
-  have h9 : 0≤2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h10 : 0≤a := by clear * - an;omega
-  have h14 : 0≤a-2*(a/2) ∧ 0≤1+2*(a/2)-a := by omega
-  have h18 : 0≤D+1 := by clear * - lo;omega
-  have h20 : 0≤c-32*(g/32) ∧ 0≤-(c-32*(g/32)) := by omega
-  have h21 : 0≤g-32*(g/32) ∧ 0≤31+32*(g/32)-g := by omega
-  have h22 : 0≤g-16 := by omega
-  have h24 : 0≤r-g := by omega
-  have h27 : 0≤r+i-w ∨ 0≤w-2*g-a+r ∧ 0≤-w+2*g+a-r := by omega
+ ·have h0 : 0≤ i := by clear * - ii;omega
+  have h1 : 0≤ i-b := by clear * - bi;omega
+  have h4 : 0≤ 1-i-v := by clear * - iv;omega
+  have h6 : 0≤ 1-e := by clear * - eu;omega
+  have h9 : 0≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+  have h18 : 0≤ D+1 := by clear * - lo;omega
+  have h20 : 0≤ c-32*(g/32) ∧ 0≤ -(c-32*(g/32)) := by omega
+  have h21 : 0≤ g-32*(g/32) ∧ 0≤ 31+32*(g/32)-g := by omega
+  have h22 : 0≤ g-16 := by omega
+  have h24 : 0≤ r-g := by omega
+  have h28 : 0≤ 2*r+i-w := by omega
   by_contra! bad64
-  have bad : 0≤-1-(4*k+6*r-3*e-3*w-3*g+15*i-3*b-12*v+3*D+1*(2*(a/2))+1*c) := by clear * - bad64;omega
-  rcases h27 with h27|h27
-  ·linarith only[bad,h0,h1,h10,h14,h18,h20,h21,h22,h24,h27,h4,h6,h9]
-  ·linarith only[bad,h0,h1,h14,h18,h20,h21,h22,h24,h27,h4,h6,h9]
- ·have h0 : 0 ≤ i := by clear * - ii;omega
-  have h1 : 0 ≤ i-b := by clear * - bi;omega
-  have h4 : 0≤1-i-v := by clear * - iv;omega
-  have h6 : 0≤1-e := by clear * - eu;omega
-  have h9 : 0≤2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h10 : 0≤a := by clear * - an;omega
-  have h11 : 0≤r-e := by clear * - rn er en eu;omega
-  have h12 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - er;omega
-  have h14 : 0≤a-2*(a/2) ∧ 0≤1+2*(a/2)-a := by omega
-  have h20 : 0≤c-32*(g/32) ∧ 0≤-(c-32*(g/32)) := by omega
-  have h21 : 0≤g-32*(g/32) ∧ 0≤31+32*(g/32)-g := by omega
-  have h22 : 0≤g-16 := by omega
-  have h24 : 0≤k-r+w ∧ 0≤-(k-r+w) := by omega
-  have h26 : 0≤-v ∨ 0≤r-2 := by omega
-  have h28 : 0≤r+i-g+D := by omega
+  have bad : 0≤ -1-(5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c) := by clear * - bad64;omega
+  rcases lt_or_ge (g/32) (0) with hh0|hh0
+  ·exact ProximityPrize.SubmissionBinaryLower.FQ.f2 _fqk0 1 h21.2 h22 hh0
+  ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 6 bad h0 h1 h18 h20.1 h22 h24 h28 h4 h6 h9 hh0
+ ·have h0 : 0≤ i := by clear * - ii;omega
+  have h1 : 0≤ i-b := by clear * - bi;omega
+  have h2 : 0≤ b := by clear * - bn;omega
+  have h3 : 0≤ v := by clear * - vn;omega
+  have h4 : 0≤ 1-i-v := by clear * - iv;omega
+  have h6 : 0≤ 1-e := by clear * - eu;omega
+  have h7 : 0≤ r := by clear * - rn;omega
+  have h9 : 0≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+  have h11 : 0≤ r-e := by clear * - rn er en eu;omega
+  have h12 : 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
+  have h20 : 0≤ c-32*(g/32) ∧ 0≤ -(c-32*(g/32)) := by omega
+  have h21 : 0≤ g-32*(g/32) ∧ 0≤ 31+32*(g/32)-g := by omega
+  have h22 : 0≤ g-16 := by omega
+  have h23 : 0≤ -v ∨ 0≤ e-1 := by omega
+  have h24 : 0≤ k-r+w ∧ 0≤ -(k-r+w) := by omega
+  have h26 : 0≤ -v ∨ 0≤ r-2 := by omega
+  have h28 : 0≤ r+i-g+D := by omega
   by_contra! bad64
-  have bad : 0≤-1-(4*k+6*r-3*e-3*w-3*g+15*i-3*b-12*v+3*D+1*(2*(a/2))+1*c) := by clear * - bad64;omega
-  rcases lt_or_ge (a/2) (0) with hh0|hh0
-  ·exact FQ.f2 frk2000 2 h14.2 h10 hh0
-  ·rcases lt_or_ge (g/32) (0) with hh1|hh1
-   ·exact FQ.f2 frk2000 3 h21.2 h22 hh1
-   ·rcases h26 with h26|h26
-    ·linarith only[bad,h0,h1,h11,h20,h24,h26,h28,h6,h9,hh0,hh1]
-    ·rcases lt_or_ge ((r-e)/2) (1) with hh4|hh4
-     ·exact FQ.f3 frk3000 0 h12.2 h6 h26 hh4
-     ·linarith only[bad,h0,h1,h12,h20,h24,h28,h4,h6,h9,hh0,hh1,hh4]
- ·have h0 : 0 ≤ i := by clear * - ii;omega
-  have h1 : 0 ≤ i-b := by clear * - bi;omega
-  have h2 : 0≤b := by clear * - bn;omega
-  have h3 : 0≤v := by clear * - vn;omega
-  have h4 : 0≤1-i-v := by clear * - iv;omega
-  have h5 : 0≤e := by clear * - en;omega
-  have h6 : 0≤1-e := by clear * - eu;omega
-  have h9 : 0≤2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h10 : 0≤a := by clear * - an;omega
-  have h12 : 0≤r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - er;omega
-  have h13 : 0≤g-16*(g/16) ∧ 0≤-(g-16*(g/16)) := by clear * - gd;omega
-  have h14 : 0≤a-2*(a/2) ∧ 0≤1+2*(a/2)-a := by omega
-  have h15 : 0≤(k-r+w)-k+r-w ∧ 0≤-((k-r+w)-k+r-w) := by omega
-  have h16 : 0≤D+(k-r+w)-2*((k-r+w)/2) := by clear * - lo ord zd;omega
-  have h17 : 0≤(k-r+w)-2*((k-r+w)/2) ∧ 0≤1-(k-r+w)+2*((k-r+w)/2) := by omega
-  have h18 : 0≤D+1 := by clear * - lo;omega
-  have h19 : 0≤(k-r+w)+e-4*((k-r+w+e)/4) ∧ 0≤1-(k-r+w)-e+4*((k-r+w+e)/4) := by clear * - tw ord zd;omega
-  have h20 : 0≤c-32*(g/32) ∧ 0≤-(c-32*(g/32)) := by omega
-  have h21 : 0≤g-32*(g/32) ∧ 0≤31+32*(g/32)-g := by omega
-  have h22 : 0≤g-16 := by omega
-  have h23 : 0≤-v ∨ 0≤e-1 := by omega
-  have h24 : 0≤w-2*g-a+r ∧ 0≤-(w-2*g-a+r) := by omega
-  have h25 : 0≤2*r+i-4*v-w := by omega
-  have h26 : 0≤4*g+4*r-2*e+5*i+2-5*w := by omega
-  have h27 : 0≤-v ∨ 0≤a-1 ∧ 0≤1-a := by omega
+  have bad : 0≤ -1-(5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c) := by clear * - bad64;omega
+  rcases lt_or_ge (g/32) (0) with hh1|hh1
+  ·exact ProximityPrize.SubmissionBinaryLower.FQ.f2 _fqk0 1 h21.2 h22 hh1
+  ·rcases h23 with h23|h23
+   ·rcases lt_or_ge w (1) with hh4|hh4
+    ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 7 bad h1 h11 h20.1 h23 h24.1 h28 h7 h9 hh1 hh4
+    ·rcases lt_or_ge i (1) with hh6|hh6
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 8 bad h1 h20.1 h24.2 h28 h6 h9 hh1 hh4 hh6
+     ·rcases lt_or_ge k (0) with hh7|hh7
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 9 bad h11 h20.1 h28 h3 h4 h9 hh1 hh4 hh7
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 10 bad h1 h11 h20.1 h23 h24.2 h28 h6 hh1 hh6 hh7
+   ·rcases lt_or_ge k (1) with hh6|hh6
+    ·rcases lt_or_ge i (1) with hh7|hh7
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f7 _fqk5 0 h11 h2 h23 h24.1 h3 h9 hh6 hh7
+     ·rcases lt_or_ge k (0) with hh8|hh8
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f7 _fqk5 1 h11 h2 h23 h24.1 h3 h4 h9 hh8
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 11 bad h1 h11 h20.1 h24.2 h28 h4 h6 hh1 hh7 hh8
+    ·rcases h26 with h26|h26
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f11 _fqk9 12 bad h0 h1 h11 h20.1 h24.2 h26 h28 h6 hh1 hh6
+     ·rcases lt_or_ge ((r-e)/2) (1) with hh8|hh8
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f3 _fqk1 0 h12.2 h26 h6 hh8
+      ·rcases lt_or_ge w (1) with hh9|hh9
+       ·exact ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk10 4 bad h0 h1 h12.1 h20.1 h23 h24.1 h28 h4 hh1 hh8 hh9
+       ·exact ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk10 5 bad h1 h12.1 h20.1 h24.2 h28 h4 h6 h9 hh1 hh8 hh9
+ ·have h0 : 0≤ i := by clear * - ii;omega
+  have h1 : 0≤ i-b := by clear * - bi;omega
+  have h2 : 0≤ b := by clear * - bn;omega
+  have h3 : 0≤ v := by clear * - vn;omega
+  have h4 : 0≤ 1-i-v := by clear * - iv;omega
+  have h5 : 0≤ e := by clear * - en;omega
+  have h6 : 0≤ 1-e := by clear * - eu;omega
+  have h9 : 0≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+  have h10 : 0≤ a := by clear * - an;omega
+  have h12 : 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
+  have h13 : 0≤ g-16*(g/16) ∧ 0≤ -(g-16*(g/16)) := by clear * - gd;omega
+  have h14 : 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a := by omega
+  have h15 : 0≤ (k-r+w)-k+r-w ∧ 0≤ -((k-r+w)-k+r-w) := by omega
+  have h16 : 0≤ D+(k-r+w)-2*((k-r+w)/2) := by clear * - lo ord zd;omega
+  have h17 : 0≤ (k-r+w)-2*((k-r+w)/2) ∧ 0≤ 1-(k-r+w)+2*((k-r+w)/2) := by omega
+  have h18 : 0≤ D+1 := by clear * - lo;omega
+  have h19 : 0≤ (k-r+w)+e-4*((k-r+w+e)/4) ∧ 0≤ 1-(k-r+w)-e+4*((k-r+w+e)/4) := by clear * - tw ord zd;omega
+  have h20 : 0≤ c-32*(g/32) ∧ 0≤ -(c-32*(g/32)) := by omega
+  have h21 : 0≤ g-32*(g/32) ∧ 0≤ 31+32*(g/32)-g := by omega
+  have h22 : 0≤ g-16 := by omega
+  have h23 : 0≤ -v ∨ 0≤ e-1 := by omega
+  have h24 : 0≤ w-2*g-a+r ∧ 0≤ -(w-2*g-a+r) := by omega
+  have h25 : 0≤ 2*r+i-4*v-w := by omega
+  have h26 : 0≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
+  have h27 : 0≤ -v ∨ 0≤ a-1 ∧ 0≤ 1-a := by omega
   by_contra! bad64
-  have bad : 0≤-1-(4*k+6*r-3*e-3*w-3*g+15*i-3*b-12*v+3*D+1*(2*(a/2))+1*c) := by clear * - bad64;omega
-  rcases lt_or_ge (a/2) (0) with hh0|hh0
-  ·exact FQ.f2 frk2000 2 h14.2 h10 hh0
-  ·rcases lt_or_ge (g/32) (0) with hh1|hh1
-   ·exact FQ.f2 frk2000 3 h21.2 h22 hh1
-   ·rcases lt_or_ge r (11) with hh2|hh2
-    ·exact FQ.f6 frk6000 0 h24.1 h25 h4 h22 h3 h10 hh2
-    ·rcases lt_or_ge ((r-e)/2) (6) with hh3|hh3
-     ·rcases lt_or_ge k (13) with hh4|hh4
-      ·rcases lt_or_ge ((k-r+w)/2) (11) with hh5|hh5
-       ·rcases lt_or_ge ((k-r+w+e)/4) (6) with hh6|hh6
-        ·rcases lt_or_ge i (1) with hh7|hh7
-         ·exact FQ.f11 frk11000 1 h19.2 h24.1 h12.2 h9 h6 h22 h2 h3 h10 hh6 hh7 hh3
-         ·rcases lt_or_ge ((k-r+w)/2) (10) with hh8|hh8
-          ·exact FQ.f14 frk14000 0 hh2 hh1 hh7 hh0 h17.2 h24.1 h18 h9 h6 bad h20.1 h22 h10 hh8
-          ·exact FQ.f16 frk16000 0 hh2 hh8 hh1 hh7 hh0 h19.2 h24.1 h12.2 h9 h16 bad h4 h20.1 h1 h10 hh3 hh6
-        ·exact FQ.f6 frk6000 1 hh6 h17.2 h19.1 h6 hh5
-       ·rcases lt_or_ge ((k-r+w+e)/4) (6) with hh6|hh6
-        ·exact FQ.f7 frk7000 0 hh2 hh5 h19.2 h12.2 h17.1 hh3 hh6
-        ·rcases lt_or_ge (g/16) (2) with hh7|hh7
-         ·rcases lt_or_ge i (1) with hh8|hh8
-          ·exact FQ.f8 frk8000 1 hh2 hh6 h13.2 h26 h19.1 h6 hh4 hh8 hh7
-          ·exact FQ.f16 frk16000 1 hh2 hh5 hh6 hh1 hh8 h24.2 h13.2 h26 h19.1 h14.2 h16 h6 bad h4 h20.1 h1 hh7
-         ·exact FQ.f9 frk9000 1 hh7 h24.1 h12.2 h26 h6 h4 h13.1 h3 h10 hh3
-      ·rcases lt_or_ge (g/16) (2) with hh5|hh5
-       ·rcases h27 with h27|h27
-        ·linarith only[bad,h0,h1,h13,h18,h20,h26,h27,h6,hh0,hh1,hh2,hh4,hh5]
-        ·exact FQ.f14 frk14000 1 hh4 hh1 h24.1 h18 h12.2 h26 h14.2 h6 bad h25 h20.1 h27.1 h22 h1 hh3
-       ·exact FQ.f9 frk9000 1 hh5 h24.1 h12.2 h26 h6 h4 h13.1 h3 h10 hh3
-     ·rcases lt_or_ge g (17) with hh5|hh5
-      ·rcases h23 with h23|h23
-       ·linarith only[bad,h0,h1,h12,h14,h18,h20,h23,h24,h5,h9,hh1,hh3,hh5]
-       ·linarith only[bad,h0,h1,h12,h14,h18,h20,h23,h24,h4,h9,hh1,hh3,hh5]
-      ·rcases lt_or_ge (g/16) (2) with hh6|hh6
-       ·exact FQ.f2 frk2000 4 hh5 h13.2 hh6
-       ·rcases lt_or_ge (g/32) (1) with hh7|hh7
-        ·exact FQ.f3 frk3000 1 hh6 h21.2 h13.1 hh7
-        ·linarith only[bad,h0,h1,h10,h18,h20,h21,h24,h25,h26,h6,h9,hh0,hh7]
-
+  have bad : 0≤ -1-(5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c) := by clear * - bad64;omega
+  rcases lt_or_ge (g/32) (0) with hh1|hh1
+  ·exact ProximityPrize.SubmissionBinaryLower.FQ.f2 _fqk0 1 h21.2 h22 hh1
+  ·rcases lt_or_ge ((k-r+w)/2) (10) with hh3|hh3
+   ·rcases lt_or_ge r (12) with hh4|hh4
+    ·exact ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk11 0 bad h10 h17.2 h18 h20.1 h22 h24.1 h3 h4 h6 h9 hh1 hh3 hh4
+    ·rcases lt_or_ge ((r-e)/2) (6) with hh5|hh5
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f3 _fqk1 1 h12.2 h6 hh4 hh5
+     ·rcases h27 with h27|h27
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk12 0 bad h0 h1 h10 h12.1 h17.2 h18 h20.1 h24.1 h27 h6 h9 hh1 hh3 hh5
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk12 1 bad h0 h1 h12.1 h17.2 h18 h20.1 h24.1 h27.1 h4 h6 h9 hh1 hh3 hh5
+   ·rcases lt_or_ge k (11) with hh4|hh4
+    ·rcases lt_or_ge r (11) with hh5|hh5
+     ·exact ProximityPrize.SubmissionBinaryLower.FQ.f6 _fqk4 0 h10 h22 h24.1 h25 h3 h4 hh5
+     ·rcases lt_or_ge i (1) with hh6|hh6
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 7 h10 h17.1 h2 h22 h24.1 h3 h9 hh3 hh4 hh6
+      ·rcases lt_or_ge ((k-r+w+e)/4) (6) with hh7|hh7
+       ·rcases lt_or_ge k (10) with hh8|hh8
+        ·exact ProximityPrize.SubmissionBinaryLower.FQ.f7 _fqk5 2 h17.1 h2 h3 h4 h9 hh3 hh5 hh8
+        ·rcases lt_or_ge ((r-e)/2) (6) with hh9|hh9
+         ·exact ProximityPrize.SubmissionBinaryLower.FQ.f15 _fqk13 0 bad h1 h10 h12.2 h16 h19.2 h20.1 h24.1 h4 hh1 hh3 hh5 hh6 hh7 hh8 hh9
+         ·exact ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk12 2 bad h10 h12.1 h16 h18 h20.1 h24.1 h3 h4 h5 h9 hh1 hh3 hh4 hh9
+       ·exact ProximityPrize.SubmissionBinaryLower.FQ.f8 _fqk6 0 h19.1 h2 h25 h3 h4 h6 h9 hh4 hh7
+    ·rcases lt_or_ge ((r-e)/2) (6) with hh5|hh5
+     ·rcases lt_or_ge ((k-r+w+e)/4) (6) with hh6|hh6
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f8 _fqk6 1 h10 h12.2 h19.2 h22 h24.1 h6 hh4 hh5 hh6
+      ·rcases lt_or_ge r (11) with hh7|hh7
+       ·exact ProximityPrize.SubmissionBinaryLower.FQ.f6 _fqk4 0 h10 h22 h24.1 h25 h3 h4 hh7
+       ·rcases lt_or_ge (g/16) (2) with hh8|hh8
+        ·rcases lt_or_ge (a/2) (1) with hh9|hh9
+         ·rcases lt_or_ge v (1) with hh10|hh10
+          ·rcases lt_or_ge w (22) with hh11|hh11
+           ·exact ProximityPrize.SubmissionBinaryLower.FQ.f13 _fqk11 1 bad h0 h1 h10 h18 h19.1 h20.1 h24.1 h6 hh1 hh10 hh11 hh6 hh7
+           ·rcases lt_or_ge i (1) with hh12|hh12
+            ·exact ProximityPrize.SubmissionBinaryLower.FQ.f7 _fqk5 3 h12.2 h13.2 h26 h6 hh11 hh12 hh5 hh8
+            ·exact ProximityPrize.SubmissionBinaryLower.FQ.f15 _fqk13 1 bad h1 h13.2 h14.2 h18 h19.1 h20.1 h24.2 h6 hh1 hh10 hh12 hh6 hh7 hh8 hh9
+          ·exact ProximityPrize.SubmissionBinaryLower.FQ.f8 _fqk6 2 h10 h12.2 h22 h24.1 h25 h4 h6 hh10 hh5
+         ·exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 8 h12.2 h14.1 h22 h24.1 h26 h3 h4 h6 hh5 hh9
+        ·exact ProximityPrize.SubmissionBinaryLower.FQ.f9 _fqk7 9 h10 h12.2 h13.1 h24.1 h26 h3 h4 h6 hh5 hh8
+     ·rcases lt_or_ge (k-r+w) (21) with hh6|hh6
+      ·exact ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk12 3 bad h0 h1 h10 h12.1 h16 h20.1 h24.1 h4 h6 h9 hh1 hh3 hh5 hh6
+      ·rcases lt_or_ge ((k-r+w+e)/4) (6) with hh7|hh7
+       ·rcases lt_or_ge (g/16) (2) with hh8|hh8
+        ·rcases h23 with h23|h23
+         ·exact ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk12 4 bad h0 h1 h12.1 h13.2 h18 h19.2 h20.1 h23 h5 h9 hh1 hh5 hh7 hh8
+         ·exact ProximityPrize.SubmissionBinaryLower.FQ.f5 _fqk3 0 h19.2 h23 hh6 hh7
+        ·exact ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk12 5 bad h0 h1 h10 h13.1 h18 h19.2 h20.1 h21.2 h24.1 h4 h6 h9 hh7 hh8
+       ·rcases lt_or_ge ((k-r+w)/2) (12) with hh8|hh8
+        ·rcases lt_or_ge (g/16) (2) with hh9|hh9
+         ·rcases h27 with h27|h27
+          ·exact ProximityPrize.SubmissionBinaryLower.FQ.f15 _fqk13 2 bad h1 h12.1 h13.2 h17.2 h18 h19.1 h20.1 h26 h27 hh1 hh5 hh7 hh8 hh9
+          ·exact ProximityPrize.SubmissionBinaryLower.FQ.f16 _fqk14 0 bad h0 h1 h12.1 h13.2 h17.2 h18 h19.1 h20.1 h24.2 h27.2 h4 hh1 hh5 hh7 hh8 hh9
+         ·exact ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk12 6 bad h0 h1 h10 h13.1 h17.2 h18 h20.1 h21.2 h24.1 h4 h6 h9 hh8 hh9
+        ·rcases lt_or_ge (g/16) (2) with hh9|hh9
+         ·exact ProximityPrize.SubmissionBinaryLower.FQ.f14 _fqk12 7 bad h1 h12.1 h13.2 h16 h20.1 h25 h26 h6 hh1 hh5 hh8 hh9
+         ·rcases lt_or_ge (g/32) (1) with hh11|hh11
+          ·exact ProximityPrize.SubmissionBinaryLower.FQ.f3 _fqk1 2 h13.1 h21.2 hh11 hh9
+          ·exact ProximityPrize.SubmissionBinaryLower.FQ.f12 _fqk10 6 bad h1 h10 h18 h20.1 h21.2 h24.1 h25 h26 h4 h6 h9 hh11
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTZH4New66
 

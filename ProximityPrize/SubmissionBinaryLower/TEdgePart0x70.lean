@@ -1,8 +1,7 @@
+import ProximityPrize.SubmissionBinaryLower.TEdgeCost2x70
+import ProximityPrize.SubmissionBinaryLower.TEdgeCost13x70
 import ProximityPrize.SubmissionBinaryLower.TEdgeLedger70
 import ProximityPrize.SubmissionBinaryLower.TEdgeCost0x70
-import ProximityPrize.SubmissionBinaryLower.TEdgeCost1x70
-import ProximityPrize.SubmissionBinaryLower.TEdgeCost2x70
-import ProximityPrize.SubmissionBinaryLower.TEdgeCost3x70
 set_option linter.all false
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
@@ -42,8 +41,28 @@ theorem edgeAccount1x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y≤18560 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr bound68
  push_cast at cash ds low fee high
- right;left;refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_⟩
+ right;left;refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
+ ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due auxRaterow1_83 (auxRaterow1_83_good70 (by omega))
+  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+  simp only[EdgeRate70.due,auxRaterow1_83] at pay
+  have cash:=Int.cast_le (R:=ℚ).mpr pay
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 64≤y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y≤18560 by omega)
+  have fee:=Int.cast_le (R:=ℚ).mpr bound68
+  push_cast at cash ds low fee high
+  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
+ ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due auxRaterow2_42 (auxRaterow2_42_good70 (by omega))
+  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+  simp only[EdgeRate70.due,auxRaterow2_42] at pay
+  have cash:=Int.cast_le (R:=ℚ).mpr pay
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 64≤y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y≤18560 by omega)
+  have fee:=Int.cast_le (R:=ℚ).mpr bound68
+  push_cast at cash ds low fee high
+  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 
 theorem edgeAccount2x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
  (ac:EdgeLedger70 x h H y m db dp) (row:(H=32 ∧ 18624≤y)):EdgeBill70 x db dp:=by
@@ -60,8 +79,17 @@ theorem edgeAccount2x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 18624≤y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;left;refine ⟨by linarith only[low,yd],?_⟩
+ right;right;left;refine ⟨by linarith only[low,yd],?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
+ ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due auxRaterow2_42 (auxRaterow2_42_good70 (by omega))
+  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+  simp only[EdgeRate70.due,auxRaterow2_42] at pay
+  have cash:=Int.cast_le (R:=ℚ).mpr pay
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 18624≤y by omega)
+  have fee:=Int.cast_le (R:=ℚ).mpr mass
+  push_cast at cash ds low fee
+  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 
 theorem edgeAccount3x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
  (ac:EdgeLedger70 x h H y m db dp) (row:(H=64 ∧ y≤2560)):EdgeBill70 x db dp:=by
@@ -79,7 +107,17 @@ theorem edgeAccount3x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y≤2560 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee high
- right;right;right;left;refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_⟩
+ right;right;right;left;refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
+ ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due auxRaterow4_83 (auxRaterow4_83_good70 (by omega))
+  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+  simp only[EdgeRate70.due,auxRaterow4_83] at pay
+  have cash:=Int.cast_le (R:=ℚ).mpr pay
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 128≤y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y≤2560 by omega)
+  have fee:=Int.cast_le (R:=ℚ).mpr mass
+  push_cast at cash ds low fee high
+  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 
 end ProximityPrize.SubmissionBinaryLower.T60

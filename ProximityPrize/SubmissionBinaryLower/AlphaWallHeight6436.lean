@@ -1,8 +1,35 @@
+import ProximityPrize.SubmissionBinaryLower.Charge32Extra71
+import ProximityPrize.SubmissionBinaryLower.FlatJoint71
 import ProximityPrize.SubmissionBinaryLower.AuxBill70
 import ProximityPrize.SubmissionBinaryLower.PEMoveD48
 import ProximityPrize.SubmissionBinaryLower.PackOfJEApply45
 import ProximityPrize.SubmissionBinaryLower.Strong53
 import ProximityPrize.SubmissionBinaryLower.SKApply60
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+section _FQCerts
+set_option linter.all false
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+open ProximityPrize.SubmissionBinaryLower
+private noncomputable def _fqr0:FQ.R:=.lt (.v 0) (.add (.mul 4 (.v 1)) (.k 32))
+private noncomputable def _fqr1:FQ.R:=.le (.k 16) (.v 2)
+private noncomputable def _fqr2:FQ.R:=.le (.add (.mul 4 (.v 1)) (.mul 2 (.v 2))) (.v 0)
+private noncomputable def _fqr3:FQ.R:=.lt (.add (.add (.add (.mul 24760 (.v 0)) (.mul 49520 (.v 1))) (.mul 11572 (.v 2))) (.mul 259096 (.v 3))) (.add (.add (.add (.add (.k 30813519104) (.mul 3696 (.v 4))) (.mul 23719 (.v 5))) (.mul 118064 (.v 6))) (.mul 129428 (.v 7)))
+private noncomputable def _fqr4:FQ.R:=.eq (.mul 2 (.v 8)) (.v 0)
+private noncomputable def _fqr5:FQ.R:=.le (.mul 4 (.v 9)) (.add (.mul 4 (.v 4)) (.v 5))
+private noncomputable def _fqr6:FQ.R:=.le (.v 10) (.neg (.v 11))
+private noncomputable def _fqr7:FQ.R:=.le (.v 12) (.v 3)
+private noncomputable def _fqr8:FQ.R:=.le (.k 0) (.add (.add (.add (.sub (.add (.sub (.add (.add (.add (.add (.add (.sub (.sub (.sub (.add (.mul 12380 (.sub (.sub (.v 8) (.mul 2 (.v 13))) (.v 14))) (.mul 12380 (.sub (.sub (.v 1) (.v 13)) (.v 14)))) (.mul 2893 (.add (.sub (.add (.k 524288) (.v 4)) (.v 2)) (.v 13)))) (.mul 11800 (.add (.k 524288) (.v 4)))) (.mul 8852 (.v 5))) (.mul 6489 (.v 9))) (.mul 1012 (.v 10))) (.mul 0 (.v 15))) (.mul 0 (.v 16))) (.mul 3120 (.v 4))) (.mul 29516 (.v 6))) (.mul 64774 (.v 12))) (.mul 32357 (.v 7))) (.mul 0 (.v 17))) (.mul 520 (.v 18))) (.mul 0 (.v 19)))
+private noncomputable def _fqr9:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def _fqr10:FQ.R:=.le (.k 0) (.v 14)
+private noncomputable def _fqr11:FQ.R:=.le (.mul 2 (.v 18)) (.add (.mul 36 (.v 4)) (.mul 5 (.sub (.v 5) (.mul 4 (.v 4)))))
+private noncomputable def _fqr12:FQ.R:=.eq (.v 11) (.k 16)
+@[reducible] private noncomputable def _fqc0:List FQ.C:=[⟨[_fqr0,_fqr1,_fqr2],[1,2,1]⟩]
+private theorem _fqk0:FQ.allOk 3 _fqc0=true:=by decide +kernel
+@[reducible] private noncomputable def _fqc1:List FQ.C:=[⟨[_fqr3,_fqr4,_fqr5,_fqr6,_fqr7,_fqr8,_fqr9,_fqr10,_fqr11,_fqr12],[1,24760,6489,4048,259096,4,160132,99040,1040,(-4048)]⟩]
+private theorem _fqk1:FQ.allOk 20 _fqc1=true:=by decide +kernel
+end _FQCerts
+
 
 set_option linter.all false
 
@@ -536,7 +563,7 @@ theorem beginE53 (t:Window) (k:FifthJet.Trial)
  have hH:16≤ H:=by
   clear * - range
   cases t<;>simp only[Window.bound] at range<;>omega
- have hzeta:4*zDen+32≤degY:=by linarith only[hH,minY]
+ have hzeta:4*zDen+32≤degY:=by exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f3 _fqk0 0 ζ hH minY)
  by_cases ks:k=.skip
  ·exact .inl (.inl (.skip (by exact_mod_cast hzeta) (by exact_mod_cast skip41 ks)))
  by_cases hh:H=16
@@ -576,7 +603,7 @@ theorem beginE53 (t:Window) (k:FifthJet.Trial)
   ·have paid:=all 16 ⟨12380,12380,2893,11800,8852,6489,1012,0,0,3120,29516,64774,32357,0,520⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49Aux16BigR0.fee50 (by decide)
    simp only[Weight.score] at paid
    simp only[FifthJet.Trial.price42] at hs41
-   have am:30813519104+3696*zDen+23719*degY+118064*nThree+129428*nOne≤24760*degK+49520*degU+11572*degR+259096*nLow:=by linarith only[hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
+   have am:30813519104+3696*zDen+23719*degY+118064*nThree+129428*nOne≤24760*degK+49520*degU+11572*degR+259096*nLow:=by exact Int.not_lt.mp (fun ζ=>ProximityPrize.SubmissionBinaryLower.FQ.f20 _fqk1 0 ζ hk hc hl hi paid dbn dtn hs41 hh)
    exact .inl (.inl (.aux16m0 (by exact_mod_cast hzeta) (by exact_mod_cast am) ((credits65 hh ks).1 rfl)))
   ·exact (ks rfl).elim
  have h32:32≤ H:=by
@@ -898,7 +925,7 @@ theorem native_terminal_wall1_window_global_E45
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1454,11 +1481,14 @@ theorem native_terminal_wall1_window_global_E45
   exact_mod_cast minY43
  obtain ⟨mn,dz,dy,dc'⟩:=sourceParts53 A B bn width j J e gPow dPow sites
  have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num43 sites
+ have extraFlat71:=B6444Jet.charge32x71
+   (fun f h y=>B6444Jet.Flat71.flatJoint71 (algebraMap BF64 _) f h y)
+   A B j J e Jn en df gPow dPow num43 sites
  have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
   exact_mod_cast refund49_sum D cut pole sites
  let claim65:=fun (ks:sel≠.skip)=>Point39.aggregate53 (m:=(Point39.picked53 sel)) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
   (δ:=(T₀.natDegree:ℤ)) (R:=spatialDegree R) (U:=U) (b:=(D.n1:ℤ)) (v:=(D.n3:ℤ))
-  (a:=(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))) (S:=H*spatialDegree W) caps (by positivity) mn hc_cap hsum_R_mul dz dy dc'
+  (a:=(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))) (S:=H*spatialDegree W) caps extraFlat71 (by positivity) mn hc_cap hsum_R_mul dz dy dc'
   (dvd_mul_right _ _) hdK hlow_sum rec49 (Or.inl hlog_le0) (by
   have cast:=Point39.picked53.fee (y:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) ks capW
   unfold delta at cast
