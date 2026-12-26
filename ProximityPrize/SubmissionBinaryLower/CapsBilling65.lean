@@ -448,7 +448,7 @@ def directObjective (x:ℕ → ℚ) (z:ℚ):ℚ :=
 def evenObjective47 (x:ℕ → ℚ) (z:ℚ):ℚ :=
  (1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000
 def terminalPrices (x:ℕ → ℚ) (z:ℚ):Prop :=
- 294182≤directObjective x z∨296403≤leadingObjective x z∨289004≤evenObjective47 x z
+ 294802≤directObjective x z∨297056≤leadingObjective x z∨289564≤evenObjective47 x z
 def qDegree (x:ℕ → ℚ):ℚ:=524288+(x 18-x 19)/2
 def uDegree (x:ℕ → ℚ):ℚ:=x 17+x 15-x 19
 def yDegree (x:ℕ → ℚ):ℚ:=x 15-2*x 19
@@ -711,10 +711,10 @@ open BetaKernel.Table B6430Wall1R
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 8000
 def eighthGuard64 (x:ℕ→ℚ) (z:ℚ):Prop:=
- 1000000*x 1+2355321*x 4+1177491*x 5-1093916*x 6-82106*z+146691*x 20<288095000000
- ∧ 1000000*x 1+2370798*x 4+1185232*x 5-1062815*x 6-72994*z+179412*x 20<292773000000
- ∧ (x 20≤25150 → (0≤-75117802-x 1+7296*x 20-748*x 4-748*x 5+5488*x 6 → 1000000*x 1+2561507*x 4+1280668*x 5-1201542*x 6+257545*x 20<313447000000) ∧
-    (0≤870090762-x 1-2820*z+2702*x 20-2576*x 4-2576*x 5+10540*x 6 → 1000000*x 1+2349895*x 4+1174827*x 5-1187784*x 6-85475*z+156209*x 20<286706000000))
+ 1000000*x 1+2355321*x 4+1177491*x 5-1093916*x 6-82106*z+146691*x 20<288639000000
+ ∧ 1000000*x 1+2370798*x 4+1185232*x 5-1062815*x 6-72994*z+179412*x 20<293354000000
+ ∧ (x 20+x 5≤32000 → (0≤-78993322-x 1+7296*x 20-748*x 4-748*x 5+5488*x 6 → 1000000*x 1+2561511*x 4+1280670*x 5-1201544*x 6+258650*x 20+182000*x 22<314028000000) ∧
+    (0≤860547082-x 1-2820*z+2702*x 20-2576*x 4-2576*x 5+10540*x 6 → 1000000*x 1+2349896*x 4+1174828*x 5-1187785*x 6-85475*z+156193*x 20<287243000000))
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -726,12 +726,12 @@ set_option maxRecDepth 6300
 structure Core48 (x:ℕ→ℚ) (z:ℚ):Prop where
  row:DegreeRows x
  hz:z≤x 8
- short39:1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6
+ short39:1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6
  cor:wall1Correction x
- op1:evenObjective47 x z<289004
- op2:leadingObjective x z<296403
- op3:directObjective x z<294182
+ op1:evenObjective47 x z<289564
+ op2:leadingObjective x z<297056
+ op3:directObjective x z<294802
 end
 section
 set_option maxHeartbeats 1800000
@@ -755,12 +755,12 @@ structure Plain53 (x:ℕ→ℚ) (z:ℚ):Prop where
  p17:x 8+(x 15-2*x 19)+4*(x 10+x 14-(524288+(x 18-x 19)/2))+2097176≤9*x 1
  odd:2*x 18+1≤x 15
  s:4*x 6-2*x 5-3*x 4≤x 10+x 14-(524288+(x 18-x 19)/2)
- short39:1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6
+ short39:1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6
  cor:524288+(x 18-x 19)/2+2*(x 15-2*x 19)≤x 10/2+(x 17+x 15-x 19)+x 14+2*x 6+2*(x 4+x 5)
- op3:(1000000*x 1+2436490*x 4+1218181*x 5-1087331*x 6-67688*z)/1000000<294182
- op2:(1000000*x 1+2490636*x 4+1245221*x 5-1108016*x 6-63613*z)/1000000<296403
- op1:(1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000<289004
+ op3:(1000000*x 1+2436490*x 4+1218181*x 5-1087331*x 6-67688*z)/1000000<294802
+ op2:(1000000*x 1+2490636*x 4+1245221*x 5-1108016*x 6-63613*z)/1000000<297056
+ op1:(1000000*x 1+2387812*x 4+1193814*x 5-1107063*x 6-79247*z)/1000000<289564
  r0:52+8*x 11+16*x 17≤17*x 1+7*x 8+4*x 12+16*x 16
  r1:70+16*x 11+9*x 17+3*x 18≤22*x 1+3*x 8+15*x 12+13*x 13+6*x 16
  r2:9+2*x 11+x 17+x 18≤3*x 1+x 12+2*x 13
@@ -829,7 +829,7 @@ structure Exposure53 (x:ℕ→ℚ) (z:ℚ):Prop where
 end
 end
 section
-structure Fits60 (x:ℕ→ℚ) (z:ℚ):Prop where
+structure Tight71 (x:ℕ→ℚ) (z:ℚ):Prop where
  low:x 4+x 5≤19000
  high:x 6≤19000
  den:205200≤z
@@ -843,6 +843,23 @@ structure Fits60 (x:ℕ→ℚ) (z:ℚ):Prop where
  variation:2*x 10+4*(x 17+x 15-x 19)+x 14-5*(524288+(x 18-x 19)/2)+4*((x 18-x 19)/2)+10*(x 4+x 5)<4*x 6
  close67:4*(x 8-z)+6*(x 15-2*x 19)+8*x 14+8*(x 4+x 5)+12*(x 1+x 4+x 5)≤4194303+8*x 6 ∨
   8*(x 1+x 4+x 5)+6*(x 8-z)+6*(x 4+x 5)+6*x 14+8*(x 15-2*x 19)≤3145727+6*x 6
+structure Fits60 (x:ℕ→ℚ) (z:ℚ):Prop where
+ low:x 4+x 5≤19000
+ high:x 6≤19800
+ den:202750≤z
+ area:x 4+x 5+x 6≤23300
+ size:4*x 1+5*(x 4+x 5)≤1048577+z
+ gap:x 1+(x 4+x 5)≤99500+z
+ width:2*x 1+4*(x 4+x 5)<3*z+3750
+ range:x 1+3*(x 4+x 5)≤343800
+ spread:4*(x 8-z)+6*(x 15-2*x 19)+8*x 14+8*(x 4+x 5)+12*(x 1+x 4+x 5)≤4319500+8*x 6
+ volume:2*x 14+3*(x 15-2*x 19)+2*x 4+2*x 5≤134500
+ variation:2*x 10+4*(x 17+x 15-x 19)+x 14-5*(524288+(x 18-x 19)/2)+4*((x 18-x 19)/2)+10*(x 4+x 5)<4*x 6+x 6/2
+ close67:4*(x 8-z)+6*(x 15-2*x 19)+8*x 14+8*(x 4+x 5)+12*(x 1+x 4+x 5)≤4194303+8*x 6 ∨
+  8*(x 1+x 4+x 5)+6*(x 8-z)+6*(x 4+x 5)+6*x 14+8*(x 15-2*x 19)≤3145727+6*x 6
+theorem Tight71.relax {x:ℕ→ℚ} {z:ℚ} (p:Tight71 x z) (h:0≤x 6) : Fits60 x z :=
+ ⟨p.low,p.high.trans (by norm_num),le_trans (by norm_num) p.den,p.area.trans (by norm_num),p.size,p.gap.trans (by linarith only),p.width.trans_le (by linarith only),p.range.trans (by norm_num),p.spread.trans (by linarith only),
+  p.volume,p.variation.trans_le (le_add_of_nonneg_right (by positivity)),p.close67⟩
 end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitFits60
@@ -850,16 +867,16 @@ end UnitFits60
 section UnitStableGuard63
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 structure StableGuard63 (x:ℕ→ℚ) (z:ℚ):Prop where
- short41b:1000*x 1+1282*(2*x 4+x 5)≤313368000+1210*x 6
- short63:1000*x 1+1270*(2*x 4+x 5)≤313731000+1186*x 6
- cross3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<280144000000
- cross13:1000000*x 1+2409906*x 4+1204858*x 5-1123419*x 6-78860*z<289391000000
- cross15:1000000*x 1+2350477*x 4+1175133*x 5-1103560*x 6-85519*z<286698000000
- cross18:1000000*x 1+2378381*x 4+1189100*x 5-1098466*x 6-78933*z<289303000000
+ short41b:1000*x 1+1280*(2*x 4+x 5)≤313926000+1210*x 6
+ short63:1000*x 1+1268*(2*x 4+x 5)≤314308000+1186*x 6
+ cross3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<280606000000
+ cross13:1000000*x 1+2409906*x 4+1204858*x 5-1123419*x 6-78860*z<289957000000
+ cross15:1000000*x 1+2350477*x 4+1175133*x 5-1103560*x 6-85519*z<287229000000
+ cross18:1000000*x 1+2378381*x 4+1189100*x 5-1098466*x 6-78933*z<289865000000
  crossCubic:620832000<2388*(x 4+x 5)+2796*z ∨
-  1000000*x 1+2221727*x 4+1110712*x 5-1106960*x 6-110208*z<279821000000
- crossFour68:1000000*x 1+2294668*x 4+1147192*x 5-1103801*x 6-96674*z<283240000000
- cross22:1000000*x 1+2355321*x 4+1177491*x 5-1093916*x 6-82106*z<288095000000
+  1000000*x 1+2221727*x 4+1110712*x 5-1106960*x 6-110208*z<280277000000
+ crossFour68:1000000*x 1+2294668*x 4+1147192*x 5-1103801*x 6-96674*z<283732000000
+ cross22:1000000*x 1+2355321*x 4+1177491*x 5-1093916*x 6-82106*z<288639000000
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitStableGuard63
 

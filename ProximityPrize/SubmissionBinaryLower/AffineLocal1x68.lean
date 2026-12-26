@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.CompatibleRows67
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -706,7 +707,7 @@ private theorem frk19000:FQ.allOk 19 frc19000=true:=by decide +kernel
 end ProximityPrize.SubmissionBinaryLower
 end
 set_option linter.all false
-set_option Elab.async true
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000

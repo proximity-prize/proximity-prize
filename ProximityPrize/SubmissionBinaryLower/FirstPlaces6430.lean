@@ -12,7 +12,7 @@ private theorem penalty_bound_311 (x h:ℤ) (hx:0≤x) (hh:0≤h) :
  ·rw[max_eq_right h₁]; omega
  ·rw[max_eq_left h₁]; omega
 -- Simultaneous charge of the second discriminant and the odd leading sites.
-private theorem seven69 (i o g a h y m k P Q C loss R:ℤ)
+private theorem mixed71 (i o g a h y m k P Q C loss R:ℤ)
   (site:i=0∨i=1)
   (orders : -i≤o∧0≤g∧0≤a ∧ -i≤h ∧
    a+h=2*o+y∧0≤y∧y≤1)
@@ -21,7 +21,7 @@ private theorem seven69 (i o g a h y m k P Q C loss R:ℤ)
         loss ≤ max 0 (2*m-th)+2*i)
   (payers:0≤P∧o/2≤P∧o/2≤Q ∧
    o/2+(P-o/2)/2≤C∧o/2+(Q-o/2)/2≤C)
-  (oddMin:o % 2≠0 → min P Q≤o/2+2*g)
+  (oddMin:min P Q≤o/2+2*g)
   (pole:let th:=o+2*g
       let e:=(m+1)/2
       th < m → th-m-i-a=2*R ∧
@@ -30,7 +30,7 @@ private theorem seven69 (i o g a h y m k P Q C loss R:ℤ)
   (neg:o = -1 → a=0 → k= -2 → loss=2 → False)
   (pos:i=0 → o=1 → a≤1 → k=0 → loss=0 → False)
   (b:ℤ) (boundOne:0≤b ∧ b≤ i) (oneSite:b=1 → o=1 → k= -2 → loss=2 → 2≤a) :
-  7*loss+4*o+4*(a%2)≤7*k+2*P+10*C+32*i-3*b+4*a:=by
+  19*loss+11*o+7*(a%2)≤19*k+5*P+28*C+87*i-8*b+7*a:=by
  dsimp only at plane pole
  rcases orders with ⟨ho,hg,ha,hh,hah,hy,hy'⟩
  rcases plane with ⟨hm,hm',hk,hl⟩
@@ -57,39 +57,40 @@ private theorem seven69 (i o g a h y m k P Q C loss R:ℤ)
    intro ap xp
    have hpa:(max 0 (x-a)+1)/2≤x-1:=by clear * - ap xp; omega
    linarith only[hr',ht,hpa,hw]
-  have hs:0<sig:=by unfold sig; omega
-  -- Parity fixes the rounding term. We only need the exact odd-site
-  -- inequality when the rounded slack vanishes at an exterior point.
-  have core:7*sig+4*o+4*(a%2)≤2*P+10*C+i+4*a+7*e:=by
-   have cQ:2*Q+2*(o/2)≤4*C+2:=by clear * - hcq;omega
-   have od:o=2*(o/2)+o%2:=by clear * - o;omega
-   let gap:=C-o/2+R+a
-   have low:a-i+e+o%2≤4*gap+2:=by
-    unfold gap
-    linarith only[hQ,cQ,od,hr']
-   have par:(o%2+a%2+e+i)%2=0:=by clear * - ht hr';omega
-   have exc:i=0 → e=0 → gap=0 → o%2=1 → a%2=1 → False:=by
-    intro hi he0 hg0 hodd hao
-    have a1:a=1:=by clear * - low hi he0 hg0 hodd hao ha;omega
-    by_cases xp:0<x
-    ·have hqa:=extra (by linarith only[a1]) xp
-     unfold gap at hg0
-     linarith only[hqa,cQ,od,hr',a1,hg0,hodd,hi,he0]
-    have x0:x=0:=le_antisymm (le_of_not_gt xp) hx
-    have small:=oddMin (by rw[hodd];decide)
-    have h0:1≤o:=by clear * - hodd ho hi;omega
-    rcases le_total P Q with h|h
-    ·rw[min_eq_left h] at small
-     linarith only[hP,small,ht,od,he0,x0,hi,a1,hodd]
-    rw[min_eq_right h] at small
-    linarith only[hQ,small,ht,od,he0,x0,hi,a1,hodd,h0]
-   have reduced:4*(a%2)+5*(o%2)≤10*gap+5*i+8*e:=by
-    clear * - low exc par he ha site
-    have pos:0≤gap:=by omega
-    by_contra! bad
-    apply exc <;> omega
-   unfold gap at reduced
-   linarith only[reduced,hr',od,hP]
+  have moreP:0<h+i → 0<x → 2*sig+a+e-o-i+2≤2*P:=by
+   intro ap xp
+   have hpb:(max 0 (x-h-i)+1)/2≤x-1:=by clear * - ap xp; omega
+   linarith only[hr',ht,hpb,hb]
+  have core:19*sig+11*o+7*(a%2)≤5*P+28*C+3*i+7*a+19*e:=by
+   have cq:2*Q+o-3≤4*C:=by clear * - hcq; omega
+   have c:2*Q+2*(o/2)-2≤4*C:=by clear * - hcq; omega
+   have hl:2*o+i≤h+i+a:=by linarith only[hah,hy]
+   have si : 0 ≤ i :=by clear * - site;omega
+   by_contra bad
+   have e0:e=0:=by clear * - hP hQ cq bad he ho si ha;omega
+   have parity:o%2= (a+i)%2:=by clear * - ht hr' e0;omega
+   have cP:2*P+2*(o/2)-2≤4*C:=by clear * - hcp; omega
+   have os:sig=2*(sig/2)+o%2:=by clear * - ht e0;omega
+   have ea:a%2=0∨a%2=1:=by clear * - a;omega
+   by_cases xp:0<x
+   ·by_cases ap:0<a <;> by_cases hp:0<h+i
+    ·specialize moreP hp xp
+     specialize extra ap xp
+     clear * - moreP extra c bad site e0 parity ap ha ho hr' ea cP os
+     have few : (a+i)/2=0 ∨ (a+i)/2=1 ∨ 2≤(a+i)/2 :=by clear * - site ha;omega
+     rcases few with few|few|few <;> omega
+    ·specialize extra ap xp
+     clear * - hP extra c bad site e0 parity ap ha ho hr' hp hl ea cP os
+     omega
+    ·specialize moreP hp xp
+     clear * - moreP hQ c bad site e0 parity ap ha ho hr' ea cP os
+     have few : (a+i)/2=0 ∨ (a+i)/2=1 ∨ 2≤(a+i)/2 :=by clear * - site ha;omega
+     rcases few with few|few|few <;> omega
+    ·clear * - hP hQ c bad site e0 parity ap ha ho hr' hp hl ea cP os
+     omega
+   have x0:x=0:=by clear * - hx xp;omega
+   rcases min_le_iff.mp oddMin with h|h <;>
+    clear * - hP hQ c bad site e0 parity ha ho hr' ht x0 h ea si cP os hl <;> omega
   dsimp[sig,e] at core
   linarith only[hl,hk,core,boundOne.2]
  have bound:loss≤k+4*i:=by clear * - hk hl hm deep;omega
@@ -272,11 +273,11 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    4*ord x (ext (nativeDeterminantValue p q r))+2*ord x (ext A.P) +
     4*ord x (ext A.discriminant)+17*squarePolarAllowance D x -
     16*alphaThreeCredit D x+ord x (ext (planeMap (D.gj 2))) ∧
-  -7*ord x (ext (nativeShiftedQuotient s q r))+4*ord x (ext A.layer.next)+
-   4*(ord x (ext (planeMap (D.gj 2)))%2) ≤
-   7*ord x (ext (nativeDeterminantValue p q r))+2*ord x (ext A.P) +
-    10*ord x (ext A.discriminant)+32*squarePolarAllowance D x - 3*orderOneCredit D x -
-    28*alphaThreeCredit D x+4*ord x (ext (planeMap (D.gj 2))) ∧
+  -19*ord x (ext (nativeShiftedQuotient s q r))+11*ord x (ext A.layer.next)+
+   7*(ord x (ext (planeMap (D.gj 2)))%2) ≤
+   19*ord x (ext (nativeDeterminantValue p q r))+5*ord x (ext A.P) +
+    28*ord x (ext A.discriminant)+87*squarePolarAllowance D x - 8*orderOneCredit D x -
+    76*alphaThreeCredit D x+7*ord x (ext (planeMap (D.gj 2))) ∧
   -4*ord x (ext (nativeShiftedQuotient s q r))+2*ord x (ext A.layer.next)+(
    ord x (ext (planeMap (D.gj 2)))%2) ≤
    4*ord x (ext (nativeDeterminantValue p q r))+ord x (ext A.P) +
@@ -359,7 +360,7 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
  let shiftedR (y:K):=ext (planeMap (r+q*(C y) ^ 2))
  change -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
-    -7*ord x u+4*ord x f₁+4*(ord x a%2)≤7*ord x k+2*ord x P+10*ord x C₀+32*i₀-3*orderOneCredit D x-28*c₀+4*ord x a ∧
+    -19*ord x u+11*ord x f₁+7*(ord x a%2)≤19*ord x k+5*ord x P+28*ord x C₀+87*i₀-8*orderOneCredit D x-76*c₀+7*ord x a ∧
     -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-17*c₀+ord x a
  have row (e m:ℤ) (y:K) (me:ord x M=e) (sh:i₀≤e) (site:i₀=0∨i₀=1)
    (bH : -i₀≤ord x b-e)
@@ -372,7 +373,7 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    (bd:rationalDerivative (b*shiftedV y)=0∨2*(e-i₀)≤ord x (rationalDerivative (b*shiftedV y))) :
    -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
-    -7*ord x u+4*ord x f₁+4*(ord x a%2)≤7*ord x k+2*ord x P+10*ord x C₀+32*i₀-3*orderOneCredit D x-28*c₀+4*ord x a ∧
+    -19*ord x u+11*ord x f₁+7*(ord x a%2)≤19*ord x k+5*ord x P+28*ord x C₀+87*i₀-8*orderOneCredit D x-76*c₀+7*ord x a ∧
     -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-17*c₀+ord x a:=by
   let h:=ord x b-e
   have ha:ord x a+h=2*ord x f₁+ord x Y₀:=by
@@ -409,9 +410,9 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
    (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
    site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ oddMin payoff shal.1 shal.2
   have limit:=A.first_min41 x fN gN mN YN pn Qn
-  have H₅:=seven69 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
+  have H₅:=mixed71 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
    (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
-   site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ oddMin payoff shal.1 shal.2
+   site ⟨fo,g0,a0,bH,ha,Ylo,Yhi⟩ ⟨m0,mC,hC,uC⟩ ⟨pc,yp,yq,cp,cq⟩ limit payoff shal.1 shal.2
    (orderOneCredit D x) (one_allowance6430 D x) (first_order_one46 A p0 bn qn r p2 q2 r2 Rn Tn norm cap x)
   have H₆:=first_four_six6461 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
    (ord x k-4*c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
@@ -436,7 +437,7 @@ theorem first_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
  have off (e:ℤ) (me:ord x M=e) (low:i₀=e) (site:e=0∨e=1) (credit:c₀=0) :
    -4*ord x u+ord x f₁+ord x a%2 ≤
     4*ord x k+2*ord x P+4*ord x C₀+17*i₀-16*c₀+ord x a ∧
-    -7*ord x u+4*ord x f₁+4*(ord x a%2)≤7*ord x k+2*ord x P+10*ord x C₀+32*i₀-3*orderOneCredit D x-28*c₀+4*ord x a ∧
+    -19*ord x u+11*ord x f₁+7*(ord x a%2)≤19*ord x k+5*ord x P+28*ord x C₀+87*i₀-8*orderOneCredit D x-76*c₀+7*ord x a ∧
     -4*ord x u+2*ord x f₁+(ord x a%2)≤4*ord x k+ord x P+6*ord x C₀+18*i₀-orderOneCredit D x-17*c₀+ord x a:=by
   have Pv:0≤ord x (P₀ ^ 2*v):=polynomial_product_regular s 2 0 p p2 x
   have Qv:0≤ord x (Q₀ ^ 2*v):=polynomial_product_regular s 2 1 q q2 x

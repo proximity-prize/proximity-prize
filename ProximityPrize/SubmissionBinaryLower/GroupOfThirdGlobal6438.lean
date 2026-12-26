@@ -21,6 +21,50 @@ noncomputable def narrowSites65 (D:KerD45Data):Finset BinaryIRSProfile.Index:=
  Finset.univ.filter fun i => D.k i=2 ∧ D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0 ∧
   ((D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 3=0 ∨
    (D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 5=0)
+noncomputable def narrowOne71 (D:KerD45Data):Finset BinaryIRSProfile.Index:=
+ Finset.univ.filter fun i => D.k i=1 ∧ D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∧
+  (D.f1.map (evalRingHom (BinaryIRSProfile.domain i))).natDegree<4 ∧
+  (D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 5=0
+/-- Credit at roots of the second numerator. The same credit is paid
+by the fifth-level ratio estimate and retained in the comparison of two fibres. -/
+def spare71 (i v r w g:ℤ):ℤ :=
+ if g=0 then 0 else max 0 (2*r-w+2*i-4*v)
+noncomputable def credit71 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
+  (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (x:L):ℤ :=
+ spare71 (squarePolarAllowance D x) (alphaThreeCredit D x)
+    (2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B)))
+    (ord x (ext (planeMap (A.secondG B)))-ord x (ext R))
+    (ord x (ext (planeMap (A.secondG B))))
+noncomputable def total71 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
+  (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : ℤ :=
+ ∑ x∈terminalSupport (ext (planeMap (A.secondG B))),credit71 A B x
+theorem sum_credit71 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
+  (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (S:Finset L) (sg:terminalSupport (ext (planeMap (A.secondG B)))⊆S) :
+  (∑ x∈S,credit71 A B x)=total71 A B:=by
+ symm
+ apply Finset.sum_subset sg
+ intro x _ hx
+ let g:=ext (planeMap (A.secondG B))
+ have e:=terminal_sum_degree g (insert x (terminalSupport g)) (Finset.subset_insert _ _)
+ rw[Finset.sum_insert hx,terminal_sum_degree g _ (Finset.Subset.refl _)] at e
+ have e0:ord x g=0:=by omega
+ unfold credit71 spare71
+ exact if_pos e0
+theorem total71_nn {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
+  (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :
+  0≤total71 A B:=by
+ apply Finset.sum_nonneg
+ intro x _
+ unfold credit71 spare71
+ split
+ ·exact le_rfl
+ exact le_max_left _ _
+
 noncomputable def terminalCoordinates {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
   (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -47,6 +91,8 @@ noncomputable def terminalCoordinates {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X
  | 18 => spatialDegree (rationalOdd A.layer.next)
  | 19 => spatialDegree B.next
  | 20 => (narrowSites65 D).card
+ | 22 => (narrowOne71 D).card
+ | 23 => (total71 A B:ℤ)
  | _ => 0
 noncomputable def terminalCost {D:KerD45Data} (s:KerD45Syzygy D) (p q r:K[X]):E :=
  (nativeShiftedQuotient s q r*nativeDeterminantValue p q r)⁻¹
@@ -64,7 +110,7 @@ variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem native_terminal_high_degrees (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0) (p0:s.P0≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541) :
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681) :
   TerminalHighDegrees (terminalCoordinates A B r)
    (spatialDegree (planeMap (A.secondG B))) (spatialDegree (A.terminalD B))
    (spatialDegree A.terminalK) (spatialDegree (terminalCost s p q r))
@@ -162,7 +208,7 @@ structure NativeInputs (A:NativeAlphaData s p q R T) (r:K[X]):Prop where
  Tn:T≠0
  norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4
- width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541
+ width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681
  cap:∀ i,D.k i≤3
  primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0
@@ -706,7 +752,7 @@ theorem native_terminal_wall1_III_global_6438
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)

@@ -237,7 +237,7 @@ theorem passF167 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
  (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
  (fee:Fee53 .f ((x 18-x 19)/2) (x 15-2*x 19) (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) sr)
  (prices:∀ d:Line53,Eligible53 .f 16 d → 0≤d.total 16 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr)
- (hy:11200≤x 15-2*x 19) (ly:x 15-2*x 19≤31000) (cap:320*joint≤2097152+133*(x 15-2*x 19)):Fits60 x z:=by
+ (hy:11200≤x 15-2*x 19) (ly:x 15-2*x 19≤31000) (cap:320*joint≤2097152+133*(x 15-2*x 19)):Tight71 x z:=by
  unfold wall1RowI qDegree uDegree yDegree at ri
  unfold lossE at le
  have mn:=band.mn

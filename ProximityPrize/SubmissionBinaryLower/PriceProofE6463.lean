@@ -1,8 +1,10 @@
+import ProximityPrize.SubmissionBinaryLower.LocalPay71PriceProofE3263x90p0r1
+import ProximityPrize.SubmissionBinaryLower.LocalPay71PriceProofE6463x267y2r7
+import ProximityPrize.SubmissionBinaryLower.LocalPay71PriceProofE6463x88y0r5
 import ProximityPrize.SubmissionBinaryLower.WideEven70
 import ProximityPrize.SubmissionBinaryLower.EvenSpan70
 import ProximityPrize.SubmissionBinaryLower.BranchA32Cert0x66
 import ProximityPrize.SubmissionBinaryLower.BranchE128Cert0x66
-import ProximityPrize.SubmissionBinaryLower.BranchE128spread67
 import ProximityPrize.SubmissionBinaryLower.BranchE256Cert0x66
 import ProximityPrize.SubmissionBinaryLower.PriceNativeE1024x69
 import ProximityPrize.SubmissionBinaryLower.PriceNativeE128x69
@@ -52,7 +54,7 @@ private theorem evenJoint256x70 {P:ℤ} {z y j c x:ℚ} (b:Band53 P z y j c x) (
  ·linarith only[a,b.mn,b.fine256 (by omega),pp]
 
 theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<280144000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowIII x) (le:lossEven72 x)
+ (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<280606000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowIII x) (le:lossEven72 x)
  (w:Witness53 .even P db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
@@ -85,7 +87,9 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     norm_num[Line53.total,Line53.offset] at co_SpanE256new69
     have ct_payE256span:=prices ⟨404912557786,316053522266,-304099218419,142854740992,106013254705,-35337750235,-142102867966,0,35337750235,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256span⟩⟩
     norm_num[Line53.total,Line53.offset] at ct_payE256span
-    linarith only[band.zn,band.cc,hpp,band.mn,b.n0,b.n1,b.p13,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.ixn,b.r0,b.r6,b.r7,fit65.high,gate.crossFour68,ct_payE256span,b.hz,band.cap,band.zn,b.bn]
+    have extra71x0:=prices ⟨7133957697,5566291351,-5355747953,2519177770,1863849177,-642340097,-2506189075,0,629351603,120,0,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x88y0r5⟩⟩
+    norm_num[Line53.total,Line53.offset] at extra71x0
+    linarith only[gate.cross15,gate.crossFour68,fit65.high,b.n0,b.p9,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,band.cap,band.cc,hpp,band.mn,extra71x0]
    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
     have co_SpanE512new69:=prices ⟨14225258,11112254,-10689023,5003962,3754514,-3606159,-4992514,0,1236553,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE512new69⟩⟩
     norm_num[Line53.total,Line53.offset] at co_SpanE512new69
@@ -95,7 +99,10 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
     have co_SpanE1024new69:=prices ⟨14215442,11107347,-10684302,5000429,3754182,-6279375,-4982801,0,1225929,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE1024new69⟩⟩
     norm_num[Line53.total,Line53.offset] at co_SpanE1024new69
-    linarith only[b.n0,b.n1,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mv.core.plain53.r2,gate.cross15,gate.crossFour68,band.cap,band.cc,band.mn,hpp,co_SpanE1024new69]
+    have qfine512:=band.fine512 (by omega)
+    have extra71x0:=prices ⟨7114500519,5556563966,-5346388494,2499867070,1875515905,-3127882890,-2499249947,0,623132920,5000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x98⟩⟩
+    norm_num[Line53.total,Line53.offset] at extra71x0
+    linarith only[gate.crossFour68,fit65.high,b.n0,b.n1,b.p9,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,band.cc,hpp,band.mn,qfine512,extra71x0]
    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
     have co_SpanE2048new69:=prices ⟨14215442,11107347,-10684302,5000429,3754182,-6279375,-4982801,0,1225929,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE2048new69 le_rfl⟩⟩
     norm_num[Line53.total,Line53.offset] at co_SpanE2048new69
@@ -117,13 +124,25 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     ·rcases band.layer64 heq with cut68|cut68|cut68
      ·linarith only[b.n3,b.p8,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,band.mn,crs3,pp,p2,fixed1,roof,locpi0,cut68]
      ·linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,fit65.variation,band.mn,pp,roof,fixed0,cut68]
-     ·linarith only[band.cc,crs3,mn,p2,db0,dt0,du0,ix0,fixed1,p4,locpi0,roof,cut68,b.n0,b.p8,b.p9,b.p11,b.p13,b.p16,b.r6,gate.crossFour68,hpp,b.hz]
+     ·have extra71x0:=prices ⟨8298956808,9790651988,-15352404537,3747763439,3928440730,-6430703689,-4551190569,0,1426177371,8893077176,139567346,470900256,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      have extra71x1:=prices ⟨29360033351,21861400136,-24320391232,9081065351,10732944430,-19814009381,-11847722608,557389189,3881435836,30000000120,335497361,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x1
+      have extra71x2:=prices ⟨20000003000,18650683194,-19999997000,8072458030,8290186445,-16362644074,-9687214806,698514281,3011785538,16362644194,209426907,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x268p0r0⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x2
+      linarith only[gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,mn,db0,dt0,roof,cut68,extra71x0,extra71x1,extra71x2]
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
      rcases band.layer64 heq with cut68|cut68|cut68
      ·linarith only[b.n3,b.p9,b.p11,b.p12,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,band.mn,crs3,pp,p2,fixed1,a0,a1,a2,locpi0,cut68]
      ·linarith only[b.hz,b.n0,b.n1,b.p9,b.p11,b.p12,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,fit65.variation,band.mn,pp,a0,a1,a2,fixed0,cut68]
-     ·linarith only[band.cc,crs3,mn,p2,db0,dt0,du0,ix0,fixed1,p4,locpi0,a0,a1,a2,cut68,b.n0,b.p9,b.p11,b.p12,b.p13,b.p16,gate.crossFour68,hpp,b.hz]
+     ·have extra71x0:=prices ⟨8298956808,9790651988,-15352404537,3747763439,3928440730,-6430703689,-4551190569,0,1426177371,8893077176,139567346,470900256,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      have extra71x1:=prices ⟨29360033351,21861400136,-24320391232,9081065351,10732944430,-19814009381,-11847722608,557389189,3881435836,30000000120,335497361,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x1
+      have extra71x2:=prices ⟨20000003000,18650683194,-19999997000,8072458030,8290186445,-16362644074,-9687214806,698514281,3011785538,16362644194,209426907,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x268p0r0⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x2
+      linarith only[gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.dn,b.tn,b.r6,b.r7,band.cc,du0,ix0,a2,cut68,extra71x0,extra71x1,extra71x2]
    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have hp2:128≤P:=by omega
@@ -143,7 +162,9 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
      have ct_cashE128x68pef07a3e363:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
      norm_num[Line53.total,Line53.offset] at ct_cashE128x68pef07a3e363
      have new0:=evenJoint128x70 band heq
-     linarith only[band.cc,db0,dt0,du0,ix0,hpp,fresh0,roof,co_planE128spread1x66,band.mn,b.n3,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.sn,b.hm,gate.short41b,gate.cross15,new0,ct_planE128rangex66,ct_cashE128x68pef07a3e363,b.hz]
+     have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+     norm_num[Line53.total,Line53.offset] at extra71x0
+     linarith only[gate.crossFour68,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,db0,dt0,hpp,fresh0,roof,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,new0,band.mn,extra71x0]
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
      have co_planE128spread1x66:=prices ⟨420393783,429013406,-499999900,210455547,159160025,-291614635,-209937986,5889071,49984950,50,0,5000000000,184083,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128spread1x66⟩⟩
@@ -157,7 +178,9 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
      have ct_cashE128x68pef07a3e363:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
      norm_num[Line53.total,Line53.offset] at ct_cashE128x68pef07a3e363
      have new0:=evenJoint128x70 band heq
-     linarith only[band.cc,db0,dt0,du0,ix0,hpp,fresh0,a0,a1,a2,co_planE128spread1x66,band.mn,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,gate.short41b,gate.cross15,new0,ct_planE128rangex66,ct_cashE128x68pef07a3e363,b.hz]
+     have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+     norm_num[Line53.total,Line53.offset] at extra71x0
+     linarith only[gate.crossFour68,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.r6,b.r7,band.cc,dt0,du0,ix0,hpp,fresh0,a2,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,new0,band.mn,extra71x0]
    ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -174,7 +197,9 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
      have co_siteE128x1x60:=prices ⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
      norm_num[Line53.total,Line53.offset] at co_siteE128x1x60
      have new0:=evenJoint256x70 band heq
-     linarith only[band.cc,db0,dt0,du0,ix0,hpp,fresh1,roof,co_fixed69x2500,co_planE256spread1x66,band.mn,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,gate.short41b,gate.cross15,new0,b.hz]
+     have extra71x0:=prices ⟨12177338636,10879225720,-10466844132,3784341456,4755444875,-8329278540,-5073451004,106376316,1607116076,12832721950,139567346,8380782967,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x177y0r3⟩⟩
+     norm_num[Line53.total,Line53.offset] at extra71x0
+     linarith only[gate.crossFour68,crs3,b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.r6,band.cc,p2,du0,ix0,hpp,fine256,roof,co_fixed69x2500,new0,band.mn,extra71x0]
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
      have co_fixed69x2500:=prices ⟨1600002000,2000,-1599999000,491971068,800220847,1600000000,-779460432,17373419,266738949,1600002000,29564160,7651637,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2500⟩⟩
@@ -184,7 +209,10 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
      have co_siteE128x1x60:=prices ⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
      norm_num[Line53.total,Line53.offset] at co_siteE128x1x60
      have new0:=evenJoint256x70 band heq
-     linarith only[band.cc,db0,dt0,du0,ix0,hpp,fresh1,a0,a2,co_fixed69x2500,co_planE256spread1x66,band.mn,b.n1,b.n3,b.p9,b.p11,b.p12,b.p13,b.p16,b.r6,gate.short41b,gate.cross15,new0,b.hz]
+     have qfine256:=band.fine256 (by omega)
+     have extra71x0:=prices ⟨12177338636,10879225720,-10466844132,3784341456,4755444875,-8329278540,-5073451004,106376316,1607116076,12832721950,139567346,8380782967,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x177y0r3⟩⟩
+     norm_num[Line53.total,Line53.offset] at extra71x0
+     linarith only[gate.cross3,gate.crossFour68,b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r6,b.r7,band.cc,p2,db0,dt0,du0,ix0,a2,co_fixed69x2500,new0,qfine256,extra71x0]
    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -215,14 +243,16 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
      norm_num[Line53.total,Line53.offset] at co_priceE256gapx67
      have co_cashE1024x68p5721477724:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
      norm_num[Line53.total,Line53.offset] at co_cashE1024x68p5721477724
-     linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,gate.cross3,band.cap,band.cc,dt0,hpp,fine256,p4,roof,band.mn,co_priceE256gapx67,co_cashE1024x68p5721477724]
+     have qfine512:=band.fine512 (by omega)
+     linarith only[gate.cross3,fit65.gap,b.n1,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,db0,hpp,fresh1,roof,co_priceE256gapx67,co_cashE1024x68p5721477724,band.mn,qfine512]
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
      have co_priceE256gapx67:=prices ⟨139334795,64661070,-100789928,33977441,25252598,-22847613,-33781746,-2704093,8341254,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,priceE256gapx67 (by omega)⟩⟩
      norm_num[Line53.total,Line53.offset] at co_priceE256gapx67
      have co_cashE1024x68p5721477724:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
      norm_num[Line53.total,Line53.offset] at co_cashE1024x68p5721477724
-     linarith only[b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,mv.core.plain53.r2,gate.cross3,band.cap,band.cc,dt0,hpp,fine256,p4,band.mn,co_priceE256gapx67,co_cashE1024x68p5721477724]
+     have qfine512:=band.fine512 (by omega)
+     linarith only[gate.cross3,fit65.gap,b.n1,b.n3,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.r6,b.r7,band.cc,du0,ix0,hpp,fresh1,a2,co_priceE256gapx67,co_cashE1024x68p5721477724,band.mn,qfine512]
    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -230,7 +260,10 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     have hp2:128≤P:=by omega
     have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
     norm_num[Line53.total,Line53.offset] at fresh1
-    linarith only[b.hz,b.n1,b.p9,b.p11,b.p13,b.p14,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,b.r7,fit65.volume,ri,band.cc,band.mn,p2,hpp,fine2048,fresh1]
+    have qfine2048:=band.fine2048 (by omega)
+    have extra71x0:=prices ⟨10897593541,10688242529,-9743450159,3496721552,4697488593,-8194209745,-4877720829,172668659,1562201826,120,139567346,200,668662,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x233p0r15 (by omega)⟩⟩
+    norm_num[Line53.total,Line53.offset] at extra71x0
+    linarith only[gate.cross15,fit65.range,fit65.spread,fit65.volume,b.p9,b.p11,b.p13,b.p14,b.p16,b.bn,b.dn,b.tn,b.r6,b.r7,band.cc,p2,du0,ix0,hpp,band.mn,qfine2048,extra71x0]
   intro j l g jn jt jo ln lm gn gm failure
   refine ⟨?_,?_⟩
   ·have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
@@ -250,31 +283,50 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
       norm_num[Line53.total,Line53.offset] at aff68_0
       have aff68_1:=prices ⟨466400316,20939660,-568547085,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_1
-      right;left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p15,b.p16,b.dn,b.un,b.sn,b.hb,b.hm,b.ixn,b.r0,band.cap,band.cc,band.mn,pp,jn,ln,gm,failure,locpi0,layer,roof,gate.crossFour68,aff68_0,aff68_1]
+      have extra71x0:=prices ⟨3000,3000,-19999997000,-8965517041,20000000200,20000000000,-8965517241,4991263100,6896551724,20000000120,2686476449,2234468648,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.crossFour68,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,band.cap,band.cc,mn,jn,ln,gm,failure,locpi0,layer,roof,aff68_0,aff68_1,extra71x0]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
       have aff68_1:=prices ⟨466400316,20939660,-568547085,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_1
-      right;left;linarith only[b.n1,b.n3,b.p9,b.p16,b.p17,b.un,b.ixn,b.r0,b.r6,band.cap,band.cc,band.mn,pp,jn,ln,gn,gm,failure,locpi0,layer,a2,gate.crossFour68,mv.core.plain53.r3,aff68_0,aff68_1]
+      have extra71x0:=prices ⟨3000,3000,-19999997000,-8965517041,20000000200,20000000000,-8965517241,4991263100,6896551724,20000000120,2686476449,2234468648,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.crossFour68,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,b.r7,band.cap,band.cc,mn,jn,ln,gm,failure,locpi0,layer,a2,aff68_0,aff68_1,extra71x0]
     ·left;linarith only[b.n0,b.p9,b.p13,b.p16,b.op1,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,fit65.volume,mn,band.cap,band.cc,p2,jt,jo,lm,gn,gm,failure,fixed0,layer]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
       rcases band.envelope64 heq with new0|⟨new0,new1⟩|⟨new0,new1⟩|new0
       ·right;right;right;linarith only[band.cc,mn,jn,gn,gm,failure,fixed1,layer,roof,aff68_0,b.n1,b.n3,b.p9,b.p13,b.p16,b.tn,b.un,b.ixn,b.r0,b.r4,b.r6,gate.cross15,gate.crossFour68,new0,hpp,b.hz,jo]
-      ·right;right;right;linarith only[band.cc,mn,jn,gn,gm,failure,fixed1,roof,aff68_0,b.n1,b.n3,b.p9,b.p13,b.p16,b.tn,b.un,b.ixn,b.r0,b.r4,b.r6,gate.cross15,gate.crossFour68,new0,new1,hpp,b.hz,jo]
-      ·right;right;right;linarith only[band.cc,mn,jn,lm,gn,gm,failure,fixed1,roof,aff68_0,b.n1,b.n3,b.p9,b.p13,b.p16,b.tn,b.un,b.ixn,b.r0,b.r4,b.r6,gate.short41b,gate.cross15,new1,hpp,b.hz,jo]
+      ·have extra71x0:=prices ⟨29360033351,21861400136,-24320391232,9081065351,10732944430,-19814009381,-11847722608,557389189,3881435836,30000000120,335497361,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
+       norm_num[Line53.total,Line53.offset] at extra71x0
+       right;right;right
+       linarith only[gate.cross3,gate.crossFour68,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r6,band.cc,mn,jn,lm,gn,failure,roof,new0,new1,extra71x0]
+      ·have extra71x0:=prices ⟨29360033351,21861400136,-24320391232,9081065351,10732944430,-19814009381,-11847722608,557389189,3881435836,30000000120,335497361,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
+       norm_num[Line53.total,Line53.offset] at extra71x0
+       right;right;right
+       linarith only[gate.cross3,gate.crossFour68,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r6,band.cc,mn,jn,lm,gn,failure,roof,new0,new1,extra71x0]
       ·right;right;right;linarith only[band.cc,mn,jt,lm,gn,gm,failure,fixed0,layer,roof,aff68_0,b.n0,b.n3,b.p9,b.p13,b.p16,b.un,b.ht,b.ixn,b.r0,b.r4,b.r6,gate.cross15,new0,hpp,b.hz,jo]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
       rcases band.envelope64 heq with new0|⟨new0,new1⟩|⟨new0,new1⟩|new0
-      ·right;left;linarith only[band.cc,crs3,mn,jn,gn,gm,failure,fixed1,layer,a0,a1,a2,aff68_0,b.n1,b.n3,b.p9,b.p12,b.p13,b.p16,b.tn,b.un,b.ixn,b.r0,fit65.gap,new0,hpp,b.hz,jo]
-      ·right;right;right;linarith only[band.cc,mn,jn,gn,gm,failure,fixed1,a0,a1,a2,aff68_0,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.tn,b.un,b.ixn,b.r0,gate.cross15,gate.crossFour68,new0,new1,hpp,b.hz,jo]
-      ·right;right;right;linarith only[band.cc,mn,jn,lm,gn,gm,failure,fixed1,a0,a1,a2,aff68_0,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.tn,b.un,b.r0,b.r1,gate.short41b,gate.cross15,new1,hpp,b.hz,jo]
+      ·right;right;right
+       linarith only[gate.cross15,gate.crossFour68,b.n1,b.n3,b.p9,b.p12,b.p13,b.p16,b.dn,b.tn,b.un,b.ixn,b.r0,b.r6,band.cc,mn,jn,gm,failure,fixed1,layer,a0,a2,aff68_0,new0]
+      ·have extra71x0:=prices ⟨29360033351,21861400136,-24320391232,9081065351,10732944430,-19814009381,-11847722608,557389189,3881435836,30000000120,335497361,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
+       norm_num[Line53.total,Line53.offset] at extra71x0
+       right;right;right
+       linarith only[gate.crossFour68,crs3,b.n1,b.n3,b.p9,b.p16,b.p17,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r6,b.r7,band.cc,mn,jn,lm,gn,failure,a2,new0,new1,extra71x0]
+      ·have extra71x0:=prices ⟨29360033351,21861400136,-24320391232,9081065351,10732944430,-19814009381,-11847722608,557389189,3881435836,30000000120,335497361,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
+       norm_num[Line53.total,Line53.offset] at extra71x0
+       right;right;right
+       linarith only[gate.crossFour68,crs3,b.n1,b.n3,b.p9,b.p16,b.p17,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r6,b.r7,band.cc,mn,jn,lm,gn,failure,a2,new0,new1,extra71x0]
       ·right;left;linarith only[band.cc,mn,jn,lm,gn,gm,failure,fixed0,layer,a0,a1,a2,aff68_0,b.n3,b.p9,b.p12,b.p13,b.p16,b.tn,b.un,b.r0,b.r1,gate.short41b,gate.cross15,new0,hpp,b.hz,jo]
    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
@@ -287,52 +339,82 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p8,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hb,b.ixn,b.r0,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i2,i3,roof,gate.crossFour68,aff68_0]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.cross3,fit65.gap,u0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,mn,jn,ln,gm,failure,i0,i1,i3,roof,aff68_0,extra71x0]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p13,b.p14,b.p16,b.p17,b.un,b.r0,b.r1,crs3,p2,jn,ln,gn,gm,failure,i0,i1,i3,a0,gate.crossFour68,mv.core.plain53.r0,mv.core.plain53.r2,aff68_0]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[fit65.gap,crs3,u0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.r0,b.r6,b.r7,band.cc,jn,ln,gm,failure,i0,i1,i3,a2,aff68_0,extra71x0]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
       have new0:joint≤128:=(band.envelope128 heq).1 i0
-      left;linarith only[crs3,p2,jn,ln,gn,gm,failure,i0,i2,i3,roof,aff68_0,b.n0,b.n1,b.p9,b.p13,b.p16,b.un,b.ixn,b.r0,b.r4,b.r6,gate.crossFour68,new0,hpp,b.hz,jo]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.cross3,fit65.gap,u0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,jn,ln,gm,failure,i0,i2,i3,roof,aff68_0,new0,extra71x0]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
       have new0:joint≤128:=(band.envelope128 heq).1 i0
-      left;linarith only[band.zn,crs3,p2,jn,ln,gn,gm,failure,i0,i3,a0,a2,aff68_0,b.n0,b.n1,b.p9,b.p11,b.p12,b.p13,b.p16,b.un,b.sn,b.ha,b.r6,gate.crossFour68,new0,hpp,b.hz,jo]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[fit65.gap,crs3,u0,b.n1,b.n3,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.r0,b.r6,b.r7,jn,ln,gm,failure,i0,i3,a2,aff68_0,new0,extra71x0]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p13,b.p15,b.p16,b.un,b.ixn,b.r0,b.r4,band.cc,band.mn,crs3,p2,jn,ln,gn,gm,failure,hpp,i0,i1,roof,gate.crossFour68,aff68_0]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.cross3,fit65.gap,u0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,band.cc,mn,jn,ln,gm,failure,i0,i1,roof,aff68_0,extra71x0]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p11,b.p13,b.p16,b.un,b.sn,b.ha,b.r0,b.r1,band.cc,band.mn,crs3,u0,p2,jn,ln,gm,failure,hpp,i0,i1,a0,gate.crossFour68,mv.core.plain53.r0,mv.core.plain53.r2,aff68_0]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[fit65.gap,crs3,u0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.r0,b.r6,b.r7,band.cc,mn,jn,ln,gm,failure,i0,i1,a2,aff68_0,extra71x0]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.un,b.r0,b.r4,band.cc,band.mn,crs3,p2,jn,ln,gn,gm,failure,hpp,i1,i2,roof,gate.crossFour68,aff68_0]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,hpp,i1,i2,roof,aff68_0,band.mn,extra71x0]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p16,b.p17,b.un,b.r0,b.r1,band.cc,band.mn,crs3,p2,jn,ln,gn,gm,failure,hpp,i1,i2,a0,a1,a2,gate.crossFour68,mv.core.plain53.r2,aff68_0]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[fit65.gap,crs3,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,i1,i2,a2,aff68_0,band.mn,extra71x0]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
-      left;linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p13,b.p14,b.p15,b.p16,b.un,b.r0,b.r4,band.cc,crs3,p2,jn,ln,gn,gm,failure,i0,i2,roof,gate.crossFour68,aff68_0]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[fit65.gap,crs3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,i0,i2,roof,aff68_0,extra71x0]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
       rcases (band.envelope128 heq).2.2 with low70|new0|new0
       ·linarith only[low70,i0]
-      ·right;right;left;linarith only[band.cc,crs3,jn,lm,gn,gm,failure,i0,i2,a0,a1,a2,aff68_0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.tn,b.un,b.ixn,b.r1,gate.crossFour68,new0,hpp,b.hz,jo]
+      ·have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+       norm_num[Line53.total,Line53.offset] at extra71x0
+       right;right;right
+       linarith only[gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,i0,i2,a2,aff68_0,new0,extra71x0]
       ·linarith only[i1,new0]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have ct_cashE128x68pef07a3e363:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
@@ -375,7 +457,10 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
       unfold terminalSmall.Predicate35 at a1
       have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
       norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      right;right;right;linarith only[band.zn,p2,jn,ln,gm,failure,fresh1,i0,i1,i3,a2,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,gate.cross15,gate.crossFour68,ct_payE256unit364,hpp,b.hz,jo]
+      have extra71x0:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.crossFour68,u0,b.n0,b.n1,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.ixn,b.r6,b.r7,p2,jn,ln,gm,failure,i0,i1,i3,a2,ct_payE256unit364,extra71x0]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
       norm_num[Line53.total,Line53.offset] at ct_payE256unit364
@@ -420,7 +505,10 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
       unfold terminalSmall.Predicate35 at a1
       have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
       norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      right;right;right;linarith only[band.cc,p2,jn,ln,gn,gm,failure,hpp,fine256,fresh0,fresh1,i0,a2,band.mn,b.n3,b.p13,b.p16,b.p17,b.un,b.sn,b.ha,b.ixn,b.r0,b.r6,gate.crossFour68,ct_payE256unit364,b.hz,jo]
+      have qfine256:=band.fine256 (by omega)
+      by_contra! nope71
+      obtain ⟨no0,no1,no2,no3⟩:=nope71
+      linarith only[gate.crossFour68,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,p3,jn,ln,gm,failure,hpp,fresh1,i0,a2,ct_payE256unit364,band.mn,qfine256,no2,no3]
    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -440,20 +528,36 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
       norm_num[Line53.total,Line53.offset] at ct_payE512unit406
       right;right;right;linarith only[band.zn,jn,ln,gm,failure,fresh1,i0,i1,i3,a2,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,gate.crossFour68,ct_payE512unit406,hpp,b.hz,jo]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·right;right;left;linarith only[crs3,jn,lm,gn,gm,failure,fresh1,i0,i1,i2,i3,roof,b.n1,b.n3,b.p8,b.p9,b.p11,b.p13,b.p16,b.tn,b.un,b.ixn,b.r6,gate.crossFour68,hpp,b.hz,jo]
+     ·have extra71x0:=prices ⟨20000003000,3000,-19999997000,4598155032,10551917396,-15150072028,-9341250206,444348993,20000000000,20000000120,632476585,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,p2,jn,ln,gm,failure,fresh1,i0,i1,i2,i3,roof,extra71x0]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      right;right;left;linarith only[band.zn,crs3,jn,lm,gn,gm,failure,fresh1,i0,i1,i3,a2,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.un,b.ixn,b.r6,gate.crossFour68,hpp,b.hz,jo]
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4598155032,10551917396,-15150072028,-9341250206,444348993,20000000000,20000000120,632476585,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,p2,jn,ln,gm,failure,fresh1,i0,i1,i3,a2,extra71x0]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[b.n1,b.n3,b.p8,b.p9,b.p13,b.p15,b.p16,b.op1,b.un,b.sn,b.hb,b.ixn,b.r0,band.cc,band.mn,p1,p2,jn,ln,gn,gm,failure,hpp,fresh1,i0,i1,roof]
+     ·right;right;left
+      linarith only[gate.cross3,gate.crossFour68,b.n1,b.n3,b.p9,b.p11,b.p13,b.p15,b.p16,b.dn,b.tn,b.un,b.ixn,b.r3,b.r4,band.cc,jn,lm,gm,failure,hpp,fresh1,i0,i1,roof,band.mn]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      left;linarith only[b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.op1,b.un,b.ixn,b.r0,b.r6,band.cc,band.mn,p1,p2,jn,ln,gn,gm,failure,hpp,fresh1,i0,i1,a2]
+      right;right;left
+      linarith only[gate.cross3,gate.crossFour68,b.n1,b.n3,b.p13,b.p16,b.p17,b.dn,b.tn,b.un,b.sn,b.ha,b.ixn,b.r0,b.r6,band.cc,jn,lm,gm,failure,hpp,fresh1,i0,i1,a2,band.mn]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[band.zn,band.cc,p2,jn,ln,gn,gm,failure,fresh1,i0,i1,roof,b.n1,b.n3,b.p8,b.p9,b.p13,b.p16,b.un,b.ixn,b.r0,b.r6,gate.cross15,gate.crossFour68,hpp,b.hz,jo]
+     ·have qfine512:=band.fine512 (by omega)
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4598155032,10551917396,-15150072028,-9341250206,444348993,20000000000,20000000120,632476585,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,p2,jn,ln,gm,failure,fresh1,i0,i1,roof,qfine512,extra71x0]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      right;right;left;linarith only[band.zn,band.cc,crs3,jn,lm,gn,gm,failure,fresh1,i0,i1,a2,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.tn,b.un,b.ixn,b.r0,b.r6,gate.crossFour68,hpp,b.hz,jo]
+      have qfine512:=band.fine512 (by omega)
+      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4598155032,10551917396,-15150072028,-9341250206,444348993,20000000000,20000000120,632476585,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      right;right;right
+      linarith only[gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,p2,jn,ln,gm,failure,fresh1,i0,i1,a2,qfine512,extra71x0]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have ct_payE512unit406:=prices ⟨190863703859,2000,-259999999000,62054614701,119945395299,-182000000000,-111081689440,0,40163378880,260000002000,8150626783,5001218331,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
       norm_num[Line53.total,Line53.offset] at ct_payE512unit406
@@ -462,7 +566,9 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
       unfold terminalSmall.Predicate35 at a1
       have ct_payE512unit406:=prices ⟨190863703859,2000,-259999999000,62054614701,119945395299,-182000000000,-111081689440,0,40163378880,260000002000,8150626783,5001218331,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
       norm_num[Line53.total,Line53.offset] at ct_payE512unit406
-      right;right;right;linarith only[band.cc,jn,ln,gn,gm,failure,hpp,fine256,fresh1,i0,a2,band.mn,b.n0,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.un,b.ixn,b.r0,b.r6,gate.crossFour68,ct_payE512unit406,b.hz,jo]
+      have qfine512:=band.fine512 (by omega)
+      right;right;right
+      linarith only[gate.crossFour68,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,ln,gm,failure,hpp,fresh1,i0,a2,ct_payE512unit406,band.mn,qfine512]
    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
@@ -473,23 +579,37 @@ theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db
     norm_num[Line53.total,Line53.offset] at fresh1
     rcases band.p1024 heq with ⟨i0,i1,i2,i3,i4⟩|i0
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·left;linarith only[p2,jn,ln,gn,gm,failure,fresh1,i0,i1,i2,i3,roof,b.n1,b.n3,b.p9,b.p13,b.p16,b.un,b.ixn,b.r0,b.r4,b.r6,gate.cross15,gate.crossFour68,hpp,b.hz,jo]
+     ·have extra71x0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      have extra71x1:=prices ⟨260000002000,260000002000,-91291241363,-36552151587,82197782768,-45645621181,-36552157587,0,27458693992,260000002000,12889681123,5630828976,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,payE1024unit433⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x1
+      right;right;right
+      linarith only[gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,lm,gm,failure,hpp,fresh1,i0,i1,i3,roof,band.mn,extra71x0,extra71x1]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      right;right;left;linarith only[band.zn,crs3,jn,lm,gn,gm,failure,fresh1,i0,i1,i3,a2,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.un,b.ixn,b.r6,gate.crossFour68,hpp,b.hz,jo]
+      have extra71x0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x0
+      have extra71x1:=prices ⟨260000002000,260000002000,-91291241363,-36552151587,82197782768,-45645621181,-36552157587,0,27458693992,260000002000,12889681123,5630828976,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,payE1024unit433⟩⟩
+      norm_num[Line53.total,Line53.offset] at extra71x1
+      right;right;right
+      linarith only[gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,jn,lm,gm,failure,fresh1,i0,i1,i3,a2,extra71x0,extra71x1]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have aff68_0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
       have ct_payE1024unit433:=prices ⟨260000002000,260000002000,-91291241363,-36552151587,82197782768,-45645621181,-36552157587,0,27458693992,260000002000,12889681123,5630828976,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE1024unit433⟩⟩
       norm_num[Line53.total,Line53.offset] at ct_payE1024unit433
-      right;right;right;linarith only[band.cc,crs3,jn,lm,gn,gm,failure,hpp,fine256,i0,roof,aff68_0,band.mn,b.n0,b.n1,b.n3,b.p10,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hm,b.ixn,b.r0,ct_payE1024unit433,b.hz,jo]
+      have qfine512:=band.fine512 (by omega)
+      right;right;right
+      linarith only[gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,hpp,i0,roof,aff68_0,ct_payE1024unit433,band.mn,qfine512]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have aff68_0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
       norm_num[Line53.total,Line53.offset] at aff68_0
       have ct_payE1024unit433:=prices ⟨260000002000,260000002000,-91291241363,-36552151587,82197782768,-45645621181,-36552157587,0,27458693992,260000002000,12889681123,5630828976,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE1024unit433⟩⟩
       norm_num[Line53.total,Line53.offset] at ct_payE1024unit433
-      right;right;right;linarith only[band.cc,crs3,jn,lm,gn,gm,failure,hpp,fine256,i0,a0,a1,a2,aff68_0,band.mn,b.n0,b.n1,b.n3,b.p11,b.p13,b.p16,b.un,b.sn,b.ha,b.ixn,b.r1,ct_payE1024unit433,b.hz,jo]
+      have qfine512:=band.fine512 (by omega)
+      right;right;right
+      linarith only[gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,i0,a2,aff68_0,ct_payE1024unit433,band.mn,qfine512]
    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)

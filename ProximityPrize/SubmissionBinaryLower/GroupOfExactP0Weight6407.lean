@@ -614,6 +614,9 @@ structure NativeAt {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
    (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 4=0)
  forcedFits: ∀ i,D.k i=3→i∈D.Az
  fullFits: ∀ i,i∈D.Az↔D.P.eval (BinaryIRSProfile.domain i)=D.y i
+ slopeDegree71: ∀ i,¬exceptional f i →
+   (D.f1.map (evalRingHom (BinaryIRSProfile.domain i))).natDegree =
+     (evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)).natDegree
 private theorem fibre_swap {F:Type*} [Field F] (g:BiPoly (Polynomial F)) (x z:F):
   (evalXAt g x).map (evalRingHom z)=(evalZBiPoly g z).map (evalRingHom x):=by
  apply Polynomial.ext_iff.mpr
@@ -835,6 +838,11 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
   exactOrder:=fun i=> exact_local_of_pivot f lo hi z (P z) (Az z)
    (pd z mem) (pa z mem) fit (van z mem) quart r i (a i) (b i) (j i) (piv i).1 (live₀ i),
   slopeFibre:=slope,
+  slopeDegree71:=by
+    intro i reg
+    rw[eq₁,←fibre_swap]
+    apply natDegree_map_of_leadingCoeff_ne_zero
+    simpa only [β,ite_eq_right reg,Polynomial.coe_evalRingHom] using live₁ i,
   oddStable:=?_,oddStable4:=?_,
   primitiveFibre:=?_,forcedFits:=?_,fullFits:=fun i=> agree z mem i }⟩
  ·intro i
@@ -948,18 +956,18 @@ local notation (priority := high) "X" => Polynomial.X
 structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  lower:5242874≤ f.WF
  upper:f.WF<5872020
- weightCap:f.WF≤5656500
+ weightCap:f.WF≤5659000
  seed:wYZ q f.F≤1902
  height:mixed q f.F≤42*q
- charge:B6407LabelAlphabet.charge f<261840
+ charge:B6407LabelAlphabet.charge f<265200
 theorem gap_native (D:KerD45Data):
   G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
  unfold G_val
  simp only[KerD45Data.a0,KerD45Data.a1,KerD45Data.a2,KerD45Data.a3]
  rfl
 private theorem weight_from_shell (D:KerD45Data) (few:D.Az.card≤1483004)
-  (gap:G_val D.W_F D.k D.Az<77501):
-  D.W_F≤5575086+2*D.n3:=by
+  (gap:G_val D.W_F D.k D.Az<78501):
+  D.W_F≤5576086+2*D.n3:=by
  have a:=D.a_sum_eq_card
  have b:=D.a_le_n.2.2.2
  rw[gap_native] at gap
@@ -979,19 +987,19 @@ structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  shell:d.D.Az.card≤1483004
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- gapHi:G_val d.D.W_F d.D.k d.D.Az≤77500
+ gapHi:G_val d.D.W_F d.D.k d.D.Az≤78500
  density:2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az
  orderCap: ∀ i,d.D.k i≤3
- weightHi:d.D.W_F≤5575086+2*d.D.n3
- n3Cap:d.D.n3≤87280
- degreeHi:d.D.W_F≤5656500
+ weightHi:d.D.W_F≤5576086+2*d.D.n3
+ n3Cap:d.D.n3≤88400
+ degreeHi:d.D.W_F≤5659000
 theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
-  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<77501)
+  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<78501)
   (dense:2*(f.WF:ℤ)-6*wY+2< B6407Density.density f.k Az):
   LowRepresentative d:=by
  have low':d.D.Az.card≤1483004:=by rw[d.fitSet];omega
- have gp:G_val d.D.W_F d.D.k d.D.Az<77501:=by rw[d.weight,d.orders,d.fitSet];exact gap
+ have gp:G_val d.D.W_F d.D.k d.D.Az<78501:=by rw[d.weight,d.orders,d.fitSet];exact gap
  have dense':2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az:=by
   rw[d.weight,d.orders,d.fitSet]
   exact dense
@@ -1005,12 +1013,12 @@ theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   simp only[Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
   have cap:=kcap i
   omega
- have n3cap:d.D.n3≤87280:=by
+ have n3cap:d.D.n3≤88400:=by
   have a:=window.charge
   unfold B6407LabelAlphabet.charge at a
   omega
  have hi:=weight_from_shell d.D low' gp
- have degHi:d.D.W_F≤5656500:=d.weight.symm ▸ window.weightCap
+ have degHi:d.D.W_F≤5659000:=d.weight.symm ▸ window.weightCap
  exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,hi,n3cap,degHi⟩
 theorem native_plane_or_escape (D:KerD45Data)
   (detLoad:3*D.W_F-8*wY+1<2*(∑ i:I,detOrd (D.k i)))
@@ -1054,7 +1062,7 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- degreeHi:d.D.W_F≤5656500
+ degreeHi:d.D.W_F≤5659000
  orderCap: ∀ i,d.D.k i≤3
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExactP0Weight

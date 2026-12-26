@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
 import Mathlib.Tactic.Linarith
+set_option Elab.async false
 
 set_option linter.all false
 

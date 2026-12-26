@@ -10,7 +10,7 @@ set_option maxHeartbeats 6000000
 
 theorem uniform65_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤509400*(8*a+20*ρ-8*τ)+161800*H-237000*a+1300*τ+3640205+155528*i+942184*m:=by
+ 771437*(a%2)≤509972*(8*a+20*ρ-8*τ)+173714*H-253490*a+663*τ+3640205+155528*i+942184*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -115,10 +115,10 @@ theorem uniform65_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    rcases pair with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
    · clear * - more de dv big hy
      omega
-   · have bound:τ≤219:=by clear * - no mn px tt de hy;omega
-     have choice:τ=64∨τ=128∨τ=192:=by clear * - bound dv big;omega
+   · have bound:τ≤319:=by clear * - no mn px tt de hy;omega
+     have choice:τ=64∨τ=128∨τ=192∨τ=256:=by clear * - bound dv big;omega
      clear * - choice pattern64
-     rcases choice with rfl|rfl|rfl <;> omega
+     rcases choice with rfl|rfl|rfl|rfl <;> omega
    · have pm:=grade (by decide) (by decide) (by clear * - de big hy;omega)
      clear * - no pm px tt de big hy
      omega

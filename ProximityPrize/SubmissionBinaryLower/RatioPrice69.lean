@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Price71
 import ProximityPrize.SubmissionBinaryLower.RatioBill69
 import ProximityPrize.SubmissionBinaryLower.Bare69
 import ProximityPrize.SubmissionBinaryLower.Price60
@@ -10,10 +11,10 @@ theorem RatioPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:RatioBill69 x z db (2*dt+du) dt) :
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  have base:=mv.core
- obtain ⟨ba,bbt,bc,bd,be⟩:=pay
- unfold qDegree uDegree yDegree at ba bbt bc bd be
+ obtain ⟨ba,bbt,bc,bd,be,_,extra⟩:=pay
+ unfold qDegree uDegree yDegree at ba bbt bc bd be extra
  have div:=cut_disjunction base.row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
@@ -29,7 +30,11 @@ theorem RatioPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[n1,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,ba,bbt,bc]
  ·intro eqdb eqdt eqdu eqix;linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,ba,bbt,bc]
  ·intro j l g jn hn jn1 ln l1 gn gd hbad
-  refine ⟨.inr (.inl ?_),?_⟩
-  ·linarith only[n1,n3,p9,p14,p15,p17,odd,gate.cross15,mv.un,mv.bn,mv.ht,mv.ha,mv.hb,mv.hm,jn,ln,l1,gn,gd,bd,mv.sn,hbad]
+  refine ⟨?_,?_⟩
+  ·rcases extra with row|row
+   ·left
+    linarith only[gate.short41b,fit.volume,mv.dn,mv.un,mv.bn,bbt,n0,n1,p8,p9,p10,p14,p15,p17,l1,gn,hbad,mv.roof.ldet,mv.roof.lbs,row]
+   ·right;right;right;right;right
+    linarith only[gate.crossFour68,mv.dn,bound,bbt,bc,n0,n1,p8,p9,p13,p14,p15,p17,jn,l1,gd,hbad,mv.floor71,mv.roof.ldet,mv.roof.lbs,mv.roof.lk,row]
   ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,mv.bn,mv.ht,mv.ha,mv.hb,mv.hm,jn,ba,bbt,bc,bd,be,mv.sn,hbad]
 end ProximityPrize.SubmissionBinaryLower.T60

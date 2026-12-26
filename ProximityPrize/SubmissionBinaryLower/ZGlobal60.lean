@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62Eight
 import ProximityPrize.SubmissionBinaryLower.NarrowShift62
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -1518,6 +1519,33 @@ theorem both60 (x:F) (J D:F[X]) (k:ℕ) (hn:hasseD k J D≠0):
  ·have h:=mul_dvd_mul (pow_rootMultiplicity_dvd J x) (loss D)
   rw[←pow_add] at h
   exact (pow_dvd_pow _ (by omega)).trans h
+private theorem exclude20_71 (x:F) (J D:F[X]) (jn:J≠0) (dn:D≠0)
+ (hz:hasseD 2 J D=0) (he:D.rootMultiplicity x=2) (hj:J.rootMultiplicity x=20):False:=by
+ let T:=X-C x
+ obtain ⟨U,eq⟩:=pow_rootMultiplicity_dvd D x
+ have ux:U.eval x≠0:=by
+  intro h
+  apply (rootMultiplicity_le_iff dn x _).mp le_rfl
+  rw[pow_succ]
+  obtain ⟨a,ha⟩:=dvd_iff_isRoot.mpr (show IsRoot U x from h)
+  exact ⟨a,eq.trans (by rw[ha,mul_assoc])⟩
+ obtain ⟨V,jq⟩:=pow_rootMultiplicity_dvd J x
+ have vx:V.eval x≠0:=by
+  intro h
+  apply (rootMultiplicity_le_iff jn x _).mp le_rfl
+  rw[pow_succ]
+  obtain ⟨a,ha⟩:=dvd_iff_isRoot.mpr (show IsRoot V x from h)
+  exact ⟨a,jq.trans (by rw[ha,mul_assoc])⟩
+ have dd:D=T^(2^1)*U:=by rw[he] at eq;exact eq
+ have jj:J=(T^5)^(2^2)*V:=by rw[hj] at jq;rw[←pow_mul];exact jq
+ have nn:(T^5)^(2^2)≠0:=left_ne_zero_of_mul (jj ▸ jn)
+ have tt:T.derivative=1:=by simp[T]
+ unfold hasseD at hz
+ rw[jj,dd,order43_frob _ _ 2 2 (by decide),if_neg (by decide:¬2=2^2),add_zero,
+  order43_frob _ _ 1 2 (by decide),if_pos (by decide:2=2^1),tt,one_pow,one_mul,
+  mul_left_comm (T^(2^1)*U),mul_assoc ((T^5)^(2^2)),←mul_add] at hz
+ have h:=congrArg (eval x) ((mul_eq_zero.mp hz).resolve_left nn)
+ simp[T,eval_mul,eval_pow,eval_add,eval_sub,vx,ux] at h
 theorem low_price60 (a j h d r n m v u w p:ℕ)
   (nn:n≤1) (mm:m≤1) (vv:v≤1) (tr:v=1→16≤h) (trJ:v=1→16≤j)
   (grad:2*a+10*u+j=5*w+12*n+8*m) (even:j%2=0) (dev:d%2=0)
@@ -1525,8 +1553,8 @@ theorem low_price60 (a j h d r n m v u w p:ℕ)
   (slim:n=0→m=0→h=1→0<j→a=0)
   (der:h+m≤d+1)
   (unit:m=0→h≤1→0<j→d=0)
-  (hi:p≤4∨p=8∨p=16) (div:d=0→(p=8→8∣j)∧(p=16→16∣j)) (loss:j+d≤r+p):
-  10*j+850*v≤23*a+80*n+137*m+50*h+17*r:=by
+  (hi:p≤4∨p=8∨p=16) (div:d=0→(p=8→8∣j)∧(p=16→16∣j)) (extra:p=16→d=2→j≠20) (loss:j+d≤r+p):
+  20*j+1620*v≤60*a+146*n+260*m+100*h+25*r:=by
  have ph:p≤16:=by clear * - hi;omega
  have gap:j≤16+r:=by clear * - ph loss;omega
  by_cases big:4≤h
@@ -1573,36 +1601,61 @@ theorem low_price60 (a j h d r n m v u w p:ℕ)
    by_cases ap:a=0
    ·omega
    omega
-  clear * - eq z hi loss pp vz;omega
+  clear * - eq z hi loss pp vz d8 dv
+  rcases hi with hi|hi|hi
+  ·omega
+  ·have hp:=d8 hi
+   by_cases a0:a=0
+   ·have q2:2≤q:=by omega
+    omega
+   have a4:4≤a:=by omega
+   omega
+  ·omega
  by_cases hh:h=1
  ·have ds:=unit m0 (by omega) pos
   obtain ⟨d8,d16⟩:=div ds
   have nz:n=0→a=0:=fun h0=>slim h0 m0 hh pos
-  clear * - loss hh grad hi vz nz d8 d16 m0
+  clear * - loss hh grad hi vz nz d8 d16 m0 nn pos
   rcases hi with h4|h8|h16
   ·omega
   ·have hp:=d8 h8
-   clear d8 d16
-   by_cases le:j=8
-   ·by_cases hn:n=0
-    ·have z:=nz hn
-     clear * - hn z grad m0 le
-     omega
+   by_cases hn:n=0
+   ·have ha:=nz hn
+    have dj:5∣j:=by omega
+    have lo:40≤j:=by omega
     omega
    omega
   have hp:=d16 h16
-  clear d8 d16
+  by_cases hn:n=0
+  ·have ha:=nz hn
+   have dj:5∣j:=by omega
+   have lo:80≤j:=by omega
+   omega
+  have hn1:n=1:=by omega
   by_cases b:j=16
-  ·rw[b] at grad ⊢
-   by_cases p:n=0
-   ·have a0:=nz p
-    clear * - p a0 grad m0;omega
-   clear * - p grad m0 vz hh
-   by_cases nn:n=1<;>by_cases b:a=0<;>by_cases t:a=1<;>omega
-  clear * - hp loss h16 b vz hh;omega
- -- At an order-two zero, the derivative has order at least two.
+  ·have ha:3≤a:=by omega
+   omega
+  have lo:32≤j:=by omega
+  omega
  have d2:2≤d:=by clear * - h00 hh der dev;omega
- clear * - h00 hh big loss der ph grad even vz m0 pos d2
+ have h2:2≤h:=by omega
+ clear * - h2 loss hi ph grad even vz m0 pos d2 extra dev nn
+ by_cases an:2≤a
+ ·omega
+ by_cases al:a=0
+ ·by_cases nl:n=0
+  ·have dj:10∣j:=by omega
+   by_cases jj:j=20
+   ·have lo:p≤8∨4≤d:=by by_cases z:p=16;have:=extra z;omega;omega
+    omega
+   omega
+  have nn1:n=1:=by omega
+  have b:j≤12∨22≤j:=by omega
+  omega
+ have a1:a=1:=by omega
+ by_cases nl:n=0
+ ·have b:j≤8∨18≤j:=by omega
+  omega
  omega
 end
 section
@@ -1619,21 +1672,21 @@ theorem small_hasse60 [IsAlgClosed F] (a M J B H W:F[X]) (μ:F) (s₀ s tr:Finse
   (slim:∀ x∉s₀,x∉s→H.rootMultiplicity x=1→0<J.rootMultiplicity x→a.rootMultiplicity x=0)
   (k:ℕ) (low:k<5) (nz:hasseD (2^k) J B.derivative≠0)
   (van:∀ i,i<k→hasseD (2^i) J B.derivative=0):
-  10*J.natDegree+850*tr.card≤23*a.natDegree+80*s₀.card+137*s.card+50*H.natDegree+
-    17*(hasseD (2^k) J B.derivative).natDegree:=by
+  20*J.natDegree+1620*tr.card≤60*a.natDegree+146*s₀.card+260*s.card+100*H.natDegree+
+    25*(hasseD (2^k) J B.derivative).natDegree:=by
  let roots:=J.roots.toFinset ∪ tr
  let num (S:Finset F) (x:F):ℕ:=if x∈S then 1 else 0
  have numle (S:Finset F) (x:F):num S x≤1:=by unfold num;split<;>decide
- have pt (x:F) (_:x∈roots):10*J.rootMultiplicity x+850*num tr x≤
-    23*a.rootMultiplicity x+80*num s₀ x+137*num s x+50*H.rootMultiplicity x+
-    17*(hasseD (2^k) J B.derivative).rootMultiplicity x:=by
+ have pt (x:F) (_:x∈roots):20*J.rootMultiplicity x+1620*num tr x≤
+    60*a.rootMultiplicity x+146*num s₀ x+260*num s x+100*H.rootMultiplicity x+
+    25*(hasseD (2^k) J B.derivative).rootMultiplicity x:=by
   have bv:B.rootMultiplicity x=H.rootMultiplicity x+num s x:=by
    rw[bo,rootMultiplicity_mul (mul_ne_zero hn (z43_poly_n _)),z43_poly_ord]
   have d:=der_order48 B x dn
   have o:2^k≤4∨2^k=8∨2^k=16:=by interval_cases k<;>decide
   refine low_price60 _ _ _ (B.derivative.rootMultiplicity x) _ (num s₀ x) (num s x) (num tr x)
     (M.rootMultiplicity x) (W.rootMultiplicity x) (2^k) (numle _ x) (numle _ x) (numle _ x)
-    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ o ?_ (both60 x _ _ _ nz)
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ o ?_ ?_ (both60 x _ _ _ nz)
   ·intro hx;exact hit x (by simpa [num] using hx)
   ·intro hx
    have mem:x∈tr:=by simpa [num] using hx
@@ -1668,6 +1721,9 @@ theorem small_hasse60 [IsAlgClosed F] (a M J B H W:F[X]) (μ:F) (s₀ s tr:Finse
   ·intro dz
    have v:=order43_div x J B.derivative jn (unit_of_ord60 _ x dn dz) k van
    exact ⟨fun e=>e ▸ v,fun e=>e ▸ v⟩
+  ·intro hp he hj
+   have kk:1<k:=by by_contra! h;interval_cases k<;>norm_num at hp
+   exact exclude20_71 x J B.derivative jn dn (van 1 kk) he hj
  have h:=Finset.sum_le_sum pt
  simp only[Finset.sum_add_distrib,←Finset.mul_sum] at h
  have count (S:Finset F):(∑ x∈roots,num S x)=(roots ∩ S).card:=by
@@ -2546,7 +2602,7 @@ theorem jet60 [IsAlgClosed F] (price:MassPrice63 F)
     ∀ x∈s,x∉R→4≤(H*z43_poly s).rootMultiplicity x)
   (split:M=linear η low6+(linear η high6)^(2^8))
   (deg:M.natDegree=2097152) (small:s.card+h≤422222)
-  (room:23*t+80*s₀.card+161*s.card+74*h<10*M.natDegree+850*v)
+  (room:60*t+146*s₀.card+290*s.card+130*h<20*M.natDegree+1620*v)
   (exc:Finset F) (eCount:exc.card=ex)
   (two:2*s.card+2*ex+16*v+4*off≤2*(s.filter fun x=>H.rootMultiplicity x=0).card+h)
   (strong:hasseD 2 (M*(H*z43_poly s)).derivative (H*z43_poly s).derivative=0→
@@ -2903,7 +2959,7 @@ theorem z45_global (price:MassPrice63 L) {D:KerD45Data} (S:KerD45Syzygy D)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤ h+2097176)
   (low:D.n1+h≤422222)
   (ad:((D.gj 2).map ι).natDegree≤D.n0+D.n1+h)
-  (room:103*D.n0+184*D.n1+97*h<10*2097152+850*D.n3)
+  (room:103*D.n0+175*D.n1+95*h<20971520+810*D.n3)
   (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3):
   2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤h ∨ (D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤512+h ∧ 2*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1024+h ∧ 3*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1536+h) ∨
    93*D.n1+32*(2*nativeExceptional D+16*D.n3+4*outside.card)≤35*h:=by

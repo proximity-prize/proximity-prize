@@ -317,11 +317,11 @@ def Second (Y₀ f T:E) : Prop :=
 simple locator contribution from the reciprocal logarithmic derivative
 lets us distinguish the two charges without a degree loss at infinity. -/
 theorem three (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4≤1) :
- (∀x:F,ord x (Y₀*f)≠41) ∨
+ (∃R:E,∂ (Y₀*f)=R^(2^4)) ∨
  ∃ T:E, spatialDegree T≤0 ∧ (First Y₀ f T ∨ Second Y₀ f T) := by
  have mn:=mul_ne_zero s.nz (nz df)
  rcases terminal_power_or_derivative (∂ (Y₀*f)) 4 with ⟨R,dr⟩|⟨l,sm,W,dw,de⟩
- ·exact Or.inl (no41 mn R dr)
+ ·exact Or.inl ⟨R,dr⟩
  have dm:∂ (Y₀*f)≠0:=by rw[de];exact pow_ne_zero _ (nz dw)
  right
  rcases terminal_power_or_derivative (Y₀*f/∂ (Y₀*f)+Y₀/∂ Y₀) 4 with ⟨R,dr⟩|⟨h,hs,U,du,eq⟩

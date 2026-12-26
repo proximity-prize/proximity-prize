@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.Charge32Extra71
+import ProximityPrize.SubmissionBinaryLower.FlatJoint71
 import ProximityPrize.SubmissionBinaryLower.HeightBill65
 import ProximityPrize.SubmissionBinaryLower.Special53
 import ProximityPrize.SubmissionBinaryLower.PEMoveP48
@@ -36,7 +38,7 @@ theorem native_terminal_wall1_window_global_P45
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -487,11 +489,14 @@ theorem native_terminal_wall1_window_global_P45
   exact_mod_cast minY43
  obtain ⟨mn,dz,dy,dc'⟩:=sourceParts53 A B bn width j J e gPow dPow sites
  have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num43 sites
+ have extraFlat71:=B6444Jet.charge32x71
+   (fun f h y=>B6444Jet.Flat71.flatJoint71 (algebraMap BF64 _) f h y)
+   A B j J e Jn en df gPow dPow num43 sites
  have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by
   exact_mod_cast refund49_sum D cut pole sites
  have claim:=Point39.aggregate53 (m:=.f) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
   (δ:=(T₀.natDegree:ℤ)) (R:=spatialDegree R) (U:=U) (b:=(D.n1:ℤ)) (v:=(D.n3:ℤ))
-  (a:=(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))) (S:=H*spatialDegree Wg) caps (by positivity) mn hc_cap hsum_R_mul dz dy dc'
+  (a:=(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))) (S:=H*spatialDegree Wg) caps extraFlat71 (by positivity) mn hc_cap hsum_R_mul dz dy dc'
   (dvd_mul_right _ _) hdK hlow_sum rec49 (Or.inl hlog_le0) (by
   simp only[Point39.Fee53]
   have cast:=(Int.cast_le (R:=ℚ)).mpr capG

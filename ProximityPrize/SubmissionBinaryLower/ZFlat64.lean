@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.ZGlobal60
+import ProximityPrize.SubmissionBinaryLower.MassSeedG69
 
 set_option linter.all false
 

@@ -56,7 +56,7 @@ theorem edge_range70 (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next 
    (H=128 ∧ 8448≤y) ∨
    (H=256 ∧ 512≤y ∧ y≤3584 ∧ 3*m≤0+1*y) ∨
    (H=256 ∧ 4096≤y) ∨
-   (H=512 ∧ 1024≤y ∧ y≤3072 ∧ 8*m≤0+1*y) ∨
+   (H=512 ∧ 1024≤y ∧ y≤3072 ∧ 8*m≤y-1016) ∨
    (H=512 ∧ 4096≤y) ∨
    (H=1024 ∧ 2048≤y ∧ y≤2048 ∧ 1*m≤1+0*y) ∨
    (1024≤H ∧ 4096≤y):=by

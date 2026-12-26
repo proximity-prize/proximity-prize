@@ -12,7 +12,7 @@ theorem payEarly68 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l j:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),CheckTape68 p r h l j→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=1∨h=2) (jl:l=5):
- Rate.paid corrected65 3999260 W n0 n1 v den E i m:=by
+ Rate.paid corrected65 3998649 W n0 n1 v den E i m:=by
  subst l
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid
