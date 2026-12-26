@@ -92,29 +92,29 @@ theorem dbig (h:2*spatialDegree d.P<spatialDegree d.o+2*spatialDegree d.R+spatia
  exact spatialDegree_add_of_lt (pow_ne_zero _ d.pn) (mul_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.rn)) d.vn)
    (by rw[spatialDegree_pow d.pn];norm_num;exact h)
 end Data
-def Bound (a o k u r t l i b:ℤ):Prop:=
+def Bound (a o k u r t l i b z:ℤ):Prop:=
  let p:=k+t
  let v:=k+u
  let dd:=o+2*r+v
  let x:=2*o+4*v
  let y:=2*a+6*p
  dd≤2*p ∨
-  dd≤max x y+10*l+2*(l-i)+2*(2*v+8*l+a-i) ∨
-  (x=y ∧
+  dd≤max x y+v-2*i+16*l ∨
+  (x=y ∧ z≤p+4*l ∧
    (2*i-2*(l-i)-a-2*(p+3*l)≤r ∨
     2*(4*i-(a-i)-2*(p+3*l)-(2*v+8*l+a-i))≤
      max (max (b+2*o) (7+4*o)) (2*(a+v-p))))
 
 namespace Data
 variable (d:Data)
-theorem global_bound (D:KerD45Data)
+theorem global_bound (D:KerD45Data) (ad:d.a=planeMap (D.gj 2))
    (sites:∀x:L,Site d x (orderOneCredit D x) (squarePolarAllowance D x))
    {b g:E} (bg:d.Q^2=d.lam*b+planeMap Ndom*d.o^2)
    (bn:b≠0) (gl:g^2=d.lam):
    Bound (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.k) (spatialDegree d.u)
-    (spatialDegree d.R) (spatialDegree d.T) (D.n0+D.n1) D.n1 (spatialDegree b):=by
+    (spatialDegree d.R) (spatialDegree d.T) (D.n0+D.n1) D.n1 (spatialDegree b) (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:=by
  let s:=orderOneSites D∪(support (ext d.a)∪(support (ext d.P)∪(support (ext d.V)∪
-   (support (ext d.R)∪(support (ext d.aux)∪support (ext (rationalDerivative d.root)))))))
+   (support (ext d.R)∪(support (ext d.aux)∪(support (ext (rationalDerivative d.root))∪((D.gj 2).map jK).roots.toFinset))))))
  have oi:=sum_one_credit D s Finset.subset_union_left
  have ol:=sum_allowance_le D s
  rw[Nat.cast_add] at ol
@@ -132,7 +132,19 @@ theorem global_bound (D:KerD45Data)
  obtain ⟨dn,hd⟩:=d.dbig (lt_of_not_ge h)
  by_cases nn:d.num=0
  ·right
-  refine ⟨d.nlim nn,?_⟩
+  refine ⟨d.nlim nn,?_,?_⟩
+  ·have cover:((D.gj 2).map jK).roots.toFinset ⊆ s:=by
+    intro x hx
+    simp only [s,Finset.mem_union]
+    exact .inr (.inr (.inr (.inr (.inr (.inr (.inr hx))))))
+   have odd: (∑ x∈s,ord x (ext d.a)%2)=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
+    rw[ad,reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero s cover,Nat.cast_sum]
+    apply Finset.sum_congr rfl
+    intro x _
+    rw[extended_polynomial_order];omega
+   have ch:=Finset.sum_le_sum (s:=s) (fun x _=>(d.local_root x (sites x) dn nn gl).1)
+   simp only[atX,Finset.sum_add_distrib,←Finset.mul_sum,sp,odd] at ch
+   linarith only[ch,ol]
   by_cases z:rationalDerivative d.root=0
   ·left
    have sr:=sum_extension _ d.rn s
@@ -142,7 +154,7 @@ theorem global_bound (D:KerD45Data)
    linarith only[ch,ol]
   right
   have sd:=sum_extension _ z s
-   (by intro x hx;simp only[s,Finset.mem_union];exact .inr (.inr (.inr (.inr (.inr (.inr hx))))))
+   (by intro x hx;simp only[s,Finset.mem_union];exact .inr (.inr (.inr (.inr (.inr (.inr (.inl hx)))))))
   have ch:=Finset.sum_le_sum (s:=s) (fun x _=>d.ramified x (sites x) dn nn gl z)
   simp only[atX,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,sp,sa,oi,sv,sd] at ch
   apply le_trans _ (d.derivative_top bg bn dn nn gl z)

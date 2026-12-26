@@ -27,7 +27,7 @@ private theorem highFee3Q64 {l:ℕ} {a H ρ τ y t φ:ℤ} (big:8≤τ)
  omega
 theorem cu3x64hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ+7150963+148118*i+912788*m:=by
+ 820235*(a%2)≤504826*(8*a+20*ρ-8*τ)+117104*H-155712*a+452637*y-22398*τ+193951*φ+7150963+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
@@ -62,7 +62,7 @@ theorem cu3x64hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ+3537954+148118*i+912788*m:=by
+ 820235*(a%2)≤504826*(8*a+20*ρ-8*τ)+117104*H-155712*a+452637*y-22398*τ+193951*φ+3537954+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
@@ -116,8 +116,12 @@ theorem cu3x64hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     ·exact Or.inl sm
     right
     have up:128≤τ:=by clear * - sm big dv;omega
-    clear * - ha tt hn mn hy no lowt paid de up hH
-    rcases paid with h|h <;> omega
+    have pat71:(τ-a-1)%10=0:=by clear * - de az hy dv;omega
+    clear * - ha tt hn mn hy no lowt paid de up hH weak dv pat71
+    by_contra! fail
+    have lim71:τ≤384:=by rcases paid with h|h <;> omega
+    have small71:τ=128∨τ=192∨τ=256∨τ=320∨τ=384:=by clear * - lim71 dv up;omega
+    rcases small71 with rfl|rfl|rfl|rfl|rfl <;> rcases paid with h|h <;> omega
    have right:51*a≤16*τ+94:=by clear * - st de big lowt hy;omega
    have pat:(τ-a-1)%10=0:=by clear * - de az hy dv;omega
    have lim:τ<896:=by clear * - left right;omega
@@ -151,7 +155,7 @@ theorem cu3x64hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)+(if 1≤a then 72680 else 0)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ+148118*i+912788*m:=by
+ 820235*(a%2)+(if 1≤a then 72680 else 0)≤504826*(8*a+20*ρ-8*τ)+117104*H-155712*a+452637*y-22398*τ+193951*φ+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
@@ -203,8 +207,12 @@ theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    unfold root1 at odd
    have lowt:3*a≤2*t+8:=by clear * - tt hH de hy ab;omega
    have left:70500*τ≤217050*a+1365114:=by
-    clear * - ha tt hn mn hy no lowt paid de big hH
-    rcases paid with h|h <;> omega
+    have pat71:(τ-a-5)%10=0:=by clear * - de az hy dv;omega
+    clear * - ha tt hn mn hy no lowt paid de big hH weak dv pat71
+    by_contra! fail
+    have lim71:τ≤128:=by rcases paid with h|h <;> omega
+    have small71:τ=64∨τ=128:=by clear * - lim71 dv big;omega
+    rcases small71 with rfl|rfl <;> rcases paid with h|h <;> omega
    have right:51*a≤16*τ+150:=by clear * - st de big lowt hy;omega
    have pat:(τ-a-5)%10=0:=by clear * - de az hy dv;omega
    have lim:τ<896:=by clear * - left right;omega
@@ -242,7 +250,7 @@ theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ-3881740:=by
+ 820235*(a%2)≤504826*(8*a+20*ρ-8*τ)+117104*H-155712*a+452637*y-22398*τ+193951*φ-3881740:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
@@ -273,7 +281,7 @@ theorem cu3x64hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ:=by
+ 820235*(a%2)≤504826*(8*a+20*ρ-8*τ)+117104*H-155712*a+452637*y-22398*τ+193951*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -335,7 +343,7 @@ theorem cu3x64hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have par:a%2=0:=by clear * - de az hy dv;omega
    have lowt:3*a≤2*t+2:=by clear * - tt hH de hy ab;omega
    have left:70500*τ≤217050*a+389099:=by
-    clear * - ha tt hn mn hy no lowt paid de big hH par
+    clear * - ha tt hn mn hy no lowt paid de big hH weak dv par
     rcases paid with h|h <;> omega
    have right:51*a≤16*τ+70:=by clear * - st de big lowt hy;omega
    have pat:(τ-a-0)%10=0:=by clear * - de az hy dv;omega
@@ -350,7 +358,7 @@ theorem cu3x64hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha tt mh hn mn hy weak no big ge16 pol ab paid
  omega
 theorem certu3x64hi {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=3):
- CheckCut65 ⟨502810,137260,-159740,445000,-33400,0,274510⟩ tall h l:=by
+ CheckCut65 ⟨504826,117104,-155712,452637,-22398,0,193951⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv pole
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=dvd_trans level dv
@@ -365,7 +373,7 @@ theorem payu3x64hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),CheckCut65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:64∣h) (jl:l=3):
- Rate.paid tall 4055873 W n0 n1 v den E i m:=by
+ Rate.paid tall 4061000 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu3x64hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

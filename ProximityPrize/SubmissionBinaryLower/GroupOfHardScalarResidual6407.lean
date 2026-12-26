@@ -879,7 +879,7 @@ local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-def A:ℕ:=1477300
+def A:ℕ:=1477220
 def BadOn6407 (u₀ u₁:Idx→Fld) (Az:Finset Idx):Prop:=
  ¬ ∃ p₀ p₁:Fld[X],p₀.natDegree≤wY∧p₁.natDegree≤wY ∧
   ∀ i∈Az,p₀.eval (BinaryIRSProfile.domain i)=u₀ i ∧

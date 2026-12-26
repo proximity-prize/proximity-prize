@@ -270,7 +270,7 @@ theorem collectT67 (n j u c v K R qcost:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0 ∨ 10*j+3*u+2*v≤14*(1/n)^2*K)
   (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+28/3*j):
   6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
-   (-36)*j+13*u+15/2*qcost:=by
+   (-36)*j+13*u+7*qcost:=by
   have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
   have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
   have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
@@ -341,7 +341,7 @@ theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
    let n:ℝ:=Fintype.card I
    6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
     varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤(-36)*j+13*u₀+15/2*qcost):=by
+      ≤(-36)*j+13*u₀+7*qcost):=by
   subst e
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
@@ -451,7 +451,7 @@ variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem rebate60 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (rx:(μ r).eval x=0):
-  t.net68 (some x)≤(if t.tier.e=13 then 37/2 else if t.tier.e=14 then 687/25 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then ((-36):ℝ) else 3)*ordK(x,T)-(if t.tier.e=13 then 63/2 else if t.tier.e=14 then 6269/100 else 40)*ordK(x,r):=by
+  t.net68 (some x)≤(if t.tier.e=13 then 37/2 else if t.tier.e=14 then 687/25 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then ((-40):ℝ) else 3)*ordK(x,T)-(if t.tier.e=13 then 63/2 else if t.tier.e=14 then 6269/100 else 40)*ordK(x,r):=by
   have off:=t.miss60 sd x rx
   have tx:token D (some x)=0:=by rw[token,off_marks D off]
   let p:=wage t.P t.Q (target D) (marksLow D T)

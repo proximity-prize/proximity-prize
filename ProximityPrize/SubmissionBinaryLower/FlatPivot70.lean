@@ -89,10 +89,10 @@ theorem cost70 {a q o k u r t i l:ℤ}
   (fj:2*max 0 (-(a+2*r))≤a-a%2+2*l)
   (v0:-4*l≤k+u+max 0 (-(a+2*r)))
   (oq:min u (q+2*t)≤o+2*r)
-  (qu:min k (2*a+4*r)≤q+u):
-  let b:=10*l+2*(l-i)+2*(2*(k+u)+8*l+a-i);
-  -b≤k+2*o+2*(k+u) ∧ -b≤2*a+4*(k+t) ∧ -b≤2*a+2*(k+t)+o+2*r+(k+u):=by
- dsimp
+  (qu:min k (2*a+4*r)≤q+u)
+  (keep:a≤2*o+2) (eo:o%2=0):
+  2*i-16*l-(k+u)≤k+2*o+2*(k+u) ∧ 2*i-16*l-(k+u)≤2*a+4*(k+t) ∧
+  2*i-16*l-(k+u)≤2*a+2*(k+t)+o+2*r+(k+u):=by
  constructor
  ·by_cases x:-4*l≤k+u
   ·omega
@@ -146,6 +146,7 @@ structure Site (d:Data) (x:L) (i l:ℤ):Prop where
  ha:0≤atX x d.a
  hq:0≤atX x d.Q
  ho:0≤atX x d.o
+ keep71:atX x d.a≤2*atX x d.o+2
  ek:atX x d.k%2=0
  ev:atX x d.V%2=0
  hk:-2*l≤atX x d.k
@@ -161,7 +162,7 @@ theorem atP (x:L):atX x d.P=atX x d.k+atX x d.T:=by
  unfold P atX;rw[map_mul,ord_mul x (en70 d.kn) (en70 d.tn)]
 
 theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0):
-  -(10*l+2*(l-i)+2*(2*atX x d.V+8*l+atX x d.a-i))≤atX x d.aux:=by
+  2*i-16*l-atX x d.V≤atX x d.aux:=by
  have an:=en70 d.an;have kn:=en70 d.kn;have un:=en70 d.un
  have qn:=en70 d.qn;have rn:=en70 d.rn;have tn:=en70 d.tn
  have ln:=en70 d.ln;have onz:=en70 d.onz;have pn:=en70 d.pn;have vn:=en70 d.vn
@@ -176,7 +177,7 @@ theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0):
  norm_num only [Nat.cast_ofNat,zero_add] at o1 o2
  have h:=cost70 (u:=atX x d.u) (t:=atX x d.T) s.lo s.one s.sub s.ha s.hq s.ho s.hk s.ek
    (by rw[←d.atV];exact s.ev) (by rw[←d.atP];exact s.ht)
-   (by rw[←d.atV];exact s.hv) s.fj (by rw[←d.atV];exact s.v0) o1 o2
+   (by rw[←d.atV];exact s.hv) s.fj (by rw[←d.atV];exact s.v0) o1 o2 s.keep71 (even70 x d.onz d.od)
  have hD:=oa x dr (a:=(ext d.P)^2) (b:=ext d.o*(ext d.R)^2*ext d.V)
   (by unfold den;rw[map_add,map_pow,map_mul,map_mul,map_pow])
  rw[ord_pow x pn,ord_mul x (mul_ne_zero onz (pow_ne_zero _ rn)) vn,
@@ -255,6 +256,7 @@ theorem nzroot:d.root≠0:=div_ne_zero (mul_ne_zero (mul_ne_zero
 
 theorem local_root (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam):
+  atX x d.a%2≤atX x d.P+4*l ∧
   (atX x d.root%2=0→2*i-2*(l-i)-atX x d.a-2*(atX x d.P+3*l)≤atX x d.R) ∧
   4*i-(atX x d.a-i)-2*(atX x d.P+3*l)-(2*atX x d.V+8*l+atX x d.a-i)≤
       2*(atX x d.root-atX x d.root%2):=by
@@ -283,6 +285,13 @@ theorem local_root (x:L) {i l:ℤ} (s:Site d x i l)
      ord_mul x (mul_ne_zero lx (pow_ne_zero _ ax)) (pow_ne_zero _ rx),
      ord_mul x lx (pow_ne_zero _ ax),ord_pow x ax,ord_pow x rx,d.lo]
   norm_num
+ constructor
+ ·have hp:=s.ht
+  have eo:=even70 x d.onz d.od
+  have lo:=s.lo
+  clear * - rel hp eo lo
+  unfold atX at *
+  omega
  apply parity70 s.lo s.one s.sub s.ha s.ho (even70 x d.onz d.od) s.ev s.ht s.hv s.fj s.v0 s.reg rel h
  have hq:=s.hq;have ho:=s.ho
  clear * - ww hq ho
@@ -292,13 +301,13 @@ theorem local_root (x:L) {i l:ℤ} (s:Site d x i l)
 theorem simple (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam) (z:rationalDerivative d.root=0):
    2*i-2*(l-i)-atX x d.a-2*(atX x d.P+3*l)≤atX x d.R:=
- (d.local_root x s dn nn gl).1 (even70 x d.nzroot z)
+ (d.local_root x s dn nn gl).2.1 (even70 x d.nzroot z)
 
 theorem ramified (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam) (z:rationalDerivative d.root≠0):
    4*i-(atX x d.a-i)-2*(atX x d.P+3*l)-(2*atX x d.V+8*l+atX x d.a-i)≤
      2*atX x (rationalDerivative d.root):=by
- apply (d.local_root x s dn nn gl).2.trans
+ apply (d.local_root x s dn nn gl).2.2.trans
  apply mul_le_mul_of_nonneg_left _ (by decide)
  unfold atX
  rw[←rationalDerivative_extend]

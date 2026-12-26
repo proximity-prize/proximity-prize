@@ -151,8 +151,8 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
   (fd:f.natDegree≤5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i)∣form f 5 (P i) (Q i))
   (peak:Prop) (test:d=1→¬peak→Trial f 5 P Q p 4∨Trial H 4 P Q p 3) (third:d=3→Trial f 5 P Q p 4):
-  scope60 h B e P Q a p 0≤(if d=1∧peak then (if e=14 then 273/8 else 37) else (if e=13 then 24 else if e=14 then 45/2 else 27)*(d:ℝ))-
-    (if 3≤d then (if e=13 then 24 else if e=14 then 45/2 else 27)/3*4 else if d=2∧w=2 then (if e=13 then 24 else if e=14 then 45/2 else 27) else 0):=by
+  scope60 h B e P Q a p 0≤(if d=1∧peak then (if e=14 then 273/8 else 37) else (if e=13 then 45/2 else if e=14 then 21 else 27)*(d:ℝ))-
+    (if 3≤d then (if e=13 then 45/2 else if e=14 then 21 else 27)/3*4 else if d=2∧w=2 then (if e=13 then 45/2 else if e=14 then 21 else 27) else 0):=by
  obtain ⟨_,eq,rc⟩:=v.reduce fac
  have pos (i:I):0<capW a p 0 1 i:=by unfold capW;omega
  have pm (i:I):p i≤capW a p 0 1 i:=by unfold capW capV;omega
@@ -177,7 +177,7 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
    norm_num at b4
    have h:=paid (zFlex60 e/Fintype.card I) 1
    rw[dz] at h
-   interval_cases e<;>norm_num[zFlex60,etaFlex60,big] at h hr ⊢<;>linarith only[h,b4,hr,rn]
+   interval_cases e<;>norm_num[zFlex60,etaFlex60,big] at h hr ⊢<;>linarith only[h,b4,hr,rn,ar,hz]
   have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 3/2 else if e=14 then 393/250 else 89/50)
   rw[dz] at h
   have h4:A≤4:=hu.trans (by exact_mod_cast l)

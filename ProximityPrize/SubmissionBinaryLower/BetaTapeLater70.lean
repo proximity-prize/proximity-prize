@@ -8,7 +8,7 @@ set_option maxHeartbeats 12500000
 private theorem rowLater68_0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))+6556096:=by
+ 0  ≤  281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))+6494277:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -59,7 +59,7 @@ private theorem rowLater68_0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold EarlyReady68 levelBudget64 at eq
   omega
  by_contra! bad64
- have bad : 0 ≤ -1-(290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))+6556096) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))+6494277) := by clear * - bad64;omega
  rcases f22 with f22|f22
  ·rcases f20 with f20|f20
   ·linarith only[f20,f22]
@@ -103,7 +103,10 @@ private theorem rowLater68_0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
              ·linarith only[bad,f0,f1,f10,f13,f14,f16,f20,f23,f28,f36,f37,f5,f6,f9,hh12]
              ·linarith only[bad,f0,f1,f10,f13,f16,f19,f27,f28,f29,f4,f5,f6,f9,hh11,hh12]
           ·linarith only[bad,f0,f10,f13,f14,f17,f19,f23,f5,f9,hh8]
-      ·linarith only[bad,f0,f1,f10,f12,f13,f15,f16,f19,f27,f28,f29,f4,f6,f9,hh3,hh5]
+      ·have parity71 : 0 ≤ a - 2 * (a / 2) - a % 2 ∧ 0 ≤ -(a - 2 * (a / 2) - a % 2) := by omega
+       rcases lt_or_ge (a/2) (1) with ht0|ht0
+       ·linarith only[bad,f10,f11,f12,f15,f19,f27,f29,f4,f6,f9,hh2,hh3,hh5,ht0,parity71]
+       ·linarith only[bad,f10,f12,f13,f16,f19,f27,f29,f4,f6,f9,hh3,hh5,ht0,parity71]
  ·rcases f20 with f20|f20
   ·linarith only[bad,f10,f13,f15,f20,f22,f4,f5,f9]
   ·rcases lt_or_ge (τ/2) (1) with hh2|hh2
@@ -146,12 +149,15 @@ private theorem rowLater68_0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
                ·linarith only[bad,f0,f1,f10,f13,f14,f16,f20,f23,f28,f36,f37,f5,f6,f9,hh14]
                ·linarith only[bad,f0,f1,f10,f13,f16,f19,f27,f28,f29,f4,f5,f6,f9,hh13,hh14]
             ·linarith only[bad,f10,f13,f14,f17,f19,f23,f5,f9,hh9]
-       ·linarith only[bad,f0,f1,f10,f12,f13,f15,f16,f19,f27,f28,f29,f4,f6,f9,hh5,hh6]
+       ·have parity71 : 0 ≤ a - 2 * (a / 2) - a % 2 ∧ 0 ≤ -(a - 2 * (a / 2) - a % 2) := by omega
+        rcases lt_or_ge (a/2) (1) with ht0|ht0
+        ·linarith only[bad,f10,f11,f12,f15,f19,f27,f29,f4,f6,f9,hh2,hh5,hh6,ht0,parity71]
+        ·linarith only[bad,f10,f12,f13,f16,f19,f27,f29,f4,f6,f9,hh5,hh6,ht0,parity71]
 
 private theorem rowLater68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))+3174935:=by
+ 0  ≤  281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))+3136755:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -211,7 +217,7 @@ private theorem rowLater68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold EarlyReady68 levelBudget64 at eq
   omega
  by_contra! bad64
- have bad : 0 ≤ -1-(290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))+3174935) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))+3136755) := by clear * - bad64;omega
  rcases lt_or_ge t (0) with hh1|hh1
  ·linarith only[f13,f19,f6,f7,hh1]
  ·rcases f20 with f20|f20
@@ -319,7 +325,7 @@ private theorem rowLater68_1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem rowLater68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))-203719*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+ 0  ≤  281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))-218210*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -351,7 +357,7 @@ private theorem rowLater68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f27 : 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
  have f36 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))-203719*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))-218210*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
  rcases f26 with f26|f26
  ·rcases f20 with f20|f20
   ·linarith only[bad,f10,f13,f14,f15,f20,f26,f5,f9]
@@ -382,7 +388,7 @@ private theorem rowLater68_2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem rowLater68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))-4143345:=by
+ 0  ≤  281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))-4145881:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -409,7 +415,7 @@ private theorem rowLater68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f22 : 0 ≤ a-1 ∧ 0 ≤ -(a-1) := by clear * - sim;omega
  have f25 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))-4143345) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))-4145881) := by clear * - bad64;omega
  rcases lt_or_ge ρ (1) with hh0|hh0
  ·linarith only[f0,f14,f22,f8,hh0]
  ·rcases f20 with f20|f20
@@ -425,7 +431,7 @@ private theorem rowLater68_3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem rowLater68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))+0:=by
+ 0  ≤  281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))+0:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -485,7 +491,7 @@ private theorem rowLater68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold EarlyReady68 levelBudget64 at eq
   omega
  by_contra! bad64
- have bad : 0 ≤ -1-(290316*((8*a+20*ρ-8*τ))+1800000*(H)-122528*(a)-24185*(y)-1677211*(τ)+2096581*((excess65 2 τ))+4601*(i)+12036*(m)-942679*((a%2))+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(281455*((8*a+20*ρ-8*τ))+1859865*(H)-111505*(a)-46117*(y)-1747050*(τ)+2183813*((excess65 2 τ))+9229*(i)+24774*(m)-953121*((a%2))+0) := by clear * - bad64;omega
  rcases lt_or_ge (4*a+3*y+4*ρ+1) (2) with hh0|hh0
  ·linarith only[bad,f0,f10,f13,f14,f15,f19,f40,f5,f7,f9,hh0]
  ·rcases lt_or_ge (t+4*τ-y+(a+y+ρ-2*τ)) (1) with hh1|hh1
@@ -579,7 +585,9 @@ private theorem rowLater68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
              ·linarith only[bad,f10,f13,f15,f19,f22,f31,f34,f4,f6,f9,hh11]
              ·linarith only[bad,f10,f13,f15,f19,f31,f34,f4,f6,f8,f9,hh11]
    ·rcases f20 with f20|f20
-    ·linarith only[bad,f0,f1,f10,f13,f15,f19,f20,f22,f42,f5,f6,f9,hh1]
+    ·rcases lt_or_ge (a) (1) with ht0|ht0
+     ·linarith only[bad,f10,f14,f15,f19,f20,f5,f6,f9,hh1,ht0]
+     ·linarith only[bad,f10,f13,f15,f19,f20,f22,f5,f9,ht0]
     ·rcases lt_or_ge (ρ/2) (0) with hh4|hh4
      ·linarith only[bad,f0,f10,f12,f14,f15,f20,f22,f4,f5,f9,hh4]
      ·rcases lt_or_ge τ (1) with hh5|hh5
@@ -649,7 +657,7 @@ private theorem rowLater68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
                    ·rcases lt_or_ge (τ/2) (5) with hh19|hh19
                     ·linarith only[f11,f18,hh19]
                     ·linarith only[bad,f10,f11,f13,f14,f16,f20,f22,f5,f9,hh19]
-                   ·linarith only[bad,f0,f1,f10,f13,f18,f20,f22,f42,f44,f5,f6,f9,hh13,hh14]
+                   ·linarith only[bad,f10,f13,f18,f22,f4,f44,f5,f6,f9,hh13,hh14]
                  ·linarith only[f36,f37,hh14,hh16]
                ·rcases lt_or_ge (a/2) (1) with hh15|hh15
                 ·rcases lt_or_ge (t/2) (1) with hh16|hh16
@@ -659,7 +667,7 @@ private theorem rowLater68_4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
            ·linarith only[bad,f10,f11,f13,f17,f20,f22,f5,f7,f9,hh9]
 
 theorem certLater68 {j:ℕ} (lev:2≤j) :
- CheckTape68 ⟨290316,1800000,-122528,-24185,-1677211,2096581,0⟩ corrected65 2 5 j:=by
+ CheckTape68 ⟨281455,1859865,-111505,-46117,-1747050,2183813,0⟩ corrected65 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
  have cap:=s.kind
  interval_cases k

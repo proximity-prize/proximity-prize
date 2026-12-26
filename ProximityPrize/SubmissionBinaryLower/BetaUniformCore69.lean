@@ -36,11 +36,11 @@ theorem ample65 {a H τ y D:ℤ}
  (big:64≤τ) (y1:y≤1) (lo:4≤D) (pol:a≤D∨4*a≤D+4*H+16) (mh:-1≤H)
  (cc:a≤D ∨ 4*a≤D+12*y ∨ 4*a≤2*H+D+14*y+4 ∨
    (14*a≤10*H+3*D+40*y+20-16*τ ∧ a≤D+24*τ+20) ∨ (1004≤D∧2*a≤5*D+100)):
- 810817≤509400*D+161800*H-237000*a+1300*τ:=by
+ 771437*(a%2)+39380≤509972*D+173714*H-253490*a+663*τ:=by
  omega
 theorem uniform65_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤509400*(8*a+20*ρ-8*τ)+161800*H-237000*a+1300*τ+7322287+155528*i+942184*m:=by
+ 771437*(a%2)≤509972*(8*a+20*ρ-8*τ)+173714*H-253490*a+663*τ+7322287+155528*i+942184*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)

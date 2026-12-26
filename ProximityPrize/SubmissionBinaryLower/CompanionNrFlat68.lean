@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFlat68Part4
+set_option Elab.async false
 
 set_option linter.all false
 

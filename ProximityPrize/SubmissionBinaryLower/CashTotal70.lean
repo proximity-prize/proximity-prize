@@ -46,7 +46,7 @@ local notation "n₀" => (Fintype.card (Subtype (·∈t.labels)):ℝ)
 local notation "p₀" => (wage t.P t.Q (target D) (marksLow D T))
 local notation "pZ" => (wage t.P t.Q (target D) (idle70 D))
 local notation "kt" => (metricW W₀ t.tier.G H₀ a h₀ t.P t.Q p₀)
-theorem excessSum70 (he:t.tier.e=13) (safe:t.Safe70):
+theorem excessSum70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70):
   let z:ℝ:=zFlex60 t.tier.e
   let n:ℝ:=Fintype.card (↥t.labels)
   let p:=wage t.P t.Q (target D) (marksLow D T)
@@ -55,61 +55,60 @@ theorem excessSum70 (he:t.tier.e=13) (safe:t.Safe70):
   6*(z/n)*massV H₀ 4 t.Q+6*(z/n)*η*massK t.W p+29*N₀-3*(η+3)^2*N₀+
   recovery60 t.tier.e*(t.tier.G:ℝ)-
   ((t.tier.e:ℝ)*(H₀:ℕ)+4*t.tier.J-4*t.tier.e*(W₀:ℕ))-
-  3*(z/n)^2*(3*massV H₀ 4 t.Q+2*n*t.tier.G+2*massK t.W p+n*(N₀+D.n0)+areaD W₀ t.Q)+8/n*massK t.W pZ-(D.n0:ℝ)/5 ≤
+  3*(z/n)^2*(3*massV H₀ 4 t.Q+2*n*t.tier.G+2*massK t.W p+n*(N₀+D.n0)+areaD W₀ t.Q)+bonus71 t.tier.e/n*massK t.W pZ-bonus71 t.tier.e*(D.n0:ℝ)/40 ≤
    (∑x∈places t.W,t.excess60 x)+(∑x∈places t.W,t.home70 x):=by
   intro z n p η N₀
   simp only[excess60,Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
    t.totalA,t.totalG,t.totalToken]
 
-  have pay:=Finset.sum_le_sum (s:=places t.W) (fun x _=>t.tally70 safe x)
+  have pay:=Finset.sum_le_sum (s:=places t.W) (fun x _=>t.tally70 he safe x)
   have step:=t.frame.totalMetricW t.W t.ig t.ih p (fun u=>token D u+zero70 D u)
   simp only[Nat.cast_add,Finset.sum_add_distrib, t.totalToken,zeroPrice70 t.W t.inc] at step
   have b:=mul_le_mul_of_nonneg_left step (by positivity:0≤3*(z/n)^2)
   rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
-    ←Finset.mul_sum,←Finset.mul_sum,←Finset.sum_div,zeroPrice70 t.W t.inc] at pay
-  have ze:z=29/4:=by simp[z,zFlex60,he]
-  rw[←ze] at pay
+    ←Finset.mul_sum,←Finset.mul_sum,←Finset.sum_div,←Finset.mul_sum,zeroPrice70 t.W t.inc] at pay
+  unfold z
   unfold massK at b
   unfold massK
   dsimp only[n,N₀,p] at *
   linarith only [pay,b,t.totalRes]
 
-theorem extra70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13) (gift:ℝ)
+theorem extra70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift:ℝ)
  (safe:t.Safe70) (q:ℕ) (upper:gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)/5)
- (cash:∀i:↥t.labels,(1477300:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))):
+ (cash:∀i:↥t.labels,(1477220:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))):
  let z:=zFlex60 t.tier.e
  let η:=etaFlex60 t.tier.e
  let ax:=need60 D T ℓ
- gift+(D.n0:ℝ)/5 ≤ 8/n₀*massK t.W pZ+
+ bonus71 t.tier.e/8*gift+bonus71 t.tier.e*(D.n0:ℝ)/40 ≤ bonus71 t.tier.e/n₀*massK t.W pZ+
   (6*(z/n₀)*η-6*(z/n₀)^2)*(massK t.W p₀-n₀*ax):=by
  intro z η ax
- have b(i:↥t.labels):(1477300:ℝ)-q≤∑x∈places t.W,((p₀ x i:ℝ)+(pZ x i:ℝ)):=by
+ have b(i:↥t.labels):(1477220:ℝ)-q≤∑x∈places t.W,((p₀ x i:ℝ)+(pZ x i:ℝ)):=by
   rw[on_grid t.inc _ (by simp[wage]) (fun x off=>by simp[wage,off_marksLow D T off,idle70_off D off])]
   exact cash i
  have p:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>b i)
  rw[Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Finset.sum_comm] at p
  simp only [Finset.sum_add_distrib] at p
- have m:n₀*(1477300-q)≤massK t.W p₀+massK t.W pZ:=p
+ have m:n₀*(1477220-q)≤massK t.W p₀+massK t.W pZ:=p
  have np:(70000000:ℝ)≤n₀:=by rw[Fintype.card_coe];exact_mod_cast t.n
  have nn:0<n₀:=by linarith only[np]
- have r:8/n₀≤6*(z/n₀)*η-6*(z/n₀)^2:=by
+ have r:bonus71 t.tier.e/n₀≤6*(z/n₀)*η-6*(z/n₀)^2:=by
   rw[Fintype.card_coe] at np nn ⊢
-  norm_num[z,η,zFlex60,etaFlex60,he]
-  field_simp;linarith only[np]
+  rcases he with e|e<;>norm_num[z,η,zFlex60,etaFlex60,bonus71,e]<;>field_simp<;>linarith only[np]
  have w:=mul_le_mul_of_nonneg_right r (sub_nonneg.mpr (t.signal60 sd))
- have g:=mul_le_mul_of_nonneg_left m (show 0≤8/n₀ by positivity)
- have k:8/n₀*n₀=8:=div_mul_cancel₀ _ nn.ne'
+ have up:=bonus71_pos t.tier.e
+ have g:=mul_le_mul_of_nonneg_left m (show 0≤bonus71 t.tier.e/n₀ by positivity)
+ have k:bonus71 t.tier.e/n₀*n₀=bonus71 t.tier.e:=div_mul_cancel₀ _ nn.ne'
  dsimp only[ax]
  rw[←mul_assoc,k] at g
- have u:8/n₀*(n₀*need60 D T ℓ)=8*(1477300-(ℓ:ℝ)):=by
-  rw[←mul_assoc,k,need60,safe.1]
-  simp[Tloss47]
- linarith only[g,w,u,upper]
+ have u:bonus71 t.tier.e/n₀*(n₀*need60 D T ℓ)=bonus71 t.tier.e*(1477220-(ℓ:ℝ)):=by
+  have dz:Tloss47 D T=0:=by rw[safe.1];simp[Tloss47]
+  rw[←mul_assoc,k,need60,dz,Nat.cast_zero,sub_zero]
+ linarith only[g,w,u,mul_le_mul_of_nonneg_left upper up.le]
 
-theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13) (gift budget:ℝ)
+theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift budget:ℝ)
  (valid:t.Gift70 ℓ gift)
- (ax0:0≤need60 D T ℓ) (ax1:need60 D T ℓ≤1477300)
- (width:b+T.natDegree≤8050) (hht:H₀≤4565200)
+ (ax0:0≤need60 D T ℓ) (ax1:need60 D T ℓ≤1477220)
+ (width:b+T.natDegree≤8360) (hht:H₀≤4566230)
  (bound:(∑x∈places t.W,t.excess60 x)+(∑x∈places t.W,t.home70 x)≤budget):
  let w:ℝ:=W₀
  let ht:ℝ:=H₀
@@ -118,13 +117,13 @@ theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13) (gift budget:�
  let r:ℝ:=(b:ℝ)+T.natDegree
  let ax:=need60 D T ℓ
  6*z*(ht+4*r+η*ax)-3*z^2*(w+2*r)≤
-  budget-gift-(29-3*(η+3)^2)*(2097152-(D.n0:ℝ)-D.n1)-
+  budget-bonus71 t.tier.e/8*gift-(29-3*(η+3)^2)*(2097152-(D.n0:ℝ)-D.n1)-
   recovery60 t.tier.e*t.tier.G+
   ((t.tier.e:ℝ)*ht+4*t.tier.J-4*t.tier.e*w)+70+(t.tier.G:ℝ)/100000:=by
  rcases valid with rfl|⟨safe,q,upper,cash⟩
- ·rw[sub_zero]
+ ·rw[mul_zero,sub_zero]
   exact t.line60 _ _ ax0 ax1 (t.signal60 sd) width hht ((le_add_of_nonneg_right
-   (Finset.sum_nonneg (fun x _=>by unfold home70;split<;>positivity))).trans bound)
+   (Finset.sum_nonneg (fun x _=>by have:=bonus71_pos t.tier.e;unfold home70;split<;>positivity))).trans bound)
  intro w ht z η r ax
  have p:=(t.excessSum70 he safe).trans bound
  have paid:=t.extra70 sd he gift safe q upper cash

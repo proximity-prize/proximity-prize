@@ -299,7 +299,7 @@ theorem pay9b1 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (lev69:l=1) (infty:A+4*R≤W-4):
- Rate.paid marked70 4292000 W n0 n1 v den E i m:=by
+ Rate.paid marked70 4298900 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert9b1 level lev69)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

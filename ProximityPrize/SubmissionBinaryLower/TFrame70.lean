@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.TLongNarrow68
+import ProximityPrize.SubmissionBinaryLower.TLongArc69
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 
 set_option linter.all false

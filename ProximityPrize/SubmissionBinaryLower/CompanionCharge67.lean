@@ -4,8 +4,9 @@ import ProximityPrize.SubmissionBinaryLower.CompanionNqCross67
 import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot67
 import ProximityPrize.SubmissionBinaryLower.CompanionHaX67
 import ProximityPrize.SubmissionBinaryLower.CompanionEight67
-import ProximityPrize.SubmissionBinaryLower.CompanionEbFlat67
+import ProximityPrize.SubmissionBinaryLower.CompanionEb68
 import ProximityPrize.SubmissionBinaryLower.CompanionQaFlat67
+set_option Elab.async false
 
 set_option linter.all false
 
