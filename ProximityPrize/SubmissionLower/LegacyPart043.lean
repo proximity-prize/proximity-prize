@@ -1,5 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart039
+import ProximityPrize.SubmissionLower.LegacyPart037
 import ProximityPrize.SubmissionLower.LegacyPart042
 import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib.RingTheory.AdicCompletion.RingHom

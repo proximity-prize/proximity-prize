@@ -25,7 +25,7 @@ theorem locator_simple {E J : Type} [Field E] (x : J → E) (s : Finset J)
 namespace Family
 variable (f : Family) {z y : K}
 theorem fits (hz : z ∈ f.labels) :
-    Fit (94660+2*f.gap) (178402+2*f.gap) (f.g z*f.missLoc z) (f.missLoc z) := by
+    Fit (94640+2*f.gap) (178392+2*f.gap) (f.g z*f.missLoc z) (f.missLoc z) := by
   have h := f.miss_degree hz
   refine ⟨natDegree_mul_le.trans ?_, .inr (by omega)⟩
   have := f.degree hz
@@ -39,19 +39,19 @@ theorem independent (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) 
     (f.g z - f.g y)*f.missLoc z*f.missLoc y by ring]
   exact mul_ne_zero (mul_ne_zero (sub_ne_zero.mpr (f.distinct hz hy hne)) (f.miss_ne z))
     (f.miss_ne y)
-structure Basis extends Duo P1.node f.r univ (94660+2*f.gap) where
+structure Basis extends Duo P1.node f.r univ (94640+2*f.gap) where
   d : ℕ
-  leftSize : a + d = (178402+f.gap)
-  rightSize : b = (178402+f.gap) + d
+  leftSize : a + d = (178392+f.gap)
+  rightSize : b = (178392+f.gap) + d
   range : d ≤ f.gap
 theorem basis : Nonempty f.Basis := by
-  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ (94660+2*f.gap)
+  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ (94640+2*f.gap)
   obtain ⟨z,hz,y,hy,hne⟩ := f.pair
   have bound := b.bound P1.node.injective (f.fits_matches z) (f.fits hz)
     (f.fits_matches y) (f.fits hy) (f.independent hz hy hne)
   have ht := b.sum
   rw [card_univ, IRSProfile.card_index] at ht
-  exact ⟨⟨b,b.b-(178402+f.gap),by omega,by omega, by omega⟩⟩
+  exact ⟨⟨b,b.b-(178392+f.gap),by omega,by omega, by omega⟩⟩
 theorem one_simple_root {i : I} (hi : i ∈ f.misses z) :
     ¬ (Polynomial.X-C (P1.node i))*(Polynomial.X-C (P1.node i)) ∣ f.missLoc z := by
   exact locator_simple P1.node _ P1.node.injective hi
@@ -76,8 +76,8 @@ variable {f : Family} (b : f.Basis) {z : K}
 structure Locator (z : K) where
   L : Polynomial K
   M : Polynomial K
-  smallL : Small b.a (178402+2*f.gap) L
-  smallM : Small b.b (178402+2*f.gap) M
+  smallL : Small b.a (178392+2*f.gap) L
+  smallM : Small b.b (178392+2*f.gap) M
   numerator : f.g z * f.missLoc z = L*b.P + M*b.R
   denominator : f.missLoc z = L*b.Q + M*b.S
 theorem exists_locator (hz : z ∈ f.labels) : Nonempty (b.Locator z) := by

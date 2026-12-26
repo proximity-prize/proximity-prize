@@ -48,6 +48,10 @@ theorem sources : Contact.TwoSurpluses := by
   · rewrite [primary_cost,linear_fast (by decide) (by decide)]
     decide +kernel
   rewrite [reserve_cost,linear_fast (by decide) (by decide),
+    linear_fast (by decide) (by decide),
+    linear_fast (by decide) (by decide),
+    linear_fast (by decide) (by decide),
+    linear_fast (by decide) (by decide),
     linear_fast (by decide) (by decide),linear_fast (by decide) (by decide)]
   decide +kernel
 

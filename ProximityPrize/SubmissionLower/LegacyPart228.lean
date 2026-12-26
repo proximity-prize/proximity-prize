@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.LegacyPart110
-import ProximityPrize.SubmissionLower.LegacyPart161
 import ProximityPrize.SubmissionLower.LegacyPart182
 import ProximityPrize.SubmissionLower.LegacyPart214
 import ArkLib.Data.Finset.WeightedSimplex
@@ -39,29 +38,6 @@ section GroupLegacyPart221
 set_option Elab.async true
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
-
-section
-section Merged_KoalaRectAxes
-namespace KoalaRectAxes
-open KoalaRect (area rectDebit rectGain rectSlots)
-open K1_14 (Shape)
-def swap (u : Fin 2 → ℕ) : Fin 2 → ℕ := ![u 1, u 0]
-@[simp] theorem swap_zero (u : Fin 2 → ℕ) : swap u 0 = u 1 := rfl
-@[simp] theorem swap_one (u : Fin 2 → ℕ) : swap u 1 = u 0 := rfl
-theorem slots_swap (u d : Fin 2 → ℕ) (r : ℕ) :
-    rectSlots (swap u) (swap d) r = rectSlots u d r := by
-  simp only [rectSlots, swap_zero, swap_one]
-  exact Nat.mul_comm _ _
-theorem debit_swap (h nodes moment : ℕ) (u : Fin 2 → ℕ) :
-    rectDebit h nodes moment (swap u) = rectDebit h nodes moment u := by
-  simp only [rectDebit, area, swap_zero, swap_one]
-  ring
-theorem gain_swap (A h : ℕ) (s : Shape) (E : ℕ) (u d : Fin 2 → ℕ) :
-    rectGain A h s E (swap u) (swap d) = rectGain A h s E u d := by
-  simp only [rectGain, slots_swap]
-end KoalaRectAxes
-end Merged_KoalaRectAxes
-end
 
 section
 section Merged_R6960BranchCollisions
@@ -306,7 +282,6 @@ open Polynomial Finset
 open K1 (K p)
 open K1_14 (L FX Equation Seeds seedEmbedding graphEval atX)
 open CurvatureSquares (Ordinate zView ordEval)
-open KoalaRect (axisDegree axisDegree_le_iff)
 open scoped Polynomial nonZeroDivisors
 abbrev RationalOrdinate := Polynomial (Polynomial FX)
 abbrev incl := algebraMap (Polynomial L) FX
@@ -320,18 +295,19 @@ private theorem coeff_into (P : Ordinate) (i j : ℕ) :
   simp [intoFraction]
 private theorem into_degree (P : Ordinate) : (intoFraction P).natDegree=P.natDegree :=
   natDegree_map_eq_of_injective ((Polynomial.map_injective incl incl_inj).comp Bivariate.swap.injective) P
-private theorem degree_project (f : Equation) (small : axisDegree f 0<p) :
+private theorem degree_project (f : Equation) (small : (f.coeff f.natDegree).degreeOf 0 < p) :
     (project f).natDegree=f.natDegree := by
   by_cases nz : f=0
   · simp [nz,project]
   apply natDegree_map_of_leadingCoeff_ne_zero graph
   exact K1_14.frobeniusGraph_ne_zero p (by decide) f.leadingCoeff
-    (leadingCoeff_ne_zero.mpr nz) (((axisDegree_le_iff f 0 _).mp le_rfl f.natDegree).trans_lt small)
-private theorem projected_coeff (f : Equation) (i : ℕ) :
-    ((project f).coeff i).natDegree≤axisDegree f 0+p*axisDegree f 1 := by
+    (leadingCoeff_ne_zero.mpr nz) small
+private theorem projected_coeff (f : Equation) {x y : ℕ}
+    (hx : ∀ i, (f.coeff i).degreeOf 0 ≤ x) (hy : ∀ i, (f.coeff i).degreeOf 1 ≤ y) (i : ℕ) :
+    ((project f).coeff i).natDegree≤x+p*y := by
   rw [project, coeff_map]
   exact K1_14.frobeniusGraph_degree p _ _ (f.coeff i)
-    ((axisDegree_le_iff f 0 _).mp le_rfl i) ((axisDegree_le_iff f 1 _).mp le_rfl i)
+    (hx i) (hy i)
 private theorem graph_eval (z : K) :
     (evalRingHom (seedEmbedding z)).comp graph=graphEval z := by
   apply MvPolynomial.ringHom_ext
@@ -405,7 +381,7 @@ private theorem z_coeff (P : Ordinate) (i j : ℕ) :
     (Bivariate.swap (P.coeff i)).coeff j
   rw [CurvatureSquares.coeff_swap, coeff_map]
   rfl
-theorem integral_project_with_width (f : Equation) (nz : f≠0) (small : axisDegree f 0<p)
+theorem integral_project_with_width (f : Equation) (nz : f≠0) (small : (f.coeff f.natDegree).degreeOf 0 < p)
     (width : ℕ) (coeffs : ∀ i,((project f).coeff i).natDegree≤width) :
     ∃ (d : (Polynomial L)) (P : Ordinate), d≠0 ∧ P≠0 ∧ P.natDegree=f.natDegree ∧
       (zView P).natDegree≤width ∧
@@ -419,7 +395,7 @@ theorem integral_project_with_width (f : Equation) (nz : f≠0) (small : axisDeg
     have killed := congrArg (fun V : RationalOrdinate => V.coeff f.natDegree) z
     have hp : graph f.leadingCoeff≠0 :=
       K1_14.frobeniusGraph_ne_zero p (by decide) _ (leadingCoeff_ne_zero.mpr nz)
-        (((axisDegree_le_iff f 0 _).mp le_rfl f.natDegree).trans_lt small)
+        small
     exact hp (by simpa only [coeff_map,coeff_natDegree,coeff_zero] using killed)
   refine ⟨d,P,hd,fun h => ?_,?_,?_,?_⟩
   · rw [h,intoFraction,Polynomial.map_zero] at eq
@@ -437,11 +413,12 @@ theorem integral_project_with_width (f : Equation) (nz : f≠0) (small : axisDeg
     have label : incl (C (algebraMap K L z))=seedEmbedding z := rfl
     rw [← specialize_into, label, eq, Polynomial.map_mul, Polynomial.map_C, specialize_project]
     simp only [coe_evalRingHom, eval_C]
-theorem integral_project (f : Equation) (nz : f≠0) (small : axisDegree f 0<p) :
+theorem integral_project (f : Equation) (nz : f≠0) {x y : ℕ} (small : x < p)
+    (hx : ∀ i, (f.coeff i).degreeOf 0 ≤ x) (hy : ∀ i, (f.coeff i).degreeOf 1 ≤ y) :
     ∃ (d : (Polynomial L)) (P : Ordinate), d≠0 ∧ P≠0 ∧ P.natDegree=f.natDegree ∧
-      (zView P).natDegree≤axisDegree f 0+p*axisDegree f 1 ∧
+      (zView P).natDegree≤x+p*y ∧
       ∀ z : K, (specialize P (algebraMap K L z)).map incl = C (incl d)*f.map (graphEval z) :=
-  integral_project_with_width f nz small _ (projected_coeff f)
+  integral_project_with_width f nz ((hx _).trans_lt small) _ (projected_coeff f hx hy)
 end
 end Lower6960.RetainedCompression
 end Merged_R6960RetainedCompressionProjection
@@ -457,7 +434,6 @@ open Polynomial Finset
 open K1 (K p)
 open K1_14 (L FX Equation graphEval atX liftPoly)
 open CurvatureSquares (Ordinate zView zView_inj ordEval)
-open KoalaRect (axisDegree)
 open RetainedShortening (Word)
 open scoped Polynomial
 structure MarkedFiber (P : Ordinate) (z : L) (S : (Polynomial L)) : Prop where

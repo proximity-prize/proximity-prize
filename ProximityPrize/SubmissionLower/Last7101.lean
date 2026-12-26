@@ -52,7 +52,7 @@ theorem restrict {n : ℕ} (h : Chord r g t B V F a w)
 theorem exclude_large {n l u : ℕ} (proof : ExcludeAt n l u)
     (hn : 132973481616967378 ≤ n)
     (h : Chord r g t B V F a w) (ht : n ≤ t.card)
-    (mass : ∀ z ∈ t, 178402 ≤ (marks r (g z)).card)
+    (mass : ∀ z ∈ t, 178392 ≤ (marks r (g z)).card)
     (lo : a + l ≤ B.natDegree) (hi : B.natDegree ≤ a + u) : False := by
   obtain ⟨s, hs, eq, small⟩ := restrict h hn ht
   exact proof small eq (fun z hz => mass z (hs hz)) lo hi
@@ -62,12 +62,12 @@ end
 namespace Koala7101
 open ProximityPrize.Benchmark Koala73.Slices.Orbit.Hemlock7101
 
-theorem claim : ProtocolClaim 7107 468 1465 := by
+theorem claim : ProtocolClaim 7108 377 1180 := by
   apply reduction Protocol.scalar_list
   intro r g t B V F a w h ht hm lo hi
   have hb := pole_bound h (by omega) hm hi
-  by_cases hsmall : B.natDegree ≤ a + 930
-  · exact GoalPacket7101.exclude_large Aster71.through930 (by decide)
+  by_cases hsmall : B.natDegree ≤ a + 955
+  · exact GoalPacket7101.exclude_large Aster71.through955 (by decide)
       h (by omega) hm (by omega) hsmall
   exact GoalPacket7101.exclude_large Iris71.Geo.high891 (by decide)
     h ht hm (by omega) (by omega)

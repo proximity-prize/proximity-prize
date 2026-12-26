@@ -1,5 +1,6 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart160
+import ProximityPrize.SubmissionLower.LegacyPart182
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000
@@ -364,7 +365,6 @@ def poleMatrix {R : Type} [CommSemiring R] (s : Shape) (t : Offset s) (z : R) :
 def input {F : Type} [Field F] (α : F) {s : Shape} {t : Offset s} (u : Column s t) :
     TrueSource F →ₗ[F] Seed F :=
   inputTaylorCoeff α (columnJet u) (u.1.val - columnJet u) (columnOrder u)
-abbrev OneSeedFrac (F : Type) [Field F] := FractionRing (Polynomial F)
 def oneResidue {F : Type} [Field F] (a b c : F) : OneSeedFrac F :=
   let z := algebraMap (Polynomial F) (OneSeedFrac F) Polynomial.X
   algebraMap F (OneSeedFrac F) a * z /
@@ -1128,273 +1128,6 @@ open scoped Polynomial BigOperators
 variable {F ι κ : Type} [Field F] [Fintype ι] [DecidableEq ι] [Fintype κ]
 local notation "K" => P1_7_1_1.OneSeedFrac F
 local notation "φ" => algebraMap (Polynomial F) K
-private theorem clear_denominators (M : Matrix ι κ K) (e : ι ↪ κ)
-    (he : (M.submatrix id e).det ≠ 0) :
-    ∃ (A : Matrix ι κ (Polynomial F)) (b : K), b ≠ 0 ∧ A.map φ = b • M ∧
-      (A.submatrix id e).det ≠ 0 := by
-  classical
-  obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finite
-    (nonZeroDivisors (Polynomial F)) (fun p : ι × κ => M p.1 p.2)
-  choose a ha using hb
-  let A : Matrix ι κ (Polynomial F) := fun i j => a (i, j)
-  have hmap : A.map φ = φ b • M := by
-    apply Matrix.ext
-    intro i j
-    change φ (a (i, j)) = φ b * M i j
-    simpa only [Algebra.smul_def] using ha (i, j)
-  have hb0 : φ b ≠ 0 :=
-    fun h => (nonZeroDivisors.ne_zero b.property)
-      (IsFractionRing.injective (Polynomial F) K (h.trans (map_zero φ).symm))
-  refine ⟨A, φ b, hb0, hmap, ?_⟩
-  intro h
-  have hdet : φ (A.submatrix id e).det = (φ b • M.submatrix id e).det := by
-    rw [RingHom.map_det]
-    exact congrArg Matrix.det (congrArg (fun B : Matrix ι κ K => B.submatrix id e) hmap)
-  rw [h, map_zero, Matrix.det_smul] at hdet
-  exact (mul_ne_zero (pow_ne_zero _ hb0) he) hdet.symm
-theorem exists_split_rows (M : Matrix ι κ K)
-    (hM : ∃ e : ι ↪ κ, (M.submatrix id e).det ≠ 0) :
-    ∃ (Q : Matrix ι κ (Polynomial F)) (T : Matrix κ ι (Polynomial F)) (L : Matrix ι ι K),
-      Q * T = 1 ∧ M = L * Q.map φ := by
-  classical
-  obtain ⟨e, he⟩ := hM
-  obtain ⟨A, b, hb, hA, hminor⟩ := clear_denominators M e he
-  let N := LinearMap.range A.vecMulLinear
-  have hAi : Function.Injective A.vecMulLinear := by
-    intro x y hxy
-    apply Matrix.vecMul_injective_iff.mpr (Matrix.linearIndependent_rows_of_det_ne_zero hminor)
-    exact funext fun j => congrFun hxy (e j)
-  have hN : Module.finrank (Polynomial F) N = Fintype.card ι := by
-    rw [LinearMap.finrank_range_of_inj hAi, Module.finrank_pi]
-  obtain ⟨n, S⟩ := N.smithNormalForm (Pi.basisFun (Polynomial F) κ)
-  let re : ι ≃ Fin n := Fintype.equivOfCardEq (by
-    rw [← Module.finrank_eq_card_basis S.bN, hN])
-  let Q : Matrix ι κ (Polynomial F) := fun i => S.bM (S.f (re i))
-  let T : Matrix κ ι (Polynomial F) := fun j i => S.bM.coord (S.f (re i)) (Pi.single j 1)
-  have hQT : Q * T = 1 := by
-    apply Matrix.ext
-    intro i j
-    have hsum : (∑ k : κ, Q i k • (Pi.single k 1 : κ → (Polynomial F))) = Q i := by
-      funext k
-      simp [Finset.sum_apply, Pi.smul_apply, Pi.single_apply, mul_ite]
-    have hcoord := congrArg (S.bM.coord (S.f (re j))) hsum
-    simp only [map_sum, map_smul, smul_eq_mul] at hcoord
-    change (∑ k : κ, Q i k * S.bM.coord (S.f (re j)) (Pi.single k 1)) = _
-    rw [hcoord]
-    change S.bM.coord (S.f (re j)) (S.bM (S.f (re i))) = _
-    simp only [Module.Basis.coord_apply, Module.Basis.repr_self_apply, Matrix.one_apply,
-      EmbeddingLike.apply_eq_iff_eq]
-  have hrow (i : ι) : A i ∈ N := by
-    refine ⟨Pi.single i 1, ?_⟩
-    exact Matrix.single_one_vecMul i A
-  let W : Matrix ι ι (Polynomial F) := fun i j => S.bN.repr ⟨A i, hrow i⟩ (re j) * S.a (re j)
-  have hW : W * Q = A := by
-    apply Matrix.ext
-    intro i j
-    have hsum := S.bN.sum_repr ⟨A i, hrow i⟩
-    let l : N →ₗ[(Polynomial F)] (Polynomial F) := (LinearMap.proj j).comp N.subtype
-    have hc := congrArg l hsum
-    rw [Matrix.mul_apply, ← Equiv.sum_comp re.symm]
-    simpa only [l, map_sum, map_smul, LinearMap.comp_apply, LinearMap.proj_apply,
-      Submodule.subtype_apply, W, Q, S.snf, Equiv.apply_symm_apply, ← mul_assoc,
-      Pi.smul_apply, smul_eq_mul] using hc
-  refine ⟨Q, T, b⁻¹ • W.map φ, hQT, ?_⟩
-  have h := congrArg (fun B : Matrix ι κ (Polynomial F) => B.map φ) hW
-  rw [Matrix.map_mul, hA] at h
-  rw [Matrix.smul_mul, h, smul_smul, inv_mul_cancel₀ hb, one_smul]
-end
-end P1_7_1_1_2
-end
-section
-set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
-namespace P1_7_1_1_2
-noncomputable section
-open Polynomial Matrix
-open scoped Polynomial BigOperators
-variable {F ι κ : Type} [Field F] [Fintype ι] [DecidableEq ι] [Fintype κ]
-local notation "K" => P1_7_1_1.OneSeedFrac F
-local notation "φ" => algebraMap (Polynomial F) K
-def leadingRows (Q : Matrix ι κ (Polynomial F)) (d : ι → ℕ) : Matrix ι κ F :=
-  fun i j => (Q i j).coeff (d i)
-omit [Fintype ι] in
-private theorem no_zero_row {Q : Matrix ι κ (Polynomial F)} {T : Matrix κ ι (Polynomial F)}
-    (h : Q * T = 1) (p : ι) : Q p ≠ 0 := by
-  intro hp
-  have hpp := congrFun (congrFun h p) p
-  rw [Matrix.mul_apply, hp] at hpp
-  simp at hpp
-private theorem reduce_step (Q : Matrix ι κ (Polynomial F)) (T : Matrix κ ι (Polynomial F)) (d : ι → ℕ)
-    (hQT : Q * T = 1) (hdeg : ∀ r u, (Q r u).natDegree ≤ d r)
-    (hbad : ¬ LinearIndependent F (leadingRows Q d).row) :
-    ∃ (E : Matrix ι ι (Polynomial F)) (d' : ι → ℕ), IsUnit E.det ∧
-      (∀ r u, ((E * Q) r u).natDegree ≤ d' r) ∧ (∑ r, d' r) < ∑ r, d r := by
-  classical
-  rw [Fintype.linearIndependent_iff] at hbad
-  push Not at hbad
-  obtain ⟨a, ha, i, hi⟩ := hbad
-  let s := Finset.univ.filter (fun i => a i ≠ 0)
-  have hs : s.Nonempty := ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩⟩
-  obtain ⟨p, hp, hmax⟩ := s.exists_max_image d hs
-  have hap : a p ≠ 0 := (Finset.mem_filter.mp hp).2
-  have hle (r : ι) (hr : a r ≠ 0) : d r ≤ d p :=
-    hmax r (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr⟩)
-  let c (r : ι) : (Polynomial F) := C (a r) * (Polynomial.X (R := F)) ^ (d p - d r)
-  let E := (1 : Matrix ι ι (Polynomial F)).updateRow p c
-  have hc : c p = C (a p) := by simp [c]
-  have hE : IsUnit E.det := by
-    have hrow : (∑ k, c k • (1 : Matrix ι ι (Polynomial F)) k) = c := by
-      rw [← Matrix.vecMul_eq_sum, Matrix.vecMul_one]
-    change IsUnit ((1 : Matrix ι ι (Polynomial F)).updateRow p c).det
-    rw [← hrow, Matrix.det_updateRow_sum, Matrix.det_one, smul_eq_mul, mul_one, hc]
-    exact (isUnit_iff_ne_zero.mpr hap).map C
-  have hform : E * Q = Q.updateRow p (∑ r, c r • Q r) := by
-    change (1 : Matrix ι ι (Polynomial F)).updateRow p c * Q = _
-    rw [Matrix.updateRow_mul, Matrix.one_mul, Matrix.vecMul_eq_sum]
-  have hbound (u : κ) : ((E * Q) p u).natDegree ≤ d p := by
-    rw [hform, Matrix.updateRow_self, Finset.sum_apply]
-    apply Polynomial.natDegree_sum_le_of_forall_le
-    intro r _
-    by_cases hz : a r = 0
-    · simp [c, hz]
-    · have hr := hle r hz
-      change ((C (a r) * (Polynomial.X (R := F)) ^ (d p - d r)) * Q r u).natDegree ≤ _
-      rw [mul_assoc]
-      have hm : ((Polynomial.X (R := F)) ^ (d p - d r) * Q r u).natDegree ≤
-          (d p - d r) + d r :=
-        Polynomial.natDegree_mul_le_of_le (Polynomial.natDegree_X_pow_le _) (hdeg r u)
-      exact (Polynomial.natDegree_C_mul_le _ _).trans (hm.trans (by omega))
-  have hcoeff (u : κ) : ((E * Q) p u).coeff (d p) = 0 := by
-    rw [hform, Matrix.updateRow_self, Finset.sum_apply, Polynomial.finsetSum_coeff]
-    have hA := congrFun ha u
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hA
-    rw [← hA]
-    apply Finset.sum_congr rfl
-    intro r _
-    change ((C (a r) * (Polynomial.X (R := F)) ^ (d p - d r)) * Q r u).coeff (d p) =
-      a r * (Q r u).coeff (d r)
-    rw [mul_assoc, Polynomial.coeff_C_mul]
-    by_cases hz : a r = 0
-    · simp [hz]
-    · congr 1
-      have hr := hle r hz
-      have heq : d r + (d p - d r) = d p := by omega
-      exact (congrArg (((Polynomial.X (R := F)) ^ (d p - d r) * Q r u).coeff) heq.symm).trans
-        (Polynomial.coeff_X_pow_mul _ _ _)
-  have hpos : 0 < d p := by
-    by_contra! hp0
-    have heq : d p = 0 := Nat.eq_zero_of_le_zero hp0
-    have hright : (E * Q) * (T * E⁻¹) = 1 := by
-      rw [Matrix.mul_assoc E, ← Matrix.mul_assoc Q, hQT, Matrix.one_mul,
-        Matrix.mul_nonsing_inv _ hE]
-    apply no_zero_row hright p
-    funext u
-    have hdeg0 : ((E * Q) p u).natDegree ≤ 0 := heq ▸ hbound u
-    have hz : ((E * Q) p u).coeff 0 = 0 := heq ▸ hcoeff u
-    change ((E * Q) p u) = 0
-    rw [Polynomial.eq_C_of_natDegree_le_zero hdeg0, hz, map_zero]
-  let d' := Function.update d p (d p - 1)
-  refine ⟨E, d', hE, ?_, ?_⟩
-  · intro r u
-    by_cases hr : r = p
-    · subst r
-      change ((E * Q) p u).natDegree ≤ Function.update d p (d p - 1) p
-      rw [Function.update_self]
-      exact Polynomial.natDegree_le_pred (hbound u) (hcoeff u)
-    · rw [hform, Matrix.updateRow_ne hr]
-      change (Q r u).natDegree ≤ Function.update d p (d p - 1) r
-      rw [Function.update_of_ne hr]
-      exact hdeg r u
-  · apply Finset.sum_lt_sum
-    · intro r _
-      by_cases hr : r = p
-      · simp [d', hr]
-      · simp [d', Function.update_of_ne hr]
-    · exact ⟨p, Finset.mem_univ p, by simpa [d'] using Nat.sub_lt hpos (by decide : 0 < 1)⟩
-theorem exists_reduced_rows (M : Matrix ι κ K)
-    (hM : ∃ (Q : Matrix ι κ (Polynomial F)) (T : Matrix κ ι (Polynomial F)) (L : Matrix ι ι K),
-      Q * T = 1 ∧ M = L * Q.map φ) :
-    ∃ (Q : Matrix ι κ (Polynomial F)) (T : Matrix κ ι (Polynomial F)) (L : Matrix ι ι K) (d : ι → ℕ),
-      Q * T = 1 ∧ M = L * Q.map φ ∧
-      (∀ r u, (Q r u).natDegree ≤ d r) ∧ LinearIndependent F (leadingRows Q d).row := by
-  classical
-  let P (n : ℕ) :=
-    ∃ (Q : Matrix ι κ (Polynomial F)) (T : Matrix κ ι (Polynomial F)) (L : Matrix ι ι K) (d : ι → ℕ),
-      Q * T = 1 ∧ M = L * Q.map φ ∧ (∀ r u, (Q r u).natDegree ≤ d r) ∧ (∑ r, d r) = n
-  have hP : ∃ n, P n := by
-    obtain ⟨Q, T, L, hQT, hL⟩ := hM
-    let d (i : ι) := Finset.univ.sup (fun u : κ => (Q i u).natDegree)
-    exact ⟨_, Q, T, L, d, hQT, hL, fun r u => Finset.le_sup (f := fun v : κ => (Q r v).natDegree) (Finset.mem_univ u), rfl⟩
-  obtain ⟨Q, T, L, d, hQT, hL, hdeg, hn⟩ := Nat.find_spec hP
-  refine ⟨Q, T, L, d, hQT, hL, hdeg, ?_⟩
-  by_contra hbad
-  obtain ⟨E, d', hE, hdeg', hlt⟩ := reduce_step Q T d hQT hdeg hbad
-  let V := E⁻¹
-  have hEV : E * V = 1 := Matrix.mul_nonsing_inv _ hE
-  have hVE : V * E = 1 := Matrix.nonsing_inv_mul _ hE
-  have hnew : P (∑ i, d' i) := by
-    refine ⟨E * Q, T * V, L * V.map φ, d', ?_, ?_, hdeg', rfl⟩
-    · rw [Matrix.mul_assoc E, ← Matrix.mul_assoc Q, hQT, Matrix.one_mul, hEV]
-    · rw [Matrix.map_mul, Matrix.mul_assoc L, ← Matrix.mul_assoc (V.map φ),
-        ← Matrix.map_mul, hVE, Matrix.map_one _ (map_zero φ) (map_one φ),
-        Matrix.one_mul, hL]
-  exact (not_lt_of_ge (Nat.find_min' hP hnew)) (hn ▸ hlt)
-end
-end P1_7_1_1_2
-end
-section
-set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
-namespace P1_7_1_1_2
-noncomputable section
-open Polynomial Matrix
-open scoped Polynomial BigOperators
-variable {F ι κ : Type} [Field F] [Fintype ι] [DecidableEq ι] [Fintype κ]
-local notation "K" => P1_7_1_1.OneSeedFrac F
-local notation "φ" => algebraMap (Polynomial F) K
-omit [Fintype ι] in
-private theorem coeff_weighted_prod {s : Finset ι} (p : ι → (Polynomial F)) (d : ι → ℕ)
-    (h : ∀ i ∈ s, (p i).natDegree ≤ d i) :
-    (∏ i ∈ s, p i).coeff (∑ i ∈ s, d i) = ∏ i ∈ s, (p i).coeff (d i) := by
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    rw [Finset.prod_insert hi, Finset.sum_insert hi, Finset.prod_insert hi,
-      Polynomial.coeff_mul_add_eq_of_natDegree_le (h i (Finset.mem_insert_self _ _))]
-    · exact congrArg ((p i).coeff (d i) * ·) (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-    · exact (Polynomial.natDegree_prod_le _ _).trans
-        (Finset.sum_le_sum fun j hj => h j (Finset.mem_insert_of_mem hj))
-theorem exists_full_minor (B : Matrix ι κ F) (hB : LinearIndependent F B.row) :
-    ∃ e : ι ↪ κ, (B.submatrix id e).det ≠ 0 := by
-  classical
-  have hr : B.rank = Fintype.card ι := by
-    rw [Matrix.rank_eq_finrank_span_row, finrank_span_eq_card hB]
-  obtain ⟨α, a, ha, hspan, hli⟩ := exists_linearIndependent' F B.col
-  let : Finite α := Finite.of_injective a ha
-  let : Fintype α := Fintype.ofFinite α
-  have hc : Fintype.card ι = Fintype.card α := by
-    rw [← finrank_span_eq_card hli, hspan, ← Matrix.rank_eq_finrank_span_cols, hr]
-  let u := Fintype.equivOfCardEq hc
-  let e : ι ↪ κ := u.toEmbedding.trans ⟨a, ha⟩
-  have hli' : LinearIndependent F (B.submatrix id e).col := hli.comp u u.injective
-  exact ⟨e, ((Matrix.isUnit_iff_isUnit_det _).mp
-    (Matrix.linearIndependent_cols_iff_isUnit.mp hli')).ne_zero⟩
-theorem exists_minor_of_degree_sum (Q : Matrix ι κ (Polynomial F)) (d : ι → ℕ)
-    (hdeg : ∀ r u, (Q r u).natDegree ≤ d r)
-    (hlead : LinearIndependent F (leadingRows Q d).row) :
-    ∃ e : ι ↪ κ, (Q.submatrix id e).det ≠ 0 ∧ (∑ r, d r) ≤ (Q.submatrix id e).det.natDegree := by
-  obtain ⟨e, he⟩ := exists_full_minor (leadingRows Q d) hlead
-  have hcoeff :
-      (Q.submatrix id e).det.coeff (∑ r, d r) = ((leadingRows Q d).submatrix id e).det := by
-    rw [← Matrix.det_transpose (Q.submatrix id e), ← Matrix.det_transpose ((leadingRows Q d).submatrix id e),
-      Matrix.det_apply', Matrix.det_apply', Polynomial.finsetSum_coeff]
-    apply Finset.sum_congr rfl
-    intro σ _
-    rw [← map_intCast (C : F →+* (Polynomial F)), Polynomial.coeff_C_mul]
-    simp only [Matrix.transpose_apply, Matrix.submatrix_apply, id_eq, leadingRows]
-    rw [coeff_weighted_prod _ d (fun i _ => hdeg i (e (σ i)))]
-  have hne : (Q.submatrix id e).det.coeff (∑ r, d r) ≠ 0 := hcoeff.trans_ne he
-  exact ⟨e, fun hz => hne (by rw [hz, Polynomial.coeff_zero]), Polynomial.le_natDegree_of_ne_zero hne⟩
 private theorem det_rectangular_mul {R : Type} [CommRing R]
     (Q : Matrix ι κ R) (T : Matrix κ ι R) :
     (Q * T).det = ∑ f : ι → κ, (∏ j, T (f j) j) * (Q.submatrix id f).det := by
@@ -2806,4 +2539,27 @@ end P3_7_1
 end
 end Merged_GoldBranch7N1
 end Merged_HighCore82258Source
+end
+
+section
+section Merged_KoalaRectAxes
+namespace KoalaRectAxes
+open KoalaRect (area rectDebit rectGain rectSlots)
+open K1_14 (Shape)
+def swap (u : Fin 2 → ℕ) : Fin 2 → ℕ := ![u 1, u 0]
+@[simp] theorem swap_zero (u : Fin 2 → ℕ) : swap u 0 = u 1 := rfl
+@[simp] theorem swap_one (u : Fin 2 → ℕ) : swap u 1 = u 0 := rfl
+theorem slots_swap (u d : Fin 2 → ℕ) (r : ℕ) :
+    rectSlots (swap u) (swap d) r = rectSlots u d r := by
+  simp only [rectSlots, swap_zero, swap_one]
+  exact Nat.mul_comm _ _
+theorem debit_swap (h nodes moment : ℕ) (u : Fin 2 → ℕ) :
+    rectDebit h nodes moment (swap u) = rectDebit h nodes moment u := by
+  simp only [rectDebit, area, swap_zero, swap_one]
+  ring
+theorem gain_swap (A h : ℕ) (s : Shape) (E : ℕ) (u d : Fin 2 → ℕ) :
+    rectGain A h s E (swap u) (swap d) = rectGain A h s E u d := by
+  simp only [rectGain, slots_swap]
+end KoalaRectAxes
+end Merged_KoalaRectAxes
 end

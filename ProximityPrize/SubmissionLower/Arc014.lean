@@ -131,19 +131,19 @@ theorem Derived.total (h : Derived d R S) (hR : R.totalDegree ≤ w₀) :
   | up h i ih => exact dr_cap d _ _ WeightCap.one (after_one i) ih
 
 theorem PolyBox.short (h : PolyBox k w₀ R)
-    (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 198) : ShortEq k R := by
+    (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 209) : ShortEq k R := by
   obtain ⟨F,rfl,hF⟩ := h.descent
   have hf : F.support = (MvPolynomial.map ν F).support :=
     (support_map_of_injective _ (IsFractionRing.injective ..)).symm
-  have hm (i) (hi : i ∈ F.support) : Finsupp.degree i ≤ 198 :=
+  have hm (i) (hi : i ∈ F.support) : Finsupp.degree i ≤ 209 :=
     (le_totalDegree (hf ▸ hi)).trans ht
-  refine ⟨F,792,1128000000,⟨?_,?_⟩,by decide,rfl⟩
+  refine ⟨F,836,1128000000,⟨?_,?_⟩,by decide,rfl⟩
   · intro i hi
     have he := hm i hi
     have hw' := hF i
     omega
   · intro i hi
-    have ht' : WeightCap Fin.val (198*3) (MvPolynomial.map ν F) :=
+    have ht' : WeightCap Fin.val (209*3) (MvPolynomial.map ν F) :=
       (weight_ordinary (k:=3) (fun j : Coord => by omega) _).mono
         (Nat.mul_le_mul_right _ ht)
     have hx := ht' i (hf ▸ hi)
@@ -151,7 +151,7 @@ theorem PolyBox.short (h : PolyBox k w₀ R)
     omega
 
 theorem Derived.short (h : Derived d R S) (hd : NaturalDeriv k d)
-    (hR : PolyBox k w₀ R) (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 198) :
+    (hR : PolyBox k w₀ R) (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 209) :
     ShortEq k S := (h.polyBox hd hR).short hw (h.total ht)
 
 end Aster71
@@ -312,11 +312,11 @@ theorem JetData.solid [CharP E 2130706433]
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
     (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hQ : Law R 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(w₀-3)+1 ≤ v₀)
-    (hi : 3 ∈ R.vars) (bmax : b₀ ≤ 198) (hq : Prime R)
+    (hi : 3 ∈ R.vars) (bmax : b₀ ≤ 209) (hq : Prime R)
     (hR : PolyBox k h₀ R) (h₀' : h₀ ≤ 1100000000)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧ ShortEq k F ∧
       ∀ z ∈ T, eval (j₀ z) F = 0) :
-    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7744000000/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7630000000/(l:ℚ)^2) := by
   obtain ⟨F,hF,hF',hS,hFs⟩ := haux
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   have hc := hr.bounds.2.2.2.1
@@ -1133,7 +1133,7 @@ open Projection
 variable {G : Graph E} {c : ℚ}
 
 theorem Bounded.test [CharP E p] [Infinite E] (h : G.Bounded s v)
-    (hB : B.S = four s) (hv : B.T = three v) (hs : s ≤ 17)
+    (hB : B.S = four s) (hv : B.T = three v) (hs : s ≤ 18)
     (h₀ : 2000000 < p)
     (hh : Heavy B P T j s v l c r.graph)
     (hr : r.Valid basis.d) (hn : 2*r.x ≤ n)
@@ -1153,12 +1153,12 @@ theorem Bounded.test [CharP E p] [Infinite E] (h : G.Bounded s v)
   have hp : (Projection.base P).IsPrime := Ideal.comap_isPrime _ _
   obtain ⟨q,_,he⟩ := prime_surface hp hq
   obtain ⟨hd,hx,hx',_,_,_,hg,_⟩ := hr.bounds
-  by_cases hdeg : q.totalDegree ≤ 30000
+  by_cases hdeg : q.totalDegree ≤ 31500
   · apply h.extend hh.prime hG hu he
     have hw : 0 < s := (h.pos.trans_le h.wide)
     have hv' := h.pos
-    have hcost : Tariff B s v (Projection.lower E q) 60000 := by
-      have hb : (Projection.lower E q).totalDegree ≤ 30000 := (totalDegree_rename_le _ _).trans hdeg
+    have hcost : Tariff B s v (Projection.lower E q) 63000 := by
+      have hb : (Projection.lower E q).totalDegree ≤ 31500 := (totalDegree_rename_le _ _).trans hdeg
       constructor
       · rw [hB]
         exact (weight_ordinary (k:=s) (fun i => by fin_cases i <;> simp [four] <;> omega) _).mono

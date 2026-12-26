@@ -15,6 +15,11 @@ import ProximityPrize.SubmissionLower.PayBlock13
 import ProximityPrize.SubmissionLower.PayBlock14
 import ProximityPrize.SubmissionLower.PayBlock15
 import ProximityPrize.SubmissionLower.PayBlock16
+import ProximityPrize.SubmissionLower.PayBlock17
+import ProximityPrize.SubmissionLower.PayBlock18
+import ProximityPrize.SubmissionLower.PayBlock19
+import ProximityPrize.SubmissionLower.PayBlock20
+import ProximityPrize.SubmissionLower.PayBlock21
 import ProximityPrize.SubmissionLower.Arc115
 set_option autoImplicit false
 set_option Elab.async true
@@ -53,6 +58,16 @@ def pickpay26 : {V : Trial // V.Checked} := ⟨pay26,Passpay26.valid⟩
 def pickpay27 : {V : Trial // V.Checked} := ⟨pay27,Passpay27.valid⟩
 def pickpay28 : {V : Trial // V.Checked} := ⟨pay28,Passpay28.valid⟩
 def pickpay29 : {V : Trial // V.Checked} := ⟨pay29,Passpay29.valid⟩
+def pickpay30 : {V : Trial // V.Checked} := ⟨pay30,Passpay30.valid⟩
+def pickpay31 : {V : Trial // V.Checked} := ⟨pay31,Passpay31.valid⟩
+def pickpay32 : {V : Trial // V.Checked} := ⟨pay32,Passpay32.valid⟩
+def pickpay33 : {V : Trial // V.Checked} := ⟨pay33,Passpay33.valid⟩
+def pickpay34 : {V : Trial // V.Checked} := ⟨pay34,Passpay34.valid⟩
+def pickpay35 : {V : Trial // V.Checked} := ⟨pay35,Passpay35.valid⟩
+def pickpay36 : {V : Trial // V.Checked} := ⟨pay36,Passpay36.valid⟩
+def pickpay37 : {V : Trial // V.Checked} := ⟨pay37,Passpay37.valid⟩
+def pickpay38 : {V : Trial // V.Checked} := ⟨pay38,Passpay38.valid⟩
+def pickpay39 : {V : Trial // V.Checked} := ⟨pay39,Passpay39.valid⟩
 def picklastOf0 : {V : Trial // goodLast V} := ⟨lastOf0,PasslastOf0.valid,by decide +kernel⟩
 def picklastOf1 : {V : Trial // goodLast V} := ⟨lastOf1,PasslastOf1.valid,by decide +kernel⟩
 def picklastOf2 : {V : Trial // goodLast V} := ⟨lastOf2,PasslastOf2.valid,by decide +kernel⟩
@@ -63,26 +78,28 @@ def picklastOf6 : {V : Trial // goodLast V} := ⟨lastOf6,PasslastOf6.valid,by d
 def picklastOf7 : {V : Trial // goodLast V} := ⟨lastOf7,PasslastOf7.valid,by decide +kernel⟩
 def picklastOf8 : {V : Trial // goodLast V} := ⟨lastOf8,PasslastOf8.valid,by decide +kernel⟩
 def day (b u : ℕ) : {V : Trial // V.Checked} :=
-  if u=5 then (if b≤6 then pickpay00 else if b≤8 then pickpay01 else if b≤13 then pickpay02 else pickpay03) else
-  if u=6 then (if b≤3 then pickpay07 else if b≤5 then pickpay08 else if b≤6 then pickpay09 else if b≤7 then pickpay10 else if b≤8 then pickpay11 else if b≤12 then pickpay12 else if b≤13 then pickpay13 else if b≤15 then pickpay14 else if b≤16 then pickpay15 else pickpay16) else
-  if u=7 then (if b≤10 then pickpay22 else if b≤12 then pickpay23 else pickpay24) else
-  if u=8 then (if b≤3 then pickpay25 else if b≤12 then pickpay26 else pickpay27) else
-  if u=9 then (pickpay28) else (pickpay29)
+  if u=5 then (if b≤6 then pickpay00 else if b≤11 then pickpay01 else if b≤13 then pickpay02 else if b≤18 then pickpay03 else pickpay04) else
+  if u=6 then (if b≤3 then pickpay10 else if b≤4 then pickpay11 else if b≤5 then pickpay12 else if b≤6 then pickpay13 else if b≤7 then pickpay14 else if b≤8 then pickpay15 else if b≤9 then pickpay16 else if b≤10 then pickpay17 else if b≤11 then pickpay18 else if b≤12 then pickpay19 else if b≤13 then pickpay20 else if b≤14 then pickpay21 else if b≤15 then pickpay22 else if b≤16 then pickpay23 else if b≤19 then pickpay24 else pickpay25) else
+  if u=7 then (if b≤7 then pickpay29 else if b≤14 then pickpay30 else if b≤16 then pickpay31 else if b≤19 then pickpay32 else pickpay33) else
+  if u=8 then (if b≤11 then pickpay34 else pickpay35) else
+  if u=9 then (if b≤4 then pickpay36 else if b≤12 then pickpay37 else pickpay38) else
+  (pickpay39)
 def encore (b u : ℕ) : {V : Trial // V.Checked} :=
-  if u=5 then (if b≤6 then pickpay00 else if b≤8 then pickpay01 else if b≤9 then pickpay02 else if b≤11 then pickpay04 else if b≤13 then pickpay05 else if b≤14 then pickpay06 else pickpay03) else
-  if u=6 then (if b≤2 then pickpay17 else if b≤3 then pickpay07 else if b≤5 then pickpay08 else if b≤6 then pickpay09 else if b≤7 then pickpay10 else if b≤8 then pickpay11 else if b≤9 then pickpay18 else if b≤10 then pickpay19 else if b≤11 then pickpay20 else if b≤12 then pickpay21 else if b≤13 then pickpay13 else if b≤15 then pickpay14 else if b≤16 then pickpay15 else pickpay16) else
-  if u=7 then (if b≤10 then pickpay22 else if b≤12 then pickpay23 else pickpay24) else
-  if u=8 then (if b≤3 then pickpay25 else if b≤12 then pickpay26 else pickpay27) else
-  if u=9 then (pickpay28) else (pickpay29)
+  if u=5 then (if b≤6 then pickpay00 else if b≤9 then pickpay01 else if b≤10 then pickpay05 else if b≤11 then pickpay06 else if b≤12 then pickpay07 else if b≤13 then pickpay08 else if b≤14 then pickpay09 else if b≤18 then pickpay03 else pickpay04) else
+  if u=6 then (if b≤3 then pickpay10 else if b≤4 then pickpay11 else if b≤5 then pickpay12 else if b≤6 then pickpay13 else if b≤7 then pickpay14 else if b≤8 then pickpay26 else if b≤9 then pickpay27 else if b≤10 then pickpay28 else if b≤11 then pickpay18 else if b≤12 then pickpay19 else if b≤13 then pickpay20 else if b≤14 then pickpay21 else if b≤15 then pickpay22 else if b≤16 then pickpay23 else if b≤19 then pickpay24 else pickpay25) else
+  if u=7 then (if b≤7 then pickpay29 else if b≤14 then pickpay30 else if b≤16 then pickpay31 else if b≤19 then pickpay32 else pickpay33) else
+  if u=8 then (if b≤11 then pickpay34 else pickpay35) else
+  if u=9 then (if b≤4 then pickpay36 else if b≤12 then pickpay37 else pickpay38) else
+  (pickpay39)
 def dusk (extra : Bool) (x y b u : ℕ) : {V : Trial // goodLast V} :=
-  if y=6 ∧ x=8 ∧ b=10 ∧ u=11 then picklastOf4 else
-  if extra ∧ y=6 ∧ 9≤x ∧ x≤11 ∧ b=15 ∧ u=10 then picklastOf5 else
-  if extra ∧ y=6 ∧ 9≤x ∧ x≤11 ∧ b=16 ∧ u=10 then picklastOf6 else
-  if extra ∧ y=6 ∧ u=9 ∧ ((b=21 ∧ x=12) ∨ (b=22 ∧ 11≤x ∧ x≤12)) then picklastOf7 else
-  if y=6 ∧ x=16 ∧ b=23 ∧ u=9 then picklastOf8 else
-  if 16≤b ∧ 9≤u then picklastOf0 else
-  if 9≤u then picklastOf1 else
-  if 18≤b then picklastOf3 else picklastOf2
+  if extra ∧ y=5 ∧ u=10 ∧ b=20 then picklastOf0 else
+  if y=6 ∧ u=11 ∧ b=15 ∧ x≤9 then picklastOf1 else
+  if extra ∧ y=5 ∧ u=10 ∧ b=19 then picklastOf2 else
+  if y=6 ∧ u=11 ∧ b=14 ∧ x≤8 then picklastOf3 else
+  if u=8 ∨ (y=5 ∧ x=19) then picklastOf4 else
+  if b<13 ∧ u≤10 then picklastOf5 else
+  if b<13 then picklastOf6 else
+  if u=9 then picklastOf7 else picklastOf8
 
 def night (extra : Bool) (b u e v : ℕ) : Trial := (dusk extra b u (b+e) (u+v)).val
 def shortI (V : Trial) := limits V (fun e v => decide (v≤12 ∧ e≤broad.limit v)) = true
@@ -96,10 +113,11 @@ def schedule (b u : ℕ) :=
   passesI (day b u).val (night false b u) b u (middle b u) (primary.price u) = true ∧
   shortI (day b u).val ∧ event b u ∧
   (u=5 → graphI b u (income b u) (decide (b≤14))) ∧
-  Below b u (198+b) (85+u) (income b u)
+  Below b u (209+b) (90+u) (income b u)
 instance {b u : ℕ} : Decidable (schedule b u) := by unfold schedule; infer_instance
-theorem priced5 {b : ℕ} (hl : 2 ≤ b) (hu : b ≤ 18) : schedule b 5 := by
+theorem priced5 {b : ℕ} (hl : 2 ≤ b) (hu : b ≤ 19) : schedule b 5 := by
   interval_cases b
+  · decide +kernel
   · decide +kernel
   · decide +kernel
   · decide +kernel
@@ -139,8 +157,9 @@ theorem priced6 {b : ℕ} (hl : 2 ≤ b) (hu : b ≤ 21) : schedule b 6 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-theorem priced7 {b : ℕ} (hl : 3 ≤ b) (hu : b ≤ 22) : schedule b 7 := by
+theorem priced7 {b : ℕ} (hl : 3 ≤ b) (hu : b ≤ 23) : schedule b 7 := by
   interval_cases b
+  · decide +kernel
   · decide +kernel
   · decide +kernel
   · decide +kernel
@@ -210,8 +229,21 @@ theorem priced9 {b : ℕ} (hl : 3 ≤ b) (hu : b ≤ 25) : schedule b 9 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-theorem priced10 {b : ℕ} (hl : 16 ≤ b) (hu : b ≤ 20) : schedule b 10 := by
+theorem priced10 {b : ℕ} (hl : 6 ≤ b) (hu : b ≤ 23) : schedule b 10 := by
   interval_cases b
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
   · decide +kernel
   · decide +kernel
   · decide +kernel

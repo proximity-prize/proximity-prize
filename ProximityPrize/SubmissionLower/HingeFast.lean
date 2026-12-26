@@ -30,7 +30,34 @@ def antiderivative (w m r : ℤ) : ℤ :=
   (r+2)*(r+4)*(40*m^2*r+60*m^2+10*m*r^2-40*m*r*w+60*m*r-60*m*w+60*m+
     28*r^3-30*r^2*w+97*r^2+20*r*w^2-60*r*w+54*r+30*w^2)
 
-def rebate (w p m : ℕ) := atEnd w p (antiderivative w m) / 80
+/-- The polynomial at the lower endpoint vanishes at -2. At -1 the
+remaining term is quadratic. Both cases use a single final subtraction. -/
+def residualFee (w p m : ℕ) : ℤ :=
+  if 2*(p+1)≤w then
+    let r := w-2*(p+1)
+    let a := (r+2)*(r+4)
+    let u := w%2
+    let positive := a*(40*m*m*r+60*m*m+10*m*r*r+60*m*r+60*m+28*r*r*r+
+      97*r*r+20*r*w*w+54*r+30*w*w) + u*60*m*w
+    let negative := a*(40*m*r*w+60*m*w+30*r*r*w+60*r*w) +
+      u*15*(4*m*m+2*m+2*w*w+6*w+3)
+    (positive:ℤ)-negative
+  else 0
+
+theorem residualFee_eq (hp : 2*p≤w) (m : ℕ) :
+    residualFee w p m = atEnd w p (antiderivative w m) := by
+  unfold residualFee atEnd
+  split
+  next hk =>
+    dsimp only
+    rw [show (w:ℤ)-2*(p:ℤ)-2 = ↑(w-2*(p+1)) by omega,
+      show (w:ℤ)-2*↑(w/2:ℕ)-2=↑(w%2)-2 by omega]
+    unfold antiderivative
+    rcases (show w%2=0 ∨ w%2=1 by omega) with h|h <;> rw [h] <;> push_cast <;> ring
+  next hk =>
+    rw [show p=w/2 by omega,sub_self]
+
+def rebate (w p m : ℕ) := residualFee w p m / 80
 
 theorem rebate_eq (hp : 2*p≤w) (m : ℕ) : rebate w p m = refund w p m := by
   have h : 80*refund w p m=atEnd w p (antiderivative w m) := by
@@ -40,12 +67,30 @@ theorem rebate_eq (hp : 2*p≤w) (m : ℕ) : rebate w p m = refund w p m := by
       push_cast
       unfold stepPoly antiderivative
       ring) hp
-  rw [rebate,←h]
+  rw [rebate,residualFee_eq hp,←h]
   omega
 
 def tower (w p : ℕ) := ∑ i ∈ range (w/2-p),triangle (w-2*(p+1+i)+1)
 def rowPoly (r : ℤ) := (r+2)*(r+4)*(2*r+3)
-def rows (w p : ℕ) := (atEnd w p rowPoly / 24).toNat
+def rowTotal (w p : ℕ) : ℤ :=
+  if 2*(p+1)≤w then
+    let r := w-2*(p+1)
+    (↑((r+2)*(r+4)*(2*r+3)):ℤ) - ↑(3*(w%2))
+  else 0
+
+theorem rowTotal_eq (hp : 2*p≤w) : rowTotal w p = atEnd w p rowPoly := by
+  unfold rowTotal atEnd
+  split
+  next hk =>
+    dsimp only
+    rw [show (w:ℤ)-2*(p:ℤ)-2 = ↑(w-2*(p+1)) by omega,
+      show (w:ℤ)-2*↑(w/2:ℕ)-2=↑(w%2)-2 by omega]
+    unfold rowPoly
+    rcases (show w%2=0 ∨ w%2=1 by omega) with h|h <;> rw [h] <;> push_cast <;> ring
+  next hk =>
+    rw [show p=w/2 by omega,sub_self]
+
+def rows (w p : ℕ) := (rowTotal w p / 24).toNat
 def tri (n : ℕ) := n*(n+1)/2
 
 theorem tri_eq (n : ℕ) : tri n = triangle n := by
@@ -63,6 +108,6 @@ theorem rows_eq (hp : 2*p≤w) : rows w p = tower w p := by
     rw [show (24:ℤ)=12*2 by rfl,mul_assoc,hu]
     unfold rowPoly
     ring
-  rw [rows,←h]
+  rw [rows,rowTotal_eq hp,←h]
   omega
 end Aster71.Hinge

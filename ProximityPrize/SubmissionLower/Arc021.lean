@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.RayReport
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc020
 import Mathlib.Algebra.Polynomial.Homogenize
@@ -131,9 +132,9 @@ theorem index_factor (hr : R ≠ 0) (h : H ∣ R) : index H ≤ index R := by
 structure Seed (f : Family) (y : K → Coord → E)
     (R : MvPolynomial Coord (Polynomial k)) : Prop where
   ne : R ≠ 0
-  degree : R.totalDegree ≤ 198
-  order : index R ≤ 85
-  height : altitude 132001 R < 147*178402
+  degree : R.totalDegree ≤ 209
+  order : index R ≤ 90
+  height : altitude 132029 R < 155*178392
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
   count : 245700000000000000 = f.labels.card
 
@@ -154,16 +155,16 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 132001 H < 147*178402 :=
+theorem short_height (hr : Seed f y R) : altitude 132029 H < 155*178392 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (147*178402) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (155*178392) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
-theorem degree (hr : Seed f y R) : H.totalDegree ≤ 198 :=
+theorem degree (hr : Seed f y R) : H.totalDegree ≤ 209 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
-theorem bound (hr : Seed f y R) : index H ≤ 85 :=
+theorem bound (hr : Seed f y R) : index H ≤ 90 :=
   (index_factor hr.ne h.divides).trans hr.order
 
 theorem short (hr : Seed f y R) : ShortEq k (toE H) :=
@@ -1026,7 +1027,7 @@ theorem asNat_eq {x : Note} (h : tone x=(n:ℤ)) : asNat x=n := by
   omega
 
 def costFast (a w m : ℕ) :=
-  asNat (blend (report 4 mainNet m w) (invert (report 6 tailNet w (w+m-a))))
+  asNat (blend (evalMain m w) (invert (evalTail w (w+m-a))))
 
 theorem cost_fast (ha : w ≤ a) (m : ℕ) :
     Contact.cost a w w m = costFast a w m := by
@@ -1036,7 +1037,7 @@ theorem cost_fast (ha : w ≤ a) (m : ℕ) :
     Frame.read tail_valid tail_passed w (w+m-a)
   symm
   apply asNat_eq
-  rw [tone_blend,tone_invert,cost_series ha,hg,hy,sub_eq_add_neg]
+  rw [tone_blend,tone_invert,evalMain_eq,evalTail_eq,cost_series ha,hg,hy,sub_eq_add_neg]
 
 theorem primary_cost : Contact.cost 7619 3284 3284 5684 = 9479105921458166 := by
   rewrite [cost_fast (by decide)]

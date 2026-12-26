@@ -1,4 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.LegacyPart059
 import ProximityPrize.SubmissionLower.LegacyPart063
 
 set_option Elab.async false
@@ -10,7 +11,7 @@ set_option autoImplicit false
 namespace CoreMode0Hodge7000
 open SurfaceAtlas7000 SurfaceBlowup7000 PointBlowup7000 SurfaceInter7000 SurfaceCanonical7000
 open CurveFiberDeg7000 TameJung7000 P2CechHodge7000
-open BranchContactCore7000 BranchContactHoriz7000 BranchContact7000 MobileSystem7000
+open BranchContactCore7000 BranchContactHoriz7000 MobileSystem7000
 open scoped BigOperators Classical Polynomial
 noncomputable section
 variable {C K : Type*} [Field C] [IsAlgClosed C] [Field K] [Algebra C K]

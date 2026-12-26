@@ -233,8 +233,6 @@ set_option maxHeartbeats 600000
 namespace Koala73
 open Finset
 noncomputable section
-def srcCost (d W B L K : ℕ) :=
-  ∑ q ∈ range (B+1), (slice d q W).card * (L-K*q)
 end
 def sumNat (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
@@ -269,16 +267,11 @@ theorem tableOK_of_check {U : ℕ → ℕ → ℕ} {D V : ℕ} (h : tableCheck U
     exact beq_iff_eq.mp (allNat_get (allNat_get h.2 d hd) v (by omega))
 def fastCard (U : ℕ → ℕ → ℕ) (d q W : ℕ) :=
   readBox U d q (W+1) - readBox U d q W
-def fastSource (U : ℕ → ℕ → ℕ) (d W B L K : ℕ) :=
-  sumNat (fun q => fastCard U d q W * (L-K*q)) (B+1)
 variable {U : ℕ → ℕ → ℕ} {d W V B m : ℕ}
 lemma fastCard_eq (hu : TableOK U d V) (hW : W < V) (q : ℕ) :
     fastCard U d q W = (slice d q W).card := by
   rw [fastCard,hu.read _ _ _ le_rfl hW,hu.read _ _ _ le_rfl hW.le,mass_succ]
   omega
-lemma fastSource_eq (hu : TableOK U d V) (hW : W < V) (B L K : ℕ) :
-    fastSource U d W B L K = srcCost d W B L K := by
-  simp only [fastSource,sumNat_eq,fastCard_eq hu hW,srcCost]
 end Koala73
 end
 
@@ -326,10 +319,6 @@ theorem expOf_injOn (d W B : ℕ) (h : ℕ → Jet d → ℕ) :
   subst f y
   rw [←hq,←hr]
 def source (d W B L K : ℕ) := (inSet d W B (fun q _ => L-K*q)).image expOf
-theorem source_card (d W B L K : ℕ) :
-    (source d W B L K).card = srcCost d W B L K := by
-  rw [source,card_image_iff.mpr (expOf_injOn _ _ _ _)]
-  simp [srcCost,inSet,card_sigma]
 theorem source_bounds {L K : ℕ} {u : InExp d} (h : u ∈ source d W B L K) :
     totalJetDegree u ≤ B ∧ fullDerivativeJetWeight u ≤ W ∧
       u.weight (differentialWeight K) < L := by
@@ -783,59 +772,6 @@ namespace Koala73
 open Polynomial Finset PolynomialDifferential ReedSolomon.HiddenDerivative
 open Polynomial.Bivariate
 variable {F : Type*} [Field F] {g D E d : ℕ}
-def band (g D : ℕ) (P : F[X][X]) : Prop :=
-  ∀ i, (P.coeff i).natDegree ≤ D + g*i
-theorem band.mono {P : F[X][X]} (h : band g D P) (hle : D ≤ E) : band g E P :=
-  fun i => (h i).trans (Nat.add_le_add_right hle _)
-theorem band.const {p : F[X]} (hp : p.natDegree ≤ D) : band g D (C p) := by
-  intro i
-  rw [coeff_C]
-  split
-  · exact hp.trans (Nat.le_add_right _ _)
-  · simp
-theorem band.scalar (g : ℕ) (p : F[X]) : band g 0 (p.map C) := by
-  intro i
-  simp
-theorem band.linear {p q : F[X]} (hp : p.natDegree ≤ D) (hq : q.natDegree ≤ D+g) :
-    band g D (C p + X * C q) := by
-  intro i
-  rw [coeff_add,mul_comm,coeff_C_mul,coeff_X,coeff_C]
-  refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
-  · split <;> simp_all
-  · split
-    · subst i
-      simpa using hq
-    · simp
-theorem band.mul {p q : F[X][X]} (hp : band g D p) (hq : band g E q) :
-    band g (D+E) (p*q) := by
-  intro i
-  rw [coeff_mul]
-  apply natDegree_sum_le_of_forall_le
-  intro ij hij
-  have hm := mem_antidiagonal.mp hij
-  refine natDegree_mul_le.trans ((Nat.add_le_add (hp ij.1) (hq ij.2)).trans ?_)
-  rw [←hm,Nat.mul_add]
-  omega
-theorem band.pow {p : F[X][X]} (hp : band g D p) (k : ℕ) :
-    band g (k*D) (p^k) := by
-  induction k with
-  | zero => simpa using band.const (g := g) (show (1 : F[X]).natDegree ≤ 0 by simp)
-  | succ k ih =>
-    rw [pow_succ,Nat.succ_mul]
-    exact ih.mul hp
-theorem band.prod {ι : Type*} (s : Finset ι) (a : ι → ℕ) (f : ι → F[X][X])
-    (h : ∀ i, band g (a i) (f i)) : band g (∑ i ∈ s, a i) (∏ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using band.const (g := g) (show (1 : F[X]).natDegree ≤ 0 by simp)
-  | @insert i s hi ih =>
-    rw [sum_insert hi, prod_insert hi]
-    exact (h i).mul ih
-theorem band.sum {ι : Type*} (s : Finset ι) (f : ι → F[X][X])
-    (h : ∀ i ∈ s, band g D (f i)) : band g D (∑ i ∈ s, f i) := by
-  intro j
-  rw [finsetSum_coeff]
-  exact natDegree_sum_le_of_forall_le _ _ fun i hi => h i hi j
 end Koala73
 end
 end
@@ -867,12 +803,6 @@ structure Raw (d W B D m E H : ℕ) (x : ι ↪ F) (w : ι → F[X]) where
   unit : ∀ z : F, MvPolynomial.map (evalRingHom z) Q ≠ 0
   support : ∀ u ∈ Q.support, u ∈ source d W B E D
   localEq : ∀ i, SatisfiesLocalConstraints m (C (x i)) (w i) Q
-theorem source_eval {u : InExp d} (h : u ∈ source d W B E D) :
-    u none + D * totalJetDegree u < E := by
-  obtain ⟨i,hi,rfl⟩ := mem_image.mp h
-  obtain ⟨_,⟨hq,_⟩,hx⟩ := mem_inSet.mp hi
-  rw [exp_x,←degree_in,inJet_exp,hq]
-  omega
 end Koala73
 end
 end
@@ -1172,44 +1102,6 @@ open scoped Classical
 variable {σ k : Type*} [Field k]
 local notation "R" => MvPolynomial σ k
 open scoped Polynomial
-def rayHom (x b : σ → k) : R →+* (Polynomial k) :=
-  eval₂Hom Polynomial.C fun i => Polynomial.C (x i) + Polynomial.X * Polynomial.C (b i)
-def axisHom (b : σ → k) : R →+* (Polynomial k) :=
-  eval₂Hom Polynomial.C fun i => Polynomial.X * Polynomial.C (b i)
-theorem ray_comp (x b : σ → k) (p : R) : rayHom x b p = axisHom b (around x p) := by
-  have he : rayHom x b = (axisHom b).comp (around x).toRingHom := by
-    apply MvPolynomial.ringHom_ext
-    · intro r; simp [rayHom,axisHom,around]
-    · intro i; simp [rayHom,axisHom,around]
-  exact DFunLike.congr_fun he p
-theorem axis_monomial [Finite σ] (b : σ → k) (a : σ →₀ ℕ) (u : k) :
-    axisHom b (monomial a u) =
-      Polynomial.C (eval b (monomial a u)) * Polynomial.X ^ Finsupp.degree a := by
-  let _ := Fintype.ofFinite σ
-  rw [axisHom,eval₂Hom_monomial,eval_monomial,Finsupp.prod_pow,Finsupp.prod_pow,
-    Finsupp.degree_eq_sum,map_mul,map_prod]
-  simp only [mul_pow,prod_mul_distrib,prod_pow_eq_pow_sum,map_pow]
-  ring
-theorem axis_coeff [Finite σ] (b : σ → k) (p : R) (j : ℕ) :
-    (axisHom b p).coeff j = eval b (homogeneousComponent j p) := by
-  rw [homogeneousComponent_apply,map_sum,sum_filter]
-  conv_lhs => arg 1; arg 1; rw [as_sum p]
-  rw [map_sum,Polynomial.finsetSum_coeff]
-  exact sum_congr rfl fun a _ => by
-    rw [axis_monomial,Polynomial.coeff_C_mul_X_pow]
-    simp [eq_comm]
-theorem thick_of_rays [Infinite k] [Finite σ] (x : σ → k) {p : R} {t : ℕ}
-    (h : ∀ b : σ → k, Polynomial.X ^ t ∣ rayHom x b p) : p ∈ thick x t := by
-  rw [in_thick]
-  intro a ha
-  have he : homogeneousComponent (Finsupp.degree a) (around x p) = 0 := by
-    apply MvPolynomial.funext
-    intro b
-    rw [map_zero,←axis_coeff,←ray_comp]
-    exact Polynomial.X_pow_dvd_iff.mp (h b) _ ha
-  have hc := coeff_homogeneousComponent (Finsupp.degree a) (around x p) a
-  rw [he] at hc
-  simpa using hc.symm
 theorem thick_eq_pow (x : σ → k) (t : ℕ) : thick x t = thick x 1 ^ t := by
   have hb : Function.Bijective (around x) := by
     have hl : Function.LeftInverse (around (-x)) (around x) := fun f => by
@@ -1335,17 +1227,6 @@ theorem active_partial [CharP k l] (hp : p.totalDegree < l) (hi : i ∈ p.vars) 
   obtain ⟨e,he,hi⟩ := coord_term hi
   obtain ⟨a,rfl⟩ := lower_term hi
   exact support_nonempty.mp ⟨a,term_step hp he⟩
-theorem fee_term [Fintype σ] (w : σ → ℕ) (c : σ → k) (a : σ →₀ ℕ) (u : k) :
-    (pull w c (monomial a u)).totalDegree ≤ Finsupp.weight w a := by
-  rw [monomial_eq,Finsupp.prod_fintype _ _ (by simp),map_mul,map_prod,Finsupp.weight_eq_sum]
-  refine (totalDegree_mul _ _).trans ?_
-  have he : pull w c (C u) = C u := by simp [pull]
-  rw [he,totalDegree_C,zero_add]
-  refine (totalDegree_finsetProd _ _).trans (sum_le_sum fun i _ => ?_)
-  rw [map_pow,smul_eq_mul]
-  refine (totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ ?_)
-  rw [pull,aeval_X]
-  exact (totalDegree_add _ _).trans (max_le (by simp) ((totalDegree_pow _ _).trans (by simp)))
 end Koala73.Geometry
 end
 end
@@ -1370,41 +1251,6 @@ local notation "R" => MvPolynomial σ k
 open scoped Polynomial nonZeroDivisors
 variable {A L E : Type*} [CommRing A] [IsDomain A] [Field L] [Field E]
   [Algebra A L] [IsFractionRing A L] [Algebra L E]
-theorem select_coord (L : Type*) [Field L] {V : Type*} [AddCommGroup V] [Module L V]
-    {v : V} (hv : v ≠ 0) : ∃ θ : V →ₗ[L] L, θ v ≠ 0 := by
-  let b := Module.Free.chooseBasis L V
-  have hn : b.repr v ≠ 0 := (map_ne_zero_iff _ b.repr.injective).mpr hv
-  obtain ⟨i,hi⟩ := Finsupp.support_nonempty_iff.mpr hn
-  exact ⟨b.coord i,Finsupp.mem_support_iff.mp hi⟩
-theorem descend_coeffs (A L : Type*) [CommRing A] [IsDomain A] [Field L] [Algebra A L]
-    [IsFractionRing A L] [Algebra L E] {ι : Type*}
-    (s : Finset ι) (u : ι → E) (e : ι) (he : e ∈ s) (hu : u e ≠ 0) :
-    ∃ p : ι → A, p e ≠ 0 ∧ ∀ a : ι → A,
-      (∑ i ∈ s, u i * algebraMap L E (algebraMap A L (a i))) = 0 →
-      ∑ i ∈ s, p i * a i = 0 := by
-  obtain ⟨θ,hθ⟩ := select_coord L hu
-  obtain ⟨b,hb⟩ := IsLocalization.exist_integer_multiples A⁰ s (fun i => θ (u i))
-  have h (i : ι) : ∃ v : A, i ∈ s → algebraMap A L v =
-      (algebraMap A L b) * θ (u i) := by
-    by_cases hi : i ∈ s
-    · obtain ⟨v,hv⟩ := hb i hi
-      exact ⟨v,fun _ => hv.trans (Algebra.smul_def _ _)⟩
-    exact ⟨0,fun hm => (hi hm).elim⟩
-  choose p hp using h
-  have hi := IsFractionRing.injective A L
-  refine ⟨p,?_,?_⟩
-  · apply (map_ne_zero_iff _ hi).mp
-    rw [hp e he]
-    exact mul_ne_zero ((map_ne_zero_iff _ hi).mpr (nonZeroDivisors.ne_zero b.prop)) hθ
-  · intro a ha
-    have hz := congrArg θ ha
-    rw [map_sum,map_zero] at hz
-    apply hi
-    rw [map_sum,map_zero,←mul_zero (algebraMap A L b),←hz,mul_sum]
-    apply sum_congr rfl
-    intro i hm
-    rw [map_mul,hp i hm,mul_comm (u i),← Algebra.smul_def (algebraMap A L (a i)) (u i),θ.map_smul,smul_eq_mul]
-    ring
 variable [Fintype σ]
 def mix (s : Finset (σ →₀ ℕ)) (p : (σ →₀ ℕ) → A) : MvPolynomial σ A :=
   ∑ a ∈ s, monomial a (p a)
@@ -1413,21 +1259,6 @@ theorem mix_support (s : Finset (σ →₀ ℕ)) (p : (σ →₀ ℕ) → A) {a 
     a ∈ (mix s p).support ↔ a ∈ s ∧ p a ≠ 0 := by
   rw [mem_support_iff,mix,coeff_sum]
   by_cases h : a ∈ s <;> simp [coeff_monomial,h]
-theorem descend_jet (A L : Type*) [CommRing A] [IsDomain A] [Field L] [Algebra A L]
-    [IsFractionRing A L] [Algebra L E] (h : MvPolynomial σ E) (hh : h ≠ 0) :
-    ∃ p : MvPolynomial σ A, p ≠ 0 ∧ p.support ⊆ h.support ∧ ∀ x : σ → A,
-      eval (fun i => algebraMap L E (algebraMap A L (x i))) h = 0 → eval x p = 0 := by
-  obtain ⟨e,he⟩ := support_nonempty.mpr hh
-  obtain ⟨u,he',hu⟩ := descend_coeffs A L h.support h.coeff e he (mem_support_iff.mp he)
-  refine ⟨mix h.support u,support_nonempty.mp ⟨e,(mix_support _ _).mpr ⟨he,he'⟩⟩,
-    fun a ha => ((mix_support _ _).mp ha).1,?_⟩
-  intro x hx
-  let a : (σ →₀ ℕ) → A := fun v => ∏ i, x i ^ v i
-  rw [mix,map_sum]
-  simp_rw [eval_monomial,Finsupp.prod_pow]
-  apply hu a
-  rw [as_sum h,map_sum] at hx
-  simpa only [eval_monomial,Finsupp.prod_pow,a,map_prod,map_pow] using hx
 end Koala73.Geometry
 end
 end
@@ -1472,14 +1303,6 @@ theorem dotC_mul_X (p : Poly) (i : σ) : dotC (p*X i) = dotC p*X i := by
   ext1 a
   rw [coeff_dotC,coeff_mul_X',coeff_mul_X',coeff_dotC]
   split <;> simp
-theorem support_var {A : Type*} [CommSemiring A] {B : Type*} [CommSemiring B]
-    {p : MvPolynomial σ A} {q : MvPolynomial σ B} (hs : p.support ⊆ q.support) :
-    p.vars ⊆ q.vars := by
-  intro i hi
-  rw [mem_vars_iff_degreeOf_ne_zero] at hi ⊢
-  intro hz
-  exact hi (Nat.eq_zero_of_le_zero (degreeOf_le_iff.mpr fun a ha =>
-    (le_degreeOf_of_mem_support i (hs ha)).trans hz.le))
 variable [Fintype σ]
 def along (v : σ → Poly) (p : Poly) : Poly := dotC p + ∑ i, pderiv i p * v i
 theorem along_add (v : σ → Poly) (p q : Poly) : along v (p+q) = along v p + along v q := by
@@ -1505,17 +1328,6 @@ theorem along_eval (v : σ → Poly) (x : σ → (Polynomial k))
   | add p q hp hq => rw [along_add,map_add,hp,hq,map_add,map_add]
   | mul_X p i hp =>
     rw [along_mul_X,map_add,map_mul,map_mul,hp,hv,eval_X,map_mul,eval_X,Polynomial.derivative_mul]
-theorem partial_along {v : σ → Poly} {p : Poly} {i j : σ} (hj : j ∉ p.vars)
-    (hv : ∀ t, t ≠ i → pderiv j (v t) = 0) :
-    pderiv j (along v p) = pderiv i p * pderiv j (v i) := by
-  have h : j ∉ (dotC p).vars := fun he => hj (support_var (dotC_support p) he)
-  rw [along,map_add,pderiv_eq_zero_of_notMem_vars h,zero_add,map_sum,sum_eq_single i]
-  · rw [pderiv_mul,pderiv_comm j i,pderiv_eq_zero_of_notMem_vars hj]
-    simp
-  · intro t _ ht
-    rw [pderiv_mul,pderiv_comm j t,pderiv_eq_zero_of_notMem_vars hj,hv t ht]
-    simp
-  · simp
 end Koala73.Geometry
 end
 end
@@ -1538,39 +1350,6 @@ open scoped Classical
 variable {σ k : Type*} [Field k]
 local notation "R" => MvPolynomial σ k
 variable {f g h : MvPolynomial σ k} {i : σ} {l r : ℕ}
-theorem prime_degree (hh : Prime h) : 0 < h.totalDegree := by
-  by_contra! hn
-  have he := totalDegree_eq_zero_iff_eq_C.mp (Nat.eq_zero_of_le_zero hn)
-  have hu : h.coeff 0 ≠ 0 := fun hz => hh.ne_zero (by rw [he,hz,map_zero])
-  exact hh.not_isUnit (he.symm ▸ (isUnit_iff_ne_zero.mpr hu).map C)
-theorem prime_var (hh : Prime h) : ∃ i, i ∈ h.vars := by
-  by_contra! hn
-  have he := vars_eq_empty_iff_eq_C.mp (Finset.eq_empty_iff_forall_notMem.mpr hn)
-  have hu := totalDegree_C (σ := σ) (h.coeff 0)
-  exact (prime_degree hh).ne' ((congrArg totalDegree he).trans hu)
-theorem raise_power [CharP k l] (hh : Prime h) (hi : pderiv i h ≠ 0)
-    (hr : r+1 < l) (hf : h^(r+1) ∣ f) (hd : h^(r+1) ∣ pderiv i f) :
-    h^(r+2) ∣ f := by
-  obtain ⟨a,rfl⟩ := hf
-  rw [pderiv_mul,dvd_add_left (dvd_mul_right _ _),pderiv_pow,Nat.add_sub_cancel] at hd
-  have hp : h ∣ C ((r+1 : ℕ) : k) * pderiv i h * a := by
-    apply (mul_dvd_mul_iff_left (pow_ne_zero r hh.ne_zero)).mp
-    rw [←pow_succ]
-    simp only [map_natCast]
-    convert hd using 1
-    ring
-  have hn : ¬ h ∣ pderiv i h := by
-    intro he
-    have ha := totalDegree_le_of_dvd_of_isDomain he hi
-    have hb := partial_degree i hi
-    omega
-  have hc : ¬ h ∣ C ((r+1 : ℕ) : k) := by
-    have hz : ((r+1 : ℕ) : k) ≠ 0 := fun he => Nat.not_dvd_of_pos_of_lt
-      (Nat.succ_pos _) hr ((CharP.cast_eq_zero_iff k l _).mp he)
-    exact fun he => hh.not_isUnit (isUnit_of_dvd_unit he ((isUnit_iff_ne_zero.mpr hz).map C))
-  have ha := (hh.dvd_or_dvd hp).resolve_left fun he => hn ((hh.dvd_or_dvd he).resolve_left hc)
-  rw [pow_succ h (r+1)]
-  exact mul_dvd_mul_left _ ha
 end Koala73.Geometry
 end
 end
@@ -1583,91 +1362,12 @@ set_option Elab.async true
 
 section
 set_option autoImplicit false
-set_option maxHeartbeats 700000
-set_option maxRecDepth 16000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Koala73.Geometry
-open MvPolynomial Finset Filter
-open scoped Classical
-variable {σ k : Type*} [Field k]
-local notation "R" => MvPolynomial σ k
-open scoped Polynomial
-variable [Fintype σ] {F : Type*} [Field F] {p h : MvPolynomial σ k} {w : σ → ℕ}
-  {l n : ℕ}
-local notation "Poly" => MvPolynomial σ (Polynomial F)
-omit [Fintype σ] in
-theorem absence {i : σ} (hf : p ≠ 0) (hd : h ∣ p) (hi : i ∉ p.vars) : i ∉ h.vars := by
-  obtain ⟨v,rfl⟩ := hd
-  have he := mt mem_vars_iff_degreeOf_ne_zero.mpr hi
-  rw [not_not,degreeOf_mul_eq (left_ne_zero_of_mul hf) (right_ne_zero_of_mul hf)] at he
-  exact fun hh => mem_vars_iff_degreeOf_ne_zero.mp hh (Nat.eq_zero_of_add_eq_zero_right he)
-omit [Fintype σ] in
-theorem support_degree {A : Type*} [CommSemiring A] {u : MvPolynomial σ A}
-    (hs : u.support ⊆ h.support) : u.totalDegree ≤ h.totalDegree := by
-  rw [totalDegree,Finset.sup_le_iff]
-  exact fun a ha => le_totalDegree (hs ha)
-end Koala73.Geometry
-end
-end
-
-section
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace Koala73
 open Polynomial Finset PolynomialDifferential ReedSolomon.HiddenDerivative
 open Polynomial.Bivariate
 variable {F : Type*} [Field F] {ι : Type*} {g D E d m t W B H : ℕ}
-theorem prescribe (x : ι ↪ F) (s : Finset ι) (hs : 0 < s.card)
-    (a : F) (ha : ∀ i ∈ s, x i ≠ a) (b : Fin (d+1) → F) (v : ι → F) :
-    ∃ h : F[X], h.natDegree ≤ s.card + d ∧ (∀ i ∈ s, h.eval (x i) = v i) ∧
-      (∀ j : Fin (d+1), (hasseDeriv j.val h).eval a = b j) := by
-  classical
-  let T : F[X] := ∑ j : Fin (d+1), monomial j.val (b j)
-  let U := taylor (-a) T
-  have hU : U.natDegree ≤ d := by
-    rw [show U = taylor (-a) T from rfl,natDegree_taylor]
-    apply natDegree_sum_le_of_forall_le
-    exact fun i _ => (natDegree_monomial_le _).trans (Nat.le_of_lt_succ i.isLt)
-  have hc (j : Fin (d+1)) : (taylor a U).coeff j.val = b j := by
-    unfold U T
-    rw [taylor_taylor,add_neg_cancel,taylor_zero,finsetSum_coeff]
-    simp [coeff_monomial,Finsupp.single_apply,Fin.val_inj]
-  let L := (X-C a)^(d+1)
-  let r (i : ι) := (v i - U.eval (x i)) / L.eval (x i)
-  let R := Lagrange.interpolate s (x : ι → F) r
-  have hr : R.natDegree < s.card := by
-    by_cases h : R = 0
-    · simpa [h] using hs
-    exact (natDegree_lt_iff_degree_lt h).mpr (Lagrange.degree_interpolate_lt r x.injective.injOn)
-  refine ⟨U+L*R, ?_, ?_, ?_⟩
-  · refine (natDegree_add_le _ _).trans (max_le (hU.trans (Nat.le_add_left _ _))
-      (natDegree_mul_le.trans ?_))
-    unfold L
-    rw [natDegree_pow,natDegree_X_sub_C, mul_one]
-    omega
-  · intro i hi
-    have hn : L.eval (x i) ≠ 0 := by
-      rw [show L = (X-C a)^(d+1) from rfl,eval_pow,eval_sub,eval_X,eval_C]
-      exact pow_ne_zero _ (sub_ne_zero.mpr (ha i hi))
-    rw [eval_add,eval_mul,Lagrange.eval_interpolate_at_node r x.injective.injOn hi]
-    unfold r
-    rw [mul_div_cancel₀ _ hn, add_sub_cancel]
-  · intro j
-    have hdv : X^(d+1) ∣ taylor a (L*R) := by
-      rw [X_pow_dvd_taylor_iff_X_sub_C_pow_dvd]
-      exact dvd_mul_right _ _
-    rw [←taylor_coeff,map_add,coeff_add,hc,X_pow_dvd_iff.mp hdv _ j.isLt,add_zero]
-def pencilSeed (z β : F) : F[X] →+* F[X] :=
-  eval₂RingHom C (C z + X * C β)
-@[simp] theorem seed_C (z β u : F) : pencilSeed z β (C u) = C u :=
-  eval₂_C _ _
-@[simp] theorem seed_X (z β : F) : pencilSeed z β X = C z + X * C β :=
-  eval₂_X _ _
-def ray (Q : DifferentialPolynomial F[X] d) (a z β : F) (f : F[X]) (b : Fin (d+1) → F) :=
-  MvPolynomial.eval₂Hom (pencilSeed z β) (fun v : JetVariable d =>
-    v.elim (C a) (fun j => C ((hasseDeriv j.val f).eval a) + X * C (b j))) Q
 end Koala73
 end
 end
@@ -1685,23 +1385,6 @@ def downstairs (w : σ → ℕ) (c : σ → E) (P : Ideal (RingN σ E)) :=
   P.comap (pull w c).toRingHom
 theorem prime_down (hp : P.IsPrime) :
     (downstairs w c P).IsPrime := hp.comap _
-theorem point_down {x : σ → E} (hx : x ∈ zeroLocus E P) :
-    project w c x ∈ zeroLocus E (downstairs w c P) := by
-  intro g hg
-  have he := hx _ (show pull w c g ∈ P from hg)
-  rwa [aeval_eq_eval,eval_pull,←aeval_eq_eval] at he
-theorem positive_down [Fintype σ] [IsAlgClosed E] (hp : 0 < dim P) (hw : ∀ i, 0 < w i) :
-    0 < dim (downstairs w c P) := by
-  by_contra! h
-  have hf := (finite_zeroLocus_iff_natDegree_affineHilbertPolynomial_eq_zero
-    (downstairs w c P)).mpr (Nat.eq_zero_of_le_zero h)
-  have hx : zeroLocus E P ⊆
-      (↑(hf.toFinset.biUnion (fibre w c)) : Set (σ → E)) := by
-    intro x hx
-    exact mem_biUnion.mpr ⟨project w c x, hf.mem_toFinset.mpr (point_down hx),
-      (mem_fibre hw).mpr rfl⟩
-  have hfin := (hf.toFinset.biUnion (fibre w c)).finite_toSet.subset hx
-  exact hp.ne' ((finite_zeroLocus_iff_natDegree_affineHilbertPolynomial_eq_zero P).mp hfin)
 end Koala73.Geometry
 end
 end
@@ -1755,22 +1438,6 @@ theorem Low.combine (hb : ∀ n, 0 < b n) (g : R)
   refine Cap.plus (volume_subadd I g T) (ha.at_degree h₁) (hc.at_degree h₂) ?_
   rw [← mul_add]
   exact mul_le_mul_of_nonneg_left (hp_step (dim I) I g le_rfl) (hb _ |>.le)
-theorem large_bot (ht : b (Nat.card σ) < (T.card : ℚ)) : ¬ Low b T (⊥ : Ideal R) := by
-  rintro ⟨Q,hq,hc,he⟩
-  let H := affineHilbertPolynomial (⊥ : Ideal R)
-  let M := Polynomial.C (T.card : ℚ) * H
-  have hd : dim (⊥ : Ideal R) = Nat.card σ := natDegree_affineHilbertPolynomial_bot
-  have hm : M.natDegree ≤ dim (⊥ : Ideal R) := Polynomial.natDegree_C_mul_le _ _
-  have hh : Q.coeff (dim (⊥ : Ideal R)) < M.coeff (dim (⊥ : Ideal R)) := by
-    refine hc.trans_lt ?_
-    rw [rate,Polynomial.coeff_C_mul]
-    exact mul_lt_mul_of_pos_right (by rwa [hd])
-      (leadingCoeff_affineHilbertPolynomial_pos bot_ne_top)
-  obtain ⟨n,h₁,h₂,h₃⟩ := (he.and ((cap_lower hq hm hh).and
-    (eventually_eval_affineHilbertPolynomial (⊥ : Ideal R)))).exists
-  apply (not_lt_of_ge h₁)
-  rw [volume_bot,Nat.cast_mul,←h₃]
-  simpa only [M,H,Polynomial.eval_mul,Polynomial.eval_C] using h₂
 theorem prime_of_large (hz : b 0 = 1) (hb : ∀ n, 0 < b n) (hi : ¬ Low b T I) :
     ∃ P : Ideal R, P.IsPrime ∧ ¬ Low b T P ∧ dim P ≤ dim I := by
   induction I using WellFounded.induction (wellFounded_gt (α := Ideal R)) with
@@ -1797,17 +1464,6 @@ structure Selected (b : ℕ → ℚ) (T : Finset (σ → k)) (P : Ideal R) : Pro
   upper : dim P ≤ Nat.card σ
   heavy : ¬ Low b T P
   below : ∀ J : Ideal R, dim J < dim P → Low b T J
-theorem select_profile (hz : b 0 = 1) (hb : ∀ n, 0 < b n) (ht : b (Nat.card σ) < (T.card : ℚ)) :
-    ∃ P, Selected b T P := by
-  let F := fun d => ∃ I : Ideal R, ¬ Low b T I ∧ dim I = d
-  have he : ∃ d, F d := ⟨_,⊥,large_bot ht,rfl⟩
-  obtain ⟨I,hi,hd⟩ := Nat.find_spec he
-  obtain ⟨P,hp,hp',hpi⟩ := prime_of_large hz hb hi
-  refine ⟨P,hp,Nat.pos_of_ne_zero (fun h => hp' (Low.zero hz h)),?_,hp',?_⟩
-  · exact hpi.trans (hd.le.trans (Nat.find_min' he
-      ⟨⊥,large_bot ht,natDegree_affineHilbertPolynomial_bot⟩))
-  · intro J hJ
-    exact of_not_not fun h => Nat.find_min he ((hJ.trans_le hpi).trans_eq hd) ⟨J,h,rfl⟩
 structure Concentrated (b : ℚ) (T : Finset (σ → k)) (P : Ideal R) where
   p : ℕ → ℚ
   pos : ∀ n, 0 < p n
@@ -1927,17 +1583,6 @@ variable {σ k : Type*} [Field k]
 local notation "R" => MvPolynomial σ k
 variable [Finite σ] {b : ℚ} {P : Ideal (MvPolynomial σ k)} {T S : Finset (σ → k)}
   {r t N : ℕ}
-theorem Concentrated.often (h : Concentrated b T P) :
-    ∃ᶠ n : ℕ in atTop, rate h.p P * (n : ℚ)^dim P < (volume P (sites T P) n : ℚ) := by
-  by_contra hn
-  have he := not_frequently.mp hn
-  apply h.chosen.heavy
-  refine ⟨Polynomial.monomial (dim P) (rate h.p P),?_,?_,?_⟩
-  · rw [Polynomial.natDegree_monomial]; split <;> omega
-  · simp [Polynomial.coeff_monomial]
-  · filter_upwards [he] with n hh
-    rw [Polynomial.eval_monomial,←volume_sites]
-    exact le_of_not_gt hh
 end Koala73.Geometry
 end
 end
@@ -2087,10 +1732,6 @@ theorem pd_mul (h : WeightCap w m p) (i : σ) (hq : WeightCap w (w i+n) q) :
     omega
   rw [hh,zero_mul]
   exact zero
-theorem fee [Fintype σ] {p : R} (h : WeightCap w m p) (c : σ → k) :
-    (pull w c p).totalDegree ≤ m := by
-  rw [as_sum p,map_sum]
-  exact totalDegree_finsetSum_le fun a ha => (fee_term _ _ _ _).trans (h _ ha)
 end WeightCap
 end Koala73.Geometry
 end

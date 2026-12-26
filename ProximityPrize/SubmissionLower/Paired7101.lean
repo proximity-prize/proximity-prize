@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Reduction7101
 
-/- Adapted from eylonyogev’s 71.00 proof for the 178402 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178392 agreement threshold. -/
 set_option linter.unusedSectionVars false
 set_option Elab.async false
 
@@ -162,7 +162,7 @@ theorem reduced_bound (M : P1.ModelAt 11304 u ∅) : M.Q.natDegree ≤ M.E.natDe
   · rw [he,natDegree_zero]; exact Nat.zero_le _
   exact (natDegree_lt_natDegree he M.offset_proper).le
 theorem nojoint (H : Realizes r B V F a w M) (hb : 0 < B.natDegree)
-    {S : Finset I} (hs : 178402 ≤ S.card) :
+    {S : Finset I} (hs : 178392 ≤ S.card) :
     ¬(ExtendsOn P1.node (u 0) P0.k S ∧ ExtendsOn P1.node (u 1) P0.k S) := by
   rintro ⟨⟨P,hp,hx⟩,⟨Q,hq,hy⟩⟩
   let W := M.A₀ * Q - M.A₁ * (P + C M.shift * Q)
@@ -247,8 +247,8 @@ theorem quotient (hz : z ∈ t) :
   apply (natDegree_lt_iff_degree_lt hn).mp
   change P.natDegree < 131072
   omega
-theorem mark (hz : z ∈ t) (hm : 178402 ≤ (marks r (g z)).card) :
-    Nonempty (P1.MarkAt (A:=178402) M z (g z)) := by
+theorem mark (hz : z ∈ t) (hm : 178392 ≤ (marks r (g z)).card) :
+    Nonempty (P1.MarkAt (A:=178392) M z (g z)) := by
   obtain ⟨P,hP,hk⟩ := quotient h H hz
   have hh (i : I) (hi : i ∈ marks r (g z)) : (g z).eval (P1.node i) = M.word i := by
     rw [H.word]
@@ -262,7 +262,7 @@ theorem mark (hz : z ∈ t) (hm : 178402 ≤ (marks r (g z)).card) :
     rw [H.plane₀,eval_zero,sub_zero] at h0
     rw [H.plane₁,eval_zero,sub_zero] at h1
     linear_combination he - h0 - (z-M.shift) * h1
-  let bad : P1.BadMarkAt 178402 u z := ⟨marks r (g z),P,hm,hk,hh',nojoint H h.width hm⟩
+  let bad : P1.BadMarkAt 178392 u z := ⟨marks r (g z),P,hm,hk,hh',nojoint H h.width hm⟩
   refine ⟨bad,by simp,h.fixed z hz,Or.inr ?_,hh,?_,?_⟩
   · rw [overhead H]
     change _ ≤ (131072 : ℤ) - 1 + _
@@ -287,12 +287,12 @@ open Koala73.Protocol
 open scoped Classical
 variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
 theorem family (h : Chord r g t B V F a w) (hb : B.natDegree+a ≤ 11219)
-    (hm : ∀ z ∈ t, 178402 ≤ (marks r (g z)).card) :
-    ∃ (u : Words) (M : P1.ModelAt 11304 u ∅) (U : P1.FamilyAt 178402 M t),
+    (hm : ∀ z ∈ t, 178392 ≤ (marks r (g z)).card) :
+    ∃ (u : Words) (M : P1.ModelAt 11304 u ∅) (U : P1.FamilyAt 178392 M t),
     Realizes r B V F a w M ∧ M.E.natDegree = B.natDegree ∧
     M.overhead = (B.natDegree : ℤ)-a ∧ U.scalar = g ∧ M.word = r := by
   obtain ⟨u,M,H⟩ := model h (by omega)
-  let U : P1.FamilyAt 178402 M t :=
+  let U : P1.FamilyAt 178392 M t :=
     ⟨g,fun z hz => (mark h H hz (hm z hz)).some,h.inj⟩
   exact ⟨u,M,U,H,by rw [H.norm,Polynomial.natDegree_normalize],overhead H,rfl,H.word⟩
 end Koala73.Slices.Orbit.Paired7101

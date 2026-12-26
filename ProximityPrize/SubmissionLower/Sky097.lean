@@ -775,7 +775,7 @@ theorem derivative_cut (l : Lift (up f) H) (hd : f ∣ down (includeRaw H))
   have hh := hc.trans (degreeOf_pderiv_le_sub_one ..)
   rw [ht] at hh
   omega
-theorem price (hg : Geo.Packet g s t h) (hh : h ≤ 5349) (hs : Γ ⊆ t)
+theorem price (hg : Geo.Packet g s t h) (hh : h ≤ 5369) (hs : Γ ⊆ t)
     (hf : Prime f) (hj : dim (Ideal.span {f}) = 1)
     (ha : 1 ≤ degreeOf 0 f) (hu : 1 ≤ degreeOf 1 f) (hl : degreeOf 1 f < p7000)
     (hz : ∀ z ∈ Γ, aeval (pair g s z) f = 0) :
@@ -1167,7 +1167,7 @@ theorem pair_dim (hp : Parent P axis) (hf : Prime f) (hm : up f ∈ P) :
   exact hp.value a ht
 theorem scalar_price (hp : Parent P axis) (hf : Prime F) (hm : F ∈ P)
     (hw : degreeOf 2 F = 0) (hy : planeY F = 0) (hb : planeB F = 0)
-    (hd : planeX F < p7000) (pk : Packet g s t h) (hl : h ≤ 5349)
+    (hd : planeX F < p7000) (pk : Packet g s t h) (hl : h ≤ 5369)
     (hs : Γ ⊆ t) (hz : On g s P Γ) :
     (Γ.card:ℚ) ≤ 524002*(planeA F:ℚ)*planeX F := by
   have hu : 0 < degreeOf 0 F := by

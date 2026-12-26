@@ -74,7 +74,7 @@ theorem bdr_soundF (he : 0<e) (hq : q≤u) (ht : t≤w)
 
 
 def pageTestF (b u a w l e i x : ℕ) (xs : List Node) :=
-  decide (90000000000≤cash b u ∧ b*a<2130706433 ∧ a≤l ∧ l<1000000 ∧
+  decide (floorCash u≤cash b u ∧ b*a<2130706433 ∧ a≤l ∧ l<4000000 ∧
     0<e ∧ w≤a ∧ w-u≤a-b) && nodeTestF b u a w l e i x && chainF b u a w l e i x xs
 
 end Aster71.Swell

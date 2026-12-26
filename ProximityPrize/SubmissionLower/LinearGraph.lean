@@ -131,7 +131,7 @@ theorem graph_countC [CharP E 2130706433]
     (hs : s ≤ 17) (hv : 0 < v₀) (hv' : v₀ ≤ 4) (ht : Clipped.endWeight R ≤ 1) (hmix : pderiv 2 (pderiv 3 R)=0) (hy : y ≤ s+1) (hw : v₀ ≤ s)
     (hd : pderiv 3 R ≠ 0) (hshort : ShortEq k R)
     (h₁ : firstCost s v₀ ≤ e) :
-    (T.card:ℚ) ≤ 562300000000000*e + a₀*mixed B₀.a B₀.b y (↑(v₀+2:ℕ)) y (↑(v₀+2:ℕ)) := by
+    (T.card:ℚ) ≤ 564400000000000*e + a₀*mixed B₀.a B₀.b y (↑(v₀+2:ℕ)) y (↑(v₀+2:ℕ)) := by
   obtain ⟨G,rfl,hb⟩ := graph_decompC hm.law hv ht hmix hw hy
   let p := fun z => eval (j₀ z) (pderiv 3 G.law) = 0
   have hh : ∀ z ∈ T.filter (fun z => ¬p z),eval (j₀ z) G.law = 0 := by
@@ -145,7 +145,7 @@ theorem graph_countC [CharP E 2130706433]
     rw [G.pd_law] at hmix
     exact fun h _ => (h hmix).elim
   have hg := Graph.regular_count hp (hj.sub (filter_subset _ _) le_rfl)
-    hr hb hs hv' hh ha hshort h₁ hh'
+    hr hb (hs.trans (by decide)) hv' hh ha hshort h₁ hh'
   have hc := hm.derivative_bound hsc hd
   rw [←card_filter_add_card_filter_not p,Nat.cast_add,add_comm]
   exact add_le_add hg hc
@@ -184,7 +184,7 @@ include h
 theorem graph_countC (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 4) (ht : Clipped.endWeight H ≤ 1) (hmix : pderiv 2 (pderiv 3 H)=0) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A) :
-    (T.card:ℚ) ≤ 562300000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 564400000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
   rw [discard,←hg.convert]
@@ -198,10 +198,10 @@ end Aster71.Layers
 namespace Aster71.Tests
 open Layers Raw Census
 
-theorem sixth_cost {b : ℕ} (hl : 5≤b) (hu : b≤15) :
-    562300000000000*firstCost (↑(b-1:ℕ)) 4 + discard b 6 ≤ income b 6 := by
-  have h : 562300000000000*180*(6*(b-1)*4^2)+fee b 6 b 6 ≤
-      720*income b 6+562300000000000*180*(3*4^3) := by
+theorem sixth_cost {b : ℕ} (hl : 4≤b) (hu : b≤15) :
+    564400000000000*firstCost (↑(max 4 (b-1):ℕ)) 4 + discard b 6 ≤ income b 6 := by
+  have h : 564400000000000*180*(6*(max 4 (b-1))*4^2)+fee b 6 b 6 ≤
+      720*income b 6+564400000000000*180*(3*4^3) := by
     interval_cases b <;> decide +kernel
   have hh := graph_cleared h
   push_cast at hh
@@ -290,83 +290,3 @@ end Aster71.Plane
 end
 end
 
-section
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 1800000
-set_option maxRecDepth 22000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Aster71.Swell
-
-open Deck
-open Gauge
-open Pool
-open Finset Module
-open scoped Classical Pointwise
-
-variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
-  {S T U V W A B : Submodule E Φ} {f g h : Polynomial Φ}
-  {a b c d e i j k l m n p q r s t : ℕ}
-  {x y z : Φ}
-
-variable {v : Scale Φ} {q₀ q₁ μ η α β γ ω τ κ r₀ : ℚ} {δ : Derivation ℤ Φ Φ}
-
-open MvPolynomial Koala73.Geometry
-local notation "Coord" => Fin 4
-variable {φ : MvPolynomial Coord E →ₐ[E] Φ} {u : Coord → E}
-  {P Q H : MvPolynomial Coord E}
-  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
-
-variable {w₁ w₂ : Coord → ℕ} {w w' : ℕ} {B₀ : Box Coord}
-
-open Koala73.Protocol
-open Layers Census
-
-variable {ι : Coord} {ν : Coord →₀ ℕ}
-
-variable {d₀ : Derivation ℤ E E} {D₀ δ₀ η₀ : Derivation ℤ Φ Φ}
-
-variable {family : Family} {J : K → Coord → E} {I₀ : Finset K} {ξ : K →+* E}
-    {B₁ : Box Coord} {u₀ : E} {b₀ u₁ : ℕ} {r₁ : Rate} {basis : family.Basis}
-
-open Tests
-variable {k₀ : Type} [Field k₀] [Algebra (Polynomial k₀) E]
-  [IsFractionRing (Polynomial k₀) E] [Infinite E] [CharP E 2130706433]
-local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k₀) E)
-
-theorem select6 (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hn : income b u₁<I₀.card) (hx : 90000000000≤cash b u₁)
-    (hp : core b u₁) (hr : ShortEq k₀ H)
-    (htop : Clipped.endWeight H ≤ 1) (hm : pderiv 2 (pderiv 3 H)≠0)
-    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
-    (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roofLin φ l a w (n+1))
-    (hsmall : b*a<2130706433) (hl : l<1000000)
-    (hμ : 0<μ) (hk : (k:ℚ)<τ) (hτ : τ≤l)
-    (hu : Banner.widthLin H*n<2*2*(k+1))
-    (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((cash b u₁:ℚ)+1) < shared l k μ τ (price b u₁ a w)
-      (price b u₁ (b-1) (u₁-2)) := by
-  let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
-  have hsep : φ (pderiv 3 H)≠0 := fun he =>
-    partial_out hh.derivative (Ideal.mem_span_singleton.mpr ((hφ _).mp he))
-  obtain ⟨δ,hd⟩ := has_shift hφ hf g.d
-  obtain ⟨B,v,hB,hSet⟩ := regular hh g hn hx hp hr hφ hf
-  have hv : Plane.Multiplicity φ δ 2 := Plane.linear_multiplicity hφ hf hsep hd htop hm
-  have hb : H.totalDegree<2130706433 := hh.degree.le.trans_lt (hh.small.trans_lt (by decide))
-  rw [←hh.degree] at hsmall
-  have hguard := Plane.guardLin hφ hf hsep hd hb hsmall hv hu h₀ hroof
-  obtain ⟨_,_,hu₀,_,_,_,hs,ht,_⟩ := bounds hp
-  let ζ : K →+* E := (lifted E).comp ρ
-  have hz : ∀ z,g.d (ζ z)=0 := fun _ => g.properties.deriv.constant _
-  have hsum := hSet.combined hf hd ζ.injective hz
-    (fun z he => g.jets.aligned z (hh.inside (mem_filter.mp he).1))
-    le_rfl (show u₁-3+1 ≤ u₁-2 by omega) h₀ (Plane.bend_full hroof) (hl.trans (by decide)) hμ hk hτ hguard
-    hslant
-  rw [hB.price_eq,hB.price_eq] at hsum
-  exact lt_of_lt_of_le (clear_price hh g hn hx).1 hsum
-
-
-end Aster71.Swell
-end
-end

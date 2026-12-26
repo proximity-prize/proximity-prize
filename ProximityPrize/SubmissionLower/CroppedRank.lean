@@ -42,7 +42,7 @@ theorem caps : F ∈ box k a w l ↔ F ∈ box k a w w ∧ WeightCap tag l F := 
     exact entry.mpr ⟨hd,hw,by rw [← tag_eq];exact hg x hx⟩
 
 theorem stable_cap {g : Form k →ₐ[Polynomial k] Form k}
-    (hg : Stable g) (hF : F ∈ box k a w l) : g F ∈ box k a w l := by
+    (hg : Contact.Stable g) (hF : F ∈ box k a w l) : g F ∈ box k a w l := by
   rw [caps] at hF ⊢
   refine ⟨hg.in_box hF.1,hF.2.substitute g.toRingHom (fun c => ?_) (fun i => ?_)⟩
   · exact (show g (cc c) = cc c from algHom_C ..).symm ▸ WeightCap.const c

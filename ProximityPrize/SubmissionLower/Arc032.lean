@@ -18,8 +18,23 @@ namespace Aster71.Tests
 open Layers Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
+/-- Evaluate a long prefix in residue classes, by the same quartic
+formula as for the tail. Keep direct addition on short prefixes. -/
+def headI (a w b u z : ℕ) : PairN :=
+  if z ≤ 24 then totalN (fun i => debitI a w ((i+1)*b) ((i+1)*u)) z
+  else tailI a w b u z
+
+theorem headI_eq (hb : 0 < b) (hu : 0 < u) (a w z : ℕ) :
+    amt (headI a w b u z) =
+    ∑ i ∈ range z, amt (debitI a w ((i+1)*b) ((i+1)*u)) := by
+  unfold headI
+  split
+  · exact amt_total _ _
+  rw [tailI_eq hb hu,mul_sum]
+  exact sum_congr rfl (fun _ _ => (debitI_eq ..).symm)
+
 def floorN (a w b u r t z : ℕ) : PairN :=
-  plusN (totalN (fun i => debitI a w ((i+1)*b) ((i+1)*u)) z)
+  plusN (headI a w b u z)
     (tailI (a-z*b) (w-z*u) (b+r) (u+t) (a-z))
 
 def occI (a w b u r t z : ℕ) :=
@@ -43,7 +58,7 @@ theorem floorN_eq (hb : 0 < b) (hu : 0 < u) (ha : z*b ≤ a) (hw : z*u ≤ w) (r
   have he : ∀ f : ℕ → ℕ,∑ i ∈ range a,f i = (∑ i ∈ range z,f i)+
       ∑ j ∈ range (a-z),f (z+j) := fun f => by
     rw [←sum_range_add,Nat.add_sub_of_le hz]
-  rw [floorN,amt_plus,amt_total,tailI_eq (by omega) (by omega),occupancy,he]
+  rw [floorN,amt_plus,headI_eq hb hu,tailI_eq (by omega) (by omega),occupancy,he]
   simp only [Nat.cast_add,Nat.cast_sum,mul_add,roomAt_tail ha hw]
   congr 1
   rw [mul_sum]
@@ -77,34 +92,68 @@ variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
 variable {k : ℕ}
 
+/-- Sum a positive part by telescoping two natural polynomials. The last
+argument of each polynomial stays nonnegative, including the zero term. -/
+private theorem sum_endpoints (P Q : ℕ → ℕ) (d : ℕ) (hd : 0 < d) (hk : 0 < k)
+    (z n m : ℕ) (hm : 0 < m)
+    (step : ∀ x, P (x+k) + Q x = Q (x+k) + P x + d*x^m) :
+    (P (z+k) + Q (z+k-min n (z/k+1)*k) -
+        (Q (z+k) + P (z+k-min n (z/k+1)*k))) / d =
+      ∑ i ∈ range n,(z-i*k)^m := by
+  have total (l : ℕ) (hl : l ≤ z/k+1) :
+      P (z+k) + Q (z+k-l*k) =
+        Q (z+k) + P (z+k-l*k) + d*(∑ i ∈ range l,(z-i*k)^m) := by
+    induction l with
+    | zero => simp [add_comm]
+    | succ l ih =>
+      have he := ih (by omega)
+      have hz : l*k ≤ z := (Nat.le_div_iff_mul_le hk).mp (by omega)
+      have hb := step (z-l*k)
+      rw [show z+k-l*k=z-l*k+k by omega] at he
+      rw [show z+k-(l+1)*k=z-l*k by rw [Nat.add_mul,one_mul]; omega,
+          sum_range_succ, Nat.mul_add]
+      omega
+  have hh := total (min n (z/k+1)) (min_le_right ..)
+  rw [hh,Nat.add_sub_cancel_left,Nat.mul_div_cancel_left _ hd]
+  refine sum_subset (range_mono (min_le_left ..)) fun i hi hn => ?_
+  rw [mem_range] at hi hn
+  have hx : z < i*k := by
+    rw [← not_le, ← Nat.le_div_iff_mul_le hk]
+    omega
+  rw [Nat.sub_eq_zero_of_le hx.le, zero_pow hm.ne']
+
+def fourthPos (k x : ℕ) := 6*x^5+10*k^2*x^3
+def fourthNeg (k x : ℕ) := 15*k*x^4+k^4*x
+def thirdPos (k x : ℕ) := x^4+k^2*x^2
+def thirdNeg (k x : ℕ) := 2*k*x^3
+
 def powerI (z k n m : ℕ) :=
-  let x := series (min n (z/k+1)) (fun i => ((z-i*k)^m,0))
-  x.1-x.2
+  let x := z+k
+  let y := x-(n-(n-(z/k+1)))*k
+  if m=4 ∧ 0<k then
+    (fourthPos k x + fourthNeg k y - (fourthNeg k x + fourthPos k y))/(30*k)
+  else if m=3 ∧ 0<k then
+    (thirdPos k x + thirdNeg k y - (thirdNeg k x + thirdPos k y))/(4*k)
+  else
+    let g := series (min n (z/k+1)) (fun i => ((z-i*k)^m,0))
+    g.1-g.2
 
 theorem powerI_eq (hk : 0 < k) (hm : m=3 ∨ m=4) (z n : ℕ) :
     powerI z k n m = ∑ i ∈ range n,(z-i*k)^m := by
-  let l := min n (z/k+1)
-  let f : ℕ → PairN := fun i => ((z-i*k)^m,0)
-  have hi (i : ℕ) : i<l ↔ i<n ∧ i*k ≤ z := by
-    unfold l
-    rw [lt_min_iff,Nat.lt_succ_iff,Nat.le_div_iff_mul_le hk]
-  have hf : Fourth l (fun i => amt (f i)) := by
-    apply Fourth.transfer (g:=fun i => ((z:ℤ)-i*k)^m)
-    · intro i _
-      rcases hm with rfl|rfl <;> push_cast <;> ring
-    intro i hj
-    simp only [amt,f,Nat.cast_zero,sub_zero,Nat.cast_pow,Nat.cast_sub ((hi i).mp hj).2,
-      Nat.cast_mul]
-  have he := amt_series hf
-  simp only [amt,f,Nat.cast_zero,sub_zero,←Nat.cast_sum] at he
-  change (series l f).1-(series l f).2 = _
-  refine Eq.trans (show (series l f).1-(series l f).2 = ∑ i ∈ range l,(z-i*k)^m by
-    unfold f at *
-    omega) ?_
-  refine sum_subset (range_mono (min_le_left ..)) fun i hin hn => ?_
-  rw [mem_range] at hin hn
-  rw [hi] at hn
-  rw [Nat.sub_eq_zero_of_le (by omega),zero_pow (by omega)]
+  dsimp only [powerI]
+  have low (i j : ℕ) : i-(i-j) = min i j := by omega
+  rw [low]
+  rcases hm with rfl|rfl
+  · rw [ite_eq_right (by omega),ite_eq_left (And.intro rfl hk)]
+    apply sum_endpoints _ _ _ (by omega) hk _ _ _ (by decide)
+    intro x
+    unfold thirdPos thirdNeg
+    ring
+  rw [ite_eq_left (And.intro rfl hk)]
+  apply sum_endpoints _ _ _ (by omega) hk _ _ _ (by decide)
+  intro x
+  unfold fourthPos fourthNeg
+  ring
 
 theorem powerI_score (hk : 0 < k) (hm : m=3 ∨ m=4) (z n : ℕ) :
     (powerI z k n m:ℚ) = powers z k n m := by
@@ -264,7 +313,7 @@ theorem premI_ok (hh : 0 < h) (hk : 0 < k) (z n : ℕ) :
   simp only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact div_le_div_of_nonneg_right (le_max_right ..) (by positivity)
 
-def budget := 1097048029830446265264
+def budget := 1045239686307239757601
 
 theorem budget_lt : (budget:ℚ) < longSum := by norm_num [budget,longSum]
 
@@ -485,9 +534,9 @@ theorem density_eq (n f : ℕ) : density f n = (↑(720*n:ℕ):ℚ)/f := by
   rw [density,div_mul_eq_mul_div,Nat.cast_mul,Nat.cast_ofNat]
 
 theorem marginI (hf : 0 < f) (hq : 0 < q)
-    (hh : 116980*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f)) :
-    116980*(y:ℚ)*(p/q)*(density f n+κ/2) ≤ (ε:ℚ)^2*f := by
-  have he : 116980*(y:ℚ)*p*(2*(720*n)+κ*f) ≤ (ε:ℚ)^2*f*(q*2*f) := by exact_mod_cast hh
+    (hh : 117120*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f)) :
+    117120*(y:ℚ)*(p/q)*(density f n+κ/2) ≤ (ε:ℚ)^2*f := by
+  have he : 117120*(y:ℚ)*p*(2*(720*n)+κ*f) ≤ (ε:ℚ)^2*f*(q*2*f) := by exact_mod_cast hh
   have hf' : (0:ℚ) < f := by exact_mod_cast hf
   have hq' : (0:ℚ) < q := by exact_mod_cast hq
   rw [density_eq,Nat.cast_mul,Nat.cast_ofNat]
@@ -530,7 +579,7 @@ def gateI (b u r t z n m s f κ ε p q j : ℕ) :=
   0 < b ∧ 0 < u ∧ z*b ≤ 144500 ∧ z*u ≤ 63000 ∧
     33*vRate u ≤ s ∧ 40*b ≤ s+40 ∧ k ≤ κ ∧
     0 < q ∧ 144503*20*q ≤ p*s ∧ 63003*q ≤ p*vRate u ∧
-    116980*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f) ∧
+    117120*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f) ∧
     validI (occI 144500 63000 b u r t z) (hv b u s) k c (y+ε+z*c) (720*n) f κ 144500 m j
 
 instance : Decidable (gateI b u r t z n m s f κ ε p q j) := by
@@ -588,7 +637,7 @@ def windowI (D : Window) (u r t z n f : ℕ) :=
   let v := vRate u
   let p := max (144503*20*v) (63003*s)
   let q := s*v
-  D.hi ≤ 198 ∧ 0 < D.eps ∧
+  D.hi ≤ 209 ∧ 0 < D.eps ∧
     gateI D.lo u r t z n D.hi D.left f κ D.eps p q D.first ∧
     gateI D.hi u r t z n D.hi D.right f κ D.eps p q D.last
 
@@ -619,7 +668,7 @@ theorem occupancy_unshifted {a w b u z : ℕ}
 def light (l u r t z : ℕ) :=
   0 < l ∧ 0 < u ∧
     (if z*l ≤ 7619 ∧ z*u ≤ 3284 then occI 7619 3284 l u r t z
-     else occI 7619 3284 l u 0 0 0)*46401 < 18808918937781997667
+     else occI 7619 3284 l u 0 0 0)*46363 < 17698882640597262103
 
 instance : Decidable (light l u r t z) := by unfold light;infer_instance
 
@@ -665,8 +714,8 @@ def testI (W : Trial) (foreign : Bool) (u : ℕ) (D : Window) :=
   let n := prize W foreign u
   if foreign = true ∧ D.first=0 then Below D.hi u D.hi u n
   else if foreign = false ∧ light D.lo u W.r W.t W.z then
-    windowI D u W.r W.t W.z n 7744000000
-  else windowI D u W.r W.t W.z n (116980^2)
+    windowI D u W.r W.t W.z n (tierFee u)
+  else windowI D u W.r W.t W.z n (117120^2)
 
 instance : Decidable (testI W foreign u D) := by unfold testI;dsimp only;infer_instance
 
@@ -688,7 +737,7 @@ theorem testI.sound (h : testI W foreign u D)
   split at h
   · rename_i hh
     rw [hh.1] at h ⊢
-    exact Or.inr ⟨hh.2.sound hl,h.sound hu hl hv⟩
+    exact Or.inr ⟨hh.2.sound hl,by exact h.sound hu hl hv⟩
   have he : Plain b u W.r W.t W.z (prize W foreign u) := by
     simpa only [Plain,Nat.cast_pow,Nat.cast_ofNat] using h.sound hu hl hv
   cases foreign
@@ -729,12 +778,12 @@ variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 variable {foreign : Bool} {L M : List (List Window)}
 
 def weightI (foreign : Bool) (u : ℕ) := if foreign then 2*u else u
-def upperI (W : Trial) (foreign : Bool) := if foreign then (198-W.r)/2 else 198-W.r
+def upperI (W : Trial) (foreign : Bool) := if foreign then (209-W.r)/2 else 209-W.r
 def lowerI (W : Trial) (foreign : Bool) (u : ℕ) :=
   if foreign then (u+2)/3 else max ((u+2)/3) (W.limit u+1)
 
 def scanI (W : Trial) (foreign : Bool) : ℕ → List (List Window) → Bool
-  | i,[] => decide (85 < weightI foreign i+W.t)
+  | i,[] => decide (90 < weightI foreign i+W.t)
   | i,L::M => coverI W foreign i (upperI W foreign) (lowerI W foreign i) L &&
     scanI W foreign (i+1) M
 
@@ -756,7 +805,7 @@ theorem scanJoin {j : ℕ}
     exact ⟨h.1,ih h.2⟩
 
 theorem scan_ok (h : scanI W foreign i L = true)
-    (hi : i ≤ u) (hu : 3 ≤ u) (hw : weightI foreign u + W.t ≤ 85)
+    (hi : i ≤ u) (hu : 3 ≤ u) (hw : weightI foreign u + W.t ≤ 90)
     (hl : lowerI W foreign u ≤ b) (hv : b ≤ upperI W foreign) :
     allowed W foreign u b := by
   induction L generalizing i with

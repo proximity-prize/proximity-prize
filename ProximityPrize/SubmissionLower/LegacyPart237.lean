@@ -32,12 +32,11 @@ theorem denom_integral (T:Finset L) (s:Chart) : IsIntegral (baseChart s) (chartD
   unfold chartDenom
   rw [←map_prod];exact isIntegral_algebraMap
 private theorem eval_cut (z y:L) : red E true z (cut E true y)=algebraMap L (Axis E true z) (z-y) := by
-  let π:=Ideal.Quotient.mk (axisIdeal E true z)
   have src:cut E true y=torVar E true false-algebraMap L (Tor E) y := by
     apply Subtype.ext;exact map_sub (algebraMap ChartField E) _ _
-  change π _=_
-  have fixed:π (torVar E true false)=algebraMap L _ z := fixed_value E true z
-  rw [src,map_sub,fixed,map_sub];rfl
+  rw [src, map_sub, fixed_value, map_sub]
+  exact congrArg (fun a => algebraMap L (Axis E true z) z - a)
+    ((Ideal.Quotient.mkₐ L (axisIdeal E true z)).commutes y)
 private theorem denom_value (T:Finset L) (z:L) :
     Ideal.Quotient.mk (axisIdeal E true z) (denominator E T)=algebraMap L (Axis E true z) (∏y∈T,(z-y)) := by
   rw [denominator,map_prod,map_prod]
@@ -246,7 +245,8 @@ theorem family_from_fibres [FiniteDimensional ChartField E] (i n:ℕ) (budget:Bu
   let u (j:Fin a) : E:=(xpow (E:=E) j.val:E)
   let f:=Sum.elim u (fun j=>lift (B j))
   have li:LinearIndependent L f := by
-    apply LinearIndependent.sum_type (xpow_independent a) indep
+    refine LinearIndependent.sum_type (R:=L) (M:=E) (v:=u) (v':=fun j=>lift (B j))
+      (xpow_independent (E:=E) a) indep ?_
     rw [Submodule.disjoint_def]
     intro w ordinary lifted
     have int:IsIntegral torus w := by
@@ -310,7 +310,7 @@ open scoped Lower6960.MonicChart
 local instance : DecidableEq Scalar := Classical.decEq _
 local instance : DecidableEq ChartField := Classical.decEq _
 local instance (priority := 2200) : Algebra (Polynomial Scalar) ChartField :=
-  inferInstanceAs (Algebra (Polynomial Scalar) (RatFunc Scalar))
+  (inferInstance : Algebra (Polynomial Scalar) (RatFunc Scalar))
 local instance (priority := 2200) : SMul (Polynomial Scalar) ChartField :=
   (inferInstance : Algebra (Polynomial Scalar) ChartField).toSMul
 open Lower6960.MarkedEvaluation (leading_unit integral_infty)

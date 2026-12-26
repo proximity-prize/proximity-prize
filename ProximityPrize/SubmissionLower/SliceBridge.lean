@@ -15,13 +15,12 @@ local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
 
-def headroom (n g : ℕ) := n ≤ 134879 ∨ g ≤ 43600
-def offset (n : ℕ) := if n ≤ 134879 then 0 else n-43600
+def offset (n : ℕ) := if n ≤ 129667 then 0 else n-(63000-notch (144500-n))
 def tiles := kept
 
 theorem tile : x ∈ tiles ↔ x.degree ≤ 144500 ∧ ord x ≤ 63000 ∧
     x 3 ≤ 63000 ∧ headroom x.degree (x 1+x 2+x 3) := by
-  rw [tiles,kept,supportSet,mem_filter,entry,headroom]
+  rw [tiles,kept,allBox,mem_filter,entry,headroom]
   tauto
 
 def charge (m : ℕ) (x : Shape) :=
@@ -96,7 +95,7 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 144500) (hw : b+2*c+3*d 
       have heq : i+a+b+c+d = q := by omega
       refine key_mem (x:=vec (i+a) b c d) (tile.mpr ?_) ?_ α
       · have he' : headroom (i+a+b+c+d) (b+c+d) := by
-          have : q ≤ 134879 ∨ i = q-43600 := by unfold i offset;split <;> omega
+          have : q ≤ 129667 ∨ i = q-(63000-notch (144500-q)) := by unfold i offset;split <;> omega
           unfold headroom
           rw [heq]
           omega
@@ -144,7 +143,8 @@ theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 144500) (hw : b+2*
     (by
       rcases htop with hl|hg
       · exact Or.inl (by omega)
-      exact Or.inr (hg))
+      exact Or.inr (hg.trans (Nat.sub_le_sub_left (notch_mono
+        (show 144500-(a+b+c+d) ≤ 144500-(i+b+c+d) by omega)) 63000)))
     (P*Polynomial.C β^(a-i)*(a.choose i:Polynomial k))
   rw [map_mul cc,map_mul cc,map_pow cc,map_natCast cc] at ht
   simp only [unitJet,Jet.raw,pow_zero,one_mul] at ht
@@ -180,7 +180,7 @@ theorem collect_physical : collect k d n ≤ physical k 144500 63000 63000 d n :
   apply series_mem.mpr
   intro x hx
   obtain ⟨ha,hb⟩ := series_mem.mp hF x hx
-  rw [tiles,kept,supportSet] at ha
+  rw [tiles,kept,allBox] at ha
   exact ⟨(mem_filter.mp ha).1,hb⟩
 
 theorem collected (α β : k) (m d n : ℕ) :
@@ -214,26 +214,54 @@ theorem fee_lift (hx : x ∈ tiles) : charge 107530 x ≤ newFee x := by
   · simp
   omega
 
-theorem saving : bill 107530 + 23826354145550619375 ≤ cost 144500 63000 63000 107530 := by
+theorem saving : bill 107530 + 28345171074405416078 ≤ cost 144500 63000 63000 107530 := by
   rw [add_comm]
   refine le_trans (Nat.add_le_add_left (sum_le_sum (s:=tiles) (fun x hx => fee_lift hx)) _) ?_
   exact charge_drop
 
 theorem corner_bound [Fintype ι] (pin msg : ι → k) (d n : ℕ) :
-    columns 144500 63000 63000 d n + 3*columns 134879 19399 19399 d n +
-      Fintype.card ι * 23826354145550619375 ≤
-    3*columns 144500 19399 19399 d n +
+    columns 144500 63000 63000 d n + 3*columns 140415 22367 22367 d n +
+      3*columns 135677 17885 17885 d n +
+      3*columns 129667 12414 12414 d n +
+      Fintype.card ι * 28345171074405416078 ≤
+    3*columns 144500 22367 22367 d n +
+      3*columns 140415 17885 17885 d n +
+      3*columns 135677 12414 12414 d n +
       Fintype.card ι * cost 144500 63000 63000 107530 +
       finrank k (vault pin msg 107530 144500 63000 63000 d n) := by
   have he := estimate pin msg 107530 d n
   have hs := Nat.mul_le_mul_left (Fintype.card ι) saving
   rw [Nat.mul_add] at hs
-  have hl := lost_bound (by decide : 63000 ≤ 134879) (by decide : 134879 ≤ 144500)
-    (by decide : 43600+19399+1=63000) d n
-  have hx : (∑ x ∈ skipped 144500 63000 134879 43600, (n-d*x.degree)) +
+  have hl0 := lost_bound (by decide : 63000 ≤ 140415) (by decide : 140415 ≤ 144500)
+    (by decide : 40632+22367+1=63000) d n
+  have hl1 := lost_bound (by decide : 63000 ≤ 135677) (by decide : 135677 ≤ 140415)
+    (by decide : 45114+17885+1=63000) d n
+  have hl2 := lost_bound (by decide : 63000 ≤ 129667) (by decide : 129667 ≤ 135677)
+    (by decide : 50585+12414+1=63000) d n
+  have hx : (∑ x ∈ allBox \ kept, (n-d*x.degree)) +
       heightSum d n = columns 144500 63000 63000 d n := by
-    rw [heightSum,tiles,kept,skipped,columns,sum_sdiff (show supportSet 144500 63000 134879 43600 ⊆ entries 144500 63000 63000
-      from filter_subset ..)]
+    have hk : kept ⊆ allBox := by rw [kept];exact filter_subset ..
+    rw [heightSum,tiles,sum_sdiff hk,columns,allBox]
+  have hu : allBox \ kept ⊆ skipped 144500 63000 140415 40632 ∪
+      skipped 140415 63000 135677 45114 ∪ skipped 135677 63000 129667 50585 := by
+    intro x h
+    rw [kept,mem_sdiff,mem_filter] at h
+    obtain ⟨h,h'⟩ := h
+    have hn : ¬headroom x.degree (x 1+x 2+x 3) := fun g => h' ⟨h,g⟩
+    rw [allBox,entry] at h
+    simp only [mem_union,skipped_iff]
+    unfold headroom notch at hn
+    split_ifs at hn <;> omega
+  have hh := sum_le_sum_of_subset_of_nonneg (f:=fun x => n-d*x.degree)
+    hu (fun _ _ _ => Nat.zero_le _)
+  have sum_union_le (A B : Finset Shape) (f : Shape → ℕ) :
+      ∑ x ∈ A ∪ B, f x ≤ ∑ x ∈ A, f x + ∑ x ∈ B, f x := by
+    rw [← Finset.sum_union_inter (f:=f) (s₁:=A) (s₂:=B)]
+    exact Nat.le_add_right ..
+  have hm := sum_union_le (skipped 144500 63000 140415 40632 ∪ skipped 140415 63000 135677 45114)
+    (skipped 135677 63000 129667 50585) (fun x => n-d*x.degree)
+  have hm' := sum_union_le (skipped 144500 63000 140415 40632)
+    (skipped 140415 63000 135677 45114) (fun x => n-d*x.degree)
   omega
 
 end Aster71.Contact.UpperCut

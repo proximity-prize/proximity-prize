@@ -18,25 +18,27 @@ open Layers Raw Census Finset Biv
 def garden (b u : ℕ) :=
   (u=3 ∧ 10≤b ∧ b≤13) ∨
   (u=4 ∧ 5≤b ∧ b≤16) ∨
-  (u=5 ∧ 2≤b ∧ b≤18) ∨
+  (u=5 ∧ 2≤b ∧ b≤19) ∨
   (u=6 ∧ 2≤b ∧ b≤21) ∨
   (u=7 ∧ 3≤b ∧ b≤23) ∨
-  (u=8 ∧ 3≤b ∧ b≤24) ∨
-  (u=9 ∧ 3≤b ∧ b≤25) ∨
-  (u=10 ∧ 13≤b ∧ b≤20)
+  (u=8 ∧ 3≤b ∧ b≤25) ∨
+  (u=9 ∧ 3≤b ∧ b≤27) ∨
+  (u=10 ∧ 6≤b ∧ b≤23) ∨
+  (u=11 ∧ 15≤b ∧ b≤17)
 
 theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     garden b u ∨ graphI b u (primary.price u) true ∨
-      Contact.GridCertificate 132001 b u (primary.price u) := by
+      Contact.GridCertificate 132029 b u (primary.price u) := by
   obtain ⟨hl,hu,hb,hx⟩ := p
   interval_cases u
-  · have hx' : broad.limit 3 = 43 := by decide +kernel
+  · have hx' : broad.limit 3 = 45 := by decide +kernel
     rw [hx'] at hx
     have hm : 1 ≤ b := by omega
     by_cases h₁ : b < 10
-    · right;left; interval_cases b <;> decide +kernel
-    by_cases h₂ : b ≤ 13
+    · right;left;interval_cases b <;> decide +kernel
+    by_cases hg : 10 ≤ b ∧ b ≤ 13
     · left;unfold garden;omega
+    have hbl : 13 < b := by omega
     right;right;interval_cases b
     · exact box3_14
     · exact box3_15
@@ -68,13 +70,16 @@ theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     · exact box3_41
     · exact box3_42
     · exact box3_43
-  · have hx' : broad.limit 4 = 39 := by decide +kernel
+    · exact box3_44
+    · exact box3_45
+  · have hx' : broad.limit 4 = 41 := by decide +kernel
     rw [hx'] at hx
     have hm : 2 ≤ b := by omega
     by_cases h₁ : b < 5
-    · right;left; interval_cases b <;> decide +kernel
-    by_cases h₂ : b ≤ 16
+    · right;left;interval_cases b <;> decide +kernel
+    by_cases hg : 5 ≤ b ∧ b ≤ 16
     · left;unfold garden;omega
+    have hbl : 16 < b := by omega
     right;right;interval_cases b
     · exact box4_17
     · exact box4_18
@@ -99,13 +104,15 @@ theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     · exact box4_37
     · exact box4_38
     · exact box4_39
-  · have hx' : broad.limit 5 = 36 := by decide +kernel
+    · exact box4_40
+    · exact box4_41
+  · have hx' : broad.limit 5 = 39 := by decide +kernel
     rw [hx'] at hx
     have hm : 2 ≤ b := by omega
-    by_cases h₂ : b ≤ 18
+    by_cases hg : 2 ≤ b ∧ b ≤ 19
     · left;unfold garden;omega
+    have hbl : 19 < b := by omega
     right;right;interval_cases b
-    · exact box5_19
     · exact box5_20
     · exact box5_21
     · exact box5_22
@@ -123,11 +130,15 @@ theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     · exact box5_34
     · exact box5_35
     · exact box5_36
-  · have hx' : broad.limit 6 = 34 := by decide +kernel
+    · exact box5_37
+    · exact box5_38
+    · exact box5_39
+  · have hx' : broad.limit 6 = 36 := by decide +kernel
     rw [hx'] at hx
     have hm : 2 ≤ b := by omega
-    by_cases h₂ : b ≤ 21
+    by_cases hg : 2 ≤ b ∧ b ≤ 21
     · left;unfold garden;omega
+    have hbl : 21 < b := by omega
     right;right;interval_cases b
     · exact box6_22
     · exact box6_23
@@ -142,11 +153,14 @@ theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     · exact box6_32
     · exact box6_33
     · exact box6_34
-  · have hx' : broad.limit 7 = 32 := by decide +kernel
+    · exact box6_35
+    · exact box6_36
+  · have hx' : broad.limit 7 = 34 := by decide +kernel
     rw [hx'] at hx
     have hm : 3 ≤ b := by omega
-    by_cases h₂ : b ≤ 23
+    by_cases hg : 3 ≤ b ∧ b ≤ 23
     · left;unfold garden;omega
+    have hbl : 23 < b := by omega
     right;right;interval_cases b
     · exact box7_24
     · exact box7_25
@@ -157,39 +171,44 @@ theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     · exact box7_30
     · exact box7_31
     · exact box7_32
-  · have hx' : broad.limit 8 = 29 := by decide +kernel
+    · exact box7_33
+    · exact box7_34
+  · have hx' : broad.limit 8 = 31 := by decide +kernel
     rw [hx'] at hx
     have hm : 3 ≤ b := by omega
-    by_cases h₂ : b ≤ 24
+    by_cases hg : 3 ≤ b ∧ b ≤ 25
     · left;unfold garden;omega
+    have hbl : 25 < b := by omega
     right;right;interval_cases b
-    · exact box8_25
     · exact box8_26
     · exact box8_27
     · exact box8_28
     · exact box8_29
-  · have hx' : broad.limit 9 = 25 := by decide +kernel
+    · exact box8_30
+    · exact box8_31
+  · have hx' : broad.limit 9 = 28 := by decide +kernel
     rw [hx'] at hx
     have hm : 3 ≤ b := by omega
-    left;unfold garden;omega
-  · have hx' : broad.limit 10 = 20 := by decide +kernel
+    by_cases hg : 3 ≤ b ∧ b ≤ 27
+    · left;unfold garden;omega
+    have hbl : 27 < b := by omega
+    right;right;interval_cases b
+    · exact box9_28
+  · have hx' : broad.limit 10 = 23 := by decide +kernel
     rw [hx'] at hx
     have hm : 4 ≤ b := by omega
-    by_cases h₂ : 13 ≤ b
+    by_cases hg : 6 ≤ b ∧ b ≤ 23
     · left;unfold garden;omega
+    have hbh : b < 6 := by omega
     right;right;interval_cases b
     · exact box10_4
     · exact box10_5
-    · exact box10_6
-    · exact box10_7
-    · exact box10_8
-    · exact box10_9
-    · exact box10_10
-    · exact box10_11
-    · exact box10_12
-  · have hx' : broad.limit 11 = 13 := by decide +kernel
+  · have hx' : broad.limit 11 = 17 := by decide +kernel
     rw [hx'] at hx
     have hm : 4 ≤ b := by omega
+    by_cases hg : 15 ≤ b ∧ b ≤ 17
+    · left;unfold garden;omega
+    have hbh : b < 15 := by omega
     right;right;interval_cases b
     · exact box11_4
     · exact box11_5
@@ -201,11 +220,18 @@ theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     · exact box11_11
     · exact box11_12
     · exact box11_13
-  · have hx' : broad.limit 12 = 5 := by decide +kernel
+    · exact box11_14
+  · have hx' : broad.limit 12 = 11 := by decide +kernel
     rw [hx'] at hx
     have hm : 4 ≤ b := by omega
     right;right;interval_cases b
     · exact box12_4
     · exact box12_5
+    · exact box12_6
+    · exact box12_7
+    · exact box12_8
+    · exact box12_9
+    · exact box12_10
+    · exact box12_11
 end Aster71.Tests
 end

@@ -1116,18 +1116,25 @@ structure Reading (C : Ideal R) (D : ℚ) : Prop where
     [IsScalarTower Ω (Generic 2) E] [Module.Finite (Generic 2) E]
     (f : R →ₐ[Ω] E), Fibre2 C f → ∃ d w : ℕ, 1 ≤ d ∧ (d:ℚ) ≤ D ∧
       88024*(w:ℚ) ≤ 28896*D ∧ span (Generic 2) (f '' (frame d w : Set R)) = ⊤
-theorem Reading.payment (q : Reading C D) (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥)
+theorem Reading.payment_at (q : Reading C D) {δ : ℚ} (hδ : δ = 101/100 ∨ (δ = 1 ∧ D ≤ 600)) (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥)
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72835) (hu : 101/100*D ≤ 3252) :
-    (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
+    (hL : P.L ≤ 72868) (hu : δ*D ≤ 3252) :
+    (surfaceSheet C hd.le Γ.card).Span P (δ*D) := by
   apply via_surface hp hd hi
   intro E _ _ _ _ _ f hf
   obtain ⟨d,w,h₁,hD,hw,hz⟩ := q.basis E f hf
-  rw [show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]]
+  have hδ₀ : 0 ≤ δ := by rcases hδ with rfl|⟨rfl,_⟩ <;> norm_num
   have h₀ := (Nat.cast_nonneg d).trans hD
   apply sheet_span hd.le hL (by positivity) hu
-  exact hf.samples hp hd hi hz h₁ hD hw hH hn hg pk ht hΓ
+  exact hf.samples hδ hp hd hi hz h₁ hD hw hH hn hg pk ht hΓ
+theorem Reading.payment (q : Reading C D) (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥)
+    (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
+    (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
+    (hL : P.L ≤ 72868) (hu : 101/100*D ≤ 3252) :
+    (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
+  rw [show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]]
+  exact q.payment_at (Or.inl rfl) hp hd hi hH hn hg pk ht hΓ hL hu
 def cartDegree (η τ : ℚ) := (η+2)/(τ-val 250000)
 theorem cartesian_size (hη : η ≤ E₁) (hτ : val 900000 < τ) :
     101/100*cartDegree η τ ≤ 3252 := by
@@ -1141,9 +1148,14 @@ theorem cartesian_size (hη : η ≤ E₁) (hτ : val 900000 < τ) :
 theorem Surface.cartesian (s : Surface C) (q : Reading C (cartDegree η τ))
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72835) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
+    (hL : P.L ≤ 72868) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
     (surfaceSheet C s.size.le Γ.card).Cartesian P η τ :=
-  q.payment s.prime s.size s.seeds hH hn hg pk ht hΓ hL (cartesian_size hη hτ)
+  by
+    refine ⟨q.payment s.prime s.size s.seeds hH hn hg pk ht hΓ hL (cartesian_size hη hτ),?_⟩
+    intro he
+    have h₀ := q.payment_at (δ:=1) (Or.inr ⟨rfl,he⟩) s.prime s.size s.seeds hH hn hg pk ht hΓ hL
+      (by change 1*cartDegree η τ ≤ 3252; linarith only [show cartDegree η τ ≤ 600 from he])
+    simpa [cartDegree] using h₀
 end Iris71.Geo
 end
 end

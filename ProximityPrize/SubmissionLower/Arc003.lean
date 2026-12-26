@@ -115,33 +115,33 @@ namespace Rate
 def wt (r : Rate) (d : ℕ) := r.x*r.x + 2*r.x - d*d
 
 def Good (r : Rate) : Prop :=
-    r.lo ≤ r.hi ∧ r.hi ≤ 18671 ∧
+    r.lo ≤ r.hi ∧ r.hi ≤ 18695 ∧
     31008 ≤ r.x ∧ r.x ≤ 37236 ∧
-    95000 ≤ r.c ∧ r.c+2 ≤ 116980 ∧
+    95000 ≤ r.c ∧ r.c+2 ≤ 117120 ∧
     49584 ≤ r.surface ∧ 64000 ≤ r.graph ∧ r.c ≤ r.cross ∧
-    18671 < r.alpha ∧ r.alpha < r.beta ∧ 2*r.beta < 262144 ∧ r.alpha+10 < 65071 ∧
+    18695 < r.alpha ∧ r.alpha < r.beta ∧ 2*r.beta < 262144 ∧ r.alpha+10 < 65057 ∧
     r.alpha + r.beta + 2 = r.c ∧
-    r.alpha*r.alpha+2*r.alpha+10 ≤ r.c*(r.alpha-18671)+r.lo*r.lo ∧
-    r.beta*r.beta+2*r.beta+10 ≤ r.c*(r.beta-18671)+r.lo*r.lo ∧
-    65069+r.hi ≤ r.cross ∧ r.cross ≤ 262144 ∧
-    (r.cross=262144 ∨ 132007*r.cross ≤ (r.cross-(65069+r.hi))^2) ∧
-    (r.alpha+r.hi+2)*r.cross ≤ r.c*(65069+r.hi) ∧
-    r.wt r.lo < r.surface*(r.x-18671) ∧
-    r.wt r.lo + 1600010 ≤ r.graph*(r.x-18671) ∧
-    (r.c+1)*r.surface+116980 < 7744000000 ∧
-    (r.c+1)*r.graph*r.graph ≤ 562300000000000 ∧
+    r.alpha*r.alpha+2*r.alpha+10 ≤ r.c*(r.alpha-18695)+r.lo*r.lo ∧
+    r.beta*r.beta+2*r.beta+10 ≤ r.c*(r.beta-18695)+r.lo*r.lo ∧
+    65055+r.hi ≤ r.cross ∧ r.cross ≤ 262144 ∧
+    (r.cross=262144 ∨ (r.hi ≤ 13500 ∧ r.cross=178392+(65055+r.hi))) ∧
+    (r.alpha+r.hi+2)*r.cross ≤ r.c*(65055+r.hi) ∧
+    r.wt r.lo < r.surface*(r.x-18695) ∧
+    r.wt r.lo + 1600010 ≤ r.graph*(r.x-18695) ∧
+    (r.c+1)*r.surface+117120 < 7630000000 ∧
+    (r.c+1)*r.graph*r.graph ≤ 564400000000000 ∧
     (r.x+r.hi+2)*1000000 + r.wt r.lo ≤ 51000000000 ∧
-    r.wt r.lo + 21000000 ≤ (r.x-18671)*(r.surface+1190) ∧
-    (r.c+1)*(r.surface+1190) ≤ 89000^2
+    r.wt r.lo + 21000000 ≤ (r.x-18695)*(r.surface+1190) ∧
+    (r.c+1)*(r.surface+1190) ≤ 89000^2 ∧ r.surface ≤ 74786
 
 instance (r : Rate) : Decidable r.Good := by unfold Good; infer_instance
 
 def chain : ℕ → List Rate → Bool
-  | l, [] => decide (18671 < l)
+  | l, [] => decide (18695 < l)
   | l, r :: rs => decide (r.lo = l ∧ r.Good) && chain (r.hi+1) rs
 
 theorem from_chain {d l : ℕ} {rs : List Rate}
-    (h : chain l rs = true) (h₁ : l ≤ d) (h₂ : d ≤ 18671) :
+    (h : chain l rs = true) (h₁ : l ≤ d) (h₂ : d ≤ 18695) :
     ∃ r : Rate, r.Good ∧ r.lo ≤ d ∧ d ≤ r.hi := by
   induction rs generalizing l with
   | nil =>
@@ -154,238 +154,75 @@ theorem from_chain {d l : ℕ} {rs : List Rate}
     · exact ⟨r,hr,hl.symm ▸ h₁,h'⟩
     · exact ih ht (by omega)
 
-private def rateBlock0 : List Rate := [
-  ⟨0,2544,37236,100565,74689,74775,24776,75787,248864⟩,
-  ⟨2545,3185,37236,101511,74340,74426,24541,76968,249871⟩,
-  ⟨3186,3546,37113,102053,74141,74228,24412,77639,250438⟩,
-  ⟨3547,3787,37047,102417,74009,74096,24327,78088,250817⟩,
-  ⟨3788,3961,36999,102686,73912,73999,24267,78417,251090⟩,
-  ⟨3962,4094,36962,102889,73838,73926,24221,78666,251298⟩,
-  ⟨4095,4200,36933,103053,73779,73867,24185,78866,251464⟩,
-  ⟨4201,4287,36909,103187,73731,73819,24155,79030,251601⟩,
-  ⟨4288,4361,36888,103302,73691,73778,24130,79170,251717⟩,
-  ⟨4362,4424,36871,103400,73655,73743,24109,79289,251816⟩,
-  ⟨4425,4477,36856,103484,73625,73713,24091,79391,251899⟩,
-  ⟨4478,4524,36843,103557,73599,73687,24075,79480,251972⟩,
-  ⟨4525,4566,36831,103622,73575,73664,24061,79559,252038⟩,
-  ⟨4567,4605,36820,103684,73554,73642,24048,79634,252099⟩,
-  ⟨4606,4639,36811,103737,73535,73623,24037,79698,252153⟩,
-  ⟨4640,4672,36802,103788,73517,73605,24026,79760,252204⟩,
-  ⟨4673,4702,36793,103836,73500,73588,24016,79818,252251⟩,
-  ⟨4703,4729,36786,103878,73485,73573,24007,79869,252294⟩,
-  ⟨4730,4754,36779,103918,73471,73559,23999,79917,252333⟩,
-  ⟨4755,4778,36772,103955,73457,73546,23991,79962,252370⟩,
-  ⟨4779,4801,36766,103991,73445,73533,23983,80006,252406⟩,
-  ⟨4802,4822,36760,104025,73433,73521,23976,80047,252439⟩,
-  ⟨4823,4841,36754,104056,73421,73510,23970,80084,252469⟩,
-  ⟨4842,4860,36749,104085,73411,73500,23964,80119,252499⟩,
-  ⟨4861,4880,36744,104116,73401,73489,23957,80157,252530⟩,
-  ⟨4881,4898,36739,104144,73390,73479,23951,80191,252558⟩,
-  ⟨4899,4915,36734,104173,73380,73469,23946,80225,252585⟩,
-  ⟨4916,4932,36729,104198,73371,73460,23940,80256,252612⟩,
-  ⟨4933,4949,36724,104227,73362,73450,23935,80290,252638⟩,
-  ⟨4950,4966,36720,104252,73352,73441,23929,80321,252665⟩,
-  ⟨4967,4982,36715,104278,73343,73432,23924,80352,252690⟩,
-  ⟨4983,4997,36711,104303,73334,73423,23919,80382,252713⟩,
-  ⟨4998,5012,36707,104326,73326,73415,23914,80410,252737⟩,
-  ⟨5013,5028,36702,104352,73318,73406,23909,80441,252762⟩,
-  ⟨5029,5044,36698,104377,73309,73397,23904,80471,252787⟩,
-  ⟨5045,5061,36693,104403,73300,73388,23898,80503,252814⟩,
-  ⟨5062,5076,36689,104428,73290,73379,23893,80533,252837⟩,
-  ⟨5077,5092,36684,104454,73282,73370,23888,80564,252862⟩,
-  ⟨5093,5108,36680,104480,73273,73361,23883,80595,252887⟩,
-  ⟨5109,5124,36675,104505,73264,73352,23878,80625,252912⟩,
-  ⟨5125,5141,36671,104531,73254,73343,23872,80657,252939⟩,
-  ⟨5142,5157,36666,104557,73245,73334,23867,80688,252964⟩,
-  ⟨5158,5175,36661,104585,73235,73324,23861,80722,252992⟩,
-  ⟨5176,5193,36656,104614,73225,73314,23855,80757,253020⟩,
-  ⟨5194,5210,36651,104642,73215,73304,23850,80790,253047⟩,
-  ⟨5211,5228,36646,104671,73205,73294,23844,80825,253075⟩,
-  ⟨5229,5247,36641,104702,73194,73283,23838,80862,253105⟩,
-  ⟨5248,5268,36635,104734,73183,73272,23831,80901,253138⟩,
-  ⟨5269,5290,36629,104768,73171,73260,23824,80942,253172⟩,
-  ⟨5291,5312,36623,104805,73158,73247,23817,80986,253206⟩,
-  ⟨5313,5335,36616,104842,73145,73234,23810,81030,253242⟩,
-  ⟨5336,5360,36609,104882,73131,73220,23802,81078,253282⟩,
-  ⟨5361,5385,36602,104922,73116,73206,23794,81126,253321⟩,
-  ⟨5386,5412,36595,104965,73101,73191,23785,81178,253363⟩,
-  ⟨5413,5442,36586,105014,73085,73174,23776,81236,253410⟩,
-  ⟨5443,5475,36577,105066,73067,73156,23765,81299,253461⟩,
-  ⟨5476,5510,36567,105123,73047,73136,23754,81367,253516⟩,
-  ⟨5511,5549,36556,105187,73025,73114,23742,81443,253577⟩,
-  ⟨5550,5592,36544,105256,73001,73090,23728,81526,253645⟩,
-  ⟨5593,5639,36531,105331,72974,73064,23713,81616,253718⟩,
-  ⟨5640,5691,36516,105417,72944,73034,23697,81718,253799⟩,
-  ⟨5692,5751,36500,105513,72911,73001,23678,81833,253893⟩,
-  ⟨5752,5819,36480,105625,72873,72962,23657,81966,254000⟩,
-  ⟨5820,5897,36458,105753,72828,72918,23633,82118,254121⟩,
-  ⟨5898,5989,36433,105901,72777,72867,23604,82295,254265⟩,
-  ⟨5990,6098,36402,106081,72715,72805,23571,82508,254436⟩,
-  ⟨6099,6229,36365,106297,72640,72731,23531,82764,254640⟩,
-  ⟨6230,6392,36319,106567,72549,72639,23482,83083,254895⟩,
-  ⟨6393,6598,36261,106907,72435,72523,23420,83485,255217⟩,
-  ⟨6599,6757,36184,107124,72288,72370,23359,83763,255465⟩,
-  ⟨6758,6886,36124,107299,72170,72249,23310,83987,255666⟩,
-  ⟨6887,6992,36073,107445,72072,72148,23270,84173,255832⟩,
-  ⟨6993,7080,36581,107567,71990,72080,23237,84328,255969⟩,
-  ⟨7081,7156,36546,107674,71919,72008,23209,84463,256088⟩,
-  ⟨7157,7224,36516,107768,71856,71946,23184,84582,256194⟩,
-  ⟨7225,7283,36488,107852,71800,71890,23162,84688,256286⟩,
-  ⟨7284,7336,36464,107927,71750,71840,23143,84782,256368⟩,
-  ⟨7337,7385,36443,107995,71705,71795,23125,84868,256445⟩,
-  ⟨7386,7429,36422,108058,71663,71753,23109,84947,256513⟩,
-  ⟨7430,7470,36404,108116,71625,71715,23094,85020,256577⟩,
-  ⟨7471,7508,36387,108170,71589,71680,23080,85088,256637⟩,
-  ⟨7509,7542,36371,108220,71556,71647,23068,85150,256690⟩,
-  ⟨7543,7575,36356,108265,71526,71617,23056,85207,256741⟩,
-  ⟨7576,7606,36342,108309,71497,71588,23045,85262,256789⟩,
-  ⟨7607,7634,36329,108350,71470,71560,23035,85313,256833⟩,
-  ⟨7635,7661,36317,108388,71445,71535,23025,85361,256875⟩,
-  ⟨7662,7686,36305,108424,71421,71511,23016,85406,256914⟩,
-  ⟨7687,7708,36294,108456,71400,71489,23008,85446,256948⟩,
-  ⟨7709,7730,36284,108487,71380,71469,23000,85485,256983⟩,
-  ⟨7731,7750,36275,108516,71361,71449,22993,85521,257014⟩,
-  ⟨7751,7769,36266,108543,71343,71431,22986,85555,257043⟩,
-  ⟨7770,7786,36258,108567,71327,71414,22980,85585,257070⟩,
-  ⟨7787,7803,36250,108590,71312,71398,22974,85614,257096⟩,
-  ⟨7804,7819,36243,108613,71297,71383,22968,85643,257121⟩,
-  ⟨7820,7835,36235,108636,71282,71368,22962,85672,257146⟩,
-  ⟨7836,7850,36228,108657,71268,71353,22957,85698,257170⟩,
-  ⟨7851,7863,36222,108677,71255,71339,22952,85723,257190⟩,
-  ⟨7864,7877,36216,108695,71243,71327,22947,85746,257212⟩,
-  ⟨7878,7891,36209,108715,71230,71314,22942,85771,257234⟩,
-  ⟨7892,7903,36203,108733,71218,71301,22938,85793,257252⟩,
-  ⟨7904,7914,36198,108750,71207,71290,22934,85814,257269⟩,
-  ⟨7915,7925,36193,108765,71197,71280,22930,85833,257287⟩,
-  ⟨7926,7936,36188,108781,71187,71270,22926,85853,257304⟩,
-  ⟨7937,7947,36183,108796,71177,71259,22922,85872,257321⟩,
-  ⟨7948,7958,36178,108811,71167,71249,22918,85891,257338⟩,
-  ⟨7959,7969,36173,108827,71157,71239,22914,85911,257355⟩,
-  ⟨7970,7978,36168,108842,71147,71228,22911,85929,257369⟩,
-  ⟨7979,7987,36164,108854,71139,71220,22908,85944,257383⟩,
-  ⟨7988,7995,36160,108866,71131,71212,22905,85959,257396⟩,
-  ⟨7996,8004,36156,108879,71123,71204,22902,85975,257410⟩,
-  ⟨8005,8012,36152,108891,71115,71195,22899,85990,257422⟩,
-  ⟨8013,8020,36148,108902,71108,71188,22896,86004,257435⟩,
-  ⟨8021,8028,36145,108912,71101,71180,22893,86017,257447⟩,
-  ⟨8029,8037,36141,108925,71093,71173,22890,86033,257461⟩,
-  ⟨8038,8045,36137,108937,71085,71164,22887,86048,257473⟩,
-  ⟨8046,8053,36133,108948,71078,71157,22884,86062,257486⟩,
-  ⟨8054,8062,36129,108960,71070,71149,22881,86077,257500⟩,
-  ⟨8063,8070,36125,108972,71062,71140,22878,86092,257512⟩,
-  ⟨8071,8077,36122,108983,71055,71133,22876,86105,257523⟩,
-  ⟨8078,8085,36118,108994,71048,71126,22873,86119,257536⟩,
-  ⟨8086,8092,36115,109004,71041,71118,22870,86132,257547⟩,
-  ⟨8093,8099,36111,109015,71034,71112,22868,86145,257558⟩,
-  ⟨8100,8106,36108,109024,71028,71105,22865,86157,257569⟩,
-  ⟨8107,8113,36105,109035,71021,71098,22863,86170,257579⟩,
-  ⟨8114,8119,36102,109044,71015,71092,22861,86181,257589⟩,
-  ⟨8120,8126,36099,109053,71009,71086,22858,86193,257600⟩,
-  ⟨8127,8133,36095,109064,71002,71079,22856,86206,257611⟩,
-  ⟨8134,8139,36092,109073,70996,71072,22854,86217,257620⟩,
-  ⟨8140,8147,36089,109083,70990,71067,22851,86230,257632⟩,
-  ⟨8148,8153,36086,109093,70983,71059,22849,86242,257642⟩,
-  ⟨8154,8161,36083,109103,70977,71053,22846,86255,257654⟩,
-  ⟨8162,8167,36079,109113,70970,71045,22844,86267,257664⟩,
-  ⟨8168,8175,36076,109123,70964,71039,22841,86280,257676⟩,
-  ⟨8176,8181,36073,109133,70957,71032,22839,86292,257685⟩,
-  ⟨8182,8187,36070,109143,70951,71026,22837,86304,257695⟩,
-  ⟨8188,8195,36067,109152,70945,71020,22834,86316,257707⟩,
-  ⟨8196,8201,36063,109163,70938,71012,22832,86329,257716⟩,
-  ⟨8202,8208,36060,109172,70932,71006,22829,86341,257727⟩,
-  ⟨8209,8215,36057,109181,70926,71000,22827,86352,257738⟩,
-  ⟨8216,8221,36054,109192,70919,70993,22825,86365,257748⟩,
-  ⟨8222,8228,36051,109201,70913,70987,22822,86377,257758⟩,
-  ⟨8229,8234,36048,109210,70907,70980,22820,86388,257768⟩,
-  ⟨8235,8241,36045,109220,70901,70974,22818,86400,257779⟩,
-  ⟨8242,8248,36041,109230,70894,70967,22815,86413,257790⟩,
-  ⟨8249,8255,36038,109240,70888,70961,22813,86425,257801⟩,
-  ⟨8256,8262,36035,109250,70881,70954,22810,86438,257811⟩,
-  ⟨8263,8269,36031,109261,70874,70947,22808,86451,257822⟩,
-  ⟨8270,8276,36028,109270,70868,70940,22805,86463,257833⟩,
-  ⟨8277,8283,36025,109281,70861,70933,22803,86476,257844⟩,
-  ⟨8284,8291,36021,109292,70854,70926,22800,86490,257857⟩,
-  ⟨8292,8298,36018,109303,70847,70918,22798,86503,257867⟩,
-  ⟨8299,8306,36014,109314,70840,70911,22795,86517,257880⟩,
-  ⟨8307,8314,36010,109326,70832,70903,22792,86532,257892⟩,
-  ⟨8315,8322,36007,109337,70825,70896,22789,86546,257905⟩,
-  ⟨8323,8329,36003,109349,70817,70888,22787,86560,257916⟩,
-  ⟨8330,8337,35999,109360,70810,70881,22784,86574,257928⟩]
+private def table : List Rate := [
+  ⟨0,2987,37236,100680,74786,74872,24809,75869,246434⟩,
+  ⟨2988,3960,37194,101989,74304,74390,24488,77499,247407⟩,
+  ⟨3961,4696,37011,103002,73936,74023,24255,78745,248143⟩,
+  ⟨4697,5233,36836,103687,73585,73674,24071,79614,248680⟩,
+  ⟨5234,5595,36688,104105,73289,73378,23936,80167,249042⟩,
+  ⟨5596,5861,36579,104417,73070,73160,23838,80577,249308⟩,
+  ⟨5862,6069,36494,104662,72899,72989,23762,80898,249516⟩,
+  ⟨6070,6239,36424,104864,72759,72849,23701,81161,249686⟩,
+  ⟨6240,6382,36365,105035,72640,72731,23650,81383,249829⟩,
+  ⟨6383,6502,36314,105180,72540,72629,23607,81571,249949⟩,
+  ⟨6503,6606,36270,105304,72455,72541,23570,81732,250053⟩,
+  ⟨6607,6698,36231,105414,72379,72463,23537,81875,250145⟩,
+  ⟨6699,6780,36196,105512,72312,72393,23508,82002,250227⟩,
+  ⟨6781,6854,36164,105601,72251,72330,23482,82117,250301⟩,
+  ⟨6855,6922,36135,105683,72195,72272,23458,82223,250369⟩,
+  ⟨6923,6984,36108,105759,72143,72218,23436,82321,250431⟩,
+  ⟨6985,7042,36084,105829,72095,72169,23416,82411,250489⟩,
+  ⟨7043,7098,36060,105897,72049,72122,23396,82499,250545⟩,
+  ⟨7099,7151,36588,105963,72004,72093,23378,82583,250598⟩,
+  ⟨7152,7204,36567,106028,71960,72050,23360,82666,250651⟩,
+  ⟨7205,7257,36546,106093,71916,72006,23342,82749,250704⟩,
+  ⟨7258,7309,36524,106158,71872,71962,23324,82832,250756⟩,
+  ⟨7310,7362,36503,106223,71828,71918,23306,82915,250809⟩,
+  ⟨7363,7415,36481,106289,71783,71873,23288,82999,250862⟩,
+  ⟨7416,7469,36459,106358,71737,71827,23270,83086,250916⟩,
+  ⟨7470,7524,36436,106426,71691,71781,23251,83173,250971⟩,
+  ⟨7525,7582,36412,106499,71642,71733,23232,83265,251029⟩,
+  ⟨7583,7642,36388,106575,71591,71682,23212,83361,251089⟩,
+  ⟨7643,7704,36363,106653,71538,71629,23191,83460,251151⟩,
+  ⟨7705,7770,36336,106736,71483,71573,23169,83565,251217⟩,
+  ⟨7771,7840,36307,106822,71425,71513,23145,83675,251287⟩,
+  ⟨7841,7913,36276,106915,71363,71449,23121,83792,251360⟩,
+  ⟨7914,7993,36243,107014,71297,71382,23094,83918,251440⟩,
+  ⟨7994,8078,36207,107122,71225,71307,23066,84054,251525⟩,
+  ⟨8079,8172,36167,107241,71146,71226,23035,84204,251619⟩,
+  ⟨8173,8276,36124,107372,71059,71136,23001,84369,251723⟩,
+  ⟨8277,8394,36075,107521,70961,71034,22962,84557,251841⟩,
+  ⟨8395,8528,36018,107694,70847,70917,22919,84773,251975⟩,
+  ⟨8529,8683,35952,107893,70716,70782,22869,85022,252130⟩,
+  ⟨8684,8867,35875,108130,70561,70622,22810,85318,252314⟩,
+  ⟨8868,9089,35781,108419,70373,70427,22740,85677,252536⟩,
+  ⟨9090,9366,35663,108782,70138,70185,22654,86126,252813⟩,
+  ⟨9367,9722,35512,109253,69836,69872,22545,86706,253169⟩,
+  ⟨9723,10200,35309,109893,69429,69452,22402,87489,253647⟩,
+  ⟨10201,10876,35020,110816,68851,68853,22207,88607,254323⟩,
+  ⟨10877,11910,34577,112259,67966,67935,21923,90334,255357⟩,
+  ⟨11911,13500,33817,114827,66446,66353,21477,93348,256947⟩,
+  ⟨13501,14841,32416,117118,63644,64000,20852,96264,262144⟩,
+  ⟨14842,15746,31009,117118,60719,64000,20351,96765,262144⟩,
+  ⟨15747,16397,31009,117118,58470,64000,19991,97125,262144⟩,
+  ⟨16398,16887,31009,117118,56771,64000,19720,97396,262144⟩,
+  ⟨16888,17265,31009,117118,55446,64000,19511,97605,262144⟩,
+  ⟨17266,17563,31009,117118,54398,64000,19346,97770,262144⟩,
+  ⟨17564,17801,31009,117118,53555,64000,19214,97902,262144⟩,
+  ⟨17802,17995,31009,117118,52872,64000,19107,98009,262144⟩,
+  ⟨17996,18154,31009,117118,52308,64000,19019,98097,262144⟩,
+  ⟨18155,18286,31009,117118,51841,64000,18946,98170,262144⟩,
+  ⟨18287,18394,31009,117118,51450,64000,18886,98230,262144⟩,
+  ⟨18395,18485,31009,117118,51129,64000,18836,98280,262144⟩,
+  ⟨18486,18561,31009,117118,50856,64000,18794,98322,262144⟩,
+  ⟨18562,18626,31009,117118,50627,64000,18758,98358,262144⟩,
+  ⟨18627,18680,31009,117118,50431,64000,18728,98388,262144⟩,
+  ⟨18681,18695,31009,117118,50267,64000,18703,98413,262144⟩]
 
-private def rateBlock1 : List Rate := [
-  ⟨8338,8345,35996,109371,70803,70873,22781,86588,257941⟩,
-  ⟨8346,8354,35992,109383,70795,70865,22778,86603,257955⟩,
-  ⟨8355,8363,35987,109397,70786,70856,22775,86620,257969⟩,
-  ⟨8364,8372,35983,109411,70777,70847,22772,86637,257983⟩,
-  ⟨8373,8380,35979,109423,70769,70838,22769,86652,257995⟩,
-  ⟨8381,8389,35975,109436,70761,70830,22766,86668,258009⟩,
-  ⟨8390,8398,35970,109450,70752,70821,22763,86685,258023⟩,
-  ⟨8399,8408,35966,109462,70744,70812,22759,86701,258039⟩,
-  ⟨8409,8418,35961,109477,70734,70802,22756,86719,258054⟩,
-  ⟨8419,8429,35956,109493,70724,70792,22752,86739,258071⟩,
-  ⟨8430,8440,35951,109510,70713,70781,22748,86760,258089⟩,
-  ⟨8441,8451,35946,109525,70703,70770,22744,86779,258106⟩,
-  ⟨8452,8463,35940,109542,70692,70758,22740,86800,258124⟩,
-  ⟨8464,8475,35934,109561,70680,70746,22736,86823,258143⟩,
-  ⟨8476,8488,35928,109580,70668,70734,22732,86846,258163⟩,
-  ⟨8489,8501,35922,109598,70656,70721,22727,86869,258184⟩,
-  ⟨8502,8515,35916,109618,70643,70708,22722,86894,258205⟩,
-  ⟨8516,8529,35909,109640,70629,70693,22717,86921,258227⟩,
-  ⟨8530,8544,35902,109662,70615,70679,22712,86948,258250⟩,
-  ⟨8545,8559,35894,109685,70600,70664,22707,86976,258274⟩,
-  ⟨8560,8576,35887,109709,70585,70648,22701,87006,258300⟩,
-  ⟨8577,8594,35878,109735,70568,70631,22695,87038,258328⟩,
-  ⟨8595,8613,35869,109763,70550,70612,22688,87073,258358⟩,
-  ⟨8614,8632,35860,109793,70531,70593,22682,87109,258387⟩,
-  ⟨8633,8652,35850,109822,70512,70573,22675,87145,258419⟩,
-  ⟨8653,8675,35840,109853,70492,70552,22667,87184,258454⟩,
-  ⟨8676,8698,35829,109889,70469,70528,22659,87228,258490⟩,
-  ⟨8699,8722,35817,109925,70446,70504,22651,87272,258527⟩,
-  ⟨8723,8749,35805,109964,70421,70479,22642,87320,258569⟩,
-  ⟨8750,8777,35791,110006,70394,70451,22632,87372,258613⟩,
-  ⟨8778,8809,35777,110052,70365,70421,22621,87429,258663⟩,
-  ⟨8810,8843,35760,110103,70332,70387,22610,87491,258716⟩,
-  ⟨8844,8880,35743,110158,70297,70351,22597,87559,258773⟩,
-  ⟨8881,8921,35724,110218,70259,70311,22583,87633,258837⟩,
-  ⟨8922,8966,35702,110285,70216,70267,22568,87715,258907⟩,
-  ⟨8967,9017,35678,110361,70168,70218,22551,87808,258986⟩,
-  ⟨9018,9073,35651,110446,70114,70162,22532,87912,259073⟩,
-  ⟨9074,9136,35622,110539,70055,70100,22511,88026,259171⟩,
-  ⟨9137,9206,35588,110646,69987,70030,22488,88156,259280⟩,
-  ⟨9207,9286,35550,110766,69911,69952,22461,88303,259405⟩,
-  ⟨9287,9378,35506,110906,69823,69861,22431,88473,259548⟩,
-  ⟨9379,9486,35455,111068,69721,69755,22395,88671,259715⟩,
-  ⟨9487,9614,35394,111263,69599,69629,22354,88907,259914⟩,
-  ⟨9615,9767,35321,111497,69453,69478,22304,89191,260152⟩,
-  ⟨9768,9953,35231,111785,69274,69293,22245,89538,260441⟩,
-  ⟨9954,10185,35120,112144,69052,69063,22172,89970,260801⟩,
-  ⟨10186,10481,34978,112609,68767,68767,22080,90527,261260⟩,
-  ⟨10482,10875,34789,113231,68389,68376,21960,91269,261871⟩,
-  ⟨10876,11549,34526,114109,67863,67829,21800,92307,262144⟩,
-  ⟨11550,12914,34042,115760,66895,66823,21520,94238,262144⟩,
-  ⟨12915,14463,32914,116978,64639,64467,21025,95951,262144⟩,
-  ⟨14464,15477,31338,116978,61487,64000,20463,96513,262144⟩,
-  ⟨15478,16194,31009,116978,59035,64000,20066,96910,262144⟩,
-  ⟨16195,16727,31009,116978,57195,64000,19771,97205,262144⟩,
-  ⟨16728,17135,31009,116978,55772,64000,19545,97431,262144⟩,
-  ⟨17136,17455,31009,116978,54652,64000,19368,97608,262144⟩,
-  ⟨17456,17709,31009,116978,53755,64000,19227,97749,262144⟩,
-  ⟨17710,17915,31009,116978,53031,64000,19113,97863,262144⟩,
-  ⟨17916,18083,31009,116978,52436,64000,19020,97956,262144⟩,
-  ⟨18084,18220,31009,116978,51946,64000,18944,98032,262144⟩,
-  ⟨18221,18334,31009,116978,51543,64000,18881,98095,262144⟩,
-  ⟨18335,18430,31009,116978,51205,64000,18828,98148,262144⟩,
-  ⟨18431,18509,31009,116978,50919,64000,18784,98192,262144⟩,
-  ⟨18510,18576,31009,116978,50683,64000,18747,98229,262144⟩,
-  ⟨18577,18632,31009,116978,50481,64000,18716,98260,262144⟩,
-  ⟨18633,18671,31009,116978,50312,64000,18690,98286,262144⟩]
-
-private def table : List Rate := rateBlock0 ++ rateBlock1
-
-set_option maxHeartbeats 6000000 in
+set_option maxHeartbeats 16000000 in
 private theorem table_ok : chain 0 table = true := by decide +kernel
 
-theorem exists_good {d : ℕ} (hd : d ≤ 18671) :
+theorem exists_good {d : ℕ} (hd : d ≤ 18695) :
     ∃ r : Rate, r.Good ∧ r.lo ≤ d ∧ d ≤ r.hi :=
   from_chain table_ok (Nat.zero_le d) hd
 
@@ -394,7 +231,7 @@ structure Valid (r : Rate) (d : ℕ) : Prop where
   left : r.lo ≤ d
   right : d ≤ r.hi
 
-theorem valid {d : ℕ} (hd : d ≤ 18671) : ∃ r : Rate, r.Valid d := by
+theorem valid {d : ℕ} (hd : d ≤ 18695) : ∃ r : Rate, r.Valid d := by
   obtain ⟨r,hr,h₁,h₂⟩ := exists_good hd
   exact ⟨r,hr,h₁,h₂⟩
 
@@ -404,20 +241,20 @@ variable {r : Rate} {d : ℕ} (h : r.Valid d)
 
 include h in
 theorem bounds :
-    d ≤ 18671 ∧ 31008 ≤ r.x ∧ r.x ≤ 37236 ∧
-    95000 ≤ r.c ∧ r.c+1 ≤ 116980 ∧ 49584 ≤ r.surface ∧ 64000 ≤ r.graph ∧
-    18671 < r.alpha ∧ r.alpha < r.beta ∧ 2*r.beta < 262144 ∧ r.alpha+10 < 65071 ∧
+    d ≤ 18695 ∧ 31008 ≤ r.x ∧ r.x ≤ 37236 ∧
+    95000 ≤ r.c ∧ r.c+1 ≤ 117120 ∧ 49584 ≤ r.surface ∧ 64000 ≤ r.graph ∧
+    18695 < r.alpha ∧ r.alpha < r.beta ∧ 2*r.beta < 262144 ∧ r.alpha+10 < 65057 ∧
     r.alpha + r.beta + 2 = r.c := by
   obtain ⟨_,hd,hx,hx',hc,hc',hs,hg,_,ha,hb,hb',ha',he,_⟩ := h.good
   exact ⟨h.right.trans hd,hx,hx',hc,by omega,hs,hg,ha,hb,hb',ha',he⟩
 
 include h in
-theorem tight : r.c+2 ≤ 116980 := h.good.2.2.2.2.2.1
+theorem tight : r.c+2 ≤ 117120 := h.good.2.2.2.2.2.1
 
 include h in
 /-- The two pole estimates share a surcharge. Charge the larger loss
     against the actual width at the left endpoint of this row. -/
-theorem fresh_cost : r.wt d + 21000000 ≤ (r.x-18671)*(r.surface+1190) := by
+theorem fresh_cost : r.wt d + 21000000 ≤ (r.x-18695)*(r.surface+1190) := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hp⟩ := h.good
   have hw : r.wt d ≤ r.wt r.lo :=
     Nat.sub_le_sub_left (Nat.mul_le_mul h.left h.left) _
@@ -428,14 +265,19 @@ include h in
     must be multiplied before taking the maximum over all rows. -/
 theorem pole_product : (r.c+1)*(r.surface+1190) ≤ 89000^2 := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hp⟩ := h.good
-  exact hp.2
+  exact hp.2.1
+
+include h in
+theorem ceiling : r.surface ≤ 74786 := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hp⟩ := h.good
+  exact hp.2.2
 
 include h in
 theorem charges :
-    r.wt d < r.surface*(r.x-18671) ∧
-    r.wt d + 1600010 ≤ r.graph*(r.x-18671) ∧
-    (r.c+1)*r.surface+116980 < 7744000000 ∧
-    (r.c+1)*r.graph*r.graph ≤ 562300000000000 ∧
+    r.wt d < r.surface*(r.x-18695) ∧
+    r.wt d + 1600010 ≤ r.graph*(r.x-18695) ∧
+    (r.c+1)*r.surface+117120 < 7630000000 ∧
+    (r.c+1)*r.graph*r.graph ≤ 564400000000000 ∧
     (r.x+d+2)*1000000 + r.wt d ≤ 51000000000 := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,h1,h2,h3,h4,h5,_⟩ := h.good
   have hw : r.wt d ≤ r.wt r.lo :=
@@ -447,12 +289,12 @@ theorem charges :
 
 include h in
 theorem determinant {y : ℕ} (ha : r.alpha ≤ y) (hb : y ≤ r.beta) :
-    y*y + 2*y + 10 ≤ r.c*(y-18671) + d*d := by
+    y*y + 2*y + 10 ≤ r.c*(y-18695) + d*d := by
   obtain ⟨_,_,_,_,_,_,_,_,_,ha',_,_,_,he,h1,_⟩ := h.good
   have h2 := Nat.mul_le_mul h.left h.left
-  have h4 : r.c*18671 + r.c*(y-18671) = r.c*y := by
+  have h4 : r.c*18695 + r.c*(y-18695) = r.c*y := by
     rw [← Nat.mul_add, Nat.add_sub_of_le (by omega)]
-  have h5 : r.c*18671 + r.c*(r.alpha-18671) = r.c*r.alpha := by
+  have h5 : r.c*18695 + r.c*(r.alpha-18695) = r.c*r.alpha := by
     rw [← Nat.mul_add, Nat.add_sub_of_le (by omega)]
   have h6 : y*y + r.alpha*r.beta ≤ y*r.alpha + y*r.beta := by
     have hm := Nat.mul_le_mul_left (r.beta-y) ha
@@ -482,18 +324,6 @@ noncomputable section
 
 namespace Aster71.Rate
 
-private theorem after_cross {n m H D μ : ℝ}
-    (hm : 0 < m) (hh : H ≤ m) (hn : m < n)
-    (hc : D*m ≤ (m-H)^2) (hμ : n*(1-μ)^2 ≤ D) :
-    H ≤ m*μ := by
-  by_contra! h
-  have h₁ : m-H < m*(1-μ) := by linarith only [h]
-  have h₂ : (m-H)^2 < (m*(1-μ))^2 :=
-    pow_lt_pow_left₀ h₁ (by linarith only [hh]) (by decide)
-  have h₃ := mul_le_mul_of_nonneg_right hn.le (sq_nonneg (1-μ))
-  have h₄ := mul_le_mul_of_nonneg_right (h₃.trans hμ) hm.le
-  linarith only [h₂,h₄,hc]
-
 private theorem interpolate_price {m c H h u t μ : ℝ}
     (hm : 0 < m) (hc : 0 ≤ c) (hcm : c ≤ m) (hh : h ≤ H)
     (hμ : h ≤ m*μ) (hprice : (u+H-t)*m ≤ c*H) :
@@ -508,49 +338,64 @@ namespace Valid
 variable {r : Rate} {d : ℕ} (h : r.Valid d)
 
 include h in
-theorem miss {n μ h' : ℝ}
-    (hmax : h' ≤ 65071 + d) (hn : n ≤ 262144) (hnn : 0 ≤ μ)
-    (hfloor : h'-2 ≤ n*μ) (hpair : n*(1-μ)^2 ≤ 132007) :
-    (r.alpha : ℝ) + h' - 65069 ≤ r.c*μ := by
+/-- An additional match improves the minor order and can be charged as
+a fractional miss. On the lower rows this gives a direct crossing bound. -/
+theorem adjusted_cross {n μ u δ : ℝ}
+    (hu : u ≤ 65057+d) (hn : n ≤ 262144) (hμ : 0 ≤ μ) (hle : μ ≤ 1)
+    (hδ : 0 ≤ δ) (hfloor : u-2 ≤ n*μ)
+    (hbulk : d ≤ 13500 → μ ≤ 1/3 → n*(1-μ) ≤ 178392+4*δ) :
+    u-2 ≤ (r.cross:ℝ)*(μ+δ/120000) := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hcr,_⟩ := h.good
+  rcases hcr with hfull | ⟨hsmall,hcross⟩
+  · rw [hfull,Nat.cast_ofNat]
+    linarith only [hfloor,mul_le_mul_of_nonneg_right hn hμ,hδ]
+  have hc : (r.cross:ℝ) = 178392+(65055+r.hi:ℝ) := by exact_mod_cast hcross
+  have hl : (243447:ℝ) ≤ r.cross := by
+    linarith only [hc,Nat.cast_nonneg (α:=ℝ) r.hi]
+  have ha : u-2 ≤ 65055+(r.hi:ℝ) := by
+    have hd : (d:ℝ) ≤ r.hi := by exact_mod_cast h.right
+    linarith only [hu,hd]
+  have hx := mul_le_mul_of_nonneg_right hl hδ
+  rcases le_or_gt μ (1/3) with hm|hm
+  · have hb := hbulk (h.right.trans hsmall) hm
+    have h₁ := mul_le_mul_of_nonneg_right hfloor (sub_nonneg.mpr hle)
+    have h₂ := mul_le_mul_of_nonneg_right hb hμ
+    have h₃ := mul_le_mul_of_nonneg_right ha hμ
+    have h₄ := mul_le_mul_of_nonneg_right hm hδ
+    have h₅ := congrArg (fun v : ℝ => v*μ) hc
+    linarith only [h₁,h₂,h₃,h₄,h₅,hx,hδ]
+  · have hh : (r.hi:ℝ) ≤ 13500 := by exact_mod_cast hsmall
+    linarith only [ha,hh,hm,hx,hδ,mul_le_mul_of_nonneg_right hl hμ]
+
+include h in
+theorem miss {μ h' : ℝ}
+    (hmax : h' ≤ 65057 + d) (hbound : h'-2 ≤ r.cross*μ) :
+    (r.alpha : ℝ) + h' - 65055 ≤ r.c*μ := by
   obtain ⟨_,_,_,_,_,_,_,_,hcm,_,_,_,_,_,_,_,hh,_,hcr,hp,_⟩ := h.good
   have hm : (0 : ℝ) < r.cross := by exact_mod_cast (show 0 < r.cross by omega)
-  have hm' : (65069 : ℝ)+r.hi ≤ r.cross := by exact_mod_cast hh
-  have hh' : h'-2 ≤ (65069 : ℝ)+r.hi := by
+  have hm' : (65055 : ℝ)+r.hi ≤ r.cross := by exact_mod_cast hh
+  have hh' : h'-2 ≤ (65055 : ℝ)+r.hi := by
     have h' : (d : ℝ) ≤ r.hi := by exact_mod_cast h.right
     linarith only [h',hmax]
-  have hbound : h'-2 ≤ r.cross*μ := by
-    rcases le_or_gt n (r.cross : ℝ) with h₁|h₁
-    · exact hfloor.trans (mul_le_mul_of_nonneg_right h₁ hnn)
-    apply hh'.trans
-    apply after_cross hm hm' h₁ _ hpair
-    rcases hcr with H|H
-    · have hx : (r.cross : ℝ) = 262144 := by exact_mod_cast H
-      linarith only [hn,h₁,hx]
-    have hc : 132007*(r.cross : ℝ) ≤ ((r.cross - (65069 + r.hi) : ℕ) : ℝ)^2 := by
-      exact_mod_cast H
-    rw [Nat.cast_sub hh,Nat.cast_add,Nat.cast_ofNat] at hc
-    exact hc
-  have hp' : ((r.alpha : ℝ)+r.hi+2)*r.cross ≤ (r.c : ℝ)*(65069+r.hi) := by
+  have hp' : ((r.alpha : ℝ)+r.hi+2)*r.cross ≤ (r.c : ℝ)*(65055+r.hi) := by
     exact_mod_cast hp
-  have hfinal := interpolate_price (u := (r.alpha : ℝ)) (t := 65067) (c := (r.c : ℝ))
+  have hfinal := interpolate_price (u := (r.alpha : ℝ)) (t := 65053) (c := (r.c : ℝ))
     hm (by positivity) (by exact_mod_cast hcm) hh' hbound (by linarith only [hp'])
   linarith only [hfinal]
 
 include h in
-theorem impossible {n μ u s : ℝ}
-    (hs : s ≤ r.alpha) (hu : u ≤ 65071+d)
-    (hn : n ≤ 262144) (hμ : 0 ≤ μ)
-    (hfloor : u-2 ≤ n*μ) (hpair : n*(1-μ)^2 ≤ 132007)
-    (hminor : (r.c : ℝ)*(s-18671+(r.beta-s)*μ) ≤
-      s*s - (d:ℝ)*d + 2*s + (r.beta-s)*(s+u-65070)) : False := by
+theorem impossible {μ u s : ℝ}
+    (hs : s ≤ r.alpha) (hu : u ≤ 65057+d) (hcross : u-2 ≤ (r.cross:ℝ)*μ)
+    (hminor : (r.c : ℝ)*(s-18695+(r.beta-s)*μ) ≤
+      s*s - (d:ℝ)*d + 2*s + (r.beta-s)*(s+u-65056)) : False := by
   obtain ⟨_,_,_,_,_,_,_,ha,hb,_,_,he⟩ := h.bounds
   have hA : (r.alpha:ℝ) ≤ r.beta := by exact_mod_cast hb.le
   have he' : (r.alpha:ℝ)+r.beta+2 = r.c := by exact_mod_cast he
   have hdet := h.determinant (le_refl _) hb.le
   have hl : (r.alpha:ℝ)*r.alpha + 2*r.alpha+10 ≤
-      (r.c:ℝ)*((r.alpha-18671:ℕ):ℝ) + (d:ℝ)*d := by exact_mod_cast hdet
+      (r.c:ℝ)*((r.alpha-18695:ℕ):ℝ) + (d:ℝ)*d := by exact_mod_cast hdet
   rw [Nat.cast_sub ha.le,Nat.cast_ofNat] at hl
-  have h1 := mul_le_mul_of_nonneg_left (h.miss hu hn hμ hfloor hpair)
+  have h1 := mul_le_mul_of_nonneg_left (h.miss hu hcross)
     (sub_nonneg.mpr (hs.trans hA))
   have h2 := congrArg (fun x : ℝ => x*(s-r.alpha)) he'
   linarith only [hminor,hl,h1,h2,hs,hA]
@@ -632,44 +477,54 @@ theorem except (v : K → ℕ) (a : ℕ) (z : K)
       rw [sum_add_distrib, ← sum_mul, p.total, one_mul, sum_ite_eq']
       split_ifs <;> linarith
 
-theorem sum_sq (s : Finset I) :
-    ∑ i ∈ s, (p.hit i)^2 ≤ 132007 := by
+/-- At large minimum hit probability, the pair-intersection bound controls
+the contribution of each individual label, even after truncating the saving. -/
+theorem hit_cap (b : f.Basis) (hd : b.d ≤ 13500) {i : I}
+    (hmin : ∀ j ∈ s, p.hit i ≤ p.hit j) (hi : 1-p.hit i ≤ 1/3)
+    (z : K) (hz : z ∈ p.support) :
+    (s ∩ f.hits z).card ≤ 178392 + 4*b.saving z := by
+  have hs : ∑ j ∈ s ∩ f.hits z, p.hit j ≤ 132035 := by
+    rw [p.sum_hit]
+    have hh := p.except (fun y => ((s ∩ f.hits z) ∩ f.hits y).card) 132030 z
+      (by rw [← IRSProfile.card_index]; exact card_le_univ _) (by
+        intro y hy hne
+        have hd := f.pair_hits (p.inside hz) (p.inside hy) hne.symm
+        rw [inter_assoc]
+        exact (card_le_card (inter_subset_right (s₁ := s))).trans (hd.trans (by decide)))
+    exact hh.trans_eq (by norm_num)
+  have hf : ∀ j ∈ s ∩ f.hits z, (2:ℝ)/3 ≤ p.hit j := by
+    intro j hj
+    exact le_trans (by linarith only [hi]) (hmin j (mem_inter.mp hj).1)
+  have hconst := (sum_le_sum hf).trans hs
+  rw [sum_const,nsmul_eq_mul] at hconst
+  have hu : (s ∩ f.hits z).card ≤ 198100 := by
+    exact_mod_cast (show ((s ∩ f.hits z).card:ℝ) ≤ 198100 by linarith only [hconst])
+  have ht : (s ∩ f.hits z).card ≤ (f.hits z).card := card_le_card inter_subset_right
+  unfold Family.Basis.saving
+  omega
+
+def credit (b : f.Basis) := ∑ z ∈ p.support, p.weight z * (b.saving z:ℝ)
+
+theorem bulk (b : f.Basis) (hd : b.d ≤ 13500) {i : I}
+    (hmin : ∀ j ∈ s, p.hit i ≤ p.hit j) (hi : 1-p.hit i ≤ 1/3) :
+    (s.card:ℝ)*(1-(1-p.hit i)) ≤ 178392+4*p.credit b := by
+  rw [sub_sub_cancel]
+  have h := sum_le_sum hmin
+  rw [sum_const,nsmul_eq_mul,p.sum_hit] at h
+  refine h.trans ?_
   calc
-    _ = ∑ z ∈ p.support, p.weight z * ∑ i ∈ s ∩ f.hits z, p.hit i := by
-      conv_rhs =>
-        arg 2
-        ext z
-        rw [show s ∩ f.hits z = s.filter (fun i => i ∈ f.hits z) by ext i; simp,
-          sum_filter, mul_sum]
-      rw [sum_comm (s := p.support)]
-      apply sum_congr rfl
-      intro i _
-      rw [sq]
-      conv_lhs =>
-        lhs
-        unfold hit
-      rw [sum_mul]
-      apply sum_congr rfl
-      intro z _
-      split_ifs <;> simp
-    _ ≤ ∑ z ∈ p.support, p.weight z * 132007 := by
+    _ ≤ ∑ z ∈ p.support, (p.weight z * 178392 + 4*(p.weight z * (b.saving z:ℝ))) := by
       apply sum_le_sum
       intro z hz
-      apply mul_le_mul_of_nonneg_left _ (p.pos z hz)
-      rw [p.sum_hit]
-      have hh := p.except (fun y => ((s ∩ f.hits z) ∩ f.hits y).card) 132002 z
-        (by rw [← IRSProfile.card_index]; exact card_le_univ _) (by
-          intro y hy hne
-          have hd := f.pair_hits (p.inside hz) (p.inside hy) hne.symm
-          rw [inter_assoc]
-          exact (card_le_card (inter_subset_right (s₁ := s))).trans (hd.trans (by decide)))
-      exact hh.trans_eq (by norm_num)
-    _ = _ := by rw [← sum_mul, p.total, one_mul]
+      have hc : ((s ∩ f.hits z).card:ℝ) ≤ 178392 + 4*(b.saving z:ℝ) := by
+        exact_mod_cast p.hit_cap b hd hmin hi z hz
+      exact (mul_le_mul_of_nonneg_left hc (p.pos z hz)).trans_eq (by ring)
+    _ = _ := by rw [sum_add_distrib, ← sum_mul, ← mul_sum, p.total, one_mul]; rfl
 
 /-- For the selected set of sites only the excess over the degree bound
-can contribute a diagonal error. At most 83742 extra sites remain. -/
+can contribute a diagonal error. At most 83752 extra sites remain. -/
 theorem except_restricted (v : K → ℕ) (a : ℕ) (z : K)
-    (hd : v z ≤ a + 83742)
+    (hd : v z ≤ a + 83752)
     (hs : ∀ y ∈ p.support, y ≠ z → v y ≤ a) :
     ∑ y ∈ p.support, p.weight y * (v y : ℝ) ≤ a + 2 := by
   calc
@@ -679,7 +534,7 @@ theorem except_restricted (v : K → ℕ) (a : ℕ) (z : K)
       by_cases he : y = z
       · subst y
         rw [ite_eq_left rfl]
-        have hd' : (v z : ℝ) ≤ (a:ℝ) + 83742 := by exact_mod_cast hd
+        have hd' : (v z : ℝ) ≤ (a:ℝ) + 83752 := by exact_mod_cast hd
         have hz := mul_le_mul_of_nonneg_left hd' (p.pos z hy)
         linarith only [p.atom z hy, hz]
       · rw [ite_eq_right he, add_zero]
@@ -688,7 +543,7 @@ theorem except_restricted (v : K → ℕ) (a : ℕ) (z : K)
       rw [sum_add_distrib, ← sum_mul, p.total, one_mul, sum_ite_eq']
       split_ifs <;> linarith
 
-theorem reduced (b : Duo P1.node f.r s 132002) (hsz : s.card ≤ b.a + 83742) :
+theorem reduced (b : Duo P1.node f.r s 132030) (hsz : s.card ≤ b.a + 83752) :
     ∑ i ∈ s, p.hit i ≤ (b.a : ℝ)+2 := by
   let v (y : K) := (s ∩ f.hits y).card
   rw [p.sum_hit]
@@ -722,21 +577,15 @@ theorem reduced (b : Duo P1.node f.r s 132002) (hsz : s.card ≤ b.a + 83742) :
   have := f.degree (p.inside hy)
   omega
 
-theorem find_site (b : Duo P1.node f.r s 132002) (hs : s.Nonempty)
-    (hsz : s.card ≤ b.a + 83742) :
+theorem find_site (b : Duo P1.node f.r s 132030) (hs : s.Nonempty)
+    (hsz : s.card ≤ b.a + 83752) :
     ∃ i ∈ s, 0 ≤ 1-p.hit i ∧
-      (s.card:ℝ)-b.a-2 ≤ s.card*(1-p.hit i) ∧ s.card*(1-(1-p.hit i))^2 ≤ 132007 := by
+      (s.card:ℝ)-b.a-2 ≤ s.card*(1-p.hit i) ∧ (∀ j ∈ s, p.hit i ≤ p.hit j) := by
   obtain ⟨i,hi,hmin⟩ := exists_min_image s p.hit hs
-  refine ⟨i,hi,sub_nonneg.mpr (p.hit_le i),?_,?_⟩
+  refine ⟨i,hi,sub_nonneg.mpr (p.hit_le i),?_,hmin⟩
   · have hx := (sum_le_sum hmin).trans (p.reduced b hsz)
     rw [sum_const,nsmul_eq_mul] at hx
     linarith only [hx]
-  · have hmin₂ : ∀ j ∈ s, p.hit i ^ 2 ≤ p.hit j ^ 2 :=
-      fun j hj => pow_le_pow_left₀ (p.hit_nonneg i) (hmin j hj) 2
-    have hx := (sum_le_sum hmin₂).trans (p.sum_sq s)
-    rw [sum_const,nsmul_eq_mul] at hx
-    rw [sub_sub_cancel]
-    exact hx
 
 theorem sum_base (i : I) (x y : ℝ) :
     ∑ z ∈ p.support, p.weight z * (if i ∈ f.hits z then x else y) =
@@ -756,45 +605,72 @@ theorem sum_base (i : I) (x y : ℝ) :
 misses contradicts the distribution inequality. The use of natural truncated
 subtraction at the hits includes the case x₀<Δ. -/
 theorem minor_false (b : f.Basis) {r : Rate} (hr : r.Valid b.d)
-    (g : Duo P1.node f.r s 132002) (hs : s.Nonempty) {x₀ A : ℕ}
+    (g : Duo P1.node f.r s 132030) (hs : s.Nonempty) {x₀ A : ℕ}
     (hx₁ : b.d ≤ x₀) (hx₂ : x₀ ≤ r.alpha)
-    (ha : A + g.a + 65071 ≤ x₀ + s.card)
+    (ha : A + g.a + 65057 ≤ x₀ + s.card)
     (hm : ∀ i ∈ s, (r.c : ℝ) *
-        ∑ z ∈ p.support, p.weight z * (if i ∈ f.hits z then ((x₀-18671:ℕ):ℝ)
-          else ((r.beta-18671:ℕ):ℝ)) ≤
+        ∑ z ∈ p.support, p.weight z * (if i ∈ f.hits z then ((x₀-b.heightDiscount z:ℕ):ℝ)
+          else ((r.beta-b.heightDiscount z:ℕ):ℝ)) ≤
        ((x₀*x₀ - b.d*b.d + 2*x₀ + (r.beta-x₀)*(A+1) : ℕ) : ℝ)) : False := by
   have bound := b.restrict_bound P1.node.injective g (subset_univ _)
-  have hsize : s.card ≤ 65071+b.d+g.a := by
+  have hsize : s.card ≤ 65057+b.d+g.a := by
     have := b.leftSize
     have := b.rightSize
     have := g.sum
     omega
-  have hsz : s.card ≤ g.a + 83742 := by have := b.range; omega
-  obtain ⟨i,hi,hμ,hfloor,hpair⟩ := p.find_site g hs hsz
-  have hu : (s.card : ℝ)-g.a ≤ 65071 + b.d := by
+  have hsz : s.card ≤ g.a + 83752 := by have := b.range; omega
+  obtain ⟨i,hi,hμ,hfloor,hmin⟩ := p.find_site g hs hsz
+  have hu : (s.card : ℝ)-g.a ≤ 65057 + b.d := by
     rw [sub_le_iff_le_add]
     exact_mod_cast hsize
   have hn : (s.card : ℝ) ≤ 262144 := by
     exact_mod_cast (show s.card ≤ 262144 by rw [← IRSProfile.card_index]; exact card_le_univ _)
-  apply hr.impossible (s := (x₀:ℝ)) (by exact_mod_cast hx₂) hu hn hμ hfloor hpair
-  obtain ⟨_,_,_,_,_,_,_,hα,hβ,_⟩ := hr.bounds
+  have hδ : 0 ≤ p.credit b :=
+    sum_nonneg (fun z hz => mul_nonneg (p.pos z hz) (Nat.cast_nonneg _))
+  have hcross := hr.adjusted_cross hu hn hμ
+    (by linarith only [p.hit_nonneg i]) hδ hfloor (fun hd => p.bulk b hd hmin)
+  apply hr.impossible (s := (x₀:ℝ)) (by exact_mod_cast hx₂) hu hcross
+  obtain ⟨_,_,_,_,hwidth,_,_,hα,hβ,_,_,he⟩ := hr.bounds
   have hbx : x₀ ≤ r.beta := hx₂.trans hβ.le
   have hbx' : (x₀:ℝ) ≤ r.beta := by exact_mod_cast hbx
-  have hA : (A:ℝ)+g.a+65071 ≤ x₀+(s.card:ℝ) := by exact_mod_cast ha
+  have hA : (A:ℝ)+g.a+65057 ≤ x₀+(s.card:ℝ) := by exact_mod_cast ha
   have hA' := mul_le_mul_of_nonneg_left
-    (show (A:ℝ)+1 ≤ x₀+((s.card : ℝ)-g.a)-65070 by linarith only [hA])
+    (show (A:ℝ)+1 ≤ x₀+((s.card : ℝ)-g.a)-65056 by linarith only [hA])
     (sub_nonneg.mpr hbx')
   have hc := hm i hi
-  rw [p.sum_base, Nat.cast_sub (hα.trans hβ).le, Nat.cast_add,Nat.cast_add,
-    Nat.cast_sub (Nat.mul_le_mul hx₁ hx₁)] at hc
-  push_cast at hc
-  rw [Nat.cast_sub hbx] at hc
-  have hbase : (x₀:ℝ)-18671 ≤ ((x₀-18671:ℕ):ℝ) := by
-    rw [sub_le_iff_le_add]
-    exact_mod_cast (show x₀ ≤ (x₀-18671)+18671 by omega)
-  have hgain := mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_right hbase (p.hit_nonneg i)) (Nat.cast_nonneg (α := ℝ) r.c)
-  linarith only [hgain, hc, hA']
+  have hupper : (r.beta:ℝ) ≤ 120000 := by
+    exact_mod_cast (show r.beta ≤ 120000 by omega)
+  have hgap : (r.beta:ℝ)-x₀ ≤ 120000 := by
+    linarith only [hupper,Nat.cast_nonneg (α:=ℝ) x₀]
+  have hgain : (x₀:ℝ)-18695+(r.beta-x₀)*(1-p.hit i+p.credit b/120000) ≤
+      ∑ z ∈ p.support, p.weight z * (if i ∈ f.hits z then ((x₀-b.heightDiscount z:ℕ):ℝ)
+          else ((r.beta-b.heightDiscount z:ℕ):ℝ)) := by
+    calc
+      _ ≤ (x₀:ℝ)-18695+(r.beta-x₀)*(1-p.hit i)+p.credit b := by
+        linarith only [mul_le_mul_of_nonneg_right hgap hδ]
+      _ = (∑ z ∈ p.support, p.weight z * (if i ∈ f.hits z then (x₀:ℝ)-18695
+          else (r.beta:ℝ)-18695))+p.credit b := by rw [p.sum_base]; ring
+      _ ≤ _ := by
+        unfold credit
+        rw [← sum_add_distrib]
+        apply sum_le_sum
+        intro z hz
+        rw [← mul_add]
+        apply mul_le_mul_of_nonneg_left _ (p.pos z hz)
+        have hbase (w : ℕ) : (w:ℝ)-18695+b.saving z ≤ ((w-b.heightDiscount z:ℕ):ℝ) := by
+          have h : w + b.saving z ≤ w-b.heightDiscount z+18695 := by
+            unfold Family.Basis.heightDiscount
+            have hh : b.saving z ≤ 18695 := (min_le_left ..).trans (Nat.sub_le ..)
+            omega
+          have h' := (Nat.cast_le (α:=ℝ)).mpr h
+          rw [Nat.cast_add,Nat.cast_add,Nat.cast_ofNat] at h'
+          linarith only [h']
+        split_ifs <;> exact hbase _
+  have hw := (mul_le_mul_of_nonneg_left hgain (Nat.cast_nonneg (α:=ℝ) r.c)).trans hc
+  rw [Nat.cast_add,Nat.cast_add,Nat.cast_sub (Nat.mul_le_mul hx₁ hx₁)] at hw
+  push_cast at hw
+  rw [Nat.cast_sub hbx] at hw
+  linarith only [hw, hA']
 
 end Distribution
 end Aster71
@@ -977,11 +853,11 @@ variable {E F σ : Type} [Field E] [Field F] {f : Family} {b : f.Basis}
   {D : MvPolynomial σ E} {P Q : Polynomial (MvPolynomial σ E)}
   {φ : MvPolynomial σ E →+* F} {V W : Polynomial F} {n t y x : ℕ}
 
-theorem size_bound {k : ℕ} (hk : k=262144) (hx : x ≤ 65071) :
-    197073+x < k+132002 := by omega
+theorem size_bound {k : ℕ} (hk : k=262144) (hx : x ≤ 65057) :
+    197087+x < k+132030 := by omega
 
-theorem price_bound {s : Finset I} {a t : ℕ} (h : t+a+sᶜ.card=197073+x) :
-    t+a+65071 ≤ x+s.card := by
+theorem price_bound {s : Finset I} {a t : ℕ} (h : t+a+sᶜ.card=197087+x) :
+    t+a+65057 ≤ x+s.card := by
   have hs := card_add_card_compl s
   rw [IRSProfile.card_index] at hs
   omega
@@ -990,24 +866,24 @@ namespace Generic
 variable (h : Generic b ι u φ ρ D P Q V W v n)
 
 include h in
-theorem residual (p : Primitive V W b.d x t) (ht : 0 < t) (hx : x ≤ 65071) :
-    ∃ (s : Finset I) (g : Duo P1.node f.r s 132002) (A : ℕ),
-      s.Nonempty ∧ A+g.a+65071 ≤ x+s.card ∧
+theorem residual (p : Primitive V W b.d x t) (ht : 0 < t) (hx : x ≤ 65057) :
+    ∃ (s : Finset I) (g : Duo P1.node f.r s 132030) (A : ℕ),
+      s.Nonempty ∧ A+g.a+65057 ≤ x+s.card ∧
       Nonempty ((b.shift ι u).Residual (g.shift ι u) ρ p.A p.B A) := by
   let d := b.shift ι u
   have hq := h.proper_mix p ht
-  have ha : d.a + p.A.natDegree ≤ 197073+x := by
+  have ha : d.a + p.A.natDegree ≤ 197087+x := by
     change b.a + p.A.natDegree ≤ _
     have := b.leftSize
     have := p.capA
     omega
-  have hb : d.b + p.B.natDegree ≤ 197073+x := by
+  have hb : d.b + p.B.natDegree ≤ 197087+x := by
     change b.b + p.B.natDegree ≤ _
     have := b.rightSize
     have := p.capB
     omega
   have hn := size_bound (k:=Fintype.card I) IRSProfile.card_index hx
-  obtain ⟨s,g,A,hs,hA,hG⟩ := d.retain (n:=197073+x) ha hb hq hn
+  obtain ⟨s,g,A,hs,hA,hG⟩ := d.retain (n:=197087+x) ha hb hq hn
   exact ⟨s,g,A,hs,price_bound hA,hG⟩
 
 end Generic
@@ -1057,15 +933,15 @@ theorem singular (h₁ : r.alpha ≤ y) (h₂ : y ≤ r.beta) :
     φ (square P Q (y+b.d) (y-b.d)).det = 0 := by
   by_contra hne
   obtain ⟨hd,_,_,_,_,_,_,ha,_,hbeta,_,_⟩ := C.valid.bounds
-  have hy : 18671 ≤ y := ha.le.trans h₁
+  have hy : 18695 ≤ y := ha.le.trans h₁
   have hn : 2*y ≤ n := (Nat.mul_le_mul_left _ h₂).trans C.enough
-  generalize hδ : (18671:ℕ) = δ at hd hy
+  generalize hδ : (18695:ℕ) = δ at hd hy
   have hs (z : K) (hz : z ∈ C.p.support) :=
     Family.Basis.Sample.square (C.samples z hz) (C.p.inside hz) hδ hy hn
   have hk := C.cut _ _ (fun _ => y-δ) hne (square_cost (hd.trans hy) hn)
     (fun _ _ => by omega) (fun z hz => Ideal.mem_sup_right (hs z hz))
   rw [←hδ,←sum_mul,C.p.total,one_mul] at hk
-  have hx : r.c*(y-18671) ≤ y*y-b.d*b.d+2*y := by exact_mod_cast hk
+  have hx : r.c*(y-18695) ≤ y*y-b.d*b.d+2*y := by exact_mod_cast hk
   have hdy := Nat.mul_le_mul (hd.trans hy) (hd.trans hy)
   have he := C.valid.determinant h₁ h₂
   omega
@@ -1095,7 +971,7 @@ theorem impossible : False := by
   intro i hi
   obtain ⟨R,hne,hw,ho⟩ := Family.Basis.rectangular_witness (Classical.choice H)
     h.fresh hx (hx'.trans hb) (ha.trans hb).le C.enough e c hi
-  have hc := C.cut R _ (fun z => if i ∈ f.hits z then x-18671 else r.beta-18671) hne hw
+  have hc := C.cut R _ (fun z => if i ∈ f.hits z then x-b.heightDiscount z else r.beta-b.heightDiscount z) hne hw
     (fun z _ => by split_ifs <;> omega) (fun z hz => ho z (C.p.inside hz) _ (C.samples z hz))
   simpa only [Nat.cast_ite] using hc
 

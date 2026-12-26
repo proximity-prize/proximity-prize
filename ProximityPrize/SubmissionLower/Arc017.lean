@@ -619,13 +619,13 @@ open Census
 theorem regular_count [CharP E 2130706433]
     (hp : PhysicalBase k d ι n)
     (hj : JetData f ι (ν Polynomial.X) d j₀ T 3 n)
-    (hr : r.Valid b.d) (hb : G.Bounded s v₀) (hs : s ≤ 17) (hv : v₀ ≤ 4)
+    (hr : r.Valid b.d) (hb : G.Bounded s v₀) (hs : s ≤ 18) (hv : v₀ ≤ 4)
     (he : ∀ z ∈ T,eval (j₀ z) G.law = 0)
     (ha : ∀ z ∈ T,eval (j₀ z) G.A ≠ 0)
     (hshort : ShortEq k G.law)
     (h₁ : firstCost s v₀ ≤ e)
     (h₂ : G.a ≠ 0 → 3 ≤ v₀ → secondCost s v₀ ≤ e) :
-    (T.card:ℚ) ≤ 562300000000000*e := by
+    (T.card:ℚ) ≤ 564400000000000*e := by
   rcases T.eq_empty_or_nonempty with ht|⟨z,hz⟩
   · have h₀ : (v₀:ℚ) ≤ s := by exact_mod_cast hb.wide
     have hn : 0 ≤ e := le_trans (by

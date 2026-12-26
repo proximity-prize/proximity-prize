@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.07. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.08. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Scalar029
 
 open Aster71
@@ -16,7 +16,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Tests
+namespace Scalar7108.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -66,7 +66,7 @@ theorem projection_sound (h : checkProjection W = true)
   exact ⟨(of_decide_eq_true hh).1,projected_sound (of_decide_eq_true hh).2⟩
 
 def pairI (W V : Trial) (b u n a v : ℕ) :=
-  let burden := n+89+V.price (36-u-v)
+  let burden := n+92+V.price (36-u-v)
   let m := target-burden-1
   V.r ≤ b+a ∧ V.t ≤ u+v ∧ Ahead b u (primary.price u) V.z ∧
     Ahead a v (W.price v) V.z ∧ burden < target ∧
@@ -79,10 +79,10 @@ instance : Decidable (pairI W V b u n a v) := by
 
 theorem pair_sound (h : pairI W V b u n a v) : Pair W V b u n a v := by
   obtain ⟨hb,ht,h₁,h₂,h₃,h₄⟩ := h
-  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+89+V.price (36-u-v))-1,by omega,?_⟩
+  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+92+V.price (36-u-v))-1,by omega,?_⟩
   exact h₄.imp_left graph_sound
 
-end Scalar7107.Tests
+end Scalar7108.Tests
 end
 end
 
@@ -93,20 +93,20 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Tests
+namespace Scalar7108.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
-def backup : Trial := ⟨2000,2,3,6,[]⟩
-def corner : Trial := ⟨1650,9,4,6,[]⟩
+def backup : Trial := ⟨2000,2,3,26,[]⟩
+def corner : Trial := ⟨1716,9,4,26,[]⟩
 def trials := [primary,backup,corner]
 def Complete := ∀ W ∈ trials,W.Checked
 
 def cascadeI (W V : Trial) (b u n : ℕ) :=
   W ∈ trials ∧ V ∈ trials ∧ W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u (primary.price u) W.z ∧
-    n+89+W.price (36-u) < target ∧
+    n+92+W.price (36-u) < target ∧
     limits W (fun e v => decide (graphI e v (W.price v) true ∨ pairI W V b u n e v)) = true ∧
     limits V (fun e v => decide (graphI e v (V.price v) true)) = true
 
@@ -123,7 +123,7 @@ def reserveFor (b u : ℕ) := if b = 9 ∧ u = 4 then corner else backup
 
 def scalarCap (b u : ℕ) :=
   if u = 3 then 11000000000000000 else if u = 4 then
-    (if b = 9 then 23827000000000000 else 20424000000000000) else 22000000000000000
+    (if b = 9 then 23710000000000000 else 20323000000000000) else 22000000000000000
 
 def doneI (b u : ℕ) :=
   (b=10 ∧ u=4) ∨ graphI b u (primary.price u) true ∨
@@ -138,7 +138,7 @@ theorem allocation_table : limits primary finalI = true := by decide +kernel
 theorem allocation_done (ha : possible primary b u) : doneI b u := by
   exact of_decide_eq_true (limits_sound allocation_table ha)
 
-end Scalar7107.Tests
+end Scalar7108.Tests
 end
 end
 
@@ -147,7 +147,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Raw
+namespace Scalar7108.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -168,17 +168,22 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
 
 open Tests
 theorem scalar_exclusion (hr : Seed f y R) (g : Concrete k f y) (hc : Complete)
-    (grid : ∀ H, Rich f y R H (primary.price (index H)) → H.totalDegree=10 → index H=4 → False) :
+    (grid : ∀ H, Rich f y R H 6000000000000000 → H.totalDegree=10 → index H=4 → False) :
     False := by
   obtain ⟨H,h⟩ := hr.select g (hc primary (by decide))
   rcases allocation_done h.cap with ⟨hb,hu⟩ | h₀ | ⟨h₁,h₂⟩
-  · exact grid H h.toRich hb hu
+  · have test : cascadeI backup backup 10 4 6000000000000000 := by decide +kernel
+    obtain ⟨hw,hv,hh⟩ := cascade_sound test hc
+    have plan : Cascade backup backup H.totalDegree (index H) 6000000000000000 := by
+      rw [hb,hu]
+      exact hh
+    exact grid H (h.accumulate hr g hw hv plan) hb hu
   · exact h.toRich.reject g hr (graph_sound h₀)
   obtain ⟨hw,hv,hh⟩ := cascade_sound h₁ hc
   have hrich := h.accumulate hr g hw hv hh
   exact hrich.reject g hr (graph_sound h₂)
 
-end Scalar7107.Raw
+end Scalar7108.Raw
 end
 end
 
@@ -189,7 +194,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Tests
+namespace Scalar7108.Tests
 open Aster71.Layers
 open Aster71.Census
 open Layers Raw Census Finset
@@ -201,7 +206,7 @@ theorem complete_projection (ht : trials.all checkProjection = true) (hw : W ∈
       projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u :=
   fun _ hu hv => projection_sound (List.all_eq_true.mp ht W hw) hu hv
 
-end Scalar7107.Tests
+end Scalar7108.Tests
 end
 end
 
@@ -212,7 +217,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Contact
+namespace Scalar7108.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -256,7 +261,7 @@ theorem cut_range (f : ℕ → ℕ) (hl : l ≤ m) (hm : m ≤ n) :
       ∑ i ∈ range (n-m),f (m+i) := by
   rw [←sum_range_add,Nat.add_sub_of_le hl,←sum_range_add,Nat.add_sub_of_le hm]
 
-end Scalar7107.Contact
+end Scalar7108.Contact
 end
 end
 
@@ -267,7 +272,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Contact
+namespace Scalar7108.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -331,7 +336,7 @@ theorem rows_cols (hd : 0 < d) (a w l n : ℕ) :
   change n-((b+c+r)*d+i*d)=n-d*(i+b+c+r)
   rw [show (b+c+r)*d+i*d=d*(i+b+c+r) by ring]
 
-end Scalar7107.Contact
+end Scalar7108.Contact
 end
 end
 

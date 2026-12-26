@@ -7,7 +7,7 @@ noncomputable section
 namespace Aster71.Contact.UpperCut
 open Finset
 open scoped Classical
-variable {i j m n r s t : ℕ}
+variable {i j m n r s t y : ℕ}
 
 /-- The integral and its upper endpoint differ by at most one initial height. -/
 theorem wedge_sum (h : r ≤ 4*n) :
@@ -31,27 +31,27 @@ theorem wedge_sum (h : r ≤ 4*n) :
     interval_cases r <;> norm_num
 
 def release (r j s : ℕ) := r-j-4*s
-def reserve (r j s : ℕ) := if 19400 ≤ s+j then r-19400-4*(s+j-19400) else 0
+def reserve (y r j s : ℕ) := if y ≤ s+j then r-y-4*(s+j-y) else 0
 
-theorem reserve_sum (hj : j < 19400) :
-    (∑ s ∈ range 24000, (reserve r j s:ℤ)) =
-      ∑ s ∈ range (24000-(19400-j)), ((r-19400-4*s:ℕ):ℤ) := by
-  conv_lhs => rw [show 24000=19400-j+(24000-(19400-j)) by omega,sum_range_add]
-  rw [sum_eq_zero (f:=fun s => (reserve r j s:ℤ)) (s:=range (19400-j)) ?_,zero_add]
+theorem reserve_sum (hy : y ≤ 23000) (hj : j < y) :
+    (∑ s ∈ range (30000-j), (reserve y r j s:ℤ)) =
+      ∑ s ∈ range ((30000-j)-(y-j)), ((r-y-4*s:ℕ):ℤ) := by
+  conv_lhs => rw [show (30000-j)=y-j+((30000-j)-(y-j)) by omega,sum_range_add]
+  rw [sum_eq_zero (f:=fun s => (reserve y r j s:ℤ)) (s:=range (y-j)) ?_,zero_add]
   · refine sum_congr rfl fun s hs => ?_
-    rw [reserve,ite_eq_left (by omega),show 19400-j+s+j-19400=s by omega]
+    rw [reserve,ite_eq_left (by omega),show y-j+s+j-y=s by omega]
   intro s hs
   rw [mem_range] at hs
   rw [reserve,ite_eq_right (by omega),Nat.cast_zero]
 
 /-- A lower bound for one row, with parity rounded in opposite directions. -/
-def income (r j : ℤ) := j*(r-j)^2-(j+2)*((r-19400)^2+8*(r-19400))
-theorem row_lower (hr : 26030 ≤ r) (hr' : r ≤ 35650) (hj : j < 19400) :
-    income r j ≤ 16 * ∑ _d ∈ range (j/2+1), ∑ s ∈ range 24000,
-      ((release r j s:ℤ)-(reserve r j s:ℤ)) := by
-  rw [sum_const,card_range,nsmul_eq_mul,sum_sub_distrib,reserve_sum hj]
-  obtain ⟨h₁,_⟩ := wedge_sum (r:=r-j) (n:=24000) (by omega)
-  obtain ⟨_,h₂⟩ := wedge_sum (r:=r-19400) (n:=24000-(19400-j)) (by omega)
+def income (y r j : ℤ) := j*(r-j)^2-(j+2)*((r-y)^2+8*(r-y))
+theorem row_lower (hy : y ≤ 23000) (hr : 26030 ≤ r) (hr' : r ≤ 41000) (hj : j < y) :
+    income y r j ≤ 16 * ∑ _d ∈ range (j/2+1), ∑ s ∈ range (30000-j),
+      ((release r j s:ℤ)-(reserve y r j s:ℤ)) := by
+  rw [sum_const,card_range,nsmul_eq_mul,sum_sub_distrib,reserve_sum hy hj]
+  obtain ⟨h₁,_⟩ := wedge_sum (r:=r-j) (n:=(30000-j)) (by omega)
+  obtain ⟨_,h₂⟩ := wedge_sum (r:=r-y) (n:=(30000-j)-(y-j)) (by omega)
   unfold income release
   have hh : (j:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) := by omega
   have hv : 2*((j/2+1:ℕ):ℤ) ≤ (j:ℤ)+2 := by omega
@@ -59,21 +59,20 @@ theorem row_lower (hr : 26030 ≤ r) (hr' : r ≤ 35650) (hj : j < 19400) :
   have h₄ := mul_le_mul_of_nonneg_left h₂ (show (0:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) by omega)
   have h₅ := mul_le_mul_of_nonneg_right hh (sq_nonneg ((r:ℤ)-j))
   have h₆ := mul_le_mul_of_nonneg_right hv
-    (show 0 ≤ ((r:ℤ)-19400)^2+8*((r:ℤ)-19400) by
-      have : (0:ℤ) ≤ (r:ℤ)-19400 := by omega
+    (show 0 ≤ ((r:ℤ)-y)^2+8*((r:ℤ)-y) by
+      have : (0:ℤ) ≤ (r:ℤ)-y := by omega
       positivity)
   rw [Nat.cast_sub (show j ≤ r by omega)] at h₃
-  rw [Nat.cast_sub (show 19400 ≤ r by omega)] at h₄
-  norm_num only [Nat.cast_ofNat] at h₄
+  rw [Nat.cast_sub (show y ≤ r by omega)] at h₄
   linarith only [h₃,h₄,h₅,h₆]
 
 /-- Summing the cubic in the pair weight and then the quadratic in height. -/
-def prefixIncome (r l : ℤ) :=
+def prefixIncome (y r l : ℤ) :=
   6*l*(l-1)*r^2-4*r*l*(l-1)*(2*l-1)+3*l^2*(l-1)^2-
-    (6*l*(l-1)+24*l)*((r-19400)^2+8*(r-19400))
+    (6*l*(l-1)+24*l)*((r-y)^2+8*(r-y))
 
-theorem row_sum (r : ℤ) (l : ℕ) :
-    12*(∑ j ∈ range l, income r j) = prefixIncome r l := by
+theorem row_sum (y r : ℤ) (l : ℕ) :
+    12*(∑ j ∈ range l, income y r j) = prefixIncome y r l := by
   induction l with
   | zero => simp [prefixIncome]
   | succ l ih =>
@@ -81,11 +80,13 @@ theorem row_sum (r : ℤ) (l : ℕ) :
     unfold prefixIncome income
     ring
 
-def allIncome (i : ℤ) :=
-  6*i*335139294728544000+3*i*(i-1)*29181293527200+i*(i-1)*(i-2)*(-931200)
 
-theorem total_sum (n : ℕ) :
-    72*(∑ i ∈ range n, ∑ j ∈ range 19400, income ((26030+i:ℕ):ℤ) j) = allIncome n := by
+def allIncome (y r n : ℤ) : ℤ :=
+  let f := fun i => prefixIncome y (r+i) y
+  6*n*f 0 + 3*n*(n-1)*(f 1-f 0) + n*(n-1)*(n-2)*(f 2-2*f 1+f 0)
+
+theorem total_sum (r y n : ℕ) :
+    72*(∑ i ∈ range n, ∑ j ∈ range y, income y ((r+i:ℕ):ℤ) j) = allIncome y r n := by
   induction n with
   | zero => simp [allIncome]
   | succ i ih =>
@@ -94,17 +95,65 @@ theorem total_sum (n : ℕ) :
     push_cast
     ring
 
+def notch (i : ℕ) := if i < 4085 then 22368 else if i < 8823 then 17886 else 12415
+
+theorem notch_hi (i : ℕ) : notch i ≤ 23000 := by
+  unfold notch
+  split_ifs <;> decide
+
+theorem notch_mono : Antitone notch := by
+  intro i j hij
+  unfold notch
+  split_ifs <;> omega
+
+def gainRow (i : ℕ) := ∑ j ∈ range (notch i), income (notch i) ((26030+i:ℕ):ℤ) j
+
+theorem credit : 16*28345171074405416078 ≤ ∑ i ∈ range 14833,gainRow i := by
+  rw [show 14833=4085+(4738+6010) by decide,sum_range_add,sum_range_add]
+  have h₀ := total_sum 26030 22368 4085
+  have h₁ := total_sum 30115 17886 4738
+  have h₂ := total_sum 34853 12415 6010
+  have g₀ : ∑ i ∈ range 4085, gainRow i =
+      ∑ i ∈ range 4085, ∑ j ∈ range 22368, income 22368 ((26030+i:ℕ):ℤ) j := by
+    refine sum_congr rfl fun i hi => ?_
+    have hh : notch i = 22368 := ite_eq_left (mem_range.mp hi)
+    rw [gainRow,hh]
+    rfl
+  have g₁ : ∑ i ∈ range 4738, gainRow (4085+i) =
+      ∑ i ∈ range 4738, ∑ j ∈ range 17886, income 17886 ((30115+i:ℕ):ℤ) j := by
+    refine sum_congr rfl fun i hi => ?_
+    have hh : notch (4085+i) = 17886 := by
+      rw [mem_range] at hi
+      unfold notch
+      split_ifs <;> omega
+    rw [gainRow,hh,show 26030+(4085+i)=30115+i by omega]
+    rfl
+  have g₂ : ∑ i ∈ range 6010, gainRow (4085+(4738+i)) =
+      ∑ i ∈ range 6010, ∑ j ∈ range 12415, income 12415 ((34853+i:ℕ):ℤ) j := by
+    refine sum_congr rfl fun i hi => ?_
+    have hh : notch (4085+(4738+i)) = 12415 := by unfold notch;split_ifs <;> omega
+    rw [gainRow,hh,show 26030+(4085+(4738+i))=34853+i by omega]
+    rfl
+  rw [g₀,g₁,g₂]
+  have ht : 72*(16*28345171074405416078:ℤ) ≤
+      allIncome 22368 26030 4085 + allIncome 17886 30115 4738 + allIncome 12415 34853 6010 := by
+    decide +kernel
+  refine le_of_mul_le_mul_left ?_ (by decide : (0:ℤ)<72)
+  norm_num only [Nat.cast_ofNat] at h₀ h₁ h₂
+  rw [mul_add,mul_add,h₀,h₁,h₂,← add_assoc]
+  exact ht
+
 theorem total_bound :
-    (23826354145550619375:ℤ) ≤
-      ∑ i ∈ range 9621, ∑ j ∈ range 19400, ∑ _d ∈ range (j/2+1), ∑ s ∈ range 24000,
-        ((release (26030+i) j s:ℤ)-(reserve (26030+i) j s:ℤ)) := by
-  have hh := total_sum 9621
-  rw [show allIncome (9621:ℕ)=27447959975674313520000 by norm_num [allIncome]] at hh
-  have h := sum_le_sum (s:=range 9621) (fun i hi =>
-    sum_le_sum (s:=range 19400) (fun j hj => row_lower (r:=26030+i)
-      (by omega) (by rw [mem_range] at hi; omega) (mem_range.mp hj)))
+    (28345171074405416078:ℤ) ≤
+      ∑ i ∈ range 14833, ∑ j ∈ range (notch i), ∑ _d ∈ range (j/2+1), ∑ s ∈ range (30000-j),
+        ((release (26030+i) j s:ℤ)-(reserve (notch i) (26030+i) j s:ℤ)) := by
+  have hh := credit
+  unfold gainRow at hh
+  have h := sum_le_sum (s:=range 14833) (fun i hi =>
+    sum_le_sum (s:=range (notch i)) (fun j hj => row_lower (r:=26030+i) (notch_hi i)
+      (by omega) (by rw [mem_range] at hi;omega) (mem_range.mp hj)))
   simp only [←Finset.mul_sum] at h
-  omega
+  exact le_of_mul_le_mul_left (hh.trans h) (by decide : (0:ℤ)<16)
 
 end Aster71.Contact.UpperCut
 end

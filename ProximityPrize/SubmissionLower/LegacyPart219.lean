@@ -1,5 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart218
+import ProximityPrize.SubmissionLower.LegacyPart217
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000
@@ -304,7 +304,6 @@ open K1_14_2 (jetMarkHom toJet)
 open HelperSource (helperBank)
 open DifferentialContact (Native)
 open PrefixRows (Prepared)
-open FreeSource (bank reserve)
 open K1_14_2_6_2 (seedIndex)
 open K1_14_2_4_2 (factorial_ne_zero)
 open K1_14_2_2_3 (shiftedWord)
@@ -381,7 +380,6 @@ theorem order_or_cut {J : Ideal Ambient} (active : Active J) (dualJ : dual J)
       exact Or.inr ⟨C,Or.inr cap,out,fun z S _ _ hq=>zero z S hq⟩
   · obtain ⟨C,cap,out,zero⟩ := failed_contact cp p
     exact Or.inr ⟨C,Or.inl cap,out,fun z S _ hp _=>zero z S hp⟩
-open FreeSource (bank reserve)
 open HelperSource (helperBank)
 open K1_14 (L liftPoly)
 open K1_14_1 (PoleData CRTLift evaluated nodeL MarkResidues)
@@ -433,4 +431,15 @@ theorem filter {G Q : Jet} (irr : Irreducible G) (avoid : ¬G∣Q) {s t : Shape}
 end Lower6960.ExceptionalStage
 end
 end Merged_R6960ExceptionalStage
+end
+
+section
+section Merged_R6966ProofFarSourceData
+namespace Research6966.FarSourceData
+open FarSourceArithmetic (Request)
+open Lower6960
+def helper (test : HelperSource.HelperTest) : Request :=
+  ⟨HelperSource.helperBank, 10, test.slope, test.excess, test.seed⟩
+end Research6966.FarSourceData
+end Merged_R6966ProofFarSourceData
 end

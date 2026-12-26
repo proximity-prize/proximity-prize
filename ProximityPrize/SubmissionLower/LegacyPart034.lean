@@ -4,6 +4,7 @@ import Mathlib.RingTheory.Finiteness.Basic
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 100000
 
 section
 set_option autoImplicit false
