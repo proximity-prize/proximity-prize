@@ -506,7 +506,7 @@ def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):�
  gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*taper51 q H M dt β-tester51 q H e β
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31308188364397+120384304*n₃+6000000000*o+456507517*d <
+ 31368243440297+120384304*n₃+6000000000*o+456507517*d <
  100000000*t+138298658*n₀+129266102*n₁+511436326*L+218679125*M+148440476*dt+81673*B+
   (if β=0 then 176824320*e+12127759*dt+32367513*M else 159122765*e)
 theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)

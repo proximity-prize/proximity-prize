@@ -151,9 +151,9 @@ theorem flexPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   push_cast
   exact le_of_eq (by ring)
 end Inputs
-def zFlex60 (e:ℕ):ℝ:=if e=13 then 147/20 else if e=14 then 359/40 else 222/25
-def etaFlex60 (e:ℕ):ℝ:=if e=13 then 551/250 else if e=14 then 657/200 else 161/50
-def recovery60 (e:ℕ):ℝ:=if e=13 then 801/100 else if e=14 then 347083/20000 else 23/2
+def zFlex60 (e:ℕ):ℝ:=if e=13 then 29/4 else if e=14 then 429/50 else 222/25
+def etaFlex60 (e:ℕ):ℝ:=if e=13 then 2147/1000 else if e=14 then 376/125 else 161/50
+def recovery60 (e:ℕ):ℝ:=if e=13 then 801/100 else if e=14 then 1642277/100000 else 23/2
 theorem flexBound60 {e g:ℕ} (lo:13≤e) (he:e≤15) (hg:0<g)
  {R T H U S:ℝ} (un:0≤U)
  (hr:H≤R) {F:ℝ} (fnn:0≤F) (hw:H≤3∨2≤g∨14≤F) (ut:U≤T) (uo:U≤1)
@@ -182,7 +182,7 @@ theorem flexBound60 {e g:ℕ} (lo:13≤e) (he:e≤15) (hg:0<g)
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
     linarith only[bound (2),vol,un,hr,ut,uo,fnn]
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
-    linarith only[bound (269/100),vol,un,hr,ut,uo,fnn]
+    linarith only[bound (643/250),vol,un,hr,ut,uo,fnn]
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
     linarith only[bound (7/3),vol,un,hr,ut,uo,fnn]
   ·interval_cases e
@@ -298,8 +298,8 @@ def tag60 (e:ℕ):ℝ:=max ((13:ℝ)-(e:ℝ)) 0
 theorem tag60nn (top:e≤15):0≤tag60 e:=by
  exact le_max_right _ _
 def debt60 (e d:ℕ) (peak deep:Prop):ℝ:=
- if d=0 then (if e=13 then 82/5 else if e=14 then 17 else 18) else if d=1 then (if peak then 37 else (if e=13 then 123/5 else if e=14 then 51/2 else 27)) else if deep then (if e=13 then 123/5 else if e=14 then 51/2 else 27)*d
- else if d=2 then (if e=13 then 123/5 else if e=14 then 51/2 else 27) else (if e=13 then 123/5 else if e=14 then 51/2 else 27)/3*(3*(d:ℝ)-4)
+ if d=0 then (if e=13 then 16 else if e=14 then 17 else 18) else if d=1 then (if peak then (if e=14 then 273/8 else 37) else (if e=13 then 24 else if e=14 then 45/2 else 27)) else if deep then (if e=13 then 24 else if e=14 then 45/2 else 27)*d
+ else if d=2 then (if e=13 then 24 else if e=14 then 45/2 else 27) else (if e=13 then 24 else if e=14 then 45/2 else 27)/3*(3*(d:ℝ)-4)
 
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push

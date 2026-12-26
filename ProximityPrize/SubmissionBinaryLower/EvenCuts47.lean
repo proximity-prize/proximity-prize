@@ -59,7 +59,7 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
 abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
  (yDegree x ≤ 31000 ∧ EvenRow47 11472 0 11038 4829 4204 3354 5454 967 1875 x z
     (4038*((2097152+133*yDegree x)/320))) ∨
- (31000 ≤ yDegree x ∧ EvenRow47 11775 0 10939 4766 4413 7766 5119 354 1059 x z 0)
+ (31000 ≤ yDegree x ∧ EvenRow47 365 (-70) 410 176 163 287 189 13 39 x z 0)
 theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)):
   let x:=terminalCoordinates A B r
@@ -202,8 +202,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1306*(2*x 4+x 5)≤313650000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤316350000+1145*x 6)
+  (short39:1000*x 1+1304*(2*x 4+x 5)≤314182000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤317032000+1145*x 6)
   (cf:StableGuard63 x z) (e8:eighthGuard64 x z) (nx:0≤x 20)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
@@ -239,10 +239,10 @@ theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   ·unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
    rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩
    ·linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p14,p15,p16,odd,riii,le,mass,cc,hy,hrow,c4]
-   ·linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,odd,hzt,le,cc,hy,hrow,e8,nx]
+   ·linarith only[cf.short41b,cf.cross15,n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,odd,cc,hy,hrow]
   ·unfold terminalSmall.Predicate33 at c
    unfold terminalSmall.Predicate35 at p
    unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
    rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩
    ·linarith only[n0,n1,n3,p9,p11,p13,p14,p16,p17,odd,riii,le,mass,c,p,bb,hy,hrow,c4]
-   ·linarith only[n0,n1,n3,p8,p9,p11,p12,p16,p17,hzt,le,c,p,bb,hy,hrow,e8,nx]
+   ·linarith only[cf.short41b,cf.cross15,n0,n1,n3,p9,p11,p13,p16,p17,odd,c,p,bb,hy,hrow]

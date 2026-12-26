@@ -538,7 +538,7 @@ def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):�
  gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*taper51 q H M dt β-tester51 q H e β
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31328011644436+122886105*n₃+6000000000*o+525468318*d <
+ 31380980000000+121346492*n₃+5354925618*o+530317571*d <
  100000000*t+43179212*n₀+125922957*n₁+753957200*L+230893104*M+190563209*dt+91946*B+
   (if β=0 then 226998501*e+15568551*dt+41550565*M else 204274803*e)
 theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
@@ -565,7 +565,7 @@ theorem ep51_1_5
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+2200*n₃+12322*M+8800*dt+B)
+  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+1400*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -583,7 +583,7 @@ theorem ep51_1_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+2200*n₃+12322*M+8800*dt+B)
+  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+1400*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -603,7 +603,7 @@ theorem ep51_2_5
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+2200*n₃+12322*M+8800*dt+B)
+  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+1400*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -621,7 +621,7 @@ theorem ep51_2_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+2200*n₃+12322*M+8800*dt+B)
+  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+1400*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -649,7 +649,7 @@ theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o 
   0< margin51 q ((gate2Weight f U L+8800*dt+B:ℕ):ℤ) f.WF (mixed q f.F)
    (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card nₑ U.card dt o d e β:=by
  have W:((gate2Weight f U L+8800*dt+B:ℕ):ℤ)=7200*A48-1+382*((regular f).card:ℤ)+8200*L+
-   2200*(count f.k 3:ℤ)+12322*U.card+8800*dt+B:=by
+   1400*(count f.k 3:ℤ)+12322*U.card+8800*dt+B:=by
   have hc:(three f).card=count f.k 3:=rfl
   unfold gate2Weight A48
   omega

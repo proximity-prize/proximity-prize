@@ -87,7 +87,7 @@ theorem ceiling65 (M p U a c:F[X]) (μ:F) (mn:μ≠0)
  rw[natDegree_add_eq_left_of_natDegree_lt (by omega)] at d
  omega
 private theorem flat_arith65 (a c w p u r v t x y b:ℕ)
-    (cap:t≤411126) (atop:a≤t) (wt:w≤a+c)
+    (cap:t≤413626) (atop:a≤t) (wt:w≤a+c)
     (cd:c≤4194300+t)
     (grad:2*a+20971520+b=5*w+12*x+8*y)
     (fac:2*a+w=4194304+p)
@@ -100,7 +100,7 @@ private theorem flat_arith65 (a c w p u r v t x y b:ℕ)
 theorem flat_degree65 (a c W M p U V u l:F[X]) (μ:F) (t x y b:ℕ)
     (mn:μ≠0) (an:a≠0) (wn:W≠0)
     (lin:∀ n:ℕ,M.coeff n≠0 → ∃ r:ℕ,n=2^r) (md:M.natDegree=2097152)
-    (cap:t≤411126) (atop:a.natDegree≤t) (wt:W.natDegree≤a.natDegree+c.natDegree)
+    (cap:t≤413626) (atop:a.natDegree≤t) (wt:W.natDegree≤a.natDegree+c.natDegree)
     (cd:c.natDegree≤4194300+t)
     (ud:u.natDegree≤1048575+t) (ld:l.natDegree≤5242874+t)
     (grad:2*a.natDegree+20971520+b=5*W.natDegree+12*x+8*y)
@@ -285,7 +285,7 @@ theorem flat_native65 {D:KerD45Data} (S:KerD45Syzygy D)
   (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   {H:L[X]} (hn:H≠0) (eq:z43_rhs D=z43_lhs D*H)
-  (cap:D.W_F-5242874≤411126)
+  (cap:D.W_F-5242874≤413626)
   (flat:(H*z43_poly (z43_sites D 1)).derivative=0):
   ((D.gj 2).map ι).natDegree≤D.n0+(H*z43_poly (z43_sites D 1)).natDegree ∧
   2097172≤3*((D.gj 2).map ι).natDegree+5*(D.W_F-5242874)+12*D.n0+8*D.n1:=by
@@ -590,7 +590,7 @@ theorem location_native65 {D:KerD45Data} (S:KerD45Syzygy D)
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
   {H:L[X]} (hn:H≠0) (eq:z43_rhs D=z43_lhs D*H)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤h+2097176)
-  (small:D.n1+h≤420000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3)
+  (small:D.n1+h≤422222) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3)
   (triples:(z43_sites D 3).card=D.n3) (hit:∀ x∈z43_sites D 3,16≤H.rootMultiplicity x)
   (bd:(H*z43_poly (z43_sites D 1)).derivative≠0)
   (x:L) (y:K) (q ell:ℕ)
@@ -657,7 +657,7 @@ theorem steep_divides65 {D:KerD45Data} (S:KerD45Syzygy D)
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
   {H:L[X]} (hn:H≠0) (eq:z43_rhs D=z43_lhs D*H)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤h+2097176)
-  (small:D.n1+h≤420000) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3)
+  (small:D.n1+h≤422222) (room:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3)
   (triples:(z43_sites D 3).card=D.n3) (hit:∀ x∈z43_sites D 3,16≤H.rootMultiplicity x)
   (bd:(H*z43_poly (z43_sites D 1)).derivative≠0):
   ((D.gj 2).map ι).natDegree≤D.n0+(H*z43_poly (z43_sites D 1)).natDegree:=by
@@ -729,9 +729,9 @@ theorem interior65 {D:KerD45Data} (S:KerD45Syzygy D)
   (R T:E)
   (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (bound:D.W_F-5242874≤411126)
+  (bound:D.W_F-5242874≤413626)
   (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤h+2097176)
-  (small:D.n1+h≤420000)
+  (small:D.n1+h≤422222)
   (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3):
   ((D.gj 2).map ι).natDegree≤D.n0+D.n1+h ∧
   3*(D.W_F-5242874)≤3*D.n0+4*(D.n1+h)+4:=by

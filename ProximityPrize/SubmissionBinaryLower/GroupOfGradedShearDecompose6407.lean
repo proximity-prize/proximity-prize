@@ -284,17 +284,17 @@ structure Geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  determinant:DeterminantGate f
  fourth:∀ {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az),
   (∀ i,d.D.k i≤3) → B6407NativePlace.ShortCross64 d.D → B6407NativePlace.FourthForm47 d.D
- plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<512401
- plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<512401
- middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤326920000+1053*count f.k 3
- short39:1000*(f.WF-5242874)+1306*(2*count f.k 0+count f.k 1)≤313650000+1197*count f.k 3
- short41b:1000*(f.WF-5242874)+1284*(2*count f.k 0+count f.k 1)≤312811000+1210*count f.k 3
- short63:1000*(f.WF-5242874)+1272*(2*count f.k 0+count f.k 1)≤313157000+1186*count f.k 3
- tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤316350000+1145*count f.k 3
+ plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<514541
+ plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<514541
+ middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤327890000+1053*count f.k 3
+ short39:1000*(f.WF-5242874)+1304*(2*count f.k 0+count f.k 1)≤314182000+1197*count f.k 3
+ short41b:1000*(f.WF-5242874)+1282*(2*count f.k 0+count f.k 1)≤313368000+1210*count f.k 3
+ short63:1000*(f.WF-5242874)+1270*(2*count f.k 0+count f.k 1)≤313731000+1186*count f.k 3
+ tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤317032000+1145*count f.k 3
  height:(f.WF-5242874)+(count f.k 0+count f.k 1)<524288
  ramification:5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
 def DerivativeGate {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop :=
- 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<326920001+1053*count f.k 3
+ 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<327890001+1053*count f.k 3
 end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
 namespace ProximityPrize.SubmissionBinaryLower.B6407LowTangent
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -1371,7 +1371,7 @@ theorem native_representative_beta_gates {u₀ u₁:I→ K} {q:ℕ} {f:Model u�
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:GeometricRepresentative native) (geometry:B6407SmallGateOrdinary.Geometry f) :
   (B6407NativePlace.ShortCross64 native.D → FourthForm47 native.D) ∧
-   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<512401:=by
+   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<514541:=by
  have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
  have hs:=B6407GateOrdinary.same_counts native cap
  constructor
@@ -1424,7 +1424,7 @@ theorem low_representative_pure_square_rows {u₀ u₁:I→ K} {seedPower:ℕ} {
 theorem native_pure_square_derivative_gate {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:GeometricRepresentative native) (gate:B6407SmallGateOrdinary.DerivativeGate f) :
-  1000*(native.D.W_F-5242874)+1360*(native.D.n0+native.D.n1)<326920001+1053*native.D.n3:=by
+  1000*(native.D.W_F-5242874)+1360*(native.D.n0+native.D.n1)<327890001+1053*native.D.n3:=by
  obtain ⟨e0,e1,_,e3⟩:=B6407GateOrdinary.same_counts native (native.orders ▸ low.orderCap)
  rw[native.weight,e0,e1,e3]
  exact gate
@@ -1446,12 +1446,12 @@ private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  rw[z,natDegree_zero] at h
  omega)
 private theorem differentiated_degree_contradiction (t l a φ d k ε r b v:ℤ)
-  (strict:1000*t+1360*l<326920001+1053*v) (finite:1048576+4*v+φ≤ b+d+4*l)
+  (strict:1000*t+1360*l<327890001+1053*v) (finite:1048576+4*v+φ≤ b+d+4*l)
   (acap:a≤ t) (φcap:φ≤ t) (dcap:d≤ t+φ) (kcap:k+ε+5≤2*t) (ε0:0≤ε)
   (degree:b≤φ+t-4∨b≤2*φ+2*ε-2)
   (polar:b≤k∨b≤2*a+4*r) (rd:2*r+d≤k-1)
   (growth:524288+4*v≤r+k+3*l) (l0:0≤l) (v0:0≤v)
-  (plane:t+2*l≤512400):False:=by
+  (plane:t+2*l≤514540):False:=by
  rcases polar with p|p <;> rcases degree with e|e <;> linarith
 theorem native_shifted_degree_max {D:KerD45Data} (S:KerD45Syzygy D)
   (q r:K[X]) (qn:q≠0) (un:nativeShiftedQuotient S q r≠0)
@@ -1514,8 +1514,8 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
-  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<326920001+1053*(D.n3:ℤ))
+  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<514541)
+  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<327890001+1053*(D.n3:ℤ))
   (Tn:T≠0) (ds:nativeDifferentiatedProduct D q≠0):False:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)

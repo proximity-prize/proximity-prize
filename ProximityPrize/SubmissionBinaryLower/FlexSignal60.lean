@@ -107,7 +107,7 @@ include NL in
 theorem markedSum60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0) (f:Twin s):
   (∑x∈(places t.W).filter (fun x=>token D x=1),t.excess60 x)≤
   tag60 t.tier.e*((tags47 D).card:ℝ)+Twin.unit60 t.tier.e*(((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
-   -11*D.n3)+37*D.n3:=by
+   -11*D.n3)+(if t.tier.e=14 then 273/8 else 37)*D.n3:=by
   rw[t.markGrid60]
   have b:=Finset.sum_le_sum (s:=nativeHighSites D) fun i hi=>t.singleNet60 NL clear f i (Finset.mem_filter.mp hi).2
   simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,high_mass,←Nat.cast_sum] at b
@@ -134,7 +134,7 @@ variable {L:Type} [Field L] [CharP L 2] {I:Type}
 /-- Count only the common vertical part paid for by the leading coefficient.
 The cost is zero in both neighboring degrees. -/
 def leadCost68 (e:ℕ) (B:BiPoly L):ℝ:=
- if e=14 then ((B.coeff 14).rootMultiplicity 0:ℝ)/(2/9) else 0
+ if e=14 then ((B.coeff 14).rootMultiplicity 0:ℝ)/(50000/210569) else 0
 theorem leadCost68_nonneg (e:ℕ) (B:BiPoly L):0≤leadCost68 e B:=by
  unfold leadCost68
  split<;>positivity
@@ -154,8 +154,8 @@ theorem billed60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤(if e=13 then 123/5 else if e=14 then 51/2 else 27)*(c:ℝ)+19*t+leadCost68 e B:=by
-  have pay (he:e=14) (r:ℕ) (div:C (X^r)∣B):(r:ℝ)≤(2/9)*leadCost68 e B:=by
+    +(if e=13 then 8 else 0)*(v:ℝ)≤(if e=13 then 23 else if e=14 then 45/2 else 27)*(c:ℝ)+19*t+leadCost68 e B:=by
+  have pay (he:e=14) (r:ℕ) (div:C (X^r)∣B):(r:ℝ)≤(50000/210569)*leadCost68 e B:=by
    have mul:r≤(B.coeff 14).rootMultiplicity 0:=by
     apply (le_rootMultiplicity_iff (a:=0) (top he)).mpr
     obtain ⟨qz,hz⟩:=div
@@ -163,8 +163,10 @@ theorem billed60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
     exact dvd_mul_right _ _
    rw[leadCost68,if_pos he,mul_div_cancel₀ _ (by norm_num)]
    exact_mod_cast mul
-  refine le_trans (billed68 pos (leadCost68_nonneg e B) (.inl ⟨.inr (.inl ⟨ze,rfl,pay⟩),rfl⟩) lo hi hd bd rn hn vp qn pq fn raw) ?_
-  split_ifs<;>linarith only [Nat.cast_nonneg (α:=ℝ) t]
+  have ab:=(billed68 pos (leadCost68_nonneg e B) (.inl ⟨.inr (.inl ⟨ze,rfl,pay⟩),rfl⟩) lo hi hd bd rn hn vp qn pq fn raw)
+  by_cases m:e=13
+  ·norm_num [m] at ab ⊢;linarith only [ab,Nat.cast_nonneg (α:=ℝ) t]
+  simp only[m,if_false,false_and] at ab ⊢;exact ab
 end
 end Outside
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
@@ -193,7 +195,7 @@ theorem unmarked60 [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤(if e=13 then 123/5 else if e=14 then 51/2 else 27)*(c:ℝ)+19*tord T x+leadCost68 e (chart w J B x):=by
+    +(if e=13 then 8 else 0)*(varG w G g x:ℝ)≤(if e=13 then 23 else if e=14 then 45/2 else 27)*(c:ℝ)+19*tord T x+leadCost68 e (chart w J B x):=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -280,7 +282,7 @@ theorem top68 (he:t.tier.e=14):A.coeff 14≠0:=by
  have n:A≠0:=by intro z;rw[z,natDegree_zero] at d;omega
  simpa only [d] using (show A.coeff A.natDegree≠0 from leadingCoeff_ne_zero.mpr n)
 theorem restore68 (b₀:ℝ) (bound:(∑x∈places t.W,t.net68 x)≤b₀):
- (∑x∈places t.W,t.excess60 x)≤b₀+(if t.tier.e=14 then ((t.tier.J:ℝ)-14*(W₀:ℕ))/(2/9) else 0):=by
+ (∑x∈places t.W,t.excess60 x)≤b₀+(if t.tier.e=14 then ((t.tier.J:ℝ)-14*(W₀:ℕ))/(50000/210569) else 0):=by
  simp only [net68,Finset.sum_sub_distrib] at bound
  refine (sub_le_iff_le_add.mp bound).trans (add_le_add_right ?_ _)
  by_cases eq:t.tier.e=14
@@ -294,9 +296,9 @@ theorem restore68 (b₀:ℝ) (bound:(∑x∈places t.W,t.net68 x)≤b₀):
   exact div_le_div_of_nonneg_right (by exact_mod_cast m) (by norm_num)
  simp only [leadCost68,if_neg eq,Finset.sum_const_zero,le_refl]
 include NL in
-theorem unsite60 (x:Option L) (hx:¬token D x=1)
+theorem unsite70 (x:Option L) (hx:¬token D x=1)
   (zero:∀y,x=some y→ marksLow D T y=0):
-  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.net68 x≤(if t.tier.e=13 then 123/5 else if t.tier.e=14 then 51/2 else 27)*(c:ℝ)+19*tord (μ T) x:=by
+  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.net68 x+(if t.tier.e=13 then 8 else 0)*(varG W₀ t.tier.G a x:ℝ)≤(if t.tier.e=13 then 23 else if t.tier.e=14 then 45/2 else 27)*(c:ℝ)+19*tord (μ T) x:=by
   have tx:token D x=0:=by have:=token_le D x;omega
   let p:=wage t.P t.Q (target D) (marksLow D T)
   have px:p x=fun _=>0:=by
@@ -310,12 +312,19 @@ theorem unsite60 (x:Option L) (hx:¬token D x=1)
   obtain ⟨c,div,fee⟩:=t.frame.unmarked60 n rfl t.top68 t.tier.low t.tier.high x (μ T) (t.raw NL x) p px
   refine ⟨c,div,?_⟩
   unfold net68
+  rw [sub_add_eq_add_sub]
   apply sub_le_iff_le_add.mpr
   unfold excess60
   simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
    Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
   simp only[metric,px] at fee
   exact fee
+include NL in
+theorem unsite60 (x:Option L) (hx:¬token D x=1)
+  (zero:∀y,x=some y→ marksLow D T y=0):
+  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.net68 x≤(if t.tier.e=13 then 23 else if t.tier.e=14 then 45/2 else 27)*(c:ℝ)+19*tord (μ T) x:=by
+  obtain ⟨c,dv,b⟩:=t.unsite70 NL x hx zero
+  exact ⟨c,dv,le_trans (le_add_of_nonneg_right (by split<;>positivity)) b⟩
 end Survey
 end Field44
 end
@@ -432,7 +441,7 @@ theorem finiteOne60
   have dc:0≤(if x∈lowSet D then lowBase60 t.tier.e else 0):=by
    unfold lowBase60;split_ifs<;>norm_num
   refine pay.trans (le_trans ?_ (le_add_of_nonneg_left dc))
-  change (if t.tier.e=13 then 123/5 else if t.tier.e=14 then 51/2 else 27)*(d:ℝ)+19*ordK(x,T)≤_
+  change (if t.tier.e=13 then 23 else if t.tier.e=14 then 45/2 else 27)*(d:ℝ)+19*ordK(x,T)≤_
   have b':3*(d:ℝ)≤3*ordK(x,U)+3*ordK(x,T)+ordK(x,m.q):=by exact_mod_cast b
   unfold unit60
   split_ifs<;>linarith only[b',Nat.cast_nonneg (α:=ℝ) d,Nat.cast_nonneg (α:=ℝ) (ordK(x,U)),
@@ -465,8 +474,8 @@ noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 theorem scale60 (z η n w H G q p N A r budget:ℝ)
   (zl:13/2≤ z) (zu:z≤46/5) (hl:2≤ η) (nn:70000000≤ n) (wl:0≤ w) (hlH:0≤ H)
-  (hu:H≤4562200) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
-  (al:0≤ A) (au:A≤1477380) (ru:r≤7720)
+  (hu:H≤4565200) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
+  (al:0≤ A) (au:A≤1477300) (ru:r≤8050)
   (ql:0≤ q) (qu:q≤ n*r) (pn:n*A≤ p)
   (ineq:6*(z/n)*(n*H+4*q)+6*(z/n)*η*p-
   3*(z/n)^2*(3*(n*H+4*q)+2*n*G+2*p+n*N+(n-1)*(n*w+2*q))≤ budget):
@@ -559,9 +568,9 @@ theorem excessSum60:
   apply sub_le_sub
   ·exact sub_le_sub le_rfl t.totalRes
   ·exact mul_le_mul_of_nonneg_left t.totalMetricW (by positivity)
-theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1477380)
+theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1477300)
  (cnt:(Fintype.card (↥t.labels):ℝ)*ax≤massK t.W (wage t.P t.Q (target D) (marksLow D T)))
- (width:b+T.natDegree≤7720) (hht:H₀≤4562200)
+ (width:b+T.natDegree≤8050) (hht:H₀≤4565200)
  (bound:(∑x∈places t.W,t.excess60 x)≤budget):
  let w:ℝ:=W₀
  let ht:ℝ:=H₀
@@ -636,14 +645,14 @@ local notation "ψ" => algebraMap L[X] Ω
 local notation "V("y")" => eval₂RingHom ψ y
 namespace Field44
 variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
-def need60 (D:KerD45Data) (T:K[X]) (ℓ:ℕ):ℝ:=1477380-(ℓ:ℝ)-Tloss47 D T
+def need60 (D:KerD45Data) (T:K[X]) (ℓ:ℕ):ℝ:=1477300-(ℓ:ℝ)-Tloss47 D T
 theorem signalOne60 {ℓ:ℕ} {c p q:K[X]} {A B:K[X]}
   (pa:p=c*A) (qb:q*T=c*B) (unit:IsCoprime q Ndom)
-  (many:1477380≤(fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T):
+  (many:1477300≤(fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T):
   need60 D T ℓ≤∑j:I,((if (μ A).eval (point j)=ι (D.y j)*(μ B).eval (point j)
       then badgeLow D T j else 0:ℕ):ℝ):=by
   let J:=fitsProjective47 D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)
-  have u:(1477380:ℝ)≤(J.card:ℝ)+ℓ+Tloss47 D T:=by exact_mod_cast many
+  have u:(1477300:ℝ)≤(J.card:ℝ)+ℓ+Tloss47 D T:=by exact_mod_cast many
   refine le_trans (b:=(J.card:ℝ)) (by unfold need60;linarith only[u]) ?_
   rw[show (J.card:ℝ)=∑i:I,if i∈J then (1:ℝ) else 0 by
     rw[←Finset.sum_filter,show Finset.univ.filter (fun i=>i∈J)=J by ext i; exact

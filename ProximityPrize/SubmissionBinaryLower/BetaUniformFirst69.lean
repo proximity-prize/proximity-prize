@@ -10,7 +10,7 @@ set_option maxHeartbeats 6000000
 
 theorem uniform65_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 820236*(a%2)≤509100*(8*a+20*ρ-8*τ)+156700*H-229500*a+1700*τ+3628185+136942*i+912788*m:=by
+ 771437*(a%2)≤509400*(8*a+20*ρ-8*τ)+161800*H-237000*a+1300*τ+3640205+155528*i+942184*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)

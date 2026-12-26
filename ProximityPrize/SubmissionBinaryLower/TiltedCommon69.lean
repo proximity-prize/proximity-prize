@@ -48,13 +48,13 @@ theorem rankFee_eq (d knee k:ℕ):
  simp only[rankFee,rankKerDFast_eq]
 def fit (hit:Bool) (a:ℕ):=if hit then a else 0
 def Shape (d2 dg d1 ds mode:ℕ):Prop:=
- (0<dg∧dg≤10∧2*(dg/2)=dg) ∧ (0<ds∧ds≤13)∧mode≠3∧dg≤d2∧dg≤d1
+ (0<dg∧dg≤12∧2*(dg/2)=dg) ∧ (0<ds∧ds≤14)∧mode≠3∧dg≤d2∧dg≤d1
 def rfOrder (p:Plan) (k r:ℕ):ℕ:=
  if p.ds+3≤k then 2*p.dg*k+p.ds*r-p.ds*p.dg
  else t3Vrf0Ord p.mode p.dg p.ds k r
 private theorem shape_bounds (p:Plan) (shape:Shape p.d2 p.dg p.d1 p.ds p.mode):
-  (0<p.dg∧p.dg≤10∧2*(p.dg/2)=p.dg) ∧
-  (0<p.ds∧p.ds≤13)∧p.mode≠3∧p.dg≤p.d2∧p.dg≤p.d1:=by
+  (0<p.dg∧p.dg≤12∧2*(p.dg/2)=p.dg) ∧
+  (0<p.ds∧p.ds≤14)∧p.mode≠3∧p.dg≤p.d2∧p.dg≤p.d1:=by
  exact shape
 private theorem rfOrder_eq (p:Plan) (shape:Shape p.d2 p.dg p.d1 p.ds p.mode) (k r:ℕ):
   rfOrder p k r=t3Vrf0Ord p.mode p.dg p.ds k r:=by
@@ -631,15 +631,15 @@ theorem exactCount_eq (w W s : ℕ) : exactCount w W s = varsKerDExact w W s := 
   rfl
 
 def priceNum67 (q B H : ℕ) : ℕ :=
- ((2*B-1)*H+q*1048576*B)*428805+
+ ((2*B-1)*H+q*1048576*B)*428725+
   1048577*(q*B+H*(1+2097149*(2*B-1)+2*(B-2097151)))
-theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428805) :
+theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428725) :
  B6410ArkLib.arklibBoundPowQ q B H ≤ (L : ℚ) := by
- have hh : (priceNum67 q B H:ℚ) ≤ ((L*428805 : ℕ) : ℚ) := by exact_mod_cast h
+ have hh : (priceNum67 q B H:ℚ) ≤ ((L*428725 : ℕ) : ℚ) := by exact_mod_cast h
  have hpos : 1 ≤ 2*B := by omega
  unfold priceNum67 at hh
  push_cast [Nat.cast_sub hpos] at hh
- change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428805:ℕ):ℚ)) *
+ change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428725:ℕ):ℚ)) *
      ((q:ℚ)*(B:ℚ)+(H:ℚ)*(1+(2*((1048575:ℕ):ℚ)-1)*(2*(B:ℚ)-1)+
        2*((B-2097151:ℕ):ℚ))) + (q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
  simp only [Nat.cast_ofNat]
@@ -675,7 +675,7 @@ private theorem loss68_eq (p : Plan) : loss68 p = loss p := by
 
 def tested68 (p : Plan) : Bool :=
   decide (p.lo < p.hi ∧ p.d ≤ 24 ∧ (2 ≤ p.knee ∧ p.knee ≤ 24) ∧
-    ((0<p.dg ∧ p.dg≤10 ∧ 2*(p.dg/2)=p.dg) ∧ (0<p.ds ∧ p.ds≤13) ∧ p.mode≠3 ∧
+    ((0<p.dg ∧ p.dg≤12 ∧ 2*(p.dg/2)=p.dg) ∧ (0<p.ds ∧ p.ds≤14) ∧ p.mode≠3 ∧
       p.dg≤p.d2 ∧ p.dg≤p.d1) ∧
     0 < p.scale ∧ 0 < p.delta ∧ p.hi*wY ≤ p.WFhi ∧ p.WFhi ≤ p.W ∧
     p.W/(wY-1)+197 ≤ p.T ∧ 8+2*(24+(p.knee-1)*p.d)+197 ≤ p.T ∧
@@ -686,7 +686,7 @@ def tested68 (p : Plan) : Bool :=
      objective p p.hi (p.dg:ℚ) < quot68 p p.hi ∧
      objective p p.hi (top p.d2 p.dg p.d1 p.hi) < quot68 p p.hi) ∧
     0 < degree p ∧ height p ≤ 5000000000000000000 ∧
-    TiltedArithmetic69.priceNum67 1 (degree p) (height p) ≤ 5000000000000000000*428805 ∧
+    TiltedArithmetic69.priceNum67 1 (degree p) (height p) ≤ 5000000000000000000*428725 ∧
     degree p ≤ 99950 ∧ height p < 2^192)
 
 theorem tested68_sound (p : Plan) (h : tested68 p = true)

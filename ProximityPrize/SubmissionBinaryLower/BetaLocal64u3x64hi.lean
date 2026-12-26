@@ -27,7 +27,7 @@ private theorem highFee3Q64 {l:ℕ} {a H ρ τ y t φ:ℤ} (big:8≤τ)
  omega
 theorem cu3x64hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ+7150963+148118*i+912788*m:=by
+ 820235*(a%2)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ+7150963+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
@@ -62,7 +62,7 @@ theorem cu3x64hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ+3537954+148118*i+912788*m:=by
+ 820235*(a%2)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ+3537954+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
@@ -151,7 +151,7 @@ theorem cu3x64hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)+(if 1≤a then 72680 else 0)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ+148118*i+912788*m:=by
+ 820235*(a%2)+(if 1≤a then 72680 else 0)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
@@ -242,7 +242,7 @@ theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ-3881740:=by
+ 820235*(a%2)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ-3881740:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
@@ -273,7 +273,7 @@ theorem cu3x64hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 820235*(a%2)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ:=by
+ 820235*(a%2)≤502810*(8*a+20*ρ-8*τ)+137260*H-159740*a+445000*y-33400*τ+274510*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -350,7 +350,7 @@ theorem cu3x64hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha tt mh hn mn hy weak no big ge16 pol ab paid
  omega
 theorem certu3x64hi {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=3):
- CheckCut65 ⟨500700,158300,-163900,445000,-45500,0,290000⟩ tall h l:=by
+ CheckCut65 ⟨502810,137260,-159740,445000,-33400,0,274510⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv pole
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=dvd_trans level dv
@@ -365,7 +365,7 @@ theorem payu3x64hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),CheckCut65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:64∣h) (jl:l=3):
- Rate.paid tall 4050754 W n0 n1 v den E i m:=by
+ Rate.paid tall 4055873 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu3x64hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

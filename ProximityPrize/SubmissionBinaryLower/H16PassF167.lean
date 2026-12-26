@@ -273,7 +273,7 @@ theorem passF167 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.p10,gate.cross3,mn,hy,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n3,b.p8,b.p10,gate.short41b,mn,hy,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.r0,gate.cross3,mn,ly,fee,row,band.cc,band.xx,cap]
-  ·linarith only[b.n1,b.n3,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,band.cc,fee,ly,cap,mn,row,sig]
+  ·linarith only[b.n1,b.n3,b.p8,b.p10,b.p11,b.p15,b.p17,gate.short41b,band.cc,fee,ly,cap,mn,row,sig]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.p8,b.p10,gate.short41b,mn,ly,fee,row,band.cc,band.xx,cap]
   ·by_contra! bad
    obtain ⟨bad0,bad1⟩:=bad

@@ -99,7 +99,7 @@ theorem make (n B:ℕ) (nn:n≤5)
   ∃d:Deck L,Rate d n ((resultant p q 5 4).rootMultiplicity x) (bon) ∧
    (3≤ n→ n≤4→ [y]∈d.keys∧d.wt [y]=70500) ∧
    (n=5→ [y]∈d.keys∧d.wt [y]=100000) ∧
-   (1≤ n→ n≤2→ [y]∈d.keys∧20250≤d.wt [y]) ∧
+   (1≤ n→ n≤2→ [y]∈d.keys∧40500≤d.wt [y]) ∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
     d.reward (taylor x P)=10000*(q.eval P).rootMultiplicity x+
@@ -242,7 +242,7 @@ theorem Shift.strong [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B k 
    10000^2*(resultant p q 5 4).rootMultiplicity x+3870250000+3229750000*(if 3≤ k then 1 else 0) ∧
    (k=2→ [y]∈d.keys∧d.wt [y]=70500) ∧
    (k=3→ [y]∈d.keys∧d.wt [y]=100000) ∧
-   (k=1→ [y]∈d.keys∧20250≤d.wt [y]) ∧
+   (k=1→ [y]∈d.keys∧40500≤d.wt [y]) ∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
     10000*(q.eval P).rootMultiplicity x+40500*(if P.eval x=y then 1 else 0)+

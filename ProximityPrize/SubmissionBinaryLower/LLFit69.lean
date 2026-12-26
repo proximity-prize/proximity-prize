@@ -1,13 +1,20 @@
+import ProximityPrize.SubmissionBinaryLower.LongDueShort70
+import ProximityPrize.SubmissionBinaryLower.LongDueArc70
+import ProximityPrize.SubmissionBinaryLower.LongDueLow70
+import ProximityPrize.SubmissionBinaryLower.LongDueDeep70
+import ProximityPrize.SubmissionBinaryLower.LongDueWide70
+import ProximityPrize.SubmissionBinaryLower.LongDueBroad70
 import ProximityPrize.SubmissionBinaryLower.LLBill69
 import ProximityPrize.SubmissionBinaryLower.Bare69
 set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
-theorem LLFit69 {x:ℕ→ℚ} {z:ℚ}
+theorem LLFit69Narrow {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:LLBill69 x z 0 0 0) : FitsBare69 x z := by
+ (pay:LLNarrow70 x z 0 0 0) : FitsBare69 x z := by
  obtain ⟨ye,ll⟩:=pay
  unfold yDegree at ye
  unfold qDegree uDegree yDegree at ll
@@ -46,4 +53,15 @@ theorem LLFit69 {x:ℕ→ℚ} {z:ℚ}
   ·linarith only[c,p,bb,n0,n1,n3,p11,p12,p14,p16,p17,gate.short41b,ye,ll]
   ·linarith only[c,p,bb,n0,n1,p8,p9,p10,p11,p13,p15,p16,gate.short41b,ye,ll]
   ·left;linarith only[c,p,bb,n0,n1,n3,p9,p11,p12,p13,p14,p16,gate.cross15,ye,ll]
+theorem LLFit69 {x:ℕ→ℚ} {z:ℚ}
+ (base:BareCore69 x z) (gate:StableGuard63 x z)
+ (pay:LLBill69 x z 0 0 0) : FitsBare69 x z := by
+ rcases pay with pay|pay|pay|pay|pay|pay|pay
+ ·exact LLFit69Narrow base gate pay
+ ·exact LLFit69Short base gate pay
+ ·exact LLFit69Arc base gate pay
+ ·exact LLFit69Low base gate pay
+ ·exact LLFit69Deep base gate pay
+ ·exact LLFit69Wide base gate pay
+ ·exact LLFit69Broad base gate pay
 end ProximityPrize.SubmissionBinaryLower.T60
