@@ -28,46 +28,46 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def affineWeight (n₀ n₁ n₃ E N:ℤ):ℤ:=
- 26725496335-748*(n₀+n₁)+3244*n₃-748*E+4156*N
+ 26724134095-748*(n₀+n₁)+3244*n₃-748*E+4156*N
 def localCost (q T H m k:ℕ):ℤ:=
  (rankKerD m 4352:ℤ)*(T+1)-q*(localMoment m 4352) -
   ((rankKerD (m-k) 4351:ℤ)*((T:ℤ)-H+1)-q*(localMoment (m-k) 4351))
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
- let T:ℤ:=358490005*q
- (W+1)*((T+1)*100905096-q*1385712225592-h*0) -
-  (T+1)*1453022984277104584+q*24776434992943638782224+h*0 -
+ let T:ℤ:=342594152*q
+ (W+1)*((T+1)*100844161-q*1384167431936-h*0) -
+  (T+1)*1451403152401843712+q*24735369824026630067648+h*0 -
   tau*((T+1)*0-q*0-h*0)
 def cofactorPart (q H h:ℕ) (W WF tau:ℤ):ℤ:=
- let T:ℤ:=358490005*q
- (W-WF+2)*((T-H+1)*100862331-q*1384848481260-h*0) -
-  (T-H+1)*1452117283702919823+q*24756096157148594354596+h*0 -
+ let T:ℤ:=342594152*q
+ (W-WF+2)*((T-H+1)*100801410-q*1383304347130-h*0) -
+  (T-H+1)*1450498143390073480+q*24715056616077958704550+h*0 -
   tau*((T-H+1)*0-q*0-h*0)
 def groupedDebt (q H:ℕ) (n₀ n₁ n₃ nᵣ E N:ℤ):ℤ:=
- let T:ℕ:=358490005*q
+ let T:ℕ:=342594152*q
  n₀*localCost q T H 8514 0 +
  n₁*localCost q T H 8514 1 +
  (E-N)*localCost q T H 8514 2 +
  N*localCost q T H 10592 2 +
  nᵣ*localCost q T H 8888 2 +
  n₃*localCost q T H 10510 3 +
- nᵣ*((feeRows 8888 4352 374 25358)*((T:ℤ)+4352*H+1)-168525648225*q) +
- N*(13361540*((T:ℤ)+1)+489213447154*H)
+ nᵣ*((feeRows 8888 4352 374 25344)*((T:ℤ)+4352*H+1)-168301759483*q) +
+ N*(13361540*((T:ℤ)+1)+489026385594*H)
 def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E tau N:ℤ):ℤ:=
  let W:=affineWeight n₀ n₁ n₃ E N
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*groupedDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) E N
 def AffinePassH41 (q:ℕ) (t n₀ n₁ n₃ E tau N:ℤ):Prop:=
- 1048575*25358+0*tau≤affineWeight n₀ n₁ n₃ E N ∧
- 1048575*25353+0*tau≤affineWeight n₀ n₁ n₃ E N-(t+5242874) ∧
+ 1048575*25344+0*tau≤affineWeight n₀ n₁ n₃ E N ∧
+ 1048575*25339+0*tau≤affineWeight n₀ n₁ n₃ E N-(t+5242874) ∧
  0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau N ∧
  0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau N ∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E tau N
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau N:ℤ)
   (hn0:0≤n₀) (hn1:0≤n₁) (hv:0≤n₃) (he:0≤E) (hz:0≤tau) (ht:0≤t)
-  (ec:E+3*n₃≤258719) (small:0≤N) (nt:N≤21500)
-  (room:0≤(-57790327:ℤ)-t-0*tau+4156*N-748*n₀-748*n₁+5488*n₃)
-  (row:312850*1000000≤1000000*t+2562937*n₀+1281382*n₁-1202726*n₃+0*tau+171840*N):
+  (ec:E+3*n₃≤261839) (small:0≤N) (nt:N≤25150)
+  (room:0≤(-46806277:ℤ)-t-0*tau+4156*N-748*n₀-748*n₁+5488*n₃)
+  (row:313414*1000000≤1000000*t+2564487*n₀+1282158*n₁-1204008*n₃+0*tau+170531*N):
   AffinePassH41 q t n₀ n₁ n₃ E tau N:=by
  refine ⟨?_,?_,?_,?_,?_⟩
  ·unfold affineWeight;linarith only[room,ec,ht]

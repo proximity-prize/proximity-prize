@@ -1,30 +1,63 @@
-import ProximityPrize.SubmissionBinaryLower.RatioPrice69
-import ProximityPrize.SubmissionBinaryLower.RatioFit69
-import ProximityPrize.SubmissionBinaryLower.LLPrice69
-import ProximityPrize.SubmissionBinaryLower.LLFit69
--- This certificate uses the promoted 64.67 proof by patternrecognition9-del
--- and the earlier binary lower certificates credited in the submission note.
-import ProximityPrize.SubmissionBinaryLower.FirstCharge69
-import ProximityPrize.Benchmark.BinaryTargetLower
-import ProximityPrize.SubmissionBinaryLower.GroupOfProtocolComplete6410
-import ProximityPrize.SubmissionBinaryLower.ScalarTickets65
+import ProximityPrize.SubmissionBinaryLower.PlainThin69
+import ProximityPrize.SubmissionBinaryLower.SharpThin69
+open ProximityPrize.SubmissionBinaryLower
+#print axioms B64PlainThin69.cross_pass
+#print axioms B64PlainThin69.payment_of_affine_H41
+#print axioms B64SharpThin69.cross_pass
+#print axioms B64SharpThin69.payment_of_affine_H41
+set_option maxHeartbeats 3600000
 
-set_option Elab.async false
-namespace ProximityPrize.Benchmark.Binary
-/-- The binary 64.69-bit certificate at radius 79,330,836 / 2^28. -/
-theorem candidate : ProtocolClaim 6469 79330836 268435456 := by
- letI : ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69 := ⟨@ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.expense_cut⟩
- letI : ProximityPrize.SubmissionBinaryLower.T60.MoveProof69 := by
-  constructor
-  ·intro x z base gate pay
-   rcases pay with h|h
-   ·exact ProximityPrize.SubmissionBinaryLower.T60.LLFit69 base gate h
-   exact ProximityPrize.SubmissionBinaryLower.T60.RatioFit69 base gate h
-  ·intro x z ee db dt du ix sl back gate fit mv bound pay
-   rcases pay with h|h
-   ·exact ProximityPrize.SubmissionBinaryLower.T60.LLPrice69 gate fit mv bound h
-   exact ProximityPrize.SubmissionBinaryLower.T60.RatioPrice69 gate fit mv bound h
- exact ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete.protocol_with_closure47
-   ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.close_main47
-end ProximityPrize.Benchmark.Binary
-#print axioms ProximityPrize.Benchmark.Binary.candidate
+example (x:ℕ→ℚ) (z:ℚ)
+ (b0:-4*x 4≤0)
+ (b1:-4*x 5≤0)
+ (b2:-4*x 6≤0)
+ (b3:-4*x 12≤0)
+ (b4:-4*x 1+4*x 8≤0)
+ (b5:-4*x 1+4*x 9+8≤0)
+ (b6:-8*x 1+4*x 10+4*x 12+20≤0)
+ (b7:-8*x 1+4*x 12+8*x 13+12≤0)
+ (b8:4*x 13-4*x 15-8*x 16≤0)
+ (b9:-4*x 18+4*x 19≤0)
+ (b10:-4*x 8-4*x 9+4*x 15+8*x 17+4≤0)
+ (b11:4*x 11-8*x 14-8*x 15-8*x 16-4*x 17+4*x 18≤0)
+ (b12:-36*x 1+4*x 8+16*x 10+16*x 14+4*x 15-8*x 18+96≤0)
+ (b13:-4*x 13+4*x 15+8*x 16≤0)
+ (b14:-4*x 11+8*x 14+8*x 15+8*x 16+4*x 17-4*x 18≤0)
+ (b15:-4*x 15+8*x 18+4≤0)
+ (b16:-12*x 4-8*x 5+16*x 6-4*x 10-4*x 14+2*x 18-2*x 19+2097152≤0)
+ (b17:-4*x 8+4*z≤0)
+ (b18:4000000*x 1+9421284*x 4+4709964*x 5-4375664*x 6+586764*x 20-328424*z-1152380000000≤0)
+ (b19:-4*x 1+4*x 11-2*x 12-4*x 13+14≤0)
+ (b20:-2948*x 4-2984*x 5+2776*x 6-208*x 8-768*x 10-1008*x 14-648*x 15-792*x 17+568*x 18-64*x 19-4*x 20+208*z+721420288≤0)
+ (b21:-1088*x 4-900*x 5+620*x 6-64*x 8-262*x 10-388*x 14-180*x 15-204*x 17+156*x 18-304*x 20+64*z+230686720≤0)
+ (b22:-48*x 4-52*x 5+36*x 6-8*x 8-14*x 10-20*x 14-10*x 15-12*x 17+8*x 18-12*x 20+8*z+12582912≤0)
+: x 20≤25150 ∧ 0≤-46806277-x 1+4156*x 20-748*x 4-748*x 5+5488*x 6 ∧ 0≤870090762-x 1-2820*z+2702*x 20-2576*x 4-2576*x 5+10540*x 6:=by
+ refine ⟨?_,?_,?_⟩<;>linarith
+example (x:ℕ→ℚ) (z:ℚ)
+ (b0:-4*x 4≤0)
+ (b1:-4*x 5≤0)
+ (b2:-4*x 6≤0)
+ (b3:-4*x 12≤0)
+ (b4:-4*x 1+4*x 8≤0)
+ (b5:-4*x 1+4*x 9+8≤0)
+ (b6:-8*x 1+4*x 10+4*x 12+20≤0)
+ (b7:-8*x 1+4*x 12+8*x 13+12≤0)
+ (b8:4*x 13-4*x 15-8*x 16≤0)
+ (b9:-4*x 18+4*x 19≤0)
+ (b10:-4*x 8-4*x 9+4*x 15+8*x 17+4≤0)
+ (b11:4*x 11-8*x 14-8*x 15-8*x 16-4*x 17+4*x 18≤0)
+ (b12:-36*x 1+4*x 8+16*x 10+16*x 14+4*x 15-8*x 18+96≤0)
+ (b13:-4*x 13+4*x 15+8*x 16≤0)
+ (b14:-4*x 11+8*x 14+8*x 15+8*x 16+4*x 17-4*x 18≤0)
+ (b15:-4*x 15+8*x 18+4≤0)
+ (b16:-12*x 4-8*x 5+16*x 6-4*x 10-4*x 14+2*x 18-2*x 19+2097152≤0)
+ (b17:-4*x 8+4*z≤0)
+ (b18:4000000*x 1+9421284*x 4+4709964*x 5-4375664*x 6+586764*x 20-328424*z-1152380000000≤0)
+ (b19:4*x 11-8*x 12-8*x 13+8≤0)
+ (b20:-8*x 8+4*x 11-16*x 14≤0)
+ (b21:-16*x 1+4*x 12+8*x 13+16*x 14-16*x 16+16*x 17+44≤0)
+ (b22:-2948*x 4-2984*x 5+2776*x 6-208*x 8-768*x 10-1008*x 14-648*x 15-792*x 17+568*x 18-64*x 19-4*x 20+208*z+721420288≤0)
+ (b23:-1088*x 4-900*x 5+620*x 6-64*x 8-262*x 10-388*x 14-180*x 15-204*x 17+156*x 18-304*x 20+64*z+230686720≤0)
+ (b24:-48*x 4-52*x 5+36*x 6-8*x 8-14*x 10-20*x 14-10*x 15-12*x 17+8*x 18-12*x 20+8*z+12582912≤0)
+: x 20≤25150 ∧ 0≤-46806277-x 1+4156*x 20-748*x 4-748*x 5+5488*x 6 ∧ 0≤870090762-x 1-2820*z+2702*x 20-2576*x 4-2576*x 5+10540*x 6:=by
+ refine ⟨?_,?_,?_⟩<;>linarith
