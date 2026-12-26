@@ -157,6 +157,13 @@ local notation "q₀" => (fun i:↥U=>μ (Q i))
 open B6430Wall1R
 def intake60 (D:KerD45Data) (H:ℕ) (W:Finset L) (P Q:K[X]):ℕ:=
  2*skyMass60 H (h D) (μ P) (μ Q)+∑v∈W,bill60 D P Q v
+private theorem restricted60 {W V:Finset L} (ws:W⊆V) (a:Option L→ℝ) (b:L→ℝ)
+ (e:∀v,a (some v)=if v∈W then b v else 0):
+ (∑x∈places V,a x)=a none+∑v∈W,b v:=by
+ rw[places,Finset.sum_insert (by simp),Finset.sum_image
+   (show Function.Injective (some:L→ Option L) from fun _ _ h=>Option.some.inj h).injOn]
+ simp_rw[e]
+ rw[←Finset.sum_filter,show V.filter (·∈W)=W by ext v;simp;exact fun h=>ws h]
 private theorem pooled64 {W V:Finset L} (ws:W⊆V)
  (R:L[X]) (inc:R.roots.toFinset⊆V) (a:Option L→ℝ) (b:L→ℝ) (p:ℝ)
  (e:∀v,a (some v)=(if v∈W then b v else 0)+p*R.rootMultiplicity v):
@@ -312,9 +319,9 @@ local notation "μ" => mapRingHom ι
 variable {U U₀:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss ℓ:ℕ}
 variable (a:Graph47 D U P S r t u g ix loss)
 /-- The agreement gap bounds the fee on the actual set of agreements. -/
-theorem income65 (D:KerD45Data) (A:Finset I) (many:1477460≤ A.card)
- (cap:∀i,D.k i≤3) (gap:B6401FactorBound.G_val D.W_F D.k A<75501) :
- 4*1477460+cost D≤(∑i∈A,unitFee60 D i)+313581+2*D.n3:=by
+theorem income65 (D:KerD45Data) (A:Finset I) (many:1477380≤ A.card)
+ (cap:∀i,D.k i≤3) (gap:B6401FactorBound.G_val D.W_F D.k A<76501) :
+ 4*1477380+cost D≤(∑i∈A,unitFee60 D i)+314341+2*D.n3:=by
  have each (i:I) (hi:i∈A):
    1+(if D.k i=1 then 1 else 0)+3*(if D.k i=2 then 1 else 0)+
     5*(if 3≤D.k i then 1 else 0) ≤ unitFee60 D i+2*(if 3≤D.k i then 1 else 0)+(if D.k i=0 then 1 else 0):=by
@@ -333,10 +340,28 @@ theorem income65 (D:KerD45Data) (A:Finset I) (many:1477460≤ A.card)
  norm_num[wY] at lo gap ⊢
  omega
 
+theorem plainIncome65 (D:KerD45Data) (F:Finset I) (T:K[X]) (ℓ:ℕ)
+ (many:1477380≤(F \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D T):
+ 4*1477380+0≤(∑i∈F,unitFee60 D i)+4*(ℓ+Tloss47 D T)+2*D.n1:=by
+ let V:=F \ (Finset.univ.filter fun i=>D.k i=0)
+ have pay (i:I) (hi:i∈V):4≤unitFee60 D i+2*one D i:=by
+  have ne:D.k i≠0:=fun e=>(Finset.mem_sdiff.mp hi).2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _,e⟩)
+  unfold unitFee60 one flag
+  split_ifs<;>omega
+ have hi:∑i∈V,one D i≤D.n1:=by
+  rw[←sums1]
+  exact Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+ have lb:(∑i∈V,unitFee60 D i)≤∑i∈F,unitFee60 D i:=
+   Finset.sum_le_sum_of_subset Finset.sdiff_subset
+ have h:=Finset.sum_le_sum pay
+ rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const,smul_eq_mul] at h
+ change 1477380≤V.card+ℓ+Tloss47 D T at many
+ omega
+
 include a in
 theorem intake_lower60 {j:K} (hj:j∈U) (δ:ℕ) {credit fee:ℕ}
- (many:4*1477460+credit≤(∑i∈fitsProjective47 D (P j) (S j*t) t,unitFee60 D i)+4*(ℓ+Tloss47 D t)+fee):
- 2*(4*1048575+cost D)+4*1477460+credit+8*(S j*t).natDegree ≤
+ (many:4*1477380+credit≤(∑i∈fitsProjective47 D (P j) (S j*t) t,unitFee60 D i)+4*(ℓ+Tloss47 D t)+fee):
+ 2*(4*1048575+cost D)+4*1477380+credit+8*(S j*t).natDegree ≤
     intake60 D (4*1048575+cost D+δ) (Graph47.strip44 D r t) (P j) (S j*t)+
     2*(4*r.natDegree+u.natDegree+5*t.natDegree)+4*(ℓ+Tloss47 D t)+fee:=by
  let W:=Graph47.strip44 D r t
@@ -357,8 +382,8 @@ theorem intake_lower60 {j:K} (hj:j∈U) (δ:ℕ) {credit fee:ℕ}
   rw[←Finset.sum_image x_inj.injOn]
   exact Finset.sum_le_sum_of_subset inc
  have p₁:=Finset.sum_le_sum p
- change 4*1477460+credit≤(∑i∈F,unitFee60 D i)+4*(ℓ+Tloss47 D t)+fee at many
- have pay:4*1477460+credit≤(∑v∈W,B v)+4*(ℓ+Tloss47 D t)+fee:=by omega
+ change 4*1477380+credit≤(∑i∈F,unitFee60 D i)+4*(ℓ+Tloss47 D t)+fee at many
+ have pay:4*1477380+credit≤(∑v∈W,B v)+4*(ℓ+Tloss47 D t)+fee:=by omega
  have deg:=natDegree_le_of_dvd a.gt a.tn
  have db:(∑v∈W,r51 D (P j) (S j*t) v)+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree)=
     (liftH D (P j) (S j*t)).natDegree:=a.strip_debit44 hj

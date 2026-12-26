@@ -25,38 +25,38 @@ def Pulse68 (D:KerD45Data) (t:K[X]) (gain o d i β:ℕ):Prop:=
  Pressure51 (D.W_F-5242874) D.n0 D.n1 D.n3 0 (Tloss47 D t) t.natDegree gain o d i β
 theorem Pulse68.upper52 {D:KerD45Data} {t:K[X]} {B o d i β:ℕ}
   (h:Pulse68 D t B o d i β) (tn:t≠0):
-  31233074572440+121297702*D.n3 ≤
-   100000000*(D.W_F-5242874)+86273670*D.n0+127277740*D.n1+450684772*t.natDegree+
-   202837733*i+86998*B:=by
+  31328011644436+122886105*D.n3 ≤
+   100000000*(D.W_F-5242874)+43179212*D.n0+125922957*D.n1+478575429*t.natDegree+
+   226998501*i+91946*B:=by
  have jt:=Tloss47_t D tn
  unfold Pulse68 Pressure51 at h
  split_ifs at h<;>omega
 structure Bound68 (D:KerD45Data) (t:K[X]) (db ix:ℕ) (lite:Bool):Prop where
  marked:∀ B o d β:ℕ,Pulse68 D t B o d ix β →
-  B≤7400*D.n0+7450*db →
-  398*(D.n0+D.n1+D.n3+nativeExceptional D)≤398*325000+B+8800*t.natDegree
- toll:8800*t.natDegree≤39000000 ∨
-  2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree≤2200*(238080+2*D.n3)+205100000
- pass:31233074572440+121297702*D.n3+4000000000+466426030*db+1+86998*(8800*t.natDegree) ≤
-   100000000*(D.W_F-5242874)+86273670*D.n0+127277740*D.n1+170281203*t.natDegree+86998*39000000 ∨
-   31233074572440+121297702*D.n3+4000000000+466426030*db+1+86998*(8800*t.natDegree)+86998*(2200*(D.W_F-5242874+4*D.n0+2*D.n1)) ≤
-   100000000*(D.W_F-5242874)+86273670*D.n0+127277740*D.n1+170281203*t.natDegree+86998*(2200*(238080+2*D.n3)+205100000)
- eff:8000*1477460+398*2097152+2200*D.n3+11522*Tloss47 D t+8800*t.natDegree+
-  7400*D.n0+7450*db+2200*(D.W_F-1048574)≤22805000000+1+398*(D.n0+D.n1+D.n3+nativeExceptional D)
- mid:8000*1477460+398*2097152+2200*D.n3+11522*Tloss47 D t+8800*t.natDegree+
-  7400*D.n0+7450*db+2200*(D.W_F-1048574)+5000*(D.n0+D.n1+D.n3)≤
-  22980000000+1+398*(D.n0+D.n1+D.n3+nativeExceptional D)+5000*13000
- blend:8000*1477460+398*2097152+2200*D.n3+11522*Tloss47 D t+8800*t.natDegree+
-  7400*D.n0+7450*db+2200*(D.W_F-1048574)+14182*(D.n0+D.n1+D.n3)≤
-  23345000000+1+398*(D.n0+D.n1+D.n3+nativeExceptional D)+14182*13000
+  B≤8200*D.n0+8000*db →
+  382*(D.n0+D.n1+D.n3+nativeExceptional D)≤382*325000+B+8800*t.natDegree
+ toll:8800*t.natDegree≤63600000 ∨
+  2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree≤2200*(237840+2*D.n3)+231900000
+ pass:31328011644436+122886105*D.n3+6000000000+525468318*db+1+91946*(8800*t.natDegree) ≤
+   100000000*(D.W_F-5242874)+43179212*D.n0+125922957*D.n1+190563209*t.natDegree+91946*63600000 ∨
+   31328011644436+122886105*D.n3+6000000000+525468318*db+1+91946*(8800*t.natDegree)+91946*(2200*(D.W_F-5242874+4*D.n0+2*D.n1)) ≤
+   100000000*(D.W_F-5242874)+43179212*D.n0+125922957*D.n1+190563209*t.natDegree+91946*(2200*(237840+2*D.n3)+231900000)
+ eff:7200*1477380+382*2097152+2200*D.n3+12322*Tloss47 D t+8800*t.natDegree+
+  8200*D.n0+8000*db+2200*(D.W_F-1048574)≤21805000000+1+382*(D.n0+D.n1+D.n3+nativeExceptional D)
+ mid:7200*1477380+382*2097152+2200*D.n3+12322*Tloss47 D t+8800*t.natDegree+
+  8200*D.n0+8000*db+2200*(D.W_F-1048574)+4000*(D.n0+D.n1+D.n3)≤
+  21980000000+1+382*(D.n0+D.n1+D.n3+nativeExceptional D)+4000*13000
+ blend:7200*1477380+382*2097152+2200*D.n3+12322*Tloss47 D t+8800*t.natDegree+
+  8200*D.n0+8000*db+2200*(D.W_F-1048574)+13028*(D.n0+D.n1+D.n3)≤
+  22225000000+1+382*(D.n0+D.n1+D.n3+nativeExceptional D)+13028*13000
 theorem Bound68.reduce {D:KerD45Data} {t:K[X]} {db B o d i β:ℕ} {lite:Bool}
   (h:Bound68 D t db i lite) (ps:Pulse68 D t B o (Pole48.Count68.charged53 lite d) i β)
   (op:o≤1) (dd:d≤ db):
   ∃C:ℕ,C≤ B∧Pulse68 D t C o (Pole48.Count68.charged53 lite d) i β ∧
-   (8800*t.natDegree+C≤39000000 ∨
-    2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree+C≤2200*(238080+2*D.n3)+205100000):=by
+   (8800*t.natDegree+C≤63600000 ∨
+    2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree+C≤2200*(237840+2*D.n3)+231900000):=by
  -- Use the better of the pointwise and the aggregate line-order bounds.
- let allowance68:=max 39000000 ((2200*(238080+2*D.n3)+205100000)-(2200*(D.W_F-5242874+4*D.n0+2*D.n1)))
+ let allowance68:=max 63600000 ((2200*(237840+2*D.n3)+231900000)-(2200*(D.W_F-5242874+4*D.n0+2*D.n1)))
  have hp:=h.pass
  have ht:=h.toll
  by_cases ok:8800*t.natDegree+B≤allowance68
@@ -66,21 +66,21 @@ theorem Bound68.reduce {D:KerD45Data} {t:K[X]} {db B o d i β:ℕ} {lite:Bool}
  unfold Pulse68 Pressure51 Pole48.Count68.charged53
  split_ifs<;>omega
 structure Ledger68 (D:KerD45Data) (t:K[X]) (db du ix:ℕ) (cut U:K[X]) (eligible:ℕ→ℕ→Prop) (lite:Bool):Prop where
- room:3*(db+t.natDegree+ix)+2*(D.n0+t.natDegree)≤22400
- small:100*db+150*t.natDegree≤740000∧t.natDegree≤4400
- few:D.n0+t.natDegree≤8900
+ room:3*(db+t.natDegree+ix)+2*(D.n0+t.natDegree)≤23500
+ small:100*db+150*t.natDegree≤780000∧t.natDegree≤4600
+ few:D.n0+t.natDegree≤9300
  active:∀ (loss gap:ℕ),loss≤ D.n0 →
-  ¬Graph47.Ledger.shade49 D cut t U ix (1601+loss+Tloss47 D t) gap 510→Bound68 D t db ix lite
+  ¬Graph47.Ledger.shade49 D cut t U ix (1681+loss+Tloss47 D t) gap 510→Bound68 D t db ix lite
  offer:∀ (loss gap:ℕ),loss≤ D.n0 → eligible loss gap →
-  ((¬Pulse68 D t (7400*loss) 0 0 ix 0)∧db≤36 ∨
-   (¬Pulse68 D t (7400*loss) 0 0 ix 1)∧gap=db ∨
-   (36≤ db∧¬Pulse68 D t (7400*loss+(5*Pole48.Count68.factor53 lite*db-4*Pole48.Count68.factor53 lite*gap)) 1 (Pole48.Count68.charged53 lite db) ix 0)) →
-  Graph47.Ledger.shade49 D cut t U ix (1601+loss+Tloss47 D t) gap 510
+  ((¬Pulse68 D t (8200*loss) 0 0 ix 0)∧db≤36 ∨
+   (¬Pulse68 D t (8200*loss) 0 0 ix 1)∧gap=db ∨
+   (36≤ db∧¬Pulse68 D t (8200*loss+(5*Pole48.Count68.factor53 lite*db-4*Pole48.Count68.factor53 lite*gap)) 1 (Pole48.Count68.charged53 lite db) ix 0)) →
+  Graph47.Ledger.shade49 D cut t U ix (1681+loss+Tloss47 D t) gap 510
 
 structure JoinedLedger68 (D:KerD45Data) (t:K[X]) (db du ix:ℕ) (cut U:K[X]) (eligible:ℕ→ℕ→Prop) (lite:Bool):Prop where
- room:3*(db+t.natDegree+ix)+2*(D.n0+t.natDegree)≤22400
- small:100*db+150*t.natDegree≤740000∧t.natDegree≤4400
- few:D.n0+t.natDegree≤8900
+ room:3*(db+t.natDegree+ix)+2*(D.n0+t.natDegree)≤23500
+ small:100*db+150*t.natDegree≤780000∧t.natDegree≤4600
+ few:D.n0+t.natDegree≤9300
  branch : Ledger52 D t db du ix cut U eligible lite ∨ Ledger68 D t db du ix cut U eligible lite
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitLedgerShape68
@@ -89,36 +89,50 @@ section UnitActiveShape68
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.AbForce48
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
+theorem limitsHot69 (t n m v e b u z i a J τ c:ℤ)
+  (width:1000*t+1284*(2*n+m)≤312811000+1210*v) (ct:n+m+v≤81715)
+  (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
+  (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
+  (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
+  (big:2097163+11*v≤ 7*t+8*(n+m))
+  (small:1000*t+1306*(2*n+m)≤ 313650000+1197*v)
+  (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m))
+  (de:τ+4*z+4*i+a≤t) (ec:e≤c)
+  (mp:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<286167000000)
+  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<290538000000)
+  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<290395000000):
+  n+m+v≤81715∧3*(b+z+i)+2*(n+z)≤23500∧100*b+150*z≤780000∧n+z≤9300:=by
+ refine ⟨?_,?_,?_,?_⟩<;>linarith
 theorem toll68 (t n m v e b u z i a J:ℤ) (hot:295000≤t)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
   (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
-  (width65:1000*t+1286*(2*n+m)≤312258000+1210*v)
+  (width65:1000*t+1284*(2*n+m)≤312811000+1210*v)
   (big:2097163+11*v≤ 7*t+8*(n+m))
-  (small:1000*t+1308*(2*n+m)≤ 313142000+1197*v)
+  (small:1000*t+1306*(2*n+m)≤ 313650000+1197*v)
   (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m))
   (τ c:ℤ) (de:τ+4*z+4*i+a≤t) (ec:e≤c)
-  (mp:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<285700000000)
-  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<289951000000)
-  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<289811000000):
-  z≤4400 ∧ (∀B:ℤ,0≤ B → B≤7400*n+7450*b →
-   31233074572440+121297702*v≤100000000*t+86273670*n+127277740*m+450684772*z+
-    202837733*i+86998*B → 398*(n+m+v+e)≤398*325000+B+8800*z) ∧
-  (8800*z≤39000000 ∨
-   2200*(t+4*n+2*m)+8800*z≤2200*(238080+2*v)+205100000) ∧
-  (31233074572440+121297702*v+4000000000+466426030*b+1+86998*(8800*z) ≤
-   100000000*t+86273670*n+127277740*m+170281203*z+86998*39000000 ∨
-  31233074572440+121297702*v+4000000000+466426030*b+1+86998*(8800*z)+86998*(2200*(t+4*n+2*m)) ≤
-   100000000*t+86273670*n+127277740*m+170281203*z+86998*(2200*(238080+2*v)+205100000)) ∧
-  8000*1477460+398*(2097152-n-m-v-e)+2200*v+11522*J-1+8800*z+7400*n+7450*b+
-   2200*(4194300+t)≤22805000000 ∧
-  8000*1477460+398*(2097152-n-m-v-e)+2200*v+11522*J-1+8800*z+7400*n+7450*b+
-   2200*(4194300+t)+5000*(n+m+v)≤22980000000+5000*13000 ∧
+  (mp:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<286167000000)
+  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<290538000000)
+  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<290395000000):
+  z≤4600 ∧ (∀B:ℤ,0≤ B → B≤8200*n+8000*b →
+   31328011644436+122886105*v≤100000000*t+43179212*n+125922957*m+478575429*z+
+    226998501*i+91946*B → 382*(n+m+v+e)≤382*325000+B+8800*z) ∧
+  (8800*z≤63600000 ∨
+   2200*(t+4*n+2*m)+8800*z≤2200*(237840+2*v)+231900000) ∧
+  (31328011644436+122886105*v+6000000000+525468318*b+1+91946*(8800*z) ≤
+   100000000*t+43179212*n+125922957*m+190563209*z+91946*63600000 ∨
+  31328011644436+122886105*v+6000000000+525468318*b+1+91946*(8800*z)+91946*(2200*(t+4*n+2*m)) ≤
+   100000000*t+43179212*n+125922957*m+190563209*z+91946*(2200*(237840+2*v)+231900000)) ∧
+  7200*1477380+382*(2097152-n-m-v-e)+2200*v+12322*J-1+8800*z+8200*n+8000*b+
+   2200*(4194300+t)≤21805000000 ∧
+  7200*1477380+382*(2097152-n-m-v-e)+2200*v+12322*J-1+8800*z+8200*n+8000*b+
+   2200*(4194300+t)+4000*(n+m+v)≤21980000000+4000*13000 ∧
   (820250000*n+5100000000000+2580250000*J≤
     330408028000000-1100000000*t-3050000000*n-1420000000*m+1329750000*v+
-    7000000*(n+m+v)+8000000000*b+9500000000*z+8400000000*i+1100000000*u+8100000000*(1601+n+J) →
-  8000*1477460+398*(2097152-n-m-v-e)+2200*v+11522*J-1+8800*z+7400*n+7450*b+
-   2200*(4194300+t)+14182*(n+m+v)≤23345000000+14182*13000):=by
+    7000000*(n+m+v)+8000000000*b+9500000000*z+8400000000*i+1100000000*u+8100000000*(1681+n+J) →
+  7200*1477380+382*(2097152-n-m-v-e)+2200*v+12322*J-1+8800*z+8200*n+8000*b+
+   2200*(4194300+t)+13028*(n+m+v)≤22225000000+13028*13000):=by
  refine ⟨by linarith,?_,?_,?_,?_,?_,?_⟩
  ·intro B bp capB hp
   linarith
@@ -158,18 +172,18 @@ theorem active68 (hot:295000≤cost D) (unpaid:AbInput47 s) (tp:TInput47 D t)
   (H:JetRoof48 D i)
   (cap:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1)):
-  D.n0+D.n1+D.n3≤78697 ∧
-  3*(r.natDegree+t.natDegree+i)+2*(D.n0+t.natDegree)≤22400 ∧
-  (100*r.natDegree+150*t.natDegree≤740000∧t.natDegree≤4400)∧D.n0+t.natDegree≤8900 ∧
+  D.n0+D.n1+D.n3≤81715 ∧
+  3*(r.natDegree+t.natDegree+i)+2*(D.n0+t.natDegree)≤23500 ∧
+  (100*r.natDegree+150*t.natDegree≤780000∧t.natDegree≤4600)∧D.n0+t.natDegree≤9300 ∧
   (∀loss gap:ℕ,loss≤D.n0→
-   ¬Graph47.Ledger.shade49 D r t U i (1601+loss+Tloss47 D t) gap 510→
+   ¬Graph47.Ledger.shade49 D r t U i (1681+loss+Tloss47 D t) gap 510→
    Bound68 D t r.natDegree i false):=by
  have mp:=unpaid.mu63
  have ct:=unpaid.all60.2.1
  obtain ⟨fr,_,bad,high,short,_,wd,tail⟩:=unpaid
  unfold cost wY at wd mp
  have bonus:1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+
-   1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ)<289951000000:=by
+   1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ)<290538000000:=by
   by_contra! paid
   apply bad
   unfold CrossObjective6430
@@ -186,32 +200,32 @@ theorem active68 (hot:295000≤cost D) (unpaid:AbInput47 s) (tp:TInput47 D t)
  unfold cost at high short cap hot
  rw[show wY=1048575 from rfl] at high short lo cap hot
  have hi:2097163+11*(D.n3:ℤ)≤7*((D.W_F:ℤ)-5242874)+8*((D.n0:ℤ)+D.n1):=by clear * - high lo;lia
- have sh:1000*((D.W_F:ℤ)-5242874)+1308*(2*(D.n0:ℤ)+D.n1)≤313142000+1197*(D.n3:ℤ):=by clear * - short lo;lia
+ have sh:1000*((D.W_F:ℤ)-5242874)+1306*(2*(D.n0:ℤ)+D.n1)≤313650000+1197*(D.n3:ℤ):=by clear * - short lo;lia
  have cp:12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*i+2*HeightSlack47 D i+11*D.n3+
    5*(Tloss47 D t:ℤ)≤7*((D.W_F:ℤ)-5242874)-2097166+8*((D.n0:ℤ)+D.n1):=by clear * - cap lo jG;lia
  obtain ⟨_,_,a0,_,e0,_⟩:=tp.charges
  have ht:=Family47.LinearJet.Pencil.move_core47 (D:=D) (T₀:=t) ⟨a0,e0⟩
  have rt:=H.1
- obtain ⟨_,rm,sm,few⟩:=limits49 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (nativeExceptional D) r.natDegree U.natDegree t.natDegree i (HeightSlack47 D i) (Tloss47 D t) (denominator (D.gj 2)).natDegree (tags47 D).card
-  (by clear * - wd lo;omega) (by exact_mod_cast ct)
+ obtain ⟨_,rm,sm,few⟩:=limitsHot69 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (nativeExceptional D) r.natDegree U.natDegree t.natDegree i (HeightSlack47 D i) (Tloss47 D t) (denominator (D.gj 2)).natDegree (tags47 D).card
+  (by clear * - wd lo;omega) (by clear * - ct;omega)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by exact_mod_cast jn) (by exact_mod_cast jt)
   hi sh cp
-  (by clear * - ht rt;unfold HeightSlack47;lia) (by exact_mod_cast en) (by clear * - mp lo;lia) bonus tail
+  (by clear * - ht rt;unfold HeightSlack47;lia) (by exact_mod_cast en) (by clear * - mp lo;lia) bonus (by clear * - tail;omega)
  obtain ⟨zt,ma,tl,ps,eff,mid,blend⟩:=toll68 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (nativeExceptional D) r.natDegree U.natDegree t.natDegree i (HeightSlack47 D i) (Tloss47 D t) (by clear * - hot lo;lia)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by exact_mod_cast jn) (by exact_mod_cast jt)
   (by clear * - wd lo;lia) hi sh cp (denominator (D.gj 2)).natDegree (tags47 D).card
-  (by clear * - ht rt;unfold HeightSlack47;lia) (by exact_mod_cast en) (by clear * - mp lo;lia) bonus tail
- refine ⟨ct,by clear * - rm;lia,by clear * - sm zt;lia,by clear * - few;lia,?_⟩
+  (by clear * - ht rt;unfold HeightSlack47;lia) (by exact_mod_cast en) (by clear * - mp lo;lia) bonus (by clear * - tail;omega)
+ refine ⟨by clear * - ct;omega,by clear * - rm;lia,by clear * - sm zt;lia,by clear * - few;lia,?_⟩
  -- The larger interpolation budget is only needed where the cheaper Gram bound failed.
  intro loss gap hl unpaid65
  have pass65 : 820250000*(D.n0:ℤ)+5100000000000+2580250000*Tloss47 D t ≤
     330408028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*D.n0-1420000000*D.n1+1329750000*D.n3+
     7000000*((D.n0:ℤ)+D.n1+D.n3)+8000000000*r.natDegree+9500000000*t.natDegree+
-    8400000000*i+1100000000*U.natDegree+8100000000*(1601+(D.n0:ℤ)+Tloss47 D t):=by
+    8400000000*i+1100000000*U.natDegree+8100000000*(1681+(D.n0:ℤ)+Tloss47 D t):=by
   unfold Graph47.Ledger.shade49 at unpaid65
   clear * - unpaid65 hl
   lia

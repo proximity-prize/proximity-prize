@@ -566,7 +566,7 @@ structure C where
 /-- The bound depends on the number of variables. Each certificate must still
    pass the strict no-carry test in fin, regardless of which base is chosen. -/
 def bb (n : Nat) : Int :=
-  if n = 17 then 72057594037927936 else if n ≤ 10 then 1048576 else if 21 ≤ n then 65536 else 36028797018963968
+  if n ≤ 10 then 2147483648 else if 22 ≤ n then 33554432 else 72057594037927936
 
 noncomputable def okC (n : Nat) (c : C) : Bool :=
   @C.casesOn (fun _ => Bool) c (fun rs ws =>

@@ -50,7 +50,7 @@ def valueG (w G d:ℕ) (g:L[X][X]) (P Q:I→ L[X]) (x:Option L) (i:I):=
   (form (chart w G g x) d (up w P Q x i) (dn Q x i)).rootMultiplicity 0
 structure Sheet (w G J d e:ℕ) (g B:L[X][X]) (P Q:I→ L[X]):Prop where
   gd:g.natDegree≤ d
-  lead:d*w≤ G
+  lead:d*w≤ G ∨ e*w≤ J
   gn:g≠0
   bd:B.natDegree≤ e
   gc:WeightedCap w G g
@@ -248,12 +248,17 @@ theorem cap_w {p:L[X][X]} (a:WeightedCap w G p):wdegBi w p≤ G:=by
   exact Finset.sup_le fun i hi=>a i (mem_support_iff.mp hi)
 include h
 omit [CharP L 2] in
-theorem lower:d*w≤ G:=h.lead
+theorem lower:d*e*w≤e*G+d*J:=by
+  rcases h.lead with l|l
+  ·have u:=Nat.mul_le_mul_right e l
+   rw[show d*w*e=d*e*w by ring,mul_comm G e] at u
+   omega
+  have u:=Nat.mul_le_mul_left d l
+  rw[←mul_assoc] at u
+  omega
 omit [CharP L 2] in
 theorem balance:G*e+J*d=(e*G+d*J-d*e*w)+w*(d*e):=by
-  have a:=Nat.mul_le_mul_right e h.lower
-  rw[show d*w*e=d*e*w by ring,mul_comm G e] at a
-  rw[show w*(d*e)=d*e*w by ring,Nat.sub_add_cancel (by omega)]
+  rw[show w*(d*e)=d*e*w by ring,Nat.sub_add_cancel h.lower]
   ring
 omit [CharP L 2] in
 theorem res_deg:(resultant g B d e).natDegree≤ e*G+d*J-d*e*w:=
@@ -572,7 +577,7 @@ structure Tier (w t:ℕ) (g B:L[X][X]) where
   bg:(e=2*d+15→ 2*(d*w)+2*w≤2*G+3*t)
   ge:2*G+3*(4*w+t)+w≤ J+2
   le:J+1≤2*G+3*(4*w+t)+w
-  lead:d*w≤ G
+  lead:d*w≤ G+6000
   gc:WeightedCap w G g
   bc:WeightedCap w J B
   reach:(∃j:ℕ,g.coeff j≠0∧(g.coeff j).natDegree+j*w=G)∨(∃j:ℕ,B.coeff j≠0∧(B.coeff j).natDegree+j*w=J)
@@ -593,7 +598,7 @@ theorem weight_min (g:L[X][X]) (w:ℕ):g.natDegree*w≤ wdegBi w g:=by
   exact (Nat.le_add_left _ _).trans (full_cap g w g.natDegree (leadingCoeff_ne_zero.mpr n))
 omit [CharP L 2] in
 theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
-  (wl:1048575≤ w) (tu:t≤348502):Nonempty (Tier w t g B):=by
+  (wl:1048575≤ w) (tu:t≤353202):Nonempty (Tier w t g B):=by
   let d:=max g.natDegree ((B.natDegree-14)/2)
   let e:=max B.natDegree (2*d+14)
   let z:=3*(4*w+t)+w
@@ -624,7 +629,7 @@ theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
    rw[show (2*d+14+1)*w=2*(d*w)+15*w by ring] at h
    omega
   ·rcases top with a|⟨ep,_⟩
-   ·rw[←a];exact (weight_min g w).trans dg
+   ·rw[←a];exact ((weight_min g w).trans dg).trans (Nat.le_add_right _ _)
    have h:=bg ep 0 (by omega)
    rw[show (2*d+14+0)*w=2*(d*w)+14*w by ring] at h
    omega
@@ -885,10 +890,7 @@ omit inc in
 theorem resPrice:
   (∑x∈places V,((resultant (chart w G g x) (chart w J B x) d e).rootMultiplicity 0:ℝ))
    ≤ (e:ℝ)*G+d*J-d*e*w:=by
-  have y:d*e*w≤ e*G+d*J:=by
-   have u:=Nat.mul_le_mul_right e h.lower
-   rw[show d*w*e=d*e*w by ring,mul_comm G e] at u
-   omega
+  have y:d*e*w≤ e*G+d*J:=h.lower
   have a:=Nat.cast_le (α:=ℝ) |>.mpr (h.sum_resultant V)
   rw[Nat.cast_sub y,Nat.cast_add,Nat.cast_mul,Nat.cast_mul,Nat.cast_mul,Nat.cast_mul] at a
   simpa only [Nat.cast_sum] using a
@@ -1778,7 +1780,7 @@ include v
 omit [CharP L 2] in
 theorem hSheet:Sheet w H 0 4 0 h 1 P Q:=by
   have n:h≠0:=by intro z;have:=v.hd;rw[z,natDegree_zero] at this;omega
-  refine ⟨v.hd.le,v.ht,n,by simp,v.hc,?_,Or.inr ⟨0,by simp,by simp⟩,
+  refine ⟨v.hd.le,Or.inl v.ht,n,by simp,v.hc,?_,Or.inr ⟨0,by simp,by simp⟩,
    by simp,fun _=>Or.inr (by simp),v.sheet.qn,v.sheet.pq,v.sheet.pd,v.fn,v.sheet.sep⟩
   intro i hi
   by_cases r:i=0
@@ -3409,7 +3411,11 @@ theorem Tier.assemble (a:Tier w t (g.map μ) (B.map μ)) (gn:g≠0) (cp:IsRelPri
   Sheet w a.G a.J a.d a.e (g.map μ) (B.map μ) P Q:=by
   have r:IsRelPrime B g:=cp.of_dvd_right (dvd_pow_self _ (by decide))
   have n:g.map μ≠0:=fun z=>gn (Polynomial.map_injective μ (Polynomial.map_injective ι (ι).injective) (by rwa [Polynomial.map_zero]))
-  exact ⟨a.gd,a.lead,n,a.bd,a.gc,a.bc,a.reach,res_lift gn r a.gd a.bd a.top,
+  have lead:a.d*w≤a.G ∨ a.e*w≤a.J:=by
+   rcases a.top with dg|⟨db,_⟩
+   ·left;rw[←dg];exact (weight_min _ w).trans (Sheet.cap_w a.gc)
+   right;rw[←db];exact (weight_min _ w).trans (Sheet.cap_w a.bc)
+  exact ⟨a.gd,lead,n,a.bd,a.gc,a.bc,a.reach,res_lift gn r a.gd a.bd a.top,
    prim_rel r,qn,fun i=>pair_good (pq i),pd,fun i=>form_nz (qn i) a.gd (an i),
    fun i j ne=>pair_nz (qn i) (qn j) (fun e=>ne (sep e))⟩
 end
@@ -3866,7 +3872,7 @@ open B6401KerD2
 omit [CharP L 2] in
 theorem vert_of {g B:L[X][X]} {w t:ℕ}
   (gn:g≠0) (gd:g.natDegree=0) (bd:B.natDegree≤15)
-  (wl:1048575≤ w) (tu:t≤348502):Nonempty (Vert w t g B):=by
+  (wl:1048575≤ w) (tu:t≤353202):Nonempty (Vert w t g B):=by
   obtain ⟨c⟩:=tier_of gn (by omega) (by omega:B.natDegree≤31) wl tu
   let e:=max 13 B.natDegree
   refine ⟨⟨c.G,c.J,e,le_max_left _ _,max_le (by decide) bd,gd,le_max_right _ _,c.ge,c.le,c.gc,c.bc,c.reach,?_,by unfold e;omega⟩⟩
@@ -3886,7 +3892,7 @@ theorem Vert.assemble (a:Vert w t (g.map μ) (B.map μ)) (gn:g≠0) (cp:IsRelPri
   Sheet w a.G a.J 0 a.e (g.map μ) (B.map μ) P Q:=by
   have r:IsRelPrime B g:=cp.of_dvd_right (dvd_pow_self _ (by decide))
   have n:g.map μ≠0:=fun z=>gn (Polynomial.map_injective μ (Polynomial.map_injective ι (ι).injective) (by rwa [Polynomial.map_zero]))
-  exact ⟨a.gd.le,by omega,n,a.bd,a.gc,a.bc,a.reach,res_lift gn r a.gd.le a.bd (Or.inl a.gd),
+  exact ⟨a.gd.le,Or.inl (by omega),n,a.bd,a.gc,a.bc,a.reach,res_lift gn r a.gd.le a.bd (Or.inl a.gd),
    prim_rel r,qn,fun i=>pair_good (pq i),pd,fun i=>form_nz (qn i) a.gd.le (an i),
    fun i j ne=>pair_nz (qn i) (qn j) (fun e=>ne (sep e))⟩
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push

@@ -310,7 +310,7 @@ theorem Q2_lower47 (S:KerD45Syzygy D):
  omega
 theorem residual_caps (S:KerD45Syzygy D) (κ E:K[X]) (kd:κ.natDegree≤0)
   (en:E≠0) (he:OpSite S κ=loc (highPlaneSites S)^4*E) (eh:3*D.n3≤E.natDegree)
-  (sh:1000*cost D+1286*(D.n0+D.n1)≤312258000+1210*D.n3):
+  (sh:1000*cost D+1284*(D.n0+D.n1)≤312811000+1210*D.n3):
   Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
    (loc (off S)).natDegree (over47 S) E.natDegree ∧
   (E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
@@ -907,7 +907,7 @@ structure Twin {D:KerD45Data} (S:KerD45Syzygy D) where
    (loc (off S)).natDegree (over47 S) E.natDegree
  slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
    2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
- width63:1000*(cost D:ℤ)+1274*((loc (low D)).natDegree:ℤ)≤312583000+1186*D.n3
+ width63:1000*(cost D:ℤ)+1272*((loc (low D)).natDegree:ℤ)≤313157000+1186*D.n3
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
 noncomputable def H:=loc (off S)^2*(D.gj 2*f.Δ*loc (low D)*f.B).derivative
@@ -984,12 +984,12 @@ structure Frame {D:KerD45Data} (S:KerD45Syzygy D) where
    (loc (off S)).natDegree (over47 S) E.natDegree
  slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
    2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
- width63:1000*(cost D:ℤ)+1274*((loc (low D)).natDegree:ℤ)≤312583000+1186*D.n3
+ width63:1000*(cost D:ℤ)+1272*((loc (low D)).natDegree:ℤ)≤313157000+1186*D.n3
 theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (sh:1000*cost D+1286*(D.n0+D.n1)≤312258000+1210*D.n3)
-  (sh63:1000*cost D+1274*(D.n0+D.n1)≤312583000+1186*D.n3)
+  (sh:1000*cost D+1284*(D.n0+D.n1)≤312811000+1210*D.n3)
+  (sh63:1000*cost D+1272*(D.n0+D.n1)≤313157000+1186*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Frame S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -1141,7 +1141,7 @@ theorem high_lost (cross:ShortCross64 D) (hh:C f.μ*D.gj 2*f.E=f.H^2):
  have dd:=natDegree_le_of_dvd
    (shortCross64_dvd _ _ _ _ D.g2_ne_zero f.mn hh) f.en
  have fc:1000*(cost D:ℤ)+1200*((loc (low D)).natDegree:ℤ)≤
-   292863000+1090*(D.n3:ℤ)+68*f.E.natDegree:=by
+   293481000+1090*(D.n3:ℤ)+68*f.E.natDegree:=by
   unfold ShortCross64 at cross
   have cost_eq : cost D=D.W_F-5242874:=by
    unfold cost
@@ -2446,7 +2446,7 @@ end Twin
 section
 private theorem V_arith {t l v d u T e c z b g q r R k p y h dc:ℕ}
   (cap:Caps t l v (2*d:ℕ) u T e)
-  (sh63:1000*(t:ℤ)+1274*(l:ℤ)≤312583000+1186*v)
+  (sh63:1000*(t:ℤ)+1272*(l:ℤ)≤313157000+1186*v)
   (cd:c+2*d+2*u+T+5≤2*t+2*l)
   (zd:2*z+2097158≤2*t+3*(2*d+T)+4*l+2*u)
   (qq:q+l=1048576+g) (qr:q=d+r) (rd:R≤2*d+1048575+T)
@@ -2573,8 +2573,8 @@ theorem twin47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (mid:D.gj 1≠0) (qn:q≠0)
-  (sh:1000*cost D+1286*(D.n0+D.n1)≤312258000+1210*D.n3)
-  (sh63:1000*cost D+1274*(D.n0+D.n1)≤312583000+1186*D.n3)
+  (sh:1000*cost D+1284*(D.n0+D.n1)≤312811000+1210*D.n3)
+  (sh63:1000*cost D+1272*(D.n0+D.n1)≤313157000+1186*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Twin S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -2877,7 +2877,7 @@ theorem paid_excess65 (hn:f.H≠0) (rel:f.Q^2*f.E=p.m*f.H^2) :
   rw[natDegree_mul (delta_nonzero _) (pow_ne_zero 2 (loc_nonzero _)),natDegree_pow] at hb
   unfold Frame.H flatH
   omega
-theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤306399000+1095*D.n3):
+theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:952*cost D+1268*(D.n0+D.n1)+86*(tags47 D).card≤307200000+1095*D.n3):
   False:=by
  obtain ⟨hn,jn,rel⟩:=p.wr_consequence (p.wr_zero i)
  obtain ⟨A,h⟩:=(derivative_eq_zero_iff_sq _).mp f.hflat

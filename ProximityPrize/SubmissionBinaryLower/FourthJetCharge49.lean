@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.WallPrice64
+import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
 
 set_option linter.all false
 

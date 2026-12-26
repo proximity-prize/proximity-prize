@@ -19,42 +19,42 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 open Infinity51 hiding height index Rows height_sum card_bound index_mem Truncation tilt_index truncate raising label_clip check row_zero clipRaw
 section
 def height (e extra k:ℕ):ℕ:=
- if k≤11943 then 5500*e else ((103715+extra-5*k)*e+4)/8
+ if k≤10789 then 5500*e else ((97945+extra-5*k)*e+4)/8
 def index (E H k j:ℕ):=(E-1048575*k)+1+((E-1048575*k+1+H*k)%2)+2*j
-abbrev Rows (e extra top:ℕ):=(Σk:Fin 20744,Fin (height e extra k)) × Fin (top+1)
-private def ant (e extra k:ℤ):=(2*(103719+extra)-5*(k-1))*k*e
+abbrev Rows (e extra top:ℕ):=(Σk:Fin 19590,Fin (height e extra k)) × Fin (top+1)
+private def ant (e extra k:ℤ):=(2*(97949+extra)-5*(k-1))*k*e
 theorem height_sum (e extra:ℕ):
-  2*(∑k∈Finset.range 20744,height e extra k)≤(179787300+2200*extra)*e:=by
- have p: ∑k∈Finset.range 11944,height e extra k=11944*(5500*e):=by
+  2*(∑k∈Finset.range 19590,height e extra k)≤(167093300+2200*extra)*e:=by
+ have p: ∑k∈Finset.range 10790,height e extra k=10790*(5500*e):=by
   calc
-   _ = ∑ _k∈Finset.range 11944,5500*e:=by
+   _ = ∑ _k∈Finset.range 10790,5500*e:=by
      refine Finset.sum_congr rfl fun k hk=>?_
      rw[Finset.mem_range] at hk
-     simp[height,show k≤11943 by omega]
+     simp[height,show k≤10789 by omega]
    _=_:=by simp
- have t:16*(∑k∈Finset.Ico 11944 20744,(height e extra k:ℤ)) ≤
-   ant e extra (20744:ℕ)-ant e extra (11944:ℕ):=by
-  rw[←Finset.sum_Ico_sub (fun k:ℕ=> ant e extra k) (show 11944≤20744 by decide),Finset.mul_sum]
+ have t:16*(∑k∈Finset.Ico 10790 19590,(height e extra k:ℤ)) ≤
+   ant e extra (19590:ℕ)-ant e extra (10790:ℕ):=by
+  rw[←Finset.sum_Ico_sub (fun k:ℕ=> ant e extra k) (show 10790≤19590 by decide),Finset.mul_sum]
   refine Finset.sum_le_sum fun k hk=>?_
   rw[Finset.mem_Ico] at hk
-  have d:8*(height e extra k)≤(103715+extra-5*k)*e+4*e:=by
+  have d:8*(height e extra k)≤(97945+extra-5*k)*e+4*e:=by
    unfold height
    rw[ite_eq_right (by omega)]
    by_cases ze:e=0
    ·simp[ze]
    omega
-  have fit:5*k≤103715+extra:=by omega
+  have fit:5*k≤97945+extra:=by omega
   zify [fit] at d
   unfold ant
   push_cast
   linarith only[d]
- rw[←Finset.sum_range_add_sum_Ico (height e extra) (show 11944≤20744 by decide),p]
+ rw[←Finset.sum_range_add_sum_Ico (height e extra) (show 10790≤19590 by decide),p]
  zify
  unfold ant at t
  push_cast at t
  linarith only[t]
 theorem card_bound (e extra top:ℕ):
-  2*Fintype.card (Rows e extra top)≤((179787300+2200*extra)*e)*(top+1):=by
+  2*Fintype.card (Rows e extra top)≤((167093300+2200*extra)*e)*(top+1):=by
  rw[Fintype.card_prod,Fintype.card_sigma,Fintype.card_fin,←mul_assoc]
  simp only[Fintype.card_fin]
  rw[Fin.sum_univ_eq_sum_range (fun k=>height e extra k)]
@@ -64,7 +64,7 @@ theorem index_mem (e extra E H k a:ℕ)
   (nz:E< a+1048575*k)
   (even:(a+H*k)%2=0)
   (cap:a+1048575*k≤ E+11000*e)
-  (tilt:11943< k→4*(a+1048575*k)≤4*E+(103715+extra-5*k)*e):
+  (tilt:10789< k→4*(a+1048575*k)≤4*E+(97945+extra-5*k)*e):
   ∃ j:Fin (height e extra k),index E H k j=a:=by
  refine ⟨⟨(a-(E-1048575*k+1))/2,?_⟩,?_⟩
  ·unfold height
@@ -80,21 +80,21 @@ section
 omit [CharP K 2]
 def Truncation (h Q:K[X][X]) (D E e extra:ℕ):Prop:=
  ∀ L:ℕ,L<2200 → ∃(u:K[X]) (P R:K[X][X]) (B:ℕ),u≠0 ∧
-  C u*Q=h^(2200-L)*P+R∧P.natDegree≤11943+extra+4*L ∧
-  Cap D B R∧B+(L+1)*e≤ u.natDegree+E+22943*e
+  C u*Q=h^(2200-L)*P+R∧P.natDegree≤10789+extra+4*L ∧
+  Cap D B R∧B+(L+1)*e≤ u.natDegree+E+21789*e
 theorem tilt_index (h Q:K[X][X]) (w e H E k a extra:ℕ)
   (ep:0< e) (corner:Corner Q w (w+e) k a)
   (hn:h.coeff 0≠0) (hd:(h.coeff 0).natDegree=H) (hc:Cap (w+e) H h)
   (tc:Truncation h Q (w+e) E e extra)
-  (kb:k≤20743) (cap:a+(w+e)*k≤ E+22943*e):
-  4*(a+w*k)≤4*E+(103715+extra-5*k)*e:=by
- let σ:=E+22943*e-(a+(w+e)*k)
- have high:k*e≤20743*e:=Nat.mul_le_mul_right _ kb
- have eq:σ+(a+w*k)+k*e=E+22943*e:=by
+  (kb:k≤19589) (cap:a+(w+e)*k≤ E+21789*e):
+  4*(a+w*k)≤4*E+(97945+extra-5*k)*e:=by
+ let σ:=E+21789*e-(a+(w+e)*k)
+ have high:k*e≤19589*e:=Nat.mul_le_mul_right _ kb
+ have eq:σ+(a+w*k)+k*e=E+21789*e:=by
   dsimp only[σ]
   rw[add_mul,mul_comm e k] at cap ⊢
   omega
- have sum:k*e≤(11943+extra)*e+4*σ:=by
+ have sum:k*e≤(10789+extra)*e+4*σ:=by
   by_cases big:2200*e≤σ
   ·rw[add_mul]
    omega
@@ -116,7 +116,7 @@ theorem tilt_index (h Q:K[X][X]) (w e H E k a extra:ℕ)
   have z:=Nat.mul_le_mul_right e (kk.trans pc)
   rw[add_mul,mul_assoc] at z
   omega
- rw[Nat.sub_mul,show 5*k*e=5*(k*e) by ring,add_mul 103715,add_mul 11943] at *
+ rw[Nat.sub_mul,show 5*k*e=5*(k*e) by ring,add_mul 97945,add_mul 10789] at *
  omega
 end
 section
@@ -200,12 +200,12 @@ end
 theorem truncate (F G:K[X][X][X]) (W H e β:ℕ)
   (t:Shift (F.coeff 0) (F.coeff 1) (1048575+e) H e β)
   (hc:Cap (1048575+e) H (F.coeff 1)) (hd:(F.coeff 1).natDegree≤4)
-  (gw:wdeg (1048575+e) G≤ W+22943*e)
-  (gt:totalDegree G≤11943):
+  (gw:wdeg (1048575+e) G≤ W+21789*e)
+  (gt:totalDegree G≤10789):
   Truncation (F.coeff 1) (F.resultant G 1 2200) (1048575+e) (W+2200*H) e (β*2200):=by
  intro L l
- let B:=W+22943*e+2200*H+2200*t.u.natDegree-(L+1)*e
- have p:Part (F.coeff 1) (1048575+e) 2200 11943 B β L
+ let B:=W+21789*e+2200*H+2200*t.u.natDegree-(L+1)*e
+ have p:Part (F.coeff 1) (1048575+e) 2200 10789 B β L
    (C (t.u^2200)*(F.resultant G 1 2200)):=by
   rw[resultant_deg1_char2,Finset.mul_sum]
   apply sumPart
@@ -229,8 +229,8 @@ open B6402MissedFibres
 section
 omit [CharP K 2] in
 theorem raising (G:K[X][X][X]) (W e:ℕ)
-  (gw:wdeg 1048575 G≤ W+11000*e) (gt:totalDegree G≤11943):
-  wdeg (1048575+e) G≤ W+22943*e:=by
+  (gw:wdeg 1048575 G≤ W+11000*e) (gt:totalDegree G≤10789):
+  wdeg (1048575+e) G≤ W+21789*e:=by
  apply (wdeg_le_iff _ _ _).mpr
  intro l j a n
  have nz:(G.coeff l).coeff j≠0:=by intro z;simp[z] at n
@@ -249,14 +249,14 @@ theorem raising (G:K[X][X][X]) (W e:ℕ)
  convert h using 1
  ac_rfl
 private theorem clip_abstract (F:K[X][X][X]) (R:K[X][X]) (W H e β:ℕ)
-  (lo:1048575*20743≤ W+2200*H) (ep:0< e)
+  (lo:1048575*19589≤ W+2200*H) (ep:0< e)
   (p:Roof F H e β)
   (old:Cap 1048575 (W+2200*H+11000*e) R)
-  (qd:R.natDegree≤20743)
+  (qd:R.natDegree≤19589)
   (flow0:flow (F.coeff 0) (F.coeff 1) R=0)
-  (z:∀k:Fin 20744,∀j:Fin (height e (β*2200) k),(R.coeff k).coeff
+  (z:∀k:Fin 19590,∀j:Fin (height e (β*2200) k),(R.coeff k).coeff
    (index (W+2200*H) H k j)=0)
-  (fresh:Cap (1048575+e) (W+2200*H+22943*e) R)
+  (fresh:Cap (1048575+e) (W+2200*H+21789*e) R)
   (tc:Truncation (F.coeff 1) R (1048575+e) (W+2200*H) e (β*2200)):
   Cap 1048575 (W+2200*H) R:=by
  by_contra bad
@@ -272,17 +272,17 @@ private theorem clip_abstract (F:K[X][X][X]) (R:K[X][X]) (W H e β:ℕ)
  rw[eq,←c.deg,coeff_natDegree] at zz
  exact leadingCoeff_ne_zero.mpr c.nz zz
 theorem label_clip (F G:K[X][X][X]) (W H e β:ℕ)
-  (lo:1048575*20743≤ W+2200*H) (ep:0< e)
+  (lo:1048575*19589≤ W+2200*H) (ep:0< e)
   (p:Roof F H e β) (R:K[X][X]) (eq:R=F.resultant G 1 2200)
-  (gw:wdeg 1048575 G≤ W+11000*e) (gt:totalDegree G≤11943)
+  (gw:wdeg 1048575 G≤ W+11000*e) (gt:totalDegree G≤10789)
   (old:Cap 1048575 (W+2200*H+11000*e) R)
-  (qd:R.natDegree≤20743)
+  (qd:R.natDegree≤19589)
   (flow0:flow (F.coeff 0) (F.coeff 1) R=0)
-  (z:∀k:Fin 20744,∀j:Fin (height e (β*2200) k),(R.coeff k).coeff
+  (z:∀k:Fin 19590,∀j:Fin (height e (β*2200) k),(R.coeff k).coeff
    (index (W+2200*H) H k j)=0):
   Cap 1048575 (W+2200*H) R:=by
  have w:=raising G W e gw gt
- have fresh:Cap (1048575+e) (W+2200*H+22943*e) R:=by
+ have fresh:Cap (1048575+e) (W+2200*H+21789*e) R:=by
   apply Cap.of_weight
   have d:=weightedSupportDegree_resultant_le F G (1048575+e) _ _ 1 2200 p.fw w (by omega)
   rw[one_mul,one_mul,Nat.add_sub_cancel] at d
@@ -302,7 +302,7 @@ section
 theorem row_zero (Q:Tri K) (E H e β top:ℕ)
   (test:check E H e β top Q=0)
   (zz:∀k i,((Q.coeff k).coeff i).natDegree≤ top)
-  (z:K) (k:Fin 20744) (j:Fin (height e (β*2200) k)):
+  (z:K) (k:Fin 19590) (j:Fin (height e (β*2200) k)):
   ((specialize Q z).coeff k).coeff (index E H k j)=0:=by
  let i:=index E H k j
  have t:(Q.coeff k).coeff i=0:=by
@@ -316,12 +316,12 @@ theorem row_zero (Q:Tri K) (E H e β top:ℕ)
  rw[spec_coeff,coeff_map,t,map_zero]
 end
 theorem clipRaw (F G:ContactPoly (Polynomial K)) (W H e β top:ℕ)
-  (lo:1048575*20743≤ W+2200*H) (m:many F H e β top)
+  (lo:1048575*19589≤ W+2200*H) (m:many F H e β top)
   (lf:F.natDegree≤1) (df:contactDeriv F=0)
   (gs:G.natDegree≤2200) (dg:contactDeriv G=0)
-  (gw:wdeg 1048575 G≤ W+11000*e) (gt:totalDegree G≤11943)
+  (gw:wdeg 1048575 G≤ W+11000*e) (gt:totalDegree G≤10789)
   (Q:Tri K) (eq:Q=F.resultant G 1 2200)
-  (qd:Q.natDegree≤20743)
+  (qd:Q.natDegree≤19589)
   (zz:∀k i,((Q.coeff k).coeff i).natDegree≤ top)
   (old:weightedSupportDegree Q 1048575≤ W+2200*H+11000*e)
   (test:check (W+2200*H) H e β top Q=0):
@@ -333,7 +333,7 @@ theorem clipRaw (F G:ContactPoly (Polynomial K)) (W H e β top:ℕ)
  intro z hz
  have t:=row_zero Q _ _ _ _ _ test zz z
  have c:=spec_cap Q z _ _ old
- have b:(specialize Q z).natDegree≤20743:=natDegree_map_le.trans qd
+ have b:(specialize Q z).natDegree≤19589:=natDegree_map_le.trans qd
  have f:=spec_flow F G 2200 lf gs df dg (by decide) z
  rw[←eq] at f
  exact label_clip (evalZContact F z) (evalZContact G z) W H e β lo (by omega) (g z hz)
@@ -374,7 +374,7 @@ theorem sweep68 [Fintype K] {E:Type} (w W WF s q T J d b e β:ℕ) (bonus:K→�
   (hy:∀i,(y i).natDegree≤ q) (hf:mixed q F≤ H)
   (room:T+s*H+H< Fintype.card K) (tr:t.natDegree< Fintype.card K)
   (size:T+s*H+(J+4*s)*H< S.card) (qh:q≤ H) (sj:s≤ J) (even:s%2=0)
-  (ww:w=1048575) (ss:s=2200) (jj:J=11943)
+  (ww:w=1048575) (ss:s=2200) (jj:J=10789)
   (lo:w*(J+4*s)≤ W+s*(WF-(w-1))) (r:Ready F S (WF-(w-1)) e β):
   ∃A:Global K w (W+11000*e) s q T →ₗ[K] (Rows e (β*2200) (T+s*H)⊕E⊕p.Charge s J (T+s*H) d b→ K),
    ∀u:Global K w (W+11000*e) s q T,totalDegree (source q T u)≤ J →
@@ -459,7 +459,7 @@ theorem capture68
   (size:T+s*H+(J+4*s)*H< S.card) (qh:q≤ H) (sj:s≤ J) (even:s%2=0)
   {A:Type} [Fintype A] (R:Finset I') (high:∀i∈R,h≤ resultantOrder (m i) (k i) s)
   (mov:Travel A F x y R S P₀ t s (J+4*s) w (W+s*(WF-(w-1))) (T+s*H) h bonus)
-  (ww:w=1048575) (ss:s=2200) (jj:J=11943)
+  (ww:w=1048575) (ss:s=2200) (jj:J=10789)
   (lo:w*(J+4*s)≤ W+s*(WF-(w-1))) (r:Ready F S (WF-(w-1)) e β)
   (surplus:(∑ i,Fintype.card (Seeds (m i) s q T)) +
     (∑ r,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H))) +
@@ -531,16 +531,16 @@ namespace Motion68
 open Pole48.Infinity68
 section
 def tester51 (q H e β:ℕ):ℤ:=
- (179787300+4840000*(β:ℤ))*e*(532000000*q+2200*H+1)
+ (167093300+4840000*(β:ℤ))*e*(470000000*q+2200*H+1)
 def taper51 (q H M dt β:ℕ):ℤ:=
- (1-(β:ℤ))*(1658000*dt+4425000*M)*(532000000*q+2200*H+1)
+ (1-(β:ℤ))*(1658000*dt+4425000*M)*(470000000*q+2200*H+1)
 def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
  gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*taper51 q H M dt β-tester51 q H e β
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31233074572440+121297702*n₃+4000000000*o+466426030*d <
- 100000000*t+86273670*n₀+127277740*n₁+643785200*L+229366545*M+170281203*dt+86998*B+
-  (if β=0 then 202837733*e+13910798*dt+37126226*M else 182533673*e)
+ 31328011644436+122886105*n₃+6000000000*o+525468318*d <
+ 100000000*t+43179212*n₀+125922957*n₁+753957200*L+230893104*M+190563209*dt+91946*B+
+  (if β=0 then 226998501*e+15568551*dt+41550565*M else 204274803*e)
 theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
   (hp:0<q) (hl:5*q≤ H) (hi:H≤42*q)
   (p0:0 < margin51 q W WF (5*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β)
@@ -565,7 +565,7 @@ theorem ep51_1_5
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (8000*A48-1+398*(nᵣ:ℤ)+7400*L+2200*n₃+11522*M+8800*dt+B)
+  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+2200*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -583,7 +583,7 @@ theorem ep51_1_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (8000*A48-1+398*(nᵣ:ℤ)+7400*L+2200*n₃+11522*M+8800*dt+B)
+  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+2200*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -603,7 +603,7 @@ theorem ep51_2_5
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (8000*A48-1+398*(nᵣ:ℤ)+7400*L+2200*n₃+11522*M+8800*dt+B)
+  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+2200*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -621,7 +621,7 @@ theorem ep51_2_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (8000*A48-1+398*(nᵣ:ℤ)+7400*L+2200*n₃+11522*M+8800*dt+B)
+  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+2200*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -639,7 +639,7 @@ end
 section
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 def Allowance (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t) (β:ℕ):Prop:=
-  (Fintype.card (p.Charge 2200 11943 (532000000*q+2200*mixed q f.F) 7700 9761):ℤ)
+  (Fintype.card (p.Charge 2200 10789 (470000000*q+2200*mixed q f.F) 7700 9761):ℤ)
    + taper51 q (mixed q f.F) U.card t.natDegree β ≤
    slot q (mixed q f.F) (count f.k 0) U.card t.natDegree
 theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o d e β:ℕ) (bl:β≤1)
@@ -648,8 +648,8 @@ theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o 
   (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card dt B o d e β):
   0< margin51 q ((gate2Weight f U L+8800*dt+B:ℕ):ℤ) f.WF (mixed q f.F)
    (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card nₑ U.card dt o d e β:=by
- have W:((gate2Weight f U L+8800*dt+B:ℕ):ℤ)=8000*A48-1+398*((regular f).card:ℤ)+7400*L+
-   2200*(count f.k 3:ℤ)+11522*U.card+8800*dt+B:=by
+ have W:((gate2Weight f U L+8800*dt+B:ℕ):ℤ)=7200*A48-1+382*((regular f).card:ℤ)+8200*L+
+   2200*(count f.k 3:ℤ)+12322*U.card+8800*dt+B:=by
   have hc:(three f).card=count f.k 3:=rfl
   unfold gate2Weight A48
   omega

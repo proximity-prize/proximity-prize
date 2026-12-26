@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.WallPrice64
+import ProximityPrize.SubmissionBinaryLower.PayD53
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
 
 set_option linter.all false

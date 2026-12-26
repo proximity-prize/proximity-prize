@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.BetaLocal64u2x8hi
+import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
 
 set_option linter.all false
 
@@ -26,163 +26,169 @@ private theorem highFee3Q64 {l:ℕ} {a H ρ τ y t φ:ℤ} (big:8≤τ)
  unfold levelBudget64 at q
  omega
 theorem cu3x64hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 820235*(a%2)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ+7150963+148118*i+912788*m:=by
+ (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
+ 820235*(a%2)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ+7150963+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
  have hy:=s.node (by decide)
- have f:=s.fl (by omega)
+ have f:=s.fl (by clear * - jl;omega)
  have pl:=f.u jl
  have weak:-1≤φ:=by clear * - pl;omega
  by_cases zero:τ=0
  · subst τ;grind -ring (liaSteps:=30000)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
+ have az:=f.az (by clear * - jl;omega)
+ have sz:=f.sz (by clear * - jl;omega)
+ have rz:=f.rz (by clear * - jl;omega)
  have big:64≤τ:=by clear * - dv ht zero;omega
- rw[ite_eq_left (by omega:0<τ)] at hy
+ rw[ite_eq_left (by clear * - big;omega:0<τ)] at hy
  rcases pol with ⟨z,_⟩|⟨_,pol⟩
- · omega
- have law:=s.law64 (by omega) (by omega)
+ · exact False.elim (zero z)
+ have law:=s.law64 (by clear * - jl;omega) (by clear * - big;omega)
  have ht0:0≤t:=by clear * - tt ha mh hy;omega
- have dd:-12≤8*a+20*ρ-8*τ:=by omega
- have py:0≤y:=by omega
- have yy:y≤1:=by omega
- have paid:=shortFee3Q64 (by omega) ha ht0 py yy dd (law.three jl)
+ have dd:-12≤8*a+20*ρ-8*τ:=by clear * - d;omega
+ have py:0≤y:=by clear * - hy;omega
+ have yy:y≤1:=by clear * - hy;omega
+ have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have hh:=highFee3Q64 (by omega) ha tt (by omega) py yy dd law (by omega)
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+  clear * - paid;omega
+ have hh:=clip68 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole
  by_contra! no
  have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-  clear * - ha tt mh hn mn hy weak no hh big d pol
-  omega
+  clear * - ha tt mh hn mn hy weak no hh big d pol paid
+  rcases hh with h|h|h|h|h <;> omega
  clear * - ha tt mh hn mn hy weak no big d pol ab paid
  omega
 theorem cu3x64hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 820235*(a%2)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ+3537954+148118*i+912788*m:=by
+ (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
+ 820235*(a%2)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ+3537954+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
  have pay:=s.one rfl
  have hy:=s.node (by decide)
- have f:=s.fl (by omega)
+ have f:=s.fl (by clear * - jl;omega)
  have pl:=f.u jl
  have weak:-1≤φ:=by clear * - pl;omega
  by_cases zero:τ=0
  · subst τ;grind -ring (liaSteps:=30000)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
+ have az:=f.az (by clear * - jl;omega)
+ have sz:=f.sz (by clear * - jl;omega)
+ have rz:=f.rz (by clear * - jl;omega)
  have big:64≤τ:=by clear * - dv ht zero;omega
- rw[ite_eq_left (by omega:0<τ)] at hy
+ rw[ite_eq_left (by clear * - big;omega:0<τ)] at hy
  rcases pol with ⟨z,_⟩|⟨_,pol⟩
- · omega
- have law:=s.law64 (by omega) (by omega)
+ · exact False.elim (zero z)
+ have law:=s.law64 (by clear * - jl;omega) (by clear * - big;omega)
  have ht0:0≤t:=by clear * - tt ha mh hy;omega
- have dd:-12≤8*a+20*ρ-8*τ:=by omega
- have py:0≤y:=by omega
- have yy:y≤1:=by omega
- have paid:=shortFee3Q64 (by omega) ha ht0 py yy dd (law.three jl)
+ have dd:-12≤8*a+20*ρ-8*τ:=by clear * - d;omega
+ have py:0≤y:=by clear * - hy;omega
+ have yy:y≤1:=by clear * - hy;omega
+ have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have hh:=highFee3Q64 (by omega) ha tt (by omega) py yy dd law (by omega)
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+  clear * - paid;omega
+ have hh:=clip68 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole
  by_contra! no
  have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-  clear * - ha tt mh hn mn hy weak no hh big d pol
-  omega
+  clear * - ha tt mh hn mn hy weak no hh big d pol paid
+  rcases hh with h|h|h|h|h <;> omega
  by_cases de:8*a+20*ρ-8*τ= -8
  · have hH:=(pos de).2
-   have hard:=s.hard (by omega) (by omega) (by omega)
+   have hard:=s.hard (by clear * - jl;omega) (by clear * - big;omega) (by clear * - de;omega)
    have st:2≤a→3≤t→3*t+(a+y+ρ-2*τ)≤4:=by
     intro aa th
     by_contra! n
-    apply law.stop3 (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy hH;omega)
+    apply law.stop3 (by clear * - jl;omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy hH;omega)
        (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th (by unfold root1;clear * - n az sz;omega)
     unfold levelBudget64
     clear * - de aa th big hy
     omega
-   have top:τ≤447:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st big;omega
-   have vals:τ=64∨τ=128∨τ=192∨τ=256∨τ=320∨τ=384:=by clear * - top big dv;omega
+   have claim:=hard.tip (by omega)
    have he:=hard.third jl
    unfold root2 root1 at he
-   have odd:=hard.odd (by omega)
+   have odd:=hard.odd (by clear * - jl;omega)
    unfold root1 at odd
-   rcases vals with rfl|rfl|rfl|rfl|rfl|rfl
-   · have am:a≤21:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=3:=by clear * - de az hy;omega
-     have span:a=3∨a=13:=by clear * - am ha res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl odd he pay rz
+   have lowt:3*a≤2*t+4:=by clear * - tt hH de hy ab;omega
+   have left:τ=64∨70500*τ≤217050*a+1532880:=by
+    by_cases sm:τ=64
+    ·exact Or.inl sm
+    right
+    have up:128≤τ:=by clear * - sm big dv;omega
+    clear * - ha tt hn mn hy no lowt paid de up hH
+    rcases paid with h|h <;> omega
+   have right:51*a≤16*τ+94:=by clear * - st de big lowt hy;omega
+   have pat:(τ-a-1)%10=0:=by clear * - de az hy dv;omega
+   have lim:τ<896:=by clear * - left right;omega
+   have vals:τ=64∨τ=128∨τ=192∨τ=256∨τ=320∨τ=384∨τ=448∨τ=512∨τ=576∨τ=640∨τ=704∨τ=768∨τ=832:=by clear * - dv big lim;omega
+   rcases vals with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   · have span:a=3∨a=13:=by clear * - ha right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
      rcases span with rfl|rfl <;> omega
-   · have am:35≤a∧a≤42:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=7:=by clear * - de az hy;omega
-     have span:a=37:=by clear * - am res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl odd he pay rz
-     rcases span with rfl;omega
-   · have am:56≤a∧a≤62:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=1:=by clear * - de az hy;omega
-     have span:a=61:=by clear * - am res;omega
-     have stop: t≤90:=by
-       by_cases yes:3≤t
-       · have h:=st (by omega) yes
-         clear * - h span de hy sz
-         omega
-       omega
-     have tip:=hard.tip (by omega) (by omega)
-       (by clear * - span stop;omega) (by clear * - span hy de;omega)
-     clear * - tip span ha tt mh hn mn hy weak no ab paid hH de st sz pl odd he pay rz
-     rcases span with rfl;omega
-   · have am:77≤a∧a≤82:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=5:=by clear * - de az hy;omega
-     clear * - am res;omega
-   · have am:99≤a∧a≤102:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=9:=by clear * - de az hy;omega
-     have span:a=99:=by clear * - am res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl odd he pay rz
-     rcases span with rfl;omega
-   · have am:120≤a∧a≤122:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=3:=by clear * - de az hy;omega
-     clear * - am res;omega
+   · have span:a=37:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · have span:a=61:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · clear * - left right pat;omega
+   · have span:a=99:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
+   · have span:a=161:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
  have ge8: -4≤8*a+20*ρ-8*τ:=by clear * - d de;omega
  clear * - ha tt mh hn mn hy weak no big ge8 pol ab paid
  omega
 theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 820235*(a%2)+(if 1≤a then 72680 else 0)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ+148118*i+912788*m:=by
+ (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
+ 820235*(a%2)+(if 1≤a then 72680 else 0)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
  have pay:=s.two rfl
  have hy:=s.node (by decide)
- have f:=s.fl (by omega)
+ have f:=s.fl (by clear * - jl;omega)
  have pl:=f.u jl
  have weak:-1≤φ:=by clear * - pl;omega
  by_cases zero:τ=0
  · subst τ;grind -ring (liaSteps:=30000)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
+ have az:=f.az (by clear * - jl;omega)
+ have sz:=f.sz (by clear * - jl;omega)
+ have rz:=f.rz (by clear * - jl;omega)
  have big:64≤τ:=by clear * - dv ht zero;omega
- rw[ite_eq_left (by omega:0<τ)] at hy
+ rw[ite_eq_left (by clear * - big;omega:0<τ)] at hy
  rcases pol with ⟨z,_⟩|⟨_,pol⟩
- · omega
- have law:=s.law64 (by omega) (by omega)
+ · exact False.elim (zero z)
+ have law:=s.law64 (by clear * - jl;omega) (by clear * - big;omega)
  have ht0:0≤t:=by clear * - tt ha mh hy;omega
- have dd:-12≤8*a+20*ρ-8*τ:=by omega
- have py:0≤y:=by omega
- have yy:y≤1:=by omega
- have paid:=shortFee3Q64 (by omega) ha ht0 py yy dd (law.three jl)
+ have dd:-12≤8*a+20*ρ-8*τ:=by clear * - d;omega
+ have py:0≤y:=by clear * - hy;omega
+ have yy:y≤1:=by clear * - hy;omega
+ have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have hh:=highFee3Q64 (by omega) ha tt (by omega) py yy dd law (by omega)
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+  clear * - paid;omega
+ have hh:=clip68 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole
  by_contra! no
  have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-  clear * - ha tt mh hn mn hy weak no hh big d pol
-  omega
+  clear * - ha tt mh hn mn hy weak no hh big d pol paid
+  rcases hh with h|h|h|h|h <;> omega
  by_cases de:8*a+20*ρ-8*τ= 0
- · have hH:=(pos de).1 (by omega)
-   have hard:=s.hard (by omega) (by omega) (by omega)
+ · have hH:=(pos de).1 (by clear * - big;omega)
+   have hard:=s.hard (by clear * - jl;omega) (by clear * - big;omega) (by clear * - de;omega)
    have st:2≤a→3≤t→3*t+(a+y+ρ-2*τ)≤4:=by
     intro aa th
-    have q:=hard.plus (by omega) aa th
+    have q:=hard.plus (by clear * - jl;omega) aa th
     unfold root1 at q
     clear * - q aa az sz
     omega
@@ -190,159 +196,176 @@ theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      by_cases z:a=0
      · exact Or.inl z
      exact Or.inr (pay (by omega) (by omega) (by omega))
-   have top:τ≤447:=by
-     clear * - ha tt mh hn mn hy weak no ab paid hH de st big charge
-     rcases charge with z|credit
-     · subst a;omega
-     omega
-   have vals:τ=64∨τ=128∨τ=192∨τ=256∨τ=320∨τ=384:=by clear * - top big dv;omega
+   have claim:=hard.tip (by omega)
    have he:=hard.third jl
    unfold root2 root1 at he
-   have odd:=hard.odd (by omega)
+   have odd:=hard.odd (by clear * - jl;omega)
    unfold root1 at odd
-   rcases vals with rfl|rfl|rfl|rfl|rfl|rfl
-   · have am:15≤a∧a≤23:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=9:=by clear * - de az hy;omega
-     have span:a=19:=by clear * - am res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl odd he pay rz
-     rcases span with rfl;omega
-   · have am:36≤a∧a≤43:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=3:=by clear * - de az hy;omega
-     have span:a=43:=by clear * - am res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl odd he pay rz
-     rcases span with rfl;omega
-   · have am:57≤a∧a≤63:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=7:=by clear * - de az hy;omega
-     have span:a=57:=by clear * - am res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl odd he pay rz
-     rcases span with rfl;omega
-   · have am:78≤a∧a≤83:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=1:=by clear * - de az hy;omega
-     have span:a=81:=by clear * - am res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl odd he pay rz
-     rcases span with rfl;omega
-   · have am:100≤a∧a≤103:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=5:=by clear * - de az hy;omega
-     clear * - am res;omega
-   · have am:121≤a∧a≤123:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=9:=by clear * - de az hy;omega
-     clear * - am res;omega
+   have lowt:3*a≤2*t+8:=by clear * - tt hH de hy ab;omega
+   have left:70500*τ≤217050*a+1365114:=by
+    clear * - ha tt hn mn hy no lowt paid de big hH
+    rcases paid with h|h <;> omega
+   have right:51*a≤16*τ+150:=by clear * - st de big lowt hy;omega
+   have pat:(τ-a-5)%10=0:=by clear * - de az hy dv;omega
+   have lim:τ<896:=by clear * - left right;omega
+   have vals:τ=64∨τ=128∨τ=192∨τ=256∨τ=320∨τ=384∨τ=448∨τ=512∨τ=576∨τ=640∨τ=704∨τ=768∨τ=832:=by clear * - dv big lim;omega
+   rcases vals with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   · have span:a=19:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · have span:a=43:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · have span:a=57:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · have span:a=81:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · clear * - left right pat;omega
+   · have span:a=119:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · have span:a=143:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · clear * - left right pat;omega
+   · have span:a=181:=by clear * - left right pat;omega
+     clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
+     subst a;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
  have ge16: 4≤8*a+20*ρ-8*τ:=by clear * - d de;omega
  clear * - ha tt mh hn mn hy weak no big ge16 pol ab paid
  omega
 theorem cu3x64hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 820235*(a%2)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ-3881740:=by
+ (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
+ 820235*(a%2)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ-3881740:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
  have hy:=s.node (by decide)
- have f:=s.fl (by omega)
+ have f:=s.fl (by clear * - jl;omega)
  have pl:=f.u jl
  have weak:-1≤φ:=by clear * - pl;omega
  by_cases zero:τ=0
  · subst τ;grind -ring (liaSteps:=30000)
  have big:64≤τ:=by clear * - dv ht zero;omega
- rw[ite_eq_left (by omega:0<τ)] at hy
+ rw[ite_eq_left (by clear * - big;omega:0<τ)] at hy
  have pol:=sim
- have law:=s.law64 (by omega) (by omega)
+ have law:=s.law64 (by clear * - jl;omega) (by clear * - big;omega)
  have ht0:0≤t:=by clear * - tt ha mh hy;omega
- have dd:-12≤8*a+20*ρ-8*τ:=by omega
- have py:0≤y:=by omega
- have yy:y≤1:=by omega
- have paid:=shortFee3Q64 (by omega) ha ht0 py yy dd (law.three jl)
+ have dd:-12≤8*a+20*ρ-8*τ:=by clear * - d;omega
+ have py:0≤y:=by clear * - hy;omega
+ have yy:y≤1:=by clear * - hy;omega
+ have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have hh:=highFee3Q64 (by omega) ha tt (by omega) py yy dd law (by omega)
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+  clear * - paid;omega
+ have hh:=clip68 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole
  by_contra! no
  have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-  clear * - ha tt mh hn mn hy weak no hh big d pol
-  omega
+  clear * - ha tt mh hn mn hy weak no hh big d pol paid
+  rcases hh with h|h|h|h|h <;> omega
  clear * - ha tt mh hn mn hy weak no big d pol ab paid
  omega
 theorem cu3x64hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 820235*(a%2)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ:=by
+ (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
+ 820235*(a%2)≤500700*(8*a+20*ρ-8*τ)+158300*H-163900*a+445000*y-45500*τ+290000*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
  obtain ⟨_,_,ext0,ext1,ext2,_⟩:=s.extra rfl
- have f:=s.fl (by omega)
+ have f:=s.fl (by clear * - jl;omega)
  have pl:=f.u jl
  have weak:-1≤φ:=by clear * - pl;omega
  by_cases zero:τ=0
- · subst τ;grind -ring (liaSteps:=30000)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
+ · subst τ
+   unfold Pole65 at pole
+   by_cases dd:8*a+20*ρ=0
+   ·have azero:a=0:=ext0 (by omega) rfl
+    subst a
+    have rz0:ρ=0:=by omega
+    subst ρ
+    clear * - pl tt mh yl yh
+    by_cases z:H=0
+    ·have tq:t=0:=by omega
+     subst t;omega
+    ·omega
+   clear * - dd d ha pole mh pol weak yl yh
+   by_cases enough:8≤8*a+20*ρ
+   ·omega
+   have d4:8*a+20*ρ=4:=by clear * - d dd enough;omega
+   rcases pol with sm|sm
+   ·have a3:a=3:=by clear * - d4 sm yh ha;omega
+    omega
+   ·omega
+ have az:=f.az (by clear * - jl;omega)
+ have sz:=f.sz (by clear * - jl;omega)
+ have rz:=f.rz (by clear * - jl;omega)
  have extra:=s.extra rfl
  have big:64≤τ:=by clear * - dv ht zero;omega
- have hy:=yu (by omega)
- have law:=s.law64 (by omega) (by omega)
+ have hy:=yu (by clear * - big;omega)
+ have law:=s.law64 (by clear * - jl;omega) (by clear * - big;omega)
  have ht0:0≤t:=by clear * - tt ha mh hy;omega
- have dd:-12≤8*a+20*ρ-8*τ:=by omega
- have py:0≤y:=by omega
- have yy:y≤1:=by omega
- have paid:=shortFee3Q64 (by omega) ha ht0 py yy dd (law.three jl)
+ have dd:-12≤8*a+20*ρ-8*τ:=by clear * - d;omega
+ have py:0≤y:=by clear * - hy;omega
+ have yy:y≤1:=by clear * - hy;omega
+ have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have hh:=highFee3Q64 (by omega) ha tt (by omega) py yy dd law (by omega)
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+  clear * - paid;omega
+ have hh:=clip68 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole
  by_contra! no
  have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-  clear * - ha tt mh hn mn hy weak no hh big d pol
-  omega
+  clear * - ha tt mh hn mn hy weak no hh big d pol paid
+  rcases hh with h|h|h|h|h <;> omega
  by_cases de:8*a+20*ρ-8*τ= 0
- · have hH:=(pos (by omega) de).1
+ · have hH:=(pos (by clear * - big;omega) de).1
    have st:2≤a→3≤t→3*t+(a+y+ρ-2*τ)≤4:=by
     intro aa th
     by_contra! n
-    apply law.stop3 (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy hH;omega)
+    apply law.stop3 (by clear * - jl;omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy hH;omega)
        (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th (by unfold root1;clear * - n az sz;omega)
     unfold levelBudget64
     clear * - de aa th big hy
     omega
-   have top:τ≤383:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st big;omega
-   have vals:τ=64∨τ=128∨τ=192∨τ=256∨τ=320:=by clear * - top big dv;omega
-   rcases vals with rfl|rfl|rfl|rfl|rfl
-   · have am:a≤21:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=4:=by clear * - de az hy;omega
-     have span:a=4∨a=14:=by clear * - am ha res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl rz
-     rcases span with rfl|rfl <;> omega
-   · have am:36≤a∧a≤41:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=8:=by clear * - de az hy;omega
-     have span:a=38:=by clear * - am res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl rz
-     rcases span with rfl;omega
-   · have am:57≤a∧a≤61:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=2:=by clear * - de az hy;omega
-     clear * - am res;omega
-   · have am:79≤a∧a≤81:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=6:=by clear * - de az hy;omega
-     clear * - am res;omega
-   · have am:100≤a∧a≤101:=by clear * - ha tt mh hn mn hy weak no ab paid hH de st;omega
-     have res:a%10=0:=by clear * - de az hy;omega
-     have span:a=100:=by clear * - am res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de st sz pl rz
-     rcases span with rfl;omega
+   have par:a%2=0:=by clear * - de az hy dv;omega
+   have lowt:3*a≤2*t+2:=by clear * - tt hH de hy ab;omega
+   have left:70500*τ≤217050*a+389099:=by
+    clear * - ha tt hn mn hy no lowt paid de big hH par
+    rcases paid with h|h <;> omega
+   have right:51*a≤16*τ+70:=by clear * - st de big lowt hy;omega
+   have pat:(τ-a-0)%10=0:=by clear * - de az hy dv;omega
+   have lim:τ<320:=by clear * - left right;omega
+   have vals:τ=64∨τ=128∨τ=192∨τ=256:=by clear * - dv big lim;omega
+   rcases vals with rfl|rfl|rfl|rfl
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
+   · clear * - left right pat;omega
  have ge16: 4≤8*a+20*ρ-8*τ:=by clear * - d de;omega
  clear * - ha tt mh hn mn hy weak no big ge16 pol ab paid
  omega
 theorem certu3x64hi {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=3):
- Check ⟨500000,165000,-165000,445000,-45700,0,290000⟩ tall h l:=by
- intro k a H ρ τ y t φ i m row dv
+ CheckCut65 ⟨500700,158300,-163900,445000,-45500,0,290000⟩ tall h l:=by
+ intro k a H ρ τ y t φ i m row dv pole
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=dvd_trans level dv
  interval_cases k
- ·have c:=cu3x64hi_0 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=cu3x64hi_1 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=cu3x64hi_2 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=cu3x64hi_3 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=cu3x64hi_4 row dw jl;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=cu3x64hi_0 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=cu3x64hi_1 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=cu3x64hi_2 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=cu3x64hi_3 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=cu3x64hi_4 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
 theorem payu3x64hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
+ (invoice:∀ (p:Mix) (r:Rate),CheckCut65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:64∣h) (jl:l=3):
- Rate.paid tall 4045636 W n0 n1 v den E i m:=by
+ Rate.paid tall 4050754 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu3x64hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

@@ -43,7 +43,7 @@ theorem cross_zero_proportional (A:NativeAlphaData s p q R T)
  have gn:g≠0:=fun z=> B.den_ne (by rw[hg,z,mul_zero])
  have gd:g.natDegree=0:=by
   rw[hg,natDegree_mul A.layer.den_ne gn] at deg
-  omega
+  clear * - deg;omega
  let k:=g.coeff 0
  have gc:g=C k:=eq_C_of_natDegree_eq_zero gd
  have kn:k≠0:=fun z=> gn (by rw[gc,z,map_zero])
@@ -87,7 +87,7 @@ theorem second_phi_cross_zero_infinity (A:NativeAlphaData s p q R T)
   (r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
   (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
   -2*spatialDegree (A.secondPhi B)=
@@ -218,7 +218,7 @@ theorem native_alpha_companion_order_rows66 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -404,13 +404,13 @@ theorem native_alpha_companion_order_rows66 {D:KerD45Data} {s:KerD45Syzygy D}
   intro en iz ao j ho jm
   by_contra! large
   have hn:ord x b=1+4*j:=by unfold h at ho;clear * - en ho;omega
-  obtain ⟨vn,vo⟩:=positive (by omega)
+  obtain ⟨vn,vo⟩:=positive (by clear * - large;omega)
   change V≠0 at vn
   change ord x V=e-i-m at vo
   have even:(2-m)%2=0:=by
    by_cases mx:m=2
    ·rw[mx];decide
-   have hh:=parity37 (by omega) (by clear * - en iz ao mx large;omega)
+   have hh:=parity37 (by clear * - large;omega) (by clear * - en iz ao mx large;omega)
    clear * - en iz ao hh;omega
   refine simple_zero_order66 x (m:=m) (j:=j) aN bN MN Rne vn Hnorm Hform ao hn
    (me.trans en) (by clear * - en iz vo;omega) ?_ jm even
@@ -491,7 +491,7 @@ theorem native_alpha_companion_order_rows40 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -530,7 +530,7 @@ theorem native_alpha_companion_order_rows {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -578,7 +578,7 @@ theorem tiny_determinant6430 {D:KerD45Data} (s:KerD45Syzygy D)
   have three:D.k j=3:=(Finset.mem_filter.mp hj).2
   have lead:=(B6407HighThreeProfile.order_three_fibre j three (primitive j)).2.2.2
   rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective,lead] at a
-  omega
+  clear * - a;omega
  have kn:=(_root_.map_ne_zero ext).mpr (native_determinant_nonzero s p q r p2 q2 r2)
  have un:=(_root_.map_ne_zero ext).mpr (native_shifted_quotient_nonzero s p0 q r q2 r2)
  have zn:=(_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr locator_structure.2.1))
@@ -602,7 +602,7 @@ theorem native_alpha_nonzero_phi_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<512401)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):

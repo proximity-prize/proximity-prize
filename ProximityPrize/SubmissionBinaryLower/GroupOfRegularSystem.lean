@@ -550,9 +550,130 @@ noncomputable def tight_equations (F : ContactPoly (Polynomial K)) (x : K) (y : 
  toFun u r := c3 (phi F x y u) (2 * r.1.1.val) (start m s r.1.1 + r.1.2.val) r.2.val
  map_add' u v := by funext r; simp only [phi_add, c3_add, Pi.add_apply]
  map_smul' c u := by funext r; simp only [phi_smul, c3_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+theorem tight_tests_zero (F : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (m b J H : ℕ)
+  (hw : 0 < w) (hy : y.natDegree ≤ q) (hf : mixed q F ≤ H) (u : Global K w W s q T)
+  (hu : tight_equations F x y m b J (T + s * H) u = 0)
+  (i j : ℕ) (hi : i < b) (low : 2 * m + 3 * s ≤ 2 * i + j) (high : j ≤ J + 4 * s) :
+  ((phi F x y u).coeff j).coeff (2 * i) = 0 := by
+ ext l
+ have hlow : start m s i ≤ j := by unfold start; omega
+ have hj : j - start m s i < J + 4 * s - start m s i + 1 := by omega
+ by_cases hl : l < T + s * H + 1 - q * j
+ · have hst : start m s i + (j - start m s i) = j := Nat.add_sub_of_le hlow
+   have hz := congrFun hu (⟨⟨⟨i, hi⟩, ⟨j - start m s i, hj⟩⟩, ⟨l, by simpa only [hst] using hl⟩⟩ :
+     TightTests m s b J q (T + s * H))
+   change (((phi F x y u).coeff (start m s i + (j - start m s i))).coeff (2 * i)).coeff l = 0 at hz
+   simpa only [hst, coeff_zero] using hz
+ · rw [coeff_zero]
+   by_contra hn
+   have hr := resultant_weight F (source q T u) q H T s hf (source_bounds hw u).2.2.2
+   have hwgt := P64C6Weights.lineShift_weight _ x y q (T + s * H) hr hy (2 * i) j l hn
+   simp only [zero_mul, zero_add, one_mul] at hwgt
+   omega
 def tightRegJSum6 (m s b J : ℕ) : ℕ :=
   let L0 := J + s - 2 * m + 1
   3 * b * L0 * (J + 2 * m + 7 * s) + 3 * b * (b - 1) * (4 * m + 6 * s - 1) - 2 * b * (b - 1) * (2 * b - 1)
+private lemma sum_range_add_id (a L : ℕ) :
+  2 * ∑ t ∈ Finset.range L, (a + t) = L * (2 * a + L - 1) := by
+ induction L with
+ | zero => simp
+ | succ k ih =>
+   rw [Finset.sum_range_succ, Nat.mul_add, ih]
+   cases k with
+   | zero => simp
+   | succ k' =>
+     have h1 : 2 * a + (k' + 1) - 1 = 2 * a + k' := by omega
+     have h2 : 2 * a + (k' + 1 + 1) - 1 = 2 * a + k' + 1 := by omega
+     rw [h1, h2]
+     ring
+private lemma sum_tight_j_layers (m s b J : ℕ) (hm : 2 * m ≤ J + s) (hb : b ≤ m) :
+  6 * ∑ i ∈ Finset.range b, ∑ t ∈ Finset.range (J + 4 * s - start m s i + 1), (start m s i + t) =
+    tightRegJSum6 m s b J := by
+ induction b with
+ | zero => simp [tightRegJSum6]
+ | succ k ih =>
+   have hk : k ≤ m := by omega
+   rw [Finset.sum_range_succ, Nat.mul_add, ih hk]
+   have h1 := sum_range_add_id (start m s k) (J + 4 * s - start m s k + 1)
+   have hst : start m s k = 2 * m + 3 * s - 2 * k := rfl
+   have hle1 : 2 * k ≤ 2 * m + 3 * s := by omega
+   have hle2 : start m s k ≤ J + 4 * s := by omega
+   have hrow : 6 * ∑ t ∈ Finset.range (J + 4 * s - start m s k + 1), (start m s k + t) =
+     3 * (J + 4 * s - start m s k + 1) * (start m s k + (J + 4 * s)) := by
+    have : 2 * start m s k + (J + 4 * s - start m s k + 1) - 1 = start m s k + (J + 4 * s) := by omega
+    rw [this] at h1
+    linarith
+   rw [hrow]
+   unfold tightRegJSum6
+   dsimp only
+   have hsub1 : (k + 1) - 1 = k := by omega
+   have hL0 : J + s - 2 * m + 1 + 2 * k = J + 4 * s - start m s k + 1 := by omega
+   have hsum : J + 2 * m + 7 * s - 2 * k = start m s k + (J + 4 * s) := by omega
+   cases k with
+   | zero =>
+     simp only [Nat.zero_sub, Nat.mul_zero, Nat.zero_mul, Nat.add_zero, Nat.sub_zero,
+       Nat.zero_add, Nat.mul_one] at hL0 hsum ⊢
+     rw [← hL0, ← hsum, Nat.sub_zero]
+     ring
+   | succ k' =>
+     have hsub_ge : 2 * (k' + 1) * ((k' + 1) - 1) * (2 * (k' + 1) - 1) ≤
+       3 * (k' + 1) * (J + s - 2 * m + 1) * (J + 2 * m + 7 * s) +
+       3 * (k' + 1) * ((k' + 1) - 1) * (4 * m + 6 * s - 1) := by
+      have h4m : 2 * (k' + 1) - 1 ≤ 4 * m + 6 * s - 1 := by omega
+      have hle : 2 * (k' + 1) * ((k' + 1) - 1) * (2 * (k' + 1) - 1) ≤
+        3 * (k' + 1) * ((k' + 1) - 1) * (4 * m + 6 * s - 1) := by
+       gcongr; norm_num
+      omega
+     have hsub_ge2 : 2 * (k' + 1 + 1) * (k' + 1) * (2 * (k' + 1 + 1) - 1) ≤
+       3 * (k' + 1 + 1) * (J + s - 2 * m + 1) * (J + 2 * m + 7 * s) +
+       3 * (k' + 1 + 1) * (k' + 1) * (4 * m + 6 * s - 1) := by
+      have h4m : 2 * (k' + 1 + 1) - 1 ≤ 4 * m + 6 * s - 1 := by omega
+      have hle : 2 * (k' + 1 + 1) * (k' + 1) * (2 * (k' + 1 + 1) - 1) ≤
+        3 * (k' + 1 + 1) * (k' + 1) * (4 * m + 6 * s - 1) := by
+       gcongr; norm_num
+      omega
+     have h1m : 1 ≤ 4 * m + 6 * s := by omega
+     have h2k : 2 * (k' + 1) ≤ J + 2 * m + 7 * s := by omega
+     rw [← hL0, ← hsum, hsub1]
+     zify [hsub_ge, hsub_ge2, h1m, h2k, hm]
+     have hks1 : ((k' + 1 - 1 : ℕ) : ℤ) = k' := by omega
+     have hks2 : ((2 * (k' + 1) - 1 : ℕ) : ℤ) = 2 * k' + 1 := by omega
+     have hks3 : ((2 * (k' + 1 + 1) - 1 : ℕ) : ℤ) = 2 * k' + 3 := by omega
+     rw [hks1, hks2, hks3]
+     ring
+theorem card_tight_tests (m s b J q cap : ℕ) (hm : 2 * m ≤ J + s) (hb : b ≤ m)
+  (hcap : q * (J + 4 * s) ≤ cap + 1) :
+  6 * Fintype.card (TightTests m s b J q cap) + q * tightRegJSum6 m s b J =
+    6 * ((b * (J + s - 2 * m + 1) + b * (b - 1)) * (cap + 1)) := by
+ rw [Fintype.card_sigma]
+ simp only [Fintype.card_fin]
+ rw [Fintype.sum_sigma]
+ have hsplit :
+   (∑ i : Fin b, ∑ t : Fin (J + 4 * s - start m s i + 1), (cap + 1 - q * (start m s i + t))) +
+   q * (∑ i : Fin b, ∑ t : Fin (J + 4 * s - start m s i + 1), (start m s i + t)) =
+   (∑ i : Fin b, ∑ _t : Fin (J + 4 * s - start m s i + 1), (cap + 1)) := by
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl; intro i _
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl; intro t _
+  have hlt : start m s i + t.val ≤ J + 4 * s := by have := t.isLt; unfold start at *; omega
+  have hqle : q * (start m s i + t.val) ≤ cap + 1 := (Nat.mul_le_mul_left q hlt).trans hcap
+  omega
+ have htot : (∑ i : Fin b, ∑ _t : Fin (J + 4 * s - start m s i + 1), (cap + 1)) =
+   (b * (J + s - 2 * m + 1) + b * (b - 1)) * (cap + 1) := by
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, ← Finset.sum_mul]
+  rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => J + 4 * s - start m s i + 1) b]
+  change (∑ i ∈ Finset.range b, (J + 4 * s - (2 * m + 3 * s - 2 * i) + 1)) * (cap + 1) = _
+  rw [B6402QuotientDimension.regular_layers J s m b hm hb]
+ have hjsum : (∑ i : Fin b, ∑ t : Fin (J + 4 * s - start m s i + 1), (start m s i + t)) =
+   ∑ i ∈ Finset.range b, ∑ t ∈ Finset.range (J + 4 * s - start m s i + 1), (start m s i + t) := by
+  rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => ∑ t : Fin (J + 4 * s - start m s i + 1), (start m s i + t)) b]
+  apply Finset.sum_congr rfl; intro i _
+  exact Fin.sum_univ_eq_sum_range (fun t : ℕ => start m s i + t) _
+ have h6 := congrArg (6 * ·) hsplit
+ rw [Nat.mul_add, htot, hjsum, ← Nat.mul_assoc, Nat.mul_comm 6 q, Nat.mul_assoc,
+   sum_tight_j_layers m s b J hm hb] at h6
+ exact h6
 end ProximityPrize.SubmissionBinaryLower.B6402RegularSystem
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6402ExceptionalInterpolation

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthShiftRatio47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthVAB47
 
 set_option linter.all false
 

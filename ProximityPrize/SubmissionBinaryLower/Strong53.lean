@@ -378,17 +378,17 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
   by_cases large:31000 ≤ yDegree (terminalCoordinates A B r)
   ·right
    refine ⟨large,?_⟩
-   exact row 10012 (-2040) 11065 4823 4468 7857 5177 359 1075 (by decide) (by decide)
+   exact row 11775 0 10939 4766 4413 7766 5119 354 1059 (by decide) (by decide)
      0 0 (fun _=>by simp)
-     (fun st=>by simpa only[sub_eq_add_neg,neg_mul] using AstraLog6430.evenHigh16_64 (P:=16) rfl st)
+     (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using AstraLog6430.evenHigh16_70 (P:=16) rfl st)
   left
   refine ⟨le_of_not_ge large,?_⟩
   have num:2^4*J.natDegree=524288+B.den.natDegree:=by
    have d:=(A.second_G_degree B input.bn input.width).2
    rw[gPow,natDegree_pow] at d
    exact d
-  refine row 10140 (-1116) 10916 4635 4046 2965 5224 747 1768 (by decide) (by decide)
-    3281 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul] using AstraLog6430.evenLow16_64 (P:=16) rfl st)
+  refine row 11472 0 11038 4829 4204 3354 5454 967 1875 (by decide) (by decide)
+    4038 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using AstraLog6430.evenLow16_70 (P:=16) rfl st)
   intro sites
   rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at large ⊢
   rcases B6444Jet.joint16_67 A B J e Jn en gPow dPow num sites with high|low

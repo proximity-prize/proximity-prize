@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.BetaInfinity48
+import ProximityPrize.SubmissionBinaryLower.CpNative60
 
 set_option linter.all false
 
@@ -257,6 +257,20 @@ structure Floor60 (j:ℕ) (z t φ:ℤ):Prop where
  u:j=3→ -((((z+t)/2+t)/2)%2)≤φ
  uz:4≤ j→(((z+t)/2+t)/2)%2=0
  end0:j=4→φ=0
+/-- The lower bound and its parity improvement are uniform over the first
+three levels. The local site estimates only need these two consequences. -/
+theorem Floor60.pair68 {j : ℕ} {z t φ : ℤ} (f : Floor60 j z t φ) (hj : j ≤ 2) :
+    -1 ≤ φ ∧ (z % 2 = 0 → (z + t) % 4 = 0 → 0 ≤ φ) := by
+  have a := f.a
+  have s := f.s
+  have r := f.r
+  constructor
+  · omega
+  · intro hz ht
+    omega
+
+theorem floor_cases68 {j : ℕ} (hj : 1 ≤ j ∧ j ≤ 2) : j = 1 ∨ j = 2 := by omega
+
 theorem Tape.fl (D:Tape A T) (h:At x A z) (p:At x T t):
  Floor60 D.j z t (D.fee x):=by
  have hR (m:2≤D.j):At x D.R ((z+t)/2):=by
@@ -522,7 +536,7 @@ structure Site (k l:ℕ) (a H ρ τ y t φ i m:ℤ):Prop where
     -(a+y+ρ-2*τ)≤φ∨t+(a+y+ρ-2*τ)≤2*(φ+(a+y+ρ-2*τ)+1))
  fl:l≤4→Floor60 l (a+y+ρ-2*τ) t φ
  hit:k=1→τ=4→a=3→ρ=0→H=4→3≤ l→l≤4→1≤ m
- boost:k=4→τ=4→a=4→ρ=0→H=4→l≤2→3≤φ
+ boost:k=4→τ=4→a=4→ρ=0→H=4→l≤2→3≤φ∧l≠2
  deep:k=4→τ=16→a=6→ρ=4→l=0→3≤φ
  hard:l≤4→8≤τ→((k=1∧8*a+20*ρ-8*τ= -8)∨(k=2∧8*a+20*ρ-8*τ=0))→
   Hard l a (a+y+ρ-2*τ) t φ (a≤1∨(k=1∧1≤ m))
@@ -742,7 +756,7 @@ theorem payu0x8hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:8∣h) (jl:l=0):
- Rate.paid tall 4045636 W n0 n1 v den E i m:=by
+ Rate.paid tall 4050754 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu0x8hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -867,7 +881,7 @@ theorem payu1x8hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:8∣h) (jl:l=1):
- Rate.paid tall 4045636 W n0 n1 v den E i m:=by
+ Rate.paid tall 4050754 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu1x8hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -1195,7 +1209,7 @@ theorem payu2x8hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:8∣h) (jl:l=2):
- Rate.paid tall 4045636 W n0 n1 v den E i m:=by
+ Rate.paid tall 4050754 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu2x8hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -1447,7 +1461,7 @@ theorem payhigh8L34 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=8) (jl:3≤l∧l≤4):
- Rate.paid tall 4045636 W n0 n1 v den E i m:=by
+ Rate.paid tall 4050754 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certhigh8L34 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -1714,7 +1728,7 @@ theorem payhigh16L34 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=16) (jl:3≤l∧l≤4):
- Rate.paid tall 4045636 W n0 n1 v den E i m:=by
+ Rate.paid tall 4050754 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certhigh16L34 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

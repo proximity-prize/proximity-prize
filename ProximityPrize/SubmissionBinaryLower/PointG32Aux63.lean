@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.CompatibleRows67
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 

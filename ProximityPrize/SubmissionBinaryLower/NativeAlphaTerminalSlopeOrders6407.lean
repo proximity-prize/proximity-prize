@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.NativeRatio53
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalCoreOrders6407
 
 set_option linter.all false
 
