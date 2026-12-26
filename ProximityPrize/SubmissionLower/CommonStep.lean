@@ -23,44 +23,45 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-/-- A prime of high degree but small index leaves little room for the
-index of the complementary factor. Charge these primes separately. -/
-theorem low_index_spread (W V : Trial) {cut level : ℕ} (hr : R ≠ 0)
-    (hj : Set.InjOn (fun z => y z 0) (T : Set K))
-    (hb : R.totalDegree ≤ a) (hu : index R ≤ w) (hc : W.c ≤ V.c)
-    (h : ∀ H, Atom R H → (locus y T H).card ≤ W.price (index H) ∨
-      index H ≤ level ∧ cut ≤ H.totalDegree ∧ (locus y T H).card ≤ V.price (index H)) :
-    (locus y T R).card ≤ a + max (W.price w) (V.price (level + 3*(a-cut))) := by
-  by_cases hs : index R ≤ level + 3*(a-cut)
-  · refine (spread V hr hj ?_).trans (Nat.add_le_add hb
-      ((V.price_mono hs).trans (le_max_right ..)))
-    intro H hH
-    rcases h H hH with h₁|h₂
-    · exact h₁.trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hc))
-    · exact h₂.2.2
-  refine (spread W hr hj ?_).trans (Nat.add_le_add hb
-    ((W.price_mono hu).trans (le_max_left ..)))
-  intro H hH
-  rcases h H hH with h₁|⟨h₁,h₂,_⟩
-  · exact h₁
-  exfalso
-  apply hs
-  obtain ⟨G,rfl⟩ := hH.divides
-  have hf := left_ne_zero_of_mul hr
-  have hg := right_ne_zero_of_mul hr
-  rw [totalDegree_mul_of_isDomain hf hg] at hb
-  rw [index_mul hf hg]
-  have := index_le_degree G
-  omega
+def ordinaryPrice (u : ℕ) := 2720*u*1000000000000
 
-theorem step930 (hr : R ≠ 0) (hj : Set.InjOn (fun z => y z 0) (T : Set K))
-    (hb : R.totalDegree ≤ 198) (hu : index R ≤ 85)
-    (h : ∀ H, Atom R H → (locus y T H).card ≤ 288 * index H * 10000000000000 ∨
-      index H ≤ 3 ∧ 185 ≤ H.totalDegree ∧ (locus y T H).card ≤ 370 * index H * 10000000000000) :
-    (locus y T R).card < 245700000000000000 :=
-  lt_of_le_of_lt (low_index_spread ⟨288,0,0,0,[]⟩ ⟨370,0,0,0,[]⟩
-    (cut:=185) (level:=3) hr hj hb hu (by decide) h)
-    (by decide +kernel)
+def paid (b u n : ℕ) : Prop :=
+  n ≤ ordinaryPrice u ∨
+  (u = 3 ∧ 173 ≤ b ∧ n ≤ 3000*u*1000000000000) ∨
+  (u = 3 ∧ 181 ≤ b ∧ n ≤ 4200*u*1000000000000) ∨
+  (u ≤ 15 ∧ 200 ≤ b ∧ n ≤ 3000*u*1000000000000)
+
+theorem step958 (hr : R ≠ 0) (hj : Set.InjOn (fun z => y z 0) (T : Set K))
+    (hb : R.totalDegree ≤ 209) (hu : index R ≤ 90)
+    (h : ∀ H, Atom R H → paid H.totalDegree (index H) (locus y T H).card) :
+    (locus y T R).card < 245700000000000000 := by
+  let W : Trial := ⟨2720,0,0,0,[]⟩
+  by_cases ha : ∀ H, Atom R H → (locus y T H).card ≤ W.price (index H)
+  · have hh := spread W hr hj ha
+    change _ ≤ R.totalDegree+2720*index R*1000000000000 at hh
+    omega
+  push Not at ha
+  obtain ⟨H,hH,hx⟩ := ha
+  have hp := h H hH
+  unfold paid ordinaryPrice at hp
+  change 2720*index H*1000000000000 < _ at hx
+  have hl : 173 ≤ H.totalDegree := by omega
+  obtain ⟨F,rfl⟩ := hH.divides
+  have hn := right_ne_zero_of_mul hr
+  rw [totalDegree_mul_of_isDomain hH.prime.ne_zero hn] at hb
+  rw [index_mul hH.prime.ne_zero hn] at hu
+  have hc : (locus y T F).card ≤ F.totalDegree+2720*index F*1000000000000 := by
+    apply spread W hn hj
+    intro G hG
+    have hg := h G ⟨hG.prime,hG.divides.trans (dvd_mul_left ..),hG.positive⟩
+    have he := degree_factor hn hG.divides
+    unfold paid ordinaryPrice at hg
+    change _ ≤ 2720*index G*1000000000000
+    omega
+  have hdeg := index_le_degree F
+  rw [locus_mul]
+  exact lt_of_le_of_lt (card_union_le ..) (by omega)
+
 end Aster71.Raw
 end
 end

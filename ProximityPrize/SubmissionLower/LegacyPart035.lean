@@ -1,5 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart032
+import ProximityPrize.SubmissionLower.LegacyPart031
 import ProximityPrize.SubmissionLower.LegacyPart034
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.FieldTheory.SeparableClosure

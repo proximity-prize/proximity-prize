@@ -1,5 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart238
+import ProximityPrize.SubmissionLower.LegacyPart236
 import Mathlib.RingTheory.Localization.Algebra
 
 set_option Elab.async true

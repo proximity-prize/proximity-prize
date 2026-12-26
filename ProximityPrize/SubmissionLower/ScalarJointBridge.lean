@@ -7,7 +7,7 @@ set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Aster71
-namespace Scalar7107.Contact.JointSeed
+namespace Scalar7108.Contact.JointSeed
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Aster71.Layers
 open Aster71.Census
@@ -23,21 +23,21 @@ local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 At a fixed degree this is equivalent to reserving a minimum first exponent.
 This condition is preserved under translations in the first variable. -/
 def topCap (n : ℕ) :=
-  if n ≤ 85 then 28 else if n ≤ 87 then 25 else 23
+  if n ≤ 87 then 30 else if n ≤ 90 then 26 else 24
 
 theorem top_anti : Antitone topCap := by
   intro i j hij
   unfold topCap
   split_ifs <;> omega
-def offset (n : ℕ) := if n ≤ 81 then 0 else n-topCap n
+def offset (n : ℕ) := if n ≤ 83 then 0 else n-topCap n
 
-def headroom (n g : ℕ) : Prop := n ≤ 81 ∨ g ≤ topCap n
+def headroom (n g : ℕ) : Prop := n ≤ 83 ∨ g ≤ topCap n
 instance : Decidable (headroom n m) := by unfold headroom; infer_instance
 
-def tiles := (entries 89 36 10).filter
+def tiles := (entries 92 36 10).filter
   (fun x => x 2 + x 3 ≤ 16 ∧ headroom x.degree (x 1+x 2+x 3))
 
-theorem tile : x ∈ tiles ↔ x.degree ≤ 89 ∧ ord x ≤ 36 ∧
+theorem tile : x ∈ tiles ↔ x.degree ≤ 92 ∧ ord x ≤ 36 ∧
     x 3 ≤ 10 ∧ x 2 + x 3 ≤ 16 ∧ headroom x.degree (x 1+x 2+x 3) := by
   rw [tiles,mem_filter,entry]
   tauto
@@ -69,7 +69,7 @@ theorem key_mem (hx : x ∈ tiles) (hi : i < charge m x) (α : k) :
   Submodule.subset_span (Set.mem_range.mpr
     ⟨⟨⟨x,i⟩,mem_sigma.mpr ⟨hx,mem_range.mpr hi⟩⟩,rfl⟩)
 
-theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 89) (hw : b+2*c+3*d ≤ 36)
+theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 92) (hw : b+2*c+3*d ≤ 36)
     (hd : d ≤ 10) (hc : c+d ≤ 16) (htop : headroom (a+b+c+d) (b+c+d)) : project α m ((unitJet α).raw h a b c d) ∈ targets α m := by
 
   let q := a+b+c+d
@@ -114,13 +114,13 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 89) (hw : b+2*c+3*d ≤ 
       have heq : i+a+b+c+d = q := by omega
       refine key_mem (x:=vec (i+a) b c d) (tile.mpr ?_) ?_ α
       · have he' : headroom (i+a+b+c+d) (b+c+d) := by
-          have : q ≤ 81 ∨ i = q-topCap q := by unfold i offset;split <;> omega
+          have : q ≤ 83 ∨ i = q-topCap q := by unfold i offset;split <;> omega
           unfold headroom
           rw [heq]
           omega
-        have hq : q ≤ 89 := ha
+        have hq : q ≤ 92 := ha
         rw [deg_eq,ord_eq]
-        exact ⟨show i+a+b+c+d ≤ 89 by omega,hw,hd,hc,he'⟩
+        exact ⟨show i+a+b+c+d ≤ 92 by omega,hw,hd,hc,he'⟩
       rw [charge,deg_eq]
       change h < Tickets.Joint.fee 36 10 16 (m-offset (i+a+b+c+d)) (i+a-offset (i+a+b+c+d)) b c d
       rw [heq,show offset q = i by rfl,Nat.add_sub_cancel_left]
@@ -132,7 +132,7 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 89) (hw : b+2*c+3*d ≤ 
   rw [raw,Nat.add_sub_of_le hi] at hh
   rwa [homogeneousComponent_eq_self (raw_hom ..)] at hh
 
-theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 89) (hw : b+2*c+3*d ≤ 36)
+theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 92) (hw : b+2*c+3*d ≤ 36)
     (hd : d ≤ 10) (hc : c+d ≤ 16) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(unitJet α).raw h a b c d) ∈ targets α m := by
   induction P using Polynomial.induction_on generalizing h with
@@ -151,14 +151,14 @@ theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 89) (hw : b+2*c+3*d ≤
     rw [he,map_add,map_smul]
     exact Submodule.add_mem _ (ih _) (Submodule.smul_mem _ _ (ih _))
 
-theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 89) (hw : b+2*c+3*d ≤ 36)
+theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 92) (hw : b+2*c+3*d ≤ 36)
     (hd : d ≤ 10) (hc : c+d ≤ 16) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(cc (Polynomial.C β)+lead α)^a*(xx 0)^b*(-xx 1)^c*(xx 2)^d) ∈
       targets α m := by
   rw [add_comm _ (lead α),add_pow,mul_sum,sum_mul,sum_mul,sum_mul,map_sum]
   refine Submodule.sum_mem _ fun i hi => ?_
   have hi' : i ≤ a := Nat.le_of_lt_succ (mem_range.mp hi)
-  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 89) hw hd hc
+  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 92) hw hd hc
     (by
       rcases htop with hl|hg
       · exact Or.inl (by omega)
@@ -193,7 +193,7 @@ def collect (k : Type) [Field k] (d n : ℕ) :=
 def heightSum (d n : ℕ) := ∑ x ∈ tiles,(n-d*x.degree)
 instance collect_finite : Module.Finite k (collect k d n) := space_finite
 
-theorem collect_physical : collect k d n ≤ physical k 89 36 10 d n := by
+theorem collect_physical : collect k d n ≤ physical k 92 36 10 d n := by
   intro F hF
   apply series_mem.mpr
   intro x hx
@@ -207,10 +207,10 @@ theorem collected (α β : k) (m d n : ℕ) :
   exact Submodule.sum_mem _ fun x hx => mono_tile α β m (series_mem.mp hF x hx).1 _
 
 theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
-    heightSum d n ≤ Fintype.card ι * bill m + finrank k (vault pin msg m 89 36 10 d n) := by
+    heightSum d n ≤ Fintype.card ι * bill m + finrank k (vault pin msg m 92 36 10 d n) := by
   rw [show heightSum d n = finrank k (collect k d n) from (series_dim ..).symm]
   refine (simultaneous (P:=fun i => Image (pin i) m) (V:=collect k d n)
-    (W:=vault pin msg m 89 36 10 d n) (fun i => channel (pin i) (msg i) m)
+    (W:=vault pin msg m 92 36 10 d n) (fun i => channel (pin i) (msg i) m)
     (fun G hG he => mem_vault.mpr
       ⟨collect_physical hG,fun i => channel_ker.mp (LinearMap.mem_ker.mpr (he i))⟩)).trans ?_
   apply Nat.add_le_add_right
@@ -219,13 +219,13 @@ theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
     (Submodule.finrank_mono (collected ..)).trans (targets_bound ..)
 
 theorem pick_tile [Fintype ι] (pin msg : ι → k) (hh : Fintype.card ι * bill m < heightSum d n) :
-    ∃ F ∈ vault pin msg m 89 36 10 d n,F ≠ 0 := by
+    ∃ F ∈ vault pin msg m 92 36 10 d n,F ≠ 0 := by
   by_contra! he
-  have hz : vault pin msg m 89 36 10 d n = ⊥ :=
+  have hz : vault pin msg m 92 36 10 d n = ⊥ :=
     eq_bot_iff.mpr fun F hF => (Submodule.mem_bot _).mpr (he F hF)
   have ht := estimate pin msg m d n
   rw [hz,finrank_bot,Nat.add_zero] at ht
   exact hh.not_ge ht
 
-end Scalar7107.Contact.JointSeed
+end Scalar7108.Contact.JointSeed
 end

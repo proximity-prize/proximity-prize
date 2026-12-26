@@ -34,14 +34,14 @@ theorem checked {p : ℕ → Bool} (h : check p n = true) (hi : i < n) : p i = t
 def limits (W : Trial) (p : ℕ → ℕ → Bool) :=
   check (fun i =>
     let u := i+3
-    check (fun j => if u ≤ 3*(j+1) then p (j+1) u else true) (W.limit u)) 86
+    check (fun j => if u ≤ 3*(j+1) then p (j+1) u else true) (W.limit u)) 88
 
 theorem limits_sound {p : ℕ → ℕ → Bool} (h : limits W p = true)
     (ha : possible W b u) : p b u = true := by
   obtain ⟨hu,hv,ht,hb⟩ := ha
   obtain ⟨i,rfl⟩ : ∃ i,u = i+3 := ⟨u-3,by omega⟩
   obtain ⟨j,rfl⟩ : ∃ j,b = j+1 := ⟨b-1,by omega⟩
-  have hh := checked h (show i < 86 by omega)
+  have hh := checked h (show i < 88 by omega)
   have he := checked hh (show j < W.limit (i+3) from hb)
   exact (ite_eq_left ht).symm.trans he
 
@@ -50,19 +50,19 @@ def checkProjection (W : Trial) :=
     let u := i+1
     let s := 2*(W.width-1)
     let v := 2*u-1
-    decide (v < s ∧ projectedI W.width u s v (W.price u))) (85-W.t)
+    decide (v < s ∧ projectedI W.width u s v (W.price u))) (90-W.t)
 
 theorem projection_sound (h : checkProjection W = true)
-    (hu : 0 < u) (hv : u+W.t ≤ 85) :
+    (hu : 0 < u) (hv : u+W.t ≤ 90) :
     2*u-1 < 2*(W.width-1) ∧
     projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u := by
   obtain ⟨i,rfl⟩ : ∃ i,u=i+1 := ⟨u-1,by omega⟩
-  have hh := checked h (show i < 85-W.t by omega)
+  have hh := checked h (show i < 90-W.t by omega)
   dsimp only at hh
   exact ⟨(of_decide_eq_true hh).1,projected_sound (of_decide_eq_true hh).2⟩
 
 def pairI (W V : Trial) (b u n a v : ℕ) :=
-  let burden := n+198+V.price (85-u-v)
+  let burden := n+209+V.price (90-u-v)
   let m := target-burden-1
   V.r ≤ b+a ∧ V.t ≤ u+v ∧ Ahead b u (primary.price u) V.z ∧
     Ahead a v (W.price v) V.z ∧ burden < target ∧
@@ -75,7 +75,7 @@ instance : Decidable (pairI W V b u n a v) := by
 
 theorem pair_sound (h : pairI W V b u n a v) : Pair W V b u n a v := by
   obtain ⟨hb,ht,h₁,h₂,h₃,h₄⟩ := h
-  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+198+V.price (85-u-v))-1,by omega,?_⟩
+  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+209+V.price (90-u-v))-1,by omega,?_⟩
   exact h₄.imp_left graph_sound
 
 end Aster71.Tests
@@ -93,21 +93,21 @@ namespace Aster71.Tests
 open Layers Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
-def trial76 : Trial := ⟨76,17,8,4,[]⟩
-def trial78 : Trial := ⟨78,13,5,2,[6]⟩
-def trial80 : Trial := ⟨80,12,5,1,[7]⟩
-def trial88 : Trial := ⟨85,12,8,4,[]⟩
-def trial97 : Trial := ⟨97,6,9,6,[]⟩
-def trial99 : Trial := ⟨99,8,5,1,[11,5]⟩
-def trial107a : Trial := ⟨107,3,7,6,[4]⟩
-def trial107b : Trial := ⟨107,3,8,8,[]⟩
-def trial110 : Trial := ⟨110,2,6,6,[12,5]⟩
-def trial135a : Trial := ⟨135,2,5,1,[17,11,3]⟩
-def trial135b : Trial := ⟨135,4,8,4,[]⟩
-def trial145a : Trial := ⟨145,7,7,4,[]⟩
-def trial145b : Trial := ⟨145,12,6,4,[2]⟩
-def trial160a : Trial := ⟨160,5,4,2,[18,14,8]⟩
-def trial160b : Trial := ⟨160,11,3,2,[15,12,8,2]⟩
+def trial76 : Trial := ⟨760,17,8,4,[]⟩
+def trial78 : Trial := ⟨780,13,5,2,[6]⟩
+def trial80 : Trial := ⟨800,12,5,1,[7]⟩
+def trial88 : Trial := ⟨900,12,8,4,[]⟩
+def trial97 : Trial := ⟨970,6,9,6,[]⟩
+def trial99 : Trial := ⟨990,8,5,1,[11,5]⟩
+def trial107a : Trial := ⟨1070,3,7,6,[4]⟩
+def trial107b : Trial := ⟨1070,3,8,8,[]⟩
+def trial110 : Trial := ⟨1100,2,6,6,[12,5]⟩
+def trial135a : Trial := ⟨1350,2,5,1,[17,11,3]⟩
+def trial135b : Trial := ⟨1350,4,8,4,[]⟩
+def trial145a : Trial := ⟨1450,7,7,4,[]⟩
+def trial145b : Trial := ⟨1450,12,6,4,[2]⟩
+def trial160a : Trial := ⟨1600,5,4,2,[18,14,8]⟩
+def trial160b : Trial := ⟨1600,11,3,2,[15,12,8,2]⟩
 
 def trials := [primary,trial76,trial78,trial80,trial88,trial97,trial99,trial107a,
   trial107b,trial110,trial135a,trial135b,trial145a,trial145b,trial160a,trial160b]
@@ -116,7 +116,7 @@ def Complete := ∀ W ∈ trials,W.Checked
 
 def cascadeI (W V : Trial) (b u n : ℕ) :=
   W ∈ trials ∧ V ∈ trials ∧ W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u (primary.price u) W.z ∧
-    n+198+W.price (85-u) < target ∧
+    n+209+W.price (90-u) < target ∧
     limits W (fun e v => decide (graphI e v (W.price v) true ∨ pairI W V b u n e v)) = true ∧
     limits V (fun e v => decide (graphI e v (V.price v) true)) = true
 
@@ -142,7 +142,7 @@ instance : Decidable (terminal b u) := by unfold terminal;infer_instance
 
 def terminalI (b u n : ℕ) :=
   terminal b u ∧ n = threshold u ∧
-  (u=5 → graphI b u n false) ∧ Below b u (198+b) (85+u) n
+  (u=5 → graphI b u n false) ∧ Below b u (209+b) (90+u) n
 
 instance : Decidable (terminalI b u n) := by unfold terminalI;infer_instance
 
@@ -185,7 +185,7 @@ open Layers Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
 theorem complete_projection (ht : trials.all checkProjection = true) (hw : W ∈ trials) :
-    ∀ u : ℕ, 0 < u → u+W.t ≤ 85 →
+    ∀ u : ℕ, 0 < u → u+W.t ≤ 90 →
       2*u-1 < 2*(W.width-1) ∧
       projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u :=
   fun _ hu hv => projection_sound (List.all_eq_true.mp ht W hw) hu hv

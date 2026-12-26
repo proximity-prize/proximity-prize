@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionLower.RowSeries
+import ProximityPrize.SubmissionLower.BendRows
+import ProximityPrize.SubmissionLower.BevelRows
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 850000
@@ -60,11 +61,5 @@ theorem cropRow (i x : ℕ) (xs : List Node) (a w b u : ℕ) :
     simp only [LinearRows.plain,h₀,Nat.min_zero,Nat.zero_mul,Nat.zero_div]
   rw [LinearRows.simple,hz,Nat.zero_sub,zero_mul]
 
-theorem pageSimpleM (h : mixedPageTest b u a w l e i x xs=true)
-    (ha : w ≤ a) (ht : w-u ≤ a-b)
-    (hs : rowSeries (LinearRows.simple a w b u 3) (2*w/3) 5 9 0 i x xs≤c) :
-    PageM b u a w l e c := by
-  rw [←cropRow,LinearRows.simple_eq ha ht] at hs
-  exact pageGroupedM h fun q hq hq' => by rwa [show q=3 by omega]
 end Aster71.Swell
 end

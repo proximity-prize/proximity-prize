@@ -1,0 +1,147 @@
+import ProximityPrize.SubmissionLower.SurfaceSection
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 15000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Trace
+open MvPolynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+variable {E : Type} [Field E] {P I : Ideal (MvPolynomial Coord E)}
+  {R H : MvPolynomial Coord E} {s v l r : ℕ}
+  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
+  {B : Box Coord} {j : K → Coord → E} {T : Finset K}
+
+theorem joint_degree (hd : dim I = 2) (hr : Prime R)
+    (hm : R ∈ I) (hf : H ∉ Ideal.span {R}) (hg : H ∈ I) :
+    affineDegree I ≤ (R.totalDegree:ℚ)*H.totalDegree := by
+  have hi := Ideal.isPrime_span_singleton_of_prime hr
+  have hi' : dim (Ideal.span {R}) = 3 := by
+    have he := natDegree_affineHilbertPolynomial_span_singleton_add_one hr.ne_zero hi.ne_top
+    rw [Nat.card_eq_fintype_card,Fintype.card_fin] at he
+    exact Nat.succ.inj he
+  have h₁ : dim (Ideal.span {R} ⊔ Ideal.span {H}) ≤ 2 :=
+    (cut_drop hi hf).trans_eq (by rw [hi'])
+  have h₂ : Ideal.span {R} ⊔ Ideal.span {H} ≤ I :=
+    sup_le ((Ideal.span_singleton_le_iff_mem _).mpr hm)
+      ((Ideal.span_singleton_le_iff_mem _).mpr hg)
+  have h₃ := (coeff_mono (B:=ordinary E Coord) h₂ h₁).trans
+    (coeff_principal hi hi' hf (show (ordinary E Coord).lifts H H.totalDegree from ⟨H,le_rfl,rfl⟩))
+  rw [←affineDegree_span_singleton hr.ne_zero,ordinary_coeff hi',ordinary_coeff hd]
+  norm_num [Nat.factorial] at h₃ ⊢
+  linarith only [h₃]
+
+theorem window {a b : ℚ} {m : ℕ}
+    (ha : 0 < a) (ha' : a ≤ 1610000) (hm : a ≤ 210*m)
+    (hb : 40000 ≤ b) (hb' : b ≤ 8000*a) :
+    ∃ n c k j : ℕ, 2*n ≤ k*96 ∧ k+j ≤ 78750 ∧ j ≤ 31000 ∧ c ≤ m ∧ c ≤ n/4 ∧
+      (n:ℚ)*a < j*b ∧ ((n:ℚ)*b+1 < c*(n:ℚ)^2/3 ∨
+        c ≤ n/20 ∧ (n:ℚ)*b+1 < 19*c*(n:ℚ)^2/40) := by
+  by_cases hhi : 2000*a ≤ b
+  · refine ⟨3600000,min m 180000,75500,3000,by decide,by decide,by decide,
+      min_le_left _ _,by omega,?_,?_⟩
+    · push_cast;linarith
+    right
+    refine ⟨by omega,?_⟩
+    rcases le_total m 180000 with h|h
+    · rw [min_eq_left h];push_cast;linarith
+    rw [min_eq_right h];push_cast;linarith
+  let t := min 500000 ⌊7500*b/a⌋₊
+  have ht : t ≤ 500000 := min_le_left _ _
+  have hta : (t:ℚ)*a ≤ 7500*b :=
+    (le_div_iff₀ ha).mp ((Nat.cast_le.mpr (min_le_right _ _)).trans
+      (Nat.floor_le (by have : 0 < b := (by linarith); positivity)))
+  have hlo : 180 ≤ (t:ℚ) := by
+    have hh : (180:ℚ) ≤ 7500*b/a := (le_div_iff₀ ha).mpr (by linarith)
+    exact_mod_cast (le_min (by decide : 180 ≤ 500000) (Nat.le_floor hh))
+  have hm' : 3*b+3 < 4*(t:ℚ)*m ∧ 3*b+3 < 4*(t:ℚ)*t := by
+    have hx := mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg (α:=ℚ) t)
+    rcases le_total 500000 ⌊7500*b/a⌋₊ with hh|hh
+    · have he : (t:ℚ) = 500000 := by rw [show t = 500000 from min_eq_left hh];norm_num
+      rw [he] at hx ⊢
+      constructor <;> linarith
+    have hh' := (div_lt_iff₀ ha).mp (Nat.lt_floor_add_one (7500*b/a))
+    rw [show ⌊7500*b/a⌋₊ = t from (min_eq_right hh).symm] at hh'
+    have hta' := mul_le_mul_of_nonneg_left ha' (Nat.cast_nonneg (α:=ℚ) t)
+    have ht' := mul_le_mul_of_nonneg_left hlo (Nat.cast_nonneg (α:=ℚ) t)
+    constructor <;> linarith
+  refine ⟨4*t,min m t,47000,31000,by omega,by decide,by decide,min_le_left _ _,by omega,?_,?_⟩
+  · push_cast; linarith
+  left
+  have hc : 3*b+3 < 4*(t:ℚ)*(min m t:ℕ) := by
+    rcases le_total m t with h|h
+    · rw [min_eq_left h];exact hm'.1
+    rw [min_eq_right h];exact hm'.2
+  rw [Nat.cast_mul,Nat.cast_ofNat]
+  linarith only [hlo,mul_lt_mul_of_pos_left hc (show (0:ℚ)<t by linarith)]
+
+theorem tangent_mid [CharP E 2130706433] [Infinite E] (h : Trace B P T j l s v r)
+    (hc : Controlled B D T j s v) (hi : I.IsPrime) (hd : dim I = 2)
+    (hip : I ≤ P) (ht : Tangent D I) (hr : Prime R) (hm : R ∈ I)
+    (hr' : pderiv 3 R ≠ 0) (h₀ : R.totalDegree ≤ 210)
+    (hh : H ∈ I) (hh' : pderiv 3 H ∉ I)
+    (ha : affineDegree I ≤ 1610000)
+    (hz : 40000 ≤ affineDegree P) (hx : affineDegree P ≤ 8000*affineDegree I)
+    (hs : 96 ≤ s) (hv : 96 ≤ v) (hf : 78750 ≤ r) : Tangent D P := by
+  have he := Projection.base_dim hi hd hh hh'
+  have hb : (Projection.base I).IsPrime := Ideal.comap_isPrime _ _
+  obtain ⟨p,hp,hp'⟩ := Projection.prime_surface hb he
+  have hp₀ : Projection.lower E p ∈ I := by
+    change p ∈ Projection.base I
+    rw [hp'];exact Ideal.mem_span_singleton_self _
+  have hp₁ : Projection.lower E p ≠ 0 :=
+    (map_ne_zero_iff _ (rename_injective Fin.castSucc (Fin.castSucc_injective 3))).mpr hp.ne_zero
+  have hbound : affineDegree I ≤ 210*p.totalDegree := by
+    apply (joint_degree hd hr hm (Projection.independent hp₁ (Projection.lower_degree3 _) hr') hp₀).trans
+    exact mul_le_mul (by exact_mod_cast h₀) (Nat.cast_le.mpr (totalDegree_rename_le _ _))
+      (by positivity) (by norm_num)
+  obtain ⟨n,c,k,j₁,hn,hkj,hj,hm',hn',ht',hspace⟩ :=
+    window (affineDegree_pos hi.ne_top) ha hbound hz hx
+  have hne : T.Nonempty := by
+    by_contra hh
+    rw [not_nonempty_iff_eq_empty] at hh
+    apply h.excess
+    exact load_unit h.dim_eq (by rw [hh,card_empty,Nat.cast_zero]; positivity)
+  obtain ⟨z,hz⟩ := hne
+  have hsmall := curve_section_bound h.prime h.dim_eq (h.sites z hz) n
+  have hlarge : (n:ℚ)*affineDegree P+1 <
+      (affineHilbertFunction (Ideal.span {p}) n:ℚ) := by
+    rcases hspace with h₀|⟨hd₀,h₀⟩
+    · exact h₀.trans_le (section_min hp.ne_zero (Nat.cast_le.mpr hm') hn')
+    exact h₀.trans_le (section_deep hp.ne_zero (Nat.cast_le.mpr hm') hd₀)
+  rw [affineDegree,show (affineHilbertPolynomial P).natDegree = 1 from h.dim_eq] at hlarge
+  norm_num [Nat.factorial] at hlarge
+  rw [←hp'] at hlarge
+  have hrank := ((Nat.cast_le.mpr (Projection.base_bound P n) :
+      (affineHilbertFunction (Projection.base P) n:ℚ) ≤ affineHilbertFunction P n).trans
+      hsmall).trans_lt hlarge
+  have hsub : Projection.base I ≤ Projection.base P := fun _ hg => hip hg
+  obtain ⟨g,hg,hg',hdg⟩ := shrink_section hsub (Nat.cast_lt.mp hrank)
+  let L := Projection.lower E g
+  have hdg' : L.totalDegree ≤ n := (totalDegree_rename_le _ _).trans hdg
+  have hcost : Tariff B s v L k := by
+    have hk : 2*n ≤ k*s := hn.trans (Nat.mul_le_mul_left k hs)
+    have hk' : 2*n ≤ k*v := hn.trans (Nat.mul_le_mul_left k hv)
+    constructor
+    · rw [h.speeds.first]
+      exact WeightCap.of_total (by omega)
+    rw [h.speeds.second]
+    have hcap : WeightCap (fun i : Fin 3 => i.val) (g.totalDegree*2) g :=
+      weight_ordinary (k:=2) (fun i : Fin 3 => show i.val ≤ 2 by omega) g
+    apply (hcap.mono (show g.totalDegree*2 ≤ k*v by omega)).substitute (Projection.lower E).toRingHom
+    · intro x
+      change WeightCap Fin.val 0 (rename Fin.castSucc (C (σ:=Fin 3) x))
+      rw [rename_C];exact WeightCap.const _
+    intro i
+    change WeightCap Fin.val i.val (rename Fin.castSucc (MvPolynomial.X (R:=E) i))
+    rw [rename_X];exact WeightCap.var _
+  have hc' : Still D P j₁ L := h.still hcost (t:=1) (by decide) (by omega)
+    (fun z hz => thick_one.mpr (h.sites z hz L hg)) hc.samples hc.deriv
+  apply trace_tangent hi hd hip h.prime h.dim_eq ht (show L ∉ I from hg') hc' (by omega)
+  exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hdg')
+    (affineDegree_pos hi.ne_top).le) ht'
+
+end Aster71.Trace
+end

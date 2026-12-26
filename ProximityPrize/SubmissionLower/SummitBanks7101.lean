@@ -1,6 +1,8 @@
+import ProximityPrize.SubmissionLower.LegacyPart219
+import ProximityPrize.SubmissionLower.LegacyPart242
 import ProximityPrize.SubmissionLower.LegacyPart243
 
-/- Adapted from eylonyogev’s 71.00 proof for the 178402 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178392 agreement threshold. -/
 set_option linter.unusedSectionVars false
 set_option Elab.async false
 /- RangeBanks71 -/
@@ -11,12 +13,14 @@ open KShort
 open Lower6960
 def widths (rect : Fin 4) (i : Fin 17) : ℕ :=
   (([
-    [18119, 21908, 22078, 22051, 26433, 38154, 45248, 86609, 82333, 136749, 180861, 381183, 474362, 122489, 154927, 188612, 70653],
-    [14921, 18034, 18155, 18114, 21679, 31193, 37085, 70923, 67922, 111898, 148108, 312580, 390499, 100787, 127483, 155306, 58198],
-    [10050, 11983, 12247, 12592, 14062, 18063, 22123, 30393, 32049, 44077, 45446, 62314, 101805, 64145, 81251, 161995, 49652],
-    [9749, 11431, 11573, 10810, 12715, 15654, 19594, 25970, 24202, 30028, 37505, 55285, 63434, 61655, 76013, 88987, 45721]] : List (List ℕ)).getD rect.val []).getD i.val 0
+    [18162, 21972, 22143, 22117, 26529, 38355, 45499, 87490, 83120, 138912, 184171, 392886, 490551, 123165, 155843, 189825, 70871],
+    [14957, 18086, 18208, 18168, 21757, 31357, 37290, 71644, 68572, 113667, 150817, 322172, 403820, 101342, 128235, 156303, 58376],
+    [10089, 12035, 12299, 12645, 14129, 18164, 22259, 30604, 32455, 44860, 45939, 62862, 104433, 64624, 81975, 167481, 49815],
+    [9762, 11448, 11591, 10825, 12737, 15688, 19641, 26048, 24269, 30130, 37645, 55523, 63714, 61824, 76232, 89255, 45811]] : List (List ℕ)).getD rect.val []).getD i.val 0
+/- Each list has 17 entries, one for every permissible stage. The default
+entry is itself a certified row, so the rank lemma is total even without
+a proof about the length of either list. -/
 inductive Choice
-  | prior
   | r0
   | r1
   | r2
@@ -56,12 +60,9 @@ def pick (rect : Fin 4) (i : Fin 17) : Choice :=
     [.r0, .r1, .r2, .r3, .r4, .r5, .r6, .r7, .r8, .r9, .r10, .r11, .r12, .r13, .r14, .r15, .r16]
   else
     [.r17, .r18, .r19, .r20, .r21, .r22, .r23, .r24, .r25, .r26, .r27, .r28, .r29, .r30, .r31, .r32, .r33]
-  v.getD i.val .prior
+  v.getD i.val .r0
 def choose (r : Choice) (rect : Fin 4) (i : Fin 17) (w : ℕ) : P1_7.Bank :=
   match r with
-  | .prior =>
-    let b := RescueSource.bank 2 i
-    { b with shape := { b.shape with U := w } }
   | .r0 => Row0.bank w
   | .r1 => Row1.bank w
   | .r2 => Row2.bank w
@@ -158,12 +159,96 @@ theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
     (by decide) (by decide) (by decide +kernel) (by decide) receipt
 end Row107
 def freeWidth (i : Fin 17) : ℕ := ([770, 857, 905, 1622, 1117, 1340, 1843, 3523, 1879, 2264, 5700, 2511, 4386, 50934, 271272, 2956, 13183] : List ℕ).getD i.val 0
-def defaultBank (i : Fin 17) : P1_7.Bank :=
-  let b := FreeSource.bank i
-  { b with shape := { b.shape with U := freeWidth i } }
-theorem defaultRank (i : Fin 17) : P3_7_1.BankOK (defaultBank i) := by
-  have ok := (FreeSource.checked i).debit_ok
-  exact ⟨ok.nodes, ok.moment⟩
+/- Only the shape parameters used by freeBank enter the rank calculation.
+The last coordinate is supplied by freeWidth at the point of use. -/
+namespace LocalFree3
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨124,172,38,w⟩,60131901440,25559185⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=124) (B:=172) (J:=38) (N:=60131901440) (M:=25559185)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 172 38 _ (by decide +kernel))
+end LocalFree3
+namespace LocalFree6
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨158,219,48,w⟩,122606059520,66089082⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=158) (B:=219) (J:=48) (N:=122606059520) (M:=66089082)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 219 48 _ (by decide +kernel))
+end LocalFree6
+namespace LocalFree8
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨214,297,67,w⟩,309161623552,226287616⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=214) (B:=297) (J:=67) (N:=309161623552) (M:=226287616)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 297 67 _ (by decide +kernel))
+end LocalFree8
+namespace LocalFree9
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨178,247,55,w⟩,176946151424,107778015⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=178) (B:=247) (J:=55) (N:=176946151424) (M:=107778015)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 247 55 _ (by decide +kernel))
+end LocalFree9
+namespace LocalFree10
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨250,347,78,w⟩,490108092416,418829988⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=250) (B:=347) (J:=78) (N:=490108092416) (M:=418829988)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 347 78 _ (by decide +kernel))
+end LocalFree10
+namespace LocalFree11
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨378,524,119,w⟩,1694923489280,2177690453⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=378) (B:=524) (J:=119) (N:=1694923489280) (M:=2177690453)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 524 119 _ (by decide +kernel))
+end LocalFree11
+namespace LocalFree12
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨345,478,108,w⟩,1284701945856,1504282153⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=345) (B:=478) (J:=108) (N:=1284701945856) (M:=1504282153)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 478 108 _ (by decide +kernel))
+end LocalFree12
+namespace LocalFree13
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨470,651,148,w⟩,3250957582336,5176394869⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=470) (B:=651) (J:=148) (N:=3250957582336) (M:=5176394869)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 651 148 _ (by decide +kernel))
+end LocalFree13
+namespace LocalFree14
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨749,1038,236,w⟩,13115102855168,33302514887⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=749) (B:=1038) (J:=236) (N:=13115102855168) (M:=33302514887)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 1038 236 _ (by decide +kernel))
+end LocalFree14
+namespace LocalFree15
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨722,1000,227,w⟩,11730838618112,28660654832⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=722) (B:=1000) (J:=227) (N:=11730838618112) (M:=28660654832)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 1000 227 _ (by decide +kernel))
+end LocalFree15
+namespace LocalFree16
+def bank (w : ℕ) : P1_7.Bank := ⟨⟨1011,1401,318,w⟩,32159926059008,110150758881⟩
+theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
+  P3_7_1.checked (bank w) (m:=1011) (B:=1401) (J:=318) (N:=32159926059008) (M:=110150758881)
+    rfl rfl rfl rfl rfl
+    (by decide) (by decide) (by decide +kernel) (by decide)
+    (MiscMom.moment_of_fast 1401 318 _ (by decide +kernel))
+end LocalFree16
 def freeBank (i : Fin 17) : P1_7.Bank :=
   let w := freeWidth i
   match i.val with
@@ -173,7 +258,17 @@ def freeBank (i : Fin 17) : P1_7.Bank :=
   | 4 => Row104.bank w
   | 5 => Row105.bank w
   | 7 => Row107.bank w
-  | _ => defaultBank i
+  | 3 => LocalFree3.bank w
+  | 6 => LocalFree6.bank w
+  | 8 => LocalFree8.bank w
+  | 9 => LocalFree9.bank w
+  | 10 => LocalFree10.bank w
+  | 11 => LocalFree11.bank w
+  | 12 => LocalFree12.bank w
+  | 13 => LocalFree13.bank w
+  | 14 => LocalFree14.bank w
+  | 15 => LocalFree15.bank w
+  | _ => LocalFree16.bank w
 def free (i : Fin 17) : Research6966.FarSourceArithmetic.Request :=
   ⟨freeBank i, freeReserve i, (freeBank i).shape.J+1, 0, 0⟩
 theorem freeRank (i : Fin 17) : P3_7_1.BankOK (freeBank i) := by
@@ -181,20 +276,20 @@ theorem freeRank (i : Fin 17) : P3_7_1.BankOK (freeBank i) := by
   · exact Row100.rank (freeWidth 0)
   · exact Row101.rank (freeWidth 1)
   · exact Row102.rank (freeWidth 2)
-  · exact defaultRank 3
+  · exact LocalFree3.rank (freeWidth 3)
   · exact Row104.rank (freeWidth 4)
   · exact Row105.rank (freeWidth 5)
-  · exact defaultRank 6
+  · exact LocalFree6.rank (freeWidth 6)
   · exact Row107.rank (freeWidth 7)
-  · exact defaultRank 8
-  · exact defaultRank 9
-  · exact defaultRank 10
-  · exact defaultRank 11
-  · exact defaultRank 12
-  · exact defaultRank 13
-  · exact defaultRank 14
-  · exact defaultRank 15
-  · exact defaultRank 16
+  · exact LocalFree8.rank (freeWidth 8)
+  · exact LocalFree9.rank (freeWidth 9)
+  · exact LocalFree10.rank (freeWidth 10)
+  · exact LocalFree11.rank (freeWidth 11)
+  · exact LocalFree12.rank (freeWidth 12)
+  · exact LocalFree13.rank (freeWidth 13)
+  · exact LocalFree14.rank (freeWidth 14)
+  · exact LocalFree15.rank (freeWidth 15)
+  · exact LocalFree16.rank (freeWidth 16)
 def odeExcess (rect : Fin 4) : ℕ := if rect.val = 2 then 0 else if rect.val = 3 then 2 else 1
 def odeSeed (rect : Fin 4) : ℕ := if rect.val = 2 then 20 else if rect.val = 1 then 5 else 1
 def odeJetCap (rect : Fin 4) : ℕ := if rect.val = 2 then 1 else if rect.val = 3 then 7 else 2
@@ -205,9 +300,6 @@ theorem rank (rect : Fin 4) (i : Fin 17) : P3_7_1.BankOK (bank rect i) := by
   unfold bank
   generalize pick rect i = x
   cases x with
-  | prior =>
-    have ok := (RescueSource.checked 2 i).bank_ok
-    exact ⟨ok.nodes, ok.moment⟩
   | r0 => exact Row0.rank (widths rect i)
   | r1 => exact Row1.rank (widths rect i)
   | r2 => exact Row2.rank (widths rect i)
@@ -249,8 +341,8 @@ set_option autoImplicit true
 namespace Research6969.FarSummitProfileArithmetic
 open Research6966.FarSourceArithmetic (Request fastPhase fastPhase_eq)
 open Lower6960.HelperSource (WidthGuard gain surplus gain_eq_compressed)
-abbrev agreement : ℕ := 178402
-abbrev firstHeight : ℕ := 5350
+abbrev agreement : ℕ := 178392
+abbrev firstHeight : ℕ := 5370
 abbrev heightCap : ℕ := 11304
 def value (q:Request) (h:ℕ) : ℤ :=
   (fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 0-
@@ -854,11 +946,11 @@ theorem shape_guards (i : Fin 17) :
     0<(bank i).shape.J ∧ (bank i).shape.J≤(bank i).shape.B ∧
       (bank i).shape.B<K1.p ∧ (bank i).shape.U<K1.p ∧ (bank i).shape.m*agreement<K1.p := by
   fin_cases i <;> decide +kernel
-theorem cutoff_fit {h : ℕ} (lo : 5350≤h) (hi : h≤11304) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 5370≤h) (hi : h≤11304) (i : Fin 17) :
     cutoff h i+2*h*(reserve i)<(bank i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((free_checked i).window lo hi)
 theorem free_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5350≤h) (hi : h≤11304) (i : Fin 17) :
+    (lo : 5370≤h) (hi : h≤11304) (i : Fin 17) :
     ∃ P ∈ evaluated Crt word (bank i).shape (cutoff h i), P≠0 := by
   have cert := free_checked i
   have positive := cert.gain lo hi
@@ -881,10 +973,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 abbrev helperBank := HelperSource.helperBank
 def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape agreement h 10-1
-theorem helper_width {h : ℕ} (lo : 5350≤h) (hi : h≤11304) : WidthGuard helperBank agreement h 10 :=
+theorem helper_width {h : ℕ} (lo : 5370≤h) (hi : h≤11304) : WidthGuard helperBank agreement h 10 :=
   (helper_checked .twoSlopes).window lo hi
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5350≤h) (hi : h≤11304) (test : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 5370≤h) (hi : h≤11304) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
     (excess : G.natDegree+test.excess≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), ¬G∣Q := by
@@ -893,7 +985,7 @@ theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I 
     (by omega) (by omega) cert.positive_slope cert.rank.nodes cert.rank.moment.1 cert.rank.moment.2
     (by decide) (cert.window lo hi) (cert.gain lo hi) irr seeded slope seed excess
 theorem helper_nonzero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5350≤h) (hi : h≤11304) :
+    (lo : 5370≤h) (hi : h≤11304) :
     ∃ P ∈ evaluated Crt word helperBank.shape (helperCutoff h), P≠0 := by
   have cert := helper_checked .twoSlopes
   have sup := HelperSource.crt_supply Crt word helperBank agreement 10 2 0 1 (by omega) (by omega)
@@ -906,7 +998,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G≠0) : G.natDegree≤jetDegr
   have cap := (jetDegree_le G _).1 le_rfl _ _ coeff
   omega
 theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5350≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G)
+    (lo : 5370≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0<G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q) :
     G.natDegree=1 ∧ 1≤jetDegree G ∧ jetDegree G≤7 ∧
@@ -935,7 +1027,7 @@ theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     exact not_test .mixedBoundary (by change 1≤G.natDegree; omega) (by change 79≤seedDegree G; omega)
       (by change G.natDegree+1≤jetDegree G; omega)
 theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5350≤h) (hi : h≤11304) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 5370≤h) (hi : h≤11304) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0<G.natDegree) (hs : 0<H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q)
@@ -975,11 +1067,11 @@ theorem shape_guards (rect : Fin 4) (i : Fin 17) :
     0<(bank rect i).shape.J ∧ (bank rect i).shape.J≤(bank rect i).shape.B ∧
       (bank rect i).shape.B<K1.p ∧ (bank rect i).shape.U<K1.p ∧ (bank rect i).shape.m*agreement<K1.p := by
   fin_cases rect <;> fin_cases i <;> decide +kernel
-theorem cutoff_fit {h : ℕ} (lo : 5350≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 5370≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) :
     cutoff h rect i+2*h*(reserve i)<(bank rect i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((rescue_checked rect i).window lo hi)
 theorem rescue_row {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5350≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) {G : Jet}
+    (lo : 5370≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) {G : Jet}
     (irr : Irreducible G) (seeded : UsesSeed G) (slope : 1≤G.natDegree)
     (hs : seed rect≤seedDegree G) (hj : G.natDegree+excess rect≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word (bank rect i).shape (cutoff h rect i), ¬G∣Q := by
@@ -1007,7 +1099,7 @@ private theorem fits_rectangle {j u : ℕ} (loJ : 1≤j) (hiJ : j≤7)
     change 1≤j ∧ j≤1 ∧ 20≤u ∧ u≤85
     omega
 theorem exceptional_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5350≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
+    (lo : 5370≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
     (slope : 0<G.natDegree)
     (common : ∀ P ∈ evaluated Crt word FarSummitHelperSource.helperBank.shape (FarSummitHelperSource.helperCutoff h), G∣P)
     (notSmall : ¬ (K1_14_2_2_2_1.jetDegree G ≤ 1 ∧ K1_14_2_2_2_1.seedDegree G ≤ 19)) :
@@ -1043,7 +1135,7 @@ open K1_14_2_2_3 (shiftedWord)
 open P0_10R_1 (seed_projection section_bound component_height)
 open P1_7_4_1 (irreducible_cut)
 abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 11304 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178402 M Γ
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178392 M Γ
 def word {u deleted} (M : Model u deleted) : I→L := fun i => algebraMap K L (M.word i)
 def OnMark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (A : Ideal Ambient) (γ : K) : Prop := OnJet A (M.label γ) (F.scalar γ)
@@ -1064,7 +1156,7 @@ theorem contact_at_mark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {s : Shape} {W r : ℕ} {P : Jet} (inside : P∈evaluated Crt (word M) s W)
-    (width : W+2*M.E.natDegree*r<s.m*178402)
+    (width : W+2*M.E.natDegree*r<s.m*178392)
     (γ : K) (hγ : γ∈Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P := by
   let B := F.mark γ hγ
@@ -1315,7 +1407,7 @@ structure Run {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
       ∀ γ∈Γ,jetAt C (M.label γ) (F.scalar γ)=0
 theorem prepare {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5350≤M.E.natDegree) (hi : M.E.natDegree≤11304)
+    (lo : 5370≤M.E.natDegree) (hi : M.E.natDegree≤11304)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common
@@ -1366,14 +1458,14 @@ open scoped Classical
 open HighCore82258_3 (envelope_caps)
 open K1_14_2_2_7 (seed_value_eq)
 def terminalShape : Shape := ⟨2407,3400,663,420000⟩
-def terminalCutoff : ℕ := terminalShape.m*178402-1
+def terminalCutoff : ℕ := terminalShape.m*178392-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178402-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178392-1),toJet P∈J
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178402-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178392-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1452,7 +1544,7 @@ theorem Run.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     intro γ hγ
     apply zero_of_contact (r:=0)
     exact contact_at_mark F Crt noPole residues inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178402)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178392)) (by decide : 0<1)) γ hγ
 private theorem mark_on_cut {J : Ideal Ambient} {P : Jet} {z : K} {S : (Polynomial K)}
     (on : OnJet J z S) (zero : jetAt P z S=0) :
     ∃ Q∈cutComponents J P,OnJet Q z S := by
@@ -1543,7 +1635,7 @@ def OnSurface {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (q : Surface) (γ : K) : Prop :=
   ∀ P∈q.asIdeal,jetAt P (M.label γ) (F.scalar γ)=0
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178402-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178392-1),P∈q.asIdeal
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
     ∀ P∈evaluated Crt w terminalShape terminalCutoff,P∈q.asIdeal :=
@@ -1757,7 +1849,7 @@ theorem Run.joint_bill {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     (R.joint_bill_with_final rank cut)
 theorem inventory {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5350≤M.E.natDegree) (hi : M.E.natDegree≤11304)
+    (lo : 5370≤M.E.natDegree) (hi : M.E.natDegree≤11304)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common

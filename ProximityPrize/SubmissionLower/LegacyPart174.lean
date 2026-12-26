@@ -1,7 +1,6 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart065
 import ProximityPrize.SubmissionLower.LegacyPart111
-import ProximityPrize.SubmissionLower.LegacyPart168
 import ProximityPrize.SubmissionLower.LegacyPart173
 import Mathlib.Algebra.EuclideanDomain.Basic
 

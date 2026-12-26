@@ -84,9 +84,9 @@ theorem scale_pos : 0 < (scale12:ℚ) := by norm_num [scale12]
 theorem capL_pos (hi : ℕ) : 0 < rat scale12 (capL hi) :=
   div_pos (by unfold capL; positivity) scale_pos
 theorem capL_bound (hh : h ≤ hi) :
-    (36411+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
+    (36431+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
   have hp : 0 < 129*p7000 := by decide
-  have hn : (36411+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
+  have hn : (36431+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
     (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.add_le_add_left hh _))).trans
       (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
@@ -97,9 +97,9 @@ theorem capL_bound (hh : h ≤ hi) :
   norm_num [p7000]
   linarith only [ht]
 theorem cap134_bound (hh : h ≤ hi) :
-    (36411+h:ℚ) ≤ rat scale12 (cap134 hi) * ((134/1000)*p7000) := by
+    (36431+h:ℚ) ≤ rat scale12 (cap134 hi) * ((134/1000)*p7000) := by
   have hp : 0 < 134*p7000 := by decide
-  have hn : (36411+h)*1000*scale12 ≤ (134*p7000)*cap134 hi :=
+  have hn : (36431+h)*1000*scale12 ≤ (134*p7000)*cap134 hi :=
     (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.add_le_add_left hh _))).trans
       (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
@@ -109,10 +109,10 @@ theorem cap134_bound (hh : h ≤ hi) :
   field_simp
   norm_num [p7000]
   linarith only [ht]
-theorem capE_bound (hl : 931 ≤ lo) (hm : lo ≤ h) :
-    (47333+h:ℚ) ≤ rat scale12 (capE lo) * (3*h) := by
+theorem capE_bound (hl : 956 ≤ lo) (hm : lo ≤ h) :
+    (47323+h:ℚ) ≤ rat scale12 (capE lo) * (3*h) := by
   have hp : 0 < 3*lo := by omega
-  have hn : (47333+lo)*scale12 ≤ (3*lo)*capE lo := (Nat.lt_mul_div_succ _ hp).le
+  have hn : (47323+lo)*scale12 ≤ (3*lo)*capE lo := (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
   push_cast at ht
   have hs := scale_pos
@@ -958,10 +958,10 @@ theorem LayerCaps.vpos_clip (a : LayerCaps q i j d w A B τ) (p : Fits r q h) :
   have hp : 0 < (q.b:ℚ) := by exact_mod_cast p.b
   exact nonneg_of_mul_nonneg_right (le_trans (by positivity) (a.height_clip p)) hp
 theorem LayerCaps.finish_clip (a : LayerCaps q i j d w A B τ) (p : Fits r q h)
-    (hc : n+1 ≤ 3*h*(i+j)+(47333+h)*m)
+    (hc : n+1 ≤ 3*h*(i+j)+(47323+h)*m)
     (hm : 0 < m → (m:ℚ) ≤ (r.L+r.α)*sizesAt q d w A B j τ 0 + r.β*(boundV q i j τ-q.y*((q.B:ℚ)-i-(B:ℚ)/q.b))) :
     (n+1:ℚ) ≤ (3*h:ℚ)*clipped r q i j τ B := by
-  have h₀ : (n+1:ℚ) ≤ (3*h:ℚ)*(i+j)+(47333+h:ℚ)*m := by exact_mod_cast hc
+  have h₀ : (n+1:ℚ) ≤ (3*h:ℚ)*(i+j)+(47323+h:ℚ)*m := by exact_mod_cast hc
   have hp := a.vpos_clip p
   have hs : 0 ≤ r.L+r.α := add_nonneg p.Lpos.le p.α
   have h₁ : (m:ℚ) ≤ (r.L+r.α)*boundX q i j τ+r.β*(boundV q i j τ-q.y*((q.B:ℚ)-i-(B:ℚ)/q.b)) := by
@@ -979,7 +979,7 @@ theorem LayerCaps.finish_clip (a : LayerCaps q i j d w A B τ) (p : Fits r q h)
 def TrimPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h n i A B d : ℕ}
     {P : Ideal R} {F Q : R} {G : Root F} {H : Raw} {r : Tangent},
-    Packet g s t h → 931 ≤ h → h ≤ 5349 → Γ ⊆ t →
+    Packet g s t h → 956 ≤ h → h ≤ 5369 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     Fits r (tray F A B) h →
     (∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z)) →
@@ -1043,7 +1043,7 @@ theorem trim_price (v : ValuePrice) (v₁ : NarrowValue) : TrimPrice := by
   intro hpos
   have hw : w/2 < p7000 := by have := c.index;unfold p7000;omega
   obtain ⟨f,hf,hb,hV⟩ := l.high_sweep hD' hh' heq hn hw (show (vertical F Q).rootMultiplicity G = j from rfl)
-    (show 3*h ≤ 47333+h by omega) (hstep hpos)
+    (show 3*h ≤ 47323+h by omega) (hstep hpos)
   have h₀ : ∀ k, degreeOf k f ≤ sizesAt (tray F A B) d' w big (e 4) j (vertical F Q).natDegree k := hb
   obtain ⟨hc,he,hd⟩ := collapse_bounds hf ((h₀ 1).trans_lt (c.first_bound u))
   refine u.measure v v₁ pk hl hh hs hpos hc
@@ -1079,16 +1079,16 @@ def Cue.beam (u : Cue) (r : Ticket) (lo hi : ℕ) : Beam :=
   let v := denRoof-u.vert r lo hi
   let z := 2*u.bend r lo hi
   let s := 2*capE lo*u.β*r.y
-  ⟨u.origin r lo hi,u.horiz r lo hi,v,z,s,(v-z)*s/v⟩
+  ⟨u.origin r lo hi,u.horiz r lo hi,v,z,s+(s*z+(v-z)-1)/(v-z),s⟩
 namespace Beam
-def pad : ℕ := 1000000000000000000000
+def pad : ℕ := 740740740740740740741
 def mulAt (h : ℕ) := (3*h:ℚ)/denRoof
-def slope (p : Beam) (h : ℕ) := mulAt h*((denRoof:ℚ)-p.u)
+def slope (p : Beam) (h : ℕ) := mulAt h*((denRoof:ℚ)-↑(p.u+(p.s-p.g):ℕ))
 def tilt (p : Beam) (h b B : ℕ) : Tilt :=
   ⟨p.v*b,p.s,mulAt h*((p.c:ℚ)-p.g*B),mulAt h*((denRoof:ℚ)-p.u+p.g),mulAt h/b⟩
 def pitch (p : Beam) (B : ℕ) : Pitch :=
-  ⟨p.c-(2*p.g-p.s)*B/2,p.u-pad,p.v,1,0,1⟩
-def check (p : Beam) (B : ℕ) := decide (pad ≤ p.u ∧ p.u ≤ denRoof ∧
+  ⟨p.c-(2*p.g-p.s)*B/2,p.u+(p.s-p.g)-pad,p.v,1,0,1⟩
+def check (p : Beam) (B : ℕ) := decide (pad ≤ p.u+(p.s-p.g) ∧ p.u+(p.s-p.g) ≤ denRoof ∧
   0 < p.v ∧ p.z ≤ p.v ∧ p.g*p.v ≤ (p.v-p.z)*p.s ∧ p.g ≤ p.s ∧
   p.s ≤ 2*p.g ∧ p.g*B ≤ p.c)
 variable {p : Beam} {B b h i j τ : ℕ} {e : Vector5} {u : Cue} {r : Ticket}
@@ -1104,28 +1104,24 @@ theorem tilt_eq (p : Beam) (h B i : ℕ) (hb : 0 < b) (e : Vector5) :
 
 theorem splice (v z s g j τ m B a : ℚ)
     (hv : 0 < v) (hz : 0 ≤ z) (h₀ : z ≤ v)
-    (hg : g*v ≤ (v-z)*s) (ha : a ≤ B) (hb : 0 ≤ a) (hs : 0 ≤ s)
+    (hg : g*v ≤ (v-z)*s) (hb : 0 ≤ a)
     (ht : v*τ ≤ m) (hj : v*j+s*a ≤ m) :
-    v*j+z*(τ-j)-s*(B-a) ≤ m-g*B := by
+    v*j+z*(τ-j)-g*(B-a) ≤ m-g*B := by
   apply le_of_mul_le_mul_left _ hv
   linarith only [mul_le_mul_of_nonneg_left ht hz,
     mul_le_mul_of_nonneg_left hj (sub_nonneg.mpr h₀),
-    mul_le_mul_of_nonneg_right hg (hb.trans ha),
-    mul_nonneg (mul_nonneg hz hs) (sub_nonneg.mpr ha)]
-theorem cut (ok : p.check B = true) (hb : 0 < b) (he : e 4+b*i < b*B)
+    mul_le_mul_of_nonneg_right hg hb]
+theorem cut (ok : p.check B = true) (hb : 0 < b) (_he : e 4+b*i < b*B)
     (hj : j ≤ e 2) {f : Vector5}
     (ht : p.v*b*τ ≤ p.v*b*f 2+p.s*f 4)
     (hm : p.v*b*e 2+p.s*e 4 ≤ p.v*b*f 2+p.s*f 4) :
     mulAt h*((p.c:ℚ)+((denRoof:ℚ)-p.u)*i+p.v*j+p.z*((τ:ℚ)-j)-
-      p.s*((B:ℚ)-i-(e 4:ℚ)/b)) ≤ (p.tilt h b B).pay i f := by
+      p.g*((B:ℚ)-i-(e 4:ℚ)/b)) ≤ (p.tilt h b B).pay i f := by
   obtain ⟨_,_,hv,hz,hg,_,_,_⟩ := of_decide_eq_true ok
   have h₀ : (p.g:ℚ)*p.v ≤ ((p.v:ℚ)-p.z)*p.s := by
     rw [← Nat.cast_sub hz]
     exact_mod_cast hg
   have hb' : (0:ℚ) < b := by exact_mod_cast hb
-  have ha : (e 4:ℚ)/b ≤ (B:ℚ)-i := by
-    apply (div_le_iff₀ hb').mpr
-    linarith only [show (e 4:ℚ)+b*i ≤ b*B by exact_mod_cast he.le]
   let m : ℚ := p.v*f 2+p.s*((f 4:ℚ)/b)
   have ht' : (p.v:ℚ)*τ ≤ m := by
     have h₁ := Nat.cast_le (α:=ℚ) |>.mpr ht
@@ -1139,8 +1135,8 @@ theorem cut (ok : p.check B = true) (hb : 0 < b) (he : e 4+b*i < b*B)
     unfold m
     field_simp
     linarith only [h₁]
-  have hcut := splice _ _ _ _ _ _ _ _ _ (by exact_mod_cast hv) (by positivity)
-    (by exact_mod_cast hz) h₀ ha (by positivity) (Nat.cast_nonneg p.s) ht' hj'
+  have hcut := splice _ _ _ _ _ _ _ ((B:ℚ)-i) _ (by exact_mod_cast hv) (by positivity)
+    (by exact_mod_cast hz) h₀ (by positivity) ht' hj'
   rw [tilt_eq p _ _ _ hb]
   apply mul_le_mul_of_nonneg_left _ (mul_pos h)
   dsimp only [m] at hcut
@@ -1153,7 +1149,7 @@ theorem Cue.short (hy : 0 < r.y) (hx : r.y ≤ r.x)
     (ok : (u.beam r lo hi).check u.B = true) (a b i j τ B : ℕ) :
     let p := u.beam r lo hi
     (denRoof:ℚ)*clipped (u.tangent lo hi) (u.box r a b) i j τ B =
-      (p.c:ℚ)+((denRoof:ℚ)-p.u)*i+p.v*j+p.z*((τ:ℚ)-j)-p.s*((u.B:ℚ)-i-(B:ℚ)/b) := by
+      (p.c:ℚ)+((denRoof:ℚ)-p.u)*i+p.v*j+p.z*((τ:ℚ)-j)-p.g*((u.B:ℚ)-i-(B:ℚ)/b) := by
   obtain ⟨_,_,hv,_⟩ := of_decide_eq_true ok
   change 0 < denRoof-u.vert r lo hi at hv
   have he : u.vert r lo hi ≤ denRoof := by omega
@@ -1166,7 +1162,7 @@ theorem Cue.short (hy : 0 < r.y) (hx : r.y ≤ r.x)
 
 theorem Cue.beam_excludes {P : Ideal R} {F : R} {G : Root F} {H : Raw}
     {g : Decoders} {s : K} {t Γ : Finset K} {d n : ℕ}
-    (tp : TrimPrice) (pk : Packet g s t h) (hl : 931 ≤ h) (hh : h ≤ 5349)
+    (tp : TrimPrice) (pk : Packet g s t h) (hl : 956 ≤ h) (hh : h ≤ 5369)
     (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
     (p : Law F (jetH H) (topH H) (botH H) G)
     (fit : Fits (u.tangent lo hi) (tray F u.A u.B) h)
@@ -1214,7 +1210,7 @@ open scoped Classical Pointwise
 namespace Beam
 variable {p : Beam} {h b B : ℕ} {F : R}
 
-theorem prop (ok : p.check B = true) (hb : 0 < b) (hh : 667 ≤ h) :
+theorem prop (ok : p.check B = true) (hb : 0 < b) (hh : 901 ≤ h) :
     let w := p.tilt h b B
     let d := p.pitch B
     0 ≤ w.scale ∧ 0 ≤ w.c ∧ w.h ≤ w.scale*(w.s*b:ℕ)+p.slope h ∧ 0 ≤ p.slope h ∧
@@ -1224,13 +1220,13 @@ theorem prop (ok : p.check B = true) (hb : 0 < b) (hh : 667 ≤ h) :
   have hb' : (b:ℚ) ≠ 0 := by positivity
   have hm := mul_pos h
   have h₀ : (p.g:ℚ)*B ≤ p.c := by exact_mod_cast hc
-  have h₁ : (p.g:ℚ) ≤ p.s := by exact_mod_cast hs
-  have h₂ : (p.u:ℚ) ≤ denRoof := by exact_mod_cast hu
+  have h₂ : (↑(p.u+(p.s-p.g):ℕ):ℚ) ≤ denRoof := by exact_mod_cast hu
   dsimp only [tilt,pitch,slope]
   refine ⟨by positivity,mul_nonneg hm (sub_nonneg.mpr h₀),?_,
     mul_nonneg hm (sub_nonneg.mpr h₂),?_,?_,?_⟩
   · rw [Nat.cast_mul,show mulAt h/(b:ℚ)*((p.s:ℚ)*b) = mulAt h*p.s by field_simp]
-    linarith only [mul_le_mul_of_nonneg_left h₁ hm]
+    rw [Nat.cast_add,Nat.cast_sub hs]
+    exact le_of_eq (by ring)
   · have hl' : ((2*p.g-p.s)*B/2:ℕ)*2 ≤ (2*p.g-p.s)*B := Nat.div_mul_le_self _ _
     have hl'' := Nat.cast_le (α:=ℚ) |>.mpr hl'
     rw [Nat.cast_mul,Nat.cast_ofNat,Nat.cast_mul,Nat.cast_sub hd,Nat.cast_mul,Nat.cast_ofNat] at hl''
@@ -1244,14 +1240,14 @@ theorem prop (ok : p.check B = true) (hb : 0 < b) (hh : 667 ≤ h) :
     exact le_of_eq (by field_simp)
   · rw [Nat.cast_sub hl]
     have hmin : 1 ≤ mulAt h*pad := by
-      have hh' : (667:ℚ) ≤ h := by exact_mod_cast hh
+      have hh' : (901:ℚ) ≤ h := by exact_mod_cast hh
       norm_num [mulAt,pad,denRoof,scale12]
       linarith
     linarith only [hmin]
 
 theorem under {a b lo h : ℕ} {V : ℕ → System} {P : Ideal R}
     {r k A : ℕ} (l : PlaneLaw P F 1)
-    (hl : 0 < lo) (ht : lo ≤ h) (hh : 667 ≤ h)
+    (hl : 0 < lo) (ht : lo ≤ h) (hh : 901 ≤ h)
     (ha : 0 < a) (hb : 0 < b) (ha' : a ≤ planeA F*A) (hb' : b ≤ planeB F*B)
     (pa : 0 < planeA F) (pb : 0 < planeB F)
     (ok : p.check B = true) (hg : (p.pitch B).good (tray F A B) r k = true)
@@ -1360,30 +1356,877 @@ theorem Cue.tilt_valid (tp : TrimPrice) (bp : BadPrice) (sp : SupplyPrice7101)
   apply le_of_mul_le_mul_right _ (show (0:ℚ) < Census.scale by norm_num [Census.scale])
   exact hn.trans (hm.symm.trans_le ((add_le_add hh₀ hh₁).trans hpay))
 
-def tiltRow (v : Book) (w : ℕ → Cue) (pick : ℕ → Bool) (lo hi i : ℕ) :=
+end Iris71.Geo.Radial
+end
+end
+
+/- Two tangent rates on disjoint ranges of the translated final exponent. -/
+set_option autoImplicit false
+set_option maxHeartbeats 1750000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Iris71.Geo.Radial
+open Atlas71 Atlas71.Multi Gauss MvPolynomial Module Finset
+open Koala73.Geometry
+open scoped Classical Pointwise
+namespace Mosaic
+open Tilt
+variable {P : Ideal R} {d A B i j n k t : ℕ} {F Q J D N : R} {G : Root F}
+variable {q : Tray} {e : Vector5} {U : System}
+
+/-- A payment depending on the sum of the layer and vertical indices,
+    and on the final exponent translated by the layer. -/
+abbrev Meter := ℕ → ℕ → ℚ
+variable {w : Meter}
+def fee (w : Meter) (q : Tray) (i j : ℕ) (e : Vector5) := w (e 2+j) (e 4+q.b*i)
+def part (q : Tray) (i : ℕ) (v : Vector5 → Prop) : System :=
+  restrictSupport Ω {e | allowed q i 0 e ∧ v e}
+theorem mem_part {v : Vector5 → Prop} :
+    Q ∈ part q i v ↔ Q ∈ bin q i 0 ∧ ∀ e ∈ Q.support, v e := by
+  rw [part,mem_restrictSupport_iff,mem_bin]
+  exact ⟨fun h => ⟨fun _ he => (h he).1, fun _ he => (h he).2⟩,fun h _ he => ⟨h.1 _ he,h.2 _ he⟩⟩
+theorem part_le (q : Tray) (i : ℕ) (v : Vector5 → Prop) :
+    part q i v ≤ bin q i 0 := fun _ h => (mem_part.mp h).1
+instance (q : Tray) (i : ℕ) (v : Vector5 → Prop) : Module.Finite Ω (part q i v) :=
+  Submodule.finiteDimensional_of_le (part_le ..)
+
+theorem count (q : Tray) (i : ℕ) (v : Vector5 → Prop) [DecidablePred v] :
+    (finrank Ω (part q i v):ℚ) = ∑ a : Slice q i, if v a.val then (1:ℚ) else 0 := by
+  let u := fun e : Vector5 => allowed q i 0 e
+  let e : {a : Slice q i // v a.val} ≃ {a // u a ∧ v a} := Equiv.subtypeSubtypeEquivSubtypeInter u v
+  let inst : Fintype {a // u a ∧ v a} := Fintype.ofEquiv {a : Slice q i // v a.val} e
+  have hc : finrank Ω (part q i v) = Fintype.card {a : Slice q i // v a.val} := by
+    rw [part,finrank_eq_card_basis (basisRestrictSupport Ω _)]
+    exact Fintype.card_congr e.symm
+  rw [hc,Fintype.card_subtype (fun a : Slice q i => v a.val),sum_boole]
+
+def paid (w : Meter) (q : Tray) (i j n : ℕ) :=
+  ∑ a : Slice q i, if (n+1:ℚ) ≤ fee w q i j a.val then (1:ℚ) else 0
+
+theorem remainder (w : Meter) (q : Tray) (i n : ℕ) :
+    (finrank Ω (part q i fun e => fee w q i i e < n+1):ℚ) + paid w q i i n =
+    finrank Ω (bin q i 0) := by
+  rw [count,paid,←sum_add_distrib,←slice_card]
+  rw [←card_univ,←mul_one ((#(univ : Finset (Slice q i))):ℚ),←nsmul_eq_mul,←sum_const]
+  apply sum_congr rfl
+  intro e _
+  simp only [←not_le]
+  split <;> simp_all
+
+/-- The highest final degree of a nonzero product is attained by a pair
+    of terms of highest final degree in both factors. -/
+theorem high (l : PlaneLaw P F d) (hn : Q ≠ 0) :
+    ∃ e ∈ Q.support, ∃ f ∈ (F*Q).support, f 2 = e 2 ∧ f 4 = e 4+planeB F := by
+  obtain ⟨a,ha,he⟩ := exists_mem_eq_sup _
+    (support_nonempty.mpr (mul_ne_zero l.prime.ne_zero hn)) (fun e : Vector5 => e 4)
+  have hh : degreeOf 4 F + degreeOf 4 Q = a 4 := by
+    rw [←degreeOf_mul_eq l.prime.ne_zero hn,degreeOf_eq_sup,he]
+  obtain ⟨b,hb,e,he',rfl⟩ := Finset.mem_add.mp (MvPolynomial.support_mul F Q ha)
+  have hf := monomial_le_degreeOf 2 hb
+  rw [l.free] at hf
+  refine ⟨e,he',b+e,ha,?_,?_⟩
+  · rw [Finsupp.add_apply];omega
+  simp only [Finsupp.add_apply,planeB] at hh ⊢
+  have := monomial_le_degreeOf 4 he'
+  have := monomial_le_degreeOf 4 hb
+  omega
+
+def excludes (w : Meter) (F : R) (U : System) (q : Tray) (i n : ℕ) :=
+  ∀ Q ∈ successive U F i, ¬ F ∣ Q →
+    ∀ Q₀ ∈ bin q i 0, vertical F Q₀ = vertical F Q →
+      ∃ e ∈ Q₀.support, (n+1:ℚ) ≤ fee w q i i e
+
+theorem step (l : PlaneLaw P F d) (hu : U ≤ bin (tray F A B) 0 0)
+    (ho : excludes w F U (tray F A B) i n) :
+    (finrank Ω (successive U F i):ℚ) + paid w (tray F A B) (i+1) i n ≤
+      (finrank Ω (successive U F (i+1)):ℚ) + paid w (tray F A B) i i n := by
+  let q := tray F A B
+  let T := part q i (fun e => fee w q i i e < n+1)
+  let V := part q (i+1) (fun e => (n+1:ℚ) ≤ fee w q (i+1) i e)
+  let L := T ⊔ times F V
+  have hu₀ := Submodule.finiteDimensional_of_le (success_le l hu i)
+  have hu₁ := Submodule.finiteDimensional_of_le (success_le l hu (i+1))
+  have a : L ⊔ successive U F i ≤ bin q i 0 := by
+    refine sup_le (sup_le (part_le ..) ?_) (success_le l hu i)
+    rintro _ ⟨Q,hQ,rfl⟩
+    exact (mul_bin l).mpr (mem_part.mp hQ).1
+  have b : L ⊓ successive U F i ≤ times F (successive U F (i+1)) := by
+    rintro Q ⟨h,hQ⟩
+    by_cases hd : F ∣ Q
+    · obtain ⟨Z₀,rfl⟩ := hd
+      exact ⟨_,success_step.mpr hQ,rfl⟩
+    obtain ⟨Z₀,hZ,_,⟨Y₀,_,rfl⟩,he⟩ := Submodule.mem_sup.mp h
+    obtain ⟨hz,hh⟩ := mem_part.mp hZ
+    have hf : vertical F F = 0 := by
+      have hr : residue F F = 0 := AdjoinRoot.mk_eq_zero.mpr dvd_rfl
+      rw [vertical_free F l.free,hr,map_zero]
+    have heq : vertical F Z₀ = vertical F Q := by
+      change Z₀+F*Y₀=Q at he
+      rw [←he,map_add,map_mul,hf,zero_mul,add_zero]
+    obtain ⟨e,he',hv⟩ := ho _ hQ hd _ hz heq
+    exact ((hh e he').not_ge hv).elim
+  have c : T ⊓ times F V = ⊥ := by
+    refine bot_unique ?_
+    rintro _ ⟨hQ,zz,hZ,rfl⟩
+    by_cases hz : zz = 0
+    · simp [hz]
+    obtain ⟨e,he,f,hf,h₂,h₄⟩ := high l hz
+    have h₁ := (mem_part.mp hQ).2 f hf
+    have h₀ := (mem_part.mp hZ).2 e he
+    have hj : fee w q i i f = fee w q (i+1) i e := by
+      unfold fee
+      rw [h₂,h₄, Nat.mul_succ,add_assoc,add_comm (planeB F)]
+      rfl
+    rw [hj] at h₁
+    exact (h₀.not_gt h₁).elim
+  have ha := Submodule.finrank_mono a
+  have hb := Submodule.finrank_mono b
+  have hd := Submodule.finrank_sup_add_finrank_inf_eq L (successive U F i)
+  have he := Submodule.finrank_sup_add_finrank_inf_eq T (times F V)
+  rw [rank_times l.prime.ne_zero] at hb
+  rw [c,finrank_bot,add_zero,rank_times l.prime.ne_zero] at he
+  have hh : finrank Ω (successive U F i) + finrank Ω T + finrank Ω V ≤
+      finrank Ω (successive U F (i+1)) + finrank Ω (bin q i 0) := by
+    change finrank Ω L = _ at he
+    omega
+  have hr := Nat.cast_le (α:=ℚ) |>.mpr hh
+  have ht := remainder w q i n
+  have hv : (finrank Ω V:ℚ) = paid w q (i+1) i n := count ..
+  simp only [Nat.cast_add,hv] at hr
+  dsimp only [T,q] at *
+  linarith only [hr,ht]
+end Mosaic
+end Iris71.Geo.Radial
+end
+
+set_option autoImplicit false
+set_option maxHeartbeats 1750000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Iris71.Geo.Radial
+open Atlas71 Atlas71.Multi Gauss MvPolynomial Module Finset
+open Koala73.Geometry
+open scoped Classical Pointwise
+namespace Mosaic
+open Tilt
+variable {P : Ideal R} {d A B i j n k t : ℕ} {F Q J D N : R} {G : Root F}
+variable {q : Tray} {e : Vector5} {U : System}
+
+variable {w : Meter}
+theorem layer_step (l : PlaneLaw P F d) (hu : U ≤ bin (tray F A B) 0 0)
+    (ho : ∀ i < k, excludes w F U (tray F A B) i n)
+    (hk : mass (tray F A B) k 0 = 0) :
+    (finrank Ω U:ℚ) ≤ paid w (tray F A B) 0 0 n +
+    ∑ i ∈ range k, (paid w (tray F A B) (i+1) (i+1) n-paid w (tray F A B) (i+1) i n) := by
+  let q := tray F A B
+  let f (i : ℕ) := (finrank Ω (successive U F i):ℚ) - paid w q i i n
+  have hstep (i : ℕ) (hi : i ∈ range k) :
+      f i - f (i+1) ≤ paid w q (i+1) (i+1) n - paid w q (i+1) i n := by
+    have h := step l hu (ho i (mem_range.mp hi))
+    dsimp only [f,q]
+    linarith only [h]
+  have he := sum_le_sum hstep
+  have hb := sum_backward f 0 k
+  simp only [zero_add] at hb
+  rw [hb] at he
+  have hz := mass_six q k 0
+  have hk' : mass q k 0 = 0 := hk
+  rw [hk',zero_mul,zero_mul] at hz
+  have hl : f k ≤ 0 := by
+    have h₀ := Nat.cast_le (α:=ℚ) |>.mpr (Submodule.finrank_mono (success_le l hu k))
+    have h₁ : 0 ≤ paid w q k k n := by
+      unfold paid
+      apply sum_nonneg; intro a _;split <;> norm_num
+    dsimp only [f,q] at *
+    linarith only [hz,h₀,h₁]
+  have h0 : f 0 = (finrank Ω U:ℚ) - paid w q 0 0 n := by unfold f;rw [success_zero]
+  rw [h0] at he
+  dsimp only [q] at *
+  linarith only [he,hl]
+
+/-- Sum an estimate on the final coordinate separately in every fibre. -/
+theorem sum_on_shelf (q : Tray) (i : ℕ) (f g : ℕ → ℕ → ℚ)
+    (h : ∀ j, (∑ e ∈ range (q.b*(q.B-i)), f j e) ≤
+      ∑ e ∈ range (q.b*(q.B-i)), g j e) :
+    (∑ a : Slice q i, f (a.val 2) (a.val 4)) ≤ ∑ a : Slice q i, g (a.val 2) (a.val 4) := by
+  have hc (r : ℕ → ℕ → ℚ) : (∑ a : Slice q i, r (a.val 2) (a.val 4)) =
+      ∑ z : ShelfBox q i 0, r z.1.1.val z.2.2.val :=
+    Fintype.sum_equiv (shelfEquiv q i 0) _ _ (fun _ => rfl)
+  rw [hc f,hc g]
+  unfold ShelfBox
+  rw [Fintype.sum_prod_type,Fintype.sum_prod_type]
+  refine sum_le_sum fun z _ => ?_
+  rw [Fintype.sum_prod_type,Fintype.sum_prod_type]
+  refine sum_le_sum fun a _ => ?_
+  rw [Fin.sum_univ_eq_sum_range (f z.1.val),Fin.sum_univ_eq_sum_range (g z.1.val)]
+  exact h _
+
+structure Costs (q : Tray) (w : Meter) (c v x : ℚ) : Prop where
+  nn : ∀ j e, 0 ≤ w j e
+  start : ∀ j, (∑ e ∈ range (q.b*q.B), w j e) ≤ (q.b*q.B:ℕ)*(c+v*j:ℚ)
+  inc : ∀ i j, (∑ e ∈ range (q.b*(q.B-i)), (w (j+1) (e+q.b*i)-w j (e+q.b*i))) ≤
+    (q.b*(q.B-i):ℕ)*(x:ℚ)
+  mono : ∀ j e, w j e ≤ w (j+1) e
+
+variable {c v x : ℚ}
+theorem start_sum (h : Costs q w c v x) (t : ℕ) :
+    (∑ n ∈ range t, paid w q 0 0 n) ≤
+      c*finrank Ω (bin q 0 0)+v*(∑ a : Slice q 0, (a.val 2:ℚ)) := by
+  have hs := sum_on_shelf q 0 w (fun j _ => c+v*j) (fun j => by
+    rw [Nat.sub_zero,sum_const,card_range,nsmul_eq_mul]
+    exact h.start j)
+  simp only [sum_add_distrib,←Finset.mul_sum,sum_const,card_univ,nsmul_eq_mul,slice_card] at hs
+  rw [mul_comm c]
+  refine le_trans ?_ hs
+  unfold paid
+  rw [sum_comm]
+  refine sum_le_sum fun a _ => ?_
+  rw [integer_steps,Nat.cast_min]
+  exact min_le_of_right_le (Nat.floor_le (by
+    simp only [fee,Nat.mul_zero,Nat.add_zero]
+    exact h.nn _ _))
+
+theorem inc_sum (h : Costs q w c v x) (i t : ℕ) :
+    (∑ n ∈ range t, (paid w q (i+1) (i+1) n-paid w q (i+1) i n)) ≤
+      (x+1)*finrank Ω (bin q (i+1) 0) := by
+  let f := fun j e => w (j+i+1) (e+q.b*(i+1))-w (j+i) (e+q.b*(i+1))
+  have hs := sum_on_shelf q (i+1) (fun j e => f j e+1) (fun _ _ => x+1)
+    (fun j => by
+      rw [sum_add_distrib,sum_const,sum_const,card_range,nsmul_eq_mul,nsmul_eq_mul,mul_add]
+      exact add_le_add (h.inc _ (j+i)) le_rfl)
+  rw [sum_const,card_univ,nsmul_eq_mul,slice_card,mul_comm _ (x+1)] at hs
+  refine le_trans ?_ hs
+  simp only [paid,←sum_sub_distrib]
+  rw [sum_comm]
+  refine sum_le_sum fun a _ => ?_
+  rw [sum_sub_distrib,integer_steps,integer_steps]
+  simp only [f,fee,←Nat.add_assoc]
+  have he := Tilt.rise (w (a.val 2+i+1) (a.val 4+q.b*(i+1))) (f (a.val 2) (a.val 4)) t
+    (sub_nonneg.mpr (h.mono _ _))
+  simp only [f,sub_sub_cancel] at he
+  exact he
+
+theorem total (l : PlaneLaw P F d) (h : Costs (tray F A B) w c v x) {V : ℕ → System}
+    (hu : ∀ n, V n ≤ bin (tray F A B) 0 0)
+    (ho : ∀ n, ∀ i < k, excludes w F (V n) (tray F A B) i n)
+    (hk : mass (tray F A B) k 0 = 0) (t : ℕ) :
+    (∑ n ∈ range t, (finrank Ω (V n):ℚ)) ≤
+      c*finrank Ω (bin (tray F A B) 0 0)+v*(∑ a : Slice (tray F A B) 0, (a.val 2:ℚ)) +
+      (x+1)*series k (fun j => (finrank Ω (bin (tray F A B) j 0):ℚ)) := by
+  have hf := sum_le_sum (s:=range t) fun n _ => layer_step l (hu n) (ho n) hk
+  rw [sum_add_distrib] at hf
+  refine hf.trans (add_le_add (start_sum h t) ?_)
+  rw [sum_comm,series,mul_sum]
+  exact sum_le_sum fun i _ => inc_sum h i t
+end Mosaic
+end Iris71.Geo.Radial
+end
+
+set_option autoImplicit false
+set_option maxHeartbeats 1750000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Iris71.Geo.Radial
+open Atlas71 Atlas71.Multi Gauss MvPolynomial Module Finset
+open Koala73.Geometry
+open scoped Classical Pointwise
+namespace Mosaic
+open Tilt
+variable {P : Ideal R} {d A B i j n k t : ℕ} {F Q J D N : R} {G : Root F}
+variable {q : Tray} {e : Vector5} {U : System}
+
+structure Piece where
+  d : ℕ
+  v : ℕ
+  s : ℕ
+
+def Piece.pay (p : Piece) (j : ℕ) (u : ℚ) := (p.d:ℚ)+p.v*j+p.s*u
+
+structure Duo where
+  K : ℕ
+  front : Piece
+  back : Piece
+
+def Duo.read (z : Duo) (b : ℕ) : Meter :=
+  fun j e => (if e < b*z.K then z.front else z.back).pay j ((e:ℚ)/b)
+
+def Duo.center (z : Duo) (B : ℕ) :=
+  z.K*(2*z.front.d+z.front.s*z.K)+(B-z.K)*(2*z.back.d+z.back.s*(B+z.K))
+def Duo.speed (z : Duo) (B : ℕ) := z.K*z.front.v+(B-z.K)*z.back.v
+
+theorem stair (m : ℕ) :
+    2*(∑ e ∈ range m, (e:ℚ)) ≤ (m:ℚ)^2 := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [sum_range_succ,Nat.cast_succ]
+    linarith
+
+theorem half_range (p : Piece) {b : ℕ} (hb : 0 < b) (k a j : ℕ) :
+    2*(∑ e ∈ range (b*k), p.pay j (((b*a+e:ℕ):ℚ)/b)) ≤
+      (b:ℚ)*k*(2*p.d+2*p.v*j+p.s*(2*(a:ℚ)+k)) := by
+  have hbr : 0 < (b:ℚ) := by positivity
+  simp only [Piece.pay,Nat.cast_add,Nat.cast_mul,←Finset.mul_sum,←Finset.sum_div,
+    sum_add_distrib,sum_const,nsmul_eq_mul,card_range]
+  apply le_of_mul_le_mul_right _ hbr
+  have h := mul_le_mul_of_nonneg_left (stair (b*k)) (Nat.cast_nonneg (α:=ℚ) p.s)
+  rw [Nat.cast_mul] at h
+  field_simp
+  linarith only [h]
+
+theorem Duo.begin_sum (z : Duo) {b B : ℕ} (hb : 0 < b) (hk : z.K ≤ B) (j : ℕ) :
+    2*(∑ e ∈ range (b*B), z.read b j e) ≤
+      b*((z.center B:ℚ)+2*z.speed B*j) := by
+  have he : b*B = b*z.K+b*(B-z.K) := by rw [←Nat.left_distrib,Nat.add_sub_of_le hk]
+  rw [he,sum_range_add]
+  have left : (∑ i ∈ range (b*z.K), z.read b j i) =
+      ∑ i ∈ range (b*z.K), z.front.pay j (((b*0+i:ℕ):ℚ)/b) := by
+    refine sum_congr rfl fun e h => ?_
+    simp only [read,if_pos (mem_range.mp h),Nat.mul_zero,Nat.zero_add]
+  have right : (∑ i ∈ range (b*(B-z.K)), z.read b j (b*z.K+i)) =
+      ∑ i ∈ range (b*(B-z.K)), z.back.pay j (((b*z.K+i:ℕ):ℚ)/b) := by
+    refine sum_congr rfl fun e _ => ?_
+    simp only [read,if_neg (not_lt.mpr (Nat.le_add_right (b*z.K) e))]
+  rw [left,right,mul_add]
+  refine le_trans (add_le_add (half_range _ hb _ 0 j) (half_range _ hb _ z.K j)) ?_
+  simp only [center,speed,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_zero,Nat.cast_sub hk]
+  exact le_of_eq (by ring)
+
+theorem Duo.change (z : Duo) (b j e : ℕ) :
+    z.read b (j+1) e-z.read b j e =
+      if e < b*z.K then (z.front.v:ℚ) else (z.back.v:ℚ) := by
+  unfold read Piece.pay
+  split <;> push_cast <;> ring
+
+theorem Duo.increment (z : Duo) {B : ℕ} (hk : z.K ≤ B) (hv : z.back.v ≤ z.front.v)
+    (b i j : ℕ) :
+    (B:ℚ)*(∑ e ∈ range (b*(B-i)), (z.read b (j+1) (e+b*i)-z.read b j (e+b*i))) ≤
+      (b*(B-i):ℕ)*(z.speed B:ℚ) := by
+  let n := b*(B-i)
+  let k := b*(z.K-i)
+  have hki : k ≤ n := Nat.mul_le_mul_left _ (Nat.sub_le_sub_right hk _)
+  have hl : (range n).filter (fun e => e+b*i < b*z.K) = range k := by
+    ext e
+    simp only [mem_filter,mem_range]
+    unfold k n at *
+    simp only [Nat.mul_sub] at hki ⊢
+    omega
+  have hs : (∑ e ∈ range (b*(B-i)), (z.read b (j+1) (e+b*i)-z.read b j (e+b*i))) =
+      (n:ℚ)*z.back.v+k*((z.front.v:ℚ)-z.back.v) := by
+    simp_rw [change]
+    have ha (e : ℕ) :
+        (if e+b*i < b*z.K then (z.front.v:ℚ) else (z.back.v:ℚ)) =
+        z.back.v+(if e+b*i < b*z.K then (z.front.v:ℚ)-z.back.v else 0) := by
+      split <;> ring
+    simp_rw [ha]
+    rw [sum_add_distrib,←sum_filter,hl,sum_const,sum_const,card_range,card_range,
+      nsmul_eq_mul,nsmul_eq_mul]
+  have hm : (B:ℚ)*k ≤ (n:ℚ)*z.K := by
+    have h' : B*(z.K-i) ≤ (B-i)*z.K := by
+      by_cases hi : i ≤ z.K
+      · rw [Nat.mul_sub,Nat.sub_mul,Nat.mul_comm i]
+        exact Nat.sub_le_sub_left (Nat.mul_le_mul_right _ hk) _
+      simp [Nat.sub_eq_zero_of_le (le_of_not_ge hi)]
+    exact_mod_cast (show B*k ≤ n*z.K by
+      unfold k n
+      rw [mul_left_comm, mul_assoc b]
+      exact Nat.mul_le_mul_left _ h')
+  rw [hs]
+  change _ ≤ (n:ℚ)*_
+  have h := mul_le_mul_of_nonneg_right hm
+    (sub_nonneg.mpr (Nat.cast_le (α:=ℚ) |>.mpr hv))
+  simp only [speed,Nat.cast_add,Nat.cast_mul,Nat.cast_sub hk]
+  linarith only [h]
+
+theorem Duo.cost (z : Duo) (hb : 0 < q.b) (hB : 0 < q.B)
+    (hk : z.K ≤ q.B) (hv : z.back.v ≤ z.front.v) {C V : ℕ}
+    (hc : z.center q.B ≤ 2*q.B*C) (hs : z.speed q.B ≤ q.B*V) :
+    Costs q (z.read q.b) C V V := by
+  have h₀ : (z.center q.B:ℚ) ≤ 2*q.B*C := by exact_mod_cast hc
+  have h₁ : (z.speed q.B:ℚ) ≤ q.B*V := by exact_mod_cast hs
+  refine ⟨fun j e => ?_,fun j => ?_,fun i j => ?_,fun j e => ?_⟩
+  · unfold read Piece.pay
+    positivity
+  · have h := z.begin_sum hb hk j
+    rw [Nat.cast_mul]
+    have h₂ := mul_le_mul_of_nonneg_left h₀ (Nat.cast_nonneg (α:=ℚ) q.b)
+    have h₃ := mul_le_mul_of_nonneg_right h₁
+      (show (0:ℚ) ≤ q.b*(j:ℚ) by positivity)
+    linarith only [h,h₂,h₃]
+  · apply le_of_mul_le_mul_left _ (show (0:ℚ) < q.B by positivity)
+    have h := z.increment hk hv q.b i j
+    have he := mul_le_mul_of_nonneg_left h₁ (Nat.cast_nonneg (α:=ℚ) (q.b*(q.B-i)))
+    linarith only [h,he]
+  · rw [←sub_nonneg,change]
+    split <;> positivity
+
+theorem scaled {w : Meter} {c v x m : ℚ} (h : Costs q w c v x) (hm : 0 ≤ m) :
+    Costs q (fun j e => m*w j e) (m*c) (m*v) (m*x) := by
+  refine ⟨fun j e => mul_nonneg hm (h.nn _ _),fun j => ?_,fun i j => ?_,
+    fun j e => mul_le_mul_of_nonneg_left (h.mono j e) hm⟩
+  · rw [←Finset.mul_sum]
+    exact (mul_le_mul_of_nonneg_left (h.start j) hm).trans_eq (by ring)
+  · simp only [←mul_sub,←Finset.mul_sum]
+    exact (mul_le_mul_of_nonneg_left (h.inc i j) hm).trans_eq (by ring)
+end Mosaic
+end Iris71.Geo.Radial
+end
+
+set_option autoImplicit false
+set_option maxHeartbeats 1750000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Iris71.Geo.Radial
+open Atlas71 Atlas71.Multi Gauss MvPolynomial Module Finset
+open Koala73.Geometry
+open scoped Classical Pointwise
+namespace Mosaic
+open Tilt
+variable {P : Ideal R} {d A B i j n k t : ℕ} {F Q J D N : R} {G : Root F}
+variable {q : Tray} {e : Vector5} {U : System}
+open Beam Flow Ruling
+open Iris71.Certificate
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+variable {r : Ticket} {u : Cue} {lo hi h τ a b : ℕ}
+
+def linked (p : Beam) (B : ℕ) (f a : Piece) :=
+  p.check B = true ∧ p.u+p.v=denRoof ∧ p.z ≤ f.v ∧
+  f.v*(p.c-p.g*B) ≤ p.z*f.d+(f.v-p.z)*a.d ∧
+  f.v*p.v ≤ p.z*f.v+(f.v-p.z)*a.v ∧
+  f.v*p.g ≤ (f.v-p.z)*a.s
+
+def Duo.sound (z : Duo) (B : ℕ) :=
+  0 < z.front.v ∧ z.K ≤ B ∧ z.back.v ≤ z.front.v ∧
+  z.front.d+z.front.v*28892 ≤ z.back.d+z.back.v*28892+z.back.s*z.K
+
+theorem Duo.floor {z : Duo} (hz : z.sound B) (hb : 0 < b) {j e : ℕ} (hj : j ≤ 28892) :
+    (z.front.d:ℚ)+z.front.v*j ≤ z.read b j e := by
+  obtain ⟨_,_,hv,h⟩ := hz
+  unfold read
+  split
+  · exact le_add_of_nonneg_right (by positivity)
+  next he =>
+    have hk : (z.K:ℚ) ≤ (e:ℚ)/b := by
+      rw [le_div_iff₀ (by positivity),mul_comm]
+      exact_mod_cast (le_of_not_gt he)
+    have h₀ := Nat.cast_le (α:=ℚ) |>.mpr h
+    push_cast at h₀
+    have h₁ := mul_le_mul_of_nonneg_left hk (Nat.cast_nonneg (α:=ℚ) z.back.s)
+    have h₂ := mul_nonneg (sub_nonneg.mpr (Nat.cast_le (α:=ℚ) |>.mpr hv))
+      (show (0:ℚ) ≤ 28892-j by exact sub_nonneg.mpr (by exact_mod_cast hj))
+    unfold Piece.pay
+    linarith only [h₀,h₁,h₂]
+
+theorem combine {p : Beam} {f a : Piece} (hs : linked p B f a) (hv : 0 < f.v)
+    {x m : ℚ} (hx : 0 ≤ x)
+    (hh : (f.d:ℚ)+f.v*((τ:ℚ)+i) ≤ m)
+    (ha : a.pay (j+i) x ≤ m) :
+    (p.c:ℚ)-p.g*B+p.v*((j:ℚ)+i)+p.z*((τ:ℚ)-j)+p.g*x ≤ m := by
+  obtain ⟨hok,_,hz,hd,hw,hg⟩ := hs
+  obtain ⟨_,_,_,_,_,_,_,hb⟩ := of_decide_eq_true hok
+  have h₀ := Nat.cast_le (α:=ℚ) |>.mpr hd
+  have h₁ := Nat.cast_le (α:=ℚ) |>.mpr hw
+  have h₂ := Nat.cast_le (α:=ℚ) |>.mpr hg
+  simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub hb,Nat.cast_sub hz] at h₀ h₁ h₂
+  rw [Piece.pay,Nat.cast_add] at ha
+  apply le_of_mul_le_mul_left _ (show (0:ℚ) < f.v by positivity)
+  have h₃ := mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg (α:=ℚ) p.z)
+  have h₄ := mul_le_mul_of_nonneg_left ha (sub_nonneg.mpr (Nat.cast_le (α:=ℚ) |>.mpr hz))
+  linarith only [h₀,mul_le_mul_of_nonneg_right h₁
+    (show (0:ℚ) ≤ j+(i:ℚ) by positivity),mul_le_mul_of_nonneg_right h₂ hx,h₃,h₄]
+
+theorem link_pay {z : Duo} (hz : z.sound B) {p : Beam} {k : ℕ}
+    (hb : 0 < b) (hs : linked p B z.front (if k+b*i < b*z.K then z.front else z.back))
+    {r e : ℕ} (hr : r ≤ k) (hj : j ≤ e) {m : ℚ}
+    (hh : (z.front.d:ℚ)+z.front.v*((τ:ℚ)+i) ≤ m)
+    (ha : z.read b (e+i) (k+b*i) ≤ m) :
+    (p.c:ℚ)+((denRoof:ℚ)-p.u)*i+p.v*j+p.z*((τ:ℚ)-j)-p.g*((B:ℚ)-i-(r:ℚ)/b) ≤ m := by
+  let a₀ := if k+b*i < b*z.K then z.front else z.back
+  let x := ((k+b*i:ℕ):ℚ)/b
+  have h₁ : a₀.pay (j+i) x ≤ m := by
+    apply le_trans _ ha
+    change a₀.pay (j+i) x ≤ a₀.pay (e+i) x
+    unfold Piece.pay
+    exact add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left
+      (Nat.cast_le.mpr (Nat.add_le_add_right hj _)) (by positivity))) le_rfl
+  have hc := combine hs hz.1 (show 0 ≤ x by unfold x;positivity) hh h₁
+  have hi : x = (k:ℚ)/b+i := by
+    unfold x
+    push_cast
+    field_simp
+  rw [hi] at hc
+  have h₂ := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right
+    (Nat.cast_le (α:=ℚ) |>.mpr hr) (Nat.cast_nonneg b)) (Nat.cast_nonneg (α:=ℚ) p.g)
+  have h₃ : (p.u:ℚ)+p.v=denRoof := by exact_mod_cast hs.2.1
+  linarith only [hc,h₂,congrArg (fun w : ℚ => w*i) h₃]
+end Mosaic
+end Iris71.Geo.Radial
+end
+
+set_option autoImplicit false
+set_option maxHeartbeats 1750000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Iris71.Geo.Radial
+open Atlas71 Atlas71.Multi Gauss MvPolynomial Module Finset
+open Koala73.Geometry
+open scoped Classical Pointwise
+namespace Mosaic
+open Tilt
+variable {P : Ideal R} {d A B i j n k t : ℕ} {F Q J D N : R} {G : Root F}
+variable {q : Tray} {e : Vector5} {U : System}
+open Beam Flow Ruling
+open Iris71.Certificate
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+variable {r : Ticket} {u : Cue} {lo hi h τ a b : ℕ}
+
+variable {g : Decoders} {s : K} {t Γ : Finset K} {H : Raw}
+variable {z : Duo}
+
+def Arm (r : Ticket) (z : Duo) (A B lo hi h : ℕ) (F : R) (Γ : Finset K) (a : Piece) : Prop :=
+  ∃ u : Cue, Fits (u.tangent lo hi) (tray F A B) h ∧
+    (u.tangent lo hi).μ*p7000*planeB F < (Γ.card:ℚ) ∧
+    tray F A B = u.box r (planeA F) (planeB F) ∧ u.B = B ∧
+    linked (u.beam r lo hi) B z.front a
+
+theorem exclude_pair (tp : TrimPrice) (pk : Packet g s t h) (hl : 956 ≤ h) (hh : h ≤ 5369)
+    (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
+    (p : Law F (jetH H) (topH H) (botH H) G)
+    (hs : ∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z))
+    (hy : 0 < r.y) (hx : r.y ≤ r.x) (hz : z.sound B)
+    (one : Arm r z A B lo hi h F Γ z.front) (two : Arm r z A B lo hi h F Γ z.back)
+    (n i : ℕ) :
+    excludes (fun j e => mulAt h*z.read (planeB F) j e) F
+      (layers g s t h (planeA F*A) (planeB F*B) n) (tray F A B) i n := by
+  intro Q hQ hd Q₀ h₀ he
+  let j := (vertical F Q).rootMultiplicity G
+  let τ := (vertical F Q).natDegree
+  have hne : ¬F ∣ Q₀ := by
+    rintro ⟨a,rfl⟩
+    apply hd
+    apply vertical_dvd p.prime p.free p.balance.positive
+    have hv : residue F F = 0 := AdjoinRoot.mk_eq_zero.mpr dvd_rfl
+    rw [←he,map_mul,vertical_free F p.free,hv,map_zero,zero_mul]
+  have hQ₀ := support_nonempty.mpr (show Q₀ ≠ 0 by rintro rfl;exact hne (dvd_zero _))
+  obtain ⟨a,ha,ea⟩ := exists_mem_eq_sup _ hQ₀ (fun e : Vector5 => e 2)
+  have hd' : τ ≤ a 2 := by
+    unfold τ
+    rw [←he,←ea,←degreeOf_eq_sup]
+    exact Polynomial.natDegree_map_le.trans (unpack_degree 2 Q₀)
+  have hj : j ≤ a 2 := by
+    have hu := p.root_le (G:=G) hne
+    rw [he,degreeOf_eq_sup,ea] at hu
+    exact hu
+  let S := Q₀.support.filter (fun e => j ≤ e 2)
+  obtain ⟨e,he',ee⟩ := exists_mem_eq_sup _ (show S.Nonempty from
+    ⟨a,mem_filter.mpr ⟨ha,hj⟩⟩) (fun u : Vector5 => u 4)
+  obtain ⟨hmem,hj'⟩ := mem_filter.mp he'
+  let b := planeB F
+  have hgate : Arm r z A B lo hi h F Γ
+      (if e 4+b*i < b*z.K then z.front else z.back) := by
+    split
+    · exact one
+    exact two
+  obtain ⟨u,fit,hbig,eq,hB,link⟩ := hgate
+  obtain ⟨e₀,he₀,hj₀,hr⟩ := tp pk hl hh ht l gr p fit hs hbig hQ hd Q₀ h₀ he
+  have hr' : e₀ 4 ≤ e 4 :=
+    (le_sup (s:=S) (f:=fun y : Vector5 => y 4) (mem_filter.mpr ⟨he₀,hj₀⟩)).trans_eq ee
+  have hai : a 2+i ≤ 28892 := by
+    have h := (mem_bin.mp h₀ a ha).2.1
+    rw [eq] at h
+    simp only [Cue.box] at h
+    have : i ≤ r.y*i := Nat.le_mul_of_pos_left i hy
+    omega
+  let m := max (z.read b (a 2+i) (a 4+b*i)) (z.read b (e 2+i) (e 4+b*i))
+  have hf : (z.front.d:ℚ)+z.front.v*((τ:ℚ)+i) ≤ m := by
+    have ha₀ := z.floor hz fit.b (e:=a 4+b*i) hai
+    rw [Nat.cast_add] at ha₀
+    refine le_trans ?_ (ha₀.trans (le_max_left ..))
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left
+      (add_le_add (by exact_mod_cast hd') le_rfl) (by positivity))
+  have ht' := link_pay hz fit.b link hr' hj' hf (show z.read b (e 2+i) (e 4+b*i) ≤ m from le_max_right ..)
+  have hprice : (n+1:ℚ) ≤ mulAt h*m := by
+    refine hr.trans (le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left ht' (mul_pos h)))
+    have hok : (u.beam r lo hi).check u.B = true := by rw [hB];exact link.1
+    rw [eq,←hB,← Cue.short hy hx hok (planeA F)]
+    unfold mulAt
+    field_simp [denRoof_pos.ne']
+    rfl
+  rcases le_total (z.read b (a 2+i) (a 4+b*i)) (z.read b (e 2+i) (e 4+b*i)) with hp|hp
+  · unfold m at hprice
+    rw [max_eq_right hp] at hprice
+    exact ⟨e,hmem,hprice⟩
+  unfold m at hprice
+  rw [max_eq_left hp] at hprice
+  exact ⟨a,ha,hprice⟩
+end Mosaic
+end Iris71.Geo.Radial
+end
+
+set_option autoImplicit false
+set_option maxHeartbeats 1750000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Iris71.Geo.Radial
+open Atlas71 Atlas71.Multi Gauss MvPolynomial Module Finset
+open Koala73.Geometry
+open scoped Classical Pointwise
+namespace Mosaic
+open Tilt
+variable {P : Ideal R} {d A B i j n k t : ℕ} {F Q J D N : R} {G : Root F}
+variable {q : Tray} {e : Vector5} {U : System}
+open Beam Flow Ruling
+open Iris71.Certificate
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+variable {r : Ticket} {u : Cue} {lo hi h τ a b : ℕ}
+
+def Duo.pitch (z : Duo) (B : ℕ) : Pitch :=
+  let v := (z.speed B+B-1)/B
+  ⟨(z.center B+2*B-1)/(2*B),denRoof-(v+pad),v,1,0,1⟩
+
+def Duo.paidFor (z : Duo) (B : ℕ) :=
+  let p := z.pitch B
+  z.sound B ∧ z.center B ≤ 2*B*p.c ∧ z.speed B ≤ B*p.v ∧ p.v+pad ≤ denRoof
+
+theorem bound {w : Meter} {p : Pitch} {r : ℕ}
+    (l : PlaneLaw P F d) (ha : 0 < planeA F) (hb : 0 < planeB F)
+    {V : ℕ → System} {m : ℚ} (hm : 0 ≤ m)
+    (hu : ∀ n, V n ≤ bin (tray F A B) 0 0)
+    (ho : ∀ n, ∀ i < r*k, excludes w F (V n) (tray F A B) i n)
+    (hc : Costs (tray F A B) w (m*p.c) (m*p.v) (m*p.v))
+    (h₂ : m*p.v+1 ≤ m*((denRoof:ℚ)-p.u))
+    (hg : p.good (tray F A B) r k = true) (t : ℕ) :
+    4*(6*(∑ n ∈ range t, (finrank Ω (V n):ℚ))) ≤
+      m*(p.units (tray F A B) r k:ℚ)*planeA F*planeB F := by
+  let q := tray F A B
+  have g := mass_grid (A:=A) (B:=B) l ha hb
+  have hz : mass q (r*k) 0 = 0 := by
+    obtain ⟨_,_,_,_,hh⟩ := of_decide_eq_true hg
+    exact grid_zero_at _ (by simpa [q] using hh)
+  have he := total l hc hu ho hz t
+  have h0 : 6*(finrank Ω (bin q 0 0):ℚ) = (wall q:ℚ)*q.a*q.b := by
+    rw [mass_six,first_mass,wall]
+    push_cast;ring
+  have hi : 6*(m*p.c*finrank Ω (bin q 0 0)+m*p.v*(∑ a : Slice q 0, (a.val 2:ℚ))) =
+      m*(p.c*(wall q:ℚ)+p.v*(column q.A q.B 0:ℚ))*q.a*q.b := by
+    linarith only [congrArg (fun x : ℚ => m*p.c*x) h0,congrArg (fun x : ℚ => m*p.v*x) (vertical_sum q)]
+  have hj := mul_le_mul_of_nonneg_right h₂
+    (show 0 ≤ series (r*k) (fun i => (finrank Ω (bin q i 0):ℚ)) by unfold series;positivity)
+  have hs' : 6*series (r*k) (fun i => (finrank Ω (bin q i 0):ℚ)) =
+      series (r*k) (fun i => mass q i 0)*q.a*q.b := by
+    simp only [series,Finset.mul_sum,Finset.sum_mul,mass_six]
+  have ht := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (Tilt.raw p q r k g hg) hm) (Nat.cast_nonneg q.a)) (Nat.cast_nonneg q.b)
+  have hs'' := congrArg (fun z : ℚ => m*((denRoof:ℚ)-p.u)*z) hs'
+  dsimp only [q,tray] at *
+  linarith only [he,hi,hj,hs'',ht]
+
+theorem under {V : ℕ → System} {z : Duo} {r : ℕ} (l : PlaneLaw P F 1)
+    (hl : 0 < lo) (ht : lo ≤ h) (hh : 901 ≤ h)
+    (ha : 0 < a) (hb : 0 < b) (ha' : a ≤ planeA F*A) (hb' : b ≤ planeB F*B)
+    (pa : 0 < planeA F) (pb : 0 < planeB F) (hB : 0 < B)
+    (ok : z.paidFor B) (hg : (z.pitch B).good (tray F A B) r k = true)
+    (hc : costCheck lo a b ((z.pitch B).units (tray F A B) r k) (wall (tray F A B)) = true)
+    (hu : ∀ n, V n ≤ bin (tray F A B) 0 0)
+    (ho : ∀ n, ∀ i < r*k, excludes (fun j e => mulAt h*z.read (planeB F) j e)
+      F (V n) (tray F A B) i n) (t : ℕ) :
+    6*(∑ n ∈ range t, (finrank Ω (V n):ℚ)) <
+      density h (planeA F*A) (planeB F*B)*h*88021*wall (tray F A B)*planeA F*planeB F := by
+  obtain ⟨⟨_,hk,hv,_⟩,hc',hs',hp'⟩ := ok
+  have hf := z.cost (q:=tray F A B) pb hB hk hv hc' hs'
+  have hmin : 1 ≤ mulAt h*pad := by
+    have hh' : (901:ℚ) ≤ h := by exact_mod_cast hh
+    norm_num [mulAt,pad,denRoof,scale12]
+    linarith
+  have h₂ : mulAt h*(z.pitch B).v+1 ≤ mulAt h*((denRoof:ℚ)-(z.pitch B).u) := by
+    change _ ≤ mulAt h*((denRoof:ℚ)-(↑(denRoof-((z.pitch B).v+pad):ℕ):ℚ))
+    rw [Nat.cast_sub hp',Nat.cast_add]
+    linarith only [hmin]
+  have ht' := bound l pa pb (mul_pos h) hu ho (scaled hf (mul_pos h)) h₂ hg t
+  have hd := density_compare hl ha hb hc
+  have hw := mul_le_mul_of_nonneg_left (density_mono hl ha hb ht ha' hb')
+    (show 0 ≤ (4:ℚ)*denRoof*88021*wall (tray F A B) by positivity)
+  have hp : 0 < (h:ℚ) := by exact_mod_cast hl.trans_le ht
+  have he : mulAt h*((z.pitch B).units (tray F A B) r k:ℚ) <
+      4*(density h (planeA F*A) (planeB F*B)*h*88021*wall (tray F A B)) := by
+    rw [mulAt,div_mul_eq_mul_div]
+    apply (div_lt_iff₀ denRoof_pos).mpr
+    linarith only [mul_lt_mul_of_pos_left hd hp,mul_le_mul_of_nonneg_left hw hp.le]
+  have hu' := mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right he
+    (show (0:ℚ) < planeA F by exact_mod_cast pa)) (show (0:ℚ) < planeB F by exact_mod_cast pb)
+  linarith only [hu',ht']
+end Mosaic
+end Iris71.Geo.Radial
+end
+
+set_option autoImplicit false
+set_option maxHeartbeats 1750000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Iris71.Geo.Radial
+open Atlas71 Atlas71.Multi Gauss MvPolynomial Module Finset
+open Koala73.Geometry
+open scoped Classical Pointwise
+namespace Mosaic
+open Tilt
+variable {P : Ideal R} {d A B i j n k t : ℕ} {F Q J D N : R} {G : Root F}
+variable {q : Tray} {e : Vector5} {U : System}
+open Beam Flow Ruling
+open Iris71.Certificate
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+variable {r : Ticket} {u : Cue} {lo hi h τ a b : ℕ}
+open Atlas71.Physical
+variable {g : Decoders} {s : K} {t Γ : Finset K} {H : Raw}
+variable {v : Cue} {z : Duo}
+
+def connect (p q : Beam) (B K : ℕ) : Duo :=
+  let d := p.c-p.g*B
+  let e := q.c-q.g*B
+  let f := p.v-q.z
+  ⟨K,⟨d,p.v,p.s⟩,⟨e+((e-d)*q.z+f-1)/f,q.v-(p.v-q.v)*q.z/f,(p.v*q.g+f-1)/f⟩⟩
+
+instance (z : Duo) (B : ℕ) : Decidable (z.paidFor B) := by
+  unfold Duo.paidFor Duo.sound
+  dsimp only
+  infer_instance
+instance (p : Beam) (B : ℕ) (f a : Piece) : Decidable (linked p B f a) := by
+  unfold linked
+  infer_instance
+
+def agreement (u v : Cue) (r : Ticket) (lo hi : ℕ) (z : Duo) :=
+  v.A = u.A ∧ v.B = u.B ∧ v.μ = u.μ ∧ z.paidFor u.B ∧
+  linked (u.beam r lo hi) u.B z.front z.front ∧ linked (v.beam r lo hi) u.B z.front z.back
+instance (u v : Cue) (r : Ticket) (lo hi : ℕ) (z : Duo) : Decidable (agreement u v r lo hi z) := by
+  unfold agreement
+  infer_instance
+def pass (u v : Cue) (r : Ticket) (lo hi : ℕ) (z : Duo) :=
+  let q := u.box r r.al r.bl
+  let d := z.pitch u.B
+  u.pre r lo hi && v.pre r lo hi && decide (agreement u v r lo hi z) && d.good q u.step u.num &&
+    costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) (wall q)
+def test (u v : Cue) (r : Ticket) (lo hi cut : ℕ) :=
+  pass u v r lo hi (connect (u.beam r lo hi) (v.beam r lo hi) u.B cut)
+
+theorem regular (tp : TrimPrice) (sp : SupplyPrice7101) (pk : Packet g s t h)
+    (ht : Γ ⊆ t) (hl : lo ≤ h) (hh : h ≤ hi)
+    (l : PlaneLaw P F 1) (gr : InGraph P F H)
+    (p : Law F (jetH H) (topH H) (botH H) G)
+    (hx : planeX F = r.x) (hy : planeY F = r.y)
+    (hc : Covered r (planeA F) (planeB F)) (hs : ∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z))
+    (ok : pass u v r lo hi z = true) (he : Coherent u r lo hi) :
+    (Γ.card:ℚ) ≤ (u.tangent lo hi).μ*p7000*planeB F := by
+  by_contra! hbig
+  obtain ⟨h₀,h₁,hy₀,hxy,h₂,h₃,hA,hB,coh⟩ := he
+  obtain ⟨fit,ha',_⟩ := coh _ _ _ hc hl hh
+  simp only [pass,Bool.and_eq_true] at ok
+  obtain ⟨⟨⟨⟨_,pre⟩,hok⟩,hgood⟩,hcost⟩ := ok
+  obtain ⟨ha₀,hb₀,hμ,pd,one,two⟩ := of_decide_eq_true hok
+  obtain ⟨_,_,_,_,_,_,_,_,coh₂⟩ := coherent pre
+  obtain ⟨fit₂,_⟩ := coh₂ _ _ _ hc hl hh
+  let q := tray F u.A u.B
+  let d := z.pitch u.B
+  have ha := h₂.trans_le hc.1
+  have hb := h₃.trans_le hc.2.2.1
+  have eq : q = u.box r (planeA F) (planeB F) := by simp only [q,Cue.box,tray,hx,hy]
+  have eq' : q = v.box r (planeA F) (planeB F) := by simp only [q,Cue.box,tray,hx,hy,ha₀,hb₀]
+  have hg : d.good q u.step u.num = true := eq.symm ▸
+    (show d.good (u.box r (planeA F) (planeB F)) u.step u.num = true from hgood)
+  have hv : costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) (wall q) = true := by
+    rw [eq];exact hcost
+  have hl' := h₀.trans hl
+  have hh' := hh.trans h₁
+  have fit' : Fits (u.tangent lo hi) q h := by rw [eq];exact fit
+  have fit₂' : Fits (v.tangent lo hi) q h := by rw [eq'];exact fit₂
+  have hw := layer_lower (q:=q) sp pk hl' hh' (Nat.mul_pos ha hA) ha' (Nat.mul_pos hb hB) fit.second
+  have hbig₂ : (v.tangent lo hi).μ*p7000*planeB F < (Γ.card:ℚ) := by
+    simp only [Cue.tangent,hμ]
+    exact hbig
+  have h1 : Arm r z u.A u.B lo hi h F Γ z.front := ⟨u,fit',hbig,eq,rfl,one⟩
+  have h2 : Arm r z u.A u.B lo hi h F Γ z.back := ⟨v,fit₂',hbig₂,eq',hb₀,two⟩
+  have he := under (V:=layers g s t h (planeA F*u.A) (planeB F*u.B)) l
+    (by omega : 0 < lo) hl (by omega) (Nat.mul_pos h₂ hA) (Nat.mul_pos h₃ hB)
+    (Nat.mul_le_mul_right u.A hc.1) (Nat.mul_le_mul_right u.B hc.2.2.1)
+    ha hb hB pd hg hv (fun _ => fit'.layers_le)
+    (fun n i _ => exclude_pair tp pk hl' hh' ht l gr p hs hy₀ hxy pd.1 h1 h2 n i)
+    (horizon h)
+  exact he.not_ge hw
+theorem valid (tp : TrimPrice) (bp : BadPrice) (sp : SupplyPrice7101)
+    (ok : pass u v r lo hi z = true) : r.Valid lo hi := by
+  intro P F H g s t Γ h N pk hl hh ht hz l gr light hx hy ha ha' hb hb' _ _ hn _ _
+  have hpre := ok
+  simp only [pass,Bool.and_eq_true] at hpre
+  have he := coherent hpre.1.1.1.1
+  have hc : Covered r (planeA F) (planeB F) := ⟨ha,ha',hb,hb'⟩
+  obtain ⟨G,p⟩ := make_law l gr (he.2.2.1.trans_eq hy.symm)
+  let test (z : K) : Prop := Regular F (jetH H) (botH H) (point g s z)
+  let reg := Γ.filter test
+  let bad := Γ.filter fun z => ¬test z
+  have hr : reg ⊆ Γ := Finset.filter_subset ..
+  have hb₁ : bad ⊆ Γ := Finset.filter_subset ..
+  have hh₀ := regular tp sp pk (hr.trans ht) hl hh l gr p hx hy hc
+    (fun z h => (mem_filter.mp h).2) ok he
+  obtain ⟨lo₀,hi₀,_,_,_,_,_,_,he'⟩ := he
+  obtain ⟨fit,_,hsa,hd,hpay⟩ := he' _ _ _ hc hl hh
+  rw [← hy] at hsa
+  rw [← hx,← hy] at hd hpay
+  have hh₁ := bp pk (lo₀.trans hl) (hh.trans hi₀) (hb₁.trans ht) l gr p light
+    (fun z h => hz z (hb₁ h)) (fun z h => (mem_filter.mp h).2) hsa (capL_bound hh) hd
+  have hm : (reg.card:ℚ)+bad.card = Γ.card := by exact_mod_cast card_filter_add_card_filter_not test
+  apply le_of_mul_le_mul_right _ (show (0:ℚ) < Census.scale by norm_num [Census.scale])
+  exact hn.trans (hm.symm.trans_le ((add_le_add hh₀ hh₁).trans hpay))
+end Mosaic
+end Iris71.Geo.Radial
+end
+
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+namespace Iris71.Geo.Radial
+open Iris71.Certificate
+variable {lo hi : ℕ}
+def tiltRow (v : Book) (w : ℕ → Cue) (pick : ℕ → Bool) (other : ℕ → ℕ × Cue) (lo hi i : ℕ) :=
   let r := v.row i
-  easyCheck r || if pick i then (w i).tiltTest r lo hi else (w i).test r lo hi
+  if 0 < (other i).1 then Mosaic.test (w i) (other i).2 r lo hi (other i).1
+  else easyCheck r || if pick i then (w i).tiltTest r lo hi else (w i).test r lo hi
 /- Each row can either share one certificate across all heights or have a
 separate witness on each side of the short initial interval. -/
-def shared (v : Book) (w z : ℕ → Cue) (pick second : ℕ → Bool)
+def shared (v : Book) (w z : ℕ → Cue) (pick second : ℕ → Bool) (u₁ u₂ : ℕ → ℕ × Cue)
     (l m h cut i : ℕ) :=
   if i < cut then
-    tiltRow v w pick l m i && tiltRow v z second (m+1) h i
-  else tiltRow v w pick l h i
+    tiltRow v w pick u₁ l m i && tiltRow v z second u₂ (m+1) h i
+  else tiltRow v w pick u₁ l h i
 
-theorem tilt_single {v : Book} {w : ℕ → Cue} {pick : ℕ → Bool} {i : ℕ}
+theorem tilt_single {v : Book} {w : ℕ → Cue} {pick : ℕ → Bool} {other : ℕ → ℕ × Cue} {i : ℕ}
     (op : OrderPrice) (tp : TrimPrice) (bp : BadPrice) (sp : SupplyPrice7101)
-    (he : tiltRow v w pick lo hi i = true) : (v.row i).Valid lo hi := by
-  simp only [tiltRow,Bool.or_eq_true] at he
+    (he : tiltRow v w pick other lo hi i = true) : (v.row i).Valid lo hi := by
+  unfold tiltRow at he
+  dsimp only at he
+  split at he
+  · exact @Mosaic.valid _ _ _ _ _ _ tp bp sp he
+  simp only [Bool.or_eq_true] at he
   rcases he with he|he
   · exact @easy_valid (v.row i) lo hi he
   split at he
   · exact @Cue.tilt_valid (v.row i) (w i) lo hi tp bp sp he
   exact @Cue.valid (v.row i) (w i) lo hi op bp sp he
 
-theorem shared_valid {v : Book} {w z : ℕ → Cue} {pick second : ℕ → Bool} {cut m : ℕ}
+theorem shared_valid {v : Book} {w z : ℕ → Cue} {pick second : ℕ → Bool} {u₁ u₂ : ℕ → ℕ × Cue} {cut m : ℕ}
     (op : OrderPrice) (tp : TrimPrice) (bp : BadPrice) (sp : SupplyPrice7101)
-    (ok : allN v.size (shared v w z pick second lo m hi cut) = true) : v.Valid lo hi := by
+    (ok : allN v.size (shared v w z pick second u₁ u₂ lo m hi cut) = true) : v.Valid lo hi := by
   intro i hi'
   have ht := allN_eq.mp ok i hi'
   unfold shared at ht
@@ -1394,7 +2237,7 @@ theorem shared_valid {v : Book} {w z : ℕ → Cue} {pick second : ℕ → Bool}
     by_cases hm : h ≤ m
     · exact h₀ pk hl hm
     exact h₁ pk (by omega) hu
-  exact @tilt_single lo hi v w pick i op tp bp sp ht
+  exact @tilt_single lo hi v w pick u₁ i op tp bp sp ht
 end Iris71.Geo.Radial
 end
 end

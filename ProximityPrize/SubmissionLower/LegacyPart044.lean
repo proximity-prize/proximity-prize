@@ -1,4 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.LegacyPart039
 import ProximityPrize.SubmissionLower.LegacyPart043
 import Mathlib.Algebra.CharP.Lemmas
 

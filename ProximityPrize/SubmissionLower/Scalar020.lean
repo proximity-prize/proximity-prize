@@ -1,4 +1,4 @@
--- Adapted from the Koala 71.01 proof for the scalar case of 71.07. This file incorporates selected, revised and regrouped proofs.
+-- Adapted from the Koala 71.01 proof for the scalar case of 71.08. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc019
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
@@ -18,7 +18,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Finset
 open scoped Classical
@@ -102,7 +102,7 @@ theorem occupancy_blend {b l v : ℕ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : p+q = 
   simp only [Nat.cast_add,Nat.cast_mul,hb]
   linarith only [congrArg (fun y => y*((j+1-z:ℕ):ℚ)*r) hs]
 
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -113,7 +113,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
@@ -177,7 +177,7 @@ theorem center_blend (u a w r t z : ℕ) (ε : ℚ) :
   rw [costM_blend hs hb he,costM_blend hs hb he]
   linear_combination ε*hs.symm
 
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -188,7 +188,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
@@ -211,7 +211,7 @@ structure Gate (a w b u r t z n m : ℕ) (s f κ ε τ σ : ℚ) : Prop where
   cap : costM b u s b u ≤ κ
   horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
   vertical : ((w+3:ℕ):ℚ) ≤ τ*vRate u
-  margin : 116980*costM b u s (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f
+  margin : 117120*costM b u s (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f
   valid : Valid (costH b u s) (costM b u s b u) (costM b u s r t)
     (costM b u s (a+3) (w+3) + ε + z*costM b u s r t) (density f n)
     a m (occupancy a w b u r t z a) κ σ
@@ -242,8 +242,8 @@ theorem blend (h₁ : Gate a w l u r t z n m s₁ f κ ε τ σ)
 variable (h : Gate a w b u r t z n m s f κ ε τ σ)
 include h
 
-theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 198)
-    (hl : 1 ≤ l) (hl' : l ≤ 198) (he : l*s = j) :
+theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 209)
+    (hl : 1 ≤ l) (hl' : l ≤ 209) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, Gauge B b u l s := by
   apply gauge hu hb h.first _ hl hl' he
   rcases b with _|b
@@ -269,7 +269,7 @@ theorem fit (hg : Gauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) :
 
 end Gate
 
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -280,7 +280,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
@@ -300,9 +300,9 @@ def Licensed (a w b u r t z n : ℕ) (f σ : ℚ) : Prop :=
   ∃ (B : Box Coord) (l m : ℕ) (s κ ε τ : ℚ),
     b ≤ m ∧ 0 < ε ∧ 0 ≤ τ ∧ Gauge B b u l s ∧ Gate a w b u r t z n m s f κ ε τ σ
 
-theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 198) :
+theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 209) :
     ∃ (p q : ℚ) (i j : ℕ),0 ≤ p ∧ 0 ≤ q ∧ p+q=1 ∧ (b:ℚ)=p*l+q*v ∧
-      1 ≤ i ∧ i ≤ 198 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
+      1 ≤ i ∧ i ≤ 209 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
   rcases lt_or_eq_of_le (hl.trans hv) with ht|ht
   · have h₀ : (0:ℚ) < (v:ℚ)-l := sub_pos.mpr (by exact_mod_cast ht)
     have h₁ : (l:ℚ) ≤ b := by exact_mod_cast hl
@@ -325,21 +325,21 @@ theorem Licensed.between {s₁ s₂ : ℕ}
     (h₁ : Gate a w l u r t z n v (s₁:ℚ) f κ ε τ σ)
     (h₂ : Gate a w v u r t z n v (s₂:ℚ) f κ ε τ σ)
     (hε : 0 < ε) (hτ : 0 ≤ τ)
-    (hu : 3 ≤ u) (hc : v ≤ 198) (hl : l ≤ b) (hv : b ≤ v) :
+    (hu : 3 ≤ u) (hc : v ≤ 209) (hl : l ≤ b) (hv : b ≤ v) :
     Licensed a w b u r t z n f σ := by
   obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
   have hh := Gate.blend h₁ h₂ hp hq hs hb rfl
   obtain ⟨B,l,hg⟩ := hh.gauge_for hu (hv.trans hc) hi hi' he
   exact ⟨B,l,_,_,_,_,_,hv,hε,hτ,hg,hh⟩
 
-theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 198) :
+theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 209) :
     ∃ B : Box Coord,∃ l,Gauge B b u l (originRate b u) := by
   have h₁ : 33*vRate u ≤ originRate b u := le_max_left ..
   have h₂ : 40*(b-1) ≤ originRate b u := le_max_right ..
   exact gauge (l:=1) hu hb (by exact_mod_cast h₁) (by exact_mod_cast h₂)
     (by decide) (by decide) (j:=originRate b u) (by simp)
 
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -350,7 +350,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
@@ -394,7 +394,7 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ}, Band B H b u (sRate b u) (vRate u) l →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (116980/(l:ℚ))) : False := by
+        B.Scene H S y e (f/(l:ℚ)^2) (117120/(l:ℚ))) : False := by
   obtain ⟨B,l,m,s,κ,ε,τ,hm,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
@@ -405,7 +405,7 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
       (hg.mixed_eq _ _).le.trans ha'.cap⟩
   exact ha'.deny hh hp hε hτ hm hg ht hS hn hS' hD
 
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -416,7 +416,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
@@ -482,7 +482,7 @@ theorem drop_power [CharP E p] (h : Prime H) (hd : pderiv 3 H ≠ 0)
   have hs := (h.dvd_or_dvd ((h.dvd_or_dvd hw).resolve_right hG)).resolve_left h₁
   exact partial_out hd (Ideal.mem_span_singleton.mpr hs)
 
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -493,7 +493,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
@@ -552,7 +552,7 @@ theorem aux.subset (h : aux k T y a H) (hS : S ⊆ T) :
   obtain ⟨F,hF,h₁,h₂,h₃⟩ := h
   exact ⟨F,hF,h₁,h₂,fun x hx => h₃ x (hS hx)⟩
 
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -564,7 +564,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107
+namespace Scalar7108
 open Finset Koala73.Geometry Koala73.Protocol
 open scoped Classical Pointwise
 
@@ -595,13 +595,13 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
 
 namespace Census
 open Aster71.Census
-open Scalar7107.Census
+open Scalar7108.Census
 open MvPolynomial
 variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
   [CharP E 2130706433]
 
 def projectedCost (b u s v : ℚ) :=
-  116980^2*((2*b-u)*v^2+2*u*v*(2*s-v))/4
+  117120^2*((2*b-u)*v^2+2*u*v*(2*s-v))/4
 
 theorem TypeCap.lower_count
     (hc : TypeCap R b₀ u₀)
@@ -609,7 +609,7 @@ theorem TypeCap.lower_count
     (hr : r.Valid b.d) (hn : 1074472 ≤ n)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hu : 0 < u₀) (h3 : 3 ∉ R.vars)
-    (hb : b₀ ≤ y) (hdeg : y ≤ 198) (hs : 2*(y-1) ≤ s)
+    (hb : b₀ ≤ y) (hdeg : y ≤ 209) (hs : 2*(y-1) ≤ s)
     (hv : 2*u₀-1 ≤ v₀) (hw : v₀ < s) :
     (T.card:ℚ) ≤ projectedCost y u₀ s v₀ := by
   obtain ⟨i,hi,ha⟩ := hc.active_last
@@ -622,14 +622,14 @@ theorem TypeCap.lower_count
     ⟨hR.first,hR.second,by decide,by omega,by omega,le_rfl,le_rfl⟩
   have hl := (hc.model hR).projected hj hr hn hi ha h₃ ht he hsp (by omega) (by omega) (by omega)
   refine hl.trans ?_
-  change (116980/6:ℚ)^2 * mixed (↑(6*s:ℕ)) (↑(6*v₀:ℕ)) b₀ u₀ 1 3 ≤ _
+  change (117120/6:ℚ)^2 * mixed (↑(6*s:ℕ)) (↑(6*v₀:ℕ)) b₀ u₀ 1 3 ≤ _
   unfold mixed projectedCost
   push_cast
   have hb' : (b₀:ℚ) ≤ y := by exact_mod_cast hb
   linarith only [mul_le_mul_of_nonneg_right hb' (sq_nonneg (v₀:ℚ))]
 
 end Census
-end Scalar7107
+end Scalar7108
 end
 end
 
@@ -640,7 +640,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census Koala73.Protocol
@@ -656,8 +656,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 228683277694277056536002/47331
-def shortSum : ℚ := 44100083796962913669/47331
+def longSum : ℚ := 117923360015519964329273376/47321
+def shortSum : ℚ := 43759412291240387069/47321
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -667,7 +667,7 @@ structure Setup (f : Family) (y : K → Coord → E) where
   base : E
   d : Derivation ℤ E E
   jets : JetData f ι base d y f.labels 3 2130706433
-  supply : Supply f.labels y 42660 18000 42660 (fun _ _ => True) longSum
+  supply : Supply f.labels y 148213 63000 148213 (fun _ _ => True) longSum
 
 structure Concrete (k : Type) [Field k] [Algebra (Polynomial k) E]
     (f : Family) (y : K → Coord → E) extends Setup f y where
@@ -685,14 +685,14 @@ structure Full (f : Family) (y : K → Coord → E)
     (H : MvPolynomial Coord E) (b u : ℕ) (S : Finset K) : Prop
     extends Incidence f y H b u S where
   active : 3 ∈ H.vars
-  small : b ≤ 198
+  small : b ≤ 209
 
 theorem Incidence.restrict (h : Incidence f y H b u T) (hS : S ⊆ T) (hne : S.Nonempty) :
     Incidence f y H b u S :=
   ⟨h.toTypeCap,hS.trans h.inside,hne,fun z hz => h.vanishes z (hS hz)⟩
 
 theorem Incidence.projected (h : Incidence f y H b u T) (g : Setup f y)
-    (hu : 0 < u) (h₀ : 3 ∉ H.vars) (hb : b ≤ m) (hm : m ≤ 198)
+    (hu : 0 < u) (h₀ : 3 ∉ H.vars) (hb : b ≤ m) (hm : m ≤ 209)
     (hw : 2*u-1 < 2*(m-1)) :
     (T.card:ℚ) ≤ projectedCost m u (↑(2*(m-1):ℕ)) (↑(2*u-1:ℕ)) :=
   Census.TypeCap.lower_count h.toTypeCap (g.jets.sub h.inside le_rfl) g.rates (by decide)
@@ -713,15 +713,15 @@ theorem restrict (hS : S ⊆ T) (hne : S.Nonempty) : Full f y H b u S :=
 theorem low : 3 ≤ u := h.mem_index h.active
 
 theorem derivative : pderiv 3 H ≠ 0 :=
-  active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 198 < 2130706433))) h.active
+  active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 209 < 2130706433))) h.active
 
 theorem unit (g : Setup f y) (hg : Gauge B b u l s) :
-    B.Scene H T y (fun _ => 1) (116980^2/(l:ℚ)^2) (116980/(l:ℚ)) :=
+    B.Scene H T y (fun _ => 1) (117120^2/(l:ℚ)^2) (117120/(l:ℚ)) :=
   (hg.band h.toTypeCap h.active).unit g.rates (by decide)
     (g.jets.sub h.inside le_rfl) h.vanishes h.nonempty
 
 end Full
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -732,7 +732,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census Koala73.Protocol
@@ -749,16 +749,16 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def slice (b u a w : ℕ) : ℚ :=
-  (116980^2/720)*costM b u (originRate b u) a w
+  (117120^2/720)*costM b u (originRate b u) a w
 
 def discard (b u : ℕ) : ℚ := slice b u b u
 
 theorem Gauge.convert (h : Gauge B b u l (originRate b u)) (a w : ℕ) :
-    (116980^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
+    (117120^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
   rw [slice,←h.mixed_eq,←renormalize h.speed.pos]
   ring
 
-theorem slice_pos (hu : 3 ≤ u) (hb : b ≤ 198) (a w : ℕ) : 0 ≤ slice b u a w := by
+theorem slice_pos (hu : 3 ≤ u) (hb : b ≤ 209) (a w : ℕ) : 0 ≤ slice b u a w := by
   obtain ⟨B,l,hg⟩ := origin_gauge hu hb
   rw [slice,←hg.mixed_eq]
   exact mul_nonneg (by positivity) (charge_nonneg hg.toRoom ..)
@@ -795,15 +795,15 @@ theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 3) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A)
     (h₂ : pderiv 2 (pderiv 3 H) ≠ 0 → 3 ≤ v → secondCost m v ≤ A) :
-    (T.card:ℚ) ≤ 562300000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 564400000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
   rw [discard,←Gauge.convert hg]
   exact (h.model hg.toRoom).graph_count g.properties (g.jets_at h.inside)
-    g.rates (h.unit g.toSetup hg) hs hv hv' hy hw h.derivative hF h₁ h₂
+    g.rates (h.unit g.toSetup hg) (hs.trans (by decide)) hv hv' hy hw h.derivative hF h₁ h₂
 
 end Full
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -814,7 +814,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census Koala73.Protocol
@@ -831,12 +831,12 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def Plain (b u r t z n : ℕ) :=
-  Licensed 42660 18000 b u r t z n (116980^2) longSum
+  Licensed 148213 63000 b u r t z n (117120^2) longSum
 
 def Afford (b u r t z n : ℕ) :=
   Plain b u r t z n ∨
     ((occupancy 7619 3284 b u r t z 7619:ℚ) < shortSum ∧
-      Licensed 42660 18000 b u r t z n 7744000000 longSum)
+      Licensed 148213 63000 b u r t z n 7766000000 longSum)
 
 theorem Incidence.coprime (h : Incidence f y H b u T)
     (hd : ∀ z ∈ T,eval (y z) D ≠ 0) : IsRelPrime D H := by
@@ -850,7 +850,7 @@ namespace Full
 variable (h : Full f y H b u T)
 include h
 
-theorem plain (g : Setup f y) (hp : Prior D f.labels y 42660 18000 r t z)
+theorem plain (g : Setup f y) (hp : Prior D f.labels y 148213 63000 r t z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (h₀ : 0 < n)
     (he : Plain b u r t z n) : T.card < n := by
@@ -864,7 +864,7 @@ theorem plain (g : Setup f y) (hp : Prior D f.labels y 42660 18000 r t z)
   exact hb.scene g.rates (by decide) hj ho hw (by positivity)
     (hb.ordinary g.rates (by decide) hj)
 
-theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 42660 18000 r t z)
+theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 148213 63000 r t z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (hR : PolyBox k m H)
     (hm : m ≤ 1100000000) (h₀ : 0 < n) (he : Afford b u r t z n) :
@@ -880,13 +880,16 @@ theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 42660 18000 r t z)
     (fun x hx => hd x (hS hx)) (fun x hx => h.vanishes x (hS hx)) ?_
   intro B l hb e ho hw
   have hj := g.jets_at (hS.trans h.inside)
-  exact hb.scene g.rates (by decide) hj ho hw (by positivity)
-    (hb.solid g.rates g.properties hj hR hm (by
+  refine hb.scene g.rates (by decide) hj ho hw (by positivity) ?_
+  -- The geometry gives a stronger cap. Use the value for which the
+  -- two sides of the scalar window were certified simultaneously.
+  refine (hb.solid g.rates g.properties hj hR hm (by
       obtain ⟨F,hF,hdeg,hsf,hv⟩ := hx.subset (hS.trans h.inside)
-      exact ⟨F,hF,hdeg.trans (by decide),hsf,hv⟩))
+      exact ⟨F,hF,hdeg.trans (by decide),hsf,hv⟩)).mono ?_
+  exact div_le_div_of_nonneg_right (by norm_num) (sq_nonneg _)
 
 end Full
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -897,7 +900,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Factors
+namespace Scalar7108.Factors
 open Aster71.Factors
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
@@ -956,7 +959,7 @@ theorem first_factor (h : TypeCap H b u) :
   obtain ⟨Q,hQ,hd⟩ := WfDvdMonoid.exists_irreducible_factor hu hn
   exact ⟨Q,UniqueFactorizationMonoid.irreducible_iff_prime.mp hQ,hd⟩
 
-end Scalar7107.Factors
+end Scalar7108.Factors
 end
 end
 
@@ -967,7 +970,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Factors
+namespace Scalar7108.Factors
 open Aster71.Factors
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
@@ -1013,7 +1016,7 @@ theorem extend_jets (h : JetData f ι w d y T 3 n) :
   change D (algebraMap E L (y z i)) = algebraMap E L (y z _)
   rw [hD,h.aligned z hz i hi]
 
-end Scalar7107.Factors
+end Scalar7108.Factors
 end
 end
 
@@ -1024,7 +1027,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Factors
+namespace Scalar7108.Factors
 open Aster71.Factors
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
@@ -1097,7 +1100,7 @@ theorem setup_lift (L : Type) [Field L] [Algebra E L] [IsGalois E L] (g : Setup 
   obtain ⟨D,hD⟩ := extend_jets L g.jets
   exact ⟨g.basis,g.rate,g.rates,_,_,D,hD,long_lift L g.supply⟩
 
-end Scalar7107.Factors
+end Scalar7108.Factors
 end
 end
 
@@ -1108,7 +1111,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Factors
+namespace Scalar7108.Factors
 open Aster71.Factors
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
@@ -1200,7 +1203,7 @@ theorem lift_prior [IsGalois E L] (h : Prior D T y b w r t z) :
     ⟨h₁.via (support_project ℓ F),h₂.via (support_project ℓ F)⟩)
     (fun x hx => project_contact (hc x hx))
 
-end Scalar7107.Factors
+end Scalar7108.Factors
 end
 end
 
@@ -1211,7 +1214,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Factors
+namespace Scalar7108.Factors
 open Aster71.Factors
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
@@ -1275,7 +1278,7 @@ theorem two_cost (h : Full f y H b u T) (g : Setup f y)
   exact (full h hp hd hl).intersection g' (flat_mem.mpr ⟨hq.degree.le,hq.index.le⟩) he
     (fun z hz => through h.prime hq.prime hq' (h.vanishes z hz))
 
-end Scalar7107.Factors
+end Scalar7108.Factors
 end
 end
 
@@ -1286,7 +1289,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census Koala73.Protocol
@@ -1318,10 +1321,10 @@ variable {W : Trial}
 
 def price (W : Trial) (u : ℕ) := W.c*u*100000000000
 def limit (W : Trial) (u : ℕ) := W.limits[u-3]?.getD 0
-def width (W : Trial) := 89-W.r
+def width (W : Trial) := 92-W.r
 
 def Conditions (W : Trial) (b u : ℕ) :=
-  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 89 ∧ u+W.t ≤ 36
+  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 92 ∧ u+W.t ≤ 36
 
 structure Checked (W : Trial) : Prop where
   rate : 0 < W.c
@@ -1330,7 +1333,7 @@ structure Checked (W : Trial) : Prop where
     projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u
   localPrice : ∀ b u, W.Conditions b u → W.limit u < b →
     Afford b u W.r W.t W.z (W.price u)
-  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 89 → 2*u+W.t ≤ 36 →
+  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 92 → 2*u+W.t ≤ 36 →
     discard b u < W.price (2*u) ∨ Plain b u W.r W.t W.z (W.price (2*u))
 
 theorem price_mono (W : Trial) (hu : u ≤ v) : W.price u ≤ W.price v :=
@@ -1347,7 +1350,7 @@ theorem Checked.positive (h : Checked W) (hu : 0 < u) : 0 < W.price u := by
 
 theorem Checked.full (h : Checked W) (g : Setup f y)
     (hh : Incidence f y H b u T) (hu : 0 < u)
-    (hb : b+W.r ≤ 89) (hw : u+W.t ≤ 36) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 92) (hw : u+W.t ≤ 36) (hx : W.price u ≤ T.card) :
     Full f y H b u T := by
   refine ⟨hh,?_,by omega⟩
   by_contra hn
@@ -1356,7 +1359,7 @@ theorem Checked.full (h : Checked W) (g : Setup f y)
     (show b ≤ W.width by unfold width;omega) (by unfold width;omega) h₁))
 
 end Trial
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -1367,7 +1370,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Layers
+namespace Scalar7108.Layers
 open Aster71.Layers
 open Aster71.Census
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census Koala73.Protocol
@@ -1393,9 +1396,9 @@ variable {W : Trial}
 local notation "ρ" => MvPolynomial.map (σ:=Coord) (algebraMap E L)
 
 theorem descent (h : W.Checked) (g : Setup f y) (hh : Full f y H b u T)
-    (hp : Prior D f.labels y 42660 18000 W.r W.t W.z)
+    (hp : Prior D f.labels y 148213 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hb : b+W.r ≤ 89) (hw : u+W.t ≤ 36) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 92) (hw : u+W.t ≤ 36) (hx : W.price u ≤ T.card) :
     Prime (ρ H) := by
   by_contra hn
   obtain ⟨P,hP,hp'⟩ := first_factor (L:=L) hh.toTypeCap
@@ -1413,9 +1416,9 @@ theorem descent (h : W.Checked) (g : Setup f y) (hh : Full f y H b u T)
     (accessible hP hg.derivative) (h.positive (by have := hg.low;omega)) he)
 
 theorem focus (h : W.Checked) (g : Concrete k f y) (hh : Incidence f y H b u T)
-    (hp : Prior D f.labels y 42660 18000 W.r W.t W.z)
+    (hp : Prior D f.labels y 148213 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hu : 0 < u) (hb : b+W.r ≤ 89) (hw : u+W.t ≤ 36)
+    (hu : 0 < u) (hb : b+W.r ≤ 92) (hw : u+W.t ≤ 36)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hx : W.price u ≤ T.card) :
     Full f y H b u T ∧ Accessible (Ideal.span {H}) ∧ b ≤ W.limit u := by
@@ -1430,7 +1433,7 @@ theorem focus (h : W.Checked) (g : Concrete k f y) (hh : Incidence f y H b u T)
     (h.localPrice _ _ ⟨hf.low,hh.index_le,hb,hw⟩ hn))
 
 end Trial.Checked
-end Scalar7107.Layers
+end Scalar7108.Layers
 end
 end
 
@@ -1441,7 +1444,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Raw
+namespace Scalar7108.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -1504,7 +1507,7 @@ theorem local_dvd (h : Prime H) (hd : 0 < H.totalDegree) :
   rw [←Ideal.mem_span_singleton,←Ideal.mem_span_singleton,←hc]
   rfl
 
-end Scalar7107.Raw
+end Scalar7108.Raw
 end
 end
 
@@ -1515,7 +1518,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Scalar7107.Raw
+namespace Scalar7108.Raw
 open Aster71.Census
 open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
 open scoped Classical
@@ -1578,7 +1581,7 @@ theorem weight_eq (d n : ℕ) (a : Coord →₀ ℕ) :
     Option.elim_none,Option.elim_some,smul_eq_mul,mul_one,mul_sum]
   exact congrArg (n+·) (sum_congr rfl (fun i _ => Nat.mul_comm ..))
 
-end Scalar7107.Raw
+end Scalar7108.Raw
 end
 end
 

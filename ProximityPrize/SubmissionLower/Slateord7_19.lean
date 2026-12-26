@@ -1,0 +1,21 @@
+import ProximityPrize.SubmissionLower.BevelPlans
+import ProximityPrize.SubmissionLower.OrdinaryBank
+set_option maxRecDepth 38000
+set_option maxHeartbeats 4800000
+set_option linter.style.longLine false
+namespace Aster71.Bevel
+open Swell
+private def ns_ord7_19 : List Node := [⟨143,772883⟩,⟨207,796528⟩,⟨290,836200⟩,⟨389,890176⟩,⟨501,956892⟩,⟨557,961340⟩,⟨616,975741⟩,⟨677,998386⟩,⟨742,1029028⟩,⟨824,1074844⟩,⟨909,1128605⟩,⟨999,1190682⟩,⟨1110,1272649⟩,⟨1226,1363022⟩,⟨1348,1461907⟩,⟨1495,1584924⟩,⟨1769,1843602⟩,⟨2134,2189537⟩,⟨2606,2638068⟩,⟨3404,3397882⟩]
+theorem card_ord7_19 : Card 19 7 6485 2918 24000 67 56172453151925537 := by
+  have hp : pageMix 19 7 6485 2918 24000 67 100 765518 ns_ord7_19=true := by decide +kernel
+  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+
+private theorem pass_ord7_19_0 : Coverage 19 7 6485 2918 2918 2918 7 7 24000 67 56172453151925537 2490349 4638193 0 7 :=
+  agree (xs:=[⟨6320,96,2839067,65525735985749,0⟩,⟨6357,91,3067680,68488207720497,0⟩,⟨6432,89,3285563,71399153828233,0⟩,⟨6500,87,3499158,74250623614645,0⟩,⟨6521,83,3712636,77034806738446,0⟩,⟨6579,81,3930522,79931197828373,0⟩,⟨6634,79,4152613,82880736252978,0⟩,⟨6684,77,4374658,85839086163700,0⟩,⟨6704,74,4599108,88790813707550,0⟩,⟨6617,67,4638192,91864050278284,0⟩]) (by decide +kernel)
+
+theorem plan_ord7_19 : PlanB 19 7 :=
+  ⟨6485,2918,24000,67,56172453151925537,card_ord7_19,pass_ord7_19_0⟩
+end Aster71.Bevel

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Arc064
+import ProximityPrize.SubmissionLower.Dues
 set_option Elab.async true
 set_option autoImplicit false
 section
@@ -26,7 +26,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
 
 open Tests
 
-def priority (b u : ℕ) := 207*u+b
+def priority (b u : ℕ) := 211*u+b
 
 end Aster71.Raw
 end
@@ -38,19 +38,19 @@ namespace Aster71.Tests
 open Layers Raw Census Finset
 def goodLast (V : Trial) := V.Checked ∧ limits V (fun e v => decide (graphI e v (V.price v) true)) = true
 def secondI (W V : Trial) (b u n floor e v : ℕ) :=
-  let burden := n+198+V.price (85-u-v)
+  let burden := n+209+V.price (90-u-v)
   let m := target-burden-1
   decide (graphI e v (W.price v) true ∨
     (V.r≤b+e ∧ V.t≤u+v ∧ Ahead b u floor V.z ∧ Ahead e v (W.price v) V.z ∧
      burden < target ∧
-     (graphI e v m true ∨ (v≤4 ∧ e≤26 ∧ due v ≤ m) ∨
+     (graphI e v m true ∨ (v≤4 ∧ e≤27 ∧ due v ≤ m) ∨
        (priority b u < priority e v ∧ primary.price v ≤ m) ∨
        (e=b ∧ v=u ∧ n≤m) ∨
-       (b=2 ∧ u=6 ∧ e=10 ∧ v=5 ∧ floor=74500000000000000 ∧ 90600000000000000≤m))))
+       (v=6 ∧ 2≤e ∧ e≤5 ∧ income e v≤m))))
 
 def passesI (W : Trial) (next : ℕ → ℕ → Trial) (b u n floor : ℕ) :=
   decide (W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u floor W.z ∧
-      n+198+W.price (85-u) < target) &&
+      n+209+W.price (90-u) < target) &&
     limits W (fun e v => secondI W (next e v) b u n floor e v)
 end Aster71.Tests
 end

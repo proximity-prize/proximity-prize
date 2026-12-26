@@ -46,7 +46,7 @@ theorem caps : F ∈ cell k a w z q₀ ↔ F ∈ box k a w z ∧ WeightCap tag q
       by rw [←tag_eq];exact hg x hx⟩
 
 theorem stable_cap {g : Form k →ₐ[Polynomial k] Form k}
-    (hg : Stable g) (hF : F ∈ cell k a w z q₀) : g F ∈ cell k a w z q₀ := by
+    (hg : Contact.Stable g) (hF : F ∈ cell k a w z q₀) : g F ∈ cell k a w z q₀ := by
   rw [caps] at hF ⊢
   refine ⟨Clipped.stable_cap hg hF.1,hF.2.substitute g.toRingHom (fun c => ?_) (fun i => ?_)⟩
   · exact (show g (cc c) = cc c from algHom_C ..).symm ▸ WeightCap.const c

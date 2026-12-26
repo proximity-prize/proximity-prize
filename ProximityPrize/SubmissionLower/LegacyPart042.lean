@@ -1,4 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.LegacyPart030
 import ProximityPrize.SubmissionLower.LegacyPart034
 import Mathlib.Algebra.Algebra.Subalgebra.Tower
 import Mathlib.Algebra.Polynomial.Basic

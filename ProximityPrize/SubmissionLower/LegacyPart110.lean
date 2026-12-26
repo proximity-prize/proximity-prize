@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.LegacyPart104
-import ProximityPrize.SubmissionLower.LegacyPart068
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.LinearAlgebra.Projection

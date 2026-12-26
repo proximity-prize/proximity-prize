@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Arc116
-import ProximityPrize.SubmissionLower.Pair6
 set_option Elab.async true
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

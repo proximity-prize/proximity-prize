@@ -1,5 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart154
+import ProximityPrize.SubmissionLower.LegacyPart144
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000
@@ -350,3 +350,170 @@ end
 end Merged_PortHighBase
 end Merged_PortHighBase
 end
+
+section Merged_FrontBranch3
+section Merged_PortLow4
+set_option autoImplicit true
+section
+namespace P0_9_4
+noncomputable section
+open Polynomial K1 K1_13 FrobeniusLocator ProximityPrize.Benchmark
+open scoped BigOperators
+set_option maxRecDepth 12000
+def line (Q : Row 3) (T U : (Polynomial Geom)) : Polynomial (Polynomial Geom) :=
+  MvPolynomial.eval₂ Polynomial.C
+    (fun i => Polynomial.C (jet T i) + Polynomial.C (jet U i) * Polynomial.X) Q
+theorem eval_line (Q : Row 3) (T U : (Polynomial Geom)) (c : Geom) :
+    (line Q T U).eval (Polynomial.C c) = atJet Q (T + c • U) := by
+  change (evalRingHom (Polynomial.C c))
+    (MvPolynomial.eval₂ Polynomial.C
+      (fun i => Polynomial.C (jet T i) + Polynomial.C (jet U i) * Polynomial.X) Q) = _
+  rw [MvPolynomial.hom_eval₂]
+  have hC : (evalRingHom (C c)).comp C = RingHom.id (Polynomial Geom) := RingHom.ext fun p => by simp
+  rw [hC]
+  change MvPolynomial.eval _ Q = MvPolynomial.eval (jet (T + c • U)) Q
+  have heq : (fun i : Fin 3 => (evalRingHom (C c))
+      (Polynomial.C (jet T i) + Polynomial.C (jet U i) * Polynomial.X)) =
+      jet (T + c • U) := by
+    funext i
+    simp only [coe_evalRingHom, eval_mul, eval_C, eval_X, jet, map_add]
+    rw [(hasseDeriv i.val).map_smul, Algebra.smul_def, algebraMap_eq, mul_comm]
+  rw [heq]
+private theorem swapped_coeff (F : Polynomial (Polynomial Geom)) (i j : ℕ) :
+    ((Bivariate.swap F).coeff i).coeff j = (F.coeff j).coeff i := by
+  induction F using Polynomial.induction_on' with
+  | add P Q hp hq => simp [hp, hq]
+  | monomial n P =>
+    induction P using Polynomial.induction_on' with
+    | add P Q hp hq => simp only [map_add, Polynomial.coeff_add, hp, hq]
+    | monomial m c =>
+      rw [Bivariate.swap_monomial_monomial]
+      by_cases hi : m = i <;> by_cases hj : n = j <;> simp [Polynomial.coeff_monomial, hi, hj]
+theorem coeff_contact (F : Polynomial (Polynomial Geom)) (x : Geom) (r : ℕ)
+    (h : ∀ c : Geom, (Polynomial.X - C x) ^ r ∣ F.eval (C c)) (j : ℕ) :
+    (Polynomial.X - C x) ^ r ∣ F.coeff j := by
+  let f : (Polynomial Geom) →+* (Polynomial Geom) := (taylorAlgHom x).toRingHom
+  let A := F.map f
+  have heval (c : Geom) : A.eval (C c) = taylor x (F.eval (C c)) := by
+    change (F.map f).eval (C c) = f (F.eval (C c))
+    have hC : f (C c) = C c := taylor_C _ _
+    rw [← hC, eval_map, eval₂_at_apply]
+    rw [hC]
+  have hzero (i : ℕ) (hi : i < r) : (Bivariate.swap A).coeff i = 0 := by
+    apply eq_zero_of_infinite_isRoot
+    have hz (c : Geom) : ((Bivariate.swap A).coeff i).eval c = 0 := by
+      have hs : (Bivariate.swap A).map (evalRingHom c) = A.eval (C c) := by
+        simpa [Polynomial.aeval_def] using (Bivariate.aveal_eq_map_swap c A).symm
+      change evalRingHom c ((Bivariate.swap A).coeff i) = 0
+      rw [← Polynomial.coeff_map, hs, heval]
+      exact X_pow_dvd_iff.mp ((X_pow_dvd_taylor_iff_X_sub_C_pow_dvd _ _ _).mpr (h c)) i hi
+    simpa [IsRoot, hz] using (Set.infinite_univ : (Set.univ : Set Geom).Infinite)
+  apply (X_pow_dvd_taylor_iff_X_sub_C_pow_dvd _ _ _).mp
+  apply X_pow_dvd_iff.mpr
+  intro i hi
+  change (f (F.coeff j)).coeff i = 0
+  rw [← Polynomial.coeff_map, ← swapped_coeff, hzero i hi, Polynomial.coeff_zero]
+private theorem exists_direction (L : (Polynomial Geom)) (x : Geom) (hx : L.eval x ≠ 0)
+    (v : Fin 3 → Geom) :
+    ∃ V : (Polynomial Geom), V.natDegree ≤ 2 ∧ ∀ i : Fin 3, (jet (L * V) i).eval x = v i := by
+  classical
+  let B := (Polynomial.X - C x) ^ 3
+  have hB : B.Monic := (monic_X_sub_C x).pow _
+  have hdeg : B.natDegree = 3 := by simp [B, natDegree_pow]
+  have hcop : IsCoprime L B := by
+    apply (irreducible_X_sub_C x).coprime_pow_of_not_dvd
+    simpa [dvd_iff_isRoot, IsRoot] using hx
+  obtain ⟨a, b, hab⟩ := hcop
+  let F := taylor (-x) (ofFn 3 v)
+  let V := (a * F) %ₘ B
+  have hdiv : B ∣ L * V - F := by
+    refine ⟨-(b * F + L * ((a * F) /ₘ B)), ?_⟩
+    dsimp only [V]
+    rw [modByMonic_eq_sub_mul_div]
+    linear_combination F * hab
+  have hjet := (X_sub_C_pow_dvd_iff_hasseDeriv_eval_eq_zero (L * V - F) x 3).mp hdiv
+  refine ⟨V, ?_, fun i => ?_⟩
+  · have hne : B ≠ 1 := by
+      intro h
+      rw [h, natDegree_one] at hdeg
+      omega
+    have hsmall := natDegree_modByMonic_lt (a * F) hB hne
+    rw [hdeg] at hsmall
+    exact Nat.le_of_lt_succ hsmall
+  · have h := hjet i.val i.isLt
+    rw [map_sub, eval_sub, sub_eq_zero] at h
+    change (hasseDeriv i.val (L * V)).eval x = v i
+    rw [h, ← taylor_coeff, show F = taylor (-x) (ofFn 3 v) from rfl, taylor_taylor,
+      add_neg_cancel, taylor_zero, ofFn_coeff_eq_val_of_lt v i.isLt]
+private theorem coeff_line_through_zero (P : MvPolynomial (Fin 3) Geom) (v : Fin 3 → Geom) (j : ℕ) :
+    (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (v i) * Polynomial.X) P).coeff j =
+      MvPolynomial.eval v (MvPolynomial.homogeneousComponent j P) := by
+  classical
+  rw [MvPolynomial.eval₂_eq, Polynomial.finsetSum_coeff, MvPolynomial.homogeneousComponent_apply]
+  change _ = MvPolynomial.eval₂Hom (RingHom.id _) v _
+  rw [map_sum, Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro m _
+  rw [MvPolynomial.eval₂Hom_monomial]
+  simp only [Finsupp.prod, mul_pow, Finset.prod_mul_distrib, ← map_pow (Polynomial.C (R := Geom)),
+    ← map_prod (Polynomial.C (R := Geom)), ← map_mul (Polynomial.C (R := Geom)), ← mul_assoc, Finset.prod_pow_eq_pow_sum,
+    Polynomial.coeff_C_mul_X_pow, RingHom.id_apply, Finsupp.degree_apply]
+  split_ifs <;> simp_all
+private theorem line_at_abscissa (P : Row 3) (S U : (Polynomial Geom)) (x : Geom) :
+    (line P S U).map (evalRingHom x) =
+      MvPolynomial.eval₂ Polynomial.C (fun i : Fin 3 => Polynomial.C ((jet U i).eval x) *
+        Polynomial.X) (MvPolynomial.map (evalRingHom x) (shiftJet P S)) := by
+  let f := evalRingHom x
+  let g (i : Fin 3) : (Polynomial Geom) := Polynomial.C (f (jet U i)) * Polynomial.X
+  change (mapRingHom f) (MvPolynomial.eval₂ Polynomial.C
+    (fun i : Fin 3 => Polynomial.C (jet S i) + Polynomial.C (jet U i) * Polynomial.X) P) =
+    MvPolynomial.eval₂Hom Polynomial.C g
+      (MvPolynomial.map f (MvPolynomial.eval₂ MvPolynomial.C
+        (fun i => MvPolynomial.X i + MvPolynomial.C (jet S i)) P))
+  rw [MvPolynomial.hom_eval₂, MvPolynomial.eval₂Hom_map_hom]
+  change _ = MvPolynomial.eval₂Hom (Polynomial.C.comp f) g
+    (MvPolynomial.eval₂Hom MvPolynomial.C
+      (fun i => MvPolynomial.X i + MvPolynomial.C (jet S i)) P)
+  rw [MvPolynomial.map_eval₂Hom]
+  have hl : (mapRingHom f).comp Polynomial.C = Polynomial.C.comp f := RingHom.ext fun p => by simp
+  have hr : (MvPolynomial.eval₂Hom (Polynomial.C.comp f) g).comp MvPolynomial.C =
+      Polynomial.C.comp f := RingHom.ext fun p => by simp
+  rw [hl, hr]
+  congr 1
+  funext i
+  simp [g, add_comm]
+theorem order_of_locator_lines (P : Row 3) (S L : (Polynomial Geom)) (hL : L ≠ 0) (d : ℕ)
+    (h : ∀ (V : (Polynomial Geom)), V.natDegree ≤ 2 → ∀ j < d, (line P S (L * V)).coeff j = 0) :
+    OrderAt P S d := by
+  intro m hm
+  change d ≤ m.degree
+  by_contra! hlt
+  have hz (x : Geom) (hx : L.eval x ≠ 0) : ((shiftJet P S).coeff m).eval x = 0 := by
+    let A := MvPolynomial.map (evalRingHom x) (shiftJet P S)
+    let Q := MvPolynomial.homogeneousComponent m.degree A
+    have hQ : Q = 0 := by
+      apply (MvPolynomial.homogeneousComponent_isHomogeneous _ _).eq_zero_of_forall_eval_eq_zero
+      intro v
+      obtain ⟨V, hV, hv⟩ := exists_direction L x hx v
+      have heval := congrArg (evalRingHom x) (h V hV m.degree hlt)
+      rw [map_zero, ← Polynomial.coeff_map, line_at_abscissa] at heval
+      let along (u : Fin 3 → Geom) :=
+        (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (u i) * Polynomial.X) A).coeff
+          m.degree
+      have hdir := congrArg along (funext hv)
+      have hvanish : along v = 0 := hdir.symm.trans heval
+      simpa only [along, coeff_line_through_zero] using hvanish
+    have hcoeff := congrArg (fun F : MvPolynomial (Fin 3) Geom => F.coeff m) hQ
+    simpa [Q, MvPolynomial.coeff_homogeneousComponent, A, MvPolynomial.coeff_map]
+      using hcoeff
+  have hzero : (shiftJet P S).coeff m = 0 := by
+    apply eq_zero_of_infinite_isRoot
+    refine (finite_setOfPred_isRoot hL).infinite_compl.mono ?_
+    intro x hx
+    exact hz x hx
+  exact MvPolynomial.mem_support_iff.mp hm hzero
+end
+end P0_9_4
+end
+end Merged_PortLow4
+end Merged_FrontBranch3

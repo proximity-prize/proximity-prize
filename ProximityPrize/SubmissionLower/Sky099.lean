@@ -1127,7 +1127,7 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open K1_14 (L liftPoly)
 open MvPolynomial
 variable {P : Ideal R} {F : R} {H : Raw} {x y a d : ℕ}
-def cap (t v : ℚ) := (547/100000)*t*v+(956/100000)*t^2
+def cap (t v : ℚ) := (561/100000)*t*v+(980/100000)*t^2
 theorem cap_pos {t : ℚ} (ht : 0 < t) (v : ℚ) (hv : 0 ≤ v) : 0 < cap t v := by
   unfold cap
   positivity
@@ -1141,19 +1141,19 @@ theorem balance_small : Balance (1) (5/2) := by
   intro v hv
   unfold cap
   apply sub_nonneg.mp
-  rw [show 303/10000*(1:ℚ)/2*(547/100000*(5/2)*v+956/100000*(5/2)^2) -
-      16/10000*v^3*(547/100000*(5/2)*v+956/100000*(5/2)^2-303/10000*v) =
-      (v-12/5)^2*(133/5000000*v^2+401/12500000*v+3/3906250)+
-      521637/20000000000*v+45039441/50000000000 by ring]
+  rw [show 303/10000*(1:ℚ)/2*(561/100000*(5/2)*v+980/100000*(5/2)^2) -
+      16/10000*v^3*(561/100000*(5/2)*v+980/100000*(5/2)^2-303/10000*v) =
+      (v-251/100)^2*(651/25000000*v^2+40901/1250000000*v+50953/250000000000)+
+      91969677/12500000000000*v+2316633660047/2500000000000000 by ring]
   positivity
 theorem balance_big : Balance (5/2) (3) := by
   intro v hv
   unfold cap
   apply sub_nonneg.mp
-  rw [show 303/10000*(5/2:ℚ)/2*(547/100000*(3)*v+956/100000*(3)^2) -
-      16/10000*v^3*(547/100000*(3)*v+956/100000*(3)^2-303/10000*v) =
-      (v-43/10)^2*(1389/62500000*v^2+16707/312500000*v+305343/6250000000)+
-      26580471/500000000000*v+736074459/312500000000 by ring]
+  rw [show 303/10000*(5/2:ℚ)/2*(561/100000*(3)*v+980/100000*(3)^2) -
+      16/10000*v^3*(561/100000*(3)*v+980/100000*(3)^2-303/10000*v) =
+      (v-114/25)^2*(1347/62500000*v^2+10827/195312500*v+560709/9765625000)+
+      524890233/62500000000000*v+838545762879/390625000000000 by ring]
   positivity
 theorem Balance.tally {l t v N h G : ℚ} (b : Balance l t)
     (hl : 0 < l) (hl' : l ≤ G) (ht : G ≤ t)
@@ -1184,12 +1184,12 @@ namespace Iris71.Geo.Echo
 open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 variable {c : Phase} {z : Entry} {u v : ℚ}
-theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272840)
+theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272880)
     (hg : z.G ≤ 3) : z.N * v ≤ cap z.G v * (z.J-z.G/2) := by
   have h₁ : reciprocal (c.L₂*z.G) = 10/89 := by
     apply le_antisymm (min_le_left _ _)
     apply le_trans _ (reciprocal_anti (mul_le_mul
-      (show (c.L₂:ℚ) ≤ 272840 by exact_mod_cast hl) hg hc.degree (by norm_num)))
+      (show (c.L₂:ℚ) ≤ 272880 by exact_mod_cast hl) hg hc.degree (by norm_num)))
     norm_num [reciprocal,min_def,max_def]
   have h₂ := mul_le_mul_of_nonneg_right b.incidence b.static
   rw [div_mul_eq_mul_div,mul_assoc _ u v,←b.product,h₁] at h₂
@@ -1201,7 +1201,7 @@ theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 2
   norm_num [Census.scale,Census.p,Dual.A,θ,Link.c,Plane.a,cap] at h₂ ⊢
   linarith only [h₂,mul_nonneg (sq_nonneg z.G) h₃,
     mul_nonneg (mul_nonneg hc.degree b.static) h₃]
-theorem Dues.low (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272840)
+theorem Dues.low (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272880)
     (h₁ : 1 ≤ z.G) (hg : z.G ≤ 3) : z.N ≤ val 3030000*z.J := by
   have hn := b.compressed hc hl hg
   have h₂ := sub_nonneg.mpr hc.reverseHalf
@@ -1273,10 +1273,10 @@ theorem Host.echo_dues (q : Host c E P false z g s t Γ h I D sh cv)
   · exact q.number.trans (large_static e.host k he (last_second k e.law e.first) h₂
       q.packet q.tuning.high q.sample q.labels)
   · intro hsmall
-    obtain ⟨D,hD,rfl,hw'⟩ := static_choice (a:=83544) q.packet (.inr ⟨q.tuning.high,rfl⟩)
+    obtain ⟨D,hD,rfl,hw'⟩ := static_choice (a:=83624) q.packet (.inr ⟨q.tuning.high,rfl⟩)
     have h₀ := static_jet hD q.sample hw' hsmall k.prime q.packet q.tuning
       (fun z hz => q.labels z hz _ k.mem)
-    have hb : trimRate 83544 ≤ 16/10000 * Census.scale := by
+    have hb : trimRate 83624 ≤ 16/10000 * Census.scale := by
       norm_num [trimRate,V,Census.scale]
     have h₁ := (q.number.trans h₀).trans (mul_le_mul_of_nonneg_right hb (pow_nonneg hs 3))
     apply le_of_mul_le_mul_right _ Census.scale_pos

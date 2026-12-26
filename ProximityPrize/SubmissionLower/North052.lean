@@ -566,7 +566,7 @@ theorem checked.margin (hc : p.checked x) (hp : p.regular)
   · have hh := mul_le_mul_of_nonpos_right hr₀ (le_of_not_ge hu)
     linarith only [h₀,hh]
 def first : Plan := ⟨36,7,26,17,11⟩
-def second : Plan := ⟨35,6,24,17,13⟩
+def second : Plan := ⟨32,5,22,15,16⟩
 def third : Plan := ⟨28,4,19,13,21⟩
 def fourth : Plan := ⟨25,3,17,11,26⟩
 theorem first_ok : first.regular := by decide
@@ -595,23 +595,23 @@ namespace Pressure
 namespace Plan
 theorem first_0 : first.checked 0 := by decide +kernel
 theorem first_slack : first.checked slack := by decide +kernel
-theorem first_115 : first.checked 116100 := by decide +kernel
-theorem second_115 : second.checked 116100 := by decide +kernel
-theorem second_155 : second.checked 148900 := by decide +kernel
-theorem third_155 : third.checked 148900 := by decide +kernel
-theorem third_180 : third.checked 174350 := by decide +kernel
-theorem fourth_180 : fourth.checked 174350 := by decide +kernel
+theorem first_115 : first.checked 113100 := by decide +kernel
+theorem second_115 : second.checked 113100 := by decide +kernel
+theorem second_155 : second.checked 146500 := by decide +kernel
+theorem third_155 : third.checked 146500 := by decide +kernel
+theorem third_180 : third.checked 174575 := by decide +kernel
+theorem fourth_180 : fourth.checked 174575 := by decide +kernel
 theorem fourth_cap : fourth.checked cap := by decide +kernel
 theorem choose {x : ℤ} (hx : 0 ≤ x) (hc : x ≤ cap) : ∃ p : Plan, p.regular ∧ p.checked x := by
   by_cases h₀ : x ≤ slack
   · exact ⟨first,first_ok,checked_pass first_ok hx h₀ (.inl le_rfl) first_0 first_slack⟩
-  by_cases h₁ : x ≤ 116100
+  by_cases h₁ : x ≤ 113100
   · exact ⟨first,first_ok,checked_pass first_ok (le_of_not_ge h₀) h₁
       (.inr le_rfl) first_slack first_115⟩
-  by_cases h₂ : x ≤ 148900
+  by_cases h₂ : x ≤ 146500
   · exact ⟨second,second_ok,checked_pass second_ok (le_of_not_ge h₁) h₂
       (.inr (by decide)) second_115 second_155⟩
-  by_cases h₃ : x ≤ 174350
+  by_cases h₃ : x ≤ 174575
   · exact ⟨third,third_ok,checked_pass third_ok (le_of_not_ge h₂) h₃
       (.inr (by decide)) third_155 third_180⟩
   exact ⟨fourth,fourth_ok,checked_pass fourth_ok (le_of_not_ge h₃) hc

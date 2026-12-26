@@ -248,7 +248,10 @@ theorem shifted_pole {h Lpole : ℕ} {D : PoleData h} (Crt : CRTLift D)
             MvPolynomial.C (p.map (algebraMap SeedPoly SeedField)) := by
           change MvPolynomial.eval₂Hom _ _ (MvPolynomial.C p) = _; rw [MvPolynomial.eval₂Hom_C]; rfl
         rw [h1, h2, MvPolynomial.map_C]
-        congr 1; simp only [Polynomial.coe_mapRingHom, Polynomial.map_map]; rfl
+        -- Compare just the coefficient maps before applying the constant embedding.
+        refine congrArg (MvPolynomial.C (σ := Fin 3) (R := Polynomial SeedField)) ?_
+        rw [Polynomial.coe_mapRingHom, Polynomial.coe_mapRingHom, Polynomial.map_map]
+        rfl
       · intro j
         rw [RingHom.comp_apply, RingHom.comp_apply, MvPolynomial.map_X]
         change MvPolynomial.map (Polynomial.mapRingHom Rz.subtype)

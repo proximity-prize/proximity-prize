@@ -1,5 +1,6 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart163
+import ProximityPrize.SubmissionLower.LegacyPart156
+import ProximityPrize.SubmissionLower.LegacyPart157
 import Mathlib.Tactic.ClearExcept
 
 set_option Elab.async true

@@ -22,9 +22,9 @@ structure Phase where
   proper : ℕ
   curve : ℕ
 def first : Phase :=
-  ⟨1947381000,68971,37896,265112,16859,233490094,4,6,3592320,1670000000,8400,157⟩
+  ⟨1902234000,68984,37916,265112,17147,227450508,4,6,3653728,1670000000,8400,157⟩
 def second : Phase :=
-  ⟨1713300000,72835,41760,272840,19471,202000000,6,8,4148836,2110000000,12700,270⟩
+  ⟨1713300000,72868,41800,272880,18455,202000000,5,7,3932401,2110000000,12700,270⟩
 def Window.r (W : Window) : ℕ := if W.l ≤ 900000 then 0 else W.l-250000
 def Active (z : Entry) (r : ℚ) : Prop :=
   val 900000 < z.t ∧ 0 < r ∧ r ≤ z.t-val 250000
@@ -38,8 +38,14 @@ def Phase.line (P : Phase) (r d : ℚ) :=
   P.base*r*reciprocal (P.L*d)/d
 def Phase.lineN (P : Phase) (r d : ℕ) :=
   «over» (times (P.base*r) (reciprocalN (P.L*d))) d
-def Phase.cart (P : Phase) (r : ℚ) := P.line r (val P.C/r)
-def Phase.cartN (P : Phase) (r : ℕ) := P.lineN r (overUp P.C r)
+/-- On the shorter frames the integer defect vanishes. Round the reduced
+    upper bound upward before dividing by the available time. -/
+def Phase.narrow (P : Phase) := (100*P.C+100)/101
+def Phase.cartSize (P : Phase) (r : ℚ) :=
+  if val 4000000 ≤ r ∧ P.C ≤ 2000000000 then P.narrow else P.C
+def Phase.cart (P : Phase) (r : ℚ) := P.line r (val (P.cartSize r)/r)
+def Phase.cartN (P : Phase) (r : ℕ) :=
+  P.lineN r (overUp (if 4000000 ≤ r ∧ P.C ≤ 2000000000 then P.narrow else P.C) r)
 def Phase.direct (P : Phase) (r d cap : ℚ) :=
   min (P.line r d) (P.base*r/(8*cap))
 def Phase.directN (P : Phase) (r d cap : ℕ) :=
@@ -82,8 +88,14 @@ theorem Phase.lineN_le (P : Phase) (r : ℕ) (hx : 0 < x) (hd : x ≤ val d) :
   exact (mul_le_mul_of_nonneg_left hd (val_nn _)).trans (hleft.trans
     (mul_le_mul_of_nonneg_left (reciprocalN_le hr) (mul_nonneg (Nat.cast_nonneg _) (val_nn _))))
 theorem Phase.cartN_le (hP : 0 < P.C) (hr : 0 < r) :
-    val (P.cartN r) ≤ P.cart (val r) :=
-  P.lineN_le r (div_pos (val_pos hP) (val_pos hr)) (div_over _ hr)
+    val (P.cartN r) ≤ P.cart (val r) := by
+  unfold cartN cart cartSize
+  simp only [val_le]
+  refine P.lineN_le r (div_pos (val_pos ?_) (val_pos hr)) (div_over _ hr)
+  split
+  · unfold narrow
+    omega
+  · exact hP
 theorem Phase.directN_le (P : Phase) (r : ℕ) (hx : 0 < x) (hd : x ≤ val d)
     (hc : 0 < c) : val (P.directN r d c) ≤ P.direct (val r) x (val c) := by
   unfold directN direct

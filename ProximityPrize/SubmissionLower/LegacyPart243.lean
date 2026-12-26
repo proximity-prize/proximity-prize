@@ -1,5 +1,5 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart242
+import ProximityPrize.SubmissionLower.LegacyPart216
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000
@@ -8,7 +8,6 @@ set_option synthInstance.maxHeartbeats 180000
 section
 set_option maxRecDepth 18000
 namespace KShort
-open Lower6960
 open P1_7_1_3 (blockEstimate block_append momentEstimate)
 namespace Row2
 def bank (w : ℕ) : P1_7.Bank := ⟨⟨919,1284,265,w⟩,22622253875200,72210151616⟩

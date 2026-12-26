@@ -1,4 +1,8 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.LegacyPart148
+import ProximityPrize.SubmissionLower.LegacyPart154
+import ProximityPrize.SubmissionLower.LegacyPart156
+import ProximityPrize.SubmissionLower.LegacyPart157
 import ProximityPrize.SubmissionLower.LegacyPart158
 
 set_option Elab.async true
@@ -7,104 +11,6 @@ set_option synthInstance.maxHeartbeats 180000
 
 section
 set_option autoImplicit true
-section
-set_option autoImplicit false
-namespace K1_13_6_2_4_1
-noncomputable section
-open K1_13_6 K1_13_6_2 K1_13_6_2_4 MvPolynomial
-attribute [local instance] MvPolynomial.weightedGradedAlgebra
-def c1 : Prop :=
-  ∀ (σ : Type) [Finite σ] (s : σ → Fin 5) (A C : Finset (σ →₀ ℕ)),
-    outside C ⊆ outside A → ∃ p q : Form,
-      Represents p (fun t => sliceCount s A t) ∧
-      Represents q (fun t => sliceCount s C t) ∧ TopNonnegative (p - q)
-end
-end K1_13_6_2_4_1
-end
-section
-set_option autoImplicit false
-namespace K1_13_6_2_4_1_2
-noncomputable section
-open K1_13_6 K1_13_6_2 K1_13_6_2_4 K1_13_6_2_4_1 MvPolynomial
-open scoped Pointwise
-attribute [local instance] MvPolynomial.weightedGradedAlgebra
-private theorem monomial_preimage {S : Set Exponent} {n : ℕ} {m : Exponent} (hm : m ∈ n • S) :
-    ∃ a : MvPolynomial S GeoField, a.totalDegree ≤ n ∧
-      monomialMap GeoField S a = monomial m 1 := by
-  induction n generalizing m with
-  | zero =>
-      rw [zero_smul, Set.mem_zero] at hm
-      subst m
-      exact ⟨1, by simp, by simp⟩
-  | succ n ih =>
-      rw [succ_nsmul] at hm
-      obtain ⟨b, hb, c, hc, rfl⟩ := hm
-      obtain ⟨a, ha, hφ⟩ := ih hb
-      refine ⟨a * MvPolynomial.X ⟨c, hc⟩, (totalDegree_mul _ _).trans ?_, ?_⟩
-      · simpa only [totalDegree_X] using Nat.add_le_add_right ha 1
-      · rw [map_mul, hφ, monomialMap_X, monomial_mul_monomial, one_mul]
-theorem affine_image (S : Set Exponent) (h0 : 0 ∈ S) (n : ℕ) :
-    (restrictTotalDegree S GeoField n).map (monomialMap GeoField S).toLinearMap =
-      restrictSupport GeoField (n • S) := by
-  apply le_antisymm
-  · rintro _ ⟨a, ha, rfl⟩
-    exact monomialMap_mem_restrictSupport_nsmul h0 ((mem_restrictTotalDegree S n a).mp ha)
-  · rw [restrictSupport_eq_span, Submodule.span_le]
-    rintro _ ⟨m, hm, rfl⟩
-    obtain ⟨a, ha, hφ⟩ := monomial_preimage hm
-    exact ⟨a, (mem_restrictTotalDegree S n a).mpr ha, hφ⟩
-theorem quotient_image_finrank {A : Type*} [CommRing A] [Algebra GeoField A]
-    (V : Submodule GeoField A) (I : Ideal A) (P : Ideal GeoJets5) (φ : A →ₐ[GeoField] GeoJets5)
-    (hle : I ≤ P.comap φ) (hker : ∀ a ∈ V, φ a ∈ P → a ∈ I) :
-    Module.finrank GeoField (V.map (Ideal.Quotient.mkₐ GeoField I).toLinearMap) =
-      Module.finrank GeoField ((V.map φ.toLinearMap).map
-        (Ideal.Quotient.mkₐ GeoField P).toLinearMap) := by
-  let W := V.map (Ideal.Quotient.mkₐ GeoField I).toLinearMap
-  let f := Ideal.quotientMapₐ P φ hle
-  have hinj : Function.Injective (f.toLinearMap.domRestrict W) := by
-    apply LinearMap.ker_eq_bot.mp
-    apply LinearMap.ker_eq_bot'.mpr
-    rintro ⟨x, hx⟩ hx0
-    obtain ⟨a, ha, rfl⟩ := Submodule.mem_map.mp hx
-    change Ideal.Quotient.mk P (φ a) = 0 at hx0
-    apply Subtype.ext
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr (hker a ha (Ideal.Quotient.eq_zero_iff_mem.mp hx0))
-  have hmap : W.map f.toLinearMap =
-      (V.map φ.toLinearMap).map (Ideal.Quotient.mkₐ GeoField P).toLinearMap := by
-    simp only [W, ← Submodule.map_comp, ← AlgHom.comp_toLinearMap, f,
-      Ideal.quotient_map_comp_mkₐ]
-  rw [← hmap, ← LinearMap.range_domRestrict W f.toLinearMap]
-  exact (LinearEquiv.ofInjective _ hinj).finrank_eq
-end
-end K1_13_6_2_4_1_2
-end
-section
-set_option autoImplicit false
-namespace K1_13_6_2_4_1_1
-open K1_13_6_2_4_1 MvPolynomial
-open scoped BigOperators
-private theorem represents_cell_sum {σ : Type} [Fintype σ] (s : σ → Fin 5)
-    (b : σ →₀ ℕ) (A : Finset (σ →₀ ℕ)) (hA : ∀ a ∈ A, a ≤ b) :
-    Represents (∑ u ∈ cells (b := b) A, cellForm s u) (fun t => sliceCount s A t) := by
-  refine ⟨b.degree + 1, fun t ht => ?_⟩
-  change eval (fun j => (t j : ℚ)) (∑ u ∈ cells (b := b) A, cellForm s u) =
-    (sliceCount s A t : ℚ)
-  rw [map_sum, sliceCount_eq_sum s b A hA, Nat.cast_sum]
-  exact Finset.sum_congr rfl fun u _ => cellForm_eval s u t (fun j => Nat.lt_of_succ_le (ht j))
-theorem proof : K1_13_6_2_4_1.c1 := by
-  classical
-  intro σ _ s A C h
-  let _ := Fintype.ofFinite σ
-  let b := (A ∪ C).sup id
-  let U := cells (b := b) A
-  let V := cells (b := b) C
-  refine ⟨∑ u ∈ U, cellForm s u, ∑ u ∈ V, cellForm s u, ?_, ?_, ?_⟩
-  · exact represents_cell_sum s b A (fun _ ha => Finset.le_sup (f := id) (Finset.mem_union_left C ha))
-  · exact represents_cell_sum s b C (fun _ hc => Finset.le_sup (f := id) (Finset.mem_union_right A hc))
-  · rw [← Finset.sum_sdiff (cells_mono (b := b) h) (f := cellForm s), add_sub_cancel_right]
-    exact top_sum _ _ (fun u _ => cellForm_top s u)
-end K1_13_6_2_4_1_1
-end
 section
 namespace K1_14_3R_1
 noncomputable section
