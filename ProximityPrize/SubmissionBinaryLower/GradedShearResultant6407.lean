@@ -1,11 +1,9 @@
 import Mathlib.Data.Finsupp.Basic
-import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalNativeResultant6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedTailInterpolation6407
+import ProximityPrize.SubmissionBinaryLower.HasseEliminantRoot6407
+import ProximityPrize.SubmissionBinaryLower.FourthJetMint49
+
 set_option linter.all false
 
-
-
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407SeedResidue
 open Polynomial
 open scoped BigOperators

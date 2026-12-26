@@ -1,10 +1,731 @@
-import ProximityPrize.SubmissionBinaryLower.AuxTangent64
-import ProximityPrize.SubmissionBinaryLower.AuxTrial63
-import ProximityPrize.SubmissionBinaryLower.FlexLowZero60
-import ProximityPrize.SubmissionBinaryLower.FlexSingle60
-set_option linter.all false
+import ProximityPrize.SubmissionBinaryLower.FlexOutsideBound63
+import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertEarth51
 
 set_option Elab.async false
+set_option linter.all false
+
+section UnitFlexDisc60
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+section
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
+open Darboux51.Push
+namespace Twin
+noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 267/10 else 27)/3
+noncomputable def extra60 (D:KerD45Data) (i:I) (q e:ℕ):ℝ:=
+ if markFour51 D i∧q=1 then 22-unit60 e else 0
+variable {s:KerD45Syzygy D} (f:Twin s)
+include f
+theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:ℕ) (he:13≤e) (high:e≤15)
+  (div:∀j,(X-C (BinaryIRSProfile.domain i))^d∣D.gj j):
+  (if 0< d then tag60 e else 0)+(if markFour51 D i then debt60 e d (3≤D.k i) (deepFour54 D i d) else 0) ≤
+   tag60 e*(if i∈tags47 D then (1:ℝ) else 0)+
+   unit60 e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):ℝ)-
+    11*(if 3≤ D.k i then 1 else 0))+
+    37*(if 3≤ D.k i then 1 else 0)+
+   extra60 D i ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)) e:=by
+  let x:=BinaryIRSProfile.domain i
+  let l:=X-C x
+  let q:=(f.E*f.C0^2).rootMultiplicity x
+  have nn:=tag60nn high
+  have un:0≤unit60 e:=by unfold unit60;split<;>norm_num
+  have exn:0≤extra60 D i q e:=by unfold extra60 unit60; split_ifs<;>norm_num
+  have ht:(if 0< d then tag60 e else 0)≤tag60 e*(if i∈tags47 D then (1:ℝ) else 0):=by
+   split_ifs with v n
+   ·norm_num
+   ·exact False.elim (n (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi,
+     dvd_iff_isRoot.mp ((dvd_pow_self _ v.ne').trans (div 2))⟩))
+   all_goals norm_num<;>assumption
+  dsimp only[q,x] at exn
+  rw[add_assoc (tag60 e*_),add_assoc (tag60 e*_)]
+  refine add_le_add ht ?_
+  by_cases h3:3≤ D.k i
+  ·have hq:11≤ q:=f.paid51 i 11
+    ((pow_dvd_pow_of_dvd (loc_factor i (AbForce48.peaks D) (Finset.mem_filter.mpr
+     ⟨Finset.mem_univ i,h3⟩)) _).trans (AbForce48.peaks_both f))
+   have ed:d≤1:=by
+    rw[←peakOrd51 ct i (by omega)]
+    exact (le_rootMultiplicity_iff D.g2_ne_zero).mpr (div 2)
+   have hq':(11:ℝ)≤ q:=by exact_mod_cast hq
+   dsimp only[q,x] at hq'
+   rw[if_pos h3]
+   refine le_trans ?_ (le_add_of_nonneg_right exn)
+   rcases show d=0∨d=1 by omega with rfl|rfl<;>norm_num[debt60,unit60]<;>split_ifs<;>linarith only[hq']
+  rw[if_neg h3]
+  by_cases m:markFour51 D i
+  case neg=>
+   rw[if_neg m]
+   refine le_trans ?_ (le_add_of_nonneg_right exn)
+   norm_num<;>positivity
+  rw[if_pos m]
+  by_cases hd:d=0
+  ·have hq:1≤ q:=by
+    refine f.paid51 i 1 ?_
+    rw[pow_one]
+    by_cases os:i∈off s
+    ·exact dvd_mul_of_dvd_left ((loc_factor _ _ os).trans (Twin.Cool.Link.Root.Route51.off_dvd f)) _
+    have inc:i∈baseFour51 s:=Finset.mem_filter.mpr
+     ⟨Finset.mem_filter.mpr ⟨by
+     by_contra nf
+     exact os (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi,nf⟩),hi⟩,by omega,m⟩
+    exact (loc_factor _ _ inc).trans f.baseFour51_dvd
+   have hq':(1:ℝ)≤ q:=by exact_mod_cast hq
+   dsimp only[q,x] at hq'
+   rw[hd]
+   by_cases one:q=1
+   ·dsimp only[q,x] at one
+    norm_num[debt60,extra60,unit60,m,one]<;>split_ifs<;>norm_num
+   have h2:(2:ℝ)≤q:=by exact_mod_cast (by omega:2≤q)
+   dsimp only[q,x] at h2
+   refine le_trans ?_ (le_add_of_nonneg_right exn)
+   norm_num[debt60,unit60];split_ifs<;>linarith only[h2]
+  refine le_trans ?_ (le_add_of_nonneg_right exn)
+  have hh:3≤ q:=f.m4Triple i hi m ((dvd_pow_self _ hd).trans (div 2))
+  have ht:3*d≤ q+4:=f.m4Tall i d div
+  have hq':(3:ℝ)≤ q:=by exact_mod_cast hh
+  have ht':3*(d:ℝ)≤ q+4:=by exact_mod_cast ht
+  dsimp only[q,x] at hq' ht'
+  by_cases d1:d=1
+  ·norm_num[debt60,unit60,d1,h3]<;>split_ifs<;>linarith only[hq']
+  by_cases deep:deepFour54 D i d
+  ·have s0:(3:ℝ)*d≤q:=by exact_mod_cast f.deepCost54 i hi d deep div
+   dsimp only[q,x] at s0
+   norm_num[debt60,unit60,hd,d1,deep]
+   split_ifs<;>linarith only[s0]
+  norm_num[debt60,unit60,hd,d1,deep]
+  split_ifs<;>linarith only[hq',ht']
+end Twin
+end
+section
+set_option maxHeartbeats 850000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+open ProximityPrize.SubmissionBinaryLower.Darboux51
+open FifthJet Sections51 Twin.Cool.Link.Root
+namespace Family47
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+noncomputable section
+local notation "φ" => algebraMap K[X] RatK
+local notation "E("y")" => eval₂RingHom φ y
+variable {d:Hasse RatK} (N:Native (F:=K) d)
+open Move51 Module Mirror51 Grove
+local notation "L" => AlgebraicClosure K
+variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
+open Sphere47 Sphere47.Crop51
+open Push
+local notation "ι" => algebraMap K L
+local notation "μ" => mapRingHom ι
+local notation "Ω" => FractionRing L[X]
+local notation "ψ" => algebraMap L[X] Ω
+local notation "V("y")" => eval₂RingHom ψ y
+namespace Field44
+variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
+namespace Survey
+variable {ix b:ℕ} {a A:BiPoly L} (t:Survey D T ix b dL a A)
+local notation "W₀" => (1048575+ix)
+local notation "H₀" => (4*(1048575+ix)+cost D)
+local notation "h₀" => (D.f1.map μ)
+open Twin (unit60 extra60)
+def excess60 (x:Option L):ℝ:=
+ let z:ℝ:=zFlex60 t.tier.e
+ let n:ℝ:=Fintype.card (↥t.labels)
+ let p:=wage t.P t.Q (target D) (marksLow D T)
+ let η:=etaFlex60 t.tier.e
+ 6*(z/n)*(∑i,(valueG W₀ H₀ 4 h₀ t.P t.Q x i:ℝ))+
+ 6*(z/n)*η*(∑i,(p x i:ℝ))+29*(token D x:ℝ)-3*(η+3)^2*(token D x:ℝ)+
+ recovery60 t.tier.e*(varG W₀ t.tier.G a x:ℝ)-
+ (varRes W₀ H₀ t.tier.J t.tier.e h₀ A x:ℝ)-
+ 3*(z/n)^2*(∑i,∑j,metricW W₀ t.tier.G H₀ a h₀ t.P t.Q p (token D) x i j)
+theorem scope_eq60 (j:I) (kj:2≤ D.k j):
+  let x:=some (point j)
+  t.excess60 x=
+  scope60 (Push.chart W₀ H₀ h₀ x) (Push.chart W₀ t.tier.J A x) t.tier.e
+   (up W₀ t.P t.Q x) (dn t.Q x) (valueG W₀ H₀ 4 h₀ t.P t.Q x)
+   (wage t.P t.Q (target D) (marksLow D T) x) (varG W₀ t.tier.G a x):=by
+  simp only[excess60,scope60,metricW,varRes,token,marks_eq,badge,if_pos kj,Nat.cast_one,mul_one]
+include NL in
+theorem single60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
+  {s:KerD45Syzygy D} (f:Twin s) (j:I) (hj:2≤ D.k j):
+  t.excess60 (some (point j))≤
+   tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
+   unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
+    11*(if 3≤ D.k j then 1 else 0))+
+    37*(if 3≤ D.k j then 1 else 0)+
+   extra60 D j ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)) t.tier.e:=by
+  letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
+  let x:=some (point j)
+  have b:=t.bench44 NL clear j hj
+  obtain ⟨d,u,fac,pr⟩:=primitiveFactor b.hn
+  have p:=t.paint44 NL clear j hj fac
+  obtain ⟨rk,y,ye,sl,recov⟩:=t.frame.graph51 (point j) (f:=D.f0.map μ) NL t.eq
+  obtain ⟨b0,h0⟩:=tr_ready51 (D:=D) (ix:=ix) j hj
+  have fp:0<d→((D.f0.map μ).map (shifted (point j))).map (evalRingHom 0)≠0:=by
+   intro hd
+   have hp:(h₀).map (shifted (point j))=C (X^d)*u:=fac
+   have flat (p:BiPoly L):residue (shiftBi (point j) 0 p)=(p.map (shifted (point j))).map (evalRingHom 0):=by
+    rw[shiftBi,peelShift,C_0,C_0,zero_add,comp_X]
+   have pr':=t.ct.prim (point j)
+   rw[flat,flat,hp,Polynomial.map_mul,map_C,coe_evalRingHom,eval_pow,eval_X,
+     zero_pow hd.ne',C_0,zero_mul] at pr'
+   exact pr'.resolve_right (not_not.mpr rfl)
+  have exactOrd:¬3≤D.k j→¬OrdinaryOrder (N47.sf D j) 5∨¬OrdinaryOrder (N47.sh D j) 5:=by
+   intro no
+   exact (t.ct.two j (by omega)).2.2.2.2
+  unfold N47.sf N47.sh at exactOrd
+  rw[shiftBi,shiftBi,peelShift] at exactOrd
+  have q:=b.quote60 NL t.tier.high fac pr p (tr_src51 j) b0 h0 (natDegree_map_le.trans t.ct.fc) fp rk y ye (3≤D.k j) exactOrd sl recov
+  simp only[tr_type51] at q
+  simp only[tr_eval51,tr_dvd51] at q
+  rw[t.scope_eq60 j hj]
+  exact q.trans (f.m4All60 t.ct j hj (t.cap j) d t.tier.e t.tier.low t.tier.high (tr_deg51 j fac))
+end Survey
+end Field44
+end
+end Family47
+end
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+namespace ProximityPrize.SubmissionBinaryLower.FlexDisc60
+open Polynomial
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 5000
+section
+variable {R:Type} [CommRing R] [IsDomain R] [CharP R 2]
+omit [IsDomain R] in
+theorem bracket {a b u v x y δ r s:R}
+  (l:x*r+a*s=δ*u) (m:y*r+b*s=δ*v) (P Q:R):
+ (x*b+a*y)*(r*Q+δ*P)=δ*(a*(y*P+v*Q)+b*(x*P+u*Q)):=by
+ linear_combination b*Q*l+a*Q*m-CharTwo.two_eq_zero (R:=R)*(a*b*Q*s)
+theorem discriminant {a b c l m n q p r U δ ξ:R} (P Q π:R)
+ (hd:δ≠0) (ha:p^2*U=δ*(a*n+c*l)) (hb:q^2*U=δ*(a*m+b*l))
+ (hc:r^2*U=δ*(b*n+c*m)) (pay:p^2+q*r=δ*ξ)
+ (mb:π^2∣b) (mm:π^2∣m)
+ (H:π^5∣a*P^4+b*P^2*Q^2+c*Q^4)
+ (F:π^5∣l*P^4+m*P^2*Q^2+n*Q^4):
+ π^9∣(ξ*U*Q^4)^2:=by
+ let h:=a*P^4+b*P^2*Q^2+c*Q^4
+ let f:=l*P^4+m*P^2*Q^2+n*Q^4
+ let k:=a*m+b*l
+ have eq:(ξ*U)^2=(a*n+c*l)^2+k*(b*n+c*m):=by
+  apply mul_left_cancel₀ (pow_ne_zero 2 hd)
+  rw[←mul_pow,←mul_assoc,←pay,mul_pow,add_pow_char _ _ 2,mul_pow]
+  unfold k
+  linear_combination (p^2*U+δ*(a*n+c*l))*ha+r^2*U*hb+δ*(a*m+b*l)*hc
+ have ae:(a*n+c*l)*Q^4=(a*f+h*l)+k*(P^2*Q^2):=by
+  unfold h f k
+  linear_combination -CharTwo.two_eq_zero (R:=R)*(a*l*P^4+(a*m+b*l)*P^2*Q^2)
+ have be:(b*n+c*m)*Q^4=(b*f+h*m)+k*P^4:=by
+  unfold h f k
+  linear_combination -CharTwo.two_eq_zero (R:=R)*(b*m*P^2*Q^2+(a*m+b*l)*P^4)
+ have out:(ξ*U*Q^4)^2=(a*f+h*l)^2+k*(b*f+h*m)*Q^4:=by
+  rw[mul_pow,eq,add_mul,←mul_pow,ae,add_pow_char _ _ 2,
+   show k*(b*n+c*m)*(Q^4)^2=k*((b*n+c*m)*Q^4)*Q^4 by ring,be]
+  linear_combination CharTwo.two_eq_zero (R:=R)*(k^2*P^4*Q^4)
+ rw[out]
+ apply dvd_add
+ ·have d:π^5∣a*f+h*l:=dvd_add (dvd_mul_of_dvd_right F _) (dvd_mul_of_dvd_left H _)
+  have y:=pow_dvd_pow_of_dvd d 2
+  rw[←pow_mul] at y
+  exact dvd_trans (pow_dvd_pow _ (by decide:9≤5*2)) y
+ have u:π^2∣k:=dvd_add (dvd_mul_of_dvd_right mm _) (dvd_mul_of_dvd_left mb _)
+ have v:π^7∣b*f+h*m:=by
+  apply dvd_add
+  ·rw[show (7:ℕ)=2+5 by decide,pow_add];exact mul_dvd_mul mb F
+  rw[show (7:ℕ)=5+2 by decide,pow_add];exact mul_dvd_mul H mm
+ rw[show (9:ℕ)=2+7 by decide,pow_add]
+ exact dvd_mul_of_dvd_left (mul_dvd_mul u v) _
+end
+end ProximityPrize.SubmissionBinaryLower.FlexDisc60
+end UnitFlexDisc60
+
+section UnitFlexSingle60
+section EarlierProof
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 850000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+open ProximityPrize.SubmissionBinaryLower.Darboux51
+open FifthJet Sections51 Twin.Cool.Link.Root
+namespace Family47
+noncomputable section
+local notation "φ" => algebraMap K[X] RatK
+local notation "E("y")" => eval₂RingHom φ y
+variable {d:Hasse RatK} (N:Native (F:=K) d)
+open Move51 Module Mirror51 Grove
+local notation "L" => AlgebraicClosure K
+variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
+open Sphere47 Sphere47.Crop51
+open Push
+local notation "ι" => algebraMap K L
+local notation "μ" => mapRingHom ι
+local notation "Ω" => FractionRing L[X]
+local notation "ψ" => algebraMap L[X] Ω
+local notation "V("y")" => eval₂RingHom ψ y
+namespace Field44
+variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
+namespace Survey
+variable {ix b:ℕ} {a A:BiPoly L} (t:Survey D T ix b dL a A)
+local notation "W₀" => (1048575+ix)
+local notation "H₀" => (4*(1048575+ix)+cost D)
+local notation "h₀" => (D.f1.map μ)
+open B6407HighThreeProfile
+set_option maxHeartbeats 3000000
+private theorem spatial_shift_coeff {F:Type*} [Field F] (f:BiPoly F) (x y:F) (j:ℕ):
+  ((taylor (C y) f).coeff j).comp (C x+X)=(shiftBi x y f).coeff j:=by
+ let j₀:=compRingHom (C x+X)
+ have inside:(X+C (C y):BiPoly F).map j₀=C (C y)+X:=by
+  rw[Polynomial.map_add,Polynomial.map_X,Polynomial.map_C]
+  change X+C ((C y).comp (C x+X))=C (C y)+X
+  rw[C_comp,add_comm]
+ have e:(taylor (C y) f).map j₀=shiftBi x y f:=by
+  rw[taylor_apply,Polynomial.map_comp,inside]
+  rfl
+ have h:=congrArg (fun p:BiPoly F=> p.coeff j) e
+ rw[coeff_map] at h
+ exact h
+private theorem shifted_f0_coefficients (D:KerD45Data) (y:K):
+  (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y ∧
+  (taylor (C y) D.f0).coeff 4=(D.Pj 2).comp (X^2)+(D.gj 2).derivative*C y:=by
+ have noShift (j:ℕ):(taylor (C y) D.f0).coeff j=(shiftBi 0 y D.f0).coeff j:=by
+  have e:=spatial_shift_coeff D.f0 0 y j
+  simpa only [map_zero,zero_add,comp_X] using e
+ rw[noShift 2,noShift 4,D.shiftBi_f0_eq,Fin.sum_univ_three]
+ constructor <;>
+  simp only[Fin.val_zero,Fin.val_one,Fin.val_two,coeff_add,coeff_C_mul_X_pow] <;>
+  norm_num[gj_derivative,KerD45Data.A0sh,KerD45Data.Bsh,add_comp,mul_comp,C_comp]<;>ring
+theorem mid60 (j:I) (kj:2≤D.k j) (m:markFour51 D j):
+ X^2∣tr51 j (D.gj 1).derivative∧X^2∣tr51 j ((D.Pj 1).comp (X^2)):=by
+ rw[tr_dvd51,tr_dvd51]
+ have hd:(X-C (BinaryIRSProfile.domain j))^2∣(D.gj 1).derivative:=by
+  obtain ⟨u,e⟩:=m.1
+  rw[e,derivative_mul,derivative_square,zero_mul,zero_add]
+  exact dvd_mul_right _ _
+ refine ⟨hd,?_⟩
+ have g:=(pow_dvd_pow _ (by omega:2≤2*D.k j-2)).trans
+   (native_even_ordinate_contact (D:=D) j 2 (.inr (.inl rfl)))
+ rw[(shifted_f0_coefficients D (D.y j)).1] at g
+ exact (dvd_add_left (dvd_mul_of_dvd_left hd _)).mp g
+theorem tr_at60 (j:I) (r:K[X]):
+ (tr51 j r).eval 0=ι (r.eval (BinaryIRSProfile.domain j)):=by
+ change (taylor (ι (BinaryIRSProfile.domain j)) (r.map ι)).eval 0=_
+ rw[taylor_eval,zero_add,eval_map_apply]
+theorem tr_ne60 (j:I) {r:K[X]} (hr:r≠0):tr51 j r≠0:=by
+ intro e
+ have h:=(tr_dvd51 j (r.natDegree+1) r).mp (by rw[e]; exact dvd_zero _)
+ have le:=natDegree_le_of_dvd h hr
+ rw[natDegree_pow,natDegree_X_sub_C,mul_one] at le
+ omega
+variable {s:KerD45Syzygy D} (f:Twin s)
+theorem noC60 (j:I) (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1):
+ ¬(X-C (BinaryIRSProfile.domain j))∣f.C0:=by
+ intro h
+ have v:=f.paid51 j 2 (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd h 2) _)
+ omega
+theorem notOn60 (j:I) (kj:2≤D.k j) (m:markFour51 D j)
+ (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1):s.U_eval j≠0:=by
+ let x:=BinaryIRSProfile.domain j
+ let l:=X-C x
+ intro z
+ have hp:j∈planeIndices s:=Finset.mem_filter.mpr ⟨Finset.mem_univ _,z⟩
+ have hi:j∈highPlaneSites s:=Finset.mem_filter.mpr ⟨hp,kj⟩
+ by_cases dz:(delta s).eval x=0
+ ·have rz:s.R.eval x=0:=by
+   rw[show s.R.eval x=(delta s).eval x*D.y j from in_plane_value s hp,dz,zero_mul]
+  have rn:s.R.derivative.eval x≠0:=by
+   have u:=dR (RingHom.id K) x s ((vroot _ _ (delta_nonzero s)).mpr (by simpa using dz)) (by simpa using rz)
+   simpa using u
+  have t:(D.gj 2).eval x=0:=by
+   have u:=congrArg (fun p:K[X]=>p.eval x) (syzygy_derivative s 2)
+   rw[derivative_mul] at u
+   change ((D.gj 2).derivative*s.R+D.gj 2*s.R.derivative).eval x=
+    (delta s*((D.Pj 2).comp (X^2))).eval x at u
+   rw[eval_add,eval_mul,rz,mul_zero,zero_add,eval_mul,eval_mul,dz,zero_mul] at u
+   exact (mul_eq_zero.mp u).resolve_right rn
+  have y:=f.m4Triple j kj m (dvd_iff_isRoot.mpr t)
+  omega
+ have gd:l∣loc (highPlaneSites s):=loc_factor _ _ hi
+ have gn: ¬ l∣loc (off s):=by
+  intro od
+  have d:l^2∣Ndom:=by
+   rw[loc_split s,pow_two]
+   exact mul_dvd_mul (dvd_mul_of_dvd_right od _) gd
+  obtain ⟨P,e⟩:=d
+  have u:=f.md
+  rw[e,derivative_mul,derivative_square,zero_mul,zero_add] at u
+  have pc:=congrArg (fun p:K[X]=>p.eval x) u
+  simp[l,Ne.symm f.mn] at pc
+ have si:l^8∣(f.p^2+f.q*f.r)^2:=by
+  rw[add_pow_char _ _ 2,mul_pow,f.p2,f.q2,f.r2]
+  exact m4_discr51 _ _ _ _ _ m.1 m.2
+ have tf:l^4∣f.p^2+f.q*f.r:=by
+  exact (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:(2:ℕ)≠0)).mp
+   (by rw[←pow_mul];exact si)
+ rw[f.ck] at tf
+ have cp1:IsCoprime l (delta s):=(irreducible_X_sub_C x).coprime_iff_not_dvd.mpr
+  (fun h=>dz (dvd_iff_isRoot.mp h))
+ have cp2:IsCoprime l (loc (off s)):=(irreducible_X_sub_C x).coprime_iff_not_dvd.mpr gn
+ rw[show delta s*loc (highPlaneSites s)^2*loc (off s)^4*f.C0=
+   (delta s*loc (off s)^4)*(loc (highPlaneSites s)^2*f.C0) by ring] at tf
+ have df:=((cp1.mul_right cp2.pow_right).pow_left).dvd_of_dvd_mul_left tf
+ apply noC60 f j one
+ apply dvd_trans (dvd_pow_self l (by decide:2≠0))
+ refine f.rootCancel51 (u:=2) x f.md ?_ (locator_root j)
+ rw[loc_split s,mul_pow,mul_assoc];exact dvd_mul_of_dvd_right df _
+theorem formH60 (j:I) (P Q:L[X]):
+ form (Push.chart W₀ H₀ h₀ (some (point j))) 4 P Q=
+ tr51 j (D.gj 2)*P^4+tr51 j (D.gj 1)*P^2*Q^2+tr51 j (D.gj 0)*Q^4:=by
+ rw[tr_src51]
+ norm_num[form,Finset.sum_range_succ,coeff_C_mul,coeff_X_pow,coeff_C]
+ <;> ring
+theorem formF60 (j:I) (P Q:L[X]):
+ let u:=fun k=>tr51 j (D.gj k).derivative*P+tr51 j ((D.Pj k).comp (X^2))*Q
+ form ((D.f0.map μ).map (shifted (point j))) 5 P Q=u 2*P^4+u 1*P^2*Q^2+u 0*Q^4:=by
+ intro u
+ unfold u
+ rw[D.f0_eq_sum,Fin.sum_univ_three]
+ simp only[form,Finset.sum_range_succ,coeff_map,coeff_add,coeff_C_mul_X_pow,gj_derivative,
+   tr51,RingHom.comp_apply]
+ norm_num<;>ring
+theorem noFive60 (j:I) (kj:2≤D.k j) (m:markFour51 D j)
+ (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1)
+ (P Q:L[X]) (qe:Q.eval 0≠0) (hit:P.eval 0=ι (D.y j)*Q.eval 0)
+ (H:X^5∣form (Push.chart W₀ H₀ h₀ (some (point j))) 4 P Q)
+ (F:X^5∣form ((D.f0.map μ).map (shifted (point j))) 5 P Q):False:=by
+ let τ:=tr51 j
+ let G:=fun k=>τ (D.gj k)
+ let B:=fun k=>τ (D.gj k).derivative
+ let M:=fun k=>τ ((D.Pj k).comp (X^2))
+ let J:=fun k=>B k*P+M k*Q
+ let U:=τ s.R*Q+τ (delta s)*P
+ let ξ:=loc (highPlaneSites s)^2*loc (off s)^4*f.C0
+ have sy (k:Fin 3):B k*τ s.R+G k*τ s.R.derivative=τ (delta s)*M k:=by
+  have d:=syzygy_derivative s k
+  rw[derivative_mul] at d
+  simpa only [B,G,M,delta,_root_.map_add,_root_.map_mul] using congrArg τ d
+ have br (i k:Fin 3) (z:K[X]) (sq:z^2=(D.gj i*D.gj k).derivative):
+    (τ z)^2*U=τ (delta s)*(G i*J k+G k*J i):=by
+  rw[←_root_.map_pow,sq,derivative_mul,_root_.map_add,_root_.map_mul,_root_.map_mul]
+  exact FlexDisc60.bracket (sy i) (sy k) P Q
+ have ck:(τ f.p)^2+τ f.q*τ f.r=τ (delta s)*τ ξ:=by
+  unfold ξ
+  simpa only [_root_.map_add,_root_.map_mul,_root_.map_pow,mul_assoc] using congrArg τ f.ck
+ obtain ⟨hd,hm⟩:=mid60 j kj m
+ have mm:X^2∣J 1:=dvd_add (dvd_mul_of_dvd_left hd _) (dvd_mul_of_dvd_left hm _)
+ rw[formH60] at H
+ rw[formF60] at F
+ have nine:=FlexDisc60.discriminant P Q X (tr_ne60 j (delta_nonzero s))
+   (br 2 0 _ f.p2) (br 2 1 _ f.q2) (br 1 0 _ f.r2) ck
+   ((tr_dvd51 j _ _).mpr m.1) mm H F
+ have un:U.eval 0≠0:=by
+  have nn:ι (s.U_eval j)≠0:=(_root_.map_ne_zero_iff ι ι.injective).mpr (notOn60 f j kj m one)
+  have eq:U.eval 0=ι (s.U_eval j)*Q.eval 0:=by
+   unfold U τ
+   rw[eval_add,eval_mul,eval_mul,tr_at60,tr_at60,hit,U_eval,delta,eval_comp,eval_pow,eval_X,
+    _root_.map_add,_root_.map_mul]
+   ring
+  rw[eq];exact mul_ne_zero nn qe
+ have cp:IsCoprime X (U*Q^4):=by
+  apply irreducible_X.coprime_iff_not_dvd.mpr
+  rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_mul,eval_pow]
+  exact mul_ne_zero un (pow_ne_zero _ qe)
+ rw[mul_assoc,mul_pow] at nine
+ have raw:(X-C (BinaryIRSProfile.domain j))^9∣ξ^2:=by
+  rw[←tr_dvd51,_root_.map_pow]
+  exact cp.pow.dvd_of_dvd_mul_right nine
+ have tail:(X-C (BinaryIRSProfile.domain j))^1∣f.C0^2:=by
+  refine f.rootCancel51 (u:=8) _ f.md ?_ (locator_root j)
+  apply dvd_trans raw
+  rw[loc_split s]
+  exact ⟨loc (low D)^8*loc (highPlaneSites s)^4,by unfold ξ;ring⟩
+ rw[pow_one] at tail
+ exact noC60 f j one ((prime_X_sub_C _).dvd_of_dvd_pow tail)
+end Survey
+end Field44
+end
+end Family47
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end EarlierProof
+
+set_option maxHeartbeats 850000
+set_option maxRecDepth 6000
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+open Polynomial B6401ContactKerD FifthJet Sections51 Sections51.Grove
+open scoped Classical BigOperators
+local notation (priority:=high) "X" => Polynomial.X
+variable {L:Type} [Field L] [CharP L 2]
+local notation "E" => FractionRing L[X]
+local notation "φ" => algebraMap L[X] E
+local notation "V("y")" => eval₂RingHom φ y
+variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
+include N in
+theorem Bench.five60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
+  {h f B:L[X][X]} {e g:ℕ} {P Q:I→ L[X]}
+  {a p:I→ℕ} {x:L} (v:Bench h B e P Q a p x g)
+  (he:e≤15)
+  (pr:h.map (evalRingHom 0)≠0) (no:∀U V:L[X],V.eval 0≠0→U.eval 0=x*V.eval 0→
+   X^5∣form h 4 U V→X^5∣form f 5 U V→False)
+  {A₄ A₂ A₀ r:L[X]}
+  (src:h=C A₄*X^4+C A₂*X^2+C A₀)
+  (b0:X^2∣A₂) (h0:X^4∣h.eval (C x))
+  (fd:f.natDegree≤5) (rk:X^(2*g)∣r)
+  (y:I→ FractionRing L[X]) (ye:∀i,φ (Q i)*y i=φ (P i))
+  (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
+  (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
+  scope60 h B e P Q a p g≤6:=by
+ have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
+ by_cases gh:1<g
+ ·have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
+   rw[v.eq];simpa using pow_rootMultiplicity_dvd (form h 4 (P i) (Q i)) (0:L)
+  refine thick60 (v.repair (u:=0) (c:=0+1) (fun _=>pr) tr (fun _=>rfl) ?_)
+    (by omega) v.room he (by norm_num) (.inr (.inl gh))
+  intro _
+  simp only[PatchFee,pow_zero,map_one,one_mul]
+  exact thickFix N x P Q a v.hd.le fd v.bd v.room v.qn v.pq
+   y ye slo recov (by omega) rk kh
+ have bd:∀i,p i=1→a i≤4:=by
+  intro i hit
+  have h0:(P i).eval 0=x*(Q i).eval 0:=by
+   by_contra bad
+   simp only[v.hit i,if_neg bad] at hit
+   contradiction
+  have qe:(Q i).eval 0≠0:=by
+   intro z
+   rw[z,mul_zero] at h0
+   exact (v.pq i).elim (fun u=>u h0) (fun u=>u z)
+  by_contra! hi
+  have hh:X^5∣form h 4 (P i) (Q i):=by
+   rw[v.eq i] at hi
+   apply dvd_trans (pow_dvd_pow _ (Nat.succ_le_of_lt hi))
+   simpa using pow_rootMultiplicity_dvd (form h 4 (P i) (Q i)) (0:L)
+  apply no _ _ qe h0 hh
+  apply formPay (v.qn i) (ye i) fd
+  rw[slo i]
+  have yf:=(finiteHit (v.pq i) h0 (ye i)).1
+  have paid:=valForm (h:=h) (k:=5) qe (v.qn i) (ye i) v.hd.le hh
+  have pp:=paid.mul (regular12 N yf).1
+  exact pp
+ exact discount60 (v.repair (fun _=>pr) tr (fun _=>rfl) (by omega)) bd v.room he (by omega)
+  (slopeFan54 N src b0 h0 pr fd v.hd.le v.pq ye slo v.hit)
+end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 850000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+open ProximityPrize.SubmissionBinaryLower.Darboux51
+open FifthJet Sections51 Twin.Cool.Link.Root
+namespace Family47
+noncomputable section
+local notation "φ" => algebraMap K[X] RatK
+local notation "E("y")" => eval₂RingHom φ y
+variable {d:Hasse RatK} (N:Native (F:=K) d)
+open Move51 Module Mirror51 Grove
+local notation "L" => AlgebraicClosure K
+variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
+open Sphere47 Sphere47.Crop51
+open Push
+local notation "ι" => algebraMap K L
+local notation "μ" => mapRingHom ι
+local notation "Ω" => FractionRing L[X]
+local notation "ψ" => algebraMap L[X] Ω
+local notation "V("y")" => eval₂RingHom ψ y
+namespace Field44
+variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
+namespace Survey
+variable {ix b:ℕ} {a A:BiPoly L} (t:Survey D T ix b dL a A)
+local notation "W₀" => (1048575+ix)
+local notation "H₀" => (4*(1048575+ix)+cost D)
+local notation "h₀" => (D.f1.map μ)
+open Twin (unit60 extra60)
+set_option maxHeartbeats 1800000
+include NL in
+theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
+  {s:KerD45Syzygy D} (f:Twin s) (j:I) (hj:2≤ D.k j):
+  t.excess60 (some (point j))≤
+   tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
+   unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
+    11*(if 3≤ D.k j then 1 else 0))+
+    37*(if 3≤ D.k j then 1 else 0):=by
+  by_cases small:markFour51 D j∧(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)=1
+  case neg =>
+   have u:=t.single60 NL clear f j hj
+   rw[extra60,if_neg small,add_zero] at u
+   exact u
+  obtain ⟨m,one⟩:=small
+  have nonpeak:¬3≤ D.k j:=by
+   intro bad
+   have hh:=f.paid51 j 11
+    ((pow_dvd_pow_of_dvd (loc_factor j (AbForce48.peaks D) (Finset.mem_filter.mpr
+     ⟨Finset.mem_univ j,bad⟩)) _).trans (AbForce48.peaks_both f))
+   omega
+  letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
+  let x:=some (point j)
+  have b:=t.bench44 NL clear j hj
+  obtain ⟨d,u,fac,pr⟩:=primitiveFactor b.hn
+  have dz:d=0:=by
+   by_contra nz
+   have hh:=f.m4Triple j hj m ((dvd_pow_self _ nz).trans (tr_deg51 j fac 2))
+   omega
+  subst d
+  rw[pow_zero,map_one,one_mul] at fac
+  rw[←fac] at pr
+  obtain ⟨rk,y,ye,sl,recov⟩:=t.frame.graph51 (point j) (f:=D.f0.map μ) NL t.eq
+  obtain ⟨b0,h0⟩:=(tr_type51 (D:=D) (ix:=ix) j).mpr m
+  have q:=b.five60 NL t.tier.high pr (noFive60 (ix:=ix) f j hj m one) (tr_src51 j)
+    b0 h0 (natDegree_map_le.trans t.ct.fc) rk y ye sl recov
+  rw[t.scope_eq60 j hj,one,if_neg nonpeak]
+  refine q.trans ?_
+  have nn:=tag60nn t.tier.high
+  have cn:0≤tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0):=mul_nonneg nn (by split<;>norm_num)
+  rw[Nat.cast_one,mul_zero,sub_zero,mul_one,mul_zero,add_zero]
+  apply le_trans _ (le_add_of_nonneg_left cn)
+  unfold unit60
+  split<;>norm_num
+end Survey
+end Field44
+end
+end Family47
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitFlexSingle60
+
+section UnitFlexLowSingle60
+section EarlierProof
+section
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 6300
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+open Polynomial B6401ContactKerD FifthJet Sections51 Sections51.Grove
+open scoped Classical BigOperators
+local notation (priority:=high) "X" => Polynomial.X
+variable {L:Type} [Field L] [CharP L 2]
+local notation "E" => FractionRing L[X]
+local notation "φ" => algebraMap L[X] E
+local notation "V("y")" => eval₂RingHom φ y
+variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
+variable {I:Type} [Fintype I] {h H f B:L[X][X]} {e d₀ g w c:ℕ} {P Q:I→ L[X]}
+  {a p:I→ℕ} {x:L} {z:ℝ}
+
+/-- Two evaluations away from the marked value would force ordinary order
+at least three. The linear coefficient already vanishes to order two. -/
+theorem testTwo63 {F:BiPoly L} (low:X^2∣F.coeff 1)
+ (bad:¬B6407Prefix.OrdinaryOrder F 3) :
+ ¬X^3∣F.eval 0 ∨ ¬X^3∣F.eval X:=by
+ by_contra! z
+ have zz:X^3∣F.coeff 0:=by simpa [coeff_zero_eq_eval_zero] using z.1
+ have aux (p:BiPoly L):p.divX.eval X * X+p.coeff 0=p.eval X:=by
+  simpa only[eval_add,eval_C,eval_mul,eval_X] using congrArg (fun b:BiPoly L=>b.eval X) (divX_mul_X_add p)
+ have eq:F.eval X=F.divX.divX.divX.eval X * X^3+F.coeff 2*X^2+F.coeff 1*X+F.coeff 0:=by
+  rw[←aux F,←aux F.divX,←aux F.divX.divX]
+  norm_num only[coeff_divX]
+  ring
+ have box:=z.2
+ rw[eq] at box
+ have one:X^3∣F.coeff 1*X:=by
+  rw[show (3:ℕ)=2+1 by decide,pow_add,pow_one]
+  exact mul_dvd_mul low dvd_rfl
+ have tj:X^3∣F.coeff 2*X^2:=by
+  exact (dvd_add_right (dvd_mul_left _ _)).mp ((dvd_add_left one).mp ((dvd_add_left zz).mp box))
+ rw[show (3:ℕ)=1+2 by decide,pow_add] at tj
+ have tl:X^1∣F.coeff 2:=(mul_dvd_mul_iff_right (pow_ne_zero _ X_ne_zero)).mp tj
+ apply bad
+ intro i j e
+ have j2:j≤2:=by omega
+ interval_cases j
+ ·exact X_pow_dvd_iff.mp zz i (by omega)
+ ·exact X_pow_dvd_iff.mp low i (by omega)
+ ·exact X_pow_dvd_iff.mp tl i (by omega)
+
+theorem trialTwo63 (fd:f.natDegree≤5)
+ (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
+ (bad:¬B6407Prefix.OrdinaryOrder (f.comp (C (C x)+X)) 3)
+ (fc:X^2∣(f.comp (C (C x)+X)).coeff 1):Trial f 5 P Q p 2:=by
+ have choose:∃T:L[X],T.eval 0=x∧¬X^3∣f.eval T:=by
+  rcases testTwo63 fc bad with l|r
+  ·refine ⟨C x,eval_C,?_⟩
+   simpa only[eval_comp,eval_add,eval_C,eval_X,add_zero] using l
+  refine ⟨C x+X,by simp,?_⟩
+  simpa only[eval_comp,eval_add,eval_C,eval_X] using r
+ obtain ⟨T,te,no⟩:=choose
+ right
+ refine ⟨T,?_,?_,by rw[te];exact hit⟩
+ ·rw[form_one _ _ _ fd]
+  intro h;exact no (h ▸ dvd_zero _)
+ rw[form_one _ _ _ fd]
+ have nn:f.eval T≠0:=by intro h;exact no (h ▸ dvd_zero _)
+ by_contra! h
+ apply no
+ simpa using (le_rootMultiplicity_iff (a:=(0:L)) nn).mp (show 3≤(f.eval T).rootMultiplicity 0 by omega)
+
+theorem lowProjected63 [Infinite L] (r:Repair h B e P Q a p w 0 0 0)
+ (sh:shared53 P Q p) (fd:f.natDegree≤5)
+ (pay:∀i,X^(a i)∣form f 5 (P i) (Q i)) (tr:Trial f 5 P Q p 2):
+ lowScope60 h B e P Q a p 0≤lowBase60 e:=by
+ have cap (i:I):3*a i+0+0*p i≤capW a p 0 0 i:=by unfold capW capV;omega
+ have pm (i:I):2*p i≤capW a p 0 0 i:=by unfold capW capV;omega
+ have data:Inputs h B 4 e P Q a a (capW a p 0 0):=by
+  have same:demand a p 0 0=a:=by funext i;simp[demand]
+  simpa only [same,pow_zero,map_one,one_mul] using r.inputs cap
+ have q:=data.dual63 pm sh.fan r.trial fd pay tr (etaFlex60 e) (zFlex60 e/Fintype.card I)
+  (by unfold etaFlex60;split<;>norm_num)
+ have fee:3*(etaFlex60 e)^2*((1:ℝ)/2)+6*etaFlex60 e*2≤lowBase60 e:=by
+  unfold etaFlex60 lowBase60;split_ifs<;>norm_num
+ norm_num[lowScope60] at q ⊢
+ linarith only[q,fee]
+end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end
+end
+end EarlierProof
+
 section
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
@@ -35,7 +756,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
   (reward:ℝ) (paid:reward=0∨reward=1∧A₄.eval 0=0∧(B.coeff e).eval 0=0∧∀i,(Q i).eval 0≠0):
   lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-   (if e=13 then (1401/50:ℝ) else 1401/50)*d₀:=by
+   (if e=13 then (267/10:ℝ) else 27)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=forced53 N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -50,9 +771,9 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   exact pp
  have nn:=lowMarkerNN60 d₀ A₂ h x
  have lift (fee:lowScope60 h B e P Q a p g≤lowCorePrice62 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (1401/50:ℝ) else 1401/50)*d₀):
+      (if e=13 then (267/10:ℝ) else 27)*d₀):
     lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (1401/50:ℝ) else 1401/50)*d₀:=by
+      (if e=13 then (267/10:ℝ) else 27)*d₀:=by
    have r1:reward≤1:=by rcases paid with u|⟨u,_⟩<;>rw[u]<;>norm_num
    unfold lowBase60 lowCorePrice62 at *
    split_ifs at * <;>linarith only[fee,r1]
@@ -82,7 +803,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (1401/50:ℝ) else 1401/50)*(0:ℕ):=by
+ have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (267/10:ℝ) else 27)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -187,7 +908,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   have tr:=makeTrial (w:=3) v.hd v.hit (slope3 (x:=x) src (fun a b=>m ⟨a,b⟩))
   refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa (by intro;omega)) (by linarith only[lift'])
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
- have extra:467/50≤lowMarker60 0 A₂ h x:=by
+ have extra:89/10≤lowMarker60 0 A₂ h x:=by
   simp[lowMarker60,m]
   split<;>norm_num
  refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2)
@@ -244,8 +965,8 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
   (reward:ℝ) (paid:reward=0∨reward=1∧(μ (D.gj 2)).eval (point j)=0∧t.tier.e=13∧μ (D.gj 2)∣A.coeff 13):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.excess60 (some (point j))+reward≤lowBase60 t.tier.e+
-    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 467/50) else 0)+
-    (if t.tier.e=13 then (1401/50:ℝ) else 1401/50)*d:=by
+    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 89/10) else 0)+
+    (if t.tier.e=13 then (267/10:ℝ) else 27)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
@@ -344,3 +1065,9 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
   have H:¬2≤D.k j:=by omega
   simpa only [excess60,lowScope60,metricW,varRes,token,marks_eq,badge,if_neg H,Nat.cast_zero,
    mul_zero,add_zero,sub_zero] using q
+end Survey
+end Field44
+end
+end Family47
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitFlexLowSingle60

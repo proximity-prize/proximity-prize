@@ -3,12 +3,9 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.Perfect
 import Mathlib.FieldTheory.Separable
 import Mathlib.Algebra.Order.Ring.Int
+
 set_option linter.all false
 
-
-
-
-set_option Elab.async false
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace

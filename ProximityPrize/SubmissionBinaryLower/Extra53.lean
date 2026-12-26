@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
-import ProximityPrize.SubmissionBinaryLower.JClose53
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
+import ProximityPrize.SubmissionBinaryLower.WallMass12868
+
 set_option linter.all false
 
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 4600
@@ -732,8 +732,8 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
   (y=2048∧j≤1∧z=0∧c≤0∧x≤0) ∨
   (4096≤y)
  layer16:P=16→y≤18560 ∨ 31000≤y ∨ 4*j≤3*y
- joint16:P=16→31000≤y ∨ 320*j≤2097152+133*y
- cubic67:P=32→y≤3200 ∨ 7040<y ∨ 896*j≤2097152+391*y
+ joint16:P=16→31000≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
+ medium68:P=32→y≤2432 ∨ 7040<y ∨ (2496≤y ∧ y≤7040 ∧ 4*j≤3*y)
 def Levels53 (P:ℤ):Prop:=P=32∨P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048
 
 theorem Band53.over256 {P:ℤ} {z y j c x:ℚ}
@@ -923,7 +923,7 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j)
  ·intro hp
   exact_mod_cast caps.joint16 (by omega)
  ·intro hp
-  exact_mod_cast caps.cubic67 (by omega)
+  exact_mod_cast caps.medium68 (by omega)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -935,7 +935,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree

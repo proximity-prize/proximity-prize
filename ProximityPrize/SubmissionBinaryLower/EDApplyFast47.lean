@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfJPNative45
-import ProximityPrize.SubmissionBinaryLower.AlphaApply43
+import ProximityPrize.SubmissionBinaryLower.PDCNative47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
+
 set_option linter.all false
 
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 8000

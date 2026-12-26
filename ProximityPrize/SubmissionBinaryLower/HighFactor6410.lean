@@ -1,6 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalNativeResultant6407
+import ProximityPrize.SubmissionBinaryLower.HasseEliminantRoot6407
+
 set_option linter.all false
-set_option Elab.async false
+
 /-! Agreement-specialized ArkLib and P64 pricing for 64.10, and the high-height
 resultant ticket. Re-exports the `A = 1478101` ArkLib/P64 pricing machinery from
 `Binary6407Hybrid12` and `B6407CapSound`. -/
@@ -228,9 +229,9 @@ private theorem local_price53 {q j:ℕ} (hq:q=1∨q=2) (hj:j≤3):
    - (if j=0 then 2*rebate53 q else 0)-(if j=1 then rebate53 q else 0):=by
  rcases hq with rfl|rfl<;>interval_cases j<;>decide +kernel
 private theorem interpolation53 {q H WF:ℕ} (r₀ w₀:ℕ)
-  (start:0<bandSurplus 84000 w₀ q (42*q+1)+(r₀:ℤ)*rebate53 q)
+  (start:0<bandSurplus 85200 w₀ q (42*q+1)+(r₀:ℤ)*rebate53 q)
   (hq:q=1∨q=2) (high:42*q+1≤ H) (wf:w₀≤ WF) (k:I→ℕ) (hk:∀ i,k i≤3)
-  (count:(Finset.univ.filter fun i=> k i=3).card≤84000)
+  (count:(Finset.univ.filter fun i=> k i=3).card≤85200)
   (short:r₀≤2*(Finset.univ.filter fun i=> k i=0).card+(Finset.univ.filter fun i=> k i=1).card):
   (∑ i,(localSize (mult m 0 (k i)) s q (H+delay q)-
    localSize (mult m 0 (k i)-k i) (s-1) q (H+delay q-H)))<
@@ -259,39 +260,42 @@ private theorem interpolation53 {q H WF:ℕ} (r₀ w₀:ℕ)
  have rpay:=mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr short) cp
  push_cast at vpay rpay
  have bound:(∑ i:I,(localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q))) ≤
-   (N:ℤ)*a+84000*b-(r₀:ℤ)*c:=by
+   (N:ℤ)*a+85200*b-(r₀:ℤ)*c:=by
   linarith only[total,vpay,rpay]
  have fcap:q*((W-w₀)/(wY-1))≤ delay q+1:=
   ((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W w₀))).trans
    (Nat.mul_le_mul_left q (le_max_left _ _))).trans (Nat.le_succ _)
  have cofactor:=source_mono (w:=wY) (xWt:=W-WF) (yWt:=W-w₀) (d:=s-1) (q:=q) (T:=delay q)
   (by decide) (Nat.sub_le_sub_left wf W) fcap
- have surplus:=sparse_scalar53 84000 w₀ 42 r₀ start hq high
+ have surplus:=sparse_scalar53 85200 w₀ 42 r₀ start hq high
  unfold bandSurplus at surplus
  dsimp only[a,b,c] at bound
  push_cast at surplus
  linarith only[bound,cofactor,surplus]
-private theorem band67_0 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 84000 5242874 q (42*q+1)+(100000:ℤ)*rebate53 q:=by
+private theorem band68_0 {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 85200 5242874 q (42*q+1)+(104100:ℤ)*rebate53 q:=by
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band67_1 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 84000 5280874 q (42*q+1)+(79000:ℤ)*rebate53 q:=by
+private theorem band68_1 {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 85200 5272754 q (42*q+1)+(86850:ℤ)*rebate53 q:=by
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band67_2 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 84000 5322874 q (42*q+1)+(55000:ℤ)*rebate53 q:=by
+private theorem band68_2 {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 85200 5307254 q (42*q+1)+(66920:ℤ)*rebate53 q:=by
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band67_3 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 84000 5370874 q (42*q+1)+(28000:ℤ)*rebate53 q:=by
+private theorem band68_3 {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 85200 5347114 q (42*q+1)+(43900:ℤ)*rebate53 q:=by
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band67_4 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 84000 5424874 q (42*q+1)+(0:ℤ)*rebate53 q:=by
+private theorem band68_4 {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 85200 5393154 q (42*q+1)+(17310:ℤ)*rebate53 q:=by
+ rcases hq with rfl | rfl<;>decide +kernel
+private theorem band68_5 {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 85200 5446334 q (42*q+1)+(0:ℤ)*rebate53 q:=by
  rcases hq with rfl | rfl<;>decide +kernel
 theorem high_factor_of_low_orders60 {u₀ u₁:I→K} {q:ℕ}
   (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (seed:wYZ q f.F≤1902)
   (lo:5242874≤ f.WF) (hi:f.WF≤5872020) (high:(42*q+1)≤ mixed q f.F)
-  (ncap:(Finset.univ.filter fun i=> f.k i=3).card≤84000)
-  (short:238320≤ f.WF-5242874+4*(Finset.univ.filter fun i=> f.k i=0).card+
+  (ncap:(Finset.univ.filter fun i=> f.k i=3).card≤85200)
+  (short:238080≤ f.WF-5242874+4*(Finset.univ.filter fun i=> f.k i=0).card+
    2*(Finset.univ.filter fun i=> f.k i=1).card)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤ wY) (many: ∀ z∈S,A≤(Az z).card)
@@ -305,15 +309,17 @@ theorem high_factor_of_low_orders60 {u₀ u₁:I→K} {q:ℕ}
   (∑ i,(localSize (mult m 0 (f.k i)) s q (mixed q f.F+delay q)-
    localSize (mult m 0 (f.k i)-f.k i) (s-1) q (mixed q f.F+delay q-mixed q f.F)))<
    sourceSize wY W s q (mixed q f.F+delay q)-sourceSize wY (W-f.WF) (s-1) q (mixed q f.F+delay q-mixed q f.F):=by
-  by_cases h0:f.WF<5280874
-  ·exact interpolation53 100000 5242874 (band67_0 hq) hq high (by omega) f.k hk ncap (by omega)
-  by_cases h1:f.WF<5322874
-  ·exact interpolation53 79000 5280874 (band67_1 hq) hq high (by omega) f.k hk ncap (by omega)
-  by_cases h2:f.WF<5370874
-  ·exact interpolation53 55000 5322874 (band67_2 hq) hq high (by omega) f.k hk ncap (by omega)
-  by_cases h3:f.WF<5424874
-  ·exact interpolation53 28000 5370874 (band67_3 hq) hq high (by omega) f.k hk ncap (by omega)
-  exact interpolation53 0 5424874 (band67_4 hq) hq high (by omega) f.k hk ncap (by omega)
+  by_cases h0:f.WF<5272754
+  ·exact interpolation53 104100 5242874 (band68_0 hq) hq high (by omega) f.k hk ncap (by omega)
+  by_cases h1:f.WF<5307254
+  ·exact interpolation53 86850 5272754 (band68_1 hq) hq high (by omega) f.k hk ncap (by omega)
+  by_cases h2:f.WF<5347114
+  ·exact interpolation53 66920 5307254 (band68_2 hq) hq high (by omega) f.k hk ncap (by omega)
+  by_cases h3:f.WF<5393154
+  ·exact interpolation53 43900 5347114 (band68_3 hq) hq high (by omega) f.k hk ncap (by omega)
+  by_cases h4:f.WF<5446334
+  ·exact interpolation53 17310 5393154 (band68_4 hq) hq high (by omega) f.k hk ncap (by omega)
+  exact interpolation53 0 5446334 (band68_5 hq) hq high (by omega) f.k hk ncap (by omega)
  have wc:q*(W/(wY-1))≤ delay q+1:=
   (Nat.mul_le_mul_left q (le_max_left _ _)).trans (Nat.le_succ _)
  have mc:q*(s+2*m)≤ delay q+1:=

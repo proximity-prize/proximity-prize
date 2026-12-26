@@ -1,6 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.BetaPolar63
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64u2x8hi
+
 set_option linter.all false
-set_option Elab.async false
+
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
 set_option maxRecDepth 7000
@@ -26,7 +27,7 @@ private theorem highFee3Q64 {l:ℕ} {a H ρ τ y t φ:ℤ} (big:8≤τ)
  omega
 theorem cu3x64hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 819148*(a%2)≤500000*(8*a+20*ρ-8*τ)+140222*H-140222*a+453259*y-40278*τ+265629*φ+7141486+149236*i+911578*m:=by
+ 820235*(a%2)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ+7150963+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
@@ -59,7 +60,7 @@ theorem cu3x64hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 819148*(a%2)≤500000*(8*a+20*ρ-8*τ)+140222*H-140222*a+453259*y-40278*τ+265629*φ+3533265+149236*i+911578*m:=by
+ 820235*(a%2)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ+3537954+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
@@ -146,7 +147,7 @@ theorem cu3x64hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 819148*(a%2)+(if 1≤a then 72584 else 0)≤500000*(8*a+20*ρ-8*τ)+140222*H-140222*a+453259*y-40278*τ+265629*φ+149236*i+911578*m:=by
+ 820235*(a%2)+(if 1≤a then 72680 else 0)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
@@ -231,7 +232,7 @@ theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 819148*(a%2)≤500000*(8*a+20*ρ-8*τ)+140222*H-140222*a+453259*y-40278*τ+265629*φ-3873808:=by
+ 820235*(a%2)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ-3881740:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
@@ -260,7 +261,7 @@ theorem cu3x64hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu3x64hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3):
- 819148*(a%2)≤500000*(8*a+20*ρ-8*τ)+140222*H-140222*a+453259*y-40278*τ+265629*φ:=by
+ 820235*(a%2)≤500000*(8*a+20*ρ-8*τ)+165000*H-165000*a+445000*y-45700*τ+290000*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -326,7 +327,7 @@ theorem cu3x64hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha tt mh hn mn hy weak no big ge16 pol ab paid
  omega
 theorem certu3x64hi {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=3):
- Check ⟨500000,140222,-140222,453259,-40278,0,265629⟩ tall h l:=by
+ Check ⟨500000,165000,-165000,445000,-45700,0,290000⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=dvd_trans level dv
@@ -341,7 +342,7 @@ theorem payu3x64hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:64∣h) (jl:l=3):
- Rate.paid tall 4039761 W n0 n1 v den E i m:=by
+ Rate.paid tall 4045636 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu3x64hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

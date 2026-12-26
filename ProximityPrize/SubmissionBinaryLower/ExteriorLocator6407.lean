@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.QuarticPencil6407
 import ProximityPrize.SubmissionBinaryLower.B6401Params
+
 set_option linter.all false
 
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary B6401Params
 open scoped Classical BigOperators

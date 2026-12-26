@@ -1,60 +1,130 @@
-import ProximityPrize.SubmissionBinaryLower.CompanionPbPlus67
-import ProximityPrize.SubmissionBinaryLower.CompanionHaXPlus67
-import ProximityPrize.SubmissionBinaryLower.CompanionEightPlus67
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge67
-import ProximityPrize.SubmissionBinaryLower.CompanionEightPlus66
-import ProximityPrize.SubmissionBinaryLower.CompanionHaXPlus66
-import ProximityPrize.SubmissionBinaryLower.CompanionPbPlus66
-import ProximityPrize.SubmissionBinaryLower.CompanionFourU66
-import ProximityPrize.SubmissionBinaryLower.CompanionFourM66
-import ProximityPrize.SubmissionBinaryLower.CompanionHaX66
-import ProximityPrize.SubmissionBinaryLower.CompanionEa66
-import ProximityPrize.SubmissionBinaryLower.CompanionEb66
-import ProximityPrize.SubmissionBinaryLower.CompanionPb66
-import ProximityPrize.SubmissionBinaryLower.CompanionNr66
-import ProximityPrize.SubmissionBinaryLower.CompanionNq66
-import ProximityPrize.SubmissionBinaryLower.CompanionEight66
-import ProximityPrize.SubmissionBinaryLower.CompanionHb65
-import ProximityPrize.SubmissionBinaryLower.CompanionQb65
-import ProximityPrize.SubmissionBinaryLower.CompanionTilt65
-import ProximityPrize.SubmissionBinaryLower.CompanionEa65
-import ProximityPrize.SubmissionBinaryLower.CompanionEb65
-import ProximityPrize.SubmissionBinaryLower.CompanionQa65
-import ProximityPrize.SubmissionBinaryLower.CompanionNr65
-import ProximityPrize.SubmissionBinaryLower.CompanionNs65
-import ProximityPrize.SubmissionBinaryLower.CompanionHaX65
-import ProximityPrize.SubmissionBinaryLower.CompanionNq65
-import ProximityPrize.SubmissionBinaryLower.CompanionFourM65
-import ProximityPrize.SubmissionBinaryLower.CompanionFourU65
-import ProximityPrize.SubmissionBinaryLower.CompanionEight65
-import ProximityPrize.SubmissionBinaryLower.CompanionEightF64
-import ProximityPrize.SubmissionBinaryLower.CompanionEightB64
-import ProximityPrize.SubmissionBinaryLower.CompanionEightQ64
-import ProximityPrize.SubmissionBinaryLower.CompanionPb64
-import ProximityPrize.SubmissionBinaryLower.CompanionHaX64
-import ProximityPrize.SubmissionBinaryLower.CompanionFourM64
-import ProximityPrize.SubmissionBinaryLower.CompanionFourU64
-import ProximityPrize.SubmissionBinaryLower.CompanionQa64
-import ProximityPrize.SubmissionBinaryLower.CompanionNq64
-import ProximityPrize.SubmissionBinaryLower.CompanionNr64
-import ProximityPrize.SubmissionBinaryLower.CompanionHb64
-import ProximityPrize.SubmissionBinaryLower.CompanionEb64
-import ProximityPrize.SubmissionBinaryLower.CompanionEa64
-import ProximityPrize.SubmissionBinaryLower.CpTotal60
-import ProximityPrize.SubmissionBinaryLower.CompanionEa63
-import ProximityPrize.SubmissionBinaryLower.CompanionEight63
-import ProximityPrize.SubmissionBinaryLower.CompanionFourM63
-import ProximityPrize.SubmissionBinaryLower.CompanionFourU63
-import ProximityPrize.SubmissionBinaryLower.CompanionHaU63
-import ProximityPrize.SubmissionBinaryLower.CompanionHaX63
-import ProximityPrize.SubmissionBinaryLower.CompanionHb63
-import ProximityPrize.SubmissionBinaryLower.CompanionNq63
-import ProximityPrize.SubmissionBinaryLower.CompanionPb63
-import ProximityPrize.SubmissionBinaryLower.CompanionQa63
+import ProximityPrize.SubmissionBinaryLower.CompanionHaX68
 import ProximityPrize.SubmissionBinaryLower.CompanionQb63
-import ProximityPrize.SubmissionBinaryLower.CompanionTilt63
+import ProximityPrize.SubmissionBinaryLower.CompanionNq66
+
 set_option linter.all false
-set_option Elab.async false
+
+section UnitCompanionCharge68
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+open scoped Classical BigOperators
+open Companion32
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6400
+variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee exc:ℤ}
+def grade68 (c:Tag) (flag flat pure:Bool) (k l s a d o z i b yy P R H T v w fee Pay:ℤ):ℤ:=match c with
+ | .four => if flag then 10*k-7*s+7*a+4*d-2*o-15*z+46*i-27*b+7*R+34*H+2*v else 0
+ | .eight => 8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H
+ | .ha => if flag then 0 else 18*k-3*l-22*s+8*a+16*d-1*o-4*z+66*i-7*b+22*yy-2*R+11*H+1*T+11*v+4*w
+ | .hb => 2*k-1*l-2*s-1*a+2*d+2*o+12*i-5*b+7*yy-2*R+5*H+3*v
+ | .eb => 2*k+2*a-2*d+1*o+4*z+6*i-4*b+3*v
+ | .pb => 11*k+3*a+2*d+1*o-2*z+51*i-15*b+2*H-1*T+8*v
+ | .qa => if flat then 6*k-2*l-4*s-1*a+1*d+3*o-1*z+30*i-17*b+6*yy-3*R+13*H+1*T+3*v+5*w else 0
+ | .qb => 5*k-1*l-8*s-1*a+1*d+8*o-4*z+34*i-16*b+12*yy-4*R+7*H+6*v
+ | .lg => 3*k-2*l-1*s+3*a-1*d+1*o-4*z+15*i-3*b+5*yy+2*v
+ | .nq => if flat then (if pure then 38*k-21*l-43*s+17*a-10*d+24*o-17*z+130*i-8*b+38*P-31*R+21*H+32*w else 7*k-4*l-6*s+2*a-1*d+4*o-2*z+33*i-9*b+7*P-6*R+9*H+2*T+7*w+1*Pay) else 4*k-1*l+2*a+2*o-2*z+22*i-6*b+4*P-1*R+8*H+6*T+1*w+3*Pay
+ | .nr => if flat then 21*k-4*l-24*s+4*a+11*d-4*z+74*i-8*b+8*yy+3*P-2*R+4*v else 2*k-1*s+1*a+1*o-1*z+8*i-2*b+2*yy-1*R+5*H+2*T+1*v+1*Pay
+ | _ => 0
+
+theorem charge68 {c:Tag} {flag active flat pure:Bool} {Pay:ℤ} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
+    (p:Prior c k l s a d o i b yy P R H T v)
+    (det0:BonusSite64 c flag active (k+4*H) o l a g yy R T v w fee)
+    (local66:e=1→i=0→a=1→∀ j:ℤ,h=4*j→2*j<m→m≤1)
+    (common:c.zero=false→d+2*min g g₁≤P) (root:rootSite67 c flat R T Pay ∧ (c=.nq→nqSite68 flat pure R T Pay))
+    (exc0:0≤exc) (exc1:e=1→i=0→H=0→0<a→1≤exc):
+    0 ≤ grade68 c flag flat pure k l s a d o (a%2) i b yy P R H T v w fee Pay := by
+  have pole0:e=1→i=0→a=1→h=0→m≤1:=by
+   intro en iz an hn
+   by_contra! hm
+   exact (not_le.mpr hm) (local66 en iz an 0 (by clear * - hn;omega) (by omega))
+
+  cases c with
+  | nq =>
+    have site68:=root.2 rfl
+    cases flat
+    ·exact r68NqRoot r p exc exc0 exc1 Pay site68 (common rfl) pole0
+    simp only [nqSite68,ite_true] at site68
+    cases pure
+    ·exact r68NqFourthRoot r p exc exc0 exc1 Pay site68.1 site68.2 (common rfl) local66 pole0
+    ·exact r68NqFourthFlat r p exc exc0 exc1 site68.2 (common rfl) local66 pole0
+  | eb => exact r68eb r p
+  | pb => exact r68pb r p
+  | lg => exact r68lg r p
+  | hb => exact r68hb r p
+  | qb => exact r68qb r p
+  | eight => exact r68eight r p det0
+  | four =>
+    cases flag
+    ·exact le_refl (0:ℤ)
+    ·exact r68fourM r p det0
+  | ha =>
+    cases flag
+    ·exact r68haX r p det0
+    ·exact le_refl (0:ℤ)
+  | qa =>
+    cases flat
+    ·exact le_refl (0:ℤ)
+    ·exact r68QaFlat r p (root.1 rfl)
+  | nr =>
+    cases flat
+    ·exact r68NrRoot r p Pay (root.1 rfl) (common rfl) local66
+    ·exact r68NrFlat r p (root.1 rfl) (common rfl) local66
+  | _ => exact le_refl (0:ℤ)
+
+theorem grade68_total {F:Type} (c:Tag) (flag flat pure:Bool) (set:Finset F) (k l s a d o z i b yy P R H T v w fee Pay:F→ℤ):
+    (∑ x∈set,grade68 c flag flat pure (k x) (l x) (s x) (a x) (d x) (o x) (z x) (i x) (b x) (yy x) (P x) (R x) (H x) (T x) (v x) (w x) (fee x) (Pay x))=
+    grade68 c flag flat pure (∑ x∈set,k x) (∑ x∈set,l x) (∑ x∈set,s x) (∑ x∈set,a x) (∑ x∈set,d x) (∑ x∈set,o x) (∑ x∈set,z x)
+     (∑ x∈set,i x) (∑ x∈set,b x) (∑ x∈set,yy x) (∑ x∈set,P x) (∑ x∈set,R x) (∑ x∈set,H x) (∑ x∈set,T x)
+     (∑ x∈set,v x) (∑ x∈set,w x) (∑ x∈set,fee x) (∑ x∈set,Pay x):=by
+  cases c<;>cases flag<;>cases flat<;>cases pure<;>simp only[grade68,Bool.false_eq_true,ite_false,ite_true,Finset.sum_const_zero,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
+
+theorem grade68_raise (c:Tag) (flag flat pure:Bool) (k l s a d o z i b yy P R H T v w fee Pay j V₀ W₀ F₀ E₀:ℤ)
+    (r:0≤grade68 c flag flat pure k l s a d o z i b yy P R H T v w fee Pay) (ij:i≤j) (vv:v≤V₀) (ww:w≤W₀) (ff:fee≤F₀) (ef:Pay≤E₀):
+    0≤grade68 c flag flat pure k l s a d o z j b yy P R H T V₀ W₀ F₀ E₀:=by
+  cases c<;>cases flag<;>cases flat<;>cases pure<;>simp only[grade68,Bool.false_eq_true,ite_false,ite_true] at *<;>omega
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+end UnitCompanionCharge68
+
+section UnitCompanionGather63
+section EarlierProof
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+open Companion32
+set_option maxHeartbeats 1200000
+variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
+
+theorem r67beight (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
+    {flag active:Bool} (det0:BonusSite64 .eight flag active (k+4*H) o l a g yy R T v w fee):
+    0≤k+2*d+3*i+T:=by
+ have tp:=r.tp
+ by_cases pos:0≤d
+ ·omega
+ have vals:d= -1 ∧ o= -1 ∧ i=1 ∧ e=1 ∧ a=0 ∧ y=1:=by
+  have se:=r.data.site
+  have an:=r.data.leading
+  have hn:=r.data.middle
+  have eq:=r.data.factor
+  have so:=r.data.source
+  have ss:=r.data.second_source
+  have fo:=r.data.second_factor
+  omega
+ have gp:0<g:=by
+  have gy:=(r.node vals.2.2.2.1).1
+  split at gy <;>omega
+ have yr:yy=0:=r.red.resolve_left (ne_of_gt gp)
+ obtain ⟨xr,_,_,zr,eq,_,_,ez,_,_,pick⟩:=r.raw.atPlace
+ have pt:=pick.old rfl
+ simp only [Tag.route,Route.point] at pt
+ obtain ⟨_,_,_,z₀,_,_,_,ez₀,info⟩:=det0
+ simp only [detail64] at info
+ have cong:z₀%4=0:=info.2.1
+ have k4:k%4=0:=by omega
+ have t4:T%4=3:=by omega
+ omega
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+end EarlierProof
+
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 open Companion32
 section
@@ -424,7 +494,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<508141)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<510261)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -463,13 +533,17 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
      (spatialDegree v)
      (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
      (cap63 c flag (NativeAlphaData.bound4 D s) (distance A)) (B6407H16Total.nativeExceptional D:ℤ) ∧
-    ∃ flat:Bool,
+    ∃ flat pure:Bool,
     0≤grade67 c flag flat k l pole a d o z i b y (spatialDegree A.P) (spatialDegree R) D.n3 (spatialDegree T)
+     (spatialDegree v)
+     (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
+     (cap63 c flag (NativeAlphaData.bound4 D s) (distance A)) ((NativeAlphaData.bound4 D s-2097152-4*spatialDegree T)/4) ∧
+    0≤grade68 c flag flat pure k l pole a d o z i b y (spatialDegree A.P) (spatialDegree R) D.n3 (spatialDegree T)
      (spatialDegree v)
      (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
      (cap63 c flag (NativeAlphaData.bound4 D s) (distance A)) ((NativeAlphaData.bound4 D s-2097152-4*spatialDegree T)/4):=by
   obtain ⟨flag,active,extra,_,limit,info⟩:=j.bonus
-  obtain ⟨flat,charge,_,bound67,at67⟩:=rootWitness67 A j Rn Tn norm
+  obtain ⟨flat,pure,charge,_,bound67,at67⟩:=rootWitness68 A j Rn Tn norm
   refine ⟨flag,active,?_⟩
   let k:=nativeDeterminantValue p q r
   let u:=nativeShiftedQuotient s q r
@@ -662,29 +736,53 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
       (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fee64 D)
    rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de] at cost
    exact grade67b_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (feeSum64 D set)
-  ·refine ⟨flat,?_⟩
-   have row (x:L) (_:x∈set):
-     0≤grade67 c flag flat (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
-      (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
-      (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge):=by
-    obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
-    rw[pn]
-    refine charge67 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_
-    ·dsimp only[val]
-     rw[sub_add_cancel]
-     exact info x
-    ·intro no
-     have pn67:A.P≠0:=fun eq=>Bool.false_ne_true (no.symm.trans (j.same.mpr eq))
-     exact commonOrder67 A B x pn67
-    ·intro he hi hv ha
-     exact exceptional64 cap (me.trans he) hi hv ha
-   have cost:=Finset.sum_nonneg row; have form:=grade67_total c flag flat set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
-      (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
-      (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
-      (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge)
-   rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de,dc67] at cost
-   exact grade67_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega)
+  ·refine ⟨flat,pure,?_⟩
+   constructor
+   ·have row (x:L) (_:x∈set):
+      0≤grade67 c flag flat (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+       (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
+       (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge):=by
+     obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+     rw[pn]
+     refine charge67 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x).1 (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_
+     ·dsimp only[val]
+      rw[sub_add_cancel]
+      exact info x
+     ·intro no
+      have pn67:A.P≠0:=fun eq=>Bool.false_ne_true (no.symm.trans (j.same.mpr eq))
+      exact commonOrder67 A B x pn67
+     ·intro he hi hv ha
+      exact exceptional64 cap (me.trans he) hi hv ha
+    have cost:=Finset.sum_nonneg row; have form:=grade67_total c flag flat set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
+       (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
+       (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
+       (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge)
+    rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de,dc67] at cost
+    exact grade67_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega)
+   ·have row (x:L) (_:x∈set):
+      0≤grade68 c flag flat pure (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+       (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
+       (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge):=by
+     obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+     rw[pn]
+     refine charge68 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_
+     ·dsimp only[val]
+      rw[sub_add_cancel]
+      exact info x
+     ·intro no
+      have pn67:A.P≠0:=fun eq=>Bool.false_ne_true (no.symm.trans (j.same.mpr eq))
+      exact commonOrder67 A B x pn67
+     ·intro he hi hv ha
+      exact exceptional64 cap (me.trans he) hi hv ha
+    have cost:=Finset.sum_nonneg row; have form:=grade68_total c flag flat pure set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
+       (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
+       (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
+       (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge)
+    rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de,dc67] at cost
+    exact grade68_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega)
+
 
 end
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+end UnitCompanionGather63
