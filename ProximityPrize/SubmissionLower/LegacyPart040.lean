@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart039
 import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

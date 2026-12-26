@@ -2,10 +2,10 @@
 import ProximityPrize.SubmissionLower.Arc025
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterSprigSecant71 -/

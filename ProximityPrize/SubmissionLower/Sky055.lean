@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Sky051
 import ProximityPrize.SubmissionLower.North055
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisSlopeSmall -/
@@ -214,7 +214,7 @@ theorem exact_eval (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x H
   simp only [turn,den,force,map_sub,map_mul,map_pow]
   linear_combination eval x (pderiv 0 H)*eval x (pderiv 0 F)*he
 theorem correct (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x H = 0)
-    (hy : x 0 = ι y) (hb : eval x (den H) ≠ 0) (hi : i ≤ 136462) :
+    (hy : x 0 = ι y) (hb : eval x (den H) ≠ 0) (hi : i ≤ 136482) :
     eval x (num H i) = eval x (den H) ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x (loss H) = dX (eval x (den H)) := by
     apply mul_left_cancel₀ hb

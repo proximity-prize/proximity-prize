@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.Sky066
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzMatrix -/
@@ -426,7 +426,7 @@ theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 953 ≤ b)
     (hd : D ≤ 131071 + b) (hf : f ≤ 262144) :
     262144*(1045*(252*e+1)+3249*e) + f*(358502*e+1431) +
       (Pole.size 98 (252*e) 1 b + Pole.size 98 (252*e) p b) + (252*e+1)*(D*4851) <
-      (252*e+1)*(99*(98*b+98*b+(178382*55+f*12))) := by
+      (252*e+1)*(99*(98*b+98*b+(178373*55+f*12))) := by
   rw [size98,size98]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
@@ -437,7 +437,7 @@ theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 953 ≤ b)
   have hm₂ := Nat.mul_le_mul_right e hb
   have hprod : b*2130706434 + 953*e ≤ b*e + 953*2130706434 := by omega
   linarith only [hd,hde,hf,hfe,hprod,he,hb]
-def budgetHeight (b f : ℕ) := 98*b+98*b+(178382*55+f*12)
+def budgetHeight (b f : ℕ) := 98*b+98*b+(178373*55+f*12)
 theorem flex_budget (A : I → Relay e) {b D : ℕ} (he : 2130706434 ≤ e)
     (hb : 953 ≤ b) (hd : D ≤ 131071 + b) :
     (∑ i, (A i).bill 98 (252*e) D (budgetHeight b (residue (grid A))) 55 12) +
@@ -472,7 +472,7 @@ theorem Input.flex_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   let D := 131071 + B.natDegree - a
   let L₀ := Relay.budgetHeight B.natDegree (residue (Relay.grid A))
   obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Relay.interpolation_poles P R A hinj hp hr hpr 98 (252*e) D 55 12
-    178382 L₀ (by rw [hP,hR]; exact le_rfl)
+    178373 L₀ (by rw [hP,hR]; exact le_rfl)
     (by rw [hP,hR]; exact Relay.flex_budget A he hb (Nat.sub_le ..))
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'

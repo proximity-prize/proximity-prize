@@ -1,8 +1,9 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky005
+import ProximityPrize.SubmissionLower.LiftGate
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasDelta71 -/
@@ -1193,8 +1194,13 @@ def On (g : Decoders) (w : K) (P : Ideal R) (U : Finset K) : Prop :=
   ∀ z ∈ U, ∀ f ∈ P, aeval (point g w z) f = 0
 def Packet (g : Decoders) (w : K) (U : Finset K) (h : ℕ) : Prop :=
   ∃ (r : I → K) (B V : Polynomial K) (F : Decoders) (a : ℕ),
-    Chord r g U B V F a w ∧ (∀ z ∈ U, 178382 ≤ (marks r (g z)).card) ∧
-    a+h = B.natDegree ∧ 250500000000000000 = U.card
+    Chord r g U B V F a w ∧ (∀ z ∈ U, 178373 ≤ (marks r (g z)).card) ∧
+    a+h = B.natDegree ∧ 250500000000000000 = U.card ∧
+    Atlas71.Lift.HasLift g w U h (45488+h) (3*h)
+theorem Packet.lift {g : Decoders} {w : K} {U : Finset K} {h : ℕ}
+    (p : Packet g w U h) : Atlas71.Lift.HasLift g w U h (45488+h) (3*h) := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,hl⟩ := p
+  exact hl
 def slots : (Fin 3 ⊕ Fin 2) ≃ Fin 5 := finSumFinEquiv
 abbrev Generic (d : ℕ) := FractionRing (MvPolynomial (Fin d) Ω)
 def slotsT : (Fin 4 ⊕ Fin 1) ≃ Fin 5 := finSumFinEquiv

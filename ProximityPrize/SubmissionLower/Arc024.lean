@@ -1,10 +1,10 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc023
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterPhysicalRead71 -/
@@ -252,7 +252,7 @@ variable {J : Finset ι} {P : Polynomial k} {μ : ι → ℕ}
 def congruent (pin msg : ι → k) (μ : ι → ℕ) (H F : Form k) :=
   ∀ i,∃ G,lineX (pin i)^(μ i) ∣ tube (pin i) (msg i) (F-H*G)
 
-def limitAt (d L m e : ℕ) := m*178382-e*(L+178382-d)
+def limitAt (d L m e : ℕ) := m*178373-e*(L+178373-d)
 
 variable [CharP k 2130706433]
 
@@ -269,7 +269,7 @@ theorem read_congruent (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
   rwa [map_sub,map_mul,hz,zero_mul,sub_zero] at hh
 
 theorem regular_vanish (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
-    (hits : ∀ i ∈ J,P.eval (pin i) = msg i) (hc : J.card=178382)
+    (hits : ∀ i ∈ J,P.eval (pin i) = msg i) (hc : J.card=178373)
     (hh : ∀ i,Precision (pin i) (msg i) H (μ i))
     (hF : congruent pin msg (fun i => m-e*μ i) H F)
     (hz : eval (state P) H = 0) (hs : eval (state P) (pderiv 3 H) ≠ 0)
@@ -278,7 +278,7 @@ theorem regular_vanish (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
   have he := regular_sum hi hp hits hh hs
   rw [hc] at he
   have hw := Nat.mul_le_mul_left e
-    (show ∑ i ∈ J,μ i ≤ altitude d H+178382-d by omega)
+    (show ∑ i ∈ J,μ i ≤ altitude d H+178373-d by omega)
   have hx := sum_shortfall J μ e m
   rw [hc] at hx
   apply read_congruent hi hp hits hF hz

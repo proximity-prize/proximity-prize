@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.North053
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzHom -/
@@ -996,15 +996,15 @@ theorem finrank_lower (C D h : ℕ) :
   rw [sum_add_distrib,← mul_sum,hs,sum_const,card_univ,Fintype.card_fin,smul_eq_mul] at h₀
   exact h₀
 theorem slack (e f : ℕ) (hf : f ≤ 262144) :
-    262144*(65*(20*e+891*e/1000+1)+50*e) + f*(121*(20*e+891*e/1000+1)+5*e) + (20*e+891*e/1000+1)*(136462*276) <
-      (20*e+891*e/1000+1)*(24*(178382*13+f*5)) := by
+    262144*(65*(21*e+146*e/1000+1)+50*e) + f*(121*(21*e+146*e/1000+1)+5*e) + (21*e+146*e/1000+1)*(136482*276) <
+      (21*e+146*e/1000+1)*(24*(178373*13+f*5)) := by
   have hn := Nat.mul_le_mul_right e hf
-  have hm := Nat.mul_le_mul_right (891*e/1000) hf
-  have hb : 891*e ≤ (891*e/1000)*1000+999 := by omega
+  have hm := Nat.mul_le_mul_right (146*e/1000) hf
+  have hb : 146*e ≤ (146*e/1000)*1000+999 := by omega
   linarith only [hn,hf,hm,hb,Nat.zero_le e]
 theorem budget (A : I → Station 2 1 e) :
-    ∑ i, (A i).bill 23 (20*e+891*e/1000) 136462 (178382*13+residue A*5) 13 5 <
-      finrank L (Series 23 (20*e+891*e/1000) 136462 (178382*13+residue A*5)) := by
+    ∑ i, (A i).bill 23 (21*e+146*e/1000) 136482 (178373*13+residue A*5) 13 5 <
+      finrank L (Series 23 (21*e+146*e/1000) 136482 (178373*13+residue A*5)) := by
   have hw : residue A ≤ 262144 := by
     unfold residue
     exact (card_filter_le _ _).trans (by rw [card_univ,IRSProfile.card_index])
@@ -1031,10 +1031,10 @@ variable {e : ℕ}
 theorem Input.station_count (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (A : I → Station 2 1 e) (hx : ∀ i, (A i).x = anchor i) (hy : ∀ i, (A i).y = symbol r i)
     (hw : ∀ z ∈ Γ, ∀ i, (A i).covers (liftPoly (g z)) (algebraMap K L z)) :
-    Γ.card ≤ 4112*e+23 := by
+    Γ.card ≤ 4162*e+23 := by
   have hinj : Function.Injective (fun i => (A i).x) := by
     exact (fun i j hij => anch_injective ((hx i).symm.trans (hij.trans (hx j))))
-  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation A hinj 23 (20*e+891*e/1000) 136462 13 5 178382 (budget A)
+  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation A hinj 23 (21*e+146*e/1000) 136482 13 5 178373 (budget A)
   have he : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz
     apply hh g z _ _ (hw z hz)

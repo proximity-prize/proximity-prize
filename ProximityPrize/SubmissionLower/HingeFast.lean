@@ -69,7 +69,7 @@ theorem Trace.stair (τ : Trace ρ fam D S) (hu : Raw.index H ≤ 8)
       (μ:=η) (J:=J) ?_).trans (read_degree ctx.degree G)
     exact fun i hi => read_order (ctx.hits i hi) (hη i).divides
   have he : b+e*(altitude (131071+D.natDegree) H+altitude (131071+D.natDegree) G+
-      (178382-(131071+D.natDegree))) = m*J.card+D.natDegree*a := by
+      (178373-(131071+D.natDegree))) = m*J.card+D.natDegree*a := by
     rw [hb,hc,←Nat.add_sub_assoc ha.1]
     unfold limitAt
     have := ha.fee

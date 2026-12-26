@@ -49,7 +49,7 @@ import Mathlib.RingTheory.Regular.Free
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false

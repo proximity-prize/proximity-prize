@@ -2,10 +2,10 @@
 import ProximityPrize.SubmissionLower.Arc009
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterInterpolate71 -/

@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.ScalarJointBridge
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1050000
@@ -225,7 +225,7 @@ theorem sites {a₀ : Fin 4} (h : LiftsPair π p q r.tp r.tq c₀)
     (hreg : ∀ z ∈ T,M.Regular d (u z))
     (hsee : ∀ z ∈ T,Sees π M r.deriv (u z))
     (hx : ∀ z ∈ T,u z ∈ MvPolynomial.zeroLocus E (RingHom.ker π))
-    (hs : s ≤ 36798) (hn : 233408 < n) :
+    (hs : s ≤ 36796) (hn : 233408 < n) :
     ListSites f (RingHom.ker π) (pool p q) T u (gridValue ρ v q) := by
   have hphy := r.physical hjet.constant hjet.unit hjet.fresh (by omega : 0<n) hs
   have hp : p.natDegree ≤ 233408 := h.psize.trans (by rw [tp,natDegree_taylor];exact hphy.num)
@@ -239,7 +239,7 @@ theorem sites {a₀ : Fin 4} (h : LiftsPair π p q r.tp r.tq c₀)
     (hreg z hz).unit hw (hsee _ hz)
   have hw' : (translate ρ v (f.g z)).natDegree ≤ 131075 := by
     rw [translate,natDegree_taylor]
-    exact (natDegree_map_le ..).trans (f.degree (hjet.inside hz))
+    exact (natDegree_map_le ..).trans ((f.degree (hjet.inside hz)).trans (by decide))
   exact ⟨_,_,at_regular_list (hreg z hz) r.orbit.denom hw ho (r.lifted_contact h) hp hq hw' hn⟩
 
 end ListReconstruction
@@ -319,7 +319,7 @@ theorem cover_theta (hjet : ListJetData f ρ v d u T a₀ n) (hval : M.value = 0
     (hreg : ∀ z ∈ T,M.Regular d (u z))
     (hsee : ∀ z ∈ T,Sees θ.toRingHom M r.deriv (u z))
     (hx : ∀ z ∈ T,u z ∈ MvPolynomial.zeroLocus E (RingHom.ker θ.toRingHom))
-    (hs : s ≤ 36798) (hn : 233408 < n) :
+    (hs : s ≤ 36796) (hn : 233408 < n) :
     Covered (RingHom.ker θ.toRingHom) T u (coeffRank k r.A r.B) := by
   obtain ⟨p,q,c,h⟩ := r.clear.lifts_pair r.tp r.tq
   apply (r.sites h hjet hval hreg hsee hx hs hn).cover _ (inv_ne_zero h.unit) (r.lifted_span h)
@@ -342,7 +342,7 @@ theorem ListReconstruction.covered (r : ListReconstruction π b ρ v M d n s)
     (hreg : ∀ z ∈ T,M.Regular d (u z))
     (hsee : ∀ z ∈ T,Sees π M r.deriv (u z))
     (hx : ∀ z ∈ T,u z ∈ MvPolynomial.zeroLocus E (RingHom.ker π))
-    (hs : s ≤ 36798) (hn : 233408 < n) :
+    (hs : s ≤ 36796) (hn : 233408 < n) :
     Covered (RingHom.ker π) T u (coeffRank k₀ r.A r.B) := by
   letI := κ.toAlgebra
   letI := (baseMap π).toAlgebra
@@ -420,7 +420,7 @@ theorem ListReconstruction.graph_old (g : ListReconstruction φ b ι (ν Polynom
     (G.motion d) d n s) (he : NaturalDeriv k d)
     (hc : ∀ c : k,baseMap φ (lifted E c) = algebraMap k F c)
     (hc' : ∀ a,d (ι a) = 0) (hf : ∀ i,nodeAt ι (ν Polynomial.X) i ≠ 0)
-    (hn : 0 < n) (hs : s ≤ 36798) :
+    (hn : 0 < n) (hs : s ≤ 36796) :
     ListOldPoint k (Graph.jets φ g.deriv) g.deriv g.num g.den := by
   have hb : baseMap (Graph.jets φ g.deriv) = baseMap φ :=
     RingHom.ext fun c => Graph.jet_C c

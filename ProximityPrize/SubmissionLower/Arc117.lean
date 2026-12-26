@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.Arc018
-set_option Elab.async true
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 /- AsterPoleHigh71 -/

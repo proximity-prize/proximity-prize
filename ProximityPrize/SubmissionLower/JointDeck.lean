@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.JointToll
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 20000
 noncomputable section

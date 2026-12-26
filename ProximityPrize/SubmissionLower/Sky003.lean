@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.Sky002
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisDualTime -/
@@ -22,9 +22,9 @@ structure Phase where
   proper : ℕ
   curve : ℕ
 def first : Phase :=
-  ⟨1874459000,68998,37936,265112,16676,223734880,4,6,3553377,1670000000,8400,157⟩
+  ⟨1824363000,68998,37936,265112,17191,217033237,4,6,3663099,1670000000,8400,157⟩
 def second : Phase :=
-  ⟨1713300000,72904,41842,272924,18455,202000000,5,7,3932401,2110000000,12700,270⟩
+  ⟨1713300000,72936,41880,272964,18455,202000000,5,7,3932401,2110000000,12700,270⟩
 def Window.r (W : Window) : ℕ := if W.l ≤ 900000 then 0 else W.l-250000
 def Active (z : Entry) (r : ℚ) : Prop :=
   val 900000 < z.t ∧ 0 < r ∧ r ≤ z.t-val 250000

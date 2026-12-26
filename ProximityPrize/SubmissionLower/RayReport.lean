@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionLower.RayTailB
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 13000
-set_option Elab.async true
+set_option Elab.async false
 noncomputable section
 namespace Aster71.Biv
 def evalMain (x m : ℕ) :=

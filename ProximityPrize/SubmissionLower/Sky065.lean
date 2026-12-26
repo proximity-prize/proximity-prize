@@ -1,8 +1,9 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky064
+import ProximityPrize.SubmissionLower.ShadowBridge
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 section
@@ -959,13 +960,13 @@ def DivCost (N : Net Ω (Fin 5)) (C : ℕ) (p : Parameters) (g : Decoders) (w₀
 namespace DivisorBox
 variable {t : ℚ} {A₀ : Finset (Ideal R)} {φ : Ideal R → R}
 def LightPrice (g : Decoders) (w₀ : K) (Γ : Finset K) :=
-  ∀ Δ ⊆ Γ, ∀ F : R, F ≠ 0 → Slim F → (∀ z ∈ Δ, MvPolynomial.aeval (point g w₀ z) F = 0) →
+  ∀ Δ ⊆ Γ, ∀ F : R, F ≠ 0 → LightLaw F → (∀ z ∈ Δ, MvPolynomial.aeval (point g w₀ z) F = 0) →
     (Δ.card:ℚ) ≤ (if 2373/1000 ≤ seedCharge F then 3623/1000 else if 2055/1000 ≤ seedCharge F then 2899/1000 else 617/1000)*Census.scale
-theorem Roots.fixed_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : Tight N t G C)
+theorem Roots.fixed_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C)
     (sel : Selection N C p g w₀ Γ cut) (hs₀ : Δ ⊆ Γ) (hm : ∀ z ∈ Δ, cut z ∈ A₀)
     (hf : ∀ P ∈ A₀, Fixed (φ P)) (hq : StaticPrices p.G g w₀ Γ) (hl : p.G.L = 11)
     (ha : 0 ≤ p.G.A) : (Δ.card:ℚ) ≤ p.G.A*(8649/100)*staticFee slots (∏ P ∈ A₀, φ P)*Census.scale := by
-  have hx := hs.stationary he th
+  have hx := hs.priced_static he th
   rw [hs.total] at hx
   have hh (P : Ideal R) (_hP : P ∈ A₀) : 0 ≤ staticFee slots (φ P) := area_pos _ _
   rw [← fiber_sum Δ cut hm]
@@ -974,7 +975,7 @@ theorem Roots.fixed_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P
       refine sum_le_sum fun P hP => ?_
       have hz := hh P hP
       have hb := (single_le_sum hh hP).trans_lt hx
-      have hsmall := (he _ hP).small th (hs.span _ hP)
+      have hsmall := (he _ hP).priced_small th (hs.span _ hP)
       have he' : φ P ∈ P := by
         have he'' : φ P ∈ Ideal.span ({φ P}:Set R) := Ideal.subset_span (Set.mem_singleton _)
         rwa [← hs.span _ hP] at he''
@@ -1003,7 +1004,7 @@ theorem Roots.seed_sum (hs : Roots A₀ φ) :
       sup_weight_mul_field _ (seedF_add slots 1) hn hr.prod_ne,Nat.cast_add]
     ring
 theorem Roots.fee_budget (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P)
-    (th : Tight N t G C) (sd : Schedule p c E) (hh : 0 < E) (hr : Dual.E₁ ≤ 17)
+    (th : PricedFactors N t G C) (sd : Schedule p c E) (hh : 0 < E) (hr : Dual.E₁ ≤ 17)
     (r : ℚ) (h0 : 0 ≤ r) (h1 : r ≤ 1)
     (hn : 1/20 < r → ∀ P ∈ A₀, ¬ Fixed (φ P)) :
     r * seedCharge (∏ P ∈ A₀, φ P) ≤ ∑ P ∈ A₀, divWeight E P := by
@@ -1024,7 +1025,7 @@ theorem Roots.fee_budget (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P)
   have hr' : r ≤ 1/20 := by
     by_contra! h
     have hm := hn h P hP
-    have hu := (he P hP).small th hsp
+    have hu := (he P hP).priced_small th hsp
     have hv (i : Fin 5) (hd : degreeOf i (φ P) ≠ 0) : pderiv i (φ P) ∉ P := by
       have hi := small_deriv hu hd
       intro hq
@@ -1045,18 +1046,18 @@ theorem Roots.fee_budget (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P)
   have hlt := mul_le_mul hr' (sd.high.trans hr) hh.le (by norm_num)
   linarith only [hl,hg,mul_le_mul_of_nonneg_right hlt hg]
 
-theorem Roots.moving_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : Tight N t G C)
+theorem Roots.moving_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C)
     (sel : Selection N C p g w₀ Γ cut) (hs₀ : Δ ⊆ Γ) (hm : ∀ z ∈ Δ, cut z ∈ A₀)
     (hf : ∀ P ∈ A₀, ¬ Fixed (φ P)) (hq : LightPrice g w₀ Γ) :
     (Δ.card:ℚ) ≤ (if 2373/1000 ≤ seedCharge (∏ P ∈ A₀, φ P) then 3623/1000 else if 2055/1000 ≤ seedCharge (∏ P ∈ A₀, φ P) then 2899/1000 else 617/1000)*Census.scale := by
-  refine hq Δ hs₀ _ hs.prod_ne (hs.travel he th hf) ?_
+  refine hq Δ hs₀ _ hs.prod_ne (hs.priced_moving he th hf) ?_
   intro z hz
   apply sel.onMark z (hs₀ hz)
   have hp := hm z hz
   have hd : (∏ P ∈ A₀, φ P) ∈ Ideal.span ({φ (cut z)} : Set R) :=
     Ideal.mem_span_singleton.mpr (dvd_prod_of_mem _ hp)
   rwa [← hs.span _ hp] at hd
-theorem priced (th : Tight N (gate p*unitC C) G C) (hq : StaticPrices p.G g w₀ Γ)
+theorem priced (th : PricedFactors N (gate p*unitC C) G C) (hq : StaticPrices p.G g w₀ Γ)
     (hl : p.G.L = 11) (ha : 0 ≤ p.G.A) (hb : LightPrice g w₀ Γ)
     (m₀ : ℚ) (hm : gate p < m₀) (hu : m₀ < val p.mass)
     (r₀ p₁ p₂ y₁ y₂ z : ℚ)
@@ -1109,7 +1110,7 @@ theorem priced (th : Tight N (gate p*unitC C) G C) (hq : StaticPrices p.G g w₀
     have hw : (∑ P ∈ A₁, divWeight E₀ P) + (∑ P ∈ A₂, divWeight E₀ P) = ∑ P ∈ I₀, divWeight E₀ P :=
       sum_filter_add_sum_filter_not _ _ _
     have hk := mul_le_mul_of_nonneg_right
-      (show p.G.A ≤ 15355/10000000 from hcheap) hf₀
+      (show p.G.A ≤ 15383/10000000 from hcheap) hf₀
     rw [←hw]
     have hb := add_le_add h₁ h₂
     rw [← Nat.cast_add,card_filter_add_card_filter_not] at hb
@@ -1182,43 +1183,29 @@ theorem Survey.account (ss : Survey N G C E p tab) (hd : Designed p) (sd : Sched
     (hz : ∀ z ∈ Γ, N.top (stamp g w₀ z) = 0)
     (hq : StaticPrices p.G g w₀ Γ) (hp : ParentPrices c D₁ E g w₀ Γ h)
     (hv : DivCost N C p g w₀ Γ x)
-    (hy : 791/100+x ≤ τ) :
+    (hy : 7799/1000+x ≤ τ) :
     Accounted N C E p tab c D₁ Γ (τ*Census.scale) := by
   obtain ⟨cut,sel⟩ := selection (C:=C) p hz
   have hs := sel.irregular
   refine sel.keep.finish ss hd sd pk ht hl hq hp ?_ (hs.joint sel.keep ss sd)
-    (cost:=(6960/1000+x)*Census.scale) ?_ ?_
+    (cost:=(6856/1000+x)*Census.scale) ?_ ?_
   · exact sum_nonneg fun i hi => (hs.left hi).rent_nn ss.scale.large
   · linarith only [sel.cover,sel.lines ss sd pk ht,
       sel.surfaces ss sd hc hq pk ht,hv cut sel ss sd pk ht]
   unfold Census.scale
   linarith only [hy]
 def Laws (p : Parameters) (c : Phase) (D₁ : Catalog) (E : ℚ) : Prop :=
-  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 37936 ∨ 1486 ≤ h) →
+  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 37936 ∨ 1468 ≤ h) →
     StaticPrices p.G g w₀ Γ ∧ ParentPrices c D₁ E g w₀ Γ h
 def FirstDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 972 ≤ h) (hi : h ≤ 5391), h ≤ 1485 →
-    DivCost ((scale_first lo hi).net g w Γ) (3*h*1000) params880 g w Γ (87/100)
+    (lo : 964 ≤ h) (hi : h ≤ 5411), h ≤ 1467 →
+    DivCost ((scale_first lo hi).net g w Γ) (3*h*1000) params880 g w Γ (110926954/100000000)
 def SecondDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 1486 ≤ h) (hi : h ≤ 5391),
+    (lo : 1468 ≤ h) (hi : h ≤ 5411),
     DivCost ((scale_second lo hi).net g w Γ) (3*h*27) params1080 g w Γ (1992/100)
 open Iris71.Dual.Data
-theorem all_high (l : Laws params880 Dual.first catalog880 Dual.E₁)
-    (l' : Laws params1080 Dual.second catalog1080 Dual.E₂)
-    (a : FirstDiv) (b : SecondDiv) : GoalPacket7101.ExcludeAt 250500000000000000 972 5391 := by
-  apply high_ranges
-  · intro g w Γ h U₁ pk d lo hi hm
-    have ht := tuning_first lo hm
-    obtain ⟨hq,hp⟩ := l pk ht (Or.inl le_rfl)
-    exact (first_survey d lo hi).account designed880 sched880 pk ht (by norm_num [Dual.first])
-      cheap_first (fun _ hz => (scale_first lo hi).sample hz) hq hp (a pk d lo hi hm) (by norm_num)
-  intro g w Γ h U₁ pk d lo hi
-  have ht := tuning_second lo hi
-  obtain ⟨hq,hp⟩ := l' pk ht (Or.inr lo)
-  exact (second_survey d lo hi).account designed1080 sched1080 pk ht (by norm_num [Dual.second])
-    cheap_second (fun _ hz => (scale_second lo hi).sample hz) hq hp (b pk d lo hi) (by norm_num)
 end Iris71.Geo
 end
 end
@@ -1320,129 +1307,7 @@ variable {A₀ : Finset (Ideal R)} {φ : Ideal R → R}
 variable {V₀ : Finset K}
 open Iris71.Certificate.Data Iris71.Dual.Data
 def Slender : Prop :=
-  ∀ {g w Γ h}, Packet g w Γ h → 972 ≤ h → h ≤ 5391 → LightPrice g w Γ
-/-- For the first pass the residual mass pays the entire rank sum.
-If its pressure reaches the eighth boundary, clipping the rank below
-that boundary permits a later divisor cutoff in the second pass. -/
-theorem raised_reserve {L : Layers (Dual.val paramsBase.mass)}
-    (hp : Certificate.PayTable L 1024 100000000 XBase_8) :
-    Reserve L (gate paramsMid) := by
-  have h := clippedMass (Dual.val_nn _) (by decide) (k:=776) (by decide) hp
-  have he : Certificate.diff XBase_8 776 1024 = 1439396855 := by decide +kernel
-  rw [he] at h
-  refine ⟨by norm_num [gate,start,paramsBase,paramsMid,Dual.val,Dual.unit,Certificate.rat],
-    776,6171249,Or.inr (Or.inl ⟨rfl,rfl⟩),?_⟩
-  push_cast at h ⊢
-  apply le_trans _ h
-  exact mul_le_mul_of_nonneg_right
-    (by norm_num [gate,start,paramsBase,paramsMid,Dual.val,Dual.unit,Certificate.rat]) L.pos.le
-
-theorem final_reserve {L : Layers (Dual.val paramsMid.mass)}
-    (hp : Certificate.PayTable L 1024 100000000 XMid_12) :
-    Reserve L (gate params880) := by
-  have h := clippedMass (Dual.val_nn _) (by decide) (k:=638) (by decide) hp
-  have he : Certificate.diff XMid_12 638 1024 = 2613242211 := by decide +kernel
-  rw [he] at h
-  refine ⟨by norm_num [gate,start,paramsMid,params880,Dual.val,Dual.unit,Certificate.rat],
-    638,5782479,Or.inr (Or.inr ⟨rfl,rfl⟩),?_⟩
-  push_cast at h ⊢
-  apply le_trans _ h
-  exact mul_le_mul_of_nonneg_right
-    (by norm_num [gate,start,paramsMid,params880,Dual.val,Dual.unit,Certificate.rat]) L.pos.le
-
-theorem first_cost (l : Laws params880 Dual.first catalog880 Dual.E₁) (sl : Slender) :
-    FirstDiv := by
-  intro g w Γ h U₁ pk d lo hi hm
-  have ht := tuning_first lo hm
-  obtain ⟨hq,hp⟩ := l pk ht (Or.inl le_rfl)
-  have hv : DivCost ((scale_first lo hi).net g w Γ) (3*h*1000) paramsBase g w Γ (87/100) := by
-    have th := tight d (scale_first lo hi) d.pattern_first (z:=gate paramsBase)
-      (by norm_num [gate,start,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-      (reserve_full _ (by norm_num [gate,start,paramsBase,Dual.val,Dual.unit,Certificate.rat])) (by decide)
-    exact priced th hq rfl (by norm_num [paramsBase,cfg880G]) (sl pk lo hi)
-      (Dual.val paramsBase.mass-1/100000000)
-       (by norm_num [jointPrice,Census.scale,gate,start,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-       (3344/10000) (11290/10000) (3078/10000) (49481/10000) (8577/10000) (6170/10000)
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsBase,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-       (by norm_num [CheapStatic,paramsBase,cfg880G]) (by norm_num [Dual.E₁])
-  have ss := survey d (scale_first lo hi) d.pattern_first recipeBase
-  have hh := ss.account designedBase schedBase pk ht (by norm_num [Dual.first])
-    (show CheapStatic paramsBase from cheap_first) (fun _ hz => (scale_first lo hi).sample hz)
-    hq hp hv (τ:=878/100) (by norm_num)
-  have hc : 250500000000000000 = Γ.card := by
-    obtain ⟨_,_,_,_,_,_,_,_,hc⟩ := pk
-    exact hc
-  have hvMid : DivCost ((scale_first lo hi).net g w Γ) (3*h*1000) paramsMid g w Γ (87/100) := by
-    have th := tight d (scale_first lo hi) d.pattern_first (z:=gate paramsMid)
-      (by norm_num [gate,start,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-      (raised_reserve (accounted_base ss hh hc)) (by decide)
-    exact priced th hq rfl (by norm_num [paramsMid,cfg880G]) (sl pk lo hi)
-      (Dual.val paramsMid.mass-1/100000000)
-       (by norm_num [jointPrice,Census.scale,gate,start,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-       (1856/10000) (10510/10000) (1590/10000) (52067/10000) (5047/10000) (7517/10000)
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,paramsMid,Dual.val,Dual.unit,Certificate.rat])
-       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-       (by norm_num [CheapStatic,paramsMid,cfg880G]) (by norm_num [Dual.E₁])
-  have ssMid := survey d (scale_first lo hi) d.pattern_first recipeMid
-  have hhMid := ssMid.account designedMid schedMid pk ht (by norm_num [Dual.first])
-    (show CheapStatic paramsMid from cheap_first) (fun _ hz => (scale_first lo hi).sample hz)
-    hq hp hvMid (τ:=878/100) (by norm_num)
-  have th := tight d (scale_first lo hi) d.pattern_first (z:=gate params880)
-    (by norm_num [gate,start,params880,Dual.val,Dual.unit,Certificate.rat])
-    (final_reserve (accounted_mid ssMid hhMid hc)) (by decide)
-  exact priced th hq rfl (by norm_num [params880,cfg880G]) (sl pk lo hi)
-    (Dual.val params880.mass-1/100000000)
-     (by norm_num [jointPrice,Census.scale,gate,start,params880,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,params880,Dual.val,Dual.unit,Certificate.rat])
-     (1540/10000) (10149/10000) (1274/10000) (53356/10000) (4308/10000) (9124/10000)
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params880,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params880,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params880,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params880,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params880,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params880,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params880,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-     (by norm_num [CheapStatic,params880,cfg880G]) (by norm_num [Dual.E₁])
-theorem second_cost (l : Laws params1080 Dual.second catalog1080 Dual.E₂) (sl : Slender) :
-    SecondDiv := by
-  intro g w Γ h U₁ pk d lo hi
-  have th := tight d (scale_second lo hi) (d.pattern_second lo) (z:=gate params1080)
-    (by norm_num [gate,start,params1080,Dual.val,Dual.unit,Certificate.rat])
-    (reserve_full _ (by norm_num [gate,start,params1080,Dual.val,Dual.unit,Certificate.rat])) (by decide)
-  exact priced th (l pk (tuning_second lo hi) (Or.inr lo)).1 rfl
-    (by norm_num [params1080,cfg1080G]) (sl pk (by omega) hi) (Dual.val params1080.mass-1/100000000)
-     (by norm_num [jointPrice,Census.scale,gate,start,params1080,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,params1080,Dual.val,Dual.unit,Certificate.rat])
-     (787/10000) (9888/10000) (576/10000) (47440/10000) (1924/10000) (11399/10000)
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params1080,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params1080,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params1080,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params1080,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params1080,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params1080,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num [jointPrice,Census.scale,gate,start,stopAt,house,Dual.A,Dual.B,Dual.V,Dual.E₁,params1080,Dual.val,Dual.unit,Certificate.rat])
-     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-     (by norm_num [CheapStatic,params1080,cfg1080G]) (by norm_num [Dual.E₁])
-theorem high (l : Laws params880 Dual.first catalog880 Dual.E₁)
-    (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (sl : Slender) :
-    GoalPacket7101.ExcludeAt 250500000000000000 972 5391 :=
-  all_high l l' (first_cost l sl) (second_cost l' sl)
+  ∀ {g w Γ h}, Packet g w Γ h → 964 ≤ h → h ≤ 5411 → LightPrice g w Γ
 end DivisorBox
 end Iris71.Geo
 end
@@ -1483,7 +1348,7 @@ open Koala7000.IsolatedJet22J (Poly4)
 variable {Δ : Finset K} {z₀ : K}
 open Slope Flow
 open Quartz71 (Law jetDegree Counts)
-theorem extract_law (hn : F ≠ 0) (hs : Slim F)
+theorem extract_law (hn : F ≠ 0) (hs : LightLaw F)
     (hz : ∀ z ∈ Δ, aeval (point g w₀ z) F = 0) :
     ∃ G : Law, G ≠ 0 ∧ jetDegree G ≤ wt (jetF slots) F ∧
       degreeOf 1 G ≤ wt (idxF slots) F ∧ degreeOf 2 G ≤ wt (seedF slots 0) F ∧
@@ -1563,7 +1428,7 @@ open Iris71.Certificate.Data Iris71.Dual.Data
 def Four : Prop :=
   ∀ {r : I → K} {g : Decoders} {Γ Δ : Finset K} {B₁ V₁ : Polynomial K} {J : Decoders} {a : ℕ}
     {w₀ : K} {q : Law},
-    Input r g Γ B₁ V₁ J a w₀ → (∃ h ≤ 5391, Packet g w₀ Γ h) → Δ ⊆ Γ → q ≠ 0 → jetDegree q ≤ 4 →
+    Input r g Γ B₁ V₁ J a w₀ → (∃ h ≤ 5411, Packet g w₀ Γ h) → Δ ⊆ Γ → q ≠ 0 → jetDegree q ≤ 4 →
     degreeOf 1 q ≤ 1 → degreeOf 2 q ≤ 300 → degreeOf 3 q ≤ 5 → Counts g Δ q →
     Δ.card ≤ 3623000000000000 ∧ (degreeOf 3 q ≤ 4 → Δ.card ≤ 2899000000000000)
 theorem slender (h4 : Four) : Slender := by
@@ -1578,7 +1443,7 @@ theorem slender (h4 : Four) : Slender := by
     have h₂ : (Δ.card:ℚ) ≤ 617000000000000 := by exact_mod_cast h₁
     exact h₂.trans (by split;norm_num [Census.scale];split <;> norm_num [Census.scale])
   by_cases h₀ : wt (idxF slots) F = 0
-  · have hE : seedDegree q ≤ 63921222997 := by unfold seedDegree Soft.Twist.p;omega
+  · have hE : seedDegree q ≤ 72500000000 := by unfold seedDegree Soft.Twist.p;omega
     have h₁ := hI.value_small hs hq ((Quartz71.degree0_jetDegree q).trans (hx.trans ht.x))
       (Nat.eq_zero_of_le_zero (hy.trans h₀.le)) (hu.trans_lt (by decide)) hE
       (by decide) (by decide) hc
@@ -1587,11 +1452,11 @@ theorem slender (h4 : Four) : Slender := by
   by_cases h3 : wt (jetF slots) F ≤ 3
   · apply small
     exact (hI.general_cubic30 hs hq (hx.trans h3) (hy.trans ht.y)
-      (hu.trans (by decide)) (hv.trans (by decide)) hc).trans (by decide)
-  obtain ⟨hx',hb'⟩ := (ht.rate (Nat.pos_of_ne_zero h₀)).resolve_left h3
+      hu (hb.trans (ht.cubic (Nat.pos_of_ne_zero h₀))) hc).trans (by decide)
+  obtain ⟨hx',hb',ha'⟩ := (ht.rate (Nat.pos_of_ne_zero h₀)).resolve_left h3
   have hx₁ : (4:ℚ) ≤ wt (jetF slots) F := by exact_mod_cast (show 4 ≤ wt (jetF slots) F by omega)
   have hx₂ : (1:ℚ) ≤ wt (idxF slots) F := by exact_mod_cast (show 1 ≤ wt (idxF slots) F by omega)
-  have hc' := h4 hI ⟨_,hi,pk⟩ hs hq (hx.trans hx') (hy.trans ht.y) hu (hb.trans hb') hc
+  have hc' := h4 hI ⟨_,hi,pk⟩ hs hq (hx.trans hx') (hy.trans ht.y) (ha.trans ha') (hb.trans hb') hc
   have he : 2055/1000 ≤ seedCharge F := by
     rw [seedCharge,staticFee,area_formula]
     linarith only [hx₁,hx₂,Nat.cast_nonneg (α:=ℚ) (wt (seedF slots 1) F)]
@@ -1609,9 +1474,6 @@ theorem slender (h4 : Four) : Slender := by
     linarith only [hx₁,hx₂,hi]
   rw [show (2899/1000)*Census.scale = 2899000000000000 by norm_num [Census.scale]]
   exact_mod_cast hc'.2 hξ
-theorem high_four (l : Laws params880 Dual.first catalog880 Dual.E₁)
-    (l' : Laws params1080 Dual.second catalog1080 Dual.E₂) (q : Four) : GoalPacket7101.ExcludeAt 250500000000000000 972 5391 :=
-  high l l' (slender q)
 end DivisorBox
 end Iris71.Geo
 end

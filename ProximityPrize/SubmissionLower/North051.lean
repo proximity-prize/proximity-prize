@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.North050
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzResultant -/
@@ -133,11 +133,11 @@ open scoped Classical
 namespace Pressure
 abbrev d₀ : ℕ := 131071
 abbrev sites : ℕ := 262144
-abbrev target : ℕ := 178382
+abbrev target : ℕ := 178373
 abbrev misses : ℕ := 192
-abbrev slack : ℕ := 47119
-abbrev cap : ℕ := 309263
-abbrev far : ℕ := 215025
+abbrev slack : ℕ := 47110
+abbrev cap : ℕ := 309254
+abbrev far : ℕ := 215034
 def cols (B w : ℕ) := ∑ l ∈ range (B+1), (min l w + 1)
 def weights (B w : ℕ) := ∑ l ∈ range (B+1), l * (min l w + 1)
 def area (B w m : ℕ) := ∑ l ∈ range (B+1),

@@ -128,7 +128,7 @@ variable {p q : ℕ}
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132054)
+theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132038)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
     (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →

@@ -6,7 +6,7 @@ import Mathlib.RingTheory.Localization.Ideal
 import ProximityPrize.SubmissionLower.Scalar020
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000

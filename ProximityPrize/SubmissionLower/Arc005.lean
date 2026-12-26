@@ -3,10 +3,10 @@ import ProximityPrize.SubmissionLower.Arc004
 import Mathlib.RingTheory.UniqueFactorizationDomain.Ideal
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterRich71 -/

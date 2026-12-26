@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.Gate7101
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 /- IrisResidual -/
 section

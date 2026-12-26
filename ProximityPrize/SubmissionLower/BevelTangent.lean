@@ -86,17 +86,17 @@ theorem component_forced (h : Rich fam jets R H n) (g : Setup fam jets)
 structure JointCertificate (d b u n c v p : ℕ) : Prop where
   left : Below b u (220+b) (95+u) n
   right : Below c v (220+c) (95+v) p
-  supply : ∀ L : ℕ,d*(b+c) ≤ L → L ≤ (b+c+(u+v))*178382 →
+  supply : ∀ L : ℕ,d*(b+c) ≤ L → L ≤ (b+c+(u+v))*178373 →
     ∃ a w m e δ,Meter (b+c) (u+v) a w m e δ ∧ Gain d L (b+c) (u+v) a w m e δ ∧
       Below b u (a+c+b) (w+v+u) n ∧ Below c v (a+b+c) (w+u+v) p
 
 theorem joint_reject (src : Source ρ fam R E) (h : Rich fam jets R H n)
     (g : Rich fam jets R G p) (hc : IsRelPrime (toE H) (toE G))
     (hs : JointCertificate d H.totalDegree (Raw.index H) n G.totalDegree (Raw.index G) p)
-    (hd : d ≤ 132054) (hf : Fits fam d) : False := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178382 ≤ altitude d H
+    (hd : d ≤ 132038) (hf : Fits fam d) : False := by
+  by_cases ht : (H.totalDegree+Raw.index H)*178373 ≤ altitude d H
   · exact hs.left.sound.not_ge (tall_cost h src ht hd hf).le
-  by_cases hv : (G.totalDegree+Raw.index G)*178382 ≤ altitude d G
+  by_cases hv : (G.totalDegree+Raw.index G)*178373 ≤ altitude d G
   · exact hs.right.sound.not_ge (tall_cost g src hv hd hf).le
   have h0 := h.prime.ne_zero
   have g0 := g.prime.ne_zero

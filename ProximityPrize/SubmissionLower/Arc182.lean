@@ -52,7 +52,7 @@ theorem sixth (h : Rich fam jets R H n) (hv : Raw.index H = 6)
   exact (priced_base hn).2.2.2.sound
 
 
-theorem short_branch (src : Source ρ fam R E) (fit : Fits fam 132054)
+theorem short_branch (src : Source ρ fam R E) (fit : Fits fam 132038)
     (τ : Swell.Trace ρ fam D S)
     (hit : ∃ H, Excess fam jets R 1 H primary ∧
       (Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H))) :

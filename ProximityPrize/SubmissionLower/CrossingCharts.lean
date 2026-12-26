@@ -7,12 +7,12 @@ import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.RingTheory.Polynomial.Ideal
 import Mathlib.RingTheory.Polynomial.Quotient
 
-set_option Elab.async true
+set_option Elab.async false
 
 section GroupLegacyPart229
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -397,7 +397,7 @@ end GroupLegacyPart229
 section GroupLegacyPart230
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -567,7 +567,7 @@ end GroupLegacyPart230
 section GroupLegacyPart231
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

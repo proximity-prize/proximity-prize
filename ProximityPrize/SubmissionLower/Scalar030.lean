@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.JointReduce
 import ProximityPrize.SubmissionLower.Scalar029
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3900000
@@ -30,21 +30,21 @@ local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 At a fixed degree this is equivalent to reserving a minimum first exponent.
 This condition is preserved under translations in the first variable. -/
 def topCap (n : ℕ) :=
-  if n ≤ 87 then 28 else if n ≤ 89 then 25 else 23
+  113-2*(n/2)
 
 theorem top_anti : Antitone topCap := by
   intro i j hij
   unfold topCap
-  split_ifs <;> omega
-def offset (n : ℕ) := if n ≤ 82 then 0 else n-topCap n
+  omega
+def offset (n : ℕ) := if n ≤ 77 then 0 else n-topCap n
 
-def headroom (n g : ℕ) : Prop := n ≤ 82 ∨ g ≤ topCap n
+def headroom (n g : ℕ) : Prop := n ≤ 77 ∨ g ≤ topCap n
 instance : Decidable (headroom n m) := by unfold headroom; infer_instance
 
-def tiles := (entries 90 37 10).filter
+def tiles := (entries 91 37 10).filter
   (fun x => x 2 + x 3 ≤ 16 ∧ headroom x.degree (x 1+x 2+x 3))
 
-theorem tile : x ∈ tiles ↔ x.degree ≤ 90 ∧ ord x ≤ 37 ∧
+theorem tile : x ∈ tiles ↔ x.degree ≤ 91 ∧ ord x ≤ 37 ∧
     x 3 ≤ 10 ∧ x 2 + x 3 ≤ 16 ∧ headroom x.degree (x 1+x 2+x 3) := by
   rw [tiles,mem_filter,entry]
   tauto
@@ -76,7 +76,7 @@ theorem key_mem (hx : x ∈ tiles) (hi : i < charge m x) (α : k) :
   Submodule.subset_span (Set.mem_range.mpr
     ⟨⟨⟨x,i⟩,mem_sigma.mpr ⟨hx,mem_range.mpr hi⟩⟩,rfl⟩)
 
-theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 90) (hw : b+2*c+3*d ≤ 37)
+theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 91) (hw : b+2*c+3*d ≤ 37)
     (hd : d ≤ 10) (hc : c+d ≤ 16) (htop : headroom (a+b+c+d) (b+c+d)) : project α m ((unitJet α).raw h a b c d) ∈ targets α m := by
 
   let q := a+b+c+d
@@ -121,13 +121,13 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 90) (hw : b+2*c+3*d ≤ 
       have heq : i+a+b+c+d = q := by omega
       refine key_mem (x:=vec (i+a) b c d) (tile.mpr ?_) ?_ α
       · have he' : headroom (i+a+b+c+d) (b+c+d) := by
-          have : q ≤ 82 ∨ i = q-topCap q := by unfold i offset;split <;> omega
+          have : q ≤ 77 ∨ i = q-topCap q := by unfold i offset;split <;> omega
           unfold headroom
           rw [heq]
           omega
-        have hq : q ≤ 90 := ha
+        have hq : q ≤ 91 := ha
         rw [deg_eq,ord_eq]
-        exact ⟨show i+a+b+c+d ≤ 90 by omega,hw,hd,hc,he'⟩
+        exact ⟨show i+a+b+c+d ≤ 91 by omega,hw,hd,hc,he'⟩
       rw [charge,deg_eq]
       change h < Aster71.Tickets.Joint.fee 37 10 16 (m-offset (i+a+b+c+d)) (i+a-offset (i+a+b+c+d)) b c d
       rw [heq,show offset q = i by rfl,Nat.add_sub_cancel_left]
@@ -139,7 +139,7 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 90) (hw : b+2*c+3*d ≤ 
   rw [raw,Nat.add_sub_of_le hi] at hh
   rwa [homogeneousComponent_eq_self (raw_hom ..)] at hh
 
-theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 90) (hw : b+2*c+3*d ≤ 37)
+theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 91) (hw : b+2*c+3*d ≤ 37)
     (hd : d ≤ 10) (hc : c+d ≤ 16) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(unitJet α).raw h a b c d) ∈ targets α m := by
   induction P using Polynomial.induction_on generalizing h with
@@ -158,14 +158,14 @@ theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 90) (hw : b+2*c+3*d ≤
     rw [he,map_add,map_smul]
     exact Submodule.add_mem _ (ih _) (Submodule.smul_mem _ _ (ih _))
 
-theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 90) (hw : b+2*c+3*d ≤ 37)
+theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 91) (hw : b+2*c+3*d ≤ 37)
     (hd : d ≤ 10) (hc : c+d ≤ 16) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(cc (Polynomial.C β)+lead α)^a*(xx 0)^b*(-xx 1)^c*(xx 2)^d) ∈
       targets α m := by
   rw [add_comm _ (lead α),add_pow,mul_sum,sum_mul,sum_mul,sum_mul,map_sum]
   refine Submodule.sum_mem _ fun i hi => ?_
   have hi' : i ≤ a := Nat.le_of_lt_succ (mem_range.mp hi)
-  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 90) hw hd hc
+  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 91) hw hd hc
     (by
       rcases htop with hl|hg
       · exact Or.inl (by omega)
@@ -200,7 +200,7 @@ def collect (k : Type) [Field k] (d n : ℕ) :=
 def heightSum (d n : ℕ) := ∑ x ∈ tiles,(n-d*x.degree)
 instance collect_finite : Module.Finite k (collect k d n) := Aster71.Contact.space_finite
 
-theorem collect_physical : collect k d n ≤ physical k 90 37 10 d n := by
+theorem collect_physical : collect k d n ≤ physical k 91 37 10 d n := by
   intro F hF
   apply series_mem.mpr
   intro x hx
@@ -214,10 +214,10 @@ theorem collected (α β : k) (m d n : ℕ) :
   exact Submodule.sum_mem _ fun x hx => mono_tile α β m (series_mem.mp hF x hx).1 _
 
 theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
-    heightSum d n ≤ Fintype.card ι * bill m + finrank k (vault pin msg m 90 37 10 d n) := by
+    heightSum d n ≤ Fintype.card ι * bill m + finrank k (vault pin msg m 91 37 10 d n) := by
   rw [show heightSum d n = finrank k (collect k d n) from (series_dim ..).symm]
   refine (simultaneous (P:=fun i => Image (pin i) m) (V:=collect k d n)
-    (W:=vault pin msg m 90 37 10 d n) (fun i => channel (pin i) (msg i) m)
+    (W:=vault pin msg m 91 37 10 d n) (fun i => channel (pin i) (msg i) m)
     (fun G hG he => mem_vault.mpr
       ⟨collect_physical hG,fun i => channel_ker.mp (LinearMap.mem_ker.mpr (he i))⟩)).trans ?_
   apply Nat.add_le_add_right
@@ -226,9 +226,9 @@ theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
     (Submodule.finrank_mono (collected ..)).trans (targets_bound ..)
 
 theorem pick_tile [Fintype ι] (pin msg : ι → k) (hh : Fintype.card ι * bill m < heightSum d n) :
-    ∃ F ∈ vault pin msg m 90 37 10 d n,F ≠ 0 := by
+    ∃ F ∈ vault pin msg m 91 37 10 d n,F ≠ 0 := by
   by_contra! he
-  have hz : vault pin msg m 90 37 10 d n = ⊥ :=
+  have hz : vault pin msg m 91 37 10 d n = ⊥ :=
     eq_bot_iff.mpr fun F hF => (Submodule.mem_bot _).mpr (he F hF)
   have ht := estimate pin msg m d n
   rw [hz,finrank_bot,Nat.add_zero] at ht
@@ -328,10 +328,10 @@ def baseFee (m b c d : ℕ) :=
   let f := 16-(c+d)
   let r := min (10-d) f
   let u := min (Aster71.Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  clippedRamp m (83-(b+c+d)) r f u
+  clippedRamp m (78-(b+c+d)) r f u
 
 theorem base_eq (m b c d : ℕ) :
-    baseFee m b c d = ∑ i ∈ range (83-(b+c+d)),Aster71.Tickets.Joint.fee 37 10 16 m i b c d := by
+    baseFee m b c d = ∑ i ∈ range (78-(b+c+d)),Aster71.Tickets.Joint.fee 37 10 16 m i b c d := by
   dsimp only [baseFee]
   rw [clipped_eq _ _ _ _ _ (min_le_right ..)]
   refine sum_congr rfl fun i _ => ?_
@@ -356,17 +356,23 @@ def chunk (extra : ExtraFn) (b c d n v l : ℕ) :=
 
 def clipped (base : ℕ → ℕ → ℕ → ℕ) (extra : ExtraFn) (b c d : ℕ) :=
   if c+d ≤ 16 then
-    base b c d + chunk extra b c d 83 28 5 +
-      chunk extra b c d 88 25 2 + chunk extra b c d 90 23 1
+    base b c d +
+      chunk extra b c d 78 35 2 +
+      chunk extra b c d 80 33 2 +
+      chunk extra b c d 82 31 2 +
+      chunk extra b c d 84 29 2 +
+      chunk extra b c d 86 27 2 +
+      chunk extra b c d 88 25 2 +
+      chunk extra b c d 90 23 2
   else 0
 
-def validSegment (n v l : ℕ) : Prop := v ≤ n ∧ 82 < n ∧ ∀ j<l, topCap (n+j) = v
+def validSegment (n v l : ℕ) : Prop := v ≤ n ∧ 77 < n ∧ ∀ j<l, topCap (n+j) = v
 def extendsRows (F : Shape → ℕ) (extra : ExtraFn) : Prop :=
   ∀ b c d n v l, validSegment n v l → b+c+d ≤ v →
     extra b c d n v l = ∑ j ∈ range l, F (vec (n-(b+c+d)+j) b c d)
 
 theorem count_rows (F : Shape → ℕ) (base : ℕ → ℕ → ℕ → ℕ) (extra : ExtraFn)
-    (hs : ∀ b c d, base b c d = ∑ i ∈ range (83-(b+c+d)),F (vec i b c d))
+    (hs : ∀ b c d, base b c d = ∑ i ∈ range (78-(b+c+d)),F (vec i b c d))
     (he : extendsRows F extra) :
     rows 37 10 (clipped base extra) = ∑ x ∈ tiles,F x := by
   rw [tiles,sum_filter]
@@ -394,19 +400,31 @@ theorem count_rows (F : Shape → ℕ) (base : ℕ → ℕ → ℕ → ℕ) (ext
       symm
       refine sum_eq_zero fun j hj => ?_
       rw [ite_eq_right (mt (cond j hj).mp hv)]
-    rw [show 90+1-(b+c+d)=90-(b+c+d)+1 by omega,sum_range_add,
+    rw [show 91+1-(b+c+d)=90-(b+c+d)+2 by omega,sum_range_add,
         show 90-(b+c+d)=88-(b+c+d)+2 by omega,sum_range_add,
-        show 88-(b+c+d)=83-(b+c+d)+5 by omega,sum_range_add]
-    refine congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add ?_ ?_) ?_) ?_
+        show 88-(b+c+d)=86-(b+c+d)+2 by omega,sum_range_add,
+        show 86-(b+c+d)=84-(b+c+d)+2 by omega,sum_range_add,
+        show 84-(b+c+d)=82-(b+c+d)+2 by omega,sum_range_add,
+        show 82-(b+c+d)=80-(b+c+d)+2 by omega,sum_range_add,
+        show 80-(b+c+d)=78-(b+c+d)+2 by omega,sum_range_add]
+    refine congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add (?_) ?_) ?_) ?_) ?_) ?_) ?_) ?_
     · rw [hs]
       refine sum_congr rfl fun i hi => ?_
       rw [mem_range] at hi
       rw [ite_eq_left (show headroom (i+b+c+d) (b+c+d) from Or.inl (by omega))]
-    · exact each 83 28 5 (by unfold validSegment;decide)
-    · rw [show 83-(b+c+d)+5=88-(b+c+d) by omega]
+    · exact each 78 35 2 (by unfold validSegment;decide)
+    · rw [show 78-(b+c+d)+2=80-(b+c+d) by omega]
+      exact each 80 33 2 (by unfold validSegment;decide)
+    · rw [show 78-(b+c+d)+2+2=82-(b+c+d) by omega]
+      exact each 82 31 2 (by unfold validSegment;decide)
+    · rw [show 78-(b+c+d)+2+2+2=84-(b+c+d) by omega]
+      exact each 84 29 2 (by unfold validSegment;decide)
+    · rw [show 78-(b+c+d)+2+2+2+2=86-(b+c+d) by omega]
+      exact each 86 27 2 (by unfold validSegment;decide)
+    · rw [show 78-(b+c+d)+2+2+2+2+2=88-(b+c+d) by omega]
       exact each 88 25 2 (by unfold validSegment;decide)
-    · rw [show 83-(b+c+d)+5+2=90-(b+c+d) by omega]
-      exact each 90 23 1 (by unfold validSegment;decide)
+    · rw [show 78-(b+c+d)+2+2+2+2+2+2=90-(b+c+d) by omega]
+      exact each 90 23 2 (by unfold validSegment;decide)
   simp only [hc,false_and,ite_false,sum_const_zero]
 
 def extraFee (m b c d n v l : ℕ) :=
@@ -436,7 +454,7 @@ theorem fee_rows (m : ℕ) : rows 37 10 (clipped (baseFee m) (extraFee m)) = bil
   omega
 
 theorem col_rows {p : ℕ} (hp : 0 < p) (q : ℕ) :
-    rows 37 10 (clipped (rowCols 82 p q) (extraCol p q)) = heightSum p q := by
+    rows 37 10 (clipped (rowCols 77 p q) (extraCol p q)) = heightSum p q := by
   refine count_rows _ _ _ ?_ ?_
   · intro b c d
     rw [rowCols,ramp_eq hp]

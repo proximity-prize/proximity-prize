@@ -1,36 +1,37 @@
--- Query7109
+-- Query7110
 import ProximityPrize.Benchmark.TargetLower
 
+set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-namespace Koala7109
+namespace Koala7110
 open ProximityPrize.Benchmark
 open scoped NNReal
 noncomputable section
 
-def radius : ℝ≥0 := claimedRadius 517 1618
+def radius : ℝ≥0 := claimedRadius 704 2203
 
-theorem admissible : claimedRadius 517 1618 ∈ Set.Ioo (0 : ℝ≥0) IRSProfile.minRelativeDistance := by
+theorem admissible : claimedRadius 704 2203 ∈ Set.Ioo (0 : ℝ≥0) IRSProfile.minRelativeDistance := by
   constructor <;> norm_num [claimedRadius, IRSProfile.minRelativeDistance]
 
-theorem errors : ⌊radius * 262144⌋₊ = 83762 := by
+theorem errors : ⌊radius * 262144⌋₊ = 83771 := by
   rw [Nat.floor_eq_iff zero_le]
   norm_num [radius, claimedRadius]
   rw [le_div_iff₀ (by positivity)]
   norm_num
 
-theorem threshold {s : ℕ} (h : 262144 * (1 - (radius : ℝ)) ≤ s) : 178382 ≤ s := by
-  have strict : (178381 : ℝ) < 262144 * (1 - (radius : ℝ)) := by
+theorem threshold {s : ℕ} (h : 262144 * (1 - (radius : ℝ)) ≤ s) : 178373 ≤ s := by
+  have strict : (178372 : ℝ) < 262144 * (1 - (radius : ℝ)) := by
     norm_num [radius, claimedRadius]
-  exact (show 178381 < s by exact_mod_cast strict.trans_le h)
+  exact (show 178372 < s by exact_mod_cast strict.trans_le h)
 
-theorem power : (1101 : ℕ) ^ 12800 * 2 ^ 7109 ≤ 1618 ^ 12800 := by decide +kernel
+theorem power : (1499 : ℕ) ^ 12800 * 2 ^ 7110 ≤ 2203 ^ 12800 := by decide +kernel
 
-theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 7109 := by
+theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 7110 := by
   have small : radius ≤ 1 := by
     unfold radius claimedRadius
     exact (div_le_one (by positivity)).mpr (by norm_num)
-  have diff : 1 - radius = (1101 : ℝ≥0) / 1618 := by
+  have diff : 1 - radius = (1499 : ℝ≥0) / 2203 := by
     apply NNReal.coe_injective
     rw [NNReal.coe_sub small]
     norm_num [radius, claimedRadius]
@@ -38,7 +39,7 @@ theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 710
   apply (NNReal.rpow_le_rpow_iff h).mp
   rw [claimedError, ← NNReal.rpow_mul, neg_mul, Nat.cast_ofNat, div_mul_cancel₀ _ (by norm_num),
       NNReal.rpow_neg, NNReal.rpow_natCast, ← one_div, diff]
-  change (((1101 : ℝ≥0) / 1618) ^ (128 : ℕ)) ^ (100 : ℝ) ≤ _
+  change (((1499 : ℝ≥0) / 2203) ^ (128 : ℕ)) ^ (100 : ℝ) ≤ _
   rw [show (100 : ℝ) = ((100 : ℕ) : ℝ) by norm_num, NNReal.rpow_natCast, ← pow_mul,
       div_pow, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
   have hp := Nat.cast_le (α := ℝ≥0) |>.mpr power
@@ -49,6 +50,6 @@ theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 710
 theorem from_reduction
     (h : ToyProblem.Impl.IRS.certifiedGammaError IRSProfile.totalDimension
       IRSProfile.interleaving IRSProfile.domain radius ≤ reductionTarget) :
-    ProtocolClaim 7109 517 1618 := ⟨admissible, h, query_score⟩
+    ProtocolClaim 7110 704 2203 := ⟨admissible, h, query_score⟩
 end
-end Koala7109
+end Koala7110
