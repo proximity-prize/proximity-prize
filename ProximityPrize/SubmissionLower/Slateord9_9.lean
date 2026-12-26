@@ -45,9 +45,9 @@ variable {p q : ℕ}
 variable {A U M L : ℕ}
 
 theorem TwinPlan.onInlet (src : Inlet ρ fam R E) (h : Rich fam jets R H n)
-    (fit : Fits fam 132054) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
+    (fit : Fits fam 132038) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
     ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178382 ≤ altitude 132054 H
+  by_cases ht : (H.totalDegree+Raw.index H)*178373 ≤ altitude 132038 H
   · exact False.elim (s.tall.sound.not_ge (Inlet.tall_cost h src ht le_rfl fit).le)
   obtain ⟨a,w,m,e,M,p,q,δ,hm,hg,hb,hM⟩ :=
     s.care _ (altitude_degree _ h.prime.ne_zero) (le_of_not_ge ht)
@@ -70,7 +70,7 @@ theorem TwinPlan.onInlet (src : Inlet ρ fam R E) (h : Rich fam jets R H n)
   obtain ⟨ha,hh⟩ := (physical_iff hp).mp hF
   obtain ⟨ht,hu⟩ := full_box.mp ha
   have hH := h.prime.ne_zero
-  have hf : altitude 132054 (H*F) < M*178382 := by
+  have hf : altitude 132038 (H*F) < M*178373 := by
     rw [altitude_mul hH h0]
     omega
   have had : accepts (grid ρ) (word ρ fam) M (H*F) := by
@@ -87,7 +87,7 @@ theorem TwinPlan.onInlet (src : Inlet ρ fam R E) (h : Rich fam jets R H n)
     omega
   intro z hz
   rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=46328) hz (fit z hz) (by decide)
+  exact sample_order (j:=0) (g:=46335) hz (fit z hz) (by decide)
     (by rw [mul_zero,add_zero];exact hf) had
 
 theorem trimmed_rich (g : Inlet ρ fam R E)

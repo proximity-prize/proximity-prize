@@ -293,8 +293,11 @@ theorem pair_deg :
     h.A.natDegree = h.pair_list.A.natDegree ∧ h.B.natDegree = h.pair_list.B.natDegree :=
   ⟨back_degree _ _ h.normalizer _,back_degree _ _ h.normalizer _⟩
 
-theorem fit (hx : x ≤ 36798) : Fit 131076 233408 h.num h.den := by
+theorem fit (hx : x ≤ 36796) : Fit 131076 233408 h.num h.den := by
   let g := b.lift ((baseMap φ).comp ι)
+  suffices h0 : Fit 131072 233404 h.num h.den by
+    refine ⟨h0.num.trans (by decide), h0.den.imp_right (fun hx => ?_)⟩
+    omega
   apply g.fitL.combine g.fitR h.A h.B
   · change b.a + h.A.natDegree ≤ _
     rw [h.pair_deg.1]
@@ -310,7 +313,7 @@ theorem fit (hx : x ≤ 36798) : Fit 131076 233408 h.num h.den := by
     omega
 
 theorem physical (hc : ∀ a,d (ι a) = 0) (hu : d u = 1)
-    (hf : ∀ i, nodeAt ι u i ≠ 0) (hn : 0 < n) (hx : x ≤ 36798) :
+    (hf : ∀ i, nodeAt ι u i ≠ 0) (hn : 0 < n) (hx : x ≤ 36796) :
     ListPhysical h.deriv (baseMap φ u) (φ (MvPolynomial.X M.value)) h.num h.den := by
   obtain ⟨ha,hb⟩ := h.constants hc hu
   have hq := h.unit hf hn

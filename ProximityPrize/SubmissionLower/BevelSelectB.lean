@@ -88,7 +88,7 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Basics b u₁ a w l e)
     (hs : Mixed b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤983) (he : e≤m)
+    (hd : d≤971) (he : e≤m)
     (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47311*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by

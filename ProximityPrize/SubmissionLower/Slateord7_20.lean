@@ -43,7 +43,7 @@ theorem Trace.wide_cap [CharP E 2130706433]
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
     (hmax : r.surface ≤ 74879) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 438)
+    (hs : v₀ ≤ s) (hv : 21 ≤ v₀) (hs' : s ≤ 438)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1800000)
     (ht : Tangent ((scalarMotion d R).differential d) G)
     (h₁ : (scalarMotion d R).Small B₀.S s) (h₂ : (scalarMotion d R).Small B₀.T v₀)

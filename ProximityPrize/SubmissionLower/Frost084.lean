@@ -599,13 +599,13 @@ structure Family where
   g : Decoders
   labels : Finset K
   count : 250500000000000000 = labels.card
-  mass : ∀ z ∈ labels, 178382 ≤ (marks r (g z)).card
+  mass : ∀ z ∈ labels, 178373 ≤ (marks r (g z)).card
   gap : ℕ
   low : 18969 ≤ gap
-  high : gap ≤ 20922
-  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 94619+2*gap
+  high : gap ≤ 20941
+  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 94601+2*gap
   inj : Set.InjOn g (labels : Set K)
-  tight : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 136462
+  tight : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 136482
 namespace Family
 variable (f : Family) {z y : K} {i : I}
 theorem distinct (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
@@ -616,15 +616,15 @@ theorem mem_hits : i ∈ f.hits z ↔ eval (P1.node i) (f.g z) = f.r i := by
   simp only [hits, marks, mem_filter, mem_univ, true_and]
 theorem mem_misses : i ∈ f.misses z ↔ eval (P1.node i) (f.g z) ≠ f.r i := by
   rw [misses, mem_compl, mem_hits]
-theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83762 := by
-  have hh : 178382 ≤ (f.hits z).card := f.mass z hz
+theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83771 := by
+  have hh : 178373 ≤ (f.hits z).card := f.mass z hz
   rw [misses, card_compl, IRSProfile.card_index]
   omega
 theorem choose_hits (hz : z ∈ f.labels) :
-    ∃ s ⊆ f.hits z, s.card = 178382 :=
+    ∃ s ⊆ f.hits z, s.card = 178373 :=
   exists_subset_card_eq (f.mass z hz)
 theorem pair_hits (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
-    (f.hits z ∩ f.hits y).card ≤ 136462 := by
+    (f.hits z ∩ f.hits y).card ≤ 136482 := by
   have h : (f.hits z ∩ f.hits y).card ≤ (f.g z - f.g y).natDegree := by
     apply Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero
       (sub_ne_zero.mpr (f.distinct hz hy hne)) P1.node.injective.injOn
@@ -667,7 +667,7 @@ theorem miss_ne (z : K) : f.missLoc z ≠ 0 := locator_ne _ _
 theorem miss_eval (z : K) (i : I) :
     eval (P1.node i) (f.missLoc z) = 0 ↔ i ∈ f.misses z :=
   locator_eval P1.node _ P1.node.injective i
-theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83762 := by
+theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83771 := by
   rw [missLoc, locator_degree]
   exact f.size_misses hz
 theorem interpolate (z : K) (i : I) :

@@ -144,7 +144,7 @@ open Aster71.Contact.Triple
 theorem Trace.fourth_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H=6) (hn : fourth H≠0)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) (M : ℕ) (hM : M≤9) :
-    (M-3)*178382+4*(131071+D.natDegree) ≤
+    (M-3)*178373+4*(131071+D.natDegree) ≤
       (∑ i,(M-μ i)) + altitude (131071+D.natDegree) H := by
   obtain ⟨hb,hw⟩ := flat_fourth hu.le (hh.toAtom.degree g.seed)
   have hd : ¬ H ∣ fourth H := by
@@ -161,7 +161,7 @@ theorem Trace.fourth_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hdeg := fourth_height ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz)) hne
   have hr := roots_bound (J:=J) (μ:=fun i => min (μ i) 9-3) (grid_inj ρ) hne
     (fun i hi => read_order (hs i hi) (fourth_drop hu.le (hp i).divides))
-  have hsum : (M-3)*178382 ≤ (∑ i∈J,(M-μ i)) + ∑ i∈J,(min (μ i) 9-3) := by
+  have hsum : (M-3)*178373 ≤ (∑ i∈J,(M-μ i)) + ∑ i∈J,(min (μ i) 9-3) := by
     rw [←hc,mul_comm (M-3),←smul_eq_mul,←sum_const,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by omega)
   have hfull := sum_le_univ_sum_of_nonneg (s:=J) (f:=fun i => M-μ i) (fun _ => Nat.zero_le _)

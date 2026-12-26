@@ -54,12 +54,12 @@ theorem section_tight {R : MvPolynomial (Fin 3) E} {n c : ℕ} (hr : R ≠ 0) (h
     sq_nonneg (c:ℚ),pow_nonneg h₀ 3,h₀]
 
 def SpanFits (v r : ℕ) (a b : ℚ) : Prop :=
-    (181 ≤ v ∧ 76990 ≤ r ∧ b ≤ 15540*a) ∨
-    (175 ≤ v ∧ 77060 ≤ r ∧ b ≤ 15050*a) ∨
-    (165 ≤ v ∧ 77360 ≤ r ∧ b ≤ 13230*a) ∨
+    (181 ≤ v ∧ 75054 ≤ r ∧ b ≤ 900*a) ∨
+    (175 ≤ v ∧ 75054 ≤ r ∧ b ≤ 900*a) ∨
+    (165 ≤ v ∧ 75054 ≤ r ∧ b ≤ 900*a) ∨
     (97 ≤ v ∧ 79400 ≤ r ∧ b ≤ 7400*a) ∨
     (55 ≤ v ∧ 82300 ≤ r ∧ b ≤ 4450*a) ∨
-    (25 ≤ v ∧ 89800 ≤ r ∧ b ≤ 2225*a)
+    (21 ≤ v ∧ 81000 ≤ r ∧ b ≤ 640*a)
 
 theorem sweep_window {a b : ℚ} {m : ℕ}
     (ha : 0 < a) (ha' : a ≤ 1800000) (hm : a ≤ 220*m)
@@ -67,96 +67,62 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
     ∃ n c k j : ℕ, 2*n ≤ k*v ∧ k+j ≤ r ∧ j ≤ 37000 ∧ c ≤ m ∧ c ≤ n/4 ∧
       (n:ℚ)*a < j*b ∧ ((n:ℚ)*b+1 < c*(n:ℚ)^2/3 ∨
         c ≤ n/100 ∧ (n:ℚ)*b+1 < 99*c*(n:ℚ)^2/200) := by
-  have hmin : 76990 ≤ r := by rcases hx with h|h|h|h|h|h <;> omega
-  by_cases hhi : 900*a ≤ b
+  have hmin : 75054 ≤ r := by rcases hx with h|h|h|h|h|h <;> omega
+  by_cases hhi : 640*a < b
   · rcases hx with ⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩
-    · by_cases hmid : 11400*a ≤ b
-      · refine ⟨6908000,min m 69080,76340,610,by omega,by omega,by decide,
-          min_le_left _ _,by omega,?_,?_⟩
-        · push_cast;linarith
-        right
-        refine ⟨by omega,?_⟩
-        rcases le_total m 69080 with h|h
-        · rw [min_eq_left h];push_cast;linarith
-        rw [min_eq_right h];push_cast;linarith
-      refine ⟨5100000,min m 51000,58500,5700,by omega,by omega,by decide,
+    · refine ⟨1000000,min m 10000,13000,1600,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
       refine ⟨by omega,?_⟩
-      rcases le_total m 51000 with h|h
+      rcases le_total m 10000 with h|h
       · rw [min_eq_left h];push_cast;linarith
       rw [min_eq_right h];push_cast;linarith
-    · by_cases hmid : 11400*a ≤ b
-      · refine ⟨6690000,min m 66900,76470,590,by omega,by omega,by decide,
-          min_le_left _ _,by omega,?_,?_⟩
-        · push_cast;linarith
-        right
-        refine ⟨by omega,?_⟩
-        rcases le_total m 66900 with h|h
-        · rw [min_eq_left h];push_cast;linarith
-        rw [min_eq_right h];push_cast;linarith
-      refine ⟨5100000,min m 51000,58500,5700,by omega,by omega,by decide,
+    · refine ⟨1000000,min m 10000,13000,1600,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
       refine ⟨by omega,?_⟩
-      rcases le_total m 51000 with h|h
+      rcases le_total m 10000 with h|h
       · rw [min_eq_left h];push_cast;linarith
       rw [min_eq_right h];push_cast;linarith
-    · by_cases hmid : 2300*a ≤ b
-      · refine ⟨6140000,min m 61400,74500,2700,by omega,by omega,by decide,
-          min_le_left _ _,by omega,?_,?_⟩
-        · push_cast;linarith
-        right
-        refine ⟨by omega,?_⟩
-        rcases le_total m 61400 with h|h
-        · rw [min_eq_left h];push_cast;linarith
-        rw [min_eq_right h];push_cast;linarith
-      refine ⟨1440000,min m 14400,17500,1601,by omega,by omega,by decide,
+    · refine ⟨1000000,min m 10000,13000,1600,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
       refine ⟨by omega,?_⟩
-      rcases le_total m 14400 with h|h
+      rcases le_total m 10000 with h|h
       · rw [min_eq_left h];push_cast;linarith
       rw [min_eq_right h];push_cast;linarith
-    · refine ⟨3640000,min m 36400,75100,4100,by omega,by omega,by decide,
+    · refine ⟨3500000,min m 35000,72200,5600,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
       refine ⟨by omega,?_⟩
-      rcases le_total m 36400 with h|h
+      rcases le_total m 35000 with h|h
       · rw [min_eq_left h];push_cast;linarith
       rw [min_eq_right h];push_cast;linarith
-    · refine ⟨2190000,min m 21900,79700,2500,by omega,by omega,by decide,
+    · refine ⟨2100000,min m 21000,76500,3300,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
       refine ⟨by omega,?_⟩
-      rcases le_total m 21900 with h|h
+      rcases le_total m 21000 with h|h
       · rw [min_eq_left h];push_cast;linarith
       rw [min_eq_right h];push_cast;linarith
-    · refine ⟨1100000,min m 11000,88000,1300,by omega,by omega,by decide,
-        min_le_left _ _,by omega,?_,?_⟩
-      · push_cast;linarith
-      right
-      refine ⟨by omega,?_⟩
-      rcases le_total m 11000 with h|h
-      · rw [min_eq_left h];push_cast;linarith
-      rw [min_eq_right h];push_cast;linarith
-  let t := min 160000 ⌊9000*b/a⌋₊
-  have ht : t ≤ 160000 := min_le_left _ _
+    · linarith
+  let t := min 110000 ⌊9000*b/a⌋₊
+  have ht : t ≤ 110000 := min_le_left _ _
   have hta : (t:ℚ)*a ≤ 9000*b :=
     (le_div_iff₀ ha).mp ((Nat.cast_le.mpr (min_le_right _ _)).trans
       (Nat.floor_le (by have : 0 < b := (by linarith); positivity)))
   have hlo : 199 ≤ (t:ℚ) := by
     have hh : (199:ℚ) ≤ 9000*b/a := (le_div_iff₀ ha).mpr (by linarith)
-    exact_mod_cast (le_min (by decide : 199 ≤ 160000) (Nat.le_floor hh))
+    exact_mod_cast (le_min (by decide : 199 ≤ 110000) (Nat.le_floor hh))
   have hm' : 3*b+3 < 4*(t:ℚ)*m ∧ 3*b+3 < 4*(t:ℚ)*t := by
     have hx := mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg (α:=ℚ) t)
-    rcases le_total 160000 ⌊9000*b/a⌋₊ with hh|hh
-    · have he : (t:ℚ) = 160000 := by rw [show t = 160000 from min_eq_left hh];norm_num
+    rcases le_total 110000 ⌊9000*b/a⌋₊ with hh|hh
+    · have he : (t:ℚ) = 110000 := by rw [show t = 110000 from min_eq_left hh];norm_num
       rw [he] at hx ⊢
       constructor <;> linarith
     have hh' := (div_lt_iff₀ ha).mp (Nat.lt_floor_add_one (9000*b/a))
@@ -166,12 +132,12 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
     constructor <;> linarith
   refine ⟨4*t,min m t,r-37000,37000,?_,by omega,by decide,min_le_left _ _,by omega,?_,?_⟩
   · rcases hx with ⟨h₁,h₂,_⟩|⟨h₁,h₂,_⟩|⟨h₁,h₂,_⟩|⟨h₁,h₂,_⟩|⟨h₁,h₂,_⟩|⟨h₁,h₂,_⟩
-    · exact le_trans (by omega : 2*(4*t) ≤ 39990*181) (Nat.mul_le_mul (by omega) h₁)
-    · exact le_trans (by omega : 2*(4*t) ≤ 40060*175) (Nat.mul_le_mul (by omega) h₁)
-    · exact le_trans (by omega : 2*(4*t) ≤ 40360*165) (Nat.mul_le_mul (by omega) h₁)
+    · exact le_trans (by omega : 2*(4*t) ≤ 38054*181) (Nat.mul_le_mul (by omega) h₁)
+    · exact le_trans (by omega : 2*(4*t) ≤ 38054*175) (Nat.mul_le_mul (by omega) h₁)
+    · exact le_trans (by omega : 2*(4*t) ≤ 38054*165) (Nat.mul_le_mul (by omega) h₁)
     · exact le_trans (by omega : 2*(4*t) ≤ 42400*97) (Nat.mul_le_mul (by omega) h₁)
     · exact le_trans (by omega : 2*(4*t) ≤ 45300*55) (Nat.mul_le_mul (by omega) h₁)
-    exact le_trans (by omega : 2*(4*t) ≤ 52800*25) (Nat.mul_le_mul (by omega) h₁)
+    exact le_trans (by omega : 2*(4*t) ≤ 44000*21) (Nat.mul_le_mul (by omega) h₁)
   · push_cast; linarith
   left
   have hc : 3*b+3 < 4*(t:ℚ)*(min m t:ℕ) := by

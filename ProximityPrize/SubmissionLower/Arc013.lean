@@ -678,12 +678,12 @@ theorem at_regular (hM : M.Regular d x) (hd : π M.D ≠ 0)
       (MvPolynomial.eval x M.D)^i * w.coeff i)
     (hc : CoveredRows (RingHom.ker π) x M d w n)
     (h : ∀ i<n,π (p.coeff i) = ((q.map π)*unwind π M.D (M.flow d) n).coeff i)
-    (hp : p.natDegree ≤ 234388) (hq : q.natDegree ≤ 102332) (hw' : w.natDegree ≤ 132054)
+    (hp : p.natDegree ≤ 234388) (hq : q.natDegree ≤ 102332) (hw' : w.natDegree ≤ 132038)
     (hn : 234388 < n) :
     LocalData (RingHom.ker π) x p q w (M.D^n) (rawError M d w n) n := by
   refine ⟨hq,?_,by omega,?_,rawError_zero hw,hc.enough,fun i hi =>
     cleared_convolution hd w i hi (h i hi)⟩
-  · have h' : (w.map (MvPolynomial.C (σ:=σ))).natDegree ≤ 132054 := (natDegree_map_le ..).trans hw'
+  · have h' : (w.map (MvPolynomial.C (σ:=σ))).natDegree ≤ 132038 := (natDegree_map_le ..).trans hw'
     exact (natDegree_sub_le ..).trans_lt (max_lt (hp.trans_lt hn)
       ((natDegree_mul_le ..).trans_lt (by omega)))
   · rw [map_pow]
@@ -929,7 +929,7 @@ theorem sites {a₀ : Fin 4} (h : LiftsPair π p q r.tp r.tq c₀)
     (translated_derivative hjet.constant hjet.unit (f.g z)) hjet.char
   have ho := r.orbit.covers hjet.char (by omega : 4 ≤ n) (hx _ hz)
     (hreg z hz).unit hw (hsee _ hz)
-  have hw' : (translate ρ v (f.g z)).natDegree ≤ 132054 := by
+  have hw' : (translate ρ v (f.g z)).natDegree ≤ 132038 := by
     rw [translate,natDegree_taylor]
     exact (natDegree_map_le ..).trans (f.degree (hjet.inside hz))
   exact ⟨_,_,at_regular (hreg z hz) r.orbit.denom hw ho (r.lifted_contact h) hp hq hw' hn⟩

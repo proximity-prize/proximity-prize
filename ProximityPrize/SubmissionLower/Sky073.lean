@@ -508,8 +508,8 @@ open Axis
 namespace Stage
 variable (d : Stage)
 def Motion (a m n j x : ℕ) : Prop :=
-  m ≤ sites ∧ n ≤ x ∧ x ≤ 131073+j ∧ x ≤ n+5391+2*a ∧
-    m+j+n ≤ d₀+5391+2*a+2*x
+  m ≤ sites ∧ n ≤ x ∧ x ≤ 131073+j ∧ x ≤ n+5411+2*a ∧
+    m+j+n ≤ d₀+5411+2*a+2*x
 def Valid : Prop :=
   ∀ (a m n j t x h : ℕ),
     d.lo ≤ j → j ≤ d.hi → a ≤ 21100 → Motion a m n j x → t+j = n →
@@ -521,7 +521,7 @@ theorem lower_bound (q : I → ℕ) (a : ℕ) :
   omega
 theorem motion {a m n j x b : ℕ} (hm : m ≤ sites) (hn : n ≤ x)
     (ho : d₀+3*x < m+j+n+n)
-    (hb : b ≤ a+5391) (hr : m+j+n ≤ d₀+b+a+2*x) :
+    (hb : b ≤ a+5411) (hr : m+j+n ≤ d₀+b+a+2*x) :
     Motion a m n j x := by
   unfold Motion
   unfold sites d₀ at *
@@ -1375,7 +1375,7 @@ theorem motionShared_match : motionShared.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionShared_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+953 ≤ b) (hb' : b ≤ a+5391)
+    (hb : a+953 ≤ b) (hb' : b ≤ a+5411)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < m+j+n+n) (hi : 2*m+n+2*j ≤ 3*d₀+2*x+3*a+b)
     (hh : motionShared.m*target+motionShared.u*j+motionShared.l*t+motionShared.k*a ≤

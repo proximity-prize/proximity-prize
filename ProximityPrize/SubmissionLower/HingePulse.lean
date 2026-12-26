@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.BevelGrid
 import ProximityPrize.SubmissionLower.HingeShift
 import ProximityPrize.SubmissionLower.BevelExact
+import ProximityPrize.SubmissionLower.JetPick
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2100000
@@ -125,32 +126,29 @@ variable {p q : ℕ}
 structure Launch (ρ : K →+* k) (fam : Family) (F : Form k) (E : Type) [Field E]
     [Algebra (Polynomial k) E] : Prop where
   ne : F ≠ 0
-  low : F.totalDegree ≤ 217
+  low : F.totalDegree ≤ 220
   thin : Raw.index F ≤ 93
-  head : altitude 132042 F < 161*178382
+  head : altitude 0 F ≤ 163*178373+186
   vanishes : ∀ z ∈ fam.labels,eval (fieldJet E ρ fam z) (MvPolynomial.map (algebraMap (Polynomial k) E) F) = 0
 
-theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132042) :
+open JointSeed.Entry in
+theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132034) :
     ∃ F : Form k,Launch ρ fam F E := by
-  obtain ⟨F,hF,hn⟩ := JointSeed.Entry.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
-  obtain ⟨hp,ha⟩ := mem_vault.mp hF
-  obtain ⟨hb,hh⟩ := (physical_iff (by decide)).mp hp
-  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 26 ≤ 93) hb)
-  refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_⟩⟩
-  rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=46340) hz (fit z hz) (by decide)
-    (by rw [mul_zero,add_zero];exact hh) ha
-
-theorem Launch.higher (h : Launch ρ fam F E) : altitude 132054 F < 163*178382 := by
-  suffices altitude 132054 F ≤ 163*178382-1 by omega
-  apply altitude_iff.mpr
-  intro i hi
-  have he := ceiling 132042 F i hi
-  have hh := h.head
-  omega
+  obtain ⟨F,hF,hn,ha⟩ := JointSeed.Entry.pick_tile (m:=163) (n:=163*178373) (d:=132034) (grid ρ) (word ρ fam) (by
+    rw [IRSProfile.card_index,JointSeed.Entry.surplus]
+    exact Nat.lt_add_of_pos_right (by decide))
+  obtain ⟨hd,hi⟩ := JointSeed.Entry.frame_box hF
+  refine ⟨F,⟨hn,hd,hi,JointSeed.Entry.frame_height hF,fun z hz => ?_⟩⟩
+  obtain ⟨J,hJ,hits⟩ := chosen ρ fam hz
+  have hp : (fam.g z).natDegree ≤ 132034 := (fit z hz).trans (by decide)
+  have he := JointSeed.Entry.entry_zero (grid_inj ρ) hJ ((Polynomial.natDegree_map_le ..).trans hp)
+    hits hF ha
+  rw [eval_map]
+  change eval₂ ν (ν ∘ state ((fam.g z).map ρ)) F = 0
+  rw [←eval₂_comp,he,map_zero]
 
 theorem Launch.first (h : Launch ρ fam F E) (hc : fam.labels.card = 250700000000000000)
-    (fit : Fits fam 132042) (g : Concrete k fam jets) :
+    (fit : Fits fam 132034) (g : Concrete k fam jets) :
     ∃ H, Atom F H ∧ (Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) ∧
       primary.price (Raw.index H) < (hits fam jets H).card := by
   by_contra! no
@@ -169,8 +167,8 @@ theorem Launch.first (h : Launch ρ fam F E) (hc : fam.labels.card = 25070000000
     have hq := fun x hx => (site_mem.mp (show x ∈ sites fam jets 1 H from hx)).1.2
     have hx := (degree_factor h.ne hH.divides).trans h.low
     have hi := (index_factor h.ne hH.divides).trans h.thin
-    have hu : PolyBox k (161*178382) (toE H) :=
-      polyBox_map (altitude_iff.mp ((altitude_factors _ h.ne hH.divides).trans h.head.le))
+    have hu : PolyBox k (163*178373+186) (toE H) :=
+      polyBox_map (altitude_iff.mp ((altitude_factors 0 h.ne hH.divides).trans h.head))
     obtain ⟨hf,ha,_⟩ := PassfocusOnly.valid.focus g hg.incidence hd.prior hq hg.positive
       (by change H.totalDegree+0≤220;omega) (by change Raw.index H+0≤95;omega)
       hu (by decide) hg.large.le
