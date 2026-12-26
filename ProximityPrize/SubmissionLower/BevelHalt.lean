@@ -6,6 +6,7 @@ import ProximityPrize.SubmissionLower.Slateord5_16
 import ProximityPrize.SubmissionLower.BevelSelectB
 import ProximityPrize.SubmissionLower.BevelSelectD
 import ProximityPrize.SubmissionLower.BevelSelectM
+set_option linter.all false
 section BevelHaltProof
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -74,13 +75,13 @@ theorem Trace.haltB (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
     (hp : PlanB H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
+  have hd : d≤132038 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178373 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
   obtain ⟨L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := Bevel.choose_funds hfund
-    τ.short (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
+    (τ.short.trans (show 963 ≤ 971 by decide)) (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
   have hq := (Banner.width_bound (toE H)).trans hh.full.index.le
   obtain ⟨r,hr,hs⟩ := p.supply _ (full_width hh hu) hq
   obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
@@ -90,7 +91,7 @@ theorem Trace.haltB (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index hφ hF hr
   obtain ⟨table⟩ := g.table
   exact rejectB hh.full table hh.large hh.band (hh.toAtom.short g.seed) hh.mixed hφ hf
-    ρ h₀ hroof p.toBasics (hs n hn) τ.short he
+    ρ h₀ hroof p.toBasics (hs n hn) (τ.short.trans (show 963 ≤ 971 by decide)) he
     (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
 
 
@@ -99,13 +100,13 @@ theorem Trace.haltC (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
     (hp : Bevel.PlanC H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
+  have hd : d≤132038 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178373 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,z₀,l,d₀,c,p,hfund⟩ := hp
   obtain ⟨L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := Bevel.choose_funds hfund
-    τ.short (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
+    (τ.short.trans (show 963 ≤ 971 by decide)) (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
   obtain ⟨r,hr,hs⟩ := p.supply
   have hq : Banner.width (toE H)=Raw.index H := (top_width htop hu₆).trans hu₆.symm
   have hr' : ∑ t ∈ range (w+1), Clipped.incrementC a w z₀ H.totalDegree (Raw.index H) (Banner.width (toE H)) t*r t ≤ c := by
@@ -116,7 +117,7 @@ theorem Trace.haltC (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index hφ hF hr'
   obtain ⟨table⟩ := g.table
   exact rejectB hh.full table hh.large hh.band (hh.toAtom.short g.seed) hh.mixed hφ hf
-    ρ h₀ hroof p.toBasics (by rw [hq]; exact hs n hn) τ.short he
+    ρ h₀ hroof p.toBasics (by rw [hq]; exact hs n hn) (τ.short.trans (show 963 ≤ 971 by decide)) he
     (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
 
 
@@ -125,13 +126,13 @@ theorem Trace.haltD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
     (hpair : DoubleCut.topPair H=r₂) (hp : PlanD H.totalDegree (Raw.index H) r₂) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
+  have hd : d≤132038 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178373 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hfund⟩ := hp
   obtain ⟨L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := Bevel.choose_funds hfund
-    τ.short (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
+    (τ.short.trans (show 963 ≤ 971 by decide)) (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
   have hq := DoubleCut.span_width (E:=E) htop hu₆ hpair
   obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
   have ho : OrderedD H.totalDegree a w z₀ p₀ r₂ := by
@@ -148,7 +149,7 @@ theorem Trace.haltD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index hφ hF hr'
   obtain ⟨table⟩ := g.table
   exact rejectD hh.full table hh.large hh.band (hh.toAtom.short g.seed) hφ hf
-    ρ h₀ hroof hq hu₆ p (hs n hn) τ.short he
+    ρ h₀ hroof hq hu₆ p (hs n hn) (τ.short.trans (show 963 ≤ 971 by decide)) he
     (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
 
 
@@ -157,13 +158,13 @@ theorem Trace.haltM (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight (toE H) ≤ 1)
     (hmix : pderiv 2 (pderiv 3 (toE H))≠0) (hp : PlanM H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
+  have hd : d≤132038 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178373 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
   obtain ⟨L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := Bevel.choose_funds hfund
-    τ.short (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
+    (τ.short.trans (show 963 ≤ 971 by decide)) (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
   have hq : Banner.widthLin (toE H) ≤ 3 := by
     refine Koala73.Loom.cap_equiv.mpr fun x hx => ?_
     have h₁ : Contact.ord x≤6 := (Koala73.Loom.highest Fin.val (toE H) _ hx).trans
@@ -183,7 +184,7 @@ theorem Trace.haltM (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index hφ hF (by rw [hw];exact hr)
   obtain ⟨table⟩ := g.table
   exact rejectM hh.full table hh.large hh.band (hh.toAtom.short g.seed) pay htop hmix hw hφ hf
-    ρ h₀ hroof p.toBasics (hs n hn) τ.short he
+    ρ h₀ hroof p.toBasics (hs n hn) (τ.short.trans (show 963 ≤ 971 by decide)) he
     (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
 
 

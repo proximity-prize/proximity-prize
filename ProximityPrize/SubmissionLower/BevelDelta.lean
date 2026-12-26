@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.BevelCount
+set_option linter.all false
 
 set_option linter.unusedSectionVars false
 section

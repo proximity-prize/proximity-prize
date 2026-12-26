@@ -29,6 +29,7 @@ import Mathlib.Data.Finset.Union
 import Mathlib.Algebra.Field.Subfield.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+set_option linter.all false
 
 set_option Elab.async true
 

@@ -1,6 +1,7 @@
 -- SpotCoverage
 import ProximityPrize.SubmissionLower.Slateord7_14
 import ProximityPrize.SubmissionLower.Slateord5_16
+set_option linter.all false
 
 
 set_option linter.unusedSectionVars false
@@ -26,18 +27,18 @@ variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
 
 open Banner
 variable {k i' h' k' : ℕ}
-theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤975) :
+theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤971) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178382-(131071+h)≤j+178382-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178373-(131071+h)≤j+178373-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
-theorem lower_line (hh : h≤975) (hline : OnLine p q 0 h 975) (hi : i=131071*b ∨ 132046*b≤ i) :
-    OnLine p q i (max i ((131071+h)*b)) (max i (132046*b)) := by
+theorem lower_line (hh : h≤971) (hline : OnLine p q 0 h 971) (hi : i=131071*b ∨ 132042*b≤ i) :
+    OnLine p q i (max i ((131071+h)*b)) (max i (132042*b)) := by
   rcases hi with hi|hi
   · rw [hi,max_eq_right (Nat.mul_le_mul_right b (Nat.le_add_right ..)),
-      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132046))]
+      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132042))]
     exact ((OnLine.fixed p q 131071).add hline).right b
-  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132046 by omega)).trans hi
+  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132042 by omega)).trans hi
     rw [max_eq_left hx,max_eq_left hi]
     exact OnLine.fixed ..
 
@@ -62,10 +63,10 @@ theorem GoodB.linear (hp : 0<p+q)
   exact hr.below.strict hs hp h₀ h₁
 
 theorem GoodB.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132046*b≤ i) (hj : max i (132046*b)≤j)
-    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132046*b)) 975)
-    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 975)
-    (hh : h≤975) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132042*b≤ i) (hj : max i (132042*b)≤j)
+    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132042*b)) 971)
+    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 971)
+    (hh : h≤971) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -186,16 +187,17 @@ structure Ticket where
 def Ticket.check (b u a w z q₀ t₀ r₀ l d c g₀ g₁ i : ℕ) (x : Ticket) :=
   let L₀ := a+w-x.trim
   let L₁ := b+g₁
+  let newC := quickPrice b u a w z q₀ t₀ r₀ L₀ L₁ c
   let m := x.depth
   let e := x.scale
   let j := x.top
   let δ := x.charge
   decide (a≤l ∧ a≤L₀ ∧ a-b≤L₀-L₁ ∧ (g₀=g₁ ∨ a-b+(w-u)≤L₀-L₁)) &&
   ready a w z q₀ L₀ && ready (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) &&
-  decide (d≤e ∧ (i=131071*b ∨ 132046*b≤ i) ∧ max i (132046*b)≤j ∧
-    e*(j+178382-131071)+j+131071*(a-b)≤m*178382) &&
-    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132046*b)) 975 &&
-    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 975 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132042*b≤ i) ∧ max i (132042*b)≤j ∧
+    e*(j+178373-131071)+j+131071*(a-b)≤m*178373) &&
+    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ newC i 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ newC (max i (132042*b)) 971 &&
+    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ newC j 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ newC j 971 &&
     slideTest b u a w z q₀ L₀ t₀ r₀ L₁ m e δ x.slope x.weight x.refund j
 
 
@@ -205,7 +207,7 @@ def FundsB (b u a w z q₀ t₀ r₀ l d c g L h : ℕ) :=
 
 theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
     (hx : x.check b u a w z q₀ t₀ r₀ l d c g₀ g₁ i=true)
-    (hh : h≤975) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
+    (hh : h≤971) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
     FundsB b u a w z q₀ t₀ r₀ l d c g L h := by
   rcases x with ⟨m,e,j,δ,Y₀,M,V,C⟩
   simp only [check,Bool.and_eq_true,decide_eq_true_eq] at hx
@@ -216,15 +218,15 @@ theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178382-(131071+h)≤j+178382-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178373-(131071+h)≤j+178373-131071 by omega)
     unfold limitAt
     omega
   exact ⟨a+w-Y₀,b+g₁,m,e,δ,Nat.add_le_add_left hg' _,hg₁.imp_left
     (fun h => congrArg (b+·) (by omega : g=g₁)),he,Spot.allowed_down ha hr hh,
     slide_sound hm hr,hL,hL₀,hL₁,hw,
-    Spot.GoodB.trapezoid ha hi hj (Spot.corner_soundB hM hN hF hG h₀)
+    by rw [price_exact hM hN hF hG]; exact (Spot.GoodB.trapezoid ha hi hj (Spot.corner_soundB hM hN hF hG h₀)
       (Spot.corner_soundB hM hN hF hG h₁) (Spot.corner_soundB hM hN hF hG h₂)
-      (Spot.corner_soundB hM hN hF hG h₃) hh hl hr hd⟩
+      (Spot.corner_soundB hM hN hF hG h₃) hh hl hr hd)⟩
 
 end Aster71.Bevel.Spot
 end
@@ -255,7 +257,7 @@ variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
 variable {g₀ g₁ g₂ i' : ℕ}
 
 def Coverage (b u a w z q₀ t₀ r₀ l d c i j g₀ g₁ : ℕ) :=
-  ∀ h L g,h≤975 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
+  ∀ h L g,h≤971 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
     FundsB b u a w z q₀ t₀ r₀ l d c g L h
 
 def pack (b u a w z q₀ t₀ r₀ l d c g₀ g₁ j : ℕ) : ℕ → List Ticket → Bool
@@ -295,10 +297,10 @@ theorem Coverage.stack (h₀ : Coverage b u a w z q₀ t₀ r₀ l d c i j g₀ 
   exact h₁ h L g hh hd hl hr he hk
 
 def MapReady (b u a w z q₀ t₀ r₀ l d c : ℕ) :=
-  Coverage b u a w z q₀ t₀ r₀ l d c (131071*b) ((b+u)*178382+1) 0 u
+  Coverage b u a w z q₀ t₀ r₀ l d c (131071*b) ((b+u)*178373+1) 0 u
 
 theorem choose_funds (hm : MapReady b u a w z q₀ t₀ r₀ l d c)
-    (hh : h≤975) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178382) (H : Form k)
+    (hh : h≤971) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178373) (H : Form k)
     (hb : H.totalDegree=b) (hu : Raw.index H=u) :
     ∃ L₀ L₁ m e δ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d≤e ∧
       allowed (131071+h) L m e ∧ Flexible b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c := by

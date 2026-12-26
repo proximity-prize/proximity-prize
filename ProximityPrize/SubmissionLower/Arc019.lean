@@ -1,5 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc018
+set_option linter.all false
 
 set_option Elab.async true
 section
@@ -911,9 +912,9 @@ theorem triangle (F : ℕ → ℕ → ℚ) (hF : ∀ i j,0 ≤ F i j) (N : ℕ) 
     (fun x _ _ => hF _ _)
 
 theorem triangle_trim (F : ℕ → ℕ → ℚ) (hF : ∀ i j,0 ≤ F i j)
-    (N R : ℕ) (hn : N ≤ 144500) :
+    (N R : ℕ) (hn : N ≤ 1440000) :
     (∑ j ∈ range N, ∑ i ∈ range (min (j+1) R), F i (j+1)) ≤
-      ∑ i ∈ range R, ∑ x ∈ range 144500, F i (i+x+1) := by
+      ∑ i ∈ range R, ∑ x ∈ range 1440000, F i (i+x+1) := by
   have hh (j) (_ : j ∈ range N) :
       (∑ i ∈ range (min (j+1) R),F i (j+1)) =
       ∑ i ∈ range R, if i < j+1 then F i (j+1) else 0 := by
@@ -939,7 +940,7 @@ def row (h k c Z₀ d : ℚ) (N e i : ℕ) :=
   ∑ x ∈ range N,cell h k c Z₀ d e i (i+x+1)
 
 def bill (h k c Z₀ d : ℚ) (N e : ℕ) :=
-  ∑ i ∈ range N,row h k c Z₀ d 144500 e i
+  ∑ i ∈ range N,row h k c Z₀ d 1440000 e i
 
 def occupancy (a w b u r t z N : ℕ) :=
   ∑ j ∈ range N,roomAt a w b u r t z (j+1)
@@ -1223,7 +1224,7 @@ theorem bill_centered (he : 1 ≤ e) (hc : 0 ≤ c) (hd : 0 < d)
     bill h k c z d N e ≤
       ((e:ℚ)-1)*premium h z (k+c) N + basic h z (k+c) (c+d) N * (c+d)/(c+e*d) := by
   have hq : 0 < c+e*d := by positivity
-  refine (sum_le_sum (s:=range N) (fun i _ => row_centered he hc hd h k z 144500 i)).trans_eq ?_
+  refine (sum_le_sum (s:=range N) (fun i _ => row_centered he hc hd h k z 1440000 i)).trans_eq ?_
   simp only [sum_add_distrib,←sum_div,mul_assoc ((e:ℚ)-1),←mul_sum]
   rw [moment hk]
   unfold basic gross premium
@@ -1239,7 +1240,7 @@ theorem bill_split (he : 1 ≤ e) (hc : 0 < c) (hd : 0 < d)
     bill h k c z d N e ≤
       gross h z (k+c) N / c - e*d*gross h z (k+e*c) N/(c*(c+e*d)) := by
   have hq : 0 < c+e*d := by positivity
-  refine (sum_le_sum (s:=range N) (fun i _ => row_split he hc hd hh k z 144500 i)).trans_eq ?_
+  refine (sum_le_sum (s:=range N) (fun i _ => row_split he hc hd hh k z 1440000 i)).trans_eq ?_
   rw [sum_sub_distrib,←sum_div,←sum_div,←mul_sum]
   unfold gross
   rw [show (∑ i ∈ range N,fourth (z-i*(k+c)))=powers z (k+c) N 4 from rfl,
@@ -1456,7 +1457,7 @@ def meanCell {J : Type} (h k c z d : ℚ) (S : Finset J) (w : J → ℕ) (i j : 
   scaled h (z-i*k-j*c-d*meanDebt S w i j)
 
 def meanBill {J : Type} (h k c z d : ℚ) (N : ℕ) (S : Finset J) (w : J → ℕ) :=
-  ∑ i ∈ range N,∑ j ∈ range 144500,meanCell h k c z d S w i (i+j+1)
+  ∑ i ∈ range N,∑ j ∈ range 1440000,meanCell h k c z d S w i (i+j+1)
 
 theorem mean_bill_le {J : Type} (S : Finset J) (w : J → ℕ) (hS : S.Nonempty)
     (h k c z d : ℚ) (N : ℕ) :
@@ -1608,7 +1609,7 @@ theorem layer [Infinite E] {L : ℕ} (hl : 0 < L) (hb : L ≤ b)
   rw [hdens,le_div_iff₀ (by positivity),mul_comm]
   exact hd.residual_bound hm hp (h.proper j hj) hS hD i
 
-theorem account [Infinite E] {L : ℕ} (hl : 0 < L) (hb : L ≤ b) (hn : N ≤ 144500)
+theorem account [Infinite E] {L : ℕ} (hl : 0 < L) (hb : L ≤ b) (hn : N ≤ 1440000)
     (hd : Tested B H b u l S y e f κ)
     (hp : Prior D T y a w r t z) (hS : S ⊆ T) (hD : ∀ x ∈ S,eval (y x) D ≠ 0)
     (hm : Margin B b u l a w S.card f κ ε)

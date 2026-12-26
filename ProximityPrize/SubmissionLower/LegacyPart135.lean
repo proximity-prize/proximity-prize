@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.LegacyPart132
+set_option linter.all false
 
 set_option Elab.async true
 

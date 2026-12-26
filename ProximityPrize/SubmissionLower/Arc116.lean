@@ -8,6 +8,7 @@ import ProximityPrize.SubmissionLower.Bentmix6_15
 import ProximityPrize.SubmissionLower.Bentmix6_16
 import ProximityPrize.SubmissionLower.Bentmix6_5
 import ProximityPrize.SubmissionLower.Bentmix6_6
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 5000000

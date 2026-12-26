@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.DoubleStrip
 import ProximityPrize.SubmissionLower.CroppedInterpolation
 import ProximityPrize.SubmissionLower.BevelSieve
+set_option linter.all false
 
 set_option linter.unusedSectionVars false
 section

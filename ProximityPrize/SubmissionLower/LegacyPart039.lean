@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart038
 import Mathlib.Algebra.Algebra.Subalgebra.Tower
 import Mathlib.RingTheory.Conductor
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

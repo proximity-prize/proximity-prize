@@ -5,6 +5,7 @@ import ProximityPrize.SubmissionLower.PayBlock21
 import ProximityPrize.SubmissionLower.HingeLayer
 import ProximityPrize.SubmissionLower.HingePay
 import ProximityPrize.SubmissionLower.HingePool
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 5000000

@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Tactic.Linarith
 import ArkLib.Data.Polynomial.ResultantSpecialization
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 1600000

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.BevelStore
 import ProximityPrize.SubmissionLower.Arc025
+set_option linter.all false
 
 set_option linter.unusedSectionVars false
 section

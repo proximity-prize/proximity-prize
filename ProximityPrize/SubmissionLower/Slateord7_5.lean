@@ -1,5 +1,6 @@
 -- SweepShadow
 import ProximityPrize.SubmissionLower.SurfaceShadow
+set_option linter.all false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 950000
@@ -19,7 +20,7 @@ def tariffLimit (cut : Bool) := if cut then 40 else 1510
 theorem split_wide [Infinite E] [CharP E 2130706433]
     (hp : P.IsPrime) (hd : dim P = 2) (hm : R ∈ P) (hr : pderiv 3 R ∉ P)
     (ht : Tangent ((scalarMotion d R).differential d) P)
-    (he : Speeds B l s v) (hs : 25 ≤ s) (hmax : s ≤ 438) (hv : 25 ≤ v)
+    (he : Speeds B l s v) (hs : 21 ≤ s) (hmax : s ≤ 438) (hv : 21 ≤ v)
     (hq : Prime Q) (ha : 3 ∈ Q.vars) (hl : Law Q 3 b w)
     (hb : 2*(b-1) ≤ s) (hb' : b ≤ 220) (hw : w ≤ 95) (hws : 33*v ≤ 20*s+19) (hwv : 2*(w-3)+1 ≤ v)
     (hF : F ∉ Ideal.span {Q}) (hF' : F.totalDegree ≤ 7652) (hfw : WeightCap Fin.val 3284 F)
@@ -63,7 +64,10 @@ theorem split_wide [Infinite E] [CharP E 2130706433]
       have := Nat.mul_le_mul_right b (show (roll E 3 F).natDegree ≤ 1094 by omega)
 
       by_cases hs₀ : s < 45
-      · have : (roll E 3 Q).natDegree ≤ 5 := by omega
+      · by_cases high : 25 ≤ v
+        · have : (roll E 3 Q).natDegree ≤ 5 := by omega
+          omega
+        have : (roll E 3 Q).natDegree ≤ 4 := by omega
         omega
       omega
     · rw [he.second]

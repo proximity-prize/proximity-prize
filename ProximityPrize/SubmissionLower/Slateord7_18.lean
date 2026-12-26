@@ -1,5 +1,6 @@
 -- SpotSelect
 import ProximityPrize.SubmissionLower.Slateord7_16
+set_option linter.all false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -47,12 +48,12 @@ variable {k₀ : Type} [Field k₀] [Algebra (Polynomial k₀) E]
 local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k₀) E)
 
 theorem cash_le (hx : floorCash u₁≤cash b u₁) :
-    1000000*((cash b u₁:ℚ)+4)+Layers.discard b u₁ ≤ 245690000000000000 := by
-  have h : 720*(1000000*(cash b u₁+4))+Tests.fee b u₁ b u₁≤720*245690000000000000 := by
+    1000000*((cash b u₁:ℚ)+128)+Layers.discard b u₁ ≤ 250490000000000000 := by
+  have h : 720*(1000000*(cash b u₁+128))+Tests.fee b u₁ b u₁≤720*250490000000000000 := by
     unfold cash at *
     unfold floorCash at hx
     split at hx <;> omega
-  have h' : 720*(1000000*((cash b u₁:ℚ)+4))+(Tests.fee b u₁ b u₁:ℚ)≤720*(245690000000000000:ℚ) := by
+  have h' : 720*(1000000*((cash b u₁:ℚ)+128))+(Tests.fee b u₁ b u₁:ℚ)≤720*(250490000000000000:ℚ) := by
     exact_mod_cast h
   rw [fee_eq] at h'
   unfold Layers.discard
@@ -60,8 +61,8 @@ theorem cash_le (hx : floorCash u₁≤cash b u₁) :
 
 
 theorem clear_price (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hn : 245690000000000000<I₀.card) (hx : floorCash u₁≤cash b u₁) :
-    1000000*((cash b u₁:ℚ)+4) < (clearSet H J I₀).card ∧
+    (hn : 250490000000000000<I₀.card) (hx : floorCash u₁≤cash b u₁) :
+    1000000*((cash b u₁:ℚ)+128) < (clearSet H J I₀).card ∧
     60000000000000000 ≤ (clearSet H J I₀).card ∧
       (vertical u₁ ≤ 7 ∨ 90000000000000000 ≤ (clearSet H J I₀).card) := by
   have hs := h.singular g.toSetup
@@ -69,21 +70,21 @@ theorem clear_price (h : Full family J H b u₁ I₀) (g : Concrete k₀ family 
       (clearSet H J I₀).card = I₀.card := by
     exact_mod_cast card_filter_add_card_filter_not (s:=I₀)
       (fun z => eval (J z) (pderiv 3 H)=0)
-  have ht : 1000000*((cash b u₁:ℚ)+4) < (clearSet H J I₀).card := by
-    have hv : (245690000000000000:ℚ)<I₀.card := by exact_mod_cast hn
+  have ht : 1000000*((cash b u₁:ℚ)+128) < (clearSet H J I₀).card := by
+    have hv : (250490000000000000:ℚ)<I₀.card := by exact_mod_cast hn
     linarith only [hs,hc,cash_le hx,hv]
   refine ⟨ht,?_⟩
-  have h₁ : 1000000*(cash b u₁+4) < (clearSet H J I₀).card := by exact_mod_cast ht
+  have h₁ : 1000000*(cash b u₁+128) < (clearSet H J I₀).card := by exact_mod_cast ht
   unfold floorCash at hx
   split at hx
   next he => exact ⟨by omega,Or.inl (by rw [he];decide)⟩
   exact ⟨by omega,Or.inr (by omega)⟩
 
 theorem regular (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hn : 245690000000000000<I₀.card) (hx : floorCash u₁≤cash b u₁)
+    (hn : 250490000000000000<I₀.card) (hx : floorCash u₁≤cash b u₁)
     (hp : core b u₁) (hr : ShortEq k₀ H)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
-    ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ (horizontal b u₁) (vertical u₁) ∧
+    ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ (freshWidth b u₁) (vertical u₁) ∧
       Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((rate b u₁:ℚ)^2) (117200/6) := by
   have hs : clearSet H J I₀⊆I₀ := filter_subset _ _
   have ht := (clear_price h g hn hx).2
@@ -98,16 +99,16 @@ theorem regular (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
 
 
 theorem selectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hn : 245690000000000000<I₀.card) (hx : floorCash u₁≤cash b u₁)
+    (hn : 250490000000000000<I₀.card) (hx : floorCash u₁≤cash b u₁)
     (hp : core b u₁) (hr : ShortEq k₀ H)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈DoubleCut.roofC φ l a w z₀ p₀ r₂ (n+1))
     (hM : r₂=2 ∨ r₂=3) (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
-    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hsmall : b*a<2130706433) (hl : l<128000000)
     (hμ : 0<μ) (hk : (k:ℚ)<τ) (hτ : τ≤l)
     (hu : u₁*n<6*radius u₁*(k+1))
     (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((cash b u₁:ℚ)+4) < shared l k μ τ (price b u₁ a w)
+    1000000*((cash b u₁:ℚ)+128) < shared l k μ τ (price b u₁ a w)
       (price b u₁ (b-1) (u₁-2)) := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
@@ -141,16 +142,16 @@ theorem selectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
   exact lt_of_lt_of_le (clear_price hh g hn hx).1 hsum
 
 theorem selectDF {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hn : 245690000000000000<I₀.card) (hx : floorCash u₁≤cash b u₁)
+    (hn : 250490000000000000<I₀.card) (hx : floorCash u₁≤cash b u₁)
     (hp : core b u₁) (hr : ShortEq k₀ H)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈DoubleCut.roofC φ l a w z₀ p₀ r₂ (n+1))
     (hM : r₂=2 ∨ r₂=3) (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
-    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hsmall : b*a<2130706433) (hl : l<128000000)
     (hμ : 0<μ) (hk₀ : 0<k) (hk : (k:ℚ)<τ) (hτ : τ≤l)
     (hu : u₁*n<6*radius u₁*(k+1))
     (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((cash b u₁:ℚ)+4) < sharpened l k μ τ (price b u₁ a w)
+    1000000*((cash b u₁:ℚ)+128) < sharpened l k μ τ (price b u₁ a w)
       (price b u₁ (b-1) (u₁-2)) := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
@@ -184,21 +185,22 @@ theorem selectDF {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : 
   exact lt_of_lt_of_le (clear_price hh g hn hx).1 hsum
 
 theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hn : 245690000000000000<I₀.card) (hp : core b u₁) (hr : ShortEq k₀ H)
+    (hn : 250490000000000000<I₀.card) (hp : core b u₁) (hr : ShortEq k₀ H)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈DoubleCut.roofC φ l a w z₀ p₀ r₂ (n+1))
     (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
-    (page : CardD b u₁ a w z₀ p₀ r₂ l e c)
+    {L : ℕ} (page : CardD b u₁ a w z₀ p₀ r₂ L e c) (hll : l≤L)
     (hs : Mixed b u₁ a w l e u₁ n r)
-    (hd : d≤975) (he : e≤m)
+    (hd : d≤971) (he : e≤m)
     (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47311*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
+  have hbound := hll.trans_lt page.bound
   rcases hs with hs | hs
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
     obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
-    refine (hcost.toll hp page.bound hμ hk).not_gt
-      (selectD hh g hn page.floor hp hr hφ hf ρ h₀ hroof page.rule hW h₆ page.small page.bound
+    refine (hcost.toll hp hbound hμ hk).not_gt
+      (selectD hh g hn page.floor hp hr hφ hf ρ h₀ hroof page.rule hW h₆ page.small hbound
         hμ hk hτ hu ?_)
     intro z hz i j hij
     have h₁ : 0<κ := lt_of_lt_of_le (by norm_num) hκ
@@ -211,8 +213,8 @@ theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
     obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
     have hk₀ : 0<k := by exact_mod_cast ho.step
-    refine (hcost.toll hp page.bound hμ hk₀ hk).not_gt
-      (selectDF hh g hn page.floor hp hr hφ hf ρ h₀ hroof page.rule hW h₆ page.small page.bound
+    refine (hcost.toll hp hbound hμ hk₀ hk).not_gt
+      (selectDF hh g hn page.floor hp hr hφ hf ρ h₀ hroof page.rule hW h₆ page.small hbound
         hμ hk₀ hk hτ hu ?_)
     intro z hz i j hij
     have h₁ : 0<κ := lt_of_lt_of_le (by norm_num) hκ

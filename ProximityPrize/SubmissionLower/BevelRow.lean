@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.BevelUpper
 import ProximityPrize.SubmissionLower.BevelTag
+set_option linter.all false
 
 set_option autoImplicit false
 

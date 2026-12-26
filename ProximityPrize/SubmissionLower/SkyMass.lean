@@ -1,6 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart178
 import ProximityPrize.SubmissionLower.SummitChart7101
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -583,8 +584,8 @@ open Koala6971.Order2 (Source2)
 open K1 (I K p)
 open K1_14 (L)
 open K1_14_1 (PoleData CRTLift)
-def horizon (h : ℕ) := 64555*178382+2*h*(88021+28892)
-def mass (h : ℕ) : ℤ := 624540388285055325763591774400 * h -179546754586002215935471104000000
+def horizon (h : ℕ) := 64555*178373+2*h*(88021+28892)
+def mass (h : ℕ) : ℤ := 624540388285055325763591774400 * h -187251966611289279695184384000000
 def denominator : ℕ := 79583597955169910784000000
 theorem count : (triCount 88021 28892 28892 (28892/2) : ℤ) = 15356474362984 := by
   rw [← table_count, counts]
@@ -608,7 +609,7 @@ theorem loss : (pluckerG 88021 28892 28892 (28892/2) (88021+28892) 0 : ℤ) ≤ 
   dsimp only at h
   omega
 theorem budget (h : ℕ) :
-    mass h ≤ balance h 64555 178382 (131071+h) 88021 28892 28892 (28892/2) 0 0 3119999 276799 := by
+    mass h ≤ balance h 64555 178373 (131071+h) 88021 28892 28892 (28892/2) 0 0 3119999 276799 := by
   have hc : Fintype.card I = 262144 := Fintype.card_fin _
   unfold balance mass
   rw [units,count,degree,income,rank,hc]
@@ -619,22 +620,22 @@ def allowed {h : ℕ} {Dpole : PoleData h} (Crt : CRTLift Dpole)
   impose Crt word 64555 88021 28892 0 0
 def layer (U : Submodule L Source2) (h i : ℕ) : Submodule L Source2 :=
   TriWeightedAmbient 88021 28892 28892 (28892/2) 3119999 276799 (131071+h) (horizon h - i) ⊓ U
-theorem layer_rank {h : ℕ} (lo : 972 ≤ h) (hi : h ≤ 5391)
+theorem layer_rank {h : ℕ} (lo : 1014 ≤ h) (hi : h ≤ 5411)
     {Dpole : PoleData h} (Crt : CRTLift Dpole) (word : I → L) :
     mass h ≤ (Module.finrank L (layer (allowed Crt word) h 0) : ℤ) := by
   exact (budget h).trans (physical_rank (by omega) (by change h < 2130706433;omega)
-    Dpole Crt word 64555 178382 _ 88021 28892 28892 (28892/2) 0 0 3119999 276799)
-theorem small_height {h : ℕ} (hi : h ≤ 5391) : horizon h < 6*K1.p := by
+    Dpole Crt word 64555 178373 _ 88021 28892 28892 (28892/2) 0 0 3119999 276799)
+theorem small_height {h : ℕ} (hi : h ≤ 5411) : horizon h < 6*K1.p := by
   unfold horizon
   change _ < 6*2130706433
   omega
-theorem level880 {h N : ℕ} (lo : 972 ≤ h) (hn : mass h ≤ N) :
+theorem level880 {h N : ℕ} (lo : 1014 ≤ h) (hn : mass h ≤ N) :
     (12556800:ℕ)*denominator*(3*h*88024) ≤ 100000000*6*N := by
   unfold mass at hn
   unfold denominator
   omega
-theorem level1080 {h N : ℕ} (lo : 1486 ≤ h) (hn : mass h ≤ N) :
-    (14380000:ℕ)*denominator*(3*h*88024) ≤ 100000000*6*N := by
+theorem level1080 {h N : ℕ} (lo : 1468 ≤ h) (hn : mass h ≤ N) :
+    (14188800:ℕ)*denominator*(3*h*88024) ≤ 100000000*6*N := by
   unfold mass at hn
   unfold denominator
   omega

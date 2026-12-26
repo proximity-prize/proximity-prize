@@ -1,5 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky001
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -942,7 +943,7 @@ section
 open Finset
 namespace Iris71.Certificate
 def Table.ok (A : Table) : Bool :=
-  decide (0 < A.size ∧ 5572000 ≤ A.right (A.size-1)) &&
+  decide (0 < A.size ∧ 5411000 ≤ A.right (A.size-1)) &&
   allN A.size fun i =>
     decide (250000 ≤ A.left i ∧ A.left i ≤ A.right i ∧ A.right i ≤ 6200000 ∧
       A.left i ≤ (if i = 0 then 250000 else A.right (i-1)) ∧
@@ -950,7 +951,7 @@ def Table.ok (A : Table) : Bool :=
       A.h i ≤ 1600*100000000 ∧ A.B i ≤ 1500*100000000)
 structure Table.Valid (A : Table) : Prop where
   pos : 0 < A.size
-  last : 5572000 ≤ A.right (A.size-1)
+  last : 5411000 ≤ A.right (A.size-1)
   row : ∀ i < A.size, 250000 ≤ A.left i ∧ A.left i ≤ A.right i ∧ A.right i ≤ 6200000 ∧
     A.left i ≤ (if i = 0 then 250000 else A.right (i-1)) ∧
     A.G i ≤ 413*100000000 ∧ A.H i ≤ 694*100000000 ∧ A.g i ≤ 831*100000000 ∧
@@ -959,7 +960,7 @@ theorem Table.ok.sound {A : Table} (h : A.ok = true) : A.Valid := by
   simp only [ok,Bool.and_eq_true,allN_eq,decide_eq_true_eq] at h
   exact ⟨h.1.1,h.1.2,h.2⟩
 theorem Table.Valid.cover {A : Table} (h : A.Valid) {t : ℚ}
-    (hlo : rat 100000000 250000 ≤ t) (hhi : t ≤ rat 100000000 5572000) :
+    (hlo : rat 100000000 250000 ≤ t) (hhi : t ≤ rat 100000000 5411000) :
     ∃ i < A.size, rat 100000000 (A.left i) ≤ t ∧ t ≤ rat 100000000 (A.right i) := by
   have hs : 0 < (100000000 : ℕ) := by decide
   by_contra! hfail
@@ -1014,19 +1015,19 @@ structure Bin.Valid (b : Bin) (p : Parameters) : Prop where
   weakG : ∀ {ι κ : Type*} {I : Finset ι} {w t N : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     Motion.Source κ p.g L I w t N →
-    Mass I w t (rat 100000000 250000) (rat 100000000 5572000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 5411000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.g p.U₀ p.U₁
       (b.table.moments 0) (b.table.moments 1)
   weakH : ∀ {ι κ : Type*} {I : Finset ι} {w t N : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     Motion.Source κ p.h L I w t N →
-    Mass I w t (rat 100000000 250000) (rat 100000000 5572000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 5411000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.h p.forHeight.U₀ p.forHeight.U₁
       (b.table.moments 2) (b.table.moments 3)
   coarse : ∀ {ι : Type*} {I : Finset ι} {w t : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     CoarseSource L (rat 100000000 250000) (rat 100000000 p.gap) (p.G.E*p.G.V) I w t →
-    Mass I w t (rat 100000000 250000) (rat 100000000 5572000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 5411000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.B p.forBoth.U₀ p.forBoth.U₁
       (b.table.moments 4) (b.table.moments 5)
 end Iris71.Certificate
@@ -1074,7 +1075,7 @@ def Entry.sH (z : Entry) := if z.family.strongH then z.H else 0
 def Entry.sJ (z : Entry) := if z.family.strongJ then z.J else 0
 structure Entry.Basic (z : Entry) : Prop where
   time : val 250000 ≤ z.t
-  endTime : z.t ≤ val 5572000
+  endTime : z.t ≤ val 5411000
   samples : 0 ≤ z.N
   charge : 0 ≤ z.Q
   degree : 0 ≤ z.G

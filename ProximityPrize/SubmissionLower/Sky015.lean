@@ -1,6 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky013
 import ProximityPrize.SubmissionLower.Sky014
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -1083,15 +1084,15 @@ theorem Data.jet {keep : Keep} {s : Cap4} (c : Data J g y (point4 keep G) Γ)
     {v : Ω} (hv : seed E = src E v) (hn : finrank (FieldOf Ω) E < p7000)
     (h0 : Transcendental BaseField (y 0))
     (hk : Admissible keep s) (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178382 (131071 + (B.natDegree-a)) s < 129*p7000)
+    (heps : 1000 * lamMode1 178373 (131071 + (B.natDegree-a)) s < 129*p7000)
     (hy : ∀ i, y i = 0 ∨ Finsupp.single i 1 ∈ Quartz71.Census.Slice s)
     (hW : Good W) (hw : ∀ m ∈ Quartz71.Census.Slice s, value y m ∈ W.map g.toLinearMap)
     (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Quartz71.Census.Slice s)) :
-    (10000 : ℚ) * Γ.card ≤ (Kcost1 178382 (131071 + (B.natDegree-a)) s : ℚ) * mixed J [W] := by
+    (10000 : ℚ) * Γ.card ≤ (Kcost1 178373 (131071 + (B.natDegree-a)) s : ℚ) * mixed J [W] := by
   rcases c.alternative hv hn h0 (zero_mem_Support4Cap3 ..) (Support4Cap3_finite ..) hy hW hw hspan
     with hl|hr
-  · have hmin : (89000:ℚ) ≤ Kcost1 178382 (131071 + (B.natDegree-a)) s := by
-      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178382 (131071 + (B.natDegree-a)) s)
+  · have hmin : (89000:ℚ) ≤ Kcost1 178373 (131071 + (B.natDegree-a)) s := by
+      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178373 (131071 + (B.natDegree-a)) s)
     have hh := mixed_nonneg (l:=[W]) (I:=J) (by simpa [ProperList] using hW) c.small
     linarith only [hl,hh,mul_le_mul_of_nonneg_right hmin hh]
   · have he := h.spanning hΓ keep hk hch hp heps hr.core hr.spans c.evaluation
@@ -1167,7 +1168,7 @@ theorem Data.rectangle {U T : Submodule Ω (MvPolynomial σ Ω)} {b : ℕ}
     (h0 : Transcendental BaseField (y 0)) (h1 : Transcendental BaseField (y 1)) (h2 : y 2 = 0)
     (hU : Good U) (hu : y 0 ∈ U.map g.toLinearMap) (hT : Good T) (ht : y 1 ∈ T.map g.toLinearMap)
     (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Rectangle 1000 b)) :
-    (10000 : ℚ)*Γ.card ≤ 102838 * (1000*mixed J [U] + b*mixed J [T]) := by
+    (10000 : ℚ)*Γ.card ≤ 102864 * (1000*mixed J [U] + b*mixed J [T]) := by
   obtain ⟨M,hm,he,hw⟩ := rectangle_system 1000 b c.small hU hu hT ht
   have hy (i : Fin 3) : y i = 0 ∨ Finsupp.single i 1 ∈ Rectangle 1000 b := by
     fin_cases i

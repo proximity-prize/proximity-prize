@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.LegacyPart065
 import ProximityPrize.SubmissionLower.LegacyPart111
 import ProximityPrize.SubmissionLower.LegacyPart173
 import Mathlib.Algebra.EuclideanDomain.Basic
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

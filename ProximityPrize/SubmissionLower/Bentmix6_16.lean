@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.Bentmix6_8
 import ProximityPrize.SubmissionLower.PayBlock19
 import ProximityPrize.SubmissionLower.Slateord9_5
 import ProximityPrize.SubmissionLower.PayBlock18
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 5000000

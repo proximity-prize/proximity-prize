@@ -1,6 +1,10 @@
 import ProximityPrize.SubmissionLower.Sky021
 import ProximityPrize.SubmissionLower.SkyMass
+import ProximityPrize.SubmissionLower.CropPoleMass
+import ProximityPrize.SubmissionLower.LiftPrereq
+import ProximityPrize.SubmissionLower.LiftOrder
 import ProximityPrize.SubmissionLower.LegacyPart183
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async true
 set_option synthInstance.maxHeartbeats 100000
@@ -355,23 +359,27 @@ open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K}
 variable {a h : ℕ} {w : K} {U : Submodule L Source2}
 structure Supply (g : Decoders) (w : K) (t : Finset K) (h : ℕ) (U : Submodule L Source2) : Prop where
-  lo : 972 ≤ h
-  hi : h ≤ 5391
-  rank : mass h ≤ (finrank L (layer U h 0) : ℤ)
+  lo : 964 ≤ h
+  hi : h ≤ 5411
+  rank : Atlas71.Crop.mass h ≤ (finrank L (layer U h 0) : ℤ)
   contact : ∀ i < horizon h, ∀ P ∈ layer U h i, ∀ z ∈ t,
-    ∀ a b m : ℕ, (47313+h)*m + 3*h*(a+b) ≤ i →
+    ∀ a b m : ℕ, (45488+h)*m + 3*h*(a+b) ≤ i →
       OrderAt (specialize (mixed a b P) (z-w)) (liftPoly (g z)) (m+1)
 theorem obtain_supply (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178382 ≤ (marks r (g z)).card)
-    (lo : a+972 ≤ B.natDegree) (hi : B.natDegree ≤ a+5391) :
+    (agree : ∀ z ∈ t, 178373 ≤ (marks r (g z)).card)
+    (lo : a+964 ≤ B.natDegree) (hi : B.natDegree ≤ a+5411)
+    (hlift : Atlas71.Lift.HasLift g w t (B.natDegree-a) (45488+(B.natDegree-a))
+      (3*(B.natDegree-a))) :
     ∃ U, Supply g w t (B.natDegree-a) U := by
   let h := B.natDegree-a
-  have hlo : 972 ≤ h := by unfold h; omega
-  have hhi : h ≤ 5391 := by unfold h; omega
-  obtain ⟨Dpole,⟨Crt⟩,hnode,hres⟩ := Paired7101.charts c (c:=h) (Nat.sub_le _ _)
+  have hlo : 964 ≤ h := by unfold h; omega
+  have hhi : h ≤ 5411 := by unfold h; omega
+  obtain ⟨hₗ,hcap,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
+  obtain ⟨m₀⟩ := (hsplit 0).motion
+  obtain ⟨m₁⟩ := (hsplit 1).motion
   let word : I → L := fun i => algebraMap K L (r i)
-  refine ⟨allowed Crt word,hlo,hhi,layer_rank hlo hhi Crt word,?_⟩
-  intro i hi P hP z hz u v m hm
+  refine ⟨allowed Crt word,hlo,hhi,Atlas71.Crop.layer_rank hlo hhi Crt word,?_⟩
+  intro i ih P hP z hz u v m hm
   have hdeg : (liftPoly (g z)).natDegree ≤ 131071+h := by
     rw [liftPoly,Polynomial.natDegree_map]
     have hh := c.degree z hz
@@ -383,12 +391,9 @@ theorem obtain_supply (c : Chord r g t B V F a w)
     dsimp only [liftPoly,nodeL,word]
     rw [Polynomial.eval_map_apply,he]
   obtain ⟨ha,⟨hp,h₀⟩,h₁⟩ := hP
-  apply two_order (τ:=47313+h) (a:=u) (b:=v) (v:=i) (r:=0) (l:=0) ha
-    (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz) hit (hres z hz)
-    hnode h₀ h₁ le_rfl le_rfl
-  · omega
-  · exact (Nat.sub_add_cancel hi.le).le
-  · exact hm
+  exact Atlas71.Lift.order_motion m₀ m₁ ha (by omega) (by omega) hp hdeg
+    (marks r (g z)) (agree z hz) hit (hres z hz) hnode h₀ h₁ hsize hₗ hcap
+    (ih.trans (small_height hhi)) (Nat.sub_add_cancel ih.le).le hm
 def levelRank (U : Submodule L Source2) (h i : ℕ) : ℚ :=
   6 * (drop U h i : ℚ) / denominator
 def Supply.layers (s : Supply g w t h U) (M : ℕ)
@@ -414,11 +419,11 @@ def Supply.layers (s : Supply g w t h U) (M : ℕ)
     have hq := (Nat.cast_le (α:=ℚ)).mpr hl
     push_cast at hq ⊢
     linarith only [hq]
-def Supply.first (s : Supply g w t h U) : Iris71.Layers (12556800/100000000 : ℚ) :=
-  s.layers 12556800 (level880 s.lo s.rank)
-def Supply.second (s : Supply g w t h U) (h' : 1486 ≤ h) :
-    Iris71.Layers (14380000/100000000 : ℚ) :=
-  s.layers 14380000 (level1080 h' s.rank)
+def Supply.first (s : Supply g w t h U) : Iris71.Layers (12378560/100000000 : ℚ) :=
+  s.layers 12378560 (Atlas71.Crop.level880 s.lo s.rank)
+def Supply.second (s : Supply g w t h U) (h' : 1468 ≤ h) :
+    Iris71.Layers (14188800/100000000 : ℚ) :=
+  s.layers 14188800 (Atlas71.Crop.level1080 h' s.rank)
 end Atlas71.Physical
 end
 end
@@ -882,14 +887,14 @@ theorem v_mixed (P : Source2) (a b : ℕ) :
   rw [label_v,Koala7054.Contact.mixed,Koala7054.Contact.mixed,Function.iterate_succ_apply']
 theorem Supply.tag_support (s : Supply g w t h U) (hi : i < horizon h) (hp : P ∈ layer U h i)
     (hz : z ∈ t) (ht : tailSize d = m)
-    (hm : (47313+h)*headSize d + 3*h*(m+a+b) ≤ i)
+    (hm : (45488+h)*headSize d + 3*h*(m+a+b) ≤ i)
     (hd : d ∈ (around (physicalPoint g w z) (entry (mixed a b P))).support) : False := by
   have hx : i < 6*p7000 := hi.trans (small_height s.hi)
   have hh : 6 ≤ 3*h := by have := s.lo;omega
   induction m generalizing a b d with
   | zero =>
     have hm' : headSize d < p7000 := by
-      have h₀ := Nat.mul_le_mul_right (headSize d) (by omega : 6 ≤ 47313+h)
+      have h₀ := Nat.mul_le_mul_right (headSize d) (by omega : 6 ≤ 45488+h)
       omega
     exact jet_support ht rfl hm' (s.contact i hi P hp z hz a b _ (by simpa using hm)) hd
   | succ m ih =>
@@ -918,7 +923,7 @@ theorem weight_formula (G C : ℕ) (d : Fin 5 →₀ ℕ) :
   ring
 theorem Supply.level_order (s : Supply g w t h U) (hi : i < horizon h) (hp : P ∈ layer U h i)
     (hz : z ∈ t) :
-    WOrd (loadWeights (47313+h) (3*h)) (physicalPoint g w z) (entry P) (i+1) := by
+    WOrd (loadWeights (45488+h) (3*h)) (physicalPoint g w z) (entry P) (i+1) := by
   intro d hd
   rw [weight_formula]
   by_contra! hc

@@ -1,5 +1,6 @@
 -- SkyFourCost
 import ProximityPrize.SubmissionLower.Slateord5_18
+set_option linter.all false
 
 set_option autoImplicit false
 set_option maxHeartbeats 2900000

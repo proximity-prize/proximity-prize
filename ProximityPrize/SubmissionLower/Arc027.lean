@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.Arc026
 import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.RingTheory.Finiteness.Subalgebra
+set_option linter.all false
 
 set_option Elab.async true
 section

@@ -7,6 +7,7 @@ import ProximityPrize.SubmissionLower.Slateord9_6
 import ProximityPrize.SubmissionLower.PayBlock14
 import ProximityPrize.SubmissionLower.PayBlock12
 import ProximityPrize.SubmissionLower.PayBlock15
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 5000000

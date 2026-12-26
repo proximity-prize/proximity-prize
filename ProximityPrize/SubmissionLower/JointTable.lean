@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionLower.JointValuesA
 import ProximityPrize.SubmissionLower.JointValuesB
 import ProximityPrize.SubmissionLower.JointValuesC
 import ProximityPrize.SubmissionLower.JointValuesD
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 3900000
@@ -12,33 +13,33 @@ open Finset
 open scoped Classical
 
 def subtotals : List (ℕ × ℕ) := [
-  (4620360384080,15471230),
-  (4369506072028,14840777),
-  (4123854263694,14212652),
-  (3883528374810,13586437),
-  (3648651821108,12961834),
-  (3419348018320,12338665),
-  (3195740382178,11716872),
-  (2977952328414,11096517),
-  (2766107272760,10477782),
-  (2560328630948,9860969),
-  (2360739818710,9246500),
-  (2167464251778,8634917),
-  (1980625345884,8026882),
-  (1800346516760,7423177),
-  (1626751180138,6824704),
-  (1462118325276,6242566),
-  (1304439720540,5668335),
-  (1156018413402,5113718),
-  (1014822510176,4570213),
-  (883179248602,4050149),
-  (759032940888,3544932),
-  (644735147096,3067531),
-  (538206816000,2609247),
-  (441826408030,2183727),
-  (353494809876,1782175),
-  (275619294126,1418946),
-  (206080782930,1085130),
+  (4620600962845,15471230),
+  (4369733699250,14840777),
+  (4124069141686,14212652),
+  (3883730719715,13586437),
+  (3648841862899,12961834),
+  (3419526000800,12338665),
+  (3195906562980,11716872),
+  (2978106979001,11096517),
+  (2766250678425,10477782),
+  (2560461090814,9860969),
+  (2360861645730,9246500),
+  (2167575772735,8634917),
+  (1980726901391,8026882),
+  (1800438461260,7423177),
+  (1626833881904,6824704),
+  (1462192277364,6242566),
+  (1304505318040,5668335),
+  (1156076175328,5113718),
+  (1014872858387,4570213),
+  (883222728006,4050149),
+  (759070000065,3544932),
+  (644766356784,3067531),
+  (538232643160,2609247),
+  (441847424130,2183727),
+  (353511474758,1782175),
+  (275632170704,1418946),
+  (206090322855,1085130),
   (0,0),
   (0,0),
   (0,0),
@@ -90,20 +91,20 @@ theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i 
   rw [show 95/3+1=32 by decide,loop_eq,loop_eq]
   exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+93922456) :
-    a = 262144*b+93922456 := by rw [ha,hb,he]
+theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+2898954920) :
+    a = 262144*b+2898954920 := by rw [ha,hb,he]
 
 theorem surplus :
-    heightSum 132054 (163*178382) = 262144 * bill 163 + 93922456 := by
+    heightSum 132038 (163*178373) = 262144 * bill 163 + 2898954920 := by
   have hc := table capacity cols (fun i hi => (read_sums i hi).1)
   have hf := table demand fees (fun i hi => (read_sums i hi).2)
-  have ha := (col_rows (show 0 < 132054 by decide) (163*178382)).symm.trans hc
+  have ha := (col_rows (show 0 < 132038 by decide) (163*178373)).symm.trans hc
   have hb := (fee_rows 163).symm.trans hf
   exact join ha hb (by decide +kernel)
 
 theorem small_pick {k ι : Type} [Field k] [Fintype ι] (pin msg : ι → k)
     (hn : Fintype.card ι = 262144) :
-    ∃ F ∈ vault pin msg 163 220 95 26 132054 (163*178382),F ≠ 0 := by
+    ∃ F ∈ vault pin msg 163 220 95 26 132038 (163*178373),F ≠ 0 := by
   apply pick_tile
   rewrite [hn,surplus]
   exact Nat.lt_add_of_pos_right (by decide)

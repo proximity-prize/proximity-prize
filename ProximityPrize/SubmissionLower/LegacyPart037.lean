@@ -7,6 +7,7 @@ import ProximityPrize.SubmissionLower.LegacyPart036
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.RingTheory.FiniteType
 import Mathlib.RingTheory.LocalRing.Basic
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

@@ -1,6 +1,7 @@
 -- TripleKill
 import ProximityPrize.SubmissionLower.Slateord9_23
 import ProximityPrize.SubmissionLower.Slateord9_17
+set_option linter.all false
 
 set_option autoImplicit false
 

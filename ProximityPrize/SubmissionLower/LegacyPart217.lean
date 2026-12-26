@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.LegacyPart216
 import ArkLib.Data.Finset.WeightedSimplex
 import Mathlib.RingTheory.Nilpotent.Basic
 import ArkLib.ToMathlib.MvPolynomial.SupportWeight
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

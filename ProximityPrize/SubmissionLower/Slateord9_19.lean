@@ -1,5 +1,6 @@
 -- TripleFloor
 import ProximityPrize.SubmissionLower.Slateord9_25
+set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 16000

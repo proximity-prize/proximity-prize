@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.CroppedRank
 import ProximityPrize.SubmissionLower.Arc024
 import ProximityPrize.SubmissionLower.CroppedFee
+set_option linter.all false
 
 set_option autoImplicit false
 

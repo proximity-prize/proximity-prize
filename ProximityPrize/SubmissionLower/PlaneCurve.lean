@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.SurfacePersist
 import ProximityPrize.SubmissionLower.SurfaceCurve
 import ProximityPrize.SubmissionLower.PlaneIdeal
+set_option linter.all false
 
 set_option autoImplicit false
 

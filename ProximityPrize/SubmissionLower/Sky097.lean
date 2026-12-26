@@ -1,6 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky096
 import ProximityPrize.SubmissionLower.Sky062
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -775,11 +776,11 @@ theorem derivative_cut (l : Lift (up f) H) (hd : f ∣ down (includeRaw H))
   have hh := hc.trans (degreeOf_pderiv_le_sub_one ..)
   rw [ht] at hh
   omega
-theorem price (hg : Geo.Packet g s t h) (hh : h ≤ 5391) (hs : Γ ⊆ t)
+theorem price (hg : Geo.Packet g s t h) (hh : h ≤ 5411) (hs : Γ ⊆ t)
     (hf : Prime f) (hj : dim (Ideal.span {f}) = 1)
     (ha : 1 ≤ degreeOf 0 f) (hu : 1 ≤ degreeOf 1 f) (hl : degreeOf 1 f < p7000)
     (hz : ∀ z ∈ Γ, aeval (pair g s z) f = 0) :
-    (Γ.card:ℚ) ≤ 524002 * (degreeOf 0 f:ℚ) * degreeOf 1 f := by
+    (Γ.card:ℚ) ≤ 524434 * (degreeOf 0 f:ℚ) * degreeOf 1 f := by
   have hn : up f ≠ 0 := fun he => hf.ne_zero ((down_up f).symm.trans (by rw [he,map_zero]))
   obtain ⟨H,l⟩ := choose_lift hn
   have hF := lift_bound l
@@ -1167,9 +1168,9 @@ theorem pair_dim (hp : Parent P axis) (hf : Prime f) (hm : up f ∈ P) :
   exact hp.value a ht
 theorem scalar_price (hp : Parent P axis) (hf : Prime F) (hm : F ∈ P)
     (hw : degreeOf 2 F = 0) (hy : planeY F = 0) (hb : planeB F = 0)
-    (hd : planeX F < p7000) (pk : Packet g s t h) (hl : h ≤ 5391)
+    (hd : planeX F < p7000) (pk : Packet g s t h) (hl : h ≤ 5411)
     (hs : Γ ⊆ t) (hz : On g s P Γ) :
-    (Γ.card:ℚ) ≤ 524002*(planeA F:ℚ)*planeX F := by
+    (Γ.card:ℚ) ≤ 524434*(planeA F:ℚ)*planeX F := by
   have hu : 0 < degreeOf 0 F := by
     by_contra! he
     apply no_single hp.prime hm hf.ne_zero 3 (seed_first hp.seeds)

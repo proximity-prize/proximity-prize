@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionLower.Slateord7_5
 import ProximityPrize.SubmissionLower.Slateord7_23
 import ProximityPrize.SubmissionLower.SurfaceGuard
 import ProximityPrize.SubmissionLower.Slateord7_20
+set_option linter.all false
 
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
@@ -49,8 +50,8 @@ theorem Trace.wide_trim [CharP E 2130706433]
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
     (hmax : r.surface ≤ 74879) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 438)
-    (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 49000)
+    (hs : v₀ ≤ s) (hv : 21 ≤ v₀) (hs' : s ≤ 438)
+    (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 47500)
     (hU : Prime U) (hU' : U ∈ G) (hi : 3 ∈ U.vars)
     (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hb' : b₀ ≤ 220) (hw : w₀ ≤ 95) (hws : 33*v₀ ≤ 20*s+19) (hwv : 2*(w₀-3)+1 ≤ v₀)
     (hV : V ∉ Ideal.span {U}) (hVd : V.totalDegree ≤ 7652) (hVw : WeightCap Fin.val 3284 V)
@@ -75,7 +76,7 @@ theorem Trace.wide_trim [CharP E 2130706433]
     hLaw hb hw' hjet.aligned hreg hR hR' hb' hU' hU hdeg ⟨V,hV,hVd,hVz⟩
   have hcheck : (scalarMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G := by
     intro h'
-    have hstable : Stable G T b ι (ν Polynomial.X) d j₀ n r B₀ l s v₀ R 49000 :=
+    have hstable : Stable G T b ι (ν Polynomial.X) d j₀ n r B₀ l s v₀ R 47500 :=
       ⟨hh,hjet,hR,hR',hreg',h₁,h₂,ht,h'⟩
     exact hstable.closed (by decide) hι hd' hchar hr hn hn' he.index hl h3 he.second
       (by intro i;rwa [he.first,mul_one]) he.vertical hRk

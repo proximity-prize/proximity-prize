@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.LegacyPart040
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
 import Mathlib.LinearAlgebra.Quotient.Basic
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

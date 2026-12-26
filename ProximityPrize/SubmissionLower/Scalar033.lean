@@ -1,5 +1,6 @@
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import ProximityPrize.SubmissionLower.Scalar032
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -34,7 +35,7 @@ theorem premI_ok (hh : 0 < h) (hk : 0 < k) (z n : ℕ) :
   simp only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact div_le_div_of_nonneg_right (le_max_right ..) (by positivity)
 
-def budget := 2473171747389985499866
+def budget := 2456230707438408122056
 
 theorem budget_lt : (budget:ℚ) < longSum := by norm_num [budget,longSum]
 
@@ -360,7 +361,7 @@ theorem windowI.sound (h : windowI D u r t z n f) (hu : 3 ≤ u) (hl : D.lo ≤ 
 
 def light (l u r t z : ℕ) :=
   0 < l ∧ 0 < u ∧ z*l ≤ 7619 ∧ z*u ≤ 3284 ∧
-    occI 7619 3284 l u r t z*47311 < 43418740785517860469
+    occI 7619 3284 l u r t z*47302 < 43112136430367586529
 
 instance : Decidable (light l u r t z) := by unfold light;infer_instance
 
@@ -459,7 +460,7 @@ variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 variable {foreign : Bool} {L M : List (List Window)}
 
 def weightI (foreign : Bool) (u : ℕ) := if foreign then 2*u else u
-def upperI (W : Trial) (foreign : Bool) := if foreign then (90-W.r)/2 else 90-W.r
+def upperI (W : Trial) (foreign : Bool) := if foreign then (91-W.r)/2 else 91-W.r
 def lowerI (W : Trial) (foreign : Bool) (u : ℕ) :=
   if foreign then (u+2)/3 else max ((u+2)/3) (W.limit u+1)
 

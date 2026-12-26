@@ -1,6 +1,7 @@
 -- ElevenThree
 import ProximityPrize.SubmissionLower.BevelCash
 import ProximityPrize.SubmissionLower.BevelCorner
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2100000
@@ -43,11 +44,11 @@ variable {x : Shape} {F : Form k}
 theorem Trace.slope_eleven (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H=6) (hb : H.totalDegree=11)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) (hs : 14≤topSlope H) :
-    1489092 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
+    1489083 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
   let d := 131071+D.natDegree
   have hd : d ≤ 262144 := by unfold d;have := τ.short;omega
   have he : 131071 ≤ d := by unfold d;omega
-  change 1489092 ≤ _ + altitude d H
+  change 1489083 ≤ _ + altitude d H
   by_cases h4 : 15≤topSlope H
   · have hv := slope_four (m:=8) (grid_inj ρ) IRSProfile.card_index hp hb hu h4
       (by decide) (by decide) (by decide) d hd

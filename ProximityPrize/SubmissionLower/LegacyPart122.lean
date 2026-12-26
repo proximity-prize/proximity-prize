@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionLower.LegacyPart115
 import ProximityPrize.SubmissionLower.LegacyPart071
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Polynomial.ClassicalWronskian
+set_option linter.all false
 
 set_option Elab.async false
 

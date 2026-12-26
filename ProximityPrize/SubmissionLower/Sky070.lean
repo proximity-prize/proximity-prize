@@ -1,5 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky069
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -373,15 +374,15 @@ theorem sharp_fee {q : I → ℕ} (hq : ∀ i, q i ≤ 5) :
 theorem sharp_bound {q : I → ℕ} {E e H : ℕ} (hE : 2130706434 ≤ E) (he : e ≤ E)
     (hq : ∀ i, q i ≤ 5) (hh : 4*d₀ ≤ H)
     (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      205545*1476 + 2052*min (H-4*d₀) 271550) :
+      205461*1476 + 2052*min (H-4*d₀) 270875) :
     (192*E-e)*layers (plan.B-4) (plan.w-1) (depth-H) + (192*E+plan.B)*plan.fullFee <
       192*E*layers plan.B plan.w depth + (192*E-e-plan.B)*plan.subFee q := by
-  let x := min (H-4*d₀) 271550
+  let x := min (H-4*d₀) 270875
   have hd := depth_linear (x := x) (min_le_right ..)
   have ht : layers 96 23 (depth-H) ≤ layers 96 23 (depth-(4*d₀+x)) :=
     layers_mono (Nat.sub_le_sub_left (by unfold x; omega) _)
   have ht' := sharp_fee hq
-  change _ ≤ 205545*1476 + 2052*x at hc
+  change _ ≤ 205461*1476 + 2052*x at hc
   rw [total_fee,show plan.B = 100 by rfl,show plan.w = 24 by rfl,depth_large,
     show 100-4=96 by decide,show 24-1=23 by decide]
   exact comparison hE he (ht.trans (by omega)) (by omega)
@@ -393,7 +394,7 @@ theorem GridData.wide_sharp {A : I → Frame} {f : K → Polynomial L} {Γ : Fin
     (hE : 2130706434 ≤ E) (he : degreeOf 3 P ≤ E)
     (hq : ∀ i, q i ≤ 5)
     (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      205545*1476 + 2052*min (ht P-4*d₀) 271550) :
+      205461*1476 + 2052*min (ht P-4*d₀) 270875) :
     Γ.card ≤ 328947*E := by
   have h := hg.reach hi hu hv hh hz he (p := Wide.plan) (by exact ⟨by decide,by decide⟩)
     (by decide) (fun z hz => Wide.floor (hg.hits z hz))
@@ -423,12 +424,12 @@ variable {A : I → Frame} {P : Panel} {q : I → ℕ} {f : K → Polynomial L}
     {Γ : Finset K} {E : ℕ}
 theorem bias_cut {a b k x : ℕ} (hk : k ≤ b) (hb : b ≤ x)
     (ht : d₀ + 3*x < a+k+b+b) (hs : 3*a + 5*b + k ≤ 4*d₀ + 5*x) :
-    a*1476+b*1452+k*1428 ≤ 205545*1476 + 2052*min x 271550 := by
+    a*1476+b*1452+k*1428 ≤ 205461*1476 + 2052*min x 270875 := by
   unfold d₀ at *
   omega
 theorem index_cut {a b k x : ℕ} (ha : a ≤ sites) (hk : k ≤ b) (hb : b ≤ 5902)
     (hs : 2*a + b + 2*k ≤ 3*d₀ + 3*x) :
-    a*1476+b*1452+k*1428 ≤ 205545*1476 + 2052*min x 271550 := by
+    a*1476+b*1452+k*1428 ≤ 205461*1476 + 2052*min x 270875 := by
   unfold sites d₀ at *
   omega
 theorem index_or_price (hg : GridData A f Γ) (hi : Irreducible P)
@@ -449,7 +450,7 @@ theorem index_or_price (hg : GridData A f Γ) (hi : Irreducible P)
       (show 4 ≤ 5 by decide).trans (mem_filter.mp hil).2⟩
   have hd := crown_cap hh hg.injective (f := 0) (by simp) hz hu.le hv.le
   have hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      205545*1476+2052*min (Pressure.ht P-4*d₀) 271550 → Γ.card ≤ 339972*E :=
+      205461*1476+2052*min (Pressure.ht P-4*d₀) 270875 → Γ.card ≤ 339972*E :=
     fun h => (hg.wide_sharp hi hu hv hh hf hE (by omega) hq h).trans
       (Nat.mul_le_mul_right _ (by decide))
   by_cases hi₀ : W.I₀ = 0
@@ -854,9 +855,9 @@ theorem fixed_cap (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   omega
 theorem moving_cut {m n k x : ℕ}
     (hh : m+k+n ≤ d₀+B.natDegree+a+2*x)
-    (he : 1476*(B.natDegree+a)+900*x ≤ 1476*74474 + 24*n + 48*k)
+    (he : 1476*(B.natDegree+a)+900*x ≤ 1476*74390 + 24*n + 48*k)
     (hn : n ≤ sites) (hk : k ≤ sites) :
-    m*1476+n*1452+k*1428 ≤ 205545*1476 + 2052*min x 271550 := by
+    m*1476+n*1452+k*1428 ≤ 205461*1476 + 2052*min x 270875 := by
   unfold d₀ sites at *
   omega
 end Axis

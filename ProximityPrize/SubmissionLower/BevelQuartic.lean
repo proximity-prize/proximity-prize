@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.DoubleGuard
+set_option linter.all false
 
 set_option autoImplicit false
 

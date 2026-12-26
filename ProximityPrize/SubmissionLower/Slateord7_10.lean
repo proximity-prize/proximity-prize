@@ -6,6 +6,7 @@ import ProximityPrize.SubmissionLower.Slateord9_20
 import ProximityPrize.SubmissionLower.Slateord9_18
 import ProximityPrize.SubmissionLower.Slateord7_18
 import ProximityPrize.SubmissionLower.BevelHalt
+set_option linter.all false
 
 set_option autoImplicit false
 
@@ -112,9 +113,9 @@ theorem Trace.spot_balance (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
         exact dvd_mul_right _ _
       rw [pow_zero];exact one_dvd _
     have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
-    have hsum : 262144+(M-3)*178382 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
+    have hsum : 262144+(M-3)*178373 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
       have hu' : (∑ _ : I,(1:ℕ)) = 262144 := by simp [IRSProfile.card_index]
-      have hj : (∑ i : I, if i∈J then M-3 else (0:ℕ)) = (M-3)*178382 := by
+      have hj : (∑ i : I, if i∈J then M-3 else (0:ℕ)) = (M-3)*178373 := by
         rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc,smul_eq_mul,mul_comm]
       rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
       exact sum_le_sum (fun i _ => by unfold v;split_ifs <;> omega)
@@ -164,17 +165,17 @@ open Clipped Bevel
 theorem Trace.spotD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
-    (hpair : DoubleCut.topPair H=r₂) (hsz : D.natDegree≤975)
-    (hhi : 245690000000000000 < (hits fam jets H).card)
+    (hpair : DoubleCut.topPair H=r₂) (hsz : D.natDegree≤971)
+    (hhi : 250490000000000000 < (hits fam jets H).card)
     (hp : Bevel.Spot.PlanD H.totalDegree (Raw.index H) r₂) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
+  have hd : d≤132038 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178373 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
-  obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hfund⟩ := hp
-  obtain ⟨L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := Bevel.Spot.choose_funds hfund
-    hsz (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
+  obtain ⟨a,w,z₀,p₀,l,d₀,c,p,L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ :=
+    Bevel.Spot.RangePlan.choose hp
+      hsz (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
   have hq := DoubleCut.span_width (E:=E) htop hu₆ hpair
   obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
   have ho : OrderedD H.totalDegree a w z₀ p₀ r₂ := by
@@ -183,15 +184,20 @@ theorem Trace.spotD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
       ((base_degree _).le.trans hF.meter.size) ((base_index _).le.trans hF.meter.width)
       ((DoubleCut.base_top H).trans htop) hF.meter.cap ((DoubleCut.base_pair H).trans hpair) hF.meter.joint t).2
     simpa only [base_degree,base_index,hu₆,hq] using hv
-  obtain ⟨r,hr,hs⟩ := p.supply ho
-  have hr' : ∑ t ∈ range (w+1), DoubleCut.incrementC a w z₀ p₀ r₂ H.totalDegree (Raw.index H) (DoubleCut.spanIndex r₂ (toE H)) t*r t ≤ c := by
+  obtain ⟨r,x₀,m₀,hr,hs,hmin,hx₀,hgift⟩ := p.supply ho
+  have hr' : ∑ t ∈ range (w+1), DoubleCut.incrementC a w z₀ p₀ r₂ H.totalDegree (Raw.index H) (DoubleCut.spanIndex r₂ (toE H)) t*r t ≤ c+m₀ := by
     rw [hq];exact hr
+  have hgift' : Panel.Gift
+      (DoubleCut.incrementC a w z₀ p₀ r₂ H.totalDegree (Raw.index H) (DoubleCut.spanIndex r₂ (toE H)))
+      (fun j t s => Spot.Mixed H.totalDegree (Raw.index H) a w j d₀ (Raw.index H) t s)
+      w l x₀ (Bevel.chargeStart H.totalDegree w) m₀ := by
+    rw [hq];exact hgift
   choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
-  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.Spot.interpolateSliding hh.toAtom τ.positive htop hpair hS hS'
-    (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index (τ.spot_balance g hh hu₆ htop hμ) hφ hF hr'
+  obtain ⟨n,hn,j₀,hj₀,r₁,hpass,y,hy,hroof,h₀⟩ := Bevel.Spot.interpolateSliding hh.toAtom τ.positive htop hpair hS hS'
+    (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index (τ.spot_balance g hh hu₆ htop hμ) hφ hF (eligible:=fun j t s => Spot.Mixed H.totalDegree (Raw.index H) a w j d₀ (Raw.index H) t s) hr' hs hmin hx₀ hgift'
   obtain ⟨table⟩ := g.table
   exact Spot.rejectD hh.full table hhi hh.band (hh.toAtom.short g.seed) hφ hf
-    ρ h₀ hroof hq hu₆ p (hs n hn) hsz he
+    ρ h₀ hroof hq hu₆ p hj₀ hpass hsz he
     (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
 
 

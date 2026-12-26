@@ -9,6 +9,7 @@ import Mathlib.RingTheory.Jacobson.Ring
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.NoetherNormalization
 import Mathlib.RingTheory.Valuation.ValuationSubring
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

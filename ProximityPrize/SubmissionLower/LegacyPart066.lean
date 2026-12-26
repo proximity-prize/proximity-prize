@@ -44,6 +44,7 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 import Mathlib.RingTheory.Ideal.Operations
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 1600000

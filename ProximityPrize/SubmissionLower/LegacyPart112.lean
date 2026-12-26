@@ -5,6 +5,7 @@ import ArkLib.Data.CodingTheory.ListDecodability.AgreementRadius
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.TotallySplit
+set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 1600000

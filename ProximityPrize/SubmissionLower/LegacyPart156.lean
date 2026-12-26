@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart155
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertPolynomial
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.MonomialMap
+set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

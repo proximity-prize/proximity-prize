@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.LegacyPart155
 import ProximityPrize.SubmissionLower.Paired7101
+set_option linter.all false
 
 /- Adapted from eylonyogev’s 71.00 proof for the 178460 agreement threshold. -/
 set_option linter.unusedSectionVars false

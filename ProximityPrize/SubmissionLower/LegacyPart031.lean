@@ -7,6 +7,7 @@ import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.RingTheory.Valuation.Basic
+set_option linter.all false
 
 set_option Elab.async false
 

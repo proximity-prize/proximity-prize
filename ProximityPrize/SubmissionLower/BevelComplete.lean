@@ -22,6 +22,7 @@ import ProximityPrize.SubmissionLower.Bentmix6_10
 import ProximityPrize.SubmissionLower.Bentmix6_9
 import ProximityPrize.SubmissionLower.Bentmix6_11
 import ProximityPrize.SubmissionLower.Bentmix6_4
+set_option linter.all false
 set_option autoImplicit false
 section
 set_option linter.unusedSectionVars false

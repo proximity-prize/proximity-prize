@@ -1,6 +1,7 @@
 -- SweepSmall
 import ProximityPrize.SubmissionLower.SurfaceSmall
 import ProximityPrize.SubmissionLower.Slateord7_8
+set_option linter.all false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 950000
@@ -18,7 +19,7 @@ variable {E : Type} [Field E] {P : Ideal (MvPolynomial Coord E)}
 
 theorem tangent_lower [CharP E 2130706433] (h : Trace B P T j l s v r)
     (hc : Controlled B D T j s v) (hz : affineDegree P ≤ 40000)
-    (hs : 25 ≤ s) (hv : 25 ≤ v) (hf : 76990 ≤ r) (hl : l ≤ r)
+    (hs : 21 ≤ s) (hv : 21 ≤ v) (hf : 75054 ≤ r) (hl : l ≤ r)
     (hj : Set.InjOn (fun z => j z 0) (T : Set K)) : Tangent D P := by
   have hmany : 1 < T.card := by
     by_contra! h'
@@ -48,7 +49,7 @@ theorem tangent_lower [CharP E 2130706433] (h : Trace B P T j l s v r)
       obtain ⟨g,hg,hwg,hg₀,hdg⟩ := on_pair h.prime h.dim_eq (h.sites _ hx) hz hed
       obtain ⟨f,hf',hfw,hfd,hfp⟩ :=
         pair_rel h.prime (h.sites _ hx) (h.sites _ hy) hm hwg hg hg₀ hdg
-      have hd := h.impose hc hf' (k:=9600) (n:=2) (by omega) (by omega) (by omega)
+      have hd := h.impose hc hf' (k:=12000) (n:=2) (by omega) (by omega) (by omega)
       have hh : f ∈ supported E (insert i u) :=
         supported_mono (Set.insert_subset_insert (Set.singleton_subset_iff.mpr hw₀)) hfw
       exact insert_variable h.prime ih hi' hh hf' hfp (hd 1 (by decide))

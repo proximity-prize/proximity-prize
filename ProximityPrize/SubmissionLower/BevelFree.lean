@@ -1,6 +1,7 @@
 -- LargeCost
 import ProximityPrize.SubmissionLower.UpperCut
 import ProximityPrize.SubmissionLower.BevelFund
+set_option linter.all false
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky022
 import ProximityPrize.SubmissionLower.Sky028
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -29,18 +30,18 @@ open Module
 def limits : Fin 2 → ℕ := ![3119999,276799]
 def marks5 (g : Decoders) (w : K) (t : Finset K) := point g w '' (t : Set K)
 structure Scale (h a b : ℕ) : Prop where
-  low : 972 ≤ h
-  high : h ≤ 5391
+  low : 964 ≤ h
+  high : h ≤ 5411
   pos : 0 < b
   heavy : b < a
-  cover : b*(47313+h) ≤ 3*h*a
-theorem scale_first (lo : 972 ≤ h) (hi : h ≤ 5391) : Scale h 16559 1000 :=
+  cover : b*(45488+h) ≤ 3*h*a
+theorem scale_first (lo : 964 ≤ h) (hi : h ≤ 5411) : Scale h 16063 1000 :=
   ⟨lo,hi,by decide,by decide,by omega⟩
-theorem scale_second (lo : 1486 ≤ h) (hi : h ≤ 5391) : Scale h 404 27 :=
+theorem scale_second (lo : 1468 ≤ h) (hi : h ≤ 5411) : Scale h 404 27 :=
   ⟨by omega,hi,by decide,by decide,by omega⟩
 def weights (h a b : ℕ) := loadWeights (3*h*a) (3*h*b)
 theorem Scale.dominates (s : Scale h a b) (j : Fin 5) :
-    b * loadWeights (47313+h) (3*h) j ≤ weights h a b j := by
+    b * loadWeights (45488+h) (3*h) j ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> first | exact s.cover | exact (mul_comm _ _).le
 theorem Scale.le (s : Scale h a b) (j : Fin 5) : 3*h*b ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> exact Nat.mul_le_mul_left _ s.heavy.le

@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.Arc017
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+set_option linter.all false
 
 set_option Elab.async true
 section

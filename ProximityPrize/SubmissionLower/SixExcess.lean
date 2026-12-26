@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Arc033
 import ProximityPrize.SubmissionLower.Bentmix6_12
+set_option linter.all false
 
 section CrestPay16ProofBlock
 set_option autoImplicit false

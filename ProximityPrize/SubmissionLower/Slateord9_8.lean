@@ -1,5 +1,6 @@
 -- Walk8
 import ProximityPrize.SubmissionLower.HingeGross
+set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async true
 set_option maxHeartbeats 24000000
@@ -24,8 +25,8 @@ def road12_8 : List Step := [
     ⟨6250,2765,5724,60,3264572,75700434524049⟩,
     ⟨6140,2765,5669,59,3413650,74445509702350⟩,
     ⟨5908,2765,5528,58,3567640,70393472354965⟩]
-theorem road12_8_paid : walk 132054 8 12 1056432 road12_8=true := by decide +kernel
-theorem pair_first6x4_6_4 : Contact.JointCertificate 132054 4 6 13440000000000000 4 6 9576000000000000 :=
+theorem road12_8_paid : walk 132038 8 12 1056432 road12_8=true := by decide +kernel
+theorem pair_first6x4_6_4 : Contact.JointCertificate 132038 4 6 13440000000000000 4 6 9576000000000000 :=
   walked (x:=⟨7568,2765,6269,74,1558674,88459647363309⟩) (xs:=road12_8.tail) road12_8_paid (by decide +kernel) (by decide +kernel)
 def road12_9 : List Step := [
     ⟨7053,2620,5892,69,1699993,70125005156060⟩,
@@ -43,8 +44,8 @@ def road12_9 : List Step := [
     ⟨5745,2620,5315,56,3403330,58372024893984⟩,
     ⟨5698,2620,5309,55,3555158,58690064110606⟩,
     ⟨5301,2620,5028,53,3746022,52062672138696⟩]
-theorem road12_9_paid : walk 132054 9 12 1188486 road12_9=true := by decide +kernel
-theorem pair_first6x5_6_4 : Contact.JointCertificate 132054 5 6 13440000000000000 4 6 9078000000000000 :=
+theorem road12_9_paid : walk 132038 9 12 1188486 road12_9=true := by decide +kernel
+theorem pair_first6x5_6_4 : Contact.JointCertificate 132038 5 6 13440000000000000 4 6 9078000000000000 :=
   walked (x:=⟨7053,2620,5892,69,1699993,70125005156060⟩) (xs:=road12_9.tail) road12_9_paid (by decide +kernel) (by decide +kernel)
 def road12_10 : List Step := [
     ⟨5059,1906,4253,49,1841313,19360870827360⟩,
@@ -62,16 +63,16 @@ def road12_10 : List Step := [
     ⟨4053,1906,3796,39,3667121,15906106398999⟩,
     ⟨3948,1906,3741,38,3891147,15525015458098⟩,
     ⟨3333,1906,2472,0,3924404,11241608709195⟩]
-theorem road12_10_paid : walk 132054 10 12 1320540 road12_10=true := by decide +kernel
-theorem pair_first6x5_6_5 : Contact.JointCertificate 132054 5 6 13440000000000000 5 6 9078000000000000 :=
+theorem road12_10_paid : walk 132038 10 12 1320540 road12_10=true := by decide +kernel
+theorem pair_first6x5_6_5 : Contact.JointCertificate 132038 5 6 13440000000000000 5 6 9078000000000000 :=
   walked (x:=⟨5059,1906,4253,49,1841313,19360870827360⟩) (xs:=road12_10.tail) road12_10_paid (by decide +kernel) (by decide +kernel)
-theorem pair_first6x6_6_4 : Contact.JointCertificate 132054 6 6 13440000000000000 4 6 8538000000000000 :=
+theorem pair_first6x6_6_4 : Contact.JointCertificate 132038 6 6 13440000000000000 4 6 8538000000000000 :=
   walked (x:=⟨5059,1906,4253,49,1841313,19360870827360⟩) (xs:=road12_10.tail) road12_10_paid (by decide +kernel) (by decide +kernel)
-theorem pair_first6x7_6_3 : Contact.JointCertificate 132054 7 6 13440000000000000 3 6 7596000000000000 :=
+theorem pair_first6x7_6_3 : Contact.JointCertificate 132038 7 6 13440000000000000 3 6 7596000000000000 :=
   walked (x:=⟨5059,1906,4253,49,1841313,19360870827360⟩) (xs:=road12_10.tail) road12_10_paid (by decide +kernel) (by decide +kernel)
-theorem pair_first6x8_6_2 : Contact.JointCertificate 132054 8 6 13440000000000000 2 6 7056000000000000 :=
+theorem pair_first6x8_6_2 : Contact.JointCertificate 132038 8 6 13440000000000000 2 6 7056000000000000 :=
   walked (x:=⟨5059,1906,4253,49,1841313,19360870827360⟩) (xs:=road12_10.tail) road12_10_paid (by decide +kernel) (by decide +kernel)
-theorem pair_first6x8more_6_2 : Contact.JointCertificate 132054 8 6 141000000000000000 2 6 6180000000000000 :=
+theorem pair_first6x8more_6_2 : Contact.JointCertificate 132038 8 6 141000000000000000 2 6 6180000000000000 :=
   walked (x:=⟨5059,1906,4253,49,1841313,19360870827360⟩) (xs:=road12_10.tail) road12_10_paid (by decide +kernel) (by decide +kernel)
 end Aster71.Biv
 end

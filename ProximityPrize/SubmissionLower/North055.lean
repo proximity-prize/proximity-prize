@@ -1,5 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.North054
+set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -234,7 +235,7 @@ theorem cubic_slack {e b D f : ℕ} (he : 42614129160 ≤ e) (hb : 953 ≤ b)
     (hd : D ≤ 131071 + b) (hf : f ≤ 262144) :
     262144*(192*(27*e+1)+252*e) + f*(7569*e+285) +
       (Pole.size 41 (27*e) 1 b + Pole.size 41 (27*e) p b) + (27*e+1)*(D*861) <
-      (27*e+1)*(42*(41*b+41*b+(178382*23+f*6))) := by
+      (27*e+1)*(42*(41*b+41*b+(178373*23+f*6))) := by
   rw [size41,size41]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
@@ -245,7 +246,7 @@ theorem cubic_slack {e b D f : ℕ} (he : 42614129160 ≤ e) (hb : 953 ≤ b)
   have hm₂ := Nat.mul_le_mul_right e hb
   have hprod : b*42614129160 + 953*e ≤ b*e + 953*42614129160 := by omega
   linarith only [hd,hde,hf,hfe,hprod,he,hb]
-def budgetHeight (b f : ℕ) := 41*b+41*b+(178382*23+f*6)
+def budgetHeight (b f : ℕ) := 41*b+41*b+(178373*23+f*6)
 theorem cubic_budget (A : I → Station 2 2 e) {b D : ℕ} (he : 42614129160 ≤ e)
     (hb : 953 ≤ b) (hd : D ≤ 131071 + b) :
     (∑ i, (A i).bill 41 (27*e) D (budgetHeight b (residue A)) 23 6) +
@@ -295,7 +296,7 @@ theorem Input.cubic_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   let D := 131071 + B.natDegree - a
   let L₀ := budgetHeight B.natDegree (residue A)
   obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation_poles P R A hinj hp hr hpr 41 (27*e) D 23 6
-    178382 L₀ (by rw [hP,hR]; exact le_rfl)
+    178373 L₀ (by rw [hP,hR]; exact le_rfl)
     (by rw [hP,hR]; exact cubic_budget A he hb (Nat.sub_le ..))
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
