@@ -1,8 +1,12 @@
-import ProximityPrize.SubmissionLower.Arc116
-set_option Elab.async true
+import ProximityPrize.SubmissionLower.Arc115
+
+set_option autoImplicit false
+
+section Arc181
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
-set_option Elab.async true
+set_option Elab.async false
 set_option autoImplicit false
 section
 /-! Start with a factor above the uniform price. Prefer an index at least five so all higher-index exceptions cost at most the uniform price in the remaining case. -/
@@ -84,3 +88,92 @@ theorem Seed.start_max (hr : Seed f y R) (g : Concrete k f y)
 end Aster71.Raw
 end
 end
+end Arc181
+
+section BillAdvance
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
+
+open ProximityPrize.Benchmark Koala73.Protocol
+variable {fam : Family} {ρ : K →+* k} {z : K}
+
+variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {δ : ℕ}
+
+local notation "jets" => fieldJet E ρ fam
+
+open Tests
+variable {p q : ℕ}
+
+variable {D : Polynomial k} {S : Banner.Axis k}
+
+theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132054)
+    (τ : Swell.Trace ρ fam D S)
+    (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
+    (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →
+      G.totalDegree ≤ 30 → (hits fam jets G).card ≤ due (Raw.index G))
+    (six : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G=6 →
+      2 ≤ G.totalDegree → G.totalDegree ≤ 5 →
+      (hits fam jets G).card ≤ income G.totalDegree (Raw.index G))
+    (bill : Bill H.totalDegree (Raw.index H) n floor) :
+    Rich fam jets R H n := by
+  obtain ⟨q⟩ := src.table
+  obtain ⟨W,A,U,xs,next,hs,hw,hv,ok⟩ := bill.ready
+  rw [passesI,Bool.and_eq_true,decide_eq_true_eq] at ok
+  obtain ⟨⟨h₁,h₂,h₃,h₄⟩,h₅⟩ := ok
+  refine ⟨h.toAtom,h.full,lt_of_not_ge fun hn => ?_⟩
+  obtain ⟨G,hG,h',hk⟩ := getSecond src fit h hn hs hw h₁ h₂ h₃ h₄
+    (by
+      intro e v ht
+      have h₆ := limits_sound h₅ ht
+      rw [Bool.and_eq_true,decide_eq_true_eq] at h₆
+      exact h₆.1.2.2)
+  have ht := limits_sound h₅ (h'.possible src.seed hk)
+  rw [Bool.and_eq_true,decide_eq_true_eq,Bool.or_eq_true] at ht
+  obtain ⟨⟨hu,hb,_⟩,hx|ht⟩ := ht
+  · exact Swell.voucher_reject τ src h h' hG.coprime hx
+  unfold secondI at ht
+  rcases of_decide_eq_true ht with he|⟨hd₁,hd₂,hf₁,hf₂,fee,choice⟩
+  · exact h'.reject q src.seed (graph_sound he)
+  let V := next G.totalDegree (Raw.index G)
+  have hm : (hits fam jets G).card ≤ target-(n+220+V.price (95-Raw.index H-Raw.index G))-1 := by
+    rcases choice with he|⟨hl,hu',he⟩|⟨ha,hb'⟩|⟨ha,hb',hc⟩|⟨hu',hl,hh,hc⟩
+    · exact h'.graph q src.seed (graph_sound he) (fun _ => rfl)
+    · exact (early h' hl (by omega)).trans he
+    · exact (pick.1 G h'.toAtom ⟨hu,hb⟩ ha).trans hb'
+    · exact (pick.2 G h'.toAtom ha hb').trans (hn.trans hc)
+    · exact (six h' hu' hl hh).trans hc
+  have hp := hG.reserve q.toSetup h h' hd₁ hd₂ hf₁.sound hf₂.sound
+  have cut : n+(target-(n+220+V.price (95-Raw.index H-Raw.index G))-1)+220+
+        V.price (95-Raw.index H-Raw.index G) < target := by
+    unfold V
+    omega
+  obtain ⟨Q,hQ⟩ := src.seed.retry_two q.toSetup hG h hn hm cut
+  obtain ⟨hq,hq'⟩ := hQ.focus q src.seed (hv _ _).1 hp
+  exact hq.reject q src.seed
+    (graph_sound (of_decide_eq_true (limits_sound (hv _ _).2 (hq.possible src.seed hq'))))
+
+end Aster71.Contact
+end
+end BillAdvance

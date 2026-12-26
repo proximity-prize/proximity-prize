@@ -1,21 +1,172 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
+-- TiltRates
+import ProximityPrize.SubmissionLower.Slateord7_9
+import ProximityPrize.SubmissionLower.BevelCouple
+
+set_option autoImplicit false
+
+section TiltRates
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+
+
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
 namespace Aster71.Bevel
-open Swell
-private def ns_ord8_16 : List Node := [⟨108,598185⟩,⟨148,612098⟩,⟨195,633187⟩,⟨255,664013⟩,⟨324,702890⟩,⟨388,741536⟩,⟨428,744395⟩,⟨475,755408⟩,⟨525,773837⟩,⟨578,798968⟩,⟨633,829613⟩,⟨703,873631⟩,⟨776,923984⟩,⟨853,980736⟩,⟨947,1053769⟩,⟨1046,1133981⟩,⟨1165,1233662⟩,⟨1291,1342044⟩,⟨1390,1429437⟩,⟨1707,1730536⟩,⟨2140,2142655⟩,⟨2904,2870881⟩]
-theorem card_ord8_16 : Card 16 8 5404 2178 16000 60 21651333102457807 := by
-  have hp : pageMix 16 8 5404 2178 16000 60 78 593221 ns_ord8_16=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
 
-private theorem pass_ord8_16_0 : Coverage 16 8 5404 2178 2178 2178 8 8 16000 60 21651333102457807 2097136 4281409 0 8 :=
-  agree (xs:=[⟨4960,72,2400091,24537579319293,0⟩,⟨4993,70,2551947,25254963680523,0⟩,⟨5016,68,2686752,25892540777324,0⟩,⟨5046,67,2805661,26464411535915,0⟩,⟨5056,65,2919144,27001453800070,0⟩,⟨5097,65,3029963,27539427758556,0⟩,⟨5119,64,3137685,28055734823354,0⟩,⟨5157,64,3241976,28562944250634,0⟩,⟨5156,62,3343566,29043728995704,0⟩,⟨5172,61,3444295,29525222831596,0⟩,⟨5207,61,3545000,30013485831294,0⟩,⟨5221,60,3644833,30491001109243,0⟩,⟨5255,60,3744264,30973864254791,0⟩,⟨5287,60,3837847,31432712738747,0⟩,⟨5316,60,3922656,31850884043474,0⟩,⟨5341,60,3995768,32213136722829,0⟩,⟨5363,60,4060106,32533249425152,0⟩,⟨5381,60,4112746,32796075260034,0⟩,⟨5396,60,4156613,33015719661344,0⟩,⟨5408,60,4191707,33191839336624,0⟩,⟨5418,60,4220951,33338878149462,0⟩,⟨5426,60,4244347,33456686429567,0⟩,⟨5433,60,4264818,33559897242360,0⟩,⟨5438,60,4279440,33633903096653,0⟩,⟨5442,60,4281408,33693473030436,0⟩]) (by decide +kernel)
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
-theorem plan_ord8_16 : PlanB 16 8 :=
-  ⟨5404,2178,16000,60,21651333102457807,card_ord8_16,pass_ord8_16_0⟩
+
+open Swell Biv
+variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
+
+
+
+variable {M B C J V Z₁ h₀ χ ξ : ℕ}
+
+def refundTest (χ b x y L₁ M B V C J Z₁ : ℕ) :=
+  decide (262144*C ≤ B*(M*178382-J) ∨
+    (7≤M ∧ M≤8 ∧ b≤M+2 ∧ ((if M=7 then 3 else 9)*B≤262144*Z₁ ∧
+    262144*C ≤ B*((if M=7 then 1285123+3*972 else 1441783+9*972)-J))) ∨
+    (M=9 ∧ b=12 ∧ 16≤L₁ ∧ x<y ∧ 262144*C ≤ B*(262144+11*131071-J)) ∨
+    (M=9 ∧ b=12 ∧ 15≤L₁ ∧ x<y ∧ 9*B≤262144*Z₁ ∧ 262144*C ≤ B*(1620163+9*972-J)) ∨
+    (M=9 ∧ b=11 ∧ χ=1 ∧
+      262144*C ≤ B*(9*178382-J)+V*(1572854-J) ∧ 262144*C ≤ B*(1678340-J)))
+
+theorem refund_sound {x y : ℕ} (ht : refundTest χ b x y L₁ M B V C J Z₁=true)
+    (hl : L ≤ J) : Pays χ b u L h₀ L₁ x y M B V (C-(972-h₀)*Z₁) := by
+  intro ι _ μ bal
+  rw [Nat.mul_sub]
+  have rise {A m e : ℕ} (hm : A+e*h₀ ≤ (∑ i,(m-μ i)) + L)
+      (hv : e*B≤262144*Z₁) (ha : 262144*C ≤ B*(A+e*972-J)) :
+      262144*C-262144*((972-h₀)*Z₁) ≤ B*(∑ i,(m-μ i)) + V*(∑ i,(8-μ i)) := by
+    have hp : A+e*972-J ≤ (∑ i,(m-μ i))+e*(972-h₀) := by
+      have h := Nat.mul_le_mul_left e (show 972≤h₀+(972-h₀) by omega)
+      rw [mul_add] at h
+      omega
+    have he := ha.trans (Nat.mul_le_mul_left B hp)
+    rw [mul_add,show B*(e*(972-h₀))=e*B*(972-h₀) by ring] at he
+    have hh := Nat.mul_le_mul_right (972-h₀) hv
+    rw [show 262144*Z₁*(972-h₀)=262144*((972-h₀)*Z₁) by ring] at hh
+    omega
+  have base {A m : ℕ} (hm : A ≤ (∑ i,(m-μ i)) + L)
+      (ha : 262144*C ≤ B*(A-J)) :
+      262144*C ≤ B*(∑ i,(m-μ i)) + V*(∑ i,(8-μ i)) :=
+    ha.trans ((Nat.mul_le_mul_left B (by omega : A-J ≤ ∑ i,(m-μ i))).trans (Nat.le_add_right ..))
+  rw [refundTest,decide_eq_true_eq] at ht
+  apply le_trans (b:=262144*C-262144*((972-h₀)*Z₁)) (le_refl _)
+  rcases ht with ha | ⟨hm,hn,hb,hz,ha⟩ | ⟨rfl,hb,hs,hxy,ha⟩ | ⟨rfl,hb,hs,hxy,hz,ha⟩ | ⟨rfl,hb,hχ,ha,he⟩
+  · exact (Nat.sub_le ..).trans (base (bal.base M) ha)
+  · have hh := bal.floor M hm hn hb
+    by_cases hM : M=7
+    · simp only [hM,ite_true] at hh hz ha ⊢
+      exact rise (A:=1285123) (e:=3) hh hz ha
+    simp only [hM,ite_false] at hh hz ha
+    exact rise (A:=1441783) (e:=9) hh hz ha
+  · exact (Nat.sub_le ..).trans (base (bal.high hb hs hxy) ha)
+  · exact rise (A:=1620163) (e:=9) (bal.pivot hb hs hxy) hz ha
+  apply le_trans (Nat.sub_le ..)
+  rcases bal.flat hb hχ with h₁|h₂
+  · have hx := bal.base 9
+    exact ha.trans (Nat.add_le_add
+      (Nat.mul_le_mul_left B (by omega : 9*178382-J ≤ ∑ i,(9-μ i)))
+      (Nat.mul_le_mul_left V (by omega : 1572854-J ≤ ∑ i,(8-μ i))))
+  exact base h₂ he
+
 end Aster71.Bevel
+end
+end
+end TiltRates
+
+section TiltMeter
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+
+
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel
+variable {ξ χ : ℕ}
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+open Swell Biv
+variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
+
+variable {M B C J V ξ χ Z₁ h₀ : ℕ}
+
+def slideTest (b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁ : ℕ) :=
+  refundTest χ b (L₀-L₁) (a-b+(w-u)) L₁ M B V C J Z₁ &&
+  decide (5*ξ≤e ∧ b≤a ∧ u≤w ∧ t₀≤z ∧ r₀≤p ∧ L₁≤L₀) &&
+  hotTest (a-b) (w-u) (z-t₀) (p-r₀) m &&
+  (if a+w≤L₀ then
+     decide (a-b+(w-u)≤L₀-L₁) &&
+     Tests.check (fun j => decide ((B*(M-j)+V*(8-j))≤δ+C) &&
+       bulkTest b u a w z p t₀ r₀ (payAt m e ξ j) j (δ+C-(B*(M-j)+V*(8-j)))) (b+u+1)
+   else
+     let y := a+w-L₀
+     let v := a-b+(w-u)-(L₀-L₁)
+     decide (L₀-L₁≤a-b+(w-u) ∧ v≤y) &&
+     checksFit a w z p y m && checksFit (a-b) (w-u) (z-t₀) (p-r₀) v m &&
+     Tests.check (fun j => decide ((B*(M-j)+V*(8-j))≤δ+C) &&
+       rebateTest b u a w z p t₀ r₀ y v (payAt m e ξ j) j (δ+C-(B*(M-j)+V*(8-j)))) (b+u+1))
+
+theorem slide_sound {L : ℕ} (h : slideTest b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁=true)
+    (hl : L ≤ J) : Sliding χ ξ b u a w z p L₀ t₀ r₀ L₁ m e (δ+(972-h₀)*Z₁) L h₀ := by
+  unfold slideTest at h
+  rw [Bool.and_eq_true,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨he,hξ,ha,hw,hz,hp,hL⟩,ht⟩,h⟩ := h
+  refine ⟨hξ,ha,hw,hz,hp,hL,hotTest_sound ht,M,B,V,C-(972-h₀)*Z₁,refund_sound he hl,fun j hj => ?_⟩
+  split at h
+  next h₀ =>
+    rw [Bool.and_eq_true,decide_eq_true_eq] at h
+    rw [bill_full h₀,bill_full h.1]
+    have hv := Tests.checked h.2 (Nat.lt_succ_of_le hj)
+    rw [Bool.and_eq_true,decide_eq_true_eq] at hv
+    have hh := bulkTest_sound hv.2
+    omega
+  next h₀ =>
+    simp only [Bool.and_eq_true,decide_eq_true_eq] at h
+    obtain ⟨⟨⟨⟨hv,hy⟩,h₁⟩,h₂⟩,h⟩ := h
+    have he := Tests.checked h (Nat.lt_succ_of_le hj)
+    rw [Bool.and_eq_true,decide_eq_true_eq] at he
+    have hh := rebate_sound (δ:=δ+C-(B*(M-j)+V*(8-j))) (j:=j) hy ((fit_sound h₁).lower (payAt_le hξ m j))
+      ((fit_sound h₂).lower ((Nat.sub_le _ _).trans (payAt_le hξ m j)))
+      he.2
+    rw [Nat.sub_sub_self (le_of_not_ge h₀),Nat.sub_sub_self hv] at hh
+    omega
+
+end Aster71.Bevel
+end
+end
+end TiltMeter

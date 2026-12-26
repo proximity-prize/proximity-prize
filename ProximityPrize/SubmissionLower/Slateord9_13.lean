@@ -1,24 +1,225 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord9_13 : List Node := [⟨241,1253582⟩,⟨339,1290661⟩,⟨469,1352876⟩,⟨635,1443434⟩,⟨811,1548330⟩,⟨921,1558890⟩,⟨1022,1602805⟩,⟨1149,1680003⟩,⟨1307,1793406⟩,⟨1501,1947501⟩,⟨1734,2144687⟩,⟨2042,2416499⟩,⟨2439,2776914⟩,⟨2941,3241113⟩,⟨3566,3825857⟩,⟨4464,4672602⟩,⟨6000,6129049⟩]
-theorem card_ord9_13 : Card 13 9 11032 4000 33096 66 331747367586772367 := by
-  have hp : pageMix 13 9 11032 4000 33096 66 168 1239193 ns_ord9_13=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- TiltSelect
+import ProximityPrize.SubmissionLower.Slateord8_12
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
-private theorem pass_ord9_13_0 : Coverage 13 9 11032 4000 4000 4000 9 9 33096 66 331747367586772367 1703923 3661269 0 9 :=
-  agree (xs:=[⟨9719,129,2180123,355310897673436,0⟩,⟨9763,124,2332015,364458471755295,0⟩,⟨9801,121,2446088,371519270053510,0⟩,⟨9850,120,2538936,377367638264900,0⟩,⟨9893,119,2624412,382697288496630,0⟩,⟨9926,118,2696334,387232381503760,0⟩,⟨9956,117,2764939,391508243305497,0⟩,⟨9997,117,2826923,395423528037552,0⟩,⟨10002,115,2884168,398978133930205,0⟩,⟨10037,115,2937993,402365082516168,0⟩,⟨10052,114,2987221,405446717076627,0⟩,⟨10065,113,3034182,408385379023765,0⟩,⟨10094,113,3079563,411235492736438,0⟩,⟨10121,113,3121814,413897320412138,0⟩,⟨10129,112,3162489,416436975627237,0⟩,⟨10135,111,3200704,418828703851629,0⟩,⟨10158,111,3237338,421126686494498,0⟩,⟨10180,111,3272380,423330146963040,0⟩,⟨10183,110,3307108,425500082956679,0⟩,⟨10222,111,3339277,427551310549538,0⟩,⟨10203,109,3370038,429449346288115,0⟩,⟨10222,109,3400851,431379342570721,0⟩,⟨10240,109,3430043,433211366542829,0⟩,⟨10258,109,3459234,435046886974606,0⟩,⟨10275,109,3486804,436783633286164,0⟩,⟨10291,109,3512752,438421047288146,0⟩,⟨10287,108,3538866,440051080604221,0⟩,⟨10282,107,3563813,441599774221697,0⟩,⟨10297,107,3588590,443150891746886,0⟩,⟨10312,107,3613366,444704425670412,0⟩,⟨10327,107,3638143,446260368381651,0⟩,⟨10341,107,3661268,447714748038892,0⟩]) (by decide +kernel)
+section
+/-! Every interpolated polynomial must exhaust the regular_tilt sample budget. -/
+set_option maxHeartbeats 950000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell.Tilt
+open Deck
+open Gauge
+open Pool
+open Finset Module
+open scoped Classical Pointwise
 
-private theorem pass_ord9_13_1 : Coverage 13 9 11032 4000 4000 4000 9 9 33096 66 331747367586772367 3661269 3924625 0 9 :=
-  agree (xs:=[⟨10355,107,3684393,449171212951305,0⟩,⟨10368,107,3705866,450529050054607,0⟩,⟨10338,105,3726192,451787962445375,0⟩,⟨10350,105,3746388,453048418347414,0⟩,⟨10362,105,3766583,454310413716016,0⟩,⟨10374,105,3786778,455573944462409,0⟩,⟨10386,105,3806974,456839006453757,0⟩,⟨10398,105,3827169,458112443587127,0⟩,⟨10409,105,3845681,459281689433674,0⟩,⟨10419,105,3862511,460345766676409,0⟩,⟨10429,105,3879340,461410914272844,0⟩,⟨9581,66,3907152,462477129801979,0⟩,⟨9621,66,3924624,466752622038019,0⟩]) (by decide +kernel)
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  {S T U V W A B : Submodule E Φ} {f g h : Polynomial Φ}
+  {a b c d e i j k l m n p q r s t : ℕ}
+  {x y z : Φ}
 
-theorem plan_ord9_13 : PlanB 13 9 :=
-  ⟨11032,4000,33096,66,331747367586772367,card_ord9_13,(Coverage.join pass_ord9_13_0 pass_ord9_13_1)⟩
-end Aster71.Bevel
+variable {v : Scale Φ} {q₀ q₁ μ η α β γ ω τ κ r₀ : ℚ} {δ : Derivation ℤ Φ Φ}
+
+open MvPolynomial Koala73.Geometry
+local notation "Coord" => Fin 4
+variable {φ : MvPolynomial Coord E →ₐ[E] Φ} {u : Coord → E}
+  {P Q H : MvPolynomial Coord E}
+  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
+
+variable {w₁ w₂ : Coord → ℕ} {w w' : ℕ} {B₀ : Box Coord}
+
+open Koala73.Protocol
+open Layers Census
+
+variable {ι : Coord} {ν : Coord →₀ ℕ}
+
+variable {d₀ : Derivation ℤ E E} {D₀ δ₀ η₀ : Derivation ℤ Φ Φ}
+
+variable {family : Family} {J : K → Coord → E} {I₀ : Finset K} {ξ : K →+* E}
+    {B₁ : Box Coord} {u₀ : E} {b₀ u₁ : ℕ} {r₁ : Rate} {basis : family.Basis}
+
+open Tests
+variable {k₀ : Type} [Field k₀] [Algebra (Polynomial k₀) E]
+  [IsFractionRing (Polynomial k₀) E] [Infinite E] [CharP E 2130706433]
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k₀) E)
+
+theorem fuel_le (hx : floorCash u₁≤fuel b u₁) :
+    1000000*((fuel b u₁:ℚ)+4)+Layers.discard b u₁ ≤ budget b u₁ := by
+  have h : 720*(1000000*(fuel b u₁+4))+Tests.fee b u₁ b u₁≤720*budget b u₁ := by
+    unfold fuel at *
+    unfold floorCash at hx
+    split at hx <;> omega
+  have h' : 720*(1000000*((fuel b u₁:ℚ)+4))+(Tests.fee b u₁ b u₁:ℚ)≤720*(budget b u₁:ℚ) := by
+    exact_mod_cast h
+  rw [fee_eq] at h'
+  unfold Layers.discard
+  linarith only [h']
+theorem fuel_price (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
+    (hn : budget b u₁<I₀.card) (hx : floorCash u₁≤fuel b u₁) :
+    1000000*((fuel b u₁:ℚ)+4) < (clearSet H J I₀).card ∧
+    60000000000000000 ≤ (clearSet H J I₀).card ∧
+      (vertical u₁ ≤ 7 ∨ 90000000000000000 ≤ (clearSet H J I₀).card) := by
+  have hs := h.singular g.toSetup
+  have hc : ((I₀.filter (fun z => eval (J z) (pderiv 3 H)=0)).card:ℚ) +
+      (clearSet H J I₀).card = I₀.card := by
+    exact_mod_cast card_filter_add_card_filter_not (s:=I₀)
+      (fun z => eval (J z) (pderiv 3 H)=0)
+  have ht : 1000000*((fuel b u₁:ℚ)+4) < (clearSet H J I₀).card := by
+    linarith only [hs,hc,fuel_le hx,(Nat.cast_lt.mpr hn : (budget b u₁:ℚ)<I₀.card)]
+  refine ⟨ht,?_⟩
+  have h₁ : 1000000*(fuel b u₁+4) < (clearSet H J I₀).card := by exact_mod_cast ht
+  unfold floorCash at hx
+  split at hx
+  next he => exact ⟨by omega,Or.inl (by rw [he];decide)⟩
+  exact ⟨by omega,Or.inr (by omega)⟩
+
+theorem regular_tilt (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
+    (hn : budget b u₁<I₀.card) (hx : floorCash u₁≤fuel b u₁)
+    (hp : core b u₁) (hr : ShortEq k₀ H)
+    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
+    ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ (horizontal b u₁) (vertical u₁) ∧
+      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((rate b u₁:ℚ)^2) (117200/6) := by
+  have hs : clearSet H J I₀⊆I₀ := filter_subset _ _
+  have ht := (fuel_price h g hn hx).2
+  have hh := h.restrict hs (card_pos.mp (by have := ht.1;omega))
+  have he : ∀ z∈clearSet H J I₀,eval (J z) (pderiv 3 H)≠0 := fun z hz => (mem_filter.mp hz).2
+  obtain ⟨_,_,_,_,hv,hs',_⟩ := bounds hp
+  obtain ⟨B,hB⟩ := tile hv hs'
+  have hT := tile_rates hh g hp hB ht hr he
+  obtain ⟨v,hv⟩ := has_setting (A₀:=((rate b u₁:ℚ)^2)) (l₀:=6) hφ hf
+    (h.model hB.toRoom) (by decide) (by simpa only [Nat.cast_ofNat] using hT) he
+  exact ⟨B,v,hB,hv⟩
+
+theorem selectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
+    (hn : budget b u₁<I₀.card) (hx : floorCash u₁≤fuel b u₁)
+    (hp : core b u₁) (hr : ShortEq k₀ H)
+    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
+    (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈DoubleCut.roofC φ l a w z₀ p₀ r₂ (n+1))
+    (hM : r₂=2 ∨ r₂=3) (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
+    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hμ : 0<μ) (hk : (k:ℚ)<τ) (hτ : τ≤l)
+    (hu : u₁*n<6*radius u₁*(k+1))
+    (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
+    1000000*((fuel b u₁:ℚ)+4) < shared l k μ τ (price b u₁ a w)
+      (price b u₁ (b-1) (u₁-2)) := by
+  let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
+  have hsep : φ (pderiv 3 H)≠0 := fun he =>
+    partial_out hh.derivative (Ideal.mem_span_singleton.mpr ((hφ _).mp he))
+  obtain ⟨δ,hd⟩ := has_shift hφ hf g.d
+  obtain ⟨B,v,hB,hSet⟩ := regular_tilt hh g hn hx hp hr hφ hf
+  have hv : Plane.Multiplicity φ δ (radius u₁) := by
+    rw [h₆]
+    exact Plane.single φ δ
+  have hb : H.totalDegree<2130706433 := hh.degree.le.trans_lt (hh.small.trans_lt (by decide))
+  rw [←hh.degree] at hsmall
+  have hu' : 6*n < 6*radius u₁*(k+1) := by simpa only [h₆] using hu
+  have hguard := Plane.pair_guarded hφ hf hsep hd hb hsmall hv hu' h₀ hroof hM hW
+  have hfull : h∈Banner.roof φ l a w (w+1) := by
+    refine (Banner.palette_mono le_rfl (Submodule.map_mono ?_)) hroof
+    intro F hF
+    refine Banner.tail_mem.mpr fun x hx => ?_
+    obtain ⟨h1,h2,_,_,_⟩ := DoubleCut.strip_memC.mp (DoubleCut.tail_memC.mp hF x hx)
+    refine Banner.strip_mem.mpr ⟨h1,h2,?_⟩
+    rw [Banner.tail_eq]
+    rw [Contact.ord_eq] at h2
+    omega
+  obtain ⟨_,_,hu₀,_,_,_,hs,ht,_⟩ := bounds hp
+  let ζ : K →+* E := (lifted E).comp ρ
+  have hz : ∀ z,g.d (ζ z)=0 := fun _ => g.properties.deriv.constant _
+  have hsum := hSet.combined hf hd ζ.injective hz
+    (fun z he => g.jets.aligned z (hh.inside (mem_filter.mp he).1))
+    le_rfl (show u₁-3+1 ≤ u₁-2 by omega) h₀ hfull (hl.trans (by decide)) hμ hk hτ hguard
+    hslant
+  rw [hB.price_eq,hB.price_eq] at hsum
+  exact lt_of_lt_of_le (fuel_price hh g hn hx).1 hsum
+
+theorem selectDF {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
+    (hn : budget b u₁<I₀.card) (hx : floorCash u₁≤fuel b u₁)
+    (hp : core b u₁) (hr : ShortEq k₀ H)
+    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
+    (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈DoubleCut.roofC φ l a w z₀ p₀ r₂ (n+1))
+    (hM : r₂=2 ∨ r₂=3) (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
+    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hμ : 0<μ) (hk₀ : 0<k) (hk : (k:ℚ)<τ) (hτ : τ≤l)
+    (hu : u₁*n<6*radius u₁*(k+1))
+    (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
+    1000000*((fuel b u₁:ℚ)+4) < sharpened l k μ τ (price b u₁ a w)
+      (price b u₁ (b-1) (u₁-2)) := by
+  let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
+  have hsep : φ (pderiv 3 H)≠0 := fun he =>
+    partial_out hh.derivative (Ideal.mem_span_singleton.mpr ((hφ _).mp he))
+  obtain ⟨δ,hd⟩ := has_shift hφ hf g.d
+  obtain ⟨B,v,hB,hSet⟩ := regular_tilt hh g hn hx hp hr hφ hf
+  have hv : Plane.Multiplicity φ δ (radius u₁) := by
+    rw [h₆]
+    exact Plane.single φ δ
+  have hb : H.totalDegree<2130706433 := hh.degree.le.trans_lt (hh.small.trans_lt (by decide))
+  rw [←hh.degree] at hsmall
+  have hu' : 6*n < 6*radius u₁*(k+1) := by simpa only [h₆] using hu
+  have hguard := Plane.pair_guarded hφ hf hsep hd hb hsmall hv hu' h₀ hroof hM hW
+  have hfull : h∈Banner.roof φ l a w (w+1) := by
+    refine (Banner.palette_mono le_rfl (Submodule.map_mono ?_)) hroof
+    intro F hF
+    refine Banner.tail_mem.mpr fun x hx => ?_
+    obtain ⟨h1,h2,_,_,_⟩ := DoubleCut.strip_memC.mp (DoubleCut.tail_memC.mp hF x hx)
+    refine Banner.strip_mem.mpr ⟨h1,h2,?_⟩
+    rw [Banner.tail_eq]
+    rw [Contact.ord_eq] at h2
+    omega
+  obtain ⟨_,_,hu₀,_,_,_,hs,ht,_⟩ := bounds hp
+  let ζ : K →+* E := (lifted E).comp ρ
+  have hz : ∀ z,g.d (ζ z)=0 := fun _ => g.properties.deriv.constant _
+  have hsum := hSet.facet hf hd ζ.injective hz
+    (fun z he => g.jets.aligned z (hh.inside (mem_filter.mp he).1))
+    le_rfl (show u₁-3+1 ≤ u₁-2 by omega) h₀ hfull (hl.trans (by decide)) hμ hk₀ hk hτ hguard
+    hslant
+  rw [hB.price_eq,hB.price_eq] at hsum
+  exact lt_of_lt_of_le (fuel_price hh g hn hx).1 hsum
+
+theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
+    (hn : budget b u₁<I₀.card) (hp : core b u₁) (hr : ShortEq k₀ H)
+    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
+    (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈DoubleCut.roofC φ l a w z₀ p₀ r₂ (n+1))
+    (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
+    (page : CardD b u₁ a w z₀ p₀ r₂ l e c)
+    (hs : Mixed b u₁ a w l e u₁ n r)
+    (hd : d≤972) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47311*j+d*i≤r → hazard u₁*j≤m →
+      h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
+    False := by
+  rcases hs with hs | hs
+  · obtain ⟨k,y,hu,hy,ho⟩ := hs
+    obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
+    refine (hcost.toll hp page.bound hμ hk).not_gt
+      (selectD hh g hn page.floor hp hr hφ hf ρ h₀ hroof page.rule hW h₆ page.small page.bound
+        hμ hk hτ hu ?_)
+    intro z hz i j hij
+    have h₁ : 0<κ := lt_of_lt_of_le (by norm_num) hκ
+    have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
+    have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
+    have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47311:ℕ)≤κ)
+      h₂ hμ.le h₃ h₄ hij
+    exact ht z hz i j h₅ h₆
+  · obtain ⟨k,y,hu,hy,ho⟩ := hs
+    obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
+    have hk₀ : 0<k := by exact_mod_cast ho.step
+    refine (hcost.toll hp page.bound hμ hk₀ hk).not_gt
+      (selectDF hh g hn page.floor hp hr hφ hf ρ h₀ hroof page.rule hW h₆ page.small page.bound
+        hμ hk₀ hk hτ hu ?_)
+    intro z hz i j hij
+    have h₁ : 0<κ := lt_of_lt_of_le (by norm_num) hκ
+    have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
+    have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
+    have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47311:ℕ)≤κ)
+      h₂ hμ.le h₃ h₄ hij
+    exact ht z hz i j h₅ h₆
+
+
+end Aster71.Swell.Tilt
+end
+end

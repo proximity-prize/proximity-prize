@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.DoubleRank
+import ProximityPrize.SubmissionLower.DoubleUpper
 
 set_option linter.unusedSectionVars false
 section

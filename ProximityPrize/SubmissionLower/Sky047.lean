@@ -154,7 +154,7 @@ structure Host (c : Phase) (E : ℚ) (P : Ideal R) (axis : Bool) (ρ : Entry)
   packet : Packet g w₀ Γ h
   tuning : Tuning c h
   frame : Frame c E
-  price : c.L ≤ 72868
+  price : c.L ≤ 72904
   high : E ≤ Dual.E₁
   labels : On g w₀ P Γ'
   sample : Γ' ⊆ Γ
@@ -524,15 +524,15 @@ theorem Reads.test (q : Reads x g u B G d) (hz : z ∈ u) (hd : (g z).natDegree 
   · rw [mul_comm]
 local instance (priority := high) : DecidableEq I := Classical.typeDecidableEq _
 variable {P : Ideal (MvPolynomial σ Ω)} {v : σ → ℕ}
-theorem Reads.screen (hg : Geo.Packet g s t h) (hd : h ≤ 5369) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136440) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
-    (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136440, WeightCap v (10+l*2) (G l))
+theorem Reads.screen (hg : Geo.Packet g s t h) (hd : h ≤ 5391) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136462) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136462, WeightCap v (10+l*2) (G l))
     (hon : ∀ q ∈ P, ∀ z ∈ u, eval (x z) q = 0)
     (i : σ) (hi : v i ≤ 10) (hv : ∀ y : K, MvPolynomial.X i - C (x y i) ∉ P)
     (W : Weights u x v P 262144) : W.total < 262000 := by
   by_contra! hw
   obtain ⟨r,U,V,F,a,H,hfull,hdeg,_⟩ := hg
-  have hcap : 131071 + U.natDegree - a ≤ 136440 := by omega
+  have hcap : 131071 + U.natDegree - a ≤ 136462 := by omega
   obtain ⟨y,hy⟩ := except_one71 H.toPacket hcap
   let c := u.filter fun z => z ≠ y
   have hu : c ⊆ u := filter_subset _ _
@@ -588,9 +588,9 @@ def Allowance (u : Finset K) (x : K → σ → Ω) (v : σ → ℕ) (P : Ideal (
   ∀ {f : MvPolynomial σ Ω} {n : ℕ}, f ∉ P → WeightCap v n f →
     ∀ t : K → ℕ, (∀ z ∈ u, t z ≤ 262144) → (∀ z ∈ u, f ∈ thick (x z) (t z)) →
       4 * (∑ z ∈ u, μ z*t z) ≤ (n : ℚ)*b
-theorem Reads.tariff (hg : Geo.Packet g s t h) (hd : h ≤ 5369) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136440) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
-    (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136440, WeightCap v (10+l*2) (G l))
+theorem Reads.tariff (hg : Geo.Packet g s t h) (hd : h ≤ 5391) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136462) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136462, WeightCap v (10+l*2) (G l))
     (hon : ∀ q ∈ P, ∀ z ∈ u, eval (x z) q = 0)
     (i : σ) (hi : v i ≤ 10) (hv : ∀ y : K, MvPolynomial.X i - C (x y i) ∉ P)
     (hm : ∀ z ∈ u, 0 ≤ μ z) (hn : 0 ≤ b) (ha : Allowance u x v P μ b) :
@@ -622,11 +622,11 @@ def inputs (U B : MvPolynomial σ Ω) (G : ℕ → MvPolynomial σ Ω) : Sensors
   | none => U
   | some none => B
   | some (some i) => G i.val
-theorem input_slot {l : ℕ} (hl : l ≤ 136440) :
+theorem input_slot {l : ℕ} (hl : l ≤ 136462) :
     inputs U B G (some (slot71 l)) = G l := by
   simp only [slot71,inputs,min_eq_left hl]
-theorem Reads.recover (hg : Geo.Packet g s t h) (hd : h ≤ 5369) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136440) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+theorem Reads.recover (hg : Geo.Packet g s t h) (hd : h ≤ 5391) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136462) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hon : ∀ z ∈ u, x z ∈ zeroLocus Ω P) (hv : ∀ y : Ω, U - C y ∉ P)
     (hm : ∀ z ∈ u, 0 ≤ μ z) (hn : 0 ≤ b)
     (ha : Allowance u (fun z i => eval (x z) (inputs U B G i)) ticket
@@ -757,8 +757,8 @@ theorem thick_four {f : A} {y : σ → Ω} (h : f ∈ thick y n) : f^4 ∈ thick
   rw [thick_eq_pow,mul_comm,pow_mul,←thick_eq_pow]
   exact Ideal.pow_mem_pow h _
 theorem Ladder.mass_bound (q : Ladder P D B G)
-    (hg : Geo.Packet g s t h) (hd : h ≤ 5369) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136440) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hg : Geo.Packet g s t h) (hd : h ≤ 5391) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136462) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hi : Set.InjOn x ↑u) (hp : J.IsPrime) (hle : P ≤ J) (hdim : dim J = n) :
     mass x u n J ≤ 65500^n * mixed J (List.replicate n D) := by
   induction n generalizing J u with
@@ -780,7 +780,7 @@ theorem Ladder.mass_bound (q : Ladder P D B G)
     have hl : ProperList (List.replicate n D) := ProperList.replicate q.good n
     have hpos : 0 ≤ 65500^n * mixed J (D :: List.replicate n D) :=
       mul_nonneg (by positivity) (mixed_nonneg (hl.cons q.good) (by simp [hdim]))
-    have hc' : Reads x g v B G 136440 := fun z hz => hc z (hu hz)
+    have hc' : Reads x g v B G 136462 := fun z hz => hc z (hu hz)
     rw [he,List.replicate_succ,pow_succ',mul_assoc]
     refine hc'.recover hg hd (hu.trans hs) (fun z hz => hb z (hu hz)) hon hv hm hpos ?_
     intro f k hf hf' τ _ hτ
@@ -797,8 +797,8 @@ theorem Ladder.mass_bound (q : Ladder P D B G)
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun z _ => by dsimp [m];push_cast;ring
 theorem Ladder.total (q : Ladder P D B G)
-    (hg : Geo.Packet g s t h) (hd : h ≤ 5369) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136440) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hg : Geo.Packet g s t h) (hd : h ≤ 5391) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136462) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hi : Set.InjOn x ↑u) (hp : J.IsPrime) (hle : P ≤ J) (hdim : dim J = n)
     (hon : ∀ z ∈ u, x z ∈ zeroLocus Ω J) :
     (u.card:ℚ) ≤ 65500^n * mixed J (List.replicate n D) := by
@@ -868,7 +868,7 @@ theorem ticket_eq (i : Sensors) : ticket i = 2*spanCost i := by
   · simp only [ticket,Koala73.Slices.Orbit.QuoinScreen71.width71,spanCost];omega
 variable [Fintype σ]
 theorem fits_box (hw : w ≤ d) (hU : U ∈ tile E d w a 2)
-    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136440, G l ∈ tile E d w a (5+l)) :
+    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136462, G l ∈ tile E d w a (5+l)) :
     Fits (tile E d w a 2) U B G := by
   have hh : ∀ i, inputs U B G i ∈ tile E d w a (spanCost i) := by
     rintro (_|(_|i))
@@ -906,7 +906,7 @@ variable {x : K → σ → Ω} {t u : Finset K} {s : K} {g : Decoders}
 def Coverage (P : Ideal A) (E : (Fin 3 ⊕ ι) ≃ σ) (d w : ℕ) (a : ι → ℕ) : Prop :=
   ∀ i : σ, MvPolynomial.X i ∈ tile E d w a 2 ∨ ∃ c : Ω, MvPolynomial.X i - C c ∈ P
 theorem Coverage.ladder (q : Coverage P E d w a) (hw : w ≤ d)
-    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136440, G l ∈ tile E d w a (5+l)) :
+    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136462, G l ∈ tile E d w a (5+l)) :
     Ladder P (tile E d w a 2) B G := by
   refine ⟨box_good ..,?_⟩
   intro J hp hj hd
@@ -928,9 +928,9 @@ theorem Coverage.ladder (q : Coverage P E d w a) (hw : w ≤ d)
   exact hd.ne' ((finite_zeroLocus_iff_natDegree_affineHilbertPolynomial_eq_zero J).mp
     ((Set.finite_singleton _).subset hf))
 theorem Coverage.price (q : Coverage P E d w a) (hw : w ≤ d)
-    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136440, G l ∈ tile E d w a (5+l))
-    (hg : Geo.Packet g s t h) (hd : h ≤ 5369) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136440) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136462, G l ∈ tile E d w a (5+l))
+    (hg : Geo.Packet g s t h) (hd : h ≤ 5391) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136462) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hi : Set.InjOn x ↑u) (hp : J.IsPrime) (hle : P ≤ J) (hdim : dim J = n)
     (hon : ∀ z ∈ u, x z ∈ zeroLocus Ω J) :
     (u.card:ℚ) ≤ 65500^n * mixed J (List.replicate n (tile E d w a 2)) :=
@@ -1034,13 +1034,13 @@ theorem hasse_step (i : ℕ) (y : Polynomial L) :
   rw [LinearMap.comp_apply,Polynomial.hasseDeriv_one,LinearMap.smul_apply,Nat.choose_one_right,
     add_comm 1 i,nsmul_eq_mul] at hh
   rw [dX_algebraMap,hh,map_mul,map_natCast]
-theorem succ_ne (h : i+1 ≤ 136440) : (↑(i+1:ℕ):BaseField) ≠ 0 := by
+theorem succ_ne (h : i+1 ≤ 136462) : (↑(i+1:ℕ):BaseField) ≠ 0 := by
   have hn := nat_ne (n:=i+1) (by omega) (h.trans_lt (by decide))
   intro he
   apply hn
   rw [←map_natCast (algebraMap BaseField Ω),he,map_zero]
 theorem correct {x : Fin 5 → BaseField} (hx : x 0 = ι y) (hM : M.Regular)
-    (he : M.Exact x) (hb : eval x M.B ≠ 0) (hi : i ≤ 136440) :
+    (he : M.Exact x) (hb : eval x M.B ≠ 0) (hi : i ≤ 136462) :
     eval x (M.num i) = eval x M.B ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x M.loss = dX (eval x M.B) := by
     apply mul_left_cancel₀ hb
@@ -1129,7 +1129,7 @@ theorem active_exact (hw : degreeOf 2 H = 0) (hz : eval (coords y c n) H = 0) :
   exact he
 theorem Motor.sample (M : Motor) (hm : M.Regular)
     (he : M.Exact (physicalPoint g s z))
-    (hb : eval (point g s z) (includeRaw M.B) ≠ 0) {i : ℕ} (hi : i ≤ 136440) :
+    (hb : eval (point g s z) (includeRaw M.B) ≠ 0) {i : ℕ} (hi : i ≤ 136462) :
     eval (point g s z) (includeRaw (M.num i)) = eval (point g s z) (includeRaw M.B) ^ i *
       embed (Polynomial.hasseDeriv i (g z)) := by
   rw [←aeval_eq_eval,raw_eval] at hb
@@ -1141,7 +1141,7 @@ theorem Motor.sample (M : Motor) (hm : M.Regular)
 theorem implicit_reads (hz : ∀ z ∈ Γ, aeval (point g s z) (includeRaw H) = 0)
     (hb : ∀ z ∈ Γ, eval (point g s z) (includeRaw (implicitMotor H).B) ≠ 0) :
     Reads (point g s) g Γ (includeRaw (implicitMotor H).B)
-      (fun i => includeRaw ((implicitMotor H).num i)) 136440 := by
+      (fun i => includeRaw ((implicitMotor H).num i)) 136462 := by
   intro z hm i hi
   refine Motor.sample _ (implicit_regular _) ?_ (hb z hm) hi
   apply implicit_exact (y:=liftPoly (g z)) (c:=algebraMap K L (z-s)) (n:=p7000)

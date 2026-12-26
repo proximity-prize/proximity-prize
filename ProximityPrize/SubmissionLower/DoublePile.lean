@@ -1,124 +1,28 @@
-import ProximityPrize.SubmissionLower.DoubleReserve
-
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 16000
+-- PairList11_14
+import ProximityPrize.SubmissionLower.HingeEdges
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.DoubleCut
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open Layers Raw Census
-open scoped Classical Pointwise
-local notation "Coord" => Fin 4
-
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ : ℕ}
-  {F G H Q R : Form k} {x y : Shape} {α β : k}
-local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
-local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
-
-
-
-open Hinge (pool inside charge space)
-
-open Banner
-variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
-  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
-  {π : Labels k →ₗ[k] Labels k}
-local notation "LC" => Polynomial.C (R:=Form k)
-local notation "LV" => (Polynomial.X : Labels k)
-
-def count (a w z q₀ : ℕ) := (Hinge.pool a w z q₀).card
-def shelf (k : Type) [Field k] (l a w z q₀ : ℕ) := Banner.palette l (cell k a w z q₀)
-def stack (k : Type) [Field k] (l a w z q₀ h : ℕ) := Banner.palette l (stock k a w z q₀ 0 h)
-
-theorem in_shelf : P ∈ shelf k l a w z q₀ ↔ P.natDegree≤l ∧ ∀ i,P.coeff i ∈ cell k a w z q₀ :=
-  mem_palette
-
-theorem in_stack : P ∈ stack k l a w z q₀ h ↔ P.natDegree≤l ∧ ∀ i,P.coeff i ∈ stock k a w z q₀ 0 h :=
-  mem_palette
-
-theorem stack_le : stack k l a w z q₀ h ≤ shelf k l a w z q₀ := palette_mono le_rfl stock_le
-
-theorem stock_full : stock k a w z q₀ d n ≤ physical k a w w d n := fun _ hf => relax hf
-
-theorem stack_full : stack k l a w z q₀ h ≤ slab k l a w h := palette_mono le_rfl stock_full
-
-theorem shelf_full : shelf k l a w z q₀ ≤ rack k l a w :=
-  palette_mono le_rfl (fun _ hf => (Clipped.caps.mp (caps.mp hf).1).1)
-
-instance finite_stack : Module.Finite k (stack k l a w z q₀ h) :=
-  Submodule.finiteDimensional_of_le stack_full
-
-theorem stack_dim (k : Type) [Field k] (l a w z q₀ h : ℕ) :
-    finrank k (stack k l a w z q₀ h)=(l+1)*(h*count a w z q₀) := by
-  rw [stack,palette_dim,stock_dim,Hinge.space]
-  simp [count,smul_eq_mul,mul_comm]
-
-theorem cell_mono (ha : a≤b) : cell k a w z q₀ ≤ cell k b w z q₀ := by
-  intro F hF
-  exact caps.mpr ⟨box_mono ha le_rfl le_rfl (caps.mp hF).1,(caps.mp hF).2⟩
-
-theorem shelf_product (hF : F ∈ cell k b u r r₀) (hP : P ∈ shelf k l a w z q₀) :
-    LC F * P ∈ shelf k l (b+a) (u+w) (r+z) (r₀+q₀) := by
-  obtain ⟨hd,h⟩ := in_shelf.mp hP
-  refine in_shelf.mpr ⟨(Polynomial.natDegree_C_mul_le ..).trans hd,fun i => ?_⟩
-  rw [Polynomial.coeff_C_mul]
-  exact product hF (h i)
-
-theorem shelf_const (D : Polynomial k) (hP : P ∈ shelf k l a w z q₀) :
-    LC (cc D) * P ∈ shelf k l a w z q₀ := by
-  have hc : cc D ∈ cell k 0 0 0 0 := caps.mpr ⟨const_box D,WeightCap.const _⟩
-  simpa only [zero_add] using shelf_product hc hP
-
-theorem thin (hh : 0<h) :
-    F ∈ stock k a w z q₀ 0 h ↔ F ∈ cell k a w z q₀ ∧ ∀ x,(F.coeff x).natDegree<h := by
-  constructor
-  · intro hF
-    refine ⟨stock_le hF,fun x => ?_⟩
-    by_cases hx : x ∈ F.support
-    · simpa only [zero_mul,add_zero] using (stock_mem.mp hF _ hx).2
-    rw [MvPolynomial.notMem_support_iff.mp hx,Polynomial.natDegree_zero]
-    exact hh
-  rintro ⟨hF,hg⟩
-  exact stock_mem.mpr fun x hx => ⟨member.mp hF x hx,by simpa using hg x⟩
-
-theorem paint (f : Polynomial k → Polynomial k) (hf : f 0=0)
-    (hF : F ∈ cell k a w z q₀) : repaint f F ∈ cell k a w z q₀ := by
-  refine member.mpr fun x hx => member.mp hF x ?_
-  by_contra he
-  exact mem_support_iff.mp hx (by rw [repaint_coeff f hf,notMem_support_iff.mp he,hf])
-
-theorem divide_cell (hD : 0<D.natDegree) (hF : F ∈ cell k a w z q₀) :
-    ∃ G ∈ stock k a w z q₀ 0 D.natDegree,∃ R ∈ cell k a w z q₀,F=G+cc D*R := by
-  have hd : (0:Polynomial k)%D=0 := by simp
-  have hq : (0:Polynomial k)/D=0 := by simp
-  refine ⟨repaint (· % D) F,(thin hD).mpr ⟨paint _ hd hF,fun x => ?_⟩,
-    repaint (· / D) F,paint _ hq hF,?_⟩
-  · rw [repaint_coeff _ hd]
-    exact Polynomial.natDegree_mod_lt _ hD.ne'
-  ext x : 1
-  rw [AddMonoidAlgebra.coeff_add,Finsupp.add_apply,MvPolynomial.coeff_C_mul,repaint_coeff _ hd,repaint_coeff _ hq]
-  exact (EuclideanDomain.mod_add_div _ _).symm
-
-theorem divide_shelf (hD : 0<D.natDegree) (hP : P ∈ shelf k l a w z q₀) :
-    ∃ Q ∈ stack k l a w z q₀ D.natDegree,∃ S ∈ shelf k l a w z q₀,P=Q+LC (cc D)*S := by
-  obtain ⟨hd,h⟩ := in_shelf.mp hP
-  have hp (i : Fin (l+1)) := divide_cell hD (h i.val)
-  choose G hG R hR he using hp
-  let v (i : Fin (l+1)) : stock k a w z q₀ 0 D.natDegree := ⟨G i,hG i⟩
-  let rows₀ (i : Fin (l+1)) : cell k a w z q₀ := ⟨R i,hR i⟩
-  refine ⟨collect l _ v,⟨v,rfl⟩,collect l _ rows₀,⟨rows₀,rfl⟩,?_⟩
-  apply Polynomial.ext
-  intro i
-  rw [Polynomial.coeff_add,Polynomial.coeff_C_mul]
-  rcases lt_or_ge i (l+1) with hi|hi
-  · rw [collect_low v hi,collect_low rows₀ hi]
-    exact he ⟨i,hi⟩
-  rw [collect_high v hi,collect_high rows₀ hi,mul_zero,add_zero]
-  exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
-
-
-end Aster71.DoubleCut
-end
+namespace Aster71.Swell
+def route11_14 : List Coupon := [
+    ⟨63931,24000,199281,615597762048135927367,⟨55370,647,2266483,492353867191877310⟩,⟨15264560,22994575,30825769⟩,⟨11194267,16264276,21987423⟩⟩,
+    ⟨62591,24000,169230,580632605375710061166,⟨55009,626,2521450,489993083471504747⟩,⟨14421162,22024824,29863404⟩,⟨10657131,15839273,21652738⟩⟩,
+    ⟨61086,24000,147295,549732151737637781584,⟨54441,609,2750309,482500488233928768⟩,⟨13756245,21283110,29126826⟩,⟨10238016,15515138,21401254⟩⟩,
+    ⟨59584,24000,147207,534899831818435461913,⟨53821,596,2955732,473046991108483323⟩,⟨13699434,21326538,29170351⟩,⟨10216750,15498858,21388703⟩⟩,
+    ⟨57636,24000,127296,501620129934570595457,⟨52739,581,3140120,454673862772135529⟩,⟨13056321,20604334,28452571⟩,⟨9814343,15194994,21156299⟩⟩,
+    ⟨56342,24000,128384,490245071621425811970,⟨52065,567,3305627,445188760342080362⟩,⟨13044841,20709069,28557073⟩,⟨9819860,15199091,21159403⟩⟩,
+    ⟨54954,24000,129015,477495516319499176089,⟨51263,554,3454186,432946120023844301⟩,⟨13016147,20786510,28634410⟩,⟨9815198,15195593,21156738⟩⟩,
+    ⟨52761,24000,116559,448231591746945018846,⟨49931,538,3650284,411149376856225053⟩,⟨12577239,20336409,28186934⟩,⟨9546819,14997125,21006702⟩⟩,
+    ⟨49185,24000,117775,415257735852862397423,⟨47357,516,3826301,367662665373627242⟩,⟨12605939,20420444,28270971⟩,⟨9529547,14984430,20997137⟩⟩,
+    ⟨46483,24000,101009,380013278040404844355,⟨45584,496,4058644,340773879348013363⟩,⟨11976112,19801673,27655383⟩,⟨9166345,14722074,20801190⟩⟩,
+    ⟨40800,24000,96842,326833402724421808687,⟨41101,449,4365336,276515825799693231⟩,⟨11968555,19797385,27651893⟩,⟨9022670,14620256,20725849⟩⟩,
+    ⟨37398,24000,75439,286014758847519444765,⟨38106,420,4459550,236569175421133714⟩,⟨11151127,18991809,26849666⟩,⟨8543694,14290003,20509902⟩⟩]
+theorem route11_14_paid : ready 14 11 1834994 route11_14=true := by decide +kernel
+theorem pair_first6x4_5_10 : JointPlan 4 6 13440000000000000 10 5 7980000000000000 :=
+  planned (x:=13414782825) (y:=7952804940) route11_14_paid (by decide +kernel) (by decide +kernel)
+end Aster71.Swell
 end

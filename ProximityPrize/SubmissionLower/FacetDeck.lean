@@ -1,100 +1,61 @@
-import ProximityPrize.SubmissionLower.JointDeck
-import ProximityPrize.SubmissionLower.FacetToll
+-- PairList11_19
+import ProximityPrize.SubmissionLower.HingeEdges
 set_option autoImplicit false
 set_option Elab.async true
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 20000
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.Deck
-open Gauge
-open Pool
-open Finset Polynomial Module
-open scoped Classical Pointwise
-
-variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
-  {S T U V W A B : Submodule E Φ} {f g h : Polynomial Φ}
-  {a b c d e i j k l m n p q r s t : ℕ}
-  {x y z : Φ}
-
-variable {v : Scale Φ} {q₀ q₁ μ η α β γ ω τ κ r₀ : ℚ} {δ : Derivation ℤ Φ Φ}
-
-open MvPolynomial Koala73.Geometry
-local notation "Coord" => Fin 4
-variable {φ : MvPolynomial Coord E →ₐ[E] Φ} {u : Coord → E}
-  {P Q H : MvPolynomial Coord E}
-  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
-
-variable {w₁ w₂ : Coord → ℕ} {w w' : ℕ} {B₀ : Box Coord}
-
-variable {J : Type} {I₀ I₁ I₂ I₃ : Finset J}
-  {j₀ : J → Coord → E} {v₀ : J → Scale Φ} {ζ : J → E}
-  {A₀ C₀ : ℚ} {b₀ u₀ l₀ : ℕ}
-open Layers
-
-def sharpened (l k : ℕ) (μ τ M N : ℚ) :=
-  (l:ℚ)+2*l*M/(μ*(2*k)*(τ-k))+(2*l*M+(k+1:ℚ)*l*N)/((k+1:ℚ)*τ)
-
-variable {d₀ : Derivation ℤ E E}
-
-theorem Setting.facet [CharP Φ 2130706433]
-    (hb : Setting B₀ H φ b₀ u₀ l₀ I₀ j₀ v₀ A₀ C₀)
-    (hf : Fractions φ.toRingHom) (hd : Follows φ H d₀ δ)
-    (hi : Function.Injective ζ) (hz : ∀ z,d₀ (ζ z)=0)
-    (ha : ∀ z∈I₀,Aligned d₀ (j₀ z) 3) (hs : b₀-1≤s) (ht : u₀-3+1≤t)
-    (hh : h≠0) (hp : h∈Banner.roof φ l a b n) (hl : l<2130706433)
-    (hμ : 0<μ) (hk₀ : 0<k) (hk : (k:ℚ)<τ) (hτ : τ≤l)
-    (hguard : Guarded E δ h k)
-    (hslant : ∀ z∈I₀,slanted φ (j₀ z) μ τ (algebraMap E Φ (ζ z)) h) :
-    (I₀.card:ℚ) ≤ sharpened l k μ τ (ticket B₀ l₀ b₀ u₀ A₀ a b) (ticket B₀ l₀ b₀ u₀ A₀ s t) := by
-  have hcap := main_cap hb.scene.standard hp
-  have hlen := (Banner.mem_palette.mp hp).1
-  let I := I₀.filter fun z => h.eval (algebraMap E Φ (ζ z))≠0
-  let J₀ := I₀.filter fun z => h.eval (algebraMap E Φ (ζ z))=0
-  have hsI : I ⊆ I₀ := filter_subset ..
-  have ht₀ : J₀.card ≤ l := by
-    have hg := (algebraMap E Φ).injective.comp hi
-    exact (Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero hh hg.injOn
-      (fun z hz => (mem_filter.mp hz).2)).trans hlen
-  have hsplit : J₀.card + I.card = I₀.card :=
-    card_filter_add_card_filter_not (s:=I₀) _
-  have hg := hd.growth hb.scene.standard hb.model.law hs ht hcap
-  have he := collision_ne hh (hlen.trans_lt hl) l
-  have he' := moving_ne hh (hlen.trans_lt hl) hlen δ (k+1)
-  have hx := hb.sumPlus ((asymptotic_spread hf hh hcap).pow (2*l))
-    (collision_space E hh hlen) he hsI
-  have hy := hb.sumPlus (moving_cost hf hh hlen (k+1) hcap hg)
-    (moving_space E hh δ l (k+1)) he' hsI
-  rw [charge_mul,Nat.cast_mul,Nat.cast_ofNat] at hx
-  rw [charge_add,charge_mul,charge_mul] at hy
-  push_cast at hy
-  let L := collision h l
-  let R := moving δ h l (k+1)
-  let x := fun z => max 0 ((v₀ z).val L)
-  let y := fun z => max 0 ((v₀ z).val R)
-  have h₁ : (∑ z∈I,x z) ≤ 2*l*ticket B₀ l₀ b₀ u₀ A₀ a b := by
-    unfold ticket x L
-    linarith only [hx]
-  have h₂ : (∑ z∈I,y z) ≤ 2*l*ticket B₀ l₀ b₀ u₀ A₀ a b +
-      (k+1:ℚ)*l*ticket B₀ l₀ b₀ u₀ A₀ s t := by
-    unfold ticket y R
-    linarith only [hy]
-  have h₃ : ∀ z ∈ I, 1 ≤ x z/(μ*(2*k)*(τ-k)) + y z/((k+1:ℚ)*τ) := by
-    intro z hI
-    obtain ⟨hZ,hne⟩ := mem_filter.mp hI
-    have hv := hb.points z hZ
-    have hh₀ := hb.scene.orders z hZ
-    rw [thick_one,aeval_eq_eval] at hh₀
-    exact hv.facet (hv.steady hf hd (shift_site (ha z hZ) hh₀)) (hd.constant (hz z))
-      (hv.constant _) (isAlgebraic_algebraMap _) hμ hh (hv.roof hh hp) hlen hne
-      hguard hk.le hτ (hslant z hZ) (x z) (y z)
-      (le_max_left ..) (le_max_left ..) (le_max_right ..) (le_max_right ..) he he' hk₀ hk
-  have h₄ := sum_le_sum h₃
-  rw [sum_const,nsmul_eq_mul,mul_one,sum_add_distrib,←sum_div,←sum_div] at h₄
-  have hpτ := lt_of_le_of_lt (Nat.cast_nonneg _) hk
-  rw [←hsplit,Nat.cast_add,sharpened,add_assoc]
-  refine add_le_add (Nat.cast_le.mpr ht₀) (h₄.trans (add_le_add ?_ ?_))
-  · exact div_le_div_of_nonneg_right h₁ (mul_nonneg (by positivity) (sub_nonneg.mpr hk.le))
-  exact div_le_div_of_nonneg_right h₂ (by positivity)
-
-end Aster71.Deck
+namespace Aster71.Swell
+def route11_19 : List Coupon := [
+    ⟨61504,24000,95414,736263135807994406699,⟨54581,605,2719321,487032762954075629⟩,⟨15398219,23138795,30964676⟩,⟨12528751,17357378,22870451⟩⟩,
+    ⟨60626,24000,90889,718873841398643461579,⟨54205,595,2847678,482011334653548221⟩,⟨15126754,22875128,30703606⟩,⟨12321423,17184310,22728579⟩⟩,
+    ⟨60685,24000,89064,718091228420636624644,⟨54327,584,2926023,488565108245271700⟩,⟨15112627,22863405,30692626⟩,⟨12241386,17117788,22674242⟩⟩,
+    ⟨58963,24000,86150,693125034594247481105,⟨53349,581,3029438,468112935515263938⟩,⟨14855430,22612022,30443186⟩,⟨12092399,16994347,22573676⟩⟩,
+    ⟨58579,24000,87906,695047570657582794665,⟨53157,569,3122264,468324724708458621⟩,⟨15136407,22889284,30719075⟩,⟨12166672,17055785,22623668⟩⟩,
+    ⟨58208,24000,86423,687751939728815793758,⟨53150,569,3205584,468125036108971129⟩,⟨15000396,22756061,30586806⟩,⟨12096416,16997649,22576353⟩⟩,
+    ⟨57618,24000,84493,679677586341304263946,⟨52842,557,3315567,466045820363154391⟩,⟨14968661,22727144,30558758⟩,⟨12003247,16920749,22513895⟩⟩,
+    ⟨56154,24000,79964,654609768804420013252,⟨52017,554,3414288,449297231805845955⟩,⟨14575251,22342077,30176498⟩,⟨11781194,16738413,22366400⟩⟩,
+    ⟨54907,24000,82677,649203942821370958871,⟨51224,540,3544599,437914925068526738⟩,⟨14945029,22706826,30539408⟩,⟨11892019,16829204,22439715⟩⟩,
+    ⟨53655,24000,78593,629955909088119531374,⟨50368,526,3661567,425587491462672145⟩,⟨14729107,22497531,30332266⟩,⟨11691943,16665474,22307621⟩⟩,
+    ⟨53108,24000,74954,616614743590665451817,⟨50422,526,3815964,426552038550574499⟩,⟨14391061,22165914,30002832⟩,⟨11516723,16523040,22193292⟩⟩,
+    ⟨50114,24000,77990,593994409936759430711,⟨48161,505,3954550,388613438024285852⟩,⟨14844183,22613830,30448780⟩,⟨11627412,16612845,22265282⟩⟩,
+    ⟨48874,24000,67941,563823121584960754527,⟨47443,491,4137485,379997480177239012⟩,⟨14069965,21855970,29696385⟩,⟨11139967,16219919,21951815⟩⟩,
+    ⟨46349,24000,63018,531119260261721251171,⟨45779,472,4378959,354962311276170992⟩,⟨13775542,21569316,29412199⟩,⟨10874236,16008947,21785315⟩⟩,
+    ⟨41075,24000,61111,478686291648624580423,⟨41845,438,4697704,294604648421767985⟩,⟨13886009,21682562,29526133⟩,⟨10731099,15896278,21792673⟩⟩,
+    ⟨37292,24000,45290,419652655588138635492,⟨38855,395,5118447,259173913811693877⟩,⟨12705112,20524606,28375529⟩,⟨9868546,15234908,21390425⟩⟩,
+    ⟨34791,24000,35998,383764791956796707155,⟨36536,362,5351460,233909196478483960⟩,⟨12001260,19832992,27687703⟩,⟨9316188,14829121,21148215⟩⟩]
+theorem route11_19_paid : ready 19 11 2490349 route11_19=true := by decide +kernel
+theorem pair_first6x2_5_17 : JointPlan 2 6 13440000000000000 17 5 10205000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x3_5_16 : JointPlan 3 6 13440000000000000 16 5 9530000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x4_5_15 : JointPlan 4 6 13440000000000000 15 5 7980000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x5_5_14 : JointPlan 5 6 13440000000000000 14 5 7565000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x6_5_13 : JointPlan 6 6 13440000000000000 13 5 7115000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x7_5_12 : JointPlan 7 6 13440000000000000 12 5 6330000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x8_5_11 : JointPlan 8 6 13440000000000000 11 5 5880000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x9_5_10 : JointPlan 9 6 13440000000000000 10 5 5320000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x10_5_9 : JointPlan 10 6 13440000000000000 9 5 5150000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x11_5_8 : JointPlan 11 6 13440000000000000 8 5 4755000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x12_5_7 : JointPlan 12 6 13440000000000000 7 5 4585000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x13_5_6 : JointPlan 13 6 13440000000000000 6 5 4475000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x8more_5_11 : JointPlan 8 6 141000000000000000 11 5 5150000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x9more_5_10 : JointPlan 9 6 151000000000000000 10 5 4960000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x10more_5_9 : JointPlan 10 6 154000000000000000 9 5 4765000000000000 :=
+  planned (x:=13373976391) (y:=4458965310) route11_19_paid (by decide +kernel) (by decide +kernel)
+end Aster71.Swell
 end

@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.SixGraph
-import ProximityPrize.SubmissionLower.Arc178
-import ProximityPrize.SubmissionLower.Arc180
-import ProximityPrize.SubmissionLower.Arc182
+import ProximityPrize.SubmissionLower.Arc177
+import ProximityPrize.SubmissionLower.BevelCards
 import ProximityPrize.SubmissionLower.BevelBend
-import ProximityPrize.SubmissionLower.BevelPlans
+import ProximityPrize.SubmissionLower.Slateord5_16
 import ProximityPrize.SubmissionLower.BevelSelectB
 import ProximityPrize.SubmissionLower.BevelSelectD
 import ProximityPrize.SubmissionLower.BevelSelectM
@@ -69,14 +68,14 @@ theorem topPair_cases (hu : Raw.index H = 6) (htop : endWeight H = 2) :
 
 
 def Options (b u : ℕ) : Prop :=
-  PlanB b u ∨ u=6 ∧ 4≤b ∧ b≤16 ∧ (Bevel.PlanC b u ∨ PlanD b u 2 ∧ PlanD b u 3) ∧ PlanM b u
+  PlanB b u ∨ u=6 ∧ 2≤b ∧ b≤16 ∧ (Bevel.PlanC b u ∨ PlanD b u 2 ∧ PlanD b u 3) ∧ PlanM b u
 
 theorem Trace.haltB (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 10)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
     (hp : PlanB H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132029 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178392 := by
+  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
@@ -96,12 +95,12 @@ theorem Trace.haltB (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
 
 
 theorem Trace.haltC (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 10)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
     (hp : Bevel.PlanC H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132029 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178392 := by
+  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,z₀,l,d₀,c,p,hfund⟩ := hp
@@ -122,12 +121,12 @@ theorem Trace.haltC (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
 
 
 theorem Trace.haltD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 10)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
     (hpair : DoubleCut.topPair H=r₂) (hp : PlanD H.totalDegree (Raw.index H) r₂) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132029 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178392 := by
+  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hfund⟩ := hp
@@ -154,12 +153,12 @@ theorem Trace.haltD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
 
 
 theorem Trace.haltM (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 10)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight (toE H) ≤ 1)
     (hmix : pderiv 2 (pderiv 3 (toE H))≠0) (hp : PlanM H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132029 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178392 := by
+  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
@@ -176,21 +175,21 @@ theorem Trace.haltM (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [Banner.tail_eqLin]
     omega
   have hw := le_antisymm hq (Plane.mixed_widthLin hmix)
-  obtain ⟨r,hr,hs⟩ := p.supply
+  obtain ⟨z₀,pay,r,hr,hs⟩ := p.supply
   obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
   choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
   obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.interpolateLin hh.toAtom τ.positive
     (Bevel.index_caps H).1 le_rfl (Bevel.index_caps H).2 le_rfl hS hS'
     (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index hφ hF (by rw [hw];exact hr)
   obtain ⟨table⟩ := g.table
-  exact rejectM hh.full table hh.large hh.band (hh.toAtom.short g.seed) htop hmix hw hφ hf
+  exact rejectM hh.full table hh.large hh.band (hh.toAtom.short g.seed) pay htop hmix hw hφ hf
     ρ h₀ hroof p.toBasics (hs n hn) τ.short he
     (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
 
 
 
 theorem Trace.options (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 10)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
     (hp : Options H.totalDegree (Raw.index H)) : False := by
   rcases hp with h|⟨hi,hl,hr,hc,hm⟩
   · exact τ.haltB g hh hu h

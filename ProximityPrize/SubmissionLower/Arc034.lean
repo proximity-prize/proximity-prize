@@ -1,195 +1,350 @@
-import ProximityPrize.SubmissionLower.Arc033
+-- ArcCounting
+import ProximityPrize.SubmissionLower.Bentcrop6_15
+
+set_option Elab.async true
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+/- AsterScaleBridge71 -/
+section
+/-! The only input for the two generic interpolation spaces is the numerical surplus in each box. -/
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
+
+open ProximityPrize.Benchmark Koala73.Protocol
+variable {fam : Family} {ρ : K →+* k} {z : K}
+
+structure TwoSurpluses : Prop where
+  one : ∀ {K₀ I : Type} [Field K₀] [Fintype I] (pin msg : I → K₀),
+    Fintype.card I = 262144 →
+      17347478859657902084 ≤ finrank K₀ (vault pin msg 5684 7619 3284 3284 132054 (5684*178382))
+  two : 3*columns 144500 22367 22367 132054 (107530*178382) +
+      3*columns 140415 17885 17885 132054 (107530*178382) +
+      3*columns 135677 12414 12414 132054 (107530*178382) +
+        262144*cost 144500 63000 63000 107530 + 45897032227959520331052916 ≤
+    columns 144500 63000 63000 132054 (107530*178382) +
+        3*columns 140415 22367 22367 132054 (107530*178382) +
+      3*columns 135677 17885 17885 132054 (107530*178382) +
+      3*columns 129667 12414 12414 132054 (107530*178382) +
+        262144*28345171074405416078
+
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46328*s≤(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+46328*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46328)
+  apply he.trans
+  have hx : r ≤ 46328*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  exact_mod_cast hx
+
+variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+
+theorem long_bill (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132054) :
+    columns 144500 63000 63000 132054 (107530*178382) +
+        3*columns 140415 22367 22367 132054 (107530*178382) +
+      3*columns 135677 17885 17885 132054 (107530*178382) +
+      3*columns 129667 12414 12414 132054 (107530*178382) +
+        262144*28345171074405416078 ≤
+      3*columns 144500 22367 22367 132054 (107530*178382) +
+      3*columns 140415 17885 17885 132054 (107530*178382) +
+      3*columns 135677 12414 12414 132054 (107530*178382) +
+        262144*cost 144500 63000 63000 107530 +
+        46328*∑ j ∈ range 144500,finrank E (tier E ρ fam 107530 144500 63000 j) := by
+  have h := UpperCut.corner_bound (grid ρ) (word ρ fam) 132054 (107530*178382)
+  rw [IRSProfile.card_index] at h
+  refine h.trans (Nat.add_le_add_left ?_ _)
+  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) 107530 144500 63000 63000 132054 n))
+    (fun j => finrank E (tier E ρ fam 107530 144500 63000 j)) (107530*178382) 46328 144500
+  · rw [vault_zero,finrank_bot]
+  · exact fun j i hi => strata_step hi
+  obtain ⟨z,hz,_⟩ := fam.pair
+  rw [(tier_stage ρ fam hdeg 107530 144500 63000 144500).small (Nat.lt_succ_self _) ⟨z,hz⟩,finrank_bot]
+
+def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132054) :
+    Supply fam.labels (fieldJet E ρ fam) 144500 63000 144500 (fun _ _ => True) longSum where
+  spaces := tier E ρ fam 107530 144500 63000
+  proper := fun j _ => tier_stage ρ fam hdeg 107530 144500 63000 j
+  rows := fun _ _ _ _ => Submodule.subset_span trivial
+  lower := step_scalar (by unfold longSum;norm_num) h.two (long_bill ρ fam hdeg)
+
+def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132054) :
+    Supply fam.labels (fieldJet E ρ fam) 7619 3284 7619
+      (brief k fam.labels (fieldJet E ρ fam) 7619) shortSum where
+  spaces := tier E ρ fam 5684 7619 3284
+  proper := fun j _ => tier_stage ρ fam hdeg 5684 7619 3284 j
+  rows := fun j _ => tier_short ρ fam hdeg j
+  lower := by
+    have hr := (h.one (grid ρ) (word ρ fam) IRSProfile.card_index).trans
+      (tier_bill (E:=E) ρ fam hdeg 5684 7619 3284)
+    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46328)
+    unfold shortSum
+    rw [mul_div_cancel₀ _ (by decide : (46328:ℚ) ≠ 0)]
+    exact_mod_cast hr
+
+theorem realized (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132054) :
+    Nonempty (Concrete k fam (fieldJet E ρ fam)) := by
+  obtain ⟨δ,hd⟩ := natural_exists k E
+  obtain ⟨B⟩ := fam.basis
+  obtain ⟨rate,hr⟩ := Rate.valid B.range
+  exact ⟨⟨⟨B,rate,hr,(lifted E).comp ρ,ν Polynomial.X,δ,sample_data ρ hd fam,
+    long_supply h ρ fam hdeg⟩,rfl,sample_base ρ hd,short_supply h ρ fam hdeg⟩⟩
+
+end Aster71.Contact
+end
+end
+
+end
+
+set_option Elab.async true
+section
 set_option autoImplicit false
 set_option Elab.async true
-set_option maxHeartbeats 16000000
-set_option maxRecDepth 24000
+set_option linter.unusedSectionVars false
+
+/- AsterLineCut71 -/
+section
+/-! Trim the unbounded formula along the degree axis. The first correction is a triangle. -/
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Aster71.Tests
-open Layers Raw Census Finset
-def focusOnly : Trial := ⟨2240,0,0,0,[209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209, 209]⟩
-namespace PassfocusOnly
-theorem projection_ok : checkProjection focusOnly = true := by decide +kernel
-def home81 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home81_ok : scanChunk focusOnly false 91 84 home81 = true := by decide +kernel
-def home72 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home72_ok : scanChunk focusOnly false 84 75 home72 = true := by decide +kernel
-def home63 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home63_ok : scanChunk focusOnly false 75 66 home63 = true := by decide +kernel
-def home54 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home54_ok : scanChunk focusOnly false 66 57 home54 = true := by decide +kernel
-def home45 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home45_ok : scanChunk focusOnly false 57 48 home45 = true := by decide +kernel
-def home36 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home36_ok : scanChunk focusOnly false 48 39 home36 = true := by decide +kernel
-def home27 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home27_ok : scanChunk focusOnly false 39 30 home27 = true := by decide +kernel
-def home18 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home18_ok : scanChunk focusOnly false 30 21 home18 = true := by decide +kernel
-def home9 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home9_ok : scanChunk focusOnly false 21 12 home9 = true := by decide +kernel
-def home0 : List (List Window) := [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []]
-theorem home0_ok : scanChunk focusOnly false 12 3 home0 = true := by decide +kernel
-def home : List (List Window) := (home0++(home9++(home18++(home27++(home36++(home45++(home54++(home63++(home72++(home81++[]))))))))))
-def far36 : List (List Window) := [
-  [⟨13,104,2409,4120,1,0,0⟩],
-  [⟨14,59,2475,2475,1,0,0⟩,⟨60,104,2475,4120,45371739799,1,1⟩],
-  [⟨14,59,2541,2541,1,0,0⟩,⟨60,104,2541,4120,46922383842,1,1⟩],
-  [⟨14,59,2607,2607,1,0,0⟩,⟨60,104,2607,4120,48496747430,1,1⟩],
-  [⟨15,59,2673,2673,1,0,0⟩,⟨60,104,2673,4120,50094854274,1,1⟩],
-  [⟨15,59,2739,2739,1,0,0⟩,⟨60,104,2739,4120,51716711436,1,1⟩],
-  [⟨15,59,2805,2805,1,0,0⟩,⟨60,104,2805,4120,53362310000,1,1⟩]]
-theorem far36_ok : scanChunk focusOnly true 46 39 far36 = true := by decide +kernel
-def far27 : List (List Window) := [
-  [⟨10,104,1815,4120,1,0,0⟩],
-  [⟨11,104,1881,4120,1,0,0⟩],
-  [⟨11,104,1947,4120,1,0,0⟩],
-  [⟨11,104,2013,4120,1,0,0⟩],
-  [⟨12,104,2079,4120,1,0,0⟩],
-  [⟨12,104,2145,4120,1,0,0⟩],
-  [⟨12,104,2211,4120,1,0,0⟩],
-  [⟨13,104,2277,4120,1,0,0⟩],
-  [⟨13,104,2343,4120,1,0,0⟩]]
-theorem far27_ok : scanChunk focusOnly true 39 30 far27 = true := by decide +kernel
-def far18 : List (List Window) := [
-  [⟨7,104,1221,4120,1,0,0⟩],
-  [⟨8,104,1287,4120,1,0,0⟩],
-  [⟨8,104,1353,4120,1,0,0⟩],
-  [⟨8,104,1419,4120,1,0,0⟩],
-  [⟨9,104,1485,4120,1,0,0⟩],
-  [⟨9,104,1551,4120,1,0,0⟩],
-  [⟨9,104,1617,4120,1,0,0⟩],
-  [⟨10,104,1683,4120,1,0,0⟩],
-  [⟨10,104,1749,4120,1,0,0⟩]]
-theorem far18_ok : scanChunk focusOnly true 30 21 far18 = true := by decide +kernel
-def far9 : List (List Window) := [
-  [⟨4,104,627,4120,1,0,0⟩],
-  [⟨5,104,693,4120,1,0,0⟩],
-  [⟨5,104,759,4120,1,0,0⟩],
-  [⟨5,104,825,4120,1,0,0⟩],
-  [⟨6,104,891,4120,1,0,0⟩],
-  [⟨6,104,957,4120,1,0,0⟩],
-  [⟨6,104,1023,4120,1,0,0⟩],
-  [⟨7,104,1089,4120,1,0,0⟩],
-  [⟨7,104,1155,4120,1,0,0⟩]]
-theorem far9_ok : scanChunk focusOnly true 21 12 far9 = true := by decide +kernel
-def far0 : List (List Window) := [
-  [⟨1,104,33,4120,1,0,0⟩],
-  [⟨2,104,99,4120,1,0,0⟩],
-  [⟨2,104,165,4120,1,0,0⟩],
-  [⟨2,104,231,4120,1,0,0⟩],
-  [⟨3,104,297,4120,1,0,0⟩],
-  [⟨3,104,363,4120,1,0,0⟩],
-  [⟨3,104,429,4120,1,0,0⟩],
-  [⟨4,104,495,4120,1,0,0⟩],
-  [⟨4,104,561,4120,1,0,0⟩]]
-theorem far0_ok : scanChunk focusOnly true 12 3 far0 = true := by decide +kernel
-def far : List (List Window) := (far0++(far9++(far18++(far27++(far36++[])))))
-theorem coverage : scans focusOnly home far = true := by
-  rw [scans,Bool.and_eq_true,Bool.and_eq_true]
-  exact ⟨⟨by decide +kernel,(scanJoin home0_ok (scanJoin home9_ok (scanJoin home18_ok (scanJoin home27_ok (scanJoin home36_ok (scanJoin home45_ok (scanJoin home54_ok (scanJoin home63_ok (scanJoin home72_ok (scanJoin (M:=[]) home81_ok (by decide +kernel)))))))))))⟩,(scanJoin far0_ok (scanJoin far9_ok (scanJoin far18_ok (scanJoin far27_ok (scanJoin (M:=[]) far36_ok (by decide +kernel))))))⟩
-theorem valid : focusOnly.Checked := by
-  have h := coverage
-  let W := focusOnly
-  simp only [scans,Bool.and_eq_true,decide_eq_true_eq] at h
-  refine ⟨h.1.1,fun _ hu hv => projection_sound projection_ok hu hv,?_,?_⟩
-  · rintro b u ⟨hu,he,hb,ht⟩ hl
-    exact scan_ok h.1.2 hu hu ht (b:=b)
-      (by simp [lowerI];omega) (by simp [upperI];omega)
-  intro b u hu he hb ht
-  exact scan_ok h.2 hu hu ht (b:=b)
-    (by simp [lowerI];omega) (by simp [upperI];omega)
+namespace Aster71.Census
+open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
+open scoped Classical
 
-end PassfocusOnly
+local notation "Coord" => Fin 4
+variable {B : Box Coord} {a b c d e i j k m n p q r s t u v w : ℕ}
 
-def broad : Trial := ⟨2240,0,0,0,[45, 41, 39, 36, 34, 31, 28, 23, 17, 11]⟩
+def wedge (x : ℤ) : ℚ :=
+  if 0 ≤ x then (x:ℚ)*(x+1)/2 else 0
 
-end Aster71.Tests
+theorem line_cut (a b : ℕ) :
+    (line a b : ℚ) = ((b:ℚ)+1)*(a+1-(b:ℚ)/2)+wedge (b-a-1) := by
+  by_cases h : b ≤ a
+  · rw [line_eq h,wedge,ite_eq_right (by omega),add_zero]
+  have h₀ : line a b = line a a := by
+    unfold line
+    symm
+    apply sum_subset (range_mono (by omega))
+    intro i hi hn
+    rw [mem_range] at hi hn
+    omega
+  rw [h₀,line_eq le_rfl,wedge,ite_eq_left (by omega)]
+  push_cast
+  ring
+
+theorem slice_zero (b : ℕ) : slice 0 b = 1 := by
+  unfold slice
+  rw [sum_eq_single_of_mem 0 (mem_range.mpr (by omega))]
+  · rw [sum_eq_single_of_mem 0 (mem_range.mpr (by omega))]
+    intros;omega
+  intro i _ hn
+  exact sum_eq_zero fun j _ => by omega
+
+theorem raw_zero (b : ℕ) : raw 1 3 0 b = 1 := by
+  unfold raw
+  rw [sum_eq_single_of_mem 0 (mem_range.mpr (by omega))]
+  · simpa only [slice,mul_zero,Nat.sub_zero,zero_add] using slice_zero b
+  intro i _ hn
+  exact sum_eq_zero fun j _ => sum_eq_zero fun k _ => by omega
+
+def firstCut (x : ℤ) : ℤ :=
+  if 0 ≤ x then 18*x*(x+2)^2*(x+4)+54*(x%2) else 0
+
+def secondCut (x : ℤ) : ℤ :=
+  if 0 ≤ x then 9*x*(x-2)*(x+2)^2+27*(x%2)*(1+2*x) else 0
+
+def stair (x : ℤ) : ℤ := if 0 ≤ x then 144*x*(x+1)*(x+2) else 0
+
+theorem stair_diff (x : ℤ) :
+    (stair x : ℚ) - stair (x-1) = 864*wedge x := by
+  rcases lt_trichotomy x 0 with h|rfl|h
+  · simp [stair,wedge,h.not_ge,show ¬1 ≤ x by omega]
+  · norm_num [stair,wedge]
+  simp only [stair,wedge,ite_eq_left h.le,ite_eq_left (show 0 ≤ x-1 by omega)]
+  push_cast
+  ring
+
+theorem first_diff (x : ℤ) : firstCut x - firstCut (x-2) = stair x := by
+  by_cases h : x < 0
+  · simp [firstCut,stair,h.not_ge,show ¬2 ≤ x by omega]
+  by_cases h' : x < 2
+  · interval_cases x <;> decide
+  simp only [firstCut,stair,ite_eq_left (show 0 ≤ x by omega),ite_eq_left (show 0 ≤ x-2 by omega),
+    show (x-2)%2=x%2 by omega]
+  ring
+
+end Aster71.Census
+end
+end
+
+/- AsterSliceCut71 -/
+section
+/-! Two periodic corrections give the exact truncated count for a slice. -/
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Census
+open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
+open scoped Classical
+
+local notation "Coord" => Fin 4
+variable {B : Box Coord} {a b c d e i j k m n p q r s t u v w : ℕ}
+
+def rail (x : ℤ) := secondCut x - secondCut (x-1)
+
+theorem start_slice (b : ℕ) :
+    1 = tri 0 b (b%2:ℕ) + ((stair (b-1):ℚ)-rail (b-2))/864 := by
+  by_cases h : b < 3
+  · interval_cases b <;> norm_num [tri,stair,rail,secondCut]
+  have he : ((b:ℤ)-2)%2 = ↑(b%2:ℕ) := by omega
+  have he' : ((b:ℤ)-2-1)%2 = 1-↑(b%2:ℕ) := by omega
+  simp only [tri,stair,rail,secondCut,ite_eq_left (show 0 ≤ (b:ℤ)-1 by omega),
+    ite_eq_left (show 0 ≤ (b:ℤ)-2 by omega),ite_eq_left (show 0 ≤ (b:ℤ)-2-1 by omega),he,he']
+  generalize hq : b%2=r
+  push_cast
+  ring
+
+theorem slice_cut (a b : ℕ) :
+    (slice a b:ℚ) = tri a b (b%2:ℕ) +
+      ((stair (b-a-1):ℚ)-rail (b-2*(a+1)))/864 := by
+  induction a generalizing b with
+  | zero =>
+    rw [slice_zero,Nat.cast_one,Nat.cast_zero]
+    simpa only [Nat.cast_zero,sub_zero,zero_add,mul_one] using start_slice b
+  | succ a ih =>
+    by_cases hb : b < 2
+    · rw [slice_eq (by omega),stair,ite_eq_right (by omega),rail,secondCut,
+        ite_eq_right (by omega),secondCut,ite_eq_right (by omega)]
+      norm_num
+    obtain ⟨b,rfl⟩ : ∃ t,b=t+2 := ⟨b-2,by omega⟩
+    rw [slice_step,Nat.cast_add,line_cut,ih,Nat.add_mod_right]
+    rw [show ((b+2:ℕ):ℤ)-(a+1:ℕ)-1=(b:ℤ)-a by omega,
+      show ((b+2:ℕ):ℤ)-2*((a+1:ℕ)+1)=(b:ℤ)-2*(a+1) by omega]
+    unfold tri
+    push_cast
+    linear_combination -(1/864)*stair_diff ((b:ℤ)-a)
+
+end Aster71.Census
+end
+end
+
+/- AsterCutBase71 -/
+section
+/-! The degree-zero boundary of the two-cap formula. -/
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Census
+open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
+open scoped Classical
+
+local notation "Coord" => Fin 4
+variable {B : Box Coord} {a b c d e i j k m n p q r s t u v w : ℕ}
+
+def coefD : ℕ → ℤ
+  | 0 => 0 | 1 => -22 | 2 => 64 | 3 => -54 | 4 => 32 | _ => 10
+
+def thirdCut (x : ℤ) : ℤ :=
+  if 0 ≤ x then 2*x^4-8*x^3-12*x^2+(72-32*(x%3))*x+coefD (x%6).toNat else 0
+
+def extra (a b : ℤ) :=
+  firstCut (b-(a+1)) - secondCut (b-2*(a+1)) + thirdCut (b-3*(a+1))
+
+theorem start_raw (b : ℕ) :
+    1 = portion 0 b (b%6) + (extra 0 b:ℚ)/864 := by
+  by_cases h : b < 3
+  · interval_cases b <;> norm_num [portion,quartic,coefA,coefB,coefC,
+      extra,firstCut,secondCut,thirdCut,coefD]
+  have he : ((b:ℤ)-1)%2 = ↑((b%6+1)%2:ℕ) := by omega
+  have hf : ((b:ℤ)-2)%2 = ↑((b%6)%2:ℕ) := by omega
+  have hg : ((b:ℤ)-3)%3 = ↑((b%6)%3:ℕ) := by omega
+  have hh : (((b:ℤ)-3)%6).toNat = (b%6+3)%6 := by omega
+  simp only [extra,zero_add,mul_one,firstCut,secondCut,thirdCut,
+    ite_eq_left (show 0 ≤ (b:ℤ)-1 by omega),ite_eq_left (show 0 ≤ (b:ℤ)-2 by omega),
+    ite_eq_left (show 0 ≤ (b:ℤ)-3 by omega),he,hf,hg,hh]
+  have hb : b%6 < 6 := by omega
+  generalize b%6=r at hb ⊢
+  interval_cases r <;> norm_num [portion,quartic,coefA,coefB,coefC,coefD] <;> ring
+
+theorem extra_diff (a b : ℤ) :
+    extra (a+1) (b+3) - extra a b = stair (b-a+1) - rail (b-2*a-1) := by
+  unfold extra rail
+  rw [←first_diff,show b+3-(a+1+1)=b-a+1 by ring,
+    show b-(a+1)=b-a+1-2 by ring,show b+3-2*(a+1+1)=b-2*a-1 by ring,
+    show b-2*(a+1)=b-2*a-1-1 by ring,show b+3-3*(a+1+1)=b-3*(a+1) by ring]
+  ring
+
+end Aster71.Census
+end
+end
+
+/- AsterCutCount71 -/
+section
+/-! Exact count with arbitrary independent caps, including the thin transverse region. -/
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Census
+open Finset Filter MvPolynomial Koala73.Geometry Koala73.Geometry.Halyard71
+open scoped Classical
+
+local notation "Coord" => Fin 4
+variable {B : Box Coord} {a b c d e i j k m n p q r s t u v w : ℕ}
+
+theorem raw_cut (a b : ℕ) :
+    (raw 1 3 a b:ℚ) = portion a b (b%6) + (extra a b:ℚ)/864 := by
+  induction a generalizing b with
+  | zero =>
+    rw [raw_zero,Nat.cast_one,Nat.cast_zero,Nat.cast_zero]
+    exact start_raw b
+  | succ a ih =>
+    by_cases hb : b ≤ a+1
+    · rw [raw_eq hb,extra,firstCut,ite_eq_right (by omega),secondCut,
+        ite_eq_right (by omega),thirdCut,ite_eq_right (by omega)]
+      norm_num
+    by_cases hb' : b < 3
+    · obtain rfl : a=0 := by omega
+      obtain rfl : b=2 := by omega
+      rw [show raw 1 3 (0+1) 2 = 4 by decide]
+      norm_num [portion,quartic,coefA,coefB,coefC,extra,firstCut,secondCut,thirdCut]
+    obtain ⟨b,rfl⟩ : ∃ t,b=t+3 := ⟨b-3,by omega⟩
+    rw [raw_step (by decide),Nat.cast_add,slice_cut,ih,show (b+3)%6=(b%6+3)%6 by omega,
+      show (b+3)%2=(b%6+3)%2 by omega]
+    rw [show ((b+3:ℕ):ℤ)-(a+1:ℕ)-1=(b:ℤ)-a+1 by omega,
+      show ((b+3:ℕ):ℤ)-2*((a+1:ℕ)+1)=(b:ℤ)-2*a-1 by omega]
+    have he := congrArg (Int.cast (R := ℚ)) (extra_diff (a:ℤ) b)
+    simp only [Int.cast_sub] at he
+    simp only [Nat.cast_add,Nat.cast_ofNat,Nat.cast_one]
+    rw [portion_step _ _ _ (by omega)]
+    linarith only [he]
+
+end Aster71.Census
+end
+end
+
 end

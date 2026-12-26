@@ -145,13 +145,13 @@ theorem OnLine.columns (h : OnLine p q i j l) (a w d : ℕ) :
   exact sum_le_sum fun x _ => h.cut (OnLine.fixed p q (d*x.degree))
 
 def allowed (d L m e : ℕ) :=
-  d≤178392 ∧ e*(L+178392-d)+L≤m*178392
+  d≤178382 ∧ e*(L+178382-d)+L≤m*178382
 
 theorem allowed.mono (h : allowed d L m e) (hi : i≤L) : allowed d i m e := by
   exact ⟨h.1,(Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
     (Nat.add_le_add_right hi _) _)) hi).trans h.2⟩
 
-theorem allowed.fee (h : allowed d L m e) : e*(L+178392-d)≤m*178392 :=
+theorem allowed.fee (h : allowed d L m e) : e*(L+178382-d)≤m*178382 :=
   (Nat.le_add_right _ _).trans h.2
 
 theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
@@ -162,7 +162,7 @@ theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
 theorem OnLine.limits (h : OnLine p q i j l) (g : OnLine p q a b c)
     (hi : allowed a i m e) (hj : allowed b j m e) (hl : allowed c l m e) :
     OnLine p q (Contact.limitAt a i m e) (Contact.limitAt b j m e) (Contact.limitAt c l m e) := by
-  have he := (h.add (OnLine.fixed p q 178392)).sub g (hi.1.trans (Nat.le_add_left _ _))
+  have he := (h.add (OnLine.fixed p q 178382)).sub g (hi.1.trans (Nat.le_add_left _ _))
     (hj.1.trans (Nat.le_add_left _ _)) (hl.1.trans (Nat.le_add_left _ _))
   exact (OnLine.fixed p q _).sub (he.scale e) hi.fee hj.fee hl.fee
 
@@ -232,7 +232,7 @@ def Step.passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178392 ∧ e*(j+178392-d)+j ≤ m*178392 ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide (d≤178382 ∧ e*(j+178382-d)+j ≤ m*178382 ∧ Tests.Below b u (a+b) (w+u) n) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def usable (d b u n L : ℕ) :=
@@ -246,11 +246,11 @@ theorem Step.sound {x : Step} (h : x.passes d b u n i=true) (hi : i≤L) (hl : L
   exact ⟨_,_,_,_,_,meter_sound hm,interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hl,hb⟩
 
 def schedule (d b u n : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178392 < i)
+  | i,[] => decide ((b+u)*178382 < i)
   | i,x::xs => x.passes d b u n i && schedule d b u n (x.high+1) xs
 
 theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178392) : usable d b u n L := by
+    (hi : i≤L) (hl : L≤(b+u)*178382) : usable d b u n L := by
   induction xs generalizing i with
   | nil =>
     rw [schedule,decide_eq_true_eq] at h
@@ -262,7 +262,7 @@ theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
     exact ih h.2 (by omega)
 
 def gridTest (d b u n : ℕ) (xs : List Step) :=
-  decide (Tests.Below b u (209+b) (90+u) n) && schedule d b u n (d*b) xs
+  decide (Tests.Below b u (220+b) (95+u) n) && schedule d b u n (d*b) xs
 
 theorem grid_sound {xs : List Step} (h : gridTest d b u n xs=true) :
     Contact.GridCertificate d b u n := by
@@ -283,14 +283,14 @@ namespace Aster71.Tests
 open Layers Raw Census Finset Biv
 def income (b u : ℕ) : ℕ := (
   if u=5 then (if b≤6 then 5000 else if b≤7 then 7520 else if b≤8 then 8860 else if b≤9 then 8980 else if b≤10 then 10288 else if b≤11 then 11643 else if b≤12 then 12997 else if b≤13 then 14352 else if b≤14 then 15707 else if b≤15 then 11200 else if b≤16 then 11510 else if b≤17 then 11770 else if b≤18 then 11880 else 14500) else
-  if u=6 then (if b≤2 then 6400 else if b≤3 then 7600 else if b≤4 then 10360 else if b≤5 then 11100 else if b≤6 then 11900 else if b≤7 then 13300 else if b≤8 then 15400 else if b≤9 then 15740 else if b≤10 then 16080 else if b≤11 then 16100 else if b≤12 then 16400 else if b≤13 then 16600 else if b≤14 then 16700 else if b≤15 then 16800 else if b≤17 then 17000 else if b≤18 then 14000 else 11600) else
+  if u=6 then (if b≤2 then 6400 else if b≤3 then 7600 else if b≤4 then 10360 else if b≤5 then 11100 else if b≤6 then 12380 else if b≤7 then 13780 else if b≤8 then 15880 else if b≤9 then 16220 else if b≤10 then 16560 else if b≤11 then 16980 else if b≤12 then 17180 else if b≤13 then 17080 else if b≤14 then 17180 else if b≤15 then 16800 else if b=16 then 17615 else if b≤17 then 17000 else if b≤18 then 14000 else 11600) else
   if u=7 then (if b≤3 then 10930 else if b≤4 then 14660 else if b≤7 then 14970 else if b≤9 then 15120 else if b≤10 then 12900 else if b≤17 then 15500 else if b≤22 then 11620 else 17600) else
   if u=8 then (if b≤5 then 11560 else if b≤12 then 11710 else if b≤18 then 12010 else if b≤21 then 12310 else 12240) else
   if u=9 then (if b≤5 then 16600 else if b≤10 then 14700 else if b≤11 then 13800 else 12320) else
   (17500)) * 10000000000000
 def middle (b u : ℕ) : ℕ := (
   if u=5 then (if b≤6 then 5000 else if b≤7 then 7520 else if b≤8 then 8860 else if b≤9 then 8980 else if b≤13 then 8000 else if b≤14 then 10880 else if b≤15 then 11200 else if b≤16 then 11510 else if b≤17 then 11770 else if b≤18 then 11880 else 14500) else
-  if u=6 then (if b≤2 then 6400 else if b≤3 then 7600 else if b≤4 then 10360 else if b≤5 then 11100 else if b≤6 then 11900 else if b≤7 then 13300 else if b≤8 then 14100 else if b≤9 then 15100 else if b≤10 then 15400 else if b≤11 then 16100 else if b≤12 then 16400 else if b≤13 then 16600 else if b≤14 then 16700 else if b≤15 then 16800 else if b≤17 then 17000 else if b≤18 then 14000 else 11600) else
+  if u=6 then (if b≤2 then 6400 else if b≤3 then 7600 else if b≤4 then 10360 else if b≤5 then 11100 else if b≤6 then 12380 else if b≤7 then 13780 else if b≤8 then 14100 else if b≤9 then 15100 else if b≤10 then 15400 else if b≤11 then 16100 else if b≤12 then 16400 else if b≤13 then 17080 else if b≤14 then 17180 else if b≤15 then 16800 else if b≤17 then 17000 else if b≤18 then 14000 else 11600) else
   if u=7 then (if b≤3 then 10930 else if b≤4 then 14660 else if b≤7 then 14970 else if b≤9 then 15120 else if b≤10 then 12900 else if b≤17 then 15500 else if b≤22 then 11620 else 17600) else
   if u=8 then (if b≤5 then 11560 else if b≤12 then 11710 else if b≤18 then 12010 else if b≤21 then 12310 else 12240) else
   if u=9 then (if b≤5 then 16600 else if b≤10 then 14700 else if b≤11 then 13800 else 12320) else
@@ -304,7 +304,11 @@ def narrow (b u : ℕ) :=
   (u=9 ∧ 3≤b ∧ b≤25) ∨
   (u=10 ∧ 6≤b ∧ b≤23)
 
-def core (b u : ℕ) := narrow b u ∧ (u=5 → 15≤b)
+def core (b u : ℕ) :=
+  (narrow b u ∨
+    (u=7 ∧ b=24) ∨ (u=8 ∧ 25≤b ∧ b≤26) ∨ (u=9 ∧ 26≤b ∧ b≤28) ∨
+    (u=10 ∧ (b=4 ∨ b=5 ∨ 24≤b ∧ b≤26)) ∨
+    (u=11 ∧ (7≤b ∧ b≤14 ∨ 18≤b ∧ b≤21)) ∨ (u=12 ∧ 14≤b ∧ b≤15)) ∧ (u=5 → 15≤b)
 
 end Aster71.Tests
 end
@@ -344,7 +348,7 @@ structure PrimeCase (fam : Family) (y : K → Coord → E) (R H : Form k) : Prop
     extends Rich fam y R H (income H.totalDegree (Raw.index H)) where
   band : core H.totalDegree (Raw.index H)
   mixed : Raw.index H = 5 → mixedLead E H
-  high : slice H.totalDegree (Raw.index H) (209+H.totalDegree) (90+Raw.index H) <
+  high : slice H.totalDegree (Raw.index H) (220+H.totalDegree) (95+Raw.index H) <
     income H.totalDegree (Raw.index H)
 end Aster71.Contact
 end

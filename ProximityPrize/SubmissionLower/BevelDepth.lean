@@ -1,139 +1,228 @@
-import ProximityPrize.SubmissionLower.BevelTangent
-
-set_option linter.unusedSectionVars false
-section
+-- EntryBridge
+import ProximityPrize.SubmissionLower.JointReduce
+import ProximityPrize.SubmissionLower.Arc021
+set_option autoImplicit false
+set_option Elab.async false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Aster71.Bevel
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open Layers Raw Census
+namespace Aster71.Contact.JointSeed.Entry
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census Koala73.Geometry.Halyard71
 open scoped Classical Pointwise
 local notation "Coord" => Fin 4
-
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r t u v w : ℕ}
   {F G H Q R : Form k} {x y : Shape} {α β : k}
 local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
+/-- Retain the exponents with n + b + c + d ≤ 273. Decreasing the first
+exponent preserves this inequality, as required by translation. -/
+def topCap (n : ℕ) := 273-n
 
+theorem top_anti : Antitone topCap := by
+  intro i j hij
+  unfold topCap
+  omega
 
-variable {L₀ L₁ t₀ : ℕ}
+def offset (n : ℕ) := if n ≤ 180 then 0 else n-topCap n
 
-open Banner
-variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
-  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
-  {π : Labels k →ₗ[k] Labels k}
-local notation "LC" => Polynomial.C (R:=Form k)
-local notation "LV" => (Polynomial.X : Labels k)
-def poleImg (D : Polynomial k) (l a w z q₀ L₀ b : ℕ) :=
-  (shelf k l a w z q₀ L₀).map (testPole D b)
+def headroom (n g : ℕ) : Prop := n ≤ 180 ∨ g ≤ topCap n
+instance : Decidable (headroom n m) := by unfold headroom; infer_instance
 
-def topImg (D : Polynomial k) (l a w z q₀ L₀ b : ℕ) :=
-  (stack k l a w z q₀ L₀ D.natDegree).map (testPole D b)
+def tiles := (entries 217 93 26).filter
+  (fun x => x 2 + x 3 ≤ 41 ∧ headroom x.degree (x 1+x 2+x 3))
 
-def endImg (D : Polynomial k) (l a w z q₀ L₀ b : ℕ) :=
-  (shelf k l a w z q₀ L₀).map (liftPole D b)
+theorem tile : x ∈ tiles ↔ x.degree ≤ 217 ∧ ord x ≤ 93 ∧
+    x 3 ≤ 26 ∧ x 2 + x 3 ≤ 41 ∧ headroom x.degree (x 1+x 2+x 3) := by
+  rw [tiles,mem_filter,entry]
+  tauto
 
-theorem decompose (hD : 0 < D.natDegree) (l a w z q₀ L₀ b : ℕ) :
-    poleImg D l a w z q₀ L₀ b=topImg D l a w z q₀ L₀ b ⊔ endImg D l a w z q₀ L₀ b := by
-  apply le_antisymm
-  · rintro _ ⟨P,hP,rfl⟩
-    obtain ⟨Q,hQ,S,hS,rfl⟩ := divide_shelf hD hP
-    rw [map_add]
-    exact Submodule.add_mem_sup ⟨Q,hQ,rfl⟩ ⟨S,hS,rfl⟩
-  refine sup_le (Submodule.map_mono stack_le) ?_
-  rintro _ ⟨P,hP,rfl⟩
-  exact ⟨_,shelf_const D hP,rfl⟩
+def charge (m : ℕ) (x : Shape) :=
+  let i := offset x.degree
+  Tickets.Joint.fee 93 26 41 (m-i) (x 0-i) (x 1) (x 2) (x 3)
 
-theorem disjoint (hD : 0 < D.natDegree) (l a w z q₀ L₀ b : ℕ) :
-    Disjoint (topImg D l a w z q₀ L₀ b) (endImg D l a w z q₀ L₀ b) := by
-  rw [Submodule.disjoint_def]
-  rintro _ ⟨P,hP,rfl⟩ ⟨Q,_,he⟩
-  rw [lift_apply] at he
-  rw [pole_eq_zero]
-  apply pole_separate (Q:=Q) hD (stack_full hP)
-  rw [←pole_eq_zero,map_sub,he,sub_self]
+def bill (m : ℕ) := ∑ x ∈ tiles,charge m x
+def keys (m : ℕ) := tiles.sigma (fun x => range (charge m x))
+theorem keys_card (m : ℕ) : (keys m).card = bill m := by
+  simp [keys,card_sigma,bill]
 
-instance top_finite : Module.Finite k (topImg D l a w z q₀ L₀ b) := by
-  unfold topImg
-  infer_instance
+def targets (α : k) (m : ℕ) : Submodule k (Image α m) :=
+  Submodule.span k (Set.range fun j : ↥(keys m) => col α m j.val.1 j.val.2)
 
-def deficit (l a w z q₀ L₀ b : ℕ) :=
-  if b≤a then (l-b+1)*count (a-b) w z q₀ (L₀-b) else 0
+instance finite_targets : Module.Finite k (targets α m) :=
+  Module.Finite.span_of_finite _ (Set.finite_range _)
 
-theorem end_finite (hn : D≠0) (ih : Module.Finite k (poleImg D l a w z q₀ L₀ b)) :
-    Module.Finite k (endImg D l a w z q₀ L₀ (b+1)) := by
-  have hs := @shift_finite k _ (Labels k) _ _ (shelf k l a w z q₀ L₀) (atPole D (b+1)) (atPole D b)
-  have hh := hs (LinearMap.mulLeft k (LC (cc D)))
-  have hp := hh (fun x => pole_shift (b:=b) (P:=x) hn)
-  have ht := hp ih
-  exact ht
+theorem targets_bound (α : k) (m : ℕ) :
+    finrank k (targets α m) ≤ bill m := by
+  rw [targets,←keys_card,←Fintype.card_coe]
+  refine (finrank_span_le_card _).trans ?_
+  rw [Set.toFinset_card]
+  exact Fintype.card_range_le _
 
-theorem end_rank (hn : D≠0) (l a w z q₀ L₀ b : ℕ) :
-    finrank k (endImg D l a w z q₀ L₀ (b+1))=finrank k (poleImg D l a w z q₀ L₀ b) := by
-  have hs := @shift_rank k _ (Labels k) _ _ (shelf k l a w z q₀ L₀) (atPole D (b+1)) (atPole D b)
-  have hh := hs (LinearMap.mulLeft k (LC (cc D)))
-  have hp := hh (fun x => pole_shift (b:=b) (P:=x) hn)
-  exact hp
+theorem key_mem (hx : x ∈ tiles) (hi : i < charge m x) (α : k) :
+    col α m x i ∈ targets α m :=
+  Submodule.subset_span (Set.mem_range.mpr
+    ⟨⟨⟨x,i⟩,mem_sigma.mpr ⟨hx,mem_range.mpr hi⟩⟩,rfl⟩)
 
-theorem base_rank (D : Polynomial k) (l a w z q₀ L₀ : ℕ) : poleImg D l a w z q₀ L₀ 0=⊥ := by
-  apply eq_bot_iff.mpr
-  rintro _ ⟨P,hP,rfl⟩
-  rw [Submodule.mem_bot,pole_eq_zero,pole_zero]
-  exact Submodule.mem_top
+theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d ≤ 93)
+    (hd : d ≤ 26) (hc : c+d ≤ 41) (htop : headroom (a+b+c+d) (b+c+d)) : project α m ((unitJet α).raw h a b c d) ∈ targets α m := by
 
-theorem all_finite (hD : 0<D.natDegree) (l a w z q₀ L₀ b : ℕ) :
-    Module.Finite k (poleImg D l a w z q₀ L₀ b) := by
-  induction b with
-  | zero => rw [base_rank];infer_instance
-  | succ b ih =>
-    have hn : D≠0 := Polynomial.ne_zero_of_natDegree_gt hD
-    have ht : Module.Finite k (endImg D l a w z q₀ L₀ (b+1)) :=
-      end_finite hn ih
-    rw [decompose hD]
-    exact finite_sup (topImg D l a w z q₀ L₀ (b+1)) (endImg D l a w z q₀ L₀ (b+1)) top_finite ht
-
-theorem rank_step (hD : 0<D.natDegree) (l a w z q₀ L₀ b : ℕ) :
-    finrank k (poleImg D l a w z q₀ L₀ (b+1))=
-      finrank k (topImg D l a w z q₀ L₀ (b+1))+finrank k (poleImg D l a w z q₀ L₀ b) := by
-  have hn := Polynomial.ne_zero_of_natDegree_gt hD
-  have hi := all_finite hD l a w z q₀ L₀ b
-  have ht : Module.Finite k (endImg D l a w z q₀ L₀ (b+1)) :=
-    end_finite hn hi
-  rw [decompose hD]
-  have he := @add_dim k _ _ _ _ (topImg D l a w z q₀ L₀ (b+1)) (endImg D l a w z q₀ L₀ (b+1))
-    top_finite ht (disjoint hD l a w z q₀ L₀ (b+1))
-  rw [he]
-  exact congrArg (finrank k (topImg D l a w z q₀ L₀ (b+1)) + ·) (end_rank hn l a w z q₀ L₀ b)
-
-theorem top_rank (hD : 0<D.natDegree) (hl : b≤l) (hs : a≤L₀) (w z q₀ : ℕ) :
-    finrank k (topImg D l a w z q₀ L₀ b)+D.natDegree*deficit l a w z q₀ L₀ b =
-      D.natDegree*((l+1)*count a w z q₀ L₀) := by
-  have hr := image_kernel (M:=Labels k) (stack k l a w z q₀ L₀ D.natDegree) (atPole D b)
-  have hh : Function.Injective (LinearMap.mulLeft k (tangent k ^ b)) :=
-    fun _ _ h => mul_left_cancel₀ (pow_ne_zero _ (tangent_ne k)) h
-  rw [remainder_eq hD hl hs,inj_map_dim (k:=k) (M:=Labels k) (N:=Labels k) (remainderCell k l a w z q₀ L₀ D.natDegree b) (f:=LinearMap.mulLeft k (tangent k^b)) hh,stack_dim] at hr
-  change finrank k (topImg D l a w z q₀ L₀ b)+finrank k (remainderCell k l a w z q₀ L₀ D.natDegree b)=_ at hr
-  rw [mul_left_comm D.natDegree,←hr]
-  apply congrArg (Nat.add _)
-  rw [deficit,remainderCell]
-  by_cases hh : b≤a
-  · rw [ite_eq_left hh,ite_eq_left hh,stack_dim];ring
-  rw [ite_eq_right hh,ite_eq_right hh,mul_zero,finrank_bot]
-
-theorem rank_depth (hD : 0<D.natDegree) (hb : b≤l) (hs : a≤L₀) (w z q₀ : ℕ) :
-    finrank k (poleImg D l a w z q₀ L₀ b)+D.natDegree*(∑ j ∈ range b,deficit l a w z q₀ L₀ (j+1))=
-      D.natDegree*(b*((l+1)*count a w z q₀ L₀)) := by
-  induction b with
-  | zero => rw [base_rank,finrank_bot,sum_range_zero,zero_mul,mul_zero,zero_add]
-  | succ b ih =>
-    rw [rank_step hD,sum_range_succ,mul_add,add_comm (D.natDegree * _),add_add_add_comm,
-      top_rank hD hb hs,ih (by omega)]
+  let q := a+b+c+d
+  let i := offset q
+  have hi : i ≤ a := by
+    unfold i offset q
+    unfold headroom at htop
+    split <;> omega
+  let J := unitJet α
+  let U := (targets α m).comap (project α m)
+  let V := U.comap ((homogeneousComponent q).restrictScalars k)
+  let coveredSubspace := V.comap (LinearMap.mulLeft k (J.u^i))
+  have raw (h a b c d : ℕ) : J.u^i * J.raw h a b c d = J.raw h (i+a) b c d := by
+    simp only [Jet.raw,pow_add]
     ring
+  have hz : ∀ v, J.t^(m-i) ∣ v → v ∈ coveredSubspace := by
+    intro v hv
+    change project α m (homogeneousComponent q (J.u^i * v)) ∈ targets α m
+    have hh : project α m (homogeneousComponent q (J.u^i * v)) = 0 := by
+      rw [project_zero]
+      have hh : J.t^m ∣ J.u^i * v := by
+        refine (pow_dvd_pow _ (show m ≤ i+(m-i) by omega)).trans ?_
+        rw [pow_add]
+        exact mul_dvd_mul (pow_dvd_pow_of_dvd (contact α).first _) hv
+      change lineX α^m ∣ _ at hh
+      rw [lineX,←map_pow,C_dvd_iff_dvd_coeff] at hh ⊢
+      intro x
+      rw [coeff_homogeneousComponent]
+      split
+      · exact hh x
+      exact dvd_zero _
+    rw [hh]
+    exact Submodule.zero_mem _
+  have hs : ∀ h a b c d,b+2*c+3*d ≤ 93 → d ≤ 26 → c+d ≤ 41 →
+      h < Tickets.Joint.fee 93 26 41 (m-i) a b c d →
+      J.raw h a b c d ∈ coveredSubspace := by
+    intro h a b c d hw hd hc hh
+    change project α m (homogeneousComponent q (J.u^i * J.raw h a b c d)) ∈ targets α m
+    rw [raw,homogeneousComponent_of_mem (raw_hom ..)]
+    split
+    · rename_i he
+      have heq : i+a+b+c+d = q := by omega
+      refine key_mem (x:=vec (i+a) b c d) (tile.mpr ?_) ?_ α
+      · have he' : headroom (i+a+b+c+d) (b+c+d) := by
+          have : q ≤ 180 ∨ i = q-topCap q := by unfold i offset;split <;> omega
+          unfold headroom
+          rw [heq]
+          omega
+        have hq : q ≤ 217 := ha
+        rw [deg_eq,ord_eq]
+        exact ⟨show i+a+b+c+d ≤ 217 by omega,hw,hd,hc,he'⟩
+      rw [charge,deg_eq]
+      change h < Tickets.Joint.fee 93 26 41 (m-offset (i+a+b+c+d)) (i+a-offset (i+a+b+c+d)) b c d
+      rw [heq,show offset q = i by rfl,Nat.add_sub_cancel_left]
+      exact hh
+    rw [map_zero]
+    exact Submodule.zero_mem _
+  have hh := Tickets.Joint.reduce (h:=h) (a:=a-i) (contact α) hz hs hw hd hc
+  change project α m (homogeneousComponent q (J.u^i * J.raw h (a-i) b c d)) ∈ targets α m at hh
+  rw [raw,Nat.add_sub_of_le hi] at hh
+  rwa [homogeneousComponent_eq_self (raw_hom ..)] at hh
 
+theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d ≤ 93)
+    (hd : d ≤ 26) (hc : c+d ≤ 41) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
+    project α m (cc P*(unitJet α).raw h a b c d) ∈ targets α m := by
+  induction P using Polynomial.induction_on generalizing h with
+  | C x =>
+    rw [←inner_smul,map_smul]
+    exact Submodule.smul_mem _ _ (raw_tile α h m ha hw hd hc htop)
+  | add P Q ih ih' =>
+    rw [map_add,add_mul,map_add]
+    exact Submodule.add_mem _ (ih h) (ih' h)
+  | monomial i x ih =>
+    rw [pow_succ,←mul_assoc,map_mul cc]
+    have he (Q : Form k) : Q*cc Polynomial.X*(unitJet α).raw h a b c d =
+        Q*(unitJet α).raw (h+1) a b c d + α • (Q*(unitJet α).raw h a b c d) := by
+      rw [raw_succ,inner_smul,lineX,localX,map_sub]
+      ring
+    rw [he,map_add,map_smul]
+    exact Submodule.add_mem _ (ih _) (Submodule.smul_mem _ _ (ih _))
 
-end Aster71.Bevel
-end
+theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 217) (hw : b+2*c+3*d ≤ 93)
+    (hd : d ≤ 26) (hc : c+d ≤ 41) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
+    project α m (cc P*(cc (Polynomial.C β)+lead α)^a*(xx 0)^b*(-xx 1)^c*(xx 2)^d) ∈
+      targets α m := by
+  rw [add_comm _ (lead α),add_pow,mul_sum,sum_mul,sum_mul,sum_mul,map_sum]
+  refine Submodule.sum_mem _ fun i hi => ?_
+  have hi' : i ≤ a := Nat.le_of_lt_succ (mem_range.mp hi)
+  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 217) hw hd hc
+    (by
+      rcases htop with hl|hg
+      · exact Or.inl (by omega)
+      exact Or.inr (hg.trans (top_anti (by omega))))
+    (P*Polynomial.C β^(a-i)*(a.choose i:Polynomial k))
+  rw [map_mul cc,map_mul cc,map_pow cc,map_natCast cc] at ht
+  simp only [unitJet,Jet.raw,pow_zero,one_mul] at ht
+  convert ht using 2
+  ring
+
+theorem mono_tile (α β : k) (m : ℕ) (hx : x ∈ tiles) (P : Polynomial k) :
+    channel α β m (monomial x P) ∈ targets α m := by
+  obtain ⟨ha,hw,hl,hc,htop⟩ := tile.mp hx
+  rw [deg_eq] at ha
+  rw [ord_eq] at hw
+  rw [deg_eq] at htop
+  change project α m (tube α β (monomial x P)) ∈ _
+  rw [mono_eq]
+  simp only [map_mul (tube α β),map_pow (tube α β),tube_C,tube_X,Matrix.cons_val]
+  have ht := shifted_times α β m ha hw hl hc htop (P*2^(x 2)*6^(x 3))
+  rw [map_mul cc,map_mul cc,map_pow cc,map_pow cc,map_ofNat cc,map_ofNat cc] at ht
+  change project α m (cc P * (cc (Polynomial.C β)+lead α)^(x 0) * xx 0^(x 1) *
+    (-2*xx 1)^(x 2)*(6*xx 2)^(x 3)) ∈ _
+  rw [show -2*xx 1=2*(-xx 1) by ring,mul_pow,mul_pow]
+  convert ht using 2
+  ring
+
+variable {ι : Type} {pin msg : ι → k}
+def collect (k : Type) [Field k] (d n : ℕ) :=
+  seriesSpace k tiles (fun x => n-d*x.degree)
+
+def heightSum (d n : ℕ) := ∑ x ∈ tiles,(n-d*x.degree)
+instance collect_finite : Module.Finite k (collect k d n) := space_finite
+
+theorem collect_physical : collect k d n ≤ physical k 217 93 26 d n := by
+  intro F hF
+  apply series_mem.mpr
+  intro x hx
+  obtain ⟨ha,hb⟩ := series_mem.mp hF x hx
+  exact ⟨(mem_filter.mp ha).1,hb⟩
+
+theorem collected (α β : k) (m d n : ℕ) :
+    (collect k d n).map (channel α β m) ≤ targets α m := by
+  rintro _ ⟨F,hF,rfl⟩
+  rw [F.as_sum,map_sum]
+  exact Submodule.sum_mem _ fun x hx => mono_tile α β m (series_mem.mp hF x hx).1 _
+
+theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
+    heightSum d n ≤ Fintype.card ι * bill m + finrank k (vault pin msg m 217 93 26 d n) := by
+  rw [show heightSum d n = finrank k (collect k d n) from (series_dim ..).symm]
+  refine (simultaneous (P:=fun i => Image (pin i) m) (V:=collect k d n)
+    (W:=vault pin msg m 217 93 26 d n) (fun i => channel (pin i) (msg i) m)
+    (fun G hG he => mem_vault.mpr
+      ⟨collect_physical hG,fun i => channel_ker.mp (LinearMap.mem_ker.mpr (he i))⟩)).trans ?_
+  apply Nat.add_le_add_right
+  rw [←card_univ,←smul_eq_mul,←sum_const]
+  exact sum_le_sum fun i _ =>
+    (Submodule.finrank_mono (collected ..)).trans (targets_bound ..)
+
+theorem pick_tile [Fintype ι] (pin msg : ι → k) (hh : Fintype.card ι * bill m < heightSum d n) :
+    ∃ F ∈ vault pin msg m 217 93 26 d n,F ≠ 0 := by
+  by_contra! he
+  have hz : vault pin msg m 217 93 26 d n = ⊥ :=
+    eq_bot_iff.mpr fun F hF => (Submodule.mem_bot _).mpr (he F hF)
+  have ht := estimate pin msg m d n
+  rw [hz,finrank_bot,Nat.add_zero] at ht
+  exact hh.not_ge ht
+
+end Aster71.Contact.JointSeed.Entry
 end

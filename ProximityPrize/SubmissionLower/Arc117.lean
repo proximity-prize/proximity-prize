@@ -47,31 +47,86 @@ variable {b₀ w₀ : ℕ}
 /-- A surface rate is valid if the tangent test fits in the reserve assigned to it. -/
 structure ReserveFresh (r : Rate) (d b s price extra steps : ℕ) : Prop where
   upper : (r.c+1)*(r.surface+extra) ≤ price^2
-  room : r.wt d + steps ≤ (r.x-18695)*(r.surface+extra)
+  room : r.wt d + steps ≤ (r.x-18718)*(r.surface+extra)
   size : steps < 2130706433
   positive : 0 < steps
   tangent : b*((37236*37236+2*37236)*s) ≤ steps*83000
 
-def freshRate (b s : ℕ) := if b ≤ 10 ∧ s ≤ 18 then 87520 else 88150
+def freshRate (b s : ℕ) := if b ≤ 10 ∧ s ≤ 18 then 87579 else if b ≤ 11 ∧ s ≤ 20 then 87604 else if b ≤ 12 ∧ s ≤ 22 then 87631 else if b ≤ 13 ∧ s ≤ 24 then 87662 else if b ≤ 14 ∧ s ≤ 26 then 87695 else if b ≤ 25 ∧ s ≤ 48 then 88258 else 88500
 
-theorem reserve_fresh (hr : r.Valid b.d) (hb : b₀ ≤ 25) (hs : s ≤ 48) :
+theorem reserve_fresh (hr : r.Valid b.d) (hb : b₀ ≤ 28) (hs : s ≤ 54) :
     ∃ extra steps, ReserveFresh r b.d b₀ s (freshRate b₀ s) extra steps := by
   have hc := hr.bounds.2.2.2.2.1
   have hp := hr.charges.2.2.1
+  -- Interpolate the zero surcharge and the reserved 21 million steps.
   unfold freshRate
   split
   next h =>
-    refine ⟨252,3100000,?_,?_,by decide,by decide,?_⟩
+    refine ⟨171,3007072,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.charges.1
       rw [Nat.mul_comm r.surface] at h₁
-      have h₂ := hr.bounds.2.1
-      rw [Nat.mul_add]
+      have h₂ := hr.fresh_cost
+      rw [Nat.mul_add] at h₂ ⊢
       omega
     · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
-  refine ⟨1190,21000000,?_,hr.fresh_cost,by decide,by decide,?_⟩
+  split
+  next h =>
+    refine ⟨209,3675310,?_,?_,by decide,by decide,?_⟩
+    · rw [Nat.mul_add]
+      omega
+    · have h₁ := hr.charges.1
+      rw [Nat.mul_comm r.surface] at h₁
+      have h₂ := hr.fresh_cost
+      rw [Nat.mul_add] at h₂ ⊢
+      omega
+    · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
+  split
+  next h =>
+    refine ⟨250,4410372,?_,?_,by decide,by decide,?_⟩
+    · rw [Nat.mul_add]
+      omega
+    · have h₁ := hr.charges.1
+      rw [Nat.mul_comm r.surface] at h₁
+      have h₂ := hr.fresh_cost
+      rw [Nat.mul_add] at h₂ ⊢
+      omega
+    · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
+  split
+  next h =>
+    refine ⟨296,5212258,?_,?_,by decide,by decide,?_⟩
+    · rw [Nat.mul_add]
+      omega
+    · have h₁ := hr.charges.1
+      rw [Nat.mul_comm r.surface] at h₁
+      have h₂ := hr.fresh_cost
+      rw [Nat.mul_add] at h₂ ⊢
+      omega
+    · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
+  split
+  next h =>
+    refine ⟨345,6080968,?_,?_,by decide,by decide,?_⟩
+    · rw [Nat.mul_add]
+      omega
+    · have h₁ := hr.charges.1
+      rw [Nat.mul_comm r.surface] at h₁
+      have h₂ := hr.fresh_cost
+      rw [Nat.mul_add] at h₂ ⊢
+      omega
+    · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
+  split
+  next h =>
+    refine ⟨1190,21000000,?_,hr.fresh_cost,by decide,by decide,?_⟩
+    · rw [Nat.mul_add]
+      omega
+    · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
+  refine ⟨1550,25400000,?_,?_,by decide,by decide,?_⟩
   · rw [Nat.mul_add]
+    omega
+  · have h₁ := hr.fresh_cost
+    have h₂ := hr.bounds.2.1
+    rw [Nat.mul_add] at h₁ ⊢
     omega
   · exact (Nat.mul_le_mul hb (Nat.mul_le_mul_left _ hs)).trans (by decide)
 
@@ -100,8 +155,8 @@ theorem Heavy.poleFresh [CharP E 2130706433]
     (hm : ∀ z ∈ T,(scalarMotion d R).Regular d (j₀ z))
     (hs : Speeds B₀ l s v₀) (h₁ : (scalarMotion d R).Small B₀.S s)
     (h₂ : (scalarMotion d R).Small B₀.T v₀)
-    (hv : 7 ≤ v₀) (hs' : v₀ ≤ s) (hmax : s ≤ 48)
-    (hR : R ∈ D) (hq : Prime R) (hdeg : R.totalDegree ≤ b₀) (hbnd : b₀ ≤ 25)
+    (hv : 7 ≤ v₀) (hs' : v₀ ≤ s) (hmax : s ≤ 54)
+    (hR : R ∈ D) (hq : Prime R) (hdeg : R.totalDegree ≤ b₀) (hbnd : b₀ ≤ 28)
     (hsep : pderiv 3 R ∉ D)
     (hf : (scalarMotion d R).check d b ι u n r.x ∉ Ideal.span {R}) :
     Invariant D T b ι u d j₀ n r B₀ l s v₀ R := by
@@ -111,9 +166,9 @@ theorem Heavy.poleFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18695 < r.x := by omega
+  have hw : 18718 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18695:ℕ) = δ₁ at hw he
+  generalize hδ : (18718:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)
@@ -196,10 +251,10 @@ variable {b₀ w₀ : ℕ}
 theorem JetData.ambientFresh
     (h : JetData f ι (ν Polynomial.X) d j₀ T 3 n) (hb : PhysicalBase k d ι n)
     (hr : r.Valid b.d) (ht : 60000000000000000 ≤ T.card ∧ (v₀ ≤ 7 ∨ 90000000000000000 ≤ T.card))
-    (hq : Prime R) (hdeg : R.totalDegree ≤ 25) (hR : ShortEq k R)
+    (hq : Prime R) (hdeg : R.totalDegree ≤ 28) (hR : ShortEq k R)
     (hv : ∀ z ∈ T,eval (j₀ z) R = 0)
     (ha : ∀ z ∈ T,eval (j₀ z) (pderiv 3 R) ≠ 0)
-    (hW : (scalarMotion d R).Small Fin.val v₀) (hv₀ : 0 < v₀) (hmax : v₀ ≤ 15) :
+    (hW : (scalarMotion d R).Small Fin.val v₀) (hv₀ : 0 < v₀) (hmax : v₀ ≤ 15 ∨ v₀ ≤ 17 ∧ R.totalDegree ≤ 21 ∨ v₀ ≤ 19 ∧ R.totalDegree ≤ 15) :
     (scalarMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ Ideal.span {R} := by
   intro hc
   have hp := Ideal.isPrime_span_singleton_of_prime hq
@@ -251,13 +306,18 @@ theorem JetData.ambientFresh
   norm_num [Nat.factorial] at hh
   rcases ht with ⟨ht,ht'|ht'⟩
   · have ht'' : (60000000000000000:ℚ) ≤ T.card := by exact_mod_cast ht
-    have hm' : (v₀:ℚ)^2*R.totalDegree ≤ 7^2*25 := by
+    have hm' : (v₀:ℚ)^2*R.totalDegree ≤ 7^2*28 := by
       exact_mod_cast Nat.mul_le_mul (Nat.pow_le_pow_left ht' 2) hdeg
     rw [←he'] at hm'
     linarith only [ht'',hh,hm']
   have ht'' : (90000000000000000:ℚ) ≤ T.card := by exact_mod_cast ht'
-  have hm' : (v₀:ℚ)^2*R.totalDegree ≤ 15^2*25 := by
-    exact_mod_cast Nat.mul_le_mul (Nat.pow_le_pow_left hmax 2) hdeg
+  have hm' : (v₀:ℚ)^2*R.totalDegree ≤ 6300 := by
+    have hbnd : v₀^2*R.totalDegree ≤ 6300 := by
+      rcases hmax with hmax|⟨hv,hb⟩|⟨hv,hb⟩
+      · exact (Nat.mul_le_mul (Nat.pow_le_pow_left hmax 2) hdeg).trans (by decide)
+      · exact (Nat.mul_le_mul (Nat.pow_le_pow_left hv 2) hb).trans (by decide)
+      · exact (Nat.mul_le_mul (Nat.pow_le_pow_left hv 2) hb).trans (by decide)
+    exact_mod_cast hbnd
   rw [←he'] at hm'
   linarith only [ht'',hh,hm']
 
@@ -312,13 +372,17 @@ theorem JetData.pole_surfaceFresh [CharP E 2130706433]
     (hv : ∀ z ∈ T,eval (j₀ z) R = 0)
     (ha : ∀ z ∈ T,eval (j₀ z) (pderiv 3 R) ≠ 0)
     (hs : Speeds B₀ l s v₀) (hl : l ≤ 49584) (h3 : 3 ∣ l)
-    (hdeg : Law R 3 b₀ w₀) (hi : 3 ∈ R.vars) (hmax : b₀ ≤ 25)
+    (hdeg : Law R 3 b₀ w₀) (hi : 3 ∈ R.vars) (hmax : b₀ ≤ 28)
     (hb₀ : 2*(b₀-1) ≤ s) (hw₀ : 2*(w₀-3)+1 ≤ v₀)
-    (hv₀ : 7 ≤ v₀) (hv' : v₀ ≤ 15) (hs' : v₀ ≤ s) (hmax' : s ≤ 48) :
+    (hv₀ : 7 ≤ v₀) (hv' : v₀ ≤ 15 ∨ v₀ ≤ 17 ∧ b₀ ≤ 21 ∨ v₀ ≤ 19 ∧ b₀ ≤ 15) (hs' : v₀ ≤ s) (hmax' : s ≤ 54) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 ((freshRate b₀ s:ℚ)^2/(l:ℚ)^2) := by
   obtain ⟨κ₀,hι⟩ := hb.inclusion
   have hf := h.ambientFresh hb hr ht hq (hdeg.ordinary.trans hmax) hR hv ha
-    (hdeg.second (d:=d) hw₀) hs.index hv'
+    (hdeg.second (d:=d) hw₀) hs.index (by
+      rcases hv' with hl|⟨hl,hb⟩|⟨hl,hb⟩
+      · exact Or.inl hl
+      · exact Or.inr (Or.inl ⟨hl,hdeg.ordinary.trans hb⟩)
+      · exact Or.inr (Or.inr ⟨hl,hdeg.ordinary.trans hb⟩))
   have h₁ : (scalarMotion d R).Small B₀.S s :=
     by rw [hs.first];exact hdeg.first hs.ordinary hb₀
   have h₂ : (scalarMotion d R).Small B₀.T v₀ :=
@@ -409,7 +473,7 @@ theorem poleFresh (hr : r.Valid b.d)
     (ht : 60000000000000000 ≤ T.card ∧ (v₀ ≤ 7 ∨ 90000000000000000 ≤ T.card)) (hR : ShortEq k R)
     (hv : ∀ z ∈ T,eval (j₀ z) R = 0)
     (ha : ∀ z ∈ T,eval (j₀ z) (pderiv 3 R) ≠ 0)
-    (hb : b₀ ≤ 25) (hv₀ : 7 ≤ v₀) (hv' : v₀ ≤ 15) (hs : v₀ ≤ s) (hs' : s ≤ 48) :
+    (hb : b₀ ≤ 28) (hv₀ : 7 ≤ v₀) (hv' : v₀ ≤ 15 ∨ v₀ ≤ 17 ∧ b₀ ≤ 21 ∨ v₀ ≤ 19 ∧ b₀ ≤ 15) (hs : v₀ ≤ s) (hs' : s ≤ 54) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 ((freshRate b₀ s:ℚ)^2/(l:ℚ)^2) := by
   exact hj.pole_surfaceFresh hp hr ht h.prime hR hv ha h.speed
     h.scale h.multiple h.law h.active hb h.deg h.indexSpeed hv₀ hv' hs hs'

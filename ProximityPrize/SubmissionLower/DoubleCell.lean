@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.HingeBalance
+import ProximityPrize.SubmissionLower.HingeCrest
 import ProximityPrize.SubmissionLower.CroppedRank
 
 set_option linter.unusedSectionVars false

@@ -1,21 +1,92 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord7_4 : List Node := [⟨106,544864⟩,⟨151,562345⟩,⟨204,587998⟩,⟨274,626289⟩,⟨353,673483⟩,⟨382,674813⟩,⟨422,683072⟩,⟨464,697357⟩,⟨508,716957⟩,⟨566,748188⟩,⟨627,785920⟩,⟨691,829455⟩,⟨772,888788⟩,⟨858,955554⟩,⟨948,1028445⟩,⟨1058,1120582⟩,⟨1175,1221261⟩,⟨1317,1346112⟩,⟨1466,1479375⟩,⟨1643,1639822⟩,⟨1852,1831401⟩,⟨2096,2057094⟩,⟨3605,3497453⟩]
-theorem card_ord7_4 : Card 4 7 8059 3090 34299 87 50390264523580932 := by
-  have hp : pageMix 4 7 8059 3090 34299 87 73 538047 ns_ord7_4=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- SweepScalar
+import ProximityPrize.SubmissionLower.Arc010
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71
+open MvPolynomial Finset Filter Koala73.Geometry
+open scoped Classical
 
-private theorem pass_ord7_4_0 : Coverage 4 7 8059 3090 3090 3090 7 7 34299 87 50390264523580932 524284 1962313 0 7 :=
-  agree (xs:=[⟨6650,144,853211,70570451765672,0⟩,⟨6696,138,951119,72529393019792,0⟩,⟨6757,137,1037209,74320990093181,0⟩,⟨6786,133,1108190,75774571308534,0⟩,⟨6838,133,1177417,77220660721757,0⟩,⟨6883,133,1237324,78483050538370,0⟩,⟨6904,130,1295341,79670359900861,0⟩,⟨6945,130,1351174,80837764378269,0⟩,⟨6975,129,1403099,81919320517313,0⟩,⟨6987,126,1454216,82963564470338,0⟩,⟨7025,126,1507594,84072670306375,0⟩,⟨7061,126,1558161,85133238185653,0⟩,⟨7066,123,1604197,86084164359869,0⟩,⟨7099,123,1651672,87069996233021,0⟩,⟨7131,123,1697709,88030935802317,0⟩,⟨7152,122,1742353,88960669853723,0⟩,⟨7151,119,1785609,89846078320429,0⟩,⟨7181,119,1830207,90772062098100,0⟩,⟨7210,119,1873318,91672274850440,0⟩,⟨7238,119,1914943,92545289431515,0⟩,⟨6912,87,1962312,93359295090615,0⟩]) (by decide +kernel)
+local notation "Coord" => Fin 4
+variable {E : Type} [Field E] {n p : ℕ}
+  {P : Ideal (MvPolynomial Coord E)} {H F Q : MvPolynomial Coord E}
+  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
 
-theorem plan_ord7_4 : PlanB 4 7 :=
-  ⟨8059,3090,34299,87,50390264523580932,card_ord7_4,pass_ord7_4_0⟩
-end Aster71.Bevel
+variable {B : Box Coord} {s v l r : ℕ} {c : ℚ} {J : Type}
+  {T : Finset J} {u : J → Coord → E}
+theorem Heavy.wide_scalar_tangent [CharP E p] [Infinite E]
+    (h : Heavy B P T u s v l c r) (hs : Speeds B l s v) (hc : Controlled B D T u s v)
+    (hp : 17000 < p) (hr : 49000 ≤ r)
+    (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 220)
+    (hD : D H ∈ Ideal.span {H})
+    (haux : ∀ Q ∈ P, Prime Q → Q ∣ H → pderiv 3 Q ∉ P →
+      ∃ F, F ∉ Ideal.span {Q} ∧ F.totalDegree ≤ 7652 ∧ ∀ z ∈ T, eval (u z) F = 0) :
+    Tangent D P := by
+  have ht := (Tangent.principal hD).inside ((Ideal.span_singleton_le_iff_mem _).mpr hH)
+    (Ideal.mem_span_singleton_self H) 17000
+  obtain ⟨Q,hq,hq',hd,hq₁,hq₂⟩ := regular_factor h.prime hH hH' ht
+  have h₀ : H ≠ 0 := by rintro rfl; exact hH' (by simp)
+  have hb' := (totalDegree_le_of_dvd_of_isDomain hd h₀).trans hb
+  by_cases he : affineDegree P ≤ 106
+  · apply Tangent.low h.prime h.dim_eq hq' hq hq₁ hq₂ hp (by omega)
+    intro F hf hf'
+    have hl : F.totalDegree ≤ 106 := by exact_mod_cast hf'.trans he
+    exact h.impose hs hc (fun z hz => by rw [←aeval_eq_eval]; exact h.sites z hz F hf) (by omega)
+  obtain ⟨F,hf,hf',hfv⟩ := haux Q hq hq' hd hq₁
+  have t := h.impose hs hc hfv (n:=17000) (by omega)
+  apply Tangent.test h.prime h.dim_eq hq' hf hq₂ t hp
+  have h₁ : (Q.totalDegree:ℚ) ≤ 220 := by exact_mod_cast hb'
+  have h₂ : (F.totalDegree:ℚ) ≤ 7652 := by exact_mod_cast hf'
+  have h₃ := mul_le_mul h₁ h₂ (by positivity) (by positivity)
+  norm_num
+  linarith only [h₃,he]
+
+end Aster71
+end
+
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71
+open MvPolynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical
+
+local notation "Coord" => Fin 4
+variable {E : Type} [Field E] {d : Derivation ℤ E E}
+  {n b s v l w p : ℕ} {Q : MvPolynomial Coord E} {x : Coord → E} {i : Coord}
+  {f : Family} {ι : K →+* E} {u : E} {j : K → Coord → E}
+  {T S : Finset K} {B : Box Coord} {r : Rate} {basis : f.Basis}
+  {P : Ideal (MvPolynomial Coord E)}
+
+variable {M : Motion E Coord} {R : MvPolynomial Coord E} {c : ℚ} {m : ℕ}
+
+theorem Heavy.wide_implies_tangent [CharP E p] [Infinite E]
+    (h : Heavy B P T j s v l c m) (hs : Speeds B l s v) (hp : 17000 < p)
+    (hr : 49000 ≤ m)
+    (hQ : Law Q 3 b w) (hb : 2*(b-1) ≤ s) (hw : 2*(w-3)+1 ≤ v)
+    (hx : ∀ z ∈ T, Aligned d (j z) 3)
+    (ha : ∀ z ∈ T, eval (j z) (pderiv 3 Q) ≠ 0)
+    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 220)
+    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 220)
+    (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧
+      ∀ z ∈ T, eval (j z) F = 0) :
+    Tangent ((scalarMotion d Q).differential d) P := by
+  have hv (z : K) (hz : z ∈ T) : eval (j z) Q = 0 := by
+    rw [←aeval_eq_eval];exact h.sites z hz Q hH
+  refine h.wide_scalar_tangent hs (hQ.controlled hs hb hw hx hv ha) hp hr hH hH'
+    (hQ.ordinary.trans bmax) (by rw [scalar_fixed]; exact Ideal.zero_mem _) ?_
+  intro F _ hF _ _
+  by_cases hd : F ∣ R
+  · obtain ⟨L,hL,hL',hs⟩ := haux
+    have hd' : R ∣ F := (hF.irreducible.associated_of_dvd hR'.irreducible hd).symm.dvd
+    exact ⟨L,fun he => hL (Ideal.mem_span_singleton.mpr (hd'.trans
+      (Ideal.mem_span_singleton.mp he))),hL',hs⟩
+  exact ⟨R,fun he => hd (Ideal.mem_span_singleton.mp he),hR''.trans (by decide),
+    fun z hz => by rw [←aeval_eq_eval];exact h.sites z hz R hR⟩
+
+end Aster71
+end

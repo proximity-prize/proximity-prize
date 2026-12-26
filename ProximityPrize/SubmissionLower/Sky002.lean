@@ -201,10 +201,11 @@ end
 section
 open Finset
 namespace Iris71.Certificate
+/- Store the 11-bit endpoint and 2-bit tag together for all runs, then the 35-bit arguments. A plan using no arguments needs only its header and endpoint table. -/
 def blocks (p : ℕ) : ℕ := p % 16
-def stop (p i : ℕ) : ℕ := if i = 0 then 0 else (p >>> (4 + (i-1)*48)) % 2048
-def tag (p i : ℕ) : ℕ := (p >>> (15 + i*48)) % 4
-def arg (p i : ℕ) : ℕ := (p >>> (17 + i*48)) % (1 <<< 35)
+def stop (p i : ℕ) : ℕ := if i = 0 then 0 else (p >>> (4 + (i-1)*13)) % 2048
+def tag (p i : ℕ) : ℕ := (p >>> (15 + i*13)) % 4
+def arg (p i : ℕ) : ℕ := (p >>> (4 + blocks p * 13 + i*35)) % (1 <<< 35)
 def runCheck (n m p : ℕ) (test : ℕ → ℕ → ℕ → ℕ → Bool)
     (cost : ℕ → ℕ → ℕ → ℕ → ℕ) : Bool :=
   decide (stop p (blocks p) = n) &&
@@ -337,26 +338,29 @@ set_option maxHeartbeats 800000
 namespace Iris71.Certificate
 open Residual4
 variable {n S s b v r u w z i : ℕ}
+def childCapN (s : ℕ) := min s 5322000
+theorem capN_pos (hs : 0 < s) : 0 < childCapN s := lt_min hs (by decide)
 def preTest (n S s b v r u z i : ℕ) : Prop :=
-  r*s*S*(u*n*(S-z)+b*S*(n-i)) ≤ v*u^3*(u+b)*n
+  r*childCapN s*S*(u*n*(S-z)+b*S*(n-i)) ≤ v*u^2*min u (childCapN s)*(u+b)*n
 def postTest (S s b v r u w : ℕ) : Prop :=
   let D := u+b
   let f := w*(s+b)
-  r*(S-w)*((S*D)^3+f*(S*D)^2+f*f*(S*D+w*b)) ≤ v*s*u*S^2*D^3
+  let g := w*(childCapN s+b)
+  r*(S-w)*((S*D)^3+f*(S*D)^2+f*g*(S*D+w*b)) ≤ v*s*u*S^2*D^3
 instance : Decidable (preTest n S s b v r u z i) := by unfold preTest; infer_instance
 instance : Decidable (postTest S s b v r u w) := by unfold postTest; infer_instance
 theorem preTest.sound (hS : 0 < S) (hn : 0 < n) (hr : 0 < r) (hs : 0 < s)
     (hb : 0 < b) (hi : i < n) (hz : z ≤ S) (h : preTest n S s b v r u z i) :
     preUpper (rat S b / (rat S u + rat S b)) (rat S z) (strip n i) ≤
-      rat r v * rat S u ^ 3 / rat S s := by
+      rat r v * rat S u ^ 2 * rat S (min u (childCapN s)) / rat S (childCapN s) := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
   have hr' : 0 < (r : ℚ) := by exact_mod_cast hr
-  have hs' : 0 < (s : ℚ) := by exact_mod_cast hs
+  have hs' : 0 < (childCapN s : ℚ) := by exact_mod_cast capN_pos hs
   have hn' : 0 < (n : ℚ) := by exact_mod_cast hn
   have hb' : 0 < (b : ℚ) := by exact_mod_cast hb
   unfold preTest at h
-  have ht : (r : ℚ)*s*S*((u : ℚ)*n*(S-(z : ℚ))+b*S*((n : ℚ)-i)) ≤
-      v*(u : ℚ)^3*(u+b)*n := by
+  have ht : (r : ℚ)*childCapN s*S*((u : ℚ)*n*(S-(z : ℚ))+b*S*((n : ℚ)-i)) ≤
+      v*(u : ℚ)^2*↑(min u (childCapN s))*(u+b)*n := by
     rw [← Nat.cast_sub hi.le, ← Nat.cast_sub hz]
     exact_mod_cast h
   unfold preUpper rat strip
@@ -366,6 +370,7 @@ theorem preTest.sound (hS : 0 < S) (hn : 0 < n) (hr : 0 < r) (hs : 0 < s)
 theorem postTest.sound (hS : 0 < S) (hr : 0 < r) (hb : 0 < b) (hw : w ≤ S)
     (h : postTest S s b v r u w) :
     postUpper ((rat S s + rat S b)/(rat S u + rat S b))
+      ((rat S (childCapN s) + rat S b)/(rat S u + rat S b))
       (rat S b/(rat S u + rat S b)) (rat S w) ≤
     rat r v * rat S u * rat S s := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
@@ -373,14 +378,15 @@ theorem postTest.sound (hS : 0 < S) (hr : 0 < r) (hb : 0 < b) (hw : w ≤ S)
   have hb' : 0 < (b : ℚ) := by exact_mod_cast hb
   let D := u+b
   let f := w*(s+b)
-  change r*(S-w)*((S*D)^3+f*(S*D)^2+f*f*(S*D+w*b)) ≤ v*s*u*S^2*D^3 at h
+  let g := w*(childCapN s+b)
+  change r*(S-w)*((S*D)^3+f*(S*D)^2+f*g*(S*D+w*b)) ≤ v*s*u*S^2*D^3 at h
   have ht : (r : ℚ)*(S-(w : ℚ))*(((S : ℚ)*D)^3+f*((S : ℚ)*D)^2+
-      f*(f : ℚ)*((S : ℚ)*D+w*b)) ≤ v*s*u*(S : ℚ)^2*D^3 := by
+      f*(g : ℚ)*((S : ℚ)*D+w*b)) ≤ v*s*u*(S : ℚ)^2*D^3 := by
     exact_mod_cast h
   unfold postUpper rat
-  rw [← add_div, ← add_div]
+  rw [← add_div, ← add_div, ← add_div]
   field_simp
-  unfold f D at ht
+  unfold f g D at ht
   push_cast at ht
   linarith only [ht]
 def rankTest (n S : ℕ) («Z» : ℕ → ℕ) : Bool :=
@@ -402,11 +408,11 @@ theorem rankTest.sound {«Z» : ℕ → ℕ} (hn : 0 < n) (hS : 0 < S)
     rw [div_pow,div_pow,div_le_div_iff₀ (pow_pos hS' _) (pow_pos hn' _)]
     exact_mod_cast h₃
 def pressureTable (n S T s b v r : ℕ) (R «Z» «X» : ℕ → ℕ) : Bool :=
-  monoN n «X» && allN n fun i =>
+  monoN n «X» && (decide (S = 100000000) && allN n fun i =>
     let x := cell «X» i
     let u := x-T
     decide (T ≤ x ∧ (u < s → preTest n S s b v r u («Z» i) i) ∧
-      postTest S s b v r (max u s) (cell R i))
+      postTest S s b v r (max u s) (cell R i)))
 theorem rat_sub {a b s : ℕ} (h : b ≤ a) : rat s (a-b) = rat s a - rat s b := by
   unfold rat
   rw [Nat.cast_sub h,sub_div]
@@ -419,6 +425,15 @@ theorem rat_max {a b : ℕ} (hS : 0 < S) : rat S (max a b) = max (rat S a) (rat 
   rcases le_total a b with h|h
   · rw [max_eq_right h,max_eq_right ((rat_le hS).mpr h)]
   · rw [max_eq_left h,max_eq_left ((rat_le hS).mpr h)]
+theorem rat_min_cap {a b : ℕ} (hS : 0 < S) : rat S (min a b) = min (rat S a) (rat S b) := by
+  rcases le_total a b with h|h
+  · rw [min_eq_left h,min_eq_left ((rat_le hS).mpr h)]
+  · rw [min_eq_right h,min_eq_right ((rat_le hS).mpr h)]
+theorem capN_rat (hS : S = 100000000) : rat S (childCapN s) = childCap (rat S s) := by
+  subst S
+  unfold childCapN childCap
+  rw [rat_min_cap (by decide)]
+  norm_num [rat]
 theorem pressureTable.sound {T : ℕ} {R P «Z» «X» : ℕ → ℕ}
     (H : Roots n S 4 R P) (hZ : rankTest n S «Z» = true)
     (hs : 0 < s) (hb : 0 < b) (hr : 0 < r)
@@ -427,7 +442,8 @@ theorem pressureTable.sound {T : ℕ} {R P «Z» «X» : ℕ → ℕ}
       (rat S (cell R i)) (rat S («Z» i)) := by
   obtain ⟨h₁,h₂,h₃⟩ := rankTest.sound H.count H.scale hZ hi
   simp only [pressureTable, Bool.and_eq_true] at h
-  have hcell := allN_eq.mp h.2 i hi
+  have hscl := of_decide_eq_true h.2.1
+  have hcell := allN_eq.mp h.2.2 i hi
   simp only [decide_eq_true_eq] at hcell
   obtain ⟨hT,hpre,hpost⟩ := hcell
   rw [← rat_sub hT]
@@ -436,9 +452,10 @@ theorem pressureTable.sound {T : ℕ} {R P «Z» «X» : ℕ → ℕ}
   · intro hlt
     have hu : cell «X» i - T < s :=
       lt_of_not_ge fun hge => hlt.not_ge ((rat_le H.scale).mpr hge)
-    exact preTest.sound H.scale H.count hr hs hb hi h₁ (hpre hu)
+    simpa only [rat_min_cap H.scale, capN_rat hscl] using
+      preTest.sound H.scale H.count hr hs hb hi h₁ (hpre hu)
   · rw [← rat_max H.scale]
-    exact postTest.sound H.scale hr hb (H.root i hi).1 hpost
+    simpa only [capN_rat hscl] using postTest.sound H.scale hr hb (H.root i hi).1 hpost
 structure PayTable {m : ℚ} (L : Layers m) (n S : ℕ) («X» : ℕ → ℕ) : Prop where
   valid : monoN n «X» = true
   width : WidthGrid L n (fun i => rat S (cell «X» i))
@@ -925,24 +942,24 @@ section
 open Finset
 namespace Iris71.Certificate
 def Table.ok (A : Table) : Bool :=
-  decide (0 < A.size ∧ 5703000 ≤ A.right (A.size-1)) &&
+  decide (0 < A.size ∧ 5572000 ≤ A.right (A.size-1)) &&
   allN A.size fun i =>
     decide (250000 ≤ A.left i ∧ A.left i ≤ A.right i ∧ A.right i ≤ 6200000 ∧
       A.left i ≤ (if i = 0 then 250000 else A.right (i-1)) ∧
       A.G i ≤ 413*100000000 ∧ A.H i ≤ 694*100000000 ∧ A.g i ≤ 831*100000000 ∧
-      A.h i ≤ 1500*100000000 ∧ A.B i ≤ 1500*100000000)
+      A.h i ≤ 1600*100000000 ∧ A.B i ≤ 1500*100000000)
 structure Table.Valid (A : Table) : Prop where
   pos : 0 < A.size
-  last : 5703000 ≤ A.right (A.size-1)
+  last : 5572000 ≤ A.right (A.size-1)
   row : ∀ i < A.size, 250000 ≤ A.left i ∧ A.left i ≤ A.right i ∧ A.right i ≤ 6200000 ∧
     A.left i ≤ (if i = 0 then 250000 else A.right (i-1)) ∧
     A.G i ≤ 413*100000000 ∧ A.H i ≤ 694*100000000 ∧ A.g i ≤ 831*100000000 ∧
-    A.h i ≤ 1500*100000000 ∧ A.B i ≤ 1500*100000000
+    A.h i ≤ 1600*100000000 ∧ A.B i ≤ 1500*100000000
 theorem Table.ok.sound {A : Table} (h : A.ok = true) : A.Valid := by
   simp only [ok,Bool.and_eq_true,allN_eq,decide_eq_true_eq] at h
   exact ⟨h.1.1,h.1.2,h.2⟩
 theorem Table.Valid.cover {A : Table} (h : A.Valid) {t : ℚ}
-    (hlo : rat 100000000 250000 ≤ t) (hhi : t ≤ rat 100000000 5703000) :
+    (hlo : rat 100000000 250000 ≤ t) (hhi : t ≤ rat 100000000 5572000) :
     ∃ i < A.size, rat 100000000 (A.left i) ≤ t ∧ t ≤ rat 100000000 (A.right i) := by
   have hs : 0 < (100000000 : ℕ) := by decide
   by_contra! hfail
@@ -997,19 +1014,19 @@ structure Bin.Valid (b : Bin) (p : Parameters) : Prop where
   weakG : ∀ {ι κ : Type*} {I : Finset ι} {w t N : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     Motion.Source κ p.g L I w t N →
-    Mass I w t (rat 100000000 250000) (rat 100000000 5703000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 5572000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.g p.U₀ p.U₁
       (b.table.moments 0) (b.table.moments 1)
   weakH : ∀ {ι κ : Type*} {I : Finset ι} {w t N : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     Motion.Source κ p.h L I w t N →
-    Mass I w t (rat 100000000 250000) (rat 100000000 5703000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 5572000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.h p.forHeight.U₀ p.forHeight.U₁
       (b.table.moments 2) (b.table.moments 3)
   coarse : ∀ {ι : Type*} {I : Finset ι} {w t : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     CoarseSource L (rat 100000000 250000) (rat 100000000 p.gap) (p.G.E*p.G.V) I w t →
-    Mass I w t (rat 100000000 250000) (rat 100000000 5703000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 5572000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.B p.forBoth.U₀ p.forBoth.U₁
       (b.table.moments 4) (b.table.moments 5)
 end Iris71.Certificate
@@ -1057,7 +1074,7 @@ def Entry.sH (z : Entry) := if z.family.strongH then z.H else 0
 def Entry.sJ (z : Entry) := if z.family.strongJ then z.J else 0
 structure Entry.Basic (z : Entry) : Prop where
   time : val 250000 ≤ z.t
-  endTime : z.t ≤ val 5703000
+  endTime : z.t ≤ val 5572000
   samples : 0 ≤ z.N
   charge : 0 ≤ z.Q
   degree : 0 ≤ z.G

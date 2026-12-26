@@ -1,410 +1,10 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky017
+import ProximityPrize.SubmissionLower.Sky009
 
 set_option autoImplicit false
 set_option Elab.async true
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
-/- IrisGeoSeed -/
-section
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo
-open Module Submodule Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Parameter
-open MvPolynomial (aeval)
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open K1_14 (L)
-variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E]
-variable {f : R →ₐ[Ω] E} {w : K} {G : Decoders} {Γ : Finset K}
-def seeds (G : Decoders) (w z : K) : Fin 4 → Ω :=
-  ![0,point G w z 4,0,point G w z 3]
-def readSeeds : Fin 4 → R := ![0,MvPolynomial.X 4,0,MvPolynomial.X 3]
-def seedPair (f : R →ₐ[Ω] E) : Fin 4 → E := f ∘ readSeeds
-def seedProjection (f : R →ₐ[Ω] E) : Ideal (MvPolynomial (Fin 4) Ω) :=
-  RingHom.ker (aeval (R:=Ω) (seedPair f))
-theorem seeds_linear (i : Fin 4) : readSeeds i ∈ standard (Fin 5) Ω := by
-  fin_cases i <;> simp [readSeeds,standard,MvPolynomial.mem_restrictTotalDegree]
-theorem seeds_injective (G : Decoders) (w : K) : Function.Injective (seeds G w) := by
-  intro x y h
-  suffices he : x - w = y - w by simpa using congrArg (fun t => t+w) he
-  apply (algebraMap K L).injective
-  apply Polynomial.C_injective
-  apply IsFractionRing.injective (Polynomial L) BaseField
-  apply (algebraMap BaseField Ω).injective
-  exact congrFun h 3
-private theorem seed_fourth (a b c d e : BaseField) :
-    (![a,b,c,d,e] : Fin 5 → BaseField) 4 = e := rfl
-private theorem seed_third (a b c d e : BaseField) :
-    (![a,b,c,d,e] : Fin 5 → BaseField) 3 = d := rfl
-theorem seeds_eq (G : Decoders) (w z : K) : seeds G w z 1 = seeds G w z 3 ^ p7000 := by
-  change point G w z 4 = point G w z 3 ^ p7000
-  unfold point physicalPoint
-  rw [seed_fourth,seed_third,map_pow]
-theorem seed_maps (h : ∀ p, p ∈ J ↔ f p = 0) (hd : dim J ≤ 1) :
-    dim (seedProjection f) ≤ 1 ∧
-      mixed (seedProjection f) [varied Ω (MvPolynomial.X 1)] ≤ lineR J := by
-  let a := aeval (R:=Ω) (seedPair f)
-  have hs : Realize a f (standard (Fin 4) Ω) (standard (Fin 5) Ω) := by
-    apply realize_standard
-    · rw [map_one];exact ⟨1,(standard_good _ _).1,map_one f⟩
-    · intro i
-      unfold a
-      rw [MvPolynomial.aeval_X]
-      exact ⟨_,seeds_linear i,rfl⟩
-  obtain ⟨hd,hm⟩ := projection (I:=seedProjection f) (fun _ => RingHom.mem_ker) h hs
-    (fun _ _ => direct_self _) hd
-  refine ⟨hd,?_⟩
-  rw [lineR,T_varied]
-  apply hm _ _ (varied_good _) (varied_good _)
-  intro p hp
-  have hx : (varied Ω (MvPolynomial.X 1 : MvPolynomial (Fin 4) Ω)).map a.toLinearMap =
-      (varied Ω (MvPolynomial.X 4 : R)).map f.toLinearMap := by
-    simp only [varied,Submodule.map_span,Set.image_insert_eq,Set.image_singleton,
-      AlgHom.toLinearMap_apply,map_one]
-    unfold a
-    rw [MvPolynomial.aeval_X]
-    rfl
-  rw [← hx]
-  exact mem_map_of_mem hp
-theorem seed_samples (h : ∀ p, p ∈ J ↔ f p = 0) (hz : On G w J Γ) :
-    ∀ z ∈ Γ, ∀ p ∈ seedProjection f, aeval (seeds G w z) p = 0 := by
-  have hg : f.comp (aeval readSeeds) = aeval (seedPair f) := by
-    ext i
-    rw [AlgHom.comp_apply,MvPolynomial.aeval_X,MvPolynomial.aeval_X]
-    rfl
-  intro z hZ p hp
-  have hh : (aeval (R:=Ω) (point G w z)).comp (aeval readSeeds) = aeval (seeds G w z) := by
-    ext i
-    rw [AlgHom.comp_apply,MvPolynomial.aeval_X,MvPolynomial.aeval_X]
-    fin_cases i <;> simp [readSeeds,seeds]
-  rw [← hh,AlgHom.comp_apply]
-  apply hz z hZ
-  rw [h,← AlgHom.comp_apply f,hg]
-  exact hp
-theorem seed_graph (hf : ∀ p, p ∈ J ↔ f p = 0) (hd : dim J ≤ 1)
-    (hz : On G w J Γ) {d : ℕ} (hp : 0 < d) (he : ∀ z ∈ Γ, seeds G w z 1 = seeds G w z 3 ^ d) :
-    (Γ.card : ℚ) ≤ lineR J +
-      d*mixed (seedProjection f) [varied Ω (MvPolynomial.X 3)] ∨
-    (d:ℚ)*lineN J ≤ lineR J := by
-  obtain ⟨hd',hr⟩ := seed_maps hf hd
-  by_cases hn : MvPolynomial.X 1 - MvPolynomial.X 3 ^ d ∈ seedProjection f
-  · right
-    change aeval (R:=Ω) (seedPair f) _ = 0 at hn
-    rw [map_sub,map_pow,MvPolynomial.aeval_X,MvPolynomial.aeval_X,sub_eq_zero] at hn
-    rw [lineN,lineR,S_varied,T_varied]
-    exact power_degree hd hf hp hn.symm
-  · left
-    have hP : (seedProjection f).IsPrime := RingHom.ker_isPrime _
-    exact (graph_cut hP hd' (seeds_injective G w) (seed_samples hf hz) he hn).trans
-      (add_le_add_left hr _)
-variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
-theorem Fibre.seed_price (hf : Fibre J f) (hd : dim J ≤ 1) (hz : On G w J Γ) :
-    (Γ.card : ℚ) ≤ lineR J + p7000 * ((minpoly (Generic 1) (f (MvPolynomial.X 4))).natDegree : ℚ) ∨
-    (p7000:ℚ)*lineN J ≤ lineR J := by
-  have hv : seedPair f = ![0,f (MvPolynomial.X 4),0,src E (0:Ω)] := by
-    funext i
-    fin_cases i <;> simp [seedPair,readSeeds,hf.seed,src_eq]
-  have h := seed_projection hv (seed_maps hf.vanish hd).1
-  rcases seed_graph hf.vanish hd hz (d:=p7000) (by decide) (fun z _ => seeds_eq G w z)
-    with he|he
-  · exact .inl (he.trans (add_le_add_right (mul_le_mul_of_nonneg_left h (Nat.cast_nonneg _)) _))
-  · exact .inr he
-end Iris71.Geo
-end
-end
-
-/- IrisGeoVertical -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo
-open Module Submodule Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open MvPolynomial (aeval)
-variable {C J : Ideal R} {P : Dual.Phase} {b : K} {G : Decoders} {Γ t : Finset K} {h : ℕ}
-def pEquation : R := MvPolynomial.X 3 ^ p7000 - MvPolynomial.X 4
-theorem pEquation_zero (G : Decoders) (b z : K) : aeval (point G b z) pEquation = 0 := by
-  rw [pEquation,map_sub,map_pow,MvPolynomial.aeval_X,MvPolynomial.aeval_X,sub_eq_zero]
-  exact (seeds_eq G b z).symm
-theorem seed_injective (G : Decoders) (b : K) : Function.Injective (fun z => point G b z 3) := by
-  intro x y he
-  simp only [third,sub_left_inj] at he
-  exact label_injective he
-theorem point_injective (G : Decoders) (b : K) : Function.Injective (point G b) :=
-  fun _ _ he => seed_injective G b (congrFun he 3)
-theorem constant_value (hz : On G b J Γ) (hu : ¬ Nonconstant J 0)
-    (p : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t) :
-    (Γ.card : ℚ) ≤ 1 := by
-  obtain ⟨r,B,V,F,a,hp,_⟩ := p.input ht.low ht.high
-  obtain ⟨c,hc⟩ := not_forall_not.mp hu
-  have he (z : K) (hx : z ∈ Γ) : point G b z 0 = c := by
-    have hh := hz z hx _ hc
-    simpa only [map_sub,MvPolynomial.aeval_X,MvPolynomial.aeval_C,sub_eq_zero,
-      Algebra.algebraMap_self_apply] using hh
-  suffices Γ.card ≤ 1 by exact_mod_cast this
-  apply Finset.card_le_one.mpr
-  intro x hx y hy
-  apply Quartz71.Curve.decoder_inj hp Quartz71.Curve.value (hΓ hx) (hΓ hy)
-  exact (algebraMap BaseField Ω).injective ((he x hx).trans (he y hy).symm)
-open Algebra in
-theorem some_varies (hj : J.IsPrime) (hd : 0 < dim J) : ∃ i, Nonconstant J i := by
-  by_contra! hh
-  choose c hc using fun i => not_forall_not.mp (hh i)
-  let e := aeval (R:=Ω) c
-  let q := Ideal.Quotient.mkₐ Ω J
-  have he : (ofId Ω (R ⧸ J)).comp e = q := by
-    ext i : 1
-    rw [AlgHom.comp_apply,MvPolynomial.aeval_X]
-    have hh : q (MvPolynomial.X i-MvPolynomial.C (c i)) = 0 :=
-      Ideal.Quotient.eq_zero_iff_mem.mpr (hc i)
-    rw [map_sub,sub_eq_zero] at hh
-    exact hh.symm
-  have he' (x : R) : e x = 0 ↔ x ∈ J := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem]
-    change e x = 0 ↔ q x = 0
-    rw [← he,AlgHom.comp_apply]
-    exact (map_eq_zero_iff _ (ofId Ω (R ⧸ J)).injective).symm
-  let g := Ideal.Quotient.liftₐ J e (fun x hx => (he' x).mpr hx)
-  have hi : Function.Injective g := by
-    apply (injective_iff_map_eq_zero g).mpr
-    intro y hy
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective y
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr ((he' _).mp hy)
-  have ht := trdeg_le_of_injective g hi
-  rw [quotient_dimension hj,show trdeg Ω Ω = 0 from trdeg_eq_zero] at ht
-  exact (not_le.mpr hd) (by exact_mod_cast ht)
-theorem graph_fourth (hx : pEquation ∈ J) (hs : ¬ Nonconstant J 3) : ¬ Nonconstant J 4 := by
-  obtain ⟨c,hc⟩ := not_forall_not.mp hs
-  intro ht
-  apply ht (c^p7000)
-  let q := Ideal.Quotient.mkₐ Ω J
-  have he : q (MvPolynomial.X 3-MvPolynomial.C c) = 0 :=
-    Ideal.Quotient.eq_zero_iff_mem.mpr hc
-  have he' : q pEquation = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr hx
-  rw [map_sub,sub_eq_zero] at he
-  rw [pEquation,map_sub,map_pow,he,sub_eq_zero] at he'
-  rw [← Ideal.Quotient.eq_zero_iff_mem]
-  change q _ = 0
-  rw [map_sub,map_pow,map_pow,he',sub_self]
-theorem vertical (hj : J.IsPrime) (hd : dim J = 1) (hx : pEquation ∈ J)
-    (hs : ¬ Nonconstant J 3) (hz : On G b J Γ) :
-    (Γ.card:ℚ) ≤ 7*lineH J := by
-  have hn : 0 ≤ lineH J := div_nonneg (mixed_nonneg (l:=[«Y»])
-    (by simpa [ProperList] using (show Good «Y» from box_good ..)) hd.le) (by decide)
-  rcases Γ.eq_empty_or_nonempty with h|⟨z,hz'⟩
-  · rw [h,Finset.card_empty,Nat.cast_zero];positivity
-  obtain ⟨c,hc⟩ := not_forall_not.mp hs
-  have eq (x : K) (hx : x ∈ Γ) : point G b x 3 = c := by
-    have hh := hz x hx _ hc
-    simpa only [map_sub,MvPolynomial.aeval_X,MvPolynomial.aeval_C,sub_eq_zero,
-      Algebra.algebraMap_self_apply] using hh
-  obtain ⟨i,hi⟩ := some_varies hj (by omega)
-  have hm : MvPolynomial.X i ∈ frame 1 2 := by
-    fin_cases i
-    · simpa only [pow_one,pow_zero,mul_one] using!
-        (frame_mem (d:=1) (w:=2) (a:=1) (b:=0) (c:=0) (by decide) (by decide))
-    · simpa only [pow_one,pow_zero,mul_one,one_mul] using!
-        (frame_mem (d:=1) (w:=2) (a:=0) (b:=1) (c:=0) (by decide) (by decide))
-    · simpa only [pow_one,pow_zero,mul_one,one_mul] using!
-        (frame_mem (d:=1) (w:=2) (a:=0) (b:=0) (c:=1) (by decide) (by decide))
-    · exact (hs hi).elim
-    · exact (graph_fourth hx hs hi).elim
-  apply le_trans _ (mixed_frame_line (d:=1) (w:=2) hd.le (D:=7) (by norm_num) (by norm_num))
-  apply point_cut hj hd.le (frame_good ..) (hi (point G b z i)) _ (point_injective G b) hz
-  · intro x hx'
-    have he : x = z := seed_injective G b ((eq x hx').trans (eq z hz').symm)
-    simp [he]
-  apply sub_mem hm
-  rw [show MvPolynomial.C _ = algebraMap Ω R _ from rfl,Algebra.algebraMap_eq_smul_one]
-  exact smul_mem _ _ (frame_good 1 2).1
-end Iris71.Geo
-end
-end
-
-/- IrisGeoGraphCut -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo
-open Module Submodule Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height
-open MvPolynomial (aeval)
-variable {C J : Ideal R} {L : List (Ideal R)} {A : System}
-theorem graph_proper (hi : seedIdeal C = ⊥) : pEquation ∉ C := by
-  intro h
-  let q : MvPolynomial (Fin 2) Ω := MvPolynomial.X 0 ^ p7000 - MvPolynomial.X 1
-  have hq : q ∈ C.comap Cut.st := by
-    rw [Ideal.mem_comap]
-    unfold q
-    rw [map_sub,map_pow,MvPolynomial.aeval_X,MvPolynomial.aeval_X]
-    exact h
-  rw [show C.comap Cut.st = ⊥ from independent_slots hi,Ideal.mem_bot] at hq
-  have he := congrArg (aeval (R:=Ω) (![1,0] : Fin 2 → Ω)) hq
-  simp [q] at he
-theorem seed_first (hi : seedIdeal C = ⊥) : Nonconstant C 3 := by
-  intro a h
-  let q : MvPolynomial (Fin 2) Ω := MvPolynomial.X 0 - MvPolynomial.C a
-  have hq : q ∈ C.comap Cut.st := by
-    rw [Ideal.mem_comap]
-    unfold q
-    rw [map_sub,MvPolynomial.aeval_X,MvPolynomial.aeval_C]
-    exact h
-  rw [show C.comap Cut.st = ⊥ from independent_slots hi,Ideal.mem_bot] at hq
-  have he := congrArg (aeval (R:=Ω) (![a+1,0] : Fin 2 → Ω)) hq
-  simp [q] at he
-theorem S_good : Good S := box_good ..
-theorem T_good : Good T := box_good ..
-theorem jet_good : Good «Y» := box_good ..
-theorem S_image : liftSystem (Generic 1) (generic slotsS Ω) S = 1 := by
-  rw [S_varied,varied,change_span,Set.image_insert_eq,Set.image_singleton,map_one]
-  change span (Generic 1) {1,generic slotsS Ω (seedPoly slotsS Ω 0)} = _
-  rw [generic_right]
-  apply le_antisymm (span_le.mpr ?_) (Submodule.one_le.mpr (subset_span (by simp)))
-  rintro _ (rfl|hx)
-  · exact Submodule.mem_one.mpr ⟨1,map_one _⟩
-  rw [Set.mem_singleton_iff] at hx
-  exact Submodule.mem_one.mpr ⟨_,hx.symm⟩
-theorem S_square (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥) :
-    mixed C [S,S] = 0 := by
-  let : Infinite (Generic 1) := Infinite.of_injective _ (algebraMap Ω (Generic 1)).injective
-  let J := C.map (generic slotsS Ω)
-  have hs := seed_first hi
-  have hm := generic_dimension slotsS hp (independent_slotsS hp hs)
-  have hj : dim J ≤ 1 := by
-    rw [hd,Fintype.card_fin] at hm
-    unfold J
-    omega
-  have he := mixed_pow (l:=[]) (by simp [ProperList]) hj
-    (standard_good (Fin 4) (Generic 1)) 0
-  rw [pow_zero,Nat.cast_zero,zero_mul] at he
-  rw [mixed_slotsS hp hs (l:=[S]) (by simpa [ProperList] using S_good) (by simp [hd]),
-    List.map_cons,List.map_nil,S_image]
-  exact he
-theorem graph_member (m : ℕ) : (MvPolynomial.X 3 ^ m - MvPolynomial.X 4) ∈ S^m*T := by
-  have hs : MvPolynomial.X 3 ∈ S := by rw [S_varied];exact varied_var _
-  have ht : MvPolynomial.X 4 ∈ T := by rw [T_varied];exact varied_var _
-  have h₁ := (S_good.pow m).1
-  apply sub_mem
-  · simpa only [mul_one] using mul_mem_mul (S.pow_mem_pow hs m) T_good.1
-  simpa only [one_mul] using mul_mem_mul h₁ ht
-theorem graph_mixed_aux (m : ℕ) (h : Divisor C (MvPolynomial.X 3 ^ m - MvPolynomial.X 4) 1 L) (hd : dim C = 2) (ha : Good A) :
-    (L.map (fun J => mixed J [A])).sum ≤ m*mixed C [A,S]+mixed C [A,T] := by
-  have hl : ProperList [A] := by simpa [ProperList] using ha
-  have hh := h.globals [A] _ hl rfl ((S_good.pow m).mul T_good) (graph_member m)
-  rw [mixed_mul hl hd.le (S_good.pow m) T_good,mixed_pow hl hd.le S_good,
-    mixed_perm (hl.cons S_good) hd.le (List.Perm.swap _ _ _),
-    mixed_perm (hl.cons T_good) hd.le (List.Perm.swap _ _ _)] at hh
-  exact hh
-theorem graph_mixed (h : Divisor C pEquation 1 L) (hd : dim C = 2) (ha : Good A) :
-    (L.map (fun J => mixed J [A])).sum ≤ p7000*mixed C [A,S]+mixed C [A,T] :=
-  graph_mixed_aux p7000 h hd ha
-theorem graph_count (h : Divisor C pEquation 1 L) (hp : C.IsPrime)
-    (hd : dim C = 2) (hi : seedIdeal C = ⊥) :
-    (L.map lineN).sum ≤ surfaceN C := by
-  have hh := graph_mixed h hd S_good
-  rw [S_square hp hd hi,mul_zero,zero_add] at hh
-  exact hh
-end Iris71.Geo
-end
-end
-
-/- IrisGeoAggregate -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo
-open Module Submodule Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-variable {C J : Ideal R} {L : List (Ideal R)} {P : Dual.Phase}
-variable {b : K} {G : Decoders} {Γ t : Finset K} {h : ℕ}
-theorem lineH_nn (hd : dim J ≤ 1) : 0 ≤ lineH J := div_nonneg (mixed_nonneg (l:=[«Y»])
-  (by simpa [ProperList] using jet_good) hd) (by norm_num)
-theorem lineN_nn (hd : dim J ≤ 1) : 0 ≤ lineN J :=
-  mixed_nonneg (l:=[S]) (by simpa [ProperList] using S_good) hd
-theorem lineN_pos (hp : J.IsPrime) (hd : dim J = 1) (hs : Nonconstant J 3) : 1 ≤ lineN J := by
-  apply via_line hp hd hs
-  intro E _ _ _ _ _ f hf
-  rw [hf.degree]
-  exact_mod_cast (finrank_pos (R:=Generic 1) (M:=E))
-theorem surfaceH_nn (hd : dim C ≤ 2) : 0 ≤ surfaceH C := by
-  have hs : ProperList [S] := by simpa [ProperList] using S_good
-  exact div_nonneg (mixed_nonneg (hs.cons jet_good) hd) (by norm_num)
-theorem surfaceJ_nn (hd : dim C ≤ 2) : 0 ≤ surfaceJ C := by
-  have hs : ProperList [T] := by simpa [ProperList] using T_good
-  exact div_nonneg (mixed_nonneg (hs.cons jet_good) hd) (by norm_num)
-theorem surfaceN_nn (hd : dim C ≤ 2) : 0 ≤ surfaceN C := by
-  have hs : ProperList [T] := by simpa [ProperList] using T_good
-  exact mixed_nonneg (hs.cons S_good) hd
-theorem list_bound {ι : Type} {s : List ι} {f : ι → ℚ} {i : ι}
-    (hi : i ∈ s) (hf : ∀ j ∈ s, 0 ≤ f j) : f i ≤ (s.map f).sum := by
-  induction s with
-  | nil => simp at hi
-  | cons a s ih =>
-    have hh := hf a (by simp)
-    have ht : ∀ j ∈ s, 0 ≤ f j := fun _ h => hf _ (List.mem_cons_of_mem _ h)
-    rw [List.map_cons,List.sum_cons]
-    rcases List.mem_cons.mp hi with rfl|hs
-    · exact le_add_of_nonneg_right (List.sum_nonneg (by
-        intro x hx
-        obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hx
-        exact ht j hj))
-    exact (ih hs ht).trans (le_add_of_nonneg_left hh)
-theorem graph_budget (h : Divisor C pEquation 1 L) (hp : C.IsPrime)
-    (hd : dim C = 2) (hi : seedIdeal C = ⊥) {y z : ℚ} (hy : 0 ≤ y) (hz : 0 ≤ z) :
-    (L.map (fun J => y*lineH J+z*lineN J)).sum ≤
-      y*(p7000*surfaceH C+surfaceJ C)+z*surfaceN C := by
-  have h₁ (l : List (Ideal R)) :
-      (l.map (fun J => y*lineH J+z*lineN J)).sum =
-        y*((l.map (fun J => mixed J [«Y»])).sum/88024)+z*(l.map lineN).sum := by
-    induction l with
-    | nil => simp
-    | cons a l ih =>
-      simp only [List.map_cons,List.sum_cons,ih]
-      unfold lineH
-      ring
-  rw [h₁]
-  apply add_le_add _ (mul_le_mul_of_nonneg_left (graph_count h hp hd hi) hz)
-  apply mul_le_mul_of_nonneg_left _ hy
-  unfold surfaceH surfaceJ
-  rw [← mul_div_assoc,← add_div]
-  exact div_le_div_of_nonneg_right (graph_mixed h hd jet_good) (by norm_num)
-theorem graph_aggregate (hp : C.IsPrime) (hd : dim C = 2) (hi : seedIdeal C = ⊥)
-    (hn : surfaceN C < p7000) (hg : On G b C Γ) (p : Packet G b t h)
-    (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    {x y z : ℚ} (hx : 0 ≤ x) (hy : 7*x ≤ y) (hz : x ≤ z)
-    (hm : ∀ J : Ideal R, J.IsPrime → dim J = 1 → C ≤ J → pEquation ∈ J →
-      Nonconstant J 3 → Nonconstant J 0 → lineN J < p7000 →
-      ∀ Γ' ⊆ Γ, On G b J Γ' → x*(Γ':Finset K).card ≤ y*lineH J+z*lineN J) :
-    x*Γ.card ≤ y*(p7000*surfaceH C+surfaceJ C)+z*surfaceN C := by
-  obtain ⟨L,hL⟩ := proper_cut hp (graph_proper hi) (show dim C = 1+1 from hd)
-  have h₁ : 0 ≤ y := by linarith only [hx,hy]
-  have h₂ := hx.trans hz
-  apply le_trans _ (graph_budget hL hp hd hi h₁ h₂)
-  apply div_sum hL hp hd (graph_proper hi) hg (fun z _ => pEquation_zero G b z) hx
-  intro J hj Γ' hsub h'
-  obtain ⟨hJ,hl,hf,hj'⟩ := hL.has J hj
-  have hu := lineH_nn hj'.le
-  have hs := lineN_nn hj'.le
-  by_cases h₃ : Nonconstant J 3
-  · by_cases h₀ : Nonconstant J 0
-    · have hh := list_bound (f:=lineN) hj (fun i hi => lineN_nn (hL.has i hi).2.2.2.le)
-      exact hm J hJ hj' hl hf h₃ h₀ (hh.trans_lt ((graph_count hL hp hd hi).trans_lt hn)) Γ' hsub h'
-    have hh := constant_value h' h₀ p ht (hsub.trans hΓ)
-    linarith only [mul_le_mul_of_nonneg_left hh hx,mul_nonneg h₁ hu,hz,
-      mul_le_mul_of_nonneg_left (lineN_pos hJ hj' h₃) h₂]
-  have hh := vertical hJ hj' hf h₃ h'
-  linarith only [mul_le_mul_of_nonneg_left hh hx,mul_le_mul_of_nonneg_right hy hu,mul_nonneg h₂ hs]
-end Iris71.Geo
-end
-end
-
 /- IrisPlaneDegree -/
 section
 noncomputable section
@@ -1261,5 +861,479 @@ theorem span_of_constant_ne (hp : Prime F) (h₀ : F.coeff 0 ≠ 0)
   by_contra h
   exact hn.not_ge (functional_bound hp h₀ hF hy hw hd hv hj h)
 end Iris71.Plane
+end
+end
+
+/- IrisPlane -/
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+open Polynomial Finset Module
+open scoped Polynomial.Bivariate
+namespace Iris71.Plane
+variable {k E : Type*} [Field k] [Field E] [Algebra k E]
+variable {α β : E} {F : k[X][Y]} {d w : ℕ}
+theorem total_Y : total (Polynomial.X : k[X][Y]) = 1 := by
+  have hx : (C (Polynomial.X : k[X])) ≠ 0 := by simp
+  change (eval₂ (mapRingHom C) (C (Polynomial.X : k[X]) * Polynomial.X) (Polynomial.X : k[X][Y])).natDegree = 1
+  rw [eval₂_X,natDegree_mul hx X_ne_zero,natDegree_C,natDegree_X]
+theorem total_one : total (1 : k[X][Y]) = 0 := by simp [total]
+theorem scalar_data (hp : Prime F) (hc : F.coeff 0 = 0)
+    (hF : aevalAeval α β F = 0) :
+    F.natDegree = 1 ∧ total F = 1 ∧ β = 0 := by
+  obtain ⟨G,hg⟩ := Polynomial.X_dvd_iff.mpr hc
+  have hu := (hp.irreducible.isUnit_or_isUnit hg).resolve_left
+    (fun h => by simpa using natDegree_eq_zero_of_isUnit h)
+  have hu' := hu.map (aevalAeval (R := k) α β)
+  rw [hg,map_mul,aevalAeval_Y] at hF
+  rw [hg, natDegree_mul X_ne_zero hu.ne_zero,natDegree_X,natDegree_eq_zero_of_isUnit hu,
+    total_mul X_ne_zero hu.ne_zero,total_Y]
+  have ht : total G = 0 := natDegree_eq_zero_of_isUnit (hu.map stretch)
+  exact ⟨rfl,by rw [ht], (mul_eq_zero.mp hF).resolve_right hu'.ne_zero⟩
+variable [FiniteDimensional k E]
+theorem scalar_span (hgen : Algebra.adjoin k ({α} : Set E) = ⊤)
+    (hn : finrank k E ≤ d+1) (β : E) (w : ℕ) :
+    support k α β d w = ⊤ := by
+  let F₁ : k[X][Y] := Polynomial.X-1
+  have hp : Prime F₁ := by simpa [F₁] using prime_X_sub_C (1 : k[X])
+  have hy : F₁.natDegree = 1 := by simpa [F₁] using natDegree_X_sub_C (1 : k[X])
+  have ht : total F₁ = 1 :=
+    le_antisymm ((total_sub_le _ _).trans (by rw [total_Y,total_one]; decide))
+      (hy.symm.le.trans (vertical_le_total F₁))
+  have hgen₁ : Algebra.adjoin k ({α,1} : Set E) = ⊤ := by
+    apply top_unique
+    rw [← hgen]
+    exact Algebra.adjoin_mono (by simp)
+  have htop : support k α (1 : E) d 0 = ⊤ := by
+    apply span_of_constant_ne (F := F₁) hp
+    · simp [F₁]
+    · simp [F₁]
+    · omega
+    · omega
+    · omega
+    · exact hgen₁
+    · rw [ht,hy]
+      omega
+  apply top_unique
+  rw [← htop]
+  apply Submodule.span_le.mpr
+  rintro v ⟨i,j,hij,hj,rfl⟩
+  have hv : α^i*(1 : E)^j = α^i*β^0 := by simp
+  exact Submodule.subset_span ⟨i,0,by omega,Nat.zero_le _,hv⟩
+theorem interpolation (hp : Prime F) (hF : aevalAeval α β F = 0)
+    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
+    (hd : total F+w ≤ d+F.natDegree+1)
+    (hgen : Algebra.adjoin k ({α,β} : Set E) = ⊤)
+    (hn : finrank k E + 2*total F*F.natDegree <
+      d*F.natDegree + w*(total F-F.natDegree) + F.natDegree^2 + 2*total F + F.natDegree) :
+    support k α β d w = ⊤ := by
+  by_cases hc : F.coeff 0 = 0
+  · obtain ⟨h₁,h₂,rfl⟩ := scalar_data hp hc hF
+    rw [h₁,h₂] at hn
+    apply scalar_span _ (by omega)
+    apply top_unique
+    rw [← hgen]
+    apply Algebra.adjoin_le
+    intro x hx
+    rcases hx with rfl|hx
+    · exact Algebra.subset_adjoin (Set.mem_singleton _)
+    · rw [Set.mem_singleton_iff] at hx
+      rw [hx]
+      exact zero_mem _
+  · exact span_of_constant_ne hp hc hF hy hw hd hgen hn
+end Iris71.Plane
+end
+end
+
+/- IrisRectDegree -/
+section
+noncomputable section
+open Polynomial Finset Module
+open scoped Polynomial.Bivariate
+namespace Iris71.Rect
+open Plane
+variable {k : Type*} [Field k] {F G : k[X][Y]} {d w x y : ℕ}
+def horizontal (F : k[X][Y]) := (Bivariate.swap F).natDegree
+theorem swap_coeff (F : k[X][Y]) (i j : ℕ) :
+    ((Bivariate.swap F).coeff i).coeff j = (F.coeff j).coeff i := by
+  induction F using Polynomial.induction_on' with
+  | add p q hp hq => simp only [map_add,coeff_add,hp,hq]
+  | monomial n p =>
+    rw [Bivariate.swap_monomial,coeff_mul_C,coeff_map,coeff_C_mul,coeff_X_pow]
+    by_cases h : j = n
+    · rw [h,ite_eq_left rfl,mul_one,coeff_monomial_same]
+    · rw [ite_eq_right h,mul_zero,coeff_monomial_of_ne _ h,coeff_zero]
+theorem horizontal_iff : horizontal F ≤ x ↔ ∀ i j, x < i → (F.coeff j).coeff i = 0 := by
+  constructor
+  · intro h i j hi
+    rw [← swap_coeff,coeff_eq_zero_of_natDegree_lt (h.trans_lt hi),coeff_zero]
+  · intro h
+    apply natDegree_le_iff_coeff_eq_zero.mpr
+    intro i hi
+    ext j
+    rw [swap_coeff,coeff_zero]
+    exact h _ _ hi
+theorem horizontal_coeff (F : k[X][Y]) (j : ℕ) :
+    (F.coeff j).natDegree ≤ horizontal F :=
+  natDegree_le_iff_coeff_eq_zero.mpr fun i hi => horizontal_iff.mp le_rfl i j hi
+theorem horizontal_mul (hF : F ≠ 0) (hG : G ≠ 0) :
+    horizontal (F*G) = horizontal F + horizontal G := by
+  unfold horizontal
+  rw [map_mul,natDegree_mul (by simpa using hF) (by simpa using hG)]
+theorem horizontal_mul_le (F G : k[X][Y]) :
+    horizontal (F*G) ≤ horizontal F + horizontal G := by
+  unfold horizontal
+  rw [map_mul]
+  exact natDegree_mul_le
+theorem horizontal_sub_le (F G : k[X][Y]) :
+    horizontal (F-G) ≤ max (horizontal F) (horizontal G) := by
+  unfold horizontal
+  rw [map_sub]
+  exact natDegree_sub_le _ _
+theorem horizontal_low (w : ℕ) (F : k[X][Y]) : horizontal (low w F) ≤ horizontal F := by
+  apply horizontal_iff.mpr
+  intro i j hi
+  rw [low_coeff]
+  split
+  · exact horizontal_iff.mp le_rfl i j hi
+  · exact coeff_zero _
+theorem horizontal_comm (w : ℕ) (S F G : k[X][Y]) :
+    horizontal (comm w S F G) ≤ horizontal G + horizontal F + horizontal S := by
+  rw [comm_apply]
+  apply (horizontal_sub_le _ _).trans
+  apply max_le
+  · exact (horizontal_mul_le _ _).trans ((Nat.add_le_add_left
+      ((horizontal_low w (F*S)).trans (horizontal_mul_le F S)) _).trans (by omega))
+  · exact (horizontal_mul_le _ _).trans ((Nat.add_le_add_left
+      ((horizontal_low w (G*S)).trans (horizontal_mul_le G S)) _).trans (by omega))
+def Grid (F : k[X][Y]) (d w : ℕ) : Prop := horizontal F ≤ d ∧ F.natDegree ≤ w
+theorem Grid.of_coeff (h : ∀ i j, d < i ∨ w < j → (F.coeff j).coeff i = 0) :
+    Grid F d w := by
+  refine ⟨horizontal_iff.mpr (fun i j hij => h i j (.inl hij)),?_⟩
+  apply natDegree_le_iff_coeff_eq_zero.mpr
+  intro j hj
+  ext i
+  exact (h i j (.inr hj)).trans (Polynomial.coeff_zero _).symm
+end Iris71.Rect
+end
+end
+
+/- IrisRectBasis -/
+section
+noncomputable section
+open Polynomial Finset
+open scoped Polynomial.Bivariate
+namespace Iris71.Rect
+open Plane
+def shape (d w : ℕ) : Finset (Σ _ : ℕ, ℕ) :=
+  (range (w+1)).sigma fun _ => range (d+1)
+variable {k : Type*} [Field k] {d w i j : ℕ}
+theorem mem_shape : (⟨j,i⟩ : Σ _ : ℕ, ℕ) ∈ shape d w ↔ i ≤ d ∧ j ≤ w := by
+  simp only [shape,mem_sigma,mem_range]
+  omega
+theorem shape_card : (shape d w).card = (w+1)*(d+1) := by
+  simp [shape,card_sigma]
+def build (d w : ℕ) : (↥(shape d w) → k) →ₗ[k] k[X][Y] where
+  toFun c := ∑ p : ↥(shape d w), monomial p.val.1 (monomial p.val.2 (c p))
+  map_add' c e := by simp [sum_add_distrib]
+  map_smul' a c := by
+    simp only [Pi.smul_apply,RingHom.id_apply,Finset.smul_sum]
+    refine sum_congr rfl fun p _ => ?_
+    ext i j
+    simp only [AddMonoidAlgebra.coeff_smul_apply,coeff_monomial,Finsupp.single_apply]
+    split_ifs <;> simp [Finsupp.single_apply, mul_ite]
+theorem build_coeff (c : ↥(shape d w) → k) (h : (⟨j,i⟩ : Σ _ : ℕ, ℕ) ∈ shape d w) :
+    ((build d w c).coeff j).coeff i = c ⟨⟨j,i⟩,h⟩ := by
+  change ((∑ p : ↥(shape d w), monomial p.val.1 (monomial p.val.2 (c p)) :
+    k[X][Y]).coeff j).coeff i = _
+  simp only [finsetSum_coeff]
+  rw [sum_eq_single_of_mem (⟨⟨j,i⟩,h⟩ : ↥(shape d w)) (mem_univ _)]
+  · rw [coeff_monomial_same,coeff_monomial_same]
+  · rintro ⟨⟨l,u⟩,hp⟩ _ hn
+    by_cases hl : j = l
+    · subst l
+      have hi : i ≠ u := by
+        rintro rfl
+        exact hn rfl
+      rw [coeff_monomial_same,coeff_monomial_of_ne _ hi]
+    · rw [coeff_monomial_of_ne _ hl, coeff_zero]
+theorem build_grid (c : ↥(shape d w) → k) : Grid (build d w c) d w := by
+  apply Grid.of_coeff
+  intro i j hij
+  change ((∑ p : ↥(shape d w), monomial p.val.1 (monomial p.val.2 (c p)) :
+    k[X][Y]).coeff j).coeff i = 0
+  simp only [finsetSum_coeff]
+  apply sum_eq_zero
+  rintro ⟨⟨l,u⟩,hp⟩ _
+  have := mem_shape.mp hp
+  by_cases hl : j = l
+  · subst l
+    rw [coeff_monomial_same,coeff_monomial_of_ne _ (show i ≠ u by omega)]
+  · rw [coeff_monomial_of_ne _ hl, coeff_zero]
+theorem build_zero {c : ↥(shape d w) → k} (h : build d w c = 0) : c = 0 := by
+  funext p
+  rcases p with ⟨⟨j,i⟩,hp⟩
+  rw [← build_coeff c hp,h]
+  simp
+def sample (d w u v : ℕ) : k[X][Y] →ₗ[k] (↥(shape d w) → k) where
+  toFun P p := (P.coeff (v+p.val.1)).coeff (u+p.val.2)
+  map_add' P Q := by funext p; simp
+  map_smul' a P := by funext p; simp
+theorem sample_zero {u v : ℕ} {F : k[X][Y]} (hz : sample d w u v F = 0)
+    (hd : i ≤ d) (hw : j ≤ w) : (F.coeff (v+j)).coeff (u+i) = 0 :=
+  congrFun hz ⟨⟨j,i⟩,mem_shape.mpr ⟨hd,hw⟩⟩
+end Iris71.Rect
+end
+end
+
+/- IrisRectShift -/
+section
+noncomputable section
+open Polynomial Finset Module
+open scoped Polynomial.Bivariate
+namespace Iris71.Rect
+open Plane
+variable {k E : Type*} [Field k] [Field E] [Algebra k E]
+variable {α β : E} {f : E →ₗ[k] k} {d w j : ℕ} {G F : k[X][Y]}
+def Vanish (α β : E) (f : E →ₗ[k] k) (d w : ℕ) : Prop :=
+  ∀ i j : ℕ, i ≤ d → j ≤ w → f (α^i*β^j) = 0
+theorem seq_bound (h : Vanish α β f d w) (hs : seq α β f w ≠ 0) :
+    horizontal (seq α β f w) + d + 2 ≤ (minpoly k α).natDegree := by
+  have vanish : ∀ i j, (minpoly k α).natDegree < i+d+2 →
+      ((seq α β f w).coeff j).coeff i = 0 := by
+    intro i j hij
+    rw [seq_coeff]
+    split
+    · rename_i hj
+      rw [phi_apply]
+      apply sum_eq_zero
+      intro l hl
+      rcases lt_or_ge (minpoly k α).natDegree (i+l+1) with hlt|hle
+      · rw [coeff_eq_zero_of_natDegree_lt hlt,zero_mul]
+      · rw [h l (w-j) (by omega) (by omega),mul_zero]
+    · exact coeff_zero _
+  have hsize : d+2 ≤ (minpoly k α).natDegree := by
+    by_contra! hbad
+    apply hs
+    ext i j
+    rw [vanish _ _ (by omega)]
+    simp
+  have htotal : horizontal (seq α β f w) ≤ (minpoly k α).natDegree-(d+2) :=
+    horizontal_iff.mpr fun i j hij => vanish _ _ (by omega)
+  omega
+theorem low_seq_short (hf : Vanish α β f d w) (hF : aevalAeval α β F = 0)
+    (hy : F.natDegree ≤ j) (hj : j ≤ w) (hd : horizontal F ≤ d+1) :
+    (low w (F * seq α β f w)).coeff j = 0 := by
+  rw [low_seq_coeff _ hj]
+  have h : ∀ i ∈ range (j+1), F.coeff i * phi α f (β^(w-j+i)) =
+      phi α f (aeval α (F.coeff i) * β^i * β^(w-j)) := by
+    intro i hi
+    have := mem_range.mp hi
+    rw [mul_assoc,← pow_add,add_comm i]
+    apply phi_shift_poly
+    intro m hm
+    have ht := horizontal_coeff F i
+    exact hf m _ (by omega) (by omega)
+  simp_rw [sum_congr rfl h]
+  rw [← map_sum,← sum_mul,← Plane.eval_sum (Nat.lt_succ_of_le hy),hF,zero_mul,map_zero]
+theorem low_seq_degree (hf : Vanish α β f d w) (hF : aevalAeval α β F = 0)
+    (hy : 0 < F.natDegree) (hd : horizontal F ≤ d+1) :
+    (low w (F * seq α β f w)).natDegree < F.natDegree := by
+  suffices (low w (F * seq α β f w)).natDegree ≤ F.natDegree-1 by omega
+  apply natDegree_le_iff_coeff_eq_zero.mpr
+  intro j hj
+  rcases le_or_gt j w with hjw|hjw
+  · exact low_seq_short hf hF (by omega) hjw hd
+  · rw [low_coeff,ite_eq_right hjw.not_ge]
+end Iris71.Rect
+end
+end
+
+/- IrisRectRead -/
+section
+noncomputable section
+open Polynomial Finset
+open scoped Polynomial.Bivariate
+namespace Iris71.Rect
+open Plane
+variable {k : Type*} [Field k] {F G Q : k[X][Y]} {A : k[X]} {w d x y : ℕ}
+theorem sample_divisible (hlow : ∀ j ≤ w, Q.coeff j = 0)
+    (hhigh : Q.natDegree ≤ w+y) (hdiv : ∀ j, A ∣ Q.coeff j)
+    (ht : horizontal Q ≤ d+A.natDegree)
+    (hz : sample d (y-1) A.natDegree (w+1) Q = 0) : Q = 0 := by
+  apply AddMonoidAlgebra.ext
+  apply Finsupp.ext
+  intro j
+  rw [coeff_zero]
+  by_contra hn
+  have hj : w < j := lt_of_not_ge fun h => hn (hlow j h)
+  have hj' : j ≤ Q.natDegree :=
+    le_of_not_gt fun h => hn (coeff_eq_zero_of_natDegree_lt h)
+  have hi := natDegree_le_of_dvd (hdiv j) hn
+  have hsum := (horizontal_coeff Q j).trans ht
+  have hzero := sample_zero (i := (Q.coeff j).natDegree-A.natDegree)
+    (j := j-(w+1)) hz (by omega) (by omega)
+  rw [Nat.add_sub_of_le (show w+1 ≤ j by omega),Nat.add_sub_of_le hi,coeff_natDegree] at hzero
+  exact leadingCoeff_ne_zero.mpr hn hzero
+theorem sample_multiple (hF : F ≠ 0) (hdiv : F ∣ G)
+    (hB : Grid G d w)
+    (hz : sample (d-horizontal F) (w-F.natDegree) F.leadingCoeff.natDegree F.natDegree G = 0) :
+    G = 0 := by
+  obtain ⟨H,rfl⟩ := hdiv
+  by_cases hH : H = 0
+  · simp [hH]
+  obtain ⟨hd,hw⟩ := hB
+  rw [horizontal_mul hF hH] at hd
+  rw [natDegree_mul hF hH] at hw
+  have ht := horizontal_coeff H H.natDegree
+  rw [coeff_natDegree] at ht
+  have hzero := sample_zero (i := H.leadingCoeff.natDegree) (j := H.natDegree)
+    hz (by omega) (by omega)
+  rw [coeff_mul_degree_add_degree,coeff_mul_degree_add_degree] at hzero
+  exact False.elim (mul_ne_zero
+    (leadingCoeff_ne_zero.mpr (leadingCoeff_ne_zero.mpr hF))
+    (leadingCoeff_ne_zero.mpr (leadingCoeff_ne_zero.mpr hH)) hzero)
+theorem shape_difference {n : ℕ} (hy : 0 < y) (hw : y ≤ w+1)
+    (h : (shape (d+x+2) (w+1)).card ≤ n +
+      ((shape (d+2) (w+1-y)).card + (shape (2*x) (y-1)).card)) :
+    (d+2)*y + (w+2)*x ≤ n + 2*x*y := by
+  simp only [shape_card] at h
+  have h₁ := congrArg (· * (d+2+1)) (Nat.sub_add_cancel hw)
+  rw [Nat.sub_add_cancel (show 1 ≤ y by omega)] at h
+  linarith only [h,h₁]
+end Iris71.Rect
+end
+end
+
+/- IrisRectRank -/
+section
+noncomputable section
+open Polynomial Finset Module
+open scoped Polynomial.Bivariate
+namespace Iris71.Rect
+open Plane
+variable {k E : Type*} [Field k] [Field E] [Algebra k E]
+variable {α β : E} {f : E →ₗ[k] k} {F : k[X][Y]} {d w : ℕ}
+def reading (α β : E) (f : E →ₗ[k] k) (F : k[X][Y]) (d w : ℕ) :=
+  let x := horizontal F
+  let y := F.natDegree
+  let U := sample (d+2) (w+1-y) F.leadingCoeff.natDegree y (k := k)
+  let V := sample (2*x) (y-1) (minpoly k α).natDegree (w+1) (k := k)
+  ((aevalAeval α β).toLinearMap.prod (U.prod (V.comp (comm w (seq α β f w) F)))).comp
+    (build (d+x+2) (w+1))
+theorem reading_injective (hp : Prime F) (h₀ : F.coeff 0 ≠ 0)
+    (hF : aevalAeval α β F = 0)
+    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
+    (hd : horizontal F ≤ d+1)
+    (hf : Vanish α β f d w) (hs : seq α β f w ≠ 0) :
+    Function.Injective (reading α β f F d w) := by
+  apply LinearMap.ker_eq_bot.mp
+  apply LinearMap.ker_eq_bot'.mpr
+  intro c hc
+  let x := horizontal F
+  let y := F.natDegree
+  let m := d+x+2
+  let G := build m (w+1) c
+  let Q := comm w (seq α β f w) F G
+  have hval : aevalAeval α β G = 0 := congrArg Prod.fst hc
+  have hlead : sample (d+2) (w+1-y) F.leadingCoeff.natDegree y G = 0 :=
+    congrArg (fun v => v.2.1) hc
+  have hslice : sample (2*x) (y-1) (minpoly k α).natDegree (w+1) Q = 0 :=
+    congrArg (fun v => v.2.2) hc
+  have hb : Grid G m (w+1) := build_grid c
+  have hl := low_seq_degree hf hF hy hd
+  have hv : Q.natDegree ≤ w+y := comm_vertical rfl hb.2 hl
+  have hq : horizontal Q ≤ 2*x + (minpoly k α).natDegree := by
+    have hq₀ : horizontal Q ≤ horizontal G + x + horizontal (seq α β f w) := horizontal_comm _ _ _ _
+    have h₁ := seq_bound hf hs
+    have h₂ : horizontal G ≤ d+x+2 := hb.1
+    omega
+  have hz : Q = 0 := sample_divisible (fun _ hj => comm_low hj _ _ _) hv
+    (fun j => comm_dvd hF hw hval hb.2 j f) hq hslice
+  have hne := low_mul_ne h₀ hs (seq_degree α β f w)
+  have hg := comm_kernel hp hne hl hz
+  have he : m - horizontal F = d+2 := by unfold m x; omega
+  rw [← he] at hlead
+  exact build_zero (sample_multiple hp.ne_zero hg hb hlead)
+theorem functional_bound [FiniteDimensional k E] (hp : Prime F) (h₀ : F.coeff 0 ≠ 0)
+    (hF : aevalAeval α β F = 0)
+    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
+    (hd : horizontal F ≤ d+1)
+    (hf : Vanish α β f d w) {i j : ℕ} (hj : j ≤ w) (hne : f (α^i*β^j) ≠ 0) :
+    (d+2)*F.natDegree + (w+2)*horizontal F
+      ≤ finrank k E + 2*horizontal F*F.natDegree := by
+  have hα := Algebra.IsIntegral.isIntegral (R := k) α
+  have hs := seq_nonzero hα hj hne
+  have hi := reading_injective hp h₀ hF hy hw hd hf hs
+  have h := LinearMap.finrank_le_finrank_of_injective hi
+  simp only [finrank_fintype_fun_eq_card,finrank_prod,Fintype.card_coe] at h
+  exact shape_difference hy hw h
+end Iris71.Rect
+end
+end
+
+/- IrisRectSpan -/
+section
+noncomputable section
+open Polynomial Finset Module
+open scoped Polynomial.Bivariate
+namespace Iris71.Rect
+open Plane
+variable {k E : Type*} [Field k] [Field E] [Algebra k E] [FiniteDimensional k E]
+variable {α β : E} {f : E →ₗ[k] k} {F : k[X][Y]} {d w : ℕ}
+def support (k : Type*) [Field k] [Algebra k E] (α β : E) (d w : ℕ) : Submodule k E :=
+  Submodule.span k {v | ∃ i j : ℕ, i ≤ d ∧ j ≤ w ∧ v = α^i*β^j}
+theorem span_of_constant_ne (hp : Prime F) (h₀ : F.coeff 0 ≠ 0)
+    (hF : aevalAeval α β F = 0)
+    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
+    (hd : horizontal F ≤ d+1)
+    (hgen : Algebra.adjoin k ({α,β} : Set E) = ⊤)
+    (hn : finrank k E + 2*horizontal F*F.natDegree <
+      (d+2)*F.natDegree + (w+2)*horizontal F) :
+    support k α β d w = ⊤ := by
+  apply Submodule.dualAnnihilator_eq_bot_iff.mp
+  apply (Submodule.eq_bot_iff _).mpr
+  intro f hf
+  have hv : Vanish α β f d w := fun i j hi hj =>
+    (Submodule.mem_dualAnnihilator f).mp hf _
+      (Submodule.subset_span ⟨i,j,hi,hj,rfl⟩)
+  apply zero_functional hp hF hy hw hgen
+  intro i j hj
+  by_contra h
+  exact hn.not_ge (functional_bound hp h₀ hF hy hw hd hv hj h)
+theorem interpolation (hp : Prime F) (hF : aevalAeval α β F = 0)
+    (hy : 0 < F.natDegree) (hw : F.natDegree ≤ w+1)
+    (hd : horizontal F ≤ d+1)
+    (hgen : Algebra.adjoin k ({α,β} : Set E) = ⊤)
+    (hn : finrank k E + 2*horizontal F*F.natDegree <
+      (d+2)*F.natDegree + (w+2)*horizontal F) :
+    support k α β d w = ⊤ := by
+  by_cases hc : F.coeff 0 = 0
+  · obtain ⟨h₁,h₂,rfl⟩ := scalar_data hp hc hF
+    have h₃ : horizontal F = 0 := by
+      obtain ⟨G,hg⟩ := Polynomial.X_dvd_iff.mpr hc
+      have hu := (hp.irreducible.isUnit_or_isUnit hg).resolve_left
+        (fun h => by simpa using natDegree_eq_zero_of_isUnit h)
+      rw [hg,horizontal_mul X_ne_zero hu.ne_zero]
+      unfold horizontal
+      rw [Bivariate.swap_Y,natDegree_C,natDegree_eq_zero_of_isUnit (hu.map Bivariate.swap)]
+    rw [h₁,h₃] at hn
+    have hgen₀ : Algebra.adjoin k ({α} : Set E) = ⊤ := by
+      apply top_unique
+      rw [← hgen]
+      apply Algebra.adjoin_le
+      intro x hx
+      rcases hx with rfl|hx
+      · exact Algebra.subset_adjoin (Set.mem_singleton _)
+      · rw [Set.mem_singleton_iff] at hx
+        rw [hx]
+        exact zero_mem _
+    apply top_unique
+    rw [← Plane.scalar_span hgen₀ (show finrank k E ≤ d+1 by omega) (0 : E) w]
+    apply Submodule.span_le.mpr
+    rintro v ⟨i,j,hij,hj,rfl⟩
+    exact Submodule.subset_span ⟨i,j,by omega,hj,rfl⟩
+  · exact span_of_constant_ne hp hc hF hy hw hd hgen hn
+end Iris71.Rect
 end
 end

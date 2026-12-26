@@ -267,4 +267,3 @@ theorem charts (hc : c ≤ B.natDegree) : Chart c w g t :=
 end Koala73.Slices.Orbit.Paired7101
 end
 end
-

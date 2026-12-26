@@ -1,27 +1,71 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord7_12 : List Node := [⟨89,499867⟩,⟨121,510784⟩,⟨163,529551⟩,⟨212,554747⟩,⟨267,585682⟩,⟨325,620558⟩,⟨361,623332⟩,⟨396,631658⟩,⟨433,644915⟩,⟨480,666718⟩,⟨530,694463⟩,⟨583,727669⟩,⟨638,765227⟩,⟨708,816437⟩,⟨781,872866⟩,⟨857,934049⟩,⟨951,1012271⟩,⟨1050,1096913⟩,⟨1169,1200894⟩,⟨1294,1312049⟩,⟨1443,1446419⟩,⟨1600,1589787⟩,⟨2057,2025601⟩,⟨2875,2806194⟩]
-theorem card_ord7_12 : Card 12 7 6485 2465 24000 67 26211644693376860 := by
-  have hp : pageMix 12 7 6485 2465 24000 67 66 496044 ns_ord7_12=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- SpotClose
+import ProximityPrize.SubmissionLower.BevelComplete
+import ProximityPrize.SubmissionLower.Slateord7_10
+import ProximityPrize.SubmissionLower.Bentdouble6_9_2
+import ProximityPrize.SubmissionLower.Bentdouble6_10_2
+import ProximityPrize.SubmissionLower.Bentdouble6_10_3
+import ProximityPrize.SubmissionLower.Bentdouble6_11_2
+import ProximityPrize.SubmissionLower.Bentdouble6_11_3
+import ProximityPrize.SubmissionLower.Bentdouble6_12_2
+import ProximityPrize.SubmissionLower.Bentdouble6_12_3
+set_option autoImplicit false
+section
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 22000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell
 
-private theorem pass_ord7_12_0 : Coverage 12 7 6485 2465 2465 2465 7 7 24000 67 26211644693376860 1572852 2631266 0 7 :=
-  agree (xs:=[⟨5725,98,1699334,36244670795697,0⟩,⟨5744,97,1751744,36687776152243,0⟩,⟨5744,95,1789224,37002190919843,0⟩,⟨5768,95,1833822,37381260789286,0⟩,⟨5791,95,1876562,37746344244062,0⟩,⟨5811,95,1913727,38065241763787,0⟩,⟨5826,95,1941601,38305719930052,0⟩,⟨5819,93,1970634,38547831680921,0⟩,⟨5823,92,2000005,38795411532556,0⟩,⟨5839,92,2030696,39056889714302,0⟩,⟨5855,92,2061387,39319218097184,0⟩,⟨5870,92,2090160,39565920809495,0⟩,⟨5871,91,2115333,39780330742821,0⟩,⟨5873,90,2143019,40011856035525,0⟩,⟨5889,90,2174384,40277461286943,0⟩,⟨5905,90,2205750,40545452414815,0⟩,⟨5920,90,2235155,40797458972033,0⟩,⟨5934,90,2262600,41033330722861,0⟩,⟨5933,89,2286284,41236016460935,0⟩,⟨5933,88,2312504,41456122295083,0⟩,⟨5947,88,2340566,41693773461367,0⟩,⟨5962,88,2370632,41949104068195,0⟩,⟨5977,88,2400698,42205597403260,0⟩,⟨5991,88,2428760,42446927981916,0⟩,⟨6003,88,2452812,42654288055899,0⟩,⟨5986,86,2475429,42844776560240,0⟩,⟨5998,86,2500034,43053026401013,0⟩,⟨6011,86,2526691,43279151773782,0⟩,⟨6024,86,2553347,43505817503590,0⟩,⟨6037,86,2580003,43733021633009,0⟩,⟨6050,86,2606659,43962101011368,0⟩,⟨6062,86,2631265,44174370167940,0⟩]) (by decide +kernel)
+open Finset
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
 
-private theorem pass_ord7_12_1 : Coverage 12 7 6485 2465 2465 2465 7 7 24000 67 26211644693376860 2631266 3336076 0 7 :=
-  agree (xs:=[⟨6043,84,2654415,44369354167702,0⟩,⟨6054,84,2677501,44564723249820,0⟩,⟨6066,84,2702686,44778290843425,0⟩,⟨6078,84,2727870,44992313518364,0⟩,⟨6090,84,2753055,45206853076810,0⟩,⟨6102,84,2778240,45423460113302,0⟩,⟨6113,84,2801326,45622417931768,0⟩,⟨6091,82,2822683,45803620651375,0⟩,⟨6101,82,2844176,45985138470788,0⟩,⟨6112,82,2867819,46185170762315,0⟩,⟨6123,82,2891461,46385581644563,0⟩,⟨6134,82,2915103,46587690913397,0⟩,⟨6145,82,2938746,46790492506693,0⟩,⟨6156,82,2962388,46993674881589,0⟩,⟨6166,82,2983881,47178715329949,0⟩,⟨6141,80,3003666,47345518841533,0⟩,⟨6151,80,3025690,47531620307233,0⟩,⟨6161,80,3047714,47719126051130,0⟩,⟨6171,80,3069737,47906946710658,0⟩,⟨6181,80,3091761,48095081144255,0⟩,⟨6191,80,3113785,48283528194108,0⟩,⟨6201,80,3135809,48472286686155,0⟩,⟨6210,80,3155630,48642434628592,0⟩,⟨6201,79,3175598,48812832996316,0⟩,⟨6210,79,3195667,48983480899580,0⟩,⟨6219,79,3215736,49154377438164,0⟩,⟨6228,79,3235805,49325521700995,0⟩,⟨6237,79,3255874,49496912766532,0⟩,⟨6246,79,3275943,49668549702377,0⟩,⟨6255,79,3296012,49840431565668,0⟩,⟨6264,79,3316081,50012557402681,0⟩,⟨6254,78,3336075,50181437542124,0⟩]) (by decide +kernel)
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
 
-private theorem pass_ord7_12_2 : Coverage 12 7 6485 2465 2465 2465 7 7 24000 67 26211644693376860 3336076 3389449 0 7 :=
-  agree (xs:=[⟨6186,74,3354781,50336184993708,0⟩,⟨6064,67,3384941,50549280735468,0⟩,⟨6084,67,3389448,50937665483948,0⟩]) (by decide +kernel)
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
 
-theorem plan_ord7_12 : PlanB 12 7 :=
-  ⟨6485,2465,24000,67,26211644693376860,card_ord7_12,(Coverage.join pass_ord7_12_0 (Coverage.join pass_ord7_12_1 pass_ord7_12_2))⟩
-end Aster71.Bevel
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+
+
+open Clipped Bevel
+
+
+theorem paired_spot (hl : 6≤b) (hr : b≤14) :
+    Bevel.Spot.PlanD b 6 2 ∧ (b≠6 → Bevel.Spot.PlanD b 6 3) := by
+  interval_cases b
+  · exact ⟨Bevel.Spot.plan_double6_6_2,fun h => (h rfl).elim⟩
+  · exact ⟨Bevel.Spot.plan_double6_7_2,fun _ => Bevel.Spot.plan_double6_7_3⟩
+  · exact ⟨Bevel.Spot.plan_double6_8_2,fun _ => Bevel.Spot.plan_double6_8_3⟩
+  · exact ⟨Bevel.Spot.plan_double6_9_2,fun _ => Bevel.Spot.plan_double6_9_3⟩
+  · exact ⟨Bevel.Spot.plan_double6_10_2,fun _ => Bevel.Spot.plan_double6_10_3⟩
+  · exact ⟨Bevel.Spot.plan_double6_11_2,fun _ => Bevel.Spot.plan_double6_11_3⟩
+  · exact ⟨Bevel.Spot.plan_double6_12_2,fun _ => Bevel.Spot.plan_double6_12_3⟩
+  · exact ⟨Bevel.Spot.plan_double6_13_2,fun _ => Bevel.Spot.plan_double6_13_3⟩
+  · exact ⟨Bevel.Spot.plan_double6_14_2,fun _ => Bevel.Spot.plan_double6_14_3⟩
+
+theorem Trace.spot (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hsz : D.natDegree≤975)
+    (hhi : 245690000000000000 < (hits fam jets H).card) : False := by
+  obtain ⟨hi,hl,hr,htop,h6⟩ := τ.only_six g hh
+  have hu := (bounds hh.band).2.2.2.1
+  obtain ⟨h₂,h₃⟩ := paired_spot hl hr
+  rcases topPair_cases hi htop with hv|hv
+  · exact τ.spotD g hh hu hi htop hv hsz hhi (by rw [hi];exact h₂)
+  exact τ.spotD g hh hu hi htop hv hsz hhi (by rw [hi];exact h₃ (fun h => by have := h6 h;omega))
+
+end Aster71.Swell
+end
+end

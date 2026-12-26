@@ -45,7 +45,7 @@ theorem Trace.trim [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74786) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 74879) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 420)
     (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 50000)
     (hU : Prime U) (hU' : U ∈ G) (hi : 3 ∈ U.vars)
@@ -55,8 +55,8 @@ theorem Trace.trim [CharP E 2130706433]
     (hR : R ∈ G) (hR' : pderiv 3 R ∉ G) (hreg : ∀ z ∈ T, eval (j₀ z) (pderiv 3 R) ≠ 0)
     (hLaw : Law R 3 b₀ w₁) (hw' : 2*(w₁-3)+1 ≤ v₀)
     (hRk : ShortEq k R) (hUk : ShortEq k U) (hVk : ShortEq k V) :
-    Cap (load G T j₀ (fun _ => 1)) 2 ((6034500000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
-  have hc : r.c+1 ≤ 117120 := by have := hr.tight;omega
+    Cap (load G T j₀ (fun _ => 1)) 2 ((6060000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
+  have hc : r.c+1 ≤ 117200 := by have := hr.tight;omega
   have h₁ : (scalarMotion d R).Small B₀.S s := by
     rw [he.first];exact hLaw.first he.ordinary hb
   have h₂ : (scalarMotion d R).Small B₀.T v₀ := by
@@ -68,12 +68,12 @@ theorem Trace.trim [CharP E 2130706433]
     (fun z hz => thick_one.mpr (by rw [aeval_eq_eval];exact hVz z hz))
   have hdeg := hu.ordinary.trans hb'
   have ht := hh.implies_tangent he (p:=2130706433) (by decide) (by decide)
-    hLaw hb hw' hjet.aligned hreg hR hR' hb' hU' hU hdeg ⟨V,hV,hVd,hVz⟩
+    hLaw hb hw' hjet.aligned hreg hR hR' (by omega) hU' hU (by omega) ⟨V,hV,hVd,hVz⟩
   have hcheck : (scalarMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G := by
     intro h'
     have hstable : Stable G T b ι (ν Polynomial.X) d j₀ n r B₀ l s v₀ R :=
       ⟨hh,hjet,hR,hR',hreg',h₁,h₂,ht,h'⟩
-    exact hstable.closed hι hd' hchar hr hn hn' he.index hl h3 he.second
+    exact hstable.closed (by decide) hι hd' hchar hr hn hn' he.index hl h3 he.second
       (by intro i;rwa [he.first,mul_one]) he.vertical hRk
       (chart_two hU' hUk hU hV hmem (Or.inl hVk))
   obtain ⟨L,hL,hcost,haux,hsep⟩ := Shadow.separate hh.prime hh.dim_eq hR hR' ht he hs hs' hv
@@ -94,7 +94,7 @@ theorem Trace.trim [CharP E 2130706433]
   refine hh.curves.discard (d:=2) hh.pos (by decide) le_rfl hh.prime hh.dim_eq hL
     (hcost.allowed he.pos he.horizontal he.vertical) ?_
   by_contra hex
-  have hheavy : Heavy B₀ G Y₀ j₀ s v₀ l (78750/(l:ℚ)) r.surface :=
+  have hheavy : Heavy B₀ G Y₀ j₀ s v₀ l (79000/(l:ℚ)) r.surface :=
     ⟨hh.prime,hh.dim_eq,fun z hz => hh.sites z (hy hz),he.pos,he.horizontal,he.vertical,
       by positivity,hyc,hex⟩
   exact hcheck (hheavy.singular hr (by omega) hj hreg₁ rfl h₁ h₂)

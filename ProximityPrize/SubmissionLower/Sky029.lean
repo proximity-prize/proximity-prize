@@ -1,4 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.Sky022
 import ProximityPrize.SubmissionLower.Sky028
 
 set_option autoImplicit false
@@ -25,21 +26,21 @@ open scoped Classical
 variable {h i m a b : ℕ} {U : Submodule L Source2} {P : Source2}
 variable {g : Decoders} {t : Finset K} {w z : K} {d : Fin 5 →₀ ℕ}
 open Module
-def limits : Fin 2 → ℕ := ![3071999,264799]
+def limits : Fin 2 → ℕ := ![3119999,276799]
 def marks5 (g : Decoders) (w : K) (t : Finset K) := point g w '' (t : Set K)
 structure Scale (h a b : ℕ) : Prop where
-  low : 956 ≤ h
-  high : h ≤ 5369
+  low : 972 ≤ h
+  high : h ≤ 5391
   pos : 0 < b
   heavy : b < a
-  cover : b*(47323+h) ≤ 3*h*a
-theorem scale_first (lo : 956 ≤ h) (hi : h ≤ 5369) : Scale h 16834 1000 :=
+  cover : b*(47313+h) ≤ 3*h*a
+theorem scale_first (lo : 972 ≤ h) (hi : h ≤ 5391) : Scale h 16559 1000 :=
   ⟨lo,hi,by decide,by decide,by omega⟩
-theorem scale_second (lo : 1486 ≤ h) (hi : h ≤ 5369) : Scale h 404 27 :=
+theorem scale_second (lo : 1486 ≤ h) (hi : h ≤ 5391) : Scale h 404 27 :=
   ⟨by omega,hi,by decide,by decide,by omega⟩
 def weights (h a b : ℕ) := loadWeights (3*h*a) (3*h*b)
 theorem Scale.dominates (s : Scale h a b) (j : Fin 5) :
-    b * loadWeights (47323+h) (3*h) j ≤ weights h a b j := by
+    b * loadWeights (47313+h) (3*h) j ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> first | exact s.cover | exact (mul_comm _ _).le
 theorem Scale.le (s : Scale h a b) (j : Fin 5) : 3*h*b ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> exact Nat.mul_le_mul_left _ s.heavy.le
@@ -1098,14 +1099,19 @@ def childFloor (a z s r : ℚ) : ℕ → ℚ
 | 1 => z
 | _ => a
 def band (u s b : ℚ) := clip (u+b) (s+b)
-def endRun (u s b : ℚ) := run4 (band u s b) (band u s b ^ 2) (band u s b ^ 2 * (b/(u+b)))
-def endFee (u s b : ℚ) := fee4 (band u s b) (band u s b ^ 2) (band u s b ^ 2 * (b/(u+b))) u s
+def childBand (u s b : ℚ) :=
+  band u (if u ≤ s then s else Iris71.childCap s) b
+def endRun (u s b : ℚ) := run4 (band u s b) (band u s b * childBand u s b) (band u s b * childBand u s b * (b/(u+b)))
+def endFee (u s b : ℚ) := fee4 (band u s b) (band u s b * childBand u s b) (band u s b * childBand u s b * (b/(u+b))) u s
 theorem band_pos (hu : 0 < u) (hs : 0 < s) (hb : 0 ≤ b) : 0 < band u s b :=
   clip_pos (by positivity) (by positivity)
+theorem childBand_pos (hu : 0 < u) (hs : 0 < s) (hb : 0 ≤ b) : 0 < childBand u s b :=
+  band_pos hu (by split; exact hs; exact Iris71.childCap_pos hs) hb
 theorem end_factors (hu : 0 < u) (hs : 0 < s) (hb : 0 ≤ b) :
     Factors 4 (endRun u s b) (endFee u s b) := by
   have := band_pos hu hs hb
-  exact run4_pos this.le (sq_nonneg _) (by positivity) _ _
+  have hd := childBand_pos hu hs hb
+  exact run4_pos this.le (mul_pos this hd).le (by positivity) _ _
 theorem band_bound (hu : 0 < u) (hs : r ≤ s) (hx : z-b ≤ x) (hz : x ≤ z) :
     min (z+u) (z+r) - x ≤ band u s b * (z+u-x) := by
   have hb : 0 ≤ b := by linarith only [hx,hz]
@@ -1120,18 +1126,23 @@ theorem end_bound (hu : 0 < u) (hx : z-b ≤ x) (hz : x ≤ z) :
   apply (le_div_iff₀ (by positivity)).mpr
   linarith only [mul_le_mul_of_nonneg_left hx hu.le]
 theorem child_shift (hu : 0 < u) (hs : 0 < s)
-    (hx : z-b ≤ x) (hz : x ≤ z) (hl : l ≤ 1) (hr : r ≤ s) :
+    (hx : z-b ≤ x) (hz : x ≤ z) (hl : l ≤ 1) (hr : r ≤ Iris71.childCap s) :
     Balance 4 (z+u) x (childFloor (z+u) z s r) l (endRun u s b) (endFee u s b) := by
   have hb : 0 ≤ b := by linarith
   have ha := band_pos hu hs hb
+  have hd := childBand_pos hu hs hb
+  have hrc : r ≤ (if u ≤ s then s else Iris71.childCap s) := by
+    split
+    · exact hr.trans (Iris71.childCap_le s)
+    exact hr
   refine ⟨by linarith,?_,fun _ hj _ hh => run4_post (by omega : l ≤ 2) le_rfl hj hh⟩
   intro j hj _
   interval_cases j
   · simp only [endRun,run4,childFloor,min_eq_right (show z ≤ z+u by linarith)]
-    rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left (end_bound hu hx hz) (sq_nonneg _)
-  · simp only [endRun,run4,childFloor,pow_two,mul_assoc]
-    exact mul_le_mul_of_nonneg_left (band_bound hu hr hx hz) ha.le
+    rw [mul_assoc (band u s b * childBand u s b) (b/(u+b))]
+    exact mul_le_mul_of_nonneg_left (end_bound hu hx hz) (mul_pos ha hd).le
+  · simp only [endRun,run4,childFloor,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (band_bound hu hrc hx hz) ha.le
   · simp only [endRun,run4,childFloor,one_mul]
     exact band_bound hu le_rfl hx hz
   simp [endRun,run4,childFloor]
@@ -1169,15 +1180,18 @@ theorem stream_four (a b c u s : ℚ) (f : ℕ → ℚ) :
   simp [stream,fee4,run4,add_assoc]
 theorem LayerData.stream_terminal (p : LayerData E A V 4 R d) (hu : 0 < u) (hb : 0 ≤ b) (s : ℚ) :
     stream (endFee u s b) 4 (ratio d) =
-    if u ≤ s then p.four.pre (b/(u+b)) else p.four.post ((s+b)/(u+b)) (b/(u+b)) := by
+    if u ≤ s then p.four.pre (b/(u+b)) else p.four.post ((s+b)/(u+b)) ((Iris71.childCap s+b)/(u+b)) (b/(u+b)) := by
   rw [endFee,stream_four,p.unit]
   simp only [Iris71.Residual4.pre,Iris71.Residual4.post,LayerData.four,LayerData.three]
   split
   next hs =>
-    rw [band,clip_eq (show 0 < u+b by positivity) (by linarith only [hs])]
+    rw [childBand, if_pos hs, band,clip_eq (show 0 < u+b by positivity) (by linarith only [hs])]
     ring
   next hs =>
-    rw [band,clip,min_eq_right (by linarith only [hs] : s+b ≤ u+b)]
+    have hcs := Iris71.childCap_le s
+    simp only [childBand, if_neg hs, band,clip,
+      min_eq_right (by linarith only [hs] : s+b ≤ u+b),
+      min_eq_right (by linarith only [hs,hcs] : Iris71.childCap s+b ≤ u+b)]
     ring
 theorem LayerData.stream_parents (p : LayerData E A V 4 R d) (hu : 0 < u) (s : ℚ) :
     stream (fee4 (clip u s) 0 0 u s) 4 (ratio d) =

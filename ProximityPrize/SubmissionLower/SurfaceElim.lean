@@ -112,14 +112,14 @@ theorem roll_cap {a : ℕ} {w : Fin (n+1) → ℕ} (h : WeightCap w a F) (j : �
   refine le_trans ?_ (h m hm)
   rw [Finsupp.weight_eq_sum,Finsupp.weight_eq_sum,Fin.sum_univ_castSucc]
   simp only [he]
-  exact Nat.le_add_right .. 
+  exact Nat.le_add_right ..
 
 theorem order_cap {a : ℕ} {w : Fin (n+1) → ℕ} (h : WeightCap w a F) :
     (roll k n F).natDegree * w (Fin.last n) ≤ a := by
   rw [roll_degree]
   by_cases ht : w (Fin.last n) = 0
   · simp [ht]
-  rw [←Nat.le_div_iff_mul_le (by omega)] 
+  rw [←Nat.le_div_iff_mul_le (by omega)]
   apply degreeOf_le_iff.mpr
   intro m hm
   rw [Nat.le_div_iff_mul_le (by omega)]

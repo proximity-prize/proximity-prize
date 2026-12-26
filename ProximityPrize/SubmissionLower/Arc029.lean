@@ -964,7 +964,7 @@ structure Excess (f : Family) (y : K → Coord → E)
   large : W.price (index H) < (sites f y D H).card
 
 theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : 209 + W.price (90-index D) < (rest f y D).card) :
+    (hl : 220 + W.price (95-index D) < (rest f y D).card) :
     ∃ H, Excess f y R D H W := by
   obtain ⟨F,rfl⟩ := hd
   have hn := h.ne
@@ -978,7 +978,7 @@ theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
   have hb := (degree_factor hn (dvd_mul_left F D)).trans h.degree
   have hi := h.order
   rw [index_mul (left_ne_zero_of_mul hn) ht] at hi
-  have hu := W.price_mono (show index F ≤ 90-index D by omega)
+  have hu := W.price_mono (show index F ≤ 95-index D by omega)
   by_contra! hh
   have ht' : ∀ H,Atom F H → (locus y (rest f y D) H).card ≤ W.price (index H) := by
     intro H hH
@@ -1103,11 +1103,11 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 245700000000000000
+def target : ℕ := 250500000000000000
 def millionBillion (n : ℕ) := n*1000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : (hits f y D).card + 209 + W.price (90-index D) < target) :
+    (hl : (hits f y D).card + 220 + W.price (95-index D) < target) :
     ∃ H, Excess f y R D H W := by
   apply h.search g hd
   have he := sum_rest f y D
@@ -1137,7 +1137,7 @@ theorem Seed.retry_two {V : Trial}
     (hr : Seed f y R) (g : Setup f y)
     (h : Excess f y R D H W) (hD : Rich f y R D n)
     (hl : (hits f y D).card ≤ i) (hh : (hits f y H).card ≤ j)
-    (he : i+j+209+V.price (90-index D-index H) < target) :
+    (he : i+j+220+V.price (95-index D-index H) < target) :
     ∃ G,Excess f y R (D*H) G V := by
   apply hr.retry g h.joint
   rw [hits,locus_mul,index_mul hD.prime.ne_zero h.prime.ne_zero,←Nat.sub_sub]
@@ -1249,7 +1249,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
 def primary : Trial := ⟨2240,0,0,0,[34,31,29,27,24,20,14,7]⟩
 
 def possible (W : Trial) (b u : ℕ) :=
-  3 ≤ u ∧ u ≤ 90 ∧ u ≤ 3*b ∧ b ≤ W.limit u
+  3 ≤ u ∧ u ≤ 95 ∧ u ≤ 3*b ∧ b ≤ W.limit u
 
 theorem Rich.possible (h : Rich f y R H n) (hr : Seed f y R)
     (hw : H.totalDegree ≤ W.limit (index H)) :
@@ -1300,14 +1300,14 @@ structure Pair (W V : Trial) (b u n e v : ℕ) : Prop where
   order : V.t ≤ u+v
   first : Offset b u (primary.price u) V.z
   second : Offset e v (W.price v) V.z
-  fee : ∃ m : ℕ,n+m+209+V.price (90-u-v) < target ∧
+  fee : ∃ m : ℕ,n+m+220+V.price (95-u-v) < target ∧
     (GraphStop e v m true ∨ u ≤ 4 ∧ 5 ≤ v ∧ primary.price v ≤ m)
 
 structure Cascade (W V : Trial) (b u n : ℕ) : Prop where
   degree : W.r ≤ b
   order : W.t ≤ u
   initial : Offset b u (primary.price u) W.z
-  need : n+209+W.price (90-u) < target
+  need : n+220+W.price (95-u) < target
   candidates : ∀ e v,possible W e v → GraphStop e v (W.price v) true ∨ Pair W V b u n e v
   last : ∀ e v,possible V e v → GraphStop e v (V.price v) true
 
@@ -1339,7 +1339,7 @@ def mv (b u s a w : ℕ) :=
   let v := vRate u
   v*(20*v*(6*u*a+6*w*b)+12*u*w*s-220*u*w*v)
 
-def fee (b u a w : ℕ) := 117120^2*mv b u (originRate b u) a w
+def fee (b u a w : ℕ) := 117200^2*mv b u (originRate b u) a w
 
 theorem hv_eq (hs : 33*vRate u ≤ s) (b : ℕ) : (hv b u s:ℚ) = costH b u s := by
   have he : 220*u*vRate u ≤ 120*b*vRate u+18*u*s := by

@@ -1,38 +1,224 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_mix6_12 : List Node := [⟨474,3497429⟩,⟨513,3500606⟩,⟨566,3508911⟩,⟨630,3523586⟩,⟨704,3545241⟩,⟨786,3573569⟩,⟨877,3608976⟩,⟨976,3651089⟩,⟨1082,3699396⟩,⟨1195,3753804⟩,⟨1315,3814268⟩,⟨1440,3879716⟩,⟨1573,3951725⟩,⟨1711,4028710⟩,⟨1854,4110663⟩,⟨2004,4198791⟩,⟨2158,4291388⟩,⟨2289,4371732⟩,⟨2318,4371732⟩,⟨2484,4382947⟩,⟨2654,4413977⟩,⟨2829,4462565⟩,⟨3009,4527083⟩,⟨3194,4606155⟩,⟨3383,4698099⟩,⟨3577,4802338⟩,⟨3775,4917432⟩,⟨3978,5043187⟩,⟨4185,5178320⟩,⟨4396,5322214⟩,⟨4612,5475055⟩,⟨4831,5634965⟩,⟨5055,5803001⟩,⟨5283,5978086⟩,⟨5514,6159120⟩,⟨5750,6347398⟩,⟨5990,6541902⟩,⟨6233,6741593⟩,⟨6480,6947088⟩,⟨6731,7158221⟩,⟨6985,7373990⟩,⟨7244,7595962⟩,⟨7505,7821438⟩,⟨7771,8052892⟩,⟨8040,8288490⟩,⟨8312,8528130⟩,⟨8588,8772607⟩,⟨8867,9020961⟩,⟨9150,9274011⟩,⟨18300,17778778⟩]
-theorem card_mix6_12 : CardM 12 6 45896 18300 270786 664 38566290354250375142 := by
-  have hp : pageMix 12 6 45896 18300 270786 664 454 3497000 ns_mix6_12=true := by decide +kernel
-  exact cardM hp (by decide +kernel)
+-- BillProof01
+import ProximityPrize.SubmissionLower.Bentmix6_8
+import ProximityPrize.SubmissionLower.PayBlock05
+import ProximityPrize.SubmissionLower.DoubleRank
+import ProximityPrize.SubmissionLower.DoubleRowTwo
+import ProximityPrize.SubmissionLower.DoubleSums
+import ProximityPrize.SubmissionLower.FacetChain
+import ProximityPrize.SubmissionLower.FacetDeck
+import ProximityPrize.SubmissionLower.DoublePile
+import ProximityPrize.SubmissionLower.Slateord9_8
+import ProximityPrize.SubmissionLower.PayBlock06
+import ProximityPrize.SubmissionLower.PayBlock07
+import ProximityPrize.SubmissionLower.Slateord9_7
+import ProximityPrize.SubmissionLower.Slateord9_6
+import ProximityPrize.SubmissionLower.FacetPrice
+import ProximityPrize.SubmissionLower.PayBlock10
+import ProximityPrize.SubmissionLower.PayBlock08
+import ProximityPrize.SubmissionLower.PayBlock11
+import ProximityPrize.SubmissionLower.PayBlock09
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 5000000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Tests
+open Layers Raw Census Finset
 
-private theorem pass_mix6_12_0 : Coverage 12 6 45896 18300 18300 18300 6 6 270786 664 38566290354250375142 1572852 1599312 0 0 :=
-  agree (xs:=[⟨41489,801,1599311,91172753169282763,4392⟩]) (by decide +kernel)
+theorem bill_first6x2 : Bill 2 6 64000000000000000 13440000000000000 := by
+  refine ⟨pay16,0,0,[⟨13,5,10205000000000000,Or.inl Swell.pair_first6x2_5_13⟩,
+    ⟨14,5,10205000000000000,Or.inl Swell.pair_first6x2_5_14⟩,
+    ⟨15,5,10205000000000000,Or.inl Swell.pair_first6x2_5_15⟩,
+    ⟨16,5,10205000000000000,Or.inl Swell.pair_first6x2_5_16⟩,
+    ⟨17,5,10205000000000000,Or.inl Swell.pair_first6x2_5_17⟩],
+    via [86538322240248436955161754075136, 330117343809547403283529728, 576017824, 576017824],Or.inl ⟨rfl,rfl⟩,Passpay16.valid,via_ok _,?_⟩
+  decide +kernel
 
-private theorem pass_mix6_12_1 : Coverage 12 6 45896 18300 18300 18300 6 6 270786 664 38566290354250375142 1572852 1599312 1 1 :=
-  agree (xs:=[⟨41497,802,1599311,91168428416952642,4392⟩]) (by decide +kernel)
+theorem bill_first6x3 : Bill 3 6 76000000000000000 13440000000000000 := by
+  refine ⟨pay17,0,0,[⟨12,5,9530000000000000,Or.inl Swell.pair_first6x3_5_12⟩,
+    ⟨13,5,9530000000000000,Or.inl Swell.pair_first6x3_5_13⟩,
+    ⟨14,5,9530000000000000,Or.inl Swell.pair_first6x3_5_14⟩,
+    ⟨15,5,9530000000000000,Or.inl Swell.pair_first6x3_5_15⟩,
+    ⟨16,5,9530000000000000,Or.inl Swell.pair_first6x3_5_16⟩],
+    via [5408645140015527309695462146048, 20632333988096712705179648, 36001104, 36001104],Or.inl ⟨rfl,rfl⟩,Passpay17.valid,via_ok _,?_⟩
+  decide +kernel
 
-private theorem pass_mix6_12_2 : Coverage 12 6 45896 18300 18300 18300 6 6 270786 664 38566290354250375142 1572852 1599312 2 2 :=
-  agree (xs:=[⟨41496,802,1599311,91169509901824030,4392⟩]) (by decide +kernel)
+theorem bill_first6x4 : Bill 4 6 103600000000000000 13440000000000000 := by
+  refine ⟨pay18,0,0,[⟨10,5,7980000000000000,Or.inl Swell.pair_first6x4_5_10⟩,
+    ⟨11,5,7980000000000000,Or.inl Swell.pair_first6x4_5_11⟩,
+    ⟨12,5,7980000000000000,Or.inl Swell.pair_first6x4_5_12⟩,
+    ⟨13,5,7980000000000000,Or.inl Swell.pair_first6x4_5_13⟩,
+    ⟨14,5,7980000000000000,Or.inl Swell.pair_first6x4_5_14⟩,
+    ⟨15,5,7980000000000000,Or.inl Swell.pair_first6x4_5_15⟩,
+    ⟨4,6,9576000000000000,Or.inr Biv.pair_first6x4_6_4⟩],
+    via [338040321250970456855966384128, 1289520874256044544073728, 2250064, 2229584],Or.inl ⟨rfl,rfl⟩,Passpay18.valid,via_ok _,?_⟩
+  decide +kernel
 
-private theorem pass_mix6_12_3 : Coverage 12 6 45896 18300 18300 18300 6 6 270786 664 38566290354250375142 1572852 1599312 3 3 :=
-  agree (xs:=[⟨41495,802,1599311,91170593342632941,4392⟩]) (by decide +kernel)
+theorem bill_first6x5 : Bill 5 6 111000000000000000 13440000000000000 := by
+  refine ⟨pay19,0,0,[⟨10,5,7565000000000000,Or.inl Swell.pair_first6x5_5_10⟩,
+    ⟨11,5,7565000000000000,Or.inl Swell.pair_first6x5_5_11⟩,
+    ⟨12,5,7565000000000000,Or.inl Swell.pair_first6x5_5_12⟩,
+    ⟨13,5,7565000000000000,Or.inl Swell.pair_first6x5_5_13⟩,
+    ⟨14,5,7565000000000000,Or.inl Swell.pair_first6x5_5_14⟩,
+    ⟨4,6,9078000000000000,Or.inr Biv.pair_first6x5_6_4⟩,
+    ⟨5,6,9078000000000000,Or.inr Biv.pair_first6x5_6_5⟩],
+    via [21127520078185653553497899008, 80595054641002784002048, 140624, 1360],Or.inl ⟨rfl,rfl⟩,Passpay19.valid,via_ok _,?_⟩
+  decide +kernel
 
-private theorem pass_mix6_12_4 : Coverage 12 6 45896 18300 18300 18300 6 6 270786 664 38566290354250375142 1572852 1599312 4 4 :=
-  agree (xs:=[⟨41494,802,1599311,91172674968285792,4392⟩]) (by decide +kernel)
+theorem bill_first6x6 : Bill 6 6 123800000000000000 13440000000000000 := by
+  refine ⟨pay22,186,80,[⟨9,5,7115000000000000,Or.inl Swell.pair_first6x6_5_9⟩,
+    ⟨10,5,7115000000000000,Or.inl Swell.pair_first6x6_5_10⟩,
+    ⟨11,5,7115000000000000,Or.inl Swell.pair_first6x6_5_11⟩,
+    ⟨12,5,7115000000000000,Or.inl Swell.pair_first6x6_5_12⟩,
+    ⟨13,5,7115000000000000,Or.inl Swell.pair_first6x6_5_13⟩,
+    ⟨4,6,8538000000000000,Or.inr Biv.pair_first6x6_6_4⟩,
+    ⟨5,6,8538000000000000,Or.inr Biv.pair_first6x6_6_5⟩,
+    ⟨6,6,8538000000000000,Or.inr Biv.pair_first6x6_6_6⟩],
+    via [1320470004886603346967789568, 5037190915062673997824, 8784, 592],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_6⟩,Passpay22.valid,via_ok _,?_⟩
+  decide +kernel
 
-private theorem pass_mix6_12_5 : Coverage 12 6 45896 18300 18300 18300 6 6 270786 664 38566290354250375142 1572852 1599312 5 5 :=
-  agree (xs:=[⟨41424,801,1599311,90853504531224638,4392⟩]) (by decide +kernel)
+theorem bill_first6x7 : Bill 7 6 137800000000000000 13440000000000000 := by
+  refine ⟨pay23,186,80,[⟨8,5,6330000000000000,Or.inl Swell.pair_first6x7_5_8⟩,
+    ⟨9,5,6330000000000000,Or.inl Swell.pair_first6x7_5_9⟩,
+    ⟨10,5,6330000000000000,Or.inl Swell.pair_first6x7_5_10⟩,
+    ⟨11,5,6330000000000000,Or.inl Swell.pair_first6x7_5_11⟩,
+    ⟨12,5,6330000000000000,Or.inl Swell.pair_first6x7_5_12⟩,
+    ⟨3,6,7596000000000000,Or.inr Biv.pair_first6x7_6_3⟩,
+    ⟨4,6,7596000000000000,Or.inr Biv.pair_first6x7_6_4⟩,
+    ⟨5,6,7596000000000000,Or.inr Biv.pair_first6x7_6_5⟩,
+    ⟨6,6,7596000000000000,Or.inr Biv.pair_first6x7_6_6⟩],
+    via [82529375305412709185486848, 314824432191417122816, 544, 32],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_7⟩,Passpay23.valid,via_ok _,?_⟩
+  decide +kernel
 
-private theorem pass_mix6_12_6 : Coverage 12 6 45896 18300 18300 18300 6 6 270786 664 38566290354250375142 1572852 1599312 6 6 :=
-  agree (xs:=[⟨41309,800,1599311,90292923860875538,4392⟩]) (by decide +kernel)
+theorem bill_first6x8 : Bill 8 6 141000000000000000 13440000000000000 := by
+  refine ⟨pay24,186,80,[⟨8,5,5880000000000000,Or.inl Swell.pair_first6x8_5_8⟩,
+    ⟨9,5,5880000000000000,Or.inl Swell.pair_first6x8_5_9⟩,
+    ⟨10,5,5880000000000000,Or.inl Swell.pair_first6x8_5_10⟩,
+    ⟨11,5,5880000000000000,Or.inl Swell.pair_first6x8_5_11⟩,
+    ⟨12,5,5880000000000000,Or.inl Swell.pair_first6x8_5_12⟩,
+    ⟨2,6,7056000000000000,Or.inr Biv.pair_first6x8_6_2⟩,
+    ⟨3,6,7056000000000000,Or.inr Biv.pair_first6x8_6_3⟩,
+    ⟨4,6,7056000000000000,Or.inr Biv.pair_first6x8_6_4⟩,
+    ⟨5,6,7056000000000000,Or.inr Biv.pair_first6x8_6_5⟩],
+    via [5158085956588294316752896, 19676527011963568128, 16777248],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_8⟩,Passpay24.valid,via_ok _,?_⟩
+  decide +kernel
 
-private theorem pass_mix6_12_7 : Coverage 12 6 45896 18300 18300 18300 6 6 270786 664 38566290354250375142 1599312 3211057 0 6 :=
-  agree (xs:=[⟨41260,800,1633627,90036701025538094,0⟩,⟨41584,802,1701419,91680675929724970,0⟩,⟨41808,803,1748945,92846740151981265,0⟩,⟨41707,776,1788175,93772715495350753,0⟩,⟨41957,777,1843140,95096818500686301,0⟩,⟨42231,779,1900958,96506332455532641,0⟩,⟨42448,780,1948030,97665913735758543,0⟩,⟨42384,754,2001622,98923123921283216,0⟩,⟨42655,756,2060071,100342707545032012,0⟩,⟨42909,758,2114217,101673036593218327,0⟩,⟨42827,733,2167910,102941427268965772,0⟩,⟨43094,735,2226606,104363782736522439,0⟩,⟨43341,736,2283307,105751683873407905,0⟩,⟨43247,712,2338239,107054714049911889,0⟩,⟨43513,714,2397933,108498713316895528,0⟩,⟨43777,716,2456796,109939618390781122,0⟩,⟨43674,693,2513309,111284129916584831,0⟩,⟨43940,695,2574130,112754082539185114,0⟩,⟨44205,697,2634346,114227709061740136,0⟩,⟨44096,675,2692855,115620911244682525,0⟩,⟨44363,677,2755023,117124189003408272,0⟩,⟨44629,679,2816564,118630818955853721,0⟩,⟨44611,664,2876334,120067459840202224,0⟩,⟨44840,664,2937765,121556728793484400,0⟩,⟨45070,664,2999465,123059894815743464,0⟩,⟨45288,664,3057945,124499190053752689,0⟩,⟨45485,664,3110792,125812667049763067,0⟩,⟨45659,664,3157469,126977234797387234,0⟩,⟨45810,664,3197976,127991202260819291,0⟩,⟨45940,664,3211056,128866612179843784,0⟩]) (by decide +kernel)
+theorem bill_first6x8more : Bill 8 6 158800000000000000 141000000000000000 := by
+  refine ⟨pay33,186,80,[⟨7,5,5150000000000000,Or.inl Swell.pair_first6x8more_5_7⟩,
+    ⟨8,5,5150000000000000,Or.inl Swell.pair_first6x8more_5_8⟩,
+    ⟨9,5,5150000000000000,Or.inl Swell.pair_first6x8more_5_9⟩,
+    ⟨10,5,5150000000000000,Or.inl Swell.pair_first6x8more_5_10⟩,
+    ⟨11,5,5150000000000000,Or.inl Swell.pair_first6x8more_5_11⟩,
+    ⟨2,6,6180000000000000,Or.inr Biv.pair_first6x8more_6_2⟩,
+    ⟨3,6,6180000000000000,Or.inr Biv.pair_first6x8more_6_3⟩,
+    ⟨4,6,6180000000000000,Or.inr Biv.pair_first6x8more_6_4⟩],
+    via [5158085956588294324092928, 1229782938254016512, 32],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_8⟩,Passpay33.valid,via_ok _,?_⟩
+  decide +kernel
 
-theorem plan_mix6_12 : PlanM 12 6 :=
-  ⟨45896,18300,270786,664,38566290354250375142,card_mix6_12,(Coverage.join (Coverage.stack (Coverage.stack pass_mix6_12_0 (Coverage.stack pass_mix6_12_1 pass_mix6_12_2)) (Coverage.stack (Coverage.stack pass_mix6_12_3 pass_mix6_12_4) (Coverage.stack pass_mix6_12_5 pass_mix6_12_6))) pass_mix6_12_7)⟩
-end Aster71.Bevel
+theorem bill_first6x9 : Bill 9 6 151000000000000000 13440000000000000 := by
+  refine ⟨pay25,186,80,[⟨7,5,5320000000000000,Or.inl Swell.pair_first6x9_5_7⟩,
+    ⟨8,5,5320000000000000,Or.inl Swell.pair_first6x9_5_8⟩,
+    ⟨9,5,5320000000000000,Or.inl Swell.pair_first6x9_5_9⟩,
+    ⟨10,5,5320000000000000,Or.inl Swell.pair_first6x9_5_10⟩,
+    ⟨11,5,5320000000000000,Or.inl Swell.pair_first6x9_5_11⟩,
+    ⟨2,6,6384000000000000,Or.inr Biv.pair_first6x9_6_2⟩,
+    ⟨3,6,6384000000000000,Or.inr Biv.pair_first6x9_6_3⟩,
+    ⟨4,6,6384000000000000,Or.inr Biv.pair_first6x9_6_4⟩],
+    via [322380372286768394797056, 1229782938247720960],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_9⟩,Passpay25.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x9more : Bill 9 6 162200000000000000 151000000000000000 := by
+  refine ⟨pay34,186,80,[⟨6,5,4960000000000000,Or.inl Swell.pair_first6x9more_5_6⟩,
+    ⟨7,5,4960000000000000,Or.inl Swell.pair_first6x9more_5_7⟩,
+    ⟨8,5,4960000000000000,Or.inl Swell.pair_first6x9more_5_8⟩,
+    ⟨9,5,4960000000000000,Or.inl Swell.pair_first6x9more_5_9⟩,
+    ⟨10,5,4960000000000000,Or.inl Swell.pair_first6x9more_5_10⟩,
+    ⟨2,6,5952000000000000,Or.inr Biv.pair_first6x9more_6_2⟩,
+    ⟨3,6,5952000000000000,Or.inr Biv.pair_first6x9more_6_3⟩],
+    via [322380372286768394797056, 76861433640873984],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_9⟩,Passpay34.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x10 : Bill 10 6 154000000000000000 13440000000000000 := by
+  refine ⟨pay26,186,80,[⟨7,5,5150000000000000,Or.inl Swell.pair_first6x10_5_7⟩,
+    ⟨8,5,5150000000000000,Or.inl Swell.pair_first6x10_5_8⟩,
+    ⟨9,5,5150000000000000,Or.inl Swell.pair_first6x10_5_9⟩,
+    ⟨10,5,5150000000000000,Or.inl Swell.pair_first6x10_5_10⟩,
+    ⟨2,6,6180000000000000,Or.inr Biv.pair_first6x10_6_2⟩,
+    ⟨3,6,6180000000000000,Or.inr Biv.pair_first6x10_6_3⟩],
+    via [20148773267923024216064, 76861433640480768],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_10⟩,Passpay26.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x10more : Bill 10 6 165600000000000000 154000000000000000 := by
+  refine ⟨pay35,186,80,[⟨6,5,4765000000000000,Or.inl Swell.pair_first6x10more_5_6⟩,
+    ⟨7,5,4765000000000000,Or.inl Swell.pair_first6x10more_5_7⟩,
+    ⟨8,5,4765000000000000,Or.inl Swell.pair_first6x10more_5_8⟩,
+    ⟨9,5,4765000000000000,Or.inl Swell.pair_first6x10more_5_9⟩,
+    ⟨2,6,5718000000000000,Or.inr Biv.pair_first6x10more_6_2⟩],
+    via [20148773267923024216064, 4803839602552832],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_10⟩,Passpay35.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x11 : Bill 11 6 161000000000000000 13440000000000000 := by
+  refine ⟨pay27,186,80,[⟨6,5,4755000000000000,Or.inl Swell.pair_first6x11_5_6⟩,
+    ⟨7,5,4755000000000000,Or.inl Swell.pair_first6x11_5_7⟩,
+    ⟨8,5,4755000000000000,Or.inl Swell.pair_first6x11_5_8⟩,
+    ⟨9,5,4755000000000000,Or.inl Swell.pair_first6x11_5_9⟩,
+    ⟨2,6,5706000000000000,Or.inr Biv.pair_first6x11_6_2⟩],
+    via [1259298329245188620288, 4803839602528256],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_11⟩,Passpay27.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x12 : Bill 12 6 164000000000000000 13440000000000000 := by
+  refine ⟨pay28,186,80,[⟨6,5,4585000000000000,Or.inl Swell.pair_first6x12_5_6⟩,
+    ⟨7,5,4585000000000000,Or.inl Swell.pair_first6x12_5_7⟩,
+    ⟨8,5,4585000000000000,Or.inl Swell.pair_first6x12_5_8⟩],
+    via [78706145577823895552, 300239975157760],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_12⟩,Passpay28.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x13 : Bill 13 6 170800000000000000 13440000000000000 := by
+  refine ⟨pay29,186,80,[⟨6,5,4475000000000000,Or.inl Swell.pair_first6x13_5_6⟩,
+    ⟨7,5,4475000000000000,Or.inl Swell.pair_first6x13_5_7⟩],
+    via [4919134098613600256, 18764998447104],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_13⟩,Passpay29.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x14 : Bill 14 6 171800000000000000 13440000000000000 := by
+  refine ⟨pay30,186,80,[⟨6,5,4420000000000000,Or.inl Swell.pair_first6x14_5_6⟩],
+    via [307445881163350016, 1172812402688],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_14⟩,Passpay30.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x15 : Bill 15 6 168000000000000000 13440000000000000 := by
+  refine ⟨pay31,186,80,[],
+    via [19215367572684800, 219902324736, 196608],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_15⟩,Passpay31.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x16 : Bill 16 6 170000000000000000 13440000000000000 := by
+  refine ⟨pay32,186,80,[],
+    via [19215358982750208, 219902324736],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_16⟩,Passpay32.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x17 : Bill 17 6 170000000000000000 13440000000000000 := by
+  refine ⟨pay32,186,80,[],
+    via [19215358481661952, 219902324736],Or.inr ⟨by decide,by decide,13440000000000000,by decide,Biv.twin_6_17⟩,Passpay32.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x18 : Bill 18 6 140000000000000000 13440000000000000 := by
+  refine ⟨pay20,0,0,[],
+    via [75059998752768, 858992640],Or.inl ⟨rfl,rfl⟩,Passpay20.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x19 : Bill 19 6 116000000000000000 13440000000000000 := by
+  refine ⟨pay20,0,0,[],
+    via [75059993509888, 858992640],Or.inl ⟨rfl,rfl⟩,Passpay20.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x20 : Bill 20 6 116000000000000000 13440000000000000 := by
+  refine ⟨pay20,0,0,[],
+    via [75059993509888, 858992640, 544],Or.inl ⟨rfl,rfl⟩,Passpay20.valid,via_ok _,?_⟩
+  decide +kernel
+
+theorem bill_first6x21 : Bill 21 6 116000000000000000 13440000000000000 := by
+  refine ⟨pay21,0,0,[],
+    via [50381979648, 208896],Or.inl ⟨rfl,rfl⟩,Passpay21.valid,via_ok _,?_⟩
+  decide +kernel
+end Aster71.Tests
+end

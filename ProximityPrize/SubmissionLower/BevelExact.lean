@@ -1,116 +1,150 @@
-import ProximityPrize.SubmissionLower.BevelDepth
-
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
+-- EntryTable
+import ProximityPrize.SubmissionLower.BevelDrop
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 3900000
 set_option maxRecDepth 16000
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Aster71.Bevel
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open Layers Raw Census
-open scoped Classical Pointwise
-local notation "Coord" => Fin 4
+namespace Aster71.Contact.JointSeed.Entry
+open Finset
+open scoped Classical
 
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
-  {F G H Q R : Form k} {x y : Shape} {α β : k}
-local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
-local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
+  if d ≤ 26 then
+    loop (fun c => loop (fun b => g b c d) (93-3*d-2*c+1)) ((93-3*d)/2+1) else 0
+def capacity := clipped (rowArea 132042 (161*178382))
+def demand := clipped (rowBill 161)
 
+theorem sum0 : subtotal capacity 0 = 4367158384448 ∧ subtotal demand 0 = 14636417 := by decide +kernel
+theorem sum1 : subtotal capacity 1 = 4124201812248 ∧ subtotal demand 1 = 14023922 := by decide +kernel
+theorem sum2 : subtotal capacity 2 = 3886392057940 ∧ subtotal demand 2 = 13413475 := by decide +kernel
+theorem sum3 : subtotal capacity 3 = 3653849416924 ∧ subtotal demand 3 = 12804678 := by decide +kernel
+theorem sum4 : subtotal capacity 4 = 3426694184600 ∧ subtotal demand 4 = 12197253 := by decide +kernel
+theorem sum5 : subtotal capacity 5 = 3205046656368 ∧ subtotal demand 5 = 11591042 := by decide +kernel
+theorem sum6 : subtotal capacity 6 = 2989027127628 ∧ subtotal demand 6 = 10986007 := by decide +kernel
+theorem sum7 : subtotal capacity 7 = 2778755893780 ∧ subtotal demand 7 = 10382230 := by decide +kernel
+theorem sum8 : subtotal capacity 8 = 2574353250224 ∧ subtotal demand 8 = 9779913 := by decide +kernel
+theorem sum9 : subtotal capacity 9 = 2375939492360 ∧ subtotal demand 9 = 9179378 := by decide +kernel
+theorem sum10 : subtotal capacity 10 = 2183634915588 ∧ subtotal demand 10 = 8581067 := by decide +kernel
+theorem sum11 : subtotal capacity 11 = 1997559815308 ∧ subtotal demand 11 = 7985542 := by decide +kernel
+theorem sum12 : subtotal capacity 12 = 1817834486920 ∧ subtotal demand 12 = 7393485 := by decide +kernel
+theorem sum13 : subtotal capacity 13 = 1646671100514 ∧ subtotal demand 13 = 6815284 := by decide +kernel
+theorem sum14 : subtotal capacity 14 = 1482121646664 ∧ subtotal demand 14 = 6242766 := by decide +kernel
+theorem sum15 : subtotal capacity 15 = 1326421997366 ∧ subtotal demand 15 = 5686905 := by decide +kernel
+theorem sum16 : subtotal capacity 16 = 1177600837414 ∧ subtotal demand 16 = 5139472 := by decide +kernel
+theorem sum17 : subtotal capacity 17 = 1037917872752 ∧ subtotal demand 17 = 4612045 := by decide +kernel
+theorem sum18 : subtotal capacity 18 = 905378350352 ∧ subtotal demand 18 = 4096321 := by decide +kernel
+theorem sum19 : subtotal capacity 19 = 782265942148 ∧ subtotal demand 19 = 3604500 := by decide +kernel
+theorem sum20 : subtotal capacity 20 = 666562390902 ∧ subtotal demand 20 = 3128187 := by decide +kernel
+theorem sum21 : subtotal capacity 21 = 560576586368 ∧ subtotal demand 21 = 2680227 := by decide +kernel
+theorem sum22 : subtotal capacity 22 = 462269669820 ∧ subtotal demand 22 = 2252135 := by decide +kernel
+theorem sum23 : subtotal capacity 23 = 373978920042 ∧ subtotal demand 23 = 1857445 := by decide +kernel
+theorem sum24 : subtotal capacity 24 = 293645869704 ∧ subtotal demand 24 = 1487576 := by decide +kernel
+theorem sum25 : subtotal capacity 25 = 223636385050 ∧ subtotal demand 25 = 1156770 := by decide +kernel
+theorem sum26 : subtotal capacity 26 = 161872258104 ∧ subtotal demand 26 = 856332 := by decide +kernel
+theorem sum27 : subtotal capacity 27 = 0 ∧ subtotal demand 27 = 0 := by decide +kernel
+theorem sum28 : subtotal capacity 28 = 0 ∧ subtotal demand 28 = 0 := by decide +kernel
+theorem sum29 : subtotal capacity 29 = 0 ∧ subtotal demand 29 = 0 := by decide +kernel
+theorem sum30 : subtotal capacity 30 = 0 ∧ subtotal demand 30 = 0 := by decide +kernel
 
+theorem sum31 : subtotal capacity 31 = 0 ∧ subtotal demand 31 = 0 := by decide +kernel
 
-variable {L₀ L₁ t₀ : ℕ}
+def subtotals : List (ℕ × ℕ) := [
+  (4367158384448,14636417),
+  (4124201812248,14023922),
+  (3886392057940,13413475),
+  (3653849416924,12804678),
+  (3426694184600,12197253),
+  (3205046656368,11591042),
+  (2989027127628,10986007),
+  (2778755893780,10382230),
+  (2574353250224,9779913),
+  (2375939492360,9179378),
+  (2183634915588,8581067),
+  (1997559815308,7985542),
+  (1817834486920,7393485),
+  (1646671100514,6815284),
+  (1482121646664,6242766),
+  (1326421997366,5686905),
+  (1177600837414,5139472),
+  (1037917872752,4612045),
+  (905378350352,4096321),
+  (782265942148,3604500),
+  (666562390902,3128187),
+  (560576586368,2680227),
+  (462269669820,2252135),
+  (373978920042,1857445),
+  (293645869704,1487576),
+  (223636385050,1156770),
+  (161872258104,856332),
+  (0,0),
+  (0,0),
+  (0,0),
+  (0,0),
+  (0,0)]
 
-open Banner
-variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
-  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
-  {π : Labels k →ₗ[k] Labels k}
-local notation "LC" => Polynomial.C (R:=Form k)
-local notation "LV" => (Polynomial.X : Labels k)
-def degree (a w z p L₀ : ℕ) := ∑ x ∈ tiles a w z p L₀,x.degree
-def depth (a w z p L₀ : ℕ) := ∑ x ∈ tiles a w z p L₀,(x 1+x 2+x 3)
-def poles (a w z p L₀ : ℕ) := ∑ x ∈ tiles a w z p L₀,(x 0+1).choose 2
+def cols (i : ℕ) := (subtotals[i]?.getD (0,0)).1
+def fees (i : ℕ) := (subtotals[i]?.getD (0,0)).2
 
-def raise0 (v : ℕ) (x : Shape) : Shape := vec (x 0+v) (x 1) (x 2) (x 3)
-def drop0 (v : ℕ) (x : Shape) : Shape := vec (x 0-v) (x 1) (x 2) (x 3)
+theorem read_sums (i : ℕ) (hi : i<32) :
+    subtotal capacity i = cols i ∧ subtotal demand i = fees i := by
+  interval_cases i
+  · exact sum0
+  · exact sum1
+  · exact sum2
+  · exact sum3
+  · exact sum4
+  · exact sum5
+  · exact sum6
+  · exact sum7
+  · exact sum8
+  · exact sum9
+  · exact sum10
+  · exact sum11
+  · exact sum12
+  · exact sum13
+  · exact sum14
+  · exact sum15
+  · exact sum16
+  · exact sum17
+  · exact sum18
+  · exact sum19
+  · exact sum20
+  · exact sum21
+  · exact sum22
+  · exact sum23
+  · exact sum24
+  · exact sum25
+  · exact sum26
+  · exact sum27
+  · exact sum28
+  · exact sum29
+  · exact sum30
+  · exact sum31
 
-theorem grow (v : ℕ) (x : Shape) : drop0 v (raise0 v x)=x := by
-  ext i;fin_cases i
-  · exact Nat.add_sub_cancel _ _
-  all_goals rfl
+theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i : ℕ,i<32 → subtotal g i = data i) :
+    rows 93 26 g = loop data 32 := by
+  unfold rows
+  rw [show 93/3+1=32 by decide,loop_eq,loop_eq]
+  exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-theorem shrink (h : v≤x 0) : raise0 v (drop0 v x)=x := by
-  ext i;fin_cases i
-  · exact Nat.sub_add_cancel h
-  all_goals rfl
+theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+199199680) :
+    a = 262144*b+199199680 := by rw [ha,hb,he]
 
-theorem add_cap (x : Shape) (v a w z p L₀ : ℕ) :
-    raise0 v x ∈ tiles (a+v) w z p (L₀+v) ↔ x ∈ tiles a w z p L₀ := by
-  rw [tile,tile,ord_eq,deg_eq,ord_eq x,deg_eq x]
-  change (x 0+v+x 1+x 2+x 3≤a+v ∧ x 1+2*x 2+3*x 3≤w ∧ x 3≤z ∧ x 2+x 3≤p ∧
-    x 0+v+x 1+x 2+x 3+(x 1+x 2+x 3)≤L₀+v) ↔ _
-  omega
+theorem surplus :
+    heightSum 132042 (161*178382) = 262144 * bill 161 + 199199680 := by
+  have hc := table capacity cols (fun i hi => (read_sums i hi).1)
+  have hf := table demand fees (fun i hi => (read_sums i hi).2)
+  have ha := (col_rows (show 0 < 132042 by decide) (161*178382)).symm.trans hc
+  have hb := (fee_rows 161).symm.trans hf
+  exact join ha hb (by decide +kernel)
 
-theorem deficit_sum (hj : j<l) (hs : a≤L₀) (w z p : ℕ) :
-    deficit l a w z p L₀ (j+1) = ∑ x ∈ tiles a w z p L₀,if j<x 0 then (l-j) else 0 := by
-  rw [←sum_filter,sum_const,smul_eq_mul,mul_comm,deficit]
-  split
-  · rename_i he
-    rw [show l-(j+1)+1=l-j by omega,count]
-    apply congrArg ((l-j)*·)
-    refine card_nbij' (raise0 (j+1)) (drop0 (j+1)) ?_ ?_ ?_ ?_
-    · intro x hx
-      have h := (add_cap x (j+1) _ _ _ _ _).mpr hx
-      rw [Nat.sub_add_cancel he,Nat.sub_add_cancel (he.trans hs)] at h
-      exact mem_filter.mpr ⟨h,show j<x 0+(j+1) by omega⟩
-    · intro x hx
-      obtain ⟨h,hx'⟩ := mem_filter.mp hx
-      change drop0 (j+1) x ∈ tiles (a-(j+1)) w z p (L₀-(j+1))
-      rw [←add_cap _ (j+1),shrink (by omega : j+1≤x 0),Nat.sub_add_cancel he,Nat.sub_add_cancel (he.trans hs)]
-      exact h
-    · exact fun x _ => grow _ _
-    · exact fun _ hx => shrink (mem_filter.mp hx).2
-  · rename_i he
-    have hg : (tiles a w z p L₀).filter (fun x => j<x 0)=∅ := by
-      apply Finset.eq_empty_iff_forall_notMem.mpr
-      intro x hx
-      obtain ⟨hx,hy⟩ := mem_filter.mp hx
-      have hz := (tile.mp hx).1
-      rw [deg_eq] at hz;omega
-    rw [hg,card_empty,mul_zero]
+theorem small_pick {k ι : Type} [Field k] [Fintype ι] (pin msg : ι → k)
+    (hn : Fintype.card ι = 262144) :
+    ∃ F ∈ vault pin msg 161 217 93 26 132042 (161*178382),F ≠ 0 := by
+  apply pick_tile
+  rewrite [hn,surplus]
+  exact Nat.lt_add_of_pos_right (by decide)
 
-theorem penalty_sum (hv : v≤l) :
-    (∑ j ∈ range v,(l-j))+(v+1).choose 2 = (l+1)*v := by
-  induction v with
-  | zero => simp
-  | succ v ih =>
-    specialize ih (by omega)
-    rw [sum_range_succ,Nat.choose_succ_succ' (v+1) 1,Nat.choose_one_right,Nat.mul_succ,show 1+1=(2:ℕ) by rfl]
-    omega
-
-theorem total_loss (ha : a≤b) (hb : b≤l) (hs : a≤L₀) (w z p : ℕ) :
-    (∑ j ∈ range b,deficit l a w z p L₀ (j+1))+poles a w z p L₀+(l+1)*depth a w z p L₀ =
-    (l+1)*degree a w z p L₀ := by
-  have hh : (∑ j ∈ range b,deficit l a w z p L₀ (j+1)) =
-      ∑ x ∈ tiles a w z p L₀,∑ j ∈ range b,if j<x 0 then l-j else 0 := by
-    rw [sum_comm (s:=tiles a w z p L₀)]
-    exact sum_congr rfl fun j hj => deficit_sum ((mem_range.mp hj).trans_le hb) hs w z p
-  rw [hh,poles,depth,degree,mul_sum,mul_sum,←sum_add_distrib,←sum_add_distrib]
-  refine sum_congr rfl fun x hx => ?_
-  have hd := (tile.mp hx).1
-  rw [deg_eq] at hd
-  have hf : (range b).filter (fun j => j<x 0)=range (x 0) := by
-    ext j
-    rw [mem_filter,mem_range,mem_range];omega
-  rw [←sum_filter,hf,penalty_sum (by omega),deg_eq,←Nat.mul_add]
-  ring
-
-theorem exact_rank (hD : 0<D.natDegree) (ha : a≤b) (hb : b≤l) (hs : a≤L₀) (w z p : ℕ) :
-    finrank k (poleImg D l a w z p L₀ b)+D.natDegree*((l+1)*degree a w z p L₀)=
-    D.natDegree*((l+1)*(b*count a w z p L₀+depth a w z p L₀)+poles a w z p L₀) := by
-  rw [←total_loss ha hb hs,mul_add,mul_add,←add_assoc,←add_assoc,rank_depth hD hb hs]
-  ring
-
-end Aster71.Bevel
-end
+end Aster71.Contact.JointSeed.Entry
 end

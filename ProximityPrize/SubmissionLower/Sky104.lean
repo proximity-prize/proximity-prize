@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionLower.Sky103
 import ProximityPrize.SubmissionLower.Plane134
 import ProximityPrize.SubmissionLower.Sky084
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky103
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -27,7 +26,7 @@ variable {X₀ : K → Fin 2 → Ω} {z : K} {x : Fin 2 → Ω}
 variable {g : Decoders} {w : K}
 variable {a b u v r c : ℚ}
 variable {μ : ℚ}
-theorem samples (pk : Packet g w Γ h) (lo : 956 ≤ h) (hi : h ≤ 5369)
+theorem samples (pk : Packet g w Γ h) (lo : 972 ≤ h) (hi : h ≤ 5391)
     (hs : Δ ⊆ Γ) : PointPrice (pair g w) Δ (weight h) := by
   intro f hf hl
   rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one]
@@ -82,8 +81,8 @@ theorem narrow134 (hl : weight134 h*d < 3/4) : weight h*d < 1 := by
     ring
   linarith only [hq,hl]
 theorem val_price134 (hl : weight134 h*d < 3/4) :
-    (Kcost134 178392 (131071+h) (d,0,0,0):ℚ) ≤ 10000*cost (max knee134 (weight134 h*d)) := by
-  have hx : 1000 * lamMode1 178392 (131071+h) (d,0,0,0) < 134 * p7000 :=
+    (Kcost134 178382 (131071+h) (d,0,0,0):ℚ) ≤ 10000*cost (max knee134 (weight134 h*d)) := by
+  have hx : 1000 * lamMode1 178382 (131071+h) (d,0,0,0) < 134 * p7000 :=
     (eps (narrow134 hl)).trans (by decide)
   have hu : max knee134 (weight134 h*d) < 1 := max_lt (by norm_num [knee134]) (by linarith)
   unfold Kcost134
@@ -101,14 +100,14 @@ theorem val_price134 (hl : weight134 h*d < 3/4) :
   norm_num [p7000]
   ring
 theorem num_bound134 (hl : weight134 h*d < 3/4)
-    (h₀ : 10000 * Δ.card ≤ 10000*d + 10000*e + Kcost134 178392 (131071+h) (d,0,0,0)*d*e) :
+    (h₀ : 10000 * Δ.card ≤ 10000*d + 10000*e + Kcost134 178382 (131071+h) (d,0,0,0)*d*e) :
     (Δ.card:ℚ) ≤ cost (max knee134 (weight134 h*d))*(e*(d:ℚ)) + (e+(d:ℚ)) := by
   have hn : 10000 * (Δ.card:ℚ) ≤ 10000*d + 10000*e +
-      (Kcost134 178392 (131071+h) (d,0,0,0):ℚ)*d*e := by exact_mod_cast h₀
+      (Kcost134 178382 (131071+h) (d,0,0,0):ℚ)*d*e := by exact_mod_cast h₀
   have hd := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (val_price134 hl)
     (Nat.cast_nonneg d)) (Nat.cast_nonneg e)
   linarith only [hd,hn]
-theorem simple_bound134 (pk : Packet g w Γ h) (lo : 956 ≤ h) (hi : h ≤ 5369)
+theorem simple_bound134 (pk : Packet g w Γ h) (lo : 972 ≤ h) (hi : h ≤ 5391)
     (hs : Δ ⊆ Γ) (hf : f ≠ 0) (hl : weight134 h*depth f < 3/4)
     (hv : ∀ z ∈ Δ, aeval (pair g w z) f = 0) :
     (Δ.card:ℚ) ≤ cost (max knee134 (weight134 h*depth f))*area f + (length f+depth f) := by
@@ -130,7 +129,7 @@ theorem simple_bound134 (pk : Packet g w Γ h) (lo : 956 ≤ h) (hi : h ≤ 5369
     funext i
     fin_cases i <;> rfl
   refine num_bound134 (d:=degreeOf 1 f) (e:=degreeOf 0 f) hl ?_
-  have hp : 1000 * lamMode1 178392 (131071 + M.overhead.toNat) (degreeOf 1 f,0,0,0) < 129*p7000 := by
+  have hp : 1000 * lamMode1 178382 (131071 + M.overhead.toNat) (degreeOf 1 f,0,0,0) < 129*p7000 := by
     simpa only [M,Int.toNat_natCast] using eps (d:=degreeOf 1 f) (narrow134 hl)
   have ht := Quartz71.Curve.value_plane134 M G (by simp [M]) (by simp [M]; omega) hs hn h₁ h₂ hd ha
     he (Nat.le_succ _) (below_p (narrow134 hl)) hp le_rfl (fun z hz => hf _ (by rw [hy];exact hv z hz))
@@ -258,14 +257,14 @@ theorem repeat_bound134 (hi : Set.InjOn X₀ (Δ:Set K)) (hc : PointPrice134 X�
   unfold bill at hz
   linarith only [hz,hr,congrArg (fun t => t*(d:ℚ)*e) h₀.ratio,
     mul_le_mul_of_nonneg_left (add_le_add hh hv) (mul_nonneg (sub_nonneg.mpr h₀.peak.le) hb.le)]
-theorem samples134 (pk : Packet g w Γ h) (lo : 956 ≤ h) (hi : h ≤ 5369)
+theorem samples134 (pk : Packet g w Γ h) (lo : 972 ≤ h) (hi : h ≤ 5391)
     (hs : Δ ⊆ Γ) : PointPrice134 (pair g w) Δ (weight134 h) := by
   intro f hf hl
   rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one]
   exact simple_bound134 pk lo hi ((filter_subset _ _).trans hs) hf.ne_zero hl
     (fun z hz => (ord_pos hf.ne_zero).mp (mem_filter.mp hz).2)
 
-theorem radial_value134 (pk : Packet g w Γ h) (lo : 956 ≤ h) (hi : h ≤ 5369)
+theorem radial_value134 (pk : Packet g w Γ h) (lo : 972 ≤ h) (hi : h ≤ 5391)
     (hs : Δ ⊆ Γ) (hp : 0 < m)
     (hr : weight134 h*d ≤ (1/2:ℚ)*m) (hf : f ≠ 0)
     (ha : degreeOf 0 f ≤ e) (hd : degreeOf 1 f ≤ d)

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.DoubleSums
+import ProximityPrize.SubmissionLower.DoubleBand
 
 set_option linter.unusedSectionVars false
 section

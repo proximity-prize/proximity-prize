@@ -1,81 +1,59 @@
-import ProximityPrize.SubmissionLower.FacetCurve
+-- PairList11_18
+import ProximityPrize.SubmissionLower.HingeEdges
 set_option autoImplicit false
 set_option Elab.async true
-set_option maxHeartbeats 480000
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
-set_option maxRecDepth 22000
+set_option linter.unusedSectionVars false
 noncomputable section
 namespace Aster71.Swell
-open Finset
-open scoped Classical
-variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
-variable {x y : ℕ} {xs : List Node}
-
-theorem OfferF.segment (he : 0<e) (hi : i<j) (hx : x≤y) (hk : k≤j)
-    (h₀ : OfferF b u a w l e i x) (h₁ : OfferF b u a w l e j y) :
-    ∃ (s:ℕ) (z:ℚ),k≤s ∧ z<((x+(k-i)*(y-x)/(j-i):ℕ):ℚ)+1 ∧
-      OfferF b u a w l e s z := by
-  by_cases h : k≤ i
-  · refine ⟨i,x,h,?_,h₀⟩
-    rw [Nat.sub_eq_zero_of_le h,zero_mul,Nat.zero_div,Nat.add_zero]
-    linarith
-  have hp : 0<j-i := Nat.sub_pos_of_lt hi
-  let θ : ℚ := (k-i:ℕ)/(j-i:ℕ)
-  have hD : (0:ℚ)<(j-i:ℕ) := by exact_mod_cast hp
-  have ht : 0≤θ := by unfold θ;positivity
-  have ht' : θ≤1 := by
-    rw [show θ=((k-i:ℕ):ℚ)/(j-i:ℕ) from rfl,div_le_iff₀ hD,one_mul]
-    exact_mod_cast (Nat.sub_le_sub_right hk i)
-  have hI : blend θ i j = k := by
-    have hd : (0:ℚ)<(j:ℚ)-i := sub_pos.mpr (by exact_mod_cast hi)
-    unfold blend θ
-    rw [Nat.cast_sub (by omega : i≤k),Nat.cast_sub hi.le]
-    field_simp
-    ring
-  have hY : blend θ x y = (x:ℚ)+((k-i)*(y-x):ℕ)/(j-i:ℕ) := by
-    unfold blend θ
-    rw [Nat.cast_mul,Nat.cast_sub hx]
-    ring
-  refine ⟨k,blend θ x y,le_rfl,?_,hI ▸ OfferF.interpolate ht ht' he h₀ h₁⟩
-  rw [hY,Nat.cast_add,add_assoc]
-  exact add_lt_add_right (rounded _ _ hp) _
-
-def chainF (b u a w l e i x : ℕ) : List Node → Bool
-  | [] => decide (u*w/(6*radius u)≤ i)
-  | ⟨j,y⟩ :: xs => decide (i<j ∧ x≤y) && nodeTestF b u a w l e j y &&
-      chainF b u a w l e j y xs
-
-theorem march_soundF (he : 0<e) (hk : k≤u*w/(6*radius u))
-    (h : chainF b u a w l e i x xs=true) (ho : OfferF b u a w l e i x) :
-    ∃ (s:ℕ) (z:ℚ),k≤s ∧ z<(march k i x xs:ℚ)+1 ∧ OfferF b u a w l e s z := by
-  induction xs generalizing i x with
-  | nil =>
-    rw [chainF,decide_eq_true_eq] at h
-    exact ⟨i,x,hk.trans h,by rw [march];linarith,ho⟩
-  | cons p xs ih =>
-    rcases p with ⟨j,y⟩
-    rw [chainF,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
-    obtain ⟨⟨⟨hi,hx⟩,hj⟩,hh⟩ := h
-    rw [march]
-    split
-    · rename_i hkj
-      exact OfferF.segment he hi hx hkj ho (node_soundF he hj)
-    · exact ih hh (node_soundF he hj)
-
-theorem bdr_soundF (he : 0<e) (hq : q≤u) (ht : t≤w)
-    (h : chainF b u a w l e i x xs=true) (ho : nodeTestF b u a w l e i x=true) :
-    SuitableF b u a w l e q t (bdr u q i x xs t) := by
-  obtain ⟨s,z,hs,hz,hh⟩ := march_soundF he
-    (Nat.div_le_div_right (Nat.mul_le_mul hq ht)) h (node_soundF he ho)
-  have hr : 0<6*radius u := by unfold radius;split <;> decide
-  refine ⟨s,z,?_,hz,hh⟩
-  rw [Nat.mul_comm (6*radius u)]
-  exact (Nat.div_lt_iff_lt_mul hr).mp (Nat.lt_succ_of_le hs)
-
-
-def pageTestF (b u a w l e i x : ℕ) (xs : List Node) :=
-  decide (floorCash u≤cash b u ∧ b*a<2130706433 ∧ a≤l ∧ l<4000000 ∧
-    0<e ∧ w≤a ∧ w-u≤a-b) && nodeTestF b u a w l e i x && chainF b u a w l e i x xs
-
+def route11_18 : List Coupon := [
+    ⟨61332,24000,96086,703168019452799024762,⟨54429,612,2681188,481475040846756138⟩,⟨14779451,22533069,30363571⟩,⟨12212914,17094259,22655097⟩⟩,
+    ⟨60677,24000,94976,697112483330377983496,⟨54109,595,2807453,479895623184711276⟩,⟨14869493,22624099,30454804⟩,⟨12159710,17050148,22619142⟩⟩,
+    ⟨60302,24000,92979,691331181847203135338,⟨54029,584,2920789,481955676658445246⟩,⟨14835150,22592417,30423944⟩,⟨12072909,16978354,22560731⟩⟩,
+    ⟨59651,24000,94590,687270125551150684605,⟨53867,583,3022519,478690235466997457⟩,⟨14948205,22703181,30533906⟩,⟨12131924,17027123,22600384⟩⟩,
+    ⟨58473,24000,93253,674363433411663527442,⟨53054,569,3113832,466055557816831715⟩,⟨14976636,22733442,30564670⟩,⟨12063211,16970303,22554169⟩⟩,
+    ⟨57483,24000,82387,643138332996411510906,⟨52693,568,3234365,458523579063023822⟩,⟨14118041,21892496,29729666⟩,⟨11592711,16584845,22242905⟩⟩,
+    ⟨56318,24000,75460,620106927281547974977,⟨51915,554,3342555,447125169333048576⟩,⟨13695599,21480405,29320913⟩,⟨11275323,16328464,22038064⟩⟩,
+    ⟨55295,24000,76158,612953682623635358127,⟨51192,540,3439667,437284748801368466⟩,⟨13871913,21655216,29495142⟩,⟨11296041,16345084,22051277⟩⟩,
+    ⟨55585,24000,85705,633299164123938940980,⟨51855,543,3567854,450128861436603742⟩,⟨14608623,22377153,30212144⟩,⟨11714507,16683985,22322570⟩⟩,
+    ⟨52174,24000,75004,580865925170601369208,⟨49240,521,3682915,404117326681085484⟩,⟨13901700,21686931,29527352⟩,⟨11212655,16278144,21998042⟩⟩,
+    ⟨51913,24000,77933,582932607576332036204,⟨49535,523,3834795,409161637220409583⟩,⟨14109090,21890109,29729131⟩,⟨11339489,16379955,22079016⟩⟩,
+    ⟨49590,24000,71950,550977648254113996422,⟨47801,504,3971123,381644019230870779⟩,⟨13770962,21560821,29402657⟩,⟨11049628,16147999,21894941⟩⟩,
+    ⟨48161,24000,68086,531783592368888769403,⟨46907,489,4151076,369985604360464456⟩,⟨13579056,21374296,29217820⟩,⟨10859668,15997527,21776372⟩⟩,
+    ⟨43546,24000,64851,483230725987068489379,⟨43423,459,4388614,315259841882556861⟩,⟨13524403,21324286,29169144⟩,⟨10666081,15845461,21657223⟩⟩,
+    ⟨38847,24000,63502,440097384418384759097,⟨39607,415,4702164,264424988663294223⟩,⟨13842085,21642870,29487749⟩,⟨10559214,15762085,21784786⟩⟩,
+    ⟨36833,24000,49295,401890732987618150928,⟨38340,389,5116050,252692671659722023⟩,⟨12747729,20567463,28418460⟩,⟨9853194,15223444,21406360⟩⟩,
+    ⟨35196,24000,42288,377868335799851242085,⟨36676,369,5173078,233289184064770970⟩,⟨12234939,20063318,27917007⟩,⟨9475991,14944944,21230093⟩⟩]
+theorem route11_18_paid : ready 18 11 2359278 route11_18=true := by decide +kernel
+theorem pair_first6x2_5_16 : JointPlan 2 6 13440000000000000 16 5 10205000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x3_5_15 : JointPlan 3 6 13440000000000000 15 5 9530000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x4_5_14 : JointPlan 4 6 13440000000000000 14 5 7980000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x5_5_13 : JointPlan 5 6 13440000000000000 13 5 7565000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x6_5_12 : JointPlan 6 6 13440000000000000 12 5 7115000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x7_5_11 : JointPlan 7 6 13440000000000000 11 5 6330000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x8_5_10 : JointPlan 8 6 13440000000000000 10 5 5880000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x9_5_9 : JointPlan 9 6 13440000000000000 9 5 5320000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x10_5_8 : JointPlan 10 6 13440000000000000 8 5 5150000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x11_5_7 : JointPlan 11 6 13440000000000000 7 5 4755000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x12_5_6 : JointPlan 12 6 13440000000000000 6 5 4585000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x8more_5_10 : JointPlan 8 6 141000000000000000 10 5 5150000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x9more_5_9 : JointPlan 9 6 151000000000000000 9 5 4960000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x10more_5_8 : JointPlan 10 6 154000000000000000 8 5 4765000000000000 :=
+  planned (x:=13380114022) (y:=4569251473) route11_18_paid (by decide +kernel) (by decide +kernel)
 end Aster71.Swell
 end

@@ -1,21 +1,150 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
+-- TiltCarry
+import ProximityPrize.SubmissionLower.Slateord8_17
+import ProximityPrize.SubmissionLower.BevelInterpolation
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
 namespace Aster71.Bevel
-open Swell
-private def ns_ord7_9 : List Node := [⟨111,582233⟩,⟨157,599648⟩,⟨219,629453⟩,⟨290,668203⟩,⟨377,720051⟩,⟨412,722298⟩,⟨453,731118⟩,⟨497,746207⟩,⟨554,772187⟩,⟨614,805314⟩,⟨678,845427⟩,⟨744,890629⟩,⟨828,952325⟩,⟨917,1021442⟩,⟨1010,1096692⟩,⟨1124,1192028⟩,⟨1245,1295957⟩,⟨1390,1423190⟩,⟨1543,1559751⟩,⟨1684,1687507⟩,⟨2332,2305157⟩,⟨3605,3519830⟩]
-theorem card_ord7_9 : Card 9 7 7957 3090 33865 71 58008095828057546 := by
-  have hp : pageMix 9 7 7957 3090 33865 71 78 575699 ns_ord7_9=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+variable {ξ χ : ℕ}
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
 
-private theorem pass_ord7_9_0 : Coverage 9 7 7957 3090 3090 3090 7 7 33865 71 58008095828057546 1179639 2854273 0 7 :=
-  agree (xs:=[⟨6907,129,1417667,79970226035725,0⟩,⟨6932,125,1499570,81614173230224,0⟩,⟨6983,125,1571777,83103311483691,0⟩,⟨6997,122,1631571,84310161972843,0⟩,⟨7041,122,1695387,85614861569505,0⟩,⟨7081,122,1753400,86811825270410,0⟩,⟨7086,119,1805851,87869905986572,0⟩,⟨7123,119,1860855,88995162456890,0⟩,⟨7158,119,1912886,90065898303512,0⟩,⟨7179,118,1960840,91051307827643,0⟩,⟨7189,116,2010414,92047104993159,0⟩,⟨7222,116,2060730,93079335655181,0⟩,⟨7241,115,2108122,94050435238932,0⟩,⟨7247,113,2155326,95004726681508,0⟩,⟨7278,113,2203836,95995476292890,0⟩,⟨7309,113,2252346,96990912333509,0⟩,⟨7325,112,2297956,97928960397225,0⟩,⟨7328,110,2345035,98875580125818,0⟩,⟨7358,110,2393249,99859126999311,0⟩,⟨7387,110,2439856,100819724261572,0⟩,⟨7386,108,2483856,101719545313027,0⟩,⟨7399,107,2528766,102626720488944,0⟩,⟨7427,107,2575016,103575103853061,0⟩,⟨7454,107,2619614,104493206022253,0⟩,⟨7450,105,2663201,105380606242825,0⟩,⟨7477,105,2708641,106305535328751,0⟩,⟨7504,105,2754080,107233894450563,0⟩,⟨7531,105,2799520,108169099844320,0⟩,⟨7071,75,2843532,108867559179845,0⟩,⟨7063,71,2854272,110833190233917,0⟩]) (by decide +kernel)
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
-theorem plan_ord7_9 : PlanB 9 7 :=
-  ⟨7957,3090,33865,71,58008095828057546,card_ord7_9,pass_ord7_9_0⟩
+
+
+variable {L₀ L₁ t₀ : ℕ}
+
+open Banner
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+variable [Fintype ι] [CharP k 2130706433]
+
+theorem archive_sliding (hh : Raw.Atom R H) (hD : 0<D.natDegree)
+    (hl : a≤l) (hs₀ : a≤L₀) (hs₁ : a-H.totalDegree ≤ L₀-L₁)
+    (ht : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁)
+    (hp : ∀ P ∈ shelf k l a w z q₀ L₀,π P ∈ shelf k l a w z q₀ L₀)
+    (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
+    (hM : Sliding χ ξ H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ (altitude (131071+D.natDegree) H) D.natDegree)
+    (bal : Savings χ H.totalDegree (Raw.index H) (altitude (131071+D.natDegree) H)
+      D.natDegree L₁ (L₀-L₁) (a-H.totalDegree+(w-Raw.index H)) μ)
+    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
+    (hg : debitC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n D.natDegree δ c <
+      creditC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
+    (l+1)*c+(l+1)*volume (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁)
+      (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
+      finrank k (store pin msg (fun i => payAt m e ξ (μ i)) H D π l a w z q₀ L₀ t₀ r₀ L₁ (131071+D.natDegree)
+        (n+D.natDegree*a)) := by
+  let h := D.natDegree
+  let L := altitude (131071+h) H
+  let b := H.totalDegree
+  let u := Raw.index H
+  have h₁ := linear_lowerC a w z q₀ L₀ (131071+h) (n+h*a)
+  have h₂ := residual_columnsC hn (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) h
+  have h₃ := exact_rank hD (show a≤a from le_rfl) hl hs₀ w z q₀
+  have h₄ := exact_rank hD (show a-b≤a from Nat.sub_le _ _) hl hs₁ (w-u) (z-t₀) (q₀-r₀)
+  have h₅ := reserve_sliding hM bal ht hh hf hc (131071+h) (n+h*a)
+  have h₆ := store_rank hh hD hM.size hM.width hM.cap hM.joint hM.sloped ht hp pin msg (fun i => payAt m e ξ (μ i))
+    (131071+h) (n+h*a)
+  exact Aster71.Banner.paid (l+1) a n L h δ c _ _ _ _ _ _ (count a w z q₀ L₀) (count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
+    (degree a w z q₀ L₀) (degree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)) (depth a w z q₀ L₀) (depth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
+    (poles a w z q₀ L₀) (poles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)) h₁ h₂ h₃ h₄ h₅ h₆ hg
+
+
+
 end Aster71.Bevel
+end
+noncomputable section
+namespace Aster71.Bevel
+variable {ξ χ : ℕ}
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+
+variable {L₀ L₁ t₀ : ℕ}
+
+open Banner
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
+
+open Census Koala73.Geometry Koala73.Loom
+variable {L : Type} [Field L] [Algebra E L] {φ : MvPolynomial Coord E →ₐ[E] L}
+
+variable {bdr : ℕ → ℕ}
+
+
+structure Flexible (χ ξ b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c : ℕ) : Prop where
+  meter : Sliding χ ξ b u a w z q₀ L₀ t₀ r₀ L₁ m e δ L h
+  labels : a≤l
+  root : a≤L₀
+  rest : a-b≤L₀-L₁
+  whole : L+131071*(a-b)≤limitAt (131071+h) L m e
+  extra : debitC l a w z q₀ L₀ t₀ r₀ L₁ b u (limitAt (131071+h) L m e) h δ c <
+    creditC l a w z q₀ L₀ t₀ r₀ L₁ b u (limitAt (131071+h) L m e) L h
+
+variable [Fintype ι] [CharP k 2130706433]
+
+theorem interpolateSliding (hh : Raw.Atom R H) (hD : 0<D.natDegree)
+    (hZ : Clipped.endWeight H = 2) (hQ : topPair H=r₀) (hS : topSlope H≤L₁)
+    (hs : topSlope H = L₁ ∨ a-H.totalDegree+(w-Raw.index H)≤L₀-L₁)
+    (hp : ∀ P ∈ shelf k l a w z q₀ L₀,π P ∈ shelf k l a w z q₀ L₀)
+    (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
+    (bal : Savings χ H.totalDegree (Raw.index H) (altitude (131071+D.natDegree) H)
+      D.natDegree L₁ (L₀-L₁) (a-H.totalDegree+(w-Raw.index H)) μ)
+    (hφ : principal φ (toE H))
+    (hM : Flexible χ ξ H.totalDegree (Raw.index H) (altitude (131071+D.natDegree) H)
+      D.natDegree l a w z q₀ L₀ 2 r₀ L₁ m e δ c)
+    (ht : ∑ t ∈ range (w+1),
+      DoubleCut.incrementC a w z q₀ r₀ H.totalDegree (Raw.index H) (DoubleCut.spanIndex r₀ (toE H)) t*bdr t ≤ c) :
+    ∃ t≤w,∃ y ∈ towerSpace φ pin msg (fun i => payAt m e ξ (μ i)) H D π l a w
+      (131071+D.natDegree)
+      (limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e+D.natDegree*a)
+      (bdr t),y ∈ DoubleCut.roofC φ l a w z q₀ r₀ (t+1) ∧ y≠0 := by
+  have hh' := joint_box.mpr (show H.totalDegree≤H.totalDegree ∧
+    Raw.index H≤Raw.index H ∧ Clipped.endWeight H≤2 ∧ topPair H≤r₀ ∧ topSlope H≤L₁ from ⟨le_rfl,le_rfl,hZ.le,hQ.le,hS⟩)
+  have h₁ := archive_sliding hh hD hM.labels hM.root hM.rest hh' hp hf hc hM.meter bal hM.whole hM.extra
+  have hr (t : ℕ) := DoubleCut.roof_incrementC hφ (base_ne hh.prime.ne_zero)
+    ((base_degree _).le.trans hM.meter.size) ((base_index _).le.trans hM.meter.width)
+    ((DoubleCut.base_top H).trans hZ) hM.meter.cap ((DoubleCut.base_pair H).trans hQ) hM.meter.joint l t
+  simp_rw [base_degree,base_index] at hr
+  obtain ⟨t,hw,y,hy,hs,hn⟩ := sieveC (project_faithful hφ hh) (Or.inl hZ) (Or.inl hQ) hs store_le
+    (DoubleCut.roof_startC φ l a w z q₀ r₀) (DoubleCut.roof_monoC φ l a w z q₀ r₀)
+    (fun _ => DoubleCut.roof_finiteC) (fun t _ => hr t)
+    (fun P hP => DoubleCut.project_capC φ (palette_mono le_rfl (fun _ h => (caps.mp (stock_le h)).1) (store_le hP))) ht h₁
+  refine ⟨t,hw,y,?_,hs,hn⟩
+  refine Submodule.span_mono (Set.image_mono ?_) hy
+  intro P h
+  exact ⟨store_sub h.1,h.2⟩
+
+
+
+end Aster71.Bevel
+end

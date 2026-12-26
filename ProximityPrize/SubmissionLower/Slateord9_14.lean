@@ -1,24 +1,119 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord9_14 : List Node := [⟨261,1287065⟩,⟨389,1339404⟩,⟨556,1424340⟩,⟨753,1537249⟩,⟨853,1628676⟩,⟨941,1639993⟩,⟨1063,1689286⟩,⟨1216,1780469⟩,⟨1402,1914616⟩,⟨1628,2095846⟩,⟨1927,2351760⟩,⟨2313,2696148⟩,⟨2802,3143843⟩,⟨3451,3747741⟩,⟨4378,4619441⟩,⟨6000,6155617⟩]
-theorem card_ord9_14 : Card 14 9 10860 4000 32580 65 337030475044453663 := by
-  have hp : pageMix 14 9 10860 4000 32580 65 168 1267640 ns_ord9_14=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- TrimFocus
+import ProximityPrize.SubmissionLower.Arc033
+import ProximityPrize.SubmissionLower.Slateord9_4
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Raw
+open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
+open scoped Classical
 
-private theorem pass_ord9_14_0 : Coverage 14 9 10860 4000 4000 4000 9 9 32580 65 337030475044453663 1834994 3967049 0 9 :=
-  agree (xs:=[⟨9641,127,2283370,350283829345061,0⟩,⟨9666,121,2434550,359128658089007,0⟩,⟨9745,121,2550066,366320149337670,0⟩,⟨9767,118,2648527,372268480008300,0⟩,⟨9794,116,2735777,377589785261158,0⟩,⟨9847,116,2816587,382585526207523,0⟩,⟨9861,114,2888111,386946776640026,0⟩,⟨9906,114,2957917,391246039639024,0⟩,⟨9947,114,3021517,395193022961183,0⟩,⟨9951,112,3082148,398867729436594,0⟩,⟨9988,112,3140559,402467846932650,0⟩,⟨10022,112,3194235,405800345437486,0⟩,⟨10018,110,3246213,408948361475522,0⟩,⟨10050,110,3297641,412109596451381,0⟩,⟨10080,110,3345855,415097697710870,0⟩,⟨10069,108,3390112,417795365969240,0⟩,⟨10097,108,3435938,420601286948794,0⟩,⟨10124,108,3480127,423327566609120,0⟩,⟨10149,108,3521042,425861619306886,0⟩,⟨10133,106,3561065,428300665664689,0⟩,⟨10157,106,3601078,430753826329298,0⟩,⟨10180,106,3639424,433116788221379,0⟩,⟨10202,106,3676103,435382362949444,0⟩,⟨10202,105,3711230,437549815296219,0⟩,⟨10201,104,3745327,439636185773317,0⟩,⟨10221,104,3779306,441721629868337,0⟩,⟨10262,105,3812206,443768495165789,0⟩,⟨10259,104,3843867,445695841528157,0⟩,⟨10277,104,3874448,447583761153172,0⟩,⟨10273,103,3905296,449475132279278,0⟩,⟨10291,103,3936172,451369940871403,0⟩,⟨10309,103,3967048,453268172671400,0⟩]) (by decide +kernel)
+local notation "Coord" => Fin 4
+variable {k E : Type} [Field k] [Field E] [Algebra (Polynomial k) E]
+  [IsFractionRing (Polynomial k) E] {b u a w m n i j d : ℕ}
+  {R S H F G Q : MvPolynomial Coord (Polynomial k)}
+  {x : Coord → E}
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
 
-private theorem pass_ord9_14_1 : Coverage 14 9 10860 4000 4000 4000 9 9 32580 65 337030475044453663 3967049 4103017 0 9 :=
-  agree (xs:=[⟨10326,103,3996208,455064077324645,0⟩,⟨10343,103,4025368,456863010097775,0⟩,⟨10359,103,4052813,458558878221997,0⟩,⟨9590,69,4084543,459937363545343,0⟩,⟨9541,65,4103016,464542476565539,0⟩]) (by decide +kernel)
+open Layers Koala73.Protocol
+variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
+  {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
+  [CharP E 2130706433] [Infinite E]
 
-theorem plan_ord9_14 : PlanB 14 9 :=
-  ⟨10860,4000,32580,65,337030475044453663,card_ord9_14,(Coverage.join pass_ord9_14_0 pass_ord9_14_1)⟩
-end Aster71.Bevel
+open Tests
+variable {A U : ℕ}
+theorem Seed.search_cap (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
+    (hu₀ : index R ≤ U+index D)
+    (hl : 220 + W.price U < (rest f y D).card) :
+    ∃ H, Excess f y R D H W := by
+  obtain ⟨F,rfl⟩ := hd
+  have hn := h.ne
+  have ht := right_ne_zero_of_mul hn
+  have hx : locus y (rest f y D) F = rest f y D := by
+    refine filter_true_of_mem fun z hz => ?_
+    obtain ⟨hz,hd⟩ := mem_filter.mp hz
+    have he := h.vanishes z hz
+    rw [map_mul,map_mul] at he
+    exact (mul_eq_zero.mp he).resolve_left hd
+  have hb := (degree_factor hn (dvd_mul_left F D)).trans h.degree
+  have hi := hu₀
+  rw [index_mul (left_ne_zero_of_mul hn) ht] at hi
+  have hu := W.price_mono (show index F ≤ U by omega)
+  by_contra! hh
+  have ht' : ∀ H,Atom F H → (locus y (rest f y D) H).card ≤ W.price (index H) := by
+    intro H hH
+    apply le_of_not_gt
+    intro he
+    exact hh H ⟨⟨hH.prime,hH.divides.trans (dvd_mul_left ..),hH.positive⟩,
+      mul_dvd_mul_left _ hH.divides,he⟩
+  have hm := spread (T:=rest f y D) W ht (g.jets.values.mono (filter_subset _ _)) ht'
+  rw [hx] at hm
+  exact hl.not_ge (hm.trans (Nat.add_le_add hb hu))
+
+theorem Seed.retry_cap (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
+    (hu : index R ≤ U+index D)
+    (hl : (hits f y D).card + 220 + W.price U < target) :
+    ∃ H, Excess f y R D H W := by
+  apply h.search_cap g hd hu
+  have he := sum_rest f y D
+  rw [← h.count] at he
+  unfold target at hl
+  omega
+
+theorem Excess.focus_trim (h : Excess f y R D H W) (g : Concrete k f y) (hr : Seed f y R) (hw : Trimmed W A U)
+    (hA : R.totalDegree ≤ limitA W A+D.totalDegree)
+    (hU : index R ≤ limitU W U+index D)
+    (hd : Reserve f y R D W) :
+    Rich f y R H (W.price (index H)) ∧ H.totalDegree ≤ W.limit (index H) := by
+  have hx := (degree_factor hr.ne h.joint).trans hr.degree
+  have ht := (index_factor hr.ne h.joint).trans hr.order
+  have hn := ne_zero_of_dvd_ne_zero hr.ne hd.divides
+  rw [totalDegree_mul_of_isDomain hn h.prime.ne_zero] at hx
+  rw [index_mul hn h.prime.ne_zero] at ht
+  have hb := hd.prior.degree
+  have hu := hd.prior.index
+  rw [base_degree] at hb
+  rw [base_index] at hu
+  have h₁ := (degree_factor hr.ne h.joint).trans hA
+  have h₂ := (index_factor hr.ne h.joint).trans hU
+  rw [totalDegree_mul_of_isDomain hn h.prime.ne_zero] at h₁
+  rw [index_mul hn h.prime.ne_zero] at h₂
+  obtain ⟨hf,ha,_⟩ := hw.globalCheck.focus g h.incidence hd.prior
+    (fun _ hx => (site_mem.mp hx).1.2) h.positive (by change H.totalDegree+W.r≤220;omega) (by change index H+W.t≤95;omega)
+    (h.toAtom.box hr) (by decide) h.large.le
+  have hl : H.totalDegree ≤ W.limit (index H) := by
+    by_contra! hl
+    have hp : 0<W.price (index H) := hw.globalCheck.positive h.positive
+    exact h.large.not_ge (hf.afford g hd.prior
+      (fun _ hx => (site_mem.mp hx).1.2) ha (h.toAtom.box hr) (by decide) hp
+      (hw.charge _ _ hf.low h.incidence.index_le (by omega) (by omega) hl)).le
+  have he := sites_subset f y D H
+  exact ⟨⟨h.toAtom,⟨⟨h.typeCap,filter_subset _ _,hf.nonempty.mono he,
+    fun _ hz => (mem_filter.mp hz).2⟩,hf.active,hf.small⟩,
+    h.large.trans_le (card_le_card he)⟩,hl⟩
+
+theorem Excess.return_to {k' : K →+* k} (h : Excess f (Contact.fieldJet E k' f) S D H W)
+    (hr : Seed f (Contact.fieldJet E k' f) R) (hd : D ∣ R)
+    (g : Setup f (Contact.fieldJet E k' f))
+    (h' : Rich f (Contact.fieldJet E k' f) S H n)
+    (hb : Below H.totalDegree (index H) (220+H.totalDegree) (95+index H) n)
+    [CharP k 2130706433] : Excess f (Contact.fieldJet E k' f) R D H W := by
+  have ha := Contact.return_factor hr g h' hb
+  refine ⟨⟨h.prime,ha,h.positive⟩,?_,h.large⟩
+  have hn : ¬ H ∣ D := by
+    intro hh
+    obtain ⟨x,hx⟩ := h.incidence.nonempty
+    have ht := site_mem.mp hx
+    apply ht.1.2
+    obtain ⟨T,rfl⟩ := hh
+    rw [map_mul,map_mul,ht.2,zero_mul]
+  obtain ⟨F,rfl⟩ := hd
+  exact mul_dvd_mul_left D ((h.prime.dvd_or_dvd ha).resolve_left hn)
+
+end Aster71.Raw
+end

@@ -36,12 +36,12 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
 
 variable {U V : MvPolynomial Coord E}
 
-theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 78750)
+theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 79000)
     {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
     (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
-    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 74786)
-    (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 420) (hl : l ≤ 49584)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 74879)
+    (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 438) (hl : l ≤ 49584)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1610000) (hle : G ≤ D)
     (ht : Tangent (M.differential d) G)
     (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 210)
@@ -56,13 +56,13 @@ theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 78750)
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
   have hc := Motion.controlled h₁ h₂ hreg
   have hc' := hr.charges.1
-  generalize hδ : (18695:ℕ) = δ at hc' hb
+  generalize hδ : (18718:ℕ) = δ at hc' hb
   let t := r.x-δ
   have ht' : 0 < t := by unfold t;omega
-  have hlen : 3964*t < 2130706433 := by unfold t;omega
-  have hw : r.wt b.d ≤ 74786*t :=
+  have hlen : 4121*t < 2130706433 := by unfold t;omega
+  have hw : r.wt b.d ≤ 74879*t :=
     hc'.le.trans (Nat.mul_le_mul_right t hmax)
-  have hstill : Still (M.differential d) D (3964*t) H :=
+  have hstill : Still (M.differential d) D (4121*t) H :=
     h.still hfee ht' (by omega) (hjet.check hreg h₀ b hδ (by omega) hn)
       (fun z hz => Tangent.thickened (hreg z hz).velocity _) hc.deriv
   refine ⟨by simpa using hstill 0 (by omega),?_⟩
@@ -72,14 +72,14 @@ theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 78750)
   · exact h.tangent_mid hc hp hd hle ht hU hU' hU'' hdeg hR hR' hgd
       (le_of_not_ge hz) hmid hs hv (by decide)
   refine trace_tangent hp hd hle h.prime h.dim_eq ht hcheck hstill hlen ?_
-  have hcost : H.totalDegree ≤ 3964*t*8000 := by
+  have hcost : H.totalDegree ≤ 4121*t*8000 := by
     have hh := hfee.first
     rw [h.speeds.first] at hh
     exact (total_of_cap hh).trans ((Nat.mul_le_mul hw hs').trans (by omega))
   calc
-    _ ≤ ((3964*t*8000:ℕ):ℚ)*affineDegree G :=
+    _ ≤ ((4121*t*8000:ℕ):ℚ)*affineDegree G :=
       mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hcost) (affineDegree_nonneg _)
-    _ = ((3964*t:ℕ):ℚ)*(8000*affineDegree G) := by push_cast;ring
+    _ = ((4121*t:ℕ):ℚ)*(8000*affineDegree G) := by push_cast;ring
     _ < _ := mul_lt_mul_of_pos_left (lt_of_not_ge hmid) (by positivity)
 
 end Aster71

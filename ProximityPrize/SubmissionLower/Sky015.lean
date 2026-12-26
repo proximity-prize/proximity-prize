@@ -1,10 +1,242 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.Sky013
 import ProximityPrize.SubmissionLower.Sky014
 
 set_option autoImplicit false
 set_option Elab.async true
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
+/- IrisPhysical -/
+section
+set_option maxHeartbeats 1400000
+set_option maxRecDepth 10000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Physical
+open Module Submodule Koala7000.IsolatedJet22J
+open Bezoutian3Cap7000 (isLocalization_poly3Z poly4SubmonoidZ toPoly3Z_C toPoly3Z_X_lt)
+open Quartz71.Census
+open MvPolynomial (aeval aeval_X aeval_C monomial)
+open Iris71.Descent
+variable {E : Type*} [Field E] [Algebra RatZ E]
+variable (y : Fin 3 → E)
+def seed (E : Type*) [Field E] [Algebra RatZ E] : E :=
+  algebraMap RatZ E (algebraMap (Polynomial BaseField) RatZ Polynomial.X)
+def coords : Fin 4 → E := ![y 0,y 1,y 2,seed E]
+def curve : Ideal Poly4 := (RingHom.ker (aeval (R:=RatZ) y)).comap toPoly3Z
+theorem generic :
+    (curve y).map toPoly3Z = RingHom.ker (aeval (R:=RatZ) y) := by
+  letI : Algebra Poly4 Poly3Z := toPoly3Z.toAlgebra
+  letI : IsLocalization poly4SubmonoidZ Poly3Z := isLocalization_poly3Z
+  exact IsLocalization.map_under poly4SubmonoidZ Poly3Z _
+abbrev Payload := Poly3Z ⧸ (curve y).map toPoly3Z
+def inclusion : Payload y →ₐ[RatZ] E :=
+  Ideal.Quotient.liftₐ _ (aeval y) fun p hp => RingHom.mem_ker.mp (by rwa [← generic y])
+@[simp] theorem inclusion_apply (p : Poly3Z) :
+    inclusion y (Ideal.Quotient.mk ((curve y).map toPoly3Z) p) = aeval y p := rfl
+theorem inclusion_injective : Function.Injective (inclusion y) := by
+  apply (injective_iff_map_eq_zero _).mpr
+  intro x
+  obtain ⟨p,rfl⟩ := Ideal.Quotient.mk_surjective x
+  rw [inclusion_apply,Ideal.Quotient.eq_zero_iff_mem,generic,RingHom.mem_ker]
+  exact id
+def image (S : Set (Fin 3 →₀ ℕ)) : Submodule RatZ E :=
+  span RatZ ((fun m => aeval y (monomial m (1:RatZ))) '' S)
+theorem spans {S : Set (Fin 3 →₀ ℕ)} (hs : ∀ p : Poly3Z, aeval y p ∈ image y S) :
+    Spans (curve y) S := by
+  apply Submodule.map_injective_of_injective (f:=(inclusion y).toLinearMap) (inclusion_injective y)
+  rw [Submodule.map_top,Submodule.map_span,Set.image_image]
+  change image y S = LinearMap.range (inclusion y).toLinearMap
+  apply le_antisymm
+  · apply span_le.mpr
+    rintro _ ⟨m,_,rfl⟩
+    exact ⟨Ideal.Quotient.mk _ (monomial m (1:RatZ)),rfl⟩
+  · rintro _ ⟨x,rfl⟩
+    obtain ⟨p,rfl⟩ := Ideal.Quotient.mk_surjective x
+    exact hs p
+variable [Algebra BaseField E] [IsScalarTower BaseField RatZ E]
+theorem eval (p : Poly4) : aeval y (toPoly3Z p) = aeval (coords y) p := by
+  induction p using MvPolynomial.induction_on with
+  | C r =>
+    rw [toPoly3Z_C,aeval_C,aeval_C,← IsScalarTower.algebraMap_apply]
+  | add p q h h' => rw [map_add,map_add,map_add,h,h']
+  | mul_X p i h =>
+    rw [map_mul,map_mul,map_mul,h,aeval_X]
+    congr 1
+    fin_cases i
+    · exact (congrArg (aeval y) (toPoly3Z_X_lt 0)).trans (aeval_X y 0)
+    · exact (congrArg (aeval y) (toPoly3Z_X_lt 1)).trans (aeval_X y 1)
+    · exact (congrArg (aeval y) (toPoly3Z_X_lt 2)).trans (aeval_X y 2)
+    · unfold toPoly3Z
+      rw [MvPolynomial.eval₂Hom_X']
+      change aeval y (MvPolynomial.C (algebraMap (Polynomial BaseField) RatZ Polynomial.X)) = seed E
+      rw [aeval_C]; rfl
+theorem curve_iff {p : Poly4} : p ∈ curve y ↔ aeval (coords y) p = 0 := by
+  rw [curve,Ideal.mem_comap,RingHom.mem_ker,eval]
+theorem dom {i : Fin 4} (hi : Transcendental BaseField (coords y i))
+    (p : Polynomial BaseField) (hp : p ≠ 0) :
+    Polynomial.aeval (MvPolynomial.X i) p ∉ curve y := by
+  rw [curve_iff,← Polynomial.aeval_algHom_apply,aeval_X]
+  exact fun h => hp ((transcendental_iff.mp hi) _ h)
+theorem seed_transcendental : Transcendental BaseField (seed E) := by
+  rw [transcendental_iff]
+  intro p hp
+  rw [seed,parameter_eval] at hp
+  exact (map_eq_zero_iff _ (IsFractionRing.injective (Polynomial BaseField) RatZ)).mp
+    ((map_eq_zero_iff _ (algebraMap RatZ E).injective).mp hp)
+theorem core {W : Submodule RatZ E} (h0 : Transcendental BaseField (y 0))
+    (hf : W.FG) (hn : finrank RatZ W < p7000) (hy : ∀ p : Poly3Z, aeval y p ∈ W) :
+    Core (curve y) := by
+  have hmem : ∀ z, inclusion y z ∈ W := by
+    intro z
+    obtain ⟨p,rfl⟩ := Ideal.Quotient.mk_surjective z
+    exact hy p
+  let h := (inclusion y).toLinearMap.codRestrict W hmem
+  have hin : Function.Injective h := fun _ _ he => inclusion_injective y (congrArg Subtype.val he)
+  letI := Module.Finite.iff_fg.mpr hf
+  have hf' := Module.Finite.of_injective h hin
+  have hn' := (LinearMap.finrank_le_finrank_of_injective hin).trans_lt hn
+  letI : Nontrivial (Payload y) := ⟨0,1,fun e => by
+    have he := congrArg (inclusion y) e
+    rw [map_zero,map_one] at he
+    exact zero_ne_one he⟩
+  refine ⟨?_,dom y seed_transcendental,dom y h0,hf',Module.finrank_pos,hn'⟩
+  letI := RingHom.ker_isPrime (aeval (R:=RatZ) y)
+  exact Ideal.comap_isPrime _ _
+end Iris71.Physical
+end
+end
+
+/- IrisPhysicalReady -/
+section
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Physical
+open Module Submodule Koala7000.IsolatedJet22J Quartz71.Census
+open MvPolynomial (aeval aeval_X aeval_C)
+open Iris71.Descent
+variable {E Ω : Type*} [Field E] [Field Ω]
+variable [Algebra BaseField Ω] [Algebra BaseField E] [Algebra Ω E] [IsScalarTower BaseField Ω E]
+variable [Algebra RatZ E] [IsScalarTower BaseField RatZ E]
+variable {y : Fin 3 → E} {S : Set (Fin 3 →₀ ℕ)} {n : ℕ}
+structure Ready (Ω : Type*) [Field Ω] [Algebra BaseField Ω] [Algebra Ω E]
+    [IsScalarTower BaseField Ω E] (y : Fin 3 → E) (S : Set (Fin 3 →₀ ℕ)) : Prop where
+  core : Core (curve y)
+  spans : Spans (curve y) S
+  direct : ∀ V : Submodule BaseField Poly4, V.FG →
+    Direct Ω (V.map (aeval (coords y)).toLinearMap)
+theorem aeval_mem {F σ : Type*} [Field F] [Algebra F E] (A : Subalgebra F E)
+    (y : σ → E) (hy : ∀ i, y i ∈ A) (p : MvPolynomial σ F) : aeval y p ∈ A := by
+  induction p using MvPolynomial.induction_on with
+  | C c => rw [aeval_C];exact A.algebraMap_mem c
+  | add _ _ h h' => rw [map_add]; exact A.add_mem h h'
+  | mul_X _ i h => rw [map_mul,aeval_X];exact A.mul_mem h (hy i)
+theorem ready [Normal BaseField Ω] {B : Submodule BaseField E} {b : Fin n → E} {m : ℕ}
+    (h0 : Transcendental BaseField (y 0)) (hn : n < p7000)
+    (h1 : (1:E) ∈ B) (hf : B.FG) (hy : ∀ i, y i ∈ B) (hi : ∀ x ∈ B, x ∈ image y S)
+    (hb : LinearIndependent RatZ b) (hm : ∀ i, b i ∈ B)
+    (hs : Free Ω (seed E) B n) (hu : Tight Ω (seed E) (B^2) n)
+    (hp : 0 < m) (hr : finrank BaseField ↥(B^3 * seg BaseField (seed E) m) < 2 * (m*n)) :
+    Ready Ω y S := by
+  have ht : ∀ t, 0 < t → Direct Ω (B^2 * seg BaseField (seed E) t) :=
+    fun _ h _ hmem hzero => small hs h1 hf hp hr h hmem hzero
+  have hc := forced ht hu (parameter_transcendental (k:=BaseField) (D:=RatZ)) rfl hb hm h1
+  let A := algebra h1 hm hc
+  have hYA : ∀ i, y i ∈ A := fun i => hc _ (single_square h1 (hy i))
+  have hspan : span RatZ (Set.range b) ≤ image y S :=
+    span_le.mpr fun _ ⟨i,hi'⟩ => hi' ▸ hi _ (hm i)
+  have hrank : finrank RatZ (span RatZ (Set.range b)) < p7000 := by
+    rw [finrank_span_eq_card hb,Fintype.card_fin]
+    exact hn
+  refine ⟨core y h0 (fg_span (Set.finite_range b)) hrank (aeval_mem A y hYA),
+    spans y (fun p => hspan (aeval_mem A y hYA p)),?_⟩
+  intro V hv
+  apply algebra_direct (parameter_fractions (k:=BaseField) (D:=RatZ)) ht h1 hm hc (hv.map _)
+  rintro _ ⟨p,_,rfl⟩
+  apply aeval_mem (A.restrictScalars BaseField) (coords y) _ p
+  intro i
+  fin_cases i
+  · exact hYA 0
+  · exact hYA 1
+  · exact hYA 2
+  · exact A.algebraMap_mem (algebraMap (Polynomial BaseField) RatZ Polynomial.X)
+theorem segment_choice (H : ℕ) (hn : 0 < n) :
+    let m := 3*H/n + 1
+    3*H+(m-1)*n ≤ 6*H ∧ 3*H+(m-1)*n+1 < 2*(m*n) := by
+  dsimp
+  have hl := Nat.div_mul_le_self (3*H) n
+  have hh := Nat.mod_lt (3*H) hn
+  have he := Nat.mod_add_div (3*H) n
+  rw [Nat.mul_comm n] at he
+  rw [Nat.succ_mul (3*H/n) n]
+  omega
+end Iris71.Physical
+end
+end
+
+/- IrisPhysicalSamples -/
+section
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Physical
+open Module Submodule Koala7000.IsolatedJet22J Quartz71.Census
+open MvPolynomial (aeval)
+open Iris71.Descent
+variable {E Ω D ι : Type*} [Field E] [Field Ω] [Field D]
+variable [Algebra BaseField Ω] [Algebra BaseField E] [Algebra Ω E] [IsScalarTower BaseField Ω E]
+variable [Algebra RatZ E] [IsScalarTower BaseField RatZ E]
+variable {y : Fin 3 → E} {S : Set (Fin 3 →₀ ℕ)} {n H : ℕ}
+variable {V A : Submodule BaseField Poly4} {t : Finset ι}
+def Recorded (y : Fin 3 → E) (V : Submodule BaseField Poly4) :=
+  V.map (aeval (coords y)).toLinearMap
+def Census (y : Fin 3 → E) (V A : Submodule BaseField Poly4)
+    (H n : ℕ) (t : Finset ι) (g : ι → Poly4 →ₐ[BaseField] BaseField) : Prop :=
+  ∀ d, ∀ u ⊆ t, 3*H+d*n+1 ≤ u.card → ∀ f ∈ V^3 * A^d,
+    (∀ i ∈ u, g i f = 0) → aeval (coords y) f = 0
+theorem from_census [Normal BaseField Ω] {b : Fin n → E} (h0 : Transcendental BaseField (y 0))
+    (hn : 0 < n) (hn' : n < p7000) (hV : V.FG) (h1 : (1:Poly4) ∈ V)
+    (hA : A.FG) (ha : (1:Poly4) ∈ A) (hx : MvPolynomial.X 3 ∈ A)
+    (hy : ∀ i, y i ∈ Recorded y V) (hi : ∀ x ∈ Recorded y V, x ∈ image y S)
+    (hb : LinearIndependent RatZ b) (hm : ∀ i, b i ∈ Recorded y V)
+    (hs : Free Ω (seed E) (Recorded y V) n) (hu : Tight Ω (seed E) ((Recorded y V)^2) n)
+    {g : ι → Poly4 →ₐ[BaseField] BaseField} (hc : Census y V A H n t g) :
+    t.card ≤ 6*H ∨ Ready Ω y S := by
+  by_cases hl : t.card ≤ 6*H
+  · exact .inl hl
+  right
+  let m := 3*H/n+1
+  obtain ⟨hle,hlt⟩ := segment_choice H hn
+  have ht : 3*H+(m-1)*n+1 ≤ t.card := Nat.succ_le_of_lt (hle.trans_lt (lt_of_not_ge hl))
+  have hg := rank_window (aeval (coords y)) g hV hA ha hx ht (hc (m-1))
+  rw [MvPolynomial.aeval_X] at hg
+  have h1' : (1:E) ∈ Recorded y V := ⟨1,h1,map_one (aeval (coords y))⟩
+  exact ready h0 hn' h1' (hV.map _) hy hi hb hm hs hu (Nat.succ_pos _)
+    (lt_of_le_of_lt hg hlt)
+variable [Algebra Ω D] [Algebra D E] [IsScalarTower Ω D E]
+variable [Algebra RatZ D] [IsScalarTower RatZ D E]
+theorem from_basis [Normal BaseField Ω] {b : Fin n → E} (h0 : Transcendental BaseField (y 0))
+    (hn : 0 < n) (hn' : n < p7000) (hV : V.FG) (h1 : (1:Poly4) ∈ V)
+    (hA : A.FG) (ha : (1:Poly4) ∈ A) (hx : MvPolynomial.X 3 ∈ A)
+    (hy : ∀ i, y i ∈ Recorded y V) (hi : ∀ x ∈ Recorded y V, x ∈ image y S)
+    (hb : LinearIndependent D b) (hm : ∀ i, b i ∈ Recorded y V)
+    (hgen : ∀ x ∈ (Recorded y V)^2, x ∈ span D (Set.range b))
+    {d : D} (hs : algebraMap D E d = seed E) (hd : Transcendental Ω d)
+    (hfrac : Fractions Ω D (seed E))
+    {g : ι → Poly4 →ₐ[BaseField] BaseField} (hc : Census y V A H n t g) :
+    t.card ≤ 6*H ∨ Ready Ω y S := by
+  have hfree := free_basis hd hb hm
+  rw [hs] at hfree
+  have hf : (Recorded y V).FG := hV.map _
+  exact from_census h0 hn hn' hV h1 hA ha hx hy hi (hb.restrict_scalars' RatZ) hm hfree
+    (tight (hf.pow 2) hfrac hgen) hc
+end Iris71.Physical
+end
+end
+
 /- IrisPhysicalHeight -/
 section
 set_option maxHeartbeats 1600000
@@ -851,15 +1083,15 @@ theorem Data.jet {keep : Keep} {s : Cap4} (c : Data J g y (point4 keep G) Γ)
     {v : Ω} (hv : seed E = src E v) (hn : finrank (FieldOf Ω) E < p7000)
     (h0 : Transcendental BaseField (y 0))
     (hk : Admissible keep s) (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178392 (131071 + (B.natDegree-a)) s < 129*p7000)
+    (heps : 1000 * lamMode1 178382 (131071 + (B.natDegree-a)) s < 129*p7000)
     (hy : ∀ i, y i = 0 ∨ Finsupp.single i 1 ∈ Quartz71.Census.Slice s)
     (hW : Good W) (hw : ∀ m ∈ Quartz71.Census.Slice s, value y m ∈ W.map g.toLinearMap)
     (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Quartz71.Census.Slice s)) :
-    (10000 : ℚ) * Γ.card ≤ (Kcost1 178392 (131071 + (B.natDegree-a)) s : ℚ) * mixed J [W] := by
+    (10000 : ℚ) * Γ.card ≤ (Kcost1 178382 (131071 + (B.natDegree-a)) s : ℚ) * mixed J [W] := by
   rcases c.alternative hv hn h0 (zero_mem_Support4Cap3 ..) (Support4Cap3_finite ..) hy hW hw hspan
     with hl|hr
-  · have hmin : (89000:ℚ) ≤ Kcost1 178392 (131071 + (B.natDegree-a)) s := by
-      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178392 (131071 + (B.natDegree-a)) s)
+  · have hmin : (89000:ℚ) ≤ Kcost1 178382 (131071 + (B.natDegree-a)) s := by
+      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178382 (131071 + (B.natDegree-a)) s)
     have hh := mixed_nonneg (l:=[W]) (I:=J) (by simpa [ProperList] using hW) c.small
     linarith only [hl,hh,mul_le_mul_of_nonneg_right hmin hh]
   · have he := h.spanning hΓ keep hk hch hp heps hr.core hr.spans c.evaluation
@@ -935,7 +1167,7 @@ theorem Data.rectangle {U T : Submodule Ω (MvPolynomial σ Ω)} {b : ℕ}
     (h0 : Transcendental BaseField (y 0)) (h1 : Transcendental BaseField (y 1)) (h2 : y 2 = 0)
     (hU : Good U) (hu : y 0 ∈ U.map g.toLinearMap) (hT : Good T) (ht : y 1 ∈ T.map g.toLinearMap)
     (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Rectangle 1000 b)) :
-    (10000 : ℚ)*Γ.card ≤ 102810 * (1000*mixed J [U] + b*mixed J [T]) := by
+    (10000 : ℚ)*Γ.card ≤ 102838 * (1000*mixed J [U] + b*mixed J [T]) := by
   obtain ⟨M,hm,he,hw⟩ := rectangle_system 1000 b c.small hU hu hT ht
   have hy (i : Fin 3) : y i = 0 ∨ Finsupp.single i 1 ∈ Rectangle 1000 b := by
     fin_cases i
@@ -953,243 +1185,5 @@ theorem Data.rectangle {U T : Submodule Ω (MvPolynomial σ Ω)} {b : ℕ}
     exact_mod_cast h.rectangle hΓ hr.core hr.spans (hr.pole c.toChart hU hu hH.le)
       (hr.pole_one c.toChart h1 hT ht hn.le) c.evaluation
 end Iris71.Physical
-end
-end
-
-/- IrisGeoPrice -/
-section
-set_option maxHeartbeats 1800000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo
-open Module Atlas71.Multi Koala73.Geometry Iris71.Physical Iris71.Parameter
-open MvPolynomial (aeval)
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Quartz71.Curve (Keep Admissible point4)
-open Quartz71.Census (Rectangle rectPoint)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap3)
-open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
-open Soft.Twist (σ)
-variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E]
-variable {f : R →ₐ[Ω] E} {w : K} {G : Decoders} {Γ t : Finset K} {h : ℕ}
-def U : System := varied Ω (MvPolynomial.X 0 : R)
-def pick (s : Cap4) : Keep := ⟨decide (1 ≤ s.2.1),decide (1 ≤ s.2.2.1)⟩
-theorem pick_ok (s : Cap4) : Admissible (pick s) s := by simp [Admissible,pick]; omega
-theorem pick_coords (f : R →ₐ[Ω] E) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1) :
-    ∀ i, jet f (pick s) i = 0 ∨ Finsupp.single i 1 ∈ Quartz71.Census.Slice s := by
-  intro i
-  unfold Chamber4 at hch
-  fin_cases i
-  · exact .inr (by simp [Quartz71.Census.Slice,Support4Cap3,hp])
-  · by_cases hh : 1 ≤ s.2.1
-    · exact .inr (by simp [Quartz71.Census.Slice,Support4Cap3];omega)
-    · exact .inl (by simp [jet,pick,hh])
-  · by_cases hh : 1 ≤ s.2.2.1
-    · exact .inr (by simp [Quartz71.Census.Slice,Support4Cap3];omega)
-    · exact .inl (by simp [jet,pick,hh])
-theorem value_mem (f : R →ₐ[Ω] E) : f (MvPolynomial.X 0) ∈ U.map f.toLinearMap :=
-  ⟨_,Submodule.subset_span (by simp),rfl⟩
-theorem conjugate_mem (f : R →ₐ[Ω] E) (w : K) : conjugate f w ∈ T.map f.toLinearMap := by
-  rw [T_varied]
-  refine ⟨MvPolynomial.X 4 + MvPolynomial.C (label (σ w)),?_,?_⟩
-  · apply Submodule.add_mem
-    · exact Submodule.subset_span (by simp)
-    · change algebraMap Ω R _ ∈ _
-      rw [Algebra.algebraMap_eq_smul_one]
-      exact Submodule.smul_mem _ _ (varied_good _).1
-  · rw [AlgHom.toLinearMap_apply,map_add,conjugate]
-    exact congrArg (_ + ·) (f.commutes _)
-variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
-theorem Fibre.jet_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet G w t h) (hl : 956 ≤ h) (hh : h ≤ 5369) (hΓ : Γ ⊆ t)
-    (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178392 (131071 + h) s < 129*p7000)
-    {W : System} (hW : Good W)
-    (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
-    (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick s)) q ∈
-      space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178392 (131071 + h) s : ℚ)*mixed J [W] := by
-  obtain ⟨r,B,V,F,a,hI,he⟩ := p.input hl hh
-  rw [← he] at heps ⊢
-  rw [hf.degree] at hn
-  apply with_seed E (trans (label w))
-  intro _ _ _ _ _ _ hs
-  have h0 : Transcendental BaseField (f (MvPolynomial.X 0)) :=
-    Transcendental.restrictScalars (algebraMap BaseField Ω).injective (coordinate_trans hf.vanish hu)
-  exact (hf.jet_data hd hz hs (pick s)).jet hI hΓ hs (by exact_mod_cast hn) h0
-    (pick_ok s) hch hp heps (pick_coords f hch hp) hW hw hspan
-theorem Fibre.rectangle_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (ht : Nonconstant J 4) (hz : On G w J Γ) (p : Packet G w t h)
-    (hl : 956 ≤ h) (hh : h ≤ 5369) (hΓ : Γ ⊆ t)
-    (hn : lineN J < p7000) {b : ℕ} (hb : 1 ≤ b)
-    (hspan : ∀ q, aeval (R:=Generic 1) (pair f w) q ∈
-      space (Generic 1) (pair f w) (Rectangle 1000 b)) :
-    (10000 : ℚ)*Γ.card ≤ 102810 * (1000*mixed J [U] + b*lineR J) := by
-  obtain ⟨r,B,V,F,a,hI,_⟩ := p.input hl hh
-  rw [hf.degree] at hn
-  apply with_seed E (trans (label w))
-  intro _ _ _ _ _ _ hs
-  have h0 : Transcendental BaseField (f (MvPolynomial.X 0)) :=
-    Transcendental.restrictScalars (algebraMap BaseField Ω).injective (coordinate_trans hf.vanish hu)
-  have h1 : Transcendental BaseField (conjugate f w) :=
-    Transcendental.restrictScalars (algebraMap BaseField Ω).injective (conjugate_trans hf.vanish ht w)
-  exact (hf.rect_data hd hz hs).rectangle hI hΓ hs (by exact_mod_cast hn) hb h0 h1 rfl
-    (varied_good _) (value_mem f) (box_good ..) (conjugate_mem f w) hspan
-end Iris71.Geo
-end
-end
-
-/- IrisPriceDual -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Dual
-open Koala7014.Bezout4Cap (Cap4)
-open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
-open Iris71.Geo (p7000)
-variable {N D n h : ℕ} {x : ℚ}
-theorem reciprocal_active (hx : 0 < reciprocal x) : x < 274860000 := by
-  by_contra! hh
-  have he : max 0 (1-x/274860000) = 0 := max_eq_left (by linarith)
-  norm_num [reciprocal,he] at hx
-theorem active_lam (hn : (n:ℚ) ≤ x) (hx : 0 < reciprocal x) :
-    1000*n < 129*p7000 := by
-  have hn' := hn.trans_lt (reciprocal_active hx)
-  have hi : n < 274860000 := by exact_mod_cast hn'
-  unfold p7000
-  omega
-theorem exact_ceiling (hn : N ≤ D) :
-    ((40000*D*(D+N)+N*N-1)/(N*N))*(N*N) ≤ 40010*D*(D+N) := by
-  have h₁ := Nat.div_mul_le_self (40000*D*(D+N)+N*N-1) (N*N)
-  have h₂ := Nat.sub_le (40000*D*(D+N)+N*N) 1
-  have h₃ := Nat.mul_le_mul hn (Nat.le_add_left N D)
-  nlinarith only [h₁,h₂,h₃]
-theorem reciprocal_scaled (hn : 0 < N) (hd : N ≤ D)
-    (hx : (274860000:ℚ)*(1-(N:ℚ)/D) ≤ x) :
-    reciprocal x * ((40000*D*(D+N)+N*N-1)/(N*N) : ℕ) ≤ 10000 := by
-  let e := (N:ℚ)/D
-  let m := (40000*D*(D+N)+N*N-1)/(N*N)
-  have hd₀ : 0 < D := hn.trans_le hd
-  have he : 0 < e := by unfold e;positivity
-  have h₁ : reciprocal x ≤ e^2/(4001/1000*(1+e)) := by
-    apply (reciprocal_anti hx).trans
-    unfold reciprocal
-    dsimp only
-    apply (min_le_right _ _).trans
-    rw [show 1-274860000*(1-(N:ℚ)/D)/274860000 = e from by unfold e;ring,max_eq_right he.le]
-  apply (mul_le_mul_of_nonneg_right h₁ (Nat.cast_nonneg m)).trans
-  rw [div_mul_eq_mul_div,div_le_iff₀ (by positivity)]
-  have ha : (m:ℚ)*(N*N:ℚ) ≤ 40010*D*((D:ℚ)+N) := by exact_mod_cast exact_ceiling hd
-  unfold e
-  field_simp
-  linarith only [ha]
-theorem reciprocal_cost {T k : ℕ} {s : Cap4}
-    (hn : (lamMode1 T k s:ℚ) ≤ x) (hx : 0 < reciprocal x) :
-    reciprocal x * Kcost1 T k s ≤ 10000 := by
-  let l := lamMode1 T k s
-  let D := 129*p7000
-  let N := D-1000*l
-  have hm : 1000*l < D := active_lam hn hx
-  have hd : N ≤ D := Nat.sub_le _ _
-  have hN : 0 < N := Nat.sub_pos_of_lt hm
-  have hq : (274860000:ℚ)*(1-(N:ℚ)/D) ≤ x := by
-    apply le_trans _ hn
-    change _ ≤ (l:ℚ)
-    unfold N
-    rw [Nat.cast_sub hm.le]
-    norm_num [D,p7000]
-    linarith only [Nat.cast_nonneg (α:=ℚ) l]
-  unfold Kcost1
-  dsimp only
-  rw [Nat.cast_max,mul_max_of_nonneg _ _ hx.le]
-  apply max_le
-  · norm_num
-    have hh : reciprocal x ≤ 10/89 := min_le_left _ _
-    linarith only [hh]
-  exact reciprocal_scaled hN hd hq
-end Iris71.Dual
-end
-end
-
-/- IrisCurveGrowth -/
-section
-noncomputable section
-open Submodule Module
-namespace Iris71.Height
-variable {k L : Type*} [Field k] [Field L] [Algebra k L]
-variable {A U V : Submodule k L} {d : ℕ}
-structure Growth (A : Submodule k L) (d : ℕ) : Prop where
-  finite : A.FG
-  unit : (1 : L) ∈ A
-  bound : ∀ U : Submodule k L, U.FG →
-    ∃ b : ℕ, ∀ m : ℕ, finrank k ↥(A^m * U) ≤ m*d+b
-def Cost (A : Submodule k L) (d : ℕ) : Prop :=
-  ∀ U : Submodule k L, U.FG → ∃ V : Submodule k L, U ≤ V ∧ V.FG ∧
-    finrank k ↥(A * V) ≤ finrank k V+d
-def Charge (A : Submodule k L) (d : ℕ) : Prop :=
-  ∃ U : Submodule k L, U.FG ∧ ∀ V : Submodule k L, U ≤ V → V.FG →
-    finrank k V+d ≤ finrank k ↥(A * V)
-theorem le_inc (h : (1 : L) ∈ A) (U : Submodule k L) : U ≤ A*U := by
-  intro x hx
-  simpa using mul_mem_mul h hx
-theorem dim_inc (hf : A.FG) (h : (1 : L) ∈ A) (hu : U.FG) :
-    finrank k U ≤ finrank k ↥(A*U) := by
-  have := Module.Finite.iff_fg.mpr (hf.mul hu)
-  exact finrank_mono (le_inc h U)
-theorem Growth.step (h : Growth A d) (hu : U.FG) :
-    ∃ m : ℕ, finrank k ↥(A * (A^m * U)) ≤ finrank k ↥(A^m * U)+d := by
-  by_contra! hn
-  obtain ⟨b,hb⟩ := h.bound U hu
-  have h₁ (m : ℕ) : m*d+m ≤ finrank k ↥(A^m * U) := by
-    induction m with
-    | zero => simp
-    | succ m ih =>
-      rw [Nat.succ_mul,pow_succ',mul_assoc]
-      have := hn m
-      omega
-  have := h₁ (b+1)
-  have := hb (b+1)
-  omega
-theorem Growth.cost (h : Growth A d) : Cost A d := by
-  intro U hu
-  obtain ⟨m,hm⟩ := h.step hu
-  refine ⟨A^m * U,?_,(h.finite.pow m).mul hu,hm⟩
-  clear hm
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [pow_succ',mul_assoc]
-    exact ih.trans (le_inc h.unit _)
-theorem Cost.exact (h : Cost A d) (hf : A.FG) (ha : (1 : L) ∈ A) :
-    ∃ m ≤ d, Cost A m ∧ Charge A m := by
-  classical
-  have h₀ : Charge A 0 :=
-    ⟨⊥,fg_bot,fun _ _ hv => by simpa using dim_inc hf ha hv⟩
-  let m := Nat.findGreatest (Charge A) d
-  have hm : m ≤ d := Nat.findGreatest_le _
-  refine ⟨m,hm,?_,Nat.findGreatest_spec (Nat.zero_le d) h₀⟩
-  rcases hm.eq_or_lt with he|hl
-  · rwa [he]
-  by_contra hn
-  apply Nat.findGreatest_is_greatest (P := Charge A) (show m < m+1 by omega) hl
-  unfold Cost at hn
-  push Not at hn
-  obtain ⟨U,hU,hu⟩ := hn
-  exact ⟨U,hU,fun V hV hv => by have := hu V hV hv; omega⟩
-theorem submodular (hf : A.FG) (hu : U.FG) (hv : V.FG) :
-    finrank k ↥(A*(U ⊔ V)) + finrank k ↥(A*(U ⊓ V)) ≤
-      finrank k ↥(A*U) + finrank k ↥(A*V) := by
-  have h₁ := Module.Finite.iff_fg.mpr (hf.mul hu)
-  have h₂ := Module.Finite.iff_fg.mpr (hf.mul hv)
-  have hs : A*(U ⊓ V) ≤ A*U ⊓ A*V := by
-    apply le_inf <;> apply mul_le.mpr
-    · exact fun _ ha _ h => mul_mem_mul ha h.1
-    · exact fun _ ha _ h => mul_mem_mul ha h.2
-  rw [Submodule.mul_sup,← finrank_sup_add_finrank_inf_eq (A*U) (A*V)]
-  exact Nat.add_le_add_left (finrank_mono hs) _
-end Iris71.Height
 end
 end

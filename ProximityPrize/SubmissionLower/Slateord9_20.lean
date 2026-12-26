@@ -1,21 +1,93 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord9_20 : List Node := [⟨182,1032733⟩,⟨246,1069962⟩,⟨330,1132838⟩,⟨449,1233000⟩,⟨613,1379611⟩,⟨825,1575033⟩,⟨882,1579825⟩,⟨948,1599083⟩,⟨1035,1638572⟩,⟨1143,1702003⟩,⟨1257,1779974⟩,⟨1398,1886319⟩,⟨1567,2022923⟩,⟨1745,2173631⟩,⟨1958,2359839⟩,⟨2235,2608047⟩,⟨2557,2901907⟩,⟨2961,3275507⟩,⟨3491,3770514⟩,⟨4350,4579200⟩]
-theorem card_ord9_20 : Card 20 9 7125 2900 21375 43 102131726941652597 := by
-  have hp : pageMix 20 9 7125 2900 21375 43 134 1019642 ns_ord9_20=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- TripleHigh
+import ProximityPrize.SubmissionLower.Slateord9_21
+import ProximityPrize.SubmissionLower.Slateord9_18
+import ProximityPrize.SubmissionLower.Arc182
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 420000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
 
-private theorem pass_ord9_20_0 : Coverage 20 9 7125 2900 2900 2900 9 9 21375 43 102131726941652597 2621420 5173369 0 9 :=
-  agree (xs:=[⟨6646,82,3017511,89667329075398,0⟩,⟨6678,79,3203799,92382957723859,0⟩,⟨6715,77,3371783,94858543756983,0⟩,⟨6761,76,3522759,97116185236011,0⟩,⟨6782,74,3667911,99251938409548,0⟩,⟨6841,74,3808246,101368874584893,0⟩,⟨6877,73,3947133,103433842890477,0⟩,⟨6910,72,4082495,105453277950080,0⟩,⟨6917,70,4216416,107417532453055,0⟩,⟨6945,69,4348683,109387620260301,0⟩,⟨6997,69,4481203,111378458070431,0⟩,⟨7023,68,4614054,113353249987258,0⟩,⟨7046,67,4742942,115272582231019,0⟩,⟨7095,67,4871489,117209622041332,0⟩,⟨7087,65,4998920,119081492151296,0⟩,⟨7134,65,5125957,120991202322294,0⟩,⟨6542,43,5173368,122866699449090,0⟩]) (by decide +kernel)
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
-theorem plan_ord9_20 : PlanB 20 9 :=
-  ⟨7125,2900,21375,43,102131726941652597,card_ord9_20,pass_ord9_20_0⟩
-end Aster71.Bevel
+namespace Triple
+local notation "pd" => MvPolynomial.pderiv
+
+
+variable [CharP k 2130706433]
+
+theorem twice_ne (ht : Clipped.endWeight H=2) :
+    pd 3 (pd 3 H) ≠ 0 := by
+  rw [Clipped.endWeight_eq] at ht
+  have hx : ∃ x ∈ H.support, 1 < x 3 := by
+    by_contra! h
+    have := (degreeOf_le_iff.mpr h : H.degreeOf 3 ≤ 1)
+    omega
+  obtain ⟨x,hx,h⟩ := hx
+  have h₂ := (le_degreeOf_of_mem_support 3 hx).trans ht.le
+  obtain ⟨y,rfl⟩ := lower_term (show 0<x 3 by omega)
+  simp only [Finsupp.add_apply,Finsupp.single_eq_same] at h h₂
+  obtain ⟨z,rfl⟩ := lower_term (show 0<y 3 by omega)
+  simp only [Finsupp.add_apply,Finsupp.single_eq_same] at h₂
+  have hz : z 3=0 := by omega
+  intro he
+  have hzero := congrArg (fun f : Form k => f.coeff z) he
+  have hunit : (1:Polynomial k)+1 ≠ 0 := by
+    have h₀ : (2:k)≠0 := by
+      exact_mod_cast (CharP.cast_eq_zero_iff k 2130706433 2).not.mpr (by decide)
+    rw [one_add_one_eq_two,←map_ofNat (Polynomial.C (R:=k))]
+    exact Polynomial.C_ne_zero.mpr h₀
+  simp only [coeff_pderiv,Finsupp.add_apply,Finsupp.single_eq_same,hz,zero_add,Nat.cast_one,
+    Nat.cast_zero,mul_one] at hzero
+  exact mul_ne_zero (mem_support_iff.mp hx) hunit hzero
+
+theorem twice_height (hn : pd 3 (pd 3 H) ≠ 0) (d : ℕ) :
+    altitude d (pd 3 (pd 3 H))+2*d ≤ altitude d H := by
+  have hn' : pd 3 H≠0 := fun he => hn (by rw [he,map_zero])
+  have := partial_height 3 hn d
+  have := partial_height 3 hn' d
+  omega
+
+variable {ι : Type} [Fintype ι] {pin msg : ι → k} {μ : ι → ℕ}
+
+theorem twice_high (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
+    (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hu : Raw.index H=6) (ht : Clipped.endWeight H=2) (hz : crest H=0)
+    (hd : (pd 3 (pd 3 H)).totalDegree=n) (hl : 8≤n) (hr : n≤9) (d : ℕ) :
+    262144 + d*(n+2) ≤ (∑ i,(n-μ i)) + altitude d H := by
+  have hn := twice_ne ht
+  obtain ⟨x,hx,he⟩ := (pd 3 (pd 3 H)).support.exists_mem_eq_sup (support_nonempty.mpr hn)
+    (fun y => y.degree)
+  have hx' : x.degree=n := he.symm.trans hd
+  let v := fun i => if n ≤ μ i then 1 else (0:ℕ)
+  have hv : 262144 ≤ (∑ i,(n-μ i)) + ∑ i,v i := by
+    have he : 262144 = ∑ _i : ι,(1:ℕ) := by simp [hc]
+    rw [←sum_add_distrib,he]
+    exact sum_le_sum (fun i _ => by unfold v;split <;> omega)
+  have bound := roots_bound (J:=univ) (μ:=v) hi (mem_support_iff.mp hx) (fun i _ => by
+    unfold v
+    split
+    next hii =>
+      apply line_coeff.mp _ x
+      rw [pow_one]
+      exact crest_flat (hp i).divides hii (by omega) (by omega) hu.le hz hd.le
+    rw [pow_zero];exact one_dvd _)
+  have he' := Raw.ceiling d _ x hx
+  rw [hx'] at he'
+  have hs := twice_height hn d
+  rw [mul_add,mul_comm d 2]
+  omega
+
+end Triple
+end Aster71.Contact
+end

@@ -1,21 +1,117 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
+-- TiltReserve
+import ProximityPrize.SubmissionLower.Slateord6_19
+import ProximityPrize.SubmissionLower.BevelShadow
+import ProximityPrize.SubmissionLower.Arc024
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
 namespace Aster71.Bevel
-open Swell
-private def ns_ord8_17 : List Node := [⟨119,622194⟩,⟨168,640722⟩,⟨231,670824⟩,⟨313,715457⟩,⟨403,769062⟩,⟨445,771915⟩,⟨494,783610⟩,⟨545,802541⟩,⟨600,828688⟩,⟨668,867092⟩,⟨740,913139⟩,⟨829,975586⟩,⟨922,1045553⟩,⟨1021,1123859⟩,⟨1140,1221765⟩,⟨1266,1328695⟩,⟨1381,1429184⟩,⟨1701,1732836⟩,⟨2158,2167566⟩,⟨2957,2928964⟩]
-theorem card_ord8_17 : Card 17 8 5404 2218 16000 60 23507096433667634 := by
-  have hp : pageMix 17 8 5404 2218 16000 60 83 615115 ns_ord8_17=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+variable {ξ χ : ℕ}
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
 
-private theorem pass_ord8_17_0 : Coverage 17 8 5404 2218 2218 2218 8 8 16000 60 23507096433667634 2228207 4459801 0 8 :=
-  agree (xs:=[⟨5006,71,2549876,26190935964376,0⟩,⟨5045,69,2723471,27057221955560,0⟩,⟨5069,67,2867927,27778623861416,0⟩,⟨5106,66,3009953,28493513537884,0⟩,⟨5137,65,3140066,29151839397654,0⟩,⟨5165,64,3265948,29786385825512,0⟩,⟨5192,63,3392977,30424951681240,0⟩,⟨5217,62,3518375,31055813330922,0⟩,⟨5239,61,3639187,31665801464173,0⟩,⟨5281,61,3760033,32282849693797,0⟩,⟨5300,60,3878014,32876921668738,0⟩,⟨5338,60,3989143,33448138802772,0⟩,⟨5373,60,4091499,33978566909470,0⟩,⟨5402,60,4176308,34423499206912,0⟩,⟨5426,60,4246495,34793393827501,0⟩,⟨5446,60,4304985,35102782305516,0⟩,⟨5462,60,4351776,35351032554442,0⟩,⟨5474,60,4386870,35537647479763,0⟩,⟨5484,60,4416114,35693437490300,0⟩,⟨5491,60,4436585,35802639734370,0⟩,⟨5497,60,4454132,35896339002122,0⟩,⟨5501,60,4459800,35958854919598,0⟩]) (by decide +kernel)
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
-theorem plan_ord8_17 : PlanB 17 8 :=
-  ⟨5404,2218,16000,60,23507096433667634,card_ord8_17,pass_ord8_17_0⟩
+
+
+variable {L₀ L₁ t₀ : ℕ}
+variable {ι : Type} {pin msg : ι → k}
+
+variable {μ : ι → ℕ}
+
+def Balance [Fintype ι] (L : ℕ) (μ : ι → ℕ) :=
+  ∀ M, M*178382 ≤ (∑ i, (M-μ i)) + L
+
+theorem unmarked [CharP k 2130706433] [Fintype ι] (hi : Function.Injective pin)
+    {P : Polynomial k} (hp : P.natDegree ≤ d) {J : Finset ι}
+    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178382)
+    (hμ : ∀ i, Precision (pin i) (msg i) H (μ i))
+    (hn : eval (state P) H ≠ 0) : Balance (altitude d H) μ := by
+  have hr := (roots_bound (J:=J) (μ:=μ) hi hn
+    (fun i h => read_order (hs i h) (hμ i).divides)).trans (read_degree hp H)
+  intro M
+  have h := sum_shortfall J μ 1 M
+  rw [hc,one_mul] at h
+  simp only [one_mul] at h
+  exact h.trans (Nat.add_le_add (sum_le_univ_sum_of_nonneg (fun _ => Nat.zero_le _)) hr)
+
+
+def payAt (m e ξ j : ℕ) := Sprig.supplement (m-ξ) e (5*ξ) j
+
+theorem payAt_le (ht : 5*ξ≤e) (m j : ℕ) : payAt m e ξ j ≤ m := by
+  unfold payAt Sprig.supplement
+  have := Nat.mul_le_mul ht (Nat.sub_le j 9)
+  omega
+
+structure Savings [Fintype ι] (χ b u L h L₁ x y : ℕ) (μ : ι → ℕ) : Prop where
+  base : Balance L μ
+  floor : ∀ M,7≤M → M≤8 → b≤M+2 →
+    (if M=7 then 1285123+3*h else 1441783+9*h) ≤ (∑ i,(M-μ i)) + L
+  high : b=12 → 16≤L₁ → x<y → 262144+11*131071 ≤ (∑ i,(9-μ i)) + L
+  pivot : b=12 → 15≤L₁ → x<y → 1620163+9*h ≤ (∑ i,(9-μ i)) + L
+  flat : b=11 → χ=1 → 1572854 ≤ (∑ i,(8-μ i)) + L ∨
+    1678340 ≤ (∑ i,(9-μ i)) + L
+
+def Pays (χ b u L h L₁ x y M v V r : ℕ) :=
+  ∀ {ι : Type} [Fintype ι] {μ : ι → ℕ}, Savings χ b u L h L₁ x y μ →
+    262144*r ≤ v*(∑ i,(M-μ i))+V*(∑ i,(8-μ i))
+
+structure Sliding (χ ξ b u a w z q₀ L₀ t₀ r₀ L₁ m e δ L h : ℕ) : Prop where
+  limit : 5*ξ≤e
+  size : b ≤ a
+  width : u ≤ w
+  cap : t₀ ≤ z
+  joint : r₀≤q₀
+  sloped : L₁≤L₀
+  high : ∃ n,m ≤ n ∧ DoubleCut.BalancedC (a-b) (w-u) (z-t₀) (q₀-r₀) n
+  localFee : ∃ M v V r, Pays χ b u L h L₁ (L₀-L₁) (a-b+(w-u)) M v V r ∧
+    ∀ j ≤ b+u,
+    bill a w z q₀ L₀ (payAt m e ξ j) + v*(M-j) + V*(8-j) ≤ δ + r +
+      bill (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) (payAt m e ξ j-j)
+
+variable [Fintype ι] {δ L Ht : ℕ}
+theorem reserve_sliding [CharP k 2130706433] (h : Sliding χ ξ H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ L Ht)
+    (bal : Savings χ H.totalDegree (Raw.index H) L Ht L₁ (L₀-L₁) (a-H.totalDegree+(w-Raw.index H)) μ)
+    (hh : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁) (hH : Raw.Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hc : Fintype.card ι=262144) (d n : ℕ) :
+    volume a w z q₀ L₀ d n ≤ 262144*δ+finrank k (reserveC pin msg (fun i => payAt m e ξ (μ i)) H a w z q₀ L₀ d n) := by
+  let f (i : ι) := modTestC H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (payAt m e ξ (μ i))
+  let T (i : ι) := Image (pin i) (payAt m e ξ (μ i)) ⧸ shadowC H (pin i) (msg i)
+    (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (payAt m e ξ (μ i))
+  let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
+  let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
+  have ht := simultaneous (V:=stock k a w z q₀ L₀ d n)
+    (W:=reserveC pin msg (fun i => payAt m e ξ (μ i)) H a w z q₀ L₀ d n) (P:=T) f (by
+      intro F hF hh
+      refine in_reserveC.mpr ⟨hF,fun i => ?_⟩
+      obtain ⟨G,_,hg⟩ := modTest_zeroC.mp (hh i)
+      exact ⟨G,hg⟩)
+  rw [stock_dim] at ht
+  refine ht.trans (Nat.add_le_add_right ?_ _)
+  obtain ⟨M,v,V,r,cap,fee⟩ := h.localFee
+  obtain ⟨u,hu,hb⟩ := h.high
+  have hf (i : ι) : finrank k ((stock k a w z q₀ L₀ d n).map (f i)) +
+      (v*(M-μ i)+V*(8-μ i)) ≤ δ+r := by
+    have hv := payAt_le h.limit m (μ i)
+    have hh' := modTest_boundC (H:=H) hh
+      h.size h.width h.cap h.joint h.sloped (hp i) hb (show payAt m e ξ (μ i)-μ i ≤ u by omega)
+      (stock k a w z q₀ L₀ d n) stock_le
+    have hl := fee (μ i) (contact_bound hH (hp i).divides)
+    unfold f
+    omega
+  have hsum := sum_le_sum (s:=univ) (fun i _ => hf i)
+  rw [sum_add_distrib,sum_add_distrib,←mul_sum,←mul_sum,sum_const,card_univ,hc,smul_eq_mul,mul_add] at hsum
+  have bound := cap bal
+  exact Nat.le_of_add_le_add_right ((Nat.add_le_add_left bound _).trans hsum)
+
 end Aster71.Bevel
+end

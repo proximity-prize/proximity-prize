@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.HingeGross
+import ProximityPrize.SubmissionLower.HingeFrame
 import ProximityPrize.SubmissionLower.JointReduce
 import ProximityPrize.SubmissionLower.CroppedDifference
 

@@ -1,50 +1,186 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_crop6_6 : List Node := [⟨197,1374077⟩,⟨234,1380367⟩,⟨284,1394692⟩,⟨344,1417154⟩,⟨414,1447801⟩,⟨492,1485621⟩,⟨578,1530481⟩,⟨671,1581832⟩,⟨772,1640309⟩,⟨879,1704877⟩,⟨899,1717280⟩,⟨992,1724056⟩,⟨1111,1752944⟩,⟨1236,1801055⟩,⟨1366,1865097⟩,⟨1502,1943377⟩,⟨1643,2033677⟩,⟨1790,2135360⟩,⟨1941,2245995⟩,⟨2097,2365435⟩,⟨2258,2493036⟩,⟨2423,2627455⟩,⟨2594,2769904⟩,⟨2768,2917523⟩,⟨2947,3071692⟩,⟨3131,3232184⟩,⟨3318,3397037⟩,⟨3510,3567832⟩,⟨3705,3742638⟩,⟨3905,3923118⟩,⟨4109,4108269⟩,⟨4317,4297997⟩,⟨4528,4491302⟩,⟨4744,4689947⟩,⟨4963,4892033⟩,⟨5185,5097498⟩,⟨5412,5308148⟩,⟨5642,5522087⟩,⟨5876,5740208⟩,⟨6113,5961543⟩,⟨6353,6186062⟩,⟨6597,6414673⟩,⟨6845,6647354⟩,⟨7096,6884241⟩,⟨7350,7126745⟩,⟨7608,7373072⟩,⟨7869,7622268⟩,⟨8133,7874332⟩,⟨8400,8129265⟩]
-theorem card_crop6_6 : CardC 6 6 23016 8400 1362 112778 288 2307126256977519931 := by
-  have hp : pageMix 6 6 23016 8400 112778 288 178 1373081 ns_crop6_6=true := by decide +kernel
-  exact cardC hp (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+-- B215U93
+import ProximityPrize.SubmissionLower.ScaledMarch
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 14000
+noncomputable section
+namespace Aster71.Tests
+open Aster71.Layers
+def ridgeSmallB215U93 : List (ℕ × List RidgeBand) := [
+  (2000,[⟨134,255681486900,243169624266,1181496762451,9866,10000,30⟩,
+    ⟨298,255681486900,243169624266,559156715071,9702,10134,10⟩,
+    ⟨1173,255681486900,243169624266,338513145499,8827,10298,3⟩,
+    ⟨2000,255681486900,243169624266,305728937434,8000,11173,2⟩])]
+theorem acceptedSmallB215U93 : ridgeCover 100608352902476340553763291 10791222977092038588192015
+  501111600780 255681486900 1728168120354469 180457200000000000000 5769155410 6698 0 2000 ridgeSmallB215U93 := by decide +kernel
 
-private theorem pass_crop6_6_0 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 786426 842386 0 6 :=
-  agree (xs:=[⟨18839,382,842385,3739167471374508,0⟩]) (by decide +kernel)
+def ridgeLargeB215U93 : List (ℕ × List RidgeBand) := [
+  (2761,[⟨2761,247045173717,0,1498231437046,10000,12000,40⟩]),
+  (4236,[⟨4236,242431424371,0,1149541465285,10000,12761,29⟩]),
+  (7584,[⟨7584,231958995347,0,794992813845,10000,14236,18⟩]),
+  (15420,[⟨15420,207448256448,0,488965165697,10000,17584,9⟩]),
+  (24000,[⟨24000,180610311100,0,305728937433,10000,25420,4⟩])]
+theorem acceptedLargeB215U93 : ridgeCover 100608352902476340553763291 10791222977092038588192015
+  501111600780 255681486900 1729610510122006 180457200000000000000 5769155410 6698 2000 24000 ridgeLargeB215U93 := by decide +kernel
 
-private theorem pass_crop6_6_1 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 842386 857594 0 0 :=
-  agree (xs:=[⟨18928,379,857593,3787000291286271,2520⟩]) (by decide +kernel)
+end Aster71.Tests
+end
 
-private theorem pass_crop6_6_2 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 842386 857594 1 1 :=
-  agree (xs:=[⟨18938,378,857593,3794774195283146,2520⟩]) (by decide +kernel)
+section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 3800000
+set_option maxRecDepth 42000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Layers
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+variable {E J : Type} [Field E]
+  {H F G D : MvPolynomial Coord E} {x : Coord → E}
+  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
+  {b u i j m n a w q r t z : ℕ}
+  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
+  {A C : ℚ}
+variable {l a₀ w₀ : ℕ} {f τ Y₀ ε κ : ℚ} {v : J → ℕ}
+open Aster71.Tests
+def B215U93Error (S : Finset J) (e : J → ℕ) : ℚ :=
+  if meanExtra S e ≤ 2000/10000 then 2140352027689 else 3582741795226
 
-private theorem pass_crop6_6_3 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 842386 857594 2 2 :=
-  agree (xs:=[⟨18957,378,857593,3804540644005221,2520⟩]) (by decide +kernel)
+theorem B215U93_charge :
+    costM 215 93 (originRate 215 93) 1440003 630003 = 1726027768326780 ∧
+    costM 215 93 (originRate 215 93) 215 93 = 255681486900 ∧
+    costH 215 93 (originRate 215 93) = 501111600780 := by
+  norm_num [costM,costH,originRate,vRate]
 
-private theorem pass_crop6_6_4 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 842386 857594 3 3 :=
-  agree (xs:=[⟨18970,377,857593,3813836581920013,2520⟩]) (by decide +kernel)
+theorem B215U93_mass (hs : S.Nonempty) (hn : S.card = 250635000000000000)
+    (hu : meanExtra S e ≤ 2000/10000) :
+    ((∑ x ∈ S,e x:ℕ):ℚ) ≤ 300762000000000000 := by
+  unfold meanExtra at hu
+  rw [sum_sub_distrib,sum_const,nsmul_eq_mul,hn] at hu
+  rw [Nat.cast_sum]
+  norm_num at hu
+  linarith
 
-private theorem pass_crop6_6_5 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 842386 857594 4 4 :=
-  agree (xs:=[⟨18986,376,857593,3824642529045358,2520⟩]) (by decide +kernel)
+theorem B215U93_margin (ht : Tested B H 215 93 l S y e 5769155410 255681486900)
+    (hg : Gauge B 215 93 l (originRate 215 93))
+    (hs : S.Nonempty) (hn : S.card = 250635000000000000) :
+    ExactMargin B 215 93 l 1440000 630000 S e 5769155410 (B215U93Error S e) := by
+  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr hg.speed.pos
+  refine ⟨by unfold B215U93Error;split <;> norm_num,630003/181,by norm_num,?_,?_,?_⟩
+  · rw [div_mul_eq_mul_div,le_div_iff₀ hl]
+    have he := hg.hor
+    norm_num [originRate,vRate] at he ⊢
+    linarith only [he,hl]
+  · rw [hg.vert,Nat.cast_mul,←mul_assoc,div_mul_cancel₀ _ hl.ne']
+    norm_num [vRate]
+  rw [hg.mixed_eq,B215U93_charge.1]
+  unfold B215U93Error
+  split
+  · rename_i hu
+    have hm := B215U93_mass hs hn hu
+    linarith only [hm]
+  have hx := ht.total_min
+  rw [hn] at hx
+  have hy := hx.trans (mul_le_mul_of_nonneg_left (min_le_right _ _) (by positivity))
+  linarith only [hy]
 
-private theorem pass_crop6_6_6 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 842386 857594 5 5 :=
-  agree (xs:=[⟨19002,375,857593,3835477824197598,2520⟩]) (by decide +kernel)
+theorem B215U93_occ : occupancy 1440000 630000 215 93 0 0 0 1440000 = 10791222977092038588192015 := by
+  rw [←occI_eq (by decide) (by decide) (by decide) (by decide)]
+  decide +kernel
 
-private theorem pass_crop6_6_7 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 842386 857594 6 6 :=
-  agree (xs:=[⟨19026,375,857593,3847836052569806,2520⟩]) (by decide +kernel)
+theorem B215U93_bill {w : J → ℕ}
+    (hs : S.Nonempty) (hw : ∀ x ∈ S,1 ≤ w x ∧ w x ≤ 215)
+    (hb : ((180457200000000000000:ℚ)/5769155410)*(∑ x ∈ S,((w x:ℚ)-1)*w x) ≤ S.card*255681486900) :
+    (10791222977092038588192015:ℚ) +
+      largeBill 501111600780 255681486900 0 (1726027768326780+B215U93Error S w)
+        (180457200000000000000/5769155410) 6698 S w < 100608352902476340553763291 := by
+  have hm := mean_bounds hs hw (by positivity) hb
+  unfold B215U93Error
+  split
+  · rename_i small
+    have he := ridgeCover.sound acceptedSmallB215U93 (by decide +kernel) (by decide) (by decide) (by decide)
+      hs hw (by push_cast;exact hb) (by simpa using hm.1) (by simpa using small)
+      (Or.inl (by decide +kernel)) 0
+    norm_num at he ⊢
+    exact he
+  rename_i large
+  have hq : meanExtra S w ≤ (24000:ℚ)/10000 := by linarith only [hm.2]
+  have he := ridgeCover.sound acceptedLargeB215U93 (by decide +kernel) (by decide) (by decide) (by decide)
+    hs hw (by push_cast;exact hb) (by push_cast;linarith only [large]) (by simpa using hq)
+    (Or.inl (by decide +kernel)) 0
+  norm_num at he ⊢
+  exact he
 
-private theorem pass_crop6_6_8 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 857594 1380317 0 6 :=
-  agree (xs:=[⟨18872,371,895467,3782463586934689,0⟩,⟨18976,371,945340,3834040683071082,0⟩,⟨19056,371,983704,3874028137801342,0⟩,⟨19106,371,1007682,3899129049566848,0⟩,⟨19133,371,1020629,3912718235196534,0⟩,⟨19148,371,1027823,3920278279445522,0⟩,⟨19103,361,1035347,3927845813960949,0⟩,⟨19125,361,1046188,3938958401393324,0⟩,⟨19155,361,1060972,3954137841973979,0⟩,⟨19192,361,1079206,3972900264133860,0⟩,⟨19236,361,1100889,3995271321209722,0⟩,⟨19283,361,1124050,4019239606629058,0⟩,⟨19326,361,1145240,4041317244446228,0⟩,⟨19363,361,1163474,4060363423490048,0⟩,⟨19393,361,1178258,4075839570473885,0⟩,⟨19417,361,1190085,4088241920156878,0⟩,⟨19436,361,1199448,4098073938163241,0⟩,⟨19436,359,1206374,4105326203287934,0⟩,⟨19395,351,1214089,4113103655288132,0⟩,⟨19414,351,1223718,4122965728819015,0⟩,⟨19437,351,1235374,4134919911732806,0⟩,⟨19464,351,1249058,4148975248267362,0⟩,⟨19494,351,1264262,4164642486851150,0⟩,⟨19525,351,1279972,4180915390931947,0⟩,⟨19556,351,1295683,4197220084046343,0⟩,⟨19586,351,1310887,4213029027358538,0⟩,⟨19622,352,1325232,4228020423968527,0⟩,⟨19649,352,1338877,4242232544298714,0⟩,⟨19674,352,1351511,4255412974569878,0⟩,⟨19696,352,1362629,4267028474900261,0⟩,⟨19715,352,1372231,4277092165252938,0⟩,⟨19731,352,1380316,4285599228095842,0⟩]) (by decide +kernel)
+end Aster71.Layers
+end
 
-private theorem pass_crop6_6_9 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 1380317 1721685 0 6 :=
-  agree (xs:=[⟨19664,342,1387092,4292517370441263,0⟩,⟨19679,342,1394894,4300506690957420,0⟩,⟨19696,342,1403735,4309570115286095,0⟩,⟨19716,342,1414137,4320245006128495,0⟩,⟨19738,342,1425579,4332002396759690,0⟩,⟨19762,342,1438061,4344846547110410,0⟩,⟨19788,342,1451584,4358782090909015,0⟩,⟨19815,342,1465626,4373343839775529,0⟩,⟨19841,342,1479149,4387398225783082,0⟩,⟨19866,342,1492151,4400932901964938,0⟩,⟨19890,342,1504633,4413945380467181,0⟩,⟨19913,342,1516595,4426433279728315,0⟩,⟨19943,343,1527607,4437981202948588,0⟩,⟨19963,343,1537978,4448810130125098,0⟩,⟨19981,343,1547313,4458567074623927,0⟩,⟨19997,343,1555610,4467274034359472,0⟩,⟨20002,342,1562884,4474917814594247,0⟩,⟨19935,333,1570487,4482567924004660,0⟩,⟨19951,333,1579033,4491318647035534,0⟩,⟨19969,333,1588647,4501173067195001,0⟩,⟨19988,333,1598795,4511586261127684,0⟩,⟨20008,333,1609477,4522604564344882,0⟩,⟨20029,333,1620693,4534208551465526,0⟩,⟨20060,334,1632222,4546197071998334,0⟩,⟨20082,334,1643937,4558313290143446,0⟩,⟨20104,334,1655653,4570444940279080,0⟩,⟨20127,334,1667901,4583144497059001,0⟩,⟨20149,334,1679616,4595307620205157,0⟩,⟨20171,334,1691331,4607486084429937,0⟩,⟨20192,334,1702514,4619183974462553,0⟩,⟨20211,334,1712632,4629789235800876,0⟩,⟨20228,334,1721684,4639287980582093,0⟩]) (by decide +kernel)
+end
 
-private theorem pass_crop6_6_10 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 1721685 2021799 0 6 :=
-  agree (xs:=[⟨20244,334,1730205,4648236440712009,0⟩,⟨20248,333,1737663,4656073067516402,0⟩,⟨20180,325,1744256,4662795165061825,0⟩,⟨20194,325,1751917,4670643425535219,0⟩,⟨20209,325,1760125,4679059214680316,0⟩,⟨20225,325,1768880,4688043957224268,0⟩,⟨20243,325,1778730,4698161526460545,0⟩,⟨20262,325,1789127,4708852345736673,0⟩,⟨20282,325,1800072,4720118203155113,0⟩,⟨20303,325,1811563,4732015396390496,0⟩,⟨20324,325,1823055,4743947996388841,0⟩,⟨20344,325,1833999,4755325564801141,0⟩,⟨20364,325,1844943,4766715975094466,0⟩,⟨20394,326,1855523,4777770434116598,0⟩,⟨20413,326,1865888,4788545685432225,0⟩,⟨20432,326,1876253,4799332224412393,0⟩,⟨20450,326,1886073,4809561443212850,0⟩,⟨20467,326,1895347,4819276586841627,0⟩,⟨20483,326,1904076,4828445075086853,0⟩,⟨20497,326,1911713,4836474162883794,0⟩,⟨20488,324,1918829,4843935302850767,0⟩,⟨20423,317,1925645,4850827253615882,0⟩,⟨20437,317,1933499,4858873612153065,0⟩,⟨20452,317,1941914,4867501571824900,0⟩,⟨20468,317,1950889,4876712540231402,0⟩,⟨20485,317,1960426,4886508014728243,0⟩,⟨20503,317,1970524,4896898241431114,0⟩,⟨20521,317,1980621,4907361024337771,0⟩,⟨20539,317,1990719,4917834169720228,0⟩,⟨20557,317,2000817,4928317659146449,0⟩,⟨20587,318,2011173,4939096471077341,0⟩,⟨20606,318,2021798,4950109049908446,0⟩]) (by decide +kernel)
+section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 3800000
+set_option maxRecDepth 42000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Layers
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+variable {E J : Type} [Field E]
+  {H F G D : MvPolynomial Coord E} {x : Coord → E}
+  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
+  {b u i j m n a w q r t z : ℕ}
+  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
+  {A C : ℚ}
+variable {l a₀ w₀ : ℕ} {f τ Y₀ ε κ : ℚ} {v : J → ℕ}
 
-private theorem pass_crop6_6_11 : Coverage 6 6 23016 8400 1362 8400 2 6 112778 288 2307126256977519931 2021799 2140705 0 6 :=
-  agree (xs:=[⟨20625,318,2032423,4961132828149935,0⟩,⟨20643,318,2042489,4971586716937630,0⟩,⟨20661,318,2052555,4982060790153643,0⟩,⟨20678,318,2062062,4992020910254478,0⟩,⟨20694,318,2071010,5001403460104066,0⟩,⟨20709,318,2079398,5010206914568899,0⟩,⟨20723,318,2087227,5018429847689826,0⟩,⟨20724,317,2094501,5026070931968185,0⟩,⟨20388,288,2102020,5033128937688868,0⟩,⟨20407,288,2113748,5044313320539544,0⟩,⟨20435,288,2131032,5060816095231374,0⟩,⟨20477,288,2140704,5085615960013059,0⟩]) (by decide +kernel)
+variable {σ : ℚ} {P : ℕ → MvPolynomial Coord E → Prop} [Infinite E]
 
-theorem plan_crop6_6 : PlanC 6 6 :=
-  ⟨23016,8400,1362,112778,288,2307126256977519931,card_crop6_6,(Coverage.join pass_crop6_6_0 (Coverage.join (Coverage.stack (Coverage.stack pass_crop6_6_1 (Coverage.stack pass_crop6_6_2 pass_crop6_6_3)) (Coverage.stack (Coverage.stack pass_crop6_6_4 pass_crop6_6_5) (Coverage.stack pass_crop6_6_6 pass_crop6_6_7))) (Coverage.join (Coverage.join pass_crop6_6_8 pass_crop6_6_9) (Coverage.join pass_crop6_6_10 pass_crop6_6_11))))⟩
-end Aster71.Bevel
+theorem B215U93_deny (hσ : (100608352902476340553763291:ℚ) ≤ σ)
+    (hh : Supply T y 1440000 630000 1440000 P σ) (hp : Prior D T y 1440000 630000 0 0 0)
+    (hH : TypeCap H 215 93) (hi : 3 ∈ H.vars) (hd : pderiv 3 H ≠ 0)
+    (ha : Accessible (Ideal.span {H}))
+    (hS : S ⊆ T) (hn : S.card = 250635000000000000) (hS' : S.Nonempty)
+    (hD : ∀ x ∈ S,eval (y x) D ≠ 0)
+    (hX : ∀ x ∈ S,eval (y x) H = 0)
+    (hc : ∀ {B : Box Coord} {l : ℕ}, Band B H 215 93 (sRate 215 93) (vRate 93) l →
+      ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
+        B.Scene H S y e (5769155410/(l:ℚ)^2) (117200/(l:ℚ))) : False := by
+  obtain ⟨B,l,hg⟩ := origin_gauge (u:=93) (b:=215) (by decide) (by decide)
+  choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
+  have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
+  have hsum : 0 < ∑ x ∈ S,e x := sum_pos hv hS'
+  have ht : Tested B H 215 93 l S y e 5769155410 255681486900 :=
+    ⟨hH.model hg.toRoom,ha,hd,hg.speed.pos,by norm_num,
+      hc (hg.band hH hi) e (fun x _ => (he x).contact) hsum,fun x _ => he x,hv,
+      (hg.mixed_eq _ _).le.trans B215U93_charge.2.1.le⟩
+  have hw (x) (hx : x ∈ S) : 1 ≤ e x ∧ e x ≤ 215 := by
+    have hd := ht.model.degree
+    rw [hg.first,one_weight] at hd
+    exact ⟨hv x hx,(ht.orders x hx).upper.trans hd.le⟩
+  have h₀ : 0 < strength B l 215 93 := by
+    rw [hg.volume_eq,B215U93_charge.2.2];norm_num
+  have hx := hh.exact_account (L:=215) (by decide) le_rfl (by decide) ht hp hS hD
+    (B215U93_margin ht hg hS' hn) hS' h₀
+  have heq : density 5769155410 S.card = 180457200000000000000/5769155410 := by
+    rw [density,hn];norm_num
+  have hbud := ht.budget
+  rw [heq] at hbud
+  have hfinal := B215U93_bill hS' hw hbud
+  have hz : costM 215 93 (originRate 215 93) 0 0 = 0 := by simp [costM]
+  rw [B215U93_occ,center,hg.volume_eq,hg.mixed_eq,hg.mixed_eq,hg.mixed_eq,B215U93_charge.1,
+    B215U93_charge.2.1,B215U93_charge.2.2,hz,heq] at hx
+  rw [show depthBound 1440000 0 0 215 = 6698 by decide] at hx
+  norm_num at hx hfinal
+  exact hfinal.not_ge (hσ.trans hx)
+
+end Aster71.Layers
+end
+
+end

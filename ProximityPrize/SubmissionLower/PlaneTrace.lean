@@ -1,101 +1,153 @@
-import ProximityPrize.SubmissionLower.PlaneCurve
-set_option maxHeartbeats 900000
-set_option maxRecDepth 14000
+-- QuadLow
+import ProximityPrize.SubmissionLower.Reduction7101
+import ProximityPrize.SubmissionLower.Slateord9_20
+import ProximityPrize.SubmissionLower.Arc182
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 420000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71
-open MvPolynomial Finset Koala73.Geometry Koala73.Protocol
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
 open scoped Classical Pointwise
-
-variable {E F : Type} [Field E] [Field F]
-   {n m i j : ℕ}
-
-variable {k H : Type} [Field k] [Field H] [Algebra (Polynomial k) E]
-  [IsFractionRing (Polynomial k) E] [Algebra (Polynomial F) H]
-  [IsFractionRing (Polynomial F) H] {d : Derivation ℤ E E} {δ : Derivation ℤ H H} {v : F}
-local notation "ν" => algebraMap (Polynomial k) E
-local notation "κ" => algebraMap (Polynomial F) H
-
-variable {P Q : Polynomial F} {δ₀ : Derivation ℤ F F}
-
 local notation "Coord" => Fin 4
-variable {N g : ℕ} {φ : MvPolynomial Coord E →+* F} {ψ : MvPolynomial Coord E →+* H}
-  {M : Motion E Coord} {f : Family} {b : f.Basis} {ι : K →+* E} {u : E} {s y t : ℕ}
 
-variable {A B : Polynomial H} {χ : K →+* H} {z w : H}
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
-variable {r : Rate} {W : Coord → ℕ} {l : ℕ}
-
-variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
-  {κ₀ : K →+* k} {a e : ℚ}
-
-variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : ℕ}
-  [Infinite E]
-
-variable {U V : MvPolynomial Coord E}
-variable {L : MvPolynomial Coord E}
+namespace Triple
+local notation "pd" => MvPolynomial.pderiv
 
 
-theorem Trace.flat_rate [CharP E 2130706433]
-    (hjet : JetData f ι (ν Polynomial.X) d j₀ T 2 n)
-    (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
-    (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
-    (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 420)
-    (hp : G.IsPrime) (hd : dim G = 2) (htop : MvPolynomial.X 3 ∈ G)
-    (ht : Tangent ((planeMotion d R).differential d) G)
-    (h₁ : (planeMotion d R).Small B₀.S s) (h₂ : (planeMotion d R).Small B₀.T v₀)
-    (hreg : ∀ z ∈ T, (planeMotion d R).Regular d (j₀ z))
-    (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 209)
-    (hRk : ShortEq k R) (hact : active R 2) (hneq : ∀ z ∈ T, eval (j₀ z) (pderiv 2 R) ≠ 0)
-    (hcheck : (planeMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G) :
-    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (78750/(l:ℚ)) := by
-  have ho : MvPolynomial.X 3 ∉ Ideal.span {R} := Census.outside hpR (hact.silent (by decide))
-  have hg : affineDegree G ≤ 1610000 := by
-    refine (Trace.joint_degree hd hpR hR ho htop).trans ?_
-    rw [totalDegree_X,Nat.cast_one,mul_one]
-    exact_mod_cast (show R.totalDegree ≤ 1610000 by omega)
-  intro D hle hprime hdim
-  let U₁ := incident D T j₀
-  have hY : U₁ ⊆ T := incident_sub
-  have hj := hjet.sub hY (le_refl 2)
-  rw [←load_incident]
-  by_contra hex
-  have h : Trace B₀ D U₁ j₀ l s v₀ 78750 :=
-    ⟨hprime,hdim,he,hj.inj,fun z hz => (mem_incident.mp hz).2,by simpa using hex⟩
-  have hy : U₁.Nonempty := by
-    by_contra! hh
-    exact hex (load_unit hdim (by change (U₁.card:ℚ) ≤ _;rw [hh,card_empty,Nat.cast_zero];positivity))
-  obtain ⟨y,hy⟩ := hy
-  have hrd : pderiv 2 R ∉ D := fun h' => hneq y (hY hy)
-    (by rw [←aeval_eq_eval];exact h.sites y hy _ h')
-  have hreg' := fun z hz => hreg z (hY hz)
-  have hpd : pderiv 3 (MvPolynomial.X (R:=E) 3 : MvPolynomial Coord E) ∉ G := by
-    rw [pderiv_X_self]
-    exact hp.one_notMem
-  obtain ⟨hc,hc'⟩ := h.long hj rfl hreg' h₁ h₂ hr (by omega) hr.ceiling hs hv hs' hl hp hd hg hle
-    ht MvPolynomial.prime_X htop (by simp) (by simp) htop hpd hcheck
-  refine h.plane_closed hj (hle htop) (hle hR) hrd hreg' h₂ hc' hc
-    ⟨R,hle hR,hact,fun z hz => hneq _ (hY hz)⟩ hι hd' hchar hr hn hn'
-    he.index hl h3 he.second (by intro i;rwa [he.first,mul_one]) he.vertical hRk ?_
-  intro J hjp hjd hgen hcheck'
-  have hju := hgen _ (hle hR) hRk
-  have hjv := hgen _ (hle htop) (Plane.short_top k)
-  have hjdim := prime_second hpR hju ho hjv
-  by_contra! hdim'
-  have hj2 : dim J = 2 := by omega
-  have hjg : J ≤ G := by
-    intro F hF
-    obtain ⟨n',q,hq₂,he⟩ := Trace.clear_top (A:=1) (Z₀:=0) (by simp [active]) (by simp [active]) F
-    have hshift (I : Ideal (MvPolynomial Coord E)) (hI : MvPolynomial.X 3 ∈ I) : q-F ∈ I := by
-      apply Ideal.Quotient.eq.mp
-      simpa using he I (by simpa using hI)
-    have hm := Plane.divisible hjp hj2 hjv hpR hju hact (show q ∈ J from by
-      simpa using J.add_mem (hshift J hjv) hF) hq₂
-    have hqg : q ∈ G := (Ideal.span_singleton_le_iff_mem _).mpr hR hm
-    simpa using G.sub_mem hqg (hshift G htop)
-  exact hcheck (hjg hcheck')
+variable [CharP k 2130706433]
 
-end Aster71
+variable {ι : Type} [Fintype ι] {pin msg : ι → k} {μ : ι → ℕ}
+
+theorem fourth_high (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
+    (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hu : Raw.index H=6) (ht : Clipped.endWeight H=2) (hz : fourth H=0)
+    (hd : (pd 3 (pd 3 H)).totalDegree=n) (hl : 8≤n) (hr : n≤9) (d : ℕ) :
+    262144 + d*(n+2) ≤ (∑ i,(n-μ i)) + altitude d H := by
+  have hn := twice_ne ht
+  obtain ⟨x,hx,he⟩ := (pd 3 (pd 3 H)).support.exists_mem_eq_sup (support_nonempty.mpr hn)
+    (fun y => y.degree)
+  have hx' : x.degree=n := he.symm.trans hd
+  let v := fun i => if n ≤ μ i then 1 else (0:ℕ)
+  have hv : 262144 ≤ (∑ i,(n-μ i)) + ∑ i,v i := by
+    have he : 262144 = ∑ _i : ι,(1:ℕ) := by simp [hc]
+    rw [←sum_add_distrib,he]
+    exact sum_le_sum (fun i _ => by unfold v;split <;> omega)
+  have bound := roots_bound (J:=univ) (μ:=v) hi (mem_support_iff.mp hx) (fun i _ => by
+    unfold v
+    split
+    next hii =>
+      apply line_coeff.mp _ x
+      rw [pow_one]
+      exact fourth_flat (hp i).divides hii (by omega) (by omega) hu.le hz hd.le
+    rw [pow_zero];exact one_dvd _)
+  have he' := Raw.ceiling d _ x hx
+  rw [hx'] at he'
+  have hs := twice_height hn d
+  rw [mul_add,mul_comm d 2]
+  omega
+
+end Triple
+end Aster71.Contact
+end
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Swell
+
+open Finset
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
+
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
+
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
+
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+
+open Aster71.Contact.Triple
+
+
+local notation "pd" => MvPolynomial.pderiv
+
+theorem Trace.fourth_low_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H=6)
+    (ht : Clipped.endWeight H=2) (hz : fourth H=0)
+    (hl : (pd 3 (pd 3 H)).totalDegree ≤ 7)
+    (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) :
+    2*262144+5*178382+2*(131071+D.natDegree) ≤
+      (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
+  let F := pd 3 (pd 3 H)
+  have hn : F ≠ 0 := twice_ne ht
+  have hw : Raw.index F ≤ 0 := index_lo 3 (index_lo 3 hu.le)
+  have hd : ¬ H ∣ F := by
+    intro h
+    have := Raw.index_factor hn h
+    omega
+  obtain ⟨table⟩ := g.table
+  have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) F ≠ 0 := by
+    by_contra! he
+    exact hh.high.not_ge (regular_section hh.toRich table.toSetup
+      (full_box.mpr ⟨hl.trans (by decide : 7≤220),hw.trans (by decide : 0≤95)⟩)
+      hd (fun z hz _ _ => he z hz)).le
+  obtain ⟨z,hz',hne⟩ := hex
+  obtain ⟨J,hc,hs⟩ := chosen ρ fam hz'
+  have hdeg := read_degree (P:=(fam.g z).map ρ) ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz')) F
+  let v := fun i => if i ∈ J then μ i-2 else min (μ i-7) 2
+  have hroot (i : I) : localX (grid ρ i)^v i ∣ eval (state ((fam.g z).map ρ)) F := by
+    unfold v
+    split
+    next hi =>
+      apply read_order (hs i hi)
+      simpa only [Nat.sub_sub] using partial_drop (partial_drop (hp i).divides)
+    have hdiv : lineX (grid ρ i)^min (μ i-7) 2 ∣ F := by
+      by_cases h9 : 9 ≤ μ i
+      · rw [min_eq_right (by omega : 2≤μ i-7)]
+        exact twice_fourth (hp i).divides h9 hu.le hz hl
+      by_cases h8 : 8 ≤ μ i
+      · rw [show min (μ i-7) 2 = 1 by omega,pow_one]
+        exact fourth_flat (hp i).divides (by omega : 7≤μ i) (by omega) (by decide) hu.le hz hl
+      rw [show min (μ i-7) 2 = 0 by omega,pow_zero]
+      exact one_dvd _
+    obtain ⟨G,hG⟩ := hdiv
+    rw [hG,map_mul,map_pow,lineX,eval_C]
+    exact dvd_mul_right _ _
+  have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
+  have hsum : 2*262144+5*178382 ≤ (∑ i,(9-μ i)) + ∑ i,v i := by
+    have hu' : (∑ _ : I,(2:ℕ)) = 2*262144 := by simp [IRSProfile.card_index]
+    have hj : (∑ i : I, if i∈J then 5 else (0:ℕ)) = 5*178382 := by
+      rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc];decide
+    rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
+    exact sum_le_sum (fun i _ => by unfold v;split <;> omega)
+  have he : altitude (131071+D.natDegree) F + 2*(131071+D.natDegree) ≤
+      altitude (131071+D.natDegree) H := twice_height hn _
+  omega
+
+end Aster71.Swell
 end

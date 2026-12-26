@@ -1,21 +1,59 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord7_7 : List Node := [⟨117,637104⟩,⟨170,656632⟩,⟨242,691208⟩,⟨325,736751⟩,⟨414,789966⟩,⟨453,792242⟩,⟨497,801811⟩,⟨554,821949⟩,⟨614,850105⟩,⟨678,885896⟩,⟨758,936729⟩,⟨843,996127⟩,⟨932,1062632⟩,⟨1042,1149248⟩,⟨1158,1244426⟩,⟨1298,1363048⟩,⟨1447,1492531⟩,⟨1623,1648532⟩,⟨1831,1835911⟩,⟨2051,2036673⟩,⟨2630,2588861⟩,⟨3605,3519285⟩]
-theorem card_ord7_7 : Card 7 7 7980 3090 44299 86 56231208749421444 := by
-  have hp : pageMix 7 7 7980 3090 44299 86 82 631229 ns_ord7_7=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- SweepSmall
+import ProximityPrize.SubmissionLower.SurfaceSmall
+import ProximityPrize.SubmissionLower.Slateord7_8
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 950000
+set_option maxRecDepth 13500
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Trace
+open MvPolynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+variable {E : Type} [Field E] {P : Ideal (MvPolynomial Coord E)}
+  {F G : MvPolynomial Coord E} {s v l r : ℕ} {i : Coord} {w : Set Coord}
+  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
+  {B : Box Coord} {j : K → Coord → E} {T : Finset K}
 
-private theorem pass_ord7_7_0 : Coverage 7 7 7980 3090 3090 3090 7 7 44299 86 56231208749421444 917497 2497489 0 7 :=
-  agree (xs:=[⟨6795,135,1182031,75696118223939,0⟩,⟨6849,133,1272268,77529562824640,0⟩,⟨6880,129,1355411,79193321727416,0⟩,⟨6928,129,1421279,80564956832360,0⟩,⟨6948,126,1484063,81832542343904,0⟩,⟨6982,125,1544355,83068200669415,0⟩,⟨7020,125,1598155,84185143422841,0⟩,⟨7031,122,1654243,85309310717015,0⟩,⟨7070,122,1710806,86475444367810,0⟩,⟨7105,122,1761568,87530630556787,0⟩,⟨7109,119,1812737,88561479296694,0⟩,⟨7144,119,1864768,89628575900452,0⟩,⟨7178,119,1915312,90674074416679,0⟩,⟨7175,116,1961062,91604880531272,0⟩,⟨7207,116,2009853,92602573630876,0⟩,⟨7239,116,2058644,93605210753584,0⟩,⟨7270,116,2105910,94585803703690,0⟩,⟨7263,113,2151620,95509880590855,0⟩,⟨7293,113,2198565,96470068389880,0⟩,⟨7323,113,2245511,97437130464745,0⟩,⟨7338,112,2289481,98348362763134,0⟩,⟨7340,110,2334800,99263339203316,0⟩,⟨7368,110,2379800,100185787432662,0⟩,⟨7396,110,2424800,101115894315318,0⟩,⟨7423,110,2468193,102016317693306,0⟩,⟨7122,86,2497488,103188642552563,0⟩]) (by decide +kernel)
+theorem tangent_lower [CharP E 2130706433] (h : Trace B P T j l s v r)
+    (hc : Controlled B D T j s v) (hz : affineDegree P ≤ 40000)
+    (hs : 25 ≤ s) (hv : 25 ≤ v) (hf : 76990 ≤ r) (hl : l ≤ r)
+    (hj : Set.InjOn (fun z => j z 0) (T : Set K)) : Tangent D P := by
+  have hmany : 1 < T.card := by
+    by_contra! h'
+    apply h.excess
+    have he : 1 ≤ (r:ℚ)/l := by
+      rw [le_div_iff₀ (by exact_mod_cast h.speeds.pos),one_mul]
+      exact_mod_cast hl
+    exact load_unit h.dim_eq ((show (T.card:ℚ) ≤ 1 by exact_mod_cast h').trans he)
+  obtain ⟨x,hx,y,hy,hne⟩ := Finset.one_lt_card.mp hmany
+  have hm : j x 0 ≠ j y 0 := fun he => hne (hj hx hy he)
+  have hu : ∀ w : Finset Coord, ∀ g ∈ supported E (insert 0 (w:Set Coord)), g ∈ P → D g ∈ P := by
+    intro w
+    induction w using Finset.induction_on with
+    | empty =>
+      intro g hg hgp
+      rw [Finset.coe_empty,show insert (0:Coord) (∅ : Set Coord) = {0} by ext; simp] at hg
+      rw [base_vanish h.prime (h.sites _ hx) (h.sites _ hy) hm hg hgp,map_zero]
+      exact Ideal.zero_mem _
+    | @insert i w hi ih =>
+      rw [coe_insert,Set.insert_comm]
+      by_cases hed : i = 0
+      · subst i
+        simpa using ih
+      let u := insert (0:Coord) (w:Set Coord)
+      have hw₀ : (0:Coord) ∈ u := Set.mem_insert _ _
+      have hi' : i ∉ u := by simp [u,hi,hed]
+      obtain ⟨g,hg,hwg,hg₀,hdg⟩ := on_pair h.prime h.dim_eq (h.sites _ hx) hz hed
+      obtain ⟨f,hf',hfw,hfd,hfp⟩ :=
+        pair_rel h.prime (h.sites _ hx) (h.sites _ hy) hm hwg hg hg₀ hdg
+      have hd := h.impose hc hf' (k:=9600) (n:=2) (by omega) (by omega) (by omega)
+      have hh : f ∈ supported E (insert i u) :=
+        supported_mono (Set.insert_subset_insert (Set.singleton_subset_iff.mpr hw₀)) hfw
+      exact insert_variable h.prime ih hi' hh hf' hfp (hd 1 (by decide))
+  intro g hg
+  exact hu univ g (mem_supported.mpr (by simp)) hg
 
-theorem plan_ord7_7 : PlanB 7 7 :=
-  ⟨7980,3090,44299,86,56231208749421444,card_ord7_7,pass_ord7_7_0⟩
-end Aster71.Bevel
+end Aster71.Trace
+end

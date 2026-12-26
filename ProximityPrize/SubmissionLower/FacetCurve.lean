@@ -1,5 +1,9 @@
 import ProximityPrize.SubmissionLower.Arc118
-import ProximityPrize.SubmissionLower.FacetDeck
+import ProximityPrize.SubmissionLower.FacetToll
+
+set_option autoImplicit false
+
+section FacetCurve
 set_option autoImplicit false
 set_option Elab.async true
 set_option maxHeartbeats 480000
@@ -12,9 +16,9 @@ open scoped Classical
 variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
 variable {θ x y z x' y' z' R R' : ℚ}
 
--- In the second regime, split y / (2*k*(y-955*k)) into two convex terms.
+-- In the second regime, split y / (2*k*(y-983*k)) into two convex terms.
 def Turn (c m n t : ℕ) (x y z r : ℚ) :=
-  (m:ℚ)/((x+1)*r)+n/r+(t/(2*x*z)+(955/2:ℚ)*t/(y*z))<c
+  (m:ℚ)/((x+1)*r)+n/r+(t/(2*x*z)+(983/2:ℚ)*t/(y*z))<c
 
 theorem Turn.interpolate (h : 0≤θ) (h' : θ≤1)
     (hx : 0<x) (hx' : 0<x') (hy : 0<y) (hy' : 0<y') (hz : 0<z) (hz' : 0<z')
@@ -29,38 +33,38 @@ theorem Turn.interpolate (h : 0≤θ) (h' : θ≤1)
   rw [blend.self,mul_one,mul_one,mul_one] at hn
   have ht := fraction h h' (show 0<2*x by positivity) (show 0<2*x' by positivity)
     hz hz' (Nat.cast_nonneg t)
-  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(955/2:ℚ)*t by positivity)
+  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(983/2:ℚ)*t by positivity)
   have hs := add_le_add (add_le_add hm hn) (add_le_add ht hu)
   rw [hP,hT,blend.add,blend.add,blend.add] at hs
   exact hs.trans_lt (blend.lt h h' h₀ h₁)
 
-theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 955*i<j)
-    (h : cutTest c m n (t*j) (i+1) (j-955*i) (2*i*e) j=true) :
-    Turn c m n t i (j-955*i) e (j/955) := by
+theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 983*i<j)
+    (h : cutTest c m n (t*j) (i+1) (j-983*i) (2*i*e) j=true) :
+    Turn c m n t i (j-983*i) e (j/983) := by
   have hs := cut_sound (Nat.succ_pos i) (Nat.sub_pos_of_lt hj)
     (Nat.mul_pos (Nat.mul_pos (by decide : 0<2) hi) he) ((Nat.zero_le _).trans_lt hj) h
   have ha : (0:ℚ) < i := by exact_mod_cast hi
   have hb : (0:ℚ)<e := by exact_mod_cast he
-  have hc : (955:ℚ)*i<j := by exact_mod_cast hj
+  have hc : (983:ℚ)*i<j := by exact_mod_cast hj
   have hd := sub_pos.mpr hc
   unfold Cut at hs
   rw [Nat.cast_sub hj.le] at hs
   push_cast at hs
   unfold Turn
   refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hs
-  generalize hD : (j:ℚ)-955*i=D at hd ⊢
+  generalize hD : (j:ℚ)-983*i=D at hd ⊢
   field_simp
   rw [←hD]
   ring
 
 structure OfferF (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0<k
-  above : 955*k<y
-  cap : y≤955*l
+  above : 983*k<y
+  cap : y≤983*l
   gain : Cut (cash b u) (both b u a w l) (drift b u l)
-    (955*both b u a w l*47321) (k+1) (y-955*k) (1910*k) (y/955)
+    (983*both b u a w l*47311) (k+1) (y-983*k) (1966*k) (y/983)
   bend : Turn (cash b u) (both b u a w l) (drift b u l)
-    (both b u a w l*hazard u) k (y-955*k) e (y/955)
+    (both b u a w l*hazard u) k (y-983*k) e (y/983)
 
 theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : OfferF b u a w l e x y) (h₁ : OfferF b u a w l e x' y') :
@@ -74,18 +78,18 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht : 0<x+1 := by linarith only [hx]
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
-  have hY : blend θ (y/955) (y'/955)=blend θ y y'/955 := by unfold blend;ring
+  have hY : blend θ (y/983) (y'/983)=blend θ y y'/983 := by unfold blend;ring
   have hS : blend θ (x+1) (x'+1)=blend θ x x'+1 := by unfold blend;ring
-  have hD : blend θ (y-955*x) (y'-955*x') = blend θ y y'-955*blend θ x x' := by unfold blend;ring
+  have hD : blend θ (y-983*x) (y'-983*x') = blend θ y y'-983*blend θ x x' := by unfold blend;ring
   constructor
   · exact blend.pos h h' hx hx'
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
     rw [hD] at hd
     exact sub_pos.mp hd
   · exact (blend.mono h h' h₀.cap h₁.cap).trans_eq (blend.self ..)
-  · have hZ : blend θ (1910*x) (1910*x')=1910*blend θ x x' := by unfold blend;ring
+  · have hZ : blend θ (1966*x) (1966*x')=1966*blend θ x x' := by unfold blend;ring
     have hr := Cut.interpolate h h' ht ht' (sub_pos.mpr hy) (sub_pos.mpr hy')
-      (show 0<1910*x by positivity) (show 0<1910*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
+      (show 0<1966*x by positivity) (show 0<1966*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
     rwa [hZ,hY,hS,hD] at hr
   · have hr := Turn.interpolate h h' hx hx' (sub_pos.mpr hy) (sub_pos.mpr hy') hz hz (by positivity) (by positivity) h₀.bend h₁.bend
     rwa [hY,hD,blend.self] at hr
@@ -94,16 +98,16 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
 def nodeTestF (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
-  decide (0<k ∧ 955*k<y ∧ y≤955*l) &&
-    cutTest (cash b u) m n (955*m*47321) (k+1) (y-955*k) (1910*k) y &&
-    cutTest (cash b u) m n (m*hazard u*y) (k+1) (y-955*k) (2*k*e) y
+  decide (0<k ∧ 983*k<y ∧ y≤983*l) &&
+    cutTest (cash b u) m n (983*m*47311) (k+1) (y-983*k) (1966*k) y &&
+    cutTest (cash b u) m n (m*hazard u*y) (k+1) (y-983*k) (2*k*e) y
 
 theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
     OfferF b u a w l e k j := by
   simp only [nodeTestF,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨hk,ha,hb⟩,h₀⟩,h₁⟩ := h
   have hx := cut_sound (Nat.succ_pos k) (Nat.sub_pos_of_lt ha)
-    (Nat.mul_pos (by decide : 0<1910) hk) ((Nat.zero_le _).trans_lt ha) h₀
+    (Nat.mul_pos (by decide : 0<1966) hk) ((Nat.zero_le _).trans_lt ha) h₀
   rw [Nat.cast_succ,Nat.cast_sub ha.le] at hx
   push_cast at hx
   exact ⟨by exact_mod_cast hk,by exact_mod_cast ha,by exact_mod_cast hb,hx,turn_sound hk he ha h₁⟩
@@ -111,17 +115,17 @@ theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
 def SlashF (c m n k : ℕ) (μ τ : ℚ) :=
   (m:ℚ)/((k+1:ℚ)*τ)+n/τ+m/(μ*(2*k)*(τ-k))<c
 
-theorem slashF (hk : (0:ℚ)<k) (hp : 955*k<y) (he : 0<e)
-    (hc : Cut c m n (955*m*47321) (k+1:ℚ) (y-955*k) (1910*k) (y/955))
-    (hd : Turn c m n (m*t) (k:ℚ) (y-955*k) e (y/955)) :
-    SlashF c m n k (955/max 47321 ((t:ℚ)*y/e)) (y/955) := by
+theorem slashF (hk : (0:ℚ)<k) (hp : 983*k<y) (he : 0<e)
+    (hc : Cut c m n (983*m*47311) (k+1:ℚ) (y-983*k) (1966*k) (y/983))
+    (hd : Turn c m n (m*t) (k:ℚ) (y-983*k) e (y/983)) :
+    SlashF c m n k (983/max 47311 ((t:ℚ)*y/e)) (y/983) := by
   unfold Cut at hc
   unfold Turn at hd
   unfold SlashF
   have hh : 0<y := by linarith
   have hf := sub_pos.mpr hp
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/955-k=(y-955*k)/955 := by ring
+  have hR : y/983-k=(y-983*k)/983 := by ring
   rw [hR,max_def]
   split
   · rename_i h
@@ -140,16 +144,16 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 955*k<y) (he : 0<e)
     <;> ring
 
 theorem OfferF.slope (he : 0<e) (h : OfferF b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47321≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 955=κ*μ ∧
+    ∃ κ μ τ : ℚ,47311≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 983=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       SlashF (cash b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47321 ((hazard u:ℚ)*y/e)
-  have hk : 47321≤κ := le_max_left ..
+  let κ : ℚ := max 47311 ((hazard u:ℚ)*y/e)
+  have hk : 47311≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,955/κ,y/955,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,983/κ,y/983,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slashF h.step h.above he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -197,3 +201,157 @@ def SuitableF (b u a w l e q t r : ℕ) := ∃ (k:ℕ) (y:ℚ),
 
 end Aster71.Swell
 end
+end FacetCurve
+
+section FacetChain
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 480000
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 22000
+noncomputable section
+namespace Aster71.Swell
+open Finset
+open scoped Classical
+variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
+variable {x y : ℕ} {xs : List Node}
+
+theorem OfferF.segment (he : 0<e) (hi : i<j) (hx : x≤y) (hk : k≤j)
+    (h₀ : OfferF b u a w l e i x) (h₁ : OfferF b u a w l e j y) :
+    ∃ (s:ℕ) (z:ℚ),k≤s ∧ z<((x+(k-i)*(y-x)/(j-i):ℕ):ℚ)+1 ∧
+      OfferF b u a w l e s z := by
+  by_cases h : k≤ i
+  · refine ⟨i,x,h,?_,h₀⟩
+    rw [Nat.sub_eq_zero_of_le h,zero_mul,Nat.zero_div,Nat.add_zero]
+    linarith
+  have hp : 0<j-i := Nat.sub_pos_of_lt hi
+  let θ : ℚ := (k-i:ℕ)/(j-i:ℕ)
+  have hD : (0:ℚ)<(j-i:ℕ) := by exact_mod_cast hp
+  have ht : 0≤θ := by unfold θ;positivity
+  have ht' : θ≤1 := by
+    rw [show θ=((k-i:ℕ):ℚ)/(j-i:ℕ) from rfl,div_le_iff₀ hD,one_mul]
+    exact_mod_cast (Nat.sub_le_sub_right hk i)
+  have hI : blend θ i j = k := by
+    have hd : (0:ℚ)<(j:ℚ)-i := sub_pos.mpr (by exact_mod_cast hi)
+    unfold blend θ
+    rw [Nat.cast_sub (by omega : i≤k),Nat.cast_sub hi.le]
+    field_simp
+    ring
+  have hY : blend θ x y = (x:ℚ)+((k-i)*(y-x):ℕ)/(j-i:ℕ) := by
+    unfold blend θ
+    rw [Nat.cast_mul,Nat.cast_sub hx]
+    ring
+  refine ⟨k,blend θ x y,le_rfl,?_,hI ▸ OfferF.interpolate ht ht' he h₀ h₁⟩
+  rw [hY,Nat.cast_add,add_assoc]
+  exact add_lt_add_right (rounded _ _ hp) _
+
+def chainF (b u a w l e i x : ℕ) : List Node → Bool
+  | [] => decide (u*w/(6*radius u)≤ i)
+  | ⟨j,y⟩ :: xs => decide (i<j ∧ x≤y) && nodeTestF b u a w l e j y &&
+      chainF b u a w l e j y xs
+
+theorem march_soundF (he : 0<e) (hk : k≤u*w/(6*radius u))
+    (h : chainF b u a w l e i x xs=true) (ho : OfferF b u a w l e i x) :
+    ∃ (s:ℕ) (z:ℚ),k≤s ∧ z<(march k i x xs:ℚ)+1 ∧ OfferF b u a w l e s z := by
+  induction xs generalizing i x with
+  | nil =>
+    rw [chainF,decide_eq_true_eq] at h
+    exact ⟨i,x,hk.trans h,by rw [march];linarith,ho⟩
+  | cons p xs ih =>
+    rcases p with ⟨j,y⟩
+    rw [chainF,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
+    obtain ⟨⟨⟨hi,hx⟩,hj⟩,hh⟩ := h
+    rw [march]
+    split
+    · rename_i hkj
+      exact OfferF.segment he hi hx hkj ho (node_soundF he hj)
+    · exact ih hh (node_soundF he hj)
+
+theorem bdr_soundF (he : 0<e) (hq : q≤u) (ht : t≤w)
+    (h : chainF b u a w l e i x xs=true) (ho : nodeTestF b u a w l e i x=true) :
+    SuitableF b u a w l e q t (bdr u q i x xs t) := by
+  obtain ⟨s,z,hs,hz,hh⟩ := march_soundF he
+    (Nat.div_le_div_right (Nat.mul_le_mul hq ht)) h (node_soundF he ho)
+  have hr : 0<6*radius u := by unfold radius;split <;> decide
+  refine ⟨s,z,?_,hz,hh⟩
+  rw [Nat.mul_comm (6*radius u)]
+  exact (Nat.div_lt_iff_lt_mul hr).mp (Nat.lt_succ_of_le hs)
+
+
+def pageTestF (b u a w l e i x : ℕ) (xs : List Node) :=
+  decide (floorCash u≤cash b u ∧ b*a<2130706433 ∧ a≤l ∧ l<4000000 ∧
+    0<e ∧ w≤a ∧ w-u≤a-b) && nodeTestF b u a w l e i x && chainF b u a w l e i x xs
+
+end Aster71.Swell
+end
+end FacetChain
+
+section MixedChain
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 22000
+noncomputable section
+namespace Aster71.Swell
+open Finset
+open scoped Classical
+variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
+variable {x y : ℕ} {xs : List Node}
+
+
+def pairTest (b u a w l e i x j y : ℕ) :=
+  (nodeTest b u a w l e i x && nodeTest b u a w l e j y) ||
+  (nodeTestF b u a w l e i x && nodeTestF b u a w l e j y)
+
+def chainMix (b u a w l e i x : ℕ) : List Node → Bool
+  | [] => decide (u*w/(6*radius u)≤ i) &&
+      (nodeTest b u a w l e i x || nodeTestF b u a w l e i x)
+  | ⟨j,y⟩ :: xs => decide (i<j ∧ x≤y) && pairTest b u a w l e i x j y &&
+      chainMix b u a w l e j y xs
+
+theorem march_mix (he : 0<e) (hk : k≤u*w/(6*radius u))
+    (h : chainMix b u a w l e i x xs=true) :
+    ∃ (s:ℕ) (z:ℚ), k≤s ∧ z<(march k i x xs:ℚ)+1 ∧
+      (Offer b u a w l e s z ∨ OfferF b u a w l e s z) := by
+  induction xs generalizing i x with
+  | nil =>
+    rw [chainMix,Bool.and_eq_true,decide_eq_true_eq,Bool.or_eq_true] at h
+    refine ⟨i,x,hk.trans h.1,by rw [march];linarith,?_⟩
+    exact h.2.imp (node_sound he) (node_soundF he)
+  | cons p xs ih =>
+    rcases p with ⟨j,y⟩
+    rw [chainMix,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
+    obtain ⟨⟨⟨hi,hx⟩,hj⟩,hh⟩ := h
+    rw [march]
+    split
+    next hkj =>
+      rw [pairTest,Bool.or_eq_true,Bool.and_eq_true,Bool.and_eq_true] at hj
+      rcases hj with h₀|h₁
+      · obtain ⟨s,z,hk,hz,ho⟩ := Offer.segment he hi hx hkj (node_sound he h₀.1) (node_sound he h₀.2)
+        exact ⟨s,z,hk,hz,Or.inl ho⟩
+      obtain ⟨s,z,hk,hz,ho⟩ := OfferF.segment he hi hx hkj (node_soundF he h₁.1) (node_soundF he h₁.2)
+      exact ⟨s,z,hk,hz,Or.inr ho⟩
+    exact ih hh
+
+def Mixed (b u a w l e q t r : ℕ) :=
+  Suitable b u a w l e q t r ∨ SuitableF b u a w l e q t r
+
+theorem bdr_mix (he : 0<e) (hq : q≤u) (ht : t≤w)
+    (h : chainMix b u a w l e i x xs=true) :
+    Mixed b u a w l e q t (bdr u q i x xs t) := by
+  obtain ⟨s,z,hs,hz,hh⟩ := march_mix he
+    (Nat.div_le_div_right (Nat.mul_le_mul hq ht)) h
+  have hr : 0<6*radius u := by unfold radius;split <;> decide
+  have hx : q*t < 6*radius u*(s+1) := by
+    rw [Nat.mul_comm (6*radius u)]
+    exact (Nat.div_lt_iff_lt_mul hr).mp (Nat.lt_succ_of_le hs)
+  exact hh.imp (fun h => ⟨s,z,hx,hz,h⟩) (fun h => ⟨s,z,hx,hz,h⟩)
+
+def pageMix (b u a w l e i x : ℕ) (xs : List Node) :=
+  decide (floorCash u≤cash b u ∧ b*a<2130706433 ∧ a≤l ∧ l<4000000 ∧
+    0<e ∧ w≤a ∧ w-u≤a-b) && chainMix b u a w l e i x xs
+
+end Aster71.Swell
+end
+end MixedChain

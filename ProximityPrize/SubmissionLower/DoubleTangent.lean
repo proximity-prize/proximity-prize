@@ -1,5 +1,8 @@
-import ProximityPrize.SubmissionLower.DoublePile
+import ProximityPrize.SubmissionLower.DoubleReserve
 
+set_option autoImplicit false
+
+section DoubleTangent
 set_option linter.unusedSectionVars false
 section
 set_option maxHeartbeats 1200000
@@ -159,3 +162,260 @@ theorem remainder_eq (hD : 0<D.natDegree) (hl : b≤l) (a w z q₀ : ℕ) :
 end Aster71.DoubleCut
 end
 end
+end DoubleTangent
+
+section DoubleDepth
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.DoubleCut
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+
+open Hinge (pool inside charge space)
+
+open Banner
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+def poleImg (D : Polynomial k) (l a w z q₀ b : ℕ) :=
+  (shelf k l a w z q₀).map (testPole D b)
+
+def topImg (D : Polynomial k) (l a w z q₀ b : ℕ) :=
+  (stack k l a w z q₀ D.natDegree).map (testPole D b)
+
+def endImg (D : Polynomial k) (l a w z q₀ b : ℕ) :=
+  (shelf k l a w z q₀).map (liftPole D b)
+
+theorem decompose (hD : 0 < D.natDegree) (l a w z q₀ b : ℕ) :
+    poleImg D l a w z q₀ b=topImg D l a w z q₀ b ⊔ endImg D l a w z q₀ b := by
+  apply le_antisymm
+  · rintro _ ⟨P,hP,rfl⟩
+    obtain ⟨Q,hQ,S,hS,rfl⟩ := divide_shelf hD hP
+    rw [map_add]
+    exact Submodule.add_mem_sup ⟨Q,hQ,rfl⟩ ⟨S,hS,rfl⟩
+  refine sup_le (Submodule.map_mono stack_le) ?_
+  rintro _ ⟨P,hP,rfl⟩
+  exact ⟨_,shelf_const D hP,rfl⟩
+
+theorem disjoint (hD : 0 < D.natDegree) (l a w z q₀ b : ℕ) :
+    Disjoint (topImg D l a w z q₀ b) (endImg D l a w z q₀ b) := by
+  rw [Submodule.disjoint_def]
+  rintro _ ⟨P,hP,rfl⟩ ⟨Q,_,he⟩
+  rw [lift_apply] at he
+  rw [pole_eq_zero]
+  apply pole_separate (Q:=Q) hD (stack_full hP)
+  rw [←pole_eq_zero,map_sub,he,sub_self]
+
+instance top_finite : Module.Finite k (topImg D l a w z q₀ b) := by
+  unfold topImg
+  infer_instance
+
+def deficit (l a w z q₀ b : ℕ) :=
+  if b≤a then (l-b+1)*count (a-b) w z q₀ else 0
+
+theorem end_finite (hn : D≠0) (ih : Module.Finite k (poleImg D l a w z q₀ b)) :
+    Module.Finite k (endImg D l a w z q₀ (b+1)) := by
+  have hs := @shift_finite k _ (Labels k) _ _ (shelf k l a w z q₀) (atPole D (b+1)) (atPole D b)
+  have hh := hs (LinearMap.mulLeft k (LC (cc D)))
+  have hp := hh (fun x => pole_shift (b:=b) (P:=x) hn)
+  have ht := hp ih
+  exact ht
+
+theorem end_rank (hn : D≠0) (l a w z q₀ b : ℕ) :
+    finrank k (endImg D l a w z q₀ (b+1))=finrank k (poleImg D l a w z q₀ b) := by
+  have hs := @shift_rank k _ (Labels k) _ _ (shelf k l a w z q₀) (atPole D (b+1)) (atPole D b)
+  have hh := hs (LinearMap.mulLeft k (LC (cc D)))
+  have hp := hh (fun x => pole_shift (b:=b) (P:=x) hn)
+  exact hp
+
+theorem base_rank (D : Polynomial k) (l a w z q₀ : ℕ) : poleImg D l a w z q₀ 0=⊥ := by
+  apply eq_bot_iff.mpr
+  rintro _ ⟨P,hP,rfl⟩
+  rw [Submodule.mem_bot,pole_eq_zero,pole_zero]
+  exact Submodule.mem_top
+
+theorem all_finite (hD : 0<D.natDegree) (l a w z q₀ b : ℕ) :
+    Module.Finite k (poleImg D l a w z q₀ b) := by
+  induction b with
+  | zero => rw [base_rank];infer_instance
+  | succ b ih =>
+    have hn : D≠0 := Polynomial.ne_zero_of_natDegree_gt hD
+    have ht : Module.Finite k (endImg D l a w z q₀ (b+1)) :=
+      end_finite hn ih
+    rw [decompose hD]
+    exact finite_sup (topImg D l a w z q₀ (b+1)) (endImg D l a w z q₀ (b+1)) top_finite ht
+
+theorem rank_step (hD : 0<D.natDegree) (l a w z q₀ b : ℕ) :
+    finrank k (poleImg D l a w z q₀ (b+1))=
+      finrank k (topImg D l a w z q₀ (b+1))+finrank k (poleImg D l a w z q₀ b) := by
+  have hn := Polynomial.ne_zero_of_natDegree_gt hD
+  have hi := all_finite hD l a w z q₀ b
+  have ht : Module.Finite k (endImg D l a w z q₀ (b+1)) :=
+    end_finite hn hi
+  rw [decompose hD]
+  have he := @add_dim k _ _ _ _ (topImg D l a w z q₀ (b+1)) (endImg D l a w z q₀ (b+1))
+    top_finite ht (disjoint hD l a w z q₀ (b+1))
+  rw [he]
+  exact congrArg (finrank k (topImg D l a w z q₀ (b+1)) + ·) (end_rank hn l a w z q₀ b)
+
+theorem top_rank (hD : 0<D.natDegree) (hl : b≤l) (a w z q₀ : ℕ) :
+    finrank k (topImg D l a w z q₀ b)+D.natDegree*deficit l a w z q₀ b =
+      D.natDegree*((l+1)*count a w z q₀) := by
+  have hr := image_kernel (M:=Labels k) (stack k l a w z q₀ D.natDegree) (atPole D b)
+  have hh : Function.Injective (LinearMap.mulLeft k (tangent k ^ b)) :=
+    fun _ _ h => mul_left_cancel₀ (pow_ne_zero _ (tangent_ne k)) h
+  rw [remainder_eq hD hl,inj_map_dim (k:=k) (M:=Labels k) (N:=Labels k) (remainderCell k l a w z q₀ D.natDegree b) (f:=LinearMap.mulLeft k (tangent k^b)) hh,stack_dim] at hr
+  change finrank k (topImg D l a w z q₀ b)+finrank k (remainderCell k l a w z q₀ D.natDegree b)=_ at hr
+  rw [mul_left_comm D.natDegree,←hr]
+  apply congrArg (Nat.add _)
+  rw [deficit,remainderCell]
+  by_cases hh : b≤a
+  · rw [ite_eq_left hh,ite_eq_left hh,stack_dim];ring
+  rw [ite_eq_right hh,ite_eq_right hh,mul_zero,finrank_bot]
+
+theorem rank_depth (hD : 0<D.natDegree) (hb : b≤l) (a w z q₀ : ℕ) :
+    finrank k (poleImg D l a w z q₀ b)+D.natDegree*(∑ j ∈ range b,deficit l a w z q₀ (j+1))=
+      D.natDegree*(b*((l+1)*count a w z q₀)) := by
+  induction b with
+  | zero => rw [base_rank,finrank_bot,sum_range_zero,zero_mul,mul_zero,zero_add]
+  | succ b ih =>
+    rw [rank_step hD,sum_range_succ,mul_add,add_comm (D.natDegree * _),add_add_add_comm,
+      top_rank hD hb,ih (by omega)]
+    ring
+
+
+end Aster71.DoubleCut
+end
+end
+end DoubleDepth
+
+section DoubleExact
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.DoubleCut
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+
+open Hinge (pool inside charge space)
+
+open Banner
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+def degree (a w z p : ℕ) := ∑ x ∈ Hinge.pool a w z p,x.degree
+def depth (a w z p : ℕ) := ∑ x ∈ Hinge.pool a w z p,(x 1+x 2+x 3)
+def poles (a w z p : ℕ) := ∑ x ∈ Hinge.pool a w z p,(x 0+1).choose 2
+
+def raise0 (v : ℕ) (x : Shape) : Shape := vec (x 0+v) (x 1) (x 2) (x 3)
+def drop0 (v : ℕ) (x : Shape) : Shape := vec (x 0-v) (x 1) (x 2) (x 3)
+
+theorem grow (v : ℕ) (x : Shape) : drop0 v (raise0 v x)=x := by
+  ext i;fin_cases i
+  · exact Nat.add_sub_cancel _ _
+  all_goals rfl
+
+theorem shrink (h : v≤x 0) : raise0 v (drop0 v x)=x := by
+  ext i;fin_cases i
+  · exact Nat.sub_add_cancel h
+  all_goals rfl
+
+theorem add_cap (x : Shape) (v a w z p : ℕ) :
+    raise0 v x ∈ Hinge.pool (a+v) w z p ↔ x ∈ Hinge.pool a w z p := by
+  rw [Hinge.inside,Hinge.inside,ord_eq,deg_eq,ord_eq x,deg_eq x]
+  change (x 0+v+x 1+x 2+x 3≤a+v ∧ x 1+2*x 2+3*x 3≤w ∧ x 3≤z ∧ x 2+x 3≤p) ↔ _
+  omega
+
+theorem deficit_sum (hj : j<l) (a w z p : ℕ) :
+    deficit l a w z p (j+1) = ∑ x ∈ Hinge.pool a w z p,if j<x 0 then (l-j) else 0 := by
+  rw [←sum_filter,sum_const,smul_eq_mul,mul_comm,deficit]
+  split
+  · rename_i he
+    rw [show l-(j+1)+1=l-j by omega,count]
+    apply congrArg ((l-j)*·)
+    refine card_nbij' (raise0 (j+1)) (drop0 (j+1)) ?_ ?_ ?_ ?_
+    · intro x hx
+      have h := (add_cap x (j+1) _ _ _ _).mpr hx
+      rw [Nat.sub_add_cancel he] at h
+      exact mem_filter.mpr ⟨h,show j<x 0+(j+1) by omega⟩
+    · intro x hx
+      obtain ⟨h,hx'⟩ := mem_filter.mp hx
+      change drop0 (j+1) x ∈ Hinge.pool (a-(j+1)) w z p
+      rw [←add_cap _ (j+1),shrink (by omega : j+1≤x 0),Nat.sub_add_cancel he]
+      exact h
+    · exact fun x _ => grow _ _
+    · exact fun _ hx => shrink (mem_filter.mp hx).2
+  · rename_i he
+    have hg : (Hinge.pool a w z p).filter (fun x => j<x 0)=∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro x hx
+      obtain ⟨hx,hy⟩ := mem_filter.mp hx
+      have hz := (Hinge.inside.mp hx).1
+      rw [deg_eq] at hz;omega
+    rw [hg,card_empty,mul_zero]
+
+theorem penalty_sum (hv : v≤l) :
+    (∑ j ∈ range v,(l-j))+(v+1).choose 2 = (l+1)*v := by
+  induction v with
+  | zero => simp
+  | succ v ih =>
+    specialize ih (by omega)
+    rw [sum_range_succ,Nat.choose_succ_succ' (v+1) 1,Nat.choose_one_right,Nat.mul_succ,show 1+1=(2:ℕ) by rfl]
+    omega
+
+theorem total_loss (ha : a≤b) (hb : b≤l) (w z p : ℕ) :
+    (∑ j ∈ range b,deficit l a w z p (j+1))+poles a w z p+(l+1)*depth a w z p =
+    (l+1)*degree a w z p := by
+  have hh : (∑ j ∈ range b,deficit l a w z p (j+1)) =
+      ∑ x ∈ Hinge.pool a w z p,∑ j ∈ range b,if j<x 0 then l-j else 0 := by
+    rw [sum_comm (s:=Hinge.pool a w z p)]
+    exact sum_congr rfl fun j hj => deficit_sum ((mem_range.mp hj).trans_le hb) a w z p
+  rw [hh,poles,depth,degree,mul_sum,mul_sum,←sum_add_distrib,←sum_add_distrib]
+  refine sum_congr rfl fun x hx => ?_
+  have hd := (Hinge.inside.mp hx).1
+  rw [deg_eq] at hd
+  have hf : (range b).filter (fun j => j<x 0)=range (x 0) := by
+    ext j
+    rw [mem_filter,mem_range,mem_range];omega
+  rw [←sum_filter,hf,penalty_sum (by omega),deg_eq,←Nat.mul_add]
+  ring
+
+theorem exact_rank (hD : 0<D.natDegree) (ha : a≤b) (hb : b≤l) (w z p : ℕ) :
+    finrank k (poleImg D l a w z p b)+D.natDegree*((l+1)*degree a w z p)=
+    D.natDegree*((l+1)*(b*count a w z p+depth a w z p)+poles a w z p) := by
+  rw [←total_loss ha hb,mul_add,mul_add,←add_assoc,←add_assoc,rank_depth hD hb]
+  ring
+
+end Aster71.DoubleCut
+end
+end
+end DoubleExact

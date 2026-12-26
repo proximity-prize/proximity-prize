@@ -1,24 +1,127 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord8_13 : List Node := [⟨103,534582⟩,⟨146,551032⟩,⟨204,579063⟩,⟨271,615787⟩,⟨346,660539⟩,⟨381,662912⟩,⟨425,673364⟩,⟨471,690653⟩,⟨520,714311⟩,⟨582,749896⟩,⟨647,792129⟩,⟨715,840224⟩,⟨800,904425⟩,⟨889,975171⟩,⟨996,1063637⟩,⟨1110,1160834⟩,⟨1245,1278728⟩,⟨1404,1420368⟩,⟨1882,1875514⟩,⟨2765,2717577⟩]
-theorem card_ord8_13 : Card 13 8 5404 2074 16000 60 17192953330882049 := by
-  have hp : pageMix 13 8 5404 2074 16000 60 70 528166 ns_ord8_13=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- TiltHalt
+import ProximityPrize.SubmissionLower.Slateord6_21
+import ProximityPrize.SubmissionLower.Slateord9_15
+import ProximityPrize.SubmissionLower.PlaneTrace
+import ProximityPrize.SubmissionLower.Slateord8_11
+import ProximityPrize.SubmissionLower.Slateord9_13
+import ProximityPrize.SubmissionLower.Arc182
+import ProximityPrize.SubmissionLower.Arc177
+set_option autoImplicit false
+section
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 22000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell
 
-private theorem pass_ord8_13_0 : Coverage 13 8 5404 2074 2074 2074 8 8 16000 60 17192953330882049 1703923 3740744 0 8 :=
-  agree (xs:=[⟨4810,72,2028145,20678412079992,0⟩,⟨4838,70,2156961,21215227916946,0⟩,⟨4868,69,2264904,21668832108386,0⟩,⟨4903,69,2354100,22050402938625,0⟩,⟨4908,67,2437848,22396124955300,0⟩,⟨4937,67,2513927,22720606659871,0⟩,⟨4951,66,2589430,23035986762118,0⟩,⟨4978,66,2661319,23342029605669,0⟩,⟨4987,65,2726686,23616855095853,0⟩,⟨4994,64,2788574,23875846068960,0⟩,⟨5000,63,2849609,24132390545760,0⟩,⟨5022,63,2910931,24390208722250,0⟩,⟨5044,63,2972254,24650977801469,0⟩,⟨5047,62,3028678,24889115652919,0⟩,⟨5067,62,3085311,25128269309769,0⟩,⟨5087,62,3141943,25368430732019,0⟩,⟨5106,62,3195744,25597509987063,0⟩,⟨5106,61,3248051,25816782906438,0⟩,⟨5123,61,3296965,26024718104697,0⟩,⟨5121,60,3345941,26229684742505,0⟩,⟨5138,60,3395656,26440560141956,0⟩,⟨5154,60,3442448,26639686043148,0⟩,⟨5169,60,3486315,26826938995161,0⟩,⟨5183,60,3527257,27002204546244,0⟩,⟨5196,60,3565275,27165377032701,0⟩,⟨5208,60,3600369,27316359369415,0⟩,⟨5219,60,3632538,27455062844586,0⟩,⟨5229,60,3661782,27581406921071,0⟩,⟨5238,60,3688102,27695319046531,0⟩,⟨5245,60,3708574,27784059750841,0⟩,⟨5251,60,3726120,27860781535073,0⟩,⟨5256,60,3740743,27924781954068,0⟩]) (by decide +kernel)
+open Finset
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
 
-private theorem pass_ord8_13_1 : Coverage 13 8 5404 2074 2074 2074 8 8 16000 60 17192953330882049 3740744 3746233 0 8 :=
-  agree (xs:=[⟨5260,60,3746232,27976025105447,0⟩]) (by decide +kernel)
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
 
-theorem plan_ord8_13 : PlanB 13 8 :=
-  ⟨5404,2074,16000,60,17192953330882049,card_ord8_13,(Coverage.join pass_ord8_13_0 pass_ord8_13_1)⟩
-end Aster71.Bevel
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
+
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+
+
+open Clipped Bevel Aster71.Contact.Triple
+local notation "pd" => MvPolynomial.pderiv
+
+theorem Trace.tiltD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
+    (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
+    (hpair : DoubleCut.topPair H=r₂) (hsz : D.natDegree≤972)
+    (hmiss : ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0)
+    (hp : Bevel.Tilt.PlanD H.totalDegree (Raw.index H) r₂) : False := by
+  let d := 131071+D.natDegree
+  have hd : d≤132054 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178382 := by
+    by_contra! he
+    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
+  obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hplain,hflat⟩ := hp
+  have choices : ∃ χ : ℕ,Bevel.Tilt.MapReady H.totalDegree (Raw.index H) a w z₀ p₀ 2 r₂ l d₀ c χ ∧
+      (H.totalDegree=11 → χ=0 → fourth H ≠ 0) ∧ (χ=1 → fourth H = 0) := by
+    by_cases hn : H.totalDegree=11 ∧ fourth H=0
+    · exact ⟨1,hflat hn.1,fun _ hv => (by omega),fun _ => hn.2⟩
+    exact ⟨0,hplain,fun h _ h' => hn ⟨h,h'⟩,fun hv => (by omega)⟩
+  obtain ⟨χ,hfund,hact,hdrop⟩ := choices
+  obtain ⟨L₀,L₁,m,e,δ,ξ,hS,hS',he,hopt,hallow,hF⟩ := Bevel.Tilt.choose_funds hfund
+    hsz (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
+  have hq := DoubleCut.span_width (E:=E) htop hu₆ hpair
+  obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
+  have ho : OrderedD H.totalDegree a w z₀ p₀ r₂ := by
+    intro t
+    have hv := (DoubleCut.view_incrementC hφ (base_ne hh.prime.ne_zero)
+      ((base_degree _).le.trans hF.meter.size) ((base_index _).le.trans hF.meter.width)
+      ((DoubleCut.base_top H).trans htop) hF.meter.cap ((DoubleCut.base_pair H).trans hpair) hF.meter.joint t).2
+    simpa only [base_degree,base_index,hu₆,hq] using hv
+  obtain ⟨r,hr,hs⟩ := p.supply ho
+  have hr' : ∑ t ∈ range (w+1), DoubleCut.incrementC a w z₀ p₀ r₂ H.totalDegree (Raw.index H) (DoubleCut.spanIndex r₂ (toE H)) t*r t ≤ c := by
+    rw [hq];exact hr
+  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
+  obtain ⟨z,hz,hz'⟩ := hmiss
+  obtain ⟨J,hc,hs'⟩ := chosen ρ fam hz
+  have bal := Bevel.unmarked (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz))
+    hs' hc hμ (fun hv => hz' (read_zero.mpr hv))
+  have funded : Savings χ H.totalDegree (Raw.index H) (altitude (131071+D.natDegree) H)
+      D.natDegree L₁ (L₀-L₁) (a-H.totalDegree+(w-Raw.index H)) μ := by
+    refine ⟨bal,?_,?_,?_,?_⟩
+    · exact fun M hm hM hb => τ.floor_reserve g hh hu₆ htop hμ M hm hM hb
+    · intro hb hs hx
+      have ht : 12+4 ≤ topSlope H := by
+        rcases hS' with h|h
+        · exact hs.trans_eq h.symm
+        exact False.elim (hx.not_ge h)
+      have hj := slope_four (m:=9) (grid_inj ρ) IRSProfile.card_index hμ hb hu₆ ht
+        (by decide) (by decide) (by decide) d (hd.trans (by decide))
+      exact le_trans (by unfold d;omega) hj
+    · intro hb hs hx
+      have ht : 15 ≤ topSlope H := by
+        rcases hS' with h|h
+        · exact hs.trans_eq h.symm
+        exact False.elim (hx.not_ge h)
+      exact τ.slope_three g hh hu₆ hb hμ ht
+    intro hb hχ
+    have hz := hdrop hχ
+    have hdeg : (pd 3 (pd 3 H)).totalDegree ≤ 9 := degree_step 3 (degree_step 3 hb.le)
+    by_cases hd₀ : (pd 3 (pd 3 H)).totalDegree ≤ 7
+    · right
+      exact le_trans (by omega) (τ.fourth_low_reserve g hh hu₆ htop hz hd₀ hμ)
+    rcases (by omega : (pd 3 (pd 3 H)).totalDegree=8 ∨ (pd 3 (pd 3 H)).totalDegree=9) with hv|hv
+    · left
+      exact le_trans (by omega) (fourth_high (grid_inj ρ) IRSProfile.card_index hμ hu₆ htop hz hv
+        (by decide) (by decide) (131071+D.natDegree))
+    right
+    exact le_trans (by omega) (fourth_high (grid_inj ρ) IRSProfile.card_index hμ hu₆ htop hz hv
+      (by decide) (by decide) (131071+D.natDegree))
+  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.interpolateSliding hh.toAtom τ.positive htop hpair hS hS'
+    (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index funded hφ hF hr'
+  obtain ⟨table⟩ := g.table
+  obtain ⟨A,hA,hcard,hvalid⟩ := τ.select_sample (ξ:=ξ) g hh hu₆ (fun hn => by
+    obtain ⟨hb,hχ⟩ := hopt.resolve_left hn
+    exact ⟨hb,hact hb hχ⟩)
+  have hh' := hh.full.restrict hA (card_pos.mp (lt_of_le_of_lt (Nat.zero_le _) hcard))
+  apply Tilt.rejectD (m:=e-5*ξ) hh' table hcard hh.band (hh.toAtom.short g.seed) hφ hf
+    ρ h₀ hroof hq hu₆ p (hs n hn) hsz (by omega)
+  intro z hz i j h₁ h₂
+  obtain ⟨hz',hr⟩ := mem_filter.mp hz
+  exact τ.further_paid hh hu₆ hμ hφ hallow hy (mem_filter.mpr ⟨hA hz',hr⟩)
+    (hvalid z hz') (by omega) h₁ h₂
+
+end Aster71.Swell
+end
+end

@@ -43,17 +43,17 @@ theorem JetData.reduced [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74786) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 74879) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 420)
     (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(w₀-3)+1 ≤ v₀) (hws : 33*v₀ ≤ 20*s+19)
     (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 209) (hw' : w₀ ≤ 90) (hq : Prime U)
     (hU : PolyBox k w₁ U) (hu' : w₁ ≤ 1100000000)
     (haux : ∃ V, V ∉ Ideal.span {U} ∧ V.totalDegree ≤ 7652 ∧ WeightCap Fin.val 3284 V ∧
       ShortEq k V ∧ ∀ z ∈ T, eval (j₀ z) V = 0) :
-    RateCap (B₀.chart E) (Ideal.span {U}) T j₀ (fun _ => 1) 2 (6035000000/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {U}) T j₀ (fun _ => 1) 2 (6060500000/(l:ℚ)^2) := by
   obtain ⟨V,hV,hVd,hVw,hVk,hVz⟩ := haux
   have hc' := hr.bounds.2.2.2.1
-  have hc : r.c+1 ≤ 117120 := by have := hr.tight;omega
+  have hc : r.c+1 ≤ 117200 := by have := hr.tight;omega
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   obtain ⟨hcost,_,hend⟩ := Trace.costs (l:=l) hc hmax hr.charges.2.2.1.le
   intro P hP hprime hdim
@@ -70,7 +70,7 @@ theorem JetData.reduced [CharP E 2130706433]
     (by omega) (by omega)).restrict hP)
   have hbase := hP (Ideal.mem_span_singleton_self U)
   rw [←load_incident]
-  have hdir : 6034500000/(l:ℚ)^2 ≤ 6035000000/(l:ℚ)^2 :=
+  have hdir : 6060000000/(l:ℚ)^2 ≤ 6060500000/(l:ℚ)^2 :=
     div_le_div_of_nonneg_right (by norm_num) (by positivity)
   by_cases hh : Cap (load P W₀ j₀ (fun _ => 1)) 2 (A₀*M₀)
   · exact cap_mono hh (fun _ => le_rfl) (mul_le_mul_of_nonneg_right (hcost.trans hdir) hm)
@@ -90,8 +90,8 @@ theorem JetData.reduced [CharP E 2130706433]
       by simpa [A₀,M₀] using hex⟩
   exact Trace.trim (hj.sub hS (le_refl 3)) he hι hd' hchar hr hn hn' hmax hl h3 ha hs hv hs'
     hh₁ hq hbase hi hu hb hb' hw' hws hw hV hVd hVw (fun z hz => hVz _ (hW (hS hz))) hmem hunk
-    (fun z hz => (mem_filter.mp hz).2) hf hwt (hder.short hd' hU hu' (hu.ordinary.trans hb'))
-    (hU.short hu' (hu.ordinary.trans hb')) hVk
+    (fun z hz => (mem_filter.mp hz).2) hf hwt (hder.short hd' hU hu' (hu.ordinary.trans (by omega)))
+    (hU.short hu' (hu.ordinary.trans (by omega))) hVk
 
 end Aster71
 end

@@ -1,24 +1,80 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord7_14 : List Node := [⟨93,545196⟩,⟨121,553865⟩,⟨158,569223⟩,⟨201,590063⟩,⟨249,615667⟩,⟨302,645979⟩,⟨355,677993⟩,⟨386,679826⟩,⟨422,687141⟩,⟨461,699879⟩,⟨501,716950⟩,⟨542,737724⟩,⟨586,762916⟩,⟨642,798359⟩,⟨701,838861⟩,⟨763,884099⟩,⟨827,933022⟩,⟨894,986135⟩,⟨978,1054853⟩,⟨1065,1127961⟩,⟨1156,1206054⟩,⟨1267,1303040⟩,⟨1383,1405956⟩,⟨1522,1530868⟩,⟨1594,1596642⟩,⟨2082,2061732⟩,⟨2998,2935601⟩]
-theorem card_ord7_14 : Card 14 7 6485 2570 24000 67 31565902067347064 := by
-  have hp : pageMix 14 7 6485 2570 24000 67 72 542100 ns_ord7_14=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- SpotMeter
+import ProximityPrize.SubmissionLower.Slateord7_11
+import ProximityPrize.SubmissionLower.BevelCouple
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 
-private theorem pass_ord7_14_0 : Coverage 14 7 6485 2570 2570 2570 7 7 24000 67 31565902067347064 1834994 3716727 0 7 :=
-  agree (xs:=[⟨5851,98,1907651,41474348941070,0⟩,⟨5849,97,1945553,41629767609520,0⟩,⟨5861,95,2009370,42227507279233,0⟩,⟨5897,95,2076267,42868018121758,0⟩,⟨5927,95,2132015,43405372877311,0⟩,⟨5934,93,2191668,43964057192039,0⟩,⟨5968,93,2256193,44580782573033,0⟩,⟨5998,93,2313126,45129867846587,0⟩,⟨6001,91,2370258,45665810538758,0⟩,⟨6031,91,2428429,46223372932358,0⟩,⟨6046,90,2485040,46761328301100,0⟩,⟨6046,88,2541947,47294059473140,0⟩,⟨6075,88,2600075,47850032710911,0⟩,⟨6103,88,2656198,48389628343305,0⟩,⟨6101,86,2714247,48932856254326,0⟩,⟨6130,86,2773711,49502013782826,0⟩,⟨6158,86,2831125,50054305115846,0⟩,⟨6154,84,2890458,50610349226606,0⟩,⟨6182,84,2949222,51172757924058,0⟩,⟨6210,84,3007987,51737843917810,0⟩,⟨6203,82,3066564,52288304407688,0⟩,⟨6230,82,3124595,52843044471372,0⟩,⟨6257,82,3182626,53400242507941,0⟩,⟨6266,81,3241595,53959875512995,0⟩,⟨6293,81,3300334,54521919751187,0⟩,⟨6320,81,3359073,55086350756661,0⟩,⟨6308,79,3417474,55633126877946,0⟩,⟨6335,79,3477681,56207355173184,0⟩,⟨6362,79,3537888,56785722091199,0⟩,⟨6348,77,3597798,57348374034668,0⟩,⟨6374,77,3657262,57917066777792,0⟩,⟨6400,77,3716726,58489491761380,0⟩]) (by decide +kernel)
 
-private theorem pass_ord7_14_1 : Coverage 14 7 6485 2570 2570 2570 7 7 24000 67 31565902067347064 3716727 3746233 0 7 :=
-  agree (xs:=[⟨6218,67,3746232,59108367538837,0⟩]) (by decide +kernel)
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel.Spot
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
 
-theorem plan_ord7_14 : PlanB 14 7 :=
-  ⟨6485,2570,24000,67,31565902067347064,card_ord7_14,(Coverage.join pass_ord7_14_0 pass_ord7_14_1)⟩
-end Aster71.Bevel
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+open Swell Biv
+variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
+
+variable {M B C J : ℕ}
+
+def slideTest (b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J : ℕ) :=
+  decide (262144*C ≤ B*(quota b (threshold b u a w L₀ L₁) M-J)) &&
+  decide (b≤a ∧ u≤w ∧ t₀≤z ∧ r₀≤p ∧ L₁≤L₀) &&
+  hotTest (a-b) (w-u) (z-t₀) (p-r₀) m &&
+  (if a+w≤L₀ then
+     decide (a-b+(w-u)≤L₀-L₁) &&
+     Tests.check (fun j => decide (B*(M-j)≤δ+C) &&
+       bulkTest b u a w z p t₀ r₀ (m-e*j) j (δ+C-B*(M-j))) (b+u+1)
+   else
+     let y := a+w-L₀
+     let v := a-b+(w-u)-(L₀-L₁)
+     decide (L₀-L₁≤a-b+(w-u) ∧ v≤y) &&
+     checksFit a w z p y m && checksFit (a-b) (w-u) (z-t₀) (p-r₀) v m &&
+     Tests.check (fun j => decide (B*(M-j)≤δ+C) &&
+       rebateTest b u a w z p t₀ r₀ y v (m-e*j) j (δ+C-B*(M-j))) (b+u+1))
+
+theorem slide_sound {L : ℕ} (h : slideTest b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J=true)
+    (hl : L ≤ J) : Sliding b u a w z p L₀ t₀ r₀ L₁ m e δ L := by
+  unfold slideTest at h
+  rw [Bool.and_eq_true,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨he,ha,hw,hz,hp,hL⟩,ht⟩,h⟩ := h
+  refine ⟨ha,hw,hz,hp,hL,hotTest_sound ht,M,B,C,he.trans
+    (Nat.mul_le_mul_left B (Nat.sub_le_sub_left hl _)),fun j hj => ?_⟩
+  rw [Nat.add_mul,one_mul,Nat.sub_add_eq]
+  split at h
+  next h₀ =>
+    rw [Bool.and_eq_true,decide_eq_true_eq] at h
+    rw [bill_full h₀,bill_full h.1]
+    have hv := Tests.checked h.2 (Nat.lt_succ_of_le hj)
+    rw [Bool.and_eq_true,decide_eq_true_eq] at hv
+    have hh := bulkTest_sound hv.2
+    omega
+  next h₀ =>
+    simp only [Bool.and_eq_true,decide_eq_true_eq] at h
+    obtain ⟨⟨⟨⟨hv,hy⟩,h₁⟩,h₂⟩,h⟩ := h
+    have he := Tests.checked h (Nat.lt_succ_of_le hj)
+    rw [Bool.and_eq_true,decide_eq_true_eq] at he
+    have hh := rebate_sound (δ:=δ+C-B*(M-j)) (j:=j) hy ((fit_sound h₁).lower (Nat.sub_le m (e*j)))
+      ((fit_sound h₂).lower ((Nat.sub_le _ _).trans (Nat.sub_le m (e*j))))
+      he.2
+    rw [Nat.sub_sub_self (le_of_not_ge h₀),Nat.sub_sub_self hv] at hh
+    omega
+
+end Aster71.Bevel.Spot
+end
+end

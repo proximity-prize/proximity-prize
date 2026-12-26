@@ -1,70 +1,145 @@
-import ProximityPrize.SubmissionLower.MixedChain
-import ProximityPrize.SubmissionLower.DoubleMomentCount
-import ProximityPrize.SubmissionLower.DoubleMomentDepth
-import ProximityPrize.SubmissionLower.DoubleMomentDegree
-import ProximityPrize.SubmissionLower.DoubleMomentPoles
-import ProximityPrize.SubmissionLower.DoubleRowTwo
-import ProximityPrize.SubmissionLower.DoubleGuard
-import ProximityPrize.SubmissionLower.CroppedPages
-
+-- PairArchive
+import ProximityPrize.SubmissionLower.Arc119
+import ProximityPrize.SubmissionLower.BevelTangent
 set_option autoImplicit false
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 22000
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.Swell
-open Finset DoubleCut Biv Banner Contact
+namespace Aster71.Banner
+open Finset Module MvPolynomial Raw
 open scoped Classical
-variable {a b c d e f g h i j k l m n p q r s t u v w z q₀ r₀ : ℕ}
-variable {L δ i' h' k' : ℕ}
+variable {k : Type} [Field k] {a b c d e f g h i j l m n p q r s t u v w : ℕ}
+open Contact Biv
+local notation "Coord" => Fin 4
+variable {F G H R : Form k} {P Q S : Labels k} {D : Polynomial k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
 
-structure WindowFit (a w z q₀ : ℕ) : Prop where
-  cap : Clipped.Fits a w z
-  large : 2*z+2≤q₀
-  small : 2*q₀≤w
-  short : w≤2*q₀+z
+variable {ι : Type} {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
 
-def fitD (a w z q₀ : ℕ) :=
-  fitsTest a w z && decide (2*z+2≤q₀ ∧ 2*q₀≤w ∧ w≤2*q₀+z)
+variable {π : Labels k →ₗ[k] Labels k}
 
-theorem fitD_sound (h : fitD a w z q₀=true) : WindowFit a w z q₀ := by
-  simp only [fitD,Bool.and_eq_true,decide_eq_true_eq] at h
-  exact ⟨fits_sound h.1,h.2.1,h.2.2.1,h.2.2.2⟩
+variable {j : ℕ} {α β : k}
+theorem local_bound [CharP k 2130706433] (h : Meter H.totalDegree (Raw.index H) a w m e δ)
+    (hH : j ≤ H.totalDegree+Raw.index H) (hp : Precision α β H j) (d n : ℕ) :
+    finrank k ((physical k a w w d n).map
+      (modTest H α β (a-H.totalDegree) (w-Raw.index H) (m-e*j))) ≤ δ := by
+  obtain ⟨t,ht,hb⟩ := h.high
+  have hh := modTest_bound (H:=H) (full_box.mpr ⟨le_rfl,le_rfl⟩)
+    h.size h.width hp hb (show m-e*j-j ≤ t by omega)
+    (physical k a w w d n) phys_le
+  have hl := h.localFee j hH
+  rw [Nat.succ_mul,←Nat.sub_sub] at hl
+  exact Nat.le_of_add_le_add_right (hh.trans hl)
 
-def countD (a w z q₀ r₀ b u t : ℕ) :=
-  DoubleCut.volume a w z q₀ r₀ 0 t-DoubleCut.volume (a-b) (w-u) (z-2) (q₀-r₀) r₀ (2*r₀) t
+variable [Fintype ι]
+theorem pair_reserve [CharP k 2130706433] (h : Meter H.totalDegree (Raw.index H) a w m e δ)
+    (hH : ∀ i,μ i ≤ H.totalDegree+Raw.index H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hc : Fintype.card ι=262144) (d n : ℕ) :
+    columns a w w d n ≤ 262144*δ+finrank k (reserve pin msg (fun i => m-e*μ i) H a w d n) := by
+  let f (i : ι) := modTest H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (m-e*μ i)
+  let T (i : ι) := Image (pin i) (m-e*μ i) ⧸ shadow H (pin i) (msg i)
+    (a-H.totalDegree) (w-Raw.index H) (m-e*μ i)
+  let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
+  let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
+  have ht := simultaneous (V:=physical k a w w d n)
+    (W:=reserve pin msg (fun i => m-e*μ i) H a w d n) (P:=T) f (by
+      intro F hF hh
+      refine in_reserve.mpr ⟨hF,fun i => ?_⟩
+      obtain ⟨G,_,hg⟩ := modTest_zero.mp (hh i)
+      exact ⟨G,hg⟩)
+  rw [physical_dim] at ht
+  refine ht.trans (Nat.add_le_add_right ?_ _)
+  rw [←hc,←card_univ,←smul_eq_mul,←sum_const]
+  exact sum_le_sum fun i _ => local_bound h (hH i) (hp i) d n
 
-def rowSeries (f : ℕ → ℕ) (w u q r i x : ℕ) : List Node → ℕ
-  | [] => Contact.loop (fun n => f (r+n)*x) (w+1-r)
-  | ⟨j,y⟩ :: xs =>
-    let s := max r (stop w u q j)
-    Contact.loop (fun n =>
-      let t := r+n
-      f t * (x+(q*t/(6*radius u)-i)*(y-x)/(j-i))) (s-r) +
-      rowSeries f w u q s j y xs
+theorem pair_archive (hh : ∀ P : Labels k,LC H * P ∈ atPole D a ↔ P ∈ atPole D a) (hD : 0<D.natDegree)
+    (ha : H.totalDegree≤a) (hw : Raw.index H≤w)
+    (hp : ∀ P ∈ rack k l a w,π P ∈ rack k l a w)
+    (pin msg : ι → k) (μ : ι → ℕ) (d n : ℕ) :
+    (l+1)*finrank k (reserve pin msg μ H a w d n)+
+        finrank k (poleImage D l (a-H.totalDegree) (w-Raw.index H) a) ≤
+      finrank k (poleImage D l a w a)+finrank k (archive pin msg μ H D π l a w d n) := by
+  have hs := @curtail_bound k _ (Labels k) _ _ (rack k l a w) (atPole D a)
+    (rack k l (a-H.totalDegree) (w-Raw.index H)) (palette l (reserve pin msg μ H a w d n))
+  have h₁ := hs (LinearMap.mulLeft k (LC H)) π
+  have h₂ := h₁ (pole_finite hD l a w a) (palette_finite (l:=l) (V:=reserve pin msg μ H a w d n))
+  have h₃ := h₂ (fun P hP => hp P (palette_mono le_rfl (reserve_le.trans phys_le) hP))
+  have h₄ := h₃ (fun P hP => stretch (H:=H) (full_box.mpr ⟨le_rfl,le_rfl⟩) ha hw hP)
+  have h₅ := h₄ hh
+  rw [←palette_dim]
+  exact h₅
 
-theorem rowSeries_eq (f : ℕ → ℕ) (hq : 0<q) (hr : r≤w+1) (i x : ℕ) (xs : List Node) :
-    rowSeries f w u q r i x xs =
-      ∑ t ∈ Ico r (w+1),f t*bdr u q i x xs t := by
-  induction xs generalizing r i x with
-  | nil =>
-    rw [rowSeries,Contact.loop_eq,sum_Ico_eq_sum_range]
-    rfl
-  | cons p xs ih =>
-    rcases p with ⟨j,y⟩
-    have hi : r≤max r (stop w u q j) := le_max_left _ _
-    have he : stop w u q j≤w+1 := min_le_left ..
-    have hs : max r (stop w u q j)≤w+1 := max_le hr he
-    rw [rowSeries,←sum_Ico_consecutive _ hi hs,ih hs,Contact.loop_eq]
-    refine congrArg₂ (·+·) ?_ ?_
-    · rw [sum_Ico_eq_sum_range]
-      refine sum_congr rfl fun n hn => ?_
-      have ht : r+n<stop w u q j := by rw [mem_range] at hn; omega
-      rw [bdr,march,ite_eq_left ((stop_iff hq (ht.trans_le he)).mp ht)]
-    · refine sum_congr rfl fun t ht => ?_
-      obtain ⟨hb,ht⟩ := mem_Ico.mp ht
-      have hj := (le_max_right r (stop w u q j)).trans hb
-      simp only [bdr,march,ite_eq_right (mt (stop_iff hq ht).mpr (not_lt.mpr hj))]
+variable [CharP k 2130706433]
+theorem pair_surplus (hh : ∀ i,μ i ≤ H.totalDegree+Raw.index H)
+    (hcan : ∀ P : Labels k,LC H * P ∈ atPole D a ↔ P ∈ atPole D a) (hD : 0<D.natDegree)
+    (ha : w≤a) (hw : w-Raw.index H≤a-H.totalDegree) (hl : a≤l)
+    (hp : ∀ P ∈ rack k l a w,π P ∈ rack k l a w)
+    (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
+    (hM : Meter H.totalDegree (Raw.index H) a w m e δ)
+    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
+    (hg : debit l a w H.totalDegree (Raw.index H) n D.natDegree δ c <
+      credit l a w H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
+    (l+1)*c+(l+1)*columns (a-H.totalDegree) (w-Raw.index H) (w-Raw.index H)
+      (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
+      finrank k (archive pin msg (fun i => m-e*μ i) H D π l a w (131071+D.natDegree)
+        (n+D.natDegree*a)) := by
+  let h := D.natDegree
+  let L := altitude (131071+h) H
+  let b := H.totalDegree
+  let u := Raw.index H
+  have h₁ := linear_lower a w (131071+h) (n+h*a)
+  have h₂ := residual_columns hn (w-u) h
+  have h₃ := full_rank hD ha le_rfl hl
+  have h₄ := full_rank hD hw (Nat.sub_le _ _) hl
+  have h₅ := pair_reserve hM hh hf hc (131071+h) (n+h*a)
+  have h₆ := pair_archive hcan hD hM.size hM.width hp pin msg (fun i => m-e*μ i)
+    (131071+h) (n+h*a)
+  exact paid (l+1) a n L h δ c _ _ _ _ _ _ (sizeBox a w) (sizeBox (a-b) (w-u))
+    (degBox a w) (degBox (a-b) (w-u)) (derBox a w) (derBox (a-b) (w-u))
+    (poleBox a w) (poleBox (a-b) (w-u)) h₁ h₂ h₃ h₄ h₅ h₆ hg
 
-end Aster71.Swell
+theorem pair_witness (hh : ∀ i,μ i ≤ H.totalDegree+Raw.index H)
+    (hcan : ∀ P : Labels k,LC H * P ∈ atPole D a ↔ P ∈ atPole D a) (hD : 0<D.natDegree)
+    (ha : w≤a) (hw : w-Raw.index H≤a-H.totalDegree) (hl : a≤l)
+    (hp : ∀ P ∈ rack k l a w,π P ∈ rack k l a w)
+    (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
+    (hM : Meter H.totalDegree (Raw.index H) a w m e δ)
+    (hn : Raw.altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
+    (hg : debit l a w H.totalDegree (Raw.index H) n D.natDegree δ 0 <
+      credit l a w H.totalDegree (Raw.index H) n (Raw.altitude (131071+D.natDegree) H) D.natDegree) :
+    ∃ P ∈ archive pin msg (fun i => m-e*μ i) H D π l a w (131071+D.natDegree)
+      (n+D.natDegree*a), ¬LC H ∣ P := by
+  let V := archive pin msg (fun i => m-e*μ i) H D π l a w (131071+D.natDegree) (n+D.natDegree*a)
+  have h := pair_surplus hh hcan hD ha hw hl hp hf hc hM hn hg
+  rw [Nat.mul_zero,zero_add] at h
+  by_contra! hp
+  have hs := layer_stop (V:=V) (H:=H) (r:=0) archive_le (fun P hP => hp P hP.1)
+  rw [layer_start archive_le] at hs
+  exact h.not_ge hs
+
+theorem cancel_pair_pole (hH : Raw.Atom R H) (hG : Raw.Atom R G) (hD : D ≠ 0) (P : Labels k) :
+    LC (H*G) * P ∈ atPole D a ↔ P ∈ atPole D a := by
+  rw [map_mul,mul_assoc,pole_cancel hH hD,pole_cancel hG hD]
+
+theorem archive_factor (hh : H ≠ 0) (hg : G ≠ 0)
+    (ha : H.totalDegree+G.totalDegree≤a) (hw : Raw.index H+Raw.index G≤w)
+    (hP : P ∈ archive pin msg μ (H*G) D π l a w d n) :
+    P ∈ archive pin msg μ H D π l a w d n := by
+  obtain ⟨hb,Q,hq,he⟩ := in_archive.mp hP
+  refine in_archive.mpr ⟨palette_mono le_rfl ?_ hb,LC G*Q,?_,?_⟩
+  · intro F hF
+    obtain ⟨h₁,h₂⟩ := in_reserve.mp hF
+    refine in_reserve.mpr ⟨h₁,fun i => ?_⟩
+    obtain ⟨W,hW⟩ := h₂ i
+    exact ⟨G*W,by rw [←mul_assoc];exact hW⟩
+  · rw [totalDegree_mul_of_isDomain hh hg,Raw.index_mul hh hg,←Nat.sub_sub,←Nat.sub_sub] at hq
+    exact stretch (H:=G) (full_box.mpr ⟨le_rfl,le_rfl⟩) (by omega) (by omega) hq
+  · rwa [←mul_assoc,←map_mul]
+end Aster71.Banner
 end

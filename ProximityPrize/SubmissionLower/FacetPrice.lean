@@ -1,108 +1,42 @@
-import ProximityPrize.SubmissionLower.Facet
+-- PairList11_20
+import ProximityPrize.SubmissionLower.HingeEdges
 set_option autoImplicit false
 set_option Elab.async true
-set_option maxHeartbeats 3400000
+set_option maxHeartbeats 20000000
 set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.Gauge
-open Pool
-open Finset Polynomial Module
-open scoped Classical Pointwise
-
-variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
-  {f g h : Polynomial Φ} {a b c j k l m n : ℕ} {z : Φ}
-variable {v : Scale Φ} {q₀ q₁ μ α β τ : ℚ}
-
-
--- Keep the ordinary product of pairwise resultants, but strengthen its diagonal.
-theorem diagonalLift (hz : Holds v z 0) (hμ : 0<μ) (hf : f≠0)
-    (hc : 0 < lift v μ z f → m≤a) :
-    Holds v (pulse f f^(m*m))
-      (((m*m:ℕ):ℚ)*price v μ z f f+μ*((m:ℚ)*(m*lift v μ z f)-taxCap a (m*lift v μ z f))) := by
-  let x := (m:ℚ)*lift v μ z f
-  have ha : (0:ℚ)≤a := Nat.cast_nonneg _
-  have hl := lift_nonneg hz hμ hf
-  have hn := Nat.cast_nonneg (α:=ℚ) m
-  rcases le_total x (a:ℚ) with h|h
-  · have hc' : taxCap a x=x^2 := min_eq_left (by nlinarith only [mul_nonneg ha (sub_nonneg.mpr h)])
-    refine ((pulse_plain hz hμ hf).pow (m*m)).mono ?_
-    rw [show taxCap a (m*lift v μ z f)=_ from hc',price,ite_eq_left rfl]
-    unfold x
-    push_cast
-    exact le_of_eq (by ring)
-  rcases hl.eq_or_lt with h₀|h₀
-  · refine ((pulse_price hz hμ hf hf).pow (m*m)).mono ?_
-    rw [←h₀,mul_zero,mul_zero,taxCap]
-    simp
-  have hm : (m:ℚ)≤a := by exact_mod_cast hc h₀
-  have hc' : taxCap a x=(a:ℚ)^2+(x-a)^2 :=
-    min_eq_right (by nlinarith only [mul_nonneg ha (sub_nonneg.mpr h)])
-  rcases le_total ((a:ℚ)+m) x with hx|hx
-  · refine ((pulse_price hz hμ hf hf).pow (m*m)).mono (add_le_of_nonpos_right
-      (mul_nonpos_of_nonneg_of_nonpos hμ.le (sub_nonpos.mpr ?_)))
-    rw [show taxCap a (m*lift v μ z f)=_ from hc']
-    change (m:ℚ)*x≤_
-    nlinarith only [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr hx),
-      mul_nonneg ha (sub_nonneg.mpr hm)]
-  by_cases he : m=0
-  · subst m
-    refine ((pulse_price hz hμ hf hf).pow (0*0)).mono ?_
-    simp [taxCap]
-  have hL : 1≤lift v μ z f := by
-    apply le_of_mul_le_mul_left _ (show (0:ℚ)<m by positivity)
-    rw [mul_one]
-    exact hm.trans h
-  refine ((pulse_extra hz hμ hf hL).pow (m*m)).mono ?_
-  rw [show taxCap a (m*lift v μ z f)=_ from hc',price,ite_eq_left rfl]
-  have hd := mul_nonneg hμ.le (mul_nonneg (sub_nonneg.mpr hm) (sub_nonneg.mpr hx))
-  unfold x at hd ⊢
-  push_cast
-  linarith only [hd]
-
-theorem compressed (ht : free v μ z h a) (hz : Holds v z 0) (hμ : 0<μ) (hh : h≠0)
-    (hl : h.natDegree≤l) :
-    Holds v (collision h l)
-      (2*l*score v 0 h+μ*(2*a*(lift v μ z h-a))) := by
-  let wgt := fun f => (copies h f:ℚ)*lift v μ z f
-  let adjFee := fun f => μ*(copies h f*wgt f-taxCap a (wgt f))
-  have hp : Holds v (cluster h)
-      (∑ f∈parts h,∑ g∈parts h,(((copies h f*copies h g:ℕ):ℚ)*price v μ z f g+
-        (if g=f then adjFee f else 0))) := by
-    unfold cluster
-    refine Holds.prod fun f hf => Holds.prod fun g hg => ?_
-    by_cases he : g=f
-    · subst g
-      rw [ite_eq_left rfl]
-      exact diagonalLift hz hμ (good hh hf).1.ne_zero (ht f hf)
-    rw [ite_eq_right he,add_zero]
-    exact (pulse_price hz hμ (good hh hf).1.ne_zero (good hh hg).1.ne_zero).pow _
-  have hdiag (f) (hf : f ∈ parts h) :
-      (∑ g∈parts h,if g=f then adjFee f else 0)=adjFee f := by rw [sum_ite_eq',ite_eq_left hf]
-  simp only [sum_add_distrib] at hp
-  rw [sum_congr rfl hdiag,total_price _ _ _ hh] at hp
-  refine (((Holds.self v h.leadingCoeff).pow (2*l)).mul hp).mono ?_
-  have hx : (∑ f∈parts h,wgt f)=lift v μ z h := (lift_sum v μ z hh).symm
-  have hd := tax_sum (parts h) wgt a (Nat.cast_nonneg _)
-    (fun f hf => mul_nonneg (Nat.cast_nonneg _) (lift_nonneg hz hμ (good hh hf).1.ne_zero))
-  rw [hx] at hd
-  have h₁ := mul_le_mul_of_nonneg_left (hd.trans (min_le_right ..)) hμ.le
-  have h₂ := mul_le_mul_of_nonpos_right (show (h.natDegree:ℚ)≤l by exact_mod_cast hl)
-    (total_nonpos v hh)
-  unfold adjFee wgt
-  unfold wgt at h₁
-  rw [←mul_sum,sum_sub_distrib]
-  push_cast
-  linarith only [h₁,h₂]
-
-theorem strongRetained (ht : free v μ z h a) (hz : Holds v z 0) (hμ : 0<μ) (hh : h≠0)
-    (hl : h.natDegree≤l) (hu : 0≤score v 0 h) (ha : (a:ℚ)≤τ) (hl' : τ≤l)
-    (hs : μ*τ≤score v μ (taylor z h)) :
-    Holds v (collision h l) (μ*(2*a)*(τ-a)) := by
-  refine (compressed ht hz hμ hh hl).mono ?_
-  have hw : μ*τ≤score v 0 h+μ*lift v μ z h := by rw [gain_eq hμ,gain,add_sub_cancel];exact hs
-  have h₁ := mul_le_mul_of_nonneg_left hw (Nat.cast_nonneg (α:=ℚ) a)
-  have h₂ := mul_le_mul_of_nonneg_right (ha.trans hl') hu
-  linarith only [h₁,h₂]
-
-end Aster71.Gauge
+namespace Aster71.Swell
+def route11_20 : List Coupon := [
+    ⟨60663,24000,85454,677760770457711826855,⟨54609,596,2955377,490575634215857868⟩,⟨15206613,22952475,30780011⟩,⟨10905756,16034427,21805612⟩⟩,
+    ⟨59217,24000,92259,678769643461644706301,⟨53737,582,3085826,476226195376772914⟩,⟨15941809,23674381,31497123⟩,⟨11134278,16215941,21948920⟩⟩,
+    ⟨58308,24000,91153,669391134870836611256,⟨53215,569,3202918,469578244378283056⟩,⟨15993137,23727376,31550565⟩,⟨11082810,16174879,21916404⟩⟩,
+    ⟨56727,24000,86267,645030539503855462496,⟨52280,555,3357478,454649786293762121⟩,⟨15691816,23435208,31261467⟩,⟨10885962,16018708,21793212⟩⟩,
+    ⟨56231,24000,82339,634398981330672957034,⟨52109,543,3496211,455778230725731126⟩,⟨15477574,23227788,31056326⟩,⟨10735392,15900194,21700220⟩⟩,
+    ⟨54995,24000,85350,627130321235480478462,⟨51540,541,3620738,444234272441937740⟩,⟨15749025,23494031,31320700⟩,⟨10830617,15975019,21758868⟩⟩,
+    ⟨52796,24000,79772,595681739945241640898,⟨50064,524,3785114,419968929608431434⟩,⟨15393839,23149190,30979306⟩,⟨10597975,15792706,21616231⟩⟩,
+    ⟨51665,24000,69521,566433227342777715747,⟨49350,510,3932658,411010733924174617⟩,⟨14559904,22333730,30170118⟩,⟨10194049,15481224,21375006⟩⟩,
+    ⟨49586,24000,70810,550301845945173391340,⟨47981,493,4127415,390156417625322701⟩,⟨14857396,22628552,30463873⟩,⟨10220657,15501501,21390598⟩⟩,
+    ⟨48853,24000,67696,538618608415705039209,⟨47906,483,4384496,392934778532145576⟩,⟨14661753,22438187,30275245⟩,⟨10091344,15403065,21314965⟩⟩,
+    ⟨41015,24000,53647,442727431492647951074,⟨41257,425,4615251,290214169405033653⟩,⟨13760784,21561009,29405714⟩,⟨9442785,14920931,21003397⟩⟩,
+    ⟨39585,24000,62218,445046222150955267192,⟨40657,415,4919847,283028401082116469⟩,⟨14834525,22619591,30459025⟩,⟨9775498,15165672,21246452⟩⟩,
+    ⟨38205,24000,59788,432513725584939442591,⟨39736,387,5321915,278759021644974629⟩,⟨14995664,22783505,30623678⟩,⟨9664732,15083559,21284674⟩⟩,
+    ⟨34663,24000,39306,367559044722214708733,⟨36460,351,5529842,237864177622343226⟩,⟨12927915,20749282,28600614⟩,⟨8764408,14440315,20817904⟩⟩]
+theorem route11_20_paid : ready 20 11 2621420 route11_20=true := by decide +kernel
+theorem pair_first6x8_5_12 : JointPlan 8 6 13440000000000000 12 5 5880000000000000 :=
+  planned (x:=13367838760) (y:=4403679147) route11_20_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x9_5_11 : JointPlan 9 6 13440000000000000 11 5 5320000000000000 :=
+  planned (x:=13367838760) (y:=4403679147) route11_20_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x10_5_10 : JointPlan 10 6 13440000000000000 10 5 5150000000000000 :=
+  planned (x:=13367838760) (y:=4403679147) route11_20_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x11_5_9 : JointPlan 11 6 13440000000000000 9 5 4755000000000000 :=
+  planned (x:=13367838760) (y:=4403679147) route11_20_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x12_5_8 : JointPlan 12 6 13440000000000000 8 5 4585000000000000 :=
+  planned (x:=13367838760) (y:=4403679147) route11_20_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x13_5_7 : JointPlan 13 6 13440000000000000 7 5 4475000000000000 :=
+  planned (x:=13367838760) (y:=4403679147) route11_20_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x14_5_6 : JointPlan 14 6 13440000000000000 6 5 4420000000000000 :=
+  planned (x:=13367838760) (y:=4403679147) route11_20_paid (by decide +kernel) (by decide +kernel)
+end Aster71.Swell
 end

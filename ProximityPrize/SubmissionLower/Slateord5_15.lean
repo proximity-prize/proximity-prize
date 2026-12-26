@@ -1,21 +1,100 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord5_15 : List Node := [⟨111,623246⟩,⟨150,636499⟩,⟨200,658705⟩,⟨258,688311⟩,⟨329,728055⟩,⟨405,773800⟩,⟨449,777175⟩,⟨491,786917⟩,⟨543,805557⟩,⟨597,830702⟩,⟨654,862040⟩,⟨724,905567⟩,⟨798,956090⟩,⟨886,1020609⟩,⟨980,1093448⟩,⟨1090,1182435⟩,⟨1220,1291375⟩,⟨1370,1420695⟩,⟨1560,1588376⟩,⟨1843,1843430⟩]
-theorem card_ord5_15 : Card 15 5 9464 4424 63000 140 88150980239759256 := by
-  have hp : pageMix 15 5 9464 4424 63000 140 81 618479 ns_ord5_15=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 5≤q at hq
-  interval_cases q <;> decide +kernel
+-- SixLinearCost
+import ProximityPrize.SubmissionLower.Slateord5_17
+import ProximityPrize.SubmissionLower.FacetToll
 
-private theorem pass_ord5_15_0 : Coverage 15 5 9464 4424 4424 4424 5 5 63000 140 88150980239759256 1966065 3567841 0 5 :=
-  agree (xs:=[⟨9280,191,2124737,237444433753465,0⟩,⟨9355,184,2279244,247616616694059,0⟩,⟨9436,178,2437954,258120023327900,0⟩,⟨9512,172,2602517,268996616933908,0⟩,⟨9694,173,2773882,280715833372186,0⟩,⟨9784,168,2952352,292557181202981,0⟩,⟨9798,159,3136693,304533859921796,0⟩,⟨9856,153,3327932,317125171519105,0⟩,⟨9927,148,3526201,330225447897136,0⟩,⟨9935,140,3567840,343958183757243,0⟩]) (by decide +kernel)
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+section
+/-! Discard the singular contacts and choose a coordinate field and a tile at the regular samples. -/
+set_option maxHeartbeats 950000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell
+open Deck
+open Gauge
+open Pool
+open Finset Module
+open scoped Classical Pointwise
 
-theorem plan_ord5_15 : PlanB 15 5 :=
-  ⟨9464,4424,63000,140,88150980239759256,card_ord5_15,pass_ord5_15_0⟩
-end Aster71.Bevel
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  {S T U V W A B : Submodule E Φ} {f g h : Polynomial Φ}
+  {a b c d e i j k l m n p q r s t : ℕ}
+  {x y z : Φ}
+
+variable {v : Scale Φ} {q₀ q₁ μ η α β γ ω τ κ r₀ : ℚ} {δ : Derivation ℤ Φ Φ}
+
+open MvPolynomial Koala73.Geometry
+local notation "Coord" => Fin 4
+variable {φ : MvPolynomial Coord E →ₐ[E] Φ} {u : Coord → E}
+  {P Q H : MvPolynomial Coord E}
+  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
+
+variable {w₁ w₂ : Coord → ℕ} {w w' : ℕ} {B₀ : Box Coord}
+
+open Koala73.Protocol
+open Layers Census
+
+variable {ι : Coord} {ν : Coord →₀ ℕ}
+
+variable {d₀ : Derivation ℤ E E} {D₀ δ₀ η₀ : Derivation ℤ Φ Φ}
+
+variable {family : Family} {J : K → Coord → E} {I₀ : Finset K} {ξ : K →+* E}
+    {B₁ : Box Coord} {u₀ : E} {b₀ u₁ : ℕ} {r₁ : Rate} {basis : family.Basis}
+
+open Tests
+variable {k₀ : Type} [Field k₀] [Algebra (Polynomial k₀) E]
+  [IsFractionRing (Polynomial k₀) E] [Infinite E] [CharP E 2130706433]
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k₀) E)
+
+
+def linearSize (b : ℕ) := max 5 (b-1)
+
+def linearGross (b u a w : ℕ) : ℕ :=
+  117200^2*4*((6*u*a+6*w*b)*4+12*u*w*linearSize b-11*u*w*4)
+
+def LinearPermit (b u a w z : ℕ) :=
+  u=6 ∧ linearGross b u a w ≤ gross b u z 0 ∧
+    linearGross b u (b-1) (u-2) ≤ gross b u (b-1) (u-2)
+
+instance {z : ℕ} : Decidable (LinearPermit b u₁ a w z) := by unfold LinearPermit;infer_instance
+
+theorem linearPrice {s t : ℕ} (hp : core b u₁) (hx : Tile B₁ (linearSize b) 4)
+    (hg : linearGross b u₁ a w ≤ gross b u₁ s t) :
+    ticket B₁ 6 b u₁ ((117200:ℚ)^2) a w ≤ price b u₁ s t := by
+  have h : 11*u₁*w*4 ≤ (6*u₁*a+6*w*b)*4+12*u₁*w*linearSize b := by
+    have hv : 4≤linearSize b := by unfold linearSize;omega
+    refine (Nat.mul_le_mul_left _ hv).trans (le_add_left ?_)
+    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide)))
+  have hx' : (linearGross b u₁ a w:ℚ) = 36*ticket B₁ 6 b u₁ ((117200:ℚ)^2) a w := by
+    unfold linearGross
+    rw [Nat.cast_mul,Nat.cast_sub h]
+    unfold ticket Aster71.Layers.charge
+    rw [hx.x,hx.y]
+    unfold Census.mixed
+    push_cast
+    ring
+  have hy := gross_identity (bounds hp).2.2.2.2.2.1.le s t
+  have hh : (linearGross b u₁ a w:ℚ) ≤ gross b u₁ s t := by exact_mod_cast hg
+  linarith only [hx',hy,hh]
+
+theorem linearRegular (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
+    (hn : income b u₁<I₀.card) (hx : floorCash u₁≤cash b u₁)
+    (hu : u₁=6) (htop : Clipped.endWeight H ≤ 1)
+    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
+    ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ (linearSize b) 4 ∧
+      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((117200:ℚ)^2) (117200/6) := by
+  subst u₁
+  have hs : clearSet H J I₀⊆I₀ := filter_subset _ _
+  have ht := (clear_price h g hn hx).2
+  have hh := h.restrict hs (card_pos.mp (by have := ht.1;omega))
+  have he : ∀ z∈clearSet H J I₀,eval (J z) (pderiv 3 H)≠0 := fun z hz => (mem_filter.mp hz).2
+  obtain ⟨B,hB⟩ := tile (by decide : 0 < 4) (show 4 < linearSize b by unfold linearSize;omega)
+  have hT := linearSixScene hh g htop hB (le_max_right ..) he
+  obtain ⟨v,hv⟩ := has_setting (A₀:=((117200:ℚ)^2)) (l₀:=6) hφ hf
+    (h.model hB.toRoom) (by decide) (by simpa only [Nat.cast_ofNat] using hT) he
+  exact ⟨B,v,hB,hv⟩
+
+end Aster71.Swell
+end
+end

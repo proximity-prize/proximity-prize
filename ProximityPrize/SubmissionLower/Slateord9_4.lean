@@ -1,21 +1,247 @@
-import ProximityPrize.SubmissionLower.BevelPlans
-import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option maxRecDepth 38000
-set_option maxHeartbeats 4800000
-set_option linter.style.longLine false
-namespace Aster71.Bevel
-open Swell
-private def ns_ord9_4 : List Node := [⟨338,1601681⟩,⟨513,1676424⟩,⟨748,1799871⟩,⟨1030,1966572⟩,⟨1197,1986055⟩,⟨1413,2061104⟩,⟨1612,2165196⟩,⟨1972,2462845⟩,⟨2454,2887938⟩,⟨3081,3460622⟩,⟨3940,4260703⟩,⟨5146,5396676⟩,⟨7003,7157317⟩,⟨10500,10485796⟩]
-theorem card_ord9_4 : Card 4 9 18200 7000 54600 91 2219461848730026919 := by
-  have hp : pageMix 4 9 18200 7000 54600 91 212 1572817 ns_ord9_4=true := by decide +kernel
-  refine plainCard hp (by decide) (by decide) (by decide) (by decide) ?_
-  intro q hq ht
-  change 3≤q at hq
-  interval_cases q <;> decide +kernel
+-- TwinMeter
+import ProximityPrize.SubmissionLower.Arc037
 
-private theorem pass_ord9_4_0 : Coverage 4 9 18200 7000 7000 7000 9 9 54600 91 2219461848730026919 524284 2319097 0 9 :=
-  agree (xs:=[⟨15156,259,1178788,2414168946421453,0⟩,⟨15348,245,1387800,2522327690118392,0⟩,⟨15493,235,1558215,2612896841264498,0⟩,⟨15640,230,1706489,2693359555167125,0⟩,⟨15815,230,1841635,2767907708654380,0⟩,⟨15924,225,1969464,2836781744071962,0⟩,⟨16017,220,2090163,2901851144377644,0⟩,⟨16107,216,2203551,2963428686974701,0⟩,⟨16228,215,2313904,3023688703838493,0⟩,⟨14860,91,2319096,3135838947312799,0⟩]) (by decide +kernel)
+set_option autoImplicit false
 
-theorem plan_ord9_4 : PlanB 4 9 :=
-  ⟨18200,7000,54600,91,2219461848730026919,card_ord9_4,pass_ord9_4_0⟩
-end Aster71.Bevel
+section TwinMeter
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
+
+open ProximityPrize.Benchmark Koala73.Protocol
+variable {fam : Family} {ρ : K →+* k} {z : K}
+
+variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {δ : ℕ}
+
+local notation "jets" => fieldJet E ρ fam
+
+open Tests
+variable {p q : ℕ}
+
+
+variable {ι : Type} [Fintype ι] {pin msg : ι → k} {r₀ : ι → ℕ}
+variable {A U M L : ℕ}
+
+def shortCost (a w m : ℕ) := cost a w w m
+
+def leftRank (H : Form k) (a w d n m : ℕ) (α β : k) :=
+  finrank k ((physical k a w w d n).map
+    (modTest H α β (a-H.totalDegree) (w-Raw.index H) m))
+
+theorem split_pick (h₂ : (∑ i,leftRank H a w d n (r₀ i) (pin i) (msg i))+columns (a-H.totalDegree) (w-Raw.index H) (w-Raw.index H)
+      d (n-altitude d H) < columns a w w d n) :
+    ∃ F ∈ physical k a w w d n,¬H ∣ F ∧ ∀ i,∃ G,lineX (pin i)^(r₀ i) ∣
+      tube (pin i) (msg i) (F-H*G) := by
+  by_contra! h
+  let f (i : ι) := modTest H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (r₀ i)
+  have he : ∀ F ∈ physical k a w w d n,(∀ i,f i F=0) → F ∈ multiple H a w d n := by
+    intro F hF hh
+    apply factor_physical hF
+    by_contra hn
+    obtain ⟨i,hi⟩ := h F hF hn
+    obtain ⟨G,_,hg⟩ := modTest_zero.mp (hh i)
+    exact hi G hg
+  let T (i : ι) := Image (pin i) (r₀ i) ⧸ shadow H (pin i) (msg i)
+      (a-H.totalDegree) (w-Raw.index H) (r₀ i)
+  let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
+  let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
+  have ht := simultaneous (V:=physical k a w w d n) (W:=multiple H a w d n)
+    (P:=T) f he
+  rw [physical_dim] at ht
+  apply h₂.not_ge
+  exact ht.trans (Nat.add_le_add le_rfl (multiple_dim ..))
+
+theorem split_right (hs : (∑ i,shortCost a w (r₀ i)) < columns a w w d n) :
+    ∃ F ∈ physical k a w w d n,F ≠ 0 ∧ ∀ i,lineX (pin i)^(r₀ i) ∣ tube (pin i) (msg i) F := by
+  by_contra! hx
+  have ht := simultaneous (P:=fun i => Image (pin i) (r₀ i)) (V:=physical k a w w d n)
+    (W:=(⊥ : Submodule k (Form k))) (fun i => channel (pin i) (msg i) (r₀ i))
+    (by
+      intro F hF he
+      rw [Submodule.mem_bot]
+      by_contra hn
+      obtain ⟨i,hi⟩ := hx F hF hn
+      exact hi (channel_ker.mp (LinearMap.mem_ker.mpr (he i))))
+  rw [physical_dim,finrank_bot,add_zero] at ht
+  apply hs.not_ge
+  refine ht.trans (sum_le_sum fun i _ => ?_)
+  exact (Submodule.finrank_mono (show _ ≤ rangeAt (pin i) (msg i) a w w (r₀ i)
+    from Submodule.map_mono phys_le)).trans (upper_dim ..)
+
+structure TwinMeter (b u a w m e A U M p q δ : ℕ) : Prop where
+  degree : b≤a
+  width : u≤w
+  enough : ∃ n,m≤n ∧ Balanced (a-b) (w-u) n
+  tariff : ∀ j≤b+u, p*shortCost a w (m-e*j)+q*shortCost A U (M-j)
+    ≤ δ+p*shortCost (a-b) (w-u) (m-(e+1)*j)
+
+def TwinGain (d L b u a w m e A U M p q δ : ℕ) :=
+  let n := limitAt d L m e
+  262144*δ + p*columns (a-b) (w-u) (w-u) d (n-L)
+    < p*columns a w w d n + q*columns A U U d (M*178382-L)
+
+theorem TwinMeter.cover {μ : ι → ℕ}
+    (h : TwinMeter H.totalDegree (Raw.index H) a w m e A U M p q δ)
+    (hh : Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hc : Fintype.card ι=262144)
+    (hg : TwinGain d (altitude d H) H.totalDegree (Raw.index H) a w m e A U M p q δ) :
+    (∃ F ∈ physical k a w w d (limitAt d (altitude d H) m e),
+      ¬ H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F) ∨
+    (∃ F ∈ physical k A U U d (M*178382-altitude d H),F ≠ 0 ∧
+      ∀ i,lineX (pin i)^(M-μ i) ∣ tube (pin i) (msg i) F) := by
+  let n := limitAt d (altitude d H) m e
+  let rankCost (i : ι) := leftRank H a w d n (m-e*μ i) (pin i) (msg i)
+  let rightCost (i : ι) := shortCost A U (M-μ i)
+  have hb : p*(∑ i,rankCost i)+q*(∑ i,rightCost i) ≤ 262144*δ := by
+    rw [mul_sum,mul_sum,←sum_add_distrib,←hc,←card_univ,←smul_eq_mul,←sum_const]
+    refine sum_le_sum fun i _ => ?_
+    obtain ⟨t,ht,hbal⟩ := h.enough
+    have hr := modTest_bound (H:=H) (full_box.mpr ⟨le_rfl,le_rfl⟩)
+      h.degree h.width (hp i) hbal (show m-e*μ i-μ i ≤ t by omega)
+      (physical k a w w d n) phys_le
+    have hl := h.tariff _ (contact_bound hh (hp i).divides)
+    rw [Nat.succ_mul,←Nat.sub_sub] at hl
+    have hx := (Nat.add_le_add_right (Nat.mul_le_mul_left p hr) (q*rightCost i)).trans hl
+    rw [mul_add,add_right_comm] at hx
+    exact Nat.le_of_add_le_add_right hx
+  by_cases he : (∑ i,rightCost i) < columns A U U d (M*178382-altitude d H)
+  · exact Or.inr (split_right (r₀:=fun i => M-μ i) he)
+  left
+  apply split_pick (r₀:=fun i => m-e*μ i)
+  by_contra! hn
+  have ht := Nat.add_le_add (Nat.mul_le_mul_left p hn) (Nat.mul_le_mul_left q (le_of_not_gt he))
+  rw [mul_add,add_right_comm] at ht
+  exact hg.not_ge (ht.trans (Nat.add_le_add_right hb _))
+
+end Aster71.Contact
+end
+end TwinMeter
+
+section TwinSeed
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
+
+open ProximityPrize.Benchmark Koala73.Protocol
+variable {fam : Family} {ρ : K →+* k} {z : K}
+
+variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {δ : ℕ}
+
+local notation "jets" => fieldJet E ρ fam
+
+open Tests
+variable {p q : ℕ}
+
+
+variable {A U M L : ℕ}
+
+def TwinUsable (L b u n A U : ℕ) :=
+  ∃ a w m e M p q δ,
+    TwinMeter b u a w m e A U M p q δ ∧
+    TwinGain 132054 L b u a w m e A U M p q δ ∧
+    Below b u (a+b) (w+u) n ∧ M≤163
+
+structure TwinPlan (b u n A U : ℕ) : Prop where
+  reduced : A+b≤220 ∧ U+u≤95
+  tall : Below b u (220+b) (95+u) n
+  care : ∀ L,132054*b≤L → L≤(b+u)*178382 → TwinUsable L b u n A U
+
+theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
+    (fit : Fits fam 132054) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
+    ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
+  by_cases ht : (H.totalDegree+Raw.index H)*178382 ≤ altitude 132054 H
+  · exact False.elim (s.tall.sound.not_ge (tall_cost h src ht le_rfl fit).le)
+  obtain ⟨a,w,m,e,M,p,q,δ,hm,hg,hb,hM⟩ :=
+    s.care _ (altitude_degree _ h.prime.ne_zero) (le_of_not_ge ht)
+  choose μ hμ using fun i => precision_exists h.toAtom (grid ρ i) (word ρ fam i)
+  rcases hm.cover h.toAtom hμ IRSProfile.card_index hg with
+    ⟨F,hF,hn,he⟩|⟨F,hF,h0,hg⟩
+  · exfalso
+    obtain ⟨table⟩ := src.table
+    have hf : F ≠ 0 := fun h => hn (h ▸ dvd_zero H)
+    obtain ⟨x,hx⟩ := support_nonempty.mpr hf
+    have hp := (Nat.zero_le _).trans_lt (phys_mem.mp hF _ hx).2
+    obtain ⟨hb₀,hh⟩ := (physical_iff hp).mp hF
+    refine hb.sound.not_ge (regular_section h table.toSetup hb₀ hn ?_).le
+    intro z hz h₁ h₂
+    obtain ⟨s,hc,hs⟩ := chosen ρ fam hz
+    exact regular_vanish (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans (fit z hz))
+      hs hc hμ he h₁ h₂ hh
+  obtain ⟨x,hx⟩ := support_nonempty.mpr h0
+  have hp := (Nat.zero_le _).trans_lt (phys_mem.mp hF _ hx).2
+  obtain ⟨ha,hh⟩ := (physical_iff hp).mp hF
+  obtain ⟨ht,hu⟩ := full_box.mp ha
+  have hH := h.prime.ne_zero
+  have hf : altitude 132054 (H*F) < M*178382 := by
+    rw [altitude_mul hH h0]
+    omega
+  have had : accepts (grid ρ) (word ρ fam) M (H*F) := by
+    intro i
+    rw [map_mul]
+    exact (pow_dvd_pow _ (show M≤μ i+(M-μ i) by omega)).trans
+      (by rw [pow_add];exact mul_dvd_mul (hμ i).divides (hg i))
+  refine ⟨F,⟨mul_ne_zero hH h0,?_,?_,lt_of_lt_of_le hf (Nat.mul_le_mul_right _ hM),?_,src.seed.count⟩,ht,hu⟩
+  · rw [totalDegree_mul_of_isDomain hH h0]
+    have := s.reduced.1
+    omega
+  · rw [index_mul hH h0]
+    have := s.reduced.2
+    omega
+  intro z hz
+  rw [←aeval_eq_eval,←thick_one]
+  exact sample_order (j:=0) (g:=46328) hz (fit z hz) (by decide)
+    (by rw [mul_zero,add_zero];exact hf) had
+
+theorem return_factor {S : Form k} (hr : Seed fam jets R) (g : Setup fam jets)
+    (h : Rich fam jets S H n) (hb : Below H.totalDegree (Raw.index H)
+      (220+H.totalDegree) (95+Raw.index H) n) : H ∣ R := by
+  by_contra hn
+  refine hb.sound.not_ge (regular_section h g (full_box.mpr ⟨hr.degree,hr.order⟩) hn ?_).le
+  intro z hz _ _
+  exact read_zero.mp (hr.vanishes z hz)
+
+end Aster71.Contact
+end
+end TwinSeed

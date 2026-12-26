@@ -1184,12 +1184,12 @@ namespace Iris71.Geo.Echo
 open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 variable {c : Phase} {z : Entry} {u v : ℚ}
-theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272880)
+theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272924)
     (hg : z.G ≤ 3) : z.N * v ≤ cap z.G v * (z.J-z.G/2) := by
   have h₁ : reciprocal (c.L₂*z.G) = 10/89 := by
     apply le_antisymm (min_le_left _ _)
     apply le_trans _ (reciprocal_anti (mul_le_mul
-      (show (c.L₂:ℚ) ≤ 272880 by exact_mod_cast hl) hg hc.degree (by norm_num)))
+      (show (c.L₂:ℚ) ≤ 272924 by exact_mod_cast hl) hg hc.degree (by norm_num)))
     norm_num [reciprocal,min_def,max_def]
   have h₂ := mul_le_mul_of_nonneg_right b.incidence b.static
   rw [div_mul_eq_mul_div,mul_assoc _ u v,←b.product,h₁] at h₂
@@ -1201,7 +1201,7 @@ theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 2
   norm_num [Census.scale,Census.p,Dual.A,θ,Link.c,Plane.a,cap] at h₂ ⊢
   linarith only [h₂,mul_nonneg (sq_nonneg z.G) h₃,
     mul_nonneg (mul_nonneg hc.degree b.static) h₃]
-theorem Dues.low (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272880)
+theorem Dues.low (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272924)
     (h₁ : 1 ≤ z.G) (hg : z.G ≤ 3) : z.N ≤ val 3030000*z.J := by
   have hn := b.compressed hc hl hg
   have h₂ := sub_nonneg.mpr hc.reverseHalf
@@ -1273,10 +1273,10 @@ theorem Host.echo_dues (q : Host c E P false z g s t Γ h I D sh cv)
   · exact q.number.trans (large_static e.host k he (last_second k e.law e.first) h₂
       q.packet q.tuning.high q.sample q.labels)
   · intro hsmall
-    obtain ⟨D,hD,rfl,hw'⟩ := static_choice (a:=83624) q.packet (.inr ⟨q.tuning.high,rfl⟩)
+    obtain ⟨D,hD,rfl,hw'⟩ := static_choice (a:=83708) q.packet (.inr ⟨q.tuning.high,rfl⟩)
     have h₀ := static_jet hD q.sample hw' hsmall k.prime q.packet q.tuning
       (fun z hz => q.labels z hz _ k.mem)
-    have hb : trimRate 83624 ≤ 16/10000 * Census.scale := by
+    have hb : trimRate 83708 ≤ 16/10000 * Census.scale := by
       norm_num [trimRate,V,Census.scale]
     have h₁ := (q.number.trans h₀).trans (mul_le_mul_of_nonneg_right hb (pow_nonneg hs 3))
     apply le_of_mul_le_mul_right _ Census.scale_pos

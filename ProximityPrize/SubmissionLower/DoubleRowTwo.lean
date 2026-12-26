@@ -1,121 +1,51 @@
-import ProximityPrize.SubmissionLower.DoubleRowThree
-
-set_option linter.unusedSectionVars false
-section
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 16000
+-- PairList11_16
+import ProximityPrize.SubmissionLower.HingeEdges
+set_option autoImplicit false
+set_option Elab.async true
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 noncomputable section
-namespace Aster71.DoubleCut
-open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open Layers Raw Census
-open scoped Classical Pointwise
-local notation "Coord" => Fin 4
-
-variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ : ℕ}
-  {F G H Q R : Form k} {x y : Shape} {α β : k}
-local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
-local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
-
-
-
-open Hinge (pool inside charge space)
-
-open Banner
-variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
-  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
-  {π : Labels k →ₗ[k] Labels k}
-local notation "LC" => Polynomial.C (R:=Form k)
-local notation "LV" => (Polynomial.X : Labels k)
-
-open Biv
-def choices (w z t : ℕ) := min (w-t) (min z (t/2))+1
-def plot2 (w t : ℕ) (x : Σ _ : ℕ, ℕ) : Cell :=
-  (x.2,t/2-x.1,x.1,w-t-x.1-x.2)
-
-theorem two_sum (ht : t≤w) (he : t%2=0) (hp : t≤2*p) (a z : ℕ) :
-    weight a w z p 2 t =
-      ∑ i ∈ range (choices w z t),∑ j ∈ range (w-t-i+1), (a+1-(j+t/2)) := by
-  symm
-  rw [sum_sigma',weight]
-  refine sum_bij' (fun x _ => plot2 w t x) (fun y _ => ⟨y.2.2.1,y.1⟩)
-    ?_ ?_ ?_ ?_ ?_
-  · rintro ⟨i,j⟩ hij
-    simp only [mem_sigma,mem_range,choices] at hij
-    rw [plot2,plate_mem]
-    simp only [markAt,ite_true];omega
-  · rintro ⟨b,c,d,s⟩ h
-    rw [plate_mem] at h
-    simp only [markAt,ite_true] at h
-    simp only [mem_sigma,mem_range,choices];omega
-  · rintro ⟨i,j⟩ _
-    rfl
-  · rintro ⟨b,c,d,s⟩ h
-    rw [plate_mem] at h
-    simp only [markAt,ite_true] at h
-    simp only [plot2,Prod.mk.injEq,true_and];omega
-  · rintro ⟨i,j⟩ hij
-    simp only [mem_sigma,mem_range,choices] at hij
-    change a+1-(j+t/2)=a+1-(j+(t/2-i)+i)
-    omega
-
-def integrated (m t n : ℤ) :=
-  n*(6*t*m+9*t+7+3*n*m-n^2-3*n*t-3*m^2)
-
-def vol2 (a w z p t : ℕ) :=
-  if t≤w ∧ t%2=0 ∧ t≤2*p then
-    (integrated (w-t:ℕ) (a-t/2:ℕ) (choices w z t)/6).toNat
-  else 0
-
-theorem fiber2 (ha : w≤a) (ht : t≤w) (he : t%2=0) (hi : i≤w-t) :
-    2*∑ j ∈ range (w-t-i+1),(a+1-(j+t/2)) =
-      (w-t-i+1)*(2*(a-t/2)+2-(w-t-i)) := by
-  refine descending fun j hj => ?_
-  omega
-
-theorem families (ha : w≤a) (ht : t≤w) (he : t%2=0) (hn : n≤w-t+1) :
-    6*((∑ i ∈ range n,∑ j ∈ range (w-t-i+1),(a+1-(j+t/2)) : ℕ):ℤ) =
-      integrated (w-t:ℕ) (a-t/2:ℕ) n := by
-  induction n with
-  | zero => simp [integrated]
-  | succ n ih =>
-    have hg : (2:ℤ)*((∑ j ∈ range (w-t-n+1),(a+1-(j+t/2)) : ℕ):ℤ) =
-        ((w-t-n:ℕ)+1:ℤ)*(2*(a-t/2:ℕ)+2-(w-t-n:ℕ):ℤ) := by
-      have h := congrArg (fun y : ℕ => (y:ℤ)) (fiber2 ha ht he (i:=n) (by omega))
-      rw [Nat.cast_mul,Nat.cast_ofNat,Nat.cast_mul,Nat.cast_add,Nat.cast_one,
-        Nat.cast_sub (by omega : w-t-n≤2*(a-t/2)+2),
-        Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at h
-      exact h
-    rw [Nat.cast_sub (show n≤w-t by omega)] at hg
-    rw [sum_range_succ,Nat.cast_add,mul_add,ih (by omega),Nat.cast_succ]
-    unfold integrated
-    linear_combination 3*hg
-
-theorem two_closed (ha : w≤a) (z p t : ℕ) :
-    weight a w z p 2 t = vol2 a w z p t := by
-  unfold vol2
-  split
-  · rename_i h
-    obtain ⟨ht,he,hp⟩ := h
-    rw [two_sum ht he hp,←families ha ht he (n:=choices w z t) (by unfold choices;omega)]
-    omega
-  · rename_i h
-    refine sum_eq_zero fun x hx => ?_
-    obtain ⟨b,c,d,s⟩ := x
-    rw [plate_mem] at hx
-    simp only [markAt,ite_true] at hx
-    omega
-
-def volume (a w z p r q t : ℕ) :=
-  if q≤t then if r=2 then vol2 a w z p (t-q) else vol3 a w z p (t-q) else 0
-
-theorem volume_eq (ha : w≤a) (hr : r=2 ∨ r=3) (z p q t : ℕ) :
-    (rowC a w z p r q t).card = volume a w z p r q t := by
-  rw [row_eq,volume]
-  rcases hr with rfl | rfl
-  · rw [if_pos rfl,two_closed ha]
-  · rw [if_neg (by decide : ¬ (3:ℕ)=2),three_closed ha]
-
-end Aster71.DoubleCut
-end
+namespace Aster71.Swell
+def route11_16 : List Coupon := [
+    ⟨62960,24000,107032,676967309102504416234,⟨55422,630,2545416,498015474871487322⟩,⟨14383999,21925936,29761008⟩,⟨11986328,16907200,22503098⟩⟩,
+    ⟨61565,24000,107531,664751112486919418374,⟨54705,609,2724947,488381996227266485⟩,⟨14370545,22119677,29954224⟩,⟨11986084,16906964,22502889⟩⟩,
+    ⟨58606,24000,99327,622672319128534860833,⟨52802,592,2886094,452547795612838794⟩,⟨13945975,21697410,29535548⟩,⟨11654730,16635483,22283663⟩⟩,
+    ⟨59714,24000,98131,634186723055088017537,⟨53959,584,3030739,480289990781925929⟩,⟨13965967,21742722,29580962⟩,⟨11624766,16611119,22264098⟩⟩,
+    ⟨58328,24000,122942,658698331266430509955,⟨53115,570,3160573,466910286885645728⟩,⟨15658863,23403009,31230136⟩,⟨12470911,17309213,22831009⟩⟩,
+    ⟨56691,24000,93167,598428628620574913108,⟨52047,557,3277112,448767591336473031⟩,⟨13827653,21610713,29450831⟩,⟨11405324,16433248,22121632⟩⟩,
+    ⟨55840,24000,89017,583468738577180616890,⟨51860,555,3430943,445378174074096601⟩,⟨13550969,21339557,29181455⟩,⟨11239990,16300251,22015695⟩⟩,
+    ⟨53967,24000,97642,578439161054994268437,⟨50590,539,3569022,424732967287481468⟩,⟨14224395,22002168,29840397⟩,⟨11536407,16539222,22206359⟩⟩,
+    ⟨52639,24000,105952,578253723738943722403,⟨49677,524,3692961,411756001356402748⟩,⟨14914242,22681229,30515704⟩,⟨11815284,16766461,22389102⟩⟩,
+    ⟨50846,24000,85967,533477919571373845070,⟨48488,508,3856561,393900849632901257⟩,⟨13684822,21476802,29319509⟩,⟨11067072,16162019,21906086⟩⟩,
+    ⟨48877,24000,86958,516487044770517159514,⟨47097,492,4003409,372563249295628017⟩,⟨13871876,21662627,29504818⟩,⟨11081756,16173670,21915281⟩⟩,
+    ⟨43581,24000,69747,442332980350502731198,⟨43218,470,4197248,306957495295226921⟩,⟨12734014,20546069,28395020⟩,⟨10354503,15603907,21469532⟩⟩,
+    ⟨40117,24000,53744,392528498777265488863,⟨40516,437,4453115,271312363767128128⟩,⟨11800715,19629581,27483673⟩,⟨9647219,15070592,21088171⟩⟩,
+    ⟨37950,24000,50466,370368851722718611020,⟨39156,415,4790860,255710240269173257⟩,⟨11700059,19531874,27386808⟩,⟨9483013,14950132,21060546⟩⟩,
+    ⟨37646,24000,40163,398464503196855083052,⟨32995,195,4816314,251620592561561913⟩,⟨14315314,22146284,30000176⟩,⟨9001213,15478246,22027448⟩⟩]
+theorem route11_16_paid : ready 16 11 2097136 route11_16=true := by decide +kernel
+theorem pair_first6x2_5_14 : JointPlan 2 6 13440000000000000 14 5 10205000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x3_5_13 : JointPlan 3 6 13440000000000000 13 5 9530000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x4_5_12 : JointPlan 4 6 13440000000000000 12 5 7980000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x5_5_11 : JointPlan 5 6 13440000000000000 11 5 7565000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x6_5_10 : JointPlan 6 6 13440000000000000 10 5 7115000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x7_5_9 : JointPlan 7 6 13440000000000000 9 5 6330000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x8_5_8 : JointPlan 8 6 13440000000000000 8 5 5880000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x9_5_7 : JointPlan 9 6 13440000000000000 7 5 5320000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x8more_5_8 : JointPlan 8 6 141000000000000000 8 5 5150000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x9more_5_7 : JointPlan 9 6 151000000000000000 7 5 4960000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+theorem pair_first6x10more_5_6 : JointPlan 10 6 154000000000000000 6 5 4765000000000000 :=
+  planned (x:=13397853860) (y:=4749823800) route11_16_paid (by decide +kernel) (by decide +kernel)
+end Aster71.Swell
 end
