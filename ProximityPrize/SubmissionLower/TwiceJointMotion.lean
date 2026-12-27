@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.TwiceShadowSeed
 import ProximityPrize.SubmissionLower.TwiceJointLayers
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false

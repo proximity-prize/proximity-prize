@@ -4,7 +4,6 @@ import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.Derivation.Lie
-set_option linter.all false
 
 set_option Elab.async true
 section

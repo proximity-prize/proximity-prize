@@ -1,7 +1,6 @@
 -- MidCost
 import ProximityPrize.SubmissionLower.UpperCut
 import ProximityPrize.SubmissionLower.BevelReserve
-set_option linter.all false
 
 set_option autoImplicit false
 

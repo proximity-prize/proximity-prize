@@ -1,7 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky017
 import ProximityPrize.SubmissionLower.Sky019
-set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -487,11 +486,11 @@ open scoped Polynomial.Bivariate
 variable (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k E] [FiniteDimensional k E]
 structure Receipt (α β : E) (n' H N : ℚ) : Prop where
   generate : Algebra.adjoin k ({α,β} : Set E) = ⊤
-  small : finrank k E ≤ 1000 → N ≤ 10287*H
+  small : finrank k E ≤ 1000 → N ≤ 8900*H
   value : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → horizontal F = 0 →
-    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 10287*H
+    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 8900*H
   span : let A := breadth 9 (finrank k E) 1000
-    support k α β A 1000 = ⊤ → N ≤ 10287/1000*(A*n'+1000*H)
+    support k α β A 1000 = ⊤ → N ≤ 8900/1000*(A*n'+1000*H)
   seed : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → F.natDegree = 0 →
     N ≤ p*horizontal F+n' ∨ n' = p*finrank k E
   relation : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 →
@@ -522,7 +521,7 @@ theorem Receipt.price (h : Receipt k α β n' H N)
     · apply Price.value
       apply h.small
       have hh : (finrank k E : ℚ) ≤ 1000 := by
-        have ht := hc.small
+        have ht := (mul_le_mul_of_nonneg_right hc.time hc.reverse).trans hc.cap
         unfold p at he ht
         linarith only [ht,he]
       exact_mod_cast hh
@@ -583,25 +582,25 @@ theorem Sheet.Span.tangent (h : C.Span P (val 101000000*d)) (hp : P.Tangent)
   field_simp
   linarith only [h,h₂]
 private theorem local_line {d r : ℚ} (hd : 0 < d)
-    (hc : d*r ≤ val P.C) (hl : P.L ≤ 68998) (hv : P.C ≤ 1960000000) :
-    (52152-max 0 (209/10-280*r)*d)*val 101000000*p ≤
+    (hc : d*r ≤ val P.C) (hl : P.L ≤ 51786) (hv : P.C ≤ 1800000000) :
+    (52152-max 0 (1565/100-307*r)*d)*val 101000000*p ≤
       reciprocal (P.L*(val 101000000*d))*scale := by
   let e := max 0 (1-P.L*(val 101000000*d)/274860000)
   have he : 0 ≤ e := le_max_left _ _
-  have hh : 1-(68998:ℚ)*(101/100*d)/274860000 ≤ e := by
+  have hh : 1-(51786:ℚ)*(101/100*d)/274860000 ≤ e := by
     apply le_trans _ (le_max_right _ _)
-    have hb : (P.L:ℚ) ≤ 68998 := by exact_mod_cast hl
+    have hb : (P.L:ℚ) ≤ 51786 := by exact_mod_cast hl
     norm_num [val,unit,Certificate.rat]
     linarith only [mul_le_mul_of_nonneg_right hb hd.le]
-  have ht : (val P.C) ≤ 98/5 := (val_le.mpr hv).trans (by norm_num [val,unit,Certificate.rat])
-  have h₁ := mul_le_mul_of_nonneg_right (le_max_right (0:ℚ) (209/10-280*r)) hd.le
+  have ht : (val P.C) ≤ 18 := (val_le.mpr hv).trans (by norm_num [val,unit,Certificate.rat])
+  have h₁ := mul_le_mul_of_nonneg_right (le_max_right (0:ℚ) (1565/100-307*r)) hd.le
   have h₂ : (969*e-289)/1369/(4001/1000) ≤ e^2/(4001/1000*(1+e)) := by
     rw [div_le_div_iff₀ (by norm_num) (by positivity)]
     linarith only [sq_nonneg (20*e-17)]
   change _ ≤ min (10/89) (e^2/(4001/1000*(1+e))) * scale
   rw [min_mul_of_nonneg _ _ scale_pos.le]
   apply le_min
-  · have h₀ := mul_nonneg (le_max_left (0:ℚ) (209/10-280*r)) hd.le
+  · have h₀ := mul_nonneg (le_max_left (0:ℚ) (1565/100-307*r)) hd.le
     norm_num [val,unit,Certificate.rat,p,scale]
     linarith only [h₀]
   refine le_trans ?_ (mul_le_mul_of_nonneg_right h₂ scale_pos.le)
@@ -613,7 +612,7 @@ theorem Sheet.Span.adjust {r : ℚ} (h : C.Span P (val 101000000*d))
   unfold Phase.allowance
   split
   · rename_i hcfg
-    rcases min_choice (val P.loss) (max 0 (209/10-280*r)) with he|he
+    rcases min_choice (val P.loss) (max 0 (1565/100-307*r)) with he|he
     · rw [he]
       exact h.tangent hp hd
     rw [he]
@@ -621,7 +620,7 @@ theorem Sheet.Span.adjust {r : ℚ} (h : C.Span P (val 101000000*d))
     apply le_of_mul_le_mul_right _ (mul_pos (val_pos (show 0 < 101000000 by decide)) p_pos)
     apply le_of_mul_le_mul_right _ hd
     unfold Span at h
-    generalize max (0:ℚ) (209/10-280*r) = loss at h₂ ⊢
+    generalize max (0:ℚ) (1565/100-307*r) = loss at h₂ ⊢
     field_simp
     linarith only [h,h₂]
   exact h.tangent hp hd
@@ -1112,7 +1111,7 @@ theorem Sheet.PlaneCharge.sum {ι : Type*} {I : Finset ι} {s : ι → Sheet}
   rw [mul_sum,sum_mul,mul_sum]
   exact sum_le_sum fun i hi => hs i hi x hx hh ht
 theorem accidental (hg : 1 ≤ g) (ha : a₁ ≤ 397000)
-    (hn : 0 ≤ n) (hn' : 13/2000*n ≤ g)
+    (hn : 0 ≤ n) (hn' : 57/10000*n ≤ g)
     (hH : H' ≤ 1720000)
     (hq : p*j ≤ (g+1)*H'/θ+a₁*n) : j ≤ g/θ := by
   have h₀ := mul_le_mul_of_nonneg_left hH (show 0 ≤ g+1 by linarith only [hg])
@@ -1148,7 +1147,7 @@ theorem Sheet.scalar_charge (hg : 0 < g)
     C.PlaneCharge P (val 101000000*(g/θ)) h :=
   hs.charge (mul_pos (val_pos (by decide)) (div_pos hg θ_pos))
 theorem Sheet.accidental_charge (hg : 1 ≤ g) (ha : a₁ ≤ 397000)
-    (hn : 0 ≤ n) (hn' : 13/2000*n ≤ g) (hH : H' ≤ 1720000)
+    (hn : 0 ≤ n) (hn' : 57/10000*n ≤ g) (hH : H' ≤ 1720000)
     (hq : p*j ≤ (g+1)*H'/θ+a₁*n) (hs : C.Span P (val 101000000*j)) :
     C.PlaneCharge P (val 101000000*(g/θ)) h :=
   scalar_charge (by linarith only [hg]) (hs.mono (mul_le_mul_of_nonneg_left
@@ -1172,7 +1171,7 @@ theorem away_low (hg : 1 ≤ g) (hx : 0 ≤ x)
     (hd : x*awayDegree g ≤ reciprocal (P.L*awayDegree g)) : 7*x ≤ awayRate x := by
   have hh := (mul_le_mul_of_nonneg_left (away_one hg) hx).trans (hd.trans (min_le_left _ _))
   exact le_min (by linarith only [hh]) (by linarith only [hx])
-theorem away_accident (hg : 1 ≤ g) (ha : a₁ ≤ 1000000) (hn : 0 ≤ n) (hn' : 13/2000*n ≤ g)
+theorem away_accident (hg : 1 ≤ g) (ha : a₁ ≤ 1000000) (hn : 0 ≤ n) (hn' : 57/10000*n ≤ g)
     (hH : H ≤ 3490000) (hq : p*j ≤ (g+1)*H/θ+a₁*n) : j ≤ awayDegree g := by
   have h₀ := mul_le_mul_of_nonneg_left hH (show 0 ≤ g+1 by linarith only [hg])
   have h₁ := mul_le_mul_of_nonneg_right ha hn

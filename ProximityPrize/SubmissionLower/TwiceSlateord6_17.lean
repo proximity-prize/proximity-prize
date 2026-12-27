@@ -1,6 +1,5 @@
 -- SkyFourTable
 import ProximityPrize.SubmissionLower.TwiceSlateord5_19
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false

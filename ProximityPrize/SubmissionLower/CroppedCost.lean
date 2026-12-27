@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.CroppedMoments
 import ProximityPrize.SubmissionLower.CroppedRows
-set_option linter.all false
 
 set_option autoImplicit false
 

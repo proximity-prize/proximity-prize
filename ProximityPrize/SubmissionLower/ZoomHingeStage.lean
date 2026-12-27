@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.ZoomHingeProof
 import ProximityPrize.SubmissionLower.ZoomFanStage
-set_option linter.all false
 
 set_option autoImplicit false
 set_option maxHeartbeats 1250000

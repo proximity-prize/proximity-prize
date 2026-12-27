@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.TwiceCrossReverse
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
@@ -19,7 +18,7 @@ variable {U V : System} {c f F : R} {r : ℚ} {d : ℕ → ℕ}
 /-- The loss in first mixed degree for a factor that survives restriction of
 the first seed. The normalization is chosen so the whole box has cost 88024. -/
 def faceLoss (f : R) : ℚ :=
-  3/4 * (staticFee slots f / spaceVolume) + (wt (seedF slots 1) f:ℚ)*88024/(4*276800)
+  3/4 * (staticFee slots f / spaceVolume) + (wt (seedF slots 1) f:ℚ)*88024/(4*277200)
 
 theorem faceLoss_nn (f : R) : 0 ≤ faceLoss f :=
   add_nonneg (mul_nonneg (by norm_num) (div_nonneg (area_pos _ _) (by norm_num [spaceVolume])))
@@ -41,12 +40,12 @@ theorem faceLoss_pow (hc : c ≠ 0) (n : ℕ) : faceLoss (c^n) = n*faceLoss c :=
   ring
 
 theorem faceLoss_max (hf : f ∈ boxSpace slots Ω 88021 28892 limits) :
-    faceLoss f ≤ 88024 - (3/4 * (jetArea 3 3 / spaceVolume) + 88024/(4*276800)) := by
+    faceLoss f ≤ 88024 - (3/4 * (jetArea 3 3 / spaceVolume) + 88024/(4*277200)) := by
   obtain ⟨h₁,h₂,h₃⟩ := (box_mem slots).mp hf
   have h₁' : (wt (jetF slots) f:ℚ) ≤ 88021 := by exact_mod_cast h₁
   have h₂' : (wt (idxF slots) f:ℚ) ≤ 28892 := by exact_mod_cast h₂
-  have h₃' : (wt (seedF slots 1) f:ℚ) ≤ 276799 :=
-    by exact_mod_cast (show wt (seedF slots 1) f ≤ 276799 from h₃ 1)
+  have h₃' : (wt (seedF slots 1) f:ℚ) ≤ 277199 :=
+    by exact_mod_cast (show wt (seedF slots 1) f ≤ 277199 from h₃ 1)
   norm_num [faceLoss,staticFee,area_formula,spaceVolume]
   linarith only [h₁',h₂',h₃']
 
@@ -55,12 +54,12 @@ theorem faceLoss_width (hc : c ≠ 0) (hpr : Primitive V)
     (p : LayerData fourSlots (rest orderS limits)
       (liftSystem (Generic 1) (generic slotsS Ω) (multiple c V)) 4 r d) :
     ratio d 1 * 88024 = faceLoss f +
-      (3/4 * (jetArea 3 3 / spaceVolume) + 88024/(4*276800)) := by
+      (3/4 * (jetArea 3 3 / spaceVolume) + 88024/(4*277200)) := by
   obtain ⟨b,hb,hb',hbj,hbi,hbs⟩ := LayerData.first_width (n:=2) alignS hc hpr hf ht p
   have ht₄ := unit4 (E:=fourSlots) (rest orderS limits) hb
   have he : d 0 = spaceMass 4 (rest orderS limits) := p.volume
   have hi : orderS (.inl 0) = 1 := rfl
-  have hl : rest orderS limits 0 = 276799 := rfl
+  have hl : rest orderS limits 0 = 277199 := rfl
   rw [hb',hbj,hbi,hbs 0,hi,hl,← he] at ht₄
   unfold Atlas71.Multi.normalized at ht₄
   rw [mul_div_right_comm] at ht₄

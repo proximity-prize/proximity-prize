@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.BendStrip
-set_option linter.all false
 set_option autoImplicit false
 section
 /-! Count tail slices by parametrizing the second and third derivative exponents. -/

@@ -7,7 +7,6 @@ import ProximityPrize.SubmissionLower.DoubleMomentDegree
 import ProximityPrize.SubmissionLower.DoubleMomentPoles
 import ProximityPrize.SubmissionLower.DoubleRowThree
 import ProximityPrize.SubmissionLower.CroppedPages
-set_option linter.all false
 
 set_option autoImplicit false
 

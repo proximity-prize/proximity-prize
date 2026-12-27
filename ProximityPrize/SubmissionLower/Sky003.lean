@@ -1,6 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky002
-set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -23,12 +22,12 @@ structure Phase where
   proper : ℕ
   curve : ℕ
 def first : Phase :=
-  ⟨1824363000,68998,37936,265112,17191,217033237,4,6,3663099,1670000000,8400,157⟩
+  ⟨1798103000,51786,11434,268708,17449,213520279,4,6,3717994,1251000000,8400,157⟩
 def second : Phase :=
-  ⟨1713300000,72936,41880,272964,18455,202000000,5,7,3932401,2110000000,12700,270⟩
-def Window.r (W : Window) : ℕ := if W.l ≤ 900000 then 0 else W.l-250000
+  ⟨1713300000,55705,15353,276546,18429,202000000,5,7,3926726,1350000000,12700,270⟩
+def Window.r (W : Window) : ℕ := if W.l ≤ 820000 then 0 else W.l-250000
 def Active (z : Entry) (r : ℚ) : Prop :=
-  val 900000 < z.t ∧ 0 < r ∧ r ≤ z.t-val 250000
+  val 820000 < z.t ∧ 0 < r ∧ r ≤ z.t-val 250000
 def Phase.eta (P : Phase) (r : ℚ) :=
   if r ≤ val 1100000 then P.early*r
   else if val 1175000 ≤ r then P.late*(r+val 205000) else P.late*r

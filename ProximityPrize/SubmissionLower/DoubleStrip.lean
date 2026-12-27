@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.DoubleSieve
 import ProximityPrize.SubmissionLower.Arc025
-set_option linter.all false
 
 set_option autoImplicit false
 

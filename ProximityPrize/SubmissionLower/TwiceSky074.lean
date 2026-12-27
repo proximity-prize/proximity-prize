@@ -1,6 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.TwiceSky073
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
@@ -80,7 +79,7 @@ theorem chosen (D : Standard P) (hg : GridData A f Γ) (hh : Exact A P q) (hi : 
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 205461*1476+2052*min (Pressure.ht P-4*d₀) 270875 <
+    (hc : 205367*1476+2052*min (Pressure.ht P-4*d₀) 270125 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hx : cnt q 4 ≤ Pressure.ht P-4*d₀) (hm : Frequent A f Γ q E) :
     ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)),
@@ -915,7 +914,7 @@ theorem extra_price (hs : d.Safe) (hm : d.Match) (hex : d.Extra)
     (hq : ∀ i, q i ≤ 5) (hk : cnt q 5 ≤ d.hi) (hx : ht P ≤ 900000)
     (hfour : cnt q 4 ≤ d.fourthCap)
     (hc : d.Accounts a (offset q) (cnt q 4) (cnt q 5) (quartic q)
-      (ht P-4*d₀) (d.altitude q a)) : Γ.card ≤ 339972*E := by
+      (ht P-4*d₀) (d.altitude q a)) : Γ.card ≤ 342472*E := by
   obtain ⟨Δ,hΔ,hcost,hl,hr⟩ := d.retain hprofile hi hu.le hv he hz hk hfour
   have ha : a ≤ 21100 := by have := hh.lower; have := hh.cap; omega
   have hd := d.extra_budget hs hm hex hq ha hE (show degreeOf 3 P ≤ E by omega) (quartic_ht hu) hc
@@ -957,14 +956,14 @@ theorem motionJoint_match : motionJoint.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionJoint_extra : motionJoint.Extra := by unfold Extra; decide +kernel
-theorem joint_count {x m v n j a b : ℕ} (hb : a+953 ≤ b)
+theorem joint_count {x m v n j a b : ℕ} (hb : a+980 ≤ b)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (hx : n+b ≤ x)
     (hi : 2*v+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b) :
     2*sites+3*(m-(sites-v))+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b := by
   unfold sites d₀ at *
   omega
 theorem motionJoint_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+953 ≤ b) (hb' : b ≤ a+5411)
+    (hb : a+980 ≤ b) (hb' : b ≤ a+5433)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < sites+j+n+n)
     (hi : 2*sites+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b)
@@ -1016,16 +1015,16 @@ theorem joint_price (h : Input r g t B V F a w) (ho : Output B V F g f w t)
     (hn : cnt q 4 + B.natDegree ≤ Pressure.ht P-4*d₀)
     (hr : 2*cnt q 2+3*cnt q 3+3*cnt q 4+4*cnt q 5 ≤
       8*d₀+5*(Pressure.ht P-4*d₀)+6*a+2*B.natDegree) :
-    Γ.card ≤ 339972*E := by
+    Γ.card ≤ 342472*E := by
   have ha : a ≤ 21100 := by have := h.lower; have := h.cap; omega
   have hm := Miss.Stage.cap (cnt_le q 3) (cnt_le q 4) (cnt_le q 5) ht
   have hj : cnt q 5 ≤ cnt q 4 := by have := Miss.count_four q; omega
-  have hs := joint_count (show a+953 ≤ B.natDegree by have := h.lower; omega) (cnt_le q 3) (cnt_le q 4) hj hn hr
+  have hs := joint_count (show a+980 ≤ B.natDegree by have := h.lower; omega) (cnt_le q 3) (cnt_le q 4) hj hn hr
   have hm' : offset q ≤ sites := (Nat.sub_le ..).trans (cnt_le q 3)
   have ht' := lt_of_lt_of_le ht (Nat.add_le_add_right (Nat.add_le_add_right
     (Nat.add_le_add_right (cnt_le q 3) (cnt q 5)) (cnt q 4)) (cnt q 4))
   exact motionJoint.extra_price motionJoint_safe motionJoint_match motionJoint_extra h ho hΓ hg hi hu hv hh hp he hE
-    hq (cnt_le q 5) hm (cnt_le q 4) (motionJoint_valid ha (show a+953 ≤ B.natDegree by have := h.lower; omega) h.upper hm' (cnt_le q 4) hj
+    hq (cnt_le q 5) hm (cnt_le q 4) (motionJoint_valid ha (show a+980 ≤ B.natDegree by have := h.lower; omega) h.upper hm' (cnt_le q 4) hj
       (Miss.count_four q) hn ht' hs (motionJoint.lower_bound q a))
 theorem tangent_zero (h : Input r g t B V F a w)
     (hh : Exact (frame r B V F w) P q) (hg : GridData (frame r B V F w) (raw f) Γ)
@@ -1309,7 +1308,7 @@ theorem many (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hw : ∀ z ∈ t, ∀ y ∈ t, wedge B V F w P z y = 0) (hm : EqualMoments h P)
     (D : Standard P) (hz : z ∈ Γ) (U : Root P (label z))
     (hQ : U.Q = D.Q) (hN : U.N = D.N (label z)) (hf : U.flow ≠ 0)
-    (hl : 339972*E < Γ.card) :
+    (hl : 342472*E < Γ.card) :
     Sheet.lift B ∣ D.Q ∧ ∃ Δ ⊆ Γ, Γ.card ≤ Δ.card+501*E ∧ ∀ y ∈ Δ, Paired h D U y := by
   obtain ⟨Λ,hΛ,hL,hg'⟩ := keep D hg hu.le hv.le hb (by omega : degreeOf 3 P ≤ E) hE hx
   have hD : Sheet.lift B ∣ D.Q := by

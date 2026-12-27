@@ -1,6 +1,5 @@
 -- TripleTwice
 import ProximityPrize.SubmissionLower.Slateord9_21
-set_option linter.all false
 
 set_option autoImplicit false
 

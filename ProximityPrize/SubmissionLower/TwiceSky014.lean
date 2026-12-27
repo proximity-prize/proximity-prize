@@ -2,7 +2,6 @@
 import ProximityPrize.SubmissionLower.TwiceSky009
 import ProximityPrize.SubmissionLower.LegacyPart156
 import ProximityPrize.SubmissionLower.LegacyPart170
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false

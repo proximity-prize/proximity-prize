@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Arc008
-set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 13000

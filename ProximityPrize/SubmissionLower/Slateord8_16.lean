@@ -1,7 +1,6 @@
 -- TiltRates
 import ProximityPrize.SubmissionLower.Slateord7_9
 import ProximityPrize.SubmissionLower.BevelCouple
-set_option linter.all false
 
 set_option autoImplicit false
 
@@ -33,60 +32,24 @@ local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
 
 open Swell Biv
-variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
+variable {L₀ L₁ t₀ δ trim₀ trim₁ X₀ : ℕ}
 
 
 
 variable {M B C J V Z₁ h₀ χ ξ : ℕ}
 
-def refundTest (χ b x y L₁ M B V C J Z₁ : ℕ) :=
-  decide (262144*C ≤ B*(M*178373-J) ∨
-    (7≤M ∧ M≤8 ∧ b≤M+2 ∧ ((if M=7 then 3 else 9)*B≤262144*Z₁ ∧
-    262144*C ≤ B*((if M=7 then 1285060+3*971 else 1441711+9*971)-J))) ∨
-    (M=9 ∧ b=12 ∧ 16≤L₁ ∧ x<y ∧ 262144*C ≤ B*(262144+11*131071-J)) ∨
-    (M=9 ∧ b=12 ∧ 15≤L₁ ∧ x<y ∧ 9*B≤262144*Z₁ ∧ 262144*C ≤ B*(1620154+9*971-J)) ∨
-    (M=9 ∧ b=11 ∧ χ=1 ∧
-      262144*C ≤ B*(9*178373-J)+V*(1572854-J) ∧ 262144*C ≤ B*(1678295-J)))
+def refundTest (χ b x y L₁ M B V C J _Z₁ : ℕ) :=
+  decide (262144*C ≤ B*(credit χ b M L₁ x y-J)+V*(credit χ b 8 L₁ x y-J))
 
 theorem refund_sound {x y : ℕ} (ht : refundTest χ b x y L₁ M B V C J Z₁=true)
-    (hl : L ≤ J) : Pays χ b u L h₀ L₁ x y M B V (C-(971-h₀)*Z₁) := by
+    (hl : L ≤ J) : Pays χ b u L h₀ L₁ x y M B V (C-(979-h₀)*Z₁) := by
   intro ι _ μ bal
-  rw [Nat.mul_sub]
-  have rise {A m e : ℕ} (hm : A+e*h₀ ≤ (∑ i,(m-μ i)) + L)
-      (hv : e*B≤262144*Z₁) (ha : 262144*C ≤ B*(A+e*971-J)) :
-      262144*C-262144*((971-h₀)*Z₁) ≤ B*(∑ i,(m-μ i)) + V*(∑ i,(8-μ i)) := by
-    have hp : A+e*971-J ≤ (∑ i,(m-μ i))+e*(971-h₀) := by
-      have h := Nat.mul_le_mul_left e (show 971≤h₀+(971-h₀) by omega)
-      rw [mul_add] at h
-      omega
-    have he := ha.trans (Nat.mul_le_mul_left B hp)
-    rw [mul_add,show B*(e*(971-h₀))=e*B*(971-h₀) by ring] at he
-    have hh := Nat.mul_le_mul_right (971-h₀) hv
-    rw [show 262144*Z₁*(971-h₀)=262144*((971-h₀)*Z₁) by ring] at hh
-    omega
-  have base {A m : ℕ} (hm : A ≤ (∑ i,(m-μ i)) + L)
-      (ha : 262144*C ≤ B*(A-J)) :
-      262144*C ≤ B*(∑ i,(m-μ i)) + V*(∑ i,(8-μ i)) :=
-    ha.trans ((Nat.mul_le_mul_left B (by omega : A-J ≤ ∑ i,(m-μ i))).trans (Nat.le_add_right ..))
   rw [refundTest,decide_eq_true_eq] at ht
-  apply le_trans (b:=262144*C-262144*((971-h₀)*Z₁)) (le_refl _)
-  rcases ht with ha | ⟨hm,hn,hb,hz,ha⟩ | ⟨rfl,hb,hs,hxy,ha⟩ | ⟨rfl,hb,hs,hxy,hz,ha⟩ | ⟨rfl,hb,hχ,ha,he⟩
-  · exact (Nat.sub_le ..).trans (base (bal.base M) ha)
-  · have hh := bal.floor M hm hn hb
-    by_cases hM : M=7
-    · simp only [hM,ite_true] at hh hz ha ⊢
-      exact rise (A:=1285060) (e:=3) hh hz ha
-    simp only [hM,ite_false] at hh hz ha
-    exact rise (A:=1441711) (e:=9) hh hz ha
-  · exact (Nat.sub_le ..).trans (base (bal.high hb hs hxy) ha)
-  · exact rise (A:=1620154) (e:=9) (bal.pivot hb hs hxy) hz ha
-  apply le_trans (Nat.sub_le ..)
-  rcases bal.flat hb hχ with h₁|h₂
-  · have hx := bal.base 9
-    exact ha.trans (Nat.add_le_add
-      (Nat.mul_le_mul_left B (by omega : 9*178373-J ≤ ∑ i,(9-μ i)))
-      (Nat.mul_le_mul_left V (by omega : 1572854-J ≤ ∑ i,(8-μ i))))
-  exact base h₂ he
+  have hh := bal M
+  have hh' := bal 8
+  refine le_trans (Nat.mul_le_mul_left _ (Nat.sub_le ..)) (ht.trans ?_)
+  exact Nat.add_le_add (Nat.mul_le_mul_left B (show credit χ b M L₁ x y-J ≤ ∑ i,(M-μ i) by omega))
+    (Nat.mul_le_mul_left V (show credit χ b 8 L₁ x y-J ≤ ∑ i,(8-μ i) by omega))
 
 end Aster71.Bevel
 end
@@ -122,9 +85,31 @@ local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
 
 open Swell Biv
-variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
+variable {L₀ L₁ t₀ δ trim₀ trim₁ X₀ : ℕ}
 
 variable {M B C J V ξ χ Z₁ h₀ : ℕ}
+
+def adjust (b u a w _z p _t₀ r₀ L₁ y t j : ℕ) :=
+  min (min y (a-b-t))
+    (min ((a+4*p-t-w)/3) ((a-b+4*(p-r₀)-(t-j)-(w-u))/3))
+
+def adjustedTest (b u a w z p t₀ r₀ L₀ L₁ t j c : ℕ) :=
+  let trim := adjust b u a w z p t₀ r₀ L₁ (a+w-L₀) t j
+  let U := a+w-trim
+  let v := a-b+(w-u)-(U-L₁)
+  decide (L₀ ≤ U ∧ U-L₁≤a-b+(w-u) ∧ v≤trim) &&
+    checksFit a w z p trim t && checksFit (a-b) (w-u) (z-t₀) (p-r₀) v (t-j) &&
+    rebateTest b u a w z p t₀ r₀ trim v t j c
+
+theorem adjusted_sound (ht : adjustedTest b u a w z p t₀ r₀ L₀ L₁ m j c=true) :
+    ∃ U,L₀≤U ∧ bill a w z p U m ≤
+      c+bill (a-b) (w-u) (z-t₀) (p-r₀) (U-L₁) (m-j) := by
+  unfold adjustedTest at ht
+  simp only [Bool.and_eq_true,decide_eq_true_eq] at ht
+  obtain ⟨⟨⟨⟨hu,hv,hy⟩,h₁⟩,h₂⟩,h⟩ := ht
+  refine ⟨_,hu,?_⟩
+  have hm := rebate_sound hy (fit_sound h₁) (fit_sound h₂) h
+  rwa [Nat.sub_sub_self hv] at hm
 
 def slideTest (b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁ : ℕ) :=
   refundTest χ b (L₀-L₁) (a-b+(w-u)) L₁ M B V C J Z₁ &&
@@ -135,39 +120,33 @@ def slideTest (b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁ : ℕ
      Tests.check (fun j => decide ((B*(M-j)+V*(8-j))≤δ+C) &&
        bulkTest b u a w z p t₀ r₀ (payAt m e ξ j) j (δ+C-(B*(M-j)+V*(8-j)))) (b+u+1)
    else
-     let y := a+w-L₀
-     let v := a-b+(w-u)-(L₀-L₁)
-     decide (L₀-L₁≤a-b+(w-u) ∧ v≤y) &&
-     checksFit a w z p y m && checksFit (a-b) (w-u) (z-t₀) (p-r₀) v m &&
      Tests.check (fun j => decide ((B*(M-j)+V*(8-j))≤δ+C) &&
-       rebateTest b u a w z p t₀ r₀ y v (payAt m e ξ j) j (δ+C-(B*(M-j)+V*(8-j)))) (b+u+1))
+       adjustedTest b u a w z p t₀ r₀ L₀ L₁ (payAt m e ξ j) j (δ+C-(B*(M-j)+V*(8-j)))) (b+u+1))
 
 theorem slide_sound {L : ℕ} (h : slideTest b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁=true)
-    (hl : L ≤ J) : Sliding χ ξ b u a w z p L₀ t₀ r₀ L₁ m e (δ+(971-h₀)*Z₁) L h₀ := by
+    (hl : L ≤ J) : Sliding χ ξ b u a w z p L₀ t₀ r₀ L₁ m e (δ+(979-h₀)*Z₁) L h₀ := by
   unfold slideTest at h
   rw [Bool.and_eq_true,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨he,hξ,ha,hw,hz,hp,hL⟩,ht⟩,h⟩ := h
-  refine ⟨hξ,ha,hw,hz,hp,hL,hotTest_sound ht,M,B,V,C-(971-h₀)*Z₁,refund_sound he hl,fun j hj => ?_⟩
+  refine ⟨hξ,ha,hw,hz,hp,hL,hotTest_sound ht,M,B,V,C-(979-h₀)*Z₁,refund_sound he hl,fun j hj => ?_⟩
   split at h
   next h₀ =>
     rw [Bool.and_eq_true,decide_eq_true_eq] at h
+    refine ⟨L₀,le_rfl,?_⟩
     rw [bill_full h₀,bill_full h.1]
     have hv := Tests.checked h.2 (Nat.lt_succ_of_le hj)
     rw [Bool.and_eq_true,decide_eq_true_eq] at hv
     have hh := bulkTest_sound hv.2
     omega
-  next h₀ =>
-    simp only [Bool.and_eq_true,decide_eq_true_eq] at h
-    obtain ⟨⟨⟨⟨hv,hy⟩,h₁⟩,h₂⟩,h⟩ := h
+  next =>
     have he := Tests.checked h (Nat.lt_succ_of_le hj)
     rw [Bool.and_eq_true,decide_eq_true_eq] at he
-    have hh := rebate_sound (δ:=δ+C-(B*(M-j)+V*(8-j))) (j:=j) hy ((fit_sound h₁).lower (payAt_le hξ m j))
-      ((fit_sound h₂).lower ((Nat.sub_le _ _).trans (payAt_le hξ m j)))
-      he.2
-    rw [Nat.sub_sub_self (le_of_not_ge h₀),Nat.sub_sub_self hv] at hh
-    omega
+    obtain ⟨U,hu,hc⟩ := adjusted_sound he.2
+    exact ⟨U,hu,by omega⟩
 
 end Aster71.Bevel
 end
 end
 end TiltMeter
+
+

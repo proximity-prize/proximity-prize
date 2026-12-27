@@ -2,7 +2,6 @@
 import ProximityPrize.SubmissionLower.TwiceFrost091
 import ProximityPrize.SubmissionLower.Arc006
 import ProximityPrize.SubmissionLower.TwiceSky049
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
@@ -482,7 +481,7 @@ theorem Trial.aux [CharP E 2130706433] [Infinite E] (h : Trial B d R v P T j a)
     (by have := hq.budget;omega) hu
 theorem Trial.large [CharP E 2130706433] (h : Trial B d R v P T j a)
     (he : 33000*v*R.totalDegree < (affineHilbertPolynomial P).leadingCoeff)
-    (hg : Tariff B B.a B.b G s) (hx : G ∉ Ideal.span {R}) (hs : s ≤ 1754185688)
+    (hg : Tariff B B.a B.b G s) (hx : G ∉ Ideal.span {R}) (hs : s ≤ 1757705624)
     (ht : Still ((scalarMotion d R).differential d) P 330000 G) :
     Tangent ((scalarMotion d R).differential d) P := by
   have q := h.duty
@@ -499,7 +498,7 @@ theorem Trial.large [CharP E 2130706433] (h : Trial B d R v P T j a)
   refine (coeff_allowed hi q.dim_eq hx (lift_allowed hg.lifts)).trans_lt ?_
   have h₄ := q.grow h.dimension
   have h₅ := mul_lt_mul_of_pos_right he (by exact_mod_cast q.pos : (0:ℚ) < v)
-  have h₆ := mul_le_mul (by exact_mod_cast hs : (s:ℚ) ≤ 1754185688) q.area
+  have h₆ := mul_le_mul (by exact_mod_cast hs : (s:ℚ) ≤ 1757705624) q.area
     (mul_nonneg (by norm_num) (coeff_nonneg q.dim_eq.le)) (by norm_num)
   push_cast
   norm_num only [pow_one] at h₄
@@ -529,7 +528,7 @@ variable {φ : MvPolynomial (Fin 3) E →+* F}
 def width (f : Family) : Rate := ⟨2*f.gap⟩
 def precision : ℕ := 1100000
 def Window (f : Family) (a : ℕ) :=
-  (f.gap = 18969 ∧ a = 75898) ∨ (f.gap = 20941 ∧ a = 83784)
+  (f.gap = 19002 ∧ a = 76030) ∨ (f.gap = 20962 ∧ a = 83868)
 theorem Window.allow (q : Window f a) : 75184 ≤ a := by rcases q with h|h <;> omega
 theorem width_order (b : f.Basis) : b.d < (width f).x := by
   have := b.range
@@ -539,13 +538,13 @@ theorem width_order (b : f.Basis) : b.d < (width f).x := by
 theorem Window.slack (q : Window f a) (b : f.Basis) :
     (width f).wt b.d + 330000 ≤ a*((width f).x-f.gap) := by
   rcases q with ⟨h,rfl⟩|⟨h,rfl⟩ <;> simp only [Rate.wt,width,h] <;> omega
-theorem width_max (b : f.Basis) : (width f).wt b.d ≤ 1754185688 := by
-  have hx : (width f).x ≤ 41882 := by have := f.high; simp only [width];omega
+theorem width_max (b : f.Basis) : (width f).wt b.d ≤ 1757705624 := by
+  have hx : (width f).x ≤ 41924 := by have := f.high; simp only [width];omega
   have hh := Nat.mul_le_mul hx hx
   unfold Rate.wt
   omega
 theorem width_valid (b : f.Basis) : (width f).Valid b.d := by
-  have hx : (width f).x ≤ 41882 := by have := f.high; simp only [width];omega
+  have hx : (width f).x ≤ 41924 := by have := f.high; simp only [width];omega
   have hd := b.range.trans f.high
   exact ⟨hd,hx,by have := width_max b;omega⟩
 theorem width_length (f : Family) : 2*(width f).x + 1000000 ≤ precision := by

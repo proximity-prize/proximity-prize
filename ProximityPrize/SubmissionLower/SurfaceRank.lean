@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.SurfaceRegular
-set_option linter.all false
 
 /- AsterScalarRank71 -/
 section SurfaceRankProof

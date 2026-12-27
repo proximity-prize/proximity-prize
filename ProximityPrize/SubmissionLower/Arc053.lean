@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.ExtraTrials
 import ProximityPrize.SubmissionLower.Dues
 import ProximityPrize.SubmissionLower.Arc048
 import ProximityPrize.SubmissionLower.Arc049
@@ -5,7 +6,6 @@ import ProximityPrize.SubmissionLower.Arc050
 import ProximityPrize.SubmissionLower.Arc051
 import ProximityPrize.SubmissionLower.Arc052
 import ProximityPrize.SubmissionLower.LiftCases
-set_option linter.all false
 
 set_option autoImplicit false
 
@@ -19,15 +19,16 @@ namespace Aster71.Tests
 open Layers Raw Census Finset Biv
 def nextTry (b u : ℕ) :=
   if u=3 then afterThree else if b≤6 then afterShort else if b=7 then afterMiddle else afterFour
-def lastTry (b u v : ℕ) :=
-  if u=3 ∧ v=3 then lastSix else
-  if u=4 ∧ b=7 ∧ v=4 then lastRise else
-  if u=4 ∧ 8≤b ∧ v=4 then lastEven else
-  if (u=4 ∧ b≤6 ∧ v=4) ∨ (u=3 ∧ v=5) then lastMiddle else
-  if (u=4 ∧ v=3) ∨ (u=3 ∧ v=4) then lastLow else lastHigh
+def lastTry (_ u v : ℕ) :=
+  if u+v=6 then lastSix else if u+v=7 then lastLow else if u+v=8 then lastEven else lastHigh
 
-theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤30) :
-    graphI b u (due u) true ∨ Contact.GridCertificate 132038 b u (primary.price u) := by
+def endTry (V : Trial) (j : ℕ) := if V.t+j<12 then tightTen else tightTop
+def pairDue (t : ℕ) : ℕ :=
+  if t=6 then 21180000000000000 else if t=7 then 61400000000000000 else
+  if t=8 then 101620000000000000 else 97810000000000000
+
+theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤32) :
+    graphI b u (due u) true ∨ Contact.GridCertificate 132050 b u (primary.price u) := by
   interval_cases u
   · by_cases he : b ≤ 14
     · left; interval_cases b <;> decide +kernel
@@ -49,11 +50,12 @@ theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤30) :
     · exact box3_28
     · exact box3_29
     · exact box3_30
-  · by_cases he : b ≤ 16
+    · exact box3_31
+    · exact box3_32
+  · by_cases he : b ≤ 17
     · left; interval_cases b <;> decide +kernel
     right
     interval_cases b
-    · exact box4_17
     · exact box4_18
     · exact box4_19
     · exact box4_20
@@ -67,6 +69,8 @@ theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤30) :
     · exact box4_28
     · exact box4_29
     · exact box4_30
+    · exact box4_31
+    · exact box4_32
 
 theorem next_checked (b u : ℕ) : (nextTry b u).Checked := by
   unfold nextTry
@@ -79,47 +83,47 @@ theorem last_checked (b u v : ℕ) : (lastTry b u v).Checked := by
   unfold lastTry
   split_ifs
   · exact PasslastSix.valid
-  · exact PasslastRise.valid
-  · exact PasslastEven.valid
-  · exact PasslastMiddle.valid
   · exact PasslastLow.valid
+  · exact PasslastEven.valid
   · exact PasslastHigh.valid
 
-theorem lastSix_ok : limits lastSix (fun e i => decide (graphI e i (lastSix.price i) true)) = true := by decide +kernel
-theorem lastRise_ok : limits lastRise (fun e i => decide (graphI e i (lastRise.price i) true)) = true := by decide +kernel
-theorem lastEven_ok : limits lastEven (fun e i => decide (graphI e i (lastEven.price i) true)) = true := by decide +kernel
-theorem lastMiddle_ok : limits lastMiddle (fun e i => decide (graphI e i (lastMiddle.price i) true)) = true := by decide +kernel
-theorem lastLow_ok : limits lastLow (fun e i => decide (graphI e i (lastLow.price i) true)) = true := by decide +kernel
-theorem lastHigh_ok : limits lastHigh (fun e i => decide (graphI e i (lastHigh.price i) true)) = true := by decide +kernel
+theorem end_checked (V : Trial) (j : ℕ) : (endTry V j).Checked := by
+  unfold endTry
+  split
+  · exact PasstightTen.valid
+  · exact PasstightTop.valid
 
-theorem stopped {W : Trial} {b t : ℕ}
-    (hl : limits W (fun e i => decide (graphI e i (W.price i) true)) = true)
-    (h : possible W b t) : GraphStop b t (W.price t) true :=
-  graph_sound (of_decide_eq_true (limits_sound hl h))
+theorem end_stop (V : Trial) (j : ℕ) {b t : ℕ} (h : possible (endTry V j) b t) : False := by
+  have hh : limits (endTry V j) (fun _ _ => false) = true := by
+    unfold endTry
+    split <;> decide +kernel
+  exact Bool.false_ne_true (limits_sound hh h)
 
-theorem last_stop {a b t u v : ℕ} (h : possible (lastTry a u v) b t) :
-    GraphStop b t ((lastTry a u v).price t) true := by
-  apply stopped _ h
+def thirdI (V : Trial) :=
+  limits V (fun g j =>
+    let U := endTry V j
+    decide (graphI g j (V.price j) true ∨
+      (U.r≤V.r+g ∧ U.t≤V.t+j ∧ U.z=75 ∧ Ahead g j (V.price j) U.z ∧
+        pairDue V.t + due j + 229 + U.price (98-V.t-j) < target ∧
+        g≤32 ∧ j≤12 ∧ g≤broad.limit j ∧ (j≤4 ∨ primary.price j ≤ due j))))
+
+theorem third_ok (b u v : ℕ) : thirdI (lastTry b u v) = true := by
   unfold lastTry
-  split_ifs
-  · exact lastSix_ok
-  · exact lastRise_ok
-  · exact lastEven_ok
-  · exact lastMiddle_ok
-  · exact lastLow_ok
-  · exact lastHigh_ok
+  split_ifs <;> decide +kernel
 
 def retryI (b u : ℕ) :=
   let W := nextTry b u
   decide (W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u (primary.price u) W.z ∧
-    firstDue b u + 220 + W.price (95-u) < target) &&
+    firstDue b u + 229 + W.price (98-u) < target) &&
   limits W (fun e v =>
     let V := lastTry b u v
     decide (graphI e v (W.price v) true ∨
       (V.r≤b+e ∧ V.t≤u+v ∧
        Ahead b u (primary.price u) V.z ∧ Ahead e v (W.price v) V.z ∧
-       firstDue b u + due v + 220 + V.price (95-u-v) < target ∧
-       e≤30 ∧ (v≤4 ∨ primary.price v ≤ due v))))
+       firstDue b u + due v + 229 + V.price (98-u-v) < target ∧
+       e≤32 ∧ (v≤4 ∨ primary.price v ≤ due v) ∧
+       firstDue b u + due v ≤ pairDue V.t ∧
+       Ahead b u (primary.price u) 75 ∧ Ahead e v (W.price v) 75)))
 
 theorem retry_ok {b u : ℕ} (hg : garden b u) (hu : u ≤ 4) : retryI b u = true := by
   unfold garden at hg
@@ -129,7 +133,7 @@ theorem retry_ok {b u : ℕ} (hg : garden b u) (hu : u ≤ 4) : retryI b u = tru
     have hb : b ≤ 14 := by omega
     interval_cases b <;> decide +kernel
   · have ha : 5 ≤ b := by omega
-    have hb : b ≤ 16 := by omega
+    have hb : b ≤ 17 := by omega
     interval_cases b <;> decide +kernel
 end Aster71.Tests
 end
@@ -160,7 +164,7 @@ theorem test_ok (b u : ℕ) :
 def boostI (b u : ℕ) :=
   let W := test b u
   decide (boostPrice b u = primary.price u ∨ (W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u (primary.price u) W.z ∧
-    boostPrice b u + 220 + W.price (95-u) < target))
+    boostPrice b u + 229 + W.price (98-u) < target))
 
 theorem test_ready {b u : ℕ} (_hg : garden b u) (_hu : 5 ≤ u) : boostI b u = true := by
   by_cases h : outlying b u
@@ -176,7 +180,7 @@ def wideGarden (b u : ℕ) :=
   (u=11 ∧ (7≤b ∧ b≤14 ∨ 18≤b ∧ b≤21)) ∨ (u=12 ∧ 14≤b ∧ b≤15)
 
 theorem reduce_pairs {b u : ℕ} (hg : garden b u) (hu : 5 ≤ u) :
-    wideGarden b u ∨ Contact.GridCertificate 132038 b u (boostPrice b u) := by
+    wideGarden b u ∨ Contact.GridCertificate 132050 b u (boostPrice b u) := by
   by_cases hn : wideGarden b u
   · exact Or.inl hn
   unfold wideGarden narrow at hn

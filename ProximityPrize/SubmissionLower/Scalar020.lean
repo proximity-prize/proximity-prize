@@ -2,7 +2,6 @@
 import ProximityPrize.SubmissionLower.Arc019
 import ProximityPrize.SubmissionLower.PlaneCurve
 import ProximityPrize.SubmissionLower.Slateord7_22
-set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -341,15 +340,15 @@ theorem Trace.scalar_rate [CharP E 2130706433]
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
     (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 438) (hprice : 79400 ≤ Trace.pulse v₀)
+    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 438) (hprice : 77750 ≤ Trace.slim s v₀)
     (hp : G.IsPrime) (hd : dim G = 2) (htop : MvPolynomial.X 3 ∈ G)
     (ht : Tangent ((planeMotion d R).differential d) G)
     (h₁ : (planeMotion d R).Small B₀.S s) (h₂ : (planeMotion d R).Small B₀.T v₀)
     (hreg : ∀ z ∈ T, (planeMotion d R).Regular d (j₀ z))
-    (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 220)
+    (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 229)
     (hRk : ShortEq k R) (hact : active R 2) (hneq : ∀ z ∈ T, eval (j₀ z) (pderiv 2 R) ≠ 0)
     (hcheck : (planeMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G) :
-    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 ((Trace.pulse v₀)/(l:ℚ)) := by
+    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 ((Trace.slim s v₀)/(l:ℚ)) := by
   have ho : MvPolynomial.X 3 ∉ Ideal.span {R} := Census.outside hpR (hact.silent (by decide))
   have hg : affineDegree G ≤ 1800000 := by
     refine (Trace.joint_degree hd hpR hR ho htop).trans ?_
@@ -361,7 +360,7 @@ theorem Trace.scalar_rate [CharP E 2130706433]
   have hj := hjet.sub hY (le_refl 2)
   rw [←load_incident]
   by_contra hex
-  have h : Trace B₀ D U₁ j₀ l s v₀ (Trace.pulse v₀) :=
+  have h : Trace B₀ D U₁ j₀ l s v₀ (Trace.slim s v₀) :=
     ⟨hprime,hdim,he,hj.inj,fun z hz => (mem_incident.mp hz).2,by simpa using hex⟩
   have hy : U₁.Nonempty := by
     by_contra! hh
@@ -373,15 +372,9 @@ theorem Trace.scalar_rate [CharP E 2130706433]
   have hpd : pderiv 3 (MvPolynomial.X (R:=E) 3 : MvPolynomial Coord E) ∉ G := by
     rw [pderiv_X_self]
     exact hp.one_notMem
-  obtain ⟨hc,hc'⟩ := h.wide_long hj rfl hreg' h₁ h₂ hr (by omega) hr.ceiling hs (by omega) hs' hl hp hd hg hle
+  obtain ⟨hc,hc'⟩ := h.slim_long hj rfl hreg' h₁ h₂ hr (by omega) hr.ceiling hs hv (by omega) hl hp hd hg hle
     ht MvPolynomial.prime_X htop (by simp) (by simp) htop hpd hcheck
-  have hx : Trace B₀ D U₁ j₀ l s v₀ 79000 := by
-    refine ⟨h.prime,h.dim_eq,h.speeds,h.inj,h.sites,fun h₀ => h.excess ?_⟩
-    refine cap_mono h₀ (fun _ => le_rfl) ?_
-    refine mul_le_mul_of_nonneg_right ?_ (coeff_nonneg hdim.le)
-    apply div_le_div_of_nonneg_right _ (by positivity)
-    exact_mod_cast (show 79000 ≤ Trace.pulse v₀ from le_trans (by decide) hprice)
-  refine hx.plane_closed hj (hle htop) (hle hR) hrd hreg' h₂ hc' hc
+  refine h.plane_closed hprice hj (hle htop) (hle hR) hrd hreg' h₂ hc' hc
     ⟨R,hle hR,hact,fun z hz => hneq _ (hY hz)⟩ hι hd' hchar hr hn hn'
     he.index hl h3 he.second (by intro i;rwa [he.first,mul_one]) he.vertical hRk ?_
   intro J hjp hjd hgen hcheck'

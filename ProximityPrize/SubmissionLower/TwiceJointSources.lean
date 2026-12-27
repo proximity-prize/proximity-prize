@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionLower.TwiceShadowCap
 import ProximityPrize.SubmissionLower.TwiceSky046
 import ProximityPrize.SubmissionLower.TwiceJointMotion
 import ProximityPrize.SubmissionLower.TwiceCrossReverse
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false

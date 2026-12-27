@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.LegacyPart214
-set_option linter.all false
 
 set_option linter.unusedSectionVars false
 section

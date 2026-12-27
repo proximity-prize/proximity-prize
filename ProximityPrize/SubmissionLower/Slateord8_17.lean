@@ -2,7 +2,6 @@
 import ProximityPrize.SubmissionLower.Slateord6_19
 import ProximityPrize.SubmissionLower.BevelShadow
 import ProximityPrize.SubmissionLower.Arc024
-set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2100000
@@ -30,11 +29,11 @@ variable {ι : Type} {pin msg : ι → k}
 variable {μ : ι → ℕ}
 
 def Balance [Fintype ι] (L : ℕ) (μ : ι → ℕ) :=
-  ∀ M, M*178373 ≤ (∑ i, (M-μ i)) + L
+  ∀ M, M*178363 ≤ (∑ i, (M-μ i)) + L
 
 theorem unmarked [CharP k 2130706433] [Fintype ι] (hi : Function.Injective pin)
     {P : Polynomial k} (hp : P.natDegree ≤ d) {J : Finset ι}
-    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178373)
+    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178363)
     (hμ : ∀ i, Precision (pin i) (msg i) H (μ i))
     (hn : eval (state P) H ≠ 0) : Balance (altitude d H) μ := by
   have hr := (roots_bound (J:=J) (μ:=μ) hi hn
@@ -53,14 +52,33 @@ theorem payAt_le (ht : 5*ξ≤e) (m j : ℕ) : payAt m e ξ j ≤ m := by
   have := Nat.mul_le_mul ht (Nat.sub_le j 9)
   omega
 
-structure Savings [Fintype ι] (χ b u L h L₁ x y : ℕ) (μ : ι → ℕ) : Prop where
-  base : Balance L μ
-  floor : ∀ M,7≤M → M≤8 → b≤M+2 →
-    (if M=7 then 1285060+3*h else 1441711+9*h) ≤ (∑ i,(M-μ i)) + L
-  high : b=12 → 16≤L₁ → x<y → 262144+11*131071 ≤ (∑ i,(9-μ i)) + L
-  pivot : b=12 → 15≤L₁ → x<y → 1620154+9*h ≤ (∑ i,(9-μ i)) + L
-  flat : b=11 → χ=1 → 1572854 ≤ (∑ i,(8-μ i)) + L ∨
-    1678295 ≤ (∑ i,(9-μ i)) + L
+def quota (χ b M : ℕ) :=
+  if 2 ≤ M ∧ M ≤ 7 then
+    if χ = 5 ∧ M = 7 then 1441783 else (M-1)*178363+2*131071
+  else if M = 8 then
+    if χ = 2 then 1572854
+    else if χ = 3 then 1463391
+    else if b ≤ 10 then 1441783 else 0
+  else if M = 9 then
+    if χ = 3 ∨ χ = 5 then 1678245
+    else if χ = 0 then 1594462 else 0
+  else 0
+
+def enhanced (χ b M g : ℕ) :=
+  max (if χ<20 then M*178363 else 0)
+  (max (if 2≤M ∧ M≤7 then (M-1)*178363+2*131071 else 0)
+  (max (if M=8 ∧ b≤10 then 1441783 else 0)
+  (max (if 4≤g ∧ M=b-3 ∧ b≤13 then 262144+(b-1)*131071 else 0)
+  (max (if 3≤g ∧ M=9 ∧ b=12 then 1619950 else 0)
+  (max (if M=8 ∧ χ%10=1 then 1572854 else 0)
+  (max (if M=9 ∧ χ%10=3 then 1678245 else 0)
+       (if M=9 ∧ χ%10=0 then 1594462 else 0)))))))
+
+def credit (χ b M L₁ x y : ℕ) :=
+  if χ < 10 then quota χ b M else enhanced χ b M (if x < y then L₁-b else 0)
+
+def Savings [Fintype ι] (χ b _u L _h L₁ x y : ℕ) (μ : ι → ℕ) :=
+  ∀ M, credit χ b M L₁ x y ≤ (∑ i,(M-μ i)) + L
 
 def Pays (χ b u L h L₁ x y M v V r : ℕ) :=
   ∀ {ι : Type} [Fintype ι] {μ : ι → ℕ}, Savings χ b u L h L₁ x y μ →
@@ -75,9 +93,9 @@ structure Sliding (χ ξ b u a w z q₀ L₀ t₀ r₀ L₁ m e δ L h : ℕ) : 
   sloped : L₁≤L₀
   high : ∃ n,m ≤ n ∧ DoubleCut.BalancedC (a-b) (w-u) (z-t₀) (q₀-r₀) n
   localFee : ∃ M v V r, Pays χ b u L h L₁ (L₀-L₁) (a-b+(w-u)) M v V r ∧
-    ∀ j ≤ b+u,
-    bill a w z q₀ L₀ (payAt m e ξ j) + v*(M-j) + V*(8-j) ≤ δ + r +
-      bill (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) (payAt m e ξ j-j)
+    ∀ j ≤ b+u, ∃ U, L₀≤U ∧
+    bill a w z q₀ U (payAt m e ξ j) + v*(M-j) + V*(8-j) ≤ δ + r +
+      bill (a-b) (w-u) (z-t₀) (q₀-r₀) (U-L₁) (payAt m e ξ j-j)
 
 variable [Fintype ι] {δ L Ht : ℕ}
 theorem reserve_sliding [CharP k 2130706433] (h : Sliding χ ξ H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ L Ht)
@@ -85,9 +103,11 @@ theorem reserve_sliding [CharP k 2130706433] (h : Sliding χ ξ H.totalDegree (R
     (hh : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁) (hH : Raw.Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
     (hc : Fintype.card ι=262144) (d n : ℕ) :
     volume a w z q₀ L₀ d n ≤ 262144*δ+finrank k (reserveC pin msg (fun i => payAt m e ξ (μ i)) H a w z q₀ L₀ d n) := by
-  let f (i : ι) := modTestC H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (payAt m e ξ (μ i))
+  obtain ⟨M,v,V,r,cap,fee⟩ := h.localFee
+  choose U hu hfee using fun i => fee (μ i) (contact_bound hH (hp i).divides)
+  let f (i : ι) := modTestC H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (U i-L₁) (payAt m e ξ (μ i))
   let T (i : ι) := Image (pin i) (payAt m e ξ (μ i)) ⧸ shadowC H (pin i) (msg i)
-    (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (payAt m e ξ (μ i))
+    (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (U i-L₁) (payAt m e ξ (μ i))
   let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
   let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
   have ht := simultaneous (V:=stock k a w z q₀ L₀ d n)
@@ -98,15 +118,18 @@ theorem reserve_sliding [CharP k 2130706433] (h : Sliding χ ξ H.totalDegree (R
       exact ⟨G,hg⟩)
   rw [stock_dim] at ht
   refine ht.trans (Nat.add_le_add_right ?_ _)
-  obtain ⟨M,v,V,r,cap,fee⟩ := h.localFee
-  obtain ⟨u,hu,hb⟩ := h.high
+  obtain ⟨u,hcap,hb⟩ := h.high
   have hf (i : ι) : finrank k ((stock k a w z q₀ L₀ d n).map (f i)) +
       (v*(M-μ i)+V*(8-μ i)) ≤ δ+r := by
     have hv := payAt_le h.limit m (μ i)
+    have hcut : stock k a w z q₀ L₀ d n ≤ frame k a w z q₀ (U i) := by
+      intro F hF
+      obtain ⟨hs,hx⟩ := caps.mp (stock_le hF)
+      exact caps.mpr ⟨hs,WeightCap.mono hx (hu i)⟩
     have hh' := modTest_boundC (H:=H) hh
-      h.size h.width h.cap h.joint h.sloped (hp i) hb (show payAt m e ξ (μ i)-μ i ≤ u by omega)
-      (stock k a w z q₀ L₀ d n) stock_le
-    have hl := fee (μ i) (contact_bound hH (hp i).divides)
+      h.size h.width h.cap h.joint (h.sloped.trans (hu i)) (hp i) hb (show payAt m e ξ (μ i)-μ i ≤ u by omega)
+      (stock k a w z q₀ L₀ d n) hcut
+    have hl := hfee i
     unfold f
     omega
   have hsum := sum_le_sum (s:=univ) (fun i _ => hf i)
@@ -116,3 +139,5 @@ theorem reserve_sliding [CharP k 2130706433] (h : Sliding χ ξ H.totalDegree (R
 
 end Aster71.Bevel
 end
+
+

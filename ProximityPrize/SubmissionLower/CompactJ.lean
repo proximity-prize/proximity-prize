@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.JointMotion
-set_option linter.all false
 
 set_option autoImplicit false
 namespace Iris71.Motion

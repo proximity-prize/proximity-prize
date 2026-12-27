@@ -8,7 +8,6 @@ import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.RingTheory.Derivation.MapCoeffs
 import Mathlib.LinearAlgebra.Vandermonde
-set_option linter.all false
 
 
 section JetPrelude

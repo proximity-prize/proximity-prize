@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionLower.Arc003
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.RingTheory.Derivation.Basic
-set_option linter.all false
 
 section HalyardPrelude
 set_option autoImplicit false

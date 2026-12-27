@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.TwiceSky108
 import ProximityPrize.SubmissionLower.TwiceSky059
-set_option linter.all false
 
 namespace Twice
 section Sky112Proof
@@ -48,11 +47,11 @@ def FirstParents : Prop :=
   ∀ {g w Γ h}, Packet g w Γ h → Tuning Dual.first h →
     ParentPrices Dual.first catalog880 Dual.E₁ g w Γ h
 def SecondParents : Prop :=
-  ∀ {g w Γ h}, Packet g w Γ h → Tuning Dual.second h → 1468 ≤ h →
+  ∀ {g w Γ h}, Packet g w Γ h → Tuning Dual.second h → 1515 ≤ h →
     ParentPrices Dual.second catalog1080 Dual.E₂ g w Γ h
 theorem finish (l : FirstParents) (l' : SecondParents) :
-    GoalPacket7101.ExcludeHill 250500000000000000 964 5411 := by
-  refine DivisorBox.high ?_ ?_ Quill.slender
+    GoalPacket7101.ExcludeHill 250500000000000000 980 5433 := by
+  refine DivisorBox.high ?_ ?_ Quill.slender close880 closeBase
   · intro g w Γ h pk ht _
     exact ⟨Ruling.static_first pk ht,l pk ht⟩
   intro g w Γ h pk ht hm
@@ -68,13 +67,13 @@ namespace Iris71.Geo
 open ProximityPrize.Benchmark
 open Iris71.Dual.Data
 open Radial
-theorem claim (l : book880.Valid 964 1467) (u : book1080.Valid 1468 5411)
-    (tn : TinyLinear) : GoalPacket7101.ExcludeHill 250500000000000000 964 5411 := by
+theorem claim (l : book880.Valid 980 1514) (u : book1080.Valid 1515 5433)
+    (tn : TinyLinear) : GoalPacket7101.ExcludeHill 250500000000000000 980 5433 := by
   apply finish
   · intro g w Γ h _ ht
-    have hu : h ≤ 1467 := by
+    have hu : h ≤ 1514 := by
       have hm := ht.value
-      change 36469+h ≤ 37936 at hm
+      change 9920+h ≤ 11434 at hm
       omega
     intro P axis z Γ' ι κ I D sh cv q hd
     exact parents (A₀:=catalog880) (.inl ⟨rfl,rfl⟩) ht.low hu (first_vote l) radial_value Quartz71.quarticPrice tn q hd
@@ -87,18 +86,18 @@ end
 /- AtlasBook71 -/
 section
 set_option maxHeartbeats 1250000
-set_option maxRecDepth 26000
+set_option maxRecDepth 18000
 namespace Iris71.Geo
 open ProximityPrize.Benchmark
-theorem claim_of_tiny (tn : Radial.TinyLinear) : GoalPacket7101.ExcludeHill 250500000000000000 964 5411 :=
+theorem claim_of_tiny (tn : Radial.TinyLinear) : GoalPacket7101.ExcludeHill 250500000000000000 980 5433 :=
   claim Radial.book880_valid Radial.book1080_valid tn
 end Iris71.Geo
 end
 
-theorem Iris71.Geo.high891 : GoalPacket7101.ExcludeHill 250500000000000000 964 5411 :=
+theorem Iris71.Geo.high891 : GoalPacket7101.ExcludeHill 250500000000000000 980 5433 :=
   Iris71.Geo.claim_of_tiny Quartz71.tinyLinear
 
-theorem Iris71.Geo.high7101 : GoalPacket7101.ExcludeHill 250500000000000000 964 5411 := by
+theorem Iris71.Geo.high7101 : GoalPacket7101.ExcludeHill 250500000000000000 980 5433 := by
   intro r g t B V F a w h hn hm hl hu hlift
   exact Iris71.Geo.high891 h hn hm (by omega) hu hlift
 end

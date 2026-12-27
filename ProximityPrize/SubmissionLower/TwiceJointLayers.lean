@@ -1,7 +1,6 @@
 -- Adapted from the Koala 71.00 proof, with the residual coefficients retained.
 import ProximityPrize.SubmissionLower.TwiceSky034
 import ProximityPrize.SubmissionLower.TwicePressureCap
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.TwiceSky075
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
@@ -33,9 +32,9 @@ theorem piece_tall (ho : Output B V F g f w t) (h : Input r g t B V F a w)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
     (hh : Irreducible H) (hvH : degreeOf 1 H = 1)
     (hw : 0 < degreeOf 3 H) (huH : jetDegree H ≤ 4)
-    (ha : degreeOf 2 H ≤ 400000) (hs : seedDegree H ≤ E)
+    (ha : degreeOf 2 H ≤ 450000) (hs : seedDegree H ≤ E)
     (hc : Counts g Γ H) (hl : Tall h E) :
-    Γ.card ≤ 339972*E := by
+    Γ.card ≤ 342472*E := by
   by_cases hb : degreeOf 0 (slope P) ≤ 2
   · refine quartic_piece ho h hΓ hg hp hi hu hv hb he hE (by decide) ?_
     intro _ _ _ _ _ _ _ _ _ _ _ _ hn
@@ -65,9 +64,9 @@ theorem grid_tall (ho : Output B V F g f w t) (h : Input r g t B V F a w)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
     (hh : Irreducible H) (hvH : degreeOf 1 H = 1)
     (hw : 0 < degreeOf 3 H) (huH : jetDegree H ≤ 4)
-    (ha : degreeOf 2 H ≤ 400000) (hs : seedDegree H ≤ E)
+    (ha : degreeOf 2 H ≤ 450000) (hs : seedDegree H ≤ E)
     (hc : Counts g Γ H) (hl : Tall h E) :
-    Γ.card ≤ (339972+28)*E := by
+    Γ.card ≤ (342472+28)*E := by
   rw [Nat.add_mul]
   by_cases hz : degreeOf 1 P = 0
   · have hm : degreeOf 3 P ≤ E := by omega
@@ -123,9 +122,9 @@ variable {H : Law} {E : ℕ}
 theorem tall_bound (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hE : 2130706434 ≤ E) (hn : Irreducible H)
     (hx : jetDegree H ≤ 4) (hv : degreeOf 1 H = 1)
-    (hw : 0 < degreeOf 3 H) (ha : degreeOf 2 H ≤ 400000)
+    (hw : 0 < degreeOf 3 H) (ha : degreeOf 2 H ≤ 450000)
     (he : seedDegree H + 9 ≤ E) (hc : Counts g Γ H) (hl : Axis.Shared.Tall h E) :
-    Γ.card ≤ 340000*E := by
+    Γ.card ≤ 342500*E := by
   obtain ⟨f,hf⟩ := output_exists h
   have ht := bank_transfer h hf
   have hs : degreeOf 0 (pderiv 1 H) ≤ 3 := by
@@ -145,10 +144,10 @@ variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {
 variable {H : Law} {b : ℕ}
 theorem Input.quartic_of_tall (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : Irreducible H) (hx : jetDegree H ≤ 4) (hv : degreeOf 1 H = 1)
-    (hw : 0 < degreeOf 3 H) (ha : degreeOf 2 H ≤ 400000) (hb : degreeOf 3 H ≤ b)
+    (hw : 0 < degreeOf 3 H) (ha : degreeOf 2 H ≤ 450000) (hb : degreeOf 3 H ≤ b)
     (hc : Counts g Γ H)
     (hl : Pressure.Axis.Shared.Tall h (p*b+(degreeOf 2 H+100))) :
-    Γ.card ≤ 340000*(p*b+(degreeOf 2 H+100)) := by
+    Γ.card ≤ 342500*(p*b+(degreeOf 2 H+100)) := by
   exact Pressure.tall_bound h hΓ (by unfold Soft.Twist.p; omega) hn hx hv hw ha
     (by unfold seedDegree Soft.Twist.p; omega) hc hl
 end Quartz71

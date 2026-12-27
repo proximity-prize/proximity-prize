@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.CropRank
 import ProximityPrize.SubmissionLower.CropLocal
-set_option linter.all false
 
 set_option Elab.async true
 set_option autoImplicit false

@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionLower.Arc177
 import ProximityPrize.SubmissionLower.OrdinaryBank
 import ProximityPrize.SubmissionLower.Slateord8_17
 import ProximityPrize.SubmissionLower.Slateord9_13
-set_option linter.all false
 
 set_option autoImplicit false
 
@@ -43,7 +42,7 @@ variable {ξ : ℕ}
 theorem paid_points (hs : (∑ i∈J,μ i)+δ = n+γ)
     (hr : ξ≠0 → 36449 ≤ (∑ i∈J,(μ i-9))+δ)
     (hb : b+e*(n+γ)=m*J.card+h*a)
-    (hc : J.card=178373) (hξe : 5*ξ≤e) :
+    (hc : J.card=178363) (hξe : 5*ξ≤e) :
     b+(e-5*ξ)*δ ≤ h*a+∑ i∈J, payAt m e ξ (μ i) := by
   have hh : 5*ξ*36449 ≤ 5*ξ*((∑ i∈J,(μ i-9))+δ) := by
     by_cases he : ξ=0
@@ -70,7 +69,7 @@ theorem Trace.further_paid (τ : Trace ρ fam D S)
       (limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e+D.natDegree*a) r)
     (hz : z ∈ clearSet (toE H) jets (hits fam jets H))
     (hn : ξ≠0 → eval (jets z) (toE (fourth H))≠0) (hξe : 5*ξ≤e)
-    (h₁ : 47311*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e-5*ξ) :
+    (h₁ : 47292*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e-5*ξ) :
     y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
   obtain ⟨hz',hr⟩ := mem_filter.mp hz
   obtain ⟨hl,hv⟩ := mem_filter.mp hz'
@@ -133,24 +132,24 @@ variable {ξ : ℕ}
 
 theorem Trace.select_sample (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H=6)
-    (ht : ξ≠0 → H.totalDegree=11 ∧ fourth H≠0) :
+    (ht : ξ≠0 → 9≤H.totalDegree ∧ H.totalDegree≤14 ∧ fourth H≠0) :
     ∃ A : Finset K, A ⊆ hits fam jets H ∧
       Tilt.budget H.totalDegree (Raw.index H)<A.card ∧
       ∀ z ∈ A, ξ≠0 → eval (jets z) (toE (fourth H))≠0 := by
   by_cases he : ξ=0
   · exact ⟨_,Finset.Subset.refl _,lt_of_le_of_lt (Nat.sub_le ..) hh.large,
       fun z _ hz => (hz he).elim⟩
-  obtain ⟨hb,hn⟩ := ht he
+  obtain ⟨hl,hr,hn⟩ := ht he
   obtain ⟨table⟩ := g.table
   let bad := fun z : K => eval (jets z) (toE (fourth H))=0
   let A := hits fam jets H
   let B := A.filter bad
-  have hl : B.card ≤ 160000000000000 := by
+  have hbad : B.card ≤ 160000000000000 := by
     by_cases hnB : B.Nonempty
     case neg =>
       rw [not_nonempty_iff_eq_empty.mp hnB,card_empty]
       exact Nat.zero_le _
-    have hv : toE (fourth H) ∈ flat.frame E 220 0 := by
+    have hv : toE (fourth H) ∈ flat.frame E 229 0 := by
       rw [flat_mem,base_degree,base_index]
       exact flat_fourth hu.le (hh.toAtom.degree g.seed)
     have hd : ¬toE H ∣ toE (fourth H) := by
@@ -161,18 +160,23 @@ theorem Trace.select_sample (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
       omega
     have hh' := hh.full.restrict (show B ⊆ A from filter_subset ..) hnB
     have hroot := hh'.intersection table.toSetup hv hd (fun z hz => (mem_filter.mp hz).2)
-    rw [hb,hu] at hroot
-    have Hpay : Below 11 6 220 0 160000000000000 := by decide
+    rw [hu] at hroot
+    have Hpay : Below H.totalDegree 6 229 0 160000000000000 := by
+      generalize H.totalDegree = b at hl hr ⊢
+      interval_cases b <;> decide
     exact Nat.cast_le.mp (hroot.trans (Below.sound Hpay).le)
   refine ⟨A.filter (fun z => ¬bad z),filter_subset ..,?_,fun z hz _ => (mem_filter.mp hz).2⟩
   have hsum : B.card+(A.filter (fun z => ¬bad z)).card=A.card :=
     card_filter_add_card_filter_not bad
   have hlo : income H.totalDegree (Raw.index H) < A.card := hh.large
-  rw [Tilt.budget,hb,hu,if_pos (by decide)]
-  rw [hb,hu] at hlo
-  have hc : 160000000000000 ≤ income 11 6 := by decide
+  rw [Tilt.budget,hu,if_pos ⟨hl,hr,rfl⟩]
+  rw [hu] at hlo
+  have hc : 160000000000000 ≤ income H.totalDegree 6 := by
+    generalize H.totalDegree = b at hl hr ⊢
+    interval_cases b <;> decide
   omega
 
 end Aster71.Swell
 end
 end TiltSample
+

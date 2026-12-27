@@ -1,7 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky027
 import ProximityPrize.SubmissionLower.Sky029
-set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -517,7 +516,7 @@ structure Pattern (U : Submodule L Source2) (h : ℕ) {μ : ℚ} (rows : Iris71.
   weight : rows.scale = (3*h*88024:ℕ)
   rank : rows.R = levelRank U h
 theorem Supply.pattern_first (s : Supply g w t h U) : Pattern U h s.first := ⟨rfl,rfl,rfl⟩
-theorem Supply.pattern_second (s : Supply g w t h U) (h' : 1468 ≤ h) :
+theorem Supply.pattern_second (s : Supply g w t h U) (h' : 1515 ≤ h) :
     Pattern U h (s.second h') := ⟨rfl,rfl,rfl⟩
 theorem Scale.factor_pos (r : Scale h a b) : 0 < factor (3*h*b) := by
   have hh : 0 < h := by have := r.low;omega
@@ -648,19 +647,19 @@ theorem seedBox (a b : ℕ) :
     ring
   · change b = 0+a*0+b*1
     ring
-theorem full_face : wideBox = «Y» * S^3120000 * T^276800 := by
+theorem full_face : wideBox = «Y» * S^3612000 * T^277200 := by
   rw [← seedBox]
   change boxSpace slots Ω 88024 28896 _ = _
   congr 1
   funext i; fin_cases i <;> rfl
-theorem left_face : leftBox = liftSystem (Generic 1) (generic slotsS Ω) («Y» * T^276800) := by
-  have he : «Y» * T^276800 = boxSpace slots Ω 88024 28896 ![0,276800] := by
+theorem left_face : leftBox = liftSystem (Generic 1) (generic slotsS Ω) («Y» * T^277200) := by
+  have he : «Y» * T^277200 = boxSpace slots Ω 88024 28896 ![0,277200] := by
     rw [seedBox,pow_zero,mul_one]
   rw [he,alignS.box_eq]
   change boxSpace fourSlots (Generic 1) 88024 28896 _ = _
   congr 1;funext i;fin_cases i;rfl
-theorem right_face : rightBox = liftSystem (Generic 1) (generic slotsT Ω) («Y» * S^3120000) := by
-  have he : «Y» * S^3120000 = boxSpace slots Ω 88024 28896 ![3120000,0] := by
+theorem right_face : rightBox = liftSystem (Generic 1) (generic slotsT Ω) («Y» * S^3612000) := by
+  have he : «Y» * S^3612000 = boxSpace slots Ω 88024 28896 ![3612000,0] := by
     rw [seedBox,pow_zero,mul_one]
   rw [he,alignT.box_eq]
   change boxSpace fourSlots (Generic 1) 88024 28896 _ = _
@@ -792,7 +791,7 @@ def firstPane : Pane where
   h := alignS
   u := S
   v := T
-  m := 276800
+  m := 277200
   pos := by decide
   lim := rfl
   gu := S_good
@@ -810,7 +809,7 @@ def secondPane : Pane where
   h := alignT
   u := T
   v := S
-  m := 3120000
+  m := 3612000
   pos := by decide
   lim := rfl
   gu := T_good

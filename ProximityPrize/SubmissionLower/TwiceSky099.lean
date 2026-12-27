@@ -1,7 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.TwiceSky098
 import ProximityPrize.SubmissionLower.TwiceSky093
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
@@ -448,14 +447,13 @@ variable {P : Ideal R} {F : R} {H : Raw} {x y a d : ℕ}
 local notation "v" => MvPolynomial.X
 theorem Data.one (e : Data P F) : 1 ≤ degreeG P := e.law.one_le e.host.size e.slope
 theorem Data.room (e : Data P F) {n : ℚ} (hn : n ≤ Plane.area (planeX F) (planeY F)) :
-    Plane.Room θ (planeX F) (planeY F) n (degreeG P / Plane.a θ) := by
+    Plane.Room θ (planeX F) (planeY F) n ((Plane.fee θ (planeX F) (planeY F)) / Plane.a θ) := by
   have hx := Nat.cast_nonneg (α:=ℚ) (planeX F)
   have hy := Nat.cast_nonneg (α:=ℚ) (planeY F)
   have hv : (planeY F:ℚ) ≤ planeX F := by exact_mod_cast e.law.xy
   have hf := hy.trans (Dual.slope.le_fee hv)
   have hp := Dual.slope.ap
-  have h₀ := e.price
-  have hd := h₀.trans_eq (div_mul_cancel₀ _ hp.ne').symm
+  have hd : (Plane.fee θ (planeX F) (planeY F)) ≤ (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ * Plane.a θ := le_of_eq (div_mul_cancel₀ _ hp.ne').symm
   refine ⟨Dual.slope.horizontal hx hy hd,Dual.slope.vertical hv hy hd,?_,?_⟩
   · apply le_of_mul_le_mul_right _ hp
     linarith only [Plane.area_square θ (planeX F) (planeY F),
@@ -465,14 +463,17 @@ theorem Data.room (e : Data P F) {n : ℚ} (hn : n ≤ Plane.area (planeX F) (pl
   apply le_of_mul_le_mul_right _ hp
   linarith only [Dual.slope.area_gap hx hy,mul_le_mul_of_nonneg_right hd hx,
     mul_le_mul_of_nonneg_right hn hp.le,mul_nonneg hx hp.le]
-theorem Data.allowed (e : Data P F) : 1 ≤ degreeG P / Plane.a θ := by
+theorem Data.allowed (e : Data P F) : 1 ≤ (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ := by
   rw [le_div_iff₀ Dual.slope.ap,one_mul]
-  exact Dual.slope.a_le.trans (Dual.slope.lt.le.trans e.one)
+  have hh : (1:ℚ) ≤ planeY F := by exact_mod_cast e.slope
+  have hx : (planeY F:ℚ) ≤ planeX F := by exact_mod_cast e.law.xy
+  exact Dual.slope.a_le.trans (Dual.slope.lt.le.trans (hh.trans (Dual.slope.le_fee hx)))
 theorem Data.rate (e : Data P F) {c : Phase} (hl : (c.L:ℚ) ≤ c.L₂ * Plane.a θ) :
-    reciprocal (c.L₂ * degreeG P) ≤ reciprocal (c.L * (degreeG P / Plane.a θ)) := by
+    reciprocal (c.L₂ * degreeG P) ≤ reciprocal (c.L * ((Plane.fee θ (planeX F) (planeY F)) / Plane.a θ)) := by
   apply reciprocal_anti
   rw [←mul_div_assoc,div_le_iff₀ Dual.slope.ap]
-  linarith only [mul_le_mul_of_nonneg_right hl ((by norm_num : (0:ℚ) ≤ 1).trans e.one)]
+  have ht := mul_le_mul_of_nonneg_left e.price (Nat.cast_nonneg (α:=ℚ) c.L)
+  linarith only [ht,mul_le_mul_of_nonneg_right hl ((by norm_num : (0:ℚ) ≤ 1).trans e.one)]
 end Iris71.Geo.Echo
 end
 end
@@ -497,7 +498,7 @@ theorem Data.line (e : Data P F) (hj : J.IsPrime) (hd : dim J = 1)
     (hs : Nonconstant J 3) (hu : Nonconstant J 0)
     (hz : On g s J Γ) (pk : Packet g s t h) (ht : Tuning c h) (hΓ : Γ ⊆ t)
     (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ) :
-    reciprocal (c.L₂ * degreeG P) * Γ.card ≤ degreeG P / Plane.a θ * lineH J := by
+    reciprocal (c.L₂ * degreeG P) * Γ.card ≤ (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ * lineH J := by
   obtain ⟨⟨M,hm,h₀,b,h₁⟩,hn,hp⟩ := e.horizontal hj hd hl he
   obtain ⟨A,hA,hy,hx,ha⟩ := b.over hm h₀
   apply via_line hj hd hs
@@ -506,7 +507,7 @@ theorem Data.line (e : Data P F) (hj : J.IsPrime) (hd : dim J = 1)
     (projected_line hj hd hs true) (projected_varies hs true)
   intro E' _ _ _ _ _ f' hf'
   have hr : Plane.Room θ (Plane.total A) A.natDegree (finrank (Generic 1) E')
-      (degreeG P / Plane.a θ) := by
+      ((Plane.fee θ (planeX F) (planeY F)) / Plane.a θ) := by
     rw [hx,hy,←hf'.degree]
     exact e.room ((line_projection_le hj hd hs true).trans hn)
   obtain ⟨l,w,hL,hW,hfit⟩ := hr.span hA (hf'.plane_zero (h₁ b.mem) b.free ha)
@@ -804,9 +805,9 @@ theorem Data.curve (e : Data P F) (hj : J.IsPrime) (hd : dim J = 1)
     (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (h₀ : ∀ z ∈ Γ, ∀ J : Ideal R, J.IsPrime → dim J = 1 → P ≤ J → pEquation ∈ J →
       Nonconstant J 3 → atPrime g s J z → ¬Stationary J) :
-    reciprocal (c.L₂ * degreeG P) * Γ.card ≤ degreeG P / Plane.a θ * lineH J := by
+    reciprocal (c.L₂ * degreeG P) * Γ.card ≤ (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ * lineH J := by
   have hh (hx : (Γ.card:ℚ) ≤ 7*lineH J) :
-      reciprocal (c.L₂ * degreeG P) * Γ.card ≤ degreeG P / Plane.a θ * lineH J := by
+      reciprocal (c.L₂ * degreeG P) * Γ.card ≤ (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ * lineH J := by
     have hu := lineH_nn hd.le
     linarith only [hx,hu,mul_le_mul_of_nonneg_right e.allowed hu,
       mul_le_mul_of_nonneg_right (reciprocal_eighth (c.L₂*degreeG P)) (Nat.cast_nonneg (α:=ℚ) Γ.card)]
@@ -846,12 +847,12 @@ theorem Data.surface (e : Data P F) (hm : M.IsPrime) (hd : dim M = 2)
     (h₀ : ∀ z ∈ Γ, ∀ J : Ideal R, J.IsPrime → dim J = 1 → P ≤ J → pEquation ∈ J →
       Nonconstant J 3 → atPrime g s J z → ¬Stationary J) :
     reciprocal (c.L₂ * degreeG P) * Γ.card ≤
-      degreeG P / Plane.a θ * (Census.p * surfaceH M + surfaceJ M) := by
+      (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ * (Census.p * surfaceH M + surfaceJ M) := by
   have hp := e.proper hm hl hd
   obtain ⟨L,hL⟩ := proper_cut hm hp (show dim M = 1+1 from hd)
   have he (l : List (Ideal R)) :
-      (l.map (fun J => degreeG P / Plane.a θ * lineH J)).sum =
-        degreeG P / Plane.a θ * ((l.map (fun J => mixed J [«Y»])).sum/88024) := by
+      (l.map (fun J => (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ * lineH J)).sum =
+        (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ * ((l.map (fun J => mixed J [«Y»])).sum/88024) := by
     induction l with
     | nil => simp
     | cons a l ih =>
@@ -859,7 +860,7 @@ theorem Data.surface (e : Data P F) (hm : M.IsPrime) (hd : dim M = 2)
       unfold lineH
       ring
   apply le_trans (div_sum hL hm hd hp hz (fun z _ => pEquation_zero g s z)
-    (reciprocal_nn _) (price:=fun J => degreeG P / Plane.a θ * lineH J) ?_)
+    (reciprocal_nn _) (price:=fun J => (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ * lineH J) ?_)
   · rw [he]
     apply mul_le_mul_of_nonneg_left _ (le_trans zero_le_one e.allowed)
     unfold surfaceH surfaceJ
@@ -942,7 +943,7 @@ theorem cross_total {C : Finset (Ideal R)}
     (hN : (∑ J ∈ C, lineN J) ≤ degreeG P * degreeJ P / Link.c θ)
     (hR : (∑ J ∈ C, lineR J) ≤ degreeG P * degreeJ P / Link.c θ)
     (hY : (∑ J ∈ C, mixed J [«Y»]) ≤ 88024*degreeJ P*degreeJ P / Link.c θ)
-    (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
+    (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 247000) (hr : 0 ≤ degreeJ P)
     (g : Decoders) (s : K) (Γ : Finset K) :
     (∑ J ∈ C, ((taken g s Γ J).card:ℚ)) ≤
       (Census.p+1)*degreeG P * degreeJ P / Link.c θ + 7*degreeJ P^2 / Link.c θ := by
@@ -970,11 +971,11 @@ theorem Data.sheet_total {U : Finset (Ideal R)} (e : Data P F)
     (h₀ : ∀ z ∈ Γ, ∀ J : Ideal R, J.IsPrime → dim J = 1 → P ≤ J → pEquation ∈ J →
       Nonconstant J 3 → atPrime g s J z → ¬Stationary J) :
     reciprocal (c.L₂ * degreeG P) * (∑ M ∈ U, ((taken g s Γ M).card:ℚ)) ≤
-      (Census.p+1)*degreeG P^2*a / Plane.a θ := by
+      (Census.p+1)*degreeG P*(Plane.fee θ (planeX F) (planeY F))*a / Plane.a θ := by
   rw [mul_sum]
   have h (M : Ideal R) (hm : M ∈ U) :
       reciprocal (c.L₂ * degreeG P) * (taken g s Γ M).card ≤
-        degreeG P / Plane.a θ * (Census.p * surfaceH M + surfaceJ M) := by
+        (Plane.fee θ (planeX F) (planeY F)) / Plane.a θ * (Census.p * surfaceH M + surfaceJ M) := by
     obtain ⟨hM,h₁,h₂⟩ := b.has M hm
     exact e.surface hM h₂ h₁ (taken_on g s Γ M) pk ht ((taken_sub ..).trans hΓ) hw
       (fun z hz => h₀ z (taken_sub _ _ _ _ hz))
@@ -1007,14 +1008,14 @@ open Finset
 open scoped Classical
 theorem Data.incidence (e : Data P F) (hi : degreeI P = 0)
     {f : JetRing} {b : ℕ} (j : JetLaw P f b a)
-    (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
+    (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 247000) (hr : 0 ≤ degreeJ P)
     (hz : On g s P Γ) (pk : Packet g s t h) (ht : Tuning c h) (hΓ : Γ ⊆ t)
     (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (h₀ : ∀ z ∈ Γ, ∀ J : Ideal R, J.IsPrime → dim J = 1 → P ≤ J → pEquation ∈ J →
       Nonconstant J 3 → atPrime g s J z → ¬Stationary J) :
     reciprocal (c.L₂ * degreeG P) * ((Γ.card:ℚ) -
       ((Census.p+1)*degreeG P * degreeJ P / Link.c θ + 7*degreeJ P^2 / Link.c θ)) ≤
-      (Census.p+1)*degreeG P^2*a / Plane.a θ := by
+      (Census.p+1)*degreeG P*(Plane.fee θ (planeX F) (planeY F))*a / Plane.a θ := by
   have hp := e.host
   obtain ⟨U,hU⟩ := ledger hp e.base hi j
   have hq := parent hp
@@ -1040,12 +1041,12 @@ theorem Data.incidence (e : Data P F) (hi : degreeI P = 0)
   linarith only [hd,hcard]
 theorem Data.charge (e : Data P F) (hi : degreeI P = 0)
     {f : JetRing} {b : ℕ} (j : JetLaw P f b a)
-    (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 217600) (hr : 0 ≤ degreeJ P)
+    (hg : degreeG P ≤ 413) (hj : degreeJ P ≤ 247000) (hr : 0 ≤ degreeJ P)
     (hz : On g s P Γ) (pk : Packet g s t h) (ht : Tuning c h) (hΓ : Γ ⊆ t)
     (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ) :
     reciprocal (c.L₂ * degreeG P) * ((Γ.card:ℚ) - (planeX F:ℚ)^2 -
       ((Census.p+1)*degreeG P * degreeJ P / Link.c θ + 7*degreeJ P^2 / Link.c θ)) ≤
-      (Census.p+1)*degreeG P^2*a / Plane.a θ := by
+      (Census.p+1)*degreeG P*(Plane.fee θ (planeX F) (planeY F))*a / Plane.a θ := by
   let Λ := Echo.excluded P g s Γ
   have hs : Γ \ Λ ⊆ Γ := sdiff_subset
   apply le_trans _ (e.incidence hi j hg hj hr (fun z hx => hz z (hs hx)) pk ht (hs.trans hΓ) hw ?_)
@@ -1074,15 +1075,16 @@ open K1_14 (L liftPoly)
 open MvPolynomial
 variable {P : Ideal R} {F : R} {H : Raw} {x y a d : ℕ}
 open Module Submodule
-structure Dues (c : Phase) (z : Entry) (u v : ℚ) : Prop where
+structure Dues (c : Phase) (z : Entry) (u v r : ℚ) : Prop where
+  rate : r ≤ z.G
   static : 0 ≤ v
   order : 0 ≤ u
   product : z.R = u*v
   cubic : z.N*Census.scale ≤ staticCoefficient*v^3
   trimmed : v < 11 → z.N ≤ 16/10000*v^3
   incidence : reciprocal (c.L₂*z.G) *
-    (z.N*Census.scale - (Census.p+1)*z.G*z.R/Link.c θ) ≤ (Census.p+1)*z.G^2*u/Plane.a θ
-theorem Dues.bill {c : Phase} {z : Entry} {u v : ℚ} (q : Dues c z u v)
+    (z.N*Census.scale - (Census.p+1)*z.G*z.R/Link.c θ) ≤ (Census.p+1)*z.G*r*u/Plane.a θ
+theorem Dues.bill {r : ℚ} {c : Phase} {z : Entry} {u v : ℚ} (q : Dues c z u v r)
     (hc : Charged c z) : DormantBill c z := by
   let L := (Census.p+1)*z.G*z.R/Link.c θ
   let M := max 0 (z.N*Census.scale - L)
@@ -1104,7 +1106,10 @@ theorem Dues.bill {c : Phase} {z : Entry} {u v : ℚ} (q : Dues c z u v)
     · rw [show M = 0 from max_eq_left he,mul_zero]
       positivity
     rw [show M = _ from max_eq_right he]
-    exact q.incidence
+    apply q.incidence.trans
+    rw [sq,←mul_assoc (Census.p+1)]
+    exact div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left q.rate (by positivity)) hu) hp.le
   refine ⟨M,hm,?_,?_⟩
   · rw [show (Census.p+1)*z.R*z.G/Link.c θ = L from by unfold L;ring]
     exact (sub_le_iff_le_add'.mp (le_max_right _ _))
@@ -1129,33 +1134,33 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open K1_14 (L liftPoly)
 open MvPolynomial
 variable {P : Ideal R} {F : R} {H : Raw} {x y a d : ℕ}
-def cap (t v : ℚ) := (561/100000)*t*v+(980/100000)*t^2
+def cap (t v : ℚ) := (65/10000)*t*v+(264/10000)*t
 theorem cap_pos {t : ℚ} (ht : 0 < t) (v : ℚ) (hv : 0 ≤ v) : 0 < cap t v := by
   unfold cap
   positivity
 theorem cap_mono {t t' v : ℚ} (hv : 0 ≤ v) (ht : 0 ≤ t) (h : t ≤ t') :
     cap t v ≤ cap t' v := by
   exact add_le_add (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h (by norm_num)) hv)
-    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht h 2) (by norm_num))
+    (mul_le_mul_of_nonneg_left h (by norm_num))
 def Balance (l t : ℚ) := ∀ v : ℚ, 0 ≤ v →
   16/10000*v^3*(cap t v - 303/10000*v) ≤ 303/10000*l/2*cap t v
 theorem balance_small : Balance (1) (5/2) := by
   intro v hv
   unfold cap
   apply sub_nonneg.mp
-  rw [show 303/10000*(1:ℚ)/2*(561/100000*(5/2)*v+980/100000*(5/2)^2) -
-      16/10000*v^3*(561/100000*(5/2)*v+980/100000*(5/2)^2-303/10000*v) =
-      (v-251/100)^2*(651/25000000*v^2+40901/1250000000*v+50953/250000000000)+
-      91969677/12500000000000*v+2316633660047/2500000000000000 by ring]
+  rw [show 303/10000*(1:ℚ)/2*(65/10000*(5/2)*v+264/10000*(5/2)) -
+      16/10000*v^3*(65/10000*(5/2)*v+264/10000*(5/2)-303/10000*v) =
+      (v-327/100)^2*(281/12500000*v^2+25887/625000000*v+3813147/125000000000)+
+      17499921/6250000000000*v+842139004437/1250000000000000 by ring]
   positivity
 theorem balance_big : Balance (5/2) (3) := by
   intro v hv
   unfold cap
   apply sub_nonneg.mp
-  rw [show 303/10000*(5/2:ℚ)/2*(561/100000*(3)*v+980/100000*(3)^2) -
-      16/10000*v^3*(561/100000*(3)*v+980/100000*(3)^2-303/10000*v) =
-      (v-114/25)^2*(1347/62500000*v^2+10827/195312500*v+560709/9765625000)+
-      524890233/62500000000000*v+838545762879/390625000000000 by ring]
+  rw [show 303/10000*(5/2:ℚ)/2*(65/10000*(3)*v+264/10000*(3)) -
+      16/10000*v^3*(65/10000*(3)*v+264/10000*(3)-303/10000*v) =
+      (v-509/100)^2*(27/1562500*v^2+3843/78125000*v+829161/15625000000)+
+      27172953/6250000000000*v+253883263959/156250000000000 by ring]
   positivity
 theorem Balance.tally {l t v N h G : ℚ} (b : Balance l t)
     (hl : 0 < l) (hl' : l ≤ G) (ht : G ≤ t)
@@ -1186,12 +1191,13 @@ namespace Iris71.Geo.Echo
 open _root_.Twice.Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 variable {c : Phase} {z : Entry} {u v : ℚ}
-theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272964)
-    (hg : z.G ≤ 3) : z.N * v ≤ cap z.G v * (z.J-z.G/2) := by
+variable {r : ℚ}
+theorem Dues.compressed (b : Dues c z u v r) (hc : Charged c z) (hl : c.L₂ ≤ 276546)
+    (hg : z.G ≤ 3) (hr : r ≤ 232/100) : z.N * v ≤ cap z.G v * (z.J-z.G/2) := by
   have h₁ : reciprocal (c.L₂*z.G) = 10/89 := by
     apply le_antisymm (min_le_left _ _)
     apply le_trans _ (reciprocal_anti (mul_le_mul
-      (show (c.L₂:ℚ) ≤ 272964 by exact_mod_cast hl) hg hc.degree (by norm_num)))
+      (show (c.L₂:ℚ) ≤ 276546 by exact_mod_cast hl) hg hc.degree (by norm_num)))
     norm_num [reciprocal,min_def,max_def]
   have h₂ := mul_le_mul_of_nonneg_right b.incidence b.static
   rw [div_mul_eq_mul_div,mul_assoc _ u v,←b.product,h₁] at h₂
@@ -1201,11 +1207,12 @@ theorem Dues.compressed (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 2
   rw [h₄] at h₂
   change z.N*v ≤ cap z.G v*h
   norm_num [Census.scale,Census.p,Dual.A,θ,Link.c,Plane.a,cap] at h₂ ⊢
-  linarith only [h₂,mul_nonneg (sq_nonneg z.G) h₃,
+  linarith only [h₂,mul_nonneg hc.degree h₃,
+    mul_le_mul_of_nonneg_right hr (mul_nonneg hc.degree h₃),
     mul_nonneg (mul_nonneg hc.degree b.static) h₃]
-theorem Dues.low (b : Dues c z u v) (hc : Charged c z) (hl : c.L₂ ≤ 272964)
-    (h₁ : 1 ≤ z.G) (hg : z.G ≤ 3) : z.N ≤ val 3030000*z.J := by
-  have hn := b.compressed hc hl hg
+theorem Dues.low (b : Dues c z u v r) (hc : Charged c z) (hl : c.L₂ ≤ 276546)
+    (h₁ : 1 ≤ z.G) (hg : z.G ≤ 3) (hr : r ≤ 232/100) : z.N ≤ val 3030000*z.J := by
+  have hn := b.compressed hc hl hg hr
   have h₂ := sub_nonneg.mpr hc.reverseHalf
   by_cases hv : 11 ≤ v
   · have hcap : cap 3 v ≤ 303/10000*v := by
@@ -1254,10 +1261,10 @@ theorem Host.echo_fees (q : Host c E P false z g s t Γ h I D sh cv)
 theorem Host.echo_dues (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (e : Echo.Data P F) (b : InGraph P F H) (hg : z.G ≤ 413)
-    (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ) : ∃ u v, Dues c z u v := by
+    (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ) : ∃ u v, Dues c z u v (Plane.fee θ (planeX F) (planeY F)) := by
   have hr := q.drowsy_height e.plane e.law e.first
   have hi := q.drowsy_free e.law e.first e.second
-  have hj : degreeJ P ≤ 217600 := by
+  have hj : degreeJ P ≤ 247000 := by
     rw [q.linkedJ]
     norm_num [Dual.A]
     linarith only [q.grades.J,q.charged.degree]
@@ -1267,18 +1274,18 @@ theorem Host.echo_dues (q : Host c E P false z g s t Γ h I D sh cv)
     by_contra! h'
     rw [k.degreeJ_eq,show j = 0 by omega,Nat.cast_zero,zero_mul] at hr
     exact lt_irrefl _ hr
-  have h₂ : staticFee slots (fromJet f) ≤ 217600 := by
+  have h₂ : staticFee slots (fromJet f) ≤ 247000 := by
     rw [k.degreeJ_eq] at hj
     exact (le_mul_of_one_le_left hs (show 1 ≤ (j:ℚ) by exact_mod_cast h₁)).trans hj
   have hl : degreeJ P = z.R := q.linkedJ
-  refine ⟨j,_,hs,Nat.cast_nonneg _,hl.symm.trans k.degreeJ_eq,?_,?_,?_⟩
+  refine ⟨j,_,e.price.trans q.linkedG.le,hs,Nat.cast_nonneg _,hl.symm.trans k.degreeJ_eq,?_,?_,?_⟩
   · exact q.number.trans (large_static e.host k he (last_second k e.law e.first) h₂
       q.packet q.tuning.high q.sample q.labels)
   · intro hsmall
-    obtain ⟨D,hD,rfl,hw'⟩ := static_choice (a:=83784) q.packet (.inr ⟨q.tuning.high,rfl⟩)
+    obtain ⟨D,hD,rfl,hw'⟩ := static_choice (a:=83868) q.packet (.inr ⟨q.tuning.high,rfl⟩)
     have h₀ := static_jet hD q.sample hw' hsmall k.prime q.packet q.tuning
       (fun z hz => q.labels z hz _ k.mem)
-    have hb : trimRate 83784 ≤ 16/10000 * Census.scale := by
+    have hb : trimRate 83868 ≤ 16/10000 * Census.scale := by
       norm_num [trimRate,V,Census.scale]
     have h₁ := (q.number.trans h₀).trans (mul_le_mul_of_nonneg_right hb (pow_nonneg hs 3))
     apply le_of_mul_le_mul_right _ Census.scale_pos

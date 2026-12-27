@@ -1,7 +1,6 @@
 -- QuadToll
 import ProximityPrize.SubmissionLower.PlaneCap
 import ProximityPrize.SubmissionLower.Slateord9_25
-set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 16000

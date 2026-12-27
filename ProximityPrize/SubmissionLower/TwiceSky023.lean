@@ -1,7 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.TwiceSky020
 import ProximityPrize.SubmissionLower.TwiceSky022
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false

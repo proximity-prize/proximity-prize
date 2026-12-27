@@ -1,6 +1,5 @@
 -- SkyQuartet
 import ProximityPrize.SubmissionLower.Sky106
-set_option linter.all false
 
 set_option autoImplicit false
 set_option maxHeartbeats 2200000

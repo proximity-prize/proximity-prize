@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.BevelRate
 import ProximityPrize.SubmissionLower.MixedTotal
-set_option linter.all false
 
 set_option autoImplicit false
 

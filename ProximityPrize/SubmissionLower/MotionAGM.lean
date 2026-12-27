@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Sky002
-set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.TwiceJointMotion
 import ProximityPrize.SubmissionLower.TwiceJointCap
 import ProximityPrize.SubmissionLower.TwiceMotionJ
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false

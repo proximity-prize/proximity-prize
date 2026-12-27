@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.LegacyPart031
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 import Mathlib.LinearAlgebra.Vandermonde
-set_option linter.all false
 
 set_option Elab.async true
 

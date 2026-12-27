@@ -27,7 +27,6 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 import Mathlib.RingTheory.Nullstellensatz
 import Mathlib.RingTheory.PrincipalIdealDomain
-set_option linter.all false
 
 set_option Elab.async true
 

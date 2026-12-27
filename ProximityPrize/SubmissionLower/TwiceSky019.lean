@@ -1,6 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.TwiceSky018
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
@@ -380,7 +379,7 @@ namespace Iris71.Census
 def p : ℚ := 2130706433
 def scale : ℚ := 1000000000000000
 def v : ℚ := 157/5000
-def μ (u : ℚ) := max (464/100000/u) (13/40)
+def μ (u : ℚ) := max (468/100000/u) (13/40)
 def error (u n n' H : ℚ) := 35*n'+n+600000000*(41/20000)*u*H
 def bill (u n n' H : ℚ) := μ u*p*n+error u n n' H
 theorem p_pos : 0 < p := by norm_num [p]
@@ -391,11 +390,11 @@ structure Caps (u n n' H : ℚ) : Prop where
   degree : 0 < n
   reverse : 0 ≤ n'
   height : 0 ≤ H
-  cap : u*n' ≤ 500/10000*p
+  cap : u*n' ≤ 583/10000*p
 inductive Price (n n' H N : ℚ) : Prop where
-  | value (bound : N ≤ 10287*H)
+  | value (bound : N ≤ 8900*H)
   | seed (bound : N ≤ p*3*n/1000+n')
-  | rectangle (bound : N ≤ 10287/1000*(9*n*n'/1000+1000*H))
+  | rectangle (bound : N ≤ 8900/1000*(9*n*n'/1000+1000*H))
   | relation {a j δ : ℚ}
       (ha : 1 ≤ a) (hj : 1 ≤ j) (hn : Rect.Narrow 9 v 1000 n a j)
       (hd : δ*n ≤ (a*j+a+j)*(a*n'+j*H))
@@ -404,7 +403,7 @@ variable {u n n' H N a j δ : ℚ}
 theorem μ_min (u : ℚ) : 13/40 ≤ μ u := le_max_right _ _
 theorem μ_pos (u : ℚ) : 0 < μ u := lt_of_lt_of_le (by norm_num) (μ_min u)
 theorem Caps.pos (h : Caps u n n' H) : 0 < u := by linarith only [h.time]
-theorem Caps.small (h : Caps u n n' H) : n' ≤ 12*(μ u*p) := by
+theorem Caps.small (h : Caps u n n' H) : n' ≤ (25/2)*(μ u*p) := by
   apply le_trans _ (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_right (le_max_left _ _) p_pos.le) (by norm_num))
   rw [div_mul_eq_mul_div _ u p,← mul_div_assoc]
@@ -413,15 +412,15 @@ theorem Caps.small (h : Caps u n n' H) : n' ≤ 12*(μ u*p) := by
 theorem Caps.loss (h : Caps u n n' H) : 10516*H ≤ 600000000*(41/20000)*u*H :=
   mul_le_mul_of_nonneg_right (by linarith only [h.time]) h.height
 theorem Caps.rectangle (h : Caps u n n' H) :
-    10287/1000*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
-  have h₀ : 10287/1000*9*n'/1000 ≤ μ u * p := by
+    8900/1000*(9*n*n'/1000+1000*H) ≤ bill u n n' H := by
+  have h₀ : 8900/1000*9*n'/1000 ≤ μ u * p := by
     apply le_trans _ (mul_le_mul_of_nonneg_right (le_max_left _ _) p_pos.le)
     rw [div_mul_eq_mul_div _ u p]
     apply (le_div_iff₀ h.pos).mpr
     linarith only [h.cap,p_pos]
   unfold bill error
   linarith only [mul_le_mul_of_nonneg_right h₀ h.degree.le,h.loss,h.reverse,h.height,h.degree]
-theorem Caps.value (h : Caps u n n' H) : 10287*H ≤ bill u n n' H := by
+theorem Caps.value (h : Caps u n n' H) : 8900*H ≤ bill u n n' H := by
   apply le_trans _ h.rectangle
   linarith only [mul_nonneg h.degree.le h.reverse]
 theorem Caps.seed (h : Caps u n n' H) : p*3*n/1000+n' ≤ bill u n n' H := by
@@ -477,10 +476,10 @@ section
 namespace Iris71.Dual
 open Census
 def θ : ℚ := 28896/88024
-def A : ℚ := 3120000/88024
-def B : ℚ := 276800/88024
+def A : ℚ := 3612000/88024
+def B : ℚ := 277200/88024
 def V : ℚ := 92151602049024/682029720077824
-def E₁ : ℚ := 17026/1000
+def E₁ : ℚ := 16745/1000
 def E₂ : ℚ := 404/27
 def gap : ℚ := 41/20000
 def norm (E : ℚ) := 4*B*V*E
@@ -499,13 +498,13 @@ structure Frame (P : Phase) (E : ℚ) : Prop where
   base : P.base*p*norm E ≤ scale
   axis : val P.axis*norm E ≤ 1
   order : P.early ≤ P.late
-  early : (40/13:ℚ)*P.early*(464/100000:ℚ)*(171/20000-gap) ≤ P.late*(171/20000:ℚ)^2
-  late : (40/13:ℚ)*P.late*(464/100000:ℚ)*(261/20000-gap) ≤ P.late*(261/20000:ℚ)^2
+  early : (40/13:ℚ)*P.early*(468/100000:ℚ)*(171/20000-gap) ≤ P.late*(171/20000:ℚ)^2
+  late : (40/13:ℚ)*P.late*(468/100000:ℚ)*(261/20000-gap) ≤ P.late*(261/20000:ℚ)^2
   eta : P.late*p*norm E*E ≤ (40/13:ℚ)*gap*scale
-  cap : (7864/200)*reverseNorm E*E ≤ 500/10000*p*gap
-  forward : (7864/200)*norm E*E ≤ 17/2000*p*gap
-  line : P.L₀+94602*θ ≤ P.L
-  high : 2*max (94602+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
+  cap : (7994/200)*reverseNorm E*E ≤ 583/10000*p*gap
+  forward : (7994/200)*norm E*E ≤ 17/2000*p*gap
+  line : P.L₀+122920*θ ≤ P.L
+  high : 2*max (122920+(P.L₀:ℚ)) (P.L₀/θ) ≤ P.L₂
 theorem frame_first : Frame first E₁ := by
   constructor <;> norm_num [first,E₁,A,B,V,θ,norm,reverseNorm,gap,p,scale,val,unit,
     Certificate.rat,max_def]
@@ -522,7 +521,7 @@ open Census
 variable {r u t E : ℚ} {P : Phase} {z : Entry}
 theorem early_quotient {k l : ℕ} (hu : t ≤ u) (ht : 2*gap ≤ t)
     (hr : 0 ≤ r) (hru : r ≤ u-gap) (hk : k ≤ l)
-    (h : (40/13:ℚ)*k*(464/100000:ℚ)*(t-gap) ≤ l*t^2) :
+    (h : (40/13:ℚ)*k*(468/100000:ℚ)*(t-gap) ≤ l*t^2) :
     k*r*μ u ≤ l*u*(13/40) := by
   have ht' : 0 < t := by linarith only [gap_pos,ht]
   have hu' := ht'.trans_le hu
@@ -585,14 +584,14 @@ theorem Frame.eta_bill (h : Frame P E) (ha : Active z r) {n : ℚ} (hn : 0 ≤ n
   linarith only [h₁,h₂]
 theorem Frame.census_caps (h : Frame P E) (ha : val 900000 < z.t)
     {n n' H : ℚ} (hn : 0 < n) (hn' : 0 ≤ n') (hh : 0 ≤ H)
-    (hcap : (z.t-9/20000)*gap*n' ≤ (7864/200)*reverseNorm E*E) :
+    (hcap : (z.t-9/20000)*gap*n' ≤ (7994/200)*reverseNorm E*E) :
     Caps (z.t-9/20000) n n' H := by
   norm_num [val,unit,Certificate.rat] at ha
   refine ⟨by linarith only [ha],hn,hn',hh,?_⟩
   apply le_of_mul_le_mul_right _ gap_pos
   linarith only [hcap,h.cap]
 theorem Frame.census_forward (h : Frame P E) (ha : val 900000 < z.t)
-    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ (7864/200)*norm E*E) : n < p := by
+    {n : ℚ} (hn : 0 ≤ n) (hcap : (z.t-9/20000)*gap*n ≤ (7994/200)*norm E*E) : n < p := by
   norm_num [val,unit,Certificate.rat] at ha
   have hh := hcap.trans h.forward
   unfold gap at hh
@@ -750,16 +749,16 @@ theorem Score.small_sound (hp : 0 < P.C) (hw : W.Inside z)
     · exact Score.sound hw.right hb.samples ⟨hf,hg,hu,hj,hq'⟩ h₃
     · exact Score.sound hw.right hb.samples ⟨hf,hg,hu,hj,hq'⟩ h₃
 def Weights.free (w : Weights) (P : Phase) :=
-  decide (unit*unit ≤ w.X * P.payoutN 5321000 0)
+  decide (unit*unit ≤ w.X * P.payoutN 5280000 0)
 theorem Weights.free_sound (hp : 0 < P.C)
-    (h : w.free P = true) (ht : z.t = val 5571000)
+    (h : w.free P = true) (ht : z.t = val 5530000)
     (hb : z.Basic) (hf : z.family = .base)
     (hq : P.Plain z) : z.N ≤ w.charge p z := by
-  have ha : Active z (val 5321000) := by
+  have ha : Active z (val 5280000) := by
     unfold Active
     rw [ht]
     norm_num [val,unit,rat]
-  have hh : val (P.payoutN 5321000 0)*z.N ≤ z.Q := by
+  have hh : val (P.payoutN 5280000 0)*z.N ≤ z.Q := by
     apply le_trans _ (hq _ ha)
     apply mul_le_mul_of_nonneg_right _ hb.samples
     unfold Phase.payoutN Phase.payout
@@ -799,12 +798,12 @@ def Axis.check (a : Axis) : Bool :=
 line for the reciprocal, because the admissible degree times the
 elapsed time is bounded by the phase constant. -/
 def Phase.allowance (P : Phase) (r : ℚ) : ℚ :=
-  if P.L ≤ 68998 ∧ P.C ≤ 1960000000 then
-    min (val P.loss) (max 0 (209/10-280*r))
+  if P.L ≤ 51786 ∧ P.C ≤ 1900000000 then
+    min (val P.loss) (max 0 (1565/100-291*r))
   else val P.loss
 def Phase.allowanceN (P : Phase) (n : ℕ) : ℕ :=
-  if P.L ≤ 68998 ∧ P.C ≤ 1960000000 then
-    min P.loss (2090000000-280*n)
+  if P.L ≤ 51786 ∧ P.C ≤ 1900000000 then
+    min P.loss (1565000000-291*n)
   else P.loss
 theorem Phase.allowance_val (P : Phase) (n : ℕ) :
     val (P.allowanceN n) = P.allowance (val n) := by
@@ -1038,11 +1037,11 @@ namespace Iris71.Dual
 def lowDegree (x : ℚ) := max 10 (val 610000000*x)
 def jetDegree (x : ℚ) := val 364500000*x
 def Phase.lowRate (P : Phase) (x : ℚ) :=
-  6823*reciprocal (P.L₀*lowDegree x) / lowDegree x
+  6813*reciprocal (P.L₀*lowDegree x) / lowDegree x
 def areaCost (x : ℚ) := max (val 3720000000*x) (val 1330000000*x^2+2)
 def Phase.properRate (P : Phase) (x : ℚ) :=
-  37301*reciprocal (P.L₂*x) / areaCost x
-def graphCost (x h : ℚ) := val 215494*x^2+val 4368*h^2+val 358*x*h
+  37247*reciprocal (P.L₂*x) / areaCost x
+def graphCost (x h : ℚ) := val 216123*x^2+val 4387*h^2+val 359*x*h
 def invDegree (x r v : ℚ) :=
   max (jetDegree x) (max (2/r) (val 182300000*x+(1+v)/(2*r)))
 def Phase.Projected (P : Phase) (z : Entry) (D : ℚ → ℚ) : Prop :=
@@ -1053,11 +1052,11 @@ def Phase.LargePaid (P : Phase) (z : Entry) : Prop :=
 def Phase.Sleeping (P : Phase) (z : Entry) : Prop :=
   ∀ x ≥ z.G, ∀ h ≥ z.J-z.G/2, 0 < reciprocal (P.L₂*x) →
     ∀ y ≥ 0, (x^2*h/reciprocal (P.L₂*x))^3 ≤ y^4 →
-      z.N ≤ val 560653*x*h + val 149729*y
+      z.N ≤ val 649064*x*h + val 167182*y
 inductive LowCase : Family → ℕ → ℕ → Prop where
   | medium : LowCase .weak (251*unit) 0
   | front : LowCase .front (251*unit) 0
-  | cheap : LowCase .base 362221118 0
+  | cheap : LowCase .base 364898893 0
 inductive Linked (P : Phase) (z : Entry) : Prop where
   | proper (hf : z.family = .full)
       (hb : ∀ x ≥ z.G, Price z (P.properRate x) 0 251)
@@ -1070,7 +1069,7 @@ inductive Linked (P : Phase) (z : Entry) : Prop where
       (hb : ∀ x ≥ z.G, Price z (P.lowRate x) (val ρ) (val top))
       (hq : ∀ x ≥ z.G, P.Projected z (fun _ => lowDegree x))
 inductive Local (P : Phase) (D : Catalog) (z : Entry) : Prop where
-  | free (ht : z.t = val 5571000) (hf : z.family = .base) (hq : P.Plain z)
+  | free (ht : z.t = val 5530000) (hf : z.family = .base) (hq : P.Plain z)
   | small (hc : Small P z) (hq : P.Plain z)
   | axis (hc : Charged P z) (ha : D.Contains P z)
   | linked (hc : Charged P z) (hg : val 15000000 ≤ z.G) (hl : Linked P z)

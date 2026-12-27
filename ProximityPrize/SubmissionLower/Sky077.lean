@@ -1,6 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky076
-set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -568,8 +567,8 @@ def lost (d : Plan) (t : I → Tag) (μ ν : ℕ) :=
   (Cards.count t Cards.still + μ)/(μ+1) +
     (Cards.count t Tag.moving*(d.bM+4)+ν)/(ν+1)
 theorem price {e : ℕ} (hmin : 1000000000 ≤ e) (hE : e ≤ E) (hn : n ≤ 448)
-    (hprice : (10000+89000*(n-1))*s + 10000*(o+1) ≤ 10000*339863) :
-    usage n (s*e+n) + 10000*(o*E) ≤ 10000*(339863*E) := by
+    (hprice : (10000+89000*(n-1))*s + 10000*(o+1) ≤ 10000*342363) :
+    usage n (s*e+n) + 10000*(o*E) ≤ 10000*(342363*E) := by
   have hsmall : 10000*n+10000*n+89000*(n-1)*n ≤ 10000*E := by
     have hc := Nat.mul_le_mul (show n-1 ≤ 448 by omega) hn
     rw [mul_assoc]
@@ -581,7 +580,7 @@ theorem price {e : ℕ} (hmin : 1000000000 ≤ e) (hE : e ≤ E) (hn : n ≤ 448
   calc
     _ = 10000*n+10000*n+89000*(n-1)*n + (10000+89000*(n-1))*s*e + 10000*(o*E) := by ring
     _ ≤ _ := by
-      rw [mul_assoc 10000 339863] at hs
+      rw [mul_assoc 10000 342363] at hs
       rw [Nat.mul_add 10000 (o*E) E] at hs
       omega
 end Deck

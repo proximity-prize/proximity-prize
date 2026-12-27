@@ -1,6 +1,5 @@
 -- SkyQuartet
 import ProximityPrize.SubmissionLower.TwiceSky106
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false

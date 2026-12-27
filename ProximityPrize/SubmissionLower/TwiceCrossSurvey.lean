@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.TwiceSky043
 import ProximityPrize.SubmissionLower.TwiceCross
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false

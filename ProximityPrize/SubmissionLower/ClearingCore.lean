@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.LegacyPart184
-set_option linter.all false
 
 /- Moved unchanged from the Estuary series at 39db4b51 to shorten the import path. -/
 set_option linter.unusedSectionVars false

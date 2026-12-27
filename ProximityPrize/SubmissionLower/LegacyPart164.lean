@@ -2,7 +2,6 @@
 import ProximityPrize.SubmissionLower.LegacyPart156
 import ProximityPrize.SubmissionLower.LegacyPart157
 import Mathlib.Tactic.ClearExcept
-set_option linter.all false
 
 set_option Elab.async true
 set_option maxHeartbeats 1600000

@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.DiagPhysical
-set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -238,7 +237,7 @@ open Koala6971.Order2 (Source2)
 open K1 (I K p)
 open K1_14 (L)
 open K1_14_1 (PoleData CRTLift)
-def horizon (h : ℕ) := 644951*178373+2*h*(880210+289350)
+def horizon (h : ℕ) := 644951*178363+2*h*(880210+289350)
 theorem count : (triCount 880210 289350 289350 (289350/2) : ℤ) = 15395610651067136 := by
   rw [← table_count, counts]
 theorem degree : (triDegreeSum 880210 289350 289350 (289350/2) : ℤ) = 7852855808560687598380 := by
@@ -260,7 +259,7 @@ theorem loss : (pluckerG 880210 289350 289350 (289350/2) (880210+289350) 0 : ℤ
   rw [counts] at h
   dsimp only at h
   omega
-theorem small_height {h : ℕ} (hi : h ≤ 5411) : horizon h < 60*K1.p := by
+theorem small_height {h : ℕ} (hi : h ≤ 5433) : horizon h < 60*K1.p := by
   unfold horizon
   change _ < 60*2130706433
   omega

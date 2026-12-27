@@ -48,7 +48,6 @@ import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.RingTheory.Regular.Free
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
-set_option linter.all false
 
 set_option Elab.async true
 

@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.BevelUpper
 import ProximityPrize.SubmissionLower.DoubleUpper
-set_option linter.all false
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.LinearGraph
-set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async true
 set_option linter.unusedSectionVars false

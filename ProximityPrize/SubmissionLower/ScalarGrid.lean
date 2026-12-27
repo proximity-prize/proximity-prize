@@ -1,7 +1,6 @@
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import ProximityPrize.SubmissionLower.ScalarCorner
-set_option linter.all false
+import ProximityPrize.SubmissionLower.ScalarSection
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -103,43 +102,52 @@ theorem step_sound (h : Plain a w w w Y₀ m)
   rw [h.exact,h'.exact] at hb
   omega
 
-def stepEither (b u a w y v m j δ : ℕ) :=
-  if easy a w y m ∧ easy (a-b) (w-u) v (m-j) then step b u a w y v m j δ
-  else decide (b=10 ∧ u=4 ∧ y=v ∧ 5*y+12≤2*w ∧ j≤6 ∧ j≤m ∧ coarseAllowance w y j ≤ δ) &&
-    bulkTest b u a w m j (δ-coarseAllowance w y j)
+/-- The global slope cutoff can be tightened beyond the range of the
+closed local formula. At each contact order use the smallest enlarged frame
+allowed by the two local estimates. The quotient map for that order uses
+the same enlargement in its space of multiples. -/
+def localTrim (b u a w y t : ℕ) := min y ((3*(a-b)+(w-u)-3*t)/5)
+def localCap (b u a w y t : ℕ) := a+w-localTrim b u a w y t
 
-theorem stepEither_sound (hb : b≤a) (hu : u≤w)
-    (h : Fit a w w w Y₀) (h' : Fit (a-b) (w-u) (w-u) (w-u) Y₁)
-    (he : stepEither b u a w Y₀ Y₁ m j δ=true) :
-    bill a w w w (a+w-Y₀) m ≤
-    δ + bill (a-b) (w-u) (w-u) (w-u) (a-b+(w-u)-Y₁) (m-j) := by
-  unfold stepEither at he
-  split at he
-  next hs => exact step_sound (plain_of hs.1) (plain_of hs.2) he
-  simp only [Bool.and_eq_true,decide_eq_true_eq] at he
-  obtain ⟨⟨rfl,rfl,rfl,hy,hj,hm,hδ⟩,he⟩ := he
-  have hx := bulkTest_sound he
-  have hh := corner_estimate h h' hu hb hy hj hm
-  omega
+def testOrder (b u a w y l t j δ : ℕ) :=
+  let z := localTrim b u a w y t
+  let v := z+l-(b+u)
+  decide (b+u≤l+z ∧ easy a w z t ∧ easy (a-b) (w-u) v (t-j)) &&
+    step b u a w z v t j δ
 
 def meter (b u a w y l m e δ : ℕ) :=
-  let v := y+l-(b+u)
-  decide (b≤a ∧ u≤w ∧ b≤l ∧ l≤b+u ∧ b+u≤l+y ∧ easy a w y 0 ∧ easy (a-b) (w-u) v 0) &&
-  hotTest (a-b) (w-u) m &&
-  check (fun j => stepEither b u a w y v (m-e*j) j δ) (b+u+1)
+  decide (b≤a ∧ u≤w ∧ l≤a+w-y) && hotTest (a-b) (w-u) m &&
+  check (fun j => testOrder b u a w y l (m-e*j) j δ) (b+u+1)
 
-theorem meter_sound (h : meter b u a w Y₀ l m e δ=true) :
-    MeterC b u a w w w (a+w-Y₀) u u l m e δ := by
+theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k b u u u l)
+    (h : meter b u a w Y₀ l m e δ=true)
+    (hp : Precision α β H j) (hj : j≤b+u) (d n : ℕ) :
+    finrank k ((stock k a w w w (a+w-Y₀) d n).map
+      (modTestC H α β (a-b) (w-u) (w-u) (w-u)
+        (localCap b u a w Y₀ (m-e*j)-l) (m-e*j))) ≤ δ := by
   simp only [meter,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨hb,hu,hl,hl',hy,hi,hj⟩,ht⟩,hs⟩ := h
-  have ha := plain_of hi
-  have he := plain_of hj
-  have hx := ha.narrow
-  have hv := he.narrow
-  refine ⟨hb,hu,hu,hu,by omega,hotTest_sound ht,fun j hj => ?_⟩
-  have h₀ := checked hs (Nat.lt_succ_of_le hj)
-  rw [Nat.add_mul,one_mul,Nat.sub_add_eq,show a+w-Y₀-l=a-b+(w-u)-(Y₀+l-(b+u)) by omega]
-  exact stepEither_sound hb hu ha.toFit he.toFit h₀
+  obtain ⟨⟨⟨hb,hu,hl⟩,ht⟩,hs⟩ := h
+  obtain ⟨t,ht,hB⟩ := hotTest_sound ht
+  have he := checked hs (Nat.lt_succ_of_le hj)
+  simp only [testOrder,Bool.and_eq_true,decide_eq_true_eq] at he
+  obtain ⟨⟨hz,hi,hv⟩,hs⟩ := he
+  let z := localTrim b u a w Y₀ (m-e*j)
+  have hc : a+w-Y₀ ≤ localCap b u a w Y₀ (m-e*j) :=
+    Nat.sub_le_sub_left (min_le_left ..) _
+  have hl' : stock k a w w w (a+w-Y₀) d n ≤
+      frame k a w w w (localCap b u a w Y₀ (m-e*j)) := by
+    intro P hP
+    obtain ⟨h0,h1,h2,h3,h4⟩ := joint_box.mp (stock_le hP)
+    exact joint_box.mpr ⟨h0,h1,h2,h3,h4.trans hc⟩
+  have hx := modTest_boundC hH hb hu hu hu (hl.trans hc) hp hB
+    (show m-e*j-j ≤ t by omega) _ hl'
+  apply Nat.le_of_add_le_add_right
+  refine hx.trans ?_
+  have ea := plain_of hi
+  have ev := plain_of hv
+  unfold localCap
+  rw [show a+w-z-l=a-b+(w-u)-(z+l-(b+u)) by omega]
+  exact step_sound ea ev hs
 
 end Aster71.Bevel.Flat
 end
@@ -201,7 +209,23 @@ theorem separate (hh : Raw.Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ
     ∃ F ∈ physical k a w w d n,¬H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F := by
   have hf : H ∈ frame k H.totalDegree (Raw.index H) (Raw.index H) (Raw.index H) (topSlope H) :=
     joint_box.mpr ⟨le_rfl,le_rfl,(index_caps H).1,(index_caps H).2,le_rfl⟩
-  have h₀ := reserve_boundC (meter_sound hm) hf hh hp hc d n
+  have h₀ : volume a w w w (a+w-Y₀) d n ≤ 262144*δ +
+      finrank k (reserveC pin msg (fun i => m-e*μ i) H a w w w (a+w-Y₀) d n) := by
+    let f (i : ι) := modTestC H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (w-Raw.index H) (w-Raw.index H) (localCap H.totalDegree (Raw.index H) a w Y₀ (m-e*μ i)-topSlope H) (m-e*μ i)
+    let T (i : ι) := Image (pin i) (m-e*μ i) ⧸ shadowC H (pin i) (msg i)
+      (a-H.totalDegree) (w-Raw.index H) (w-Raw.index H) (w-Raw.index H) (localCap H.totalDegree (Raw.index H) a w Y₀ (m-e*μ i)-topSlope H) (m-e*μ i)
+    let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
+    let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
+    have ht := simultaneous (V:=stock k a w w w (a+w-Y₀) d n)
+      (W:=reserveC pin msg (fun i => m-e*μ i) H a w w w (a+w-Y₀) d n) (P:=T) f (by
+        intro F hF hh
+        refine in_reserveC.mpr ⟨hF,fun i => ?_⟩
+        obtain ⟨G,_,hg⟩ := modTest_zeroC.mp (hh i)
+        exact ⟨G,hg⟩)
+    rw [stock_dim] at ht
+    refine ht.trans (Nat.add_le_add_right ?_ _)
+    rw [←hc,←card_univ,←smul_eq_mul,←sum_const]
+    exact sum_le_sum fun i _ => local_fee hf hm (hp i) (contact_bound hh (hp i).divides) d n
   by_contra! h
   have he : reserveC pin msg (fun i => m-e*μ i) H a w w w (a+w-Y₀) d n ≤
       multipleC H a w w w (a+w-Y₀) (Raw.index H) (Raw.index H) (topSlope H) d n := by
@@ -248,7 +272,7 @@ variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 structure Source (ρ : K →+* k) (fam : Family) (R : Form k) (E : Type)
     [Field E] [Algebra (Polynomial k) E] : Prop where
   seed : Seed fam (fieldJet E ρ fam) R
-  fits : accepts (grid ρ) (word ρ fam) 67 R
+  fits : accepts (grid ρ) (word ρ fam) 68 R
   table : Nonempty (Concrete k fam (fieldJet E ρ fam))
 
 end Scalar7109.Contact
@@ -337,13 +361,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178373 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178373) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178363) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178373 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178363 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178373 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178373 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178363 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178363 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -406,7 +430,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178373 ∧
+    ∃ s : Finset I,s.card=178363 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -414,10 +438,10 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178373 ≤ altitude d H)
+    (hh : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H)
     (hd : d ≤ 131071) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
-      (91+H.totalDegree) (37+Raw.index H) := by
+      (92+H.totalDegree) (38+Raw.index H) := by
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh g.seed.ne
     ((altitude_mono hd R).trans_lt g.seed.height) g.fits
     (full_box.mpr ⟨g.seed.degree,g.seed.order⟩)
@@ -486,14 +510,14 @@ local notation "jets" => fieldJet E ρ fam
 open Tests
 
 structure GridCertificate (d b u n : ℕ) : Prop where
-  tall : Below b u (91+b) (37+u) n
-  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178373 →
+  tall : Below b u (92+b) (38+u) n
+  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178363 →
     ∃ a w m e δ,Meter b u a w m e δ ∧ Gain d L b u a w m e δ ∧ Below b u (a+b) (w+u) n
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
     (hd : d ≤ 131071) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178373 ≤ altitude d H
+  by_cases he : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)

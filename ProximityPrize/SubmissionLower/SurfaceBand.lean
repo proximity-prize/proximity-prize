@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.SurfacePrices
 import ProximityPrize.SubmissionLower.SurfaceGuard
 import ProximityPrize.SubmissionLower.SurfaceCap
-set_option linter.all false
 
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
@@ -46,7 +45,7 @@ theorem Trace.trim [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74879) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 74950) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 420)
     (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 50000)
     (hU : Prime U) (hU' : U ∈ G) (hi : 3 ∈ U.vars)
@@ -57,7 +56,7 @@ theorem Trace.trim [CharP E 2130706433]
     (hLaw : Law R 3 b₀ w₁) (hw' : 2*(w₁-3)+1 ≤ v₀)
     (hRk : ShortEq k R) (hUk : ShortEq k U) (hVk : ShortEq k V) :
     Cap (load G T j₀ (fun _ => 1)) 2 ((6060000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
-  have hc : r.c+1 ≤ 117200 := by have := hr.tight;omega
+  have hc : r.c+1 ≤ 117300 := by have := hr.tight;omega
   have h₁ : (scalarMotion d R).Small B₀.S s := by
     rw [he.first];exact hLaw.first he.ordinary hb
   have h₂ : (scalarMotion d R).Small B₀.T v₀ := by
@@ -91,7 +90,7 @@ theorem Trace.trim [CharP E 2130706433]
     ht h₁ h₂ hreg₁ hU hU' hpd (by omega) hR hR' hV hmem hRk hUk hVk
     (L:=L) (fun z hz => (mem_filter.mp hz).2) haux hsep hcheck
   refine cap_mono ?_ (fun _ => le_rfl)
-    (mul_le_mul_of_nonneg_right (costs (l:=l) hc hmax hr.charges.2.2.1.le).2.1 (coeff_nonneg hh.dim_eq.le))
+    (mul_le_mul_of_nonneg_right (costs (l:=l) hc hmax hr.joint_price).2.1 (coeff_nonneg hh.dim_eq.le))
   refine hh.curves.discard (d:=2) hh.pos (by decide) le_rfl hh.prime hh.dim_eq hL
     (hcost.allowed he.pos he.horizontal he.vertical) ?_
   by_contra hex

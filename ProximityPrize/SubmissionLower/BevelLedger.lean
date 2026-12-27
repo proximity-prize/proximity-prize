@@ -5,7 +5,6 @@ import ProximityPrize.SubmissionLower.DoubleMomentCount
 import ProximityPrize.SubmissionLower.DoubleMomentDegree
 import ProximityPrize.SubmissionLower.DoubleMomentDepth
 import ProximityPrize.SubmissionLower.DoubleMomentPoles
-set_option linter.all false
 
 set_option autoImplicit false
 

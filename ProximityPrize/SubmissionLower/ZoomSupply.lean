@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.ZoomFree
 import ProximityPrize.SubmissionLower.ZoomMotion
 import ProximityPrize.SubmissionLower.ZoomLayers
-set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true
@@ -30,16 +29,16 @@ structure LiftDonor (A₀ B₀ : ℕ) (g : Decoders) (w : K) (t : Finset K) (h �
     (U : Submodule L Source2) : Prop where
   lo : 60 ≤ C
   cap : C ≤ τ
-  hi : h ≤ 5411
+  hi : h ≤ 5433
   rank : fund A₀ B₀ h ≤ (finrank L (layer A₀ B₀ U h 0) : ℤ)
   contact : ∀ i < horizon h, ∀ P ∈ layer A₀ B₀ U h i, ∀ z ∈ t,
     ∀ a b m : ℕ, τ*m + C*(a+b) ≤ i →
       OrderAt (specialize (mixed a b P) (z-w)) (liftPoly (g z)) (m+1)
 
 theorem obtain_lift (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178373 ≤ (marks r (g z)).card)
+    (agree : ∀ z ∈ t, 178363 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) (hlift : HasLift g w t h τ C)
-    (h60 : 60 ≤ C) (lo : 400 ≤ h) (hi : h ≤ 5411) :
+    (h60 : 60 ≤ C) (lo : 400 ≤ h) (hi : h ≤ 5433) :
     ∃ U, LiftDonor A₀ B₀ g w t h τ C U := by
   obtain ⟨hlo,hcap,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
   obtain ⟨m₀⟩ := (hsplit 0).motion
@@ -47,7 +46,7 @@ theorem obtain_lift (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
   let word : I → L := fun i => algebraMap K L (r i)
   refine ⟨allowed Crt word,h60,hcap,hi,?_,?_⟩
   · have hbound := Atlas71.Crop.Diag.physical_rank_up (by omega : 0 < h)
-      (by change h < 2130706433; omega) Dpole Crt word 644951 178373 (131071+h)
+      (by change h < 2130706433; omega) Dpole Crt word 644951 178363 (131071+h)
       880210 289350 0 0 A₀ B₀ 48509
       (by decide) (by decide) (by decide) (by omega) (by omega)
     have hr := crop_value h hi
@@ -145,9 +144,9 @@ open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open Finset
 
 theorem zoom_supply {g : Decoders} {w : K} {t : Finset K} {h A B τ C : ℕ}
-    (pk : Packet g w t h) (hlift : HasLift g w t h τ C) (h60 : 60 ≤ C) (lo : 400 ≤ h) (hi : h ≤ 5411)
+    (pk : Packet g w t h) (hlift : HasLift g w t h τ C) (h60 : 60 ≤ C) (lo : 400 ≤ h) (hi : h ≤ 5433)
     (ha : 0 < A) (_ha' : A < p7000) (hb : 0 < B) (_hb' : B < p7000) :
-    ((57708446/100000000:ℚ) - 154349788/(1000000*h) -
+    ((57708446/100000000:ℚ) - 161658919/(1000000*h) -
       (12810523/100000000)*(880210/A+880210/B)) * (h*880210) * (A*B*15395610651067136) ≤
       ∑ i ∈ Finset.range (horizon h), (Module.finrank Ω (zoomLayers g w t h A B i τ C) : ℚ) := by
   obtain ⟨r,B₁,V,F,a,c,hc,he,_⟩ := pk

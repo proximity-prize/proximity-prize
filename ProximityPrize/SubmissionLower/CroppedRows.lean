@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Arc021
-set_option linter.all false
 
 set_option autoImplicit false
 

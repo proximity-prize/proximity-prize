@@ -1,7 +1,6 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.TwiceSky050
 import ProximityPrize.SubmissionLower.TwiceNorth051
-set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
@@ -234,7 +233,7 @@ theorem represent (l : Lift F H) (hd : F ∣ includeRaw H)
   rw [← embed_eval,he,raw_eval,l.zeros _ _ _ (hf z hz _ q.mem),map_zero,map_zero]
 theorem first_order (r : Radial.ValuePrice) (p : Packet g s t h) (hh : Tuning c h) (ht : Γ ⊆ t)
     (q : PlaneLaw P F d) (hy : planeY F = 1) (hx : planeX F ≤ 6)
-    (ha : planeA F ≤ 400000) (hb : planeB F ≤ 30) (hf : On g s P Γ) :
+    (ha : planeA F ≤ 450000) (hb : planeB F ≤ 30) (hf : On g s P Γ) :
     Γ.card ≤ 15000000000000 ∨ ∃ G, Realization F G g Γ := by
   obtain ⟨H,l⟩ := choose_lift q.prime.ne_zero
   by_cases hd : F ∣ includeRaw H

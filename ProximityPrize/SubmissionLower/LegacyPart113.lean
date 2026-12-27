@@ -8,7 +8,6 @@ import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.LocalProperties.Reduced
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import Mathlib.Algebra.AffineMonoid.UniqueSums
-set_option linter.all false
 
 set_option Elab.async false
 set_option maxHeartbeats 1600000

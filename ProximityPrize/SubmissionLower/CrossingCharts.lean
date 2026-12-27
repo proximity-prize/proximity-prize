@@ -6,7 +6,6 @@ import Mathlib.RingTheory.TensorProduct.Quotient
 import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.RingTheory.Polynomial.Ideal
 import Mathlib.RingTheory.Polynomial.Quotient
-set_option linter.all false
 
 set_option Elab.async true
 

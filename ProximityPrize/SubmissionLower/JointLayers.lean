@@ -1,7 +1,6 @@
 -- Adapted from the Koala 71.00 proof, with the residual coefficients retained.
 import ProximityPrize.SubmissionLower.Sky034
 import ProximityPrize.SubmissionLower.PressureCap
-set_option linter.all false
 
 set_option autoImplicit false
 set_option Elab.async true

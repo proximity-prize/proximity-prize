@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionLower.HingePulse
+import ProximityPrize.SubmissionLower.FourthLaunch
+import ProximityPrize.SubmissionLower.EdgeProof
 import ProximityPrize.SubmissionLower.Arc181
-set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2100000
@@ -39,29 +39,32 @@ variable {p q : ℕ}
 variable {D : Polynomial k} {S : Banner.Axis k}
 
 theorem entryGuard : limits broad (fun b u =>
-    decide (Below b u (220+b) (95+u) (primary.price u))) = true := by decide +kernel
+    decide (Below b u (229+b) (98+u) (primary.price u))) = true := by decide +kernel
 
-theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132034)
-    (hc : fam.labels.card = 250700000000000000) (τ : Swell.Trace ρ fam D S) :
-    ∃ f : Family, ∃ R : Form k, Source ρ f R E ∧ Fits f 132038 ∧ Swell.Trace ρ f D S ∧
+theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050)
+    (hc : fam.labels.card = 250590000000000000) (τ : Swell.Trace ρ fam D S) :
+    ∃ f : Family, ∃ R : Form k, Source ρ f R E ∧ Fits f 132050 ∧ Swell.Trace ρ f D S ∧
       ∃ H, Excess f (fieldJet E ρ f) R 1 H primary ∧
         (Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) := by
-  obtain ⟨F,h⟩ := launch (E:=E) ρ fam fit
   obtain ⟨g⟩ := realized (E:=E) Biv.sources ρ fam (fun {_} hz => (fit _ hz).trans (by decide))
-  obtain ⟨H,hH,cap,large⟩ := h.first hc fit g
+  obtain ⟨F,h,mode⟩ := fast_launch ρ fam fit g
+  obtain ⟨H,hH,cap,large⟩ := h.fast_first hc fit g mode
   obtain ⟨sub,hs,hc'⟩ := exists_subset_card_eq (Nat.succ_le_of_lt large)
   have hi : sub ⊆ fam.labels := hs.trans (filter_subset _ _)
   have lim : sub.card ≤ 250500000000000000 := by
     rw [hc']
-    have := cap.1
-    change 2240*Raw.index H*1000000000000+1 ≤ 250500000000000000
+    have : Raw.index H ≤ 13 := cap.elim (fun h => h.1.trans (by decide)) (fun h => h.2.1)
+    change 2557*Raw.index H*1000000000000+1 ≤ 250500000000000000
     omega
   obtain ⟨T,hsub,ht,ct⟩ := exists_subsuperset_card_eq hi lim (by omega)
   let f : Family := ⟨fam.r,fam.g,T,by omega,fun z hz => fam.mass z (ht hz),
     fun {_} hz => fam.degree (ht hz),fun _ hx _ hy he => fam.inj (ht hx) (ht hy) he⟩
-  have fit' : Fits f 132038 := fun _ hz => (fit _ (ht hz)).trans (by decide)
+  have fit' : Fits f 132050 := fun _ hz => (fit _ (ht hz)).trans (by decide)
   have trace : Swell.Trace ρ f D S := ⟨τ.positive,τ.short,fun _ hz => τ.fits _ (ht hz),
     τ.sites,τ.clean,fun _ hz => τ.residue _ (ht hz)⟩
+  have hf : Seed f (fieldJet E ρ f) F :=
+    ⟨h.ne,h.low.trans (by decide),h.thin.trans (by decide),h.higher,
+      fun _ hz => h.vanishes _ (ht hz),ct.symm⟩
   have hx : Excess f (fieldJet E ρ f) F 1 H primary := by
     refine ⟨hH,by simpa using hH.divides,?_⟩
     rw [sites_one]
@@ -70,25 +73,26 @@ theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132034)
     exact (mem_filter.mp (hs hz)).2
   obtain ⟨R,hR,ha⟩ := new_seed (E:=E) ρ f (fun {_} hz => fit' _ hz) ct.symm
   obtain ⟨q⟩ := realized (E:=E) Biv.sources ρ f (fun {_} hz => fit' _ hz)
-  have rich : Rich f (fieldJet E ρ f) F H (primary.price (Raw.index H)) := by
-    have hg : Excess f (fieldJet E ρ f) F 1 H focusOnly := ⟨hx.toAtom,hx.joint,hx.large⟩
-    have hd := Reserve.one (W:=focusOnly) f (fieldJet E ρ f) F rfl rfl
-    have hb := (degree_factor h.ne hH.divides).trans h.low
-    have hi := (index_factor h.ne hH.divides).trans h.thin
-    have hu : PolyBox k (163*178373+186) (toE H) :=
-      polyBox_map (altitude_iff.mp ((altitude_factors 0 h.ne hH.divides).trans h.head))
-    obtain ⟨hf,_,_⟩ := PassfocusOnly.valid.focus q hg.incidence hd.prior
-      (fun _ hz => (site_mem.mp hz).1.2) hg.positive
-      (by change H.totalDegree+0≤220;omega) (by change Raw.index H+0≤95;omega)
-      hu (by decide) hg.large.le
-    rw [sites_one] at hf
-    have hlarge := hx.large
-    rw [sites_one] at hlarge
-    exact ⟨hx.toAtom,hf,hlarge⟩
-  have hposs : possible broad H.totalDegree (Raw.index H) :=
-    ⟨rich.full.low,cap.1.trans (by decide),index_le_degree H,cap.2⟩
-  have safe := of_decide_eq_true (limits_sound entryGuard hposs)
-  exact ⟨f,R,⟨hR,ha,⟨q⟩⟩,fit',trace,H,hx.return_to hR (one_dvd _) q.toSetup rich safe,cap⟩
+  obtain ⟨rich,_⟩ := (show Excess f (fieldJet E ρ f) F 1 H focusOnly from
+    ⟨hx.toAtom,hx.joint,hx.large⟩).focus q hf PassfocusOnly.valid (Reserve.one _ _ _ rfl rfl)
+  have src : Source ρ f R E := ⟨hR,ha,⟨q⟩⟩
+  rcases cap with cap | cap
+  · have safe := of_decide_eq_true (limits_sound entryGuard (rich.possible (W:=broad) hf cap.2))
+    exact ⟨f,R,src,fit',trace,H,hx.return_to hR (one_dvd _) q.toSetup rich safe,cap⟩
+  obtain ⟨safe,plan⟩ := edge_options cap
+  have hr : Rich f (fieldJet E ρ f) R H (primary.price (Raw.index H)) :=
+    ⟨(hx.return_to hR (one_dvd _) q.toSetup rich safe).toAtom,rich.full,rich.large⟩
+  exfalso
+  rcases plan with hc | ⟨he,hj,ho,hb,hc⟩
+  · exact grid_reject src hr hc le_rfl fit'
+  apply grid_reject src _ hc le_rfl fit'
+  refine ⟨hr.toAtom,hr.full,lt_of_not_ge fun hn₀ => ?_⟩
+  have hd := hr.reserve q.toSetup he hj ho.sound
+  obtain ⟨G,hG⟩ := hR.retry (W:=edgeTry) q.toSetup hr.divides
+    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn₀ 229) _) hb)
+  obtain ⟨hg,hk⟩ := hG.focus q hR PassedgeTry.valid hd
+  exact edge_stop (hg.possible hR hk)
 
 end Aster71.Contact
 end
+

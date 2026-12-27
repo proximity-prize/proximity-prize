@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.BevelPile
 import ProximityPrize.SubmissionLower.CroppedReserve
-set_option linter.all false
 
 set_option autoImplicit false
 
