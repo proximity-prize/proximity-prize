@@ -4,287 +4,290 @@ import ProximityPrize.SubmissionBinaryLower.FarkasCore
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower
-private noncomputable def fr0:FQ.R:=.le (.add (.add (.sub (.add (.add (.sub (.add (.add (.sub (.sub (.mul 41 (.v 0)) (.mul 8 (.v 1))) (.mul 39 (.v 2))) (.mul 8 (.v 3))) (.mul 19 (.v 4))) (.mul 5 (.v 5))) (.mul 6 (.v 6))) (.mul 137 (.v 7))) (.mul 14 (.v 8))) (.mul 6 (.v 9))) (.mul 3 (.v 10))) (.neg (.k 1))
-private noncomputable def fr1:FQ.R:=.le (.k 0) (.sub (.v 7) (.v 8))
-private noncomputable def fr2:FQ.R:=.le (.k 0) (.v 3)
-private noncomputable def fr3:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 3)) (.mul 2 (.v 4))) (.mul 3 (.v 5))) (.v 7))
-private noncomputable def fr4:FQ.R:=.le (.k 0) (.v 6)
-private noncomputable def fr5:FQ.R:=.le (.k 0) (.v 11)
-private noncomputable def fr6:FQ.R:=.le (.k 0) (.sub (.add (.v 0) (.mul 2 (.v 7))) (.v 11))
-private noncomputable def fr7:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 1)) (.mul 2 (.v 2))) (.v 5))
-private noncomputable def fr8:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 2 (.v 4))) (.v 7))
-private noncomputable def fr9:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 7 (.v 0)) (.mul 4 (.v 1))) (.mul 2 (.v 2))) (.mul 2 (.v 3))) (.mul 4 (.v 4))) (.mul 3 (.v 5))) (.mul 25 (.v 7))) (.mul 3 (.v 8))) (.mul 4 (.v 9))) (.mul 2 (.v 10)))
-private noncomputable def fr10:FQ.R:=.le (.k 0) (.neg (.v 2))
-private noncomputable def fr11:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 4))
-private noncomputable def fr12:FQ.R:=.le (.k 0) (.v 7)
-private noncomputable def fr13:FQ.R:=.le (.k 0) (.v 4)
-private noncomputable def fr14:FQ.R:=.le (.k 0) (.neg (.v 0))
-private noncomputable def fr15:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 0))
-private noncomputable def fr16:FQ.R:=.le (.k 0) (.add (.neg (.v 7)) (.v 12))
-private noncomputable def fr17:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 12))
-private noncomputable def fr18:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 4))) (.v 5))
-private noncomputable def fr19:FQ.R:=.le (.k 0) (.v 9)
-private noncomputable def fr20:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 3)) (.mul 2 (.v 7))) (.mul 4 (.v 13))) (.v 11))
-private noncomputable def fr21:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 9)) (.v 13))
-private noncomputable def fr22:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 2))
-private noncomputable def fr23:FQ.R:=.le (.k 0) (.v 14)
-private noncomputable def fr24:FQ.R:=.le (.k 0) (.add (.sub (.add (.k 1) (.mul 4 (.v 13))) (.v 12)) (.v 15))
-private noncomputable def fr25:FQ.R:=.le (.k 0) (.add (.v 0) (.mul 2 (.v 7)))
-private noncomputable def fr26:FQ.R:=.le (.k 0) (.sub (.add (.add (.k 1) (.v 9)) (.v 10)) (.v 14))
-private noncomputable def fr27:FQ.R:=.le (.k 0) (.sub (.add (.add (.v 3) (.mul 3 (.v 7))) (.mul 2 (.v 11))) (.v 15))
-private noncomputable def fr28:FQ.R:=.le (.k 0) (.add (.sub (.mul (-4) (.v 2)) (.mul 4 (.v 9))) (.v 15))
-private noncomputable def fr29:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 1)) (.v 9)) (.v 14))
-private noncomputable def fr30:FQ.R:=.le (.k 0) (.sub (.add (.add (.k 1) (.v 9)) (.v 10)) (.v 12))
-private noncomputable def fr31:FQ.R:=.le (.k 0) (.sub (.add (.add (.v 3) (.mul 3 (.v 7))) (.mul 2 (.v 11))) (.v 13))
-private noncomputable def fr32:FQ.R:=.le (.k 0) (.add (.neg (.v 1)) (.mul 2 (.v 7)))
-private noncomputable def fr33:FQ.R:=.le (.k 0) (.add (.sub (.mul (-4) (.v 2)) (.mul 4 (.v 9))) (.v 13))
-private noncomputable def fr34:FQ.R:=.le (.k 0) (.add (.sub (.neg (.k 1)) (.v 9)) (.v 12))
-private noncomputable def fr35:FQ.R:=.le (.k 0) (.add (.neg (.v 2)) (.v 4))
-private noncomputable def fr36:FQ.R:=.le (.k 0) (.neg (.v 11))
-private noncomputable def fr37:FQ.R:=.le (.k 0) (.add (.neg (.v 4)) (.v 5))
-private noncomputable def fr38:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 2))) (.v 3))
-private noncomputable def fr39:FQ.R:=.le (.k 0) (.add (.sub (.v 0) (.mul 2 (.v 1))) (.v 3))
-private noncomputable def fr40:FQ.R:=.le (.k 0) (.add (.neg (.v 0)) (.mul 2 (.v 4)))
-private noncomputable def fr41:FQ.R:=.le (.k 0) (.neg (.v 5))
-private noncomputable def fr42:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 1)) (.v 1)) (.v 2))
-private noncomputable def fr43:FQ.R:=.le (.k 0) (.v 0)
-private noncomputable def fr44:FQ.R:=.le (.k 0) (.neg (.v 1))
-private noncomputable def fr45:FQ.R:=.le (.k 0) (.add (.sub (.neg (.k 1)) (.v 0)) (.v 1))
-private noncomputable def fr46:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 12))
-private noncomputable def fr47:FQ.R:=.le (.k 0) (.add (.sub (.neg (.k 1)) (.mul 2 (.v 4))) (.v 5))
-private noncomputable def fr48:FQ.R:=.le (.k 0) (.neg (.v 4))
-private noncomputable def fr49:FQ.R:=.le (.k 0) (.add (.sub (.v 1) (.mul 2 (.v 2))) (.v 5))
-private noncomputable def fr50:FQ.R:=.le (.k 0) (.add (.sub (.neg (.k 1)) (.v 9)) (.v 14))
-private noncomputable def fr51:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 7))
-private noncomputable def fr52:FQ.R:=.le (.k 0) (.neg (.v 8))
-private noncomputable def fr53:FQ.R:=.le (.k 0) (.add (.neg (.v 2)) (.v 5))
-private noncomputable def fr54:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 5))
-private noncomputable def fr55:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 1)) (.mul 2 (.v 2))) (.mul 4 (.v 6))) (.v 4))
-private noncomputable def fr56:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 0)) (.v 3)) (.v 6))
-private noncomputable def fr57:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 7)) (.v 16))
-private noncomputable def fr58:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 14))
-private noncomputable def fr59:FQ.R:=.le (.k 0) (.add (.neg (.k 2)) (.v 3))
-private noncomputable def fr60:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 0) (.mul 2 (.v 3))) (.mul 4 (.v 13))) (.mul 4 (.v 16)))
-private noncomputable def fr61:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.v 0) (.v 1)) (.v 5)) (.mul 4 (.v 16))) (.mul 2 (.v 14)))
-private noncomputable def fr62:FQ.R:=.le (.k 0) (.add (.k 1) (.v 0))
-private noncomputable def fr63:FQ.R:=.le (.k 0) (.v 1)
-private noncomputable def fr64:FQ.R:=.le (.k 0) (.v 2)
-private noncomputable def fr65:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 0)) (.v 1)) (.v 2))
-private noncomputable def fr66:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 11))
-private noncomputable def fr67:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.add (.add (.sub (.mul 15 (.v 0)) (.mul 20 (.v 2))) (.mul 3 (.v 3))) (.mul 6 (.v 4))) (.mul 2 (.v 5))) (.v 6)) (.mul 50 (.v 7))) (.mul 2 (.v 8)))
-private noncomputable def fr68:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.sub (.add (.add (.sub (.v 0) (.mul 2 (.v 2))) (.v 3)) (.mul 2 (.v 4))) (.v 6)) (.mul 6 (.v 7))) (.mul 2 (.v 8))) (.mul 4 (.v 9))) (.mul 2 (.v 10)))
-private noncomputable def fr69:FQ.R:=.le (.k 0) (.sub (.add (.add (.k 1) (.v 9)) (.v 10)) (.v 13))
-private noncomputable def fr70:FQ.R:=.le (.k 0) (.sub (.add (.add (.v 3) (.mul 3 (.v 7))) (.mul 2 (.v 11))) (.v 14))
-private noncomputable def fr71:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.v 1)) (.v 5)) (.mul 2 (.v 7))) (.mul 2 (.v 13))) (.mul 2 (.v 11)))
-private noncomputable def fr72:FQ.R:=.le (.k 0) (.add (.sub (.mul (-4) (.v 2)) (.mul 4 (.v 9))) (.v 14))
-private noncomputable def fr73:FQ.R:=.le (.k 0) (.add (.sub (.neg (.k 1)) (.v 9)) (.v 13))
-private noncomputable def fr74:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 4)) (.v 5))
-private noncomputable def fr75:FQ.R:=.le (.k 0) (.v 12)
-private noncomputable def fr76:FQ.R:=.le (.k 0) (.sub (.add (.v 9) (.v 10)) (.v 12))
-private noncomputable def fr77:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 3))) (.v 4))
-private noncomputable def fr78:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 2)) (.mul 2 (.v 3))) (.mul 3 (.v 4))) (.v 5))
-private noncomputable def fr79:FQ.R:=.le (.k 0) (.sub (.add (.v 0) (.mul 2 (.v 5))) (.v 7))
-private noncomputable def fr80:FQ.R:=.le (.k 0) (.sub (.add (.add (.v 2) (.mul 3 (.v 5))) (.mul 2 (.v 7))) (.v 8))
-private noncomputable def fr81:FQ.R:=.le (.k 0) (.add (.sub (.mul (-4) (.v 1)) (.mul 4 (.v 6))) (.v 8))
-private noncomputable def fr82:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 1)) (.v 1)) (.v 3))
-private noncomputable def fr83:FQ.R:=.le (.k 0) (.add (.sub (.add (.k 1) (.mul 4 (.v 13))) (.v 12)) (.v 14))
-private noncomputable def fr84:FQ.R:=.le (.k 0) (.add (.neg (.v 3)) (.v 6))
-private noncomputable def fr85:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 0)) (.mul 2 (.v 1))) (.mul 3 (.v 2))) (.v 4))
-private noncomputable def fr86:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 0)) (.v 3))
-private noncomputable def fr87:FQ.R:=.le (.k 0) (.add (.neg (.v 0)) (.v 1))
-private noncomputable def fr88:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 4)) (.v 5))
-private noncomputable def fr89:FQ.R:=.le (.k 0) (.sub (.add (.v 9) (.v 10)) (.v 14))
-private noncomputable def fr90:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 5))
-private noncomputable def fr91:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 3)) (.v 6))
-private noncomputable def fr92:FQ.R:=.le (.k 0) (.sub (.add (.add (.neg (.k 1)) (.v 0)) (.mul 2 (.v 7))) (.v 11))
-private noncomputable def fr93:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 7)) (.v 14))
-private noncomputable def fr94:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.v 0) (.v 1)) (.v 5)) (.mul 4 (.v 14))) (.mul 2 (.v 12)))
-private noncomputable def fr95:FQ.R:=.le (.k 0) (.add (.neg (.k 2)) (.v 0))
-private noncomputable def fr96:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 5)) (.mul 4 (.v 14))) (.v 11))
-private noncomputable def fr97:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 4 (.v 7)) (.v 12)) (.mul 4 (.v 11))) (.v 15))
-private noncomputable def fr98:FQ.R:=.le (.k 0) (.sub (.neg (.k 2)) (.v 10))
-private noncomputable def fr99:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 4 (.v 7)) (.v 12)) (.mul 4 (.v 11))) (.v 13))
-private noncomputable def fr100:FQ.R:=.le (.k 0) (.v 10)
-private noncomputable def fr101:FQ.R:=.le (.k 0) (.sub (.add (.mul (-2) (.v 2)) (.v 3)) (.v 6))
-private noncomputable def fr102:FQ.R:=.le (.k 0) (.add (.sub (.add (.neg (.k 2)) (.mul 2 (.v 2))) (.v 3)) (.v 6))
-private noncomputable def fr103:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 4 (.v 7)) (.v 12)) (.mul 4 (.v 11))) (.v 14))
-private noncomputable def fr104:FQ.R:=.le (.k 0) (.add (.add (.v 0) (.mul 3 (.v 7))) (.v 14))
-private noncomputable def fr105:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul (-4) (.v 2)) (.mul 2 (.v 4))) (.v 5)) (.mul 4 (.v 14)))
-private noncomputable def fr106:FQ.R:=.le (.k 0) (.add (.neg (.v 7)) (.v 11))
-private noncomputable def fr107:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 11))
-private noncomputable def fr108:FQ.R:=.le (.k 0) (.add (.add (.v 0) (.mul 3 (.v 7))) (.v 12))
-private noncomputable def fr109:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul (-4) (.v 2)) (.mul 2 (.v 4))) (.v 5)) (.mul 4 (.v 12)))
-private noncomputable def fr110:FQ.R:=.le (.k 0) (.sub (.v 0) (.v 1))
-private noncomputable def fr111:FQ.R:=.le (.k 0) (.add (.neg (.v 0)) (.v 2))
-private noncomputable def fr112:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 1))
-private noncomputable def fr113:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 1)) (.v 2))
-private noncomputable def fr114:FQ.R:=.le (.k 0) (.add (.add (.v 0) (.mul 3 (.v 7))) (.v 15))
-private noncomputable def fr115:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.v 1)) (.v 5)) (.mul 2 (.v 7))) (.mul 2 (.v 14))) (.mul 2 (.v 11)))
-private noncomputable def fr116:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul (-4) (.v 2)) (.mul 2 (.v 4))) (.v 5)) (.mul 4 (.v 15)))
-private noncomputable def fr117:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 5)) (.mul 4 (.v 13))) (.v 11))
-private noncomputable def fr118:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 4 (.v 15))) (.v 14))
-private noncomputable def fr119:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 15)) (.v 13))
-private noncomputable def fr120:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 14)) (.v 12))
-private noncomputable def fr121:FQ.R:=.le (.k 0) (.v 13)
-private noncomputable def fr122:FQ.R:=.le (.k 0) (.neg (.v 12))
-private noncomputable def fr123:FQ.R:=.le (.k 0) (.neg (.v 10))
-private noncomputable def fr124:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 13))
-private noncomputable def fr125:FQ.R:=.le (.k 0) (.sub (.add (.v 0) (.mul 2 (.v 2))) (.v 4))
-private noncomputable def fr126:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 4 (.v 2)) (.v 5)) (.mul 4 (.v 4))) (.v 6))
-private noncomputable def fr127:FQ.R:=.le (.k 0) (.add (.sub (.mul (-4) (.v 1)) (.mul 4 (.v 3))) (.v 6))
-private noncomputable def fr128:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 3) (.v 7)) (.v 12)) (.v 11))
-private noncomputable def fr129:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 1)) (.v 9)) (.v 13))
-private noncomputable def fr130:FQ.R:=.le (.k 0) (.v 8)
-private noncomputable def fr131:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 16)) (.v 14))
-private noncomputable def fr132:FQ.R:=.le (.k 0) (.add (.neg (.v 13)) (.v 16))
-private noncomputable def fr133:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 3)) (.mul 2 (.v 5))) (.v 6))
-private noncomputable def fr134:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 1))) (.v 2))
-private noncomputable def fr135:FQ.R:=.le (.k 0) (.sub (.sub (.add (.neg (.k 2)) (.v 0)) (.mul 2 (.v 2))) (.v 3))
-private noncomputable def fr136:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 5)) (.mul 4 (.v 13))) (.mul 3 (.v 11)))
-private noncomputable def fr137:FQ.R:=.le (.k 0) (.sub (.add (.v 9) (.v 10)) (.v 13))
-private noncomputable def fr138:FQ.R:=.le (.k 0) (.add (.add (.v 0) (.mul 3 (.v 7))) (.v 16))
-private noncomputable def fr139:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.add (.neg (.v 3)) (.v 5)) (.v 7)) (.mul 2 (.v 13))) (.mul 2 (.v 14))) (.v 11))
-private noncomputable def fr140:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.mul 2 (.v 3)) (.mul 2 (.v 4))) (.mul 2 (.v 5))) (.mul 2 (.v 13))) (.mul 2 (.v 14)))
-private noncomputable def fr141:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 4)) (.v 13)) (.v 16))
-private noncomputable def fr142:FQ.R:=.le (.k 0) (.sub (.sub (.add (.add (.add (.sub (.add (.add (.k 2) (.mul 2 (.v 3))) (.mul 4 (.v 4))) (.mul 2 (.v 5))) (.mul 2 (.v 7))) (.mul 4 (.v 13))) (.mul 8 (.v 14))) (.mul 2 (.v 12))) (.v 11))
-private noncomputable def fr143:FQ.R:=.le (.k 0) (.v 15)
-private noncomputable def fr144:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 7)) (.v 15))
-private noncomputable def fr145:FQ.R:=.le (.k 0) (.neg (.v 13))
-private noncomputable def fr146:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 4 (.v 16))) (.v 14))
-private noncomputable def fr147:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 16)) (.v 13))
-private noncomputable def fr148:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.k 2)) (.v 3)) (.v 7)) (.v 12)) (.v 11))
-private noncomputable def fr149:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 15)) (.v 14))
-private noncomputable def fr150:FQ.R:=.le (.k 0) (.add (.neg (.v 13)) (.v 15))
-private noncomputable def fr151:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.k 2)) (.v 0)) (.mul 2 (.v 15)))
-private noncomputable def fr152:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.add (.neg (.v 3)) (.v 5)) (.v 7)) (.mul 2 (.v 12))) (.mul 2 (.v 13))) (.v 11))
-private noncomputable def fr153:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 14)) (.v 13))
-private noncomputable def fr154:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.mul 2 (.v 3)) (.mul 2 (.v 4))) (.mul 2 (.v 5))) (.mul 2 (.v 12))) (.mul 2 (.v 13)))
-private noncomputable def fr155:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 4)) (.v 12)) (.v 14))
-private noncomputable def fr156:FQ.R:=.le (.k 0) (.sub (.sub (.add (.neg (.k 2)) (.v 3)) (.mul 2 (.v 5))) (.v 6))
-private noncomputable def fr157:FQ.R:=.le (.k 0) (.add (.neg (.v 1)) (.v 3))
-private noncomputable def fr158:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.k 2)) (.v 0)) (.v 1)) (.v 3)) (.v 2))
-private noncomputable def fr159:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 4 (.v 16))) (.v 15))
-private noncomputable def fr160:FQ.R:=.le (.k 0) (.neg (.v 14))
-private noncomputable def fr161:FQ.R:=.le (.k 0) (.neg (.v 9))
-private noncomputable def fr162:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 4)) (.v 13)) (.v 15))
-private noncomputable def fr163:FQ.R:=.le (.k 0) (.add (.v 0) (.mul 2 (.v 15)))
-private noncomputable def fr164:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 5)) (.mul 4 (.v 12))) (.v 11))
-private noncomputable def fr165:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 4 (.v 14))) (.v 13))
-private noncomputable def fr166:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 1)) (.v 9)) (.v 12))
-private noncomputable def fr167:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 3))
-private noncomputable def fr168:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 4))
-private noncomputable def fr169:FQ.R:=.le (.k 0) (.neg (.v 7))
-private noncomputable def fr170:FQ.R:=.le (.k 0) (.sub (.add (.add (.k 1) (.v 9)) (.v 10)) (.v 11))
-private noncomputable def fr171:FQ.R:=.le (.k 0) (.sub (.neg (.v 0)) (.mul 2 (.v 7)))
-private noncomputable def fr172:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.mul 2 (.v 3))) (.v 10))
-private noncomputable def fr173:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 7)) (.v 12))
-private noncomputable def fr174:FQ.R:=.le (.k 0) (.add (.add (.v 0) (.mul 3 (.v 7))) (.v 13))
-private noncomputable def fr175:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 13)) (.v 11))
-private noncomputable def fr176:FQ.R:=.le (.k 0) (.sub (.add (.add (.neg (.k 1)) (.v 0)) (.mul 2 (.v 1))) (.v 2))
-private noncomputable def fr177:FQ.R:=.le (.k 0) (.sub (.neg (.v 0)) (.mul 2 (.v 1)))
-private noncomputable def fr178:FQ.R:=.le (.k 0) (.v 5)
-private noncomputable def fr179:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 4)) (.v 5))
-private noncomputable def fr180:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 3)) (.v 10))
-private noncomputable def fr181:FQ.R:=.le (.k 0) (.add (.add (.neg (.k 2)) (.v 0)) (.mul 2 (.v 7)))
-private noncomputable def fr182:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul (-4) (.v 2)) (.mul 2 (.v 4))) (.v 5)) (.mul 4 (.v 16)))
-private noncomputable def fr183:FQ.R:=.le (.k 0) (.v 16)
-private noncomputable def fr184:FQ.R:=.le (.k 0) (.add (.add (.v 0) (.mul 3 (.v 7))) (.v 17))
-private noncomputable def fr185:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 4 (.v 17))) (.v 15))
-private noncomputable def fr186:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 2)) (.v 17)) (.v 14))
-private noncomputable def fr187:FQ.R:=.le (.k 0) (.sub (.add (.mul 2 (.v 5)) (.mul 4 (.v 14))) (.mul 3 (.v 11)))
-private noncomputable def fr188:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 13))
-private noncomputable def fr189:FQ.R:=.le (.k 0) (.add (.add (.add (.v 1) (.v 5)) (.mul 2 (.v 16))) (.mul 2 (.v 14)))
-private noncomputable def fr190:FQ.R:=.le (.k 0) (.add (.add (.add (.v 1) (.v 5)) (.mul 2 (.v 15))) (.mul 2 (.v 14)))
-private noncomputable def fr191:FQ.R:=.le (.k 0) (.add (.add (.add (.v 1) (.v 5)) (.mul 2 (.v 14))) (.mul 2 (.v 13)))
-private noncomputable def fr192:FQ.R:=.le (.k 0) (.add (.sub (.add (.neg (.v 0)) (.mul 2 (.v 3))) (.mul 4 (.v 16))) (.mul 2 (.v 18)))
-private noncomputable def fr193:FQ.R:=.le (.k 0) (.neg (.v 18))
-private noncomputable def fr194:FQ.R:=.le (.k 0) (.add (.add (.add (.mul 2 (.v 3)) (.mul 2 (.v 7))) (.mul 4 (.v 12))) (.v 11))
-private noncomputable def fr195:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.mul 2 (.v 3))) (.mul 4 (.v 14))) (.mul 2 (.v 16)))
-private noncomputable def fr196:FQ.R:=.le (.k 0) (.add (.add (.add (.v 1) (.v 5)) (.mul 2 (.v 15))) (.mul 2 (.v 13)))
-private noncomputable def fr197:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 16))
-private noncomputable def fr198:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.v 12))
-private noncomputable def fr199:FQ.R:=.le (.k 0) (.add (.neg (.v 3)) (.v 5))
-private noncomputable def fr200:FQ.R:=.le (.k 0) (.add (.mul (-2) (.v 1)) (.v 2))
-private noncomputable def fr201:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.add (.neg (.v 0)) (.v 2)) (.v 3)) (.mul 2 (.v 6))) (.mul 2 (.v 7))) (.v 4))
-private noncomputable def fr202:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.k 2)) (.v 0)) (.v 3)) (.v 5)) (.v 4))
-private noncomputable def fr203:FQ.R:=.le (.k 0) (.add (.add (.sub (.add (.mul 2 (.v 0)) (.mul 2 (.v 1))) (.mul 2 (.v 2))) (.mul 2 (.v 6))) (.mul 2 (.v 7)))
-private noncomputable def fr204:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 7)) (.v 13))
-private noncomputable def fr205:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.mul 2 (.v 3))) (.mul 4 (.v 13))) (.mul 2 (.v 15)))
-private noncomputable def fr206:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.v 1)) (.v 5)) (.mul 2 (.v 7))) (.mul 2 (.v 12))) (.mul 2 (.v 11)))
-private noncomputable def fr207:FQ.R:=.le (.k 0) (.add (.add (.add (.v 1) (.v 5)) (.mul 2 (.v 14))) (.mul 2 (.v 12)))
-private noncomputable def fr208:FQ.R:=.le (.k 0) (.mul (-2) (.v 4))
-private noncomputable def fr209:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 15))
-private noncomputable def fr210:FQ.R:=.le (.k 0) (.sub (.sub (.add (.neg (.k 4)) (.v 13)) (.v 15)) (.mul 4 (.v 14)))
-private noncomputable def fr211:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.mul 2 (.v 3))) (.mul 4 (.v 16))) (.mul 2 (.v 18)))
-private noncomputable def fr212:FQ.R:=.le (.k 0) (.add (.neg (.k 1)) (.v 18))
-private noncomputable def fr213:FQ.R:=.le (.k 0) (.sub (.sub (.add (.neg (.k 4)) (.v 13)) (.v 17)) (.mul 4 (.v 14)))
-private noncomputable def fr214:FQ.R:=.le (.k 0) (.add (.neg (.k 2)) (.mul 2 (.v 4)))
-private noncomputable def fr215:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 12)) (.v 15)) (.mul 4 (.v 13)))
-private noncomputable def fr216:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul (-4) (.v 2)) (.mul 2 (.v 4))) (.v 5)) (.mul 4 (.v 17)))
-private noncomputable def fr217:FQ.R:=.le (.k 0) (.sub (.add (.sub (.add (.k 2) (.v 3)) (.v 7)) (.v 12)) (.v 11))
-private noncomputable def fr218:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.k 4)) (.v 3)) (.v 7)) (.v 12)) (.v 11))
-private noncomputable def fr219:FQ.R:=.le (.k 0) (.sub (.add (.neg (.k 2)) (.v 0)) (.mul 2 (.v 7)))
-private noncomputable def fr220:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 2)) (.v 5))
-private noncomputable def fr221:FQ.R:=.le (.k 0) (.sub (.add (.add (.neg (.k 1)) (.v 0)) (.mul 2 (.v 2))) (.v 3))
-private noncomputable def fr222:FQ.R:=.le (.k 0) (.add (.neg (.v 0)) (.mul 2 (.v 2)))
-private noncomputable def fr223:FQ.R:=.le (.k 0) (.add (.sub (.add (.sub (.neg (.k 4)) (.v 1)) (.v 2)) (.v 4)) (.v 3))
-private noncomputable def fr224:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 0)) (.v 3)) (.v 2))
-private noncomputable def fr225:FQ.R:=.le (.k 0) (.add (.add (.sub (.mul (-2) (.v 9)) (.mul 2 (.v 13))) (.mul 2 (.v 15))) (.mul 2 (.v 14)))
-private noncomputable def fr226:FQ.R:=.le (.k 0) (.add (.neg (.k 2)) (.v 10))
-private noncomputable def fr227:FQ.R:=.le (.k 0) (.sub (.add (.v 3) (.mul 3 (.v 7))) (.v 14))
-private noncomputable def fr228:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.mul 2 (.v 3)) (.mul 2 (.v 4))) (.mul 3 (.v 5))) (.mul 2 (.v 7))) (.mul 2 (.v 11))) (.v 14))
-private noncomputable def fr229:FQ.R:=.le (.k 0) (.sub (.add (.v 3) (.mul 3 (.v 7))) (.v 13))
-private noncomputable def fr230:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 3))
-private noncomputable def fr231:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 4 (.v 6))) (.v 5))
-private noncomputable def fr232:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 4 (.v 1)) (.v 3)) (.mul 4 (.v 2))) (.v 5))
-private noncomputable def fr233:FQ.R:=.le (.k 0) (.sub (.sub (.neg (.v 0)) (.v 6)) (.v 4))
-private noncomputable def fr234:FQ.R:=.le (.k 0) (.sub (.neg (.k 2)) (.v 0))
-private noncomputable def fr235:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 4 (.v 12))) (.v 11))
-private noncomputable def fr236:FQ.R:=.le (.k 0) (.sub (.add (.v 3) (.mul 3 (.v 7))) (.v 11))
-private noncomputable def fr237:FQ.R:=.le (.k 0) (.add (.add (.v 0) (.mul 3 (.v 7))) (.v 11))
-private noncomputable def fr238:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul (-4) (.v 2)) (.mul 2 (.v 4))) (.v 5)) (.mul 4 (.v 11)))
-private noncomputable def fr239:FQ.R:=.le (.k 0) (.add (.add (.sub (.mul (-2) (.v 9)) (.mul 2 (.v 12))) (.mul 2 (.v 14))) (.mul 2 (.v 13)))
-private noncomputable def fr240:FQ.R:=.le (.k 0) (.add (.add (.k 1) (.mul 4 (.v 13))) (.v 12))
-private noncomputable def fr241:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.mul 2 (.v 3)) (.mul 2 (.v 4))) (.mul 3 (.v 5))) (.mul 2 (.v 7))) (.mul 2 (.v 11))) (.v 12))
-private noncomputable def fr242:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul (-4) (.v 2)) (.mul 2 (.v 4))) (.v 5)) (.mul 4 (.v 13)))
-@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr14,fr15],[1,1]⟩]
-private theorem frk0:FQ.allOk 1 frc0=true:=by decide +kernel
-@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr43,fr44,fr45],[1,1,1]⟩,⟨[fr87,fr44,fr15],[1,1,1]⟩]
-private theorem frk1:FQ.allOk 2 frc1=true:=by decide +kernel
-@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr63,fr64,fr65,fr15],[1,1,1,1]⟩,⟨[fr110,fr111,fr10,fr112],[1,1,1,1]⟩,⟨[fr64,fr176,fr177],[1,1,1]⟩]
-private theorem frk2:FQ.allOk 3 frc2=true:=by decide +kernel
-@[reducible] private noncomputable def frc3:List FQ.C:=[⟨[fr157,fr43,fr10,fr158],[1,1,1,1]⟩,⟨[fr64,fr224,fr15,fr157,fr63],[1,1,1,1,1]⟩,⟨[fr157,fr230,fr64,fr176,fr234],[2,2,1,1,1]⟩]
-private theorem frk3:FQ.allOk 4 frc3=true:=by decide +kernel
-@[reducible] private noncomputable def frc4:List FQ.C:=[⟨[fr38,fr39,fr40,fr42,fr48],[1,1,1,2,2]⟩]
-private theorem frk4:FQ.allOk 5 frc4=true:=by decide +kernel
-@[reducible] private noncomputable def frc5:List FQ.C:=[⟨[fr37,fr38,fr39,fr40,fr41,fr42],[2,1,1,1,2,2]⟩,⟨[fr37,fr54,fr85,fr2,fr63,fr10,fr86],[1,1,1,1,2,3,1]⟩,⟨[fr37,fr54,fr85,fr2,fr113,fr10,fr86],[1,1,1,1,1,2,1]⟩,⟨[fr37,fr134,fr85,fr2,fr41,fr135],[1,1,1,1,1,1]⟩,⟨[fr37,fr54,fr85,fr2,fr113,fr86,fr44],[1,1,1,1,3,1,4]⟩,⟨[fr178,fr179,fr85,fr2,fr113,fr86,fr44],[1,1,1,1,3,1,4]⟩,⟨[fr35,fr178,fr220,fr63,fr221,fr222,fr223],[1,4,4,1,1,1,1]⟩]
-private theorem frk5:FQ.allOk 6 frc5=true:=by decide +kernel
-@[reducible] private noncomputable def frc6:List FQ.C:=[⟨[fr53,fr54,fr2,fr55,fr44,fr56,fr15,fr48],[2,2,4,1,2,4,4,1]⟩,⟨[fr53,fr125,fr2,fr126,fr41,fr127,fr112,fr14],[12,4,4,1,11,1,4,4]⟩,⟨[fr157,fr230,fr231,fr232,fr168,fr10,fr233,fr15],[4,3,1,1,4,4,4,4]⟩]
-private theorem frk6:FQ.allOk 7 frc6=true:=by decide +kernel
-@[reducible] private noncomputable def frc7:List FQ.C:=[⟨[fr2,fr199,fr200,fr201,fr202,fr203,fr169],[1,1,1,1,1,1,4]⟩]
-private theorem frk7:FQ.allOk 8 frc7=true:=by decide +kernel
-@[reducible] private noncomputable def frc8:List FQ.C:=[⟨[fr77,fr78,fr79,fr4,fr80,fr81,fr82,fr14,fr41],[3,1,2,4,1,1,4,2,8]⟩]
-private theorem frk8:FQ.allOk 9 frc8=true:=by decide +kernel
-@[reducible] private noncomputable def frc9:List FQ.C:=[⟨[fr0,fr1,fr2,fr3,fr4,fr5,fr6,fr7,fr8,fr9,fr10,fr11],[2,19,11,1,12,61,61,4,57,3,80,86]⟩,⟨[fr0,fr12,fr1,fr2,fr3,fr4,fr5,fr6,fr7,fr9,fr10,fr13],[2,57,19,11,1,12,61,61,4,3,80,28]⟩,⟨[fr0,fr1,fr106,fr107,fr7,fr67,fr9,fr88,fr167,fr22,fr84,fr48],[30,163,228,228,60,61,45,77,208,20,241,130]⟩,⟨[fr0,fr1,fr106,fr18,fr3,fr4,fr7,fr67,fr68,fr36,fr22,fr41],[30,172,324,45,42,304,240,79,45,324,20,149]⟩,⟨[fr0,fr5,fr4,fr7,fr67,fr170,fr88,fr52,fr84,fr48,fr171,fr172],[4,24,10,32,11,24,10,34,25,10,1,12]⟩,⟨[fr0,fr106,fr107,fr4,fr19,fr7,fr67,fr88,fr22,fr48,fr171,fr123,fr180],[2,170,170,26,12,16,14,22,170,90,128,7,13]⟩,⟨[fr0,fr1,fr106,fr18,fr3,fr4,fr19,fr7,fr67,fr9,fr36,fr48,fr226],[2,15,17,8,1,17,8,12,5,1,17,10,4]⟩,⟨[fr0,fr1,fr18,fr2,fr4,fr19,fr237,fr67,fr32,fr238,fr22,fr43,fr226],[60,732,89,318,414,360,1276,54,480,319,16,374,180]⟩]
-private theorem frk9:FQ.allOk 12 frc9=true:=by decide +kernel
-@[reducible] private noncomputable def frc10:List FQ.C:=[⟨[fr0,fr1,fr106,fr107,fr3,fr4,fr108,fr68,fr32,fr109,fr22,fr41,fr91],[8,88,155,155,15,127,316,12,64,79,28,6,67]⟩,⟨[fr0,fr1,fr106,fr2,fr4,fr108,fr67,fr68,fr32,fr36,fr109,fr22,fr48],[46,428,922,182,384,1232,39,69,368,922,308,356,114]⟩,⟨[fr0,fr106,fr107,fr18,fr2,fr4,fr19,fr108,fr7,fr67,fr52,fr109,fr234,fr226],[4,12,12,3,2,34,24,20,32,10,36,5,6,12]⟩,⟨[fr0,fr1,fr106,fr107,fr3,fr4,fr19,fr108,fr7,fr167,fr109,fr22,fr234,fr226],[4,56,289,289,25,24,24,252,32,57,63,32,88,12]⟩,⟨[fr0,fr1,fr74,fr3,fr4,fr19,fr108,fr235,fr7,fr236,fr109,fr22,fr43,fr226],[12,168,56,75,72,72,296,171,96,171,245,320,196,36]⟩]
-private theorem frk10:FQ.allOk 13 frc10=true:=by decide +kernel
-@[reducible] private noncomputable def frc11:List FQ.C:=[⟨[fr0,fr1,fr16,fr17,fr18,fr3,fr4,fr6,fr19,fr7,fr20,fr9,fr21,fr22,fr11],[2,19,176,176,333,112,12,61,244,4,61,3,244,164,416]⟩,⟨[fr0,fr12,fr1,fr4,fr19,fr7,fr25,fr30,fr31,fr32,fr33,fr22,fr34,fr35,fr36],[1,11,14,6,38,5,41,3,8,3,8,2,3,19,16]⟩,⟨[fr0,fr12,fr1,fr4,fr19,fr7,fr25,fr30,fr31,fr46,fr47,fr33,fr22,fr35,fr36],[1,17,14,6,35,8,41,3,8,3,3,8,2,25,16]⟩,⟨[fr0,fr12,fr1,fr74,fr75,fr4,fr6,fr19,fr7,fr25,fr31,fr33,fr22,fr76,fr35],[1,17,14,3,3,6,16,35,8,25,8,8,2,3,25]⟩,⟨[fr0,fr12,fr1,fr18,fr75,fr3,fr4,fr6,fr19,fr7,fr31,fr33,fr76,fr13,fr95],[4,84,56,57,12,23,24,110,232,32,55,55,12,8,54]⟩,⟨[fr0,fr1,fr16,fr18,fr3,fr4,fr6,fr19,fr7,fr99,fr33,fr100,fr22,fr11,fr101],[4,56,41,111,41,97,164,188,32,41,41,12,90,64,73]⟩,⟨[fr0,fr12,fr1,fr16,fr3,fr4,fr6,fr19,fr7,fr99,fr33,fr100,fr22,fr13,fr101],[4,37,56,41,4,60,164,188,32,41,41,12,16,84,36]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr3,fr6,fr19,fr7,fr20,fr9,fr21,fr22,fr11,fr102],[2,19,164,164,297,100,61,244,4,61,3,244,140,368,12]⟩,⟨[fr0,fr1,fr16,fr17,fr74,fr5,fr6,fr19,fr9,fr31,fr33,fr22,fr13,fr84,fr123],[1,8,5,5,1,7,27,38,2,10,10,5,13,6,1]⟩,⟨[fr0,fr12,fr130,fr18,fr3,fr4,fr7,fr68,fr99,fr122,fr128,fr33,fr11,fr95,fr123],[6,235,38,645,221,97,48,61,52,156,208,52,856,185,104]⟩,⟨[fr0,fr1,fr75,fr173,fr5,fr174,fr7,fr67,fr9,fr88,fr167,fr175,fr84,fr48],[10,57,72,72,20,20,20,19,15,23,72,20,79,30]⟩,⟨[fr0,fr1,fr16,fr17,fr74,fr2,fr4,fr6,fr19,fr7,fr99,fr36,fr33,fr168,fr226],[4,56,56,1,12,32,24,164,244,32,55,56,55,100,12]⟩,⟨[fr0,fr1,fr18,fr3,fr4,fr6,fr19,fr174,fr240,fr7,fr67,fr241,fr242,fr43,fr226],[52,544,58,330,404,470,312,80,235,416,92,235,255,202,156]⟩]
-private theorem frk11:FQ.allOk 14 frc11=true:=by decide +kernel
-@[reducible] private noncomputable def frc12:List FQ.C:=[⟨[fr0,fr1,fr16,fr17,fr3,fr4,fr6,fr19,fr67,fr68,fr69,fr70,fr71,fr72,fr73,fr13],[30,268,256,256,8,256,692,912,33,43,4,106,240,106,484,302]⟩,⟨[fr0,fr1,fr16,fr5,fr6,fr19,fr83,fr7,fr20,fr67,fr9,fr70,fr21,fr13,fr84,fr51],[4,32,12,40,77,100,12,8,13,3,6,12,100,34,27,12]⟩,⟨[fr0,fr1,fr93,fr18,fr3,fr4,fr6,fr19,fr7,fr31,fr46,fr33,fr94,fr76,fr13,fr51],[8,112,216,87,73,48,274,572,118,137,132,137,54,24,124,168]⟩,⟨[fr0,fr1,fr16,fr18,fr3,fr4,fr6,fr19,fr7,fr20,fr103,fr21,fr72,fr100,fr13,fr102],[14,196,121,51,31,47,574,928,112,90,121,360,121,42,226,37]⟩,⟨[fr0,fr16,fr17,fr18,fr3,fr4,fr6,fr19,fr104,fr7,fr20,fr9,fr21,fr105,fr22,fr52],[2,1,1,8,8,12,9,36,52,4,9,3,36,13,8,19]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr6,fr19,fr104,fr7,fr20,fr67,fr68,fr21,fr105,fr22,fr84],[40,264,516,516,39,192,768,68,320,192,88,60,768,17,516,388]⟩,⟨[fr0,fr12,fr75,fr3,fr4,fr6,fr19,fr104,fr7,fr68,fr31,fr52,fr120,fr33,fr22,fr13],[2,2,49,2,15,30,60,49,16,3,15,22,49,15,5,36]⟩,⟨[fr0,fr1,fr16,fr18,fr121,fr4,fr117,fr6,fr7,fr68,fr69,fr103,fr122,fr128,fr72,fr129],[2,26,13,18,68,13,12,81,16,1,4,27,1,15,27,112]⟩,⟨[fr0,fr12,fr1,fr16,fr18,fr4,fr6,fr19,fr7,fr103,fr136,fr128,fr72,fr137,fr95,fr123],[4,101,56,23,38,24,113,144,32,55,25,32,55,100,51,88]⟩,⟨[fr0,fr1,fr16,fr17,fr2,fr4,fr6,fr19,fr7,fr68,fr103,fr136,fr145,fr88,fr148,fr72],[2,22,36,2,21,15,79,104,16,3,26,11,44,16,8,26]⟩,⟨[fr0,fr12,fr3,fr4,fr19,fr104,fr7,fr69,fr71,fr152,fr52,fr153,fr154,fr155,fr123,fr133],[2,18,10,10,4,82,1,8,15,30,28,80,29,2,2,2]⟩,⟨[fr0,fr18,fr3,fr4,fr19,fr104,fr7,fr69,fr71,fr152,fr52,fr153,fr154,fr155,fr123,fr156],[2,18,28,28,4,82,1,8,15,30,28,80,29,2,2,16]⟩,⟨[fr0,fr75,fr4,fr164,fr6,fr104,fr165,fr7,fr67,fr30,fr31,fr52,fr120,fr105,fr22,fr166],[2,11,13,10,16,51,13,16,1,6,13,26,39,16,13,6]⟩,⟨[fr0,fr74,fr4,fr164,fr6,fr104,fr165,fr7,fr67,fr31,fr52,fr120,fr105,fr22,fr76,fr123],[8,11,52,40,64,204,52,64,4,52,104,112,75,52,48,24]⟩,⟨[fr0,fr74,fr2,fr4,fr164,fr104,fr165,fr7,fr67,fr31,fr52,fr36,fr105,fr22,fr76,fr123],[40,33,32,316,60,500,60,320,76,60,408,60,185,60,240,120]⟩,⟨[fr0,fr1,fr74,fr75,fr3,fr4,fr104,fr165,fr7,fr31,fr36,fr105,fr22,fr76,fr169,fr123],[4,56,35,24,25,24,164,57,32,57,114,98,172,24,196,12]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr3,fr4,fr5,fr104,fr165,fr7,fr9,fr31,fr92,fr105],[2,19,12,12,1,8,12,17,8,18,4,3,18,53,20]⟩,⟨[fr0,fr1,fr16,fr18,fr4,fr117,fr6,fr104,fr69,fr49,fr71,fr122,fr128,fr105,fr129,fr90],[4,56,24,1,24,24,16,148,12,4,36,56,32,37,12,2]⟩,⟨[fr0,fr1,fr16,fr18,fr3,fr4,fr19,fr104,fr7,fr68,fr71,fr122,fr128,fr153,fr73,fr48],[4,44,30,60,24,30,208,158,7,6,25,80,50,158,208,8]⟩,⟨[fr0,fr1,fr16,fr18,fr4,fr117,fr6,fr104,fr49,fr71,fr122,fr128,fr105,fr137,fr90,fr123],[4,56,24,1,24,24,16,148,4,36,56,32,37,24,2,12]⟩,⟨[fr0,fr12,fr121,fr4,fr117,fr104,fr7,fr69,fr71,fr152,fr52,fr153,fr105,fr154,fr129,fr168],[1,8,1,6,6,41,1,3,7,8,14,37,1,8,3,1]⟩,⟨[fr0,fr12,fr4,fr117,fr19,fr104,fr7,fr71,fr152,fr52,fr153,fr105,fr154,fr137,fr168,fr123],[1,8,6,6,1,41,1,7,8,14,37,1,8,5,1,2]⟩,⟨[fr0,fr12,fr4,fr117,fr19,fr104,fr9,fr69,fr71,fr152,fr52,fr153,fr154,fr191,fr73,fr133],[4,32,18,16,16,150,2,8,25,34,50,152,34,1,8,6]⟩,⟨[fr0,fr16,fr18,fr4,fr117,fr19,fr104,fr7,fr69,fr71,fr52,fr148,fr153,fr168,fr156],[2,1,18,29,29,6,82,2,6,14,28,1,82,2,17]⟩,⟨[fr0,fr1,fr16,fr17,fr2,fr4,fr117,fr19,fr7,fr25,fr103,fr145,fr88,fr72,fr48,fr226],[4,56,56,1,32,24,220,244,32,164,55,880,428,55,780,12]⟩,⟨[fr0,fr1,fr106,fr107,fr18,fr3,fr4,fr19,fr104,fr165,fr7,fr229,fr46,fr120,fr22,fr226],[4,56,196,196,63,25,24,24,164,57,32,57,392,392,172,12]⟩,⟨[fr0,fr12,fr18,fr4,fr117,fr19,fr104,fr9,fr71,fr152,fr52,fr153,fr154,fr191,fr226],[4,26,6,24,22,16,150,2,25,28,50,152,28,1,8]⟩,⟨[fr0,fr1,fr18,fr3,fr4,fr19,fr104,fr7,fr194,fr67,fr152,fr153,fr105,fr239,fr43,fr226],[68,856,347,70,456,1348,1840,544,470,48,470,1880,225,470,228,204]⟩]
-private theorem frk12:FQ.allOk 15 frc12=true:=by decide +kernel
-@[reducible] private noncomputable def frc13:List FQ.C:=[⟨[fr0,fr1,fr16,fr18,fr23,fr3,fr4,fr6,fr24,fr7,fr25,fr26,fr27,fr21,fr28,fr29,fr13],[4,56,24,57,244,23,24,110,24,32,54,12,55,96,31,232,8]⟩,⟨[fr0,fr16,fr18,fr4,fr5,fr6,fr19,fr24,fr26,fr49,fr27,fr32,fr21,fr50,fr13,fr51,fr52],[2,16,17,12,50,82,76,16,6,7,16,23,64,6,4,32,28]⟩,⟨[fr0,fr1,fr16,fr18,fr4,fr19,fr24,fr26,fr49,fr27,fr32,fr62,fr21,fr50,fr13,fr51,fr36],[2,28,16,17,12,76,16,6,7,16,23,82,64,6,4,168,32]⟩,⟨[fr0,fr1,fr16,fr18,fr4,fr6,fr19,fr24,fr26,fr49,fr27,fr32,fr21,fr28,fr50,fr13,fr66],[2,28,12,17,12,82,76,12,6,7,16,23,48,4,6,4,50]⟩,⟨[fr0,fr1,fr16,fr18,fr23,fr4,fr96,fr6,fr24,fr20,fr68,fr9,fr26,fr97,fr21,fr28,fr98],[8,44,58,34,120,58,21,206,4,11,10,16,204,54,60,50,232]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr3,fr4,fr6,fr19,fr114,fr20,fr26,fr115,fr58,fr21,fr116,fr91],[12,168,131,131,128,75,131,248,260,244,56,36,96,228,224,61,59]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr3,fr4,fr96,fr6,fr19,fr114,fr7,fr20,fr26,fr21,fr116,fr90],[12,168,72,72,12,10,72,9,44,248,448,96,53,36,212,112,112]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr3,fr4,fr117,fr6,fr118,fr7,fr9,fr70,fr119,fr22,fr11],[2,19,176,176,272,51,12,61,61,61,4,3,61,244,164,416]⟩,⟨[fr0,fr1,fr16,fr121,fr3,fr4,fr19,fr114,fr7,fr68,fr70,fr122,fr36,fr119,fr72,fr22,fr13],[2,22,50,79,2,15,60,79,16,3,15,50,30,79,15,35,36]⟩,⟨[fr0,fr1,fr16,fr17,fr121,fr3,fr4,fr19,fr114,fr7,fr68,fr70,fr88,fr36,fr119,fr72,fr91],[8,88,131,131,316,44,131,100,316,64,12,25,108,50,316,25,71]⟩,⟨[fr0,fr1,fr16,fr17,fr4,fr19,fr114,fr7,fr68,fr70,fr124,fr47,fr36,fr119,fr72,fr22,fr13],[2,22,42,42,15,52,79,16,3,13,79,6,26,79,13,27,44]⟩,⟨[fr0,fr1,fr16,fr17,fr121,fr3,fr4,fr5,fr19,fr114,fr7,fr69,fr70,fr92,fr119,fr72,fr13],[1,14,6,6,22,1,6,4,39,19,8,3,9,22,19,9,21]⟩,⟨[fr0,fr1,fr16,fr18,fr3,fr4,fr19,fr114,fr118,fr7,fr68,fr69,fr103,fr122,fr128,fr119,fr73],[8,104,52,120,48,52,464,324,27,64,4,16,27,133,108,432,448]⟩,⟨[fr0,fr1,fr16,fr143,fr144,fr121,fr4,fr117,fr6,fr7,fr9,fr69,fr103,fr88,fr128,fr72,fr129],[2,25,11,1,1,64,12,11,75,12,1,4,25,17,14,25,104]⟩,⟨[fr0,fr1,fr16,fr143,fr144,fr4,fr117,fr6,fr19,fr7,fr103,fr145,fr88,fr128,fr72,fr22,fr137],[16,224,93,7,7,96,100,656,932,128,221,352,152,128,221,4,48]⟩,⟨[fr0,fr12,fr1,fr16,fr18,fr23,fr4,fr96,fr6,fr7,fr20,fr68,fr148,fr149,fr22,fr150],[6,22,66,167,48,280,45,33,237,48,103,9,167,412,100,412]⟩,⟨[fr0,fr130,fr16,fr18,fr121,fr4,fr6,fr114,fr7,fr68,fr103,fr136,fr122,fr119,fr72,fr151,fr123],[4,8,76,6,16,56,77,58,32,32,26,9,50,52,26,3,52]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr2,fr4,fr114,fr118,fr7,fr68,fr103,fr136,fr124,fr148,fr119],[8,88,144,87,64,84,60,316,25,64,12,25,44,240,32,416]⟩,⟨[fr0,fr16,fr74,fr2,fr4,fr6,fr114,fr68,fr9,fr49,fr115,fr139,fr52,fr142,fr161,fr162,fr123],[14,94,18,68,119,436,26,35,11,227,295,107,93,47,100,26,50]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr2,fr4,fr96,fr68,fr49,fr97,fr115,fr139,fr92,fr28,fr142,fr123],[4,36,56,26,2,22,34,7,10,60,4,92,26,154,4,13,8]⟩,⟨[fr0,fr12,fr1,fr16,fr18,fr121,fr2,fr4,fr117,fr7,fr68,fr103,fr119,fr72,fr22,fr163,fr123],[18,1952,154,22,122,1026,95,157,88,144,49,22,1378,22,574,689,44]⟩,⟨[fr0,fr16,fr17,fr18,fr3,fr4,fr6,fr19,fr114,fr118,fr9,fr70,fr52,fr119,fr22,fr73,fr123],[4,18,18,35,13,24,58,158,50,29,8,29,32,166,26,166,4]⟩,⟨[fr0,fr16,fr17,fr121,fr4,fr117,fr114,fr118,fr7,fr67,fr69,fr70,fr52,fr36,fr116,fr22,fr129],[12,8,8,52,100,5,72,12,96,28,36,12,112,19,30,20,36]⟩,⟨[fr0,fr1,fr16,fr121,fr3,fr4,fr114,fr118,fr7,fr69,fr70,fr122,fr36,fr119,fr116,fr22,fr129],[4,56,196,164,25,24,164,57,32,12,57,196,114,140,63,172,12]⟩,⟨[fr0,fr1,fr16,fr17,fr74,fr121,fr4,fr114,fr118,fr7,fr69,fr70,fr167,fr36,fr119,fr129,fr168],[2,28,21,21,6,122,12,82,7,16,6,7,9,14,110,6,50]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr3,fr4,fr114,fr118,fr7,fr69,fr70,fr124,fr36,fr119,fr22,fr129],[4,56,196,196,63,25,24,164,57,32,12,57,416,114,392,172,12]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr121,fr3,fr4,fr5,fr117,fr118,fr7,fr69,fr70,fr92,fr116,fr129],[4,56,24,24,6,16,23,24,56,2,55,32,12,55,164,55,12]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr3,fr4,fr19,fr114,fr118,fr7,fr68,fr70,fr36,fr119,fr22,fr73],[2,22,86,86,27,11,15,175,79,24,16,3,24,48,175,71,175]⟩,⟨[fr0,fr1,fr16,fr17,fr121,fr114,fr118,fr7,fr67,fr70,fr88,fr167,fr36,fr119,fr137,fr84,fr123],[8,72,69,69,88,28,3,64,20,3,16,69,6,40,48,68,24]⟩,⟨[fr0,fr1,fr16,fr17,fr121,fr3,fr4,fr114,fr118,fr7,fr70,fr88,fr36,fr119,fr137,fr91,fr123],[4,56,67,67,244,25,67,164,14,32,14,63,28,220,24,43,12]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr3,fr4,fr114,fr118,fr7,fr70,fr124,fr36,fr119,fr22,fr137,fr123],[4,56,196,196,63,25,24,164,57,32,57,416,114,392,172,24,12]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr121,fr3,fr4,fr5,fr117,fr118,fr7,fr70,fr92,fr116,fr137,fr123],[4,56,24,24,6,16,23,24,56,2,55,32,55,164,55,24,12]⟩]
-private theorem frk13:FQ.allOk 16 frc13=true:=by decide +kernel
-@[reducible] private noncomputable def frc14:List FQ.C:=[⟨[fr0,fr16,fr2,fr4,fr6,fr19,fr114,fr26,fr32,fr52,fr148,fr149,fr140,fr190,fr168,fr188],[3,80,52,18,80,9,43,9,61,42,80,117,26,37,5,52]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr2,fr4,fr118,fr7,fr68,fr103,fr136,fr92,fr148,fr119,fr116],[2,22,36,2,1,21,15,26,16,3,26,11,79,8,44,15]⟩,⟨[fr0,fr12,fr16,fr74,fr4,fr6,fr114,fr68,fr115,fr139,fr52,fr148,fr149,fr142,fr160,fr188],[2,16,93,48,15,7,72,3,16,22,22,29,72,32,196,84]⟩,⟨[fr0,fr130,fr204,fr2,fr4,fr6,fr205,fr68,fr9,fr206,fr120,fr207,fr161,fr46,fr123,fr208,fr209],[4,46,52,1,57,34,13,33,12,17,66,33,156,34,78,19,26]⟩,⟨[fr0,fr16,fr17,fr18,fr2,fr4,fr19,fr114,fr26,fr115,fr187,fr52,fr149,fr190,fr58,fr188,fr210],[8,38,38,76,64,48,24,328,24,75,50,112,312,11,416,38,38]⟩,⟨[fr0,fr16,fr74,fr4,fr114,fr68,fr26,fr115,fr139,fr52,fr149,fr142,fr190,fr161,fr123,fr188,fr210],[8,134,73,63,313,15,76,76,85,82,282,67,12,88,82,153,55]⟩,⟨[fr0,fr12,fr16,fr18,fr2,fr4,fr114,fr118,fr7,fr68,fr103,fr136,fr52,fr148,fr119,fr116],[8,1,57,4,84,60,316,25,64,12,25,44,88,32,176,60]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr4,fr114,fr118,fr7,fr68,fr103,fr136,fr167,fr148,fr119,fr116],[8,88,144,87,4,60,316,25,64,12,25,44,84,32,176,60]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr2,fr4,fr114,fr68,fr32,fr139,fr148,fr149,fr116,fr190,fr162],[8,88,150,131,4,90,60,316,12,69,19,19,48,60,5,38]⟩,⟨[fr0,fr12,fr16,fr18,fr2,fr4,fr6,fr114,fr68,fr115,fr139,fr52,fr149,fr142,fr162,fr121],[4,23,30,2,40,30,5,153,6,32,44,44,144,15,9,19]⟩,⟨[fr0,fr16,fr17,fr3,fr4,fr6,fr19,fr7,fr20,fr8,fr68,fr148,fr149,fr225,fr22,fr123],[2,47,3,2,26,68,52,16,24,7,14,44,96,48,14,22]⟩,⟨[fr0,fr1,fr16,fr17,fr4,fr5,fr117,fr6,fr19,fr114,fr7,fr227,fr145,fr88,fr119,fr72,fr226],[4,56,24,24,24,97,25,72,152,92,32,32,8,38,92,32,12]⟩,⟨[fr0,fr1,fr16,fr17,fr4,fr5,fr117,fr6,fr19,fr114,fr7,fr228,fr145,fr88,fr119,fr72,fr226],[4,56,24,24,24,17,41,8,88,156,32,16,8,22,156,16,12]⟩,⟨[fr0,fr16,fr17,fr18,fr4,fr117,fr19,fr114,fr118,fr7,fr67,fr9,fr103,fr52,fr119,fr48,fr226],[24,12,7,92,200,20,96,60,5,144,56,12,5,188,80,112,48]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr2,fr4,fr117,fr118,fr7,fr9,fr103,fr124,fr92,fr119,fr48],[2,19,22,2,35,10,12,19,20,4,3,20,4,61,80,44]⟩,⟨[fr0,fr1,fr16,fr17,fr3,fr4,fr6,fr19,fr114,fr118,fr7,fr8,fr228,fr124,fr47,fr119,fr226],[2,28,41,41,12,12,28,12,54,14,16,29,14,110,12,110,6]⟩,⟨[fr0,fr1,fr16,fr17,fr74,fr121,fr4,fr5,fr6,fr19,fr114,fr7,fr227,fr119,fr72,fr168,fr226],[1,14,6,6,3,23,6,18,18,38,23,8,8,23,8,25,3]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr2,fr4,fr6,fr19,fr114,fr7,fr103,fr136,fr119,fr72,fr168,fr226],[12,168,168,59,76,96,72,268,508,224,96,109,56,224,109,76,36]⟩,⟨[fr0,fr1,fr16,fr17,fr74,fr121,fr3,fr4,fr6,fr19,fr114,fr7,fr228,fr119,fr72,fr168,fr226],[1,14,6,6,6,27,6,6,14,34,27,8,7,27,7,29,3]⟩,⟨[fr0,fr1,fr16,fr18,fr2,fr4,fr19,fr114,fr118,fr7,fr67,fr103,fr136,fr119,fr116,fr43,fr226],[52,724,240,103,410,314,312,1860,240,416,2,240,320,1280,385,242,156]⟩,⟨[fr0,fr12,fr16,fr18,fr2,fr4,fr6,fr19,fr114,fr67,fr68,fr115,fr139,fr52,fr149,fr142,fr226],[10,20,30,6,21,83,115,40,20,18,5,80,30,94,20,15,20]⟩,⟨[fr0,fr1,fr16,fr74,fr121,fr2,fr3,fr4,fr19,fr118,fr103,fr71,fr36,fr116,fr22,fr43,fr226],[12,168,403,214,192,171,75,72,72,403,403,96,1804,403,1144,492,36]⟩]
-private theorem frk14:FQ.allOk 16 frc14=true:=by decide +kernel
-@[reducible] private noncomputable def frc15:List FQ.C:=[⟨[fr0,fr1,fr16,fr57,fr4,fr19,fr24,fr7,fr26,fr27,fr58,fr47,fr59,fr28,fr60,fr13,fr51,fr36],[4,56,164,656,24,232,164,32,12,219,12,12,141,55,164,100,655,438]⟩,⟨[fr0,fr1,fr16,fr57,fr3,fr4,fr19,fr24,fr9,fr27,fr32,fr58,fr47,fr21,fr61,fr13,fr51,fr36],[2,19,18,244,8,12,72,18,3,18,65,122,36,72,61,114,250,36]⟩,⟨[fr0,fr1,fr16,fr57,fr23,fr3,fr4,fr6,fr19,fr24,fr7,fr27,fr88,fr21,fr60,fr89,fr90,fr51],[4,56,73,72,12,5,24,146,232,73,32,73,43,220,18,12,40,121]⟩,⟨[fr0,fr1,fr16,fr57,fr23,fr3,fr4,fr6,fr19,fr24,fr7,fr27,fr88,fr21,fr61,fr89,fr90,fr51],[8,112,137,216,132,73,48,274,572,137,118,137,149,548,54,24,62,305]⟩,⟨[fr0,fr16,fr57,fr18,fr3,fr4,fr6,fr19,fr24,fr7,fr27,fr58,fr52,fr28,fr60,fr89,fr13,fr51],[4,18,72,3,5,24,146,232,18,32,73,12,56,55,18,12,80,122]⟩,⟨[fr0,fr1,fr16,fr57,fr4,fr19,fr24,fr7,fr27,fr58,fr47,fr36,fr28,fr60,fr89,fr13,fr91,fr51],[4,56,164,656,165,232,164,32,219,12,12,438,55,164,12,100,141,655]⟩,⟨[fr0,fr1,fr16,fr57,fr18,fr3,fr4,fr19,fr24,fr7,fr27,fr58,fr92,fr28,fr60,fr89,fr13,fr51],[4,56,18,72,3,5,24,232,18,32,73,12,146,55,18,12,80,66]⟩,⟨[fr0,fr12,fr1,fr16,fr23,fr4,fr6,fr19,fr7,fr20,fr97,fr131,fr28,fr89,fr13,fr132,fr95,fr133],[4,20,56,36,88,18,163,156,32,19,36,76,36,12,76,76,1,6]⟩,⟨[fr0,fr12,fr1,fr16,fr18,fr4,fr96,fr6,fr19,fr138,fr7,fr97,fr139,fr28,fr140,fr89,fr141,fr123],[4,31,56,55,4,24,24,160,8,4,32,55,36,55,34,236,4,224]⟩,⟨[fr0,fr1,fr16,fr18,fr4,fr6,fr19,fr138,fr7,fr97,fr139,fr122,fr128,fr28,fr142,fr89,fr141,fr123],[4,56,24,22,24,96,80,68,32,55,50,19,66,55,8,164,68,152]⟩,⟨[fr0,fr1,fr17,fr143,fr144,fr18,fr3,fr4,fr19,fr138,fr146,fr7,fr68,fr69,fr103,fr124,fr128,fr147],[8,104,81,52,52,120,48,52,16,324,27,64,4,16,27,448,108,432]⟩,⟨[fr0,fr1,fr16,fr17,fr18,fr2,fr4,fr6,fr19,fr138,fr7,fr68,fr97,fr32,fr139,fr131,fr28,fr141],[6,66,103,58,48,58,45,161,180,76,1,9,45,47,19,38,45,38]⟩,⟨[fr0,fr1,fr16,fr18,fr4,fr96,fr19,fr159,fr26,fr49,fr97,fr115,fr139,fr92,fr131,fr140,fr141,fr123],[2,28,12,2,12,12,4,12,8,16,12,32,18,82,46,17,2,2]⟩,⟨[fr0,fr12,fr16,fr74,fr2,fr4,fr6,fr19,fr138,fr68,fr97,fr115,fr139,fr52,fr28,fr142,fr160,fr141],[10,138,184,14,81,75,363,360,32,15,90,80,110,110,90,47,436,32]⟩,⟨[fr0,fr1,fr16,fr143,fr144,fr4,fr117,fr146,fr7,fr68,fr103,fr145,fr88,fr128,fr147,fr48,fr181],[2,22,13,2,2,15,91,26,16,3,26,260,176,13,104,320,79]⟩,⟨[fr0,fr1,fr143,fr144,fr18,fr3,fr4,fr6,fr19,fr146,fr7,fr68,fr69,fr103,fr124,fr128,fr147],[2,26,13,13,30,12,13,81,4,27,16,1,4,27,112,27,108]⟩,⟨[fr0,fr1,fr17,fr143,fr144,fr121,fr4,fr138,fr146,fr7,fr68,fr103,fr136,fr128,fr147,fr182,fr168],[8,88,27,60,60,320,60,316,25,64,12,25,16,52,384,8,112]⟩,⟨[fr0,fr1,fr16,fr74,fr23,fr4,fr6,fr19,fr138,fr159,fr7,fr26,fr97,fr32,fr139,fr131,fr140,fr168],[1,14,6,8,20,6,16,3,25,6,5,3,6,3,8,49,8,19]⟩,⟨[fr0,fr1,fr16,fr74,fr23,fr4,fr6,fr138,fr159,fr7,fr26,fr97,fr139,fr36,fr131,fr140,fr29,fr168],[1,14,6,11,29,6,10,31,6,8,3,6,8,6,55,8,3,25]⟩,⟨[fr0,fr1,fr16,fr23,fr3,fr4,fr159,fr26,fr49,fr97,fr115,fr139,fr92,fr131,fr182,fr140,fr29,fr168],[2,28,12,2,12,12,12,6,15,12,31,28,82,40,2,28,6,2]⟩,⟨[fr0,fr1,fr17,fr143,fr144,fr18,fr3,fr4,fr6,fr19,fr146,fr7,fr69,fr103,fr128,fr147,fr73,fr168],[4,56,1,24,24,60,24,24,164,244,55,32,12,55,56,220,232,4]⟩,⟨[fr0,fr1,fr16,fr74,fr23,fr4,fr6,fr19,fr138,fr159,fr7,fr97,fr139,fr36,fr131,fr140,fr89,fr168],[1,14,6,11,26,6,10,3,31,6,8,6,8,6,55,8,3,25]⟩,⟨[fr0,fr1,fr16,fr3,fr4,fr19,fr159,fr49,fr97,fr115,fr139,fr92,fr131,fr182,fr140,fr89,fr168,fr123],[2,28,12,12,12,2,12,15,12,31,28,82,40,2,28,10,2,4]⟩,⟨[fr0,fr16,fr18,fr4,fr6,fr138,fr159,fr7,fr20,fr68,fr97,fr187,fr52,fr148,fr131,fr140,fr188],[4,82,2,30,70,88,30,32,9,6,30,37,44,52,208,30,96]⟩,⟨[fr0,fr12,fr16,fr18,fr4,fr96,fr138,fr159,fr7,fr67,fr26,fr97,fr139,fr52,fr148,fr131,fr140,fr29],[8,85,33,2,52,40,268,23,64,4,24,23,62,104,10,360,62,24]⟩,⟨[fr0,fr16,fr18,fr4,fr96,fr138,fr159,fr9,fr97,fr139,fr52,fr131,fr140,fr189,fr161,fr50,fr48,fr123],[15,18,61,90,44,293,18,46,18,28,72,493,28,64,17,77,77,47]⟩,⟨[fr0,fr12,fr16,fr18,fr4,fr138,fr159,fr7,fr20,fr67,fr97,fr139,fr52,fr148,fr131,fr140,fr89,fr123],[8,85,33,2,52,268,23,64,40,4,23,142,104,10,360,62,48,24]⟩,⟨[fr0,fr16,fr18,fr4,fr6,fr19,fr138,fr159,fr7,fr20,fr26,fr97,fr187,fr52,fr148,fr131,fr142,fr188],[8,160,10,48,72,24,256,46,64,23,24,46,50,112,48,440,33,224]⟩,⟨[fr0,fr12,fr1,fr16,fr18,fr4,fr96,fr19,fr159,fr7,fr26,fr97,fr139,fr92,fr148,fr131,fr140,fr188],[12,94,168,170,15,72,76,36,165,96,36,165,97,492,5,660,99,4]⟩,⟨[fr0,fr1,fr93,fr18,fr2,fr4,fr6,fr114,fr194,fr195,fr68,fr32,fr119,fr116,fr196,fr197,fr198],[8,88,132,4,32,60,43,240,43,33,12,88,48,60,24,66,172]⟩,⟨[fr0,fr93,fr2,fr4,fr6,fr19,fr194,fr195,fr69,fr71,fr136,fr52,fr119,fr116,fr196,fr145,fr197,fr198],[16,76,52,96,637,48,57,19,48,440,100,224,16,152,312,80,38,228]⟩,⟨[fr0,fr12,fr93,fr4,fr117,fr6,fr114,fr194,fr195,fr69,fr71,fr52,fr119,fr161,fr123,fr214,fr197,fr215],[4,40,4,24,6,75,88,17,1,76,32,56,156,52,64,38,2,68]⟩]
-private theorem frk15:FQ.allOk 17 frc15=true:=by decide +kernel
-@[reducible] private noncomputable def frc16:List FQ.C:=[⟨[fr0,fr1,fr16,fr143,fr144,fr18,fr2,fr4,fr117,fr146,fr68,fr103,fr71,fr92,fr147,fr48,fr218],[2,22,19,10,10,46,14,15,26,18,3,18,16,79,72,60,1]⟩,⟨[fr0,fr1,fr16,fr18,fr2,fr4,fr159,fr20,fr68,fr97,fr115,fr187,fr92,fr131,fr182,fr219,fr188],[6,66,54,3,17,45,54,11,9,54,48,33,224,36,45,13,44]⟩,⟨[fr0,fr130,fr1,fr16,fr18,fr4,fr96,fr19,fr159,fr68,fr26,fr97,fr115,fr139,fr92,fr131,fr140,fr218],[2,7,33,20,2,13,12,4,19,1,4,19,16,16,81,76,16,1]⟩,⟨[fr0,fr1,fr16,fr74,fr2,fr4,fr159,fr67,fr68,fr97,fr115,fr139,fr92,fr131,fr142,fr168,fr188],[38,382,534,116,155,303,252,18,57,252,304,244,1231,1008,141,168,76]⟩,⟨[fr0,fr1,fr16,fr18,fr2,fr4,fr138,fr159,fr7,fr67,fr68,fr97,fr139,fr131,fr140,fr141,fr121],[78,758,267,14,505,635,2331,267,624,50,117,267,1068,3056,460,343,873]⟩,⟨[fr0,fr1,fr16,fr18,fr4,fr6,fr138,fr159,fr68,fr97,fr115,fr139,fr167,fr131,fr182,fr142,fr121],[2,22,12,1,15,31,48,6,3,6,16,22,29,36,9,3,32]⟩,⟨[fr0,fr12,fr1,fr16,fr18,fr2,fr4,fr159,fr68,fr97,fr115,fr139,fr92,fr131,fr182,fr142,fr121],[2,12,22,24,1,29,15,18,3,18,16,22,79,36,9,3,32]⟩,⟨[fr0,fr12,fr16,fr18,fr4,fr96,fr19,fr138,fr159,fr7,fr26,fr97,fr139,fr52,fr131,fr140,fr168,fr226],[2,23,7,2,12,12,10,82,7,16,2,7,16,28,110,16,2,4]⟩,⟨[fr0,fr12,fr16,fr2,fr4,fr19,fr138,fr159,fr7,fr67,fr68,fr97,fr139,fr52,fr131,fr142,fr168,fr226],[2,9,11,6,16,8,36,3,16,3,1,3,8,20,48,4,2,4]⟩,⟨[fr0,fr12,fr1,fr16,fr18,fr2,fr4,fr96,fr19,fr159,fr7,fr26,fr97,fr139,fr92,fr131,fr140,fr226],[4,30,56,55,7,1,24,25,20,55,32,4,55,31,164,220,31,8]⟩,⟨[fr0,fr12,fr1,fr16,fr18,fr2,fr4,fr96,fr19,fr159,fr7,fr9,fr97,fr139,fr92,fr131,fr142,fr226],[2,13,25,39,3,14,12,4,8,25,12,1,25,14,75,100,7,4]⟩,⟨[fr0,fr1,fr16,fr18,fr3,fr4,fr19,fr159,fr68,fr97,fr115,fr139,fr92,fr131,fr140,fr189,fr226],[2,26,13,3,12,13,8,13,1,13,28,27,81,76,27,12,4]⟩,⟨[fr0,fr1,fr16,fr2,fr3,fr4,fr19,fr159,fr8,fr68,fr97,fr115,fr139,fr92,fr131,fr142,fr189,fr226],[2,26,32,17,2,13,8,14,2,1,14,26,18,81,76,9,10,4]⟩]
-private theorem frk16:FQ.allOk 17 frc16=true:=by decide +kernel
-@[reducible] private noncomputable def frc17:List FQ.C:=[⟨[fr0,fr1,fr16,fr183,fr57,fr74,fr23,fr4,fr184,fr185,fr7,fr68,fr97,fr139,fr128,fr186,fr142,fr168],[8,88,5,55,55,24,224,60,316,25,64,12,25,32,52,416,16,112]⟩]
-private theorem frk17:FQ.allOk 18 frc17=true:=by decide +kernel
-@[reducible] private noncomputable def frc18:List FQ.C:=[⟨[fr0,fr16,fr183,fr74,fr4,fr184,fr185,fr7,fr67,fr192,fr9,fr97,fr139,fr52,fr148,fr186,fr142,fr193,fr188],[286,1347,868,21,2044,4020,215,572,328,217,429,215,648,2061,236,4880,448,434,496]⟩,⟨[fr0,fr1,fr16,fr183,fr18,fr4,fr96,fr185,fr7,fr192,fr9,fr97,fr139,fr92,fr186,fr142,fr193,fr188],[2,19,32,8,1,12,5,20,4,2,3,20,6,63,80,6,4,12]⟩,⟨[fr0,fr12,fr16,fr57,fr74,fr23,fr4,fr19,fr184,fr185,fr211,fr26,fr97,fr115,fr139,fr52,fr186,fr140,fr212,fr213],[4,253,29,96,92,12,24,12,140,29,24,12,29,32,180,56,156,130,48,100]⟩,⟨[fr0,fr1,fr16,fr57,fr18,fr4,fr96,fr185,fr20,fr211,fr68,fr97,fr115,fr92,fr186,fr216,fr212,fr188,fr217],[8,88,8,28,4,60,44,72,1,7,12,72,64,309,48,60,14,4,64]⟩]
-private theorem frk18:FQ.allOk 19 frc18=true:=by decide +kernel
+namespace _FC415_0
+open ProximityPrize.SubmissionBinaryLower.FQ.S
+def b:=L (a (a (s (a (a (s (a (a (s (s (m 41 v0) (m 8 v1)) (m 39 v2)) (m 8 v3)) (m 19 v4)) (m 5 v5)) (m 6 v6)) (m 137 v7)) (m 14 v8)) (m 6 v9)) (m 3 v10)) (n z1)
+def e:=L z0 (s v7 v8)
+def o:=L z0 v3
+def j:=L z0 (a (a (s (n v3) (m 2 v4)) (m 3 v5)) v7)
+def c:=L z0 v6
+def bn:=L z0 v11
+def i:=L z0 (s (a v0 (m 2 v7)) v11)
+def f:=L z0 (s (a (n v1) (m 2 v2)) v5)
+def dB:=L z0 (a (a z1 (m 2 v4)) v7)
+def M:=L z0 (a (a (s (a (s (a (a (s (s (m 7 v0) (m 4 v1)) (m 2 v2)) (m 2 v3)) (m 4 v4)) (m 3 v5)) (m 25 v7)) (m 3 v8)) (m 4 v9)) (m 2 v10))
+def bQ:=L z0 (n v2)
+def bY:=L z0 (s (n z1) v4)
+def z:=L z0 v7
+def b1:=L z0 v4
+def dK:=L z0 (n v0)
+def d2:=L z0 (a (n z1) v0)
+def d:=L z0 (a (n v7) v12)
+def q:=L z0 (s z1 v12)
+def h:=L z0 (s (a z1 (m 2 v4)) v5)
+def g:=L z0 v9
+def be:=L z0 (a (a (a (m 2 v3) (m 2 v7)) (m 4 v13)) v11)
+def bg:=L z0 (s (s (n v2) v9) v13)
+def w:=L z0 (a (n z1) v2)
+def bt:=L z0 v14
+def bu:=L z0 (a (s (a z1 (m 4 v13)) v12) v15)
+def dg:=L z0 (a v0 (m 2 v7))
+def b2:=L z0 (s (a (a z1 v9) v10) v14)
+def bx:=L z0 (s (a (a v3 (m 3 v7)) (m 2 v11)) v15)
+def bp:=L z0 (a (s (m (-4) v2) (m 4 v9)) v15)
+def du:=L z0 (s (a (n z1) v9) v14)
+def dV:=L z0 (s (a (a z1 v9) v10) v12)
+def bv:=L z0 (s (a (a v3 (m 3 v7)) (m 2 v11)) v13)
+def bq:=L z0 (a (n v1) (m 2 v7))
+def bz:=L z0 (a (s (m (-4) v2) (m 4 v9)) v13)
+def fq:=L z0 (a (s (n z1) v9) v12)
+def dv:=L z0 (a (n v2) v4)
+def K:=L z0 (n v11)
+def dh:=L z0 (a (n v4) v5)
+def ej:=L z0 (s (a z1 (m 2 v2)) v3)
+def ek:=L z0 (a (s v0 (m 2 v1)) v3)
+def el:=L z0 (a (n v0) (m 2 v4))
+def d6:=L z0 (n v5)
+def em:=L z0 (s (a (n z1) v1) v2)
+def bP:=L z0 v0
+def dj:=L z0 (n v1)
+def fr:=L z0 (a (s (n z1) v0) v1)
+def dw:=L z0 (a (n z1) v12)
+def d7:=L z0 (a (s (n z1) (m 2 v4)) v5)
+def bj:=L z0 (n v4)
+def bD:=L z0 (a (s v1 (m 2 v2)) v5)
+def dx:=L z0 (a (s (n z1) v9) v14)
+def bA:=L z0 (a (n z1) v7)
+def r:=L z0 (n v8)
+def en:=L z0 (a (n v2) v5)
+def dy:=L z0 (s z1 v5)
+def fs:=L z0 (a (a (a (m 2 v1) (m 2 v2)) (m 4 v6)) v4)
+def ft:=L z0 (s (s (n v0) v3) v6)
+def bE:=L z0 (s (s z1 v7) v16)
+def bU:=L z0 (a (n z1) v14)
+def fu:=L z0 (a (n (k 2)) v3)
+def dk:=L z0 (a (s (s v0 (m 2 v3)) (m 4 v13)) (m 4 v16))
+def ep:=L z0 (s (a (s (a v0 v1) v5) (m 4 v16)) (m 2 v14))
+def fv:=L z0 (a z1 v0)
+def dz:=L z0 v1
+def dA:=L z0 v2
+def fw:=L z0 (s (s (n v0) v1) v2)
+def fx:=L z0 (a (n z1) v11)
+def D:=L z0 (s (a (s (a (a (a (s (m 15 v0) (m 20 v2)) (m 3 v3)) (m 6 v4)) (m 2 v5)) v6) (m 50 v7)) (m 2 v8))
+def l:=L z0 (a (a (s (a (s (a (a (s v0 (m 2 v2)) v3) (m 2 v4)) v6) (m 6 v7)) (m 2 v8)) (m 4 v9)) (m 2 v10))
+def b6:=L z0 (s (a (a z1 v9) v10) v13)
+def bc:=L z0 (s (a (a v3 (m 3 v7)) (m 2 v11)) v14)
+def bk:=L z0 (a (s (a (s (n v1) v5) (m 2 v7)) (m 2 v13)) (m 2 v11))
+def b9:=L z0 (a (s (m (-4) v2) (m 4 v9)) v14)
+def bV:=L z0 (a (s (n z1) v9) v13)
+def b3:=L z0 (a (m (-2) v4) v5)
+def d8:=L z0 v12
+def d9:=L z0 (s (a v9 v10) v12)
+def fy:=L z0 (s (a z1 (m 2 v3)) v4)
+def fz:=L z0 (a (a (s (n v2) (m 2 v3)) (m 3 v4)) v5)
+def fA:=L z0 (s (a v0 (m 2 v5)) v7)
+def fB:=L z0 (s (a (a v2 (m 3 v5)) (m 2 v7)) v8)
+def fC:=L z0 (a (s (m (-4) v1) (m 4 v6)) v8)
+def fD:=L z0 (s (a (n z1) v1) v3)
+def fE:=L z0 (a (s (a z1 (m 4 v13)) v12) v14)
+def bW:=L z0 (a (n v3) v6)
+def dl:=L z0 (a (a (s (n v0) (m 2 v1)) (m 3 v2)) v4)
+def dC:=L z0 (s (a (n (k 2)) v0) v3)
+def fF:=L z0 (a (n v0) v1)
+def bh:=L z0 (s (m 2 v4) v5)
+def bB:=L z0 (s (a v9 v10) v14)
+def dm:=L z0 (a (n z1) v5)
+def dn:=L z0 (s (a (n (k 2)) v3) v6)
+def W:=L z0 (s (a (a (n z1) v0) (m 2 v7)) v11)
+def dD:=L z0 (s (s z1 v7) v14)
+def fG:=L z0 (s (a (s (a v0 v1) v5) (m 4 v14)) (m 2 v12))
+def dE:=L z0 (a (n (k 2)) v0)
+def bl:=L z0 (s (a (m 2 v5) (m 4 v14)) v11)
+def y:=L z0 (s (a (s (m 4 v7) v12) (m 4 v11)) v15)
+def fH:=L z0 (s (n (k 2)) v10)
+def dF:=L z0 (s (a (s (m 4 v7) v12) (m 4 v11)) v13)
+def dG:=L z0 v10
+def dW:=L z0 (s (a (m (-2) v2) v3) v6)
+def dX:=L z0 (a (s (a (n (k 2)) (m 2 v2)) v3) v6)
+def N:=L z0 (s (a (s (m 4 v7) v12) (m 4 v11)) v14)
+def b7:=L z0 (a (a v0 (m 3 v7)) v14)
+def br:=L z0 (s (s (a (m (-4) v2) (m 2 v4)) v5) (m 4 v14))
+def bF:=L z0 (a (n v7) v11)
+def bX:=L z0 (s z1 v11)
+def da:=L z0 (a (a v0 (m 3 v7)) v12)
+def db:=L z0 (s (s (a (m (-4) v2) (m 2 v4)) v5) (m 4 v12))
+def er:=L z0 (s v0 v1)
+def es:=L z0 (a (n v0) v2)
+def dY:=L z0 (a (n z1) v1)
+def dH:=L z0 (s (m 2 v1) v2)
+def t:=L z0 (a (a v0 (m 3 v7)) v15)
+def b4:=L z0 (a (s (a (s (n v1) v5) (m 2 v7)) (m 2 v14)) (m 2 v11))
+def bm:=L z0 (s (s (a (m (-4) v2) (m 2 v4)) v5) (m 4 v15))
+def U:=L z0 (s (a (m 2 v5) (m 4 v13)) v11)
+def b0:=L z0 (a (a z1 (m 4 v15)) v14)
+def A:=L z0 (s (s (n v2) v15) v13)
+def dc:=L z0 (s (s (n v2) v14) v12)
+def V:=L z0 v13
+def bC:=L z0 (n v12)
+def B:=L z0 (n v10)
+def bK:=L z0 (a (n z1) v13)
+def et:=L z0 (s (a v0 (m 2 v2)) v4)
+def eu:=L z0 (s (a (s (m 4 v2) v5) (m 4 v4)) v6)
+def ev:=L z0 (a (s (m (-4) v1) (m 4 v3)) v6)
+def bf:=L z0 (s (a (s v3 v7) v12) v11)
+def bG:=L z0 (s (a (n z1) v9) v13)
+def dp:=L z0 v8
+def J:=L z0 (s (s (n v2) v16) v14)
+def ew:=L z0 (a (n v13) v16)
+def dJ:=L z0 (a (a (n v3) (m 2 v5)) v6)
+def ex:=L z0 (s (a z1 (m 2 v1)) v2)
+def ey:=L z0 (s (s (a (n (k 2)) v0) (m 2 v2)) v3)
+def bw:=L z0 (s (a (m 2 v5) (m 4 v13)) (m 3 v11))
+def bL:=L z0 (s (a v9 v10) v13)
+def ba:=L z0 (a (a v0 (m 3 v7)) v16)
+def x:=L z0 (s (a (s (s (a (n v3) v5) v7) (m 2 v13)) (m 2 v14)) v11)
+def b8:=L z0 (a (a (s (a (m 2 v3) (m 2 v4)) (m 2 v5)) (m 2 v13)) (m 2 v14))
+def bZ:=L z0 (s (a (n (k 4)) v13) v16)
+def bb:=L z0 (s (s (a (a (a (s (a (a (k 2) (m 2 v3)) (m 4 v4)) (m 2 v5)) (m 2 v7)) (m 4 v13)) (m 8 v14)) (m 2 v12)) v11)
+def bM:=L z0 v15
+def bN:=L z0 (s (s z1 v7) v15)
+def bR:=L z0 (n v13)
+def d0:=L z0 (a (a z1 (m 4 v16)) v14)
+def d1:=L z0 (s (s (n v2) v16) v13)
+def bd:=L z0 (a (s (a (s (n (k 2)) v3) v7) v12) v11)
+def bH:=L z0 (s (s (n v2) v15) v14)
+def ez:=L z0 (a (n v13) v15)
+def eA:=L z0 (s (s (n (k 2)) v0) (m 2 v15))
+def bS:=L z0 (s (a (s (s (a (n v3) v5) v7) (m 2 v12)) (m 2 v13)) v11)
+def bJ:=L z0 (s (s (n v2) v14) v13)
+def d3:=L z0 (a (a (s (a (m 2 v3) (m 2 v4)) (m 2 v5)) (m 2 v12)) (m 2 v13))
+def dZ:=L z0 (s (a (n (k 4)) v12) v14)
+def e0:=L z0 (s (s (a (n (k 2)) v3) (m 2 v5)) v6)
+def dq:=L z0 (a (n v1) v3)
+def eB:=L z0 (a (s (a (s (n (k 2)) v0) v1) v3) v2)
+def O:=L z0 (a (a z1 (m 4 v16)) v15)
+def e1:=L z0 (n v14)
+def dd:=L z0 (n v9)
+def dL:=L z0 (s (a (n (k 4)) v13) v15)
+def eC:=L z0 (a v0 (m 2 v15))
+def dM:=L z0 (s (a (m 2 v5) (m 4 v12)) v11)
+def d4:=L z0 (a (a z1 (m 4 v14)) v13)
+def eD:=L z0 (s (a (n z1) v9) v12)
+def bT:=L z0 (a (n z1) v3)
+def b5:=L z0 (a (n z1) v4)
+def e2:=L z0 (n v7)
+def eE:=L z0 (s (a (a z1 v9) v10) v11)
+def e3:=L z0 (s (n v0) (m 2 v7))
+def eF:=L z0 (s (a (n (k 2)) (m 2 v3)) v10)
+def eG:=L z0 (s (s z1 v7) v12)
+def e4:=L z0 (a (a v0 (m 3 v7)) v13)
+def eH:=L z0 (s (s (n v2) v13) v11)
+def e5:=L z0 (s (a (a (n z1) v0) (m 2 v1)) v2)
+def eJ:=L z0 (s (n v0) (m 2 v1))
+def e6:=L z0 v5
+def eK:=L z0 (s (s z1 v4) v5)
+def eL:=L z0 (a (m (-2) v3) v10)
+def eM:=L z0 (a (a (n (k 2)) v0) (m 2 v7))
+def d5:=L z0 (s (s (a (m (-4) v2) (m 2 v4)) v5) (m 4 v16))
+def dN:=L z0 v16
+def dP:=L z0 (a (a v0 (m 3 v7)) v17)
+def de:=L z0 (a (a z1 (m 4 v17)) v15)
+def df:=L z0 (s (s (n v2) v17) v14)
+def dr:=L z0 (s (a (m 2 v5) (m 4 v14)) (m 3 v11))
+def bs:=L z0 (s (n z1) v13)
+def dQ:=L z0 (a (a (a v1 v5) (m 2 v16)) (m 2 v14))
+def ds:=L z0 (a (a (a v1 v5) (m 2 v15)) (m 2 v14))
+def e7:=L z0 (a (a (a v1 v5) (m 2 v14)) (m 2 v13))
+def e8:=L z0 (a (s (a (n v0) (m 2 v3)) (m 4 v16)) (m 2 v18))
+def e9:=L z0 (n v18)
+def dt:=L z0 (a (a (a (m 2 v3) (m 2 v7)) (m 4 v12)) v11)
+def dR:=L z0 (s (a (s v0 (m 2 v3)) (m 4 v14)) (m 2 v16))
+def ea:=L z0 (a (a (a v1 v5) (m 2 v15)) (m 2 v13))
+def dS:=L z0 (a (n z1) v16)
+def eb:=L z0 (s (n z1) v12)
+def eN:=L z0 (a (n v3) v5)
+def eP:=L z0 (a (m (-2) v1) v2)
+def eQ:=L z0 (s (a (s (s (a (n v0) v2) v3) (m 2 v6)) (m 2 v7)) v4)
+def eR:=L z0 (a (s (a (s (n (k 2)) v0) v3) v5) v4)
+def eS:=L z0 (a (a (s (a (m 2 v0) (m 2 v1)) (m 2 v2)) (m 2 v6)) (m 2 v7))
+def eT:=L z0 (s (s z1 v7) v13)
+def eU:=L z0 (s (a (s v0 (m 2 v3)) (m 4 v13)) (m 2 v15))
+def eV:=L z0 (a (s (a (s (n v1) v5) (m 2 v7)) (m 2 v12)) (m 2 v11))
+def eW:=L z0 (a (a (a v1 v5) (m 2 v14)) (m 2 v12))
+def eX:=L z0 (m (-2) v4)
+def eY:=L z0 (a (n z1) v15)
+def ec:=L z0 (s (s (a (n (k 4)) v13) v15) (m 4 v14))
+def ed:=L z0 (s (a (s v0 (m 2 v3)) (m 4 v16)) (m 2 v18))
+def ee:=L z0 (a (n z1) v18)
+def eZ:=L z0 (s (s (a (n (k 4)) v13) v17) (m 4 v14))
+def f0:=L z0 (a (n (k 2)) (m 2 v4))
+def f1:=L z0 (a (a (n v12) v15) (m 4 v13))
+def f2:=L z0 (s (s (a (m (-4) v2) (m 2 v4)) v5) (m 4 v17))
+def f3:=L z0 (s (a (s (a (k 2) v3) v7) v12) v11)
+def ef:=L z0 (a (s (a (s (n (k 4)) v3) v7) v12) v11)
+def f4:=L z0 (s (a (n (k 2)) v0) (m 2 v7))
+def f5:=L z0 (s (s z1 v2) v5)
+def f6:=L z0 (s (a (a (n z1) v0) (m 2 v2)) v3)
+def f7:=L z0 (a (n v0) (m 2 v2))
+def f8:=L z0 (a (s (a (s (n (k 4)) v1) v2) v4) v3)
+def f9:=L z0 (s (s (n v0) v3) v2)
+def fa:=L z0 (a (a (s (m (-2) v9) (m 2 v13)) (m 2 v15)) (m 2 v14))
+def F:=L z0 (a (n (k 2)) v10)
+def eg:=L z0 (s (a v3 (m 3 v7)) v14)
+def dT:=L z0 (s (a (a (s (a (m 2 v3) (m 2 v4)) (m 3 v5)) (m 2 v7)) (m 2 v11)) v14)
+def fb:=L z0 (s (a v3 (m 3 v7)) v13)
+def eh:=L z0 (s z1 v3)
+def fc:=L z0 (a (a z1 (m 4 v6)) v5)
+def fd:=L z0 (s (a (s (m 4 v1) v3) (m 4 v2)) v5)
+def fe:=L z0 (s (s (n v0) v6) v4)
+def dU:=L z0 (s (n (k 2)) v0)
+def ff:=L z0 (a (a z1 (m 4 v12)) v11)
+def fg:=L z0 (s (a v3 (m 3 v7)) v11)
+def fh:=L z0 (a (a v0 (m 3 v7)) v11)
+def fj:=L z0 (s (s (a (m (-4) v2) (m 2 v4)) v5) (m 4 v11))
+def fk:=L z0 (a (a (s (m (-2) v9) (m 2 v12)) (m 2 v14)) (m 2 v13))
+def fl:=L z0 (a (a z1 (m 4 v13)) v12)
+def fm:=L z0 (s (a (a (s (a (m 2 v3) (m 2 v4)) (m 3 v5)) (m 2 v7)) (m 2 v11)) v12)
+def fp:=L z0 (s (s (a (m (-4) v2) (m 2 v4)) v5) (m 4 v13))
+@[reducible] def c0:List FQ.C:=[p [dK,d2] [1,1]]
+@[reducible] def c1:List FQ.C:=[p [bP,dj,fr] [1,1,1],p [fF,dj,d2] [1,1,1]]
+@[reducible] def c2:List FQ.C:=[p [dz,dA,fw,d2] [1,1,1,1],p [er,es,bQ,dY] [1,1,1,1],p [dA,e5,eJ] [1,1,1]]
+@[reducible] def c3:List FQ.C:=[p [dq,bP,bQ,eB] [1,1,1,1],p [dA,f9,d2,dq,dz] [1,1,1,1,1],p [dq,eh,dA,e5,dU] [2,2,1,1,1]]
+@[reducible] def c4:List FQ.C:=[p [ej,ek,el,em,bj] [1,1,1,2,2]]
+@[reducible] def c5:List FQ.C:=[p [dh,ej,ek,el,d6,em] [2,1,1,1,2,2],p [dh,dy,dl,o,dz,bQ,dC] [1,1,1,1,2,3,1],p [dh,dy,dl,o,dH,bQ,dC] [1,1,1,1,1,2,1],p [dh,ex,dl,o,d6,ey] [1,1,1,1,1,1],p [dh,dy,dl,o,dH,dC,dj] [1,1,1,1,3,1,4],p [e6,eK,dl,o,dH,dC,dj] [1,1,1,1,3,1,4],p [dv,e6,f5,dz,f6,f7,f8] [1,4,4,1,1,1,1]]
+@[reducible] def c6:List FQ.C:=[p [en,dy,o,fs,dj,ft,d2,bj] [2,2,4,1,2,4,4,1],p [en,et,o,eu,d6,ev,dY,dK] [12,4,4,1,11,1,4,4],p [dq,eh,fc,fd,b5,bQ,fe,d2] [4,3,1,1,4,4,4,4]]
+@[reducible] def c7:List FQ.C:=[p [o,eN,eP,eQ,eR,eS,e2] [1,1,1,1,1,1,4]]
+@[reducible] def c8:List FQ.C:=[p [fy,fz,fA,c,fB,fC,fD,dK,d6] [3,1,2,4,1,1,4,2,8]]
+@[reducible] def c9:List FQ.C:=[p [b,e,o,j,c,bn,i,f,dB,M,bQ,bY] [2,19,11,1,12,61,61,4,57,3,80,86],p [b,z,e,o,j,c,bn,i,f,M,bQ,b1] [2,57,19,11,1,12,61,61,4,3,80,28],p [b,e,bF,bX,f,D,M,bh,bT,w,bW,bj] [30,163,228,228,60,61,45,77,208,20,241,130],p [b,e,bF,h,j,c,f,D,l,K,w,d6] [30,172,324,45,42,304,240,79,45,324,20,149],p [b,bn,c,f,D,eE,bh,r,bW,bj,e3,eF] [4,24,10,32,11,24,10,34,25,10,1,12],p [b,bF,bX,c,g,f,D,bh,w,bj,e3,B,eL] [2,170,170,26,12,16,14,22,170,90,128,7,13],p [b,e,bF,h,j,c,g,f,D,M,K,bj,F] [2,15,17,8,1,17,8,12,5,1,17,10,4],p [b,e,h,o,c,g,fh,D,bq,fj,w,bP,F] [60,732,89,318,414,360,1276,54,480,319,16,374,180]]
+@[reducible] def c10:List FQ.C:=[p [b,e,bF,bX,j,c,da,l,bq,db,w,d6,dn] [8,88,155,155,15,127,316,12,64,79,28,6,67],p [b,e,bF,o,c,da,D,l,bq,K,db,w,bj] [46,428,922,182,384,1232,39,69,368,922,308,356,114],p [b,bF,bX,h,o,c,g,da,f,D,r,db,dU,F] [4,12,12,3,2,34,24,20,32,10,36,5,6,12],p [b,e,bF,bX,j,c,g,da,f,bT,db,w,dU,F] [4,56,289,289,25,24,24,252,32,57,63,32,88,12],p [b,e,b3,j,c,g,da,ff,f,fg,db,w,bP,F] [12,168,56,75,72,72,296,171,96,171,245,320,196,36]]
+@[reducible] def c11:List FQ.C:=[p [b,e,d,q,h,j,c,i,g,f,be,M,bg,w,bY] [2,19,176,176,333,112,12,61,244,4,61,3,244,164,416],p [b,z,e,c,g,f,dg,dV,bv,bq,bz,w,fq,dv,K] [1,11,14,6,38,5,41,3,8,3,8,2,3,19,16],p [b,z,e,c,g,f,dg,dV,bv,dw,d7,bz,w,dv,K] [1,17,14,6,35,8,41,3,8,3,3,8,2,25,16],p [b,z,e,b3,d8,c,i,g,f,dg,bv,bz,w,d9,dv] [1,17,14,3,3,6,16,35,8,25,8,8,2,3,25],p [b,z,e,h,d8,j,c,i,g,f,bv,bz,d9,b1,dE] [4,84,56,57,12,23,24,110,232,32,55,55,12,8,54],p [b,e,d,h,j,c,i,g,f,dF,bz,dG,w,bY,dW] [4,56,41,111,41,97,164,188,32,41,41,12,90,64,73],p [b,z,e,d,j,c,i,g,f,dF,bz,dG,w,b1,dW] [4,37,56,41,4,60,164,188,32,41,41,12,16,84,36],p [b,e,d,q,h,j,i,g,f,be,M,bg,w,bY,dX] [2,19,164,164,297,100,61,244,4,61,3,244,140,368,12],p [b,e,d,q,b3,bn,i,g,M,bv,bz,w,b1,bW,B] [1,8,5,5,1,7,27,38,2,10,10,5,13,6,1],p [b,z,dp,h,j,c,f,l,dF,bC,bf,bz,bY,dE,B] [6,235,38,645,221,97,48,61,52,156,208,52,856,185,104],p [b,e,d8,eG,bn,e4,f,D,M,bh,bT,eH,bW,bj] [10,57,72,72,20,20,20,19,15,23,72,20,79,30],p [b,e,d,q,b3,o,c,i,g,f,dF,K,bz,b5,F] [4,56,56,1,12,32,24,164,244,32,55,56,55,100,12],p [b,e,h,j,c,i,g,e4,fl,f,D,fm,fp,bP,F] [52,544,58,330,404,470,312,80,235,416,92,235,255,202,156]]
+@[reducible] def c12:List FQ.C:=[p [b,e,d,q,j,c,i,g,D,l,b6,bc,bk,b9,bV,b1] [30,268,256,256,8,256,692,912,33,43,4,106,240,106,484,302],p [b,e,d,bn,i,g,fE,f,be,D,M,bc,bg,b1,bW,bA] [4,32,12,40,77,100,12,8,13,3,6,12,100,34,27,12],p [b,e,dD,h,j,c,i,g,f,bv,dw,bz,fG,d9,b1,bA] [8,112,216,87,73,48,274,572,118,137,132,137,54,24,124,168],p [b,e,d,h,j,c,i,g,f,be,N,bg,b9,dG,b1,dX] [14,196,121,51,31,47,574,928,112,90,121,360,121,42,226,37],p [b,d,q,h,j,c,i,g,b7,f,be,M,bg,br,w,r] [2,1,1,8,8,12,9,36,52,4,9,3,36,13,8,19],p [b,e,d,q,h,i,g,b7,f,be,D,l,bg,br,w,bW] [40,264,516,516,39,192,768,68,320,192,88,60,768,17,516,388],p [b,z,d8,j,c,i,g,b7,f,l,bv,r,dc,bz,w,b1] [2,2,49,2,15,30,60,49,16,3,15,22,49,15,5,36],p [b,e,d,h,V,c,U,i,f,l,b6,N,bC,bf,b9,bG] [2,26,13,18,68,13,12,81,16,1,4,27,1,15,27,112],p [b,z,e,d,h,c,i,g,f,N,bw,bf,b9,bL,dE,B] [4,101,56,23,38,24,113,144,32,55,25,32,55,100,51,88],p [b,e,d,q,o,c,i,g,f,l,N,bw,bR,bh,bd,b9] [2,22,36,2,21,15,79,104,16,3,26,11,44,16,8,26],p [b,z,j,c,g,b7,f,b6,bk,bS,r,bJ,d3,dZ,B,dJ] [2,18,10,10,4,82,1,8,15,30,28,80,29,2,2,2],p [b,h,j,c,g,b7,f,b6,bk,bS,r,bJ,d3,dZ,B,e0] [2,18,28,28,4,82,1,8,15,30,28,80,29,2,2,16],p [b,d8,c,dM,i,b7,d4,f,D,dV,bv,r,dc,br,w,eD] [2,11,13,10,16,51,13,16,1,6,13,26,39,16,13,6],p [b,b3,c,dM,i,b7,d4,f,D,bv,r,dc,br,w,d9,B] [8,11,52,40,64,204,52,64,4,52,104,112,75,52,48,24],p [b,b3,o,c,dM,b7,d4,f,D,bv,r,K,br,w,d9,B] [40,33,32,316,60,500,60,320,76,60,408,60,185,60,240,120],p [b,e,b3,d8,j,c,b7,d4,f,bv,K,br,w,d9,e2,B] [4,56,35,24,25,24,164,57,32,57,114,98,172,24,196,12],p [b,e,d,q,h,j,c,bn,b7,d4,f,M,bv,W,br] [2,19,12,12,1,8,12,17,8,18,4,3,18,53,20],p [b,e,d,h,c,U,i,b7,b6,bD,bk,bC,bf,br,bG,dm] [4,56,24,1,24,24,16,148,12,4,36,56,32,37,12,2],p [b,e,d,h,j,c,g,b7,f,l,bk,bC,bf,bJ,bV,bj] [4,44,30,60,24,30,208,158,7,6,25,80,50,158,208,8],p [b,e,d,h,c,U,i,b7,bD,bk,bC,bf,br,bL,dm,B] [4,56,24,1,24,24,16,148,4,36,56,32,37,24,2,12],p [b,z,V,c,U,b7,f,b6,bk,bS,r,bJ,br,d3,bG,b5] [1,8,1,6,6,41,1,3,7,8,14,37,1,8,3,1],p [b,z,c,U,g,b7,f,bk,bS,r,bJ,br,d3,bL,b5,B] [1,8,6,6,1,41,1,7,8,14,37,1,8,5,1,2],p [b,z,c,U,g,b7,M,b6,bk,bS,r,bJ,d3,e7,bV,dJ] [4,32,18,16,16,150,2,8,25,34,50,152,34,1,8,6],p [b,d,h,c,U,g,b7,f,b6,bk,r,bd,bJ,b5,e0] [2,1,18,29,29,6,82,2,6,14,28,1,82,2,17],p [b,e,d,q,o,c,U,g,f,dg,N,bR,bh,b9,bj,F] [4,56,56,1,32,24,220,244,32,164,55,880,428,55,780,12],p [b,e,bF,bX,h,j,c,g,b7,d4,f,fb,dw,dc,w,F] [4,56,196,196,63,25,24,24,164,57,32,57,392,392,172,12],p [b,z,h,c,U,g,b7,M,bk,bS,r,bJ,d3,e7,F] [4,26,6,24,22,16,150,2,25,28,50,152,28,1,8],p [b,e,h,j,c,g,b7,f,dt,D,bS,bJ,br,fk,bP,F] [68,856,347,70,456,1348,1840,544,470,48,470,1880,225,470,228,204]]
+@[reducible] def c13:List FQ.C:=[p [b,e,d,h,bt,j,c,i,bu,f,dg,b2,bx,bg,bp,du,b1] [4,56,24,57,244,23,24,110,24,32,54,12,55,96,31,232,8],p [b,d,h,c,bn,i,g,bu,b2,bD,bx,bq,bg,dx,b1,bA,r] [2,16,17,12,50,82,76,16,6,7,16,23,64,6,4,32,28],p [b,e,d,h,c,g,bu,b2,bD,bx,bq,fv,bg,dx,b1,bA,K] [2,28,16,17,12,76,16,6,7,16,23,82,64,6,4,168,32],p [b,e,d,h,c,i,g,bu,b2,bD,bx,bq,bg,bp,dx,b1,fx] [2,28,12,17,12,82,76,12,6,7,16,23,48,4,6,4,50],p [b,e,d,h,bt,c,bl,i,bu,be,l,M,b2,y,bg,bp,fH] [8,44,58,34,120,58,21,206,4,11,10,16,204,54,60,50,232],p [b,e,d,q,h,j,c,i,g,t,be,b2,b4,bU,bg,bm,dn] [12,168,131,131,128,75,131,248,260,244,56,36,96,228,224,61,59],p [b,e,d,q,h,j,c,bl,i,g,t,f,be,b2,bg,bm,dm] [12,168,72,72,12,10,72,9,44,248,448,96,53,36,212,112,112],p [b,e,d,q,h,j,c,U,i,b0,f,M,bc,A,w,bY] [2,19,176,176,272,51,12,61,61,61,4,3,61,244,164,416],p [b,e,d,V,j,c,g,t,f,l,bc,bC,K,A,b9,w,b1] [2,22,50,79,2,15,60,79,16,3,15,50,30,79,15,35,36],p [b,e,d,q,V,j,c,g,t,f,l,bc,bh,K,A,b9,dn] [8,88,131,131,316,44,131,100,316,64,12,25,108,50,316,25,71],p [b,e,d,q,c,g,t,f,l,bc,bK,d7,K,A,b9,w,b1] [2,22,42,42,15,52,79,16,3,13,79,6,26,79,13,27,44],p [b,e,d,q,V,j,c,bn,g,t,f,b6,bc,W,A,b9,b1] [1,14,6,6,22,1,6,4,39,19,8,3,9,22,19,9,21],p [b,e,d,h,j,c,g,t,b0,f,l,b6,N,bC,bf,A,bV] [8,104,52,120,48,52,464,324,27,64,4,16,27,133,108,432,448],p [b,e,d,bM,bN,V,c,U,i,f,M,b6,N,bh,bf,b9,bG] [2,25,11,1,1,64,12,11,75,12,1,4,25,17,14,25,104],p [b,e,d,bM,bN,c,U,i,g,f,N,bR,bh,bf,b9,w,bL] [16,224,93,7,7,96,100,656,932,128,221,352,152,128,221,4,48],p [b,z,e,d,h,bt,c,bl,i,f,be,l,bd,bH,w,ez] [6,22,66,167,48,280,45,33,237,48,103,9,167,412,100,412],p [b,dp,d,h,V,c,i,t,f,l,N,bw,bC,A,b9,eA,B] [4,8,76,6,16,56,77,58,32,32,26,9,50,52,26,3,52],p [b,e,d,q,h,o,c,t,b0,f,l,N,bw,bK,bd,A] [8,88,144,87,64,84,60,316,25,64,12,25,44,240,32,416],p [b,d,b3,o,c,i,t,l,M,bD,b4,x,r,bb,dd,dL,B] [14,94,18,68,119,436,26,35,11,227,295,107,93,47,100,26,50],p [b,e,d,q,h,o,c,bl,l,bD,y,b4,x,W,bp,bb,B] [4,36,56,26,2,22,34,7,10,60,4,92,26,154,4,13,8],p [b,z,e,d,h,V,o,c,U,f,l,N,A,b9,w,eC,B] [18,1952,154,22,122,1026,95,157,88,144,49,22,1378,22,574,689,44],p [b,d,q,h,j,c,i,g,t,b0,M,bc,r,A,w,bV,B] [4,18,18,35,13,24,58,158,50,29,8,29,32,166,26,166,4],p [b,d,q,V,c,U,t,b0,f,D,b6,bc,r,K,bm,w,bG] [12,8,8,52,100,5,72,12,96,28,36,12,112,19,30,20,36],p [b,e,d,V,j,c,t,b0,f,b6,bc,bC,K,A,bm,w,bG] [4,56,196,164,25,24,164,57,32,12,57,196,114,140,63,172,12],p [b,e,d,q,b3,V,c,t,b0,f,b6,bc,bT,K,A,bG,b5] [2,28,21,21,6,122,12,82,7,16,6,7,9,14,110,6,50],p [b,e,d,q,h,j,c,t,b0,f,b6,bc,bK,K,A,w,bG] [4,56,196,196,63,25,24,164,57,32,12,57,416,114,392,172,12],p [b,e,d,q,h,V,j,c,bn,U,b0,f,b6,bc,W,bm,bG] [4,56,24,24,6,16,23,24,56,2,55,32,12,55,164,55,12],p [b,e,d,q,h,j,c,g,t,b0,f,l,bc,K,A,w,bV] [2,22,86,86,27,11,15,175,79,24,16,3,24,48,175,71,175],p [b,e,d,q,V,t,b0,f,D,bc,bh,bT,K,A,bL,bW,B] [8,72,69,69,88,28,3,64,20,3,16,69,6,40,48,68,24],p [b,e,d,q,V,j,c,t,b0,f,bc,bh,K,A,bL,dn,B] [4,56,67,67,244,25,67,164,14,32,14,63,28,220,24,43,12],p [b,e,d,q,h,j,c,t,b0,f,bc,bK,K,A,w,bL,B] [4,56,196,196,63,25,24,164,57,32,57,416,114,392,172,24,12],p [b,e,d,q,h,V,j,c,bn,U,b0,f,bc,W,bm,bL,B] [4,56,24,24,6,16,23,24,56,2,55,32,55,164,55,24,12]]
+@[reducible] def c14:List FQ.C:=[p [b,d,o,c,i,g,t,b2,bq,r,bd,bH,b8,ds,b5,bs] [3,80,52,18,80,9,43,9,61,42,80,117,26,37,5,52],p [b,e,d,q,h,o,c,b0,f,l,N,bw,W,bd,A,bm] [2,22,36,2,1,21,15,26,16,3,26,11,79,8,44,15],p [b,z,d,b3,c,i,t,l,b4,x,r,bd,bH,bb,e1,bs] [2,16,93,48,15,7,72,3,16,22,22,29,72,32,196,84],p [b,dp,eT,o,c,i,eU,l,M,eV,dc,eW,dd,dw,B,eX,eY] [4,46,52,1,57,34,13,33,12,17,66,33,156,34,78,19,26],p [b,d,q,h,o,c,g,t,b2,b4,dr,r,bH,ds,bU,bs,ec] [8,38,38,76,64,48,24,328,24,75,50,112,312,11,416,38,38],p [b,d,b3,c,t,l,b2,b4,x,r,bH,bb,ds,dd,B,bs,ec] [8,134,73,63,313,15,76,76,85,82,282,67,12,88,82,153,55],p [b,z,d,h,o,c,t,b0,f,l,N,bw,r,bd,A,bm] [8,1,57,4,84,60,316,25,64,12,25,44,88,32,176,60],p [b,e,d,q,h,c,t,b0,f,l,N,bw,bT,bd,A,bm] [8,88,144,87,4,60,316,25,64,12,25,44,84,32,176,60],p [b,e,d,q,h,o,c,t,l,bq,x,bd,bH,bm,ds,dL] [8,88,150,131,4,90,60,316,12,69,19,19,48,60,5,38],p [b,z,d,h,o,c,i,t,l,b4,x,r,bH,bb,dL,V] [4,23,30,2,40,30,5,153,6,32,44,44,144,15,9,19],p [b,d,q,j,c,i,g,f,be,dB,l,bd,bH,fa,w,B] [2,47,3,2,26,68,52,16,24,7,14,44,96,48,14,22],p [b,e,d,q,c,bn,U,i,g,t,f,eg,bR,bh,A,b9,F] [4,56,24,24,24,97,25,72,152,92,32,32,8,38,92,32,12],p [b,e,d,q,c,bn,U,i,g,t,f,dT,bR,bh,A,b9,F] [4,56,24,24,24,17,41,8,88,156,32,16,8,22,156,16,12],p [b,d,q,h,c,U,g,t,b0,f,D,M,N,r,A,bj,F] [24,12,7,92,200,20,96,60,5,144,56,12,5,188,80,112,48],p [b,e,d,q,h,o,c,U,b0,f,M,N,bK,W,A,bj] [2,19,22,2,35,10,12,19,20,4,3,20,4,61,80,44],p [b,e,d,q,j,c,i,g,t,b0,f,dB,dT,bK,d7,A,F] [2,28,41,41,12,12,28,12,54,14,16,29,14,110,12,110,6],p [b,e,d,q,b3,V,c,bn,i,g,t,f,eg,A,b9,b5,F] [1,14,6,6,3,23,6,18,18,38,23,8,8,23,8,25,3],p [b,e,d,q,h,o,c,i,g,t,f,N,bw,A,b9,b5,F] [12,168,168,59,76,96,72,268,508,224,96,109,56,224,109,76,36],p [b,e,d,q,b3,V,j,c,i,g,t,f,dT,A,b9,b5,F] [1,14,6,6,6,27,6,6,14,34,27,8,7,27,7,29,3],p [b,e,d,h,o,c,g,t,b0,f,D,N,bw,A,bm,bP,F] [52,724,240,103,410,314,312,1860,240,416,2,240,320,1280,385,242,156],p [b,z,d,h,o,c,i,g,t,D,l,b4,x,r,bH,bb,F] [10,20,30,6,21,83,115,40,20,18,5,80,30,94,20,15,20],p [b,e,d,b3,V,o,j,c,g,b0,N,bk,K,bm,w,bP,F] [12,168,403,214,192,171,75,72,72,403,403,96,1804,403,1144,492,36]]
+@[reducible] def c15:List FQ.C:=[p [b,e,d,bE,c,g,bu,f,b2,bx,bU,d7,fu,bp,dk,b1,bA,K] [4,56,164,656,24,232,164,32,12,219,12,12,141,55,164,100,655,438],p [b,e,d,bE,j,c,g,bu,M,bx,bq,bU,d7,bg,ep,b1,bA,K] [2,19,18,244,8,12,72,18,3,18,65,122,36,72,61,114,250,36],p [b,e,d,bE,bt,j,c,i,g,bu,f,bx,bh,bg,dk,bB,dm,bA] [4,56,73,72,12,5,24,146,232,73,32,73,43,220,18,12,40,121],p [b,e,d,bE,bt,j,c,i,g,bu,f,bx,bh,bg,ep,bB,dm,bA] [8,112,137,216,132,73,48,274,572,137,118,137,149,548,54,24,62,305],p [b,d,bE,h,j,c,i,g,bu,f,bx,bU,r,bp,dk,bB,b1,bA] [4,18,72,3,5,24,146,232,18,32,73,12,56,55,18,12,80,122],p [b,e,d,bE,c,g,bu,f,bx,bU,d7,K,bp,dk,bB,b1,dn,bA] [4,56,164,656,165,232,164,32,219,12,12,438,55,164,12,100,141,655],p [b,e,d,bE,h,j,c,g,bu,f,bx,bU,W,bp,dk,bB,b1,bA] [4,56,18,72,3,5,24,232,18,32,73,12,146,55,18,12,80,66],p [b,z,e,d,bt,c,i,g,f,be,y,J,bp,bB,b1,ew,dE,dJ] [4,20,56,36,88,18,163,156,32,19,36,76,36,12,76,76,1,6],p [b,z,e,d,h,c,bl,i,g,ba,f,y,x,bp,b8,bB,bZ,B] [4,31,56,55,4,24,24,160,8,4,32,55,36,55,34,236,4,224],p [b,e,d,h,c,i,g,ba,f,y,x,bC,bf,bp,bb,bB,bZ,B] [4,56,24,22,24,96,80,68,32,55,50,19,66,55,8,164,68,152],p [b,e,q,bM,bN,h,j,c,g,ba,d0,f,l,b6,N,bK,bf,d1] [8,104,81,52,52,120,48,52,16,324,27,64,4,16,27,448,108,432],p [b,e,d,q,h,o,c,i,g,ba,f,l,y,bq,x,J,bp,bZ] [6,66,103,58,48,58,45,161,180,76,1,9,45,47,19,38,45,38],p [b,e,d,h,c,bl,g,O,b2,bD,y,b4,x,W,J,b8,bZ,B] [2,28,12,2,12,12,4,12,8,16,12,32,18,82,46,17,2,2],p [b,z,d,b3,o,c,i,g,ba,l,y,b4,x,r,bp,bb,e1,bZ] [10,138,184,14,81,75,363,360,32,15,90,80,110,110,90,47,436,32],p [b,e,d,bM,bN,c,U,d0,f,l,N,bR,bh,bf,d1,bj,eM] [2,22,13,2,2,15,91,26,16,3,26,260,176,13,104,320,79],p [b,e,bM,bN,h,j,c,i,g,d0,f,l,b6,N,bK,bf,d1] [2,26,13,13,30,12,13,81,4,27,16,1,4,27,112,27,108],p [b,e,q,bM,bN,V,c,ba,d0,f,l,N,bw,bf,d1,d5,b5] [8,88,27,60,60,320,60,316,25,64,12,25,16,52,384,8,112],p [b,e,d,b3,bt,c,i,g,ba,O,f,b2,y,bq,x,J,b8,b5] [1,14,6,8,20,6,16,3,25,6,5,3,6,3,8,49,8,19],p [b,e,d,b3,bt,c,i,ba,O,f,b2,y,x,K,J,b8,du,b5] [1,14,6,11,29,6,10,31,6,8,3,6,8,6,55,8,3,25],p [b,e,d,bt,j,c,O,b2,bD,y,b4,x,W,J,d5,b8,du,b5] [2,28,12,2,12,12,12,6,15,12,31,28,82,40,2,28,6,2],p [b,e,q,bM,bN,h,j,c,i,g,d0,f,b6,N,bf,d1,bV,b5] [4,56,1,24,24,60,24,24,164,244,55,32,12,55,56,220,232,4],p [b,e,d,b3,bt,c,i,g,ba,O,f,y,x,K,J,b8,bB,b5] [1,14,6,11,26,6,10,3,31,6,8,6,8,6,55,8,3,25],p [b,e,d,j,c,g,O,bD,y,b4,x,W,J,d5,b8,bB,b5,B] [2,28,12,12,12,2,12,15,12,31,28,82,40,2,28,10,2,4],p [b,d,h,c,i,ba,O,f,be,l,y,dr,r,bd,J,b8,bs] [4,82,2,30,70,88,30,32,9,6,30,37,44,52,208,30,96],p [b,z,d,h,c,bl,ba,O,f,D,b2,y,x,r,bd,J,b8,du] [8,85,33,2,52,40,268,23,64,4,24,23,62,104,10,360,62,24],p [b,d,h,c,bl,ba,O,M,y,x,r,J,b8,dQ,dd,dx,bj,B] [15,18,61,90,44,293,18,46,18,28,72,493,28,64,17,77,77,47],p [b,z,d,h,c,ba,O,f,be,D,y,x,r,bd,J,b8,bB,B] [8,85,33,2,52,268,23,64,40,4,23,142,104,10,360,62,48,24],p [b,d,h,c,i,g,ba,O,f,be,b2,y,dr,r,bd,J,bb,bs] [8,160,10,48,72,24,256,46,64,23,24,46,50,112,48,440,33,224],p [b,z,e,d,h,c,bl,g,O,f,b2,y,x,W,bd,J,b8,bs] [12,94,168,170,15,72,76,36,165,96,36,165,97,492,5,660,99,4],p [b,e,dD,h,o,c,i,t,dt,dR,l,bq,A,bm,ea,dS,eb] [8,88,132,4,32,60,43,240,43,33,12,88,48,60,24,66,172],p [b,dD,o,c,i,g,dt,dR,b6,bk,bw,r,A,bm,ea,bR,dS,eb] [16,76,52,96,637,48,57,19,48,440,100,224,16,152,312,80,38,228],p [b,z,dD,c,U,i,t,dt,dR,b6,bk,r,A,dd,B,f0,dS,f1] [4,40,4,24,6,75,88,17,1,76,32,56,156,52,64,38,2,68]]
+@[reducible] def c16:List FQ.C:=[p [b,e,d,bM,bN,h,o,c,U,d0,l,N,bk,W,d1,bj,ef] [2,22,19,10,10,46,14,15,26,18,3,18,16,79,72,60,1],p [b,e,d,h,o,c,O,be,l,y,b4,dr,W,J,d5,f4,bs] [6,66,54,3,17,45,54,11,9,54,48,33,224,36,45,13,44],p [b,dp,e,d,h,c,bl,g,O,l,b2,y,b4,x,W,J,b8,ef] [2,7,33,20,2,13,12,4,19,1,4,19,16,16,81,76,16,1],p [b,e,d,b3,o,c,O,D,l,y,b4,x,W,J,bb,b5,bs] [38,382,534,116,155,303,252,18,57,252,304,244,1231,1008,141,168,76],p [b,e,d,h,o,c,ba,O,f,D,l,y,x,J,b8,bZ,V] [78,758,267,14,505,635,2331,267,624,50,117,267,1068,3056,460,343,873],p [b,e,d,h,c,i,ba,O,l,y,b4,x,bT,J,d5,bb,V] [2,22,12,1,15,31,48,6,3,6,16,22,29,36,9,3,32],p [b,z,e,d,h,o,c,O,l,y,b4,x,W,J,d5,bb,V] [2,12,22,24,1,29,15,18,3,18,16,22,79,36,9,3,32],p [b,z,d,h,c,bl,g,ba,O,f,b2,y,x,r,J,b8,b5,F] [2,23,7,2,12,12,10,82,7,16,2,7,16,28,110,16,2,4],p [b,z,d,o,c,g,ba,O,f,D,l,y,x,r,J,bb,b5,F] [2,9,11,6,16,8,36,3,16,3,1,3,8,20,48,4,2,4],p [b,z,e,d,h,o,c,bl,g,O,f,b2,y,x,W,J,b8,F] [4,30,56,55,7,1,24,25,20,55,32,4,55,31,164,220,31,8],p [b,z,e,d,h,o,c,bl,g,O,f,M,y,x,W,J,bb,F] [2,13,25,39,3,14,12,4,8,25,12,1,25,14,75,100,7,4],p [b,e,d,h,j,c,g,O,l,y,b4,x,W,J,b8,dQ,F] [2,26,13,3,12,13,8,13,1,13,28,27,81,76,27,12,4],p [b,e,d,o,j,c,g,O,dB,l,y,b4,x,W,J,bb,dQ,F] [2,26,32,17,2,13,8,14,2,1,14,26,18,81,76,9,10,4]]
+@[reducible] def c17:List FQ.C:=[p [b,e,d,dN,bE,b3,bt,c,dP,de,f,l,y,x,bf,df,bb,b5] [8,88,5,55,55,24,224,60,316,25,64,12,25,32,52,416,16,112]]
+@[reducible] def c18:List FQ.C:=[p [b,d,dN,b3,c,dP,de,f,D,e8,M,y,x,r,bd,df,bb,e9,bs] [286,1347,868,21,2044,4020,215,572,328,217,429,215,648,2061,236,4880,448,434,496],p [b,e,d,dN,h,c,bl,de,f,e8,M,y,x,W,df,bb,e9,bs] [2,19,32,8,1,12,5,20,4,2,3,20,6,63,80,6,4,12],p [b,z,d,bE,b3,bt,c,g,dP,de,ed,b2,y,b4,x,r,df,b8,ee,eZ] [4,253,29,96,92,12,24,12,140,29,24,12,29,32,180,56,156,130,48,100],p [b,e,d,bE,h,c,bl,de,be,ed,l,y,b4,W,df,f2,ee,bs,f3] [8,88,8,28,4,60,44,72,1,7,12,72,64,309,48,60,14,4,64]]
+end _FC415_0
+private theorem _k0:FQ.allOk 1 _FC415_0.c0=true:=by decide +kernel
+private theorem _k1:FQ.allOk 2 _FC415_0.c1=true:=by decide +kernel
+private theorem _k2:FQ.allOk 3 _FC415_0.c2=true:=by decide +kernel
+private theorem _k3:FQ.allOk 4 _FC415_0.c3=true:=by decide +kernel
+private theorem _k4:FQ.allOk 5 _FC415_0.c4=true:=by decide +kernel
+private theorem _k5:FQ.allOk 6 _FC415_0.c5=true:=by decide +kernel
+private theorem _k6:FQ.allOk 7 _FC415_0.c6=true:=by decide +kernel
+private theorem _k7:FQ.allOk 8 _FC415_0.c7=true:=by decide +kernel
+private theorem _k8:FQ.allOk 9 _FC415_0.c8=true:=by decide +kernel
+private theorem _k9:FQ.allOk 12 _FC415_0.c9=true:=by decide +kernel
+private theorem _k10:FQ.allOk 13 _FC415_0.c10=true:=by decide +kernel
+private theorem _k11:FQ.allOk 14 _FC415_0.c11=true:=by decide +kernel
+private theorem _k12:FQ.allOk 15 _FC415_0.c12=true:=by decide +kernel
+private theorem _k13:FQ.allOk 16 _FC415_0.c13=true:=by decide +kernel
+private theorem _k14:FQ.allOk 16 _FC415_0.c14=true:=by decide +kernel
+private theorem _k15:FQ.allOk 17 _FC415_0.c15=true:=by decide +kernel
+private theorem _k16:FQ.allOk 17 _FC415_0.c16=true:=by decide +kernel
+private theorem _k17:FQ.allOk 18 _FC415_0.c17=true:=by decide +kernel
+private theorem _k18:FQ.allOk 19 _FC415_0.c18=true:=by decide +kernel
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option maxRecDepth 9000
@@ -368,47 +371,47 @@ theorem companionFrame53_6 {k l s a d o Z i b t R H T v g e m C W:ℤ}
  have hc:41*k-8*l-39*s+8*a+19*d-5*o+6*Z+137*i-14*b+6*t+3*v ≤ -1:=by clear * - hneg; omega
  rcases K with K|K
  ·rcases O with O|O
-  ·exact FQ.f12 frk9 0 hc n Q G c b9 E p e0 a5 K O
-  ·exact FQ.f12 frk9 1 hc a1 n Q G c b9 E p a5 K O
+  ·exact FQ.f12 _k9 0 hc n Q G c b9 E p e0 a5 K O
+  ·exact FQ.f12 _k9 1 hc a1 n Q G c b9 E p a5 K O
  ·rcases j with j|j|j
-  ·exact FQ.f1 frk0 0 j K
+  ·exact FQ.f1 _k0 0 j K
   ·rcases r with r|r|r
-   ·exact FQ.f1 frk0 0 r K
+   ·exact FQ.f1 _k0 0 r K
    ·rcases q with q|q
     ·rcases O with O|O
-     ·exact FQ.f14 frk11 0 hc n f J y G c E u p b0 a5 j K O
+     ·exact FQ.f14 _k11 0 hc n f J y G c E u p b0 a5 j K O
      ·rcases A with A|A|A
-      ·exact FQ.f16 frk13 0 hc n f y V G c E c0 p d4 N q j r A O
-      {rcases D with D|D;{rcases a7 with a7|a7;{exact FQ.f1 frk0 0 a7 K};{rcases c5 with c5|c5;{rcases w with w|w|w;{rcases b6 with b6|b6;{exact FQ.f14 frk11 1 hc a1 n c u p d4 N q D r K A b6 c5};{exact FQ.f6 frk5 0 f y a7 D w b6}};{exact FQ.f2 frk1 0 u w.1 A};{rcases a6 with a6|a6;{rcases b6 with b6|b6;{exact FQ.f14 frk11 2 hc a1 n c u p d4 N q w.1 w.2 r K b6 c5};{exact FQ.f5 frk4 0 y a7 D b6 a6}};{rcases c6 with c6|c6;{exact FQ.f16 frk13 1 hc f y c b9 E u c0 N a7 q D j A O a6 c6};{rcases c3 with c3|c3|c3|c3|c3;{exact FQ.f1 frk0 0 c3 c6};{exact FQ.f7 frk6 0 f J u b0 c3 j K c5};{rcases b4 with b4|b4;{exact FQ.f17 frk15 0 hc n f a4 c u c0 p N q w.1 w.2 c3 r b4 O a6 c5};{exact FQ.f17 frk15 1 hc n f a4 G c u c0 a5 q D w.1 w.2 j b4 O a6 c5}};{exact FQ.f16 frk13 2 hc n f y c u c0 N a7 q D c3 j A O a6 c5};{exact FQ.f3 frk2 0 u c3 j K}}}}};{exact FQ.f16 frk13 3 hc n f y c E u c0 N a7 q D j r A O c5}}};{exact FQ.f15 frk12 0 hc n f J G c E u a3 L N q D r A O}}
-      {rcases c2 with c2|c2;{rcases a6 with a6|a6;{rcases b6 with b6|b6;{exact FQ.f14 frk11 3 hc a1 n a8 V c E u p d4 q r K A b6};{exact FQ.f9 frk8 0 y G E u q r b6 c2 a6}};{rcases a2 with a2|a2;{exact FQ.f15 frk12 1 hc n f b9 E u c0 p b0 a3 a5 q j O a2 a6};{rcases b3 with b3|b3;{exact FQ.f6 frk5 1 f J G c O b3 a2};{rcases w with w|w|w;{exact FQ.f2 frk1 1 f w a6};{rcases b4 with b4|b4;{exact FQ.f17 frk15 2 hc n f a4 V G c E u c0 p q w.2 j b4 A b3 a6};{exact FQ.f17 frk15 3 hc n f a4 V G c E u c0 p q w.2 j b4 A b3 a6}};{rcases b4 with b4|b4;{rcases h with h|h|h;{exact FQ.f17 frk15 4 hc f a4 y G c E u c0 p q w.1 h r b4 A O a6};{exact FQ.f17 frk15 5 hc n f a4 c u c0 p q w.1 w.2 h r b4 A O a2 a6};{exact FQ.f17 frk15 6 hc n f a4 y G c u c0 p q w.1 h r b4 A O a6}};{exact FQ.f15 frk12 2 hc n a4 y G c E u p q w.1 r b4 A O a6}}}}}};{exact FQ.f14 frk11 4 hc a1 n y V G c E u p q r A O c2}}
-    {rcases c8 with c8|c8;{exact FQ.f16 frk13 4 hc n f y V c U E c0 b0 L a5 N q j r c8};{rcases d0 with d0|d0;{rcases O with O|O;{exact FQ.f14 frk11 5 hc n f y G c E u p q r c8 K O d0};{exact FQ.f14 frk11 6 hc a1 n f G c E u p q r c8 K O d0}};{rcases O with O|O;{exact FQ.f14 frk11 7 hc n f J y G E u p b0 a5 j K O d0};{exact FQ.f15 frk12 3 hc n f y G c E u p b0 q j r c8 O d0}}}}
-   {rcases c6 with c6|c6;{exact FQ.f15 frk12 4 hc f J y G c E u z p b0 a5 j r K c6};{rcases b3 with b3|b3;{rcases a2 with a2|a2;{exact FQ.f15 frk12 5 hc n f J y E u z p b0 a3 L j r K a2};{rcases D with D|D;{exact FQ.f13 frk10 0 hc n f J G c z L D r K b3 a2};{rcases w with w|w|w;{exact FQ.f3 frk2 1 n f w c6};{exact FQ.f6 frk5 2 f J G c w.2 b3 a2};{exact FQ.f16 frk13 5 hc n f J y G c E u z b0 N D w.1 j r a2}}}};{exact FQ.f16 frk13 6 hc n f J y G c U E u z p b0 N j r b3}}}
+      ·exact FQ.f16 _k13 0 hc n f y V G c E c0 p d4 N q j r A O
+      {rcases D with D|D;{rcases a7 with a7|a7;{exact FQ.f1 _k0 0 a7 K};{rcases c5 with c5|c5;{rcases w with w|w|w;{rcases b6 with b6|b6;{exact FQ.f14 _k11 1 hc a1 n c u p d4 N q D r K A b6 c5};{exact FQ.f6 _k5 0 f y a7 D w b6}};{exact FQ.f2 _k1 0 u w.1 A};{rcases a6 with a6|a6;{rcases b6 with b6|b6;{exact FQ.f14 _k11 2 hc a1 n c u p d4 N q w.1 w.2 r K b6 c5};{exact FQ.f5 _k4 0 y a7 D b6 a6}};{rcases c6 with c6|c6;{exact FQ.f16 _k13 1 hc f y c b9 E u c0 N a7 q D j A O a6 c6};{rcases c3 with c3|c3|c3|c3|c3;{exact FQ.f1 _k0 0 c3 c6};{exact FQ.f7 _k6 0 f J u b0 c3 j K c5};{rcases b4 with b4|b4;{exact FQ.f17 _k15 0 hc n f a4 c u c0 p N q w.1 w.2 c3 r b4 O a6 c5};{exact FQ.f17 _k15 1 hc n f a4 G c u c0 a5 q D w.1 w.2 j b4 O a6 c5}};{exact FQ.f16 _k13 2 hc n f y c u c0 N a7 q D c3 j A O a6 c5};{exact FQ.f3 _k2 0 u c3 j K}}}}};{exact FQ.f16 _k13 3 hc n f y c E u c0 N a7 q D j r A O c5}}};{exact FQ.f15 _k12 0 hc n f J G c E u a3 L N q D r A O}}
+      {rcases c2 with c2|c2;{rcases a6 with a6|a6;{rcases b6 with b6|b6;{exact FQ.f14 _k11 3 hc a1 n a8 V c E u p d4 q r K A b6};{exact FQ.f9 _k8 0 y G E u q r b6 c2 a6}};{rcases a2 with a2|a2;{exact FQ.f15 _k12 1 hc n f b9 E u c0 p b0 a3 a5 q j O a2 a6};{rcases b3 with b3|b3;{exact FQ.f6 _k5 1 f J G c O b3 a2};{rcases w with w|w|w;{exact FQ.f2 _k1 1 f w a6};{rcases b4 with b4|b4;{exact FQ.f17 _k15 2 hc n f a4 V G c E u c0 p q w.2 j b4 A b3 a6};{exact FQ.f17 _k15 3 hc n f a4 V G c E u c0 p q w.2 j b4 A b3 a6}};{rcases b4 with b4|b4;{rcases h with h|h|h;{exact FQ.f17 _k15 4 hc f a4 y G c E u c0 p q w.1 h r b4 A O a6};{exact FQ.f17 _k15 5 hc n f a4 c u c0 p q w.1 w.2 h r b4 A O a2 a6};{exact FQ.f17 _k15 6 hc n f a4 y G c u c0 p q w.1 h r b4 A O a6}};{exact FQ.f15 _k12 2 hc n a4 y G c E u p q w.1 r b4 A O a6}}}}}};{exact FQ.f14 _k11 4 hc a1 n y V G c E u p q r A O c2}}
+    {rcases c8 with c8|c8;{exact FQ.f16 _k13 4 hc n f y V c U E c0 b0 L a5 N q j r c8};{rcases d0 with d0|d0;{rcases O with O|O;{exact FQ.f14 _k11 5 hc n f y G c E u p q r c8 K O d0};{exact FQ.f14 _k11 6 hc a1 n f G c E u p q r c8 K O d0}};{rcases O with O|O;{exact FQ.f14 _k11 7 hc n f J y G E u p b0 a5 j K O d0};{exact FQ.f15 _k12 3 hc n f y G c E u p b0 q j r c8 O d0}}}}
+   {rcases c6 with c6|c6;{exact FQ.f15 _k12 4 hc f J y G c E u z p b0 a5 j r K c6};{rcases b3 with b3|b3;{rcases a2 with a2|a2;{exact FQ.f15 _k12 5 hc n f J y E u z p b0 a3 L j r K a2};{rcases D with D|D;{exact FQ.f13 _k10 0 hc n f J G c z L D r K b3 a2};{rcases w with w|w|w;{exact FQ.f3 _k2 1 n f w c6};{exact FQ.f6 _k5 2 f J G c w.2 b3 a2};{exact FQ.f16 _k13 5 hc n f J y G c E u z b0 N D w.1 j r a2}}}};{exact FQ.f16 _k13 6 hc n f J y G c U E u z p b0 N j r b3}}}
   ·rcases I with I|I
    ·rcases r with r|r|r
-    ·exact FQ.f1 frk0 0 r K
+    ·exact FQ.f1 _k0 0 r K
     ·rcases q with q|q
-     {rcases O with O|O;{exact FQ.f16 frk13 7 hc n f J y G c U E F p a5 q j K O};{rcases h with h|h|h;{exact FQ.f15 frk12 6 hc a1 V G c E u z p L q h j r K O};{rcases w with w|w|w;{exact FQ.f16 frk13 8 hc n f V G c u z p L q w h j r K O};{rcases a2 with a2|a2;{exact FQ.f14 frk11 8 hc n f J a8 b9 E u a5 q r K O a2 I};{exact FQ.f16 frk13 9 hc n f J V G c u z p L q w.2 h j r a2}};{exact FQ.f16 frk13 10 hc n f J c u z p L q w.1 w.2 h j r K O}};{exact FQ.f16 frk13 11 hc n f J V G c b9 u z p N q h j r O}}}
+     {rcases O with O|O;{exact FQ.f16 _k13 7 hc n f J y G c U E F p a5 q j K O};{rcases h with h|h|h;{exact FQ.f15 _k12 6 hc a1 V G c E u z p L q h j r K O};{rcases w with w|w|w;{exact FQ.f16 _k13 8 hc n f V G c u z p L q w h j r K O};{rcases a2 with a2|a2;{exact FQ.f14 _k11 8 hc n f J a8 b9 E u a5 q r K O a2 I};{exact FQ.f16 _k13 9 hc n f J V G c u z p L q w.2 h j r a2}};{exact FQ.f16 _k13 10 hc n f J c u z p L q w.1 w.2 h j r K O}};{exact FQ.f16 _k13 11 hc n f J V G c b9 u z p N q h j r O}}}
      ·rcases a7 with a7|a7
-      ·exact FQ.f1 frk0 0 a7 K
+      ·exact FQ.f1 _k0 0 a7 K
       ·rcases P with P|P
-       {rcases w with w|w|w;{rcases c2 with c2|c2;{exact FQ.f7 frk6 1 f E u q w r K c2};{rcases A with A|A|A;{exact FQ.f15 frk12 7 hc n f y V c U E p L N q w P r A};{exact FQ.f16 frk13 12 hc n f y G c u z F p L N q w P j A};{rcases O with O|O;{exact FQ.f14 frk11 9 hc a1 d9 y G c p L q w P r O c2 I};{rcases a9 with a9|a9;{rcases b7 with b7|b7;{exact FQ.f17 frk15 7 hc a1 n f V c E u p b0 q j r A O a9 c2 b7};{exact FQ.f6 frk5 3 f y G c w b7}};{rcases x with x|x;{exact FQ.f15 frk12 8 hc a1 n f y c E u p q x P r A c2 I};{rcases B with B|B;{exact FQ.f17 frk15 8 hc a1 n f y c U E u z p q x.2 r B A a9 I};{exact FQ.f17 frk15 9 hc n f y c E u z p q x.2 w P r B A a9 I}}}}}}};{rcases A with A|A|A;{exact FQ.f16 frk13 13 hc n f b8 a4 V c U E p a5 N q w.2 P r A};{exact FQ.f2 frk1 0 u w.1 A};{exact FQ.f16 frk13 14 hc n f b8 a4 c U E u p q w.1 w.2 P r K A}};{exact FQ.f17 frk15 10 hc n J b8 a4 y G c u z F p L N q w.1 P j}}
-       {rcases a9 with a9|a9;{exact FQ.f16 frk13 15 hc a1 n f y V c U E p b0 L P j K a9};{rcases d6 with d6|d6;{rcases x with x|x;{rcases w with w|w|w;{exact FQ.f16 frk13 16 hc d9 f y V c E z p L q x w j r d6 I};{exact FQ.f15 frk12 9 hc n f J Q c E u p L q x w.1 w.2 P r};{exact FQ.f16 frk13 17 hc n f J y Q c z F p L q x w.1 P j}};{rcases D with D|D;{exact FQ.f17 frk15 11 hc n f J y Q c E u z p L q D x.2 j r a9};{rcases B with B|B;{rcases h with h|h|h;{rcases b7 with b7|b7;{exact FQ.f15 frk12 10 hc a1 G c u z p N D x.2 h j B a9 I b7};{exact FQ.f15 frk12 11 hc y G c u z p N D x.2 h j B a9 I b7}};{exact FQ.f4 frk3 0 f Q h P};{exact FQ.f17 frk15 12 hc n f y c U u F N a7 q D x.2 h j B a9 I}};{rcases h with h|h|h;{rcases b5 with b5|b5;{exact FQ.f17 frk15 13 hc a1 f a8 Q c E u z L q D x.2 h r B b5 a9};{exact FQ.f16 frk13 18 hc f a8 Q c E z L a5 a7 D x.2 h B b5 a9 I}};{exact FQ.f4 frk3 0 f Q h P};{exact FQ.f16 frk13 19 hc n f J y Q c U L a7 q D x.2 h r B I}}}}};{exact FQ.f16 frk13 20 hc a1 n f y V Q c U p L q j r K d6 I}}}
+       {rcases w with w|w|w;{rcases c2 with c2|c2;{exact FQ.f7 _k6 1 f E u q w r K c2};{rcases A with A|A|A;{exact FQ.f15 _k12 7 hc n f y V c U E p L N q w P r A};{exact FQ.f16 _k13 12 hc n f y G c u z F p L N q w P j A};{rcases O with O|O;{exact FQ.f14 _k11 9 hc a1 d9 y G c p L q w P r O c2 I};{rcases a9 with a9|a9;{rcases b7 with b7|b7;{exact FQ.f17 _k15 7 hc a1 n f V c E u p b0 q j r A O a9 c2 b7};{exact FQ.f6 _k5 3 f y G c w b7}};{rcases x with x|x;{exact FQ.f15 _k12 8 hc a1 n f y c E u p q x P r A c2 I};{rcases B with B|B;{exact FQ.f17 _k15 8 hc a1 n f y c U E u z p q x.2 r B A a9 I};{exact FQ.f17 _k15 9 hc n f y c E u z p q x.2 w P r B A a9 I}}}}}}};{rcases A with A|A|A;{exact FQ.f16 _k13 13 hc n f b8 a4 V c U E p a5 N q w.2 P r A};{exact FQ.f2 _k1 0 u w.1 A};{exact FQ.f16 _k13 14 hc n f b8 a4 c U E u p q w.1 w.2 P r K A}};{exact FQ.f17 _k15 10 hc n J b8 a4 y G c u z F p L N q w.1 P j}}
+       {rcases a9 with a9|a9;{exact FQ.f16 _k13 15 hc a1 n f y V c U E p b0 L P j K a9};{rcases d6 with d6|d6;{rcases x with x|x;{rcases w with w|w|w;{exact FQ.f16 _k13 16 hc d9 f y V c E z p L q x w j r d6 I};{exact FQ.f15 _k12 9 hc n f J Q c E u p L q x w.1 w.2 P r};{exact FQ.f16 _k13 17 hc n f J y Q c z F p L q x w.1 P j}};{rcases D with D|D;{exact FQ.f17 _k15 11 hc n f J y Q c E u z p L q D x.2 j r a9};{rcases B with B|B;{rcases h with h|h|h;{rcases b7 with b7|b7;{exact FQ.f15 _k12 10 hc a1 G c u z p N D x.2 h j B a9 I b7};{exact FQ.f15 _k12 11 hc y G c u z p N D x.2 h j B a9 I b7}};{exact FQ.f4 _k3 0 f Q h P};{exact FQ.f17 _k15 12 hc n f y c U u F N a7 q D x.2 h j B a9 I}};{rcases h with h|h|h;{rcases b5 with b5|b5;{exact FQ.f17 _k15 13 hc a1 f a8 Q c E u z L q D x.2 h r B b5 a9};{exact FQ.f16 _k13 18 hc f a8 Q c E z L a5 a7 D x.2 h B b5 a9 I}};{exact FQ.f4 _k3 0 f Q h P};{exact FQ.f16 _k13 19 hc n f J y Q c U L a7 q D x.2 h r B I}}}}};{exact FQ.f16 _k13 20 hc a1 n f y V Q c U p L q j r K d6 I}}}
     ·rcases q with q|q
-     {rcases h with h|h|h;{rcases A with A|A|A;{exact FQ.f15 frk12 12 hc V c U E z F p a3 N q h j r K A};{exact FQ.f16 frk13 21 hc f J y G c E u z F a5 q h j K A I};{exact FQ.f15 frk12 13 hc a8 c U E z F p a3 q h j r K A I}};{rcases A with A|A|A;{rcases S with S|S|S;{exact FQ.f16 frk13 22 hc f J V c U z F p a3 N q S h r K A};{rcases w with w|w|w;{exact FQ.f16 frk13 23 hc n f V G c z F p N q w h j r K A};{rcases M with M|M;{rcases a2 with a2|a2;{exact FQ.f12 frk9 2 hc n f J p a3 a5 w.2 S K a2 M};{exact FQ.f6 frk5 4 f J G c w.2 a2 M}};{exact FQ.f16 frk13 24 hc n f J a8 V c z F p N q S h j A M}};{exact FQ.f16 frk13 25 hc n f J y G c z F p N q w.1 h j K A}};{exact FQ.f16 frk13 26 hc n f J y V G c b9 U F p N q S r A}};{exact FQ.f16 frk13 27 hc n f J y G c u z F p L q h j K A};{rcases S with S|S|S;{exact FQ.f15 frk12 14 hc a8 Q c U z F p a3 q S h r K A I};{rcases a6 with a6|a6;{exact FQ.f15 frk12 15 hc n a8 V G c z F p q h r K A a6 I};{rcases w with w|w|w;{exact FQ.f2 frk1 1 f w a6};{rcases a2 with a2|a2;{exact FQ.f16 frk13 28 hc n f J V z F p a3 q w.2 S h j A a2 I};{exact FQ.f16 frk13 29 hc n f J V G c z F p q w.2 h j A a2 I}};{exact FQ.f16 frk13 30 hc n f J y G c z F p q w.1 h j K A I}}};{exact FQ.f16 frk13 31 hc n f J y V G c b9 U F p q S r A I}}};{exact FQ.f15 frk12 16 hc n f J y G c b9 z F p a5 q h r}}
+     {rcases h with h|h|h;{rcases A with A|A|A;{exact FQ.f15 _k12 12 hc V c U E z F p a3 N q h j r K A};{exact FQ.f16 _k13 21 hc f J y G c E u z F a5 q h j K A I};{exact FQ.f15 _k12 13 hc a8 c U E z F p a3 q h j r K A I}};{rcases A with A|A|A;{rcases S with S|S|S;{exact FQ.f16 _k13 22 hc f J V c U z F p a3 N q S h r K A};{rcases w with w|w|w;{exact FQ.f16 _k13 23 hc n f V G c z F p N q w h j r K A};{rcases M with M|M;{rcases a2 with a2|a2;{exact FQ.f12 _k9 2 hc n f J p a3 a5 w.2 S K a2 M};{exact FQ.f6 _k5 4 f J G c w.2 a2 M}};{exact FQ.f16 _k13 24 hc n f J a8 V c z F p N q S h j A M}};{exact FQ.f16 _k13 25 hc n f J y G c z F p N q w.1 h j K A}};{exact FQ.f16 _k13 26 hc n f J y V G c b9 U F p N q S r A}};{exact FQ.f16 _k13 27 hc n f J y G c u z F p L q h j K A};{rcases S with S|S|S;{exact FQ.f15 _k12 14 hc a8 Q c U z F p a3 q S h r K A I};{rcases a6 with a6|a6;{exact FQ.f15 _k12 15 hc n a8 V G c z F p q h r K A a6 I};{rcases w with w|w|w;{exact FQ.f2 _k1 1 f w a6};{rcases a2 with a2|a2;{exact FQ.f16 _k13 28 hc n f J V z F p a3 q w.2 S h j A a2 I};{exact FQ.f16 _k13 29 hc n f J V G c z F p q w.2 h j A a2 I}};{exact FQ.f16 _k13 30 hc n f J y G c z F p q w.1 h j K A I}}};{exact FQ.f16 _k13 31 hc n f J y V G c b9 U F p q S r A I}}};{exact FQ.f15 _k12 16 hc n f J y G c b9 z F p a5 q h r}}
      ·rcases P with P|P
       ·rcases a7 with a7|a7
-       ·exact FQ.f1 frk0 0 a7 K
+       ·exact FQ.f1 _k0 0 a7 K
        ·rcases M with M|M
-        {rcases w with w|w|w;{rcases b3 with b3|b3;{exact FQ.f12 frk9 3 hc n f y G c p a3 L w K b3};{rcases D with D|D;{exact FQ.f13 frk10 1 hc n f Q c z a3 L D w r K M};{rcases A with A|A|A;{exact FQ.f15 frk12 17 hc n f y c U E z N a7 D w P r A b3};{exact FQ.f15 frk12 18 hc n f y G c u z p L D w P j A M};{exact FQ.f15 frk12 19 hc n f y c U E z a7 D w P r A b3 I}}}};{rcases c9 with c9|c9;{rcases d8 with d8|d8;{rcases a2 with a2|a2;{rcases S with S|S|S;{exact FQ.f12 frk9 4 hc V c p a3 N w.2 S a2 M c9 d8};{exact FQ.f14 frk11 10 hc n b8 a4 V z p a3 a5 w.2 S j a2 M};{exact FQ.f3 frk2 2 b9 S c9}};{exact FQ.f6 frk5 5 b8 a4 G c w.2 a2 M}};{exact FQ.f12 frk9 5 hc f J c u p a3 w.2 K M c9 I d8}};{exact FQ.f17 frk15 14 hc n f b8 a4 c U F p L q w.1 w.2 P j M c9}};{exact FQ.f17 frk15 15 hc n b8 a4 y G c E u F p L N q w.1 P j}}
-        {rcases x with x|x;{exact FQ.f17 frk15 16 hc n J b8 a4 V c z F p L q x P j r M};{rcases B with B|B;{rcases D with D|D;{exact FQ.f17 frk15 17 hc n f a8 V c E u z F p N q D x.2 j B M};{rcases A with A|A|A;{rcases h with h|h|h;{exact FQ.f15 frk12 20 hc a1 V c U z p N D x.2 h j r B A M};{exact FQ.f17 frk15 18 hc n f a8 V c E z F p N q x.2 h j B A M};{exact FQ.f17 frk15 19 hc n f V G c F N a7 q D x.2 h j r B A M}};{exact FQ.f17 frk15 20 hc n J b8 a4 y G c E u F p N q P j A M};{rcases h with h|h|h;{exact FQ.f15 frk12 21 hc a1 c U u z p D x.2 h j r B A M I};{exact FQ.f17 frk15 21 hc n f a8 V c E u z F p q x.2 h j B A M};{exact FQ.f17 frk15 22 hc n f G c u F a7 q D x.2 h j r B A M I}}}};{exact FQ.f18 frk17 0 hc n f b8 a4 a8 V c z F p L q x.2 P j B M}}}
+        {rcases w with w|w|w;{rcases b3 with b3|b3;{exact FQ.f12 _k9 3 hc n f y G c p a3 L w K b3};{rcases D with D|D;{exact FQ.f13 _k10 1 hc n f Q c z a3 L D w r K M};{rcases A with A|A|A;{exact FQ.f15 _k12 17 hc n f y c U E z N a7 D w P r A b3};{exact FQ.f15 _k12 18 hc n f y G c u z p L D w P j A M};{exact FQ.f15 _k12 19 hc n f y c U E z a7 D w P r A b3 I}}}};{rcases c9 with c9|c9;{rcases d8 with d8|d8;{rcases a2 with a2|a2;{rcases S with S|S|S;{exact FQ.f12 _k9 4 hc V c p a3 N w.2 S a2 M c9 d8};{exact FQ.f14 _k11 10 hc n b8 a4 V z p a3 a5 w.2 S j a2 M};{exact FQ.f3 _k2 2 b9 S c9}};{exact FQ.f6 _k5 5 b8 a4 G c w.2 a2 M}};{exact FQ.f12 _k9 5 hc f J c u p a3 w.2 K M c9 I d8}};{exact FQ.f17 _k15 14 hc n f b8 a4 c U F p L q w.1 w.2 P j M c9}};{exact FQ.f17 _k15 15 hc n b8 a4 y G c E u F p L N q w.1 P j}}
+        {rcases x with x|x;{exact FQ.f17 _k15 16 hc n J b8 a4 V c z F p L q x P j r M};{rcases B with B|B;{rcases D with D|D;{exact FQ.f17 _k15 17 hc n f a8 V c E u z F p N q D x.2 j B M};{rcases A with A|A|A;{rcases h with h|h|h;{exact FQ.f15 _k12 20 hc a1 V c U z p N D x.2 h j r B A M};{exact FQ.f17 _k15 18 hc n f a8 V c E z F p N q x.2 h j B A M};{exact FQ.f17 _k15 19 hc n f V G c F N a7 q D x.2 h j r B A M}};{exact FQ.f17 _k15 20 hc n J b8 a4 y G c E u F p N q P j A M};{rcases h with h|h|h;{exact FQ.f15 _k12 21 hc a1 c U u z p D x.2 h j r B A M I};{exact FQ.f17 _k15 21 hc n f a8 V c E u z F p q x.2 h j B A M};{exact FQ.f17 _k15 22 hc n f G c u F a7 q D x.2 h j r B A M I}}}};{exact FQ.f18 _k17 0 hc n f b8 a4 a8 V c z F p L q x.2 P j B M}}}
       ·rcases b2 with b2|b2
        ·rcases b1 with b1|b1
         ·rcases c4 with c4|c4
-         {rcases h with h|h|h;{rcases B with B|B;{rcases x with x|x;{exact FQ.f17 frk15 23 hc f y c E z F p b0 L q x h P j B b1};{rcases A with A|A|A;{exact FQ.f17 frk15 24 hc a1 f y c U z F p a3 N q x.2 h P j B A};{rcases b5 with b5|b5;{exact FQ.f2 frk1 0 u b5 A};{rcases M with M|M;{exact FQ.f17 frk15 25 hc f y c U z F a5 q x.2 h j B b2 b5 A M I};{rcases D with D|D;{exact FQ.f16 frk14 0 hc f Q c E u z N D h P j B b2 M b1};{rcases b7 with b7|b7;{exact FQ.f15 frk12 22 hc a1 c U u z a5 N D x.2 h j B b2 A b7};{exact FQ.f15 frk12 23 hc f y c U u z p N D h P j M b7}}}}};{exact FQ.f17 frk15 26 hc a1 f y c z F p b0 a3 q x.2 h P j B A I}}};{rcases x with x|x;{exact FQ.f17 frk15 27 hc f y c E u z F p b0 N q x h P j B b1};{exact FQ.f19 frk18 0 hc f b8 a8 c z F p a3 e1 a5 q x.2 h P j B c4 b1}}};{exact FQ.f4 frk3 0 f Q h P};{rcases x with x|x;{exact FQ.f16 frk14 1 hc n f J y Q c F p L q x h P j r};{rcases B with B|B;{exact FQ.f17 frk15 28 hc a1 n f y c U u F p N q x.2 h P j B b1};{exact FQ.f19 frk18 1 hc n f b8 y c U F p e1 a5 q x.2 h j B c4 b1}}}}
-         {rcases D with D|D;{exact FQ.f17 frk15 29 hc n a4 y Q c E z b0 d3 L D j r b2 c4 b1};{rcases h with h|h|h;{rcases c7 with c7|c7;{rcases x with x|x;{exact FQ.f17 frk15 30 hc a4 Q c E u b0 d3 N D x h j r b2 c7 c4 b1};{rcases B with B|B;{exact FQ.f8 frk7 0 a1 f a8 x.2 P B c7};{exact FQ.f16 frk14 2 hc a1 f a8 c E z L D x.2 h P j B c7 b1}}};{rcases b5 with b5|b5;{exact FQ.f1 frk0 0 b5 c7};{rcases d7 with d7|d7;{exact FQ.f16 frk14 3 hc d9 a4 Q c E d3 L a5 D j b2 b5 c7 I d7 c4};{rcases d2 with d2|d2;{rcases x with x|x;{exact FQ.f16 frk14 4 hc f J y Q c u z N D x h j b2 c7 b1 d2};{rcases B with B|B;{exact FQ.f19 frk18 2 hc a1 f a4 a8 V c u z F d3 N q D x.2 h j B c4 d2};{exact FQ.f16 frk14 5 hc f a8 c z L N D x.2 h j B b2 b5 I b1 d2}}};{exact FQ.f17 frk15 31 hc a1 a4 c U E z b0 d3 N D h j b5 I d7 c4 d2}}}}};{exact FQ.f4 frk3 0 f Q h P};{rcases d1 with d1|d1;{exact FQ.f19 frk18 3 hc n f a4 y c U F b0 d3 L q D h j r c4 b1 d1};{rcases M with M|M;{exact FQ.f17 frk16 0 hc n f b8 a4 y Q c U F L q D h j M d1};{rcases d5 with d5|d5;{rcases x with x|x;{exact FQ.f17 frk16 1 hc n f y Q c F b0 L q D x h j r d5 b1};{rcases B with B|B;{exact FQ.f17 frk16 2 hc d9 n f y c U u F L N q D x.2 h j B d1};{exact FQ.f17 frk16 3 hc n f a8 Q c F a3 L q D x.2 h j B M b1}}};{exact FQ.f6 frk5 6 f b8 a4 Q h d5 d1}}}}}}
-        {rcases x with x|x;{rcases S with S|S|S;{exact FQ.f16 frk14 6 hc a1 f y Q c z F p L q x S P j r};{exact FQ.f16 frk14 7 hc n f J y c z F p L q x S P j r};{exact FQ.f16 frk14 1 hc n f J y Q c F p L q x S P j r}};{rcases a9 with a9|a9;{exact FQ.f4 frk3 1 V j K a9 b1};{rcases B with B|B;{exact FQ.f17 frk16 4 hc n f y Q c z F p a3 L q x.2 j B a9 b1};{rcases D with D|D;{exact FQ.f16 frk14 8 hc n f J y Q c z L D x.2 P j r b2 a9};{rcases S with S|S|S;{exact FQ.f16 frk14 9 hc a1 f y Q c E z L D x.2 S j B a9 b1};{exact FQ.f17 frk16 5 hc n f y c E z F L q D x.2 S j r B b1};{exact FQ.f17 frk16 6 hc a1 n f y Q c F L q D x.2 S j r B b1}}}}}}
-       ·exact FQ.f16 frk14 10 hc f J G c E u p b0 e0 L P j b2 K I
+         {rcases h with h|h|h;{rcases B with B|B;{rcases x with x|x;{exact FQ.f17 _k15 23 hc f y c E z F p b0 L q x h P j B b1};{rcases A with A|A|A;{exact FQ.f17 _k15 24 hc a1 f y c U z F p a3 N q x.2 h P j B A};{rcases b5 with b5|b5;{exact FQ.f2 _k1 0 u b5 A};{rcases M with M|M;{exact FQ.f17 _k15 25 hc f y c U z F a5 q x.2 h j B b2 b5 A M I};{rcases D with D|D;{exact FQ.f16 _k14 0 hc f Q c E u z N D h P j B b2 M b1};{rcases b7 with b7|b7;{exact FQ.f15 _k12 22 hc a1 c U u z a5 N D x.2 h j B b2 A b7};{exact FQ.f15 _k12 23 hc f y c U u z p N D h P j M b7}}}}};{exact FQ.f17 _k15 26 hc a1 f y c z F p b0 a3 q x.2 h P j B A I}}};{rcases x with x|x;{exact FQ.f17 _k15 27 hc f y c E u z F p b0 N q x h P j B b1};{exact FQ.f19 _k18 0 hc f b8 a8 c z F p a3 e1 a5 q x.2 h P j B c4 b1}}};{exact FQ.f4 _k3 0 f Q h P};{rcases x with x|x;{exact FQ.f16 _k14 1 hc n f J y Q c F p L q x h P j r};{rcases B with B|B;{exact FQ.f17 _k15 28 hc a1 n f y c U u F p N q x.2 h P j B b1};{exact FQ.f19 _k18 1 hc n f b8 y c U F p e1 a5 q x.2 h j B c4 b1}}}}
+         {rcases D with D|D;{exact FQ.f17 _k15 29 hc n a4 y Q c E z b0 d3 L D j r b2 c4 b1};{rcases h with h|h|h;{rcases c7 with c7|c7;{rcases x with x|x;{exact FQ.f17 _k15 30 hc a4 Q c E u b0 d3 N D x h j r b2 c7 c4 b1};{rcases B with B|B;{exact FQ.f8 _k7 0 a1 f a8 x.2 P B c7};{exact FQ.f16 _k14 2 hc a1 f a8 c E z L D x.2 h P j B c7 b1}}};{rcases b5 with b5|b5;{exact FQ.f1 _k0 0 b5 c7};{rcases d7 with d7|d7;{exact FQ.f16 _k14 3 hc d9 a4 Q c E d3 L a5 D j b2 b5 c7 I d7 c4};{rcases d2 with d2|d2;{rcases x with x|x;{exact FQ.f16 _k14 4 hc f J y Q c u z N D x h j b2 c7 b1 d2};{rcases B with B|B;{exact FQ.f19 _k18 2 hc a1 f a4 a8 V c u z F d3 N q D x.2 h j B c4 d2};{exact FQ.f16 _k14 5 hc f a8 c z L N D x.2 h j B b2 b5 I b1 d2}}};{exact FQ.f17 _k15 31 hc a1 a4 c U E z b0 d3 N D h j b5 I d7 c4 d2}}}}};{exact FQ.f4 _k3 0 f Q h P};{rcases d1 with d1|d1;{exact FQ.f19 _k18 3 hc n f a4 y c U F b0 d3 L q D h j r c4 b1 d1};{rcases M with M|M;{exact FQ.f17 _k16 0 hc n f b8 a4 y Q c U F L q D h j M d1};{rcases d5 with d5|d5;{rcases x with x|x;{exact FQ.f17 _k16 1 hc n f y Q c F b0 L q D x h j r d5 b1};{rcases B with B|B;{exact FQ.f17 _k16 2 hc d9 n f y c U u F L N q D x.2 h j B d1};{exact FQ.f17 _k16 3 hc n f a8 Q c F a3 L q D x.2 h j B M b1}}};{exact FQ.f6 _k5 6 f b8 a4 Q h d5 d1}}}}}}
+        {rcases x with x|x;{rcases S with S|S|S;{exact FQ.f16 _k14 6 hc a1 f y Q c z F p L q x S P j r};{exact FQ.f16 _k14 7 hc n f J y c z F p L q x S P j r};{exact FQ.f16 _k14 1 hc n f J y Q c F p L q x S P j r}};{rcases a9 with a9|a9;{exact FQ.f4 _k3 1 V j K a9 b1};{rcases B with B|B;{exact FQ.f17 _k16 4 hc n f y Q c z F p a3 L q x.2 j B a9 b1};{rcases D with D|D;{exact FQ.f16 _k14 8 hc n f J y Q c z L D x.2 P j r b2 a9};{rcases S with S|S|S;{exact FQ.f16 _k14 9 hc a1 f y Q c E z L D x.2 S j B a9 b1};{exact FQ.f17 _k16 5 hc n f y c E z F L q D x.2 S j r B b1};{exact FQ.f17 _k16 6 hc a1 n f y Q c F L q D x.2 S j r B b1}}}}}}
+       ·exact FQ.f16 _k14 10 hc f J G c E u p b0 e0 L P j b2 K I
    ·rcases r with r|r|r
-    ·exact FQ.f1 frk0 0 r K
-    {rcases M with M|M;{rcases w with w|w|w;{exact FQ.f12 frk9 6 hc n f y G c u p a3 a5 w M I};{rcases a0 with a0|a0|a0;{exact FQ.f16 frk14 11 hc n f J c b9 U E u z p a0 w.1 w.2 j r I};{exact FQ.f15 frk12 24 hc n f J Q c U u p d4 a0 w.1 w.2 r M I};{exact FQ.f16 frk14 12 hc n f J c b9 U E u z p a0 w.1 w.2 j r I}};{rcases a0 with a0|a0|a0;{exact FQ.f15 frk12 25 hc n f J y G c u z F p a0 w.1 j K I};{rcases h with h|h|h;{exact FQ.f16 frk14 13 hc f J y c U u z F p a3 a5 a0 h j M I};{exact FQ.f7 frk6 2 f J F a0 w.1 h j K};{exact FQ.f16 frk14 14 hc n f J y Q c U F p a5 a0 w.1 h j M}};{exact FQ.f16 frk14 15 hc n f J G c E u z F p e0 a0 w.1 w.2 j I}}};{rcases a0 with a0|a0|a0;{exact FQ.f16 frk14 16 hc n f J a8 V c b9 E u z p a0 j r M I};{rcases x with x|x;{exact FQ.f16 frk14 17 hc n f J y Q c E u z p a0 x j r M I};{rcases h with h|h|h;{rcases B with B|B;{exact FQ.f17 frk16 7 hc a1 f y c U u z F p N a0 x.2 h j B M I};{exact FQ.f17 frk16 8 hc a1 f Q c u z F p a3 L a0 x.2 h j B M I}};{exact FQ.f14 frk11 11 hc n f J a8 Q c E u p a0 h r M I};{rcases B with B|B;{exact FQ.f17 frk16 9 hc a1 n f y Q c U u F p N a0 x.2 h j B I};{exact FQ.f17 frk16 10 hc a1 n f y Q c U u F p a5 a0 x.2 h j B I}}}};{exact FQ.f16 frk14 18 hc n f J a8 V G c E u z p a0 j r M I}}}
-    {rcases c1 with c1|c1;{rcases S with S|S|S;{exact FQ.f13 frk10 2 hc f J y Q c u z p a3 S r c1 I};{exact FQ.f13 frk10 3 hc n f J G c u z p S r K c1 I};{exact FQ.f4 frk3 2 f J b9 S c1}};{rcases a0 with a0|a0|a0;{exact FQ.f13 frk10 4 hc n a8 G c u z F p a0 r K c1 I};{rcases x with x|x;{exact FQ.f16 frk14 19 hc n f y Q c u z F p a3 a0 x j r c1 I};{rcases b2 with b2|b2;{rcases D with D|D;{exact FQ.f12 frk9 7 hc n y Q c u z a3 D r K c1 I};{rcases h with h|h|h;{rcases B with B|B;{exact FQ.f15 frk12 26 hc a1 y c U u z a5 D x.2 h j B b2 I};{exact FQ.f16 frk14 20 hc a1 f y Q c E u z a3 L D x.2 h j B I}};{exact FQ.f16 frk14 21 hc n f a8 V Q G c u F a0 D h r K c1 I};{rcases B with B|B;{exact FQ.f17 frk16 11 hc n f y G c u F L a0 D x.2 h j B b2 I};{exact FQ.f17 frk16 12 hc n f Q G c u F e0 L a0 D x.2 h j B b2 I}}}};{exact FQ.f15 frk12 27 hc n y G c u z p b0 a3 x.2 j r b2 c1 I}}};{exact FQ.f14 frk11 12 hc n y G c E u z F p a3 a0 r c1 I}}}
+    ·exact FQ.f1 _k0 0 r K
+    {rcases M with M|M;{rcases w with w|w|w;{exact FQ.f12 _k9 6 hc n f y G c u p a3 a5 w M I};{rcases a0 with a0|a0|a0;{exact FQ.f16 _k14 11 hc n f J c b9 U E u z p a0 w.1 w.2 j r I};{exact FQ.f15 _k12 24 hc n f J Q c U u p d4 a0 w.1 w.2 r M I};{exact FQ.f16 _k14 12 hc n f J c b9 U E u z p a0 w.1 w.2 j r I}};{rcases a0 with a0|a0|a0;{exact FQ.f15 _k12 25 hc n f J y G c u z F p a0 w.1 j K I};{rcases h with h|h|h;{exact FQ.f16 _k14 13 hc f J y c U u z F p a3 a5 a0 h j M I};{exact FQ.f7 _k6 2 f J F a0 w.1 h j K};{exact FQ.f16 _k14 14 hc n f J y Q c U F p a5 a0 w.1 h j M}};{exact FQ.f16 _k14 15 hc n f J G c E u z F p e0 a0 w.1 w.2 j I}}};{rcases a0 with a0|a0|a0;{exact FQ.f16 _k14 16 hc n f J a8 V c b9 E u z p a0 j r M I};{rcases x with x|x;{exact FQ.f16 _k14 17 hc n f J y Q c E u z p a0 x j r M I};{rcases h with h|h|h;{rcases B with B|B;{exact FQ.f17 _k16 7 hc a1 f y c U u z F p N a0 x.2 h j B M I};{exact FQ.f17 _k16 8 hc a1 f Q c u z F p a3 L a0 x.2 h j B M I}};{exact FQ.f14 _k11 11 hc n f J a8 Q c E u p a0 h r M I};{rcases B with B|B;{exact FQ.f17 _k16 9 hc a1 n f y Q c U u F p N a0 x.2 h j B I};{exact FQ.f17 _k16 10 hc a1 n f y Q c U u F p a5 a0 x.2 h j B I}}}};{exact FQ.f16 _k14 18 hc n f J a8 V G c E u z p a0 j r M I}}}
+    {rcases c1 with c1|c1;{rcases S with S|S|S;{exact FQ.f13 _k10 2 hc f J y Q c u z p a3 S r c1 I};{exact FQ.f13 _k10 3 hc n f J G c u z p S r K c1 I};{exact FQ.f4 _k3 2 f J b9 S c1}};{rcases a0 with a0|a0|a0;{exact FQ.f13 _k10 4 hc n a8 G c u z F p a0 r K c1 I};{rcases x with x|x;{exact FQ.f16 _k14 19 hc n f y Q c u z F p a3 a0 x j r c1 I};{rcases b2 with b2|b2;{rcases D with D|D;{exact FQ.f12 _k9 7 hc n y Q c u z a3 D r K c1 I};{rcases h with h|h|h;{rcases B with B|B;{exact FQ.f15 _k12 26 hc a1 y c U u z a5 D x.2 h j B b2 I};{exact FQ.f16 _k14 20 hc a1 f y Q c E u z a3 L D x.2 h j B I}};{exact FQ.f16 _k14 21 hc n f a8 V Q G c u F a0 D h r K c1 I};{rcases B with B|B;{exact FQ.f17 _k16 11 hc n f y G c u F L a0 D x.2 h j B b2 I};{exact FQ.f17 _k16 12 hc n f Q G c u F e0 L a0 D x.2 h j B b2 I}}}};{exact FQ.f15 _k12 27 hc n y G c u z p b0 a3 x.2 j r b2 c1 I}}};{exact FQ.f14 _k11 12 hc n y G c E u z F p a3 a0 r c1 I}}}

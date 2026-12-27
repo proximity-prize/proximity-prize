@@ -51,11 +51,19 @@ theorem mains60 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w
   5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*(3*e+v-2*i)≤2*p):=by
  rcases h.fix with t|⟨t,_,g⟩
  ·right
-  obtain ⟨l,extra⟩:=h.pay.litH (by have:=q.hi;have:=h.q.hH;omega) q.hw q.eq (le_antisymm t h.pay.pole.1)
+  obtain ⟨l,extra,_⟩:=h.pay.litH (by have:=q.hi;have:=h.q.hH;omega) q.hw q.eq (le_antisymm t h.pay.pole.1)
   unfold Light54.HighLimit at l
   simp only[max_def] at l
   split_ifs at l<;>omega
  exact .inl ⟨t,g⟩
+theorem better72 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
+ 2 ≤ T ∨ 1 ≤ i ∨ a ≤ 1 ∨ e = 0 ∨ a ≤ 2*r-w ∨ 80*k+5*w+40*a≤4*p+90*r+152:=by
+ rcases h.fix with t|⟨t,_,_⟩
+ ·have hh:=(h.pay.litH (by have:=q.hi;have:=h.q.hH;omega) q.hw q.eq (le_antisymm t h.pay.pole.1)).2.2
+  have he:=h.q.he
+  have hi:=h.q.hi
+  omega
+ exact .inl t
 theorem highCash64 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
  (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨ (a≤1) ∨
  (T≤0∧2≤a∧3*e+v-2*i≤2*r-w+1+e-a∧
@@ -65,6 +73,22 @@ theorem highCash64 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r 
  rcases h.fix with t|⟨t,_,g⟩
  ·right
   by_cases low:a≤1
+  ·exact .inl low
+  right
+  obtain ⟨l,_⟩:=h.pay.litH (by have:=q.hi;have:=h.q.hH;omega) q.hw q.eq (le_antisymm t h.pay.pole.1)
+  unfold Light54.HighLimit at l
+  simp only[max_def] at l
+  split_ifs at l<;>omega
+ exact .inl ⟨t,g⟩
+theorem high72 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
+ (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨ (a=1) ∨
+ (T≤0∧3*e+v-2*i≤2*r-w+1+e-a∧
+  5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(2*r-w+1+e-a)≤2*p) ∨
+ (T≤0∧2*r-w+1+e-a≤3*e+v-2*i∧
+  5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(3*e+v-2*i)≤2*p):=by
+ rcases h.fix with t|⟨t,_,g⟩
+ ·right
+  by_cases low:a=1
   ·exact .inl low
   right
   obtain ⟨l,_⟩:=h.pay.litH (by have:=q.hi;have:=h.q.hH;omega) q.hw q.eq (le_antisymm t h.pay.pole.1)
@@ -524,6 +548,26 @@ theorem zero67plus (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
   ·exact .inl l
   right
   by_cases sm:a≤1
+  ·exact .inl sm
+  right
+  apply sharePlus68
+  change 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*Light54.cap67 a w r e i v
+  split at d <;> omega
+ exact .inl t
+theorem zero72 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
+ 2≤T ∨ k≤a-2*w ∨ a=1 ∨
+ 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(3*(1-e)+v-2*i) ∨
+ (0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(a+3*(1-e)+e-4*w) ∧
+  0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(2*(1-e)+r+1-2*w)) ∨
+ 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(3*r-2*a+2*(1-e)-e+1) ∨
+ 0≤6*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a)+20*(-a-12*w+8*r+10*(1-e)-3*e+i+8) ∨
+ 0≤12*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a)+20*(-4*a-20*w+16*r+19*(1-e)-7*e+16):=by
+ rcases h.fix with t|⟨t,_,_⟩
+ ·right
+  rcases h.pay.litZ67 rfl (le_antisymm t h.pay.pole.1) with l|d
+  ·exact .inl l
+  right
+  by_cases sm:a=1
   ·exact .inl sm
   right
   apply sharePlus68

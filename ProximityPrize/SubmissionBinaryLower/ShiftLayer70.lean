@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Root67
-set_option Elab.async false
+set_option linter.all false
 
 section UnitJointLayer70
 set_option maxHeartbeats 5400000

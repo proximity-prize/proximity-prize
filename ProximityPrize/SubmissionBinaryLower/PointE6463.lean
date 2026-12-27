@@ -2,365 +2,369 @@ import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 
 set_option linter.all false
+private abbrev _P:=@ProximityPrize.SubmissionBinaryLower.FQ.S.P
 
 namespace ProximityPrize.SubmissionBinaryLower
-private noncomputable def fr0:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 48819126 (.sub (.v 0) (.v 1))) (.mul 46734500 (.v 1))) (.mul (-44578460) (.v 2))) (.mul 18874260 (.v 3))) (.mul 18147647 (.sub (.v 4) (.v 5)))) (.mul (-36484871) (.v 6))) (.mul (-21415515) (.sub (.v 7) (.v 5)))) (.mul 1500000 (.sub (.add (.sub (.v 8) (.v 9)) (.mul 2 (.v 10))) (.mul 2 (.v 5))))) (.mul 5669098 (.v 11))) (.mul 334244 (.v 12))) (.mul 100 (.v 10))) (.k 0)
-private noncomputable def fr1:FQ.R:=.le (.k 0) (.v 11)
-private noncomputable def fr2:FQ.R:=.le (.k 0) (.v 0)
-private noncomputable def fr3:FQ.R:=.le (.k 0) (.v 2)
-private noncomputable def fr4:FQ.R:=.le (.v 1) (.v 0)
-private noncomputable def fr5:FQ.R:=.le (.add (.sub (.mul 4 (.v 2)) (.mul 3 (.v 0))) (.v 1)) (.sub (.mul 2 (.v 3)) (.v 7))
-private noncomputable def fr6:FQ.R:=.le (.k 0) (.v 12)
-private noncomputable def fr7:FQ.R:=.le (.k 0) (.v 5)
-private noncomputable def fr8:FQ.R:=.le (.k 0) (.sub (.v 8) (.v 9))
-private noncomputable def fr9:FQ.R:=.le (.v 8) (.add (.k 1) (.sub (.v 8) (.v 9)))
-private noncomputable def fr10:FQ.R:=.le (.add (.v 6) (.mul 2 (.v 2))) (.add (.sub (.v 4) (.v 7)) (.v 0))
-private noncomputable def fr11:FQ.R:=.le (.sub (.mul 2 (.v 7)) (.mul 2 (.v 0))) (.v 8)
-private noncomputable def fr12:FQ.R:=.eq (.add (.sub (.v 3) (.v 4)) (.v 7)) (.k 0)
-private noncomputable def fr13:FQ.R:=.le (.k 2) (.v 10)
-private noncomputable def fr14:FQ.R:=.le (.k 0) (.v 10)
-private noncomputable def fr15:FQ.R:=.le (.v 7) (.k 0)
-private noncomputable def fr16:FQ.R:=.le (.add (.add (.v 6) (.v 0)) (.v 2)) (.k 1)
-private noncomputable def fr17:FQ.R:=.le (.mul 2 (.v 2)) (.add (.v 3) (.v 0))
-private noncomputable def fr18:FQ.R:=.le (.v 3) (.sub (.v 8) (.mul 2 (.v 7)))
-private noncomputable def fr19:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 7)
-private noncomputable def fr20:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 0))
-private noncomputable def fr21:FQ.R:=.le (.v 6) (.k 1)
-private noncomputable def fr22:FQ.R:=.le (.mul 2 (.add (.k 0) (.k 1))) (.sub (.v 4) (.v 6))
-private noncomputable def fr23:FQ.R:=.le (.v 2) (.k 1)
-private noncomputable def fr24:FQ.R:=.eq (.add (.sub (.v 0) (.v 1)) (.v 3)) (.k 0)
-private noncomputable def fr25:FQ.R:=.le (.add (.sub (.v 4) (.mul 2 (.v 3))) (.k 1)) (.v 0)
-private noncomputable def fr26:FQ.R:=.le (.add (.v 1) (.mul 2 (.v 3))) (.mul 2 (.v 4))
-private noncomputable def fr27:FQ.R:=.le (.sub (.v 1) (.v 2)) (.mul 2 (.k 0))
-private noncomputable def fr28:FQ.R:=.le (.k 0) (.v 1)
-private noncomputable def fr29:FQ.R:=.le (.add (.sub (.v 8) (.mul 2 (.v 7))) (.k 1)) (.v 3)
-private noncomputable def fr30:FQ.R:=.le (.v 4) (.k 2)
-private noncomputable def fr31:FQ.R:=.le (.add (.v 4) (.mul 2 (.v 7))) (.mul 2 (.v 8))
-private noncomputable def fr32:FQ.R:=.le (.sub (.v 8) (.v 9)) (.mul 2 (.k 1))
-private noncomputable def fr33:FQ.R:=.le (.add (.k 2) (.k 1)) (.v 4)
-private noncomputable def fr34:FQ.R:=.le (.sub (.v 8) (.v 9)) (.v 8)
-private noncomputable def fr35:FQ.R:=.le (.mul 2 (.add (.k 1) (.k 1))) (.sub (.v 8) (.v 9))
-private noncomputable def fr36:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul 5 (.add (.add (.sub (.mul 8 (.v 3)) (.mul 4 (.v 7))) (.v 8)) (.v 6))) (.mul 42 (.v 0))) (.k 16)) (.mul 15 (.v 8))) (.mul 10 (.add (.sub (.sub (.mul 7 (.v 8)) (.mul 12 (.v 7))) (.mul 4 (.v 4))) (.k 3)))) (.mul 2 (.v 12))
-private noncomputable def fr37:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul 5 (.add (.add (.sub (.mul 8 (.v 3)) (.mul 4 (.v 7))) (.v 8)) (.v 6))) (.mul 42 (.v 0))) (.k 16)) (.mul 15 (.v 8))) (.mul 20 (.add (.sub (.sub (.mul 3 (.v 8)) (.mul 5 (.v 7))) (.mul 2 (.v 4))) (.k 1)))) (.mul 2 (.v 12))
-private noncomputable def fr38:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul 8 (.v 3)) (.mul 4 (.v 7))) (.k 34)) (.mul 31 (.v 0))) (.v 8)) (.v 6)) (.v 12)
-private noncomputable def fr39:FQ.R:=.le (.v 7) (.add (.v 4) (.v 0))
-private noncomputable def fr40:FQ.R:=.le (.k 64) (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7)))
-private noncomputable def fr41:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 7)) (.v 0))
-private noncomputable def fr42:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.k 64))
-private noncomputable def fr43:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 48819126 (.sub (.v 0) (.v 1))) (.mul 46734500 (.v 1))) (.mul (-44578460) (.v 2))) (.mul 18874260 (.v 3))) (.mul 18147647 (.sub (.v 4) (.v 5)))) (.mul (-36484871) (.v 6))) (.mul (-21415515) (.sub (.v 7) (.v 5)))) (.mul 1500000 (.sub (.add (.sub (.v 8) (.v 9)) (.mul 2 (.v 10))) (.mul 2 (.v 5))))) (.mul 5669098 (.v 11))) (.mul 50 (.v 6))) (.mul 334244 (.v 12))) (.mul 100 (.v 10))) (.mul 93800 (.v 13))) (.k 0)
-private noncomputable def fr44:FQ.R:=.le (.neg (.v 0)) (.v 3)
-private noncomputable def fr45:FQ.R:=.le (.k 64) (.v 13)
-private noncomputable def fr46:FQ.R:=.le (.v 2) (.k 0)
-private noncomputable def fr47:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul 64 (.neg (.k 1)))
-private noncomputable def fr48:FQ.R:=.le (.add (.v 6) (.v 5)) (.add (.v 4) (.v 0))
-private noncomputable def fr49:FQ.R:=.le (.v 3) (.k 0)
-private noncomputable def fr50:FQ.R:=.le (.v 0) (.k 0)
-private noncomputable def fr51:FQ.R:=.le (.mul 64 (.add (.neg (.k 1)) (.k 1))) (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7)))
-private noncomputable def fr52:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 0)
-private noncomputable def fr53:FQ.R:=.le (.add (.v 0) (.v 2)) (.k 1)
-private noncomputable def fr54:FQ.R:=.le (.add (.sub (.mul 4 (.v 2)) (.mul 3 (.v 0))) (.v 1)) (.sub (.mul 2 (.v 3)) (.v 6))
-private noncomputable def fr55:FQ.R:=.le (.v 5) (.v 4)
-private noncomputable def fr56:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 5)
-private noncomputable def fr57:FQ.R:=.le (.v 3) (.neg (.k 1))
-private noncomputable def fr58:FQ.R:=.le (.mul 64 (.add (.neg (.k 1)) (.k 1))) (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 6)))
-private noncomputable def fr59:FQ.R:=.le (.mul 2 (.v 5)) (.v 10)
-private noncomputable def fr60:FQ.R:=.le (.add (.neg (.k 1)) (.k 1)) (.v 3)
-private noncomputable def fr61:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul 64 (.k 0))
-private noncomputable def fr62:FQ.R:=.le (.add (.v 0) (.v 1)) (.k 1)
-private noncomputable def fr63:FQ.R:=.le (.v 4) (.add (.v 3) (.v 0))
-private noncomputable def fr64:FQ.R:=.le (.mul 64 (.add (.k 0) (.k 1))) (.mul 2 (.add (.sub (.v 2) (.v 3)) (.v 4)))
-private noncomputable def fr65:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 3)
-private noncomputable def fr66:FQ.R:=.le (.v 2) (.k 2)
-private noncomputable def fr67:FQ.R:=.le (.v 3) (.k 1)
-private noncomputable def fr68:FQ.R:=.le (.v 7) (.k 3)
-private noncomputable def fr69:FQ.R:=.le (.add (.k 3) (.k 1)) (.v 7)
-private noncomputable def fr70:FQ.R:=.le (.v 4) (.k 3)
-private noncomputable def fr71:FQ.R:=.le (.add (.k 3) (.k 1)) (.v 4)
-private noncomputable def fr72:FQ.R:=.le (.add (.k 1) (.k 1)) (.v 3)
-private noncomputable def fr73:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 1))
-private noncomputable def fr74:FQ.R:=.le (.v 3) (.k 2)
-private noncomputable def fr75:FQ.R:=.le (.mul 2 (.add (.k 1) (.k 1))) (.sub (.v 4) (.v 6))
-private noncomputable def fr76:FQ.R:=.eq (.v 2) (.k 1)
-private noncomputable def fr77:FQ.R:=.le (.k 1) (.v 4)
-private noncomputable def fr78:FQ.R:=.le (.k 4) (.sub (.mul 2 (.v 3)) (.v 7))
-private noncomputable def fr79:FQ.R:=.le (.v 7) (.neg (.k 1))
-private noncomputable def fr80:FQ.R:=.le (.k 4) (.sub (.mul 2 (.v 0)) (.v 3))
-private noncomputable def fr81:FQ.R:=.le (.mul 2 (.add (.sub (.v 0) (.v 1)) (.v 3))) (.mul 64 (.k 0))
-private noncomputable def fr82:FQ.R:=.eq (.v 1) (.k 1)
-private noncomputable def fr83:FQ.R:=.le (.add (.k 2) (.k 1)) (.v 3)
-private noncomputable def fr84:FQ.R:=.le (.add (.v 2) (.mul 3 (.v 5))) (.v 8)
-private noncomputable def fr85:FQ.R:=.le (.sub (.mul 5 (.sub (.sub (.sub (.mul 8 (.v 3)) (.mul 4 (.v 7))) (.k 34)) (.mul 31 (.v 0)))) (.mul 40 (.v 4))) (.mul 3 (.add (.add (.v 12) (.mul 8 (.v 10))) (.mul 4 (.v 5))))
-private noncomputable def fr86:FQ.R:=.le (.mul 64 (.add (.k 0) (.k 1))) (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7)))
-private noncomputable def fr87:FQ.R:=.le (.v 2) (.k 3)
-private noncomputable def fr88:FQ.R:=.le (.add (.k 3) (.k 1)) (.v 3)
-private noncomputable def fr89:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 6)
-private noncomputable def fr90:FQ.R:=.le (.v 3) (.k 4)
-private noncomputable def fr91:FQ.R:=.le (.add (.k 4) (.k 1)) (.v 3)
-private noncomputable def fr92:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 2))
-private noncomputable def fr93:FQ.R:=.le (.mul 2 (.add (.k 2) (.k 1))) (.sub (.v 4) (.v 6))
-private noncomputable def fr94:FQ.R:=.le (.k 0) (.v 6)
-private noncomputable def fr95:FQ.R:=.le (.add (.sub (.mul 4 (.v 2)) (.mul 3 (.v 0))) (.v 1)) (.sub (.mul 2 (.v 3)) (.v 5))
-private noncomputable def fr96:FQ.R:=.le (.k 64) (.v 7)
-private noncomputable def fr97:FQ.R:=.eq (.v 5) (.sub (.add (.mul 2 (.v 7)) (.v 6)) (.v 4))
-private noncomputable def fr98:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 5))) (.mul 64 (.k 2))
-private noncomputable def fr99:FQ.R:=.le (.v 4) (.k 50)
-private noncomputable def fr100:FQ.R:=.le (.v 5) (.k 1)
-private noncomputable def fr101:FQ.R:=.le (.k 0) (.v 7)
-private noncomputable def fr102:FQ.R:=.le (.k 64) (.v 8)
-private noncomputable def fr103:FQ.R:=.le (.add (.v 5) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul 2 (.v 3)) (.v 6)) (.mul 3 (.v 0))) (.mul 4 (.v 2))) (.v 1)) (.v 7)) (.v 0))
-private noncomputable def fr104:FQ.R:=.eq (.v 6) (.sub (.add (.mul 2 (.v 8)) (.v 7)) (.v 4))
-private noncomputable def fr105:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 6))) (.mul 64 (.k 2))
-private noncomputable def fr106:FQ.R:=.le (.sub (.v 4) (.v 5)) (.mul 2 (.k 25))
-private noncomputable def fr107:FQ.R:=.le (.sub (.v 13) (.k 64)) (.v 11)
-private noncomputable def fr108:FQ.R:=.eq (.v 7) (.sub (.add (.mul 2 (.v 13)) (.v 8)) (.v 4))
-private noncomputable def fr109:FQ.R:=.le (.v 7) (.k 77)
-private noncomputable def fr110:FQ.R:=.le (.mul 2 (.add (.k 25) (.k 1))) (.sub (.v 4) (.v 6))
-private noncomputable def fr111:FQ.R:=.le (.add (.v 6) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul 2 (.v 3)) (.v 7)) (.mul 3 (.v 0))) (.mul 4 (.v 2))) (.v 1)) (.v 8)) (.v 0))
-private noncomputable def fr112:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul 64 (.k 1))
-private noncomputable def fr113:FQ.R:=.le (.add (.k 50) (.k 1)) (.v 4)
-private noncomputable def fr114:FQ.R:=.le (.mul 64 (.add (.k 1) (.k 1))) (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7)))
-private noncomputable def fr115:FQ.R:=.le (.add (.sub (.mul 4 (.v 2)) (.mul 3 (.v 0))) (.v 1)) (.sub (.mul 2 (.v 3)) (.v 4))
-private noncomputable def fr116:FQ.R:=.le (.add (.k 77) (.k 1)) (.v 4)
-private noncomputable def fr117:FQ.R:=.le (.v 3) (.k 37)
-private noncomputable def fr118:FQ.R:=.le (.mul 2 (.add (.sub (.v 0) (.v 1)) (.v 3))) (.mul 64 (.k 2))
-private noncomputable def fr119:FQ.R:=.le (.add (.k 77) (.k 1)) (.v 3)
-private noncomputable def fr120:FQ.R:=.le (.add (.k 37) (.k 1)) (.v 0)
-private noncomputable def fr121:FQ.R:=.le (.sub (.v 1) (.v 2)) (.mul 2 (.k 25))
-private noncomputable def fr122:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul 64 (.k 2))
-private noncomputable def fr123:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 4)) (.mul 2 (.v 13)))) (.add (.mul 3 (.sub (.v 8) (.v 0))) (.v 6))
-private noncomputable def fr124:FQ.R:=.le (.mul 5 (.v 7)) (.add (.add (.sub (.add (.mul 4 (.v 13)) (.mul 4 (.v 4))) (.mul 2 (.v 6))) (.mul 5 (.v 0))) (.k 2))
-private noncomputable def fr125:FQ.R:=.le (.mul 64 (.add (.k 2) (.k 1))) (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7)))
-private noncomputable def fr126:FQ.R:=.eq (.v 13) (.k 64)
-private noncomputable def fr127:FQ.R:=.le (.add (.sub (.mul 5 (.add (.add (.sub (.mul 8 (.v 3)) (.mul 4 (.v 7))) (.v 8)) (.v 6))) (.mul 18 (.v 10))) (.mul 10 (.v 5))) (.v 12)
-private noncomputable def fr128:FQ.R:=.le (.k 0) (.v 4)
-private noncomputable def fr129:FQ.R:=.le (.k 64) (.v 5)
-private noncomputable def fr130:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 2)) (.mul 2 (.v 5)))) (.add (.mul 3 (.sub (.v 4) (.v 0))) (.v 3))
-private noncomputable def fr131:FQ.R:=.le (.sub (.v 2) (.v 3)) (.mul 2 (.k 20))
-private noncomputable def fr132:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 2 (.v 4)) (.v 7)) (.v 6)) (.v 8))
-private noncomputable def fr133:FQ.R:=.le (.sub (.add (.mul 3 (.v 6)) (.v 2)) (.mul 2 (.v 0))) (.sub (.add (.add (.sub (.mul 2 (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 8))
-private noncomputable def fr134:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul 5 (.add (.add (.sub (.mul 8 (.v 3)) (.mul 4 (.v 7))) (.v 8)) (.v 6))) (.mul 15 (.v 6))) (.mul 42 (.v 0))) (.k 31)) (.mul 15 (.v 8))) (.mul 20 (.sub (.add (.add (.sub (.mul 2 (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 8)))) (.mul 2 (.v 12))
-private noncomputable def fr135:FQ.R:=.le (.mul 2 (.add (.k 20) (.k 1))) (.sub (.v 4) (.v 6))
-private noncomputable def fr136:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 3)) (.mul 2 (.v 7)))) (.add (.mul 3 (.sub (.v 6) (.v 0))) (.v 4))
-private noncomputable def fr137:FQ.R:=.eq (.v 5) (.sub (.add (.mul 2 (.v 7)) (.v 6)) (.v 3))
-private noncomputable def fr138:FQ.R:=.le (.v 5) (.sub (.add (.mul 2 (.v 3)) (.v 0)) (.mul 4 (.v 1)))
-private noncomputable def fr139:FQ.R:=.le (.mul 64 (.add (.k 2) (.k 1))) (.mul 2 (.add (.sub (.v 2) (.v 3)) (.v 5)))
-private noncomputable def fr140:FQ.R:=.eq (.v 7) (.k 64)
-private noncomputable def fr141:FQ.R:=.le (.k 2) (.sub (.add (.mul 3 (.v 4)) (.v 1)) (.mul 2 (.v 0)))
-private noncomputable def fr142:FQ.R:=.le (.sub (.v 3) (.v 4)) (.mul 2 (.k 21))
-private noncomputable def fr143:FQ.R:=.le (.v 2) (.k 53)
-private noncomputable def fr144:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul 5 (.add (.add (.sub (.mul 8 (.v 3)) (.mul 4 (.v 7))) (.v 8)) (.v 6))) (.mul 15 (.v 6))) (.mul 42 (.v 0))) (.k 31)) (.mul 15 (.v 8))) (.mul 20 (.sub (.add (.mul 3 (.v 6)) (.v 2)) (.mul 2 (.v 0))))) (.mul 2 (.v 12))
-private noncomputable def fr145:FQ.R:=.le (.v 1) (.k 0)
-private noncomputable def fr146:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 21))
-private noncomputable def fr147:FQ.R:=.le (.add (.k 53) (.k 1)) (.v 3)
-private noncomputable def fr148:FQ.R:=.le (.v 6) (.add (.k 1) (.sub (.v 6) (.v 7)))
-private noncomputable def fr149:FQ.R:=.eq (.v 5) (.sub (.add (.mul 2 (.v 9)) (.v 6)) (.v 3))
-private noncomputable def fr150:FQ.R:=.le (.mul 5 (.v 5)) (.add (.add (.sub (.add (.mul 4 (.v 9)) (.mul 4 (.v 3))) (.mul 2 (.v 4))) (.mul 5 (.v 0))) (.k 2))
-private noncomputable def fr151:FQ.R:=.eq (.v 9) (.k 64)
-private noncomputable def fr152:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul 5 (.add (.add (.sub (.mul 8 (.v 2)) (.mul 4 (.v 5))) (.v 6)) (.v 4))) (.mul 15 (.v 4))) (.mul 42 (.v 0))) (.k 31)) (.mul 15 (.v 6))) (.mul 20 (.sub (.add (.mul 3 (.v 4)) (.v 1)) (.mul 2 (.v 0))))) (.mul 2 (.v 8))
-private noncomputable def fr153:FQ.R:=.le (.mul 2 (.add (.k 21) (.k 1))) (.sub (.v 3) (.v 4))
-private noncomputable def fr154:FQ.R:=.le (.v 8) (.k 147)
-private noncomputable def fr155:FQ.R:=.le (.sub (.v 6) (.v 7)) (.mul 2 (.k 1))
-private noncomputable def fr156:FQ.R:=.eq (.v 5) (.sub (.add (.mul 2 (.v 8)) (.v 6)) (.v 3))
-private noncomputable def fr157:FQ.R:=.le (.mul 5 (.v 5)) (.add (.add (.sub (.add (.mul 4 (.v 8)) (.mul 4 (.v 3))) (.mul 2 (.v 4))) (.mul 5 (.v 0))) (.k 2))
-private noncomputable def fr158:FQ.R:=.eq (.v 8) (.k 64)
-private noncomputable def fr159:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul 5 (.add (.add (.sub (.mul 8 (.v 2)) (.mul 4 (.v 5))) (.v 6)) (.v 4))) (.mul 15 (.v 4))) (.mul 42 (.v 0))) (.k 31)) (.mul 15 (.v 6))) (.mul 20 (.sub (.add (.mul 3 (.v 4)) (.v 1)) (.mul 2 (.v 0))))) (.mul 2 (.v 7))
-private noncomputable def fr160:FQ.R:=.le (.v 7) (.k 147)
-private noncomputable def fr161:FQ.R:=.le (.v 6) (.k 4)
-private noncomputable def fr162:FQ.R:=.le (.k 64) (.v 6)
-private noncomputable def fr163:FQ.R:=.eq (.v 4) (.sub (.add (.mul 2 (.v 6)) (.v 5)) (.v 2))
-private noncomputable def fr164:FQ.R:=.le (.mul 5 (.v 4)) (.add (.add (.sub (.add (.mul 4 (.v 6)) (.mul 4 (.v 2))) (.mul 2 (.v 3))) (.mul 5 (.v 0))) (.k 2))
-private noncomputable def fr165:FQ.R:=.le (.k 2) (.sub (.add (.mul 3 (.v 3)) (.v 1)) (.mul 2 (.v 0)))
-private noncomputable def fr166:FQ.R:=.le (.add (.k 4) (.k 1)) (.v 5)
-private noncomputable def fr167:FQ.R:=.le (.v 2) (.k 45)
-private noncomputable def fr168:FQ.R:=.le (.v 1) (.k 1)
-private noncomputable def fr169:FQ.R:=.le (.add (.k 45) (.k 1)) (.v 0)
-private noncomputable def fr170:FQ.R:=.le (.sub (.v 0) (.v 1)) (.mul 2 (.k 22))
-private noncomputable def fr171:FQ.R:=.le (.mul 2 (.add (.k 22) (.k 1))) (.sub (.v 3) (.v 4))
-private noncomputable def fr172:FQ.R:=.le (.v 8) (.k 121)
-private noncomputable def fr173:FQ.R:=.le (.sub (.v 6) (.v 7)) (.mul 2 (.k 3))
-private noncomputable def fr174:FQ.R:=.le (.v 7) (.k 121)
-private noncomputable def fr175:FQ.R:=.le (.v 2) (.k 54)
-private noncomputable def fr176:FQ.R:=.le (.add (.k 54) (.k 1)) (.v 3)
-private noncomputable def fr177:FQ.R:=.le (.k 2) (.sub (.add (.mul 3 (.v 6)) (.v 2)) (.mul 2 (.v 0)))
-private noncomputable def fr178:FQ.R:=.le (.mul 2 (.add (.k 22) (.k 1))) (.sub (.v 4) (.v 6))
-private noncomputable def fr179:FQ.R:=.le (.sub (.v 8) (.v 9)) (.mul 2 (.k 3))
-private noncomputable def fr180:FQ.R:=.le (.sub (.v 6) (.v 7)) (.v 6)
-private noncomputable def fr181:FQ.R:=.le (.mul 2 (.add (.k 3) (.k 1))) (.sub (.v 6) (.v 7))
-private noncomputable def fr182:FQ.R:=.le (.add (.k 121) (.k 1)) (.v 12)
-private noncomputable def fr183:FQ.R:=.le (.mul 2 (.add (.k 21) (.k 1))) (.sub (.v 4) (.v 6))
-private noncomputable def fr184:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 3)) (.mul 2 (.v 8)))) (.add (.mul 3 (.sub (.v 6) (.v 0))) (.v 4))
-private noncomputable def fr185:FQ.R:=.le (.mul 2 (.add (.k 1) (.k 1))) (.sub (.v 6) (.v 7))
-private noncomputable def fr186:FQ.R:=.le (.v 4) (.k 1)
-private noncomputable def fr187:FQ.R:=.le (.add (.k 53) (.k 1)) (.v 2)
-private noncomputable def fr188:FQ.R:=.le (.v 7) (.k 154)
-private noncomputable def fr189:FQ.R:=.le (.sub (.v 4) (.v 5)) (.v 4)
-private noncomputable def fr190:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 2)) (.mul 2 (.v 6)))) (.add (.mul 3 (.sub (.v 4) (.v 0))) (.v 3))
-private noncomputable def fr191:FQ.R:=.le (.mul 2 (.add (.k 21) (.k 1))) (.sub (.v 2) (.v 3))
-private noncomputable def fr192:FQ.R:=.le (.mul 2 (.add (.k 1) (.k 1))) (.sub (.v 4) (.v 5))
-private noncomputable def fr193:FQ.R:=.le (.v 2) (.k 44)
-private noncomputable def fr194:FQ.R:=.le (.v 8) (.k 4)
-private noncomputable def fr195:FQ.R:=.le (.add (.k 154) (.k 1)) (.v 12)
-private noncomputable def fr196:FQ.R:=.le (.add (.k 44) (.k 1)) (.v 4)
-private noncomputable def fr197:FQ.R:=.le (.add (.k 147) (.k 1)) (.v 12)
-private noncomputable def fr198:FQ.R:=.le (.k 2) (.sub (.add (.mul 3 (.v 2)) (.v 1)) (.mul 2 (.v 0)))
-private noncomputable def fr199:FQ.R:=.le (.k 2) (.sub (.add (.mul 3 (.v 3)) (.v 2)) (.mul 2 (.v 0)))
-private noncomputable def fr200:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 1)
-private noncomputable def fr201:FQ.R:=.le (.sub (.sub (.add (.mul 5 (.add (.add (.sub (.mul 8 (.v 3)) (.mul 4 (.v 7))) (.v 8)) (.v 6))) (.mul 35 (.v 6))) (.k 25)) (.mul 21 (.v 0))) (.v 12)
-private noncomputable def fr202:FQ.R:=.eq (.v 13) (.mul 2 (.k 64))
-private noncomputable def fr203:FQ.R:=.eq (.v 11) (.v 13)
-private noncomputable def fr204:FQ.R:=.eq (.v 5) (.mul 3 (.k 64))
-private noncomputable def fr205:FQ.R:=.le (.sub (.v 2) (.v 3)) (.mul 2 (.k 63))
-private noncomputable def fr206:FQ.R:=.le (.k 0) (.v 8)
-private noncomputable def fr207:FQ.R:=.eq (.v 13) (.mul 3 (.k 64))
-private noncomputable def fr208:FQ.R:=.le (.mul 2 (.v 13)) (.mul 3 (.v 11))
-private noncomputable def fr209:FQ.R:=.le (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul 64 (.k 7))
-private noncomputable def fr210:FQ.R:=.le (.v 7) (.k 256)
-private noncomputable def fr211:FQ.R:=.le (.mul 2 (.add (.k 63) (.k 1))) (.sub (.v 4) (.v 6))
-private noncomputable def fr212:FQ.R:=.le (.mul 64 (.add (.k 7) (.k 1))) (.mul 2 (.add (.sub (.v 3) (.v 4)) (.v 7)))
-private noncomputable def fr213:FQ.R:=.le (.v 5) (.add (.k 1) (.sub (.v 5) (.v 6)))
-private noncomputable def fr214:FQ.R:=.le (.add (.v 0) (.v 1)) (.v 3)
-private noncomputable def fr215:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 2)) (.mul 2 (.v 7)))) (.add (.mul 3 (.sub (.v 5) (.v 0))) (.v 3))
-private noncomputable def fr216:FQ.R:=.eq (.v 4) (.sub (.add (.mul 2 (.v 7)) (.v 5)) (.v 2))
-private noncomputable def fr217:FQ.R:=.eq (.v 7) (.mul 3 (.k 64))
-private noncomputable def fr218:FQ.R:=.le (.add (.k 256) (.k 1)) (.v 4)
-private noncomputable def fr219:FQ.R:=.le (.sub (.v 5) (.v 6)) (.mul 2 (.k 0))
-private noncomputable def fr220:FQ.R:=.le (.v 3) (.k 128)
-private noncomputable def fr221:FQ.R:=.le (.add (.k 256) (.k 1)) (.v 7)
-private noncomputable def fr222:FQ.R:=.le (.mul 2 (.add (.k 0) (.k 1))) (.sub (.v 8) (.v 9))
-private noncomputable def fr223:FQ.R:=.le (.v 7) (.k 257)
-private noncomputable def fr224:FQ.R:=.le (.add (.k 257) (.k 1)) (.v 4)
-private noncomputable def fr225:FQ.R:=.le (.v 3) (.k 127)
-private noncomputable def fr226:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 2)) (.mul 2 (.v 6)))) (.add (.mul 3 (.sub (.v 5) (.v 0))) (.v 3))
-private noncomputable def fr227:FQ.R:=.eq (.v 6) (.mul 3 (.k 64))
-private noncomputable def fr228:FQ.R:=.le (.v 2) (.k 129)
-private noncomputable def fr229:FQ.R:=.le (.add (.k 129) (.k 1)) (.v 0)
-private noncomputable def fr230:FQ.R:=.le (.sub (.v 0) (.v 1)) (.mul 2 (.k 64))
-private noncomputable def fr231:FQ.R:=.le (.mul 2 (.add (.k 64) (.k 1))) (.sub (.v 4) (.v 6))
-private noncomputable def fr232:FQ.R:=.ge (.mul 2 (.sub (.mul 3 (.v 1)) (.mul 2 (.v 6)))) (.add (.mul 3 (.sub (.v 4) (.v 0))) (.v 2))
-private noncomputable def fr233:FQ.R:=.le (.mul 5 (.v 3)) (.add (.add (.sub (.add (.mul 4 (.v 6)) (.mul 4 (.v 1))) (.mul 2 (.v 2))) (.mul 5 (.v 0))) (.k 2))
-private noncomputable def fr234:FQ.R:=.le (.add (.k 256) (.k 1)) (.v 3)
-private noncomputable def fr235:FQ.R:=.le (.sub (.v 1) (.v 2)) (.mul 2 (.k 64))
-private noncomputable def fr236:FQ.R:=.le (.mul 2 (.add (.k 0) (.k 1))) (.sub (.v 4) (.v 5))
-private noncomputable def fr237:FQ.R:=.le (.add (.k 128) (.k 1)) (.v 3)
-private noncomputable def fr238:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 64))
-private noncomputable def fr239:FQ.R:=.le (.v 7) (.k 258)
-private noncomputable def fr240:FQ.R:=.le (.add (.k 258) (.k 1)) (.v 7)
-private noncomputable def fr241:FQ.R:=.le (.mul 4 (.k 64)) (.v 11)
-private noncomputable def fr242:FQ.R:=.eq (.v 8) (.k 1)
-private noncomputable def fr243:FQ.R:=.le (.k 2) (.v 0)
-private noncomputable def fr244:FQ.R:=.le (.v 7) (.sub (.add (.mul 2 (.v 4)) (.v 0)) (.mul 4 (.v 2)))
-private noncomputable def fr245:FQ.R:=.le (.v 4) (.sub (.add (.mul 2 (.v 2)) (.v 0)) (.mul 4 (.v 1)))
-private noncomputable def fr246:FQ.R:=.eq (.v 5) (.k 1)
-private noncomputable def fr247:FQ.R:=.le (.sub (.add (.add (.sub (.mul 2 (.v 2)) (.v 4)) (.k 1)) (.v 3)) (.v 5)) (.sub (.add (.mul 3 (.v 3)) (.v 1)) (.mul 2 (.v 0)))
-private noncomputable def fr248:FQ.R:=.le (.sub (.add (.add (.sub (.mul 2 (.v 2)) (.v 4)) (.k 1)) (.v 3)) (.v 5)) (.k 0)
-private noncomputable def fr249:FQ.R:=.le (.sub (.v 2) (.v 3)) (.mul 2 (.k 64))
-private noncomputable def fr250:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 32504625 (.sub (.v 0) (.v 1))) (.mul 30918210 (.v 1))) (.mul (-29340872) (.v 2))) (.mul 11730924 (.v 3))) (.mul 12382566 (.sub (.v 4) (.v 5)))) (.mul (-24112891) (.v 6))) (.mul (-14303552) (.sub (.v 7) (.v 5)))) (.mul 960668 (.sub (.add (.sub (.v 8) (.v 9)) (.mul 2 (.v 10))) (.mul 2 (.v 5))))) (.mul 4494213 (.v 11))) (.mul 283687 (.v 12))) (.mul 100 (.v 10))) (.k 0)
-private noncomputable def fr251:FQ.R:=.le (.add (.add (.v 6) (.mul 2 (.v 2))) (.mul 2 (.v 5))) (.v 4)
-private noncomputable def fr252:FQ.R:=.le (.v 5) (.add (.v 3) (.v 0))
-private noncomputable def fr253:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 32504625 (.sub (.v 0) (.v 1))) (.mul 30918210 (.v 1))) (.mul (-29340872) (.v 2))) (.mul 11730924 (.v 3))) (.mul 12382566 (.sub (.v 4) (.v 5)))) (.mul (-24112891) (.v 6))) (.mul (-14303552) (.sub (.v 7) (.v 5)))) (.mul 960668 (.sub (.add (.sub (.v 8) (.v 9)) (.mul 2 (.v 10))) (.mul 2 (.v 5))))) (.mul 4494213 (.v 11))) (.mul 30049828 (.v 6))) (.mul 283687 (.v 12))) (.mul 100 (.v 10))) (.mul 50 (.v 13))) (.k 0)
-private noncomputable def fr254:FQ.R:=.le (.mul 2 (.v 5)) (.add (.v 4) (.v 0))
-private noncomputable def fr255:FQ.R:=.le (.v 2) (.k 42)
-private noncomputable def fr256:FQ.R:=.le (.sub (.v 4) (.v 5)) (.mul 2 (.k 21))
-private noncomputable def fr257:FQ.R:=.le (.add (.v 0) (.v 1)) (.v 4)
-private noncomputable def fr258:FQ.R:=.le (.v 2) (.k 52)
-private noncomputable def fr259:FQ.R:=.le (.add (.k 42) (.k 1)) (.v 4)
-private noncomputable def fr260:FQ.R:=.le (.add (.k 52) (.k 1)) (.v 3)
-private noncomputable def fr261:FQ.R:=.le (.sub (.v 10) (.mul 2 (.v 5))) (.mul 4 (.k 5))
-private noncomputable def fr262:FQ.R:=.le (.mul 4 (.add (.k 5) (.k 1))) (.sub (.v 10) (.mul 2 (.v 5)))
-private noncomputable def fr263:FQ.R:=.le (.sub (.v 2) (.v 3)) (.mul 2 (.k 21))
-private noncomputable def fr264:FQ.R:=.eq (.v 5) (.mul 2 (.k 64))
-private noncomputable def fr265:FQ.R:=.le (.mul 4 (.k 64)) (.v 5)
-private noncomputable def fr266:FQ.R:=.le (.add (.k 42) (.k 1)) (.v 2)
-private noncomputable def fr267:FQ.R:=.le (.mul 64 (.add (.k 2) (.k 1))) (.mul 2 (.add (.sub (.v 1) (.v 2)) (.v 4)))
-private noncomputable def fr268:FQ.R:=.eq (.v 6) (.k 64)
-private noncomputable def fr269:FQ.R:=.le (.v 1) (.k 53)
-private noncomputable def fr270:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 25))
-private noncomputable def fr271:FQ.R:=.le (.add (.k 37) (.k 1)) (.v 3)
-private noncomputable def fr272:FQ.R:=.le (.v 3) (.k 38)
-private noncomputable def fr273:FQ.R:=.le (.add (.k 38) (.k 1)) (.v 3)
-private noncomputable def fr274:FQ.R:=.le (.v 5) (.k 0)
-private noncomputable def fr275:FQ.R:=.le (.k 3) (.v 4)
-private noncomputable def fr276:FQ.R:=.le (.k 0) (.v 3)
-private noncomputable def fr277:FQ.R:=.eq (.v 4) (.sub (.add (.mul 2 (.v 9)) (.v 5)) (.v 1))
-private noncomputable def fr278:FQ.R:=.le (.mul 64 (.add (.k 2) (.k 1))) (.mul 2 (.add (.sub (.v 0) (.v 1)) (.v 4)))
-private noncomputable def fr279:FQ.R:=.le (.add (.sub (.mul 5 (.add (.add (.sub (.mul 8 (.v 0)) (.mul 4 (.v 4))) (.v 5)) (.v 3))) (.mul 18 (.v 7))) (.mul 10 (.v 2))) (.v 8)
-private noncomputable def fr280:FQ.R:=.le (.sub (.v 5) (.v 6)) (.mul 2 (.k 1))
-private noncomputable def fr281:FQ.R:=.le (.sub (.v 7) (.mul 2 (.v 2))) (.mul 4 (.k 5))
-private noncomputable def fr282:FQ.R:=.le (.v 8) (.k 53)
-private noncomputable def fr283:FQ.R:=.le (.add (.k 44) (.k 1)) (.v 1)
-private noncomputable def fr284:FQ.R:=.le (.mul 5 (.v 5)) (.add (.add (.sub (.add (.mul 4 (.v 6)) (.mul 4 (.v 3))) (.mul 2 (.v 4))) (.mul 5 (.v 0))) (.k 2))
-private noncomputable def fr285:FQ.R:=.le (.add (.k 44) (.k 1)) (.v 3)
-private noncomputable def fr286:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul 2 (.k 22))
-private noncomputable def fr287:FQ.R:=.le (.v 10) (.k 20)
-private noncomputable def fr288:FQ.R:=.le (.add (.k 20) (.k 1)) (.v 1)
-private noncomputable def fr289:FQ.R:=.le (.sub (.v 1) (.mul 2 (.v 0))) (.mul 4 (.k 5))
-private noncomputable def fr290:FQ.R:=.le (.v 0) (.k 1)
-private noncomputable def fr291:FQ.R:=.le (.sub (.v 1) (.mul 2 (.v 0))) (.mul 4 (.k 4))
-private noncomputable def fr292:FQ.R:=.le (.k 1) (.v 5)
-private noncomputable def fr293:FQ.R:=.le (.mul 4 (.add (.k 4) (.k 1))) (.sub (.v 10) (.mul 2 (.v 5)))
-private noncomputable def fr294:FQ.R:=.le (.v 12) (.k 47)
-private noncomputable def fr295:FQ.R:=.le (.v 8) (.k 6)
-private noncomputable def fr296:FQ.R:=.le (.add (.k 6) (.k 1)) (.v 8)
-private noncomputable def fr297:FQ.R:=.le (.v 7) (.k 88)
-private noncomputable def fr298:FQ.R:=.le (.add (.k 88) (.k 1)) (.v 7)
-private noncomputable def fr299:FQ.R:=.le (.add (.k 20) (.k 1)) (.v 10)
-private noncomputable def fr300:FQ.R:=.le (.v 7) (.k 151)
-private noncomputable def fr301:FQ.R:=.le (.sub (.v 2) (.v 3)) (.mul 2 (.k 22))
-private noncomputable def fr302:FQ.R:=.le (.v 7) (.k 87)
-private noncomputable def fr303:FQ.R:=.le (.v 12) (.k 154)
-private noncomputable def fr304:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 6)
-private noncomputable def fr305:FQ.R:=.le (.mul 5 (.v 4)) (.add (.add (.sub (.add (.mul 4 (.v 5)) (.mul 4 (.v 2))) (.mul 2 (.v 3))) (.mul 5 (.v 0))) (.k 2))
-private noncomputable def fr306:FQ.R:=.eq (.v 5) (.k 64)
-private noncomputable def fr307:FQ.R:=.le (.add (.k 87) (.k 1)) (.v 4)
-private noncomputable def fr308:FQ.R:=.le (.mul 2 (.add (.k 22) (.k 1))) (.sub (.v 2) (.v 3))
-private noncomputable def fr309:FQ.R:=.le (.v 2) (.k 46)
-private noncomputable def fr310:FQ.R:=.le (.add (.k 46) (.k 1)) (.v 4)
-private noncomputable def fr311:FQ.R:=.eq (.v 3) (.sub (.add (.mul 2 (.v 6)) (.v 4)) (.v 1))
-private noncomputable def fr312:FQ.R:=.le (.mul 2 (.add (.k 3) (.k 1))) (.sub (.v 4) (.v 5))
-private noncomputable def fr313:FQ.R:=.le (.sub (.v 1) (.v 2)) (.mul 2 (.k 23))
-private noncomputable def fr314:FQ.R:=.le (.mul 2 (.add (.k 23) (.k 1))) (.sub (.v 3) (.v 4))
-private noncomputable def fr315:FQ.R:=.le (.sub (.v 8) (.v 9)) (.mul 2 (.k 6))
-private noncomputable def fr316:FQ.R:=.le (.sub (.v 5) (.v 6)) (.v 5)
-private noncomputable def fr317:FQ.R:=.le (.mul 5 (.v 4)) (.add (.add (.sub (.add (.mul 4 (.v 7)) (.mul 4 (.v 2))) (.mul 2 (.v 3))) (.mul 5 (.v 0))) (.k 2))
-private noncomputable def fr318:FQ.R:=.le (.mul 2 (.add (.k 6) (.k 1))) (.sub (.v 5) (.v 6))
-private noncomputable def fr319:FQ.R:=.le (.v 2) (.k 50)
-private noncomputable def fr320:FQ.R:=.le (.v 8) (.k 14)
-private noncomputable def fr321:FQ.R:=.le (.mul 2 (.add (.k 6) (.k 1))) (.sub (.v 8) (.v 9))
-private noncomputable def fr322:FQ.R:=.le (.v 12) (.k 69)
-private noncomputable def fr323:FQ.R:=.le (.add (.k 14) (.k 1)) (.v 8)
-private noncomputable def fr324:FQ.R:=.le (.add (.k 69) (.k 1)) (.v 12)
-private noncomputable def fr325:FQ.R:=.le (.sub (.v 8) (.v 9)) (.mul 2 (.k 8))
-private noncomputable def fr326:FQ.R:=.le (.mul 2 (.add (.k 8) (.k 1))) (.sub (.v 8) (.v 9))
-private noncomputable def fr327:FQ.R:=.le (.v 7) (.k 93)
-private noncomputable def fr328:FQ.R:=.le (.add (.k 93) (.k 1)) (.v 7)
-@[reducible] private noncomputable def frc0:List FQ.C:=[⟨[fr50,fr243],[1,1]⟩]
-private theorem frk0:FQ.allOk 1 frc0=true:=by decide +kernel
-@[reducible] private noncomputable def frc1:List FQ.C:=[⟨[fr168,fr169,fr170],[1,1,1]⟩,⟨[fr168,fr229,fr230],[1,1,1]⟩,⟨[fr288,fr50,fr289],[1,2,1]⟩,⟨[fr290,fr288,fr291],[2,1,1]⟩]
-private theorem frk1:FQ.allOk 2 frc1=true:=by decide +kernel
-@[reducible] private noncomputable def frc2:List FQ.C:=[⟨[fr23,fr145,fr198,fr52],[3,1,1,2]⟩,⟨[fr2,fr145,fr198,fr46],[2,1,1,3]⟩]
-private theorem frk2:FQ.allOk 3 frc2=true:=by decide +kernel
-@[reducible] private noncomputable def frc3:List FQ.C:=[⟨[fr23,fr80,fr81,fr60,fr27],[2,1,1,3,2]⟩,⟨[fr23,fr118,fr119,fr120,fr121],[2,1,2,2,2]⟩,⟨[fr67,fr4,fr46,fr199,fr200],[3,2,1,1,2]⟩,⟨[fr2,fr145,fr165,fr308,fr309],[2,1,1,3,3]⟩]
-private theorem frk3:FQ.allOk 4 frc3=true:=by decide +kernel
-@[reducible] private noncomputable def frc4:List FQ.C:=[⟨[fr23,fr24,fr25,fr26,fr27],[1,2,2,1,1]⟩,⟨[fr28,fr62,fr63,fr46,fr64],[2,2,2,2,1]⟩,⟨[fr28,fr62,fr63,fr66,fr64],[2,2,2,2,1]⟩,⟨[fr62,fr63,fr66,fr82,fr64],[2,2,2,(-2),1]⟩,⟨[fr62,fr63,fr87,fr82,fr64],[2,2,2,(-2),1]⟩,⟨[fr3,fr53,fr28,fr115,fr116,fr117],[7,3,1,1,1,2]⟩,⟨[fr3,fr28,fr115,fr218,fr220,fr50],[4,1,1,1,2,3]⟩,⟨[fr3,fr53,fr28,fr115,fr224,fr225],[7,3,1,1,1,2]⟩]
-private theorem frk4:FQ.allOk 5 frc4=true:=by decide +kernel
-@[reducible] private noncomputable def frc5:List FQ.C:=[⟨[fr67,fr28,fr62,fr128,fr129,fr130,fr131],[5,3,3,3,4,1,6]⟩,⟨[fr67,fr28,fr62,fr128,fr130,fr204,fr205],[5,3,3,3,1,(-4),6]⟩,⟨[fr67,fr2,fr245,fr82,fr246,fr247],[2,1,1,(-3),1,1]⟩,⟨[fr214,fr245,fr82,fr246,fr248],[1,1,(-5),1,1]⟩,⟨[fr28,fr62,fr128,fr129,fr214,fr130,fr255],[3,2,3,4,1,1,6]⟩,⟨[fr67,fr28,fr62,fr128,fr130,fr263,fr264],[5,3,3,3,1,6,(-4)]⟩,⟨[fr67,fr28,fr62,fr128,fr130,fr263,fr204],[5,3,3,3,1,6,(-4)]⟩,⟨[fr67,fr28,fr62,fr128,fr130,fr263,fr265],[5,3,3,3,1,6,4]⟩,⟨[fr28,fr129,fr214,fr130,fr191,fr275,fr193],[3,4,3,1,2,3,8]⟩,⟨[fr67,fr305,fr306,fr145,fr165,fr301,fr307],[19,2,8,5,5,8,10]⟩]
-private theorem frk5:FQ.allOk 6 frc5=true:=by decide +kernel
-@[reducible] private noncomputable def frc6:List FQ.C:=[⟨[fr3,fr53,fr28,fr54,fr55,fr56,fr57,fr58],[14,4,2,2,2,2,6,1]⟩,⟨[fr162,fr163,fr164,fr145,fr165,fr50,fr166,fr167],[18,(-15),3,2,2,11,15,27]⟩,⟨[fr189,fr162,fr190,fr145,fr165,fr191,fr192,fr193],[6,8,2,3,3,7,6,19]⟩,⟨[fr28,fr62,fr214,fr226,fr163,fr227,fr224,fr228],[3,2,1,1,3,2,3,3]⟩,⟨[fr23,fr189,fr232,fr233,fr234,fr235,fr236,fr50],[7,3,1,1,5,10,3,8]⟩,⟨[fr67,fr62,fr163,fr245,fr82,fr246,fr227,fr249],[3,1,(-1),1,(-5),(-1),(-2),3]⟩,⟨[fr226,fr163,fr263,fr266,fr267,fr268,fr50,fr269],[2,6,2,2,3,4,6,6]⟩,⟨[fr28,fr62,fr162,fr214,fr226,fr163,fr263,fr248],[6,4,2,2,2,3,3,3]⟩,⟨[fr67,fr62,fr162,fr163,fr245,fr263,fr82,fr246],[3,1,2,(-1),1,3,(-5),(-1)]⟩,⟨[fr28,fr189,fr162,fr214,fr190,fr191,fr192,fr193],[3,3,4,3,1,2,3,8]⟩,⟨[fr28,fr62,fr257,fr284,fr268,fr139,fr285,fr258],[10,6,4,2,8,5,2,10]⟩,⟨[fr28,fr62,fr257,fr284,fr268,fr139,fr171,fr143],[10,4,6,2,8,5,2,10]⟩,⟨[fr186,fr284,fr153,fr268,fr139,fr145,fr141,fr143],[9,2,2,8,5,5,5,10]⟩,⟨[fr67,fr162,fr163,fr164,fr145,fr165,fr301,fr166],[29,12,(-10),2,5,5,18,10]⟩,⟨[fr23,fr189,fr162,fr311,fr233,fr312,fr313,fr50],[7,5,6,(-5),1,5,9,5]⟩,⟨[fr186,fr284,fr268,fr139,fr145,fr141,fr314,fr175],[9,2,8,5,5,5,2,10]⟩]
-private theorem frk6:FQ.allOk 7 frc6=true:=by decide +kernel
-@[reducible] private noncomputable def frc7:List FQ.C:=[⟨[fr3,fr53,fr94,fr28,fr95,fr96,fr97,fr98,fr99],[7,3,3,1,1,6,(-3),1,5]⟩,⟨[fr136,fr137,fr138,fr139,fr140,fr141,fr50,fr142,fr143],[13,39,1,20,26,4,32,1,40]⟩,⟨[fr28,fr62,fr213,fr214,fr215,fr216,fr217,fr218,fr219],[3,2,3,1,1,6,8,6,3]⟩,⟨[fr28,fr62,fr257,fr136,fr137,fr139,fr140,fr258],[6,4,2,2,6,3,4,6]⟩,⟨[fr67,fr316,fr96,fr216,fr317,fr145,fr165,fr318,fr319],[11,10,12,(-10),2,5,5,10,18]⟩]
-private theorem frk7:FQ.allOk 8 frc7=true:=by decide +kernel
-@[reducible] private noncomputable def frc8:List FQ.C:=[⟨[fr100,fr3,fr101,fr28,fr102,fr103,fr104,fr105,fr50,fr106],[4,4,2,2,6,1,(-3),1,4,5]⟩,⟨[fr156,fr157,fr145,fr139,fr158,fr159,fr50,fr153,fr160,fr161],[120,60,140,140,480,7,314,160,14,190]⟩,⟨[fr156,fr157,fr145,fr139,fr158,fr141,fr159,fr50,fr174,fr175],[(-30),120,100,255,420,40,3,526,6,390]⟩,⟨[fr180,fr156,fr157,fr145,fr139,fr158,fr141,fr50,fr181,fr175],[6,(-6),12,8,27,36,8,44,6,54]⟩,⟨[fr180,fr184,fr157,fr145,fr139,fr158,fr141,fr50,fr185,fr143],[9,3,18,13,45,60,13,73,9,90]⟩,⟨[fr186,fr156,fr145,fr158,fr159,fr50,fr153,fr187,fr161,fr188],[20,20,20,40,1,2,20,40,30,2]⟩,⟨[fr100,fr3,fr53,fr101,fr28,fr54,fr102,fr104,fr256,fr105],[5,7,3,3,1,1,6,(-3),5,1]⟩,⟨[fr100,fr3,fr101,fr28,fr102,fr103,fr104,fr105,fr106,fr50],[4,4,2,2,6,1,(-3),1,5,4]⟩,⟨[fr28,fr148,fr257,fr184,fr156,fr153,fr158,fr139,fr155,fr143],[3,1,3,1,4,2,4,2,1,4]⟩,⟨[fr186,fr156,fr153,fr158,fr145,fr141,fr159,fr187,fr300,fr161],[23,20,20,40,21,1,1,40,2,30]⟩]
-private theorem frk8:FQ.allOk 9 frc8=true:=by decide +kernel
-@[reducible] private noncomputable def frc9:List FQ.C:=[⟨[fr148,fr149,fr150,fr145,fr139,fr151,fr141,fr152,fr153,fr154,fr155],[1460,1170,114,894,580,2796,314,29,1874,58,1460]⟩,⟨[fr148,fr149,fr150,fr145,fr139,fr151,fr152,fr50,fr171,fr172,fr173],[190,120,60,140,140,480,7,314,160,14,190]⟩,⟨[fr276,fr23,fr213,fr277,fr151,fr278,fr279,fr280,fr281,fr282,fr283],[5,26,55,60,120,20,1,55,18,1,100]⟩]
-private theorem frk9:FQ.allOk 10 frc9=true:=by decide +kernel
-@[reducible] private noncomputable def frc10:List FQ.C:=[⟨[fr0,fr1,fr2,fr3,fr4,fr5,fr6,fr7,fr8,fr9,fr10,fr11,fr12,fr13],[1,5669098,6713243,29465354,1816108,268518,334244,267868,325,1499675,36484871,1499675,(-18337224),3000100]⟩,⟨[fr0,fr1,fr2,fr3,fr4,fr5,fr6,fr14,fr7,fr8,fr10,fr12,fr15],[1,5669098,9712593,29465354,1816108,268518,334244,3000100,267868,1500000,36484871,(-18337224),2999350]⟩,⟨[fr0,fr1,fr3,fr5,fr6,fr14,fr7,fr9,fr16,fr10,fr17,fr18,fr19,fr20],[1,5669098,103902212,2084626,334244,3000100,267868,1500000,18337224,44697464,16205008,1500000,28366575,26549817]⟩,⟨[fr0,fr1,fr21,fr2,fr3,fr5,fr6,fr14,fr7,fr9,fr10,fr12,fr18,fr22],[1,5669098,2132216,10029351,28831838,2084626,334244,3000100,267868,1500000,32535897,(-16205008),1500000,1816758]⟩,⟨[fr0,fr1,fr2,fr28,fr5,fr6,fr14,fr7,fr9,fr11,fr12,fr29,fr30,fr22],[1,5669098,4673421,9059989,11144615,334244,3000100,267868,1500000,5355930,7270900,3855930,25608124,36484871]⟩,⟨[fr0,fr1,fr2,fr4,fr5,fr6,fr14,fr7,fr9,fr16,fr12,fr31,fr32,fr33],[8,45352784,633380612,489830,16187178,2673952,24000800,2142944,273756666,291878968,(-118619724),136878333,261756666,400679233]⟩,⟨[fr0,fr1,fr21,fr3,fr28,fr5,fr6,fr14,fr7,fr34,fr11,fr12,fr29,fr35],[1,5669098,36484871,12406652,12161652,14246278,334244,3000100,267868,5489205,3040146,18147647,8529351,6989205]⟩,⟨[fr0,fr1,fr2,fr4,fr5,fr6,fr14,fr7,fr9,fr16,fr11,fr12,fr32,fr33],[8,45352784,359623946,489830,16187178,2673952,24000800,2142944,136878333,291878968,136878333,(-118619724),124878333,263800900]⟩,⟨[fr0,fr1,fr21,fr2,fr3,fr28,fr5,fr6,fr14,fr7,fr10,fr12,fr35],[1,5669098,5998700,8529351,29465354,1183242,3267868,334244,3000100,267868,30486171,(-12338524),1500000]⟩,⟨[fr0,fr1,fr3,fr4,fr6,fr14,fr7,fr9,fr10,fr11,fr29,fr31,fr36,fr30],[174,986423052,4827286648,362724924,35599172,522017400,46609032,261000000,6291969344,683044346,3735306920,1205445607,11279642,1477647479]⟩,⟨[fr0,fr1,fr2,fr28,fr5,fr14,fr7,fr9,fr16,fr11,fr12,fr36,fr32,fr33],[8,45352784,377494464,1181390,17858398,24000800,2142944,201220303,285194088,94262223,(-168756324),1336976,189220303,367416540]⟩,⟨[fr0,fr1,fr21,fr3,fr28,fr5,fr14,fr7,fr9,fr16,fr10,fr12,fr29,fr37],[1,5669098,673317,37811227,1525682,3610308,3000100,267868,1500000,2003433,32972511,(-8139984),10198540,167122]⟩,⟨[fr0,fr1,fr3,fr4,fr5,fr14,fr38,fr7,fr9,fr16,fr10,fr11,fr39,fr40],[1,5669098,24476807,1148270,936356,3000100,334244,267868,1500000,6991411,29159216,1834244,8663931,9837750]⟩,⟨[fr0,fr1,fr21,fr3,fr28,fr5,fr6,fr14,fr7,fr8,fr16,fr41,fr42],[2,11338196,69704330,21547892,22690598,26859850,668488,6000200,535736,3000000,3265412,20324114,18147647]⟩,⟨[fr250,fr1,fr2,fr3,fr4,fr5,fr6,fr8,fr9,fr251,fr10,fr11,fr12,fr13],[4,17976852,19536134,75544432,6344462,1198,1134748,949,3841723,700,96450864,3841723,(-46921300),7685744]⟩,⟨[fr250,fr1,fr2,fr3,fr4,fr5,fr6,fr14,fr59,fr8,fr10,fr12,fr15],[2,8988426,13609440,37772216,3172231,599,567374,3842522,350,1921336,48225782,(-23460650),3841373]⟩,⟨[fr250,fr1,fr3,fr5,fr6,fr14,fr59,fr9,fr16,fr10,fr17,fr18,fr19,fr20],[1,4494213,67686523,1586415,283687,1921261,175,960668,11730325,29956943,9518762,960668,19161142,17574377]⟩,⟨[fr250,fr1,fr21,fr2,fr3,fr5,fr6,fr14,fr59,fr9,fr10,fr12,fr18,fr22],[1,4494213,2211563,7430817,17633914,1586415,283687,1921261,175,960668,20314563,(-9518762),960668,1586765]⟩,⟨[fr250,fr1,fr2,fr28,fr5,fr6,fr14,fr59,fr9,fr16,fr11,fr12,fr22,fr32],[12,53930556,195000484,39645962,58682942,3404244,23055132,2100,68182443,117358696,68182443,(-23405204),171995996,56654427]⟩,⟨[fr250,fr1,fr21,fr2,fr3,fr28,fr5,fr6,fr14,fr59,fr12,fr22,fr35],[3,13482639,52067155,19410447,16115288,21275231,26034476,851061,5763783,525,16876180,20271518,2882004]⟩,⟨[fr250,fr1,fr2,fr5,fr6,fr14,fr59,fr9,fr16,fr10,fr11,fr12,fr22,fr32],[4,17976852,38569520,6345660,1134748,7685044,700,22727481,12688924,39645962,22727481,(-34232376),44116678,18884809]⟩,⟨[fr250,fr1,fr21,fr2,fr3,fr28,fr5,fr6,fr14,fr59,fr10,fr12,fr35],[1,4494213,3841373,6470149,18886108,334571,1920986,283687,1921261,175,20271518,(-7888952),960668]⟩,⟨[fr250,fr1,fr3,fr4,fr6,fr14,fr59,fr9,fr10,fr11,fr29,fr31,fr36,fr30],[87,390996531,1594152320,138018105,14913799,167149707,15225,83578116,2073404092,205686904,1215929788,351571100,4883485,449210350]⟩,⟨[fr250,fr1,fr2,fr4,fr5,fr14,fr59,fr9,fr16,fr11,fr12,fr36,fr32,fr33],[16,71907408,517198242,1633846,23748794,30740176,2800,286127417,374458776,104567737,(-230977036),2269496,270756729,519877932]⟩,⟨[fr250,fr1,fr3,fr28,fr5,fr6,fr14,fr59,fr9,fr16,fr10,fr12,fr29,fr37],[47,211228011,1223835669,54799045,129360550,395589,90299267,8225,45151396,116508801,984452826,(-143718224),407668104,6468850]⟩,⟨[fr250,fr1,fr3,fr4,fr5,fr14,fr38,fr59,fr9,fr16,fr10,fr11,fr39,fr40],[1,4494213,13837849,1019391,567024,1921261,283687,175,960668,6747783,17081421,1244355,8167517,6433186]⟩,⟨[fr250,fr1,fr21,fr3,fr44,fr28,fr5,fr6,fr14,fr252,fr8,fr41,fr42],[1,4494213,24112891,4223668,860721,6804720,8391135,283687,1921436,350,960668,6470149,6191283]⟩]
-private theorem frk10:FQ.allOk 13 frc10=true:=by decide +kernel
-@[reducible] private noncomputable def frc11:List FQ.C:=[⟨[fr43,fr1,fr21,fr2,fr44,fr28,fr5,fr6,fr14,fr7,fr8,fr45,fr46,fr47],[2,11338196,72969642,17058702,60972342,2366484,6535736,668488,6000200,535736,3000000,187600,63013976,18147647]⟩,⟨[fr43,fr1,fr3,fr28,fr5,fr6,fr14,fr7,fr48,fr8,fr45,fr49,fr50,fr51],[1,5669098,114432296,37668063,39752689,334244,3000100,36752689,36484821,1500000,93800,78968292,106923762,9168587]⟩,⟨[fr43,fr1,fr21,fr44,fr28,fr5,fr6,fr14,fr7,fr8,fr45,fr46,fr52,fr47],[2,11338196,72969642,60972342,2366484,6535736,668488,6000200,535736,3000000,187600,63013976,17058702,18147647]⟩,⟨[fr43,fr1,fr21,fr4,fr6,fr7,fr59,fr8,fr45,fr46,fr52,fr60,fr20,fr61],[2,11338196,79505378,4169252,668488,12536136,6000200,3000000,187600,89156920,93469000,80579550,6535736,21415515]⟩,⟨[fr43,fr1,fr21,fr3,fr53,fr28,fr5,fr6,fr7,fr59,fr8,fr45,fr49,fr22],[1,5669098,18337174,56511019,15427419,19330889,21415515,334244,6268068,3000100,1500000,93800,23956770,18147647]⟩,⟨[fr43,fr1,fr21,fr2,fr4,fr6,fr7,fr59,fr8,fr45,fr46,fr65,fr20,fr61],[2,11338196,79505378,93469000,4169252,668488,12536136,6000200,3000000,187600,89156920,80579550,6535736,21415515]⟩,⟨[fr43,fr1,fr21,fr3,fr28,fr5,fr6,fr7,fr59,fr8,fr45,fr22,fr67,fr50],[1,5669098,18337174,41083600,19330889,21415515,334244,6268068,3000100,1500000,93800,18147647,23956770,15427419]⟩,⟨[fr43,fr1,fr21,fr4,fr6,fr7,fr59,fr8,fr45,fr46,fr65,fr22,fr68,fr52],[1,5669098,18337174,2084626,334244,6268068,3000100,1500000,93800,44578460,18874260,18147647,21415515,46734500]⟩,⟨[fr43,fr1,fr21,fr5,fr6,fr7,fr59,fr8,fr45,fr39,fr46,fr65,fr69,fr70],[1,5669098,36484821,2084626,334244,6268068,3000100,1500000,93800,42565248,36239956,14705008,23234359,24417601]⟩,⟨[fr43,fr1,fr21,fr3,fr28,fr5,fr6,fr7,fr59,fr8,fr45,fr39,fr67,fr71],[2,11338196,72969642,20457524,23234359,27403611,668488,12536136,6000200,3000000,187600,15427419,17058702,20867875]⟩,⟨[fr43,fr1,fr21,fr2,fr4,fr6,fr7,fr59,fr8,fr45,fr46,fr72,fr73,fr61],[2,11338196,79505378,93469000,4169252,668488,12536136,6000200,3000000,187600,89156920,80579550,6535736,21415515]⟩,⟨[fr43,fr1,fr21,fr3,fr28,fr5,fr6,fr14,fr7,fr8,fr45,fr39,fr74,fr75],[2,11338196,52101767,20457524,23234359,27403611,668488,6000200,535736,3000000,187600,15427419,17058702,20867875]⟩,⟨[fr43,fr1,fr21,fr2,fr4,fr6,fr14,fr7,fr8,fr45,fr76,fr77,fr78,fr67],[1,5669098,36484821,46734500,2084626,334244,3000100,267868,1500000,93800,44578460,18147647,21415515,23956770]⟩,⟨[fr43,fr1,fr21,fr2,fr4,fr6,fr14,fr7,fr8,fr45,fr76,fr77,fr79,fr72],[1,5669098,36484821,46734500,2084626,334244,3000100,267868,1500000,93800,44578460,18147647,21415515,18874260]⟩,⟨[fr43,fr1,fr21,fr53,fr28,fr5,fr6,fr14,fr7,fr8,fr45,fr74,fr76,fr22],[1,5669098,18337174,15427419,19330889,21415515,334244,3000100,267868,1500000,93800,23956770,(-56511019),18147647]⟩,⟨[fr43,fr1,fr21,fr2,fr53,fr4,fr6,fr14,fr7,fr8,fr45,fr83,fr20,fr61],[2,11338196,79505378,182625920,89156920,4169252,668488,6000200,535736,3000000,187600,80579550,6535736,21415515]⟩,⟨[fr43,fr1,fr21,fr2,fr53,fr4,fr14,fr84,fr8,fr9,fr85,fr45,fr39,fr20,fr86],[3,17007294,139312707,80137987,132666272,6253878,978444,1069108,3430892,1069108,334244,281400,140923965,29858244,34996270]⟩,⟨[fr43,fr1,fr21,fr2,fr28,fr5,fr6,fr14,fr7,fr8,fr45,fr39,fr83,fr46],[1,5669098,36484821,20867875,1183242,3267868,334244,3000100,267868,1500000,93800,18147647,12338524,31506988]⟩,⟨[fr43,fr1,fr21,fr2,fr4,fr6,fr14,fr7,fr8,fr45,fr83,fr76,fr78,fr61],[2,11338196,72969642,93469000,4169252,668488,6000200,535736,3000000,187600,60972342,89156920,6535736,18147647]⟩,⟨[fr43,fr1,fr21,fr2,fr53,fr4,fr14,fr38,fr7,fr84,fr8,fr45,fr88,fr73,fr61],[2,11338196,81510842,161234304,88488432,4169252,6000200,668488,2541200,668488,3000000,187600,88601406,9209688,22752491]⟩,⟨[fr43,fr1,fr21,fr2,fr4,fr14,fr84,fr8,fr9,fr85,fr45,fr89,fr39,fr73,fr86],[3,17007294,271978979,80137987,6253878,978444,1069108,3430892,1069108,334244,281400,132666272,140923965,29858244,34996270]⟩,⟨[fr43,fr1,fr21,fr2,fr28,fr5,fr6,fr14,fr7,fr8,fr45,fr39,fr88,fr46],[1,5669098,36484821,20867875,1183242,3267868,334244,3000100,267868,1500000,93800,18147647,12338524,31506988]⟩,⟨[fr43,fr1,fr21,fr2,fr4,fr6,fr14,fr7,fr8,fr45,fr75,fr90,fr76,fr78],[1,5669098,18337174,46734500,2084626,334244,3000100,267868,1500000,93800,18147647,23956770,44578460,21415515]⟩,⟨[fr43,fr1,fr21,fr2,fr53,fr4,fr6,fr14,fr7,fr8,fr45,fr39,fr91,fr92],[1,5669098,39752689,69897445,44578460,2084626,334244,3000100,267868,1500000,93800,21415515,18874260,3267868]⟩,⟨[fr43,fr1,fr21,fr2,fr53,fr28,fr5,fr6,fr14,fr7,fr8,fr45,fr39,fr93],[1,5669098,30315559,15359291,6829940,7352504,9437130,334244,3000100,267868,1500000,93800,11978385,6169262]⟩,⟨[fr43,fr21,fr2,fr28,fr5,fr6,fr14,fr7,fr9,fr107,fr45,fr108,fr46,fr109,fr110],[1,16837174,20507736,7352504,9437130,334244,3000100,267868,1500000,5669098,2762898,1500000,6829940,10478385,19647647]⟩,⟨[fr43,fr21,fr3,fr53,fr28,fr5,fr6,fr14,fr7,fr8,fr107,fr45,fr111,fr108,fr112],[5,151937934,104680015,18325587,97374723,46825511,1671220,15000500,1339340,7500000,28345490,89786832,30486171,(-30486171),30126032]⟩,⟨[fr43,fr21,fr4,fr6,fr7,fr59,fr8,fr107,fr45,fr46,fr113,fr109,fr52,fr114],[1,36484821,2084626,334244,6268068,3000100,1500000,5669098,5762898,44578460,37021907,40289775,46734500,9437130]⟩,⟨[fr43,fr21,fr2,fr3,fr28,fr5,fr6,fr14,fr7,fr9,fr107,fr45,fr108,fr122,fr110],[1,23822764,10029351,7141240,10845299,12929925,334244,3000100,267868,1500000,5669098,2762898,1500000,3492795,12662057]⟩,⟨[fr43,fr1,fr21,fr53,fr4,fr38,fr7,fr9,fr123,fr108,fr124,fr46,fr125,fr126,fr127],[27,153065646,489437044,223027071,56284902,4524438,52233936,40500000,346062311,1105712121,61282812,980591349,362903262,1069773646,4500150]⟩,⟨[fr43,fr1,fr4,fr14,fr7,fr8,fr123,fr108,fr46,fr125,fr126,fr132,fr133,fr134,fr135],[14,79367372,29184764,42001400,3750152,21000000,65911740,439388735,444958418,178913980,613817310,39116413,179140022,2339708,125712123]⟩,⟨[fr43,fr1,fr21,fr2,fr14,fr7,fr8,fr123,fr108,fr46,fr126,fr144,fr145,fr146,fr147],[1,5669098,44312724,22055707,3000100,267868,1500000,8809725,24757955,47920900,14183210,167122,2084626,9952748,25559140]⟩]
-private theorem frk11:FQ.allOk 14 frc11=true:=by decide +kernel
-@[reducible] private noncomputable def frc12:List FQ.C:=[⟨[fr43,fr1,fr21,fr2,fr14,fr7,fr9,fr108,fr124,fr46,fr125,fr126,fr144,fr145,fr176],[2,11338196,58528410,27442284,6000200,535736,3000000,(-342440),13905496,95841800,9834565,54749504,334244,4169252,31449150]⟩,⟨[fr43,fr1,fr2,fr14,fr7,fr9,fr108,fr46,fr125,fr126,fr177,fr144,fr145,fr178,fr179],[3,17007294,247163008,9000300,803604,155964945,150951285,194616881,38338710,301621170,50854181,501366,6253878,282071646,151464945]⟩,⟨[fr43,fr1,fr21,fr2,fr14,fr7,fr9,fr108,fr124,fr46,fr126,fr144,fr145,fr182,fr176],[34,192749332,1073659490,863835254,102003400,9107512,51000000,13847650,157716912,1589972340,655373748,3715235,70877284,3933826,790334240]⟩,⟨[fr43,fr1,fr2,fr14,fr7,fr9,fr108,fr46,fr125,fr126,fr177,fr144,fr145,fr183,fr32],[3,17007294,247163008,9000300,803604,155964945,150951285,194616881,38338710,301621170,50854181,501366,6253878,282071646,151464945]⟩,⟨[fr43,fr1,fr21,fr2,fr14,fr7,fr108,fr46,fr126,fr145,fr35,fr147,fr194,fr195,fr196],[1,5669098,36484821,48819126,3000100,267868,21415515,44578460,42737230,2084626,1500000,18874260,21415515,334244,39563162]⟩,⟨[fr43,fr1,fr21,fr2,fr14,fr7,fr9,fr108,fr124,fr46,fr125,fr126,fr145,fr197,fr178],[1,5669098,13478824,10029351,3000100,267868,1500000,1500000,7757955,44578460,9437130,33938020,2084626,334244,7490087]⟩,⟨[fr43,fr1,fr21,fr53,fr4,fr14,fr7,fr9,fr123,fr108,fr124,fr46,fr125,fr126,fr201],[3,17007294,8561680,52373457,6253878,9000300,803604,4500000,39121655,126878625,10830924,81361923,48366030,140312926,1002732]⟩,⟨[fr43,fr21,fr2,fr28,fr5,fr6,fr14,fr7,fr8,fr123,fr111,fr108,fr46,fr202,fr203],[3,85137554,7080267,31311405,19057497,1002732,9000300,803604,4500000,15063016,9253893,35935155,20489820,(-5670448),(-17007294)]⟩,⟨[fr43,fr21,fr3,fr206,fr28,fr5,fr6,fr14,fr7,fr8,fr111,fr108,fr207,fr208,fr209],[15,510790563,259063284,54976761,237147408,195453294,5013660,45001500,4018020,22500000,36481752,(-91458513),(-241015006),28345490,90378096]⟩,⟨[fr43,fr2,fr4,fr5,fr6,fr14,fr7,fr8,fr46,fr207,fr208,fr210,fr211,fr212],[3,138592242,5448249,805629,1002732,9000300,803604,4500000,130512864,(-11619596),5669098,118452438,109454463,27505761]⟩,⟨[fr43,fr21,fr3,fr53,fr28,fr5,fr6,fr7,fr59,fr9,fr108,fr207,fr208,fr221,fr209],[6,218908926,248574531,53782407,103057965,115565721,2005464,37608408,18000600,9000000,9000000,(-5239192),11338196,113958513,58942941]⟩,⟨[fr43,fr21,fr4,fr6,fr7,fr59,fr34,fr108,fr46,fr207,fr208,fr222,fr52,fr223,fr212],[3,109454463,6253878,1002732,18804204,9000300,111065721,(-111065721),133735380,(-233751038),5669098,115565721,140203500,231935046,28311390]⟩,⟨[fr43,fr21,fr3,fr53,fr28,fr5,fr6,fr7,fr59,fr9,fr108,fr207,fr208,fr220,fr231],[3,50511522,138033057,32782257,53492667,59746545,1002732,18804204,9000300,4500000,4500000,(-2619596),5669098,62870310,58942941]⟩,⟨[fr43,fr21,fr6,fr7,fr59,fr123,fr108,fr46,fr207,fr208,fr237,fr238,fr222,fr145,fr52],[3,97842552,1002732,18804204,9000300,21415515,64246545,133735380,31211434,5669098,56622780,9803604,4500000,6253878,82210833]⟩,⟨[fr43,fr21,fr4,fr6,fr7,fr59,fr123,fr108,fr46,fr207,fr208,fr237,fr238,fr222,fr200],[3,97842552,82210833,1002732,18804204,9000300,21415515,64246545,133735380,31211434,5669098,56622780,9803604,4500000,75956955]⟩,⟨[fr43,fr21,fr2,fr4,fr6,fr14,fr7,fr9,fr108,fr46,fr207,fr208,fr237,fr231,fr239],[3,50511522,140203500,6253878,1002732,9000300,803604,4500000,4500000,133735380,(-2619596),5669098,56622780,58942941,59746545]⟩,⟨[fr43,fr21,fr28,fr5,fr6,fr14,fr7,fr9,fr108,fr124,fr46,fr207,fr208,fr237,fr240],[12,319931970,72022757,97038269,4010928,36001200,3214416,18000000,18000000,58942941,146788444,225293380,22676392,32414582,152766794]⟩,⟨[fr43,fr21,fr2,fr28,fr5,fr6,fr14,fr7,fr8,fr107,fr123,fr111,fr108,fr46,fr241],[3,85137554,7080267,31311405,19057497,1002732,9000300,803604,4500000,11336846,15063016,9253893,35935155,20489820,5670448]⟩,⟨[fr43,fr21,fr2,fr28,fr5,fr6,fr14,fr7,fr8,fr107,fr45,fr108,fr76,fr242,fr122],[5,182424105,12160584,66888552,77311682,1671220,15000500,1339340,7500000,28345490,89786832,(-30486171),(-86354428),(-30486171),30126032]⟩,⟨[fr43,fr1,fr21,fr2,fr4,fr14,fr7,fr8,fr108,fr244,fr76,fr242,fr125,fr126,fr134],[1,5669098,36484821,11716522,2084626,3000100,267868,1500000,18975801,27998854,(-67416956),17304581,12779570,37857802,167122]⟩,⟨[fr43,fr21,fr2,fr28,fr5,fr6,fr14,fr7,fr8,fr108,fr244,fr76,fr242,fr202,fr203],[3,109454463,31397176,22057512,28311390,1002732,9000300,803604,4500000,5809123,30126032,(-100014308),5809123,(-5670448),(-17007294)]⟩,⟨[fr43,fr21,fr2,fr28,fr5,fr6,fr14,fr7,fr8,fr108,fr76,fr242,fr207,fr208,fr231],[3,19076367,61523208,22057512,28311390,1002732,9000300,803604,4500000,35935155,20489820,35935155,60250714,5669098,90378096]⟩,⟨[fr43,fr21,fr2,fr28,fr5,fr6,fr14,fr7,fr8,fr107,fr108,fr244,fr76,fr242,fr241],[3,109454463,31397176,22057512,28311390,1002732,9000300,803604,4500000,11336846,5809123,30126032,(-100014308),5809123,5670448]⟩,⟨[fr253,fr1,fr94,fr2,fr128,fr28,fr5,fr6,fr14,fr254,fr8,fr45,fr89,fr39],[1,4494213,57913,12348998,3944301,4279047,5865462,283687,1921436,175,960668,50,5879024,8438090]⟩,⟨[fr253,fr1,fr4,fr84,fr8,fr123,fr108,fr146,fr259,fr46,fr125,fr127,fr126,fr260,fr261],[2,8988426,3172830,2355560,1921336,20612140,62317730,35322884,21096052,56326184,11181573,567374,42186800,23793662,6369860]⟩,⟨[fr253,fr1,fr4,fr38,fr7,fr8,fr123,fr108,fr146,fr259,fr46,fr125,fr126,fr260,fr262],[3,13482639,4759245,851061,11527566,2882004,22123913,67222800,40785785,33320705,88022616,10453950,45949798,21093360,5764308]⟩,⟨[fr253,fr1,fr4,fr14,fr59,fr8,fr108,fr146,fr259,fr46,fr125,fr132,fr133,fr134,fr126],[2,8988426,3172830,3842522,350,1921336,33126651,56466442,77240511,33720961,17404664,5328998,24960783,283687,66253202]⟩,⟨[fr253,fr1,fr21,fr2,fr14,fr59,fr8,fr123,fr108,fr146,fr46,fr144,fr126,fr145,fr147],[6,26965278,6871460,81972486,11527566,1050,5764008,37117714,102842532,45568356,193066452,851061,57213908,9518490,104427984]⟩,⟨[fr253,fr1,fr3,fr53,fr28,fr5,fr6,fr7,fr59,fr8,fr45,fr89,fr111,fr108,fr117],[1,4494213,137339895,41616792,37482269,14303552,283687,3842522,1921436,960668,24765182,18319503,12382566,(-12382566),41641312]⟩,⟨[fr253,fr1,fr53,fr4,fr6,fr7,fr59,fr8,fr45,fr89,fr122,fr270,fr271,fr52],[1,4494213,25324921,1586415,283687,3842522,1921436,960668,50,4015951,7151776,1920986,26034476,60259082]⟩,⟨[fr253,fr1,fr94,fr3,fr28,fr5,fr6,fr7,fr59,fr8,fr45,fr89,fr110,fr272],[1,4494213,7913472,38279367,12717137,14303552,283687,3842522,1921436,960668,50,10406031,12382566,16876180]⟩,⟨[fr253,fr1,fr94,fr2,fr4,fr6,fr14,fr59,fr8,fr9,fr108,fr126,fr122,fr273,fr46],[2,8988426,11873874,61836420,3172830,567374,3842522,350,350,1920986,1920986,3841872,13343059,50147966,58681744]⟩]
-private theorem frk12:FQ.allOk 14 frc12=true:=by decide +kernel
-@[reducible] private noncomputable def frc13:List FQ.C:=[⟨[fr253,fr1,fr2,fr28,fr5,fr6,fr14,fr8,fr89,fr108,fr126,fr110,fr76,fr242,fr274],[1,4494213,41665832,4279047,5865462,283687,1921436,960668,26757593,8438090,16876130,20820656,(-20878569),8438090,350]⟩,⟨[fr253,fr1,fr94,fr2,fr4,fr9,fr123,fr108,fr126,fr46,fr127,fr32,fr147,fr261,fr274],[3,13482639,38246045,44214843,4759245,7136784,16179929,59931876,55143886,88022616,851061,4254780,69235212,9554790,10600020]⟩,⟨[fr253,fr1,fr94,fr2,fr4,fr100,fr9,fr108,fr126,fr125,fr46,fr127,fr32,fr261,fr196],[1,4494213,7355372,30918210,1586415,3533340,41637261,43055696,86111342,11539202,29340872,283687,40676593,3184930,78516666]⟩,⟨[fr253,fr1,fr94,fr2,fr4,fr38,fr7,fr9,fr123,fr108,fr126,fr46,fr32,fr147,fr262],[1,4494213,10857435,8213480,1586415,283687,3842522,1244180,4636811,15438300,12329306,29340872,283512,14000420,1921436]⟩,⟨[fr253,fr1,fr4,fr7,fr108,fr124,fr126,fr125,fr46,fr127,fr35,fr286,fr196,fr287,fr260],[2,8988426,3172830,5673040,2836870,12367284,55142776,12359353,58681744,567374,1921336,39445312,42296884,6369860,21438102]⟩,⟨[fr253,fr1,fr4,fr38,fr7,fr9,fr89,fr108,fr124,fr126,fr125,fr46,fr286,fr196,fr262],[1,4494213,1586415,283687,3842522,960668,6070452,1244355,5638873,25044152,7000210,23270420,11427918,16499767,1921436]⟩,⟨[fr253,fr1,fr4,fr38,fr9,fr89,fr108,fr124,fr126,fr125,fr46,fr286,fr196,fr292,fr293],[1,4494213,1586415,283687,960668,6070452,1244355,5638873,25044152,7000210,23270420,11427918,16499767,3842522,1921436]⟩,⟨[fr253,fr1,fr3,fr4,fr38,fr7,fr9,fr89,fr108,fr126,fr125,fr127,fr178,fr294,fr295],[90,404479170,21977688237,142777350,883903407,96040300,86460120,24618366717,13526374524,27052744548,4255648808,9607180,23152103080,867978757,12507975097]⟩,⟨[fr253,fr1,fr4,fr38,fr7,fr9,fr89,fr108,fr124,fr126,fr46,fr127,fr294,fr296,fr147],[2538,11406312594,4026321270,2250330951,2708336460,2438175384,36928254061,5083776740,9127682312,46678155828,37538879075,270922476,1801255821,959341975,58612631760]⟩,⟨[fr253,fr1,fr94,fr2,fr4,fr38,fr7,fr9,fr108,fr126,fr46,fr127,fr178,fr147,fr297],[9,40447917,186313649,228897475,14277735,1592465,9604030,8646012,15042067,30083684,264067848,960718,126485161,156746756,139274121]⟩,⟨[fr253,fr1,fr94,fr2,fr4,fr7,fr9,fr108,fr124,fr126,fr46,fr127,fr147,fr298,fr287],[4,17976852,58944826,49864495,6345660,11346080,3842672,9516412,14761669,78079300,117363488,1134748,92313616,3415589,12739720]⟩,⟨[fr253,fr1,fr94,fr2,fr4,fr38,fr9,fr108,fr124,fr126,fr46,fr127,fr147,fr298,fr299],[4,17976852,52137178,20364687,6345660,1134608,3842672,4977980,13627061,64464004,117363488,140,56006160,11357845,7683224]⟩,⟨[fr253,fr1,fr94,fr2,fr4,fr14,fr59,fr9,fr108,fr183,fr126,fr125,fr46,fr132,fr134],[2,8988426,6200834,49921566,3172830,3842522,350,1921336,34087319,23656073,68174538,17404664,58681744,29329113,283687]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr59,fr9,fr108,fr183,fr126,fr125,fr46,fr177,fr144,fr32],[6,26965278,442189190,9518490,11527566,1050,215781126,207270516,385993896,414540732,52213992,322257478,129191026,851061,210017118]⟩,⟨[fr253,fr1,fr21,fr4,fr14,fr59,fr45,fr108,fr46,fr144,fr35,fr286,fr147,fr302,fr303],[1,4494213,754635747,1586415,1921261,175,309182150,(-154591050),338522972,15459105,960668,142208484,630095124,478076702,30634523]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr59,fr45,fr183,fr46,fr35,fr147,fr304,fr302,fr195],[1,4494213,30918210,1586415,1921261,175,50,12382566,29340872,960668,11730924,18319503,14303552,283687]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr59,fr9,fr108,fr126,fr125,fr46,fr177,fr144,fr310,fr179],[6,26965278,184859926,9518490,11527566,1050,215781126,207270516,414540732,52213992,193592846,526394,851061,385993896,210017118]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr59,fr9,fr108,fr124,fr126,fr46,fr177,fr144,fr176,fr315],[6,26965278,112692622,9518490,11527566,1050,12943182,4432572,19681992,87592812,206714174,13647722,851061,104427984,7179174]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr59,fr108,fr126,fr125,fr46,fr144,fr270,fr320,fr321,fr113],[2,8988426,61269046,3172830,3842522,350,69090172,138180244,17404664,64355484,283687,526394,71927042,1921336,129191026]⟩,⟨[fr253,fr1,fr21,fr4,fr14,fr59,fr9,fr108,fr124,fr126,fr46,fr144,fr176,fr270,fr322],[80,359537040,1608734138,126913200,153700880,14000,76853440,(-362529710),477116034,1183400716,3226036060,43938315,2696006520,1280388566,65181670]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr59,fr9,fr108,fr124,fr126,fr46,fr176,fr270,fr323,fr324],[7,31459491,53312195,11104905,13448827,1225,6724676,(-62990411),32623055,4511048,205386104,82116468,106804669,69715087,1985809]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr59,fr9,fr108,fr126,fr125,fr46,fr177,fr144,fr110,fr325],[6,26965278,442189190,9518490,11527566,1050,215781126,207270516,414540732,52213992,322257478,129191026,851061,385993896,210017118]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr59,fr34,fr45,fr108,fr125,fr46,fr177,fr144,fr326,fr327],[6,26965278,184859926,9518490,11527566,1050,170212770,357447060,(-178723380),52213992,193592846,526394,851061,175976778,385993896]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr38,fr59,fr9,fr108,fr124,fr126,fr125,fr46,fr177,fr328],[12,53930556,11351197,19036980,23055132,3404244,2100,11528016,14932260,82882023,361392012,84002520,432227642,80137178,76077735]⟩,⟨[fr253,fr1,fr94,fr4,fr14,fr59,fr9,fr89,fr123,fr108,fr124,fr126,fr125,fr46,fr201],[1,4494213,16072978,1586415,1921261,175,960668,15715810,8831331,28873096,2836520,33766898,11539202,13625062,283687]⟩,⟨[fr253,fr1,fr2,fr4,fr14,fr38,fr8,fr89,fr108,fr183,fr126,fr125,fr76,fr242,fr274],[1,4494213,84166243,1586415,1921436,283687,960668,62042330,29438720,55821706,58877390,7000210,(-32701458),29155033,350]⟩,⟨[fr253,fr94,fr2,fr3,fr28,fr5,fr6,fr14,fr84,fr8,fr123,fr108,fr244,fr202,fr203],[3,22304775,19410097,29694190,12837141,17596386,851061,5764308,350,2882004,4493964,13481542,11832728,(-4495561),(-13482639)]⟩,⟨[fr253,fr94,fr2,fr3,fr28,fr5,fr6,fr14,fr84,fr8,fr123,fr108,fr244,fr207,fr208],[3,22304775,19410097,29694190,12837141,17596386,851061,5764308,350,2882004,4493964,13481542,11832728,(-1348),4494213]⟩,⟨[fr253,fr94,fr2,fr3,fr28,fr5,fr6,fr14,fr59,fr8,fr107,fr123,fr108,fr244,fr241],[3,22304425,19410447,29696640,12837141,17596386,851061,5763783,525,2882004,8987078,4493614,13480842,11833428,4495561]⟩]
-private theorem frk13:FQ.allOk 14 frc13=true:=by decide +kernel
+namespace _FC737_0
+open ProximityPrize.SubmissionBinaryLower.FQ.S
+def b0:=T (a (a (a (a (a (a (a (a (a (a (m 48819126 (s v0 v1)) (m 46734500 v1)) (m (-44578460) v2)) (m 18874260 v3)) (m 18147647 (s v4 v5))) (m (-36484871) v6)) (m (-21415515) (s v7 v5))) (m 1500000 (s (a (s v8 v9) (m 2 v10)) (m 2 v5)))) (m 5669098 v11)) (m 334244 v12)) (m 100 v10)) z0
+def b:=L z0 v11
+def e:=L z0 v0
+def x:=L z0 v2
+def h:=L v1 v0
+def o:=L (a (s (m 4 v2) (m 3 v0)) v1) (s (m 2 v3) v7)
+def f:=L z0 v12
+def d:=L z0 v5
+def q:=L z0 (s v8 v9)
+def t:=L v8 (a z1 (s v8 v9))
+def N:=L (a v6 (m 2 v2)) (a (s v4 v7) v0)
+def b3:=L (s (m 2 v7) (m 2 v0)) v8
+def F:=E (a (s v3 v4) v7) z0
+def dP:=L (k 2) v10
+def c:=L z0 v10
+def dV:=L v7 z0
+def b5:=L (a (a v6 v0) v2) z1
+def e2:=L (m 2 v2) (a v3 v0)
+def bW:=L v3 (s v8 (m 2 v7))
+def e8:=L (a z0 z1) v7
+def bz:=L (s v4 v6) (m 2 z0)
+def j:=L v6 z1
+def bf:=L (m 2 (a z0 z1)) (s v4 v6)
+def bt:=L v2 z1
+def fG:=E (a (s v0 v1) v3) z0
+def fM:=L (a (s v4 (m 2 v3)) z1) v0
+def fT:=L (a v1 (m 2 v3)) (m 2 v4)
+def ev:=L (s v1 v2) (m 2 z0)
+def g:=L z0 v1
+def bC:=L (a (s v8 (m 2 v7)) z1) v3
+def dA:=L v4 (k 2)
+def dB:=L (a v4 (m 2 v7)) (m 2 v8)
+def bd:=L (s v8 v9) (m 2 z1)
+def d6:=L (a (k 2) z1) v4
+def dC:=L (s v8 v9) v8
+def bk:=L (m 2 (a z1 z1)) (s v8 v9)
+def d7:=L (s (s (s (s (m 5 (a (a (s (m 8 v3) (m 4 v7)) v8) v6)) (m 42 v0)) (k 16)) (m 15 v8)) (m 10 (a (s (s (m 7 v8) (m 12 v7)) (m 4 v4)) (k 3)))) (m 2 v12)
+def eC:=L (s (s (s (s (m 5 (a (a (s (m 8 v3) (m 4 v7)) v8) v6)) (m 42 v0)) (k 16)) (m 15 v8)) (m 20 (a (s (s (m 3 v8) (m 5 v7)) (m 2 v4)) z1))) (m 2 v12)
+def b2:=L (a (a (s (s (s (m 8 v3) (m 4 v7)) (k 34)) (m 31 v0)) v8) v6) v12
+def b7:=L v7 (a v4 v0)
+def eD:=L (k 64) (m 2 (a (s v3 v4) v7))
+def eE:=L z0 (a (a v3 v7) v0)
+def eF:=L (m 2 (a (s v3 v4) v7)) (n (k 64))
+def r:=T (a (a (a (a (a (a (a (a (a (a (a (a (m 48819126 (s v0 v1)) (m 46734500 v1)) (m (-44578460) v2)) (m 18874260 v3)) (m 18147647 (s v4 v5))) (m (-36484871) v6)) (m (-21415515) (s v7 v5))) (m 1500000 (s (a (s v8 v9) (m 2 v10)) (m 2 v5)))) (m 5669098 v11)) (m 50 v6)) (m 334244 v12)) (m 100 v10)) (m 93800 v13)) z0
+def dD:=L (n v0) v3
+def A:=L (k 64) v13
+def l:=L v2 z0
+def eG:=L (m 2 (a (s v3 v4) v7)) (m 64 (n z1))
+def gS:=L (a v6 v5) (a v4 v0)
+def eH:=L v3 z0
+def K:=L v0 z0
+def gT:=L (m 64 (a (n z1) z1)) (m 2 (a (s v3 v4) v7))
+def bl:=L (a z0 z1) v0
+def J:=L (a v0 v2) z1
+def eJ:=L (a (s (m 4 v2) (m 3 v0)) v1) (s (m 2 v3) v6)
+def gU:=L v5 v4
+def gV:=L (a v0 v2) v5
+def gW:=L v3 (n z1)
+def gX:=L (m 64 (a (n z1) z1)) (m 2 (a (s v3 v4) v6))
+def w:=L (m 2 v5) v10
+def eK:=L (a (n z1) z1) v3
+def bD:=L (m 2 (a (s v3 v4) v7)) (m 64 z0)
+def M:=L (a v0 v1) z1
+def d8:=L v4 (a v3 v0)
+def d9:=L (m 64 (a z0 z1)) (m 2 (a (s v2 v3) v4))
+def dE:=L (a z0 z1) v3
+def eL:=L v2 (k 2)
+def V:=L v3 z1
+def gY:=L v7 (k 3)
+def gZ:=L (a (k 3) z1) v7
+def h0:=L v4 (k 3)
+def h1:=L (a (k 3) z1) v4
+def eM:=L (a z1 z1) v3
+def dF:=L (s v4 v6) (m 2 z1)
+def eN:=L v3 (k 2)
+def eP:=L (m 2 (a z1 z1)) (s v4 v6)
+def b8:=E v2 z1
+def eQ:=L z1 v4
+def dG:=L (k 4) (s (m 2 v3) v7)
+def h2:=L v7 (n z1)
+def h3:=L (k 4) (s (m 2 v0) v3)
+def h4:=L (m 2 (a (s v0 v1) v3)) (m 64 z0)
+def bE:=E v1 z1
+def dH:=L (a (k 2) z1) v3
+def bF:=L (a v2 (m 3 v5)) v8
+def eR:=L (s (m 5 (s (s (s (m 8 v3) (m 4 v7)) (k 34)) (m 31 v0))) (m 40 v4)) (m 3 (a (a v12 (m 8 v10)) (m 4 v5)))
+def eS:=L (m 64 (a z0 z1)) (m 2 (a (s v3 v4) v7))
+def h5:=L v2 (k 3)
+def eT:=L (a (k 3) z1) v3
+def b9:=L (a v0 v2) v6
+def h6:=L v3 (k 4)
+def h7:=L (a (k 4) z1) v3
+def h8:=L (s v4 v6) (m 2 (k 2))
+def h9:=L (m 2 (a (k 2) z1)) (s v4 v6)
+def W:=L z0 v6
+def ha:=L (a (s (m 4 v2) (m 3 v0)) v1) (s (m 2 v3) v5)
+def eU:=L (k 64) v7
+def hb:=E v5 (s (a (m 2 v7) v6) v4)
+def hc:=L (m 2 (a (s v3 v4) v5)) (m 64 (k 2))
+def hd:=L v4 (k 50)
+def bQ:=L v5 z1
+def da:=L z0 v7
+def db:=L (k 64) v8
+def dJ:=L (a v5 v1) (a (a (s (s (a (s (m 2 v3) v6) (m 3 v0)) (m 4 v2)) v1) v7) v0)
+def dc:=E v6 (s (a (m 2 v8) v7) v4)
+def dd:=L (m 2 (a (s v3 v4) v6)) (m 64 (k 2))
+def dK:=L (s v4 v5) (m 2 (k 25))
+def bg:=L (s v13 (k 64)) v11
+def i:=E v7 (s (a (m 2 v13) v8) v4)
+def dL:=L v7 (k 77)
+def bG:=L (m 2 (a (k 25) z1)) (s v4 v6)
+def bH:=L (a v6 v1) (a (a (s (s (a (s (m 2 v3) v7) (m 3 v0)) (m 4 v2)) v1) v8) v0)
+def eV:=L (m 2 (a (s v3 v4) v7)) (m 64 z1)
+def dM:=L (a (k 50) z1) v4
+def eW:=L (m 64 (a z1 z1)) (m 2 (a (s v3 v4) v7))
+def de:=L (a (s (m 4 v2) (m 3 v0)) v1) (s (m 2 v3) v4)
+def eX:=L (a (k 77) z1) v4
+def dN:=L v3 (k 37)
+def eY:=L (m 2 (a (s v0 v1) v3)) (m 64 (k 2))
+def eZ:=L (a (k 77) z1) v3
+def f0:=L (a (k 37) z1) v0
+def f1:=L (s v1 v2) (m 2 (k 25))
+def bR:=L (m 2 (a (s v3 v4) v7)) (m 64 (k 2))
+def O:=G (m 2 (s (m 3 v4) (m 2 v13))) (a (m 3 (s v8 v0)) v6)
+def U:=L (m 5 v7) (a (a (s (a (m 4 v13) (m 4 v4)) (m 2 v6)) (m 5 v0)) (k 2))
+def D:=L (m 64 (a (k 2) z1)) (m 2 (a (s v3 v4) v7))
+def y:=E v13 (k 64)
+def be:=L (a (s (m 5 (a (a (s (m 8 v3) (m 4 v7)) v8) v6)) (m 18 v10)) (m 10 v5)) v12
+def bm:=L z0 v4
+def df:=L (k 64) v5
+def bn:=G (m 2 (s (m 3 v2) (m 2 v5))) (a (m 3 (s v4 v0)) v3)
+def f2:=L (s v2 v3) (m 2 (k 20))
+def dg:=L z0 (s (a (s (m 2 v4) v7) v6) v8)
+def dQ:=L (s (a (m 3 v6) v2) (m 2 v0)) (s (a (a (s (m 2 v4) v7) z1) v6) v8)
+def bS:=L (s (s (s (s (a (m 5 (a (a (s (m 8 v3) (m 4 v7)) v8) v6)) (m 15 v6)) (m 42 v0)) (k 31)) (m 15 v8)) (m 20 (s (a (a (s (m 2 v4) v7) z1) v6) v8))) (m 2 v12)
+def f3:=L (m 2 (a (k 20) z1)) (s v4 v6)
+def dR:=G (m 2 (s (m 3 v3) (m 2 v7))) (a (m 3 (s v6 v0)) v4)
+def dS:=E v5 (s (a (m 2 v7) v6) v3)
+def f4:=L v5 (s (a (m 2 v3) v0) (m 4 v1))
+def b4:=L (m 64 (a (k 2) z1)) (m 2 (a (s v2 v3) v5))
+def dT:=E v7 (k 64)
+def bh:=L (k 2) (s (a (m 3 v4) v1) (m 2 v0))
+def f5:=L (s v3 v4) (m 2 (k 21))
+def bJ:=L v2 (k 53)
+def b1:=L (s (s (s (s (a (m 5 (a (a (s (m 8 v3) (m 4 v7)) v8) v6)) (m 15 v6)) (m 42 v0)) (k 31)) (m 15 v8)) (m 20 (s (a (m 3 v6) v2) (m 2 v0)))) (m 2 v12)
+def B:=L v1 z0
+def bK:=L (s v4 v6) (m 2 (k 21))
+def ba:=L (a (k 53) z1) v3
+def dh:=L v6 (a z1 (s v6 v7))
+def dU:=E v5 (s (a (m 2 v9) v6) v3)
+def dW:=L (m 5 v5) (a (a (s (a (m 4 v9) (m 4 v3)) (m 2 v4)) (m 5 v0)) (k 2))
+def dj:=E v9 (k 64)
+def dX:=L (s (s (s (s (a (m 5 (a (a (s (m 8 v2) (m 4 v5)) v6) v4)) (m 15 v4)) (m 42 v0)) (k 31)) (m 15 v6)) (m 20 (s (a (m 3 v4) v1) (m 2 v0)))) (m 2 v8)
+def bv:=L (m 2 (a (k 21) z1)) (s v3 v4)
+def f6:=L v8 (k 147)
+def dY:=L (s v6 v7) (m 2 z1)
+def bw:=E v5 (s (a (m 2 v8) v6) v3)
+def bT:=L (m 5 v5) (a (a (s (a (m 4 v8) (m 4 v3)) (m 2 v4)) (m 5 v0)) (k 2))
+def bp:=E v8 (k 64)
+def bU:=L (s (s (s (s (a (m 5 (a (a (s (m 8 v2) (m 4 v5)) v6) v4)) (m 15 v4)) (m 42 v0)) (k 31)) (m 15 v6)) (m 20 (s (a (m 3 v4) v1) (m 2 v0)))) (m 2 v7)
+def f7:=L v7 (k 147)
+def dk:=L v6 (k 4)
+def bq:=L (k 64) v6
+def br:=E v4 (s (a (m 2 v6) v5) v2)
+def dZ:=L (m 5 v4) (a (a (s (a (m 4 v6) (m 4 v2)) (m 2 v3)) (m 5 v0)) (k 2))
+def bx:=L (k 2) (s (a (m 3 v3) v1) (m 2 v0))
+def e0:=L (a (k 4) z1) v5
+def f8:=L v2 (k 45)
+def e1:=L v1 z1
+def f9:=L (a (k 45) z1) v0
+def fa:=L (s v0 v1) (m 2 (k 22))
+def e3:=L (m 2 (a (k 22) z1)) (s v3 v4)
+def fb:=L v8 (k 121)
+def fc:=L (s v6 v7) (m 2 (k 3))
+def fd:=L v7 (k 121)
+def dl:=L v2 (k 54)
+def bL:=L (a (k 54) z1) v3
+def bj:=L (k 2) (s (a (m 3 v6) v2) (m 2 v0))
+def bV:=L (m 2 (a (k 22) z1)) (s v4 v6)
+def e4:=L (s v8 v9) (m 2 (k 3))
+def e5:=L (s v6 v7) v6
+def fe:=L (m 2 (a (k 3) z1)) (s v6 v7)
+def ff:=L (a (k 121) z1) v12
+def bM:=L (m 2 (a (k 21) z1)) (s v4 v6)
+def e6:=G (m 2 (s (m 3 v3) (m 2 v8))) (a (m 3 (s v6 v0)) v4)
+def fg:=L (m 2 (a z1 z1)) (s v6 v7)
+def bX:=L v4 z1
+def e7:=L (a (k 53) z1) v2
+def fh:=L v7 (k 154)
+def bY:=L (s v4 v5) v4
+def e9:=G (m 2 (s (m 3 v2) (m 2 v6))) (a (m 3 (s v4 v0)) v3)
+def dm:=L (m 2 (a (k 21) z1)) (s v2 v3)
+def ea:=L (m 2 (a z1 z1)) (s v4 v5)
+def dn:=L v2 (k 44)
+def fj:=L v8 (k 4)
+def eb:=L (a (k 154) z1) v12
+def bN:=L (a (k 44) z1) v4
+def fk:=L (a (k 147) z1) v12
+def ec:=L (k 2) (s (a (m 3 v2) v1) (m 2 v0))
+def fl:=L (k 2) (s (a (m 3 v3) v2) (m 2 v0))
+def ed:=L (a z0 z1) v1
+def ee:=L (s (s (a (m 5 (a (a (s (m 8 v3) (m 4 v7)) v8) v6)) (m 35 v6)) (k 25)) (m 21 v0)) v12
+def dp:=E v13 (m 2 (k 64))
+def dq:=E v11 v13
+def ef:=E v5 (m 3 (k 64))
+def fm:=L (s v2 v3) (m 2 (k 63))
+def fp:=L z0 v8
+def bb:=E v13 (m 3 (k 64))
+def bc:=L (m 2 v13) (m 3 v11)
+def eg:=L (m 2 (a (s v3 v4) v7)) (m 64 (k 7))
+def fq:=L v7 (k 256)
+def fr:=L (m 2 (a (k 63) z1)) (s v4 v6)
+def eh:=L (m 64 (a (k 7) z1)) (m 2 (a (s v3 v4) v7))
+def ej:=L v5 (a z1 (s v5 v6))
+def bs:=L (a v0 v1) v3
+def fs:=G (m 2 (s (m 3 v2) (m 2 v7))) (a (m 3 (s v5 v0)) v3)
+def ek:=E v4 (s (a (m 2 v7) v5) v2)
+def ft:=E v7 (m 3 (k 64))
+def el:=L (a (k 256) z1) v4
+def fu:=L (s v5 v6) (m 2 z0)
+def em:=L v3 (k 128)
+def fv:=L (a (k 256) z1) v7
+def dr:=L (m 2 (a z0 z1)) (s v8 v9)
+def fw:=L v7 (k 257)
+def en:=L (a (k 257) z1) v4
+def fx:=L v3 (k 127)
+def ds:=G (m 2 (s (m 3 v2) (m 2 v6))) (a (m 3 (s v5 v0)) v3)
+def ep:=E v6 (m 3 (k 64))
+def fy:=L v2 (k 129)
+def fz:=L (a (k 129) z1) v0
+def fA:=L (s v0 v1) (m 2 (k 64))
+def dt:=L (m 2 (a (k 64) z1)) (s v4 v6)
+def fB:=G (m 2 (s (m 3 v1) (m 2 v6))) (a (m 3 (s v4 v0)) v2)
+def er:=L (m 5 v3) (a (a (s (a (m 4 v6) (m 4 v1)) (m 2 v2)) (m 5 v0)) (k 2))
+def fC:=L (a (k 256) z1) v3
+def fD:=L (s v1 v2) (m 2 (k 64))
+def fE:=L (m 2 (a z0 z1)) (s v4 v5)
+def bZ:=L (a (k 128) z1) v3
+def es:=L (s v4 v6) (m 2 (k 64))
+def fF:=L v7 (k 258)
+def fH:=L (a (k 258) z1) v7
+def du:=L (m 4 (k 64)) v11
+def bu:=E v8 z1
+def fJ:=L (k 2) v0
+def bA:=L v7 (s (a (m 2 v4) v0) (m 4 v2))
+def d0:=L v4 (s (a (m 2 v2) v0) (m 4 v1))
+def d1:=E v5 z1
+def fK:=L (s (a (a (s (m 2 v2) v4) z1) v3) v5) (s (a (m 3 v3) v1) (m 2 v0))
+def et:=L (s (a (a (s (m 2 v2) v4) z1) v3) v5) z0
+def fL:=L (s v2 v3) (m 2 (k 64))
+def b6:=T (a (a (a (a (a (a (a (a (a (a (m 32504625 (s v0 v1)) (m 30918210 v1)) (m (-29340872) v2)) (m 11730924 v3)) (m 12382566 (s v4 v5))) (m (-24112891) v6)) (m (-14303552) (s v7 v5))) (m 960668 (s (a (s v8 v9) (m 2 v10)) (m 2 v5)))) (m 4494213 v11)) (m 283687 v12)) (m 100 v10)) z0
+def fN:=L (a (a v6 (m 2 v2)) (m 2 v5)) v4
+def fP:=L v5 (a v3 v0)
+def z:=T (a (a (a (a (a (a (a (a (a (a (a (a (m 32504625 (s v0 v1)) (m 30918210 v1)) (m (-29340872) v2)) (m 11730924 v3)) (m 12382566 (s v4 v5))) (m (-24112891) v6)) (m (-14303552) (s v7 v5))) (m 960668 (s (a (s v8 v9) (m 2 v10)) (m 2 v5)))) (m 4494213 v11)) (m 30049828 v6)) (m 283687 v12)) (m 100 v10)) (m 50 v13)) z0
+def fQ:=L (m 2 v5) (a v4 v0)
+def fR:=L v2 (k 42)
+def fS:=L (s v4 v5) (m 2 (k 21))
+def d2:=L (a v0 v1) v4
+def eu:=L v2 (k 52)
+def dv:=L (a (k 42) z1) v4
+def dw:=L (a (k 52) z1) v3
+def dx:=L (s v10 (m 2 v5)) (m 4 (k 5))
+def dy:=L (m 4 (a (k 5) z1)) (s v10 (m 2 v5))
+def bB:=L (s v2 v3) (m 2 (k 21))
+def fU:=E v5 (m 2 (k 64))
+def fV:=L (m 4 (k 64)) v5
+def fW:=L (a (k 42) z1) v2
+def fX:=L (m 64 (a (k 2) z1)) (m 2 (a (s v1 v2) v4))
+def bP:=E v6 (k 64)
+def fY:=L v1 (k 53)
+def d3:=L (s v4 v6) (m 2 (k 25))
+def fZ:=L (a (k 37) z1) v3
+def g0:=L v3 (k 38)
+def g1:=L (a (k 38) z1) v3
+def dz:=L v5 z0
+def g2:=L (k 3) v4
+def g3:=L z0 v3
+def g4:=E v4 (s (a (m 2 v9) v5) v1)
+def g5:=L (m 64 (a (k 2) z1)) (m 2 (a (s v0 v1) v4))
+def g6:=L (a (s (m 5 (a (a (s (m 8 v0) (m 4 v4)) v5) v3)) (m 18 v7)) (m 10 v2)) v8
+def g7:=L (s v5 v6) (m 2 z1)
+def g8:=L (s v7 (m 2 v2)) (m 4 (k 5))
+def g9:=L v8 (k 53)
+def ga:=L (a (k 44) z1) v1
+def d4:=L (m 5 v5) (a (a (s (a (m 4 v6) (m 4 v3)) (m 2 v4)) (m 5 v0)) (k 2))
+def gb:=L (a (k 44) z1) v3
+def d5:=L (s v4 v6) (m 2 (k 22))
+def ew:=L v10 (k 20)
+def ex:=L (a (k 20) z1) v1
+def gc:=L (s v1 (m 2 v0)) (m 4 (k 5))
+def gd:=L v0 z1
+def gf:=L (s v1 (m 2 v0)) (m 4 (k 4))
+def gg:=L z1 v5
+def gh:=L (m 4 (a (k 4) z1)) (s v10 (m 2 v5))
+def ey:=L v12 (k 47)
+def gj:=L v8 (k 6)
+def gk:=L (a (k 6) z1) v8
+def gl:=L v7 (k 88)
+def ez:=L (a (k 88) z1) v7
+def gm:=L (a (k 20) z1) v10
+def gn:=L v7 (k 151)
+def eA:=L (s v2 v3) (m 2 (k 22))
+def eB:=L v7 (k 87)
+def gp:=L v12 (k 154)
+def gq:=L (a z0 z1) v6
+def gr:=L (m 5 v4) (a (a (s (a (m 4 v5) (m 4 v2)) (m 2 v3)) (m 5 v0)) (k 2))
+def gs:=E v5 (k 64)
+def gu:=L (a (k 87) z1) v4
+def gv:=L (m 2 (a (k 22) z1)) (s v2 v3)
+def gw:=L v2 (k 46)
+def gx:=L (a (k 46) z1) v4
+def gy:=E v3 (s (a (m 2 v6) v4) v1)
+def gz:=L (m 2 (a (k 3) z1)) (s v4 v5)
+def gA:=L (s v1 v2) (m 2 (k 23))
+def gB:=L (m 2 (a (k 23) z1)) (s v3 v4)
+def gC:=L (s v8 v9) (m 2 (k 6))
+def gD:=L (s v5 v6) v5
+def gE:=L (m 5 v4) (a (a (s (a (m 4 v7) (m 4 v2)) (m 2 v3)) (m 5 v0)) (k 2))
+def gF:=L (m 2 (a (k 6) z1)) (s v5 v6)
+def gG:=L v2 (k 50)
+def gH:=L v8 (k 14)
+def gJ:=L (m 2 (a (k 6) z1)) (s v8 v9)
+def gK:=L v12 (k 69)
+def gL:=L (a (k 14) z1) v8
+def gM:=L (a (k 69) z1) v12
+def gN:=L (s v8 v9) (m 2 (k 8))
+def gP:=L (m 2 (a (k 8) z1)) (s v8 v9)
+def gQ:=L v7 (k 93)
+def gR:=L (a (k 93) z1) v7
+@[reducible] def c0:List FQ.C:=[p [K,fJ] [1,1]]
+@[reducible] def c1:List FQ.C:=[p [e1,f9,fa] [1,1,1],p [e1,fz,fA] [1,1,1],p [ex,K,gc] [1,2,1],p [gd,ex,gf] [2,1,1]]
+@[reducible] def c2:List FQ.C:=[p [bt,B,ec,bl] [3,1,1,2],p [e,B,ec,l] [2,1,1,3]]
+@[reducible] def c3:List FQ.C:=[p [bt,h3,h4,eK,ev] [2,1,1,3,2],p [bt,eY,eZ,f0,f1] [2,1,2,2,2],p [V,h,l,fl,ed] [3,2,1,1,2],p [e,B,bx,gv,gw] [2,1,1,3,3]]
+@[reducible] def c4:List FQ.C:=[p [bt,fG,fM,fT,ev] [1,2,2,1,1],p [g,M,d8,l,d9] [2,2,2,2,1],p [g,M,d8,eL,d9] [2,2,2,2,1],p [M,d8,eL,bE,d9] [2,2,2,-2,1],p [M,d8,h5,bE,d9] [2,2,2,-2,1],p [x,J,g,de,eX,dN] [7,3,1,1,1,2],p [x,g,de,el,em,K] [4,1,1,1,2,3],p [x,J,g,de,en,fx] [7,3,1,1,1,2]]
+@[reducible] def c5:List FQ.C:=[p [V,g,M,bm,df,bn,f2] [5,3,3,3,4,1,6],p [V,g,M,bm,bn,ef,fm] [5,3,3,3,1,-4,6],p [V,e,d0,bE,d1,fK] [2,1,1,-3,1,1],p [bs,d0,bE,d1,et] [1,1,-5,1,1],p [g,M,bm,df,bs,bn,fR] [3,2,3,4,1,1,6],p [V,g,M,bm,bn,bB,fU] [5,3,3,3,1,6,-4],p [V,g,M,bm,bn,bB,ef] [5,3,3,3,1,6,-4],p [V,g,M,bm,bn,bB,fV] [5,3,3,3,1,6,4],p [g,df,bs,bn,dm,g2,dn] [3,4,3,1,2,3,8],p [V,gr,gs,B,bx,eA,gu] [19,2,8,5,5,8,10]]
+@[reducible] def c6:List FQ.C:=[p [x,J,g,eJ,gU,gV,gW,gX] [14,4,2,2,2,2,6,1],p [bq,br,dZ,B,bx,K,e0,f8] [18,-15,3,2,2,11,15,27],p [bY,bq,e9,B,bx,dm,ea,dn] [6,8,2,3,3,7,6,19],p [g,M,bs,ds,br,ep,en,fy] [3,2,1,1,3,2,3,3],p [bt,bY,fB,er,fC,fD,fE,K] [7,3,1,1,5,10,3,8],p [V,M,br,d0,bE,d1,ep,fL] [3,1,-1,1,-5,-1,-2,3],p [ds,br,bB,fW,fX,bP,K,fY] [2,6,2,2,3,4,6,6],p [g,M,bq,bs,ds,br,bB,et] [6,4,2,2,2,3,3,3],p [V,M,bq,br,d0,bB,bE,d1] [3,1,2,-1,1,3,-5,-1],p [g,bY,bq,bs,e9,dm,ea,dn] [3,3,4,3,1,2,3,8],p [g,M,d2,d4,bP,b4,gb,eu] [10,6,4,2,8,5,2,10],p [g,M,d2,d4,bP,b4,e3,bJ] [10,4,6,2,8,5,2,10],p [bX,d4,bv,bP,b4,B,bh,bJ] [9,2,2,8,5,5,5,10],p [V,bq,br,dZ,B,bx,eA,e0] [29,12,-10,2,5,5,18,10],p [bt,bY,bq,gy,er,gz,gA,K] [7,5,6,-5,1,5,9,5],p [bX,d4,bP,b4,B,bh,gB,dl] [9,2,8,5,5,5,2,10]]
+@[reducible] def c7:List FQ.C:=[p [x,J,W,g,ha,eU,hb,hc,hd] [7,3,3,1,1,6,-3,1,5],p [dR,dS,f4,b4,dT,bh,K,f5,bJ] [13,39,1,20,26,4,32,1,40],p [g,M,ej,bs,fs,ek,ft,el,fu] [3,2,3,1,1,6,8,6,3],p [g,M,d2,dR,dS,b4,dT,eu] [6,4,2,2,6,3,4,6],p [V,gD,eU,ek,gE,B,bx,gF,gG] [11,10,12,-10,2,5,5,10,18]]
+@[reducible] def c8:List FQ.C:=[p [bQ,x,da,g,db,dJ,dc,dd,K,dK] [4,4,2,2,6,1,-3,1,4,5],p [bw,bT,B,b4,bp,bU,K,bv,f7,dk] [120,60,140,140,480,7,314,160,14,190],p [bw,bT,B,b4,bp,bh,bU,K,fd,dl] [-30,120,100,255,420,40,3,526,6,390],p [e5,bw,bT,B,b4,bp,bh,K,fe,dl] [6,-6,12,8,27,36,8,44,6,54],p [e5,e6,bT,B,b4,bp,bh,K,fg,bJ] [9,3,18,13,45,60,13,73,9,90],p [bX,bw,B,bp,bU,K,bv,e7,dk,fh] [20,20,20,40,1,2,20,40,30,2],p [bQ,x,J,da,g,eJ,db,dc,fS,dd] [5,7,3,3,1,1,6,-3,5,1],p [bQ,x,da,g,db,dJ,dc,dd,dK,K] [4,4,2,2,6,1,-3,1,5,4],p [g,dh,d2,e6,bw,bv,bp,b4,dY,bJ] [3,1,3,1,4,2,4,2,1,4],p [bX,bw,bv,bp,B,bh,bU,e7,gn,dk] [23,20,20,40,21,1,1,40,2,30]]
+@[reducible] def c9:List FQ.C:=[p [dh,dU,dW,B,b4,dj,bh,dX,bv,f6,dY] [1460,1170,114,894,580,2796,314,29,1874,58,1460],p [dh,dU,dW,B,b4,dj,dX,K,e3,fb,fc] [190,120,60,140,140,480,7,314,160,14,190],p [g3,bt,ej,g4,dj,g5,g6,g7,g8,g9,ga] [5,26,55,60,120,20,1,55,18,1,100]]
+@[reducible] def c10:List FQ.C:=[p [b0,b,e,x,h,o,f,d,q,t,N,b3,F,dP] [1,5669098,6713243,29465354,1816108,268518,334244,267868,325,1499675,36484871,1499675,-18337224,3000100],p [b0,b,e,x,h,o,f,c,d,q,N,F,dV] [1,5669098,9712593,29465354,1816108,268518,334244,3000100,267868,1500000,36484871,-18337224,2999350],p [b0,b,x,o,f,c,d,t,b5,N,e2,bW,e8,bz] [1,5669098,103902212,2084626,334244,3000100,267868,1500000,18337224,44697464,16205008,1500000,28366575,26549817],p [b0,b,j,e,x,o,f,c,d,t,N,F,bW,bf] [1,5669098,2132216,10029351,28831838,2084626,334244,3000100,267868,1500000,32535897,-16205008,1500000,1816758],p [b0,b,e,g,o,f,c,d,t,b3,F,bC,dA,bf] [1,5669098,4673421,9059989,11144615,334244,3000100,267868,1500000,5355930,7270900,3855930,25608124,36484871],p [b0,b,e,h,o,f,c,d,t,b5,F,dB,bd,d6] [8,45352784,633380612,489830,16187178,2673952,24000800,2142944,273756666,291878968,-118619724,136878333,261756666,400679233],p [b0,b,j,x,g,o,f,c,d,dC,b3,F,bC,bk] [1,5669098,36484871,12406652,12161652,14246278,334244,3000100,267868,5489205,3040146,18147647,8529351,6989205],p [b0,b,e,h,o,f,c,d,t,b5,b3,F,bd,d6] [8,45352784,359623946,489830,16187178,2673952,24000800,2142944,136878333,291878968,136878333,-118619724,124878333,263800900],p [b0,b,j,e,x,g,o,f,c,d,N,F,bk] [1,5669098,5998700,8529351,29465354,1183242,3267868,334244,3000100,267868,30486171,-12338524,1500000],p [b0,b,x,h,f,c,d,t,N,b3,bC,dB,d7,dA] [174,986423052,4827286648,362724924,35599172,522017400,46609032,261000000,6291969344,683044346,3735306920,1205445607,11279642,1477647479],p [b0,b,e,g,o,c,d,t,b5,b3,F,d7,bd,d6] [8,45352784,377494464,1181390,17858398,24000800,2142944,201220303,285194088,94262223,-168756324,1336976,189220303,367416540],p [b0,b,j,x,g,o,c,d,t,b5,N,F,bC,eC] [1,5669098,673317,37811227,1525682,3610308,3000100,267868,1500000,2003433,32972511,-8139984,10198540,167122],p [b0,b,x,h,o,c,b2,d,t,b5,N,b3,b7,eD] [1,5669098,24476807,1148270,936356,3000100,334244,267868,1500000,6991411,29159216,1834244,8663931,9837750],p [b0,b,j,x,g,o,f,c,d,q,b5,eE,eF] [2,11338196,69704330,21547892,22690598,26859850,668488,6000200,535736,3000000,3265412,20324114,18147647],p [b6,b,e,x,h,o,f,q,t,fN,N,b3,F,dP] [4,17976852,19536134,75544432,6344462,1198,1134748,949,3841723,700,96450864,3841723,-46921300,7685744],p [b6,b,e,x,h,o,f,c,w,q,N,F,dV] [2,8988426,13609440,37772216,3172231,599,567374,3842522,350,1921336,48225782,-23460650,3841373],p [b6,b,x,o,f,c,w,t,b5,N,e2,bW,e8,bz] [1,4494213,67686523,1586415,283687,1921261,175,960668,11730325,29956943,9518762,960668,19161142,17574377],p [b6,b,j,e,x,o,f,c,w,t,N,F,bW,bf] [1,4494213,2211563,7430817,17633914,1586415,283687,1921261,175,960668,20314563,-9518762,960668,1586765],p [b6,b,e,g,o,f,c,w,t,b5,b3,F,bf,bd] [12,53930556,195000484,39645962,58682942,3404244,23055132,2100,68182443,117358696,68182443,-23405204,171995996,56654427],p [b6,b,j,e,x,g,o,f,c,w,F,bf,bk] [3,13482639,52067155,19410447,16115288,21275231,26034476,851061,5763783,525,16876180,20271518,2882004],p [b6,b,e,o,f,c,w,t,b5,N,b3,F,bf,bd] [4,17976852,38569520,6345660,1134748,7685044,700,22727481,12688924,39645962,22727481,-34232376,44116678,18884809],p [b6,b,j,e,x,g,o,f,c,w,N,F,bk] [1,4494213,3841373,6470149,18886108,334571,1920986,283687,1921261,175,20271518,-7888952,960668],p [b6,b,x,h,f,c,w,t,N,b3,bC,dB,d7,dA] [87,390996531,1594152320,138018105,14913799,167149707,15225,83578116,2073404092,205686904,1215929788,351571100,4883485,449210350],p [b6,b,e,h,o,c,w,t,b5,b3,F,d7,bd,d6] [16,71907408,517198242,1633846,23748794,30740176,2800,286127417,374458776,104567737,-230977036,2269496,270756729,519877932],p [b6,b,x,g,o,f,c,w,t,b5,N,F,bC,eC] [47,211228011,1223835669,54799045,129360550,395589,90299267,8225,45151396,116508801,984452826,-143718224,407668104,6468850],p [b6,b,x,h,o,c,b2,w,t,b5,N,b3,b7,eD] [1,4494213,13837849,1019391,567024,1921261,283687,175,960668,6747783,17081421,1244355,8167517,6433186],p [b6,b,j,x,dD,g,o,f,c,fP,q,eE,eF] [1,4494213,24112891,4223668,860721,6804720,8391135,283687,1921436,350,960668,6470149,6191283]]
+@[reducible] def c11:List FQ.C:=[p [r,b,j,e,dD,g,o,f,c,d,q,A,l,eG] [2,11338196,72969642,17058702,60972342,2366484,6535736,668488,6000200,535736,3000000,187600,63013976,18147647],p [r,b,x,g,o,f,c,d,gS,q,A,eH,K,gT] [1,5669098,114432296,37668063,39752689,334244,3000100,36752689,36484821,1500000,93800,78968292,106923762,9168587],p [r,b,j,dD,g,o,f,c,d,q,A,l,bl,eG] [2,11338196,72969642,60972342,2366484,6535736,668488,6000200,535736,3000000,187600,63013976,17058702,18147647],p [r,b,j,h,f,d,w,q,A,l,bl,eK,bz,bD] [2,11338196,79505378,4169252,668488,12536136,6000200,3000000,187600,89156920,93469000,80579550,6535736,21415515],p [r,b,j,x,J,g,o,f,d,w,q,A,eH,bf] [1,5669098,18337174,56511019,15427419,19330889,21415515,334244,6268068,3000100,1500000,93800,23956770,18147647],p [r,b,j,e,h,f,d,w,q,A,l,dE,bz,bD] [2,11338196,79505378,93469000,4169252,668488,12536136,6000200,3000000,187600,89156920,80579550,6535736,21415515],p [r,b,j,x,g,o,f,d,w,q,A,bf,V,K] [1,5669098,18337174,41083600,19330889,21415515,334244,6268068,3000100,1500000,93800,18147647,23956770,15427419],p [r,b,j,h,f,d,w,q,A,l,dE,bf,gY,bl] [1,5669098,18337174,2084626,334244,6268068,3000100,1500000,93800,44578460,18874260,18147647,21415515,46734500],p [r,b,j,o,f,d,w,q,A,b7,l,dE,gZ,h0] [1,5669098,36484821,2084626,334244,6268068,3000100,1500000,93800,42565248,36239956,14705008,23234359,24417601],p [r,b,j,x,g,o,f,d,w,q,A,b7,V,h1] [2,11338196,72969642,20457524,23234359,27403611,668488,12536136,6000200,3000000,187600,15427419,17058702,20867875],p [r,b,j,e,h,f,d,w,q,A,l,eM,dF,bD] [2,11338196,79505378,93469000,4169252,668488,12536136,6000200,3000000,187600,89156920,80579550,6535736,21415515],p [r,b,j,x,g,o,f,c,d,q,A,b7,eN,eP] [2,11338196,52101767,20457524,23234359,27403611,668488,6000200,535736,3000000,187600,15427419,17058702,20867875],p [r,b,j,e,h,f,c,d,q,A,b8,eQ,dG,V] [1,5669098,36484821,46734500,2084626,334244,3000100,267868,1500000,93800,44578460,18147647,21415515,23956770],p [r,b,j,e,h,f,c,d,q,A,b8,eQ,h2,eM] [1,5669098,36484821,46734500,2084626,334244,3000100,267868,1500000,93800,44578460,18147647,21415515,18874260],p [r,b,j,J,g,o,f,c,d,q,A,eN,b8,bf] [1,5669098,18337174,15427419,19330889,21415515,334244,3000100,267868,1500000,93800,23956770,-56511019,18147647],p [r,b,j,e,J,h,f,c,d,q,A,dH,bz,bD] [2,11338196,79505378,182625920,89156920,4169252,668488,6000200,535736,3000000,187600,80579550,6535736,21415515],p [r,b,j,e,J,h,c,bF,q,t,eR,A,b7,bz,eS] [3,17007294,139312707,80137987,132666272,6253878,978444,1069108,3430892,1069108,334244,281400,140923965,29858244,34996270],p [r,b,j,e,g,o,f,c,d,q,A,b7,dH,l] [1,5669098,36484821,20867875,1183242,3267868,334244,3000100,267868,1500000,93800,18147647,12338524,31506988],p [r,b,j,e,h,f,c,d,q,A,dH,b8,dG,bD] [2,11338196,72969642,93469000,4169252,668488,6000200,535736,3000000,187600,60972342,89156920,6535736,18147647],p [r,b,j,e,J,h,c,b2,d,bF,q,A,eT,dF,bD] [2,11338196,81510842,161234304,88488432,4169252,6000200,668488,2541200,668488,3000000,187600,88601406,9209688,22752491],p [r,b,j,e,h,c,bF,q,t,eR,A,b9,b7,dF,eS] [3,17007294,271978979,80137987,6253878,978444,1069108,3430892,1069108,334244,281400,132666272,140923965,29858244,34996270],p [r,b,j,e,g,o,f,c,d,q,A,b7,eT,l] [1,5669098,36484821,20867875,1183242,3267868,334244,3000100,267868,1500000,93800,18147647,12338524,31506988],p [r,b,j,e,h,f,c,d,q,A,eP,h6,b8,dG] [1,5669098,18337174,46734500,2084626,334244,3000100,267868,1500000,93800,18147647,23956770,44578460,21415515],p [r,b,j,e,J,h,f,c,d,q,A,b7,h7,h8] [1,5669098,39752689,69897445,44578460,2084626,334244,3000100,267868,1500000,93800,21415515,18874260,3267868],p [r,b,j,e,J,g,o,f,c,d,q,A,b7,h9] [1,5669098,30315559,15359291,6829940,7352504,9437130,334244,3000100,267868,1500000,93800,11978385,6169262],p [r,j,e,g,o,f,c,d,t,bg,A,i,l,dL,bG] [1,16837174,20507736,7352504,9437130,334244,3000100,267868,1500000,5669098,2762898,1500000,6829940,10478385,19647647],p [r,j,x,J,g,o,f,c,d,q,bg,A,bH,i,eV] [5,151937934,104680015,18325587,97374723,46825511,1671220,15000500,1339340,7500000,28345490,89786832,30486171,-30486171,30126032],p [r,j,h,f,d,w,q,bg,A,l,dM,dL,bl,eW] [1,36484821,2084626,334244,6268068,3000100,1500000,5669098,5762898,44578460,37021907,40289775,46734500,9437130],p [r,j,e,x,g,o,f,c,d,t,bg,A,i,bR,bG] [1,23822764,10029351,7141240,10845299,12929925,334244,3000100,267868,1500000,5669098,2762898,1500000,3492795,12662057],p [r,b,j,J,h,b2,d,t,O,i,U,l,D,y,be] [27,153065646,489437044,223027071,56284902,4524438,52233936,40500000,346062311,1105712121,61282812,980591349,362903262,1069773646,4500150],p [r,b,h,c,d,q,O,i,l,D,y,dg,dQ,bS,f3] [14,79367372,29184764,42001400,3750152,21000000,65911740,439388735,444958418,178913980,613817310,39116413,179140022,2339708,125712123],p [r,b,j,e,c,d,q,O,i,l,y,b1,B,bK,ba] [1,5669098,44312724,22055707,3000100,267868,1500000,8809725,24757955,47920900,14183210,167122,2084626,9952748,25559140]]
+@[reducible] def c12:List FQ.C:=[p [r,b,j,e,c,d,t,i,U,l,D,y,b1,B,bL] [2,11338196,58528410,27442284,6000200,535736,3000000,-342440,13905496,95841800,9834565,54749504,334244,4169252,31449150],p [r,b,e,c,d,t,i,l,D,y,bj,b1,B,bV,e4] [3,17007294,247163008,9000300,803604,155964945,150951285,194616881,38338710,301621170,50854181,501366,6253878,282071646,151464945],p [r,b,j,e,c,d,t,i,U,l,y,b1,B,ff,bL] [34,192749332,1073659490,863835254,102003400,9107512,51000000,13847650,157716912,1589972340,655373748,3715235,70877284,3933826,790334240],p [r,b,e,c,d,t,i,l,D,y,bj,b1,B,bM,bd] [3,17007294,247163008,9000300,803604,155964945,150951285,194616881,38338710,301621170,50854181,501366,6253878,282071646,151464945],p [r,b,j,e,c,d,i,l,y,B,bk,ba,fj,eb,bN] [1,5669098,36484821,48819126,3000100,267868,21415515,44578460,42737230,2084626,1500000,18874260,21415515,334244,39563162],p [r,b,j,e,c,d,t,i,U,l,D,y,B,fk,bV] [1,5669098,13478824,10029351,3000100,267868,1500000,1500000,7757955,44578460,9437130,33938020,2084626,334244,7490087],p [r,b,j,J,h,c,d,t,O,i,U,l,D,y,ee] [3,17007294,8561680,52373457,6253878,9000300,803604,4500000,39121655,126878625,10830924,81361923,48366030,140312926,1002732],p [r,j,e,g,o,f,c,d,q,O,bH,i,l,dp,dq] [3,85137554,7080267,31311405,19057497,1002732,9000300,803604,4500000,15063016,9253893,35935155,20489820,-5670448,-17007294],p [r,j,x,fp,g,o,f,c,d,q,bH,i,bb,bc,eg] [15,510790563,259063284,54976761,237147408,195453294,5013660,45001500,4018020,22500000,36481752,-91458513,-241015006,28345490,90378096],p [r,e,h,o,f,c,d,q,l,bb,bc,fq,fr,eh] [3,138592242,5448249,805629,1002732,9000300,803604,4500000,130512864,-11619596,5669098,118452438,109454463,27505761],p [r,j,x,J,g,o,f,d,w,t,i,bb,bc,fv,eg] [6,218908926,248574531,53782407,103057965,115565721,2005464,37608408,18000600,9000000,9000000,-5239192,11338196,113958513,58942941],p [r,j,h,f,d,w,dC,i,l,bb,bc,dr,bl,fw,eh] [3,109454463,6253878,1002732,18804204,9000300,111065721,-111065721,133735380,-233751038,5669098,115565721,140203500,231935046,28311390],p [r,j,x,J,g,o,f,d,w,t,i,bb,bc,em,dt] [3,50511522,138033057,32782257,53492667,59746545,1002732,18804204,9000300,4500000,4500000,-2619596,5669098,62870310,58942941],p [r,j,f,d,w,O,i,l,bb,bc,bZ,es,dr,B,bl] [3,97842552,1002732,18804204,9000300,21415515,64246545,133735380,31211434,5669098,56622780,9803604,4500000,6253878,82210833],p [r,j,h,f,d,w,O,i,l,bb,bc,bZ,es,dr,ed] [3,97842552,82210833,1002732,18804204,9000300,21415515,64246545,133735380,31211434,5669098,56622780,9803604,4500000,75956955],p [r,j,e,h,f,c,d,t,i,l,bb,bc,bZ,dt,fF] [3,50511522,140203500,6253878,1002732,9000300,803604,4500000,4500000,133735380,-2619596,5669098,56622780,58942941,59746545],p [r,j,g,o,f,c,d,t,i,U,l,bb,bc,bZ,fH] [12,319931970,72022757,97038269,4010928,36001200,3214416,18000000,18000000,58942941,146788444,225293380,22676392,32414582,152766794],p [r,j,e,g,o,f,c,d,q,bg,O,bH,i,l,du] [3,85137554,7080267,31311405,19057497,1002732,9000300,803604,4500000,11336846,15063016,9253893,35935155,20489820,5670448],p [r,j,e,g,o,f,c,d,q,bg,A,i,b8,bu,bR] [5,182424105,12160584,66888552,77311682,1671220,15000500,1339340,7500000,28345490,89786832,-30486171,-86354428,-30486171,30126032],p [r,b,j,e,h,c,d,q,i,bA,b8,bu,D,y,bS] [1,5669098,36484821,11716522,2084626,3000100,267868,1500000,18975801,27998854,-67416956,17304581,12779570,37857802,167122],p [r,j,e,g,o,f,c,d,q,i,bA,b8,bu,dp,dq] [3,109454463,31397176,22057512,28311390,1002732,9000300,803604,4500000,5809123,30126032,-100014308,5809123,-5670448,-17007294],p [r,j,e,g,o,f,c,d,q,i,b8,bu,bb,bc,dt] [3,19076367,61523208,22057512,28311390,1002732,9000300,803604,4500000,35935155,20489820,35935155,60250714,5669098,90378096],p [r,j,e,g,o,f,c,d,q,bg,i,bA,b8,bu,du] [3,109454463,31397176,22057512,28311390,1002732,9000300,803604,4500000,11336846,5809123,30126032,-100014308,5809123,5670448],p [z,b,W,e,bm,g,o,f,c,fQ,q,A,b9,b7] [1,4494213,57913,12348998,3944301,4279047,5865462,283687,1921436,175,960668,50,5879024,8438090],p [z,b,h,bF,q,O,i,bK,dv,l,D,be,y,dw,dx] [2,8988426,3172830,2355560,1921336,20612140,62317730,35322884,21096052,56326184,11181573,567374,42186800,23793662,6369860],p [z,b,h,b2,d,q,O,i,bK,dv,l,D,y,dw,dy] [3,13482639,4759245,851061,11527566,2882004,22123913,67222800,40785785,33320705,88022616,10453950,45949798,21093360,5764308],p [z,b,h,c,w,q,i,bK,dv,l,D,dg,dQ,bS,y] [2,8988426,3172830,3842522,350,1921336,33126651,56466442,77240511,33720961,17404664,5328998,24960783,283687,66253202],p [z,b,j,e,c,w,q,O,i,bK,l,b1,y,B,ba] [6,26965278,6871460,81972486,11527566,1050,5764008,37117714,102842532,45568356,193066452,851061,57213908,9518490,104427984],p [z,b,x,J,g,o,f,d,w,q,A,b9,bH,i,dN] [1,4494213,137339895,41616792,37482269,14303552,283687,3842522,1921436,960668,24765182,18319503,12382566,-12382566,41641312],p [z,b,J,h,f,d,w,q,A,b9,bR,d3,fZ,bl] [1,4494213,25324921,1586415,283687,3842522,1921436,960668,50,4015951,7151776,1920986,26034476,60259082],p [z,b,W,x,g,o,f,d,w,q,A,b9,bG,g0] [1,4494213,7913472,38279367,12717137,14303552,283687,3842522,1921436,960668,50,10406031,12382566,16876180],p [z,b,W,e,h,f,c,w,q,t,i,y,bR,g1,l] [2,8988426,11873874,61836420,3172830,567374,3842522,350,350,1920986,1920986,3841872,13343059,50147966,58681744]]
+@[reducible] def c13:List FQ.C:=[p [z,b,e,g,o,f,c,q,b9,i,y,bG,b8,bu,dz] [1,4494213,41665832,4279047,5865462,283687,1921436,960668,26757593,8438090,16876130,20820656,-20878569,8438090,350],p [z,b,W,e,h,t,O,i,y,l,be,bd,ba,dx,dz] [3,13482639,38246045,44214843,4759245,7136784,16179929,59931876,55143886,88022616,851061,4254780,69235212,9554790,10600020],p [z,b,W,e,h,bQ,t,i,y,D,l,be,bd,dx,bN] [1,4494213,7355372,30918210,1586415,3533340,41637261,43055696,86111342,11539202,29340872,283687,40676593,3184930,78516666],p [z,b,W,e,h,b2,d,t,O,i,y,l,bd,ba,dy] [1,4494213,10857435,8213480,1586415,283687,3842522,1244180,4636811,15438300,12329306,29340872,283512,14000420,1921436],p [z,b,h,d,i,U,y,D,l,be,bk,d5,bN,ew,dw] [2,8988426,3172830,5673040,2836870,12367284,55142776,12359353,58681744,567374,1921336,39445312,42296884,6369860,21438102],p [z,b,h,b2,d,t,b9,i,U,y,D,l,d5,bN,dy] [1,4494213,1586415,283687,3842522,960668,6070452,1244355,5638873,25044152,7000210,23270420,11427918,16499767,1921436],p [z,b,h,b2,t,b9,i,U,y,D,l,d5,bN,gg,gh] [1,4494213,1586415,283687,960668,6070452,1244355,5638873,25044152,7000210,23270420,11427918,16499767,3842522,1921436],p [z,b,x,h,b2,d,t,b9,i,y,D,be,bV,ey,gj] [90,404479170,21977688237,142777350,883903407,96040300,86460120,24618366717,13526374524,27052744548,4255648808,9607180,23152103080,867978757,12507975097],p [z,b,h,b2,d,t,b9,i,U,y,l,be,ey,gk,ba] [2538,11406312594,4026321270,2250330951,2708336460,2438175384,36928254061,5083776740,9127682312,46678155828,37538879075,270922476,1801255821,959341975,58612631760],p [z,b,W,e,h,b2,d,t,i,y,l,be,bV,ba,gl] [9,40447917,186313649,228897475,14277735,1592465,9604030,8646012,15042067,30083684,264067848,960718,126485161,156746756,139274121],p [z,b,W,e,h,d,t,i,U,y,l,be,ba,ez,ew] [4,17976852,58944826,49864495,6345660,11346080,3842672,9516412,14761669,78079300,117363488,1134748,92313616,3415589,12739720],p [z,b,W,e,h,b2,t,i,U,y,l,be,ba,ez,gm] [4,17976852,52137178,20364687,6345660,1134608,3842672,4977980,13627061,64464004,117363488,140,56006160,11357845,7683224],p [z,b,W,e,h,c,w,t,i,bM,y,D,l,dg,bS] [2,8988426,6200834,49921566,3172830,3842522,350,1921336,34087319,23656073,68174538,17404664,58681744,29329113,283687],p [z,b,e,h,c,w,t,i,bM,y,D,l,bj,b1,bd] [6,26965278,442189190,9518490,11527566,1050,215781126,207270516,385993896,414540732,52213992,322257478,129191026,851061,210017118],p [z,b,j,h,c,w,A,i,l,b1,bk,d5,ba,eB,gp] [1,4494213,754635747,1586415,1921261,175,309182150,-154591050,338522972,15459105,960668,142208484,630095124,478076702,30634523],p [z,b,e,h,c,w,A,bM,l,bk,ba,gq,eB,eb] [1,4494213,30918210,1586415,1921261,175,50,12382566,29340872,960668,11730924,18319503,14303552,283687],p [z,b,e,h,c,w,t,i,y,D,l,bj,b1,gx,e4] [6,26965278,184859926,9518490,11527566,1050,215781126,207270516,414540732,52213992,193592846,526394,851061,385993896,210017118],p [z,b,e,h,c,w,t,i,U,y,l,bj,b1,bL,gC] [6,26965278,112692622,9518490,11527566,1050,12943182,4432572,19681992,87592812,206714174,13647722,851061,104427984,7179174],p [z,b,e,h,c,w,i,y,D,l,b1,d3,gH,gJ,dM] [2,8988426,61269046,3172830,3842522,350,69090172,138180244,17404664,64355484,283687,526394,71927042,1921336,129191026],p [z,b,j,h,c,w,t,i,U,y,l,b1,bL,d3,gK] [80,359537040,1608734138,126913200,153700880,14000,76853440,-362529710,477116034,1183400716,3226036060,43938315,2696006520,1280388566,65181670],p [z,b,e,h,c,w,t,i,U,y,l,bL,d3,gL,gM] [7,31459491,53312195,11104905,13448827,1225,6724676,-62990411,32623055,4511048,205386104,82116468,106804669,69715087,1985809],p [z,b,e,h,c,w,t,i,y,D,l,bj,b1,bG,gN] [6,26965278,442189190,9518490,11527566,1050,215781126,207270516,414540732,52213992,322257478,129191026,851061,385993896,210017118],p [z,b,e,h,c,w,dC,A,i,D,l,bj,b1,gP,gQ] [6,26965278,184859926,9518490,11527566,1050,170212770,357447060,-178723380,52213992,193592846,526394,851061,175976778,385993896],p [z,b,e,h,c,b2,w,t,i,U,y,D,l,bj,gR] [12,53930556,11351197,19036980,23055132,3404244,2100,11528016,14932260,82882023,361392012,84002520,432227642,80137178,76077735],p [z,b,W,h,c,w,t,b9,O,i,U,y,D,l,ee] [1,4494213,16072978,1586415,1921261,175,960668,15715810,8831331,28873096,2836520,33766898,11539202,13625062,283687],p [z,b,e,h,c,b2,q,b9,i,bM,y,D,b8,bu,dz] [1,4494213,84166243,1586415,1921436,283687,960668,62042330,29438720,55821706,58877390,7000210,-32701458,29155033,350],p [z,W,e,x,g,o,f,c,bF,q,O,i,bA,dp,dq] [3,22304775,19410097,29694190,12837141,17596386,851061,5764308,350,2882004,4493964,13481542,11832728,-4495561,-13482639],p [z,W,e,x,g,o,f,c,bF,q,O,i,bA,bb,bc] [3,22304775,19410097,29694190,12837141,17596386,851061,5764308,350,2882004,4493964,13481542,11832728,-1348,4494213],p [z,W,e,x,g,o,f,c,w,q,bg,O,i,bA,du] [3,22304425,19410447,29696640,12837141,17596386,851061,5763783,525,2882004,8987078,4493614,13480842,11833428,4495561]]
+end _FC737_0
+private theorem _k0:FQ.allOk 1 _FC737_0.c0=true:=by decide +kernel
+private theorem _k1:FQ.allOk 2 _FC737_0.c1=true:=by decide +kernel
+private theorem _k2:FQ.allOk 3 _FC737_0.c2=true:=by decide +kernel
+private theorem _k3:FQ.allOk 4 _FC737_0.c3=true:=by decide +kernel
+private theorem _k4:FQ.allOk 5 _FC737_0.c4=true:=by decide +kernel
+private theorem _k5:FQ.allOk 6 _FC737_0.c5=true:=by decide +kernel
+private theorem _k6:FQ.allOk 7 _FC737_0.c6=true:=by decide +kernel
+private theorem _k7:FQ.allOk 8 _FC737_0.c7=true:=by decide +kernel
+private theorem _k8:FQ.allOk 9 _FC737_0.c8=true:=by decide +kernel
+private theorem _k9:FQ.allOk 10 _FC737_0.c9=true:=by decide +kernel
+private theorem _k10:FQ.allOk 13 _FC737_0.c10=true:=by decide +kernel
+private theorem _k11:FQ.allOk 14 _FC737_0.c11=true:=by decide +kernel
+private theorem _k12:FQ.allOk 14 _FC737_0.c12=true:=by decide +kernel
+private theorem _k13:FQ.allOk 14 _FC737_0.c13=true:=by decide +kernel
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -376,111 +380,112 @@ theorem pointE64_0_63:EvenRules53 64 ⟨48819126,46734500,-44578460,18874260,181
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with d0x0|d0x0|d0x0
-  ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-   ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 0 ζ h.q.hc h.q.hi h.q.hv.1 h.bi h.so h.pay.pos un yn ay erz az d0x0 d1x0
-   ·rcases step53 w (0) with d2x0|d2x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 1 ζ h.q.hc h.q.hi h.q.hv.1 h.bi h.so h.pay.pos h.pay.pole.1 un yn erz d0x0 d2x0
-    ·rcases splitGap53 h.q.hp (by decide) (0) with d3x0|d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 2 ζ h.q.hc h.q.hv.1 h.so h.pay.pos h.pay.pole.1 un ay ez erz kz d1x1 d2x0 d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 3 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.so h.pay.pos h.pay.pole.1 un ay erz d0x0 d1x1 d3x0
-   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d2x0|d2x0
-    ·rcases step53 r (2) with d3x0|d3x0
-     ·rcases splitGap53 h.q.hp (by decide) (0) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 0 h.q.he.2 d0x0 d1x1 d1x2 d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 4 ζ h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un ay az d0x0 d1x1 d3x0 d4x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 5 ζ h.q.hc h.q.hi h.bi h.so h.pay.pos h.pay.pole.1 un ay ez d0x0 d1x2 d2x0 d3x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 6 ζ h.q.hc h.q.he.2 h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un ya az d0x0 d1x1 d2x0
-   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d2x0|d2x0
-    ·rcases step53 r (2) with d3x0|d3x0
-     ·rcases splitGap53 h.q.hp (by decide) (0) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 0 h.q.he.2 d0x0 d1x1 d1x2 d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 4 ζ h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un ay az d0x0 d1x1 d3x0 d4x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 7 ζ h.q.hc h.q.hi h.bi h.so h.pay.pos h.pay.pole.1 un ay ez az d0x0 d2x0 d3x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 8 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un erz d0x0 d2x0
-   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d2x0|d2x0
-    ·rcases step53 r (2) with d3x0|d3x0
-     ·rcases splitGap53 h.q.hp (by decide) (0) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 0 h.q.he.2 d0x0 d1x1 d1x2 d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 4 ζ h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un ay az d0x0 d1x1 d3x0 d4x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 5 ζ h.q.hc h.q.hi h.bi h.so h.pay.pos h.pay.pole.1 un ay ez d0x0 d1x2 d2x0 d3x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 8 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un erz d0x0 d2x0
-   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d2x0|d2x0
-    ·rcases step53 r (2) with d3x0|d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 9 ζ h.q.hc h.q.hv.1 h.bi h.pay.pos h.pay.pole.1 un ay erz az d1x1 d1x2 d1x3 d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 10 ζ h.q.hc h.q.hi h.b0 h.so h.pay.pole.1 un ay ez az d0x0 d1x3 d2x0 d3x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 8 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un erz d0x0 d2x0
-   ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 11 ζ h.q.hc h.q.he.2 h.q.hv.1 h.b0 h.so h.pay.pole.1 un ay ez erz d0x0 d1x1 d1x3
-  ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 12 ζ h.q.hc h.q.hv.1 h.bi h.so h.pay.pole.1 h.pay.floor un ay ez erz az hz.hw d0x0
-  ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 13 ζ h.q.hc h.q.he.2 h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un yn ez kwz d0x0
+  rcases cost with q2|q2|q2
+  ·rcases h.zeros60 with ⟨q4,j1⟩|⟨q4,j1⟩|⟨q4,j1,j4,j7⟩|⟨q4,j1,j4,j7⟩|⟨q4,j1,j4,j7⟩|⟨q4,j1,j4,j7⟩|⟨q4,j1,j4,j7⟩
+   ·exact _P fun z=>FQ.f13 _k10 0 z h.q.hc h.q.hi h.q.hv.1 h.bi h.so h.pay.pos un yn ay erz az q2 q4
+   ·rcases step53 w (0) with q0|q0
+    ·exact _P fun z=>FQ.f13 _k10 1 z h.q.hc h.q.hi h.q.hv.1 h.bi h.so h.pay.pos h.pay.pole.1 un yn erz q2 q0
+    ·rcases splitGap53 h.q.hp (by decide) (0) with q1|q1
+     ·exact _P fun z=>FQ.f13 _k10 2 z h.q.hc h.q.hv.1 h.so h.pay.pos h.pay.pole.1 un ay ez erz kz j1 q0 q1
+     ·exact _P fun z=>FQ.f13 _k10 3 z h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.so h.pay.pos h.pay.pole.1 un ay erz q2 j1 q1
+   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q0|q0
+    ·rcases step53 r (2) with q1|q1
+     ·rcases splitGap53 h.q.hp (by decide) (0) with q5|q5
+      ·exact _P fun z=>FQ.f5 _k4 0 h.q.he.2 q2 j1 j4 q5
+      ·exact _P fun z=>FQ.f13 _k10 4 z h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un ay az q2 j1 q1 q5
+     ·exact _P fun z=>FQ.f13 _k10 5 z h.q.hc h.q.hi h.bi h.so h.pay.pos h.pay.pole.1 un ay ez q2 j4 q0 q1
+    ·exact _P fun z=>FQ.f13 _k10 6 z h.q.hc h.q.he.2 h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un ya az q2 j1 q0
+   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q0|q0
+    ·rcases step53 r (2) with q1|q1
+     ·rcases splitGap53 h.q.hp (by decide) (0) with q5|q5
+      ·exact _P fun z=>FQ.f5 _k4 0 h.q.he.2 q2 j1 j4 q5
+      ·exact _P fun z=>FQ.f13 _k10 4 z h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un ay az q2 j1 q1 q5
+     ·exact _P fun z=>FQ.f13 _k10 7 z h.q.hc h.q.hi h.bi h.so h.pay.pos h.pay.pole.1 un ay ez az q2 q0 q1
+    ·exact _P fun z=>FQ.f13 _k10 8 z h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un erz q2 q0
+   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q0|q0
+    ·rcases step53 r (2) with q1|q1
+     ·rcases splitGap53 h.q.hp (by decide) (0) with q5|q5
+      ·exact _P fun z=>FQ.f5 _k4 0 h.q.he.2 q2 j1 j4 q5
+      ·exact _P fun z=>FQ.f13 _k10 4 z h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un ay az q2 j1 q1 q5
+     ·exact _P fun z=>FQ.f13 _k10 5 z h.q.hc h.q.hi h.bi h.so h.pay.pos h.pay.pole.1 un ay ez q2 j4 q0 q1
+    ·exact _P fun z=>FQ.f13 _k10 8 z h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un erz q2 q0
+   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q0|q0
+    ·rcases step53 r (2) with q1|q1
+     ·exact _P fun z=>FQ.f13 _k10 9 z h.q.hc h.q.hv.1 h.bi h.pay.pos h.pay.pole.1 un ay erz az j1 j4 j7 q1
+     ·exact _P fun z=>FQ.f13 _k10 10 z h.q.hc h.q.hi h.b0 h.so h.pay.pole.1 un ay ez az q2 j7 q0 q1
+    ·exact _P fun z=>FQ.f13 _k10 8 z h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un erz q2 q0
+   ·exact _P fun z=>FQ.f13 _k10 11 z h.q.hc h.q.he.2 h.q.hv.1 h.b0 h.so h.pay.pole.1 un ay ez erz q2 j1 j7
+  ·exact _P fun z=>FQ.f13 _k10 12 z h.q.hc h.q.hv.1 h.bi h.so h.pay.pole.1 h.pay.floor un ay ez erz az hz.hw q2
+  ·exact _P fun z=>FQ.f13 _k10 13 z h.q.hc h.q.he.2 h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un yn ez kwz q2
  ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have t7:=h.pay.pole.1;have w0:=h.pay.pos;have w3:=h.q.he.2;have w4:=h.q.hv.1;have w6:=h.q.hv.2;have w7:=h.q.hc;have w9:=h.q.hi;have m5:=h.bi;have m6:=h.b0;have m7:=h.so
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases step53 k (2) with d0x0|d0x0
-  ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
-   ·rcases step53 k (0) with d2x0|d2x0
-    ·rcases step53 i (0) with d3x0|d3x0
-     ·rcases splitMultiple53 hb0 (by decide) (-1) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 0 ζ h.q.hc h.q.he.2 h.q.hi h.q.hK h.b0 h.so h.pay.pos h.pay.pole.1 un yn hg d1x0 d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 1 ζ h.q.hc h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un ue yn hg d2x0 d3x0 d4x0
-     ·rcases step53 k (-1) with d4x0|d4x0
-      ·rcases splitMultiple53 hb0 (by decide) (-1) with d5x0|d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 2 ζ h.q.hc h.q.he.2 h.q.hK h.b0 h.so h.pay.pos h.pay.pole.1 un yn hg d1x0 d3x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 0 h.q.hv.1 h.q.hv.2 h.b0 h.so re ie d4x0 d5x0
-      ·rcases splitGap53 h.q.hp (by decide) (0) with d5x0|d5x0
-       ·rcases splitMultiple53 hb0 (by decide) (0) with d6x0|d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 3 ζ h.q.hc h.q.he.2 h.bi h.pay.pos un ut yn hg d1x0 d3x0 d4x0 d5x0 d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 1 h.q.hv.1 h.q.hv.2 hw d2x0 d6x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 4 ζ h.q.hc h.q.he.2 h.q.hv.1 h.q.hv.2 h.b0 h.so h.pay.pos un ut yn hg d2x0 d5x0
-    ·rcases splitGap53 h.q.hp (by decide) (0) with d3x0|d3x0
-     ·rcases splitMultiple53 hb0 (by decide) (0) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 5 ζ h.q.hc h.q.he.2 h.q.hi h.bi h.pay.pos un ut yn hg d1x0 d2x0 d3x0 d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 2 h.q.hv.1 h.q.hv.2 hw d0x0 d4x0
-     ·rcases step53 k (1) with d4x0|d4x0
-      ·rcases step53 w (3) with d5x0|d5x0
-       ·rcases step53 i (0) with d6x0|d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 6 ζ h.q.hc h.q.he.2 h.q.hv.1 h.b0 h.so h.pay.pos un ut yn hg d3x0 d4x0 d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 7 ζ h.q.hc h.q.he.2 h.bi h.pay.pos un ut yn hg d1x0 d2x0 d3x0 d5x0 d6x0
-       ·rcases step53 r (3) with d6x0|d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 8 ζ h.q.hc h.q.he.2 h.so h.pay.pos un ut yn hg hw d1x0 d2x0 d5x0 d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 9 ζ h.q.hc h.q.he.2 h.q.hv.1 h.b0 h.so h.pay.pos un ut yn hg hw d4x0 d6x0
-      ·rcases splitGap53 h.q.hp (by decide) (1) with d5x0|d5x0
-       ·rcases splitMultiple53 hb0 (by decide) (0) with d6x0|d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 10 ζ h.q.hc h.q.he.2 h.q.hi h.bi h.pay.pos un ut yn hg d1x0 d4x0 d5x0 d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 2 h.q.hv.1 h.q.hv.2 hw d0x0 d6x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 11 ζ h.q.hc h.q.he.2 h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un yn hg hw d0x0 d5x0
-   ·rcases splitMultiple53 hb0 (by decide) (0) with d2x0|d2x0
-    ·rcases step53 w (-1) with d3x0|d3x0
-     ·rcases step53 k (1) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 12 ζ h.q.hc h.q.he.2 h.q.hi h.bi h.pay.pos h.pay.pole.1 un yn hg d1x0 d1x2 d1x3 d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 13 ζ h.q.hc h.q.he.2 h.q.hi h.bi h.pay.pos h.pay.pole.1 un yn hg d1x0 d1x2 d3x0 d4x0
-     ·rcases splitGap53 h.q.hp (by decide) (0) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f4 frk3 0 h.q.he.2 d1x3 d2x0 d3x0 d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 14 ζ h.q.hc h.q.he.2 h.q.hv.2 h.b0 h.so h.pay.pos h.pay.pole.1 un yn hg d0x0 d1x0 d4x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 3 h.q.hv.2 hw d0x0 d1x0 d2x0
-  ·rcases splitGap53 h.q.hp (by decide) (0) with d1x0|d1x0
-   ·rcases splitMultiple53 hb0 (by decide) (0) with d2x0|d2x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 15 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.2 h.bi h.pay.pos h.pay.pole.1 un yn hg d0x0 d1x0 d2x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 16 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.2 h.bi h.pay.pole.1 av yn ay rb hg hw d1x0 d2x0
-   ·rcases step53 k (3) with d2x0|d2x0
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 17 ζ h.q.hc h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn hg hw d0x0 d3x0
-     ·rcases splitMultiple53 hb0 (by decide) (0) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 18 ζ h.q.hc h.q.he.2 h.q.hi h.bi h.pay.pos h.pay.pole.1 un yn hg d0x0 d3x0 d3x3 d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 4 h.q.hv.2 hw d2x0 d3x0 d4x0
-    ·rcases splitGap53 h.q.hp (by decide) (1) with d3x0|d3x0
-     ·rcases splitMultiple53 hb0 (by decide) (0) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 19 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.2 h.bi h.pay.pole.1 h.pay.floor un av yn hg d2x0 d3x0 d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 20 ζ h.q.hc h.q.he.2 h.q.hi h.bi h.pay.pole.1 av yn ay rb hg ie hw d3x0 d4x0
-     ·rcases step53 k (4) with d4x0|d4x0
-      ·rcases h.vCases with d5x0|⟨d5x0,d5x1,d5x2,d5x3,d5x4,d5x5⟩
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 21 ζ h.q.hc h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn hg hw d2x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 22 ζ h.q.hc h.q.he.2 h.q.hi h.bi h.pay.pos h.pay.pole.1 un yn hg d3x0 d4x0 d5x0 d5x3
-      ·rcases splitGap53 h.q.hp (by decide) (2) with d5x0|d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 23 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.2 h.bi h.pay.pos h.pay.pole.1 un yn hg hw d4x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 24 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.2 h.b0 h.so h.pay.pos h.pay.pole.1 un yn hg hw d5x0
+  rcases step53 k (2) with q2|q2
+  ·rcases h.vCases with q4|⟨q4,j1,j4,j7,o1,o2⟩
+   ·rcases step53 k (0) with q0|q0
+    ·rcases step53 i (0) with q1|q1
+     ·rcases splitMultiple53 hb0 (by decide) (-1) with q5|q5
+      ·exact _P fun z=>FQ.f14 _k11 0 z w7 w3 w9 h.q.hK m6 m7 w0 t7 un yn hg q4 q5
+      ·exact _P fun z=>FQ.f14 _k11 1 z w7 w4 m6 m7 w0 t7 un ue yn hg q0 q1 q5
+     ·rcases step53 k (-1) with q5|q5
+      ·rcases splitMultiple53 hb0 (by decide) (-1) with q3|q3
+       ·exact _P fun z=>FQ.f14 _k11 2 z w7 w3 h.q.hK m6 m7 w0 t7 un yn hg q4 q1 q3
+       ·exact _P fun z=>FQ.f7 _k6 0 w4 w6 m6 m7 re ie q5 q3
+      ·rcases splitGap53 h.q.hp (by decide) (0) with q3|q3
+       ·rcases splitMultiple53 hb0 (by decide) (0) with q6|q6
+        ·exact _P fun z=>FQ.f14 _k11 3 z w7 w3 m5 w0 un ut yn hg q4 q1 q5 q3 q6
+        ·exact _P fun z=>FQ.f5 _k4 1 w4 w6 hw q0 q6
+       ·exact _P fun z=>FQ.f14 _k11 4 z w7 w3 w4 w6 m6 m7 w0 un ut yn hg q0 q3
+    ·rcases splitGap53 h.q.hp (by decide) (0) with q1|q1
+     ·rcases splitMultiple53 hb0 (by decide) (0) with q5|q5
+      ·exact _P fun z=>FQ.f14 _k11 5 z w7 w3 w9 m5 w0 un ut yn hg q4 q0 q1 q5
+      ·exact _P fun z=>FQ.f5 _k4 2 w4 w6 hw q2 q5
+     ·rcases step53 k (1) with q5|q5
+      ·rcases step53 w (3) with q3|q3
+       ·rcases step53 i (0) with q6|q6
+        ·exact _P fun z=>FQ.f14 _k11 6 z w7 w3 w4 m6 m7 w0 un ut yn hg q1 q5 q6
+        ·exact _P fun z=>FQ.f14 _k11 7 z w7 w3 m5 w0 un ut yn hg q4 q0 q1 q3 q6
+       ·rcases step53 r (3) with q6|q6
+        ·exact _P fun z=>FQ.f14 _k11 8 z w7 w3 m7 w0 un ut yn hg hw q4 q0 q3 q6
+        ·exact _P fun z=>FQ.f14 _k11 9 z w7 w3 w4 m6 m7 w0 un ut yn hg hw q5 q6
+      ·rcases splitGap53 h.q.hp (by decide) (1) with q3|q3
+       ·rcases splitMultiple53 hb0 (by decide) (0) with q6|q6
+        ·exact _P fun z=>FQ.f14 _k11 10 z w7 w3 w9 m5 w0 un ut yn hg q4 q5 q3 q6
+        ·exact _P fun z=>FQ.f5 _k4 2 w4 w6 hw q2 q6
+       ·exact _P fun z=>FQ.f14 _k11 11 z w7 w3 w4 m6 m7 w0 t7 un yn hg hw q2 q3
+   ·rcases splitMultiple53 hb0 (by decide) (0) with q0|q0
+    ·rcases step53 w (-1) with q1|q1
+     ·rcases step53 k (1) with q5|q5
+      ·exact _P fun z=>FQ.f14 _k11 12 z w7 w3 w9 m5 w0 t7 un yn hg q4 j4 j7 q5
+      ·exact _P fun z=>FQ.f14 _k11 13 z w7 w3 w9 m5 w0 t7 un yn hg q4 j4 q1 q5
+     ·rcases splitGap53 h.q.hp (by decide) (0) with q5|q5
+      ·exact _P fun z=>FQ.f4 _k3 0 w3 j7 q0 q1 q5
+      ·exact _P fun z=>FQ.f14 _k11 14 z w7 w3 w6 m6 m7 w0 t7 un yn hg q2 q4 q5
+    ·exact _P fun z=>FQ.f5 _k4 3 w6 hw q2 q4 q0
+  ·rcases splitGap53 h.q.hp (by decide) (0) with q4|q4
+   ·rcases splitMultiple53 hb0 (by decide) (0) with q0|q0
+    ·exact _P fun z=>FQ.f14 _k11 15 z w7 w3 w9 w6 m5 w0 t7 un yn hg q2 q4 q0
+    ·exact _P fun z=>FQ.f14 _k11 16 z w7 w3 w9 w6 m5 t7 av yn ay rb hg hw q4 q0
+   ·rcases step53 k (3) with q0|q0
+    ·rcases h.vCases with q1|⟨q1,j2,j8,j3,y2,y4⟩
+     ·exact _P fun z=>FQ.f14 _k11 17 z w7 w3 w9 m6 m7 w0 t7 un yn hg hw q2 q1
+     ·rcases splitMultiple53 hb0 (by decide) (0) with q5|q5
+      ·exact _P fun z=>FQ.f14 _k11 18 z w7 w3 w9 m5 w0 t7 un yn hg q2 q1 j3 q5
+      ·exact _P fun z=>FQ.f5 _k4 4 w6 hw q0 q1 q5
+    ·rcases splitGap53 h.q.hp (by decide) (1) with q1|q1
+     ·rcases splitMultiple53 hb0 (by decide) (0) with q5|q5
+      ·exact _P fun z=>FQ.f14 _k11 19 z w7 w3 w9 w6 m5 t7 h.pay.floor un av yn hg q0 q1 q5
+      ·exact _P fun z=>FQ.f14 _k11 20 z w7 w3 w9 m5 t7 av yn ay rb hg ie hw q1 q5
+     ·rcases step53 k (4) with q5|q5
+      ·rcases h.vCases with q3|⟨q3,j9,y8,y5,y9,y6⟩
+       ·exact _P fun z=>FQ.f14 _k11 21 z w7 w3 w9 m6 m7 w0 t7 un yn hg hw q0 q3
+       ·exact _P fun z=>FQ.f14 _k11 22 z w7 w3 w9 m5 w0 t7 un yn hg q1 q5 q3 y5
+      ·rcases splitGap53 h.q.hp (by decide) (2) with q3|q3
+       ·exact _P fun z=>FQ.f14 _k11 23 z w7 w3 w9 w6 m5 w0 t7 un yn hg hw q5 q3
+       ·exact _P fun z=>FQ.f14 _k11 24 z w7 w3 w9 w6 m6 m7 w0 t7 un yn hg hw q3
  ·intro k r e w a H G c b v i p T u h lev hb0 high
   norm_num[Level53] at lev
   subst H
@@ -490,123 +495,123 @@ theorem pointE64_0_63:EvenRules53 64 ⟨48819126,46734500,-44578460,18874260,181
   have ie:=high.src
   have hw:r+1≤w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
-  ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
-   ·rcases step53 r (50) with d2x0|d2x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f8 frk7 0 h.q.hv.1 h.q.hv.2 h.q.ha h.b0 h.so hg high.eq d1x0 d2x0
-    ·rcases step53 w (77) with d3x0|d3x0
-     ·rcases step53 i (0) with d4x0|d4x0
-      ·rcases splitGap53 h.q.hp (by decide) (25) with d5x0|d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 0 h.q.he.2 h.q.hv.1 h.q.ha h.b0 hg la high.eq d1x0 d4x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 25 ζ h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un ay cm hg high.eq d0x0 d3x0 d5x0
-      ·rcases splitMultiple53 hb0 (by decide) (1) with d5x0|d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 26 ζ h.q.he.2 h.q.hv.1 h.q.hv.2 h.b0 h.so h.pay.pos h.pay.pole.1 un yn cm hg la high.eq d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 27 ζ h.q.he.2 h.bi h.pay.pos un ut yn cm hg d0x0 d2x0 d3x0 d4x0 d5x0
-     ·rcases step53 k (37) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 5 h.q.hv.1 h.q.hv.2 h.b0 h.so d3x0 d4x0
-      ·rcases splitGap53 h.q.hp (by decide) (25) with d5x0|d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f4 frk3 1 h.q.he.2 d1x0 d3x0 d4x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 28 ζ h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un ay cm hg high.eq d1x0 d5x0
-   ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
-     ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 29 ζ h.q.hc h.q.he.2 h.q.hv.2 h.bi h.pay.floor un ay lm high.eq high.w5 d0x0 d1x0 d2x0 d3x1
-     ·rcases splitGap53 h.q.hp (by decide) (20) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 0 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha hg lm d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 30 ζ h.q.hc h.bi h.pay.pole.1 un yn lm high.eq d0x0 d1x0 d2x0 d3x1 d3x2 d3x3 d4x0
-     ·rcases step53 b (0) with d4x0|d4x0
-      ·rcases step53 i (0) with d5x0|d5x0
-       ·rcases splitGap53 h.q.hp (by decide) (21) with d6x0|d6x0
-        ·rcases step53 k (53) with d7x0|d7x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f8 frk7 1 lm high.eq high.w2 d1x0 d2x0 d3x1 d5x0 d6x0 d7x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk11 31 ζ h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un yn lm high.eq d0x0 d2x0 d3x3 d4x0 d6x0 d7x0
-        ·rcases step53 p (147) with d7x0|d7x0
-         ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f10 frk9 0 ay high.eq high.w5 d0x0 d1x0 d2x0 d3x1 d3x3 d6x0 d7x0 d8x0
-          ·rcases step53 a (4) with d9x0|d9x0
-           ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 1 high.eq high.w5 d0x0 d1x0 d2x0 d3x3 d5x0 d6x0 d7x0 d9x0
+  rcases h.vCases with q2|⟨q2,y0,o3,o4,o0,o5⟩
+  ·rcases splitMultiple53 hb0 (by decide) (2) with q4|q4
+   ·rcases step53 r (50) with q0|q0
+    ·exact _P fun z=>FQ.f8 _k7 0 h.q.hv.1 h.q.hv.2 h.q.ha h.b0 h.so hg high.eq q4 q0
+    ·rcases step53 w (77) with q1|q1
+     ·rcases step53 i (0) with q5|q5
+      ·rcases splitGap53 h.q.hp (by decide) (25) with q3|q3
+       ·exact _P fun z=>FQ.f9 _k8 0 h.q.he.2 h.q.hv.1 h.q.ha h.b0 hg la high.eq q4 q5 q3
+       ·exact _P fun z=>FQ.f14 _k11 25 z h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un ay cm hg high.eq q2 q1 q3
+      ·rcases splitMultiple53 hb0 (by decide) (1) with q3|q3
+       ·exact _P fun z=>FQ.f14 _k11 26 z h.q.he.2 h.q.hv.1 h.q.hv.2 h.b0 h.so h.pay.pos h.pay.pole.1 un yn cm hg la high.eq q3
+       ·exact _P fun z=>FQ.f14 _k11 27 z h.q.he.2 h.bi h.pay.pos un ut yn cm hg q2 q0 q1 q5 q3
+     ·rcases step53 k (37) with q5|q5
+      ·exact _P fun z=>FQ.f5 _k4 5 h.q.hv.1 h.q.hv.2 h.b0 h.so q1 q5
+      ·rcases splitGap53 h.q.hp (by decide) (25) with q3|q3
+       ·exact _P fun z=>FQ.f4 _k3 1 h.q.he.2 q4 q1 q5 q3
+       ·exact _P fun z=>FQ.f14 _k11 28 z h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 un ay cm hg high.eq q4 q3
+   ·rcases h.bucket hg with q0|⟨q0,j5⟩|⟨q0,j5⟩|⟨q0,j5⟩
+    ·rcases h.mains60 high.toHigh53 with ⟨q1,j2⟩|⟨q1,j2,j8,j3⟩|⟨q1,j2,j8,j3⟩|⟨q1,j2,j8,j3,y2⟩|⟨q1,j2,j8,j3,y2⟩
+     ·exact _P fun z=>FQ.f14 _k11 29 z h.q.hc h.q.he.2 h.q.hv.2 h.bi h.pay.floor un ay lm high.eq high.w5 q2 q4 q0 j2
+     ·rcases splitGap53 h.q.hp (by decide) (20) with q5|q5
+      ·exact _P fun z=>FQ.f6 _k5 0 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha hg lm q5
+      ·exact _P fun z=>FQ.f14 _k11 30 z h.q.hc h.bi h.pay.pole.1 un yn lm high.eq q2 q4 q0 j2 j8 j3 q5
+     ·rcases step53 b (0) with q5|q5
+      ·rcases step53 i (0) with q3|q3
+       ·rcases splitGap53 h.q.hp (by decide) (21) with q6|q6
+        ·rcases step53 k (53) with q7|q7
+         ·exact _P fun z=>FQ.f8 _k7 1 lm high.eq high.w2 q4 q0 j2 q3 q6 q7
+         ·exact _P fun z=>FQ.f14 _k11 31 z h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un yn lm high.eq q2 q0 j3 q5 q6 q7
+        ·rcases step53 p (147) with q7|q7
+         ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q8|q8
+          ·exact _P fun z=>FQ.f10 _k9 0 ay high.eq high.w5 q2 q4 q0 j2 j3 q6 q7 q8
+          ·rcases step53 a (4) with j0|j0
+           ·exact _P fun z=>FQ.f9 _k8 1 high.eq high.w5 q2 q4 q0 j3 q3 q6 q7 j0
            ·rcases step53 r (45) with d10x0|d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 1 hg high.eq high.w5 d0x0 d3x1 d5x0 d9x0 d10x0
+            ·exact _P fun z=>FQ.f7 _k6 1 hg high.eq high.w5 q2 j2 q3 j0 d10x0
             ·rcases splitGap53 h.q.hp (by decide) (22) with d11x0|d11x0
-             ·exact Int.not_lt.mp fun ζ=>FQ.f2 frk1 0 h.q.he.2 d10x0 d11x0
+             ·exact _P fun z=>FQ.f2 _k1 0 h.q.he.2 d10x0 d11x0
              ·rcases step53 p (121) with d12x0|d12x0
               ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (3) with d13x0|d13x0
-               ·exact Int.not_lt.mp fun ζ=>FQ.f10 frk9 1 ay high.eq high.w5 d0x0 d1x0 d2x0 d3x3 d5x0 d11x0 d12x0 d13x0
+               ·exact _P fun z=>FQ.f10 _k9 1 ay high.eq high.w5 q2 q4 q0 j3 q3 d11x0 d12x0 d13x0
                ·rcases step53 k (54) with d14x0|d14x0
-                ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 2 high.eq high.w5 d0x0 d1x0 d2x0 d3x1 d3x3 d5x0 d12x0 d14x0
-                ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 0 ζ h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un ay high.eq high.w5 d0x0 d1x0 d2x0 d3x3 d4x0 d14x0
+                ·exact _P fun z=>FQ.f9 _k8 2 high.eq high.w5 q2 q4 q0 j2 j3 q3 d12x0 d14x0
+                ·exact _P fun z=>FQ.f14 _k12 0 z h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un ay high.eq high.w5 q2 q4 q0 j3 q5 d14x0
               ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (3) with d13x0|d13x0
-               ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 1 ζ h.q.hc h.q.hi h.pay.pole.1 un ay high.eq d0x0 d1x0 d2x0 d3x1 d3x3 d4x0 d11x0 d13x0
+               ·exact _P fun z=>FQ.f14 _k12 1 z h.q.hc h.q.hi h.pay.pole.1 un ay high.eq q2 q4 q0 j2 j3 q5 d11x0 d13x0
                ·rcases step53 k (54) with d14x0|d14x0
-                ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 3 ya high.eq high.w5 d0x0 d1x0 d2x0 d3x1 d5x0 d13x0 d14x0
-                ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 2 ζ h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un ay high.eq high.w5 d0x0 d2x0 d3x3 d4x0 d12x0 d14x0
-         ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 3 ζ h.q.hc h.q.hi h.pay.pole.1 un ay high.eq d0x0 d1x0 d2x0 d3x1 d3x3 d4x0 d6x0 d8x0
-          ·rcases step53 k (53) with d9x0|d9x0
-           ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 4 ya lm high.w5 d0x0 d1x0 d2x0 d3x1 d5x0 d8x0 d9x0
+                ·exact _P fun z=>FQ.f9 _k8 3 ya high.eq high.w5 q2 q4 q0 j2 q3 d13x0 d14x0
+                ·exact _P fun z=>FQ.f14 _k12 2 z h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un ay high.eq high.w5 q2 q0 j3 q5 d12x0 d14x0
+         ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q8|q8
+          ·exact _P fun z=>FQ.f14 _k12 3 z h.q.hc h.q.hi h.pay.pole.1 un ay high.eq q2 q4 q0 j2 j3 q5 q6 q8
+          ·rcases step53 k (53) with j0|j0
+           ·exact _P fun z=>FQ.f9 _k8 4 ya lm high.w5 q2 q4 q0 j2 q3 q8 j0
            ·rcases step53 a (4) with d10x0|d10x0
             ·rcases step53 p (154) with d11x0|d11x0
-             ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 5 h.q.he.2 high.eq d0x0 d2x0 d3x3 d5x0 d6x0 d9x0 d10x0 d11x0
+             ·exact _P fun z=>FQ.f9 _k8 5 h.q.he.2 high.eq q2 q0 j3 q3 q6 j0 d10x0 d11x0
              ·rcases step53 r (44) with d12x0|d12x0
-              ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 2 ya hg lm d0x0 d3x1 d6x0 d8x0 d12x0
-              ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 4 ζ h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un high.eq d0x0 d2x0 d4x0 d8x0 d9x0 d10x0 d11x0 d12x0
+              ·exact _P fun z=>FQ.f7 _k6 2 ya hg lm q2 j2 q6 q8 d12x0
+              ·exact _P fun z=>FQ.f14 _k12 4 z h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un high.eq q2 q0 q5 q8 j0 d10x0 d11x0 d12x0
             ·rcases step53 r (45) with d11x0|d11x0
-             ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 1 hg high.eq high.w5 d0x0 d3x1 d5x0 d10x0 d11x0
+             ·exact _P fun z=>FQ.f7 _k6 1 hg high.eq high.w5 q2 j2 q3 d10x0 d11x0
              ·rcases splitGap53 h.q.hp (by decide) (22) with d12x0|d12x0
-              ·exact Int.not_lt.mp fun ζ=>FQ.f2 frk1 0 h.q.he.2 d11x0 d12x0
-              ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 5 ζ h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un ay high.eq high.w5 d0x0 d1x0 d2x0 d4x0 d7x0 d12x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f3 frk2 0 h.q.he.2 d0x0 d3x1 d5x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f4 frk3 2 h.q.he.2 h.bi d0x0 d3x1 d4x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 6 ζ h.q.hc h.q.he.2 h.q.hv.2 h.bi h.pay.pole.1 un ay lm high.eq high.w5 d0x0 d1x0 d2x0 d3x3
-     ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 6 ζ h.q.hc h.q.he.2 h.q.hv.2 h.bi h.pay.pole.1 un ay lm high.eq high.w5 d0x0 d1x0 d2x0 d3x3
-    ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 7 ζ h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn lm la high.eq d0x0 d2x0 d2x1
-    ·rcases step53 w (256) with d3x0|d3x0
-     ·rcases splitGap53 h.q.hp (by decide) (63) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 1 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d2x0 d4x0
-      ·rcases splitMultiple53 hb0 (by decide) (7) with d5x0|d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 8 ζ h.q.he.2 h.q.hv.1 h.q.ha h.b0 h.so h.pay.pos h.pay.pole.1 un yn la high.eq d2x0 d2x1 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 9 ζ h.q.hi h.bi h.so h.pay.pos h.pay.pole.1 un yn d0x0 d2x0 d2x1 d3x0 d4x0 d5x0
-     ·rcases step53 k (128) with d4x0|d4x0
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d5x0|d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f8 frk7 2 h.q.hv.1 h.q.hv.2 ay ie lm high.eq d2x0 d3x0 d5x0
-       ·rcases step53 i (0) with d6x0|d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 6 h.q.hv.1 h.b0 h.so d3x0 d4x0 d6x0
-        ·rcases step53 w (257) with d7x0|d7x0
-         ·rcases splitMultiple53 hb0 (by decide) (7) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 10 ζ h.q.he.2 h.q.hv.1 h.q.hv.2 h.b0 h.so h.pay.pos un ut ay high.eq d2x0 d2x1 d3x0 d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 11 ζ h.q.he.2 h.bi h.pay.pos un ut ya high.eq d0x0 d2x0 d2x1 d5x0 d6x0 d7x0 d8x0
-         ·rcases step53 k (127) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 7 h.q.hv.1 h.q.hv.2 h.b0 h.so d7x0 d8x0
-          ·rcases step53 r (129) with d9x0|d9x0
-           ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 3 h.q.hv.1 h.q.hv.2 ie lm high.eq d2x0 d7x0 d9x0
+              ·exact _P fun z=>FQ.f2 _k1 0 h.q.he.2 d11x0 d12x0
+              ·exact _P fun z=>FQ.f14 _k12 5 z h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 un ay high.eq high.w5 q2 q4 q0 q5 q7 d12x0
+       ·exact _P fun z=>FQ.f3 _k2 0 h.q.he.2 q2 j2 q3
+      ·exact _P fun z=>FQ.f4 _k3 2 h.q.he.2 h.bi q2 j2 q5
+     ·exact _P fun z=>FQ.f14 _k12 6 z h.q.hc h.q.he.2 h.q.hv.2 h.bi h.pay.pole.1 un ay lm high.eq high.w5 q2 q4 q0 j3
+     ·exact _P fun z=>FQ.f14 _k12 6 z h.q.hc h.q.he.2 h.q.hv.2 h.bi h.pay.pole.1 un ay lm high.eq high.w5 q2 q4 q0 j3
+    ·exact _P fun z=>FQ.f14 _k12 7 z h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn lm la high.eq q2 q0 j5
+    ·rcases step53 w (256) with q1|q1
+     ·rcases splitGap53 h.q.hp (by decide) (63) with q5|q5
+      ·exact _P fun z=>FQ.f6 _k5 1 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q0 q5
+      ·rcases splitMultiple53 hb0 (by decide) (7) with q3|q3
+       ·exact _P fun z=>FQ.f14 _k12 8 z h.q.he.2 h.q.hv.1 h.q.ha h.b0 h.so h.pay.pos h.pay.pole.1 un yn la high.eq q0 j5 q3
+       ·exact _P fun z=>FQ.f14 _k12 9 z h.q.hi h.bi h.so h.pay.pos h.pay.pole.1 un yn q2 q0 j5 q1 q5 q3
+     ·rcases step53 k (128) with q5|q5
+      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with q3|q3
+       ·exact _P fun z=>FQ.f8 _k7 2 h.q.hv.1 h.q.hv.2 ay ie lm high.eq q0 q1 q3
+       ·rcases step53 i (0) with q6|q6
+        ·exact _P fun z=>FQ.f5 _k4 6 h.q.hv.1 h.b0 h.so q1 q5 q6
+        ·rcases step53 w (257) with q7|q7
+         ·rcases splitMultiple53 hb0 (by decide) (7) with q8|q8
+          ·exact _P fun z=>FQ.f14 _k12 10 z h.q.he.2 h.q.hv.1 h.q.hv.2 h.b0 h.so h.pay.pos un ut ay high.eq q0 j5 q1 q8
+          ·exact _P fun z=>FQ.f14 _k12 11 z h.q.he.2 h.bi h.pay.pos un ut ya high.eq q2 q0 j5 q3 q6 q7 q8
+         ·rcases step53 k (127) with q8|q8
+          ·exact _P fun z=>FQ.f5 _k4 7 h.q.hv.1 h.q.hv.2 h.b0 h.so q7 q8
+          ·rcases step53 r (129) with j0|j0
+           ·exact _P fun z=>FQ.f7 _k6 3 h.q.hv.1 h.q.hv.2 ie lm high.eq q0 q7 j0
            ·rcases splitGap53 h.q.hp (by decide) (64) with d10x0|d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f2 frk1 1 h.q.he.2 d9x0 d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 12 ζ h.q.he.2 h.q.hv.1 h.q.hv.2 h.b0 h.so h.pay.pos un ut ay high.eq d2x0 d2x1 d4x0 d10x0
-      ·rcases splitGap53 h.q.hp (by decide) (64) with d5x0|d5x0
-       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d6x0|d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f8 frk7 2 h.q.hv.1 h.q.hv.2 ay ie lm high.eq d2x0 d3x0 d6x0
-        ·rcases step53 b (0) with d7x0|d7x0
-         ·rcases step53 i (0) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 4 h.q.he.2 ya lm high.w5 d3x0 d5x0 d6x0 d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 13 ζ h.q.he.2 h.pay.pos un ut lm high.eq d0x0 d2x0 d2x1 d4x0 d5x0 d6x0 d7x0 d8x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 14 ζ h.q.he.2 h.bi h.pay.pos un ut lm high.eq d0x0 d2x0 d2x1 d4x0 d5x0 d6x0 d7x0
-       ·rcases step53 w (258) with d6x0|d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 15 ζ h.q.he.2 h.q.hi h.bi h.pay.pos h.pay.pole.1 un ay high.eq d0x0 d2x0 d2x1 d4x0 d5x0 d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 16 ζ h.q.he.2 h.b0 h.so h.pay.pos h.pay.pole.1 un ay high.eq high.w5 d0x0 d2x0 d2x1 d4x0 d6x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 17 ζ h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn cm lm la high.eq d0x0 d2x1
-  ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
-   ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 18 ζ h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn cm hg high.eq d0x0 d0x1 d1x0
-   ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
-     ·exact Int.not_lt.mp fun ζ=>FQ.f1 frk0 0 d0x4 d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 19 ζ h.q.hc h.q.he.2 h.q.hi h.bi h.pay.pole.1 un yn high.eq high.w2 d0x0 d0x1 d1x0 d2x0 d3x3
-     ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 2 h.q.he.2 h.q.hi high.w2 d0x0 d0x1 d3x2
-     ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 3 ie high.w2 d0x0 d0x1 d3x1
-     ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 3 ie high.w2 d0x0 d0x1 d3x1
-    ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 20 ζ h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn high.eq high.w2 d0x0 d0x1 d2x0 d2x1
-    ·rcases splitGap53 h.q.hp (by decide) (64) with d3x0|d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 5 h.q.he.2 h.q.hv.2 high.eq high.w2 d0x0 d0x1 d2x0 d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 21 ζ h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn high.eq d0x0 d0x1 d2x0 d2x1 d3x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 22 ζ h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn cm high.eq high.w2 d0x0 d0x1 d2x1
+            ·exact _P fun z=>FQ.f2 _k1 1 h.q.he.2 j0 d10x0
+            ·exact _P fun z=>FQ.f14 _k12 12 z h.q.he.2 h.q.hv.1 h.q.hv.2 h.b0 h.so h.pay.pos un ut ay high.eq q0 j5 q5 d10x0
+      ·rcases splitGap53 h.q.hp (by decide) (64) with q3|q3
+       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with q6|q6
+        ·exact _P fun z=>FQ.f8 _k7 2 h.q.hv.1 h.q.hv.2 ay ie lm high.eq q0 q1 q6
+        ·rcases step53 b (0) with q7|q7
+         ·rcases step53 i (0) with q8|q8
+          ·exact _P fun z=>FQ.f7 _k6 4 h.q.he.2 ya lm high.w5 q1 q3 q6 q8
+          ·exact _P fun z=>FQ.f14 _k12 13 z h.q.he.2 h.pay.pos un ut lm high.eq q2 q0 j5 q5 q3 q6 q7 q8
+         ·exact _P fun z=>FQ.f14 _k12 14 z h.q.he.2 h.bi h.pay.pos un ut lm high.eq q2 q0 j5 q5 q3 q6 q7
+       ·rcases step53 w (258) with q6|q6
+        ·exact _P fun z=>FQ.f14 _k12 15 z h.q.he.2 h.q.hi h.bi h.pay.pos h.pay.pole.1 un ay high.eq q2 q0 j5 q5 q3 q6
+        ·exact _P fun z=>FQ.f14 _k12 16 z h.q.he.2 h.b0 h.so h.pay.pos h.pay.pole.1 un ay high.eq high.w5 q2 q0 j5 q5 q6
+    ·exact _P fun z=>FQ.f14 _k12 17 z h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn cm lm la high.eq q2 j5
+  ·rcases splitMultiple53 hb0 (by decide) (2) with q4|q4
+   ·exact _P fun z=>FQ.f14 _k12 18 z h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn cm hg high.eq q2 y0 q4
+   ·rcases h.bucket hg with q0|⟨q0,j5⟩|⟨q0,j5⟩|⟨q0,j5⟩
+    ·rcases h.mains60 high.toHigh53 with ⟨q1,j2⟩|⟨q1,j2,j8,j3⟩|⟨q1,j2,j8,j3⟩|⟨q1,j2,j8,j3,y2⟩|⟨q1,j2,j8,j3,y2⟩
+     ·exact _P fun z=>FQ.f1 _k0 0 o0 q1
+     ·exact _P fun z=>FQ.f14 _k12 19 z h.q.hc h.q.he.2 h.q.hi h.bi h.pay.pole.1 un yn high.eq high.w2 q2 y0 q4 q0 j3
+     ·exact _P fun z=>FQ.f6 _k5 2 h.q.he.2 h.q.hi high.w2 q2 y0 j8
+     ·exact _P fun z=>FQ.f6 _k5 3 ie high.w2 q2 y0 j2
+     ·exact _P fun z=>FQ.f6 _k5 3 ie high.w2 q2 y0 j2
+    ·exact _P fun z=>FQ.f14 _k12 20 z h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn high.eq high.w2 q2 y0 q0 j5
+    ·rcases splitGap53 h.q.hp (by decide) (64) with q1|q1
+     ·exact _P fun z=>FQ.f7 _k6 5 h.q.he.2 h.q.hv.2 high.eq high.w2 q2 y0 q0 q1
+     ·exact _P fun z=>FQ.f14 _k12 21 z h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn high.eq q2 y0 q0 j5 q1
+    ·exact _P fun z=>FQ.f14 _k12 22 z h.q.he.2 h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 un yn cm high.eq high.w2 q2 y0 j5
 theorem pointE64_1_63:EvenRules53 64 ⟨32504625,30918210,-29340872,11730924,12382566,-24112891,-14303552,960668,4494213,30049828,283687,100,50,0,0,0,0⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u h lev hb0 hz cost
@@ -615,43 +620,43 @@ theorem pointE64_1_63:EvenRules53 64 ⟨32504625,30918210,-29340872,11730924,123
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with d0x0|d0x0|d0x0
-  ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-   ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 14 ζ h.q.hc h.q.hi h.q.hv.1 h.bi h.so h.pay.pos yn ay ezr erz az d0x0 d1x0
-   ·rcases step53 w (0) with d2x0|d2x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 15 ζ h.q.hc h.q.hi h.q.hv.1 h.bi h.so h.pay.pos h.pay.pole.1 ut yn erz d0x0 d2x0
-    ·rcases splitGap53 h.q.hp (by decide) (0) with d3x0|d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 16 ζ h.q.hc h.q.hv.1 h.so h.pay.pos h.pay.pole.1 ut ay ez erz kz d1x1 d2x0 d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 17 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.so h.pay.pos h.pay.pole.1 ut ay erz d0x0 d1x1 d3x0
-   ·rcases splitGap53 h.q.hp (by decide) (0) with d2x0|d2x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 0 h.q.he.2 d0x0 d1x1 d1x2 d2x0
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d3x0|d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 18 ζ h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 ut ay ez az d0x0 d2x0 d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 19 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut d0x0 d2x0 d3x0
-   ·rcases splitGap53 h.q.hp (by decide) (0) with d2x0|d2x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 0 h.q.he.2 d0x0 d1x1 d1x2 d2x0
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d3x0|d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 20 ζ h.q.hc h.q.hi h.so h.pay.pos h.pay.pole.1 ut ay ez erz az d0x0 d2x0 d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 21 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut erz d0x0 d3x0
-   ·rcases splitGap53 h.q.hp (by decide) (0) with d2x0|d2x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f5 frk4 0 h.q.he.2 d0x0 d1x1 d1x2 d2x0
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d3x0|d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 20 ζ h.q.hc h.q.hi h.so h.pay.pos h.pay.pole.1 ut ay ez erz az d0x0 d2x0 d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 21 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut erz d0x0 d3x0
-   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d2x0|d2x0
-    ·rcases step53 r (2) with d3x0|d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 22 ζ h.q.hc h.q.hv.1 h.bi h.pay.pos h.pay.pole.1 ut ay erz az d1x1 d1x2 d1x3 d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 23 ζ h.q.hc h.q.hi h.bi h.so h.pay.pole.1 ut ay ez az d0x0 d1x3 d2x0 d3x0
-    ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 21 ζ h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut erz d0x0 d2x0
-   ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 24 ζ h.q.hc h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut ay ez erz d0x0 d1x1 d1x3
-  ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 25 ζ h.q.hc h.q.hv.1 h.bi h.so h.pay.pole.1 h.pay.floor ut ay ez erz az hz.hw d0x0
-  ·exact Int.not_lt.mp fun ζ=>FQ.f13 frk10 26 ζ h.q.hc h.q.he.2 h.q.hv.1 h.q.hK h.b0 h.so h.pay.pos h.pay.pole.1 uk yn kwz d0x0
+  rcases cost with q2|q2|q2
+  ·rcases h.zeros60 with ⟨q4,j1⟩|⟨q4,j1⟩|⟨q4,j1,j4,j7⟩|⟨q4,j1,j4,j7⟩|⟨q4,j1,j4,j7⟩|⟨q4,j1,j4,j7⟩|⟨q4,j1,j4,j7⟩
+   ·exact _P fun z=>FQ.f13 _k10 14 z h.q.hc h.q.hi h.q.hv.1 h.bi h.so h.pay.pos yn ay ezr erz az q2 q4
+   ·rcases step53 w (0) with q0|q0
+    ·exact _P fun z=>FQ.f13 _k10 15 z h.q.hc h.q.hi h.q.hv.1 h.bi h.so h.pay.pos h.pay.pole.1 ut yn erz q2 q0
+    ·rcases splitGap53 h.q.hp (by decide) (0) with q1|q1
+     ·exact _P fun z=>FQ.f13 _k10 16 z h.q.hc h.q.hv.1 h.so h.pay.pos h.pay.pole.1 ut ay ez erz kz j1 q0 q1
+     ·exact _P fun z=>FQ.f13 _k10 17 z h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.so h.pay.pos h.pay.pole.1 ut ay erz q2 j1 q1
+   ·rcases splitGap53 h.q.hp (by decide) (0) with q0|q0
+    ·exact _P fun z=>FQ.f5 _k4 0 h.q.he.2 q2 j1 j4 q0
+    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q1|q1
+     ·exact _P fun z=>FQ.f13 _k10 18 z h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 ut ay ez az q2 q0 q1
+     ·exact _P fun z=>FQ.f13 _k10 19 z h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut q2 q0 q1
+   ·rcases splitGap53 h.q.hp (by decide) (0) with q0|q0
+    ·exact _P fun z=>FQ.f5 _k4 0 h.q.he.2 q2 j1 j4 q0
+    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q1|q1
+     ·exact _P fun z=>FQ.f13 _k10 20 z h.q.hc h.q.hi h.so h.pay.pos h.pay.pole.1 ut ay ez erz az q2 q0 q1
+     ·exact _P fun z=>FQ.f13 _k10 21 z h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut erz q2 q1
+   ·rcases splitGap53 h.q.hp (by decide) (0) with q0|q0
+    ·exact _P fun z=>FQ.f5 _k4 0 h.q.he.2 q2 j1 j4 q0
+    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q1|q1
+     ·exact _P fun z=>FQ.f13 _k10 20 z h.q.hc h.q.hi h.so h.pay.pos h.pay.pole.1 ut ay ez erz az q2 q0 q1
+     ·exact _P fun z=>FQ.f13 _k10 21 z h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut erz q2 q1
+   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q0|q0
+    ·rcases step53 r (2) with q1|q1
+     ·exact _P fun z=>FQ.f13 _k10 22 z h.q.hc h.q.hv.1 h.bi h.pay.pos h.pay.pole.1 ut ay erz az j1 j4 j7 q1
+     ·exact _P fun z=>FQ.f13 _k10 23 z h.q.hc h.q.hi h.bi h.so h.pay.pole.1 ut ay ez az q2 j7 q0 q1
+    ·exact _P fun z=>FQ.f13 _k10 21 z h.q.hc h.q.he.2 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut erz q2 q0
+   ·exact _P fun z=>FQ.f13 _k10 24 z h.q.hc h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut ay ez erz q2 j1 j7
+  ·exact _P fun z=>FQ.f13 _k10 25 z h.q.hc h.q.hv.1 h.bi h.so h.pay.pole.1 h.pay.floor ut ay ez erz az hz.hw q2
+  ·exact _P fun z=>FQ.f13 _k10 26 z h.q.hc h.q.he.2 h.q.hv.1 h.q.hK h.b0 h.so h.pay.pos h.pay.pole.1 uk yn kwz q2
  ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 23 ζ h.q.hc h.q.he.1 h.q.hi h.q.hr h.b0 h.so h.pay.pos h.pay.pole.1 ur yn hg ie hw
+  exact _P fun z=>FQ.f14 _k12 23 z h.q.hc h.q.he.1 h.q.hi h.q.hr h.b0 h.so h.pay.pos h.pay.pole.1 ur yn hg ie hw
  ·intro k r e w a H G c b v i p T u h lev hb0 high
   norm_num[Level53] at lev
   subst H
@@ -661,145 +666,145 @@ theorem pointE64_1_63:EvenRules53 64 ⟨32504625,30918210,-29340872,11730924,123
   have ie:=high.src
   have hw:r+1≤w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases splitGap53 h.q.hp (by decide) (21) with d0x0|d0x0
-  ·rcases step53 r (42) with d1x0|d1x0
-   ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 4 h.q.hv.1 h.q.hv.2 h.q.ha hg ie lm d1x0
-   ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
-    ·rcases splitMultiple53 hb0 (by decide) (2) with d3x0|d3x0
-     ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 6 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha h.b0 h.so hg high.eq d0x0 d3x0
-     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
-      ·rcases h.bucket hg with d5x0|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩
-       ·rcases step53 k (52) with d6x0|d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f8 frk7 3 h.q.hv.1 h.q.hv.2 ie lm high.eq d3x0 d5x0 d6x0
-        ·rcases splitGap53 h.modT (by decide) (5) with d7x0|d7x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 24 ζ h.q.hc h.bi av yn lm high.eq d0x0 d1x0 d2x0 d3x0 d4x1 d5x0 d6x0 d7x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 25 ζ h.q.hc h.bi h.pay.floor un yn lm high.eq d0x0 d1x0 d2x0 d3x0 d5x0 d6x0 d7x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 5 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d0x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 6 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d0x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 7 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d0x0 d5x0
-      ·rcases h.bucket hg with d5x0|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 26 ζ h.q.hc h.bi h.pay.pole.1 ut yn high.eq d0x0 d1x0 d2x0 d3x0 d4x1 d4x2 d4x3 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 5 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d0x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 6 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d0x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 7 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d0x0 d5x0
-      ·rcases h.bucket hg with d5x0|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩
-       ·rcases step53 b (0) with d6x0|d6x0
-        ·rcases step53 i (0) with d7x0|d7x0
-         ·rcases step53 k (53) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 6 lm high.eq d0x0 d1x0 d3x0 d5x0 d7x0 d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 27 ζ h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 ut yn lm high.eq d0x0 d2x0 d4x3 d5x0 d6x0 d8x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f3 frk2 0 h.q.he.2 d2x0 d4x1 d7x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f4 frk3 2 h.q.he.2 h.bi d2x0 d4x1 d6x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 5 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d0x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 6 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d0x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 7 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm d0x0 d5x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 7 h.q.hv.1 h.q.hv.2 hg ie lm high.eq d0x0 d4x1
-      ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 7 h.q.hv.1 h.q.hv.2 hg ie lm high.eq d0x0 d4x1
-    ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 8 h.q.he.2 h.q.hv.2 hg high.eq high.w2 d0x0 d2x0 d2x1
-  ·rcases h.bucket hg with d1x0|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩
-   ·rcases splitMultiple53 hb0 (by decide) (2) with d2x0|d2x0
-    ·rcases splitGap53 h.q.hp (by decide) (25) with d3x0|d3x0
-     ·rcases step53 k (37) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 28 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.b0 h.so h.pay.pos un ut yn hg ie la high.eq d4x0
-      ·rcases step53 i (0) with d5x0|d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 7 h.q.he.2 h.q.hv.1 h.q.ha h.b0 hg la high.eq d2x0 d3x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 29 ζ h.q.hc h.q.hv.2 h.bi h.pay.pos un ut yn hg ie d2x0 d3x0 d4x0 d5x0
-     ·rcases step53 k (38) with d4x0|d4x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 30 ζ h.q.hc h.q.he.1 h.q.hv.1 h.b0 h.so h.pay.pos un ut yn hg ie d3x0 d4x0
-      ·rcases h.vCases with d5x0|⟨d5x0,d5x1,d5x2,d5x3,d5x4,d5x5⟩
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk12 31 ζ h.q.hc h.q.he.1 h.q.hi h.bi h.pay.pos h.pay.pole.1 ut yn ay high.eq d1x0 d2x0 d4x0 d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 0 ζ h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 yn ie high.eq d1x0 d3x0 d5x0 d5x1 d5x5
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d5x0|d5x0
-       ·rcases step53 k (53) with d6x0|d6x0
-        ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 8 h.q.hv.1 ay ie lm high.eq d0x0 d1x0 d2x0 d5x0 d6x0
-        ·rcases splitGap53 h.modT (by decide) (5) with d7x0|d7x0
-         ·rcases h.uCases with d8x0|⟨d8x0,d8x1,d8x2,d8x3,d8x4⟩
-          ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 1 ζ h.q.hc h.q.he.1 h.q.hi h.bi ay lm high.eq d1x0 d3x0 d4x1 d5x0 d6x0 d7x0 d8x0
-          ·rcases step53 p (53) with d9x0|d9x0
+  rcases splitGap53 h.q.hp (by decide) (21) with q2|q2
+  ·rcases step53 r (42) with q4|q4
+   ·exact _P fun z=>FQ.f6 _k5 4 h.q.hv.1 h.q.hv.2 h.q.ha hg ie lm q4
+   ·rcases h.vCases with q0|⟨q0,j5,o6,o7,o8,o9⟩
+    ·rcases splitMultiple53 hb0 (by decide) (2) with q1|q1
+     ·exact _P fun z=>FQ.f9 _k8 6 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha h.b0 h.so hg high.eq q2 q1
+     ·rcases h.mains60 high.toHigh53 with ⟨q5,q9⟩|⟨q5,q9,y1,j6⟩|⟨q5,q9,y1,j6⟩|⟨q5,q9,y1,j6,y3⟩|⟨q5,q9,y1,j6,y3⟩
+      ·rcases h.bucket hg with q3|⟨q3,j9⟩|⟨q3,j9⟩|⟨q3,j9⟩
+       ·rcases step53 k (52) with q6|q6
+        ·exact _P fun z=>FQ.f8 _k7 3 h.q.hv.1 h.q.hv.2 ie lm high.eq q1 q3 q6
+        ·rcases splitGap53 h.modT (by decide) (5) with q7|q7
+         ·exact _P fun z=>FQ.f14 _k12 24 z h.q.hc h.bi av yn lm high.eq q2 q4 q0 q1 q9 q3 q6 q7
+         ·exact _P fun z=>FQ.f14 _k12 25 z h.q.hc h.bi h.pay.floor un yn lm high.eq q2 q4 q0 q1 q3 q6 q7
+       ·exact _P fun z=>FQ.f6 _k5 5 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q2 q3
+       ·exact _P fun z=>FQ.f6 _k5 6 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q2 q3
+       ·exact _P fun z=>FQ.f6 _k5 7 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q2 q3
+      ·rcases h.bucket hg with q3|⟨q3,j9⟩|⟨q3,j9⟩|⟨q3,j9⟩
+       ·exact _P fun z=>FQ.f14 _k12 26 z h.q.hc h.bi h.pay.pole.1 ut yn high.eq q2 q4 q0 q1 q9 y1 j6 q3
+       ·exact _P fun z=>FQ.f6 _k5 5 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q2 q3
+       ·exact _P fun z=>FQ.f6 _k5 6 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q2 q3
+       ·exact _P fun z=>FQ.f6 _k5 7 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q2 q3
+      ·rcases h.bucket hg with q3|⟨q3,j9⟩|⟨q3,j9⟩|⟨q3,j9⟩
+       ·rcases step53 b (0) with q6|q6
+        ·rcases step53 i (0) with q7|q7
+         ·rcases step53 k (53) with q8|q8
+          ·exact _P fun z=>FQ.f7 _k6 6 lm high.eq q2 q4 q1 q3 q7 q8
+          ·exact _P fun z=>FQ.f14 _k12 27 z h.q.hc h.q.he.2 h.q.hi h.pay.pole.1 ut yn lm high.eq q2 q0 j6 q3 q6 q8
+         ·exact _P fun z=>FQ.f3 _k2 0 h.q.he.2 q0 q9 q7
+        ·exact _P fun z=>FQ.f4 _k3 2 h.q.he.2 h.bi q0 q9 q6
+       ·exact _P fun z=>FQ.f6 _k5 5 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q2 q3
+       ·exact _P fun z=>FQ.f6 _k5 6 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q2 q3
+       ·exact _P fun z=>FQ.f6 _k5 7 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm q2 q3
+      ·exact _P fun z=>FQ.f7 _k6 7 h.q.hv.1 h.q.hv.2 hg ie lm high.eq q2 q9
+      ·exact _P fun z=>FQ.f7 _k6 7 h.q.hv.1 h.q.hv.2 hg ie lm high.eq q2 q9
+    ·exact _P fun z=>FQ.f7 _k6 8 h.q.he.2 h.q.hv.2 hg high.eq high.w2 q2 q0 j5
+  ·rcases h.bucket hg with q4|⟨q4,j1⟩|⟨q4,j1⟩|⟨q4,j1⟩
+   ·rcases splitMultiple53 hb0 (by decide) (2) with q0|q0
+    ·rcases splitGap53 h.q.hp (by decide) (25) with q1|q1
+     ·rcases step53 k (37) with q5|q5
+      ·exact _P fun z=>FQ.f14 _k12 28 z h.q.hc h.q.hv.1 h.q.hv.2 h.b0 h.so h.pay.pos un ut yn hg ie la high.eq q5
+      ·rcases step53 i (0) with q3|q3
+       ·exact _P fun z=>FQ.f9 _k8 7 h.q.he.2 h.q.hv.1 h.q.ha h.b0 hg la high.eq q0 q1 q3
+       ·exact _P fun z=>FQ.f14 _k12 29 z h.q.hc h.q.hv.2 h.bi h.pay.pos un ut yn hg ie q0 q1 q5 q3
+     ·rcases step53 k (38) with q5|q5
+      ·exact _P fun z=>FQ.f14 _k12 30 z h.q.hc h.q.he.1 h.q.hv.1 h.b0 h.so h.pay.pos un ut yn hg ie q1 q5
+      ·rcases h.vCases with q3|⟨q3,j9,y8,y5,y9,y6⟩
+       ·exact _P fun z=>FQ.f14 _k12 31 z h.q.hc h.q.he.1 h.q.hi h.bi h.pay.pos h.pay.pole.1 ut yn ay high.eq q4 q0 q5 q3
+       ·exact _P fun z=>FQ.f14 _k13 0 z h.q.hc h.q.hi h.b0 h.so h.pay.pos h.pay.pole.1 yn ie high.eq q4 q1 q3 j9 y6
+    ·rcases h.vCases with q1|⟨q1,j2,j8,j3,y2,y4⟩
+     ·rcases h.mains60 high.toHigh53 with ⟨q5,q9⟩|⟨q5,q9,y1,j6⟩|⟨q5,q9,y1,j6⟩|⟨q5,q9,y1,j6,y3⟩|⟨q5,q9,y1,j6,y3⟩
+      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q3|q3
+       ·rcases step53 k (53) with q6|q6
+        ·exact _P fun z=>FQ.f9 _k8 8 h.q.hv.1 ay ie lm high.eq q2 q4 q0 q3 q6
+        ·rcases splitGap53 h.modT (by decide) (5) with q7|q7
+         ·rcases h.uCases with q8|⟨q8,t0,y7,t1,t2⟩
+          ·exact _P fun z=>FQ.f14 _k13 1 z h.q.hc h.q.he.1 h.q.hi h.bi ay lm high.eq q4 q1 q9 q3 q6 q7 q8
+          ·rcases step53 p (53) with j0|j0
            ·rcases step53 r (44) with d10x0|d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 8 h.q.hv.1 hg ie lm d0x0 d8x2 d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f10 frk9 2 h.q.he.1 um ay high.eq d1x0 d2x0 d4x1 d5x0 d7x0 d9x0 d10x0
+            ·exact _P fun z=>FQ.f6 _k5 8 h.q.hv.1 hg ie lm q2 y7 d10x0
+            ·exact _P fun z=>FQ.f10 _k9 2 h.q.he.1 um ay high.eq q4 q0 q9 q3 q7 j0 d10x0
            ·rcases step53 r (44) with d10x0|d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 8 h.q.hv.1 hg ie lm d0x0 d8x2 d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 2 ζ h.q.hc h.q.he.1 h.q.hi h.bi um ay high.eq d1x0 d2x0 d3x0 d4x1 d5x0 d7x0 d10x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 3 ζ h.q.hc h.q.he.1 h.q.hi h.bi h.pay.floor un ay lm high.eq d1x0 d3x0 d5x0 d6x0 d7x0
-       ·rcases splitGap53 h.q.hp (by decide) (22) with d6x0|d6x0
-        ·rcases step53 r (44) with d7x0|d7x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 9 h.q.hv.1 ya hg ie lm d0x0 d5x0 d7x0
-         ·rcases step53 T (20) with d8x0|d8x0
-          ·rcases step53 k (52) with d9x0|d9x0
-           ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 10 h.q.hv.1 h.q.hv.2 ie high.w5 d1x0 d2x0 d7x0 d9x0
-           ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 4 ζ h.q.hc h.bi un high.eq high.w5 d1x0 d2x0 d3x0 d4x1 d5x0 d6x0 d7x0 d8x0 d9x0
-          ·rcases h.uCases with d9x0|⟨d9x0,d9x1,d9x2,d9x3,d9x4⟩
+            ·exact _P fun z=>FQ.f6 _k5 8 h.q.hv.1 hg ie lm q2 y7 d10x0
+            ·exact _P fun z=>FQ.f14 _k13 2 z h.q.hc h.q.he.1 h.q.hi h.bi um ay high.eq q4 q0 q1 q9 q3 q7 d10x0
+         ·exact _P fun z=>FQ.f14 _k13 3 z h.q.hc h.q.he.1 h.q.hi h.bi h.pay.floor un ay lm high.eq q4 q1 q3 q6 q7
+       ·rcases splitGap53 h.q.hp (by decide) (22) with q6|q6
+        ·rcases step53 r (44) with q7|q7
+         ·exact _P fun z=>FQ.f7 _k6 9 h.q.hv.1 ya hg ie lm q2 q3 q7
+         ·rcases step53 T (20) with q8|q8
+          ·rcases step53 k (52) with j0|j0
+           ·exact _P fun z=>FQ.f7 _k6 10 h.q.hv.1 h.q.hv.2 ie high.w5 q4 q0 q7 j0
+           ·exact _P fun z=>FQ.f14 _k13 4 z h.q.hc h.bi un high.eq high.w5 q4 q0 q1 q9 q3 q6 q7 q8 j0
+          ·rcases h.uCases with j0|⟨j0,t3,t4,t5,t6⟩
            ·rcases splitGap53 h.modT (by decide) (5) with d10x0|d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f2 frk1 2 d8x0 d9x0 d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 5 ζ h.q.hc h.bi h.pay.floor un ay ie high.eq high.w5 d1x0 d2x0 d3x0 d6x0 d7x0 d10x0
+            ·exact _P fun z=>FQ.f2 _k1 2 q8 j0 d10x0
+            ·exact _P fun z=>FQ.f14 _k13 5 z h.q.hc h.bi h.pay.floor un ay ie high.eq high.w5 q4 q0 q1 q6 q7 d10x0
            ·rcases splitGap53 h.modT (by decide) (4) with d10x0|d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f2 frk1 3 um d8x0 d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 6 ζ h.q.hc h.bi h.pay.floor ay ie high.eq high.w5 d1x0 d2x0 d3x0 d6x0 d7x0 d9x0 d10x0
-        ·rcases step53 p (47) with d7x0|d7x0
-         ·rcases step53 a (6) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 7 ζ h.q.hc h.q.hv.1 h.bi h.pay.floor un ay ie high.eq d1x0 d2x0 d4x1 d6x0 d7x0 d8x0
-          ·rcases step53 k (53) with d9x0|d9x0
-           ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 11 h.q.hv.1 h.q.hv.2 ie high.w5 d1x0 d2x0 d6x0 d9x0
-           ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 8 ζ h.q.hc h.bi h.pay.floor un ay ie high.eq high.w5 d1x0 d3x0 d4x1 d7x0 d8x0 d9x0
-         ·rcases step53 k (53) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 11 h.q.hv.1 h.q.hv.2 ie high.w5 d1x0 d2x0 d6x0 d8x0
-          ·rcases step53 w (88) with d9x0|d9x0
-           ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 9 ζ h.q.hc h.q.he.1 h.q.hi h.bi h.pay.floor un ay high.eq d1x0 d3x0 d4x1 d6x0 d8x0 d9x0
+            ·exact _P fun z=>FQ.f2 _k1 3 um q8 d10x0
+            ·exact _P fun z=>FQ.f14 _k13 6 z h.q.hc h.bi h.pay.floor ay ie high.eq high.w5 q4 q0 q1 q6 q7 j0 d10x0
+        ·rcases step53 p (47) with q7|q7
+         ·rcases step53 a (6) with q8|q8
+          ·exact _P fun z=>FQ.f14 _k13 7 z h.q.hc h.q.hv.1 h.bi h.pay.floor un ay ie high.eq q4 q0 q9 q6 q7 q8
+          ·rcases step53 k (53) with j0|j0
+           ·exact _P fun z=>FQ.f7 _k6 11 h.q.hv.1 h.q.hv.2 ie high.w5 q4 q0 q6 j0
+           ·exact _P fun z=>FQ.f14 _k13 8 z h.q.hc h.bi h.pay.floor un ay ie high.eq high.w5 q4 q1 q9 q7 q8 j0
+         ·rcases step53 k (53) with q8|q8
+          ·exact _P fun z=>FQ.f7 _k6 11 h.q.hv.1 h.q.hv.2 ie high.w5 q4 q0 q6 q8
+          ·rcases step53 w (88) with j0|j0
+           ·exact _P fun z=>FQ.f14 _k13 9 z h.q.hc h.q.he.1 h.q.hi h.bi h.pay.floor un ay high.eq q4 q1 q9 q6 q8 j0
            ·rcases step53 T (20) with d10x0|d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 10 ζ h.q.hc h.q.he.1 h.q.hi h.bi un ay high.eq high.w5 d1x0 d3x0 d4x1 d8x0 d9x0 d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 11 ζ h.q.hc h.q.he.1 h.q.hi h.bi h.pay.floor ay high.eq high.w5 d1x0 d3x0 d4x1 d8x0 d9x0 d10x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 12 ζ h.q.hc h.q.he.1 h.q.hi h.bi h.pay.pole.1 ut ay high.eq d0x0 d1x0 d2x0 d3x0 d4x1 d4x3
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d5x0|d5x0
-       ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 13 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq d0x0 d1x0 d2x0 d3x0 d4x1 d4x3 d5x0
-       ·rcases splitGap53 h.q.hp (by decide) (22) with d6x0|d6x0
-        ·rcases step53 k (53) with d7x0|d7x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 12 h.q.he.2 high.w5 d0x0 d1x0 d2x0 d3x0 d4x1 d7x0
-         ·rcases step53 e (0) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f3 frk2 1 h.q.hi d3x0 d4x1 d8x0
-          ·rcases step53 p (151) with d9x0|d9x0
+            ·exact _P fun z=>FQ.f14 _k13 10 z h.q.hc h.q.he.1 h.q.hi h.bi un ay high.eq high.w5 q4 q1 q9 q8 j0 d10x0
+            ·exact _P fun z=>FQ.f14 _k13 11 z h.q.hc h.q.he.1 h.q.hi h.bi h.pay.floor ay high.eq high.w5 q4 q1 q9 q8 j0 d10x0
+      ·exact _P fun z=>FQ.f14 _k13 12 z h.q.hc h.q.he.1 h.q.hi h.bi h.pay.pole.1 ut ay high.eq q2 q4 q0 q1 q9 j6
+      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with q3|q3
+       ·exact _P fun z=>FQ.f14 _k13 13 z h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq q2 q4 q0 q1 q9 j6 q3
+       ·rcases splitGap53 h.q.hp (by decide) (22) with q6|q6
+        ·rcases step53 k (53) with q7|q7
+         ·exact _P fun z=>FQ.f7 _k6 12 h.q.he.2 high.w5 q2 q4 q0 q1 q9 q7
+         ·rcases step53 e (0) with q8|q8
+          ·exact _P fun z=>FQ.f3 _k2 1 h.q.hi q1 q9 q8
+          ·rcases step53 p (151) with j0|j0
            ·rcases step53 a (4) with d10x0|d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f9 frk8 9 h.q.he.2 high.eq d0x0 d1x0 d3x0 d4x1 d4x3 d7x0 d9x0 d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 13 h.q.he.2 hg high.eq high.w5 d3x0 d4x1 d6x0 d10x0
+            ·exact _P fun z=>FQ.f9 _k8 9 h.q.he.2 high.eq q2 q4 q1 q9 j6 q7 j0 d10x0
+            ·exact _P fun z=>FQ.f7 _k6 13 h.q.he.2 hg high.eq high.w5 q1 q9 q6 d10x0
            ·rcases step53 w (87) with d10x0|d10x0
             ·rcases step53 p (154) with d11x0|d11x0
-             ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 14 ζ h.q.hc h.q.he.2 h.bi h.pay.pole.1 ut hg high.eq d3x0 d4x3 d5x0 d6x0 d7x0 d10x0 d11x0
-             ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 15 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 ut hg d0x0 d3x0 d5x0 d7x0 d8x0 d10x0 d11x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f6 frk5 9 h.q.he.2 high.w5 d1x0 d3x0 d4x1 d6x0 d10x0
-        ·rcases step53 r (46) with d7x0|d7x0
-         ·exact Int.not_lt.mp fun ζ=>FQ.f4 frk3 3 h.q.hi d3x0 d4x1 d6x0 d7x0
-         ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (3) with d8x0|d8x0
-          ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 16 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq d1x0 d2x0 d3x0 d4x1 d4x3 d7x0 d8x0
-          ·rcases splitGap53 h.q.hp (by decide) (23) with d9x0|d9x0
+             ·exact _P fun z=>FQ.f14 _k13 14 z h.q.hc h.q.he.2 h.bi h.pay.pole.1 ut hg high.eq q1 j6 q3 q6 q7 d10x0 d11x0
+             ·exact _P fun z=>FQ.f14 _k13 15 z h.q.hc h.q.hi h.bi h.pay.pole.1 ut hg q2 q1 q3 q7 q8 d10x0 d11x0
+            ·exact _P fun z=>FQ.f6 _k5 9 h.q.he.2 high.w5 q4 q1 q9 q6 d10x0
+        ·rcases step53 r (46) with q7|q7
+         ·exact _P fun z=>FQ.f4 _k3 3 h.q.hi q1 q9 q6 q7
+         ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (3) with q8|q8
+          ·exact _P fun z=>FQ.f14 _k13 16 z h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq q4 q0 q1 q9 j6 q7 q8
+          ·rcases splitGap53 h.q.hp (by decide) (23) with j0|j0
            ·rcases step53 b (0) with d10x0|d10x0
             ·rcases step53 i (0) with d11x0|d11x0
-             ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 14 h.q.he.2 ya hg high.eq high.w5 d8x0 d9x0 d11x0
-             ·exact Int.not_lt.mp fun ζ=>FQ.f3 frk2 0 h.q.he.2 d3x0 d4x1 d11x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f4 frk3 2 h.q.he.2 h.bi d3x0 d4x1 d10x0
+             ·exact _P fun z=>FQ.f7 _k6 14 h.q.he.2 ya hg high.eq high.w5 q8 j0 d11x0
+             ·exact _P fun z=>FQ.f3 _k2 0 h.q.he.2 q1 q9 d11x0
+            ·exact _P fun z=>FQ.f4 _k3 2 h.q.he.2 h.bi q1 q9 d10x0
            ·rcases step53 k (54) with d10x0|d10x0
-            ·exact Int.not_lt.mp fun ζ=>FQ.f7 frk6 15 h.q.he.2 high.w5 d1x0 d2x0 d3x0 d4x1 d9x0 d10x0
+            ·exact _P fun z=>FQ.f7 _k6 15 h.q.he.2 high.w5 q4 q0 q1 q9 j0 d10x0
             ·rcases splitGap53 h.q.hp (by decide) (25) with d11x0|d11x0
              ·rcases step53 a (14) with d12x0|d12x0
               ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (6) with d13x0|d13x0
-               ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 17 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq high.w5 d1x0 d3x0 d4x1 d4x3 d10x0 d13x0
+               ·exact _P fun z=>FQ.f14 _k13 17 z h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq high.w5 q4 q1 q9 j6 d10x0 d13x0
                ·rcases step53 r (50) with d14x0|d14x0
-                ·exact Int.not_lt.mp fun ζ=>FQ.f8 frk7 4 h.q.he.2 ya hg high.eq high.w5 d3x0 d4x1 d13x0 d14x0
-                ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 18 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 ut high.eq d1x0 d2x0 d3x0 d4x3 d11x0 d12x0 d13x0 d14x0
+                ·exact _P fun z=>FQ.f8 _k7 4 h.q.he.2 ya hg high.eq high.w5 q1 q9 d13x0 d14x0
+                ·exact _P fun z=>FQ.f14 _k13 18 z h.q.hc h.q.hi h.bi h.pay.pole.1 ut high.eq q4 q0 q1 j6 d11x0 d12x0 d13x0 d14x0
               ·rcases step53 p (69) with d13x0|d13x0
-               ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 19 ζ h.q.hc h.q.he.2 h.bi h.pay.pole.1 ut ay high.eq high.w5 d1x0 d3x0 d4x3 d10x0 d11x0 d13x0
-               ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 20 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq high.w5 d1x0 d3x0 d10x0 d11x0 d12x0 d13x0
+               ·exact _P fun z=>FQ.f14 _k13 19 z h.q.hc h.q.he.2 h.bi h.pay.pole.1 ut ay high.eq high.w5 q4 q1 j6 d10x0 d11x0 d13x0
+               ·exact _P fun z=>FQ.f14 _k13 20 z h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq high.w5 q4 q1 d10x0 d11x0 d12x0 d13x0
              ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (8) with d12x0|d12x0
-              ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 21 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq d1x0 d2x0 d3x0 d4x1 d4x3 d11x0 d12x0
+              ·exact _P fun z=>FQ.f14 _k13 21 z h.q.hc h.q.hi h.bi h.pay.pole.1 ut ay high.eq q4 q0 q1 q9 j6 d11x0 d12x0
               ·rcases step53 w (93) with d13x0|d13x0
-               ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 22 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 ut ya hg high.eq d2x0 d3x0 d4x1 d4x3 d12x0 d13x0
-               ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 23 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 h.pay.floor ut ay high.eq high.w5 d1x0 d2x0 d3x0 d4x1 d13x0
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 24 ζ h.q.hc h.q.he.1 h.bi h.pay.pole.1 ut ay ie lm high.eq high.w5 d1x0 d2x0 d3x0 d4x3
-      ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 24 ζ h.q.hc h.q.he.1 h.bi h.pay.pole.1 ut ay ie lm high.eq high.w5 d1x0 d2x0 d3x0 d4x3
-     ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 25 ζ h.q.hc h.q.hi h.bi h.pay.pole.1 h.pay.floor yn ie high.eq d0x0 d1x0 d2x0 d3x0 d3x1 d3x5
-   ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 26 ζ h.q.he.1 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 av yn lm high.eq high.w2 d1x0 d1x1
-   ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 27 ζ h.q.he.1 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 av yn lm high.eq high.w2 d1x0 d1x1
-   ·exact Int.not_lt.mp fun ζ=>FQ.f14 frk13 28 ζ h.q.he.1 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut yn cm lm high.eq high.w2 d1x1
+               ·exact _P fun z=>FQ.f14 _k13 22 z h.q.hc h.q.hi h.bi h.pay.pole.1 ut ya hg high.eq q0 q1 q9 j6 d12x0 d13x0
+               ·exact _P fun z=>FQ.f14 _k13 23 z h.q.hc h.q.hi h.bi h.pay.pole.1 h.pay.floor ut ay high.eq high.w5 q4 q0 q1 q9 d13x0
+      ·exact _P fun z=>FQ.f14 _k13 24 z h.q.hc h.q.he.1 h.bi h.pay.pole.1 ut ay ie lm high.eq high.w5 q4 q0 q1 j6
+      ·exact _P fun z=>FQ.f14 _k13 24 z h.q.hc h.q.he.1 h.bi h.pay.pole.1 ut ay ie lm high.eq high.w5 q4 q0 q1 j6
+     ·exact _P fun z=>FQ.f14 _k13 25 z h.q.hc h.q.hi h.bi h.pay.pole.1 h.pay.floor yn ie high.eq q2 q4 q0 q1 j2 y4
+   ·exact _P fun z=>FQ.f14 _k13 26 z h.q.he.1 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 av yn lm high.eq high.w2 q4 j1
+   ·exact _P fun z=>FQ.f14 _k13 27 z h.q.he.1 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 av yn lm high.eq high.w2 q4 j1
+   ·exact _P fun z=>FQ.f14 _k13 28 z h.q.he.1 h.q.hi h.q.hv.1 h.b0 h.so h.pay.pos h.pay.pole.1 ut yn cm lm high.eq high.w2 j1
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

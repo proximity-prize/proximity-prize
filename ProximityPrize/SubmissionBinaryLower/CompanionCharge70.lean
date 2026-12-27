@@ -11,7 +11,6 @@ import ProximityPrize.SubmissionBinaryLower.CompanionHaX70
 import ProximityPrize.SubmissionBinaryLower.CompanionPb70
 import ProximityPrize.SubmissionBinaryLower.CompanionQb70
 import ProximityPrize.SubmissionBinaryLower.CompanionNs70
-set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 open scoped Classical BigOperators

@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.Prod
 import Mathlib.RingTheory.Polynomial.Basic
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ArkLib.Data.Polynomial.ResultantDegree
-set_option Elab.async false
 
 set_option linter.all false
 

@@ -4,7 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.CubicLayer67
 import ProximityPrize.SubmissionBinaryLower.JointInject67
 import ProximityPrize.SubmissionBinaryLower.JointSixteen65
 import ProximityPrize.SubmissionBinaryLower.JAffine53
-set_option Elab.async false
 
 set_option linter.all false
 

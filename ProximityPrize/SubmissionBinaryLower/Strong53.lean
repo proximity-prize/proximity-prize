@@ -378,16 +378,26 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
  have ge:16≤((2^j:ℕ):ℤ):=by
   have h:(2:ℕ)^4≤2^j:=Nat.pow_le_pow_right (by decide) level
   exact_mod_cast h
- have row:=even_global47 data input j (Or.inr ge) J e Jn en df gPow dPow he
  by_cases sm:j=4
  ·subst j
   left
+  obtain ⟨f₈,sq⟩:=(rational_derivative_eq_zero_iff_square f).mp hdr
+  have f8n:f₈≠0:=by intro z;apply fn;rw[sq,z];simp
+  have hf8:rho data=f₈^8:=by rw[hf,sq,←pow_mul];rfl
+  have pay72:=even_global47 data input (Or.inr ge) J e Jn en df gPow dPow he f₈ f8n hf8
+  by_cases dz:rationalDerivative f₈=0
+  ·left
+   exact pay72 false (by simp [dz]) 5 (-1) 6 2 3 2 3 0 2 0 0 (by decide) (by simp)
+    (by decide) (by decide) 0 0 (fun _=>by simp)
+    (fun st=>by simpa only[sub_eq_add_neg,neg_mul,one_mul,zero_mul,neg_zero,add_zero,zero_add] using even_square72 st)
+  right
+  have row:=pay72 true (by simp [dz])
   by_cases large:31600 ≤ yDegree (terminalCoordinates A B r)
   ·right;right
    refine ⟨large,?_⟩
-   exact row 365 (-70) 410 176 163 287 189 13 39 (by decide) (by decide)
+   exact row 23 (-3) 26 13 8 12 10 1 2 2 16 (by decide) (by simp) (by decide) (by decide)
      0 0 (fun _=>by simp)
-     (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using AstraLog6430.evenHigh16_70 (P:=16) rfl st)
+     (fun st=>by simpa only[sub_eq_add_neg,neg_mul,one_mul,zero_mul,neg_zero,add_zero] using even_high72 st)
   have num:2^4*J.natDegree=524288+B.den.natDegree:=by
    have d:=(A.second_G_degree B input.bn input.width).2
    rw[gPow,natDegree_pow] at d
@@ -396,19 +406,19 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
   ·right
    left
    refine ⟨mid,?_⟩
-   refine row 11472 0 11038 4829 4204 6533 5454 967 1875 (by decide) (by decide)
-     7217 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using AstraLog6430.evenMid16_71 st)
+   refine row 49 (-5) 53 28 15 31 21 5 7 5 40 (by decide) (by simp) (by decide) (by decide)
+     35 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using even_mid72 st)
    intro sites
    rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at large ⊢
    rcases B6444Jet.joint16Pair71 A B J e Jn en gPow dPow num sites with high|low
-   ·exact False.elim (large (by exact_mod_cast high))
+   ·exact False.elim (large (by exact_mod_cast (le_trans (by decide : (31600:ℤ)≤32255) high)))
    have qlow:=Int.cast_le (R:=ℚ).mpr low.1
    push_cast at qlow ⊢
    linarith only[qlow]
   left
   refine ⟨le_of_not_ge mid,?_⟩
-  refine row 11472 0 11038 4829 4204 3354 5454 967 1875 (by decide) (by decide)
-    4038 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using AstraLog6430.evenLow16_70 (P:=16) rfl st)
+  refine row 49 (-5) 53 28 15 12 21 5 7 5 40 (by decide) (by simp) (by decide) (by decide)
+    16 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using even_low72 st)
   intro sites
   rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at mid ⊢
   rcases B6444Jet.joint16Low71 A B J e Jn en gPow dPow num sites with high|low
@@ -427,9 +437,9 @@ end UnitNativeEven53
 section UnitStrong53
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R
-def Strong53 (x:ℕ→ℚ) (z db dt back δ:ℚ):Prop:=
+def Strong53 (x:ℕ→ℚ) (z db dt back δ:ℚ) (boost:ℚ:=0):Prop:=
  ((wall1RowI x∧lossE x∧Point39.Extra53 db dt back δ (x 14) ((x 18-x 19)/2) (x 10)
-  (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)) ∨
+  (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) boost) ∨
  (wall1RowIII x∧lossEven72 x∧EvenProof53 x z db dt back δ)) ∨
  (wall1RowI x∧lossE x∧(Point39.Witness53 .f 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) ∨
   Point39.Witness53 .p 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)))

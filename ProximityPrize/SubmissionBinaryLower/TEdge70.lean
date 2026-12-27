@@ -113,6 +113,11 @@ def EdgeRate70.Good (q:EdgeRate70) (h:ℤ) : Prop :=
  ∀ {i v k r e w g a c x D:ℤ},
    EdgeFacts70 i v k r e w g a c x D h → 0≤q.value i v k r e g c x D
 
+def EdgeRate70.Good72 (q:EdgeRate70) (p:ℤ) (h:ℤ) : Prop :=
+ 4*p≤q.r ∧ 0≤p ∧ 0≤q.d ∧ 0≤q.x ∧ 0≤q.c ∧
+ ∀ {i v k r e w g a c x D:ℤ},
+   EdgeFacts70 i v k r e w g a c x D h → ∀ fund:ℤ, 0≤fund → 8*k-4*w-34-31*i≤fund → 0≤q.value i v k r e g c x D+p*fund
+
 def edgeRate0 : EdgeRate70 :=⟨1,4,-3,-3,6,-6,2,0,2,1⟩
 def edgeRate1 : EdgeRate70 :=⟨2,13,-9,-9,18,-20,6,4,5,1⟩
 def edgeRate2 : EdgeRate70 :=⟨4,27,-31,-18,37,-41,12,0,9,4⟩

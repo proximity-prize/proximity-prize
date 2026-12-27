@@ -3,7 +3,6 @@ import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-set_option Elab.async false
 
 set_option linter.all false
 

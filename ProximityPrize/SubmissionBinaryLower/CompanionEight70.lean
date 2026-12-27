@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CompanionEight67
 import ProximityPrize.SubmissionBinaryLower.IntSum67
-set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60

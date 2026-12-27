@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.TailCapture49
-set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd

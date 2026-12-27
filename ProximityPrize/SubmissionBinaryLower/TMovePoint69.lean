@@ -69,9 +69,9 @@ theorem moving_point71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
       (2*s.terminalDenominator+s.finalSource) →
     u=0 ∧ n-n%2≤D ∧ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
       (2*s.terminalDenominator+s.finalSource)) s.logSecond≤64*n) :
-  83*db+52*dp≤26*s.determinantRoot+26*(2*s.terminalDenominator+s.finalSource)-52*s.finalSource-
-    5*(s.secondNumerator-s.firstDirection)-26*s.secondNumerator+31*kind.lowAllowance-
-    104*kind.threeCredit+26*(64*D)+160*(if 0<s.secondNumerator then s.finalSource else 0)+cash:=by
+  166*db+104*dp≤52*s.determinantRoot+52*(2*s.terminalDenominator+s.finalSource)-104*s.finalSource-
+    10*(s.secondNumerator-s.firstDirection)-52*s.secondNumerator+92*kind.lowAllowance-
+    208*kind.threeCredit+52*(64*D)+320*(if 0<s.secondNumerator then s.finalSource else 0)+cash:=by
  have gd:(2:ℤ)^9∣s.secondNumerator:=(pow_dvd_pow _ fj).trans ft.gd
  have zd:(2:ℤ)^9∣s.secondDenominator:=(pow_dvd_pow _ fj).trans ft.zd
  have ord:64*u=s.secondDenominator+s.determinantRoot-(2*s.terminalDenominator+s.finalSource)+

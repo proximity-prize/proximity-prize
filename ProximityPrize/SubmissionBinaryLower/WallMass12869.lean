@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.WallMass12868
-set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6400
