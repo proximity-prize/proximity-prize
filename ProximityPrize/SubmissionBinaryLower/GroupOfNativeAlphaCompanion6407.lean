@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPlaneOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
+set_option Elab.async false
 
 set_option linter.all false
 

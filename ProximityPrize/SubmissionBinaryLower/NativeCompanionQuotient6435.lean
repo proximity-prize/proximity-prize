@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
+set_option Elab.async false
 
 set_option linter.all false
 

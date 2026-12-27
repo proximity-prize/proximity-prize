@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.PriceLive0x92q4N70
+import ProximityPrize.SubmissionBinaryLower.PriceLive0x130q3N70
 import ProximityPrize.SubmissionBinaryLower.PriceLive0x129q3N70
-import ProximityPrize.SubmissionBinaryLower.Pay69PriceProofG25663N4
+
 import ProximityPrize.SubmissionBinaryLower.Pay69PriceCaseG64y60N0
 import ProximityPrize.SubmissionBinaryLower.Pay69PriceCaseG64y60N1
 import ProximityPrize.SubmissionBinaryLower.AffineLocal0x68
@@ -14,6 +15,7 @@ import ProximityPrize.SubmissionBinaryLower.PointG64Psi63
 import ProximityPrize.SubmissionBinaryLower.PointG64Skip63
 import ProximityPrize.SubmissionBinaryLower.PriceSiteG64y60
 import ProximityPrize.SubmissionBinaryLower.Price60
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false

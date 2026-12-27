@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Root67
+set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
@@ -121,13 +122,14 @@ theorem joint8Asym70 (A:NativeAlphaData s p q R T)
   (num:2^3*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-  2097152≤34*(U.natDegree:ℤ)+4*(B.den.natDegree:ℤ) ∨ 96*Mass (A.secondG B) U sites≤2097152+35*(U.natDegree:ℤ):=by
+  2097152≤34*(U.natDegree:ℤ)+4*(B.den.natDegree:ℤ) ∧ 59920≤U.natDegree ∨ (96*Mass (A.secondG B) U sites≤2097152+35*(U.natDegree:ℤ) ∧ 96*Mass (A.secondG B) U sites≤2097152+33*(U.natDegree:ℤ)+8*(B.den.natDegree:ℤ)):=by
  intro U
  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 3 J e jn en gd ed num sites low3 high3 65536
   (by decide) (linear_degree emb low3 4 (by decide) (by decide +kernel)) split3
  change S.U.natDegree=U.natDegree at dy
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have t:S.U.natDegree=max (32*S.e.natDegree+16) (32*a.natDegree):=f.top
+ change B.den.natDegree=8*S.e.natDegree at dz
  by_cases hi:2097152≤34*S.U.natDegree+4*B.den.natDegree
  ·left;omega
  right

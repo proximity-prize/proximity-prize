@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowStart67
 import ProximityPrize.SubmissionBinaryLower.Z43Native
+set_option Elab.async false
 
 set_option linter.all false
 

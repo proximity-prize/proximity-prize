@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
+set_option Elab.async false
 
 set_option linter.all false
 

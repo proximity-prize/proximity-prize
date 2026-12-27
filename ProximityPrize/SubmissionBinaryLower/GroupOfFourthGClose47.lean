@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthGQuot47
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -394,13 +395,13 @@ private theorem deriv (ha:Bound47 a i):Bound47 a.derivative i:=
  (natDegree_derivative_le _).trans ((Nat.sub_le _ _).trans ha)
 end Bound47
 theorem fix_degree (w:K) (hw:w∈S):(j.fixP w).natDegree≤40000000:=by
- have a:Bound47 (f.a w) 359581:=f.ad w hw
- have b:Bound47 (f.b w) 359581:=f.bd w hw
+ have a:Bound47 (f.a w) 361873:=f.ad w hw
+ have b:Bound47 (f.b w) 361873:=f.bd w hw
  have h:Bound47 f.H 2097152:=f.hu
- have t:Bound47 g.t 719162:=g.td
+ have t:Bound47 g.t 723746:=g.td
  have M:Bound47 Ndom 2097152:=locator_degree.le
  have μ:Bound47 (C (Ndom.coeff 1)) 0:=(natDegree_C _).le
- have y:Bound47 j.ys 162244:=j.ybound
+ have y:Bound47 j.ys 162488:=j.ybound
  have e:Bound47 j.e 172800:=j.ed ⟨w,hw⟩
  have m:Bound47 (j.mz w) 172800:=j.mz_deg w
  have G:Bound47 j.G 714480:=by
@@ -730,10 +731,10 @@ private theorem denSlope71 {F:Type*} [Field F] [CharP F 2] (a:F[X]) (an:a≠0) :
  exact natDegree_le_of_dvd ⟨h,by rw[mul_comm];exact he.symm⟩ an
 private theorem tightRows60 (hard:f.Hard) (z:K) (hz:z∈S):
   let l:=2097152-f.H.natDegree
-  (f.b z).natDegree+l≤(1079796+l)/3 ∧
-  (f.c z).natDegree+2*l≤4194300+(1079796+l)/3:=by
+  (f.b z).natDegree+l≤min ((1087319+l)/3) ((3336541+l)/9) ∧
+  (f.c z).natDegree+2*l≤4194300+min ((1087319+l)/3) ((3336541+l)/9):=by
  obtain ⟨_,_,r,data⟩:=hard
- obtain ⟨bn,D,σ,a,b,c,h,⟨cap,strong,⟨priced,_⟩,_⟩,_⟩:=data z hz
+ obtain ⟨bn,D,σ,a,b,c,h,⟨cap,strong,⟨priced,branches⟩,_⟩,_⟩:=data z hz
  have deg:=degABC D
  have len:=D.n_sum_eq_N
  have hl:=congrArg natDegree h
@@ -762,9 +763,114 @@ private theorem ab_pair_gap67 (t n m v d e:ℤ)
   (nn:0≤n) (mn:0≤m) (high:3*v≤e)
   (even:t-d+2097166+8*v≤7*t+8*(n+m))
   (raw:e+2097166+8*v≤7*t+8*(n+m))
-  (low:1000000*t+2446384*n+1223102*m-1143624*v-74742*d<291906000000) :
+  (low:1000000*t+2446384*n+1223102*m-1143624*v-74742*d<292490000000) :
   2*t+2*(n+m)+e<3*d:=by
  linarith
+open AlphaTerminalLog6430 BetaKernel.Table
+-- If a cube divides the product, the odd part of the second layer
+-- supplies the remaining copy. Keep the fourth-power denominator
+-- during cancellation, so no coprimality with the locator is needed.
+private theorem cubeFourth72 (A U W:K[X]) (z₀:RatK) (P:K[X]) (sf:Squarefree A)
+ (sep:Squarefree W) (pn:P≠0) (eq:planeMap P=z₀^4*planeMap (W*U^2))
+ (dv:A^3∣P) : A^4∣P*U:=by
+ obtain ⟨x,y,yn,ex⟩:=Square.Frame.scaled_fourth47 eq
+ have e:P*U^2*y^4=(x*U)^4*W:=by
+  rw[show P*U^2*y^4=P*y^4*U^2 by ring,ex];ring
+ have div:(A*y)^4∣(x*U)^4*(A*W):=by
+  rw[show (x*U)^4*(A*W)=A*(P*U^2*y^4) by rw[e];ring]
+  obtain ⟨u,hu⟩:=dv
+  exact ⟨u*U^2,by rw[hu];ring⟩
+ obtain ⟨g,r,t,gn,cop,eg,et⟩:=split_pair (A:=A*y) (B:=x*U)
+   (Or.inl (mul_ne_zero sf.ne_zero yn))
+ rw[eg,et,mul_pow,mul_pow,mul_assoc,mul_dvd_mul_iff_left (pow_ne_zero 4 gn)] at div
+ have rd:r^4∣A*W:=cop.pow_left.pow_right.dvd_of_dvd_mul_left div
+ have unit:IsUnit r:=by
+  apply sep r
+  apply sf.dvd_of_squarefree_of_mul_dvd_mul_right
+  rw[show r*r*(r*r)=r^4 by ring]
+  exact rd
+ have div2:A*y∣x*U:=by rw[eg,et];exact mul_dvd_mul_left _ unit.dvd
+ have div4:A^4∣P*U^2:=by
+  have h:=(pow_dvd_pow_of_dvd div2 4).trans (dvd_mul_right _ W)
+  rw[←e,mul_pow,mul_dvd_mul_iff_right (pow_ne_zero 4 yn)] at h
+  exact h
+ obtain ⟨d,hd⟩:=dv
+ rw[hd,mul_assoc,show A^4=A^3*A by ring,mul_dvd_mul_iff_left (pow_ne_zero 3 sf.ne_zero)] at div4 ⊢
+ apply (sf.dvd_pow_iff_dvd (by decide:2≠0)).mp
+ rw[mul_pow]
+ exact div4.trans (mul_dvd_mul (dvd_pow_self _ (by decide:2≠0)) (dvd_refl _))
+private theorem lowR72 {x:ℕ→ℚ} (r:DegreeRows x):
+  524293≤2*x 1+x 14+3*(x 4+x 5):=by
+ have a:=r.p8
+ have b:=r.p11
+ have c:=r.p14
+ have d:=r.s
+ have e:=r.n3
+ have f:=r.n1
+ unfold terminalSmall.Predicate8 at a
+ unfold terminalSmall.Predicate11 at b
+ unfold terminalSmall.Predicate14 at c
+ unfold sRow qDegree at d
+ unfold terminalSmall.Predicate2 at e
+ unfold terminalSmall.Predicate1 at f
+ linarith only[a,b,c,d,e,f]
+private theorem noTriple72 {D:KerD45Data} {σ:KerD45Syzygy D}
+ (inp:GInput47 σ) (b l H:K[X]) (hb:H*b=D.gj 1) (hl:H*l=Ndom)
+ (ul:l.natDegree=2097152-H.natDegree)
+ (len:H.natDegree+(D.n0+D.n1)=2097152) (bn:b≠0):
+ ¬ (denominator (D.gj 2))^3∣D.gj 2*b*l^3:=by
+ intro dv
+ obtain ⟨v⟩:=grecord47 inp
+ let U:=alphaY (C v.A.eta) v.B.num v.B.den
+ have un:U≠0:=(alphaY_separable v.B.coprime).ne_zero
+ have ws:Squarefree v.A.Y:=(alphaY_separable v.A.layer.coprime).squarefree
+ let A:=denominator (D.gj 2)
+ have sf:Squarefree A:=by
+  have cop:=reduced_coprime (D.gj 2) D.g2_ne_zero
+  intro x h
+  obtain ⟨y,e⟩:=h
+  apply cop.isUnit_of_dvd'
+  ·exact ⟨x*y,by change A=_;rw[e];ring⟩
+  ·refine ⟨x*y.derivative,?_⟩
+   change A.derivative=_
+   rw[show A=x^2*y by rw[e];ring,derivative_mul,derivative_square]
+   ring
+ have ln:l≠0:=right_ne_zero_of_mul (show H*l≠0 by rw[hl];exact ndomN)
+ have hn:H≠0:=left_ne_zero_of_mul (show H*l≠0 by rw[hl];exact ndomN)
+ have pn:=mul_ne_zero (mul_ne_zero D.g2_ne_zero bn) (pow_ne_zero 3 ln)
+ have eq:planeMap (D.gj 2*b*l^3)=(v.B.next*planeMap l)^4*planeMap (v.A.Y*U^2):=by
+  have a:nativeBetaCoefficient D=v.A.layer.next^2*planeMap v.A.Y:=v.A.layer.factor
+  have b':v.A.layer.next=v.B.next^2*planeMap U:=v.B.factor
+  rw[b'] at a
+  calc
+   _=nativeBetaCoefficient D*(planeMap l)^4:=by
+    unfold nativeBetaCoefficient
+    rw[←hb,←hl,map_mul,map_mul,map_mul,map_mul,map_mul,map_pow]
+    field_simp[plane_ne hn,plane_ne ln]
+   _=_:=by
+    conv_lhs => rw[a]
+    rw[map_mul,map_pow];ring
+ have big:=cubeFourth72 A U v.A.Y (v.B.next*planeMap l) _ sf ws pn eq dv
+ have paid:=natDegree_le_of_dvd big (mul_ne_zero pn un)
+ rw[natDegree_pow,natDegree_mul pn un,natDegree_mul (mul_ne_zero D.g2_ne_zero bn) (pow_ne_zero 3 ln),
+  natDegree_mul D.g2_ne_zero bn,natDegree_pow] at paid
+ have raw:=lowR72 (native_degree_rows v.data v.input)
+ simp only [terminalCoordinates] at raw
+ have lower:(524293:ℤ)≤2*((D.W_F:ℤ)-5242874)+spatialDegree v.R+3*((D.n0:ℤ)+D.n1):=by
+  apply (Int.cast_le (R:=ℚ)).mp
+  push_cast at raw ⊢
+  exact raw
+ have vol:=v.volume
+ have db:=congrArg natDegree hb
+ rw[natDegree_mul hn bn] at db
+ have deg:=degABC D
+ have lo:=D.hWF_lo
+ have bd:=inp.weighted52
+ unfold cost wY at deg
+ unfold wY at lo
+ unfold A U at paid
+ clear * - ul len paid vol db deg lo bd lower
+ omega
 private theorem gapRows60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (z:K) (hz:z∈S)
  (u:f.Rich):DegreeGap67 (f.a z) (f.b z) u.l (denominator (f.a z)):=by
  have ul:u.l.natDegree=2097152-f.H.natDegree:=by
@@ -776,11 +882,6 @@ private theorem gapRows60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (z:K) (
  ·left
   obtain ⟨_,_,r,κ,w⟩:=h
   obtain ⟨D,σ,inp,_,a,b,_,_,ld,_⟩:=w z hz
-  have bd:=inp.weighted52.2.2.2.2.2.2.1
-  -- For a short low-site interval use the denominator floor and
-  -- gap. For the rest the unused low-site term pays the width.
-  have lowgap70:=inp.weighted52.2.2.2.2.2.1
-  have lowden70:=inp.weighted52.2.2.2.1
   have bn:=right_ne_zero_of_mul (show f.H*f.b z≠0 by rw[b];exact inp.nonzero)
   have db:=congrArg natDegree b
   rw[natDegree_mul f.hn bn] at db
@@ -788,11 +889,7 @@ private theorem gapRows60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (z:K) (
   have ln:r.l≠0:=by intro e;exact ndomN (by rw[←r.hl,e,mul_zero])
   rw[natDegree_mul f.hn ln,locator_degree,ld] at len
   rw[a]
-  have deg:=degABC D
-  have lo:=D.hWF_lo
-  unfold cost wY at deg
-  unfold wY at lo
-  omega
+  exact noTriple72 inp (f.b z) u.l f.H b u.hl ul len bn
  ·obtain ⟨_,_,r,wt,orders,w⟩:=h
   obtain ⟨D,σ,inp,_,_,a,b,_,_,_,_,_,_,hh⟩:=w z hz
   have lo65:=inp.low65.2
@@ -816,7 +913,7 @@ private theorem gapRows60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (z:K) (
    have ln:u.l≠0:=by rw[lh];exact loc_nonzero _
    refine ⟨k^2,mul_left_cancel₀ ln ?_⟩
    rw[←sq,eq];ring
-  refine Or.inr ⟨twin.E,twin.en,div,?_⟩
+  refine Or.inr (Or.inr ⟨twin.E,twin.en,div,?_⟩)
   have raw:=twin.cap.raw
   have sy:=twin.cap.syz
   rw[loc_deg,low_card] at raw sy
@@ -839,17 +936,17 @@ theorem mass60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (A:Matrix (Fin 4) 
  let l:=2097152-f.H.natDegree
  have hd:=f.hd
  have hu:=f.hu
- have le:l≤88702:=by unfold l;omega
+ have le:l≤92094:=by unfold l;omega
  -- The first pair pays for the root divisor. Its two copies in the
  -- determinant cancel exactly against the common square in the other pair.
  let w:=f.roots52.natDegree
  change s.D.natDegree+2*w≤A.det.natDegree at div
  -- One budget decreases with the number of low sites while the other
  -- grows with it. Bound their sum before taking the determinant.
- let ca:=(3222410-3*l)/10
- let cb:=(1079796+l)/3
+ let ca:=(3222414-3*l)/10
+ let cb:=min ((1087319+l)/3) ((3336541+l)/9)
  have sum:ca+cb≤686000:=by clear * - le;unfold ca cb;omega
- have al:295000≤ca:=by clear * - le;unfold ca;omega
+ have al:294613≤ca:=by clear * - le;unfold ca;omega
  have bl:359932≤cb:=by clear * -;unfold cb;omega
  let colCap (u:Fin 4):ℕ := if u.val < 2 then ca+w-l else cb-l
  have db (i j:Fin 4):(A i j).natDegree≤colCap j:=by
@@ -916,16 +1013,16 @@ theorem mass60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (A:Matrix (Fin 4) 
   ·change (s.V 1).natDegree+4*l≤5566300;have h:=bound 1;norm_num [Span47.mainV] at h;omega
 theorem det_bounds {d:K[X]} (A:Matrix (Fin 4) (Fin 4) K[X])
   (an:A.det≠0) (rows: ∀i,∃z∈S,A i=f.row z) (div:s.D*d∣A.det):
-  (s.D*d).natDegree≤1438324 ∧
-  (∀ i,(d*s.U i).natDegree≤3535472)∧(∀ i,(d*s.V i).natDegree≤5632624) ∧
-  (∀ i,(d*s.U i).natDegree+4194304≤3535472+2*f.H.natDegree)∧
-  (∀ i,(d*s.V i).natDegree≤3535472+f.H.natDegree):=by
+  (s.D*d).natDegree≤1447492 ∧
+  (∀ i,(d*s.U i).natDegree≤3544640)∧(∀ i,(d*s.V i).natDegree≤5641792) ∧
+  (∀ i,(d*s.U i).natDegree+4194304≤3544640+2*f.H.natDegree)∧
+  (∀ i,(d*s.V i).natDegree≤3544640+f.H.natDegree):=by
  choose z hz e using rows
  let B:Fin 4→K[X]:=fun i=> f.c (z i)
  have m (i:Fin 4):A i ⬝ᵥ s.mainV=s.D*B i:=by rw[e];exact s.main_eq _ (hz i)
- have bd (i j:Fin 4):(A i j).natDegree≤359581:=by rw[e i];exact f.row_degree _ (hz i) _
+ have bd (i j:Fin 4):(A i j).natDegree≤361873:=by rw[e i];exact f.row_degree _ (hz i) _
  have col (i j:Fin 4) (low:j=0∨j=1):
-   (A i j).natDegree≤f.H.natDegree-1737571:=by
+   (A i j).natDegree≤f.H.natDegree-1735279:=by
   have lim:=f.support (z i) (hz i)
   rw[e i]
   rcases low with rfl|rfl
@@ -936,9 +1033,9 @@ theorem det_bounds {d:K[X]} (A:Matrix (Fin 4) (Fin 4) K[X])
    rw[←map_pow,natDegree_C,zero_add]
    omega
  have uc (j:Fin 4) (hi:j=2∨j=3):
-   (A.cramer B j).natDegree+4194304≤3535472+3*f.H.natDegree:=by
-  let load:Fin 4→ℕ:=fun l=> if l=j then 2456729+f.H.natDegree
-   else if l=0∨l=1 then f.H.natDegree-1737571 else 359581
+   (A.cramer B j).natDegree+4194304≤3544640+3*f.H.natDegree:=by
+  let load:Fin 4→ℕ:=fun l=> if l=j then 2459021+f.H.natDegree
+   else if l=0∨l=1 then f.H.natDegree-1735279 else 361873
   have db (i l:Fin 4):((A.updateCol j B) i l).natDegree≤load l:=by
    by_cases eq:l=j
    ·subst l
@@ -960,7 +1057,7 @@ theorem det_bounds {d:K[X]} (A:Matrix (Fin 4) (Fin 4) K[X])
  refine ⟨(natDegree_le_of_dvd div an).trans u.1,?_⟩
  obtain ⟨r,re⟩:=div
  have rn:r≠0:=by intro h;rw[re,h,mul_zero] at an;exact an rfl
- have deg (j:Fin 4):(d*s.mainV j).natDegree≤3535472+f.H.natDegree:=by
+ have deg (j:Fin 4):(d*s.mainV j).natDegree≤3544640+f.H.natDegree:=by
   have g:=cramer_value A B s.mainV s.D m j
   rw[re,mul_assoc s.D,mul_assoc s.D] at g
   have g:=mul_left_cancel₀ s.dn g
@@ -970,7 +1067,7 @@ theorem det_bounds {d:K[X]} (A:Matrix (Fin 4) (Fin 4) K[X])
   ·simp[h]
   rw[natDegree_mul rn h] at dg
   omega
- have strict (j:Fin 4) (hj:j=2∨j=3):(d*s.mainV j).natDegree+4194304≤3535472+3*f.H.natDegree:=by
+ have strict (j:Fin 4) (hj:j=2∨j=3):(d*s.mainV j).natDegree+4194304≤3544640+3*f.H.natDegree:=by
   have g:=cramer_value A B s.mainV s.D m j
   rw[re,mul_assoc s.D,mul_assoc s.D] at g
   have g:=mul_left_cancel₀ s.dn g
@@ -980,18 +1077,18 @@ theorem det_bounds {d:K[X]} (A:Matrix (Fin 4) (Fin 4) K[X])
   ·rw[h,natDegree_zero];have:=f.hd;omega
   rw[natDegree_mul rn h] at dg
   omega
- have low (p:K[X]) (h:(d*(f.H*p)).natDegree+4194304≤3535472+3*f.H.natDegree):
-    (d*p).natDegree+4194304≤3535472+2*f.H.natDegree:=by
+ have low (p:K[X]) (h:(d*(f.H*p)).natDegree+4194304≤3544640+3*f.H.natDegree):
+    (d*p).natDegree+4194304≤3544640+2*f.H.natDegree:=by
   have:=f.hd
   by_cases n:d*p=0
   ·rw[n,natDegree_zero];omega
   rw[mul_left_comm,natDegree_mul f.hn n] at h
   omega
- have hu (i:Fin 2):(d*s.U i).natDegree+4194304≤3535472+2*f.H.natDegree:=by
+ have hu (i:Fin 2):(d*s.U i).natDegree+4194304≤3544640+2*f.H.natDegree:=by
   fin_cases i
   ·exact low _ (strict 2 (.inl rfl))
   ·exact low _ (strict 3 (.inr rfl))
- have hv (i:Fin 2):(d*s.V i).natDegree≤3535472+f.H.natDegree:=by
+ have hv (i:Fin 2):(d*s.V i).natDegree≤3544640+f.H.natDegree:=by
   fin_cases i
   ·exact deg 0
   ·exact deg 1

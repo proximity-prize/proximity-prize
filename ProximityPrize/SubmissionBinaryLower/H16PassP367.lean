@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.LocalF128At1024x65
 import ProximityPrize.SubmissionBinaryLower.Price60
+set_option Elab.async false
 set_option linter.all false
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
@@ -372,13 +373,15 @@ theorem passP367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
  simp only[Fee53] at fee
  have row:=prices ⟨278412983,275743634,-282665429,100000200,118268338,-57475176,-71822490,5514864,17966444,50,0,17707885,-57733685,15812170,5450237,3166738,4405429⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact payP367⟩
  norm_num[Line53.total,Line53.offset] at row
+ have pp72:=prices ⟨5944339829,5944339829,-5395520094,1905129942,2625802761,-1413420126,-1290702487,227329968,333246026,5000,36952774,252056128,-1431196006,100,153868385,0,135954744⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pay71H16PassP367x217q0⟩
+ norm_num[Line53.total,Line53.offset] at pp72
  rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with sig|sig
  ·rw[max_eq_left sig] at fee
   constructor
-  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.p10,b.dn,b.un,b.ht,b.r0,b.r4,b.r6,gate.cross15,mn,fit.volume,fee,row,band.cc,band.xx,cap]
+  ·linarith only[b.tn,sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.p10,b.dn,b.un,b.ht,b.r0,b.r4,b.r6,gate.cross15,mn,fit.volume,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n1,b.n3,b.p10,b.cor,b.dn,b.tn,b.un,b.ixn,b.r6,gate.short41b,gate.cross13,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro h0 h1 h2 h3
-   linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p10,b.bn,b.dn,b.tn,b.un,b.ixn,b.r6,gate.cross3,fit.volume,fee,row,band.cc,band.xx,cap]
+  ·intro h0 h1 h2 h3; left
+   linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.dn,b.tn,b.un,b.ixn,b.r6,fit.high,fit.area,fit.range,fit.volume,gate.cross15,mn,cap,band.cc,sig,fee,pp72]
   ·intro j l g h0 h1 h2 h3 h4 h5 h6 h7
    refine ⟨?_,?_⟩
    ·have pp:=prices ⟨5944339829,5944339829,-5395520094,1905129942,2625802761,-1413420126,-1290702487,227329968,333246026,5000,36952774,252056128,-1431196006,100,153868385,0,135954744⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pay71H16PassP367x217q0⟩
@@ -387,10 +390,10 @@ theorem passP367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
    ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.p8,b.p10,b.bn,b.dn,b.tn,b.un,b.r0,b.r6,gate.cross3,fit.low,fit.range,fit.volume,h0,fee,row,band.cc,band.xx,cap]
  ·rw[max_eq_right sig] at fee
   constructor
-  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.dn,b.un,b.ht,b.r0,b.r3,b.r4,b.r6,gate.cross15,mn,fit.volume,fee,row,band.cc,band.xx,cap]
+  ·linarith only[b.tn,sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.dn,b.un,b.ht,b.r0,b.r3,b.r4,b.r6,gate.cross15,mn,fit.volume,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n1,b.n3,b.p8,b.p10,b.dn,b.tn,b.un,gate.short41b,gate.cross13,mn,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro h0 h1 h2 h3
-   linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.p10,b.bn,b.dn,b.tn,b.un,gate.cross3,mn,fit.volume,fee,row,band.cc,band.xx,cap]
+  ·intro h0 h1 h2 h3; left
+   linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.dn,b.tn,b.un,b.ixn,b.r6,fit.high,fit.area,fit.range,fit.volume,gate.cross15,mn,cap,band.cc,sig,fee,pp72]
   ·intro j l g h0 h1 h2 h3 h4 h5 h6 h7
    refine ⟨?_,?_⟩
    ·have pp:=prices ⟨5944339829,5944339829,-5395520094,1905129942,2625802761,-1413420126,-1290702487,227329968,333246026,5000,36952774,252056128,-1431196006,100,153868385,0,135954744⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pay71H16PassP367x217q0⟩

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.CapsBilling65
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 def ledgerAux70 (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop:=

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalResultantOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSourceOrders6407
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -249,7 +250,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
@@ -541,7 +542,7 @@ def Valid (D:KerD45Data) (x:L) (O:ℕ):Prop:=
  ord x (form D.f1 P)+ord x (ext (planeMap (D.gj 1)))≤2*O ∨
  (quad D P≠0∧ord x (quad D P)<O)
 def light (D:KerD45Data) (x:L) (R:ℕ):ℕ:=
- if h:∃O,Valid D x O then (3*R+20+(if 1<((D.gj 2).map jK).rootMultiplicity x then 10 else 0)-(20*Nat.find h+15*((D.gj 2).map jK).rootMultiplicity x))/2 else 0
+ if h:∃O,Valid D x O then (3*R+20+(if ((D.gj 2).map jK).rootMultiplicity x≠1 then 10 else 0)-(20*Nat.find h+15*min (((D.gj 2).map jK).rootMultiplicity x) (max 1 (((D.gj 1).map jK).rootMultiplicity x))))/2 else 0
 def amount (D:KerD45Data) (x:L) (R:ℕ):ℕ:=
  if Valid D x 0 then 4*R else light D x R
 def cash (D:KerD45Data) (x:L) (R due:ℕ):ℕ:=
@@ -549,8 +550,8 @@ def cash (D:KerD45Data) (x:L) (R due:ℕ):ℕ:=
 theorem cash_le (D:KerD45Data) (x:L) {R due:ℕ} (h:25≤due):cash D x R due≤5*R:=by
  unfold cash amount light
  split_ifs<;>omega
-theorem cash_bound {D:KerD45Data} {x:L} {O R due:ℕ} (h:Valid D x O) (hd:25≤due):
- 5*(R:ℤ)+19+(if 1<((D.gj 2).map jK).rootMultiplicity x then 10 else 0)-2*due-20*O-15*(((D.gj 2).map jK).rootMultiplicity x:ℤ)≤2*(cash D x R due:ℤ):=by
+theorem cash_bound72 {D:KerD45Data} {x:L} {O R due:ℕ} (h:Valid D x O) (hd:25≤due) (ok:0<O∨R≠5∨0<((D.gj 2).map jK).rootMultiplicity x∨27≤due):
+ 5*(R:ℤ)+19+(if ((D.gj 2).map jK).rootMultiplicity x≠1 then 10 else 0)-2*due-20*O-15*min (((D.gj 2).map jK).rootMultiplicity x:ℤ) (max 1 (((D.gj 1).map jK).rootMultiplicity x:ℤ))≤2*(cash D x R due:ℤ):=by
  have z:∃u,Valid D x u:=⟨O,h⟩
  have lo:=Nat.find_min' z h
  rw[cash,amount,light,dif_pos z]
@@ -561,7 +562,7 @@ theorem cash_zero {D:KerD45Data} {x:L} {R due:ℕ} (h:Valid D x 0):
  omega
 theorem amount_spec (D:KerD45Data) (x:L) (R:ℕ):
  amount D x R=0∨(Valid D x 0∧amount D x R≤4*R)∨∃O,0<O∧Valid D x O ∧
- 2*amount D x R+20*O+15*((D.gj 2).map jK).rootMultiplicity x≤3*R+20+(if 1<((D.gj 2).map jK).rootMultiplicity x then 10 else 0):=by
+ 2*amount D x R+20*O+15*min (((D.gj 2).map jK).rootMultiplicity x) (max 1 (((D.gj 1).map jK).rootMultiplicity x))≤3*R+20+(if ((D.gj 2).map jK).rootMultiplicity x≠1 then 10 else 0):=by
  by_cases zero:amount D x R=0
  ·exact .inl zero
  right

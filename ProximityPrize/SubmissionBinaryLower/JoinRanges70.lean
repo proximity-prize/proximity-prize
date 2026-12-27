@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.ScoreBands69
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39

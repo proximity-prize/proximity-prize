@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.SeedCoordinates
 import ProximityPrize.SubmissionBinaryLower.ScaledShearRank6407
+set_option Elab.async false
 
 set_option linter.all false
 

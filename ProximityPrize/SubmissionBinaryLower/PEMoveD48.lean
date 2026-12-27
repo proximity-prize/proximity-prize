@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.EDApplyFast47
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 import ProximityPrize.SubmissionBinaryLower.PEMoveP48
+set_option Elab.async false
 
 set_option linter.all false
 

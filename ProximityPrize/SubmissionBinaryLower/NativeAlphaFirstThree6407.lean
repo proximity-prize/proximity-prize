@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
+set_option Elab.async false
 
 set_option linter.all false
 

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.AlphaFrame68
 import Mathlib.Tactic.IntervalCases
+set_option Elab.async false
 
 set_option linter.all false
 

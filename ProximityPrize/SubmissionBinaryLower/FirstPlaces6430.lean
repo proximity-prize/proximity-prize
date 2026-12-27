@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFirstOrderBonus46
 import ProximityPrize.SubmissionBinaryLower.FirstShallow6430
+set_option Elab.async false
 
 set_option linter.all false
 

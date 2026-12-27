@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PayD53
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -173,7 +174,7 @@ def Meter (kind:TerminalSiteKind) (n:TerminalPointNumbers) (ρ:ℤ):Prop:=
  let R:=8*n.determinantRoot-4*w+a+n.finalSource
  ∀ O:ℤ,Limits n kind.isNode O →
  3*kind.isNode+kind.threeCredit-2*j≤max 1 O →
- 5*R+15*kind.isNode-42*j-31-15*a-20*O+(if 1<a then 10 else 0)≤2*ρ ∧
+ 5*R+15*kind.isNode-42*j-31-15*min a (max 1 (n.middle+kind.isNode))-20*O+(if a≠1 ∧ (0<O ∨ kind.isNode=n.finalSource ∨ 1<a) then 10 else 0)≤2*ρ ∧
  (O=0 → 5*R+35*kind.isNode-25-21*j≤ρ)
 theorem income {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
@@ -216,9 +217,25 @@ theorem income {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E} {A:NativeA
   rw[c,t,al,ite_eq_left (show (0:ℕ)=0∧(0:ℕ)=0 from ⟨rfl,rfl⟩)]
   exact le_trans (le_max_right _ _) (le_max_right _ _)
  constructor
- ·have l:=cash_bound (R:=((D.ResY.map jK).rootMultiplicity x)) (due:=due) h (by unfold due;omega)
-  rw[av,dueEq,rs,Int.toNat_of_nonneg nn] at l
-  change 5*v+15*kind.isNode-42*kind.lowAllowance-31-15*n.leading-20*O+(if 1<n.leading then 10 else 0)≤_
+ ·by_cases ok:0<O.toNat∨((D.ResY.map jK).rootMultiplicity x)≠5∨0<((D.gj 2).map jK).rootMultiplicity x∨27≤due
+  case neg =>
+   have ne:0≤kind.isNode:=by cases kind<;>decide
+   have z:O=0:=by omega
+   have ez:kind.isNode≠n.finalSource:=by
+    intro eq
+    have vv:=rs
+    unfold v at vv
+    omega
+   have ll:=pr.leading_nonneg
+   split_ifs <;> omega
+  have bv:ord x (ext (planeMap (D.gj 1)))=n.middle+kind.isNode:=by
+   have val:=atSite.site_values.1
+   rw[←val]
+   exact (sub_add_cancel _ _).symm
+  rw[extended_polynomial_order] at bv
+  have l:=cash_bound72 (R:=((D.ResY.map jK).rootMultiplicity x)) (due:=due) h (by unfold due;omega) ok
+  rw[av,bv,dueEq,rs,Int.toNat_of_nonneg nn] at l
+  change 5*v+15*kind.isNode-42*kind.lowAllowance-31-15*min n.leading (max 1 (n.middle+kind.isNode))-20*O+(if n.leading≠1 ∧ (0<O ∨ kind.isNode=n.finalSource ∨ 1<n.leading) then 10 else 0)≤_
   split_ifs at l ⊢<;>omega
  intro z
  rw[z,Int.toNat_zero] at h
@@ -234,8 +251,9 @@ def HighLimit (a w r e i v:ℤ):ℤ:=max (2*r-w+1+e-a) (3*e+v-2*i)
 def SZ (k r w a e i v ρ:ℤ):Prop:=
  k≤a-2*w∨0≤2*a-2*w-r∧(e=1→a≤2*r)∧Cost k r w a e i ρ 1 (ZeroLimit a w r i v)
 def SH (k r w a e i v ρ:ℤ):Prop:=
- 5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*HighLimit a w r e i v+(if 1<a then 10 else 0)≤2*ρ ∧
- (2*r-w+e-a<0→3*e+v-2*i≤1→5*(8*k-4*w+a+e)+35*e-25-21*i≤ρ)
+ 5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*HighLimit a w r e i v+(if a≠1 then 10 else 0)≤2*ρ ∧
+ (2*r-w+e-a<0→3*e+v-2*i≤1→5*(8*k-4*w+a+e)+35*e-25-21*i≤ρ) ∧
+ (e=1 → i=0 → 1<a → 2*r-w<a → 80*k+5*w+40*a≤4*ρ+90*r+152)
 theorem zero {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
  (pr:TerminalPointRows kind n) (pay:Meter kind n ρ)
  (ext0:kind.isNode=0 → 0<n.firstNumerator → n.initialSource=0)
@@ -321,7 +339,7 @@ def cap67 (a w r e i v:ℤ):ℤ:=
     (max ((-a-12*w+8*r+10*N-3*e+i+8)/6) ((-4*a-20*w+16*r+19*N-7*e+16)/12))))
 def SZ67 (k r w a e i v ρ:ℤ):Prop:=
  k≤a-2*w ∨ 5*(8*k-4*w+a+e)+15*(1-e)-42*i-31-15*a-20*cap67 a w r e i v+
- (if 1<a then 10 else 0)≤2*ρ
+ (if a≠1 then 10 else 0)≤2*ρ
 private theorem safe67 (a w r e i v N b:ℤ)
  (ee:0≤e∧e≤1) (nn:0≤N) (en:N+e≤1) (ni:i≤N) (vn:0≤v)
  (bl:-i≤b) (bh:b≤2*r+1-a):
@@ -397,8 +415,19 @@ theorem light_zero67 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
   rw[wh]
   simpa only [O,w,r,hz,add_zero] using sm.2
  have bill:=(pay _ li (by have:=sm.1;unfold O;omega)).1
- dsimp only [O,w,r] at bill ⊢
- omega
+ have dd:n.finalSource≤r:=by
+  have:=pr.D_eq
+  have:=pr.cross_polynomial_nonneg
+  have:=pr.second_factor
+  have:=pr.source_lower
+  unfold r
+  omega
+ have keep:n.leading=0 → 0<O+kind.isNode+n.finalSource-1 :=by
+  intro hl
+  have ee:=pr.second_source_simple
+  unfold O cap67;dsimp only
+  omega
+ split_ifs at bill ⊢ <;> (dsimp only [O,w,r] at *;omega)
 theorem high {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
  (pr:TerminalPointRows kind n) (pay:Meter kind n ρ)
  (pos:0<n.secondNumerator):
@@ -435,11 +464,37 @@ theorem high {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
    omega
   have bill:=(pay _ (eligible O (by omega) lo.1) (by omega)).1
   rw[ne] at bill
+  simp only [eq_self,or_true,true_or,and_true] at bill
+  unfold O at bill
+  unfold w r at *
+  split_ifs at bill ⊢ <;> omega
+ constructor
+ ·intro x y
+  have bill:=(pay _ (eligible 0 (by decide) (by omega)) (by omega)).2 rfl
+  rw[ne] at bill
   exact bill
- intro x y
- have bill:=(pay _ (eligible 0 (by decide) (by omega)) (by omega)).2 rfl
- rw[ne] at bill
- exact bill
+ intro fe il al hot
+ have vc:kind.threeCredit=0:=by
+  have z:kind≠.three:=fun eq=>by have:=pr.three_leading eq;omega
+  clear * - z
+  cases kind <;> first | rfl | contradiction
+ have hmid:2*n.middle≤4*n.secondNumerator+4*r-5*w:=by
+  have cp:n.crossPolynomial<n.secondNumerator:=lt_of_not_ge fun u=>not_le.mpr hw (sh.atFar pos u).2
+  have gg:=(sh.cross pos).1 cp
+  have ur:=sh.pay
+  have shift:=sh.shift
+  have mp:=sh.midpay
+  have wr:=sh.wr
+  have pa:=sh.parity
+  have em:=pr.effective_pole_nonneg
+  clear * - gg ur shift mp wr pa hot he il h fe hw em
+  unfold r w at *
+  omega
+ have bill:=(pay 3 (eligible 3 (by decide) (by omega)) (by omega)).1
+ rw[if_pos (show n.leading≠1 ∧ ((0:ℤ)<3 ∨ kind.isNode=n.finalSource ∨ 1<n.leading) by omega)] at bill
+ clear * - bill hmid h he il ne fe
+ unfold r w at *
+ omega
 end
 end Light54
 end

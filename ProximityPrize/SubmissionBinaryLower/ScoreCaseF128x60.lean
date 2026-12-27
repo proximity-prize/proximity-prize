@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.ScoreBands69
 import ProximityPrize.SubmissionBinaryLower.BranchF128Cert0x66
 import ProximityPrize.SubmissionBinaryLower.StableP3263
 import ProximityPrize.SubmissionBinaryLower.Strong53
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -12,6 +13,154 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 7200
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
+theorem scoregen71L72 {P:ℤ} (hp0:128≤P):Rules53 .f P ⟨5811179299,3000,-9467915623,3613606071,4211120463,-7824726135,-1401172256,0,1320990659,5282444377,0,50000000200,-3016563635,10,203728184,0,73388370⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  have hmin:128≤H:=by unfold Level53 at lev;split at lev<;>omega
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
+  have hwke:2∣k+w-e:=by have:=h.q.hp;omega
+  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
+  change ZeroP45 _ _ _ _ _ at cost
+  have cc:4*(k-r+w)≤ -H ∨ 0≤4*(k-r+w):=by have :=splitMultiple53 hb0 (by omega) (-1);omega
+  rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
+  ·rcases h.zeros60 with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩
+   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.cz,re,ez,ezr,erz,t0,l0,y0,d0x0]
+   ·rcases step53 e (0) with d1x0|d1x0
+    ·rcases step53 k (-1) with d2x0|d2x0
+     ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.hr,h.so,h.cz,h.pay.pole.1,ut,t0,l0,y0,d1x0,d2x0]
+     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
+      ·linarith only[h.q.hc,h.q.hr,h.q.hs,h.bi,h.cz,h.pay.pole.1,ut,t0,l0,y0,d1x0,d2x0,d3x0]
+      ·obtain ⟨ve,vr,vw,_⟩:=hz.hv d3x0
+       linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pole.1,t0,l0,y0,d0x1,d1x0,d3x0,d3x1,d3x5,vr]
+    ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.cz,h.pay.pole.1,re,ut,ez,erz,t0,l0,y0,d1x0]
+   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pole.1,ut,ez,erz,t0,l0,y0,d0x1,d0x2]
+   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pole.1,ut,ez,erz,t0,l0,y0,d0x1,d0x2]
+   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pole.1,ut,ez,erz,t0,l0,y0,d0x1,d0x2]
+   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pole.1,ut,ez,erz,t0,l0,y0,d0x1,d0x2]
+   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pole.1,ut,ez,erz,t0,l0,y0,d0x1,d0x2]
+  ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.bi,h.cz,re,un,ut,hmin,erz,t0,y0]
+  ·have tf:4*(k-r+w)≤ -H:=by omega
+   rcases splitMultiple53 hwke (by decide) (-1) with d0x0|d0x0
+   ·linarith only[h.q.hv.1,ez,kwz,d0x0]
+   ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.q.hv.1,h.bi,h.so,h.cz,un,ut,hmin,ez,tf,y0,d0x0]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
+  have hmin:128≤H:=by unfold Level53 at lev;split at lev<;>omega
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
+  have hwke:2∣k+w-e:=by have:=h.q.hp;omega
+  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  obtain ⟨cost,more⟩:=cost
+  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
+  ·rcases hf with d0x0|d0x0
+   ·rcases more (by omega) with d1x0|d1x0
+    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,av,hmin,hg,z0x1,d0x0,d1x0]
+    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,hmin,hg,z0x0,z0x1,d1x0]
+   ·rcases more (by omega) with d1x0|d1x0
+    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,un,ut,hmin,hg,z0x0,z0x1,d1x0]
+    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.so,h.cz,un,ut,hmin,hg,ie,z0x0,z0x1,d1x0]
+  ·linarith only[h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,cm,hmin,ie,gr,her,z0x0,z0x1]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
+  have hmin:128≤H:=by unfold Level53 at lev;split at lev<;>omega
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  rcases h.step hg with g0x0|g0x0
+  ·specialize eqn g0x0
+   simp only[Mode53.spec,gSpec45,pSpec45] at eqn
+   rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
+   ·rcases nu with d0x0|d0x0
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,un,ut,hmin,hg,hk,hL,wax0,wax1,d0x0]
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,hmin,hg,hk,hL,wax0,wax1,d0x0]
+   ·rcases nu with d0x0|d0x0
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,un,ut,hmin,hg,hk,wax0,wax1,wax3,d0x0]
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,hmin,hg,hk,wax0,wax1,wax3,d0x0]
+   ·rcases nu with d0x0|d0x0
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,un,ut,hmin,hg,hk,lmu,wax0,wax3,d0x0]
+    ·rcases step53 w (42) with d1x0|d1x0
+     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,un,ut,hmin,hg,hk,lmu,wax0,wax3,d0x0,d1x0]
+     ·rcases splitMultiple53 h.hd (by decide) (8) with d2x0|d2x0
+      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,hk,g0x0,wax1,wax3,d1x0,d2x0]
+      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,hg,hk,lmu,wax0,wax3,d0x0,d2x0]
+   ·rcases step53 w (1) with d0x0|d0x0
+    ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
+     ·rcases step53 e (0) with d2x0|d2x0
+      ·linarith only[h.q.hc,h.q.hr,h.q.hs,h.bi,h.cz,un,ut,uk,hmin,ie,g0x0,wax0,wax2,d1x0,d2x0]
+      ·linarith only[h.q.hc,h.bi,h.so,h.cz,re,un,ut,hmin,hk,g0x0,wax0,wax2,d0x0,d1x0,d2x0]
+     ·have vr:=hv d1x0
+      linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,hmin,hk,g0x0,wax0,wax2,d1x0,d1x5,vr]
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,hmin,hk,g0x0,wax0,wax2,d0x0]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   rcases nu with d0x0|d0x0
+   ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,re,un,ut,cm,hmin,ie,hk,lmu,g0x0,y,d0x0]
+   ·rcases nearDiv53 nuq with d1x0|⟨d1x0,d1x1⟩
+    ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,cm,hmin,hk,lmu,g0x0,y,d0x0,d1x0]
+    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
+     ·linarith only[hmin,g0x0,d2x0]
+     ·linarith only[h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,re,un,ut,hmin,ie,hk,g0x0,y,d1x0,d1x1,d2x1]
+     ·rcases step53 w (1) with d3x0|d3x0
+      ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
+       ·rcases step53 e (0) with d5x0|d5x0
+        ·linarith only[h.q.hr,h.q.hs,h.bi,h.cz,un,ut,uk,cm,hmin,ie,y,d0x0,d1x0,d2x0,d4x0,d5x0]
+        ·linarith only[h.bi,h.so,h.cz,re,un,ut,cm,hmin,hk,y,d1x0,d1x1,d2x0,d3x0,d4x0,d5x0]
+       ·have vr:=hv d4x0
+        linarith only[h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,cm,hmin,hk,y,d1x0,d1x1,d2x0,d4x0,d4x5,vr]
+      ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,un,ut,cm,hmin,hk,y,d1x0,d1x1,d2x0,d3x0]
+     ·linarith only[h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,re,un,ut,cm,hmin,ie,hk,y,d1x0,d1x1,d2x1]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  have hmin:128≤H:=by unfold Level53 at lev;split at lev<;>omega
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
+  have hwke:2∣k+w-e:=by have:=h.q.hp;omega
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1≤w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  have g4:16∣G:=dvd_trans h.hd h.hg
+  have hgap:4∣w-r-a+2*e:=by have:=h.q.hp;have:=high.eq;omega
+  have htri:2∣3*r-2*G-e:=by have:=h.q.hp;omega
+  have hkpe:4∣k+a+2*e:=by omega
+  have hgre:2∣w-2*r-a+3*e:=by have:=h.q.hp;omega
+  have hrp:2∣r-G-e:=by have:=h.q.hp;omega
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
+  ·specialize one g0x0
+   simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
+   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
+   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hmin,hg,hw,high.eq,wax0]
+   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hmin,hg,hw,high.eq,wax0]
+   ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.so,h.cz,un,ut,hmin,hg,ie,la,hw,high.eq,wax0,wax1,wax2]
+   ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.cz,un,ut,hmin,hg,ie,la,high.eq,wax0,wax1]
+   ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.cz,un,ut,hmin,hg,ie,la,high.eq,wax0,wax1,wax3]
+   ·rcases splitMultiple53 hgre (by decide) (-5) with d0x0|d0x0
+    ·rcases splitMultiple53 hrp (by decide) (-20) with d1x0|d1x0
+     ·rcases splitMultiple53 h.hd (by decide) (8) with d2x0|d2x0
+      ·linarith only[high.eq,g0x0,d0x0,d1x0,d2x0]
+      ·rcases splitMultiple53 htri (by decide) (6) with d3x0|d3x0
+       ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.cz,un,ut,hg,la,high.eq,wax0,wax2,d2x0,d3x0]
+       ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.so,h.cz,un,ut,hg,ie,la,high.eq,wax0,wax2,d3x0]
+     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.so,h.cz,un,ut,hmin,hg,ie,wax0,wax2,d1x0]
+    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.ha,h.cz,un,ut,hmin,hg,ie,la,high.eq,wax0,wax2,d0x0]
+   ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.cz,un,ut,hmin,lm,high.eq,high.w2,g0x0,wax0,wax1,wax2]
+   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
+    ·try simp only at y7
+     linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.cz,un,ut,hmin,lm,high.eq,high.w2,g0x0,wax0,y7]
+    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.cz,un,ut,hmin,lm,high.eq,high.w2,g0x0,wax1,ge8]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.cz,un,ut,hmin,lm,la,high.eq,g0x0,g0x1,y]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.cz,un,ut,cm,hmin,lm,la,high.eq,g0x0,y]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.cz,un,ut,hmin,lm,la,high.eq,g0x0,g0x1,y]
+
 theorem siteF128x0x60 {P:ℤ} (hp:128≤P):Rules53 .f P ⟨222552560,109817879,-415363707,93639859,114042044,-96854764,-36799570,0,35389610,27503659,0,5000000000,-80476446,20,5283145,0,1996190⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
@@ -398,11 +547,31 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 36000000
 set_option maxRecDepth 6600
 variable {x:ℕ→ℚ} {z back:ℚ}
+
+private theorem top72 {P:ℤ} {z y j c x:ℚ}
+ (band:Band53 P z y j c x) (level:Levels53 P) (big:256≤(P:ℚ)) (hy:4096≤y) :
+ 2*j+128≤y ∨ 5120≤y:=by
+ have h:256≤P:=by exact_mod_cast big
+ by_cases lo:P=256
+ ·rcases band.p256 lo with ⟨a,_⟩|⟨a,_⟩|⟨a,_⟩|⟨_,a,_⟩|⟨_,a,_⟩|⟨_,_,a⟩|a
+  ·linarith only[hy,a]
+  ·linarith only[hy,a]
+  ·linarith only[hy,a]
+  ·linarith only[hy,a]
+  ·linarith only[hy,a]
+  ·left;linarith only[hy,a]
+  ·exact .inr a
+ left
+ have hii:512≤P:=by unfold Levels53 at level;omega
+ linarith only[band.fine512 hii,band.mn,big,hy]
+
 theorem caseF128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
   (w:Witness53 .f P 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
   unfold wall1RowI qDegree uDegree yDegree at ri
   unfold lossE at le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have ttl72:=prices ⟨5811179299,3000,-9467915623,3613606071,4211120463,-7824726135,-1401172256,0,1320990659,5282444377,0,50000000200,-3016563635,10,203728184,0,73388370⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact scoregen71L72 hp⟩
+  norm_num[Line53.total,Line53.offset] at ttl72
   have fine64:=band.fine hp
   have prF128fresh428:=prices ⟨31253521,15626886,-24569925,5493721,6791841,-12284962,-2111486,0,2125247,50,0,5000000000,-4785072,20,310782,0,118067⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact certF128fresh428 hp⟩
   norm_num[Line53.total,Line53.offset] at prF128fresh428
@@ -426,11 +595,27 @@ theorem caseF128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
   rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
   · rw[max_eq_left cut] at fee
     constructor
-    · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,pp,mn,band.cap,band.cc,fee,gate.short41b,fine64,mark0,p0]
+    · linarith only[gate.short41b,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cap,band.cc,fee,fine64,mark0,pp,mn,ttl72]
     · rcases band.over128 level hp with small|tall
-      · linarith only[b.n3,gate.short63,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cap,band.cc,fee,pp,mn,p0,F128high0Price,small]
+      · rcases rangeJoin70 band level hp with ⟨step710,step711,step712,step713,step714⟩|⟨step710,step711,step712,step713⟩|⟨step710,step711⟩|⟨step710,step711⟩|step710|⟨step710,step711,step712⟩|⟨step710,step711,step712⟩
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,fee,mark0,pp,p0,F128high0Price,step711,step713,step710]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,fee,mark0,pp,p0,F128high0Price,step711,step713,step710]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,band.cc,fee,mark0,pp,mn,p0,F128high0Price,step711]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,mark0,pp,mn,p0,F128high0Price,step710,step711]
+        ·linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,fine64,prF128fresh428,pp,mn,step710]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,mark0,p0,F128high0Price,band.mn,step710,step711,step712]
+        ·rcases top72 band level step710 step711 with step713|step713
+         ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,mark0,p0,F128high0Price,band.mn,step710,step711,step713]
+         ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,mark0,p0,F128high0Price,band.mn,step710,step712,step713]
       · have qfine128:=band.fine (by omega)
-        linarith only[b.n3,gate.short63,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,prF128fresh428,mark0,pp,mn,p2,tall,qfine128]
+        rcases rangeJoin70 band level hp with ⟨step710,step711,step712,step713,step714⟩|⟨step710,step711,step712,step713⟩|⟨step710,step711⟩|⟨step710,step711⟩|step710|⟨step710,step711,step712⟩|⟨step710,step711,step712⟩
+        ·linarith only[gate.wr72,tall,step710]
+        ·linarith only[tall,step710]
+        ·linarith only[p0,tall,step710,step711]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,mark0,pp,mn,p2,F128high0Price,tall,step711]
+        ·linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,fine64,prF128fresh428,pp,mn,step710]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,mark0,p2,F128high0Price,tall,band.mn,step710,step712]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,mark0,p0,F128high0Price,tall,band.mn,step710,step712]
     · linarith only[b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,pp,mn,band.cap,band.cc,fee,gate.cross3,mark0,p1,F128gapPrice]
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,pp,mn,band.cap,band.cc,fee,gate.short63,fine64,mark0,p0,fresh]
     · linarith only[b.n3,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,pp,mn,band.cap,band.cc,fee,gate.cross3,mark0,fresh,F128high0Price,F128gapPrice]
@@ -444,28 +629,44 @@ theorem caseF128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
         · linarith only[b.n3,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,fee,pp,F128high0Price,u70a,u70b,u70d]
         · linarith only[b.n3,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.r0,gate.short63,fee,pp,F128high0Price,u70a,u70b,u70d]
         · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,pp,mn,F128high0Price,u70a,u70b]
-        · linarith only[b.n3,gate.short63,gate.cross15,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,prF128fresh428,pp,mn,F128high0Price,u70b]
-        · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,prF128fresh428,pp,mn,more69,u70a]
-        · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,prF128fresh428,F128high0Price,u70a,u70c,band.mn]
-        · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,F128high0Price,u70a,u70b,u70c,band.mn]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,band.cc,fee,prF128fresh428,pp,mn,F128high0Price,u70b]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,band.cc,fee,fine64,prF128fresh428,pp,mn,u70a]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,band.cc,fee,prF128fresh428,F128high0Price,u70a,u70c,band.mn]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,band.cc,fee,F128high0Price,u70a,u70b,u70c,band.mn]
       · rcases rangeJoin70 band level hp with ⟨u70a,u70b,u70c,u70d,u70e⟩|⟨u70a,u70b,u70c,u70d⟩|⟨u70a,u70b⟩|⟨u70a,u70b⟩|u70a|⟨u70a,u70b,u70c⟩|⟨u70a,u70b,u70c⟩
         · linarith only[b.n3,u70a,more69]
         · linarith only[b.n3,u70a,more69]
         · linarith only[b.n3,u70a,more69]
-        · linarith only[b.n3,gate.short63,gate.cross15,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,prF128fresh428,pp,mn,F128high0Price,u70b]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,band.cc,fee,prF128fresh428,pp,mn,F128high0Price,u70b]
         · have qfine128:=band.fine (by omega)
-          linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,prF128fresh428,pp,mn,u70a,qfine128]
-        · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,prF128fresh428,F128high0Price,u70a,u70c,band.mn]
+          linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,band.cc,fee,fine64,prF128fresh428,pp,mn,u70a]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,band.cc,fee,prF128fresh428,F128high0Price,u70a,u70c,band.mn]
         · linarith only[b.n3,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short63,band.cc,fee,mn,F128high0Price,more69,u70a,u70c]
     · left
       linarith only[b.n3,b.n0,b.p9,b.p11,b.p13,b.p16,b.r0,b.r3,pp,mn,band.cc,fee,gate.cross3,fine64,mark0,p1,p2,fresh,F128gapPrice]
   · rw[max_eq_right cut] at fee
     constructor
-    · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,fee,cut,gate.short41b,fine64,mark0,p0]
+    · linarith only[gate.short41b,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,band.cap,band.cc,fee,fine64,mark0,pp,mn,cut,ttl72]
     · rcases band.over128 level hp with small|tall
-      · linarith only[b.n3,gate.short63,b.n1,b.p8,b.p9,b.p10,b.p11,b.p13,b.p15,band.cap,band.cc,fee,pp,mn,p0,F128high0Price,cut,small]
+      · rcases rangeJoin70 band level hp with ⟨step710,step711,step712,step713,step714⟩|⟨step710,step711,step712,step713⟩|⟨step710,step711⟩|⟨step710,step711⟩|step710|⟨step710,step711,step712⟩|⟨step710,step711,step712⟩
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,fee,mark0,pp,p0,F128high0Price,cut,step711,step712,step713,step710]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,fee,mark0,pp,p0,F128high0Price,cut,step711,step712,step713,step710]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,band.cc,fee,mark0,pp,mn,p0,F128high0Price,cut,step711]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,mark0,pp,mn,p0,F128high0Price,cut,step710,step711]
+        ·linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,fine64,prF128fresh428,pp,mn,cut,step710]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,mark0,p0,F128high0Price,cut,band.mn,step710,step711,step712]
+        ·rcases top72 band level step710 step711 with step713|step713
+         ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,mark0,p0,F128high0Price,cut,band.mn,step710,step711,step713]
+         ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,mark0,p0,F128high0Price,cut,band.mn,step710,step712,step713]
       · have qfine128:=band.fine (by omega)
-        linarith only[b.n3,gate.short63,gate.cross15,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,mark0,pp,mn,p2,cut,tall,qfine128]
+        rcases rangeJoin70 band level hp with ⟨step710,step711,step712,step713,step714⟩|⟨step710,step711,step712,step713⟩|⟨step710,step711⟩|⟨step710,step711⟩|step710|⟨step710,step711,step712⟩|⟨step710,step711,step712⟩
+        ·linarith only[gate.wr72,tall,step710]
+        ·linarith only[tall,step710]
+        ·linarith only[tall,step710]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,mark0,pp,mn,p2,F128high0Price,cut,tall,step711]
+        ·linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,fine64,prF128fresh428,pp,mn,cut,step710]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,mark0,p2,F128high0Price,cut,tall,band.mn,step710,step712]
+        ·linarith only[gate.wr72,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,mark0,p0,F128high0Price,cut,tall,band.mn,step710,step712]
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,pp,mn,band.cap,band.cc,fee,cut,gate.cross3,mark0,p1,F128gapPrice]
     · linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,fee,cut,gate.short63,fine64,mark0,p0,fresh]
     · linarith only[b.n3,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,pp,mn,band.cap,band.cc,fee,cut,gate.cross3,mark0,fresh,F128high0Price,F128gapPrice]
@@ -479,18 +680,18 @@ theorem caseF128x60 {P:ℤ} (hp:128≤P) (level:Levels53 P) (gate:StableGuard63 
         · linarith only[b.n3,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,fee,pp,F128high0Price,cut,u70a,u70b,u70c,u70d]
         · linarith only[b.n3,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,fee,pp,F128high0Price,cut,u70a,u70b,u70c,u70d]
         · linarith only[b.n3,gate.short63,gate.cross15,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cc,fee,pp,mn,F128high0Price,u70a,u70b]
-        · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,pp,mn,F128high0Price,cut,u70b]
-        · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,pp,mn,cut,more69,u70a]
-        · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,F128high0Price,cut,u70a,u70c,band.mn]
-        · linarith only[b.n3,gate.short63,gate.cross15,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,band.cc,fee,F128high0Price,cut,u70a,u70b,u70c,band.mn]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,pp,mn,F128high0Price,cut,u70b]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,fine64,prF128fresh428,pp,mn,cut,u70a]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,F128high0Price,cut,u70a,u70c,band.mn]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,F128high0Price,cut,u70a,u70b,u70c,band.mn]
       · rcases rangeJoin70 band level hp with ⟨u70a,u70b,u70c,u70d,u70e⟩|⟨u70a,u70b,u70c,u70d⟩|⟨u70a,u70b⟩|⟨u70a,u70b⟩|u70a|⟨u70a,u70b,u70c⟩|⟨u70a,u70b,u70c⟩
         · linarith only[b.n3,u70a,more69]
         · linarith only[b.n3,u70a,more69]
         · linarith only[b.n3,u70a,more69]
-        · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,pp,mn,F128high0Price,cut,u70b]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,pp,mn,F128high0Price,cut,u70b]
         · have qfine128:=band.fine (by omega)
-          linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,pp,mn,cut,u70a,qfine128]
-        · linarith only[b.n3,gate.short63,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,F128high0Price,cut,u70a,u70c,band.mn]
+          linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,fine64,prF128fresh428,pp,mn,cut,u70a]
+        · linarith only[gate.wr72,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,band.cc,fee,prF128fresh428,F128high0Price,cut,u70a,u70c,band.mn]
         · linarith only[b.n3,b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short63,band.cc,fee,mn,F128high0Price,cut,more69,u70a,u70c]
     · left
       linarith only[b.n3,b.n0,b.n1,b.p8,b.p9,b.p11,b.p17,pp,mn,band.cc,fee,cut,gate.cross3,fine64,p2,fresh,F128gapPrice]

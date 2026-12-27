@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -437,7 +438,7 @@ structure Half (g h x y u z:ℤ):Prop where
  f:z%2=0
 def Tag.extra (c:Tag) (g h x y u z v l:ℤ):Prop:=match c with
  | .pa=>ULow x y u z l
- | .pb=>u%2=0
+ | .pb=>u%2=0∧(z=1→x≤1)
  | .qa|.nq=>h%2=0∧-((x+u)%2)≤l∧MixOrd g h x y u z l
  | .qb|.nr=>h%2=0∧(x+u)%2=0∧GPay g x y z v
  | .ea=>Half g h x y u z∧MixOrd (g/2) (h/2) (x/2) (y/2) (u/2) (z/2) l
@@ -454,12 +455,20 @@ structure Pick (c:Tag) (g h x y u z R T v l:ℤ):Prop where
  new:c.extra g h x y u z v l
  prod:c=.np→R+T-(R+T)%2≤v
  quo:c=.nr→g-g%2≤v
+/-- The logarithmic differential used on the quotient branch has
+positive decay at infinity when both denominators have large degree. -/
+@[simp] def slit72 (c:Tag) (base left right:ℤ):ℤ:=
+ match c with
+ | .qa => min base (max left right)
+ | _ => base
+theorem slit_le72 (c:Tag) (base left right:ℤ):slit72 c base left right ≤ base:=by
+ cases c <;> simp only[slit72] <;> first | exact min_le_left _ _ | exact le_rfl
 structure Choice (enabled:Bool) (g h x y u z R T:Q) (n d m:ℤ) (c:Tag) (v l:Q):Prop where
  same:c.zero=enabled
  vn:v≠0
  ln:l≠0
  vc:deg v≤c.route.cap (n/2+2*deg T) m (deg R)
- lc:deg l≤c.limit (n+2097152) d m
+ lc:deg l≤slit72 c (c.limit (n+2097152) d m) (-deg x) (m-deg g+deg h-deg (g+h))
  point:∀ t:F,Pick c (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z)
   (ord t R) (ord t T) (ord t v) (ord t l)
  pb:c=.pb→deg v≤2*deg T+max (deg x+deg g-deg u) (m+deg h-deg g)
@@ -576,7 +585,18 @@ theorem product (r:Quad g h x y u z) (en:Bool)
   intro t;exact ⟨by simp[Tag.zero],trivial,fun _=>lo t,by simp⟩
  by_cases du:∂ u=0
  ·refine ⟨.pb,_,1,plain63 (by simp),⟨rfl,dn,one_ne_zero,cap,by simp[Tag.limit,spatialDegree],?_,fun _=>bound64 r rel tn nh du gc⟩⟩
-  intro t;exact ⟨fun _=>lo t,flat_order r.un du t,by simp,by simp⟩
+  intro t
+  refine ⟨fun _=>lo t,⟨flat_order r.un du t,?_⟩,by simp,by simp⟩
+  intro oz
+  by_contra! big
+  obtain ⟨ne,ordz⟩:=ord_add_of_lt t r.zn r.xn (oz.trans_lt big)
+  have dxz:∂ (z+x)=0:=by
+   have eq:=congrArg rationalDerivative r.link
+   rw[rationalDerivative_add,du,zero_add,←dlextra r.base] at eq
+   rw[rationalDerivative_add,eq,←two_mul,CharTwo.two_eq_zero,zero_mul]
+  have even:=flat_order ne dxz t
+  rw[ordz,oz] at even
+  contradiction
  have aux : Auxiliary63 .pa g h x y u z (∂ (R*T)) (dl u) n d:=by
   by_cases mn:mix g h x u=0
   ·obtain ⟨dg,dx,dy⟩:=(r.vanish mn).resolve_left (fun t=>nh t.1)
@@ -595,6 +615,24 @@ theorem product (r:Quad g h x y u z) (en:Bool)
  intro t
  obtain ⟨a,b,c⟩:=r.uLow (r.here t) du
  exact ⟨fun _=>lo t,⟨a,b,c⟩,by simp,by simp⟩
+theorem quotientDecay72 (r:Quad g h x y u z)
+ (dh:∂ h=0) (ng:∂ g≠0) (gc:deg (∂ g)≤m) (mu:dl (x*u)≠0):
+ deg (dl (x*u))≤max (-deg x) (m-deg g+deg h-deg (g+h)):=by
+ have eq:dl (x*u)=dl y/x + dl g*(h/(g+h)):=by rw[←r.hf dh,r.mix₂,r.yx]
+ rw[eq] at mu ⊢
+ refine cap_add ?_ ?_ mu
+ ·intro a
+  have nd:dl y≠0:=fun z=>a (by rw[z,zero_div])
+  have bd:=dlmax _ r.yn (mt (dlzero r.yn).mpr nd)
+  rw[spatialDegree_div nd r.xn]
+  exact le_trans (by omega) (le_max_left _ _)
+ intro _
+ have nn:dl g≠0:=mt (dlzero r.gn).mp ng
+ rw[spatialDegree_mul nn (div_ne_zero r.hn r.fn),spatialDegree_div r.hn r.fn]
+ unfold dl
+ rw[spatialDegree_div ng r.gn]
+ exact le_trans (by omega) (le_max_right _ _)
+
 theorem bothActive (r:Quad g h x y u z) (en:Bool)
  (rt:h=R/T) (rn:R≠0) (tn:T≠0) (dh:∂ h=0) (ng:∂ g≠0)
  (gc:deg (∂ g)≤m):
@@ -628,7 +666,7 @@ theorem bothActive (r:Quad g h x y u z) (en:Bool)
  cases en
  ·refine ⟨.nq,1,dl (x*u),plain63 (by simp),⟨rfl,one_ne_zero,mu,by simp[Tag.route,Route.cap,spatialDegree],uc,?_,by simp⟩⟩
   intro t;exact ⟨by simp[Tag.zero],⟨ph t,low t⟩,by simp,by simp⟩
- refine ⟨.qa,_,dl (x*u),plain63 (by simp),⟨rfl,ng,mu,gc,uc,?_,by simp⟩⟩
+ refine ⟨.qa,_,dl (x*u),plain63 (by simp),⟨rfl,ng,mu,gc,le_min uc (quotientDecay72 r dh ng gc mu),?_,by simp⟩⟩
  intro t;exact ⟨fun _=>⟨pn t,hg t⟩,⟨ph t,low t⟩,by simp,by simp⟩
 theorem pure (r:Quad g h x y u z)
  (dg:∂ g=0) (dh:∂ h=0) (dx:∂ x≠0) (en:Bool):
@@ -919,7 +957,7 @@ theorem lowBoth (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
     have f:=flat_order b.gn g0 t
     simp only[detail64,Bool.false_eq_true,if_false]
     omega
-   simp only[Tag.limit,spatialDegree,map_one,RatFunc.intDegree_one]
+   simp only[slit72,Tag.limit,spatialDegree,map_one,RatFunc.intDegree_one]
    omega
   have eg:g=g₂^4:=by rw[ag,fg,←pow_mul]
   have bd:=derivative64 gu m0 low eg g0
@@ -1291,6 +1329,8 @@ structure Pass {D:KerD45Data} {s:KerD45Syzygy D}
  ln:l≠0
  vc:deg v≤c.route.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*deg T) (height A) (deg R)
  lc:deg l≤c.limit (NativeAlphaData.bound4 D s) (distance A) (height A)
+ lc72:deg l≤slit72 c (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
+  ((D.gj 2).natDegree+2*deg R-deg (nativeDeterminantValue p q r)/2) (height A+deg R-distance A)
  atSite:∀ x:L,Loc c (ord x (ext (nativeDeterminantValue p q r))) (ord x (ext A.layer.next))
   (-ord x (ext (nativeShiftedQuotient s q r))) (ord x (ext (planeMap (D.gj 2))))
   (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
@@ -1313,7 +1353,7 @@ theorem native
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (tr:deg R=deg T+524288)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681):∃ c v l,Pass A r c v l:=by
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751):∃ c v l,Pass A r c v l:=by
  let a:=planeMap (D.gj 2)
  let f:=A.layer.next
  let d:=planeMap A.layer.den
@@ -1425,9 +1465,37 @@ theorem native
  obtain ⟨k,v,l,⟨flag,active,extra,en63,lim63,info⟩,j⟩:=choose qu (decide (A.P=0)) (map_div₀ ext R T) (ne _ Rn) (ne _ Tn)
   (ext_deriv (nu_low A)) gu (by unfold height;omega) tl rl (nu_split39 A) (nu_split52 A) t' dg
  have vc:=j.vc
- have lc:=j.lc
+ have ed:deg e=524288+(A.layer.den.natDegree:ℤ):=by
+  unfold e planeMap
+  rw[spatialDegree_algebraMap,A.G_degree bn qn q2 width]
+  omega
+ have gd:deg g=524288:=by
+  unfold g
+  rw[spatialDegree_div en dn]
+  have ddeg:deg d=A.layer.den.natDegree:=by unfold d planeMap;rw[spatialDegree_algebraMap]
+  omega
+ have lc72:=j.lc
+ have xd:deg (ext w/ext b)=deg (nativeDeterminantValue p q r)/2-((D.gj 2).natDegree:ℤ)-2*deg R:=by
+  have cd:deg c=0:=by unfold c planeMap;rw[spatialDegree_algebraMap,natDegree_C];rfl
+  have bd:deg b=2*deg R:=by
+   unfold b
+   rw[spatialDegree_pow (mul_ne_zero cn Rn),spatialDegree_mul cn Rn,cd,zero_add]
+   rfl
+  have ad:deg a=(D.gj 2).natDegree:=by unfold a planeMap;rw[spatialDegree_algebraMap]
+  rw[spatialDegree_div (ne _ wn) eb,spatialDegree_extend jK _ wn,spatialDegree_extend jK _ bb,bd,
+    we,spatialDegree_mul (pow_ne_zero _ wn) (pow_ne_zero _ an),spatialDegree_pow wn,spatialDegree_pow an,ad]
+  omega
+ have qd:height A-deg (ext g)+deg (ext (R/T))-deg (ext g+ext (R/T))=height A+deg R-distance A:=by
+  rw[spatialDegree_extend jK _ gn,gd,spatialDegree_extend jK _ (div_ne_zero Rn Tn),spatialDegree_div Rn Tn]
+  rw[spatialDegree_extend jK _ Rn] at dg
+  clear * - dg tr;omega
+ rw[xd,qd,show -(deg (nativeDeterminantValue p q r)/2-((D.gj 2).natDegree:ℤ)-2*deg R)=
+   ((D.gj 2).natDegree:ℤ)+2*deg R-deg (nativeDeterminantValue p q r)/2 by omega] at lc72
+ have lc:deg l≤k.limit (NativeAlphaData.bound4 D s) (distance A) (height A):=by
+  rw[sub_add_cancel] at lc72
+  exact lc72.trans (slit_le72 _ _ _ _)
  rw[spatialDegree_extend jK _ Rn,spatialDegree_extend jK _ Tn] at vc
- rw[sub_add_cancel] at lc lim63
+ rw[sub_add_cancel] at lc72 lim63
  have both63 (x:L):Loc k (ord x (ext (nativeDeterminantValue p q r))) (ord x (ext A.layer.next))
   (-ord x (ext (nativeShiftedQuotient s q r))) (ord x (ext (planeMap (D.gj 2))))
   (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
@@ -1491,7 +1559,7 @@ theorem native
   ·rw[ord_div x (ne _ uu) eb,bo,Uo]
   rw[ord_div x (ne _ zz) eb,bo,Zo]
   ring
- refine ⟨k,v,l,⟨by rw[j.same];simp,j.vn,j.ln,vc,lc,fun x=>(both63 x).1,
+ refine ⟨k,v,l,⟨by rw[j.same];simp,j.vn,j.ln,vc,lc,lc72,fun x=>(both63 x).1,
    ⟨flag,active,extra,en63,lim63,fun x=>(both63 x).2⟩,?_⟩⟩
  intro hk
  have bound:=j.pb hk
@@ -1499,15 +1567,6 @@ theorem native
     spatialDegree_div (ne _ uu) eb,spatialDegree_extend jK _ wn,spatialDegree_extend jK _ uu,
     spatialDegree_extend jK _ gn,spatialDegree_extend jK _ (div_ne_zero Rn Tn),
     spatialDegree_div Rn Tn] at bound
- have ed:deg e=524288+(A.layer.den.natDegree:ℤ):=by
-  unfold e planeMap
-  rw[spatialDegree_algebraMap,A.G_degree bn qn q2 width]
-  omega
- have gd:deg g=524288:=by
-  unfold g
-  rw[spatialDegree_div en dn]
-  have ddeg:deg d=A.layer.den.natDegree:=by unfold d planeMap;rw[spatialDegree_algebraMap]
-  omega
  have ud:deg U=deg A.layer.next+2*deg e+deg T-deg a:=by
   unfold U
   rw[spatialDegree_div (mul_ne_zero (nz _ qn) Tn) an,spatialDegree_mul (nz _ qn) Tn,congrArg spatialDegree qe,

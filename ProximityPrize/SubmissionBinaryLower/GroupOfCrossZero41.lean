@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfCutC45
+set_option Elab.async false
 
 set_option linter.all false
 

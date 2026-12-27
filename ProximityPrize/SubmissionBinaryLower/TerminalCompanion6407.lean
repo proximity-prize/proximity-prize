@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Algebra.CharP.Two
+set_option Elab.async false
 
 set_option linter.all false
 

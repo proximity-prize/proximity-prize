@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PayD53
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
+set_option Elab.async false
 
 set_option linter.all false
 

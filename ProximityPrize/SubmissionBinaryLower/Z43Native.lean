@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.TDich60
 import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleProfile
+set_option Elab.async false
 
 set_option linter.all false
 

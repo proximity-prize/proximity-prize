@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.AuxPrices70
 import ProximityPrize.SubmissionBinaryLower.AuxCaps70
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option maxHeartbeats 1400000

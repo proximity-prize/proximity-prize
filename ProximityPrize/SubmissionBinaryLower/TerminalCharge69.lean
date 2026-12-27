@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.AuxCaps70
+set_option Elab.async false
 set_option linter.all false
 
 section UnitCapsBilling65
@@ -9,8 +10,8 @@ set_option maxRecDepth 8000
 section
 theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)≤315250000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤318450000+1145*x 6)
   (extra65:StableGuard63 x z)
   (ri:wall1RowI x) (cor:wall1Correction x) (le:lossE x)
   (ar:DirectCaps70 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
@@ -19,7 +20,7 @@ theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
  unfold terminalPrices directObjective leadingObjective evenObjective47 at paid
  push Not at paid
  obtain ⟨di,le2,op⟩:=paid
- obtain ⟨guardA,guardB,c3,c13,c15,c18,cu,four,extra⟩:=extra65
+ obtain ⟨guardA,gw72,guardB,c3,c13,c15,c18,cu,four,extra⟩:=extra65
  have disj:=cut_disjunction row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
  unfold terminalSmall.Predicate0 at n0
@@ -46,7 +47,7 @@ theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
    first
    | (rename_i b0 h credit
       unfold ledgerAux70 at credit
-      linarith only[credit,hz,guardA,c13,n0,n3,p8,p9,p10,p11,p14,p15,p17])
+      linarith only[credit,hz,hzt,guardA,c13,c15,n0,n3,p8,p9,p10,p11,p13,p14,p15,p16,p17,b0])
    | linarith
  ·unfold terminalSmall.Predicate33 at c
   unfold terminalSmall.Predicate35 at p
@@ -54,7 +55,7 @@ theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
    first
    | (rename_i b0 h credit
       unfold ledgerAux70 at credit
-      linarith only[credit,hz,guardA,c13,n0,n3,p8,p9,p10,p11,p14,p15,p17])
+      linarith only[credit,hz,hzt,guardA,c13,c15,n0,n3,p8,p9,p10,p11,p13,p14,p15,p16,p17,b0,c,p,bb])
    | linarith
 end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

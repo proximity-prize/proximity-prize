@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthSquareR47
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -140,7 +141,10 @@ private theorem wide_deg (a b l c A:K[X]) (cn:c≠0) (dn:A≠0) (bn:b≠0) (ln:l
    natDegree_mul cn bn,natDegree_pow] at deg
  have dc:=congrArg natDegree f
  rw[natDegree_mul cn dn] at dc
- rcases wide with gap|⟨E,en,⟨q,hq⟩,gap⟩
+ rcases wide with no|gap|⟨E,en,⟨q,hq⟩,gap⟩
+ ·apply no
+  rw[←f,show c*A*b*l^3=A*(c*b*l^3) by ring,show A^3=A*A^2 by ring]
+  exact mul_dvd_mul_left _ d
  ·omega
  -- After one trimming we can multiply by E, remove the low-site
  -- factor from b E and trim again, keeping just two powers of l.
@@ -714,7 +718,7 @@ structure Frame where
  gd:G.natDegree=524288+e.natDegree
  yn:G^4+Ndom*e^4≠0
  volume:∃ z∈S,3*(G^4+Ndom*e^4).natDegree+1048576+
-  2*(part m (C (z^q))).natDegree≤160000+2*g.t.natDegree ∧
+  2*(part m (C (z^q))).natDegree≤164042+2*g.t.natDegree ∧
   (12*l.cap+4*peak49 f+6*(G^4+Ndom*e^4).natDegree+4194304+
   8*(part m (C (z^q))).natDegree≤4194303+8*g.t.natDegree+8*f.roots52.natDegree ∨
     8*l.cap+6*peak49 f+6*(part m (C (z^q))).natDegree+8*(G^4+Ndom*e^4).natDegree+1≤
@@ -743,7 +747,7 @@ theorem ed (hs:S.Nonempty):j.e.natDegree≤172800:=by
   simpa only [Parts.bb,pow_one] using part_deg l.bd (z^q) 1
  rw[j.bz,natDegree_mul j.en (j.mz_ne z hz)] at b
  omega
-theorem ybound:j.ys.natDegree≤162244:=by
+theorem ybound:j.ys.natDegree≤162488:=by
  obtain ⟨_,_,cap,_⟩:=j.volume
  have td:=g.tt60
  unfold ys

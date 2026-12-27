@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GridPlusG69
 import ProximityPrize.SubmissionBinaryLower.MassSeedG69
+set_option linter.all false
 set_option Elab.async false
 section
 set_option maxHeartbeats 3300000

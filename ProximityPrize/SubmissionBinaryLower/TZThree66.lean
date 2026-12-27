@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.TMiddle69
+set_option Elab.async false
 
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower

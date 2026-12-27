@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 import ProximityPrize.SubmissionBinaryLower.TDich60
+set_option Elab.async false
 
 set_option linter.all false
 

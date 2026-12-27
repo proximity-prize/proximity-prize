@@ -1,5 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.RatioLocal069
+
+
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
+set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60

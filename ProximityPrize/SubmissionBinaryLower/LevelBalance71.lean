@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PartRank71
+set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 7400

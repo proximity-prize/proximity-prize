@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BlockZ50Capture
 import Mathlib.Tactic.NormNum
 import Mathlib.Data.Rat.Cast.Order
+set_option Elab.async false
 
 set_option linter.all false
 

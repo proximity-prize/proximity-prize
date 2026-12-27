@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.TZH4New66
+set_option linter.all false
 
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60

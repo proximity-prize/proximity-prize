@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
+set_option Elab.async false
 
 set_option linter.all false
 

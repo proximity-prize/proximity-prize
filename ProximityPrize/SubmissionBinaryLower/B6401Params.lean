@@ -1,6 +1,7 @@
 import ProximityPrize.Benchmark.BinaryTargetLower
 import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.Tactic
+set_option Elab.async false
 
 set_option linter.all false
 

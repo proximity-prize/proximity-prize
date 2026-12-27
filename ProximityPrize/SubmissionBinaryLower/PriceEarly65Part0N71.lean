@@ -1,8 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.PriceJointAt16x70
-import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_3_01
-import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_5_01
-import ProximityPrize.SubmissionBinaryLower.ScoreEarly60
-import ProximityPrize.SubmissionBinaryLower.Price60
+import ProximityPrize.SubmissionBinaryLower.ScoreEarly60Part0N71
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false

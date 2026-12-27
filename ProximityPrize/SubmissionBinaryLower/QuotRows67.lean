@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4KPart5
+set_option Elab.async false
 
 set_option linter.all false
 

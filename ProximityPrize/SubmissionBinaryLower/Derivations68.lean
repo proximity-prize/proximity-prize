@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.WeightedDegree67
 import Mathlib.FieldTheory.SplittingField.Construction
+set_option Elab.async false
 
 set_option linter.all false
 

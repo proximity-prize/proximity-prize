@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.CertifiedPoint683
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6410CertsT3Part0
 import ProximityPrize.SubmissionBinaryLower.Binary6410CertsT3Part3
+set_option Elab.async false
 
 set_option linter.all false
 

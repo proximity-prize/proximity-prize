@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.WeightedDegree67
 import ProximityPrize.SubmissionBinaryLower.ProtocolBridge6410
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
+set_option Elab.async false
 
 set_option linter.all false
 

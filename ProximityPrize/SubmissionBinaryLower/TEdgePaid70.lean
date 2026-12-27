@@ -2,14 +2,15 @@ import ProximityPrize.SubmissionBinaryLower.TEdgePart0x70
 import ProximityPrize.SubmissionBinaryLower.TEdgePart1x70
 import ProximityPrize.SubmissionBinaryLower.TEdgePart2x70
 import ProximityPrize.SubmissionBinaryLower.TEdgePart3x70
+set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 
-theorem edgePaid70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
- (ac:EdgeLedger70 x h H y m db dp) (rg:EdgeRange70 H y m):EdgeBill70 x db dp:=by
+theorem edgePaid70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (rg:EdgeRange70 H y m):EdgeBill70 x db dp fund:=by
  rcases rg with row|row|row|row|row|row|row|row|row|row|row|row|row|row|row|row
  ·exact edgeAccount0x70 ac row
  ·exact edgeAccount1x70 ac row

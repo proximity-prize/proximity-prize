@@ -1,8 +1,9 @@
-import ProximityPrize.SubmissionBinaryLower.ThirdBatch68
+
 import ProximityPrize.SubmissionBinaryLower.FourthBatch68
 import ProximityPrize.SubmissionBinaryLower.TableFirst67
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6410CertsT3Part2
 import ProximityPrize.SubmissionBinaryLower.Binary6410CertsT1T2
+set_option Elab.async false
 
 set_option linter.all false
 

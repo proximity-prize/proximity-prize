@@ -1,15 +1,16 @@
 import ProximityPrize.SubmissionBinaryLower.EarlyJoint70
-import ProximityPrize.SubmissionBinaryLower.EarlySkip70
+
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_big_01
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_high_01
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_joint_01
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_range_01
-import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_big_01
-import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_high_01
+
+
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_joint_01
-import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_range_01
+
 import ProximityPrize.SubmissionBinaryLower.EarlyAux64
 import ProximityPrize.SubmissionBinaryLower.Strong53
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
 import ProximityPrize.SubmissionBinaryLower.Res53
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -251,7 +252,7 @@ def Mode53.zero (m:Mode53) (H t z L xT yT:ℤ):Prop :=
  | _ => Zero m.spec H t z L xT yT
 def Mode53.far (m:Mode53) (H t G a k r w i xT yT:ℤ):Prop :=
  match m with
- | .g => Far45 H t yT∧(G=H → 4*t=H → 0≤xT)
+ | .g => Far45 H t yT∧(G=H → 4*t=H → 0≤xT)∧(t<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)
  | .f => FarP45 H t yT∧(t<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)
  | _ => m.spec.low*H+m.spec.penalty*min 0 (4*t)≤yT
 def Mode53.main (m:Mode53) (H t G L xT yT:ℤ): Prop :=
@@ -504,11 +505,11 @@ theorem costs53 {t H L d e y:ℤ} (hy:d*H+e*min 0 (4*t)≤y)
 namespace Frame53
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
 theorem far1 (h:Frame53 k r e w a H G c b v i p T u z L xT) (hg:H≤G)
-  (ax:G=H → 4*(k-r+w)=H → 0≤xT) (eq:4*(k-r+w)=H) :
+  (ax:(G=H → 4*(k-r+w)=H → 0≤xT) ∧ (k-r+w<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)) (eq:4*(k-r+w)=H) :
   0≤xT∨2*H≤G:=by
  have :=h.q.hH
  rcases h.bucket hg with h|h|h|h
- ·exact .inl (ax h eq)
+ ·exact .inl (ax.1 h eq)
  all_goals right;omega
 theorem vCases (h:Frame53 k r e w a H G c b v i p T u z L xT):
   v≤0∨(v=1∧a=1∧1≤r∧4≤2*k-w∧T≤0∧u≤0):=by

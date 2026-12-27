@@ -9,7 +9,7 @@ import ProximityPrize.SubmissionBinaryLower.CompanionFourM70
 import ProximityPrize.SubmissionBinaryLower.CompanionEight70
 import ProximityPrize.SubmissionBinaryLower.CompanionHaX70
 import ProximityPrize.SubmissionBinaryLower.CompanionPb70
-import ProximityPrize.SubmissionBinaryLower.CompanionQb70
+
 import ProximityPrize.SubmissionBinaryLower.CompanionNs70
 set_option Elab.async false
 set_option linter.all false

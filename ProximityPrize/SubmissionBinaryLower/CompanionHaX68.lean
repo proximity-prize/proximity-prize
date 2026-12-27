@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CrossArithmeticHa68
 import ProximityPrize.SubmissionBinaryLower.CompanionHaX67
+set_option Elab.async false
 
 set_option linter.all false
 

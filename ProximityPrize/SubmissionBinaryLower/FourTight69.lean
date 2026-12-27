@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.CrossPlan435
+set_option linter.all false
 set_option Elab.async false
 /- The regular equations only use coefficients through T + s H − q j in the j-th shifted slice. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear

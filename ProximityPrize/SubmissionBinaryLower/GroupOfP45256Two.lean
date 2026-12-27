@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
 import ProximityPrize.SubmissionBinaryLower.PDCNative47
+set_option Elab.async false
 
 set_option linter.all false
 
