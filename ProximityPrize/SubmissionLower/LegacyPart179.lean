@@ -9,7 +9,7 @@ import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.Data.Nat.Choose.Sum
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

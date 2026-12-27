@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.Slateord6_3
 import ProximityPrize.SubmissionLower.Slateord6_2
 import ProximityPrize.SubmissionLower.Slateord9_22
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 
@@ -55,7 +56,7 @@ theorem Trace.linear_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
       ∀ j≤1,lineX α ∣ tube α β (iter 0 j F))
     (h9 : ∀ {α β : k} {m : ℕ},lineX α^m ∣ tube α β H → 9≤m →
       lineX α^2 ∣ tube α β F) :
-    1620154+9*D.natDegree ≤ (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
+    1619950+9*D.natDegree ≤ (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
   obtain ⟨hw,hb⟩ := linear_shape hl
   have hd : ¬ H ∣ F := by
     intro h
@@ -65,7 +66,7 @@ theorem Trace.linear_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) F ≠ 0 := by
     by_contra! he
     exact hh.high.not_ge (regular_section hh.toRich table.toSetup
-      (full_box.mpr ⟨hb.trans (by decide : 1≤220),hw.trans (by decide : 0≤95)⟩)
+      (full_box.mpr ⟨hb.trans (by decide : 1≤229),hw.trans (by decide : 0≤98)⟩)
       hd (fun z hz _ _ => he z hz)).le
   obtain ⟨z,hz,hne⟩ := hex
   obtain ⟨J,hc,hs⟩ := chosen ρ fam hz
@@ -88,9 +89,9 @@ theorem Trace.linear_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [pow_zero]
     exact one_dvd _
   have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
-  have hsum : 262144+178373 ≤ (∑ i,(9-μ i)) + ∑ i,v i := by
+  have hsum : 262144+178363 ≤ (∑ i,(9-μ i)) + ∑ i,v i := by
     have hu' : (∑ _ : I,(1:ℕ)) = 262144 := by simp [IRSProfile.card_index]
-    have hj : (∑ i : I, if i∈J then 1 else (0:ℕ)) = 178373 := by
+    have hj : (∑ i : I, if i∈J then 1 else (0:ℕ)) = 178363 := by
       rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc];decide
     rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;by_cases hi : i∈J <;> simp only [hi,true_and,false_and,if_true,if_false] <;> split_ifs <;> omega)
@@ -101,7 +102,7 @@ theorem Trace.residual_reserve (τ : Trace ρ fam D S)
     (hs : topSlope H=15)
     (ht : ∀ x∈H.support,Finsupp.weight Bevel.slope x=15 → x.degree=12)
     (hx : x∈H.support) (hw : Finsupp.weight Bevel.slope x=15) :
-    1620154+9*D.natDegree ≤ (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
+    1619950+9*D.natDegree ≤ (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
   have hdeg := ht x hx hw
   have h₀ : x 0=9 := by rw [slope_eq,deg_eq] at hw;rw [deg_eq] at hdeg;omega
   obtain ⟨x,rfl⟩ := lower_term (by omega : 0<x 0)
@@ -140,13 +141,13 @@ theorem Trace.residual_reserve (τ : Trace ρ fam D S)
     · rw [pow_one]
       exact residual_root hs ht hy hs' (hJ i hi) ‹_› (hp i).divides
     rw [pow_zero];exact one_dvd _)
-  have hsum : 178373 ≤ (∑ i∈J,(9-μ i)) + ∑ i∈J,v i := by
-    have hv : 178373 = ∑ _i∈J,(1:ℕ) := by simp [hc]
+  have hsum : 178363 ≤ (∑ i∈J,(9-μ i)) + ∑ i∈J,v i := by
+    have hv : 178363 = ∑ _i∈J,(1:ℕ) := by simp [hc]
     rw [hv,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;split <;> omega)
   have hfull := sum_le_univ_sum_of_nonneg (s:=J) (f:=fun i => 9-μ i) (fun _ => Nat.zero_le _)
   have hd : 131071≤d := by unfold d;omega
-  change 1620154+9*D.natDegree ≤ _ + altitude d H
+  change 1619950+9*D.natDegree ≤ _ + altitude d H
   omega
 
 end Aster71.Swell
@@ -196,11 +197,11 @@ variable {x : Shape} {F : Form k}
 theorem Trace.slope_three (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H=6) (hb : H.totalDegree=12)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) (hs : 15≤topSlope H) :
-    1620154+9*D.natDegree ≤ (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
+    1619950+9*D.natDegree ≤ (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
   let d := 131071+D.natDegree
   have hd : d ≤ 262144 := by unfold d;have := τ.short;omega
   have he : 131071 ≤ d := by unfold d;omega
-  change 1620154+9*D.natDegree ≤ _ + altitude d H
+  change 1619950+9*D.natDegree ≤ _ + altitude d H
   by_cases h4 : 16≤topSlope H
   · have hv := slope_four (m:=9) (grid_inj ρ) IRSProfile.card_index hp hb hu h4
       (by decide) (by decide) (by decide) d hd
@@ -289,3 +290,4 @@ theorem Trace.slope_three (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
 end Aster71.Swell
 end
 end SlopeThree
+

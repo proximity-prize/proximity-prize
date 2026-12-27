@@ -1,19 +1,20 @@
 import ProximityPrize.SubmissionLower.TwiceHillEnvelope
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
-set_option Elab.async true
+set_option Elab.async false
 noncomputable section
 namespace Iris71.Geo.Radial.Hill
 open _root_.Twice.Atlas71 Atlas71.Multi _root_.Atlas71.Physical _root_.Twice.Atlas71.Physical Koala73.Geometry MvPolynomial
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 def SupplyPrice7101 : Prop :=
   ∀ {g : Decoders} {w : K} {t : Finset K} {h A B : ℕ},
-  Site g w t h → 945 ≤ h → h ≤ 5392 → 0 < A → A < p7000 → 0 < B → B < p7000 →
-  ((57711357/100000000:ℚ) - 144555569/(1000000*h) -
-    (13071989/100000000)*(88021/A+88021/B)) * (h*88021) * (A*B*15356474362984) ≤
+  Site g w t h → 961 ≤ h → h ≤ 5414 → 0 < A → A < p7000 → 0 < B → B < p7000 →
+  ((57711357/100000000:ℚ) - 151784763/(1000000*h) -
+    (13067700/100000000)*(88021/A+88021/B)) * (h*88021) * (A*B*15356474362984) ≤
    ∑ i ∈ Finset.range (horizon (h+19)), (Module.finrank Ω (liftSpace g w t h A B i) : ℚ)
 end Iris71.Geo.Radial.Hill
 end
@@ -88,7 +89,7 @@ variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 variable {f : MvPolynomial (Fin 2) Ω} {E b : ℕ} {v : ℚ}
 theorem Fits.measure (p : Fits r q h) (v₀ : WideValue) (v₁ : TightValue)
-    (pk : Site g s t h) (hl : 945 ≤ h) (hh : h ≤ 5392) (hs : Γ ⊆ t)
+    (pk : Site g s t h) (hl : 961 ≤ h) (hh : h ≤ 5414) (hs : Γ ⊆ t)
     (hp : 0 < m) (hf : f ≠ 0) (he : degreeOf 0 f ≤ E) (hd : degreeOf 1 f ≤ d)
     (hc : ∀ z ∈ Γ, f ∈ thick ![point g s z 3,point g s z 0] m)
     (hb : 0 < b) (ht : r.μ*p7000*b < (Γ.card:ℚ)) (hk : (E:ℚ) ≤ p7000*b*v) :
@@ -359,10 +360,10 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 theorem cover_steps (h n i j : ℕ) :
-    ∃ m : ℕ, n+1 ≤ 3*h*(i+j)+(47323+h)*m ∧
-      (0 < m → 3*h*(i+j)+(47323+h)*(m-1) < n+1) := by
-  have ex : ∃ m : ℕ, n+1 ≤ 3*h*(i+j)+(47323+h)*m := by
-    exact ⟨n+1,le_trans (Nat.le_mul_of_pos_left _ (show 0 < 47323+h by omega))
+    ∃ m : ℕ, n+1 ≤ 3*h*(i+j)+(47313+h)*m ∧
+      (0 < m → 3*h*(i+j)+(47313+h)*(m-1) < n+1) := by
+  have ex : ∃ m : ℕ, n+1 ≤ 3*h*(i+j)+(47313+h)*m := by
+    exact ⟨n+1,le_trans (Nat.le_mul_of_pos_left _ (show 0 < 47313+h by omega))
       (Nat.le_add_left ..)⟩
   refine ⟨Nat.find ex,Nat.find_spec ex,?_⟩
   intro h₀
@@ -372,10 +373,10 @@ theorem LayerCaps.vpos (a : LayerCaps q i j d w A B τ) (p : Fits r q h) :
   have hp : 0 < (q.b:ℚ) := by exact_mod_cast p.b
   exact nonneg_of_mul_nonneg_right (le_trans (by positivity) (a.height p)) hp
 theorem LayerCaps.finish (a : LayerCaps q i j d w A B τ) (p : Fits r q h)
-    (hc : n+1 ≤ 3*h*(i+j)+(47323+h)*m)
+    (hc : n+1 ≤ 3*h*(i+j)+(47313+h)*m)
     (hm : 0 < m → (m:ℚ) ≤ (r.L+r.α)*sizesAt q d w A B j τ 0 + r.β*boundV q i j τ) :
     (n+1:ℚ) ≤ (3*h:ℚ)*envelope r q i j τ := by
-  have h₀ : (n+1:ℚ) ≤ (3*h:ℚ)*(i+j)+(47323+h:ℚ)*m := by exact_mod_cast hc
+  have h₀ : (n+1:ℚ) ≤ (3*h:ℚ)*(i+j)+(47313+h:ℚ)*m := by exact_mod_cast hc
   have hp := a.vpos p
   have hs : 0 ≤ r.L+r.α := add_nonneg p.Lpos.le p.α
   have h₁ : (m:ℚ) ≤ (r.L+r.α)*boundX q i j τ+r.β*boundV q i j τ := by
@@ -419,7 +420,7 @@ theorem order_price (v : WideValue) (v₁ : TightValue) : OrderPrice := by
   intro hpos
   have hw : w/2 < p7000 := by have := c.index;unfold p7000;omega
   obtain ⟨f,hf,hb,hV⟩ := l.vertical_sweep hD hn hw (show (vertical F Q).rootMultiplicity G = j from rfl)
-    (show 3*h ≤ 47323+h by omega) (hstep hpos)
+    (show 3*h ≤ 47313+h by omega) (hstep hpos)
   have h₀ : ∀ k, degreeOf k f ≤ sizesAt (tray F A B) d' w A' B' j (vertical F Q).natDegree k := hb
   obtain ⟨hc,he,hd⟩ := collapse_bounds hf ((h₀ 1).trans_lt (c.first_bound u))
   refine u.measure v v₁ pk hl hh hs hpos hc

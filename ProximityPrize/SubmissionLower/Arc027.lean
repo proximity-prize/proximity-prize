@@ -4,10 +4,10 @@ import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.RingTheory.Finiteness.Subalgebra
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterGaugeTranslate71 -/

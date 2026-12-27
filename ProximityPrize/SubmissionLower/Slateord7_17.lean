@@ -28,10 +28,9 @@ variable {ι : Type} {pin msg : ι → k}
 variable {μ : ι → ℕ}
 
 /-- For the sloped rows the lower bound also uses the top coefficient. -/
-def quota (b s M : ℕ) : ℕ :=
-  if 7 ≤ M ∧ M ≤ 8 ∧ b≤M+2 then M*178373-10860
-  else if 11≤b ∧ b≤13 ∧ b+4≤s ∧ b=M+3 then 262144+131071*(b-1)
-  else if 11≤b ∧ b≤12 ∧ b+3≤s ∧ b=M+3 then 178373+131071*(b-1)
+def quota (b _s M : ℕ) : ℕ :=
+  if M≤7 then (M-1)*178363+2*131071
+  else if M=8 ∧ b≤10 then 1441783
   else 0
 
 def threshold (b u a w L₀ L₁ : ℕ) : ℕ :=

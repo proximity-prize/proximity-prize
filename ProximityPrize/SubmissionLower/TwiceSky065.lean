@@ -2,10 +2,11 @@
 import ProximityPrize.SubmissionLower.TwiceSky064
 import ProximityPrize.SubmissionLower.TwiceShadowBridge
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 section
@@ -268,7 +269,7 @@ theorem Pick.divSite (h : Pick N C p P) (ss : Survey N G C E p tab) (hd : dim P 
   have := dim_strict hj hJ h.prime.ne_top
   omega
 
-def seedCharge (F : R) : ℚ := 444/100*staticFee slots F + 636/10000*wt (seedF slots 1) F
+def seedCharge (F : R) : ℚ := 444/100*staticFee slots F + 635/10000*wt (seedF slots 1) F
 theorem seedCharge_base (F : R) : 444/100*staticFee slots F ≤ seedCharge F :=
   le_add_of_nonneg_right (mul_nonneg (by norm_num) (Nat.cast_nonneg _))
 theorem seedCharge_nn (F : R) : 0 ≤ seedCharge F :=
@@ -962,10 +963,13 @@ def DivCost (N : Net Ω (Fin 5)) (C : ℕ) (p : Parameters) (g : Decoders) (w₀
       (fun i => activeTime N C (seating N C i)) ≤ (x+581/100)*Census.scale
 namespace DivisorBox
 variable {t : ℚ} {A₀ : Finset (Ideal R)} {φ : Ideal R → R}
-def LightPrice (g : Decoders) (w₀ : K) (Γ : Finset K) :=
-  ∀ Δ ⊆ Γ, ∀ F : R, F ≠ 0 → LightLaw F → (∀ z ∈ Δ, MvPolynomial.aeval (point g w₀ z) F = 0) →
-    (Δ.card:ℚ) ≤ (if 2373/1000 ≤ seedCharge F then 3623/1000 else if 2055/1000 ≤ seedCharge F then 2899/1000 else 617/1000)*Census.scale
-theorem Roots.fixed_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C)
+variable {loose : Bool}
+def LightPrice (g : Decoders) (w₀ : K) (Γ : Finset K) (loose : Bool) :=
+  ∀ Δ ⊆ Γ, ∀ F : R, F ≠ 0 → LightLaw F loose → (∀ z ∈ Δ, MvPolynomial.aeval (point g w₀ z) F = 0) →
+    (Δ.card:ℚ) ≤ (if loose = true ∧ 2499/1000 ≤ seedCharge F then 5110/1000 else
+      if loose = true ∧ 2435/1000 ≤ seedCharge F then 4380/1000 else
+      if 2372/1000 ≤ seedCharge F then 3650/1000 else if 2055/1000 ≤ seedCharge F then 2920/1000 else 617/1000)*Census.scale
+theorem Roots.fixed_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C loose)
     (sel : Selection N C p g w₀ Γ cut) (hs₀ : Δ ⊆ Γ) (hm : ∀ z ∈ Δ, cut z ∈ A₀)
     (hf : ∀ P ∈ A₀, Fixed (φ P)) (hq : StaticPrices p.G g w₀ Γ) (hl : p.G.L = 11)
     (ha : 0 ≤ p.G.A) : (Δ.card:ℚ) ≤ p.G.A*(8649/100)*staticFee slots (∏ P ∈ A₀, φ P)*Census.scale := by
@@ -1007,7 +1011,7 @@ theorem Roots.seed_sum (hs : Roots A₀ φ) :
       sup_weight_mul_field _ (seedF_add slots 1) hn hr.prod_ne,Nat.cast_add]
     ring
 theorem Roots.fee_budget (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P)
-    (th : PricedFactors N t G C) (sd : Schedule p c E) (hh : 0 < E) (hr : Dual.E₁ ≤ 18)
+    (th : PricedFactors N t G C loose) (sd : Schedule p c E) (hh : 0 < E) (hr : Dual.E₁ ≤ 18)
     (r : ℚ) (h0 : 0 ≤ r) (h1 : r ≤ 1)
     (hn : 1/20 < r → ∀ P ∈ A₀, ¬ Fixed (φ P)) :
     r * seedCharge (∏ P ∈ A₀, φ P) ≤ ∑ P ∈ A₀, divWeight E P := by
@@ -1049,10 +1053,12 @@ theorem Roots.fee_budget (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P)
   have hlt := mul_le_mul hr' (sd.high.trans hr) hh.le (by norm_num)
   linarith only [hl,hg,mul_le_mul_of_nonneg_right hlt hg]
 
-theorem Roots.moving_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C)
+theorem Roots.moving_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C loose)
     (sel : Selection N C p g w₀ Γ cut) (hs₀ : Δ ⊆ Γ) (hm : ∀ z ∈ Δ, cut z ∈ A₀)
-    (hf : ∀ P ∈ A₀, ¬ Fixed (φ P)) (hq : LightPrice g w₀ Γ) :
-    (Δ.card:ℚ) ≤ (if 2373/1000 ≤ seedCharge (∏ P ∈ A₀, φ P) then 3623/1000 else if 2055/1000 ≤ seedCharge (∏ P ∈ A₀, φ P) then 2899/1000 else 617/1000)*Census.scale := by
+    (hf : ∀ P ∈ A₀, ¬ Fixed (φ P)) (hq : LightPrice g w₀ Γ loose) :
+    (Δ.card:ℚ) ≤ (if loose = true ∧ 2499/1000 ≤ seedCharge (∏ P ∈ A₀, φ P) then 5110/1000 else
+      if loose = true ∧ 2435/1000 ≤ seedCharge (∏ P ∈ A₀, φ P) then 4380/1000 else
+      if 2372/1000 ≤ seedCharge (∏ P ∈ A₀, φ P) then 3650/1000 else if 2055/1000 ≤ seedCharge (∏ P ∈ A₀, φ P) then 2920/1000 else 617/1000)*Census.scale := by
   refine hq Δ hs₀ _ hs.prod_ne (hs.priced_moving he th hf) ?_
   intro z hz
   apply sel.onMark z (hs₀ hz)
@@ -1060,8 +1066,8 @@ theorem Roots.moving_count (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t 
   have hd : (∏ P ∈ A₀, φ P) ∈ Ideal.span ({φ (cut z)} : Set R) :=
     Ideal.mem_span_singleton.mpr (dvd_prod_of_mem _ hp)
   rwa [← hs.span _ hp] at hd
-theorem priced (th : PricedFactors N (gate p*unitC C) G C) (hq : StaticPrices p.G g w₀ Γ)
-    (hl : p.G.L = 11) (ha : 0 ≤ p.G.A) (hb : LightPrice g w₀ Γ)
+theorem priced (th : PricedFactors N (gate p*unitC C) G C loose) (hq : StaticPrices p.G g w₀ Γ)
+    (hl : p.G.L = 11) (ha : 0 ≤ p.G.A) (hb : LightPrice g w₀ Γ loose)
     (m₀ : ℚ) (hm : gate p < m₀) (hu : m₀ < val p.mass)
     (r₀ p₁ p₂ y₁ y₂ z : ℚ)
     (hc : p₁*Census.scale ≤ jointPrice*((m₀-gate p)/m₀))
@@ -1072,8 +1078,10 @@ theorem priced (th : PricedFactors N (gate p*unitC C) G C) (hq : StaticPrices p.
     (hc₂ : p₂ ≤ r₀*((m₀-gate p)/(m₀-stopAt)))
     (hx₂ : r₀*(1673/10000) ≤ y₂*(m₀-gate p+1673/10000*(gate p-stopAt)))
     (hcost : 95/100 ≤ p₁+p₂) (hlo : 617/1000 ≤ z)
-    (hhi : 3623/1000 ≤ (p₁+p₂)*(2373/1000)+z)
-    (hmi : 2899/1000 ≤ (p₁+p₂)*(2055/1000)+z)
+    (hhi : 3650/1000 ≤ (p₁+p₂)*(2372/1000)+z)
+    (hmi : 2920/1000 ≤ (p₁+p₂)*(2055/1000)+z)
+    (h7 : loose = true → 5110/1000 ≤ (p₁+p₂)*(2499/1000)+z)
+    (h6 : loose = true → 4380/1000 ≤ (p₁+p₂)*(2435/1000)+z)
     (htotal : y₁+y₂+z ≤ x+581/100)
     (hcheap : CheapStatic p) (hr : Dual.E₁ ≤ 18) : DivCost N C p g w₀ Γ x := by
   intro cut sel G₀ E₀ c₀ tab ss sd h₀ pk ht
@@ -1113,7 +1121,7 @@ theorem priced (th : PricedFactors N (gate p*unitC C) G C) (hq : StaticPrices p.
     have hw : (∑ P ∈ A₁, divWeight E₀ P) + (∑ P ∈ A₂, divWeight E₀ P) = ∑ P ∈ I₀, divWeight E₀ P :=
       sum_filter_add_sum_filter_not _ _ _
     have hk := mul_le_mul_of_nonneg_right
-      (show p.G.A ≤ 15383/10000000 from hcheap) hf₀
+      (show p.G.A ≤ 15414/10000000 from hcheap) hf₀
     rw [←hw]
     have hb := add_le_add h₁ h₂
     rw [← Nat.cast_add,card_filter_add_card_filter_not] at hb
@@ -1123,6 +1131,14 @@ theorem priced (th : PricedFactors N (gate p*unitC C) G C) (hq : StaticPrices p.
     have hg' := mul_le_mul_of_nonneg_left hg hnn
     have hk' := mul_le_mul_of_nonneg_right hcost hf₀
     have hf'' := mul_le_mul_of_nonneg_left (seedCharge_base (∏ P ∈ A₁, φ P)) hnn
+    split at hb
+    · rename_i hth
+      have ht' := mul_le_mul_of_nonneg_left hth.2 hnn
+      linarith only [hb,hf',hf'',hg',hk,hk',hf₀,ht',h7 hth.1]
+    split at hb
+    · rename_i hth
+      have ht' := mul_le_mul_of_nonneg_left hth.2 hnn
+      linarith only [hb,hf',hf'',hg',hk,hk',hf₀,ht',h6 hth.1]
     split at hb
     · rename_i hth
       have ht' := mul_le_mul_of_nonneg_left hth hnn
@@ -1186,27 +1202,27 @@ theorem Survey.account (ss : Survey N G C E p tab) (hd : Designed p) (sd : Sched
     (hz : ∀ z ∈ Γ, N.top (stamp g w₀ z) = 0)
     (hq : StaticPrices p.G g w₀ Γ) (hp : ParentPrices c D₁ E g w₀ Γ h)
     (hv : DivCost N C p g w₀ Γ x)
-    (hy : 7895/1000+x ≤ τ) :
+    (hy : 8135/1000+x ≤ τ) :
     Accounted N C E p tab c D₁ Γ (τ*Census.scale) := by
   obtain ⟨cut,sel⟩ := selection (C:=C) p hz
   have hs := sel.irregular
   refine sel.keep.finish ss hd sd pk ht hl hq hp ?_ (hs.joint sel.keep ss sd)
-    (cost:=(6952/1000+x)*Census.scale) ?_ ?_
+    (cost:=(7168/1000+x)*Census.scale) ?_ ?_
   · exact sum_nonneg fun i hi => (hs.left hi).rent_nn ss.scale.large
   · linarith only [sel.cover,sel.lines ss sd pk ht,
       sel.surfaces ss sd hc hq pk ht,hv cut sel ss sd pk ht]
   unfold Census.scale
   linarith only [hy]
 def Laws (p : Parameters) (c : Phase) (D₁ : Catalog) (E : ℚ) : Prop :=
-  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 37936 ∨ 1468 ≤ h) →
+  ∀ {g w₀ Γ h}, Packet g w₀ Γ h → Tuning c h → (c.L₀ ≤ 11434 ∨ 1515 ≤ h) →
     StaticPrices p.G g w₀ Γ ∧ ParentPrices c D₁ E g w₀ Γ h
 def FirstDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 964 ≤ h) (hi : h ≤ 5411), h ≤ 1467 →
+    (lo : 980 ≤ h) (hi : h ≤ 5433), h ≤ 1514 →
     DivCost ((scale_first lo hi).net g w Γ) (3*(h-19)*1000) params880 g w Γ (127739287/100000000)
 def SecondDiv : Prop :=
   ∀ {g w Γ h U₁}, Packet g w Γ h → ∀ (d : Supply g w Γ h U₁)
-    (lo : 1468 ≤ h) (hi : h ≤ 5411),
+    (lo : 1515 ≤ h) (hi : h ≤ 5433),
     DivCost ((scale_second lo hi).net g w Γ) (3*(h-19)*27) params1080 g w Γ (1992/100)
 open Iris71.Dual.Data
 end Iris71.Geo
@@ -1310,7 +1326,7 @@ variable {A₀ : Finset (Ideal R)} {φ : Ideal R → R}
 variable {V₀ : Finset K}
 open Iris71.Certificate.Data Iris71.Dual.Data
 def Slender : Prop :=
-  ∀ {g w Γ h}, Packet g w Γ h → 964 ≤ h → h ≤ 5411 → LightPrice g w Γ
+  ∀ {g w Γ h}, Packet g w Γ h → 980 ≤ h → h ≤ 5433 → ∀ loose : Bool, LightPrice g w Γ loose
 end DivisorBox
 end Iris71.Geo
 end
@@ -1351,7 +1367,7 @@ open Koala7000.IsolatedJet22J (Poly4)
 variable {Δ : Finset K} {z₀ : K}
 open Slope Flow
 open Quartz71 (Law jetDegree Counts)
-theorem extract_law (hn : F ≠ 0) (hs : LightLaw F)
+theorem extract_law {loose : Bool} (hn : F ≠ 0) (hs : LightLaw F loose)
     (hz : ∀ z ∈ Δ, aeval (point g w₀ z) F = 0) :
     ∃ G : Law, G ≠ 0 ∧ jetDegree G ≤ wt (jetF slots) F ∧
       degreeOf 1 G ≤ wt (idxF slots) F ∧ degreeOf 2 G ≤ wt (seedF slots 0) F ∧
@@ -1431,20 +1447,25 @@ open Iris71.Certificate.Data Iris71.Dual.Data
 def Four : Prop :=
   ∀ {r : I → K} {g : Decoders} {Γ Δ : Finset K} {B₁ V₁ : Polynomial K} {J : Decoders} {a : ℕ}
     {w₀ : K} {q : Law},
-    Input r g Γ B₁ V₁ J a w₀ → (∃ h ≤ 5411, Packet g w₀ Γ h) → Δ ⊆ Γ → q ≠ 0 → jetDegree q ≤ 4 →
-    degreeOf 1 q ≤ 1 → degreeOf 2 q ≤ 300 → degreeOf 3 q ≤ 5 → Counts g Δ q →
-    Δ.card ≤ 3623000000000000 ∧ (degreeOf 3 q ≤ 4 → Δ.card ≤ 2899000000000000)
+    Input r g Γ B₁ V₁ J a w₀ → (∃ h ≤ 5433, Packet g w₀ Γ h) → Δ ⊆ Γ → q ≠ 0 → jetDegree q ≤ 5 →
+    (4 < jetDegree q → degreeOf 3 q = 0) →
+    degreeOf 1 q ≤ 1 → degreeOf 2 q ≤ 325 → degreeOf 3 q ≤ 7 → Counts g Δ q →
+    Δ.card ≤ 5110000000000000 ∧ (degreeOf 3 q ≤ 6 → Δ.card ≤ 4380000000000000) ∧
+    (degreeOf 3 q ≤ 5 → Δ.card ≤ 3650000000000000) ∧
+    (degreeOf 3 q ≤ 4 → Δ.card ≤ 2920000000000000)
 theorem slender (h4 : Four) : Slender := by
-  intro g w Γ h pk lo hi Δ hs F hn ht hz
+  intro g w Γ h pk lo hi loose Δ hs F hn ht hz
   obtain ⟨r,B₁,V₁,J,a,hI,_⟩ := pk.input lo hi
   obtain ⟨q,hq,hx,hy,ha,hb,hc⟩ := extract_law hn ht hz
   have hu := ha.trans ht.a
   have hv := hb.trans ht.b
   have small : Δ.card ≤ 617000000000000 →
-      (Δ.card:ℚ) ≤ (if 2373/1000 ≤ seedCharge F then 3623/1000 else if 2055/1000 ≤ seedCharge F then 2899/1000 else 617/1000)*Census.scale := by
+      (Δ.card:ℚ) ≤ (if loose = true ∧ 2499/1000 ≤ seedCharge F then 5110/1000 else
+      if loose = true ∧ 2435/1000 ≤ seedCharge F then 4380/1000 else
+      if 2372/1000 ≤ seedCharge F then 3650/1000 else if 2055/1000 ≤ seedCharge F then 2920/1000 else 617/1000)*Census.scale := by
     intro h₁
     have h₂ : (Δ.card:ℚ) ≤ 617000000000000 := by exact_mod_cast h₁
-    exact h₂.trans (by split;norm_num [Census.scale];split <;> norm_num [Census.scale])
+    exact h₂.trans (by split_ifs <;> norm_num [Census.scale])
   by_cases h₀ : wt (idxF slots) F = 0
   · have hE : seedDegree q ≤ 72500000000 := by unfold seedDegree Soft.Twist.p;omega
     have h₁ := hI.value_small hs hq ((Quartz71.degree0_jetDegree q).trans (hx.trans ht.x))
@@ -1454,19 +1475,49 @@ theorem slender (h4 : Four) : Slender := by
     omega
   by_cases h3 : wt (jetF slots) F ≤ 3
   · apply small
-    exact (hI.general_cubic30 hs hq (hx.trans h3) (hy.trans ht.y)
-      hu (hb.trans (ht.cubic (Nat.pos_of_ne_zero h₀))) hc).trans (by decide)
-  obtain ⟨hx',hb',ha'⟩ := (ht.rate (Nat.pos_of_ne_zero h₀)).resolve_left h3
+    refine (hI.general_cubic hs (E := 63921230000) (by decide) hq
+      (hu.trans_lt (by decide)) (hx.trans h3) (hy.trans ht.y) ?_ hc).trans (by decide)
+    have hdeg := hb.trans (ht.cubic (Nat.pos_of_ne_zero h₀))
+    unfold Quartz71.seedDegree Soft.Twist.p
+    omega
+  obtain ⟨hx',hb',ha',hz'⟩ := (ht.rate (Nat.pos_of_ne_zero h₀)).resolve_left h3
   have hx₁ : (4:ℚ) ≤ wt (jetF slots) F := by exact_mod_cast (show 4 ≤ wt (jetF slots) F by omega)
   have hx₂ : (1:ℚ) ≤ wt (idxF slots) F := by exact_mod_cast (show 1 ≤ wt (idxF slots) F by omega)
-  have hc' := h4 hI ⟨_,hi,pk⟩ hs hq (hx.trans hx') (hy.trans ht.y) (ha.trans ha') (hb.trans hb') hc
+  have hb₇ : degreeOf 3 q ≤ 7 := hb.trans (hb'.trans (by split <;> decide))
+  have hc' := h4 hI ⟨_,hi,pk⟩ hs hq (hx.trans hx')
+    (fun h => Nat.eq_zero_of_le_zero (hb.trans (hz' (h.trans_le hx)).le))
+    (hy.trans ht.y) (ha.trans ha') hb₇ hc
   have he : 2055/1000 ≤ seedCharge F := by
     rw [seedCharge,staticFee,area_formula]
     linarith only [hx₁,hx₂,Nat.cast_nonneg (α:=ℚ) (wt (seedF slots 1) F)]
   rw [if_pos he]
   split
-  · rw [show (3623/1000)*Census.scale = 3623000000000000 by norm_num [Census.scale]]
+  · rw [show (5110/1000)*Census.scale = 5110000000000000 by norm_num [Census.scale]]
     exact_mod_cast hc'.1
+  rename_i hlow7
+  have hξ₆ : degreeOf 3 q ≤ 6 := by
+    by_contra! hbig
+    apply hlow7
+    refine ⟨by cases loose <;> simp at hb' ⊢ <;> omega,?_⟩
+    have hi : (7:ℚ) ≤ wt (seedF slots 1) F := by
+      exact_mod_cast (show 7 ≤ wt (seedF slots 1) F by omega)
+    rw [seedCharge,staticFee,area_formula]
+    linarith only [hx₁,hx₂,hi]
+  split
+  · rw [show (4380/1000)*Census.scale = 4380000000000000 by norm_num [Census.scale]]
+    exact_mod_cast hc'.2.1 hξ₆
+  rename_i hlow6
+  have hξ₅ : degreeOf 3 q ≤ 5 := by
+    by_contra! hbig
+    apply hlow6
+    refine ⟨by cases loose <;> simp at hb' ⊢ <;> omega,?_⟩
+    have hi : (6:ℚ) ≤ wt (seedF slots 1) F := by
+      exact_mod_cast (show 6 ≤ wt (seedF slots 1) F by omega)
+    rw [seedCharge,staticFee,area_formula]
+    linarith only [hx₁,hx₂,hi]
+  split
+  · rw [show (3650/1000)*Census.scale = 3650000000000000 by norm_num [Census.scale]]
+    exact_mod_cast hc'.2.2.1 hξ₅
   rename_i hlow
   have hξ : degreeOf 3 q ≤ 4 := by
     by_contra! ha'
@@ -1475,8 +1526,8 @@ theorem slender (h4 : Four) : Slender := by
     apply hlow
     rw [seedCharge,staticFee,area_formula]
     linarith only [hx₁,hx₂,hi]
-  rw [show (2899/1000)*Census.scale = 2899000000000000 by norm_num [Census.scale]]
-  exact_mod_cast hc'.2 hξ
+  rw [show (2920/1000)*Census.scale = 2920000000000000 by norm_num [Census.scale]]
+  exact_mod_cast hc'.2.2.2 hξ
 end DivisorBox
 end Iris71.Geo
 end

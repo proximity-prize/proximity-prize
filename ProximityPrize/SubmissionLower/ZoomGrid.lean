@@ -3,7 +3,7 @@ set_option linter.all false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
-set_option Elab.async true
+set_option Elab.async false
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
@@ -21,9 +21,9 @@ def Ticket.validZoom (r : Ticket) (lo hi : ℕ) : Prop :=
     r.al ≤ planeA F → planeA F ≤ r.ah → r.bl ≤ planeB F → planeB F ≤ r.bh →
     0 ≤ N → N ≤ 251 → N*Census.scale ≤ Γ.card →
     (planeX F = 4 → planeY F = 1 → planeB F ≤ 30 →
-       Γ.card ≤ 340000*(2130706433*planeB F+30100)) →
+       Γ.card ≤ 342500*(2130706433*planeB F+30100)) →
     (3 ≤ planeY F → 0 < tinyFee (planeX F) (planeY F) →
-       Γ.card ≤ 400000*(2130706433*planeB F+30100)) →
+       Γ.card ≤ 402820*(2130706433*planeB F+30100)) →
     N ≤ val r.rate
 def Book.validZoom (b : Book) (lo hi : ℕ) : Prop := ∀ i < b.size, (b.row i).validZoom lo hi
 end Radial
@@ -50,16 +50,16 @@ structure Cue where
   num : ℕ
   alt : Bool := false
 def scale12 : ℕ := 1000000000000
-def capL (hi : ℕ) := (36469+hi)*1000*scale12/(129*p7000)+1
-def cap134 (hi : ℕ) := (36469+hi)*1000*scale12/(134*p7000)+1
+def capL (hi : ℕ) := (9920+hi)*1000*scale12/(129*p7000)+1
+def cap134 (hi : ℕ) := (9920+hi)*1000*scale12/(134*p7000)+1
 def Cue.slope (u : Cue) (hi : ℕ) := if u.alt then cap134 hi else capL hi
-def capE (lo : ℕ) := (45488+lo)*scale12/(3*lo)+1
+def capE (lo : ℕ) := (45478+lo)*scale12/(3*lo)+1
 def Cue.tangent (u : Cue) (lo hi : ℕ) : Tangent :=
   ⟨u.μ,rat scale12 u.α,rat scale12 u.β,rat scale12 (u.slope hi),
     rat scale12 u.c,rat scale12 u.t,rat scale12 (capE lo)⟩
 def Cue.box (u : Cue) (r : Ticket) (a b : ℕ) : Tray := ⟨r.x,r.y,a,b,u.A,u.B⟩
 def Cue.basic (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
-  decide (964 ≤ lo ∧ hi ≤ 5411 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
+  decide (980 ≤ lo ∧ hi ≤ 5433 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
     0 < u.A ∧ 0 < u.B ∧ 0 < u.β ∧ 6*r.y*r.ah < p7000 ∧
     r.ah * (r.y*u.A+289350+(2*r.y-1)*144675) < p7000 ∧ r.bh*u.B < p7000)
 def Cue.cubic (u : Cue) (hi : ℕ) : Bool :=
@@ -84,7 +84,7 @@ def Cue.pre (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.basic r lo hi && u.cubic hi && u.fees r hi
 def Covered (r : Ticket) (a b : ℕ) : Prop := r.al ≤ a ∧ a ≤ r.ah ∧ r.bl ≤ b ∧ b ≤ r.bh
 def Coherent (u : Cue) (r : Ticket) (lo hi : ℕ) : Prop :=
-  964 ≤ lo ∧ hi ≤ 5411 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
+  980 ≤ lo ∧ hi ≤ 5433 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
   ∀ a b h, Covered r a b → lo ≤ h → h ≤ hi →
     Fits (u.tangent lo hi) (u.box r a b) h ∧ a*u.A < p7000 ∧ 6*r.y*a < p7000 ∧
     (let d : ℚ := badDegree r.x r.y
@@ -755,7 +755,7 @@ def Pitch.units (d : Pitch) (q : Tray) (p k : ℕ) :=
   d.z*d.y*d.diag q p k - d.u*d.flat q p k
 def costCheck (lo A B cap wall : ℕ) : Bool :=
   let w := 4*denRoof*880210*wall
-  decide (3*100000000*lo*A*B*cap + w*(15434978800*A*B + 12810523*880210*lo*(A+B))
+  decide (3*100000000*lo*A*B*cap + w*(16165891900*A*B + 12810523*880210*lo*(A+B))
     < w*(57708446*lo*A*B))
 def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   let q := u.box r r.al r.bl
@@ -765,9 +765,9 @@ def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
 def easyCheck (r : Ticket) : Bool :=
   decide (251*Dual.unit ≤ r.rate) ||
   decide (r.x = 4 ∧ r.y = 1 ∧ r.bh ≤ 30 ∧
-    340000*(2130706433*r.bh+30100) ≤ r.rate*10000000) ||
+    342500*(2130706433*r.bh+30100) ≤ r.rate*10000000) ||
   decide (3 ≤ r.y ∧ 0 < tinyFee r.x r.y ∧
-    400000*(2130706433*r.bh+30100) ≤ r.rate*10000000)
+    402820*(2130706433*r.bh+30100) ≤ r.rate*10000000)
 def checkBook (v : Book) (w : ℕ → Cue) (lo hi i : ℕ) : Bool :=
   let r := v.row i
   easyCheck r || (w i).test r lo hi
@@ -1161,7 +1161,7 @@ open Iris71.Certificate
 variable {r : Ticket} {u : Cue} {lo hi h i j a b : ℕ}
 variable {d : Pitch} {q : Tray} {l p k n : ℕ}
 def density (h a b : ℕ) : ℚ :=
-  57708446/100000000 - 154349788/(1000000*h) -
+  57708446/100000000 - 161658919/(1000000*h) -
     (12810523/100000000)*(880210/a+880210/b)
 theorem density_compare {A B c w : ℕ} (hl : 0 < lo) (ha : 0 < A) (hb : 0 < B)
     (hc : costCheck lo A B c w = true) :
@@ -1299,7 +1299,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   apply mem_bin.mpr
   intro e he
   have hb' := zoomSections_le slots ![q.a*q.A-1,q.b*q.B-1] (marks5 g s t)
-    (loadWeights (45488+h) (3*h)) (n+1) hQ
+    (loadWeights (45478+h) (3*h)) (n+1) hQ
   rw [boxSpace,MvPolynomial.mem_restrictSupport_iff] at hb'
   obtain ⟨hx,hy,hs⟩ := hb' he
   have hs₀ : e 3 ≤ q.a*q.A-1 := hs 0
@@ -1308,7 +1308,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   exact ⟨hx,hy,by omega,by omega⟩
 def layerRank (g : Decoders) (s : K) (t : Finset K) (h : ℕ) (q : Tray) :=
   ∑ n ∈ range (Atlas71.Physical.Zoom.horizon (h+0)), (finrank Ω (liftSpace g s t h (q.a*q.A) (q.b*q.B) n):ℚ)
-theorem layer_lower (sp : SupplyPrice7101) (pk : Site g s t h) (hl : 964 ≤ h) (hh : h ≤ 5411)
+theorem layer_lower (sp : SupplyPrice7101) (pk : Site g s t h) (hl : 980 ≤ h) (hh : h ≤ 5433)
     (ha : 0 < q.a*q.A) (ha' : q.a*q.A < p7000)
     (hb : 0 < q.b*q.B) (hb' : q.b*q.B < p7000) :
     density h (q.a*q.A) (q.b*q.B)*h*880210*wall q*q.a*q.b ≤ 6*layerRank g s t h q := by

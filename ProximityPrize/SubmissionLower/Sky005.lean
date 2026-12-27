@@ -4,7 +4,7 @@ import Mathlib.Algebra.Polynomial.Basis
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasHorner71 -/

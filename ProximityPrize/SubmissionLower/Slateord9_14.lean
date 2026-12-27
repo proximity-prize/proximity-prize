@@ -30,7 +30,7 @@ open Tests
 variable {A U : ℕ}
 theorem Seed.search_cap (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
     (hu₀ : index R ≤ U+index D)
-    (hl : 220 + W.price U < (rest f y D).card) :
+    (hl : 229 + W.price U < (rest f y D).card) :
     ∃ H, Excess f y R D H W := by
   obtain ⟨F,rfl⟩ := hd
   have hn := h.ne
@@ -58,7 +58,7 @@ theorem Seed.search_cap (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
 
 theorem Seed.retry_cap (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
     (hu : index R ≤ U+index D)
-    (hl : (hits f y D).card + 220 + W.price U < target) :
+    (hl : (hits f y D).card + 229 + W.price U < target) :
     ∃ H, Excess f y R D H W := by
   apply h.search_cap g hd hu
   have he := sum_rest f y D
@@ -85,7 +85,7 @@ theorem Excess.focus_trim (h : Excess f y R D H W) (g : Concrete k f y) (hr : Se
   rw [totalDegree_mul_of_isDomain hn h.prime.ne_zero] at h₁
   rw [index_mul hn h.prime.ne_zero] at h₂
   obtain ⟨hf,ha,_⟩ := hw.globalCheck.focus g h.incidence hd.prior
-    (fun _ hx => (site_mem.mp hx).1.2) h.positive (by change H.totalDegree+W.r≤220;omega) (by change index H+W.t≤95;omega)
+    (fun _ hx => (site_mem.mp hx).1.2) h.positive (by change H.totalDegree+W.r≤229;omega) (by change index H+W.t≤98;omega)
     (h.toAtom.box hr) (by decide) h.large.le
   have hl : H.totalDegree ≤ W.limit (index H) := by
     by_contra! hl
@@ -102,7 +102,7 @@ theorem Excess.return_to {k' : K →+* k} (h : Excess f (Contact.fieldJet E k' f
     (hr : Seed f (Contact.fieldJet E k' f) R) (hd : D ∣ R)
     (g : Setup f (Contact.fieldJet E k' f))
     (h' : Rich f (Contact.fieldJet E k' f) S H n)
-    (hb : Below H.totalDegree (index H) (220+H.totalDegree) (95+index H) n)
+    (hb : Below H.totalDegree (index H) (229+H.totalDegree) (98+index H) n)
     [CharP k 2130706433] : Excess f (Contact.fieldJet E k' f) R D H W := by
   have ha := Contact.return_factor hr g h' hb
   refine ⟨⟨h.prime,ha,h.positive⟩,?_,h.large⟩

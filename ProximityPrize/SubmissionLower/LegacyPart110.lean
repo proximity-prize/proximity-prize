@@ -29,12 +29,12 @@ import Mathlib.RingTheory.Nullstellensatz
 import Mathlib.RingTheory.PrincipalIdealDomain
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 
 section GroupLegacyPart105
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -594,7 +594,7 @@ end GroupLegacyPart105
 section GroupLegacyPart106
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -828,7 +828,7 @@ end GroupLegacyPart106
 section GroupLegacyPart107
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1617,7 +1617,7 @@ end GroupLegacyPart107
 section GroupLegacyPart108
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2068,7 +2068,7 @@ end GroupLegacyPart108
 section GroupLegacyPart109
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2450,7 +2450,7 @@ end GroupLegacyPart109
 section GroupLegacyPart110
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

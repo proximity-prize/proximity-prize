@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.LiftPrereq
 import ProximityPrize.SubmissionLower.TwiceSky050
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
@@ -17,8 +18,8 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open K1_14_1 (PoleData CRTLift nodeL MarkResidues)
 
 theorem chooseLift {g : Decoders} {w : K} {t : Finset K} {h : ℕ}
-    (pk : Packet g w t h) (lo : 3 ≤ h) (hi : h ≤ 5411) (m : ℕ) (hm : m ≤ h) :
-    HasLift g w t h (47304+h-2*m) (3*h) ∨ HasLift g w t h (47304+h) (2*h+m) := by
+    (pk : Packet g w t h) (lo : 3 ≤ h) (hi : h ≤ 5433) (m : ℕ) (hm : m ≤ h) :
+    HasLift g w t h (47294+h-2*m) (3*h) ∨ HasLift g w t h (47294+h) (2*h+m) := by
   obtain ⟨r,B,V,F,a,c,_,he,_⟩ := pk
   obtain ⟨D,hc,hn,hr,hs⟩ := lift_charts c (by omega : h ≤ B.natDegree) m
   rcases hs with hs | hs

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.MixedTotal
 set_option linter.all false
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -89,8 +90,8 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Basics b u₁ a w l e)
     (hs : Mixed b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤971) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47311*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤979) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47292*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   rcases hs with hs | hs
@@ -104,7 +105,7 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47311:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47292:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -118,7 +119,7 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47311:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47292:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 

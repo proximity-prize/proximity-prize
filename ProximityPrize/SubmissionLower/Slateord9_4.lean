@@ -1,6 +1,7 @@
 -- TwinMeter
 import ProximityPrize.SubmissionLower.Arc037
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 
@@ -90,30 +91,30 @@ theorem split_right (hs : (∑ i,shortCost a w (r₀ i)) < columns a w w d n) :
   exact (Submodule.finrank_mono (show _ ≤ rangeAt (pin i) (msg i) a w w (r₀ i)
     from Submodule.map_mono phys_le)).trans (upper_dim ..)
 
-structure TwinMeter (b u a w m e A U M p q δ : ℕ) : Prop where
+structure TwinMeter (b u a w m e A U M r p q δ : ℕ) : Prop where
   degree : b≤a
   width : u≤w
   enough : ∃ n,m≤n ∧ Balanced (a-b) (w-u) n
-  tariff : ∀ j≤b+u, p*shortCost a w (m-e*j)+q*shortCost A U (M-j)
+  tariff : ∀ j≤b+u, p*shortCost a w (m-e*j)+q*shortCost A U (M-r*j)
     ≤ δ+p*shortCost (a-b) (w-u) (m-(e+1)*j)
 
-def TwinGain (d L b u a w m e A U M p q δ : ℕ) :=
+def TwinGain (d L b u a w m e A U M r p q δ : ℕ) :=
   let n := limitAt d L m e
   262144*δ + p*columns (a-b) (w-u) (w-u) d (n-L)
-    < p*columns a w w d n + q*columns A U U d (M*178373-L)
+    < p*columns a w w d n + q*columns A U U d (M*178363-r*L)
 
 theorem TwinMeter.cover {μ : ι → ℕ}
-    (h : TwinMeter H.totalDegree (Raw.index H) a w m e A U M p q δ)
+    (h : TwinMeter H.totalDegree (Raw.index H) a w m e A U M r p q δ)
     (hh : Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
     (hc : Fintype.card ι=262144)
-    (hg : TwinGain d (altitude d H) H.totalDegree (Raw.index H) a w m e A U M p q δ) :
+    (hg : TwinGain d (altitude d H) H.totalDegree (Raw.index H) a w m e A U M r p q δ) :
     (∃ F ∈ physical k a w w d (limitAt d (altitude d H) m e),
       ¬ H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F) ∨
-    (∃ F ∈ physical k A U U d (M*178373-altitude d H),F ≠ 0 ∧
-      ∀ i,lineX (pin i)^(M-μ i) ∣ tube (pin i) (msg i) F) := by
+    (∃ F ∈ physical k A U U d (M*178363-r*altitude d H),F ≠ 0 ∧
+      ∀ i,lineX (pin i)^(M-r*μ i) ∣ tube (pin i) (msg i) F) := by
   let n := limitAt d (altitude d H) m e
   let rankCost (i : ι) := leftRank H a w d n (m-e*μ i) (pin i) (msg i)
-  let rightCost (i : ι) := shortCost A U (M-μ i)
+  let rightCost (i : ι) := shortCost A U (M-r*μ i)
   have hb : p*(∑ i,rankCost i)+q*(∑ i,rightCost i) ≤ 262144*δ := by
     rw [mul_sum,mul_sum,←sum_add_distrib,←hc,←card_univ,←smul_eq_mul,←sum_const]
     refine sum_le_sum fun i _ => ?_
@@ -126,8 +127,8 @@ theorem TwinMeter.cover {μ : ι → ℕ}
     have hx := (Nat.add_le_add_right (Nat.mul_le_mul_left p hr) (q*rightCost i)).trans hl
     rw [mul_add,add_right_comm] at hx
     exact Nat.le_of_add_le_add_right hx
-  by_cases he : (∑ i,rightCost i) < columns A U U d (M*178373-altitude d H)
-  · exact Or.inr (split_right (r₀:=fun i => M-μ i) he)
+  by_cases he : (∑ i,rightCost i) < columns A U U d (M*178363-r*altitude d H)
+  · exact Or.inr (split_right (r₀:=fun i => M-r*μ i) he)
   left
   apply split_pick (r₀:=fun i => m-e*μ i)
   by_contra! hn
@@ -179,22 +180,22 @@ variable {p q : ℕ}
 variable {A U M L : ℕ}
 
 def TwinUsable (L b u n A U : ℕ) :=
-  ∃ a w m e M p q δ,
-    TwinMeter b u a w m e A U M p q δ ∧
-    TwinGain 132038 L b u a w m e A U M p q δ ∧
-    Below b u (a+b) (w+u) n ∧ M≤163
+  ∃ a w m e M r p q δ, 0<r ∧
+    TwinMeter b u a w m e A U M r p q δ ∧
+    TwinGain 132050 L b u a w m e A U M r p q δ ∧
+    Below b u (a+b) (w+u) n ∧ M≤170
 
 structure TwinPlan (b u n A U : ℕ) : Prop where
-  reduced : A+b≤220 ∧ U+u≤95
-  tall : Below b u (220+b) (95+u) n
-  care : ∀ L,132038*b≤L → L≤(b+u)*178373 → TwinUsable L b u n A U
+  reduced : A+b≤229 ∧ U+u≤98
+  tall : Below b u (229+b) (98+u) n
+  care : ∀ L,132050*b≤L → L≤(b+u)*178363 → TwinUsable L b u n A U
 
 theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
-    (fit : Fits fam 132038) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
+    (fit : Fits fam 132050) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
     ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178373 ≤ altitude 132038 H
+  by_cases ht : (H.totalDegree+Raw.index H)*178363 ≤ altitude 132050 H
   · exact False.elim (s.tall.sound.not_ge (tall_cost h src ht le_rfl fit).le)
-  obtain ⟨a,w,m,e,M,p,q,δ,hm,hg,hb,hM⟩ :=
+  obtain ⟨a,w,m,e,M,r,p,q,δ,hr,hm,hg,hb,hM⟩ :=
     s.care _ (altitude_degree _ h.prime.ne_zero) (le_of_not_ge ht)
   choose μ hμ using fun i => precision_exists h.toAtom (grid ρ i) (word ρ fam i)
   rcases hm.cover h.toAtom hμ IRSProfile.card_index hg with
@@ -215,15 +216,27 @@ theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
   obtain ⟨ha,hh⟩ := (physical_iff hp).mp hF
   obtain ⟨ht,hu⟩ := full_box.mp ha
   have hH := h.prime.ne_zero
-  have hf : altitude 132038 (H*F) < M*178373 := by
-    rw [altitude_mul hH h0]
+  have hx (j : ℕ) : altitude 132050 (H^j*F) = j*altitude 132050 H + altitude 132050 F := by
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      rw [pow_succ',mul_assoc,altitude_mul hH (mul_ne_zero (pow_ne_zero _ hH) h0),
+        ih, Nat.succ_mul]
+      omega
+  have hf : altitude 132050 (H^r*F) < M*178363 := by
+    rw [hx]
     omega
-  have had : accepts (grid ρ) (word ρ fam) M (H*F) := by
+  have hk : altitude 132050 (H*F) < M*178363 := by
+    rw [altitude_mul hH h0]
+    have := Nat.mul_le_mul_right (altitude 132050 H) (show 1≤r from hr)
+    omega
+  have had : accepts (grid ρ) (word ρ fam) M (H^r*F) := by
     intro i
-    rw [map_mul]
-    exact (pow_dvd_pow _ (show M≤μ i+(M-μ i) by omega)).trans
-      (by rw [pow_add];exact mul_dvd_mul (hμ i).divides (hg i))
-  refine ⟨F,⟨mul_ne_zero hH h0,?_,?_,lt_of_lt_of_le hf (Nat.mul_le_mul_right _ hM),?_,src.seed.count⟩,ht,hu⟩
+    rw [map_mul,map_pow]
+    refine (pow_dvd_pow _ (show M≤μ i*r+(M-r*μ i) by rw [mul_comm (μ i)]; omega)).trans ?_
+    rw [pow_add,pow_mul]
+    exact mul_dvd_mul (pow_dvd_pow_of_dvd (hμ i).divides r) (hg i)
+  refine ⟨F,⟨mul_ne_zero hH h0,?_,?_,lt_of_lt_of_le hk (Nat.mul_le_mul_right _ hM),?_,src.seed.count⟩,ht,hu⟩
   · rw [totalDegree_mul_of_isDomain hH h0]
     have := s.reduced.1
     omega
@@ -231,13 +244,19 @@ theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
     have := s.reduced.2
     omega
   intro z hz
-  rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=46335) hz (fit z hz) (by decide)
-    (by rw [mul_zero,add_zero];exact hf) had
+  have hv : eval (jets z) (toE (H^r*F)) = 0 := by
+    rw [←aeval_eq_eval,←thick_one]
+    exact sample_order (j:=0) (g:=46313) hz (fit z hz) (by decide)
+      (by rw [mul_zero,add_zero];exact hf) had
+  rw [map_mul,map_pow,eval_mul,eval_pow] at hv
+  rw [map_mul,eval_mul]
+  rcases mul_eq_zero.mp hv with h|h
+  · rw [eq_zero_of_pow_eq_zero h,zero_mul]
+  · rw [h,mul_zero]
 
 theorem return_factor {S : Form k} (hr : Seed fam jets R) (g : Setup fam jets)
     (h : Rich fam jets S H n) (hb : Below H.totalDegree (Raw.index H)
-      (220+H.totalDegree) (95+Raw.index H) n) : H ∣ R := by
+      (229+H.totalDegree) (98+Raw.index H) n) : H ∣ R := by
   by_contra hn
   refine hb.sound.not_ge (regular_section h g (full_box.mpr ⟨hr.degree,hr.order⟩) hn ?_).le
   intro z hz _ _
@@ -246,3 +265,4 @@ theorem return_factor {S : Form k} (hr : Seed fam jets R) (g : Setup fam jets)
 end Aster71.Contact
 end
 end TwinSeed
+

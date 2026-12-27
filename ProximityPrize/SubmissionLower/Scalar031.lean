@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.ScalarJointTable
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
@@ -109,16 +109,16 @@ open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
 structure TwoSurpluses : Prop where
-  one : 262144*cost 7619 3284 3284 5645 + 43112136430367586529 ≤
-    columns 7619 3284 3284 131071 (5645*178373)
-  two : 262144*cost 148213 63000 63000 110383 + 116184624923251580989505210 ≤
-    columns 148213 63000 63000 131071 (110383*178373)
+  one : 262144*cost 7619 3284 3284 5645 + 42771464924645059929 ≤
+    columns 7619 3284 3284 131071 (5645*178363)
+  two : 262144*cost 148213 63000 63000 110383 + 115269509792678222106535590 ≤
+    columns 148213 63000 63000 131071 (110383*178363)
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47302*s=(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+47302*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47302)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47292*s=(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+47292*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47292)
   rw [he]
-  have hx : r ≤ 47302*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  have hx : r ≤ 47292*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]

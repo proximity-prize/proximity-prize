@@ -2,10 +2,11 @@
 import ProximityPrize.SubmissionLower.TwiceSky034
 import ProximityPrize.SubmissionLower.TwicePressureCap
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 

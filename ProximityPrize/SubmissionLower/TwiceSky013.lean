@@ -1,10 +1,11 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.TwiceSky012
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzPrice -/
@@ -34,23 +35,23 @@ open Quartz71.Curve (Model Family exists_finPlace_of_jetPoint)
 open Koala7014.IsolatedJet22J (scaled_max_le_Kcost1)
 variable (W : Window) {C : Ideal Poly4} {D : ℕ}
 theorem window_price (M : Model) {Γ : Finset K}
-    (F : Family M Γ) (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5411)
+    (F : Family M Γ) (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5433)
     (jet : K → Fin 4 → BaseField) (h₀ : ∀ γ, jet γ 0 =
       algebraMap L[X] BaseField (liftPoly (F.scalar γ)))
     (h₃ : ∀ γ, jet γ 3 = algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
     (L0 : Cap4) (hC : Witness C D) (hs : Spans C W.front)
-    (heps : 1000*lamMode1 178373 (131071 + M.overhead.toNat) L0 < 129*p7000)
+    (heps : 1000*lamMode1 178363 (131071 + M.overhead.toNat) L0 < 129*p7000)
     (Γ_C : Finset K) (hΓ_sub : Γ_C ⊆ Γ)
     (hΓ_vanish : ∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (jet γ) f = 0)
-    (hprep : Γ_C.card ≤ 1 ∨ Prepared W jet Γ_C (lamMode1 178373 (131071 + M.overhead.toNat) L0)) :
+    (hprep : Γ_C.card ≤ 1 ∨ Prepared W jet Γ_C (lamMode1 178363 (131071 + M.overhead.toNat) L0)) :
     ((10000 * Γ_C.card : ℕ) : ℚ) ≤
-      (Kcost1 178373 (131071 + M.overhead.toNat) L0 : ℚ) * (W.weight hC : ℚ) := by
+      (Kcost1 178363 (131071 + M.overhead.toNat) L0 : ℚ) * (W.weight hC : ℚ) := by
   by_cases hsmall : Γ_C.card ≤ 1
   · have hwe : (1 : ℚ) ≤ (W.weight hC : ℚ) := by
       unfold Window.weight
       exact_mod_cast W.weight_pos hC
-    have hK := scaled_max_le_Kcost1 178373 (131071 + M.overhead.toNat) L0 heps
-    have hk' : (10000 : ℚ) ≤ (Kcost1 178373 (131071 + M.overhead.toNat) L0 : ℚ) :=
+    have hK := scaled_max_le_Kcost1 178363 (131071 + M.overhead.toNat) L0 heps
+    have hk' : (10000 : ℚ) ≤ (Kcost1 178363 (131071 + M.overhead.toNat) L0 : ℚ) :=
       le_trans (le_trans (by norm_num : (10000 : ℚ) ≤ 10000 * (89/10))
         (mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num))) hK
     push_cast
@@ -86,7 +87,7 @@ theorem window_price (M : Model) {Γ : Finset K}
         (baseFieldEquivRatFunc (MvPolynomial.aeval (jet γ) p))) < 1 :=
     fun γ hγ => by dsimp only [v_of]; rw [dite_eq_left hγ]; exact (hex_place γ hγ).choose_spec.2.2
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode1 178373 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode1 178363 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
   have hdeg_nn : (0 : ℚ) ≤
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC) : ℚ) := by
     have := W.weight_pos hC
@@ -133,7 +134,7 @@ theorem window_price (M : Model) {Γ : Finset K}
     · exact mobile_price W M jet h₃ L0 hC hs heps
         (lt_of_le_of_ne hG_nn (Ne.symm hG0)) Γ_C hprep hΓ_vanish v_of hv_under hv_le hv_lt
   unfold Window.weight
-  have hK := scaled_max_le_Kcost1 178373 k_deg L0 heps
+  have hK := scaled_max_le_Kcost1 178363 k_deg L0 heps
   calc ((10000 * Γ_C.card : ℕ) : ℚ)
       = (10000 : ℚ) * (Γ_C.card : ℚ) := by push_cast; ring
     _ ≤ (10000 : ℚ) * (max (89 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
@@ -142,7 +143,7 @@ theorem window_price (M : Model) {Γ : Finset K}
     _ = ((10000 : ℚ) * max (89 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2)) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC) : ℚ) :=
         (mul_assoc _ _ _).symm
-    _ ≤ (Kcost1 178373 k_deg L0 : ℚ) *
+    _ ≤ (Kcost1 178363 k_deg L0 : ℚ) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC) : ℚ) :=
         mul_le_mul_of_nonneg_right hK hdeg_nn
 end
@@ -185,11 +186,10 @@ theorem jet_front {L0 : Cap4} (hp : 1 ≤ L0.1) : (jet L0 hp).front = Slice L0 :
   ext m
   simp [front, jet, Slice, Support4Cap, Support4Cap3, embed3]
 theorem jet_generates {L0 : Cap4} (hp : 1 ≤ L0.1) (hch : Chamber4 L0)
-    {a b : L[X] × L[X]} (hdet : a.1 * b.2 - a.2 * b.1 ≠ 0) :
-    (jet L0 hp).generates ((shiftedIndex L0.1 L0.2.1 L0.2.2.1 L0.2.2.2).image
-      (shiftedGen a b L0.1 L0.2.1)) := by
+    {Q : Finset Poly4} (hdet : Quartz71.Curve.ShortFrame L0 Q) :
+    (jet L0 hp).generates Q := by
   unfold generates terms
-  rw [shiftedGen_span_eq_support4Cap_span hdet hch.2.1,Finset.coe_image,Set.Finite.coe_toFinset]
+  rw [hdet,Finset.coe_image,Set.Finite.coe_toFinset]
   have he : Koala7014.ShiftedBasis.Support4Cap L0.1 L0.2.1 L0.2.2.1 L0.2.2.2 0 =
       (jet L0 hp).support := by
     ext m
@@ -264,11 +264,11 @@ open Soft.Twist (p σ)
 open Koala7014.IsolatedJet22J (IsolatedCurve22J_7014 lamMode1 Kcost1)
 open Quartz71.Curve (Keep Model Family Admissible selectedJet eval_shift_selected)
 theorem prepared_jet (keep : Keep) (M : Model) {Γ : Finset K}
-    (F : Family M Γ) (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5411)
+    (F : Family M Γ) (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5433)
     (L0 : Cap4) (hch : Chamber4 L0) (hp : 1 ≤ L0.1)
     (hkeep : Admissible keep L0) (Γ_C : Finset K) (hΓ_sub : Γ_C ⊆ Γ) :
     Γ_C.card ≤ 1 ∨ Prepared (Window.jet L0 hp) (selectedJet keep M F) Γ_C
-      (lamMode1 178373 (131071 + M.overhead.toNat) L0) := by
+      (lamMode1 178363 (131071 + M.overhead.toNat) L0) := by
   let k_deg : ℕ := 131071 + M.overhead.toNat
   let nodeL : Fin (2 ^ 18) → L := fun i => algebraMap K L (P1.node i)
   have hnode_inj : Function.Injective nodeL :=
@@ -283,53 +283,14 @@ theorem prepared_jet (keep : Keep) (M : Model) {Γ : Finset K}
       omega
   have hsL_match : ∀ (γ : K) (hγ : γ ∈ Γ_C),
       let S_γ : Finset (Fin (2 ^ 18)) := (F.mark γ (hΓ_sub hγ)).bad.support
-      178373 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
+      178363 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
     intro γ hγ
     refine ⟨(F.mark γ (hΓ_sub hγ)).bad.agreement, fun i hi => ?_⟩
     dsimp only [liftPoly, nodeL, wordL]
     rw [Polynomial.eval_map_apply, (F.mark γ (hΓ_sub hγ)).scalar_hits i hi]
-  have hkT : k_deg < 178373 := by dsimp only [k_deg]; omega
-  have hpos_gap : 0 < 2 ^ 18 + k_deg - 2 * 178373 := by dsimp only [k_deg]; omega
-  obtain ⟨B, hBranchA | hBranchB⟩ :=
-    shifted_basis_dichotomy (n := 2 ^ 18) (k := k_deg) (T := 178373) hnode_inj wordL hkT hpos_gap
-  ·
-    obtain ⟨_, hunique⟩ := hBranchA
-    have hcard_le1 : Γ_C.card ≤ 1 := Finset.card_le_one.mpr fun γ₁ hγ₁ γ₂ hγ₂ => by
-      obtain ⟨hS₁, hm₁⟩ := hsL_match γ₁ hγ₁
-      obtain ⟨hS₂, hm₂⟩ := hsL_match γ₂ hγ₂
-      have hf_eq : liftPoly (F.scalar γ₁) = liftPoly (F.scalar γ₂) :=
-        hunique hS₁ hS₂ (hsL_deg γ₁ hγ₁) (hsL_deg γ₂ hγ₂) hm₁ hm₂
-      exact F.distinct (hΓ_sub hγ₁) (hΓ_sub hγ₂)
-        (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hf_eq)
-    exact Or.inl hcard_le1
-  · obtain ⟨_, _, _, hB_factor⟩ := hBranchB
-    refine Or.inr ⟨_,Window.jet_generates hp hch B.det_ne_zero,?_⟩
-    intro γ hγC
-    let sL : L[X] := liftPoly (F.scalar γ)
-    let S_γ : Finset (Fin (2 ^ 18)) := (F.mark γ (hΓ_sub hγC)).bad.support
-    obtain ⟨hS_card, hS_match⟩ := hsL_match γ hγC
-    let g : L[X] := (subVanishPoly nodeL S_γ) ^ (L0.1 - L0.2.1)
-    refine ⟨g,?_⟩
-    intro P hP_poly
-    obtain ⟨idx, hidx, rfl⟩ := Finset.mem_image.mp hP_poly
-    obtain ⟨hi, hrjl, _, _⟩ := mem_shiftedIndex.mp hidx
-    obtain ⟨q, hq_eq, hq_deg⟩ :=
-      hB_factor hS_card (hsL_deg γ hγC) hS_match hi hrjl
-    have hev_eq : MvPolynomial.aeval (selectedJet keep M F γ) (shiftedGen B.a B.b L0.1 L0.2.1 idx) =
-        algebraMap L[X] BaseField (g * q) := by
-      have hev := shiftedGen_aeval_jet B.a B.b L0.1 L0.2.1 idx sL
-        (algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
-      have hdim : (keep.first = true ∨ idx.2.2.1 = 0) ∧ (keep.second = true ∨ idx.2.2.2 = 0) := by
-        obtain ⟨_,hjl,_,hl⟩ := mem_shiftedIndex.mp hidx
-        exact ⟨hkeep.1.imp_right (fun h => by omega), hkeep.2.imp_right (fun h => by omega)⟩
-      rw [eval_shift_selected keep M F γ _ _ _ _ _ hdim]
-      change MvPolynomial.aeval ![algebraMap L[X] BaseField sL,
-        algebraMap L[X] BaseField sL.derivative,
-        algebraMap L[X] BaseField (Polynomial.hasseDeriv 2 sL),
-        algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ)))]
-          (shiftedGen B.a B.b L0.1 L0.2.1 idx) = _
-      rw [hev, hq_eq]
-    exact ⟨q,hq_deg,hev_eq⟩
+  obtain ⟨Q,hdet,hB_factor⟩ := Quartz71.Curve.short_frame (h:=M.overhead.toNat)
+    hnode_inj hch.2.1 hkeep M F hΓ_sub hsL_deg hsL_match
+  exact Or.inr ⟨Q,Window.jet_generates hp hch hdet,hB_factor⟩
 end
 end Quartz71.Census
 noncomputable section
@@ -343,15 +304,15 @@ variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {
 theorem Input.spanning (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (keep : Keep) {L0 : Cap4} {C : Ideal Poly4} (hk : Admissible keep L0)
     (hch : Chamber4 L0) (hp : 1 ≤ L0.1)
-    (heps : 1000 * lamMode1 178373 (131071 + (B.natDegree - a)) L0 < 129 * p7000)
+    (heps : 1000 * lamMode1 178363 (131071 + (B.natDegree - a)) L0 < 129 * p7000)
     (hcore : Core C) (hspan : Spans C (Slice L0))
     (hv : ∀ z ∈ Γ, ∀ f ∈ C, MvPolynomial.eval (point4 keep g z) f = 0) :
     ((10000 * Γ.card : ℕ) : ℚ) ≤
-      (Kcost1 178373 (131071 + (B.natDegree-a)) L0 : ℚ) * deg4Cap C L0 := by
+      (Kcost1 178363 (131071 + (B.natDegree-a)) L0 : ℚ) * deg4Cap C L0 := by
   obtain ⟨D,hC⟩ := hcore.witness
   have hm : (model r (B.natDegree-a)).overhead.toNat = B.natDegree-a := by simp [model]
   have hs : 0 ≤ (model r (B.natDegree-a)).overhead := by simp [model]
-  have ht : (model r (B.natDegree-a)).overhead ≤ 5411 := by
+  have ht : (model r (B.natDegree-a)).overhead ≤ 5433 := by
     have := h.upper
     simp only [model]
     omega
@@ -590,24 +551,9 @@ open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
 open Koala7014.Bezout4Cap (Cap4 Chamber4)
 open Quartz71.Curve Census
 variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
-theorem Curve.cost_rectangle {T k : ℕ} {L0 : Cap4} (hlam : lamMode1 T k L0 ≤ 41880000) :
-    1000 * lamMode1 T k L0 < 129 * p7000 ∧ Kcost1 T k L0 ≤ 102864 := by
-  constructor
-  · change _ < 274861129857
-    omega
-  unfold Kcost1
-  dsimp only
-  apply max_le (by decide)
-  set a := 129 * p7000 - 1000 * lamMode1 T k L0
-  have ha : 232981129857 ≤ a := by
-    change 232981129857 ≤ 274861129857 - _
-    omega
-  have ha0 : 0 < a := by omega
-  rw [Nat.div_le_iff_le_mul_add_pred (Nat.mul_pos ha0 ha0)]
-  change 40000 * 274861129857 * (274861129857 + a) + a*a - 1 ≤ _
-  have h2 : 40000 * 274861129857 * (274861129857 + a) ≤ 102864 * (a*a) := by
-    nlinarith only [ha, sq_nonneg (a - 232981129857), Nat.sub_add_cancel ha]
-  omega
+theorem Curve.cost_rectangle {T k : ℕ} {L0 : Cap4} (hlam : lamMode1 T k L0 ≤ 18720360) :
+    1000 * lamMode1 T k L0 < 129 * p7000 ∧ Kcost1 T k L0 ≤ 89000 := by
+  exact Curve.cost_low hlam
 theorem Census.Prepared.rectangle {d n : ℕ} (A : ℕ) {hd : 1 ≤ d}
     {x : K → Fin 4 → BaseField} (hx : ∀ z, x z 0 = rectPoint g z 0)
     (hp : Prepared (Window.line d hd) x Γ n) :
@@ -656,9 +602,9 @@ variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {
 theorem Input.rect_prepared (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     {d : ℕ} (A : ℕ) (hd : 1 ≤ d)
     (hs : 0 ≤ (model r (B.natDegree-a)).overhead)
-    (ht' : (model r (B.natDegree-a)).overhead ≤ 5411) :
+    (ht' : (model r (B.natDegree-a)).overhead ≤ 5433) :
     Γ.card ≤ 1 ∨ Prepared (Window.rectangle d A hd) (rectPoint g) Γ
-      (lamMode1 178373 (131071 + (model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)) := by
+      (lamMode1 178363 (131071 + (model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)) := by
   let x := selectedJet value _ (fromInput h)
   have he : ∀ z, x z 0 = rectPoint g z 0 := by
     intro z
@@ -668,7 +614,7 @@ theorem Input.rect_prepared (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   have hc : Chamber4 (d,0,0,0) :=
     ⟨Nat.le_refl _, Nat.zero_le _, le_rfl, le_rfl⟩
   have ha : Admissible value (d,0,0,0) := ⟨.inr rfl,.inr rfl⟩
-  let m := lamMode1 178373 (131071 + (model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)
+  let m := lamMode1 178363 (131071 + (model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)
   have hmap : Prepared (Window.line d hd) x Γ m →
       Prepared (Window.rectangle d A hd) (rectPoint g) Γ m :=
     Prepared.rectangle (hd := hd) (x := x) (Γ := Γ) (g := g) A he
@@ -695,20 +641,20 @@ open Quartz71.Curve Census
 variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
 theorem Input.rectangle_Kcost (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     {d A H T : ℕ} {C : Ideal Poly4} (hd : 1 ≤ d)
-    (heps : 1000 * lamMode1 178373 (131071 + (B.natDegree - a)) (d,0,0,0) < 129 * p7000)
+    (heps : 1000 * lamMode1 178363 (131071 + (B.natDegree - a)) (d,0,0,0) < 129 * p7000)
     (hcore : Core C) (hspan : Spans C (Rectangle d A))
     (hu : PoleBound C 0 H) (ht : PoleBound C 1 T)
     (hv : ∀ z ∈ Γ, ∀ f ∈ C, eval (rectPoint g z) f = 0) :
-    10000 * Γ.card ≤ Kcost1 178373 (131071 + (B.natDegree-a)) (d,0,0,0) * (d*H + A*T) := by
+    10000 * Γ.card ≤ Kcost1 178363 (131071 + (B.natDegree-a)) (d,0,0,0) * (d*H + A*T) := by
   obtain ⟨D,hC⟩ := hcore.witness
   have hm : (model r (B.natDegree-a)).overhead.toNat = B.natDegree-a := by simp [model]
   have hs : 0 ≤ (model r (B.natDegree-a)).overhead := by simp [model]
-  have ht' : (model r (B.natDegree-a)).overhead ≤ 5411 := by
+  have ht' : (model r (B.natDegree-a)).overhead ≤ 5433 := by
     have := h.upper
     simp only [model]
     omega
   rw [←hm]
-  refine consume_rectangle_price (c := Γ.card) (k := Kcost1 178373 (131071 + (model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)) (h := d*H+A*T) (v := (Window.rectangle d A hd).weight hC) ?_
+  refine consume_rectangle_price (c := Γ.card) (k := Kcost1 178363 (131071 + (model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)) (h := d*H+A*T) (v := (Window.rectangle d A hd).weight hC) ?_
     (Window.rectangle_cost hC A hd hu ht)
   refine window_price (Window.rectangle d A hd) _ (fromInput h) hs ht'
     (rectPoint g) (fun _ => rfl) ?_ (d,0,0,0) hC
@@ -742,10 +688,10 @@ theorem Input.rectangle (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     {A H T : ℕ} {C : Ideal Poly4} (hcore : Core C) (hspan : Spans C (Rectangle 1000 A))
     (hu : PoleBound C 0 H) (ht : PoleBound C 1 T)
     (hv : ∀ z ∈ Γ, ∀ f ∈ C, eval (rectPoint g z) f = 0) :
-    10000 * Γ.card ≤ 102864 * (1000*H + A*T) := by
-  have hk : 131071 + (B.natDegree-a) ≤ 136482 := by have := h.upper; omega
+    10000 * Γ.card ≤ 89000 * (1000*H + A*T) := by
+  have hk : 131071 + (B.natDegree-a) ≤ 136504 := by have := h.upper; omega
   obtain ⟨heps,hcost⟩ := Curve.cost_rectangle
-    ((Curve.lam_mono (T := 178373) (L0 := (1000,0,0,0)) hk).trans (by decide))
+    ((Curve.lam_mono (T := 178363) (L0 := (1000,0,0,0)) hk).trans (by decide))
   exact (h.rectangle_Kcost (d := 1000) hΓ (by decide) heps hcore hspan hu ht hv).trans
     (Nat.mul_le_mul_right _ hcost)
 end Quartz71
@@ -835,7 +781,7 @@ theorem rect_linear (w : K) (i : Fin 4) : rectMap w i ∈ standard (Fin 5) Ω :=
   · exact affine_standard _ _
   · exact Submodule.zero_mem _
   · exact affine_standard _ _
-theorem Packet.input (p : Packet g w t h) (hl : 964 ≤ h) (hu : h ≤ 5411) :
+theorem Packet.input (p : Packet g w t h) (hl : 980 ≤ h) (hu : h ≤ 5433) :
     ∃ r B V F a, Quartz71.Input r g t B V F a w ∧ B.natDegree - a = h := by
   obtain ⟨r,B,V,F,a,hc,hh,he,_⟩ := p
   exact ⟨r,B,V,F,a,⟨hc,hh,by omega,by omega⟩,by omega⟩

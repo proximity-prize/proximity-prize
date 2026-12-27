@@ -6,6 +6,7 @@ import ProximityPrize.SubmissionLower.DoubleMomentDegree
 import ProximityPrize.SubmissionLower.DoubleMomentDepth
 import ProximityPrize.SubmissionLower.DoubleMomentPoles
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 

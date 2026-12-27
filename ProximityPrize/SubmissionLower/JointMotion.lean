@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.ShadowSeed
 import ProximityPrize.SubmissionLower.JointLayers
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -26,7 +27,7 @@ structure Linked (κ : Type*) (F : Motion) (mode : ℕ) {m : ℚ}
   layer : ∀ J ⊆ I, 0 < (∑ i ∈ J, weight i) → ∀ i < L.n, 0 < L.R i →
     ∃ (P : Residual4 (L.R i)) (U : Residual3 (L.R i)),
       (t₀ < L.level i → P.pressureAt (L.level i-t₀) s b Q) ∧
-      P.r₁ ≤ 1 - Certificate.shadowRate s*(L.level i-Certificate.shadowGate) ∧
+      P.r₁ ≤ 1 - Certificate.shadowRate s*(L.level i-Certificate.shadowEdge s) ∧
       Alignment P mode U ∧
       F.FixedLayer κ J weight t N (L.R i) (L.level i) U.r₁ U.r₂
 

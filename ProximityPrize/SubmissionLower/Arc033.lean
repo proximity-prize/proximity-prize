@@ -1,10 +1,11 @@
 import ProximityPrize.SubmissionLower.Arc032
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 
 section Arc033
-set_option Elab.async true
+set_option Elab.async false
 set_option autoImplicit false
 /- AsterSurpluses71 -/
 section
@@ -66,62 +67,64 @@ end Arc033
 
 section Arc034
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Tests
 open Layers Raw Census Finset
-def focusOnly : Trial := ⟨2240,0,0,0,List.replicate 93 220⟩
+def focusOnly : Trial := ⟨2557,0,0,0,List.replicate 96 229⟩
 namespace PassfocusOnly
 theorem projection_ok : checkProjection focusOnly = true := by decide +kernel
-def home : List (List Window) := List.replicate 93 []
+def home : List (List Window) := List.replicate 96 []
 def far : List (List Window) := [
-  [⟨1,110,0,0,0,0,0⟩],
-  [⟨2,110,0,0,0,0,0⟩],
-  [⟨2,110,0,0,0,0,0⟩],
-  [⟨2,110,0,0,0,0,0⟩],
-  [⟨3,110,0,0,0,0,0⟩],
-  [⟨3,110,0,0,0,0,0⟩],
-  [⟨3,110,0,0,0,0,0⟩],
-  [⟨4,110,0,0,0,0,0⟩],
-  [⟨4,110,0,0,0,0,0⟩],
-  [⟨4,110,0,0,0,0,0⟩],
-  [⟨5,110,0,0,0,0,0⟩],
-  [⟨5,110,0,0,0,0,0⟩],
-  [⟨5,110,0,0,0,0,0⟩],
-  [⟨6,110,0,0,0,0,0⟩],
-  [⟨6,110,0,0,0,0,0⟩],
-  [⟨6,110,0,0,0,0,0⟩],
-  [⟨7,110,0,0,0,0,0⟩],
-  [⟨7,110,0,0,0,0,0⟩],
-  [⟨7,110,0,0,0,0,0⟩],
-  [⟨8,110,0,0,0,0,0⟩],
-  [⟨8,110,0,0,0,0,0⟩],
-  [⟨8,110,0,0,0,0,0⟩],
-  [⟨9,110,0,0,0,0,0⟩],
-  [⟨9,110,0,0,0,0,0⟩],
-  [⟨9,110,0,0,0,0,0⟩],
-  [⟨10,110,0,0,0,0,0⟩],
-  [⟨10,110,0,0,0,0,0⟩],
-  [⟨10,110,0,0,0,0,0⟩],
-  [⟨11,110,0,0,0,0,0⟩],
-  [⟨11,110,0,0,0,0,0⟩],
-  [⟨11,110,0,0,0,0,0⟩],
-  [⟨12,110,0,0,0,0,0⟩],
-  [⟨12,110,0,0,0,0,0⟩],
-  [⟨12,110,0,0,0,0,0⟩],
-  [⟨13,110,0,0,0,0,0⟩],
-  [⟨13,110,0,0,0,0,0⟩],
-  [⟨13,106,0,0,0,0,0⟩,⟨107,110,4240,4360,38598490175,1,1⟩],
-  [⟨14,102,0,0,0,0,0⟩,⟨103,110,4080,4360,39958438189,1,1⟩],
-  [⟨14,98,0,0,0,0,0⟩,⟨99,110,3920,4360,41340266393,1,1⟩],
-  [⟨14,95,0,0,0,0,0⟩,⟨96,110,3800,4360,42744022446,1,1⟩],
-  [⟨15,91,0,0,0,0,0⟩,⟨92,110,3640,4360,44626154213,1,1⟩],
-  [⟨15,89,0,0,0,0,0⟩,⟨90,110,3560,4360,47175629147,1,1⟩],
-  [⟨15,86,0,0,0,0,0⟩,⟨87,110,3440,4360,50130850380,1,1⟩],
-  [⟨16,83,0,0,0,0,0⟩,⟨84,110,3320,4360,53261055940,1,1⟩],
-  [⟨16,81,0,0,0,0,0⟩,⟨82,110,3240,4360,56229822358,1,1⟩]]
+  [⟨1,114,0,0,0,0,0⟩],
+  [⟨2,114,0,0,0,0,0⟩],
+  [⟨2,114,0,0,0,0,0⟩],
+  [⟨2,114,0,0,0,0,0⟩],
+  [⟨3,114,0,0,0,0,0⟩],
+  [⟨3,114,0,0,0,0,0⟩],
+  [⟨3,114,0,0,0,0,0⟩],
+  [⟨4,114,0,0,0,0,0⟩],
+  [⟨4,114,0,0,0,0,0⟩],
+  [⟨4,114,0,0,0,0,0⟩],
+  [⟨5,114,0,0,0,0,0⟩],
+  [⟨5,114,0,0,0,0,0⟩],
+  [⟨5,114,0,0,0,0,0⟩],
+  [⟨6,114,0,0,0,0,0⟩],
+  [⟨6,114,0,0,0,0,0⟩],
+  [⟨6,114,0,0,0,0,0⟩],
+  [⟨7,114,0,0,0,0,0⟩],
+  [⟨7,114,0,0,0,0,0⟩],
+  [⟨7,114,0,0,0,0,0⟩],
+  [⟨8,114,0,0,0,0,0⟩],
+  [⟨8,114,0,0,0,0,0⟩],
+  [⟨8,114,0,0,0,0,0⟩],
+  [⟨9,114,0,0,0,0,0⟩],
+  [⟨9,114,0,0,0,0,0⟩],
+  [⟨9,114,0,0,0,0,0⟩],
+  [⟨10,114,0,0,0,0,0⟩],
+  [⟨10,114,0,0,0,0,0⟩],
+  [⟨10,114,0,0,0,0,0⟩],
+  [⟨11,114,0,0,0,0,0⟩],
+  [⟨11,114,0,0,0,0,0⟩],
+  [⟨11,114,0,0,0,0,0⟩],
+  [⟨12,114,0,0,0,0,0⟩],
+  [⟨12,114,0,0,0,0,0⟩],
+  [⟨12,114,0,0,0,0,0⟩],
+  [⟨13,114,0,0,0,0,0⟩],
+  [⟨13,114,0,0,0,0,0⟩],
+  [⟨13,114,0,0,0,0,0⟩],
+  [⟨14,114,0,0,0,0,0⟩],
+  [⟨14,109,0,0,0,0,0⟩,⟨110,114,4360,4520,44180004318,1,1⟩],
+  [⟨14,105,0,0,0,0,0⟩,⟨106,114,4200,4520,45659928634,1,1⟩],
+  [⟨15,102,0,0,0,0,0⟩,⟨103,114,4080,4520,47162447950,1,1⟩],
+  [⟨15,98,0,0,0,0,0⟩,⟨99,114,3920,4520,48687604334,1,1⟩],
+  [⟨15,95,0,0,0,0,0⟩,⟨96,114,3800,4520,50886263612,1,1⟩],
+  [⟨16,92,0,0,0,0,0⟩,⟨93,114,3680,4520,53949566910,1,1⟩],
+  [⟨16,92,2937,3640,54112246837,1,1⟩,⟨93,114,3680,4520,56244216441,1,1⟩],
+  [⟨16,94,3003,3720,56515391340,1,1⟩,⟨95,114,3760,4520,57966929005,1,1⟩],
+  [⟨17,99,3069,3920,60304938701,1,1⟩,⟨100,114,3960,4520,58802113563,1,1⟩]]
 theorem coverage : scans focusOnly home far = true := by decide +kernel
 theorem valid : focusOnly.Checked := by
   have h := coverage
@@ -137,7 +140,7 @@ theorem valid : focusOnly.Checked := by
 
 end PassfocusOnly
 
-def broad : Trial := ⟨2240,0,0,0,[45,42,40,38,36,33,30,26,21,15]⟩
+def broad : Trial := ⟨2557,0,0,0,[45,42,40,38,36,33,30,26,21,15]⟩
 
 end Aster71.Tests
 end
@@ -155,9 +158,9 @@ namespace Aster71.Tests
 open Layers Raw Census Finset
 variable {b u v i j a r t : ℕ} {W : Trial}
 
-def limitA (W : Trial) (a : ℕ) := if a=0 then 220-W.r else a
-def limitU (W : Trial) (v : ℕ) := if v=0 then 95-W.t else v
-def flood (W : Trial) : Trial := ⟨W.c,W.r,W.t,W.z,List.replicate 93 220⟩
+def limitA (W : Trial) (a : ℕ) := if a=0 then 229-W.r else a
+def limitU (W : Trial) (v : ℕ) := if v=0 then 98-W.t else v
+def flood (W : Trial) : Trial := ⟨W.c,W.r,W.t,W.z,List.replicate 96 229⟩
 
 structure Trimmed (W : Trial) (a v : ℕ) : Prop where
   globalCheck : (flood W).Checked
@@ -196,14 +199,14 @@ theorem trimTest.sound {M N : List (List Window)} (h : trimTest W a v M N = true
   obtain ⟨⟨⟨hc,hp⟩,hs⟩,hf⟩ := h
   refine ⟨⟨hc,fun _ hu hv => projection_sound hp hu hv,?_,?_⟩,?_⟩
   · rintro b u ⟨hu,he,hb,ht⟩ hl
-    change b+W.r≤220 at hb
-    change u+W.t≤95 at ht
-    have hh : u-3 < 93 := by omega
+    change b+W.r≤229 at hb
+    change u+W.t≤98 at ht
+    have hh : u-3 < 96 := by omega
     simp only [Trial.limit,flood,List.getElem?_replicate,ite_eq_left hh,Option.getD_some] at hl
     omega
   · intro b u hu he hb ht
     exact scan_ok hf hu hu ht (b:=b)
-      (by simp [lowerI];omega) (by simp [upperI];change 2*b+W.r≤220 at hb;omega)
+      (by simp [lowerI];omega) (by simp [upperI];change 2*b+W.r≤229 at hb;omega)
   exact fun _ _ hu => scanHere.sound hs hu hu
 
 end Aster71.Tests

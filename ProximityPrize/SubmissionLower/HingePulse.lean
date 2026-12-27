@@ -1,8 +1,6 @@
 -- PrimeFactor
-import ProximityPrize.SubmissionLower.BevelGrid
 import ProximityPrize.SubmissionLower.HingeShift
 import ProximityPrize.SubmissionLower.BevelExact
-import ProximityPrize.SubmissionLower.JetPick
 set_option linter.all false
 set_option autoImplicit false
 set_option Elab.async false
@@ -34,7 +32,7 @@ include h
 theorem price_plain (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (g : Setup f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (h₀ : 0 < n)
-    (he : Licensed 144500 63000 b u 0 0 0 n (117200^2) freshSum) : T.card < n := by
+    (he : Licensed 144500 63000 b u 0 0 0 n (117300^2) freshSum) : T.card < n := by
   by_contra! hn
   obtain ⟨S,hS,hs⟩ := exists_subset_card_eq hn
   refine Licensed.deny he new hp h.toTypeCap h.active h.derivative ha
@@ -45,10 +43,10 @@ theorem price_plain (new : Supply f.labels y 144500 63000 144500 (fun _ _ => Tru
   exact hb.scene g.rates (by decide) hj ho hw (by positivity)
     (hb.ordinary g.rates (by decide) hj)
 
-theorem price_start (klein : Supply f.labels y 253 110 253 (compactRow k f.labels y 253) compactSum) (mini : Supply f.labels y 7619 3284 7619 (brief k f.labels y 7619) tinySum) (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (ext : Supply f.labels y 1440000 630000 1440000 (fun _ _ => True) wide_freshSum) (extprior : Prior D f.labels y 1440000 630000 0 0 0) (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
+theorem price_start (klein : Supply f.labels y 253 110 253 (compactRow k f.labels y 253) compactSum) (mini : Supply f.labels y 7619 3284 7619 (brief k f.labels y 7619) tinySum) (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (hR : PolyBox k m H)
-    (hm : m ≤ 1100000000) (h₀ : 0 < n) (he : firstFee b u n) :
+    (hm : m ≤ 1100000000) (h₀ : 0 < n) (he : firstFee b u n) (hu : 3≤u) (hnn : n=price7110 u) :
     T.card < n := by
   rcases he with he|⟨hs₀,hsmall,he⟩
   · exact h.price_plain new g.toSetup hp hd ha h₀ he
@@ -56,7 +54,11 @@ theorem price_start (klein : Supply f.labels y 253 110 253 (compactRow k f.label
     h.toTypeCap h.derivative (h.coprime hd) (by decide) hs₀
   by_contra! hn
   obtain ⟨S,hS,hs⟩ := exists_subset_card_eq hn
-  refine openingDeny he new hp ext extprior h.toTypeCap h.active h.derivative ha
+  rcases he with he | ⟨_,he⟩
+  case inr =>
+    unfold price7110 at hnn
+    omega
+  refine Licensed.deny he new hp h.toTypeCap h.active h.derivative ha
     (peak_pos b u) (hS.trans h.inside) hs (card_pos.mp (hs.symm ▸ h₀))
     (fun x hx => hd x (hS hx)) (fun x hx => h.vanishes x (hS hx)) ?_
   intro B l hb e ho hw
@@ -127,33 +129,55 @@ variable {p q : ℕ}
 structure Launch (ρ : K →+* k) (fam : Family) (F : Form k) (E : Type) [Field E]
     [Algebra (Polynomial k) E] : Prop where
   ne : F ≠ 0
-  low : F.totalDegree ≤ 220
-  thin : Raw.index F ≤ 93
-  head : altitude 0 F ≤ 163*178373+186
+  low : F.totalDegree ≤ 229
+  thin : Raw.index F ≤ 98
+  head : altitude 132050 F < 170*178363
   vanishes : ∀ z ∈ fam.labels,eval (fieldJet E ρ fam z) (MvPolynomial.map (algebraMap (Polynomial k) E) F) = 0
 
-open JointSeed.Entry in
-theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132034) :
+theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050) :
     ∃ F : Form k,Launch ρ fam F E := by
-  obtain ⟨F,hF,hn,ha⟩ := JointSeed.Entry.pick_tile (m:=163) (n:=163*178373) (d:=132034) (grid ρ) (word ρ fam) (by
-    rw [IRSProfile.card_index,JointSeed.Entry.surplus]
-    exact Nat.lt_add_of_pos_right (by decide))
-  obtain ⟨hd,hi⟩ := JointSeed.Entry.frame_box hF
-  refine ⟨F,⟨hn,hd,hi,JointSeed.Entry.frame_height hF,fun z hz => ?_⟩⟩
-  obtain ⟨J,hJ,hits⟩ := chosen ρ fam hz
-  have hp : (fam.g z).natDegree ≤ 132034 := (fit z hz).trans (by decide)
-  have he := JointSeed.Entry.entry_zero (grid_inj ρ) hJ ((Polynomial.natDegree_map_le ..).trans hp)
-    hits hF ha
-  rw [eval_map]
-  change eval₂ ν (ν ∘ state ((fam.g z).map ρ)) F = 0
-  rw [←eval₂_comp,he,map_zero]
+  obtain ⟨F,hF,hn⟩ := JointSeed.Entry.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
+  obtain ⟨hp,ha⟩ := mem_vault.mp hF
+  obtain ⟨hb,hh⟩ := (physical_iff (by decide)).mp hp
+  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 27 ≤ 98) hb)
+  refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_⟩⟩
+  rw [←aeval_eq_eval,←thick_one]
+  exact sample_order (j:=0) (g:=46313) hz (fit z hz) (by decide)
+    (by rw [mul_zero,add_zero];exact hh) ha
 
-theorem Launch.first (h : Launch ρ fam F E) (hc : fam.labels.card = 250700000000000000)
-    (fit : Fits fam 132034) (g : Concrete k fam jets) :
-    ∃ H, Atom F H ∧ (Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) ∧
+theorem Launch.higher (h : Launch ρ fam F E) : altitude 132050 F < 170*178363 := by
+  suffices altitude 132050 F ≤ 170*178363-1 by omega
+  apply altitude_iff.mpr
+  intro i hi
+  have he := ceiling 132050 F i hi
+  have hh := h.head
+  omega
+
+def Edge (b u : ℕ) :=
+  3≤u ∧ u≤13 ∧ u≤3*b ∧ broad.limit u < b ∧ b < bottom7110 u
+
+theorem low_window {u : ℕ} (h : 3≤u) (hi : u≤64) :
+    229 ≤ top7110 u ∧ (u≤13 ∨ bottom7110 u ≤ (u+2)/3) := by
+  have hc : check (fun i => decide (229 ≤ top7110 (i+3) ∧
+      (i+3≤13 ∨ bottom7110 (i+3) ≤ (i+3+2)/3))) 62 = true := by decide +kernel
+  obtain ⟨i,rfl⟩ : ∃ i, u = i+3 := ⟨u-3,by omega⟩
+  exact of_decide_eq_true (checked hc (show i < 62 by omega))
+
+def Outside (ρ : K →+* k) (fam : Family) (E : Type) [Field E]
+    [Algebra (Polynomial k) E] : Prop :=
+  ∃ F H, Launch ρ fam F E ∧ Atom F H ∧
+    65 ≤ Raw.index H ∧ Raw.index H ≤ 98 ∧ H.totalDegree ≤ 229 ∧
+    broad.limit (Raw.index H) < H.totalDegree ∧
+    (H.totalDegree < bottom7110 (Raw.index H) ∨ top7110 (Raw.index H) < H.totalDegree) ∧
+    primary.price (Raw.index H) < (hits fam (fieldJet E ρ fam) H).card
+
+theorem Launch.first (outside : ¬ Outside ρ fam E) (h : Launch ρ fam F E) (hc : fam.labels.card = 250590000000000000)
+    (fit : Fits fam 132050) (g : Concrete k fam jets) :
+    ∃ H, Atom F H ∧ ((Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) ∨
+      Edge H.totalDegree (Raw.index H)) ∧
       primary.price (Raw.index H) < (hits fam jets H).card := by
   by_contra! no
-  let W : Trial := ⟨2695,0,0,0,[]⟩
+  let W : Trial := ⟨2557,0,0,0,[]⟩
   have cap (H) (hH : Atom F H) : (locus jets fam.labels H).card ≤ W.price (Raw.index H) := by
     by_contra! hn
     have hl : primary.price (Raw.index H) < (hits fam jets H).card := by
@@ -168,10 +192,10 @@ theorem Launch.first (h : Launch ρ fam F E) (hc : fam.labels.card = 25070000000
     have hq := fun x hx => (site_mem.mp (show x ∈ sites fam jets 1 H from hx)).1.2
     have hx := (degree_factor h.ne hH.divides).trans h.low
     have hi := (index_factor h.ne hH.divides).trans h.thin
-    have hu : PolyBox k (163*178373+186) (toE H) :=
-      polyBox_map (altitude_iff.mp ((altitude_factors 0 h.ne hH.divides).trans h.head))
+    have hu : PolyBox k (170*178363) (toE H) :=
+      polyBox_map (altitude_iff.mp ((altitude_factors _ h.ne hH.divides).trans h.head.le))
     obtain ⟨hf,ha,_⟩ := PassfocusOnly.valid.focus g hg.incidence hd.prior hq hg.positive
-      (by change H.totalDegree+0≤220;omega) (by change Raw.index H+0≤95;omega)
+      (by change H.totalDegree+0≤229;omega) (by change Raw.index H+0≤98;omega)
       hu (by decide) hg.large.le
     have low := hf.low
     have he : broad.limit (Raw.index H) < H.totalDegree := by
@@ -183,18 +207,24 @@ theorem Launch.first (h : Launch ρ fam F E) (hc : fam.labels.card = 25070000000
           rw [List.getElem?_eq_none (by simp;omega)]
           rfl
         exact hH.degree_pos.not_ge (hh.trans hu.le)
-      exact (no H hH ⟨small,hh⟩).not_gt hl
-    have Hstart := initialScan.sound launched low low hi (index_le_degree H) he hx
-    have hp : 0<firstRate (Raw.index H) := by unfold firstRate;positivity
+      exact (no H hH (Or.inl ⟨small,hh⟩)).not_gt hl
+    have clear : bottom7110 (Raw.index H) ≤ H.totalDegree ∧ H.totalDegree ≤ top7110 (Raw.index H) := by
+      by_contra! hbad
+      by_cases hover : 65 ≤ Raw.index H
+      · exact outside ⟨F,H,h,hH,hover,hi,hx,he,by omega,hl⟩
+      have hw := low_window low (by omega)
+      have hd := index_le_degree H
+      exact (no H hH (Or.inr ⟨low,by omega,hd,he,by omega⟩)).not_gt hl
+    have Hstart := screenScan.sound screened low low hi clear.1 clear.2
+    have hp : 0<price7110 (Raw.index H) := by unfold price7110;positivity
     have hh := hf.price_start (compact_supply ρ fam (fun {_} hz => fit _ hz)) (tiny_supply ρ fam (fun {_} hz => fit _ hz)) (early_supply Biv.launch_surplus ρ fam (fun {_} hz => fit _ hz))
-      (wide_early_supply Biv.wide_launch_surplus ρ fam (fun {_} hz => fit _ hz))
-      (by rw [map_one];exact Prior.none ..) g hd.prior hq ha hu (by decide) hp Hstart
+      g hd.prior hq ha hu (by decide) hp Hstart low rfl
     rw [sites_one] at hh
     exact hn.not_ge hh.le
   have ht := spread W h.ne g.jets.values cap
   have he : locus jets fam.labels F = fam.labels := filter_true_of_mem h.vanishes
   rw [he,hc] at ht
-  change 250700000000000000 ≤ F.totalDegree+2695*Raw.index F*1000000000000 at ht
+  change 250590000000000000 ≤ F.totalDegree+2557*Raw.index F*1000000000000 at ht
   have := h.low
   have := h.thin
   omega

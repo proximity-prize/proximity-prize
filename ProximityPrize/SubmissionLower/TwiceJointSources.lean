@@ -4,10 +4,11 @@ import ProximityPrize.SubmissionLower.TwiceSky046
 import ProximityPrize.SubmissionLower.TwiceJointMotion
 import ProximityPrize.SubmissionLower.TwiceCrossReverse
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 

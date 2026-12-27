@@ -2,10 +2,11 @@
 import ProximityPrize.SubmissionLower.TwiceSky030
 import ProximityPrize.SubmissionLower.TwiceSky031
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasPaneWeight71 -/
@@ -595,9 +596,9 @@ theorem small_var (h : SmallFactor F) (i : Fin 5) : degreeOf i F < p7000 := by
   have h₁ := hs 0
   have h₂ := hs 1
   rw [seed_wt] at h₁ h₂
-  change degreeOf 3 F ≤ 3119999 at h₁
-  change degreeOf 4 F ≤ 276799 at h₂
-  apply Nat.lt_of_le_of_lt _ (show 3119999 < p7000 by decide)
+  change degreeOf 3 F ≤ 3611999 at h₁
+  change degreeOf 4 F ≤ 277199 at h₂
+  apply Nat.lt_of_le_of_lt _ (show 3611999 < p7000 by decide)
   apply MvPolynomial.degreeOf_le_iff.mpr
   intro d hd
   have he := (Finset.le_sup (f:=jetF slots) hd).trans hx

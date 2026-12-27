@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.JointBridge
 import ProximityPrize.SubmissionLower.Arc030
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 
@@ -171,14 +172,14 @@ theorem reverse_eq (m z n r f u : ℕ) (hr : r ≤ f) :
   exact reverse_ranges m z n r f u hr l h j hl hh hj el eh ej
 
 def baseFee (m b c d : ℕ) :=
-  let s := 95-(b+2*c+3*d)
-  let f := 41-(c+d)
-  let r := min (26-d) f
+  let s := 98-(b+2*c+3*d)
+  let f := 43-(c+d)
+  let r := min (27-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  clippedRamp m (181-(b+c+d)) r f u
+  clippedRamp m (191-(b+c+d)) r f u
 
 theorem base_eq (m b c d : ℕ) :
-    baseFee m b c d = ∑ i ∈ range (181-(b+c+d)),Tickets.Joint.fee 95 26 41 m i b c d := by
+    baseFee m b c d = ∑ i ∈ range (191-(b+c+d)),Tickets.Joint.fee 98 27 43 m i b c d := by
   dsimp only [baseFee]
   rw [clipped_eq _ _ _ _ _ (min_le_right ..)]
   refine sum_congr rfl fun i _ => ?_
@@ -200,26 +201,26 @@ namespace Aster71.Contact.JointSeed
 open Finset Koala73.Geometry.Halyard71 Koala73.Geometry Koala73.Pivot7101
 open scoped Classical
 
-/-- Above degree 180 the edge n + b + c + d = 275 cuts each row once. -/
-def tailLen (g : ℕ) := min (220-180) (95-g)
+/-- Above degree 190 the edge n + b + c + d = 288 cuts each row once. -/
+def tailLen (g : ℕ) := min (229-190) (98-g)
 def clipped (row : ℕ → ℕ → ℕ → ℕ) (b c d : ℕ) :=
-  if c+d ≤ 41 then row b c d else 0
+  if c+d ≤ 43 then row b c d else 0
 
 theorem count_rows (F : Shape → ℕ) (row : ℕ → ℕ → ℕ → ℕ)
-    (hs : ∀ b c d, b+2*c+3*d ≤ 95 →
-      row b c d = ∑ i ∈ range (181-(b+c+d)+tailLen (b+c+d)), F (vec i b c d)) :
-    rows 95 26 (clipped row) = ∑ x ∈ tiles,F x := by
+    (hs : ∀ b c d, b+2*c+3*d ≤ 98 →
+      row b c d = ∑ i ∈ range (191-(b+c+d)+tailLen (b+c+d)), F (vec i b c d)) :
+    rows 98 27 (clipped row) = ∑ x ∈ tiles,F x := by
   rw [tiles,sum_filter]
   refine rows_eq fun b c d hw _ => ?_
   have h0 : ∀ a, (vec a b c d).degree = a+b+c+d := by intro a;rw [deg_eq];rfl
   have h1 : ∀ a, (vec a b c d) 1+(vec a b c d) 2+(vec a b c d) 3 = b+c+d := fun _ => rfl
   have h2 : ∀ a, (vec a b c d) 2+(vec a b c d) 3 = c+d := fun _ => rfl
   simp only [h0,h1,h2,clipped]
-  by_cases hc : c+d ≤ 41
+  by_cases hc : c+d ≤ 43
   · simp only [hc,true_and,ite_true,hs b c d hw]
-    let t := 181-(b+c+d)+tailLen (b+c+d)
-    have ht : t ≤ 220+1-(b+c+d) := by unfold t tailLen; omega
-    have eq (i : ℕ) (hi : i < 220+1-(b+c+d)) :
+    let t := 191-(b+c+d)+tailLen (b+c+d)
+    have ht : t ≤ 229+1-(b+c+d) := by unfold t tailLen; omega
+    have eq (i : ℕ) (hi : i < 229+1-(b+c+d)) :
         headroom (i+b+c+d) (b+c+d) ↔ i < t := by
       unfold t tailLen headroom topCap
       omega
@@ -231,10 +232,10 @@ theorem count_rows (F : Shape → ℕ) (row : ℕ → ℕ → ℕ → ℕ)
   simp only [hc,false_and,ite_false,sum_const_zero]
 
 def rowArea (p q b c d : ℕ) :=
-  ramp (q-(b+c+d)*p) p (181-(b+c+d)+tailLen (b+c+d))
+  ramp (q-(b+c+d)*p) p (191-(b+c+d)+tailLen (b+c+d))
 
 theorem col_rows {p : ℕ} (hp : 0 < p) (q : ℕ) :
-    rows 95 26 (clipped (rowArea p q)) = heightSum p q := by
+    rows 98 27 (clipped (rowArea p q)) = heightSum p q := by
   refine count_rows _ _ ?_
   intro b c d hw
   rw [rowArea,ramp_eq hp]
@@ -256,50 +257,50 @@ theorem endSum (F : ℕ → ℕ) {t n : ℕ} (h : t ≤ n) :
 
 def edgeFee (m b c d : ℕ) :=
   let g := b+c+d
-  let s := 95-(b+2*c+3*d)
-  let f := 41-(c+d)
-  let r := min (26-d) f
+  let s := 98-(b+2*c+3*d)
+  let f := 43-(c+d)
+  let r := min (27-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  reverseRamp (m+2*g) 275 (95-g) r f u -
-    reverseRamp (m+2*g) 275 (95-g-tailLen g) r f u
+  reverseRamp (m+2*g) 288 (98-g) r f u -
+    reverseRamp (m+2*g) 288 (98-g-tailLen g) r f u
 
-theorem edge_eq (m b c d : ℕ) (hw : b+2*c+3*d ≤ 95) :
+theorem edge_eq (m b c d : ℕ) (hw : b+2*c+3*d ≤ 98) :
     edgeFee m b c d =
-      ∑ j ∈ range (tailLen (b+c+d)), charge m (vec (181-(b+c+d)+j) b c d) := by
+      ∑ j ∈ range (tailLen (b+c+d)), charge m (vec (191-(b+c+d)+j) b c d) := by
   let g := b+c+d
-  let s := 95-(b+2*c+3*d)
-  let f := 41-(c+d)
-  let r := min (26-d) f
+  let s := 98-(b+2*c+3*d)
+  let f := 43-(c+d)
+  let r := min (27-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  change reverseRamp (m+2*g) 275 (95-g) r f u - reverseRamp (m+2*g) 275 (95-g-tailLen g) r f u = _
+  change reverseRamp (m+2*g) 288 (98-g) r f u - reverseRamp (m+2*g) 288 (98-g-tailLen g) r f u = _
   have hr : r ≤ f := min_le_right ..
-  have hlen : tailLen g ≤ 95-g := min_le_right ..
+  have hlen : tailLen g ≤ 98-g := min_le_right ..
   rw [reverse_eq _ _ _ _ _ _ hr, reverse_eq _ _ _ _ _ _ hr, endSum _ hlen]
   refine sum_congr rfl fun j hj => ?_
   have hj' : j < tailLen g := mem_range.mp hj
-  have hg : g ≤ 95 := by unfold g;omega
-  let i := 95-g-1-j
-  let a := 181-g+j
-  have he : a+b+c+d=181+j := by unfold a g; omega
-  have ho : offset (a+b+c+d) = 2*(181+j)-275 := by
+  have hg : g ≤ 98 := by unfold g;omega
+  let i := 98-g-1-j
+  let a := 191-g+j
+  have he : a+b+c+d=191+j := by unfold a g; omega
+  have ho : offset (a+b+c+d) = 2*(191+j)-288 := by
     rw [offset,he,ite_eq_right (by omega),topCap]
     omega
-  have hi : a - (2*(181+j)-275) = i := by unfold a i; omega
-  have hg' : Tickets.pairedGain i b c s (26-d) f =
+  have hi : a - (2*(191+j)-288) = i := by unfold a i; omega
+  have hg' : Tickets.pairedGain i b c s (27-d) f =
       min (min (3*i) (2*i+r)) (min (i+f+r) u) := by
     dsimp only [Tickets.pairedGain,Tickets.gain,r,u]
     simp only [min_assoc,min_comm,min_left_comm]
   rw [charge,deg_eq]
-  change m+2*g+i-(275+min (min (3*i) (2*i+r)) (min (i+f+r) u)) =
-    Tickets.Joint.fee 95 26 41 (m-offset (a+b+c+d)) (a-offset (a+b+c+d)) b c d
+  change m+2*g+i-(288+min (min (3*i) (2*i+r)) (min (i+f+r) u)) =
+    Tickets.Joint.fee 98 27 43 (m-offset (a+b+c+d)) (a-offset (a+b+c+d)) b c d
   rw [ho,hi,Tickets.Joint.fee,Tickets.Joint.saved,← hg']
-  have hrel : 2*g+i+(2*(181+j)-275)+i=275 := by unfold i; omega
-  generalize Tickets.pairedGain i b c s (26-d) f = v
+  have hrel : 2*g+i+(2*(191+j)-288)+i=288 := by unfold i; omega
+  generalize Tickets.pairedGain i b c s (27-d) f = v
   omega
 
 def rowBill (m b c d : ℕ) := baseFee m b c d + edgeFee m b c d
 
-theorem fee_rows (m : ℕ) : rows 95 26 (clipped (rowBill m)) = bill m := by
+theorem fee_rows (m : ℕ) : rows 98 27 (clipped (rowBill m)) = bill m := by
   refine count_rows _ _ ?_
   intro b c d hw
   rw [rowBill,base_eq,edge_eq m b c d hw,sum_range_add]
@@ -307,14 +308,14 @@ theorem fee_rows (m : ℕ) : rows 95 26 (clipped (rowBill m)) = bill m := by
   refine sum_congr rfl fun i hi => ?_
   rw [mem_range] at hi
   rw [charge,deg_eq]
-  change _ = Tickets.Joint.fee 95 26 41 (m-offset (i+b+c+d)) (i-offset (i+b+c+d)) b c d
+  change _ = Tickets.Joint.fee 98 27 43 (m-offset (i+b+c+d)) (i-offset (i+b+c+d)) b c d
   rw [offset,ite_eq_left (by omega),Nat.sub_zero,Nat.sub_zero]
 
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
-  if d ≤ 26 then
-    loop (fun c => loop (fun b => g b c d) (95-3*d-2*c+1)) ((95-3*d)/2+1) else 0
-def capacity := clipped (rowArea 132038 (163*178373))
-def demand := clipped (rowBill 163)
+  if d ≤ 27 then
+    loop (fun c => loop (fun b => g b c d) (98-3*d-2*c+1)) ((98-3*d)/2+1) else 0
+def capacity := clipped (rowArea 132050 (170*178363))
+def demand := clipped (rowBill 170)
 
 end Aster71.Contact.JointSeed
 end

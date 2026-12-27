@@ -6,7 +6,7 @@ import ProximityPrize.SubmissionLower.CrossReverse
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 
@@ -102,7 +102,7 @@ variable {w t count : κ → ℚ} {u : κ → Entry} {B₀ : Finset κ}
 variable {Q : Motion} {t₀ b₀ : ℚ}
 
 theorem Survey.linkG (ss : Survey N G C E p tab)
-    (hSh : Shadow N C Certificate.shadowGate (Certificate.shadowRate (val p.gap)))
+    (hSh : Shadow N C (Certificate.shadowEdge (val p.gap)) (Certificate.shadowRate (val p.gap)))
     (hp : firstPane.FixedPressure N C tab t₀ (val p.gap) b₀ x)
     (h : baseLens.FixedSource N C Q tab U₀ w t count) :
     Q.Linked ℕ 3 tab U₀ w t count t₀ (val p.gap) b₀ x := by
@@ -114,7 +114,7 @@ theorem Survey.linkG (ss : Survey N G C E p tab)
     h.layer I hI hpos i hi hR j d hj he q⟩
 
 theorem Survey.linkH (ss : Survey N G C E p tab)
-    (hSh : Shadow N C Certificate.shadowGate (Certificate.shadowRate (val p.gap)))
+    (hSh : Shadow N C (Certificate.shadowEdge (val p.gap)) (Certificate.shadowRate (val p.gap)))
     (hp : firstPane.FixedPressure N C tab t₀ (val p.gap) b₀ x)
     (h : firstPane.lens.FixedSource N C Q tab U₀ w t count) :
     Q.Linked ℕ 4 tab U₀ w t count t₀ (val p.gap) b₀ x := by
@@ -126,7 +126,7 @@ theorem Survey.linkH (ss : Survey N G C E p tab)
     h.layer I hI hpos i hi hR j d hj he u⟩
 
 theorem Survey.linkJ (ss : Survey N G C E p tab)
-    (hSh : Shadow N C Certificate.shadowGate (Certificate.shadowRate (val p.gap)))
+    (hSh : Shadow N C (Certificate.shadowEdge (val p.gap)) (Certificate.shadowRate (val p.gap)))
     (hp : firstPane.FixedPressure N C tab t₀ (val p.gap) b₀ x)
     (h : secondPane.lens.FixedSource N C Q tab U₀ w t count) :
     Q.Linked ℕ 5 tab U₀ w t count t₀ (val p.gap) b₀ x := by
@@ -142,7 +142,7 @@ theorem Board.linked_sources (h : Board N C E (val p.gap) U₀ M ax u)
     (hs : Lens.Invoices p.G U₀ M (fun i => (u i).N))
     (hL : ∀ i ∈ U₀, Dual.Local c D₁ (u i))
     (htot : (∑ i ∈ U₀, (u i).Q) ≤ x)
-    (hSh : Shadow N C Certificate.shadowGate (Certificate.shadowRate (val p.gap)))
+    (hSh : Shadow N C (Certificate.shadowEdge (val p.gap)) (Certificate.shadowRate (val p.gap)))
     (hr : firstPane.FixedPressure N C tab (val 250000) (val p.gap) (val 205000) x) :
     Dual.LinkedSources ℕ p c D₁ U₀ u tab x := by
   have r := ss.recipe

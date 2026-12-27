@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Sky023
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisPlaneSwitch -/
@@ -416,13 +416,13 @@ def lowDegreeN (g : ℕ) := max (10*unit) (timesUp 610000000 g)
 def jetDegreeN (g : ℕ) := timesUp 364500000 g
 def areaCostN (g : ℕ) := max (timesUp 3720000000 g) (timesUp 1330000000 (timesUp g g)+2*unit)
 def graphCostN (g h : ℕ) :=
-  timesUp 215494 (timesUp g g)+timesUp 4368 (timesUp h h)+timesUp 358 (timesUp g h)
+  timesUp 216123 (timesUp g g)+timesUp 4387 (timesUp h h)+timesUp 359 (timesUp g h)
 def invDegreeN (g r v : ℕ) :=
   max (jetDegreeN g) (max (overUp (2*unit) r) (timesUp 182300000 g+overUp (unit+v) (2*r)))
 def Phase.lowRateN (P : Phase) (g : ℕ) :=
-  «over» (6823*reciprocalN (P.L₀*lowDegreeN g)) (lowDegreeN g)
+  «over» (6813*reciprocalN (P.L₀*lowDegreeN g)) (lowDegreeN g)
 def Phase.properRateN (P : Phase) (g : ℕ) :=
-  «over» (37301*reciprocalN (P.L₂*g)) (areaCostN g)
+  «over» (37247*reciprocalN (P.L₂*g)) (areaCostN g)
 theorem timesUp₂ (a b c : ℕ) : val a * (val b * val c) ≤ val (timesUp a (timesUp b c)) :=
   (mul_le_mul_of_nonneg_left (le_timesUp _ _) (val_nn _)).trans (le_timesUp _ _)
 theorem lowDegreeN_bound (g : ℕ) : lowDegree (val g) ≤ val (lowDegreeN g) := by
@@ -485,9 +485,9 @@ theorem graphRateN_bound {g : ℕ} (h : ℕ) (hg : 0 < val g) :
     val («over» unit (graphCostN g h)) ≤ 1/graphCost (val g) (val h) := by
   have hh : 0 < graphCost (val g) (val h) := by
     unfold graphCost
-    have h₀ := val_pos (show 0 < 215494 by decide)
-    have h₁ := val_nn 4368
-    have h₂ := val_nn 358
+    have h₀ := val_pos (show 0 < 216123 by decide)
+    have h₁ := val_nn 4387
+    have h₂ := val_nn 359
     have h₃ := val_nn h
     positivity
   apply (le_div_iff₀ hh).mpr
@@ -553,21 +553,21 @@ theorem Sheet.Large.charge (h : C.Large P z) (hz : 0 < z.G) (hg : z.G ≤ g)
 variable {ι κ : Type*} {I : Finset ι} {J : Finset κ} {s : ι → Sheet} {l : κ → Curve}
 theorem Allocation.high (h : Allocation P E z I J s l) (hf : Frame P E)
     (hc : Charged P z) (hz : 0 < z.G)
-    (hs : ∀ i ∈ I, val 900000 < z.t → (s i).High P z) :
+    (hs : ∀ i ∈ I, val 820000 < z.t → (s i).High P z) :
     ∀ g ≥ z.G, P.Projected z (fun _ => jetDegree g) := by
   intro g hg
   exact h.projected hf (by linarith only [hc.front,hz])
     (fun _ _ => jetDegree_pos (hz.trans_le hg)) (fun i hi _ ha => (hs i hi ha.1).charge hz hg)
 theorem Allocation.low (h : Allocation P E z I J s l) (hf : Frame P E)
     (hc : Charged P z) (hz : 0 < z.G)
-    (hs : ∀ i ∈ I, val 900000 < z.t → (s i).Low P z) :
+    (hs : ∀ i ∈ I, val 820000 < z.t → (s i).Low P z) :
     ∀ g ≥ z.G, P.Projected z (fun _ => lowDegree g) := by
   intro g hg
   exact h.projected hf (by linarith only [hc.front,hz])
     (fun _ _ => lowDegree_pos _) (fun i hi _ ha => (hs i hi ha.1).charge hz hg)
 theorem Allocation.large (h : Allocation P E z I J s l) (hf : Frame P E)
     (hc : Charged P z) (hz : 0 < z.G)
-    (hs : ∀ i ∈ I, val 900000 < z.t → (s i).Large P z) :
+    (hs : ∀ i ∈ I, val 820000 < z.t → (s i).Large P z) :
     P.LargePaid z := by
   intro g hg v hv hv'
   exact h.projected hf (by linarith only [hc.front,hz])

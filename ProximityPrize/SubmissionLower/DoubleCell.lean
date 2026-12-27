@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.HingeCrest
 import ProximityPrize.SubmissionLower.CroppedRank
 set_option linter.all false
+set_option Elab.async false
 
 set_option linter.unusedSectionVars false
 section

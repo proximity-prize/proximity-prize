@@ -2,10 +2,10 @@ import ProximityPrize.SubmissionLower.DiagPhysical
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
-set_option Elab.async true
+set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 180000

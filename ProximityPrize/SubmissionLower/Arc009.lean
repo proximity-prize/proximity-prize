@@ -9,6 +9,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.RingTheory.Derivation.MapCoeffs
 import Mathlib.LinearAlgebra.Vandermonde
 set_option linter.all false
+set_option Elab.async false
 
 
 section JetPrelude
@@ -155,10 +156,10 @@ end Koala73.Pivot7101
 end
 end
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterPackTicket71 -/

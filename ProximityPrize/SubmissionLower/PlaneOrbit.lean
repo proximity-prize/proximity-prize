@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Arc012
 set_option linter.all false
+set_option Elab.async false
 
 set_option linter.unusedSectionVars false
 

@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionLower.ShadowSeed
 import ProximityPrize.SubmissionLower.PressureCap
 import ProximityPrize.SubmissionLower.MotionAGM
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -16,14 +17,15 @@ variable {R Q w : ℚ} {P : Residual4 R} {U : Residual3 R}
 recovers the unconditional unit upper bound. -/
 def jointLimit (n S t s b v r «X» p p₂ p₃ i : ℕ) : Bool :=
   decide (S ≤ p ∨
-    (s = shadowBase ∧ 100*S + shadowSlope*(shadowHigh+250100) ≤ 100*p+shadowSlope*«X») ∨
+    ((s = shadowBase ∧ 100*S + shadowSlope*(shadowHigh+250100) ≤ 100*p+shadowSlope*«X») ∨
+    (s = shadowHigh ∧ 100*S + shadowSlope*(shadowTop+250100) ≤ 100*p+shadowSlope*«X»)) ∨
     t ≤ «X» ∧ 0 < v ∧ capTest n S s b v r («X»-t) p p₂ p₃ i)
 
 theorem jointLimit.sound (hn : 0 < n) (hS : S = 100000000) (hs : 0 < s)
     (hb : 0 < b) (hr : 0 < r)
     (h : jointLimit n S t s b v r «X» p p₂ p₃ i = true)
     (hP : rat S t < w → P.pressureAt (w-rat S t) (rat S s) (rat S b) Q)
-    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowGate))
+    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowEdge (rat S s)))
     (hQ : rat r v ≤ Q) (hR : strip n i < R) (hw : rat S «X» < w) :
     P.r₁ ≤ rat S p := by
   have hS₀ : 0 < S := by omega
@@ -48,7 +50,7 @@ theorem jointGTest.sound (hn : 0 < n) (hS : S = 100000000) (hs : 0 < s)
     (hb : 0 < b) (hr : 0 < r)
     (h : jointGTest n S t s b v r z a T «X» p p₂ p₃ u l f i = true)
     (hP : rat S t < w → P.pressureAt (w-rat S t) (rat S s) (rat S b) Q)
-    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowGate))
+    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowEdge (rat S s)))
     (hQ : rat r v ≤ Q) (hR : strip n i < R)
     (hlink : R ≤ min 1 (4*P.r₁-3*U.r₁)*U.r₃)
     (hcost : (max 0 (w-rat S z-rat S a*(1-U.r₁)))^2 ≤
@@ -80,7 +82,7 @@ theorem jointHTest.sound (hn : 0 < n) (hS : S = 100000000) (hs : 0 < s)
     (hb : 0 < b) (hr : 0 < r)
     (h : jointHTest n S t s b v r z a T «X» p p₂ p₃ u l i = true)
     (hP : rat S t < w → P.pressureAt (w-rat S t) (rat S s) (rat S b) Q)
-    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowGate))
+    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowEdge (rat S s)))
     (hQ : rat r v ≤ Q) (hR : strip n i < R)
     (hcost : (max 0 (w-rat S z-rat S a*(1-P.r₁)))^2 ≤
       (rat S T)^2*(P.r₁^2-P.r₂)) :

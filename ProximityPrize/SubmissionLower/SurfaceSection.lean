@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.SurfaceTrace
 set_option linter.all false
+set_option Elab.async false
 
 -- The point-product argument follows Dew71.curve_section_bound.
 /- AtlasDewExpand71 -/

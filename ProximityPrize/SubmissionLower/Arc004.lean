@@ -4,6 +4,7 @@ import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.RingTheory.Derivation.Basic
 set_option linter.all false
+set_option Elab.async false
 
 section HalyardPrelude
 set_option autoImplicit false
@@ -51,10 +52,10 @@ end Koala73.Geometry.Halyard71
 end
 end HalyardPrelude
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterSlot71 -/

@@ -1,10 +1,11 @@
+import ProximityPrize.SubmissionLower.CompressedLinear
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky015
 import ProximityPrize.SubmissionLower.Sky016
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisPhysicalSeed -/
@@ -89,14 +90,14 @@ theorem conjugate_mem (f : R →ₐ[Ω] E) (w : K) : conjugate f w ∈ T.map f.t
     exact congrArg (_ + ·) (f.commutes _)
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Fibre.jet_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet G w t h) (hl : 964 ≤ h) (hh : h ≤ 5411) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet G w t h) (hl : 980 ≤ h) (hh : h ≤ 5433) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178373 (131071 + h) s < 129*p7000)
+    (heps : 1000 * lamMode1 178363 (131071 + h) s < 129*p7000)
     {W : System} (hW : Good W)
     (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
     (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick s)) q ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178373 (131071 + h) s : ℚ)*mixed J [W] := by
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178363 (131071 + h) s : ℚ)*mixed J [W] := by
   obtain ⟨r,B,V,F,a,hI,he⟩ := p.input hl hh
   rw [← he] at heps ⊢
   rw [hf.degree] at hn
@@ -108,11 +109,11 @@ theorem Fibre.jet_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 
     (pick_ok s) hch hp heps (pick_coords f hch hp) hW hw hspan
 theorem Fibre.rectangle_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (ht : Nonconstant J 4) (hz : On G w J Γ) (p : Packet G w t h)
-    (hl : 964 ≤ h) (hh : h ≤ 5411) (hΓ : Γ ⊆ t)
+    (hl : 980 ≤ h) (hh : h ≤ 5433) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {b : ℕ} (hb : 1 ≤ b)
     (hspan : ∀ q, aeval (R:=Generic 1) (pair f w) q ∈
       space (Generic 1) (pair f w) (Rectangle 1000 b)) :
-    (10000 : ℚ)*Γ.card ≤ 102864 * (1000*mixed J [U] + b*lineR J) := by
+    (10000 : ℚ)*Γ.card ≤ 89000 * (1000*mixed J [U] + b*lineR J) := by
   obtain ⟨r,B,V,F,a,hI,_⟩ := p.input hl hh
   rw [hf.degree] at hn
   apply with_seed E (trans (label w))
@@ -1004,13 +1005,13 @@ theorem value_le (hd : dim J ≤ 1) : mixed J [U] ≤ lineH J := by
   exact hh.trans (by simpa using frame_degree (d:=1) (w:=0) (q:=1) hd (by decide) (by decide))
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Fibre.direct (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet G w t h) (hl : 964 ≤ h) (hh : h ≤ 5411) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet G w t h) (hl : 980 ≤ h) (hh : h ≤ 5433) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178373 (131071 + h) s < 129*p7000) {q : ℕ}
+    (heps : 1000 * lamMode1 178363 (131071 + h) s < 129*p7000) {q : ℕ}
     (hD : s.1 ≤ q) (hW : 88024*s.2.2.2 ≤ 28896*q)
     (hspan : ∀ p, aeval (R:=Generic 1) (jet f (pick s)) p ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178373 (131071 + h) s : ℚ)*(q*lineH J) :=
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178363 (131071 + h) s : ℚ)*(q*lineH J) :=
   (hf.jet_price hd hu hz p hl hh hΓ hn hch hp heps (frame_good ..) (frame_value f s) hspan).trans
     (mul_le_mul_of_nonneg_left (frame_degree hd hD hW) (Nat.cast_nonneg _))
 end Iris71.Geo
@@ -1166,39 +1167,32 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open Koala7014.Bezout4Cap (Cap4 Chamber4)
 open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
 structure Tuning (P : Phase) (h : ℕ) : Prop where
-  low : 964 ≤ h
-  high : h ≤ 5411
-  value : 36469+h ≤ P.L₀
-  jet : 88024*(36469+h)+94602*28896 ≤ 88024*P.L
+  low : 980 ≤ h
+  high : h ≤ 5433
+  value : 9920+h ≤ P.L₀
+  jet : 88024*(9920+h)+122920*28896 ≤ 88024*P.L
   doubled : 2*(131071+h) ≤ P.L₂
 variable {P : Phase} {h : ℕ} {d w : ℕ} {D x : ℚ}
-theorem tuning_first (hl : 964 ≤ h) (hh : h ≤ 1467) : Tuning Dual.first h := by
+theorem tuning_first (hl : 980 ≤ h) (hh : h ≤ 1514) : Tuning Dual.first h := by
   constructor <;> (try simp only [Dual.first]) <;> omega
-theorem tuning_second (hl : 1468 ≤ h) (hh : h ≤ 5411) : Tuning Dual.second h := by
+theorem tuning_second (hl : 1515 ≤ h) (hh : h ≤ 5433) : Tuning Dual.second h := by
   constructor <;> (try simp only [Dual.second]) <;> omega
-theorem lam_formula {s : Cap4} (hs : s.2.1 ≤ s.1) (h : ℕ) :
-    lamMode1 178373 (131071+h) s = (36469+h)*s.1+94602*s.2.1 := by
-  change (262144+(131071+h)-2*178373)*(s.1-s.2.1)+(131071+h)*s.2.1 = _
-  rw [show 262144+(131071+h)-2*178373 = 36469+h by omega,
-    show 131071+h = (36469+h)+94602 by omega,Nat.mul_sub,Nat.add_mul (36469+h) 94602]
-  have h₁ := Nat.mul_le_mul_left (36469+h) hs
-  omega
 theorem Tuning.jet_lam (ht : Tuning P h) {s : Cap4} (hs : s.2.1 ≤ s.1)
     (hd : (s.1:ℚ) ≤ D) (hw : 88024*(s.2.1:ℚ) ≤ 28896*D) :
-    (lamMode1 178373 (131071+h) s : ℚ) ≤ P.L*D := by
-  rw [lam_formula hs]
-  push_cast
+    (lamMode1 178363 (131071+h) s : ℚ) ≤ max 18720360 (P.L*D) := by
+  apply (Koala7014.IsolatedJet22J.lam_scale hs ht.low ht.high).trans
+  apply max_le_max le_rfl
   have hn := (Nat.cast_nonneg _).trans hd
-  have hk : 88024*(36469+(h:ℚ))+94602*28896 ≤ 88024*P.L := by exact_mod_cast ht.jet
+  have hk : 88024*(9920+(h:ℚ))+122920*28896 ≤ 88024*P.L := by exact_mod_cast ht.jet
   linarith only [mul_le_mul_of_nonneg_right hk hn,
-    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ 36469+h by positivity),hw]
+    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ 9920+h by positivity),hw]
 variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E] [Algebra (Generic 1) E]
 variable [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 variable {f : R →ₐ[Ω] E} {b : K} {G : Decoders} {Γ t : Finset K}
 theorem Fibre.weighted (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G b J Γ) (p : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (hx : (lamMode1 178373 (131071+h) s:ℚ) ≤ x) {W : System} (hW : Good W)
+    (hx : (lamMode1 178363 (131071+h) s:ℚ) ≤ max 18720360 x) {W : System} (hW : Good W)
     (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
     (hspan : ∀ q, MvPolynomial.aeval (R:=Generic 1) (jet f (pick s)) q ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
@@ -1206,6 +1200,14 @@ theorem Fibre.weighted (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0
   have h₀ := mixed_nonneg (I:=J) (l:=[W]) (by simpa [ProperList] using hW) hd
   rcases (reciprocal_nn x).eq_or_lt with he|he
   · rw [← he,zero_mul];exact h₀
+  rcases le_max_iff.mp hx with hx|hx
+  · have hl : lamMode1 178363 (131071+h) s ≤ 18720360 := by exact_mod_cast hx
+    obtain ⟨hl,hk⟩ := Quartz71.Curve.cost_low hl
+    have hh := hf.jet_price hd hu hz p ht.low ht.high hΓ hn hch hp hl hW hw hspan
+    have hg : (Kcost1 178363 (131071+h) s : ℚ) ≤ 89000 := by exact_mod_cast hk
+    have hc : reciprocal x ≤ 10/89 := min_le_left _ _
+    linarith only [mul_le_mul_of_nonneg_left (hh.trans (mul_le_mul_of_nonneg_right hg h₀)) he.le,
+      mul_le_mul_of_nonneg_right hc h₀]
   have hh := hf.jet_price hd hu hz p ht.low ht.high hΓ hn hch hp (active_lam hx he) hW hw hspan
   have hc := reciprocal_cost hx he
   linarith only [mul_le_mul_of_nonneg_left hh he.le,mul_le_mul_of_nonneg_right hc h₀]

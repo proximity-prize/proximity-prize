@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.ZoomFan
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 set_option maxHeartbeats 2250000
@@ -23,7 +24,7 @@ variable {r : Ticket} {u : Cue} {lo hi h τ a b : ℕ}
 variable {g : Decoders} {s : K} {t Γ : Finset K} {H : Raw}
 variable {v : ℕ → Cue} {z : Fan}
 
-theorem exclude (tp : TrimPrice) (pk : Site g s t h) (hl : 964 ≤ h) (hh : h ≤ 5411)
+theorem exclude (tp : TrimPrice) (pk : Site g s t h) (hl : 980 ≤ h) (hh : h ≤ 5433)
     (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
     (p : Law F (jetH H) (topH H) (botH H) G)
     (hs : ∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z))

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.TwiceSky043
 import ProximityPrize.SubmissionLower.TwiceCross
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false

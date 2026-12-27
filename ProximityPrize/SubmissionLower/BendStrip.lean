@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Arc025
 set_option linter.all false
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 /- AsterBannerTailBox71 -/

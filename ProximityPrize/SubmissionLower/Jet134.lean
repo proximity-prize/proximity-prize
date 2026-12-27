@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Hodge134
 import ProximityPrize.SubmissionLower.Sky011
 set_option linter.all false
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -27,7 +27,7 @@ lemma scaled_max_le_Kcost134 (T k : ℕ) (L0 : Cap4)
   set lam := lamMode1 T k L0
   set D : ℕ := 134 * p7000
   set num : ℕ := D - 1000 * lam
-  have hnum_pos : 0 < num := by omega
+  have hnum_pos : 0 < num := Nat.sub_pos_of_lt heps
   have hD_pos : (0 : ℚ) < (D : ℚ) := by
     change (0 : ℚ) < ((134 * 2130706433 : ℕ) : ℚ)
     norm_num
@@ -65,7 +65,7 @@ end Koala7014.IsolatedJet22J
 end
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzCurve -/
@@ -93,9 +93,9 @@ open BranchContactCore7000 MobileSystem7000 CoreMode0Hodge7000 CoreMode1Hodge701
 open Koala7014.IsolatedJet22J (IsolatedCurve22J_7014 lamMode1 Kcost134 scaled_max_le_Kcost134)
 lemma positive_different134 (keep : Keep)
     (M : Model) {Γ : Finset K} (F : Family M Γ)
-    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5411)
+    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5433)
     {L0 : Cap4} {C : Ideal Poly4}
-    (hC : IsolatedCurve22J_7014 178373 (131071 + M.overhead.toNat) L0 C)
+    (hC : IsolatedCurve22J_7014 178363 (131071 + M.overhead.toNat) L0 C)
     (hkeep : Admissible keep L0)
     (hG_pos : 0 < Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
       (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))))
@@ -110,12 +110,12 @@ lemma positive_different134 (keep : Keep)
       (evalFX hC p - algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
         (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet keep M F γ) p))) < 1) :
     let k_deg : ℕ := 131071 + M.overhead.toNat
-    let ε : ℚ := 1 - (1000 * (lamMode1 178373 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
+    let ε : ℚ := 1 - (1000 * (lamMode1 178363 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
     (Γ_C.card : ℚ) ≤ max (100 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) := by
   dsimp only
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode1 178373 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode1 178363 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
   have ha_pos_z : 1 ≤ Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) :=
     one_le_deg_poleDiv4Cap hC
   let a : ℕ := (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC)).toNat
@@ -135,38 +135,16 @@ lemma positive_different134 (keep : Keep)
       omega
   have hsL_match : ∀ (γ : K) (hγ : γ ∈ Γ_C),
       let S_γ : Finset (Fin (2 ^ 18)) := (F.mark γ (hΓ_sub hγ)).bad.support
-      178373 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
+      178363 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
     intro γ hγ
     refine ⟨(F.mark γ (hΓ_sub hγ)).bad.agreement, fun i hi => ?_⟩
     dsimp only [liftPoly, nodeL, wordL]
     rw [Polynomial.eval_map_apply, (F.mark γ (hΓ_sub hγ)).scalar_hits i hi]
-  have hkT : k_deg < 178373 := by dsimp only [k_deg]; omega
-  have hpos_gap : 0 < 2 ^ 18 + k_deg - 2 * 178373 := by dsimp only [k_deg]; omega
-  obtain ⟨B, hBranchA | hBranchB⟩ :=
-    shifted_basis_dichotomy (n := 2 ^ 18) (k := k_deg) (T := 178373) hnode_inj wordL hkT hpos_gap
-  ·
-    obtain ⟨_, hunique⟩ := hBranchA
-    have hcard_le1 : Γ_C.card ≤ 1 := Finset.card_le_one.mpr fun γ₁ hγ₁ γ₂ hγ₂ => by
-      obtain ⟨hS₁, hm₁⟩ := hsL_match γ₁ hγ₁
-      obtain ⟨hS₂, hm₂⟩ := hsL_match γ₂ hγ₂
-      have hf_eq : liftPoly (F.scalar γ₁) = liftPoly (F.scalar γ₂) :=
-        hunique hS₁ hS₂ (hsL_deg γ₁ hγ₁) (hsL_deg γ₂ hγ₂) hm₁ hm₂
-      exact F.distinct (hΓ_sub hγ₁) (hΓ_sub hγ₂)
-        (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hf_eq)
-    rw [← ha_cast]
-    have hcard_q : (Γ_C.card : ℚ) ≤ (a : ℚ) := by exact_mod_cast (le_trans hcard_le1 ha_pos)
-    have ha_nn : (0 : ℚ) ≤ (a : ℚ) := Nat.cast_nonneg a
-    have h89 : (a : ℚ) ≤ (100 / 10 : ℚ) * (a : ℚ) := by linarith
-    have hmax : (100 / 10 : ℚ) * (a : ℚ) ≤ max (100 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) * (a : ℚ) :=
-      mul_le_mul_of_nonneg_right (le_max_left _ _) ha_nn
-    push_cast
-    exact le_trans hcard_q (le_trans h89 hmax)
-  ·
-    obtain ⟨_, _, _, hB_factor⟩ := hBranchB
-    have hdet : B.a.1 * B.b.2 - B.a.2 * B.b.1 ≠ 0 := B.det_ne_zero
-    let S_fin := shiftedMobileFinset hC B.a B.b
+  · obtain ⟨Q,hdet,hB_factor⟩ := short_frame (h:=M.overhead.toNat)
+      hnode_inj hC.chamber.2.1 hkeep M F hΓ_sub hsL_deg hsL_match
+    let S_fin := shiftedMobileFinset hC Q
     have hne_S : S_fin.Nonempty := shiftedMobileFinset_nonempty hC hdet
-    have h0_S : ∀ m ∈ S_fin, m ≠ 0 := fun _ hm => shiftedMobileFinset_ne_zero hC B.a B.b hm
+    have h0_S : ∀ m ∈ S_fin, m ≠ 0 := fun _ hm => shiftedMobileFinset_ne_zero hC Q hm
     have hmiss_bound := mobile4Cap_missing_lifts_bound keep M F hC Γ_C v_of hv_under hv_le hv_lt
     obtain ⟨hb0_nn, hG_le⟩ := shiftedMobile_Z_bound hC hdet
     let S_fin_sw : Finset (SwapK L (CurveK4 C hC)) := S_fin
@@ -251,51 +229,24 @@ lemma positive_different134 (keep : Keep)
         omega
       · rw [inter_poleDivX_single_horiz_eq_place_deg S hnoX (C_i γ) (C_pair γ).2,
           Equiv.apply_symm_apply, hdeg1]; rfl
-    have hlam_eq : (2 ^ 18 + k_deg - 2 * 178373) * (L0.1 - L0.2.1) + k_deg * L0.2.1 =
-        lamMode1 178373 k_deg L0 := rfl
     have hpoly_lift : ∀ γ ∈ Γ_rat, ∃ g : L[X],
         (∃ m₀ ∈ S_fin, ∃ hm₀ : m₀ ∈ (C_i γ).1, IsLocalRing.residue (C_i γ).1 ⟨m₀, hm₀⟩ ≠ 0) ∧
         (∀ m ∈ S_fin, ∃ (q : L[X]) (hmC : m ∈ (C_i γ).1) (hXC : Xk L (CurveK4 C hC) ∈ (C_i γ).1),
-          q.natDegree ≤ lamMode1 178373 k_deg L0 ∧
+          q.natDegree ≤ lamMode1 178363 k_deg L0 ∧
           IsLocalRing.residue (C_i γ).1 ⟨m, hmC⟩ =
             Polynomial.aeval (IsLocalRing.residue (C_i γ).1 ⟨Xk L (CurveK4 C hC), hXC⟩)
               (g * q)) := by
       intro γ hγ
       have hγC : γ ∈ Γ_C := (Finset.mem_filter.mp hγ).1
-      let sL : L[X] := liftPoly (F.scalar γ)
-      let S_γ : Finset (Fin (2 ^ 18)) := (F.mark γ (hΓ_sub hγC)).bad.support
-      obtain ⟨hS_card, hS_match⟩ := hsL_match γ hγC
-      let g : L[X] := (subVanishPoly nodeL S_γ) ^ (L0.1 - L0.2.1)
+      obtain ⟨g,factors⟩ := hB_factor γ hγC
       refine ⟨g, ?_, ?_⟩
-      ·
-        have hor : B.a.1 * sL + B.a.2 ≠ 0 ∨ B.b.1 * sL + B.b.2 ≠ 0 := by
-          by_contra hboth; push Not at hboth
-          apply hdet
-          calc B.a.1 * B.b.2 - B.a.2 * B.b.1
-              = B.a.1 * (B.b.1 * sL + B.b.2) - B.b.1 * (B.a.1 * sL + B.a.2) := by ring
-            _ = 0 := by rw [hboth.1, hboth.2]; ring
-        have hwit : ∃ (idx : ℕ × ℕ × ℕ × ℕ) (p : L[X]),
-            idx ∈ shiftedIndex L0.1 L0.2.1 L0.2.2.1 L0.2.2.2 ∧
-            p ≠ 0 ∧
-            MvPolynomial.aeval (selectedJet keep M F γ) (shiftedGen B.a B.b L0.1 L0.2.1 idx) =
-              algebraMap L[X] BaseField p := by
-          rcases hor with ha_ne | hb_ne
-          · refine ⟨(L0.1 - L0.2.1, 0, 0, 0), (B.a.1 * sL + B.a.2) ^ (L0.1 - L0.2.1),
-              mem_shiftedIndex.mpr ⟨le_rfl, by simp, by simp, by simp⟩,
-              pow_ne_zero _ ha_ne, ?_⟩
-            have hev := shiftedGen_aeval_jet B.a B.b L0.1 L0.2.1 (L0.1 - L0.2.1, 0, 0, 0) sL
-              (algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
-            rw [eval_shift_selected keep M F γ _ _ _ _ _ ⟨Or.inr rfl,Or.inr rfl⟩]
-            simpa [jetPoint, sL, hasse2] using hev
-          · refine ⟨(0, 0, 0, 0), (B.b.1 * sL + B.b.2) ^ (L0.1 - L0.2.1),
-              mem_shiftedIndex.mpr ⟨Nat.zero_le _, by simp, by simp, by simp⟩,
-              pow_ne_zero _ hb_ne, ?_⟩
-            have hev := shiftedGen_aeval_jet B.a B.b L0.1 L0.2.1 (0, 0, 0, 0) sL
-              (algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
-            rw [eval_shift_selected keep M F γ _ _ _ _ _ ⟨Or.inr rfl,Or.inr rfl⟩]
-            simpa [jetPoint, sL, hasse2] using hev
-        obtain ⟨idx, p, hidx, hp_ne, hev_eq⟩ := hwit
-        let P_idx : Poly4 := shiftedGen B.a B.b L0.1 L0.2.1 idx
+      · obtain ⟨P_idx,hidx,hp'⟩ := ShortFrame.exists_nonzero hdet (selectedJet keep M F γ)
+        obtain ⟨q,_,hev_eq⟩ := factors P_idx hidx
+        let p := g*q
+        have hp_ne : p ≠ 0 := by
+          intro h0
+          apply hp'
+          exact hev_eq.trans ((congrArg (algebraMap L[X] BaseField) h0).trans (map_zero _))
         let m₀ : CurveK4 C hC := CurveK4.fromPoly4 C hC P_idx
         have hm₀_ne : m₀ ≠ 0 := by
           intro h0
@@ -305,7 +256,7 @@ lemma positive_different134 (keep : Keep)
           rw [hev_eq] at hev0
           exact hp_ne ((map_eq_zero_iff _ (IsFractionRing.injective L[X] BaseField)).mp hev0)
         have hm₀_S : m₀ ∈ S_fin :=
-          Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ (Finset.mem_image_of_mem _ hidx), hm₀_ne⟩
+          Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hidx, hm₀_ne⟩
         have hx_le : Place.val (RatFunc L) (FiberX L (CurveK4 C hC))
             (horizPrimeDivEquivPlace S hnoX (C_pair γ)) (toFX L (CurveK4 C hC) m₀) ≤ 1 := by
           rw [Equiv.apply_symm_apply]; exact hv_le γ hγC P_idx
@@ -324,46 +275,29 @@ lemma positive_different134 (keep : Keep)
       ·
         intro m hm
         obtain ⟨P_idx, hP_poly, rfl⟩ := Finset.mem_image.mp (Finset.mem_filter.mp hm).1
-        obtain ⟨idx, hidx, rfl⟩ := Finset.mem_image.mp hP_poly
-        obtain ⟨hi, hrjl, _, _⟩ := mem_shiftedIndex.mp hidx
-        obtain ⟨q, hq_eq, hq_deg⟩ :=
-          hB_factor hS_card (hsL_deg γ hγC) hS_match hi hrjl
-        have hev_eq : MvPolynomial.aeval (selectedJet keep M F γ) (shiftedGen B.a B.b L0.1 L0.2.1 idx) =
-            algebraMap L[X] BaseField (g * q) := by
-          have hev := shiftedGen_aeval_jet B.a B.b L0.1 L0.2.1 idx sL
-            (algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
-          have hdim : (keep.first = true ∨ idx.2.2.1 = 0) ∧ (keep.second = true ∨ idx.2.2.2 = 0) := by
-            obtain ⟨_,hjl,_,hl⟩ := mem_shiftedIndex.mp hidx
-            exact ⟨hkeep.1.imp_right (fun h => by omega), hkeep.2.imp_right (fun h => by omega)⟩
-          rw [eval_shift_selected keep M F γ _ _ _ _ _ hdim]
-          change MvPolynomial.aeval ![algebraMap L[X] BaseField sL,
-            algebraMap L[X] BaseField sL.derivative,
-            algebraMap L[X] BaseField (Polynomial.hasseDeriv 2 sL),
-            algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ)))]
-              (shiftedGen B.a B.b L0.1 L0.2.1 idx) = _
-          rw [hev, hq_eq]
+        obtain ⟨q,hq_deg,hev_eq⟩ := factors P_idx hP_poly
         have hx_le : Place.val (RatFunc L) (FiberX L (CurveK4 C hC))
             (horizPrimeDivEquivPlace S hnoX (C_pair γ))
-            (toFX L (CurveK4 C hC) (CurveK4.fromPoly4 C hC (shiftedGen B.a B.b L0.1 L0.2.1 idx))) ≤ 1 := by
+            (toFX L (CurveK4 C hC) (CurveK4.fromPoly4 C hC P_idx)) ≤ 1 := by
           rw [Equiv.apply_symm_apply]
-          exact hv_le γ hγC (shiftedGen B.a B.b L0.1 L0.2.1 idx)
+          exact hv_le γ hγC P_idx
         have hx_lt : Place.val (RatFunc L) (FiberX L (CurveK4 C hC))
             (horizPrimeDivEquivPlace S hnoX (C_pair γ))
-            (toFX L (CurveK4 C hC) (CurveK4.fromPoly4 C hC (shiftedGen B.a B.b L0.1 L0.2.1 idx)) -
+            (toFX L (CurveK4 C hC) (CurveK4.fromPoly4 C hC P_idx) -
               algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
                 (algebraMap L[X] (RatFunc L) (g * q))) < 1 := by
           rw [Equiv.apply_symm_apply]
-          have h := hv_lt γ hγC (shiftedGen B.a B.b L0.1 L0.2.1 idx)
+          have h := hv_lt γ hγC P_idx
           rw [hev_eq, baseFieldEquivRatFunc_algebraMap] at h
           exact h
         obtain ⟨hmC, hXC, hres⟩ :=
           residue_eq_aeval_of_place_val_lt S hnoX (C_pair γ) _ (g * q) hx_le hx_lt
-        exact ⟨q, hmC, hXC, hlam_eq ▸ hq_deg, hres⟩
+        exact ⟨q, hmC, hXC, hq_deg, hres⟩
     have hp_pos : 0 < ringChar L := by rw [ringChar_L]; decide
-    have heps_char : 1000 * lamMode1 178373 k_deg L0 < 134 * ringChar L := by
+    have heps_char : 1000 * lamMode1 178363 k_deg L0 < 134 * ringChar L := by
       rw [ringChar_L]; exact lt_trans hC.eps_pos (by decide)
     have hcore := CoreMode1Hodge7014.Balanced.core_mode1_surface_bound hnoX hnoZ (CurveK4.tame_K0 C hC) hnef hAA hBB hAB_pos
-      hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178373 k_deg L0)
+      hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178363 k_deg L0)
       heps_char Γ_rat z_of C_i hz_inj hG_lift hpoly_lift Γ_miss.card hmiss_S
     rw [hcard_split, ringChar_L] at hcore
     rw [← ha_cast]
@@ -372,15 +306,15 @@ lemma positive_different134 (keep : Keep)
 theorem selected_jet134 (keep : Keep) :
   ∀ (M : Model) {Γ : Finset K}
     (F : Family M Γ),
-    0 ≤ M.overhead → M.overhead ≤ 5411 →
+    0 ≤ M.overhead → M.overhead ≤ 5433 →
     ∀ (L0 : Cap4) (C : Ideal Poly4),
       (Admissible keep L0) →
-      IsolatedCurve22J_7014 178373 (131071 + M.overhead.toNat) L0 C →
+      IsolatedCurve22J_7014 178363 (131071 + M.overhead.toNat) L0 C →
       ∀ (Γ_C : Finset K),
         Γ_C ⊆ Γ →
         (∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (selectedJet keep M F γ) f = 0) →
         ((10000 * Γ_C.card : ℕ) : ℚ) ≤
-          (Kcost134 178373 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0 := by
+          (Kcost134 178363 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0 := by
   intro M Γ F hoh_lo hoh_hi L0 C hkeep hC Γ_C hΓ_sub hΓ_vanish
   by_cases hΓ_empty : Γ_C = ∅
   · rw [hΓ_empty, Finset.card_empty, mul_zero, Nat.cast_zero]
@@ -415,7 +349,7 @@ theorem selected_jet134 (keep : Keep) :
         (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet keep M F γ) p))) < 1 :=
     fun γ hγ => by dsimp only [v_of]; rw [dite_eq_left hγ]; exact (hex_place γ hγ).choose_spec.2.2
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode1 178373 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode1 178363 k_deg L0 : ℚ)) / (134 * (p7000 : ℚ))
   have hdeg_nn : (0 : ℚ) ≤
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) := by
     have := one_le_deg_poleDiv4Cap hC
@@ -462,7 +396,7 @@ theorem selected_jet134 (keep : Keep) :
     · exact positive_different134 keep M F hoh_lo hoh_hi hC hkeep
         (lt_of_le_of_ne hG_nn (Ne.symm hG0)) Γ_C hΓ_sub hΓ_vanish v_of hv_under hv_le hv_lt
   rw [deg4Cap_eq_poleDiv4Cap_deg hC]
-  have hK := scaled_max_le_Kcost134 178373 k_deg L0 (hC.eps_pos.trans (by decide))
+  have hK := scaled_max_le_Kcost134 178363 k_deg L0 (hC.eps_pos.trans (by decide))
   calc ((10000 * Γ_C.card : ℕ) : ℚ)
       = (10000 : ℚ) * (Γ_C.card : ℚ) := by push_cast; ring
     _ ≤ (10000 : ℚ) * (max (100 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
@@ -471,7 +405,7 @@ theorem selected_jet134 (keep : Keep) :
     _ = ((10000 : ℚ) * max (100 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2)) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) :=
         (mul_assoc _ _ _).symm
-    _ ≤ (Kcost134 178373 k_deg L0 : ℚ) *
+    _ ≤ (Kcost134 178363 k_deg L0 : ℚ) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) :=
         mul_le_mul_of_nonneg_right hK hdeg_nn
 end

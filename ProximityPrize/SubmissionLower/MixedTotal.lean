@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.DoubleGuard
 import ProximityPrize.SubmissionLower.BevelGridTwo
 import ProximityPrize.SubmissionLower.BevelRate
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 

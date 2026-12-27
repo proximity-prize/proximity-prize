@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.Slateord7_6
 import ProximityPrize.SubmissionLower.Slateord7_19
 set_option linter.all false
+set_option Elab.async false
 
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
@@ -46,10 +47,10 @@ theorem JetData.wide_reduced [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74879) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : v₀ ≤ s) (hv : 21 ≤ v₀) (hs' : s ≤ 438)
+    (hmax : r.surface ≤ 74950) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 456)
     (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(w₀-3)+1 ≤ v₀) (hws : 33*v₀ ≤ 20*s+19)
-    (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 220) (hw' : w₀ ≤ 95) (hq : Prime U)
+    (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 229) (hw' : w₀ ≤ 98) (hq : Prime U)
     (hU : PolyBox k w₁ U) (hu' : w₁ ≤ 1100000000)
     {cut : Bool} (haux : ∃ V, V ∉ Ideal.span {U} ∧ V.totalDegree ≤ 7652 ∧ WeightCap Fin.val 3284 V ∧
       (cut → 175 ≤ v₀ ∧ 400 ≤ s ∧ V.totalDegree ≤ 253 ∧ WeightCap Fin.val 110 V) ∧
@@ -57,13 +58,13 @@ theorem JetData.wide_reduced [CharP E 2130706433]
     RateCap (B₀.chart E) (Ideal.span {U}) T j₀ (fun _ => 1) 2 ((Trace.fresh v₀ cut)/(l:ℚ)^2) := by
   obtain ⟨V,hV,hVd,hVw,hcut,hVk,hVz⟩ := haux
   have hc' := hr.bounds.2.2.2.1
-  have hc : r.c+1 ≤ 117200 := by have := hr.tight;omega
+  have hc : r.c+1 ≤ 117300 := by have := hr.tight;omega
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   obtain ⟨hcost,_,hend⟩ := Trace.wide_costs v₀ cut (l:=l) hc hmax hr.charges.2.2.1.le
   intro P hP hprime hdim
   let W₀ := incident P T j₀
   let C₀ := (r.c+1:ℚ)/l
-  let A₀ := C₀*(47500/l)
+  let A₀ := C₀*(49000/l)
   let M₀ := coeff (B₀.chart E) P 2
   have hm : 0 ≤ M₀ := coeff_nonneg hdim.le
   have hC : 0 ≤ C₀ := by unfold C₀;positivity
@@ -78,7 +79,7 @@ theorem JetData.wide_reduced [CharP E 2130706433]
     div_le_div_of_nonneg_right (Nat.cast_le.mpr (Nat.le_add_right _ _)) (by positivity)
   by_cases hh : Cap (load P W₀ j₀ (fun _ => 1)) 2 (A₀*M₀)
   · exact cap_mono hh (fun _ => le_rfl) (mul_le_mul_of_nonneg_right (hcost.trans hdir) hm)
-  have hh₀ : Heavy B₀ P W₀ j₀ s v₀ l C₀ 47500 :=
+  have hh₀ : Heavy B₀ P W₀ j₀ s v₀ l C₀ 49000 :=
     ⟨hprime,hdim,hz,he.pos,he.horizontal,he.vertical,hC,hcur,by simpa [A₀,M₀] using hh⟩
   obtain ⟨R,a,hf,hf',hder,hmem,hunk⟩ :=
     hh₀.full he hj.aligned (by omega) hu hi (by omega : b₀<2130706433) hbase
@@ -89,7 +90,7 @@ theorem JetData.wide_reduced [CharP E 2130706433]
   refine hcur.discard (d:=2) hC (by decide) le_rfl hprime hdim hunk (hf.allowed he hb hwt) ?_
   by_cases hex : Cap (load P S₀ j₀ (fun _ => 1)) 2 (A₀*M₀)
   · exact cap_mono hex (fun _ => le_rfl) (mul_le_mul_of_nonneg_right hcost hm)
-  have hh₁ : Heavy B₀ P S₀ j₀ s v₀ l C₀ 47500 :=
+  have hh₁ : Heavy B₀ P S₀ j₀ s v₀ l C₀ 49000 :=
     ⟨hprime,hdim,fun z hz' => hz z (hS hz'),he.pos,he.horizontal,he.vertical,hC,hcur.sub hS,
       by simpa [A₀,M₀] using hex⟩
   exact Trace.wide_trim (hj.sub hS (le_refl 3)) he hι hd' hchar hr hn hn' hmax hl h3 ha hs hv hs'

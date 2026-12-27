@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.Slateord7_22
 import ProximityPrize.SubmissionLower.SurfaceRank
 set_option linter.all false
+set_option Elab.async false
 
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
@@ -123,7 +124,7 @@ theorem Trace.wide_closed (h : Trace B₀ D T j₀ l s v₀ (Trace.pulse v₀))
   refine le_trans ?_ (mul_le_mul_of_nonneg_left hbase' (by positivity))
   rw [pow_one,div_mul_eq_mul_div,le_div_iff₀ (by positivity),hw]
   push_cast
-  have hx := mul_le_mul_of_nonneg_right (show (75054:ℚ) ≤ Trace.pulse v₀ by exact_mod_cast hpay)
+  have hx := mul_le_mul_of_nonneg_right (show (77250:ℚ) ≤ Trace.pulse v₀ by exact_mod_cast hpay)
     (show 0 ≤ L*(w:ℚ) by positivity)
   linarith only [hx,show 0 < L*(w:ℚ) by positivity]
 

@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionLower.LegacyPart068
 import ProximityPrize.SubmissionLower.LegacyPart170
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -16,8 +16,8 @@ open K1 (K)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
 open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap Support4Cap3 deg4Cap)
 abbrev n7014 : ℕ := 262144
-def lamMode1 (T k : ℕ) (L0 : Cap4) : ℕ :=
-  (n7014 + k - 2 * T) * (L0.1 - L0.2.1) + k * L0.2.1
+def lamMode1 (_T k : ℕ) (L0 : Cap4) : ℕ :=
+  (k-121358)*(L0.1-L0.2.1)+235368 + k*L0.2.1
 def Kcost1 (T k : ℕ) (L0 : Cap4) : ℕ :=
   let lam : ℕ := lamMode1 T k L0
   let D : ℕ := 129 * p7000
@@ -33,7 +33,7 @@ lemma scaled_max_le_Kcost1 (T k : ℕ) (L0 : Cap4)
   set lam := lamMode1 T k L0
   set D : ℕ := 129 * p7000
   set num : ℕ := D - 1000 * lam
-  have hnum_pos : 0 < num := by omega
+  have hnum_pos : 0 < num := Nat.sub_pos_of_lt heps
   have hD_pos : (0 : ℚ) < (D : ℚ) := by
     change (0 : ℚ) < ((129 * 2130706433 : ℕ) : ℚ)
     norm_num

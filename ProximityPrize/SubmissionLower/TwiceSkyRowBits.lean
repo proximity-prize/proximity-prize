@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.TwiceJointAlign
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
@@ -15,20 +16,35 @@ def deck (offsets data i : ℕ) :=
   let hi := entry 24 offsets (i+1)
   (data >>> lo) % (1 <<< (hi-lo))
 
-/-- Header counts and a table of exclusive ends and argument indices.
-Indices 0, 1 and 2 select the basic segment tests. -/
+/-- The data for each batch of twelve successive strips use a common
+start and bit width in each of the five fields. Strip ends are offsets
+from the smallest possible end. The checker verifies the decoded data. -/
 def blocks (p : ℕ) := p % 1024
-def stop (p i : ℕ) : ℕ := if i = 0 then 0 else (p >>> (30 + (i-1)*20)) % 1024 + 1
-def slotId (p i : ℕ) := (p >>> (40 + i*20)) % 1024
+def slab (p i : ℕ) := p >>> ((p >>> (10 + 16*(i/12))) % 65536)
+def stride (s : ℕ) := (s >>> 106) % 128
+def record (s i : ℕ) := s >>> (113 + stride s * (i%12))
+def size0 (s : ℕ) := (s >>> 10) % 32
+def size1 (s : ℕ) := (s >>> 18) % 32
+def size2 (s : ℕ) := (s >>> 48) % 32
+def size3 (s : ℕ) := (s >>> 80) % 32
+def size4 (s : ℕ) := (s >>> 101) % 32
+def stop (p i : ℕ) :=
+  if i = 0 then 0 else
+    let s := slab p (i-1)
+    i + s % 1024 + record s (i-1) % (1 <<< size0 s)
+def slotId (p i : ℕ) :=
+  let s := slab p i
+  (s >>> 15) % 8 + (record s i >>> size0 s) % (1 <<< size1 s)
 def tag (p i : ℕ) := min 3 (slotId p i)
 def arg (p i : ℕ) :=
-  let a := (p >>> 10) % 1024
-  let b := (p >>> 20) % 1024
-  let j := slotId p i - 3
-  let start := 30 + blocks p * 20
-  if j < a then 4*((p >>> (start + j*25)) % (1 <<< 25)) + 1
-  else if j < a+b then 4*((p >>> (start + a*25 + (j-a)*68)) % (1 <<< 68)) + 2
-  else 4*((p >>> (start + a*25 + b*68 + (j-a-b)*256)) % (1 <<< 256))
+  let s := slab p i
+  let y := record s i >>> (size0 s + size1 s)
+  let w := (s >>> 23) % (1 <<< 25) + y % (1 <<< size2 s)
+  if slotId p i = 3 then 4*w + 1 else
+    let z := y >>> size2 s
+    let a := (s >>> 53) % (1 <<< 27) + z % (1 <<< size3 s)
+    let k := (s >>> 85) % (1 <<< 16) + (z >>> size3 s) % (1 <<< size4 s)
+    4*(w + (a <<< 25) + (k <<< 52)) + 2
 
 def width (q : ℕ) := if q % 4 = 0 then (q >>> 2) % (1 <<< 32) else (q >>> 2) % (1 <<< 25)
 

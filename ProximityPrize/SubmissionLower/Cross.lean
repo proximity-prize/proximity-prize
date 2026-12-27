@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Sky032
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -228,7 +229,7 @@ theorem transverse_width (hc : c ≠ 0) (hpr : Primitive V)
       (liftSystem (Generic 2) (generic slots Ω) (multiple c V)) 3 r d)
     (p : LayerData fourSlots (rest orderS limits)
       (liftSystem (Generic 1) (generic slotsS Ω) (multiple c V)) 4 r e) :
-    4*ratio e 1 - 3*ratio d 1 = ((wt (seedF slots 1) f : ℚ)+1)/276800 := by
+    4*ratio e 1 - 3*ratio d 1 = ((wt (seedF slots 1) f : ℚ)+1)/277200 := by
   obtain ⟨a,ha,ha',haj,hai,_⟩ := LayerData.first_width (n:=1) alignBoth hc hpr hf ht q
   obtain ⟨b,hb,hb',hbj,hbi,hbs⟩ := LayerData.first_width (n:=2) alignS hc hpr hf ht p
   have ht₃ := unit3 (E:=threeSlots) (rest orderBoth limits) ha
@@ -236,7 +237,7 @@ theorem transverse_width (hc : c ≠ 0) (hpr : Primitive V)
   have hd : d 0 = spaceMass 3 (rest orderBoth limits) := q.volume
   have he : e 0 = spaceMass 4 (rest orderS limits) := p.volume
   have hi : orderS (.inl 0) = 1 := rfl
-  have hl : rest orderS limits 0 = 276799 := rfl
+  have hl : rest orderS limits 0 = 277199 := rfl
   rw [ha',haj,hai,← hd] at ht₃
   rw [hb',hbj,hbi,hbs 0,hi,hl,← he] at ht₄
   unfold Atlas71.Multi.normalized at ht₃ ht₄
@@ -257,7 +258,7 @@ variable {U V : System} {c f : R} {r : ℚ} {d e : ℕ → ℕ}
 theorem transverse_count (hc : c ≠ 0) [Module.Finite Ω V]
     (hf : f ∈ V) (ht : Attains slots V f)
     (hv : V ≤ boxSpace slots Ω 88021 28892 limits) :
-    finrank Ω (multiple c V) ≤ 3120000*(wt (seedF slots 1) f+1) *
+    finrank Ω (multiple c V) ≤ 3612000*(wt (seedF slots 1) f+1) *
       finrank (Generic 2) (liftSystem (Generic 2) (generic slots Ω) (multiple c V)) := by
   have h := alignBoth.rank MonomialOrder.lex ht.2
   rw [rank_multiple_eq hc,lift_multiple,
@@ -265,7 +266,7 @@ theorem transverse_count (hc : c ≠ 0) [Module.Finite Ω V]
   refine h.trans (Nat.mul_le_mul_right _ ?_)
   rw [Fin.prod_univ_two]
   change (wt (seedF slots 0) f+1)*(wt (seedF slots 1) f+1) ≤ _
-  have hs : wt (seedF slots 0) f ≤ 3119999 := ((box_mem slots).mp (hv hf)).2.2 0
+  have hs : wt (seedF slots 0) f ≤ 3611999 := ((box_mem slots).mp (hv hf)).2.2 0
   exact Nat.mul_le_mul_right _ (Nat.succ_le_succ hs)
 
 theorem transverse_rank
@@ -295,9 +296,9 @@ theorem transverse_rank
   have hc' := transverse_count hc hf ht hV
   rw [he] at hc'
   have hm := q.full_rank MonomialOrder.lex (alignBoth.box_le hv)
-  have ht' : wt (seedF slots 1) f ≤ 276799 := ((box_mem slots).mp (hV hf)).2.2 1
-  have hl : ((wt (seedF slots 1) f:ℚ)+1)/276800 ≤ 1 := by
-    have : (wt (seedF slots 1) f:ℚ) ≤ 276799 := by exact_mod_cast ht'
+  have ht' : wt (seedF slots 1) f ≤ 277199 := ((box_mem slots).mp (hV hf)).2.2 1
+  have hl : ((wt (seedF slots 1) f:ℚ)+1)/277200 ≤ 1 := by
+    have : (wt (seedF slots 1) f:ℚ) ≤ 277199 := by exact_mod_cast ht'
     linarith
   change r ≤ min 1 (4*ratio e 1 - 3*ratio d 1)*ratio d 3
   rw [hw,min_eq_right hl]

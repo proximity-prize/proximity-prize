@@ -1,6 +1,7 @@
 -- Adapted from Sky002 and Sky034 with shared residual bounds in the row hypotheses.
 import ProximityPrize.SubmissionLower.JointMotion
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -29,20 +30,20 @@ structure Bin.LinkedValid (b : Bin) (p : Parameters) (Q : ℚ) (ι κ : Type*) :
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     Motion.Linked κ p.g 3 L I w t N (rat 100000000 250000) (rat 100000000 p.gap)
       (rat 100000000 205000) Q →
-    Mass I w t (rat 100000000 250000) (rat 100000000 5411000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 5310000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.g p.U₀ p.U₁
       (b.table.moments 0) (b.table.moments 1)
   weakH : ∀ {I : Finset ι} {w t N : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     Motion.Linked κ p.h 4 L I w t N (rat 100000000 250000) (rat 100000000 p.gap)
       (rat 100000000 205000) Q →
-    Mass I w t (rat 100000000 250000) (rat 100000000 5411000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 5310000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.h p.forHeight.U₀ p.forHeight.U₁
       (b.table.moments 2) (b.table.moments 3)
   coarse : ∀ {I : Finset ι} {w t : ι → ℚ}
     {L : Layers (rat 100000000 p.mass)}, PayTable L 1024 100000000 b.X →
     CoarseSource L (rat 100000000 250000) (rat 100000000 p.gap) (p.G.E*p.G.V) I w t →
-    Mass I w t (rat 100000000 250000) (rat 100000000 5411000) →
+    Mass I w t (rat 100000000 250000) (rat 100000000 5310000) →
     Guard I w t 100000000 b.table.size b.table.right b.table.B p.forBoth.U₀ p.forBoth.U₁
       (b.table.moments 4) (b.table.moments 5)
 end Iris71.Certificate

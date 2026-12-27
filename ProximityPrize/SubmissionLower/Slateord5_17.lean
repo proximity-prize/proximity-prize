@@ -1,6 +1,7 @@
 -- SixSurface
 import ProximityPrize.SubmissionLower.LinearGraph
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -112,14 +113,14 @@ theorem linearSixSurface (hm : Model B₁ H b 6)
     (hx : Tile B₁ s 4) (hb : b-1≤s)
     (ht : I₀⊆family.labels) (hh : ∀ z∈I₀,eval (J z) H=0)
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0) :
-    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 1 (117200/(6:ℚ)) ∧
-    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 2 (117200^2/(6:ℚ)^2) := by
+    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 1 (117300/(6:ℚ)) ∧
+    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 2 (117300^2/(6:ℚ)^2) := by
   have h₁ := g.rates.bounds.2.2.2.1
   have h₂ := g.rates.bounds.2.2.2.2.2.2.2.2.2.1
   have hc := Coast.linearSixCurve (g.jets.sub ht (le_refl 3)) hm.law htop hx.speed hb hh he g.rates
     (by omega) (by omega)
-  have hy : (g.rate.c:ℚ)+1≤117200 := by exact_mod_cast g.rates.bounds.2.2.2.2.1
-  have hy' : (g.rate.c:ℚ)≤117200 := by linarith
+  have hy : (g.rate.c:ℚ)+1≤117300 := by exact_mod_cast g.rates.bounds.2.2.2.2.1
+  have hy' : (g.rate.c:ℚ)≤117300 := by linarith
   constructor
   · exact hc.mono (div_le_div_of_nonneg_right hy' (by positivity))
   refine (hc.surface (by omega) hx.speed.pos).mono ?_
@@ -131,7 +132,7 @@ theorem linearSixSurface (hm : Model B₁ H b 6)
 theorem linearSixScene (h : Full family J H b 6 I₀) (g : Concrete k₀ family J)
     (htop : Clipped.endWeight H ≤ 1) (hx : Tile B₁ s 4) (hb : b-1≤s)
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0) :
-    B₁.Scene H I₀ J (fun _ => 1) ((117200:ℚ)^2/(6:ℚ)^2) (117200/(6:ℚ)) := by
+    B₁.Scene H I₀ J (fun _ => 1) ((117300:ℚ)^2/(6:ℚ)^2) (117300/(6:ℚ)) := by
   have h₁ : ∀ z∈I₀,H∈thick (J z) 1 := fun z hz => by
     rw [thick_one,aeval_eq_eval];exact h.vanishes z hz
   have h₂ : 0<∑ _z∈I₀,(1:ℕ) := by simpa using card_pos.mpr h.nonempty

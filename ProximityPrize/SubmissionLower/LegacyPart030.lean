@@ -17,12 +17,12 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.Ring.Equiv
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 
 section GroupLegacyPart006
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -639,7 +639,7 @@ end GroupLegacyPart006
 section GroupLegacyPart007
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1132,7 +1132,7 @@ end GroupLegacyPart007
 section GroupLegacyPart008
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1192,7 +1192,7 @@ end GroupLegacyPart008
 section GroupLegacyPart009
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1236,7 +1236,7 @@ end GroupLegacyPart009
 section GroupLegacyPart010
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1268,7 +1268,7 @@ end GroupLegacyPart010
 section GroupLegacyPart011
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1337,7 +1337,7 @@ end GroupLegacyPart011
 section GroupLegacyPart012
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1359,7 +1359,7 @@ end GroupLegacyPart012
 section GroupLegacyPart013
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1394,7 +1394,7 @@ end GroupLegacyPart013
 section GroupLegacyPart014
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1480,7 +1480,7 @@ end GroupLegacyPart014
 section GroupLegacyPart015
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1569,7 +1569,7 @@ end GroupLegacyPart015
 section GroupLegacyPart016
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1592,7 +1592,7 @@ end GroupLegacyPart016
 section GroupLegacyPart017
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1650,7 +1650,7 @@ end GroupLegacyPart017
 section GroupLegacyPart018
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1742,7 +1742,7 @@ end GroupLegacyPart018
 section GroupLegacyPart019
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1825,7 +1825,7 @@ end GroupLegacyPart019
 section GroupLegacyPart020
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -1926,7 +1926,7 @@ end GroupLegacyPart020
 section GroupLegacyPart021
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -2027,7 +2027,7 @@ end GroupLegacyPart021
 section GroupLegacyPart022
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -2113,7 +2113,7 @@ end GroupLegacyPart022
 section GroupLegacyPart023
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -2186,7 +2186,7 @@ end GroupLegacyPart023
 section GroupLegacyPart024
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -2265,7 +2265,7 @@ end GroupLegacyPart024
 section GroupLegacyPart025
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -2339,7 +2339,7 @@ end GroupLegacyPart025
 section GroupLegacyPart026
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -2384,7 +2384,7 @@ end GroupLegacyPart026
 section GroupLegacyPart027
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -2453,7 +2453,7 @@ end GroupLegacyPart027
 section GroupLegacyPart028
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -2532,7 +2532,7 @@ end GroupLegacyPart028
 section GroupLegacyPart029
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -2578,7 +2578,7 @@ end GroupLegacyPart029
 section GroupLegacyPart030
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false

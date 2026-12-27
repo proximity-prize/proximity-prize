@@ -1,6 +1,7 @@
 -- PairPrefix
 import ProximityPrize.SubmissionLower.HingeFast
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 
@@ -243,7 +244,7 @@ open Tests
 def plainGross (b u a w : ℕ) : ℕ :=
   let s := horizontal b u
   let t := vertical u
-  117200 ^ 2 * t * ((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
+  117300 ^ 2 * t * ((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
 
 def plainBill (b u a w : ℕ) : ℕ := (plainGross b u a w + 35999999)/36000000
 
@@ -275,18 +276,18 @@ def plainDrift (b u l : ℕ) := l*plainBillRate b u
 
 structure plainOffer (b u a w l e p : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 971*k<y
-  cap : y≤971*l
+  above : 979*k<y
+  cap : y≤979*l
   gain : Cut p (plainBoth b u a w l) (plainDrift b u l)
-    (971*plainBoth b u a w l*47311) (k+1) (y-971*k) y (y/971)
+    (979*plainBoth b u a w l*47292) (k+1) (y-979*k) y (y/979)
   bend : Cut p (plainBoth b u a w l) (plainDrift b u l)
-    (971*plainBoth b u a w l*hazard u) (k+1) (y-971*k) e (y/971)
+    (979*plainBoth b u a w l*hazard u) (k+1) (y-979*k) e (y/979)
 def plainNodeTest (b u a w l e p k y : ℕ) :=
   let m := plainBoth b u a w l
   let n := plainDrift b u l
-  decide (971*k<y ∧ y≤971*l) &&
-    cutTest p m n (971*m*47311) (k+1) (y-971*k) y y &&
-    cutTest p m n (971*m*hazard u) (k+1) (y-971*k) e y
+  decide (979*k<y ∧ y≤979*l) &&
+    cutTest p m n (979*m*47292) (k+1) (y-979*k) y y &&
+    cutTest p m n (979*m*hazard u) (k+1) (y-979*k) e y
 
 theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
     plainOffer b u a w l e p k j := by
@@ -299,16 +300,16 @@ theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
   exact ⟨Nat.cast_nonneg _,by exact_mod_cast ha,by exact_mod_cast hb,hx,hy⟩
 
 theorem plainOffer.slope {y : ℚ} (he : 0<e) (h : plainOffer b u a w l e p k y) :
-    ∃ κ μ τ : ℚ,47311≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 971=κ*μ ∧
+    ∃ κ μ τ : ℚ,47292≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 979=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47311 ((hazard u:ℚ)*y/e)
-  have hk : 47311≤κ := le_max_left ..
+  let κ : ℚ := max 47292 ((hazard u:ℚ)*y/e)
+  have hk : 47292≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,971/κ,y/971,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,979/κ,y/979,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
   · field_simp
   · field_simp

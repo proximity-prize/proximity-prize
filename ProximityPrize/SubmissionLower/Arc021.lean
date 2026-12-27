@@ -4,10 +4,10 @@ import ProximityPrize.SubmissionLower.Arc020
 import Mathlib.Algebra.Polynomial.Homogenize
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterAltitude71 -/
@@ -133,9 +133,9 @@ theorem index_factor (hr : R ≠ 0) (h : H ∣ R) : index H ≤ index R := by
 structure Seed (f : Family) (y : K → Coord → E)
     (R : MvPolynomial Coord (Polynomial k)) : Prop where
   ne : R ≠ 0
-  degree : R.totalDegree ≤ 220
-  order : index R ≤ 95
-  height : altitude 132038 R < 163*178373
+  degree : R.totalDegree ≤ 229
+  order : index R ≤ 98
+  height : altitude 132050 R < 170*178363
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
   count : 250500000000000000 = f.labels.card
 
@@ -156,16 +156,16 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 132038 H < 163*178373 :=
+theorem short_height (hr : Seed f y R) : altitude 132050 H < 170*178363 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (163*178373) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (170*178363) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
-theorem degree (hr : Seed f y R) : H.totalDegree ≤ 220 :=
+theorem degree (hr : Seed f y R) : H.totalDegree ≤ 229 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
-theorem bound (hr : Seed f y R) : index H ≤ 95 :=
+theorem bound (hr : Seed f y R) : index H ≤ 98 :=
   (index_factor hr.ne h.divides).trans hr.order
 
 theorem short (hr : Seed f y R) : ShortEq k (toE H) :=

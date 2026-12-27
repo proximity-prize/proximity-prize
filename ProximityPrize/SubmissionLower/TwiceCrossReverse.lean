@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.TwiceCrossSurvey
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
@@ -22,7 +23,7 @@ theorem reverse_width (hc : c ≠ 0) (hpr : Primitive V)
       (liftSystem (Generic 1) (generic slotsT Ω) (multiple c V)) 4 r d)
     (p : LayerData fourSlots (rest orderS limits)
       (liftSystem (Generic 1) (generic slotsS Ω) (multiple c V)) 4 r e) :
-    ((wt (seedF slots 1) f : ℚ)+1)/276800 ≤ min 1 (1+4*ratio e 1-4*ratio d 1) := by
+    ((wt (seedF slots 1) f : ℚ)+1)/277200 ≤ min 1 (1+4*ratio e 1-4*ratio d 1) := by
   obtain ⟨a,ha,ha',haj,hai,has⟩ := LayerData.first_width (n:=2) alignT hc hpr hf ht q
   obtain ⟨b,hb,hb',hbj,hbi,hbs⟩ := LayerData.first_width (n:=2) alignS hc hpr hf ht p
   have ht₃ := unit4 (E:=fourSlots) (rest orderT limits) ha
@@ -30,19 +31,19 @@ theorem reverse_width (hc : c ≠ 0) (hpr : Primitive V)
   have hd : d 0 = spaceMass 4 (rest orderT limits) := q.volume
   have he : e 0 = spaceMass 4 (rest orderS limits) := p.volume
   have hi : orderS (.inl 0) = 1 := rfl
-  have hl : rest orderS limits 0 = 276799 := rfl
+  have hl : rest orderS limits 0 = 277199 := rfl
   have hi' : orderT (.inl 0) = 0 := rfl
-  have hl' : rest orderT limits 0 = 3119999 := rfl
+  have hl' : rest orderT limits 0 = 3611999 := rfl
   rw [ha',haj,hai,has 0,hi',hl',← hd] at ht₃
   rw [hb',hbj,hbi,hbs 0,hi,hl,← he] at ht₄
   unfold Atlas71.Multi.normalized at ht₃ ht₄
   unfold ratio
   push_cast at ht₃ ht₄
   rw [mul_div_right_comm] at ht₃ ht₄
-  have h₀ : (wt (seedF slots 0) f:ℚ) ≤ 3119999 := by
-    exact_mod_cast (show wt (seedF slots 0) f ≤ 3119999 from ((box_mem slots).mp (hv hf)).2.2 0)
-  have h₁ : (wt (seedF slots 1) f:ℚ) ≤ 276799 := by
-    exact_mod_cast (show wt (seedF slots 1) f ≤ 276799 from ((box_mem slots).mp (hv hf)).2.2 1)
+  have h₀ : (wt (seedF slots 0) f:ℚ) ≤ 3611999 := by
+    exact_mod_cast (show wt (seedF slots 0) f ≤ 3611999 from ((box_mem slots).mp (hv hf)).2.2 0)
+  have h₁ : (wt (seedF slots 1) f:ℚ) ≤ 277199 := by
+    exact_mod_cast (show wt (seedF slots 1) f ≤ 277199 from ((box_mem slots).mp (hv hf)).2.2 1)
   exact le_min (by linarith only [h₁]) (by linarith only [ht₃,ht₄,h₀])
 
 theorem reverse_rank
@@ -81,7 +82,7 @@ theorem reverse_rank
   change r ≤ min 1 (1+4*ratio e 1 - 4*ratio d 1)*ratio d 4
   refine hr.trans (le_trans ?_ (mul_le_mul hw hm (by positivity) (le_trans (by positivity) hw)))
   have hh := Nat.cast_le (α:=ℚ) |>.mpr hc'
-  have hl' : rest orderT limits 0 = 3119999 := rfl
+  have hl' : rest orderT limits 0 = 3611999 := rfl
   rw [Fin.prod_univ_one,hl']
   norm_num [Fin.prod_univ_two,limits] at hh ⊢
   linarith only [hh]

@@ -2,10 +2,11 @@
 import ProximityPrize.SubmissionLower.TwiceSky051
 import ProximityPrize.SubmissionLower.TwiceNorth055
 set_option linter.all false
+set_option Elab.async false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisSlopeSmall -/
@@ -24,17 +25,17 @@ def QuarticPrice : Prop :=
   ∀ {r : I → K} {g : Decoders} {t : Finset K} {B V : Polynomial K} {F : Decoders}
     {a : ℕ} {w : K} {Γ : Finset K} {H : Law} {b : ℕ},
   Input r g t B V F a w → Γ ⊆ t → Irreducible H → jetDegree H = 4 →
-  degreeOf 1 H = 1 → degreeOf 2 H ≤ 400000 → 0 < degreeOf 3 H → degreeOf 3 H ≤ b →
-  b ≤ 30 → Counts g Γ H → Γ.card ≤ 340000*(p7000*b+(degreeOf 2 H+100))
+  degreeOf 1 H = 1 → degreeOf 2 H ≤ 450000 → 0 < degreeOf 3 H → degreeOf 3 H ≤ b →
+  b ≤ 30 → Counts g Γ H → Γ.card ≤ 342500*(p7000*b+(degreeOf 2 H+100))
 theorem cubic (r : Radial.ValuePrice) (p : Packet g s t h) (hh : Tuning c h) (ht : Γ ⊆ t)
     (q : PlaneLaw P F d) (hy : planeY F = 1) (hx : planeX F ≤ 3)
-    (ha : planeA F ≤ 400000) (hb : planeB F ≤ b) (hu : b ≤ 30) (hf : On g s P Γ) :
-    Γ.card ≤ 9650*(p7000*max b 20+400010) := by
+    (ha : planeA F ≤ 450000) (hb : planeB F ≤ b) (hu : b ≤ 30) (hf : On g s P Γ) :
+    Γ.card ≤ 9650*(p7000*max b 20+450010) := by
   rcases first_order r p hh ht q hy (hx.trans (by decide)) ha (hb.trans hu) hf with h|⟨G,l⟩
-  · exact h.trans ((show 15000000000000 ≤ 9650*(p7000*20+400010) by decide).trans
+  · exact h.trans ((show 15000000000000 ≤ 9650*(p7000*20+450010) by decide).trans
       (Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.mul_le_mul_left _ (le_max_right ..)) _)))
   obtain ⟨_,_,_,_,_,u,_⟩ := p.input hh.low hh.high
-  refine u.general_cubic ht ((show 42614129160 ≤ p7000*20+400010 by decide).trans
+  refine u.general_cubic ht ((show 42614129160 ≤ p7000*20+450010 by decide).trans
     (Nat.add_le_add_right (Nat.mul_le_mul_left _ (le_max_right ..)) _)) l.irred.ne_zero
     (l.first.trans_lt (ha.trans_lt (by decide))) (l.width.trans_le hx) (l.slope.trans hy).le
     ?_ l.samples
@@ -43,9 +44,9 @@ theorem cubic (r : Radial.ValuePrice) (p : Packet g s t h) (hh : Tuning c h) (ht
   omega
 theorem wide_quartic (r : Radial.ValuePrice) (v : QuarticPrice) (p : Packet g s t h)
     (hh : Tuning c h) (ht : Γ ⊆ t) (q : PlaneLaw P F d)
-    (hy : planeY F = 1) (hx : planeX F = 4) (ha : planeA F ≤ 400000)
+    (hy : planeY F = 1) (hx : planeX F = 4) (ha : planeA F ≤ 450000)
     (hl : 1 ≤ planeB F) (hb : planeB F ≤ b) (hu : b ≤ 30) (hf : On g s P Γ) :
-    Γ.card ≤ 340000*(p7000*b+(planeA F+100)) := by
+    Γ.card ≤ 342500*(p7000*b+(planeA F+100)) := by
   rcases first_order r p hh ht q hy (hx.trans_le (by decide)) (ha.trans (by decide))
       (hb.trans hu) hf with h|⟨G,l⟩
   · unfold p7000
@@ -58,7 +59,7 @@ theorem quartic (r : Radial.ValuePrice) (v : QuarticPrice) (p : Packet g s t h)
     (hh : Tuning c h) (ht : Γ ⊆ t) (q : PlaneLaw P F d)
     (hy : planeY F = 1) (hx : planeX F = 4) (ha : planeA F ≤ 30000)
     (hl : 1 ≤ planeB F) (hb : planeB F ≤ b) (hu : b ≤ 30) (hf : On g s P Γ) :
-    Γ.card ≤ 340000*(p7000*b+30100) := by
+    Γ.card ≤ 342500*(p7000*b+30100) := by
   have hh := wide_quartic r v p hh ht q hy hx (ha.trans (by decide)) hl hb hu hf
   exact hh.trans (Nat.mul_le_mul_left _ (Nat.add_le_add_left (by omega) _))
 end Iris71.Geo.Slope
@@ -93,10 +94,10 @@ theorem PlaneLaw.linked_ratio (p : PlaneLaw P F d) (hp : Parent P false) :
   rw [←mul_assoc,←mul_assoc (d:ℚ) (planeB F:ℚ),h₁,h₂,q.degreeI_eq,q.degreeJ_eq]
   ring
 theorem Host.low_cap (q : Host c E P false z g s t Γ h I D sh cv)
-    (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d) : planeA F ≤ 400000 := by
+    (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d) : planeA F ≤ 450000 := by
   have h₁ := (q.scalar_support le_rfl hv p).2.1
   exact_mod_cast (h₁.trans (mul_le_mul_of_nonneg_left q.grades.J (by norm_num))).trans
-    (show (259:ℚ)*1500 ≤ 400000 by norm_num)
+    (show (300:ℚ)*1500 ≤ 450000 by norm_num)
 end Iris71.Geo
 end
 end
@@ -120,7 +121,7 @@ theorem Host.low_samples (q : Host c E P false z g s t Γ h I D sh cv)
     (hs : planeB F ≤ 20) (hm : planeX F = 4 → planeB F ≤ 5)
     (hd : z.N*Census.scale + debit z ≤ Γ.card)
     (r : Radial.ValuePrice) (v : Slope.QuarticPrice) :
-    z.N ≤ val 362221118 := by
+    z.N ≤ val 364898893 := by
   by_cases hu : planeX F = 4
   · have hh := Slope.wide_quartic r v q.packet q.tuning q.sample p hy hu (q.low_cap hv p)
       hb (hm hu) (by decide) q.labels
@@ -132,8 +133,10 @@ theorem Host.low_samples (q : Host c E P false z g s t Γ h I D sh cv)
     have hq := debit_linear q.charged
     norm_num [Census.scale,p7000] at hc
     norm_num [val,unit,Certificate.rat]
-    linarith only [hc,hj,hg,hh',hj',hq]
-  have hh : Γ.card ≤ 3622211180000000 :=
+    have ha := Nat.cast_le (α:=ℚ) |>.mpr (q.low_cap hv p)
+    have ha' : (planeA F : ℚ) ≤ 450000 := by exact_mod_cast q.low_cap hv p
+    linarith only [hc,ha',hg,hh',hj',hq]
+  have hh : Γ.card ≤ 3648988930000000 :=
     (Slope.cubic r q.packet q.tuning q.sample p hy (by omega) (q.low_cap hv p)
       hs (by decide) q.labels).trans (by decide)
   have hv' := q.number.trans (Nat.cast_le (α:=ℚ) |>.mpr hh)
@@ -216,7 +219,7 @@ theorem exact_eval (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x H
   simp only [turn,den,force,map_sub,map_mul,map_pow]
   linear_combination eval x (pderiv 0 H)*eval x (pderiv 0 F)*he
 theorem correct (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x H = 0)
-    (hy : x 0 = ι y) (hb : eval x (den H) ≠ 0) (hi : i ≤ 136482) :
+    (hy : x 0 = ι y) (hb : eval x (den H) ≠ 0) (hi : i ≤ 136504) :
     eval x (num H i) = eval x (den H) ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x (loss H) = dX (eval x (den H)) := by
     apply mul_left_cancel₀ hb

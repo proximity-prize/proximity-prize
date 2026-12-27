@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionLower.Sky022
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasReverse71 -/
@@ -1138,7 +1138,7 @@ theorem Reading.payment (q : Reading C D) (hp : C.IsPrime) (hd : dim C = 2) (hi 
   rw [show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]]
   exact q.payment_at (Or.inl rfl) hp hd hi hH hn hg pk ht hΓ hL hu
 def cartDegree (η τ : ℚ) := (η+2)/(τ-val 250000)
-theorem cartesian_size (hη : η ≤ E₁) (hτ : val 900000 < τ) :
+theorem cartesian_size (hη : η ≤ E₁) (hτ : val 820000 < τ) :
     101/100*cartDegree η τ ≤ 3252 := by
   have hp : 0 < τ-val 250000 := by
     norm_num [val,Certificate.rat,unit] at hτ ⊢
@@ -1150,7 +1150,7 @@ theorem cartesian_size (hη : η ≤ E₁) (hτ : val 900000 < τ) :
 theorem Surface.cartesian (s : Surface C) (q : Reading C (cartDegree η τ))
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G b C Γ) (pk : Packet G b t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72936) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
+    (hL : P.L ≤ 72936) (hη : η ≤ E₁) (hτ : val 820000 < τ) :
     (surfaceSheet C s.size.le Γ.card).Cartesian P η τ :=
   by
     refine ⟨q.payment s.prime s.size s.seeds hH hn hg pk ht hΓ hL (cartesian_size hη hτ),?_⟩
