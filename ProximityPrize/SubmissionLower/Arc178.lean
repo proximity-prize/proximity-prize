@@ -34,7 +34,7 @@ namespace Family
 variable (f : Family) {z y : K}
 
 theorem fits (hz : z ∈ f.labels) :
-    Fit 132056 215818 (f.g z*f.missLoc z) (f.missLoc z) := by
+    Fit 132044 215815 (f.g z*f.missLoc z) (f.missLoc z) := by
   have h := f.miss_degree hz
   refine ⟨natDegree_mul_le.trans ?_, .inr (by omega)⟩
   have := f.degree hz
@@ -51,20 +51,20 @@ theorem independent (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) 
   exact mul_ne_zero (mul_ne_zero (sub_ne_zero.mpr (f.distinct hz hy hne)) (f.miss_ne z))
     (f.miss_ne y)
 
-structure Basis extends Duo P1.node f.r univ 132056 where
+structure Basis extends Duo P1.node f.r univ 132044 where
   d : ℕ
-  leftSize : a + d = 197100
-  rightSize : b = 197100 + d
-  range : d ≤ 18718
+  leftSize : a + d = 197094
+  rightSize : b = 197094 + d
+  range : d ≤ 18721
 
 theorem basis : Nonempty f.Basis := by
-  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ 132056
+  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ 132044
   obtain ⟨z,hz,y,hy,hne⟩ := f.pair
   have bound := b.bound P1.node.injective (f.fits_matches z) (f.fits hz)
     (f.fits_matches y) (f.fits hy) (f.independent hz hy hne)
   have ht := b.sum
   rw [card_univ, IRSProfile.card_index] at ht
-  exact ⟨⟨b,b.b-197100,by omega,by omega, by omega⟩⟩
+  exact ⟨⟨b,b.b-197094,by omega,by omega, by omega⟩⟩
 
 theorem one_simple_root {i : I} (hi : i ∈ f.misses z) :
     ¬ (Polynomial.X-C (P1.node i))*(Polynomial.X-C (P1.node i)) ∣ f.missLoc z := by
@@ -95,8 +95,8 @@ variable {f : Family} (b : f.Basis) {z : K}
 structure Locator (z : K) where
   L : Polynomial K
   M : Polynomial K
-  smallL : Small b.a 215818 L
-  smallM : Small b.b 215818 M
+  smallL : Small b.a 215815 L
+  smallM : Small b.b 215815 M
   numerator : f.g z * f.missLoc z = L*b.P + M*b.R
   denominator : f.missLoc z = L*b.Q + M*b.S
 
@@ -198,14 +198,14 @@ theorem splitR : b.R - f.g z * b.S = f.hitLoc z * (-l.L) := by
   rw [← mul_assoc,f.cover,← b.det]
   linear_combination b.R * l.denominator - b.S * l.numerator
 
-theorem heightM : l.M.natDegree + b.d ≤ 18718 := by
+theorem heightM : l.M.natDegree + b.d ≤ 18721 := by
   have := b.rightSize
   rcases l.smallM with h|h
   · rw [h,natDegree_zero,zero_add]
     exact b.range
   omega
 
-theorem heightL : l.L.natDegree ≤ 18718 + b.d := by
+theorem heightL : l.L.natDegree ≤ 18721 + b.d := by
   have := b.leftSize
   rcases l.smallL with h|h
   · rw [h,natDegree_zero]

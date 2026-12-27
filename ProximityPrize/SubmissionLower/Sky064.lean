@@ -177,7 +177,7 @@ theorem Fast.others (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Schedu
   linarith only [h₁,h₄]
 theorem Survey.extra3_sum (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hl : ∀ P ∈ I₀, Fast N C p P) :
-    (∑ P ∈ I₀, extra3 P) ≤ 86/100*Census.scale := by
+    (∑ P ∈ I₀, extra3 P) ≤ 859/1000*Census.scale := by
   let b : Ideal R → ℕ := fun i => if OneLight i then 1 else 0
   have hn (i : Ideal R) (_ : i ∈ I₀) : 3+b i ≤ 5 := by unfold b; split <;> decide
   have hp (i : Ideal R) (hi : i ∈ I₀) : Nonempty (Probe N whole i 5 (normal5 (b i) G C 3)) := by
@@ -185,7 +185,7 @@ theorem Survey.extra3_sum (ss : Survey N G C E p tab) (sd : Schedule p c E)
     split
     · exact (hl i hi).advance_one ss.weights (by assumption)
     exact (hl i hi).advance_raw ss.weights
-  let y : ℚ := (86/100*Census.scale)/(2570/1000)
+  let y : ℚ := (859/1000*Census.scale)/(2566/1000)
   have hm := mul_le_mul_of_nonneg_left (ss.fast_price sd b hn hl hp)
     (show 0 ≤ y by norm_num [y,Census.scale])
   rw [mul_sum] at hm
@@ -263,7 +263,7 @@ theorem Late.line_others (hl : Late N C P 1 middle) (ss : Survey N G C E p tab)
   have hd := le_antisymm ((jet_dimension hl.prime).1.trans hl.dimP.le) hv'
   have hu := jet_cost hl.prime hn (hl.dimP.trans hd.symm)
   rw [hl.dimP] at hu
-  have h₂ : area5 P 1 ≤ 3388000000000 := by
+  have h₂ : area5 P 1 ≤ 2733766066266 := by
     simpa using ss.late_lines (M:=id) (U₀:={P}) sd Function.injective_id.injOn (by simpa using hl)
   norm_num [p7000] at hu
   have hc := jet_count pk ht.high hs hl.prime hd hz (by linarith only [hu,h₂])
@@ -539,7 +539,7 @@ theorem side_pressure (ss : Survey N G C E p tab) (sd : Schedule p c E)
 theorem side_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hf : Focus N l₀.π fourSlots (rest l₀.o limits) (unitC C) 4 tab)
     (hs : ∀ i ∈ I₀, Side N C p l₀ i) :
-    (∑ i ∈ I₀, edgeCost l₀.u i 1) ≤ (7995/200)*(4*l₀.β*Dual.V*Dual.E₁^2)/(middle-start) := by
+    (∑ i ∈ I₀, edgeCost l₀.u i 1) ≤ (8342/200)*(4*l₀.β*Dual.V*Dual.E₁^2)/(middle-start) := by
   have hh := sd.cap (side_pressure ss sd hf hs)
   simp only [sideRent,sideCost,←mul_sum,←sum_div,← mul_div_assoc] at hh
   have hu := (div_le_iff₀ (mul_pos (mul_pos (mul_pos (by norm_num) l₀.β_pos) Dual.V_pos)
@@ -551,21 +551,21 @@ theorem side_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (mul_pos (mul_pos (by norm_num) l₀.β_pos) Dual.V_pos).le) (by norm_num))
 theorem side_first (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hs : ∀ i ∈ I₀, Side N C p firstPane i) :
-    (∑ i ∈ I₀, edgeCost S i 1) ≤ 2900000 :=
+    (∑ i ∈ I₀, edgeCost S i 1) ≤ 2813875 :=
   (side_total (l₀:=firstPane) ss sd ss.left hs).trans (by
-    change (7995/200)*(4*Dual.B*Dual.V*Dual.E₁^2)/(middle-start) ≤ _
+    change (8342/200)*(4*Dual.B*Dual.V*Dual.E₁^2)/(middle-start) ≤ _
     norm_num [Dual.B,Dual.E₁,Dual.V,middle,start,Dual.val,Dual.unit,Certificate.rat])
 theorem side_second (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hs : ∀ i ∈ I₀, Side N C p secondPane i) :
-    (∑ i ∈ I₀, edgeCost T i 1) ≤ 32875000 :=
+    (∑ i ∈ I₀, edgeCost T i 1) ≤ 31717083 :=
   (side_total (l₀:=secondPane) ss sd ss.right hs).trans (by
-    change (7995/200)*(4*Dual.A*Dual.V*Dual.E₁^2)/(middle-start) ≤ _
+    change (8342/200)*(4*Dual.A*Dual.V*Dual.E₁^2)/(middle-start) ≤ _
     norm_num [Dual.A,Dual.E₁,Dual.V,middle,start,Dual.val,Dual.unit,Certificate.rat])
 theorem side_main (ss : Survey N G C E p tab) (sd : Schedule p c E) (hd : dim P = 2) :
-    13500000000 * edgeCost S P 1 ≤ sideRent firstPane E P * Census.scale := by
+    14822978231 * edgeCost S P 1 ≤ sideRent firstPane E P * Census.scale := by
   have h₀ := edge_nn (d:=1) S_good hd
   have he := pow_le_pow_left₀ ss.scale.large.le sd.high 2
-  have h₁ : 13500000000*(4*Dual.B*Dual.V*E^2) ≤ (middle-start)*Census.scale := by
+  have h₁ : 14822978231*(4*Dual.B*Dual.V*E^2) ≤ (middle-start)*Census.scale := by
     norm_num [Census.scale,middle,start,Dual.val,Dual.unit,Certificate.rat,Dual.B,Dual.V,Dual.E₁] at he ⊢
     linarith only [he]
   have hx := mul_le_mul_of_nonneg_right h₁ h₀
@@ -623,7 +623,7 @@ local instance : Infinite (Generic 1) := Infinite.of_injective _ (algebraMap Ω 
 theorem Regular.joined (reg : Regular N C p g w₀ Γ Δ cut) (ss : Survey N G C E p tab)
     (sd : Schedule p c E) (hs : ∀ i ∈ I₀, Side N C p firstPane i)
     (hn : ∀ i ∈ I₀, ¬ Surface i) :
-    Pressure tab start (val p.gap) Dual.gap
+    firstPane.FixedPressure N C tab start (val p.gap) Dual.gap
       (Regular.price N C E Δ cut + ∑ i ∈ I₀, sideRent firstPane E i) := by
   let J₀ := kids Δ cut
   let R₀ := J₀ ∪ I₀
@@ -647,7 +647,7 @@ theorem Regular.joined (reg : Regular N C p g w₀ Γ Δ cut) (ss : Survey N G C
     · exact ⟨sub_nonneg.mpr start_lt.le,sd.upper middle_lt.le⟩
     have ht := (mem_union.mp hi).resolve_right h
     exact ⟨sub_nonneg.mpr (start_lt.trans (reg.terminals.low i ht)).le,sd.upper (reg.terminals.high i ht)⟩
-  have hh := ss.left.pressure (L:=firstPane.image) (U:=R₀) (k:=rankKid) («Z»:=start)
+  have hh := firstPane.focus_pressure ss.left (L:=firstPane.image) (U:=R₀) (k:=rankKid) («Z»:=start)
     (q:=y) (ℓ:=ℓ) ss.recipe.gap Dual.gap_pos.le
     (fun i hi j hj h => (hq i hi).1.antichain (hq j hj).1
       (firstPane.compare (hq i hi).1.prime (hq i hi).2.1 (hq j hj).1.prime (hq j hj).2.1 h))
@@ -719,7 +719,7 @@ open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
 variable {j₀ : Fin 5} {S₀ : Finset (Ideal R)}
 local notation "whole" => AlgHom.id Ω R
 variable {l₀ : Pane} {L₁ : Finset (Ideal R)}
-def CheapStatic (p : Parameters) : Prop := p.G.A ≤ 15355/10000000
+def CheapStatic (p : Parameters) : Prop := p.G.A ≤ 15383/10000000
 theorem cheap_first : CheapStatic params880 := by
   change (cfg880G.A:ℚ) ≤ _
   norm_num [cfg880G]
@@ -727,28 +727,28 @@ theorem cheap_second : CheapStatic params1080 := by
   change (cfg1080G.A:ℚ) ≤ _
   norm_num [cfg1080G]
 theorem Late.tiny (hl : Late N C P 2 middle) (ss : Survey N G C E p tab) (sd : Schedule p c E) :
-    area5 P 2 ≤ 9440000000 := by
+    area5 P 2 ≤ 7636899728 := by
   simpa using ss.late_surfaces (M:=id) (U₀:={P}) sd Function.injective_id.injOn (by simpa using hl)
 theorem Late.defective (hl : Late N C P 2 middle) (ss : Survey N G C E p tab)
     (sd : Schedule p c E) (hc : CheapStatic p) (hq : StaticPrices p.G g w₀ Δ)
     (hs : Γ ⊆ Δ) (hz : On g w₀ P Γ) (hd : dim (jetIdeal P) = 2) (hm : ¬ TwoLight P) :
-    (Γ.card:ℚ) ≤ 14150 * area5 P 2 := by
+    (Γ.card:ℚ) ≤ 14175 * area5 P 2 := by
   have h := jet_cost hl.prime hm (hl.dimP.trans hd.symm)
   rw [hl.dimP] at h
   norm_num [p7000] at h
   have hx := jetMass_nn P
-  have he : jetMass P ≤ 4431/1000 := by linarith only [h,hl.tiny ss sd]
+  have he : jetMass P ≤ 3585/1000 := by linarith only [h,hl.tiny ss sd]
   have hv := jet_static hl.prime hd hz hs (by linarith only [he]) hq ss.recipe.L.1
-  have ht : jetMass P ^ 3 ≤ (4431/1000)^2*jetMass P := by
+  have ht : jetMass P ^ 3 ≤ (3585/1000)^2*jetMass P := by
     rw [show 3=2+1 from rfl,pow_succ]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx he _) hx
-  have hu := mul_le_mul_of_nonneg_right (show p.G.A ≤ 15355/10000000 from hc) (pow_nonneg hx 3)
+  have hu := mul_le_mul_of_nonneg_right (show p.G.A ≤ 15383/10000000 from hc) (pow_nonneg hx 3)
   norm_num [Census.scale] at hv
   linarith only [h,hx,ht,hu,hv]
 theorem Late.still (hl : Late N C P 2 middle) (ss : Survey N G C E p tab)
     (sd : Schedule p c E) (pk : Packet g w₀ Δ h) (ht : Tuning c h) (hs : Γ ⊆ Δ)
     (hz : On g w₀ P Γ) (hd : dim (jetIdeal P) = 1) (hv : ¬ OneLight P) :
-    (Γ.card:ℚ) ≤ 14150 * area5 P 2 := by
+    (Γ.card:ℚ) ≤ 14175 * area5 P 2 := by
   have h₁ := seed_price (n:=p7000) hl.prime (by rw [hl.dimP,hd]) (.inr ⟨rfl,hv⟩)
   rw [hl.dimP] at h₁
   norm_num [p7000,Dual.B] at h₁
@@ -802,11 +802,11 @@ variable {l₀ : Pane} {L₁ : Finset (Ideal R)}
 def includeSide (P : Ideal R) : Prop :=
   Nonconstant P 3 ∧ Nonconstant P 4 ∧ OneLight P
 def bothFees (E : ℚ) (J : Ideal R) :=
-  sideRent firstPane E J * Census.scale + 30000000 * edgeCost T J 1
+  sideRent firstPane E J * Census.scale + 29000000 * edgeCost T J 1
 def budgetSide (E : ℚ) (J : Ideal R) :=
-  14150 * area5 J 2 + if includeSide J then bothFees E J else 0
+  14175 * area5 J 2 + if includeSide J then bothFees E J else 0
 theorem budgetSide_le (he : 0 < E) (hd : dim P = 2) :
-    14150 * area5 P 2 ≤ budgetSide E P := by
+    14175 * area5 P 2 ≤ budgetSide E P := by
   have h₁ := edge_nn (d:=1) S_good hd
   have h₂ := edge_nn (d:=1) T_good hd
   have h₃ := sub_pos.mpr start_lt
@@ -816,14 +816,14 @@ theorem budgetSide_le (he : 0 < E) (hd : dim P = 2) :
   split
   · apply le_add_of_nonneg_right
     change 0 ≤ (middle-start)*(edgeCost S P 1/(4*Dual.B*Dual.V*E^2))*1000000000000000+
-      30000000 * edgeCost T P 1
+      29000000 * edgeCost T P 1
     positivity
   rw [add_zero]
 theorem Late.surplus (hl : Late N C P 2 middle) (ss : Survey N G C E p tab)
     (sd : Schedule p c E) (hc : CheapStatic p) (hq : StaticPrices p.G g w₀ Δ)
     (pk : Packet g w₀ Δ h) (ht : Tuning c h) (hs : Γ ⊆ Δ) (hz : On g w₀ P Γ)
-    (hb : ¬ Surface P) (h₅ : includeSide P → edgeCost S P 1 ≤ 2900000)
-    (h₆ : includeSide P → edgeCost T P 1 ≤ 32875000) :
+    (hb : ¬ Surface P) (h₅ : includeSide P → edgeCost S P 1 ≤ 2813875)
+    (h₆ : includeSide P → edgeCost T P 1 ≤ 31717083) :
     (Γ.card:ℚ) ≤ budgetSide E P := by
   have h₀ := area5_floor hl.prime hl.dimP
   have h₁ := budgetSide_le ss.scale.large hl.dimP
@@ -923,7 +923,7 @@ theorem late (sd : Schedule p c E) (h : J ∈ I₀) : Late N C J 2 middle := by
   rwa [q₀.dimP J h] at he
 theorem joint (reg : Regular N C p g w₀ Γ Δ cut) (ss : Survey N G C E p tab)
     (sd : Schedule p c E) :
-    Pressure tab start (val p.gap) Dual.gap
+    firstPane.FixedPressure N C tab start (val p.gap) Dual.gap
       (Regular.price N C E Δ cut + ∑ i ∈ supplement I₀, sideRent firstPane E i) :=
   reg.joined ss sd (fun _ h => q₀.left h) (fun i h => q₀.non i (mem_filter.mp h).1)
 theorem toll (ss : Survey N G C E p tab) (sd : Schedule p c E)
@@ -931,7 +931,7 @@ theorem toll (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (pk : Packet g w₀ Γ h) (ht : Tuning c h)
     (hs : ∀ J ∈ I₀, f J ⊆ Γ) (hz : ∀ J ∈ I₀, On g w₀ J (f J)) :
     (∑ J ∈ I₀, ((f J).card:ℚ)) ≤ (∑ i ∈ supplement I₀, sideRent firstPane E i) * Census.scale +
-      112/100*Census.scale := by
+      1029/1000*Census.scale := by
   have hx := side_first (I₀:=supplement I₀) ss sd (fun _ h => q₀.left h)
   have hy := side_second (I₀:=supplement I₀) ss sd (fun _ h => q₀.right h)
   have he := ss.late_surfaces (M:=id) (U₀:=I₀) sd Function.injective_id.injOn
@@ -1019,7 +1019,7 @@ theorem keep : Regular N C p g w₀ Γ (keepOnly N C Γ cut) cut :=
   ⟨sel,Finset.filter_subset ..,fun _ h => (mem_filter.mp h).2⟩
 theorem dropped (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (pk : Packet g w₀ Γ h) (ht : Tuning c h) :
-    ((drops N C Γ cut).card:ℚ) ≤ 86/100*Census.scale := by
+    ((drops N C Γ cut).card:ℚ) ≤ 859/1000*Census.scale := by
   let B₀ := drops N C Γ cut
   let R₀ := B₀.image (home N C cut)
   have hh (P) (hP : P ∈ R₀) : Fast N C p P ∧ ¬∃ axis, Parent P axis := by
@@ -1040,7 +1040,7 @@ theorem dropped (ss : Survey N G C E p tab) (sd : Schedule p c E)
   rw [←he] at hf
   exact sel.onMark z (mem_filter.mp hz).1 ((seated N C (cut z)).cover hf)
 theorem isolated (ss : Survey N G C E p tab) (sd : Schedule p c E) :
-    ((pointsOnly Γ cut).card:ℚ) ≤ 4976/1000*Census.scale := by
+    ((pointsOnly Γ cut).card:ℚ) ≤ 4697/1000*Census.scale := by
   apply ss.points sd (g:=g) (w₀:=w₀)
   intro z hz
   obtain ⟨hz,hd⟩ := mem_filter.mp hz
@@ -1100,7 +1100,7 @@ variable (sel : Selection N C p g w₀ Γ cut)
 include sel
 theorem lines (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (pk : Packet g w₀ Γ h) (ht : Tuning c h) :
-    ((failsLine Γ cut).card:ℚ) ≤ 3/100*Census.scale := by
+    ((failsLine Γ cut).card:ℚ) ≤ 17/1000*Census.scale := by
   let B₀ := failsLine Γ cut
   let R₀ := B₀.image cut
   have hh (P) (hP : P ∈ R₀) : Late N C P 1 middle ∧ ¬Line P := by
@@ -1128,7 +1128,7 @@ theorem surfaces (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hc : CheapStatic p) (hq : StaticPrices p.G g w₀ Γ) (pk : Packet g w₀ Γ h) (ht : Tuning c h) :
     ((failsSurface Γ cut).card:ℚ) ≤
       (∑ i ∈ supplement ((failsSurface Γ cut).image cut), sideRent firstPane E i) * Census.scale +
-      112/100*Census.scale := by
+      1029/1000*Census.scale := by
   let B₀ := failsSurface Γ cut
   have hs : B₀ ⊆ Γ := Finset.filter_subset ..
   rw [←fiber_sum (I₀:=B₀.image cut) B₀ cut (fun i hi => mem_image_of_mem _ hi)]

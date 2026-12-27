@@ -350,8 +350,8 @@ section
 namespace Aster71.Graph
 
 theorem price_max_list {d : ℕ} {r : ListRate} (hr : r.Valid d) :
-    ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^2 ≤ 516000000000000/8 := by
-  have hh : (r.c+1:ℚ)*r.graph*r.graph ≤ 516000000000000 := by
+    ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^2 ≤ 516200000000000/8 := by
+  have hh : (r.c+1:ℚ)*r.graph*r.graph ≤ 516200000000000 := by
     exact_mod_cast hr.charges.2.2.2.1
   linarith only [hh]
 
@@ -423,9 +423,9 @@ theorem volume [CharP E 2130706433] :
   have h' : b.d ≤ r.x := hd.trans (le_trans (by decide) hx)
   have hfee : Tariff B₀ s v₀ ((G.motion d).check_list d b ι (ν Polynomial.X) n r.x) (r.wt b.d) :=
     ⟨h.first.check_list _ _ _ _ h' h.length,h.second.check_list _ _ _ _ h' h.length⟩
-  have hw : 18228 < r.x := by omega
+  have hw : 18237 < r.x := by omega
   have hc := h.rate.charges.2.1
-  generalize hδ : (18228:ℕ) = δ₁ at hw hc
+  generalize hδ : (18237:ℕ) = δ₁ at hw hc
   have hcheck := h.jet.check_list h.regular rfl b hδ hw.le h.length
   have hs : singlePrice r 1 * ((r.wt b.d:ℚ)/2) ≤ ↑(r.x-δ₁:ℕ)*singlePrice r 2 := by
     have h₀ : singlePrice r 2 = singlePrice r 1 * ((r.graph:ℚ)/2) := by unfold singlePrice;ring
@@ -439,7 +439,7 @@ theorem volume [CharP E 2130706433] :
     (fun z hz => Ideal.mem_sup_right (hcheck _ hz)) (by omega) hs
 
 theorem count [CharP E 2130706433] :
-    (T.card:ℚ) ≤ 516000000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
+    (T.card:ℚ) ≤ 516200000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
   apply le_trans (cap_points (d:=3) (by simp) h.sites h.volume)
   rw [show Nat.factorial 3 = 6 by decide,Nat.cast_ofNat]
   exact mul_le_mul_of_nonneg_right
@@ -497,7 +497,7 @@ theorem regular_count_list [CharP E 2130706433]
     (hshort : ListShortEq k G.law)
     (h₁ : firstCost s v₀ ≤ e)
     (h₂ : G.a ≠ 0 → 3 ≤ v₀ → secondCost s v₀ ≤ e) :
-    (T.card:ℚ) ≤ 516000000000000*e := by
+    (T.card:ℚ) ≤ 516200000000000*e := by
   rcases T.eq_empty_or_nonempty with ht|⟨z,hz⟩
   · have h₀ : (v₀:ℚ) ≤ s := by exact_mod_cast hb.wide
     have hn : 0 ≤ e := le_trans (by

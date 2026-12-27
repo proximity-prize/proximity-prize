@@ -41,7 +41,7 @@ theorem capture (hr : Prime R) (hf : Z₁ ≠ 0) (hd : R ∣ toE Z₁) :
     exact ⟨Q,hQ.trans (dvd_mul_left ..),hq,hx⟩
 theorem factor_short (hF : (flip Z₁).natDegree ≤ 600000000)
     (ht : Z₁.totalDegree ≤ 500) : ShortEq k (toE Z₁) := by
-  refine ⟨Z₁,1500,668231000,⟨?_,?_⟩,by decide,rfl⟩
+  refine ⟨Z₁,1500,668241000,⟨?_,?_⟩,by decide,rfl⟩
   · intro m hm
     have h := flip_bound.mp hF m
     have hd : m.degree ≤ 500 := (le_totalDegree hm).trans ht
@@ -248,8 +248,8 @@ theorem pulse_deg (P : Polynomial k) (i : Coord) : (pulse P i).natDegree ≤ P.n
   | succ n ih =>
     rw [Function.iterate_succ_apply']
     exact (Polynomial.natDegree_derivative_le _).trans ((Nat.sub_le _ _).trans ih)
-theorem row_deg {P : Polynomial k} (hp : P.natDegree ≤ 136462) (u : Table k n m) :
-    (eval (pulse P) (expand k n m u)).natDegree ≤ m+136462*n := by
+theorem row_deg {P : Polynomial k} (hp : P.natDegree ≤ 136482) (u : Table k n m) :
+    (eval (pulse P) (expand k n m u)).natDegree ≤ m+136482*n := by
   obtain ⟨ht,h⟩ := expand_spec u
   conv => lhs;rw [(expand k n m u).as_sum,map_sum]
   apply Polynomial.natDegree_sum_le_of_forall_le
@@ -258,7 +258,7 @@ theorem row_deg {P : Polynomial k} (hp : P.natDegree ≤ 136462) (u : Table k n 
   have h₁ : x.degree ≤ n := (le_totalDegree hx).trans ht
   have h₂ := Raw.flip_bound.mp h x
   refine Polynomial.natDegree_mul_le.trans (le_trans ?_ (show
-    ((expand k n m u).coeff x).natDegree + 136462*x.degree ≤ m+136462*n by omega))
+    ((expand k n m u).coeff x).natDegree + 136482*x.degree ≤ m+136482*n by omega))
   refine Nat.add_le_add_left ((Polynomial.natDegree_prod_le _ _).trans ?_) _
   rw [Finsupp.degree_eq_sum,mul_sum]
   have hh (i : Coord) := Polynomial.natDegree_pow_le_of_le (x i) ((pulse_deg P i).trans hp)
@@ -294,17 +294,17 @@ variable {ρ : K →+* k} {Z₁ Z₂ : MvPolynomial (Fin 3) (Polynomial k)}
 open Module
 namespace Columns
 variable {U : Type} [Fintype U]
-abbrev colValues (k : Type) [Field k] (n m : ℕ) := Polynomial.degreeLT k (m+136462*n+1)
+abbrev colValues (k : Type) [Field k] (n m : ℕ) := Polynomial.degreeLT k (m+136482*n+1)
 instance valueFinite (k : Type) [Field k] (n m : ℕ) :
     Module.Finite k (colValues k n m) :=
   Module.Finite.of_injective (Polynomial.degreeLTEquiv k _).toLinearMap
     (Polynomial.degreeLTEquiv k _).injective
 theorem value_dim (k : Type) [Field k] (U : Type) [Fintype U] (n m : ℕ) :
-    finrank k (U → colValues k n m) = Fintype.card U * (m+136462*n+1) := by
+    finrank k (U → colValues k n m) = Fintype.card U * (m+136482*n+1) := by
   rw [Module.finrank_pi_fintype]
   simp only [colValues,(Polynomial.degreeLTEquiv k _).finrank_eq,Module.finrank_pi,
     Fintype.card_fin,sum_const,smul_eq_mul,card_univ]
-def read (P : Polynomial k) (hp : P.natDegree ≤ 136462) (n m : ℕ) :
+def read (P : Polynomial k) (hp : P.natDegree ≤ 136482) (n m : ℕ) :
     Table k n m →ₗ[k] colValues k n m :=
   let L := ((aeval (pulse P)).toLinearMap.restrictScalars k).comp (expand k n m)
   L.codRestrict (colValues k n m) (by
@@ -314,8 +314,8 @@ def read (P : Polynomial k) (hp : P.natDegree ≤ 136462) (n m : ℕ) :
     by_cases h : eval (pulse P) (expand k n m u) = 0
     · rw [h,Polynomial.degree_zero];exact WithBot.bot_lt_coe _
     exact (Polynomial.natDegree_lt_iff_degree_lt h).mp (Nat.lt_succ_of_le (row_deg hp u)))
-theorem pick (x : U → Polynomial k) (hx : ∀ i,(x i).natDegree ≤ 136462)
-    (h : Fintype.card U * (m+136462*n+1) < (n+3).choose 3 * (m+1)) :
+theorem pick (x : U → Polynomial k) (hx : ∀ i,(x i).natDegree ≤ 136482)
+    (h : Fintype.card U * (m+136482*n+1) < (n+3).choose 3 * (m+1)) :
     ∃ G : MvPolynomial Coord (Polynomial k), G ≠ 0 ∧ G.totalDegree ≤ n ∧
       (Raw.flip G).natDegree ≤ m ∧ ∀ i,eval (pulse (x i)) G = 0 := by
   let L := LinearMap.pi (fun i => read (x i) (hx i) n m)
@@ -360,7 +360,7 @@ local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) 
 variable {ρ : K →+* k} {Z₁ Z₂ : MvPolynomial (Fin 3) (Polynomial k)}
 open Module
 theorem aux_numeric (U : Type) [Fintype U] (hu : Fintype.card U ≤ 16673702) :
-    Fintype.card U * (600000000+136462*500+1) < (500+3).choose 3 * (600000000+1) := by
+    Fintype.card U * (600000000+136482*500+1) < (500+3).choose 3 * (600000000+1) := by
   rw [Nat.choose_eq_descFactorial_div_factorial]
   exact lt_of_le_of_lt (Nat.mul_le_mul_right _ hu) (by decide)
 theorem auxiliary (hr : R ≠ 0) (ht : R.totalDegree ≤ 204)
@@ -370,7 +370,7 @@ theorem auxiliary (hr : R ≠ 0) (ht : R.totalDegree ≤ 204)
       ∀ z ∈ T,eval (fieldJet E ρ f z) (toE G) = 0 := by
   obtain ⟨U,hU,z,hz,hh⟩ := select_rows hr ht he
   let y (i : U) := (f.g (z i)).map ρ
-  have hy (i : U) : (y i).natDegree ≤ 136462 := by
+  have hy (i : U) : (y i).natDegree ≤ 136482 := by
     exact (Polynomial.natDegree_map_le ..).trans (f.tight (hs (z i).property))
   obtain ⟨G,hG,hg,hc,hj⟩ := Columns.pick (n:=500) (m:=600000000) y hy (aux_numeric U hz)
   refine ⟨_,hG,hg,hc,hh _ ?_ ?_⟩

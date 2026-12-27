@@ -304,7 +304,7 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
   intro P hP hprime hdim
   let U := incident P T j₀
   let C₀ := (r.c+1:ℚ)/6
-  let A := if 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438 then (5916000000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
+  let A := if 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438 then (5916400000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
   have hc' : (r.c:ℚ)+1 ≤ 117200 := by exact_mod_cast (show r.c+1 ≤ 117200 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
@@ -396,8 +396,8 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
         (by decide) hwidth hsp.1 hsp.2.1 hsp.2.2 hprime hdim h₃ htan h₁ h₂ hreg hbase hm.prime
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
       have hm' : (79000/(6:ℚ))*(r.surface/6) ≤ A := by
-        rw [show A = (5916000000:ℚ)/6^2 from if_pos hsp]
-        linarith only [show (r.surface:ℚ) ≤ 74879 by exact_mod_cast hr.ceiling]
+        rw [show A = (5916400000:ℚ)/6^2 from if_pos hsp]
+        linarith only [show (r.surface:ℚ) ≤ 74891 by exact_mod_cast hr.ceiling]
       have heavy : Heavy B₀ P S j₀ s v₀ 6 (79000/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by norm_num,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)

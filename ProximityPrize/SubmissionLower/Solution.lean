@@ -1,12 +1,12 @@
 import ProximityPrize.Benchmark.TargetLower
-import ProximityPrize.SubmissionLower.Last7101
-import ProximityPrize.SubmissionLower.Grove7101
+import ProximityPrize.SubmissionLower.Test963Chain
 import ProximityPrize.SubmissionLower.Sky112
 
+-- Sky from akki-rock05's 9ca49b40, extending Meganpark's 71.09 proof.
 set_option autoImplicit false
 namespace ProximityPrize.Benchmark
 
-theorem candidate : ProtocolClaim 7109 517 1618 :=
-  Koala7101.join_intervals Aster71.through971 Iris71.Geo.high7101
+theorem candidate : ProtocolClaim 7110 704 2203 :=
+  candidate_of_sky963 Iris71.Geo.high7101
 
 end ProximityPrize.Benchmark

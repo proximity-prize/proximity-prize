@@ -23,13 +23,13 @@ open Koala7000.StaticDiff (one_le_curveDeg4_J0_of_vertical one_le_curveDeg4_U_of
 open Koala7014.IsolatedJet22J (Kcost134 lamMode1)
 open Koala7000.FloorBeforeFrob (isolatedCurve22J_of_minimalPrime)
 theorem curve_count134 (keep : Keep) (hk₂ : keep.second = false) (M : Model) {Γ : Finset K}
-    (F : Family M Γ) (hlo : 0 ≤ M.overhead) (hhi : M.overhead ≤ 5391)
+    (F : Family M Γ) (hlo : 0 ≤ M.overhead) (hhi : M.overhead ≤ 5411)
     {f g : Poly4} (hf : Irreducible f) (hp : onPlane f = f) (hg : onPlane g = g) (hnd : ¬f ∣ g)
     {x y : Class4} (hx : Chamber4 x.1) (hy : Chamber4 y.1)
     (hfx : HasCap4 f x) (hgy : HasCap4 g y)
     {l : Cap4} (hkeep : Admissible keep l) (hch : Chamber4 l) (hpos : 1 ≤ l.1)
-    {R : ℕ} (heps : 1000 * lamMode1 178382 (131071 + M.overhead.toNat) l < 129 * p7000)
-    (hk : Kcost134 178382 (131071 + M.overhead.toNat) l ≤ R)
+    {R : ℕ} (heps : 1000 * lamMode1 178373 (131071 + M.overhead.toNat) l < 129 * p7000)
+    (hk : Kcost134 178373 (131071 + M.overhead.toNat) l ≤ R)
     (h1 : x.1.1 + y.1.1 ≤ l.1 + 2)
     (h2 : x.1.2.1 + y.1.2.1 ≤ l.2.1 + 1)
     (h3 : x.1.2.2.1 + y.1.2.2.1 = 0)
@@ -111,13 +111,13 @@ theorem curve_count134 (keep : Keep) (hk₂ : keep.second = false) (M : Model) {
       (by change 1 + _ + _ ≤ l.2.2.1 + 1;omega)
       (by change 2 + _ + _ ≤ l.2.2.2 + 3;omega)
       hasCap4_X_2 hfx hgy hc
-    have hi' := selected_jet134 keep M F hlo hhi l C hkeep (retune (T' := 178382) (k' := 131071 + M.overhead.toNat) hi heps)
+    have hi' := selected_jet134 keep M F hlo hhi l C hkeep (retune (T' := 178373) (k' := 131071 + M.overhead.toNat) hi heps)
       (pts C) hsub (fun γ hγ f hf => by
         have h0 : C ≤ pointKer4 (Q γ) := (Finset.mem_filter.mp hγ).2
         exact RingHom.mem_ker.mp (h0 hf))
     rw [deg4Cap_eq_curveDeg4 hc1 hch] at hi'
     push_cast at hi'
-    have hkk : (Kcost134 178382 k l : ℚ) ≤ (R : ℚ) := by exact_mod_cast hk
+    have hkk : (Kcost134 178373 k l : ℚ) ≤ (R : ℚ) := by exact_mod_cast hk
     have hll := mul_le_mul_of_nonneg_right hkk hL
     unfold k at hll
     linarith
@@ -158,11 +158,11 @@ open Bezoutian3Cap7000 (baseFieldEquivRatFunc baseFieldEquivRatFunc_algebraMap)
 namespace Curve
 variable {d e l R : ℕ} {P : Poly4}
 theorem value_plane134 (M : Model) (G : Family M t) (hlo : 0 ≤ M.overhead)
-    (hhi : M.overhead ≤ 5391) (hΓ : Γ ⊆ t) (hp : P ≠ 0)
+    (hhi : M.overhead ≤ 5411) (hΓ : Γ ⊆ t) (hp : P ≠ 0)
     (h₁ : P.degreeOf 1 = 0) (h₂ : P.degreeOf 2 = 0) (hd : P.degreeOf 0 ≤ d)
     (he : P.degreeOf 3 ≤ e) (hp0 : 1 ≤ l) (hl : d ≤ l + 1) (hdp : d < p7000)
-    (heps : 1000 * lamMode1 178382 (131071 + M.overhead.toNat) (l,0,0,0) < 129 * p7000)
-    (hk : Kcost134 178382 (131071 + M.overhead.toNat) (l,0,0,0) ≤ R)
+    (heps : 1000 * lamMode1 178373 (131071 + M.overhead.toNat) (l,0,0,0) < 129 * p7000)
+    (hk : Kcost134 178373 (131071 + M.overhead.toNat) (l,0,0,0) ≤ R)
     (hv : ∀ z ∈ Γ, eval (selectedJet value M G z) P = 0) :
     10000 * Γ.card ≤ 10000 * d + 10000 * e + R * l * e := by
   have hir : Irreducible (MvPolynomial.X 1 : Poly4) := prime_X.irreducible

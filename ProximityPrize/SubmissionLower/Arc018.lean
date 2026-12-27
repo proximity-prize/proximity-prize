@@ -269,7 +269,7 @@ theorem Rate.Valid.pole_bound (h : r.Valid b.d) :
   exact_mod_cast h.pole_product
 
 theorem Rate.Valid.pole_check (h : r.Valid b.d) :
-    r.wt b.d + 21000000 ≤ (r.x-18718)*(r.surface+1190) := by
+    r.wt b.d + 21000000 ≤ (r.x-18721)*(r.surface+1190) := by
   exact h.fresh_cost
 
 theorem Rate.Valid.pole_deg (h : r.Valid b.d) (hs : s ≤ 38) :
@@ -305,9 +305,9 @@ theorem Heavy.pole [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18718 < r.x := by omega
+  have hw : 18721 < r.x := by omega
   have he := hr.pole_check
-  generalize hδ : (18718:ℕ) = δ₁ at hw he
+  generalize hδ : (18721:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D 21000000 Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)

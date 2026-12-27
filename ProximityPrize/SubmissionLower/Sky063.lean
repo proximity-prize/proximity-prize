@@ -61,7 +61,7 @@ theorem Fast.nograph (hf : Fast N C p P) (ss : Survey N G C E p tab) (sd : Sched
   norm_num [p7000,Dual.B] at hh
 theorem Survey.surf_light_total (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hl : ∀ J ∈ I₀, Late N C J 2 middle) (hv : ∀ J ∈ I₀, TwoLight J) :
-    (∑ J ∈ I₀, area5 J 2) ≤ 29469601 :=
+    (∑ J ∈ I₀, area5 J 2) ≤ 29598096 :=
   (ss.late_flat (d:=2) (b₁:=2) (M:=id) (U₀:=I₀) sd (by decide) (by decide)
     Function.injective_id.injOn hl (fun J hJ =>
       (hl J hJ).both ss.weights (by decide) (hv J hJ))).trans (by
@@ -70,7 +70,7 @@ theorem Survey.surf_light_total (ss : Survey N G C E p tab) (sd : Schedule p c E
 theorem Late.nograph (hl : Late N C P 2 middle) (ss : Survey N G C E p tab) (sd : Schedule p c E)
     (hv : TwoLight P) (hs : Nonconstant P 3) (hm : P ≤ stamp g w₀ z₀) : pEquation ∉ P := by
   intro he
-  have hl' : area5 P 2 ≤ 29469601 := by
+  have hl' : area5 P 2 ≤ 29598096 := by
     simpa using ss.surf_light_total (I₀:={P}) sd (by simpa using hl) (by simpa using hv)
   have h := graph_minimum (d:=1) hl.prime hl.dimP hs he hm
   have hh := (mul_le_mul_of_nonneg_left h Dual.B_pos.le).trans ((edge_t hl.dimP).trans hl')
@@ -443,11 +443,11 @@ theorem doubled {F : R} (hF : F ∈ tile slots (2*d) (2*w₁) (fun i => 2*seedCa
   simp only [tile,←mul_assoc] at hF ⊢
   exact tr.lift (n:=n*2) hF
 theorem regular (hw : 1 ≤ w₁) (hd : w₁ ≤ d) (hm : w₁ = 2*m)
-    (hs : Γ' ⊆ Γ) (pk : Packet g w₀ Δ h) (hh : h ≤ 5391) (hΓ : Γ ⊆ Δ)
+    (hs : Γ' ⊆ Γ) (pk : Packet g w₀ Δ h) (hh : h ≤ 5411) (hΓ : Γ ⊆ Δ)
     (hF : Bound Q₁ d w₁ (seedCap a₁))
     (hz : ∀ z ∈ Γ', eval (physicalPoint g w₀ z) Q₁ = 0)
     (hv : ∀ z ∈ Γ', eval (physicalPoint g w₀ z) (pderiv 2 Q₁) ≠ 0) :
-    (Γ'.card:ℚ) ≤ 262000*q := by
+    (Γ'.card:ℚ) ≤ 262216*q := by
   have hx : ∀ z ∈ Γ', aeval (point g w₀ z) (includeRaw Q₁) = 0 :=
     fun z h => by rw [raw_eval,hz z h,map_zero]
   have hr : ∀ z ∈ Γ', eval (point g w₀ z) (includeRaw (implicitMotor Q₁).B) ≠ 0 := by
@@ -464,7 +464,7 @@ theorem regular (hw : 1 ≤ w₁) (hd : w₁ ≤ d) (hm : w₁ = 2*m)
   have hu : Coverage tr.J tr.e (2*d) (2*w₁) (fun i => 2*tr.b i) :=
     Coverage.of_coordinates hd'.positive (hd'.positive.trans hd'.range)
       (fun i => .inl (Nat.mul_pos (by decide) (tr.pos i)))
-  have h₁ : (Γ'.card:ℚ) ≤ 65500^1 * mixed tr.J (List.replicate 1
+  have h₁ : (Γ'.card:ℚ) ≤ 65554^1 * mixed tr.J (List.replicate 1
       (tile tr.e (2*d) (2*w₁) (fun i => 2*tr.b i) 2)) := by
     refine hu.price hd'.range hA (fun i _ => hg i) pk hh (hs.trans hΓ) ?_ ?_
       (tr.inj.mono (Finset.coe_subset.mpr hs)) tr.prime le_rfl tr.size
@@ -828,10 +828,10 @@ theorem grant_motion (hg : ∃ Q : Raw, Grant g w₀ Γ d w₁ a₁ Q)
     exact doubled_nonzero hz'
   exact ⟨H,hH.2.1.mono_idx (by omega),hH.2.2,hH.usable hm hd (.inr (.inr rfl)) hw⟩
 theorem Trace.payment (tr : Trace g w₀ Γ k d (2*m+2) a₁ q)
-    (pk : Packet g w₀ Δ h) (hh : h ≤ 5391) (hΓ : Γ ⊆ Δ)
+    (pk : Packet g w₀ Δ h) (hh : h ≤ 5411) (hΓ : Γ ⊆ Δ)
     (hd : 2*m+2 ≤ d) (hl : d < p7000) (hq : 0 ≤ q)
     (hn : q+1 < grantSize d m a₁) (hc : a₁ < Γ.card) :
-    (Γ.card:ℚ) ≤ 262001*q := by
+    (Γ.card:ℚ) ≤ 262217*q := by
   by_cases ht : (Γ.card:ℚ) ≤ q
   · linarith
   obtain ⟨H,hH,hz,hv⟩ := grant_motion (tr.grant (m:=m) (by omega) (by omega) hq hn (lt_of_not_ge ht)) hc hl
@@ -912,9 +912,9 @@ theorem jet_trace (pk : Packet g w₀ Δ h) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
   intro n F hF
   obtain ⟨f,hf,rfl⟩ := pull_jet (d:=11003) (w:=3612) (n:=n) hF
   exact ⟨f,hf,fun z => jets_eval ..⟩
-theorem jet_count (pk : Packet g w₀ Δ h) (hh : h ≤ 5391) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+theorem jet_count (pk : Packet g w₀ Δ h) (hh : h ≤ 5411) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) (hc : jetMass P ≤ 2600000) :
-    (Γ.card:ℚ) ≤ 2882800000 * jetMass P := by
+    (Γ.card:ℚ) ≤ 2885200000 * jetMass P := by
   have hx := jetMass_nn P
   rcases Γ.eq_empty_or_nonempty with rfl | h₀
   · simp only [card_empty,Nat.cast_zero]
@@ -949,9 +949,9 @@ theorem jet_trace_four (pk : Packet g w₀ Δ h) (hs : Γ ⊆ Δ) (hp : P.IsPrim
   intro n F hF
   obtain ⟨f,hf,rfl⟩ := pull_jet (d:=22006) (w:=7224) (n:=n) hF
   exact ⟨f,hf,fun z => jets_eval ..⟩
-theorem jet_count_four (pk : Packet g w₀ Δ h) (hh : h ≤ 5391) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
-    (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) (hc : jetMass P ≤ 2900000) :
-    (Γ.card:ℚ) ≤ 5765600000 * jetMass P := by
+theorem jet_count_four (pk : Packet g w₀ Δ h) (hh : h ≤ 5411) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+    (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) (hc : jetMass P ≤ 2813875) :
+    (Γ.card:ℚ) ≤ 5770400000 * jetMass P := by
   have hx := jetMass_nn P
   rcases Γ.eq_empty_or_nonempty with rfl | h₀
   · simp only [card_empty,Nat.cast_zero]
@@ -1228,10 +1228,10 @@ theorem trace_reverse (hp : P.IsPrime) (hd : dim P = 2) (ht : dim (jetIdeal P) =
   rw [ht,pow_one] at hx
   rw [←first_base]
   exact ⟨by omega,hx.trans he⟩
-theorem reverse_fee (pk : Packet g w₀ Δ h) (hh : h ≤ 5391) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+theorem reverse_fee (pk : Packet g w₀ Δ h) (hh : h ≤ 5411) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim P = 2) (ht : dim (jetIdeal P) = 1) (hi : dim (removeOne 3 P) ≠ 2)
     (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 32875000) :
-    (Γ.card:ℚ) ≤ 91156000 * edgeCost T P 1 := by
+    (Γ.card:ℚ) ≤ 91233000 * edgeCost T P 1 := by
   obtain ⟨hb,h₀⟩ := trace_reverse hp hd ht hi
   by_cases hΓ : 12332 < Γ.card
   · obtain ⟨tr⟩ := reverse_trace hp hd hb hz
@@ -1291,14 +1291,14 @@ theorem broad_bound (hp : P.IsPrime) (hd : dim P = 2) (hb : dim (base (n:=4) P) 
   apply le_of_mul_le_mul_left _ (show (0:ℚ) < u by exact_mod_cast hn)
   linarith only [hh,h₁,hy,mul_le_mul_of_nonneg_left h₃ (Nat.cast_nonneg (α:=ℚ) r)]
 
-theorem broad_local (pk : Packet g w₀ Δ h) (hh : h ≤ 5391) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+theorem broad_local (pk : Packet g w₀ Δ h) (hh : h ≤ 5411) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim P = 2) (hb : dim (base (n:=4) P) = 1) (hz : On g w₀ P Γ)
     (u m d a₁ r : ℕ) (q : ℚ) (hd' : 2*m+2 ≤ d) (hc : d < p7000)
     (h₀ : u*d ≤ 88024) (h₁ : u*(2*m+2) ≤ 28896) (h₂ : u*a₁ ≤ 3120000+r)
     (ha : 0 < a₁) (hn : 0 < u) (hi : a₁ < Γ.card)
     (hy : 88024 * edgeCost T P 1 + (r:ℚ)*(88024/276800)*edgeCost S P 1 ≤ (u:ℚ)*q)
     (hx : 0 ≤ q) (hm : q+1 < grantSize d m a₁) :
-    (Γ.card:ℚ) ≤ 262001*q := by
+    (Γ.card:ℚ) ≤ 262217*q := by
   have bound := broad_bound hp hd hb (box_good ..) (larger_room hd' h₀ h₁ h₂) hn hy
   suffices Nonempty (Trace g w₀ Γ 1 d (2*m+2) a₁ q) by
     exact Trace.payment this.some pk hh hs hd' hc hx hm hi
@@ -1312,13 +1312,11 @@ theorem broad_local (pk : Packet g w₀ Δ h) (hh : h ≤ 5391) (hs : Γ ⊆ Δ)
   intro n F hF
   obtain ⟨f,hf,rfl⟩ := lift_cast hF
   exact ⟨f,hf,fun z => (MvPolynomial.eval_rename ..).symm⟩
-theorem broad_fee (pk : Packet g w₀ Δ h) (hh : h ≤ 5391) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+set_option maxHeartbeats 4500000 in
+theorem broad_fee (pk : Packet g w₀ Δ h) (hh : h ≤ 5411) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim P = 2) (ht : dim (jetIdeal P) = 1) (hi : dim (removeOne 3 P) ≠ 2)
-    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 32875000) :
-    (Γ.card:ℚ) ≤ 13500000000 * edgeCost S P 1 + 30000000 * edgeCost T P 1 := by
-  by_cases h₁ : 91156000 * edgeCost T P 1 ≤
-      13500000000 * edgeCost S P 1 + 30000000 * edgeCost T P 1
-  · exact (reverse_fee pk hh hs hp hd ht hi hz hc).trans h₁
+    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 31717083) :
+    (Γ.card:ℚ) ≤ 14822978231 * edgeCost S P 1 + 29000000 * edgeCost T P 1 := by
   have h₂ := edge_nn (d:=1) S_good hd
   obtain ⟨hb,h₀⟩ := trace_reverse hp hd ht hi
   by_cases hΓ : 200000 < Γ.card
@@ -1326,32 +1324,31 @@ theorem broad_fee (pk : Packet g w₀ Δ h) (hh : h ≤ 5391) (hs : Γ ⊆ Δ) (
     have h₃ : (Γ.card:ℚ) ≤ 200000 := by exact_mod_cast (not_lt.mp hΓ)
     linarith only [h₃,h₀,h₂]
   have step (u m d a₁ r : ℕ) (q : ℚ) := broad_local pk hh hs hp hd hb hz u m d a₁ r q
-  have hL : 1000000*edgeCost S P 1 ≤ 4531*edgeCost T P 1 := by linarith only [h₁,h₀]
-  by_cases hR : 2006*edgeCost T P 1 ≤ 1000000*edgeCost S P 1
-  · have hv := step 497 28 177 70137 31738089 (17712/100*edgeCost T P 1+20308*edgeCost S P 1)
+  by_cases hR : 4080*edgeCost T P 1 ≤ 1000000*edgeCost S P 1
+  · have hv := step 258 55 341 12093 0 (34118/100*edgeCost T P 1+0*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
-        (by push_cast;linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
-        (by norm_num [grantSize];linarith only [hc,hL,h₀])
+        (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+        (by norm_num [grantSize]; linarith only [hc,h₀])
     linarith only [hv,h₀,h₂,hR]
-  have hL : 1000000*edgeCost S P 1 ≤ 2006*edgeCost T P 1 := (lt_of_not_ge hR).le
-  by_cases hR : 1347*edgeCost T P 1 ≤ 1000000*edgeCost S P 1
-  · have hv := step 602 23 146 93123 52940046 (14622/100*edgeCost T P 1+27966*edgeCost S P 1)
+  have hL : 1000000*edgeCost S P 1 ≤ 4080*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 1682*edgeCost T P 1 ≤ 1000000*edgeCost S P 1
+  · have hv := step 535 26 164 82732 41141620 (16454/100*edgeCost T P 1+24455*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
-        (by push_cast;linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
-        (by norm_num [grantSize];linarith only [hc,hL,h₀])
+        (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+        (by norm_num [grantSize]; linarith only [hc,hL,h₀])
     linarith only [hv,h₀,h₂,hR]
-  have hL : 1000000*edgeCost S P 1 ≤ 1347*edgeCost T P 1 := (lt_of_not_ge hR).le
-  by_cases hR : 963*edgeCost T P 1 ≤ 1000000*edgeCost S P 1
-  · have hv := step 687 20 128 122057 80733159 (12813/100*edgeCost T P 1+37371*edgeCost S P 1)
+  have hL : 1000000*edgeCost S P 1 ≤ 1682*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 1013*edgeCost T P 1 ≤ 1000000*edgeCost S P 1
+  · have hv := step 656 21 134 109273 68563088 (13419/100*edgeCost T P 1+33237*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
-        (by push_cast;linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
-        (by norm_num [grantSize];linarith only [hc,hL,h₀])
+        (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+        (by norm_num [grantSize]; linarith only [hc,hL,h₀])
     linarith only [hv,h₀,h₂,hR]
-  have hL : 1000000*edgeCost S P 1 ≤ 963*edgeCost T P 1 := (lt_of_not_ge hR).le
-  have hv := step 785 17 112 173347 132957395 (11214/100*edgeCost T P 1+53862*edgeCost S P 1)
+  have hL : 1000000*edgeCost S P 1 ≤ 1013*edgeCost T P 1 := (lt_of_not_ge hR).le
+  have hv := step 796 17 110 171333 133261068 (11059/100*edgeCost T P 1+53239*edgeCost S P 1)
       (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
-      (by push_cast;linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
-      (by norm_num [grantSize];linarith only [hc,hL,h₀])
+      (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+      (by norm_num [grantSize]; linarith only [hc,hL,h₀])
   linarith only [hv,h₀,h₂,hL]
 theorem trace_forward (hp : P.IsPrime) (hd : dim P = 2) (ht : dim (jetIdeal P) = 1)
     (hi : dim (removeOne 3 P) = 2) : jetMass P ≤ edgeCost S P 1 := by

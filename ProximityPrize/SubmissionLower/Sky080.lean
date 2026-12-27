@@ -848,7 +848,7 @@ theorem filter_reach (R : Cards P (frame r B V F w) q)
     (fun z hz' => le_of_not_gt (mem_filter.mp (hΔ hz')).2)
     (fun z hz' => le_of_not_gt (mem_filter.mp hz').2) hx hc
   have hcost := price (hmin.trans (Nat.le_add_right _ 4)) he
-    (show d.B+3*d.w ≤ 449 from hb.size) hp'
+    (show d.B+3*d.w ≤ 448 from hb.size) hp'
   unfold usage at hcost
   rw [add_mul s d.w] at hcost
   dsimp only at hc'
@@ -985,7 +985,7 @@ def Good (t : Tag) :=
   p.allFee t+p.shadow t+p.d.pulse t+p.plus t ≤ 10000000 ∧
   p.minus t*(p.s+p.d.w-2) ≤ p.plus t*(p.s+p.d.w)
 def Safe :=
-  4 ≤ p.d.B ∧ p.d.B ≤ 170 ∧ 1 ≤ p.d.w ∧ p.d.w ≤ 45 ∧ p.d.B+3*p.d.w ≤ 449 ∧
+  4 ≤ p.d.B ∧ p.d.B ≤ 170 ∧ 1 ≤ p.d.w ∧ p.d.w ≤ 45 ∧ p.d.B+3*p.d.w ≤ 448 ∧
   4 ≤ p.u ∧ p.u ≤ 250 ∧ p.d.bM ≤ 128 ∧ p.d.b₁+2 ≤ p.s ∧
   p.d.b₄ = gain p.boost p.d .mobile ∧
   (10000+89000*(p.d.B+3*p.d.w-1))*(p.s+p.d.w) + 10000*(p.drop+1) ≤ 10000*339863
@@ -1091,13 +1091,13 @@ structure Profile where
   once : ℕ
 namespace Profile
 variable (v : Profile)
-def Condition := v.a+964 ≤ v.b ∧ v.b ≤ v.a+5391 ∧ v.b ≤ 21100 ∧
+def Condition := v.a+964 ≤ v.b ∧ v.b ≤ v.a+5411 ∧ v.b ≤ 21100 ∧
   v.m + v.low = sites ∧ v.n + v.third = v.m ∧ v.j + v.M + v.R + v.once = v.n ∧
   d₀+3*v.x ≤ v.m+2*v.n+v.j ∧ v.n+3*v.b ≤ v.x ∧
   2*v.m+v.n+3*v.j+6*v.b ≤ 3*d₀+3*v.x ∧ 3*v.m+v.n+4*v.j+8*v.b ≤ 4*d₀+5*v.x ∧
   3*d₀+2*v.x+3*v.a+v.b ≤ 2*v.m+v.n+2*v.j ∧
   8*d₀+5*v.x+6*v.a+2*v.b ≤ 2*sites+3*v.m+3*v.n+4*v.j ∧
-  205545*1476+2052*v.x ≤ 1476*v.m+1452*v.n+1428*v.j ∧
+  205461*1476+2052*v.x ≤ 1476*v.m+1452*v.n+1428*v.j ∧
   5902 ≤ v.n ∧ 32000 ≤ v.x
 def ordinary := 3*v.m+2*v.n+4*v.j+6*v.b ≤ 4*d₀+5*v.x+v.M
 def balanced := 2*v.m+2*v.n+2*v.j+2*v.b ≤ 3*d₀+3*v.x

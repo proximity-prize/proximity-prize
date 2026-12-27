@@ -789,7 +789,7 @@ def Solves (f : K → Polynomial L) (Γ : Finset K) (P : Panel) : Prop :=
   ∀ z ∈ Γ, sample (f z) (label z) P = 0
 def ValuePrices (f : K → Polynomial L) (Γ : Finset K) : Prop :=
   ∀ {Δ : Finset K}, Δ ⊆ Γ → ∀ {P : Panel} {n e : ℕ}, P ≠ 0 → degreeOf 1 P = 0 →
-    degreeOf 0 P ≤ n → degreeOf 3 P ≤ e → 2 ≤ n → n ≤ 449 → Solves f Δ P →
+    degreeOf 0 P ≤ n → degreeOf 3 P ≤ e → 2 ≤ n → n ≤ 448 → Solves f Δ P →
     10000*Δ.card ≤ 10000*n + 10000*(e+n) + 89000*(n-1)*(e+n)
 structure GridData (A : I → Frame) (f : K → Polynomial L) (Γ : Finset K) : Prop where
   injective : Function.Injective fun i => (A i).α
