@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.SingleRatio72
 import ProximityPrize.SubmissionBinaryLower.TZ5Locator67
 set_option linter.all false
 
@@ -48,15 +49,17 @@ private lemma round_rule71 (mn:M≠0) (sm:l<4)
 def Extra71 (Y₀ f:E) : Prop :=
  ∃ (big:Bool) (zh:E), spatialDegree zh≤0 ∧
   (∀ x:F, Round71 big (ord x (Y₀*f)) (ord x zh+ord x (Y₀*f))) ∧
-  (∀ x:F, Near Y₀ f x → Round71 big (ord x Y₀+ord x (f+1)) (ord x zh+ord x Y₀))
+  (∀ x:F, Near Y₀ f x → Round71 big (ord x Y₀+ord x (f+1)) (ord x zh+ord x Y₀)) ∧
+  (big=true → Light72 Y₀ f ∨ Hard72 Y₀ f)
 
 private lemma extra71 (s:Split Y₀) (df:∂ f≠0) (sm:l<4)
- (de:∂ (Y₀*f)=W^(2^l)) (dw:∂ W≠0) : Extra71 Y₀ f := by
+ (de:∂ (Y₀*f)=W^(2^l)) (dw:∂ W≠0)
+ (pick:l=3 → Light72 Y₀ f ∨ Hard72 Y₀ f) : Extra71 Y₀ f := by
  have wn:=nz dw
  have mn:=mul_ne_zero s.nz (nz df)
  have dm:∂ (Y₀*f)≠0:=by rw[de];exact pow_ne_zero _ wn
  have dwn:=pow_ne_zero (2^l) dw
- refine ⟨decide (l=3),(∂ W)^(2^l)/(Y₀*f),?_,?_,?_⟩
+ refine ⟨decide (l=3),(∂ W)^(2^l)/(Y₀*f),?_,?_,?_,fun q=>pick (of_decide_eq_true q)⟩
  ·have a:=rational_derivative_spatial_degree_le (Y₀*f) dm
   have b:=rational_derivative_spatial_degree_le W dw
   rw[de,spatialDegree_pow wn] at a
@@ -97,7 +100,7 @@ theorem three71 (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4≤1) :
   refine ⟨log_mod68 s df dm R dr x ey uy fu nh,?_⟩
   rw[add_comm (ord x (f+1))]
   exact log_near s df dm sm de dw x ey eu uy fu nh (pay x)
- refine ⟨_,ratio_at_infty s mn dm hs eq du,Or.inl ⟨⟨ratio_at_point s mn dm hs eq du,?_⟩,extra71 s df sm de dw⟩⟩
+ refine ⟨_,ratio_at_infty s mn dm hs eq du,Or.inl ⟨⟨ratio_at_point s mn dm hs eq du,?_⟩,extra71 s df sm de dw (by intro il;subst l;exact fork72 s df de dw hs eq du)⟩⟩
  rintro x ⟨ey,_,uy,fu,nh⟩
  exact ratio_near s df dm hs eq du x ey uy fu nh
 end ProximityPrize.SubmissionBinaryLower.T60.Z5

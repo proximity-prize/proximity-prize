@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.CompatibleRows67
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
-set_option Elab.async false
 
 set_option linter.all false
 

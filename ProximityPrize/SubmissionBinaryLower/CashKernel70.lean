@@ -20,7 +20,7 @@ open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open FifthJet Sections51 Twin.Cool.Link.Root
-noncomputable def bonus71 (e:ℕ):ℝ:=if e=13 then 15 else 8
+noncomputable def bonus71 (e:ℕ):ℝ:=if e=13 then 29/2 else 12
 theorem bonus71_pos (e:ℕ):0<bonus71 e:=by unfold bonus71;split<;>norm_num
 namespace Family47
 noncomputable section
@@ -68,7 +68,7 @@ private theorem earn70 {ι₀:Type} [Fintype ι₀] {P Q:ι₀→ L[X]} {w:ℕ} 
  have p:= (rootMultiplicity_pos c).mpr (show (R i*S j-S i*R j).IsRoot 0 from eq)
  simp[mi,mj,min_eq_left (show 1≤(R i*S j-S i*R j).rootMultiplicity 0 from p)]
 
-private theorem exactFee70 (N M src dst g z u:ℝ) (hz:(z=29/4 ∧ u=15) ∨ (z=429/50 ∧ u=8)) (pos:0<N) (le:M≤N) (gn:0≤g)
+private theorem exactFee70 (N M src dst g z u:ℝ) (hz:(z=7 ∧ u=29/2) ∨ (z=4377/500 ∧ u=12)) (pos:0<N) (le:M≤N) (gn:0≤g)
  (paid:src+M^2≤dst ∨ src≤dst ∧ 1≤g):
  3*(z/N)^2*src+u/N*M≤3*(z/N)^2*dst+u*1/40+u*g:=by
  have up:0<u:=by rcases hz with ⟨_,rfl⟩|⟨_,rfl⟩<;>norm_num
@@ -95,7 +95,7 @@ def Safe70:Prop:=T=1∧∀j:I,D.k j=0→∀i:↥t.labels,
  pZ (some (point j)) i=1→valueG W₀ H₀ 4 h₀ t.P t.Q (some (point j)) i=0
 def Gift70 (ℓ:ℕ) (gift:ℝ):Prop:=gift=0 ∨
  t.Safe70 ∧ ∃q:ℕ,gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)/5 ∧
-  ∀i:↥t.labels,(1477220:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
+  ∀i:↥t.labels,(1477140:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
 theorem tally70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70) (x:Option L):
  3*(zFlex60 t.tier.e/n₀)^2*(∑i,∑j,kt (token D) x i j)+bonus71 t.tier.e/n₀*(∑i,(pZ x i:ℝ))≤
  3*(zFlex60 t.tier.e/n₀)^2*(∑i,∑j,kt (fun u=>token D u+zero70 D u) x i j)+bonus71 t.tier.e*(zero70 D x:ℝ)/40+t.home70 x:=by

@@ -18,7 +18,7 @@ def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*zFlex60 e-(e:ℝ)-(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)≤(if e=13 then (45/2:ℝ) else if e=14 then 21 else 27):=by
+ 6*zFlex60 e-(e:ℝ)-(if e=13 then (8:ℝ) else if e=14 then 18 else 123/10)≤(if e=13 then (21:ℝ) else if e=14 then 21 else 27):=by
  interval_cases e<;>norm_num[zFlex60]
 private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (rn:0≤R)
  (nn:0≤F) (ar:A≤R) (aw:A≤w) (ut:U≤T) (uo:U≤ρ)
@@ -26,7 +26,7 @@ private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:
  (vol:3*R+(2*(g:ℝ)+3*d)*T≤(if g=0 then (15:ℝ) else e))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*A+recovery60 e*g-
      (2*(g:ℝ)+3*d)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
- S+(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)*d≤lowCorePrice62 e+F:=by
+ S+(if e=13 then (8:ℝ) else if e=14 then 18 else 123/10)*d≤lowCorePrice62 e+F:=by
  have ev:(if g=0 then (15:ℝ) else e)≤15:=by split<;>norm_cast<;>omega
  have vn:0≤2*(g:ℝ)+3*d:=by positivity
  have box:=vol.trans ev
@@ -67,13 +67,13 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (tr:Trial H 4 P Q p w) (pos:0<d∨0<g)
   {ρ F:ℝ} (nn:0≤F)
   (kind:(w=1∧ρ=1)∨(w=2∧ρ=5/6∧d=0∧fan54 P Q p 5) ∨
-   (w=3∧ρ=1/2∧d=0∧shared53 P Q p) ∨
-   (w=4∧ρ=1/2∧(8≤F∨0<d)∧shared53 P Q p))
+   (w=3∧ρ=1/2∧d=0∧(if e=14 then 0 else 1)≤F∧shared53 P Q p) ∨
+   (w=4∧ρ=1/2∧((if e=14 then 7 else 8)≤F∨0<d)∧shared53 P Q p))
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i))
   (via:0<d→w=4→Trial f 5 P Q p 2):
-  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d:=by
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (21:ℝ) else if e=14 then 21 else 27)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -98,7 +98,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   exact raw j
  have cov:lowCover60 p ρ (kernel P Q M):=by
   intro η
-  rcases kind with ⟨_,rfl⟩|⟨_,rfl,_,fan⟩|⟨_,rfl,_,sh⟩|⟨_,rfl,_,sh⟩
+  rcases kind with ⟨_,rfl⟩|⟨_,rfl,_,fan⟩|⟨_,rfl,_,_,sh⟩|⟨_,rfl,_,sh⟩
   ·simpa using tr.covered v.pq (fun i=>show p i≤M i by have:=pm i;omega) η
   ·have r:=cover54 tr v.pq pm fan (.inr (.inl rfl)) η
    norm_num at r ⊢;exact r
@@ -110,8 +110,8 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
- have transfer (r:S+(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
-    lowCorePrice62 e+F+(if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d:=by
+ have transfer (r:S+(if e=13 then (8:ℝ) else if e=14 then 18 else 123/10)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
+    lowCorePrice62 e+F+(if e=13 then (21:ℝ) else if e=14 then 21 else 27)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -144,15 +144,15 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    rw[zn] at b
    unfold S
    linarith only[b]
-  have flat:(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)*d=0:=by
+  have flat:(if e=13 then (8:ℝ) else if e=14 then 18 else 123/10)*d=0:=by
    rw[show d=0 by omega]
    simp
   rw[flat,add_zero]
   refine lowPositive60 gg v.room he rn an ar tn ut (D:=3*d) (by positivity) vo aw uo nn ?_ ?_
-  ·rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,hf|hd,_⟩
+  ·rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,_,hf,_⟩|⟨rfl,rfl,hf|hd,_⟩
    ·exact .inl ⟨by norm_num,rfl⟩
    ·exact .inr (.inl ⟨by norm_num,rfl⟩)
-   ·exact .inr (.inr (.inl ⟨by norm_num,rfl⟩))
+   ·exact .inr (.inr (.inl ⟨by norm_num,rfl,hf⟩))
    ·exact .inr (.inr (.inr (.inl ⟨by norm_num,rfl,hf⟩)))
    exact .inr (.inr (.inr (.inr ⟨by norm_num,rfl,by
     linarith only[show (1:ℝ)≤d by exact_mod_cast hd]⟩)))

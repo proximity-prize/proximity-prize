@@ -164,7 +164,7 @@ theorem Trial.native_certificateED47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
   ∃ (r:E),r≠0∧4*H*spatialDegree r≤3*(8*Zarg+Yarg) ∧
    (d=.skip → ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f ∧
     raw s (φ J/φ e)=0∧alt s (φ J/φ e)=0):=by
- obtain ⟨mode,jet,jetNZ,jetCap,jetLocal⟩ :=
+ obtain ⟨mode,jet,jetNZ,jetCap,_,jetLocal⟩ :=
   native_certificate39 J e hJ he ha cop f fn fd H Zarg Yarg hh hz hy cap
  have one:spatialDegree (1:E)=0:=by
   have:=one_zero (infinity F)
