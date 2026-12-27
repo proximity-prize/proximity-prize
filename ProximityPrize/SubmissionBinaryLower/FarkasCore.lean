@@ -1,8 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
+set_option Elab.async false
 set_option linter.all false
-
 /-! Reflexive Farkas certificates for linear integer arithmetic (speed only).
 
 A `linarith only [h₁, …, hₙ]` leaf over `ℤ` is replaced by a plain term `FQ.fN k i h₁ … hₙ`.
@@ -737,5 +736,153 @@ theorem f25 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x
 theorem f26 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 : Int} {cs : List C} (h : allOk 26 cs = true) (i : Nat) :
     ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] (getC cs i).rs :=
   applyC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] 26 cs h i rfl
+
+
+/-! Head-goal `ApplyLe0` + compact certificate DSL `FQ.S` (semantics-preserving). -/
+@[reducible] noncomputable def ApplyLe0 (env : List Int) : List R → Prop
+  | .lt b a :: rs => @List.rec R (fun _ => Prop) (den env a ≤ den env b) (fun r _ ih => rden env r → ih) rs
+  | rs => ApplyRows env rs
+
+theorem applyLe0_aux (env : List Int) (a b : E) :
+    ∀ rs : List R, (rden env (.lt b a) → ApplyRows env rs) →
+      @List.rec R (fun _ => Prop) (den env a ≤ den env b) (fun r _ ih => rden env r → ih) rs
+  | [], h => Int.not_lt.mp h
+  | r :: rs, h => fun hr => applyLe0_aux env a b rs (fun hlt => h hlt hr)
+
+theorem applyLe0_of_applyRows (env : List Int) : ∀ rs : List R, ApplyRows env rs → ApplyLe0 env rs
+  | .lt b a :: rs, h => applyLe0_aux env a b rs h
+  | [], h => h
+  | .le _ _ :: _, h => h
+  | .ge _ _ :: _, h => h
+  | .gt _ _ :: _, h => h
+  | .eq _ _ :: _, h => h
+
+theorem applyLe0C (env : List Int) (n : Nat) (cs : List C) (h : allOk n cs = true) (i : Nat)
+    (hlen : env.length = n) : ApplyLe0 env (getC cs i).rs :=
+  applyLe0_of_applyRows env _ (applyC env n cs h i hlen)
+theorem g1 {x0 : Int} {cs : List C} (h : allOk 1 cs = true) (i : Nat) :
+    ApplyLe0 [x0] (getC cs i).rs :=
+  applyLe0C [x0] 1 cs h i rfl
+theorem g2 {x0 x1 : Int} {cs : List C} (h : allOk 2 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1] (getC cs i).rs :=
+  applyLe0C [x0, x1] 2 cs h i rfl
+theorem g3 {x0 x1 x2 : Int} {cs : List C} (h : allOk 3 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2] 3 cs h i rfl
+theorem g4 {x0 x1 x2 x3 : Int} {cs : List C} (h : allOk 4 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3] 4 cs h i rfl
+theorem g5 {x0 x1 x2 x3 x4 : Int} {cs : List C} (h : allOk 5 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4] 5 cs h i rfl
+theorem g6 {x0 x1 x2 x3 x4 x5 : Int} {cs : List C} (h : allOk 6 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5] 6 cs h i rfl
+theorem g7 {x0 x1 x2 x3 x4 x5 x6 : Int} {cs : List C} (h : allOk 7 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6] 7 cs h i rfl
+theorem g8 {x0 x1 x2 x3 x4 x5 x6 x7 : Int} {cs : List C} (h : allOk 8 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7] 8 cs h i rfl
+theorem g9 {x0 x1 x2 x3 x4 x5 x6 x7 x8 : Int} {cs : List C} (h : allOk 9 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8] 9 cs h i rfl
+theorem g10 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : Int} {cs : List C} (h : allOk 10 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9] 10 cs h i rfl
+theorem g11 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 : Int} {cs : List C} (h : allOk 11 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10] 11 cs h i rfl
+theorem g12 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 : Int} {cs : List C} (h : allOk 12 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] 12 cs h i rfl
+theorem g13 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 : Int} {cs : List C} (h : allOk 13 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12] 13 cs h i rfl
+theorem g14 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 : Int} {cs : List C} (h : allOk 14 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13] 14 cs h i rfl
+theorem g15 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 : Int} {cs : List C} (h : allOk 15 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14] 15 cs h i rfl
+theorem g16 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : Int} {cs : List C} (h : allOk 16 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15] 16 cs h i rfl
+theorem g17 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : Int} {cs : List C} (h : allOk 17 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16] 17 cs h i rfl
+theorem g18 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : Int} {cs : List C} (h : allOk 18 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17] 18 cs h i rfl
+theorem g19 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 : Int} {cs : List C} (h : allOk 19 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18] 19 cs h i rfl
+theorem g20 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 : Int} {cs : List C} (h : allOk 20 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19] 20 cs h i rfl
+theorem g21 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 : Int} {cs : List C} (h : allOk 21 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20] 21 cs h i rfl
+theorem g22 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 : Int} {cs : List C} (h : allOk 22 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21] 22 cs h i rfl
+theorem g23 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 : Int} {cs : List C} (h : allOk 23 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22] 23 cs h i rfl
+theorem g24 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 : Int} {cs : List C} (h : allOk 24 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23] 24 cs h i rfl
+theorem g25 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 : Int} {cs : List C} (h : allOk 25 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24] 25 cs h i rfl
+theorem g26 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 : Int} {cs : List C} (h : allOk 26 cs = true) (i : Nat) :
+    ApplyLe0 [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] (getC cs i).rs :=
+  applyLe0C [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] 26 cs h i rfl
+
+namespace S
+abbrev a := FQ.E.add
+abbrev s := FQ.E.sub
+abbrev m := FQ.E.mul
+abbrev u := FQ.E.mulr
+abbrev n := FQ.E.neg
+abbrev v := FQ.E.v
+abbrev k := FQ.E.k
+abbrev L := FQ.R.le
+abbrev T := FQ.R.lt
+abbrev G := FQ.R.ge
+abbrev H := FQ.R.gt
+abbrev E := FQ.R.eq
+abbrev p := FQ.C.mk
+abbrev v0 := FQ.E.v 0
+abbrev v1 := FQ.E.v 1
+abbrev v2 := FQ.E.v 2
+abbrev v3 := FQ.E.v 3
+abbrev v4 := FQ.E.v 4
+abbrev v5 := FQ.E.v 5
+abbrev v6 := FQ.E.v 6
+abbrev v7 := FQ.E.v 7
+abbrev v8 := FQ.E.v 8
+abbrev v9 := FQ.E.v 9
+abbrev v10 := FQ.E.v 10
+abbrev v11 := FQ.E.v 11
+abbrev v12 := FQ.E.v 12
+abbrev v13 := FQ.E.v 13
+abbrev v14 := FQ.E.v 14
+abbrev v15 := FQ.E.v 15
+abbrev v16 := FQ.E.v 16
+abbrev v17 := FQ.E.v 17
+abbrev v18 := FQ.E.v 18
+abbrev v19 := FQ.E.v 19
+abbrev v20 := FQ.E.v 20
+abbrev v21 := FQ.E.v 21
+abbrev v22 := FQ.E.v 22
+abbrev v23 := FQ.E.v 23
+abbrev v24 := FQ.E.v 24
+abbrev v25 := FQ.E.v 25
+abbrev z0 := FQ.E.k 0
+abbrev z1 := FQ.E.k 1
+theorem P {a b : Int} (h : b < a → False) : a ≤ b := Int.not_lt.mp h
+theorem Q {a b : Int} (h : b ≤ a → False) : a < b := Int.not_le.mp h
+end S
 
 end ProximityPrize.SubmissionBinaryLower.FQ

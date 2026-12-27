@@ -1,11 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.TEdge70
 import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
+set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 600000
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430 B6430Wall1R B6407NativePlace
-
 structure EdgeBonus70 (h g z u n d c x:ℤ) : Prop where
  cn:0≤c
  fee:g-4*h≤c
@@ -14,7 +13,6 @@ structure EdgeBonus70 (h g z u n d c x:ℤ) : Prop where
  simple:g=0  →  u=1  →  4*h≤x
  odd:g=4*h  →  0<u  →  u%4≠2 ∧ u%4≠3
  near:g=4*h  →  u=0  →  0<n  →  2≤d ∧ (4≤n  →  6≤d)
-
 private theorem edge_zero70 {h z u d t x:ℤ} (hp:4≤h) (zn:0≤z) (zd:4*h∣z) (ord:h*u=z+t)
     (lo:-(u%2)≤d) (cov:z≤x) (one:u=1 → 4*h≤x) :
     (0≤h*d ∨ 0≤-t-h ∨ 0≤t-3*h ∨ 0≤x-4*h) ∧
@@ -43,7 +41,6 @@ private theorem edge_zero70 {h z u d t x:ℤ} (hp:4≤h) (zn:0≤z) (zd:4*h∣z)
   omega
  have :=Int.le_of_dvd (show 0<z by omega) (show 4*h∣z from ⟨m,hm⟩)
  omega
-
 private theorem edge_residues70 {h g u d t:ℤ} (hp:4≤h) (gp:4*h≤g) (alt:g=4*h∨8*h≤g)
   (ord:h*u=t) (lo:-(u%2)≤d) (odd:g=4*h → 0<u → u%4≠2∧u%4≠3) :
   (0≤g-8*h ∨ 0≤h*d ∨ 0≤5*h-t ∨ 0≤t-9*h) ∧
@@ -85,7 +82,6 @@ private theorem edge_residues70 {h g u d t:ℤ} (hp:4≤h) (gp:4*h≤g) (alt:g=4
   ·rw[five] at ord;omega
   have :=big 9 (by omega);omega
  omega
-
 theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
  (lj:l+2=j) (hl:2≤l) (fr:Frame j l i b v k r e w g a z u n d)
  (node:g=0 → (i=1∨v=1) → e=0) (sharp:g=0 → r=1 → w=1 → k≤1)

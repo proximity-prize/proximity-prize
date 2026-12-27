@@ -1,9 +1,8 @@
 import ProximityPrize.Benchmark.BinaryTargetLower
 import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.Tactic
-
+set_option Elab.async false
 set_option linter.all false
-
 /-!
 # Concrete 64.01-bit parameters and linearized domain vanishing polynomial
 Defines the 64.01-bit challenge parameters:

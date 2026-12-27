@@ -2,11 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.KeyLookup68
 import ProximityPrize.SubmissionBinaryLower.WeightedQuadraticK6410
 import ProximityPrize.SubmissionBinaryLower.ProfileSecant
 import ProximityPrize.SubmissionBinaryLower.QuotRows67
-
-
-set_option linter.all false
 set_option Elab.async false
-
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6410TiltedT3
 open B6401Params
 open B6401ContactKerD B6407IntSmallCerts
@@ -631,15 +628,15 @@ theorem exactCount_eq (w W s : ℕ) : exactCount w W s = varsKerDExact w W s := 
   rfl
 
 def priceNum67 (q B H : ℕ) : ℕ :=
- ((2*B-1)*H+q*1048576*B)*428565+
+ ((2*B-1)*H+q*1048576*B)*428485+
   1048577*(q*B+H*(1+2097149*(2*B-1)+2*(B-2097151)))
-theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428565) :
+theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428485) :
  B6410ArkLib.arklibBoundPowQ q B H ≤ (L : ℚ) := by
- have hh : (priceNum67 q B H:ℚ) ≤ ((L*428565 : ℕ) : ℚ) := by exact_mod_cast h
+ have hh : (priceNum67 q B H:ℚ) ≤ ((L*428485 : ℕ) : ℚ) := by exact_mod_cast h
  have hpos : 1 ≤ 2*B := by omega
  unfold priceNum67 at hh
  push_cast [Nat.cast_sub hpos] at hh
- change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428565:ℕ):ℚ)) *
+ change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428485:ℕ):ℚ)) *
      ((q:ℚ)*(B:ℚ)+(H:ℚ)*(1+(2*((1048575:ℕ):ℚ)-1)*(2*(B:ℚ)-1)+
        2*((B-2097151:ℕ):ℚ))) + (q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
  simp only [Nat.cast_ofNat]
@@ -686,7 +683,7 @@ def tested68 (p : Plan) : Bool :=
      objective p p.hi (p.dg:ℚ) < quot68 p p.hi ∧
      objective p p.hi (top p.d2 p.dg p.d1 p.hi) < quot68 p p.hi) ∧
     0 < degree p ∧ height p ≤ 5000000000000000000 ∧
-    TiltedArithmetic69.priceNum67 1 (degree p) (height p) ≤ 5000000000000000000*428565 ∧
+    TiltedArithmetic69.priceNum67 1 (degree p) (height p) ≤ 5000000000000000000*428485 ∧
     degree p ≤ 99950 ∧ height p < 2^192)
 
 theorem tested68_sound (p : Plan) (h : tested68 p = true)

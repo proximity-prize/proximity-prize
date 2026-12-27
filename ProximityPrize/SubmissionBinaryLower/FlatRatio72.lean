@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FlatCuts72
 import ProximityPrize.SubmissionBinaryLower.ContactLog72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace

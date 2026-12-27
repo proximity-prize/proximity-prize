@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.TMiddle69
 set_option Elab.async false
-set_option autoImplicit false
 set_option linter.all false
+set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430
 set_option maxHeartbeats 2300000

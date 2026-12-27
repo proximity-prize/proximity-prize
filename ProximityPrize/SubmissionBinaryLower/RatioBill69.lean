@@ -1,13 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.LightAccount72
 import ProximityPrize.SubmissionBinaryLower.LogAccount72
 import ProximityPrize.SubmissionBinaryLower.CapsBilling65
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
-
 def HardRow72 (x:ℕ→ℚ) (db dp dt:ℚ) : Prop :=
  LogRow72 x db dp dt ∨ FlatRow72 x db dp dt ∨ FlatNilRow72 x db dp dt
-
 def RatioBill69 (x:ℕ→ℚ) (z db dp dt:ℚ) : Prop :=
   721*db+373*dp ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+
     900*(x 4+x 5)-328*x 5-891*x 6 ∧

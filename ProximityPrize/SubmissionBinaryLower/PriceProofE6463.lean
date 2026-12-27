@@ -1,788 +1,771 @@
-import ProximityPrize.SubmissionBinaryLower.AffineZero68
-import ProximityPrize.SubmissionBinaryLower.Extra53
-import ProximityPrize.SubmissionBinaryLower.LocalPay71PriceProofE6463x98
+import ProximityPrize.SubmissionBinaryLower.LocalE64Small72
+import ProximityPrize.SubmissionBinaryLower.LocalPay72PriceProofE6463x524tr3
+import ProximityPrize.SubmissionBinaryLower.LocalPay72PriceProofE6463x289tr2
+import ProximityPrize.SubmissionBinaryLower.LocalPay71PriceProofE6463x120p0r0
 import ProximityPrize.SubmissionBinaryLower.WideEven70
 import ProximityPrize.SubmissionBinaryLower.EvenSpan70
 import ProximityPrize.SubmissionBinaryLower.BranchA32Cert0x66
 import ProximityPrize.SubmissionBinaryLower.BranchE128Cert0x66
-import ProximityPrize.SubmissionBinaryLower.BranchE128spread67
-import ProximityPrize.SubmissionBinaryLower.BranchE256Cert0x66
+import ProximityPrize.SubmissionBinaryLower.Join70F32
+import ProximityPrize.SubmissionBinaryLower.PriceNativeE1024x69
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE64x60
 import ProximityPrize.SubmissionBinaryLower.AffineLocal4x68
 import ProximityPrize.SubmissionBinaryLower.AffineLocal7x68
 import ProximityPrize.SubmissionBinaryLower.LocalF128At1024x65
 import ProximityPrize.SubmissionBinaryLower.PriceSiteE32y60
 import ProximityPrize.SubmissionBinaryLower.FreshE12864
-import ProximityPrize.SubmissionBinaryLower.LocalE64At64x65
-import ProximityPrize.SubmissionBinaryLower.PointE6463
 import ProximityPrize.SubmissionBinaryLower.PriceSiteExtra61
-import ProximityPrize.SubmissionBinaryLower.PointA6463
+import ProximityPrize.SubmissionBinaryLower.PointP6463
 import ProximityPrize.SubmissionBinaryLower.Price60
+import ProximityPrize.SubmissionBinaryLower.RationalRows
 set_option Elab.async false
-
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower
+private abbrev _a:=@ProximityPrize.SubmissionBinaryLower.RationalRows.reject
 section
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 49000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem pay71PriceProofE6463x268p0r0:EvenRules53 64 ⟨20000003000,18650683194,-19999997000,8072458030,8290186445,-16362644074,-9687214806,698514281,3011785538,16362644194,209426907,200,200,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with d0x0|d0x0|d0x0
-  ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-   ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,yn,ay,ezr,erz,az,d0x0,d1x0]
-   ·rcases step53 w (0) with d2x0|d2x0
-    ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,ezr,d0x0,d2x0]
-    ·rcases splitGap53 h.q.hp (by decide) (0) with d3x0|d3x0
-     ·linarith only[h.q.hc,h.q.hv.1,h.so,h.pay.pos,h.pay.pole.1,ut,ay,ez,erz,kz,d1x1,d2x0,d3x0]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.so,h.pay.pos,h.pay.pole.1,ut,ay,erz,d0x0,d1x1,d3x0]
-   ·rcases splitGap53 h.q.hp (by decide) (0) with d2x0|d2x0
-    ·linarith only[h.q.he.2,d0x0,d1x1,d1x2,d2x0]
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d3x0|d3x0
-     ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,ay,ez,az,d0x0,d2x0,d3x0]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,d0x0,d2x0,d3x0]
-   ·rcases splitGap53 h.q.hp (by decide) (0) with d2x0|d2x0
-    ·linarith only[h.q.he.2,d0x0,d1x1,d1x2,d2x0]
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d3x0|d3x0
-     ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,ay,erz,az,d0x0,d2x0,d3x0]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,erz,d0x0,d3x0]
-   ·rcases splitGap53 h.q.hp (by decide) (0) with d2x0|d2x0
-    ·linarith only[h.q.he.2,d0x0,d1x1,d1x2,d2x0]
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d3x0|d3x0
-     ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,ay,ez,az,d0x0,d2x0,d3x0]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,d0x0,d2x0,d3x0]
-   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d2x0|d2x0
-    ·rcases step53 w (1) with d3x0|d3x0
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.pay.pole.1,ut,ay,ez,erz,d1x1,d1x2,d1x3,d3x0]
-     ·linarith only[h.q.hc,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,ay,ez,d0x0,d1x2,d2x0,d3x0]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,ya,erz,d1x1,d2x0]
-   ·rcases step53 k (0) with d2x0|d2x0
-    ·linarith only[h.q.hc,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,ay,ez,d0x0,d1x1,d1x2,d2x0]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pole.1,ut,ay,ez,erz,d1x1,d1x3,d2x0]
-  ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.bi,h.so,h.pay.pole.1,h.pay.floor,ut,ay,ez,erz,az,d0x0]
-  ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,uk,yn,ez,kwz,d0x0]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases step53 k (2) with d0x0|d0x0
-  ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
-   ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,h.pay.pos,h.pay.pole.1,ur,yn,hg,hw,d1x0]
-   ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,yn,hg,ie,d0x0,d1x0,d1x2,d1x3,d1x5]
-  ·linarith only[h.q.hc,h.q.hi,h.q.hv.2,h.b0,h.so,h.pay.pos,h.pay.pole.1,av,yn,ay,hg,ie,hw,d0x0]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases splitGap53 h.q.hp (by decide) (21) with d0x0|d0x0
-  ·rcases step53 r (42) with d1x0|d1x0
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,hg,ie,lm,d1x0]
-   ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
-    ·rcases splitMultiple53 hb0 (by decide) (2) with d3x0|d3x0
-     ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d0x0,d3x0]
-     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
-      ·rcases h.cash67 with d5x0|⟨d5x0,d5x1⟩
-       ·linarith only[d4x0,d5x0]
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,un,yn,cm,lm,high.eq,high.w2,d0x0,d3x0,d4x0,d5x1]
-      ·rcases h.bucket hg with d5x0|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩
-       ·linarith only[h.q.hc,h.bi,h.pay.pole.1,ut,yn,high.eq,d0x0,d1x0,d2x0,d3x0,d4x1,d4x2,d4x3,d5x0]
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d0x0,d5x0]
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d0x0,d5x0]
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d0x0,d5x0]
-      ·rcases h.bucket hg with d5x0|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩|⟨d5x0,d5x1⟩
-       ·rcases step53 b (0) with d6x0|d6x0
-        ·rcases step53 i (0) with d7x0|d7x0
-         ·linarith only[h.q.hc,h.q.he.2,h.pay.pole.1,ut,yn,lm,high.eq,d0x0,d2x0,d3x0,d4x3,d5x0,d6x0,d7x0]
-         ·linarith only[h.q.he.2,d2x0,d4x1,d7x0]
-        ·linarith only[h.q.he.2,h.bi,d2x0,d4x1,d6x0]
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d0x0,d5x0]
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d0x0,d5x0]
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d0x0,d5x0]
-      ·linarith only[h.q.hv.1,h.q.hv.2,hg,ie,lm,high.eq,d0x0,d4x1]
-      ·linarith only[h.q.hv.1,h.q.hv.2,hg,ie,lm,high.eq,d0x0,d4x1]
-    ·linarith only[h.q.he.2,h.q.hv.2,hg,high.eq,high.w2,d0x0,d2x0,d2x1]
-  ·rcases h.bucket hg with d1x0|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩
-   ·rcases splitMultiple53 hb0 (by decide) (2) with d2x0|d2x0
-    ·rcases step53 w (77) with d3x0|d3x0
-     ·rcases splitGap53 h.q.hp (by decide) (25) with d4x0|d4x0
-      ·rcases step53 i (0) with d5x0|d5x0
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.b0,hg,la,high.eq,d2x0,d4x0,d5x0]
-       ·rcases splitMultiple53 hb0 (by decide) (1) with d6x0|d6x0
-        ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d4x0,d6x0]
-        ·linarith only[h.q.hc,h.q.hv.2,h.q.ha,h.bi,h.pay.pos,h.pay.pole.1,av,yn,hg,ie,high.eq,d3x0,d5x0,d6x0]
-      ·rcases step53 k (38) with d5x0|d5x0
-       ·linarith only[h.q.hc,h.q.hv.1,h.b0,h.so,h.pay.pos,un,ut,yn,ay,ie,high.eq,d1x0,d4x0,d5x0]
-       ·rcases h.vCases with d6x0|⟨d6x0,d6x1,d6x2,d6x3,d6x4,d6x5⟩
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,ut,yn,hg,d2x0,d3x0,d5x0,d6x0]
-        ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,yn,ie,high.eq,d1x0,d4x0,d6x0,d6x1,d6x5]
-     ·rcases h.highCash64 high.toHigh53 with ⟨d4x0,d4x1⟩|d4x0|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩
-      ·rcases h.uCases with d5x0|⟨d5x0,d5x1,d5x2,d5x3,d5x4⟩
-       ·rcases splitGap53 h.modT (by decide) (0) with d6x0|d6x0
-        ·linarith only[d4x0,d5x0,d6x0]
-        ·rcases step53 k (37) with d7x0|d7x0
-         ·linarith only[h.q.hv.1,h.q.hv.2,h.b0,h.so,d3x0,d7x0]
-         ·linarith only[h.q.hc,h.q.hv.1,h.b0,h.so,h.pay.pos,un,ay,ie,high.eq,d1x0,d2x0,d3x0,d6x0,d7x0]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.b0,h.so,h.pay.pos,um,ay,hg,ie,high.eq,d2x0,d4x0,d5x2]
-      ·linarith only[h.q.hv.1,h.q.hv.2,h.b0,h.so,high.eq,d1x0,d2x0,d3x0,d4x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d5x0|d5x0
-       ·linarith only[ay,d4x1,d5x0]
-       ·rcases splitGap53 h.q.hp (by decide) (25) with d6x0|d6x0
-        ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.b0,h.so,hg,high.eq,d2x0,d4x1,d6x0]
-        ·rcases step53 k (38) with d7x0|d7x0
-         ·linarith only[h.q.hc,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,ay,ie,high.eq,d1x0,d5x0,d6x0,d7x0]
-         ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,hg,d2x0,d3x0,d5x0,d7x0]
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.b0,h.so,h.pay.pole.1,h.pay.floor,ut,ay,hg,high.eq,d2x0,d4x2]
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
-      ·rcases h.cash67 with d5x0|⟨d5x0,d5x1⟩
-       ·linarith only[d4x0,d5x0]
-       ·linarith only[h.q.hc,h.q.he.1,h.bi,un,ay,lm,high.eq,high.w5,d1x0,d2x0,d3x0,d4x0,d4x1,d5x1]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,ut,ay,high.eq,d0x0,d1x0,d2x0,d3x0,d4x1,d4x2,d4x3]
-      ·rcases h.highCash64 high.toHigh53 with ⟨d5x0,d5x1⟩|d5x0|⟨d5x0,d5x1,d5x2,d5x3⟩|⟨d5x0,d5x1,d5x2,d5x3⟩
-       ·linarith only[d4x0,d5x0]
-       ·linarith only[h.q.hi,high.eq,d0x0,d1x0,d3x0,d4x1,d4x2,d5x0]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,ut,ay,high.eq,d0x0,d1x0,d2x0,d3x0,d4x1,d5x2,d5x3]
-       ·rcases step53 b (0) with d6x0|d6x0
-        ·rcases step53 i (0) with d7x0|d7x0
-         ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d8x0|d8x0
-          ·linarith only[h.q.hc,h.q.hi,h.pay.pole.1,ut,ay,high.eq,d0x0,d1x0,d2x0,d3x0,d4x1,d5x3,d6x0,d8x0]
-          ·rcases splitGap53 h.q.hp (by decide) (22) with d9x0|d9x0
-           ·rcases step53 k (53) with d10x0|d10x0
-            ·linarith only[ya,lm,high.w5,d1x0,d2x0,d3x0,d4x1,d7x0,d8x0,d10x0]
-            ·rcases step53 p (156) with d11x0|d11x0
-             ·linarith only[h.q.he.2,high.eq,high.w5,d1x0,d3x0,d5x3,d7x0,d9x0,d10x0,d11x0]
-             ·rcases step53 w (87) with d12x0|d12x0
-              ·linarith only[h.q.hc,h.q.hi,h.pay.pole.1,ut,ya,hg,high.eq,d0x0,d3x0,d5x3,d6x0,d8x0,d10x0,d12x0]
-              ·linarith only[h.q.he.2,high.w5,d1x0,d7x0,d9x0,d12x0]
-           ·rcases step53 r (46) with d10x0|d10x0
-            ·linarith only[h.q.hi,d3x0,d4x1,d9x0,d10x0]
-            ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (3) with d11x0|d11x0
-             ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.pay.pole.1,ut,ay,high.eq,d1x0,d2x0,d3x0,d5x3,d6x0,d10x0,d11x0]
-             ·rcases splitGap53 h.q.hp (by decide) (23) with d12x0|d12x0
-              ·linarith only[h.q.he.2,ya,hg,high.eq,high.w5,d7x0,d11x0,d12x0]
-              ·rcases step53 k (54) with d13x0|d13x0
-               ·linarith only[high.w5,d1x0,d2x0,d3x0,d4x1,d7x0,d12x0,d13x0]
-               ·rcases splitGap53 h.q.hp (by decide) (25) with d14x0|d14x0
-                ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.pay.pole.1,ut,ay,high.eq,high.w5,d1x0,d3x0,d5x3,d6x0,d13x0,d14x0]
-                ·linarith only[h.q.hc,h.pay.pole.1,ut,ay,high.eq,high.w5,d1x0,d2x0,d3x0,d4x1,d5x3,d6x0,d7x0,d14x0]
-         ·linarith only[h.q.he.2,d3x0,d4x1,d7x0]
-        ·linarith only[h.q.he.2,h.bi,d3x0,d4x1,d6x0]
-      ·linarith only[h.q.hc,h.q.he.1,h.bi,h.pay.pole.1,ut,ay,ie,lm,high.eq,high.w5,d1x0,d2x0,d3x0,d4x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.bi,h.pay.pole.1,ut,ay,ie,lm,high.eq,high.w5,d1x0,d2x0,d3x0,d4x3]
-     ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,h.pay.floor,yn,ie,high.eq,d0x0,d1x0,d2x0,d3x0,d3x1,d3x5]
-   ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,av,yn,lm,high.eq,high.w2,d1x0,d1x1]
-   ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,av,yn,lm,high.eq,high.w2,d1x0,d1x1]
-   ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,cm,lm,high.eq,high.w2,d1x1]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+open ProximityPrize.SubmissionBinaryLower.FQ.S
+private def e:=a (k 524288) v5
+private def f:=s v3 (m 2 v4)
+private def i:=m 2 v19
+private def o:=s (a v7 v3) v4
+private def q:=s (a v0 v1) v1
+private def r:=s v11 v12
+private def t:=s (s (s o v20) (a i v21)) v19
+private def A:=s (s v8 (m 2 v20)) (a i v21)
+private def B:=a (a (m 20000003000 q) (m 3000 v1)) (m (-19999997000) v2)
+private def D:=s (a (s e v6) v20) v19
+private def I:=a (a (a (a (a (a (a (m 2145700782 q) (m 1851418987 v1)) (m (-1743609316) v2)) (m 649794923 (s (s v8 (m 2 v21)) (a i v20)))) (m 788927103 (s (s (s o v21) (a i v20)) v19))) (m (-1345825938) f)) (m (-857452777) (s (a (s e v6) v21) v19))) (m 11046815 (s r (m 0 (a i v20))))
+private def J:=a (s e v6) v19
+private def M:=m 2 v20
+private def N:=s (k 1202808589236608) (m 3807119600 v13)
+private def U:=a (a (a (a (a (a (a (m 27572021367 q) (m 3000 v1)) (m (-39999997000) v2)) (m 9020773236 A)) (m 21091304418 t)) (m (-30112077254) f)) (m (-18551245331) D)) (m 2373682803 (s r (m 0 (a i v21))))
+private def V:=a (a (a (a (a (a (a (m 2145700782 q) (m 1851418987 v1)) (m (-1743609316) v2)) (m 649794923 A)) (m 788927103 t)) (m (-1345825938) f)) (m (-857452777) D)) (m 11046815 (s r (m 0 (a i v21))))
+private def W:=a (k (-341516128000)) (m 1100000 v13)
+private def b0:=a (a (a (a (a (a (a (m 230511792 q) (m 188706389 v1)) (m (-177941918) v2)) (m 64166961 A)) (m 82564929 t)) (m (-144308410) f)) (m (-87126521) D)) (m 1675251 (s r (m 0 (a i v21))))
+private def b1:=a (a (m 13178993633 q) (m 9279409746 v1)) (m (-23098862985) v2)
+private def b2:=a (a (a (a (a B (m 4257456668 (s (s v8 (m 2 v21)) (a i v20)))) (m 10844002953 (s (s (s o v21) (a i v20)) v19))) (m 20000000000 f)) (m (-9489103300) (s (a (s e v6) v21) v19))) (m 732008685 (s r (m 0 (a i v20))))
+private def b3:=m 0 (v 28)
+private def b4:=m 0 (n (v 26))
+private def b5:=m 0 (v 30)
+private def b6:=m 0 (v 27)
+private def b7:=m 0 (v 31)
+private def b8:=a (a (a (a (a B (m 4735982168 A)) (m 10331910945 t)) (m (-15067892713) f)) (m (-9310321595) D)) (m 937943834 (s r (m 0 (a i v21))))
+private def b9:=a (a (a (a (a (a (a (m 260000002000 q) (m 260000002000 v1)) (m (-91291241363) v2)) (m (-36552151587) A)) (m 82197782768 t)) (m (-45645621181) f)) (m (-36552157587) D)) (m 0 (s r (m 0 (a i v21))))
+private def ba:=a (a (a (a (a (a (a (m 1714412510 q) (m 1583548609 v1)) (m (-3339644586) v2)) (m 720463233 A)) (m 949376561 t)) (m (-1669823793) f)) (m (-993948078) D)) (m 33550609 (s r (m 0 (a i v21))))
+private def bb:=m 2 v24
+private def bc:=m 0 (n (v 29))
+private def bd:=s o v19
+private def be:=a (s (s (s N (m 93175120 v25)) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)
+private def bf:=a (a (m 852798490 q) (m 20939660 v1)) (m (-907043819) v2)
+private def bg:=m 2 (v 27)
+private def bh:=m 2 v23
+private def bi:=m 6000 e
+private def bj:=m 2 v21
+private def bk:=a (s (s (s N (m 93175120 (v 26))) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)
+private def bl:=s (a (a (a W (m 20000 v25)) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)
+private def bm:=a (a (m 5366206415 q) (m 3000 v1)) (m (-6332539600) v2)
+private def bo:=m 200 e
+private def bp:=a (m 2 (v 28)) v20
+private def bq:=m 2 v22
+private def br:=a (a (m 230511792 q) (m 188706389 v1)) (m (-177941918) v2)
+private def bs:=s (a (a (a W (m 20000 (v 26))) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)
+private def bt:=s (a (a (a W (m 20000 (v 27))) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)
+private def bu:=s (k 342316128000) (m 1100000 v13)
+private def bv:=m 0 (v 32)
+private def bw:=a (s (s (s N (m 93175120 (v 27))) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)
+private def bx:=m 0 (v 29)
+private def bz:=m 0 (n (v 28))
+private def bA:=a (a (a (s (m 4 (s (a v7 v6) v16)) (m 4 v13)) (m 2 v18)) v14) (k 11)
+private def bB:=a (a (m 48819126 q) (m 46734500 v1)) (m (-44578460) v2)
+private def bC:=s r (m 0 (a i v21))
+private def bD:=a (s e v6) v20
+private def bE:=a (a (a (m 17 v13) (m 7 v11)) (m 4 v14)) (m 16 v16)
+private def bF:=a (a (m 2145700782 q) (m 1851418987 v1)) (m (-1743609316) v2)
+private def bG:=m 0 (v 33)
+private def bH:=m 0 (n (v 27))
+private def bI:=a (a (m 577657605 q) (m 514299389 v1)) (m (-505709319) v2)
+private def bJ:=a M v23
+private def bK:=a (a (a (a (a (a (a (a (a (m 466400316 q) (m 20939660 v1)) (m (-568547085) v2)) (m 192647041 (s (s v8 i) (a M v21)))) (m 260892369 (s (s bd (a M v21)) v20))) (m (-437385501) f)) (m (-273752075) (s J v20))) (m 2399376 (s r (m 0 (a M v21))))) (m 93980740 v24)) (m 923095711 v23)
+private def bL:=a (a (a (a (a (a (a (a (a (m 1947423700 q) (m 1649501500 v1)) (m (-1548511500) v2)) (m 554389700 (s (s v8 i) (a M v21)))) (m 725473000 (s (s bd (a M v21)) v20))) (m 1669505200 f)) (m (-770690900) (s J v20))) (m 0 (s r (m 0 (a M v21))))) (m 261579000 v24)) (m 5000 v23)
+private def bM:=a (a (a (a (m 22 v13) (m 3 v11)) (m 15 v14)) (m 13 v18)) (m 6 v16)
+private def bN:=a (a (m 20000003000 q) (m 18650683194 v1)) (m (-19999997000) v2)
+private def bO:=a (a (m 10000003000 q) (m 9790651988 v1)) (m (-9398112841) v2)
+private def bP:=a (a (a (a (a (a (a (a (m 3000 q) (m 3000 v1)) (m (-19999997000) v2)) (m (-8965517041) (s (s v8 i) bp))) (m 20000000200 (s (s bd bp) (v 28)))) (m 20000000000 f)) (m (-8965517241) (s J (v 28)))) (m 4991263100 (s r (m 0 bp)))) (m 6896551724 v23)
+private def bQ:=s (s v15 v18) v13
+private def bR:=m (-1845690659) f
+private def bS:=a (a (m 241557883 q) (m 205289274 v1)) (m (-194064375) v2)
+private def bT:=a bh v20
+private def bU:=a (a (a (a (a (a br (m 64166961 (s (s v8 (m 2 v25)) (a i v20)))) (m 82564929 (s (s (s o v25) (a i v20)) v19))) (m (-144308410) f)) (m (-87126521) (s (a (s e v6) v25) v19))) (m 1675251 (s r (m 0 (a i v20))))) (m 27521773 (v 29))
+private def bV:=a (a (m 32504625 q) (m 30918210 v1)) (m (-29340872) v2)
+private def bW:=a (a (a (a (a (a br (m 64166961 (s (s v8 bb) (a i v20)))) (m 82564929 (s (s (s o v24) (a i v20)) v19))) (m (-144308410) f)) (m (-87126521) (s (a (s e v6) v24) v19))) (m 1675251 (s r (m 0 (a i v20))))) (m 27521773 (v 28))
+private def bX:=a (a (a (a (a (a (a bB (m 18874260 (s (s v8 M) (a bj v22)))) (m 18147647 (s (s (s o v20) (a bj v22)) v21))) (m (-36484871) f)) (m (-21415515) (s bD v21))) (m 1500000 (s r (m 0 (a bj v22))))) (m 5669098 v25)) (m 50 v24)
+private def bY:=a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 M) (a bj v22)))) (m 5285194778 (s (s (s o v20) (a bj v22)) v21))) bR) (m (-6709631641) (s bD v21))) (m 193488184 (s r (m 0 (a bj v22))))) (m 1701811832 v25)) (m 0 (v 26))
+private def bZ:=a (a (a (a (a (a (a (a (a (a (a bf (m 192647041 A)) (m 260892369 t)) (m (-437385501) f)) (m (-273752075) D)) (m 2399376 bC)) (m 93980740 v24)) (m 923095711 (v 29))) (m 10209092 (v 27))) (m 10122906 i)) bi) (m 0 v5)
+private def ca:=a (a (a (a (a bm (m 1392582201 A)) (m 3482726670 t)) (m (-4875308471) f)) (m (-3024158158) D)) (m 0 bC)
+private def cb:=a (a (a (a (a (a (a (a (a (a (a bB (m 18874260 A)) (m 18147647 t)) (m (-36484871) f)) (m (-21415515) D)) (m 1500000 bC)) (m 5669098 v24)) (m 50 (v 29))) (m 334244 (v 27))) (m 100 i)) (m 93800 e)) (m 0 v5)
+private def cd:=m 0 (n (v 31))
+private def ce:=s (s bd bJ) v20
+private def cf:=a (a (k 52) (m 8 v15)) (m 16 v7)
+private def cg:=a (a (a (a (a (a bN (m 8072458030 (s (s v8 i) bp))) (m 8290186445 (s (s bd bp) (v 28)))) (m (-16362644074) f)) (m (-9687214806) (s J (v 28)))) (m 698514281 (s r (m 0 bp)))) (m 3011785538 v23)
+private def ch:=m 118381417 e
+private def ci:=a (a (a (a (a (a bf (m 192647041 (s (s v8 i) bp))) (m 260892369 (s (s bd bp) (v 28)))) (m (-437385501) f)) (m (-273752075) (s J (v 28)))) (m 2399376 (s r (m 0 bp)))) (m 93980740 v23)
+private def cj:=a (a (a (k 70) (m 16 v15)) (m 9 v7)) (m 3 v9)
+private def ck:=m 20000000120 (v 28)
+private def cl:=a (a (a (a (a (a (a (m 40000003000 q) (m 40000003000 v1)) (m (-39999997000) v2)) (m 14665598443 A)) (m 18249581226 t)) (m (-32915179269) f)) (m (-19454822929) D)) (m 602620952 bC)
+private def cm:=a (a (a (a (a (a bB (m 18874260 (s (s v8 i) bp))) (m 18147647 (s (s bd bp) (v 28)))) (m (-36484871) f)) (m (-21415515) (s J (v 28)))) (m 1500000 (s r (m 0 bp)))) (m 5669098 v23)
+private def cn:=m 8411034840 v20
+private def co:=m 2808313920 v19
+private def cp:=a (a (m 430872275 q) (m 443132935 v1)) (m (-499999900) v2)
+private def cq:=a (a (m 200002000 q) (m 195814980 v1)) (m (-260045952) v2)
+private def cs:=a (a (m 27572021367 q) (m 3000 v1)) (m (-39999997000) v2)
+private def ct:=s (s v8 i) bJ
+private def cu:=a (s e v6) v22
+private def cv:=s J v20
+private def cw:=m (-15067892713) f
+private def cx:=s o v20
+private def cy:=a bb v20
+private def cz:=s (a (a (a (s (a (k (-1712859929350144)) (m 3601720800 v13)) (m 80038240 (v 26))) (m 8753350682 v0)) (m 34526071400 v1)) (m 12915231162 v2)) (m 7225152160 v19)
+private def cA:=a (s (s (s bu (m 20000 (v 27))) (m 1433000 v0)) (m 1403000 v1)) (m 1346750 v2)
+private def cB:=a (s (s (s bu (m 20000 (v 26))) (m 1433000 v0)) (m 1403000 v1)) (m 1346750 v2)
+private def cC:=a (s (s (s bu (m 20000 v25)) (m 1433000 v0)) (m 1403000 v1)) (m 1346750 v2)
+private def cD:=s (s (s o v21) (a i v20)) v19
+private def cE:=s r (m 0 bJ)
+private def cF:=m 7454009600 v22
+private def cG:=m 8000000 v20
+private def cH:=m 9680000 v19
+private def cI:=m 2 v25
+private def cJ:=a (s e v6) v21
+private def cK:=s (s bd bT) v23
+private def cL:=m 2 v13
+private def cM:=m 200 i
+private def cN:=m 2 (v 28)
+private def cO:=m 2422166 (v 26)
+private def cP:=m (-437385501) f
+private def cQ:=m 3900294720 v20
+private def cR:=a (a (m 11107612636 q) (m 10344408945 v1)) (m (-9941775957) v2)
+private def cS:=m 923095711 (v 28)
+private def _o:=L z0 v0
+private def _n:=L z0 v1
+private def _l:=L z0 v2
+private def _j:=E v18 (a v3 (m 2 v16))
+private def _c:=E v15 (a (s (a (a (m 2 v3) (m 2 v16)) v7) v9) (m 2 v6))
+private def _i:=L (a (a (a v11 f) (m 4 (s (a v10 v6) e))) (k 2097176)) (m 9 v13)
+private def _h:=L z0 v19
+private def _f:=L z0 v20
+private def _k:=L z0 v21
+private def j5:=L (a v12 (m 4 v22)) v11
+private def qK:=L (a (a v11 (m 4 v23)) v21) v13
+private def _3:=L (a (a (a v10 v14) (m 3 v23)) (k 5)) cL
+private def q8:=L (a cj (m 25 v23)) bM
+private def j9:=L (a (a (a (m 2 v6) (m 3 f)) (m 2 v0)) (m 2 v1)) (k 145000)
+private def yO:=L (a (a (a (k 9) (m 2 v15)) v7) v9) (a (a (m 3 v13) v14) (m 2 v18))
+private def _w:=T (s (s (a (a (m 1000000 v13) (m 2294668 v0)) (m 1147192 v1)) (m 1103801 v2)) (m 96674 v12)) (k 284728000000)
+private def qF:=L v24 f
+private def qe:=L (m 4 v25) (a (m 4 v5) f)
+private def o6:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 163218460 q) (m 121595179 v1)) (m (-191304931) v2)) (m 54511082 (s (s v8 i) (a bq v20)))) (m 41244251 (s (s bd (a bq v20)) v22))) (m (-14156382) f)) (m (-55211897) (s J v22))) (m 4626426 (s r (m 0 (a bq v20))))) (m 14678461 v25)) (m 2000 v24)) (m 0 (v 26))) (m 6000 bq)) bi) (m 0 v5)) bH) b3) bx)
+private def _g:=L (a (a v10 v14) (k 5)) cL
+private def ol:=L (a (a v10 (m 5 v23)) (k 5)) cL
+private def jS:=T (k 1640000) (a (a (a (m 150 v19) (m 230 v22)) (m 90 v0)) (m 183 v23))
+private def _b:=E (u v5 2) (s v9 v4)
+private def _d:=E (u v8 2) v10
+private def os:=L (a e (m 2 f)) (a (a (a (a v8 o) v6) (m 2 v2)) (m 2 (a v0 v1)))
+private def _B:=L z0 v22
+private def jT:=L (a v12 (m 4 v19)) v11
+private def qy:=L (a (a v11 (m 4 v23)) v22) v13
+private def q1:=L (m 4 v24) (a (m 4 v5) f)
+private def oI:=E v25 (k 128)
+private def oN:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 404315577830 q) (m 315755069231 v1)) (m (-303812053970) v2)) (m 142075992713 A)) (m 106556994035 t)) (m (-35518996678) f)) (m (-142075986713) D)) (m 0 bC)) (m 35518996678 v24)) (m 2000 (v 26))) b6) (m 6000 i)) bi) (m 0 v5)) (m 0 (n v25))) b3) bx)
+private def jU:=L (a (m 4 v5) cI) f
+private def gw:=L (m 128 (v 26)) e
+private def _m:=T (s (s (a (a (m 1000000 v13) (m 2244772 v0)) (m 1122289 v1)) (m 1101832 v2)) (m 109671 v12)) (k 281528000000)
+private def jV:=L (a (m 4 v13) (m 5 (a v0 v1))) (a (k 1048577) v12)
+private def th:=L (a (a (a v17 bh) v22) (k 2)) v13
+private def _T:=L (a (a (m 2 v7) v3) z1) (a v11 v17)
+private def f1:=T (k 1640000) (a (a (a (m 150 v20) (m 230 v19)) (m 90 v0)) (m 183 v23))
+private def _e:=L v11 v13
+private def _H:=L v4 v9
+private def qZ:=E (v 26) (k 256)
+private def tL:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 7133957697 q) (m 5566291351 v1)) (m (-5355747953) v2)) (m 2519177770 (s (s v8 i) (a bq v20)))) (m 1863849177 (s (s bd (a bq v20)) v22))) (m (-642340097) f)) (m (-2506189075) (s J v22))) (m 0 (s r (m 0 (a bq v20))))) (m 629351603 v25)) (m 120 v24)) b6) (m 200 bq)) bo) (m 0 v5)) b4) b3) bx)
+private def _t:=L (a (m 4 v5) (m 2 (v 26))) f
+private def gV:=L (a (a (a v10 (m 4 v23)) v21) (k 5)) cL
+private def _P:=E (v 26) (k 512)
+private def wd:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 404487143022 q) (m 315840841210 v1)) (m (-377297391341) v2)) (m 142348376383 (s (s v8 i) (a bq v20)))) (m 106352149241 (s (s bd (a bq v20)) v22))) (m (-109509867761) f)) (m (-142035131730) (s J v22))) (m 0 (s r (m 0 (a bq v20))))) (m 35369747836 v25)) (m 2000 v24)) b6) (m 6000 bq)) bi) (m 0 v5)) b4) b3) bx)
+private def f3:=T (a (a (s (a (a (m 2 v10) (m 4 o)) v6) (m 5 e)) (m 4 v5)) (m 10 (a v0 v1))) (a (m 4 v2) v2)
+private def wv:=L v2 (k 20400)
+private def qp:=L (a cf (m 28 v23)) bE
+private def f4:=L (m 512 v25) e
+private def wK:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 7114500519 q) (m 5556563966 v1)) (m (-5346388494) v2)) (m 2499867070 A)) (m 1875515905 t)) (m (-3127882890) f)) (m (-2499249947) D)) (m 0 bC)) (m 623132920 v24)) (m 5000 v25)) (m 0 (v 26))) (m 6000 i)) bi) (m 0 v5)) bH) b3) bx)
+private def wT:=L (a (m 2 v9) z1) v3
+private def _C:=T (s (s (a (a (m 1000000 v13) (m 2350477 v0)) (m 1175133 v1)) (m 1103560 v2)) (m 85519 v12)) (k 288293000000)
+private def ye:=E (v 26) (k 2048)
+private def mg:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 14215442 q) (m 11107347 v1)) (m (-10684302) v2)) (m 5000429 A)) (m 3754182 t)) (m (-6279375) f)) (m (-4982801) D)) (m 0 bC)) (m 1225929 v25)) (m 2000 v24)) b6) (m 6000 i)) bi) (m 0 v5)) b4) b3) bx)
+private def mr:=L (a (m 1000 v13) (m 1300 (a (m 2 v0) v1))) (a (k 315865000) (m 1197 v2))
+private def yk:=L (a cf (m 28 v19)) bE
+private def ym:=L (a cj (m 25 v19)) bM
+private def qq:=L (a v0 v1) (k 19000)
+private def j4:=L (a (a (s (a (s (s (a (s (m 80 (k 524288)) (m 80 v6)) (m 60 (s e (k 524288)))) (m 40 v10)) (m 60 o)) (m 15 f)) (m 200 (a v0 v1))) (m 176 v2)) (m 16 v1)) z0
+private def _E:=L (a (m 4 v5) (m 2 (k 64))) f
+private def mR:=T (k 15000) v0
+private def fp:=L z0 v14
+private def _p:=L (a cf (m 28 v22)) bE
+private def yA:=L v23 f
+private def yB:=L (k 64) v25
+private def mX:=L (a (s (a bQ (v 26)) (v 27)) v22) z0
+private def mY:=L z0 (a (a (a (a (a (a (a bL (m 23285600 (v 28))) (m 172056500 M)) (m 5000 e)) (m 0 v5)) (m 0 (n v25))) bx) b5)
+private def qb:=L f (k 2304)
+private def qB:=L (k 195350) v12
+private def mZ:=L z0 (a (a (a (a (a (a (a bK (m 10209092 (v 28))) (m 10122906 M)) bi) (m 0 v5)) (m 0 (n v25))) bx) b5)
+private def qr:=T z0 (a (s (s (s bu (m 20000 (v 28))) (m 1433000 v0)) (m 1403000 v1)) (m 1346750 v2))
+private def x0:=E (u (v 26) 2) (k 7)
+private def x1:=E (u (v 27) 2) v14
+private def yC:=L v12 v11
+private def jF:=T v19 (k 290683)
+private def _x:=L z0 v23
+private def yD:=L (k 64) (v 26)
+private def x2:=L (a (s (a bQ (v 27)) (v 28)) v23) z0
+private def x3:=L z0 (a (a (a (a (a (a (a bX (m 334244 (v 29))) (m 100 bj)) (m 93800 e)) (m 0 v5)) b4) b5) b7)
+private def qs:=L (k 32768) f
+private def x4:=T z0 (a (s (s (s bu (m 20000 (v 29))) (m 1433000 v0)) (m 1403000 v1)) (m 1346750 v2))
+private def jG:=E (u v19 1000000) (s (s (a (a (m 1000000 v13) (m 2387812 v0)) (m 1193814 v1)) (m 1107063 v2)) (m 79247 v12))
+private def yE:=E (u (v 27) 2) (k 7)
+private def yF:=E (u (v 28) 2) v14
+private def _z:=L (a cf (m 28 v20)) bE
+private def _Q:=L (m 4 v21) (a (m 4 v5) f)
+private def _N:=E v22 z0
+private def _u:=E v23 z0
+private def _6:=L (a (s (a bQ v24) v25) v20) z0
+private def jm:=L (m 20 (v 26)) (m 11 f)
+private def qJ:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 8298956808 q) (m 9790651988 v1)) (m (-15352404537) v2)) (m 3747763439 (s (s v8 bq) (a bh v19)))) (m 3928440730 (s (s (s o v22) (a bh v19)) v23))) (m (-6430703689) f)) (m (-4551190569) (s cu v23))) (m 0 (s r (m 0 (a bh v19))))) (m 1426177371 v21)) (m 8893077176 (v 26))) (m 139567346 (v 27))) (m 470900256 bh)) bo) (m 0 v5)) bz) bx) b5)
+private def jp:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 29360033351 q) (m 21861400136 v1)) (m (-24320391232) v2)) (m 9081065351 (s (s v8 bq) (a bh v19)))) (m 10732944430 (s (s (s o v22) (a bh v19)) v23))) (m (-19814009381) f)) (m (-11847722608) (s cu v23))) (m 557389189 (s r (m 0 (a bh v19))))) (m 3881435836 v21)) (m 30000000120 (v 26))) (m 335497361 (v 27))) (m 200 bh)) bo) (m 0 v5)) bz) bx) b5)
+private def fq:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bN (m 8072458030 (s (s v8 bq) (a bh v19)))) (m 8290186445 (s (s (s o v22) (a bh v19)) v23))) (m (-16362644074) f)) (m (-9687214806) (s cu v23))) (m 698514281 (s r (m 0 (a bh v19))))) (m 3011785538 v21)) (m 16362644194 (v 26))) (m 209426907 (v 27))) (m 200 bh)) bo) (m 0 v5)) bz) bx) b5)
+private def yG:=T z0 cA
+private def jH:=T (k 16500) (a (a v0 v1) v2)
+private def _7:=E (u v24 2) (k 7)
+private def _8:=E (u v25 2) v14
+private def _I:=L (a v13 (a v0 v1)) (a (k 106850) v12)
+private def jI:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 1947423700 q) (m 1649501500 v1)) (m (-1548511500) v2)) (m 554389700 (s (s v8 bq) (a bh v19)))) (m 725473000 (s (s (s o v22) (a bh v19)) v23))) (m 1669505200 f)) (m (-770690900) (s cu v23))) (m 0 (s r (m 0 (a bh v19))))) (m 261579000 v21)) (m 5000 (v 26))) (m 23285600 (v 27))) (m 172056500 bh)) (m 5000 e)) (m 0 v5)) bz) bx) b5)
+private def jJ:=T (a (k 237000000) (m 90 (v 27))) (a cA (m 8000 (a (a v0 v1) v2)))
+private def fr:=L (m 256 (v 26)) (a (k 9258) (m 132 f))
+private def jK:=T (k 283000000) (a cA (m 8000 (a (a v0 v1) v2)))
+private def qt:=L (a (a (m 2 v18) v14) (k 3)) cL
+private def _R:=L v15 (s (a (m 2 v18) (m 2 v14)) (k 2))
+private def q7:=L v15 (a (m 2 v11) (m 4 v6))
+private def _J:=L (a bA (m 7 v22)) z0
+private def yH:=L z0 (a (a (a (a (a (a (a bL (m 23285600 (v 26))) (m 172056500 M)) (m 5000 e)) (m 0 v5)) (m 0 (n v25))) b6) b3)
+private def yI:=L z0 (a (a (a (a (a (a (a bK (m 10209092 (v 26))) (m 10122906 M)) bi) (m 0 v5)) (m 0 (n v25))) b6) b3)
+private def qL:=T z0 cB
+private def qC:=L (a bA (m 7 v23)) z0
+private def yJ:=L z0 (a (a (a (a (a (a (a bX (m 334244 (v 27))) (m 100 bj)) (m 93800 e)) (m 0 v5)) b4) b3) bx)
+private def _y:=L (a cf (m 28 v21)) bE
+private def _D:=L (a cj (m 25 v21)) bM
+private def _v:=L (m 4 v22) (a (m 4 v5) f)
+private def qc:=E v21 z0
+private def _A:=L (a bA (m 7 v21)) z0
+private def qD:=L (m 20 v24) (m 11 f)
+private def j6:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 8298956808 q) (m 9790651988 v1)) (m (-15352404537) v2)) (m 3747763439 ct)) (m 3928440730 ce)) (m (-6430703689) f)) (m (-4551190569) cv)) (m 0 cE)) (m 1426177371 v22)) (m 8893077176 v24)) (m 139567346 v25)) (m 470900256 M)) bo) (m 0 v5)) b4) b6) b3)
+private def j7:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 29360033351 q) (m 21861400136 v1)) (m (-24320391232) v2)) (m 9081065351 ct)) (m 10732944430 ce)) (m (-19814009381) f)) (m (-11847722608) cv)) (m 557389189 cE)) (m 3881435836 v22)) (m 30000000120 v24)) (m 335497361 v25)) (m 200 M)) bo) (m 0 v5)) b4) b6) b3)
+private def yK:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bN (m 8072458030 ct)) (m 8290186445 ce)) (m (-16362644074) f)) (m (-9687214806) cv)) (m 698514281 cE)) (m 3011785538 v22)) (m 16362644194 v24)) (m 209426907 v25)) (m 200 M)) bo) (m 0 v5)) b4) b6) b3)
+private def yL:=E (v 26) (k 64)
+private def q9:=T z0 cC
+private def _S:=L (a v17 (k 2)) v13
+private def j8:=L (a (m 2 v18) z1) (a v11 v17)
+private def fs:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 1947423700 q) (m 1649501500 v1)) (m (-1548511500) v2)) (m 554389700 ct)) (m 725473000 ce)) (m 1669505200 f)) (m (-770690900) cv)) (m 0 cE)) (m 261579000 v22)) (m 5000 v24)) (m 23285600 v25)) (m 172056500 M)) (m 5000 e)) (m 0 v5)) b4) b6) b3)
+private def _9:=T (a (k 237000000) (m 90 v25)) (a cC (m 8000 (a (a v0 v1) v2)))
+private def ft:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 8298956808 q) (m 9790651988 v1)) (m (-15352404537) v2)) (m 3747763439 (s (s v8 i) (a M v22)))) (m 3928440730 (s (s bd (a M v22)) v20))) (m (-6430703689) f)) (m (-4551190569) cv)) (m 0 (s r (m 0 (a M v22))))) (m 1426177371 v21)) (m 8893077176 v24)) (m 139567346 v25)) (m 470900256 M)) bo) (m 0 v5)) b4) b6) b3)
+private def fu:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bN (m 8072458030 (s (s v8 i) (a M v22)))) (m 8290186445 (s (s bd (a M v22)) v20))) (m (-16362644074) f)) (m (-9687214806) cv)) (m 698514281 (s r (m 0 (a M v22))))) (m 3011785538 v21)) (m 16362644194 v24)) (m 209426907 v25)) (m 200 M)) bo) (m 0 v5)) b4) b6) b3)
+private def fv:=L (m 256 v24) (a (k 9258) (m 132 f))
+private def q0:=T (k 283000000) (a cC (m 8000 (a (a v0 v1) v2)))
+private def qE:=E v23 (k 128)
+private def qM:=L (m 3 (v 26)) (m 2 f)
+private def qN:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 (s (s v8 i) (a bg v22)))) (m 10331910945 (s (s bd (a bg v22)) (v 27)))) cw) (m (-9310321595) (s J (v 27)))) (m 937943834 (s r (m 0 (a bg v22))))) (m 3552750476 v21)) (m 20000000120 (v 26))) (m 553225629 (v 28))) (m 200 bg)) bo) (m 0 v5)) (m 0 (n v23))) bx) b5)
+private def qd:=L (a (m 4 v5) bh) f
+private def qO:=E (v 27) z0
+private def qP:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cp (m 215316931 (s (s v8 i) (a bg v22)))) (m 160710009 (s (s bd (a bg v22)) (v 27)))) (m (-277103578) f)) (m (-215555093) (s J (v 27)))) (m 2692026 (s r (m 0 (a bg v22))))) (m 55083846 v21)) (m 340104832 (v 26))) b3) (m 5000000000 bg)) (m 50 e)) (m 0 v5)) (m 0 (n v23))) bx) b5)
+private def qQ:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bF (m 649794923 (s (s v8 i) (a bg v22)))) (m 788927103 (s (s bd (a bg v22)) (v 27)))) (m (-1345825938) f)) (m (-857452777) (s J (v 27)))) (m 11046815 (s r (m 0 (a bg v22))))) (m 276199528 v21)) (m 2101297888 (v 26))) (m 24544047 (v 28))) (m 12968664 bg)) bi) (m 0 v5)) (m 0 (n v23))) bx) b5)
+private def yM:=L f (k 512)
+private def yN:=L (v 26) (k 161)
+private def yP:=L (v 26) (k 210)
+private def yQ:=L (v 26) (k 249)
+private def yR:=L (v 26) (k 316)
+private def yS:=L (v 26) (k 350)
+private def fw:=E v24 (k 128)
+private def fx:=L (a (s (a bQ v25) (v 26)) v21) z0
+private def fy:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 ct)) (m 10331910945 ce)) cw) (m (-9310321595) cv)) (m 937943834 cE)) (m 3552750476 v22)) (m 20000000120 (v 27))) (m 553225629 (v 28))) (m 200 M)) bo) (m 0 v5)) (m 0 (n v24))) bx) b5)
+private def qR:=L (a (m 4 v5) bb) f
+private def fz:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cR (m 3650254108 ct)) (m 4465253909 ce)) (m (-7624556054) f)) (m (-4818956657) cv)) (m 54113583 cE)) (m 1522405697 v22)) (m 8753198393 (v 27))) (m 139567346 (v 28))) (m 72598392 M)) bo) (m 0 v5)) (m 0 (n v24))) bx) b5)
+private def yT:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cp (m 215316931 ct)) (m 160710009 ce)) (m (-277103578) f)) (m (-215555093) cv)) (m 2692026 cE)) (m 55083846 v22)) (m 340104832 (v 27))) b3) (m 5000000000 M)) (m 50 e)) (m 0 v5)) (m 0 (n v24))) bx) b5)
+private def yU:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bF (m 649794923 ct)) (m 788927103 ce)) (m (-1345825938) f)) (m (-857452777) cv)) (m 11046815 cE)) (m 276199528 v22)) (m 2101297888 (v 27))) (m 24544047 (v 28))) (m 12968664 M)) bi) (m 0 v5)) (m 0 (n v24))) bx) b5)
+private def _5:=E f (k 2048)
+private def yV:=L (v 27) (k 550)
+private def fA:=E (u v25 2) (k 7)
+private def fB:=E (u (v 26) 2) v14
+private def yW:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 83707998 q) (m 72780253 v1)) (m (-135474716) v2)) (m 39326998 ct)) (m 28410960 ce)) (m (-9290281) f)) (m (-38604974) cv)) (m (-2887888) (s r (m 1 bJ)))) (m 9472589 v22)) (m 50 (v 27))) b3) (m 5000000000 M)) (m 50 e)) (m 0 v5)) (m 0 (n v24))) bx) b5)
+private def yX:=L (a bg (k 1370)) f
+private def yY:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bS (m 71949313 (s (s v8 i) (a bb v22)))) (m 87872400 (s (s bd (a bb v22)) v24))) (m (-159235043) f)) (m (-93891594) (s J v24))) (m 2863254 (s r (m 0 (a bb v22))))) (m 27916957 v21)) (m 50 v25)) (m 2484809 (v 26))) (m 10475733 bb)) (m 215970 e)) (m 0 v5)) (m 0 (n v23))) b6) b3)
+private def _Y:=L (a (s (a bQ (v 29)) (v 30)) v20) z0
+private def yZ:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 83707998 q) (m 72780253 v1)) (m (-135474716) v2)) (m 39326998 (s (s v8 i) (a bb v22)))) (m 28410960 (s (s bd (a bb v22)) v24))) (m (-9290281) f)) (m (-38604974) (s J v24))) (m (-2887888) (s r (m 1 (a bb v22))))) (m 9472589 v21)) (m 50 v25)) (m 0 (v 26))) (m 5000000000 bb)) (m 50 e)) (m 0 v5)) (m 0 (n v23))) b6) b3)
+private def o0:=L (m 3 v25) (m 2 f)
+private def o1:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 (s (s v8 i) (a bb v22)))) (m 10331910945 (s (s bd (a bb v22)) v24))) cw) (m (-9310321595) (s J v24))) (m 937943834 (s r (m 0 (a bb v22))))) (m 3552750476 v21)) (m 20000000120 v25)) (m 553225629 (v 26))) (m 200 bb)) bo) (m 0 v5)) (m 0 (n v23))) b6) b3)
+private def o2:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cR (m 3650254108 (s (s v8 i) (a bb v22)))) (m 4465253909 (s (s bd (a bb v22)) v24))) (m (-7624556054) f)) (m (-4818956657) (s J v24))) (m 54113583 (s r (m 0 (a bb v22))))) (m 1522405697 v21)) (m 8753198393 v25)) (m 139567346 (v 26))) (m 72598392 bb)) bo) (m 0 v5)) (m 0 (n v23))) b6) b3)
+private def fC:=L (k 7936) f
+private def _F:=E (u (v 29) 2) (k 7)
+private def _G:=E (u (v 30) 2) v14
+private def jL:=L (m 3 v23) (m 2 f)
+private def jM:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 (s (s v8 i) cy))) (m 10331910945 (s (s bd cy) v24))) cw) (m (-9310321595) (s J v24))) (m 937943834 (s r (m 0 cy)))) (m 3552750476 v22)) (m 20000000120 v23)) (m 553225629 v25)) (m 200 bb)) bo) (m 0 v5)) b4) b6) b3)
+private def _K:=E v24 z0
+private def jN:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cp (m 215316931 (s (s v8 i) cy))) (m 160710009 (s (s bd cy) v24))) (m (-277103578) f)) (m (-215555093) (s J v24))) (m 2692026 (s r (m 0 cy)))) (m 55083846 v22)) (m 340104832 v23)) (m 0 v25)) (m 5000000000 bb)) (m 50 e)) (m 0 v5)) b4) b6) b3)
+private def jO:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bF (m 649794923 (s (s v8 i) cy))) (m 788927103 (s (s bd cy) v24))) (m (-1345825938) f)) (m (-857452777) (s J v24))) (m 11046815 (s r (m 0 cy)))) (m 276199528 v22)) (m 2101297888 v23)) (m 24544047 v25)) (m 12968664 bb)) bi) (m 0 v5)) b4) b6) b3)
+private def jP:=E f (k 256)
+private def fD:=L v23 (k 278)
+private def fE:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 83707998 q) (m 72780253 v1)) (m (-135474716) v2)) (m 39326998 (s (s v8 i) bT))) (m 28410960 cK)) (m (-9290281) f)) (m (-38604974) (s J v23))) (m (-2887888) (s r (m 1 bT)))) (m 9472589 v22)) (m 50 v24)) (m 0 v25)) (m 5000000000 bh)) (m 50 e)) (m 0 v5)) b4) b6) b3)
+private def jQ:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 (s (s v8 i) bT))) (m 10331910945 cK)) cw) (m (-9310321595) (s J v23))) (m 937943834 (s r (m 0 bT)))) (m 3552750476 v22)) (m 20000000120 v24)) (m 553225629 v25)) (m 200 bh)) bo) (m 0 v5)) b4) b6) b3)
+private def o3:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cR (m 3650254108 (s (s v8 i) bT))) (m 4465253909 cK)) (m (-7624556054) f)) (m (-4818956657) (s J v23))) (m 54113583 (s r (m 0 bT)))) (m 1522405697 v22)) (m 8753198393 v24)) (m 139567346 v25)) (m 72598392 bh)) bo) (m 0 v5)) b4) b6) b3)
+private def fF:=E (v 26) (k 128)
+private def fG:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bF (m 649794923 (s (s v8 i) bT))) (m 788927103 cK)) (m (-1345825938) f)) (m (-857452777) (s J v23))) (m 11046815 (s r (m 0 bT)))) (m 276199528 v22)) (m 2101297888 v24)) (m 24544047 v25)) (m 12968664 bh)) bi) (m 0 v5)) b4) b6) b3)
+private def o4:=L (a bb (k 160)) f
+private def o5:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cp (m 215316931 (s (s v8 i) bT))) (m 160710009 cK)) (m (-277103578) f)) (m (-215555093) (s J v23))) (m 2692026 (s r (m 0 bT)))) (m 55083846 v22)) (m 340104832 v24)) (m 0 v25)) (m 5000000000 bh)) (m 50 e)) (m 0 v5)) b4) b6) b3)
+private def o7:=L (a bb v5) (a f (k 120))
+private def o8:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bS (m 71949313 (s (s v8 i) bT))) (m 87872400 cK)) (m (-159235043) f)) (m (-93891594) (s J v23))) (m 2863254 (s r (m 0 bT)))) (m 27916957 v22)) (m 50 v24)) (m 2484809 v25)) (m 10475733 bh)) (m 215970 e)) (m 0 v5)) b4) b6) b3)
+private def o9:=L (m 3 v24) (m 2 f)
+private def oa:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 420393783 q) (m 429013406 v1)) (m (-499999900) v2)) (m 210455547 (s (s v8 i) bT))) (m 159160025 cK)) (m (-291614635) f)) (m (-209937986) (s J v23))) (m 5889071 (s r (m 0 bT)))) (m 49984950 v22)) (m 50 v24)) (m 0 v25)) (m 5000000000 bh)) (m 184083 e)) (m 0 v5)) b4) b6) b3)
+private def jR:=L (k 6400) f
+private def ob:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 ct)) (m 5285194778 ce)) bR) (m (-6709631641) cv)) (m 193488184 cE)) (m 1701811832 v22)) (m 0 v24)) (m 38243561 v25)) (m 960 M)) ch) (m 0 v5)) b4) b6) b3)
+private def fH:=L (m 256 v24) e
+private def oc:=L (a (s (a bQ (v 29)) (v 30)) v21) z0
+private def od:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 1600002000 q) (m 2000 v1)) (m (-1599999000) v2)) (m 491971068 ct)) (m 800220847 ce)) (m 1600000000 f)) (m (-779460432) cv)) (m 17373419 cE)) (m 266738949 v22)) (m 1600002000 v24)) (m 29564160 v25)) (m 7651637 M)) bi) (m 0 v5)) b4) b6) b3)
+private def fI:=L (a bb (k 510)) f
+private def oe:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 12177338636 q) (m 10879225720 v1)) (m (-10466844132) v2)) (m 3784341456 ct)) (m 4755444875 ce)) (m (-8329278540) f)) (m (-5073451004) cv)) (m 106376316 cE)) (m 1607116076 v22)) (m 12832721950 v24)) (m 139567346 v25)) (m 8380782967 M)) bo) (m 0 v5)) b4) b6) b3)
+private def of:=L (m 4 v20) (a (m 4 v5) f)
+private def og:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 bj) (a bq v23)))) (m 5285194778 (s (s (s o v21) (a bq v23)) v22))) bR) (m (-6709631641) (s cJ v22))) (m 193488184 (s r (m 0 (a bq v23))))) (m 1701811832 v20)) (m 0 v24)) (m 38243561 v25)) (m 960 bq)) ch) (m 0 v5)) b4) b6) b3)
+private def oh:=E v19 z0
+private def oi:=L (a bA (m 7 v19)) z0
+private def oj:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 1600002000 q) (m 2000 v1)) (m (-1599999000) v2)) (m 491971068 (s (s v8 bj) (a bq v23)))) (m 800220847 (s (s (s o v21) (a bq v23)) v22))) (m 1600000000 f)) (m (-779460432) (s cJ v22))) (m 17373419 (s r (m 0 (a bq v23))))) (m 266738949 v20)) (m 1600002000 v24)) (m 29564160 v25)) (m 7651637 bq)) bi) (m 0 v5)) b4) b6) b3)
+private def ok:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 12177338636 q) (m 10879225720 v1)) (m (-10466844132) v2)) (m 3784341456 (s (s v8 bj) (a bq v23)))) (m 4755444875 (s (s (s o v21) (a bq v23)) v22))) (m (-8329278540) f)) (m (-5073451004) (s cJ v22))) (m 106376316 (s r (m 0 (a bq v23))))) (m 1607116076 v20)) (m 12832721950 v24)) (m 139567346 v25)) (m 8380782967 bq)) bo) (m 0 v5)) b4) b6) b3)
+private def _L:=L (a (m 1000 v13) (m 1278 (a (m 2 v0) v1))) (a (k 315050000) (m 1210 v2))
+private def qf:=L v21 f
+private def qg:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 bh) (a i v24)))) (m 5285194778 (s (s (s o v23) (a i v24)) v19))) bR) (m (-6709631641) (s (a (s e v6) v23) v19))) (m 193488184 (s r (m 0 (a i v24))))) (m 1701811832 v22)) (m 0 v21)) (m 38243561 v25)) (m 960 i)) ch) (m 0 v5)) b4) b6) b3)
+private def qh:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bO (m 3384421588 (s (s v8 bh) (a i v24)))) (m 4291782581 (s (s (s o v23) (a i v24)) v19))) (m (-7171101552) f)) (m (-4544333489) (s (a (s e v6) v23) v19))) (m 0 (s r (m 0 (a i v24))))) (m 1409638232 v22)) (m 120 v21)) (m 139567346 v25)) (m 158883565 i)) (m 1883518 e)) (m 0 v5)) b4) b6) b3)
+private def qi:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bm (m 1392582201 (s (s v8 bh) (a i v24)))) (m 3482726670 (s (s (s o v23) (a i v24)) v19))) (m (-4875308471) f)) (m (-3024158158) (s (a (s e v6) v23) v19))) (m 0 (s r (m 0 (a i v24))))) (m 1173007845 v22)) (m 40000000120 v21)) (m 205723773 v25)) (m 213138988 i)) bo) (m 0 v5)) b4) b6) b3)
+private def fJ:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 bq) (a i v23)))) (m 5285194778 (s (s (s o v22) (a i v23)) v19))) bR) (m (-6709631641) (s cu v19))) (m 193488184 (s r (m 0 (a i v23))))) (m 1701811832 v21)) (m 0 v24)) (m 38243561 v25)) (m 960 i)) ch) (m 0 v5)) b4) b6) b3)
+private def fK:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cq (m 68935919 (s (s v8 bq) (a i v23)))) (m 84598156 (s (s (s o v22) (a i v23)) v19))) (m (-33654444) f)) (m (-90825871) (s cu v19))) (m 0 (s r (m 0 (a i v23))))) (m 28127667 v21)) (m 2000 v24)) (m 2791547 v25)) (m 2854896 i)) bi) (m 0 v5)) b4) b6) b3)
+private def fL:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bO (m 3384421588 (s (s v8 bq) (a i v23)))) (m 4291782581 (s (s (s o v22) (a i v23)) v19))) (m (-7171101552) f)) (m (-4544333489) (s cu v19))) (m 0 (s r (m 0 (a i v23))))) (m 1409638232 v21)) (m 120 v24)) (m 139567346 v25)) (m 158883565 i)) (m 1883518 e)) (m 0 v5)) b4) b6) b3)
+private def fM:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bm (m 1392582201 (s (s v8 bq) (a i v23)))) (m 3482726670 (s (s (s o v22) (a i v23)) v19))) (m (-4875308471) f)) (m (-3024158158) (s cu v19))) (m 0 (s r (m 0 (a i v23))))) (m 1173007845 v21)) (m 40000000120 v24)) (m 205723773 v25)) (m 213138988 i)) bo) (m 0 v5)) b4) b6) b3)
+private def fN:=L v24 z1
+private def qu:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cq (m 68935919 (s (s v8 bh) (a i v24)))) (m 84598156 (s (s (s o v23) (a i v24)) v19))) (m (-33654444) f)) (m (-90825871) (s (a (s e v6) v23) v19))) (m 0 (s r (m 0 (a i v24))))) (m 28127667 v22)) (m 2000 v21)) (m 2791547 v25)) (m 2854896 i)) bi) (m 0 v5)) b4) b6) b3)
+private def qS:=E f (k 3072)
+private def qT:=E f (k 4096)
+private def qv:=L (k 5120) f
+private def ja:=E f (k 1024)
+private def qj:=L v22 f
+private def _r:=L (m 4 v23) (a (m 4 v5) f)
+private def qk:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 i) (a M v24)))) (m 5285194778 (s (s bd (a M v24)) v20))) bR) (m (-6709631641) cv)) (m 193488184 (s r (m 0 (a M v24))))) (m 1701811832 v23)) (m 0 v22)) (m 38243561 v25)) (m 960 M)) ch) (m 0 v5)) b4) b6) b3)
+private def ql:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cq (m 68935919 (s (s v8 i) (a M v24)))) (m 84598156 (s (s bd (a M v24)) v20))) (m (-33654444) f)) (m (-90825871) cv)) (m 0 (s r (m 0 (a M v24))))) (m 28127667 v23)) (m 2000 v22)) (m 2791547 v25)) (m 2854896 M)) bi) (m 0 v5)) b4) b6) b3)
+private def qm:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bO (m 3384421588 (s (s v8 i) (a M v24)))) (m 4291782581 (s (s bd (a M v24)) v20))) (m (-7171101552) f)) (m (-4544333489) cv)) (m 0 (s r (m 0 (a M v24))))) (m 1409638232 v23)) (m 120 v22)) (m 139567346 v25)) (m 158883565 M)) (m 1883518 e)) (m 0 v5)) b4) b6) b3)
+private def qn:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bm (m 1392582201 (s (s v8 i) (a M v24)))) (m 3482726670 (s (s bd (a M v24)) v20))) (m (-4875308471) f)) (m (-3024158158) cv)) (m 0 (s r (m 0 (a M v24))))) (m 1173007845 v23)) (m 40000000120 v22)) (m 205723773 v25)) (m 213138988 M)) bo) (m 0 v5)) b4) b6) b3)
+private def fO:=E v24 (k 512)
+private def fP:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bO (m 3384421588 ct)) (m 4291782581 ce)) (m (-7171101552) f)) (m (-4544333489) cv)) (m 0 cE)) (m 1409638232 v22)) (m 120 v25)) (m 139567346 (v 26))) (m 158883565 M)) (m 1883518 e)) (m 0 v5)) (m 0 (n v24))) b6) b3)
+private def fQ:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bm (m 1392582201 ct)) (m 3482726670 ce)) (m (-4875308471) f)) (m (-3024158158) cv)) (m 0 cE)) (m 1173007845 v22)) (m 40000000120 v25)) (m 205723773 (v 26))) (m 213138988 M)) bo) (m 0 v5)) (m 0 (n v24))) b6) b3)
+private def jq:=L v25 z1
+private def om:=T (a (k 237000000) (m 90 (v 26))) (a cB (m 8000 (a (a v0 v1) v2)))
+private def on:=T (k 283000000) (a cB (m 8000 (a (a v0 v1) v2)))
+private def fR:=E v23 (k 1024)
+private def fS:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a br (m 64166961 (s (s v8 bq) (a bb v19)))) (m 82564929 (s (s (s o v22) (a bb v19)) v24))) (m (-144308410) f)) (m (-87126521) (s cu v24))) (m 1675251 (s r (m 0 (a bb v19))))) (m 27521773 v21)) (m 220435434 v25)) cO) (m 13274445 bb)) (m 36 e)) (m 0 v5)) (m 0 (n v23))) b6) b3)
+private def fT:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 139334795 q) (m 64661070 v1)) (m (-100789928) v2)) (m 33977441 (s (s v8 bq) (a bb v19)))) (m 25252598 (s (s (s o v22) (a bb v19)) v24))) (m (-22847613) f)) (m (-33781746) (s cu v24))) (m (-2704093) (s r (m 1 (a bb v19))))) (m 8341254 v21)) (m 50 v25)) (m 0 (v 26))) (m 5000000000 bb)) (m 50 e)) (m 0 v5)) (m 0 (n v23))) b6) b3)
+private def fU:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 1714412510 q) (m 1583548609 v1)) (m (-3339644586) v2)) (m 720463233 (s (s v8 bq) (a bb v19)))) (m 949376561 (s (s (s o v22) (a bb v19)) v24))) (m (-1669823793) f)) (m (-993948078) (s cu v24))) (m 33550609 (s r (m 0 (a bb v19))))) (m 318072363 v21)) (m 2531130729 v25)) (m 27592211 (v 26))) (m 6000 bb)) bi) (m 0 v5)) (m 0 (n v23))) b6) b3)
+private def qw:=L (k 4096) f
+private def fV:=E v24 (k 1024)
+private def fW:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a br (m 64166961 (s (s v8 M) (a i v23)))) (m 82564929 (s (s cx (a i v23)) v19))) (m (-144308410) f)) (m (-87126521) D)) (m 1675251 (s r (m 0 (a i v23))))) (m 27521773 v22)) (m 220435434 v25)) cO) (m 13274445 i)) (m 36 e)) (m 0 v5)) (m 0 (n v24))) b6) b3)
+private def fX:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 1714412510 q) (m 1583548609 v1)) (m (-3339644586) v2)) (m 720463233 (s (s v8 M) (a i v23)))) (m 949376561 (s (s cx (a i v23)) v19))) (m (-1669823793) f)) (m (-993948078) D)) (m 33550609 (s r (m 0 (a i v23))))) (m 318072363 v22)) (m 2531130729 v25)) (m 27592211 (v 26))) (m 6000 i)) bi) (m 0 v5)) (m 0 (n v24))) b6) b3)
+private def qG:=L (a v13 (m 3 (a v0 v1))) (k 343800)
+private def qH:=L (a (a (a (a (m 4 r) (m 6 f)) (m 8 v6)) (m 8 (a v0 v1))) (m 12 (a (a v13 v0) v1))) (a (k 4380000) (m 8 v2))
+private def _M:=L (a cj (m 25 v22)) bM
+private def oo:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 M) (a bj v24)))) (m 5285194778 (s (s cx (a bj v24)) v21))) bR) (m (-6709631641) (s bD v21))) (m 193488184 (s r (m 0 (a bj v24))))) (m 1701811832 v23)) (m 0 v25)) (m 38243561 v19)) (m 960 bj)) ch) (m 0 v5)) b4) b6) b3)
+private def op:=L (m 2048 v25) e
+private def oq:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 10897593541 q) (m 10688242529 v1)) (m (-9743450159) v2)) (m 3496721552 (s (s v8 M) (a bj v24)))) (m 4697488593 (s (s cx (a bj v24)) v21))) (m (-8194209745) f)) (m (-4877720829) (s bD v21))) (m 172668659 (s r (m 0 (a bj v24))))) (m 1562201826 v23)) (m 120 v25)) (m 139567346 v19)) (m 200 bj)) (m 668662 e)) (m 0 v5)) b4) b6) b3)
+private def or:=T z0 (a (s (s (s bu (m 20000 v19)) (m 1433000 v0)) (m 1403000 v1)) (m 1346750 v2))
+private def qx:=L v19 v20
+private def _s:=L z0 v24
+private def _V:=L v25 v20
+private def fY:=L (a (s (s (s (s (s (s bs cG) (m 9680000 (v 27))) (m 1120000 v19)) (m 8400000 v21)) (m 5519750 v23)) (m 8100000 v24)) (m 12000000 v25)) z0
+private def fZ:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 1947423700 q) (m 1649501500 v1)) (m (-1548511500) v2)) (m 554389700 (s (s v8 M) (a bg v19)))) (m 725473000 (s (s cx (a bg v19)) (v 27)))) (m 1669505200 f)) (m (-770690900) (s bD (v 27)))) (m 0 (s r (m 0 (a bg v19))))) (m 261579000 v22)) (m 5000 (v 28))) (m 23285600 (v 26))) (m 172056500 bg)) (m 5000 e)) (m 0 v5)) bc) b5) b7)
+private def g0:=L (a (s (a bQ (v 32)) (v 33)) v21) z0
+private def g1:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bf (m 192647041 (s (s v8 M) (a bg v19)))) (m 260892369 (s (s cx (a bg v19)) (v 27)))) cP) (m (-273752075) (s bD (v 27)))) (m 2399376 (s r (m 0 (a bg v19))))) (m 93980740 v22)) cS) (m 10209092 (v 26))) (m 10122906 bg)) bi) (m 0 v5)) bc) b5) b7)
+private def g2:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 29390421146 q) (m 19190668623 v1)) (m (-39999997000) v2)) (m 9725053443 (s (s v8 M) (a bg v19)))) (m 21826077528 (s (s cx (a bg v19)) (v 27)))) (m 40000000000 f)) (m (-19665364903) (s bD (v 27)))) (m 0 (s r (m 0 (a bg v19))))) (m 7779599235 v22)) (m 40000000120 (v 28))) (m 1082742658 (v 26))) (m 1727459808 bg)) bo) (m 0 v5)) bc) b5) b7)
+private def g3:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bV (m 11730924 (s (s v8 M) (a bg v19)))) (m 12382566 (s (s cx (a bg v19)) (v 27)))) (m (-24112891) f)) (m (-14303552) (s bD (v 27)))) (m 960668 (s r (m 0 (a bg v19))))) (m 4494213 v22)) (m 30049828 (v 28))) (m 283687 (v 26))) (m 100 bg)) (m 50 e)) (m 0 v5)) bc) b5) b7)
+private def g4:=L cN (a f (k 8))
+private def g5:=L z0 (a (s (s (s (a (s (s bk cn) (m 2808313920 (v 27))) (m 3900294720 v19)) (m 7454009600 v21)) (m 17745870769 v23)) (m 12200000000 v24)) (m 20840000000 v25))
+private def _Z:=E (u (v 32) 2) (k 7)
+private def _0:=E (u (v 33) 2) v14
+private def g6:=L (m 256 (v 28)) (a (k 8768) (m 129 f))
+private def jr:=L v20 v21
+private def _O:=L z0 v25
+private def jb:=L (v 26) v21
+private def jc:=L (a (s (s (s (s (s (s bt (m 8000000 v21)) cH) (m 1120000 v20)) (m 8400000 v22)) (m 5519750 v24)) (m 8100000 v25)) (m 12000000 (v 26))) z0
+private def g7:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bf (m 192647041 (s (s v8 bj) (a i v20)))) (m 260892369 cD)) cP) (m (-273752075) (s cJ v19))) (m 2399376 (s r (m 0 (a i v20))))) (m 93980740 v23)) cS) (m 10209092 (v 27))) (m 10122906 i)) bi) (m 0 v5)) bc) b5) b7)
+private def g8:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 466400316 q) (m 20939660 v1)) (m (-568547085) v2)) (m 192647041 (s (s v8 bj) (a i v20)))) (m 260892369 cD)) cP) (m (-273752075) (s cJ v19))) (m 2399376 (s r (m 0 (a i v20))))) (m 93980740 v23)) cS) (m 10209092 (v 27))) (m 10122906 i)) bi) (m 0 v5)) bc) b5) b7)
+private def g9:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bV (m 11730924 (s (s v8 bj) (a i v20)))) (m 12382566 cD)) (m (-24112891) f)) (m (-14303552) (s cJ v19))) (m 960668 (s r (m 0 (a i v20))))) (m 4494213 v23)) (m 30049828 (v 28))) (m 283687 (v 27))) (m 100 i)) (m 50 e)) (m 0 v5)) bc) b5) b7)
+private def jd:=L z0 (a (s (s (s (a (s (s bw (m 8411034840 v21)) co) cQ) cF) (m 17745870769 v24)) (m 12200000000 v25)) (m 20840000000 (v 26)))
+private def ot:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 (m 2 (v 26))) (a bq v20)))) (m 5285194778 (s (s (s o (v 26)) (a bq v20)) v22))) bR) (m (-6709631641) (s (a (s e v6) (v 26)) v22))) (m 193488184 (s r (m 0 (a bq v20))))) (m 1701811832 v25)) (m 0 v24)) (m 38243561 (v 27))) (m 960 bq)) ch) (m 0 v5)) bz) bx) b5)
+private def ou:=L (v 31) v22
+private def ov:=L (v 31) v1
+private def ga:=L (v 32) v0
+private def ow:=L z0 (v 33)
+private def ox:=L (v 33) (v 26)
+private def oy:=L (a (s (s (s (s (s (s bt (m 8000000 (v 26))) (m 9680000 v22)) (m 1120000 v20)) (m 8400000 v23)) (m 5519750 (v 31))) (m 8100000 (v 32))) (m 12000000 (v 33))) z0
+private def oz:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bB (m 18874260 (s (s v8 (m 2 (v 26))) (a bq v20)))) (m 18147647 (s (s (s o (v 26)) (a bq v20)) v22))) (m (-36484871) f)) (m (-21415515) (s (a (s e v6) (v 26)) v22))) (m 1500000 (s r (m 0 (a bq v20))))) (m 5669098 v25)) (m 50 v24)) (m 334244 (v 27))) (m 100 bq)) (m 93800 e)) (m 0 v5)) bz) bx) b5)
+private def oA:=L z0 (a (s (s (s (a (s (s (a (s (s (s (s (k 1387204070649856) (m 4398279200 v13)) (m 80038240 (v 27))) (m 3046649318 v0)) (m 5673928600 v1)) (m 5315231162 v2)) (m 7225152160 (v 26))) (m 1284435840 v22)) (m 4478317440 v20)) (m 6403059200 v23)) (m 17925441118 (v 31))) (m 12200000000 (v 32))) (m 20840000000 (v 33)))
+private def oB:=L (a (a (a v10 v14) (m 3 v20)) (k 5)) cL
+private def oC:=L v23 v19
+private def oD:=L (a (s (s (s (s (s (s (s (a (a (a W (m 20000 v24)) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)) (m 8000000 v19)) (m 9680000 v25)) (m 1120000 (v 26))) (m 8400000 v20)) (m 5519750 v22)) (m 8100000 (v 27))) (m 12000000 v23)) z0
+private def gb:=L (m 20 (v 28)) (m 11 f)
+private def oE:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bf (m 192647041 (s (s v8 i) (a cI (v 26))))) (m 260892369 (s (s bd (a cI (v 26))) v25))) cP) (m (-273752075) (s J v25))) (m 2399376 (s r (m 0 (a cI (v 26)))))) (m 93980740 v21)) cS) (m 10209092 v24)) (m 10122906 cI)) bi) (m 0 v5)) cd) bv) bG)
+private def gc:=L f (k 3072)
+private def oF:=L (v 26) v19
+private def qz:=L z0 (v 27)
+private def oG:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 466400316 q) (m 20939660 v1)) (m (-568547085) v2)) (m 192647041 (s (s v8 i) (a cI (v 26))))) (m 260892369 (s (s bd (a cI (v 26))) v25))) cP) (m (-273752075) (s J v25))) (m 2399376 (s r (m 0 (a cI (v 26)))))) (m 93980740 v21)) cS) (m 10209092 v24)) (m 10122906 cI)) bi) (m 0 v5)) cd) bv) bG)
+private def oH:=L z0 (a (s (s (s (a (s (s (a (s (s (s N (m 93175120 v24)) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)) (m 8411034840 v19)) (m 2808313920 v25)) (m 3900294720 (v 26))) (m 7454009600 v20)) (m 17745870769 v22)) (m 12200000000 (v 27))) (m 20840000000 v23))
+private def gd:=L (a v12 (m 4 v21)) v11
+private def _q:=L (a (a (a v10 v14) (m 3 v22)) (k 5)) cL
+private def ge:=L (a (a v10 (m 5 v22)) (k 5)) cL
+private def q2:=L z0 (v 26)
+private def _U:=L (v 26) v20
+private def gf:=L (a (s (s (s (s (s (s bt cG) (m 9680000 v21)) (m 1120000 v19)) (m 8400000 v22)) (m 5519750 v24)) (m 8100000 v25)) (m 12000000 (v 26))) z0
+private def gg:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bV (m 11730924 (s (s v8 M) (a bj v19)))) (m 12382566 (s (s cx (a bj v19)) v21))) (m (-24112891) f)) (m (-14303552) (s bD v21))) (m 960668 (s r (m 0 (a bj v19))))) (m 4494213 v23)) (m 30049828 (v 28))) (m 283687 (v 27))) (m 100 bj)) (m 50 e)) (m 0 v5)) bc) b5) b7)
+private def q3:=L (a (s (a bQ (v 32)) (v 33)) v22) z0
+private def gh:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bf (m 192647041 (s (s v8 M) (a bj v19)))) (m 260892369 (s (s cx (a bj v19)) v21))) cP) (m (-273752075) (s bD v21))) (m 2399376 (s r (m 0 (a bj v19))))) (m 93980740 v23)) cS) (m 10209092 (v 27))) (m 10122906 bj)) bi) (m 0 v5)) bc) b5) b7)
+private def gi:=L f (k 9344)
+private def oJ:=L (m 256 (v 28)) (a (k 9258) (m 132 f))
+private def gj:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 3513088182 q) (m 2733838471 v1)) (m (-3104216793) v2)) (m 1027564562 (s (s v8 M) (a bj v19)))) (m 1502657452 (s (s cx (a bj v19)) v21))) (m (-2465063723) f)) (m (-1535236198) (s bD v21))) (m 0 (s r (m 0 (a bj v19))))) (m 540250782 v23)) (m 3544084980 (v 28))) (m 57498643 (v 27))) (m 92801385 bj)) bo) (m 0 v5)) bc) b5) b7)
+private def gk:=L z0 (a (s (s (s (a (s (s bw cn) (m 2808313920 v21)) (m 3900294720 v19)) cF) (m 17745870769 v24)) (m 12200000000 v25)) (m 20840000000 (v 26)))
+private def gl:=L (k 9472) f
+private def oK:=L (m 255 (v 28)) (a (k 12867) (m 128 f))
+private def oL:=L (a (a (a v10 (m 4 v23)) v22) (k 5)) cL
+private def oM:=L (a (a v17 bh) (k 2)) v13
+private def _1:=L v25 v0
+private def go:=L (a (s (s (s (s (s (s bt cG) cH) (m 1120000 v21)) (m 8400000 v23)) (m 5519750 (v 28))) (m 8100000 v25)) (m 12000000 (v 26))) z0
+private def gp:=L (m 20 (v 29)) (m 11 f)
+private def oO:=L (a (s (a bQ (v 30)) (v 31)) v23) z0
+private def oP:=L z0 (a (a (a cb (m 0 (n (v 32)))) bG) (m 0 (v 34)))
+private def oQ:=L z0 (a (a (a bZ (m 0 (n (v 32)))) bG) (m 0 (v 34)))
+private def gq:=L z0 (a (s (s (s (a (s (s bw cn) co) (m 3900294720 v21)) (m 7454009600 v23)) (m 17745870769 (v 28))) (m 12200000000 v25)) (m 20840000000 (v 26)))
+private def gr:=E (u (v 30) 2) (k 7)
+private def gs:=E (u (v 31) 2) v14
+private def qU:=L (a (a v11 (m 4 v22)) v21) v13
+private def oR:=L (a (a (a v10 (m 4 v22)) v21) (k 5)) cL
+private def oS:=L (a (a v17 bq) (k 2)) v13
+private def gt:=L (a (s (s (s (s (s (s bt (m 8000000 v19)) (m 9680000 (v 28))) (m 1120000 v20)) (m 8400000 v22)) (m 5519750 v24)) (m 8100000 v25)) (m 12000000 (v 26))) z0
+private def qA:=L (a (s (a bQ (v 29)) (v 30)) v22) z0
+private def gu:=L (k 14336) f
+private def oT:=L z0 (a (a (a (a (a (a (a (a bP (m 20000000120 (v 31))) (m 2686476449 (v 27))) (m 2234468648 cN)) bo) (m 0 v5)) (m 0 (n (v 32)))) bG) (m 0 (v 34)))
+private def oU:=L z0 (a (a (a (a (a (a (a (a cm (m 50 (v 31))) (m 334244 (v 27))) (m 100 cN)) (m 93800 e)) (m 0 v5)) (m 0 (n (v 32)))) bG) (m 0 (v 34)))
+private def oV:=L z0 (a (a (a (a (a (a (a (a ci (m 923095711 (v 31))) (m 10209092 (v 27))) (m 10122906 cN)) bi) (m 0 v5)) (m 0 (n (v 32)))) bG) (m 0 (v 34)))
+private def oW:=L z0 (a (a (a (a (a (a (a (a cg (m 16362644194 (v 31))) (m 209426907 (v 27))) (m 200 cN)) bo) (m 0 v5)) (m 0 (n (v 32)))) bG) (m 0 (v 34)))
+private def gv:=L z0 (a (s (s (s (a (s (s bw (m 8411034840 v19)) (m 2808313920 (v 28))) cQ) cF) (m 17745870769 v24)) (m 12200000000 v25)) (m 20840000000 (v 26)))
+private def oX:=L (m 25 (v 31)) (m 13 f)
+private def oY:=L v24 v20
+private def oZ:=L (a (s (s (s (s (s (s bl cG) cH) (m 1120000 (v 26))) (m 8400000 v21)) (m 5519750 v23)) (m 8100000 (v 27))) (m 12000000 v24)) z0
+private def t0:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bV (m 11730924 (s (s v8 M) (a i (v 26))))) (m 12382566 (s (s cx (a i (v 26))) v19))) (m (-24112891) f)) (m (-14303552) D)) (m 960668 (s r (m 0 (a i (v 26)))))) (m 4494213 v22)) (m 30049828 (v 28))) (m 283687 v25)) (m 100 i)) (m 50 e)) (m 0 v5)) bc) b5) b7)
+private def t1:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bf (m 192647041 (s (s v8 M) (a i (v 26))))) (m 260892369 (s (s cx (a i (v 26))) v19))) cP) (m (-273752075) D)) (m 2399376 (s r (m 0 (a i (v 26)))))) (m 93980740 v22)) cS) (m 10209092 v25)) (m 10122906 i)) bi) (m 0 v5)) bc) b5) b7)
+private def t2:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 466400316 q) (m 20939660 v1)) (m (-568547085) v2)) (m 192647041 (s (s v8 M) (a i (v 26))))) (m 260892369 (s (s cx (a i (v 26))) v19))) cP) (m (-273752075) D)) (m 2399376 (s r (m 0 (a i (v 26)))))) (m 93980740 v22)) cS) (m 10209092 v25)) (m 10122906 i)) bi) (m 0 v5)) bc) b5) b7)
+private def t3:=L z0 (a (s (s (s (a (s (s be cn) co) (m 3900294720 (v 26))) (m 7454009600 v21)) (m 17745870769 v23)) (m 12200000000 (v 27))) (m 20840000000 v24))
+private def gx:=L (v 27) v20
+private def gy:=L (a (s (s (s (s (s (s (s (a (a (a W (m 20000 (v 28))) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)) cG) (m 9680000 v22)) (m 1120000 v19)) (m 8400000 v23)) (m 5519750 v25)) (m 8100000 (v 26))) (m 12000000 (v 27))) z0
+private def gz:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bV (m 11730924 (s (s v8 M) (a bq v19)))) (m 12382566 (s (s cx (a bq v19)) v22))) (m (-24112891) f)) (m (-14303552) (s bD v22))) (m 960668 (s r (m 0 (a bq v19))))) (m 4494213 v24)) (m 30049828 (v 29))) (m 283687 (v 28))) (m 100 bq)) (m 50 e)) (m 0 v5)) (m 0 (n (v 30)))) b7) bv)
+private def gA:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bf (m 192647041 (s (s v8 M) (a bq v19)))) (m 260892369 (s (s cx (a bq v19)) v22))) cP) (m (-273752075) (s bD v22))) (m 2399376 (s r (m 0 (a bq v19))))) (m 93980740 v24)) (m 923095711 (v 29))) (m 10209092 (v 28))) (m 10122906 bq)) bi) (m 0 v5)) (m 0 (n (v 30)))) b7) bv)
+private def t4:=L (m 256 (v 29)) (a (k 9258) (m 132 f))
+private def gB:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 3513088182 q) (m 2733838471 v1)) (m (-3104216793) v2)) (m 1027564562 (s (s v8 M) (a bq v19)))) (m 1502657452 (s (s cx (a bq v19)) v22))) (m (-2465063723) f)) (m (-1535236198) (s bD v22))) (m 0 (s r (m 0 (a bq v19))))) (m 540250782 v24)) (m 3544084980 (v 29))) (m 57498643 (v 28))) (m 92801385 bq)) bo) (m 0 v5)) (m 0 (n (v 30)))) b7) bv)
+private def gC:=L z0 (a (s (s (s (a (s (s (a (s (s (s N (m 93175120 (v 28))) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)) cn) (m 2808313920 v22)) (m 3900294720 v19)) (m 7454009600 v23)) (m 17745870769 v25)) (m 12200000000 (v 26))) (m 20840000000 (v 27)))
+private def t5:=L (m 255 (v 29)) (a (k 12867) (m 128 f))
+private def t6:=L (a (a (a (m 2 v18) v14) (m 5 v23)) (k 3)) cL
+private def t7:=L z0 (a (a (a cb (m 0 (n (v 30)))) b7) bv)
+private def t8:=L z0 (a (a (a bZ (m 0 (n (v 30)))) b7) bv)
+private def t9:=L (a (a (a (m 2 v18) v14) (m 5 v22)) (k 3)) cL
+private def ta:=L z0 (a (a (a (a (a (a (a (a cm (m 50 (v 29))) (m 334244 (v 27))) (m 100 cN)) (m 93800 e)) (m 0 v5)) (m 0 (n (v 30)))) b7) bv)
+private def tb:=L z0 (a (a (a (a (a (a (a (a bP (m 20000000120 (v 29))) (m 2686476449 (v 27))) (m 2234468648 cN)) bo) (m 0 v5)) (m 0 (n (v 30)))) b7) bv)
+private def tc:=L z0 (a (a (a (a (a (a (a (a ci (m 923095711 (v 29))) (m 10209092 (v 27))) (m 10122906 cN)) bi) (m 0 v5)) (m 0 (n (v 30)))) b7) bv)
+private def td:=L z0 (a (a (a (a (a (a (a (a cg (m 16362644194 (v 29))) (m 209426907 (v 27))) (m 200 cN)) bo) (m 0 v5)) (m 0 (n (v 30)))) b7) bv)
+private def te:=L (m 25 (v 29)) (m 13 f)
+private def jW:=L v25 v21
+private def jX:=L (a (s (s (s (s (s (s bs (m 8000000 v21)) cH) (m 1120000 v20)) (m 8400000 v22)) (m 5519750 v23)) (m 8100000 v24)) (m 12000000 v25)) z0
+private def jY:=L (v 27) z1
+private def qV:=L (v 28) z0
+private def tf:=L z0 (a (a (a (a (a (a (a (a (a I (m 276199528 (v 28))) (m 2101297888 (v 27))) (m 24544047 (v 26))) (m 12968664 i)) bi) (m 0 v5)) cd) bv) bG)
+private def tg:=L z0 (a (a (a (a (a (a (a (a (a b2 (m 3876747379 (v 28))) (m 20000000120 (v 27))) (m 586261469 (v 26))) cM) bo) (m 0 v5)) cd) bv) bG)
+private def jZ:=L z0 (a (s (s (s (a (s (s bk (m 8411034840 v21)) co) cQ) cF) (m 17745870769 v23)) (m 12200000000 v24)) (m 20840000000 v25))
+private def gD:=L (v 28) z1
+private def js:=L v23 z0
+private def gE:=L z0 (a (a (a (a (a (a (a (a (a I (m 276199528 v23)) (m 2101297888 (v 28))) (m 24544047 (v 27))) (m 12968664 i)) bi) (m 0 v5)) bc) b5) b7)
+private def gF:=L z0 (a (a (a (a (a (a (a (a (a b2 (m 3876747379 v23)) ck) (m 586261469 (v 27))) cM) bo) (m 0 v5)) bc) b5) b7)
+private def f0:=E f (k 512)
+private def ju:=E v5 z0
+private def jv:=L (v 27) z0
+private def qW:=L (a (s (a bQ (v 28)) (v 29)) v22) z0
+private def ti:=L z0 (a (a (a (a (a (a (a (a (a I (m 276199528 (v 27))) (m 2101297888 (v 30))) (m 24544047 (v 26))) (m 12968664 i)) bi) (m 0 v5)) cd) bv) bG)
+private def tj:=L (v 30) (k 64)
+private def tk:=L z0 (a (a (a (a (a (a (a (a (a b2 (m 3876747379 (v 27))) (m 20000000120 (v 30))) (m 586261469 (v 26))) cM) bo) (m 0 v5)) cd) bv) bG)
+private def qX:=E (u (v 28) 2) (k 7)
+private def qY:=E (u (v 29) 2) v14
+private def tl:=L z0 (a (a (a (a (a (a (a (a (a I (m 276199528 (v 27))) (m 2101297888 (v 28))) (m 24544047 (v 26))) (m 12968664 i)) bi) (m 0 v5)) bc) b5) b7)
+private def tm:=L (v 28) (k 64)
+private def _t9:=L z0 (a (a (a (a (a (a (a (a (a b2 (m 3876747379 (v 27))) ck) (m 586261469 (v 26))) cM) bo) (m 0 v5)) bc) b5) b7)
+private def gG:=E f (k 768)
+private def gH:=L (v 28) (k 278)
+private def tp:=L z0 (a (a (a (a (a (a (a (a (a I (m 276199528 v23)) (m 2101297888 (v 28))) (m 24544047 (v 27))) (m 12968664 i)) bi) (m 0 v5)) cd) bv) bG)
+private def tq:=L z0 (a (a (a (a (a (a (a (a (a b2 (m 3876747379 v23)) ck) (m 586261469 (v 27))) cM) bo) (m 0 v5)) cd) bv) bG)
+private def jw:=L (a (a (a v10 v14) (m 3 v21)) (k 5)) cL
+private def tr:=L v23 v0
+private def ts:=L v24 v19
+private def tt:=L (a (s (s (s (s (s (s bl (m 8000000 v19)) (m 9680000 (v 26))) (m 1120000 v20)) (m 8400000 v21)) (m 5519750 v22)) (m 8100000 v23)) (m 12000000 v24)) z0
+private def tu:=L (a (s (a bQ (v 27)) (v 28)) v21) z0
+private def tv:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bF (m 649794923 (s (s v8 i) (a (m 2 (v 26)) v20)))) (m 788927103 (s (s bd (a (m 2 (v 26)) v20)) (v 26)))) (m (-1345825938) f)) (m (-857452777) (s J (v 26)))) (m 11046815 (s r (m 0 (a (m 2 (v 26)) v20))))) (m 276199528 (v 29))) (m 2101297888 (v 30))) (m 24544047 v25)) (m 12968664 (m 2 (v 26)))) bi) (m 0 v5)) cd) bv) bG)
+private def tw:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 (s (s v8 i) (a (m 2 (v 26)) v20)))) (m 10331910945 (s (s bd (a (m 2 (v 26)) v20)) (v 26)))) cw) (m (-9310321595) (s J (v 26)))) (m 937943834 (s r (m 0 (a (m 2 (v 26)) v20))))) (m 3552750476 (v 29))) (m 20000000120 (v 30))) (m 553225629 v25)) (m 200 (m 2 (v 26)))) bo) (m 0 v5)) cd) bv) bG)
+private def gI:=L (k 1024) f
+private def gJ:=L (a (m 2 (v 29)) (k 256)) f
+private def tx:=L v5 (k 128)
+private def ty:=L (v 30) (k 210)
+private def tz:=L z0 (a (s (s (s (a (s (s be (m 8411034840 v19)) (m 2808313920 (v 26))) cQ) (m 7454009600 v21)) (m 17745870769 v22)) (m 12200000000 v23)) (m 20840000000 v24))
+private def qa:=L v24 v0
+private def q4:=L (a (s (s (s (s (s (s bs cG) cH) (m 1120000 v21)) (m 8400000 v22)) (m 5519750 v23)) (m 8100000 v24)) (m 12000000 v25)) z0
+private def qI:=E (v 27) (k 128)
+private def je:=L z0 (a (a (a (a (a (a (a (a (a V (m 276199528 (v 30))) (m 2101297888 (v 31))) (m 24544047 (v 26))) (m 12968664 i)) bi) (m 0 v5)) bH) bv) bG)
+private def q5:=L (a (m 4 v5) bg) f
+private def jf:=L z0 (a (a (a (a (a (a (a (a (a b8 (m 3552750476 (v 30))) (m 20000000120 (v 31))) (m 553225629 (v 26))) cM) bo) (m 0 v5)) bH) bv) bG)
+private def jg:=L (a (m 2 (v 30)) (k 256)) f
+private def gK:=E f (k 1280)
+private def tA:=L (v 31) (k 249)
+private def q6:=L z0 (a (s (s (s (a (s (s bk cn) co) (m 3900294720 v21)) cF) (m 17745870769 v23)) (m 12200000000 v24)) (m 20840000000 v25))
+private def jx:=E f (k 1536)
+private def tB:=L (v 31) (k 316)
+private def gL:=E f (k 1792)
+private def tC:=L (v 31) (k 350)
+private def tD:=L (v 31) (k 550)
+private def gM:=L f (k 3840)
+private def tE:=L (a (m 2 (v 31)) (k 1370)) f
+private def gN:=L v25 v19
+private def gO:=L (a (s (s (s (s (s (s bs (m 8000000 v19)) (m 9680000 (v 27))) (m 1120000 v20)) (m 8400000 v21)) (m 5519750 v23)) (m 8100000 v24)) (m 12000000 v25)) z0
+private def tF:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bF (m 649794923 (s (s v8 i) (a bg v20)))) (m 788927103 (s (s bd (a bg v20)) (v 27)))) (m (-1345825938) f)) (m (-857452777) (s J (v 27)))) (m 11046815 (s r (m 0 (a bg v20))))) (m 276199528 v22)) (m 2101297888 (v 28))) (m 24544047 (v 26))) (m 12968664 bg)) bi) (m 0 v5)) bc) b5) b7)
+private def tG:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 (s (s v8 i) (a bg v20)))) (m 10331910945 (s (s bd (a bg v20)) (v 27)))) cw) (m (-9310321595) (s J (v 27)))) (m 937943834 (s r (m 0 (a bg v20))))) (m 3552750476 v22)) ck) (m 553225629 (v 26))) (m 200 bg)) bo) (m 0 v5)) bc) b5) b7)
+private def tH:=L (v 28) (k 210)
+private def tI:=L v22 (k 256)
+private def gP:=L z0 (a (s (s (s (a (s (s bk (m 8411034840 v19)) (m 2808313920 (v 27))) cQ) (m 7454009600 v21)) (m 17745870769 v23)) (m 12200000000 v24)) (m 20840000000 v25))
+private def gQ:=L z0 (a (a (a (a (a (a (a (a (a V (m 276199528 (v 27))) (m 2101297888 (v 28))) (m 24544047 (v 26))) (m 12968664 i)) bi) (m 0 v5)) bc) b5) b7)
+private def gR:=L z0 (a (a (a (a (a (a (a (a (a b8 (m 3552750476 (v 27))) ck) (m 553225629 (v 26))) cM) bo) (m 0 v5)) bc) b5) b7)
+private def gS:=L (a bg (k 256)) f
+private def tJ:=E v5 (k 256)
+private def tK:=L (v 28) (k 249)
+private def _W:=L (a (s (s (s (s (s (s bt cG) cH) (m 1120000 v21)) (m 8400000 v22)) (m 5519750 v24)) (m 8100000 v25)) (m 12000000 (v 26))) z0
+private def jh:=E (v 28) (k 128)
+private def jy:=L z0 (a (a (a (a (a (a (a (a (a V (m 276199528 v23)) (m 2101297888 (v 29))) (m 24544047 (v 27))) (m 12968664 i)) bi) (m 0 v5)) bz) b5) b7)
+private def _2:=L (a (m 4 v5) cN) f
+private def jz:=L z0 (a (a (a (a (a (a (a (a (a b8 (m 3552750476 v23)) (m 20000000120 (v 29))) (m 553225629 (v 27))) cM) bo) (m 0 v5)) bz) b5) b7)
+private def tM:=L (v 29) (k 316)
+private def _X:=L z0 (a (s (s (s (a (s (s bw cn) co) (m 3900294720 v21)) cF) (m 17745870769 v24)) (m 12200000000 v25)) (m 20840000000 (v 26)))
+private def tN:=E v5 (k 384)
+private def tO:=L (v 28) (k 350)
+private def tP:=L (v 29) (k 550)
+private def tQ:=L (a (m 2 (v 29)) (k 1370)) f
+private def f2:=L (a cN v5) (a f (k 120))
+private def gT:=L z0 (a (a (a (a (a (a (a (a (a V (m 276199528 v23)) (m 2101297888 (v 28))) (m 24544047 (v 27))) (m 12968664 i)) bi) (m 0 v5)) cd) bv) bG)
+private def gU:=L z0 (a (a (a (a (a (a (a (a (a b8 (m 3552750476 v23)) ck) (m 553225629 (v 27))) cM) bo) (m 0 v5)) cd) bv) bG)
+private def tR:=L (a cN (k 1370)) f
+private def tS:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bS (m 71949313 A)) (m 87872400 t)) (m (-159235043) f)) (m (-93891594) D)) (m 2863254 bC)) (m 27916957 v23)) (m 50 (v 28))) (m 2484809 (v 27))) (m 10475733 i)) (m 215970 e)) (m 0 v5)) cd) bv) bG)
+private def tT:=L z0 (a (a (a (a (a (a (a (a (a V (m 276199528 v23)) (m 2101297888 (v 28))) (m 24544047 (v 27))) (m 12968664 i)) bi) (m 0 v5)) bc) b5) b7)
+private def tU:=L (m 5 (v 28)) (a (m 2 f) (k 400))
+private def tV:=L z0 (a (a (a (a (a (a (a (a (a b8 (m 3552750476 v23)) ck) (m 553225629 (v 27))) cM) bo) (m 0 v5)) bc) b5) b7)
+private def jA:=T (a cL (m 4 (a v0 v1))) (a (m 3 v12) (k 32500))
+private def tW:=L z0 (a (a (a (a (a (a (a (a (a V (m 276199528 v23)) (m 2101297888 (v 31))) (m 24544047 (v 27))) (m 12968664 i)) bi) (m 0 v5)) bz) bv) bG)
+private def tX:=L (m 5 (v 31)) (a (m 2 f) (k 400))
+private def tY:=L z0 (a (a (a (a (a (a (a (a (a b8 (m 3552750476 v23)) (m 20000000120 (v 31))) (m 553225629 (v 27))) cM) bo) (m 0 v5)) bz) bv) bG)
+private def tZ:=L (a (s (s (s (s (s (s (s (a (a (a W (m 20000 v22)) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)) (m 8000000 v21)) (m 9680000 v23)) (m 1120000 v24)) (m 8400000 v25)) (m 5519750 v19)) (m 8100000 (v 26))) (m 12000000 v20)) z0
+private def gW:=L (m 128 (v 28)) e
+private def w0:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bS (m 71949313 (s (s v8 bj) (a bh v24)))) (m 87872400 (s (s (s o v21) (a bh v24)) v23))) (m (-159235043) f)) (m (-93891594) (s cJ v23))) (m 2863254 (s r (m 0 (a bh v24))))) (m 27916957 (v 29))) (m 50 (v 28))) (m 2484809 v22)) (m 10475733 bh)) (m 215970 e)) (m 0 v5)) bH) b5) b7)
+private def w1:=L (a (s (a bQ (v 32)) (v 33)) v25) z0
+private def w2:=L z0 (v 34)
+private def w3:=L (a (a v11 (m 4 v25)) (v 34)) v13
+private def w4:=L (a (a (a v10 (m 4 v25)) (v 34)) (k 5)) cL
+private def w5:=L (a (a (a v10 v14) (m 3 v25)) (k 5)) cL
+private def gX:=L (k 8704) f
+private def w6:=L v19 v1
+private def w7:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 (s (s v8 bj) (a bh v24)))) (m 10331910945 (s (s (s o v21) (a bh v24)) v23))) cw) (m (-9310321595) (s cJ v23))) (m 937943834 (s r (m 0 (a bh v24))))) (m 3552750476 (v 29))) ck) (m 553225629 v22)) (m 200 bh)) bo) (m 0 v5)) bH) b5) b7)
+private def w8:=L z0 (a (s (s (s (a (s (s (a (s (s (s N (m 93175120 v22)) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)) (m 8411034840 v21)) (m 2808313920 v23)) (m 3900294720 v24)) (m 7454009600 v25)) (m 17745870769 v19)) (m 12200000000 (v 26))) (m 20840000000 v20))
+private def w9:=L (m 5 (v 29)) (a (m 2 f) (k 400))
+private def wa:=L (m 4 v19) (a (m 4 v5) f)
+private def gY:=L v21 v22
+private def wb:=L (a (s (s (s (s (s (s (s (a (a (a W (m 20000 v23)) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)) (m 8000000 v22)) (m 9680000 v24)) (m 1120000 v25)) (m 8400000 (v 26))) (m 5519750 v20)) (m 8100000 (v 27))) (m 12000000 v21)) z0
+private def wc:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bS (m 71949313 (s (s v8 bq) (a bb v25)))) (m 87872400 (s (s (s o v22) (a bb v25)) v24))) (m (-159235043) f)) (m (-93891594) (s cu v24))) (m 2863254 (s r (m 0 (a bb v25))))) (m 27916957 v19)) (m 50 (v 28))) (m 2484809 v23)) (m 10475733 bb)) (m 215970 e)) (m 0 v5)) bc) b5) b7)
+private def gZ:=L (a bA (m 7 (v 26))) z0
+private def y0:=L (a (a (a (m 2 v18) v14) (m 5 (v 26))) (k 3)) cL
+private def we:=L v20 v24
+private def wf:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 (s (s v8 bq) (a bb v25)))) (m 10331910945 (s (s (s o v22) (a bb v25)) v24))) cw) (m (-9310321595) (s cu v24))) (m 937943834 (s r (m 0 (a bb v25))))) (m 3552750476 v19)) ck) (m 553225629 v23)) (m 200 bb)) bo) (m 0 v5)) bc) b5) b7)
+private def wg:=L (a i (k 256)) f
+private def wh:=L z0 (a (s (s (s (a (s (s (a (s (s (s (s (k 1286300809476992) (m 4080424400 v13)) (m 87101680 v23)) (m 2577184851 v0)) (m 2789394400 v1)) (m 4978354149 v2)) (m 7862777960 v22)) (m 2103794880 v24)) (m 4167526080 v25)) (m 6968134400 (v 26))) (m 19906763251 v20)) (m 12200000000 (v 27))) (m 20840000000 v21))
+private def wi:=L z0 (a (s (s (s (a (s (s (a (s (s (s N (m 93175120 v23)) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)) (m 8411034840 v22)) (m 2808313920 v24)) (m 3900294720 v25)) (m 7454009600 (v 26))) (m 17745870769 v20)) (m 12200000000 (v 27))) (m 20840000000 v21))
+private def wj:=L v22 v20
+private def wk:=L (a (s (s (s (s (s (s (s (a (a (a W (m 20000 v23)) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)) cG) (m 9680000 v24)) (m 1120000 v19)) (m 8400000 v25)) (m 5519750 v21)) (m 8100000 (v 26))) (m 12000000 v22)) z0
+private def wl:=L (a (s (a bQ (v 29)) (v 30)) v25) z0
+private def wm:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bI (m 171931306 (s (s v8 M) (a bb v19)))) (m 245595724 (s (s cx (a bb v19)) v24))) (m (-409319541) f)) (m (-249690469) (s bD v24))) (m 0 (s r (m 0 (a bb v19))))) (m 81863908 (v 28))) (m 1600002000 (v 27))) (m 7719686 v23)) (m 11858999 bb)) bi) (m 0 v5)) cd) bv) bG)
+private def wn:=L (a cf (m 28 v25)) bE
+private def wo:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cs (m 9020773236 (s (s v8 M) (a bb v19)))) (m 21091304418 (s (s cx (a bb v19)) v24))) (m (-30112077254) f)) (m (-18551245331) (s bD v24))) (m 2373682803 (s r (m 0 (a bb v19))))) (m 6990413408 (v 28))) (m 40000000120 (v 27))) (m 1009512274 v23)) (m 200 bb)) bo) (m 0 v5)) cd) bv) bG)
+private def wp:=L z0 (a (s (s (s (a (s (s (a (s (s (s N (m 93175120 v23)) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)) cn) (m 2808313920 v24)) (m 3900294720 v19)) (m 7454009600 v25)) (m 17745870769 v21)) (m 12200000000 (v 26))) (m 20840000000 v22))
+private def wq:=L z0 v5
+private def wr:=L v22 v0
+private def ws:=L v23 v20
+private def wt:=L (a (s (s (s (s (s (s (s (a (a (a W (m 20000 v24)) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)) cG) (m 9680000 v25)) (m 1120000 v19)) (m 8400000 (v 26))) (m 5519750 v21)) (m 8100000 v22)) (m 12000000 v23)) z0
+private def wu:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bI (m 171931306 (s (s v8 M) (a cI v19)))) (m 245595724 (s (s cx (a cI v19)) v25))) (m (-409319541) f)) (m (-249690469) (s bD v25))) (m 0 (s r (m 0 (a cI v19))))) (m 81863908 (v 28))) (m 1600002000 (v 27))) (m 7719686 v24)) (m 11858999 cI)) bi) (m 0 v5)) bc) b5) b7)
+private def y1:=E (v 29) (k 256)
+private def y2:=L (a (m 4 v5) (m 2 (v 29))) f
+private def ww:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 3187124529 q) (m 2864833791 v1)) (m (-3672172515) v2)) (m 1070463536 (s (s v8 M) (a cI v19)))) (m 1149485084 (s (s cx (a cI v19)) v25))) (m (-440409474) f)) (m (-1300853990) (s bD v25))) (m 52693436 (s r (m 0 (a cI v19))))) (m 381760859 (v 28))) b6) (m 29245924 v24)) (m 66593449 cI)) (m 0 e)) (m 0 v5)) bc) b5) b7)
+private def wx:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cs (m 9020773236 (s (s v8 M) (a cI v19)))) (m 21091304418 (s (s cx (a cI v19)) v25))) (m (-30112077254) f)) (m (-18551245331) (s bD v25))) (m 2373682803 (s r (m 0 (a cI v19))))) (m 6990413408 (v 28))) (m 40000000120 (v 27))) (m 1009512274 v24)) (m 200 cI)) bo) (m 0 v5)) bc) b5) b7)
+private def wy:=L z0 (a (s (s (s (a (s (s (a (s (s (s N (m 93175120 v24)) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)) cn) (m 2808313920 v25)) (m 3900294720 v19)) (m 7454009600 (v 26))) (m 17745870769 v21)) (m 12200000000 v22)) (m 20840000000 v23))
+private def jB:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 A)) (m 5285194778 t)) bR) (m (-6709631641) D)) (m 193488184 bC)) (m 1701811832 v23)) (m 0 v24)) (m 38243561 v25)) (m 960 i)) ch) (m 0 v5)) b4) b6) b3)
+private def qo:=L z0 (v 29)
+private def _4:=L z0 (v 30)
+private def j0:=L (v 31) v20
+private def j1:=L (a (s (s (s (s (s (s bl cG) cH) (m 1120000 v21)) (m 8400000 v22)) (m 5519750 (v 29))) (m 8100000 (v 30))) (m 12000000 (v 31))) z0
+private def y3:=L v24 (k 64)
+private def ji:=L z0 (a (a (a (a (a (a (a (a (a U (m 6990413408 v23)) (m 40000000120 v24)) (m 1009512274 v25)) cM) bo) (m 0 v5)) b4) b6) b3)
+private def jj:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bI (m 171931306 A)) (m 245595724 t)) (m (-409319541) f)) (m (-249690469) D)) (m 0 bC)) (m 81863908 v23)) (m 1600002000 v24)) (m 7719686 v25)) (m 11858999 i)) bi) (m 0 v5)) b4) b6) b3)
+private def j2:=L z0 (a (s (s (s (a (s (s be cn) co) (m 3900294720 v21)) cF) (m 17745870769 (v 29))) (m 12200000000 (v 30))) (m 20840000000 (v 31)))
+private def wz:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 bj) (a i v20)))) (m 5285194778 cD)) bR) (m (-6709631641) (s cJ v19))) (m 193488184 (s r (m 0 (a i v20))))) (m 1701811832 v23)) (m 0 v24)) (m 38243561 v25)) (m 960 i)) ch) (m 0 v5)) b4) b6) b3)
+private def wA:=L (v 31) v21
+private def wB:=L (a (s (s (s (s (s (s bl (m 8000000 v21)) cH) (m 1120000 v20)) (m 8400000 v22)) (m 5519750 (v 29))) (m 8100000 (v 30))) (m 12000000 (v 31))) z0
+private def wC:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 205998627827 q) (m 2000 v1)) (m (-218483678562) v2)) (m 55532860354 (s (s v8 bj) (a i v20)))) (m 111700722469 cD)) (m (-167233572823) f)) (m (-102233572823) (s cJ v19))) (m 0 (s r (m 0 (a i v20))))) (m 37233572823 v23)) (m 260000002000 v24)) (m 7489048749 v25)) (m 5360416932 i)) bi) (m 0 v5)) b4) b6) b3)
+private def wD:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bI (m 171931306 (s (s v8 bj) (a i v20)))) (m 245595724 cD)) (m (-409319541) f)) (m (-249690469) (s cJ v19))) (m 0 (s r (m 0 (a i v20))))) (m 81863908 v23)) (m 1600002000 v24)) (m 7719686 v25)) (m 11858999 i)) bi) (m 0 v5)) b4) b6) b3)
+private def wE:=L z0 (a (s (s (s (a (s (s be (m 8411034840 v21)) co) cQ) cF) (m 17745870769 (v 29))) (m 12200000000 (v 30))) (m 20840000000 (v 31)))
+private def y4:=L v24 (k 172)
+private def y5:=L (k 2048) f
+private def y6:=L v24 (k 266)
+private def f5:=E (v 28) (k 256)
+private def y7:=L (k 3072) f
+private def y8:=L (v 29) (k 698)
+private def wF:=L (a (s (a bQ (v 30)) (v 31)) v22) z0
+private def wG:=L z0 (a (a (a (a (a (a (a (a (a U (m 6990413408 v23)) (m 40000000120 (v 29))) (m 1009512274 (v 27))) cM) bo) (m 0 v5)) bz) bv) bG)
+private def wH:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bI (m 171931306 A)) (m 245595724 t)) (m (-409319541) f)) (m (-249690469) D)) (m 0 bC)) (m 81863908 v23)) (m 1600002000 (v 29))) (m 7719686 (v 27))) (m 11858999 i)) bi) (m 0 v5)) bz) bv) bG)
+private def wI:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 i) bT))) (m 5285194778 cK)) bR) (m (-6709631641) (s J v23))) (m 193488184 (s r (m 0 bT)))) (m 1701811832 v22)) (m 0 v24)) (m 38243561 v25)) (m 960 bh)) ch) (m 0 v5)) b4) b6) b3)
+private def y9:=L (v 31) v19
+private def wJ:=L (a (s (s (s (s (s (s bl (m 8000000 v19)) (m 9680000 v23)) (m 1120000 v20)) (m 8400000 v21)) (m 5519750 (v 29))) (m 8100000 (v 30))) (m 12000000 (v 31))) z0
+private def wL:=L v24 (k 698)
+private def wM:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cs (m 9020773236 (s (s v8 i) bT))) (m 21091304418 cK)) (m (-30112077254) f)) (m (-18551245331) (s J v23))) (m 2373682803 (s r (m 0 bT)))) (m 6990413408 v22)) (m 40000000120 v24)) (m 1009512274 v25)) (m 200 bh)) bo) (m 0 v5)) b4) b6) b3)
+private def wN:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bI (m 171931306 (s (s v8 i) bT))) (m 245595724 cK)) (m (-409319541) f)) (m (-249690469) (s J v23))) (m 0 (s r (m 0 bT)))) (m 81863908 v22)) (m 1600002000 v24)) (m 7719686 v25)) (m 11858999 bh)) bi) (m 0 v5)) b4) b6) b3)
+private def wO:=L (a bq (k 512)) f
+private def wP:=L z0 (a (s (s (s (a (s (s be (m 8411034840 v19)) (m 2808313920 v23)) cQ) (m 7454009600 v21)) (m 17745870769 (v 29))) (m 12200000000 (v 30))) (m 20840000000 (v 31)))
+private def ya:=L (a (s (s (s (s (s (s bs cG) cH) (m 1120000 v21)) (m 8400000 v22)) (m 5519750 v24)) (m 8100000 (v 27))) (m 12000000 v25)) z0
+private def wQ:=L z0 (a (a (a (a (a (a (a (a (a b0 (m 27521773 v23)) (m 220435434 (v 29))) cO) (m 13274445 i)) (m 36 e)) (m 0 v5)) bz) b5) b7)
+private def wR:=L z0 (a (a (a (a (a (a (a (a (a U (m 6990413408 v23)) (m 40000000120 (v 29))) (m 1009512274 (v 26))) cM) bo) (m 0 v5)) bz) b5) b7)
+private def yb:=L z0 (a (s (s (s (a (s (s bk cn) co) (m 3900294720 v21)) cF) (m 17745870769 v24)) (m 12200000000 (v 27))) (m 20840000000 v25))
+private def wS:=L z0 (a (a (a (a (a (a (a (a (a b0 (m 27521773 v23)) (m 220435434 (v 28))) cO) (m 13274445 i)) (m 36 e)) (m 0 v5)) bc) b5) b7)
+private def wU:=L (v 28) (k 698)
+private def wV:=L z0 (a (a (a (a (a (a (a (a (a U (m 6990413408 v23)) (m 40000000120 (v 28))) (m 1009512274 (v 26))) cM) bo) (m 0 v5)) bc) b5) b7)
+private def wW:=L (a bh (k 512)) f
+private def wX:=L (m 256 (v 31)) e
+private def wY:=L z0 (a (a (a (a (a (a (a (a (a U (m 6990413408 v23)) (m 40000000120 (v 31))) (m 1009512274 (v 27))) cM) bo) (m 0 v5)) bz) bv) bG)
+private def wZ:=L z0 (a (a (a (a (a (a (a (a (a cl (m 5960015932 v23)) (m 120 (v 31))) (m 516898034 (v 27))) cM) (m 22967305 e)) (m 0 v5)) bz) bv) bG)
+private def m0:=L (v 26) v0
+private def m1:=L (a (s (s (s (s (s (s (s (a (a (a W (m 20000 (v 28))) (m 3863250 v0)) (m 1413000 v1)) (m 1336750 v2)) cG) cH) (m 1120000 v21)) (m 8400000 v23)) (m 5519750 v25)) (m 8100000 (v 26))) (m 12000000 (v 27))) z0
+private def m2:=L (m 256 (v 30)) e
+private def m3:=L z0 (a (a (a (a (a (a (a (a (a U (m 6990413408 v24)) (m 40000000120 (v 30))) (m 1009512274 (v 28))) cM) bo) (m 0 v5)) bc) b7) bv)
+private def m4:=L z0 (a (a (a (a (a (a (a (a (a cl (m 5960015932 v24)) (m 120 (v 30))) (m 516898034 (v 28))) cM) (m 22967305 e)) (m 0 v5)) bc) b7) bv)
+private def m5:=L z0 (a (s (s (s (a (s (s (a (s (s (s N (m 93175120 (v 28))) (m 2173094689 v0)) (m 3814346440 v1)) (m 4687838271 v2)) cn) co) (m 3900294720 v21)) (m 7454009600 v23)) (m 17745870769 v25)) (m 12200000000 (v 26))) (m 20840000000 (v 27)))
+private def m6:=E (v 27) (k 512)
+private def f6:=L z0 (a (a (a (a (a (a (a (a (a b0 (m 27521773 (v 28))) (m 220435434 (v 29))) cO) (m 13274445 i)) (m 36 e)) (m 0 v5)) bH) b5) b7)
+private def jC:=L (v 29) z1
+private def yc:=L z0 (a (a (a (a (a (a (a (a (a ca (m 1173007845 (v 28))) (m 40000000120 (v 29))) (m 205723773 (v 26))) (m 213138988 i)) bo) (m 0 v5)) bH) b5) b7)
+private def yd:=L z0 (a (a (a (a (a (a (a (a (a b0 (m 27521773 (v 27))) (m 220435434 (v 28))) cO) (m 13274445 i)) (m 36 e)) (m 0 v5)) bc) b5) b7)
+private def m7:=L (v 28) (k 128)
+private def m8:=L z0 (a (a (a (a (a (a (a (a (a ca (m 1173007845 (v 27))) (m 40000000120 (v 28))) (m 205723773 (v 26))) (m 213138988 i)) bo) (m 0 v5)) bc) b5) b7)
+private def m9:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 i) (a bj v22)))) (m 5285194778 (s (s bd (a bj v22)) v21))) bR) (m (-6709631641) (s J v21))) (m 193488184 (s r (m 0 (a bj v22))))) (m 1701811832 v23)) (m 0 v24)) (m 38243561 v25)) (m 960 bj)) ch) (m 0 v5)) b4) b6) b3)
+private def ma:=L (a (s (s (s (s (s (s bl (m 8000000 v19)) (m 9680000 v21)) (m 1120000 v22)) (m 8400000 v20)) (m 5519750 (v 29))) (m 8100000 (v 30))) (m 12000000 (v 31))) z0
+private def mb:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a br (m 64166961 (s (s v8 i) (a bj v22)))) (m 82564929 (s (s bd (a bj v22)) v21))) (m (-144308410) f)) (m (-87126521) (s J v21))) (m 1675251 (s r (m 0 (a bj v22))))) (m 27521773 v23)) (m 220435434 v24)) (m 2422166 v25)) (m 13274445 bj)) (m 36 e)) (m 0 v5)) b4) b6) b3)
+private def mc:=L v24 (k 128)
+private def md:=L (a bA (m 7 v20)) z0
+private def me:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bm (m 1392582201 (s (s v8 i) (a bj v22)))) (m 3482726670 (s (s bd (a bj v22)) v21))) (m (-4875308471) f)) (m (-3024158158) (s J v21))) (m 0 (s r (m 0 (a bj v22))))) (m 1173007845 v23)) (m 40000000120 v24)) (m 205723773 v25)) (m 213138988 bj)) bo) (m 0 v5)) b4) b6) b3)
+private def mf:=L z0 (a (s (s (s (a (s (s be (m 8411034840 v19)) (m 2808313920 v21)) (m 3900294720 v22)) (m 7454009600 v20)) (m 17745870769 (v 29))) (m 12200000000 (v 30))) (m 20840000000 (v 31)))
+private def jD:=E (v 28) (k 512)
+private def jE:=L z0 (a (a (a (a (a (a (a (a (a b0 (m 27521773 v23)) (m 220435434 (v 29))) (m 2422166 (v 27))) (m 13274445 i)) (m 36 e)) (m 0 v5)) bz) b5) b7)
+private def yf:=L (v 29) (k 205)
+private def yg:=L z0 (a (a (a (a (a (a (a (a (a ca (m 1173007845 v23)) (m 40000000120 (v 29))) (m 205723773 (v 27))) (m 213138988 i)) bo) (m 0 v5)) bz) b5) b7)
+private def mh:=L z0 (a (a (a (a (a (a (a (a (a b0 (m 27521773 v23)) (m 220435434 v24)) (m 2422166 v25)) (m 13274445 i)) (m 36 e)) (m 0 v5)) b4) b6) b3)
+private def mi:=L (a bb v5) (k 2048)
+private def mj:=L (m 512 v24) e
+private def mk:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4598155032 A)) (m 10551917396 t)) (m (-15150072028) f)) (m (-9341250206) D)) (m 444348993 bC)) (m 20000000000 v23)) (m 20000000120 v24)) (m 632476585 v25)) cM) bo) (m 0 v5)) b4) b6) b3)
+private def ml:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a br (m 64166961 (s (s v8 i) (a bg v20)))) (m 82564929 (s (s bd (a bg v20)) (v 27)))) (m (-144308410) f)) (m (-87126521) (s J (v 27)))) (m 1675251 (s r (m 0 (a bg v20))))) (m 27521773 v22)) (m 220435434 (v 28))) cO) (m 13274445 bg)) (m 36 e)) (m 0 v5)) bc) b5) b7)
+private def mm:=L (a cN v5) (k 2048)
+private def mo:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4598155032 (s (s v8 i) (a bg v20)))) (m 10551917396 (s (s bd (a bg v20)) (v 27)))) (m (-15150072028) f)) (m (-9341250206) (s J (v 27)))) (m 444348993 (s r (m 0 (a bg v20))))) (m 20000000000 v22)) ck) (m 632476585 (v 26))) (m 200 bg)) bo) (m 0 v5)) bc) b5) b7)
+private def mq:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bO (m 3384421588 (s (s v8 i) (a bg v20)))) (m 4291782581 (s (s bd (a bg v20)) (v 27)))) (m (-7171101552) f)) (m (-4544333489) (s J (v 27)))) (m 0 (s r (m 0 (a bg v20))))) (m 1409638232 v22)) (m 120 (v 28))) (m 139567346 (v 26))) (m 158883565 bg)) (m 1883518 e)) (m 0 v5)) bc) b5) b7)
+private def yh:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 190863703859 q) (m 2000 v1)) (m (-259999999000) v2)) (m 62054614701 A)) (m 119945395299 t)) (m (-182000000000) f)) (m (-111081689440) D)) (m 0 bC)) (m 40163378880 v23)) (m 260000002000 (v 29))) (m 8150626783 (v 27))) (m 5001218331 i)) bi) (m 0 v5)) bz) b5) b7)
+private def f7:=L (m 512 (v 29)) e
+private def yi:=E (v 27) (k 1024)
+private def ms:=L z0 (a (a (a (a (a (a (a (a (a ba (m 318072363 (v 28))) (m 2531130729 (v 29))) (m 27592211 (v 26))) (m 6000 i)) bi) (m 0 v5)) bH) b5) b7)
+private def mt:=L z0 (a (a (a (a (a (a (a (a (a b9 (m 27458693992 (v 28))) (m 260000002000 (v 29))) (m 12889681123 (v 26))) (m 5630828976 i)) bi) (m 0 v5)) bH) b5) b7)
+private def mu:=L z0 (a (a (a (a (a (a (a (a (a ba (m 318072363 (v 27))) (m 2531130729 (v 28))) (m 27592211 (v 26))) (m 6000 i)) bi) (m 0 v5)) bc) b5) b7)
+private def mw:=L z0 (a (a (a (a (a (a (a (a (a b9 (m 27458693992 (v 27))) (m 260000002000 (v 28))) (m 12889681123 (v 26))) (m 5630828976 i)) bi) (m 0 v5)) bc) b5) b7)
+private def yj:=E (v 28) (k 1024)
+private def mx:=L z0 (a (a (a (a (a (a (a (a (a ba (m 318072363 v23)) (m 2531130729 (v 31))) (m 27592211 (v 27))) (m 6000 i)) bi) (m 0 v5)) bz) bv) bG)
+private def my:=L z0 (a (a (a (a (a (a (a (a (a b9 (m 27458693992 v23)) (m 260000002000 (v 31))) (m 12889681123 (v 27))) (m 5630828976 i)) bi) (m 0 v5)) bz) bv) bG)
+private def mz:=L (m 512 (v 31)) e
+private def mA:=L z0 (a (a (a (a (a (a (a (a (a ba (m 318072363 v23)) (m 2531130729 (v 29))) (m 27592211 (v 27))) (m 6000 i)) bi) (m 0 v5)) bz) b5) b7)
+private def mB:=L z0 (a (a (a (a (a (a (a (a (a b9 (m 27458693992 v23)) (m 260000002000 (v 29))) (m 12889681123 (v 27))) (m 5630828976 i)) bi) (m 0 v5)) bz) b5) b7)
+private def f8:=L (a (a (a (m 2 v18) v14) (m 5 v21)) (k 3)) cL
+private def jk:=L v23 v24
+private def f9:=L (a (s (s (s (s (s (s bl (m 8000000 v24)) cH) (m 1120000 v20)) (m 8400000 v21)) (m 5519750 v22)) (m 8100000 (v 26))) (m 12000000 v23)) z0
+private def yl:=E (v 27) (k 2048)
+private def mC:=L z0 (a (a (a (a (a (a (a (a bW (m 220435434 (v 29))) (m 2422166 v25)) (m 13274445 i)) (m 36 e)) (m 0 v5)) bH) b5) b7)
+private def fa:=L (a (m 2 (a v7 v6)) v21) (s (a (m 2 v16) v13) (k 4))
+private def fb:=L (a cN (k 4096)) f
+private def fc:=L z0 (a (s (s (s (a (s (s (a (s (s (s (s (k 1387204070649856) (m 4398279200 v13)) (m 80038240 v25)) (m 3046649318 v0)) (m 5673928600 v1)) (m 5315231162 v2)) (m 7225152160 v24)) (m 1284435840 v19)) (m 4478317440 v20)) (m 6403059200 v21)) (m 17925441118 v22)) (m 12200000000 (v 26))) (m 20840000000 v23))
+private def fd:=L z0 (a (s (s (s (a (s (s (a (s (s (s (s (k 1387205366649856) (m 4398279200 v13)) (m 80038240 v25)) (m 5478925358 v0)) (m 5673928600 v1)) (m 5315231162 v2)) (m 7225152160 v24)) (m 1284435840 v19)) (m 4478317440 v20)) (m 6403059200 v21)) (m 17925546518 v22)) (m 7600000000 (v 26))) (m 20840000000 v23))
+private def fe:=L z0 (a (s (s (s (a (s (s be (m 8411034840 v24)) co) cQ) (m 7454009600 v21)) (m 17745870769 v22)) (m 12200000000 (v 26))) (m 20840000000 v23))
+private def yn:=L (m 2048 (v 27)) e
+private def yo:=L z0 (a (a (a (a (a (a (a (a bW (m 220435434 (v 27))) (m 2422166 v25)) (m 13274445 i)) (m 36 e)) (m 0 v5)) bc) b5) b7)
+private def yp:=L (k 8192) f
+private def yq:=L (k 10240) f
+private def ff:=L v24 v25
+private def fg:=L (a (s (s (s (s (s (s bs (m 8000000 v25)) cH) (m 1120000 v20)) (m 8400000 v22)) (m 5519750 v23)) (m 8100000 (v 27))) (m 12000000 v24)) z0
+private def mD:=E (v 28) (k 2048)
+private def mE:=L z0 (a (a (a (a (a (a (a (a bU (m 220435434 (v 30))) cO) (m 13274445 i)) (m 36 e)) (m 0 v5)) bz) b7) bv)
+private def fh:=L (a (m 4 (a v7 v6)) (m 3 v22)) (s (s (a (m 4 v16) (m 2 (s (a v17 v13) v18))) v14) (k 7))
+private def fi:=L (a (m 2 (v 29)) (k 4096)) f
+private def fj:=L z0 (a (s (s (s (a (s (s (a (s (s (s (s (k 1387204070649856) (m 4398279200 v13)) (m 80038240 (v 26))) (m 3046649318 v0)) (m 5673928600 v1)) (m 5315231162 v2)) (m 7225152160 v25)) (m 1284435840 v19)) (m 4478317440 v20)) (m 6403059200 v22)) (m 17925441118 v23)) (m 12200000000 (v 27))) (m 20840000000 v24))
+private def fk:=L z0 (a (s (s (s (a (s (s (a (s (s (s (s (k 1387205366649856) (m 4398279200 v13)) (m 80038240 (v 26))) (m 5478925358 v0)) (m 5673928600 v1)) (m 5315231162 v2)) (m 7225152160 v25)) (m 1284435840 v19)) (m 4478317440 v20)) (m 6403059200 v22)) (m 17925546518 v23)) (m 7600000000 (v 27))) (m 20840000000 v24))
+private def fl:=L z0 (a (s (s (s (a (s (s bk (m 8411034840 v25)) co) cQ) cF) (m 17745870769 v23)) (m 12200000000 (v 27))) (m 20840000000 v24))
+private def mF:=L (v 30) z1
+private def yr:=L (m 2048 (v 28)) e
+private def ys:=L z0 (a (a (a (a (a (a (a (a bU (m 220435434 (v 28))) cO) (m 13274445 i)) (m 36 e)) (m 0 v5)) (m 0 (n (v 30)))) b7) bv)
+private def fm:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 i) (a M v21)))) (m 5285194778 (s (s bd (a M v21)) v20))) bR) (m (-6709631641) cv)) (m 193488184 (s r (m 0 (a M v21))))) (m 1701811832 v24)) (m 0 v25)) (m 38243561 (v 26))) (m 960 M)) ch) (m 0 v5)) bH) b3) bx)
+private def j3:=L z0 (v 31)
+private def jl:=L (v 31) v0
+private def fn:=L v22 v23
+private def mG:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 56186 q) (m 56186 v1)) (m (-61019) v2)) (m 24901 (s (s v8 i) (a M v21)))) (m 25701 (s (s bd (a M v21)) v20))) (m (-9890) f)) (m (-29787) cv)) (m 0 (s r (m 0 (a M v21))))) (m 8972 v24)) (m 0 v25)) (m 1000 (v 26))) (m 3708 M)) (m 0 e)) (m 0 v5)) bH) b3) bx)
+private def fo:=T z0 (s (a (s (s cz (m 6883288640 v20)) (m 3521682560 v21)) (m 8003824000 v23)) (m 10525441118 (v 30)))
+private def yt:=L (a (a v11 (m 4 v24)) v23) v13
+private def yu:=L (a (a (a v10 v14) (m 3 v24)) (k 5)) cL
+private def yv:=L (a (a v10 (m 5 v24)) (k 5)) cL
+private def yw:=L (a cf (m 28 v24)) bE
+private def yx:=L (a cj (m 25 v24)) bM
+private def mH:=L z0 (a (a (a (a (a (a (a bY (m 38243561 v19)) (m 960 bj)) ch) (m 0 v5)) bH) b3) bx)
+private def yy:=L (v 26) f
+private def mI:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a B (m 4735982168 (s (s v8 M) (a bj v22)))) (m 10331910945 (s (s cx (a bj v22)) v21))) cw) (m (-9310321595) (s bD v21))) (m 937943834 (s r (m 0 (a bj v22))))) (m 3552750476 v25)) (m 20000000120 (v 26))) (m 553225629 v19)) (m 200 bj)) bo) (m 0 v5)) bH) b3) bx)
+private def mJ:=T z0 (s (a (s (s (s (a (a (a (s (a (k (-1712859929350144)) (m 3601720800 v13)) (m 80038240 v19)) (m 8753350682 v0)) (m 34526071400 v1)) (m 12915231162 v2)) (m 7225152160 v20)) (m 6883288640 v21)) (m 3521682560 v22)) (m 8003824000 v24)) (m 10525441118 (v 30)))
+private def mK:=L z0 (a (a (a (a (a (a (a bY (m 38243561 (v 27))) (m 960 bj)) ch) (m 0 v5)) bz) bx) b5)
+private def mL:=L z0 (v 32)
+private def mM:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cs (m 9020773236 (s (s v8 M) (a bj v22)))) (m 21091304418 (s (s cx (a bj v22)) v21))) (m (-30112077254) f)) (m (-18551245331) (s bD v21))) (m 2373682803 (s r (m 0 (a bj v22))))) (m 6990413408 v25)) (m 40000000120 (v 26))) (m 1009512274 (v 27))) (m 200 bj)) bo) (m 0 v5)) bz) bx) b5)
+private def mN:=T z0 (s (a (s (s (s (a (a (a (s (a (k (-1712859929350144)) (m 3601720800 v13)) (m 80038240 (v 27))) (m 8753350682 v0)) (m 34526071400 v1)) (m 12915231162 v2)) (m 7225152160 v20)) (m 6883288640 v21)) (m 3521682560 v22)) (m 8003824000 v24)) (m 10525441118 (v 31)))
+private def yz:=L v25 f
+private def mO:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a cq (m 68935919 (s (s v8 i) (a M v21)))) (m 84598156 (s (s bd (a M v21)) v20))) (m (-33654444) f)) (m (-90825871) cv)) (m 0 (s r (m 0 (a M v21))))) (m 28127667 v24)) (m 2000 v25)) (m 2791547 (v 26))) (m 2854896 M)) bi) (m 0 v5)) bH) b3) bx)
+private def mP:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a bm (m 1392582201 (s (s v8 i) (a M v21)))) (m 3482726670 (s (s bd (a M v21)) v20))) (m (-4875308471) f)) (m (-3024158158) cv)) (m 0 (s r (m 0 (a M v21))))) (m 1173007845 v24)) (m 40000000120 v25)) (m 205723773 (v 26))) (m 213138988 M)) bo) (m 0 v5)) bH) b3) bx)
+private def mQ:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a b1 (m 6264242074 (s (s v8 i) cy))) (m 5285194778 (s (s bd cy) v24))) bR) (m (-6709631641) (s J v24))) (m 193488184 (s r (m 0 cy)))) (m 1701811832 v23)) (m 0 v25)) (m 38243561 (v 26))) (m 960 bb)) ch) (m 0 v5)) bH) b3) bx)
+private def mS:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 139334795 q) (m 64661070 v1)) (m (-100789928) v2)) (m 33977441 (s (s v8 i) cy))) (m 25252598 (s (s bd cy) v24))) (m (-22847613) f)) (m (-33781746) (s J v24))) (m (-2704093) (s r (m 1 cy)))) (m 8341254 v23)) (m 50 v25)) (m 0 (v 26))) (m 5000000000 bb)) (m 50 e)) (m 0 v5)) bH) b3) bx)
+private def mT:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 1714412510 q) (m 1583548609 v1)) (m (-3339644586) v2)) (m 720463233 (s (s v8 i) cy))) (m 949376561 (s (s bd cy) v24))) (m (-1669823793) f)) (m (-993948078) (s J v24))) (m 33550609 (s r (m 0 cy)))) (m 318072363 v23)) (m 2531130729 v25)) (m 27592211 (v 26))) (m 6000 bb)) bi) (m 0 v5)) bH) b3) bx)
+private def mU:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 6292 q) (m 5756 v1)) (m (-5553) v2)) (m 1926 (s (s v8 i) cy))) (m 2648 (s (s bd cy) v24))) (m (-1078) f)) (m (-2722) (s J v24))) (m 69 (s r (m 0 cy)))) (m 880 v23)) (m 0 v25)) (m 100 (v 26))) (m 434 bb)) (m 0 e)) (m 0 v5)) bH) b3) bx)
+private def mV:=T z0 (s (a (s (s cz (m 6883288640 v24)) (m 3521682560 v20)) (m 8003824000 v22)) (m 10525441118 (v 30)))
+private def mW:=L z0 (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 6292 q) (m 5756 v1)) (m (-5553) v2)) (m 1926 (s (s v8 i) (a M v21)))) (m 2648 (s (s bd (a M v21)) v20))) (m (-1078) f)) (m (-2722) cv)) (m 69 (s r (m 0 (a M v21))))) (m 880 v24)) (m 0 v25)) (m 100 (v 26))) (m 434 M)) (m 0 e)) (m 0 v5)) bH) b3) bx)
 end
-
-section
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 49000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem pay71PriceProofE6463x233p0r15 {P:ℤ} (hp0:2048≤P):EvenRules53 P ⟨10897593541,10688242529,-9743450159,3496721552,4697488593,-8194209745,-4877720829,172668659,1562201826,120,139567346,200,668662,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  have hmin:2048≤H:=by unfold Level53 at lev;split at lev<;>omega
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
-  have hwke:2∣k+w-e:=by have:=h.q.hp;omega
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with d0x0|d0x0|d0x0
-  ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-   ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,yn,ay,ezr,erz,az,d0x0,d1x0]
-   ·rcases step53 e (0) with d2x0|d2x0
-    ·linarith only[h.q.hc,h.q.hi,h.q.hr,h.q.hs,h.bi,h.pay.pos,h.pay.pole.1,ut,yn,erz,kz,d2x0]
-    ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,h.pay.pole.1,ut,yn,ay,erz,d0x0,d1x1,d2x0]
-   ·rcases splitMultiple53 hwke (by decide) (0) with d2x0|d2x0
-    ·linarith only[h.q.he.2,d0x0,d1x1,d1x2,d2x0]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,ay,az,d0x0,d2x0]
-   ·rcases splitMultiple53 hwke (by decide) (0) with d2x0|d2x0
-    ·linarith only[h.q.he.2,d0x0,d1x1,d1x2,d2x0]
-    ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,ay,erz,az,d0x0,d2x0]
-   ·rcases splitMultiple53 hwke (by decide) (0) with d2x0|d2x0
-    ·linarith only[h.q.he.2,d0x0,d1x1,d1x2,d2x0]
-    ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,ay,erz,az,d0x0,d2x0]
-   ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,h.pay.pole.1,ut,ay,erz,az,d0x0,d1x1,d1x3]
-   ·linarith only[h.q.hc,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,ay,ez,erz,d0x0,d1x1,d1x3]
-  ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pole.1,h.pay.floor,ut,ay,hmin,ez,erz,az,hz.hw,d0x0]
-  ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hK,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hmin,kwz,d0x0]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  have hmin:2048≤H:=by unfold Level53 at lev;split at lev<;>omega
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
-  have hwke:2∣k+w-e:=by have:=h.q.hp;omega
-  rcases splitMultiple53 hb0 (by omega) (0) with d0x0|d0x0
-  ·rcases step53 w (0) with d1x0|d1x0
-   ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
-    ·rcases splitMultiple53 hb0 (by omega) (-1) with d3x0|d3x0
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hK,h.bi,h.pay.pos,h.pay.pole.1,ut,yn,hmin,hg,d1x0,d2x0,d3x0]
-     ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,re,ut,yn,hmin,hg,d1x0,d2x0,d3x0]
-    ·rcases step53 w (-1) with d3x0|d3x0
-     ·rcases splitMultiple53 hb0 (by omega) (-1) with d4x0|d4x0
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,uk,yn,hmin,hg,d2x0,d4x0]
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,yn,hmin,hg,d2x0,d2x2,d2x5,d3x0,d4x0]
-     ·rcases splitMultiple53 hwke (by decide) (0) with d4x0|d4x0
-      ·linarith only[h.q.he.2,d2x3,d3x0,d4x0]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,yn,hmin,hg,ie,d0x0,d1x0,d2x0,d2x5,d4x0]
-   ·rcases step53 i (0) with d2x0|d2x0
-    ·rcases step53 k (0) with d3x0|d3x0
-     ·linarith only[h.q.hv.1,h.b0,h.so,d1x0,d2x0,d3x0]
-     ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hmin,hg,d0x0,d3x0,d4x0]
-      ·linarith only[h.q.hc,h.q.he.2,h.b0,h.so,h.pay.pos,h.pay.pole.1,yn,hmin,hg,d0x0,d1x0,d2x0,d4x0,d4x5]
-    ·rcases step53 k (-1) with d3x0|d3x0
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.b0,h.so,h.pay.pos,h.pay.pole.1,re,uk,yn,hmin,hg,d3x0]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hmin,hg,d0x0,d2x0,d3x0]
-  ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,av,yn,ay,hmin,hg,ie,hw,d0x0]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  have hmin:2048≤H:=by unfold Level53 at lev;split at lev<;>omega
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
-  have hwke:2∣k+w-e:=by have:=h.q.hp;omega
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  have g4:16∣G:=dvd_trans h.hd h.hg
-  have hgap:4∣w-r-a+2*e:=by have:=h.q.hp;have:=high.eq;omega
-  have htri:2∣3*r-2*G-e:=by have:=h.q.hp;omega
-  have hkpe:4∣k+a+2*e:=by omega
-  have hgre:2∣w-2*r-a+3*e:=by have:=h.q.hp;omega
-  have hrp:2∣r-G-e:=by have:=h.q.hp;omega
-  rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
-  ·rcases splitMultiple53 hb0 (by omega) (2) with d1x0|d1x0
-   ·rcases splitMultiple53 hrp (by decide) (-206) with d2x0|d2x0
-    ·rcases splitMultiple53 h.hd (by decide) (128) with d3x0|d3x0
-     ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d1x0,d2x0,d3x0]
-     ·rcases splitMultiple53 htri (by decide) (411) with d4x0|d4x0
-      ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d1x0,d3x0,d4x0]
-      ·rcases splitMultiple53 hgap (by decide) (207) with d5x0|d5x0
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,la,high.eq,d1x0,d4x0,d5x0]
-       ·rcases splitMultiple53 h.hd (by decide) (129) with d6x0|d6x0
-        ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,high.eq,d1x0,d4x0,d5x0,d6x0]
-        ·rcases splitMultiple53 hgre (by decide) (-414) with d7x0|d7x0
-         ·rcases splitMultiple53 hkpe (by decide) (312) with d8x0|d8x0
-          ·linarith only[h.q.hc,h.q.hv.1,h.q.ha,h.b0,h.pay.pos,un,ut,yn,hg,ie,la,high.eq,d1x0,d6x0,d8x0]
-          ·rcases splitMultiple53 hgap (by decide) (209) with d9x0|d9x0
-           ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,la,high.eq,d1x0,d8x0,d9x0]
-           ·rcases splitMultiple53 h.hd (by decide) (130) with d10x0|d10x0
-            ·linarith only[h.q.he.2,d1x0,d8x0,d9x0,d10x0]
-            ·rcases splitMultiple53 hgap (by decide) (210) with d11x0|d11x0
-             ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,la,high.eq,d1x0,d10x0,d11x0]
-             ·rcases splitMultiple53 hkpe (by decide) (315) with d12x0|d12x0
-              ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d1x0,d11x0,d12x0]
-              ·rcases splitMultiple53 hgap (by decide) (211) with d13x0|d13x0
-               ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,la,high.eq,d1x0,d12x0,d13x0]
-               ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,la,high.eq,d1x0,d13x0]
-         ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d1x0,d6x0,d7x0]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hmin,hg,d1x0,d2x0]
-   ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
-     ·rcases h.cash67 with d4x0|⟨d4x0,d4x1⟩
-      ·linarith only[d3x0,d4x0]
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.pay.floor,un,ay,hmin,lm,high.eq,high.w5,d0x0,d1x0,d2x0,d4x1]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.pay.pole.1,ut,yn,hmin,high.eq,high.w2,d1x0,d2x0,d3x2,d3x3]
-     ·rcases h.highCash64 high.toHigh53 with ⟨d4x0,d4x1⟩|d4x0|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩
-      ·linarith only[d3x0,d4x0]
-      ·linarith only[h.q.hc,h.q.he.2,h.bi,h.pay.pole.1,ut,yn,hmin,lm,high.eq,d0x0,d1x0,d2x0,d3x1,d3x3,d4x0]
-      ·linarith only[h.q.hc,h.q.he.2,h.bi,h.pay.pole.1,ut,ay,hmin,high.eq,d0x0,d1x0,d2x0,d3x1,d4x1,d4x2,d4x3]
-      ·rcases step53 b (0) with d5x0|d5x0
-       ·rcases step53 i (0) with d6x0|d6x0
-        ·linarith only[h.q.hc,h.q.he.2,h.pay.pole.1,h.pay.floor,ut,ay,hmin,high.eq,high.w5,d0x0,d1x0,d2x0,d4x3,d5x0,d6x0]
-        ·linarith only[h.q.he.2,d0x0,d3x1,d6x0]
-       ·linarith only[h.q.he.2,h.bi,d0x0,d3x1,d5x0]
-     ·linarith only[h.q.hc,h.q.hv.2,h.bi,h.pay.pole.1,ut,ay,hmin,ie,lm,high.eq,high.w5,d0x0,d1x0,d2x0,d3x3]
-     ·linarith only[h.q.hc,h.q.hv.2,h.bi,h.pay.pole.1,ut,ay,hmin,ie,lm,high.eq,high.w5,d0x0,d1x0,d2x0,d3x3]
-    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hmin,lm,la,high.eq,d0x0,d2x0,d2x1]
-    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,cm,hmin,lm,la,high.eq,d0x0,d2x0]
-    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,yn,cm,hmin,lm,la,high.eq,d0x0,d2x1]
-  ·rcases splitMultiple53 hb0 (by omega) (2) with d1x0|d1x0
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,yn,hmin,hg,high.eq,d0x0,d0x1,d0x5,d1x0]
-   ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases h.mains60 high.toHigh53 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
-     ·linarith only[d0x4,d3x0]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,ay,hmin,high.eq,high.w2,d0x0,d0x1,d0x5,d1x0,d2x0,d3x3]
-     ·linarith only[h.q.he.2,h.q.hi,high.w2,d0x0,d0x1,d3x2]
-     ·linarith only[ie,high.w2,d0x0,d0x1,d3x1]
-     ·linarith only[ie,high.w2,d0x0,d0x1,d3x1]
-    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,ay,hmin,high.eq,high.w2,d0x0,d0x1,d0x5,d2x0,d2x1]
-    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,ay,cm,hmin,high.eq,high.w2,d0x0,d0x1,d0x5,d2x0]
-    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,yn,cm,hmin,high.eq,high.w2,d0x0,d0x1,d0x5,d2x1]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end
-
-section
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 49000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem pay71PriceProofE6463x120p0r0:EvenRules53 64 ⟨8298956808,9790651988,-15352404537,3747763439,3928440730,-6430703689,-4551190569,0,1426177371,8893077176,139567346,470900256,200,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with d0x0|d0x0|d0x0
-  ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.q.hs,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,erz,d0x0]
-  ·linarith only[h.q.hc,h.q.he.1,h.b0,h.so,h.pay.pole.1,h.pay.floor,un,ez,erz,az,hz.hw,d0x0]
-  ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,ez,kwz,d0x0]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases step53 k (2) with d0x0|d0x0
-  ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
-   ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,hg,hw,d1x0]
-   ·rcases splitMultiple53 hb0 (by decide) (0) with d2x0|d2x0
-    ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,hg,ie,d1x0,d1x2,d2x0]
-    ·linarith only[h.q.hv.2,hw,d0x0,d1x0,d2x0]
-  ·rcases splitGap53 h.q.hp (by decide) (0) with d1x0|d1x0
-   ·rcases splitMultiple53 hb0 (by decide) (0) with d2x0|d2x0
-    ·linarith only[h.q.hc,h.q.hi,h.b0,h.pay.pos,h.pay.pole.1,un,uv,hg,ie,d0x0,d1x0,d2x0]
-    ·linarith only[h.q.hc,h.q.hv.2,h.b0,h.pay.floor,un,uv,av,rb,hg,ie,hw,d1x0,d2x0]
-   ·rcases step53 k (3) with d2x0|d2x0
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,hg,hw,d0x0,d3x0]
-     ·linarith only[h.q.hc,h.q.hi,h.b0,h.pay.pos,h.pay.pole.1,un,hg,ie,d1x0,d2x0,d3x0,d3x3]
-    ·rcases splitGap53 h.q.hp (by decide) (1) with d3x0|d3x0
-     ·linarith only[h.q.hc,h.q.hi,h.b0,h.pay.pos,h.pay.pole.1,un,uv,hg,ie,hw,d2x0,d3x0]
-     ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,uv,hg,ie,hw,d3x0]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases splitGap53 h.q.hp (by decide) (21) with d0x0|d0x0
-  ·rcases step53 r (42) with d1x0|d1x0
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,hg,ie,lm,d1x0]
-   ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
-    ·rcases h.bucket hg with d3x0|⟨d3x0,d3x1⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1⟩
-     ·rcases splitMultiple53 hb0 (by decide) (2) with d4x0|d4x0
-      ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d0x0,d4x0]
-      ·rcases h.mains60 high.toHigh53 with ⟨d5x0,d5x1⟩|⟨d5x0,d5x1,d5x2,d5x3⟩|⟨d5x0,d5x1,d5x2,d5x3⟩|⟨d5x0,d5x1,d5x2,d5x3,d5x4⟩|⟨d5x0,d5x1,d5x2,d5x3,d5x4⟩
-       ·rcases h.cash67 with d6x0|⟨d6x0,d6x1⟩
-        ·linarith only[d5x0,d6x0]
-        ·linarith only[h.q.hc,h.q.hv.2,h.b0,h.pay.floor,un,lm,high.eq,d0x0,d1x0,d2x0,d3x0,d4x0,d6x1]
-       ·linarith only[h.q.hc,h.b0,h.pay.pole.1,un,high.eq,d0x0,d1x0,d2x0,d3x0,d4x0,d5x1,d5x2,d5x3]
-       ·linarith only[h.q.hc,h.q.he.2,h.b0,h.pay.pole.1,un,lm,high.eq,d0x0,d2x0,d3x0,d4x0,d5x1,d5x3]
-       ·linarith only[h.q.hv.1,h.q.hv.2,hg,ie,lm,high.eq,d0x0,d5x1]
-       ·linarith only[h.q.hv.1,h.q.hv.2,hg,ie,lm,high.eq,d0x0,d5x1]
-     ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d0x0,d3x0]
-     ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d0x0,d3x0]
-     ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,d0x0,d3x0]
-    ·linarith only[h.q.he.2,h.q.hv.2,hg,high.eq,high.w2,d0x0,d2x0,d2x1]
-  ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
-   ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases splitMultiple53 hb0 (by decide) (2) with d3x0|d3x0
-     ·rcases splitGap53 h.q.hp (by decide) (25) with d4x0|d4x0
-      ·rcases step53 k (37) with d5x0|d5x0
-       ·rcases splitMultiple53 hb0 (by decide) (1) with d6x0|d6x0
-        ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d4x0,d6x0]
-        ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d5x0,d6x0]
-       ·rcases step53 i (0) with d6x0|d6x0
-        ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.b0,hg,la,high.eq,d3x0,d4x0,d6x0]
-        ·linarith only[h.q.hc,h.b0,h.pay.pos,h.pay.pole.1,un,hg,ie,d1x0,d3x0,d4x0,d5x0,d6x0]
-      ·rcases h.highCash64 high.toHigh53 with ⟨d5x0,d5x1⟩|d5x0|⟨d5x0,d5x1,d5x2,d5x3⟩|⟨d5x0,d5x1,d5x2,d5x3⟩
-       ·rcases splitGap53 h.modT (by decide) (0) with d6x0|d6x0
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.b0,h.so,h.pay.pos,av,hg,ie,high.eq,d3x0,d5x0,d6x0]
-        ·rcases step53 k (38) with d7x0|d7x0
-         ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.b0,h.so,h.pay.pos,un,hg,ie,d4x0,d6x0,d7x0]
-         ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,h.pay.pos,un,hg,d1x0,d3x0,d6x0,d7x0]
-       ·rcases step53 k (38) with d6x0|d6x0
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,hg,ie,d4x0,d6x0]
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.pay.pos,h.pay.pole.1,un,high.eq,d1x0,d2x0,d3x0,d5x0,d6x0]
-       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d6x0|d6x0
-        ·linarith only[ay,d5x1,d6x0]
-        ·rcases step53 r (52) with d7x0|d7x0
-         ·linarith only[h.q.hv.1,h.b0,h.so,hg,ie,high.eq,d3x0,d4x0,d5x1,d7x0]
-         ·rcases splitGap53 h.q.hp (by decide) (26) with d8x0|d8x0
-          ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,hg,d1x0,d3x0,d7x0,d8x0]
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,hg,d1x0,d3x0,d8x0]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.b0,h.so,h.pay.pole.1,h.pay.floor,un,hg,high.eq,d3x0,d5x2]
-     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
-      ·rcases h.cash67 with d5x0|⟨d5x0,d5x1⟩
-       ·linarith only[d4x0,d5x0]
-       ·linarith only[h.q.hc,h.q.he.1,h.b0,h.pay.floor,un,ie,lm,high.eq,high.w5,d1x0,d2x0,d3x0,d5x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.pay.pole.1,un,high.eq,d0x0,d1x0,d2x0,d3x0,d4x1,d4x3]
-      ·rcases h.highCash64 high.toHigh53 with ⟨d5x0,d5x1⟩|d5x0|⟨d5x0,d5x1,d5x2,d5x3⟩|⟨d5x0,d5x1,d5x2,d5x3⟩
-       ·linarith only[d4x0,d5x0]
-       ·linarith only[h.q.hi,high.eq,d0x0,d1x0,d2x0,d4x1,d4x2,d5x0]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.pay.pole.1,un,high.eq,d0x0,d1x0,d2x0,d3x0,d4x1,d5x2,d5x3]
-       ·rcases step53 i (0) with d6x0|d6x0
-        ·rcases step53 a (18) with d7x0|d7x0
-         ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (8) with d8x0|d8x0
-          ·rcases splitGap53 h.q.hp (by decide) (25) with d9x0|d9x0
-           ·rcases step53 a (14) with d10x0|d10x0
-            ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (6) with d11x0|d11x0
-             ·rcases splitGap53 h.q.hp (by decide) (24) with d12x0|d12x0
-              ·linarith only[h.q.hc,h.b0,h.pay.pole.1,un,high.eq,high.w5,d1x0,d2x0,d3x0,d4x1,d5x3,d6x0,d12x0]
-              ·linarith only[h.q.hc,h.q.hi,h.b0,h.pay.pole.1,un,ay,high.eq,d1x0,d2x0,d3x0,d4x1,d5x3,d11x0,d12x0]
-             ·rcases step53 r (50) with d12x0|d12x0
-              ·linarith only[ya,hg,high.eq,high.w5,d1x0,d4x1,d6x0,d11x0,d12x0]
-              ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.pay.pole.1,un,high.eq,d1x0,d2x0,d3x0,d5x3,d10x0,d12x0]
-            ·linarith only[h.q.hc,h.b0,h.pay.pole.1,un,high.eq,high.w5,d1x0,d2x0,d3x0,d5x3,d6x0,d9x0,d10x0]
-           ·linarith only[h.q.hc,h.q.hi,h.b0,h.pay.pole.1,un,ay,high.eq,d1x0,d2x0,d3x0,d4x1,d5x3,d8x0,d9x0]
-          ·rcases step53 w (93) with d9x0|d9x0
-           ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.pay.pole.1,un,ya,hg,high.eq,d1x0,d3x0,d5x3,d8x0,d9x0]
-           ·linarith only[high.eq,high.w5,d1x0,d2x0,d4x1,d6x0,d7x0,d9x0]
-         ·rcases step53 p (52) with d8x0|d8x0
-          ·linarith only[h.pay.floor,high.eq,high.w5,d1x0,d2x0,d3x0,d4x1,d6x0,d7x0,d8x0]
-          ·rcases step53 e (0) with d9x0|d9x0
-           ·linarith only[h.q.hi,d1x0,d4x1,d9x0]
-           ·linarith only[h.q.hc,h.b0,h.pay.pole.1,h.pay.floor,un,high.eq,high.w5,d1x0,d2x0,d3x0,d6x0,d7x0,d9x0]
-        ·linarith only[h.q.he.2,d1x0,d4x1,d6x0]
-      ·linarith only[h.q.hc,h.q.he.1,h.b0,h.pay.pole.1,un,ie,lm,high.eq,high.w5,d1x0,d2x0,d3x0,d4x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.b0,h.pay.pole.1,un,ie,lm,high.eq,high.w5,d1x0,d2x0,d3x0,d4x3]
-    ·linarith only[h.q.he.1,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,lm,high.eq,high.w2,d1x0,d2x0,d2x1]
-    ·linarith only[h.q.he.1,h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,lm,high.eq,high.w2,d1x0,d2x0,d2x1]
-    ·linarith only[h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,cm,ie,lm,high.eq,high.w2,d2x1]
-   ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·rcases splitMultiple53 hb0 (by decide) (2) with d3x0|d3x0
-     ·rcases step53 w (76) with d4x0|d4x0
-      ·rcases splitMultiple53 hb0 (by decide) (1) with d5x0|d5x0
-       ·linarith only[hg,hw,high.eq,d1x1,d1x3,d5x0]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.pay.pos,h.pay.pole.1,un,hg,ie,high.eq,d1x0,d1x1,d4x0,d5x0]
-      ·linarith only[high.eq,d1x1,d1x3,d2x0,d3x0,d4x0]
-     ·linarith only[h.q.hc,h.q.hi,h.b0,h.pay.pole.1,h.pay.floor,un,ie,high.eq,d0x0,d1x0,d1x1,d2x0,d3x0]
-    ·linarith only[h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,ie,high.eq,high.w2,d1x0,d1x1,d2x0,d2x1]
-    ·linarith only[h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,ie,high.eq,high.w2,d1x0,d1x1,d2x0,d2x1]
-    ·linarith only[h.q.hi,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,cm,ie,high.eq,high.w2,d1x0,d1x1,d2x1]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end
-
-section
-set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 24000000
-set_option maxRecDepth 7200
-theorem SpanE128new69:EvenRules53 128 ⟨14254922,11127084,-10703293,5034487,3735666,-1243889,-5002021,0,1243889,2000,0,6000,6000,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.q.hs,h.b0,h.bi,h.so,un,ut,ezr,hz.hw]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.so,re,un,ut,uv,hg,ie,hw]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases splitGap53 h.q.hp (by decide) (42) with d0x0|d0x0
-  ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d0x0,d1x0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.ha,h.bi,un,ut,cm,hg,lm,high.w2,d0x0,d1x0]
-  ·rcases h.bucket hg with d1x0|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩
-   ·rcases h.highCash64 high.toHigh53 with ⟨d2x0,d2x1⟩|d2x0|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩
-    ·rcases splitGap53 h.modT (by decide) (0) with d3x0|d3x0
-     ·rcases splitMultiple53 hb0 (by decide) (2) with d4x0|d4x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,av,hg,high.eq,d2x0,d3x0,d4x0]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,lm,high.eq,high.w5,d1x0,d2x0,d3x0,d4x0]
-     ·rcases splitMultiple53 hb0 (by decide) (2) with d4x0|d4x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,un,hg,la,high.eq,d3x0,d4x0]
-      ·rcases h.vCases with d5x0|⟨d5x0,d5x1,d5x2,d5x3,d5x4,d5x5⟩
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,lm,high.eq,high.w5,d1x0,d3x0,d4x0,d5x0]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d2x0,d5x4]
-    ·rcases step53 k (85) with d3x0|d3x0
-     ·rcases splitMultiple53 hb0 (by decide) (2) with d4x0|d4x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,un,ut,hg,la,high.eq,d4x0]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.q.hv.2,ie,high.w5,d0x0,d1x0,d3x0,d4x0]
-     ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
-      ·rcases splitMultiple53 hb0 (by decide) (2) with d5x0|d5x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.bi,un,ut,high.eq,d1x0,d2x0,d3x0,d4x0,d5x0]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ut,high.eq,d0x0,d1x0,d2x0,d4x0,d5x0]
-      ·rcases splitMultiple53 hb0 (by decide) (2) with d5x0|d5x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,d1x0,d2x0,d3x0,d4x0,d5x0]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ie,high.eq,d0x0,d1x0,d2x0,d4x0,d5x0]
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d3x0|d3x0
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ay,d2x1,d3x0]
-     ·rcases splitMultiple53 hb0 (by decide) (2) with d4x0|d4x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pole.1,un,hg,high.eq,d2x1,d4x0]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,ya,ie,high.eq,d1x0,d2x2,d3x0,d4x0]
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·rcases h.mains60 high.toHigh53 with ⟨d4x0,d4x1⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d2x0,d4x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d5x0|d5x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ay,d2x1,d5x0]
-       ·rcases step53 w (171) with d6x0|d6x0
-        ·rcases step53 k (85) with d7x0|d7x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.b0,h.so,hg,high.eq,d0x0,d2x2,d6x0,d7x0]
-         ·rcases splitMultiple53 hb0 (by decide) (2) with d8x0|d8x0
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hi,h.b0,h.so,hg,high.eq,d2x2,d6x0,d7x0,d8x0]
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,hg,high.eq,d2x1,d3x0,d6x0,d8x0]
-        ·rcases splitMultiple53 hb0 (by decide) (2) with d7x0|d7x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pole.1,un,hg,high.eq,d2x2,d7x0]
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,d1x0,d3x0,d4x1,d4x2,d6x0,d7x0]
-      ·rcases step53 a (2) with d5x0|d5x0
-       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d6x0|d6x0
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ay,d2x1,d6x0]
-        ·rcases splitMultiple53 hb0 (by decide) (2) with d7x0|d7x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,hg,high.eq,d2x2,d5x0,d7x0]
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,d0x0,d1x0,d3x0,d4x1,d5x0,d7x0]
-       ·rcases splitMultiple53 hb0 (by decide) (2) with d6x0|d6x0
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pole.1,un,hg,high.eq,d2x2,d6x0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,lm,high.eq,high.w5,d1x0,d3x0,d4x1,d6x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d5x0|d5x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ay,d2x1,d5x0]
-       ·rcases splitMultiple53 hb0 (by decide) (2) with d6x0|d6x0
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.q.hv.2,h.b0,h.so,h.pay.pole.1,un,hg,ie,high.eq,d4x1,d6x0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,lm,high.eq,high.w5,d1x0,d3x0,d6x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d5x0|d5x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ay,d2x1,d5x0]
-       ·rcases splitMultiple53 hb0 (by decide) (2) with d6x0|d6x0
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.q.hv.2,h.b0,h.so,h.pay.pole.1,un,hg,ie,high.eq,d4x1,d6x0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,lm,high.eq,high.w5,d1x0,d3x0,d6x0]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d2x1,d3x1]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hi,h.q.ha,h.bi,h.so,un,ut,lm,la,high.eq,high.w2,d1x0,d1x1]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hi,h.q.ha,h.bi,h.so,un,ut,lm,la,high.eq,high.w2,d1x0,d1x1]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hi,h.q.hv.1,h.bi,h.so,un,ut,cm,lm,la,high.eq,high.w2,d1x1]
-
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end
-
-section
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 49000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem pay71PriceProofE6463x88y0r5:EvenRules53 256 ⟨7133957697,5566291351,-5355747953,2519177770,1863849177,-642340097,-2506189075,0,629351603,120,0,200,200,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.b0,h.bi,h.so,un,ut,ezr,erz]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases step53 k (2) with d0x0|d0x0
-  ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
-   ·rcases step53 k (0) with d2x0|d2x0
-    ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.q.hr,h.so,un,ut,ue,hg,hw,d2x0]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,un,ut,hg,hw,d1x0,d2x0]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,hg,d0x0,d1x0,d1x2,d1x3]
-  ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,un,ut,uv,hg,hw,d0x0]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases splitMultiple53 hb0 (by decide) (2) with d0x0|d0x0
-  ·rcases step53 r (205) with d1x0|d1x0
-   ·rcases splitGap53 h.q.hp (by decide) (102) with d2x0|d2x0
-    ·rcases step53 i (0) with d3x0|d3x0
-     ·linarith only[h.q.hv.1,h.b0,un,ut,cm,hg,la,high.eq,d0x0,d1x0,d2x0,d3x0]
-     ·rcases splitGap53 h.q.hp (by decide) (101) with d4x0|d4x0
-      ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d0x0,d4x0]
-      ·linarith only[h.q.hv.1,h.b0,h.so,un,ut,cm,hg,ie,d0x0,d3x0,d4x0]
-    ·linarith only[h.q.he.1,d1x0,d2x0]
-   ·rcases splitGap53 h.q.hp (by decide) (102) with d2x0|d2x0
-    ·linarith only[h.q.he.2,d1x0,d2x0]
-    ·linarith only[h.q.hi,h.q.hv.1,h.b0,h.so,un,ut,cm,hg,d0x0,d1x0,d2x0]
-  ·rcases h.bucket hg with d1x0|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩
-   ·rcases h.mains60 high.toHigh53 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·rcases splitGap53 h.modT (by decide) (0) with d4x0|d4x0
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d5x0|d5x0
-       ·rcases step53 p (1665) with d6x0|d6x0
-        ·rcases h.cash67 with d7x0|⟨d7x0,d7x1⟩
-         ·linarith only[d2x0,d7x0]
-         ·linarith only[h.q.he.1,h.q.hv.1,ay,ie,lm,high.eq,d0x0,d1x0,d2x0,d4x0,d5x0,d6x0,d7x1]
-        ·rcases step53 k (213) with d7x0|d7x0
-         ·linarith only[h.q.hc,h.bi,ay,ie,lm,high.eq,d0x0,d1x0,d2x0,d3x0,d4x0,d5x0,d7x0]
-         ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,ay,lm,high.eq,d1x0,d2x0,d3x0,d4x0,d5x0,d7x0]
-       ·rcases splitGap53 h.q.hp (by decide) (86) with d6x0|d6x0
-        ·linarith only[h.q.hc,h.bi,ya,ie,lm,high.w5,d0x0,d1x0,d2x0,d3x0,d4x0,d5x0,d6x0]
-        ·rcases step53 k (213) with d7x0|d7x0
-         ·linarith only[h.q.hv.1,h.q.hv.2,ie,high.w5,d0x0,d1x0,d6x0,d7x0]
-         ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,high.w5,d0x0,d1x0,d2x0,d3x0,d4x0,d7x0]
-      ·rcases h.cash67 with d5x0|⟨d5x0,d5x1⟩
-       ·linarith only[d2x0,d5x0]
-       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d6x0|d6x0
-        ·rcases step53 p (1647) with d7x0|d7x0
-         ·rcases step53 k (213) with d8x0|d8x0
-          ·linarith only[h.q.hc,h.bi,un,ay,ie,lm,high.eq,d0x0,d1x0,d3x0,d5x1,d6x0,d7x0,d8x0]
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ay,lm,high.eq,d1x0,d3x0,d5x1,d6x0,d7x0,d8x0]
-         ·rcases step53 k (213) with d8x0|d8x0
-          ·linarith only[h.q.hc,h.bi,un,ay,ie,lm,high.eq,d0x0,d1x0,d3x0,d4x0,d6x0,d8x0]
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ay,lm,high.eq,d1x0,d3x0,d4x0,d6x0,d8x0]
-        ·rcases splitGap53 h.q.hp (by decide) (86) with d7x0|d7x0
-         ·rcases step53 w (343) with d8x0|d8x0
-          ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,un,ya,hg,high.eq,d0x0,d3x0,d4x0,d6x0,d8x0]
-          ·linarith only[h.q.hc,h.bi,un,ie,high.w5,d0x0,d1x0,d3x0,d4x0,d7x0,d8x0]
-         ·rcases step53 k (213) with d8x0|d8x0
-          ·linarith only[h.q.hv.1,h.q.hv.2,ie,high.w5,d0x0,d1x0,d7x0,d8x0]
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,high.w5,d0x0,d1x0,d3x0,d4x0,d8x0]
-     ·linarith only[d2x0,d3x4]
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,lm,high.eq,d0x0,d1x0,d2x1,d2x2,d3x0]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,high.w2,d0x0,d1x0,d3x0,d3x1]
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·rcases h.highCash64 high.toHigh53 with ⟨d4x0,d4x1⟩|d4x0|⟨d4x0,d4x1,d4x2,d4x3⟩|⟨d4x0,d4x1,d4x2,d4x3⟩
-      ·linarith only[d2x0,d4x0]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,lm,high.eq,d0x0,d1x0,d2x1,d3x0,d4x0]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,d0x0,d1x0,d2x1,d3x0,d4x1,d4x2]
-      ·rcases step53 k (213) with d5x0|d5x0
-       ·linarith only[h.q.he.2,lm,high.eq,d0x0,d1x0,d2x1,d3x0,d5x0]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,high.w5,d0x0,d1x0,d2x1,d3x0,d5x0]
-     ·linarith only[h.q.he.2,h.q.hi,high.w2,d2x2,d3x0,d3x1]
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d4x0|d4x0
-      ·rcases step53 p (1666) with d5x0|d5x0
-       ·rcases step53 k (213) with d6x0|d6x0
-        ·linarith only[h.q.hc,h.bi,h.pay.pole.1,un,ay,ie,lm,high.eq,d0x0,d1x0,d3x0,d4x0,d6x0]
-        ·linarith only[h.q.he.1,h.q.hv.1,ay,ie,high.eq,high.w5,d1x0,d2x3,d4x0,d5x0,d6x0]
-       ·rcases step53 k (213) with d6x0|d6x0
-        ·linarith only[h.q.hc,h.bi,h.pay.pole.1,un,ay,ie,lm,high.eq,d0x0,d1x0,d3x0,d4x0,d6x0]
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,ay,lm,high.eq,d1x0,d3x0,d4x0,d6x0]
-      ·rcases splitGap53 h.q.hp (by decide) (86) with d5x0|d5x0
-       ·rcases step53 w (343) with d6x0|d6x0
-        ·linarith only[ya,hg,high.eq,d2x1,d4x0,d5x0,d6x0]
-        ·linarith only[h.q.hc,h.bi,h.pay.pole.1,un,ie,high.w5,d0x0,d1x0,d3x0,d5x0,d6x0]
-       ·rcases step53 k (213) with d6x0|d6x0
-        ·linarith only[h.q.hv.1,h.q.hv.2,ie,high.w5,d0x0,d1x0,d5x0,d6x0]
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,high.w5,d0x0,d1x0,d3x0,d6x0]
-     ·linarith only[ie,high.w2,d2x1,d3x0,d3x1]
-    ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-     ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with d4x0|d4x0
-      ·rcases step53 p (1666) with d5x0|d5x0
-       ·rcases step53 k (213) with d6x0|d6x0
-        ·linarith only[h.q.hc,h.bi,h.pay.pole.1,un,ay,ie,lm,high.eq,d0x0,d1x0,d3x0,d4x0,d6x0]
-        ·linarith only[h.q.he.1,h.q.hv.1,ay,ie,high.eq,high.w5,d1x0,d2x3,d4x0,d5x0,d6x0]
-       ·rcases step53 k (213) with d6x0|d6x0
-        ·linarith only[h.q.hc,h.bi,h.pay.pole.1,un,ay,ie,lm,high.eq,d0x0,d1x0,d3x0,d4x0,d6x0]
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,ay,lm,high.eq,d1x0,d3x0,d4x0,d6x0]
-      ·rcases splitGap53 h.q.hp (by decide) (86) with d5x0|d5x0
-       ·rcases step53 w (343) with d6x0|d6x0
-        ·linarith only[ya,hg,high.eq,d2x1,d4x0,d5x0,d6x0]
-        ·linarith only[h.q.hc,h.bi,h.pay.pole.1,un,ie,high.w5,d0x0,d1x0,d3x0,d5x0,d6x0]
-       ·rcases step53 k (213) with d6x0|d6x0
-        ·linarith only[h.q.hv.1,h.q.hv.2,ie,high.w5,d0x0,d1x0,d5x0,d6x0]
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,high.w5,d0x0,d1x0,d3x0,d6x0]
-     ·linarith only[ie,high.w2,d2x1,d3x0,d3x1]
-   ·linarith only[h.q.hi,h.q.ha,h.bi,h.so,un,ut,lm,la,high.eq,high.w2,d1x0,d1x1]
-   ·linarith only[h.q.hi,h.q.ha,h.bi,h.so,un,ut,lm,la,high.eq,high.w2,d1x0,d1x1]
-   ·linarith only[h.q.hi,h.q.hv.1,h.bi,h.so,un,ut,cm,lm,la,high.eq,high.w2,d1x1]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end
-
-section
-set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 24000000
-set_option maxRecDepth 7200
-theorem SpanE1024new69:EvenRules53 1024 ⟨14215442,11107347,-10684302,5000429,3754182,-6279375,-4982801,0,1225929,2000,0,6000,6000,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with d0x0|d0x0|d0x0
-  ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,un,ut,ezr,erz,d0x0]
-  ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,un,ut,erz,d0x0]
-  ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,un,ut,kwz,d0x0]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,re,un,ut,uv,hg,hw]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
-  ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
-   ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,un,ut,cm,hg,la,high.eq,d1x0]
-   ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,un,ut,lm,high.eq,high.w5,d0x0,d1x0,d2x0]
-    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,un,ut,lm,la,high.eq,d0x0,d2x0,d2x1]
-    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,un,ut,lm,la,high.eq,d0x0,d2x0,d2x1]
-    ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,un,ut,cm,lm,la,high.eq,d0x0,d2x1]
-  ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
-   ·linarith only[h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pole.1,un,cm,hg,high.eq,d0x0,d0x1,d1x0]
-   ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,high.w2,d0x0,d0x1,d1x0,d2x0]
-    ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pole.1,un,high.eq,high.w2,d0x0,d0x1,d2x0,d2x1]
-    ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pole.1,un,high.eq,high.w2,d0x0,d0x1,d2x0,d2x1]
-    ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pole.1,un,cm,high.eq,high.w2,d0x0,d0x1,d2x1]
-
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end
-
-set_option linter.all false
+end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 7200
-
 private theorem evenJoint128x70 {P:ℤ} {z y j c x:ℚ} (b:Band53 P z y j c x) (h:P=128):
  3*j≤2*y:=by
  have pp:(P:ℚ)=128:=by exact_mod_cast h
@@ -793,7 +776,6 @@ private theorem evenJoint128x70 {P:ℤ} {z y j c x:ℚ} (b:Band53 P z y j c x) (
  ·linarith only[a,d]
  ·linarith only[a,d,b.zn]
  ·linarith only[a,b.mn,b.fine (by omega),pp]
-
 private theorem evenJoint256x70 {P:ℤ} {z y j c x:ℚ} (b:Band53 P z y j c x) (h:P=256):
  2*j+510≤y:=by
  have pp:(P:ℚ)=256:=by exact_mod_cast h
@@ -805,682 +787,708 @@ private theorem evenJoint256x70 {P:ℤ} {z y j c x:ℚ} (b:Band53 P z y j c x) (
  ·linarith only[a,d]
  ·linarith only[a,d]
  ·linarith only[a,b.mn,b.fine256 (by omega),pp]
-
 theorem activeE64y60 {P:ℤ} (hp:64≤P) (lev:Levels53 P) {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<281067000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowIII x) (le:lossEven72 x)
+ (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<281528000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowIII x) (le:lossEven72 x)
  (w:Witness53 .even P db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
   simp only[wall1RowIII,lossEven72,qDegree,uDegree,yDegree] at ri le
   obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have sharedQuote4 := prices ⟨14254922,11127084,-10703293,5034487,3735666,-1243889,-5002021,0,1243889,2000,0,6000,6000,0,0,0,0⟩
+  norm_num[Line53.total,Line53.offset] at sharedQuote4
+  have sharedQuote10 := prices ⟨14215442,11107347,-10684302,5000429,3754182,-6279375,-4982801,0,1225929,2000,0,6000,6000,0,0,0,0⟩
+  have sharedQuote12 := prices ⟨32504625,30918210,-29340872,11730924,12382566,-24112891,-14303552,960668,4494213,30049828,283687,100,50,0,0,0,0⟩
+  have sharedQuote13 := prices ⟨56186,56186,-61019,24901,25701,-9890,-29787,0,8972,0,1000,3708,0,0,0,0,0⟩
+  have sharedQuote14 := prices ⟨48819126,46734500,-44578460,18874260,18147647,-36484871,-21415515,1500000,5669098,50,334244,100,93800,0,0,0,0⟩
+  have sharedQuote15 := prices ⟨1947423700,1649501500,-1548511500,554389700,725473000,1669505200,-770690900,0,261579000,5000,23285600,172056500,5000,0,0,0,0⟩
+  have sharedQuote16 := prices ⟨466400316,20939660,-568547085,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩
+  have sharedQuote17 := prices ⟨8298956808,9790651988,-15352404537,3747763439,3928440730,-6430703689,-4551190569,0,1426177371,8893077176,139567346,470900256,200,0,0,0,0⟩
+  have sharedQuote18 := prices ⟨29360033351,21861400136,-24320391232,9081065351,10732944430,-19814009381,-11847722608,557389189,3881435836,30000000120,335497361,200,200,0,0,0,0⟩
+  have sharedQuote19 := prices ⟨20000003000,18650683194,-19999997000,8072458030,8290186445,-16362644074,-9687214806,698514281,3011785538,16362644194,209426907,200,200,0,0,0,0⟩
+  have sharedQuote20 := prices ⟨241557883,205289274,-194064375,71949313,87872400,-159235043,-93891594,2863254,27916957,50,2484809,10475733,215970,0,0,0,0⟩
+  have sharedQuote21 := prices ⟨6292,5756,-5553,1926,2648,-1078,-2722,69,880,0,100,434,0,0,0,0,0⟩
+  have sharedQuote22 := prices ⟨420393783,429013406,-499999900,210455547,159160025,-291614635,-209937986,5889071,49984950,50,0,5000000000,184083,0,0,0,0⟩
+  have sharedQuote23 := prices ⟨83707998,72780253,-135474716,39326998,28410960,-9290281,-38604974,-2887888,9472589,50,0,5000000000,50,0,0,0,0⟩
+  have sharedQuote24 := prices ⟨430872275,443132935,-499999900,215316931,160710009,-277103578,-215555093,2692026,55083846,340104832,0,5000000000,50,0,0,0,0⟩
+  have sharedQuote25 := prices ⟨17638632,2515766,-30528739,8939157,6325813,-2047446,-8699225,1186881,2111747,50,0,5000000000,14939,0,0,0,0⟩
+  norm_num[Line53.total,Line53.offset] at sharedQuote25
+  have sharedQuote26 := prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩
+  have sharedQuote27 := prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩
+  have sharedQuote28 := prices ⟨11107612636,10344408945,-9941775957,3650254108,4465253909,-7624556054,-4818956657,54113583,1522405697,8753198393,139567346,72598392,200,0,0,0,0⟩
+  have sharedQuote29 := prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩
+  have sharedQuote30 := prices ⟨1600002000,2000,-1599999000,491971068,800220847,1600000000,-779460432,17373419,266738949,1600002000,29564160,7651637,6000,0,0,0,0⟩
+  have sharedQuote31 := prices ⟨500000450,405834477,-499999900,209798571,158458578,-293101492,-209813294,6888769,51471560,50,0,5000000000,107687,0,0,0,0⟩
+  norm_num[Line53.total,Line53.offset] at sharedQuote31
+  have sharedQuote32 := prices ⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩
+  norm_num[Line53.total,Line53.offset] at sharedQuote32
+  have sharedQuote33 := prices ⟨12177338636,10879225720,-10466844132,3784341456,4755444875,-8329278540,-5073451004,106376316,1607116076,12832721950,139567346,8380782967,200,0,0,0,0⟩
+  have sharedQuote34 := prices ⟨200002000,195814980,-260045952,68935919,84598156,-33654444,-90825871,0,28127667,2000,2791547,2854896,6000,0,0,0,0⟩
+  have sharedQuote35 := prices ⟨10000003000,9790651988,-9398112841,3384421588,4291782581,-7171101552,-4544333489,0,1409638232,120,139567346,158883565,1883518,0,0,0,0⟩
+  have sharedQuote36 := prices ⟨5366206415,3000,-6332539600,1392582201,3482726670,-4875308471,-3024158158,0,1173007845,40000000120,205723773,213138988,200,0,0,0,0⟩
+  have sharedQuote37 := prices ⟨139334795,64661070,-100789928,33977441,25252598,-22847613,-33781746,-2704093,8341254,50,0,5000000000,50,0,0,0,0⟩
+  have sharedQuote38 := prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩
+  have sharedQuote40 := prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩
+  have sharedQuote41 := prices ⟨3000,3000,-19999997000,-8965517041,20000000200,20000000000,-8965517241,4991263100,6896551724,20000000120,2686476449,2234468648,200,0,0,0,0⟩
+  have sharedQuote42 := prices ⟨29390421146,19190668623,-39999997000,9725053443,21826077528,40000000000,-19665364903,0,7779599235,40000000120,1082742658,1727459808,200,0,0,0,0⟩
+  have sharedQuote43 := prices ⟨3513088182,2733838471,-3104216793,1027564562,1502657452,-2465063723,-1535236198,0,540250782,3544084980,57498643,92801385,200,0,0,0,0⟩
+  have sharedQuote44 := prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩
+  have sharedQuote45 := prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩
+  have sharedQuote46 := prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩
+  have sharedQuote47 := prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩
+  have sharedQuote48 := prices ⟨40000003000,40000003000,-39999997000,14665598443,18249581226,-32915179269,-19454822929,602620952,5960015932,120,516898034,200,22967305,0,0,0,0⟩
+  have sharedQuote49 := prices ⟨190863703859,2000,-259999999000,62054614701,119945395299,-182000000000,-111081689440,0,40163378880,260000002000,8150626783,5001218331,6000,0,0,0,0⟩
+  have sharedQuote50 := prices ⟨20000003000,3000,-19999997000,4598155032,10551917396,-15150072028,-9341250206,444348993,20000000000,20000000120,632476585,200,200,0,0,0,0⟩
+  have sharedQuote51 := prices ⟨260000002000,260000002000,-91291241363,-36552151587,82197782768,-45645621181,-36552157587,0,27458693992,260000002000,12889681123,5630828976,6000,0,0,0,0⟩
   have pp:64≤(P:ℚ):=by exact_mod_cast hp
   have mn:4*((x 18-x 19)/2)+2*64≤x 15-2*x 19:=by linarith only[pp,band.mn]
   simp only[Fee53] at fee
-  have p1:=prices ⟨37235456310,29995201001,-27622395265,13415769279,9582693234,-3194230371,-13096344322,1001,3194230372,0,0,960,2120,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE64y60p1 hp⟩⟩
-  norm_num[Line53.total,Line53.offset] at p1
   have p2:=prices ⟨13178993633,9279409746,-23098862985,6264242074,5285194778,-1845690659,-6709631641,193488184,1701811832,0,38243561,960,118381417,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE64y60p2 hp⟩⟩
-  norm_num[Line53.total,Line53.offset] at p2
   have p3:=prices ⟨3187124529,2864833791,-3672172515,1070463536,1149485084,-440409474,-1300853990,52693436,381760859,0,29245924,66593449,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE64y61 hp⟩⟩
-  norm_num[Line53.total,Line53.offset] at p3
   constructor
   ·have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
    rcases levels with heq|heq|heq|heq|heq|heq
    ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
     have co_SpanE64new69:=prices ⟨163218460,121595179,-191304931,54511082,41244251,-14156382,-55211897,4626426,14678461,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE64new69⟩⟩
-    norm_num[Line53.total,Line53.offset] at co_SpanE64new69
-    linarith only[b.tn,b.n0,b.n1,b.n3,b.p13,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,fit65.volume,mv.core.plain53.r2,gate.crossFour68,band.cap,band.cc,mn,co_SpanE64new69]
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,sl,dt,ix,joint,cr,back,(P:ℚ),xr,sr] 30 0x58be2a24ae0332930d6d [_o,_n,_l,_j,_c,_i,_h,_f,_k,j5,qK,_3,q8,j9,yO,_w,qF,qe,o6,_g,ol,jS,_b,_d] [0x21de35d156e69e69ef,5850091568318880,47756664048480,0x36d78e060ef8ce0,76759629255131215,-88741264816976410,0x55dfccbb2bbbb,0x37624e1d2c3ee00,0x46ae09a6c562c40,0x9e3a0bb3e4c1d0,0x42635ce0e2c740,0x9e3a0bb3e4c1d0,0xe0d9db3d5cc51d,0xe30694e7f5099,6094162393360,0x2c1f9073305445,352379625440,6648479360000,0x2b56a2a9584490,3324239680,9037851619051551,0x2b7620f8ba2c18,0xa453d1aa77e00,-0xe494e96fa76c0a,90603950892066880] rfl (by decide +kernel) ⟨b.n0,b.n1,b.n3,b.p13,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r7,fit65.volume,mv.core.plain53.r2,gate.crossFour68,band.cap,band.cc,co_SpanE64new69,b.p11,b.r4,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
-    have co_SpanE128new69:=prices ⟨14254922,11127084,-10703293,5034487,3735666,-1243889,-5002021,0,1243889,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE128new69⟩⟩
-    norm_num[Line53.total,Line53.offset] at co_SpanE128new69
+    have co_SpanE128new69:=sharedQuote4 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE128new69⟩⟩
     have ct_payE128span:=prices ⟨404315577830,315755069231,-303812053970,142075992713,106556994035,-35518996678,-142075986713,0,35518996678,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE128span⟩⟩
-    norm_num[Line53.total,Line53.offset] at ct_payE128span
     have qfine128:=band.fine (by omega)
-    linarith only[b.tn,gate.cross15,ri,b.n1,b.n3,b.p9,b.p13,b.p16,b.p17,b.cor,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,band.cc,hpp,ct_payE128span,band.mn,qfine128]
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,dt,db,du,sl,ix,cr,(P:ℚ),joint,back,xr,sr] 30 0x1556f6261184fe4c170985f3dd25 [_h,_l,_j,_c,_i,os,_f,_k,_B,jT,qy,_3,q8,q1,oI,oN,jU,gw,_m,_w,jV,th,_T,f1,_b,_d] [0x85b3a7195c78cc8a87e1a059,0x4b7f5e4826baf4909e8c4,0x14fc1fd954c3f8cfadf04,0x3a975ed99b304ef236bf1a,-0x481cc381fa1412652fb020,0x240e63734717c4d00b001,0x243bd6fd09da36e4,0xac90bf1eabb7bcaec1cec4,0x10c2af83ee70148baa9ae80,0x2c532b5267ea16f965d1ff,0x1ecdc6224df96ea8e8e228,0x2b32b7f2f02ae664237a96,0x439af749da72d13edcb51e,0x481cc381fa1412652fb02,0x993d1fbc857532c003290,-0x5a23f859f3d70d302f808,0x4a1e63484c060,0x2d11fc2cf9eb869817c04,0x4861acf49a3ddc,0x730fb08aaa6c4acbc,0xc32f91eb7a0d63eb4,0xc6349aee51e57512509c,0x120735f77bf3095425769,0x120735f77bf3095425769,0x2ae376b8f28ed8696bffa,-0x3a975ed99b304ef236bf1a,0x4c9e9026ac38c272df7522] rfl (by decide +kernel) ⟨b.tn,b.n3,b.p13,b.p16,b.p17,b.cor,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r7,band.cc,hpp,ct_payE128span,band.mn,qfine128,gate.cross3,gate.crossFour68,fit65.size,mv.hb,b.p15,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
-    have co_SpanE256new69:=prices ⟨14254922,11127084,-10703293,5034487,3735666,-1243889,-5002021,0,1243889,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE256new69⟩⟩
-    norm_num[Line53.total,Line53.offset] at co_SpanE256new69
-    have ct_payE256span:=prices ⟨404912557786,316053522266,-304099218419,142854740992,106013254705,-35337750235,-142102867966,0,35337750235,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256span⟩⟩
-    norm_num[Line53.total,Line53.offset] at ct_payE256span
+    have co_SpanE256new69:=sharedQuote4 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE256new69⟩⟩
     have extra71x0:=prices ⟨7133957697,5566291351,-5355747953,2519177770,1863849177,-642340097,-2506189075,0,629351603,120,0,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x88y0r5⟩⟩
-    norm_num[Line53.total,Line53.offset] at extra71x0
-    linarith only[b.tn,gate.cross15,ri,b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,band.cap,band.cc,hpp,extra71x0,band.mn]
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,sl,dt,ix,joint,cr,(P:ℚ),back,xr,sr] 30 0x125e58ee53581ce9ce5eaf [_n,_l,_e,_j,_H,_c,_i,_h,_f,_k,j5,qK,_3,q8,qF,qe,qZ,tL,_t,_w,jV,gV,jS,_b,_d] [0x1781e5578c023ce4714,0x17de458fbe91508,0x4985e4a531c080c,8703103468815687,0x3377854623be5054,0x25df14f52c3635e,-0x3f58067db5d68a40,0x199658697b25eab,0x97115d1927fd7f00,0xe8bfbf6262cf0cec,0x2505b8db812a400a,0x19c28a28f362dbe4,0x23eaba6cbf14f1de,0x3b628615da79219c,0x3f58067db5d68a4,459171276000,0x85ae20b63d0386b,-0x73334879f944e58,3826427300,0x3999a43cfca272c,18266210968600,90330225738296500,79655695088438828,0x252d76e45f24b00,-0x35d576957681b3b2,0x42e31a9efb57ea74] rfl (by decide +kernel) ⟨b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r7,band.cap,band.cc,hpp,extra71x0,band.mn,gate.crossFour68,fit65.size,mv.hm,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
-    have co_SpanE512new69:=prices ⟨14225258,11112254,-10689023,5003962,3754514,-3606159,-4992514,0,1236553,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE512new69⟩⟩
-    norm_num[Line53.total,Line53.offset] at co_SpanE512new69
     have ct_payE512span:=prices ⟨404487143022,315840841210,-377297391341,142348376383,106352149241,-109509867761,-142035131730,0,35369747836,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512span⟩⟩
-    norm_num[Line53.total,Line53.offset] at ct_payE512span
-    linarith only[b.tn,gate.cross15,ri,b.n1,b.n3,b.p9,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,band.cap,band.cc,hpp,ct_payE512span,band.mn]
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,sl,dt,ix,joint,cr,(P:ℚ),back,xr,sr] 30 0x56b02e4e319b7321e1ec3d305 [_n,_l,_j,_H,_c,_i,_h,_f,_k,j5,qK,_3,q8,qF,qe,_P,wd,_t,_w,jV,f3,gV,jS,_b,_d] [0x7134e1b865d5fdf45d32d8,0x58673f9609d0d83c58,0x158e15acec1c443640a4,0xf3f5fcf175339f3d408,0x292db7466eaa87030116,-0x12c427264417a9c9a280,0x70f62bf7d561183a77,0x2c8da5d053d03ab051b0,0x44dd459f999682331e40,0xae80f76ba3ae7c9d309,0x78aeebf140cbe17c360,0xa9ebfea48fbccd55761,0x1197e4b3dfd62f2d0858,0x12c427264417a9c9a28,0x94a862efbc180,0x272cd0b216a44e63508,-0x2a8e8a137483e7733eee,1307607482360,0x15474509ba41f3b99f77,0x4e9e6d917f2a790,0x4b5dc54a673dc6aa40,0x815d26dcb7d7c6694,0x494f8c713f1af47ba8,0xafe1cc6d913dc2698c,-0x386d171585fdc0f6d51e,0x13b538950c01c97b3b04] rfl (by decide +kernel) ⟨b.n1,b.n3,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r7,band.cap,band.cc,hpp,ct_payE512span,band.mn,gate.crossFour68,fit65.size,fit65.variation,mv.hm,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
-    have co_SpanE1024new69:=prices ⟨14215442,11107347,-10684302,5000429,3754182,-6279375,-4982801,0,1225929,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE1024new69⟩⟩
-    norm_num[Line53.total,Line53.offset] at co_SpanE1024new69
+    have co_SpanE1024new69:=sharedQuote10 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE1024new69⟩⟩
     have qfine512:=band.fine512 (by omega)
     have extra71x0:=prices ⟨7114500519,5556563966,-5346388494,2499867070,1875515905,-3127882890,-2499249947,0,623132920,5000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x98⟩⟩
-    norm_num[Line53.total,Line53.offset] at extra71x0
-    linarith only[b.tn,gate.crossFour68,fit65.high,b.n0,b.n1,b.p9,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,band.cc,hpp,band.mn,qfine512,extra71x0]
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,sl,ix,cr,joint,back,(P:ℚ),xr,sr] 30 0x1d204924ba4cd18899cd039 [_h,_w,wv,_o,_n,_j,_H,_c,_i,_f,_k,_B,jT,qy,_3,qp,q8,q1,f4,wK,wT,f1,_b,_d] [0x11aad55d9107cb91a160,0x13129c706f158ea00,461200368628800,0x7a0e0151afb40,0xea594c45fc547980,0x5dbd3ae6def00,0x4a558ec917a309980,0x19d7f753447611118f,-0x5f785168267dda700,0x3ddffb954953e7e0,0xf80a99e4a83946200,0x1695af4427d091bf80,0x37717201f75f78040,0x26ac197916e43d080,0x37717201f75f78040,0x57c2d80ca9d1cb000,0x7f6a5cd9ca575e0,0x5b7cfe81582b1f80,0xcdda970f0ab7df00,929861201250,95217787008,0xd309b450bcf1121e0,0x382048be3b5a3f00,-0x45bcee42b374b164f,0x673ad6f1fc26c4f80] rfl (by decide +kernel) ⟨b.tn,gate.crossFour68,fit65.high,b.n0,b.n1,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,band.cc,qfine512,extra71x0,b.odd,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
-    have co_SpanE2048new69:=prices ⟨14215442,11107347,-10684302,5000429,3754182,-6279375,-4982801,0,1225929,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE2048new69 le_rfl⟩⟩
-    norm_num[Line53.total,Line53.offset] at co_SpanE2048new69
-    linarith only[b.tn,b.n0,b.n1,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,mv.core.plain53.r2,gate.cross15,gate.crossFour68,band.cap,band.cc,band.mn,hpp,co_SpanE2048new69]
-  ·linarith only[b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.short39,b.ixn,b.r6,b.r7,fit65.low,ri,mn]
-  ·intro db0 dt0 du0 ix0; left
+    have co_SpanE2048new69:=sharedQuote10 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,SpanE2048new69 le_rfl⟩⟩
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,sl,ix,joint,cr,(P:ℚ),back,xr,sr] 30 0x666a040ff5408844456309b [_h,_o,_n,_j,_H,_c,_i,_f,_k,_B,jT,qy,_3,qp,q8,_C,_w,qF,qe,_t,ye,mg,f1,_b,_d] [0x13cf57b99720221e1b850,0x53c3f7ce1b913aa80,0x42822931e91af3040,0x3696aab28d1a8980,0xfa7e7e77894a922e8,0x5a111cfe22c0be1a24,-0x146eea396b76b8a2d8,0xeec6572ce662c562,0x368f646fad0cd2a7b0,0x4e5b27614b6bf9c5a8,0xbfabd8ef2f9e46f9b,0x847c50682f3b9b058,0xbfabd8ef2f9e46f9b,0x12a58f85a7e4062924,0x25437255f581fb4b,0x1344cea6bbcaa8c88,0x8f170e4d02c8,0x51e6d889daa50,0x49520fc811fcd80,0x2be3b95cf045bb1de,0x2dfbc68dfc2a92c644,-0x5bf78d1bf855258c88,0x962916149fb8,0xc11b52cfffcb8f4c,-0x6ae320784b01771764,0x1660a8e25b7d913eac] rfl (by decide +kernel) ⟨b.tn,b.n0,b.n1,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,gate.cross15,gate.crossFour68,band.cap,band.cc,band.mn,hpp,co_SpanE2048new69,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+  ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,0,x 18,x 10,x 8,0,x 1,x 12,x 11,x 16,0,x 13,ix] 20 427539996713 [_l,_e,_g,_j,_c,_i,mr,_h,yk,ym,qq,j4,_E,mR,_b] [235608000,11367,8750,46000,39000,-50000,2000,189,82000,250,3000,2700,1350,2250,224100,-41000] rfl (by decide +kernel) ⟨b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.short39,b.ixn,b.r6,b.r7,fit65.low,ri,mn,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+  ·intro db0 dt0 du0 ix0
+   by_contra unit73
+   have miss73:= (not_or.mp unit73).1
+   apply miss73
    have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
    rcases levels with heq|heq|heq|heq|heq|heq
    ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
-    have fixed1:=prices ⟨32504625,30918210,-29340872,11730924,12382566,-24112891,-14303552,960668,4494213,30049828,283687,100,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_1_63⟩⟩
-    norm_num[Line53.total,Line53.offset] at fixed1
-    have p4:=prices ⟨56186,56186,-61019,24901,25701,-9890,-29787,0,8972,0,1000,3708,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,rE64y62⟩⟩
-    norm_num[Line53.total,Line53.offset] at p4
-    have fixed0:=prices ⟨48819126,46734500,-44578460,18874260,18147647,-36484871,-21415515,1500000,5669098,50,334244,100,93800,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_0_63⟩⟩
-    norm_num[Line53.total,Line53.offset] at fixed0
-    have locpi0:=prices ⟨1947423700,1649501500,-1548511500,554389700,725473000,1669505200,-770690900,0,261579000,5000,23285600,172056500,5000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cLocalE64At64x65_0⟩⟩
-    norm_num[Line53.total,Line53.offset] at locpi0
+    have fixed1:=sharedQuote12 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_1_63⟩⟩
+    have p4:=sharedQuote13 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,rE64y62⟩⟩
+    have fixed0:=sharedQuote14 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_0_63⟩⟩
+    have locpi0:=sharedQuote15 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cLocalE64At64x65_0⟩⟩
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
     ·rcases band.layer64 heq with cut68|cut68|cut68
-     ·linarith only[b.n3,b.p8,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,band.mn,crs3,pp,p2,fixed1,roof,locpi0,cut68]
-     ·linarith only[b.hz,b.n0,b.n1,b.p8,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,fit65.variation,band.mn,pp,roof,fixed0,cut68]
-     ·have extra71x0:=prices ⟨8298956808,9790651988,-15352404537,3747763439,3928440730,-6430703689,-4551190569,0,1426177371,8893077176,139567346,470900256,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
-      have extra71x1:=prices ⟨29360033351,21861400136,-24320391232,9081065351,10732944430,-19814009381,-11847722608,557389189,3881435836,30000000120,335497361,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x1
-      have extra71x2:=prices ⟨20000003000,18650683194,-19999997000,8072458030,8290186445,-16362644074,-9687214806,698514281,3011785538,16362644194,209426907,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x268p0r0⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x2
-      linarith only[gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,mn,db0,dt0,roof,cut68,extra71x0,extra71x1,extra71x2]
+     ·have freshOffer73x11:=sharedQuote16 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
+      exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,du,ix,joint,cr,(P:ℚ),(7 / 2),(x 12 / 2),back,xr,sr] 31 0x763d09b8c187d716c1364b [_l,fp,_e,_g,_j,_c,_h,_f,_k,_B,_p,yA,q1,jU,yB,mX,mY,qb,qB,j4,_n,mZ,qr,_b,x0,x1,_d] [0x5c267d6099967d7f40,0x88e3c72abb78a9a,0x6976a38116b83ba0,0xa8b8f86c2a4d89d8,0x146278a277f14c928,0xfc49df2d026c63d0,-0x1b961cd4cd0b91b10,0xa8a109e1e5bd74968,0x95a4afea11687d228,0x52fbb2a38c45df5b8,0x3921da09c5478e530,0x17a2fdc3f9c996e8,0x4e869755c534f9158,0x4447398c4880480c,0x496dd6aa0365975e,0x92dbad5406cb2ebc,0xfc49df2d026c63d0,39997757030,0x76f290d4bf46879b8,0x344081055ca6980,74191931731411950,0x2ebec0d8b7d4b9380,98076311000,96632092655869,-0x1b961cd4cd0b91b10,-0x7e24ef96813631e8,0x7e24ef96813631e8,0x11cf83b66bd0c2bf8] rfl (by decide +kernel) ⟨b.n3,b.p8,b.p9,b.p11,b.p13,b.p16,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,band.mn,pp,roof,locpi0,cut68,fit65.den,ri,b.n1,freshOffer73x11,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,((1000000 * x 1 + 2387812 * x 4 + 1193814 * x 5 - 1107063 * x 6 - 79247 * z) / 1000000),db,dt,du,ix,joint,cr,(P:ℚ),(7 / 2),(x 12 / 2),back,xr,sr] 32 0xe5e6d740e2a4ef0d321ad [yC,_o,_n,fp,_e,_g,_j,_c,jF,_f,_k,_B,_x,qp,qF,qe,f3,_t,yD,x2,x3,qs,x4,jG,_b,yE,yF,_d] [0x27b45d9ddf08d4c51be0,0x40e681b262d080,0x6b1215654262fa40,0x4050f42c963fb40,0x12ac5e15be2b36f8,0x162c892be0ca6b51,0x2bdd747680dcc840,0x216cefb037515f58,-0x32622cc185632290,0x5c9174198104e000,0x16d06b77bbb93b300,0x14e2ab93b2ae33300,0xaecc6ba6659b1480,0x5cc7456cc88f8a9c,0x21ea7a229c23867,0xf78abfd5b00,0x6b10fafe1dd8bc0,0x589b7aa84b5b60,0x6cd67c2f90542c0,0xd9acf85f20a8580,0x216cefb037515f58,340219120000,0x8dcf89f6609315c8,5685809977264,-6670240176000,-0x32622cc185632290,-0x10b677d81ba8afac,0x10b677d81ba8afac,0x2c8eab6bd1737f00] rfl (by decide +kernel) ⟨b.hz,b.n0,b.n1,b.p8,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,fit65.variation,band.mn,pp,roof,fixed0,cut68,qNeg,(div_mul_cancel₀ (1000000 * x 1 + 2387812 * x 4 + 1193814 * x 5 - 1107063 * x 6 - 79247 * z) (by decide : (1000000:ℚ) ≠ 0)),(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·have extra71x0:=sharedQuote17 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
+      have extra71x1:=sharedQuote18 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
+      have extra71x2:=sharedQuote19 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x268p0r0⟩⟩
+      exfalso
+      apply (not_or.mp unit73).2
+      refine ⟨?_,?_,?_⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,ix,cr,db,dt,(7 / 2),(x 12 / 2),joint,back,(P:ℚ),xr,sr] 31 0x1fc43ecb5585f805eb961b10287996f067daa5 [_m,_l,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_E,_N,_u,_6,jm,qJ,jp,fq,qB,yG,jH,_b,_7,_8,_d] [0x6febf123297f2c2f7dce93e3fbe89def5a0,0x1e86b9833490048528b745a7e0e,0x42e8811e1a0e17c6d687b914f683f600,0x285305042576ec75f76f52ed654194bd,0x2a07c3593a0680f4d2e372ef67becb37,0x21896b6b13e0a7e2d5284ea81aabb31e,-0x540f86b2740d01e9a5c6e5decf7d966e,0xa55cd06797c5af0b87d4bbd963d8a25,0x15fd9ac2774558f66b0b55817ba8b44a4,0xd25ecae4e47be2faaf535fe7938a4eb6,0x650c368ec058b40da13d2e6d69a3c6a,0x10c4b5e712bf1c86eb10ed2ec22612ba,0x10c4b5ffbd7dc6451a0396cfeb758dca,-0x2d80ddc8c8250d86c47e9969733e681aa,-0x29607599dc079f8e6c645c9d99f701ba6,0x21896b6b13e0a7e2d5284ea81aabb31e,0x1733b5e0e4480e202a042b442f16d709,0x4efa561e2d44751182d2d164,0x25debfbaa91cf3e0c15f3112,0x972686d86b7ec5dc1c03852,0x34221c66ad1c9c8b2477db8021f585a,0x139ccc9866549bbc47f95092fb4f,0x26b8a5ccf680885203e147be910d0bc2,-0x540f86b2740d01e9a5c6e5decf7d966e,-0x10c4b5b589f053f16a9427540d55d98f,0x10c4b5b589f053f16a9427540d55d98f,0x535ef7731ff7ecb7b4d8a1e5c0b4f3cb] rfl (by decide +kernel) ⟨gate.cross3,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,mn,db0,dt0,roof,cut68,extra71x0,extra71x1,extra71x2,fit65.den,(lt_of_not_ge miss73),qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·rcases band.price64 heq with extra73_0a0|extra73_0a1|⟨extra73_0a2c0,extra73_0a2c1,extra73_0a2c2,extra73_0a2c3⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,ix,cr,db,dt,(7 / 2),(x 12 / 2),joint,back,(P:ℚ),xr,sr] 31 0x1a3039707ee3efc0f91a24e67cdd71d36416d [_m,_I,_l,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_E,_N,_u,_6,jm,qJ,jp,jI,qb,jJ,_b,_7,_8,_d] [0x244d9facb62aaacee09c6ca51be866e2f8,0x32ecbd04194dc016324c47670,0x44c35139a68d3adb7bb769f347780,0x6a23119a3026c62c80d851ae2458c50,0x1eb020dd8bb2825590895d2549d8c57,0x243590ad56416761738f8d54e705928,0x1cdb1aa3092bf29b16f12956b8c1508,-0x486b215aac82cec2e71f1aa9ce0b250,0x807e09d9fc6ffb38e7f93316cfdbd8,0x1283555119deb5371e296b1852e97df0,0xb5533225c4dbf5266f91f5f98343b84,0x57200d6f46adb84fa05be2a62a93a9,0xe6df34a6c876bdae4f51913ac2cb6c,0xe6dfbdb222d50676e7ecc681d9fef4,-0x261d5408520c7bc2545eee7d3b49e300,-0x209ddfa88b008e65be2da5c32e1b8a20,0x1cdb1aa3092bf29b16f12956b8c1508,0x9d849ba55fe07778fdaa0da9b7b4e8,0x4f751b89a2e48b82001a230,0x4a28419dd498efbb94a150,0x1bdb406b31f07128a319c084,0xcd9581aa8dcce3e8bf8fa26c5a57c48,0x117c8e460853e5844dcbf50f278,-0x486b215aac82cec2e71f1aa9ce0b250,-0xe6d8d518495f94d8b7894ab5c60a84,0xe6d8d518495f94d8b7894ab5c60a84,0x44551323d55d662fad8dda1a9afc888] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,mn,db0,dt0,roof,cut68,extra71x0,extra71x1,locpi0,extra73_0a0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,ix,cr,db,dt,(7 / 2),(x 12 / 2),joint,back,(P:ℚ),xr,sr] 31 0x1a8471e672e23632ddabde9072748a9 [_m,_I,_o,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_E,_N,_u,_6,jm,qJ,fq,_n,qs,jJ,_b,_7,_8,_d] [0x1776a051f9c0a2f6c399cdc532bc8,0x624c7e53b6c12e7b6250,0x19feda00ac07623fb1c07868,0x7d33d27888076e6c57e76b788,0x24d2b66d69ed11cbc0350b43d,0x2092d924427e70fecba73a15c,0x1a0a703c714bdb119247c72f0,-0x4125b24884fce1fd974e742b8,0x94d07fcdea1e27dbf0cf882a,0x11aea2890266ae5c1311206650,0xa2e9d766b637734ba3df24a2c,0x4e36841827620dd80a0d59f9,0xd05383bc5a473fa8a9f298d2,0xd05384a826d21af5e47c4112,-0x24df79f4424f8299eeb9909070,-0x21d32b3545bba7bb642405e550,0x1a0a703c714bdb119247c72f0,0xe2d77c8169196085e708cbec,0x24004cffe062c248,0x4934a2806c9beb6d8,0x24c0ae611a6a1c2c73a52d548,0x46764dac316b69914f784e752,0xbe20697a0ad4b024a1dc,-0x4125b24884fce1fd974e742b8,-0xd05381e38a5ed88c923e3978,0xd05381e38a5ed88c923e3978,0x45c6f917bd05faf5c7db1c204] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,mn,db0,dt0,roof,cut68,extra71x0,extra71x2,b.n1,extra73_0a1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,ix,cr,db,dt,(7 / 2),(x 12 / 2),joint,back,(P:ℚ),xr,sr] 31 0x37c5798478f76af8c2eea08f017c2bcc4da87 [_m,_I,_l,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_E,_N,_u,_6,qJ,jp,_n,jI,fr,jJ,_b,_7,_8,_d] [0x466a9d69a82ef46746834342b7404506a,0x28395ba9d0a02146d43a25e7e0,0x8adb04a3ed599c658ccc50ac6ed4f0,0x7e132df16facf58b009a661d8e07d00,0x4b8d958a89fa47b788121694fea6ac0,0x4c4584307209592226d7e868c4b81e0,0x3cd057f9e923f07107b2bdc902a9ae0,-0x988b0860e412b2444dafd0d189703c0,0x1198765f0d0e2628aadd28c98ce1114,0x2754f2488267419747e430e0087761e0,0x17dddc162576796d47ca88066da609f0,0xb77560cdf5dd83a68bfa26110d8d1c,0x1e682f9834e747d7525b8e0cff133cc,0x1e6830049a13ce236656599a5f8810c,-0x51215ca1f6f55fa2969b069e7be53a10,-0x4ad8238c3816ab10c53648cb9e9fa070,0x3cd057f9e923f07107b2bdc902a9ae0,0x5d678bbc861b1a60220fa50,0x634a1cccd9222a2966ed4d0,0x529feba09a0c91c6e0b0c26ce87f950,0xe7dd830393c9f9f79c7480,0x376ee42726fffc8679ec59f414d1af,0x23755237b2fca12c1cdc56eab18,-0x988b0860e412b2444dafd0d189703c0,-0x1e682bfcf491f83883d95ee48154d70,0x1e682bfcf491f83883d95ee48154d70,0x92a75daca641f1c4d24c8b8ef83c630] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,mn,db0,dt0,roof,extra71x0,extra71x1,b.n1,locpi0,extra73_0a2c3,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·rcases band.price64 heq with extra73_0a0|extra73_0a1|⟨extra73_0a2c0,extra73_0a2c1,extra73_0a2c2,extra73_0a2c3⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,ix,cr,db,dt,(7 / 2),(x 12 / 2),joint,back,(P:ℚ),xr,sr] 31 0x3428949218f9edc03f74f04c9951f591f223 [_m,_I,_l,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_E,_N,_u,_6,jm,qJ,jp,jI,qb,jK,_b,_7,_8,_d] [0x477e16d01e77328ddf3dbba27c254f988,0x3119e808eeee1f7239a4b5d0,0xd0d50659e5b263455e7b1858e060,0xd8ff957e994ebbd09f8cec69f5a3be,0x3ce0f62ff402b20b02eda9179b3851,0x47ffc43b2e3e402a2eb25feae90068,0x396174fac9f7e06757cc5c73991eb8,-0x8fff88765c7c80545d64bfd5d200d0,0x100c5af3e1621a8608f57d87ec5494,0x24d9e0f82e91314b30da632af786a70,0x1688ab92b4ac81024eb61b84b60360c,0xad3c26f725093fda0b30c6c471c43,0x1cb1818c70a231982d8d12f229eeba,0x1cb19245e941b05cbd4309f631483e,-0x4be30ec548f21d3f8915654900263d0,-0x40effb213319e03322bc6ba69b50de0,0x396174fac9f7e06757cc5c73991eb8,0x13dae9e4842c97b66dc266a4016854,0xa23c27ebb741b44f48dfe8,0x8c24e4be81898ab238fd0,0x366016afd1cf769de06516a,0x1913a3e08ff6499770bfa78fbc1b6c0,0x22f91c8c10a7cb089b97ea1e4f,-0x8fff88765c7c80545d64bfd5d200d0,-0x1cb0ba7d64fbf033abe62e39cc8f5c,0x1cb0ba7d64fbf033abe62e39cc8f5c,0x8831300ab3c6aa425288560a9a52b8] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,mn,db0,dt0,roof,cut68,extra71x0,extra71x1,locpi0,extra73_0a0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,ix,cr,db,dt,(7 / 2),(x 12 / 2),joint,back,(P:ℚ),xr,sr] 31 0x34cd695afe44db44274f509fb3ba955 [_m,_I,_o,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_E,_N,_u,_6,jm,qJ,fq,_n,qs,jK,_b,_7,_8,_d] [0x2ec19e6b3df53542823f7c76c5c48,0xc19e750cd2684715b170,0x374833c9588318de6baaf590,0xf75179c146c45874686942490,0x49514c186da4e7e77401ff47d,0x40db25c3afecef557a9365de8,0x33d94785102affdb2cde96758,-0x81b64b875fd9deaaf526cbbd0,0x1284c7cd561b3c890fddf8f0c,0x2334cdd7e0feb5f3df9cdc98f0,0x1445ed58d270f0bb269db50efc,0x9bba08049f5dbd9f90906a8f,0x19eca3fd5e09483a1ee692c5c,0x19eca41ab5ac9bdd9e58885bc,-0x496a91db438bfd1ab97a9d80f0,-0x4358f47fa75d7d9194999ac4d0,0x33d94785102affdb2cde96758,0x1c3a766745f53c8b601053d70,0x478edef0a2752f90,0x91c2a83811fecb8a0,0x4969981bcb634357c611528c0,0x8c4c3d088ef38fafac6d126fc,0x17c40d2f415a9604943b8,-0x81b64b875fd9deaaf526cbbd0,-0x19eca3c288157fed966f4b3ac,0x19eca3c288157fed966f4b3ac,0x8aee44f90859e179ba0b49a18] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,mn,db0,dt0,roof,cut68,extra71x0,extra71x2,b.n1,extra73_0a1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,ix,cr,db,dt,(7 / 2),(x 12 / 2),joint,back,(P:ℚ),xr,sr] 31 0x61184b33e99e7685765a41555063e4c3b85af [_m,_I,_l,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_E,_N,_u,_6,qJ,jp,_n,jI,fr,jK,_b,_7,_8,_d] [0x9090ae70516ca906e100fe962720bbe42,0x3f0c645991f159bcd0d8a977b0,0xf5255856bd0b35b4aaaa81c18f30d0,0xe8f543873ee74ac01466757f2c06ca4,0x82bef74c1048b26a16a2b18dcdf9ee1,0x849ae4ffebe55cb9336309edd483218,0x69bc28b894846484c04a8e7d46a2858,-0x10935c9ffd7cab97266c613dba906430,0x1eb5ecb3d8661ee352362f68e5a6e1c,0x4470e3c2cf95313daac34adbb440b0f0,0x297e5dd31fffa8dc486fae1479eff9cc,0x13ef3428e868ca9db4cf70abcc4c77b,0x34de1afe36421f1525327c0c20d0fec,0x34de1bc36b02e385c9efae43da3c86c,-0x8d336b29aa57cb2d9bb11223902f06d0,-0x8211319a089d2b4fcca865d958cb6470,0x69bc28b894846484c04a8e7d46a2858,0xac584cb96818b1c70f1ad10,0xa8df7b8b786b5b2542ec820,0x8cefe7b8b030b4c951a4a99b4616eb0,0x1abd34c4668ff6b7836bb90,0x6006b136c1e905374aa4664614ee67,0x3e0d4fe1793a1a0d3281981ab6a,-0x10935c9ffd7cab97266c613dba906430,-0x34de145c4a4232426025473ea35142c,0x34de145c4a4232426025473ea35142c,0xff7297cf4d7dd8467c3bc7916b1ea88] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,mn,db0,dt0,roof,extra71x0,extra71x1,b.n1,locpi0,extra73_0a2c3,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
      rcases band.layer64 heq with cut68|cut68|cut68
-     ·linarith only[b.n3,b.p9,b.p11,b.p12,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,band.mn,crs3,pp,p2,fixed1,a0,a1,a2,locpi0,cut68]
-     ·linarith only[b.hz,b.n0,b.n1,b.p9,b.p11,b.p12,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,fit65.variation,band.mn,pp,a0,a1,a2,fixed0,cut68]
-     ·have extra71x0:=prices ⟨8298956808,9790651988,-15352404537,3747763439,3928440730,-6430703689,-4551190569,0,1426177371,8893077176,139567346,470900256,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
-      have extra71x1:=prices ⟨29360033351,21861400136,-24320391232,9081065351,10732944430,-19814009381,-11847722608,557389189,3881435836,30000000120,335497361,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x1
-      have extra71x2:=prices ⟨20000003000,18650683194,-19999997000,8072458030,8290186445,-16362644074,-9687214806,698514281,3011785538,16362644194,209426907,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x268p0r0⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x2
-      linarith only[gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.dn,b.tn,b.r6,b.r7,band.cc,du0,ix0,a2,cut68,extra71x0,extra71x1,extra71x2]
+     ·have freshOffer73x11:=sharedQuote16 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
+      exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,du,ix,joint,cr,(P:ℚ),back,xr,sr] 29 0x162b4a1a2d553c27a8aafdf [_l,_e,_g,qt,_j,_c,_h,_f,_k,_B,yA,q1,jU,yB,_R,q7,_J,yH,qb,qB,j4,_n,yI,qL,_b,_d] [0xcb9cad8782d5188df0,0x19aab55803269fce,0x1ae40a6e480913a10,0x3d2769e767d3e5b78,0x1310530ed8dc881a0,0x13c63ea834428b2e0,-0x4067ef08e9ac300d0,0x1f9e31da5b1385dc38,0x1c0ee0fbe343977678,0xf8f317eaa4d19e128,0x9c35e9527af1c10c8,0xeb93c6014f9eeb408,0xccd5aca4d980d824,0x497648521e7c9dea,0x92ec90a43cf93bd4,0x33444a934db2a0208,0xd23a4759bf98fec8,0x1650d8305ab4d26f8,119993271090,0x164d7b27e3dd396d28,0x9cc1831015f3c80,0x316bf81a8270bca,0x8c3c428a277e2ba80,294228933000,289896277967607,-0x4067ef08e9ac300d0,0x356e8b234372483e8] rfl (by decide +kernel) ⟨b.n3,b.p9,b.p11,b.p12,b.p13,b.p16,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,band.mn,pp,a0,a1,a2,locpi0,cut68,fit65.den,ri,b.n1,freshOffer73x11,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,((1000000 * x 1 + 2387812 * x 4 + 1193814 * x 5 - 1107063 * x 6 - 79247 * z) / 1000000),db,dt,du,ix,joint,cr,(P:ℚ),back,xr,sr] 30 0xac6c1c2eb8b42a9758a03 [yC,_o,_n,_e,_g,qt,_j,_c,jF,_f,_k,_B,_x,qF,qe,f3,_t,yD,_R,q7,qC,yJ,qs,yG,jG,_b,_d] [0x1dc571d4585e19185300,0x30ace145ca1c60,0x504d900bf1ca3bb0,0x303cb72170afc70,0xe884033e99ff0b2,0x20e61758e0a59630,0xab0c7aec599beb5,0xe0146904ea0693a,-0x1e6958c3e77745bc,0x456d171320c3a800,0x111c5099cccaec640,0xfaa00aec602a6640,0x831950bccc344f60,0x396c3fb496f003c7,0xb9a80fe0440,0x504cbc3e96628d0,0x42749bfe388488,0x169e96b9c7a67f8,0x2d3d2d738f4cff0,0x19e57410b9556193,0x483e4b32e21e429,0x8340919cc6b6e41,255164340000,0x6a5ba778c86e5056,4264357482948,-5002680132000,-0x1e6958c3e77745bc,0x216b0090dd169f40] rfl (by decide +kernel) ⟨b.hz,b.n0,b.n1,b.p9,b.p11,b.p12,b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,band.cap,band.cc,fit65.variation,band.mn,pp,a0,a1,a2,fixed0,cut68,qNeg,(div_mul_cancel₀ (1000000 * x 1 + 2387812 * x 4 + 1193814 * x 5 - 1107063 * x 6 - 79247 * z) (by decide : (1000000:ℚ) ≠ 0)),(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·have extra71x0:=sharedQuote17 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
+      have extra71x1:=sharedQuote18 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x267y2r7⟩⟩
+      have extra71x2:=sharedQuote19 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x268p0r0⟩⟩
+      exfalso
+      apply (not_or.mp unit73).2
+      refine ⟨?_,?_,?_⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,cr,du,joint,back,(P:ℚ),xr,sr] 29 0x113015ba3e76e75d300479443604d8b3dc3e8d7 [_m,_I,_l,_e,_g,_c,_i,_h,_f,_y,_D,_v,_u,qc,_A,qD,j6,j7,yK,yL,_t,q9,jH,_b,_d] [0x35dbf960261bfb73f6001eaa95bf9bbef308,0xd337569e96ae0abc692acd49ee0,0x1cf6818e602c56f7f7d0cf472f4f8320,0x2a6c4372cd52b12b8e35008f92771158e,0xfc6dbe6ab49ff08e5f82df7ed16ae49b,0x100ac22d3f61fa806ad70bbab70e34168,-0x1f5b7d89e0062ab5356e70646e07d0468,0x6dbc4942194341f3edaf578d57540008,0x17b329d9af8babc8dc6d57b3eb1de16e10,0x157ed5099856ee464b346e51eeaf01b7f0,0x277620ffe8530bf662e7fea8d97ca3bd,0xba06d09ebdca4ba03fa711001497e68,0x8b851e1f4c490cddc119265c716520b0,-0xb734360b07b174fd4d90099c641ba0b80,-0x78499a338dd58ac2ce9d7fd60245f3850,0x4b92c4c07d1a2eb919dbdee8085db5a4,0xc01e9fce2458c71cbd1b7829ad946d28,0x2c31e7c2a64186b8bc88171a0,0x12bb496a31c892730e14ed230,0x4ac35e1609d378bdd8426fd0,-0x5d036d46598be6fd5843b7939d808560,0x2e81b6a32cc5f37eac21dbc9cec042b0,0xa3f45e6c34d160bf536c94eb3d9b,0x12ee652887b69d3fc82952cebf5ff4188,-0x1d2d691803cccbd254af7b316dca08930,0x2b79d47dc5b2cafd6642e19e0ce334188] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.r6,b.r7,band.cc,du0,ix0,a2,cut68,extra71x0,extra71x1,extra71x2,hpp,band.mn,(lt_of_not_ge miss73),qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·rcases band.price64 heq with extra73_0a0|extra73_0a1|⟨extra73_0a2c0,extra73_0a2c1,extra73_0a2c2,extra73_0a2c3⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,dt,ix,cr,du,joint,back,(P:ℚ),xr,sr] 29 0x231b164525c1b5b9ff52b8c367070c321fcf3 [_m,_I,_l,_e,_S,_g,_T,_c,_h,_f,_D,_v,_u,qc,_A,qD,j6,j7,_j,j8,fs,_R,qb,_9,_b,_d] [0x38c52d4b786bc7ef5a13cf3d6520a50c6d,0x50a1809bd2bb1acdcfa3710dc,0x6cdfeb45f25f9d30d937bd16867e0,0xa80cdbdecc3d647121568153b98c8d4,0x2a0b5e8e2fa287674a5a9f53d4a8d23,0x16da2ccebe7c532068871ecfe830465,0x6c315e4e11d3e1cb7d75eeaa200fd82,0xf2c0a2e0e408baf5ff0fc6ab5c2b95,-0x70a3ac97a02699dfec635f5abcb3380,0x3c591a6281e9194905964ef0f334fcc0,0x33a4a220316b8c2117c846750900f008,0x614767563faf0afddb371a9057d81e,0x16d8c135d681156fea84125f25f176b,-0x1d4ff1c068f5f441efc1943bd89c5cbc,-0xf8165d0d8f2cdd1b1751f43f6d4876e,0xdba1d158acf5646a26643d1fc00f80,0xf9674bc5d7ce127f91a295a20d891a,0x7dcec0ef41e9dce32ad40cc,0x756a67e4909cd0e900aa14,0x42f20f0c5e971b430e7c82bbb438c26,0x7ae22a0b03bc77108962265326d8d0,0x2c1b25ff0f120880579370d1,0xf5c454160778ee2112c44ca64db1a0,0x145820d4e0b2f1385d9f8c12b8f0af72,0x1bafe14437da2b66d082eead53e,-0x5e6649377435c7d053490a5fac3ab26,0x6c315e4e11d3e1cb7d75eeaa200fd82] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.dn,b.tn,b.r7,band.cc,du0,ix0,a2,cut68,extra71x0,extra71x1,b.p13,b.r2,locpi0,a0,extra73_0a0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,dt,cr,du,ix,joint,back,(P:ℚ),xr,sr] 29 0x15ddb94b42df144958296e3549e0cc3 [_m,_I,_o,_e,_S,_g,_T,_c,_h,_f,_Q,_N,_u,qC,qD,ft,fu,_n,qt,_j,_R,q7,qs,_9,_b,_d] [0x17702abb0cc9eed30d9a082aee3da,0x624c7e53b6c12e7b6250,0x19feda00ac07623fb1c07868,0x7d33d27888076e6c57e76b788,0x1cb0e66469f610f9e28e1cd24,0xd0538a315fb89fc888f85046,0x45c6f917bd05faf5c7db1c204,0xd0538a315fb89fc888f85046,-0x39b551ad3d66639a58d8dd0e8,0x24df79f4424f8299eeb9909070,0x21d32b3545bba7bb642405e550,0xd05383bc5a473fa8a9f298d2,-0x11aea2890266ae5c1311206650,-0x6851c9ff35429273e0eed4573,0xee71cdb50c05e108dd8f9c35,0xe2d77c8169196085e708cbec,0x24004cffe062c248,0x4934a2806c9beb6d8,0x24c0ae611a6a1c2c73a52d548,0x1af8c445d05ff56bfcdb38d51,0x1be717f69be5a7793d26e987e,0x37d36d1c6f1327392947a75c5,0x1e1e490ce533c612f9135b23,0x46764dac316b69914f784e752,0xbe20697a0ad4b024a1dc,-0x39b551ad3d66639a58d8dd0e8,0x45c6f917bd05faf5c7db1c204] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.dn,b.tn,band.cc,du0,ix0,a2,cut68,extra71x0,extra71x2,b.n1,b.p12,b.p13,a0,a1,extra73_0a1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,dt,ix,cr,du,joint,back,(P:ℚ),xr,sr] 29 0x73b9cf2cbf206448e73d1d6a69804bab [_m,_I,_l,_e,_S,_g,_T,_c,_h,_f,_D,_v,_u,qc,_A,qD,j6,j7,_n,_j,j8,_R,fv,_9,_b,_d] [0x9e77efa8e1ea036f6f338908182,0x64643565c93905848c420,0x15b19ca10fd5ae9cfc96971210,0x132d5c83d13fdc803093ccd8d00,0xa6d69903595c611c06991af9a4,0x4ae9685d7eb00caa36a686187c,0x1696772faff24bd32c7eeaaedd0,0x2ff71f2e86ea150781dedc4288,-0x17477adef9be4f550dfde5b2268,0xc7e82b0655b3cca498670851ef0,0xb8a001f1637849c16116004f290,0x13e931b91ac59060b764f07768,0x4ae965d24365d51ad79e950c74,-0x60e96002a5f0f09370e6e2b5a20,-0x32d171c45b7f93a856f920388d0,0x2d0b9b9971869702ca1a136918,0x1787101d4aed0ca74a162a4500,0xe3419ab13798c9f8b0,0xf811c71e00d5ab4a30,0xcebf421b96a487d99a8320d3b0,0xdea4e19168871629257b62ea00,0x1af2492ef7c5f7a2b4c7a9d5f4,0x35e4925def8bef45698f53abe8,0x6c4bee9641931005c7df3f781,0x574d77508089e271402168,-0x138bc18c44b94442eb9af89bc30,0x1696772faff24bd32c7eeaaedd0] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.dn,b.tn,b.r7,band.cc,du0,ix0,a2,cut68,extra71x0,extra71x1,b.n1,b.p13,b.r2,a0,extra73_0a2c3,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·rcases band.price64 heq with extra73_0a0|extra73_0a1|⟨extra73_0a2c0,extra73_0a2c1,extra73_0a2c2,extra73_0a2c3⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,dt,ix,cr,du,joint,back,(P:ℚ),xr,sr] 29 0x11781a53d1f26234d723028a715e93ff9e4a7 [_m,_I,_l,_e,_S,_g,_T,_c,_h,_f,_D,_v,_u,qc,_A,qD,j6,j7,_j,j8,fs,_R,qb,q0,_b,_d] [0x1bf23c182c2f50fd8087e37410a8bfcc3a,0x136f9683893e41c7e17bdd4d0,0x52a9a7d8eaebf1f62010b9a32e260,0x55e52b2cc759d502947d1d949be625e,0x14e06843a1a82405bb5181d7f1c6176,0xb5c4a0fbfb68defe3540c91433ef62,0x35e8cdaee7294e0f9600a20edd16138,0x782764f8a3ab528dddcf3f6bce3162,-0x380df30dbdee90ad46c8cfd63a726c0,0x1e09e0836cdfd63e7b987817900f22d0,0x19b45367cee4e8bee86a9547482557e0,0x305a4b8d52f6df1f3bda9ea12dbaac,0xb5b989cec9588f6e75d2cd5309929a,-0xe963e623d1978d86e011c96574ff770,-0x7b532f19c980683545528b5c39fead0,0x6d328266c8d8639c7f8b51257386dc,0x7dbfc951efc5162e0c79df6408ea14,0x4037cfcd4ddf575f622df68,0x3779453613467191368ed0,0x2156b49665453a63db9e67f3536e904,0x3d9d3c0357bd8c70577189a865be00,0x158608faedb7744928d2ae4a,0x7b3a7806af7b18e0aee31350cb7c00,0x9ed1b88e3a6d2769ca132538fcadac0,0xdd7f0a21bed15b368417756a9f,-0x2efd04e33e6046d76b8fd21801df6bc,0x35e8cdaee7294e0f9600a20edd16138] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.dn,b.tn,b.r7,band.cc,du0,ix0,a2,cut68,extra71x0,extra71x1,b.p13,b.r2,locpi0,a0,extra73_0a0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,dt,cr,du,ix,joint,back,(P:ℚ),xr,sr] 29 0x15c54e599d82d098f48930cfb900c9f [_m,_I,_o,_e,_S,_g,_T,_c,_h,_f,_Q,_N,_u,qC,qD,ft,fu,_n,qt,_j,_R,q7,qs,q0,_b,_d] [0x175a6102ea5a8a5097a6f74590202,0x60cf3a866934238ad8b8,0x1ba419e4ac418c6f35d57ac8,0x7ba8bce0a3622c3a3434a1248,0x1c90243f00f713f1e7593eca8,0xcf65265886d69ded715814ee,0x4577227c842cf0bcdd05a4d0c,0xcf65265886d69ded715814ee,-0x39734976505b9000ec18d6738,0x24b548eda1c5fe8d5cbd4ec078,0x21ac7a3fd3aebec8ca4ccd6268,0xcf651feaf04a41d0f734962e,-0x119a66ebf07f5af9efce6e4c78,-0x67da682815317a33a70993a45,0xed60ee127995a99aa25f0853,0xe1d3b33a2fa9e45b00829eb8,0x23c76f78513a97c8,0x48e1541c08ff65c50,0x24b4cc0de5b1a1abe308a9460,0x1ad9e7e75b6abb559b12bee27,0x1bc72bb40128dacd97ccf5692,0x37938ca283988356111f2a1c3,0x1dfbcd3ccc30caadaf9ac575,0x46261e844779c7d7d6368937e,0xbe20697a0ad4b024a1dc,-0x39734976505b9000ec18d6738,0x4577227c842cf0bcdd05a4d0c] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.dn,b.tn,band.cc,du0,ix0,a2,cut68,extra71x0,extra71x2,b.n1,b.p12,b.p13,a0,a1,extra73_0a1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,dt,ix,cr,du,joint,back,(P:ℚ),xr,sr] 29 0x1cc4eaa1505e11dd9abcedc2149a1b9b [_m,_I,_l,_e,_S,_g,_T,_c,_h,_f,_D,_v,_u,qc,_A,qD,j6,j7,_n,_j,j8,_R,fv,q0,_b,_d] [0x8532fa46e59d8f196ab0a4beb2e,0x1688844d36c4f1b3c47f0,0x579a1753fc4aa2cf789e9a510,0x50fef59c96889f30e5e85c08c4,0x29463b145837406732326ca1c4,0x129b7b80f99a5619e79395490c,0x59ef41f9a3bc6fb72a4434aee8,0xbdec0f872f8d02f5ed348a8c8,-0x5c9850fceb8e480f88a816a108,0x31b498b2f9e1a0c992745f95b90,0x2dd73f1ddc2932555d7ac4af330,0x4f1edbebde4b3c3a77277d608,0x129b7adc377206bafde10b904c,-0x181780bec22c3db649fa5554930,-0xc9f453f7ada6e0ffd54bcb6f28,0xb30965597303069c872035ca0,0x633a21d0d49a3d8d01b1c0860,0x3be72b819b483da410,0x3c59411ecc83366e20,0x3272250c1d25f88b77adc87d70,0x37615b15837fcbf1016ca865b0,0x6bcba8886a185ea88c04ca044,0xd7975110d430bd51180994088,0x1a587d71af42ce68f0d932fc3,0x15d35dd42022789c50085a,-0x4dc287c0b1e02cc49250af1ef0,0x59ef41f9a3bc6fb72a4434aee8] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.dn,b.tn,b.r7,band.cc,du0,ix0,a2,cut68,extra71x0,extra71x1,b.n1,b.p13,b.r2,a0,extra73_0a2c3,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have hp2:128≤P:=by omega
-    have fresh0:=prices ⟨241557883,205289274,-194064375,71949313,87872400,-159235043,-93891594,2863254,27916957,50,2484809,10475733,215970,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh0
-    have p4:=prices ⟨6292,5756,-5553,1926,2648,-1078,-2722,69,880,0,100,434,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at p4
+    have fresh0:=sharedQuote20 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
+    have p4:=sharedQuote21 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-    ·have co_planE128spread1x66:=prices ⟨420393783,429013406,-499999900,210455547,159160025,-291614635,-209937986,5889071,49984950,50,0,5000000000,184083,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128spread1x66⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_planE128spread1x66
-     have co_priceE128denx67:=prices ⟨83707998,72780253,-135474716,39326998,28410960,-9290281,-38604974,-2887888,9472589,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128denx67⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_priceE128denx67
-     have co_priceE128spreadx67:=prices ⟨430872275,443132935,-499999900,215316931,160710009,-277103578,-215555093,2692026,55083846,340104832,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128spreadx67⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_priceE128spreadx67
-     have ct_planE128rangex66:=prices ⟨17638632,2515766,-30528739,8939157,6325813,-2047446,-8699225,1186881,2111747,50,0,5000000000,14939,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128rangex66⟩⟩
-     norm_num[Line53.total,Line53.offset] at ct_planE128rangex66
-     have ct_cashE128x68pef07a3e363:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-     norm_num[Line53.total,Line53.offset] at ct_cashE128x68pef07a3e363
+    ·have co_planE128spread1x66:=sharedQuote22 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128spread1x66⟩⟩
+     have co_priceE128denx67:=sharedQuote23 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128denx67⟩⟩
+     have co_priceE128spreadx67:=sharedQuote24 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128spreadx67⟩⟩
+     have ct_planE128rangex66:=sharedQuote25 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128rangex66⟩⟩
+     have ct_cashE128x68pef07a3e363:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
      have new0:=evenJoint128x70 band heq
-     have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra71x0
-     have extra72a167x0:=prices ⟨11107612636,10344408945,-9941775957,3650254108,4465253909,-7624556054,-4818956657,54113583,1522405697,8753198393,139567346,72598392,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x167tr6⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra72a167x0
-     linarith only[gate.cross3,gate.crossFour68,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,band.cc,du0,hpp,fresh0,roof,co_priceE128denx67,new0,extra71x0,band.mn,extra72a167x0]
+     have extra71x0:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+     have extra72a167x0:=sharedQuote28 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x167tr6⟩⟩
+     rcases band.price128 heq with extra73_0a0|⟨extra73_0a1c0,extra73_0a1c1,extra73_0a1c2⟩|⟨extra73_0a2c0,extra73_0a2c1,extra73_0a2c2⟩|⟨extra73_0a3c0,extra73_0a3c1,extra73_0a3c2⟩|⟨extra73_0a4c0,extra73_0a4c1,extra73_0a4c2⟩|⟨extra73_0a5c0,extra73_0a5c1,extra73_0a5c2⟩|⟨extra73_0a6c0,extra73_0a6c1,extra73_0a6c2,extra73_0a6c3⟩|⟨extra73_0a7c0,extra73_0a7c1,extra73_0a7c2⟩|extra73_0a8
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,ix,cr,du,(P:ℚ),(7 / 2),(x 12 / 2),joint,dt,back,xr,sr] 31 0x2031ec3665fb027887cd309a80cdc642214d5 [_w,_n,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_N,qE,_6,qM,qN,qd,_l,qO,qP,qQ,yM,qr,_b,_7,_8,_d] [0x9e624a4fdee12bd0cbec52bdae49f0d8,0x2d99c2e06227c04cd34f6706c8,0x21ff9dd080331cb3a2198cc6a3bf110,0x2a5766b12208738a10360e71281dc3b,0x2cc2a6bf2fc8b63a660f1a93830fd18,0x22b929c16351a90b9757cc8c4a6f208,-0x59854d7e5f916c74cc1e3527061fa30,0x9cf7d48d6d801e78b346785bf09d78,0x2f16894a29f36cb31463bf16b82c40a0,0xe283a6d6d630d4fbd00e3aa9db58e94,0x6d984779f87f86d2698cd135776105,0x115ccba945ef6b2ad5ae4bb64de0070,-0x16f1eccbd6e626ef85b6c77b17bef070,-0x22b9bfb04eadeacb7b7c4839506c8e0,0x22b929c16351a90b9757cc8c4a6f208,0xa8c7d3975ad75c0d325f0af9663ae80,0x75d724d214b60e6177f550,0x115cdfd82756f565bdbe241ca836470,0x41d9a414da01a04ab63398554716a8,0x22925da31e3b0ce5250c0aa97d7cc6e0,0x21e6bf8d1268f52836a59b40,0x36d0c703981b5d17985a4e10,0x519db3c9cf71af683d721b229233d20,0x13882a20696b73848fff66557b8,-0x59854d7e5f916c74cc1e3527061fa30,-0x115c94e0b1a8d485cbabe6462537904,0x115c94e0b1a8d485cbabe6462537904,0x54009be28b28bdd892e0b8aa7f372f8] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.ixn,b.r6,band.cc,du0,hpp,roof,new0,extra71x0,band.mn,b.n3,dt0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,ix,cr,du,(P:ℚ),(7 / 2),(x 12 / 2),joint,dt,back,xr,sr] 31 0x203341578b708385b2f2e16d6e384556b9095 [_w,_n,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_N,qE,_6,qM,qN,qd,_l,qO,qP,qQ,yN,qr,_b,_7,_8,_d] [0x6023471dbb9fb294b1abd6d7e26060728,0x2d99c2e06227c04cd34f6706c8,0x21ff9dd080331cb3a2198cc6a3bf110,0x2a5766b12208738a10360e71281dc3b,0x2cc2a6bf2fc8b63a660f1a93830fd18,0x22b929c16351a90b9757cc8c4a6f208,-0x59854d7e5f916c74cc1e3527061fa30,0x9cf7d48d6d801e78b346785bf09d78,0x2f16894a29f36cb31463bf16b82c40a0,0xe283a6d6d630d4fbd00e3aa9db58e94,0x6d984779f87f86d2698cd135776105,0x115ccba945ef6b2ad5ae4bb64de0070,-0x16f1eccbd6e626ef85b6c77b17bef070,-0x22b9bfb04eadeacb7b7c4839506c8e0,0x22b929c16351a90b9757cc8c4a6f208,0x7ff8f9b2731e845913a5fd681d20ff0,0x75d724d214b60e6177f550,0x115cdfd82756f565bdbe241ca836470,0x41d9a414da01a04ab63398554716a8,0x22925da31e3b0ce5250c0aa97d7cc6e0,0x21e6bf8d1268f52836a59b40,0x36d0c703981b5d17985a4e10,0x7a6c8daeb72a871c5c2b28b3db4dbb0,0x13882a20696b73848fff66557b8,-0x59854d7e5f916c74cc1e3527061fa30,-0x115c94e0b1a8d485cbabe6462537904,0x115c94e0b1a8d485cbabe6462537904,0x54009be28b28bdd892e0b8aa7f372f8] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.ixn,b.r6,band.cc,du0,hpp,roof,new0,extra71x0,band.mn,b.n3,dt0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a1c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,ix,cr,du,(P:ℚ),(7 / 2),(x 12 / 2),joint,dt,back,xr,sr] 31 0x2032e39c6ef6bf4923812adc630e916f35dd5 [_w,_n,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_N,qE,_6,qM,qN,qd,_l,qO,qP,qQ,yP,qr,_b,_7,_8,_d] [0x48b47fff4a908eb84407940d75667fa78,0x2d99c2e06227c04cd34f6706c8,0x21ff9dd080331cb3a2198cc6a3bf110,0x2a5766b12208738a10360e71281dc3b,0x2cc2a6bf2fc8b63a660f1a93830fd18,0x22b929c16351a90b9757cc8c4a6f208,-0x59854d7e5f916c74cc1e3527061fa30,0x9cf7d48d6d801e78b346785bf09d78,0x2f16894a29f36cb31463bf16b82c40a0,0xe283a6d6d630d4fbd00e3aa9db58e94,0x6d984779f87f86d2698cd135776105,0x115ccba945ef6b2ad5ae4bb64de0070,-0x16f1eccbd6e626ef85b6c77b17bef070,-0x22b9bfb04eadeacb7b7c4839506c8e0,0x22b929c16351a90b9757cc8c4a6f208,0x7ff8f9b2731e845913a5fd681d20ff0,0x75d724d214b60e6177f550,0x115cdfd82756f565bdbe241ca836470,0x41d9a414da01a04ab63398554716a8,0x22925da31e3b0ce5250c0aa97d7cc6e0,0x21e6bf8d1268f52836a59b40,0x36d0c703981b5d17985a4e10,0x7a6c8daeb72a871c5c2b28b3db4dbb0,0x13882a20696b73848fff66557b8,-0x59854d7e5f916c74cc1e3527061fa30,-0x115c94e0b1a8d485cbabe6462537904,0x115c94e0b1a8d485cbabe6462537904,0x54009be28b28bdd892e0b8aa7f372f8] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.ixn,b.r6,band.cc,du0,hpp,roof,new0,extra71x0,band.mn,b.n3,dt0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a2c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,ix,cr,du,(P:ℚ),(7 / 2),(x 12 / 2),joint,dt,back,xr,sr] 31 0x2032990248a047ab392be2b21640f7cbd7e95 [_w,_n,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_N,qE,_6,qM,qN,qd,_l,qO,qP,qQ,yQ,qr,_b,_7,_8,_d] [0x360df669aca91422f1fd00da0efda82a8,0x2d99c2e06227c04cd34f6706c8,0x21ff9dd080331cb3a2198cc6a3bf110,0x2a5766b12208738a10360e71281dc3b,0x2cc2a6bf2fc8b63a660f1a93830fd18,0x22b929c16351a90b9757cc8c4a6f208,-0x59854d7e5f916c74cc1e3527061fa30,0x9cf7d48d6d801e78b346785bf09d78,0x2f16894a29f36cb31463bf16b82c40a0,0xe283a6d6d630d4fbd00e3aa9db58e94,0x6d984779f87f86d2698cd135776105,0x115ccba945ef6b2ad5ae4bb64de0070,-0x16f1eccbd6e626ef85b6c77b17bef070,-0x22b9bfb04eadeacb7b7c4839506c8e0,0x22b929c16351a90b9757cc8c4a6f208,0x7ff8f9b2731e845913a5fd681d20ff0,0x75d724d214b60e6177f550,0x115cdfd82756f565bdbe241ca836470,0x41d9a414da01a04ab63398554716a8,0x22925da31e3b0ce5250c0aa97d7cc6e0,0x21e6bf8d1268f52836a59b40,0x36d0c703981b5d17985a4e10,0x7a6c8daeb72a871c5c2b28b3db4dbb0,0x13882a20696b73848fff66557b8,-0x59854d7e5f916c74cc1e3527061fa30,-0x115c94e0b1a8d485cbabe6462537904,0x115c94e0b1a8d485cbabe6462537904,0x54009be28b28bdd892e0b8aa7f372f8] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.ixn,b.r6,band.cc,du0,hpp,roof,new0,extra71x0,band.mn,b.n3,dt0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a3c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,ix,cr,du,(P:ℚ),(7 / 2),(x 12 / 2),joint,dt,back,xr,sr] 31 0x203218d8a44d5feab3ba3234e7a4ae3678255 [_w,_n,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_N,qE,_6,qM,qN,qd,_l,qO,qP,qQ,yR,qr,_b,_7,_8,_d] [0x16038d54f2b8f2c685ddb532fc9850398,0x2d99c2e06227c04cd34f6706c8,0x21ff9dd080331cb3a2198cc6a3bf110,0x2a5766b12208738a10360e71281dc3b,0x2cc2a6bf2fc8b63a660f1a93830fd18,0x22b929c16351a90b9757cc8c4a6f208,-0x59854d7e5f916c74cc1e3527061fa30,0x9cf7d48d6d801e78b346785bf09d78,0x2f16894a29f36cb31463bf16b82c40a0,0xe283a6d6d630d4fbd00e3aa9db58e94,0x6d984779f87f86d2698cd135776105,0x115ccba945ef6b2ad5ae4bb64de0070,-0x16f1eccbd6e626ef85b6c77b17bef070,-0x22b9bfb04eadeacb7b7c4839506c8e0,0x22b929c16351a90b9757cc8c4a6f208,0x7ff8f9b2731e845913a5fd681d20ff0,0x75d724d214b60e6177f550,0x115cdfd82756f565bdbe241ca836470,0x41d9a414da01a04ab63398554716a8,0x22925da31e3b0ce5250c0aa97d7cc6e0,0x21e6bf8d1268f52836a59b40,0x36d0c703981b5d17985a4e10,0x7a6c8daeb72a871c5c2b28b3db4dbb0,0x13882a20696b73848fff66557b8,-0x59854d7e5f916c74cc1e3527061fa30,-0x115c94e0b1a8d485cbabe6462537904,0x115c94e0b1a8d485cbabe6462537904,0x54009be28b28bdd892e0b8aa7f372f8] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.ixn,b.r6,band.cc,du0,hpp,roof,new0,extra71x0,band.mn,b.n3,dt0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a4c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,ix,cr,du,(P:ℚ),(7 / 2),(x 12 / 2),joint,dt,back,xr,sr] 31 0x2031d7cef9088e9c1bf3213dfa0521b52ccd5 [_w,_n,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_N,qE,_6,qM,qN,qd,_l,qO,qP,qQ,yS,qr,_b,_7,_8,_d] [0x5c12283be654cd4c19ff9cb1977fd638,0x2d99c2e06227c04cd34f6706c8,0x21ff9dd080331cb3a2198cc6a3bf110,0x2a5766b12208738a10360e71281dc3b,0x2cc2a6bf2fc8b63a660f1a93830fd18,0x22b929c16351a90b9757cc8c4a6f208,-0x59854d7e5f916c74cc1e3527061fa30,0x9cf7d48d6d801e78b346785bf09d78,0x2f16894a29f36cb31463bf16b82c40a0,0xe283a6d6d630d4fbd00e3aa9db58e94,0x6d984779f87f86d2698cd135776105,0x115ccba945ef6b2ad5ae4bb64de0070,-0x16f1eccbd6e626ef85b6c77b17bef070,-0x22b9bfb04eadeacb7b7c4839506c8e0,0x22b929c16351a90b9757cc8c4a6f208,0x7ff8f9b2731e845913a5fd681d20ff0,0x75d724d214b60e6177f550,0x115cdfd82756f565bdbe241ca836470,0x41d9a414da01a04ab63398554716a8,0x22925da31e3b0ce5250c0aa97d7cc6e0,0x21e6bf8d1268f52836a59b40,0x36d0c703981b5d17985a4e10,0x7a6c8daeb72a871c5c2b28b3db4dbb0,0x13882a20696b73848fff66557b8,-0x59854d7e5f916c74cc1e3527061fa30,-0x115c94e0b1a8d485cbabe6462537904,0x115c94e0b1a8d485cbabe6462537904,0x54009be28b28bdd892e0b8aa7f372f8] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.ixn,b.r6,band.cc,du0,hpp,roof,new0,extra71x0,band.mn,b.n3,dt0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a5c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,cr,du,(P:ℚ),(7 / 2),(x 12 / 2),joint,back,xr,sr] 31 0x8f82c1e4d864b46325253ef10aa42b3b0b66b5e7db28efd [_m,_w,_e,_g,_j,_c,_i,_h,_f,_k,_y,_v,_u,fw,fx,fy,qR,fz,yT,yU,_5,yV,qr,_b,fA,fB,_d] [0x12adf47341fb3eb4ae8a8c95a3fece01f2af1e3dd3148,0x68693663dd71d5cf53c5a498a75b89d4abf0,0x2b5ef8895e2610ba1754648198dfaf8410,0xbb780011864cd59c79a0a4e56a749d87a143f8891,0xc9abedabcc0ca1da14abd462512f4a6532c7291c8,0x99d4720edd33f25c97641ca9576517182348eee18,-0x19357db57981943b42957a8c4a25e94ca658e52390,0x29ca9a473c7b816e8c0629ce74e078bb0961f75e8,0xd179228d827ef11d6e318a82ee35551f53bf9b52e0,0xc6ab1fc2e520beeb77d050ac5848f78fbe6b3e7460,0x40320628d6b568f0f16388708ddce4f080b3bca93c,0x1f306d29175caa2af23e7183695f2fb64848ac6af,0x4cea3a674fb098828a0610623b2152f4b0e05b578,-0x6680b5b7a89d9358bd6c7b83381b3ead19ab726150,-0x99d4762b31e7dc4a71f36d15565aa21514575fad0,0x99d4720edd33f25c97641ca9576517182348eee18,0xaab6b42f5fe4a33ea3939a333050,0x4cea3b1598f3ee2538f9b68aab2d510a8a2bafd68,0x363cdc483adc3817911b132724f0e2f1e0,0x3e93dc61b892147da78cd2cf47950a0,0xd0e5d3ff7dfb6c58ce9cacc396cf6d0,-0x49b4592b96187748a330aca738044ce3577a7d0a80,0x6e903bac0057023eba9007b3d439fe1ee37b580660,0x5c6b9b6dccdfa38a60f2e4504aff2ff651038,-0x19357db57981943b42957a8c4a25e94ca658e52390,-0x4cea39076e99f92e4bb20e54abb28b8c11a47770c,0x4cea39076e99f92e4bb20e54abb28b8c11a47770c,0x170d656c8bdfaa79444c47b9c24b12d51584f06968] rfl (by decide +kernel) ⟨gate.cross3,gate.crossFour68,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,band.cc,du0,hpp,roof,extra71x0,band.mn,extra72a167x0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a6c0,extra73_0a6c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,cr,du,(P:ℚ),(7 / 2),(x 12 / 2),joint,back,xr,sr] 31 0x4216341ce6fa6c6b16add318505f990b99bdccfe1 [_m,_w,_n,_e,_g,_j,_c,_i,_h,_f,_k,_y,_v,_u,fw,fx,yW,fy,qR,fz,_H,yX,qr,_b,fA,fB,_d] [0x7871ec844901573365906b827bdda27e66a628,0x303ffea15b296cc20788648078d588,0x621ef5c2c3d189a89ed980e0ac,0x8c30cef0ffded0c7dadd1593ed5558,0x568398a66a9a7e11719e79fdd752caf5f8f,0x5d116fdf0e92138edca5b34504996270a00,0x46fd5d58a30cf8e8b3f1a3b3ed6ebe03c98,-0xba22dfbe1d24271db94b668a0932c4e1400,0x134928f58ea74ecedd5fc86621dafb97f7c,0x60ab096b0aaf54827f4a82e590aa18e00880,0x5bb1f3965c2e77dd0209c5bfa0722e7d7140,0x1da00a5bbce5e1aa246abcda14e9cd60ae84,0xe64b04caf42e5c6a0ab385ac37880dbaed,0x237eaf48cbd1e55a594945c9844a1fc1798,-0x2f4da0aed4ac1bdae235aa1511310cd1d7b0,-0x15718d908a822cf18e2ce5d7e44e4aaed948,0x46fd5d58a30cf8e8b3f1a3b3ed6ebe03c98,0x5f41c2a681edf6e013eed270,0x422b2d64d5329ad2f497e0,0xab8c6c845411678c71672ebf22725576ca4,0x1908c4d72f33813e036f37d7c830,0x1101b79da991a4f2f2e72d607bf6dc8e96e8,0x198294351d9babc1226f8f43bbd344d066c8,0x2aa6a534ff426e5b309b1799ed6d1ee,-0x1ca3e5998b63e764ce7be3c91c8a08dcaae8,-0x237eaeac51867c7459f8d1d9f6b75f01e4c,0x237eaeac51867c7459f8d1d9f6b75f01e4c,0xaa3613b5492f4eca5224d4dd8c0550d07f0] rfl (by decide +kernel) ⟨gate.cross3,gate.crossFour68,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,band.cc,du0,hpp,roof,co_priceE128denx67,extra71x0,band.mn,extra72a167x0,b.p14,extra73_0a7c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,ix,cr,du,(P:ℚ),dt,joint,back,xr,sr,(7 / 2),(x 12 / 2)] 31 0x80f2e4fa61ae9f43bdca277247dd6f03d10f76f1c3a6ec25 [_m,_w,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_N,qE,yY,_Y,yZ,o0,o1,qd,o2,_l,fC,qL,_b,_d,_F,_G] [0xea33aa993e120671fe602da2c000f43b970ff79f87ab8,0x31124b8abbda9ddf6808c6d0f14c02e81dc0,0xb8eda12828c39cc821ffde6306c2e2b985068,0xaf8dd35b6e80e0455901362fdd829eb21869bc6bb3,0xb2a9f11055c87c13ba6e4d7cbb1151681ac80c8e70,0x84cc7303914aaa9e277bfbff629079d6e28fc73558,-0x16553e220ab90f82774dc9af97622a2d03590191ce0,0x26477bbdf2caa48270c59b9989e8b5c5ec587840f4,0xbb947f3b486364e08b2806cd23bffb37a28ba867280,0x396a677e96d40b9feb64e286aa710093f8510e5dfb4,0x1c10ede3a348c9b129ac13df4272451f2a600a3cf1,0x425900c6b656b0b78a35c6df6065f97728756dd720,-0x5bd25f0e168fde651aa7703c91bcedaccbd07f82570,-0x85326b2196f8ee37356d53672db712fcaade6bd490,0x4dee52d9f53008ec320b8b879915f9954da0,0x84cc7303914aaa9e277bfbff629079d6e28fc73558,0x4a465c4978f0627788fae6c6af24b2f6d70,0xff0de580c29d0ef15a75725f2deab0f99913573570,0xbbd07fb4a854ffd292c6a3de55bf1c80,0x42993590cb7c771b9ab6a9b396db897e556f35ea48,0x175c4e5bfd128cbbb299b3eaf5084a844b0,0x82f429b801cb72fe607d02720d379fc6bf20a1620,0x2430538b9d55b6391cc7ce930b43b853d2603024094,0x4dee1d2b95b132c2be30777c30c23b483f061c,-0x16553e220ab90f82774dc9af97622a2d03590191ce0,0x14bc7e00820f30e1d7d84bbe2e2b4287fcc29ed9240,-0x42663981c8a5554f13bdfdffb1483ceb7147e39aac,0x42663981c8a5554f13bdfdffb1483ceb7147e39aac] rfl (by decide +kernel) ⟨gate.cross3,gate.crossFour68,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.ixn,b.r6,band.cc,du0,hpp,fresh0,roof,co_priceE128denx67,new0,extra71x0,band.mn,extra72a167x0,b.n3,extra73_0a8,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
-     have co_planE128spread1x66:=prices ⟨420393783,429013406,-499999900,210455547,159160025,-291614635,-209937986,5889071,49984950,50,0,5000000000,184083,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128spread1x66⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_planE128spread1x66
-     have co_priceE128denx67:=prices ⟨83707998,72780253,-135474716,39326998,28410960,-9290281,-38604974,-2887888,9472589,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128denx67⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_priceE128denx67
-     have co_priceE128spreadx67:=prices ⟨430872275,443132935,-499999900,215316931,160710009,-277103578,-215555093,2692026,55083846,340104832,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128spreadx67⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_priceE128spreadx67
-     have ct_planE128rangex66:=prices ⟨17638632,2515766,-30528739,8939157,6325813,-2047446,-8699225,1186881,2111747,50,0,5000000000,14939,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128rangex66⟩⟩
-     norm_num[Line53.total,Line53.offset] at ct_planE128rangex66
-     have ct_cashE128x68pef07a3e363:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-     norm_num[Line53.total,Line53.offset] at ct_cashE128x68pef07a3e363
+     have co_planE128spread1x66:=sharedQuote22 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128spread1x66⟩⟩
+     have co_priceE128denx67:=sharedQuote23 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128denx67⟩⟩
+     have co_priceE128spreadx67:=sharedQuote24 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,priceE128spreadx67⟩⟩
+     have ct_planE128rangex66:=sharedQuote25 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,planE128rangex66⟩⟩
+     have ct_cashE128x68pef07a3e363:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
      have new0:=evenJoint128x70 band heq
-     have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra71x0
-     have extra72a183x0:=prices ⟨11107612636,10344408945,-9941775957,3650254108,4465253909,-7624556054,-4818956657,54113583,1522405697,8753198393,139567346,72598392,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x167tr6⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra72a183x0
-     linarith only[gate.cross3,gate.crossFour68,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.dn,b.tn,b.un,b.ixn,b.r6,b.r7,band.cc,fresh0,a2,co_priceE128denx67,new0,extra71x0,extra72a183x0]
+     have extra71x0:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+     have extra72a183x0:=sharedQuote28 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x167tr6⟩⟩
+     rcases band.p128 heq with ⟨extra73_0a0c0,extra73_0a0c1,extra73_0a0c2,extra73_0a0c3,extra73_0a0c4⟩|⟨extra73_0a1c0,extra73_0a1c1,extra73_0a1c2,extra73_0a1c3⟩|⟨extra73_0a2c0,extra73_0a2c1⟩|⟨extra73_0a3c0,extra73_0a3c1,extra73_0a3c2⟩|⟨extra73_0a4c0,extra73_0a4c1,extra73_0a4c2,extra73_0a4c3⟩|extra73_0a5
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,du,ix,cr,joint,dt,back,(P:ℚ),xr,sr] 29 0x177aa7ecfb919b9226ef977541c7b50a8832d [_w,_n,_e,_S,_g,_T,_c,_i,_h,_f,_k,_D,_v,_A,jL,jM,_l,_j,_K,jN,jO,jP,q9,_b,_d] [0x3abdf9b1637fe3a7f0dbec4c644834417,0x2419ba46f85f783cd1f4319009,0x1aea5cefbad321638afee4c7ec4c982,0x193288f524c2d3332a829132352a0fa,0xdbf5292eecde0fdcad3692a5493999,0x33859106222beba4e0f738c4c856753,0xdbf5292eecde0fdcad3692a5493999,-0x3f4a1c066389ca4351f3798f002ac20,0x3beba98a2ffbffefa29565b3717f97,0x25472cb00be0b60dc579a1f1fc785dd4,0x122a30cc0a20ded2f4860896c821d3ae,0x99932c88f98c19e0d317ae4866fe33f,0x3f4a1c066389ca4351f3798f002ac2,0xdbecbe6020834d73e7f5145a8515ae,0x7cfe93fdb2541fa3bdd093147d1a0b,0x859e322d27ea7e351d35e8b01b994d0,0x5d4a527ba5bacb627ef78a,0x3421a1e5d74149907ae8d898d84745,0x23cc64457a9570623adbc061a07f7c4,0x1b5e8a2122996a3567feddc62e02c81c,0x1ad6acfa593dc2152b431ae8,0x2b6548382dc0545d589cd322,0x409cd8ffc43a003285fa557b5e69064,0xf7676aefe1fbb739caa3103ac7,-0x336c36c530dff456b295d2c43022bda,0x42807b68ae2aeba0c99c9231a4b65af] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,b.r7,band.cc,a2,new0,extra71x0,b.n3,b.p13,dt0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a0c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,du,ix,cr,joint,dt,back,(P:ℚ),xr,sr] 29 0x8975ab094e9afa543e4f9baa72df0a78c53f5 [_w,_n,_e,_S,_g,_T,_c,_i,_h,_f,_k,_y,_D,_v,_A,jL,jM,_l,_K,jN,jO,fD,q9,_b,_d] [0x5b87ef225ed2e616db4ffe02800b09e68,0xb6670b81889f01334d3d9c1b20,0x87fe774200cc72ce8866331a8efc440,0x765d14310a407e2d558bed86f55654f,0x4575d71c4accdc96878a7f26b8ced20,0x6d971b9c21c70352a143d9db6b662a0,0x4575d71c4accdc96878a7f26b8ced20,-0xd27fc74c2fe28bf263a8a1a882b1308,0x389ad4fb82b6fd03ea8fc233a45da50,0xbc5a2528a7cdb2cc518efc5ae0b10280,0x5bc7b32f5b989bbe16db1dec5efbc1c0,0x35ea09069c4cf5cf1fc70bb9d8cf5ac8,0x8f319115ea55c188eb6f018681fdf1,0x8ae6fec13ab7ab2dedf120e541b238,0x45732ea517bdacab56b92ed937801c0,0x386dd77e7fda9d8aa8a9f55d22b066c,0x1ffe3e6c9cc7a11644e97f5a07483fc0,0x1d75c934852d83985dfd540,0x1076690536806812ad8ce61551c5aa0,0x8a49768c78ec339494302aa5f5f31b80,0x879afe3449a3d4a0da966d00,0xdb431c0e606d745e61693840,0x1e9b236badcaa1c7170aca2cf6d36ec0,0x4e20a881a5adce123ffd9955ee0,-0xb8747787f4e01bd9c70b6b7d865fc60,0x150026f8a2ca2f7624b82e2a9fcdcbe0] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,b.r7,band.cc,a2,new0,extra71x0,b.n3,dt0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a1c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,du,ix,cr,joint,dt,back,(P:ℚ),xr,sr] 29 0x8975ab094e9afa543e4f9baa72df0a78c53f5 [_w,_n,_e,_S,_g,_T,_c,_i,_h,_f,_k,_y,_D,_v,_A,jL,jM,_l,_K,jN,jO,fD,q9,_b,_d] [0x5b87ef225ed2e616db4ffe02800b09e68,0xb6670b81889f01334d3d9c1b20,0x87fe774200cc72ce8866331a8efc440,0x765d14310a407e2d558bed86f55654f,0x4575d71c4accdc96878a7f26b8ced20,0x6d971b9c21c70352a143d9db6b662a0,0x4575d71c4accdc96878a7f26b8ced20,-0xd27fc74c2fe28bf263a8a1a882b1308,0x389ad4fb82b6fd03ea8fc233a45da50,0xbc5a2528a7cdb2cc518efc5ae0b10280,0x5bc7b32f5b989bbe16db1dec5efbc1c0,0x35ea09069c4cf5cf1fc70bb9d8cf5ac8,0x8f319115ea55c188eb6f018681fdf1,0x8ae6fec13ab7ab2dedf120e541b238,0x45732ea517bdacab56b92ed937801c0,0x386dd77e7fda9d8aa8a9f55d22b066c,0x1ffe3e6c9cc7a11644e97f5a07483fc0,0x1d75c934852d83985dfd540,0x1076690536806812ad8ce61551c5aa0,0x8a49768c78ec339494302aa5f5f31b80,0x879afe3449a3d4a0da966d00,0xdb431c0e606d745e61693840,0x1e9b236badcaa1c7170aca2cf6d36ec0,0x4e20a881a5adce123ffd9955ee0,-0xb8747787f4e01bd9c70b6b7d865fc60,0x150026f8a2ca2f7624b82e2a9fcdcbe0] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,b.r7,band.cc,a2,new0,extra71x0,b.n3,dt0,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a2c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,du,ix,cr,dt,joint,back,(P:ℚ),xr,sr] 29 0x93f2c338b0cfe28e0aa7249bf96912a9a9290209f8d7 [_w,_n,_e,_S,_g,_T,_c,_i,_h,_f,_k,_v,_A,fE,jQ,o3,_l,qt,_H,_t,fF,_R,fG,o4,q9,_b,_d] [0xac7ba9563fed902f0d7180ab416e4e5133ec146c,0x7713cd17c583b6a6d2e18010f0e53115a,0x11334459f915f59d1e19db10af80644c8295f0,0x78f1cdd0db1907ee7b03e5252f37107cd8c31b,0x998910671b1917a5a29c3e7a90094ea4465004,0xd09cfe47abff7427d733a400c033d1663ddbec,0x998910671b1917a5a29c3e7a90094ea4465004,-0xd09cfe47abff7427d733a400c033d1663ddbec,0x2b91bacf3caeaf0c7bba51da20a9dd8c8c11dd,0xd9133a61357d1d9fb2efeee07ef91eba8267870,0x6a1bdb6ebb9492c020a65ade0d6be6835da004c,0x2da2579fad9fe168b7134be02a0b55ce5d881ba,0x4fb1562663b24187ed9f7f00c97fd9c062c35a,0x684e7f23d5ffba13eb99d2006019e8b31eedf6,0x584f9faa08080169e13476288ac5534,0x3133323d33d9fe83645a7f8e2c940,0x32289df97b6c13b9aa5ca5ea1f6d184,0x11e096b44097ee0cb825ff05768bf0d20685ca,0x684e7f23d5ffba13eb99d2006019e8b31eedf6,0x21d116c5b95017070285375df6124b4a208c966,0xf5eb98444b7f05879829a0a3b4b5dd90caf649,-0x1ebd7308896fe0b0f30534147696bbb2195ec92,0xd09cfe47abff7427d733a400c033d1663ddbec,0x1bd5fa4c1f1b64348c6c5bd17f0e988,0x3a5e676225f9fb60934f72d4c23dd0db315adc6,0x5f17deda656695c68cee521d98557d8318,-0x2edae6aa34100e497ff8719e02158860846a552,0x17ee3e9849eba3059c61ceb6942db47986e2360] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,band.cc,a2,co_priceE128denx67,extra71x0,extra72a183x0,b.n3,b.p12,b.p14,band.mn,hpp,a0,ct_cashE128x68pef07a3e363,extra73_0a3c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,du,ix,cr,dt,joint,back,(P:ℚ),xr,sr] 29 0x3694b3725bb5f02ba050c8b367e899f1dc6d [_w,_n,_e,_S,_g,_T,_c,_h,_f,_k,_v,_A,jQ,_l,_j,_H,j8,_u,_R,q7,o5,fG,o7,q9,_b,_d] [0x4a589d5fc740c0c50d26fe56e3fb61ad,0x5b3385c0c44f8099a69ece0d9,0x43ff3ba1006639674433198d477e22,0x689417a72d458e6573097c6ff72611,0x33602f99594266016a35bdb021e135,0xa80137c516517bb125c17154fe6e5f,0x4e7c28fa47bc78231d2db5b97a2fa,-0x89bc38b8053f10775f1fce89e3e700,0x5e2d129453e6d96628c77e2d7058814,0x2de3d997adcc4ddf0b6d8ef62f7de0e,0x1b6b2fd2c6b5bbc60a6fced11d5b3a1,0x22b997528bded655ab5c976c9bc00e,0x3eabdb06587ad1c4aa2421ddf9f517,0xebae49a4296c1cc2efeaa,0x83b34829b40340956c6730aa8e2d5,0xc6482ab54496cee0ad78acdeffcd2,0x10844956a802b048d3a8439de9cfee4,0x2e786d09b4c69e7f3862e2548a3e3b,0x4524bb463c7619ca4a181552faf98dc,0x73568965b76626bae7f2c9997c31bb,0x1665af524dd8e9bc772d04f067b545,0x43cd7f1a24d1ea506d4b368,0x6da18e073036ba2f30b49c2,0x1fa577ac610861427971d20ec32b0b8,0x27105440d2d6e7091ffeccaaf7,-0x19200ce22856a150499a4086880e5e4,0xa80137c516517bb125c17154fe6e5f] rfl (by decide +kernel) ⟨gate.crossFour68,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.dn,b.un,b.ixn,band.cc,a2,extra71x0,b.n3,b.p13,b.p14,b.r2,dt0,a0,a1,co_priceE128spreadx67,ct_cashE128x68pef07a3e363,extra73_0a4c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,ix,cr,dt,joint,back,(P:ℚ),xr,sr] 29 0x254c10625c716f8be56dce343920a29075f840a0c5a434935 [_m,_w,_e,_g,_c,_h,_f,_k,_y,_D,_v,o8,_A,fE,o9,jQ,_l,_j,_t,fF,oa,jR,q9,_b,_d] [0x179c0c8f9b7cf46891ae15f78352ec2b31b0f3f2871428,0x9be8bbf8037c4875a5cdee2e95130e6e4d0e0,0x53f04ce9b71066273fa01cf6f1bd42492d4490,0x361f7818fae11bb3662a4b0e0cfaa93e12f9bb28fc3,0x7123fba8a06b005f66ca7e0e7cf479167087d644200,-0x8a58cdd41f095b2440ef68926bfc8b8e119f2f7a0e8,0x3fba019331248b6452c0996e11e64c4d64592381ef00,0x1f3a7d2793e72c04ee65ff79aa72efb8244ca468b1c0,0x12c4c5caae8da948e9941707e69c45f0343df90c7d88,0x38824ace8eeb6d159a52531fba8ea958d49a974c6d,0x6e17a86cd793a49973c63f028eb536e1a751e3d3d8,0x15be757fcda159c02342ed9fc6fa05ed0f38d76bbe8,0x32e1eee591a98bb1d9cdd39f0137a45ac5e00,0x432c4f10d6a4535dc53f1cbd77914b3517b952595c,0x12bea6781ffa5c29799f490e6cd33b8bfda0,0x10cbdab739b1d100aa09c3dcf62c34d0921003c240,0xad205cc2e5c7f74eba7157d05a6601900,0x21bdddbf3b8bfdad0d350749a9cd8e2ebd690dca0,0x510daef654536b50f5692f9a65011330b4fb5ed0f40,0x763a5fd787ac58ce574c2530fd55362a0dddf83128,-0xec74bfaf0f58b19cae984a61faaa6c541bbbf06250,0x5d71396ff44a32eeca66cfabd4212a112c0,0x17f218aae54af18ee3edc18ac8f55e4e6dbf07864120,0x18fabe6f9fabec1ca3447f63b347f0700f02698,-0x75b45e3fb69dac477b3a3cc1f13a9143c23fd4c2560,0x7123fba8a06b005f66ca7e0e7cf479167087d644200] rfl (by decide +kernel) ⟨gate.cross3,gate.crossFour68,b.p9,b.p11,b.p16,b.dn,b.un,b.ixn,b.r6,b.r7,band.cc,fresh0,a2,co_priceE128denx67,new0,extra71x0,b.n3,b.p13,band.mn,hpp,co_planE128spread1x66,extra73_0a5,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have hp2:128≤P:=by omega
-    have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh1
-    have p4:=prices ⟨6292,5756,-5553,1926,2648,-1078,-2722,69,880,0,100,434,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at p4
+    have fresh1:=sharedQuote29 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
+    have p4:=sharedQuote21 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-    ·have co_fixed69x2500:=prices ⟨1600002000,2000,-1599999000,491971068,800220847,1600000000,-779460432,17373419,266738949,1600002000,29564160,7651637,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2500⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_fixed69x2500
-     have co_planE256spread1x66:=prices ⟨500000450,405834477,-499999900,209798571,158458578,-293101492,-209813294,6888769,51471560,50,0,5000000000,107687,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,planE256spread1x66 (by omega)⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_planE256spread1x66
-     have co_siteE128x1x60:=prices ⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_siteE128x1x60
+    ·have co_fixed69x2500:=sharedQuote30 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2500⟩⟩
+     have co_planE256spread1x66:=sharedQuote31 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,planE256spread1x66 (by omega)⟩⟩
+     have co_siteE128x1x60:=sharedQuote32 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
      have new0:=evenJoint256x70 band heq
-     have extra71x0:=prices ⟨12177338636,10879225720,-10466844132,3784341456,4755444875,-8329278540,-5073451004,106376316,1607116076,12832721950,139567346,8380782967,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x177y0r3⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra71x0
-     linarith only[gate.crossFour68,crs3,b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.r6,band.cc,p2,du0,ix0,hpp,fine256,roof,co_fixed69x2500,new0,band.mn,extra71x0]
+     have extra71x0:=sharedQuote33 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x177y0r3⟩⟩
+     exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,cr,du,joint,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0xa95725c63fbf15068b409195fbe19c658e1ed616450d [_w,_m,_o,_e,_g,_j,_c,_i,_h,_f,_y,_v,ob,_u,qc,qZ,fH,oc,od,fI,_t,oe,q9,_b,_d,_F,_G] [0x57d5090a023c03e4729afb633bab5718feefa9098,0x178666030cbdf8c1819343e5ac59a8,0xe8ed38643c6f52713c42fd6d167088f60,0x29da52e5ad90db308bd76c338996e4c740,0xf0b7d4976987bb7b6a54705a77d7ffd89d9c9f,0xf2dc2db3c51a0aa55159601cc64d1020e9d760,0xb8081c268b3c37c57ea2d3cd00a5dbf08b5978,-0x1e5b85b678a34154aa2b2c0398c9a2041d3aec0,0x2f9f2a90d92e18f4e08ad4b4c65270d9c101f0,0xf90699ad8a88e18a100763818555bfaeec73b10,0x863e150fc7a9bca5a47bf5a3405cc02ed0,0x25b607e81fdefbb0a481fd8d917e888a290aa9,0x5c040f5906905877e6aed0ed68f1a2d994c884,0x16f9b273c6330c379a9cf8d7c0,-0x7a3ca89d7dbc8ad4691dbfef263b04ff4401790,-0x4d7f0f98a079fbf177cda8f48ea7ccb0d0883f4,-0xb80820905b839da06f88bd4075a947cbd63588,0x1a061afdc1ee8458315bb57ea0d0e540,0xb8081c268b3c37c57ea2d3cd00a5dbf08b5978,0xf6f72a5dc6ffa0e7b78179a50,0x5bd7b26e19f4ded581bef2ea9686211dafbc120,0x5c0410482dc1ced037c45ea03ad4a3e5eb1ac4,0x3d7a3384cc0e30dbf7bc571e8fafd60,0x68bd39539ca17c6013792a3bdf8d91bad4,-0x1e5b85b678a34154aa2b2c0398c9a2041d3aec0,0x1b158d7f729d26e78d384b2efdf96d387eddf20,-0x5c040e13459e1be2bf5169e68052edf845acbc,0x5c040e13459e1be2bf5169e68052edf845acbc] rfl (by decide +kernel) ⟨gate.crossFour68,crs3,b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.tn,b.r6,band.cc,p2,du0,ix0,hpp,fine256,roof,co_fixed69x2500,new0,band.mn,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
-     have co_fixed69x2500:=prices ⟨1600002000,2000,-1599999000,491971068,800220847,1600000000,-779460432,17373419,266738949,1600002000,29564160,7651637,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2500⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_fixed69x2500
-     have co_planE256spread1x66:=prices ⟨500000450,405834477,-499999900,209798571,158458578,-293101492,-209813294,6888769,51471560,50,0,5000000000,107687,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,planE256spread1x66 (by omega)⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_planE256spread1x66
-     have co_siteE128x1x60:=prices ⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_siteE128x1x60
+     have co_fixed69x2500:=sharedQuote30 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2500⟩⟩
+     have co_planE256spread1x66:=sharedQuote31 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,planE256spread1x66 (by omega)⟩⟩
+     have co_siteE128x1x60:=sharedQuote32 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,siteE128x1x60 (by omega)⟩⟩
      have new0:=evenJoint256x70 band heq
      have qfine256:=band.fine256 (by omega)
-     have extra71x0:=prices ⟨12177338636,10879225720,-10466844132,3784341456,4755444875,-8329278540,-5073451004,106376316,1607116076,12832721950,139567346,8380782967,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x177y0r3⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra71x0
-     linarith only[gate.cross3,gate.crossFour68,b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r6,b.r7,band.cc,p2,db0,dt0,du0,ix0,a2,co_fixed69x2500,new0,qfine256,extra71x0]
+     have extra71x0:=sharedQuote33 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x177y0r3⟩⟩
+     exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,ix,cr,db,dt,du,joint,back,(P:ℚ),xr,sr] 29 0xb4d1bdedaa9b33acba80d07f7ecc24906fc5d0864c38d [_m,_w,_o,_e,_S,_g,_T,_c,_i,yk,ym,of,og,qc,_N,_u,oh,oi,oj,fI,fH,ok,q9,_b,_d] [0x4c598f39e0764aa3bb057c4c6113fa3d381f2c0038,0xe8ed38643c6f52713c42fd6d167088f600,0x178666030cbdf8c1819343e5ac59a80,0x29da52e5ad90db308bd76c338996e4c7400,0xad24d92fa1f65455df7cf80b3b4444f72e50791,0x5c0414b1fe0934ab28aa4813afd80fc135f6d40,0x96d81d6b97583bd51995017c8b786c3afebc9c0,0x5c0414b1fe0934ab28aa4813afd80fc135f6d40,-0x1222fb8ce28f83dd02c3177250f9643f94015df8,0x46a02ea2e49e8ca8ee7bec5cd50799d33bc8a10,0xd44f307b9ae9405f795173c933d9f85ad3c0af,0xb80820905b839da06f88bd4075a947cbd63588,0x5c040f5906905877e6aed0ed68f1a2d994c8840,0x16f9b273c6330c379a9cf8d7c00,-0xf90699ad8a88e18a100763818555bfaeec73b100,-0x863e150fc7a9bca5a47bf5a3405cc02ed00,-0x7a3ca89d7dbc8ad4691dbfef263b04ff44017900,-0x49e6e645462541f31ffc10c84212f56f91a6d118,0x4ac34d3aa52d78092d4f8ce22fccc52acf05bf4,0xf6f72a5dc6ffa0e7b78179a500,0x5bd7b26e19f4ded581bef2ea9686211dafbc1200,0x1a061afdc1ee8458315bb57ea0d0e5400,0x3d7a3384cc0e30dbf7bc571e8fafd600,0x68bd39539ca17c6013792a3bdf8d91bad40,-0xffae32b317cf90421747d3a8f986868307ebd60,0x1b158d7f729d26e78d384b2efdf96d387eddf200] rfl (by decide +kernel) ⟨gate.cross3,gate.crossFour68,b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r6,b.r7,band.cc,p2,db0,dt0,du0,ix0,a2,co_fixed69x2500,new0,qfine256,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have hp2:128≤P:=by omega
-    have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh1
-    have p4:=prices ⟨6292,5756,-5553,1926,2648,-1078,-2722,69,880,0,100,434,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at p4
+    have fresh1:=sharedQuote29 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
+    have p4:=sharedQuote21 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-    ·have co_UnitE512new69:=prices ⟨200002000,195814980,-260045952,68935919,84598156,-33654444,-90825871,0,28127667,2000,2791547,2854896,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,UnitE512new69⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_UnitE512new69
-     have extra72a227x0:=prices ⟨10000003000,9790651988,-9398112841,3384421588,4291782581,-7171101552,-4544333489,0,1409638232,120,139567346,158883565,1883518,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x227tr3⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra72a227x0
-     have extra72a227x1:=prices ⟨5366206415,3000,-6332539600,1392582201,3482726670,-4875308471,-3024158158,0,1173007845,40000000120,205723773,213138988,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra72a227x1
-     linarith only[gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1]
+    ·have co_UnitE512new69:=sharedQuote34 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,UnitE512new69⟩⟩
+     have extra72a227x0:=sharedQuote35 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x227tr3⟩⟩
+     have extra72a227x1:=sharedQuote36 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
+     exfalso
+     apply (not_or.mp unit73).2
+     refine ⟨?_,?_,?_⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,joint,cr,db,du,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x1edfb6be79040ffc926dc70529574caefa1eb9b831 [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,qf,_v,qg,_u,_K,_P,_Y,_t,qh,qi,_o,q9,jH,_b,_d,_F,_G] [0xcd390452ac941b3086bd2cb03415e8d8d1cc78,0x6bedf8c84fc724f07f5886c267909736e,0x1216121a95896c55228532e3cfb5780,0x2653359d4c662676adb7533b3ae7b496e8f1,0x2a5f3d1669cede0e7248f3abdbc61c85ade8,0x1fe5975c10bdfc2bdc24240ab7698b99f578,-0x54be7a2cd39dbc1ce491e757b78c390b5bd0,0x9642e87fa0822628069248b587c220f711c,0x2a01cdd577aa8e473bfd9f041641fb9b64bd0,0xd8dcb136bacd1bf779a44f9837e2eaa6dbac,0x69b1c5a185bf7fe210db869a00455ae2ccb,0xb9a8d78302cd2433365ec62ef4b5bd5d4b80,0xf9b2d5409c0088c7b26b5a2e60aa0b904a4,0x20be27edaa0f556c1d51a996ad70,-0x2cd3dcb213076dc248febe6337fb521506df0,-0x15e502e3afd3c0b2fdd4879a4333edd750d30,-0x1fb166094ee54849b5c8ad0c0c3f92832f40,0x1fe5975c10bdfc2bdc24240ab7698b99f578,0xfd8b304a772a424dae45686061fc94197a0,0x8614bed9ed339d87e991a164bcc0,0x13ef5ed38495c9f7931a85c732d0,0x12e922f1cf4d42638921921e527ac0e8de4,0x125c845f2a32bda6cca3ed957f7d02c0,0x46a375de2f2c643b6ac5ccfaa16d22c5c044,-0x54be7a2cd39dbc1ce491e757b78c390b5bd0,0x4feff73651ef679873ed85d93db6a4c37258,-0xff2cbae085efe15ee1212055bb4c5ccfabc,0xff2cbae085efe15ee1212055bb4c5ccfabc] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,band.mn,extra72a227x0,extra72a227x1,b.n0,(lt_of_not_ge miss73),qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·rcases band.p512 heq with ⟨extra73_0a0c0,extra73_0a0c1,extra73_0a0c2,extra73_0a0c3,extra73_0a0c4⟩|⟨extra73_0a1c0,extra73_0a1c1,extra73_0a1c2,extra73_0a1c3⟩|⟨extra73_0a2c0,extra73_0a2c1⟩|⟨extra73_0a3c0,extra73_0a3c1,extra73_0a3c2⟩|extra73_0a4
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,cr,db,du,joint,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x14e556cab0a9a1a1e877bc43635892e2a7ca45ce4843446d [_L,_C,_e,_g,_j,_H,_c,_i,_h,_f,_z,_Q,fJ,_N,_u,_P,_Y,fK,_t,fL,fM,fN,_9,_b,_d,_F,_G] [0xa1a625d4276b99934d4cafda2cb743a30e073a62738,0x367d09cd5d6443309bc53818073723df9ac8f8,0x48a0f6ea30870f9e76dabdce9cae77d25c0,0x1b24f32939d879f10ce4fbba737acb27e71b738411,0x1dfa6422f5485703ca0ed2fe45f481eb350521ddec,0x1647161423106528c9076c9af6584cad0e118c5040,0x1543ddfee1229439c97a94485f3ce91fc9ed58599fc,-0x3bf4c845ea90ae07941da5fc8be903d66a0a43bbd8,0x5d8f5268df7f662c9790c2096aecd893235c2b054,0x1d21cca393355ab08613b8df313a385c72cf8f354b8,0x9a2705c25d5164348fd5357081d2cdbdcff80e48d4,0x4b5b64638f0091bd962c72c32b216e52b7f16ed73,0xb1ca530f065a53ccf24a61cb19ec7205d89439c42,0x837c346be8fa4eff89800b3f5a0383f8,-0x1ec1674c43b33379b3835a33dac56903ab657f748f8,-0xf20c9e23d3e1a0e30a301fc0f869e2491db40bd180,-0x16a8079aee27a5c279fd983ba080756eebcfec9e494,0x1647161423106528c9076c9af6584cad0e118c5040,0x23d00f3ef21b5c485e8b33fba28cb4fc30,0xb5403cd7713d2e13cfecc1dd0403ab775e7f64f24a,0x8575f68b777f03b606b05c29d204adac28,0xc1d0b54d7a49b93fec6ea08088c0fc18,0x70d0cf16bce85b54061f81fb3b0935097e8069500,0xe5b48dad15f4326e712dbd8e090509bece3c8,-0x19032a833fcb9f1a42bc6ea827fb795d308dfc955d4,0x355e38bd2d28308eeff30380a0afb80ffddc2c9f3c,-0xb238b0a118832946483b64d7b2c26568708c62820,0xb238b0a118832946483b64d7b2c26568708c62820] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a0c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,joint,cr,db,du,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x14f8b4e5448b8594211ea17336c5884b59c132331d1e8ad5 [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,qf,_v,qg,_u,_K,_P,_Y,qu,_t,qh,qi,_5,_9,_b,_d,_F,_G] [0x27a34c7baf9c0e1ae1657f5040c97ae41ffe33238b438,0x367d09cd5d6443309bc53818073723df9ac8f8,0x48a0f6ea30870f9e76dabdce9cae77d25c0,0x1b24f32939d879f10ce4fbba737acb27e71b738411,0x1dfa6422f5485703ca0ed2fe45f481eb350521ddec,0x1647161423106528c9076c9af6584cad0e118c5040,-0x3bf4c845ea90ae07941da5fc8be903d66a0a43bbd8,0x5d8f5268df7f662c9790c2096aecd893235c2b054,0x1d21cca393355ab08613b8df313a385c72cf8f354b8,0x9a2705c25d5164348fd5357081d2cdbdcff80e48d4,0x4b5b64638f0091bd962c72c32b216e52b7f16ed73,0x70d0cf16bce85b54061f81fb3b0935097e8069500,0xb1ca530f065a53ccf24a61cb19ec7205d89439c42,0x837c346be8fa4eff89800b3f5a0383f8,-0x1ec1674c43b33379b3835a33dac56903ab657f748f8,-0xf20c9e23d3e1a0e30a301fc0f869e2491db40bd180,-0x164299c0d051188b08303f341438c4f21e29444a98,0x1647161423106528c9076c9af6584cad0e118c5040,0x23d00f3ef21b5c485e8b33fba28cb4fc30,0xb214ce068288c4584181f9a0a1c62790f14a2254c,0x8575f68b777f03b606b05c29d204adac28,0xc1d0b54d7a49b93fec6ea08088c0fc18,-0xa311e3059d461c190b72aa234636b5adb782bc37fe,0xe5b48dad15f4326e712dbd8e090509bece3c8,-0x3bf4c845ea90ae07941da5fc8be903d66a0a43bbd8,0x355e38bd2d28308eeff30380a0afb80ffddc2c9f3c,-0xb238b0a118832946483b64d7b2c26568708c62820,0xb238b0a118832946483b64d7b2c26568708c62820] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a1c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,joint,cr,db,du,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x150d1721a53f2e57a4400fc87b2e4f220f78228aa41e4ad5 [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,qf,_v,qg,_u,_K,_P,_Y,qu,_t,qh,qi,qS,_9,_b,_d,_F,_G] [0x5067c53d16ed9521244229d91257284f8ddee2318ac38,0x367d09cd5d6443309bc53818073723df9ac8f8,0x48a0f6ea30870f9e76dabdce9cae77d25c0,0x1b24f32939d879f10ce4fbba737acb27e71b738411,0x1dfa6422f5485703ca0ed2fe45f481eb350521ddec,0x1647161423106528c9076c9af6584cad0e118c5040,-0x3bf4c845ea90ae07941da5fc8be903d66a0a43bbd8,0x5d8f5268df7f662c9790c2096aecd893235c2b054,0x1d21cca393355ab08613b8df313a385c72cf8f354b8,0x9a2705c25d5164348fd5357081d2cdbdcff80e48d4,0x4b5b64638f0091bd962c72c32b216e52b7f16ed73,0x70d0cf16bce85b54061f81fb3b0935097e8069500,0xb1ca530f065a53ccf24a61cb19ec7205d89439c42,0x837c346be8fa4eff89800b3f5a0383f8,-0x1ec1674c43b33379b3835a33dac56903ab657f748f8,-0xf20c9e23d3e1a0e30a301fc0f869e2491db40bd180,-0x164299c0d051188b08303f341438c4f21e29444a98,0x1647161423106528c9076c9af6584cad0e118c5040,0x23d00f3ef21b5c485e8b33fba28cb4fc30,0xb214ce068288c4584181f9a0a1c62790f14a2254c,0x8575f68b777f03b606b05c29d204adac28,0xc1d0b54d7a49b93fec6ea08088c0fc18,-0xa311e3059d461c190b72aa234636b5adb782bc37fe,0xe5b48dad15f4326e712dbd8e090509bece3c8,-0x3bf4c845ea90ae07941da5fc8be903d66a0a43bbd8,0x355e38bd2d28308eeff30380a0afb80ffddc2c9f3c,-0xb238b0a118832946483b64d7b2c26568708c62820,0xb238b0a118832946483b64d7b2c26568708c62820] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a2c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,joint,cr,db,du,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x1521795e05f2d71b27617e1dbf9715f8c52f12e22b1e0ad5 [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,qf,_v,qg,_u,_K,_P,_Y,qu,_t,qh,qi,qT,_9,_b,_d,_F,_G] [0x792c3dfe7e3f1c27671ed461e3e4d5bafbbf913f8a438,0x367d09cd5d6443309bc53818073723df9ac8f8,0x48a0f6ea30870f9e76dabdce9cae77d25c0,0x1b24f32939d879f10ce4fbba737acb27e71b738411,0x1dfa6422f5485703ca0ed2fe45f481eb350521ddec,0x1647161423106528c9076c9af6584cad0e118c5040,-0x3bf4c845ea90ae07941da5fc8be903d66a0a43bbd8,0x5d8f5268df7f662c9790c2096aecd893235c2b054,0x1d21cca393355ab08613b8df313a385c72cf8f354b8,0x9a2705c25d5164348fd5357081d2cdbdcff80e48d4,0x4b5b64638f0091bd962c72c32b216e52b7f16ed73,0x70d0cf16bce85b54061f81fb3b0935097e8069500,0xb1ca530f065a53ccf24a61cb19ec7205d89439c42,0x837c346be8fa4eff89800b3f5a0383f8,-0x1ec1674c43b33379b3835a33dac56903ab657f748f8,-0xf20c9e23d3e1a0e30a301fc0f869e2491db40bd180,-0x164299c0d051188b08303f341438c4f21e29444a98,0x1647161423106528c9076c9af6584cad0e118c5040,0x23d00f3ef21b5c485e8b33fba28cb4fc30,0xb214ce068288c4584181f9a0a1c62790f14a2254c,0x8575f68b777f03b606b05c29d204adac28,0xc1d0b54d7a49b93fec6ea08088c0fc18,-0xa311e3059d461c190b72aa234636b5adb782bc37fe,0xe5b48dad15f4326e712dbd8e090509bece3c8,-0x3bf4c845ea90ae07941da5fc8be903d66a0a43bbd8,0x355e38bd2d28308eeff30380a0afb80ffddc2c9f3c,-0xb238b0a118832946483b64d7b2c26568708c62820,0xb238b0a118832946483b64d7b2c26568708c62820] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a3c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,joint,cr,db,du,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x1535db9a66a67fdeaa82ec7303ffdccf7ae60339b21dcad5 [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,qf,_v,qg,_u,_K,_P,_Y,qu,_t,qh,qi,qv,_9,_b,_d,_F,_G] [0xa1f0b6bfe590a32da9fb7eeab572832669a0404d89c38,0x367d09cd5d6443309bc53818073723df9ac8f8,0x48a0f6ea30870f9e76dabdce9cae77d25c0,0x1b24f32939d879f10ce4fbba737acb27e71b738411,0x1dfa6422f5485703ca0ed2fe45f481eb350521ddec,0x1647161423106528c9076c9af6584cad0e118c5040,-0x3bf4c845ea90ae07941da5fc8be903d66a0a43bbd8,0x5d8f5268df7f662c9790c2096aecd893235c2b054,0x1d21cca393355ab08613b8df313a385c72cf8f354b8,0x9a2705c25d5164348fd5357081d2cdbdcff80e48d4,0x4b5b64638f0091bd962c72c32b216e52b7f16ed73,0x70d0cf16bce85b54061f81fb3b0935097e8069500,0xb1ca530f065a53ccf24a61cb19ec7205d89439c42,0x837c346be8fa4eff89800b3f5a0383f8,-0x1ec1674c43b33379b3835a33dac56903ab657f748f8,-0xf20c9e23d3e1a0e30a301fc0f869e2491db40bd180,-0x164299c0d051188b08303f341438c4f21e29444a98,0x1647161423106528c9076c9af6584cad0e118c5040,0x23d00f3ef21b5c485e8b33fba28cb4fc30,0xb214ce068288c4584181f9a0a1c62790f14a2254c,0x8575f68b777f03b606b05c29d204adac28,0xc1d0b54d7a49b93fec6ea08088c0fc18,0xa311e3059d461c190b72aa234636b5adb782bc37fe,0xe5b48dad15f4326e712dbd8e090509bece3c8,-0x3bf4c845ea90ae07941da5fc8be903d66a0a43bbd8,0x355e38bd2d28308eeff30380a0afb80ffddc2c9f3c,-0xb238b0a118832946483b64d7b2c26568708c62820,0xb238b0a118832946483b64d7b2c26568708c62820] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a4,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·rcases band.p512 heq with ⟨extra73_0a0c0,extra73_0a0c1,extra73_0a0c2,extra73_0a0c3,extra73_0a0c4⟩|⟨extra73_0a1c0,extra73_0a1c1,extra73_0a1c2,extra73_0a1c3⟩|⟨extra73_0a2c0,extra73_0a2c1⟩|⟨extra73_0a3c0,extra73_0a3c1,extra73_0a3c2⟩|extra73_0a4
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,cr,db,du,joint,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x29cd2269bd4ee3e67dbba453c6351bc1bc09cf1e5170053d [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,_Q,fJ,_N,_u,_P,_Y,fK,_t,fL,fM,ja,fN,q0,_b,_d,_F,_G] [0x26177c87e35797cbd45d4ad0160c5ac96b598202868,0x532d67f034e26d05acd902d6e924a123d10eb8,0xe3f81fedbc2a3695c12b7eaccad1cbb62c0,0x3634357e969bcf57d255045508c546a67aef3afc4b,0x3be4a04fd3c421839fd362d34899ee470e1d7f1be4,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0xbbbbb820d103299751a3a6c8f4e7f7dda71ba0f7c,0x3a3e4ce3fa5f59878b2c80f43495d234df13bf136e8,0x133f888effb5f908650ca0b3142ce15638cd888f5dc,0x968c39d9dcac3dff40e9046ef47b60aac07e08981,0x163244211d3db431ccd52c4b716e7b89684c19edde,0x19cb59b292acefa470c7db57d0666ea98,-0x3d825232127998120a537712afca0a5465e8788e4a8,-0x1e3fc9729943e58d969086320915715b5cc81d58380,-0x2c793f5c89faeeb96e416371fee11fac26d49eb9d0,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,0x18d4e01e99f7cea3c41cc55c8f93d8b60,0x163c9fae44fd775cb720b1b8ff708fd6136a4f5ce8,0x10bb4f2efe5dc68b17357743f7c1e6b4df8,0x10016dd09a942c0eff838eab286613df8,-0x154d81419a26a86359675dd1c8dcc1ea0dad8f770be,0x9510508be376028a6586b2d0103bea07f0415f680,0x1cb691b5a2be864dce25b7b1c120a137d9c790,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0x6ad38e580804ebe9743c4c8585d3ec3e77e46759d4,-0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0,0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a0c0,extra73_0a0c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,joint,cr,db,du,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x29f5693da05db4dba9052e414f5cee57ef82aa35ca13b23d [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,qf,_v,qg,_u,_K,_P,_Y,qu,_t,qh,qi,_5,q0,_b,_d,_F,_G] [0x50b42f0ee1ee2c86e0d0048225d744eeaaa77ca4516e8,0x532d67f034e26d05acd902d6e924a123d10eb8,0xe3f81fedbc2a3695c12b7eaccad1cbb62c0,0x3634357e969bcf57d255045508c546a67aef3afc4b,0x3be4a04fd3c421839fd362d34899ee470e1d7f1be4,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0xbbbbb820d103299751a3a6c8f4e7f7dda71ba0f7c,0x3a3e4ce3fa5f59878b2c80f43495d234df13bf136e8,0x133f888effb5f908650ca0b3142ce15638cd888f5dc,0x968c39d9dcac3dff40e9046ef47b60aac07e08981,0x9510508be376028a6586b2d0103bea07f0415f680,0x163244211d3db431ccd52c4b716e7b89684c19edde,0x19cb59b292acefa470c7db57d0666ea98,-0x3d825232127998120a537712afca0a5465e8788e4a8,-0x1e3fc9729943e58d969086320915715b5cc81d58380,-0x2c793f5c89faeeb96e416371fee11fac26d49eb9d0,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,0x18d4e01e99f7cea3c41cc55c8f93d8b60,0x163c9fae44fd775cb720b1b8ff708fd6136a4f5ce8,0x10bb4f2efe5dc68b17357743f7c1e6b4df8,0x10016dd09a942c0eff838eab286613df8,-0x14b870f10e433260cf01d71ef8cc860005bd4e17a3e,0x1cb691b5a2be864dce25b7b1c120a137d9c790,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0x6ad38e580804ebe9743c4c8585d3ec3e77e46759d4,-0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0,0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a1c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,joint,cr,db,du,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x2a1eda1f827a3b406aa331ef8d4e8763ef8e24d1f95b723d [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,qf,_v,qg,_u,_K,_P,_Y,qu,_t,qh,qi,qS,q0,_b,_d,_F,_G] [0xa395f2d31afaf60a1cd760fe09095ceec19cb502e0ee8,0x532d67f034e26d05acd902d6e924a123d10eb8,0xe3f81fedbc2a3695c12b7eaccad1cbb62c0,0x3634357e969bcf57d255045508c546a67aef3afc4b,0x3be4a04fd3c421839fd362d34899ee470e1d7f1be4,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0xbbbbb820d103299751a3a6c8f4e7f7dda71ba0f7c,0x3a3e4ce3fa5f59878b2c80f43495d234df13bf136e8,0x133f888effb5f908650ca0b3142ce15638cd888f5dc,0x968c39d9dcac3dff40e9046ef47b60aac07e08981,0x9510508be376028a6586b2d0103bea07f0415f680,0x163244211d3db431ccd52c4b716e7b89684c19edde,0x19cb59b292acefa470c7db57d0666ea98,-0x3d825232127998120a537712afca0a5465e8788e4a8,-0x1e3fc9729943e58d969086320915715b5cc81d58380,-0x2c793f5c89faeeb96e416371fee11fac26d49eb9d0,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,0x18d4e01e99f7cea3c41cc55c8f93d8b60,0x163c9fae44fd775cb720b1b8ff708fd6136a4f5ce8,0x10bb4f2efe5dc68b17357743f7c1e6b4df8,0x10016dd09a942c0eff838eab286613df8,-0x14b870f10e433260cf01d71ef8cc860005bd4e17a3e,0x1cb691b5a2be864dce25b7b1c120a137d9c790,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0x6ad38e580804ebe9743c4c8585d3ec3e77e46759d4,-0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0,0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a2c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,joint,cr,db,du,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x2a484b016496c1a52c41359dcb40206fef999f6e28a3323d [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,qf,_v,qg,_u,_K,_P,_Y,qu,_t,qh,qi,qT,q0,_b,_d,_F,_G] [0xf677b6975407bf8d58debd79ec3b74eed891ed61706e8,0x532d67f034e26d05acd902d6e924a123d10eb8,0xe3f81fedbc2a3695c12b7eaccad1cbb62c0,0x3634357e969bcf57d255045508c546a67aef3afc4b,0x3be4a04fd3c421839fd362d34899ee470e1d7f1be4,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0xbbbbb820d103299751a3a6c8f4e7f7dda71ba0f7c,0x3a3e4ce3fa5f59878b2c80f43495d234df13bf136e8,0x133f888effb5f908650ca0b3142ce15638cd888f5dc,0x968c39d9dcac3dff40e9046ef47b60aac07e08981,0x9510508be376028a6586b2d0103bea07f0415f680,0x163244211d3db431ccd52c4b716e7b89684c19edde,0x19cb59b292acefa470c7db57d0666ea98,-0x3d825232127998120a537712afca0a5465e8788e4a8,-0x1e3fc9729943e58d969086320915715b5cc81d58380,-0x2c793f5c89faeeb96e416371fee11fac26d49eb9d0,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,0x18d4e01e99f7cea3c41cc55c8f93d8b60,0x163c9fae44fd775cb720b1b8ff708fd6136a4f5ce8,0x10bb4f2efe5dc68b17357743f7c1e6b4df8,0x10016dd09a942c0eff838eab286613df8,-0x14b870f10e433260cf01d71ef8cc860005bd4e17a3e,0x1cb691b5a2be864dce25b7b1c120a137d9c790,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0x6ad38e580804ebe9743c4c8585d3ec3e77e46759d4,-0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0,0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a3c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,ix,joint,cr,db,du,back,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 31 0x2a71bbe346b34809eddf394c0931b97befa51a0a57eaf23d [_L,_C,_e,_g,_j,_c,_i,_h,_f,_z,qf,_v,qg,_u,_K,_P,_Y,qu,_t,qh,qi,qv,q0,_b,_d,_F,_G] [0x149597a5b8d14891094e619f5cf6d8ceeef8725bfffee8,0x532d67f034e26d05acd902d6e924a123d10eb8,0xe3f81fedbc2a3695c12b7eaccad1cbb62c0,0x3634357e969bcf57d255045508c546a67aef3afc4b,0x3be4a04fd3c421839fd362d34899ee470e1d7f1be4,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0xbbbbb820d103299751a3a6c8f4e7f7dda71ba0f7c,0x3a3e4ce3fa5f59878b2c80f43495d234df13bf136e8,0x133f888effb5f908650ca0b3142ce15638cd888f5dc,0x968c39d9dcac3dff40e9046ef47b60aac07e08981,0x9510508be376028a6586b2d0103bea07f0415f680,0x163244211d3db431ccd52c4b716e7b89684c19edde,0x19cb59b292acefa470c7db57d0666ea98,-0x3d825232127998120a537712afca0a5465e8788e4a8,-0x1e3fc9729943e58d969086320915715b5cc81d58380,-0x2c793f5c89faeeb96e416371fee11fac26d49eb9d0,0x2c8323b2b93224079f32436f16f62c38bbfbf9ebc0,0x18d4e01e99f7cea3c41cc55c8f93d8b60,0x163c9fae44fd775cb720b1b8ff708fd6136a4f5ce8,0x10bb4f2efe5dc68b17357743f7c1e6b4df8,0x10016dd09a942c0eff838eab286613df8,0x14b870f10e433260cf01d71ef8cc860005bd4e17a3e,0x1cb691b5a2be864dce25b7b1c120a137d9c790,-0x77c9409fa78843073fa6c5a69133dc8e1c3afe37c8,0x6ad38e580804ebe9743c4c8585d3ec3e77e46759d4,-0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0,0x164191d95c991203cf9921b78b7b161c5dfdfcf5e0] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p13,b.p16,b.p17,b.tn,b.ixn,b.r6,band.cap,band.cc,p2,db0,du0,hpp,roof,co_UnitE512new69,band.mn,extra72a227x0,extra72a227x1,extra73_0a4,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
-     have co_UnitE512new69:=prices ⟨200002000,195814980,-260045952,68935919,84598156,-33654444,-90825871,0,28127667,2000,2791547,2854896,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,UnitE512new69⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_UnitE512new69
-     have extra72a232x0:=prices ⟨10000003000,9790651988,-9398112841,3384421588,4291782581,-7171101552,-4544333489,0,1409638232,120,139567346,158883565,1883518,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x227tr3⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra72a232x0
-     have extra72a232x1:=prices ⟨5366206415,3000,-6332539600,1392582201,3482726670,-4875308471,-3024158158,0,1173007845,40000000120,205723773,213138988,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
-     norm_num[Line53.total,Line53.offset] at extra72a232x1
-     linarith only[gate.short41b,gate.cross15,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1]
+     have co_UnitE512new69:=sharedQuote34 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,UnitE512new69⟩⟩
+     have extra72a232x0:=sharedQuote35 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x227tr3⟩⟩
+     have extra72a232x1:=sharedQuote36 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
+     exfalso
+     apply (not_or.mp unit73).2
+     refine ⟨?_,?_,?_⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,joint,cr,du,back,(P:ℚ),xr,sr] 29 0x13b309e70fe0c610d3a7273c1148a78eb97e7e16c2463d0895 [_L,_C,_e,_g,_c,_i,_h,_f,_k,_y,_D,qj,_r,qk,_K,_P,_A,ql,_t,qm,qn,q9,jH,_b,_d] [0x7dfe2b837c241df7bbb8ca45eea2cd64c1838e54072208,0x3f8136911f5640c94217438b8572c609194762ae0,0xae0d3b71db9ad0430ed88131d581c685d4fa00,0x11e29c87fc06e768d395535e512e0d9b447dde853b9f,0x1370ddff1ad5869a753a88e2c53396c5e79a5d5d0ee0,-0x261163e9795ba097c66cf4378e26157236e161055608,0x75bf1768bc7ca353762098fb2fdb6e2bd30314180c0,0x1b6e343280abb57561d9f00f06abecaefba055d279880,0x19b6505666f9551d9c685f9eec9a2dd2ac7e44cdfee00,0x9109daddd34058f9c0f3034d3b352882e0cd684ffd08,0x3217c53b68c9ad8b0bd636af942927b163578b71b51,0xd05814bc4f6c9d24081d8dfc411819985359b4c7b8,0x71cecc8d8eace3d00030c77303e1cffb2d1d5a508200,0x98f5df64cae4f93c872fafd94ed0ac32217446d31d0,0x13b1938257328d8226ad523f10ca2e7f5d40,-0xd6667bad34ea867d64e49393c18a6d45265474f47d00,-0x663537d06f250ed74f77402166eaf04adecb5589800,0x54a3c86c80441fd6a34c01ae7a71ca65e1dc717122c,0x12e922f1cf4d42638921921e527ac0e8de40,0x331a9be83792876ba7bba010b37578256f65aac4c00,0x5230cc0dcc7b2c8a20e42a43f8420585e7c0,0xc38532d617e27b9697c8f230ea36e3bf680,0xb48defee88fb3e3a76bb479748191c0a0d18cc0,0x2ad1871aba69ef7728339405c511dd0acf1c309db7c0,-0x23a05bab446d5ac05a549b8d9962cd256de753e6fee0,0x30e0a3d949f4af6f52c2af21912a7250dc5b226311e0] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1,(lt_of_not_ge miss73),qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·rcases band.p512 heq with ⟨extra73_0a0c0,extra73_0a0c1,extra73_0a0c2,extra73_0a0c3,extra73_0a0c4⟩|⟨extra73_0a1c0,extra73_0a1c1,extra73_0a1c2,extra73_0a1c3⟩|⟨extra73_0a2c0,extra73_0a2c1⟩|⟨extra73_0a3c0,extra73_0a3c1,extra73_0a3c2⟩|extra73_0a4
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,cr,du,(P:ℚ),joint,back,xr,sr] 29 0x4edff398d993ea514b42b76eed [_e,_g,_H,_c,_i,_h,_f,_k,_y,_D,_v,_u,fO,_A,qR,fP,fQ,j4,_n,_l,jq,om,_b,_d] [0x88a17ef3d12a008bc847f8,0x406176518c6d539fe681,0x46c3884bb2daf2bbf540,0x32bc2930b3166447a5060,-0x8a97d68a4bfdd09af6f8,0x189be6d75b27dd693ac0,0x4844afb3926bf1198c980,0x4641011667fb981118000,0x20fa038a1fee588a22b98,0xb7486b7160f905977cf,0x2ef3a0d19b814dcf388,0x1c8e950cec4cfcf6a220,-0x241b64bf9f6465b573640,-0x34335912e277278605980,0x1312f955272c879c2ef4,0x1a19ac89713b93c302cc0,0xf34db4e590c0,0x7ddc300f0480,0x152c7a2f5e60ee612d0,0xa979ec6c55689b2a1f80,0xb3002e17d8f79ca05c0,0x49429e271935598adf600,0x2d750473a3365400,-0x3ad8cbb6e303bd67e6cc0,0x7443f232b388146defc0] rfl (by decide +kernel) ⟨b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cc,du0,hpp,a2,band.mn,extra72a232x0,extra72a232x1,ri,b.n1,b.n3,extra73_0a0c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,joint,cr,du,back,(P:ℚ),xr,sr] 29 0xaf2b2305ed4d68415155e3af823ef28526d40471381c91d [_L,_C,_e,_g,_c,_i,_h,_f,_k,_y,_D,qj,_r,qk,_K,_P,_A,ql,_t,qm,qn,_5,_9,_b,_d] [0x12e4394d89dc54a7545c4588538aa3b8e25229e20a5d0,0x1b3e84e6aeb221984de29c0c039b91efcd647c,0x24507b75184387cf3b6d5ee74e573be92e0,0xa61a06b0fe68e7b59a76da45d1f6a987f89e0fe8a,0xb46ae6374cc1aa5c3862cbaa496342e182a4ee196,-0x16168c5128dd333002dc31dcb95fe6c34009958180,0x3da1b7ec871ff686d1cd5416af069f679b0f1db82,0xf60b3a621d999bcd9c1ad19ed62b481d5b2bfba47c,0xe90e651c99aad584309dc6f989d1c2e3967c79aa5c,0x5409b9c7799dd1b706bceca8ade4fed4fc6182fd7e,0x1d5309ea3a5a22ef7fb370a7792f9a6876b222cd8,0x76d075c0bb021b843027988fcc8198f04b0841ac,0x3868678b5e742daa030fc0fd9d849a84bf4034a80,0x58e52987832d29e6792530e58cf63902ec4a1ce21,0x41be1a35f47d277fc4c0059fad01c1fc,-0x79064f11e9f0d07185180fe07c34f1248eda05e8c0,-0x3b445845c786a8d4115a6110d5448ea0a641e0a8c,0x3044afd64bf8db2db39015fa6b14a6219e7b5aade,0x11e8079f790dae242f4599fdd1465a7e18,0x1da22c22e3c3546a08ad30886aa247505320f0546,0x42bafb45bbbf81db03582e14e90256d614,0x60e85aa6bd24dc9ff637504044607e0c,-0x5188f182cea30e0c85b95511a31b5ad6dbc15e1bff,0x72da46d68afa19373896dec7048284df671e4,-0x14b21aefe6ac2cdd764bbb1309fa61f86f287cbc7c,0x1aaf1c5e9694184777f981c05057dc07feee164f9e] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1,extra73_0a1c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,joint,cr,du,back,(P:ℚ),xr,sr] 29 0xafce34e8f2eaae5d6a615659a585293ad48b872d701a91d [_L,_C,_e,_g,_c,_i,_h,_f,_k,_y,_D,qj,_r,qk,_K,_P,_A,ql,_t,qm,qn,qS,_9,_b,_d] [0x274675ae3d85182a75ca9accbc517a6e994281690a1d0,0x1b3e84e6aeb221984de29c0c039b91efcd647c,0x24507b75184387cf3b6d5ee74e573be92e0,0xa61a06b0fe68e7b59a76da45d1f6a987f89e0fe8a,0xb46ae6374cc1aa5c3862cbaa496342e182a4ee196,-0x16168c5128dd333002dc31dcb95fe6c34009958180,0x3da1b7ec871ff686d1cd5416af069f679b0f1db82,0xf60b3a621d999bcd9c1ad19ed62b481d5b2bfba47c,0xe90e651c99aad584309dc6f989d1c2e3967c79aa5c,0x5409b9c7799dd1b706bceca8ade4fed4fc6182fd7e,0x1d5309ea3a5a22ef7fb370a7792f9a6876b222cd8,0x76d075c0bb021b843027988fcc8198f04b0841ac,0x3868678b5e742daa030fc0fd9d849a84bf4034a80,0x58e52987832d29e6792530e58cf63902ec4a1ce21,0x41be1a35f47d277fc4c0059fad01c1fc,-0x79064f11e9f0d07185180fe07c34f1248eda05e8c0,-0x3b445845c786a8d4115a6110d5448ea0a641e0a8c,0x3044afd64bf8db2db39015fa6b14a6219e7b5aade,0x11e8079f790dae242f4599fdd1465a7e18,0x1da22c22e3c3546a08ad30886aa247505320f0546,0x42bafb45bbbf81db03582e14e90256d614,0x60e85aa6bd24dc9ff637504044607e0c,-0x5188f182cea30e0c85b95511a31b5ad6dbc15e1bff,0x72da46d68afa19373896dec7048284df671e4,-0x14b21aefe6ac2cdd764bbb1309fa61f86f287cbc7c,0x1aaf1c5e9694184777f981c05057dc07feee164f9e] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1,extra73_0a2c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,joint,cr,du,back,(P:ℚ),xr,sr] 29 0xb07146cbf887f479836cc903c8cb5ff0824309e9a81891d [_L,_C,_e,_g,_c,_i,_h,_f,_k,_y,_D,qj,_r,qk,_K,_P,_A,ql,_t,qm,qn,qT,_9,_b,_d] [0x3ba8b20ef12ddbad9738f011251851245032d8f009dd0,0x1b3e84e6aeb221984de29c0c039b91efcd647c,0x24507b75184387cf3b6d5ee74e573be92e0,0xa61a06b0fe68e7b59a76da45d1f6a987f89e0fe8a,0xb46ae6374cc1aa5c3862cbaa496342e182a4ee196,-0x16168c5128dd333002dc31dcb95fe6c34009958180,0x3da1b7ec871ff686d1cd5416af069f679b0f1db82,0xf60b3a621d999bcd9c1ad19ed62b481d5b2bfba47c,0xe90e651c99aad584309dc6f989d1c2e3967c79aa5c,0x5409b9c7799dd1b706bceca8ade4fed4fc6182fd7e,0x1d5309ea3a5a22ef7fb370a7792f9a6876b222cd8,0x76d075c0bb021b843027988fcc8198f04b0841ac,0x3868678b5e742daa030fc0fd9d849a84bf4034a80,0x58e52987832d29e6792530e58cf63902ec4a1ce21,0x41be1a35f47d277fc4c0059fad01c1fc,-0x79064f11e9f0d07185180fe07c34f1248eda05e8c0,-0x3b445845c786a8d4115a6110d5448ea0a641e0a8c,0x3044afd64bf8db2db39015fa6b14a6219e7b5aade,0x11e8079f790dae242f4599fdd1465a7e18,0x1da22c22e3c3546a08ad30886aa247505320f0546,0x42bafb45bbbf81db03582e14e90256d614,0x60e85aa6bd24dc9ff637504044607e0c,-0x5188f182cea30e0c85b95511a31b5ad6dbc15e1bff,0x72da46d68afa19373896dec7048284df671e4,-0x14b21aefe6ac2cdd764bbb1309fa61f86f287cbc7c,0x1aaf1c5e9694184777f981c05057dc07feee164f9e] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1,extra73_0a3c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,joint,cr,du,back,(P:ℚ),xr,sr] 29 0xb11458aefe253a959c783badec1196a62ffa8ca5e01691d [_L,_C,_e,_g,_c,_i,_h,_f,_k,_y,_D,qj,_r,qk,_K,_P,_A,ql,_t,qm,qn,qv,_9,_b,_d] [0x500aee6fa4d69f30b8a745558ddf27da07233077099d0,0x1b3e84e6aeb221984de29c0c039b91efcd647c,0x24507b75184387cf3b6d5ee74e573be92e0,0xa61a06b0fe68e7b59a76da45d1f6a987f89e0fe8a,0xb46ae6374cc1aa5c3862cbaa496342e182a4ee196,-0x16168c5128dd333002dc31dcb95fe6c34009958180,0x3da1b7ec871ff686d1cd5416af069f679b0f1db82,0xf60b3a621d999bcd9c1ad19ed62b481d5b2bfba47c,0xe90e651c99aad584309dc6f989d1c2e3967c79aa5c,0x5409b9c7799dd1b706bceca8ade4fed4fc6182fd7e,0x1d5309ea3a5a22ef7fb370a7792f9a6876b222cd8,0x76d075c0bb021b843027988fcc8198f04b0841ac,0x3868678b5e742daa030fc0fd9d849a84bf4034a80,0x58e52987832d29e6792530e58cf63902ec4a1ce21,0x41be1a35f47d277fc4c0059fad01c1fc,-0x79064f11e9f0d07185180fe07c34f1248eda05e8c0,-0x3b445845c786a8d4115a6110d5448ea0a641e0a8c,0x3044afd64bf8db2db39015fa6b14a6219e7b5aade,0x11e8079f790dae242f4599fdd1465a7e18,0x1da22c22e3c3546a08ad30886aa247505320f0546,0x42bafb45bbbf81db03582e14e90256d614,0x60e85aa6bd24dc9ff637504044607e0c,0x5188f182cea30e0c85b95511a31b5ad6dbc15e1bff,0x72da46d68afa19373896dec7048284df671e4,-0x14b21aefe6ac2cdd764bbb1309fa61f86f287cbc7c,0x1aaf1c5e9694184777f981c05057dc07feee164f9e] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1,extra73_0a4,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·rcases band.p512 heq with ⟨extra73_0a0c0,extra73_0a0c1,extra73_0a0c2,extra73_0a0c3,extra73_0a0c4⟩|⟨extra73_0a1c0,extra73_0a1c1,extra73_0a1c2,extra73_0a1c3⟩|⟨extra73_0a2c0,extra73_0a2c1⟩|⟨extra73_0a3c0,extra73_0a3c1,extra73_0a3c2⟩|extra73_0a4
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,cr,du,(P:ℚ),joint,back,xr,sr] 29 0x13fd8e4c8bf79e6c84e7911155 [_e,_g,_H,_c,_i,_h,_f,_k,_y,_D,_v,_u,fO,_A,qR,fP,fQ,j4,_n,_l,jq,on,_b,_d] [0x19c36dae1c58f0879b3288,0x1006f53783d99ddc922f,0x11a9e54730bd0d435ac0,0xc3db71ad278074d491a0,-0x22982304a7a6c56cd388,0x62df68192c3a6c5f140,0x116d8f96e6e1a23946e80,0x10fef9bc205b58a6fb000,0x83b577dd514004f430e8,0x2dbb54d214e2e79d681,0xbba789b9d35519e1f8,0x6f5bc7e88a94ae5fde0,-0x8b96168240996a6d2dc0,-0xc9b718fd47535762de80,0x4c3c0ff37dda9283ccc,0x64db8c7ea3a9abb16f40,62044842120000,37517356080000,0x5d8c65f86ca89d0230,0x2e070f0a81769120f080,0x32e452751cec02e4040,0x13dc8cc6ff5b072c7ea00,0xb5d411ce8cd9500,-0xe4409e14a1ad3af3bf40,0x1bc3cf5eaad14fd2c840] rfl (by decide +kernel) ⟨b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cc,du0,hpp,a2,band.mn,extra72a232x0,extra72a232x1,ri,b.n1,b.n3,extra73_0a0c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,joint,cr,du,back,(P:ℚ),xr,sr] 29 0x15e7297e4a46c55d7ba67602d1cf4bb85ee5861326dae44d [_L,_C,_e,_g,_c,_i,_h,_f,_k,_y,_D,qj,_r,qk,_K,_P,_A,ql,_t,qm,qn,_5,q0,_b,_d] [0x267fb33ca73604e2c8825d91b9f9eb88b4ad9fdef2880,0x2996b3f81a713682d66c816b74925091e8875c,0x71fc0ff6de151b4ae095bf566568e5db160,0x14b9fcf7b21cb92d7c5d4f2c9b18b6531d35865d0c,0x16871f8a2059b56b356150d72079451a1264c09152,-0x2c20d90087825f6b9771959bf07813f2f634414310,0x7b8a9e878ea3022612f355ae89c2c414a635cc6e6,0x1ec12919093ccc090529bb8957e5052a32f43c47254,0x1d1f2671fd2facc3c596407a1a4ae91a6f89df89b74,0xa7e53f9fd78f73858a24baab5893f883812b02949a,0x3a94ef89e8e3517cc4c1a8edd1a15fc019c08693a,0xed6613b9310b6ad3510c12507a76412e953fdf94,0x4a882845f1bb014532c35968081df503f820afb40,0xb1922108e9eda18e66a9625b8b73dc4b4260cf6ef,0xce5acd9495677d23863edabe8333754c,-0xf1fe4b94ca1f2c6cb484319048ab8adae640eac1c0,-0x7663e72b1ecc0af820ff093f7c92bc32a165163a8,0x607178033beca365d8ece770b1c00a7aeca1f2d42,0xc6a700f4cfbe751e20e62ae47c9ec5b0,0x3b31f3958f66057c107f849fbe495e1950b28b1d4,0x85da7977f2ee3458b9abba1fbe0f35a6fc,0x800b6e84d4a16077fc1c755943309efc,-0xa5c3878872199306780eb8f7c66430002dea70bd1f,0xe5b48dad15f4326e712dbd8e090509bece3c8,-0x2958a6c55bef3d2b1d7e7164ff08b12f6a7481a454,0x3569c72c040275f4ba1e2642c2e9f61f3bf233acea] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1,extra73_0a1c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,joint,cr,du,back,(P:ℚ),xr,sr] 29 0x15fbe1ef3b55088fdc7577d9f0c8183e5eeb43613e7ec44d [_L,_C,_e,_g,_c,_i,_h,_f,_k,_y,_D,qj,_r,qk,_K,_P,_A,ql,_t,qm,qn,qS,q0,_b,_d] [0x4ff0951ec3bc69a466860bcfab92f788c0283c0e3a480,0x2996b3f81a713682d66c816b74925091e8875c,0x71fc0ff6de151b4ae095bf566568e5db160,0x14b9fcf7b21cb92d7c5d4f2c9b18b6531d35865d0c,0x16871f8a2059b56b356150d72079451a1264c09152,-0x2c20d90087825f6b9771959bf07813f2f634414310,0x7b8a9e878ea3022612f355ae89c2c414a635cc6e6,0x1ec12919093ccc090529bb8957e5052a32f43c47254,0x1d1f2671fd2facc3c596407a1a4ae91a6f89df89b74,0xa7e53f9fd78f73858a24baab5893f883812b02949a,0x3a94ef89e8e3517cc4c1a8edd1a15fc019c08693a,0xed6613b9310b6ad3510c12507a76412e953fdf94,0x4a882845f1bb014532c35968081df503f820afb40,0xb1922108e9eda18e66a9625b8b73dc4b4260cf6ef,0xce5acd9495677d23863edabe8333754c,-0xf1fe4b94ca1f2c6cb484319048ab8adae640eac1c0,-0x7663e72b1ecc0af820ff093f7c92bc32a165163a8,0x607178033beca365d8ece770b1c00a7aeca1f2d42,0xc6a700f4cfbe751e20e62ae47c9ec5b0,0x3b31f3958f66057c107f849fbe495e1950b28b1d4,0x85da7977f2ee3458b9abba1fbe0f35a6fc,0x800b6e84d4a16077fc1c755943309efc,-0xa5c3878872199306780eb8f7c66430002dea70bd1f,0xe5b48dad15f4326e712dbd8e090509bece3c8,-0x2958a6c55bef3d2b1d7e7164ff08b12f6a7481a454,0x3569c72c040275f4ba1e2642c2e9f61f3bf233acea] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1,extra73_0a2c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,joint,cr,du,back,(P:ℚ),xr,sr] 29 0x16109a602c634bc23d4479b10fc0e4c45ef100af5622a44d [_L,_C,_e,_g,_c,_i,_h,_f,_k,_y,_D,qj,_r,qk,_K,_P,_A,ql,_t,qm,qn,qT,q0,_b,_d] [0x79617700e042ce660489ba0d9d2c0388cba2d83d82080,0x2996b3f81a713682d66c816b74925091e8875c,0x71fc0ff6de151b4ae095bf566568e5db160,0x14b9fcf7b21cb92d7c5d4f2c9b18b6531d35865d0c,0x16871f8a2059b56b356150d72079451a1264c09152,-0x2c20d90087825f6b9771959bf07813f2f634414310,0x7b8a9e878ea3022612f355ae89c2c414a635cc6e6,0x1ec12919093ccc090529bb8957e5052a32f43c47254,0x1d1f2671fd2facc3c596407a1a4ae91a6f89df89b74,0xa7e53f9fd78f73858a24baab5893f883812b02949a,0x3a94ef89e8e3517cc4c1a8edd1a15fc019c08693a,0xed6613b9310b6ad3510c12507a76412e953fdf94,0x4a882845f1bb014532c35968081df503f820afb40,0xb1922108e9eda18e66a9625b8b73dc4b4260cf6ef,0xce5acd9495677d23863edabe8333754c,-0xf1fe4b94ca1f2c6cb484319048ab8adae640eac1c0,-0x7663e72b1ecc0af820ff093f7c92bc32a165163a8,0x607178033beca365d8ece770b1c00a7aeca1f2d42,0xc6a700f4cfbe751e20e62ae47c9ec5b0,0x3b31f3958f66057c107f849fbe495e1950b28b1d4,0x85da7977f2ee3458b9abba1fbe0f35a6fc,0x800b6e84d4a16077fc1c755943309efc,-0xa5c3878872199306780eb8f7c66430002dea70bd1f,0xe5b48dad15f4326e712dbd8e090509bece3c8,-0x2958a6c55bef3d2b1d7e7164ff08b12f6a7481a454,0x3569c72c040275f4ba1e2642c2e9f61f3bf233acea] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1,extra73_0a3c0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,ix,joint,cr,du,back,(P:ℚ),xr,sr] 29 0x162552d11d718ef49e137b882eb9b14a5ef6bdfd6dc6844d [_L,_C,_e,_g,_c,_i,_h,_f,_k,_y,_D,qj,_r,qk,_K,_P,_A,ql,_t,qm,qn,qv,q0,_b,_d] [0xa2d258e2fcc93327a28d684b8ec50f88d71d746cc9c80,0x2996b3f81a713682d66c816b74925091e8875c,0x71fc0ff6de151b4ae095bf566568e5db160,0x14b9fcf7b21cb92d7c5d4f2c9b18b6531d35865d0c,0x16871f8a2059b56b356150d72079451a1264c09152,-0x2c20d90087825f6b9771959bf07813f2f634414310,0x7b8a9e878ea3022612f355ae89c2c414a635cc6e6,0x1ec12919093ccc090529bb8957e5052a32f43c47254,0x1d1f2671fd2facc3c596407a1a4ae91a6f89df89b74,0xa7e53f9fd78f73858a24baab5893f883812b02949a,0x3a94ef89e8e3517cc4c1a8edd1a15fc019c08693a,0xed6613b9310b6ad3510c12507a76412e953fdf94,0x4a882845f1bb014532c35968081df503f820afb40,0xb1922108e9eda18e66a9625b8b73dc4b4260cf6ef,0xce5acd9495677d23863edabe8333754c,-0xf1fe4b94ca1f2c6cb484319048ab8adae640eac1c0,-0x7663e72b1ecc0af820ff093f7c92bc32a165163a8,0x607178033beca365d8ece770b1c00a7aeca1f2d42,0xc6a700f4cfbe751e20e62ae47c9ec5b0,0x3b31f3958f66057c107f849fbe495e1950b28b1d4,0x85da7977f2ee3458b9abba1fbe0f35a6fc,0x800b6e84d4a16077fc1c755943309efc,0xa5c3878872199306780eb8f7c66430002dea70bd1f,0xe5b48dad15f4326e712dbd8e090509bece3c8,-0x2958a6c55bef3d2b1d7e7164ff08b12f6a7481a454,0x3569c72c040275f4ba1e2642c2e9f61f3bf233acea] rfl (by decide +kernel) ⟨gate.short41b,gate.cross15,b.p9,b.p11,b.p16,b.p17,b.dn,b.tn,b.ixn,b.r6,b.r7,band.cap,band.cc,p2,du0,hpp,a2,co_UnitE512new69,band.mn,extra72a232x0,extra72a232x1,extra73_0a4,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have hp2:128≤P:=by omega
-    have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh1
-    have p4:=prices ⟨6292,5756,-5553,1926,2648,-1078,-2722,69,880,0,100,434,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at p4
+    have fresh1:=sharedQuote29 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
+    have p4:=sharedQuote21 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
     rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-    ·have co_priceE256gapx67:=prices ⟨139334795,64661070,-100789928,33977441,25252598,-22847613,-33781746,-2704093,8341254,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,priceE256gapx67 (by omega)⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_priceE256gapx67
-     have co_cashE1024x68p5721477724:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_cashE1024x68p5721477724
+    ·have co_priceE256gapx67:=sharedQuote37 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,priceE256gapx67 (by omega)⟩⟩
+     have co_cashE1024x68p5721477724:=sharedQuote38 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
      have qfine512:=band.fine512 (by omega)
-     linarith only[gate.cross3,fit65.gap,b.n1,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,db0,hpp,fresh1,roof,co_priceE256gapx67,co_cashE1024x68p5721477724,band.mn,qfine512]
+     rcases band.p1024 heq with ⟨extra73_0a0c0,extra73_0a0c1,extra73_0a0c2,extra73_0a0c3,extra73_0a0c4⟩|extra73_0a1
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,ix,cr,db,(P:ℚ),dt,joint,back,xr,sr,(7 / 2),(x 12 / 2)] 31 0x7d576b45356038b57bf4e3576cacc26909 [_m,_n,_l,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_N,fR,fS,_Y,fT,fU,qd,_K,_5,jq,qL,_b,_d,_F,_G] [0x1bb02da4b6836d829bed88646c31a128,0xb381eb095836a71ea184790,0x7a89a58be3ee6d3395a8d94dc7c0,0x134a8b0977a7248a1872cf9d73fd4,0xb67497739b04ed6e205f64f0d299,0xb4c98b4d2bc7fec2398cb9837c88,0x87b8dcee36271fb8757a6eb1d5d8,-0x16993169a578ffd8473197306f910,0x21f0b1e6953ab27aa4c186433728,0x5a5641bcffdb18c64d08c294b7320,0x39e34a6c8ab1628026d26fddbd11c,0x1c3b4735842d1bb97fb3e08aa467,0x43dd231781009021cfb3e4d55c40,-0xb7a61ca5fa137a0c319dbc50d72e0,-0x87ba7e65abf1ec8527d513d57730,0x74e1cf891e394885c0a7e0,0x87b8dcee36271fb8757a6eb1d5d8,0x61bfc97f296060d5f5670,0x40b70712ddc9301c19000,0x43dd3f32d5f8f64293ea89eabb98,0x3d54009efc09bfd8e2df97e2e25c0,-0x440997533b9a8af6417d69fd8b988,0x861ebb661b79e2e580fa5267204a0,0x4d177a81ab9dd32466c4e30a,-0x16993169a578ffd8473197306f910,0x13c8c52e780b2c8accc92d2905928,-0x43dc6e771b138fdc3abd3758eaec,0x43dc6e771b138fdc3abd3758eaec] rfl (by decide +kernel) ⟨gate.cross3,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,db0,hpp,fresh1,roof,co_priceE256gapx67,co_cashE1024x68p5721477724,band.mn,dt0,extra73_0a0c0,extra73_0a0c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,ix,cr,db,(P:ℚ),dt,joint,back,xr,sr,(7 / 2),(x 12 / 2)] 31 0x142edaff526249df808d64f54faec17679725 [_m,_I,_n,_l,_e,_g,_j,_c,_i,_h,_f,_z,_Q,_N,fR,fS,_Y,fT,fU,qd,f4,qw,qL,_b,_d,_F,_G] [0x48299da755f305aab3ebc84c316fe98900,0x1bcc096f813a3b54f112efd800,0x28e2ab14a8067fe5ec950fec96e80,0x13bc5494fc544135d16f776394c8d80,0x3145e046582048a1f1f7621149194a0,0x1d605783ac8422e19a92a832e51b460,0x1d071f3ad0d61ec1f0b1be48a0a7a40,0x15cae61ac8e7e053b79d9660f43c080,-0x3a0e3e75a1ac3d83e1637c91414f480,0x56bbd64c94e5ac26e0aa0c104eafa0,0xe7e38da9209177d08149616c8717300,0x94b69b58bf97267c49d23c0a01ff680,0x4886b0b5b188ba60538bcc609a2680,0xae58e1a3722f92273c034decdd4b20,-0x1d738b4e1940505245351ca4b430e700,-0x16218cc0455b0265a2968cb909ed9b2,0x12d324a4c793951d75d867380,0x15cae61ac8e7e053b79d9660f43c080,0xb74c7179d5924a824e09700,0xa6c406c27c71da0791c9f00,0xb10c66022ad8132d14b465c84f6cd9,0xaccf099db65c20523b82884343ae4,0xaeed6133293e3a6f490dae3368bd8a7,0xc6a8dfdb1759da45ddeb431cd0,-0x3a0e3e75a1ac3d83e1637c91414f480,0x32b614cdf60f89cba8dc414cb4538c0,-0xae5730d6473f029dbcecb307a1e040,0xae5730d6473f029dbcecb307a1e040] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.un,b.ixn,b.r6,band.cc,db0,hpp,fresh1,roof,co_priceE256gapx67,co_cashE1024x68p5721477724,band.mn,qfine512,extra73_0a1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·unfold terminalSmall.Predicate33 at a0
      unfold terminalSmall.Predicate35 at a1
-     have co_priceE256gapx67:=prices ⟨139334795,64661070,-100789928,33977441,25252598,-22847613,-33781746,-2704093,8341254,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,priceE256gapx67 (by omega)⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_priceE256gapx67
-     have co_cashE1024x68p5721477724:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
-     norm_num[Line53.total,Line53.offset] at co_cashE1024x68p5721477724
+     have co_priceE256gapx67:=sharedQuote37 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,priceE256gapx67 (by omega)⟩⟩
+     have co_cashE1024x68p5721477724:=sharedQuote38 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
      have qfine512:=band.fine512 (by omega)
-     linarith only[b.tn,gate.cross3,fit65.gap,b.n1,b.n3,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.r6,b.r7,band.cc,du0,ix0,hpp,fresh1,a2,co_priceE256gapx67,co_cashE1024x68p5721477724,band.mn,qfine512]
+     rcases band.p1024 heq with ⟨extra73_0a0c0,extra73_0a0c1,extra73_0a0c2,extra73_0a0c3,extra73_0a0c4⟩|extra73_0a1
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,ix,cr,du,(P:ℚ),joint,back,xr,sr] 29 0x8714483a67192f1d38fed8b4d7b8d [_h,_m,_I,_n,_l,_e,_g,_c,_i,_f,_y,_D,_v,_u,qc,fV,fW,_A,fX,qR,_5,jq,qL,_b,_d] [0x1b12840e8d4ad50a07da7d4f0e8,0xabd7aa62383925da2928d900,0xa1971801ebf93f8440,0x3d17ddef79dc3c85b96060,0x807d37beca983fa63b6efa0,0x139276798e4a55a9ccbc2c28,0x96c6f7427b1d185cf7f58ab,0x8c85cf9ed2fe6e1fdb84dd0,-0x1132e941dd680ab60cd11268,0x2e3a67d78bcfd243a3f4828,0xbd89a8281e9cb07ecbfac1c0,0x16abbc441bd7b3ae45b0fdd,0x5dd0b1fcf7c30dee9f8938,0x465d12168ae5967ebbb9138,-0x5d601bbb2f672031bfbcafc0,-0x4182827b5af4b1c730e50618,-0x2ee9ac8190bbe57f9bf6430,0x7a8f051de60a7fea0,0x261cc84ec4a73da8f0cfbec,0x43dbabd121d04040,0x1774d640c85df2bfcdfb218,-0x46fef582595ebc766949e348,0x8ca24881b23ea34965ce3880,0x50d5fb22235b96fe1f4,-0x1019772be680c18c40f276c0,0x1456f6efd023db72e6b56e70] rfl (by decide +kernel) ⟨b.tn,gate.cross3,fit65.gap,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.r6,b.r7,band.cc,du0,ix0,hpp,fresh1,a2,co_cashE1024x68p5721477724,band.mn,extra73_0a0c0,extra73_0a0c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,ix,cr,du,(P:ℚ),joint,back,xr,sr] 29 0x95fdf4da6651467242249299648d5 [_h,_m,_n,_l,_e,_g,_c,_f,_y,_D,_v,_u,qc,fV,fW,_A,fX,qR,f4,j4,_j,qw,qL,_b,_d] [0x21bae642f7c3be74b73d3e206d0,0xdd97a3e54a4b5f3b310a4a00,0xfb17a8e430e6d02480,0x8a3b5abcc3f2dd087c29e00,0x1648d1e0b9ef8a04c647e040,0xd25b5ec20ee24b682098256,0x1af63dea38372956a9f0ed40,-0x21c07bf454c4640fd89d5f50,0xf53a3bf3079f77b22617bf00,0xf0fcbece4968cc1fc1548a,0x1a3895fde2791daeda92bb0,0x5afc55ac4939876d2a8eb20,-0x78cd6ab92866c8b3ab675900,-0x4d075b0466a4dc74fc9c30d0,-0x405a2feed2d24f05b72ad36,0xa5b70b3c5f6ab3380,0x162c1af054005adc1fdf438,0x4dba19a8efb97d00,0x202d17f769692782db9569b,0x5af1d3926eea44186f166c,0x412a8654c640408ea39a0,0x128876803d825cc28d9b4f80,0x5bb63697dd98abb3aaaae3c5,0x6893858a1152660e9a0,-0x1cd5dfd4ba4dae7f0fa1dc40,0x1a53539a644788b54557ec40] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n1,b.n3,b.p9,b.p11,b.p16,b.dn,b.r6,b.r7,band.cc,du0,ix0,hpp,fresh1,a2,co_cashE1024x68p5721477724,band.mn,qfine512,ri,b.p13,extra73_0a1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have fine2048:=band.fine2048 (by omega)
     have hp2:128≤P:=by omega
-    have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh1
+    have fresh1:=sharedQuote29 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
     have qfine2048:=band.fine2048 (by omega)
     have extra71x0:=prices ⟨10897593541,10688242529,-9743450159,3496721552,4697488593,-8194209745,-4877720829,172668659,1562201826,120,139567346,200,668662,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x233p0r15 (by omega)⟩⟩
-    norm_num[Line53.total,Line53.offset] at extra71x0
-    linarith only[gate.cross15,fit65.range,fit65.spread,fit65.volume,b.p9,b.p11,b.p13,b.p14,b.p16,b.bn,b.dn,b.tn,b.r6,b.r7,band.cc,p2,du0,ix0,hpp,band.mn,qfine2048,extra71x0]
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,back,db,dt,ix,cr,du,joint,(P:ℚ),xr,sr] 29 0x56722607a8c82a768c0d7ba9f11e265a809 [_C,qG,qH,j9,_e,_g,_j,_H,_c,_h,_f,_k,_p,_M,_r,oo,_K,_N,ye,_t,op,oq,or,_b,_d] [0x9358d4f4c955ce0b1630ea4505832a00,0x977417ed9dd13f94880,0x52cc3d4f1cffcc4853d37e00,0x60b40ba5cc7c3cd4dfdfc1191da0,0x265c380a3aacfdfbfe83d0652680,0x8a481e88aab8d64bcdfd93be5ec00,0xf4cb080ee26a0b6de22754b8fd800,0xa235bd6ff7234ed232cfdf759d600,0x7367d57b6f7118bcf9802c89eef8c9,-0x13ae60907a6fcd5aaa1476a0702c00,0x496d203b60de2600c3d4400,0x90fd33c48800151af09c920950d400,0x8dd5af528e1e79d6f96e5392735400,0xe682dd4a777b5f773ba2d562a980,0xc7a49a626b3f25ef0375ff55ae00,0x36ae9ddf602ae11fe9cc3f973f900,0xc69c7e0c3d28e800,-0x47b4b8d473f9fd154132b487bd9200,-0x2cb56347c18aa92561dc5546288800,-0x763e4ec0d1f31823a003b584adac80,0x3b1f276068f98c11d001dac256d640,0x233c42257b3f3c1449d6e,0x25959be3b6a9d9af3db200,0x40085e60e7bbd19b8f76c6d80,-0x84bf483cc29f28a5d68a412c5e1ac9,0xf4cb080ee26a0b6de22754b8fd800] rfl (by decide +kernel) ⟨gate.cross15,fit65.range,fit65.spread,fit65.volume,b.p9,b.p11,b.p13,b.p14,b.p16,b.bn,b.dn,b.tn,b.r6,b.r7,band.cc,p2,du0,ix0,hpp,band.mn,qfine2048,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
   intro j l g jn jt jo ln lm gn gm failure
   refine ⟨?_,?_⟩
   ·have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
    rcases levels with heq|heq|heq|heq|heq|heq
    ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
-    have fixed0:=prices ⟨48819126,46734500,-44578460,18874260,18147647,-36484871,-21415515,1500000,5669098,50,334244,100,93800,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_0_63⟩⟩
-    norm_num[Line53.total,Line53.offset] at fixed0
-    have fixed1:=prices ⟨32504625,30918210,-29340872,11730924,12382566,-24112891,-14303552,960668,4494213,30049828,283687,100,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_1_63⟩⟩
-    norm_num[Line53.total,Line53.offset] at fixed1
-    have p4:=prices ⟨56186,56186,-61019,24901,25701,-9890,-29787,0,8972,0,1000,3708,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,rE64y62⟩⟩
-    norm_num[Line53.total,Line53.offset] at p4
-    have locpi0:=prices ⟨1947423700,1649501500,-1548511500,554389700,725473000,1669505200,-770690900,0,261579000,5000,23285600,172056500,5000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cLocalE64At64x65_0⟩⟩
-    norm_num[Line53.total,Line53.offset] at locpi0
+    have fixed0:=sharedQuote14 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_0_63⟩⟩
+    have fixed1:=sharedQuote12 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,pointE64_1_63⟩⟩
+    have p4:=sharedQuote13 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,rE64y62⟩⟩
+    have locpi0:=sharedQuote15 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cLocalE64At64x65_0⟩⟩
     rcases band.layer64 heq with layer|layer|layer
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have aff68_1:=prices ⟨466400316,20939660,-568547085,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_1
-      have extra71x0:=prices ⟨3000,3000,-19999997000,-8965517041,20000000200,20000000000,-8965517241,4991263100,6896551724,20000000120,2686476449,2234468648,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
-
-      have extra72a289x0:=prices ⟨29390421146,19190668623,-39999997000,9725053443,21826077528,40000000000,-19665364903,0,7779599235,40000000120,1082742658,1727459808,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x289tr2⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a289x0
+     ·have aff68_0:=sharedQuote40 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
+      have aff68_1:=sharedQuote16 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
+      have extra71x0:=sharedQuote41 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
+      have extra72a289x0:=sharedQuote42 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x289tr2⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,u0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.ixn,b.r6,band.cap,band.cc,mn,jn,ln,gm,failure,locpi0,layer,roof,aff68_0,aff68_1,extra72a289x0]
+      rcases band.low6471 heq with extra73_0a0|extra73_0a1|⟨extra73_0a2c0,extra73_0a2c1⟩
+      ·linarith only[layer,extra73_0a0]
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,db,ix,cr,j,l,g,back,dt,joint,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 34 0x28f95ea20ec1b2520902bb35cae96fabe753271068186be141 [_m,qx,_e,_g,_j,_c,_i,_k,_y,_v,_E,_x,_s,_V,fY,fZ,qb,g0,g1,g2,_h,_l,g3,g4,g5,_b,_d,_Z,_0] [0x2c3bf730aeef6f84e8f85b9351b4b303d41f31fc4189bd0,0x42c141c7b3858409cb6791ea1262c29cd37a00,0x11bef7f861a9f7b5f3ed78b530918a0014aff505395f0,0x3eccdc91f1529a6c632587b1bda7f9de14831038da03,0x425eb3ba710b42c47c0d3737fc10af58edd2a815a74e,0x349f00a03009e86316617fe5a756190c2e8629488cbc,-0x84bd6774e2168588f81a6e6ff8215eb1dba5502b4e9c,0x7bd735de5cfeb883adc4b05e815cd95fd76dadba5a1,0x319fc26fe7bfe9e5ced96bde514f45c5aa686f967ecc,0xa03ccda964193a4bc371dd14a1968b4b5a3e4dc583c,0x1a5088b04a5b9a85de17f7a451367d94e91d187c62e4,0x1a50a01c5eb98070549f740aef6c90b25366aa504a28,0x3f65ab958104ca1b50898441f152f4b3300916bf09028,0xc3163c701863b65f102d22fd30dc9df2733fa4467de0,0x2237c79d1386cce3a04c56d6dc0fcd604d925aeb9ed00,0x7a5488b7d20d344a14161eebee7cbd8edda033d,0x45f1ab2195fb31963ea6cae41276124038cee,0x32fe5d12c62299230e337d2ca3c403f84a01cc22ed231,0x349f00a03009e86316617fe5a756190c2e8629488cbc,0x4b701d400cb363733c568e2776f1cbb533cc,0x128d9bb8fc0cb2c75a26a8effbf1c7b9df20,0x1147015d526ddf04125ab4c0bbb19fa771e6361ba2770,0x5d83ed727dc9556afeb64c0716a8206a4e488801dec,0x6e283e0b01f651c30dd81b411d6b7c4d622b0,0x64ab02a789e3c00bc4c7d97a9091b6edcd00e18f51f2,0x1915a889f768bc743213352cf4c456a8e13f6,-0x84bd6774e2168588f81a6e6ff8215eb1dba5502b4e9c,0x61548132084af0e5677e634f9c67e5b0e3ae13843dd2,-0x1a4f80501804f4318b30bff2d3ab0c86174314a4465e,0x1a4f80501804f4318b30bff2d3ab0c86174314a4465e] rfl (by decide +kernel) ⟨gate.cross3,u0,b.p9,b.p11,b.p13,b.p16,b.p17,b.ixn,b.r6,band.cc,mn,jn,ln,gm,failure,locpi0,layer,roof,aff68_0,extra72a289x0,mv.un,b.n3,fixed1,extra73_0a1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,db,ix,cr,j,l,g,back,dt,joint,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 34 0xa3e389ae336ce43891b0d71ecdc552286ef1eef3c71ed293191 [_m,qx,_e,_g,_j,_c,_i,_k,_y,_v,_E,_x,_s,_V,fY,fZ,qb,g0,g1,g2,_h,_l,g3,g6,g5,_b,_d,_Z,_0] [0xa93840aea3cba87abceb9c41417da06955a596a6697ec6c0,0x10b05071ece1610272d9e47a8498b0a734de8000,0x46fbdfe186a7ded7cfb5e2d4c246280052bfd414e57c00,0xfb337247c54a69b18c961ec6f69fe778520c40e3680c0,0x1097acee9c42d0b11f034dcdff042bd63b74aa0569d380,0xd27c0280c027a18c5985ff969d586430ba18a52232f00,-0x212f59dd3885a1623e069b9bfe0857ac76e9540ad3a700,0x1ef5cd77973fae20eb712c17a0573657f5db6b6e96840,0xc67f09bf9effa7973b65af79453d1716a9a1be59fb300,0x280f336a59064e92f0dc77452865a2d2d68f937160f00,0x694222c1296e6a17785fde9144d9f653a47461f18b900,0x694280717ae601c1527dd02bbdb242c94d9aa94128a00,0xfd96ae560413286d42261107c54bd2ccc0245afc240a00,0x30c58f1c0618ed97c40b48bf4c37277c9ccfe9119f7800,0x88df1e744e1b338e81315b5b703f358136496bae7b4000,0x1e95222df4834d12850587bafb9f2f63b7680cf40,0x117c6ac8657ecc658fa9b2b9049d84900e33b80,0xcc2bc9cc6c4f566c3eb0589f4c5858bc9eedb0fc7c3539,0xd27c0280c027a18c5985ff969d586430ba18a52232f00,0x12dc0750032cd8dccf15a389ddbc72ed4cf300,0x4a366ee3f032cb1d689aa3bfefc71ee77c800,0x451c057549b77c10496ad302eec67e9dc798d86e89dc00,0x1760fb5c9f72555abfad9301c5aa081a9392220077b00,0x1b8a0f82c07d9470c37606d0475adf13588ac00,0x32558153c4f1e005e263ecbd4848db76e68070c7a8f9,0x6456a227dda2f1d0c84cd4b3d3115aa384fd80,-0x212f59dd3885a1623e069b9bfe0857ac76e9540ad3a700,0x1855204c8212bc3959df98d3e719f96c38eb84e10f7480,-0x693e01406013d0c62cc2ffcb4eac32185d0c529119780,0x693e01406013d0c62cc2ffcb4eac32185d0c529119780] rfl (by decide +kernel) ⟨gate.cross3,u0,b.p9,b.p11,b.p13,b.p16,b.p17,b.ixn,b.r6,band.cc,mn,jn,ln,gm,failure,locpi0,layer,roof,aff68_0,extra72a289x0,mv.un,b.n3,fixed1,extra73_0a2c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have aff68_1:=prices ⟨466400316,20939660,-568547085,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_1
-      have extra71x0:=prices ⟨3000,3000,-19999997000,-8965517041,20000000200,20000000000,-8965517241,4991263100,6896551724,20000000120,2686476449,2234468648,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
-
-      have extra72a299x0:=prices ⟨29390421146,19190668623,-39999997000,9725053443,21826077528,40000000000,-19665364903,0,7779599235,40000000120,1082742658,1727459808,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x289tr2⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a299x0
+      have aff68_0:=sharedQuote40 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
+      have aff68_1:=sharedQuote16 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
+      have extra71x0:=sharedQuote41 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
+      have extra72a299x0:=sharedQuote42 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x289tr2⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,u0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.dn,b.ixn,b.r6,b.r7,band.cap,band.cc,jn,ln,gm,failure,locpi0,layer,a2,aff68_0,aff68_1,extra72a299x0]
-    ·left;linarith only[b.n0,b.p9,b.p13,b.p16,b.op1,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,fit65.volume,mn,band.cap,band.cc,p2,jt,jo,lm,gn,gm,failure,fixed0,layer]
+      rcases band.low6471 heq with extra73_0a0|extra73_0a1|⟨extra73_0a2c0,extra73_0a2c1⟩
+      ·linarith only[layer,extra73_0a0]
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,dt,du,db,ix,cr,j,l,g,back,joint,(P:ℚ),xr,sr] 32 0x8823ad8ddb0ff4bad4aeba6b824d06d31e7ea538b [_h,_m,jr,_n,_e,_S,_g,_T,_c,_i,_p,_M,_r,_s,_O,jb,jc,qb,_J,g7,g8,_f,_l,g9,g4,jd,_b,_d] [0x99d7e87ffd59ae58d5d51b9935a205b8213ee0,0x142270a0f1b95c5abf047cbc2704247cad80,0x9bdb776fde92e70a26aad958e14000,0x48183a43716b84a7239f107d9630c857f5f0,0x4d04219b2ef6ac614dbd5c9fcb5d107b0288,0x7e98c59ed76869a7da4c9c08c7b655ab254,0x4aaaa77077ba171769051a9001814378680,0x711117a61937580c3c50a82958e2e4320a0,0x4aaaa77077ba171769051a9001814378680,-0xd8cde7a872fea66d14c0d8ecacd8c8d71e0,0x3374128b8c821727b517ce15fb8f3c86eb0,0x8712dad8f7fc176dad72c518bc11a00f7c,0x95447a3bf7009ab63e0776604ecff8cf60,0x4aa12cb235bf63c7e584180544667fa2480,0xa76da1626f5d6dc8c4929774d22703307240,0x19c2147c54450d3c030be9ca83bb7bdcaba0,0x521c35e260851f1cb5119afeafbedd25c700,0x15c2c78e89208053fc02aa3d5276fe7,0x13a473e759544db1a2049c49ebf2618c5c30,0x3ca3d1a85c583eda0933081720047d143f0,0x194dbfb16190a4c36e2b0443cfe3c,0x13c1426a5558e2797233eb9e07484,0x4e7854d2ff84085b871f5f8f6db8a02aadf0,0x21b149e0ee03f53997be56d4fd8cce7a9290,0xac258d5262caa5acd6ede02d1eb00,0x571bf563e3dd621bf98c839e2fa83aa968a0,0x443f054cec0ece3ebca7f49cfb4a,-0xbcd110bd34ae896ae91f72ba9e11ca303c0,0x13ee161d44b3fb4ab10afe081471fd64db60] rfl (by decide +kernel) ⟨b.tn,gate.cross3,u0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r6,b.r7,band.cc,jn,ln,gm,failure,layer,a2,aff68_0,aff68_1,mv.un,b.n3,fixed1,extra73_0a1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,dt,du,db,ix,cr,j,l,g,back,joint,(P:ℚ),xr,sr] 32 0x22073d74f9217a0b8f729c71dcf8057dfa18896c79 [_h,_m,jr,_n,_e,_S,_g,_T,_c,_i,_p,_M,_r,_s,_O,jb,jc,qb,_J,g7,g8,_f,_l,g9,g6,jd,_b,_d] [0x1fc8757036fe92f0d073e14f4d013beecbaa740,0x5089c283c6e5716afc11f2f09c1091f2b600,0x26f6dddbf7a4b9c289aab6563850000,0x12060e90dc5ae129c8e7c41f658c3215fd7c0,0x13410866cbbdab18536f5727f2d7441ec0a20,0x1fa63167b5da1a69f693270231ed956ac950,0x12aaa9dc1dee85c5da4146a4006050de1a00,0x1c4445e9864dd6030f142a0a5638b90c8280,0x12aaa9dc1dee85c5da4146a4006050de1a00,-0x363379ea1cbfa99b4530363b2b363235c780,0xcdd04a2e32085c9ed45f3857ee3cf21bac0,0x21c4b6b63dff05db6b5cb1462f046803df0,0x25511e8efdc026ad8f81dd9813b3fe33d80,0x12a84b2c8d6fd8f1f961060151199fe89200,0x29db68589bd75b723124a5dd3489c0cc1c900,0x670851f1511434f00c2fa72a0eedef72ae80,0x14870d78982147c72d4466bfabefb74971c00,0x570b1e3a2482014ff00aa8f549dbf9c,0x514aaf48847021d767ded544a146c806bc05,0xf28f46a17160fb6824cc205c8011f450fc0,0x6536fec58642930db8ac110f3f8f0,0x4f0509a9556389e5c8cfae781d210,0x139e1534bfe10216e1c7d7e3db6e280aab7c0,0x86c52783b80fd4e65ef95b53f63339ea4a40,0x2b09635498b2a96b35bb780b47ac00,0x2b8dfab1f1eeb10dfcc641cf17d41d54b45,0x110fc1533b03b38faf29fd273ed28,-0x2f34442f4d2ba25aba47dcaea784728c0f00,0x4fb8587512cfed2ac42bf82051c7f5936d80] rfl (by decide +kernel) ⟨b.tn,gate.cross3,u0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r6,b.r7,band.cc,jn,ln,gm,failure,layer,a2,aff68_0,aff68_1,mv.un,b.n3,fixed1,extra73_0a2c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+    ·left;apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,((1000000 * x 1 + 2387812 * x 4 + 1193814 * x 5 - 1107063 * x 6 - 79247 * z) / 1000000),du,sl,dt,ix,joint,cr,db,back,(P:ℚ),xr,sr,j,l,g] 34 0x7e06a82dd16e6ef2d359c31a9dbbd5a1df5885 [_o,_e,_j,_c,jF,_f,_k,j5,qK,_3,qp,q8,j9,_E,qF,qe,ot,ou,ov,ga,ow,ox,oy,oz,qs,oA,jG,_b,_d] [0x1424d65eeec2a1882544fc6727c73dd1f1cec,0x53c839061cb45f8b0b375598af8ccea8,0x99b39695d2e37874eea317996009eb6d,0x13fc16d43065ff5213b81b579bd883794,-0x1b7c536c79d1af86e03f0115cbc9d37f8,0x34b05a0df87562ad6c9b4f485dccacf00,0x2fa5cf3beb2d08d82f1b86f0881486d5c,0x1b5794812cae44124f51ef3612ebcb24,0x4a203804b900eabc112802a8936e364,0x1b5794812cae44124f51ef3612ebcb24,0x1880faed6aa99c5218478f43eb0aba638,0x5c73393903225a62d7dbeddc92fed37,0x1898b9a2b1b89cb3c98021a6e731dce4,0x4fc36b3e5b2b2bf4dab62db2cb5c6de,0x1474b75822f44eac1b621950f3b51861,0x879f88dbb0ab9c2d743106fb67a8,0x3adbe45dc8335f079b2b36c4771352e2,0x20396df7fd5466496417870,0x99b6ff402d4986ff45a6808283d6c68,0x3a2efd28c2f04038bd13b1caf4d99e44,0x58f22477d578c86df569b391bff25d4e0,0xc81d653363dc1ac153eaeeb19ffe5e818,0x5490e6adda2b248fd1db976de23241118,0x14c7102d613d3aa26e5399b7fc4b,0x2b6640464d03b718c90572dfcf4,0x4e4c4c9417d413b10e198ea745973289b,0x1930e9a0a3a8c8f1077d2ba25,-0x373f8fdc0e2d869581a8ff7e5c5c,-0x16dfb09df87f12252a76fac680707a14c,0x1880faed6aa99c5218478f43eb0aba638] rfl (by decide +kernel) ⟨b.n0,b.p9,b.p13,b.p16,b.op1,b.un,b.sn,b.ht,b.ha,b.r0,b.r6,b.r7,fit65.volume,mn,band.cap,band.cc,p2,jt,jo,lm,gn,gm,failure,fixed0,layer,qNeg,(div_mul_cancel₀ (1000000 * x 1 + 2387812 * x 4 + 1193814 * x 5 - 1107063 * x 6 - 79247 * z) (by decide : (1000000:ℚ) ≠ 0)),(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
+     ·have aff68_0:=sharedQuote40 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
       rcases band.envelope64 heq with new0|⟨new0,new1⟩|⟨new0,new1⟩|new0
-      ·have extra72a305x0:=prices ⟨29390421146,19190668623,-39999997000,9725053443,21826077528,40000000000,-19665364903,0,7779599235,40000000120,1082742658,1727459808,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x289tr2⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra72a305x0
+      ·have extra72a305x0:=sharedQuote42 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x289tr2⟩⟩
        right;right;right
-       linarith only[b.tn,gate.cross3,fit65.den,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,mn,jn,gm,failure,fixed1,layer,roof,aff68_0,new0,extra72a305x0]
-      ·have credit:=prices ⟨3513088182,2733838471,-3104216793,1027564562,1502657452,-2465063723,-1535236198,0,540250782,3544084980,57498643,92801385,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,betterE64x72⟩⟩
-       norm_num[Line53.total,Line53.offset] at credit
+       have freshOffer73x11:=sharedQuote16 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,ix,cr,j,g,back,dt,du,l,joint,(7 / 2),(x 12 / 2),(P:ℚ),xr,sr] 34 0x1b545c311db8f81f045786d77edd267 [_m,qB,_n,_l,_e,_g,_j,_c,_i,_h,oB,_z,_Q,_E,_B,oC,oD,gb,_Y,oE,gc,oF,qz,oG,oH,_b,_F,_G,_d] [0x1ce85a8082b93cf86064a966c7e4,0x4a0edca075c440a69c6,0x132974854976b1a16bb9a156,0x14b12c164c7b3d4a6aa72de86e,0x732f020dca0994a28ef0173b8,0x26e578fdadac1cfa1c126ee70,0x21107e59b3cf1467fc9cdc680,0x20ee1b8dee33090b148c8ff00,-0x52e8284035092b43bd205c480,0x683d80b7bf01f8f9abaf7660,0xdeed77ece3e515b9e8724e5f0,0x86395c666b58139e1f351bc0,0x63f419648dac4471512798b0,0x1077c583cdad7c2c3d1e7af80,0x10780a6a9e24f90ac02f8e180,0x2636cec945c8f7c9a3f2d08620,0x111973e452d559aa9d87ff7700,0x54757a7b5110bf9104d7,0x20599cf2f6ac4b4a432ce9fa0,0x20ee1b8dee33090b148c8ff00,0x55caf9ffa998c5a460,0x7daf1d15ef92b82908b5bf280,0x46c514b4dcce6bacd3cef880,0x499288928d09915add45815a0,0x665abee9c6af9f9320,0xff95b5e5f2975ecca,-0x52e8284035092b43bd205c480,-0x10770dc6f71984858a4647f80,0x10770dc6f71984858a4647f80,0x4383744e0a4513e0497c0bbc0] rfl (by decide +kernel) ⟨gate.cross3,fit65.den,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,band.cc,mn,jn,gm,failure,layer,roof,aff68_0,new0,u0,ln,freshOffer73x11,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·have credit:=sharedQuote43 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,betterE64x72⟩⟩
        right;right;right
-       linarith only[gate.cross15,u0,b.n1,b.p9,b.p13,b.p16,b.ht,b.ixn,b.r0,b.r4,b.r6,band.cc,mn,jn,ln,gn,gm,failure,fixed1,roof,aff68_0,new0,new1,credit]
-      ·have credit:=prices ⟨3513088182,2733838471,-3104216793,1027564562,1502657452,-2465063723,-1535236198,0,540250782,3544084980,57498643,92801385,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,betterE64x72⟩⟩
-       norm_num[Line53.total,Line53.offset] at credit
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,db,dt,ix,cr,j,l,g,back,joint,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 34 0x6f7511213e4ef838b38f6729c4f5b811ce5646bc9c77 [_C,qx,_n,_e,_j,_c,gd,_B,_q,ge,_p,_r,_E,_s,_O,q2,_U,gf,gg,q3,gh,gi,oJ,gj,gk,_b,_d,_Z,_0] [0x5117ed21e3fe2f7ae5165a66905622e62b3fe027fa,0x6cba037c225623abd246d7830f200,0x2102381eb5b33b61c6e8588feb35309496d000,0x40d579f4952bb4d8ec105e16bbbb4bcf60,0xb89eb3ada1c52838f57abf4e9869ec3432e638,0xe5b2a5e3ae2cc0e23434ceeff1bcebe827b640,-0x1b8b11ff5783cc758d7c8a4c236d4931c43f680,0x586acb6220ca36345728ebc02f8c4a00,0x3cc0bb5203f29b84334fba93089d6c8b8a02a20,0xdc588ffabc1e63ac6be452611b6a498e21fb40,0x4a9e4177db2d9aeacc3998b353df8b92d16a40,0x1a5fcf42394200ced4727aba48a2f4e6838808,0x4d8a35f9c7d471f54c93a1fb8822dcbb7afb40,0x4d8a37db8a4d5a79215b602b63d6be2305a2c0,0xb2e4fe50e2d09b89fe98c2a717d29f0e9b27ca0,0x1834d6328b0cc7901fd237be43b6e12eec10f80,0x3a76537738c05082fe9813f70ca5b774f205040,0x8df22fb6584bd6acd4eea694af8339dd0fe4440,0x180f0843e425120971b7580a1d5c538334,0x852b8cd961345de0312a83dee300,0xe5b2a5e3ae2cc0e23434ceeff1bcebe827b640,0x645241c6aba701000788fdef100,0x2154f0bbe94c0beb3fdd7995210875cb9c,0x7f2abdabcce8337d78ad29e9c99e19862c037,0x9a1be9f87ef29d875b1692d7fdb7300,0x49f2e95987314c4083844a73118a958,-0x1b8b11ff5783cc758d7c8a4c236d4931c43f680,0x126f6d172974bfe97381deb146f49d520f36580,-0x72d952f1d71660711a1a6777f8de75f413db20,0x72d952f1d71660711a1a6777f8de75f413db20] rfl (by decide +kernel) ⟨gate.cross15,u0,b.n1,b.p9,b.p13,b.p16,b.ht,b.ixn,b.r0,b.r4,b.r6,band.cc,mn,jn,ln,gn,gm,failure,fixed1,roof,aff68_0,new0,new1,credit,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·have credit:=sharedQuote43 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,betterE64x72⟩⟩
        right;right;right
-       linarith only[gate.cross15,u0,b.n1,b.p9,b.p13,b.p16,b.ht,b.ixn,b.r0,b.r4,b.r6,band.cc,mn,jn,ln,gn,gm,failure,fixed1,roof,aff68_0,new0,new1,credit]
-      ·have extra72a314x0:=prices ⟨8298956808,9790651988,-15352404537,3747763439,3928440730,-6430703689,-4551190569,0,1426177371,8893077176,139567346,470900256,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra72a314x0
-       have extra72a314x1:=prices ⟨3000,3000,-19999997000,-8965517041,20000000200,20000000000,-8965517241,4991263100,6896551724,20000000120,2686476449,2234468648,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra72a314x1
-       have extra72a314x2:=prices ⟨48819126,46734500,-44578460,18874260,18147647,-36484871,-21415515,1500000,5669098,50,334244,100,93800,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pointE64_0_63⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra72a314x2
-       left
-       linarith only[b.tn,gate.crossFour68,b.p9,b.p11,b.p13,b.p15,b.p16,b.dn,b.un,b.sn,b.ha,b.hm,b.r3,band.cc,mn,jn,jo,ln,lm,gn,failure,layer,roof,new0,extra72a314x0,extra72a314x1,extra72a314x2]
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,db,dt,ix,cr,j,l,g,back,joint,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 34 0x1da329d1e5a9dac0c40dec85ac13070eadca7751d67a7 [_C,qx,_n,_e,_j,_c,gd,_B,_q,ge,_p,_r,_E,_s,_O,q2,_U,gf,gg,q3,gh,gl,oK,gj,gk,_b,_d,_Z,_0] [0x167d6b88dc74a67d2ceb49ca0cf414851b111515400,0x1ce168ecf91ee179a3dad13ed00480,0x8c496e828439bc5f8d5b7863a7a20e7780f400,0x1138b464f79f9c099eb458fe09ddc023158,0x310a27ba1ef85eaf21349ad0e07c22bddd8526e,0x3d0374107a43e33c15de06f7bc362ea9aa8c690,-0x750f0c7d33f024f399514bc396907713820d7a0,0x177c5e0610b5b665e726de9f0ca143a80,0x102331c1c90c714f1da12d8f0e49d0d510a8b308,0x3a87863e99f81279cca8a5e1cb483b89c106bd0,0x13d20963d6381d265e3f4c8fa2476112ffa0390,0x701730d97358836f06e68997b4b490d3af0222,0x1498b65659146e4528573706d02942a1ccaabd0,0x1498b6d650bc8c082cdc458b86850a814d7f3b0,0x2f84d38d7c3f6950a7a093b46253f23fe13691a8,0x66e08e56cef65024873d6ce89fc93d076b481e0,0xf876e2bab131562cba0654d9f5c04bb10495510,0x25b454ac6f742505e88f643f7e9edb5eb838a210,0x663fe320899d8ca8234b362afcc862ed9d,0x235f9169bdd1e8ef8d0f4b07344c0,0x3d0374107a43e33c15de06f7bc362ea9aa8c690,0x1aa5d978c5985c44020063738040,0x76283a0ae6bd65a9eb56f4514ae091b9c77730,0x21e943a547b5631064727193ad3b3a01a55640,0x28ef6a2601b871d7f431ff015f64a8c0,0x13a485fbc7e9184122ef23c690a8cfb6,-0x750f0c7d33f024f399514bc396907713820d7a0,0x4e598fa270302fa02ae7f2716d8f9c9cc0a6f60,-0x1e81ba083d21f19e0aef037bde1b1754d546348,0x1e81ba083d21f19e0aef037bde1b1754d546348] rfl (by decide +kernel) ⟨gate.cross15,u0,b.n1,b.p9,b.p13,b.p16,b.ht,b.ixn,b.r0,b.r4,b.r6,band.cc,mn,jn,ln,gn,gm,failure,fixed1,roof,aff68_0,new0,new1,credit,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·have extra72a314x0:=sharedQuote17 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
+       have extra72a314x1:=sharedQuote41 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
+       have extra72a314x2:=sharedQuote14 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pointE64_0_63⟩⟩
+       by_contra! contra73
+       obtain ⟨no0,no1,no2,no3⟩:=contra73
+       have freshOffer73x9:=sharedQuote19 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x268p0r0⟩⟩
+       rcases band.sharp64 heq with extra73_0a0|extra73_0a1|extra73_0a2
+       ·linarith only[new0,extra73_0a0]
+       ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,dt,db,du,sl,ix,cr,l,g,back,j,joint,(7 / 2),(x 12 / 2),(P:ℚ),xr,sr] 35 0x2be0699b8ad58a63224c1ab928a5435710df [_h,_w,_e,_g,_j,_T,_c,_f,_k,_B,qy,oL,oM,q1,_E,_O,_1,q2,go,gp,oO,oP,_L,qq,oQ,gq,qs,_b,gr,gs,_d] [0x6bad0cbb5981956f9493df39db9085a930,0x80b2715af83e64c84a2ae6df251b80,0xe80751ba67e320178f4f4cb00,0x2d6ff0fa289f5db3401f3600a03a60,0x4dcca4a50941fb310679b773de9000,0x9b99494a1283f6620cf36ee7bd2000,0x3667b8283b8e9888f47afc68e66520,-0x9b99494a1283f6620cf36ee7bd2000,0x23c2dfbea6a1e95716cb297a286f390,0x12b515c9bc5be2ead1356cbf6377a60,0x591bb0ed2f55216c195c5e96ff3310,0x1e5c20ede69e6e55846b0dea21a0c0,0x3abf8fff48b6b31694f150acdd9250,0x3667b8283b8e9888f47afc68e66520,0x14b9919cebf8fc717f000e96276550,0x150ef5b47ab8a77eb46ab555ceef90,0x6025df304c0d311726d1cc64b2e4a8,0x217a9287aa4587703e49069936d1948,0x2334d414efc335ce74676bbcfc39f00,0x6b0bdfde8328fe7e7325f5ac1,0x11d5b399171ffc0b71ff6b5859608,0x9b99494a1283f6620cf36ee7bd2000,0xee9e07b3fcc52cf1e30382e0,0x1abbf52ed20f63a4402d6d72f77c,0xc83d0bca482b35259b98b2d1fd2c0,0x67b93244c32d7707d70b20,0x88618cd3ef9705e2ad11e6,0x1a506be9c0ef8c875e033afdedaea68,-0x9b99494a1283f6620cf36ee7bd2000,-0x4dcca4a50941fb310679b773de9000,0x4dcca4a50941fb310679b773de9000,0x888c34a451f8ae479b6b0820bc2250] rfl (by decide +kernel) ⟨b.tn,gate.crossFour68,b.p9,b.p11,b.p13,b.p15,b.p16,b.dn,b.un,b.sn,b.ha,b.hm,b.r3,band.cc,mn,ln,lm,gn,failure,layer,roof,extra72a314x2,gate.short41b,fit65.low,aff68_0,no3,extra73_0a1,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,db,du,sl,ix,cr,j,l,g,back,dt,(7 / 2),(x 12 / 2),joint,(P:ℚ),xr,sr] 35 0x18d61cfe8a494a9d1be0370979cafb9ee63ff905cb8e935b9293 [_w,_e,_g,_j,_T,_c,_h,_f,_k,qU,oR,oS,_r,_E,_s,_O,_1,q2,gt,qA,gu,oT,oU,oV,oW,gv,oX,_b,_F,_G,_d] [0xb034a9d5b7029acc7469514c836f63eb9ad946ce4cc3c832,0x9f3cca0264d947e66a34dc92873077352ca7fafae,0x1841c7f7f6e45cca844eb27474f2aa44929afce663054c,0x308288fdda7aff96f619229a64e3f23367d53b9318ebf8,0x610511fbb4f5ff2dec324534c9c7e466cfaa772631d7f0,0x2393ca89255d01afe19604af26b30a998e9a9a202abc84,-0x610511fbb4f5ff2dec324534c9c7e466cfaa772631d7f0,0x155cc89a2b1b72ffec524bf34b4184644862b90db69a6b0,0x84f633f5361bc344da65c002bd7254bc619f76d5b25784,0x3aa1e79199e327bea3be527e1c0cad6db1e79666c9f822,0x1a005730843921ab7a6ac31f279d5f1887e637684c2154,0x20a1906115aa061329538f5ef46f4e552a015efe7dd6ce,0x2393ca89255d01afe19604af26b30a998e9a9a202abc84,0xe41227f3087df0eed330163193a767cb83277e2018374,0xe5b148dde36a149dd3a20a828486f5f3110523f4d56cc,0x70df22a0565632416765deb8d08c365f37d15b7165c8c6,0x2753b513bd423f33a98c4c37506c75fe0e80af0636dbfe,0x1186134ca7c877bdf8beab4b55327b4f06e400b55c69ede,0x113d8aea97dfcf062b7501a60f26b1493375b3ece3b3900,0x4d9c04783079fbf20100e23e7bbc1d8c3ad258dab,0x610511fbb4f5ff2dec324534c9c7e466cfaa772631d7f0,0xa5f90740a96c4b437549624855560d205f6a9aea961c30,0xf5b201bd4a22f4194298c7fc0c25b0c855ec,0x48811c50c314684108e5af99da98e73f551a4864,0x16671c082a5bf712f2ab502839527ac4e8bf80,0x2b79d616ba89819769b2dd34a9ee8e4a6ad66c,0x7e31f8cac0ed0403acfed7ed4391a1e37e91c8,0x6ff22c8e0e7524671963868ae4afbb047d002acdf0e00,-0x610511fbb4f5ff2dec324534c9c7e466cfaa772631d7f0,-0x308288fdda7aff96f619229a64e3f23367d53b9318ebf8,0x308288fdda7aff96f619229a64e3f23367d53b9318ebf8,0x5124195ef02505aa1f6cb1f95953408891d69a9196c2c6] rfl (by decide +kernel) ⟨gate.crossFour68,b.p9,b.p11,b.p13,b.p15,b.p16,b.dn,b.un,b.sn,b.ha,b.hm,b.r3,band.cc,mn,jn,ln,lm,gn,failure,roof,new0,extra72a314x1,extra72a314x2,aff68_0,freshOffer73x9,no3,extra73_0a2,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have aff68_0:=prices ⟨852798490,20939660,-907043819,192647041,260892369,-437385501,-273752075,2399376,93980740,923095711,10209092,10122906,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
+      have aff68_0:=sharedQuote40 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p168e2824f5⟩⟩
       rcases band.envelope64 heq with new0|⟨new0,new1⟩|⟨new0,new1⟩|new0
-
-      ·have extra72a321x0:=prices ⟨29390421146,19190668623,-39999997000,9725053443,21826077528,40000000000,-19665364903,0,7779599235,40000000120,1082742658,1727459808,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x289tr2⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra72a321x0
+      ·have extra72a321x0:=sharedQuote42 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x289tr2⟩⟩
        right;right;right
-       linarith only[b.tn,fit65.den,crs3,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,mn,jn,gm,failure,fixed1,layer,a2,aff68_0,new0,extra72a321x0]
-      ·have credit:=prices ⟨3513088182,2733838471,-3104216793,1027564562,1502657452,-2465063723,-1535236198,0,540250782,3544084980,57498643,92801385,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,betterE64x72⟩⟩
-       norm_num[Line53.total,Line53.offset] at credit
+       have freshOffer73x11:=sharedQuote16 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE64x68p7e9c8d0cf3⟩⟩
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,ix,cr,j,g,back,du,l,joint,(P:ℚ),xr,sr] 32 0x98f6019eb0dba2efc98142623afbbd95230d7 [_h,qB,_m,_n,_l,_e,_g,_c,_i,_f,_y,_D,_v,_E,_x,oY,oZ,t0,gb,_A,t1,gc,qz,t2,t3,_b,_d] [0x7dc9b75cd1a13398bea48f16bee77d6dd4,0x377877320938d541cc5ea9290cf3780,0x553fb46216edcbcce95cd2ee8cab0e,0x328c953c22775e37cf8b94263e,0x6aa52ed7b1a129bd5c0c23afb1a10666,0x268a3a365367a220c0ae0556323543c8,0x9d759eb9b0f22ca9e1ec8ecc5319a0c,0xa1d0a617f48d0dd86a64ac037b71560,-0x13c57f7532659c329ccf8c5af2b57320,0x31ce2579dd148402ed83bf63a54fcd0,0x4d3cf8ff87e4040eac59c51d16d0bfb0,0x18f85530df4a875729fdf4064e53f24,0x74954dcc2c0588707d09257cb8b7a0,0x5773c4a9ff51ea5412853a38d6127a0,0x1d2a83effef81cfc35115c297cee160,0xc96b853d8dccdd16fed363df80c82c38,0x5aff5d177a7f526f48309decae0a5f00,0x1ba8676ed7e87699b72b44039cf,0x21671df7439ba42961ede2380,0xaa642ea71c3f20c47fd4784109c53f0,0x2f5ca79af1e23f6db2cbb73aab0a990,0x1cc07f319ba105b908f3db184,0x284f2d551a3d1766b91383f7bde1b0c0,0x18ea3f5e08b4adef29cab61df74b4aa0,0x201906ba51f3ad0f1a71ac5bc,0x53fc6ca445d87e292fac2532,-0x1267bf8bcde18b994b5870ea7c8b4c40,0x169093bff68df1de42073a99210b08a0] rfl (by decide +kernel) ⟨b.tn,fit65.den,crs3,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.r6,b.r7,band.cc,mn,jn,gm,failure,fixed1,layer,a2,aff68_0,new0,ln,freshOffer73x11,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·have credit:=sharedQuote43 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,betterE64x72⟩⟩
        right;right;right
-       linarith only[gate.cross15,u0,b.n1,b.p12,b.p13,b.p16,b.sn,b.ht,b.ha,b.ixn,b.r0,band.cc,mn,jn,ln,gn,gm,failure,fixed1,a0,a1,a2,aff68_0,new0,new1,credit]
-      ·have credit:=prices ⟨3513088182,2733838471,-3104216793,1027564562,1502657452,-2465063723,-1535236198,0,540250782,3544084980,57498643,92801385,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,betterE64x72⟩⟩
-       norm_num[Line53.total,Line53.offset] at credit
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,db,sl,dt,ix,cr,j,l,g,back,joint,(P:ℚ),xr,sr] 33 0x14e5cd535aafe369eb70cc71cef55234c00dc24044243 [_C,qx,_n,qt,_j,_c,_k,j5,qK,_x,_3,q1,_E,_O,q2,qz,gx,gy,gz,_R,q7,qC,gA,gi,t4,gB,gC,_b,_d] [0xf2fad847da7ce1dcd9867993c8f017dfb769d0c3ee,0x1462e0a7467026b0376d486892d600,0x6306a85c2119b22554b909afc19f91bdc47000,0xc2806dddbf831e8ac4311a443331e36e20,0x10b01c69f9bc38e579a519b499bacb1b1906b60,0xdfdac4679188d0c064acca19fb9ea2b8743ec0,-0x3f3ea9708c2b80a1bb76381cd68c2f8aa1f4b80,0x1dde72463be16551ff5cc77de054942faccfec0,0x109406226625ea29d057ac3408ea4de00,0x1dde72463be16551ff5cc77de054942faccfec0,0x1089b995eeeabb9e03fc1c17da0ebc2e1662e320,0x374e47457c5e3fbc5a859c13d4ddd7f62da3080,0xe89ea1ed577d55dfe5bae5f29868963270f1c0,0x4d8a4326cbe8e973fc16ea458da6da13ba9c40,0x218aefaf2a871d29dfbca47f54777dd2bd1775e0,0x489e8297a12656b05f76a73acb24a38cc432e80,0xaf62fa65aa40f188fbc83be525f1265ed60f0c0,0x1a9d68f2308e384067ecbf3be0e89ad972faccc0,0x482d18cbac6f361c5526081e5814fa899c,0x18f82a68c239d19a0937f8b9ca900,0x304f71223fd1f936576035c30500e2e06a01120,0xeef384e4c59876b64160259d18b4caa37f3a60,0x18a07e95098979cada95b5bd9b6922af8d58660,0x12cf6c55402f50300169af9cd300,0x63fed233bbe423c1bf986cbf63196162d4,0x17d80390366b89a786a077dbd5cda4c92840a5,0x1ce53bde97cd7d8961143b887f925900,0xddd8bc0c9593e4c18a8cdf59349fc08,-0x3f3ea9708c2b80a1bb76381cd68c2f8aa1f4b80,0x374e47457c5e3fbc5a859c13d4ddd7f62da3080] rfl (by decide +kernel) ⟨gate.cross15,u0,b.n1,b.p12,b.p13,b.p16,b.sn,b.ht,b.ha,b.ixn,b.r0,band.cc,mn,jn,ln,gn,gm,failure,fixed1,a0,a1,a2,aff68_0,new0,new1,credit,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·have credit:=sharedQuote43 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,betterE64x72⟩⟩
        right;right;right
-       linarith only[gate.cross15,u0,b.n1,b.p12,b.p13,b.p16,b.sn,b.ht,b.ha,b.ixn,b.r0,band.cc,mn,jn,ln,gn,gm,failure,fixed1,a0,a1,a2,aff68_0,new0,new1,credit]
-      ·have extra72a330x0:=prices ⟨8298956808,9790651988,-15352404537,3747763439,3928440730,-6430703689,-4551190569,0,1426177371,8893077176,139567346,470900256,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra72a330x0
-       have extra72a330x1:=prices ⟨3000,3000,-19999997000,-8965517041,20000000200,20000000000,-8965517241,4991263100,6896551724,20000000120,2686476449,2234468648,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra72a330x1
-       left
-       linarith only[b.tn,gate.crossFour68,b.p13,b.p16,b.p17,b.dn,b.un,b.sn,b.ha,b.r0,b.r1,b.r6,band.cc,mn,jn,jo,ln,lm,gn,failure,fixed0,layer,a0,a2,new0,extra72a330x0,extra72a330x1]
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,db,sl,dt,ix,cr,j,l,g,back,joint,(P:ℚ),xr,sr] 33 0x58e8dc7174c228f745b2e43f6ad7e3de092d1f28585ab [_C,qx,_n,qt,_j,_c,_k,j5,qK,_x,_3,q1,_E,_O,q2,qz,gx,gy,gz,_R,q7,qC,gA,gl,t5,gB,gC,_b,_d] [0x4363d316a9b891a041fbc59fad37601753747413f00,0x56a43ac6eb5ca46ceb9073bc700d80,0x1a4dc4b878cad351ea812692af6e62b6682dc00,0x33aa1d2ee6ded41cdc1d0afa1d994069408,0x46ec78c2655ff1cf44fdad3f8d59df332a5c858,0x3b761c2b82a857731abde5aee6d62338fee0ab0,-0x10cca501e53b8e2af5cb66e7a8fd3ca0d30500e0,0x7ef165aa7e7dee9c7d4a4fd6f96775ca9e73ab0,0x46751a1232212331b5749bdd25e3caf80,0x7ef165aa7e7dee9c7d4a4fd6f96775ca9e73ab0,0x464954bd37659d5f90ef77655ebe9fc3df244548,0xeb0caee750908ee080b7d75448aed5d641f4e20,0x3dca23030b3d4acf7905a514707bc7e56600370,0x1498b9d64e29de02cef6163a79a051ed3d91810,0x8e8e7aa874be3bf1f6e1bb1d26fbd6bfa3a3b4f8,0x134a1ab046ce2f06d95b846b9df5bb71641d85a0,0x2e964a830139402862e12fe8de140e3130dbff30,0x711cfe054e5c6f11b9ae2cbe7bdc921c28a9e630,0x132bfa9619cd8a5f869e1a280f65928c8d7,0x6a1eb43d3975bacea72de1159ce40,0xcd51a0d18f3c6326f358e47cd543c439c2848c8,0x3f78af4cc47c7f88695d89fdba9005d36dcb818,0x68aa19f96888459e20fc4465d47ed36a18b7b18,0x4ff18c6a50c914cc06012a5a80c0,0x16278ae20b43830fdc204dcf3e0a1b52d566590,0x65bbcaefd72029312d5754bb07b1ae04f002c0,0x7ace3e7205295587dc95fd041e2dfa40,0x3aed91f357bb48c368cd6b53b1fa6f22,-0x10cca501e53b8e2af5cb66e7a8fd3ca0d30500e0,0xeb0caee750908ee080b7d75448aed5d641f4e20] rfl (by decide +kernel) ⟨gate.cross15,u0,b.n1,b.p12,b.p13,b.p16,b.sn,b.ht,b.ha,b.ixn,b.r0,band.cc,mn,jn,ln,gn,gm,failure,fixed1,a0,a1,a2,aff68_0,new0,new1,credit,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·have extra72a330x0:=sharedQuote17 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x120p0r0⟩⟩
+       have extra72a330x1:=sharedQuote41 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x253p0r0⟩⟩
+       by_contra! contra73
+       obtain ⟨no0,no1,no2,no3⟩:=contra73
+       have freshOffer73x9:=sharedQuote19 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x268p0r0⟩⟩
+       rcases band.sharp64 heq with extra73_0a0|extra73_0a1|extra73_0a2
+       ·linarith only[new0,extra73_0a0]
+       ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,sl,ix,cr,l,g,back,j,joint,(P:ℚ),xr,sr] 33 0x16821e4cb4b110d9640e71520060726ff8731b [_h,_w,_j,_c,_i,_f,_k,_B,qy,_3,t6,qp,q1,_E,_O,_1,q2,go,t7,gp,_R,qC,_L,qq,t8,gq,qs,_b,_d] [0x29a1350c1308661638eec8121d3c65b16020,0x31c501d62e0020f974ae97484b59a280,0x59bad49b162cd5691c6baaa8100,-0xa86a5ef0a7b7261ef33f31bafcb41a0,-0x1b11114d8f6b79d4a890744c75950680,0xb14e8df9688b3368e446c6f8328f230,0xdd45c86ba709d3cadd0910a3da3030b0,0x73c076d03d788c0cee7a90e037745320,0x14826e691367795e42d19ad1b7750870,0x14826e691367795e42d19ad1b7750870,0x87a94dd31905e8b7808b2669c1d7c30,0x355f2def185ad21b5a71ce393899c0,0x354ca5e362758860e3b721600647a60,0x803c34faf41499fe41d05a4113c2df0,0x2ac16df571f54c2ecd0d8c41de86a20,0x252ea54fad6919fbf403220af12e6cf8,0xcf266aa76d8e36068163d8d40330c6d8,0xd9d6e0418b87dced703feaa158a67d00,0x296597930cb8da6ae687ae018a3,0x5c471cfa9ac040618aca5b9ca0,0x6e5a47433f15e786d15c6832a90518,0x6abe5bde30b5a436b4e39c72713380,0x578b2257456140312f46b5c111e3a90,0xa56afd11b3bf38884d1915375b4f4,0x4d6f9b8f39e8b58d8b2c0d2734e8040,0x281c9e70977a950808294d60,0x34bdb975f5a76746a8edebf2,0xa2d19bb659ca358595b3fd032ea8a638,-0x1b11114d8f6b79d4a890744c75950680,0x34ce385b8bb32b65b11a6424a8c144f0] rfl (by decide +kernel) ⟨b.tn,gate.crossFour68,b.p13,b.p16,b.p17,b.dn,b.un,b.sn,b.ha,b.r0,b.r1,b.r6,band.cc,mn,ln,lm,gn,failure,fixed0,layer,a0,a2,gate.short41b,fit65.low,aff68_0,no3,extra73_0a1,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+       ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,sl,ix,cr,j,l,g,back,dt,joint,(P:ℚ),xr,sr] 33 0x449a78cc9e723220013f312c524b58c61e77557a8dc3dd9bcbf2b [_w,_j,_c,_i,_h,_f,_k,qU,_q,t9,_p,_r,_E,_s,_O,_1,q2,gt,ta,_R,_J,gu,tb,tc,td,gv,te,_b,_d] [0x161990628a38f0e830c231cc24da4e7f48a0300ad8c5295c3c,0x1486d60a4f000244b3b0d06ee36d3f5ddac1a75a56e,-0x24fa851fddfddd306627d21402451fdf07b96bc3c6efce4,-0x5af7af6f0bca6e4bcf20f4a273c1865a785e28a94dbd210,0x22c294f808e42de7f92163429e23907a3a1ebfe58e28f26,0x2c0f5dbdf8e89d2fd769bca5cb37210ed54b9dac489e7cb0,0x1123bcb29bf9942be0271dc05a6bbcec48958e518bfd4804,0x48ceff4c9dd493d0ba8bee51b21ae29eeac41058c3e2aaa,0x48ceff4c9dd493d0ba8bee51b21ae29eeac41058c3e2aaa,0x1c502073abbba40efc4aa207cfad7330c44f9f360e4deee,0x1518b4c14d55b8147ce10c096ef3ff30bfd40c34ae7458,0xb0a931adc43f6e927f09a6428bc60ce8c0c74e456fdd2c,0x1d66572654183c0ec93932dc640894613be81742231f1f4,0x9cd0c88967c628edd65e9903b0395d1c557b2fd6123d82,0xe8cc376ab211c7a6e5421b5d2e213024631fcc99e1ee186,0x511ca578b658a25a8db15d3215dfb35bfde968fcd125bbe,0x242487ce1a0d76f7d109414b5fb81e52fe3641760e9a7a9e,0x238eee83d93d9afcb9a153667f3fcda6fa22c31895a25900,0xa011c937e3fb97a32211d2a0df33fcf13951d7430b,0x958a4a66925a17062259ba2d52db5cf29f86354e4,0x2a3169829aab7028f9c21812dde7fe617fa818695ce8b0,0x13cecddc03d44a197ae1f9ca9811cfe28fd9f6a52e5f2ca,0x156519ef55d6f5b3b21e75ab530017b12c4cbdf83d59a230,0x1fabf239668e81774195b1c77d90dbc9d3136c,0x2e34a9d0d75dad9714815552f63a1d36200af80,0x59ab498ee0bb9b484a00e83c9e7c05797c5a3ec,0x1044711222de8d84794cd9d595b5c5de5350cac8,0xe6e37be4fdd19b14a45d457e77aa71b941d05848c0ce00,-0x5af7af6f0bca6e4bcf20f4a273c1865a785e28a94dbd210,0xa75a7453cf4c5baee0d02f12483bb519acca9ecc46f1b86] rfl (by decide +kernel) ⟨gate.crossFour68,b.p13,b.p16,b.p17,b.dn,b.un,b.sn,b.ha,b.r0,b.r1,b.r6,band.cc,mn,jn,ln,lm,gn,failure,fixed0,a0,a2,new0,extra72a330x1,aff68_0,freshOffer73x9,no3,extra73_0a2,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have hp2:128≤P:=by omega
-    have fresh0:=prices ⟨241557883,205289274,-194064375,71949313,87872400,-159235043,-93891594,2863254,27916957,50,2484809,10475733,215970,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh0
-    have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh1
+    have fresh0:=sharedQuote20 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
+    have fresh1:=sharedQuote29 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
+    have cc73:2*cr+256≤x 15-2*x 19:=by linarith only[band.cutAll73 (by omega),hpp]
     rcases band.p128 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2,i3⟩|i0
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+     ·have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
+      have extra71x0:=sharedQuote44 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,fit65.gap,u0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,mn,jn,ln,gm,failure,i0,i1,i3,roof,aff68_0,extra71x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,db,ix,j,l,g,back,joint,cr,(7 / 2),(x 12 / 2),(P:ℚ),xr,sr] 34 0x3e033fb55666abcdc4f327f8af3e4a31b683ae3 [_h,_m,_I,_n,_l,_e,_g,_j,_c,_i,_k,_q,_p,_E,_x,_s,jW,jX,jP,jY,qV,qA,tf,tg,jZ,_b,_F,_G,_d] [0x63052c2813a429a82f72ea3e08a058ac1f40,0xfa312eea8777c9b6d3c426f5728fc780,0x13198bab6a2b99b730fcd4f6ff80,0xaa0499b93c302752af1e34f1b9745f00,0x554e3c20471a011b04b92518c096cfee8,0x84f3def511f962075828bef8cfcc03c0,0x669c4e38550db83e88b93769de0eb5088,0x47d3b1e5bcb0bb65722ff01bddc69b8a0,0x4bc602072539bd101e34157901bf92840,-0xc1f1695aef6465a0311c8a6b73b14b200,0xd695c192c12277d44adc8d5cb64bf380,0x228ae2e0f7a3a8630be9f3d9c5900470f0,0x192502c7bb01776aa65e5519dc120a060,0xec56cea79455512025d0e9e4e3e37138,0x2648a1ee258d24b9c5f7284308300,0x5477dd978810c9349142d959771efeb798,0x7f68abe6441ec1d0152aab2699e698a20,0x22f9c2f956e9013a187424379a9b1c5300,0xc343af38dc5eff321933ccb9dd83,-0xbf5f56e2d10a5986ed72f6dd3efc25ec0,0x415047440bd3fb7067cf17bf7861b19400,0x978d9c50ed938c7a75942e3216c33e880,0x4bc602072539bd101e34157901bf92840,0x687034ec70948eb618175d5c00,0x30d9d9e80e077de4926fbb580,0x23fdedd1c56d0fd53562ffac4a,-0xc1f1695aef6465a0311c8a6b73b14b200,-0x25e30103929cde880f1a0abc80dfc9420,0x25e30103929cde880f1a0abc80dfc9420,0x969e251227fad0c52b45688ce76ba2700] rfl (by decide +kernel) ⟨b.tn,gate.cross3,fit65.gap,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,mn,jn,ln,gm,failure,i0,i1,i3,roof,aff68_0,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+      have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
+      have extra71x0:=sharedQuote44 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
       right;right;right
-      linarith only[b.tn,fit65.gap,crs3,u0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.r0,b.r6,b.r7,band.cc,jn,ln,gm,failure,i0,i1,i3,a2,aff68_0,extra71x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,db,ix,cr,j,l,g,back,joint,(P:ℚ),xr,sr] 32 0x4129df950de570a955c9ff857baf268f05e5bd7 [_h,_I,_m,_n,_l,_e,_g,_c,_i,_k,_q,_p,_M,_r,_s,_O,jb,jc,jP,gD,js,_J,gE,gF,jd,_b,_d] [0x5fde51454abc185a3142b6308dde037e75a8,0xfa312eea8777c9b6d3c426f5728fc780,0xaa0499b93c302752af1e34f1b9745f00,0x13198bab6a2b99b730fcd4f6ff80,0x554e3c20471a011b04b92518c096cfee8,0x84f3def511f962075828bef8cfcc03c0,0x50e795a39e63d8c09567a143343929bab,0x3e5af1a4d80983c36e696d6cbd8ea9398,-0x8c4527eb35062a5f710cfb35bd1eee028,0x13b9dc446f2c4c93f1dcca9fe0df60c30,0x228ae2e0f7a3a8630be9f3d9c5900470f0,0x95bc25b93401ab1f568d0a0a65f762a8,0xb3824d22386a03540f29d9ca2293c355,0x3284015a18d128b569780e50abd50c58,0x1941da646a7a6ecd900241312da77dfc0,0x5477dd978810c9349142d959771efeb798,0x7f68abe6441ec1d0152aab2699e698a20,0x22f9c2f956e9013a187424379a9b1c5300,0xc343af38dc5eff321933ccb9dd83,-0x8cdba219fc157bebcd6e747ae3ad29f40,0x415047440bd3fb7067cf17bf7861b19400,0x328632bf43a9d144358b296d602546980,0x1485a08c9a14f889b2d8c5d0c5ce8d03c,0x687034ec70948eb618175d5c00,0x30d9d9e80e077de4926fbb580,0x23fdedd1c56d0fd53562ffac4a,-0x82cc67aa505ef2bd6d4678869ce6fbb20,0x969e251227fad0c52b45688ce76ba2700] rfl (by decide +kernel) ⟨b.tn,fit65.gap,crs3,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.r0,b.r6,b.r7,band.cc,jn,ln,gm,failure,i0,i1,i3,a2,aff68_0,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have new0:joint≤128:=(band.envelope128 heq).1 i0
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+     ·have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
+      have new0:joint≤64:=(band.envelope128 heq).1 i0
+      have extra71x0:=sharedQuote44 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,fit65.gap,u0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,jn,ln,gm,failure,i0,i2,i3,roof,aff68_0,new0,extra71x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,db,ix,j,l,g,back,cr,(7 / 2),(x 12 / 2),joint,(P:ℚ),xr,sr] 34 0x3e05360177a7560f0cca526dc5e63676b38a2e3 [_h,_m,_I,_n,_l,_e,_g,_j,_c,_i,_k,_q,_p,_x,_s,jW,jX,f0,ju,jv,qW,ti,tj,tk,jZ,_b,qX,qY,_d] [0x5ee863a350f9f7e5302f8d62e9b6591bf340,0xfa312eea8777c9b6d3c426f5728fc780,0x13198bab6a2b99b730fcd4f6ff80,0xaa0499b93c302752af1e34f1b9745f00,0x554e3c20471a011b04b92518c096cfee8,0x84f3def511f962075828bef8cfcc03c0,0x669c4e38550db83e88b93769de0eb5088,0x47d3b1e5bcb0bb65722ff01bddc69b8a0,0x4bc602072539bd101e34157901bf92840,-0xc1f1695aef6465a0311c8a6b73b14b200,0xd695c192c12277d44adc8d5cb64bf380,0x228ae2e0f7a3a8630be9f3d9c5900470f0,0x192502c7bb01776aa65e5519dc120a060,0xec56cea79455512025d0e9e4e3e37138,0x5477dd978810c9349142d959771efeb798,0x7f68abe6441ec1d0152aab2699e698a20,0x22f9c2f956e9013a187424379a9b1c5300,0xc343af38dc5eff321933ccb9dd83,-0xbf5f7d2b72f87f14122cbcd4673f2e1c0,0x992287b8963492e717dca10c20c00,0x978d9c50ed938c7a75942e3216c33e880,0x4bc602072539bd101e34157901bf92840,0x687034ec70948eb618175d5c00,0x415047440bd3fb7067cf17bf7861b19400,0x30d9d9e80e077de4926fbb580,0x23fdedd1c56d0fd53562ffac4a,-0xc1f1695aef6465a0311c8a6b73b14b200,-0x25e30103929cde880f1a0abc80dfc9420,0x25e30103929cde880f1a0abc80dfc9420,0x969e251227fad0c52b45688ce76ba2700] rfl (by decide +kernel) ⟨b.tn,gate.cross3,fit65.gap,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,jn,ln,gm,failure,i0,i2,i3,roof,aff68_0,new0,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have new0:joint≤128:=(band.envelope128 heq).1 i0
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+      have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
+      have new0:joint≤64:=(band.envelope128 heq).1 i0
+      have extra71x0:=sharedQuote44 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
       right;right;right
-      linarith only[b.tn,fit65.gap,crs3,u0,b.n1,b.n3,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.r0,b.r6,b.r7,jn,ln,gm,failure,i0,i3,a2,aff68_0,new0,extra71x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,db,ix,j,l,g,back,cr,joint,(P:ℚ),xr,sr] 32 0x412bd9079dd8cc00b7b0ba1fc4b79c22782a3d7 [_h,_I,_m,_n,_l,_e,_g,_H,_c,_i,_k,_q,_p,_M,_x,_s,jW,jX,f0,jv,_J,tl,tm,_t9,jZ,_b,_d] [0x5bc18529b8e39311f68deec6432dbb29c9a8,0xfa312eea8777c9b6d3c426f5728fc780,0xaa0499b93c302752af1e34f1b9745f00,0x13198bab6a2b99b730fcd4f6ff80,0x554e3c20471a011b04b92518c096cfee8,0x84f3def511f962075828bef8cfcc03c0,0x50e795a39e63d8c09567a143343929bab,0x3e5af1a4d80983c36e696d6cbd8ea9398,0x3283b4c8d4f4dd9b200482625b4efbf80,-0x8c4527eb35062a5f710cfb35bd1eee028,0x13b9dc446f2c4c93f1dcca9fe0df60c30,0x228ae2e0f7a3a8630be9f3d9c5900470f0,0x95bc25b93401ab1f568d0a0a65f762a8,0xb3824d22386a03540f29d9ca2293c355,0x3284015a18d128b569780e50abd50c58,0x5477dd978810c9349142d959771efeb798,0x7f68abe6441ec1d0152aab2699e698a20,0x22f9c2f956e9013a187424379a9b1c5300,0xc343af38dc5eff321933ccb9dd83,-0xa61d7c7e668feab95d70b5ac1154a7f00,0x978d9c50ed938c7a75942e3216c33e880,0x1485a08c9a14f889b2d8c5d0c5ce8d03c,0x687034ec70948eb618175d5c00,0x415047440bd3fb7067cf17bf7861b19400,0x30d9d9e80e077de4926fbb580,0x23fdedd1c56d0fd53562ffac4a,-0xb5501c732553d0588d4afae8f835f7aa0,0x969e251227fad0c52b45688ce76ba2700] rfl (by decide +kernel) ⟨b.tn,fit65.gap,crs3,b.n1,b.n3,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.r0,b.r6,b.r7,jn,ln,gm,failure,i0,i3,a2,aff68_0,new0,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+     ·have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
+      have extra71x0:=sharedQuote44 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,fit65.gap,u0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,band.cc,mn,jn,ln,gm,failure,i0,i1,roof,aff68_0,extra71x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,db,ix,cr,j,l,g,back,joint,(7 / 2),(x 12 / 2),(P:ℚ),xr,sr] 34 0x3df708cce129f5dfb70fd1f01cbc5350a29fbe3 [_h,_m,_I,_n,_l,_e,_g,_j,_c,_i,_k,_q,_p,_r,_E,_s,_O,jb,jc,gG,gH,qA,tp,tq,jd,_b,_F,_G,_d] [0x273f0e78d88e67b5e6b3786f354960e4cb40,0xfa312eea8777c9b6d3c426f5728fc780,0x13198bab6a2b99b730fcd4f6ff80,0xaa0499b93c302752af1e34f1b9745f00,0x554e3c20471a011b04b92518c096cfee8,0x84f3def511f962075828bef8cfcc03c0,0x669c4e38550db83e88b93769de0eb5088,0x47d3b1e5bcb0bb65722ff01bddc69b8a0,0x4bc602072539bd101e34157901bf92840,-0xc1f1695aef6465a0311c8a6b73b14b200,0xd695c192c12277d44adc8d5cb64bf380,0x228ae2e0f7a3a8630be9f3d9c5900470f0,0x192502c7bb01776aa65e5519dc120a060,0xec56cea79455512025d0e9e4e3e37138,0x25e367143b64e31e9d650b8c85b0cfa20,0x25e38d5cdd5308abc21ed183adf3d7d20,0x5477dd978810c9349142d959771efeb798,0x7f68abe6441ec1d0152aab2699e698a20,0x22f9c2f956e9013a187424379a9b1c5300,0xc343af38dc5eff321933ccb9dd83,-0x739888ba5a409349b2a8dfc4339a86a80,0x415047440bd3fb7067cf17bf7861b19400,0x4bc602072539bd101e34157901bf92840,0x687034ec70948eb618175d5c00,0x30d9d9e80e077de4926fbb580,0x23fdedd1c56d0fd53562ffac4a,-0xc1f1695aef6465a0311c8a6b73b14b200,-0x25e30103929cde880f1a0abc80dfc9420,0x25e30103929cde880f1a0abc80dfc9420,0x969e251227fad0c52b45688ce76ba2700] rfl (by decide +kernel) ⟨b.tn,gate.cross3,fit65.gap,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.r0,b.r6,band.cc,mn,jn,ln,gm,failure,i0,i1,roof,aff68_0,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4257456668,10844002953,20000000000,-9489103300,732008685,3876747379,20000000120,586261469,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+      have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
+      have extra71x0:=sharedQuote44 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x300p0r1⟩⟩
       right;right;right
-      linarith only[b.tn,fit65.gap,crs3,u0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.r0,b.r6,b.r7,band.cc,mn,jn,ln,gm,failure,i0,i1,a2,aff68_0,extra71x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,db,ix,cr,j,l,g,back,joint,(P:ℚ),xr,sr] 32 0x411ed6f8c68a9524a612fd17e571ca1a9de1ed7 [_h,_I,_m,_n,_l,_e,_g,_c,_i,_k,_q,_p,_M,_r,_E,_s,_O,jb,jc,gG,gH,_J,gE,gF,jd,_b,_d] [0x2676600f79a1d0cb2e037a7e56cebf86c1a8,0xfa312eea8777c9b6d3c426f5728fc780,0xaa0499b93c302752af1e34f1b9745f00,0x13198bab6a2b99b730fcd4f6ff80,0x554e3c20471a011b04b92518c096cfee8,0x84f3def511f962075828bef8cfcc03c0,0x50e795a39e63d8c09567a143343929bab,0x3e5af1a4d80983c36e696d6cbd8ea9398,-0x8c4527eb35062a5f710cfb35bd1eee028,0x13b9dc446f2c4c93f1dcca9fe0df60c30,0x228ae2e0f7a3a8630be9f3d9c5900470f0,0x95bc25b93401ab1f568d0a0a65f762a8,0xb3824d22386a03540f29d9ca2293c355,0x3284015a18d128b569780e50abd50c58,0x25e367143b64e31e9d650b8c85b0cfa20,0xca18cafd0ea74510d62ca5b580951a60,0x5477dd978810c9349142d959771efeb798,0x7f68abe6441ec1d0152aab2699e698a20,0x22f9c2f956e9013a187424379a9b1c5300,0xc343af38dc5eff321933ccb9dd83,-0x739888ba5a409349b2a8dfc4339a86a80,0x415047440bd3fb7067cf17bf7861b19400,0x1485a08c9a14f889b2d8c5d0c5ce8d03c,0x687034ec70948eb618175d5c00,0x30d9d9e80e077de4926fbb580,0x23fdedd1c56d0fd53562ffac4a,-0x82cc67aa505ef2bd6d4678869ce6fbb20,0x969e251227fad0c52b45688ce76ba2700] rfl (by decide +kernel) ⟨b.tn,fit65.gap,crs3,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.r0,b.r6,b.r7,band.cc,mn,jn,ln,gm,failure,i0,i1,a2,aff68_0,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+     ·have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
+      have extra71x0:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,hpp,i1,i2,roof,aff68_0,band.mn,extra71x0]
+      rcases band.price128 heq with pt0|⟨pt1c0,pt1c1,pt1c2⟩|⟨pt2c0,pt2c1,pt2c2⟩|⟨pt3c0,pt3c1,pt3c2⟩|⟨pt4c0,pt4c1,pt4c2⟩|⟨pt5c0,pt5c1,pt5c2⟩|⟨pt6c0,pt6c1,pt6c2,pt6c3⟩|⟨pt7c0,pt7c1,pt7c2⟩|pt8
+      ·linarith only[i0,pt0]
+      ·linarith only[i0,pt1c0]
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,ix,j,l,g,back,dt,(7 / 2),(x 12 / 2),cr,joint,(P:ℚ),xr,sr] 34 0x38487cb75f1bdbacff1f5776995227413aced7 [_m,_I,_o,_l,_e,_g,_j,_c,_i,_h,_f,jw,_y,_B,tr,ts,tt,tu,tv,tw,gI,gJ,tx,ty,tz,_b,yE,yF,_d] [0x1a525f9ef854506fa48e783d77e6a8ca28,0x5e947fa2ab244cd970e44d9c880,0xcc908e120db9d09f13133437c0,0x2ff2979941d18f2f9b5045a9ce4cfa53,0xfb713b69c30977f4623b50fa053,0x548e7b6362b028b67d4b4a59cfefc401,0x1c481d2626eeba599b24cc05c2808494,0x40a517c3cf84907aef117dd787d0dee8,-0xa690e3a51fdd9b2545234a6a4082f380,0xe843d0089350b6daf18899373b5f144,0x2ad725f4ca66cace92659d06841234238,0x436865d2764638ed8a44ba7a3e343a10,0x370054ac69001339076cd92f5dc0f52c,0xcbd797c2a0b21554ac2399257164293,0x3b2f977ce76a912598d294404041d19db,0x2dac953290a43f222b16240fbc083d60,0xdb27f3d7d78742f60322f7c57a0a6d00,0xa9afe116f8acf397907a2c3c2bf,0x40a517c3cf84907aef117dd787d0dee8,0x692ded105f7d5130dfb7fd860,0x197a2d9d7711a91445657310,0x1d0a7b49cb1bcc80cf6e9768958c76b1c,0x40a5e5455d3f1731fbe83616f789c1e0,0x9a262db69ee597baaf8cbba12e80,0x3adf9ead5ffcdcb8d7dea4bc7c5288380,0x1bd6159c0bc60b85fe2ae3065,-0xa690e3a51fdd9b2545234a6a4082f380,-0x20528be1e7c2483d7788beebc3e86f74,0x20528be1e7c2483d7788beebc3e86f74,0x8d5965d4b4c2fb495ef3cb82ef193ed0] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,lm,gm,failure,roof,aff68_0,extra71x0,i0,cc73,pt2c1,pt2c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,(P:ℚ),(7 / 2),(x 12 / 2),cr,joint,xr,sr] 34 0x217d0aa885f531c317023e0232a54e919 [_h,_m,_o,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_x,qa,_V,q4,qI,qW,je,q5,jf,jg,gK,tA,q6,_b,qX,qY,_d] [0xce75ffffdedbd9403d76dd21304c8,0x15d1faac97a697f5a949ba7a0,0x383a6d0e99802477160c30,0x1c927d655e5136708c1fba00926,0xd2aea319d80d8e4d8d1206,0x3244bd6393f6c27553318a8f651,0x10d7719c992c4e58e7dcfd63cac,0x266e5591089271b561749f513f8,-0x6305bfc418c4db0fddd8e017830,0x8a144667ecd79b235f292108b0,0x1976f227643f841dcfc81c312f10,0x281305d6d7d45b7832cd71cf1d0,0x20ab6e4573361f2f070f72a7f6c,0x792ed4662064d2b4f8c8818c87,0x2330d8728394bac1e63e69d0b616,0x1b0f93a7a6c891a86f767d6a3c0,0x826ddf47edc51a2568b30334200,0x64de86440ab2ec9ea98326,-0x2dd1efc5f8a6046e4faea40,0x266e5591089271b561749f513f8,0x3e8731fe3b01cf30d390,0x16e8f7e2fc53023727d7520,0xf2585cde6e44ced630,0x266ecfbce3f4c2ea5909ef85260,-0x1143be355754d69a836b871546c8,0x22fff8f8243b16e09aa7d84e2480,0x108c8e4241e7400ffa1a,-0x6305bfc418c4db0fddd8e017830,-0x13372ac8844938dab0ba4fa89fc,0x13372ac8844938dab0ba4fa89fc,0x5407f17c07985450c6b6b84ded8] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,lm,gm,failure,hpp,roof,aff68_0,band.mn,extra71x0,cc73,pt3c0,pt3c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,(P:ℚ),(7 / 2),(x 12 / 2),cr,joint,xr,sr] 34 0x2183624816647d50a511d54a562bcf319 [_h,_m,_o,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_x,qa,_V,q4,qI,qW,je,q5,jf,jg,jx,tB,q6,_b,qX,qY,_d] [0x1502200c63c71d31bec9074ae63f48,0x15d1faac97a697f5a949ba7a0,0x383a6d0e99802477160c30,0x1c927d655e5136708c1fba00926,0xd2aea319d80d8e4d8d1206,0x3244bd6393f6c27553318a8f651,0x10d7719c992c4e58e7dcfd63cac,0x266e5591089271b561749f513f8,-0x6305bfc418c4db0fddd8e017830,0x8a144667ecd79b235f292108b0,0x1976f227643f841dcfc81c312f10,0x281305d6d7d45b7832cd71cf1d0,0x20ab6e4573361f2f070f72a7f6c,0x792ed4662064d2b4f8c8818c87,0x2330d8728394bac1e63e69d0b616,0x1b0f93a7a6c891a86f767d6a3c0,0x826ddf47edc51a2568b30334200,0x64de86440ab2ec9ea98326,-0x2dd1efc5f8a6046e4faea40,0x266e5591089271b561749f513f8,0x3e8731fe3b01cf30d390,0x16e8f7e2fc53023727d7520,0xf2585cde6e44ced630,0x266ecfbce3f4c2ea5909ef85260,-0x1143be355754d69a836b871546c8,0x22fff8f8243b16e09aa7d84e2480,0x108c8e4241e7400ffa1a,-0x6305bfc418c4db0fddd8e017830,-0x13372ac8844938dab0ba4fa89fc,0x13372ac8844938dab0ba4fa89fc,0x5407f17c07985450c6b6b84ded8] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,lm,gm,failure,hpp,roof,aff68_0,band.mn,extra71x0,cc73,pt4c0,pt4c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,(P:ℚ),(7 / 2),(x 12 / 2),cr,joint,xr,sr] 34 0x218adaa76cd2f3c5afde687b3236fcf19 [_h,_m,_o,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_x,qa,_V,q4,qI,qW,je,q5,jf,jg,gL,tC,q6,_b,qX,qY,_d] [0x219fdf30c64c1ac26daa43a5cc2e48,0x15d1faac97a697f5a949ba7a0,0x383a6d0e99802477160c30,0x1c927d655e5136708c1fba00926,0xd2aea319d80d8e4d8d1206,0x3244bd6393f6c27553318a8f651,0x10d7719c992c4e58e7dcfd63cac,0x266e5591089271b561749f513f8,-0x6305bfc418c4db0fddd8e017830,0x8a144667ecd79b235f292108b0,0x1976f227643f841dcfc81c312f10,0x281305d6d7d45b7832cd71cf1d0,0x20ab6e4573361f2f070f72a7f6c,0x792ed4662064d2b4f8c8818c87,0x2330d8728394bac1e63e69d0b616,0x1b0f93a7a6c891a86f767d6a3c0,0x826ddf47edc51a2568b30334200,0x64de86440ab2ec9ea98326,-0x2dd1efc5f8a6046e4faea40,0x266e5591089271b561749f513f8,0x3e8731fe3b01cf30d390,0x16e8f7e2fc53023727d7520,0xf2585cde6e44ced630,0x266ecfbce3f4c2ea5909ef85260,-0x1143be355754d69a836b871546c8,0x22fff8f8243b16e09aa7d84e2480,0x108c8e4241e7400ffa1a,-0x6305bfc418c4db0fddd8e017830,-0x13372ac8844938dab0ba4fa89fc,0x13372ac8844938dab0ba4fa89fc,0x5407f17c07985450c6b6b84ded8] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,lm,gm,failure,hpp,roof,aff68_0,band.mn,extra71x0,cc73,pt5c0,pt5c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,(P:ℚ),(7 / 2),(x 12 / 2),cr,joint,xr,sr] 34 0x218ca687e7078aa68541e9767d973ff19 [_h,_m,_o,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_x,qa,_V,q4,qI,qW,je,q5,jf,jg,_5,tD,q6,_b,qX,qY,_d] [0x178ba2e44152c77d7842a9be067248,0x15d1faac97a697f5a949ba7a0,0x383a6d0e99802477160c30,0x1c927d655e5136708c1fba00926,0xd2aea319d80d8e4d8d1206,0x3244bd6393f6c27553318a8f651,0x10d7719c992c4e58e7dcfd63cac,0x266e5591089271b561749f513f8,-0x6305bfc418c4db0fddd8e017830,0x8a144667ecd79b235f292108b0,0x1976f227643f841dcfc81c312f10,0x281305d6d7d45b7832cd71cf1d0,0x20ab6e4573361f2f070f72a7f6c,0x792ed4662064d2b4f8c8818c87,0x2330d8728394bac1e63e69d0b616,0x1b0f93a7a6c891a86f767d6a3c0,0x826ddf47edc51a2568b30334200,0x64de86440ab2ec9ea98326,-0x2dd1efc5f8a6046e4faea40,0x266e5591089271b561749f513f8,0x3e8731fe3b01cf30d390,0x16e8f7e2fc53023727d7520,0xf2585cde6e44ced630,0x266ecfbce3f4c2ea5909ef85260,-0x1143be355754d69a836b871546c8,0x22fff8f8243b16e09aa7d84e2480,0x108c8e4241e7400ffa1a,-0x6305bfc418c4db0fddd8e017830,-0x13372ac8844938dab0ba4fa89fc,0x13372ac8844938dab0ba4fa89fc,0x5407f17c07985450c6b6b84ded8] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,lm,gm,failure,hpp,roof,aff68_0,band.mn,extra71x0,cc73,pt6c0,pt6c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,(P:ℚ),(7 / 2),(x 12 / 2),cr,joint,xr,sr] 34 0x2188517498d96bb2309ac528224d94d99 [_h,_m,_o,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_x,qa,_V,q4,qI,gM,qW,je,q5,jf,jg,tE,q6,_b,qX,qY,_d] [0x32bee929abb2898012603d89de3fc8,0x15d1faac97a697f5a949ba7a0,0x383a6d0e99802477160c30,0x1c927d655e5136708c1fba00926,0xd2aea319d80d8e4d8d1206,0x3244bd6393f6c27553318a8f651,0x10d7719c992c4e58e7dcfd63cac,0x266e5591089271b561749f513f8,-0x6305bfc418c4db0fddd8e017830,0x8a144667ecd79b235f292108b0,0x1976f227643f841dcfc81c312f10,0x281305d6d7d45b7832cd71cf1d0,0x20ab6e4573361f2f070f72a7f6c,0x792ed4662064d2b4f8c8818c87,0x2330d8728394bac1e63e69d0b616,0x1b0f93a7a6c891a86f767d6a3c0,0x826ddf47edc51a2568b30334200,0x64de86440ab2ec9ea98326,-0x2dd1efc5f8a6046e4faea40,0x3c3e46bac8b4d5c9e86511cb78,0x266e5591089271b561749f513f8,0x3e8731fe3b01cf30d390,0x16e8f7e2fc53023727d7520,0xf2585cde6e44ced630,0x266ecfbce3f4c2ea5909ef85260,0x117ffc7c121d8b704d53ec271240,0x108c8e4241e7400ffa1a,-0x6305bfc418c4db0fddd8e017830,-0x13372ac8844938dab0ba4fa89fc,0x13372ac8844938dab0ba4fa89fc,0x5407f17c07985450c6b6b84ded8] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,lm,gm,failure,hpp,i1,roof,aff68_0,band.mn,extra71x0,cc73,pt7c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·linarith only[i1,pt8]
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+      have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
+      have extra71x0:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
       right;right;right
-      linarith only[b.tn,fit65.gap,crs3,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,i1,i2,a2,aff68_0,band.mn,extra71x0]
+      rcases band.price128 heq with pt0|⟨pt1c0,pt1c1,pt1c2⟩|⟨pt2c0,pt2c1,pt2c2⟩|⟨pt3c0,pt3c1,pt3c2⟩|⟨pt4c0,pt4c1,pt4c2⟩|⟨pt5c0,pt5c1,pt5c2⟩|⟨pt6c0,pt6c1,pt6c2,pt6c3⟩|⟨pt7c0,pt7c1,pt7c2⟩|pt8
+      ·linarith only[i0,pt0]
+      ·linarith only[i0,pt1c0]
+      ·have hpt:=band.point128x73 heq pt2c0
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,ix,cr,j,l,g,back,dt,joint,(P:ℚ),xr,sr] 32 0x1d7cff90c7431e5936a7d5da7ddef2bee9da2d5 [_I,_m,_o,_l,_e,_g,_c,_i,_h,_f,jw,_y,_D,_v,_x,qa,gN,gO,_A,tF,tG,gI,tH,tI,gP,_b,_d] [0x26cfbe1f86d3e8d5361370abb83bad0408,0x6648470906dce84f89899a1be00,0x2f4a3fd15592266cb87226ce4400,0x17f94bcca0e8c797cda822d4e7267d298,0x7db89db4e184bbfa311da87d0298,0x2104ed9fa59f17a9a3127926b3d94cbdf,0xa19bd16d67f14251ea14e2568c3345b8,-0x3c634ebd366fda671890c8a3757cd5788,0x9f3aa286d400bbbf6d7aa080a2e57410,0x156b92fa653365674932ce8342091a11c0,0x21b432e93b231c76c5225d3d1f1a1d080,0x14c44d31cee23a8fb579ef7be6100e088,0x4dade2f7e287547c3c6b3d61e5c3c101,0x158c5d41452c3028fa5b29f2829af4f8,0xac61b5bdcdf4437ca363f07a9d954ac0,0x1d97cbbe73b54892cc694a202020e8ced8,0x16d64a9948521f91158b1207de041eb00,0x6d93f9ebebc3a17b01917be2bd0536800,0x54d7f08b7c5679cbc83d161e15f8,0x8c105e28419f390a5b5090a850ef384c,0x3496f6882fbea8986fdbfec300,0xcbd16cebb88d48a22b2b9880,0xf31a82f4880893533205024f3d01c7560,0x1d6fcf56affe6e5c6bef525e3e29441c00,0x158d77d5e9c20652d30f39f850246f300,0xdeb0ace05e305c2ff15718328,-0x3858fd40f977915f699fb0c5fcffc78a0,0x46acb2ea5a617da4af79e5c1778c9f680] rfl (by decide +kernel) ⟨fit65.gap,crs3,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,a2,aff68_0,extra71x0,i0,pt2c2,hpt,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,cr,joint,(P:ℚ),xr,sr] 32 0x118b46899d35868931f05cd490d3a3da4d [_h,_m,_o,_l,_e,_g,_c,_i,_f,_k,_q,_p,_M,_x,qa,_V,q4,_J,gQ,gR,gS,gK,tJ,tK,q6,_b,_d] [0x60d8e1d43dd16f07ce463504f414d8,0xae8fd564bd34bfad4a4dd3d00,0x1c1d36874cc0123b8b06180,0xe493eb2af289b38460fdd004930,0x6957518cec06c726c689030,0x13a13bc5aec11246aef8bbcb64c5,0x604d3753c0d00111dd734bcd168,-0x23e676e959593a97b1bdccf45058,0x5ea906e9fc22c40a9b37a5652d0,0xcbb7913b21fc20ee7e40e1897880,0x140982eb6bea2dbc1966b8e78e80,0xc54e38e48b679149eb63e10da18,0x2e2e0a1cacfb7eb677d88507cbb,0xccf71db02db7b3c75d18a706a8,0x11986c3941ca5d60f31f34e85b0b0,0xd87c9d3d36448d437bb3eb51e00,0x4136efa3f6e28d12b459819a1000,0x326f43220559764f54c1930,0x5344640f9292a108fdd203dab44,0x1f4398ff1d80e79869c80,0x792c2e6f3722676b180,0x133767de71fa61752c84f7c29300,-0x83b64431b52a755f618f075daa00,-0x199eb5e415f0fdd2e734c5323100,0x117ffc7c121d8b704d53ec2712400,0x846472120f3a007fd0d0,-0x217f919048d0137c5ba682ff3c60,0x2a03f8be03cc2a28635b5c26f6c0] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,jn,lm,gm,failure,a2,aff68_0,extra71x0,cc73,pt3c0,pt3c1,pt3c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr] 32 0x118e25a2393c89dcab8b74b32e2a787b4d [_h,_m,_o,_l,_e,_g,_c,_i,_f,_k,_q,_p,_M,_r,_s,_1,_U,_W,jh,_J,jy,_2,jz,jx,tM,_X,_b,_d] [0x98132e48339f3b3b0f9084ea4468d8,0xae8fd564bd34bfad4a4dd3d00,0x1c1d36874cc0123b8b06180,0xe493eb2af289b38460fdd004930,0x6957518cec06c726c689030,0x13a13bc5aec11246aef8bbcb64c5,0x604d3753c0d00111dd734bcd168,-0x23e676e959593a97b1bdccf45058,0x5ea906e9fc22c40a9b37a5652d0,0xcbb7913b21fc20ee7e40e1897880,0x140982eb6bea2dbc1966b8e78e80,0xc54e38e48b679149eb63e10da18,0x2e2e0a1cacfb7eb677d88507cbb,0xccf71db02db7b3c75d18a706a8,0x99bb3ef38fd30ba96427be14980,0x11986c3941ca5d60f31f34e85b0b0,0xd87c9d3d36448d437bb3eb51e00,0x4136efa3f6e28d12b459819a1000,0x326f43220559764f54c1930,-0x6680cec6701e28bb8ea95297a80,0x5344640f9292a108fdd203dab44,0x1f4398ff1d80e79869c80,0x33406763380f145dc754a94bd40,0x792c2e6f3722676b180,-0x8a1df1aabaa6b4d41b5c38aa3640,0x117ffc7c121d8b704d53ec2712400,0x846472120f3a007fd0d0,-0x217f919048d0137c5ba682ff3c60,0x2a03f8be03cc2a28635b5c26f6c0] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,a2,aff68_0,band.mn,extra71x0,pt4c0,pt4c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,cr,joint,(P:ℚ),xr,sr] 32 0x11922e8910a4678a7e5e7211109c7b0a4d [_h,_m,_o,_l,_e,_g,_c,_i,_f,_k,_q,_p,_M,_x,qa,_V,q4,_J,gQ,gR,gS,gL,tN,tO,q6,_b,_d] [0x1069cdb5a80c4587b1cdce3a2bd60d8,0xae8fd564bd34bfad4a4dd3d00,0x1c1d36874cc0123b8b06180,0xe493eb2af289b38460fdd004930,0x6957518cec06c726c689030,0x13a13bc5aec11246aef8bbcb64c5,0x604d3753c0d00111dd734bcd168,-0x23e676e959593a97b1bdccf45058,0x5ea906e9fc22c40a9b37a5652d0,0xcbb7913b21fc20ee7e40e1897880,0x140982eb6bea2dbc1966b8e78e80,0xc54e38e48b679149eb63e10da18,0x2e2e0a1cacfb7eb677d88507cbb,0xccf71db02db7b3c75d18a706a8,0x11986c3941ca5d60f31f34e85b0b0,0xd87c9d3d36448d437bb3eb51e00,0x4136efa3f6e28d12b459819a1000,0x326f43220559764f54c1930,0x5344640f9292a108fdd203dab44,0x1f4398ff1d80e79869c80,0x792c2e6f3722676b180,0x133767de71fa61752c84f7c29300,-0x83b64431b52a755f618f075daa00,-0x199eb5e415f0fdd2e734c5323100,0x117ffc7c121d8b704d53ec2712400,0x846472120f3a007fd0d0,-0x217f919048d0137c5ba682ff3c60,0x2a03f8be03cc2a28635b5c26f6c0] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,jn,lm,gm,failure,a2,aff68_0,extra71x0,cc73,pt5c0,pt5c1,pt5c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr] 32 0x1192c7c2218e10879ba37ec941e030db4d [_h,_m,_o,_l,_e,_g,_c,_i,_f,_k,_q,_p,_M,_r,_s,_1,_U,_W,jh,_J,jy,_2,jz,_5,tP,_X,_b,_d] [0xac5f45071ffc8d98db5d98834600d8,0xae8fd564bd34bfad4a4dd3d00,0x1c1d36874cc0123b8b06180,0xe493eb2af289b38460fdd004930,0x6957518cec06c726c689030,0x13a13bc5aec11246aef8bbcb64c5,0x604d3753c0d00111dd734bcd168,-0x23e676e959593a97b1bdccf45058,0x5ea906e9fc22c40a9b37a5652d0,0xcbb7913b21fc20ee7e40e1897880,0x140982eb6bea2dbc1966b8e78e80,0xc54e38e48b679149eb63e10da18,0x2e2e0a1cacfb7eb677d88507cbb,0xccf71db02db7b3c75d18a706a8,0x99bb3ef38fd30ba96427be14980,0x11986c3941ca5d60f31f34e85b0b0,0xd87c9d3d36448d437bb3eb51e00,0x4136efa3f6e28d12b459819a1000,0x326f43220559764f54c1930,-0x6680cec6701e28bb8ea95297a80,0x5344640f9292a108fdd203dab44,0x1f4398ff1d80e79869c80,0x33406763380f145dc754a94bd40,0x792c2e6f3722676b180,-0x8a1df1aabaa6b4d41b5c38aa3640,0x117ffc7c121d8b704d53ec2712400,0x846472120f3a007fd0d0,-0x217f919048d0137c5ba682ff3c60,0x2a03f8be03cc2a28635b5c26f6c0] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,a2,aff68_0,band.mn,extra71x0,pt6c0,pt6c2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr] 32 0x11909d387a77010d714feca2143b5b4f4d [_h,_m,_o,_l,_e,_g,_c,_i,_f,_k,_q,_p,_M,_r,_s,_1,_U,_W,jh,gM,_J,jy,_2,jz,tQ,_X,_b,_d] [0x185f9773272fa9dadac4a36e2046cd8,0xae8fd564bd34bfad4a4dd3d00,0x1c1d36874cc0123b8b06180,0xe493eb2af289b38460fdd004930,0x6957518cec06c726c689030,0x13a13bc5aec11246aef8bbcb64c5,0x604d3753c0d00111dd734bcd168,-0x23e676e959593a97b1bdccf45058,0x5ea906e9fc22c40a9b37a5652d0,0xcbb7913b21fc20ee7e40e1897880,0x140982eb6bea2dbc1966b8e78e80,0xc54e38e48b679149eb63e10da18,0x2e2e0a1cacfb7eb677d88507cbb,0xccf71db02db7b3c75d18a706a8,0x99bb3ef38fd30ba96427be14980,0x11986c3941ca5d60f31f34e85b0b0,0xd87c9d3d36448d437bb3eb51e00,0x4136efa3f6e28d12b459819a1000,0x326f43220559764f54c1930,-0x6680cec6701e28bb8ea95297a80,0x1e1f235d645a6ae4f43288e5bc0,0x5344640f9292a108fdd203dab44,0x1f4398ff1d80e79869c80,0x33406763380f145dc754a94bd40,0x792c2e6f3722676b180,0x8bffe3e090ec5b826a9f61389200,0x846472120f3a007fd0d0,-0x217f919048d0137c5ba682ff3c60,0x2a03f8be03cc2a28635b5c26f6c0] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,i1,a2,aff68_0,band.mn,extra71x0,pt7c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·linarith only[i1,pt8]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+     ·have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
+      have extra71x0:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
       right;right;right
-      linarith only[b.tn,fit65.gap,crs3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,i0,i2,roof,aff68_0,extra71x0]
+      rcases band.price128 heq with extra73_0a0|⟨extra73_0a1c0,extra73_0a1c1,extra73_0a1c2⟩|⟨extra73_0a2c0,extra73_0a2c1,extra73_0a2c2⟩|⟨extra73_0a3c0,extra73_0a3c1,extra73_0a3c2⟩|⟨extra73_0a4c0,extra73_0a4c1,extra73_0a4c2⟩|⟨extra73_0a5c0,extra73_0a5c1,extra73_0a5c2⟩|⟨extra73_0a6c0,extra73_0a6c1,extra73_0a6c2,extra73_0a6c3⟩|⟨extra73_0a7c0,extra73_0a7c1,extra73_0a7c2⟩|extra73_0a8
+      ·linarith only[i0,extra73_0a0]
+      ·linarith only[i0,extra73_0a1c0]
+      ·linarith only[i0,extra73_0a2c0]
+      ·linarith only[i0,extra73_0a3c0]
+      ·linarith only[i0,extra73_0a4c0]
+      ·linarith only[i0,extra73_0a5c0]
+      ·linarith only[i0,extra73_0a6c0]
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,joint,(7 / 2),(x 12 / 2),(P:ℚ),xr,sr] 34 0x21824fab8c2cbc09a014306bec9336f99 [_h,_m,_o,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,_s,_1,_U,_W,qw,f2,qA,gT,gU,tR,_X,_b,_F,_G,_d] [0x275cfb46d37f1b88d97f2aa0c29148,0x15d1faac97a697f5a949ba7a0,0x383a6d0e99802477160c30,0x1c927d655e5136708c1fba00926,0xd2aea319d80d8e4d8d1206,0x3244bd6393f6c27553318a8f651,0x10d7719c992c4e58e7dcfd63cac,0x266e5591089271b561749f513f8,-0x6305bfc418c4db0fddd8e017830,0x8a144667ecd79b235f292108b0,0x1976f227643f841dcfc81c312f10,0x281305d6d7d45b7832cd71cf1d0,0x20ab6e4573361f2f070f72a7f6c,0x792ed4662064d2b4f8c8818c87,0x133767de71fa61752c84f7c2930,0x2330d8728394bac1e63e69d0b616,0x1b0f93a7a6c891a86f767d6a3c0,0x826ddf47edc51a2568b30334200,0x64de86440ab2ec9ea98326,0xf739a5bbd52106b9035ce7d2d8,0x4cddfb1da7757720baf07e67940,0x266e5591089271b561749f513f8,0x3e8731fe3b01cf30d390,0xf2585cde6e44ced630,0xcb21cca37a633fe41a4e4409900,0x108c8e4241e7400ffa1a,-0x6305bfc418c4db0fddd8e017830,-0x13372ac8844938dab0ba4fa89fc,0x13372ac8844938dab0ba4fa89fc,0x5407f17c07985450c6b6b84ded8] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,i0,i2,roof,aff68_0,extra71x0,extra73_0a7c1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,joint,(7 / 2),(x 12 / 2),(P:ℚ),xr,sr] 34 0x2182c47cabca8e3a4adf04f80c1417d72ba0da7b9 [_h,_m,_o,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,_s,_1,_U,_W,f2,qA,gT,gU,tS,fC,_X,_b,_F,_G,_d] [0x2c960ce13959b59a831ac6f186e55548d44b28,0x39a9d2f70523672f878a68c88840065220,0x51b3e5b7760f71ba3f1c17ec5dc970,0x222d6067d6c630bcde28865102143d77c4e,0x1f498aae7aefca8a1ef8365c23f8c0ae,0x352b7f4be175dc4da21f4651009536a29cd,0x1247fbfb7cbc670660d054891388a60393c,0x23bbf8f00372cd4b563faa4ecda98a7c398,-0x60cd4a2e24cf0cd54c1a3d6b0e9f25f29f0,0x8cf42017e1e0070b737202c85101999bd0,0x1b698566661f1c1042d1e89c665927f91ad0,0x3e3f6e01fae0ffbecffbc278da49778c490,0x1e1ea91b95ab1f64453cca2c73c6ecf5bbc,0x7a22a27c42b87f13ebb5263881eb36eccb,0x11d8f8a7c7b47c675d7619141070f2ba6d0,0x1fc3379c260a1b33b5ac7e08aa9bcf5ccafe,0x2a50adaa0d63c60de41fc22094674eb28c0,0x5ecb2737e5bbd584eb4d44356469c6eda00,0x5f666adc54c93dca67603b501ab6ae,0x47c60031c6cf8dd57224778d2d7cbcd24c0,0x23bbf8f00372cd4b563faa4ecda98a7c398,0xa04212688fbdd329d6281e1e950,0xdfd2b1e00f96ef8b7d665eb1f0,0x1dc17379f26d89dbe9da76f766980,0xefd48553cccd54460a9ddee3ce66cbb8978,0xf48a8ea01722c2783c9c6e10fb2,-0x60cd4a2e24cf0cd54c1a3d6b0e9f25f29f0,-0x11ddfc7801b966a5ab1fd52766d4c53e1cc,0x11ddfc7801b966a5ab1fd52766d4c53e1cc,0x53a3ad1d0adf882d82e99f679b8ff960438] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,i2,roof,aff68_0,extra71x0,fresh0,extra73_0a8,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have aff68_0:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
+      have aff68_0:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       rcases (band.envelope128 heq).2.2 with low70|new0|new0
       ·linarith only[low70,i0]
-      ·have extra71x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra71x0
+      ·have extra71x0:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
        right;right;right
-       linarith only[b.tn,gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,i0,i2,a2,aff68_0,new0,extra71x0]
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,joint,(P:ℚ),xr,sr] 32 0x1d7939ae53fc62049d5d1f06fbe4659cf6194d5 [_m,_I,_o,_l,_e,_g,_c,_i,_f,_k,_q,_p,_M,_r,_s,_1,_U,_W,qw,f2,_J,tT,tU,tV,_X,_b,_d] [0xe4271d70c3b6bf2da10d724e897510b408,0x2f4a3fd15592266cb87226ce4400,0x6648470906dce84f89899a1be00,0x17f94bcca0e8c797cda822d4e7267d298,0x7db89db4e184bbfa311da87d0298,0x2104ed9fa59f17a9a3127926b3d94cbdf,0xa19bd16d67f14251ea14e2568c3345b8,-0x3c634ebd366fda671890c8a3757cd5788,0x9f3aa286d400bbbf6d7aa080a2e57410,0x156b92fa653365674932ce8342091a11c0,0x21b432e93b231c76c5225d3d1f1a1d080,0x14c44d31cee23a8fb579ef7be6100e088,0x4dade2f7e287547c3c6b3d61e5c3c101,0x158c5d41452c3028fa5b29f2829af4f8,0x10297951574fc5cc7efa0d85bde270780,0x1d97cbbe73b54892cc694a202020e8ced8,0x16d64a9948521f91158b1207de041eb00,0x6d93f9ebebc3a17b01917be2bd0536800,0x54d7f08b7c5679cbc83d161e15f8,0x2d0277a9787b4e2b39dc191124b6149a0,0x158d77d5e9c20652d30f39f850246f300,0x8c105e28419f390a5b5090a850ef384c,0x3496f6882fbea8986fdbfec300,0x55939abfd5ad5ea0382af063da0f13e00,0xcbd16cebb88d48a22b2b9880,0xdeb0ace05e305c2ff15718328,-0x3858fd40f977915f699fb0c5fcffc78a0,0x46acb2ea5a617da4af79e5c1778c9f680] rfl (by decide +kernel) ⟨gate.cross3,fit65.gap,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,i0,i2,a2,aff68_0,new0,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
       ·linarith only[i1,new0]
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have ct_cashE128x68pef07a3e363:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_cashE128x68pef07a3e363
+     ·have ct_cashE128x68pef07a3e363:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       rcases (band.envelope128 heq).2.2 with low70|new0|new0
       ·linarith only[low70,i0]
-      ·have extra72a424x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra72a424x0
+      ·have extra72a424x0:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
        right;right;right
-       linarith only[b.tn,fit65.width,crs3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,hpp,i0,roof,ct_cashE128x68pef07a3e363,new0,band.mn,extra72a424x0]
-      ·left;linarith only[band.cc,crs3,jn,ln,gn,gm,failure,hpp,fine,fresh0,roof,band.mn,b.n0,b.n3,b.p10,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hm,b.ixn,b.r0,fit65.width,gate.crossFour68,new0,b.hz,jo]
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),(7 / 2),(x 12 / 2),joint,xr,sr] 34 0x11e7dcc7d6764859b2cda5b08f228da491223db [jA,_m,_o,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,_s,_1,_U,_W,jh,jR,qA,tW,tX,_2,tY,_X,_b,_F,_G,_d] [0x1017d8c8f0e8a486e090be9de83a9a850eb8,0x132d8d51b1496b8ee9c9cce53a0,0x1e0dcb63756f6aa4e6083133f220,0xf3c63ea19bddd1a87e8d55b095a408d1,0x4e2a81d43a208ebbdb77a6b51e91,0x1ade69b8eeec1dc34e391331bbe2e338b,0x8fca09d3e592dd45572de462132e915c,0x148aa909e3f48839606c37cf12326b1f8,-0x34ed9f38d815a0ac22a7180b0cc138c80,0x49ce063212e7516f18c01b9070bff16c,0xd9cef4b462db66b4fd10948d7a57d9528,0x156b6a321f0d862521528e7bf264fd0b0,0x117a2eff2db1a281bbe0adbf652db34e4,0x40c5ec5de84230e58475c077f51d9b51,0xa45752b957afe1a142761d99f0175a50,0x12ce96aa902e9d349cfedc6727afcb6349,0xe837357e297142d30df1ab6aa29740a0,0x45a3a8fc92f21574ee638238b82116b00,0x35eb82906b49c1938209650856b1,-0x148b02d4f17f81715b3fe116cd2397460,0x1beb76a0b68d9aa3ee6ac57813e9974d4,0x148aa909e3f48839606c37cf12326b1f8,0x216c040da3a319c846e7420220,0x3bdd5d861d5a5e80575f4161f0a943480,0xa45816a78bfc0b8ad9ff08b6691cba30,0x8187ecc832cf303bb57c2db0,0x8d864b71129b73d6b49aa3e9f,-0x34ed9f38d815a0ac22a7180b0cc138c80,-0xa455484f1fa441cb0361be78919358fc,0xa455484f1fa441cb0361be78919358fc,0x2cea5128f0c4a4b1d78392e9a29098bf0] rfl (by decide +kernel) ⟨fit65.width,crs3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,hpp,i0,roof,ct_cashE128x68pef07a3e363,new0,band.mn,extra72a424x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·right;right;right
+       have freshOffer73x2:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,j,g,db,back,dt,du,ix,l,(P:ℚ),joint,cr,xr,sr,(7 / 2),(x 12 / 2),sl] 35 0x13d75f630510a9f5044166d30dc45a828d [_m,_h,_f,jr,tZ,qI,gW,w0,w1,q5,_o,_l,_S,_j,_T,_c,_s,w2,w3,w4,_O,w5,jA,gX,w6,w7,gJ,w8,_b,_d,_Z,_0] [0x1b672d54f1c196e2532cfec2c633dc0,0x28acbf021b59c2b75a7c800,0x1a1aef73d93d5e46af7c2cfd362d8,0x104690d0bb74092c2e6264b640240,0x177c13a8d1eacb2037160362c7240,0x41dc83bf3e8bf1739c1dd80,-0x67eb351262d9683553399328b6,0x86f69b5a893f7eb20e7047836c,0x161d1546e57bdab3c1b500,0x4d95bbef579875b74f0d1a6521c0,0x33f59a89316cb41aa99cc9945b,0x260e8068ea1afdb9565cf0981198,0x11419a45e7ae539cd08c2f7c698,0x248c8df042f7188b52713905bd60,0x4d95bbef579875b74f0d1a6521c0,0x248c8df042f7188b52713905bd60,-0x4d95bbef579875b74f0d1a6521c0,0x1c7febdda7d5d53d5e04bbc76780,0x3c1a309317641428313e9349a000,0x2b7cdb0b37920020c3b69eca7060,0x109d5587dfd214076d87f47f2fa0,0xd99c85de4dc7f21c0ccd0944ec60,0x26caddf7abcc3adba7868d3290e0,0xe5136f24e09223a65c2ef66900,0xc794702097302bf48e83c372f245,0x1857f96131819f711412179bf0c0,0xe7dd6ea8f9241c6bc80,0x186455bfbedce17f68927b934b80,0xb31bc1448cf3b9aeb298,-0x4d95bbef579875b74f0d1a6521c0,0x3768337f8b9e4ee3150e81b1c080,-0x26caddf7abcc3adba7868d3290e0,0x26caddf7abcc3adba7868d3290e0] rfl (by decide +kernel) ⟨crs3,jn,gn,gm,failure,hpp,fine,fresh0,roof,band.mn,b.n0,b.n3,b.p10,b.p13,b.p15,b.p16,b.un,b.sn,b.ha,b.hm,b.ixn,b.r0,fit65.width,new0,jo,freshOffer73x2,cc73,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have ct_cashE128x68pef07a3e363:=prices ⟨2145700782,1851418987,-1743609316,649794923,788927103,-1345825938,-857452777,11046815,276199528,2101297888,24544047,12968664,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_cashE128x68pef07a3e363
+      have ct_cashE128x68pef07a3e363:=sharedQuote26 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE128x68pef07a3e363⟩⟩
       rcases (band.envelope128 heq).2.2 with low70|new0|new0
       ·linarith only[low70,i0]
-      ·have extra72a432x0:=prices ⟨20000003000,3000,-19999997000,4735982168,10331910945,-15067892713,-9310321595,937943834,3552750476,20000000120,553225629,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
-       norm_num[Line53.total,Line53.offset] at extra72a432x0
+      ·have extra72a432x0:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
        right;right;right
-       linarith only[b.tn,gate.cross3,fit65.width,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,i0,a2,ct_cashE128x68pef07a3e363,new0,band.mn,extra72a432x0]
-      ·left;linarith only[band.cc,crs3,jn,ln,gn,gm,failure,hpp,fine,fresh0,a0,a1,a2,band.mn,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.un,b.r0,b.r1,fit65.width,gate.crossFour68,new0,b.hz,jo]
+       apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr] 32 0x9615f487ff7f4125b97d57bece58607591b2a5d [_m,jA,_o,_l,_e,_g,_c,_i,_f,_k,_q,_p,_M,_r,_s,_1,_U,_W,jh,jR,_J,jy,w9,_2,jz,_X,_b,_d] [0x7d5553a932b84bd6a77ca614e25469a82a58,0xf06e5b1bab7b55273041899f9100,0x996c6a8d8a4b5c774e4e6729d00,0x79e31f50cdeee8d43f46aad84ad204688,0x271540ea1d10475dedbbd35a8f488,0xa7e03510ccfb35ec4a25eefe000e399d5,0x335a5be00ed4e6694b2aba61f764dd8e8,-0x13305e68eb4ee01714828d96da996bc8d8,0x3298c91fa16c03887752dda799d6eacb0,0x6ce77a5a316db35a7e884a46bd2beca940,0xab5b5190f86c31290a9473df9327e8580,0x699508e8f1a0310393a6664cb5c43d3d8,0x18aef6cb3ea5655d3e124b4e53bbe57cb,0x6d8e3034bfc2d68757967efb0bb790a8,0x522ba95cabd7f0d0a13b0eccf80bad280,0x9674b5548174e9a4e7f6e3393d7e5b1a48,0x741b9abf14b8a16986f8d5b5514ba0500,0x22d1d47e49790aba7731c11c5c108b5800,0x1af5c14835a4e0c9c104b2842b588,-0x36c9e672cc393503826889bb5d6529880,0xdf5bb505b46cd51f73562bc09f4cba6a0,0x2c81c3956de72726fb952395fcc292c44,0x10b60206d1d18ce42373a101100,0x1deeaec30ead2f402bafa0b0f854a1a400,0x1b64f339661c9a81c13444ddaeb294c40,0x40c3f6641967981ddabe16d80,0x46c325b8894db9eb5a4d51f4f8,-0x11e7b3d84d0f97937e7bca19e9764516e0,0x1675289478625258ebc1c974d1484c5f80] rfl (by decide +kernel) ⟨gate.cross3,fit65.width,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,i0,a2,ct_cashE128x68pef07a3e363,new0,band.mn,extra72a432x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+      ·by_contra! contra73
+       obtain ⟨no0,no1,no2,no3⟩:=contra73
+       have freshOffer73x2:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+       exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,cr,j,g,db,back,dt,du,ix,l,joint,(P:ℚ),xr,sr] 32 0x7b041a5ec672f827bac2e85d5a6b1ad193c902479 [wa,_m,_f,_k,gY,wb,gW,wc,_R,q7,gZ,_o,_l,_e,_g,_c,_i,_O,y0,jA,gX,we,wf,wg,wh,wi,_b,_d] [0xa910310b7d14ed32203e5614fb62035adc6000,0x2a9bb6fc68365110d48a30de4c9b7bcce7f,0xf678bb492cb76692c98dcd72670a00,0x899c1dfa0d47ebc220ebcebab510be01e194,0x59a3013d00e979ac1426384174c8832da860,0x7f8ead3ca2c7c3f0db22768450e4cadb4060,0x15a70e57b7321d9fbd4de4511081dc0,0x251c25f7d91a18caea8ea31b2dcc88a984,0x7d49ff7faf5c5f6651181b0e04600,0xb2857df4428b5a16936c27f60c805a8c940,0x5b56bdb8355448ade9d685c482096f37480,0x86ee1dd63befd1623ea156dd4744e4e1ee0,0xd328034efc5dc8ca42b14d742504a187814,0x3d649f3ce01c07af428327bba56bbe2d74,0xbaa999cbb5e9d2aebfa4f416c78cd6c6950,0xb2857df4428b5a16936c27f60c805a8c940,-0x10ddc3bac77dfa2c47d42adba8e89c9c3dc0,0x1f51f8b2a5d07d26cac5ca141d65f4cc430,0xb354d967cf9b9bad45932122086a2991040,0x2b97601e069b88b454cad118c53b75aaa60,0x32cecf0f1ff818c6949baa31b590e1bf80,0x43e43c2fd93e8b02a5192282d6e3c3a3ebaf,0x21a82480a663299846b0e4f434bc7711300,0x3fc11c225fa3e8b4825b56d7140,0x2d6424c9dff84848229a8d265445cf9b182,0xc4ea75784154c4171114477588c,0x2e938d066380fda89065dc41a730,-0x10ddc3bac77dfa2c47d42adba8e89c9c3dc0,0x12fcd60bed9cd4eb1be83504682182dbda00] rfl (by decide +kernel) ⟨band.cc,crs3,jn,gn,gm,failure,fine,fresh0,a0,a1,a2,b.n0,b.n3,b.p9,b.p11,b.p16,b.p17,b.un,b.r1,fit65.width,new0,jt,freshOffer73x2,cc73,no1,no3,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have hp2:128≤P:=by omega
-    have fresh0:=prices ⟨241557883,205289274,-194064375,71949313,87872400,-159235043,-93891594,2863254,27916957,50,2484809,10475733,215970,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh0
-    have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh1
+    have fresh0:=sharedQuote20 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
+    have fresh1:=sharedQuote29 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
+    have cc73:2*cr+512≤x 15-2*x 19:=by linarith only[band.cutAll73 (by omega),hpp]
     rcases band.p256 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2⟩|⟨i0,i1,i2⟩|i0
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have co_fixed69x2531:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at co_fixed69x2531
-      right;right;left;linarith only[u0,ri,jn,lm,gn,gm,failure,i0,i1,i2,i3,roof,co_fixed69x2531,b.n1,b.n3,b.p8,b.p9,b.p11,b.p13,b.p16,b.tn,b.r4,b.r6,hpp,b.hz,jo]
+     ·have co_fixed69x2531:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2531⟩⟩
+      right;right;right
+      have freshOffer73x6:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,db,j,g,back,dt,ix,l,joint,cr,(7 / 2),(x 12 / 2),(P:ℚ),xr,sr] 34 0x5073d3fa42aafea82bb5fcec32ac5e99ddcb [qx,_k,wj,wk,f0,jY,ju,qV,wl,wm,_n,_l,fp,_e,_g,_j,_c,_s,wn,_C,_h,_o,q2,wo,wp,_b,_F,_G,_d] [0xa6c54c0aa2a54399be741c943155eb800,0x36e0c8713dfec8ceec65eef8f66f3f0,0x731e70a866b206288de91906450f8c0,0x324442b2f0193195231ffdf8cfd3f00,0x102371e39cfa025fb231f0035f,-0x378c8b1fc1af2717fa2fe70d695ce80,0xeb54e901deb52289d32bae7b1c64400,0x3727c5743853c23a6d5bb757c00,0xd63e19c613f10462787bf8e8e4da00,0x9f632214fbc05c0d198a7bf54a5000,0x25a678d2a80f3a4eec087e80,0x1850bff878c3e3f3cc0e71a44963c8,0xfbd129d9292645f0fb4486d50508,0x3446f49c01147e9c852f0b3b1f3b00,0x977f16c31c4dfd7a3ae5cefb7113e0,0xd49dce4469b70bbbdc956c4decad80,0x9f632214fbc05c0d198a7bf54a5000,-0x140adb350d1451a3eaeccc2259ae500,0xd085be3ca70a018270e43d0ab71100,0x142952277ab097c632a848c60a12a0,0x7f1b9e200f209de7ad58dd680,0x3c72b474d45cf686565b9e9c48bd270,0xd3825c6fb26d350dbce9c9f6841f48,0xce17f30c2b3f6cd3c86312e03b60a0,0x12c1e42bf4c906874d4880,0x306c3c276195bdf746b039a,-0x140adb350d1451a3eaeccc2259ae500,-0x4fb1910a7de02e068cc53dfaa52800,0x4fb1910a7de02e068cc53dfaa52800,0xd49dce4469b70bbbdc956c4decad80] rfl (by decide +kernel) ⟨u0,jn,gm,failure,i0,i1,i2,i3,roof,co_fixed69x2531,b.n1,b.n3,b.p8,b.p9,b.p11,b.p13,b.p16,b.tn,b.r6,gate.cross15,mv.un,b.n0,ln,freshOffer73x6,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have co_fixed69x2531:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at co_fixed69x2531
-      right;right;left;linarith only[band.zn,u0,ri,jn,lm,gn,gm,failure,i0,i1,i3,a0,a2,co_fixed69x2531,b.n1,b.n3,b.p9,b.p11,b.p12,b.p13,b.p16,b.tn,b.sn,b.ha,b.r6,hpp,b.hz,jo]
-    ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra72a455x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a455x0
-      have extra72a455x1:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a455x1
+      have co_fixed69x2531:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,fixed69x2531⟩⟩
       right;right;right
-      linarith only[b.tn,crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,p2,jn,ln,gm,failure,hpp,i0,i1,i2,i3,roof,extra72a455x0,extra72a455x1]
+      have freshOffer73x6:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,du,db,j,l,g,back,dt,ix,joint,cr,(P:ℚ),xr,sr] 32 0x73c2f65f5bdf858f3c8e7f551f54306d21f437ad0e73 [wq,qx,_k,wr,ws,wt,jY,qV,_R,gZ,wu,_n,_l,_e,_g,_c,y1,_w,_h,_o,_i,y0,y2,ww,q7,wx,wy,_b,_d] [0xdc6ee9897c936783a52e57446c1ef88c0d9741900,0x11ac1d20390c79679e885a9a2db3bb27e84f1200,0x5275a1f0d8dd2c4ed70b75366de64e143796bb0,0x85ad7e0ad68aa0716ae9b7b57fb63fa5047c640,0x11a111e8a067092d0f980b20a6e9f3557350e0,0x25c9ba58c1e04f99bb18d8dd7430cd963f85b00,0x16a6cb9d7d5bc3c8e6d2199b3c505b79fb,0x1291df85298f5511526c5270d103f908869eb400,0x1158aced175a1179b0202b3703b29275d746780,0xb927328090af5c0798f761440f5de93a4aaa80,0x8ae699f3b443f7b94e81d5df16198346bf9d80,0x2f5ca2fa2771105750b6262a7241c380,0x2be66e76423a23f1f37cf079da1034f3803ee8,0xd52a8490dffa60966c05f889cf86085216568,0xb13cab8aef385430cf0db330ac76c791a9a480,0xb927328090af5c0798f761440f5de93a4aaa80,-0x115cd33e76887ef729d03abbe2c33068d7f3b00,-0x8798f8a125500ed9a92cc5599e531a2167a9500,0xa019af58559605e4c8de2a67e773a81c0,0x5951d82b9d2f6dd7cc0259e0529499d3a75c830,0x147973416b34b7634c7743ee2c9b8ee40919208,0x16d2097a6137d41f137446542acd0fb0d95800,0x2e40988cdc6b644e4a758b64f94465f38b0d00,0x43cc7c5092a8076cd49662accf298d10b3d4a80,0x385716e3deb3731f536b77e1f78480,0x5ca60166d7d8936b040c4a7a1cd51d53349080,0x19750900825c44dac8c93bfdaadc80,0x3d366179d6f75792696445a77c3c742,-0x115cd33e76887ef729d03abbe2c33068d7f3b00,0x1146f586a158eac83e6c87a94ba9227fdb00a80] rfl (by decide +kernel) ⟨band.zn,u0,jn,lm,gm,failure,i1,i3,a0,a2,co_fixed69x2531,b.n1,b.n3,b.p9,b.p11,b.p16,hpp,gate.crossFour68,mv.un,b.n0,b.p17,b.r1,band.mn,p3,a1,freshOffer73x6,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+    ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
+     ·have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra72a455x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      have extra72a455x1:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
+      right;right;right
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,joint,back,(P:ℚ),xr,sr,j,l,g,(7 / 2),(x 12 / 2)] 34 0x84bdd54026f76b699567ea0cc25301a074447c33a2e2e47 [_m,_o,_n,_e,_g,_j,_c,_i,_f,_k,_q,_p,jB,qo,_4,j0,j1,ja,y3,ju,js,q3,ji,jj,j2,_b,_d,_Z,_0] [0x18a2a111aeeb883c15f910662e0ff27b09edcaddcd580,0xa5f01a829ef90b023e4176ffff948c3b2f00,0x1757a0e62f964aa9d1dbdaa3ebb5de8623c0b847c0,0x42004115106d38a1ab03236d90c69a1b1125719b8,0xe135bce7aa2c956fef6408ddd84a84ed65636abf0,0x7b07778b537234f3ed1ea13e66ac559fd73f0be40,0x9fc3f3bca37baba76e5bf5fccfb8dcc4b01ee5380,-0x1aa5edf885781f269b3bbfd2c3ccf29b6eb4e92600,0x196cd469641e4dc3c02fc560552dc15a044c8b540,0x5b9573938b95bbdda2cf1ea0cd43f0683008f9d450,0x6c3323ac0e5092a40ed2fe4330f728a6174a2c080,0x5a27f838d84ec440ecbf5d57b7bb3f3b9e683d4c0,0x21535d797680c8d848ac00e5eda2c99e4765f5a50,0x38a65d02eb58714977c8c64c5ac180,0x9d3206b5e8a312d082db443ac0cd80b33b48c71988,0x100d1f033bf7523171d45ebb80245a99e521a7260,0x2f61e064077cdfb2b5f64f827b19354bdfde0e5900,0x1a13a1f2c8e486e10f8049086adce20ea1a69,-0x5293a26f3a87188d0b35641eed7a67eb02029aefc0,0x15a32e5b42d19253a16d697fa2de155120d1bd7f000,0x5228331738fdd276ad15007008ad6c9fcb4d80,0x13f902943ac8032ea58d040f50f3278710f2b35600,0x9fc3f3bca37baba76e5bf5fccfb8dcc4b01ee5380,0x1f66f1da753689371fecee1a3c33b5700,0x37040e20aeb7614998452b2e67b2b11c480,0x4744a19f55b79bbba5cfa4738c95ef32de,-0x1aa5edf885781f269b3bbfd2c3ccf29b6eb4e92600,0x13ae2c169bc3a3043da9d1417731e9a4386d976800,-0x4fe1f9de51bdd5d3b72dfafe67dc6e62580f729c0,0x4fe1f9de51bdd5d3b72dfafe67dc6e62580f729c0] rfl (by decide +kernel) ⟨crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,p2,jn,ln,gm,failure,i0,i1,i2,i3,roof,extra72a455x0,extra72a455x1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra71x0:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+      have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra71x0:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
       right;right;right
-      linarith only[b.tn,gate.crossFour68,u0,b.n0,b.n1,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.ixn,b.r6,b.r7,p2,jn,ln,gm,failure,i0,i1,i3,a2,ct_payE256unit364,extra71x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,db,ix,cr,joint,back,(P:ℚ),xr,sr,j,l,g] 32 0x20c8827b3564662557b69af1ad5e2e4e1a83476c622136f [_w,jr,_o,_n,_e,_g,_H,_c,_i,_k,_B,_p,_M,wz,qo,_4,wA,wB,ja,y3,js,_J,wC,wD,wE,_b,_d] [0x4cc4cfb5636d38b529a6c16d2a8bda0567f6aab79d80,0x6e624dbf3ef4907fe7462642348c5be00,0x87325681080d237505672c64921a9a6efbdc7880,0xe5a47d73be41d4074909c6161a865739afd7f0c0,0x11b953f7cef554174c19b8804e19b10e5dcd680d8,0x25a71a49da823917f9cf903664e5253e1d47cf7d0,0x25610d07c1b4b423fb2c4639e162191a29cec5800,0x18e9fd3e3b4e7b10ae1a1c4f551a8525a2aeda3c0,-0x49336de64c8273700a83f72f5a6a7a92444916980,0x94522eeeb373d5eecd14aa93718d75329f627900,0xf3276451465fd4815351063c694d86f890bb39090,0x3269dfcc76aeffc2992e3acca78ac89526fbb700,0x609156a5bc264be29a7545d1a99e00e29e03a030,0x18eac2936e6f4d7ebd495446859b7a20f5474680,0xe1e71391b44a93c8834b2d4c7d2c80,0x2d4425c2fc662599febb8104966c63f1bbcc4dcb68,0x576bd2f6bd1ac9453e1b76bcb6836e5898b1754e0,0x1446d8a3907dfe406ce08255756fdc93185b6f1500,0x63fa9e1560ff7eaaa77333b00befc92d66e5,-0x12a4f8301b4588aaca5b4ddd8231a58a50c0298100,0x50d19c2db316c62f1576b1b1cffb14bc9c4f719800,0x4ac1a611f848077cc3f9d1bb3e649251205f8a500,0xa1f5f0be4dd377b7ce5ca3ca647299d63a4f4a40,0x189e74d098640e314098023c1f79f900,0xc9519a2166881e3e5293f68a2454213e80,0x12eaaabf36187e2254968992c3157ab026,-0x5d7166a8e31c0ff8f52053b17677d8d1b8fa939c0,0x4a7598c36e91a99fae7170debdc57666d1a763c00] rfl (by decide +kernel) ⟨gate.crossFour68,u0,b.n0,b.n1,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.ixn,b.r6,b.r7,p2,jn,ln,gm,failure,i0,i1,i3,a2,ct_payE256unit364,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra72a467x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a467x0
-      have extra72a467x1:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a467x1
+     ·have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra72a467x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      have extra72a467x1:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
       right;right;right
-      linarith only[b.tn,crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,p2,jn,ln,gm,failure,hpp,i0,i1,roof,band.mn,extra72a467x0,extra72a467x1]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,joint,back,(P:ℚ),xr,sr,j,l,g,(7 / 2),(x 12 / 2)] 34 0x84d2f455e4bf00cab0a8fc16b84e56a1a3b8a9aeced29c7 [_m,_o,_n,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,jB,qo,_4,j0,j1,qZ,jx,y4,q3,_t,ji,jj,j2,_b,_d,_Z,_0] [0x16b5504769ab4d83484020f47e5c8fc23ee5b98fe9580,0xa5f01a829ef90b023e4176ffff948c3b2f00,0x1757a0e62f964aa9d1dbdaa3ebb5de8623c0b847c0,0x42004115106d38a1ab03236d90c69a1b1125719b8,0xe135bce7aa2c956fef6408ddd84a84ed65636abf0,0x7b07778b537234f3ed1ea13e66ac559fd73f0be40,0x9fc3f3bca37baba76e5bf5fccfb8dcc4b01ee5380,-0x1aa5edf885781f269b3bbfd2c3ccf29b6eb4e92600,0x196cd469641e4dc3c02fc560552dc15a044c8b540,0x5b9573938b95bbdda2cf1ea0cd43f0683008f9d450,0x6c3323ac0e5092a40ed2fe4330f728a6174a2c080,0x5a27f838d84ec440ecbf5d57b7bb3f3b9e683d4c0,0x21535d797680c8d848ac00e5eda2c99e4765f5a50,0x4fe40a50eb200cba9634103d43cc9e1c43cacd580,0x38a65d02eb58714977c8c64c5ac180,0x9d3206b5e8a312d082db443ac0cd80b33b48c71988,0x100d1f033bf7523171d45ebb80245a99e521a7260,0x2f61e064077cdfb2b5f64f827b19354bdfde0e5900,0x1a13a1f2c8e486e10f8049086adce20ea1a69,-0x9fcaa5e36ef9e163c01d89228b1981a3ec93f51c0,-0x48970c9b105d48b643d136d204e4d1fc1e614e7160,0x15a32e5b42d19253a16d697fa2de155120d1bd7f000,0x9fc3f3bca37baba76e5bf5fccfb8dcc4b01ee5380,0x4fe552f1b77cf0b1e00ec491458cc0d1f649fa8e0,0x1f66f1da753689371fecee1a3c33b5700,0x37040e20aeb7614998452b2e67b2b11c480,0x4744a19f55b79bbba5cfa4738c95ef32de,-0x1aa5edf885781f269b3bbfd2c3ccf29b6eb4e92600,0x13ae2c169bc3a3043da9d1417731e9a4386d976800,-0x4fe1f9de51bdd5d3b72dfafe67dc6e62580f729c0,0x4fe1f9de51bdd5d3b72dfafe67dc6e62580f729c0] rfl (by decide +kernel) ⟨crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,p2,jn,ln,gm,failure,hpp,i0,i1,roof,band.mn,extra72a467x0,extra72a467x1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra72a472x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a472x0
-      have extra72a472x1:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a472x1
+      have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra72a472x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      have extra72a472x1:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,p2,jn,ln,gm,failure,hpp,i0,i1,a2,band.mn,extra72a472x0,extra72a472x1]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,joint,back,(P:ℚ),xr,sr,j,l,g] 32 0x8b77acc07d27811a922d5ff519a2d8d61b7b2fd04c25f1f [_m,_o,_n,_e,_g,_c,_i,_f,_k,_q,_p,_M,_r,jB,qo,_4,j0,j1,qZ,jx,y4,_J,_t,ji,jj,j2,_b,_d] [0x164afc3e13000014eab20e80a83bd11a517f03001c330,0xa5f01a829ef90b023e4176ffff948c3b2f00,0x1757a0e62f964aa9d1dbdaa3ebb5de8623c0b847c0,0x42004115106d38a1ab03236d90c69a1b1125719b8,0xb3719b15a0ad2843f91c5bbc17743b050d9a9115a,0x670ef913bf02bf7eff53227eccb53a07413b2f3d0,-0x1393412e2b90a58d31ae58443d456e2ab9938b0030,0x26bd28b91c689c11b40cc48abbd27e6a684f1e6e0,0x5b9573938b95bbdda2cf1ea0cd43f0683008f9d450,0x6c3323ac0e5092a40ed2fe4330f728a6174a2c080,0x38df25718b95007e0b16df6db71f6692a461cd8b0,0x19d62e0c9ed6fccc6f7fb15e13e61f450f2482e66,0x6a82a27dc252726f9ee7f9533525e883201498d0,0x4fe40a50eb200cba9634103d43cc9e1c43cacd580,0x38a65d02eb58714977c8c64c5ac180,0x9d3206b5e8a312d082db443ac0cd80b33b48c71988,0x100d1f033bf7523171d45ebb80245a99e521a7260,0x2f61e064077cdfb2b5f64f827b19354bdfde0e5900,0x1a13a1f2c8e486e10f8049086adce20ea1a69,-0x35480365aca76ef421358fcf55f39920cc7f5c4c0,-0x48970c9b105d48b643d136d204e4d1fc1e614e7160,0x15a32e5b42d19253a16d697fa2de155120d1bd7f000,0x2b45120316f17e7d588e3d49cd97667545085e148,0x1aa401b2d653b77a109ac7e7aaf9cc90663fae260,0x1f66f1da753689371fecee1a3c33b5700,0x37040e20aeb7614998452b2e67b2b11c480,0x4744a19f55b79bbba5cfa4738c95ef32de,-0x1253b946b249ae35e2d1a05843a5fc7130334d35c0,0x13ae2c169bc3a3043da9d1417731e9a4386d976800] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,p2,jn,ln,gm,failure,hpp,i0,i1,a2,band.mn,extra72a472x0,extra72a472x1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra72a476x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a476x0
-      have extra72a476x1:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a476x1
+     ·have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra72a476x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      have extra72a476x1:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
       right;right;right
-      linarith only[b.tn,crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,p2,jn,ln,gm,failure,hpp,i0,i2,roof,band.mn,extra72a476x0,extra72a476x1]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,joint,back,(P:ℚ),xr,sr,j,l,g,(7 / 2),(x 12 / 2)] 34 0x1e631649e0a964dc2400110ca397d788c0cb [_h,_m,_o,_n,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,qo,_4,j0,j1,qZ,y5,y6,q3,_t,ji,jj,j2,_b,_d,_Z,_0] [0x565742e7749cde20458d9d0bde652b000,0x9710f807c8ebd8c3ea176620f2040,0x26120644548179fc62120ff80,0x52c1b94f28d2a6793e161e06f052c0,0xf13ec75b3fa83f428366c1553ba48,0x337daedf4a8ec8a49adb50b1cc47c0,0x1f3b9bbed9715245145979a9e2f540,0x248376828db692a7309c0563228180,-0x6171ed67e929d2f4a642a1b3aa4100,0x5ce506511a2771fcc9e92941b4c50,0x1486149c2c0771cd653f69cdd961670,0x18d9a8643936a9b65f191e9559ba00,0x117d5af51b2397353ec7d72ff22b40,0x79dcedcab6e6809aeb4d38a10f7f0,0x124235f770710b8e09cf90bec725c0,0x247cf9b6e5fe568813100390e9a1378,0xdca9965ca4f1ae4a5247ea80060a0,0xbcdfeae5e0d51003d5271d8ed5ef00,0x5e65291e9d1cb6bf21718f2df,-0x2484ff2f4f7dad6712dc7b1ed0f380,0x10968e632d76fff8e250aeee24f8910,0x4f1593367aae53af91131716694c000,0x248376828db692a7309c0563228180,0x12427f97a7bed6b3896e3d8f6879c0,0x73467faa3022552546180,0xc9085a4c6b06955e9418fc0,0x1058f7ec457a561724cdcd2,-0x6171ed67e929d2f4a642a1b3aa4100,0x47f238483b1ec5f9859b9b2a4251c0,-0x1241bb4146db4953984e02b19140c0,0x1241bb4146db4953984e02b19140c0] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,ln,gm,failure,hpp,i0,i2,roof,band.mn,extra72a476x0,extra72a476x1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra72a481x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a481x0
-      have extra72a481x1:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a481x1
+      have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra72a481x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      have extra72a481x1:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,p2,jn,ln,gm,failure,hpp,i0,i2,a2,band.mn,extra72a481x0,extra72a481x1]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,joint,back,(P:ℚ),xr,sr,j,l,g] 32 0x1fe7c70b074905d1b931cfb00761d8890183 [_h,_m,_o,_n,_e,_g,_c,_i,_f,_k,_q,_p,_M,_r,qo,_4,j0,j1,qZ,y5,y6,_J,_t,ji,jj,j2,_b,_d] [0x54d27307826bd802a53dffaa80c3bc070,0x9710f807c8ebd8c3ea176620f2040,0x26120644548179fc62120ff80,0x52c1b94f28d2a6793e161e06f052c0,0xf13ec75b3fa83f428366c1553ba48,0x29080641e4a126a20b9949d1666552,0x1aab2cee87ba7ff02e45f8fd7ea510,-0x4794cecb6f732b138e7ec88d71cff0,0x8d944eff2c703586600e85c5e2c70,0x1486149c2c0771cd653f69cdd961670,0x18d9a8643936a9b65f191e9559ba00,0x9e1f799e84838a7bf5200bb4afaf0,0x5e7a54e8cc9d929d86d83496b59de,0x1857a457092461c4cb12ae4217010,0x124235f770710b8e09cf90bec725c0,0x247cf9b6e5fe568813100390e9a1378,0xdca9965ca4f1ae4a5247ea80060a0,0xbcdfeae5e0d51003d5271d8ed5ef00,0x5e65291e9d1cb6bf21718f2df,-0xc2d5ad846594ba247c9ccdcb9f280,0x10968e632d76fff8e250aeee24f8910,0x4f1593367aae53af91131716694c000,0x9e39ac35bb6c7b7f27f96cad95868,0x616ad6c232ca5d123e4e66e5cf940,0x73467faa3022552546180,0xc9085a4c6b06955e9418fc0,0x1058f7ec457a561724cdcd2,-0x43045ffb1dbc58bea86b47e10d7fc0,0x47f238483b1ec5f9859b9b2a4251c0] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,ln,gm,failure,hpp,i0,i2,a2,band.mn,extra72a481x0,extra72a481x1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra72a485x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a485x0
-      have extra72a485x1:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a485x1
+     ·have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra72a485x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      have extra72a485x1:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
       right;right;right
-      linarith only[b.tn,crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,p2,jn,ln,gm,failure,hpp,i0,i2,roof,band.mn,extra72a485x0,extra72a485x1]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,(7 / 2),(x 12 / 2),xr,sr] 34 0x1e62e64c8c089150c7b37e5cc26d5c9ac0cb [_h,_m,_o,_n,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,_s,_O,_U,_W,f5,y7,y8,wF,_2,wG,wH,_X,_b,gr,gs,_d] [0x133d14083b72b0cb8a0021cea0972f000,0x9710f807c8ebd8c3ea176620f2040,0x26120644548179fc62120ff80,0x52c1b94f28d2a6793e161e06f052c0,0xf13ec75b3fa83f428366c1553ba48,0x337daedf4a8ec8a49adb50b1cc47c0,0x1f3b9bbed9715245145979a9e2f540,0x248376828db692a7309c0563228180,-0x6171ed67e929d2f4a642a1b3aa4100,0x5ce506511a2771fcc9e92941b4c50,0x1486149c2c0771cd653f69cdd961670,0x18d9a8643936a9b65f191e9559ba00,0x117d5af51b2397353ec7d72ff22b40,0x79dcedcab6e6809aeb4d38a10f7f0,0x124235f770710b8e09cf90bec725c0,0x247cf9b6e5fe568813100390e9a1378,0xdca9965ca4f1ae4a5247ea80060a0,0xbcdfeae5e0d51003d5271d8ed5ef00,0x5e65291e9d1cb6bf21718f2df,-0x2484ff2f4f7dad6712dc7b1ed0f380,0x10968e632d76fff8e250aeee24f8910,0x4f1593367aae53af91131716694c000,0x248376828db692a7309c0563228180,0x12427f97a7bed6b3896e3d8f6879c0,0x73467faa3022552546180,0xc9085a4c6b06955e9418fc0,0x1058f7ec457a561724cdcd2,-0x6171ed67e929d2f4a642a1b3aa4100,-0x1241bb4146db4953984e02b19140c0,0x1241bb4146db4953984e02b19140c0,0x47f238483b1ec5f9859b9b2a4251c0] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,ln,gm,failure,hpp,i0,i2,roof,band.mn,extra72a485x0,extra72a485x1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra72a490x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a490x0
-      have extra72a490x1:=prices ⟨577657605,514299389,-505709319,171931306,245595724,-409319541,-249690469,0,81863908,1600002000,7719686,11858999,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a490x1
+      have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra72a490x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      have extra72a490x1:=sharedQuote45 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,fixed69x2531⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,p2,jn,ln,gm,failure,hpp,i0,i2,a0,a2,band.mn,extra72a490x0,extra72a490x1]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,ix,cr,dt,joint,back,(P:ℚ),xr,sr,j,l,g] 32 0x8ba152389c782b31f7719533e44bc1d82cd0f5021767c67 [_m,_o,_n,_e,_g,_c,_i,_h,_f,jw,_D,_v,wI,qo,_4,y9,wJ,y7,wL,_R,_A,wM,wN,q7,wO,wP,_b,_d] [0x5439fbc1b8508206292e9daf8c343a54c410c6bfa330,0xa5f01a829ef90b023e4176ffff948c3b2f00,0x1757a0e62f964aa9d1dbdaa3ebb5de8623c0b847c0,0x42004115106d38a1ab03236d90c69a1b1125719b8,0xcd47c9223f842510689c0d1a2b5a5a4a1cbf13fc0,0x670ef913bf02bf7eff53227eccb53a07413b2f3d0,-0x1393412e2b90a58d31ae58443d456e2ab9938b0030,0x26bd28b91c689c11b40cc48abbd27e6a684f1e6e0,0x5b9573938b95bbdda2cf1ea0cd43f0683008f9d450,0x6c3323ac0e5092a40ed2fe4330f728a6174a2c080,0x38df25718b95007e0b16df6db71f6692a461cd8b0,0x6a82a27dc252726f9ee7f9533525e883201498d0,0x3540089e14cc55408599485598d2d18bdd8b1f320,0x38a65d02eb58714977c8c64c5ac180,0x9d3206b5e8a312d082db443ac0cd80b33b48c71988,0x100d1f033bf7523171d45ebb80245a99e521a7260,0x2f61e064077cdfb2b5f64f827b19354bdfde0e5900,0x1a13a1f2c8e486e10f8049086adce20ea1a69,0x48970c9b105d48b643d136d204e4d1fc1e614e7160,0x15a32e5b42d19253a16d697fa2de155120d1bd7f000,0x6758b8327b5bf331bdfec5784f987d143c920b998,0x929dca35924d71af168d02c21d2fe389819a69ae0,0x1f66f1da753689371fecee1a3c33b5700,0x37040e20aeb7614998452b2e67b2b11c480,0x6758b8327b5bf331bdfec5784f987d143c920b998,0x35480365aca76ef421358fcf55f39920cc7f5c4c0,0x4744a19f55b79bbba5cfa4738c95ef32de,-0x1253b946b249ae35e2d1a05843a5fc7130334d35c0,0x13ae2c169bc3a3043da9d1417731e9a4386d976800] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r7,band.cc,p2,jn,ln,gm,failure,i0,i2,a0,a2,extra72a490x0,extra72a490x1,a1,cc73,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra72a494x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a494x0
+     ·have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra72a494x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.sn,b.r0,b.r6,band.cc,jn,lm,gm,failure,hpp,fresh1,i0,i2,roof,band.mn,extra72a494x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,g,back,l,(P:ℚ),joint,xr,sr,(7 / 2),(x 12 / 2)] 34 0xd446d1869b20d70f152106d464def82dd [_h,_m,_o,_n,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,_s,_V,ya,f5,wQ,qw,y8,q3,_2,wR,yb,_b,_d,_Z,_0] [0xd2b08a5f73ebd4f8127ea0157dda78,0x50e35a279bb596b40f08b1cf588,0x1e773904e008f8f9fb89f80,0x184fb9d77f5b9663ca0a884652ae,0xa222abf48c54c7114e68d83cd8,0x1019a95ccd8c1e10344344536,0x16037fe6b6bbb5e04219e28d41b5,0xd48bf032f449cf1b5692867cdc8,0xf071eff890e44826274f5c85b40,-0x281a3d994e0e43744a115a897b18,0x31cf434971c9b714a60e38de6a8,0xa1438b09cc817426026983b00058,0x16f2b6fc1cc348cd7347fde51da0,0x6c45fc977c284c86f9f84dcefc4,0x32263d3389fffde3cf38c9823fb,0x78398d0ac644f30c2622ab5d9f6,0xdf5d2d58d03feb05dc312dece906,0x418005f4d59c731e56b179571c00,0x25667fafaa9095299087f60,-0xf0732b6e402b865e5b1763b3dfc,0xf5aabdad56a33b84c7d38,0x740d33b520e8d305fcdac120183c,0xe599213c9d0eab959e29eadefef0,0xf071eff890e44826274f5c85b40,0x783995b72015c32f2d8bb1d9efe,0x2fdcea14f22058de848,0x65b59d2da8c44ffa5126,-0x281a3d994e0e43744a115a897b18,0x2080ef9f03798f7f4e8c3b7c582c,-0x7838f7fc4872241313a7ae42da0,0x7838f7fc4872241313a7ae42da0] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,gm,failure,hpp,fresh1,i0,i2,roof,band.mn,extra72a494x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
-      have extra72a499x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a499x0
+      have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
+      have extra72a499x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,fresh1,i0,i2,a0,a2,band.mn,extra72a499x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,g,back,l,joint,(P:ℚ),xr,sr] 32 0x166794f0a67220601f9c77c2109cfef8a5 [_h,_m,_o,_n,_l,_e,_g,_c,_i,_f,_k,_q,_r,_s,_V,ya,wS,qw,wU,_R,_J,wV,_j,q7,wW,yb,_b,_d] [0x1348ce131f18dd22a708f7063476f54,0x7955073b6990620e168d0ab704c,0x2db2d587500d7576f94ef40,0x247796c33f096195af0fcc697c05,0xf33401eed27f2a99f59d445b44,0x18267e0b34522d184e64e67d1,0x1e35461722826e5c8d59abd3eae8,0x6fc520c49c54cddd7c73e4b9efc,-0x231b7e1165fd9daa75ac6e2af5e4,0x9adcdf965afaaaabb0da7424dbc,0xf1e5508eb2c22e39039e45880084,0x226c127a2b24ed342cebfcd7ac70,0x30ddd7ca4b25fb631d47de5ae56,0x7838eaf9c1b8ebde888a2488614,0x14f0bc405385fe088ca49c4e35d89,0x624008ef406aacad820a3602aa00,0x3819bf877fd8dfbe58cbf10,0x170801c8401f4d9472bbd4,0xae13cd8fb15d3c88fb4821b0245a,0x15865b1daeb9601606d3ee04e7e68,0x118dbf08b2feced53ad637157af2,0x19114e887785f1166c10b1f9a892,0x47cb5f1f6b30854dc6c,-0xf071eff890e44826274f5c85b40,0x118dbf08b2feced53ad637157af2,0x783ad12ccf5d01676153b9081ba,0x98906bc47d2677f779b9,-0x231b7e1165fd9daa75ac6e2af5e4,0x30c1676e8536573ef5d2593a8442] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,band.cc,jn,gm,failure,fresh1,i0,i2,a0,a2,extra72a499x0,b.p13,a1,cc73,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
+     ·have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
       have qfine256:=band.fine256 (by omega)
-      have extra72a503x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a503x0
-      have extra72a503x1:=prices ⟨40000003000,40000003000,-39999997000,14665598443,18249581226,-32915179269,-19454822929,602620952,5960015932,120,516898034,200,22967305,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x503tr2⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a503x1
+      have extra72a503x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      have extra72a503x1:=sharedQuote48 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x503tr2⟩⟩
       right;right;right
-      linarith only[b.tn,crs3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gn,failure,hpp,i0,roof,band.mn,qfine256,extra72a503x0,extra72a503x1]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),(7 / 2),(x 12 / 2),joint,xr,sr] 34 0x100e3a1503127e0e57bc6b08e58cfa748665 [_h,_m,_o,_n,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,_s,_1,_W,f5,qv,qA,_2,wX,wY,wZ,_X,_b,_F,_G,_d] [0x8aa2b0b53abf93bfcfbfa449e6092df0,0x5f1aab594b94b26c206ddc5f8e480,0x2d19a6acd7cc0527509acf9e0,0x3a394c6ada1c6e32a8f8569fb01730,0xa65f4bb5934c2f28dc0714f2c9760,0x169ec7b59727f0cfe99fa6b4150,0x1a901ffa37316f0a3bcbb0eb51e1be,0x27259b5e345e51b5f1fc5d4222088,0x117f93ea3000922daa76dc13d68c50,-0x2f227f361ed8029529ebe6582aece0,0x415fe67ea50520b9093fc26d2fbe0,0xead0453b4c91f1c678de4feaa54880,0x22fbfadc3446ff6c06d97ece6cd5e0,0x151ee5e52c261c2f35d62d57f355e8,0x3b45d697ddaee0cefeea1488a8c12,0x8b4c2f3caa52d2ea49312b26055e0,0xd321fe66ca2f00815ca6b249d55650,0x304ebaca9c0bee670d4b9afca8ec00,0x2f1e3615a4a163ff870f0a0e0,-0x1186936fb0e702c956749be1cec5f6,0x8f35ce8d6526547ce924c0c47bb455,0x117f93ea3000922daa76dc13d68c50,0x8c349b7d8738164ab3a4df0e762fb,0x1cb2dff07d67503c0319c5664b4c,0x314dd59d61b4dedcad160,0x157b342430179cadac6d20,0x6f21391965a06aea8b1890,-0x2f227f361ed8029529ebe6582aece0,-0x8bfc9f518004916d53b6e09eb4628,0x8bfc9f518004916d53b6e09eb4628,0x27e9393ab8ad4978d745e3c76165f0] rfl (by decide +kernel) ⟨b.tn,crs3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,failure,hpp,i0,roof,band.mn,qfine256,extra72a503x0,extra72a503x1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have ct_payE256unit364:=prices ⟨205998627827,2000,-218483678562,55532860354,111700722469,-167233572823,-102233572823,0,37233572823,260000002000,7489048749,5360416932,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE256unit364
+      have ct_payE256unit364:=sharedQuote47 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE256unit364⟩⟩
       have qfine256:=band.fine256 (by omega)
       by_contra! nope71
       obtain ⟨no0,no1,no2,no3⟩:=nope71
       have qfine256:=band.fine256 (by omega)
-      have extra72a511x0:=prices ⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a511x0
-      have extra72a511x1:=prices ⟨40000003000,40000003000,-39999997000,14665598443,18249581226,-32915179269,-19454822929,602620952,5960015932,120,516898034,200,22967305,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x503tr2⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a511x1
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p16,b.p17,b.dn,b.un,b.sn,b.ha,b.r0,b.r6,b.r7,band.cc,jn,lm,gn,failure,hpp,i0,a2,qfine256,band.mn,extra72a511x0,extra72a511x1,no3]
+      have extra72a511x0:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+      have extra72a511x1:=sharedQuote48 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x503tr2⟩⟩
+      exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,sl,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr] 33 0x4140d10b147e9e3283b87f109fff35b78f848cb [_h,_m,_o,_n,_l,_e,_c,_i,_f,_k,_3,qp,q8,q1,_O,m0,qz,m1,y1,qv,qC,m2,y2,m3,m4,m5,_b,_d] [0x1f1e4e2f0a2e3828cd9ca4425221bc150980,0x14123f04acbf78ddbb9e948d274dfc180,0xaf4ef774e39ffc77cad3b46a0f80,0xdff32ebd1ea9090bbe58b2ea70b010f88,0x286d895cf9bfdbbd0cfb753cddf5a2cb8,0x4ea25b320dfdd0965acb499a3d57e8,0x53c7848a169dbdba8cc76f09cd61d7350,-0x87108ed23af46dd1353506d77f4692480,0x158e90427bd1e83023ada0bf9064c5fa0,0x38dfd1c5654a1fc4de01ac5caf37ff8710,0x87fc42886cf2cb1a40e84c5722a030880,0x44f31c8ce5851bc75269b3601e3066880,0xb36bd4b2732fa3f4769e10975b45cb90,0x2d5aa479015c9bd6f9e5fe8bd1a3ac80,0x21d91a7aee972d08014853487b1ff4400,0x331edd1bab927afa9fc00070c53d07e230,0xbf18abdc4a844021b8e8f04118250c2a0,0x510f009bfbbbddd1cb8608acbbed0f00,0xb77f801ed04d8308e07b15437171,-0x16c87b5636710e1f765e0405a4033eb1a,0x22ccd10595a464333bef16c9cc33cde513,0x126cd2d1288d9f4f55856f68cd2a7e140,0x6f7d5a5278413ffdb3badb53e760a34,0xb643dab1b38870fbb2f0202d2019f58d,0xbf89ab6b5099873faee83180,0x5386e94cdeb1e2029680ea000,0x1afbe5e06b7e7a0a50fdd48d36,-0x7e8f8ffb8ab31098e659e71d47f7e1f00,0x9b2d5d96d4ccbc87e120365e5fc37e700] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gn,failure,hpp,i0,a2,qfine256,band.mn,extra72a511x0,extra72a511x1,no3,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have hp2:128≤P:=by omega
-    have fresh0:=prices ⟨241557883,205289274,-194064375,71949313,87872400,-159235043,-93891594,2863254,27916957,50,2484809,10475733,215970,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh0
-    have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh1
+    have fresh0:=sharedQuote20 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
+    have fresh1:=sharedQuote29 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
     rcases band.p512 heq with ⟨i0,i1,i2,i3,i4⟩|⟨i0,i1,i2,i3⟩|⟨i0,i1⟩|⟨i0,i1,i2⟩|i0
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have ct_payE512unit406:=prices ⟨190863703859,2000,-259999999000,62054614701,119945395299,-182000000000,-111081689440,0,40163378880,260000002000,8150626783,5001218331,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE512unit406
-      have extra72a524x0:=prices ⟨5366206415,3000,-6332539600,1392582201,3482726670,-4875308471,-3024158158,0,1173007845,40000000120,205723773,213138988,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a524x0
+     ·have ct_payE512unit406:=sharedQuote49 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
+      have extra72a524x0:=sharedQuote36 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
       right;right;right
-      linarith only[b.tn,fit65.den,fit65.gap,crs3,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,ln,gm,failure,hpp,fresh1,i0,i1,i3,roof,band.mn,extra72a524x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,(P:ℚ),cr,joint,xr,sr,(7 / 2),(x 12 / 2)] 34 0x677d3a323d28150f68ff09edabbc83dfc9bb [_h,qB,_m,_n,_e,_g,_j,_c,_i,_f,_k,_q,_p,_x,_s,_V,q4,m6,f6,ja,jC,qV,q3,q5,yc,q6,_b,_d,_Z,_0] [0xfc9b56b386b3c060b9b8e9a39642e660,0xd54fcb412384c0669d7f6874ce900,0xda7175dc77c8302075ead000630,0x6e33fbdef4e51f657dffb3e30,0x27f58843915cf35edf8e965dc0c278,0xa448d567db91a17041584918b11648,0x93a9a1a3b0556fa38bc7d8f9a7a820,0x78b4f0727276c45687de7aef14af40,-0x1415c39a63b34036bc9cb764a974c00,0x16dde5bd035dabd02f6644ae6f7e60,0x3d56ae713950770af0802dd07e1b0b0,0x43cc9b2e96e1ac9a9d7399fe8c3f00,0xd047b2f6d449212591de22ba3fde0,0x1914e9267917a7e2a83d9f6b705398,0x87ebe7f9ef1e83700fdaddc23d597f8,0xee2647fb7998583eb16da55d8ccda0,0x3aef45f22d458bd92e617dcb126a700,0x13223ab3cc598bda42ef0c0b97,-0x8709823e025d1c9d81bfa7700,0x73f746899e4e5c50cfc6e680,-0x4086c7208454b0cd08389ca0697b6a0,0xcc514f4c54996659fa19621e0e34d00,0xf16afb588fc229c262dda3e39f8b00,0x78b4f0727276c45687de7aef14af40,0x4384c11f012e8e4ec0dfd3b80,0xbb696c07b91cebef5c2480,0x39460cad2c223c2529b9aa2,-0x1415c39a63b34036bc9cb764a974c00,0xfc25b3c72b10b0f6a27ecddf099f80,-0x3c5a7839393b622b43ef3d778a57a0,0x3c5a7839393b622b43ef3d778a57a0] rfl (by decide +kernel) ⟨b.tn,fit65.den,crs3,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,ln,gm,failure,hpp,fresh1,i0,i1,i3,roof,band.mn,extra72a524x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have ct_payE512unit406:=prices ⟨190863703859,2000,-259999999000,62054614701,119945395299,-182000000000,-111081689440,0,40163378880,260000002000,8150626783,5001218331,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE512unit406
-      have extra72a529x0:=prices ⟨5366206415,3000,-6332539600,1392582201,3482726670,-4875308471,-3024158158,0,1173007845,40000000120,205723773,213138988,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a529x0
+      have ct_payE512unit406:=sharedQuote49 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
+      have extra72a529x0:=sharedQuote36 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,fit65.den,fit65.gap,b.n1,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,b.r7,jn,ln,gm,failure,hpp,fresh1,i0,i1,i3,a2,extra72a529x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,(P:ℚ),cr,joint,xr,sr] 32 0x242a8fc3d404e40af72646d9bc197014559b [_h,_m,qB,_n,_e,_g,_H,_c,_i,_f,_k,_B,_p,_M,_x,_s,_V,q4,f6,ja,jC,qV,_J,yc,q6,_b,_d] [0x1e99c3a05a7ced4cdf4469511c9516b8,0x471a9915b681957789d522d19a300,0x24bbfe9fa6f70a7729ffe6a10,0x48d07c9ed298100ad1f8f000210,0xd51d81685c9a674f52f8774959628,0x2b3c55825b97de9eef07bd84117f95,0x2825eee4527b78fa20c21447335cc0,0x1ad2dd493c0e6f2311270c2bcd8d80,-0x4e9eafc70e0aa10146bd834b14a8d8,0xaf9a897844d3080b004b6c0c94b70,0x14723a25bdc57d03a5800f457f5e590,0x1699890f87a08ede347bddff841500,0xc2136e86a942c2a5885ccc62afbf8,0x67979f5b3e8b23a334a65e2be73cb,0x1ad2e0196ec50f2fac6a5435210a8,0x2d4ea2a8a50a2bd00548f49614732a8,0x4f6217fe7ddd72bf9079e1c9d999e0,0x13a51750b9c1d94864cb29ee5b78d00,0x660be3beec883f36ba50403dd,0x26a7c22ddf6f741aefecf780,-0x14abab75e23bc775ea3451296f67620,0x441b1a6ec6ddccc8a8b320b4af66f00,0x5078fe72da960deb7649e14bdfd900,0xae5ab0a55000e2b5e0b3235956c44,0x3e787957e85ef94fc96180,0x1317598f0eb6140c633de36,-0x646a030b85541d4b67909facec0460,0x540c914263b03afce0d4ef4a588a80] rfl (by decide +kernel) ⟨b.tn,gate.cross3,fit65.den,b.n1,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,b.r7,jn,ln,gm,failure,fresh1,i0,i1,i3,a2,extra72a529x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have extra71x0:=prices ⟨20000003000,3000,-19999997000,4598155032,10551917396,-15150072028,-9341250206,444348993,20000000000,20000000120,632476585,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+     ·have extra71x0:=sharedQuote50 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,p2,jn,ln,gm,failure,fresh1,i0,i1,i2,i3,roof,extra71x0]
+      have freshOffer73x3:=sharedQuote36 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,cr,joint,(P:ℚ),xr,sr,(7 / 2),(x 12 / 2)] 34 0x4360eb9b58e4828edcebe702b7aaca1a967bf [_h,_m,_n,_e,_g,_j,_c,_i,_f,_k,_q,_p,_x,_s,_V,q4,yd,_5,m7,ju,jv,q3,_l,m8,q6,_b,_d,_Z,_0] [0x6fc63d6e1ecf48791a9367a1fb39861dc0,0x9c56408b997073ffc0f6d43440b300,0x47d4b3dae7420939df07a5f980,0x198b7692eb8115febadc6c5ce0e6918,0x6a86b742cf58d7c1ac3271abf073458,0x5ffebfca249e84837d6505be3e7be60,0x4e45d8d7207ae9bd5bec270cb2981c0,-0xd0635c25c7176f06f7272aad28cac00,0xed663d667eb740ea313c9d9858f320,0x27c93db28b266d7893bfc97650e42e90,0x2c518e9b1b70fa24292650d1120b100,0x832ee48beed32fffe2e8f9855e97a0,0x1043b069d4d390a9336760740ec6548,0x5823a381e7a4bf4841273b1fe38a9a68,0x9af1ad03065c01ef2092a62763c53e0,0x2641fddc36f6e40413e4de7b2d057d00,0xc6648feedddf7493f7802ede4d,0x4b3d2f32bbcf9917df2bc3380,-0x29d8f72ef260fca0b7c0f1cf51017260,0x8461efdc1896fc78cc15cc794ecea700,0xaf35bb3f0b10cbfe56bdfd0a00,0x9c8c68ef2e9581a104a84a89fe78900,0x4e45d8d7207ae9bd5bec270cb2981c0,0x369c5d771df20c081d7ab40018c0,0x79490b457ab233e3e37b580,0x25212688f94d37c948c46a96,-0xd0635c25c7176f06f7272aad28cac00,0xa38b3d6c833987be07e2bcbcaaa2280,-0x2722ec6b903d74deadf61386594c0e0,0x2722ec6b903d74deadf61386594c0e0] rfl (by decide +kernel) ⟨b.tn,gate.cross3,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,ln,gm,failure,fresh1,i0,i1,i2,i3,roof,b.n3,freshOffer73x3,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4598155032,10551917396,-15150072028,-9341250206,444348993,20000000000,20000000120,632476585,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+      have extra71x0:=sharedQuote50 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,p2,jn,ln,gm,failure,fresh1,i0,i1,i3,a2,extra71x0]
+      have freshOffer73x3:=sharedQuote36 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,ix,dt,du,cr,joint,back,(P:ℚ),xr,sr,j,l,g] 32 0x1fc244f0e04ef5430ce5bc1cb08bd66cbe23169512c2b [_m,_n,_e,_g,_H,_c,_i,_h,_z,m9,qo,_4,y9,ma,mb,_5,mc,js,md,qB,_l,qt,_j,_R,me,mf,_b,_d] [0x8e1afbad0c0f268d3dbaf65b9df93e1140e3f6510,0xcb7ce7b5e0491e1e1d964b66c8711dd58,0x41bc66346fb1cc749eaea3c20af0a51c1b9f520,0x29e13dc5dadd9a2e2c6a51ca65942888f66a610,0x3d34692c64560553be2a98e71f6f90113fbe800,0x19d2c5859e6097b18bf72f344a56e22ea93cc00,-0x5225cf4e7ac42e2b0c4ed1fd02741b3d79ef880,0x47a4a1bd61b1af98519953d48d974802bc7360,0x106f7ea4d8947f6d31c2a05c83c70964f96878b0,0x62134829bfef7de7bed7857c5d540db1f6b990,0x9caab788743d116a9d34a045ded700,0x2f8693bdc2f41b9f771b64c3d118e42b5c24bc58,0x6ed51603a3d1cdec515cb8fca44a6c617e885a0,0x16d08bd74de5a7369b863def3dd45729581da700,0x6454910dd5a01a5b6fa0407144490236d7,0x1e210db871db4f563230ee44baf742780,-0x12560a71e2f96efa68b7e23bdd854fa918d3a0e0,0x4c4b4f8fb62431d415dc3a1b1659b4e4c1adcf00,0x4d7e34ef9facd9c150c9936816c19911be7a100,0xcfaa9b473d880f8f4dfdf56359491f1fbcc040,0x21e919cc7b2c696888e0773bd6b5f47e24d818,0x1523e7f9b49cd2e63371f6f9e33eb3bac4d0420,0x108e159ccd66379b9671879f69e50a323f49600,0x726d7d0b31b6d454323509268a0f08086fab80,0x211c2b399acc6f372ce30f3ed3ca14647e92c00,0x58910ff52e66e545efee895abfbb180,0x137dd3164505c17ba24d5ae00093f882,-0x6bf894d41924c5dc984601314ccafd6c232c480,0x4f1d919bbcc27139d290eddc42d56211eedb580] rfl (by decide +kernel) ⟨gate.cross3,b.n1,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.r6,p2,jn,ln,gm,failure,fresh1,i0,i1,i3,a2,fit65.den,b.n3,b.p12,b.p13,a0,freshOffer73x3,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-
-     ·have extra72a543x0:=prices ⟨5366206415,3000,-6332539600,1392582201,3482726670,-4875308471,-3024158158,0,1173007845,40000000120,205723773,213138988,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a543x0
+     ·have extra72a543x0:=sharedQuote36 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,ln,gm,failure,hpp,fresh1,i0,i1,roof,band.mn,extra72a543x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr,(7 / 2),(x 12 / 2)] 34 0x28565062e29a46c47cc4d3f86ad45d68eb3 [_m,_o,_n,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,_s,_O,_U,_W,jD,jE,qS,yf,q3,_2,yg,_X,_b,_d,_Z,_0] [0x71fd47d3fb93cae6cbe331a3b0105080,0x2ae54c075e1238b039a2aa80,0x1bcb1129e263a2d8224e039782f8,0xf36d50084cb1517d2e75bc0990e8,0xeb246d2e3b6e0c2974277fbb8,0x3f947a31f0976ca6001657ded15d0,0x37565e0d4faa7e26609497e7e7e80,0x2eb80ecec02b251896da347da3100,-0x7c61b807f0c2c2dab6d9310146f80,0x8dc83b5f871126592dcf76c67a60,0x1803f5992ee6f68818a711903c8930,0x1a796d26d1753df9f05184094c980,0x6da7df6a8b6e346fad80098bb940,0x9b535272612f3b843ffdf90747d0,0x175c22c32127053d1efa503746620,0x343dcec57729b90bfe96a161969c50,0x5607f8cbc8bf4f81e407d42127120,0x1635f99e23061f44965a5144fb2b00,0x77012f1f5788178ef2c24e2b,-0x2eb848cb3d9ea4f443a91f3a0bd40,0x2cee528aab10e344f2ce080,-0x160f7ee71c147ee1f58ecf5c59aa20,0x4ef46588e01373dc79fe9cafeee500,0x2eb80ecec02b251896da347da3100,0x175c24659ecf527a21d48f9d05ea0,0x48414efc0741db41d9a00,0x161eac7f8eab766f564d72,-0x7c61b807f0c2c2dab6d9310146f80,0x61a2eadbda25ab03a6e0763242140,-0x175c07676015928c4b6d1a3ed1880,0x175c07676015928c4b6d1a3ed1880] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,ln,gm,failure,hpp,fresh1,i0,i1,roof,band.mn,extra72a543x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-
-      have extra72a547x0:=prices ⟨5366206415,3000,-6332539600,1392582201,3482726670,-4875308471,-3024158158,0,1173007845,40000000120,205723773,213138988,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra72a547x0
+      have extra72a547x0:=sharedQuote36 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,b.r7,band.cc,jn,ln,gm,failure,hpp,fresh1,i0,i1,a2,band.mn,extra72a547x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr] 32 0xe178e82a441f8c7772fdc99c7ffc170997 [_m,_o,_n,_l,_e,_g,_c,_i,_f,_k,_B,_p,_M,_r,_s,_O,_U,_W,jD,jE,qS,yf,_J,_2,yg,_X,_b,_d] [0x24b3275101ffe66bcecf79bf64415160,0xe4c6ead1f5b683abde0e380,0x943b0634b768b9d60c4abdd2ba8,0x51247002c43b1b29ba273eaddaf8,0x4e6179ba13cf596326b7d53e8,0x10bb791875d9059018bc63d5631b4,0xf8a0ecde81baa937f7dbb395d440,-0x1e6e00f562e1666a35c6a77f34b60,0x44065342d7c38f0c35df06083860,0x80151ddba4cfcd80837b085698310,0x8d3246245d1bf53501b2c0319880,0x2e12fc9bf5219c8cf401fac1bba0,0x28186d1d1b04f53b44f3708daf2c,0xa61ca66d55eebcc934cef385d20,0x7c960ebb5b7ac69b4fe1abd17760,0x1169ef9727b89303ff878b20878970,0x1cad52ee983fc52b4c029c0b0d060,0x7675334b6575fc18773706c53b900,0x27ab0fb51d2d5d2fa640c4b9,-0x530f8879480a084d8961b30517c0,0xefa1b838e5af66c50ef580,-0x75a7fa25eb17fa0a72f9a741de360,0x1a51772da0067bf428aa343aa4f700,0x437ba39c6ae8fcb1bd7412ee5d50,0x2987c43ca4050426c4b0d9828be0,0x1815c4fead15f3c09de00,0x75f8ed52f8e7ccfc76f26,-0x1c7bab021adf9a33da283aa4a3400,0x208ba39e9e0c8e568cf57cbb6b5c0] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.ixn,b.r6,b.r7,band.cc,jn,ln,gm,failure,hpp,fresh1,i0,i1,a2,band.mn,extra72a547x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
      ·have qfine512:=band.fine512 (by omega)
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4598155032,10551917396,-15150072028,-9341250206,444348993,20000000000,20000000120,632476585,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+      have extra71x0:=sharedQuote50 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
       right;right;right
-      linarith only[b.tn,crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,p2,jn,ln,gm,failure,fresh1,i0,i1,roof,qfine512,extra71x0]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,joint,back,(P:ℚ),xr,sr,j,l,g,(7 / 2),(x 12 / 2)] 34 0x16d96dc666b8d1ca280a6ca3e70bdd5ab016fae25c021bda3 [_m,_o,_n,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,jB,qo,_4,j0,j1,mh,qT,mi,q3,mj,mk,j2,_b,_d,_Z,_0] [0x308de9bb383e784fec6ef74d7ba6ea31c8e316d629f80,0x23acac64734b966c15de56d737948365c24b00,0x5d2b2c5ee2ad247311ba17b085675d5d64e163ea40,0x40d7fc6489131d3f351174d3058ba1d1905c68,0x243422e1bf197d356c3b2faaacefa04aed10ee5aa90,0x19b92e0406c7bc6a75bed4f1f20c58eb2c83b9a3380,0x19f522bca335bcea2b4bb26f8a6d144c82658726b00,-0x452eeb1edf8c07b8d8a6217249333696d6e5dfa4b80,0x5599d1f4a84d06dcf14b9d20615f83d0ccbc8166e0,0xf56e20e7d2add1a85f929e9a1457ed316f595a8ec70,0x18ebb558eb97d5414e365880c1fb23717505fb7c380,0x8de478b68fe4771f6943bc7328d42603eef362f240,0x567390c478ac959d5ab4de057d8c4494a900b0fc10,0x173b1c636636083dfc95ef09ba74039474cc5d006a0,0xdc0132f5a2bdafa1e5fa020820100,0x1afcdcd53fa9e05106f440673abd9b678a04d7283c58,0x1824ba0101e312a95f2695b001b9819bf857b5d9020,0x9d9139496daa1c8fd54fa337534edbcf58e05f56300,0x426beb8fbe73827ef649d47420b19027148d13,0x1a4920244509fbd8b06569a7422d3df935c80,-0xcab6ff8161630c5866244bfe18f39673ee4afa549c0,0x5d54b66899937b978dc72f99f6b4e5bea654339c880,0x19f522bca335bcea2b4bb26f8a6d144c82658726b00,0x68411a4cc6ef967b7f0c3bdd04cbfbdf949ef6700,0xab20062c422d73db2a005f16a3ea09c780,0xbd21a55a48209fbca5f05dc9e9d6a35706a,-0x452eeb1edf8c07b8d8a6217249333696d6e5dfa4b80,0x37fdea0c99d94593a8a5f8013cf17c3f9ea2102c140,-0xcfa915e519ade7515a5d937c5368a264132c393580,0xcfa915e519ade7515a5d937c5368a264132c393580] rfl (by decide +kernel) ⟨crs3,b.n0,b.n1,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,p2,jn,ln,gm,failure,fresh1,i0,i1,roof,qfine512,extra71x0,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
       have qfine512:=band.fine512 (by omega)
-      have extra71x0:=prices ⟨20000003000,3000,-19999997000,4598155032,10551917396,-15150072028,-9341250206,444348993,20000000000,20000000120,632476585,200,200,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
+      have extra71x0:=sharedQuote50 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x443p0r11⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,p2,jn,ln,gm,failure,fresh1,i0,i1,a2,qfine512,extra71x0]
+      have freshOffer73x2:=sharedQuote35 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x227tr3⟩⟩
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,ix,cr,j,l,g,back,dt,joint,(P:ℚ),xr,sr] 32 0x5dab87f3a4f45aa145c190309b79f1fed83264ed956b [_m,_o,_n,_e,_g,_c,_i,_h,_f,jw,_y,_D,_v,_x,_s,gN,gO,ml,qT,mm,_A,mo,_l,mq,gP,_b,_d] [0x52640d1488b7fda5c2ff14d6ce0f6262e15af2da8,0x402d97d12f8f17a2520063e0ff2e4df80,0x889575e2fb1521cc58e0c23e5c3878a5ef9590,0x9c92f76b38af43569e06c8e275e5174661978,0x68c53f06aad163c4cf891ec192015539ae6eab,0x4f6a23c72478c5ee675eb633d5f83b0f30cd98,-0xc69aca40c349d2c121d6ec1e4d3d3e8037cd28,0x1d981fd300035476e7183d41ba1b8f0de11790,0x35b0f9c8c9caaaff27d5d9066ec0b9ec22e3f50,0x1ffe57b9df44b99e883006efc383fa51d5f000,0x15fc00c095c4718a19c92aa01c27a0ba06ca28,0x10705baab60801f8634932709ba2b5ab9834f5,0x4317eceb1309c2fe078d58997027912376258,0x5d73e4514a7ca9b65d2061c5f1955284db7280,0x72f42c3d6287dac2450a8deb514e3763787ee18,0x87b5b075f63e2db20c16b48bf1204e3897a360,0x2c948bee72b9d3125c15062671283a7391d1100,0x112ea5a5f76a099b5a083fbdb130021081,0x14879fa74c56a6878827a78f2b56b600,-0x2d3418b145be12c826b291a14cb404f1090eae0,0xefcc4a826cabe73814e50b7de11c5d80d85200,0x1b41b83f7fbbf73733116bfe559012f667ff3c,0x2d10f0dca5d34ce8aaf4b382838a80,0xa18eee58e9988ece18197da05acdd36677250,0x18cefe17c1f99bef9e0cfb5782bdc80,0x31b66e3f9d8a673d751dfb7bf6769fe,-0xba064dd4afb7fe31806c6b818835d34991a620,0xdbc6a3d3ba4a89541d88d5dada8e1800bbf600] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n1,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,ln,gm,failure,fresh1,i0,i1,a2,extra71x0,b.n3,freshOffer73x2,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have ct_payE512unit406:=prices ⟨190863703859,2000,-259999999000,62054614701,119945395299,-182000000000,-111081689440,0,40163378880,260000002000,8150626783,5001218331,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE512unit406
+     ·have ct_payE512unit406:=sharedQuote49 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
       have qfine512:=band.fine512 (by omega)
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,ln,gm,failure,hpp,fresh1,i0,roof,ct_payE512unit406,band.mn,qfine512]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr,(7 / 2),(x 12 / 2)] 34 0x152103806bca3e6035af7a4c1e24542d39d1d [_m,_o,_n,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,_s,_O,_U,_W,jD,jE,qv,q3,yh,_2,f7,_X,_b,_d,_Z,_0] [0x1e0be3e5f82ba81bc1804baae834a9bc00,0x16a8987be9ddad39c6d029cc00,0x12837cc4646bb1b5fe35e4008fdb40,0x28cda23778c65e208758d1b679fcc0,0x4996756254f1c4c18f85259eb16540,0x1fcc366b40b55eef46cd4e19718b880,0x1b4aad6460fe27beb178f08d0996000,0x17b06e2f31ef6c7b79cca8d1f3a0000,-0x3f2237afb8403dcc88654756f2f5400,0x51609b17d1ef3947aa26cd50bf0500,0xc92e8121e1d4a29828dafec8a9b4680,0xe193adb9201d6330db8d66b249a400,0x4466e737b21f72792b9b31e6fe4a00,0x4ee393010ca1a2a21d313d09feaa80,0xbd84585111c63c9fbba12479c5db00,0x1b08be773262dfefb7728ff7115aa480,0x2d29b3ec2959b72bdd3b8944926e700,0xb8b98003944a3ad62c402c42adf2800,0x3d6d2d5e5a76b20ba61bd73128,-0x180c2d786a7a9f49af7d013099600a6,0x17bbd0765f47e8fa30c739c00,0xb8308bef97d65b2badd4e4ec8d82dad,0x17b06e2f31ef6c7b79cca8d1f3a0000,0xe73763267d9f8a6c52000,0xc0616bc353d4fa4d7be80984cb0053,0xb74170fc10e62f33034e1bfb4a54c,0xb6f27d61ff5dade37b38a70,-0x3f2237afb8403dcc88654756f2f5400,0x33e9429dd09bed382ebc56ffa93be00,-0xbd8371798f7b63dbce65468f9d0000,0xbd8371798f7b63dbce65468f9d0000] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,ln,gm,failure,hpp,fresh1,i0,roof,ct_payE512unit406,band.mn,qfine512,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have ct_payE512unit406:=prices ⟨190863703859,2000,-259999999000,62054614701,119945395299,-182000000000,-111081689440,0,40163378880,260000002000,8150626783,5001218331,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE512unit406
+      have ct_payE512unit406:=sharedQuote49 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE512unit406⟩⟩
       have qfine512:=band.fine512 (by omega)
       right;right;right
-      linarith only[b.tn,gate.crossFour68,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,ln,gm,failure,hpp,fresh1,i0,a2,ct_payE512unit406,band.mn,qfine512]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr] 32 0x56a602b0aafb56695eca92ddfc772b93effe5 [_w,_o,_n,_l,_e,_g,_c,_i,_f,_k,_q,_p,_M,_r,_s,_O,_U,_W,jD,jE,qv,_J,yh,_2,f7,_X,_b,_d] [0x6b1ec289057a9779837353887265270400,0x65f6ae2d9c658b83fea8bc1600,0x158e2a2def99450c2d2a70d704674c0,0x22cf1338619def6846d75c7b4c740,0x1101c9700eebbb26fe3cd3b8ad4acc0,0x61aeef06bd7d12c3a313a093a352f80,0x5a5835a93f5225c76f2b732814e6000,-0xb52eef8c3716f44bff93a4a33996c00,0x1bd0f127b845c09001dbc6169e93b00,0x33536551914d4f15f57590e5779de980,0x4402301d687a950119d75692ea6dc00,0x22d1093acfbb36594804f53bf7f600,0xeeea41643d9626d706ab3eb88cad80,0x3db9ceda184be0e07c3e0546f34000,0x2e4b945b9c2c7d31ada0b5760bee500,0x66f14354e5ba9ccb0c28c46de6934b80,0x9569d088fb5b1a4b82dc56201da3900,0x2a27dc41a034d6f799a3aa41580bd800,0xef660c2ecbde7f04f5da3679d8,-0x20445fa73ec85e88e54d1998cd460da,0x5e24fd8efcfe8da12b94b6400,0x2d1b9b9d5c97c9ac44367634dc73a193,0x19137c0899ded35b32793224d2d2000,0x349a4ed52bbb473145e000,0x10222fd39f642f4472a68ccc66a306d,0x2cdfe09fbc4f435315374990c91db4,0x2bfa39cdb7be7f802dda8790,-0xa99c18c35288ba21e84803a5ebfac00,0xcbc90adbcd64db6d0b1adad64eb4200] rfl (by decide +kernel) ⟨gate.crossFour68,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,ln,gm,failure,hpp,fresh1,i0,a2,ct_payE512unit406,band.mn,qfine512,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have hp2:128≤P:=by omega
-    have fresh0:=prices ⟨241557883,205289274,-194064375,71949313,87872400,-159235043,-93891594,2863254,27916957,50,2484809,10475733,215970,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh0
-    have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh1
+    have fresh0:=sharedQuote20 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_0_64 hp2⟩⟩
+    have fresh1:=sharedQuote29 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
     rcases band.p1024 heq with ⟨i0,i1,i2,i3,i4⟩|i0
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have extra71x0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
-      have extra71x1:=prices ⟨260000002000,260000002000,-91291241363,-36552151587,82197782768,-45645621181,-36552157587,0,27458693992,260000002000,12889681123,5630828976,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,payE1024unit433⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x1
+     ·have extra71x0:=sharedQuote38 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
+      have extra71x1:=sharedQuote51 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,payE1024unit433⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,lm,gm,failure,hpp,fresh1,i0,i1,i3,roof,band.mn,extra71x0,extra71x1]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,(P:ℚ),cr,joint,xr,sr,(7 / 2),(x 12 / 2)] 34 0x609603247f86e215230274bf3ea4359d6878e72ed9dd [_m,_o,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_x,qa,_V,q4,yi,f6,_5,jC,qV,q3,q5,ms,mt,q6,_b,_d,_Z,_0] [0x40967acf6df54325164b97cb52f3d4d06c2d753c8,0xb7d43009253a7d68937940a4ce12a8970,0x152b0ba77a00831ff1c3bbfd8c327fa752ac9d8,0x24004f10fe657c704625cfb2e94390538b33d88,0x9bef984938a12855d4c62907d61a9213b49b0b,0x3e441356ce0cfbce7cc154bcb1b39b425fa6bc,0x6de97e7bae3c47b4687a78ae74732bfe1bda38,-0x1246002a35db8dcfb81d30f1d24276c71d8b0c0,0x16f226c46aca968b96217b76cc508807752cbc,0x4a7425190d47bdb0502590436d1871353802180,0x8614fca470301a0f465a26c853ab00fdb56070,0x53ebedfae0cf72af442832d1e0601af68cb1a4,0x16ced084f5ef92a8e32b12cdd5f6880e779ad1,0x64f7c6c5d0ee9c7e5d05febddcdd0cc4971ec98,0x4de6ef63630ca1e8fe32f930deefab7f778180,0x175e350e81ed2673a20dc437189917f702a0c00,0x121791021cbfd02a1541f950983376689c,-0x5a5e81bbba66d828008cea8f827a636d40,0x2b6b5c7eb97b7d6a8583dd19caba5aa0,-0x3c772487ba166d04b210652032d5efd0df2b4d4,0x6e449776f7e59449b89e71519cbf00d87a181f0,0xdbd537e6c425b0ae32175ea9fa522e37b2edb0,0x6de97e7bae3c47b4687a78ae74732bfe1bda38,0x2d2f40dddd336c1400467547c13d31b6a0,0x7724a335c2061e00e6242d77de4c330,0x1299dc6ce39344bff802569099910,0x2f7ca0e5dab693f8b32330733ccde40,-0x1246002a35db8dcfb81d30f1d24276c71d8b0c0,0xedf89c635a06c8ac196f7569c355d656c10b50,-0x36f4bf3dd71e23da343d3c573a3995ff0ded1c,0x36f4bf3dd71e23da343d3c573a3995ff0ded1c] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,jn,lm,gm,failure,hpp,fresh1,i0,i1,i3,roof,band.mn,extra71x0,extra71x1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have extra71x0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x0
-      have extra71x1:=prices ⟨260000002000,260000002000,-91291241363,-36552151587,82197782768,-45645621181,-36552157587,0,27458693992,260000002000,12889681123,5630828976,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,payE1024unit433⟩⟩
-      norm_num[Line53.total,Line53.offset] at extra71x1
+      have extra71x0:=sharedQuote38 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
+      have extra71x1:=sharedQuote51 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,payE1024unit433⟩⟩
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,jn,lm,gm,failure,fresh1,i0,i1,i3,a2,extra71x0,extra71x1]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,j,l,g,back,cr,joint,(P:ℚ),xr,sr] 32 0x97b1cbfda80c99e4d189bb51adb0e181a2aed37c70d25 [_m,_o,_l,_e,_g,_H,_c,_i,_f,_k,_q,_p,_M,_x,qa,_V,q4,yd,_5,gD,jv,_J,mu,mw,q6,_b,_d] [0x456a59faaec296707d41a0deac16235f4f4064d248,0x113be480db7d7bc1cdd35e0f7351bfce280,0x1fc0917b3700c4afeaa599fc524bbf7afc02ec40,0x360076997d983aa86938b78c5de5587d50cdc4c0,0xbaad1014b013d5b13a449db0cb1e5e365ef0cc7,0x48ca554b04682c43e78b087a54b7d0a3ea412f8,0x6de8f6edeba2b01a243e77db149be84686b6580,-0x141c7ed91a3753f4993ba76725a80c3ecc771448,0x302869f615f76ac7ee4188480107318af33e610,0x6fae37a593eb9c887838586523a4a9cfd4032400,0xc91f7af6a8482716e9873a2c7d80817c9010a80,0x5b88ed71aac4559e859606844c2c2ab26a56448,0x1a7bcde2bea71ef2a567ffb87cc1b2fdd572e19,0x6de97e7bae3c47b4687a78ae74732bfe1bda38,0x9773aa28b965eabd8b88fe1ccb4b9326e2ae2e40,0x74da67151492f2dd7d4c75c94e67813f3342400,0x230d4f95c2e3b9ad7314a652a4e5a3f283f12000,0x1b2359832b1fb83f1fe2f5f8e44d319cea0,0x41210abe16393c1fc845cba6b01787f00,-0x57436f1427c48e0639f6a3f1739c08771a8b4120,0xa566e33273d85e6e94eda9fa6b1e8144b7242e80,0x149bfd3da263889054b230dfef77b45538c64880,0x2ca6db623ec87d214a71c106df4ec9df3b50a6c,0xb2b6f4d0a3092d0159364433cd724c80,0x1be6caa3555ce71ff40381d8e65980,0x473af158c811ddf50cb4c8acdb34d600,-0x19b151cc85e6ca1f1e461f7acb94713f3a8eeb20,0x164f4ea95070a2d022627301ea500c1822190f80] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n3,b.p9,b.p11,b.p14,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,jn,lm,gm,failure,fresh1,i0,i1,i3,a2,extra71x0,extra71x1,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
     ·rcases mv.roof.cut mv.core.row with roof|⟨a0,a1,a2⟩
-     ·have aff68_0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have ct_payE1024unit433:=prices ⟨260000002000,260000002000,-91291241363,-36552151587,82197782768,-45645621181,-36552157587,0,27458693992,260000002000,12889681123,5630828976,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE1024unit433⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE1024unit433
+     ·have aff68_0:=sharedQuote38 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
+      have ct_payE1024unit433:=sharedQuote51 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE1024unit433⟩⟩
       have qfine512:=band.fine512 (by omega)
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,hpp,i0,roof,aff68_0,ct_payE1024unit433,band.mn,qfine512]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),(7 / 2),(x 12 / 2),joint,xr,sr] 34 0x60c8c797faff47e7e7ebf65aa191d5c52c7f15 [_m,_o,_n,_l,_e,_g,_j,_c,_i,_f,_k,_q,_p,_r,_s,_1,_U,_W,yj,qw,qA,mx,my,_2,mz,_X,_b,_F,_G,_d] [0x26e8db9b33a9158ee61ce93348f9e36ac00,0xd7405cb6ec20e5df7bbb7589800,0x1e3bddeb2a82ec08285f828acda66ef00,0x94ddcf69575e4048a531d17d0035c900,0x3688885a1c1ed3fe064a22969b393bb00,0x9e60a9de5ddcffb86533d1e7b4466c80,0x1bb2913c13fcac8a5f2e371fcff5d200,0x6d9fdc77f252b29af1a9187cfa7e4400,-0x1233f500a7385a148ef2ad36afa291000,0x170e3ea045359138ba9a34b76e342e00,0x520651855fb2688d644aeed308f5d2e00,0xa1844b6bbd3479143db3ed8229e03800,0x75ed16c925c6241a18673295ad1eb600,0x16b3ee7250265dd5bfb0375dbff55980,0x36d09e2f494b5e69213b5613d9c33e00,0x59bf32611cf0c3ab90575a6586224fa00,0xd9e07122fe0e1ffcc6d6bdbca3a7ac00,0x8dd76ed20ce6607ff324d5d76421e000,0x12580bd21d0a64bfca77ff9bd1e0,-0x6f58275ee9b7e6b5bd8ff1602b0a2b1a,0x35d1ed59dd7879f43864e5e56d7700e73,0x6d9fdc77f252b29af1a9187cfa7e4400,0xb4205beb2e868eacc6372a800,0xe946c8435667c69b09b800,0x37ac13af74dbf35adec7f8b01585158d,0x36cce0fec31dcf5a21335446bfd5e34,0x2d1789cc5457a6f59742f9940,-0x1233f500a7385a148ef2ad36afa291000,-0x36cfee3bf929594d78d48c3e7d3f2200,0x36cfee3bf929594d78d48c3e7d3f2200,0xedd8a2864e99158761fe3c9335e54000] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,band.cc,jn,lm,gm,failure,hpp,i0,roof,aff68_0,ct_payE1024unit433,band.mn,qfine512,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (7) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 12) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
      ·unfold terminalSmall.Predicate33 at a0
       unfold terminalSmall.Predicate35 at a1
-      have aff68_0:=prices ⟨1714412510,1583548609,-3339644586,720463233,949376561,-1669823793,-993948078,33550609,318072363,2531130729,27592211,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
-      norm_num[Line53.total,Line53.offset] at aff68_0
-      have ct_payE1024unit433:=prices ⟨260000002000,260000002000,-91291241363,-36552151587,82197782768,-45645621181,-36552157587,0,27458693992,260000002000,12889681123,5630828976,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE1024unit433⟩⟩
-      norm_num[Line53.total,Line53.offset] at ct_payE1024unit433
+      have aff68_0:=sharedQuote38 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
+      have ct_payE1024unit433:=sharedQuote51 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,payE1024unit433⟩⟩
       have qfine512:=band.fine512 (by omega)
       right;right;right
-      linarith only[b.tn,gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,i0,a2,aff68_0,ct_payE1024unit433,band.mn,qfine512]
+      apply lt_of_not_ge; intro qNeg; exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,db,du,ix,cr,j,l,g,back,(P:ℚ),joint,xr,sr] 32 0x6550e4712907047ec08cbb8c8e0685aa86ea55 [_m,_o,_n,_l,_e,_g,_c,_i,_f,_k,_q,_p,_M,_r,_s,_1,_U,_W,yj,qw,_J,mA,mB,_2,f7,_X,_b,_d] [0x14a58bc6902062a1a9fe7788e6d6be62a80,0xd7405cb6ec20e5df7bbb7589800,0x1e3bddeb2a82ec08285f828acda66ef00,0x94ddcf69575e4048a531d17d0035c900,0x3688885a1c1ed3fe064a22969b393bb00,0x7ef98961571d4f3957fa0c393c84ebb0,0xdfe95ad15b2563700f9141030a60980,-0xd598be8ad28b0d7083fdb767c8ba4a80,0x2030e654eebc75704ebda16c83140900,0x520651855fb2688d644aeed308f5d2e00,0xa1844b6bbd3479143db3ed8229e03800,0x5f1673857df4e98f260ea2d0f8ef1280,0x1190701cb0ca7d767c5c4a37e4376e50,0x49153da54c3721bca11b65a8a6fed80,0x36d09e2f494b5e69213b5613d9c33e00,0x59bf32611cf0c3ab90575a6586224fa00,0xd9e07122fe0e1ffcc6d6bdbca3a7ac00,0x8dd76ed20ce6607ff324d5d76421e000,0x12580bd21d0a64bfca77ff9bd1e0,-0x2642e9b99d80c4f91c748bb7840b531a,0x35d1ed59dd7879f43864e5e56d7700e73,0x1db0a10b26f665b4a173214c83d787c0,0xb4205beb2e868eacc6372a800,0xe946c8435667c69b09b800,0x132174dccec0627c8e3a45dbc205a98d,0x36cce0fec31dcf5a21335446bfd5e34,0x2d1789cc5457a6f59742f9940,-0xc7e4c2fbd440b71d25c89458296a8200,0xedd8a2864e99158761fe3c9335e54000] rfl (by decide +kernel) ⟨gate.cross3,b.n0,b.n1,b.n3,b.p9,b.p11,b.p16,b.p17,b.dn,b.un,b.r0,b.r6,b.r7,band.cc,jn,lm,gm,failure,hpp,i0,a2,aff68_0,ct_payE1024unit433,band.mn,qfine512,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
    ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
     have fine:=band.fine (by omega)
     have fine256:=band.fine256 (by omega)
     have fine2048:=band.fine2048 (by omega)
     have hp2:128≤P:=by omega
-    have fresh1:=prices ⟨230511792,188706389,-177941918,64166961,82564929,-144308410,-87126521,1675251,27521773,220435434,2422166,13274445,36,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
-    norm_num[Line53.total,Line53.offset] at fresh1
-    right;right;left
+    have fresh1:=sharedQuote29 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,freshE128_1_64 hp2⟩⟩
+    by_contra! miss73
+    obtain ⟨no0,no1,no2,no3⟩:=miss73
+    have cc73:2*cr+4096≤x 15-2*x 19:=by linarith only[band.cutAll73 (by omega),hpp]
     rcases mv.roof.fst with roof72|roof72
-    ·linarith only[gate.cross3,gate.crossFour68,b.n1,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.un,b.ixn,b.r1,b.r6,band.cc,jn,lm,gn,gm,failure,hpp,fine2048,fresh1,band.mn,roof72]
-    ·linarith only[gate.cross3,gate.crossFour68,b.n1,b.n3,b.p10,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.un,b.sn,b.ha,b.ixn,b.r6,band.cc,jn,lm,gn,gm,failure,hpp,fine2048,fresh1,band.mn,roof72]
-  ·linarith only[b.p13,b.p16,b.op1,b.bn,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,b.r6,b.r7,fit65.low,fit65.range,fit65.volume,mn,band.cc,p2,jn,ln,lm,gn,failure]
+    ·rcases band.eleven73 heq with ⟨extra73_0a0c0,extra73_0a0c1,extra73_0a0c2,extra73_0a0c3⟩|⟨extra73_0a1c0,extra73_0a1c1⟩|extra73_0a2
+     ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,ix,j,g,db,back,l,(P:ℚ),cr,joint,xr,sr] 32 0x55b2211a9800ae97b6318b0fc907cef76bc2d [_m,_l,_e,_g,_j,_H,_c,_i,_h,_f,_k,f8,_y,_B,_x,jk,f9,yl,mC,q5,fa,q2,fb,fc,fd,fe,jC,_b,_d] [0x41e5b1162e9c6d6aa7fe98a3172e3b6c80,0x60363d8dbbd849e8c78655fe80,0x197063339a69bb7a3f838cbfeb50,0x53933b12fa179c9d0a4d81cd0c0f770,0x24bcdb52a4b95c33e35df1e2c5520c0,-0x371ab804e81a8fe102298c72038c000,0x53610120543ad427c3f43f691ee7ca40,-0x80946eaa318d4848c8e570378e30180,0x26febc0dace5459c141f0e50b1d0f60,0x523ef76e4bd90e7ff0a9b8edf18c00,0x43247f98cddea495721d77004ead780,0x2c6dcea8d3cc877c503a3c8f2761c0,0x1b8d5c02740d47f08114c63901c6000,0x10128dd54631a909191cae06f1c6030,0x5ae9c7bd33a2d7550dee9219c64a62e0,0x28aa56fb58bb6043a30a2f2fb828f360,0x536980249f06add81be219bc29535860,0xbd2b987d8aac2021275d8dc163,-0x4fef5611657176e0850466023ac11b40,0x64c6dcb514482d1be3c39e480,0x27f7ab08b2b8bb70428233011d608da0,0x371ab804e81a8fe102298c72038c000,0x53154ab15c20fbeed25f0c870f81420,0x52a88e428ed978eb0df4a66bc8cc540,0x1d7efb41e4362967fbae2d35,0x732e9956af9edcc7229c12a,0x107dbcee39908c8694a0,0x52c1a9fad4b28529141520fd08a05d00,-0x5b6a480af753a8ac5082966c97cacbc0,0xc0b7cb89584e72a433da2b258c95e40] rfl (by decide +kernel) ⟨gate.cross3,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.un,b.ixn,b.r1,b.r6,jn,gn,gm,failure,hpp,fresh1,band.mn,roof72,ln,cc73,no0,no2,no3,extra73_0a0c3,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,ix,j,g,db,back,l,joint,cr,(P:ℚ),xr,sr] 32 0x56dcb67912370db937e4b8727063a4ff2617d9 [_m,_l,_e,_g,_j,_H,_c,_i,_h,_f,_k,f8,_y,_B,_x,jk,f9,yn,yo,fa,q2,fb,fc,fd,fe,yp,_b,_d] [0x26ef17950804a51cae520bcd8e19f58c9800,0x60363d8dbbd849e8c78655fe800,0x197063339a69bb7a3f838cbfeb500,0x53933b12fa179c9d0a4d81cd0c0f7700,0x24bcdb52a4b95c33e35df1e2c5520c00,-0x371ab804e81a8fe102298c72038c0000,0x36c7ef44f1c121eec5e9814d45624fa3,-0x80946eaa318d4848c8e570378e301800,0x26febc0dace5459c141f0e50b1d0f600,0x523ef76e4bd90e7ff0a9b8edf18c000,0x43247f98cddea495721d77004ead7800,0x2c6dcea8d3cc877c503a3c8f2761c00,0x1b8d5c02740d47f08114c63901c60000,0x10128dd54631a909191cae06f1c60300,0x5ae9c7bd33a2d7550dee9219c64a62e00,0x28aa56fb58bb6043a30a2f2fb828f3600,0x536980249f06add81be219bc295358600,0xbd2b987d8aac2021275d8dc1630,0xa58353f5a9650a52282a41fa1140ba,0x64c6dcb514482d1be3c39e4800,0x371ab804e81a8fe102298c72038c0000,0x53154ab15c20fbeed25f0c870f814200,0x52a88e428ed978eb0df4a66bc8cc5400,0x1d7efb41e4362967fbae2d350,0x732e9956af9edcc7229c12a0,0x107dbcee39908c8694a00,0x27f7ab08b2b8bb70428233011d608da00,-0xb75c5def234e6a378ecef184d39267a3,0xc0b7cb89584e72a433da2b258c95e400] rfl (by decide +kernel) ⟨gate.cross3,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.un,b.ixn,b.r1,b.r6,jn,gn,gm,failure,fine2048,fresh1,roof72,ln,cc73,no0,no2,no3,extra73_0a1c0,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,dt,du,ix,j,g,db,back,l,joint,cr,(P:ℚ),xr,sr] 32 0x577c95253501f0a6f8eec13e74d92735a617d9 [_m,_l,_e,_g,_j,_H,_c,_i,_h,_f,_k,f8,_y,_B,_x,jk,f9,yn,yo,fa,q2,fb,fc,fd,fe,yq,_b,_d] [0x3aeaed19616102d4cf93254e1cca3c5c9800,0x60363d8dbbd849e8c78655fe800,0x197063339a69bb7a3f838cbfeb500,0x53933b12fa179c9d0a4d81cd0c0f7700,0x24bcdb52a4b95c33e35df1e2c5520c00,-0x371ab804e81a8fe102298c72038c0000,0x36c7ef44f1c121eec5e9814d45624fa3,-0x80946eaa318d4848c8e570378e301800,0x26febc0dace5459c141f0e50b1d0f600,0x523ef76e4bd90e7ff0a9b8edf18c000,0x43247f98cddea495721d77004ead7800,0x2c6dcea8d3cc877c503a3c8f2761c00,0x1b8d5c02740d47f08114c63901c60000,0x10128dd54631a909191cae06f1c60300,0x5ae9c7bd33a2d7550dee9219c64a62e00,0x28aa56fb58bb6043a30a2f2fb828f3600,0x536980249f06add81be219bc295358600,0xbd2b987d8aac2021275d8dc1630,0xa58353f5a9650a52282a41fa1140ba,0x64c6dcb514482d1be3c39e4800,0x371ab804e81a8fe102298c72038c0000,0x53154ab15c20fbeed25f0c870f814200,0x52a88e428ed978eb0df4a66bc8cc5400,0x1d7efb41e4362967fbae2d350,0x732e9956af9edcc7229c12a0,0x107dbcee39908c8694a00,0x27f7ab08b2b8bb70428233011d608da00,-0xb75c5def234e6a378ecef184d39267a3,0xc0b7cb89584e72a433da2b258c95e400] rfl (by decide +kernel) ⟨gate.cross3,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.un,b.ixn,b.r1,b.r6,jn,gn,gm,failure,fine2048,fresh1,roof72,ln,cc73,no0,no2,no3,extra73_0a2,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+    ·rcases band.eleven73 heq with ⟨extra73_0a0c0,extra73_0a0c1,extra73_0a0c2,extra73_0a0c3⟩|⟨extra73_0a1c0,extra73_0a1c1⟩|extra73_0a2
+     ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,dt,du,sl,ix,j,g,db,back,l,(P:ℚ),cr,joint,xr,sr] 33 0x55b2292d032cc0a5a60cea3391da4644dbb4d [_m,_l,_S,_g,_j,_H,_c,_i,_h,_f,_k,qU,_B,_p,_x,_s,ff,fg,mD,mE,_2,fh,qz,fi,fj,fk,fl,mF,_b,_d] [0x41e5b1162e9c6d6aa7fe98a3172e3b6c80,0x60363d8dbbd849e8c78655fe80,0x197063339a69bb7a3f838cbfeb50,0x371ab804e81a8fe102298c72038c000,0x24bcdb52a4b95c33e35df1e2c5520c0,-0x371ab804e81a8fe102298c72038c000,0x53610120543ad427c3f43f691ee7ca40,-0x80946eaa318d4848c8e570378e30180,0x26febc0dace5459c141f0e50b1d0f60,0x523ef76e4bd90e7ff0a9b8edf18c00,0x43247f98cddea495721d77004ead780,0x53933b12fa179c9d0a4d81cd0c0f770,0x53933b12fa179c9d0a4d81cd0c0f770,0xe2de592ca5661b29e9e692191b9bf80,0x10128dd54631a909191cae06f1c6030,0x5ae9c7bd33a2d7550dee9219c64a62e0,0x28aa56fb58bb6043a30a2f2fb828f360,0x536980249f06add81be219bc29535860,0xbd2b987d8aac2021275d8dc163,-0x4fef5611657176e0850466023ac11b40,0x64c6dcb514482d1be3c39e480,0x27f7ab08b2b8bb70428233011d608da0,0x1b8d5c02740d47f08114c63901c6000,0x53154ab15c20fbeed25f0c870f81420,0x52a88e428ed978eb0df4a66bc8cc540,0x1d7efb41e4362967fbae2d35,0x732e9956af9edcc7229c12a,0x107dbcee39908c8694a0,0x52c1a9fad4b28529141520fd08a05d00,-0x5b6a480af753a8ac5082966c97cacbc0,0xc0b7cb89584e72a433da2b258c95e40] rfl (by decide +kernel) ⟨gate.cross3,b.n3,b.p10,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.un,b.sn,b.ha,b.ixn,b.r6,jn,gn,gm,failure,hpp,fresh1,band.mn,roof72,ln,cc73,no0,no2,no3,extra73_0a0c3,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,dt,du,sl,ix,j,g,db,back,l,joint,cr,(P:ℚ),xr,sr] 33 0x56dcbe8b7d631fc727c0179639361c4c9609d9 [_m,_l,_S,_g,_j,_H,_c,_i,_h,_f,_k,qU,_B,_p,_x,_s,ff,fg,yr,ys,fh,qz,fi,fj,fk,fl,yp,_b,_d] [0x26ef17950804a51cae520bcd8e19f58c9800,0x60363d8dbbd849e8c78655fe800,0x197063339a69bb7a3f838cbfeb500,0x371ab804e81a8fe102298c72038c0000,0x24bcdb52a4b95c33e35df1e2c5520c00,-0x371ab804e81a8fe102298c72038c0000,0x36c7ef44f1c121eec5e9814d45624fa3,-0x80946eaa318d4848c8e570378e301800,0x26febc0dace5459c141f0e50b1d0f600,0x523ef76e4bd90e7ff0a9b8edf18c000,0x43247f98cddea495721d77004ead7800,0x53933b12fa179c9d0a4d81cd0c0f7700,0x53933b12fa179c9d0a4d81cd0c0f7700,0xe2de592ca5661b29e9e692191b9bf800,0x10128dd54631a909191cae06f1c60300,0x5ae9c7bd33a2d7550dee9219c64a62e00,0x28aa56fb58bb6043a30a2f2fb828f3600,0x536980249f06add81be219bc295358600,0xbd2b987d8aac2021275d8dc1630,0xa58353f5a9650a52282a41fa1140ba,0x64c6dcb514482d1be3c39e4800,0x1b8d5c02740d47f08114c63901c60000,0x53154ab15c20fbeed25f0c870f814200,0x52a88e428ed978eb0df4a66bc8cc5400,0x1d7efb41e4362967fbae2d350,0x732e9956af9edcc7229c12a0,0x107dbcee39908c8694a00,0x27f7ab08b2b8bb70428233011d608da00,-0xb75c5def234e6a378ecef184d39267a3,0xc0b7cb89584e72a433da2b258c95e400] rfl (by decide +kernel) ⟨gate.cross3,b.n3,b.p10,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.un,b.sn,b.ha,b.ixn,b.r6,jn,gn,gm,failure,fine2048,fresh1,roof72,ln,cc73,no0,no2,no3,extra73_0a1c0,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+     ·exact _a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,x 9,x 13,dt,du,sl,ix,j,g,db,back,l,joint,cr,(P:ℚ),xr,sr] 33 0x577c9d37a02e02b4e8ca20623dab9e831609d9 [_m,_l,_S,_g,_j,_H,_c,_i,_h,_f,_k,qU,_B,_p,_x,_s,ff,fg,yr,ys,fh,qz,fi,fj,fk,fl,yq,_b,_d] [0x3aeaed19616102d4cf93254e1cca3c5c9800,0x60363d8dbbd849e8c78655fe800,0x197063339a69bb7a3f838cbfeb500,0x371ab804e81a8fe102298c72038c0000,0x24bcdb52a4b95c33e35df1e2c5520c00,-0x371ab804e81a8fe102298c72038c0000,0x36c7ef44f1c121eec5e9814d45624fa3,-0x80946eaa318d4848c8e570378e301800,0x26febc0dace5459c141f0e50b1d0f600,0x523ef76e4bd90e7ff0a9b8edf18c000,0x43247f98cddea495721d77004ead7800,0x53933b12fa179c9d0a4d81cd0c0f7700,0x53933b12fa179c9d0a4d81cd0c0f7700,0xe2de592ca5661b29e9e692191b9bf800,0x10128dd54631a909191cae06f1c60300,0x5ae9c7bd33a2d7550dee9219c64a62e00,0x28aa56fb58bb6043a30a2f2fb828f3600,0x536980249f06add81be219bc295358600,0xbd2b987d8aac2021275d8dc1630,0xa58353f5a9650a52282a41fa1140ba,0x64c6dcb514482d1be3c39e4800,0x1b8d5c02740d47f08114c63901c60000,0x53154ab15c20fbeed25f0c870f814200,0x52a88e428ed978eb0df4a66bc8cc5400,0x1d7efb41e4362967fbae2d350,0x732e9956af9edcc7229c12a0,0x107dbcee39908c8694a00,0x27f7ab08b2b8bb70428233011d608da00,-0xb75c5def234e6a378ecef184d39267a3,0xc0b7cb89584e72a433da2b258c95e400] rfl (by decide +kernel) ⟨gate.cross3,b.n3,b.p10,b.p11,b.p13,b.p14,b.p16,b.p17,b.tn,b.un,b.sn,b.ha,b.ixn,b.r6,jn,gn,gm,failure,fine2048,fresh1,roof72,ln,cc73,no0,no2,no3,extra73_0a2,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+  ·have levels:P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048:=by unfold Levels53 at lev;omega
+   rcases levels with heq|heq|heq|heq|heq|heq
+   ·have hpp:(P:ℚ)=64:=by exact_mod_cast heq
+    have freshOffer73x5:=sharedQuote13 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,rE64y62⟩⟩
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,du,sl,ix,cr,joint,back,(P:ℚ),xr,sr,j,l] 32 0xf7b8f627e5f0574f928df542f4ef27 [_j,_c,_h,_f,_k,_B,qy,_3,qp,q8,qq,qG,_E,q1,fm,_4,j3,jl,_w,qH,fn,_H,mG,fo,_b,_d] [0x16692d3b44a54621469e902f3c78,0x1b2e293f0281364774a4cf850,-0x23ec426f17a187bfbef96f968,0x1773769b348f39810c7b2bb090,0x150024fdb4c0e939c4f1877e50,0xb391d7fea26c0a480ae6dce10,0x50154a210e26b3b383e36f52b,0x923070c72b5afc99325676a7,0x2098d4f703516af2a8243b3a4,0x4f0bce09f4013bbe8abf40d,0x2173e3fec8017de1caa37590,0x7b2284a9ede5d66a7336954f4,0xac9c7280710b169e4fd06dfe0,0x293a376940a1c1ff8bea7706,0x4fa4b3b6cbeae7d6eb2806f8,0x1baf55bd3c96a2ca0,0xa378825cdcdffdbc6f1cceb66,0x17f7c16d97341f94c27f588c4e,0x17f7c16d97341f94c27f588c4e,0x7a01ab5b0f729b2a36e,0x22d3c72071ecf1344871e59,0x46f243149b7103e9f0be07e84,0x1a20de9d02be7b851df72360,0x414f843a2af0f0c922f68,0x42b486e3cbf0e83bd,-0x1f489599224d27ddbada3bc18,0x2098d4f703516af2a8243b3a4] rfl (by decide +kernel) ⟨b.p13,b.p16,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r6,b.r7,fit65.low,fit65.range,mn,band.cc,p2,jn,ln,lm,gate.crossFour68,fit65.spread,mv.si,b.p14,freshOffer73x5,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+   ·have hpp:(P:ℚ)=128:=by exact_mod_cast heq
+    have freshOffer73x2:=sharedQuote27 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay71PriceProofE6463x328p0r1⟩⟩
+    have fineEdge73:=band.fine (by omega)
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,back,db,dt,du,sl,ix,cr,joint,(P:ℚ),xr,sr,j,l] 32 0x27cf527b7da334d7f9a5e1156c8cf6823cb9a03 [_j,_c,_h,_f,_k,_B,_x,yt,yu,yv,yw,yx,qq,qG,qe,mH,_4,j3,jl,qH,jk,q5,yy,qI,mI,gw,mJ,_b,_d] [0,0x3a97d4268fedde64122fe430ac807e3bc,-0x51030175bc029b569ed99571b2dfdb1d8,0x2172d5197c658e31d20608faf0a338a8,0x3b5b4a2d9cb3f1fc6a7514bbe949135b24,0x362a9cf3fc7c81356feeb0bf77b6d8020c,0x1c5d9e18a80125a382521d95da64d3fc6c,0x91ac0b5643d42aa28b67cc19a9eb13559,0x154e779c8ab901e5e2fd3f37d6dc12739,0x480e556d2b8162f4e3106cfa716658ea0,0x6f38aeb49ce15a3f207d19f6b6a50f8c,0x11cb5b2a15bbb0ca9ac72092f834a6e3,0x481d53e0b124c2f15176052836c587ac,0x19baa845bf27a681b16b63369743d4dcc4,0x1b87f167e3b5d74c664a3d0a4e972b83c4,0xb45ec73b9ffddd1eed4f0589381b94fc,0x693d02a77f3cdfc89429be1cc,0x1d3a353f7172556876d3f8580903bf4374,0x40668e6e4cd6f3a6ed87cdee3a6eb37420,0x40668e6e4cd6f3a6ed87cdee3a6eb37420,0x168c2fda664706c052378207baeb61be,0x7c5d93b9b91b28bca86a8ce1d30f00e20,0x26ba03b4ba8af6fab5a3d1c2ea533458,0x1270564d37b0a4081206cc0773b9b2920,-0x4d7407697515edf56b47a385d4a668b0,0x41a3edd08b3e5ecb23d836dc,0x1547ff41835e240a840ab53f94bcdc,0xbed288b02226f6440063a1566,-0x437d81bb9acbb6c95f93747a289ad1ad4,0x4f01e058754f7898d5183e99dcd0a9e2c] rfl (by decide +kernel) ⟨b.p13,b.p16,b.bn,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,b.r6,b.r7,fit65.low,fit65.range,band.cc,p2,jn,ln,lm,fit65.spread,mv.si,band.mn,band.cap,hpp,freshOffer73x2,fineEdge73,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+   ·have hpp:(P:ℚ)=256:=by exact_mod_cast heq
+    have freshOffer73x6:=sharedQuote46 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x494tr1⟩⟩
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,((1000000 * x 1 + 2387812 * x 4 + 1193814 * x 5 - 1107063 * x 6 - 79247 * z) / 1000000),db,dt,du,sl,ix,cr,joint,back,(P:ℚ),xr,sr,j,l] 33 0x378841a2f09f4640fb30ca43fcad6d7848ef [_j,_c,jF,_f,_k,_B,_x,yt,yu,yv,yw,yx,qq,qG,j9,qe,mK,j3,mL,ga,qH,jk,yy,mM,mN,jG,_b,_d] [0xb2463957e666c3d6a0eb1b19d34af7154,0x29c1c6b82f82764a001982368a3628,-0x6311d6c2914050b20a083c4e84b268,0x188ec7a19c32449b6faa91aeb65800,0x51fd5e664f7ad96a97b21cdc2c37ba0,0x4cd2bd17cd0aa79190dd83708810160,0x27af07a333cd72014ceab0fd8d87d40,0x1af72d2e8a355b2f593d80d1f82248b,0x354c9f483b634cd95c42fd24bb4f23,0x4804f3ebd85c8f6d2c7450936562ac,0x207583cb1428e8af8a4db3e21d3754,0x5f5a61e723b5a59a3b3424658dcbd,0x3364a5ceff657de4ec6e2a1bbdcc8,0x17fc6696e588fa112ad29009633e290,0x2457b029cf0e6bf553ca016817ad860,0x1086c26633e8b42013ed35fbda4e48,0x1226d05f597ab34b97be865fc25e80,0x79b03f22ac7366b4196940,0x25dacaa7c4e38b04db323f9afd57ce0,0x519b30ee8ed9baf50b5a5ce27e288c0,0x519b30ee8ed9baf50b5a5ce27e288c0,0x2f4546c01359205bd5997f53dbae0,0x17a2633a067f2661c37950ffac6d568,0x8b8f172210c9bc5944cc84dfb5bd00,0xefc2ac7723ea8ec2eee60,0xf72623c0583396bf4f7c90,-0x19c02a9ae0f62c0de46b7c660,-0x596ef7abc15d49171db39469511c10,0x687a77b6ec85781cb6c20475829a00] rfl (by decide +kernel) ⟨b.p13,b.p16,b.op1,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,b.r6,b.r7,fit65.low,fit65.range,fit65.volume,band.cc,p2,jn,ln,lm,fit65.spread,mv.si,band.cap,freshOffer73x6,qNeg,(div_mul_cancel₀ (1000000 * x 1 + 2387812 * x 4 + 1193814 * x 5 - 1107063 * x 6 - 79247 * z) (by decide : (1000000:ℚ) ≠ 0)),(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+   ·have hpp:(P:ℚ)=512:=by exact_mod_cast heq
+    have freshOffer73x1:=sharedQuote34 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,UnitE512new69⟩⟩
+    have freshOffer73x3:=sharedQuote36 ⟨by decide,by decide,by decide,by rw[heq];rw[ite_eq_left rfl];exact ⟨rfl,rfl,pay72PriceProofE6463x524tr3⟩⟩
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,du,sl,ix,cr,joint,back,(P:ℚ),xr,sr,j,l] 32 0x1dc8559acb7c57aae1db1fa5e174aa948a8d0eb [_j,_c,_h,_f,_k,_B,qy,_3,qp,q8,qq,qG,j9,_E,q1,fm,_4,j3,jl,qH,fn,yz,mO,mP,fo,_b,_d] [0x133ba7a11a822d3cfe484fdded1f15a7bf70,0x2c12a6331cd23f3b4286b3fe48ea7f5d8,-0x40782b9a592dc2b9128d27570c62ba298,0x2c03bb177e8937c3bdf11266550d399378,0x28cd74b04d1e86bf3cd406c0d01e6977e8,0x15439ecbf079dc8b452ec42daa98713b68,0x7f89037953788950180bf911dab733919,0x131e4ac0ba9137572e184c9500d4e36dd,0x37f75b99ed56dc064aa2cd347260dcbd4,0x1473aa681ca4c26a1ee26c3c2a3575e3,0x363e56664adb6184031bf138f747ff38,0x143714a2c301d480a6e7ef94b9a1106fc0,0x1517210cbb7de231f70b015ccc30547da8,0x71553f5fe6d626207c66b9296a1a89c,0x38b38d78fdc7d98b62534bc751eebe4e,0x977bdbc54acd480ec4e09c3d97ee1f6e,0x278dcf55b92a1c0a703c84208,0x1514ffceda2a16957f8dbea4260d10a398,0x3122a2e481b548b925b32e2644653b7488,0x3122a2e481b548b925b32e2644653b7488,0x720ab89b9456985da91e9901086e670,0x6c6ab8b898e751f8e9f3ac7cd9e25023c,0x45ba6fb337f4b77c4c65192fa66457c0,0xd2a1419803a932b2b30f825010,0x77bfc5df0c5737438bfe728,0x89a46df6d05d0139f70a783f4,-0x364c7b672b24a07051f7ea1c5e053a4f0,0x37f75b99ed56dc064aa2cd347260dcbd4] rfl (by decide +kernel) ⟨b.p13,b.p16,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r6,b.r7,fit65.low,fit65.range,fit65.volume,mn,band.cc,p2,jn,ln,lm,fit65.spread,mv.si,band.cap,freshOffer73x1,freshOffer73x3,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+   ·have hpp:(P:ℚ)=1024:=by exact_mod_cast heq
+    have hp2:128≤P:=by omega
+    have freshOffer73x1:=sharedQuote37 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,priceE256gapx67 (by omega)⟩⟩
+    have freshOffer73x2:=sharedQuote38 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];rw[heq];exact ⟨rfl,rfl,cashE1024x68p5721477724⟩⟩
+    have freshOffer73x6:=sharedQuote21 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,du,sl,ix,cr,dt,joint,back,(P:ℚ),xr,sr,j,l] 32 0x6453896335e9adb27edeb14a33d6b8e2c46d486352297f [_j,_c,_h,_f,_k,qU,_q,_p,_M,qq,qG,_r,mQ,_4,j3,jl,_w,qH,gY,q5,yz,yi,mS,mT,mU,mV,_b,_d] [0x3baf2a6c60c16f4b7849a319fe9f684cc0f75128f00,0x9f5225c70afbbfda4225566fd33fc9bb0cce7ae8,-0xe48f73614f7708cd76205a344f9e3817ba99e9b8,0x966f18603c511b6d5b68cbc255b32fe4f155bea90,0x487fe2ce9da71ca51a7432a5906fdea675a5e0290,0x231b7b610d573fc71e9bf527c54fbdd8d321b8f5d,0x46674c7d3c354bfd11856d6062e75102712a99d1,0xc8117f43377e26c88fe93442ad4039e6bccfd494,0x40f23b000dbd746dfaa9b841aaee30d92e4b427,0xc41655e148984e9678cb7e137a271fab2374488,0x373eca4ef0c1b7958ebbac081e580d65b99d02ec0,0x44acdd1df629d7f7c1ee75e810d03c459ebd5efd0,0x20f94281ae552b67c5c62278d40f1e14d8d9033c,0xb644ea8eea5ebb0bfd900a256c17ea40,0x429e94bdbe705a268574b6c70214af87f5016ce64,0x997a5b4291a228a37b3d88982037b19f8945593cc,0x997a5b4291a228a37b3d88982037b19f8945593cc,0x38a7416c0f9b5819da9ee113738ec170b54,0x1c1af126006c5ecb5688a9c6a837d471efcb1e4,0x1eb506993993eb074d839e51bf2148c8ac0f0f58c,0xc55545c5dcf00a6677894b399338118a9802bac,0x1b226255a9679000242055eff6d1edf695c3d5d0,-0x18aaa8b8bb9e014ccef129673267023153005758,0x3a977196244e923d7b58edb540c5f2828,0x2e0b0452060ce164830caae431384e00,0xfd68462f74b9824eb5d1fa0be88c986619440,0x1b2f387ff1d02483538d005a318e0816e,-0xbfcb434711da7a113f7a3290a8b6e227a3f41c20,0xc8117f43377e26c88fe93442ad4039e6bccfd494] rfl (by decide +kernel) ⟨b.p13,b.p16,b.dn,b.un,b.sn,b.ha,b.r0,b.r6,b.r7,fit65.low,fit65.range,band.cc,p2,jn,ln,lm,gate.crossFour68,fit65.spread,mv.si,band.mn,band.cap,hpp,freshOffer73x1,freshOffer73x2,freshOffer73x6,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩
+   ·have hpp:(P:ℚ)=2048:=by exact_mod_cast heq
+    have hp2:128≤P:=by omega
+    have univ73x7:=sharedQuote21 ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,rE128y62 hp2⟩⟩
+    exact le_of_not_gt fun qNeg=>_a [x 4,x 5,x 6,x 15,x 19,((x 18 - x 19) / 2),x 14,x 17,(x 10 / 2),x 18,x 10,x 8,z,x 1,x 12,x 11,x 16,0,x 13,db,dt,du,sl,ix,cr,joint,back,(P:ℚ),xr,sr,j,l] 32 0x2843a64cd41ac91b554b0a17c0ff1 [_j,_c,_h,_f,_k,_B,qy,_3,qp,q8,qq,qG,q1,fm,_4,j3,jl,_w,qH,fn,_H,q5,yl,mW,fo,_b,_d] [0x12f6ab086a1b03ba155bbfc070,0x40681602e4a4caad61df2c8,-0x5c16a9dbaf17887bfbf4a08,0x3c7275c236b3919b3617a168,0x36c546b0cfa5c00bc6b52ea8,0x1d22ffe8d2b8471b4b509bf8,0xe5d7ce3cb5e87adc2f7b8e3,0x1c86baf809fced5abaa288f,0x50b9882a7a0be29b5a1005c,0x19a344eb52c0cf4d2e6171,0x4f45076605b720d564c3e8,0x15feb9dfc6c16d2be08870e8,0x1b636cb639f51f28126d6a9c,0xd3d9ea274a92e4dbf84190,0x4d01779aa4e87b0,0x1a9aa7554dcedb6a0f7fa304,0x3dbbd972422f1943c8a581f4,0x3dbbd972422f1943c8a581f4,0x1a89cad06f046edb60,0xb2182667b2db84408b31d,0xc9511344abeb8d8174d9054,0x8114a1eddc48ed49c36310,0x8fb71a9bba1ed638b5b4ce,-0x11f6e3537743dac716b699c,0x687f39f6ab1b1adb6b24,0xadb2070d978f81e,-0x554b02976bc9c1289546160,0x50b9882a7a0be29b5a1005c] rfl (by decide +kernel) ⟨b.p13,b.p16,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r6,b.r7,fit65.low,fit65.range,band.cc,p2,jn,ln,lm,gate.crossFour68,fit65.spread,mv.si,b.p14,band.mn,hpp,univ73x7,qNeg,(div_mul_cancel₀ (x 18 - x 19) (by decide : (2:ℚ) ≠ 0)),(div_mul_cancel₀ (x 10) (by decide : (2:ℚ) ≠ 0)),trivial⟩

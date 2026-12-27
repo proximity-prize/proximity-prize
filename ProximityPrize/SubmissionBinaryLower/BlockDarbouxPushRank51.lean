@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTwinEndLoc47
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertPrice51
-
+set_option Elab.async false
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data

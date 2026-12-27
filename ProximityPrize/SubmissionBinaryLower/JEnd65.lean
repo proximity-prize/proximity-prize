@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.JPaint65
-
+set_option Elab.async false
 set_option linter.all false
-
 section UnitJLinear65
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
@@ -10,7 +9,6 @@ open Polynomial B6444Field Narrow52
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 def scan (η:BF64 →+* F) (p:F[X]):F:=
  p.coeff 2 * η (elt 15007592781976051835)+
  p.coeff 4 * η (elt 2681102883090597526)+
@@ -177,7 +175,6 @@ theorem scan5:scan η ((linear η low5)^4)=0:=by
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
 end UnitJLinear65
-
 section UnitJEnd65
 section EarlierProof
 set_option maxHeartbeats 4000000
@@ -187,7 +184,6 @@ open Polynomial B6444Field Narrow52
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 private theorem pick65 {p:F[X]} (hp:p.natDegree<128) (q:F[X]) (j i:ℕ) (hi:i<128):
  (p*q^128).coeff (i+j*128)=p.coeff i*(q.coeff j)^128:=by
  rw[coeff_mul,Finset.sum_eq_single (i,j*128)]
@@ -204,7 +200,6 @@ private theorem pick65 {p:F[X]} (hp:p.natDegree<128) (q:F[X]) (j i:ℕ) (hi:i<12
   norm_num at hk
   exact (ne (Prod.ext (by dsimp;omega) (by dsimp;omega))).elim
  simp [Finset.mem_antidiagonal]
-
 private theorem slice65 {p q r s c d f g:F[X]}
  (dp:p.natDegree<128) (dq:q.natDegree<128) (dr:r.natDegree<128) (ds:s.natDegree<128)
  (eq:p*c^128=q*d^128+r*f^128+s*g^128) (j:ℕ):
@@ -219,7 +214,6 @@ private theorem slice65 {p q r s c d f g:F[X]}
   coeff_eq_zero_of_natDegree_lt (show q.natDegree < i by omega),
   coeff_eq_zero_of_natDegree_lt (show r.natDegree < i by omega),
   coeff_eq_zero_of_natDegree_lt (show s.natDegree < i by omega)]
-
 private theorem separate3 {t l:F[X]} (lt:l.coeff 1≠0) (ta:t.coeff 1=0) (tb:t.coeff 2≠0)
  {a b c:F} (q:t*C a+l*C b+C c=0):a=0 ∧ b=0 ∧ c=0:=by
  have e:=congrArg (fun p:F[X]=>p.coeff 1) q
@@ -231,7 +225,6 @@ private theorem separate3 {t l:F[X]} (lt:l.coeff 1≠0) (ta:t.coeff 1=0) (tb:t.c
  have az:=w.resolve_left tb
  rw[az,map_zero,mul_zero,zero_add] at q
  exact ⟨az,bz,C_injective (q.trans (map_zero C).symm)⟩
-
 theorem short65 {p e l t c d f g:F[X]} (en:e≠0) (cn:c≠0)
  (dp:p.natDegree≤70) (de:e.natDegree≤4) (dl:l.natDegree≤64) (dt:t.natDegree≤64)
  (lt:l.coeff 1≠0) (ta:t.coeff 1=0) (tb:t.coeff 2≠0)
@@ -275,7 +268,6 @@ theorem short65 {p e l t c d f g:F[X]} (en:e≠0) (cn:c≠0)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
 end EarlierProof
-
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
@@ -283,7 +275,6 @@ open Polynomial B6444Field Narrow52
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 private theorem lower65 [PerfectRing F 2] (η:BF64 →+* F):
  ∃ (t:F[X]) (z:F),(linear η low5)^2=t+(C z*Polynomial.X)^128 ∧ t.natDegree≤64 ∧
  t.coeff 1=0 ∧ t.coeff 2≠0 ∧ (linear η low5).coeff 1≠0:=by
@@ -321,7 +312,6 @@ private theorem lower65 [PerfectRing F 2] (η:BF64 →+* F):
   norm_num at hk;omega
  ·have eq:(v^2).coeff 2=(v.coeff 1)^2:=power v 1 1
   rw[eq];exact pow_ne_zero _ vn
-
 private theorem cash65 (η:BF64 →+* F) {t:F[X]} {z:F}
  (eq:(linear η low5)^2=t+(C z*Polynomial.X)^128) (a b u:F):
  let P:=linear η base52+(t*C (a^128)+linear η low5*C (b^128)+C (u^128))
@@ -345,7 +335,6 @@ private theorem cash65 (η:BF64 →+* F) {t:F[X]} {z:F}
  constructor
  ·simp only[scan_sum,scan_scale,scan1,scan2,st,sc,mul_zero,add_zero]
  simp only[CharTwo.add_sq,mul_pow,←map_pow,scan_sum,scan_scale,scan3,scan4,tt,sc,mul_zero,add_zero]
-
 theorem end65 [PerfectRing F 2] (η:BF64 →+* F)
  {p e c d f g:F[X]} (cn:c≠0) (en:e≠0) (dp:p.natDegree≤65) (de:e.natDegree≤4)
  (mix:p*c^128=e*(linear η base52*c^128+(d^128*(linear η low5)^2+f^128*linear η low5+g^128)))

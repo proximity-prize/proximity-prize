@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GridPlusG69
 import ProximityPrize.SubmissionBinaryLower.MassSeedG69
 set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6400
@@ -210,12 +211,18 @@ private theorem grid1084 (u:Axis S 0 512 0 (512*0) 4096) {n:ℕ} (v:Axis S 0 0 1
    ext <;> dsimp only <;> omega
   ·decide
   ·decide
-private theorem grid3276 (u:Axis S 0 0 16 0 4096) {n:ℕ} (v:Axis S 0 0 32 0 n)
- (len:S.ℓ=512) (lo:3072<n) (hi:n<8192) (dv:512∣n)
- (no:n≠4096):Cut S 3276:=by
- have which:n=3584∨n=4608∨n=5120∨n=5632∨n=6144∨n=6656∨n=7168∨n=7680:=by omega
- rcases which with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
- ·apply grid u v (flat S) 2 1 0 511 5 _ (by decide) (by rw[len];decide)
+private theorem grid2872 (u:Axis S 0 0 16 0 4096) {n:ℕ} (v:Axis S 0 0 32 0 n)
+ (len:S.ℓ=512) (lo:2840<n) (hi:n<8192) (dv:512∣n)
+ (no:n≠4096):Cut S 2872:=by
+ have which:n=3072∨n=3584∨n=4608∨n=5120∨n=5632∨n=6144∨n=6656∨n=7168∨n=7680:=by omega
+ rcases which with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+ ·apply grid u v (flat S) 1 1 0 511 3 _ (by decide) (by rw[len];decide)
+  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+   dsimp only at eq
+   ext <;> dsimp only <;> omega
+  ·decide
+  ·decide
+ ·apply grid u v (flat S) 1 1 0 511 3 _ (by decide) (by rw[len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext <;> dsimp only <;> omega
@@ -239,25 +246,25 @@ private theorem grid3276 (u:Axis S 0 0 16 0 4096) {n:ℕ} (v:Axis S 0 0 32 0 n)
    ext <;> dsimp only <;> omega
   ·decide
   ·decide
- ·apply grid u v (flat S) 2 1 0 511 5 _ (by decide) (by rw[len];decide)
+ ·apply grid u v (flat S) 2 2 0 1023 8 _ (by decide) (by rw[len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext <;> dsimp only <;> omega
   ·decide
   ·decide
- ·apply grid u v (flat S) 2 1 0 511 5 _ (by decide) (by rw[len];decide)
+ ·apply grid u v (flat S) 4 2 0 511 11 _ (by decide) (by rw[len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext <;> dsimp only <;> omega
   ·decide
   ·decide
- ·apply grid u v (flat S) 2 1 0 511 5 _ (by decide) (by rw[len];decide)
+ ·apply grid u v (flat S) 4 1 0 1023 9 _ (by decide) (by rw[len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext <;> dsimp only <;> omega
   ·decide
   ·decide
- ·apply grid u v (flat S) 2 1 0 511 5 _ (by decide) (by rw[len];decide)
+ ·apply grid u v (flat S) 5 2 0 511 14 _ (by decide) (by rw[len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext <;> dsimp only <;> omega
@@ -350,7 +357,7 @@ theorem cut4096 (f:Frame S 512 4096 Hi Lo p)
    (by omega) wh dv eq
 
 theorem cut8192 (f:Frame S 512 4096 Hi Lo p)
- (e:S.e.natDegree=0) (dy:S.U.natDegree=8192):Cut S 3276:=by
+ (e:S.e.natDegree=0) (dy:S.U.natDegree=8192):Cut S 2872:=by
  have dj:S.J.natDegree=4096:=by rw[f.jd,e]
  have d:p.natDegree≤16:=by have t:=f.top;omega
  obtain ⟨pack,_,pu,_⟩:=f.pack (c:=16) (by omega)
@@ -371,12 +378,12 @@ theorem cut8192 (f:Frame S 512 4096 Hi Lo p)
   rw[read_add,read_add,read_scale,read_scale,dj0,du0,mul_zero,mul_zero,add_zero,add_zero]
   exact sq
  have vl:64≤V.natDegree:=read_pos η nv
- by_cases low:V.natDegree≤3072
+ by_cases low:V.natDegree≤2840
  ·exact smallCut pk (by omega) _ (by omega) f.len
  obtain ⟨j,uy⟩:=lattices η f e d
  have vm:Upper V:=(j.sq.mix uy z).mix j a
  have ne:V.natDegree≠4096:=fun eq=>topHit eq (by decide) ha
- exact grid3276 ax (axis pk rfl (by omega)) f.len (by omega) vh (vm.top (by omega)) ne
+ exact grid2872 ax (axis pk rfl (by omega)) f.len (by omega) vh (vm.top (by omega)) ne
 private def cert73_69:Pole53.Certificate 6 3 high7:=
  ⟨[elt 16521101737638755413,elt 2422357957737611825,elt 2990545450162614354],
   [elt 522772852359635064,elt 14325103950853898170,elt 11365852732186767204],by decide,by decide,by decide +kernel,by decide +kernel⟩

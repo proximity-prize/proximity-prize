@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetRank9144
-
+set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6444Field
 def low6:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987]
 theorem degreeCheck67low6 : low6.length ≤ 7+1 ∧ atIndex low6 7 ≠ 0 := by decide +kernel

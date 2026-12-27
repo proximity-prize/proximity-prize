@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GateShort41B
-import ProximityPrize.SubmissionBinaryLower.ThinGraded69
+import ProximityPrize.SubmissionBinaryLower.ThinTotal69
 import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
-
+set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B64SharpThin69
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
@@ -58,9 +57,9 @@ theorem cofactor_moments:affineMoments 1048575 2819 16499 19319 = ![46521750,449
  rw[show (19319:ℕ)=19318+1 by decide,momentsNext,cofactorPrefix19318]
  decide +kernel
 def priceWitness (q:ℕ):CapWitness:=
- ⟨true,1204,9596064236,200,116,428449,12501004868,(if q=1 then 22094971952 else 37940547243),0,0⟩
+ ⟨true,1229,11034490669,174,111,428374,12613635038,(if q=1 then 23646028555 else 40986345387),0,0⟩
 theorem priced (q:ℕ) (hq:q=1∨q=2):
-  Binary6407NativeCaps.allowance 5552 27783 29987749324 318760000 q (474775538*q)
+  Binary6407NativeCaps.allowance 5552 27783 30000026384 321580000 q (470532535*q)
    (5936200000000000000*q) (priceWitness q)=true:=by
  rcases hq with rfl | rfl<;>decide +kernel
 theorem local_5552_2820:rankKerD 5552 2820=68610673858∧localMoment 5552 2820=324453140521237:=

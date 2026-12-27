@@ -1,8 +1,7 @@
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Data.Nat.Choose.Basic
-
+set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial
 open scoped Classical BigOperators

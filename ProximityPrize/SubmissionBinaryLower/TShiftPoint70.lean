@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.TFrame70
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1500000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430 B6430Wall1R B6407NativePlace
@@ -14,7 +14,6 @@ structure LongRate70 where
  v : ℤ
  d : ℤ
  m : ℤ
-
 namespace LongRate70
 def due (a:LongRate70) (db dp:ℤ):ℤ:=(2*a.k+a.r-a.w)*db+(a.k+a.r)*dp
 def value (a:LongRate70) (k r e w g i v d:ℤ):ℤ:=
@@ -27,7 +26,6 @@ def Good (a:LongRate70) (j l:ℕ) : Prop :=
   (g=0 → r=1 → w=1 → k≤1) →
   0≤a.value k r e w g i v ((2:ℤ)^l*D)
 end LongRate70
-
 theorem shifted_point70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:LongRate70) (rate:q.Good j l) (hl:1≤l) {db dp dt b u n D:ℤ}
   (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
   (fj:l+3≤j) (ft:Frame j l kind.lowAllowance b kind.threeCredit s.determinantRoot
@@ -96,7 +94,6 @@ def Good72 (a:LongRate70) (p:ℤ) (j l:ℕ) : Prop :=
   ∀ cash:ℤ, 0≤cash → 8*k-4*w-34-31*i≤cash →
   0≤a.value k r e w g i v ((2:ℤ)^l*D)+p*cash
 end LongRate70
-
 theorem shifted_point72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:LongRate70) (p:ℤ) (rate:q.Good72 p j l) (hl:1≤l) {db dp dt b u n D:ℤ}
   (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
   {cash:ℤ} (pos:0≤cash)

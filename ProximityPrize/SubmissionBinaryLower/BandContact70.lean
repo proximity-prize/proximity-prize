@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -64,8 +64,6 @@ theorem product_cap {m s w WF:ℕ} (hw:0<w) (x y:K[X])
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -119,8 +117,6 @@ theorem transfer {s r J T m:ℕ} {g p:LP} (hg:Series g s J T) (hp:Series p r J T
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -211,8 +207,6 @@ theorem slope_coeff {f v:LP} {k:ℕ} (hf:f.coeff 0≠0)
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -296,8 +290,6 @@ theorem band_injective {m s M r J:ℕ} (hr:1≤r)
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -442,8 +434,6 @@ theorem normal_bound {w W WF m s k J:ℕ}
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace

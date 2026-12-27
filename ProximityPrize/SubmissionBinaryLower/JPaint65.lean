@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.JGrid53
-
+set_option Elab.async false
 set_option linter.all false
-
 section UnitJMass52
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace B6430Wall1R

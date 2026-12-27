@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthNatSites48
-
+set_option Elab.async false
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd

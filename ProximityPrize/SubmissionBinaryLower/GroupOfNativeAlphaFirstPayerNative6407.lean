@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayers6407
-
+set_option Elab.async false
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -112,7 +111,7 @@ theorem odd_source_order_lower (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:
  omega
 theorem G_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
   (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856):
   A.G.natDegree=524288+A.layer.den.natDegree:=by
  have on:rationalOdd (nativeBetaCoefficient D)≠0:=by
   rw[A.layer.odd_eq]

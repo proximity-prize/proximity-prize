@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofDet48
-
+set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407TerminalResultant B6407ExteriorNative B6407NativeLabelAssembly B6402HardFactor

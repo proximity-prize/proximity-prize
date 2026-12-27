@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralPolarMassLocal6407
-
+set_option Elab.async false
 set_option linter.all false
-
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace

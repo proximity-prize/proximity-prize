@@ -1,8 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowPrefix67
-import ProximityPrize.SubmissionBinaryLower.WallMass12868
-
+import ProximityPrize.SubmissionBinaryLower.Joint32Lift71
+import ProximityPrize.SubmissionBinaryLower.LevelBalance71
+import ProximityPrize.SubmissionBinaryLower.HighLayer71
+import ProximityPrize.SubmissionBinaryLower.CubeLayer71
+import ProximityPrize.SubmissionBinaryLower.MassCancelG69
+import ProximityPrize.SubmissionBinaryLower.GridPlusG69
+import ProximityPrize.SubmissionBinaryLower.AffineRank71
+set_option Elab.async false
 set_option linter.all false
-
 section UnitNarrow62Coord
 section EarlierProof
 set_option maxRecDepth 6000
@@ -12,19 +17,16 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
 open Polynomial
 open scoped BigOperators Classical
 variable {F : Type} [Field F]
-
 theorem mix256add [CharP F 2] {a b : F[X]} (h : ∃ x : F[X], a = x^256)
     (g : ∃ y : F[X], b = y^256) : ∃ z : F[X], a+b = z^256 := by
   obtain ⟨x,rfl⟩ := h
   obtain ⟨y,rfl⟩ := g
   exact ⟨x+y, by rw [show (256 : ℕ) = 2^8 by decide, add_pow_char_pow _ _ 2]⟩
-
 theorem mix256mul [CharP F 2] {a b : F[X]} (h : ∃ x : F[X], a = x^256)
     (g : ∃ y : F[X], b = y^256) : ∃ z : F[X], a*b = z^256 := by
   obtain ⟨x,rfl⟩ := h
   obtain ⟨y,rfl⟩ := g
   exact ⟨x*y, by rw [mul_pow]⟩
-
 theorem indep256 {ι : Type} [Fintype ι] (w P : ι → F[X])
     (nn : ∀ j, P j ≠ 0)
     (sep : Function.Injective (fun j => (P j).natDegree % 256))
@@ -53,7 +55,6 @@ theorem indep256 {ι : Type} [Fintype ι] (w P : ι → F[X])
     intro same
     exact hji (sep (by dsimp only; rw [← md j wj, ← md i wi,same]))
   · simp
-
 set_option maxHeartbeats 1000000 in
 theorem indep9 (a b c d e f g h i A B C D E G H J K:F[X])
     (nn: A≠0 ∧ B≠0 ∧ C≠0 ∧ D≠0 ∧ E≠0 ∧ G≠0 ∧ H≠0 ∧ J≠0 ∧ K≠0)
@@ -81,7 +82,6 @@ theorem indep9 (a b c d e f g h i A B C D E G H J K:F[X])
   exact ⟨h0 0,h0 1,h0 2,h0 3,h0 4,h0 5,h0 6,h0 7,h0 8⟩
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
 end EarlierProof
-
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 7000
@@ -102,7 +102,6 @@ def cod62 : BF64 := elt 2050277389904451117
 def cog62 : BF64 := elt 18073301694001084946
 def coh62 : BF64 := elt 6602781286094946561
 def cou62 : List BF64 := [elt 14507540657468855355, elt 9605351795903344506, elt 12650599774402462991, elt 6999958194050891920, elt 11585076597524068211, elt 5720810528518376241, elt 1]
-
 private theorem rowT62 : sq low6 =
     plus (plus coT62 (scale coj62 low6)) (shift 8 cok62) := by decide +kernel
 private theorem rowN62 : sq coT62 =
@@ -112,12 +111,10 @@ private theorem rowV62 : high6 =
 private theorem rowW62 : sq high6 =
     plus (plus (plus (plus coW62 (scale coh62 coV62)) (scale cod62 low6))
       (scale cog62 coT62)) (shift 8 cou62) := by decide +kernel
-
 variable {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
 private theorem const256 (z:F) : ∃ q : F[X], C z = q^256 := by
   obtain ⟨q,e⟩ := IsAlgClosed.exists_pow_nat_eq z (n:=256) (by decide)
   exact ⟨C q, by rw [← map_pow,e]⟩
-
 theorem coordExplicit62 (η : BF64 →+* F) :
     let L:= linear η low6
     let R:=linear η high6
@@ -174,7 +171,6 @@ theorem coordExplicit62 (η : BF64 →+* F) :
   · change (B6444Field.leval σ high6 Polynomial.X)^2 = _
     rw [← B6444Field.lsq,rowW62,B6444Field.lplus,B6444Field.lplus,B6444Field.lplus,B6444Field.lplus,B6444Field.lscale,B6444Field.lscale,B6444Field.lscale,B6444Field.lshift]
     rfl
-
 theorem coord62 (η : BF64 →+* F) :
     let L:= linear η low6
     let R:=linear η high6
@@ -191,17 +187,14 @@ theorem coord62 (η : BF64 →+* F) :
   exact ⟨T,V,W,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv,dw,dn,an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,ll,tt,rr,ss⟩
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
 end UnitNarrow62Coord
-
 section UnitNarrow62Grid
 set_option maxRecDepth 9200
 set_option maxHeartbeats 3200000
 set_option autoImplicit false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
 open Polynomial
 open scoped BigOperators Classical
 variable {F : Type} [Field F] [CharP F 2]
-
 def Power62 (a : F[X]) := ∃ z : F[X], a = z^256
 private theorem Power62.add {a b : F[X]} (u:Power62 a) (v:Power62 b) : Power62 (a+b) :=
   mix256add u v
@@ -211,7 +204,6 @@ private theorem Power62.sub {a b : F[X]} (u:Power62 a) (v:Power62 b) : Power62 (
 private theorem Power62.mul {a b : F[X]} (u:Power62 a) (v:Power62 b) : Power62 (a*b) :=
   mix256mul u v
 private theorem Power62.pow (a : F[X]) : Power62 (a^256) := ⟨a,rfl⟩
-
 private theorem independent62 {a b c d e f g h i : F[X]}
     (pa:Power62 a) (pb:Power62 b) (pc:Power62 c) (pd:Power62 d) (pe:Power62 e)
     (pf:Power62 f) (pg:Power62 g) (ph:Power62 h) (pi:Power62 i)
@@ -233,7 +225,6 @@ private theorem independent62 {a b c d e f g h i : F[X]}
   obtain ⟨i,rfl⟩:=pi
   obtain ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩:=indep9 a b c d e f g h i A B C D E G H J K nn sep eq
   simp
-
 private theorem degrees62 (q v w:ℕ) (vp:0<v) (vl:v<64) (wp:0<w) (wl:w<128)
     (nw:w≠64) (ne:w≠v) (lt:w<v+64) :
     Function.Injective (fun j:Fin 9 =>
@@ -254,13 +245,10 @@ private theorem degrees62 (q v w:ℕ) (vp:0<v) (vl:v<64) (wp:0<w) (wl:w<128)
   have := bd j
   apply pi
   omega
-
 private theorem ndne62 {p:F[X]} {n:ℕ} (eq:p.natDegree=n) (h:0<n) : p≠0 := by
   intro z;rw [z,natDegree_zero] at eq;omega
-
 noncomputable section
 private def help62 (T V N E b : F[X]) := T*(V*E)+b*N*E^2
-
 private theorem grid62 {E L T V W N a b D G : F[X]} {v w:ℕ}
     (en:E≠0) (dl:L.natDegree=128) (dt:T.natDegree=64)
     (dv:V.natDegree=E.natDegree+v) (dw:W.natDegree=2*E.natDegree+w)
@@ -328,7 +316,6 @@ private theorem grid62 {E L T V W N a b D G : F[X]} {v w:ℕ}
       ndne62 d5 (by omega),ndne62 d6 (by omega),ndne62 d7 (by omega),ndne62 d8 (by omega)⟩ ?_ eq
   rw [d0,d1,d2,d3,dw,d5,d6,d7,d8]
   exact degrees62 _ _ _ vp vl wp wl nw ne lt
-
 private theorem mid62 {E L T V W N a b D G : F[X]} {v w:ℕ}
     (en:E≠0) (dl:L.natDegree=128) (dt:T.natDegree=64)
     (dv:V.natDegree=E.natDegree+v) (dw:W.natDegree=2*E.natDegree+w)
@@ -354,7 +341,6 @@ private theorem mid62 {E L T V W N a b D G : F[X]} {v w:ℕ}
   exact ⟨(mul_eq_zero.mp r0).resolve_left an,(mul_eq_zero.mp r1).resolve_left an,
     (mul_eq_zero.mp r2).resolve_left an,(mul_eq_zero.mp r3).resolve_left an,r4,
     (mul_eq_zero.mp r).resolve_left an,(mul_eq_zero.mp r6).resolve_left an,r7,r8⟩
-
 private theorem tri62 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:ℕ}
     (en:E≠0) (dl:L.natDegree=128) (dt:T.natDegree=64)
     (dv:V.natDegree=E.natDegree+v) (dw:W.natDegree=2*E.natDegree+w)
@@ -398,7 +384,6 @@ private theorem tri62 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:ℕ}
   rw [r3] at r0
   simp only[r3,r4,r5,mul_zero,zero_mul,add_zero] at r0 r1 r2
   exact ⟨r0,r1,r2,r3,r4,r5,rfl,rfl,rfl⟩
-
 theorem outer62 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:ℕ}
     (en:E≠0) (dl:L.natDegree=128) (dt:T.natDegree=64)
     (dv:V.natDegree=E.natDegree+v) (dw:W.natDegree=2*E.natDegree+w)
@@ -431,7 +416,6 @@ theorem outer62 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:ℕ}
   exact ⟨eq_zero_of_pow_eq_zero x0,eq_zero_of_pow_eq_zero y0,eq_zero_of_pow_eq_zero z0,
     eq_zero_of_pow_eq_zero x1,eq_zero_of_pow_eq_zero y1,eq_zero_of_pow_eq_zero z1,
     eq_zero_of_pow_eq_zero x2,eq_zero_of_pow_eq_zero y2,eq_zero_of_pow_eq_zero z2⟩
-
 open B6444Field B6407SeedResidue
 theorem indep62 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (_cop:IsCoprime p e)
     (_lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
@@ -485,7 +469,6 @@ theorem indep62 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (_cop:Is
     (by unfold w;omega) (by unfold w;omega) (by unfold w;omega) (by unfold v w;omega)
     (by unfold v w;omega) an bn Dn da db dd dg dh pa pb pj pk pm pn pc pd pg ph pu pt
     ll tt rv rw0 a₀ b₀ c₀ a₁ b₁ c₁ a₂ b₂ c₂ rel
-
 private theorem peakDegrees62 (q v w r:ℕ)
     (vp:q<v+32) (vl:v<q+64) (wp:q<w+32) (wl:w<q+128)
     (nw:w≠q+64) (ne:w≠v) (lt:w<v+64) (nl:v<w+64)
@@ -568,7 +551,6 @@ private theorem peakGrid62 {E L T V W N a b D G : F[X]} {v w:ℕ}
       ndne62 d5 (by omega),ndne62 d6 (by omega),ndne62 d7 (by omega),ndne62 d8 (by omega)⟩ ?_ eq
   rw [d5,d6,d7,d8,d1,d2,d3,dw,d0]
   exact peakDegrees62 _ _ _ _ vp vl wp wl nw ne lt nl nv nu dr
-
 private theorem peakMid62 {E L T V W N a b D G : F[X]} {v w:ℕ}
     (en:E≠0) (dl:L.natDegree=128) (dt:T.natDegree=64)
     (dv:V.natDegree+E.natDegree=v) (dw:W.natDegree=w)
@@ -596,7 +578,6 @@ private theorem peakMid62 {E L T V W N a b D G : F[X]} {v w:ℕ}
   exact ⟨(mul_eq_zero.mp r0).resolve_left an,(mul_eq_zero.mp r1).resolve_left an,
     (mul_eq_zero.mp r2).resolve_left an,(mul_eq_zero.mp r3).resolve_left an,r4,
     (mul_eq_zero.mp r).resolve_left an,(mul_eq_zero.mp r6).resolve_left an,r7,r8⟩
-
 private theorem peakTri62 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:ℕ}
     (en:E≠0) (dl:L.natDegree=128) (dt:T.natDegree=64)
     (dv:V.natDegree+E.natDegree=v) (dw:W.natDegree=w)
@@ -642,7 +623,6 @@ private theorem peakTri62 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:�
   rw [r3] at r0
   simp only[r3,r4,r5,mul_zero,zero_mul,add_zero] at r0 r1 r2
   exact ⟨r0,r1,r2,r3,r4,r5,rfl,rfl,rfl⟩
-
 theorem peakOuter62 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:ℕ}
     (en:E≠0) (dl:L.natDegree=128) (dt:T.natDegree=64)
     (dv:V.natDegree+E.natDegree=v) (dw:W.natDegree=w)
@@ -677,12 +657,9 @@ theorem peakOuter62 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:ℕ}
   exact ⟨eq_zero_of_pow_eq_zero x0,eq_zero_of_pow_eq_zero y0,eq_zero_of_pow_eq_zero z0,
     eq_zero_of_pow_eq_zero x1,eq_zero_of_pow_eq_zero y1,eq_zero_of_pow_eq_zero z1,
     eq_zero_of_pow_eq_zero x2,eq_zero_of_pow_eq_zero y2,eq_zero_of_pow_eq_zero z2⟩
-
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
 end UnitNarrow62Grid
-
 section UnitNarrow62Eight
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
@@ -692,7 +669,6 @@ open Polynomial B6444Field
 open scoped BigOperators Classical
 variable {F : Type} [Field F] [CharP F 2]
 noncomputable section
-
 theorem coeffSquare62 (p : F[X]) (n : ℕ) :
  (p^2).coeff n = if 2 ∣ n then (p.coeff (n/2))^2 else 0 := by
  induction p using Polynomial.induction_on' with
@@ -710,14 +686,11 @@ theorem coeffSquare62 (p : F[X]) (n : ℕ) :
      · rw [coeff_monomial,Finsupp.single_apply,ite_eq_right (show j ≠ n/2 by omega)]
        simp
      · rfl
-
 private def obstruction8 {K : Type} [Field K] (h w₀ w₁ w₂ w₃ w₄ : K) :=
  (((w₀^2+h^2*w₁)^2+h^6*w₂)^2+h^14*w₃)^2+h^30*w₄
-
 private theorem bad8Num :
  obstruction8 coh62 (atIndex coW62 0) (atIndex coW62 1) (atIndex coW62 2)
   (atIndex coW62 3) (atIndex coW62 4) ≠ 0 := by decide +kernel
-
 private theorem vanish8 (h x₀ x₁ x₂ x₃ : F) :
  obstruction8 h (h*x₀) (x₀^2+h*x₁) (x₁^2+h*x₂) (x₂^2+h*x₃) (x₃^2)=0 := by
  unfold obstruction8
@@ -728,7 +701,6 @@ private theorem vanish8 (h x₀ x₁ x₂ x₃ : F) :
  have h3 : (h^7*x₂)^2+h^14*(x₂^2+h*x₃)=h^15*x₃ := by
   rw [mul_pow,←pow_mul,show 7*2=14 by decide,mul_add,←add_assoc,CharTwo.add_self_eq_zero];ring
  rw [h1,h2,h3,mul_pow,←pow_mul,show 15*2=30 by decide,CharTwo.add_self_eq_zero]
-
 private theorem obstruct8 (η : BF64 →+* F) (A : F[X]) (da : A.natDegree≤8) :
  0 < (linear η coW62+A^2-C (η coh62)*A).natDegree := by
  by_contra! lo
@@ -742,7 +714,6 @@ private theorem obstruct8 (η : BF64 →+* F) (A : F[X]) (da : A.natDegree≤8) 
  apply no
  norm_num [coeff_eq_zero_of_natDegree_lt (da.trans_lt (show 8<16 by decide))]
  exact vanish8 _ _ _ _ _
-
 theorem quotBound62 (A B e p : F[X]) (d:ℕ)
  (de : e≠0) (dp : p.natDegree≤e.natDegree+d) (hB:B.natDegree≤e.natDegree)
  (eq : B+e*A=p) : A.natDegree≤d := by
@@ -752,11 +723,9 @@ theorem quotBound62 (A B e p : F[X]) (d:ℕ)
  have h := natDegree_sub_le p B
  rw [←t,natDegree_mul de an] at h
  omega
-
 theorem decompose62 (e p : F[X]) (he : 0<e.natDegree) :
  ∃ A B : F[X],B.natDegree < e.natDegree ∧ B+e*A=p := by
  exact ⟨p/e,p%e,natDegree_mod_lt p (by omega),EuclideanDomain.mod_add_div _ _⟩
-
 private theorem degree8 (η : BF64 →+* F) {e p:F[X]} (he : 0<e.natDegree)
  (dp : p.natDegree ≤ e.natDegree+8) :
  2*e.natDegree < (e^2*linear η coW62+p^2-C (η coh62)*p*e).natDegree := by
@@ -777,7 +746,6 @@ private theorem degree8 (η : BF64 →+* F) {e p:F[X]} (he : 0<e.natDegree)
   rw [← ef,add_pow_char _ _ 2];ring
  rw [eq,natDegree_add_eq_left_of_natDegree_lt (by omega)]
  omega
-
 theorem eight62 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (_cop:IsCoprime p e)
     (lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
     (hi:max e.natDegree p.natDegree ≤ 55)
@@ -825,7 +793,6 @@ theorem eight62 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (_cop:Is
     (by unfold w;omega) (by unfold w;omega) (by unfold w;omega) (by unfold w;omega)
     (by unfold w;omega) an bn Dn da db dd dg dh pa pb pj pk pm pn pc pd pg ph pu pt
     ll tt rv rw0 a₀ b₀ c₀ a₁ b₁ c₁ a₂ b₂ c₂ rel
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
 end UnitNarrow62Eight

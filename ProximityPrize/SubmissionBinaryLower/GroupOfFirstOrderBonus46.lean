@@ -1,8 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
+set_option Elab.async false
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 section
@@ -128,7 +127,6 @@ private theorem first_four_six_core (oq c sq aq ar p2 pr q2 qr C i dp dq : ℤ)
  rcases hpar with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;>
  rcases hpr with rfl|rfl <;> rcases hqr with rfl|rfl <;>
  rcases extra with ⟨rfl,rfl,_⟩|⟨rfl,rfl,_,_⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,_,_⟩|⟨rfl,rfl,h|h⟩ <;> omega
-
 theorem first_four_six6461 (i o g a h y m k P Q C loss R:ℤ)
   (site:i=0∨i=1)
   (orders : -i≤o∧0≤g∧0≤a ∧ -i≤h ∧

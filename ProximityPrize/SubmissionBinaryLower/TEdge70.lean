@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.TZH4New66
+set_option Elab.async false
 set_option linter.all false
 set_option maxRecDepth 8200
 set_option maxHeartbeats 1800000
@@ -14,11 +15,9 @@ structure EdgeRate70 where
  m:ℤ
  c:ℤ
  x:ℤ
-
 def EdgeRate70.value (q:EdgeRate70) (i v k r e g c x D:ℤ):ℤ:=
  q.k*k+q.r*r+q.e*e+q.g*g+q.i*i+q.v*v+q.d*D+q.m*(if 0<g then e else 0)+q.c*c+q.x*x
 def EdgeRate70.due (q:EdgeRate70) (db dp:ℤ):ℤ:=(2*q.k+q.r)*db+(q.k+q.r)*dp
-
 structure EdgeCore70 (i v k r e w g a c x D h:ℤ) : Prop where
  t0 : 0≤ i
  t1 : 0≤v
@@ -33,7 +32,6 @@ structure EdgeCore70 (i v k r e w g a c x D h:ℤ) : Prop where
  t10 : 0≤x
  t11 : 0≤D+h
  t12 : 0≤r-e-2*((r-e)/2) ∧ 0≤2*((r-e)/2)+e-r
-
 structure EdgeCase070 (i v k r e w g a c x D h:ℤ) : Prop where
  t13 : 0≤g ∧ 0≤-g
  t14 : 0≤r+i-w
@@ -45,7 +43,6 @@ structure EdgeCase070 (i v k r e w g a c x D h:ℤ) : Prop where
  t20 : 0≤D ∨ 0≤r-w-k-h ∨ 0≤k-r+w-3*h ∨ 0≤x-4*h
  t21 : 0≤r-w-k-h ∨ 0≤k-r+w-h ∨ 0≤k-r+w ∧ 0≤r-w-k
  t22 : 0≤D ∨ 0≤r-w-k-h ∨ 0≤k-r+w-h
-
 structure EdgeCase170 (i v k r e w g a c x D h:ℤ) : Prop where
  t13 : 0≤g-4*h
  t14 : 0≤e-v
@@ -63,7 +60,6 @@ structure EdgeCase170 (i v k r e w g a c x D h:ℤ) : Prop where
  t26 : 0≤4*r-5*g ∨ 0≤w+r-2*g
  t27 : 0≤r+i-w ∨ 0≤w+r-2*g-a ∧ 0≤2*g+a-w-r
  t28 : 0≤2*r+i-w
-
 structure EdgeCase270 (i v k r e w g a c x D h:ℤ) : Prop where
  t13 : 0≤g-4*h
  t14 : 0≤e-v
@@ -83,7 +79,6 @@ structure EdgeCase270 (i v k r e w g a c x D h:ℤ) : Prop where
  t28 : 0≤D
  t29 : 0≤g-8*h ∨ 0≤D-2*h
  t30 : 0≤g-8*h ∨ 0≤D-6*h ∨ 0≤3*h-a-2*g+w+r ∨ 0≤6*h-2*g+r+i
-
 structure EdgeCase370 (i v k r e w g a c x D h:ℤ) : Prop where
  t13 : 0≤g-4*h
  t14 : 0≤e-v
@@ -100,24 +95,20 @@ structure EdgeCase370 (i v k r e w g a c x D h:ℤ) : Prop where
  t25 : 0≤2*r+i-4*v-w
  t26 : 0≤4*g+4*r-2*e+5*i+2-5*w
  t27 : 0≤-v ∨ 0≤a-1 ∧ 0≤1-a
-
 def EdgeFacts70 (i v k r e w g a c x D h:ℤ) : Prop :=
  EdgeCore70 i v k r e w g a c x D h ∧
  (EdgeCase070 i v k r e w g a c x D h ∨
   EdgeCase170 i v k r e w g a c x D h ∨
   EdgeCase270 i v k r e w g a c x D h ∨
   EdgeCase370 i v k r e w g a c x D h)
-
 def EdgeRate70.Good (q:EdgeRate70) (h:ℤ) : Prop :=
  0≤q.r ∧ 0≤q.d ∧ 0≤q.x ∧ 0≤q.c ∧
  ∀ {i v k r e w g a c x D:ℤ},
    EdgeFacts70 i v k r e w g a c x D h → 0≤q.value i v k r e g c x D
-
 def EdgeRate70.Good72 (q:EdgeRate70) (p:ℤ) (h:ℤ) : Prop :=
  4*p≤q.r ∧ 0≤p ∧ 0≤q.d ∧ 0≤q.x ∧ 0≤q.c ∧
  ∀ {i v k r e w g a c x D:ℤ},
    EdgeFacts70 i v k r e w g a c x D h → ∀ fund:ℤ, 0≤fund → 8*k-4*w-34-31*i≤fund → 0≤q.value i v k r e g c x D+p*fund
-
 def edgeRate0 : EdgeRate70 :=⟨1,4,-3,-3,6,-6,2,0,2,1⟩
 def edgeRate1 : EdgeRate70 :=⟨2,13,-9,-9,18,-20,6,4,5,1⟩
 def edgeRate2 : EdgeRate70 :=⟨4,27,-31,-18,37,-41,12,0,9,4⟩

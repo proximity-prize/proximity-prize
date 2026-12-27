@@ -1,9 +1,8 @@
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
+set_option Elab.async false
 set_option linter.all false
-
 /-! Bounded positional representation of integer linear forms. -/
 namespace ProximityPrize.SubmissionBinaryLower.IntSum67
 open Int.Internal.Linear
@@ -285,4 +284,89 @@ theorem load {c : Context} {t : RArray Formula} (h : present c t) :
 theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
  (h : present c t) (cert : valid t.get t.get p) : False :=
  impossible (load h) p (load h) cert
+
+namespace S
+abbrev b := @Lean.RArray.branch
+abbrev l := @Lean.RArray.leaf
+abbrev s := Proof.step
+abbrev u := Proof.sum
+abbrev L := Formula.le
+abbrev T := Formula.lt
+abbrev A := Formula.alt
+abbrev B := Formula.both
+abbrev n := Int.Internal.Linear.Expr.num
+abbrev v := Int.Internal.Linear.Expr.var
+abbrev a := Int.Internal.Linear.Expr.add
+abbrev d := Int.Internal.Linear.Expr.sub
+abbrev g := Int.Internal.Linear.Expr.neg
+abbrev m := Int.Internal.Linear.Expr.mulL
+abbrev mr := Int.Internal.Linear.Expr.mulR
+abbrev z0 := Int.Internal.Linear.Expr.num 0
+abbrev z1 := Int.Internal.Linear.Expr.num 1
+abbrev v0 := Int.Internal.Linear.Expr.var 0
+abbrev v1 := Int.Internal.Linear.Expr.var 1
+abbrev v2 := Int.Internal.Linear.Expr.var 2
+abbrev v3 := Int.Internal.Linear.Expr.var 3
+abbrev v4 := Int.Internal.Linear.Expr.var 4
+abbrev v5 := Int.Internal.Linear.Expr.var 5
+abbrev v6 := Int.Internal.Linear.Expr.var 6
+abbrev v7 := Int.Internal.Linear.Expr.var 7
+abbrev v8 := Int.Internal.Linear.Expr.var 8
+abbrev v9 := Int.Internal.Linear.Expr.var 9
+abbrev v10 := Int.Internal.Linear.Expr.var 10
+abbrev v11 := Int.Internal.Linear.Expr.var 11
+abbrev v12 := Int.Internal.Linear.Expr.var 12
+abbrev v13 := Int.Internal.Linear.Expr.var 13
+abbrev v14 := Int.Internal.Linear.Expr.var 14
+abbrev v15 := Int.Internal.Linear.Expr.var 15
+abbrev v16 := Int.Internal.Linear.Expr.var 16
+abbrev v17 := Int.Internal.Linear.Expr.var 17
+abbrev v18 := Int.Internal.Linear.Expr.var 18
+abbrev v19 := Int.Internal.Linear.Expr.var 19
+abbrev v20 := Int.Internal.Linear.Expr.var 20
+abbrev v21 := Int.Internal.Linear.Expr.var 21
+abbrev v22 := Int.Internal.Linear.Expr.var 22
+abbrev v23 := Int.Internal.Linear.Expr.var 23
+abbrev v24 := Int.Internal.Linear.Expr.var 24
+abbrev v25 := Int.Internal.Linear.Expr.var 25
+abbrev v26 := Int.Internal.Linear.Expr.var 26
+abbrev v27 := Int.Internal.Linear.Expr.var 27
+abbrev v28 := Int.Internal.Linear.Expr.var 28
+abbrev v29 := Int.Internal.Linear.Expr.var 29
+abbrev v30 := Int.Internal.Linear.Expr.var 30
+abbrev v31 := Int.Internal.Linear.Expr.var 31
+abbrev v32 := Int.Internal.Linear.Expr.var 32
+abbrev v33 := Int.Internal.Linear.Expr.var 33
+abbrev v34 := Int.Internal.Linear.Expr.var 34
+abbrev v35 := Int.Internal.Linear.Expr.var 35
+abbrev v36 := Int.Internal.Linear.Expr.var 36
+abbrev v37 := Int.Internal.Linear.Expr.var 37
+abbrev v38 := Int.Internal.Linear.Expr.var 38
+abbrev v39 := Int.Internal.Linear.Expr.var 39
+abbrev v40 := Int.Internal.Linear.Expr.var 40
+abbrev v41 := Int.Internal.Linear.Expr.var 41
+abbrev v42 := Int.Internal.Linear.Expr.var 42
+abbrev v43 := Int.Internal.Linear.Expr.var 43
+abbrev v44 := Int.Internal.Linear.Expr.var 44
+abbrev v45 := Int.Internal.Linear.Expr.var 45
+abbrev v46 := Int.Internal.Linear.Expr.var 46
+abbrev v47 := Int.Internal.Linear.Expr.var 47
+abbrev v48 := Int.Internal.Linear.Expr.var 48
+abbrev v49 := Int.Internal.Linear.Expr.var 49
+abbrev v50 := Int.Internal.Linear.Expr.var 50
+abbrev v51 := Int.Internal.Linear.Expr.var 51
+abbrev v52 := Int.Internal.Linear.Expr.var 52
+abbrev v53 := Int.Internal.Linear.Expr.var 53
+abbrev v54 := Int.Internal.Linear.Expr.var 54
+abbrev v55 := Int.Internal.Linear.Expr.var 55
+abbrev v56 := Int.Internal.Linear.Expr.var 56
+abbrev v57 := Int.Internal.Linear.Expr.var 57
+abbrev v58 := Int.Internal.Linear.Expr.var 58
+abbrev v59 := Int.Internal.Linear.Expr.var 59
+abbrev v60 := Int.Internal.Linear.Expr.var 60
+abbrev v61 := Int.Internal.Linear.Expr.var 61
+abbrev v62 := Int.Internal.Linear.Expr.var 62
+abbrev v63 := Int.Internal.Linear.Expr.var 63
+end S
+
 end ProximityPrize.SubmissionBinaryLower.IntSum67

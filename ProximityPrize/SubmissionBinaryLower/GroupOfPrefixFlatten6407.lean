@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.BlockDarbouxMotionYield51
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixForestResultant6407
 import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.RingTheory.PowerSeries.Inverse
-
+set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators

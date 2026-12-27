@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.QuotRows67
-
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6410TiltedT3
 open B6407IntSmallCerts
@@ -97,9 +97,17 @@ def recovery45 (c:T3Cert):Bool:=
  c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 631 && c.cLoDen == 50 && c.cHiNum == 229637897 && c.cHiDen == 16777200
 def recovery46 (c:T3Cert):Bool:=
  c.d2 == 12 && c.dg == 10 && c.d1 == 13 && c.hasDStar && c.dStar == 14 && c.mode == 0 && c.cLoNum == 14680048 && c.cLoDen == 1048575 && c.cHiNum == 82837421 && c.cHiDen == 4194300
+def recovery47 (c:T3Cert):Bool:=
+ c.d2 == 4 && c.dg == 4 && c.d1 == 6 && c.hasDStar && c.dStar == 7 && c.mode == 0 && c.cLoNum == 71 && c.cLoDen == 10 && c.cHiNum == 1979 && c.cHiDen == 100
+def recovery48 (c:T3Cert):Bool:=
+ c.d2 == 8 && c.dg == 4 && c.d1 == 8 && c.hasDStar && c.dStar == 10 && c.mode == 0 && c.cLoNum == 21 && c.cLoDen == 2 && c.cHiNum == 1979 && c.cHiDen == 100
+def recovery49 (c:T3Cert):Bool:=
+ c.d2 == 10 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 1203 && c.cLoDen == 100 && c.cHiNum == 1979 && c.cHiDen == 100
+def recovery50 (c:T3Cert):Bool:=
+ c.d2 == 10 && c.dg == 10 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 1 && c.cLoNum == 13631473 && c.cLoDen == 1048575 && c.cHiNum == 45088721 && c.cHiDen == 2796200
 def recoveryRow (c:T3Cert):Bool:=
- recovery0 c || (recovery1 c || (recovery2 c || (recovery3 c || (recovery4 c || (recovery5 c || (recovery6 c || (recovery7 c || (recovery8 c || (recovery9 c || (recovery10 c || (recovery11 c || (recovery12 c || (recovery13 c || (recovery14 c || (recovery15 c || (recovery16 c || (recovery17 c || (recovery18 c || (recovery19 c || (recovery20 c || (recovery21 c || (recovery22 c || (recovery23 c || (recovery24 c || (recovery25 c || (recovery26 c || (recovery27 c || (recovery28 c || (recovery29 c || (recovery30 c || (recovery31 c || (recovery32 c || (recovery33 c || (recovery34 c || (recovery35 c || (recovery36 c || (recovery37 c || (recovery38 c || (recovery39 c || (recovery40 c || (recovery41 c || (recovery42 c || (recovery43 c || (recovery44 c || (recovery45 c || (recovery46 c))))))))))))))))))))))))))))))))))))))))))))))
+ recovery0 c || (recovery1 c || (recovery2 c || (recovery3 c || (recovery4 c || (recovery5 c || (recovery6 c || (recovery7 c || (recovery8 c || (recovery9 c || (recovery10 c || (recovery11 c || (recovery12 c || (recovery13 c || (recovery14 c || (recovery15 c || (recovery16 c || (recovery17 c || (recovery18 c || (recovery19 c || (recovery20 c || (recovery21 c || (recovery22 c || (recovery23 c || (recovery24 c || (recovery25 c || (recovery26 c || (recovery27 c || (recovery28 c || (recovery29 c || (recovery30 c || (recovery31 c || (recovery32 c || (recovery33 c || (recovery34 c || (recovery35 c || (recovery36 c || (recovery37 c || (recovery38 c || (recovery39 c || (recovery40 c || (recovery41 c || (recovery42 c || (recovery43 c || (recovery44 c || (recovery45 c || (recovery46 c || (recovery47 c || (recovery48 c || (recovery49 c || (recovery50 c))))))))))))))))))))))))))))))))))))))))))))))))))
 def t2RecoveryRow (c:T2Cert):Bool:=
  c.d1 == 1 && c.d2 == 0 &&
-  c.cLoNum == 1141 && c.cLoDen == 500 && c.cHiNum == 29 && c.cHiDen == 10
+  c.cLoNum == 1140 && c.cLoDen == 500 && c.cHiNum == 29 && c.cHiDen == 10
 end ProximityPrize.SubmissionBinaryLower.B6410TiltedT3

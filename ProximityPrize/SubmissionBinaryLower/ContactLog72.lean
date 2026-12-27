@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.TZ5Locator67
-set_option linter.all false
+import ProximityPrize.SubmissionBinaryLower.TMiddle69
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace

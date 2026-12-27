@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Root67
-
 set_option Elab.async false
 set_option linter.all false
-
 set_option maxHeartbeats 5600000
 set_option maxRecDepth 6100
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
@@ -457,43 +455,71 @@ theorem rank74 (η:BF64 →+* F)
  ·exact row74_4
 end
 section
-local notation "Ix" => Fin 1 ⊕ Fin 2
-private def decoder84:Ix→List BF64:=
- Sum.elim ![[elt 16845391690201822609,elt 14331655508359279045,elt 5758612205150323227]]
-  ![[elt 5556975939496319386,elt 3758775734030468808,elt 9248366225495670552],[elt 1006947524066548213,elt 7427305081586033562,elt 7932480707687552816]]
-private def col84_0:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149]
-private theorem colEq84_0:labels 0 1 low8 high8 (Sum.inl 0)=col84_0:=by decide +kernel
-private def col84_1:List BF64:=[elt 1462363865569063631,elt 13441323501902239633,elt 2322049297448366215,elt 7356811269969866638,elt 495541006127658561,elt 7549703835726118081,elt 7048459002220392391,elt 17888673349677367955,elt 7210186885956321138,elt 6279147176467313812,elt 18061388202325500989,elt 1]
-private theorem colEq84_1:labels 0 1 low8 high8 (Sum.inr 0)=col84_1:=by decide +kernel
-private def col84_2:List BF64:=[0,elt 1996493105157908309,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,elt 1]
-private theorem colEq84_2:labels 0 1 low8 high8 (Sum.inr 1)=col84_2:=by decide +kernel
-private theorem row84_0:∀ t:Ix,dot 7 (decoder84 (Sum.inl 0)) (labels 0 1 low8 high8 t)=
+local notation "Ix" => Fin 2 ⊕ Fin 3
+private def decoder84x73:Ix→List BF64:=
+ Sum.elim ![[elt 6741475072710400891, elt 6379702957646824369, elt 3863032472426293048, elt 10562131234785902000, elt 2181887752068265593], [elt 15497744725710168672, elt 3055202196532373323, elt 12404434938294271633, elt 5532522105772100486, elt 6467759711728816480]]
+  ![[elt 8759400471763468242, elt 8585996117361368089, elt 13502110880563641726, elt 15229772067307480630, elt 8131901448386285535], [elt 2350579836698423605, elt 18314770616819693041, elt 10135464428979990224, elt 5934986745384209439, elt 15741094969616798179], [elt 12654912737578656086, elt 2912180985770040540, elt 12180004776551316793, elt 10953331125746963262, elt 16976893271125668237]]
+private def col84x73_0:List BF64:=[elt 15106501456131604877, elt 16495366075478174036, elt 6968005807143142718, elt 6599959795977431681, elt 6318006798845402184, elt 9920348466408400594, elt 12386826283731707369, elt 2627256842609167987, elt 16505615542411941983, elt 2605943247650469149]
+private theorem colEq84x73_0:labels 1 2 low8 high8 (Sum.inl 0)=col84x73_0:=by decide +kernel
+private def col84x73_1:List BF64:=[0, elt 9158326827523393227, elt 6482736654892209697, elt 15876300802673912100, elt 13381561737605908189, elt 16992344487832168176, elt 9497451841950448962, elt 13830569347276752923, elt 2927571725181025902, elt 6465835359994121592, elt 3017810787958839846]
+private theorem colEq84x73_1:labels 1 2 low8 high8 (Sum.inl 1)=col84x73_1:=by decide +kernel
+private def col84x73_2:List BF64:=[elt 1462363865569063631, elt 13441323501902239633, elt 2322049297448366215, elt 7356811269969866638, elt 495541006127658561, elt 7549703835726118081, elt 7048459002220392391, elt 17888673349677367955, elt 7210186885956321138, elt 6279147176467313812, elt 18061388202325500989, 1]
+private theorem colEq84x73_2:labels 1 2 low8 high8 (Sum.inr 0)=col84x73_2:=by decide +kernel
+private def col84x73_3:List BF64:=[0, elt 1996493105157908309, elt 17414174628332667191, elt 3175425424908977877, elt 15607252919758498888, elt 1556635814323292854, elt 14975067897373785197, elt 14708047315811519506, elt 42203700401925416, elt 11358436996113392820, elt 17277542053276244951, elt 1584895018686421264, 1]
+private theorem colEq84x73_3:labels 1 2 low8 high8 (Sum.inr 1)=col84x73_3:=by decide +kernel
+private def col84x73_4:List BF64:=[0, 0, elt 6408802207450598605, elt 1394355242559128147, elt 3108625154537852106, elt 4073375863315135197, elt 6610380169721169096, elt 7445710693482303179, elt 7143937695300394226, elt 4990726079222186732, elt 11060270376076309754, elt 1950452029663107071, elt 840203972272512263, 1]
+private theorem colEq84x73_4:labels 1 2 low8 high8 (Sum.inr 2)=col84x73_4:=by decide +kernel
+private theorem row84x73_0:∀ t:Ix,dot 5 (decoder84x73 (Sum.inl 0)) (labels 1 2 low8 high8 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[colEq84_0];decide +kernel
- ·erw[colEq84_1];decide +kernel
- ·erw[colEq84_2];decide +kernel
-private theorem row84_1:∀ t:Ix,dot 7 (decoder84 (Sum.inr 0)) (labels 0 1 low8 high8 t)=
+ ·erw[colEq84x73_0];decide +kernel
+ ·erw[colEq84x73_1];decide +kernel
+ ·erw[colEq84x73_2];decide +kernel
+ ·erw[colEq84x73_3];decide +kernel
+ ·erw[colEq84x73_4];decide +kernel
+private theorem row84x73_1:∀ t:Ix,dot 5 (decoder84x73 (Sum.inl 1)) (labels 1 2 low8 high8 t)=
+  if (Sum.inl 1)=t then 1 else 0:=by
+ rintro (t|t)<;>fin_cases t
+ ·erw[colEq84x73_0];decide +kernel
+ ·erw[colEq84x73_1];decide +kernel
+ ·erw[colEq84x73_2];decide +kernel
+ ·erw[colEq84x73_3];decide +kernel
+ ·erw[colEq84x73_4];decide +kernel
+private theorem row84x73_2:∀ t:Ix,dot 5 (decoder84x73 (Sum.inr 0)) (labels 1 2 low8 high8 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[colEq84_0];decide +kernel
- ·erw[colEq84_1];decide +kernel
- ·erw[colEq84_2];decide +kernel
-private theorem row84_2:∀ t:Ix,dot 7 (decoder84 (Sum.inr 1)) (labels 0 1 low8 high8 t)=
+ ·erw[colEq84x73_0];decide +kernel
+ ·erw[colEq84x73_1];decide +kernel
+ ·erw[colEq84x73_2];decide +kernel
+ ·erw[colEq84x73_3];decide +kernel
+ ·erw[colEq84x73_4];decide +kernel
+private theorem row84x73_3:∀ t:Ix,dot 5 (decoder84x73 (Sum.inr 1)) (labels 1 2 low8 high8 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[colEq84_0];decide +kernel
- ·erw[colEq84_1];decide +kernel
- ·erw[colEq84_2];decide +kernel
+ ·erw[colEq84x73_0];decide +kernel
+ ·erw[colEq84x73_1];decide +kernel
+ ·erw[colEq84x73_2];decide +kernel
+ ·erw[colEq84x73_3];decide +kernel
+ ·erw[colEq84x73_4];decide +kernel
+private theorem row84x73_4:∀ t:Ix,dot 5 (decoder84x73 (Sum.inr 2)) (labels 1 2 low8 high8 t)=
+  if (Sum.inr 2)=t then 1 else 0:=by
+ rintro (t|t)<;>fin_cases t
+ ·erw[colEq84x73_0];decide +kernel
+ ·erw[colEq84x73_1];decide +kernel
+ ·erw[colEq84x73_2];decide +kernel
+ ·erw[colEq84x73_3];decide +kernel
+ ·erw[colEq84x73_4];decide +kernel
 theorem rank84 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤4) (miss:p.coeff 3=0):Cut S 1024:=by
+  (e0:S.e.natDegree=0) (dp:p.natDegree≤4) (miss:p.coeff 3=0):Cut S 512:=by
  have t:S.U.natDegree=max (1024*S.e.natDegree+512) (1024*p.natDegree):=f.top
  have d:=f.jd
- apply four_rank η low8 high8 0 1 10 2 7 10 f e0 (by omega) miss
-  (by omega) (by omega) (by omega) (by decide) decoder84
+ apply four_rank η low8 high8 1 2 9 4 5 10 f e0 (by omega) miss
+  (by omega) (by omega) (by omega) (by decide) decoder84x73
  ·rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- ·exact row84_0
- ·exact row84_1
- ·exact row84_2
+ ·exact row84x73_0
+ ·exact row84x73_1
+ ·exact row84x73_2
+ ·exact row84x73_3
+ ·exact row84x73_4

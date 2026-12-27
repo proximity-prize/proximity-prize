@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.TEdgePoint70
 import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
 import ProximityPrize.SubmissionBinaryLower.TMovePoint69
-import ProximityPrize.SubmissionBinaryLower.TSharp68
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430

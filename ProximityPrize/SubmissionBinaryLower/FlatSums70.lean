@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FlatPivot70
+set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70
 open B6407ExteriorNative
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
@@ -144,7 +144,7 @@ def Bound (a o k u r t l i b z j:ℤ):Prop:=
  let x:=2*o+4*v
  let y:=2*a+6*p
  dd≤2*p ∨
-  dd≤max x y+v-2*i+16*l-4*j ∨
+  dd≤max x y+v-2*i+16*l-16*j ∨
   (x=y ∧ z≤p+4*l ∧
    ((3*i-2*(a-i)-2*(p+3*l)-2*(2*v+8*l+a-i)-6*(l-i)≤r ∨
     8*(2*i-(a-i)-(p+3*l)-(2*v+8*l+a-i)-4*(l-i))-4*o ≤

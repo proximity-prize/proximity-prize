@@ -1,7 +1,6 @@
 import Mathlib.Tactic
-
+set_option Elab.async false
 set_option linter.all false
-
 section UnitFrame53Part3
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option maxRecDepth 9000
@@ -28,7 +27,6 @@ theorem companionFrame53_3 {k l s a d o Z i b e:ℤ}
  ·linarith only[hc,m,f,t,g,h,u,j,c]
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end UnitFrame53Part3
-
 section UnitFrame52Fourth
 set_option maxRecDepth 6500
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
@@ -167,7 +165,6 @@ theorem frame524 {o g a y m k l R T d pole₀ π₀ zd i e b v H:ℤ}
   ·linarith only[hc,s0,s6,s10,s16,s20,s23,s24,s25,s26,s31,s32,s35,s36,s199]
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end UnitFrame52Fourth
-
 section UnitFrame52Eighth
 set_option maxRecDepth 6500
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
@@ -312,7 +309,6 @@ theorem frame528 {o g a y m k l R T d pole₀ π₀ zd i e b H:ℤ}
         ·linarith only[hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s44,s47,s59,s64]
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end UnitFrame52Eighth
-
 section UnitFrame52Even
 set_option maxRecDepth 6500
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

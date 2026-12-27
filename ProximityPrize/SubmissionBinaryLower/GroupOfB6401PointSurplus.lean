@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.B6401ResLineOrd
 import ProximityPrize.SubmissionBinaryLower.B6401SmallAlg
-
+set_option Elab.async false
 set_option linter.all false
-
 section
 section
 set_option maxHeartbeats 1600000

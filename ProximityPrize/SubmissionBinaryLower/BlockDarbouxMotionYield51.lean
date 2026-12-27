@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionBinaryLower.PrefixLatticeBudget6407
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.Algebra.Polynomial.Lifts
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxTiltPeak51
-
+set_option Elab.async false
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders

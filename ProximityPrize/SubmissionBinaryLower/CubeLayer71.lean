@@ -4,11 +4,9 @@ import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import ProximityPrize.SubmissionBinaryLower.CubicLayer67
 import ProximityPrize.SubmissionBinaryLower.JointMain67
-
+set_option Elab.async false
 set_option linter.all false
-
 section
-set_option linter.all false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
@@ -244,7 +242,6 @@ end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end
 
 section
-set_option linter.all false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5800
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
@@ -438,7 +435,6 @@ end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end
 
 section
-set_option linter.all false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 6200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
@@ -669,7 +665,6 @@ end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end
 
 section
-set_option linter.all false
 section UnitSplitCubic67
 section EarlierProof
 set_option maxHeartbeats 5000000
@@ -1052,7 +1047,6 @@ end
 end
 
 section
-set_option linter.all false
 section LowerCube71
 section EarlierProof
 set_option maxHeartbeats 5000000

@@ -1,18 +1,20 @@
 import ProximityPrize.SubmissionBinaryLower.BoostArithmeticR62
-import ProximityPrize.SubmissionBinaryLower.BoostArithmeticQ62
-import ProximityPrize.SubmissionBinaryLower.BoostArithmeticI62
 import ProximityPrize.SubmissionBinaryLower.BoostArithmeticK62
 import ProximityPrize.SubmissionBinaryLower.CpBonus61
-
+set_option Elab.async false
 set_option linter.all false
-
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 open Companion32
 set_option maxRecDepth 12500
 set_option maxHeartbeats 145000000
-
+namespace _IS237_0
+open ProximityPrize.SubmissionBinaryLower.IntSum67.S
+@[reducible] def c:=a (a (d (a (a (d v0 v1) (m 2 v3)) (m 2 v4)) (m 4 v6)) (m 7 v7)) v13
+@[reducible] def _t:Lean.RArray IntSum67.Formula:=(b 24 (b 12 (b 6 (b 3 (b 1 row68_79 (b 2 row68_33 row68_45)) (b 4 row68_43 (b 5 row68_80 row68_22))) (b 9 (b 7 row68_0 (b 8 row68_8 row68_13)) (b 10 row68_453 (b 11 row68_227 row68_24)))) (b 18 (b 15 (b 13 row68_5 (b 14 row68_2 row68_3)) (b 16 row68_108 (b 17 row68_26 row68_114))) (b 21 (b 19 row68_70 (b 20 row68_28 (l (L z0 (a (m 2 v13) v22))))) (b 22 row68_123 (b 23 row68_260 row68_10))))) (b 36 (b 30 (b 27 (b 25 row68_37 (b 26 row68_19 row68_55)) (b 28 row68_9 (b 29 row68_63 row68_52))) (b 33 (b 31 row68_628 (b 32 row68_536 row68_399)) (b 34 row68_180 (b 35 row68_27 row68_17)))) (b 42 (b 39 (b 37 row68_651 (b 38 row68_35 row68_23)) (b 40 row68_29 (b 41 row68_7 row68_4))) (b 45 (b 43 row68_397 (b 44 row68_533 row68_6)) (b 47 (b 46 row68_60 row68_1) (b 48 (l (T c z0)) (l (L c (g z1)))))))))
+def _p:IntSum67.Proof:=(s 2 (u 15 7 0x5179e290c48188990730022402) (s 22 (u 14 7 0x200480b0c443121c525182458) (s 28 (s 31 (s 15 (u 14 9 0x804302081e508082c30ba83820f8c46) (u 18 12 0xd178145a07148a44a071203c443c0fbe03814078a410210208004)) (s 0 (u 15 8 0x4000304920c141c207c9148a307458) (s 10 (s 15 (s 3 (u 14 14 0xa011006302140a5030c124051c182078c4c9149460b16145c) (s 18 (s 42 (u 16 12 0x8004e41830241c2e1c32244424481c4e6450c05444602458) (s 17 (s 29 (u 15 14 0x18022006281090306091022484c40b201d144c88a58150a306458) (s 30 (u 16 15 0x700460065408a40c0c1210226426102c4436403c4442144c205414606458) (u 16 17 0x10046006b408440c941c5024642624286c2ea03a203c6c46444c2c4e545244604458))) (u 15 12 0x600850212060c124028506100f1022886c9148a306458))) (u 15 14 0x2802400668119030609201428308092213142e288c5130a302458))) (s 21 (u 16 12 0x8004240c1c1220146418141a301e102a342e645234609458) (s 32 (u 16 12 0x345e2c521c481c4420404430242e202a241c841820044000) (u 16 16 0x68042c08540c0c10181e5426282b102c28400c4c0c4e24506c5224601456b458)))) (u 15 9 0x20001824805120c141c207c9148a307458)))) (u 14 7 0x200490620383110c487149460))))
+end _IS237_0
 private theorem tree62h {k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz rA rB rC:ℤ}
  (A:0≤ -g∨0≤ -yy) (B:0≤ -a-2*d+3*o+i) (C:0≤ -1-d∨0≤ d)
  (D:0≤ yr-uu∨0≤ yr-zz) (J:0≤ -d+o-z+i) (K:0≤ a-o+2*R-T-2*g+uu)
@@ -34,8 +36,8 @@ private theorem tree62h {k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz rA
  have targetBad:k-l+2*a+2*d-4*z+7*i+w≤ -1:=by clear * - bad;omega
  exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
   (.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf k) (.branch 2 (.leaf l) (.leaf s))) (.branch 4 (.leaf a) (.branch 5 (.leaf d) (.leaf o)))) (.branch 9 (.branch 7 (.leaf z) (.branch 8 (.leaf i) (.leaf b))) (.branch 10 (.leaf yy) (.branch 11 (.leaf R) (.leaf H))))) (.branch 18 (.branch 15 (.branch 13 (.leaf T) (.branch 14 (.leaf w) (.leaf g))) (.branch 16 (.leaf e) (.branch 17 (.leaf m) (.leaf π₀)))) (.branch 21 (.branch 19 (.leaf xr) (.branch 20 (.leaf yr) (.leaf uu))) (.branch 23 (.branch 22 (.leaf zz) (.leaf rA)) (.branch 24 (.leaf rB) (.leaf rC))))))
-  (.branch 24 (.branch 12 (.branch 6 (.branch 3 (.branch 1 row68_79 (.branch 2 row68_33 row68_45)) (.branch 4 row68_43 (.branch 5 row68_80 row68_22))) (.branch 9 (.branch 7 row68_0 (.branch 8 row68_8 row68_13)) (.branch 10 row68_453 (.branch 11 row68_227 row68_24)))) (.branch 18 (.branch 15 (.branch 13 row68_5 (.branch 14 row68_2 row68_3)) (.branch 16 row68_108 (.branch 17 row68_26 row68_114))) (.branch 21 (.branch 19 row68_70 (.branch 20 row68_28 (.leaf (.le (.num 0) (.add (.mulL 2 (.var 13)) (.var 22)))))) (.branch 22 row68_123 (.branch 23 row68_260 row68_10))))) (.branch 36 (.branch 30 (.branch 27 (.branch 25 row68_37 (.branch 26 row68_19 row68_55)) (.branch 28 row68_9 (.branch 29 row68_63 row68_52))) (.branch 33 (.branch 31 row68_628 (.branch 32 row68_536 row68_399)) (.branch 34 row68_180 (.branch 35 row68_27 row68_17)))) (.branch 42 (.branch 39 (.branch 37 row68_651 (.branch 38 row68_35 row68_23)) (.branch 40 row68_29 (.branch 41 row68_7 row68_4))) (.branch 45 (.branch 43 row68_397 (.branch 44 row68_533 row68_6)) (.branch 47 (.branch 46 row68_60 row68_1) (.branch 48 (.leaf (.lt (.add (.add (.sub (.add (.add (.sub (.var 0) (.var 1)) (.mulL 2 (.var 3))) (.mulL 2 (.var 4))) (.mulL 4 (.var 6))) (.mulL 7 (.var 7))) (.var 13)) (.num 0))) (.leaf (.le (.add (.add (.sub (.add (.add (.sub (.var 0) (.var 1)) (.mulL 2 (.var 3))) (.mulL 2 (.var 4))) (.mulL 4 (.var 6))) (.mulL 7 (.var 7))) (.var 13)) (.neg (.num 1))))))))))
-  (.step 2 (.sum 15 7 0x5179e290c48188990730022402) (.step 22 (.sum 14 7 0x200480b0c443121c525182458) (.step 28 (.step 31 (.step 15 (.sum 14 9 0x804302081e508082c30ba83820f8c46) (.sum 18 12 0xd178145a07148a44a071203c443c0fbe03814078a410210208004)) (.step 0 (.sum 15 8 0x4000304920c141c207c9148a307458) (.step 10 (.step 15 (.step 3 (.sum 14 14 0xa011006302140a5030c124051c182078c4c9149460b16145c) (.step 18 (.step 42 (.sum 16 12 0x8004e41830241c2e1c32244424481c4e6450c05444602458) (.step 17 (.step 29 (.sum 15 14 0x18022006281090306091022484c40b201d144c88a58150a306458) (.step 30 (.sum 16 15 0x700460065408a40c0c1210226426102c4436403c4442144c205414606458) (.sum 16 17 0x10046006b408440c941c5024642624286c2ea03a203c6c46444c2c4e545244604458))) (.sum 15 12 0x600850212060c124028506100f1022886c9148a306458))) (.sum 15 14 0x2802400668119030609201428308092213142e288c5130a302458))) (.step 21 (.sum 16 12 0x8004240c1c1220146418141a301e102a342e645234609458) (.step 32 (.sum 16 12 0x345e2c521c481c4420404430242e202a241c841820044000) (.sum 16 16 0x68042c08540c0c10181e5426282b102c28400c4c0c4e24506c5224601456b458)))) (.sum 15 9 0x20001824805120c141c207c9148a307458)))) (.sum 14 7 0x200490620383110c487149460))))
+  _IS237_0._t
+  _IS237_0._p
   ⟨⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨D,⟨J,K⟩⟩⟩,⟨⟨L,⟨M,N⟩⟩,⟨Q,⟨V,hx62⟩⟩⟩⟩,⟨⟨⟨a1,⟨a2,a6⟩⟩,⟨a7,⟨b0,b2⟩⟩⟩,⟨⟨b3,⟨b5,b6⟩⟩,⟨c0,⟨c2,c4⟩⟩⟩⟩⟩,⟨⟨⟨⟨c5,⟨d0,d2⟩⟩,⟨d3,⟨d6,d7⟩⟩⟩,⟨⟨e1,⟨e3,e5⟩⟩,⟨f5,⟨f6,f8⟩⟩⟩⟩,⟨⟨⟨gradezero,⟨h,j⟩⟩,⟨n,⟨p,q⟩⟩⟩,⟨⟨t,⟨u,v⟩⟩,⟨⟨x,y⟩,⟨bad,targetBad⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
 section
@@ -142,8 +144,13 @@ theorem row62h (r:Cell .tilt o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - previous;omega
  ·clear * - r38;omega
 end
-
-
+namespace _IS237_1
+open ProximityPrize.SubmissionBinaryLower.IntSum67.S
+@[reducible] def c:=a (a (a (d (a (d (m 2 v0) v2) v3) v4) v5) (m 6 v7)) (m 2 v13)
+@[reducible] def _t:Lean.RArray IntSum67.Formula:=(b 18 (b 9 (b 4 (b 2 (b 1 row68_19 row68_7) (b 3 row68_206 row68_6)) (b 6 (b 5 row68_27 row68_180) (b 7 row68_13 (b 8 row68_81 row68_5)))) (b 13 (b 11 (b 10 row68_258 row68_622) (b 12 row68_79 row68_11)) (b 15 (b 14 row68_60 row68_448) (b 16 row68_90 (b 17 row68_24 row68_283))))) (b 27 (b 22 (b 20 (b 19 row68_40 row68_17) (b 21 row68_15 row68_25)) (b 24 (b 23 row68_8 row68_2) (b 25 row68_28 (b 26 row68_18 (l (L z0 (a (d (a (d (a (a (a (d (a (d (m 253 v0) (m 254 v2)) (m 260 v3)) (m 180 v4)) (m 234 v5)) (m 180 v6)) (m 660 v7)) (m 240 v8)) (m 50 v9)) (m 100 v11)) (m 100 v13)))))))) (b 31 (b 29 (b 28 row68_652 row68_226) (b 30 row68_0 row68_1)) (b 33 (b 32 row68_396 row68_10) (b 34 row68_33 (b 35 (l (T c z0)) (l (L c (g z1)))))))))
+def e:=u 12 7 0x813816c18c2ac32c36c46
+def _p:IntSum67.Proof:=(s 2 (s 9 (u 18 13 0x4400280130408f204bcc18310716c2c530b90438410f2e446111008c42) (s 9 (s 10 (u 16 13 0x140020042406240a0c0c801220143c26142e2438643a24464440) (s 15 (u 18 17 0xa4004801104081b031a01228050441c78079e42483098242c450b9e430290e0a43e7911a4440) (u 17 17 0xc0050020f03200241418100f05080284424244213050a8c858b42e2a19090e2088c5440))) (s 11 (u 12 2 0x812816) e))) (s 11 (s 7 (u 20 16 0x170040440816c0c1600e70016504180241a0842207c285042a2242c6c42e2a432164381643c86446) (s 15 (u 26 20 0x11f900847b8042b2102028ec0c04ea039683016336906027501e07d7088275424050d0a0a6542a01730b145b42e09d50c01b5c32002f0d027543800d90ea021446) (u 22 18 0x12c010244081730301b80eaf005a2b4180490686e01e0dd080324221b9090284287d10a8fb42ca610b90c4321b90e32a446))) (s 9 (u 12 7 0x812816c18c2ec32c36c46) (s 9 (s 7 (u 20 16 0x170040440816c0c1600e70012504180241a0842207c285042a2242c6c42e2a432164381643c86446) (u 26 18 0x15e100845500434810201e5c0c073a0381f941058280482bc0162c9d06019342205850a078a42a4da90b800e4341ce90e073a43c800111806f440)) e))))
+end _IS237_1
 private theorem tree62g {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz rA:ℤ}
  (G:0≤ 2*a+2*i+4*R+m) (J:0≤ H) (K:0≤ -s∨0≤ l-2*s+o)
  (N:0≤ i) (P:0≤ b) (Q:0≤ 2-rA)
@@ -161,8 +168,8 @@ private theorem tree62g {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz rA
  have targetBad:2*k-s+a-d+o+6*i+2*v≤ -1:=by clear * - bad;omega
  exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
   (.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf k) (.leaf l)) (.branch 3 (.leaf s) (.branch 4 (.leaf a) (.leaf d)))) (.branch 8 (.branch 6 (.leaf o) (.branch 7 (.leaf z) (.leaf i))) (.branch 9 (.leaf b) (.branch 10 (.leaf yy) (.leaf R))))) (.branch 17 (.branch 14 (.branch 12 (.leaf H) (.branch 13 (.leaf T) (.leaf v))) (.branch 15 (.leaf g) (.branch 16 (.leaf e) (.leaf m)))) (.branch 20 (.branch 18 (.leaf π₀) (.branch 19 (.leaf xr) (.leaf yr))) (.branch 21 (.leaf uu) (.branch 22 (.leaf zz) (.leaf rA))))))
-  (.branch 18 (.branch 9 (.branch 4 (.branch 2 (.branch 1 row68_19 row68_7) (.branch 3 row68_206 row68_6)) (.branch 6 (.branch 5 row68_27 row68_180) (.branch 7 row68_13 (.branch 8 row68_81 row68_5)))) (.branch 13 (.branch 11 (.branch 10 row68_258 row68_622) (.branch 12 row68_79 row68_11)) (.branch 15 (.branch 14 row68_60 row68_448) (.branch 16 row68_90 (.branch 17 row68_24 row68_283))))) (.branch 27 (.branch 22 (.branch 20 (.branch 19 row68_40 row68_17) (.branch 21 row68_15 row68_25)) (.branch 24 (.branch 23 row68_8 row68_2) (.branch 25 row68_28 (.branch 26 row68_18 (.leaf (.le (.num 0) (.add (.sub (.add (.sub (.add (.add (.add (.sub (.add (.sub (.mulL 253 (.var 0)) (.mulL 254 (.var 2))) (.mulL 260 (.var 3))) (.mulL 180 (.var 4))) (.mulL 234 (.var 5))) (.mulL 180 (.var 6))) (.mulL 660 (.var 7))) (.mulL 240 (.var 8))) (.mulL 50 (.var 9))) (.mulL 100 (.var 11))) (.mulL 100 (.var 13))))))))) (.branch 31 (.branch 29 (.branch 28 row68_652 row68_226) (.branch 30 row68_0 row68_1)) (.branch 33 (.branch 32 row68_396 row68_10) (.branch 34 row68_33 (.branch 35 (.leaf (.lt (.add (.add (.add (.sub (.add (.sub (.mulL 2 (.var 0)) (.var 2)) (.var 3)) (.var 4)) (.var 5)) (.mulL 6 (.var 7))) (.mulL 2 (.var 13))) (.num 0))) (.leaf (.le (.add (.add (.add (.sub (.add (.sub (.mulL 2 (.var 0)) (.var 2)) (.var 3)) (.var 4)) (.var 5)) (.mulL 6 (.var 7))) (.mulL 2 (.var 13))) (.neg (.num 1))))))))))
-  (.step 2 (.step 9 (.sum 18 13 0x4400280130408f204bcc18310716c2c530b90438410f2e446111008c42) (.step 9 (.step 10 (.sum 16 13 0x140020042406240a0c0c801220143c26142e2438643a24464440) (.step 15 (.sum 18 17 0xa4004801104081b031a01228050441c78079e42483098242c450b9e430290e0a43e7911a4440) (.sum 17 17 0xc0050020f03200241418100f05080284424244213050a8c858b42e2a19090e2088c5440))) (.step 11 (.sum 12 2 0x812816) (.sum 12 7 0x813816c18c2ac32c36c46)))) (.step 11 (.step 7 (.sum 20 16 0x170040440816c0c1600e70016504180241a0842207c285042a2242c6c42e2a432164381643c86446) (.step 15 (.sum 26 20 0x11f900847b8042b2102028ec0c04ea039683016336906027501e07d7088275424050d0a0a6542a01730b145b42e09d50c01b5c32002f0d027543800d90ea021446) (.sum 22 18 0x12c010244081730301b80eaf005a2b4180490686e01e0dd080324221b9090284287d10a8fb42ca610b90c4321b90e32a446))) (.step 9 (.sum 12 7 0x812816c18c2ec32c36c46) (.step 9 (.step 7 (.sum 20 16 0x170040440816c0c1600e70012504180241a0842207c285042a2242c6c42e2a432164381643c86446) (.sum 26 18 0x15e100845500434810201e5c0c073a0381f941058280482bc0162c9d06019342205850a078a42a4da90b800e4341ce90e073a43c800111806f440)) (.sum 12 7 0x813816c18c2ac32c36c46)))))
+  _IS237_1._t
+  _IS237_1._p
   ⟨⟨⟨⟨⟨G,J⟩,⟨K,N⟩⟩,⟨⟨P,Q⟩,⟨V,⟨hx62,a0⟩⟩⟩⟩,⟨⟨⟨a1,a3⟩,⟨a5,a7⟩⟩,⟨⟨b1,b2⟩,⟨b4,⟨c2,d1⟩⟩⟩⟩⟩,⟨⟨⟨⟨d2,d3⟩,⟨d5,d7⟩⟩,⟨⟨d8,e0⟩,⟨e2,⟨extra5,gradeone⟩⟩⟩⟩,⟨⟨⟨gradezero,h⟩,⟨p,r⟩⟩,⟨⟨t,w⟩,⟨y,⟨bad,targetBad⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
 section
@@ -262,8 +269,6 @@ theorem row62g (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r11;omega
  ·clear * - r18 r44 r6 r7;omega
 end
-
-
 section
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row62k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .four k l s a d o i b yy P R H T v):
@@ -393,8 +398,18 @@ theorem row62k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - r27;omega
  ·clear * - r5;omega
 end
-
-
+namespace _IS237_2
+open ProximityPrize.SubmissionBinaryLower.IntSum67.S
+@[reducible] def c:=a (a (d (a (d (d (a (a (d (m 10 v0) (m 6 v1)) (m 3 v3)) (m 4 v4)) (m 6 v5)) (m 11 v6)) (m 49 v7)) (m 21 v8)) (m 2 v10)) (m 9 v11)
+@[reducible] def _t:Lean.RArray IntSum67.Formula:=(b 27 (b 13 (b 6 (b 3 (b 1 row68_2 (b 2 row68_5 row68_401)) (b 4 row68_195 (b 5 row68_132 row68_4))) (b 9 (b 7 row68_263 (b 8 row68_211 row68_311)) (b 11 (b 10 row68_239 row68_289) (b 12 row68_1 row68_649)))) (b 20 (b 16 (b 14 row68_140 (b 15 row68_8 row68_348)) (b 18 (b 17 row68_85 row68_143) (b 19 row68_55 row68_650))) (b 23 (b 21 row68_33 (b 22 row68_0 row68_158)) (b 25 (b 24 row68_86 row68_166) (b 26 row68_45 row68_157))))) (b 40 (b 33 (b 30 (b 28 row68_3 (b 29 row68_279 row68_230)) (b 31 row68_648 (b 32 row68_241 row68_212))) (b 36 (b 34 row68_65 (b 35 row68_27 row68_168)) (b 38 (b 37 row68_6 row68_59) (b 39 (l (L z0 (a (a (d (a (d (d (a (a (d (d (m 7 v0) v1) (m 7 v2)) (m 2 v3)) (m 3 v4)) v5) v6) (m 23 v7)) (m 8 v8)) v10) v11))) row68_69)))) (b 47 (b 43 (b 41 row68_647 (b 42 row68_133 row68_128)) (b 45 (b 44 row68_260 row68_385) (b 46 (l (A (L z0 (g v17)) (L z0 (g v18)))) row68_9))) (b 50 (b 48 row68_441 (b 49 row68_35 row68_7)) (b 52 (b 51 row68_547 row68_141) (b 53 (l (T c z0)) (l (L c (g z1)))))))))
+def e:=u 14 7 0xc0a3068c2880c9c363148856
+def f:=u 21 18 0x10481003c0e3220c0750a0168584843017a1a23d0db1a0700743a8201f209102648905d0568202d0e51a8070bcfa460
+def h:=u 23 16 0x2f08101e70286621403ac2c5b28603cc0c857c1c2f003e2d98804b311024a2660e0565b20b56bf17006e350ffc60
+def i:=u 19 15 0x63018e6040640e20830200c8721b7c0380c874e40fa32240e056188d418179423024c66
+def j:=u 17 14 0x88104c0a2607050baa0704c3a401f1510990ac5c5c0a3512178a8c05466
+def k:=u 14 6 0x3018c0820e103e815a45c
+def _p:IntSum67.Proof:=(s 43 (u 22 10 0x330181342e04b1081844c925139460560951a8b34603f11881f466) (s 31 (s 9 (s 25 e (s 8 (u 19 12 0x8080426040c0090441c15844200c8a81f38444c489c091a8623016462) (s 44 (u 20 14 0x3940a098101f01200c223742813430720320103e1544e2c056920581b45c0146a0fc60) (s 50 (u 18 15 0x124021102858108c04814222d0c080323f1099448a9138b058091a91c6008190fc66) (u 18 12 0x81008c012090700c22100c8a83e71113144e051a864602d1889864))))) (s 25 e (s 9 (s 8 (s 18 (u 19 14 0x26201068103002437088c0120842830854610d8d81f30444b489c091a862302e462) (s 10 (s 47 (u 19 16 0x80804110384c0810012080282b0888215044362a07ca1121522704452048d410178423016462) (s 47 (u 18 17 0x344020903848104004840141f089042a110d8f03e71122a44e11148246a081788460791888466) (u 20 17 0x9c4020840e15810180121801416c221842a080322d03e50444ce44e084520646a0805e0c4603a46210466))) (u 18 15 0x24402020408012200503c2220090842a410c0703e21113244e091a84460791890466))) (s 42 (u 20 15 0x6640219810320120ec22114283242a33430320321d03e67444bb44e310540845c0446a31c60) (s 18 (u 18 14 0x6700930121508a0024230a1342a670d8a03e17111044e341500c6a0d1818c62) (s 10 (s 50 (u 17 15 0x1700950215012180a170893851542aaa182b0d9c8898c4e7e2e031a958c0b064) (u 21 14 0x1a8d02e8640ca30445138628903b83e0821b1010c00a85c06c222800a08004020814e7402)) (u 19 16 0x2800cd00804080c012190281308870120c42a34860240f84a224844e068d4191815a3119466))))) (s 6 (s 8 (s 18 (u 19 15 0x131008c006068103002437088c0120842830860610d8d81f30444b489c091a862302e462) (u 18 14 0x91008800c020418012410583c222009184301c0f88444c9138246a31181e462)) (s 44 (u 18 15 0x1440217029300c4c0485422390a13430780c8a03e35128ac4ea81600c6a0d1818c62) (s 18 (s 42 (u 19 16 0x44804200303c0808012068445d0c040190603e13884951127a271f0541e0b0091a89e3009c66) (u 18 15 0x19c024c03130121508a0024230a13430670d8a03e17111044e341500c6a0d1818c62)) (u 20 15 0x684021a00c018104b0123141609c221a024014284e4301303e144449244e0646a25c6056462)))) (s 2 (s 45 (u 18 12 0x4b009080407028300c0d0580c220b0ba444e041682c6a331811462) (s 30 (s 15 (u 20 16 0x3400644025900403c0a0d00c0c01e00c2c0f42e01c340683c03c40c2c4e0705a0dc6a4b4604cc62) (s 19 (u 17 14 0x218040c0a10060a078404c0c2e081e03110188c144cf627091a978c0d462) (u 19 16 0x6c8042c0485a0b0441a0283807088581308c2a0e0640c0f816235fc4e088a4171a90a302b462))) (u 19 16 0xc800e9009780200c0a120180d05832150842e140640c0f01a206ec4e0c0b41f1a942302bc62))) (u 17 10 0x1c8049004060504030282c244cc627071a8e8c0bc62)))))) (s 16 (s 45 (u 17 11 0x7c0801845903ede2111132a0ada05a1a353918328c5bc66) (s 28 (s 47 j (s 25 e (s 47 f i))) (s 25 e (s 28 h k)))) (s 16 (u 12 3 0xc0a820856) (s 28 (s 47 j (s 25 e (s 47 (s 45 (u 15 11 0x3020a050c0e507c514b02b185aa8b82179a312466) f) i))) (s 28 (s 25 e (s 45 (s 16 (s 47 (u 14 10 0x3020c0e208103e3108c52815a45c2178c66) (s 47 (u 14 10 0x3020c0e408183840f9452815a45c2178c66) (u 14 11 0xc08303882030a083840f8c52815a45c2178c66))) (s 16 (u 13 4 0x41020fa0ac85a) (u 15 9 0xc0828148080c1f144280ac216922e1466))) h)) k))))))
+end _IS237_2
 private theorem tree62l {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
  (A:0≤ -2*d+o) (B:0≤ 1-z) (C:0≤ -b∨0≤ -1+b)
  (D:0≤ 2*a+2*i+4*R+m) (E:0≤ k-2*a-4*R+4*H-2*xr) (G:0≤ a-z)
@@ -418,8 +433,8 @@ private theorem tree62l {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
  have targetBad:10*k-6*l+3*a+4*d-6*o-11*z+49*i-21*b+2*R+9*H≤ -1:=by clear * - bad;omega
  exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
   (.branch 10 (.branch 5 (.branch 2 (.branch 1 (.leaf k) (.leaf l)) (.branch 3 (.leaf s) (.branch 4 (.leaf a) (.leaf d)))) (.branch 7 (.branch 6 (.leaf o) (.leaf z)) (.branch 8 (.leaf i) (.branch 9 (.leaf b) (.leaf yy))))) (.branch 15 (.branch 12 (.branch 11 (.leaf R) (.leaf H)) (.branch 13 (.leaf T) (.branch 14 (.leaf g) (.leaf e)))) (.branch 18 (.branch 16 (.leaf m) (.branch 17 (.leaf π₀) (.leaf xr))) (.branch 19 (.leaf yr) (.branch 20 (.leaf uu) (.leaf zz))))))
-  (.branch 27 (.branch 13 (.branch 6 (.branch 3 (.branch 1 row68_2 (.branch 2 row68_5 row68_401)) (.branch 4 row68_195 (.branch 5 row68_132 row68_4))) (.branch 9 (.branch 7 row68_263 (.branch 8 row68_211 row68_311)) (.branch 11 (.branch 10 row68_239 row68_289) (.branch 12 row68_1 row68_649)))) (.branch 20 (.branch 16 (.branch 14 row68_140 (.branch 15 row68_8 row68_348)) (.branch 18 (.branch 17 row68_85 row68_143) (.branch 19 row68_55 row68_650))) (.branch 23 (.branch 21 row68_33 (.branch 22 row68_0 row68_158)) (.branch 25 (.branch 24 row68_86 row68_166) (.branch 26 row68_45 row68_157))))) (.branch 40 (.branch 33 (.branch 30 (.branch 28 row68_3 (.branch 29 row68_279 row68_230)) (.branch 31 row68_648 (.branch 32 row68_241 row68_212))) (.branch 36 (.branch 34 row68_65 (.branch 35 row68_27 row68_168)) (.branch 38 (.branch 37 row68_6 row68_59) (.branch 39 (.leaf (.le (.num 0) (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mulL 7 (.var 0)) (.var 1)) (.mulL 7 (.var 2))) (.mulL 2 (.var 3))) (.mulL 3 (.var 4))) (.var 5)) (.var 6)) (.mulL 23 (.var 7))) (.mulL 8 (.var 8))) (.var 10)) (.var 11)))) row68_69)))) (.branch 47 (.branch 43 (.branch 41 row68_647 (.branch 42 row68_133 row68_128)) (.branch 45 (.branch 44 row68_260 row68_385) (.branch 46 (.leaf (.alt (.le (.num 0) (.neg (.var 17))) (.le (.num 0) (.neg (.var 18))))) row68_9))) (.branch 50 (.branch 48 row68_441 (.branch 49 row68_35 row68_7)) (.branch 52 (.branch 51 row68_547 row68_141) (.branch 53 (.leaf (.lt (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.mulL 10 (.var 0)) (.mulL 6 (.var 1))) (.mulL 3 (.var 3))) (.mulL 4 (.var 4))) (.mulL 6 (.var 5))) (.mulL 11 (.var 6))) (.mulL 49 (.var 7))) (.mulL 21 (.var 8))) (.mulL 2 (.var 10))) (.mulL 9 (.var 11))) (.num 0))) (.leaf (.le (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.mulL 10 (.var 0)) (.mulL 6 (.var 1))) (.mulL 3 (.var 3))) (.mulL 4 (.var 4))) (.mulL 6 (.var 5))) (.mulL 11 (.var 6))) (.mulL 49 (.var 7))) (.mulL 21 (.var 8))) (.mulL 2 (.var 10))) (.mulL 9 (.var 11))) (.neg (.num 1))))))))))
-  (.step 43 (.sum 22 10 0x330181342e04b1081844c925139460560951a8b34603f11881f466) (.step 31 (.step 9 (.step 25 (.sum 14 7 0xc0a3068c2880c9c363148856) (.step 8 (.sum 19 12 0x8080426040c0090441c15844200c8a81f38444c489c091a8623016462) (.step 44 (.sum 20 14 0x3940a098101f01200c223742813430720320103e1544e2c056920581b45c0146a0fc60) (.step 50 (.sum 18 15 0x124021102858108c04814222d0c080323f1099448a9138b058091a91c6008190fc66) (.sum 18 12 0x81008c012090700c22100c8a83e71113144e051a864602d1889864))))) (.step 25 (.sum 14 7 0xc0a3068c2880c9c363148856) (.step 9 (.step 8 (.step 18 (.sum 19 14 0x26201068103002437088c0120842830854610d8d81f30444b489c091a862302e462) (.step 10 (.step 47 (.sum 19 16 0x80804110384c0810012080282b0888215044362a07ca1121522704452048d410178423016462) (.step 47 (.sum 18 17 0x344020903848104004840141f089042a110d8f03e71122a44e11148246a081788460791888466) (.sum 20 17 0x9c4020840e15810180121801416c221842a080322d03e50444ce44e084520646a0805e0c4603a46210466))) (.sum 18 15 0x24402020408012200503c2220090842a410c0703e21113244e091a84460791890466))) (.step 42 (.sum 20 15 0x6640219810320120ec22114283242a33430320321d03e67444bb44e310540845c0446a31c60) (.step 18 (.sum 18 14 0x6700930121508a0024230a1342a670d8a03e17111044e341500c6a0d1818c62) (.step 10 (.step 50 (.sum 17 15 0x1700950215012180a170893851542aaa182b0d9c8898c4e7e2e031a958c0b064) (.sum 21 14 0x1a8d02e8640ca30445138628903b83e0821b1010c00a85c06c222800a08004020814e7402)) (.sum 19 16 0x2800cd00804080c012190281308870120c42a34860240f84a224844e068d4191815a3119466))))) (.step 6 (.step 8 (.step 18 (.sum 19 15 0x131008c006068103002437088c0120842830860610d8d81f30444b489c091a862302e462) (.sum 18 14 0x91008800c020418012410583c222009184301c0f88444c9138246a31181e462)) (.step 44 (.sum 18 15 0x1440217029300c4c0485422390a13430780c8a03e35128ac4ea81600c6a0d1818c62) (.step 18 (.step 42 (.sum 19 16 0x44804200303c0808012068445d0c040190603e13884951127a271f0541e0b0091a89e3009c66) (.sum 18 15 0x19c024c03130121508a0024230a13430670d8a03e17111044e341500c6a0d1818c62)) (.sum 20 15 0x684021a00c018104b0123141609c221a024014284e4301303e144449244e0646a25c6056462)))) (.step 2 (.step 45 (.sum 18 12 0x4b009080407028300c0d0580c220b0ba444e041682c6a331811462) (.step 30 (.step 15 (.sum 20 16 0x3400644025900403c0a0d00c0c01e00c2c0f42e01c340683c03c40c2c4e0705a0dc6a4b4604cc62) (.step 19 (.sum 17 14 0x218040c0a10060a078404c0c2e081e03110188c144cf627091a978c0d462) (.sum 19 16 0x6c8042c0485a0b0441a0283807088581308c2a0e0640c0f816235fc4e088a4171a90a302b462))) (.sum 19 16 0xc800e9009780200c0a120180d05832150842e140640c0f01a206ec4e0c0b41f1a942302bc62))) (.sum 17 10 0x1c8049004060504030282c244cc627071a8e8c0bc62)))))) (.step 16 (.step 45 (.sum 17 11 0x7c0801845903ede2111132a0ada05a1a353918328c5bc66) (.step 28 (.step 47 (.sum 17 14 0x88104c0a2607050baa0704c3a401f1510990ac5c5c0a3512178a8c05466) (.step 25 (.sum 14 7 0xc0a3068c2880c9c363148856) (.step 47 (.sum 21 18 0x10481003c0e3220c0750a0168584843017a1a23d0db1a0700743a8201f209102648905d0568202d0e51a8070bcfa460) (.sum 19 15 0x63018e6040640e20830200c8721b7c0380c874e40fa32240e056188d418179423024c66)))) (.step 25 (.sum 14 7 0xc0a3068c2880c9c363148856) (.step 28 (.sum 23 16 0x2f08101e70286621403ac2c5b28603cc0c857c1c2f003e2d98804b311024a2660e0565b20b56bf17006e350ffc60) (.sum 14 6 0x3018c0820e103e815a45c))))) (.step 16 (.sum 12 3 0xc0a820856) (.step 28 (.step 47 (.sum 17 14 0x88104c0a2607050baa0704c3a401f1510990ac5c5c0a3512178a8c05466) (.step 25 (.sum 14 7 0xc0a3068c2880c9c363148856) (.step 47 (.step 45 (.sum 15 11 0x3020a050c0e507c514b02b185aa8b82179a312466) (.sum 21 18 0x10481003c0e3220c0750a0168584843017a1a23d0db1a0700743a8201f209102648905d0568202d0e51a8070bcfa460)) (.sum 19 15 0x63018e6040640e20830200c8721b7c0380c874e40fa32240e056188d418179423024c66)))) (.step 28 (.step 25 (.sum 14 7 0xc0a3068c2880c9c363148856) (.step 45 (.step 16 (.step 47 (.sum 14 10 0x3020c0e208103e3108c52815a45c2178c66) (.step 47 (.sum 14 10 0x3020c0e408183840f9452815a45c2178c66) (.sum 14 11 0xc08303882030a083840f8c52815a45c2178c66))) (.step 16 (.sum 13 4 0x41020fa0ac85a) (.sum 15 9 0xc0828148080c1f144280ac216922e1466))) (.sum 23 16 0x2f08101e70286621403ac2c5b28603cc0c857c1c2f003e2d98804b311024a2660e0565b20b56bf17006e350ffc60))) (.sum 14 6 0x3018c0820e103e815a45c)))))))
+  _IS237_2._t
+  _IS237_2._p
   ⟨⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨D,⟨E,G⟩⟩⟩,⟨⟨I,⟨L,P⟩⟩,⟨⟨S,U⟩,⟨W,hx62⟩⟩⟩⟩,⟨⟨⟨a0,⟨a1,a2⟩⟩,⟨⟨a3,a4⟩,⟨a5,a6⟩⟩⟩,⟨⟨a7,⟨a9,b1⟩⟩,⟨⟨b2,b4⟩,⟨b5,b6⟩⟩⟩⟩⟩,⟨⟨⟨⟨b8,⟨c,c1⟩⟩,⟨c4,⟨c5,d0⟩⟩⟩,⟨⟨d2,⟨d4,d7⟩⟩,⟨⟨extra0,extra12⟩,⟨gradezero,h⟩⟩⟩⟩,⟨⟨⟨j,⟨n,new23⟩⟩,⟨⟨new25,new27⟩,⟨new6,r⟩⟩⟩,⟨⟨u,⟨v,w⟩⟩,⟨⟨x,y⟩,⟨bad,targetBad⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
 section
@@ -536,8 +551,6 @@ theorem row62l (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b
  ·clear * - ex ey je op we;omega
  ·clear * - r11;omega
 end
-
-
 section
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row62i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .ha k l s a d o i b yy P R H T v):
@@ -708,8 +721,6 @@ theorem row62i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r0;omega
  ·clear * - tw;omega
 end
-
-
 private theorem tree62j {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz rA rB rC:ℤ}
  (F:0≤ 3*k-l-3*s+2*a+2*d-3*z+13*i-b+6*yy+3*v) (J:0≤ 1-z) (d4:0≤ -2*d+o)
  (f9:0≤ 15*k-20*s+3*a+6*d+2*o-z+50*i-2*b) (gradezero:0≤ 2*k-l-s+a+2*d-o-z+7*i-3*b+2*yy+v) (h:0≤ i-b)
@@ -787,8 +798,13 @@ theorem row62j (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r5;omega
  ·clear * - r45;omega
 end
-
-
+namespace _IS237_3
+open ProximityPrize.SubmissionBinaryLower.IntSum67.S
+@[reducible] def c:=a (d (a (a (a (m 2 v0) v4) v6) (m 7 v7)) (m 2 v8)) (m 2 v12)
+@[reducible] def _t:Lean.RArray IntSum67.Formula:=(b 13 (b 6 (b 3 (b 1 row68_1 (b 2 row68_11 row68_36)) (b 4 row68_3 (b 5 row68_205 row68_15))) (b 9 (b 7 row68_9 (b 8 row68_18 row68_8)) (b 11 (b 10 row68_178 row68_63) (b 12 row68_69 (l (L z0 (a (a v17 (m 4 v12)) z1))))))) (b 20 (b 16 (b 14 row68_13 (b 15 row68_189 row68_25)) (b 18 (b 17 row68_33 row68_17) (b 19 row68_258 (l (A (L z0 (g v8)) (A (L z0 (d v3 z1)) (L z0 (d (a v0 (m 2 v7)) z1)))))))) (b 23 (b 21 (l (A (L z0 (g v8)) (A (L z0 (g v16)) (L z0 (d (d (a v0 (m 2 v7)) v16) z1))))) (b 22 (l (A (L z0 (d (d v3 v6) (n 2))) (L z0 (d v6 v3)))) row68_114)) (b 25 (b 24 row68_10 row68_6) (b 26 (l (T c z0)) (l (L c (g z1))))))))
+def e:=u 14 9 0x143280a141e3062416304940e2021c02
+def _p:IntSum67.Proof:=(s 19 (u 14 6 0x50c98263058c12503a400) (s 20 (u 14 6 0x900140e3048c1660a1434) (s 18 (u 14 7 0x14326092416304940e700a400) (s 19 (s 21 (s 10 (u 15 8 0x880070192072814882c30804132434) (s 18 (u 15 9 0x44005804b03a20b2c1e184060944152434) (s 4 (s 22 (u 17 13 0x4402220207018a011040c2e073a050882c141806100e0a880582434) (u 18 14 0x2f01850081102a040c2f03948145105854181b0810024060a8802c310b8a434)) (s 4 (s 20 (s 22 (u 17 14 0x1280444040e03140220818ac0e740a1105828300c20a014220a880582434) (u 17 15 0x5008780c1008120541030981cc814220b050605840802450140a0a880582434)) e) (s 20 (s 22 (u 17 14 0x880444040e031402208185c0e740a1105828305c2050140e0a880582434) (u 17 14 0x780c1008120541030781cc814220b05060784080244014060a880582434)) (s 22 (u 16 14 0x240224044c065008840c6c0e3814c41634186c20a028082a202c6434) (u 16 14 0x24005c062808140a840c640e2014c4162c18542040248028202c6434))))))) (u 15 9 0x44005804701a20b2c1e1840a0990152434)) (s 14 (u 13 4 0xa01207283c826) (s 4 (u 18 10 0x69000dc060a021240e0904244160b060a01c130812434) (s 4 (s 20 (u 14 10 0x30088085038c129058c18207182680a1434) e) (s 20 (u 15 11 0x9000e030808481d105860c101c284040988142434) (u 15 10 0x12001c061010903a20b0c18203850808142434)))))))))
+end _IS237_3
 private theorem tree62c {k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz rA rB rC rD:ℤ}
  (F:0≤ k+3*i+T) (I:0≤ -i+e) (S:0≤ 1+4*R-e+π₀)
  (a0:0≤ 1+2*d-o) (a5:0≤ a+3*i-π₀∨0≤ 4*i-e+4*m-π₀∨0≤ 2*a+2*d-3*o+2*i+2*m-π₀) (a9:0≤ -2*l+4*i+3*m)
@@ -803,8 +819,8 @@ private theorem tree62c {k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz rA
  have targetBad:2*k+d+z+7*i-2*b+2*T≤ -1:=by clear * - bad;omega
  exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
   (.branch 13 (.branch 6 (.branch 3 (.branch 1 (.leaf k) (.branch 2 (.leaf l) (.leaf s))) (.branch 4 (.leaf a) (.branch 5 (.leaf d) (.leaf o)))) (.branch 9 (.branch 7 (.leaf z) (.branch 8 (.leaf i) (.leaf b))) (.branch 11 (.branch 10 (.leaf yy) (.leaf R)) (.branch 12 (.leaf H) (.leaf T))))) (.branch 19 (.branch 16 (.branch 14 (.leaf w) (.branch 15 (.leaf g) (.leaf e))) (.branch 17 (.leaf m) (.branch 18 (.leaf π₀) (.leaf xr)))) (.branch 22 (.branch 20 (.leaf yr) (.branch 21 (.leaf uu) (.leaf zz))) (.branch 24 (.branch 23 (.leaf rA) (.leaf rB)) (.branch 25 (.leaf rC) (.leaf rD))))))
-  (.branch 13 (.branch 6 (.branch 3 (.branch 1 row68_1 (.branch 2 row68_11 row68_36)) (.branch 4 row68_3 (.branch 5 row68_205 row68_15))) (.branch 9 (.branch 7 row68_9 (.branch 8 row68_18 row68_8)) (.branch 11 (.branch 10 row68_178 row68_63) (.branch 12 row68_69 (.leaf (.le (.num 0) (.add (.add (.var 17) (.mulL 4 (.var 12))) (.num 1)))))))) (.branch 20 (.branch 16 (.branch 14 row68_13 (.branch 15 row68_189 row68_25)) (.branch 18 (.branch 17 row68_33 row68_17) (.branch 19 row68_258 (.leaf (.alt (.le (.num 0) (.neg (.var 8))) (.alt (.le (.num 0) (.sub (.var 3) (.num 1))) (.le (.num 0) (.sub (.add (.var 0) (.mulL 2 (.var 7))) (.num 1))))))))) (.branch 23 (.branch 21 (.leaf (.alt (.le (.num 0) (.neg (.var 8))) (.alt (.le (.num 0) (.neg (.var 16))) (.le (.num 0) (.sub (.sub (.add (.var 0) (.mulL 2 (.var 7))) (.var 16)) (.num 1)))))) (.branch 22 (.leaf (.alt (.le (.num 0) (.sub (.sub (.var 3) (.var 6)) (.num 2))) (.le (.num 0) (.sub (.var 6) (.var 3))))) row68_114)) (.branch 25 (.branch 24 row68_10 row68_6) (.branch 26 (.leaf (.lt (.add (.sub (.add (.add (.add (.mulL 2 (.var 0)) (.var 4)) (.var 6)) (.mulL 7 (.var 7))) (.mulL 2 (.var 8))) (.mulL 2 (.var 12))) (.num 0))) (.leaf (.le (.add (.sub (.add (.add (.add (.mulL 2 (.var 0)) (.var 4)) (.var 6)) (.mulL 7 (.var 7))) (.mulL 2 (.var 8))) (.mulL 2 (.var 12))) (.neg (.num 1)))))))))
-  (.step 19 (.sum 14 6 0x50c98263058c12503a400) (.step 20 (.sum 14 6 0x900140e3048c1660a1434) (.step 18 (.sum 14 7 0x14326092416304940e700a400) (.step 19 (.step 21 (.step 10 (.sum 15 8 0x880070192072814882c30804132434) (.step 18 (.sum 15 9 0x44005804b03a20b2c1e184060944152434) (.step 4 (.step 22 (.sum 17 13 0x4402220207018a011040c2e073a050882c141806100e0a880582434) (.sum 18 14 0x2f01850081102a040c2f03948145105854181b0810024060a8802c310b8a434)) (.step 4 (.step 20 (.step 22 (.sum 17 14 0x1280444040e03140220818ac0e740a1105828300c20a014220a880582434) (.sum 17 15 0x5008780c1008120541030981cc814220b050605840802450140a0a880582434)) (.sum 14 9 0x143280a141e3062416304940e2021c02)) (.step 20 (.step 22 (.sum 17 14 0x880444040e031402208185c0e740a1105828305c2050140e0a880582434) (.sum 17 14 0x780c1008120541030781cc814220b05060784080244014060a880582434)) (.step 22 (.sum 16 14 0x240224044c065008840c6c0e3814c41634186c20a028082a202c6434) (.sum 16 14 0x24005c062808140a840c640e2014c4162c18542040248028202c6434))))))) (.sum 15 9 0x44005804701a20b2c1e1840a0990152434)) (.step 14 (.sum 13 4 0xa01207283c826) (.step 4 (.sum 18 10 0x69000dc060a021240e0904244160b060a01c130812434) (.step 4 (.step 20 (.sum 14 10 0x30088085038c129058c18207182680a1434) (.sum 14 9 0x143280a141e3062416304940e2021c02)) (.step 20 (.sum 15 11 0x9000e030808481d105860c101c284040988142434) (.sum 15 10 0x12001c061010903a20b0c18203850808142434)))))))))
+  _IS237_3._t
+  _IS237_3._p
   ⟨⟨⟨⟨F,⟨I,S⟩⟩,⟨a0,⟨a5,a9⟩⟩⟩,⟨⟨c5,⟨c6,d6⟩⟩,⟨⟨d7,e3⟩,⟨extra2,extra22⟩⟩⟩⟩,⟨⟨⟨f0,⟨f2,g9⟩⟩,⟨⟨h,h0⟩,⟨n,new31⟩⟩⟩,⟨⟨new32,⟨new38,p⟩⟩,⟨⟨r,v⟩,⟨bad,targetBad⟩⟩⟩⟩⟩
   (by decide +kernel)
 section
@@ -888,8 +904,6 @@ theorem row62c (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r11;omega
  ·clear * - r0;omega
 end
-
-
 section
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row62q (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nq k l s a d o i b yy P R H T v):
@@ -1028,8 +1042,6 @@ theorem row62q (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r45;omega
  ·clear * - r44;omega
 end
-
-
 section
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row62r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nr k l s a d o i b yy P R H T v):

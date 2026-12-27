@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.HasseEliminantRoot6407
-
+set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
 open Polynomial B6407ExteriorHasse
 open scoped Classical BigOperators

@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BlockInfClear51
 import ProximityPrize.SubmissionBinaryLower.TollShape68
-
+set_option Elab.async false
 set_option linter.all false
-
 section UnitClearShape68
 section
 namespace ProximityPrize.SubmissionBinaryLower.Pole48.Infinity68
@@ -538,7 +537,7 @@ def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):�
  gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*taper51 q H M dt β-tester51 q H e β
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31486910000000+121346492*n₃+5453247159*o+542499863*d <
+ 31539876000000+121346492*n₃+(if 2≤o then 9805747159+565235863*d else 5453247159*o+542499863*d) <
  100000000*t+129726556*n₀+125922957*n₁+513058680*L+230893104*M+190563209*dt+91946*B+
   (if β=0 then 226998501*e+15568551*dt+41550565*M else 204274803*e)
 theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
@@ -578,7 +577,7 @@ theorem ep51_1_5
    local_4765_2200.1,local_4765_2200.2,
    local_4763_2199.1,local_4763_2199.2,
    local_5669_2200.1,local_5669_2200.2,
-   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>omega
+   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>split_ifs at pass ⊢ <;>omega
 theorem ep51_1_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
@@ -596,7 +595,7 @@ theorem ep51_1_42
    local_4765_2200.1,local_4765_2200.2,
    local_4763_2199.1,local_4763_2199.2,
    local_5669_2200.1,local_5669_2200.2,
-   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>omega
+   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>split_ifs at pass ⊢ <;>omega
 end
 section
 theorem ep51_2_5
@@ -616,7 +615,7 @@ theorem ep51_2_5
    local_4765_2200.1,local_4765_2200.2,
    local_4763_2199.1,local_4763_2199.2,
    local_5669_2200.1,local_5669_2200.2,
-   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>omega
+   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>split_ifs at pass ⊢ <;>omega
 theorem ep51_2_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
@@ -634,7 +633,7 @@ theorem ep51_2_42
    local_4765_2200.1,local_4765_2200.2,
    local_4763_2199.1,local_4763_2199.2,
    local_5669_2200.1,local_5669_2200.2,
-   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>omega
+   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>split_ifs at pass ⊢ <;>omega
 end
 section
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)

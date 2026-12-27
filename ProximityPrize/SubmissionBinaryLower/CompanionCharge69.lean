@@ -1,14 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.CompanionSecond69
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge67
 import ProximityPrize.SubmissionBinaryLower.CompanionRoot67
-import ProximityPrize.SubmissionBinaryLower.CompanionHaX69
 import ProximityPrize.SubmissionBinaryLower.CompanionEa69
-import ProximityPrize.SubmissionBinaryLower.CompanionEb69
 import ProximityPrize.SubmissionBinaryLower.CompanionPaFlat69
-import ProximityPrize.SubmissionBinaryLower.CompanionPaMix69
-import ProximityPrize.SubmissionBinaryLower.CompanionPb69
 import ProximityPrize.SubmissionBinaryLower.CompanionQaRoot69
-import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot69
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFourthRoot69
 import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthRootSecond69
 import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthRootEven69
@@ -30,7 +25,6 @@ def grade69 (c:Tag) (flag flat pure fine even:Bool) (k l s a d o z i b yy P R H 
  | .nr => if flat then (if pure then 0 else 7*k-1*l-8*s+2*a+4*d+2*o-2*z+30*i-9*b+6*yy+2*P-1*R+7*H+2*T+3*v+1*Pay) else 4*k-1*s+1*a-2*d+3*o-1*z+18*i-6*b+4*yy-2*R+11*H+5*T+2*v+2*Pay
  | .nq => if flat then (if pure then (if fine then 0 else (if even then 15*k-5*l-17*s+7*a+14*d-1*o-7*z+55*i+12*P-4*R+2*T+4*w+1*Pay else 2*k-3*l+2*a+1*d+1*o-2*z+8*i+3*P-3*R+4*H+1*T+3*w+3*exc+8*sec)) else 0) else 0
  | _ => 0
-
 theorem charge69 {c:Tag} {flag active flat pure fine even:Bool} {Pay sec:ℤ} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
     (p:Prior c k l s a d o i b yy P R H T v)
     (det0:BonusSite64 c flag active (k+4*H) o l a g yy R T v w fee)
@@ -43,8 +37,6 @@ theorem charge69 {c:Tag} {flag active flat pure fine even:Bool} {Pay sec:ℤ} (r
    intro en iz an hn
    by_contra! hm
    exact (not_le.mpr hm) (local66 en iz an 0 (by clear * - hn;omega) (by omega))
-
-
   cases c with
   | nq =>
     have site:=(root.2 (Or.inl rfl))
@@ -85,7 +77,6 @@ theorem charge69 {c:Tag} {flag active flat pure fine even:Bool} {Pay sec:ℤ} (r
     ·exact r69QaRoot r p Pay (root.1 rfl)
     ·exact le_refl (0:ℤ)
   | _ => exact le_refl (0:ℤ)
-
 theorem grade69_total {F:Type} (c:Tag) (flag flat pure fine even:Bool) (set:Finset F) (k l s a d o z i b yy P R H T v w fee Pay exc sec:F→ℤ):
     (∑ x∈set,grade69 c flag flat pure fine even (k x) (l x) (s x) (a x) (d x) (o x) (z x) (i x) (b x) (yy x) (P x) (R x) (H x) (T x) (v x) (w x) (fee x) (Pay x) (exc x) (sec x))=
     grade69 c flag flat pure fine even (∑ x∈set,k x) (∑ x∈set,l x) (∑ x∈set,s x) (∑ x∈set,a x) (∑ x∈set,d x) (∑ x∈set,o x) (∑ x∈set,z x)
@@ -107,7 +98,6 @@ theorem grade69_total {F:Type} (c:Tag) (flag flat pure fine even:Bool) (set:Fins
         cases fine
         case' false => cases even
   all_goals simp only[grade69,Bool.false_eq_true,ite_false,ite_true,Finset.sum_const_zero,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
-
 theorem grade69_raise (c:Tag) (flag flat pure fine even:Bool) (k l s a d o z i b yy P R H T v w fee Pay exc sec j V₀ W₀ F₀ E₀ X₀ S₀:ℤ)
     (r:0≤grade69 c flag flat pure fine even k l s a d o z i b yy P R H T v w fee Pay exc sec) (ij:i≤j) (vv:v≤V₀) (ww:w≤W₀) (ff:fee≤F₀) (ef:Pay≤E₀) (ex:exc≤X₀) (se:sec≤S₀):
     0≤grade69 c flag flat pure fine even k l s a d o z j b yy P R H T V₀ W₀ F₀ E₀ X₀ S₀:=by
@@ -127,5 +117,4 @@ theorem grade69_raise (c:Tag) (flag flat pure fine even:Bool) (k l s a d o z i b
         cases fine
         case' false => cases even
   all_goals simp only[grade69,Bool.false_eq_true,ite_false,ite_true] at *<;>omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60

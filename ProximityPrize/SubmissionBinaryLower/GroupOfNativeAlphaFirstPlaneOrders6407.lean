@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayerNative6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstThree6407
-
+set_option Elab.async false
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section

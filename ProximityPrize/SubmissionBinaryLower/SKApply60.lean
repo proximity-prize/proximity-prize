@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 import ProximityPrize.SubmissionBinaryLower.TDich60
-
+set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 open Polynomial B6407NativePlace B6430Wall1Hasse2
 set_option maxHeartbeats 2500000

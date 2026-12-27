@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.IntSum67
-
+set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.IntSum67
 open Lean (RArray)
 abbrev row68_0 : RArray Formula := (.leaf (.le (.num 0) (.var 9)))

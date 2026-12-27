@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.JGrid53
-
+set_option Elab.async false
 set_option linter.all false
-
 section UnitJLinear53
 section
 set_option maxHeartbeats 1700000
