@@ -3,11 +3,9 @@ import ProximityPrize.SubmissionLower.Arc026
 import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.RingTheory.Finiteness.Subalgebra
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterGaugeTranslate71 -/
@@ -771,7 +769,7 @@ theorem moving_gain (hv : Steady v δ) (hz : Holds v z 0) (hc : δ z=0) (hμ : 0
         (l*(copies h g*score v 0 g)+(if g=f then (a^2:ℚ) else 0)) := by
     by_cases hgf : g=f
     · subst g
-      rw [quota,ite_eq_left ⟨hb,he⟩,ite_eq_left rfl]
+      rw [quota,ite_eq_left he,min_eq_left hb,ite_eq_left rfl]
       refine ((strong_trial hv hz hc hμ hu hh hf hl ha).pow a).mono ?_
       have h₁ : (a:ℚ)≤copies h f := by exact_mod_cast hb
       have h₂ := mul_le_mul_of_nonneg_left h₁ (Nat.cast_nonneg a)

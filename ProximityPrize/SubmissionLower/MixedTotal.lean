@@ -3,12 +3,11 @@ import ProximityPrize.SubmissionLower.DoubleGuard
 import ProximityPrize.SubmissionLower.BevelGridTwo
 import ProximityPrize.SubmissionLower.BevelRate
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section MixedTotal
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 850000
 noncomputable section
 namespace Aster71.LinearRows
@@ -140,7 +139,7 @@ structure Basics (b u a w l e : ℕ) : Prop where
   floor : floorCash u≤cash b u
   small : b*a<2130706433
   labels : a≤l
-  bound : l<4000000
+  bound : l<18000000
   positive : 0<e
   large : w≤a
   residual : w-u≤a-b
@@ -188,12 +187,24 @@ structure CardD (b u a w z p r l e c : ℕ) : Prop extends Basics b u a w l e wh
     (∑ t ∈ range (w+1),DoubleCut.incrementC a w z p r b u (2*r) t*f t)≤c ∧
       ∀ t≤w,Mixed b u a w l e u t (f t)
 
+def withinCardCost (c : ℕ) (o : Option ℕ) : Bool :=
+  match o with
+  | none => false
+  | some z => decide (z≤c)
+
+theorem withinCardCost_sound {o : Option ℕ} (h : withinCardCost c o=true) :
+    ∃ z, o=some z ∧ z≤c := by
+  cases o with
+  | none => contradiction
+  | some z => exact ⟨z,rfl,of_decide_eq_true h⟩
+
 theorem cardD (h : pageMix b 6 a w l e i x xs=true)
     (hf₁ : fitD a w z p=true) (hf₂ : fitD (a-b) (w-6) (z-2) (p-r)=true)
-    (hr : r=2 ∨ r=3) (hs : (planD b a w z p r cuts).full w 0 i x xs=some c) :
+    (hr : r=2 ∨ r=3) (hs : withinCardCost c ((planD b a w z p r cuts).full w 0 i x xs)=true) :
     CardD b 6 a w z p r l e c := by
   obtain ⟨ha,hc⟩ := page_basic h
-  exact ⟨ha,hr,fun ho => ⟨bdr 6 6 i x xs,bankD (fitD_sound hf₁) hr (fitD_sound hf₂) hs ho,
+  obtain ⟨c₀,hc₀,hcost⟩ := withinCardCost_sound hs
+  exact ⟨ha,hr,fun ho => ⟨bdr 6 6 i x xs,(bankD (fitD_sound hf₁) hr (fitD_sound hf₂) hc₀ ho).trans hcost,
     fun t ht => bdr_mix ha.positive le_rfl ht hc⟩⟩
 
 def MixedLin (b u a w l e t r : ℕ) :=

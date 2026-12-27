@@ -1,9 +1,8 @@
 -- SlopeCharge
 import ProximityPrize.SubmissionLower.Arc119
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -43,7 +42,7 @@ def supplement (m e v j : ℕ) := m + v*(j-9)-e*j
 
 theorem excess_count {L : ℕ} (hs : (∑ i ∈ J, μ i)+δ=L+γ)
     (hr : (∑ i ∈ J,(min (μ i) 9-3))+4*d ≤ L)
-    (hc : J.card=178363) (hd : d+γ=178363) (h₀ : 131071≤d) :
+    (hc : J.card=178353) (hd : d+γ=178353) (h₀ : 131071≤d) :
     36449 ≤ (∑ i∈J,(μ i-9))+δ := by
   have hsum : (∑ i∈J,μ i) ≤ (∑ i∈J,(μ i-9))+(∑ i∈J,(min (μ i) 9-3))+∑ _i∈J,(3:ℕ) := by
     rw [←sum_add_distrib,←sum_add_distrib]

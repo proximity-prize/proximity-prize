@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.SurfaceSmall
 import ProximityPrize.SubmissionLower.SurfaceRank
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
@@ -42,7 +41,7 @@ theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 79000)
     {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
     (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
-    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 74950)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 74968)
     (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 438) (hl : l ≤ 49584)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1610000) (hle : G ≤ D)
     (ht : Tangent (M.differential d) G)
@@ -58,30 +57,30 @@ theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 79000)
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
   have hc := Motion.controlled h₁ h₂ hreg
   have hc' := hr.charges.1
-  generalize hδ : (18735:ℕ) = δ at hc' hb
+  generalize hδ : (18740:ℕ) = δ at hc' hb
   let t := r.x-δ
   have ht' : 0 < t := by unfold t;omega
-  have hlen : 4050*t < 2130706433 := by unfold t;omega
-  have hw : r.wt b.d ≤ 74950*t :=
+  have hlen : 4032*t < 2130706433 := by unfold t;omega
+  have hw : r.wt b.d ≤ 74968*t :=
     hc'.le.trans (Nat.mul_le_mul_right t hmax)
-  have hstill : Still (M.differential d) D (4050*t) H :=
+  have hstill : Still (M.differential d) D (4032*t) H :=
     h.still hfee ht' (by omega) (hjet.check hreg h₀ b hδ (by omega) hn)
       (fun z hz => Tangent.thickened (hreg z hz).velocity _) hc.deriv
   refine ⟨by simpa using hstill 0 (by omega),?_⟩
   by_cases hz : affineDegree D ≤ 40000
   · exact h.tangent_small hc hz hs hv (by decide) (by omega) hjet.values
-  by_cases hmid : affineDegree D ≤ 8110*affineDegree G
+  by_cases hmid : affineDegree D ≤ 8150*affineDegree G
   · exact h.tangent_mid hc hp hd hle ht hU hU' hU'' hdeg hR hR' hgd
       (le_of_not_ge hz) hmid hs hv (by decide)
   refine trace_tangent hp hd hle h.prime h.dim_eq ht hcheck hstill hlen ?_
-  have hcost : H.totalDegree ≤ 4050*t*8110 := by
+  have hcost : H.totalDegree ≤ 4032*t*8150 := by
     have hh := hfee.first
     rw [h.speeds.first] at hh
     exact (total_of_cap hh).trans ((Nat.mul_le_mul hw hs').trans (by omega))
   calc
-    _ ≤ ((4050*t*8110:ℕ):ℚ)*affineDegree G :=
+    _ ≤ ((4032*t*8150:ℕ):ℚ)*affineDegree G :=
       mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hcost) (affineDegree_nonneg _)
-    _ = ((4050*t:ℕ):ℚ)*(8110*affineDegree G) := by push_cast;ring
+    _ = ((4032*t:ℕ):ℚ)*(8150*affineDegree G) := by push_cast;ring
     _ < _ := mul_lt_mul_of_pos_left (lt_of_not_ge hmid) (by positivity)
 
 end Aster71

@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionLower.LinearFresh
 -- SixLinearCost
 import ProximityPrize.SubmissionLower.Slateord5_17
 import ProximityPrize.SubmissionLower.FacetToll
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 section
@@ -120,4 +119,3 @@ theorem linearRegular (h : Full family J H b u₁ I₀) (g : Concrete k₀ famil
 end Aster71.Swell
 end
 end
-

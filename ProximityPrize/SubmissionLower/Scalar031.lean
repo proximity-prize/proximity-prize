@@ -1,9 +1,8 @@
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import ProximityPrize.SubmissionLower.ScalarJointTable
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
@@ -109,16 +108,16 @@ open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
 structure TwoSurpluses : Prop where
-  one : 262144*cost 7619 3284 3284 5645 + 42771464924645059929 ≤
-    columns 7619 3284 3284 131071 (5645*178363)
-  two : 262144*cost 148213 63000 63000 110383 + 115269509792678222106535590 ≤
-    columns 148213 63000 63000 131071 (110383*178363)
+  one : 262144*cost 7619 3284 3284 5645 + 42430793418922533329 ≤
+    columns 7619 3284 3284 131071 (5645*178353)
+  two : 262144*cost 148213 63000 63000 110383 + 114354394662104863223534797 ≤
+    columns 148213 63000 63000 131071 (110383*178353)
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47292*s=(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+47292*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47292)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47282*s=(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+47282*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47282)
   rw [he]
-  have hx : r ≤ 47292*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  have hx : r ≤ 47282*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]

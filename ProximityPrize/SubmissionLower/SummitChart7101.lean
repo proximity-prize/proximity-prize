@@ -1,10 +1,9 @@
 import ProximityPrize.SubmissionLower.LegacyPart155
 import ProximityPrize.SubmissionLower.Paired7101
 set_option linter.all false
-
+set_option Elab.async false
 /- Adapted from eylonyogev’s 71.00 proof for the 178460 agreement threshold. -/
 set_option linter.unusedSectionVars false
-set_option Elab.async false
 /- RangeChart71 -/
 section
 /- Adapted from the earlier KoalaBear short-range proof. Use all of E for both pole blocks. -/

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.AffineSheet
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -145,4 +144,3 @@ theorem Flow.half (hf : Flow φ d₀ D₀)
 end Aster71.Plane
 end
 end
-

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.DoubleBand
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 section
 set_option maxHeartbeats 1200000
@@ -59,7 +58,7 @@ theorem arcDepth_eq (ha : 2*p+r≤a) (hr : r≤p) :
 def fastDepth (a w z p : ℕ) :=
   Clipped.partC a w z - removed w p (arcDepth a w) 960
 
-theorem fastDepth_eq (hp : 2*p≤w) (hk : 2*z+2≤p) (hw : w≤2*p+z) (hf : Clipped.Fits a w z) :
+theorem fastDepth_eq (hp : 2*p≤w) (hk : (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4)) (hw : w≤2*p+z) (hf : Clipped.Fits a w z) :
     depth a w z p=fastDepth a w z p := by
   have he (p : ℕ) : depth a w z p = agg a w z p faceDepth := by
     rfl

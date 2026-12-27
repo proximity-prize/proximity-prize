@@ -28,7 +28,6 @@ import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
 import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
 set_option linter.all false
-
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000

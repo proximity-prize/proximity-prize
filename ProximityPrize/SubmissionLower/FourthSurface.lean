@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.FourthTrace
 set_option linter.all false
-
 set_option Elab.async false
 -- SweepReduced
 
@@ -106,7 +105,7 @@ theorem JetData.fast_reduced [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74950) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 74968) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : v₀ ≤ s) (hv : 153 ≤ v₀) (hsm : 364 ≤ s) (hs' : s ≤ 456)
     (hu : Law U 3 b₀ w₀)
     (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 229) (hw' : w₀ ≤ 98) (hq : Prime U)
@@ -162,4 +161,3 @@ theorem JetData.fast_reduced [CharP E 2130706433]
 
 end Aster71
 end
-

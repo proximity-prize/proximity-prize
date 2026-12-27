@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionLower.Arc035
 import ProximityPrize.SubmissionLower.FourthLeftSum
 import ProximityPrize.SubmissionLower.FourthRightSum
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -158,8 +157,8 @@ theorem signal_val (α β : k) (F G : Form k) :
   change (((project α 136 (tube α β F),0) : Pair α) + rhs α (tube α β G)) = _
   rw [rhs_val,Prod.mk_add_mk,zero_add]
 
-abbrev Left (k : Type) [Field k] := FourthLeft.collect k 132050 (136*178363-0)
-abbrev Right (k : Type) [Field k] := FourthRight.collect k 132050 (136*178363-132050)
+abbrev Left (k : Type) [Field k] := FourthLeft.collect k 132040 (136*178353-0)
+abbrev Right (k : Type) [Field k] := FourthRight.collect k 132040 (136*178353-132040)
 abbrev Both (k : Type) [Field k] := ↥(Left k) × ↥(Right k)
 
 def send (α β : k) : Both k →ₗ[k] Pair α :=
@@ -168,8 +167,8 @@ def send (α β : k) : Both k →ₗ[k] Pair α :=
 theorem sent (α β : k) :
     (⊤ : Submodule k (Both k)).map (send α β) ≤ together α := by
   rintro _ ⟨⟨F,G⟩,_,rfl⟩
-  have L := FourthLeft.collected α β 136 132050 (136*178363-0) ⟨F.1,F.2,rfl⟩
-  have H := FourthRight.collected α β 136 132050 (136*178363-132050) ⟨G.1,G.2,rfl⟩
+  have L := FourthLeft.collected α β 136 132040 (136*178353-0) ⟨F.1,F.2,rfl⟩
+  have H := FourthRight.collected α β 136 132040 (136*178353-132040) ⟨G.1,G.2,rfl⟩
   exact Submodule.add_mem _ (from_left L) (descend_targets α H)
 
 theorem sent_bound (α β : k) :
@@ -179,9 +178,9 @@ theorem sent_bound (α β : k) :
 
 
 theorem combined_surplus :
-    FourthLeft.heightSum 132050 (136*178363-0) +
-      FourthRight.heightSum 132050 (136*178363-132050) =
-      262144*(FourthLeft.bill 136 + FourthRight.bill 131 + earlyKeys.card) + 2644488800 := by
+    FourthLeft.heightSum 132040 (136*178353-0) +
+      FourthRight.heightSum 132040 (136*178353-132040) =
+      262144*(FourthLeft.bill 136 + FourthRight.bill 131 + earlyKeys.card) + 1443921080 := by
   have he := early_count
   rw [FourthRight.calc2, FourthRight.calc1] at he
   rw [FourthLeft.calc0, FourthRight.calc0, FourthLeft.calc1, FourthRight.calc3]
@@ -212,11 +211,11 @@ theorem interpolate {ι : Type} [Fintype ι] (pin msg : ι → k)
   let : ∀ i : ι, Module k (Pair (pin i)) := fun i => inferInstanceAs (Module k (Pair (pin i)))
   have H := simultaneous (k:=k) (M:=Both k) (V:=⊤) (W:=⊥) (I:=ι) (P:=fun i => Pair (pin i)) (fun i => send (pin i) (msg i)) hk
   have h₀ : finrank k (Both k) =
-      FourthLeft.heightSum 132050 (136*178363-0) +
-      FourthRight.heightSum 132050 (136*178363-132050) := by
+      FourthLeft.heightSum 132040 (136*178353-0) +
+      FourthRight.heightSum 132040 (136*178353-132040) := by
     exact (pair_dimension (k:=k) (U:=↥(Left k)) (V:=↥(Right k))).trans
-      (congrArg₂ Nat.add (series_dim k FourthLeft.tiles (fun x => 136*178363-0-132050*x.degree))
-        (series_dim k FourthRight.tiles (fun x => 136*178363-132050-132050*x.degree)))
+      (congrArg₂ Nat.add (series_dim k FourthLeft.tiles (fun x => 136*178353-0-132040*x.degree))
+        (series_dim k FourthRight.tiles (fun x => 136*178353-132040-132040*x.degree)))
   rw [finrank_bot,Nat.add_zero,finrank_top,h₀,combined_surplus] at H
   have ht := H.trans (sum_le_sum (fun i _ => sent_bound (pin i) (msg i)))
   rw [sum_const,card_univ,hn,smul_eq_mul] at ht
@@ -281,9 +280,9 @@ theorem read_four (hp : P.eval α = β)
   convert dvd_sub (dvd_mul_of_dvd_right hy 24) hh using 1
   ring
 
-theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050)
-    (hF : altitude 132050 F < 136*178363)
-    (hG : altitude 132050 G < 136*178363-132050)
+theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132040)
+    (hF : altitude 132040 F < 136*178353)
+    (hG : altitude 132040 G < 136*178353-132040)
     (h : ∀ i, lineX (grid ρ i)^136 ∣ tube (grid ρ i) (word ρ fam i) F +
         xx 3 * tube (grid ρ i) (word ρ fam i) G ∧
         lineX (grid ρ i)^135 ∣ tube (grid ρ i) (word ρ fam i) G)
@@ -291,8 +290,8 @@ theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050)
     let P := (fam.g z).map ρ
     24 * eval (state P) F = last P * eval (state P) G := by
   intro P
-  have hd : P.natDegree ≤ 132050 := (Polynomial.natDegree_map_le ..).trans (fit z hz)
-  have he : (last P).natDegree ≤ 132050 :=
+  have hd : P.natDegree ≤ 132040 := (Polynomial.natDegree_map_le ..).trans (fit z hz)
+  have he : (last P).natDegree ≤ 132040 :=
     (Polynomial.natDegree_derivative_le ..).trans ((Nat.sub_le ..).trans (state_deg hd 3))
   by_contra ht
   obtain ⟨s,hs,hq⟩ := chosen ρ fam hz
@@ -312,16 +311,16 @@ structure Result (ρ : K →+* k) (fam : Family) (F G : Form k) : Prop where
   live : F ≠ 0 ∨ G ≠ 0
   left : F.totalDegree ≤ 183 ∧ Raw.index F ≤ 80
   right : G.totalDegree ≤ 182 ∧ Raw.index G ≤ 76
-  fh : altitude 132050 F < 136*178363
-  gh : altitude 132050 G < 136*178363-132050
+  fh : altitude 132040 F < 136*178353
+  gh : altitude 132040 G < 136*178353-132040
   hits : ∀ z ∈ fam.labels, let P := (fam.g z).map ρ
     24 * eval (state P) F = last P * eval (state P) G
 
-theorem exists_equation (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050) :
+theorem exists_equation (ρ : K →+* k) (fam : Family) (fit : Fits fam 132040) :
     ∃ F G, Result ρ fam F G := by
   obtain ⟨F,hF,G,hG,ne,hit⟩ := interpolate (grid ρ) (word ρ fam) IRSProfile.card_index
-  obtain ⟨hf,ha⟩ := (physical_iff (by decide : 0 < 136*178363-0)).mp (FourthLeft.collect_physical hF)
-  obtain ⟨hg,hb⟩ := (physical_iff (by decide : 0 < 136*178363-132050)).mp (FourthRight.collect_physical hG)
+  obtain ⟨hf,ha⟩ := (physical_iff (by decide : 0 < 136*178353-0)).mp (FourthLeft.collect_physical hF)
+  obtain ⟨hg,hb⟩ := (physical_iff (by decide : 0 < 136*178353-132040)).mp (FourthRight.collect_physical hG)
   exact ⟨F,G,ne,full_box.mp (box_mono le_rfl le_rfl (by decide : 22 ≤ 80) hf),
     full_box.mp (box_mono le_rfl le_rfl (by decide : 21 ≤ 76) hg),
     ha,hb,fun _ hz => vanishing ρ fam fit ha hb hit hz⟩

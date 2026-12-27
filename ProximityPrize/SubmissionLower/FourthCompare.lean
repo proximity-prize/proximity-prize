@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.FourthMotion
 import ProximityPrize.SubmissionLower.Slateord7_19
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -211,4 +210,3 @@ theorem Heavy.fast_implies_tangent [CharP E p] [Infinite E]
 
 end Aster71
 end
-

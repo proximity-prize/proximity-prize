@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionLower.FourthLeft1
 import ProximityPrize.SubmissionLower.FourthLeft2
 import ProximityPrize.SubmissionLower.FourthLeft3
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 3900000
 set_option maxRecDepth 16000
 noncomputable section
@@ -19,7 +18,7 @@ theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i 
   rw [show 80/3+1=27 by decide,loop_eq,loop_eq]
   exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-def value0 (i : ℕ) := ([2281909962780,2135931984622,1993563770980,1854907763206,1720066402652,1589142130670,1462237388612,1339454617830,1220896259676,1106664755502,996862546660,891592074502,790955780380,695056105646,605504882820,520915193854,442919035086,370109720800,304139583034,243582975428,190115577762,142295845290,101824243360,0,0,0,0] : List ℕ)[i]?.getD 0
+def value0 (i : ℕ) := ([2281847022280,2135873084352,1993508798320,1854856604456,1720018943032,1589098254320,1462196978592,1339417556120,1220862427176,1106634032032,996834810960,891567204232,790933652120,695036594896,605487821720,520900454704,442906445776,370099150400,304130854664,243575951008,190110068632,142291701840,101821264000,0,0,0,0] : List ℕ)[i]?.getD 0
 def value1 (i : ℕ) := ([7653481,7285677,6919651,6555055,6191661,5829361,5468167,5108211,4749745,4393141,4038891,3687607,3340021,2996985,2666702,2343472,2036057,1738728,1460824,1196574,955932,733093,538656,0,0,0,0] : List ℕ)[i]?.getD 0
 theorem values (i : ℕ) (hi : i<27) :
     subtotal capacity i = value0 i ∧ subtotal (demand 136) i = value1 i := by
@@ -51,8 +50,8 @@ theorem values (i : ℕ) (hi : i<27) :
   · exact sum24
   · exact sum25
   · exact sum26
-theorem calc0 : heightSum 132050 (136*178363-0) = 23000648601152 := by
-  rw [← col_rows (show 0<132050 by decide) _]
+theorem calc0 : heightSum 132040 (136*178353-0) = 23000009675632 := by
+  rw [← col_rows (show 0<132040 by decide) _]
   refine Eq.trans (table capacity value0 (fun i hi => (values i hi).1)) ?_
   decide +kernel
 theorem calc1 : bill 136 = 87887692 := by

@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.AffineCore
 import ProximityPrize.SubmissionLower.AffineLinear
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -204,4 +203,3 @@ theorem Flow.quotients [CharP Φ 2130706433] [CharP E 2130706433]
 end Aster71.Plane
 end
 end
-

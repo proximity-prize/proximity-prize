@@ -2,12 +2,11 @@
 import ProximityPrize.SubmissionLower.BevelDepth
 import ProximityPrize.SubmissionLower.Arc030
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section EntryRamp
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 16000
 noncomputable section
@@ -192,7 +191,6 @@ end EntryRamp
 
 section EntryRows
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false

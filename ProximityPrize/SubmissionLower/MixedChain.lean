@@ -1,12 +1,11 @@
 -- PrimeWindow
 import ProximityPrize.SubmissionLower.JointRows
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2000000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -112,7 +111,6 @@ end
 end
 
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -122,7 +120,7 @@ namespace Aster71.Tests
 open Layers Raw Census Finset Contact
 variable {a b u v i j m n l r t z s w d c A f κ h k p q ε L₀ : ℕ} {W V : Trial} {D : Window} {x : ℚ}
 
-def startBudget := 963306434694938472384
+def startBudget := 959563291295390390298
 
 theorem startBudget_lt : (startBudget:ℚ) < freshSum := by norm_num [startBudget,freshSum]
 
@@ -445,7 +443,7 @@ theorem startWindowI.sound (h : startWindowI D u r t z n f) (hu : 3 ≤ u) (hl :
   obtain ⟨ha,hb,h₁,h₂⟩ := h
   exact Licensed.between h₁.1 h₁.sound h₂.sound (by positivity) (by positivity) hu ha hl hv
 
-private theorem cheapMixedChain (l : ℕ) (hi : l*46307 < 16732204148784413012) : l*46313 < 16824713012590282996 := by
+private theorem cheapMixedChain (l : ℕ) (hi : l*46307 < 16732204148784413012) : l*46313 < 16754851927405605936 := by
   have ha : l < 361332069639243 := by
     exact lt_of_not_ge (fun h => hi.not_ge ((show 16732204148784413012 ≤ 361332069639243*46307 by decide).trans (Nat.mul_le_mul_right _ h)))
   exact lt_of_le_of_lt (Nat.mul_le_mul_right _ (show l ≤ 361332069639242 from Nat.le_of_lt_succ ha)) (by decide)
@@ -473,7 +471,7 @@ theorem openingLight.sound (h : openingLight l u r t z) (hl : l ≤ b) :
 
 
 def peakFee (b u : ℕ) : ℕ :=
-  if 15 ≤ u ∧ u ≤ 98 then Trace.fresh (vRate u) (decide (90 ≤ u ∧ 201 ≤ b)) else 7655000000
+  if 15 ≤ u ∧ u ≤ 98 then Trace.fresh (vRate u) (decide (90 ≤ u ∧ 201 ≤ b)) else 7660000000
 
 theorem peak_pos (b u : ℕ) : 0 < (peakFee b u:ℚ) := by
   unfold peakFee
@@ -498,7 +496,7 @@ def firstRate (u : ℕ) := 2695*u*1000000000000
 def initialI (u : ℕ) (D : Window) :=
   if openingLight D.lo u 0 0 0 then
     (u ≤ 89 ∨ D.hi ≤ 200 ∨ 201 ≤ D.lo) ∧
-    ((90 ≤ u ∧ 201 ≤ D.lo) → occI 253 110 D.lo u 0 0 0 * 46313 < 13183243374) ∧
+    ((90 ≤ u ∧ 201 ≤ D.lo) → occI 253 110 D.lo u 0 0 0 * 46313 < 10121023444) ∧
     ((widePair D.lo u ∧ D.hi = D.lo) ∨
       startWindowI D u 0 0 0 (firstRate u) (peakFee D.lo u))
     else startWindowI D u 0 0 0 (firstRate u) (117300^2)

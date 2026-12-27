@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionLower.SkyBin0
 import ProximityPrize.SubmissionLower.JointBounds
 import ProximityPrize.SubmissionLower.Sky040
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisCoarse1080 -/

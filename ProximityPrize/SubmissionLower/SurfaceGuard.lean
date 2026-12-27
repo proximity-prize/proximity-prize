@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.SurfaceTrace
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 section SurfaceGuardProof
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 16000

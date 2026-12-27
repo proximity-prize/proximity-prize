@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.LinearMotion
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 2000000
@@ -77,9 +76,9 @@ theorem Heavy.simpleFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18735 < r.x := by omega
+  have hw : 18740 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18735:ℕ) = δ₁ at hw he
+  generalize hδ : (18740:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)

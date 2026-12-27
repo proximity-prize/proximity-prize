@@ -1,70 +1,57 @@
 import ProximityPrize.SubmissionLower.SlopeRows
 set_option linter.all false
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box3_17 : Contact.GridCertificate 132050 17 3 (Raw.primary.price 3) :=
-  grid_sound (xs:=[
-    ⟨948,624,1049,23,2755844,52043301271⟩,
+theorem box3_17 : Contact.GridCertificate 132040 17 3 (Raw.primary.price 3) :=
+  grid_sound (xs:=[⟨948,624,1049,23,2755844,52043301271⟩,
     ⟨6748,5074,7890,151,3449135,220679267872651⟩,
-    ⟨6748,5074,7642,132,3567460,227262137750568⟩]) (by decide +kernel)
-theorem box3_33 : Contact.GridCertificate 132050 33 3 (Raw.primary.price 3) :=
-  grid_sound (xs:=[
-    ⟨829,624,927,10,6121247,76266984605⟩,
-    ⟨829,624,932,9,6421428,84191547489⟩]) (by decide +kernel)
-theorem box3_43 : Contact.GridCertificate 132050 43 3 (Raw.primary.price 3) :=
-  grid_sound (xs:=[
-    ⟨1577,1186,1804,15,8205158,1326010113606⟩]) (by decide +kernel)
-theorem box4_28 : Contact.GridCertificate 132050 28 4 (Raw.primary.price 4) :=
-  grid_sound (xs:=[
-    ⟨635,478,721,9,5300830,24293167302⟩,
-    ⟨635,478,715,8,5707936,26003194553⟩]) (by decide +kernel)
-theorem box4_38 : Contact.GridCertificate 132050 38 4 (Raw.primary.price 4) :=
-  grid_sound (xs:=[
-    ⟨602,453,674,6,7491666,25255898184⟩]) (by decide +kernel)
-theorem box5_29 : Contact.GridCertificate 132050 29 5 (Raw.primary.price 5) :=
-  grid_sound (xs:=[
-    ⟨688,453,751,9,5149561,24648129461⟩,
-    ⟨688,453,765,8,6064682,28160301661⟩]) (by decide +kernel)
-theorem box5_39 : Contact.GridCertificate 132050 39 5 (Raw.primary.price 5) :=
-  grid_sound (xs:=[
-    ⟨635,478,689,6,7230776,30955667447⟩,
-    ⟨635,478,679,5,7848412,34360850413⟩]) (by decide +kernel)
-theorem box6_26 : Contact.GridCertificate 132050 26 6 (Raw.primary.price 6) :=
-  grid_sound (xs:=[
-    ⟨897,591,971,13,4356785,67477764264⟩,
+    ⟨6748,5074,7642,132,3567060,227262137750568⟩]) (by decide +kernel)
+theorem box3_33 : Contact.GridCertificate 132040 33 3 (Raw.primary.price 3) :=
+  grid_sound (xs:=[⟨829,624,927,10,6121247,76266984605⟩,
+    ⟨829,624,932,9,6420708,84191547489⟩]) (by decide +kernel)
+theorem box3_43 : Contact.GridCertificate 132040 43 3 (Raw.primary.price 3) :=
+  grid_sound (xs:=[⟨1577,1186,1804,15,8204238,1326010113606⟩]) (by decide +kernel)
+theorem box4_28 : Contact.GridCertificate 132040 28 4 (Raw.primary.price 4) :=
+  grid_sound (xs:=[⟨635,478,721,9,5300830,24293167302⟩,
+    ⟨635,478,715,8,5707296,26003194553⟩]) (by decide +kernel)
+theorem box4_38 : Contact.GridCertificate 132040 38 4 (Raw.primary.price 4) :=
+  grid_sound (xs:=[⟨602,453,674,6,7490826,25255898184⟩]) (by decide +kernel)
+theorem box5_29 : Contact.GridCertificate 132040 29 5 (Raw.primary.price 5) :=
+  grid_sound (xs:=[⟨688,453,751,9,5149561,24648129461⟩,
+    ⟨688,453,765,8,6064002,28160301661⟩]) (by decide +kernel)
+theorem box5_39 : Contact.GridCertificate 132040 39 5 (Raw.primary.price 5) :=
+  grid_sound (xs:=[⟨635,478,689,6,7230776,30955667447⟩,
+    ⟨635,478,679,5,7847532,34360850413⟩]) (by decide +kernel)
+theorem box6_26 : Contact.GridCertificate 132040 26 6 (Raw.primary.price 6) :=
+  grid_sound (xs:=[⟨897,591,971,13,4356785,67477764264⟩,
     ⟨1414,1064,1628,19,5684311,690324849384⟩,
-    ⟨1415,1063,1632,19,5707936,693048440224⟩]) (by decide +kernel)
-theorem box6_35 : Contact.GridCertificate 132050 35 6 (Raw.primary.price 6) :=
-  grid_sound (xs:=[
-    ⟨1000,658,1113,11,6454565,137729318923⟩,
-    ⟨1000,658,1090,9,7313293,152279609827⟩]) (by decide +kernel)
-theorem box7_36 : Contact.GridCertificate 132050 36 7 (Raw.primary.price 7) :=
-  grid_sound (xs:=[
-    ⟨808,532,861,8,6381071,58182466384⟩,
-    ⟨808,532,874,7,7670039,66585592691⟩]) (by decide +kernel)
-theorem box8_33 : Contact.GridCertificate 132050 33 8 (Raw.primary.price 8) :=
-  grid_sound (xs:=[
-    ⟨766,504,797,8,5469757,43528276418⟩,
+    ⟨1415,1063,1632,19,5707296,693048440224⟩]) (by decide +kernel)
+theorem box6_35 : Contact.GridCertificate 132040 35 6 (Raw.primary.price 6) :=
+  grid_sound (xs:=[⟨1000,658,1113,11,6454565,137729318923⟩,
+    ⟨1000,658,1090,9,7312473,152279609827⟩]) (by decide +kernel)
+theorem box7_36 : Contact.GridCertificate 132040 36 7 (Raw.primary.price 7) :=
+  grid_sound (xs:=[⟨808,532,861,8,6381071,58182466384⟩,
+    ⟨808,532,874,7,7669179,66585592691⟩]) (by decide +kernel)
+theorem box8_33 : Contact.GridCertificate 132040 33 8 (Raw.primary.price 8) :=
+  grid_sound (xs:=[⟨766,504,797,8,5469757,43528276418⟩,
     ⟨726,478,751,6,7166636,40795027370⟩,
-    ⟨766,504,814,6,7313293,56273313820⟩]) (by decide +kernel)
-theorem box9_30 : Contact.GridCertificate 132050 30 9 (Raw.primary.price 9) :=
-  grid_sound (xs:=[
-    ⟨880,421,861,9,4188794,34222965078⟩,
+    ⟨766,504,814,6,7312473,56273313820⟩]) (by decide +kernel)
+theorem box9_30 : Contact.GridCertificate 132040 30 9 (Raw.primary.price 9) :=
+  grid_sound (xs:=[⟨880,421,861,9,4188794,34222965078⟩,
     ⟨880,419,869,9,4329704,34658122110⟩,
     ⟨943,452,929,9,4739588,48145882308⟩,
     ⟨943,452,956,9,5254877,51650866787⟩,
     ⟨942,452,959,9,5318421,52047298407⟩,
     ⟨943,452,954,8,6035855,55396157149⟩,
     ⟨942,452,948,7,6901777,59698927321⟩,
-    ⟨944,452,971,7,6956547,63305163177⟩]) (by decide +kernel)
+    ⟨944,452,971,7,6955767,63305163177⟩]) (by decide +kernel)
 set_option maxHeartbeats 84000000
-theorem box15Slope15 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 15 j :=
+theorem box15Slope15 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 15 j :=
   slopeList_sound (ts:=[
     ⟨7532,2980,6537,79,897,2120105,103503253004531⟩,
     ⟨7980,3224,7008,84,908,2284846,139483325806403⟩,
@@ -74,8 +61,8 @@ theorem box15Slope15 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨8432,3486,7504,87,1034,2519370,189184739355838⟩,
     ⟨8340,3440,7440,86,956,2570732,181405639542625⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope16 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 16 j :=
+theorem box15Slope16 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 16 j :=
   slopeList_sound (ts:=[
     ⟨7532,2980,6537,79,897,2082312,103511848887081⟩,
     ⟨7924,3188,6934,83,1000,2217627,133573454440846⟩,
@@ -86,8 +73,8 @@ theorem box15Slope16 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨7512,3084,6676,77,890,2523298,117479575527465⟩,
     ⟨8340,3440,7440,86,956,2570732,181420804565905⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope17 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 17 j :=
+theorem box15Slope17 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 17 j :=
   slopeList_sound (ts:=[
     ⟨7532,2980,6537,79,897,2076210,103520451882511⟩,
     ⟨7924,3188,6934,83,1000,2223704,133586006215606⟩,
@@ -98,8 +85,8 @@ theorem box15Slope17 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨7512,3084,6676,77,890,2527122,117488816982638⟩,
     ⟨8390,3440,7477,86,986,2570732,183679177544553⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope18 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 18 j :=
+theorem box15Slope18 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 18 j :=
   slopeList_sound (ts:=[
     ⟨7532,2980,6537,79,897,2068920,103529091281611⟩,
     ⟨7924,3188,6934,83,1000,2171126,133598606183462⟩,
@@ -111,8 +98,8 @@ theorem box15Slope18 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨8100,3322,7199,83,974,2529765,158599209180079⟩,
     ⟨8390,3440,7477,86,986,2570732,183693660491458⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope19 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 19 j :=
+theorem box15Slope19 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 19 j :=
   slopeList_sound (ts:=[
     ⟨8389,3317,7267,87,1333,2063501,158923749779003⟩,
     ⟨7924,3188,6934,83,1000,2243800,133612106347918⟩,
@@ -124,8 +111,8 @@ theorem box15Slope19 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨8432,3486,7504,87,1034,2532586,189254646148808⟩,
     ⟨8390,3440,7477,86,986,2570732,183708294421268⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope20 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 20 j :=
+theorem box15Slope20 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 20 j :=
   slopeList_sound (ts:=[
     ⟨7532,2980,6537,79,897,2060531,103546420506801⟩,
     ⟨7924,3188,6934,83,1000,2170445,133626488550319⟩,
@@ -138,8 +125,8 @@ theorem box15Slope20 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨7670,3170,6826,79,960,2536679,129560791771116⟩,
     ⟨8390,3440,7477,86,986,2570732,183724540621903⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope21 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 21 j :=
+theorem box15Slope21 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 21 j :=
   slopeList_sound (ts:=[
     ⟨8389,3317,7267,87,1333,2038414,158972608043243⟩,
     ⟨8391,3378,7342,88,1196,2239931,168091559330398⟩,
@@ -152,8 +139,8 @@ theorem box15Slope21 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨8125,3323,7223,83,1003,2541421,160039809618784⟩,
     ⟨8300,3352,7381,84,971,2570732,170908122699481⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope22 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 22 j :=
+theorem box15Slope22 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 22 j :=
   slopeList_sound (ts:=[
     ⟨7532,2980,6537,79,897,2002229,103563836886447⟩,
     ⟨8391,3378,7342,88,1196,2206598,168115316067410⟩,
@@ -167,8 +154,8 @@ theorem box15Slope22 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨8451,3440,7509,86,1053,2543735,185703515894618⟩,
     ⟨8467,3437,7534,86,1094,2570732,186905013315215⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope23 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 23 j :=
+theorem box15Slope23 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 23 j :=
   slopeList_sound (ts:=[
     ⟨8389,3317,7267,87,1333,2116815,159021624424843⟩,
     ⟨8384,3384,7370,88,1360,2306350,170204821830298⟩,
@@ -181,8 +168,8 @@ theorem box15Slope23 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨8483,3438,7534,86,1149,2546362,187013957662546⟩,
     ⟨8467,3437,7534,86,1094,2570732,186924312443583⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope24 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 24 j :=
+theorem box15Slope24 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 24 j :=
   slopeList_sound (ts:=[
     ⟨8384,3384,7370,88,1360,2250392,170237858916586⟩,
     ⟨7954,3154,6992,82,1286,2348232,134239881778934⟩,
@@ -194,8 +181,8 @@ theorem box15Slope24 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨8572,3483,7615,87,1233,2547598,195982824363684⟩,
     ⟨8516,3487,7585,87,1239,2570732,194484868860509⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope25 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 25 j :=
+theorem box15Slope25 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 25 j :=
   slopeList_sound (ts:=[
     ⟨8484,3407,7458,88,1622,2334137,177498638649182⟩,
     ⟨7730,3148,6832,80,1457,2420089,127379926204840⟩,
@@ -205,8 +192,8 @@ theorem box15Slope25 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨8212,3323,7290,83,1299,2546755,163709307619632⟩,
     ⟨8597,3482,7645,87,1293,2570732,197788818257252⟩]) (by decide +kernel) hl hh
 
-theorem box15Slope26 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
-    Contact.SlopeSupply 132050 15 11 (Raw.millionBillion 135) 26 j :=
+theorem box15Slope26 (j : ℕ) (hl : 1980600 ≤ j) (hh : j ≤ 2570732) :
+    Contact.SlopeSupply 132040 15 11 (Raw.millionBillion 135) 26 j :=
   slopeList_sound (ts:=[
     ⟨7924,3188,6934,83,1000,2236370,133713414797620⟩,
     ⟨7730,3148,6832,80,1457,2391559,127412667217165⟩,
@@ -215,7 +202,7 @@ theorem box15Slope26 (j : ℕ) (hl : 1980750 ≤ j) (hh : j ≤ 2570732) :
     ⟨7650,3136,6798,78,1390,2539617,126198338880309⟩,
     ⟨8589,3485,7639,87,1384,2570732,197715005233012⟩]) (by decide +kernel) hl hh
 
-theorem box11_15 : Contact.GridCertificate 132050 15 11 (Raw.millionBillion 135) := by
+theorem box11_15 : Contact.GridCertificate 132040 15 11 (Raw.millionBillion 135) := by
   refine split_grid (l:=2570732) (ts:=[
     ⟨8099,3278,7205,82,2588928,155817131891228⟩,
     ⟨8097,3278,7208,82,2597891,155976458557459⟩,

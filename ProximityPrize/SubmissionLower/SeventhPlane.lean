@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.LinearGraph
 import ProximityPrize.SubmissionLower.Arc118
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.DoubleBand
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 section
 set_option maxHeartbeats 1200000
@@ -59,7 +58,7 @@ theorem arcCount_eq (ha : 2*p+r≤a) (hr : r≤p) :
 def fastCount (a w z p : ℕ) :=
   Clipped.massC a w z - removed w p (arcCount a w) 96
 
-theorem fastCount_eq (hp : 2*p≤w) (hk : 2*z+2≤p) (hw : w≤2*p+z) (hf : Clipped.Fits a w z) :
+theorem fastCount_eq (hp : 2*p≤w) (hk : (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4)) (hw : w≤2*p+z) (hf : Clipped.Fits a w z) :
     count a w z p=fastCount a w z p := by
   have he (p : ℕ) : count a w z p = agg a w z p faceCount := by
     simp [agg,faceCount,count]

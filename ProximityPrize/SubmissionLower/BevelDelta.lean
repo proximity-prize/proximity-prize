@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.BevelCount
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 section
 set_option maxHeartbeats 1200000

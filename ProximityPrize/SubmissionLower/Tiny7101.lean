@@ -9,10 +9,9 @@ import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.RingTheory.EuclideanDomain
 import Mathlib.Tactic.Linarith
 set_option linter.all false
-
+set_option Elab.async false
 /- The order-three pivot is shared by both interpolation problems. -/
 set_option linter.unusedSectionVars false
-set_option Elab.async false
 /- PivotCount71 -/
 section
 set_option autoImplicit false

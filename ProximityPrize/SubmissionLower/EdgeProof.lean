@@ -4,9 +4,7 @@ import ProximityPrize.SubmissionLower.EdgeGrid1
 import ProximityPrize.SubmissionLower.EdgeGrid2
 import ProximityPrize.SubmissionLower.EdgeTrial
 set_option linter.all false
-
 set_option Elab.async false
-
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
 noncomputable section
@@ -14,10 +12,10 @@ namespace Aster71.Contact
 open Tests Raw Biv
 theorem edge_options {b u : ℕ} (h : Edge b u) :
     Below b u (229+b) (98+u) (primary.price u) ∧
-    (GridCertificate 132050 b u (primary.price u) ∨
+    (GridCertificate 132040 b u (primary.price u) ∨
      (edgeTry.r ≤ b ∧ edgeTry.t ≤ u ∧ Ahead b u (primary.price u) edgeTry.z ∧
        millionBillion 135 + 229 + edgeTry.price (98-u) < target ∧
-       GridCertificate 132050 b u (millionBillion 135))) := by
+       GridCertificate 132040 b u (millionBillion 135))) := by
   obtain ⟨h₁,h₂,h₃,h₄,h₅⟩ := h
   interval_cases u
   · rw [show broad.limit 3 = 45 by decide +kernel] at h₄

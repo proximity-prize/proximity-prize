@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Slateord9_23
 import ProximityPrize.SubmissionLower.LinearComplete
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section QuadraticContact
@@ -85,7 +85,6 @@ end QuadraticContact
 
 section TripleReserve
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -123,7 +122,7 @@ theorem Trace.second_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H=6)
     (ht : Clipped.endWeight H=2)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) :
-    ∀ M, M≤7 → (M-1)*178363+2*(131071+D.natDegree) ≤
+    ∀ M, M≤7 → (M-1)*178353+2*(131071+D.natDegree) ≤
       (∑ i,(M-μ i)) + altitude (131071+D.natDegree) H := by
   intro M hM
   let F := pd 3 (pd 3 H)
@@ -154,7 +153,7 @@ theorem Trace.second_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hdeg := read_degree (P:=(fam.g z).map ρ) ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz)) F
   have hr := roots_bound (J:=J) (μ:=fun i => min (μ i) 7-1) (grid_inj ρ) hne
     (fun i hi => read_order (hs i hi) (second_drop (hp i).divides))
-  have hsum : (M-1)*178363 ≤ (∑ i∈J,(M-μ i)) + ∑ i∈J,(min (μ i) 7-1) := by
+  have hsum : (M-1)*178353 ≤ (∑ i∈J,(M-μ i)) + ∑ i∈J,(min (μ i) 7-1) := by
     rw [←hc,mul_comm (M-1),←smul_eq_mul,←sum_const,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by omega)
   have hfull := sum_le_univ_sum_of_nonneg (s:=J) (f:=fun i => M-μ i) (fun _ => Nat.zero_le _)

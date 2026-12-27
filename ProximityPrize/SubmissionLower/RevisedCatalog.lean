@@ -1,0 +1,916 @@
+import ProximityPrize.SubmissionLower.RevisedPool
+set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 18000
+set_option backward.isDefEq.respectTransparency false
+
+section
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Module Submodule Atlas71.Multi Koala73.Geometry Iris71.Dual
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Koala7014.Bezout4Cap (Cap4 Chamber4)
+variable {C J : Ideal R} {P : Phase} {b : K} {G : Decoders} {Γ t : Finset K}
+variable {k : Bool} {h d w : ℕ} {D : ℚ}
+section Curve
+variable {E : Type} [Field E] [Algebra Ω E] [Algebra (Generic 1) E]
+variable [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E] {f : R →ₐ[Ω] E}
+variable {E' : Type} [Field E'] [Algebra Ω E'] [Algebra (Generic 1) E']
+variable [IsScalarTower Ω (Generic 1) E'] {g : R →ₐ[Ω] E'}
+theorem Fibre.flat_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
+    (hz : On G b J Γ) (pk : Packet72 G b t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
+    (hn : lineN J < p7000) (hp : 1 ≤ d) (hD : (d:ℚ) ≤ D) (hw : 88024*(w:ℚ) ≤ 28896*D)
+    (hg : Fibre (projected k J) g) (hspan : lifted g d w = ⊤) :
+    reciprocal (P.L*D) * Γ.card ≤ D*lineH J := by
+  have h₀ := (Nat.cast_nonneg _).trans hD
+  let n := max d w
+  have hx : (n:ℚ) ≤ D := by
+    rw [show n = max d w from rfl,Nat.cast_max]
+    exact max_le hD (by linarith only [hw,h₀])
+  have hs : lifted g n w = ⊤ :=
+    top_unique (hspan.ge.trans (lifted_order (le_max_left _ _) le_rfl))
+  have hw' : 88024*((if k then w else 0:ℕ) : ℚ) ≤ 28896*D := by
+    split
+    · exact hw
+    simp only [Nat.cast_zero,mul_zero];positivity
+  apply le_trans _ (mixed_frame_line hd hx hw')
+  have hh : Chamber4 (flatCaps k n w) := flat_chamber k (le_max_right _ _)
+  exact hf.weighted72 hd hu hz pk ht hΓ hn hh (hp.trans (le_max_left _ _))
+    (ht.jet_lam hh.2.1 hx hw') (frame_good ..) (frame_value f (flatCaps k n w))
+    (hf.flat_span hg hs)
+end Curve
+theorem Reading.flat72 (q : Reading (projected k C) D) (hp : C.IsPrime) (hd : dim C = 2)
+    (hi : seedIdeal C = ⊥) (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
+    (hg : On G b C Γ) (pk : Packet72 G b t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
+    (hL : P.L ≤ 72936) (hu : 101/100*D ≤ 3252) :
+    (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D) := by
+  have hp' : (projected k C).IsPrime := hp.comap _
+  have hd' := projected_dimension hp hd hi k
+  have hi' := projected_seed hi k
+  have hH' := (projected_J hp hd hi k).trans hH
+  apply via_surface hp' hd' hi'
+  intro E₀ _ _ _ _ _ f₀ hf₀
+  obtain ⟨d,w,h₁,hD,hw,hz⟩ := q.basis E₀ f₀ hf₀
+  rw [show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]]
+  have h₀ := (Nat.cast_nonneg d).trans hD
+  apply sheet_span hd.le hL (by positivity) hu
+  apply graph_aggregate72 hp hd hi hn hg pk ht hΓ (reciprocal_nn _) _ le_rfl
+  · intro J hj hdJ hl hm hs hv hn' Γ' hsub hg'
+    apply via_line hj hdJ hs
+    intro E _ _ _ _ _ f hf
+    have hj' : (projected k J).IsPrime := hj.comap _
+    have hdJ' := projected_line hj hdJ hs k
+    have hs' := projected_varies hs k
+    apply via_line hj' hdJ' hs'
+    intro F _ _ _ _ _ g hgp
+    have hm' := projected_graph hm k
+    rw [hgp.vanish,pEquation,map_sub,map_pow,sub_eq_zero] at hm'
+    have hl' : projected k C ≤ projected k J := Ideal.comap_mono hl
+    obtain ⟨d',w',he,hD',hw',hz'⟩ := hf₀.padded (δ:=101/100) (Or.inl rfl) hp' hd' hi' hz hD hw hH' hgp hj' hdJ' hs' hl' hm'
+    exact (hf.flat_price72 hdJ.le hv hg' pk ht (hsub.trans hΓ) hn' (h₁.trans he) hD' hw' hgp hz').trans
+      (le_add_of_nonneg_right (mul_nonneg (reciprocal_nn _) (lineN_nn hdJ.le)))
+  have he : (1:ℚ) ≤ d := by exact_mod_cast h₁
+  have hv : reciprocal (P.L*(101/100*D)) ≤ 10/89 := min_le_left _ _
+  linarith only [hv,he,hD]
+end Iris71.Geo
+end
+end
+
+section
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 23000
+namespace Iris71.Plane
+variable {θ x y j t r z D f G : ℚ}
+
+/-- The degree bound is convex in the fee on [G/z,G]. Using both endpoints
+    avoids charging the maximum vertical and horizontal cost simultaneously. -/
+theorem envelope {m w : ℚ} (hm : 0 ≤ m) (hr : 0 < r) (hz : 0 < z)
+    (hf : 0 ≤ f) (hf' : f ≤ G) (hu : G ≤ z*f)
+    (hw : w ≤ m*f^2) (hj : j*r ≤ G)
+    (h₁ : m*G+1/r ≤ D) (h₂ : m*G/z+z/r ≤ D) : j+w ≤ D*f := by
+  have hg := hf.trans hf'
+  have ha : 0 ≤ G/z := div_nonneg hg hz.le
+  have hb : G/z ≤ f := (div_le_iff₀ hz).mpr (by rwa [mul_comm])
+  have hc : j ≤ G/r := (le_div_iff₀ hr).mpr hj
+  rcases le_total (m*(f+G)) D with h|h
+  · have h₃ : m*(G/z+f) ≤ D := by
+      apply le_trans _ h
+      exact mul_le_mul_of_nonneg_left (add_le_add hb hf') hm
+    have hg₀ := mul_le_mul_of_nonneg_right h₂ ha
+    rw [add_mul, show m*G/z*(G/z) = m*(G/z)^2 by ring,
+      show z/r*(G/z) = G/r by field_simp] at hg₀
+    linarith only [hg₀,mul_nonneg (sub_nonneg.mpr hb) (sub_nonneg.mpr h₃),hw,hc]
+  have hg₁ := mul_le_mul_of_nonneg_right h₁ hg
+  rw [add_mul,show 1/r*G = G/r by ring] at hg₁
+  linarith only [hg₁,mul_nonneg (sub_nonneg.mpr hf') (sub_nonneg.mpr h),hw,hc]
+theorem Slope.squareRoom (hθ : Slope θ) (hxy : y ≤ x) (hy : 1 ≤ y) (hr : 0 < r)
+    (ht : 0 ≤ t) (ht' : t+x ≤ area x y)
+    (hG : G = fee θ x y + θ*t/2)
+    (hj : j*r ≤ G)
+    (hz : 1 ≤ z) (hz' : θ*G ≤ 4*a θ*(z^2-z))
+    (h₁ : G ≤ D*a θ) (h₂ : 2 ≤ D*r) (h₃ : 1/(2*a θ)*G+1/r ≤ D)
+    (h₄ : 1/(2*a θ)*G/z+z/r ≤ D) :
+    Room θ x y j D := by
+  have hy₀ : 0 ≤ y := by linarith only [hy]
+  have hx := hy₀.trans hxy
+  have hf : 0 < fee θ x y := (show 0 < y by linarith only [hy]).trans_le (hθ.le_fee hxy)
+  have hf' : fee θ x y ≤ G := by linarith only [hG,mul_nonneg hθ.pos.le ht]
+  have hp := hf.trans_le hf'
+  have hd := hθ.horizontal hx hy₀ (hf'.trans h₁)
+  have hD := hx.trans hd
+  refine ⟨hd,hθ.vertical hxy hy₀ (hf'.trans h₁),?_,?_⟩
+  · have hgap : 4*a θ*(G-fee θ x y) ≤ θ*(fee θ x y)^2 := by
+      have ht₁ : t ≤ area x y := by linarith only [ht',hx]
+      rw [hG]
+      linarith only [mul_le_mul_of_nonneg_left (area_square θ x y) hθ.pos.le,
+        mul_le_mul_of_nonneg_left ht₁ (mul_nonneg hθ.pos.le hθ.ap.le)]
+    have hz₁ := hθ.ratio hf hf' hgap hz hz'
+    have hw : area x y ≤ 1/(2*a θ)*(fee θ x y)^2 := by
+      rw [div_mul_eq_mul_div,le_div_iff₀ (mul_pos (by norm_num) hθ.ap)]
+      linarith only [area_square θ x y]
+    have hu := envelope (div_nonneg (by norm_num) (mul_nonneg (by norm_num) hθ.ap.le))
+      hr (by linarith only [hz] : 0 < z) hf.le hf' hz₁ hw hj h₃ h₄
+    linarith only [hu,hx,hy₀]
+  · intro hsmall
+    have hx' : θ*x ≤ D*a θ := by
+      have hh := hf'.trans h₁
+      unfold fee at hh
+      linarith only [hh,mul_nonneg (sub_nonneg.mpr hθ.lt.le) hy₀]
+    have hj₁ : j ≤ D*G/2 := by
+      apply le_of_mul_le_mul_right _ hr
+      linarith only [hj,mul_le_mul_of_nonneg_right h₂ hp.le]
+    linarith only [hθ.central hsmall hx' hD,mul_le_mul_of_nonneg_left h₁ hD,hj₁,hx]
+end Iris71.Plane
+namespace Iris71.Certificate.Corridor.Auction
+open Iris71.Dual Iris71.Plane
+variable {P : Phase} {C : Iris71.Dual.Sheet} {G x y j t r z : ℚ} {e : Entry}
+theorem readInvariant (h : C.Reads P x y j)
+    (hxy : y ≤ x) (hy : 1 ≤ y) (hr : 0 < r) (ht : 0 ≤ t)
+    (ht' : t+x ≤ area x y) (hG : e.G = fee θ x y + θ*t/2)
+    (hj : j*r ≤ e.G) (hg : e.G ≤ G)
+    (hz : 1 ≤ z) (hz' : 1+val 119700000*G ≤ (2*z-1)^2) :
+    C.Span P (val 101000000*inverseDegree G r z) := by
+  have h₀ : 0 ≤ e.G := by
+    linarith only [hG,hy,slope.le_fee hxy,mul_nonneg θ_pos.le ht]
+  have h₁ := h₀.trans hg
+  have h₂ : 1+θ*e.G/a θ ≤ (2*z-1)^2 := by
+    apply le_trans _ hz'
+    have h₃ : θ/a θ ≤ val 119700000 := by norm_num [a,θ,val,unit,Certificate.rat]
+    rw [mul_comm θ, mul_div_assoc, mul_comm (val 119700000)]
+    exact add_le_add le_rfl (mul_le_mul hg h₃ (div_nonneg θ_pos.le slope.ap.le) h₁)
+  have hb : θ*e.G ≤ 4*a θ*(z^2-z) := by
+    have hb := (slope.ratio_sqrt (by linarith only [hz] : 1 ≤ 2*z-1) h₂).2
+    rwa [show (1+(2*z-1))/2=z by ring] at hb
+  have hc : 1/(2*a θ)*e.G ≤ val 182300000*G := by
+    apply mul_le_mul _ hg h₀ (val_nn _)
+    norm_num [val,unit,Certificate.rat,a,θ]
+  apply h
+  apply slope.squareRoom hxy hy hr ht ht' hG hj hz hb
+  · exact (hg.trans (jet_charge h₁)).trans (mul_le_mul_of_nonneg_right
+      ((le_max_left _ _).trans (le_max_left _ _)) slope.ap.le)
+  · exact (div_le_iff₀ hr).mp ((le_max_right _ _).trans (le_max_left _ _))
+  · exact (add_le_add hc (le_refl _)).trans ((le_max_left _ _).trans (le_max_right _ _))
+  exact (add_le_add (div_le_div_of_nonneg_right hc (by linarith only [hz] : 0 ≤ z)) (le_refl _)).trans
+    ((le_max_right _ _).trans (le_max_right _ _))
+end Iris71.Certificate.Corridor.Auction
+end
+
+section
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 22000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Module Submodule Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Dual
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical
+open Finset (univ sum_const card_univ)
+local instance : Infinite (Generic 2) := Infinite.of_injective _ (algebraMap Ω (Generic 2)).injective
+variable {C J Z₀ : Ideal R} {P : Phase} {b : K} {G : Decoders} {Γ t : Finset K}
+variable {F : R} {D : ℚ}
+structure Panel72 (C : Ideal R) (P : Phase) (G : Decoders) (b : K) (Γ : Finset K) : Prop where
+  prime : C.IsPrime
+  size : dim C = 2
+  seeds : seedIdeal C = ⊥
+  reverse : surfaceJ C ≤ 3490000
+  small : surfaceN C < p7000
+  samples : On G b C Γ
+  packet : ∃ t h, Packet72 G b t h ∧ Tuning72 P h ∧ Γ ⊆ t
+  weight : P.L ≤ 72936
+  baseline : (surfaceSheet C size.le Γ.card).Span P 3252
+theorem Panel72.flat (a : Panel72 C P G b Γ) {k : Bool} (qr : Reading (projected k C) D) :
+    (surfaceSheet C a.size.le Γ.card).Span P (val 101000000*D) := by
+  obtain ⟨t,h,pk,ht,hΓ⟩ := a.packet
+  rcases le_total (101/100*D) 3252 with hu|hu
+  · exact qr.flat72 a.prime a.size a.seeds a.reverse a.small a.samples pk ht hΓ a.weight hu
+  apply a.baseline.mono
+  rwa [show val 101000000 = 101/100 by norm_num [val,Certificate.rat,unit]]
+theorem Panel72.reads (a : Panel72 C P G b Γ) (hp : Prime F) (hF : F ∈ C)
+    (hw : MvPolynomial.degreeOf 2 F = 0) (hy : 0 < planeY F) :
+    (surfaceSheet C a.size.le Γ.card).Reads P (planeX F) (planeY F)
+      (surfaceN (projected true C)) := fun _ hr =>
+  a.flat (plane_reading a.seeds hp hF hw hy hr)
+theorem Panel72.scalar (a : Panel72 C P G b Γ) (hD : 1 ≤ D)
+    (hn : surfaceN (projected false C) ≤ D+1) :
+    (surfaceSheet C a.size.le Γ.card).Span P (val 101000000*D) :=
+  a.flat (reading_value hD hn)
+
+theorem WindowSurvey.surfaceCount {N : Net Ω (Fin 5)} {G C M : ℕ} {tab : Layers (val M)}
+    {E z r : ℚ} {axis : Bool} {P J : Ideal R} (ss : WindowSurvey N G C E tab)
+    (hp : Parent P axis) (hj : Surface J) (h₀ : 0 ≤ r) (ht : z+r ≤ age N C P)
+    (hu : age N C J ≤ z) (he : P ≤ J) :
+    surfaceN J * r ≤ multiplier axis E * degreeG P := by
+  let π := generic slots Ω
+  have hP := baseProjection.prime hp
+  have hdim : dim (P.map π) = 0+1 := baseProjection.dim_eq hp
+  have hp' := baseProjection.center hp
+  have hJ := generic_prime slots hj.prime (independent_slots hj.seeds)
+  have hd := generic_dimension slots hj.prime (independent_slots hj.seeds)
+  rw [hj.size,Fintype.card_fin] at hd
+  have hc : dim (J.map π) = 0 := by unfold π;omega
+  have ht' : z+r ≤ height N π (Atlas71.Physical.factor C) (P.map π) := by
+    change z+r ≤ height N baseProjection.π _ (baseProjection.image P)
+    rw [height,hp'];exact ht
+  have hu' : height N π (Atlas71.Physical.factor C) (J.map π) ≤ z := by
+    rw [height,show (J.map π).comap π = J from hJ.2]; exact hu
+  have q := ss.weights
+  have hx := q.two (restricted slots Ω) hJ.1 (by rw [hJ.2];exact hj.light)
+    (by rw [hJ.2,hj.size];decide) (r:=2) (n:=3) (by rw [hJ.2,hj.size];exact congrArg (·+2) hc) rfl
+  rw [hJ.2,hj.size,show 3-2=1 by decide,pow_one] at hx
+  obtain ⟨Q,hQ⟩ := hx
+  have hr := hQ (P.map π) hP (Ideal.map_mono he)
+    (by change dim ((baseProjection.image P).comap baseProjection.π) = _;rw [hp',hp.size,hdim]) (by omega)
+  change ∀ a, NormalFloor ((baseProjection.image P).comap baseProjection.π) N.w
+    (dim (P.map π)+2) a → (a:ℚ) ≤ Q.T.mass (dim (P.map π)) (P.map π) at hr
+  rw [hp',hdim] at hr
+  have hm := hr _ (q.floor hp)
+  have hG : (0:ℚ) < G := ss.scale.ratio.symm ▸ mul_pos ss.scale.large (Nat.cast_pos.mpr ss.scale.pos)
+  have hC := q.pos
+  have h := ss.base.clock.single (U:=univ (α:=Unit)) (L:=fun _ => J.map π) (q:=fun _ => surfaceN J)
+    (m:=C*C*G) (E:=baseBox) (n:=3) (padded_good ..) (padded_good ..)
+    hP hdim (by push_cast;positivity) (Pane.mass_positive ss.scale axis).le h₀ ht'
+    (fun _ _ _ _ _ => Subsingleton.elim ..) (fun _ _ => hc) (fun _ _ => ⟨Q,hm⟩)
+    (fun _ _ => hu') (fun _ _ => hj.degree_base.symm)
+  have h' := tuned_degree hp
+  rw [deg,show dim (P.map (generic slots Ω)) = 0+1 from hdim] at h'
+  apply count_cancel ss.scale
+  simpa only [sum_const,card_univ,Fintype.card_unit,one_smul,List.replicate_zero] using
+    h.trans_eq (congrArg (fun x : ℚ => x * ((C*C*G:ℕ):ℚ)) h')
+
+end Iris71.Geo
+end
+end
+section
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Module Submodule Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual
+open Iris71.Physical
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Koala7014.Bezout4Cap (Cap4 Chamber4)
+open Koala7014.RevisedJet22J (lamMode1 Kcost1)
+open MvPolynomial (aeval)
+variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E]
+variable {f : R →ₐ[Ω] E} {s : K} {G : Decoders} {Γ t : Finset K} {h d w : ℕ}
+variable {P : Phase} {D x : ℚ}
+variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
+theorem Fibre.slab_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
+    (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
+    (hn : lineN J < p7000) (hw : w ≤ d) (hp : 1 ≤ d)
+    (hx : ((9950+h:ℕ):ℚ)*d+122920*w ≤ x)
+    (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick (d,w,0,w))) q ∈
+      space (Generic 1) (jet f (pick (d,w,0,w))) (Quartz71.Census.Slice (d,w,0,w))) :
+    reciprocal x * Γ.card ≤ ((d:ℚ)-w)*mixed J [axisU]+w*mixed J [frame 1 1] := by
+  have hh : Chamber4 (d,w,0,w) := flat_chamber true hw
+  have hx' : (lamMode1 178353 (131071+h) (d,w,0,w):ℚ) ≤ max 18720360 x := by
+    apply (Koala7014.RevisedJet22J.lam_scale (s:=(d,w,0,w)) hw ht.low ht.high).trans
+    apply max_le_max le_rfl
+    simpa only [Nat.cast_add,Nat.cast_ofNat] using hx
+  have h₁ := hf.weighted72 hd hu hz p ht hΓ hn hh hp hx' (slab_good d w 0 0) (slab_value_mem f d w) hspan
+  rw [slab_mixed (l:=[]) (by simp [ProperList]) hd hw] at h₁
+  simpa only [Nat.cast_zero,zero_mul,add_zero] using h₁
+theorem Fibre.value_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
+    (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
+    (hn : lineN J < p7000) (hd' : 1 ≤ d)
+    (hx : ((9950+h:ℕ):ℚ)*d ≤ x)
+    (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ d+1) :
+    reciprocal x * Γ.card ≤ d*mixed J [axisU] := by
+  have hy : jet f (pick (d,0,0,0)) = ![f (MvPolynomial.X 0),0,0] := by simp [jet,pick]
+  have hh := hf.slab_weighted72 hd hu hz p ht hΓ hn (Nat.zero_le _) hd'
+    (x:=x) (by simpa using hx) (by rw [hy];exact scalar_caps hs)
+  simpa only [Nat.cast_zero,zero_mul,add_zero,sub_zero] using hh
+theorem scalar_line72 (hp : J.IsPrime) (hd : dim J = 1) (hs : Nonconstant J 3)
+    (hu : Nonconstant J 0) (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
+    (hn : lineN J < p7000) (hD : lineN J ≤ D) :
+    reciprocal (P.L*D)*Γ.card ≤ D*lineH J := by
+  have h₀ := (lineN_pos hp hd hs).trans hD
+  have h₁ : 1 ≤ ⌊D⌋₊ := Nat.le_floor (by simpa using h₀)
+  have h₂ := Nat.floor_le (by linarith only [h₀] : 0 ≤ D)
+  apply via_line hp hd hs
+  intro E _ _ _ _ _ f hf
+  have hx : ((9950+h:ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D := by
+    have h₃ : 9950+h ≤ P.L := by have := ht.jet;omega
+    exact mul_le_mul (Nat.cast_le.mpr h₃) h₂ (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  rw [hf.degree] at hD
+  have h₄ := Nat.le_floor hD
+  have hh := hf.value_weighted72 hd.le hu hz p ht hΓ hn h₁ hx
+    ((minpoly.natDegree_le _).trans (h₄.trans (Nat.le_succ _)))
+  exact hh.trans (mul_le_mul h₂ (value_le hd.le)
+    (mixed_nonneg (l:=[axisU]) (by simpa [ProperList] using axisU_good) hd.le)
+    (by linarith only [h₀]))
+end Iris71.Geo
+end
+end
+
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+namespace Iris71.Dual
+open Plane Census
+variable {x g h a₁ b H n N j : ℚ} {P : Phase}
+theorem away_cost72 (hg : 1 ≤ g) (hu : awayDegree g ≤ 3252) (hh : g/2 ≤ h)
+    (ha : a₁ ≤ 1000000) (hb : 2*a θ*b ≤ 4*Certificate.Corridor.Auction.Lines.B*h) (hH : 0 ≤ H) (hn : 0 ≤ n)
+    (hx : 0 ≤ x) (hd : x*awayDegree g ≤ reciprocal (P.L*awayDegree g)) (ht : x*(8*h) ≤ 1)
+    (hc : N ≤ (g+1)/θ*H+(p*b+a₁)*n) :
+    x*N ≤ awayRate x*H+(p*Certificate.Corridor.Auction.Lines.B+x)*n := by
+  have h₁ : p*b+a₁ ≤ 8*h*p*Certificate.Corridor.Auction.Lines.B := by
+    norm_num [a,θ,Certificate.Corridor.Auction.Lines.B,p] at hb ⊢
+    linarith only [hg,hh,hb,ha]
+  have h₂ : x*(p*b+a₁) ≤ p*Certificate.Corridor.Auction.Lines.B+x := by
+    linarith only [hx,mul_le_mul_of_nonneg_left h₁ hx,
+      mul_le_mul_of_nonneg_right ht (mul_nonneg p_pos.le Certificate.Corridor.Auction.Sheets.B_pos.le)]
+  linarith only [mul_le_mul_of_nonneg_left hc hx,
+    mul_le_mul_of_nonneg_right (away_slope hg hu hx hd) hH,mul_le_mul_of_nonneg_right h₂ hn]
+end Iris71.Dual
+end
+end
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Module Submodule Atlas71.Multi Koala73.Geometry Iris71.Dual Iris71.Census
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+variable {Z₀ C : Ideal R} {F Q N D : R} {d a b : ℕ} {P : Phase}
+variable {s : K} {G : Decoders} {Γ : Finset K} {z : Entry} {x : ℚ}
+theorem Panel72.away (c : Panel72 C P G s Γ) (q : PlaneLaw Z₀ F d)
+    (hd : dim Z₀ = 3) (hg : degreeG Z₀ ≤ z.G) (hh : z.G/2 ≤ z.H)
+    (u : PolarData Q N D (planeX F) (planeY F) a b) (hn : Q ∉ C)
+    (hQ : ∀ v ∈ Γ, MvPolynomial.aeval (point G s v) Q = 0)
+    (ha : (a:ℚ) ≤ 1000000) (hb : 2*Plane.a θ*b ≤ 4*Certificate.Corridor.Auction.Lines.B*z.H)
+    (hc : 57/10000*surfaceN C ≤ z.G) :
+    Certificate.Corridor.Auction.Sheets.Card.PlaneCharge (surfaceSheet C c.size.le Γ.card) P (val 101000000*(z.G/θ)) z.H := by
+  have h₁ := (q.one_le hd u.vertical).trans hg
+  rcases le_total (awayDegree z.G) 3252 with hD|hD
+  · obtain ⟨t,h,pk,ht,hΓ⟩ := c.packet
+    intro x hx h₀ h₂
+    have hy := away_low (P:=P) h₁ hx h₀
+    have hz := mul_nonneg p_pos.le Certificate.Corridor.Auction.Sheets.B_pos.le
+    have hu := graph_aggregate72 c.prime c.size c.seeds c.small c.samples pk ht hΓ hx hy
+      (show x ≤ p*Certificate.Corridor.Auction.Lines.B+x from le_add_of_nonneg_left hz)
+    have ht' : x*Γ.card ≤ awayRate x*(p7000*surfaceH C+surfaceJ C)+(p*Certificate.Corridor.Auction.Lines.B+x)*surfaceN C := by
+      apply hu
+      intro J hj hdJ hl he hs hv hn' Γ' hsub hg'
+      by_cases hm : Q ∈ J
+      · have ha₀ := q.accident hd hg u c.prime c.size hn hj hdJ hl hs he hm
+        have hcost := scalar_line72 hj hdJ hs hv hg' pk ht (hsub.trans hΓ) hn'
+          (away_accident h₁ ha (surfaceN_nn c.size.le) hc c.reverse ha₀)
+        exact (away_scalar h₁ hD c.weight (lineH_nn hdJ.le) (Nat.cast_nonneg _) hx h₀ hcost).trans
+          (le_add_of_nonneg_right (mul_nonneg (add_nonneg hz hx) (lineN_nn hdJ.le)))
+      exact away_cost72 h₁ hD hh ha hb (lineH_nn hdJ.le) (lineN_nn hdJ.le) hx h₀ h₂
+        (q.away hd hg u hj hdJ hs he hm hg' (fun v hv => hQ v (hsub hv)))
+    apply sheet_after c.size.le hx (mul_nonneg p_pos.le (Certificate.Corridor.Auction.Sheets.mass_nn (surfaceSheet C c.size.le Γ.card)))
+    rw [p_eq] at ht'
+    change _ ≤ p*(surfaceH C+Certificate.Corridor.Auction.Lines.B*surfaceN C)+x*(surfaceN C+800000*surfaceJ C)
+    have h₃ : awayRate x ≤ 1 := min_le_left _ _
+    have h₄ : awayRate x ≤ 800000*x := min_le_right _ _
+    linarith only [ht',mul_le_mul_of_nonneg_right h₃ (mul_nonneg p_pos.le (surfaceH_nn c.size.le)),
+      mul_le_mul_of_nonneg_right h₄ (surfaceJ_nn c.size.le)]
+  exact Certificate.Corridor.Auction.Sheets.charge (c.baseline.mono hD) (lt_of_lt_of_le (by norm_num) (away_one h₁))
+end Iris71.Geo
+end
+end
+
+noncomputable section
+namespace Iris71.Geo
+open Module Submodule Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Dual
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Plane
+set_option maxHeartbeats 3100000
+set_option maxRecDepth 21000
+set_option backward.isDefEq.respectTransparency false
+variable {Z₀ C : Ideal R} {F Q N D : R} {d a b : ℕ} {P : Phase}
+variable {s : K} {G : Decoders} {Γ : Finset K} {z : Entry}
+theorem Panel72.on_low (c : Panel72 C P G s Γ) (q : PlaneLaw Z₀ F d) (hp : Z₀.IsPrime)
+    (hd : dim Z₀ = 3) (hi : seedIdeal Z₀ = ⊥) (hle : Z₀ ≤ C)
+    (u : PolarData Q N D (planeX F) (planeY F) a b) (hn : Q ∉ Z₀) (hm : Q ∈ C)
+    (hg : degreeG Z₀ ≤ z.G) (hy : planeY F = 1) (hx : planeX F ≤ 6) :
+    ∀ g ≥ z.G, (surfaceSheet C c.size.le Γ.card).Span P (val 101000000*lowDegree g) := by
+  have hj := projected_N c.prime c.size c.seeds false
+  have hh := q.proper hp hd hi u hn c.prime c.size hle hm hj
+  have hG := (q.exactG hd).ge.trans hg
+  rw [hy,Nat.cast_one] at hh hG
+  have h₁ : 1 ≤ surfaceN (projected false C) := by
+    apply via_surface (show (projected false C).IsPrime from c.prime.comap _)
+      (projected_dimension c.prime c.size c.seeds false) (projected_seed c.seeds false)
+    intro E _ _ _ _ _ f hf
+    rw [hf.degree]
+    exact_mod_cast (finrank_pos (R:=Generic 2) (M:=E))
+  intro g hg'
+  have h₀ : 0 ≤ g := by have ha := q.one_le hd u.vertical; linarith only [ha,hg,hg']
+  have hi' := hh.low_degree slope (by exact_mod_cast hx) (hG.trans hg')
+  exact (c.scalar h₁ (le_add_of_nonneg_right zero_le_one)).mono
+    (mul_le_mul_of_nonneg_left (hi'.trans (low_charge h₀)) (val_nn _))
+end Iris71.Geo
+end
+noncomputable section
+namespace Iris71.Certificate.Corridor.Auction
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Iris71.Geo
+open scoped Classical
+set_option maxHeartbeats 3300000
+set_option maxRecDepth 21000
+set_option backward.isDefEq.respectTransparency false
+variable {M G C f h height : ℕ} {N : Net Ω (Fin 5)} {L : Layers (value M)}
+variable {laneNo : ℕ} {i j : Bin} {p : QuotePanel} {base : Scheme}
+variable {J : Ideal R} {τ E r : ℚ} {g : Decoders} {w : K} {t Γ : Finset K}
+variable {e : Dual.Entry} {c : Children N C i j}
+
+theorem Batch.panel (u : Batch c g w t E e) (s : Selection N G C E L f (Settlement.lane laneNo) i j)
+    (ok : Qualified p E height) (hh : h ≤ height) (lo : 970 ≤ h) (hi : h ≤ 5460)
+    (pk : Packet72 g w t h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
+    (hj : J ∈ u.nodes) (hd : c.dim J = 1) (ht : value 900000 < e.t) :
+    Panel72 J p.sheet.law.phase g w (u.fibre J) := by
+  have h₀ := c.valid J (u.some hj)
+  rw [hd] at h₀
+  have hp : Surface J := (h₀.resolve_left (by simp)).2
+  obtain ⟨hf,hm,h₁,h₂,h₃⟩ := ok
+  have tune : Tuning72 p.sheet.law.phase h := ⟨lo,hi,by omega,by omega,by omega⟩
+  have frame := Sheets.frame hf
+  have he := fit.1.symm.trans_le hm
+  have hz := u.time J hj
+  obtain ⟨hH,hn⟩ := Sheets.sizes s c (u.some hj) hd hp he frame.slope ht hz
+  have cart := Sheets.cartesian s c (u.some hj) hd hp he hM ht hz pk tune frame (u.subset J hj) (u.onCurve J hj)
+  refine ⟨hp.prime,hp.size,hp.seeds,hH,hn,u.onCurve J hj,⟨t,h,pk,tune,u.subset J hj⟩,frame.bound,?_⟩
+  apply cart.1.mono
+  rw [show Dual.val 101000000 = 101/100 by norm_num [Dual.val,rat,Dual.unit]]
+  exact cartesian_size72 frame.slope ht
+
+end Iris71.Certificate.Corridor.Auction
+end
+noncomputable section
+namespace Iris71.Certificate.Corridor.Auction
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Iris71.Geo
+open scoped Classical
+set_option maxHeartbeats 3300000
+set_option maxRecDepth 21000
+set_option backward.isDefEq.respectTransparency false
+variable {M G C f h height : ℕ} {N : Net Ω (Fin 5)} {L : Layers (value M)}
+variable {laneNo : ℕ} {i j : Bin} {p : QuotePanel} {base : Scheme}
+variable {J : Ideal R} {τ E r : ℚ} {g : Decoders} {w : K} {t Γ : Finset K}
+variable {e : Dual.Entry} {c : Children N C i j}
+
+structure Screen (u : Batch c g w t E e) (p : QuotePanel) : Prop where
+  service : Service g w t N C i j E p
+  frame : Sheets.Frame p.sheet.law.phase E
+  panel : ∀ J ∈ u.nodes, c.dim J = 1 → value 900000 < e.t →
+    Panel72 J p.sheet.law.phase g w (u.fibre J)
+  positive : 0 < e.G
+  half : e.G/2 ≤ e.H
+
+theorem Screen.project {u : Batch c g w t E e} (a : Screen u p)
+    (d : ℚ → ℚ) (hd : ∀ r, OpenAt e r → 0 < d r)
+    (read : ∀ J ∈ u.nodes, c.dim J = 1 → ∀ r, OpenAt e r →
+      ∀ π : Panel72 J p.sheet.law.phase g w (u.fibre J),
+      Sheets.Card.PlaneCharge (surfaceSheet J π.size.le (u.fibre J).card)
+        p.sheet.law.phase (value 101000000*d r) e.H) :
+    p.sheet.law.Projected e d := by
+  intro cap hc
+  apply u.paid a.service
+  intro J hj hd' r hr
+  have π := a.panel J hj hd' hr.1
+  have hx : 0 < e.H := (div_pos a.positive (by norm_num : (0:ℚ) < 2)).trans_le a.half
+  have hu : Sheets.Card.PlaneCharge (surfaceSheet J π.size.le (u.fibre J).card)
+      p.sheet.law.phase (value 101000000*d r) cap := by
+    intro x hn hq hb
+    exact read J hj hd' r hr π x hn hq ((mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left hc (by norm_num : (0:ℚ) ≤ 8)) hn).trans hb)
+  have hq := Sheets.Card.PlaneCharge.bound hu a.frame hr
+    (mul_pos (Dual.val_pos (by decide)) (hd r hr)) (hx.trans_le hc)
+  unfold Sheets.Card.q at hq
+  unfold Children.samples Children.loss Children.pay
+  rw [hd',if_pos rfl,u.time J hj]
+  change _ ≤ (e.t-value 215000)*((surfaceH J+Lines.B*surfaceN J)/Sheets.norm E)
+  rw [←mul_div_assoc]
+  exact hq
+
+theorem Screen.span {u : Batch c g w t E e} (a : Screen u p)
+    (d : ℚ → ℚ) (hd : ∀ r, OpenAt e r → 0 < d r)
+    (read : ∀ J ∈ u.nodes, c.dim J = 1 → ∀ r, OpenAt e r →
+      ∀ π : Panel72 J p.sheet.law.phase g w (u.fibre J),
+        (surfaceSheet J π.size.le (u.fibre J).card).Span p.sheet.law.phase (value 101000000*d r)) :
+    p.sheet.law.Projected e d := by
+  apply a.project d hd
+  intro J hj h r hr π
+  exact Sheets.charge (read J hj h r hr π) (mul_pos (Dual.val_pos (by decide)) (hd r hr))
+
+structure Incident (u : Batch c g w t E e) (N : Net Ω (Fin 5)) (G C M : ℕ)
+    (P : Ideal R) (L : Layers (value M)) : Prop where
+  survey : WindowSurvey N G C E L
+  parent : Parent P false
+  pos : 0 < e.G
+  degree : degreeG P = e.G
+  through : ∀ J ∈ u.nodes, P ≤ J
+  reaches : ∀ r, OpenAt e r → value 215000+r ≤ age N C P
+variable {u : Batch c g w t E e} {P : Ideal R} {F Q U D : R} {d a b : ℕ}
+
+theorem Incident.bound (v : Incident u N G C M P L) (hj : J ∈ u.nodes) (hd : c.dim J = 1)
+    (hr : OpenAt e r) : surfaceN J*r ≤ e.G := by
+  have h := c.valid J (u.some hj)
+  rw [hd] at h
+  have hs : Surface J := (h.resolve_left (by simp)).2
+  have hu := (c.later J (u.some hj)).1
+  rw [hd] at hu
+  exact (v.survey.surfaceCount v.parent hs hr.2.1.le (v.reaches r hr) hu (v.through J hj)).trans_eq
+    ((one_mul _).trans v.degree)
+
+def FixedGraph (P : Ideal R) : Prop :=
+  ∃ (F Q U D : R) (d a b : ℕ), PlaneLaw P F d ∧
+    PolarData Q U D (planeX F) (planeY F) a b ∧ Q ∈ P ∧ D ∉ P
+
+theorem Incident.large (v : Incident u N G C M P L) (s : Screen u p)
+    (fg : FixedGraph P) : p.sheet.law.Large e := by
+  obtain ⟨F,Q,U,D,d,a,b,q,hp,hz,hn⟩ := fg
+  have ht := q.invariant_price v.parent.prime v.parent.size v.parent.seeds hp hz hn
+  have hG := v.degree.symm.trans (q.exactG v.parent.size)
+  rw [q.degree_one v.parent.prime v.parent.size hp hz hn,Nat.cast_one,one_mul] at ht
+  rw [Plane.curveFee,q.degree_one v.parent.prime v.parent.size hp hz hn,Nat.cast_one,one_mul] at hG
+  intro x hx z hz' hz''
+  apply s.span
+  · intro r _
+    exact (Dual.jetDegree_pos (v.pos.trans_le hx)).trans_le ((le_max_left _ _).trans (le_max_left _ _))
+  intro J hj h r hr π
+  have r₀ := π.reads q.prime (v.through J hj q.mem) q.free hp.vertical
+  have h₁ := (mul_le_mul_of_nonneg_right (projected_N π.prime π.size π.seeds true) hr.2.1.le).trans
+    (v.bound hj h hr)
+  exact readInvariant r₀ (by exact_mod_cast q.xy) (by exact_mod_cast hp.vertical) hr.2.1
+    (jetExcess_nn v.parent.size) (by linarith only [ht]) hG h₁ hx hz' hz''
+
+end Iris71.Certificate.Corridor.Auction
+end
+noncomputable section
+namespace Iris71.Certificate.Corridor.Auction
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Iris71.Geo Iris71.Geo.Flow Iris71.Dual
+open scoped Classical
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 21000
+set_option backward.isDefEq.respectTransparency false
+variable {M G C f h height : ℕ} {N : Net Ω (Fin 5)} {L : Layers (value M)}
+variable {laneNo : ℕ} {i j : Bin} {p : QuotePanel} {base : Scheme}
+variable {J : Ideal R} {τ E r : ℚ} {g : Decoders} {w : K} {t Γ : Finset K}
+variable {e : Dual.Entry} {c : Children N C i j}
+variable {u : Batch c g w t E e} {P : Ideal R} {F Q U D : R} {d a b : ℕ}
+
+structure Widths (P : Ideal R) (e : Entry) : Prop where
+  view : dim (planeIdeal P) = 3
+  first : degreeI P ≤ 4*Lines.B*e.H
+  second : degreeJ P ≤ 4*Lines.A*e.J
+  reverse : e.J ≤ 1500
+
+theorem Incident.narrow (v : Incident u N G C M P L) (r : Widths P e) (q : PlaneLaw P F d) :
+    (planeA F : ℚ) ≤ 1000000 ∧ 2*Plane.a θ*planeB F ≤ 4*Lines.B*e.H := by
+  have hd : (1:ℚ) ≤ d := by exact_mod_cast q.pos
+  have hp : 0 < 2*θ-θ^2 := by norm_num [θ]
+  constructor
+  · have ht := (q.lowerJ v.parent.prime v.parent.size r.view).trans r.second
+    have h₂ := mul_le_mul_of_nonneg_left r.reverse (show 0 ≤ 4*Lines.A by norm_num [Lines.A])
+    have h₃ := mul_le_mul_of_nonneg_left
+      (le_mul_of_one_le_left (Nat.cast_nonneg (planeA F)) hd) hp.le
+    have h₄ := (h₃.trans ht).trans h₂
+    norm_num [θ,Lines.A] at h₄
+    linarith only [h₄]
+  rw [show 2*Plane.a θ = 2*θ-θ^2 by unfold Plane.a; ring]
+  exact (mul_le_mul_of_nonneg_left
+    (le_mul_of_one_le_left (Nat.cast_nonneg (planeB F)) hd) hp.le).trans
+    ((q.lowerI v.parent.prime v.parent.size r.view).trans r.first)
+
+theorem Incident.outside (v : Incident u N G C M P L) (s : Screen u p)
+    (hw : Widths P e) (q : PlaneLaw P F d) (a : Flow.Probe P F Q U D)
+    (hj : J ∈ u.nodes) (hd : c.dim J = 1) (hr : OpenAt e r)
+    (π : Panel72 J p.sheet.law.phase g w (u.fibre J)) (hn : Q ∉ J) :
+    Sheets.Card.PlaneCharge (surfaceSheet J π.size.le (u.fibre J).card)
+      p.sheet.law.phase (value 101000000*(e.G/θ)) e.H := by
+  obtain ⟨ha,hb⟩ := v.narrow hw q
+  apply π.away q v.parent.size v.degree.le s.half a.polar hn _ ha hb
+  · rw [mul_comm]
+    apply v.bound hj hd
+    refine ⟨hr.1,by norm_num,?_⟩
+    have h₁ := hr.1
+    norm_num [Dual.val,unit,rat] at h₁ ⊢
+    linarith only [h₁]
+  intro z hz
+  exact a.eval q.free _ _ _ (π.samples z hz _ (v.through J hj q.mem))
+
+theorem Sheets.Card.PlaneCharge.widen {B : Sheets.Card} {φ : Phase} {x y z : ℚ}
+    (h : Sheets.Card.PlaneCharge B φ x z) (hd : x ≤ y) :
+    Sheets.Card.PlaneCharge B φ y z := by
+  intro a ha hh ht
+  exact h a ha ((mul_le_mul_of_nonneg_left hd ha).trans
+    (hh.trans (reciprocal_anti (mul_le_mul_of_nonneg_left hd (Nat.cast_nonneg _))))) ht
+
+theorem Incident.low (v : Incident u N G C M P L) (s : Screen u p)
+    (hw : Widths P e) (q : PlaneLaw P F d) (a : Flow.Probe P F Q U D) (hn : Q ∉ P)
+    (hy : planeY F = 1) (hx : planeX F ≤ 6) :
+    ∀ x ≥ e.G, p.sheet.law.Projected e (fun _ => lowDegree x) := by
+  intro x hg
+  apply s.project _ (fun _ _ => lowDegree_pos _)
+  intro J hj hd r hr π
+  by_cases hm : Q ∈ J
+  · have h₀ := π.on_low q v.parent.prime v.parent.size v.parent.seeds
+      (v.through J hj) a.polar hn hm v.degree.le hy hx x hg
+    exact Sheets.charge h₀ (mul_pos (val_pos (by decide)) (lowDegree_pos _))
+  apply Sheets.Card.PlaneCharge.widen (v.outside s hw q a hj hd hr π hm)
+  apply mul_le_mul_of_nonneg_left _ (val_nn _)
+  exact (div_le_div_of_nonneg_right (by linarith only [v.pos,hg] : e.G ≤ 2*x) θ_pos.le).trans
+    (low_charge (v.pos.le.trans hg))
+
+theorem Incident.high (v : Incident u N G C M P L) (s : Screen u p)
+    (hw : Widths P e) (q : PlaneLaw P F d) (a : Flow.Probe P F Q U D) (hn : Q ∉ P)
+    (hb : 2 ≤ planeY F ∨ 4 ≤ planeX F) :
+    ∀ x ≥ e.G, p.sheet.law.Projected e (fun _ => jetDegree x) := by
+  intro x hg
+  have hp := jetDegree_pos (v.pos.trans_le hg)
+  apply s.project _ (fun _ _ => hp)
+  intro J hj hd r hr π
+  by_cases hm : Q ∈ J
+  · have he := q.proper v.parent.prime v.parent.size v.parent.seeds a.polar hn π.prime π.size
+      (v.through J hj) hm (projected_N π.prime π.size π.seeds true)
+    have h₀ := π.reads q.prime (v.through J hj q.mem) q.free a.polar.vertical
+    exact Sheets.charge (h₀.proper he (by exact_mod_cast hb)
+      ((q.exactG v.parent.size).ge.trans (v.degree.le.trans hg)))
+      (mul_pos (val_pos (by decide)) hp)
+  apply Sheets.Card.PlaneCharge.widen (v.outside s hw q a hj hd hr π hm)
+  apply mul_le_mul_of_nonneg_left _ (val_nn _)
+  apply (div_le_iff₀ θ_pos).mpr
+  exact (hg.trans (jet_charge (v.pos.le.trans hg))).trans
+    (mul_le_mul_of_nonneg_left slope.a_le hp.le)
+
+end Iris71.Certificate.Corridor.Auction
+end
+noncomputable section
+namespace Iris71.Certificate.Corridor.Auction
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Iris71.Geo Iris71.Geo.Flow Iris71.Dual
+open scoped Classical
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 21000
+set_option backward.isDefEq.respectTransparency false
+variable {M G C f h height : ℕ} {N : Net Ω (Fin 5)} {L : Layers (value M)}
+variable {laneNo : ℕ} {i j : Bin} {p : QuotePanel} {base : Scheme}
+variable {J : Ideal R} {τ E r : ℚ} {g : Decoders} {w : K} {t Γ : Finset K}
+variable {e : Dual.Entry} {c : Children N C i j}
+variable {u : Batch c g w t E e} {P : Ideal R} {F Q U D : R} {d a b : ℕ}
+
+theorem Incident.flatValue (v : Incident u N G C M P L) (s : Screen u p)
+    (q : PlaneLaw P F d) (hy : planeY F = 0) (he : 1 ≤ e.G) :
+    ∀ x ≥ e.G, p.sheet.law.Projected e (fun _ => jetDegree x) := by
+  have hx := (q.fee_le v.parent.size).trans v.degree.le
+  rw [Plane.fee,hy,Nat.cast_zero,mul_zero,add_zero] at hx
+  have h₁ : (planeX F:ℚ) ≤ e.G/θ := (le_div_iff₀ θ_pos).mpr (by rwa [mul_comm])
+  have h₂ : 1 ≤ e.G/θ := (le_div_iff₀ θ_pos).mpr (by unfold θ;linarith only [he])
+  intro x hg
+  have hp := jetDegree_pos (v.pos.trans_le hg)
+  apply s.span _ (fun _ _ => hp)
+  intro J hj hd r hr π
+  have hn := scalar_small π.prime π.size π.seeds q.prime (v.through J hj q.mem) q.free hy
+  apply (π.scalar h₂ (hn.trans (h₁.trans (le_add_of_nonneg_right zero_le_one)))).mono
+  apply mul_le_mul_of_nonneg_left _ (val_nn _)
+  apply (div_le_iff₀ θ_pos).mpr
+  exact (hg.trans (jet_charge (v.pos.le.trans hg))).trans
+    (mul_le_mul_of_nonneg_left slope.a_le hp.le)
+
+theorem Incident.polar (v : Incident u N G C M P L)
+    (hw : Widths P e) (q : PlaneLaw P F d) (hn : ¬ FixedGraph P) (hy : 0 < planeY F)
+    (half : e.G/2 ≤ e.J) : ∃ Q U D, Flow.Probe P F Q U D ∧ Q ∉ P := by
+  have hq : (planeY F:ℚ) ≤ e.G :=
+    (slope.le_fee (by exact_mod_cast q.xy)).trans ((q.fee_le v.parent.size).trans v.degree.le)
+  have hl : (planeY F:ℚ) < p7000 := by
+    apply lt_of_le_of_lt hq
+    norm_num [p7000]
+    linarith only [hq,half,hw.reverse]
+  obtain ⟨Q,U,D,a⟩ := Flow.probe q hy (by exact_mod_cast hl)
+  exact ⟨Q,U,D,a,fun hz => hn ⟨F,Q,U,D,d,_,_,q,a.polar,hz,a.regular hz⟩⟩
+
+structure CurveCase (p : Tariff) (e : Entry) (P : Ideal R) (k : ℕ) : Prop where
+  ordinary : isAxis P = false
+  view : dim (planeIdeal P) = 3
+  first : 9 ≤ k
+  last : k ≤ 14
+  kind : e.family = face k
+  minDegree : Dual.val 15000000 ≤ e.G
+  low : k ≤ 11 → ∀ x ≥ e.G, e.G/2 + p.tax.lowRate x * e.N ≤ e.H
+  cheap : k = 9 → e.N ≤ Dual.val 417619641
+  plane : k = 12 → ∀ x ≥ e.G, e.G/2 + p.tax.highRate x * e.N ≤ e.H
+  graph : k = 13 → 0 < p.tax.g₁ ∧
+    ∀ x ≥ e.G, ∀ z ≥ e.H-e.G/2, e.G/2 + (1 / p.tax.graphCost x z) * e.N ≤ e.H
+  dormant : k = 14 → p.Sleeping e
+  minor : k ≤ 11 → ∃ F d, PlaneLaw P F d ∧ ParentProbe P F ∧ planeY F = 1 ∧ planeX F ≤ 6
+  major : k = 12 → ∃ F d, PlaneLaw P F d ∧ ((planeY F = 0 ∧ 1 ≤ e.G) ∨
+    (ParentProbe P F ∧ 0 < planeY F ∧ (2 ≤ planeY F ∨ 4 ≤ planeX F)))
+  fixed : 13 ≤ k → FixedGraph P
+
+theorem CurveCase.profile {k : ℕ} (b : CurveCase p.sheet.law e P k)
+    (v : Incident u N G C M P L) (s : Screen u p) (hw : Widths P e)
+    (half : e.G/2 ≤ e.J) : Profile p.sheet.law e k := by
+  refine ⟨b.first,b.last,b.kind,b.minDegree,b.low,b.cheap,b.plane,b.graph,b.dormant,?_,?_,?_⟩
+  · intro hk
+    obtain ⟨F,d,q,hn,hy,hx⟩ := b.minor hk
+    obtain ⟨Q,U,D,a,ha⟩ := hn (by omega)
+    exact v.low s hw q a ha hy hx
+  · intro hk
+    obtain ⟨F,d,q,⟨hy,hh⟩|⟨hn,hy,hb⟩⟩ := b.major hk
+    · exact v.flatValue s q hy hh
+    obtain ⟨Q,U,D,a,ha⟩ := hn hy
+    exact v.high s hw q a ha hb
+  exact fun hk => v.large s (b.fixed hk)
+
+inductive ParentCase (p : QuotePanel) (e : Dual.Entry) (P : Ideal R) : Prop where
+  | small (hs : Small p.sheet.law.phase e)
+  | curve {k : ℕ} (hp : CurveCase p.sheet.law e P k)
+  | axis {k x : ℕ} (hk : 4 ≤ k) (hu : k ≤ 7)
+      (route : Path p.sheet.book x (firstTag k))
+      (bound : PricedAxis p.sheet.law (p.sheet.book x) e)
+end Iris71.Certificate.Corridor.Auction
+end
+noncomputable section
+namespace Iris71.Certificate.Corridor.Section
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Iris71.Geo Auction
+open scoped Classical
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+variable {N : Net Ω (Fin 5)} {C G M k f θ h : ℕ} {L : Layers (value M)}
+variable {g : Decoders} {w : K} {Γ Δ : Finset K} {cut : K → Ideal R}
+variable {i j : Bin} {A P : Ideal R} {E : ℚ} {p : QuotePanel}
+variable {v : Dual.Family} {D : Certificate.Interval.Terms E}
+variable {base : Scheme} {top : ℕ}
+
+def _root_.Iris71.Certificate.Corridor.Auction.Batch.graded {e : Dual.Entry}
+    {c : Children N C i j} (u : Batch c g w Γ E e) (v : Dual.Family) :
+    Batch c g w Γ E (WithGrade e v) :=
+  ⟨u.nodes,u.some,u.fibre,u.subset,u.onCurve,u.time,u.count,u.price⟩
+
+theorem Regular.projection_limits (q : Regular N C i j g w Γ Δ cut)
+    (s : Selection N G C E L f (Settlement.lane k) i j)
+    (z : Limits M k D) (hp : P ∈ sponsors N C i Δ cut) :
+    let e := postedRow N C i D Δ cut P
+    e.H ≤ 1460 ∧ e.J ≤ 1460 ∧ e.G ≤ 2920 := by
+  let pick := choose N C i D Δ cut
+  let r := postedRow N C i D Δ cut
+  have reg := q.register E pick s.located.gap
+  have h := reg.outer s.survey s.located.valid firstProjection Dual.Entry.H s.survey.left
+    reg.first (fun P hp he => (reg.idle P hp he).2.1)
+  have a := reg.outer s.survey s.located.valid secondProjection Dual.Entry.J s.survey.right
+    reg.second (fun P hp he => (reg.idle P hp he).2.2)
+  have small : (r P).H ≤ 1460 :=
+    (single_le_sum h.nonneg hp).trans (z.bound s.located.row h reg.stop)
+  refine ⟨small,(single_le_sum a.nonneg hp).trans (z.bound s.located.row a reg.stop),?_⟩
+  have hh : (r P).G/2 ≤ (r P).H := by
+    by_cases he : P = ⊥
+    · simp [r,postedRow,registerRow,he]
+    simp only [r,postedRow,registerRow,ite_eq_right he]
+    exact first_half P _ s.survey.scale.large (reg.parent P hp he)
+  change (r P).G ≤ 2920
+  linarith only [hh,small]
+
+theorem Regular.parentItem (q : Regular N C i j g w Γ Δ cut)
+    (s : Selection N G C E L f (Settlement.lane k) i j) (hp : P ∈ sponsors N C i Δ cut) (hn : P ≠ ⊥)
+    (ok : Qualified p E top) (hh : h ≤ top) (lo : 970 ≤ h) (hi : h ≤ 5460)
+    (pk : Packet72 g w Γ h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
+    (cz : Limits M k D)
+    (a : ParentCase p (WithGrade (postedRow N C i D Δ cut P) v) P) :
+    Item p (WithGrade (postedRow N C i D Δ cut P) v) := by
+  cases a with
+  | small hs => exact .small hs
+  | axis hk hu route bound => exact .axis hk hu route bound
+  | @curve k b =>
+    let e := WithGrade (postedRow N C i D Δ cut P) v
+    let B := (q.batch (D:=D) s hp).graded v
+    have ep : 0 < e.G := (Dual.val_pos (by decide : 0 < 15000000)).trans_le b.minDegree
+    have he := s.survey.scale.large
+    have par := (q.sponsor hp hn).1
+    rw [b.ordinary] at par
+    have hdeg : degreeG P = e.G := by
+      simp [e,WithGrade,postedRow,registerRow,hn,b.ordinary,multiplier]
+    have hs : Screen B p := ⟨ok.service lo hi hh pk s fit hM,Sheets.frame ok.1,
+      fun J hj hd => B.panel s ok hh lo hi pk fit hM hj hd,ep,by
+        simp only [e,WithGrade,postedRow,registerRow,ite_eq_right hn,b.ordinary]
+        exact first_half P _ he par⟩
+    have hv : Incident B N G C M P L := by
+      refine ⟨s.survey,par,ep,hdeg,?_,?_⟩
+      · intro J hj
+        exact ((mem_filter.mp hj).2 : seating N C i J = P) ▸ (seated N C i J).cover
+      intro r hr
+      have hlo : value 215000 < closeTime i N C P :=
+        (show value 215000 < value 900000 by norm_num [value,rat]).trans hr.1
+      have ht : r ≤ closeTime i N C P - value 215000 := hr.2.2
+      rw [closeTime,if_neg hn] at hlo ht
+      rcases lt_max_iff.mp hlo with u|u
+      · exact (lt_irrefl _ u).elim
+      rw [max_eq_right u.le] at ht
+      linarith only [ht]
+    have hw : Widths P e := by
+      refine ⟨b.view,?_,?_,((q.projection_limits s cz hp).2.1.trans (by norm_num))⟩
+      · simp only [e,WithGrade,postedRow,registerRow,ite_eq_right hn,b.ordinary]
+        change degreeI P ≤ 4*Lines.B*(1*(degreeG P/2 + degreeI P/(4*Lines.B)))
+        rw [one_mul,mul_add,mul_div_cancel₀ _ (show 4*Lines.B ≠ 0 by norm_num [Lines.B])]
+        exact le_add_of_nonneg_left (mul_nonneg (by norm_num [Lines.B])
+          (div_nonneg (degreeG_nn par) (by norm_num)))
+      · simp only [e,WithGrade,postedRow,registerRow,ite_eq_right hn,b.ordinary]
+        change degreeJ P ≤ 4*Lines.A*(1*(degreeG P/2 + degreeJ P/(4*Lines.A)))
+        rw [one_mul,mul_add,mul_div_cancel₀ _ (show 4*Lines.A ≠ 0 by norm_num [Lines.A])]
+        exact le_add_of_nonneg_left (mul_nonneg (by norm_num [Lines.A])
+          (div_nonneg (degreeG_nn par) (by norm_num)))
+    apply Item.curve (b.profile hv hs hw _)
+    simp only [e,WithGrade,postedRow,registerRow,ite_eq_right hn,b.ordinary]
+    exact second_half P _ he par
+
+end Iris71.Certificate.Corridor.Section
+end
+
+section
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Certificate.Corridor.Section
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Iris71.Geo Auction Settlement
+open scoped Classical
+variable {N : Net Ω (Fin 5)} {C G M k f e h : ℕ} {L : Layers (value M)}
+variable {g : Decoders} {w : K} {Γ Δ : Finset K} {cut : K → Ideal R}
+variable {i j : Bin} {A : Ideal R} {E : ℚ}
+
+open Iris71.Dual
+variable {b : QuotePanel} {r : Entry} {D : Certificate.Interval.Terms E} {P : Ideal R}
+
+def Classified (b : QuotePanel) (D : Certificate.Interval.Terms E) (P : Ideal R) (r : Entry) :=
+  ∃ v : Family, let y := WithGrade r v
+    (y.family.useG → baseProjection.Screen D.g P) ∧
+    (y.family.useH → firstProjection.lens.Screen D.h P) ∧
+    ParentCase b y P ∧ CapsAt b y
+
+end Iris71.Certificate.Corridor.Section
+namespace Atlas71.Physical.Mixed.Numeric
+open Atlas71.Multi Iris71 Iris71.Geo
+open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
+
+def Catalog72 : Prop :=
+  ∀ {g w t h m N rows i j}, (s : Scene g w t h m N rows i j) →
+    ∀ cut, Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
+    let C := (panel h m).cost h*1000
+    let Δ := keepOnly N C i t cut
+    let plan := pricing72 h m s.high
+    ∀ P ∈ sponsors N C i Δ cut,
+      let r := postedRow N C i plan.terms Δ cut P
+      P ≠ ⊥ → OpenGroup (venue (band h m) i) r → Classified (venue (band h m) i) plan.terms P r
+
+theorem classified_groups (f : Catalog72) : Groups72 := by
+  intro g w t h m N rows i j s cut sel
+  let C := (panel h m).cost h*1000
+  let Δ := keepOnly N C i t cut
+  let plan := pricing72 h m s.high
+  have ht : median < value i.stop := lt_of_eq_of_lt
+    (show median=Settlement.mid by norm_num [median,Settlement.mid,value,Iris71.Certificate.rat]) s.safe.2.2.1
+  have keep := sel.keep ht
+  have q : Regular N C i j g w t Δ cut := ⟨sel,ht,keep.sub,keep.ok⟩
+  obtain ⟨hm,c,hc,ready⟩ := bandService h m s.high
+  have hk : band h m ≤ 4 := by unfold Atlas71.Physical.Mixed.Numeric.band;split_ifs <;> decide
+  have hq := quoted_at hk s.sel.located.row
+  have a := audited hk s.sel.located.row
+  have u := ready i s.sel.located.row
+  intro _ _ _ P hp _ hn ho
+  obtain ⟨v,hg,hh,hd,hb⟩ := f s cut sel P hp hn ho
+  refine ⟨v,hg,hh,?_,hb⟩
+  exact q.parentItem s.sel hp hn u.1 hc s.low s.high s.data
+    ⟨hq.ceiling,hq.sheet,hq.stop,a.1,a.2.1,a.2.2,u.2,hq.verified⟩ hm plan.limits hd
+end Atlas71.Physical.Mixed.Numeric
+end
+end

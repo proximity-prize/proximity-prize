@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionLower.Dues
 import ProximityPrize.SubmissionLower.Slateord9_14
 import ProximityPrize.SubmissionLower.HingeEdges
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -20,7 +19,7 @@ structure Voucher (b u floor : ℕ) where
   weight : ℕ
   amount : ℕ
   proof : Swell.JointPlan b u floor degree weight amount ∨
-    Contact.JointCertificate 132050 b u floor degree weight amount
+    Contact.JointCertificate 132040 b u floor degree weight amount
 
 def listed {b u floor : ℕ} (xs : List (Voucher b u floor)) (e v p : ℕ) :=
   xs.any fun x => decide (x.degree=e ∧ x.weight=v ∧ x.amount≤p)
@@ -94,10 +93,10 @@ theorem voucher_reject (τ : Trace ρ fam D S) (src : Source ρ fam R E)
   have hg : Rich fam jets R G m := ⟨g.toAtom,g.full,hm.trans_lt g.large⟩
   rcases hp with hp|hp
   · let d := 131071+D.natDegree
-    have hd : d≤132050 := Nat.add_le_add_left τ.short _
-    by_cases ht : (H.totalDegree+Raw.index H)*178363≤altitude d H
+    have hd : d≤132040 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+    by_cases ht : (H.totalDegree+Raw.index H)*178353≤altitude d H
     · exact hp.1.sound.not_ge (tall_cost h src ht hd τ.fits).le
-    by_cases ht' : (G.totalDegree+Raw.index G)*178363≤altitude d G
+    by_cases ht' : (G.totalDegree+Raw.index G)*178353≤altitude d G
     · exact hp.2.1.sound.not_ge (tall_cost hg src ht' hd τ.fits).le
     obtain ⟨q⟩ := src.table
     apply τ.joint h hg hc q
@@ -110,8 +109,8 @@ theorem voucher_reject (τ : Trace ρ fam D S) (src : Source ρ fam R E)
       rw [show H.totalDegree + G.totalDegree + (Raw.index H + Raw.index G) =
           H.totalDegree + Raw.index H + (G.totalDegree + Raw.index G) by omega]
       exact hlt
-  have hf : Contact.Fits fam 132050 :=
-    fun z hz => (τ.fits z hz).trans (Nat.add_le_add_left τ.short _)
+  have hf : Contact.Fits fam 132040 :=
+    fun z hz => (τ.fits z hz).trans ((Nat.add_le_add_left τ.short 131071).trans (by decide))
   exact joint_reject src h hg hc hp le_rfl hf
 
 end Aster71.Swell
@@ -149,7 +148,7 @@ variable {p q : ℕ}
 
 variable {W : Trial} {A U floor : ℕ}
 
-theorem getSecond (src : Source ρ fam R E) (fit : Fits fam 132050)
+theorem getSecond (src : Source ρ fam R E) (fit : Fits fam 132040)
     (h : Rich fam jets R H floor) (hn : (hits fam jets H).card ≤ n)
     (hs : Support H.totalDegree (Raw.index H) floor A U) (hw : Trimmed W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)

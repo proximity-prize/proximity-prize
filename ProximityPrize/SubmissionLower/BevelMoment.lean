@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.BevelPower
 import ProximityPrize.SubmissionLower.BevelLine
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section BevelMoment

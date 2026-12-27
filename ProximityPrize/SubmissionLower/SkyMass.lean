@@ -2,9 +2,8 @@
 import ProximityPrize.SubmissionLower.LegacyPart178
 import ProximityPrize.SubmissionLower.SummitChart7101
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasDonor71 -/
@@ -12,7 +11,6 @@ set_option linter.unusedSectionVars false
 threshold in the dual bound. The displacement can be chosen after computing
 the ordinary table. No new table of polynomial sums is needed. -/
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 18000
 noncomputable section

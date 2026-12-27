@@ -5,9 +5,8 @@ import ProximityPrize.SubmissionLower.LiftPrereq
 import ProximityPrize.SubmissionLower.LiftOrder
 import ProximityPrize.SubmissionLower.LegacyPart183
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasTop71 -/

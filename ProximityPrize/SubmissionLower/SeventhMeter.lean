@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.BevelMeter
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 19000
@@ -55,16 +54,16 @@ def Ticket.checkCut (b u a w z q₀ t₀ r₀ l d c g₀ g₁ i : ℕ) (x : Tick
   let δ := x.charge
   decide (a≤l ∧ a≤L₀ ∧ a-b≤L₀-L₁ ∧ (g₀=g₁ ∨ a-b+(w-u)≤L₀-L₁)) &&
   ready a w z q₀ L₀ && ready (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) &&
-  decide (d≤e ∧ (i=131071*b ∨ 132050*b≤ i) ∧ max i (132050*b)≤j ∧
-    e*(j+178363-131071)+j+131071*(a-b)≤m*178363) &&
-    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132050*b)) 979 &&
-    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 979 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132040*b≤ i) ∧ max i (132040*b)≤j ∧
+    e*(j+178353-131071)+j+131071*(a-b)≤m*178353) &&
+    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132040*b)) 969 &&
+    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 969 &&
     cutMeter b u a w z q₀ L₀ t₀ r₀ L₁ m e δ
 
 
 theorem Ticket.soundCut (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
     (hx : x.checkCut b u a w z q₀ t₀ r₀ l d c g₀ g₁ i=true)
-    (hh : h≤979) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
+    (hh : h≤969) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
     FundsB b u a w z q₀ t₀ r₀ l d c g L h := by
   rcases x with ⟨m,e,j,δ,localY₀⟩
   simp only [checkCut,Bool.and_eq_true,decide_eq_true_eq] at hx
@@ -75,7 +74,7 @@ theorem Ticket.soundCut (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178363-(131071+h)≤j+178363-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178353-(131071+h)≤j+178353-131071 by omega)
     unfold limitAt
     omega
   exact ⟨a+w-localY₀,b+g₁,m,e,δ,Nat.add_le_add_left hg' _,hg₁.imp_left
