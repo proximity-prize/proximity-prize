@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionLower.BendRows
 import ProximityPrize.SubmissionLower.BevelInterpolation
+set_option Elab.async false
 set_option linter.all false
+
 set_option linter.unusedSectionVars false
 section
 set_option maxHeartbeats 1200000

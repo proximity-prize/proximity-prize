@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.ZoomHingeBound
+set_option Elab.async false
 set_option linter.all false
 
 set_option autoImplicit false
@@ -30,7 +31,7 @@ theorem lift_price {m a b d : ℚ} (hm : 0 ≤ m) (he : d ≤ m*min a b) :
   exact le_min (he.trans (mul_le_mul_of_nonneg_left (min_le_left _ _) hm))
     (he.trans (mul_le_mul_of_nonneg_left (min_le_right _ _) hm))
 
-theorem exclude (tp : TrimPrice) (pk : Site g s t h) (hl : 964 ≤ h) (hh : h ≤ 5411)
+theorem exclude (tp : TrimPrice) (pk : Site g s t h) (hl : 980 ≤ h) (hh : h ≤ 5433)
     (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
     (p : Law F (jetH H) (topH H) (botH H) G)
     (hs : ∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z))

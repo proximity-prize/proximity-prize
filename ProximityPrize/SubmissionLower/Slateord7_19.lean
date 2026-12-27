@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionLower.Slateord7_5
 import ProximityPrize.SubmissionLower.Slateord7_23
 import ProximityPrize.SubmissionLower.SurfaceGuard
 import ProximityPrize.SubmissionLower.Slateord7_20
+set_option Elab.async false
 set_option linter.all false
 
 set_option maxHeartbeats 900000
@@ -49,11 +50,11 @@ theorem Trace.wide_trim [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74879) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : v₀ ≤ s) (hv : 21 ≤ v₀) (hs' : s ≤ 438)
-    (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 47500)
+    (hmax : r.surface ≤ 74950) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 456)
+    (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 49000)
     (hU : Prime U) (hU' : U ∈ G) (hi : 3 ∈ U.vars)
-    (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hb' : b₀ ≤ 220) (hw : w₀ ≤ 95) (hws : 33*v₀ ≤ 20*s+19) (hwv : 2*(w₀-3)+1 ≤ v₀)
+    (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hb' : b₀ ≤ 229) (hw : w₀ ≤ 98) (hws : 33*v₀ ≤ 20*s+19) (hwv : 2*(w₀-3)+1 ≤ v₀)
     (hV : V ∉ Ideal.span {U}) (hVd : V.totalDegree ≤ 7652) (hVw : WeightCap Fin.val 3284 V)
     {cut : Bool} (hcut : cut → 175 ≤ v₀ ∧ 400 ≤ s ∧ V.totalDegree ≤ 253 ∧ WeightCap Fin.val 110 V)
     (hVz : ∀ z ∈ T, eval (j₀ z) V = 0)
@@ -61,7 +62,7 @@ theorem Trace.wide_trim [CharP E 2130706433]
     (hLaw : Law R 3 b₀ w₁) (hw' : 2*(w₁-3)+1 ≤ v₀)
     (hRk : ShortEq k R) (hUk : ShortEq k U) (hVk : ShortEq k V) :
     Cap (load G T j₀ (fun _ => 1)) 2 (((Trace.cash v₀ cut)/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
-  have hc : r.c+1 ≤ 117200 := by have := hr.tight;omega
+  have hc : r.c+1 ≤ 117300 := by have := hr.tight;omega
   have h₁ : (scalarMotion d R).Small B₀.S s := by
     rw [he.first];exact hLaw.first he.ordinary hb
   have h₂ : (scalarMotion d R).Small B₀.T v₀ := by
@@ -76,7 +77,7 @@ theorem Trace.wide_trim [CharP E 2130706433]
     hLaw hb hw' hjet.aligned hreg hR hR' hb' hU' hU hdeg ⟨V,hV,hVd,hVz⟩
   have hcheck : (scalarMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G := by
     intro h'
-    have hstable : Stable G T b ι (ν Polynomial.X) d j₀ n r B₀ l s v₀ R 47500 :=
+    have hstable : Stable G T b ι (ν Polynomial.X) d j₀ n r B₀ l s v₀ R 49000 :=
       ⟨hh,hjet,hR,hR',hreg',h₁,h₂,ht,h'⟩
     exact hstable.closed (by decide) hι hd' hchar hr hn hn' he.index hl h3 he.second
       (by intro i;rwa [he.first,mul_one]) he.vertical hRk
@@ -85,8 +86,8 @@ theorem Trace.wide_trim [CharP E 2130706433]
     hU hi hu hb (by omega) hw hws hwv hV hVd hVw hcut hU' hmem
   have hgd : affineDegree G ≤ 1800000 := by
     refine (joint_degree hh.dim_eq hU hU' hV hmem).trans ?_
-    exact_mod_cast (Nat.mul_le_mul hdeg hVd).trans (by decide : 220*7652 ≤ 1800000)
-  have hpd := active_partial (hdeg.trans_lt (by decide : 220 < 2130706433)) hi
+    exact_mod_cast (Nat.mul_le_mul hdeg hVd).trans (by decide : 229*7652 ≤ 1800000)
+  have hpd := active_partial (hdeg.trans_lt (by decide : 229 < 2130706433)) hi
   let Y₀ := T.filter (fun z => eval (j₀ z) L ≠ 0)
   have hy : Y₀ ⊆ T := filter_subset _ _
   have hj := hjet.sub hy (le_refl 3)

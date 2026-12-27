@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Sky043
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasStaticPlane71 -/
@@ -46,7 +46,7 @@ variable {Q : Poly4} {H₀ : Flow.Raw}
 theorem static_plane_count (pk : Packet g w₀ Γ h) (ht : Tuning c h) (hs : Γ' ⊆ Γ)
     (hn : F ≠ 0) (hw : degreeOf 2 F = 0) (hf : Fixed F) (hd : planeX F < p7000)
     (hz : ∀ z ∈ Γ', aeval (point g w₀ z) F = 0) :
-    (Γ'.card:ℚ) ≤ 546000*(planeX F:ℚ)^2 := by
+    (Γ'.card:ℚ) ≤ 546500*(planeX F:ℚ)^2 := by
   obtain ⟨H,q⟩ := Flow.choose_lift hn
   obtain ⟨Q,hQ⟩ := q.four hf.2
   have he : Q ≠ 0 := by intro hh;rw [hh,map_zero] at hQ;exact q.live hQ.symm

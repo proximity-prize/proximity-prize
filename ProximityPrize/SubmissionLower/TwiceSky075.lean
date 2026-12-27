@@ -4,7 +4,7 @@ set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzSharedFixed -/
@@ -44,7 +44,7 @@ structure Fixed (h : Input r g t B V F a w) (E : ℕ) where
   ordered : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4
   high : 5902 < cnt q 4
   height_lower : cnt q 4 + B.natDegree ≤ ht P-4*d₀
-  range : 205461*1476+2052*min (ht P-4*d₀) 270875 <
+  range : 205367*1476+2052*min (ht P-4*d₀) 270125 <
     cnt q 3*1476+cnt q 4*1452+cnt q 5*1428
   moment : 2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(ht P-4*d₀)
   flow : 3*cnt q 3+cnt q 4+4*cnt q 5 ≤ 4*d₀+5*(ht P-4*d₀)
@@ -70,7 +70,7 @@ structure Fixed (h : Input r g t B V F a w) (E : ℕ) where
   reduction : Γ.card ≤ Δ.card + 501*E
   pairs : ∀ y ∈ Δ, Paired h D U y
   lower : 2130706434 ≤ E
-  size : 339972*E < Γ.card
+  size : 342472*E < Γ.card
 end Shared
 end Axis
 end Pressure
@@ -1203,7 +1203,7 @@ variable {P : Panel} {q : I → ℕ} {z y : K} {E : ℕ}
 theorem short_price (h : Input r g t B V F a w) (ho : Output B V F g f w t)
     (hΓ : Γ ⊆ t) (hh : Irreducible H) (hv : degreeOf 1 H = 1)
     (hw : 0 < degreeOf 3 H) (hu : jetDegree H ≤ 4)
-    (ha : degreeOf 2 H ≤ 400000) (hs : seedDegree H ≤ E)
+    (ha : degreeOf 2 H ≤ 450000) (hs : seedDegree H ≤ E)
     (he : 2130706434 ≤ E) (hc : Counts g Γ H)
     (hn : P ≠ 0) (hv' : degreeOf 1 P ≤ 1)
     (hj : jdeg P ≤ 4) (hm : degreeOf 3 P < 1000000000)
@@ -1280,14 +1280,14 @@ theorem center_tall (h : Input r g t B V F a w) (hE : 2130706434 ≤ E)
     (htall : 1000000000 ≤ degreeOf 3 P)
     (hq : ∀ i, q i ≤ 5) (hh : Exact (frame r B V F w) P q) (C : Centered P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4) :
-    Γ.card ≤ 339972*E := by
+    Γ.card ≤ 342472*E := by
   rcases index_or_price hg hi hu hv hb he hE hp hq hh ht with hcost|⟨hn,hx,_,hz⟩
-  · exact hcost
+  · exact hcost.trans (Nat.mul_le_mul_right _ (by decide))
   by_cases hl : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      205461*1476+2052*min (Pressure.ht P-4*d₀) 270875
+      205367*1476+2052*min (Pressure.ht P-4*d₀) 270125
   · exact (hg.wide_sharp hi hu hv hh hp hE (by omega) hq hl).trans
       (Nat.mul_le_mul_right _ (by decide))
-  by_cases hbad : Γ.card ≤ 339972*E
+  by_cases hbad : Γ.card ≤ 342472*E
   · exact hbad
   have hw : ∀ z ∈ t, ∀ y ∈ t, wedge B V F w P z y = 0 := by
     by_contra! hneg

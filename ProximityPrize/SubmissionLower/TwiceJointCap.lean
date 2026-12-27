@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.TwiceShadowSeed
 import ProximityPrize.SubmissionLower.TwicePressureCap
 import ProximityPrize.SubmissionLower.TwiceMotionAGM
+set_option Elab.async false
 set_option linter.all false
 
 namespace Twice

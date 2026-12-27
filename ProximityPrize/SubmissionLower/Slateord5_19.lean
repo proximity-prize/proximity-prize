@@ -1,5 +1,6 @@
 -- SkyFourCost
 import ProximityPrize.SubmissionLower.Slateord5_18
+set_option Elab.async false
 set_option linter.all false
 
 set_option autoImplicit false

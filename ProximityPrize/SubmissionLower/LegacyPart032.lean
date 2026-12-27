@@ -19,7 +19,7 @@ import Mathlib.RingTheory.Valuation.Discrete.Basic
 import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false

@@ -5,7 +5,7 @@ set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasSchedule71 -/
@@ -29,21 +29,21 @@ open scoped Classical
 variable {h i m a b : ℕ} {U : Submodule L Source2} {P : Source2}
 variable {g : Decoders} {t : Finset K} {w z : K} {d : Fin 5 →₀ ℕ}
 open Module
-def limits : Fin 2 → ℕ := ![3119999,276799]
+def limits : Fin 2 → ℕ := ![3611999,277199]
 def marks5 (g : Decoders) (w : K) (t : Finset K) := point g w '' (t : Set K)
 structure Scale (h a b : ℕ) : Prop where
-  low : 964 ≤ h
-  high : h ≤ 5411
+  low : 980 ≤ h
+  high : h ≤ 5433
   pos : 0 < b
   heavy : b < a
-  cover : b*(47304+h) ≤ 3*(h-19)*a
-theorem scale_first (lo : 964 ≤ h) (hi : h ≤ 5411) : Scale h 17026 1000 :=
+  cover : b*(47294+h) ≤ 3*(h-19)*a
+theorem scale_first (lo : 980 ≤ h) (hi : h ≤ 5433) : Scale h 16745 1000 :=
   ⟨lo,hi,by decide,by decide,by omega⟩
-theorem scale_second (lo : 1468 ≤ h) (hi : h ≤ 5411) : Scale h 404 27 :=
+theorem scale_second (lo : 1515 ≤ h) (hi : h ≤ 5433) : Scale h 404 27 :=
   ⟨by omega,hi,by decide,by decide,by omega⟩
 def weights (h a b : ℕ) := loadWeights (3*(h-19)*a) (3*(h-19)*b)
 theorem Scale.dominates (s : Scale h a b) (j : Fin 5) :
-    b * loadWeights (47304+h) (3*(h-19)) j ≤ weights h a b j := by
+    b * loadWeights (47294+h) (3*(h-19)) j ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> first | exact s.cover | exact (mul_comm _ _).le
 theorem Scale.le (s : Scale h a b) (j : Fin 5) : 3*(h-19)*b ≤ weights h a b j := by
   fin_cases j <;> simp [weights,loadWeights] <;> exact Nat.mul_le_mul_left _ s.heavy.le

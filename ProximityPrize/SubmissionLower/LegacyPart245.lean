@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart244
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 -- Adapted from the promoted 69.62 lower proof at 2a99570fe043b6dabeac1e52f807826c8859d717.

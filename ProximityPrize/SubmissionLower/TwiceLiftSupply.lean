@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.LiftOrder
 import ProximityPrize.SubmissionLower.TwiceLiftChoose
 import ProximityPrize.SubmissionLower.TwiceSky103
+set_option Elab.async false
 set_option linter.all false
 
 namespace Twice
@@ -29,16 +30,16 @@ structure LiftDonor (A₀ B₀ : ℕ) (g : Decoders) (w : K) (t : Finset K) (h �
     (U : Submodule L Source2) : Prop where
   lo : 6 ≤ C
   cap : C ≤ τ
-  hi : h ≤ 5411
+  hi : h ≤ 5433
   rank : fund A₀ B₀ h ≤ (finrank L (layer A₀ B₀ U h 0) : ℤ)
   contact : ∀ i < horizon h, ∀ P ∈ layer A₀ B₀ U h i, ∀ z ∈ t,
     ∀ a b m : ℕ, τ*m + C*(a+b) ≤ i →
       OrderAt (specialize (mixed a b P) (z-w)) (liftPoly (g z)) (m+1)
 
 theorem obtain_lift (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178373 ≤ (marks r (g z)).card)
+    (agree : ∀ z ∈ t, 178363 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) (hlift : HasLift g w t h τ C)
-    (lo : 400 ≤ h) (hi : h ≤ 5411) :
+    (lo : 400 ≤ h) (hi : h ≤ 5433) :
     ∃ U, LiftDonor A₀ B₀ g w t h τ C U := by
   obtain ⟨hlo,hcap,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
   obtain ⟨m₀⟩ := (hsplit 0).motion
@@ -46,7 +47,7 @@ theorem obtain_lift (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
   let word : I → L := fun i => algebraMap K L (r i)
   refine ⟨allowed Crt word,hlo,hcap,hi,?_,?_⟩
   · have hbound := Atlas71.Crop.Diag.physical_rank_up (by omega : 0 < h)
-      (by change h < 2130706433; omega) Dpole Crt word 64555 178373 (131071+h)
+      (by change h < 2130706433; omega) Dpole Crt word 64489 178363 (131071+h)
       88021 28892 0 0 A₀ B₀ 4747
       (by decide) (by decide) (by decide) (by omega) (by omega)
     have hr := crop_value h hi
@@ -146,9 +147,9 @@ open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open Finset
 
 theorem lift_supply {g : Decoders} {w : K} {t : Finset K} {h A B τ C : ℕ}
-    (pk : Packet g w t h) (hlift : HasLift g w t h τ C) (lo : 400 ≤ h) (hi : h ≤ 5411)
+    (pk : Packet g w t h) (hlift : HasLift g w t h τ C) (lo : 400 ≤ h) (hi : h ≤ 5433)
     (ha : 0 < A) (_ha' : A < p7000) (hb : 0 < B) (_hb' : B < p7000) :
-    ((57711357/100000000:ℚ) - 155520726/(1000000*h) -
+    ((57711357/100000000:ℚ) - 162749920/(1000000*h) -
       (12814346/100000000)*(88021/A+88021/B)) * (h*88021) * (A*B*15356474362984) ≤
       ∑ i ∈ Finset.range (horizon h), (Module.finrank Ω (liftLayers g w t h A B i τ C) : ℚ) := by
   obtain ⟨r,B₁,V,F,a,c,hc,he,_⟩ := pk

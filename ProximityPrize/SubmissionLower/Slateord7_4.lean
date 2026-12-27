@@ -1,6 +1,8 @@
 -- SweepScalar
 import ProximityPrize.SubmissionLower.Arc010
+set_option Elab.async false
 set_option linter.all false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
@@ -20,8 +22,8 @@ variable {B : Box Coord} {s v l r : ℕ} {c : ℚ} {J : Type}
   {T : Finset J} {u : J → Coord → E}
 theorem Heavy.wide_scalar_tangent [CharP E p] [Infinite E]
     (h : Heavy B P T u s v l c r) (hs : Speeds B l s v) (hc : Controlled B D T u s v)
-    (hp : 17000 < p) (hr : 47500 ≤ r)
-    (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 220)
+    (hp : 17000 < p) (hr : 49000 ≤ r)
+    (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 229)
     (hD : D H ∈ Ideal.span {H})
     (haux : ∀ Q ∈ P, Prime Q → Q ∣ H → pderiv 3 Q ∉ P →
       ∃ F, F ∉ Ideal.span {Q} ∧ F.totalDegree ≤ 7652 ∧ ∀ z ∈ T, eval (u z) F = 0) :
@@ -39,7 +41,7 @@ theorem Heavy.wide_scalar_tangent [CharP E p] [Infinite E]
   obtain ⟨F,hf,hf',hfv⟩ := haux Q hq hq' hd hq₁
   have t := h.impose hs hc hfv (n:=17000) (by omega)
   apply Tangent.test h.prime h.dim_eq hq' hf hq₂ t hp
-  have h₁ : (Q.totalDegree:ℚ) ≤ 220 := by exact_mod_cast hb'
+  have h₁ : (Q.totalDegree:ℚ) ≤ 229 := by exact_mod_cast hb'
   have h₂ : (F.totalDegree:ℚ) ≤ 7652 := by exact_mod_cast hf'
   have h₃ := mul_le_mul h₁ h₂ (by positivity) (by positivity)
   norm_num
@@ -67,12 +69,12 @@ variable {M : Motion E Coord} {R : MvPolynomial Coord E} {c : ℚ} {m : ℕ}
 
 theorem Heavy.wide_implies_tangent [CharP E p] [Infinite E]
     (h : Heavy B P T j s v l c m) (hs : Speeds B l s v) (hp : 17000 < p)
-    (hr : 47500 ≤ m)
+    (hr : 49000 ≤ m)
     (hQ : Law Q 3 b w) (hb : 2*(b-1) ≤ s) (hw : 2*(w-3)+1 ≤ v)
     (hx : ∀ z ∈ T, Aligned d (j z) 3)
     (ha : ∀ z ∈ T, eval (j z) (pderiv 3 Q) ≠ 0)
-    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 220)
-    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 220)
+    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 229)
+    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 229)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧
       ∀ z ∈ T, eval (j z) F = 0) :
     Tangent ((scalarMotion d Q).differential d) P := by

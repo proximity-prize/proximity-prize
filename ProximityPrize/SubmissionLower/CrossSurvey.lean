@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Sky043
 import ProximityPrize.SubmissionLower.Cross
+set_option Elab.async false
 set_option linter.all false
 
 set_option autoImplicit false

@@ -1,7 +1,9 @@
 -- SweepCap
 import ProximityPrize.SubmissionLower.Slateord7_21
 import ProximityPrize.SubmissionLower.SurfaceCap
+set_option Elab.async false
 set_option linter.all false
+
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
@@ -43,13 +45,13 @@ theorem Trace.wide_cap [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74879) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : v₀ ≤ s) (hv : 21 ≤ v₀) (hs' : s ≤ 438)
+    (hmax : r.surface ≤ 74950) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 456)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1800000)
     (ht : Tangent ((scalarMotion d R).differential d) G)
     (h₁ : (scalarMotion d R).Small B₀.S s) (h₂ : (scalarMotion d R).Small B₀.T v₀)
     (hreg : ∀ z ∈ T, (scalarMotion d R).Regular d (j₀ z))
-    (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 220)
+    (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 229)
     (hR : R ∈ G) (hR' : pderiv 3 R ∉ G)
     (hV : V ∉ Ideal.span {U}) (hV' : V ∈ G)
     (hRk : ShortEq k R) (hUk : ShortEq k U) (hVk : ShortEq k V)

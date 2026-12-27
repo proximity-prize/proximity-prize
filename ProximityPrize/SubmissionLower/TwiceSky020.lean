@@ -5,7 +5,7 @@ set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisGeoSeed -/
@@ -488,11 +488,11 @@ open scoped Polynomial.Bivariate
 variable (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k E] [FiniteDimensional k E]
 structure Receipt (α β : E) (n' H N : ℚ) : Prop where
   generate : Algebra.adjoin k ({α,β} : Set E) = ⊤
-  small : finrank k E ≤ 1000 → N ≤ 10287*H
+  small : finrank k E ≤ 1000 → N ≤ 8900*H
   value : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → horizontal F = 0 →
-    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 10287*H
+    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 8900*H
   span : let A := breadth 9 (finrank k E) 1000
-    support k α β A 1000 = ⊤ → N ≤ 10287/1000*(A*n'+1000*H)
+    support k α β A 1000 = ⊤ → N ≤ 8900/1000*(A*n'+1000*H)
   seed : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → F.natDegree = 0 →
     N ≤ p*horizontal F+n' ∨ n' = p*finrank k E
   relation : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 →
@@ -584,25 +584,25 @@ theorem Sheet.Span.tangent (h : C.Span P (val 101000000*d)) (hp : P.Tangent)
   field_simp
   linarith only [h,h₂]
 private theorem local_line {d r : ℚ} (hd : 0 < d)
-    (hc : d*r ≤ val P.C) (hl : P.L ≤ 68998) (hv : P.C ≤ 1960000000) :
-    (52152-max 0 (209/10-280*r)*d)*val 101000000*p ≤
+    (hc : d*r ≤ val P.C) (hl : P.L ≤ 51786) (hv : P.C ≤ 1900000000) :
+    (52152-max 0 (1565/100-291*r)*d)*val 101000000*p ≤
       reciprocal (P.L*(val 101000000*d))*scale := by
   let e := max 0 (1-P.L*(val 101000000*d)/274860000)
   have he : 0 ≤ e := le_max_left _ _
-  have hh : 1-(68998:ℚ)*(101/100*d)/274860000 ≤ e := by
+  have hh : 1-(51786:ℚ)*(101/100*d)/274860000 ≤ e := by
     apply le_trans _ (le_max_right _ _)
-    have hb : (P.L:ℚ) ≤ 68998 := by exact_mod_cast hl
+    have hb : (P.L:ℚ) ≤ 51786 := by exact_mod_cast hl
     norm_num [val,unit,Certificate.rat]
     linarith only [mul_le_mul_of_nonneg_right hb hd.le]
-  have ht : (val P.C) ≤ 98/5 := (val_le.mpr hv).trans (by norm_num [val,unit,Certificate.rat])
-  have h₁ := mul_le_mul_of_nonneg_right (le_max_right (0:ℚ) (209/10-280*r)) hd.le
+  have ht : (val P.C) ≤ 19 := (val_le.mpr hv).trans (by norm_num [val,unit,Certificate.rat])
+  have h₁ := mul_le_mul_of_nonneg_right (le_max_right (0:ℚ) (1565/100-291*r)) hd.le
   have h₂ : (969*e-289)/1369/(4001/1000) ≤ e^2/(4001/1000*(1+e)) := by
     rw [div_le_div_iff₀ (by norm_num) (by positivity)]
     linarith only [sq_nonneg (20*e-17)]
   change _ ≤ min (10/89) (e^2/(4001/1000*(1+e))) * scale
   rw [min_mul_of_nonneg _ _ scale_pos.le]
   apply le_min
-  · have h₀ := mul_nonneg (le_max_left (0:ℚ) (209/10-280*r)) hd.le
+  · have h₀ := mul_nonneg (le_max_left (0:ℚ) (1565/100-291*r)) hd.le
     norm_num [val,unit,Certificate.rat,p,scale]
     linarith only [h₀]
   refine le_trans ?_ (mul_le_mul_of_nonneg_right h₂ scale_pos.le)
@@ -614,7 +614,7 @@ theorem Sheet.Span.adjust {r : ℚ} (h : C.Span P (val 101000000*d))
   unfold Phase.allowance
   split
   · rename_i hcfg
-    rcases min_choice (val P.loss) (max 0 (209/10-280*r)) with he|he
+    rcases min_choice (val P.loss) (max 0 (1565/100-291*r)) with he|he
     · rw [he]
       exact h.tangent hp hd
     rw [he]
@@ -622,7 +622,7 @@ theorem Sheet.Span.adjust {r : ℚ} (h : C.Span P (val 101000000*d))
     apply le_of_mul_le_mul_right _ (mul_pos (val_pos (show 0 < 101000000 by decide)) p_pos)
     apply le_of_mul_le_mul_right _ hd
     unfold Span at h
-    generalize max (0:ℚ) (209/10-280*r) = loss at h₂ ⊢
+    generalize max (0:ℚ) (1565/100-291*r) = loss at h₂ ⊢
     field_simp
     linarith only [h,h₂]
   exact h.tangent hp hd

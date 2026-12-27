@@ -4,7 +4,7 @@ set_option linter.all false
 
 namespace Twice
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisGeoDirectFare -/
@@ -552,7 +552,7 @@ theorem high_rate (hc : Charged P z) (hh : ProperBill P z) (hx : z.G ≤ x) :
   have h₂ := (high_pos slope _).trans_le (high_cost hc.degree hx)
   have h₃ := h₁.trans (mul_le_mul_of_nonneg_left (high_cost hc.degree hx)
     (mul_nonneg (mul_nonneg inflate_pos.le p_pos.le) hc.I_nn))
-  have h₄ : 37301*inflate*p*(4*B) ≤ scale := by norm_num [inflate,p,B,scale]
+  have h₄ : 37247*inflate*p*(4*B) ≤ scale := by norm_num [inflate,p,B,scale]
   unfold Phase.properRate
   rw [div_mul_eq_mul_div]
   apply (div_le_iff₀ h₂).mpr
@@ -572,7 +572,7 @@ theorem low_rate (hc : Charged P z) (hh : LowBill P z) (hx : z.G ≤ x) :
     linarith only [hd]
   have h₂ := h₁.trans (mul_le_mul_of_nonneg_left hd'
     (mul_nonneg (mul_nonneg inflate_pos.le p_pos.le) hc.I_nn))
-  have h₃ : 6823*inflate*p*(4*B)*(3/2) ≤ scale*a θ := by
+  have h₃ : 6813*inflate*p*(4*B)*(3/2) ≤ scale*a θ := by
     norm_num [inflate,p,B,a,θ,scale]
   unfold Phase.lowRate
   rw [div_mul_eq_mul_div]
@@ -591,18 +591,18 @@ section
 namespace Iris71.Dual
 open Link Plane Census
 def GraphBill (z : Entry) : Prop :=
-  z.N*scale ≤ inflate * (680/1000*(89/10)*p*z.I*(z.G/a θ)^2 +
+  z.N*scale ≤ inflate * (681/1000*(89/10)*p*z.I*(z.G/a θ)^2 +
     400520*(z.I^3/V^2+z.I^2*z.G*(1/(θ*V)+1/(2*a θ*c θ))))
 variable {P : Phase} {z : Entry} {g h x y : ℚ}
 theorem graph_cost (hg : 0 ≤ g) (hh : 0 ≤ h) :
-    inflate * (680/1000*(89/10)*p*(4*B*h)*(g/a θ)^2 +
+    inflate * (681/1000*(89/10)*p*(4*B*h)*(g/a θ)^2 +
       400520*((4*B*h)^3/V^2+(4*B*h)^2*g*(1/(θ*V)+1/(2*a θ*c θ))))
     ≤ graphCost g h*h*scale := by
-  have h₀ : inflate*(680/1000*(89/10)*p*(4*B)/(a θ)^2) ≤ val 215494*scale := by
+  have h₀ : inflate*(681/1000*(89/10)*p*(4*B)/(a θ)^2) ≤ val 216123*scale := by
     norm_num [inflate,B,p,a,θ,val,unit,Certificate.rat,scale]
-  have h₁ : inflate*400520*(4*B)^3/V^2 ≤ val 4368*scale := by
+  have h₁ : inflate*400520*(4*B)^3/V^2 ≤ val 4387*scale := by
     norm_num [inflate,B,V,val,unit,Certificate.rat,scale]
-  have h₂ : inflate*400520*(4*B)^2*(1/(θ*V)+1/(2*a θ*c θ)) ≤ val 358*scale := by
+  have h₂ : inflate*400520*(4*B)^2*(1/(θ*V)+1/(2*a θ*c θ)) ≤ val 359*scale := by
     norm_num [inflate,B,V,θ,c,a,val,unit,Certificate.rat,scale]
   unfold graphCost
   rw [div_pow]
@@ -625,9 +625,9 @@ theorem GraphBill.price (h : GraphBill z) (hc : Charged P z) (hz : 0 < z.G)
   have h₂ : 0 < graphCost x y := by
     apply lt_of_lt_of_le _ h₁
     unfold graphCost
-    have h₃ := val_pos (show 0 < 215494 by decide)
-    have h₄ := val_nn 4368
-    have h₅ := val_nn 358
+    have h₃ := val_pos (show 0 < 216123 by decide)
+    have h₄ := val_nn 4387
+    have h₅ := val_nn 359
     positivity
   refine ⟨?_,by simpa using hc.reverseHalf,hc.limit⟩
   rw [← le_sub_iff_add_le',div_mul_eq_mul_div]
@@ -641,22 +641,22 @@ end
 section
 namespace Iris71.Dual
 open Link Plane Census
-def staticCoefficient := (4*131108^2+400520)/V^2
+def staticCoefficient := (4*131222^2+400520)/V^2
 def DormantBill (P : Phase) (z : Entry) : Prop :=
   ∃ M : ℚ, 0 ≤ M ∧ z.N*scale ≤ (p+1)*z.R*z.G/c θ+M ∧
     M^4 * reciprocal (P.L₂*z.G)^3 ≤
       staticCoefficient * ((p+1)*z.G^2*z.R/a θ)^3
 variable {P : Phase} {z : Entry} {g h x y : ℚ}
 theorem dormant_linear (hg : 0 ≤ g) (hh : 0 ≤ h) :
-    (p+1)*(4*A*h)*g/c θ ≤ val 560653*g*h*scale := by
-  have h₀ : (p+1)*(4*A)/c θ ≤ val 560653*scale := by
+    (p+1)*(4*A*h)*g/c θ ≤ val 649064*g*h*scale := by
+  have h₀ : (p+1)*(4*A)/c θ ≤ val 649064*scale := by
     norm_num [p,A,c,θ,val,unit,Certificate.rat,scale]
   simp only [div_eq_mul_inv] at h₀ ⊢
   linarith only [mul_le_mul_of_nonneg_right h₀ (mul_nonneg hg hh)]
 theorem dormant_quartic (g : ℚ) (hh : 0 ≤ h) :
     staticCoefficient * ((p+1)*g^2*(4*A*h)/a θ)^3 ≤
-      (val 149729*scale)^4 * (g^2*h)^3 := by
-  have h₀ : staticCoefficient * ((p+1)*(4*A)/a θ)^3 ≤ (val 149729*scale)^4 := by
+      (val 167182*scale)^4 * (g^2*h)^3 := by
+  have h₀ : staticCoefficient * ((p+1)*(4*A)/a θ)^3 ≤ (val 167182*scale)^4 := by
     norm_num [staticCoefficient,V,p,A,a,θ,val,unit,Certificate.rat,scale]
   simp only [div_eq_mul_inv] at h₀ ⊢
   linarith only [mul_le_mul_of_nonneg_right h₀ (pow_nonneg (mul_nonneg (sq_nonneg g) hh) 3)]
@@ -676,17 +676,17 @@ theorem DormantBill.price (h : DormantBill P z) (hc : Charged P z) :
     (pow_le_pow_left₀ (mul_nonneg (sq_nonneg _) h₀) h₂ 3) (by positivity))
   rw [div_pow] at hv'
   have h₇ := (div_le_iff₀ (pow_pos hu 3)).mp hv'
-  have hv₀ := val_nn 149729
+  have hv₀ := val_nn 167182
   have hs := scale_pos
-  have h₈ : M ≤ val 149729*v*scale := by
+  have h₈ : M ≤ val 167182*v*scale := by
     by_contra! hlt
     have h₉ := pow_lt_pow_left₀ hlt (by positivity) (show 4 ≠ (0:ℕ) by decide)
-    linarith only [h₆,mul_le_mul_of_nonneg_left h₇ (show 0 ≤ (val 149729*scale)^4 by positivity),
+    linarith only [h₆,mul_le_mul_of_nonneg_left h₇ (show 0 ≤ (val 167182*scale)^4 by positivity),
       mul_lt_mul_of_pos_right h₉ (pow_pos hu 3)]
   apply le_of_mul_le_mul_right _ hs
   unfold Entry.R at hN
   linarith only [hN,dormant_linear hc.degree h₀,h₈,
-    mul_le_mul_of_nonneg_left h₁ (mul_nonneg (val_nn 560653) hs.le)]
+    mul_le_mul_of_nonneg_left h₁ (mul_nonneg (val_nn 649064) hs.le)]
 end Iris71.Dual
 end
 
@@ -815,7 +815,7 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 variable {Z₀ : Ideal R} {F : R} {d : ℕ} {P : Phase} {z : Entry} {Γ : Finset K}
 variable {k u l v : ℚ}
 def curveLoss (g : ℚ) : ℚ := 550000*(g/θ)^2
-def curveRate (m : ℚ) : ℚ := 273000*m
+def curveRate (m : ℚ) : ℚ := 273250*m
 structure Trial (P : Phase) (z : Entry) (Z₀ : Ideal R) (F : R) (d : ℕ) (Γ : Finset K) : Prop where
   parent : Parent Z₀ false
   view : dim (planeIdeal Z₀) = 3

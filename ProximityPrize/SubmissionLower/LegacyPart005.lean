@@ -34,12 +34,12 @@ import ArkLib.Data.Polynomial.ResultantDegree
 import Mathlib.Data.Int.Star
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 
 section GroupLegacyPart001
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -265,7 +265,7 @@ end GroupLegacyPart001
 section GroupLegacyPart002
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -444,7 +444,7 @@ end GroupLegacyPart002
 section GroupLegacyPart003
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit false
@@ -706,7 +706,7 @@ end GroupLegacyPart003
 section GroupLegacyPart004
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 set_option autoImplicit true
@@ -888,7 +888,7 @@ end GroupLegacyPart004
 section GroupLegacyPart005
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async true
+set_option Elab.async false
 
 section
 section ZMerged_Fast006

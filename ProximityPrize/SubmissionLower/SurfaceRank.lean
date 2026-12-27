@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.SurfaceRegular
+set_option Elab.async false
 set_option linter.all false
 
 /- AsterScalarRank71 -/

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.BevelRank
 import ProximityPrize.SubmissionLower.CroppedPole
+set_option Elab.async false
 set_option linter.all false
 
 set_option autoImplicit false
@@ -145,20 +146,26 @@ structure MeterC (b u a w z q₀ L₀ t₀ r₀ L₁ m e δ : ℕ) : Prop where
   joint : r₀≤q₀
   sloped : L₁≤L₀
   high : ∃ n,m ≤ n ∧ DoubleCut.BalancedC (a-b) (w-u) (z-t₀) (q₀-r₀) n
-  localFee : ∀ j ≤ b+u,
-    bill a w z q₀ L₀ (m-e*j) ≤ δ + bill (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) (m-(e+1)*j)
+  /-- The shadow for a given contact order may be computed in a larger frame. -/
+  localFee : ∀ j ≤ b+u, ∃ U, L₀ ≤ U ∧
+    bill a w z q₀ U (m-e*j) ≤ δ + bill (a-b) (w-u) (z-t₀) (q₀-r₀) (U-L₁) (m-(e+1)*j)
 
 variable {δ : ℕ}
 
 theorem MeterC.fee [CharP k 2130706433] (h : MeterC H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ)
     (hh : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁) (hH : Atom R H) (hp : Precision α β H j) (d n : ℕ) :
-    finrank k ((stock k a w z q₀ L₀ d n).map
-      (modTestC H α β (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (m-e*j))) ≤ δ := by
+    ∃ B, finrank k ((stock k a w z q₀ L₀ d n).map
+      (modTestC H α β (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) B (m-e*j))) ≤ δ := by
   obtain ⟨t,ht,hb⟩ := h.high
+  obtain ⟨U,hu,hl⟩ := h.localFee j (contact_bound hH hp.divides)
+  have he : stock k a w z q₀ L₀ d n ≤ frame k a w z q₀ U := by
+    intro F hF
+    obtain ⟨hs,hx⟩ := caps.mp (stock_le hF)
+    exact caps.mpr ⟨hs,WeightCap.mono hx hu⟩
+  refine ⟨U-L₁,?_⟩
   have hh := modTest_boundC (H:=H) hh
-    h.size h.width h.cap h.joint h.sloped hp hb (show m-e*j-j ≤ t by omega)
-    (stock k a w z q₀ L₀ d n) stock_le
-  have hl := h.localFee j (contact_bound hH hp.divides)
+    h.size h.width h.cap h.joint (h.sloped.trans hu) hp hb (show m-e*j-j ≤ t by omega)
+    (stock k a w z q₀ L₀ d n) he
   rw [Nat.succ_mul,←Nat.sub_sub] at hl
   exact Nat.le_of_add_le_add_right (hh.trans hl)
 
@@ -198,9 +205,10 @@ theorem reserve_boundC [CharP k 2130706433] (h : MeterC H.totalDegree (Raw.index
     (hh : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁) (hH : Raw.Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
     (hc : Fintype.card ι=262144) (d n : ℕ) :
     volume a w z q₀ L₀ d n ≤ 262144*δ+finrank k (reserveC pin msg (fun i => m-e*μ i) H a w z q₀ L₀ d n) := by
-  let f (i : ι) := modTestC H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (m-e*μ i)
+  choose B hB using fun i => h.fee hh hH (hp i) d n
+  let f (i : ι) := modTestC H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (B i) (m-e*μ i)
   let T (i : ι) := Image (pin i) (m-e*μ i) ⧸ shadowC H (pin i) (msg i)
-    (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) (m-e*μ i)
+    (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (B i) (m-e*μ i)
   let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
   let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
   have ht := simultaneous (V:=stock k a w z q₀ L₀ d n)
@@ -212,7 +220,7 @@ theorem reserve_boundC [CharP k 2130706433] (h : MeterC H.totalDegree (Raw.index
   rw [stock_dim] at ht
   refine ht.trans (Nat.add_le_add_right ?_ _)
   rw [←hc,←card_univ,←smul_eq_mul,←sum_const]
-  exact sum_le_sum fun i _ => h.fee hh hH (hp i) d n
+  exact sum_le_sum fun i _ => hB i
 
 end
 
@@ -221,3 +229,4 @@ end Aster71.Bevel
 end
 end
 end BevelReserve
+

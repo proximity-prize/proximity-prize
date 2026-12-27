@@ -4,10 +4,10 @@ import Mathlib.Algebra.Group.Pointwise.Set.Finite
 import Mathlib.Algebra.Algebra.Bilinear
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterOrigin71 -/
@@ -183,7 +183,7 @@ structure Physical (δ : Derivation ℤ F F) (v z : F) (P Q : Polynomial F) : Pr
   right : coeffDer δ Q = 0
   live : eval v Q ≠ 0
   value : eval v P = z * eval v Q
-  num : P.natDegree ≤ 234388
+  num : P.natDegree ≤ 234368
   den : Q.natDegree ≤ 102332
 
 namespace Reconstruction
@@ -193,11 +193,8 @@ theorem pair_deg :
     h.A.natDegree = h.pair.A.natDegree ∧ h.B.natDegree = h.pair.B.natDegree :=
   ⟨back_degree _ _ h.normalizer _,back_degree _ _ h.normalizer _⟩
 
-theorem fit (hx : x ≤ 37236) : Fit 132056 234388 h.num h.den := by
+theorem fit (hx : x ≤ 37236) : Fit 132052 234368 h.num h.den := by
   let g := b.lift ((baseMap φ).comp ι)
-  suffices h0 : Fit 132038 234370 h.num h.den by
-    refine ⟨h0.num.trans (by decide), h0.den.imp_right (fun hx => ?_)⟩
-    omega
   apply g.fitL.combine g.fitR h.A h.B
   · change b.a + h.A.natDegree ≤ _
     rw [h.pair_deg.1]
@@ -274,10 +271,10 @@ theorem rawJet_fixed (hP : coeffDer δ P = 0) (hQ : coeffDer δ Q = 0) (i : ℕ)
       hQ,const_derivative ih,ih,const_derivative hQ,coeffDer_C]
     simp
 
-theorem rawJet_degree (hp : P.natDegree ≤ 234388) (hq : Q.natDegree ≤ 102332)
-    (i : ℕ) : (rawJet P Q i).natDegree ≤ 132056 + (i+1)*102332 := by
+theorem rawJet_degree (hp : P.natDegree ≤ 234368) (hq : Q.natDegree ≤ 102332)
+    (i : ℕ) : (rawJet P Q i).natDegree ≤ 132052 + (i+1)*102332 := by
   induction i with
-  | zero => exact hp
+  | zero => exact hp.trans (by decide)
   | succ i ih =>
     rw [rawJet,Nat.succ_mul]
     apply (natDegree_sub_le ..).trans
@@ -501,7 +498,7 @@ variable {P Q : Polynomial F} {δ₀ : Derivation ℤ F F}
 variable {r : σ → ℕ} {N g : ℕ}
 
 theorem Physical.jet_cleared (h : Physical δ₀ v x P Q) (i : ℕ) :
-    Cleared δ₀ v Q (i+1) 132056 (δ₀^[i] x) (newJet H P Q i) :=
+    Cleared δ₀ v Q (i+1) 132052 (δ₀^[i] x) (newJet H P Q i) :=
   ⟨rawJet P Q i,rawJet_fixed h.left h.right _,rawJet_degree h.num h.den _,
     rawJet_value h _,(div_mul_cancel₀ _ (pow_ne_zero _ h.new_live)).symm⟩
 
@@ -515,9 +512,9 @@ theorem Cleared.continue_value (h : Cleared δ₀ v Q N g x a)
     (pow_ne_zero _ ((map_ne_zero_iff κ (IsFractionRing.injective ..)).mpr hq))
 
 theorem clear_product [Fintype σ]
-    (hc : ∀ j,Cleared δ₀ v Q (r j+1) 132056
+    (hc : ∀ j,Cleared δ₀ v Q (r j+1) 132052
       (φ (MvPolynomial.X j)) (ψ (MvPolynomial.X j))) (a : σ →₀ ℕ) :
-    Cleared δ₀ v Q (a.degree+Finsupp.weight r a) (132056*a.degree)
+    Cleared δ₀ v Q (a.degree+Finsupp.weight r a) (132052*a.degree)
       (φ (∏ j,MvPolynomial.X j ^ a j)) (ψ (∏ j,MvPolynomial.X j ^ a j)) := by
   rw [map_prod,map_prod]
   simp_rw [map_pow]
@@ -527,19 +524,19 @@ theorem clear_product [Fintype σ]
     simp
   rw [Finsupp.weight_eq_sum,he]
   simp only [mul_add,mul_one,sum_add_distrib,←sum_mul] at h
-  rw [add_comm,mul_comm 132056]
+  rw [add_comm,mul_comm 132052]
   exact h
 
 def Height (t g : ℕ) (R : MvPolynomial σ (Polynomial k)) :=
   ∀ a ∈ R.support, (R.coeff a).natDegree+t*a.degree ≤ g
 
 def Sheet (r : σ → ℕ) (N g : ℕ) (R : MvPolynomial σ (Polynomial k)) :=
-  Height 132056 g R ∧ ∀ a ∈ R.support, a.degree+Finsupp.weight r a ≤ N
+  Height 132052 g R ∧ ∀ a ∈ R.support, a.degree+Finsupp.weight r a ≤ N
 
 theorem clear_terms [Fintype σ] {R : MvPolynomial σ (Polynomial k)}
     (hc : ∀ p : Polynomial k,Cleared δ₀ v Q 0 p.natDegree
       (φ (MvPolynomial.C (ν p))) (ψ (MvPolynomial.C (ν p))))
-    (hv : ∀ j,Cleared δ₀ v Q (r j+1) 132056
+    (hv : ∀ j,Cleared δ₀ v Q (r j+1) 132052
       (φ (MvPolynomial.X j)) (ψ (MvPolynomial.X j)))
     (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 102332)
     (h : Sheet r N g R) :

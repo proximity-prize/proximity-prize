@@ -190,7 +190,7 @@ structure Safe : Prop where
   miss : d.miss ≤ 100000
   upper : d.upper ≤ 1000000
   depth : d.m*target+(d.u+d.l)*sites+d.k*21100 ≤ 80000000
-  rate : (10000+89000*(d.jet-1))*(d.s+d.w)+10000*(d.dropped+d.omitted) ≤ 10000*339970
+  rate : (10000+89000*(d.jet-1))*(d.s+d.w)+10000*(d.dropped+d.omitted) ≤ 10000*342470
 structure Match : Prop where
   base : d.toPlate.Match
   full : area d.B d.w (d.m+d.l) = d.f+d.f₄
@@ -475,7 +475,7 @@ theorem price (hs : d.Safe) (hm : d.Match)
     (hq : ∀ i, q i ≤ 5) (hk : cnt q 5 ≤ d.hi) (hx : ht P ≤ 900000)
     (hfour : cnt q 4 ≤ d.fourthCap)
     (hc : d.Accounts a (cnt q 3) (cnt q 4) (cnt q 5) (quartic q)
-      (ht P-4*d₀) (d.altitude q a)) : Γ.card ≤ 339972*E := by
+      (ht P-4*d₀) (d.altitude q a)) : Γ.card ≤ 342472*E := by
   obtain ⟨Δ,hΔ,hcost,hl,hr⟩ := d.retain hprofile hi hu.le hv he hz hk hfour
   have ha : a ≤ 21100 := by have := hh.lower; have := hh.cap; omega
   have hd := d.budget hs hm hq ha hE (show degreeOf 3 P ≤ E by omega) (quartic_ht hu) hc
@@ -510,8 +510,8 @@ open Axis
 namespace Stage
 variable (d : Stage)
 def Motion (a m n j x : ℕ) : Prop :=
-  m ≤ sites ∧ n ≤ x ∧ x ≤ 131073+j ∧ x ≤ n+5411+2*a ∧
-    m+j+n ≤ d₀+5411+2*a+2*x
+  m ≤ sites ∧ n ≤ x ∧ x ≤ 131073+j ∧ x ≤ n+5433+2*a ∧
+    m+j+n ≤ d₀+5433+2*a+2*x
 def Valid : Prop :=
   ∀ (a m n j t x h : ℕ),
     d.lo ≤ j → j ≤ d.hi → a ≤ 21100 → Motion a m n j x → t+j = n →
@@ -523,7 +523,7 @@ theorem lower_bound (q : I → ℕ) (a : ℕ) :
   omega
 theorem motion {a m n j x b : ℕ} (hm : m ≤ sites) (hn : n ≤ x)
     (ho : d₀+3*x < m+j+n+n)
-    (hb : b ≤ a+5411) (hr : m+j+n ≤ d₀+b+a+2*x) :
+    (hb : b ≤ a+5433) (hr : m+j+n ≤ d₀+b+a+2*x) :
     Motion a m n j x := by
   unfold Motion
   unfold sites d₀ at *
@@ -558,7 +558,7 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionOne : Stage := ⟨⟨84,22,61,164,232,0,0,95,1702,80339,1551,69740,31855,270756,28622,1067,1045,244970⟩,2,26,47,2369,2112,47,8073,5566,529⟩
+def motionOne : Stage := ⟨⟨84,23,61,164,228,0,0,95,1764,83656,1610,72749,32872,280372,29578,1104,1081,254058⟩,2,26,51,2447,2185,49,8424,5819,576⟩
 theorem motionOne_safe : motionOne.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -748,7 +748,7 @@ theorem moving (hh : Input r g t B V F a w) (ho : Output B V F g f w t)
     (hord : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
     (hn : cnt q 4 ≤ ht P-4*d₀)
     (hr : cnt q 3+cnt q 5+cnt q 4 ≤ d₀+B.natDegree+a+2*(ht P-4*d₀)) :
-    Γ.card ≤ 339972*E := by
+    Γ.card ≤ 342472*E := by
   obtain ⟨e,hs,hm,hv',hl,hj⟩ := schedules (cnt q 5) (cnt_le q 5)
   have ha : a ≤ 21100 := by have := hh.lower; have := hh.cap; omega
   have hc := motion (cnt_le q 3) hn hord hh.upper hr
@@ -1377,7 +1377,7 @@ theorem motionShared_match : motionShared.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionShared_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+953 ≤ b) (hb' : b ≤ a+5411)
+    (hb : a+980 ≤ b) (hb' : b ≤ a+5433)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < m+j+n+n) (hi : 2*m+n+2*j ≤ 3*d₀+2*x+3*a+b)
     (hh : motionShared.m*target+motionShared.u*j+motionShared.l*t+motionShared.k*a ≤
@@ -1427,12 +1427,12 @@ theorem price (h : Input r g t B V F a w) (ho : Output B V F g f w t)
     (ht : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
     (hn : cnt q 4 + B.natDegree ≤ Pressure.ht P-4*d₀)
     (hr : 2*cnt q 3+cnt q 4+2*cnt q 5 ≤ 3*d₀+2*(Pressure.ht P-4*d₀)+3*a+B.natDegree) :
-    Γ.card ≤ 339972*E := by
+    Γ.card ≤ 342472*E := by
   have ha : a ≤ 21100 := by have := h.lower; have := h.cap; omega
   have hm := Miss.Stage.cap (cnt_le q 3) (cnt_le q 4) (cnt_le q 5) ht
   have hj : cnt q 5 ≤ cnt q 4 := by have := Miss.count_four q; omega
   exact motionShared.price motionShared_safe motionShared_match h ho hΓ hg hi hu hv hh hp he hE
-    hq (cnt_le q 5) hm (cnt_le q 4) (motionShared_valid ha (show a+953 ≤ B.natDegree by have := h.lower; omega) h.upper (cnt_le q 3) (cnt_le q 4) hj
+    hq (cnt_le q 5) hm (cnt_le q 4) (motionShared_valid ha (show a+980 ≤ B.natDegree by have := h.lower; omega) h.upper (cnt_le q 3) (cnt_le q 4) hj
       (Miss.count_four q) hn ht hr (motionShared.lower_bound q a))
 theorem compatible (h : Input r g t B V F a w)
     (hh : Exact (frame r B V F w) P q) (hg : GridData (frame r B V F w) (raw f) Γ)

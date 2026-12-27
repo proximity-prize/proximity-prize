@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.ZoomMass
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AtlasWide71 -/
@@ -113,11 +113,11 @@ def allowed {h : ℕ} {Dpole : PoleData h} (Crt : CRTLift Dpole)
     (word : I → L) : Submodule L Source2 :=
   impose Crt word 644951 880210 289350 0 0
 def fund (A₀ B₀ h : ℕ) : ℤ :=
-  balance h 644951 178373 (131071+h) 880210 289350 289350 (289350/2) 0 0 A₀ B₀ +
-    ((A₀:ℤ)+1)*(B₀+1)*(71361785392890334727385-32570449769889943065*h)
-theorem crop_value (h : ℕ) (hi : h ≤ 5411) :
-    Atlas71.Crop.rebate 644951 880210 289350 48509 (131071+h-2*h) (644951*178373) 0 =
-    36 * (71361785392890334727385-32570449769889943065*(h:ℤ)) := by
+  balance h 644951 178363 (131071+h) 880210 289350 289350 (289350/2) 0 0 A₀ B₀ +
+    ((A₀:ℤ)+1)*(B₀+1)*(71607199367676877820685-32570449769889943065*h)
+theorem crop_value (h : ℕ) (hi : h ≤ 5433) :
+    Atlas71.Crop.rebate 644951 880210 289350 48509 (131071+h-2*h) (644951*178363) 0 =
+    36 * (71607199367676877820685-32570449769889943065*(h:ℤ)) := by
   have hc : Fintype.card I = 262144 := Fintype.card_fin _
   unfold Atlas71.Crop.rebate Atlas71.Crop.locBase Atlas71.Crop.ambBase
   rw [hc]
@@ -144,7 +144,7 @@ open scoped Classical
 variable {A B h i : ℕ} {U : Submodule L Source2}
 variable {g : Decoders} {w : K} {t : Finset K}
 def estimate (h A B : ℕ) : ℤ :=
-  A * (B:ℤ)*(7820285358790797655315*h-2091651154167822738967811) -
+  A * (B:ℤ)*(7820285358790797655315*h-2190699885043200200177871) -
     ((A:ℤ)+B)*h*1528045743130407229922844789
 theorem earned (h A B : ℕ) :
     estimate h (A+1) (B+1) ≤ fund A B h := by
@@ -155,7 +155,7 @@ theorem earned (h A B : ℕ) :
   linarith only [mul_le_mul_of_nonneg_left loss
     (show 0 ≤ ((A:ℤ)+1+(B+1))*h by positivity)]
 theorem estimate_rat (hh : 0 < h) (ha : 0 < A) (hb : 0 < B) :
-    ((57708446/100000000:ℚ) - 154349788/(1000000*h) -
+    ((57708446/100000000:ℚ) - 161658919/(1000000*h) -
       (12810523/100000000)*(880210/A+880210/B)) * (h*880210) * (A*B*15395610651067136) ≤
        (estimate h A B:ℚ) := by
   unfold estimate

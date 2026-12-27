@@ -1,7 +1,9 @@
 import ProximityPrize.SubmissionLower.Arc018
 import ProximityPrize.SubmissionLower.PlaneGuard
 import ProximityPrize.SubmissionLower.SurfaceOrbit
+set_option Elab.async false
 set_option linter.all false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 900000

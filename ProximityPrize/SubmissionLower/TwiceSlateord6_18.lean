@@ -1,5 +1,6 @@
 -- SkyQuartet
 import ProximityPrize.SubmissionLower.TwiceSky106
+set_option Elab.async false
 set_option linter.all false
 
 namespace Twice

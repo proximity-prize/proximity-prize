@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionLower.North050
 set_option linter.all false
 
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisPinLift -/
@@ -42,7 +42,7 @@ theorem pin_above (hp : Parent P false) (q : PlaneLaw P F i)
     (hx : planeX F < p7000) (hb : 1 ≤ planeB F) (hg : Geo.Packet g s t h)
     (ht : Tuning c h) (hs : Γ ⊆ t) (hz : On g s P Γ) (bad : Finset Ω) :
     ∃ u : BaseField, dX u = 0 ∧ j u ∉ bad ∧ ∃ Λ : Finset K, Λ ⊆ Γ ∧
-      Γ.card ≤ Λ.card + 546000*(planeX F)^2 ∧
+      Γ.card ≤ Λ.card + 546500*(planeX F)^2 ∧
       ∀ z ∈ Λ, ∃ b : Ω, lifted g s z u b ∈ zeroLocus Ω P := by
   let ok : K → Prop := fun z => aeval (point g s z) (fromJet (topS F)) ≠ 0
   let Λ := Γ.filter ok
@@ -53,7 +53,7 @@ theorem pin_above (hp : Parent P false) (q : PlaneLaw P F i)
     have hc := static_plane_count hg ht
       (show Γ.filter (fun z => ¬ok z) ⊆ t from (filter_subset ..).trans hs)
       hn hw (fixed_jet _) (hx'.trans_lt hx) (fun z h => not_ne_iff.mp (mem_filter.mp h).2)
-    have hl : (Γ.filter fun z => ¬ok z).card ≤ 546000*(planeX F)^2 := by
+    have hl : (Γ.filter fun z => ¬ok z).card ≤ 546500*(planeX F)^2 := by
       exact_mod_cast hc.trans (mul_le_mul_of_nonneg_left
         (pow_le_pow_left₀ (Nat.cast_nonneg _) (Nat.cast_le.mpr hx') _) (by norm_num))
     exact (card_filter_add_card_filter_not ok).symm.trans_le (Nat.add_le_add_left hl _)
@@ -100,7 +100,7 @@ theorem curve_bound (hp : P.IsPrime) (hd : dim P = 1) (hD : Good D) (ha : Ample 
     (hg : Geo.Packet g s t h) (ht : Tuning c h) (hs : Γ ⊆ t)
     (hx : Agrees x g s Γ) (hz : ∀ z ∈ Γ, x z ∈ zeroLocus Ω P)
     (hm : mixed P [B₁] ≤ M) (hM : M < p7000) :
-    (Γ.card:ℚ) ≤ (546000*M)*mixed P [B₁] + mixed P [D] := by
+    (Γ.card:ℚ) ≤ (546500*M)*mixed P [B₁] + mixed P [D] := by
   have h₀ := one_price hp hd hD ha
   have h₁ := mixed_nonneg (proper1 (frame_good 1 1)) hd.le
   by_cases hu : Nonconstant P 0
@@ -110,7 +110,7 @@ theorem curve_bound (hp : P.IsPrime) (hd : dim P = 1) (hD : Good D) (ha : Ample 
       ⟨pair_excludes f 3 (by decide),pair_excludes f 4 (by decide)⟩ h₂ (fun z h => by
         rw [pair_match hx h];exact hz z h _ he)
     apply hh.trans
-    rw [mul_assoc 546000 M,sq]
+    rw [mul_assoc 546500 M,sq]
     exact le_add_of_le_of_nonneg (mul_le_mul_of_nonneg_left
       (mul_le_mul (hl.trans hm) hl (Nat.cast_nonneg _) (h₁.trans hm)) (by norm_num))
       ((by norm_num : (0:ℚ) ≤ 1).trans h₀)
@@ -149,12 +149,12 @@ theorem exceptional (hp : Parent P false) (hF : F ∉ P) (hL : Divisor P F 2 L)
     (hg : Geo.Packet g s t h) (ht : Tuning c h) (hs : Γ ⊆ t)
     (hx : Agrees x g s Γ) (hz : ∀ z ∈ Γ, x z ∈ zeroLocus Ω P)
     (hu : ∀ z ∈ Γ, x z 3 = u) (he : ∀ z ∈ Γ, aeval (x z) F = 0) :
-    (Γ.card:ℚ) ≤ 546000*M^2 + mixed P [A,S,D] := by
+    (Γ.card:ℚ) ≤ 546500*M^2 + mixed P [A,S,D] := by
   have hl := (proper1 (frame_good 1 1)).cons S_good
   have hr := (proper1 hD).cons S_good
   have hn := (mixed_nonneg (hl.cons hA) hp.size.le).trans hm
-  have hb : 0 ≤ 546000 * M := mul_nonneg (by norm_num) hn
-  refine le_trans ?_ (add_le_add (show 546000*M*mixed P [A,S,B₁] ≤ 546000*M^2 by
+  have hb : 0 ≤ 546500 * M := mul_nonneg (by norm_num) hn
+  refine le_trans ?_ (add_le_add (show 546500*M*mixed P [A,S,B₁] ≤ 546500*M^2 by
     rw [sq,←mul_assoc];exact mul_le_mul_of_nonneg_left hm hb) (le_refl _))
   apply slice_list hp.prime hp.size hF hL hA hf hl rfl hr rfl hb hm hz he
   intro J hj hJ hd hm' Λ hs' hz'
@@ -299,7 +299,7 @@ theorem main_rate (hp : Parent P false) (q : PlaneLaw P F d) (v : InGraph P F H)
     (hz : ∀ z ∈ Γ, lifted g s z r (b z) ∈ zeroLocus Ω P)
     (h₀ : ∀ z ∈ Γ, read (lifted g s z r (b z)) (pderiv 4 H) ≠ 0)
     (h₁ : ∀ z ∈ Γ, read (lifted g s z r (b z)) (Flow.slope H) ≠ 0) :
-    (Γ.card:ℚ) ≤ 65554^2*mixed P [S,screen F,screen F] := by
+    (Γ.card:ℚ) ≤ 65611^2*mixed P [S,screen F,screen F] := by
   have ha (i : Fin 2) : 0 < pins F i := by
     fin_cases i
     · exact Nat.succ_pos _
@@ -316,7 +316,7 @@ theorem exception_rate (hp : Parent P false) (hv : dim (planeIdeal P) = 3)
     (hg : Geo.Packet g s t h) (ht : Tuning c h) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, lifted g s z r (b z) ∈ zeroLocus Ω P)
     (he : ∀ z ∈ Γ, aeval (lifted g s z r (b z)) Q = 0) :
-    (Γ.card:ℚ) ≤ 546000*(2*planeX F*(planeB F:ℚ))^2 + mixed P [S,screen F,screen F] := by
+    (Γ.card:ℚ) ≤ 546500*(2*planeX F*(planeB F:ℚ))^2 + mixed P [S,screen F,screen F] := by
   have hD := screen_good F
   apply (exceptional hp hQ hL (test_good F) hf hD (screen_ample q hy hb) hM
     (test_weight hp hv q (graph_one hp q v hy)).le hk hg ht hs (agrees g s r b Γ) hz
@@ -345,12 +345,12 @@ variable {d : ℕ} {H : Raw}
 variable {r : BaseField} {b : K → Ω} {Q : R}
 local notation "j" => algebraMap BaseField Ω
 def pinPrice (F : R) (P : Ideal R) :=
-  (65554^2+2)*mixed P [S,screen F,screen F] + 2*546000*(2*planeX F*(planeB F:ℚ))^2
+  (65611^2+2)*mixed P [S,screen F,screen F] + 2*546500*(2*planeX F*(planeB F:ℚ))^2
 theorem slice_price (hp : Parent P false) (hv : dim (planeIdeal P) = 3)
     (q : PlaneLaw P F d) (v : InGraph P F H) (hy : 0 < planeY F) (hb : 0 < planeB F)
     (hM : 2*planeX F*(planeB F:ℚ) < p7000)
     (hg : Geo.Packet g s t h) (ht : Tuning c h) (hs : Γ ⊆ t) (hz : On g s P Γ) :
-    (Γ.card:ℚ) ≤ pinPrice F P + 546000*(planeX F:ℚ)^2 := by
+    (Γ.card:ℚ) ≤ pinPrice F P + 546500*(planeX F:ℚ)^2 := by
   have hx := hy.trans_le q.xy
   have h' : 2*planeX F*planeB F < p7000 := by exact_mod_cast hM
   have hl := (Nat.le_mul_of_pos_left (planeB F) (show 0 < 2*planeX F by omega)).trans_lt h'
@@ -386,7 +386,7 @@ theorem slice_price (hp : Parent P false) (hv : dim (planeIdeal P) = 3)
     exact_mod_cast (card_filter_add_card_filter_not p).symm
   have h₂ : (Λ'.card:ℚ) = E₂.card + (U.card:ℚ) := by
     exact_mod_cast (card_filter_add_card_filter_not e).symm
-  have h₃ : (Γ.card:ℚ) ≤ Λ.card + 546000*(planeX F:ℚ)^2 := by exact_mod_cast hc
+  have h₃ : (Γ.card:ℚ) ≤ Λ.card + 546500*(planeX F:ℚ)^2 := by exact_mod_cast hc
   unfold pinPrice
   linarith only [h₁,h₂,h₃,hh₁,hh₂,hm]
 end Iris71.Geo.Pin
@@ -534,19 +534,19 @@ namespace Iris71.Geo.Radial
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry MvPolynomial
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 def layers (g : Decoders) (w : K) (t : Finset K) (h A B i : ℕ) : System :=
-  sections slots ![A-1,B-1] (marks5 g w t) (loadWeights (47304+h) (3*h)) (i+1)
+  sections slots ![A-1,B-1] (marks5 g w t) (loadWeights (47294+h) (3*h)) (i+1)
 def SupplyPrice : Prop :=
   ∀ {g : Decoders} {w : K} {t : Finset K} {h A B : ℕ},
-  Packet g w t h → 964 ≤ h → h ≤ 5411 → 0 < A → A < p7000 → 0 < B → B < p7000 →
+  Packet g w t h → 980 ≤ h → h ≤ 5433 → 0 < A → A < p7000 → 0 < B → B < p7000 →
   ((57937429/100000000:ℚ) - 95705696/(1000000*h) -
     (12956932/100000000)*(88021/A+88021/B)) * (h*88021) * (A*B*15356474362984) ≤
    ∑ i ∈ Finset.range (horizon h), (Module.finrank Ω (layers g w t h A B i) : ℚ)
-def radius (h d m : ℕ) : ℚ := (36469+h)*d / ((129/1000)*p7000*m:ℚ)
+def radius (h d m : ℕ) : ℚ := (9920+h)*d / ((129/1000)*p7000*m:ℚ)
 def cost (x : ℚ) : ℚ := max (89/10) (4/(1-x)^2+(4001/1000)/(1-x))
 def ValuePrice : Prop :=
   ∀ {g : Decoders} {w : K} {t Γ : Finset K} {h d e m : ℕ}
     {f : MvPolynomial (Fin 2) Ω},
-  Packet g w t h → 964 ≤ h → h ≤ 5411 → Γ ⊆ t →
+  Packet g w t h → 980 ≤ h → h ≤ 5433 → Γ ⊆ t →
   0 < m → radius h d m < 1 → f ≠ 0 → degreeOf 0 f ≤ e → degreeOf 1 f ≤ d →
   (∀ z ∈ Γ, f ∈ thick ![point g w z 3,point g w z 0] m) →
   (Γ.card:ℚ)*m^2 ≤ cost (radius h d m)*d*e + (e+(d:ℚ))*m
@@ -626,30 +626,30 @@ theorem cost_mono (h : x ≤ y) (hy : y < 1) : cost x ≤ cost y := by
   exact add_le_add (div_le_div_of_nonneg_left (by norm_num)
     (pow_pos (sub_pos.mpr hy) _) (pow_le_pow_left₀ (sub_nonneg.mpr hy.le) h₁ 2))
     (div_le_div_of_nonneg_left (by norm_num) (sub_pos.mpr hy) h₁)
-theorem radius_le (hh : h ≤ 5411) (hd : d ≤ n*m) (hm : 0 < m) :
-    radius h d m ≤ radius 5411 n 1 := by
-  have h₁ : (36469+h:ℚ) ≤ 36469+5411 := by exact_mod_cast Nat.add_le_add_left hh 36469
+theorem radius_le (hh : h ≤ 5433) (hd : d ≤ n*m) (hm : 0 < m) :
+    radius h d m ≤ radius 5433 n 1 := by
+  have h₁ : (9920+h:ℚ) ≤ 9920+5433 := by exact_mod_cast Nat.add_le_add_left hh 9920
   have h₂ : (d:ℚ) ≤ n*m := by exact_mod_cast hd
   have hp : (0:ℚ) < p7000 := by norm_num [p7000]
-  have h₃ : (36469+h:ℚ) * d ≤ (36469+5411)*(n*m:ℚ) :=
+  have h₃ : (9920+h:ℚ) * d ≤ (9920+5433)*(n*m:ℚ) :=
     mul_le_mul h₁ h₂ (Nat.cast_nonneg _) (by norm_num)
   have hm' : (0:ℚ) < m := by exact_mod_cast hm
   unfold radius
   norm_num [p7000]
   field_simp
   linarith only [h₃]
-theorem cost_short (hh : h ≤ 5411) (hd : d ≤ 451*m) (hm : 0 < m) :
+theorem cost_short (hh : h ≤ 5433) (hd : d ≤ 451*m) (hm : 0 < m) :
     radius h d m < 1 ∧ cost (radius h d m) ≤ 10 := by
   have hx := radius_le hh hd hm
-  have hy : radius 5411 451 1 < 1 := by norm_num [radius,p7000]
+  have hy : radius 5433 451 1 < 1 := by norm_num [radius,p7000]
   exact ⟨hx.trans_lt hy,(cost_mono hx hy).trans (by norm_num [cost,radius,p7000])⟩
-theorem cost_long (hh : h ≤ 5411) (hd : d ≤ 1500*m) (hm : 0 < m) :
+theorem cost_long (hh : h ≤ 5433) (hd : d ≤ 1500*m) (hm : 0 < m) :
     radius h d m < 1 ∧ cost (radius h d m) ≤ 14 := by
   have hx := radius_le hh hd hm
-  have hy : radius 5411 1500 1 < 1 := by norm_num [radius,p7000]
+  have hy : radius 5433 1500 1 < 1 := by norm_num [radius,p7000]
   exact ⟨hx.trans_lt hy,(cost_mono hx hy).trans (by norm_num [cost,radius,p7000])⟩
-theorem value_one (r : ValuePrice) (p : Packet g s t h) (hl : 964 ≤ h)
-    (hh : h ≤ 5411) (ht : Γ ⊆ t)
+theorem value_one (r : ValuePrice) (p : Packet g s t h) (hl : 980 ≤ h)
+    (hh : h ≤ 5433) (ht : Γ ⊆ t)
     (hr : radius h d 1 < 1 ∧ cost (radius h d 1) ≤ x)
     (hf : F ≠ 0) (hw : degreeOf 2 F = 0) (hy : planeY F = 0)
     (ha : planeA F < p7000) (hd : planeX F ≤ d)
@@ -691,7 +691,7 @@ theorem debit_linear (hz : Charged c z) :
 theorem Host.scalar_support (q : Host c E P axis z g s t Γ h I D sh cv)
     (he : 1 ≤ multiplier axis E)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d) :
-    (planeX F:ℚ) ≤ 4*z.G ∧ (planeA F:ℚ) ≤ 259*z.J ∧ (planeB F:ℚ) ≤ 23*z.H := by
+    (planeX F:ℚ) ≤ 4*z.G ∧ (planeA F:ℚ) ≤ 300*z.J ∧ (planeB F:ℚ) ≤ 23*z.H := by
   have h₁ := plane_base q.parent hv p
   have h₂ := (mul_le_mul_of_nonneg_left
       (le_mul_of_one_le_left (Nat.cast_nonneg (α:=ℚ) (planeA F))
@@ -718,7 +718,7 @@ theorem Host.scalar_limit (q : Host c E P axis z g s t Γ h I D sh cv)
   have h₁ := (q.scalar_support he hv p).2.1
   have h₂ := q.grades.J
   exact_mod_cast ((h₁.trans (mul_le_mul_of_nonneg_left h₂ (by norm_num))).trans_lt
-    (show (259:ℚ)*1500 < p7000 by norm_num [p7000]))
+    (show (300:ℚ)*1500 < p7000 by norm_num [p7000]))
 end Iris71.Geo
 end
 end
@@ -909,7 +909,7 @@ theorem pair (r : Radial.ValuePrice) (p : Packet g s t h) (hh : Tuning c h) (ht 
   exact hh'
 theorem lost (r : Radial.ValuePrice) (p : Packet g s t h) (hh : Tuning c h) (ht : Γ ⊆ t)
     (q : PlaneLaw P F d) (hy : planeY F = 1) (hx : planeX F ≤ 6)
-    (ha : planeA F ≤ 400000) (hb : planeB F ≤ 30)
+    (ha : planeA F ≤ 450000) (hb : planeB F ≤ 30)
     (hf : On g s P Γ) (l : Lift F H) (h₀ : ¬ F ∣ includeRaw H) :
     Γ.card ≤ 15000000000000 := by
   have hi (i : Fin 5) : degreeOf i (includeRaw H) ≤ degreeOf i F :=
@@ -917,10 +917,10 @@ theorem lost (r : Radial.ValuePrice) (p : Packet g s t h) (hh : Tuning c h) (ht 
   have hu : planeX (includeRaw H) ≤ planeX F := Finset.sup_mono l.small
   have hp := pair r p hh ht q hy (Nat.eq_zero_of_le_zero ((hi 2).trans q.free.le))
     ((hi 1).trans hy.le) h₀ hx (hu.trans hx) (by decide)
-    ((Nat.add_le_add ha ((hi 3).trans ha)).trans (show 400000+400000 ≤ 800000 by decide))
+    ((Nat.add_le_add ha ((hi 3).trans ha)).trans (show 450000+450000 ≤ 900000 by decide))
     ((Nat.add_le_add hb ((hi 4).trans hb)).trans (show 30+30 ≤ 60 by decide)) (by decide)
     hf (fun z hz => by rw [raw_eval,l.zeros _ _ _ (hf z hz _ q.mem),map_zero])
-  exact_mod_cast hp.trans (show (10*((2*6-1:ℕ):ℚ)+1)*(800000+(p7000:ℚ)*60)+
+  exact_mod_cast hp.trans (show (10*((2*6-1:ℕ):ℚ)+1)*(900000+(p7000:ℚ)*60)+
     ((2*6-1:ℕ):ℚ) ≤ 15000000000000 by norm_num [p7000])
 end Iris71.Geo.Slope
 end

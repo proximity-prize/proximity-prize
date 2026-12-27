@@ -1,5 +1,6 @@
 -- This file extends the segment checker of Sky002 with synchronized residual tests.
 import ProximityPrize.SubmissionLower.SkyRowBits
+set_option Elab.async false
 set_option linter.all false
 
 set_option autoImplicit false
@@ -52,7 +53,7 @@ theorem runCheck.sound {n m p s : ℕ} {test : ℕ → ℕ → ℕ → ℕ → B
 def test (n S T₀ d mode s b v denom z a T u c D : ℕ) (P : ℕ → ℕ)
     (l r t q : ℕ) : Bool :=
   if t = 3 then
-    let h := decode mode a T z l q
+    let h := decode s mode a T z l q
     jointTest mode n S T₀ s b v denom z (a + h.extra) T (width q) h.p h.p₂ h.p₃ h.u h.v h.f l
   else moveTest d S a T u c D P l r t q
 

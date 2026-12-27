@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.BevelRank
 import ProximityPrize.SubmissionLower.HingeFaces
 import ProximityPrize.SubmissionLower.CroppedRank
+set_option Elab.async false
 set_option linter.all false
 
 

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.HingeFrame
 import ProximityPrize.SubmissionLower.JointReduce
 import ProximityPrize.SubmissionLower.CroppedDifference
+set_option Elab.async false
 set_option linter.all false
 
 set_option autoImplicit false

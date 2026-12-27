@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.TwiceJointMotion
+set_option Elab.async false
 set_option linter.all false
 
 namespace Twice

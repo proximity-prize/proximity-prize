@@ -1,44 +1,15 @@
+import ProximityPrize.SubmissionLower.TrialChoice
 import ProximityPrize.SubmissionLower.Dues
 import ProximityPrize.SubmissionLower.Slateord9_14
 import ProximityPrize.SubmissionLower.HingeEdges
 set_option linter.all false
+
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
-section
-/-! Start with a factor above the uniform price. Prefer an index at least five so all higher-index exceptions cost at most the uniform price in the remaining case. -/
-set_option maxHeartbeats 900000
-set_option maxRecDepth 14000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Aster71.Raw
-open MvPolynomial Finset Koala73.Geometry Koala73.Loom Census
-open scoped Classical
-
-local notation "Coord" => Fin 4
-variable {k E : Type} [Field k] [Field E] [Algebra (Polynomial k) E]
-  [IsFractionRing (Polynomial k) E] {b u a w m n i j d : ℕ}
-  {R S H F G Q : MvPolynomial Coord (Polynomial k)}
-  {x : Coord → E}
-local notation "ν" => algebraMap (Polynomial k) E
-local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
-
-open Layers Koala73.Protocol
-variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
-  {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
-  [CharP E 2130706433] [Infinite E]
-
-open Tests
-
-def priority (b u : ℕ) := 211*u+b
-
-end Aster71.Raw
-end
-end
-
 section
 noncomputable section
 namespace Aster71.Tests
@@ -49,13 +20,13 @@ structure Voucher (b u floor : ℕ) where
   weight : ℕ
   amount : ℕ
   proof : Swell.JointPlan b u floor degree weight amount ∨
-    Contact.JointCertificate 132038 b u floor degree weight amount
+    Contact.JointCertificate 132050 b u floor degree weight amount
 
 def listed {b u floor : ℕ} (xs : List (Voucher b u floor)) (e v p : ℕ) :=
   xs.any fun x => decide (x.degree=e ∧ x.weight=v ∧ x.amount≤p)
 
 def secondI (W V : Trial) (b u n floor e v : ℕ) :=
-  let burden := n+220+V.price (95-u-v)
+  let burden := n+229+V.price (98-u-v)
   let m := target-burden-1
   decide (graphI e v (W.price v) true ∨
     (V.r≤b+e ∧ V.t≤u+v ∧ Ahead b u floor V.z ∧ Ahead e v (W.price v) V.z ∧
@@ -68,9 +39,9 @@ def secondI (W V : Trial) (b u n floor e v : ℕ) :=
 def passesI (W : Trial) (A U : ℕ) (next : ℕ → ℕ → Trial)
     (b u n floor : ℕ) (xs : List (Voucher b u floor)) :=
   decide (W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u floor W.z ∧
-      n+220+W.price (if U=0 then 95-u else U) < target) &&
+      n+229+W.price (if U=0 then 98-u else U) < target) &&
     limits W (fun e v =>
-      decide (v≤12 ∧ e≤broad.limit v ∧ (A=0 ∨ Below e v (220+e) (95+v) (W.price v))) &&
+      decide (v≤12 ∧ e≤broad.limit v ∧ (A=0 ∨ Below e v (229+e) (98+v) (W.price v))) &&
         (listed xs e v (W.price v) || secondI W (next e v) b u n floor e v))
 
 def Support (b u floor A U : ℕ) :=
@@ -123,14 +94,14 @@ theorem voucher_reject (τ : Trace ρ fam D S) (src : Source ρ fam R E)
   have hg : Rich fam jets R G m := ⟨g.toAtom,g.full,hm.trans_lt g.large⟩
   rcases hp with hp|hp
   · let d := 131071+D.natDegree
-    have hd : d≤132038 := Nat.add_le_add_left (τ.short.trans (show 963 ≤ 967 by decide)) _
-    by_cases ht : (H.totalDegree+Raw.index H)*178373≤altitude d H
+    have hd : d≤132050 := Nat.add_le_add_left τ.short _
+    by_cases ht : (H.totalDegree+Raw.index H)*178363≤altitude d H
     · exact hp.1.sound.not_ge (tall_cost h src ht hd τ.fits).le
-    by_cases ht' : (G.totalDegree+Raw.index G)*178373≤altitude d G
+    by_cases ht' : (G.totalDegree+Raw.index G)*178363≤altitude d G
     · exact hp.2.1.sound.not_ge (tall_cost hg src ht' hd τ.fits).le
     obtain ⟨q⟩ := src.table
     apply τ.joint h hg hc q
-    apply hp.2.2 _ _ (τ.short.trans (show 963 ≤ 971 by decide))
+    apply hp.2.2 _ _ τ.short
     · rw [mul_add]
       exact Nat.add_le_add (altitude_degree _ h.prime.ne_zero)
         (altitude_degree _ g.prime.ne_zero)
@@ -139,8 +110,8 @@ theorem voucher_reject (τ : Trace ρ fam D S) (src : Source ρ fam R E)
       rw [show H.totalDegree + G.totalDegree + (Raw.index H + Raw.index G) =
           H.totalDegree + Raw.index H + (G.totalDegree + Raw.index G) by omega]
       exact hlt
-  have hf : Contact.Fits fam 132038 :=
-    fun z hz => (τ.fits z hz).trans (Nat.add_le_add_left (τ.short.trans (show 963 ≤ 967 by decide)) _)
+  have hf : Contact.Fits fam 132050 :=
+    fun z hz => (τ.fits z hz).trans (Nat.add_le_add_left τ.short _)
   exact joint_reject src h hg hc hp le_rfl hf
 
 end Aster71.Swell
@@ -178,20 +149,20 @@ variable {p q : ℕ}
 
 variable {W : Trial} {A U floor : ℕ}
 
-theorem getSecond (src : Source ρ fam R E) (fit : Fits fam 132038)
+theorem getSecond (src : Source ρ fam R E) (fit : Fits fam 132050)
     (h : Rich fam jets R H floor) (hn : (hits fam jets H).card ≤ n)
     (hs : Support H.totalDegree (Raw.index H) floor A U) (hw : Trimmed W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
     (h₃ : Ahead H.totalDegree (Raw.index H) floor W.z)
-    (h₄ : n+220+W.price (if U=0 then 95-Raw.index H else U)<target)
-    (hb : ∀ e v, possible W e v → A=0 ∨ Below e v (220+e) (95+v) (W.price v)) :
+    (h₄ : n+229+W.price (if U=0 then 98-Raw.index H else U)<target)
+    (hb : ∀ e v, possible W e v → A=0 ∨ Below e v (229+e) (98+v) (W.price v)) :
     ∃ G, Excess fam jets R H G W ∧ Rich fam jets R G (W.price (Raw.index G)) ∧
       G.totalDegree ≤ W.limit (Raw.index G) := by
   obtain ⟨q⟩ := src.table
   rcases hs with ⟨rfl,rfl⟩|⟨hA,hU,s,hs,plan⟩
   · rw [ite_eq_left rfl] at h₄
     obtain ⟨G,hG⟩ := src.seed.retry q.toSetup h.divides
-      (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 220) _) h₄)
+      (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 229) _) h₄)
     exact ⟨G,hG,hG.focus q src.seed hw.checked (h.reserve q.toSetup h₁ h₂ h₃.sound)⟩
   rw [ite_eq_right (Nat.ne_of_gt hU)] at h₄
   have hr : Rich fam jets R H s := ⟨h.toAtom,h.full,hs.trans_lt h.large⟩
@@ -206,7 +177,7 @@ theorem getSecond (src : Source ρ fam R E) (fit : Fits fam 132038)
   have h' : Rich fam jets (H*F) H floor :=
     ⟨⟨h.prime,dvd_mul_right ..,h.positive⟩,h.full,h.large⟩
   obtain ⟨G,hG⟩ := hF.retry_cap q.toSetup h'.divides hy
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 220) _) h₄)
+    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 229) _) h₄)
   obtain ⟨hg,hk⟩ := hG.focus_trim q hF hw
     (by rw [limitA,ite_eq_right (Nat.ne_of_gt hA)];exact hx)
     (by rw [limitU,ite_eq_right (Nat.ne_of_gt hU)];exact hy)

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.CroppedFee
+set_option Elab.async false
 set_option linter.all false
 
 /-! Compare two correction terms before taking an upper bound. -/

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.ZoomShiftRank
+set_option Elab.async false
 set_option linter.all false
 
 set_option autoImplicit false
@@ -20,37 +21,37 @@ variable {g : Decoders} {w : K} {t : Finset K}
 /-- Use a full box up to a fixed level, then the actual vanishing conditions. -/
 def hybrid (V : System) (g : Decoders) (w : K) (t : Finset K)
     (h A B i τ C : ℕ) : System :=
-  if i < 26000*h then V else zoomLayers g w t h A B i τ C
+  if i < 18000*h then V else zoomLayers g w t h A B i τ C
 
 theorem hybrid_grade (V : System) (hv : finrank Ω V = A*B*15395610651067136)
     (s : LiftDonor (A-1) (B-1) g w t h τ C U) :
-    finrank L (layer (A-1) (B-1) U h (26000*h)) +
-        (26000*h)*(A*B*15395610651067136) ≤
+    finrank L (layer (A-1) (B-1) U h (18000*h)) +
+        (18000*h)*(A*B*15395610651067136) ≤
       ∑ i ∈ range (horizon h), finrank Ω (hybrid V g w t h A B i τ C) := by
-  have hk : 26000*h ≤ horizon h := by unfold horizon; omega
+  have hk : 18000*h ≤ horizon h := by unfold horizon; omega
   have h₀ := full_sum (A₀:=A-1) (B₀:=B-1) U h
-  have h₁ := drops (A₀:=A-1) (B₀:=B-1) U h (26000*h)
+  have h₁ := drops (A₀:=A-1) (B₀:=B-1) U h (18000*h)
   rw [← Nat.add_sub_of_le hk, sum_range_add] at h₀ ⊢
-  have ht : finrank L (layer (A-1) (B-1) U h (26000*h)) =
-      ∑ i ∈ range (horizon h-26000*h), drop (A-1) (B-1) U h (26000*h+i) := by omega
+  have ht : finrank L (layer (A-1) (B-1) U h (18000*h)) =
+      ∑ i ∈ range (horizon h-18000*h), drop (A-1) (B-1) U h (18000*h+i) := by omega
   rw [add_comm, ht]
   apply Nat.add_le_add
   · rw [← hv]
-    have he : ∑ i ∈ range (26000*h), finrank Ω (hybrid V g w t h A B i τ C) =
-        ∑ _i ∈ range (26000*h), finrank Ω V := by
+    have he : ∑ i ∈ range (18000*h), finrank Ω (hybrid V g w t h A B i τ C) =
+        ∑ _i ∈ range (18000*h), finrank Ω V := by
       refine sum_congr rfl (fun i hi => ?_)
       rw [hybrid, if_pos (mem_range.mp hi)]
     rw [he]
     simp
   exact sum_le_sum fun i hi => by
-    rw [hybrid, if_neg (by omega : ¬26000*h+i < 26000*h)]
+    rw [hybrid, if_neg (by omega : ¬18000*h+i < 18000*h)]
     have := mem_range.mp hi
     exact s.grade (by omega)
 
 theorem hybrid_supply (V : System) (hv : finrank Ω V = A*B*15395610651067136)
-    (pk : Packet g w t h) (hlift : HasLift g w t h τ C) (h60 : 60 ≤ C) (lo : 400 ≤ h) (hi : h ≤ 5411)
+    (pk : Packet g w t h) (hlift : HasLift g w t h τ C) (h60 : 60 ≤ C) (lo : 400 ≤ h) (hi : h ≤ 5433)
     (ha : 0 < A) (hb : 0 < B) :
-    ((57715747/100000000:ℚ) - 154349788/(1000000*h) -
+    ((57713500/100000000:ℚ) - 161658919/(1000000*h) -
       (12810523/100000000)*(880210/A+880210/B)) * (h*880210) * (A*B*15395610651067136) ≤
       ∑ i ∈ range (horizon h), (finrank Ω (hybrid V g w t h A B i τ C) : ℚ) := by
   obtain ⟨r,B₁,V₁,F,a,c,hc,he,_⟩ := pk

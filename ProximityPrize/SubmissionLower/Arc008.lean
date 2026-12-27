@@ -2,10 +2,10 @@
 import ProximityPrize.SubmissionLower.Arc007
 set_option linter.all false
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterRayPhase71 -/

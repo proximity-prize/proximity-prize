@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.JointSlots
 set_option linter.all false
+
 section JetPrelude
 set_option autoImplicit false
 set_option maxHeartbeats 1400000
@@ -144,10 +145,10 @@ end Koala73.Pivot7101
 end
 end
 
-set_option Elab.async true
+set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async true
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterPackTicket71 -/

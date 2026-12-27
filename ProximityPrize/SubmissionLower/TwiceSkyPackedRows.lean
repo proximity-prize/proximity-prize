@@ -1,5 +1,6 @@
 -- This file extends the segment checker of Sky002 with synchronized residual tests.
 import ProximityPrize.SubmissionLower.TwiceSkyRowBits
+set_option Elab.async false
 set_option linter.all false
 
 namespace Twice

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.TwiceShadowSeed
 import ProximityPrize.SubmissionLower.TwiceJointLayers
+set_option Elab.async false
 set_option linter.all false
 
 namespace Twice

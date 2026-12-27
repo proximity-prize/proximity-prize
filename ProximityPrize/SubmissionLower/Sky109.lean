@@ -341,7 +341,7 @@ open Sheet
 theorem Input.quadratic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     {H : Law} (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1)
     (hm : degreeOf 2 H < p) (hx : jetDegree H ≤ 2)
-    (hc : Counts g Γ H) : Γ.card ≤ 4162 * seedDegree H + 23 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 4219 * seedDegree H + 23 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Allowed f l (anchor i) (symbol r i) (seedDegree H) := by
@@ -1933,15 +1933,15 @@ theorem residual_price (T : ∀ i, Chip f Γ (A i) E (D i)) (hg : GridData A f �
 theorem pure_31 (T : ∀ i, Chip f Γ (A i) E (D i)) (hg : GridData A f Γ)
     (hD : ∀ i, D i ≤ 2) (hf : 2000000 ≤ E) (hc : 174581 ≤ ∑ i, D i) :
     Γ.card ≤ 14356*E := by
-  have hs : ∀ r ≤ 2, pureSite r 104 31 17 7 ≤ 15912+18480*r := by
+  have hs : ∀ r ≤ 2, pureSite r 107 31 17 7 ≤ 16371+19005*r := by
     intro r hr
     interval_cases r <;> decide +kernel
   have ht := residual_price (n := 8062) T hg hD hf (by decide) (by decide) hs
     (by decide +kernel) (by decide) (by decide +kernel) (by decide) hc
   omega
 theorem pure_109 (T : ∀ i, Chip f Γ (A i) E (D i)) (hg : GridData A f Γ)
-    (hD : ∀ i, D i ≤ 2) (hf : 2000000 ≤ E) (hc : 149961 ≤ ∑ i, D i) :
-    Γ.card ≤ 398500*E := by
+    (hD : ∀ i, D i ≤ 2) (hf : 2000000 ≤ E) (hc : 150080 ≤ ∑ i, D i) :
+    Γ.card ≤ 401300*E := by
   have hs : ∀ r ≤ 2, pureSite r 828 109 61 24 ≤ 1565748+1718792*r := by
     intro r hr
     interval_cases r <;> decide +kernel
@@ -2342,26 +2342,26 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c330 : Rule := ⟨3,3,0,149961,47,14,36,38,0,786432,⟨65834126,16795937,3146032⟩,⟨60196238,17249881,3231060⟩⟩
-theorem c330_ok : c330.Checked 398500 := by
+def c330 : Rule := ⟨3,3,0,150080,47,14,36,38,0,786432,⟨65834126,16795937,3146032⟩,⟨60196238,17249881,3231060⟩⟩
+theorem c330_ok : c330.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c430 : Rule := ⟨4,3,0,149961,47,12,36,35,0,917505,⟨61850398,12699801,5660199⟩,⟨56978352,13073324,5826676⟩⟩
-theorem c430_ok : c430.Checked 398500 := by
+def c430 : Rule := ⟨4,3,0,150080,47,12,36,35,0,917505,⟨61850398,12699801,5660199⟩,⟨56978352,13073324,5826676⟩⟩
+theorem c430_ok : c430.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c431 : Rule := ⟨4,3,1,149961,47,12,35,35,0,786432,⟨67049238,12455381,2272310⟩,⟨62731568,12821716,2339142⟩⟩
-theorem c431_ok : c431.Checked 398500 := by
+def c431 : Rule := ⟨4,3,1,150080,47,12,35,35,0,786432,⟨67049238,12455381,2272310⟩,⟨62731568,12821716,2339142⟩⟩
+theorem c431_ok : c431.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c440 : Rule := ⟨4,4,0,149961,47,12,36,21,0,1048576,⟨50140137,6726621,1226690⟩,⟨45822144,7062952,1288024⟩⟩
-theorem c440_ok : c440.Checked 398500 := by
+def c440 : Rule := ⟨4,4,0,150080,47,12,36,21,0,1048576,⟨50140137,6726621,1226690⟩,⟨45822144,7062952,1288024⟩⟩
+theorem c440_ok : c440.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
@@ -2392,14 +2392,14 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c530 : Rule := ⟨5,3,0,149961,112,25,83,29,0,1048578,⟨331106456,60187848,0⟩,⟨271274758,62337414,0⟩⟩
-theorem c530_ok : c530.Checked 398500 := by
+def c530 : Rule := ⟨5,3,0,150080,112,25,83,29,0,1048578,⟨331106456,60187848,0⟩,⟨271274758,62337414,0⟩⟩
+theorem c530_ok : c530.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c531 : Rule := ⟨5,3,1,149961,112,25,83,29,0,917505,⟨347502294,60509853,25142147⟩,⟨288256160,62670920,26040080⟩⟩
-theorem c531_ok : c531.Checked 398500 := by
+def c531 : Rule := ⟨5,3,1,150080,112,25,83,29,0,917505,⟨347502294,60509853,25142147⟩,⟨288256160,62670920,26040080⟩⟩
+theorem c531_ok : c531.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
@@ -2430,14 +2430,14 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c532a : Rule := ⟨5,3,2,149961,107,24,79,32,0,599400,⟨335294000,84568000,0⟩,⟨278336000,90112000,0⟩⟩
-theorem c532a_ok : c532a.Checked 398500 := by
+def c532a : Rule := ⟨5,3,2,150080,111,25,82,31,0,599400,⟨402514362,64739320,12135339⟩,⟨346333407,66897297,12539851⟩⟩
+theorem c532a_ok : c532a.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c532b : Rule := ⟨5,3,2,149961,107,24,79,32,599401,786432,⟨503066000,682000,41943000⟩,⟨458560000,0,44000000⟩⟩
-theorem c532b_ok : c532b.Checked 398500 := by
+def c532b : Rule := ⟨5,3,2,150080,111,25,82,31,599401,786432,⟨530613000,690000,44160000⟩,⟨478702000,713000,45632000⟩⟩
+theorem c532b_ok : c532b.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
@@ -2468,14 +2468,14 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c540 : Rule := ⟨5,4,0,149961,47,11,35,19,0,1179649,⟨43642346,5059218,2140782⟩,⟨39991142,5340286,2259714⟩⟩
-theorem c540_ok : c540.Checked 398500 := by
+def c540 : Rule := ⟨5,4,0,150080,47,11,35,19,0,1179649,⟨43642346,5059218,2140782⟩,⟨39991142,5340286,2259714⟩⟩
+theorem c540_ok : c540.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c541 : Rule := ⟨5,4,1,149961,75,19,56,29,0,1048576,⟨188978849,26963717,4886142⟩,⟨171129882,27926706,5060647⟩⟩
-theorem c541_ok : c541.Checked 398500 := by
+def c541 : Rule := ⟨5,4,1,150080,75,19,56,29,0,1048576,⟨188978849,26963717,4886142⟩,⟨171129882,27926706,5060647⟩⟩
+theorem c541_ok : c541.Checked 401300 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
@@ -2506,8 +2506,8 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z h k c e n lo hi : ℕ}
 def Small (d y : ℕ) : Prop :=
   (y=2 ∧ 2 ≤ d ∧ d ≤ 3) ∨ (3 ≤ y ∧ y ≤ 4 ∧ y ≤ d ∧ d ≤ 5)
-def cap (y : ℕ) := if y = 2 then 174581 else 149961
-def charge (y : ℕ) := if y = 2 then 14356 else 398500
+def cap (y : ℕ) := if y = 2 then 174581 else 150080
+def charge (y : ℕ) := if y = 2 then 14356 else 401300
 theorem choose_rule (hs : Small d y) (ha : a+y ≤ d) (hx : x ≤ limit d y a) :
     ∃ R : Rule, R.Checked (charge y) ∧ R.d = d ∧ R.y = y ∧ R.a = a ∧
       R.cap = cap y ∧ R.lo ≤ x ∧ x ≤ R.hi := by
@@ -3425,7 +3425,7 @@ theorem entries_five_low (hn : H ≠ 0) (hm : degreeOf 3 H = 0) (he : seedDegree
 theorem low_quadratic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1)
     (hm : degreeOf 3 H = 0) (hx : jetDegree H ≤ 2)
-    (hc : Counts g Γ H) : Γ.card ≤ 4162 * seedDegree H + 23 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 4219 * seedDegree H + 23 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Allowed f l (anchor i) (symbol r i) (seedDegree H) := by
@@ -3436,7 +3436,7 @@ theorem low_quadratic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   exact h.station_count hΓ A hx hy fun z hz i => hw i ⟨z,hz⟩
 def Light (f : K → Polynomial L) (Γ : Finset K) : Prop :=
   ∀ {Δ : Finset K}, Δ ⊆ Γ → ∀ {P : Panel}, P ≠ 0 → degreeOf 1 P ≤ 1 → jdeg P ≤ 2 →
-    Solves f Δ P → Δ.card ≤ 4162*(degreeOf 3 P+2)+23
+    Solves f Δ P → Δ.card ≤ 4219*(degreeOf 3 P+2)+23
 theorem light (ht : Transfer J f g t) (h : Input r g t B V F a w) :
     Light (raw f) t := by
   intro Δ hs P hn hv hu hf
@@ -3520,7 +3520,7 @@ theorem scalar (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
   omega
 theorem strong (hg : FieldData A f Γ) (hi : Irreducible P) (hf : Solves f Γ P)
     (hs : Small (jdeg P) (degreeOf 1 P)) (hz : 14356 ≤ z)
-    (hh : 2 < degreeOf 1 P → 398500 ≤ z) :
+    (hh : 2 < degreeOf 1 P → 401300 ≤ z) :
     Γ.card ≤ z*weight P := by
   have hp : 2 ≤ degreeOf 1 P ∧ jdeg P ≤ 5 := by unfold Small at hs;omega
   have hc : charge (degreeOf 1 P) ≤ z := by unfold charge;split <;> omega
@@ -3553,7 +3553,7 @@ variable {Δ Ω : Finset K} {n z a b h e : ℕ}
 theorem near_prime (hg : FieldData A f Γ) (hi : Irreducible P) (hf : Solves f Γ P)
     (hp : 0 < degreeOf 1 P) (hv : degreeOf 1 P ≤ 4)
     (hu : jdeg P ≤ degreeOf 1 P+1) (hz : 14356 ≤ z)
-    (hh : 2 < degreeOf 1 P → 398500 ≤ z) :
+    (hh : 2 < degreeOf 1 P → 401300 ≤ z) :
     Γ.card ≤ z*weight P := by
   by_cases h₁ : degreeOf 1 P = 1
   · have hc := hg.low (Subset.refl _) hi.ne_zero h₁.le (by omega) hf
@@ -3563,7 +3563,7 @@ theorem near_prime (hg : FieldData A f Γ) (hi : Irreducible P) (hf : Solves f �
   exact strong hg hi hf (by unfold Small; omega) hz hh
 theorem near_count (n : ℕ) (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
     (he : degreeOf 1 P = n) (hv : n ≤ 4) (hu : jdeg P ≤ n+1) (hz : 14356 ≤ z)
-    (hh : 2 < n → 398500 ≤ z) : Γ.card ≤ z*weight P+1024 := by
+    (hh : 2 < n → 401300 ≤ z) : Γ.card ≤ z*weight P+1024 := by
   induction n using Nat.strong_induction_on generalizing Γ P with
   | ind n ih =>
     by_cases hp : 0 < degreeOf 1 P
@@ -3617,7 +3617,7 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
   {f : K → Polynomial L} {Γ : Finset K}
 variable {Δ Ω : Finset K} {n z a b h e : ℕ}
 def whole (y m : ℕ) := if y = 2 then 14356*m+1024 else
-  max (398500*m+1024) (14356*m+411250000001024)
+  max (401300*m+1024) (14356*m+411250000001024)
 theorem fifth (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
     (hv : degreeOf 1 P = 3) (hu : jdeg P ≤ 5) (hl : Line.legal P) :
     Γ.card ≤ whole 3 (weight P) := by
@@ -3631,8 +3631,8 @@ theorem fifth (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
   rw [whole,ite_eq_right (by decide),weight_mul hi.ne_zero hR,mul_add,mul_add]
   by_cases hz : degreeOf 1 Q = 3
   · have hc := strong (hg.mono hΔ) hi h₁ (by unfold Small;omega)
-      (show 14356 ≤ 398500 by decide) (by omega)
-    have hd := scalar (hg.mono hΩ) hR h₂ (by omega) (by omega) (show 14356 ≤ 398500 by decide)
+      (show 14356 ≤ 401300 by decide) (by omega)
+    have hd := scalar (hg.mono hΩ) hR h₂ (by omega) (by omega) (show 14356 ≤ 401300 by decide)
     omega
   have hl₁ : ¬(jdeg Q ≤ 1 ∧ degreeOf 1 Q = 1) := fun he => hl Q (dvd_mul_right ..) he.1 he.2
   have hl₂ : ¬(jdeg R ≤ 1 ∧ degreeOf 1 R = 1) := fun he => hl R (dvd_mul_left ..) he.1 he.2
@@ -3656,7 +3656,7 @@ theorem all_count (hg : FieldData A f Γ) (hn : P ≠ 0) (hf : Solves f Γ P)
   exact le_max_of_le_left (near_count y hg hn hf hv (by omega) (by omega) (by decide) (by omega))
 theorem final_count (hy : y ≤ 4) (hb : 1 ≤ b)
     (he : e ≤ 2130706433*b+11010+2000000*y) (hc : n ≤ whole y e) :
-    n ≤ (if y = 2 then 14400 else 400000)*(2130706433*b+30100) := by
+    n ≤ (if y = 2 then 14400 else 402820)*(2130706433*b+30100) := by
   unfold whole at hc
   split at hc
   next h => rw [ite_eq_left h];omega
@@ -3724,7 +3724,7 @@ theorem direct (line : LineLaw) (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hi : Irreducible H) (hs : Small (jetDegree H) (degreeOf 1 H))
     (ha : degreeOf 2 H ≤ 11000) (hb : 1 ≤ b) (he : degreeOf 3 H ≤ b)
     (hc : Counts g Γ H) :
-    Γ.card ≤ (if degreeOf 1 H = 2 then 14400 else 400000)*(2130706433*b+30100) := by
+    Γ.card ≤ (if degreeOf 1 H = 2 then 14400 else 402820)*(2130706433*b+30100) := by
   obtain ⟨f,ho⟩ := output_exists h
   obtain ⟨Q,hq,hf,hv,hu,hd,hl⟩ := angular line (bank_transfer h ho) hΓ hi hs ha hc
   have hg := (field_data ho h).mono hΓ
